@@ -19,7 +19,8 @@ private val ordinaryWords =
     setOf(
         "second", "minute", "hour", "day", "week", "month", "year", "time", "point", "bar", "degree", "length",
         "area", "volume", "power", "force", "speed", "weight", "data", "bit", "byte", "may",
-        "all", "as", "atom", "chain", "dot", "min", "nano", "one", "piece", "span", "token", "try", "user", "val",
+        "all", "as", "atom", "chain", "colon", "dot", "min", "nano", "one", "piece", "span", "token", "try", "user",
+        "val",
     )
 
 private val identifier = Regex("""[\p{L}_]+""")

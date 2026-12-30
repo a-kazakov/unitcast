@@ -48,9 +48,47 @@ class QueryParserTest {
             "2^3 blips" to "(2^3) blips",
             "¤5" to "5 blips",
             "¤5k" to "5000 blips",
-            "¤5M" to "5000000 blips",
+            "¤5M" to "5,000,000 blips",
             "5k" to "5000",
             "2 heap of blips" to "40 blips",
+        )
+    }
+
+    @Test
+    fun `a suffix multiplies next to a unit, unless it is a unit of the same kind`() {
+        assertMeanings(
+            "5M" to "5 zorks",
+            "5M blips" to "5,000,000 blips",
+            "5 LOTS blips" to "5,000,000 blips",
+            "5M¤" to "5,000,000 blips",
+            "BLP 5M" to "5,000,000 blips",
+            "5M zorks" to "Syntax: zorks",
+            "5M blips + 5k blips" to "5,000,000 blips + 5000 blips",
+            "5M / 2 blips" to "5 zorks ÷ 2 blips",
+            "5M -> zorks" to "5 zorks → zorks",
+            "5k" to "5000",
+            "5 k" to "5000",
+        )
+    }
+
+    @Test
+    fun `some units also stand before their number, or only there`() {
+        assertMeanings(
+            "BLP 5" to "5 blips",
+            "blp5k" to "5000 blips",
+            "5blp" to "5 blips",
+            "BLP 5/zork" to "5 blips/zork",
+            "BLP10/BLP5" to "10 blips ÷ 5 blips",
+            "BLP 10 / BLP 5" to "10 blips ÷ 5 blips",
+            "3 zorks * BLP5/zork" to "3 zorks × 5 blips/zork",
+            "3 zorks/BLP^2" to "3 zorks/blip^2",
+            "bl.500" to "500 blips",
+            "500 Bl." to "500 blips",
+            "Z/5" to "5 zorks",
+            "5 Z" to "5 blips",
+            "5 blips/z/5" to "5 blips/blip ÷ 5",
+            "5 blips Z/" to "Syntax: Z",
+            "blips 5" to "Syntax: blips",
         )
     }
 

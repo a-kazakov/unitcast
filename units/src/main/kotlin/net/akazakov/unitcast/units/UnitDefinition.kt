@@ -40,12 +40,14 @@ public class Scale(
 )
 
 /** Properties of a unit beyond its size. */
-public class Traits(
+public data class Traits(
     public val turning: Turning?,
     /** Length in whole days of the calendar, or `null`. */
     public val days: Int?,
     /** Length in whole months of the calendar, or `null`. */
     public val months: Int?,
+    /** Whether the unit counts on a logarithmic scale, so that two amounts of it have no simple sum. */
+    public val isLogarithmic: Boolean = false,
 )
 
 /**

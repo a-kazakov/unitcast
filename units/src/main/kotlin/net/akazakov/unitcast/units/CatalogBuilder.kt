@@ -5,11 +5,12 @@ import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
 import java.math.BigDecimal
 import java.text.Normalizer
 
 /** Turns the data files into units, their definitions and their spellings by priority. */
-internal class CatalogBuilder(private val file: UnitFile, currencyCodes: List<String>) {
+internal class CatalogBuilder(private val file: UnitFile, currencies: CurrencyFile) {
     private val entries = LinkedHashMap<String, Entry>()
 
     /** Spellings by priority. A unit exists when all sizes are known, so until then they know its id only. */
@@ -20,11 +21,14 @@ internal class CatalogBuilder(private val file: UnitFile, currencyCodes: List<St
     val spellings: List<UnitSpelling>
 
     init {
+        file.firstForms.forEach { line -> line.forms.forEach { addForm(it, line.id, isOnlyMeaning = false) } }
         file.units.forEach(::addUnit)
+        currencies.codes.forEach(::addCurrency)
+        currencies.lines.forEach { line -> line.forms.forEach { addForm(it, line.code) } }
         file.units.forEach { line -> line.prefixes.forEach { addPrefixed(line, it) } }
-        currencyCodes.filter { it !in entries }.forEach(::addCurrency)
         file.aliases.forEach { alias -> alias.forms.forEach { addForm(it, alias.id) } }
         file.compounds.forEach(::addCompound)
+        file.units.forEach(::addBinaryReadings)
         definitions = define()
         definitions.values.forEach(::addAverage)
         spellings = drafts.map { it(definitions) }
@@ -44,7 +48,7 @@ internal class CatalogBuilder(private val file: UnitFile, currencyCodes: List<St
         }
 
         /** The calendar knows weeks and centuries, but no thousandth of them. */
-        val traits = if (prefix == null) line.traits else Traits(line.traits.turning, days = null, months = null)
+        val traits = if (prefix == null) line.traits else line.traits.copy(days = null, months = null)
     }
 
     private fun addUnit(line: UnitLine) {
@@ -53,8 +57,9 @@ internal class CatalogBuilder(private val file: UnitFile, currencyCodes: List<St
         line.forms.forEach { addForm(it, line.id) }
     }
 
-    private fun addForm(form: UnitForm, id: String) {
-        takenForms += plain(form.text)
+    /** If this [isOnlyMeaning] of the form, no unit with a prefix gets it. */
+    private fun addForm(form: UnitForm, id: String, isOnlyMeaning: Boolean = form.writtenAfter) {
+        if (isOnlyMeaning) takenForms += plain(form.text)
         drafts += { units ->
             UnitSpelling(
                 form.text,
@@ -62,6 +67,7 @@ internal class CatalogBuilder(private val file: UnitFile, currencyCodes: List<St
                 form.caseSensitive,
                 form.writtenBefore,
                 setOfNotNull(form.region),
+                form.writtenAfter,
             )
         }
     }
@@ -82,12 +88,24 @@ internal class CatalogBuilder(private val file: UnitFile, currencyCodes: List<St
         line.forms.filter { it.takesPrefixSymbols }
             .map { prefix.symbol + it.text }
             .filter { plain(it) !in takenForms }
-            .forEach { addSpelling(it, id, caseSensitive = true) }
+            .forEach { addSpelling(it, id, caseSensitive = true, prefix.standing) }
+    }
+
+    /** `KB` is a kilobyte, but many people mean a kibibyte. */
+    private fun addBinaryReadings(line: UnitLine) {
+        line.forms.filter { it.hasBinaryReadings }.forEach { form ->
+            line.prefixes.forEach { prefix ->
+                prefix.decimalSymbol?.let {
+                    addSpelling(it + form.text, prefix.word + line.id, caseSensitive = true, Standing.Second)
+                }
+            }
+        }
     }
 
     private fun addCurrency(code: String) {
         entries[code] = Entry(UnitLine(listOf(code, code, code, code, "S", RATE, "-", "")), prefix = null)
         addSpelling(code, code)
+        addForm(UnitForm("<$code"), code)
     }
 
     private fun addCompound(line: CompoundLine) {
@@ -99,9 +117,16 @@ internal class CatalogBuilder(private val file: UnitFile, currencyCodes: List<St
         }
     }
 
-    private fun addSpelling(text: String, id: String, caseSensitive: Boolean = false) {
+    private fun addSpelling(
+        text: String,
+        id: String,
+        caseSensitive: Boolean = false,
+        standing: Standing = Standing.Usual,
+    ) {
         takenForms += plain(text)
-        drafts += { units -> UnitSpelling(text, UnitReading(units.getValue(id).unit), caseSensitive) }
+        drafts += { units ->
+            UnitSpelling(text, UnitReading(units.getValue(id).unit), caseSensitive, standing = standing)
+        }
     }
 
     /** Gives every unit its size, and its place in the order of sizes. */

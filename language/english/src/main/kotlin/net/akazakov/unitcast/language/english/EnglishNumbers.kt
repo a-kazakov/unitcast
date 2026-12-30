@@ -40,21 +40,14 @@ internal val englishNumberWords: List<NumberWord> =
 
 private fun word(text: String, value: Long, kind: NumberWordKind) = NumberWord(text, value.toBigDecimal(), kind)
 
-/** Only `k` is clear on its own. The other letters are also units, so they need a unit before the number. */
+/** Only `k` is clear on its own. The others may also be units. */
 internal val englishNumberSuffixes: List<NumberSuffix> =
-    listOf(
-        suffix("k", THOUSAND, needsUnitBefore = false),
-        suffix("K", THOUSAND),
-        suffix("M", MILLION),
-        suffix("m", MILLION),
-        suffix("B", BILLION),
-        suffix("b", BILLION),
-        suffix("bn", BILLION),
-        suffix("T", TRILLION),
-    )
+    listOf(NumberSuffix("k", BigDecimal.valueOf(THOUSAND), standsAlone = true)) +
+        suffixes(MILLION, "m", "mm", "mn", "mln", "mil") +
+        suffixes(BILLION, "b", "bn", "bln") +
+        suffixes(TRILLION, "t", "tn", "trn")
 
-private fun suffix(text: String, factor: Long, needsUnitBefore: Boolean = true) =
-    NumberSuffix(text, BigDecimal.valueOf(factor), needsUnitBefore)
+private fun suffixes(factor: Long, vararg texts: String) = texts.map { NumberSuffix(it, BigDecimal.valueOf(factor)) }
 
 internal val englishNumberSyntax: NumberSyntax =
     NumberSyntax(exponentMarks = listOf('e', 'E'), radixPrefixes = mapOf('x' to 16, 'b' to 2, 'o' to 8))

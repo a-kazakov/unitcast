@@ -57,8 +57,8 @@ class PreferencesTest {
             val words = before.mapNotNull { it.key }.distinct().mapNotNull(::wordOf)
             engine.targetsAmong(words.asSequence(), request).toList().mapNotNull { word ->
                 offered++
-                val after = answer("$query ${word.text}")?.answers.orEmpty().map { it.text }
-                val expected = before.first { it.key == word.key }.text
+                val after = answer("$query ${word.text}")?.answers.orEmpty().map { it.key to it.number }
+                val expected = before.first { it.key == word.key }.let { it.key to it.number }
                 if (after == listOf(expected)) null else "`$query ${word.text}` is $after, not $expected"
             }
         }

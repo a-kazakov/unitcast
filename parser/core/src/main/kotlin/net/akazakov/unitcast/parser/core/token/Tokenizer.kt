@@ -36,11 +36,15 @@ internal class TokenList(
     }
 }
 
-/** Splits a text into tokens. It knows no word; [isFunctionName] tells it where commas separate arguments. */
+/**
+ * Splits a text into tokens. It knows no word: [isFunctionName] tells it where commas separate arguments, and
+ * [isAbbreviation] which words a dot belongs to, so that it does not begin the number after them.
+ */
 internal class Tokenizer(
     private val syntax: NumberSyntax,
     private val ignoredEndings: Set<String>,
     private val isFunctionName: (String) -> Boolean,
+    private val isAbbreviation: (String) -> Boolean,
 ) {
     fun tokenize(text: String, locale: LocaleData): TokenList = Run(text, NumberScanner(text, locale, syntax)).readAll()
 
@@ -65,12 +69,21 @@ internal class Tokenizer(
         private fun readToken(start: Int, spaceBefore: Boolean) {
             val code = text.codePointAt(start)
             when {
-                numbers.startsAt(start) -> readNumber(start, spaceBefore)
+                numbers.startsAt(start) && !(text[start] == '.' && isAfterAbbreviation(start)) -> readNumber(
+                    start,
+                    spaceBefore,
+                )
+
                 code in SUPERSCRIPTS -> readSuperscript(start, spaceBefore)
+
                 Character.isLetter(code) -> readWord(start, spaceBefore)
+
                 else -> readSign(start, spaceBefore)
             }
         }
+
+        private fun isAfterAbbreviation(dot: Int): Boolean =
+            tokens.lastOrNull().let { it is Token.Word && it.span.end == dot && isAbbreviation(it.text) }
 
         private fun finish(): TokenList {
             while (tokens.lastOrNull().let { it is Token.Symbol && it.text in ignoredEndings }) {

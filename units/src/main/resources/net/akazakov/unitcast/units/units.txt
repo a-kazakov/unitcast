@@ -11,11 +11,29 @@
 #        the amount plus s, times f.
 # traits: joined by `+`, `-` = none. Prefixes: `si`, `bin` (binary), `big` (kilo and above). Turns: `angle` and
 #        `cycle`, see `Turning`. Length in the calendar: `days:n`, `months:n`; prefixed units do not have it.
-# forms: comma separated. `!x` = case-sensitive; `$x` = written before the number; `+x` = also takes the prefix words;
-#        `~x` = case-sensitive symbol that takes the prefix symbols; `x@GB` = goes first in region GB
+#        `log` = a logarithmic scale, whose amounts cannot be added.
+# forms: comma separated. `!x` = case-sensitive; `$x` = before or after the number; `<x` = only before it;
+#        `+x` = also takes the prefix words; `~x` = case-sensitive symbol that takes the prefix symbols;
+#        `%x` = like `~x`, and the symbols of the decimal prefixes can also mean the binary ones;
+#        `x@GB` = goes first in region GB
+# A form in another case still means the unit, but a form in exactly the case of the query goes first.
 #
 # `+id | forms`: more forms of a unit, which may have a prefix. All of them go after the forms of the units.
+# `*id | forms`: the same, but they go before the forms of the units.
 # `>count and factors | forms`: a spelling for a product of units; `=x` marks the one that answers show
+# --- the usual readings of abbreviations that would mean something rarer first
+*celsius|!c
+*kilobyte|!kb
+*milliampere-hour|!mah
+*milliampere|!ma
+*milliwatt|!mw
+*megawatt|!Mw
+*millivolt|!mv
+*millifarad|!mf
+*millicoulomb|!mc
+*millisievert|!msv
+*milligray|!mgy
+*millicurie|!mci
 # --- second readings of abbreviations that people use for two units; the usual one is with its unit
 +nautical-mile|!nm,!NM
 +gram|gr
@@ -25,7 +43,6 @@
 +kiloton-of-tnt|!kt
 +celsius|deg,°,degree,degrees
 +fahrenheit|deg,°,degree,degrees
-+CNY|$¥
 # --- length
 meter|meter|meters|m|L|1|si|~m,+metre,+metres
 mile|mile|miles|mi|L|5280*foot|-|mi
@@ -189,10 +206,10 @@ pascal|pascal|pascals|Pa|M L^-1 T^-2|1|si|~Pa
 bar|bar|bars|bar|M L^-1 T^-2|100000|si|~bar
 atmosphere|atmosphere|atmospheres|atm|M L^-1 T^-2|101325|-|atm
 torr|torr|torr|Torr|M L^-1 T^-2|101325/760|-|
-millimeter-mercury|millimeter-mercury|millimeters-mercury|mmHg|M L^-1 T^-2|133.322387415|-|mmHg
-inch-mercury|inch-mercury|inches-mercury|inHg|M L^-1 T^-2|25.4*133.322387415|-|inHg
+millimeter-mercury|millimeter-mercury|millimeters-mercury|mmHg|M L^-1 T^-2|133.322387415|-|mmHg,mm Hg
+inch-mercury|inch-mercury|inches-mercury|inHg|M L^-1 T^-2|25.4*133.322387415|-|inHg,in Hg
 # --- data
-byte|byte|bytes|B|B|8|big+bin|~B
+byte|byte|bytes|B|B|8|big+bin|%B
 bit|bit|bits|bit|B|1|big+bin|~b,~bit
 # --- frequency, flow, angle and other dimensionless
 hertz|hertz|hertz|Hz|T^-1|1|si+cycle|~Hz
@@ -240,34 +257,11 @@ user|user|users||user|1|-|
 item|item|items||item|1|-|
 token|token|tokens||token|1|-|
 piece|piece|pieces||piece|1|-|
-# --- money: the display is the code; the other currencies are in currencies.txt
-USD|USD|USD|USD|S|rate|-|$$,$US$,dollar,dollars,US dollar,US dollars,buck,bucks
-CAD|CAD|CAD|CAD|S|rate|-|$$@CA,$CA$,$C$,dollar@CA,dollars@CA,canadian dollar,canadian dollars
-AUD|AUD|AUD|AUD|S|rate|-|$$@AU,$A$,$AU$,dollar@AU,dollars@AU,australian dollar,australian dollars
-NZD|NZD|NZD|NZD|S|rate|-|$$@NZ,$NZ$,dollar@NZ,dollars@NZ,new zealand dollar,new zealand dollars
-SGD|SGD|SGD|SGD|S|rate|-|$$@SG,$S$,$SG$,dollar@SG,dollars@SG,singapore dollar,singapore dollars
-HKD|HKD|HKD|HKD|S|rate|-|$$@HK,$HK$,dollar@HK,dollars@HK,hong kong dollar,hong kong dollars
-US-cent|US cent|US cents|¢|S|1/100*USD|-|cent,cents
-EUR|EUR|EUR|EUR|S|rate|-|$€,euro,euros
-GBP|GBP|GBP|GBP|S|rate|-|$£,pound,pounds,quid,pound sterling,pounds sterling
-JPY|JPY|JPY|JPY|S|rate|-|$¥,yen,japanese yen
-INR|INR|INR|INR|S|rate|-|$₹,indian rupee,indian rupees
-KRW|KRW|KRW|KRW|S|rate|-|$₩,korean won
-CHF|CHF|CHF|CHF|S|rate|-|swiss franc,swiss francs
-SEK|SEK|SEK|SEK|S|rate|-|swedish krona,swedish kronor
-VND|VND|VND|VND|S|rate|-|vietnamese dong
-IRR|IRR|IRR|IRR|S|rate|-|iranian rial,iranian rials
-KWD|KWD|KWD|KWD|S|rate|-|kuwaiti dinar,kuwaiti dinars
-DEM|DEM|DEM|DEM|S|rate|-|deutsche mark,deutsche marks
-MXN|MXN|MXN|MXN|S|rate|-|mexican peso,mexican pesos
-CZK|CZK|CZK|CZK|S|rate|-|czech koruna,czech korunas
-PLN|PLN|PLN|PLN|S|rate|-|polish zloty
-HUF|HUF|HUF|HUF|S|rate|-|hungarian forint,hungarian forints
-BTC|BTC|BTC|BTC|S|rate|-|$₿,bitcoin,bitcoins
+decibel|decibel|decibels|dB|level|1|log|!dB
+# --- parts of a currency; the currencies are in currencies.txt
+US-cent|US cent|US cents|¢|S|1/100*USD|-|$¢,cent,cents
 satoshi|satoshi|satoshis||S|1e-8*BTC|-|
-ETH|ETH|ETH|ETH|S|rate|-|ethereum
 gwei|gwei|gwei||S|1e-9*ETH|-|
-DOGE|DOGE|DOGE|DOGE|S|rate|-|dogecoin
 # --- compound spellings: `>` count and written factors | forms
 >mile/hour|=mph
 >kilometer/hour|kph,kmh
@@ -282,14 +276,22 @@ DOGE|DOGE|DOGE|DOGE|S|rate|-|dogecoin
 >pound-force/inch^2|=psi
 >kip/inch^2|=ksi
 >foot^2|sqft
+>meter^2|sqm
+>kilometer^2|sqkm
+>mile^2|sqmi
+>yard^2|sqyd
+>inch^2|sqin
+>meter^3|cum
 >centimeter^3|cc
 >microgram|mcg
 >1000 USD|grand
->megabyte|mb
->millibar|mb,mbar
->kilobyte|KB,kb
->gigabyte|gb
->terabyte|tb
+>megabyte|!mb
+>millibar|!mb,mbar
+>megabar|!Mb
+>kilobyte|!KB
+>kilobit|!Kb
+>gigabyte|!gb
+>terabyte|!tb
 >bit/second|=bps
 >kilobit/second|=kbps
 >megabit/second|!=Mbps,mbps

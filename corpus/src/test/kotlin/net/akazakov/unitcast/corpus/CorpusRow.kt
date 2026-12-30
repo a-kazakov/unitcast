@@ -15,6 +15,9 @@ internal class CorpusRow(fields: Map<String, String>) {
     /** The expected error, or `null`. */
     val error: String? = fields["error"].takeIf { fields["expect"] == "error" }
 
+    /** The ids of the units that each ambiguous word is offered with, best first, or `null` if the row does not say. */
+    val readings: String? = fields["readings"]
+
     init {
         require((parsed == null) != (error == null)) { "$id expects neither a value nor an error" }
     }

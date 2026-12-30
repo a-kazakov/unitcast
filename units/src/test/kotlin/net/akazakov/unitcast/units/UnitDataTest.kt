@@ -16,7 +16,10 @@ class UnitDataTest {
     @Test
     fun `every id is used once`() {
         assertEquals(emptyList<String>(), repeated(lines.map { it.id }))
-        assertEquals(emptyList<String>(), repeated(contentLines(resource("currencies.txt")).flatMap { it.split(" ") }))
+        assertEquals(
+            emptyList<String>(),
+            repeated(lines.map { it.id } + CurrencyFile(resource("currencies.txt")).codes),
+        )
         assertTrue(definitions.size > 900) { "only ${definitions.size} units" }
     }
 

@@ -69,8 +69,8 @@ internal object InventedLanguage : LanguagePack {
             )
     override val numberSuffixes: List<NumberSuffix> =
         listOf(
-            NumberSuffix("k", BigDecimal(1000), needsUnitBefore = false),
-            NumberSuffix("M", BigDecimal(1_000_000), needsUnitBefore = true),
+            NumberSuffix("k", BigDecimal(1000), standsAlone = true),
+            NumberSuffix("M", BigDecimal(1_000_000)),
         )
     override val numberSyntax: NumberSyntax = NumberSyntax(listOf('e'), mapOf('x' to 16))
     override val calendar: CalendarWords =

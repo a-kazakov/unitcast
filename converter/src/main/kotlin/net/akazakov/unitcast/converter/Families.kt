@@ -11,6 +11,7 @@ import net.akazakov.unitcast.units.key
 internal class Candidate(val unit: UnitExpression) {
     val key: String = unit.key()
     val dimension: Dimension = unit.dimension()
+    val isCurrency: Boolean get() = unit.factors.any { UnitData.definitionOf(it.unit).scale.currency != null }
 }
 
 /** Units for the same kind of thing in [columns]: metric, US and other ones. */
@@ -49,8 +50,9 @@ internal object Families {
     private val pairs: List<Pair<String, String>> =
         readLines("partners.txt").map { it.substringBefore(' ') to it.substringAfter(' ') }
 
-    val money: List<Candidate> = all.first { it.columnOf("USD") >= 0 }.members
-    val time: Family = checkNotNull(all.find { it.columnOf("second") >= 0 })
+    /** The currencies that stand for another one in a compound unit. */
+    val money: List<Candidate> = all.first { family -> family.members.any { it.isCurrency } }.members
+    val time: Family = all.first { family -> family.members.any { it.dimension == UnitData.catalog.duration } }
 
     /** The family for a [unit], which may be unknown, of this [dimension]. The file explains the choice. */
     fun of(unit: Candidate?, dimension: Dimension): Family? {

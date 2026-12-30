@@ -80,7 +80,7 @@ internal class Search(
             val isNumberPart = tokens[index] is Token.Superscript ||
                 state.operatorEnd(index, Operator.Power) != null ||
                 state.words.find<WordUse.PowerSuffix, Int>(index) { it.exponent } != null ||
-                state.suffixes.suffixAt(index) != null
+                state.suffixes.suffixAloneAt(index) != null
             return when {
                 isNumberPart -> Follower.NumberPart
                 Operator.entries.any { state.operatorEnd(index, it) != null } -> Follower.Operator

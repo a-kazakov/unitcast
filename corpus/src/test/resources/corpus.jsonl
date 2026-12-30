@@ -1526,7 +1526,7 @@
 {"id": "48-25", "domain": "cloud and token prices", "query": "5 USD/GB + 3 USD/h", "expect": "error", "error": "incompatible_units", "note": "storage price plus server price"}
 {"id": "48-26", "domain": "cloud and token prices", "query": "$100 at $0/GB", "expect": "error", "error": "division_by_zero", "note": "free storage: unlimited data"}
 {"id": "48-27", "domain": "cloud and token prices", "query": "10 TB at", "expect": "error", "error": "incomplete", "note": "price missing"}
-{"id": "48-28", "domain": "cloud and token prices", "query": "10 TB in S3 at 0.023 USD/GB", "expect": "error", "error": "unknown_word", "note": "service names are extra words"}
+{"id": "48-28", "domain": "cloud and token prices", "query": "10 TB in S3 at 0.023 USD/GB", "expect": "error", "error": "syntax", "note": "service names are extra words; the letter alone is seconds"}
 {"id": "48-29", "domain": "cloud and token prices", "query": "$0.0.9/GB * 10 GB", "expect": "error", "error": "invalid_number", "note": "stray decimal point in a price"}
 {"id": "48-30", "domain": "cloud and token prices", "query": "3($0.096 + $0.01)", "expect": "error", "error": "missing_operator", "note": "a number directly before a parenthesis"}
 {"id": "48-31", "domain": "cloud and token prices", "query": "$3 / 1000000 tokens * 45000 tokens", "expect": "ok", "parsed": "3 USD ÷ 1000000 tokens × 45000 tokens", "value": "0.135", "unit": "USD", "note": "token is a counted unit"}
@@ -1667,7 +1667,7 @@
 {"id": "52-27", "domain": "particle energies", "query": "511 keV / 938.272 MeV in %", "expect": "ok", "parsed": "511 kiloelectronvolts ÷ 938.272 megaelectronvolts → %", "value": "0.0544618191739709", "unit": "%", "note": "mass ratio written as energies"}
 {"id": "52-28", "domain": "particle energies", "query": "20% off 5 MeV", "expect": "ok", "parsed": "5 megaelectronvolts − 20% × 5 megaelectronvolts", "value": "4", "unit": "MeV", "note": "discount on an energy"}
 {"id": "52-29", "domain": "particle energies", "query": "511 keV in kg", "expect": "error", "error": "incompatible_units", "note": "energy is not mass without c^2"}
-{"id": "52-30", "domain": "particle energies", "query": "2 eV in nm", "expect": "error", "error": "incompatible_units", "note": "photon wavelength needs a physical law, not a unit"}
+{"id": "52-30", "domain": "particle energies", "query": "2 eV in nm", "expect": "ok", "parsed": "2 electronvolts → newton-meters", "value": "3.204353268e-19", "unit": "N*m", "note": "the units say which case is meant; a photon wavelength would need a physical law"}
 {"id": "52-31", "domain": "particle energies", "query": "13.6 eV in kelvin", "expect": "error", "error": "incompatible_units", "note": "needs the Boltzmann constant"}
 {"id": "52-32", "domain": "particle energies", "query": "5 MeV + 3 V", "expect": "error", "error": "incompatible_units", "note": "energy plus voltage"}
 {"id": "52-33", "domain": "particle energies", "query": "1 MeV in MeV/s", "expect": "error", "error": "incompatible_units", "note": "energy against power"}
@@ -2663,8 +2663,8 @@
 {"id": "90-12", "domain": "refusals", "query": "pixel density of a 6.1 in screen", "expect": "error", "error": "unknown_word", "note": "screen density: resolution is not given either"}
 {"id": "90-13", "domain": "refusals", "query": "moles in 18 g of water", "expect": "error", "error": "unknown_word", "note": "chemistry: needs molar masses"}
 {"id": "90-14", "domain": "refusals", "query": "molar mass of NaCl in g", "expect": "error", "error": "unknown_word", "note": "chemistry: needs a periodic table"}
-{"id": "90-15", "domain": "refusals", "query": "60 dB + 60 dB", "expect": "error", "error": "unknown_word", "note": "decibels: the scale is logarithmic; neither 120 nor 63 is shown"}
-{"id": "90-16", "domain": "refusals", "query": "70 decibels + 3 decibels", "expect": "error", "error": "unknown_word", "note": "decibels in full words"}
+{"id": "90-15", "domain": "refusals", "query": "60 dB + 60 dB", "expect": "error", "error": "out_of_domain", "note": "decibels: the scale is logarithmic; neither 120 nor 63 is shown"}
+{"id": "90-16", "domain": "refusals", "query": "70 decibels + 3 decibels", "expect": "error", "error": "out_of_domain", "note": "decibels in full words"}
 {"id": "90-17", "domain": "refusals", "query": "pressure at 30 m depth in bar", "expect": "error", "error": "unknown_word", "note": "pressure at depth: needs water density"}
 {"id": "90-18", "domain": "refusals", "query": "water pressure 100 ft down in psi", "expect": "error", "error": "unknown_word", "note": "pressure at depth: needs physics beyond units"}
 {"id": "90-19", "domain": "refusals", "query": "5 football fields in meters", "expect": "error", "error": "unknown_word", "note": "objects as units: a field is not a unit"}
@@ -2683,12 +2683,12 @@
 {"id": "91-12", "domain": "everyday queries", "query": "20 SG$", "expect": "ok", "parsed": "20 SGD", "value": "15.37639729166289", "unit": "USD", "note": "a dollar with a country prefix"}
 {"id": "91-13", "domain": "everyday queries", "query": "20 nm", "expect": "ok", "parsed": "20 nanometers", "value": "20", "unit": "nanometer", "note": "nautical miles are the second reading"}
 {"id": "91-14", "domain": "everyday queries", "query": "20 nm in km", "expect": "ok", "parsed": "20 nanometers → kilometers", "value": "0.00000000002", "unit": "km", "note": "the first reading that fits"}
-{"id": "91-15", "domain": "everyday queries", "query": "(20 EUR +10 usd)/mo", "expect": "ok", "parsed": "(20 EUR + 10 USD)/30.436875 days", "value": "31.33155263220374", "unit": "USD/month", "note": "a unit after a parenthesis divides the whole value"}
+{"id": "91-15", "domain": "everyday queries", "query": "(20 EUR +10 usd)/mo", "expect": "ok", "parsed": "(20 EUR + 10 USD)/30.436875 days", "value": "29.3757826", "unit": "EUR/month", "note": "a unit after a parenthesis divides the whole value"}
 {"id": "91-16", "domain": "everyday queries", "query": "(20 USD + 10 eur)/day", "expect": "ok", "parsed": "(20 USD + 10 EUR)/day", "value": "30.66577631610187", "unit": "USD/day", "note": "a unit after a parenthesis divides the whole value"}
 {"id": "91-17", "domain": "everyday queries", "query": "(20 USD + 10 eur) per day", "expect": "ok", "parsed": "(20 USD + 10 EUR)/day", "value": "30.66577631610187", "unit": "USD/day", "note": "per works like the slash"}
 {"id": "91-18", "domain": "everyday queries", "query": "300 usd / 2 / mo", "expect": "ok", "parsed": "(300 USD ÷ 2)/30.436875 days", "value": "150", "unit": "USD/month", "note": "divides from left to right"}
-{"id": "91-19", "domain": "everyday queries", "query": "(20 EUR +10 usd)/mo over 3 months", "expect": "ok", "parsed": "(20 EUR + 10 USD)/30.436875 days × 91.310625 days", "value": "93.99465789661122", "unit": "USD", "note": "over cancels the month"}
-{"id": "91-20", "domain": "everyday queries", "query": "(20 EUR +10 usd)/mo in 3 months", "expect": "ok", "parsed": "(20 EUR + 10 USD)/30.436875 days × 91.310625 days", "value": "93.99465789661122", "unit": "USD", "note": "in before a number with a unit cancels the month"}
+{"id": "91-19", "domain": "everyday queries", "query": "(20 EUR +10 usd)/mo over 3 months", "expect": "ok", "parsed": "(20 EUR + 10 USD)/30.436875 days × 91.310625 days", "value": "88.1273478", "unit": "EUR", "note": "over cancels the month"}
+{"id": "91-20", "domain": "everyday queries", "query": "(20 EUR +10 usd)/mo in 3 months", "expect": "ok", "parsed": "(20 EUR + 10 USD)/30.436875 days × 91.310625 days", "value": "88.1273478", "unit": "EUR", "note": "in before a number with a unit cancels the month"}
 {"id": "91-21", "domain": "everyday queries", "query": "10 km in 45 minutes", "expect": "ok", "parsed": "10 kilometers ÷ 45 minutes", "value": "13.333333333333333333", "unit": "km/h", "note": "in divides if nothing cancels"}
 {"id": "91-22", "domain": "everyday queries", "query": "300 miles over 5 hours", "expect": "ok", "parsed": "300 miles ÷ 5 hours", "value": "60", "unit": "mile/hour", "note": "over divides if nothing cancels"}
 {"id": "91-23", "domain": "everyday queries", "query": "30 usd/mo over 3 months", "expect": "ok", "parsed": "30 USD/30.436875 days × 91.310625 days", "value": "90", "unit": "USD", "note": "over cancels the month"}
@@ -2712,3 +2712,206 @@
 {"id": "91-41", "domain": "everyday queries", "query": "(20 EUR + 10 usd)/mo eur/mo", "expect": "ok", "parsed": "(20 EUR + 10 USD)/30.436875 days → EUR/month (30.436875 days)", "value": "29.3757826", "unit": "EUR/month", "note": "a target without a word"}
 {"id": "91-42", "domain": "everyday queries", "query": "5 ft 3 in", "expect": "ok", "parsed": "5 feet + 3 inches", "value": "63", "unit": "inch", "note": "neighbours with numbers still add up"}
 {"id": "91-43", "domain": "everyday queries", "query": "5 km kg", "expect": "error", "error": "syntax", "note": "a unit of another dimension is no target"}
+{"id": "92-01", "domain": "currency spellings", "query": "₹10", "expect": "ok", "parsed": "10 INR", "value": "10", "unit": "INR", "note": "the sign before the number"}
+{"id": "92-02", "domain": "currency spellings", "query": "10₺", "expect": "ok", "parsed": "10 TRY", "value": "10", "unit": "TRY", "note": "the sign of a currency"}
+{"id": "92-03", "domain": "currency spellings", "query": "10฿", "expect": "ok", "parsed": "10 THB", "value": "10", "unit": "THB", "note": "the sign of a currency"}
+{"id": "92-04", "domain": "currency spellings", "query": "10₪", "expect": "ok", "parsed": "10 ILS", "value": "10", "unit": "ILS", "note": "the sign of a currency"}
+{"id": "92-05", "domain": "currency spellings", "query": "10₱", "expect": "ok", "parsed": "10 PHP", "value": "10", "unit": "PHP", "note": "the sign of a currency"}
+{"id": "92-06", "domain": "currency spellings", "query": "10₽", "expect": "ok", "parsed": "10 RUB", "value": "10", "unit": "RUB", "note": "the sign of a currency"}
+{"id": "92-07", "domain": "currency spellings", "query": "10₦", "expect": "ok", "parsed": "10 NGN", "value": "10", "unit": "NGN", "note": "the sign of a currency"}
+{"id": "92-08", "domain": "currency spellings", "query": "10৳", "expect": "ok", "parsed": "10 BDT", "value": "10", "unit": "BDT", "note": "the sign of a currency"}
+{"id": "92-09", "domain": "currency spellings", "query": "10₫", "expect": "ok", "parsed": "10 VND", "value": "10", "unit": "VND", "note": "the sign of a currency"}
+{"id": "92-10", "domain": "currency spellings", "query": "10₴", "expect": "ok", "parsed": "10 UAH", "value": "10", "unit": "UAH", "note": "the sign of a currency"}
+{"id": "92-11", "domain": "currency spellings", "query": "10₵", "expect": "ok", "parsed": "10 GHS", "value": "10", "unit": "GHS", "note": "the sign of a currency"}
+{"id": "92-12", "domain": "currency spellings", "query": "10₸", "expect": "ok", "parsed": "10 KZT", "value": "10", "unit": "KZT", "note": "the sign of a currency"}
+{"id": "92-13", "domain": "currency spellings", "query": "10៛", "expect": "ok", "parsed": "10 KHR", "value": "10", "unit": "KHR", "note": "the sign of a currency"}
+{"id": "92-14", "domain": "currency spellings", "query": "10₼", "expect": "ok", "parsed": "10 AZN", "value": "10", "unit": "AZN", "note": "the sign of a currency"}
+{"id": "92-15", "domain": "currency spellings", "query": "10₭", "expect": "ok", "parsed": "10 LAK", "value": "10", "unit": "LAK", "note": "the sign of a currency"}
+{"id": "92-16", "domain": "currency spellings", "query": "10₲", "expect": "ok", "parsed": "10 PYG", "value": "10", "unit": "PYG", "note": "the sign of a currency"}
+{"id": "92-17", "domain": "currency spellings", "query": "10₡", "expect": "ok", "parsed": "10 CRC", "value": "10", "unit": "CRC", "note": "the sign of a currency"}
+{"id": "92-18", "domain": "currency spellings", "query": "10₾", "expect": "ok", "parsed": "10 GEL", "value": "10", "unit": "GEL", "note": "the sign of a currency"}
+{"id": "92-19", "domain": "currency spellings", "query": "10₮", "expect": "ok", "parsed": "10 MNT", "value": "10", "unit": "MNT", "note": "the sign of a currency"}
+{"id": "92-20", "domain": "currency spellings", "query": "10֏", "expect": "ok", "parsed": "10 AMD", "value": "10", "unit": "AMD", "note": "the sign of a currency"}
+{"id": "92-21", "domain": "currency spellings", "query": "10¢", "expect": "ok", "parsed": "10 US cents", "value": "0.1", "unit": "USD", "note": "a cent has a sign too"}
+{"id": "92-22", "domain": "currency spellings", "query": "50rm", "expect": "ok", "parsed": "50 MYR", "value": "50", "unit": "MYR", "note": "the abbreviation on price tags"}
+{"id": "92-23", "domain": "currency spellings", "query": "RM 50", "expect": "ok", "parsed": "50 MYR", "value": "50", "unit": "MYR", "note": "the abbreviation on price tags, before the number"}
+{"id": "92-24", "domain": "currency spellings", "query": "Rp 10", "expect": "ok", "parsed": "10 IDR", "value": "10", "unit": "IDR", "note": "the abbreviation on price tags"}
+{"id": "92-25", "domain": "currency spellings", "query": "10 R$", "expect": "ok", "parsed": "10 BRL", "value": "10", "unit": "BRL", "note": "the abbreviation on price tags"}
+{"id": "92-26", "domain": "currency spellings", "query": "10 zł", "expect": "ok", "parsed": "10 PLN", "value": "10", "unit": "PLN", "note": "the abbreviation on price tags"}
+{"id": "92-27", "domain": "currency spellings", "query": "10 Kč", "expect": "ok", "parsed": "10 CZK", "value": "10", "unit": "CZK", "note": "the abbreviation on price tags"}
+{"id": "92-28", "domain": "currency spellings", "query": "10 kr", "expect": "ok", "parsed": "10 SEK", "value": "10", "unit": "SEK", "note": "shared: the most used currency goes first"}
+{"id": "92-29", "domain": "currency spellings", "query": "NT$10", "expect": "ok", "parsed": "10 TWD", "value": "10", "unit": "TWD", "note": "the abbreviation on price tags"}
+{"id": "92-30", "domain": "currency spellings", "query": "MX$10", "expect": "ok", "parsed": "10 MXN", "value": "10", "unit": "MXN", "note": "the abbreviation on price tags"}
+{"id": "92-31", "domain": "currency spellings", "query": "10 руб", "expect": "ok", "parsed": "10 RUB", "value": "10", "unit": "RUB", "note": "the abbreviation on price tags"}
+{"id": "92-32", "domain": "currency spellings", "query": "10 元", "expect": "ok", "parsed": "10 CNY", "value": "10", "unit": "CNY", "note": "shared: the most used currency goes first"}
+{"id": "92-33", "domain": "currency spellings", "query": "10 円", "expect": "ok", "parsed": "10 JPY", "value": "10", "unit": "JPY", "note": "the abbreviation on price tags"}
+{"id": "92-34", "domain": "currency spellings", "query": "R 10", "expect": "ok", "parsed": "10 ZAR", "value": "10", "unit": "ZAR", "note": "R means a currency only before the number"}
+{"id": "92-35", "domain": "currency spellings", "query": "S/10", "expect": "ok", "parsed": "10 PEN", "value": "10", "unit": "PEN", "note": "the slash is a part of the sign"}
+{"id": "92-36", "domain": "currency spellings", "query": "Rs.500", "expect": "ok", "parsed": "500 INR", "value": "500", "unit": "INR", "note": "the dot belongs to the abbreviation, not to the number"}
+{"id": "92-37", "domain": "currency spellings", "query": "10 rs", "expect": "ok", "parsed": "10 INR", "value": "10", "unit": "INR", "note": "rupees in lower case"}
+{"id": "92-38", "domain": "currency spellings", "query": "10 ringgit", "expect": "ok", "parsed": "10 MYR", "value": "10", "unit": "MYR", "note": "the short name"}
+{"id": "92-39", "domain": "currency spellings", "query": "10 baht", "expect": "ok", "parsed": "10 THB", "value": "10", "unit": "THB", "note": "the short name"}
+{"id": "92-40", "domain": "currency spellings", "query": "10 dong", "expect": "ok", "parsed": "10 VND", "value": "10", "unit": "VND", "note": "the short name"}
+{"id": "92-41", "domain": "currency spellings", "query": "10 rupiah", "expect": "ok", "parsed": "10 IDR", "value": "10", "unit": "IDR", "note": "the short name"}
+{"id": "92-42", "domain": "currency spellings", "query": "10 ruble", "expect": "ok", "parsed": "10 RUB", "value": "10", "unit": "RUB", "note": "the short name"}
+{"id": "92-43", "domain": "currency spellings", "query": "10 roubles", "expect": "ok", "parsed": "10 RUB", "value": "10", "unit": "RUB", "note": "the short name"}
+{"id": "92-44", "domain": "currency spellings", "query": "10 tenge", "expect": "ok", "parsed": "10 KZT", "value": "10", "unit": "KZT", "note": "the short name"}
+{"id": "92-45", "domain": "currency spellings", "query": "10 lira", "expect": "ok", "parsed": "10 TRY", "value": "10", "unit": "TRY", "note": "the short name"}
+{"id": "92-46", "domain": "currency spellings", "query": "10 zloty", "expect": "ok", "parsed": "10 PLN", "value": "10", "unit": "PLN", "note": "the short name"}
+{"id": "92-47", "domain": "currency spellings", "query": "10 shekels", "expect": "ok", "parsed": "10 ILS", "value": "10", "unit": "ILS", "note": "the short name"}
+{"id": "92-48", "domain": "currency spellings", "query": "10 pesos", "expect": "ok", "parsed": "10 MXN", "value": "10", "unit": "MXN", "note": "the short name"}
+{"id": "92-49", "domain": "currency spellings", "query": "10 won", "expect": "ok", "parsed": "10 KRW", "value": "10", "unit": "KRW", "note": "the short name"}
+{"id": "92-50", "domain": "currency spellings", "query": "10 krona", "expect": "ok", "parsed": "10 SEK", "value": "10", "unit": "SEK", "note": "the short name"}
+{"id": "92-51", "domain": "currency spellings", "query": "10 lari", "expect": "ok", "parsed": "10 GEL", "value": "10", "unit": "GEL", "note": "the short name"}
+{"id": "92-52", "domain": "currency spellings", "query": "10 dirhams", "expect": "ok", "parsed": "10 AED", "value": "10", "unit": "AED", "note": "the short name"}
+{"id": "92-53", "domain": "currency spellings", "query": "10 rand", "expect": "ok", "parsed": "10 ZAR", "value": "10", "unit": "ZAR", "note": "the short name"}
+{"id": "92-54", "domain": "currency spellings", "query": "10 real", "expect": "ok", "parsed": "10 BRL", "value": "10", "unit": "BRL", "note": "the short name"}
+{"id": "92-55", "domain": "currency spellings", "query": "10 reais", "expect": "ok", "parsed": "10 BRL", "value": "10", "unit": "BRL", "note": "the short name"}
+{"id": "92-56", "domain": "currency spellings", "query": "10 yuan", "expect": "ok", "parsed": "10 CNY", "value": "10", "unit": "CNY", "note": "the short name"}
+{"id": "92-57", "domain": "currency spellings", "query": "10 malaysian ringgit", "expect": "ok", "parsed": "10 MYR", "value": "10", "unit": "MYR", "note": "the name with the country"}
+{"id": "92-58", "domain": "currency spellings", "query": "10 Russian Rubles", "expect": "ok", "parsed": "10 RUB", "value": "10", "unit": "RUB", "note": "the name with the country"}
+{"id": "92-59", "domain": "currency spellings", "query": "10 norwegian kroner", "expect": "ok", "parsed": "10 NOK", "value": "10", "unit": "NOK", "note": "the name with the country"}
+{"id": "92-60", "domain": "currency spellings", "query": "10 philippine pesos", "expect": "ok", "parsed": "10 PHP", "value": "10", "unit": "PHP", "note": "the name with the country"}
+{"id": "92-61", "domain": "currency spellings", "query": "SEK 10", "expect": "ok", "parsed": "10 SEK", "value": "10", "unit": "SEK", "note": "a code before the number"}
+{"id": "92-62", "domain": "currency spellings", "query": "USD 10", "expect": "ok", "parsed": "10 USD", "value": "10", "unit": "USD", "note": "a code before the number"}
+{"id": "92-63", "domain": "currency spellings", "query": "usd10", "expect": "ok", "parsed": "10 USD", "value": "10", "unit": "USD", "note": "a code before the number, without a space"}
+{"id": "92-64", "domain": "currency spellings", "query": "JPY 100 in usd", "expect": "ok", "parsed": "100 JPY → USD", "value": "0.614429540397553", "unit": "USD", "note": "a code before the number, with a target"}
+{"id": "92-65", "domain": "currency spellings", "query": "USD 5M", "expect": "ok", "parsed": "5000000 USD", "value": "5000000", "unit": "USD", "note": "millions after a code, as after a sign"}
+{"id": "92-66", "domain": "currency spellings", "query": "5 usd 50 cents", "expect": "ok", "parsed": "5 USD + 50 US cents", "value": "5.5", "unit": "USD", "note": "a code between two numbers belongs to the first"}
+{"id": "92-67", "domain": "currency spellings", "query": "20% off zł 50", "expect": "ok", "parsed": "50 PLN − 20% × 50 PLN", "value": "40", "unit": "PLN", "note": "the abbreviation on price tags, before the number"}
+{"id": "92-68", "domain": "currency spellings", "query": "10 francs", "expect": "ok", "parsed": "10 CHF", "value": "10", "unit": "CHF", "note": "the group of francs"}
+{"id": "92-69", "domain": "currency spellings", "query": "10 rupees", "expect": "ok", "parsed": "10 INR", "value": "10", "unit": "INR", "note": "the group of rupees"}
+{"id": "92-70", "domain": "currency spellings", "query": "10 dinars", "expect": "ok", "parsed": "10 BHD", "value": "10", "unit": "BHD", "note": "the group of dinars"}
+{"id": "92-71", "domain": "currency spellings", "query": "10 riyals", "expect": "ok", "parsed": "10 SAR", "value": "10", "unit": "SAR", "note": "the group of riyals"}
+{"id": "92-72", "domain": "currency spellings", "query": "10 rials", "expect": "ok", "parsed": "10 IRR", "value": "10", "unit": "IRR", "note": "the group of rials"}
+{"id": "92-73", "domain": "currency spellings", "query": "10 shillings", "expect": "ok", "parsed": "10 TZS", "value": "10", "unit": "TZS", "note": "the group of shillings"}
+{"id": "92-74", "domain": "currency spellings", "query": "10 crowns", "expect": "ok", "parsed": "10 SEK", "value": "10", "unit": "SEK", "note": "the group of crowns"}
+{"id": "92-75", "domain": "currency spellings", "query": "10 kroner", "expect": "ok", "parsed": "10 NOK", "value": "10", "unit": "NOK", "note": "the group of krones"}
+{"id": "92-76", "domain": "currency spellings", "query": "10 manats", "expect": "ok", "parsed": "10 AZN", "value": "10", "unit": "AZN", "note": "the group of manats"}
+{"id": "92-77", "domain": "currency spellings", "query": "10 lei", "expect": "ok", "parsed": "10 RON", "value": "10", "unit": "RON", "note": "the group of lei"}
+{"id": "92-78", "domain": "currency spellings", "query": "10 soms", "expect": "ok", "parsed": "10 UZS", "value": "10", "unit": "UZS", "note": "the group of soms"}
+{"id": "92-79", "domain": "currency spellings", "query": "10 kwacha", "expect": "ok", "parsed": "10 MWK", "value": "10", "unit": "MWK", "note": "the group of kwachas"}
+{"id": "92-80", "domain": "currency spellings", "query": "10 guilders", "expect": "ok", "parsed": "10 XCG", "value": "10", "unit": "XCG", "note": "the group of guilders"}
+{"id": "92-81", "domain": "currency spellings", "query": "10 cfa francs", "expect": "ok", "parsed": "10 XOF", "value": "10", "unit": "XOF", "note": "the group of CFA francs"}
+{"id": "92-82", "domain": "currency spellings", "query": "10 leva", "expect": "ok", "parsed": "10 BGN", "value": "10", "unit": "BGN", "note": "the group of levs"}
+{"id": "92-83", "domain": "currency spellings", "query": "10 hryvnias", "expect": "ok", "parsed": "10 UAH", "value": "10", "unit": "UAH", "note": "the group of hryvnias"}
+{"id": "92-84", "domain": "currency spellings", "query": "10 forints", "expect": "ok", "parsed": "10 HUF", "value": "10", "unit": "HUF", "note": "the group of forints"}
+{"id": "92-85", "domain": "currency spellings", "query": "10 taka", "expect": "ok", "parsed": "10 BDT", "value": "10", "unit": "BDT", "note": "the group of takas"}
+{"id": "92-86", "domain": "currency spellings", "query": "10 naira", "expect": "ok", "parsed": "10 NGN", "value": "10", "unit": "NGN", "note": "the group of nairas"}
+{"id": "92-87", "domain": "currency spellings", "query": "10 cedis", "expect": "ok", "parsed": "10 GHS", "value": "10", "unit": "GHS", "note": "the group of cedis"}
+{"id": "92-88", "domain": "currency spellings", "query": "10 birr", "expect": "ok", "parsed": "10 ETB", "value": "10", "unit": "ETB", "note": "the group of birrs"}
+{"id": "92-89", "domain": "currency spellings", "query": "10 colones", "expect": "ok", "parsed": "10 CRC", "value": "10", "unit": "CRC", "note": "the group of colones"}
+{"id": "92-90", "domain": "currency spellings", "query": "10 quetzales", "expect": "ok", "parsed": "10 GTQ", "value": "10", "unit": "GTQ", "note": "the group of quetzales"}
+{"id": "92-91", "domain": "currency spellings", "query": "10 bolivianos", "expect": "ok", "parsed": "10 BOB", "value": "10", "unit": "BOB", "note": "the group of bolivianos"}
+{"id": "92-92", "domain": "currency spellings", "query": "10 bolivares", "expect": "ok", "parsed": "10 VES", "value": "10", "unit": "VES", "note": "the group of bolivares"}
+{"id": "92-93", "domain": "currency spellings", "query": "10 soles", "expect": "ok", "parsed": "10 PEN", "value": "10", "unit": "PEN", "note": "the group of soles"}
+{"id": "92-94", "domain": "currency spellings", "query": "10 kyats", "expect": "ok", "parsed": "10 MMK", "value": "10", "unit": "MMK", "note": "the group of kyats"}
+{"id": "92-95", "domain": "currency spellings", "query": "10 riels", "expect": "ok", "parsed": "10 KHR", "value": "10", "unit": "KHR", "note": "the group of riels"}
+{"id": "92-96", "domain": "currency spellings", "query": "10 tugriks", "expect": "ok", "parsed": "10 MNT", "value": "10", "unit": "MNT", "note": "the group of tugriks"}
+{"id": "92-97", "domain": "currency spellings", "query": "10 egyptian pounds", "expect": "ok", "parsed": "10 EGP", "value": "10", "unit": "EGP", "note": "the group of pounds"}
+{"id": "92-98", "domain": "currency spellings", "query": "10 jamaican dollars", "expect": "ok", "parsed": "10 JMD", "value": "10", "unit": "JMD", "note": "the group of dollars"}
+{"id": "92-99", "domain": "currency spellings", "query": "10 fijian dollars", "expect": "ok", "parsed": "10 FJD", "value": "10", "unit": "FJD", "note": "the group of dollars"}
+{"id": "92-100", "domain": "currency spellings", "query": "10 trinidad and tobago dollars", "expect": "ok", "parsed": "10 TTD", "value": "10", "unit": "TTD", "note": "the group of dollars"}
+{"id": "92-101", "domain": "currency spellings", "query": "10 papua new guinean kina", "expect": "ok", "parsed": "10 PGK", "value": "10", "unit": "PGK", "note": "the group of kinas"}
+{"id": "92-102", "domain": "currency spellings", "query": "10 Ft", "expect": "ok", "parsed": "10 feet", "value": "10", "unit": "ft", "note": "not the forint"}
+{"id": "92-103", "domain": "currency spellings", "query": "10 L", "expect": "ok", "parsed": "10 liters", "value": "10", "unit": "L", "note": "not the lempira"}
+{"id": "92-104", "domain": "currency spellings", "query": "L 10", "expect": "ok", "parsed": "10 HNL", "value": "10", "unit": "HNL", "note": "a letter before the number is a currency"}
+{"id": "92-105", "domain": "currency spellings", "query": "10 pounds", "expect": "ok", "parsed": "10 pounds", "value": "10", "unit": "lb", "note": "the mass stays first"}
+{"id": "92-106", "domain": "currency spellings", "query": "10 kips in usd", "expect": "ok", "parsed": "10 LAK → USD", "value": "0.00044254017734941928", "unit": "USD", "note": "the units say which kip"}
+{"id": "92-107", "domain": "currency spellings", "query": "10 m/s/50", "expect": "ok", "parsed": "10 meters/second ÷ 50", "value": "0.2", "unit": "m/s", "note": "s/ is not the sol"}
+{"id": "92-108", "domain": "currency spellings", "query": "10 R", "expect": "error", "error": "unknown_word", "note": "after the number the letter means nothing"}
+{"id": "92-109", "domain": "currency spellings", "query": "10 dB", "expect": "ok", "parsed": "10 decibels", "value": "10", "unit": "dB", "note": "decibels are not the dobra"}
+{"id": "93-01", "domain": "suffixes and letter case", "query": "100m krw", "expect": "ok", "parsed": "100000000 KRW", "value": "100000000", "unit": "KRW", "note": "a suffix before any unit multiplies"}
+{"id": "93-02", "domain": "suffixes and letter case", "query": "100M INR", "expect": "ok", "parsed": "100000000 INR", "value": "100000000", "unit": "INR", "note": "as people type it"}
+{"id": "93-03", "domain": "suffixes and letter case", "query": "100 m mxn", "expect": "ok", "parsed": "100000000 MXN", "value": "100000000", "unit": "MXN", "note": "as people type it"}
+{"id": "93-04", "domain": "suffixes and letter case", "query": "1.5bn brl", "expect": "ok", "parsed": "1500000000 BRL", "value": "1500000000", "unit": "BRL", "note": "as people type it"}
+{"id": "93-05", "domain": "suffixes and letter case", "query": "2t jpy", "expect": "ok", "parsed": "2000000000000 JPY", "value": "2000000000000", "unit": "JPY", "note": "as people type it"}
+{"id": "93-06", "domain": "suffixes and letter case", "query": "100m€", "expect": "ok", "parsed": "100000000 EUR", "value": "100000000", "unit": "EUR", "note": "as people type it"}
+{"id": "93-07", "domain": "suffixes and letter case", "query": "zar 100m", "expect": "ok", "parsed": "100000000 ZAR", "value": "100000000", "unit": "ZAR", "note": "the unit may stand before the number"}
+{"id": "93-08", "domain": "suffixes and letter case", "query": "Rp 5m", "expect": "ok", "parsed": "5000000 IDR", "value": "5000000", "unit": "IDR", "note": "as people type it"}
+{"id": "93-09", "domain": "suffixes and letter case", "query": "100m php in usd", "expect": "ok", "parsed": "100000000 PHP → USD", "value": "1554361.465372282", "unit": "USD", "note": "as people type it"}
+{"id": "93-10", "domain": "suffixes and letter case", "query": "100m clp usd", "expect": "ok", "parsed": "100000000 CLP → USD", "value": "98311.67550426756", "unit": "USD", "note": "as people type it"}
+{"id": "93-11", "domain": "suffixes and letter case", "query": "5m egp + 200k egp", "expect": "ok", "parsed": "5000000 EGP + 200000 EGP", "value": "5200000", "unit": "EGP", "note": "as people type it"}
+{"id": "93-12", "domain": "suffixes and letter case", "query": "100m ngn/year", "expect": "ok", "parsed": "100000000 NGN/year", "value": "100000000", "unit": "NGN/year", "note": "as people type it"}
+{"id": "93-13", "domain": "suffixes and letter case", "query": "100m", "expect": "ok", "parsed": "100 meters", "value": "100", "unit": "m", "note": "without a unit next to it, nothing changes"}
+{"id": "93-14", "domain": "suffixes and letter case", "query": "100m in ft", "expect": "ok", "parsed": "100 meters → feet", "value": "328.08398950131233596", "unit": "ft", "note": "in is no unit here"}
+{"id": "93-15", "domain": "suffixes and letter case", "query": "5m / 2 s", "expect": "ok", "parsed": "5 meters ÷ 2 seconds", "value": "2.5", "unit": "m/s", "note": "as people type it"}
+{"id": "93-16", "domain": "suffixes and letter case", "query": "2t", "expect": "ok", "parsed": "2 tonnes", "value": "2", "unit": "t", "note": "as people type it"}
+{"id": "93-17", "domain": "suffixes and letter case", "query": "100m kg to t", "expect": "ok", "parsed": "100000000 kilograms → tonnes", "value": "100000", "unit": "t", "note": "as people type it"}
+{"id": "93-18", "domain": "suffixes and letter case", "query": "100m kg", "expect": "ok", "parsed": "100000000 kilograms", "value": "100000000", "unit": "kg", "note": "as people type it"}
+{"id": "93-19", "domain": "suffixes and letter case", "query": "2m kWh", "expect": "ok", "parsed": "2000000 kilowatt-hours", "value": "2000000", "unit": "kWh", "note": "as people type it"}
+{"id": "93-20", "domain": "suffixes and letter case", "query": "5b km", "expect": "ok", "parsed": "5000000000 kilometers", "value": "5000000000", "unit": "km", "note": "as people type it"}
+{"id": "93-21", "domain": "suffixes and letter case", "query": "3m people", "expect": "ok", "parsed": "3000000 people", "value": "3000000", "unit": "people", "note": "as people type it"}
+{"id": "93-22", "domain": "suffixes and letter case", "query": "1.5m m2", "expect": "ok", "parsed": "1500000 meters^2", "value": "1500000", "unit": "m^2", "note": "as people type it"}
+{"id": "93-23", "domain": "suffixes and letter case", "query": "10m users * 2 GB", "expect": "ok", "parsed": "10000000 users × 2 gigabytes", "value": "20000000", "unit": "users*GB", "note": "as people type it"}
+{"id": "93-24", "domain": "suffixes and letter case", "query": "100m ft", "expect": "ok", "parsed": "100 meters → feet", "value": "328.08398950131233596", "unit": "ft", "note": "a unit that converts to the next one is no suffix"}
+{"id": "93-25", "domain": "suffixes and letter case", "query": "5m km", "expect": "ok", "parsed": "5 meters → kilometers", "value": "0.005", "unit": "km", "note": "as people type it"}
+{"id": "93-26", "domain": "suffixes and letter case", "query": "5t kg", "expect": "ok", "parsed": "5 tonnes → kilograms", "value": "5000", "unit": "kg", "note": "as people type it"}
+{"id": "93-27", "domain": "suffixes and letter case", "query": "60 m h", "expect": "ok", "parsed": "60 minutes → hours", "value": "1", "unit": "h", "note": "as people type it"}
+{"id": "93-28", "domain": "suffixes and letter case", "query": "5mln usd", "expect": "ok", "parsed": "5000000 USD", "value": "5000000", "unit": "USD", "note": "as people type it"}
+{"id": "93-29", "domain": "suffixes and letter case", "query": "5 mil usd", "expect": "ok", "parsed": "5000000 USD", "value": "5000000", "unit": "USD", "note": "as people type it"}
+{"id": "93-30", "domain": "suffixes and letter case", "query": "5mn jpy", "expect": "ok", "parsed": "5000000 JPY", "value": "5000000", "unit": "JPY", "note": "as people type it"}
+{"id": "93-31", "domain": "suffixes and letter case", "query": "3 bln usd", "expect": "ok", "parsed": "3000000000 USD", "value": "3000000000", "unit": "USD", "note": "as people type it"}
+{"id": "93-32", "domain": "suffixes and letter case", "query": "1 trn usd", "expect": "ok", "parsed": "1000000000000 USD", "value": "1000000000000", "unit": "USD", "note": "as people type it"}
+{"id": "93-33", "domain": "suffixes and letter case", "query": "100w", "expect": "ok", "parsed": "100 watts", "value": "100", "unit": "W", "note": "the case is a hint"}
+{"id": "93-34", "domain": "suffixes and letter case", "query": "220v", "expect": "ok", "parsed": "220 volts", "value": "220", "unit": "V", "note": "as people type it"}
+{"id": "93-35", "domain": "suffixes and letter case", "query": "5a", "expect": "ok", "parsed": "5 amperes", "value": "5", "unit": "A", "note": "as people type it"}
+{"id": "93-36", "domain": "suffixes and letter case", "query": "10n", "expect": "ok", "parsed": "10 newtons", "value": "10", "unit": "N", "note": "as people type it"}
+{"id": "93-37", "domain": "suffixes and letter case", "query": "500j", "expect": "ok", "parsed": "500 joules", "value": "500", "unit": "J", "note": "as people type it"}
+{"id": "93-38", "domain": "suffixes and letter case", "query": "10db", "expect": "ok", "parsed": "10 decibels", "value": "10", "unit": "dB", "note": "as people type it"}
+{"id": "93-39", "domain": "suffixes and letter case", "query": "12v * 2a", "expect": "ok", "parsed": "12 volts × 2 amperes", "value": "24", "unit": "W", "note": "as people type it"}
+{"id": "93-40", "domain": "suffixes and letter case", "query": "2H", "expect": "ok", "parsed": "2 hours", "value": "2", "unit": "h", "note": "as people type it"}
+{"id": "93-41", "domain": "suffixes and letter case", "query": "5M", "expect": "ok", "parsed": "5 meters", "value": "5", "unit": "m", "note": "as people type it"}
+{"id": "93-42", "domain": "suffixes and letter case", "query": "5S", "expect": "ok", "parsed": "5 seconds", "value": "5", "unit": "s", "note": "as people type it"}
+{"id": "93-43", "domain": "suffixes and letter case", "query": "10G", "expect": "ok", "parsed": "10 grams", "value": "10", "unit": "g", "note": "as people type it"}
+{"id": "93-44", "domain": "suffixes and letter case", "query": "100M", "expect": "ok", "parsed": "100 meters", "value": "100", "unit": "m", "note": "as people type it"}
+{"id": "93-45", "domain": "suffixes and letter case", "query": "300k", "expect": "ok", "parsed": "300000", "value": "300000", "unit": "", "note": "as people type it"}
+{"id": "93-46", "domain": "suffixes and letter case", "query": "5m", "expect": "ok", "parsed": "5 meters", "value": "5", "unit": "m", "note": "as people type it"}
+{"id": "93-47", "domain": "suffixes and letter case", "query": "95f", "expect": "ok", "parsed": "95 degrees Fahrenheit", "value": "95", "unit": "°F", "readings": "fahrenheit, farad", "note": "the case decides the default, and the others are offered"}
+{"id": "93-48", "domain": "suffixes and letter case", "query": "95F", "expect": "ok", "parsed": "95 degrees Fahrenheit", "value": "95", "unit": "°F", "readings": "fahrenheit, farad", "note": "the case decides the default, and the others are offered"}
+{"id": "93-49", "domain": "suffixes and letter case", "query": "35c", "expect": "ok", "parsed": "35 degrees Celsius", "value": "35", "unit": "°C", "readings": "celsius, cup, light-speed, coulomb", "note": "the case decides the default, and the others are offered"}
+{"id": "93-50", "domain": "suffixes and letter case", "query": "35C", "expect": "ok", "parsed": "35 degrees Celsius", "value": "35", "unit": "°C", "readings": "celsius, coulomb, cup, light-speed", "note": "the case decides the default, and the others are offered"}
+{"id": "93-51", "domain": "suffixes and letter case", "query": "35c in f", "expect": "ok", "parsed": "35 degrees Celsius → degrees Fahrenheit", "value": "95", "unit": "°F", "note": "as people type it"}
+{"id": "93-52", "domain": "suffixes and letter case", "query": "35c f", "expect": "ok", "parsed": "35 degrees Celsius → degrees Fahrenheit", "value": "95", "unit": "°F", "note": "as people type it"}
+{"id": "93-53", "domain": "suffixes and letter case", "query": "95f c", "expect": "ok", "parsed": "95 degrees Fahrenheit → degrees Celsius", "value": "35", "unit": "°C", "note": "as people type it"}
+{"id": "93-54", "domain": "suffixes and letter case", "query": "2c in ml", "expect": "ok", "parsed": "2 US cups → milliliters", "value": "473.176473", "unit": "mL", "note": "as people type it"}
+{"id": "93-55", "domain": "suffixes and letter case", "query": "300k in c", "expect": "ok", "parsed": "300 kelvins → degrees Celsius", "value": "26.85", "unit": "°C", "note": "as people type it"}
+{"id": "93-56", "domain": "suffixes and letter case", "query": "-10c", "expect": "ok", "parsed": "-10 degrees Celsius", "value": "-10", "unit": "°C", "note": "as people type it"}
+{"id": "93-57", "domain": "suffixes and letter case", "query": "3000mah", "expect": "ok", "parsed": "3000 milliampere-hours", "value": "3000", "unit": "mAh", "readings": "milliampere-hour, megaampere-hour", "note": "the case decides the default, and the others are offered"}
+{"id": "93-58", "domain": "suffixes and letter case", "query": "250ML", "expect": "ok", "parsed": "250 megaliters", "value": "250", "unit": "ML", "readings": "megaliter, milliliter", "note": "the case decides the default, and the others are offered"}
+{"id": "93-59", "domain": "suffixes and letter case", "query": "250ml", "expect": "ok", "parsed": "250 milliliters", "value": "250", "unit": "mL", "readings": "milliliter, megaliter", "note": "the case decides the default, and the others are offered"}
+{"id": "93-60", "domain": "suffixes and letter case", "query": "5 mbar", "expect": "ok", "parsed": "5 millibars", "value": "5", "unit": "mbar", "readings": "millibar, megabar", "note": "the case decides the default, and the others are offered"}
+{"id": "93-61", "domain": "suffixes and letter case", "query": "5 Mbar", "expect": "ok", "parsed": "5 megabars", "value": "5", "unit": "Mbar", "readings": "megabar, millibar", "note": "the case decides the default, and the others are offered"}
+{"id": "93-62", "domain": "suffixes and letter case", "query": "5 MBAR", "expect": "ok", "parsed": "5 millibars", "value": "5", "unit": "mbar", "readings": "millibar, megabar", "note": "the case decides the default, and the others are offered"}
+{"id": "93-63", "domain": "suffixes and letter case", "query": "5 mw", "expect": "ok", "parsed": "5 milliwatts", "value": "5", "unit": "mW", "readings": "milliwatt, megawatt", "note": "the case decides the default, and the others are offered"}
+{"id": "93-64", "domain": "suffixes and letter case", "query": "5 MW", "expect": "ok", "parsed": "5 megawatts", "value": "5", "unit": "MW", "readings": "megawatt, milliwatt", "note": "the case decides the default, and the others are offered"}
+{"id": "93-65", "domain": "suffixes and letter case", "query": "5 Mw in kW", "expect": "ok", "parsed": "5 megawatts → kilowatts", "value": "5000", "unit": "kW", "readings": "megawatt, milliwatt", "note": "the case decides the default, and the others are offered"}
+{"id": "93-66", "domain": "suffixes and letter case", "query": "95 mb", "expect": "ok", "parsed": "95 megabytes", "value": "95", "unit": "MB", "readings": "megabyte, millibar, megabit, megabar, mebibyte", "note": "the case decides the default, and the others are offered"}
+{"id": "93-67", "domain": "suffixes and letter case", "query": "95 Mb", "expect": "ok", "parsed": "95 megabits", "value": "95", "unit": "megabits", "readings": "megabit, megabar, megabyte, millibar, mebibyte", "note": "the case decides the default, and the others are offered"}
+{"id": "93-68", "domain": "suffixes and letter case", "query": "95 MB", "expect": "ok", "parsed": "95 megabytes", "value": "95", "unit": "MB", "readings": "megabyte, mebibyte, megabit, millibar, megabar", "note": "the case decides the default, and the others are offered"}
+{"id": "93-69", "domain": "suffixes and letter case", "query": "95 mb in bar", "expect": "ok", "parsed": "95 millibars → bars", "value": "0.095", "unit": "bar", "readings": "millibar, megabar", "note": "the case decides the default, and the others are offered"}
+{"id": "93-70", "domain": "suffixes and letter case", "query": "95 Mb in bar", "expect": "ok", "parsed": "95 megabars → bars", "value": "95000000", "unit": "bar", "readings": "megabar, millibar", "note": "the case decides the default, and the others are offered"}
+{"id": "93-71", "domain": "suffixes and letter case", "query": "95 kb", "expect": "ok", "parsed": "95 kilobytes", "value": "95", "unit": "kB", "readings": "kilobyte, kilobit, kibibyte", "note": "the case decides the default, and the others are offered"}
+{"id": "93-72", "domain": "suffixes and letter case", "query": "95 Kb", "expect": "ok", "parsed": "95 kilobits", "value": "95", "unit": "kilobits", "readings": "kilobit, kilobyte, kibibyte", "note": "the case decides the default, and the others are offered"}
+{"id": "93-73", "domain": "suffixes and letter case", "query": "95 gb", "expect": "ok", "parsed": "95 gigabytes", "value": "95", "unit": "GB", "readings": "gigabyte, gigabit, gibibyte", "note": "the case decides the default, and the others are offered"}
+{"id": "93-74", "domain": "suffixes and letter case", "query": "95 Gb", "expect": "ok", "parsed": "95 gigabits", "value": "95", "unit": "gigabits", "readings": "gigabit, gigabyte, gibibyte", "note": "the case decides the default, and the others are offered"}
+{"id": "93-75", "domain": "suffixes and letter case", "query": "100 MB", "expect": "ok", "parsed": "100 megabytes", "value": "100", "unit": "MB", "readings": "megabyte, mebibyte, megabit, millibar, megabar", "note": "the case decides the default, and the others are offered"}
+{"id": "93-76", "domain": "suffixes and letter case", "query": "100 GB", "expect": "ok", "parsed": "100 gigabytes", "value": "100", "unit": "GB", "readings": "gigabyte, gibibyte, gigabit", "note": "the case decides the default, and the others are offered"}
+{"id": "93-77", "domain": "suffixes and letter case", "query": "100 kb", "expect": "ok", "parsed": "100 kilobytes", "value": "100", "unit": "kB", "readings": "kilobyte, kilobit, kibibyte", "note": "the case decides the default, and the others are offered"}
+{"id": "93-78", "domain": "suffixes and letter case", "query": "100 MB in KiB", "expect": "ok", "parsed": "100 megabytes → kibibytes", "value": "97656.25", "unit": "KiB", "readings": "megabyte, mebibyte, megabit; kibibyte, kibibit", "note": "the case decides the default, and the others are offered"}
+{"id": "93-79", "domain": "suffixes and letter case", "query": "100 megabytes", "expect": "ok", "parsed": "100 megabytes", "value": "100", "unit": "MB", "readings": "", "note": "a full word has one meaning"}
+{"id": "93-80", "domain": "suffixes and letter case", "query": "5sqm", "expect": "ok", "parsed": "5 meters^2", "value": "5", "unit": "m^2", "note": "as people type it"}
+{"id": "93-81", "domain": "suffixes and letter case", "query": "5 sqkm", "expect": "ok", "parsed": "5 kilometers^2", "value": "5", "unit": "km^2", "note": "as people type it"}
+{"id": "93-82", "domain": "suffixes and letter case", "query": "5 sqmi", "expect": "ok", "parsed": "5 miles^2", "value": "5", "unit": "mi^2", "note": "as people type it"}
+{"id": "93-83", "domain": "suffixes and letter case", "query": "5 sqyd", "expect": "ok", "parsed": "5 yards^2", "value": "5", "unit": "yd^2", "note": "as people type it"}
+{"id": "93-84", "domain": "suffixes and letter case", "query": "5 sqin", "expect": "ok", "parsed": "5 inches^2", "value": "5", "unit": "in^2", "note": "as people type it"}
+{"id": "93-85", "domain": "suffixes and letter case", "query": "5 cum", "expect": "ok", "parsed": "5 meters^3", "value": "5", "unit": "m^3", "note": "as people type it"}
+{"id": "93-86", "domain": "suffixes and letter case", "query": "10 rad", "expect": "ok", "parsed": "10 radians", "value": "10", "unit": "rad", "readings": "radian, rad", "note": "the case decides the default, and the others are offered"}
+{"id": "93-87", "domain": "suffixes and letter case", "query": "5 pb", "expect": "ok", "parsed": "5 petabytes", "value": "5", "unit": "PB", "readings": "petabyte, petabit, pebibyte", "note": "the case decides the default, and the others are offered"}
+{"id": "93-88", "domain": "suffixes and letter case", "query": "(20 EUR + 10 usd)/mo", "expect": "ok", "parsed": "(20 EUR + 10 USD)/month", "value": "29.3757826", "unit": "EUR/mo", "note": "the first unit leads"}
+{"id": "93-89", "domain": "suffixes and letter case", "query": "USD10/USD5", "expect": "ok", "parsed": "10 USD ÷ 5 USD", "value": "2", "unit": "", "note": "the number after a code is its amount, not an exponent"}
+{"id": "93-90", "domain": "suffixes and letter case", "query": "USD 10 / USD 5", "expect": "ok", "parsed": "10 USD ÷ 5 USD", "value": "2", "unit": "", "note": "the same with spaces"}
+{"id": "93-91", "domain": "suffixes and letter case", "query": "3 hours * EUR5/h", "expect": "ok", "parsed": "3 hours × 5 EUR/hour", "value": "15", "unit": "EUR", "note": "a rate with the code first"}
+{"id": "93-92", "domain": "suffixes and letter case", "query": "300 k c", "expect": "ok", "parsed": "300 kelvins → degrees Celsius", "value": "26.85", "unit": "°C", "note": "a conversion is stronger than the thousands"}
+{"id": "93-93", "domain": "suffixes and letter case", "query": "300k f", "expect": "ok", "parsed": "300 kelvins → degrees Fahrenheit", "value": "80.33", "unit": "°F", "note": "a conversion is stronger than the thousands"}
+{"id": "93-94", "domain": "suffixes and letter case", "query": "300k K", "expect": "ok", "parsed": "300000 kelvins", "value": "300000", "unit": "K", "note": "the same unit is no conversion"}

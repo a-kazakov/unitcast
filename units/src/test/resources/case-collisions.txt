@@ -1,24 +1,25 @@
 # Spellings that differ only in case, and at least one of them may be written in any case. The exact case wins.
-GB = gigabyte, Gb = gigabit, gb = gigabyte
+CHZ = CHZ, cHz = centihertz
 Gbps = gigabit*second^-1, gbps = gigabit*second^-1, GBps = gigabyte*second^-1
-MB = megabyte, Mb = megabit, mb = megabyte, mb = millibar
+HBAR = HBAR, hbar = hectobar
+Kc = CZK, kC = kilocoulomb
+Ks = MMK, ks = kilosecond
+LE = EGP, Le = SLE
 Mbar = megabar, mbar = millibar
 Mbps = megabit*second^-1, mbps = megabit*second^-1, MBps = megabyte*second^-1
-TB = terabyte, Tb = terabit, tb = terabyte
+TL = TRY, Tl = teraliter
 Tbps = terabit*second^-1, TBps = terabyte*second^-1
+UAH = UAH, uAh = microampere-hour
 amp = ampere, AMP = AMP
 bps = bit*second^-1, Bps = byte*second^-1
 cC = centicoulomb, cc = centimeter^3
-cHz = centihertz, CHZ = CHZ
 cal = calorie, Cal = kilocalorie, cal = kilocalorie
 calorie = calorie, Calorie = kilocalorie, calorie = kilocalorie
 calories = calorie, Calories = kilocalorie, calories = kilocalorie
 cup = cup, CUP = CUP
 gal = gallon, gal = imperial-gallon, Gal = galileo
 ha = hectare, hA = hectoampere
-hbar = hectobar, HBAR = HBAR
-kB = kilobyte, kb = kilobit, KB = kilobyte, kb = kilobyte
 kbps = kilobit*second^-1, kBps = kilobyte*second^-1, KBps = kilobyte*second^-1
 kn = knot, kN = kilonewton
 link = link, LINK = LINK
-uAh = microampere-hour, UAH = UAH
+zl = PLN, ZL = PLN, Zl = zettaliter, zL = zeptoliter

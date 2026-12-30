@@ -32,7 +32,7 @@ internal class UnitReader(
 
     /** The units that are written directly before the number at the end of the match. */
     fun unitsBeforeNumber(start: Int): List<ScopeMatch<WrittenUnit>> = names.namesAt(start, isBeforeNumber = true)
-        .filter { it.spelling.writtenBefore && tokens[it.end] is Token.Number }
+        .filter { tokens[it.end] is Token.Number }
         .map { good(it.end, it.toUnit(exponent = 1), it.evidence) }
 
     /** The units after the slash at the token before [start]. Only the first of them divides the number. */
