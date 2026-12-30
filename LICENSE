@@ -1,0 +1,40 @@
+One-Line Unit Converter License
+
+This license is based on the MIT License, with two additional conditions. It is
+not the MIT License.
+
+Copyright (c) 2026 Artem Kazakov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to use,
+copy, modify, merge, publish, distribute, and sublicense copies of the
+Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice, with all conditions,
+shall be included in all copies or substantial portions of the Software.
+
+1. The name "One-Line Unit Converter", the icon, the screenshots and the store
+   texts are not covered by this license. You may not use them, or anything
+   confusingly similar, for any other app. Any version you distribute, other
+   than an unchanged official release, must have its own name, icon and
+   application ID, and must not look like the original app or claim to be it.
+
+2. You may not publish or distribute an app or other product that is based on
+   the Software, or on a substantial part of it, and that makes money in any
+   way: a price, a subscription, in-app purchases, advertising or the sale of
+   user data, unless you have written permission from the copyright holder. You
+   can ask for permission by opening an issue at
+   https://github.com/a-kazakov/unitcast/issues.
+
+Works of others keep their own licenses, and this license does not apply to
+them: the data, the font and the libraries listed in the file NOTICE, and the
+files in .claude/skills listed in .claude/skills/SOURCES.md.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
