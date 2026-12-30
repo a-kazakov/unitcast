@@ -126,7 +126,7 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
 
     private fun writeConversion(node: Convert) {
         write(node.value)
-        text.append(" ${words.arrow} ")
+        text.append(" $ARROW ")
         when (val target = node.target) {
             is Target.Unit -> text.appendTarget(target.expression)
 

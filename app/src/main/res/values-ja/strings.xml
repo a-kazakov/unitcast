@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ja</string>
+
+    <string name="query">入力</string>
+    <string name="query_hint">計算または換算</string>
+    <string name="clear">消去</string>
+    <string name="copy">コピー</string>
+    <string name="copied">コピーしました</string>
+    <string name="history">履歴</string>
+    <string name="no_history">入力した計算がここに表示されます</string>
+    <string name="back">戻る</string>
+    <string name="clear_history">消去</string>
+    <string name="history_cleared">履歴を消去しました</string>
+    <string name="undo">元に戻す</string>
+    <string name="use_again">もう一度使う</string>
+    <string name="rates_of">レート\n%1$s</string>
+    <string name="unix_time">UNIX時間</string>
+
+    <string name="how_it_works">計算や換算をふだんの言葉で入力してください。</string>
+    <string name="try_this">例：</string>
+    <string-array name="examples">
+        <item>20ドルをユーロに</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>5000円の30%引き</item>
+        <item>(20ユーロ + 10ドル) / 3</item>
+        <item>華氏350度を摂氏に</item>
+        <item>sin(30度)</item>
+        <item>午後3時 東京</item>
+        <item>pi * (5cm)^2</item>
+        <item>1200円/時間 * 90分</item>
+        <item>5マイルは何キロ</item>
+    </string-array>
+
+    <string name="unfinished">入力が途中です</string>
+    <string name="unknown_word">わからない言葉です</string>
+    <string name="invalid_number">数や日付として正しくありません</string>
+    <string name="missing_operator">ここに演算記号が必要です</string>
+    <string name="syntax">ここには使えません</string>
+    <string name="incompatible_units">これらの単位は組み合わせられません</string>
+    <string name="too_complex">入力が長すぎます</string>
+    <string name="undefined">定義されていません</string>
+    <string name="out_of_domain">この値には結果がありません</string>
+    <string name="too_large">数が大きすぎます</string>
+    <string name="missing_rate">この通貨の為替レートがありません</string>
+</resources>

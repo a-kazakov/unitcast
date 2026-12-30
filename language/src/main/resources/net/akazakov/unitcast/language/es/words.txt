@@ -80,3 +80,20 @@ number 1000: mil
 number 1000000: millón, millones, millón de, millones de, mill.
 number 1000000000: mil millones, mil millones de, millardo, millardos
 number 1000000000000: billón, billones, billón de, billones de
+# --- functions; the international names are always known
+function sqrt: raíz cuadrada de, raíz de, raíz cuadrada, raíz
+function cbrt: raíz cúbica de, raíz cúbica
+function sin: seno de, seno
+function cos: coseno de, coseno
+function tan: tangente de, tangente
+function ln: logaritmo natural de, logaritmo natural, logaritmo neperiano de, logaritmo neperiano
+function log: logaritmo de, logaritmo
+function abs: valor absoluto de, valor absoluto
+function average: promedio de, promedio, media de, media
+function sum: suma de, suma
+function min: mínimo de, mínimo
+function max: máximo de, máximo
+function factorial: factorial de
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: factorial

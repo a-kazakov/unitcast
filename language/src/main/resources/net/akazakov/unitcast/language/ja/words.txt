@@ -1,4 +1,5 @@
 # The Japanese words. The header of ../common/words.txt explains the lines.
+moment: {date} {time}
 silent: 杯, 杯は, を, は, に, へ, で, が, の, と, も, 何, いくら, いくつ, どのくらい, どれくらい, なん, ですか, でしょうか, です, だと, なら, 換算, 変換, 換算すると, に変換, に換算, にすると, って, とは, 約
 # --- words of rules
 per: 毎, 当たり, あたり, につき, 当り
@@ -83,3 +84,20 @@ number 1000000000000: -
 myriad 10000: 万
 myriad 100000000: 億
 myriad 1000000000000: 兆
+# --- functions; the international names are always known
+function sqrt: ルート, 平方根
+function cbrt: 立方根
+function sin: サイン, 正弦
+function cos: コサイン, 余弦
+function tan: タンジェント, 正接
+function ln: 自然対数
+function log: 対数, 常用対数
+function abs: 絶対値
+function average: 平均
+function sum: 合計
+function min: 最小値, 最小
+function max: 最大値, 最大
+function factorial: 階乗
+function-after sqrt: の平方根, 平方根
+function-after cbrt: の立方根, 立方根
+function-after factorial: の階乗, 階乗

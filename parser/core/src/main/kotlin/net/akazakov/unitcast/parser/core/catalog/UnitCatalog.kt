@@ -24,6 +24,12 @@ public class UnitCatalog(
     /** The dimension of the quantities that can be added to a moment. */
     public val duration: Dimension get() = clock.dimension
 
+    /** The dimensions below the line of the units that hide a quotient. They rarely stand above it. */
+    internal val usualDenominators: Set<Dimension> by lazy {
+        spellings.flatMap { it.reading.factors }.mapNotNull { it.unit.rate }
+            .filterNot { it.written }.mapTo(HashSet()) { it.denominator }
+    }
+
     /** The phrases of all spellings in the form in which they are compared. */
     internal val phrases: Set<String> get() = spellingsByKey.keys
 

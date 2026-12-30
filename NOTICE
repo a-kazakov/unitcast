@@ -13,7 +13,8 @@ and regions, and adds the names of tools/places/names.txt. tools/languages/gener
 in other languages.
 
 The app contains data from the Unicode Common Locale Data Repository, https://cldr.unicode.org, in the files calendar.txt,
-units.txt and places.txt of each language in language/src/main/resources/net/akazakov/unitcast/language:
+units.txt and places.txt of each language in language/src/main/resources/net/akazakov/unitcast/language. The Chinese names
+of cities are written in both scripts with the Unihan database, https://www.unicode.org/charts/unihan.html:
 
 UNICODE LICENSE V3
 

@@ -67,7 +67,7 @@ internal fun MainAnswer(result: Result?, isStale: Boolean, copy: CopyState, modi
     ) {
         Row(Modifier.padding(horizontal = 20.dp), spacedBy(12.dp), Alignment.CenterVertically) {
             val style = MaterialTheme.typography.headlineLargeEmphasized
-            FittingText(AnnotatedString(text.unbroken()), style, Modifier.weight(1f).clearOfEdges(), maxLines = 2)
+            FittingText(AnnotatedString(ShownText(text).text), style, Modifier.weight(1f).clearOfEdges(), maxLines = 2)
             if (result.oldRatesDate != null) RatesDate(result.oldRatesDate)
             CopyMark(copy.isCopied(answer))
         }
@@ -80,7 +80,7 @@ private fun Modifier.clearOfEdges(): Modifier = fillMaxHeight(TEXT_SHARE).wrapCo
 /** Two lines, the second one is the date. If it does not fit into its line, the text shrinks. */
 @Composable
 private fun RatesDate(date: LocalDate) {
-    val text = stringResource(R.string.rates_of, shortDate(date))
+    val text = stringResource(R.string.rates_of, shortDate(date, stringResource(R.string.language)))
     FittingText(
         AnnotatedString(text),
         MaterialTheme.typography.labelSmall.copy(textAlign = TextAlign.End),
@@ -114,7 +114,7 @@ internal fun AnswerRow(
     ) {
         Row(Modifier.padding(horizontal = 20.dp), spacedBy(12.dp), Alignment.CenterVertically) {
             val style = MaterialTheme.typography.bodyLarge
-            FittingText(AnnotatedString(text.unbroken()), style, Modifier.weight(1f).clearOfEdges(), maxLines = 2)
+            FittingText(AnnotatedString(ShownText(text).text), style, Modifier.weight(1f).clearOfEdges(), maxLines = 2)
             if (answer.kind == ShownAnswer.Kind.Unix) {
                 Text(stringResource(R.string.unix_time), style = MaterialTheme.typography.labelMedium)
             }
@@ -123,9 +123,10 @@ internal fun AnswerRow(
     }
 }
 
-/** Day and month: the rates are at most a few days old, and the space is small. */
-private fun shortDate(date: LocalDate): String {
-    val locale = Locale.getDefault(Locale.Category.FORMAT)
+/** Day and month in the [language] of the texts: the rates are at most a few days old, and the space is small. */
+private fun shortDate(date: LocalDate, language: String): String {
+    val system = Locale.getDefault(Locale.Category.FORMAT)
+    val locale = if (system.language == language) system else Locale.forLanguageTag(language)
     return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "MMMd"), locale).format(date)
 }
 

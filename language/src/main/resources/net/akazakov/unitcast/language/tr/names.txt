@@ -1,4 +1,6 @@
 # Turkish names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*piece|tane
 kilowatt-hour-per-100-km|kilowatt-saat/100 kilometre|kWh/100 km|kWh/100km,kWh/100 km
 &week:hf,day:g,hour:sa,minute:dk,second:sn|joined
 metric-horsepower|metrik beygir gücü|PS|!PS,beygir,beygir gücü,bg
@@ -9,6 +11,7 @@ watt-hour|watt-saat|Wh|+watt-saat,+vat-saat
 ampere-hour|amper-saat|Ah|+amper-saat
 person|kişi||insan
 user|kullanıcı||
+grain|grain||tane
 piece|adet||tane,parça
 item|öğe||
 token|jeton||token
@@ -52,7 +55,7 @@ diopter|diyoptri|dpt|
 +week|hafta
 +month|ay
 +year|yıl,sene
-+celsius|santigrat,santigrat derece,derece,selsiyus
++celsius|santigrat,santigrat derece,derece,selsiyus,celsius,celcius,selsius,derece celsius
 +fahrenheit|fahrenhayt,fahrenheit,fahrenheit derece,derece
 +dunam|dönüm
 +oil-barrel|varil

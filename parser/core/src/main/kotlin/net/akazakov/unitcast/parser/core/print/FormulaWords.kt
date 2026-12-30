@@ -29,7 +29,6 @@ internal class FormulaWords(private val language: LanguagePack) {
     val percent: String get() = words.percent
     val timestamp: String get() = words.timestamp
     val numberBase: String get() = words.numberBase
-    val arrow: String get() = words.arrow
     val zones: ZoneNames get() = language.zones
 
     /** A node that has no parts, without the name of its zone. */
@@ -38,7 +37,7 @@ internal class FormulaWords(private val language: LanguagePack) {
         is ConstantValue -> constants.getValue(node.constant)
         is DateValue -> words.date(node.date)
         is TimeOfDay -> time(node.time, locale)
-        is Moment -> "${words.date(node.dateTime.toLocalDate())}, ${time(node.dateTime.toLocalTime(), locale)}"
+        is Moment -> with(node.dateTime) { words.moment(words.date(toLocalDate()), time(toLocalTime(), locale)) }
         else -> error("a node with parts: $node")
     }
 

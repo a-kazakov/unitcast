@@ -37,7 +37,7 @@ class FittingTextTest {
         rule.setContent {
             UnitcastTheme(dynamicColor = false) {
                 Box(Modifier.size(width.dp, 48.dp)) {
-                    val text = AnnotatedString(formulas[formula].unbroken())
+                    val text = AnnotatedString(ShownText(formulas[formula]).text)
                     FittingText(text, MaterialTheme.typography.bodyLarge, onTextLayout = { layout = it })
                 }
             }

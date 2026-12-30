@@ -59,7 +59,7 @@ internal fun QueryField(
                 contentDescription = label
                 if (message != null) error(message)
             },
-        textStyle = style.copy(color = colors.onSurface),
+        textStyle = style.copy(color = colors.onSurface).directedAs(state.text),
         cursorBrush = SolidColor(colors.primary),
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.None,

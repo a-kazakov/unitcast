@@ -82,7 +82,7 @@ hertz||Hz|~Hz
 revolution||rev|rev
 radian||rad|~rad
 degree||°|
-gradian||gon|gon,grad
+gradian||gon|gon
 arcminute||arcmin|arcmin
 arcsecond||arcsec|arcsec
 ampere||A|~A

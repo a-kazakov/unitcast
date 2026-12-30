@@ -11,9 +11,9 @@ import java.util.Locale
 class LocaleDataTest {
     @Test
     fun `numbers and dates follow the locale`() {
-        val seen = listOf(Locale.US, Locale.UK, Locale.GERMANY).map { locale ->
+        val seen = listOf(Locale.US, Locale.UK, Locale.GERMANY, Locale.forLanguageTag("ar-EG")).map { locale ->
             with(localeDataOf(locale, is24Hour = false)) { "$region $decimalSeparator $groupSeparator $dateOrder" }
         }
-        assertEquals(listOf("US . , MonthFirst", "GB . , DayFirst", "DE , . DayFirst"), seen)
+        assertEquals(listOf("US . , MonthFirst", "GB . , DayFirst", "DE , . DayFirst", "EG . , DayFirst"), seen)
     }
 }

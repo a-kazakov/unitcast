@@ -25,4 +25,9 @@ nächsten Montag | January 4, 2027
 50 Euro durch 4 | 50 EUR ÷ 4
 180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
 um drei Uhr | December 30, 2026, 3:00 Luxembourg
+Wurzel aus 16 | sqrt(16)
+Sinus von 30 Grad | sin(30 degrees)
+30 ct in Dollar | 30 euro cents → USD
+500 J in kcal | 500 joules → kilocalories
 10 US$ | 10 USD
+10 Quadratmeter in ft² | 10 meters^2 → feet^2

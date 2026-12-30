@@ -1,5 +1,6 @@
 // Writes the files of the languages that come from Unicode CLDR (https://cldr.unicode.org, Unicode License v3) and, for
-// large cities that CLDR does not have, from GeoNames (https://www.geonames.org, CC BY 4.0).
+// large cities that CLDR does not have, from GeoNames (https://www.geonames.org, CC BY 4.0). The variants of Chinese
+// characters are from the Unihan database (https://www.unicode.org, Unicode License v3).
 //
 //   node tools/languages/generate.mjs <folder> <code>...
 //
@@ -183,8 +184,9 @@ const dense = /[\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}\p{Script=Th
 const isGood = (names) => Object.values(names).every((it) => it === null || isPhrase(it));
 
 /** The names of a currency without the country: the word of each form that is the noun in the first one. */
-function nounsOf(code, names) {
-  const rule = NOUNS[code];
+function nounsOf(code, currency, names) {
+  // The gold of Zimbabwe is not what people mean by gold.
+  const rule = currency === 'ZWG' ? undefined : NOUNS[code];
   const words = names.map((it) => it.split(/ |(?<=\p{L})-(?=\p{L})/u));
   if (rule === undefined || words.length === 0 || words[0].length < 2) return [];
   const index = rule === 'first' ? 0 : rule === 'last' ? -1 : words[0].findIndex((it) => !rule.test(it));
@@ -284,7 +286,7 @@ function unitFile(code, languages) {
   for (const currency of inUse) {
     const names = unique(money.flatMap((it) => Object.entries(it[currency] ?? {})
       .filter(([name]) => name.startsWith('displayName')).map(([, text]) => clean(text)))).filter((it) => isPhrase(it) && !/[()\d]/.test(it));
-    names.push(...nounsOf(code, names).filter((it) => !names.includes(it)));
+    names.push(...nounsOf(code, currency, names).filter((it) => !names.includes(it)));
     const signs = unique(money.flatMap((it) => [it[currency]?.symbol, it[currency]?.['symbol-alt-narrow']]).map((it) => clean(it ?? '')))
       .filter((it) => it !== currency && isPhrase(it) && !ownSigns.has(it) && /[^\x00-\x7f]/.test(it) && /\p{L}/u.test(it));
     const isEnglish = hasOwnScript(all[0]) && names.every((it) => it === english[currency]?.displayName);
@@ -302,14 +304,21 @@ function unitFile(code, languages) {
 const curated = [...readFileSync(new URL('language/src/main/kotlin/net/akazakov/unitcast/language/CuratedZones.kt', ROOT), 'utf8')
   .matchAll(/Place\(([^)]*)\)/g)].map((it) => [...it[1].matchAll(/"([^"]*)"/g)].map((part) => part[1]));
 const known = new Map(curated.flatMap(([, name, ...others]) => [name, ...others].map((it) => [it.toLowerCase(), name])));
-const plain = (name) => name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[.'’]/g, '').replace(/-/g, ' ')
-  .replace(/\bsaint\b/g, 'st');
+const plain = (name) => name.normalize('NFD').replace(/(?![\u0900-\u1cff\u3099\u309a])[\p{M}\u200c\u200d]/gu, '').toLowerCase().replace(/[.'’]/g, '').replace(/-/g, ' ')
+  .replace(/\bsaint\b/g, 'st').replace(/ı/g, 'i');
 /** The places with a name, the best known one first. */
 const world = new Map();
+const zones = new Map(curated.flatMap(([zone, ...others]) => others.map((it) => [it, zone])));
 for (const line of own(`${DATA.pathname}world-places.txt`.replace(ROOT.pathname, ''))) {
-  const [key, name, , region, offered] = line.split('|');
+  const [key, name, zone, region, offered] = line.split('|');
+  zones.set(name, zone);
   if (!world.has(key)) world.set(key, []);
   world.get(key).push({ name, country: region.split('-')[0], isOffered: offered === '+' });
+}
+/** What the clocks of the place with this English name show in winter and in summer, or nothing for an unknown one. */
+function clockOf(name) {
+  const timeZone = zones.get(name);
+  return timeZone && ['2027-01-01', '2027-07-01'].map((it) => new Date(it).toLocaleString('en', { timeZone })).join();
 }
 /** The name that the English parsed line has for a place, in the `country` if there is one with this name. */
 function canonical(name, country) {
@@ -318,6 +327,11 @@ function canonical(name, country) {
   const isAmbiguous = places.slice(1).some((it) => it.isOffered);
   return isAmbiguous ? place.name : known.get(name.toLowerCase()) ?? place?.name ?? name;
 }
+
+const territories = json('cldr-core', 'supplemental', 'territoryInfo.json').supplemental.territoryInfo;
+/** The countries where the language is an official one. */
+const homeOf = (code) => Object.keys(territories)
+  .filter((it) => /^(de_facto_)?official$/.test(territories[it].languagePopulation?.[code]?._officialStatus));
 
 function placeLines(code, languages) {
   const names = new Map();
@@ -341,21 +355,35 @@ function placeLines(code, languages) {
     for (const [region, name] of Object.entries(english)) {
       if (/^[A-Z]{2}(-alt-short)?$/.test(region) && territories[region]) add(name.replace(/ \(.*/, ''), territories[region], region.slice(0, 2));
     }
-    for (const { english: name, country, local } of cityNames(folder, language)) {
+    for (const { english: possible, country, local } of cityNames(folder, language, homeOf(code))) {
       // Another city may be the usual one with this name.
-      if (world.get(plain(name))?.[0].country === country) add(name, local);
+      const name = possible.find((it) => world.get(plain(it))?.[0].country === country);
+      if (name) add(name, local);
+      else if (process.env.VERBOSE) console.log(`${language}: ${possible[0]} is not known`);
     }
   }
   // The usual names of these zones are not places, so the city of the zone stands for them.
   for (const [zone, city] of [['Pacific', 'Los Angeles'], ['Mountain', 'Denver'], ['US Central', 'Chicago'], ['Eastern', 'New York']]) {
     if (names.has(city)) names.set(zone, { own: names.get(city).own.slice(0, 1), others: [] });
   }
-  return [...names].map(([english, { own, others }]) => {
+  const taken = new Map();
+  // Zones whose city the parser does not know go last.
+  const [found, others] = [true, false].map((isKnown) => [...names].filter(([english]) => !!clockOf(english) === isKnown));
+  return [...found, ...others].map(([english, { own, others }]) => {
     const city = names.get(english.replace(/,.*/, ''))?.own ?? [];
     const local = unique([...(own.length > 0 ? own : city.length > 0 ? city : [english]), ...others]);
     // Without accents it is the English name, which the parser knows anyway.
     return [english, ...local.filter((it, index) => index === 0 || plain(it) !== plain(english))];
-  }).filter((it) => it.length > 2 || it[0] !== it[1]).map((it) => it.join('|'));
+  }).map(([english, ...local]) => {
+    // Another place that is better known and has another clock keeps its name.
+    const clock = clockOf(english);
+    const free = local.filter((it) => (taken.get(it.toLowerCase()) ?? clock) === clock);
+    if (process.env.VERBOSE && free.length < local.length) console.log(`${code}: ${english} is not ${local.filter((it) => !free.includes(it))}`);
+    // And without its best name it would have one that nobody expects.
+    if (local.length > 0 && !free.includes(local[0])) return [english];
+    if (clock) free.forEach((it) => taken.set(it.toLowerCase(), clock));
+    return [english, ...free];
+  }).filter((it) => it.length > 2 || (it.length > 1 && it[0] !== it[1])).map((it) => it.join('|'));
 }
 
 for (const code of codes) {

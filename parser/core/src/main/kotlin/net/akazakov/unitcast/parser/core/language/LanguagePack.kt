@@ -68,6 +68,8 @@ public class FunctionName(
     public val lastArgument: BigDecimal? = null,
     /** Whether a number directly after the name is the last argument. The parsed line then writes it there. */
     public val isIndexed: Boolean = false,
+    /** Whether the name follows its argument. */
+    public val isAfter: Boolean = false,
 )
 
 public class ConstantName(

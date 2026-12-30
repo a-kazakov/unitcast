@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import androidx.navigationevent.NavigationEventInfo
@@ -127,8 +129,10 @@ private fun Readings(
 @Composable
 private fun Modifier.over(text: TextLayoutResult, range: Span): Modifier {
     val bounds = remember(text, range) { text.getPathForRange(range.start, range.end).getBounds() }
+    val isMirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val start = if (isMirrored) text.size.width - bounds.right else bounds.left
     return with(LocalDensity.current) {
-        offset(bounds.left.toDp(), bounds.top.toDp()).size(bounds.width.toDp(), bounds.height.toDp())
+        offset(start.toDp(), bounds.top.toDp()).size(bounds.width.toDp(), bounds.height.toDp())
     }
 }
 
@@ -138,7 +142,7 @@ internal fun linked(
     words: List<WordChoice>,
     styles: TextLinkStyles,
     onWordClick: (WordChoice) -> Unit,
-): AnnotatedString = with(AnnotatedString.Builder(line.text.unbroken())) {
+): AnnotatedString = with(AnnotatedString.Builder(ShownText(line.text).text)) {
     words.forEach { word ->
         val printed = line.placeOf(word.span) ?: return@forEach
         addLink(LinkAnnotation.Clickable("word", styles) { onWordClick(word) }, printed.start, printed.end)
@@ -150,4 +154,4 @@ internal fun linked(
 private fun ParsedLine.placeOf(word: Span): Span? = segments
     .filter { it.source.start <= word.start && word.end <= it.source.end && it.printed.start < it.printed.end }
     .minByOrNull { it.source.end - it.source.start }
-    ?.printed
+    ?.let { ShownText(text).placeOf(it.printed) }

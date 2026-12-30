@@ -57,6 +57,7 @@ next: अगले
 last: पिछले
 place-ending: -
 place Delhi: नई दिल्ली, दिल्ली
+place Seattle: सिएटल
 # --- arithmetic
 plus: जमा, धन, प्लस, जोड़
 minus: घटा, घटाव, माइनस, ऋण
@@ -83,3 +84,20 @@ number 1000000: मिलियन
 number 10000000: करोड़
 number 1000000000: अरब, बिलियन
 number 1000000000000: ट्रिलियन
+# --- functions; the international names are always known
+function sqrt: वर्गमूल, स्क्वायर रूट
+function cbrt: घनमूल, क्यूब रूट
+function sin: साइन, ज्या
+function cos: कोसाइन, कोज्या
+function tan: टैन्जेंट, स्पर्शज्या
+function ln: प्राकृतिक लघुगणक
+function log: लघुगणक
+function abs: निरपेक्ष मान
+function average: औसत
+function sum: योग
+function min: न्यूनतम
+function max: अधिकतम
+function factorial: क्रमगुणित, फैक्टोरियल
+function-after sqrt: का वर्गमूल, का स्क्वायर रूट, वर्गमूल
+function-after cbrt: का घनमूल, का क्यूब रूट, घनमूल
+function-after factorial: का क्रमगुणित, का फैक्टोरियल, क्रमगुणित, फैक्टोरियल

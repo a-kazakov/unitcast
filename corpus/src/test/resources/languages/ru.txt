@@ -33,4 +33,9 @@ sin(30 градусов) | sin(30 degrees)
 120 фунтов в кг | 120 pounds → kilograms
 5'11" в см | 5 feet + 11 inches → centimeters
 100 разделить на 4 | 100 ÷ 4
+10 квадратных метров в кв футах | 10 meters^2 → feet^2
+sin(30 град) | sin(30 degrees)
+500 Р в долларах | 500 RUB → USD
+корень из 16 | sqrt(16)
+синус 30 градусов | sin(30 degrees)
 10 руб | 10 RUB

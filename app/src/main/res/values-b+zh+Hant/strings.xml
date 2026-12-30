@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">zh</string>
+
+    <string name="query">輸入</string>
+    <string name="query_hint">計算或換算</string>
+    <string name="clear">清除</string>
+    <string name="copy">複製</string>
+    <string name="copied">已複製</string>
+    <string name="history">歷史記錄</string>
+    <string name="no_history">您的查詢會顯示在這裡</string>
+    <string name="back">返回</string>
+    <string name="clear_history">清除</string>
+    <string name="history_cleared">歷史記錄已清除</string>
+    <string name="undo">復原</string>
+    <string name="use_again">再次使用</string>
+    <string name="rates_of">匯率日期\n%1$s</string>
+    <string name="unix_time">Unix 時間</string>
+
+    <string name="how_it_works">用平常的話輸入算式或換算。</string>
+    <string name="try_this">例如：</string>
+    <string-array name="examples">
+        <item>20美元兌歐元</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>500的20%</item>
+        <item>(20歐元 + 10美元) / 3</item>
+        <item>37攝氏度是多少華氏度</item>
+        <item>sin(30度)</item>
+        <item>東京時間下午3點</item>
+        <item>pi * (5公分)^2</item>
+        <item>200元/小時 * 90分鐘</item>
+        <item>5英里等於多少公里</item>
+    </string-array>
+
+    <string name="unfinished">輸入還沒有完成</string>
+    <string name="unknown_word">不認識的詞</string>
+    <string name="invalid_number">不是有效的數字或日期</string>
+    <string name="missing_operator">這裡缺少運算符號</string>
+    <string name="syntax">這裡不能這樣寫</string>
+    <string name="incompatible_units">這些單位不能一起使用</string>
+    <string name="too_complex">輸入太長</string>
+    <string name="undefined">無定義</string>
+    <string name="out_of_domain">這個值沒有結果</string>
+    <string name="too_large">數字太大</string>
+    <string name="missing_rate">沒有這種貨幣的匯率</string>
+</resources>

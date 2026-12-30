@@ -59,9 +59,11 @@ class WordOfTwoRolesTest {
             below.flatMap { b ->
                 val rate = rate(a, b)
                 val conversions = targets(above, below) + above.flatMap { c -> below.map { converted(it, c) } }
+                // An amount of time for so much an hour, in another currency, begins with the same words.
+                val quotients = if (a in time) targets(above - a, below) + converted(a) else conversions
                 val rates = listOf(rate) + conversions.map { rate + it } + productsOf(rate, above - a, below)
-                rates + amountsFor(b, rate) +
-                    (overs + lasting).flatMap { word -> (conversions - converted(a)).map { quotient(word, a, b) + it } }
+                rates + amountsFor(b, rate) + wages(a, b, above) +
+                    (overs + lasting).flatMap { word -> (quotients - converted(a)).map { quotient(word, a, b) + it } }
             }
         }
 
@@ -102,6 +104,14 @@ class WordOfTwoRolesTest {
          * `100 km for 5 h in meters` does.
          */
         private fun amountsFor(unit: String, rate: Pair): List<Pair> = lasting.map { times(it, amount(5, unit), rate) }
+
+        /** An amount for a rate of money or for each unit of time, in another unit of what the rate is about. */
+        private fun wages(unit: String, per: String, above: List<String>): List<Pair> =
+            if (per in time || unit in money) {
+                amountsFor(per, rate(unit, per)).flatMap { wage -> (above - unit).map { wage + converted(it) } }
+            } else {
+                emptyList()
+            }
 
         private fun rate(above: String, below: String) = Pair(
             "${amount(12, above)} ${joined(per, each(below))}",

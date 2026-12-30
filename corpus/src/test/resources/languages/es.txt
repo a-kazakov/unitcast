@@ -24,5 +24,9 @@ el próximo lunes | January 4, 2027
 2 y media tazas en ml | 2,5 US cups → milliliters
 100 entre 4 | 100 ÷ 4
 a las tres de la tarde | December 30, 2026, 15:00 Luxembourg
+raíz de 16 | sqrt(16)
+raíz cúbica de 27 | cbrt(27)
+500 gr en kg | 500 grams → kilograms
 20 pavos en USD | 20 EUR → USD
 10 MX$ | 10 MXN
+10 metros cuadrados en ft² | 10 meters^2 → feet^2

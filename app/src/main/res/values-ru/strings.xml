@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ru</string>
+
+    <string name="query">Запрос</string>
+    <string name="query_hint">Посчитать или перевести</string>
+    <string name="clear">Стереть</string>
+    <string name="copy">Копировать</string>
+    <string name="copied">Скопировано</string>
+    <string name="history">История</string>
+    <string name="no_history">Здесь появятся ваши запросы</string>
+    <string name="back">Назад</string>
+    <string name="clear_history">Очистить</string>
+    <string name="history_cleared">История очищена</string>
+    <string name="undo">Вернуть</string>
+    <string name="use_again">Использовать снова</string>
+    <string name="rates_of">Курсы на\n%1$s</string>
+    <string name="unix_time">Время Unix</string>
+
+    <string name="how_it_works">Напишите обычными словами, что посчитать или перевести.</string>
+    <string name="try_this">Например:</string>
+    <string-array name="examples">
+        <item>20 долларов в евро</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>скидка 20% на 80</item>
+        <item>(20 евро + 10 долларов) / 3</item>
+        <item>180 фунтов в кг</item>
+        <item>sin(30 градусов)</item>
+        <item>15:00 по Токио</item>
+        <item>pi * (5 см)^2</item>
+        <item>500 рублей/час * 90 мин</item>
+        <item>сколько км в 5 милях</item>
+    </string-array>
+
+    <string name="unfinished">Запрос не закончен</string>
+    <string name="unknown_word">Незнакомое слово</string>
+    <string name="invalid_number">Это не число и не дата</string>
+    <string name="missing_operator">Здесь не хватает знака действия</string>
+    <string name="syntax">Это сюда не подходит</string>
+    <string name="incompatible_units">Эти единицы не сочетаются</string>
+    <string name="too_complex">Запрос слишком длинный</string>
+    <string name="undefined">Не определено</string>
+    <string name="out_of_domain">Для этого значения нет результата</string>
+    <string name="too_large">Слишком большое число</string>
+    <string name="missing_rate">Нет курса для этой валюты</string>
+</resources>

@@ -34,7 +34,13 @@
 300平方呎是幾平方米 | 300 feet^2 → meters^2
 5元每公斤 | 5 CNY/kilogram
 100公里每小时等于多少米每秒 | 100 kilometers/hour → meters/second
+16的平方根 | sqrt(16)
+根号2 | sqrt(2)
+100马力等于多少千瓦 | 100 metric horsepower → kilowatts
+每小时六十公里 | 60 kilometers/hour
+每人100元 | 100 CNY/person
 20美刀换人民币 | 20 USD → CNY
 10 元 | 10 CNY
+10平方米是多少ft² | 10 meters^2 → feet^2
 150美刀换成人民币 | 150 USD → CNY
 20块钱换美元 | 20 CNY → USD

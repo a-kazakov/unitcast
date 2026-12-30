@@ -1,4 +1,8 @@
 # Spanish names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*gram|gr
+*EUR-cent|cent,cents,céntimo,céntimos
+*IRR|rial,riales
 joule|one=joule;joules|J|julio,julios,+joule,+joules
 &week:sem,day:d,hour:h,minute:m,second:s|joined
 metric-horsepower|one=caballo de vapor;caballos de vapor|CV|!CV,cv,caballo,caballos

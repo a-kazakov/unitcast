@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performFirstLinkClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -24,8 +25,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.work.WorkManager
 import androidx.work.testing.WorkManagerTestInitHelper
 import net.akazakov.unitcast.data.RatesWorker
+import net.akazakov.unitcast.ui.ShownText
 import net.akazakov.unitcast.ui.Tags
-import net.akazakov.unitcast.ui.unbroken
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -73,6 +74,18 @@ class MainActivityTest {
         rule.activityRule.scenario.recreate()
         rule.waitUntilAtLeastOneExists(hasText("0.24 L"), TIMEOUT_MILLIS)
         rule.onNodeWithTag(Tags.FIELD).assertIsFocused()
+    }
+
+    @Test
+    @Config(qualifiers = "de-rDE")
+    fun `the app speaks the language of the system, even after a change`() {
+        rule.onNodeWithTag(Tags.FIELD).performTextInput("20 Meilen in km")
+        rule.waitUntilAtLeastOneExists(hasText("20 Meilen → Kilometer"), TIMEOUT_MILLIS)
+
+        RuntimeEnvironment.setQualifiers("+ar-rEG-ldrtl")
+        rule.activityRule.scenario.recreate()
+        rule.onNodeWithTag(Tags.FIELD).performTextReplacement("20 ميل بالكيلومتر")
+        rule.waitUntilAtLeastOneExists(hasText(ShownText("20 ميلاً ← كيلومتر").text), TIMEOUT_MILLIS)
     }
 
     @Test
@@ -152,12 +165,12 @@ class MainActivityTest {
         setClock("12")
         rule.onNodeWithTag(Tags.FIELD).performTextInput("6 pm UTC in UTC")
         rule.waitUntilAtLeastOneExists(
-            hasTestTag(Tags.PARSED).and(hasText("6:00 pm".unbroken(), substring = true)),
+            hasTestTag(Tags.PARSED).and(hasText(ShownText("6:00 pm").text, substring = true)),
             TIMEOUT_MILLIS,
         )
 
         listOf("24" to "18:00 UTC", "12" to "6:00 pm UTC").forEach { (clock, time) ->
-            val shown = hasText(time.unbroken(), substring = true)
+            val shown = hasText(ShownText(time).text, substring = true)
             rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
             setClock(clock)
             rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)

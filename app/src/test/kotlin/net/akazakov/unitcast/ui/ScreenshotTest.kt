@@ -134,6 +134,59 @@ class ScreenshotTest {
     @Config(qualifiers = "w411dp-h915dp-mdpi")
     fun phone_date() = capture("phone_date") { show(result("jan 5"), 340) }
 
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic() = capture("arabic") { showIn("ar", "5 أميال + 300 متر") }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_moment() = capture("arabic_moment") { showIn("ar", "3 م طوكيو") }
+
+    /** The answer is negative, and the line has no words from right to left. */
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_formula() = capture("arabic_formula") { showIn("ar", "(5 - 3 * 2^3) usd") }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_menu() = captureWindows("arabic_menu") {
+        showIn("ar", "3 كم - 180 باوند / 2 باوند * 4 كم")
+        openReadings()
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_empty() = capture("arabic_empty") { show(null, 340, units = unitsAt("", language = "ar")) }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_history() = capture("arabic_history") {
+        val texts = listOf("5 أميال بالكيلومتر", "sqrt(3^2 + 4^2)", "20 دولار باليورو", "3 م طوكيو")
+        show(null, 0, history = texts.map { HistoryEntry(it, result(it, language = "ar").answers.first().text) })
+        rule.onNodeWithContentDescription("السجل").performClick()
+    }
+
+    @Test
+    @Config(qualifiers = "ja-rJP-w411dp-h915dp-mdpi")
+    fun japanese() = capture("japanese") { showIn("ja", "明日の午後3時 東京") }
+
+    @Test
+    @Config(qualifiers = "ja-rJP-w411dp-h915dp-mdpi")
+    fun japanese_empty() = capture("japanese_empty") { show(null, 340, units = unitsAt("", language = "ja")) }
+
+    /** Vowel signs above, below and before the letters. */
+    @Test
+    @Config(qualifiers = "hi-rIN-w411dp-h915dp-mdpi")
+    fun hindi_vowel_signs() = capture("hindi_vowel_signs") { showIn("hi", "5 फुट 3 इंच सेमी में") }
+
+    /** Long words on a narrow screen. */
+    @Test
+    @Config(qualifiers = "de-rDE-w360dp-h640dp-mdpi")
+    fun german_empty() = capture("german_empty") { show(null, 260, units = unitsAt("", language = "de")) }
+
+    private fun ScreenRobot.showIn(language: String, text: String) =
+        show(result(text, language = language), 340, units = unitsAt(text, language = language))
+
     /** The main answer has two lines. */
     @Test
     @Config(qualifiers = "w411dp-h915dp-mdpi")

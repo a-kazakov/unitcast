@@ -8,11 +8,11 @@ public class PrintedWords(
     public val date: (LocalDate) -> String,
     /** The digits of a clock with twelve hours together with the half of the day. */
     public val time: (digits: String, isBeforeNoon: Boolean) -> String,
+    /** The text of a date together with the text of a time. */
+    public val moment: (date: String, time: String) -> String,
     public val percent: String,
     /** Follows the number of seconds after the Unix epoch. */
     public val timestamp: String,
     /** Comes before the radix of a number base. */
     public val numberBase: String,
-    /** The sign of a conversion, which points to the end of the line. */
-    public val arrow: String,
 )

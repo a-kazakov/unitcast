@@ -26,6 +26,10 @@
 100かける3 | 100 × 3
 100円の20%オフ | (100 − 20)% × 100 JPY
 1.5リットルは何ミリリットル | 1.5 liters → milliliters
+16の平方根 | sqrt(16)
+ルート2 | sqrt(2)
+100馬力をkWに | 100 metric horsepower → kilowatts
 20弗は何円 | 20 USD → JPY
 10 円 | 10 JPY
+10平方メートルは何ft² | 10 meters^2 → feet^2
 8畳は何平米 | 8 tatami → meters^2

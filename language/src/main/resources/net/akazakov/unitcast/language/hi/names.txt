@@ -1,4 +1,6 @@
 # Hindi names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*tonne|टन
 liter-per-100-km|लीटर प्रति 100 किलोमीटर|ली॰/100 किमी|ली/100 किमी
 stone|स्टोन|st|
 metric-horsepower|मीट्रिक हॉर्सपावर|PS|
@@ -22,6 +24,7 @@ turn|one=चक्कर;चक्कर||
 beat|धड़कन||
 millennium|सहस्राब्दी||
 angstrom|एंगस्ट्रॉम|Å|
+short-ton|शॉर्ट टन||टन
 long-ton|लॉन्ग टन||
 league|लीग||
 cubit|हाथ||
@@ -59,6 +62,7 @@ tola|one=तोला;तोले||
 +week|सप्ताह,हफ्ते,हफ़्ते,हफ्ता,हफ़्ता
 +month|महीना,महीने,माह,मास
 +year|साल,वर्ष,सालों
++degree|डिग्री
 +celsius|डिग्री सेल्सियस,सेल्सियस,डिग्री सेंटीग्रेड,सेंटीग्रेड,डिग्री
 +fahrenheit|डिग्री फ़ारेनहाइट,डिग्री फारेनहाइट,फारेनहाइट,फ़ारेनहाइट,डिग्री
 +acre|एकड़

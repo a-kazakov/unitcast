@@ -86,6 +86,7 @@ internal class ConversionReader(
             isPartial && shown?.unit.isUnitOf(value) -> Likelihood.SameUnits
             isPartial -> Likelihood.PartialConversion
             isInverse -> Likelihood.InverseConversion
+            shown.unit?.isUnusualFor(value) == true -> Likelihood.UnusualQuotient
             else -> Likelihood.Exact
         }
     }
@@ -98,6 +99,18 @@ internal class ConversionReader(
         val type = valueType()
         return (type.denominators.any { it.isNone } && value.denominators.none { it.isNone }) ||
             (isInverse && type.numerators.any { it.isNone } && factors.any { !it.unit.isSingle })
+    }
+
+    /**
+     * Whether a unit in the denominator has no constant ratio to others, or the [value] has its own unit in the
+     * numerator
+     * and that one usually stands below.
+     */
+    private fun UnitExpression.isUnusualFor(value: Operand): Boolean {
+        val (above, below) = factors.partition { it.exponent > 0 }
+        val isRepeated = value.node.unitFactors().any { it.unit == above.singleOrNull()?.unit && it.exponent > 0 }
+        return below.any { it.unit.standard != null } ||
+            (isRepeated && below.isNotEmpty() && above.single().unit.dimension in state.context.usualDenominators)
     }
 
     private fun UnitExpression?.isUnitOf(value: Operand): Boolean =

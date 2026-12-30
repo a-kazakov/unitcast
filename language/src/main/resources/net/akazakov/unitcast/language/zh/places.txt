@@ -7,37 +7,35 @@ Gaborone|哈博罗内|嘉柏隆里
 Kinshasa|金沙萨|金夏沙
 Lubumbashi|卢本巴希|盧本巴希
 Bangui|班吉|班基
-Brazzaville|布拉柴维尔|布拉柴維爾
+Brazzaville|布拉柴维尔|布拉柴維爾|布拉柴維尔
 Abidjan|阿比让|阿比讓
 Douala|杜阿拉
 Djibouti|吉布提|吉布地市|吉布地
 Algiers|阿尔及尔|阿爾及爾
 Cairo|开罗|開羅|埃及
 Laayoune|Laayoune|阿尤恩
-Asmera|阿斯马拉|阿斯瑪拉
-Ceuta|休达|休達
-Addis Ababa|亚的斯亚贝巴|阿迪斯阿貝巴
-Libreville|利伯维尔|自由市
+Addis Ababa|亚的斯亚贝巴|阿迪斯阿贝巴|阿迪斯阿貝巴
+Libreville|利伯维尔|自由市|利伯維尔
 Accra|阿克拉
 Banjul|班珠尔|班竹
-Conakry|科纳克里|科納克里|柯那克里
+Conakry|科纳克里|柯那克里|科納克里
 Malabo|马拉博|馬拉博
 Bissau, Guinea-Bissau|比绍|比紹
 Nairobi|内罗毕|奈洛比|內羅比|肯尼亚|肯亞
-Monrovia|蒙罗维亚|蒙羅維亞
-Maseru|马塞卢|馬賽魯
+Monrovia|蒙罗维亚|蒙羅維亞|蒙罗維亞
+Maseru|马塞卢|馬賽魯|馬塞盧
 Tripoli, Libya|的黎波里
 Casablanca|卡萨布兰卡|卡薩布蘭卡
 Bamako|巴马科|巴馬科
 Nouakchott|努瓦克肖特|諾克少
-Blantyre|布兰太尔|布蘭太爾
+Blantyre|布兰太尔|布蘭太爾|布蘭太尔
 Maputo|马普托|馬普托
 Windhoek|温得和克|溫得和克
 Niamey|尼亚美|尼亞美
 Lagos, Nigeria|拉各斯|拉哥斯
 Kigali|基加利|吉佳利
 Khartoum|喀土穆
-Freetown|弗里敦|自由市|自由城
+Freetown|弗里敦|自由城
 Dakar|达喀尔|達喀爾
 Mogadishu|摩加迪沙|摩加迪休
 Juba|朱巴
@@ -46,23 +44,21 @@ Mbabane|姆巴巴纳|墨巴本
 N'Djamena|恩贾梅纳|恩賈梅納
 Lomé|洛美
 Tunis|突尼斯
-Dar es Salaam|达累斯萨拉姆|沙蘭港
+Dar es Salaam|达累斯萨拉姆|沙蘭港|達累斯薩拉姆
 Kampala|坎帕拉
-Johannesburg|约翰内斯堡|約翰尼斯堡|南非
+Johannesburg|约翰内斯堡|約翰尼斯堡|約翰内斯堡|南非
 Lusaka|卢萨卡|路沙卡
 Harare|哈拉雷
 Antigua|安提瓜|安地卡
 Anguilla|安圭拉|安奎拉
-Rio Gallegos|里奥加耶戈斯|里奧加耶戈斯
 San Juan, Puerto Rico|圣胡安|聖胡安
 Ushuaia|乌斯怀亚|烏斯懷亞
-La Rioja|拉里奥哈|拉略哈
-San Luis, Argentina|圣路易斯|聖路易
-Salta|萨尔塔|薩爾塔
-San Miguel de Tucumán|San Miguel de Tucumán|图库曼|吐庫曼
+La Rioja|拉里奥哈|拉略哈|拉里奧哈
+San Luis, Argentina|圣路易斯|聖路易|聖路易斯
+Salta|萨尔塔|薩爾塔|薩尔塔
+San Miguel de Tucumán|圣米格尔-德图库曼|聖米格尔-德图庫曼|图库曼|吐庫曼
 Mendoza|门多萨|門多薩
 Catamarca|卡塔马卡|卡塔馬卡
-Jujuy|胡胡伊
 Córdoba, Argentina|科尔多瓦|哥多華
 Buenos Aires|布宜诺斯艾利斯|布宜諾斯艾利斯|阿根廷
 Aruba|阿鲁巴|荷屬阿魯巴
@@ -70,48 +66,31 @@ Barbados|巴巴多斯|巴貝多
 Saint Barthelemy|圣巴泰勒米岛|圣巴泰勒米|聖巴托洛繆島|聖巴瑟米
 La Paz, Bolivia|拉巴斯
 Kralendijk|克拉伦代克|克拉倫代克
-Eirunepe|依伦尼贝|艾魯內佩
-Rio Branco|里奥布郎库|里約布蘭
-Porto Velho|波多韦柳|維留港
+Rio Branco|里奥布郎库|里约布兰科|里約布蘭|里約布蘭科
+Porto Velho|波多韦柳|韦柳港|維留港|韋柳港
 Boa Vista|博阿维斯塔|保維斯塔
-Manaus|马瑙斯|瑪瑙斯
-Cuiabá|库亚巴|古雅巴
+Manaus|马瑙斯|马𰡻斯|瑪瑙斯|馬瑙斯
+Cuiabá|库亚巴|古雅巴|庫亞巴
 Santarém, Brazil|圣塔伦|聖塔倫
-Campo Grande, Mato Grosso do Sul|大坎普|格蘭場
+Campo Grande, Mato Grosso do Sul|大坎普|格兰德营|格蘭場|格蘭德營
 Belém|贝伦|貝倫
 Araguaína|阿拉瓜伊纳|阿拉圭那
 Sao Paulo|圣保罗|聖保羅
 Bahia|巴伊亚|巴伊阿
-Fortaleza|福塔雷萨|福塔力莎
-Maceió|马塞约|馬瑟歐
+Fortaleza|福塔雷萨|福塔力莎|福塔雷薩
+Maceió|马塞约|馬瑟歐|馬塞約
 Recife|累西腓|雷西非
-Noronha|洛罗尼亚|諾倫哈
-Nassau|拿骚|拿索
+Nassau|拿骚|拿索|拿騷
 Belize|伯利兹|貝里斯
-Dawson|道森
 Whitehorse|怀特霍斯|懷特霍斯
-Inuvik|伊努维克|伊奴維克
 Vancouver, British Columbia|温哥华|溫哥華
-Fort Nelson|纳尔逊堡|納爾遜堡
-Dawson Creek|道森克里克
-Creston|克雷斯顿|克雷斯頓
-Edmonton|埃德蒙顿|艾德蒙吞
-Swift Current|斯威夫特卡伦特|斯威夫特卡倫特
-Cambridge Bay|剑桥湾|劍橋灣
+Edmonton|埃德蒙顿|艾德蒙吞|埃德蒙頓
 Regina|里贾纳|里賈納
 Winnipeg|温尼伯|溫尼伯
-Resolute|雷索卢特|羅斯魯特
-Rankin Inlet|兰今湾|蘭今灣
-Coral Harbour|阿蒂科肯
 Toronto|多伦多|多倫多
 Iqaluit|伊魁特
-Moncton|蒙克顿|蒙克頓
 Halifax, Nova Scotia|哈利法克斯|哈里法克斯
-Goose Bay|古斯湾|鵝灣
-Glace Bay|格莱斯贝|格雷斯貝
-Blanc-Sablon|布兰克萨布隆|白朗薩布隆
-St. John's, Canada|圣约翰斯|聖約翰
-Coyhaique|科伊艾克
+St. John's, Canada|圣约翰斯|聖約翰|聖約翰斯
 Punta Arenas|蓬塔阿雷纳斯|蓬塔阿雷納斯
 Santiago|圣地亚哥|聖地牙哥|聖地亞哥|智利
 Bogota|波哥大|哥伦比亚|哥倫比亞
@@ -119,85 +98,54 @@ Costa Rica|哥斯达黎加|哥斯大黎加
 Havana|哈瓦那
 Curacao|库拉索|庫拉索
 Dominica|多米尼加|多米尼克
-Santo Domingo|圣多明各|聖多明哥
+Santo Domingo|圣多明各|圣多明哥|聖多明哥
 Guayaquil|瓜亚基尔|瓜亞基爾
 Grenada|格林纳达|格瑞納達|格瑞那達
-Cayenne|卡宴|開雲
-Thule|图勒|杜里
-Godthab|努克
-Scoresbysund|斯科列斯比桑德|伊托科爾托米特
-Danmarkshavn|丹马沙文|丹馬沙文
+Cayenne|卡宴|开云|開雲
 Guadeloupe|瓜德罗普|瓜地洛普
 Guatemala|危地马拉|瓜地馬拉
 Guyana|圭亚那|蓋亞那
 Tegucigalpa|特古西加尔巴|德古斯加巴
 Port-au-Prince|太子港
 Jamaica|牙买加|牙買加
-St Kitts|圣基茨|聖基茨
-Cayman|开曼|開曼群島
 Saint Lucia|圣卢西亚|聖露西亞
-Marigot|马里戈特|马里戈|馬里戈特
+Marigot|马里戈特|马里戈|馬里戈特|馬里戈
 Martinique|马提尼克|馬丁尼克
 Montserrat|蒙特塞拉特|蒙哲臘
-Tijuana|蒂华纳|蒂華納|提華納
+Tijuana|蒂华纳|提華納|蒂華納
 Hermosillo|埃莫西约|埃莫西約
-Ciudad Juárez|华雷斯城|華雷斯城|華雷斯
+Ciudad Juárez|华雷斯城|華雷斯|華雷斯城
 Mazatlán|马萨特兰|馬薩特蘭
-Chihuahua|奇瓦瓦|奇華華
-Bahia Banderas|巴伊亚班德拉斯|巴伊亞班德拉斯
-Ojinaga|奥希纳加|奧希納加
+Chihuahua|奇瓦瓦|奇華華|奇瓦瓦市
 Monterrey|蒙特雷|蒙特瑞
 Mexico City|墨西哥城|墨西哥市|墨西哥
 Heroica Matamoros|Heroica Matamoros|马塔莫罗斯|馬塔莫羅斯
 Mérida, Mexico|梅里达|梅里達
 Cancún|坎昆
-Managua|马那瓜|馬納瓜|馬拿瓜
+Managua|马那瓜|马纳瓜|馬拿瓜
 Panama|巴拿马|巴拿馬
 Lima|利马|利馬|秘鲁|秘魯
-Miquelon|密克隆|密啟崙
 Puerto Rico|波多黎各
 Asunción|亚松森|亞松森
-Paramaribo|帕拉马里博|巴拉馬利波
+Paramaribo|帕拉马里博|巴拉馬利波|帕拉馬里博
 El Salvador|萨尔瓦多|薩爾瓦多
-Lower Princes|下太子区|下太子區
-Grand Turk|大特克|大特克島
 Port of Spain|西班牙港
-Adak|埃达克|艾達克
-Nome|诺姆|諾姆
 Anchorage|安克雷奇|安克拉治
-Yakutat|亚库塔特|雅庫塔
-Sitka|锡特卡|錫特卡
 Juneau|朱诺|朱諾
-Metlakatla|梅特拉卡特拉
 Los Angeles|洛杉矶|洛杉磯
 Boise|博伊西|波夕
 Phoenix|凤凰城|鳳凰城
 Denver|丹佛
-Beulah|北达科他州比尤拉|北達科他州布由拉
-New Salem|北达科他州新塞勒姆|北達科他州紐沙倫
-Center|北达科他州申特|北達科他州中心
 Chicago|芝加哥
-Menominee|梅诺米尼|美諾米尼
-Vincennes|印第安纳州温森斯|印第安那州溫森斯
-Petersburg|印第安纳州彼得斯堡|印第安那州彼得堡
-Tell City|印第安纳州特尔城|印第安那州泰爾城
-Knox|印第安纳州诺克斯|印第安那州諾克斯
-Winamac|印第安纳州威纳马克|印第安那州威納馬克
-Marengo|印第安纳州马伦戈|印第安那州馬倫哥
-Vevay|印第安纳州维维市|印第安那州維威
-Indianapolis|印第安纳波利斯|印第安那波里斯
-Louisville|路易斯维尔|路易斯維爾
-Monticello|肯塔基州蒙蒂塞洛|肯塔基州蒙地卻羅
+Indianapolis|印第安纳波利斯|印第安那波里斯|印第安納波利斯
+Louisville|路易斯维尔|路易维尔|路易斯維爾|路易維爾
 Detroit|底特律
-New York|纽约|紐約|紐約市
-Montevideo|蒙得维的亚|蒙特維多
-St Vincent|圣文森特|聖文森
+New York|纽约|紐約|纽约市|紐約市
+Montevideo|蒙得维的亚|蒙特维多|蒙特維多
 Caracas|加拉加斯|卡拉卡斯
-Tortola|托尔托拉|托爾托拉
-St Thomas|圣托马斯|聖托馬斯
 Dubai|迪拜|杜拜|阿拉伯联合酋长国|阿拉伯聯合大公國
 Kabul|喀布尔|喀布爾
-Yerevan|埃里温|葉里溫
+Yerevan|埃里温|叶里温|葉里溫
 Baku|巴库|巴庫
 Dhaka|达卡|達卡|孟加拉国|孟加拉
 Bahrain|巴林
@@ -205,8 +153,7 @@ Bandar Seri Begawan|斯里巴加湾市|文莱|汶萊
 Thimphu|廷布
 Ürümqi|乌鲁木齐|乌鲁木齐市|烏魯木齊
 Shanghai|上海
-Nicosia|尼科西亚|尼古西亞
-Famagusta|法马古斯塔|法馬古斯塔
+Nicosia|尼科西亚|尼古西亞|尼科西亞
 Tbilisi|第比利斯
 Hong Kong|香港
 Jakarta|雅加达|雅加達|印度尼西亚|印尼
@@ -224,45 +171,39 @@ Phnom Penh|金边|金邊
 Pyongyang|平壤
 Seoul|首尔|首尔特别市|首爾|韩国|南韓
 Kuwait|科威特
-Aktau|Aktau|阿克套
+Aktau|阿克套
 Oral|乌拉尔|烏拉爾
 Atyrau|阿特劳|阿特勞
 Aktobe|Aktobe|阿克托别|阿克托比
-Kostanay|Kostanay|库斯塔奈|庫斯塔奈
-Qyzylorda|克孜洛尔达|克孜勒奧爾達
+Kostanay|库斯塔奈|庫斯塔奈
+Qyzylorda|克孜洛尔达|克孜勒奥尔达|克孜勒奧爾達
 Almaty|阿拉木图|阿拉木圖
 Vientiane|万象|永珍
 Beirut|贝鲁特|貝魯特
-Colombo, Sri Lanka|科伦坡|可倫坡
+Colombo, Sri Lanka|科伦坡|可伦坡|可倫坡
 Yangon|仰光
-Hovd|科布多
 Ulaanbaatar|乌兰巴托|烏蘭巴托|蒙古
 Macau|澳门|澳門
 Kuala Lumpur|吉隆坡|马来西亚|馬來西亞
 Kuching|古晋|古晉
-Katmandu|加德满都|加德滿都
-Muscat|马斯喀特|馬斯開特
+Muscat|马斯喀特|馬斯開特|馬斯喀特
 Manila|马尼拉|馬尼拉|菲律宾|菲律賓
 Karachi|卡拉奇|喀拉蚩|巴基斯坦
 Gaza|加沙|加薩
-Hebron|希伯伦|赫布隆
+Hebron|希伯伦|希伯仑|赫布隆|希伯侖
 Qatar|卡塔尔|卡達
 Yekaterinburg|叶卡捷琳堡|葉卡捷林堡|葉卡捷琳堡
 Omsk|鄂木斯克
 Novosibirsk|新西伯利亚|新西伯利亞
-Barnaul|巴尔瑙尔|巴爾瑙爾
+Barnaul|巴尔瑙尔|巴尔𰡻尔|巴爾瑙爾
 Tomsk|托木斯克
 Novokuznetsk|新库兹涅茨克|新庫茲涅茨克
 Krasnoyarsk|克拉斯诺亚尔斯克|克拉斯諾亞爾斯克
-Irkutsk|伊尔库茨克|伊爾庫次克
+Irkutsk|伊尔库茨克|伊爾庫次克|伊爾庫茨克
 Chita, Russia|赤塔
 Yakutsk|雅库茨克|雅庫次克
 Vladivostok|海参崴|海參崴
-Khandyga|汉德加|堪地加
-Sakhalin|萨哈林|庫頁島
-Ust-Nera|乌斯内拉|烏斯內拉
 Magadan|马加丹|馬加丹
-Srednekolymsk|中科雷姆斯克
 Kamchatka|堪察加
 Anadyr|阿纳德尔|阿那底
 Riyadh|利雅得|利雅德|沙特阿拉伯|沙烏地阿拉伯
@@ -273,42 +214,34 @@ Dushanbe|杜尚别|杜桑貝
 Dili|帝力
 Ashgabat|阿什哈巴德|阿什哈巴特
 Taipei|台北|台北市|臺北市|台湾|台灣
-Samarkand|撒马尔罕|撒馬爾罕
+Samarkand|撒马尔罕|撒馬爾罕|撒馬尔罕
 Tashkent|塔什干|乌兹别克斯坦|烏茲別克
 Ho Chi Minh City|胡志明市
 Aden|亚丁|亞丁
 Bermuda|百慕大|百慕達
 Cabo Verde|Cabo Verde|佛得角|維德角
-Canary|加那利|加納利
 Stanley, Falkland Islands|斯坦利|史坦利
-Faeroe|法罗|法羅群島
-South Georgia|南乔治亚|南喬治亞
-Reykjavik|雷克雅未克|雷克亞維克|雷克雅維克
+Reykjavik|雷克雅未克|雷克亚维克|雷克雅維克|雷克亞維克
 Azores|亚速尔群岛|亞速爾群島
 Madeira|马德拉|馬得拉群島
 Saint Helena|圣赫勒拿|聖赫勒拿島
 Perth|珀斯|伯斯
-Eucla|尤克拉
-Darwin|达尔文|達爾文
-Adelaide|阿德莱德|阿得雷德
-Broken Hill|布罗肯希尔|布羅肯希爾
+Darwin|达尔文|达尔文港|達爾文|達尔文
+Adelaide|阿德莱德|阿得雷德|阿德萊德
 Melbourne|墨尔本|墨爾本
 Hobart|霍巴特|荷巴特
-Lindeman|林德曼
 Sydney|悉尼|雪梨
 Brisbane|布里斯班|布利斯班
-Lord Howe|豪勋爵岛|豪勳爵島
 Andorra|安道尔|安道爾
 Tirana|地拉那
 Vienna|维也纳|維也納|奥地利|奧地利
 Mariehamn|玛丽港|瑪麗港
 Sarajevo|萨拉热窝|塞拉耶佛
 Brussels|布鲁塞尔|布魯塞爾|比利时|比利時
-Sofia|索非亚|索菲亞
+Sofia|索非亚|索菲亚|索菲亞
 Minsk|明斯克|明斯克市
 Zurich|苏黎世|蘇黎世|瑞士
 Prague|布拉格|捷克
-Busingen|布辛根
 Berlin|柏林|德国|德國
 Copenhagen|哥本哈根|丹麦|丹麥
 Tallinn|塔林
@@ -319,18 +252,18 @@ London, United Kingdom|伦敦|倫敦
 Guernsey|根西岛|根息島|根息
 Gibraltar|直布罗陀|直布羅陀
 Athens, Greece|雅典
-Zagreb|萨格勒布|札格瑞布
+Zagreb|萨格勒布|札格瑞布|薩格勒布
 Budapest|布达佩斯|布達佩斯|匈牙利
 Dublin, Ireland|都柏林
 Isle of Man|马恩岛|曼島
 Rome|罗马|罗马市|羅馬|意大利|義大利
 Jersey|泽西岛|澤西島
-Vaduz|瓦杜兹|瓦都茲
-Vilnius|维尔纽斯|維爾紐斯
-Luxembourg|卢森堡|盧森堡市|盧森堡
+Vaduz|瓦杜兹|瓦都兹|瓦都茲
+Vilnius|维尔纽斯|維爾紐斯|維尔紐斯
+Luxembourg|卢森堡|卢森堡市|盧森堡|盧森堡市
 Riga|里加
 Monaco|摩纳哥|摩納哥
-Chisinau|基希讷乌|基西紐
+Chisinau|基希讷乌|基西紐|基希訥烏
 Podgorica|波德戈里察|波多里察
 Skopje|斯科普里|史高比耶
 Malta|马耳他|馬爾他
@@ -339,7 +272,7 @@ Oslo|奥斯陆|奧斯陸|挪威
 Warsaw|华沙|華沙|波兰|波蘭
 Lisbon|里斯本|葡萄牙
 Bucharest|布加勒斯特|罗马尼亚|羅馬尼亞
-Belgrade|贝尔格莱德|貝爾格勒
+Belgrade|贝尔格莱德|貝爾格勒|貝尔格萊德
 Kaliningrad|加里宁格勒|加里寧格勒
 Moscow|莫斯科|俄罗斯|俄羅斯
 Volgograd|伏尔加格勒|伏爾加格勒
@@ -347,112 +280,75 @@ Saratov|萨拉托夫|薩拉托夫
 Astrakhan|阿斯特拉罕
 Ulyanovsk|乌里扬诺夫斯克|烏里揚諾夫斯克
 Kirov, Kirov Oblast|基洛夫
-Samara, Russia|萨马拉|薩馬拉|沙馬拉
+Samara, Russia|萨马拉|沙馬拉|薩馬拉
 Stockholm|斯德哥尔摩|斯德哥爾摩|瑞典
-Ljubljana|卢布尔雅那|盧比安納
+Ljubljana|卢布尔雅那|盧比安納|盧布尔雅那
 Bratislava|布拉迪斯拉发|布拉提斯拉瓦
-San Marino|圣马力诺|聖馬力諾|聖馬利諾
+San Marino|圣马力诺|聖馬利諾|聖馬力諾
 Istanbul|伊斯坦布尔|伊斯坦堡
-Kyiv|基輔|基辅|乌克兰|烏克蘭
+Kyiv|基辅|基輔|乌克兰|烏克蘭
 Simferopol|辛菲罗波尔|辛非洛浦
 Vatican|梵蒂冈|梵蒂岡
-Cocos|可可斯|科科斯（基林）群岛|科科斯群島|科克斯（基靈）群島
-Christmas|圣诞岛|聖誕島
-Chagos|查戈斯
-Comoro|科摩罗|科摩羅群島
 Antananarivo|安塔那那利佛|塔那那利佛|安塔那那利弗
 Mauritius|毛里求斯|模里西斯
 Maldives|马尔代夫|馬爾地夫
 Reunion|留尼汪|留尼旺島|留尼旺
-Mahe|马埃岛|馬埃島
-Kerguelen|凯尔盖朗|凱爾蓋朗島
 Mayotte|马约特|馬約特島
 Honolulu|檀香山
 Pago Pago|帕果帕果|巴哥巴哥
 Rarotonga|拉罗汤加|拉羅湯加
-Easter|复活节岛|復活島
 Galapagos|科隆群岛|加拉巴哥群島
 Fiji|斐济|斐濟
-Truk|特鲁克群岛|楚克
-Ponape|波纳佩岛|波納佩
-Kosrae|库赛埃|科斯瑞
 Guam|关岛|關島
-Enderbury|坎顿岛|坎頓島
-Kiritimati|基里地马地岛|基里地馬地島
 Tarawa|塔拉瓦
-Kwajalein|夸贾林|瓜加林島
 Majuro|马朱罗|馬朱諾
 Saipan|塞班
 Noumea|努美阿|諾美亞
 Norfolk, Virginia|诺福克|諾福克
 Nauru|瑙鲁|諾魯
 Niue|纽埃|紐埃島
-Chatham|查塔姆|查坦
-Auckland|奥克兰|奧克蘭都會區|奧克蘭
+Auckland|奥克兰|奥克兰都会区|奧克蘭|奧克蘭都會區
 Tahiti|塔希提|大溪地
-Marquesas|马克萨斯|馬可薩斯島
-Gambier|甘比尔|甘比爾群島
-Port Moresby|莫尔兹比港|莫士比港|巴布亚新几内亚|巴布亞紐幾內亞
-Bougainville|布干维尔|布干維爾
+Port Moresby|莫尔兹比港|莫士比港|莫尔茲比港|巴布亚新几内亚|巴布亞紐幾內亞
 Pitcairn|皮特凯恩|皮特肯群島|皮特凯恩群岛
 Palau|帕劳|帛琉
-Guadalcanal|瓜达尔卡纳尔|瓜達康納爾島
-Fakaofo|法考福
-Tongatapu|东加塔布|東加塔布島
 Funafuti|富纳富提|富那富提
-Midway|中途岛|中途島
-Wake|威克
-Efate|埃法特
-Wallis|瓦利斯
 Apia|阿皮亚|阿皮亞
-Ascension Island|阿森松岛|阿森松島
 Afghanistan|阿富汗
-Antigua & Barbuda|安提瓜和巴布达|安地卡及巴布達
 Albania|阿尔巴尼亚|阿爾巴尼亞
 Armenia|亚美尼亚|亞美尼亞
 Angola|安哥拉
-Antarctica|南极洲|南極洲
 American Samoa|美属萨摩亚|美屬薩摩亞
 Canberra|堪培拉|澳大利亚|澳洲
 Aland Islands|奥兰群岛|奧蘭群島
 Azerbaijan|阿塞拜疆|亞塞拜然
-Bosnia & Herzegovina|波斯尼亚和黑塞哥维那|波士尼亞與赫塞哥維納
 Burkina Faso|布基纳法索|布吉納法索
 Bulgaria|保加利亚|保加利亞
 Burundi|布隆迪|蒲隆地
 Benin|贝宁|貝南
 Bolivia|玻利维亚|玻利維亞
 Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |荷属加勒比区|荷蘭加勒比區
-Brasilia|巴西利亚|巴西
+Brasilia|巴西利亚|巴西利亞|巴西
 Bahamas|巴哈马|巴哈馬
 Bhutan|不丹
-Bouvet Island|布韦岛|布威島
 Botswana|博茨瓦纳|波札那
 Belarus|白俄罗斯|白俄羅斯
-Ottawa|渥太華|加拿大
-Congo - Kinshasa|刚果（金）|剛果（金夏沙）
+Ottawa|渥太华|渥太華|加拿大
 Central African Republic|中非共和国|中非共和國
-Congo - Brazzaville|刚果（布）|剛果（布拉薩）
 Ivory Coast|Ivory Coast|科特迪瓦|象牙海岸
 Cook Islands|库克群岛|庫克群島
 Cameroon|喀麦隆|喀麥隆
 Beijing|北京|中国|中國
-Clipperton Island|克利珀顿岛|克里派頓島
-Sark|萨克岛|薩克島
 Cuba|古巴
 Christmas Island|圣诞岛|聖誕島
 Cyprus|塞浦路斯|賽普勒斯
-Diego Garcia|迪戈加西亚岛|迪亞哥加西亞島
 Dominican Republic|多米尼加共和国|多明尼加共和國
 Algeria|阿尔及利亚|阿爾及利亞
-Ceuta & Melilla|休达及梅利利亚|休達與梅利利亞
 Quito|基多|厄瓜多尔|厄瓜多
 Estonia|爱沙尼亚|愛沙尼亞
 Western Sahara|西撒哈拉
 Eritrea|厄立特里亚|厄利垂亞
 Ethiopia|埃塞俄比亚|衣索比亞
-European Union|欧盟|歐盟
-Eurozone|欧元区|歐元區
 Falkland Islands|福克兰群岛|福克蘭群島
 Palikir|帕利基尔|密克罗尼西亚|密克羅尼西亞
 Faroe Islands|法罗群岛|法羅群島
@@ -466,17 +362,13 @@ Gambia|冈比亚|甘比亞
 Guinea|几内亚|幾內亞
 Equatorial Guinea|赤道几内亚|赤道幾內亞
 Athens|Athens|希腊|希臘
-South Georgia & South Sandwich Islands|南乔治亚和南桑威奇群岛|南喬治亞與南三明治群島
 Guinea-Bissau|几内亚比绍|幾內亞比索
-Hong Kong SAR China|中国香港特别行政区|中國香港特別行政區
-Heard Island & McDonald Islands|赫德岛和麦克唐纳群岛|赫德島及麥唐納群島
 Honduras|洪都拉斯|宏都拉斯
 Croatia|克罗地亚|克羅埃西亞
 Haiti|海地
 Canary Islands|加纳利群岛|加那利群島
 Dublin|Dublin|爱尔兰|愛爾蘭
 India|印度|孟买|德里|新德里|孟買
-British Indian Ocean Territory|英属印度洋领地|英屬印度洋領地
 Iraq|伊拉克
 Iran|伊朗
 Iceland|冰岛|冰島
@@ -485,7 +377,6 @@ Kyrgyzstan|吉尔吉斯斯坦|吉爾吉斯
 Cambodia|柬埔寨
 Kiribati|基里巴斯|吉里巴斯
 Comoros|科摩罗|葛摩
-St. Kitts & Nevis|圣基茨和尼维斯|聖克里斯多福及尼維斯
 North Korea|朝鲜|北韓
 Cayman Islands|开曼群岛|開曼群島
 Kazakhstan|哈萨克斯坦|哈薩克
@@ -507,7 +398,6 @@ Marshall Islands|马绍尔群岛|馬紹爾群島
 North Macedonia|北马其顿|北馬其頓
 Mali|马里|馬利
 Nay Pyi Taw|Nay Pyi Taw|缅甸|緬甸
-Macao SAR China|中国澳门特别行政区|中國澳門特別行政區
 Macao|澳门|澳門
 Northern Mariana Islands|北马里亚纳群岛|北馬利安納群島
 Mauritania|毛里塔尼亚|茅利塔尼亞
@@ -519,235 +409,219 @@ Niger|尼日尔|尼日
 Norfolk Island|诺福克岛|諾福克島
 Lagos|Lagos|尼日利亚|奈及利亞
 Nicaragua|尼加拉瓜
-Kathmandu|加德滿都|尼泊尔|尼泊爾
+Kathmandu|加德满都|加德滿都|尼泊尔|尼泊爾
 Wellington|Wellington|新西兰|紐西蘭
 Oman|阿曼
 French Polynesia|法属波利尼西亚|法屬玻里尼西亞
-St. Pierre & Miquelon|圣皮埃尔和密克隆群岛|聖皮埃與密克隆群島
 Palestinian Territory|Palestinian Territory|巴勒斯坦领土|巴勒斯坦|巴勒斯坦自治區
 Paraguay|巴拉圭
-Outlying Oceania|大洋洲边远群岛|大洋洲邊疆群島
 Serbia|塞尔维亚|塞爾維亞
-Rwanda|卢旺达|盧安達
+Rwanda|卢旺达
 Solomon Islands|所罗门群岛|索羅門群島
 Seychelles|塞舌尔|塞席爾
 Sudan|苏丹|蘇丹
-St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|圣赫勒拿|聖赫勒拿島
 Slovenia|斯洛文尼亚|斯洛維尼亞
-Svalbard & Jan Mayen|斯瓦尔巴和扬马延|挪威屬斯瓦巴及尖棉
 Slovakia|斯洛伐克
 Sierra Leone|塞拉利昂|獅子山
 Senegal|塞内加尔|塞內加爾
 Somalia|索马里|索馬利亞
 Suriname|苏里南|蘇利南
 South Sudan|南苏丹|南蘇丹
-São Tomé & Príncipe|圣多美和普林西比|聖多美普林西比
 Sint Maarten|荷属圣马丁|荷屬聖馬丁
 Syria|叙利亚|敘利亞
 Eswatini|斯威士兰|史瓦帝尼
-Tristan da Cunha|特里斯坦-达库尼亚群岛|特里斯坦達庫尼亞群島
-Turks & Caicos Islands|特克斯和凯科斯群岛|土克斯及開科斯群島
 Chad|乍得|查德
-French Southern and Antarctic Lands|法属南部领地|法屬南部屬地
 Togo|多哥
 Tajikistan|塔吉克斯坦|塔吉克
-Tokelau|托克劳|托克勞群島
 Timor Leste|东帝汶|東帝汶
 Turkmenistan|土库曼斯坦|土庫曼
 Tunisia|突尼斯|突尼西亞
 Tonga|汤加|東加
 Turkey|Turkey|土耳其
-Trinidad & Tobago|特立尼达和多巴哥|千里達及托巴哥
 Tuvalu|图瓦卢|吐瓦魯
 Tanzania|坦桑尼亚|坦尚尼亞
 Uganda|乌干达|烏干達
-U.S. Outlying Islands|美国本土外小岛屿|美國本土外小島嶼
-United Nations|联合国|聯合國
-Washington D.C.|华盛顿特区|美国|美國
+Washington D.C.|华盛顿特区|華盛頓特区|美国|美國
 Uruguay|乌拉圭|烏拉圭
 Vatican City|梵蒂冈|梵蒂岡
-St. Vincent & Grenadines|圣文森特和格林纳丁斯|聖文森及格瑞那丁
 Venezuela|委内瑞拉|委內瑞拉
 British Virgin Islands|英属维尔京群岛|英屬維京群島
 U.S. Virgin Islands|美属维尔京群岛|美屬維京群島
 Ho Chi Minh|Ho Chi Minh|越南
 Vanuatu|瓦努阿图|萬那杜
-Wallis & Futuna|瓦利斯和富图纳|瓦利斯群島和富圖那群島
 Samoa|萨摩亚|薩摩亞
-Pseudo-Accents|伪地区|偽區域
-Pseudo-Bidi|伪双向语言地区|偽比迪
 Kosovo|科索沃
 Yemen|也门|葉門
 Zambia|赞比亚|尚比亞
 Zimbabwe|津巴布韦|辛巴威
-Unknown Region|未知地区|未知區域
-Chongqing|重庆市
+Chongqing|重庆市|重慶
 Chengdu|成都
 Guangzhou|广州市|廣州
 Shenzhen|深圳|深圳市
 Tianjin|天津
-Wuhan|武汉
+Wuhan|武汉|武漢
 Lahore|拉合尔
 Xi'an|西安
 Hangzhou|杭州
-Harbin|哈尔滨市
-Dongguan|东莞市
+Harbin|哈尔滨市|哈尔滨
+Dongguan|东莞市|東莞市
 Hefei|合肥
 Weifang|潍坊|濰坊
 Nanjing|南京
-Shenyang|沈阳市
+Shenyang|沈阳市|沈陽
 Foshan|佛山市
-Bengaluru|班加羅爾
-Jinan|济南市
-Hanoi|河內市|河內
-Dalian|大连市
-Wuzhong|吴忠市
-Qingdao|青岛市
+Bengaluru|班加罗尔|班加羅爾
+Jinan|济南市|濟南
+Hanoi|河内市|河內
+Dalian|大连市|大連市
+Wuzhong|吴忠市|吴忠
+Qingdao|青岛市|青島市
 Yantai|烟台|煙臺
 Hyderabad, India|海得拉巴
 Rio de Janeiro|里约热内卢|里約熱內盧
-Suzhou|苏州市|宿州市
-Zhengzhou|郑州市
+Suzhou|苏州市|宿州市|苏州
+Zhengzhou|郑州市|郑州
 Ahmedabad|艾哈迈达巴德|亞美達巴德
-Nanning|南宁市
+Nanning|南宁市|南宁
 Kunming|昆明
 Shijiazhuang|石家庄市
-Changchun|长春
-Pudong|上海浦东
+Changchun|长春|長春市
+Pudong|上海浦东|浦東新区
 St. Petersburg, Russia|圣彼得堡|聖彼得堡
 Taiyuan|太原
-Alexandria|亞歷山卓
-Kano|卡諾
-Cape Town|開普敦
+Alexandria|亚历山卓|亞歷山卓
+Kano|卡诺|卡諾
+Cape Town|开普敦|開普敦
 Peshawar|白沙瓦
 Zibo|淄博
-Jeddah|吉达
+Jeddah|吉达|吉達
 Chennai|金奈
-Xiamen|厦门市
+Xiamen|厦门市|厦門市
 Surat|苏拉特
-Yangzhou|扬州市
+Yangzhou|扬州市|揚州市
 Huai'an|淮安市
-Guiyang|贵阳市
-Wuxi|无锡市
-Lanzhou|兰州市
-Fuzhou|福州市|抚州
-New Taipei City|新北
+Guiyang|贵阳市|貴陽
+Wuxi|无锡市|无錫
+Lanzhou|兰州市|蘭州
+Fuzhou|福州市|抚州|撫州市
+New Taipei City|新北|新北市
 Chittagong|吉大港市
-Zaozhuang|枣庄市
+Zaozhuang|枣庄市|棗庄市
 Zhongshan|中山
 Shantou|汕头市|潮汕
-Yokohama|横滨市
-Ningbo|宁波市
+Yokohama|横滨市|橫滨市
+Ningbo|宁波市|宁波
 Ibadan|伊巴丹
-Pujiang|浦阳街道
+Pujiang|浦阳街道|浦陽|濮阳|濮陽
 Ankara|安卡拉
 Shiyan|十堰
 Hohhot|呼和浩特
 Tangshan|唐山市
 Rawalpindi|拉瓦尔品第
-Lüliang|吕梁市
+Lüliang|吕梁市|呂梁市
 Durban|德班
 Anshan|鞍山市
 Changzhou|常州市
 Busan|釜山广域市
 Pune|浦那|浦納
 Datong|大同市
-Bursa|布尔萨
-Changsha|长沙
+Bursa|布尔萨|布尔薩
+Changsha|长沙|長沙市|开平
 Quezon City|奎松市
-Jaipur|齋浦爾
+Jaipur|斋浦尔|齋浦爾
 Huainan|淮南市
 Surabaya|泗水
 Incheon|仁川广域市|仁川廣域市
 Haikou|海口市
-İzmir|伊兹密尔
+İzmir|伊兹密尔|伊茲密尔
 Huizhou|惠州
 Yinchuan|银川市|銀川
-Taichung|臺中市
+Taichung|台中市|臺中市
 Baotou|包头|包頭
-Osaka|大阪市
-Linyi|临沂
+Osaka|大坂市|大阪市
+Linyi|临沂|臨沂
 Baoding|保定市
 Kaohsiung City|高雄市
-Brooklyn|布鲁克林区
-Belo Horizonte|貝洛奥里藏特
-Bazhong|巴中市
-Salvador|萨尔瓦多
-Abuja|阿布贾
+Brooklyn|布鲁克林区|布魯克林区
+Belo Horizonte|贝洛奥里藏特|貝洛奧里藏特
+Bazhong|巴中市|巴中
+Abuja|阿布贾|阿布賈
 Wenzhou|温州市
 Bekasi|勿加泗
 Haiphong|海防市
-Yunfu|云浮
-Kumasi|库马西
+Yunfu|云浮|云浮市
+Kumasi|库马西|庫馬西
 Bandung|万隆
-Gujranwala|古杰兰瓦拉
-Medan|棉蘭
-Lucknow|勒克瑙
+Gujranwala|古杰兰瓦拉|古杰蘭瓦拉
+Medan|棉兰|棉蘭
+Lucknow|勒克𰡻|勒克瑙
 Xining|西宁市|西寧
 Nagpur|那格浦尔
 Cali|Cali|卡利
-Daegu|大邱廣域市
+Daegu|大邱广域市|大邱廣域市
 Nanchang|南昌
 Nagoya|Nagoya|名古屋市
 Houston|休斯敦
-Mashhad|馬什哈德
-Shaoxing|绍兴
+Mashhad|马什哈德|馬什哈德
+Shaoxing|绍兴|紹興市
 Nantong|南通
-Gaziantep|加濟安泰普
+Gaziantep|加济安泰普|加濟安泰普
 Zhuhai|珠海市
-Depok|德博市
+Multan|木尔坦|木爾坦
+Depok|德博市|德博
 Ordos|鄂尔多斯市
 Coimbatore|哥印拜陀
-Qingyang|庆阳市
+Qingyang|庆阳市|慶陽
 Port Harcourt|哈科特港
 Pretoria|比勒陀利亚|普利托利亞
-Mbuji-Mayi|姆布吉马伊
-Aleppo|阿勒颇
+Mbuji-Mayi|姆布吉马伊|姆布吉馬伊
+Aleppo|阿勒颇|阿勒頗
 Kunshan|玉山|崑山
 Zunyi|遵义|遵義
-Lianyungang|连云港市
+Lianyungang|连云港市|連云港市
 Medellín|麦德林
-Puning|普宁
+Puning|普宁|普宁市
 Indore|印多尔
-Ganzhou|赣州
+Ganzhou|赣州|贛州
 Hamburg|汉堡|漢堡
 Sapporo|札幌市
-Curitiba|庫里奇巴
-Sanaa|萨那
+Curitiba|库里奇巴|庫里奇巴
+Sanaa|萨那|薩那
 Tangerang|坦格朗|當格朗
-Jieyang|揭阳
+Jieyang|揭阳|揭陽市
 Jilin City|吉林市
 Kakamega|卡卡梅加
 Shangqiu|商丘市
 Nanchong|南充
 Tainan|台南市|臺南
-Kaduna|卡杜納
+Kaduna|卡杜纳|卡杜納
 Omdurman|恩图曼
-Davao City|达沃市
+Davao City|达沃市|達沃市
 Thane|塔那
 Iztapalapa|伊斯塔帕拉帕
+Diyarbakır|迪亚巴克尔|迪亞巴克尔
 Vadodara|瓦多达拉|瓦多達拉
-Adana|阿达纳
-Nanyang|南阳市
+Adana|阿达纳|阿達納
+Nanyang|南阳市|南陽市
 Abu Dhabi|Abu Dhabi|阿布扎比
 Palembang|巨港
 Sharjah city|夏尔迦
 Bhopal|博帕尔
-Jiangmen|江门
-Benin City|贝宁城
+Jiangmen|江门|江門市
+Benin City|贝宁城|貝宁城
 Jiangyin|澄江
-Fuyang|阜阳市
+Fuyang|阜阳市|阜陽市
 Montreal|蒙特利尔
 Bayan Nur|巴彦淖尔市
 Chengtangcun|Chengtangcun|滕州
-Maracaibo|马拉开波
+Maracaibo|马拉开波|馬拉开波
 Chaozhou|潮州市
-Qingyuan|清远
+Qingyuan|清远|清远市
 Tai’an|泰安市
-Pimpri-Chinchwad|賓布里金傑沃德
+Pimpri-Chinchwad|宾布里金杰沃德|賓布里金傑沃德
 Caloocan|Caloocan|加洛坎
 Soweto|索韦托|索韋托
-Semarang|三寶瓏
+Semarang|三宝珑|三寶瓏
 Puebla|Puebla|普埃布拉
 Barcelona, Spain|巴塞罗那|巴塞隆納
 Patna|巴特那
@@ -755,250 +629,1338 @@ Mosul|摩苏尔
 Rabat|拉巴特
 Ecatepec de Morelos|埃卡特佩克德莫雷洛斯
 Lu’an|六安
-Ludhiana|卢迪亚纳
-Yancheng|盐城市
-Fukuoka|福岡市
+Ludhiana|卢迪亚纳|盧迪亞納
+Yancheng|盐城市|鹽城
+Erbil|埃尔比勒省|埃爾比勒省
+Fukuoka|福冈市|福岡市
 Taizhou|泰州市|台州
-Daqing|大庆
+Daqing|大庆|大慶
 Kisangani|基桑加尼
-Wuhu|芜湖
+Wuhu|芜湖|蕪湖市
 Santiago de Querétaro|Santiago de Querétaro|克雷塔罗
-Dazhou|达州
-Philadelphia|費城
+Dazhou|达州|達州市
+Mecca|麦加|麥加
+Philadelphia|费城|費城
 Guilin|桂林市
-Quetta|奎達
-Zhaoqing|肇庆市
-Onitsha|奧尼查
-Mianyang|绵阳
+Quetta|奎达|奎達
+Zhaoqing|肇庆市|肇慶市
+Onitsha|奥尼查|奧尼查
+Mianyang|绵阳|綿陽市
 Isfahan|伊斯法罕
 Wanzhou|万州区
 Putian|莆田市
 Kawasaki|Kawasaki|川崎市
-Goiânia|戈亚尼亚
-San Antonio|圣安东尼奥
+Goiânia|戈亚尼亚|戈亞尼亞
+San Antonio|圣安东尼奥|聖安東尼奧
 Kobe|神户市
-Jinzhou|锦州市
+Jinzhou|锦州市|錦州市
 Cần Thơ|芹苴市
 Munich|慕尼黑
-Khulna|库尔纳市
+Khulna|库尔纳市|庫尔納市
 Porto Alegre|阿雷格里港
-Manhattan|曼哈顿
-Nashik|纳西克
-Yiwu|义乌
-Zapopan|萨波潘
+Manhattan|曼哈顿|曼哈頓
+Nashik|纳西克|納西克
+Yiwu|义乌|义烏
+Zapopan|萨波潘|薩波潘
 Quanzhou|泉州市
-Madurai|马杜赖
-Jinhua|金华
+Madurai|马杜赖|馬杜賴
+Jinhua|金华|金華
 Kyoto|京都
 Changde|常德
-Kayseri|開塞利
+Kayseri|开塞利|開塞利
 Kaifeng|开封市
 Karaj|卡拉季
 Daejeon|大田广域市
 Baoji|宝鸡市
 Suqian|宿迁市
 Liuzhou|柳州
-Tirunelveli|蒂魯內爾維利
-Konya|科尼亞
-Zhangjiagang|张家港市
+Tirunelveli|蒂鲁内尔维利|蒂魯內爾維利
+Konya|科尼亚|科尼亞
+Zhangjiagang|张家港市|張家港市
 Agra|阿格拉
 Tabriz|大不里士
-Xinyang|信阳市
-Jinjiang|晋江
+Kharkiv|哈尔科夫|哈爾科夫
+Xinyang|信阳市|信陽市
+Jinjiang|晋江|青陽
 Bozhou|亳州
 Qujing|曲靖市
-San Diego|聖地牙哥
+San Diego|圣地牙哥
 Gwangju|光州广域市
 Zhanjiang|湛江市
-Fushun|抚顺市
+Fushun|抚顺市|撫順市
 Luoyang|洛阳|洛陽
-Guadalajara, Mexico|瓜达拉哈拉
-Guankou|浏阳
-Huế|順化市
-Najafgarh|納嘉夫嘎爾
+Guadalajara, Mexico|瓜达拉哈拉|瓜達拉哈拉
+Guankou|浏阳|關口
+Huế|顺化市|順化市
+Milan|米兰|米蘭
+Najafgarh|纳嘉夫嘎尔|納嘉夫嘎爾
 Lianjiang|廉江
 Handan|邯郸|邯鄲
 Yichang|宜昌市
-Heze|菏泽市
+Heze|菏泽市|菏澤
 Jamshedpur|贾姆谢德布尔|賈姆謝德布爾
 Antalya|安塔利亚|安塔利亞
 Basra|巴士拉
-Dallas|達拉斯
-Liupanshui|六盘水市
+Dallas|达拉斯|達拉斯
+Liupanshui|六盘水市|六盤水市
 Maoming|茂名
 Calgary|卡尔加里
 Madinah|Madinah|麦地那
 Yaoundé|雅温得
-Batam|巴淡島
-Qinzhou|钦州市
+Batam|巴淡岛|巴淡島
+Qinzhou|钦州市|欽州市
 Luohe|漯河
 Xiangyang|襄阳市|襄陽
-Yangjiang|阳江
+Yangjiang|阳江|陽江市
 Yixing|宜城
-Da Nang|峴港
+Da Nang|岘港|峴港
 Kananga|卡南加
-Xuchang|许昌市
-Zigong|自贡
+Xuchang|许昌市|將官池
+Zigong|自贡|自貢市
 Xuzhou|徐州市
-Dammam|达曼
-Neijiang|内江
-Shiraz|設拉子
+Dammam|达曼|達曼
+Neijiang|内江|内江市
+Shiraz|设拉子|設拉子
 Heshan|赫山
-Dombivali|東比夫里
+Dombivali|东比夫里|東比夫里
 Kazan|喀山
 Jining|济宁市|濟寗
 Barquisimeto|巴基西梅托
 Suwon|Suwon|水原市
 Liaocheng|聊城
 Jinzhong|晋中市
-Callao|卡亞俄
+Callao|卡亚俄|卡亞俄
 Meerut|密拉特
-Karbala|卡爾巴拉
-Changzhi|长治
-Tianshui|天水市
-Mombasa|蒙巴萨
+Karbala|卡尔巴拉|卡爾巴拉
+Changzhi|长治|長治
+Tianshui|天水市|天水
+Mombasa|蒙巴萨|蒙巴薩
 Mandalay|曼德勒
 Srinagar|斯利那加
-Barranquilla|巴兰基亚
-Chelyabinsk|車里雅賓斯克
-Santiago de los Caballeros|聖地牙哥
+Barranquilla|巴兰基亚|巴蘭基亞
+Chelyabinsk|车里雅宾斯克|車里雅賓斯克
+Hiroshima|广岛市|廣島市
 Shymkent|奇姆肯特
 Weinan|渭南
-Ghaziabad|加濟阿巴德
+Ghaziabad|加济阿巴德|加濟阿巴德
 Arequipa|阿雷基帕
 Jiaxing|嘉兴|嘉興市
-Zhongwei|中卫
+Zhongwei|中卫|中衛
 Pikine|皮金
-Pekanbaru|北干巴魯
-Panjin|盘锦市
+Pekanbaru|北干巴鲁|北干巴魯
+Panjin|盘锦市|盤錦市
+Varanasi|瓦腊纳西|瓦臘納西
 Jiujiang|九江市
 Aba|阿巴
 Amritsar|阿姆利则|阿姆利則
 Birmingham, United Kingdom|伯明翰
-Anyang|安阳市
-Vijayawada|维杰亚瓦达
-Fengxiang|奉贤区
-Bijie|毕节
-Rostov-on-Don|顿河畔罗斯托夫
+Anyang|安阳市|安陽市
+Vijayawada|维杰亚瓦达|維杰亞瓦達
+Fengxiang|奉贤区|奉賢区
+Bijie|毕节|畢節
+Rostov-on-Don|顿河畔罗斯托夫|頓河畔罗斯托夫
 Zhuzhou|株洲
 Rui’an|瑞安
-Touba|圖巴
-Ufa|烏法
-Ranchi|蘭契
-Zoucheng|邹城市
-Shangrao|上饶
+Touba|图巴|圖巴
+Ufa|乌法|烏法
+Ranchi|兰契|蘭契
+Zoucheng|邹城市|鄒城市
+Shangrao|上饶|上饒
 Lilongwe|利隆圭
 Huaibei|淮北
-Maiduguri|邁杜古里
+Maiduguri|迈杜古里|邁杜古里
 Meishan|眉山
 Mwanza|姆万扎
 Ulsan|蔚山
-Bandar Lampung|班達楠榜
-Guigang|贵港市
-Jabalpur|贾巴尔普尔
+Bandar Lampung|班达楠榜|班達楠榜
+Guigang|贵港市|貴港市
+Jabalpur|贾巴尔普尔|賈巴尔普尔
 Ilorin|伊洛林
 Bogor|茂物
-Hengyang|衡阳市
+Hengyang|衡阳市|衡陽市
 Prayagraj|安拉阿巴德
-Trujillo, Peru|特鲁希略
-Visakhapatnam|维沙卡帕特南
+Trujillo, Peru|特鲁希略|特魯希略
+Visakhapatnam|维沙卡帕特南|維沙卡帕特南
 Yulin|玉林市
 Jodhpur|焦特布尔
 Gwalior|瓜廖尔
 Jingzhou|荆州市
 Gqeberha|Gqeberha|伊莉莎白港
-Xinxiang|新乡市
+Xinxiang|新乡市|南干道
 Yichun|宜春
 Sokoto|索科托
 Jos|乔斯
-Xianyang|咸阳市
+Tangier|坦几亚|坦幾亞
+Xianyang|咸阳市|咸陽
 Mexicali|墨西卡利
-Campinas|坎皮纳斯
-Sanya|三亚
+Campinas|坎皮纳斯|坎皮納斯
+Sanya|三亚|三亞
 Rangpur|Rangpur|朗布尔市
-Kirkuk|基爾庫克
-Shaoguan|韶关市
-Raipur, India|賴布爾
+Kirkuk|基尔库克|基爾庫克
+Shaoguan|韶关市|韶關市
+Raipur, India|赖布尔|賴布爾
 Changwon|昌原市
-Longyan|龙岩市
+Longyan|龙岩市|龍岩
 Cologne|科隆
-Tiruchirappalli|蒂魯吉拉帕利
+Tiruchirappalli|蒂鲁吉拉帕利|蒂魯吉拉帕利
 Yongzhou|永州
 Zamboanga|Zamboanga|三宝颜
 Huzhou|湖州
-Xinyi|信宜
+Xinyi|信宜|新安
 Wuwei|武威
-Jacksonville, Florida|杰克逊维尔
+Jacksonville, Florida|杰克逊维尔|杰克逊維尔
 Fort Worth|沃思堡
-Hanzhong|汉中市
-Hezhou|贺州市
+Hanzhong|汉中市|漢中市
+Hezhou|贺州市|賀州市
 Kota, India|科塔
+Dongying|东营市|東營市
+Luzhou|泸州|瀘州市
+San Jose, California|圣荷西|聖荷西
+Marrakesh|马拉喀什|馬拉喀什
+Guatemala City|瓜地马拉市|瓜地馬拉市
+Meizhou|梅州
+Yueyang|岳阳市|岳陽市
+Laiwu|莱芜市|萊蕪市
+Lviv|利沃夫
+Perm|彼尔姆
+Pingdingshan|平顶山市|平頂山市
+Dnipro|聂伯城|聶伯城
+Austin|奥斯汀|奧斯汀
+Bengbu|蚌埠
+Sanhe|三河
+Xiangtan|湘潭市
+Linfen|临汾市|臨汾
+Zhenjiang|镇江市|鎮江
+Rosario, Argentina|罗萨里奥|罗薩里奧
+Huludao|葫芦岛|葫芦島
 Kingston, Jamaica|京斯敦
-Dodoma|多多马
-Islamabad|伊斯兰堡
-Asmara|阿斯馬拉
-Pristina|普里什蒂纳
-San Salvador|聖薩爾瓦多
-Wellington, New Zealand|惠灵顿
+Baoshan|保山市
+Eskişehir|埃斯基谢希尔|埃斯基謝希尔
+Mysuru|迈索尔|邁索尔
+Chengde|承德市
+São Luís|圣路易斯|聖路易斯
+Cartagena, Colombia|卡塔赫纳|卡塔赫納
+Columbus, Ohio|哥伦布|哥倫布
+Charlotte|夏洛特
+Laibin|来宾市|來宾市
+Naples, Italy|那不勒斯
+Xiaogan|孝感市
+Wuchuan|吴川
+Odesa|敖德萨|敖德薩
+Ziyang|资阳市|雁江
+Bobo-Dioulasso|博博迪乌拉索|博博迪烏拉索
+Quzhou|衢州市
+Donetsk, Ukraine|顿涅茨克|頓涅茨克
+Qom|库姆|庫姆
+Krasnodar|克拉斯诺达尔|克拉斯諾達尔
+Pingxiang|萍乡|萍鄉
+Gurugram|古尔冈|古爾岡
+Zhoushan|舟山市
+Qiqihar|齐齐哈尔市|齊齊哈尔
+Marseille|马赛|馬賽
+Teresina|特雷西纳|特雷西納
+Ankang|安康
+Jalandhar|贾朗达尔|賈朗達爾
+Rotterdam|鹿特丹
+Langfang|廊坊市
+Lhasa|拉萨市|拉薩
+Jiaozuo|焦作市
+Benxi|本溪市
+Wanxian|万州
+Guang’an|广安市
+Johor Bahru|新山
+Thanh Hóa|清化市
+Turin|都灵|都靈
+Weihai|威海
+Cochabamba|科恰班巴
+Ahvaz|阿瓦士
+Shangyu|上虞区
+Xinyu|新余
+Pietermaritzburg|彼得马里茨堡|彼得馬里茨堡
+Yibin|宜宾
+San Francisco|旧金山|舊金山
+Valencia, Spain|巴伦西亚|巴倫西亞
+Jinshan|金山
+Chenzhou|郴州
+João Pessoa|若昂佩索阿
+Krakow|克拉科夫
+Dandong|丹东市|丹東市
+Culiacán|库利亚坎|庫利亞坎
+Anqing|Anqing|安庆市|安慶市
+Oran|瓦赫兰|瓦赫蘭
+Xingtai|邢台市
+Vinh|荣市
+Zhaotong|昭通市
+Panzhihua|攀枝花市|攀枝花
+Chuzhou|滁州
+Seattle|西雅图|西雅圖
+Cúcuta|库库塔|庫庫塔
+Homs|霍姆斯
+Xuancheng|宣城市
+Tyumen|秋明
+Erzurum|埃尔祖鲁姆|埃尔祖魯姆
+Anshun|安顺市|安順市
+Dodoma|多多马|多多馬
+Wuzhou|梧州市
+Ipoh|怡保
+Qinhuangdao|秦皇岛|秦皇島市
+Benghazi|班加西
+Shaoyang|邵阳市|邵陽市
+Andijon|Andijon|安集延
+Hegang|鹤岗|鶴崗
+Morelia|莫雷利亚|莫雷利亞
+Ma’anshan|马鞍山|馬鞍山
+Shah Alam|莎阿南
+Shizuishan|石嘴山市
+Deyang|德阳市|德陽市
+Abeokuta|阿贝奥库塔|阿貝奧庫塔
+Yangquan|阳泉市|陽泉市
+San Luis Potosí|San Luis Potosí|圣路易斯波托西市|聖路易斯波托西市
+Aguascalientes|阿瓜斯卡连特斯|阿瓜斯卡連特斯
+Zhumadian|驻马店市|駐馬店
+Namangan|纳曼干|納曼干
+Zanzibar|桑给巴尔市|桑給巴尔市
+Saltillo|萨尔蒂约|薩尔蒂約
+Latakia|拉塔基亚|拉塔基亞
+Tolyatti|陶里亚蒂|陶里亞蒂
+Suez|苏伊士
+Agadir|阿加迪尔
+Zhangjiakou|张家口市|張家口市
+Nashville|纳什维尔|納什維尔
+Fuxin|阜新市
+Ta'if|塔伊夫
+Huangshi|黄石
+Liaoyang|辽阳市|遼陽市
+Beira|贝拉|貝拉
+Zaragoza, Spain|萨拉戈萨|薩拉戈薩
+Seville|Seville|塞维利亚|塞維利亞
+Baise|Baise|百色市|百城
+Binzhou|滨州市
+Oklahoma City|奥克拉荷马市|奧克拉荷馬市
+Yuncheng|运城|運城
+Dezhou|德州市
+Cotonou|科托努
+Gorakhpur|戈勒克布尔|戈勒克布爾
+Wroclaw|弗罗茨瓦夫
+Guntur|贡土尔|貢土爾
+Sanmenxia|三门峡市|三門峽市
+E’zhou|鄂州市
+Tabuk, Saudi Arabia|塔布克
+Bulawayo|布拉瓦约|布拉瓦約
+Mudanjiang|牡丹江
+Aracaju|阿拉卡茹
+Leshan|乐山|乐山市
+Rizhao|日照
+Acapulco de Juárez|阿卡普尔科
+Suining|遂宁|遂宁市
+Huangpu|黄浦
+Boston|波士顿|波士頓
+Portland, Oregon|波特兰|波特蘭
+Frankfurt am Main|法兰克福|法蘭克福
+Palermo, Italy|巴勒莫市
+Izhevsk|伊热夫斯克|伊熱夫斯克
+Maturín|马图林|馬圖林
+Las Vegas|拉斯维加斯|拉斯維加斯
+Lodz|罗兹|罗茲
+Jeonju|全州市
+Chongming|崇明
+Likasi|利卡西
+Hebi|鹤壁市|鶴壁市
+Memphis|孟菲斯
+Jingmen|荆门市|荆門市
+Piura|皮乌拉|皮烏拉
+Siping|四平市
+Glasgow|格拉斯哥
+Düsseldorf|杜塞尔多夫
+Suizhou|随州市
+Khabarovsk|伯力
+Arusha|阿鲁沙|阿魯沙
+Chizhou|池州
+Stuttgart|斯图加特
+Ya'an|雅安市
+Chiclayo|奇克拉约|奇克拉約
+Yaroslavl|雅罗斯拉夫尔
+Gothenburg|Gothenburg|哥德堡
+Benoni|伯诺尼|伯諾尼
+Tuxtla|Tuxtla|图斯特拉古铁雷斯|图斯特拉古鐵雷斯
+Kryvyy Rih|Kryvyy Rih|克雷维里格|克雷維里格
+Sanming|三明市
+Islamabad|伊斯兰堡|伊斯蘭堡
+Jamnagar|贾姆讷格尔|賈姆訥格爾
+Pokhara|博克拉
+Shuangyashan|双鸭山市|双鴨山市
+Luancheng|栾城
+Huambo|万博
+Mengzi|蒙自市
+Mar del Plata|马德普拉塔|馬德普拉塔
+Essen|埃森
+Málaga|马拉加|馬拉加
+Yingkou|Yingkou|营口市|營口市
+Zhangzhou|漳州市
+Dortmund|多特蒙德
+Baltimore|巴尔的摩|巴爾的摩
+Bucaramanga|布卡拉曼加
+Genoa|热那亚|热那亞
+Nha Trang|芽庄市|芽莊市
+Herat|赫拉特
+Shihezi|石河子市
+Manchester, United Kingdom|曼彻斯特|曼徹斯特
+Dresden|德累斯顿|德累斯頓
+Orenburg|奥伦堡|奧倫堡
+Albuquerque|Albuquerque|阿布奎基
+Asmara|阿斯马拉|阿斯馬拉
+Milwaukee|密尔沃基
+Wenchang|文城
+Kemerovo|克麦罗沃|克麥羅沃
+Bloemfontein|布隆方丹
+Sheffield|谢菲尔德|謝菲尔德
+Santiago de Cuba|圣地亚哥-德古巴|聖地亞哥-德古巴
+Chuxiong|楚雄市|楚雄
+Huaihua|怀化市
+Ulanqab|乌兰察布市|烏蘭察布市
+Pristina|普里什蒂纳|普里什蒂納
+Jiamusi|佳木斯市
+Korla|库尔勒市|庫尔勒
+Sevastopol|塞瓦斯托波尔|塞瓦斯托波爾
+Bremen|不来梅|不來梅
+Wanning|万宁市|万城
+Xinzhou|忻州
+Tucson|图森
+Pingdu|平度
+Fresno|弗雷斯诺|弗雷斯諾
+Oujda|乌季达|烏季達
+Ryazan|梁赞|梁贊
+Ji’an|吉安
+Leeds|利兹|利茲
+Poznan|波兹南|波茲南
+Aqsu|Aqsu|阿克苏市|阿克苏
+Tanggu|塘沽
+Québec|魁北克市
+Shangluo|商洛市
+Antwerp|安特卫普|安特衛普
+Qionghai|琼海市
+Cangzhou|沧州市|滄州市
+San Salvador|圣萨尔瓦多|聖薩爾瓦多
+Beihai|北海市
+Van|凡城
+Sacramento|沙加缅度|沙加緬度
+Penza|奔萨|奔薩
+Kandahar|坎大哈
+Hengshui|衡水市
+Lyon|里昂
+Daxing’anling|大兴安岭|大興安嶺
+Ulhasnagar|乌尔哈斯讷格尔|烏爾哈斯訥格爾
+Guangyuan|广元市
+Nuremberg|纽伦堡|紐倫堡
+Ujjain|乌贾因|烏賈因
+Hanover|汉诺威|漢諾威
+Edinburgh|爱丁堡|愛丁堡
+Macapá|马卡帕|馬卡帕
+Xianning|咸宁市
+Toulouse|图卢兹|圖盧茲
+Atlanta|亚特兰大|亞特蘭大
+Tonghua|通化市
+Lipetsk|利佩茨克
+Kikwit|基奎特
+Florianópolis|弗洛里亚诺波利斯|弗洛里亞諾波利斯
+Banan|龙洲湾|龍洲湾
+Zhangye|张掖|張掖
+Kashgar|喀什
+Zhoukou|周口市
+Leipzig|莱比锡|萊比錫
+Pingliang|平凉
+Duisburg|杜伊斯堡
+Homyel|戈梅利
+Mangaluru|门格洛尔|門格洛尔
+Zhucheng|密州
+Loudi|娄底市
+Liverpool|利物浦
+Cheboksary|切博克萨雷|切博克薩雷
+Shanwei|汕尾
+Jianshui|碱水
+Port Sudan|苏丹港
+Toluca|托卢卡|托盧卡
+Gdansk|格但斯克
+Miami|迈阿密|邁阿密
+Tula|图拉|圖拉
+Najaf|纳杰夫|納杰夫
+Raleigh|罗利
+Xichang|西昌市
+Bristol, United Kingdom|布里斯托尔
+Jincheng, China|晋城
+Kansas City, Missouri|堪萨斯城|堪薩斯城
+Yan’an|延安市|延安
+The Hague|海牙
+Long Beach|长滩|長灘
+Jingdezhen|景德镇市|景德鎮市
+Kenitra|盖尼特拉|蓋尼特拉
+Nanping|南平市
+Mandaluyong|曼达卢永市|曼達盧永
+Longshan|Longshan|辽源市|遼源市
+Maracay|马拉凯|馬拉凱
+Heyuan|河源市
+Huangshan|Huangshan|黄山
+Kurnool|卡努尔|卡努爾
+Tieling|铁岭市|鐵嶺市
+Rạch Giá|迪石市
+Huancayo|万卡约|万卡約
+Batman|巴特曼
+Lishui|丽水|麗水
+Wenshan City|文山市|文山
+Kursk|库尔斯克|庫尔斯克
+Elazığ|埃拉泽|埃拉澤
+Zhangjiajie|张家界|張家界
+Mawlamyine|毛淡棉
+Macheng|麻城
+Manizales|马尼萨莱斯|馬尼薩萊斯
+Shuozhou|朔州
+Tel Aviv|特拉维夫|特拉維夫
+Ningde|宁德|宁德市
+Cusco|库斯科|庫斯科
+Jiuquan|酒泉市
+Matadi|马塔迪|馬塔迪
+Luxor|乐蜀|樂蜀
+Dingxi|定西
+Tver|特维尔|特維尔
+Christchurch|基督城
+Santos|桑托斯
+Alor Setar|Alor Setar|亚罗士打|亞羅士打
+Tongchuan|铜川市|銅川
+Ciudad Bolívar, Venezuela|玻利瓦尔城
+Minneapolis|明尼阿波利斯
+Chaoyang|朝阳市|朝陽市
+Gujangbagh|Gujangbagh|和田市
+Panama City, Panama|巴拿马城|巴拿馬城
+Ivanovo|伊万诺沃|伊万諾沃
+Cumaná|库马纳|庫馬納
+Brno|布尔诺|布爾諾
+Jixi|鸡西市|鸡西
+Tongling|铜陵|銅陵
+Kassala|卡萨拉|卡薩拉
+Antofagasta|安托法加斯塔
+Agartala|阿加尔塔拉
+Antakya|安条克|安條克
+Luhansk|卢甘斯克|盧甘斯克
+Barinas|巴里纳斯|巴里納斯
+Szczecin|什切青
+Bologna|博洛尼亚|博洛尼亞
+Samsun|萨姆松|薩姆松
+Lobito|洛比托
+Khamis Mushait|海米斯穆谢特|海米斯穆謝特
+Bochum|波鸿|波鴻
+Kahramanmaraş|卡赫拉曼马拉什|卡赫拉曼馬拉什
+Chongzuo|崇左
+Tanzhou|坦洲
+Wellington, New Zealand|惠灵顿|惠靈頓
+Aswan|阿斯旺
+Iași|雅西
+Iquitos|伊基托斯
+Hechuan|合川
+Utrecht|乌得勒支|烏得勒支
+Bhawana|巴瓦那
+Xuanhua|张家口市宣化区|張家口市宣化区
+Seremban|芙蓉市
+Cardiff|加的夫
+Uşak|乌沙克|烏沙克
+Bharatpur, Nepal|婆罗多布尔|婆羅多布爾
+Leicester|莱斯特|萊斯特
+Florence, Italy|佛罗伦萨|佛罗倫薩
+Huanggang|黄冈市|黄冈|黄岡市|黄岡
+Cleveland, Ohio|克里夫兰|克利夫蘭
+Gedaref|加达里夫|加達里夫
+Hrodna|格罗德诺|格罗德諾
+New Orleans|新奥尔良|新奧尔良
+Malmö|马尔默|馬尔莫
+Jizhou|冀州
+Mingora|明戈拉
+Wuppertal|伍珀塔尔
+Ulan-Ude|乌兰乌德|烏蘭烏德
+Huocheng|霍城县|霍城縣
+Vitebsk|维捷布斯克|維捷布斯克
+Taraz|塔拉兹|塔拉茲
+Tete|太特
+Muzaffarpur|穆扎夫法尔普尔|穆扎夫法爾普爾
+Lhoka|山南市
+Villahermosa|比亚埃尔莫萨|比亞埃尔莫薩
+Bandar Abbas|阿巴斯港
+Tarsus|大数|大數
+Xilinhot|锡林浩特市|錫林浩特市
+Quelimane|克利马内|克利馬內
+Hulunbuir|呼伦贝尔市|呼倫貝尔
+Alicante|阿利坎特
+Belfast|贝尔法斯特|貝尔法斯特
+Brest, Belarus|布列斯特
+Chifeng|赤峰
+Corrientes|科连特斯|科連特斯
+Belgorod|别尔哥罗德
+Toamasina|图阿马西纳|图阿馬西納
+Qitaihe|七台河市|太和
 Doha|多哈
-Yamoussoukro|亚穆苏克罗
+Annaba|安纳巴|安納巴
+Nice|尼斯
+Kaluga|卡卢加|卡盧加
+Cuernavaca|库埃纳瓦卡|庫埃納瓦卡
+Randburg|兰德堡|蘭德堡
+Lublin|卢布林|盧布林
+Orlando|奥兰多|奧蘭多
+Tepic|特皮克
+Nukus|努库斯|努庫斯
+Ciudad Victoria|维多利亚城|維多利亞城
+Blida|卜利达|卜利達
+Ganja|占贾|占賈
+Hechi|河池市
+Bydgoszcz|比得哥什
+Smolensk|斯摩棱斯克
+Tongshan|徐州
+Plovdiv|普罗夫迪夫
+Pavlodar|巴甫洛达尔|巴甫洛達爾
+Chanda|Chanda|钱德拉布尔|錢德拉布爾
+Aksaray|阿克萨赖|阿克薩賴
+Chongjin|清津市
+Yanji|延吉市
+Roodepoort|鲁德普特|魯德普特
+Pucallpa|普兰尔帕|普卡尔帕
+Córdoba, Spain|Córdoba, Spain|科爾多瓦
+Nantes|南特
+Lincang|临沧市|臨滄市
+Xingyi|兴义市|興义
+Alwar|阿尔瓦尔|阿爾瓦爾
+Osh|奥什|奧什
+Tantou|潭头
+Saransk|萨兰斯克|薩蘭斯克
+Varna|瓦尔纳|瓦爾納
+Constanţa|康斯坦察
+Thessaloníki|塞萨洛尼基|塞薩洛尼基
+Baicheng|白城
+Bari, Italy|巴里
+Lianshan|连山区|連山
+Denizli|代尼兹利|代尼茲利
+Cincinnati|辛辛那提
+Kurgan|库尔干|庫尔干
+Münster, Germany|明斯特
+Mannheim|曼海姆
+Vladikavkaz|弗拉季高加索
+Posadas|波萨达斯|波薩達斯
+Pittsburgh|匹兹堡|匹茲堡
+Graz|格拉茨
+Changyi|奎聚
+Ciudad del Este|东方市|東方市
+Rosetta|罗塞塔|羅塞塔
+Augsburg|奥格斯堡|奧格斯堡
+Valladolid, Spain|巴利亚多利德|巴利亞多利德
+San Pablo, Philippines|圣巴勃罗|聖巴勃羅
+Newcastle upon Tyne|泰恩河畔纽卡斯尔|泰恩河畔紐卡斯尔
+Yangshuo|阳朔|陽朔
+Fergana|费尔干纳|費尔干納
+Bahía Blanca|布兰卡港|布蘭卡港
+Boma|博马|博馬
+Pu'er|普洱市|思茅
+Darbhanga|达尔邦格阿|達爾邦格阿
+Białystok|Białystok|比亚韦斯托克|比亞韋斯托克
+Rufisque|吕菲斯克|呂菲斯克
+Murmansk|摩尔曼斯克|摩爾曼斯克
+Lincoln, Nebraska|林肯
+Baiyin|白银|白銀
+Bergen, Norway|卑尔根|卑爾根
+Tambov|坦波夫
+Vigo|维戈|維戈
+Semey|塞米伊
+Gaozhou|高州
+Thanjavur|坦贾武尔|坦賈武爾
+Adıyaman|阿德亚曼省|阿德亞曼
+Resistencia|雷西斯滕西亚|雷西斯滕西亞
+Xiuying|秀英
+San Cristóbal, Venezuela|圣克里斯托瓦尔|聖克里斯托瓦爾
+Batna|Batna|巴特纳|巴特納
+Kaunas|考那斯
+Machala|马查拉|馬查拉
+Wiesbaden|威斯巴登
+Katowice|卡托维兹|卡托維茲
+Adapazarı|阿达帕扎勒|阿達帕扎勒
+Cluj-Napoca|克卢日-纳波卡|克盧日-納波卡
+Tacna|塔克纳|塔克納
+Haifa|海法
+Dengzhou|花洲
+Artux|阿图什
+Chuncheon|春川市
+Brighton, United Kingdom|布赖顿|布賴頓
+Karlsruhe|卡尔斯鲁厄|卡尔斯魯厄
+Chernihiv|切尔尼戈夫
+Xinyuan|新源县|新源縣
+Valparaíso, Chile|瓦尔帕莱索|瓦尔帕萊索
+Ica|伊卡
+Purnia|普尔尼亚|普爾尼亞
+Newark, New Jersey|纽华克|紐華克
+Ostrava|俄斯特拉发|俄斯特拉發
+Sfax|斯法克斯
+Madison, Wisconsin|麦迪逊
+Bukhara|布哈拉
+Wollongong|卧龙岗|卧龍崗市
+Poltava|波尔塔瓦
+Petrozavodsk|彼得罗扎沃茨克
+Enshi|恩施市|恩施
+Taganrog|塔甘罗格|塔甘羅格
+Qarshi|卡尔希|卡爾希
+Tanghe|滨河
+Kostroma|科斯特罗马|科斯特羅馬
+Bedok New Town|勿洛
+Fangchenggang|防城港市|防城港
+Kaili|凯里市|凱里市
+Yamoussoukro|亚穆苏克罗|亞穆苏克罗
+Strasbourg|斯特拉斯堡
+Xingning|兴城|興城
+Linxia Chengguanzhen|Linxia Chengguanzhen|临夏城关镇|臨夏城關鎮
+Turpan|吐鲁番市|吐魯番縣
+Baguio|Baguio|碧瑶市|碧瑤市
+Polokwane|波罗克瓦尼|波羅克瓦尼
+Deir ez-Zor|代尔祖尔
+Gijón|希洪
+Derby, United Kingdom|德比
+Petah Tikva|佩塔提克瓦
+Dessie|德西
+Gelsenkirchen|盖尔森基兴|盖尔森基興
+Cherkasy|切尔卡瑟|切爾卡瑟
+Southampton|南安普敦
+Çorum|乔鲁姆|喬魯姆
+Ghulja|Ghulja|伊梨
+Durg|杜尔格|杜爾格
+Fuling|涪陵
+Sengkang|盛港
+Chengzhong|城中
+Bordeaux|波尔多
+Aachen|亚琛|亞琛
+Gent|Gent|根特
+Donghai|陆丰|東海
+Chernivtsi|切尔诺夫策|切爾諾夫策
+Riobamba|里奥班巴|里奧班巴
+Sivas|锡瓦斯|錫瓦斯
+Jurong Town|裕廊
+Quilmes|基尔梅斯
+Zhytomyr|日托米尔
+Karamay|克拉玛依|克拉瑪依市
+Tongliao|通辽市|通遼市
+Chandler|钱德勒|錢德勒
+Tampere|坦佩雷
+Mahajanga|马哈赞加|馬哈贊加
+Plymouth, United Kingdom|普利茅斯
+Nianbo|Nianbo|海东市|海東市
+Buffalo|水牛城
+San Salvador de Jujuy|圣萨尔瓦多-德胡胡伊|聖薩尔瓦多-德胡胡伊
+Gdynia|格丁尼亚|格丁尼亞
+Nada|Nada|儋州市
+Pachuca de Soto|Pachuca de Soto|帕丘卡
+Sumy|苏梅|蘇梅
+Oaxaca|Oaxaca|瓦哈卡市
+Woodlands|兀兰|兀蘭
+Jurong West|裕廊西
+Porto|波图|波圖
+Kiel|基尔
+Suihua|绥化|綏化
+Santiago del Estero|圣地亚哥-德尔埃斯特罗|聖地亞哥-德尔埃斯特罗
+Sétif|塞提夫
+Begusarai|贝古萨莱|貝古薩萊
+Afyonkarahisar|阿菲永卡拉希萨尔|阿菲永卡拉希薩尔
+Jimma|吉马|吉馬
+A Coruña|拉科鲁尼亚|拉科魯尼亞
+Montpellier|蒙彼利埃
+Częstochowa|琴斯托霍瓦
+Beibei|北碚
+Chemnitz|开姆尼茨
+Shijie|石碣
+Coro|圣安娜德科罗|聖安娜德科羅
+Hami|哈密地区
+Puerto Montt|Puerto Montt|蒙特港
+Syktyvkar|瑟克特夫卡尔|瑟克特夫卡爾
+Groningen|格罗宁根
+Braunschweig|不伦瑞克|不倫瑞克
+Magdeburg|马格德堡|馬格德堡
+Trabzon|特拉布宗
+Arica|阿里卡
+Laohekou|老河口
+Klang|巴生市
+Lille|里尔
+Balıkesir|巴勒克埃西尔|巴勒克埃西爾
+Temuco|特木科
+Sylhet|锡尔赫特市|錫爾赫特市
+Garland|加兰|加蘭
+Irving|欧文|歐林
+Eindhoven|埃因霍温
+Batumi|巴统|巴統
+Bole|博乐
+Dali|大理市
 Georgetown, Guyana|乔治敦
+Xiangxiang|湘乡|湘鄉市
+Karur|卡鲁尔|卡魯爾
+Craiova|克拉约瓦|克拉約瓦
+Magugpo Poblacion|Magugpo Poblacion|塔古姆
+Kigoma|基戈马|基戈馬
+Fremont, California|费利蒙|費利蒙
+Jiayuguan|嘉峪关市|嘉峪關市
+Abadan|阿巴丹
+Neuquén|内乌肯|内烏肯
+Turkmenabat|土库曼纳巴德|土庫曼納巴德
+Bnei Brak|贝内贝拉克|貝內貝拉克
+Changzheng|长征镇|長征鎮
+Yishun New Town|义顺|义順
+Ashdod|阿什杜德
+Jinchang|金昌
+Netanya|内坦亚|內坦亞
+Rennes|雷恩
+Baton Rouge|巴吞鲁日|巴吞魯日
+Richmond, Virginia|里士满|里士滿|里奇蒙
+Blagoveshchensk, Amur Oblast|海兰泡|海蘭泡
+Košice|科希策
+Kremenchuk|克列缅丘格|克列緬丘格
 Sucre, Bolivia|苏克雷
+Puerto Vallarta|巴亚尔塔港|巴亞爾塔港
+Cork|科克
+Heihe|黑河市
+Tongchuanshi|铜川市|銅川市
+Concepción, Chile|康塞普西翁
+Ramadi|拉马迪|拉馬迪
+Mainz|美因茨
+Velikiy Novgorod|Velikiy Novgorod|大诺夫哥罗德|大諾夫哥罗德
+Formosa, Argentina|福莫萨|福莫薩
+Kanchipuram|甘吉布勒姆
+Sousse|昔兰尼|苏塞
+Banja Luka|巴尼亚卢卡|巴尼亞盧卡
+Oviedo, Spain|奥维耶多|奧維耶多
+Erfurt|埃尔福特
+Wuhai|乌海|烏海
+Eluru|埃卢鲁|埃盧魯
+Galaţi|加拉茨
+Trondheim|特隆赫姆
+Oulu|奥卢|奧盧
+Salt Lake City|盐湖城|鹽湖城
+Novi Sad|诺威萨|諾威薩
+Longgang|Longgang|龙岗|龍崗
+Linz|林茨
+Yingtan|鹰潭市|鷹潭市
+Des Moines, Iowa|德梅因
+Gojra|戈杰拉|哥吉拉
+Zitong|梓潼
+Rancagua|兰卡瓜|蘭卡瓜
+Bukit Mertajam|大山脚
+Lübeck|吕贝克|呂貝克
+Luojiang|罗江
+Santa Cruz de Tenerife|圣克鲁斯-德特内里费|聖克魯斯-德特内里費
+Panabo|巴拿波
+Lijiang|丽江市|麗江市
+Hailar|海拉尔区
+Abha|艾卜哈
+Burgas|布尔加斯|布爾加斯
+Pskov|普斯科夫
+Daliang|Daliang|顺德区|順德区
+Beni Mellal|贝尼迈拉勒|貝尼邁拉勒
+Sidi Bel Abbes|西迪贝勒阿巴斯|西迪貝勒阿巴斯
+Anand|阿嫩德
+Bachuan|巴川
+Ongole|奥恩戈莱|奧恩戈萊
+Portsmouth, United Kingdom|朴次茅斯
+Gunan|古南
+Oxnard|奥克斯纳德|奧克斯納德
+Turku|图尔库|圖爾庫
+Latacunga|拉塔昆加
+Yunjinghong|Yunjinghong|景洪市
+Gongheyong|共和涌
+Nanchuan|东城|東城
+Bishan|璧城
+Gaoping|高坪
+Trieste|的里雅斯特
+Moreno Valley|莫雷诺谷|莫雷諾谷
+Punggol|榜鹅|榜鵝
+Las Tunas|维多利亚-德拉斯图纳斯|維多利亞-德拉斯图納斯
+Bandundu Province|班顿杜省|班頓杜省
+Cabo San Lucas|卡波圣卢卡斯|卡波聖盧卡斯
+Little Rock|小岩城
+Debrecen|德布勒森
+Al Khums|胡姆斯
+Geneva|日内瓦
+Tallahassee|塔拉赫西
+Cajamarca|卡哈马卡|卡哈馬卡
+Daşoguz|达沙古兹|達沙古茲
+Petropavl|彼得罗巴甫尔
+Charleroi|沙勒罗瓦
+Nyingchi|林芝
+Iquique|伊基克
+Yuzhno-Sakhalinsk|南萨哈林斯克|南薩哈林斯克
+Bulandshahr|布兰德舍赫尔|布蘭德舍赫爾
+Aberdeen, United Kingdom|阿伯丁
+Rzeszów|热舒夫
+Rostock|罗斯托克
+Talca|塔尔卡|塔爾卡
+Kassel|卡塞尔
+Torun|托伦|托倫
+Almería|阿尔梅里亚|阿尔梅里亞
+Huánuco|瓦努科
+Durrës|都拉斯
+La Plata, Argentina|拉普拉塔
+Montgomery, Alabama|蒙哥马利|蒙哥馬利
+Liège|列日
+Bago City|巴哥
+Kielce|凯尔采|凱尔采
+Peoria, Arizona|皮奥里亚|皮奧里亞
+Ashaiman|奥巴西
+Providence|普罗维登斯|普洛威頓斯
+Pilsen|比尔森
+Kırıkkale|克勒克卡莱|克勒克卡萊
+Cienfuegos|西恩富戈斯
+Beersheba|贝尔谢巴|貝尔謝巴
+Raebareli|拉埃巴雷利
+Le Havre|勒阿弗尔
+Bilbeis|比勒拜斯
+Potsdam|波茨坦
+Bolu|博卢|博盧
+Abakan|阿巴坎
+Breda|布雷达|布雷達
+Oradea|奥拉迪亚|奧拉迪亞
+Saarbrücken|萨尔布吕肯|薩爾布呂肯
+Petropavlovsk-Kamchatskiy|堪察加的彼得巴甫洛夫斯克|堪察加彼得巴甫洛夫斯克
+Odense|欧登塞|歐登塞
+Sacaba|萨卡瓦|薩卡瓦
+Chandannagar|金德讷格尔|金德訥格爾
+Berazategui|贝拉萨特吉|貝拉薩特吉
+Edirne|埃迪尔内|埃迪爾內
+Jizzax|Jizzax|吉扎克
+Basel|巴塞尔
+Nijmegen|奈梅亨
+Uppsala|乌普萨拉|烏普薩拉
+Saint-Étienne|圣艾蒂安|聖艾蒂安
+Karaman|卡拉曼
+San Miguel de Allende|圣米格尔-德阿连德|聖米格爾德阿連德
+Pathankot|伯坦果德|帕坦科特
+Santander|桑坦德
+Tlemcen|特莱姆森|特萊姆森
+Shimla|西姆拉
+Myeik|丹老
+Quillacollo|基亚科约|基亞科約
+Isparta|伊斯帕尔塔|伊斯帕爾塔
+Klaipėda|克莱佩达|克萊佩達
+Prizren|普里兹伦|普里茲倫
+Jaffna|贾夫纳|賈夫納
+Chetumal|切图马尔|切图馬尔
+Toulon|土伦|土倫
+Angers|昂热
+Hasilpur|哈斯里普
+Mary|马雷|馬雷
+Linköping|林雪平
+Tonk|栋格|棟格
+Béchar|贝沙尔|貝沙尔
+Udupi|乌杜皮|烏杜皮
+Zenica|泽尼察|澤尼察
+Corona, California|科洛纳|科洛納
+Piraeus|比雷埃夫斯
+Sidon|赛达|賽達
+Aydın|艾登
+Chirchiq|奇尔奇克|奇爾奇克
+Haarlem|哈勒姆
+Arnhem|阿纳姆|阿納姆
+Oxford, United Kingdom|牛津
+Kunduz|昆都士
+Uzhhorod|乌日霍罗德|烏日霍罗德
+Dijon|第戎
+Tarija|塔里哈
+Oldenburg|奥尔登堡|奧尔登堡
+Grenoble|格勒诺布尔|格勒諾布尔
+George Town, Malaysia|乔治市|喬治市
+Hayward|海沃德|希活
+Salzburg|萨尔斯堡|薩尔斯堡
+Río Cuarto|里奥夸尔托|里奧夸尔托
+Tiraspol|蒂拉斯波尔
+Saharsa|萨哈尔萨|薩哈爾薩
+York, United Kingdom|约克|約克
+Örebro|厄勒布鲁|厄勒布魯
+Vidisha|毗底沙|維迪斯哈
+Tema|特马|特馬
 Port Louis|路易港
-Manama|麦纳麦
-Praia|培亞
+Hassan|哈桑
+Bumba|奔巴
+La Serena|拉塞雷纳|拉塞雷納
+Miskolc|米什科尔茨
+Xai-Xai|赛赛|賽賽
+Limassol|利马索尔|利馬索尔
+Jackson, Mississippi|杰克逊
+Souk Ahras|苏格艾赫拉斯
+Pomona|波莫纳|波莫納
+Cairns|凯恩斯|凱恩斯
+Regensburg|雷根斯堡
+Logroño|洛格罗尼奥|洛格罗尼奧
+Escondido|埃斯孔迪多
+Erzincan|埃尔津詹
+Kırşehir|克尔谢希尔|克爾謝希爾
+Kokshetau|科克舍套
+Anantnag|阿嫩德纳格|阿嫩德納格
+Jaranwala|贾兰瓦拉|傑蘭瓦拉
+Raigarh|赖格尔|賴格爾
+Playa del Carmen|普拉亚德尔卡曼|普拉亞德爾卡曼
+Split|斯普利特
+Agadez|阿加德兹|阿加德茲
+Cagliari|卡利亚里|卡利亞里
+Kerch|刻赤
+Bhuj|普杰|普傑市
+Nîmes|尼姆
+Dundee, United Kingdom|邓迪|鄧迪
+Ciudad Delicias|德利西亚斯|德利西亞斯
+Clermont-Ferrand|克莱蒙费朗|克萊蒙費朗
+Manama|麦纳麦|麦納麦
+Debre Birhan|Debre Birhan|德保贝尔韩|德伯勒伯爾漢
+Aix-en-Provence|普罗旺斯地区艾克斯
+Cambridge, United Kingdom|剑桥|劍橋
+Pécs|佩奇
+Kaithal|凯塔尔|凱塔爾
+Le Mans|勒芒
+Navoiy|纳沃伊|納沃伊
+Godhra|戈特拉|戈德拉
+Çanakkale|恰纳卡莱省|恰納卡萊
+Torrance|托兰斯|托蘭斯
+Heidelberg, Germany|海德堡
+Amiens|亚眠|亞眠
+Aalborg|奥尔堡|奧尔堡
+Ghardaïa|盖尔达耶|盖尔達耶
+Shahrisabz|沙赫里萨布兹|沙赫里薩布茲
+Tuzla|图兹拉|图茲拉
+Chhatarpur|切德尔布尔|切德爾布爾
+Kimberley|金伯利
+Myingyan|敏建
+Tours|图尔
+Tobruk|图卜鲁格|图卜魯格
+Potosí|波托西
+Limoges|里蒙|利摩日
+Coimbra|科英布拉
+Ayacucho, Peru|阿亚库乔|阿亞庫乔
+Korolyov, Russia|科罗廖夫|科羅廖夫
+Haldwani|哈尔德瓦尼-丘姆-卡特戈达姆|哈爾德瓦尼-丘姆-卡特戈達姆
+Siem Reap|暹粒省
+Lausanne|洛桑
+Kairouan|凯鲁万|凱魯万
+Bizerte|比塞大
+Srikakulam|斯里加古兰|斯里加古蘭
+Praia|培亚|培亞
+Mandya|曼迪亚|門迪亞
+Negombo|内贡博|內貢博
+Hinthada|兴实达|興實達
+Sibiu|锡比乌|錫比烏
+Warren, Michigan|沃伦|沃倫
+Würzburg|维尔茨堡|維尔茨堡
+Milagro|米拉格罗|米拉格羅
+Valdivia|瓦尔迪维亚|瓦尔迪維亞
+Olmaliq|阿尔马雷克|阿爾馬雷克
+High Wycombe|海威科姆
+Dunedin, New Zealand|但尼丁
+Palakkad|帕拉卡德
+Innsbruck|因斯布鲁克|因斯布魯克
+Bettiah|贝特蒂亚|貝特蒂亞
+Kombolcha|孔博勒查
+Sterling Heights|斯特灵海茨|斯特靈海茨
+Surat Thani|素叻他尼
+Isidro Casanova|伊西德罗卡萨诺瓦|伊西德羅卡薩諾瓦
+Ajdabiya|艾季达比耶|艾季達比耶
+Lashio|腊戍|臘戍
+Lào Cai|老街市
+Udon Thani|乌隆他尼|烏隆他尼
+New Haven, Connecticut|纽黑文|紐黑文
+Roseville, California|罗斯维尔|羅斯維爾
+Colchester, United Kingdom|科尔切斯特|科赤斯特
+Umeå|于默奥|于默奧
+Nankana Sahib|南卡纳沙希布|南卡納薩希布
+Zwolle|兹沃勒|茲沃勒
+Tokat|Tokat|托卡特
+Bat Yam|巴特亚姆|巴特亞姆
+Copiapó|科皮亚波|科皮亞波
+Zacatecas|Zacatecas|萨卡特卡斯|薩卡特卡斯
+Idlib|伊德利卜
+Puno|普诺|普諾
+Besançon|贝桑松|貝桑松
+Koidu|科伊杜|考度
+Västerås|韦斯特罗斯|韋斯特罗斯
+Opole|奥波莱|奧波萊
+Wau|瓦乌|瓦烏
+Chiang Mai|清迈|清邁
+Kent, Washington|肯特
+Bayawan|巴湾湾
+East Los Angeles|东洛杉矶|東洛杉磯
+Lalitpur|勒利德布尔|勒利德布爾
+Maxixe|马希谢|馬希謝
+Nakhon Ratchasima|呵叻
+Topeka|托皮卡
+Puerto Ayacucho|阿亚库乔港|阿亞庫喬港
+Giresun|吉雷松
+Kastamonu|卡斯塔莫努
+Karabük|卡拉比克省|卡拉比克
 Willemstad|威廉斯塔德
+Ağrı|阿勒
+Leeuwarden|吕伐登|呂伐登
+Metz|梅斯
+Manas|贾拉拉巴德|賈拉拉巴德
+Maastricht|马斯特里赫特|馬斯特里赫特
+Tekirdağ|泰基尔达|泰基爾達
+Victorville|维克多维尔|維克多維爾
+Göttingen|哥廷根
 Bern|Bern|伯尔尼|伯恩
-Male|馬累
+Lahti|拉赫蒂
+Siracusa|锡拉库扎|錫拉庫扎
+Stara Zagora|旧扎戈拉|舊扎戈拉
+Ruse|Ruse|鲁塞|魯塞
+Hartford|哈特福
+Berkeley|伯克利|柏克萊
+Trento, Italy|特伦托|特倫托
+Ulm|乌尔姆|烏尔姆
+Guelma|盖勒马|盖勒馬
+Malindi|马林迪|馬林迪
+Rize|里泽|里澤
+Leiden|莱顿|萊頓
+Battambang|马德望|馬德望
+Fujairah|富吉拉
+Cheltenham|切尔滕纳姆|卓特咸
+Huaraz|瓦拉斯
+Brugge|Brugge|布鲁日历史中心|布呂赫
+Zielona Góra|绿山城|綠山城
+Setúbal|塞图巴尔
+Achinsk|阿钦斯克|阿欽斯克
+Independence, Missouri|独立城|獨立城
+Kristiansand|克里斯蒂安桑
+Kyzyl|克孜勒
+Cadiz, Spain|加的斯
+El Monte, California|艾尔蒙地|艾爾蒙地
+Taldykorgan|塔尔迪库尔干|塔爾迪庫爾干
+Chittorgarh|吉多尔格尔|吉多爾格爾
+Orléans, France|奥尔良|奧尔良
+Rouen|鲁昂|魯昂
+Westminster, Colorado|威斯敏斯特
+Round Rock|朗德罗克|朗德羅克
+Ar Rifa|Ar Rifa|里法
+Arvada|阿瓦达|阿瓦達
+Vlorë|发罗拉
+Amasya|阿马西亚|阿馬西亞
+Balkh|巴尔赫
+Gyumri|久姆里
+Gorzów Wielkopolski|大波兰地区戈茹夫|大波蘭地區戈茹夫
+Springfield, Missouri|斯普林菲尔德
+Downey|唐尼
+Lower Hutt|下哈特
+Dumaguete|朗芒芽地
+Jönköping|延雪平
+Lansing, Michigan|兰辛|蘭辛
+Satu Mare|萨图马雷|薩圖馬雷
+Achalpur|阿恰尔普尔|阿恰爾普爾
+Elgin, Illinois|埃尔金|埃爾金
+Ballarat|巴拉腊特|巴拉瑞特
+Bagalkot|巴嘎科特
+Kandy|康提
+Inglewood|英格尔伍德|英格爾伍德
+Kilis|基利斯
+Mulhouse|米卢斯|米盧斯
+Namur|那慕尔|那慕爾
+Perpignan|佩皮尼昂
+Lowell|洛厄尔|洛厄爾
+Caen|卡昂
+Gresham|格雷斯罕|格雷捨姆
+Bender|Bender|宾杰里|賓傑里
+Mbombela|内尔斯普雷特
+Gabès|加贝斯|加貝斯
+Kufa|库费|庫費
+Pisa|比萨|比薩
+Sutton Coldfield|萨顿科尔德菲尔德|薩頓科尔德菲尔德
+Talisay|塔里萨伊|塔利賽
+Trincomalee|亭可马里|亭可馬里
+An Nuhud|An Nuhud|恩纳胡德
+Castelar|卡斯特拉尔|卡斯特拉爾
+Pompano Beach|庞帕诺比奇|龐帕諾比奇
+Basingstoke|贝辛斯托克|貝辛斯托克
+Bolzano|波尔查诺|波尔查諾
+Norwalk, California|诺沃克|諾沃克
+Elista|埃利斯塔
+Sirte|苏尔特
+Drammen|德拉门|德拉門
+Funchal|丰沙尔
+Jena|耶拿
+Mostar|莫斯塔尔|莫斯塔爾
+Lakeland|莱克兰|萊克蘭
+Helsingborg|赫尔辛堡
+Clovis, California|克洛维斯|克洛維斯
+Roorkee|罗奥尔凯埃|羅奧爾凱埃
+Male|马累|馬累
+El Cajon|埃尔卡洪|埃爾卡洪
+Brandon, Florida|布兰登|布蘭登
+Buzău|布泽乌|布澤烏
+Francistown|弗朗西斯敦
+Kashipur|加希布尔|加希布爾
+West Bromwich|西布罗米奇|西布羅米奇
+Bendigo|本迪戈
+Liberec|利贝雷茨|利貝雷茨
+Zonguldak|宗古尔达克|宗古爾達克
+Iğdır|厄德尔
+Bath|巴斯
+Khanty-Mansiysk|汉特-曼西斯克|漢特-曼西斯克
+Malappuram|马拉普普拉姆|馬拉普普拉姆
+Dartmouth|达特茅斯|達特茅斯
+Albany, New York|奥尔巴尼|奧尔巴尼
+Vista|维斯塔|維斯塔
+Red Deer|红鹿市|紅鹿市
+Klagenfurt am Wörthersee|Klagenfurt am Wörthersee|克拉根福
+Udine|乌迪内|烏迪内
+Trier|特里尔
+Renala Khurd|雷纳拉 胡德
 Bridgetown|布里奇敦
-Fort-de-France|法兰西堡
-Suva|蘇瓦
+Fort-de-France|法兰西堡|法蘭西堡
+Suva|苏瓦|蘇瓦
 Moroni|莫洛尼
 Kuwait City|科威特市
-Honiara|霍尼亚拉
-Oranjestad|奥拉涅斯塔德
+Honiara|霍尼亚拉|霍尼亞拉
+Port Vila|维拉港|維拉港
+Oranjestad|奥拉涅斯塔德|奧拉涅斯塔德
 Papeete|帕皮提
 Kingstown|金斯敦
-Nuku‘alofa|Nuku‘alofa|努库阿洛法
+Nuku‘alofa|Nuku‘alofa|努库阿洛法|努庫阿洛法
+Andorra la Vella|安道尔城|安道爾城
 Castries|卡斯特里
-Charlotte Amalie|夏洛特阿马利亚
-Roseau|羅索
-Saint Peter Port|圣彼得港
+Charlotte Amalie|夏洛特阿马利亚|夏洛特阿馬利亞
+Roseau|罗索|羅索
+Saint Peter Port|圣彼得港|聖彼得港
 Nuuk|努克
-Belmopan|貝爾墨邦
-Avarua|阿瓦鲁阿
-Tórshavn|托爾斯港
+Belmopan|贝尔墨邦|貝爾墨邦
+Avarua|阿瓦鲁阿|阿瓦魯阿
+Tórshavn|托尔斯港|托爾斯港
 Basseterre|巴斯特尔
 Basse-Terre|巴斯特尔
 Road Town|罗德城
-Valletta|瓦莱塔
-Gustavia|居斯塔维亚
+Valletta|瓦莱塔|瓦萊塔
+Gustavia|居斯塔维亚|居斯塔維亞
 Cockburn Town|科伯恩城
-Longyearbyen|朗伊爾城
+Longyearbyen|朗伊尔城|朗伊爾城
 The Valley|瓦利
 Ciudad de la Paz|拉巴斯城
 Philipsburg|菲利普斯堡
-Flying Fish Cove|飞鱼湾
-Mata-Utu|马塔乌图
-Yaren|Yaren|亞倫區
-Hagåtña|阿加尼亚
+Flying Fish Cove|飞鱼湾|飛魚湾
+Mata-Utu|马塔乌图|馬塔烏图
+Yaren|Yaren|亚伦区|亞倫區
+Hagåtña|阿加尼亚|阿加尼亞
 Alofi|阿洛菲
-Adamstown|亚当斯敦
-Port-aux-Français|法兰西港
-Grytviken|古利德維肯
-Multan|木爾坦
-Erbil|埃爾比勒省
-Mecca|麥加
-Kharkiv|哈爾科夫
-Milan|米蘭
-Hiroshima|廣島市
-Varanasi|瓦臘納西
-Tangier|坦幾亞
-Guatemala City|瓜地馬拉市
-Panama City, Panama|巴拿馬城
-Port Vila|維拉港
-Andorra la Vella|安道爾城
+Adamstown|亚当斯敦|亞当斯敦
+Port-aux-Français|法兰西港|法蘭西港
+Grytviken|古利德维肯|古利德維肯
 Pacific|洛杉矶
 Mountain|丹佛
 US Central|芝加哥
 Eastern|纽约
+Ceuta|休达|休達
+Rio Gallegos|里奥加耶戈斯|里奧加耶戈斯
+Jujuy|胡胡伊
+Eirunepe|依伦尼贝|艾魯內佩
+Noronha|洛罗尼亚|諾倫哈
+Dawson|道森
+Inuvik|伊努维克|伊奴維克
+Fort Nelson|纳尔逊堡|納爾遜堡
+Dawson Creek|道森克里克
+Creston|克雷斯顿|克雷斯頓
+Swift Current|斯威夫特卡伦特|斯威夫特卡倫特
+Cambridge Bay|剑桥湾|劍橋灣
+Resolute|雷索卢特|羅斯魯特
+Rankin Inlet|兰今湾|蘭今灣
+Coral Harbour|阿蒂科肯
+Moncton|蒙克顿|蒙克頓
+Goose Bay|古斯湾|鵝灣
+Glace Bay|格莱斯贝|格雷斯貝
+Blanc-Sablon|布兰克萨布隆|白朗薩布隆
+Coyhaique|科伊艾克
+Thule|图勒|杜里
+Scoresbysund|斯科列斯比桑德|伊托科爾托米特
+Danmarkshavn|丹马沙文|丹馬沙文
+St Kitts|圣基茨|聖基茨
+Cayman|开曼
+Bahia Banderas|巴伊亚班德拉斯|巴伊亞班德拉斯
+Ojinaga|奥希纳加|奧希納加
+Miquelon|密克隆|密啟崙
+Lower Princes|下太子区|下太子區
+Grand Turk|大特克|大特克島
+Adak|埃达克|艾達克
+Nome|诺姆|諾姆
+Yakutat|亚库塔特|雅庫塔
+Sitka|锡特卡|錫特卡
+Metlakatla|梅特拉卡特拉
+Beulah|北达科他州比尤拉|北達科他州布由拉
+New Salem|北达科他州新塞勒姆|北達科他州紐沙倫
+Center|北达科他州申特|北達科他州中心
+Menominee|梅诺米尼|美諾米尼
+Vincennes|印第安纳州温森斯|印第安那州溫森斯
+Petersburg|印第安纳州彼得斯堡|印第安那州彼得堡
+Tell City|印第安纳州特尔城|印第安那州泰爾城
+Knox|印第安纳州诺克斯|印第安那州諾克斯
+Winamac|印第安纳州威纳马克|印第安那州威納馬克
+Marengo|印第安纳州马伦戈|印第安那州馬倫哥
+Vevay|印第安纳州维维市|印第安那州維威
+Monticello|肯塔基州蒙蒂塞洛|肯塔基州蒙地卻羅
+St Vincent|圣文森特|聖文森
+Tortola|托尔托拉|托爾托拉
+St Thomas|圣托马斯|聖托馬斯
+Famagusta|法马古斯塔|法馬古斯塔
+Hovd|科布多
+Khandyga|汉德加|堪地加
+Sakhalin|萨哈林|庫頁島
+Ust-Nera|乌斯内拉|烏斯內拉
+Srednekolymsk|中科雷姆斯克
+Canary|加那利|加納利
+Faeroe|法罗
+South Georgia|南乔治亚|南喬治亞
+Eucla|尤克拉
+Broken Hill|布罗肯希尔|布羅肯希爾
+Lindeman|林德曼
+Lord Howe|豪勋爵岛|豪勳爵島
+Busingen|布辛根
+Cocos|可可斯|科科斯（基林）群岛|科科斯群島|科克斯（基靈）群島
+Chagos|查戈斯
+Mahe|马埃岛|馬埃島
+Kerguelen|凯尔盖朗|凱爾蓋朗島
+Easter|复活节岛|復活島
+Truk|特鲁克群岛|楚克
+Ponape|波纳佩岛|波納佩
+Kosrae|库赛埃|科斯瑞
+Enderbury|坎顿岛|坎頓島
+Kiritimati|基里地马地岛|基里地馬地島
+Kwajalein|夸贾林|瓜加林島
+Chatham|查塔姆|查坦
+Marquesas|马克萨斯|馬可薩斯島
+Gambier|甘比尔|甘比爾群島
+Bougainville|布干维尔|布干維爾
+Guadalcanal|瓜达尔卡纳尔|瓜達康納爾島
+Fakaofo|法考福
+Tongatapu|东加塔布|東加塔布島
+Midway|中途岛|中途島
+Wake|威克
+Efate|埃法特
+Wallis|瓦利斯
+Ascension Island|阿森松岛|阿森松島
+Antigua & Barbuda|安提瓜和巴布达|安地卡及巴布達
+Antarctica|南极洲|南極洲
+Bosnia & Herzegovina|波斯尼亚和黑塞哥维那|波士尼亞與赫塞哥維納
+Bouvet Island|布韦岛|布威島
+Congo - Kinshasa|刚果（金）|剛果（金夏沙）
+Congo - Brazzaville|刚果（布）|剛果（布拉薩）
+Clipperton Island|克利珀顿岛|克里派頓島
+Sark|萨克岛|薩克島
+Diego Garcia|迪戈加西亚岛|迪亞哥加西亞島
+Ceuta & Melilla|休达及梅利利亚|休達與梅利利亞
+European Union|欧盟|歐盟
+Eurozone|欧元区|歐元區
+South Georgia & South Sandwich Islands|南乔治亚和南桑威奇群岛|南喬治亞與南三明治群島
+Hong Kong SAR China|中国香港特别行政区|中國香港特別行政區
+Heard Island & McDonald Islands|赫德岛和麦克唐纳群岛|赫德島及麥唐納群島
+British Indian Ocean Territory|英属印度洋领地|英屬印度洋領地
+St. Kitts & Nevis|圣基茨和尼维斯|聖克里斯多福及尼維斯
+Macao SAR China|中国澳门特别行政区|中國澳門特別行政區
+St. Pierre & Miquelon|圣皮埃尔和密克隆群岛|聖皮埃與密克隆群島
+Outlying Oceania|大洋洲边远群岛|大洋洲邊疆群島
+Svalbard & Jan Mayen|斯瓦尔巴和扬马延|挪威屬斯瓦巴及尖棉
+São Tomé & Príncipe|圣多美和普林西比|聖多美普林西比
+Tristan da Cunha|特里斯坦-达库尼亚群岛|特里斯坦達庫尼亞群島
+Turks & Caicos Islands|特克斯和凯科斯群岛|土克斯及開科斯群島
+French Southern and Antarctic Lands|法属南部领地|法屬南部屬地
+Tokelau|托克劳|托克勞群島
+Trinidad & Tobago|特立尼达和多巴哥|千里達及托巴哥
+U.S. Outlying Islands|美国本土外小岛屿|美國本土外小島嶼
+United Nations|联合国|聯合國
+St. Vincent & Grenadines|圣文森特和格林纳丁斯|聖文森及格瑞那丁
+Wallis & Futuna|瓦利斯和富图纳|瓦利斯群島和富圖那群島
+Pseudo-Accents|伪地区|偽區域
+Pseudo-Bidi|伪双向语言地区|偽比迪
+Unknown Region|未知地区|未知區域

@@ -33,7 +33,7 @@ internal fun FittingText(
         maxLines = maxLines,
         onTextLayout = onTextLayout,
         // In em, because a line height in sp does not shrink with the font.
-        style = style.copy(lineHeight = 1.2.em),
+        style = style.copy(lineHeight = 1.2.em).directedAs(text),
     )
 }
 

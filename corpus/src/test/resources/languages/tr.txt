@@ -24,4 +24,10 @@ yarım saat kaç dakika | (1 ÷ 2) hours → minutes
 gelecek pazartesi | January 4, 2027
 80 TL'den %20 indirim | (100 − 20)% × 80 TRY
 10 km/s^2 | 10 kilometers/hour^2
+16'nın karekökü | sqrt(16)
+sinüs 30 derece | sin(30 degrees)
+20 celsius fahrenheit | 20 degrees Celsius → degrees Fahrenheit
+3 kare | 3^2
+3 küp | 3^3
 10 TL | 10 TRY
+10 metrekare kaç ft² | 10 meters^2 → feet^2

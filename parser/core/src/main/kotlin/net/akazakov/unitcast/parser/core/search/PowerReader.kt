@@ -128,7 +128,11 @@ internal class PowerReader(
     /** The value with the sign or the word directly after it, or `null` if there is none. */
     private fun withOnePostfix(start: Int, base: Candidate): Candidate? = base.value?.let { operand ->
         val token = tokens[base.end]
+        // A word that can also precede a unit belongs to the one after it.
+        val prefix = state.words.find<WordUse.PowerPrefix, Int>(base.end) { it.exponent }
         val word = state.words.find<WordUse.PowerSuffix, Int>(base.end) { it.exponent }
+            .takeIf { prefix == null || units.unitsAt(prefix.end).isEmpty() }
+        val function = state.words.functions.suffixAt(base.end)
         when {
             tokens.isSymbol(base.end, "!") -> {
                 // Several signs are one operator, with factors that far apart.
@@ -139,6 +143,11 @@ internal class PowerReader(
             token is Token.Superscript -> base.end + 1 to power(operand, base.end, base.end + 1, token.exponent)
 
             word != null -> word.end to power(operand, base.end, word.end, word.value)
+
+            function != null -> {
+                val span = tokens.span(start, function.end)
+                function.end to state.context.functions.call(function, listOf(operand), span)
+            }
 
             else -> null
         }

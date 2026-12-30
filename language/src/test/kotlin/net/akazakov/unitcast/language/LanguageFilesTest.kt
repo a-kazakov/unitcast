@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 /** Every language has words for the same things, or says that it has none. */
 class LanguageFilesTest {
     /** These lines appear as often as the language needs them. */
-    private val optional = setOf("number", "myriad", "letters", "place", "arrow", "from-today")
+    private val optional = setOf("number", "myriad", "letters", "place", "moment", "from-today")
 
     @Test
     fun `the words of all languages have the same keys`() {

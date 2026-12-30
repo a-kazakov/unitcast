@@ -14,8 +14,6 @@ Djibouti|ジブチ|ジブチ市
 Algiers|アルジェ
 Cairo|カイロ|エジプト
 Laayoune|Laayoune|アイウン
-Asmera|アスマラ
-Ceuta|セウタ
 Addis Ababa|アジスアベバ|アディスアベバ
 Libreville|リーブルヴィル
 Accra|アクラ
@@ -53,16 +51,14 @@ Lusaka|ルサカ
 Harare|ハラレ
 Antigua|アンティグア
 Anguilla|アンギラ
-Rio Gallegos|リオガジェゴス
 San Juan, Puerto Rico|サンファン|サンフアン
 Ushuaia|ウシュアイア
-La Rioja|ラリオハ
-San Luis, Argentina|サンルイス
+La Rioja|ラリオハ|ラ・リオハ
+San Luis, Argentina|サンルイス|サン・ルイス
 Salta|サルタ
-San Miguel de Tucumán|San Miguel de Tucumán|トゥクマン
+San Miguel de Tucumán|サン・ミゲル・デ・トゥクマン|トゥクマン
 Mendoza|メンドーサ
-Catamarca|カタマルカ
-Jujuy|フフイ
+Catamarca|カタマルカ|サン・フェルナンド・デル・バジェ・デ・カタマルカ
 Córdoba, Argentina|コルドバ
 Buenos Aires|ブエノスアイレス|アルゼンチン
 Aruba|アルバ
@@ -70,14 +66,13 @@ Barbados|バルバドス
 Saint Barthelemy|サン・バルテルミー
 La Paz, Bolivia|ラパス
 Kralendijk|クラレンダイク
-Eirunepe|エイルネペ
 Rio Branco|リオブランコ
-Porto Velho|ポルトベーリョ
+Porto Velho|ポルトベーリョ|ポルト・ヴェーリョ
 Boa Vista|ボアビスタ
 Manaus|マナウス
 Cuiabá|クイアバ
 Santarém, Brazil|サンタレム
-Campo Grande, Mato Grosso do Sul|カンポグランデ
+Campo Grande, Mato Grosso do Sul|カンポグランデ|カンポ・グランデ
 Belém|ベレン
 Araguaína|アラグァイナ
 Sao Paulo|サンパウロ
@@ -85,34 +80,18 @@ Bahia|バイーア
 Fortaleza|フォルタレザ
 Maceió|マセイオ
 Recife|レシフェ
-Noronha|ノローニャ
 Nassau|ナッソー
 Belize|ベリーズ
-Dawson|ドーソン
 Whitehorse|ホワイトホース
-Inuvik|イヌヴィク
 Vancouver, British Columbia|バンクーバー
-Fort Nelson|フォートネルソン
-Dawson Creek|ドーソンクリーク
-Creston|クレストン
 Edmonton|エドモントン
-Swift Current|スウィフトカレント
-Cambridge Bay|ケンブリッジベイ
 Regina|レジャイナ
 Winnipeg|ウィニペグ
-Resolute|レゾリュート
-Rankin Inlet|ランキンインレット
-Coral Harbour|アティコカン
 Toronto|トロント
 Iqaluit|イカルイット
-Moncton|モンクトン
 Halifax, Nova Scotia|ハリファクス
-Goose Bay|グースベイ
-Glace Bay|グレースベイ
-Blanc-Sablon|ブラン・サブロン
 St. John's, Canada|セントジョンズ
-Coyhaique|コジャイケ
-Punta Arenas|プンタアレナス
+Punta Arenas|プンタアレナス|プンタ・アレーナス
 Santiago|サンチアゴ|サンティアゴ|チリ
 Bogota|ボゴタ|コロンビア
 Costa Rica|コスタリカ
@@ -123,29 +102,21 @@ Santo Domingo|サントドミンゴ
 Guayaquil|グアヤキル
 Grenada|グレナダ
 Cayenne|カイエンヌ
-Thule|チューレ
-Godthab|ヌーク
-Scoresbysund|イトコルトルミット
-Danmarkshavn|デンマークシャウン
 Guadeloupe|グアドループ
 Guatemala|グアテマラ
 Guyana|ガイアナ
 Tegucigalpa|テグシガルパ
 Port-au-Prince|ポルトープランス
 Jamaica|ジャマイカ
-St Kitts|セントクリストファー
-Cayman|ケイマン
 Saint Lucia|セントルシア
 Marigot|マリゴ
 Martinique|マルティニーク
 Montserrat|モントセラト
 Tijuana|ティフアナ
-Hermosillo|エルモシヨ
+Hermosillo|エルモシヨ|エルモシージョ
 Ciudad Juárez|シウダー・フアレス
 Mazatlán|マサトラン
 Chihuahua|チワワ
-Bahia Banderas|バイアバンデラ
-Ojinaga|オヒナガ
 Monterrey|モンテレイ
 Mexico City|メキシコシティー|メキシコシティ|メキシコ
 Heroica Matamoros|Heroica Matamoros|マタモロス
@@ -154,47 +125,24 @@ Cancún|カンクン
 Managua|マナグア
 Panama|パナマ
 Lima|リマ|ペルー
-Miquelon|ミクロン島
 Puerto Rico|プエルトリコ
 Asunción|アスンシオン
 Paramaribo|パラマリボ
 El Salvador|エルサルバドル
-Lower Princes|ローワー・プリンセズ・クウォーター
-Grand Turk|グランドターク
 Port of Spain|ポートオブスペイン
-Adak|アダック
-Nome|ノーム
 Anchorage|アンカレッジ
-Yakutat|ヤクタット
-Sitka|シトカ
 Juneau|ジュノー
-Metlakatla|メトラカトラ
 Los Angeles|ロサンゼルス
 Boise|ボイシ
 Phoenix|フェニックス
 Denver|デンバー
-Beulah|ノースダコタ州ビューラー
-New Salem|ノースダコタ州ニューセーラム
-Center|ノースダコタ州センター
 Chicago|シカゴ
-Menominee|メノミニー
-Vincennes|インディアナ州ビンセンス
-Petersburg|インディアナ州ピーターズバーグ
-Tell City|インディアナ州テルシティ
-Knox|インディアナ州ノックス
-Winamac|インディアナ州ウィナマック
-Marengo|インディアナ州マレンゴ
-Vevay|インディアナ州ビベー
 Indianapolis|インディアナポリス
 Louisville|ルイビル
-Monticello|ケンタッキー州モンティチェロ
 Detroit|デトロイト
 New York|ニューヨーク
 Montevideo|モンテビデオ
-St Vincent|セントビンセント
 Caracas|カラカス
-Tortola|トルトーラ
-St Thomas|セントトーマス
 Dubai|ドバイ|アラブ首長国連邦
 Kabul|カブール
 Yerevan|エレバン
@@ -206,7 +154,6 @@ Thimphu|ティンプー
 Ürümqi|ウルムチ|ウルムチ市
 Shanghai|上海
 Nicosia|ニコシア
-Famagusta|ファマグスタ
 Tbilisi|トビリシ
 Hong Kong|香港
 Jakarta|ジャカルタ|インドネシア
@@ -224,23 +171,21 @@ Phnom Penh|プノンペン
 Pyongyang|平壌
 Seoul|ソウル|ソウル特別市|韓国
 Kuwait|クウェート
-Aktau|Aktau|アクタウ
+Aktau|アクタウ
 Oral|オラル
 Atyrau|アティラウ
 Aktobe|Aktobe|アクトベ
-Kostanay|Kostanay|コスタナイ
+Kostanay|コスタナイ
 Qyzylorda|クズロルダ
 Almaty|アルマトイ
 Vientiane|ビエンチャン|ヴィエンチャン市
 Beirut|ベイルート
 Colombo, Sri Lanka|コロンボ
 Yangon|ヤンゴン
-Hovd|ホブド
 Ulaanbaatar|ウランバートル|モンゴル
 Macau|マカオ
 Kuala Lumpur|クアラルンプール|マレーシア
 Kuching|クチン
-Katmandu|カトマンズ
 Muscat|マスカット
 Manila|マニラ|フィリピン
 Karachi|カラチ|パキスタン
@@ -258,11 +203,7 @@ Irkutsk|イルクーツク
 Chita, Russia|チタ
 Yakutsk|ヤクーツク
 Vladivostok|ウラジオストク
-Khandyga|ハンドゥイガ
-Sakhalin|サハリン
-Ust-Nera|ウスチネラ
 Magadan|マガダン
-Srednekolymsk|スレドネコリムスク
 Kamchatka|カムチャッカ
 Anadyr|アナディリ
 Riyadh|リヤド|サウジアラビア
@@ -279,25 +220,18 @@ Ho Chi Minh City|ホーチミン市|ホーチミン
 Aden|アデン
 Bermuda|バミューダ
 Cabo Verde|Cabo Verde|カーボベルデ
-Canary|カナリア
 Stanley, Falkland Islands|スタンレー
-Faeroe|フェロー
-South Georgia|サウスジョージア
 Reykjavik|レイキャビク|レイキャヴィーク
 Azores|アゾレス
 Madeira|マデイラ
 Saint Helena|セントヘレナ
 Perth|パース
-Eucla|ユークラ
 Darwin|ダーウィン
 Adelaide|アデレード
-Broken Hill|ブロークンヒル
 Melbourne|メルボルン
 Hobart|ホバート
-Lindeman|リンデマン
 Sydney|シドニー
 Brisbane|ブリスベン
-Lord Howe|ロードハウ
 Andorra|アンドラ
 Tirana|ティラナ
 Vienna|ウィーン|オーストリア
@@ -308,7 +242,6 @@ Sofia|ソフィア
 Minsk|ミンスク
 Zurich|チューリッヒ|スイス
 Prague|プラハ|チェコ
-Busingen|ビュージンゲン
 Berlin|ベルリン|ドイツ
 Copenhagen|コペンハーゲン|デンマーク
 Tallinn|タリン
@@ -356,67 +289,39 @@ Istanbul|イスタンブール
 Kyiv|キーウ|ウクライナ
 Simferopol|シンフェロポリ
 Vatican|バチカン
-Cocos|ココス諸島|ココス(キーリング)諸島
-Christmas|クリスマス島
-Chagos|チャゴス
-Comoro|コモロ
 Antananarivo|アンタナナリボ
 Mauritius|モーリシャス
 Maldives|モルディブ
 Reunion|レユニオン
-Mahe|マヘ
-Kerguelen|ケルゲレン諸島
 Mayotte|マヨット
 Honolulu|ホノルル
 Pago Pago|パゴパゴ
 Rarotonga|ラロトンガ
-Easter|イースター島
 Galapagos|ガラパゴス
 Fiji|フィジー
-Truk|チューク
-Ponape|ポンペイ島
-Kosrae|コスラエ
 Guam|グアム
-Enderbury|カントン島
-Kiritimati|キリスィマスィ島
 Tarawa|タラワ
-Kwajalein|クェゼリン
 Majuro|マジュロ
 Saipan|サイパン
 Noumea|ヌメア
 Norfolk, Virginia|ノーフォーク島
 Nauru|ナウル
 Niue|ニウエ
-Chatham|チャタム
 Auckland|オークランド
 Tahiti|タヒチ
-Marquesas|マルキーズ
-Gambier|ガンビエ諸島
 Port Moresby|ポートモレスビー|パプアニューギニア
-Bougainville|ブーゲンビル
 Pitcairn|ピトケアン諸島
 Palau|パラオ
-Guadalcanal|ガダルカナル
-Fakaofo|ファカオフォ
-Tongatapu|トンガタプ
 Funafuti|フナフティ
-Midway|ミッドウェー島
-Wake|ウェーク島
-Efate|エフェテ島
-Wallis|ウォリス諸島
 Apia|アピア
-Ascension Island|アセンション島
 Afghanistan|アフガニスタン
-Antigua & Barbuda|アンティグア・バーブーダ
 Albania|アルバニア
 Armenia|アルメニア
 Angola|アンゴラ
-Antarctica|南極
 American Samoa|米領サモア
 Canberra|キャンベラ|オーストラリア
 Aland Islands|オーランド諸島
 Azerbaijan|アゼルバイジャン
-Bosnia & Herzegovina|ボスニア・ヘルツェゴビナ
 Burkina Faso|ブルキナファソ
 Bulgaria|ブルガリア
 Burundi|ブルンジ
@@ -426,33 +331,24 @@ Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |オラン�
 Brasilia|ブラジリア|ブラジル
 Bahamas|バハマ
 Bhutan|ブータン
-Bouvet Island|ブーベ島
 Botswana|ボツワナ
 Belarus|ベラルーシ
 Ottawa|オタワ|カナダ
-Congo - Kinshasa|コンゴ民主共和国(キンシャサ)
 Central African Republic|中央アフリカ共和国
-Congo - Brazzaville|コンゴ共和国(ブラザビル)
 Ivory Coast|Ivory Coast|コートジボワール
 Cook Islands|クック諸島
 Cameroon|カメルーン
 Beijing|北京市|中国
-Clipperton Island|クリッパートン島
-Sark|サーク島
 Cuba|キューバ
 Christmas Island|クリスマス島
 Cyprus|キプロス
-Diego Garcia|ディエゴガルシア島
 Dominican Republic|ドミニカ共和国
 Algeria|アルジェリア
-Ceuta & Melilla|セウタ・メリリャ
 Quito|キト|エクアドル
 Estonia|エストニア
 Western Sahara|西サハラ
 Eritrea|エリトリア
 Ethiopia|エチオピア
-European Union|欧州連合
-Eurozone|ユーロ圏
 Falkland Islands|フォークランド諸島
 Palikir|パリキール|ミクロネシア連邦
 Faroe Islands|フェロー諸島
@@ -466,17 +362,13 @@ Gambia|ガンビア
 Guinea|ギニア
 Equatorial Guinea|赤道ギニア
 Athens|Athens|ギリシャ
-South Georgia & South Sandwich Islands|サウスジョージア・サウスサンドウィッチ諸島
 Guinea-Bissau|ギニアビサウ
-Hong Kong SAR China|中華人民共和国香港特別行政区
-Heard Island & McDonald Islands|ハード島・マクドナルド諸島
 Honduras|ホンジュラス
 Croatia|クロアチア
 Haiti|ハイチ
 Canary Islands|カナリア諸島
 Dublin|Dublin|アイルランド
 India|インド|ムンバイ|デリー|ニューデリー
-British Indian Ocean Territory|英領インド洋地域
 Iraq|イラク
 Iran|イラン
 Iceland|アイスランド
@@ -485,7 +377,6 @@ Kyrgyzstan|キルギス
 Cambodia|カンボジア
 Kiribati|キリバス
 Comoros|コモロ
-St. Kitts & Nevis|セントクリストファー・ネーヴィス
 North Korea|北朝鮮
 Cayman Islands|ケイマン諸島
 Kazakhstan|カザフスタン
@@ -507,7 +398,6 @@ Marshall Islands|マーシャル諸島
 North Macedonia|北マケドニア
 Mali|マリ
 Nay Pyi Taw|Nay Pyi Taw|ミャンマー (ビルマ)
-Macao SAR China|中華人民共和国マカオ特別行政区
 Macao|マカオ
 Northern Mariana Islands|北マリアナ諸島
 Mauritania|モーリタニア
@@ -516,72 +406,53 @@ Mozambique|モザンビーク
 Namibia|ナミビア
 New Caledonia|ニューカレドニア
 Niger|ニジェール
-Norfolk Island|ノーフォーク島
 Lagos|Lagos|ナイジェリア
 Nicaragua|ニカラグア
 Kathmandu|カトマンズ|ネパール
 Wellington|Wellington|ニュージーランド
 Oman|オマーン
 French Polynesia|仏領ポリネシア
-St. Pierre & Miquelon|サンピエール島・ミクロン島
 Palestinian Territory|Palestinian Territory|パレスチナ自治区|パレスチナ
 Paraguay|パラグアイ
-Outlying Oceania|オセアニア周辺地域
 Serbia|セルビア
 Rwanda|ルワンダ
 Solomon Islands|ソロモン諸島
 Seychelles|セーシェル
 Sudan|スーダン
-St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|セントヘレナ
 Slovenia|スロベニア
-Svalbard & Jan Mayen|スバールバル諸島・ヤンマイエン島
 Slovakia|スロバキア
 Sierra Leone|シエラレオネ
 Senegal|セネガル
 Somalia|ソマリア
 Suriname|スリナム
 South Sudan|南スーダン
-São Tomé & Príncipe|サントメ・プリンシペ
 Sint Maarten|シント・マールテン
 Syria|シリア
 Eswatini|エスワティニ
-Tristan da Cunha|トリスタン・ダ・クーニャ
-Turks & Caicos Islands|タークス・カイコス諸島
 Chad|チャド
-French Southern and Antarctic Lands|仏領極南諸島
 Togo|トーゴ
 Tajikistan|タジキスタン
-Tokelau|トケラウ
 Timor Leste|東ティモール
 Turkmenistan|トルクメニスタン
 Tunisia|チュニジア
 Tonga|トンガ
 Turkey|Turkey|トルコ
-Trinidad & Tobago|トリニダード・トバゴ
 Tuvalu|ツバル
 Tanzania|タンザニア
 Uganda|ウガンダ
-U.S. Outlying Islands|合衆国領有小離島
-United Nations|国際連合
-UN|国連
 Washington D.C.|Washington D.C.|アメリカ合衆国|アメリカ
 Uruguay|ウルグアイ
 Vatican City|バチカン市国
-St. Vincent & Grenadines|セントビンセント及びグレナディーン諸島
 Venezuela|ベネズエラ
 British Virgin Islands|英領ヴァージン諸島
 U.S. Virgin Islands|米領ヴァージン諸島
 Ho Chi Minh|Ho Chi Minh|ベトナム
 Vanuatu|バヌアツ
-Wallis & Futuna|ウォリス・フツナ
 Samoa|サモア
-Pseudo-Accents|疑似アクセント
-Pseudo-Bidi|疑似 BIDI
 Kosovo|コソボ
 Yemen|イエメン
 Zambia|ザンビア
 Zimbabwe|ジンバブエ
-Unknown Region|不明な地域
 Chongqing|重慶市
 Chengdu|成都市
 Guangzhou|広州
@@ -719,6 +590,7 @@ Tainan|台南市
 Kaduna|カドゥナ
 Omdurman|オムドゥルマン
 Davao City|ダバオ
+Diyarbakır|ディヤルバクル
 Santa Cruz de la Sierra|サンタクルス
 Vadodara|ヴァドダラ
 Adana|アダナ
@@ -920,26 +792,915 @@ Fort Worth|フォートワース
 Hanzhong|漢中市
 Hezhou|賀州市
 Kota, India|コーター
+San Jose, California|サンノゼ
+Marrakesh|マラケシュ
 Guatemala City|グアテマラシティ
+Lviv|リヴィウ
+Perm|ペルミ
+Chiba|千葉市
+Dnipro|ドニプロペトロウシク
+Austin|オースティン
+Rosario, Argentina|ロサリオ
+Kitakyushu|北九州市
 Kingston, Jamaica|キングストン
+Eskişehir|エスキシェヒル
+Mysuru|マイソール
+São Luís|サン・ルイス
+Cartagena, Colombia|カルタヘナ
+Columbus, Ohio|コロンバス
+Charlotte|シャーロット
+Naples, Italy|ナポリ
+Odesa|オデッサ
+Bobo-Dioulasso|ボボ・ディウラッソ
+Donetsk, Ukraine|ドネツィク
+Qom|ゴム
+Krasnodar|クラスノダル
+Natal|ナタル
+Gurugram|グルグラム
+Marseille|マルセイユ
+Teresina|テレジーナ
+Jalandhar|ジャランダル
+Rotterdam|ロッテルダム
+Lhasa|ラサ市
+Johor Bahru|ジョホールバル
+Thanh Hóa|タインホア市
+Turin|トリノ
+Cochabamba|コチャバンバ
+Ahvaz|アフヴァーズ
+Pietermaritzburg|ピーターマリッツバーグ
+San Francisco|サンフランシスコ
+Sakai|堺市
+Valencia, Spain|バレンシア
+João Pessoa|ジョアンペソア
+Krakow|クラクフ
+Culiacán|クリアカン
+Oran|オラン
+Niigata|新潟市
+Hamamatsu|浜松市
+Vinh|ヴィン
+Seattle|シアトル
+Cúcuta|ククタ
+Homs|ホムス
+Tyumen|チュメニ
+Erzurum|エルズルム
 Dodoma|ドドマ
+Ipoh|イポー
+Benghazi|ベンガジ
+Ota, Japan|太田市|大田区
+Andijon|Andijon|アンディジャン
+Morelia|モレリア
+Shah Alam|シャー・アラム
+Kumamoto|熊本市
+Abeokuta|アベオクタ
+Aihara|相原
+Okayama|岡山市
+San Luis Potosí|San Luis Potosí|サン・ルイス・ポトシ
+Aguascalientes|アグアスカリエンテス
+Sagamihara|相模原
+Namangan|ナマンガン
+Zanzibar|ザンジバルシティ
+Saltillo|サルティーヨ
+Latakia|ラタキア
+Tolyatti|トリヤッチ
+Suez|スエズ
+Agadir|アガディール
+Shizuoka|静岡市
+Nashville|ナッシュビル
+Ta'if|ターイフ
+Beira|ベイラ
+Zaragoza, Spain|サラゴサ
+Seville|Seville|セビリャ
+Oklahoma City|オクラホマシティ
+Cotonou|コトヌー
+Gorakhpur|ゴーラクプル
+Wroclaw|ヴロツワフ
+Guntur|グントゥール
+Tabuk, Saudi Arabia|タブーク
+Bulawayo|ブラワヨ
+Aracaju|アラカジュ
+Acapulco de Juárez|アカプルコ
+Boston|ボストン
+Portland, Oregon|ポートランド
+Frankfurt am Main|フランクフルト・アム・マイン
+Palermo, Italy|パレルモ
+Izhevsk|イジェフスク
+Maturín|マトゥリン
+Las Vegas|ラスベガス
+Lodz|ウッチ
+Jeonju|全州市
+Likasi|リカシ
+Memphis|メンフィス
+Piura|ピウラ
+Glasgow|グラスゴー
+Düsseldorf|デュッセルドルフ
+Khabarovsk|ハバロフスク
+Arusha|アルーシャ
+Stuttgart|シュトゥットガルト
+Chiclayo|チクラーヨ
+Yaroslavl|ヤロスラヴリ
+Gothenburg|Gothenburg|ヨーテボリ
+Kawaguchi|川口市
+Benoni|ベノーニ
+Tuxtla|Tuxtla|トゥストラ・グティエレス
+Kryvyy Rih|Kryvyy Rih|クルィヴィーイ・リーフ
 Islamabad|イスラマバード
+Jamnagar|ジャームナガル
+Pokhara|ポカラ
+Makhachkala|マハチカラ
+Huambo|ウアンボ
+Kagoshima|鹿児島市
+Mar del Plata|マル・デル・プラタ
+Essen|エッセン
+Málaga|マラガ
+Dortmund|ドルトムント
+Baltimore|ボルチモア
+Bucaramanga|ブカラマンガ
+Genoa|ジェノヴァ
+Hachioji|八王子市
+Nha Trang|ニャチャン
+Herat|ヘラート
+Manchester, United Kingdom|マンチェスター
+Dresden|ドレスデン
+Orenburg|オレンブルク
+Albuquerque|Albuquerque|アルバカーキ
 Asmara|アスマラ
+Milwaukee|ミルウォーキー
+Kemerovo|ケメロヴォ
+Bloemfontein|ブルームフォンテーン
+Sheffield|シェフィールド
+Santiago de Cuba|サンティアーゴ・デ・クーバ
 Pristina|プリシュティナ
+Sevastopol|セヴァストポリ
+Bremen|ブレーメン
+Koto|Koto|湖東
+Tucson|ツーソン
+Fresno|フレズノ
+Oujda|ウジダ
+Ryazan|リャザン
+Leeds|リーズ
+Poznan|ポズナン
+Raqqa|ラッカ
+Québec|ケベック・シティー
+Himeji|姫路市
+Antwerp|アントワープ
 San Salvador|サンサルバドル
+Van|ヴァン
+Sacramento|サクラメント
+Penza|ペンザ
+Kandahar|カンダハール
+Lyon|リヨン
+Utsunomiya|宇都宮市
+Ulhasnagar|ウールハースナガル
+Nuremberg|ニュルンベルク
+Ujjain|ウッジャイン
+Hanover|ハノーファー
+Edinburgh|エディンバラ
+Macapá|マカパ
+Toulouse|トゥールーズ
+Matsuyama|松山
+Atlanta|アトランタ
+Lipetsk|リペツク
+Kikwit|キクウィト
+Florianópolis|フロリアノーポリス
+Kashgar|カシュガル市
+Leipzig|ライプツィヒ
+Duisburg|デュースブルク
+Homyel|ホメリ
+Mangaluru|マンガロール
+Matsudo|松戸市
+Liverpool|リヴァプール
+Higashiosaka|東大阪市
+Cheboksary|チェボクサル
+Port Sudan|ポートスーダン
+Toluca|トルーカ
+Gdansk|グダニスク
+Miami|マイアミ
+Nishinomiya|西宮市
+Kurashiki|倉敷市
+Tula|トゥーラ
+Najaf|ナジャフ
+Raleigh|ローリー
+Bristol, United Kingdom|ブリストル
+Oita|大分市
+Kansas City, Missouri|カンザスシティ
+The Hague|デン・ハーグ
+Long Beach|ロングビーチ
+Kenitra|ケニトラ
+Fukuyama|福山市
+Kanazawa|金沢市
+Mandaluyong|マンダルヨン
+Maracay|マラカイ
+Hamah|Hamah|ハマ
+Kurnool|カルヌール
+Rạch Giá|ラックザー
+Amagasaki|尼崎市
+Tartus|タルトゥス
+Huancayo|ワンカヨ
+Katsushika-ku|葛飾区
+Batman|バトマン
+Sanliurfa|シャンルウルファ
+Kursk|クルスク
+Elazığ|エラズー
+Fujisawa|藤沢市
+Mawlamyine|モーラミャイン
+Manizales|マニサレス
+Kashiwa|柏市
+Tel Aviv|テルアビブ
+Machida|町田市
+Cusco|クスコ
+Bryansk|ブリャンスク
+Toyota|豊田
+Matadi|マタディ
+Shinagawa|Shinagawa|品川区
+Al-Hasakah|ハサカ
+Luxor|ルクソール
+Tver|トヴェリ
+Christchurch|クライストチャーチ
+Takamatsu|高松市
+Santos|サントス
+Alor Setar|Alor Setar|アロースター
+Toyama|Toyama-shi
+Ciudad Bolívar, Venezuela|シウダ・ボリバル
+Minneapolis|ミネアポリス
+Yokosuka|横須賀市
+Nagasaki|長崎市
 Panama City, Panama|パナマシティ
+Hirakata|枚方市
+Ivanovo|イヴァノヴォ
+Cumaná|クマナ
+Brno|ブルノ
+Gifu|Gifu|岐阜
+Toyonaka|豊中
+Kassala|カッサラ
+Miyazaki|宮崎
+Antofagasta|アントファガスタ
+Agartala|アガルタラ
+Antakya|アンティオケイア
+Luhansk|ルハーンシク
+Barinas|バリナ
+Szczecin|シュチェチン
+Bologna|ボローニャ
+Samsun|サムスン
+Lobito|ロビト
+Khamis Mushait|ハミース・ムシャイト
+Bochum|ボーフム
+Suita|吹田市
+Kahramanmaraş|カフラマンマラシュ
+Okazaki|岡崎市
 Wellington, New Zealand|ウェリントン
+Ichinomiya|一宮市
+Aswan|アスワン
+Iași|ヤシ
+Iquitos|イキトス
+Toyohashi|豊橋市
+Utrecht|ユトレヒト
+Minato|湊|港区
+Bhawana|バワナ
+Takasaki|高崎市
+Seremban|スレンバン
+Nagano|長野
+Cardiff|カーディフ
+Uşak|ウシャク
+Bharatpur, Nepal|バラトプル
+Leicester|レスター
+Nara-shi|Nara-shi|奈良
+Florence, Italy|フィレンツェ
+Cleveland, Ohio|クリーブランド
+Gedaref|アルカダリフ
+Hrodna|フロドナ
+New Orleans|ニューオーリンズ
+Malmö|マルメ
+Mingora|ミンゴラ
+Wuppertal|ヴッパータール
+Ulan-Ude|ウラン・ウデ
+Vitebsk|ヴィーツェプスク
+Taraz|タラズ
+Iwaki|いわき市
+Tete|テテ
+Wakayama|和歌山市
+Kawagoe|川越市
+Takatsuki|高槻市
+Muzaffarpur|ムザッファルプル
+Villahermosa|ビヤエルモサ
+Mogilev|モギリョフ
+Bandar Abbas|バンダレ・アッバース
+Tarsus|タルスス
+Quelimane|ケリマネ
+Alicante|アリカンテ
+Belfast|ベルファスト
+Brest, Belarus|ブレスト
+Corrientes|コリエンテス
+Koshigaya|越谷市
+Belgorod|ベルゴロド
+Toamasina|トゥアマシナ
+Otsu|大津市
 Doha|ドーハ
+Nakano|Nakano|中野
+Tokorozawa|所沢市
+Annaba|アンナバ
+Nice|ニース
+Kaluga|カルーガ
+Cuernavaca|クエルナバカ
+Randburg|ランドバーグ
+Lublin|ルブリン
+Orlando|オーランド
+Asahikawa|旭川
+Tepic|テピク
+Nukus|ヌクス
+Maebashi|前橋市
+Kita-ku|北区
+Ciudad Victoria|シウダービクトリア
+Blida|ブリダ
+Ganja|ギャンジャ
+Bydgoszcz|ブィドゴシュチュ
+Smolensk|スモレンスク
+Plovdiv|プロヴディフ
+Pavlodar|パヴロダル
+Chanda|Chanda|チャンドラプル
+Koriyama|郡山市
+Aksaray|アクサライ
+Chongjin|清津市
+Roodepoort|ロードポート
+Pucallpa|プカルバ
+Nantes|ナント
+Alwar|アルワル
+Osh|オシ
+Saransk|サランスク
+Varna|ヴァルナ
+Constanţa|コンスタンツァ
+Thessaloníki|テッサロニキ
+Naha|那覇市
+Bari, Italy|バーリ
+Denizli|デニズリ
+Vitória|ビトリア
+Cincinnati|シンシナティ
+Kurgan|クルガン
+Kasugai|春日井市
+Münster, Germany|ミュンスター
+Mannheim|マンハイム
+Akita|秋田市
+Vladikavkaz|ウラジカフカス
+Posadas|ポサーダス
+Yokkaichi|四日市市
+Pittsburgh|ピッツバーグ
+Oryol|オリョール
+Akashi|明石市
+Kurume|久留米市
+Graz|グラーツ
+Saint Paul, Minnesota|セントポール
+Ciudad del Este|シウダー・デル・エステ
+Rosetta|ロゼッタ
+Augsburg|アウクスブルク
+Valladolid, Spain|バリャドリッド
+San Pablo, Philippines|サン・パブロ
+Newcastle upon Tyne|ニューカッスル・アポン・タイン
+Fergana|フェルガナ
+Bahía Blanca|バイアブランカ
+Aomori|青森市
+Grozny|グロズヌイ
+Boma|ボーマ
+Darbhanga|ダルバンガー
+Białystok|Białystok|ビャウィストク
+Rufisque|リュフィスク
+Murmansk|ムルマンスク
+Lincoln, Nebraska|リンカーン
+Fukushima|福島市
+Bergen, Norway|ベルゲン
+Tambov|タンボフ
+Vigo|ビーゴ
+Semey|セメイ
+Thanjavur|タンジャーヴール
+Adıyaman|アドゥヤマン
+Resistencia|レシステンシア
+Morioka|盛岡市
+San Cristóbal, Venezuela|サン・クリストバル
+Batna|Batna|バトナ
+Kaunas|カウナス
+Machala|マチャラ
+Wiesbaden|ヴィースバーデン
+Ibaraki|茨木市
+Katowice|カトヴィツェ
+Adapazarı|アダパザル
+Cluj-Napoca|クルジュ＝ナポカ
+Tacna|タクナ
+Haifa|ハイファ
+Chuncheon|春川市
+Brighton, United Kingdom|ブライトン
+Karlsruhe|カールスルーエ
+Ichihara|市原市
+Chernihiv|チェルニーヒウ
+Valparaíso, Chile|バルパライソ
+Ica|イカ
+Purnia|プールニヤー
+Newark, New Jersey|ニューアーク
+Ostrava|オストラヴァ
+Sfax|スファックス
+Madison, Wisconsin|マディソン
+Bukhara|ブハラ
+Wollongong|ウロンゴン
+St Louis, Missouri|セントルイス
+Poltava|ポルタヴァ
+Petrozavodsk|ペトロザヴォーツク
+Taganrog|タガンログ
+Qarshi|カルシ
+Kostroma|コストロマ
+Hakodate|函館市
 Yamoussoukro|ヤムスクロ
+Strasbourg|ストラスブール
+Tsu|津市
+Yao|八尾市
+Baguio|Baguio|バギオ
+Polokwane|ポロクワネ
+Deir ez-Zor|デリゾール
+Gijón|ヒホン
+Kakogawacho-honmachi|Kakogawacho-honmachi|加古川市
+Mito|水戸市
+Derby, United Kingdom|ダービー
+Petah Tikva|ペタフ・ティクヴァ
+Dessie|デセ
+Gelsenkirchen|ゲルゼンキルヒェン
+Cherkasy|チェルカースィ
+Southampton|サウサンプトン
+Çorum|チョルム
+Durg|ドゥルグ
+Tokushima|徳島市
+Nagaoka|長岡市
+Shimonoseki|下関市
+Bordeaux|ボルドー
+Aachen|アーヘン
+Gent|Gent|ヘント
+Chernivtsi|チェルニウツィー
+Riobamba|リオバンバ
+Sivas|スィヴァス
+Fuchu|府中
+Quilmes|キルメス
+Fukui-shi|福井市
+Zhytomyr|ジトームィル
+Chandler|チャンドラー
+Tampere|タンペレ
+Mahajanga|マハジャンガ
+Plymouth, United Kingdom|プリマス
+Hiratsuka|平塚市
+Buffalo|バッファロー
+San Salvador de Jujuy|サン・サルバドール・デ・フフイ
+Gdynia|グディニャ
+Pachuca de Soto|Pachuca de Soto|パチューカ
+Sumy|スームィ
+Oaxaca|Oaxaca|オアハカ
+Braşov|ブラショフ
+Porto|ポルト
+Kiel|キール
+Santiago del Estero|サンティアゴ・デル・エステロ
+Sétif|セティフ
+Begusarai|ベグサライ
+Afyonkarahisar|アフィヨンカラヒサール
+Jimma|ジンマ
+Timişoara|ティミショアラ
+A Coruña|ア・コルーニャ
+Soka|草加
+Yamagata|山形
+Montpellier|モンペリエ
+Częstochowa|チェンストホヴァ
+Chemnitz|ケムニッツ
+Coro|コロ
+Puerto Montt|Puerto Montt|プエルトモント
+Fuji, Japan|富士市
+Syktyvkar|スィクティフカル
+Groningen|フローニンゲン市
+Braunschweig|ブラウンシュヴァイク
+Magdeburg|マクデブルク
+Trabzon|トラブゾン
+Sasebo|佐世保市
+Chigasaki|茅ヶ崎市
+Chofu|調布ヶ丘
+Yamato|大和
+Tsukuba|つくば市
+Arica|アリカ
+Matsumoto|松本市
+Klang|クラン
+Hachinohe|八戸
+Lille|リール
+Neyagawa|寝屋川市
+Balıkesir|バルケスィル
+Temuco|テムコ
+Sylhet|シレット
+Garland|ガーランド
+Irving|アービング
+Eindhoven|アイントホーフェン
+Batumi|バトゥミ
 Georgetown, Guyana|ジョージタウン
+Karur|カルール
+Craiova|クラヨーヴァ
+Granada, Spain|グラナダ
+Saga|佐賀
+Magugpo Poblacion|Magugpo Poblacion|タグム
+Dzerzhinsk|ジェルジンスク
+Kigoma|キゴマ
+Fremont, California|フリーモント
+Abadan|アバダーン
+Neuquén|ネウケン
+Turkmenabat|テュルクメナバート
+Bnei Brak|ブネイ・ブラク
+Kasukabe|春日部市
+Ashdod|アシュドッド
+Netanya|ネタニヤ
+Rennes|レンヌ
+Baton Rouge|バトンルージュ
+Ageo|上尾市
+Richmond, Virginia|リッチモンド
+Takarazuka|宝塚市
+Blagoveshchensk, Amur Oblast|ブラゴヴェシチェンスク
+Košice|コシツェ
+Kremenchuk|クレメンチューク
 Sucre, Bolivia|スクレ
+Puerto Vallarta|プエルト・バヤルタ
+Minamirinkan|南林間
+Cork|コーク
+Atsugi|厚木市
+Concepción, Chile|コンセプシオン
+Ramadi|ラマーディー
+Mainz|マインツ
+Velikiy Novgorod|Velikiy Novgorod|ノヴゴロド
+Formosa, Argentina|フォルモーサ
+Kanchipuram|カーンチプラム
+Sousse|スース
+Banja Luka|バニャ・ルカ
+Oviedo, Spain|オビエド
+Erfurt|エアフルト
+Eluru|エールール
+Galaţi|ガラツィ
+Trondheim|トロンヘイム
+Oulu|オウル
+Salt Lake City|ソルトレイクシティ
+Novi Sad|ノヴィ・サド
+Kure|呉市
+Linz|リンツ
+Des Moines, Iowa|デモイン
+Gojra|ゴジュラ
+Târgu Mureş|タルグ・ムレシュ
+Rancagua|ランカグア
+Bukit Mertajam|ブキット・メルタジャム
+Lübeck|リューベック
+Isesaki|伊勢崎市
+Santa Cruz de Tenerife|サンタ・クルス・デ・テネリフェ
+Panabo|パナボ
+Abha|アブハー
+Burgas|ブルガス
+Pskov|プスコフ
+Beni Mellal|ベニ・メッラル
+Sidi Bel Abbes|シディ・ベル・アッバス
+Anand|アナンド
+Ongole|オンゴーレ
+Portsmouth, United Kingdom|ポーツマス
+Nishi-Tokyo-shi|西東京市
+Oxnard|オックスナード
+Turku|トゥルク
+Latacunga|ラタクンガ
+Kishiwada|岸和田市
+Trieste|トリエステ
+Moreno Valley|モレノバレー
+Las Tunas|ラス・トゥナス
+Matsue|松江市
+Bandundu Province|バンドゥンドゥ州
+Cabo San Lucas|サンルーカス岬
+Little Rock|リトルロック
+Debrecen|デブレツェン
+Al Khums|フムス
+Geneva|ジュネーヴ
+Tallahassee|タラハシー
+Cajamarca|カハマルカ
+Daşoguz|ダショグズ
+Petropavl|ペトロパブル
+Nagareyama|流山
+Charleroi|シャルルロワ
+Iquique|イキケ
+Yuzhno-Sakhalinsk|ユジノサハリンスク
+Bulandshahr|ブランドシャール
+Aberdeen, United Kingdom|アバディーン
+Rzeszów|ジェシュフ
+Rostock|ロストック
+Talca|タルカ
+Kassel|カッセル
+Torun|トルン
+Almería|アルメリア
+Huánuco|ワヌコ
+Durrës|ドゥラス
+La Plata, Argentina|ラプラタ
+Montgomery, Alabama|モンゴメリー
+Liège|リエージュ
+Braga|ブラガ
+Bago City|バゴ
+Kielce|キェルツェ
+Peoria, Arizona|ピオリア
+Ashaiman|アシャマン
+Providence|プロヴィデンス
+Pilsen|プルゼニ
+Kırıkkale|クルッカレ
+Cienfuegos|シエンフエーゴス
+Beersheba|ベエルシェバ
+Raebareli|ラエバレリ
+Le Havre|ル・アーヴル
+Bilbeis|ビルベース
+Potsdam|ポツダム
+Bolu|ボル
+Abakan|アバカン
+Breda|ブレダ
+Oradea|オラデア
+Saarbrücken|ザールブリュッケン
+Petropavlovsk-Kamchatskiy|ペトロパブロフスク・カムチャツキー
+Odense|オーデンセ
+Sacaba|サカバ
+Chandannagar|シャンデルナゴル
+Ploieşti|プロイエシュティ
+Berazategui|ベラサテギ
+Edirne|エディルネ
+Jizzax|Jizzax|ジザフ
+Basel|バーゼル
+Nijmegen|ナイメーヘン
+Uppsala|ウプサラ
+Saint-Étienne|サン＝テチエンヌ
+Karaman|カラマン
+San Miguel de Allende|サン・ミゲル・デ・アジェンデ
+Pathankot|パサンコトゥ
+Santander|サンタンデール
+Tlemcen|トレムセン
+Shimla|シムラ
+Myeik|ミェイク
+Quillacollo|キヤコヨ
+Isparta|ウスパルタ
+Klaipėda|クライペダ
+Prizren|プリズレン
+Jaffna|ジャフナ
+Chetumal|チェトゥマル
+Toulon|トゥーロン
+Angers|アンジェ
+Hasilpur|ハシプル
+Mary|マル
+Linköping|リンシェーピング
+Tonk|トーンク
+Béchar|ベシャール
+Udupi|ウドゥピ
+Zenica|ゼニツァ
+Corona, California|コロナ
+Piraeus|ピレウス
+Sidon|サイダ
+Aydın|アイドゥン
+Chirchiq|チルチク
+Haarlem|ハールレム
+Arnhem|アーネム
+Oxford, United Kingdom|オックスフォード
+Kunduz|クンドゥーズ
+Uzhhorod|ウージュホロド
+Dijon|ディジョン
+Tarija|タリハ
+Oldenburg|オルデンブルク
+Grenoble|グルノーブル
+Hayward|ヘイワード
+Salzburg|ザルツブルク
+Río Cuarto|リオ・クアルト
+Tiraspol|ティラスポリ
+Saharsa|サハルサー
+York, United Kingdom|ヨーク
+Örebro|エレブルー
+Vidisha|ヴィディシャー
+Tema|テマ
 Port Louis|ポートルイス
+Hassan|ハッサン
 Saint-Denis, Reunion|サン・ドゥニ
+Brăila|ブライラ
+Bumba|ブンバ
+La Serena|ラ・セレナ
+Miskolc|ミシュコルツ
+Xai-Xai|シャイシャイ
+Limassol|リマソール
+Jackson, Mississippi|ジャクソン
+Souk Ahras|スーク・アハラス
+Pomona|ポモナ
+Cairns|ケアンズ
+Stavanger|スタヴァンゲル
+Regensburg|レーゲンスブルク
+Logroño|ログローニョ
+Escondido|エスコンディード
+Erzincan|エルズィンジャン
+Kırşehir|クルシェヒル
+Kokshetau|コクシェタウ
+Anantnag|アナントナッグ
+Jaranwala|ジャランワーラ
+Raigarh|ライガル
+Playa del Carmen|プラヤ・デル・カルメン
+Split|スプリト
+Agadez|アガデス
+Cagliari|カリャリ
+Kerch|ケルチ
+Bhuj|ブジュ
+Nîmes|ニーム
+Dundee, United Kingdom|ダンディー
+Ciudad Delicias|デリシアス
+Clermont-Ferrand|クレルモン＝フェラン
 Manama|マナーマ
+Debre Birhan|Debre Birhan|デブレ・ベルハン
+Aix-en-Provence|エクス＝アン＝プロヴァンス
+Cambridge, United Kingdom|ケンブリッジ
+Pécs|ペーチ
+Kaithal|カイサル
+Le Mans|ル・マン
+Navoiy|ナヴァーイー
+Godhra|ゴッドラ
+Çanakkale|チャナッカレ
+Torrance|トーランス
+Heidelberg, Germany|ハイデルベルク
+Amiens|アミアン
+Aalborg|オールボー
+Ghardaïa|ガルダイア
+Shahrisabz|シャフリサブス
+Tuzla|トゥズラ
+Chhatarpur|チャタルプル
+Kimberley|キンバリー
+Maykop|マイコープ
+Myingyan|ミンヂャン
+Tours|トゥール
+Tobruk|トブルク
+Piteşti|ピテシュティ
+Potosí|ポトシ
+Limoges|リモージュ
+Coimbra|コインブラ
+Ayacucho, Peru|アヤクーチョ
+Korolyov, Russia|コロリョフ
+Haldwani|ハルドワニ
+Siem Reap|シェムリアップ
+Lausanne|ローザンヌ
+Kairouan|ケルアン
+Bizerte|ビゼルト
+Srikakulam|スリカクラム
 Praia|プライア
+Mandya|マンディヤ
+Bhisho|ビショ
+Negombo|ニゴンボ
+Hinthada|ヘンザダ
+Sibiu|シビウ
+Warren, Michigan|ウォーレン
+Würzburg|ヴュルツブルク
+Milagro|ミラグロ
+Valdivia|バルディビア
+Olmaliq|アルマリク
+High Wycombe|ハイ・ウィカム
+Dunedin, New Zealand|ダニーデン
+Palakkad|パラカッド
+Innsbruck|インスブルック
+Bettiah|ベッティアー
+Kombolcha|コムボルチャ
+Sterling Heights|スターリングハイツ
+Surat Thani|スラートターニー
+Isidro Casanova|イシドロ・カサノバ
+Ajdabiya|アジュダービヤー
+Lashio|ラーショー
+Lào Cai|ラオカイ
+Udon Thani|テーサバーンナコーン・ウドーンターニー
+New Haven, Connecticut|ニュー・ヘイヴン
+Roseville, California|ローズヴィル
+Colchester, United Kingdom|コルチェスター
+Umeå|ウメオ
+Nankana Sahib|ナンカーナー・サーヒブ
+Zwolle|ズヴォレ
+Tokat|Tokat|トカット
+Bat Yam|バト・ヤム
+Copiapó|コピアポ
+Zacatecas|Zacatecas|サカテカス
+Idlib|イドリブ
+Puno|プーノ
+Besançon|ブザンソン
+Koidu|コイドゥ
+Västerås|ヴェステロース
+Opole|オポーレ
+Wau|ワーウ
+Chiang Mai|チエンマイ
+Kent, Washington|ケント
+Bayawan|バヤワン
+East Los Angeles|イーストロサンゼルス
+Lalitpur|ラリットプール
+Maxixe|マシーシェ
+Nakhon Ratchasima|ナコーンラーチャシーマー
+Topeka|トピカ
+Puerto Ayacucho|プエルト・アヤクーチョ
+Giresun|ギレスン
+Kastamonu|カスタモヌ
+Karabük|カラビュック
 Willemstad|ウィレムスタット
+Ağrı|アール
+Leeuwarden|レーワルデン
+Metz|メス
+Manas|ジャララバード
+Cherkessk|チェルケスク
+Maastricht|マーストリヒト
+Tekirdağ|テキルダー
+Victorville|ヴィクターヴィル
+Göttingen|ゲッティンゲン
 Bern|Bern|ベルン
+Lahti|ラハティ
+Siracusa|シラクサ
+Stara Zagora|スタラ・ザゴラ
+Ruse|Ruse|ルセ
+Hartford|ハートフォード
+Berkeley|バークリー
+Trento, Italy|トレント
+Ulm|ウルム
+Guelma|グエルマ
+Malindi|マリンディ
+Rize|リゼ
+Leiden|ライデン
+Battambang|バタンバン
+Fujairah|フジャイラ
+Cheltenham|チェルトナム
+Huaraz|ワラス
+Brugge|Brugge|ブルッヘ
+Zielona Góra|ジェロナ・グラ
+Setúbal|セトゥーバル
+Achinsk|アチンスク
+Independence, Missouri|インディペンデンス
+Kristiansand|クリスティアンサンド
+Kyzyl|クズル
+Cadiz, Spain|カディス
+El Monte, California|エル・モンテ
+Taldykorgan|タルディコルガン
+Chittorgarh|チットールガル
+Orléans, France|オルレアン
+Rouen|ルーアン
+Westminster, Colorado|ウェストミンスター
+Round Rock|ラウンドロック
+Ar Rifa|Ar Rifa|リファー
+Arvada|アーバダ
+Vlorë|ヴロラ
+Amasya|アマスィヤ
+Balkh|バルフ
+Gyumri|ギュムリ
+Gorzów Wielkopolski|ゴジュフ・ヴィエルコポルスキ
+Springfield, Missouri|スプリングフィールド
+Downey|ダウニー
+Lower Hutt|ローワーハット
+Dumaguete|ドゥマゲテ
+Jönköping|ヨンショーピング市
+Lansing, Michigan|ランシング
+Satu Mare|サトゥ・マーレ
+Achalpur|アチャルプル
+Elgin, Illinois|エルジン
+Ballarat|バララット
+Bagalkot|バガルコート
+Kandy|キャンディ
+Inglewood|イングルウッド
+Kilis|キリス
+Mulhouse|ミュルーズ
+Namur|ナミュール
+Perpignan|ペルピニャン
+Lowell|ローウェル
+Caen|カーン
+Gresham|グレシャム
+Antioch|アンティオック
+Bender|Bender|ベンデル
+Mbombela|ネルスプロイト
+Gabès|ガベス
+Kufa|クーファ
+Pisa|ピサ
+Sutton Coldfield|サットン・コールドフィールド
+Talisay|タリサイ
+Trincomalee|トリンコマリー
+An Nuhud|An Nuhud|ナフド
+Castelar|カステラール
+Pompano Beach|ポンパノビーチ
+Basingstoke|ベイジングストーク
+Bolzano|ボルツァーノ
+Norwalk, California|ノーウォーク
+Elista|エリスタ
+Sirte|スルト
+Drammen|ドランメン
+Funchal|フンシャル
+Jena|イェーナ
+Mostar|モスタル
+Lakeland|レイクランド
+Helsingborg|ヘルシンボリ
+Clovis, California|クローヴィス
+Roorkee|ルールキー
 Male|マレ
+El Cajon|エル・カホン
+Brandon, Florida|ブランドン
+Buzău|ブザウ
+Francistown|フランシスタウン
+Kashipur|カシプール
+West Bromwich|ウェスト・ブロムウィッチ
+Bendigo|ベンディゴ
+Liberec|リベレツ
+Zonguldak|ゾングルダク
+Iğdır|ウードゥル
+Bath|バース
+Khanty-Mansiysk|ハンティ・マンシースク
+Malappuram|マッラプラム
+Dartmouth|ダートマス
+Albany, New York|オールバニ
+Vista|ビスタ
+Red Deer|レッドディア
+Klagenfurt am Wörthersee|Klagenfurt am Wörthersee|クラーゲンフルト
+Udine|ウーディネ
+Trier|トリーア
+Renala Khurd|レナーラ・カード
 Bridgetown|ブリッジタウン
 Fort-de-France|フォール＝ド＝フランス
 Suva|スバ
@@ -981,3 +1742,125 @@ Pacific|ロサンゼルス
 Mountain|デンバー
 US Central|シカゴ
 Eastern|ニューヨーク
+Ceuta|セウタ
+Rio Gallegos|リオガジェゴス
+Jujuy|フフイ
+Eirunepe|エイルネペ
+Noronha|ノローニャ
+Dawson|ドーソン
+Inuvik|イヌヴィク
+Fort Nelson|フォートネルソン
+Dawson Creek|ドーソンクリーク
+Creston|クレストン
+Swift Current|スウィフトカレント
+Cambridge Bay|ケンブリッジベイ
+Resolute|レゾリュート
+Rankin Inlet|ランキンインレット
+Coral Harbour|アティコカン
+Moncton|モンクトン
+Goose Bay|グースベイ
+Glace Bay|グレースベイ
+Blanc-Sablon|ブラン・サブロン
+Coyhaique|コジャイケ
+Thule|チューレ
+Scoresbysund|イトコルトルミット
+Danmarkshavn|デンマークシャウン
+St Kitts|セントクリストファー
+Cayman|ケイマン
+Bahia Banderas|バイアバンデラ
+Ojinaga|オヒナガ
+Miquelon|ミクロン島
+Lower Princes|ローワー・プリンセズ・クウォーター
+Grand Turk|グランドターク
+Adak|アダック
+Nome|ノーム
+Yakutat|ヤクタット
+Sitka|シトカ
+Metlakatla|メトラカトラ
+Beulah|ノースダコタ州ビューラー
+New Salem|ノースダコタ州ニューセーラム
+Center|ノースダコタ州センター
+Menominee|メノミニー
+Vincennes|インディアナ州ビンセンス
+Petersburg|インディアナ州ピーターズバーグ
+Tell City|インディアナ州テルシティ
+Knox|インディアナ州ノックス
+Winamac|インディアナ州ウィナマック
+Marengo|インディアナ州マレンゴ
+Vevay|インディアナ州ビベー
+Monticello|ケンタッキー州モンティチェロ
+St Vincent|セントビンセント
+Tortola|トルトーラ
+St Thomas|セントトーマス
+Famagusta|ファマグスタ
+Hovd|ホブド
+Khandyga|ハンドゥイガ
+Sakhalin|サハリン
+Ust-Nera|ウスチネラ
+Srednekolymsk|スレドネコリムスク
+Canary|カナリア
+Faeroe|フェロー
+South Georgia|サウスジョージア
+Eucla|ユークラ
+Broken Hill|ブロークンヒル
+Lindeman|リンデマン
+Lord Howe|ロードハウ
+Busingen|ビュージンゲン
+Cocos|ココス諸島|ココス(キーリング)諸島
+Chagos|チャゴス
+Mahe|マヘ
+Kerguelen|ケルゲレン諸島
+Easter|イースター島
+Truk|チューク
+Ponape|ポンペイ島
+Kosrae|コスラエ
+Enderbury|カントン島
+Kiritimati|キリスィマスィ島
+Kwajalein|クェゼリン
+Chatham|チャタム
+Marquesas|マルキーズ
+Gambier|ガンビエ諸島
+Bougainville|ブーゲンビル
+Guadalcanal|ガダルカナル
+Fakaofo|ファカオフォ
+Tongatapu|トンガタプ
+Midway|ミッドウェー島
+Wake|ウェーク島
+Efate|エフェテ島
+Wallis|ウォリス諸島
+Ascension Island|アセンション島
+Antigua & Barbuda|アンティグア・バーブーダ
+Antarctica|南極
+Bosnia & Herzegovina|ボスニア・ヘルツェゴビナ
+Bouvet Island|ブーベ島
+Congo - Kinshasa|コンゴ民主共和国(キンシャサ)
+Congo - Brazzaville|コンゴ共和国(ブラザビル)
+Clipperton Island|クリッパートン島
+Sark|サーク島
+Diego Garcia|ディエゴガルシア島
+Ceuta & Melilla|セウタ・メリリャ
+European Union|欧州連合
+Eurozone|ユーロ圏
+South Georgia & South Sandwich Islands|サウスジョージア・サウスサンドウィッチ諸島
+Hong Kong SAR China|中華人民共和国香港特別行政区
+Heard Island & McDonald Islands|ハード島・マクドナルド諸島
+British Indian Ocean Territory|英領インド洋地域
+St. Kitts & Nevis|セントクリストファー・ネーヴィス
+Macao SAR China|中華人民共和国マカオ特別行政区
+St. Pierre & Miquelon|サンピエール島・ミクロン島
+Outlying Oceania|オセアニア周辺地域
+Svalbard & Jan Mayen|スバールバル諸島・ヤンマイエン島
+São Tomé & Príncipe|サントメ・プリンシペ
+Tristan da Cunha|トリスタン・ダ・クーニャ
+Turks & Caicos Islands|タークス・カイコス諸島
+French Southern and Antarctic Lands|仏領極南諸島
+Tokelau|トケラウ
+Trinidad & Tobago|トリニダード・トバゴ
+U.S. Outlying Islands|合衆国領有小離島
+United Nations|国際連合
+UN|国連
+St. Vincent & Grenadines|セントビンセント及びグレナディーン諸島
+Wallis & Futuna|ウォリス・フツナ
+Pseudo-Accents|疑似アクセント
+Pseudo-Bidi|疑似 BIDI
+Unknown Region|不明な地域

@@ -60,7 +60,7 @@ public class LanguageSet(active: List<String>, shown: String) : LanguagePack {
     override val operators: List<OperatorWord> = languages.flatMap { it.operators }
     override val powerSuffixes: List<PowerWord> = languages.flatMap { it.powerSuffixes }
     override val powerPrefixes: List<PowerWord> = languages.flatMap { it.powerPrefixes }
-    override val functions: List<FunctionName> = functionNames
+    override val functions: List<FunctionName> = functionNames + languages.flatMap { it.functions }
     override val constants: List<ConstantName> = constantNames
     override val numberWords: List<NumberWord> = languages.flatMap { it.numberWords }
     override val numberSuffixes: List<NumberSuffix> = languages.flatMap { it.numberSuffixes }
@@ -76,10 +76,10 @@ public class LanguageSet(active: List<String>, shown: String) : LanguagePack {
         PrintedWords(
             date = { words.dateText(it) },
             time = { digits, isBeforeNoon -> words.timeText(digits, isBeforeNoon) },
+            moment = { date, time -> words.text("moment").replace("{date}", date).replace("{time}", time) },
             percent = words.all("percent").last().phrases.first(),
             timestamp = words.all("unix").first().phrases.first(),
             numberBase = words.all("base").first().phrases.first(),
-            arrow = words.text("arrow"),
         )
     }
 }

@@ -1,0 +1,64 @@
+package net.akazakov.unitcast.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
+import net.akazakov.unitcast.parser.core.Span
+
+private const val LEFT_TO_RIGHT = '\u200e'
+private const val RIGHT_TO_LEFT = '\u200f'
+private const val WORD = """[\p{L}\p{M}]+\.?"""
+
+/** `December 30, 2026`, `30. Dezember 2026`, `30 de diciembre de 2026`, and `2:15:00 pm`. */
+private val dates = Regex("""$WORD \d{1,2}, \d{4}|\d{1,2}\.? (?:$WORD ){1,3}\d{4}(?: \p{L}\.)?|:\d\d $WORD""")
+
+/** Numbers whose signs would change places between words that are written from right to left. */
+private val signedNumbers = Regex("""−[\d.,]+(?:[e^][-−]?\d+)?|[\d.,]+[e^][-−]?\d+""")
+
+/**
+ * A [line] as the screen shows it, not as a tap copies it. No line breaks in the middle of a date or a time.
+ *
+ * If the line goes from right to left, so do all its words, including those in Latin letters, and a number with signs
+ * keeps
+ * its direction.
+ */
+internal class ShownText(line: String) {
+    /** Invisible marks of the direction and the places in the line where they are inserted, in order. */
+    private val marks: List<Pair<Int, Char>> = if (line.isRightToLeft()) {
+        val words = line.indices.filter { line[it] == ' ' }.map { it + 1 to RIGHT_TO_LEFT }
+        val numbers = signedNumbers.findAll(line)
+            .flatMap { listOf(it.range.first to LEFT_TO_RIGHT, it.range.last + 1 to RIGHT_TO_LEFT) }
+        (words + numbers).sortedBy { it.first }
+    } else {
+        emptyList()
+    }
+
+    val text: String = StringBuilder(dates.replace(line) { it.value.replace(' ', '\u00a0') })
+        .apply { marks.asReversed().forEach { (place, mark) -> insert(place, mark) } }
+        .toString()
+
+    /** Where the text shows the part [span] of the line. */
+    fun placeOf(span: Span): Span =
+        Span(span.start + marks.count { it.first <= span.start }, span.end + marks.count { it.first < span.end })
+}
+
+internal fun CharSequence.isRightToLeft(): Boolean = any {
+    val direction = Character.getDirectionality(it)
+    direction == Character.DIRECTIONALITY_RIGHT_TO_LEFT || direction == Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC
+}
+
+/**
+ * The style for a query or an answer [text]. Its direction follows its words, not the screen: without words
+ * it is a formula, which goes from left to right everywhere. It starts at the screen's leading edge.
+ */
+@Composable
+internal fun TextStyle.directedAs(text: CharSequence): TextStyle {
+    val start = if (LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right else TextAlign.Left
+    return copy(
+        textDirection = if (text.isRightToLeft()) TextDirection.Rtl else TextDirection.Ltr,
+        textAlign = if (textAlign == TextAlign.Unspecified) start else textAlign,
+    )
+}

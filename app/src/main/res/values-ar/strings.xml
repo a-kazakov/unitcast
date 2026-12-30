@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ar</string>
+
+    <string name="query">العملية</string>
+    <string name="query_hint">احسب أو حوّل</string>
+    <string name="clear">مسح</string>
+    <string name="copy">نسخ</string>
+    <string name="copied">تم النسخ</string>
+    <string name="history">السجل</string>
+    <string name="no_history">ستظهر عملياتك هنا</string>
+    <string name="back">رجوع</string>
+    <string name="clear_history">مسح</string>
+    <string name="history_cleared">تم مسح السجل</string>
+    <string name="undo">تراجع</string>
+    <string name="use_again">استخدام مرة أخرى</string>
+    <string name="rates_of">أسعار\n%1$s</string>
+    <string name="unix_time">توقيت يونكس</string>
+
+    <string name="how_it_works">اكتب عملية حسابية أو تحويلا بكلمات عادية.</string>
+    <string name="try_this">جرّب:</string>
+    <string-array name="examples">
+        <item>20 دولار باليورو</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>خصم 20% على 80</item>
+        <item>(20 يورو + 10 دولار) / 3</item>
+        <item>37 درجة مئوية بالفهرنهايت</item>
+        <item>sin(30 درجة)</item>
+        <item>15:00 بتوقيت طوكيو</item>
+        <item>pi * (5 سم)^2</item>
+        <item>30 ريال/ساعة * 90 دقيقة</item>
+        <item>كم كيلومتر في 5 أميال</item>
+    </string-array>
+
+    <string name="unfinished">العملية غير مكتملة</string>
+    <string name="unknown_word">كلمة غير معروفة</string>
+    <string name="invalid_number">ليس رقما أو تاريخا صحيحا</string>
+    <string name="missing_operator">تنقص هنا علامة عملية</string>
+    <string name="syntax">هذا لا يناسب هذا الموضع</string>
+    <string name="incompatible_units">هذه الوحدات لا تجتمع معا</string>
+    <string name="too_complex">العملية طويلة جدا</string>
+    <string name="undefined">غير معرّف</string>
+    <string name="out_of_domain">لا توجد نتيجة لهذه القيمة</string>
+    <string name="too_large">الرقم كبير جدا</string>
+    <string name="missing_rate">لا يوجد سعر صرف لهذه العملة</string>
+</resources>

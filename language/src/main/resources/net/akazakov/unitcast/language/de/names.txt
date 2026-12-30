@@ -1,5 +1,8 @@
 # German names that CLDR does not have. The header of ../common/units.txt explains the lines.
-*EUR-cent|Cent,Cents
+# The usual meaning of words that are also the names of rarer units.
+*EUR-cent|Cent,Cents,ct
+*joule|J
+*IRR|Rial,Rials
 >500 gram|Pfund
 &week:Wo,day:T,hour:h,minute:m,second:s|joined
 metric-horsepower|one=Pferdestärke;Pferdestärken|PS|!PS,ps

@@ -19,7 +19,7 @@
 خمسة وعشرون كيلو بالرطل | 25 kilograms → pounds
 الوقت في طوكيو | December 30, 2026, 7:00 pm Luxembourg → Tokyo
 يوم الاثنين القادم | January 4, 2027
-100 حصان بالكيلوواط | 100 horsepower → kilowatts
+100 حصان بالكيلوواط | 100 metric horsepower → kilowatts
 5 كيلو بالباوند | 5 kilograms → pounds
 3 أكواب بالمل | 3 US cups → milliliters
 بعد يومين | December 30, 2026 + 2 days
@@ -32,6 +32,9 @@
 100 على 4 | 100 ÷ 4
 1000 جنيه مصري بالدولار | 1000 EGP → USD
 100 ريال في الساعة | 100 SAR/hour
+جذر 16 | sqrt(16)
+5 أطنان بالكيلو | 5 metric tons → kilograms
+100 ريال للكيلو | 100 SAR/kilogram
 100 كيلو في الساعة | 100 kilometers/hour
 100 جنية مصري بالدولار | 100 EGP → USD
 10 ر.س | 10 SAR

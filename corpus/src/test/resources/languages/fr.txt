@@ -32,4 +32,7 @@ le 14 juillet 2027 | July 14, 2027
 5 pi 3 po en cm | 5 feet + 3 inches → centimeters
 10 cm * π | 10 centimeters × pi
 10 cm * pi | 10 centimeters × pi
+racine carrée de 2 | sqrt(2)
+20 centigrades en fahrenheit | 20 degrees Celsius → degrees Fahrenheit
 10 CA$ | 10 CAD
+10 mètres carrés en ft² | 10 meters^2 → feet^2

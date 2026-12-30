@@ -221,7 +221,7 @@ kilowatt-hour|kilovatsaat|kWh|kWh
 =ZMW||Zambiya kvaçası,kvaçası
 =KZT||Kazakistan tengesi,tengesi
 =GTQ||Guatemala quetzalı,quetzalı
-=ZWG||Zimbabve altını,altını
+=ZWG||Zimbabve altını
 =KHR||Kamboçya rieli,rieli
 =JOD||Ürdün dinarı,dinarı
 =GNF||Gine frangı,frangı
