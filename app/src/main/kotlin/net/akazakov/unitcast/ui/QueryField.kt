@@ -15,8 +15,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
@@ -26,13 +28,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
 
@@ -49,7 +51,6 @@ internal fun QueryField(
     val colors = MaterialTheme.colorScheme
     val label = stringResource(R.string.query)
     val message = problem?.let { stringResource(it.kind.message()) }
-    val mark = SpanStyle(colors.error, background = colors.errorContainer, textDecoration = TextDecoration.Underline)
     BasicTextField(
         state = state,
         modifier = modifier
@@ -69,19 +70,17 @@ internal fun QueryField(
         // Not calling the default action keeps the keyboard open.
         onKeyboardAction = { onDone() },
         lineLimits = TextFieldLineLimits.SingleLine,
-        outputTransformation = problem?.let { markOf(it, mark) },
+        outputTransformation = rememberMark(problem),
         decorator = { innerField ->
             Surface(shape = MaterialTheme.shapes.extraLarge, color = colors.surfaceContainerHigh) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Action(R.drawable.ic_history, R.string.history, onHistoryClick)
                     Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         if (state.text.isEmpty()) {
-                            Text(
-                                stringResource(R.string.query_hint),
-                                color = colors.onSurfaceVariant,
-                                overflow = TextOverflow.Ellipsis,
+                            FittingText(
+                                AnnotatedString(stringResource(R.string.query_hint)),
+                                style.copy(color = colors.onSurfaceVariant),
                                 maxLines = 1,
-                                style = style,
                             )
                         }
                         innerField()
@@ -105,12 +104,24 @@ private fun Action(@DrawableRes icon: Int, @StringRes name: Int, onClick: () -> 
     IconButton(onClick) { Icon(painterResource(icon), stringResource(name)) }
 }
 
-/** Marks the place of the [problem] while the field still has the text that it belongs to. */
-private fun markOf(problem: Problem, style: SpanStyle) = OutputTransformation {
-    if (originalText.contentEquals(problem.text)) {
-        // A problem at the very end of the text has no character of its own: mark the last one.
-        val end = problem.span.end.coerceIn(minOf(1, length), length)
-        val start = problem.span.start.coerceIn(0, maxOf(end - 1, 0))
-        if (start < end) addStyle(style, start, end)
+/**
+ * Marks the place of the [problem] while the field still has the text that it belongs to. It is the same object with
+ * and without a problem: another one would connect the keyboard anew, and a character typed meanwhile would be lost.
+ */
+@Composable
+private fun rememberMark(problem: Problem?): OutputTransformation {
+    val colors = MaterialTheme.colorScheme
+    val style by rememberUpdatedState(
+        SpanStyle(colors.error, background = colors.errorContainer, textDecoration = TextDecoration.Underline),
+    )
+    val current by rememberUpdatedState(problem)
+    return remember {
+        OutputTransformation {
+            val span = current?.takeIf { originalText.contentEquals(it.text) }?.span ?: return@OutputTransformation
+            // A problem at the very end of the text has no character of its own: mark the last one.
+            val end = span.end.coerceIn(minOf(1, length), length)
+            val start = span.start.coerceIn(0, maxOf(end - 1, 0))
+            if (start < end) addStyle(style, start, end)
+        }
     }
 }

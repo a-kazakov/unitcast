@@ -50,6 +50,12 @@ internal fun ShownAnswer.words(): String = when {
     else -> stringResource(R.string.from_now, text.removePrefix("+"))
 }
 
+/** The spaces inside of `December 30, 2026` and `2:15:00 pm`. */
+private val innerSpaces = Regex("""(?<=\p{L}) (?=\d{1,2}, \d{4})|(?<=\p{L} \d{1,2},) (?=\d{4})|(?<=:\d\d) (?=\p{L})""")
+
+/** The same text, but no line ends in the middle of a date or a time. It is for the screen only, not for a copy. */
+internal fun String.unbroken(): String = replace(innerSpaces, "\u00a0")
+
 /** The full name of a meaning, such as `US fluid ounces`, `miles/hour` or that of a town with its country. */
 internal fun Reading.words(): String = when (this) {
     is ZoneReading -> name

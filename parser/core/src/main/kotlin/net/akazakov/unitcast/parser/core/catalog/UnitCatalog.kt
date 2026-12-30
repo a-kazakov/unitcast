@@ -30,11 +30,17 @@ public class UnitCatalog(
         val units = spellings.flatMap { it.reading.factors }.map { it.unit }.toSet() + angles.all
         val regions = spellings.flatMap { it.regions }.toSet() + null
         for (unit in units) {
-            for (name in setOf(unit.one, unit.many)) {
+            for (name in setOf(unit.one, unit.many).filterNot { hasOnlyMeaning(phraseKey(it), UnitReading(unit)) }) {
                 val first = regions.map { find(phraseKey(name), it).firstOrNull()?.reading }
                 require(first.all { it == UnitReading(unit) }) { "\"$name\" does not mean the unit $unit first" }
             }
         }
+    }
+
+    /** Settles almost every name at once: the user waits for the catalog, and [find] is slow for thousands of them. */
+    private fun hasOnlyMeaning(key: String, reading: UnitReading): Boolean {
+        val entries = spellingsByKey[key.lowercase()].orEmpty()
+        return entries.any { it.key == key } && entries.all { it.spelling.reading == reading }
     }
 
     /**
@@ -86,8 +92,10 @@ public class UnitCatalog(
         val mayChangeCase: Boolean = !isSymbol || key.length == 1 || key.count(Char::isLetter) > 1
 
         /** Whether the parsed line writes the reading like this. */
-        val isFullName: Boolean = spelling.reading.factors.singleOrNull()?.unit.let { unit ->
-            unit != null && spelling.reading == UnitReading(unit) && key in setOf(unit.one, unit.many).map(::phraseKey)
-        }
+        val isFullName: Boolean
+            get() = spelling.reading.factors.singleOrNull()?.unit.let { unit ->
+                unit != null && spelling.reading == UnitReading(unit) &&
+                    key in setOf(unit.one, unit.many).map(::phraseKey)
+            }
     }
 }

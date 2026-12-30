@@ -3,11 +3,13 @@ package net.akazakov.unitcast.ui
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
@@ -45,6 +47,8 @@ import java.util.Locale
 /** Answers of an earlier text, which the user cannot copy. */
 internal const val STALE_ALPHA = 0.4f
 
+private const val TEXT_SHARE = 0.87f
+
 /** The main answer. The text shrinks until all of it is visible. */
 @Composable
 internal fun MainAnswer(result: Result?, isStale: Boolean, copy: CopyState, modifier: Modifier = Modifier) {
@@ -63,12 +67,15 @@ internal fun MainAnswer(result: Result?, isStale: Boolean, copy: CopyState, modi
     ) {
         Row(Modifier.padding(horizontal = 20.dp), spacedBy(12.dp), Alignment.CenterVertically) {
             val style = MaterialTheme.typography.headlineLargeEmphasized
-            FittingText(AnnotatedString(text), style, Modifier.weight(1f), maxLines = 2)
+            FittingText(AnnotatedString(text.unbroken()), style, Modifier.weight(1f).clearOfEdges(), maxLines = 2)
             if (result.oldRatesDate != null) RatesDate(result.oldRatesDate)
             CopyMark(copy.isCopied(answer))
         }
     }
 }
+
+/** Keeps a text of two lines away from the edges of its box: by 4 dp, and by less in a very low window. */
+private fun Modifier.clearOfEdges(): Modifier = fillMaxHeight(TEXT_SHARE).wrapContentHeight()
 
 /** Two lines, the second one is the date. If it does not fit into its line, the text shrinks. */
 @Composable
@@ -107,7 +114,7 @@ internal fun AnswerRow(
     ) {
         Row(Modifier.padding(horizontal = 20.dp), spacedBy(12.dp), Alignment.CenterVertically) {
             val style = MaterialTheme.typography.bodyLarge
-            FittingText(AnnotatedString(text), style, Modifier.weight(1f), maxLines = 2)
+            FittingText(AnnotatedString(text.unbroken()), style, Modifier.weight(1f).clearOfEdges(), maxLines = 2)
             if (answer.kind == ShownAnswer.Kind.Unix) {
                 Text(stringResource(R.string.unix_time), style = MaterialTheme.typography.labelMedium)
             }

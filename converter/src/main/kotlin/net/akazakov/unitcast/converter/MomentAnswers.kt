@@ -24,17 +24,29 @@ private val timeUnits = Families.time.members.map { member ->
 
 /**
  * A moment in the form that the query asks for, or else on the clocks here, in the zone of the query, in universal
- * time, as the time from [now] and as a number of seconds. Forms that say the same are left out.
+ * time, as the time from [now] and as a number of seconds. Forms that say the same are left out,
+ * and after the first answer also the form in which the query itself writes the moment.
  */
 internal fun answersToMoment(point: PointInTime, now: Instant, here: NamedZone): List<Answer> {
     val zones = listOf(localTimeIn(here, point), localTime(point), localTimeIn(universalTime, point))
         .distinctBy { it.at.offset }
     val unix = Answer.Unix(secondsOf(Duration.between(Instant.EPOCH, point.at.toInstant())))
     return when (point.target) {
-        null -> zones + listOfNotNull(fromNow(point, now, here), unix)
+        null -> {
+            val all = zones + listOfNotNull(fromNow(point, now, here), unix)
+            all.take(1) + all.drop(1).filterNot { it.repeats(point) }
+        }
+
         Target.Timestamp -> listOf(unix)
+
         else -> listOf(localTime(point))
     }
+}
+
+private fun Answer.repeats(point: PointInTime): Boolean = when (point.writtenAs) {
+    is Target.Zone -> this is Answer.LocalTime && at.offset == point.at.offset
+    Target.Timestamp -> this is Answer.Unix
+    else -> false
 }
 
 private fun localTime(point: PointInTime) = Answer.LocalTime(point.at, point.zone, point.isDay)

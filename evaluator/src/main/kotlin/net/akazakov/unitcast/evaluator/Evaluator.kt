@@ -130,8 +130,19 @@ private fun resultOf(tree: Node, value: Value): Result {
     val target = (tree as? Convert)?.target
     return when (value) {
         is Measure -> amountOf(value, target, tree)
-        is PointValue -> with(value) { PointInTime(at.truncatedTo(ChronoUnit.SECONDS), zone, isDay, target) }
+
+        is PointValue -> with(value) {
+            PointInTime(at.truncatedTo(ChronoUnit.SECONDS), zone, isDay, target, tree.writtenFormOf(this))
+        }
     }
+}
+
+/** The form in which this tree writes the [point], or `null`. A time that the clocks skip is not the one shown. */
+private fun Node.writtenFormOf(point: PointValue): Target? = when (this) {
+    is Timestamp -> Target.Timestamp.takeIf { seconds is NumberLiteral }
+    is DateValue -> Target.Zone(point.zone)
+    is Moment -> Target.Zone(zone).takeIf { point.at.toLocalDateTime() == dateTime }
+    else -> null
 }
 
 private fun amountOf(measure: Measure, target: Target?, tree: Node): Amount = locating(tree) {

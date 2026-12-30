@@ -56,6 +56,18 @@ class MomentsTest {
     }
 
     @Test
+    fun `the result says how the query writes the moment, if it does not calculate it`() {
+        val noon = moment("2027-01-31T12:00")
+        assertEquals(Target.Zone(point(noon).zone), point(noon).writtenAs)
+        assertEquals(Target.Zone(point(noon).zone), point(date("2027-01-31")).writtenAs)
+        assertEquals(Target.Timestamp, point(Timestamp(number("0"), nowhere)).writtenAs)
+        assertEquals(null, point(noon + quantity("1 hour")).writtenAs)
+        assertEquals(null, point(Timestamp(number("6") * number("10"), nowhere)).writtenAs)
+        // The clocks skip it and show 3:30.
+        assertEquals(null, point(moment("2027-03-14T02:30")).writtenAs)
+    }
+
+    @Test
     fun `two days differ by days on the calendar, moments by elapsed time`() {
         assertSame(quantity("31 day"), date("2027-04-01") - date("2027-03-01"))
         assertEquals("day", sourceOf(date("2027-04-01") - date("2027-03-01")))

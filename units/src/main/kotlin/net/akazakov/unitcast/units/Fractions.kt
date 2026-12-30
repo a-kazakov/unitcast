@@ -7,7 +7,8 @@ import java.math.MathContext
 /** The ratio of a circle's circumference to its diameter, with 60 digits. */
 public val Pi: Fraction = Fraction.of(BigDecimal("3.14159265358979323846264338327950288419716939937510582097494459"))
 
-public operator fun Fraction.compareTo(other: Fraction): Int = (this - other).sign
+public operator fun Fraction.compareTo(other: Fraction): Int =
+    (numerator * other.denominator).compareTo(other.numerator * denominator)
 
 /** The magnitude without the sign. */
 public fun Fraction.absolute(): Fraction = if (sign < 0) -this else this

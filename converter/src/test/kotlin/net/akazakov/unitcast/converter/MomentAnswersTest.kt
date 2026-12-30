@@ -47,6 +47,21 @@ class MomentAnswersTest {
     }
 
     @Test
+    fun `what the query only writes is not repeated`() {
+        val written = moment("2026-12-30T12:00", tokyo, writtenAs = Target.Zone(tokyo))
+        val stamp = moment("2026-12-30T00:36", pacific, writtenAs = Target.Timestamp)
+        val local = moment("2026-12-30T00:36", pacific, writtenAs = Target.Zone(pacific))
+
+        assertEquals(
+            listOf("2026-12-29T19:00 Pacific", "2026-12-30T03:00 UTC", "-2.6 hour", "unix 1798599600"),
+            answers(written),
+        )
+        assertEquals(listOf("2026-12-30T00:36 Pacific", "2026-12-30T08:36 UTC", "3 hour"), answers(stamp))
+        // The main answer stays: on the clocks here.
+        assertEquals("2026-12-30T00:36 Pacific", answers(local).first())
+    }
+
+    @Test
     fun `clocks that show the same appear once`() {
         assertEquals(
             listOf("2026-12-30T12:00 London", "6.4 hour", "unix 1798632000"),
@@ -84,8 +99,8 @@ class MomentAnswersTest {
         )
     }
 
-    private fun moment(text: String, zone: NamedZone, target: Target? = null) =
-        PointInTime(LocalDateTime.parse(text).atZone(zone.id), zone, isDay = false, target)
+    private fun moment(text: String, zone: NamedZone, target: Target? = null, writtenAs: Target? = null) =
+        PointInTime(LocalDateTime.parse(text).atZone(zone.id), zone, isDay = false, target, writtenAs)
 
     private fun day(text: String) =
         PointInTime(LocalDate.parse(text).atStartOfDay(pacific.id), pacific, isDay = true, target = null)

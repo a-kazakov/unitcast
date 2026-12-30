@@ -54,9 +54,8 @@ class EngineCalculator(
             val engine = engine.await()
             val response = engine.answer(request)
             val ranked = liked.keys.toList()
-            val known = (ranked + startingUnits(locale.country)).distinct()
             val words = wordsFor(locale, ranked)
-            val units = engine.unitsAfter(request, response, known) { key ->
+            val units = engine.unitsAfter(request, response, ranked, startingUnits(locale.country)) { key ->
                 words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()
             }
             Calculation(response, current.date, now.atZone(zone).toLocalDate(), units)

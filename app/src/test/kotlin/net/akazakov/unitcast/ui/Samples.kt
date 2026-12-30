@@ -60,8 +60,8 @@ internal fun calculated(
         options = optionsOf(answers = 24, picks, favourites),
     )
     val response = engine.answer(request)
-    val known = (favourites.keys + startingUnits(Locale.US.country)).distinct()
-    val units = engine.unitsAfter(request, response, known) { engine.wordFor(it, request) }
+    val starting = startingUnits(Locale.US.country)
+    val units = engine.unitsAfter(request, response, favourites.keys, starting) { engine.wordFor(it, request) }
     return Calculation(response, ratesDate, today, units)
 }
 

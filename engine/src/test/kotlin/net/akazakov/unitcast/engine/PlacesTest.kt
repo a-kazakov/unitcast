@@ -34,7 +34,6 @@ class PlacesTest {
         """
         3 pm Birmingham | December 30, 2026, 7:00 am Pacific (Birmingham, United Kingdom)
         | December 29, 2026, 1:00 pm Pacific (Birmingham, Alabama)
-        | December 30, 2026, 3:00 pm Birmingham, United Kingdom
         | December 30, 2026, 12:00 pm UTC
         | +6.4 h
         | 1798632000

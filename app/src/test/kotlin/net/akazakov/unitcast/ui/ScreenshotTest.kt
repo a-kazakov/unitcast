@@ -8,6 +8,7 @@ import androidx.compose.ui.test.performClick
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import net.akazakov.unitcast.data.HistoryEntry
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -90,6 +91,20 @@ class ScreenshotTest {
         rule.onNodeWithContentDescription("History").performClick()
     }
 
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun history_long() = capture("history_long") {
+        show(ounces, 0)
+        val entries = listOf("9.99 usd/mo over 1 year", "3 pm Tokyo", "750 ml * 12 + 3 l * 4 + 5 gal * 2 in liters")
+        state = state.copy(history = entries.map { HistoryEntry(it, result(it).answers.first().text) } + earlier * 4)
+        rule.onNodeWithContentDescription("History").performClick()
+    }
+
+    /** The main answer has two lines. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun phone_moment() = capture("phone_moment") { show(result("3 pm Tokyo"), 340) }
+
     /** 60 dp are left between the status bar and the keyboard. */
     @Test
     @Config(qualifiers = "w360dp-h400dp-mdpi")
@@ -126,6 +141,8 @@ class ScreenshotTest {
         val outcome = outcomeOf(text, calculated(text, favourites = ownUnits))
         show((outcome as? Outcome.Success)?.result, 260, units = unitsAt(text, ownUnits))
     }
+
+    private operator fun <T> List<T>.times(count: Int): List<T> = List(count) { this }.flatten()
 
     private val ownUnits = usesOf("AUD", "USD", "nautical-mile", "kilometer")
 

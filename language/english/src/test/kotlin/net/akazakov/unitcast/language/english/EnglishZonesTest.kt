@@ -85,7 +85,7 @@ class EnglishZonesTest {
     fun `an offset is a distance from universal time`() {
         assertEquals("UTC+05:30", EnglishZones.nameOf(ZoneOffset.ofHoursMinutes(5, 30)).name)
         assertEquals("UTC-03:00", EnglishZones.nameOf(ZoneOffset.ofHours(-3)).name)
-        assertEquals("UTC+00:00", EnglishZones.nameOf(ZoneOffset.UTC).name)
+        assertEquals("UTC", EnglishZones.nameOf(ZoneOffset.UTC).name)
     }
 
     @Test

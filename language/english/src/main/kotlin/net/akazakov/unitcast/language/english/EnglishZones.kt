@@ -60,6 +60,7 @@ internal object EnglishZones : ZoneNames {
         val offset = zone.normalized() as? ZoneOffset
         return byId[zone]
             ?: cityName(zone)
+            ?: byPhrase["utc"].takeIf { offset == ZoneOffset.UTC }
             ?: byId.values.firstOrNull { it.id.rules == zone.rules && offset == null }
             ?: offset?.let { NamedZone(it, nameOf(it)) }
             ?: NamedZone(zone, zone.id)

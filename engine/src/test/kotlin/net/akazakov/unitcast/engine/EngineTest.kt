@@ -105,7 +105,7 @@ class EngineTest {
         val response = answered("December 30, 2026, 9:06:46.816181 am UTC")
 
         assertEquals("December 30, 2026, 9:06:46 am UTC", response.parsed.text)
-        assertEquals("December 30, 2026, 9:06:46 am UTC", response.answers[1].text)
+        assertEquals("December 30, 2026, 1:06:46 am Pacific", response.answers.first().text)
         assertEquals("1798621606", response.answers.last().text)
         assertEquals(listOf("1798608960"), texts("now in unix", Instant.parse("2026-12-30T05:36:00.999Z")))
         assertEquals("December 29, 2026, 9:36 pm Pacific", texts("now + 0.4 s").first())

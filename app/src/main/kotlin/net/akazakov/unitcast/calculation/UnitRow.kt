@@ -12,24 +12,26 @@ internal const val UNITS_SHOWN = 24
 private val numberAtEnd = Regex("""\d[.,]?\s*$""")
 
 /**
- * The units of [known], best first, that may follow the text of the [request], or `null` if the text does not tell:
- * then the row should stay as it is. More digits never change the row. After an amount, the units of its answers follow
- * the known ones, and only those are there that convert it. [wordOf] says how to type a unit after a number.
+ * The units that may follow the text of the [request], or `null` if the text does not tell: then the row should stay as
+ * it is. The [liked] ones go first, the best before the others, and the [starting] ones last. More digits never change
+ * the row. After an amount, only those are there that convert it, and the units of its answers go before the starting
+ * ones, which know nothing about it. [wordOf] says how to type a unit after a number.
  */
 internal fun Engine.unitsAfter(
     request: Request,
     response: Response,
-    known: List<String>,
+    liked: Collection<String>,
+    starting: List<String>,
     wordOf: (String) -> UnitWord?,
 ): List<UnitWord>? {
     val words = when {
         response is Response.Answered && response.answers.first().kind != Kind.Number -> {
-            val units = (known + response.answers.mapNotNull { it.key }).distinct().filter(response::convertsTo)
-            targetsAmong(units.asSequence(), request)
+            val units = liked + response.answers.mapNotNull { it.key } + starting
+            targetsAmong(units.distinct().filter(response::convertsTo).asSequence(), request)
         }
 
         response is Response.Answered || request.text.isBlank() || numberAtEnd.containsMatchIn(request.text) ->
-            known.asSequence().mapNotNull(wordOf)
+            (liked + starting).distinct().asSequence().mapNotNull(wordOf)
 
         else -> null
     }

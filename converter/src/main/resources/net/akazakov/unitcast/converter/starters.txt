@@ -1,4 +1,4 @@
-# What people start with, best first, before the app knows their own units.
+# What people start with, best first, before the app knows their own units: as many as the row of a tablet can show.
 #
 # regions | units
 #
@@ -6,5 +6,5 @@
 # one of the own system before the one of the other system.
 #
 # The first group with the region counts; `*` is every region. The first group measures in miles or in degrees Fahrenheit.
-US, LR, BS, BZ, KY, PW, FM, MH | USD, EUR, mile, kilometer, pound, kilogram, fahrenheit, celsius
-* | USD, EUR, kilometer, mile, kilogram, pound, celsius, fahrenheit
+US, LR, BS, BZ, KY, PW, FM, MH | USD, EUR, mile, kilometer, pound, kilogram, fahrenheit, celsius, foot, meter, inch, centimeter, ounce, gram, gallon, liter, mile/hour, hour, minute, JPY, yard, kilometer/hour, milliliter
+* | USD, EUR, kilometer, mile, kilogram, pound, celsius, fahrenheit, meter, foot, centimeter, inch, gram, ounce, liter, gallon, kilometer/hour, hour, minute, JPY, milliliter, mile/hour, yard
