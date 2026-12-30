@@ -14,6 +14,8 @@ import net.akazakov.unitcast.parser.core.tree.Operator
 private val phrasesByRole: Map<String, List<String>> =
     mapOf(
         "at" to listOf("at", "@"),
+        "off" to listOf("off", "off of"),
+        "ordinal" to listOf("st", "nd", "rd", "th"),
         "percent" to listOf("%", "percent", "per cent"),
         "more-than" to listOf("more than"),
         "less-than" to listOf("less than"),
@@ -26,7 +28,7 @@ private val phrasesByRole: Map<String, List<String>> =
     )
 
 private val plainRoles =
-    listOf("per", "for", "over", "in", "to", "into", "of", "off", "on", "by", "choose", "after", "before", "from") +
+    listOf("per", "for", "over", "in", "to", "into", "of", "on", "by", "choose", "after", "before", "from") +
         listOf("ago", "between", "and", "base", "unix", "now", "today", "tomorrow", "yesterday", "noon", "midnight") +
         listOf("this", "next", "last")
 

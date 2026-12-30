@@ -6,7 +6,7 @@ import net.akazakov.unitcast.parser.core.Fraction
  * Whether two trees say the same thing, whatever their spans and notation are.
  *
  * - Plain numbers are compared by value, so `1/2`, `0.5` and `1 - 0.5` are equal.
- * - A product is a coefficient and a list of factors, however it is grouped.
+ * - A product is a coefficient and a list of factors, however it is grouped. A minus is part of the coefficient.
  * - The order of the terms of a sum matters, because adding calendar durations to a date is not commutative.
  */
 public fun Node.hasSameMeaningAs(other: Node): Boolean = toForm() == other.toForm()
@@ -27,7 +27,7 @@ private sealed interface Form {
 
 private data class Factor(val form: Form, val isDivisor: Boolean)
 
-private enum class Head { Percent, Negate, Factorial, Timestamp }
+private enum class Head { Percent, Factorial, Timestamp }
 
 private fun Node.toForm(): Form {
     val number = foldedOrNull()
@@ -38,9 +38,8 @@ private fun Node.toUnfoldedForm(): Form = when (this) {
     is NumberLiteral -> Form.Fixed(value)
     is ConstantValue -> Form.Fixed(constant)
     is Percent -> Form.Composite(Head.Percent, listOf(magnitude.toForm()))
-    is Negate -> Form.Composite(Head.Negate, listOf(operand.toForm()))
     is Factorial -> Form.Composite(Head.Factorial, listOf(operand.toForm()))
-    is Quantity, is Binary, is PerUnit -> operationOf(this)
+    is Quantity, is Binary, is PerUnit, is Negate -> operationOf(this)
     is Call -> Form.Composite(function, arguments.map { it.toForm() })
     is DateValue -> Form.Fixed(date)
     is TimeOfDay -> Form.Fixed(time to zone?.id)
@@ -70,6 +69,11 @@ private fun productOf(node: Node): Form {
             part is Binary && (part.operator == Operator.Multiply || part.operator == Operator.Divide) -> {
                 collect(part.left, isDivisor)
                 collect(part.right, isDivisor != (part.operator == Operator.Divide))
+            }
+
+            part is Negate -> {
+                coefficient = -coefficient
+                collect(part.operand, isDivisor)
             }
 
             part is PerUnit -> {

@@ -36,7 +36,7 @@ internal object TinyWorld {
                 UnitSpelling("M", UnitReading(zork), caseSensitive = true),
                 UnitSpelling("heap of blips", UnitReading(UnitReading(blip).factors, count = BigDecimal(20))),
             ),
-        duration = lapse,
+        clock = zork,
         angle = whirl,
     )
     val locale: LocaleData = LocaleData("XX", decimalSeparator = '.', groupSeparator = ',', DateOrder.MonthFirst)

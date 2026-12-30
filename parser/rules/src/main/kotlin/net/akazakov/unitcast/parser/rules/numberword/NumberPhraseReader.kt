@@ -31,19 +31,27 @@ internal class NumberPhraseReader(private val scope: LiteralScope) {
         val number = scope.token(scope.start) as? Token.Number
         var end = scope.start + 1
         var value = number?.value ?: BigDecimal.ONE
-        while (scope.numberWordAt(end)?.kind in multiples) {
-            value *= checkNotNull(scope.numberWordAt(end)).value
+        while (true) {
+            value *= multipleAt(end) ?: break
             end++
         }
-        val isPhrase = number != null && end > scope.start + 1
-        return if (isPhrase) LiteralMatch(end, Outcome.Accepted(number(value, scope.start, end))) else null
+        val phrase = if (number == null) null else readSum(value, end)
+        return phrase?.takeIf { it.end > scope.start + 1 }
     }
 
-    /** One part, such as a half. An article between it and a unit belongs to it. */
+    private fun multipleAt(index: Int): BigDecimal? = scope.numberWordAt(index)?.takeIf { it.kind in multiples }?.value
+
+    /** One part, such as a half. An article between it and a unit or a multiple is part of it. */
     private fun readPart(index: Int, word: NumberWord, hasArticle: Boolean): LiteralMatch {
         val article = scope.roleAt(index + 1, NumberWordRule.article)?.takeIf { !hasArticle }
-        val end = article?.end?.takeIf { scope.unitNamesAt(it).isNotEmpty() } ?: (index + 1)
-        return LiteralMatch(end, partOf(BigDecimal.ONE, word, scope.start, end))
+        val end = article?.end?.takeIf { scope.unitNamesAt(it).isNotEmpty() || multipleAt(it) != null } ?: (index + 1)
+        return multiplied(end, partOf(BigDecimal.ONE, word, scope.start, end))
+    }
+
+    /** The [number] up to the token [end] times the word after it, if that is a multiple. */
+    private fun multiplied(end: Int, number: Outcome): LiteralMatch {
+        val multiple = multipleAt(end) ?: return LiteralMatch(end, number)
+        return LiteralMatch(end + 1, number.then { algebra.multiply(it, number(multiple, end, end + 1)) })
     }
 
     private fun readCardinal(first: Int, startsWithOne: Boolean): LiteralMatch {
@@ -57,7 +65,7 @@ internal class NumberPhraseReader(private val scope: LiteralScope) {
         }
         val part = next?.takeIf { it.value.kind == NumberWordKind.Fraction && cardinal.last in countable }
         return when {
-            part != null -> LiteralMatch(part.end, partOf(cardinal.value, part.value, scope.start, part.end))
+            part != null -> multiplied(part.end, partOf(cardinal.value, part.value, scope.start, part.end))
             else -> readDecimals(cardinal.value, end) ?: readSum(cardinal.value, end)
         }
     }
@@ -101,7 +109,7 @@ internal class NumberPhraseReader(private val scope: LiteralScope) {
             LiteralMatch(end, Outcome.Accepted(number))
         } else {
             val outcome = partOf(BigDecimal.ONE, part, index, index + 1).then { algebra.add(number, it) }
-            LiteralMatch(index + 1, outcome)
+            multiplied(index + 1, outcome)
         }
     }
 

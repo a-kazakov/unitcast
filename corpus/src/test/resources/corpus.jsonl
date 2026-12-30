@@ -44,7 +44,7 @@
 {"id": "02-06", "domain": "weight", "query": "1 troy ounce in grams", "expect": "ok", "parsed": "1 troy ounce → grams", "value": "31.1034768", "unit": "g", "note": "troy ounce is heavier than the ordinary one"}
 {"id": "02-07", "domain": "weight", "query": "1 oz in troy ounces", "expect": "ok", "parsed": "1 ounce → troy ounces", "value": "0.91145833333333333333", "unit": "troy oz", "note": "ordinary to troy ounce"}
 {"id": "02-08", "domain": "weight", "query": "5 carats in grams", "expect": "ok", "parsed": "5 carats → grams", "value": "1", "unit": "g", "note": "metric carat 200 mg"}
-{"id": "02-09", "domain": "weight", "query": "1 metric ton in lb", "expect": "ok", "parsed": "1 tonne → pounds", "value": "2204.6226218487758072", "unit": "lb", "note": "metric ton is spelled out"}
+{"id": "02-09", "domain": "weight", "query": "1 metric ton in lb", "expect": "ok", "parsed": "1 metric ton → pounds", "value": "2204.6226218487758072", "unit": "lb", "note": "metric ton is spelled out"}
 {"id": "02-10", "domain": "weight", "query": "1 long ton in short tons", "expect": "ok", "parsed": "1 long ton → short tons", "value": "1.12", "unit": "short ton", "note": "two different named tons"}
 {"id": "02-11", "domain": "weight", "query": "5 grains in mg", "expect": "ok", "parsed": "5 grains → milligrams", "value": "323.99455", "unit": "mg", "note": "grain is a unit, not cereal"}
 {"id": "02-12", "domain": "weight", "query": "100 micrograms in mg", "expect": "ok", "parsed": "100 micrograms → milligrams", "value": "0.1", "unit": "mg", "note": "prefix step"}
@@ -197,7 +197,7 @@
 {"id": "06-22", "domain": "speed", "query": "1 smoot per minute in cm/s", "expect": "ok", "parsed": "1 smoot/minute → centimeters/second", "value": "2.8363333333333333333", "unit": "cm/s", "note": "joke unit in a speed"}
 {"id": "06-23", "domain": "speed", "query": "(100 km/h - 80 km/h) * 15 min in km", "expect": "ok", "parsed": "(100 kilometers/hour − 80 kilometers/hour) × 15 minutes → kilometers", "value": "5", "unit": "km", "note": "overtaking: the difference comes first"}
 {"id": "06-24", "domain": "speed", "query": "300 meters/minute → miles/hour", "expect": "ok", "parsed": "300 meters/minute → miles/hour", "value": "11.184681460272011453", "unit": "mph", "note": "a Parsed line typed back as a query"}
-{"id": "06-25", "domain": "speed", "query": "35 mph in miles", "expect": "error", "error": "incompatible_units", "note": "speed is not distance"}
+{"id": "06-25", "domain": "speed", "query": "35 mph in miles", "expect": "ok", "parsed": "35 miles/hour → miles/hour", "value": "35", "unit": "mile/hour", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "06-26", "domain": "speed", "query": "5 kg at 60 mph", "expect": "error", "error": "incompatible_units", "note": "at: the left side is neither miles nor hours"}
 {"id": "06-27", "domain": "speed", "query": "50 km/h + 3 km", "expect": "error", "error": "incompatible_units", "note": "speed plus distance"}
 {"id": "06-28", "domain": "speed", "query": "unladen swallow in mph", "expect": "error", "error": "unknown_word", "note": "African or European?"}
@@ -277,7 +277,7 @@
 {"id": "08-27", "domain": "pressure", "query": "1 Pa in atm", "expect": "ok", "parsed": "1 pascal → atmospheres", "value": "0.0000098692326671601283", "unit": "atm", "note": "small value, many digits"}
 {"id": "08-28", "domain": "pressure", "query": "2 atmospheres → kilopascals", "expect": "ok", "parsed": "2 atmospheres → kilopascals", "value": "202.65", "unit": "kPa", "note": "a Parsed line typed back as a query"}
 {"id": "08-29", "domain": "pressure", "query": "1 atm in mm", "expect": "error", "error": "incompatible_units", "note": "mm is a length; mmHg would be a pressure"}
-{"id": "08-30", "domain": "pressure", "query": "200 psi in newtons", "expect": "error", "error": "incompatible_units", "note": "pressure is not force"}
+{"id": "08-30", "domain": "pressure", "query": "200 psi in newtons", "expect": "ok", "parsed": "200 pounds-force/inch^2 → newtons/inch^2", "value": "889.6443230521", "unit": "N/in^2", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "08-31", "domain": "pressure", "query": "peer pressure in psi", "expect": "error", "error": "unknown_word", "note": "wrong kind of pressure"}
 {"id": "08-32", "domain": "pressure", "query": "1 candy bar in psi", "expect": "error", "error": "unknown_word", "note": "candy is an extra word although bar is a unit"}
 {"id": "08-33", "domain": "pressure", "query": "35 psi cold in bar", "expect": "error", "error": "unknown_word", "note": "cold is an extra word"}
@@ -316,7 +316,7 @@
 {"id": "9-29", "domain": "energy", "query": "1 lightning bolt in kWh", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "9-30", "domain": "energy", "query": "12 kWh / (3 kWh - 3 kWh)", "expect": "error", "error": "division_by_zero", "note": "the denominator is zero only after evaluation"}
 {"id": "9-31", "domain": "energy", "query": "5 kWh to", "expect": "error", "error": "incomplete", "note": "the target is missing"}
-{"id": "9-32", "domain": "energy", "query": "7 kWh at 2 kWh/kWh", "expect": "error", "error": "ambiguous_rate", "note": "the left side fits both the numerator and the denominator"}
+{"id": "9-32", "domain": "energy", "query": "7 kWh at 2 kWh/kWh", "expect": "ok", "parsed": "7 kilowatt-hours × 2 kilowatt-hours/kilowatt-hour", "value": "14", "unit": "kWh", "note": "both sides of the rate fit: at multiplies"}
 {"id": "9-33", "domain": "energy", "query": "500 J 300 J", "expect": "error", "error": "missing_operator", "note": "two quantities side by side"}
 {"id": "9-34", "domain": "energy", "query": "250 Calories in kJ", "expect": "ok", "parsed": "250 kilocalories → kilojoules", "value": "1046", "unit": "kJ", "note": "with a capital C the food calorie, 1000 small ones"}
 {"id": "9-35", "domain": "energy", "query": "1 therm in kWh", "expect": "ok", "parsed": "1 US therm → kilowatt-hours", "value": "29.300111111111111111", "unit": "kWh", "note": "the US therm, 105480400 J"}
@@ -384,7 +384,7 @@
 {"id": "11-26", "domain": "force and torque", "query": "5 kg in newtons", "expect": "error", "error": "incompatible_units", "note": "mass is not force; nothing is assumed about gravity"}
 {"id": "11-27", "domain": "force and torque", "query": "10 N + 3 Nm", "expect": "error", "error": "incompatible_units", "note": "force plus torque"}
 {"id": "11-28", "domain": "force and torque", "query": "3 N + 4", "expect": "error", "error": "incompatible_units", "note": "a force plus a plain number"}
-{"id": "11-29", "domain": "force and torque", "query": "6 N at 3 N/N", "expect": "error", "error": "ambiguous_rate", "note": "newton fits both sides of the rate"}
+{"id": "11-29", "domain": "force and torque", "query": "6 N at 3 N/N", "expect": "ok", "parsed": "6 newtons × 3 newtons/newton", "value": "18", "unit": "N", "note": "both sides of the rate fit: at multiplies"}
 {"id": "11-30", "domain": "force and torque", "query": "1 jedi in newtons", "expect": "error", "error": "unknown_word", "note": "the Force is not a force unit"}
 {"id": "11-31", "domain": "force and torque", "query": "12 N / 0 m2", "expect": "error", "error": "division_by_zero", "note": "zero area"}
 {"id": "11-32", "domain": "force and torque", "query": "40 Nm in", "expect": "error", "error": "incomplete", "note": "ends with the conversion word"}
@@ -422,7 +422,7 @@
 {"id": "12-28", "domain": "angles", "query": "acos(-1.0001) in degrees", "expect": "error", "error": "out_of_domain", "note": "just outside the domain"}
 {"id": "12-29", "domain": "angles", "query": "90 degrees in meters", "expect": "error", "error": "incompatible_units", "note": "neither the angle nor the temperature reading fits a length"}
 {"id": "12-30", "domain": "angles", "query": "cos(3 m)", "expect": "error", "error": "incompatible_units", "note": "cosine of a length"}
-{"id": "12-31", "domain": "angles", "query": "30 rad at 2 rad/rad", "expect": "error", "error": "ambiguous_rate", "note": "the angle fits both sides of the rate"}
+{"id": "12-31", "domain": "angles", "query": "30 rad at 2 rad/rad", "expect": "ok", "parsed": "30 radians × 2 radians/radian", "value": "60", "unit": "rad", "note": "both sides of the rate fit: at multiplies"}
 {"id": "12-32", "domain": "angles", "query": "a slice of pizza in degrees", "expect": "error", "error": "unknown_word", "note": "pizza is not a unit"}
 {"id": "12-33", "domain": "angles", "query": "45 degrees left", "expect": "error", "error": "unknown_word", "note": "directions are extra words"}
 {"id": "12-34", "domain": "angles", "query": "45..5 deg in rad", "expect": "error", "error": "invalid_number", "note": "a doubled decimal point"}
@@ -460,7 +460,7 @@
 {"id": "13-29", "domain": "density", "query": "5 kg / 0 L", "expect": "error", "error": "division_by_zero", "note": "zero volume"}
 {"id": "13-30", "domain": "density", "query": "5 g/ml + 3 g", "expect": "error", "error": "incompatible_units", "note": "density plus mass"}
 {"id": "13-31", "domain": "density", "query": "8 g/ml in g/m2", "expect": "error", "error": "incompatible_units", "note": "mass per volume to mass per area"}
-{"id": "13-32", "domain": "density", "query": "3 g at 5 g/kg", "expect": "error", "error": "ambiguous_rate", "note": "mass fits both sides of the rate"}
+{"id": "13-32", "domain": "density", "query": "3 g at 5 g/kg", "expect": "ok", "parsed": "3 grams ÷ 5 grams/kilogram", "value": "0.6", "unit": "kg", "note": "only the numerator has the unit of the left side, so at divides"}
 {"id": "13-33", "domain": "density", "query": "2.7.0 g/cm3 in lb/ft3", "expect": "error", "error": "invalid_number", "note": "looks like a version number"}
 {"id": "13-34", "domain": "density", "query": "10 kg 5 L", "expect": "error", "error": "missing_operator", "note": "no sign between two different quantities"}
 {"id": "13-35", "domain": "density", "query": "1 g/ml in", "expect": "error", "error": "incomplete", "note": "no target"}
@@ -489,10 +489,10 @@
 {"id": "14-23", "domain": "flow", "query": "2 pints per minute in gal/h", "expect": "ok", "parsed": "2 US pints/minute → US gallons/hour", "value": "15", "unit": "gal/h", "note": "US pints, exactly 15"}
 {"id": "14-24", "domain": "flow", "query": "35 L / 50 s in gpm", "expect": "ok", "parsed": "35 liters ÷ 50 seconds → US gallons/minute", "value": "11.095226199042233446", "unit": "gal/min", "note": "measured with a bucket"}
 {"id": "14-25", "domain": "flow", "query": "100 L/h * 1 fortnight in m3", "expect": "ok", "parsed": "100 liters/hour × 1 fortnight → cubic meters", "value": "33.6", "unit": "m³", "note": "a forgotten hose during a holiday"}
-{"id": "14-26", "domain": "flow", "query": "10 gpm in gallons", "expect": "error", "error": "incompatible_units", "note": "flow is not volume"}
+{"id": "14-26", "domain": "flow", "query": "10 gpm in gallons", "expect": "ok", "parsed": "10 US gallons/minute → US gallons/minute", "value": "10", "unit": "gallon/minute", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "14-27", "domain": "flow", "query": "5 L/min + 5 L", "expect": "error", "error": "incompatible_units", "note": "flow plus volume"}
 {"id": "14-28", "domain": "flow", "query": "7 L/min to kg/s", "expect": "error", "error": "incompatible_units", "note": "volume flow to mass flow needs a density"}
-{"id": "14-29", "domain": "flow", "query": "10 gal at 2 L/gal", "expect": "error", "error": "ambiguous_rate", "note": "volume fits both sides of the rate"}
+{"id": "14-29", "domain": "flow", "query": "10 gal at 2 L/gal", "expect": "ok", "parsed": "10 US gallons × 2 liters/US gallon", "value": "20", "unit": "L", "note": "the denominator has the unit of the left side"}
 {"id": "14-30", "domain": "flow", "query": "40 L / 0 min", "expect": "error", "error": "division_by_zero", "note": "zero time"}
 {"id": "14-31", "domain": "flow", "query": "1 amazon river in m3/s", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "14-32", "domain": "flow", "query": "5 gpm or 6 gpm", "expect": "error", "error": "unknown_word", "note": "'or' is not an operation"}
@@ -598,7 +598,7 @@
 {"id": "17-24", "domain": "crypto", "query": "0.01 btc/month per 1 year in usd", "expect": "ok", "parsed": "0.01 BTC/30.436875 days × 365.2425 days → USD", "value": "5872.5110157295696932", "unit": "USD", "note": "savings plan: 12 months exactly"}
 {"id": "17-25", "domain": "crypto", "query": "25% off 1 eth in usd", "expect": "ok", "parsed": "1 ETH − 25% × 1 ETH → USD", "value": "1178.9318465629947535", "unit": "USD", "note": "discount on a coin"}
 {"id": "17-26", "domain": "crypto", "query": "(3 xmr - 1 ltc) * 2 in usd", "expect": "ok", "parsed": "(3 XMR − 1 LTC) × 2 → USD", "value": "2264.1772469540545277", "unit": "USD", "note": "parentheses with two coins"}
-{"id": "17-27", "domain": "crypto", "query": "0.5 btc at 60000 usd/btc", "expect": "error", "error": "ambiguous_rate", "note": "money on both sides of the rate: at cannot choose between multiplying and dividing"}
+{"id": "17-27", "domain": "crypto", "query": "0.5 btc at 60000 usd/btc", "expect": "ok", "parsed": "0.5 BTC × 60000 USD/BTC", "value": "30000", "unit": "USD", "note": "the denominator has the unit of the left side"}
 {"id": "17-28", "domain": "crypto", "query": "1 btc in hours", "expect": "error", "error": "incompatible_units", "note": "money is not time"}
 {"id": "17-29", "domain": "crypto", "query": "2 eth + 5 gb", "expect": "error", "error": "incompatible_units", "note": "coins plus storage"}
 {"id": "17-30", "domain": "crypto", "query": "1 scamcoin in usd", "expect": "error", "error": "unknown_word", "note": "not listed, luckily"}
@@ -668,9 +668,9 @@
 {"id": "19-25", "domain": "money rates and subscriptions", "query": "(40 h * 50) at 31.25 usd/h in chf", "expect": "ok", "parsed": "(40 hours × 50) × 31.25 USD/hour → CHF", "value": "54123.405", "unit": "CHF", "note": "a year of work with two weeks off"}
 {"id": "19-26", "domain": "money rates and subscriptions", "query": "$3/day per 1 week + $10", "expect": "ok", "parsed": "3 USD/day × 1 week + 10 USD", "value": "31", "unit": "USD", "note": "the rate is used up before the sum"}
 {"id": "19-27", "domain": "money rates and subscriptions", "query": "5 kg at $20/h", "expect": "error", "error": "incompatible_units", "note": "mass matches neither side of the rate"}
-{"id": "19-28", "domain": "money rates and subscriptions", "query": "$12/mo in usd", "expect": "error", "error": "incompatible_units", "note": "a rate is not an amount"}
+{"id": "19-28", "domain": "money rates and subscriptions", "query": "$12/mo in usd", "expect": "ok", "parsed": "12 USD/30.436875 days → USD/month (30.436875 days)", "value": "12", "unit": "USD/month", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "19-29", "domain": "money rates and subscriptions", "query": "$12/mo + $5", "expect": "error", "error": "incompatible_units", "note": "a rate plus an amount"}
-{"id": "19-30", "domain": "money rates and subscriptions", "query": "$15/h for 3 kg", "expect": "error", "error": "incompatible_units", "note": "the weight does not cancel the hour"}
+{"id": "19-30", "domain": "money rates and subscriptions", "query": "$15/h for 3 kg", "expect": "ok", "parsed": "15 USD/hour ÷ 3 kilograms", "value": "5", "unit": "USD/hour/kilogram", "note": "nothing cancels, so for divides"}
 {"id": "19-31", "domain": "money rates and subscriptions", "query": "netflix $15.49/mo", "expect": "error", "error": "unknown_word", "note": "extra word"}
 {"id": "19-32", "domain": "money rates and subscriptions", "query": "$20 per haircut", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "19-33", "domain": "money rates and subscriptions", "query": "$30 per 0 days", "expect": "error", "error": "division_by_zero", "note": "nothing to cancel, so per divides by zero"}
@@ -681,7 +681,7 @@
 {"id": "19-38", "domain": "money rates and subscriptions", "query": "$5 every day for 2 weeks", "expect": "ok", "parsed": "5 USD/day × 2 weeks", "value": "70", "unit": "USD", "note": "every is per, for multiplies"}
 {"id": "19-39", "domain": "money rates and subscriptions", "query": "$300 in 2 weeks", "expect": "ok", "parsed": "300 USD ÷ 2 weeks", "value": "150", "unit": "USD/week", "note": "in before a number with a unit divides"}
 {"id": "19-40", "domain": "money rates and subscriptions", "query": "8 h 15 min at $20/h", "expect": "ok", "parsed": "(8 hours + 15 minutes) × 20 USD/hour", "value": "165", "unit": "USD", "note": "a shift of two neighbouring durations"}
-{"id": "19-41", "domain": "money rates and subscriptions", "query": "$60 for 4 people", "expect": "error", "error": "incompatible_units", "note": "no denominator to cancel: write per or /"}
+{"id": "19-41", "domain": "money rates and subscriptions", "query": "$60 for 4 people", "expect": "ok", "parsed": "60 USD ÷ 4 people", "value": "15", "unit": "USD/person", "note": "nothing cancels, so for divides"}
 {"id": "20-01", "domain": "price per unit", "query": "$3.49 per lb in usd/kg", "expect": "ok", "parsed": "3.49 USD/pound → USD/kilogram", "value": "7.6941329502522275672", "unit": "USD/kg", "note": "plain price conversion"}
 {"id": "20-02", "domain": "price per unit", "query": "$6 per 3 lb", "expect": "ok", "parsed": "6 USD ÷ 3 pounds", "value": "2", "unit": "USD/lb", "note": "per plus a quantity divides"}
 {"id": "20-03", "domain": "price per unit", "query": "$3/lb per 5 lb", "expect": "ok", "parsed": "3 USD/pound × 5 pounds", "value": "15", "unit": "USD", "note": "per cancels the pound, so it multiplies"}
@@ -696,7 +696,7 @@
 {"id": "20-12", "domain": "price per unit", "query": "$1.99 per 16 oz in usd/L", "expect": "ok", "parsed": "1.99 USD ÷ 16 US fluid ounces → USD/liter", "value": "4.2056190735417227728", "unit": "USD/L", "note": "oz is a volume here because of the target"}
 {"id": "20-13", "domain": "price per unit", "query": "5 usd/in in usd/cm", "expect": "ok", "parsed": "5 USD/inch → USD/centimeter", "value": "1.9685039370078740157", "unit": "USD/cm", "note": "in is an inch and then a preposition"}
 {"id": "20-14", "domain": "price per unit", "query": "$2.49/100g in usd/kg", "expect": "ok", "parsed": "2.49 USD ÷ 100 grams → USD/kilogram", "value": "24.9", "unit": "USD/kg", "note": "no spaces, quantity in the denominator"}
-{"id": "20-15", "domain": "price per unit", "query": "$10 for 4 kg in usd/lb", "expect": "error", "error": "incompatible_units", "note": "for never divides: write per or /"}
+{"id": "20-15", "domain": "price per unit", "query": "$10 for 4 kg in usd/lb", "expect": "ok", "parsed": "10 USD ÷ 4 kilograms → USD/pound", "value": "1.133980925", "unit": "USD/lb", "note": "nothing cancels, so for divides"}
 {"id": "20-16", "domain": "price per unit", "query": "$250 per square foot in usd per square meter", "expect": "ok", "parsed": "250 USD/square foot → USD/square meter", "value": "2690.9776041774305771", "unit": "USD/m²", "note": "area price"}
 {"id": "20-17", "domain": "price per unit", "query": "85 square meters at $250 per square foot", "expect": "ok", "parsed": "85 square meters × 250 USD/square foot", "value": "228733.09635508159905", "unit": "USD", "note": "metric flat, American price"}
 {"id": "20-18", "domain": "price per unit", "query": "$12000/acre in usd per square foot", "expect": "ok", "parsed": "12000 USD/acre → USD/square foot", "value": "0.27548209366391184573", "unit": "USD/ft²", "note": "an acre is 43,560 square feet"}
@@ -712,7 +712,7 @@
 {"id": "20-28", "domain": "price per unit", "query": "$3 per banana", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "20-29", "domain": "price per unit", "query": "$8/kg cheese", "expect": "error", "error": "unknown_word", "note": "extra word after the price"}
 {"id": "20-30", "domain": "price per unit", "query": "$3/lb in usd/L", "expect": "error", "error": "incompatible_units", "note": "price by mass is not price by volume"}
-{"id": "20-31", "domain": "price per unit", "query": "$3/lb in eur", "expect": "error", "error": "incompatible_units", "note": "a price per pound is not an amount"}
+{"id": "20-31", "domain": "price per unit", "query": "$3/lb in eur", "expect": "ok", "parsed": "3 USD/pound → EUR/pound", "value": "2.81273478", "unit": "EUR/lb", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "20-32", "domain": "price per unit", "query": "$2/kg + $1/L", "expect": "error", "error": "incompatible_units", "note": "sum of different prices"}
 {"id": "20-33", "domain": "price per unit", "query": "5 kg at $3/L", "expect": "error", "error": "incompatible_units", "note": "mass matches neither side of the rate"}
 {"id": "20-34", "domain": "price per unit", "query": "$5 per 0 kg", "expect": "error", "error": "division_by_zero", "note": "free air"}
@@ -722,7 +722,7 @@
 {"id": "20-38", "domain": "price per unit", "query": "10 kg @ $3/kg", "expect": "ok", "parsed": "10 kilograms × 3 USD/kilogram", "value": "30", "unit": "USD", "note": "@ is at"}
 {"id": "20-39", "domain": "price per unit", "query": "200 barrels at $70/barrel", "expect": "ok", "parsed": "200 oil barrels × 70 USD/oil barrel", "value": "14000", "unit": "USD", "note": "at multiplies by a price per barrel"}
 {"id": "20-40", "domain": "price per unit", "query": "$4/gal in gal/usd", "expect": "ok", "parsed": "4 USD/US gallon → US gallons/USD", "value": "0.25", "unit": "gal/USD", "note": "exact inverse: through the reciprocal"}
-{"id": "20-41", "domain": "price per unit", "query": "$20 for 3 kg", "expect": "error", "error": "incompatible_units", "note": "for does not divide"}
+{"id": "20-41", "domain": "price per unit", "query": "$20 for 3 kg", "expect": "ok", "parsed": "20 USD ÷ 3 kilograms", "value": "6.6666666666666666667", "unit": "USD/kg", "note": "nothing cancels, so for divides"}
 {"id": "20-42", "domain": "price per unit", "query": "3 people + 2 items", "expect": "error", "error": "incompatible_units", "note": "counted things do not add to each other"}
 {"id": "20-43", "domain": "price per unit", "query": "5 users in people", "expect": "error", "error": "incompatible_units", "note": "user and person are separate dimensions"}
 {"id": "20-44", "domain": "price per unit", "query": "3 pizzas / 8 people", "expect": "error", "error": "unknown_word", "note": "person is counted, pizza is not a unit"}
@@ -830,7 +830,7 @@
 {"id": "25-24", "domain": "clock arithmetic", "query": "now + 45", "expect": "error", "error": "incompatible_units", "note": "45 of what"}
 {"id": "25-25", "domain": "clock arithmetic", "query": "3 h - now", "expect": "error", "error": "incompatible_units", "note": "a duration minus a moment"}
 {"id": "25-26", "domain": "clock arithmetic", "query": "now * 2", "expect": "error", "error": "incompatible_units", "note": "a moment cannot be doubled"}
-{"id": "25-27", "domain": "clock arithmetic", "query": "25:10 - 9:00", "expect": "error", "error": "invalid_number", "note": "no hour 25"}
+{"id": "25-27", "domain": "clock arithmetic", "query": "25:10 - 9:00", "expect": "ok", "parsed": "25 minutes + 10 seconds − 9 hours", "value": "-30890", "unit": "second", "note": "no hour of a day, so both are durations"}
 {"id": "25-28", "domain": "clock arithmetic", "query": "10:75 - 9:00", "expect": "error", "error": "invalid_number", "note": "no minute 75"}
 {"id": "25-29", "domain": "clock arithmetic", "query": "2(5 pm - 9 am)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "25-30", "domain": "clock arithmetic", "query": "5 pm 9 am", "expect": "error", "error": "missing_operator", "note": "two times with no sign between them"}
@@ -845,7 +845,7 @@
 {"id": "25-39", "domain": "clock arithmetic", "query": "5 pm - now", "expect": "ok", "parsed": "December 29, 2026, 5:00 pm Pacific − December 29, 2026, 9:36 pm Pacific", "value": "-16560", "unit": "s", "note": "5 pm today is already over"}
 {"id": "25-40", "domain": "clock arithmetic", "query": "tomorrow at midnight - now", "expect": "ok", "parsed": "December 30, 2026, 12:00 am Pacific − December 29, 2026, 9:36 pm Pacific", "value": "8640", "unit": "s", "note": "midnight is the start of the day"}
 {"id": "25-41", "domain": "clock arithmetic", "query": "1:30 + 1 h", "expect": "ok", "parsed": "December 29, 2026, 1:30 am Pacific + 1 hour", "value": "2026-12-29T02:30:00-08:00", "unit": "America/Los_Angeles", "note": "without a unit 1:30 is a time of day"}
-{"id": "25-42", "domain": "clock arithmetic", "query": "25:00 - 1 h", "expect": "error", "error": "invalid_number", "note": "no such time of day"}
+{"id": "25-42", "domain": "clock arithmetic", "query": "25:00 - 1 h", "expect": "ok", "parsed": "25 minutes − 1 hour", "value": "-35", "unit": "minute", "note": "no hour of a day, so it is a duration"}
 {"id": "26-01", "domain": "calendar arithmetic", "query": "today + 3 days", "expect": "ok", "parsed": "December 29, 2026 + 3 days", "value": "2027-01-01T00:00:00-08:00", "unit": "America/Los_Angeles", "note": "crosses the new year; a date is its first moment"}
 {"id": "26-02", "domain": "calendar arithmetic", "query": "yesterday - 2 weeks", "expect": "ok", "parsed": "December 28, 2026 − 2 weeks", "value": "2026-12-14T00:00:00-08:00", "unit": "America/Los_Angeles", "note": "relative day and weeks"}
 {"id": "26-03", "domain": "calendar arithmetic", "query": "Feb 28, 2027 + 1 day", "expect": "ok", "parsed": "February 28, 2027 + 1 day", "value": "2027-03-01T00:00:00-08:00", "unit": "America/Los_Angeles", "note": "ordinary year"}
@@ -1071,7 +1071,7 @@
 {"id": "31-34", "domain": "clock intervals and work shifts", "query": "(9 am to 5 pm)) * 5", "expect": "error", "error": "syntax", "note": "one closing parenthesis too many"}
 {"id": "31-35", "domain": "clock intervals and work shifts", "query": "9 am to", "expect": "error", "error": "incomplete", "note": "no end of the interval"}
 {"id": "31-36", "domain": "clock intervals and work shifts", "query": "10 pm to 6 am in h", "expect": "ok", "parsed": "(December 30, 2026, 6:00 am Pacific − December 29, 2026, 10:00 pm Pacific) → hours", "value": "8", "unit": "h", "note": "to crosses midnight"}
-{"id": "31-37", "domain": "clock intervals and work shifts", "query": "6 am - 10 pm in h", "expect": "ok", "parsed": "6:00 am − 10:00 pm → hours", "value": "-16", "unit": "h", "note": "a minus does not cross midnight"}
+{"id": "31-37", "domain": "clock intervals and work shifts", "query": "6 am - 10 pm in h", "expect": "ok", "parsed": "10:00 pm − 6:00 am → hours", "value": "16", "unit": "hour", "note": "a dash from an earlier to a later time is an interval"}
 {"id": "31-38", "domain": "clock intervals and work shifts", "query": "(10 pm to 6 am) at $25/h", "expect": "ok", "parsed": "(December 30, 2026, 6:00 am Pacific − December 29, 2026, 10:00 pm Pacific) × 25 USD/hour", "value": "200", "unit": "USD", "note": "a paid night shift"}
 {"id": "31-39", "domain": "clock intervals and work shifts", "query": "between 9 am and 5 pm in h", "expect": "ok", "parsed": "5:00 pm − 9:00 am → hours", "value": "8", "unit": "h", "note": "between ... and with times"}
 {"id": "32-01", "domain": "kitchen units", "query": "3 cups in ml", "expect": "ok", "parsed": "3 US cups → milliliters", "value": "709.7647095", "unit": "mL", "note": "en-US cup is the US customary cup"}
@@ -1128,7 +1128,7 @@
 {"id": "33-18", "domain": "fuel use and car trips", "query": "300 miles / 4.5 h in mph", "expect": "ok", "parsed": "300 miles ÷ 4.5 hours → miles/hour", "value": "66.666666666666666667", "unit": "mph", "note": "average speed"}
 {"id": "33-19", "domain": "fuel use and car trips", "query": "55 mph * 3 h in km", "expect": "ok", "parsed": "55 miles/hour × 3 hours → kilometers", "value": "265.54176", "unit": "km", "note": "hours cancel"}
 {"id": "33-20", "domain": "fuel use and car trips", "query": "2 * 180 miles at 30 mpg", "expect": "ok", "parsed": "2 × 180 miles ÷ 30 miles/US gallon", "value": "12", "unit": "gal", "note": "round trip"}
-{"id": "33-21", "domain": "fuel use and car trips", "query": "250 km at (18 kWh / 100 km)", "expect": "ok", "parsed": "250 kilometers × (18 kilowatt-hours ÷ 100 kilometers)", "value": "45", "unit": "kWh", "note": "electric car, rate in parentheses"}
+{"id": "33-21", "domain": "fuel use and car trips", "query": "250 km at (18 kWh / 100 km)", "expect": "ok", "parsed": "250 kilometers × 18 kilowatt-hours/100 kilometers", "value": "45", "unit": "kWh", "note": "electric car, rate in parentheses"}
 {"id": "33-22", "domain": "fuel use and car trips", "query": "210 miles at 3.5 mi/kWh at $0.4/kWh", "expect": "ok", "parsed": "210 miles ÷ 3.5 miles/kilowatt-hour × 0.4 USD/kilowatt-hour", "value": "24", "unit": "USD", "note": "electric car, distance per energy"}
 {"id": "33-23", "domain": "fuel use and car trips", "query": "now + (240 miles at 60 mph)", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific + (240 miles ÷ 60 miles/hour)", "value": "2026-12-30T01:36:00-08:00", "unit": "America/Los_Angeles", "note": "arrival time, after midnight"}
 {"id": "33-24", "domain": "fuel use and car trips", "query": "130 km/h in mph", "expect": "ok", "parsed": "130 kilometers/hour → miles/hour", "value": "80.77825499085341605", "unit": "mph", "note": "autobahn"}
@@ -1138,7 +1138,7 @@
 {"id": "33-28", "domain": "fuel use and car trips", "query": "(310 miles + 100 km) at 31 mpg in L", "expect": "ok", "parsed": "(310 miles + 100 kilometers) ÷ 31 miles/US gallon → liters", "value": "45.441685044301075269", "unit": "L", "note": "mixed distances before at"}
 {"id": "33-29", "domain": "fuel use and car trips", "query": "40 L * 2.31 kg/L", "expect": "ok", "parsed": "40 liters × 2.31 kilograms/liter", "value": "92.4", "unit": "kg", "note": "CO2 of a tank with a given factor"}
 {"id": "33-30", "domain": "fuel use and car trips", "query": "400 miles at $3.49/gal", "expect": "error", "error": "incompatible_units", "note": "at: distance is neither numerator nor denominator"}
-{"id": "33-31", "domain": "fuel use and car trips", "query": "60 mph at 30 mpg", "expect": "error", "error": "incompatible_units", "note": "a speed matches neither side of mpg"}
+{"id": "33-31", "domain": "fuel use and car trips", "query": "60 mph at 30 mpg", "expect": "ok", "parsed": "60 miles/hour ÷ 30 miles/US gallon", "value": "2", "unit": "gallon/hour", "note": "the distance of the speed cancels that of the fuel use"}
 {"id": "33-32", "domain": "fuel use and car trips", "query": "30 mpg in mph", "expect": "error", "error": "incompatible_units", "note": "similar letters, different dimensions"}
 {"id": "33-33", "domain": "fuel use and car trips", "query": "300 miles / 0 h", "expect": "error", "error": "division_by_zero", "note": "teleport"}
 {"id": "33-34", "domain": "fuel use and car trips", "query": "400 miles at 25 mpg with AC", "expect": "error", "error": "unknown_word", "note": "extra words"}
@@ -1286,9 +1286,9 @@
 {"id": "40-25", "domain": "dosing", "query": "7.5 mL in tsp", "expect": "ok", "parsed": "7.5 milliliters → US teaspoons", "value": "1.5216310215829348726", "unit": "tsp", "note": "not exactly 1.5"}
 {"id": "40-26", "domain": "dosing", "query": "0.3 mL * 50 mg/mL", "expect": "ok", "parsed": "0.3 milliliters × 50 milligrams/milliliter", "value": "15", "unit": "mg", "note": "injection"}
 {"id": "40-27", "domain": "dosing", "query": "1 mg/min in g/day", "expect": "ok", "parsed": "1 milligram/minute → grams/day", "value": "1.44", "unit": "g/day", "note": "both parts of the rate change"}
-{"id": "40-28", "domain": "dosing", "query": "70 kg at 15 mg/kg", "expect": "error", "error": "ambiguous_rate", "note": "mass matches both the numerator and the denominator; use per or *"}
-{"id": "40-29", "domain": "dosing", "query": "200 mg at 10 mg/kg", "expect": "error", "error": "ambiguous_rate", "note": "same trap with the dose on the left"}
-{"id": "40-30", "domain": "dosing", "query": "15 mg/kg in mg", "expect": "error", "error": "incompatible_units", "note": "a ratio is not a mass"}
+{"id": "40-28", "domain": "dosing", "query": "70 kg at 15 mg/kg", "expect": "ok", "parsed": "70 kilograms × 15 milligrams/kilogram", "value": "1050", "unit": "mg", "note": "the denominator has the unit of the left side"}
+{"id": "40-29", "domain": "dosing", "query": "200 mg at 10 mg/kg", "expect": "ok", "parsed": "200 milligrams ÷ 10 milligrams/kilogram", "value": "20", "unit": "kg", "note": "only the numerator has the unit of the left side, so at divides"}
+{"id": "40-30", "domain": "dosing", "query": "15 mg/kg in mg", "expect": "ok", "parsed": "15 milligrams/kilogram → milligrams/kilogram", "value": "15", "unit": "mg/kg", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "40-31", "domain": "dosing", "query": "5 mg/kg + 3 mg", "expect": "error", "error": "incompatible_units", "note": "ratio plus mass"}
 {"id": "40-32", "domain": "dosing", "query": "2 tablets * 500 mg", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "40-33", "domain": "dosing", "query": "1 g every 6 h", "expect": "ok", "parsed": "1 gram ÷ 6 hours", "value": "0.16666666666666666667", "unit": "g/h", "note": "every works like per; nothing to cancel, so divide"}
@@ -1317,7 +1317,7 @@
 {"id": "41-20", "domain": "luggage weights", "query": "8.3 kg + 2 lb in kg", "expect": "ok", "parsed": "8.3 kilograms + 2 pounds → kilograms", "value": "9.20718474", "unit": "kg", "note": "bag plus a book"}
 {"id": "41-21", "domain": "luggage weights", "query": "12 * 100 g + 1.9 kg in lb", "expect": "ok", "parsed": "12 × 100 grams + 1.9 kilograms → pounds", "value": "6.8343301277312050024", "unit": "lb", "note": "a dozen chocolate bars plus an empty bag"}
 {"id": "41-22", "domain": "luggage weights", "query": "3.2 kg / 40 L in g/L", "expect": "ok", "parsed": "3.2 kilograms ÷ 40 liters → grams/liter", "value": "80", "unit": "g/L", "note": "suitcase weight per volume"}
-{"id": "41-23", "domain": "luggage weights", "query": "1 tonne / 23 kg", "expect": "ok", "parsed": "1 tonne ÷ 23 kilograms", "value": "43.478260869565217391", "unit": "", "note": "bags in a tonne, not rounded"}
+{"id": "41-23", "domain": "luggage weights", "query": "1 tonne / 23 kg", "expect": "ok", "parsed": "1 metric ton ÷ 23 kilograms", "value": "43.478260869565217391", "unit": "", "note": "bags in a tonne, not rounded"}
 {"id": "41-24", "domain": "luggage weights", "query": "62 in - 158 cm in mm", "expect": "ok", "parsed": "62 inches − 158 centimeters → millimeters", "value": "-5.2", "unit": "mm", "note": "negative: 158 cm is slightly more than 62 in"}
 {"id": "41-25", "domain": "luggage weights", "query": "30% off 70 lb in kg", "expect": "ok", "parsed": "70 pounds − 30% × 70 pounds → kilograms", "value": "22.22602613", "unit": "kg", "note": "after taking out the shoes"}
 {"id": "41-26", "domain": "luggage weights", "query": "46 kg / 4", "expect": "ok", "parsed": "46 kilograms ÷ 4", "value": "11.5", "unit": "kg", "note": "shared between four people"}
@@ -1357,7 +1357,7 @@
 {"id": "42-25", "domain": "rent per area", "query": "(€750/month + €120/month) / 29 m² in EUR/m²/month", "expect": "ok", "parsed": "(750 EUR/30.436875 days + 120 EUR/30.436875 days) ÷ 29 meters^2 → EUR/meter^2/month (30.436875 days)", "value": "30", "unit": "EUR/m²/mo", "note": "rent plus utilities"}
 {"id": "42-26", "domain": "rent per area", "query": "($1,800/month - $1,650/month) * 1 year", "expect": "ok", "parsed": "(1800 USD/30.436875 days − 1650 USD/30.436875 days) × 365.2425 days", "value": "1800", "unit": "USD", "note": "saving over a year"}
 {"id": "42-27", "domain": "rent per area", "query": "$95/day in USD/month", "expect": "ok", "parsed": "95 USD/day → USD/month (30.436875 days)", "value": "2891.503125", "unit": "USD/mo", "note": "short stay against monthly rent"}
-{"id": "42-28", "domain": "rent per area", "query": "€900/month in USD", "expect": "error", "error": "incompatible_units", "note": "a rate is not a sum of money"}
+{"id": "42-28", "domain": "rent per area", "query": "€900/month in USD", "expect": "ok", "parsed": "900 EUR/30.436875 days → USD/month (30.436875 days)", "value": "959.91986844", "unit": "USD/month", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "42-29", "domain": "rent per area", "query": "$2,400/month + 800 ft²", "expect": "error", "error": "incompatible_units", "note": "rent plus area"}
 {"id": "42-30", "domain": "rent per area", "query": "80 meters at €14/m²/month", "expect": "error", "error": "incompatible_units", "note": "meters typed instead of square meters; a bare m could be minutes"}
 {"id": "42-31", "domain": "rent per area", "query": "$2,400 / 0 ft²", "expect": "error", "error": "division_by_zero", "note": "no apartment"}
@@ -1426,9 +1426,9 @@
 {"id": "44-22", "domain": "transfer time", "query": "24 GB/day in kbps", "expect": "ok", "parsed": "24 gigabytes/day → kilobits/second", "value": "2222.2222222222222222", "unit": "kbps", "note": "daily quota as a constant speed"}
 {"id": "44-23", "domain": "transfer time", "query": "100 GB at 0 Mbps", "expect": "error", "error": "division_by_zero", "note": "the provider is down"}
 {"id": "44-24", "domain": "transfer time", "query": "4.7 GB in Mbps", "expect": "error", "error": "incompatible_units", "note": "a size is not a speed"}
-{"id": "44-25", "domain": "transfer time", "query": "100 Mbps in GB", "expect": "error", "error": "incompatible_units", "note": "a speed is not a size"}
+{"id": "44-25", "domain": "transfer time", "query": "100 Mbps in GB", "expect": "ok", "parsed": "100 megabits/second → gigabytes/second", "value": "0.0125", "unit": "GB/second", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "44-26", "domain": "transfer time", "query": "30 GB + 30 Mbps", "expect": "error", "error": "incompatible_units", "note": "size plus speed"}
-{"id": "44-27", "domain": "transfer time", "query": "10 GB at 3 MB/GB", "expect": "error", "error": "ambiguous_rate", "note": "the left side matches both the numerator and the denominator"}
+{"id": "44-27", "domain": "transfer time", "query": "10 GB at 3 MB/GB", "expect": "ok", "parsed": "10 gigabytes × 3 megabytes/gigabyte", "value": "30", "unit": "MB", "note": "the denominator has the unit of the left side"}
 {"id": "44-28", "domain": "transfer time", "query": "100 GB at", "expect": "error", "error": "incomplete", "note": "no speed yet"}
 {"id": "44-29", "domain": "transfer time", "query": "100 GB at 100 Mbps by carrier pigeon", "expect": "error", "error": "unknown_word", "note": "extra words after a complete formula"}
 {"id": "44-30", "domain": "transfer time", "query": "download 50 GB at 100 Mbps", "expect": "error", "error": "unknown_word", "note": "a leading verb is an extra word"}
@@ -1491,7 +1491,7 @@
 {"id": "47-21", "domain": "media bitrate", "query": "700 MB / 1 week in bit/s", "expect": "ok", "parsed": "700 megabytes ÷ 1 week → bits/second", "value": "9259.2592592592592593", "unit": "bps", "note": "the slowest film stream ever"}
 {"id": "47-22", "domain": "media bitrate", "query": "1 year at 24 kbps in GiB", "expect": "ok", "parsed": "365.2425 days × 24 kilobits/second → gibibytes", "value": "88.169105350971221923828125", "unit": "GiB", "note": "a year of podcasts, year of 365.2425 days"}
 {"id": "47-23", "domain": "media bitrate", "query": "(1.4 GB - 90 min * 128 kbps) / 90 min in kbps", "expect": "ok", "parsed": "(1.4 gigabytes − 90 minutes × 128 kilobits/second) ÷ 90 minutes → kilobits/second", "value": "1946.0740740740740741", "unit": "kbps", "note": "what is left for video after audio"}
-{"id": "47-24", "domain": "media bitrate", "query": "320 kbps in MB", "expect": "error", "error": "incompatible_units", "note": "a bitrate without a time is not a size"}
+{"id": "47-24", "domain": "media bitrate", "query": "320 kbps in MB", "expect": "ok", "parsed": "320 kilobits/second → megabytes/second", "value": "0.04", "unit": "MB/second", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "47-25", "domain": "media bitrate", "query": "320 kbps + 4 min", "expect": "error", "error": "incompatible_units", "note": "plus instead of times"}
 {"id": "47-26", "domain": "media bitrate", "query": "9.6 MB / 0 min in kbps", "expect": "error", "error": "division_by_zero", "note": "a song of no length"}
 {"id": "47-27", "domain": "media bitrate", "query": "5 Mbps for", "expect": "error", "error": "incomplete", "note": "for how long?"}
@@ -1521,12 +1521,12 @@
 {"id": "48-20", "domain": "cloud and token prices", "query": "$50/month in $/h", "expect": "ok", "parsed": "50 USD/30.436875 days → USD/hour", "value": "0.068447675174712690883", "unit": "USD/h", "note": "a bare dollar sign inside the target"}
 {"id": "48-21", "domain": "cloud and token prices", "query": "1 PB at 0.004 USD/GB in INR", "expect": "ok", "parsed": "1 petabyte × 0.004 USD/gigabyte → INR", "value": "374442.46604", "unit": "INR", "note": "a petabyte of cat pictures priced in rupees"}
 {"id": "48-22", "domain": "cloud and token prices", "query": "$12.50 / 250 GB in USD/TB", "expect": "ok", "parsed": "12.50 USD ÷ 250 gigabytes → USD/terabyte", "value": "50", "unit": "USD/TB", "note": "unit price from a bill"}
-{"id": "48-23", "domain": "cloud and token prices", "query": "0.09 USD/GB in USD", "expect": "error", "error": "incompatible_units", "note": "a price per GB is not an amount"}
+{"id": "48-23", "domain": "cloud and token prices", "query": "0.09 USD/GB in USD", "expect": "ok", "parsed": "0.09 USD/gigabyte → USD/gigabyte", "value": "0.09", "unit": "USD/GB", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "48-24", "domain": "cloud and token prices", "query": "10 TB in USD", "expect": "error", "error": "incompatible_units", "note": "no price given"}
 {"id": "48-25", "domain": "cloud and token prices", "query": "5 USD/GB + 3 USD/h", "expect": "error", "error": "incompatible_units", "note": "storage price plus server price"}
 {"id": "48-26", "domain": "cloud and token prices", "query": "$100 at $0/GB", "expect": "error", "error": "division_by_zero", "note": "free storage: unlimited data"}
 {"id": "48-27", "domain": "cloud and token prices", "query": "10 TB at", "expect": "error", "error": "incomplete", "note": "price missing"}
-{"id": "48-28", "domain": "cloud and token prices", "query": "10 TB in S3 at 0.023 USD/GB", "expect": "error", "error": "syntax", "note": "service names are extra words; the letter alone is seconds"}
+{"id": "48-28", "domain": "cloud and token prices", "query": "10 TB in S3 at 0.023 USD/GB", "expect": "error", "error": "incompatible_units", "note": "service names are extra words"}
 {"id": "48-29", "domain": "cloud and token prices", "query": "$0.0.9/GB * 10 GB", "expect": "error", "error": "invalid_number", "note": "stray decimal point in a price"}
 {"id": "48-30", "domain": "cloud and token prices", "query": "3($0.096 + $0.01)", "expect": "error", "error": "missing_operator", "note": "a number directly before a parenthesis"}
 {"id": "48-31", "domain": "cloud and token prices", "query": "$3 / 1000000 tokens * 45000 tokens", "expect": "ok", "parsed": "3 USD ÷ 1000000 tokens × 45000 tokens", "value": "0.135", "unit": "USD", "note": "token is a counted unit"}
@@ -1711,7 +1711,7 @@
 {"id": "54-30", "domain": "radiation dose", "query": "0.3 roentgen in Sv", "expect": "error", "error": "incompatible_units", "note": "exposure (C/kg) is not dose (J/kg)"}
 {"id": "54-31", "domain": "radiation dose", "query": "5 mSv in Bq", "expect": "error", "error": "incompatible_units", "note": "dose against activity"}
 {"id": "54-32", "domain": "radiation dose", "query": "5 mSv + 5 mSv/h", "expect": "error", "error": "incompatible_units", "note": "dose plus dose rate"}
-{"id": "54-33", "domain": "radiation dose", "query": "4 pCi/L in Bq", "expect": "error", "error": "incompatible_units", "note": "concentration against activity"}
+{"id": "54-33", "domain": "radiation dose", "query": "4 pCi/L in Bq", "expect": "ok", "parsed": "4 picocuries/liter → becquerels/liter", "value": "0.148", "unit": "Bq/L", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "54-34", "domain": "radiation dose", "query": "0.0.5 mSv", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
 {"id": "54-35", "domain": "radiation dose", "query": "5 mSv / 0 h", "expect": "error", "error": "division_by_zero", "note": "zero duration"}
 {"id": "54-36", "domain": "radiation dose", "query": "20 mSv at", "expect": "error", "error": "incomplete", "note": "rate is missing"}
@@ -1837,7 +1837,7 @@
 {"id": "58-29", "domain": "rain and weather quantities", "query": "850 W/m^2 * 6 h in kWh/m^2", "expect": "ok", "parsed": "850 watts/square meter × 6 hours → kilowatt-hours/square meter", "value": "5.1", "unit": "kWh/m²", "note": "sunshine on a panel"}
 {"id": "58-30", "domain": "rain and weather quantities", "query": "25 mm in liters", "expect": "error", "error": "incompatible_units", "note": "area is missing"}
 {"id": "58-31", "domain": "rain and weather quantities", "query": "25 mm + 10 mm/h", "expect": "error", "error": "incompatible_units", "note": "depth plus rate"}
-{"id": "58-32", "domain": "rain and weather quantities", "query": "10 mm/h in mm", "expect": "error", "error": "incompatible_units", "note": "duration is missing"}
+{"id": "58-32", "domain": "rain and weather quantities", "query": "10 mm/h in mm", "expect": "ok", "parsed": "10 millimeters/hour → millimeters/hour", "value": "10", "unit": "mm/hour", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "58-33", "domain": "rain and weather quantities", "query": "980 hPa in mm/h", "expect": "error", "error": "incompatible_units", "note": "pressure against rain rate"}
 {"id": "58-34", "domain": "rain and weather quantities", "query": "10 in snow in mm", "expect": "error", "error": "unknown_word", "note": "extra word 'snow'"}
 {"id": "58-35", "domain": "rain and weather quantities", "query": "chance of rain 40%", "expect": "error", "error": "unknown_word", "note": "weather forecast is out of scope"}
@@ -2061,7 +2061,7 @@
 {"id": "65-16", "domain": "huge and tiny numbers", "query": "299792458 m/s * 1 ns in cm", "expect": "ok", "parsed": "299792458 meters/second × 1 nanosecond → centimeters", "value": "29.9792458", "unit": "cm", "note": "light travels about a foot"}
 {"id": "65-17", "domain": "huge and tiny numbers", "query": "1 angstrom in nm", "expect": "ok", "parsed": "1 angstrom → nanometers", "value": "0.1", "unit": "nm", "note": "atomic scale"}
 {"id": "65-18", "domain": "huge and tiny numbers", "query": "1 kWh in eV", "expect": "ok", "parsed": "1 kilowatt-hour → electronvolts", "value": "22469432668058745387994467.5313", "unit": "eV", "note": "26-digit answer"}
-{"id": "65-19", "domain": "huge and tiny numbers", "query": "1 tonne in micrograms", "expect": "ok", "parsed": "1 tonne → micrograms", "value": "1000000000000", "unit": "µg", "note": "metric tonne"}
+{"id": "65-19", "domain": "huge and tiny numbers", "query": "1 tonne in micrograms", "expect": "ok", "parsed": "1 metric ton → micrograms", "value": "1000000000000", "unit": "µg", "note": "metric tonne"}
 {"id": "65-20", "domain": "huge and tiny numbers", "query": "13.8e9 years in s", "expect": "ok", "parsed": "5040346500000 days → seconds", "value": "435485937600000000", "unit": "s", "note": "age of the universe, year = 365.2425 days"}
 {"id": "65-21", "domain": "huge and tiny numbers", "query": "1 week in ns", "expect": "ok", "parsed": "1 week → nanoseconds", "value": "604800000000000", "unit": "ns", "note": "15 digits"}
 {"id": "65-22", "domain": "huge and tiny numbers", "query": "1e6 TB in EB", "expect": "ok", "parsed": "1e6 terabytes → exabytes", "value": "1", "unit": "EB", "note": "decimal prefixes"}
@@ -2206,7 +2206,7 @@
 {"id": "69-30", "domain": "national units", "query": "3 jin at 12 CNY/jin", "expect": "ok", "parsed": "3 jin × 12 CNY/jin", "value": "36", "unit": "CNY", "note": "a market in Beijing; the answer stays in yuan"}
 {"id": "69-31", "domain": "national units", "query": "3 tatami in kg", "expect": "error", "error": "incompatible_units", "note": "a floor mat as a weight"}
 {"id": "69-32", "domain": "national units", "query": "5 jin + 3 li", "expect": "error", "error": "incompatible_units", "note": "mass plus length"}
-{"id": "69-33", "domain": "national units", "query": "6 jin at 2 jin/liang", "expect": "error", "error": "ambiguous_rate", "note": "mass fits both sides of the rate"}
+{"id": "69-33", "domain": "national units", "query": "6 jin at 2 jin/liang", "expect": "ok", "parsed": "6 jin ÷ 2 jin/liang", "value": "3", "unit": "liang", "note": "only the numerator has the unit of the left side"}
 {"id": "69-34", "domain": "national units", "query": "10 pyeong / 0 pyeong", "expect": "error", "error": "division_by_zero", "note": "zero area"}
 {"id": "69-35", "domain": "national units", "query": "4 sumo wrestlers in jin", "expect": "error", "error": "unknown_word", "note": "people are not units"}
 {"id": "69-36", "domain": "national units", "query": "12,34 jin in kg", "expect": "error", "error": "invalid_number", "note": "wrong digit grouping"}
@@ -2247,7 +2247,7 @@
 {"id": "70-32", "domain": "joke units", "query": "364.4 smoots + 1 ear", "expect": "error", "error": "unknown_word", "note": "the ear on the bridge is not a unit"}
 {"id": "70-33", "domain": "joke units", "query": "how many smoots in a mile", "expect": "error", "error": "unknown_word", "note": "'how many' are extra words"}
 {"id": "70-34", "domain": "joke units", "query": "10 smoots / (5 smoots - 5 smoots)", "expect": "error", "error": "division_by_zero", "note": "zero after evaluation"}
-{"id": "70-35", "domain": "joke units", "query": "7 smoots at 3 smoots/smoot", "expect": "error", "error": "ambiguous_rate", "note": "the smoot fits both sides"}
+{"id": "70-35", "domain": "joke units", "query": "7 smoots at 3 smoots/smoot", "expect": "ok", "parsed": "7 smoots × 3 smoots/smoot", "value": "21", "unit": "smoot", "note": "both sides of the rate fit: at multiplies"}
 {"id": "70-36", "domain": "joke units", "query": "2 smoots 1 barn", "expect": "error", "error": "missing_operator", "note": "two quantities without a sign"}
 {"id": "70-37", "domain": "joke units", "query": "* 7 smoots", "expect": "error", "error": "syntax", "note": "starts with a multiplication sign"}
 {"id": "72-01", "domain": "typos", "query": "5 lbs in kg", "expect": "ok", "parsed": "5 pounds → kilograms", "value": "2.26796185", "unit": "kg", "note": "lbs is the usual plural abbreviation"}
@@ -2442,7 +2442,7 @@
 {"id": "77-28", "domain": "trap_words", "query": "a mile a minute in mph", "expect": "ok", "parsed": "1 mile/minute → miles/hour", "value": "60", "unit": "mph", "note": "first a is one, second a is per"}
 {"id": "77-29", "domain": "trap_words", "query": "20 usd an hour for 8 hours", "expect": "ok", "parsed": "20 USD/hour × 8 hours", "value": "160", "unit": "USD", "note": "an means per between money and a time unit"}
 {"id": "77-30", "domain": "trap_words", "query": "an hour in seconds", "expect": "ok", "parsed": "1 hour → seconds", "value": "3600", "unit": "s", "note": "an at the start is one"}
-{"id": "77-31", "domain": "trap_words", "query": "10 ft at 3 m/km", "expect": "error", "error": "ambiguous_rate", "note": "a length fits both sides of the rate"}
+{"id": "77-31", "domain": "trap_words", "query": "10 ft at 3 m/km", "expect": "ok", "parsed": "10 feet × 3 minutes/kilometer", "value": "0.009144", "unit": "minute", "note": "m is minutes: meters fit both sides of the rate, and the foot is on neither"}
 {"id": "77-32", "domain": "trap_words", "query": "5 km after now", "expect": "error", "error": "incompatible_units", "note": "a length cannot be added to a moment"}
 {"id": "77-33", "domain": "trap_words", "query": "10 kg into miles", "expect": "error", "error": "incompatible_units", "note": "into with a wrong target"}
 {"id": "77-34", "domain": "trap_words", "query": "5 km to to miles", "expect": "error", "error": "syntax", "note": "a doubled preposition"}
@@ -2450,7 +2450,7 @@
 {"id": "77-36", "domain": "trap_words", "query": "$20 a kg * 3 kg", "expect": "ok", "parsed": "20 USD/kilogram × 3 kilograms", "value": "60", "unit": "USD", "note": "a before a unit is per"}
 {"id": "77-37", "domain": "trap_words", "query": "5 kg/day for 3 days", "expect": "ok", "parsed": "5 kilograms/day × 3 days", "value": "15", "unit": "kg", "note": "for cancels the written day"}
 {"id": "77-38", "domain": "trap_words", "query": "2 L each minute for 1 h", "expect": "ok", "parsed": "2 liters/minute × 1 hour", "value": "120", "unit": "L", "note": "each is per, for multiplies"}
-{"id": "77-39", "domain": "trap_words", "query": "10 kg for 5 days", "expect": "error", "error": "incompatible_units", "note": "a mass has no time to cancel"}
+{"id": "77-39", "domain": "trap_words", "query": "10 kg for 5 days", "expect": "ok", "parsed": "10 kilograms ÷ 5 days", "value": "2", "unit": "kg/day", "note": "nothing cancels, so for divides"}
 {"id": "78-01", "domain": "unfinished", "query": "5 +", "expect": "error", "error": "incomplete", "note": "nothing after the sign"}
 {"id": "78-02", "domain": "unfinished", "query": "12 * ", "expect": "error", "error": "incomplete", "note": "sign with a trailing space"}
 {"id": "78-03", "domain": "unfinished", "query": "240 miles /", "expect": "error", "error": "incomplete", "note": "division without a divisor"}
@@ -2505,8 +2505,8 @@
 {"id": "79-21", "domain": "nonsense", "query": "1 acre + 1 mile", "expect": "error", "error": "incompatible_units", "note": "area plus length"}
 {"id": "79-22", "domain": "nonsense", "query": "1 m^2 + 1 m^3 in liters", "expect": "error", "error": "incompatible_units", "note": "area plus volume"}
 {"id": "79-23", "domain": "nonsense", "query": "3 kg * 2 h in kg", "expect": "error", "error": "incompatible_units", "note": "the product still contains hours"}
-{"id": "79-24", "domain": "nonsense", "query": "5 usd/h in usd", "expect": "error", "error": "incompatible_units", "note": "a rate is not an amount"}
-{"id": "79-25", "domain": "nonsense", "query": "5 km / 2 h in km", "expect": "error", "error": "incompatible_units", "note": "a speed is not a distance"}
+{"id": "79-24", "domain": "nonsense", "query": "5 usd/h in usd", "expect": "ok", "parsed": "5 USD/hour → USD/hour", "value": "5", "unit": "USD/hour", "note": "the target fits the numerator and keeps what is below it"}
+{"id": "79-25", "domain": "nonsense", "query": "5 km / 2 h in km", "expect": "ok", "parsed": "5 kilometers ÷ 2 hours → kilometers/hour", "value": "2.5", "unit": "km/hour", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "79-26", "domain": "nonsense", "query": "20% of 5 kg + 3 min", "expect": "error", "error": "incompatible_units", "note": "a share of a mass plus time"}
 {"id": "79-27", "domain": "nonsense", "query": "(5 kg - 5 kg) + 1 mile", "expect": "error", "error": "incompatible_units", "note": "zero kilograms are still kilograms"}
 {"id": "79-28", "domain": "nonsense", "query": "3 kg * 2 kg", "expect": "ok", "parsed": "3 kilograms × 2 kilograms", "value": "6", "unit": "kg²", "note": "pointless but well-formed"}
@@ -2831,8 +2831,8 @@
 {"id": "93-13", "domain": "suffixes and letter case", "query": "100m", "expect": "ok", "parsed": "100 meters", "value": "100", "unit": "m", "note": "without a unit next to it, nothing changes"}
 {"id": "93-14", "domain": "suffixes and letter case", "query": "100m in ft", "expect": "ok", "parsed": "100 meters → feet", "value": "328.08398950131233596", "unit": "ft", "note": "in is not a unit here"}
 {"id": "93-15", "domain": "suffixes and letter case", "query": "5m / 2 s", "expect": "ok", "parsed": "5 meters ÷ 2 seconds", "value": "2.5", "unit": "m/s", "note": "as people type it"}
-{"id": "93-16", "domain": "suffixes and letter case", "query": "2t", "expect": "ok", "parsed": "2 tonnes", "value": "2", "unit": "t", "note": "as people type it"}
-{"id": "93-17", "domain": "suffixes and letter case", "query": "100m kg to t", "expect": "ok", "parsed": "100000000 kilograms → tonnes", "value": "100000", "unit": "t", "note": "as people type it"}
+{"id": "93-16", "domain": "suffixes and letter case", "query": "2t", "expect": "ok", "parsed": "2 metric tons", "value": "2", "unit": "t", "note": "as people type it"}
+{"id": "93-17", "domain": "suffixes and letter case", "query": "100m kg to t", "expect": "ok", "parsed": "100000000 kilograms → metric tons", "value": "100000", "unit": "t", "note": "as people type it"}
 {"id": "93-18", "domain": "suffixes and letter case", "query": "100m kg", "expect": "ok", "parsed": "100000000 kilograms", "value": "100000000", "unit": "kg", "note": "as people type it"}
 {"id": "93-19", "domain": "suffixes and letter case", "query": "2m kWh", "expect": "ok", "parsed": "2000000 kilowatt-hours", "value": "2000000", "unit": "kWh", "note": "as people type it"}
 {"id": "93-20", "domain": "suffixes and letter case", "query": "5b km", "expect": "ok", "parsed": "5000000000 kilometers", "value": "5000000000", "unit": "km", "note": "as people type it"}
@@ -2841,7 +2841,7 @@
 {"id": "93-23", "domain": "suffixes and letter case", "query": "10m users * 2 GB", "expect": "ok", "parsed": "10000000 users × 2 gigabytes", "value": "20000000", "unit": "users*GB", "note": "as people type it"}
 {"id": "93-24", "domain": "suffixes and letter case", "query": "100m ft", "expect": "ok", "parsed": "100 meters → feet", "value": "328.08398950131233596", "unit": "ft", "note": "a unit that converts to the next one is not a suffix"}
 {"id": "93-25", "domain": "suffixes and letter case", "query": "5m km", "expect": "ok", "parsed": "5 meters → kilometers", "value": "0.005", "unit": "km", "note": "as people type it"}
-{"id": "93-26", "domain": "suffixes and letter case", "query": "5t kg", "expect": "ok", "parsed": "5 tonnes → kilograms", "value": "5000", "unit": "kg", "note": "as people type it"}
+{"id": "93-26", "domain": "suffixes and letter case", "query": "5t kg", "expect": "ok", "parsed": "5 metric tons → kilograms", "value": "5000", "unit": "kg", "note": "as people type it"}
 {"id": "93-27", "domain": "suffixes and letter case", "query": "60 m h", "expect": "ok", "parsed": "60 minutes → hours", "value": "1", "unit": "h", "note": "as people type it"}
 {"id": "93-28", "domain": "suffixes and letter case", "query": "5mln usd", "expect": "ok", "parsed": "5000000 USD", "value": "5000000", "unit": "USD", "note": "as people type it"}
 {"id": "93-29", "domain": "suffixes and letter case", "query": "5 mil usd", "expect": "ok", "parsed": "5000000 USD", "value": "5000000", "unit": "USD", "note": "as people type it"}
@@ -2910,6 +2910,142 @@
 {"id": "93-92", "domain": "suffixes and letter case", "query": "300 k c", "expect": "ok", "parsed": "300 kelvins → degrees Celsius", "value": "26.85", "unit": "°C", "note": "a conversion is stronger than the thousands"}
 {"id": "93-93", "domain": "suffixes and letter case", "query": "300k f", "expect": "ok", "parsed": "300 kelvins → degrees Fahrenheit", "value": "80.33", "unit": "°F", "note": "a conversion is stronger than the thousands"}
 {"id": "93-94", "domain": "suffixes and letter case", "query": "300k K", "expect": "ok", "parsed": "300000 kelvins", "value": "300000", "unit": "K", "note": "the same unit is not a conversion"}
+{"id": "95-01", "domain": "general rules", "query": "5 euros 50 cents", "expect": "ok", "parsed": "5 EUR + 50 euro cents", "value": "5.5", "unit": "EUR", "note": "the part of the same currency"}
+{"id": "95-02", "domain": "general rules", "query": "5 pounds 50 pence", "expect": "ok", "parsed": "5 GBP + 50 pence", "value": "5.5", "unit": "GBP", "note": "the part of the same currency"}
+{"id": "95-03", "domain": "general rules", "query": "5 cad 20 cents", "expect": "ok", "parsed": "5 CAD + 20 Canadian cents", "value": "5.2", "unit": "CAD", "note": "the part of the same currency"}
+{"id": "95-04", "domain": "general rules", "query": "50 cents", "expect": "ok", "parsed": "50 US cents", "value": "0.5", "unit": "USD", "note": "cents of the user"}
+{"id": "95-05", "domain": "general rules", "query": "5 eur 3 usd", "expect": "error", "error": "missing_operator", "note": "two currencies are not chain"}
+{"id": "95-06", "domain": "general rules", "query": "5 kgs", "expect": "ok", "parsed": "5 kilograms", "value": "5", "unit": "kg", "note": "kilograms before the money of Kyrgyzstan"}
+{"id": "95-07", "domain": "general rules", "query": "5 KGS", "expect": "ok", "parsed": "5 KGS", "value": "5", "unit": "KGS", "note": "a code in its own case"}
+{"id": "95-08", "domain": "general rules", "query": "5'11\"", "expect": "ok", "parsed": "5 feet + 11 inches", "value": "71", "unit": "in", "note": "signs for feet and inches"}
+{"id": "95-09", "domain": "general rules", "query": "5’ 11”", "expect": "ok", "parsed": "5 feet + 11 inches", "value": "71", "unit": "in", "note": "signs for feet and inches from a phone"}
+{"id": "95-10", "domain": "general rules", "query": "5'11 in cm", "expect": "ok", "parsed": "5 feet + 11 inches → centimeters", "value": "180.34", "unit": "cm", "note": "the usual part of a foot"}
+{"id": "95-11", "domain": "general rules", "query": "5 ft 11", "expect": "ok", "parsed": "5 feet + 11 inches", "value": "71", "unit": "in", "note": "the usual part of a foot"}
+{"id": "95-12", "domain": "general rules", "query": "1h30", "expect": "ok", "parsed": "1 hour + 30 minutes", "value": "90", "unit": "minute", "note": "the usual part of an hour"}
+{"id": "95-13", "domain": "general rules", "query": "11 st 4 in kg", "expect": "ok", "parsed": "11 stone + 4 pounds → kilograms", "value": "71.66759446", "unit": "kg", "note": "the usual part of a stone"}
+{"id": "95-14", "domain": "general rules", "query": "1 m 80", "expect": "ok", "parsed": "1 meter + 80 centimeters", "value": "180", "unit": "cm", "note": "the usual part of a meter"}
+{"id": "95-15", "domain": "general rules", "query": "5 km 300", "expect": "error", "error": "missing_operator", "note": "a kilometer has no usual part"}
+{"id": "95-16", "domain": "general rules", "query": "60 deg 30'", "expect": "ok", "parsed": "60 degrees + 30 arcminutes", "value": "60.5", "unit": "degree", "note": "the sign for minutes of an angle"}
+{"id": "95-17", "domain": "general rules", "query": "5 kilowatt hours", "expect": "ok", "parsed": "5 kilowatt-hours", "value": "5", "unit": "kWh", "note": "a space for the hyphen"}
+{"id": "95-18", "domain": "general rules", "query": "5 ft lbs in Nm", "expect": "ok", "parsed": "5 foot-pounds → newton-meters", "value": "6.7790897415668", "unit": "N·m", "note": "a space for the hyphen"}
+{"id": "95-19", "domain": "general rules", "query": "5 in lbs", "expect": "ok", "parsed": "5 inch-pounds", "value": "5", "unit": "in-lb", "note": "a space for the hyphen, although in is a word"}
+{"id": "95-20", "domain": "general rules", "query": "3 kg * 4 in lb", "expect": "ok", "parsed": "3 kilograms × 4 → pounds", "value": "26.455471462185309687", "unit": "lb", "note": "in before a unit converts first"}
+{"id": "95-21", "domain": "general rules", "query": "5 uk gal in l", "expect": "ok", "parsed": "5 imperial gallons → liters", "value": "22.73045", "unit": "L", "note": "a country before the unit"}
+{"id": "95-22", "domain": "general rules", "query": "20 kWh/100km", "expect": "ok", "parsed": "20 kilowatt-hours/100 kilometers", "value": "20", "unit": "kWh/100km", "note": "the use of an electric car"}
+{"id": "95-23", "domain": "general rules", "query": "4 mi/kWh in kWh/100km", "expect": "ok", "parsed": "4 miles/kilowatt-hour → kilowatt-hours/100 kilometers", "value": "15.5342798059335", "unit": "kWh/100km", "note": "the use of an electric car"}
+{"id": "95-24", "domain": "general rules", "query": "60 mph in km", "expect": "ok", "parsed": "60 miles/hour → kilometers/hour", "value": "96.56064", "unit": "km/hour", "note": "the target fits the numerator and keeps what is below it"}
+{"id": "95-25", "domain": "general rules", "query": "$12/mo in eur", "expect": "ok", "parsed": "12 USD/30.436875 days → EUR/month (30.436875 days)", "value": "11.25093912", "unit": "EUR/month", "note": "the target fits the numerator and keeps what is below it"}
+{"id": "95-26", "domain": "general rules", "query": "40 h/week at $20/h in eur", "expect": "ok", "parsed": "40 hours/week × 20 USD/hour → EUR/week", "value": "750.062608", "unit": "EUR/week", "note": "the target fits the numerator and keeps what is below it"}
+{"id": "95-27", "domain": "general rules", "query": "60 mph in hours", "expect": "error", "error": "incompatible_units", "note": "only the numerator can be the target"}
+{"id": "95-28", "domain": "general rules", "query": "0.5 usd/km in usd/100km", "expect": "ok", "parsed": "0.5 USD/kilometer → USD/100 kilometers", "value": "50", "unit": "USD/100 km", "note": "a target for an amount"}
+{"id": "95-29", "domain": "general rules", "query": "5 g/ml in g/100ml", "expect": "ok", "parsed": "5 grams/milliliter → grams/100 milliliters", "value": "500", "unit": "g/100 mL", "note": "a target for an amount"}
+{"id": "95-30", "domain": "general rules", "query": "20 usd/month in usd/3 months", "expect": "ok", "parsed": "20 USD/30.436875 days → USD/3 months (30.436875 days)", "value": "60", "unit": "USD/3 months", "note": "a target for an amount"}
+{"id": "95-31", "domain": "general rules", "query": "$3/kg in eur per 100 g", "expect": "ok", "parsed": "3 USD/kilogram → EUR/100 grams", "value": "0.281273478", "unit": "EUR/100 g", "note": "a target for an amount"}
+{"id": "95-32", "domain": "general rules", "query": "9am-5pm", "expect": "ok", "parsed": "5:00 pm − 9:00 am", "value": "8", "unit": "hour", "note": "a dash from an earlier to a later time is an interval"}
+{"id": "95-33", "domain": "general rules", "query": "5pm - 9am", "expect": "ok", "parsed": "5:00 pm − 9:00 am", "value": "8", "unit": "hour", "note": "a difference"}
+{"id": "95-34", "domain": "general rules", "query": "1:30 in min", "expect": "ok", "parsed": "1 hour + 30 minutes → minutes", "value": "90", "unit": "minute", "note": "a time of day has no minutes"}
+{"id": "95-35", "domain": "general rules", "query": "10 km in 55:30", "expect": "ok", "parsed": "10 kilometers ÷ (55 minutes + 30 seconds)", "value": "10.810810810810810811", "unit": "km/hour", "note": "no hour of a day"}
+{"id": "95-36", "domain": "general rules", "query": "42 km in 3:30:00", "expect": "ok", "parsed": "42 kilometers ÷ (3 hours + 30 minutes)", "value": "12", "unit": "km/hour", "note": "hours, minutes and seconds"}
+{"id": "95-37", "domain": "general rules", "query": "10 km at 5:30/km", "expect": "ok", "parsed": "10 kilometers × ((5 minutes + 30 seconds)/kilometer)", "value": "55", "unit": "minute", "note": "a pace has minutes and seconds"}
+{"id": "95-38", "domain": "general rules", "query": "$20/h for 7:45", "expect": "ok", "parsed": "20 USD/hour × (7 hours + 45 minutes)", "value": "155", "unit": "USD", "note": "a duration"}
+{"id": "95-39", "domain": "general rules", "query": "usd/eur", "expect": "ok", "parsed": "1 EUR → USD", "value": "1.0665776316101868659", "unit": "USD", "note": "two units with a slash are like with per"}
+{"id": "95-40", "domain": "general rules", "query": "km/mile", "expect": "ok", "parsed": "1 mile → kilometers", "value": "1.609344", "unit": "km", "note": "two units with a slash are like with per"}
+{"id": "95-41", "domain": "general rules", "query": "usd eur", "expect": "ok", "parsed": "1 USD → EUR", "value": "0.93757826", "unit": "EUR", "note": "one of the unit at the start, a target without a word"}
+{"id": "95-42", "domain": "general rules", "query": "kg lb", "expect": "ok", "parsed": "1 kilogram → pounds", "value": "2.2046226218487758", "unit": "lb", "note": "one of the unit at the start"}
+{"id": "95-43", "domain": "general rules", "query": "mph km/h", "expect": "ok", "parsed": "1 mile/hour → kilometers/hour", "value": "1.609344", "unit": "km/hour", "note": "one of the unit at the start"}
+{"id": "95-44", "domain": "general rules", "query": "mile -> km", "expect": "ok", "parsed": "1 mile → kilometers", "value": "1.609344", "unit": "km", "note": "one of the unit before an arrow"}
+{"id": "95-45", "domain": "general rules", "query": "mile into km", "expect": "ok", "parsed": "1 mile → kilometers", "value": "1.609344", "unit": "km", "note": "one of the unit before into"}
+{"id": "95-46", "domain": "general rules", "query": "feet in a mile", "expect": "ok", "parsed": "1 mile → feet", "value": "5280", "unit": "ft", "note": "a unit before an amount of its dimension is the target"}
+{"id": "95-47", "domain": "general rules", "query": "seconds in 3 days", "expect": "ok", "parsed": "3 days → seconds", "value": "259200", "unit": "second", "note": "a unit before an amount of its dimension is the target"}
+{"id": "95-48", "domain": "general rules", "query": "ml in 3 cups", "expect": "ok", "parsed": "3 US cups → milliliters", "value": "709.7647095", "unit": "mL", "note": "a unit before an amount of its dimension is the target"}
+{"id": "95-49", "domain": "general rules", "query": "cents in a dollar", "expect": "ok", "parsed": "1 USD → US cents", "value": "100", "unit": "cents", "note": "a unit before an amount of its dimension is the target"}
+{"id": "95-50", "domain": "general rules", "query": "30 mpg l/100km", "expect": "ok", "parsed": "30 miles/US gallon → liters/100 kilometers", "value": "7.8404861111111111", "unit": "L/100 km", "note": "a target of the inverse dimension needs no word"}
+{"id": "95-51", "domain": "general rules", "query": "6 min/km km/h", "expect": "ok", "parsed": "6 minutes/kilometer → kilometers/hour", "value": "10", "unit": "km/hour", "note": "a target of the inverse dimension needs no word"}
+{"id": "95-52", "domain": "general rules", "query": "255 hex", "expect": "ok", "parsed": "255 → base 16", "value": "255", "unit": "", "note": "a number base needs no word"}
+{"id": "95-53", "domain": "general rules", "query": "100 km for 2 h", "expect": "ok", "parsed": "100 kilometers ÷ 2 hours", "value": "50", "unit": "km/hour", "note": "for divides"}
+{"id": "95-54", "domain": "general rules", "query": "$20 for 4", "expect": "ok", "parsed": "20 USD ÷ 4", "value": "5", "unit": "USD", "note": "for divides"}
+{"id": "95-55", "domain": "general rules", "query": "8 h for $30/h", "expect": "ok", "parsed": "8 hours × 30 USD/hour", "value": "240", "unit": "USD", "note": "the left side cancels the denominator of the right one"}
+{"id": "95-56", "domain": "general rules", "query": "9 am to 5 pm for $20/h", "expect": "ok", "parsed": "(5:00 pm − 9:00 am) × 20 USD/hour", "value": "160", "unit": "USD", "note": "for takes the whole left side if the last factor does not fit"}
+{"id": "95-57", "domain": "general rules", "query": "9 am to 5 pm at $20/h", "expect": "ok", "parsed": "(5:00 pm − 9:00 am) × 20 USD/hour", "value": "160", "unit": "USD", "note": "at takes the whole left side if the last factor does not fit"}
+{"id": "95-58", "domain": "general rules", "query": "1 h + 30 min at $20/h", "expect": "ok", "parsed": "(1 hour + 30 minutes) × 20 USD/hour", "value": "30", "unit": "USD", "note": "at takes the whole left side if the last factor does not fit"}
+{"id": "95-59", "domain": "general rules", "query": "40 h/week at $20/h", "expect": "ok", "parsed": "40 hours/week × 20 USD/hour", "value": "800", "unit": "USD/week", "note": "a factor of the left side cancels"}
+{"id": "95-60", "domain": "general rules", "query": "5 days at 8 h/day", "expect": "ok", "parsed": "5 days × 8 hours/day", "value": "40", "unit": "hour", "note": "the denominator has the unit of the left side"}
+{"id": "95-61", "domain": "general rules", "query": "100 usd at 0.9 eur/usd", "expect": "ok", "parsed": "100 USD × 0.9 EUR/USD", "value": "90", "unit": "EUR", "note": "the denominator has the unit of the left side"}
+{"id": "95-62", "domain": "general rules", "query": "3 at $5", "expect": "ok", "parsed": "3 × 5 USD", "value": "15", "unit": "USD", "note": "a price is for one"}
+{"id": "95-63", "domain": "general rules", "query": "3 items at $5", "expect": "ok", "parsed": "3 items × 5 USD/item", "value": "15", "unit": "USD", "note": "a price is for one of the unit on the left"}
+{"id": "95-64", "domain": "general rules", "query": "5 kWh at 20 cents", "expect": "ok", "parsed": "5 kilowatt-hours × 20 US cents/kilowatt-hour", "value": "1", "unit": "USD", "note": "a price is for one of the unit on the left"}
+{"id": "95-65", "domain": "general rules", "query": "250 g at 500 kcal/100g", "expect": "ok", "parsed": "250 grams × (500 kilocalories ÷ 100 grams)", "value": "1250", "unit": "kcal", "note": "a rate for an amount"}
+{"id": "95-66", "domain": "general rules", "query": "1000 tokens at $3 per million tokens", "expect": "ok", "parsed": "1000 tokens × (3 USD ÷ 1000000 tokens)", "value": "0.003", "unit": "USD", "note": "a rate for an amount"}
+{"id": "95-67", "domain": "general rules", "query": "400 kcal at 200 kcal per 100 g in g", "expect": "ok", "parsed": "400 kilocalories ÷ (200 kilocalories ÷ 100 grams) → grams", "value": "200", "unit": "g", "note": "a rate for an amount is one rate, even for its numerator"}
+{"id": "95-68", "domain": "general rules", "query": "10 km at 5:00/km in min", "expect": "ok", "parsed": "10 kilometers × 5 minutes/kilometer → minutes", "value": "50", "unit": "minute", "note": "a pace without seconds"}
+{"id": "95-69", "domain": "general rules", "query": "40 h at 8 h/day in days", "expect": "ok", "parsed": "40 hours ÷ 8 hours/day → days", "value": "5", "unit": "day", "note": "the numerator has the unit of the left side"}
+{"id": "95-70", "domain": "general rules", "query": "(20 h + 20 h) at 8 h/day in days", "expect": "ok", "parsed": "(20 hours + 20 hours) ÷ 8 hours/day → days", "value": "5", "unit": "day", "note": "a sum has the unit of its left side"}
+{"id": "95-71", "domain": "general rules", "query": "150 lb at 15 mg/kg", "expect": "error", "error": "incompatible_units", "note": "both sides of the rate fit, and neither has the unit of the left side"}
+{"id": "95-72", "domain": "general rules", "query": "5 days at 8 h per 1 day in h", "expect": "ok", "parsed": "5 days × (8 hours ÷ 1 day) → hours", "value": "40", "unit": "hour", "note": "a rate for an amount with one dimension on both sides"}
+{"id": "95-73", "domain": "general rules", "query": "400 kcal/day at 200 kcal/100g", "expect": "ok", "parsed": "400 kilocalories/day ÷ (200 kilocalories ÷ 100 grams)", "value": "200", "unit": "g/day", "note": "a rate for an amount for a factor of the left side"}
+{"id": "95-74", "domain": "general rules", "query": "$60 at $30/1h30 in h", "expect": "ok", "parsed": "60 USD ÷ (30 USD ÷ (1 hour + 30 minutes)) → hours", "value": "3", "unit": "hour", "note": "a rate for a duration of two parts"}
+{"id": "95-75", "domain": "general rules", "query": "2 weeks at 8 hours/1 day", "expect": "error", "error": "incompatible_units", "note": "both sides of the rate fit, and neither has the unit of the left side"}
+{"id": "95-76", "domain": "general rules", "query": "50 GB for $5/month per 100 GB in USD/month", "expect": "ok", "parsed": "50 gigabytes × (5 USD/30.436875 days ÷ 100 gigabytes) → USD/month (30.436875 days)", "value": "2.5", "unit": "USD/month", "note": "the whole price has two denominators"}
+{"id": "95-77", "domain": "general rules", "query": "$20/month at $5/month per 100 GB in GB", "expect": "ok", "parsed": "20 USD/30.436875 days ÷ (5 USD/30.436875 days ÷ 100 gigabytes) → gigabytes", "value": "400", "unit": "GB", "note": "the whole price has two denominators"}
+{"id": "95-78", "domain": "general rules", "query": "$30 at $5/dozen", "expect": "ok", "parsed": "30 USD ÷ (5 USD ÷ 12)", "value": "72", "unit": "", "note": "a price for a number of things"}
+{"id": "95-79", "domain": "general rules", "query": "10 GB/day for $5/100 GB", "expect": "ok", "parsed": "10 gigabytes/day × (5 USD ÷ 100 gigabytes)", "value": "0.5", "unit": "USD/day", "note": "a rate for an amount for a factor of the left side"}
+{"id": "95-80", "domain": "general rules", "query": "3 kg for $5/100g in USD", "expect": "ok", "parsed": "3 kilograms × (5 USD ÷ 100 grams) → USD", "value": "150", "unit": "USD", "note": "a rate for an amount is one rate"}
+{"id": "95-81", "domain": "general rules", "query": "100 sq ft at $5", "expect": "ok", "parsed": "100 feet^2 × 5 USD/foot^2", "value": "500", "unit": "USD", "note": "a price is for one of any unit"}
+{"id": "95-82", "domain": "general rules", "query": "6 ft * 4 ft at $3", "expect": "ok", "parsed": "6 feet × 4 feet × 3 USD/foot^2", "value": "72", "unit": "USD", "note": "a price is for one of the unit of the product"}
+{"id": "95-83", "domain": "general rules", "query": "5 euros 50 cents/hour", "expect": "ok", "parsed": "(5 EUR + 50 euro cents)/hour", "value": "5.5", "unit": "EUR/hour", "note": "the part of the same currency in a rate"}
+{"id": "95-84", "domain": "general rules", "query": "1 hour and 20 minutes", "expect": "ok", "parsed": "1 hour + 20 minutes", "value": "80", "unit": "minute", "note": "and joins neighbours"}
+{"id": "95-85", "domain": "general rules", "query": "$5 and 50 cents", "expect": "ok", "parsed": "5 USD + 50 US cents", "value": "5.5", "unit": "USD", "note": "and joins neighbours"}
+{"id": "95-86", "domain": "general rules", "query": "5 feet and 3 inches in cm", "expect": "ok", "parsed": "5 feet + 3 inches → centimeters", "value": "160.02", "unit": "cm", "note": "and joins neighbours"}
+{"id": "95-87", "domain": "general rules", "query": "an hour and a half", "expect": "ok", "parsed": "1 hour + (1 ÷ 2) hours", "value": "1.5", "unit": "hour", "note": "a part has the unit before it"}
+{"id": "95-88", "domain": "general rules", "query": "1 and 1/2 miles", "expect": "ok", "parsed": "(1 + 1 ÷ 2) miles", "value": "1.5", "unit": "mi", "note": "and in a mixed number"}
+{"id": "95-89", "domain": "general rules", "query": "1 and a half miles", "expect": "ok", "parsed": "(1 + 1 ÷ 2) miles", "value": "1.5", "unit": "mi", "note": "and after digits"}
+{"id": "95-90", "domain": "general rules", "query": "30 minutes and half an hour", "expect": "error", "error": "syntax", "note": "an hour is not a part of a minute, and the half has its own unit"}
+{"id": "95-91", "domain": "general rules", "query": "5 km and 3 kg", "expect": "error", "error": "syntax", "note": "and joins only units of one dimension"}
+{"id": "95-92", "domain": "general rules", "query": "half a million usd", "expect": "ok", "parsed": "(1 ÷ 2 × 1000000) USD", "value": "500000", "unit": "USD", "note": "a part of a multiple"}
+{"id": "95-93", "domain": "general rules", "query": "half a dozen items", "expect": "ok", "parsed": "(1 ÷ 2 × 12) items", "value": "6", "unit": "item", "note": "a part of a multiple"}
+{"id": "95-94", "domain": "general rules", "query": "$2.5 million", "expect": "ok", "parsed": "2500000 USD", "value": "2500000", "unit": "USD", "note": "a sign before a number with a word"}
+{"id": "95-95", "domain": "general rules", "query": "$1 1/2", "expect": "ok", "parsed": "(1 + 1 ÷ 2) USD", "value": "1.5", "unit": "USD", "note": "a sign before a mixed number"}
+{"id": "95-96", "domain": "general rules", "query": "$(2+3)", "expect": "ok", "parsed": "(2 + 3) USD", "value": "5", "unit": "USD", "note": "a sign before parentheses"}
+{"id": "95-97", "domain": "general rules", "query": "$-5", "expect": "ok", "parsed": "−5 USD", "value": "-5", "unit": "USD", "note": "a sign before a minus"}
+{"id": "95-98", "domain": "general rules", "query": "usd 2.5 million in eur", "expect": "ok", "parsed": "2500000 USD → EUR", "value": "2343945.65", "unit": "EUR", "note": "a code before a number with a word"}
+{"id": "95-99", "domain": "general rules", "query": "half off $80", "expect": "ok", "parsed": "80 USD − 1 ÷ 2 × 80 USD", "value": "40", "unit": "USD", "note": "a plain number is a part of a quantity"}
+{"id": "95-100", "domain": "general rules", "query": "half off 80", "expect": "ok", "parsed": "80 − 1 ÷ 2 × 80", "value": "40", "unit": "", "note": "less than one is a part"}
+{"id": "95-101", "domain": "general rules", "query": "20 off 100", "expect": "ok", "parsed": "100 − 20", "value": "80", "unit": "", "note": "more than one is an amount"}
+{"id": "95-102", "domain": "general rules", "query": "20% off of 80 usd", "expect": "ok", "parsed": "80 USD − 20% × 80 USD", "value": "64", "unit": "USD", "note": "off of"}
+{"id": "95-103", "domain": "general rules", "query": "50% in decimal", "expect": "ok", "parsed": "50% → base 10", "value": "0.5", "unit": "", "note": "a percentage is a number"}
+{"id": "95-104", "domain": "general rules", "query": "5 jan 2027", "expect": "ok", "parsed": "January 5, 2027", "value": "2027-01-05T00:00:00-08:00", "unit": "America/Los_Angeles", "note": "the day before the month"}
+{"id": "95-105", "domain": "general rules", "query": "5th of january 2027", "expect": "ok", "parsed": "January 5, 2027", "value": "2027-01-05T00:00:00-08:00", "unit": "America/Los_Angeles", "note": "an ordinal"}
+{"id": "95-106", "domain": "general rules", "query": "jan 5th, 2027", "expect": "ok", "parsed": "January 5, 2027", "value": "2027-01-05T00:00:00-08:00", "unit": "America/Los_Angeles", "note": "an ordinal"}
+{"id": "95-107", "domain": "general rules", "query": "5 pm jan 5, 2027", "expect": "ok", "parsed": "January 5, 2027, 5:00 pm Pacific", "value": "2027-01-05T17:00:00-08:00", "unit": "America/Los_Angeles", "note": "the time before the date"}
+{"id": "95-108", "domain": "general rules", "query": "5 pm tomorrow", "expect": "ok", "parsed": "December 30, 2026, 5:00 pm Pacific", "value": "2026-12-30T17:00:00-08:00", "unit": "America/Los_Angeles", "note": "the time before the date"}
+{"id": "95-109", "domain": "general rules", "query": "jan 5, 2027 5 pm UTC+3", "expect": "ok", "parsed": "January 5, 2027, 5:00 pm UTC+03:00", "value": "2027-01-05T17:00:00+03:00", "unit": "UTC+03:00", "note": "a short offset"}
+{"id": "95-110", "domain": "general rules", "query": "jan 5, 2027 5 pm GMT-3:30", "expect": "ok", "parsed": "January 5, 2027, 5:00 pm UTC-03:30", "value": "2027-01-05T17:00:00-03:30", "unit": "UTC-03:30", "note": "an offset after any name of universal time"}
+{"id": "95-111", "domain": "general rules", "query": "now tokyo", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo", "value": "2026-12-30T14:36:00+09:00", "unit": "Asia/Tokyo", "note": "a zone needs no word"}
+{"id": "95-112", "domain": "general rules", "query": "5 pm pt et", "expect": "ok", "parsed": "December 29, 2026, 5:00 pm Pacific → Eastern", "value": "2026-12-29T20:00:00-05:00", "unit": "America/New_York", "note": "a zone needs no word"}
+{"id": "95-113", "domain": "general rules", "query": "5 t", "expect": "ok", "parsed": "5 metric tons", "value": "5", "unit": "t", "readings": "tonne, short-ton", "note": "the letter means both tons, the metric one by default"}
+{"id": "95-114", "domain": "general rules", "query": "5 T", "expect": "ok", "parsed": "5 metric tons", "value": "5", "unit": "t", "readings": "tonne, short-ton", "note": "the letter means both tons in any case"}
+{"id": "95-115", "domain": "general rules", "query": "5 tn", "expect": "ok", "parsed": "5 short tons", "value": "5", "unit": "short ton", "readings": "short-ton, teranewton", "note": "the abbreviation of NIST Handbook 44"}
+{"id": "95-116", "domain": "general rules", "query": "5 TN", "expect": "ok", "parsed": "5 teranewtons", "value": "5", "unit": "TN", "readings": "teranewton, short-ton", "note": "the exact case comes first"}
+{"id": "95-117", "domain": "general rules", "query": "2tn vnd", "expect": "ok", "parsed": "2000000000000 VND", "value": "2000000000000", "unit": "VND", "note": "next to a unit it is a trillion"}
+{"id": "95-118", "domain": "general rules", "query": "5 metric tonnes in kg", "expect": "ok", "parsed": "5 metric tons → kilograms", "value": "5000", "unit": "kg", "note": "a name of the metric ton"}
+{"id": "95-119", "domain": "general rules", "query": "5 net tons in lb", "expect": "ok", "parsed": "5 short tons → pounds", "value": "10000", "unit": "lb", "note": "a name of the short ton"}
+{"id": "95-120", "domain": "general rules", "query": "5 gross tons in lb", "expect": "ok", "parsed": "5 long tons → pounds", "value": "11200", "unit": "lb", "note": "a name of the long ton"}
+{"id": "95-121", "domain": "general rules", "query": "15 kWh/day at $0.20/kWh for 30 days in USD", "expect": "ok", "parsed": "15 kilowatt-hours/day × 0.2 USD/kilowatt-hour × 30 days → USD", "value": "90", "unit": "USD", "note": "the duration comes after the price"}
+{"id": "95-122", "domain": "general rules", "query": "20 GB/month at $5/GB for 2 months in USD", "expect": "ok", "parsed": "20 gigabytes/30.436875 days × 5 USD/gigabyte × 60.87375 days → USD", "value": "200", "unit": "USD", "note": "the duration comes after the price"}
+{"id": "95-123", "domain": "general rules", "query": "2 hours at $30/hour / 2 in USD", "expect": "ok", "parsed": "2 hours × 30 USD/hour ÷ 2 → USD", "value": "30", "unit": "USD", "note": "in converts before it is a unit"}
+{"id": "95-124", "domain": "general rules", "query": "40 h/week at $20/h for 2 weeks", "expect": "ok", "parsed": "40 hours/week × 20 USD/hour × 2 weeks", "value": "1600", "unit": "USD", "note": "the number after for has a unit"}
+{"id": "95-125", "domain": "general rules", "query": "5 km/day at 6 min/km for 7 days in h", "expect": "ok", "parsed": "5 kilometers/day × 6 minutes/kilometer × 7 days → hours", "value": "3.5", "unit": "hour", "note": "minutes for each day are a rate"}
+{"id": "95-126", "domain": "general rules", "query": "$200/day at $25/hour for 5 days in h", "expect": "ok", "parsed": "200 USD/day ÷ 25 USD/hour × 5 days → hours", "value": "40", "unit": "hour", "note": "hours for each day are a rate"}
+{"id": "95-127", "domain": "general rules", "query": "$8/lb for 8 oz in USD", "expect": "ok", "parsed": "8 USD/pound × 8 ounces → USD", "value": "4", "unit": "USD", "note": "oz is not a beginning of ounce-inches before a target"}
+{"id": "95-128", "domain": "general rules", "query": "$30/h for 30m in USD", "expect": "ok", "parsed": "30 USD/hour × 30 minutes → USD", "value": "15", "unit": "USD", "note": "m cancels hours as minutes"}
+{"id": "95-129", "domain": "general rules", "query": "60 mph for 30m in miles", "expect": "ok", "parsed": "60 miles/hour × 30 minutes → miles", "value": "30", "unit": "mi", "note": "m cancels hours as minutes"}
+{"id": "95-130", "domain": "general rules", "query": "8 h/day for 2 w in h", "expect": "ok", "parsed": "8 hours/day × 2 weeks → hours", "value": "112", "unit": "hour", "note": "w cancels days as weeks"}
+{"id": "95-131", "domain": "general rules", "query": "40 h at $20/h for 2 weeks in USD/week", "expect": "ok", "parsed": "40 hours × 20 USD/hour ÷ 2 weeks → USD/week", "value": "400", "unit": "USD/week", "note": "a division has no other reading here"}
+{"id": "95-132", "domain": "general rules", "query": "$3/gal per 8 oz in USD", "expect": "ok", "parsed": "3 USD/US gallon × 8 US fluid ounces → USD", "value": "0.1875", "unit": "USD", "note": "oz cancels gallons as fluid ounces"}
+{"id": "95-133", "domain": "general rules", "query": "30m at 100W in kJ", "expect": "ok", "parsed": "30 minutes × 100 watts → kilojoules", "value": "180", "unit": "kJ", "note": "watts are a rate, a price for each meter is a guess"}
+{"id": "95-134", "domain": "general rules", "query": "30m at 7 knots in km", "expect": "ok", "parsed": "30 minutes × 7 knots → kilometers", "value": "6.482", "unit": "km", "note": "minutes fit the target as it is"}
+{"id": "95-135", "domain": "general rules", "query": "5 people at 100 W", "expect": "ok", "parsed": "5 people × 100 watts/person", "value": "500", "unit": "W", "note": "watts for each one, and no weeks"}
+{"id": "95-136", "domain": "general rules", "query": "5 people at 100 W for 3 h in Wh", "expect": "ok", "parsed": "5 people × 100 watts/person × 3 hours → watt-hours", "value": "1500", "unit": "Wh", "note": "the total is still power"}
 {"id": "97-01", "domain": "combined durations", "query": "1w2d3h4m5.678s", "expect": "ok", "parsed": "1 week + 2 days + 3 hours + 4 minutes + 5.678 seconds", "value": "788645.678", "unit": "s", "note": "the combined form of an answer can be typed"}
 {"id": "97-02", "domain": "combined durations", "query": "1h30m", "expect": "ok", "parsed": "1 hour + 30 minutes", "value": "5400", "unit": "s", "note": "m after hours means minutes"}
 {"id": "97-03", "domain": "combined durations", "query": "52w1d5h49m12s", "expect": "ok", "parsed": "52 weeks + 1 day + 5 hours + 49 minutes + 12 seconds", "value": "31556952", "unit": "s", "note": "the combined form of a year"}

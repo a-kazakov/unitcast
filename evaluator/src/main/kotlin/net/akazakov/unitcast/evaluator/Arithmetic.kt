@@ -9,8 +9,6 @@ import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.dimension
 
-private val temperature = UnitData.unit("kelvin").dimension
-
 /** The operations on quantities. */
 internal class Arithmetic(private val conversion: Conversion) {
     /**
@@ -94,7 +92,7 @@ private val Measure.isLogarithmic: Boolean
     get() = unit?.factors.orEmpty().any { UnitData.definitionOf(it.unit).traits.isLogarithmic }
 
 internal fun Measure.aboveAbsoluteZero(): Measure =
-    if (dimension == temperature && value.sign < 0) fail(Reason.OutOfDomain) else this
+    if (value.sign < 0 && UnitData.hasAbsoluteZero(dimension)) fail(Reason.OutOfDomain) else this
 
 /** What [operand] is worth in a product. */
 private fun factor(operand: Measure): Fraction {

@@ -58,7 +58,12 @@ internal class UnitLine(fields: List<String>) {
         isLogarithmic = "log" in marks,
     )
 
-    private fun numberAfter(mark: String): Int? = marks.firstOrNull { it.startsWith(mark) }?.removePrefix(mark)?.toInt()
+    /** The id of the unit that a number directly after this one has, or `null`. */
+    val part: String? = textAfter("part:")
+
+    private fun numberAfter(mark: String): Int? = textAfter(mark)?.toInt()
+
+    private fun textAfter(mark: String): String? = marks.firstOrNull { it.startsWith(mark) }?.removePrefix(mark)
 }
 
 /** One of the other forms of a unit. */

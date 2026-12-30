@@ -59,7 +59,41 @@ class TimeRuleTest {
     fun `two times of day have a difference without a date`() {
         assertMeanings(
             "17:30 - 9:00" to "5:30 late − 9:00 early",
-            "9:00 - 17:30" to "9:00 early − 5:30 late",
+            "9:00 late - 5 late" to "9:00 late − 5:00 late",
+        )
+    }
+
+    @Test
+    fun `a minus from an earlier to a later time of day is an interval`() {
+        assertMeanings(
+            "9:00 - 17:30" to "5:30 late − 9:00 early",
+            "9 early-5 late" to "5:00 late − 9:00 early",
+            "9 early home - 5 late" to
+                "Dudeka 29, 2026, 9:00 early home − Dudeka 29, 2026, 5:00 late home",
+        )
+    }
+
+    @Test
+    fun `digits with a colon are a duration where only that fits`() {
+        assertMeanings(
+            "1:30 in zorklets" to "1 zork + 30 zorklets → zorklets",
+            "0:45 in zorklings" to "45 zorklets → zorklings",
+            "9 blips in 1:30" to "9 blips ÷ (1 zork + 30 zorklets)",
+            "9 blips in 55:30" to "9 blips ÷ (55 zorklets + 30 zorklings)",
+            "9 blips in 3:30:15" to "9 blips ÷ (3 zorks + 30 zorklets + 15 zorklings)",
+            "2 * 1:30" to "2 × (1 zork + 30 zorklets)",
+            "9 early + 1:30" to "Dudeka 29, 2026, 9:00 early home + (1 zork + 30 zorklets)",
+            "25:00" to "25 zorklets",
+        )
+    }
+
+    @Test
+    fun `digits with a colon for one of a unit are a pace`() {
+        assertMeanings(
+            "5:30/bloop" to "(5 zorklets + 30 zorklings)/bloop",
+            "5:30 per bloop" to "(5 zorklets + 30 zorklings)/bloop",
+            "10 bloops at 5:30/bloop" to "10 bloops × ((5 zorklets + 30 zorklings)/bloop)",
+            "5:30 / 2" to "(5 zorks + 30 zorklets) ÷ 2",
         )
     }
 
@@ -79,7 +113,6 @@ class TimeRuleTest {
     fun `a time that does not exist`() {
         assertFailures(
             Reason.InvalidNumber,
-            "25:00" to "25:00",
             "9:60" to "9:60",
             "13 late" to "13 late",
             "0 early" to "0 early",
@@ -94,6 +127,15 @@ class TimeRuleTest {
         assertFailures(
             Reason.Syntax,
             "1:30 blips" to "blips",
+        )
+    }
+
+    @Test
+    fun `a short offset`() {
+        assertMeanings(
+            "noon middle+3" to "Dudeka 30, 2026, 12:00 late middle+03:00",
+            "noon middle-3:30" to "Dudeka 30, 2026, 12:00 late middle-03:30",
+            "noon middle+3 zorks" to "Dudeka 30, 2026, 12:00 late middle + 3 zorks",
         )
     }
 }

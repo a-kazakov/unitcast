@@ -8,10 +8,14 @@ import net.akazakov.unitcast.parser.core.rule.Level
 import net.akazakov.unitcast.parser.core.rule.LiteralMatch
 import net.akazakov.unitcast.parser.core.rule.LiteralPart
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
+import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.RulePart
+import net.akazakov.unitcast.parser.core.rule.SignPart
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 
 /**
  * The time between two moments, roles `from`, `to`, `until`, `between` and `and`.
@@ -21,6 +25,7 @@ import net.akazakov.unitcast.parser.core.token.Token
  * | `a to b`, `a until b` | b − a |
  * | `from a to b`, `from a until b` | b − a |
  * | `between a and b` | b − a |
+ * | `a - b`, two times of day without a zone, a before b | b − a |
  *
  * If both are times of day without a zone and b is before a, b is on the next day. Two equal times are no
  * time apart. Anything but moments, days and times of day is incompatible.
@@ -38,6 +43,10 @@ public object IntervalRule : ContextRule {
         listOf(
             infix(to),
             infix(until),
+            SignPart(Operator.Subtract) { context, left, right ->
+                context.moments.takeIf { it.isBareTime(left) && it.isBareTime(right) && left.isBefore(right) }
+                    ?.interval(left, right)
+            },
             LiteralPart(setOf(from, to, until)) { scope -> readPhrase(scope, from, listOf(to, until)) },
             LiteralPart(setOf(between, and)) { scope -> readPhrase(scope, between, listOf(and)) },
         )
@@ -46,6 +55,8 @@ public object IntervalRule : ContextRule {
         InfixPart(Trigger.Word(role), Level.Conversion, right = Level.Sum) { context, left, right ->
             context.moments.interval(left, right)
         }
+
+    private fun Operand.isBefore(other: Operand): Boolean = (node as TimeOfDay).time < (other.node as TimeOfDay).time
 
     /** A phrase that [opens] with one word and has one of the [middles] between its two moments. */
     private fun readPhrase(scope: LiteralScope, opens: WordRole, middles: List<WordRole>): List<LiteralMatch> {

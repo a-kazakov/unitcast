@@ -38,8 +38,11 @@ class ReadingsTest {
     @Test
     fun `the error is that of the first reading`() {
         assertFailures(Reason.IncompatibleUnits, "8 dax in blips" to "8 dax in blips")
-        // As a wet one it would be a valid rate, but nobody would expect that.
-        assertFailures(Reason.AmbiguousRate, "5 glims at 3 dax/glim" to "5 glims at 3 dax/glim")
+    }
+
+    @Test
+    fun `a price keeps the first reading if it fits`() {
+        assertMeanings("5 glims at 3 dax/glim" to "5 glims × 3 heavy daxes/glim")
     }
 
     @Test
@@ -147,4 +150,20 @@ class ReadingsTest {
             is ParseResult.Success -> InventedWorld.print(result.tree)
             is ParseResult.Failure -> result.error.reason.toString()
         }
+
+    @Test
+    fun `a unit before a number takes every number`() {
+        assertMeanings(
+            "¤2.5 milion" to "2,500,000 FRB",
+            "¤1 1/2" to "(1 + 1 ÷ 2) FRB",
+            "¤½" to "(1 ÷ 2) FRB",
+            "¤kvin" to "5 FRB",
+            "¤(2 + 3)" to "(2 + 3) FRB",
+            "¤squareroot(16)" to "squareroot(16) FRB",
+            "¤-5" to "−5 FRB",
+            "¤60/4 zorks" to "60 FRB ÷ 4 zorks",
+            "¤2.5 milion/zork" to "2,500,000 FRB/zork",
+            "5 glims - ¤0 / 1 frobling * 1 glim" to "5 glims − 0 FRB ÷ 1 frobling × 1 glim",
+        )
+    }
 }

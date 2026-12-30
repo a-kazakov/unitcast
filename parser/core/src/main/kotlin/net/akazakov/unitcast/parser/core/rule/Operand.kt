@@ -19,6 +19,8 @@ public class Operand(
     public val chain: List<Operand> = emptyList(),
     /** Whether the operand is in parentheses of its own. */
     public val isGrouped: Boolean = false,
+    /** Whether other readings of the same text come before this one. */
+    internal val isFallback: Boolean = false,
 ) {
     internal fun grouped(): Operand = Operand(node, type, isGrouped = true)
 
@@ -35,6 +37,11 @@ public sealed interface Outcome {
     public fun then(next: (Operand) -> Outcome): Outcome = when (this) {
         is Accepted -> next(operand)
         is Rejected -> this
+    }
+
+    /** The same result, but every other meaning that the same text has with other readings comes before it. */
+    public fun asFallback(): Outcome = then {
+        Accepted(Operand(it.node, it.type, isGrouped = it.isGrouped, isFallback = true))
     }
 
     public class Accepted(public val operand: Operand) : Outcome

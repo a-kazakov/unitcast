@@ -11,37 +11,33 @@ import net.akazakov.unitcast.parser.core.tree.Target
 /** Reads what follows a value to say how it has to be shown. */
 internal class ConversionReader(
     private val state: SearchState,
-    private val units: UnitReader,
+    units: UnitReader,
     private val parts: RuleParts,
     private val scopeAt: (Int) -> LiteralScope,
 ) {
     private val tokens = state.tokens
+    private val endings = Endings(state, units, parts)
+    private val unitTargets = UnitTargetReader(state, units, parts.unitJoins)
 
     /** The value [left], which starts at [start], converted into each target that follows it. */
     fun convert(start: Int, left: Candidate): List<Candidate> {
         val words = parts.conversions.mapNotNull { state.words.roleAt(left.end, it.role)?.end }
         val sign = listOf(left.end + 1).filter { tokens.isSymbol(left.end, ARROW) }
+        val named = (words + sign).distinct().flatMap { targetsAt(it) }.map { converted(start, left, it) }
         // A word that converts may also name a unit, but then the query is not finished yet.
-        val adjacent = if (words.isEmpty()) adjacentTargets(left) else emptyList()
-        return ((words + sign).distinct().flatMap { targetsAt(it) } + adjacent).map { target ->
-            state.budget.step()
-            converted(start, left, target)
-        }
+        val isAdjacent = named.isEmpty() && parts.hasAdjacentTargets && left.error == null
+        return if (isAdjacent) adjacent(start, left) else named
     }
 
-    /** The last unit of the query if it comes directly after a quantity of the same dimension. */
-    private fun adjacentTargets(left: Candidate): List<ScopeMatch<Target>> {
-        val type = left.value?.type?.takeIf { parts.hasAdjacentTargets && it.kind == ValueType.Kind.Quantity }
-        return if (type == null) {
-            emptyList()
-        } else {
-            units.unitsAt(left.end)
-                .filter { it.end >= tokens.size && it.value?.type?.dimension == type.dimension }
-                .mapNotNull { unit -> unit.value?.toTarget()?.let { good(unit.end, it, unit.evidence) } }
-        }
-    }
+    /** The value converted into a target that ends the query directly after it, if that is possible. */
+    private fun adjacent(start: Int, left: Candidate): List<Candidate> = targetsAfter(left.end, isAdjacent = true)
+        .filterNot { it.value is Target.Unit && endings.endsWithNumber(left) }
+        .filter { it.end >= tokens.size && it.error == null }
+        .map { converted(start, left, it) }
+        .filter { it.error == null }
 
     private fun converted(start: Int, left: Candidate, right: ScopeMatch<Target>): Candidate {
+        state.budget.step()
         val evidence = left.evidence + right.evidence
         val value = left.value
         val target = right.value
@@ -55,13 +51,18 @@ internal class ConversionReader(
 
     private fun targetsAt(start: Int): List<ScopeMatch<Target>> {
         if (start >= tokens.size) return listOf(broken(tokens.size, state.incomplete, Evidence.None))
-        val inUnits = units.unitsAt(start).map { unit ->
+        return targetsAfter(start).also { if (it.isEmpty()) state.stopAt(start) }
+    }
+
+    private fun targetsAfter(start: Int, isAdjacent: Boolean = false): List<ScopeMatch<Target>> {
+        val inUnits = unitTargets.targetsAt(start).map { unit ->
             val target = unit.value?.toTarget()
             val error = unit.error ?: state.failure(Reason.Syntax, start, unit.end).takeIf { target == null }
             ScopeMatch<Target>(unit.end, target, error, unit.evidence)
         }
         val scope = scopeAt(start)
-        val inOtherForms = parts.targets.flatMap { it.read(scope) }.map { match ->
+        val usable = parts.targets.filterNot { isAdjacent && it.needsWord }
+        val inOtherForms = usable.flatMap { it.read(scope) }.map { match ->
             when (match) {
                 is TargetMatch.Found -> good(match.end, match.target, Evidence.None)
 
@@ -69,6 +70,6 @@ internal class ConversionReader(
                     broken(match.end, state.failure(match.reason, start, match.end), Evidence.None)
             }
         }
-        return (inUnits + inOtherForms).also { if (it.isEmpty()) state.stopAt(start) }
+        return inUnits + inOtherForms
     }
 }

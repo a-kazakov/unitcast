@@ -8,6 +8,7 @@ import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import java.math.BigDecimal
+import java.math.BigInteger
 
 /**
  * All units and currencies. The data is in `units.txt` and `currencies.txt`; it is read once, on the first use,
@@ -15,11 +16,18 @@ import java.math.BigDecimal
  */
 public object UnitData {
     private val file = UnitFile(readData("units.txt"))
-    private val built = CatalogBuilder(file, CurrencyFile(readData("currencies.txt")))
+    private val currencies = CurrencyFile(readData("currencies.txt"))
+    private val built = CatalogBuilder(file, currencies)
 
     /** What the parser needs to know. */
     public val catalog: UnitCatalog =
-        UnitCatalog(built.spellings, duration = unit("second").dimension, angle = unit("radian"))
+        UnitCatalog(built.spellings, clock = unit("hour"), angle = unit("radian"))
+
+    /** The codes of the currencies without which exchange rates are not complete. */
+    public val mainCurrencies: List<String> get() = currencies.main
+
+    private val shiftedDimensions: Set<Dimension> =
+        definitions.filter { it.scale.shift.sign != 0 }.map { it.unit.dimension }.toSet()
 
     private val shownForms: Map<String, String> =
         file.compounds.flatMap { line ->
@@ -38,14 +46,23 @@ public object UnitData {
     internal val spellings get() = built.spellings
 
     /** What is known about a [unit] of the [catalog]. */
-    public fun definitionOf(unit: CatalogUnit): UnitDefinition = built.definitions.getValue(unit.id)
+    public fun definitionOf(unit: CatalogUnit): UnitDefinition = definitionOf(unit.id)
+
+    private fun definitionOf(id: String): UnitDefinition =
+        built.definitions[id] ?: multipleOf(id.substringBefore(' '), built.definitions.getValue(id.substringAfter(' ')))
 
     /** The first unit that is this many days long on average, or `null`. */
     public fun averageOf(days: BigDecimal): Average? =
         definitions.firstNotNullOfOrNull { definition -> definition.average?.takeIf { it.days.compareTo(days) == 0 } }
 
+    /**
+     * Whether nothing of this [dimension] can be below zero in its base unit. If a scale of it starts elsewhere, as °C
+     * does, the scale of the base unit starts where the thing itself does.
+     */
+    public fun hasAbsoluteZero(dimension: Dimension): Boolean = dimension in shiftedDimensions
+
     /** The unit with this [id]. Throws [NoSuchElementException] if there is none. */
-    public fun unit(id: String): CatalogUnit = built.definitions.getValue(id).unit
+    public fun unit(id: String): CatalogUnit = definitionOf(id).unit
 
     /**
      * Reads what [key] writes, such as `mile/hour`, `foot^3/minute` or `/day`. The factors never come from a query.
@@ -91,4 +108,17 @@ public fun UnitExpression.key(): String {
     val above = exponents.filterValues { it > 0 }.map { (id, exponent) -> text(id, exponent) }
     val below = exponents.filterValues { it < 0 }.map { (id, exponent) -> "/" + text(id, -exponent) }
     return above.joinToString("*") + below.joinToString("")
+}
+
+/** This many of a unit as one, see [CatalogUnit.times]. */
+private fun multipleOf(text: String, one: UnitDefinition): UnitDefinition {
+    val count = text.toBigInteger()
+    val name = "$text ${one.symbol.many}"
+    return UnitDefinition(
+        one.unit.times(count),
+        UnitSymbol(name, name),
+        Scale(one.scale.factor * Fraction.of(count, BigInteger.ONE), Fraction.Zero, one.scale.currency),
+        one.traits.copy(days = null, months = null),
+        one.average?.let { Average(it.days * BigDecimal(count), it.divisor.times(count), it.target.times(count)) },
+    )
 }

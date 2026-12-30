@@ -23,7 +23,7 @@ public object NumeralBaseRule : ContextRule {
 
     override val id: String = "numeral-base"
 
-    override val parts: List<RulePart> = listOf(TargetPart(setOf(radix, base), ::readTargets))
+    override val parts: List<RulePart> = listOf(TargetPart(setOf(radix, base), read = ::readTargets))
 
     private fun readTargets(scope: LiteralScope): List<TargetMatch> {
         val named = scope.roleAt(scope.start, radix)

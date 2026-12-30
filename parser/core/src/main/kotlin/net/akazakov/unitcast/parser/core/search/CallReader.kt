@@ -34,7 +34,7 @@ internal class CallReader(
     fun callsAt(start: Int): List<Candidate> {
         val name = state.words.functionAt(start) ?: return emptyList()
         val calls = mutableListOf<Candidate>()
-        val open = CandidateTable<Arguments> { it.key }
+        val open = CandidateTable<Arguments>({ it.key })
         open.add(good(name.end + 1, Arguments(emptyList()), Evidence.None))
         open.forEachByEnd { arguments ->
             for (next in source.expressions(Level.Conversion, arguments.end)) {

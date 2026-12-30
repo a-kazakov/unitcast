@@ -19,11 +19,10 @@ import net.akazakov.unitcast.units.key
 /** Above this price in dollars, a currency is precious. */
 private val preciousFrom = Fraction.of(100)
 private val nowhere = Span(0, 0)
-private val radian = UnitData.unit("radian")
 
-/** An inverse trigonometric function returns radians, but people calculate with them as with plain numbers. */
+/** An inverse trigonometric function returns the angle of the catalog, which people use as a number. */
 private val UnitExpression.isRadian: Boolean
-    get() = factors.size == 1 && factors.all { it.unit == radian && it.exponent == 1 }
+    get() = factors.size == 1 && factors.all { it.unit == UnitData.catalog.angle && it.exponent == 1 }
 
 /** Writes answers as text in one [locale]. */
 internal class AnswerText(

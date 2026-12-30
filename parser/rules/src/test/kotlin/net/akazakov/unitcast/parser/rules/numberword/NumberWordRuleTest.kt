@@ -86,7 +86,6 @@ class NumberWordRuleTest {
         assertFailures(
             Reason.Syntax,
             "tri punkto" to "punkto",
-            "sento and" to "and",
             "a unu" to "a",
         )
     }
@@ -96,6 +95,24 @@ class NumberWordRuleTest {
         assertMeanings(
             "dudek - tri" to "20 − 3",
             "kvin-tri" to "5 − 3",
+        )
+    }
+
+    @Test
+    fun `a part of a multiple`() {
+        assertMeanings(
+            "duono a milion" to "1 ÷ 2 × 1,000,000",
+            "a triono milion blips" to "(1 ÷ 3 × 1,000,000) blips",
+            "du and a duono milion" to "(2 + 1 ÷ 2) × 1,000,000",
+            "duono a doz blips" to "(1 ÷ 2 × 12) blips",
+        )
+    }
+
+    @Test
+    fun `a part after digits`() {
+        assertMeanings(
+            "2 and a duono blips" to "(2 + 1 ÷ 2) blips",
+            "3 mylo and a duono" to "3000 + 1 ÷ 2",
         )
     }
 }

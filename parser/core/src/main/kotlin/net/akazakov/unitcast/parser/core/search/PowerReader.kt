@@ -13,6 +13,7 @@ import net.akazakov.unitcast.parser.core.token.WordUse
 import net.akazakov.unitcast.parser.core.tree.Factorial
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 
 /** Reads the tightest level: a primary with its exponent, its unit and the words that belong to it. */
@@ -28,7 +29,7 @@ internal class PowerReader(
 
     /** A unit attaches after the exponent, so `2^3 blips` is eight of them. */
     fun values(start: Int): List<Candidate> {
-        val table = operandTable()
+        val table = neighbourTable()
         for (base in powersAt(start)) {
             table.add(base)
             val operand = base.value
@@ -115,4 +116,12 @@ internal class PowerReader(
 }
 
 /** Collects values; those with the same end and type are interchangeable for the rest of the query. */
-internal fun operandTable(): CandidateTable<Operand> = CandidateTable { it.type }
+internal fun operandTable(): CandidateTable<Operand> = CandidateTable({ it.type })
+
+/** Collects values that a neighbour may still continue, for which the standard of a unit matters. */
+internal fun neighbourTable(): CandidateTable<Operand> =
+    CandidateTable({ it.type }, detail = { (it.node as? Quantity)?.unit?.standard })
+
+/** What the size of a unit that no other one multiplies depends on. */
+internal val UnitExpression.standard: String?
+    get() = factors.first().unit.standard.takeIf { factors.drop(1).all { it.exponent < 0 } }

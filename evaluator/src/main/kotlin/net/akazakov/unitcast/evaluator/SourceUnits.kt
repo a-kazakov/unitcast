@@ -31,11 +31,12 @@ internal fun unitOfProduct(left: Measure, right: Measure, exponent: Int, dimensi
 }
 
 /**
- * Combines units of the same dimension into the first of them. If one of the rest alone has the [dimension] of the
- * result, it is enough: a distance divided by a speed is shown in hours, and not in miles for each mile an hour.
+ * Combines equal units, and then units of the same dimension into the first of them. If one of the rest alone has
+ * the [dimension] of the result, it is enough: a distance divided by a speed is shown in hours, and not in miles for
+ * each mile an hour.
  */
 private fun simplified(factors: List<UnitFactor>, dimension: Dimension): UnitExpression? {
-    val merged = factors.fold(emptyList(), ::merge)
+    val merged = factors.merged { first, second -> first.unit == second.unit }.merged(UnitFactor::isLike)
     val single = merged.singleOrNull {
         !it.unit.dimension.isNone && UnitExpression(listOf(it)).dimension() == dimension
     }?.takeUnless { countsTurns(it, merged - it) }
@@ -63,22 +64,22 @@ private fun countsTurns(single: UnitFactor, others: List<UnitFactor>): Boolean {
 
 private val UnitFactor.turning: Turning? get() = UnitExpression(listOf(this)).turning()
 
-private fun merge(factors: List<UnitFactor>, next: UnitFactor): List<UnitFactor> {
-    val same = factors.find { factor ->
-        val isSameKind = if (next.unit.dimension.isNone) {
-            next.turning == Turning.Angle && factor.turning == Turning.Angle
-        } else {
-            factor.unit.dimension == next.unit.dimension
-        }
-        factor.unit == next.unit || isSameKind
-    }
-    val exponent = (same?.exponent ?: 0) + next.exponent
-    return when {
-        same == null -> factors + next
-        exponent == 0 -> factors - same
-        else -> factors.map { if (it === same) it.copy(exponent = exponent) else it }
-    }
+private fun UnitFactor.isLike(other: UnitFactor): Boolean = when {
+    unit == other.unit -> true
+    unit.dimension.isNone -> turning == Turning.Angle && other.turning == Turning.Angle
+    else -> unit.dimension == other.unit.dimension
 }
+
+private fun List<UnitFactor>.merged(areAlike: (UnitFactor, UnitFactor) -> Boolean): List<UnitFactor> =
+    fold(emptyList()) { factors, next ->
+        val same = factors.find { areAlike(it, next) }
+        val exponent = (same?.exponent ?: 0) + next.exponent
+        when {
+            same == null -> factors + next
+            exponent == 0 -> factors - same
+            else -> factors.map { if (it === same) it.copy(exponent = exponent) else it }
+        }
+    }
 
 /** The unit with all exponents multiplied, or `null` if one of them is not a whole number any more. */
 internal fun UnitExpression.raisedTo(power: Fraction): UnitExpression? {

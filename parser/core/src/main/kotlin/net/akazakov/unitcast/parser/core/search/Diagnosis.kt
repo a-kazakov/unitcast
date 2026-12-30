@@ -23,20 +23,13 @@ internal class Diagnosis(private val state: SearchState, private val search: Sea
     fun verdict(): Verdict {
         val (whole, partial) = search.expressions(Level.Conversion, 0).partition { it.end >= tokens.size }
         partial.forEach { state.stopAt(it.end) }
-        val best = whole.filter { it.isDecisive }.minByOrNull { it.evidence.cost }
-        val error = best?.error ?: errorOf(whole)
-        return if (best == null || best.value == null) {
-            Verdict(tree = null, error, chosen = BitSet(), alive = BitSet())
+        val best = whole.filter { it.error == null }.minByOrNull { it.evidence.cost }
+        return if (best == null) {
+            Verdict(tree = null, errorOf(whole), chosen = BitSet(), alive = BitSet())
         } else {
             success(best, whole)
         }
     }
-
-    /**
-     * An ambiguous rate competes with the good candidates by cost. Otherwise a reading that nobody meant
-     * would silently win over it.
-     */
-    private val Candidate.isDecisive: Boolean get() = error == null || error.reason == Reason.AmbiguousRate
 
     private fun success(best: Candidate, whole: List<Candidate>): Verdict {
         val operand = state.context.moments.anchor(checkNotNull(best.value))

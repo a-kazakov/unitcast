@@ -41,10 +41,10 @@ class PreferencesTest {
     }
 
     @Test
-    fun `the region is stronger than a preference`() {
+    fun `a preference is stronger than the region`() {
         listOf(
-            Triple("\$100 in EUR", "CAD", "100 USD → EUR"),
-            Triple("5 gal in liters", "imperial-gallon", "5 US gallons → liters"),
+            Triple("\$100 in EUR", "AUD", "100 AUD → EUR"),
+            Triple("5 gal in liters", "imperial-gallon", "5 imperial gallons → liters"),
         ).forEach { (query, used, line) -> assertEquals(line, answer(query, listOf(used))?.parsed?.text) }
     }
 

@@ -20,7 +20,6 @@ class NumeralBaseRuleTest {
         assertFailures(
             Reason.IncompatibleUnits,
             "3 blips in dozenal" to "3 blips in dozenal",
-            "5% in base 7" to "5% in base 7",
             "now in dozenal" to "now in dozenal",
         )
     }
@@ -40,6 +39,13 @@ class NumeralBaseRuleTest {
         assertFailures(
             Reason.Syntax,
             "100 in base" to "base",
+        )
+    }
+
+    @Test
+    fun `a percentage is a number`() {
+        assertMeanings(
+            "5% in base 7" to "5% → base 7",
         )
     }
 }

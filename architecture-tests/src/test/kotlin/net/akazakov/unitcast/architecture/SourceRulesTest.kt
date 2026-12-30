@@ -6,8 +6,12 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 
+/** The file with the settings of the user. */
+private val fileNames = setOf("user")
+
 class SourceRulesTest {
-    private val parser = File(System.getProperty("unitcast.rootDirectory")).resolve("parser")
+    private val root = File(System.getProperty("unitcast.rootDirectory"))
+    private val parser = root.resolve("parser")
     private val core = parser.resolve("core")
     private val rules = parser.resolve("rules")
     private val vocabularies = dataModules.associateWith { vocabulariesOf(it, productionClasses, ROOT_PACKAGE) }
@@ -25,6 +29,29 @@ class SourceRulesTest {
         val found = violationsIn(parser, sources(parser), forbidden::inFile)
 
         assertEquals(emptyMap<String, List<String>>(), found)
+    }
+
+    /** The data marks what each unit is good for. Code that names one works only for that one. */
+    @Test
+    fun `no module but those with the data names a unit or a currency`() {
+        val modules = modulePolicies.keys - dataModules
+        val found = modules.associateWith { module ->
+            val directory = root.resolve(module.trim(':').replace(':', '/'))
+            val files = mainSources(directory).filter { it.extension == "kt" }
+            violationsIn(directory, files) { _, content -> forbidden.inLiterals(content) - fileNames }
+        }
+
+        assertEquals(emptyMap<String, Any>(), found.filterValues { it.isNotEmpty() })
+    }
+
+    @Test
+    fun `violation - code that names a unit or a currency`() {
+        assertEquals(listOf("USD"), forbidden.inLiterals("""private val base = "USD" // the base"""))
+        assertEquals(listOf("kelvin"), forbidden.inLiterals("""val coldest = unit("kelvin")"""))
+        assertEquals(listOf("$"), forbidden.inLiterals("""if (text.startsWith('$')) return"""))
+        assertEquals(listOf("mile/hour"), forbidden.inLiterals("""UnitData.expression("mile/hour")"""))
+        assertEquals(emptyList<String>(), forbidden.inLiterals("/** 5 km + 3 km is 8 km. */ val sum = 8 // km"))
+        assertEquals(emptyList<String>(), forbidden.inLiterals("""error("no such time of day")"""))
     }
 
     @Test

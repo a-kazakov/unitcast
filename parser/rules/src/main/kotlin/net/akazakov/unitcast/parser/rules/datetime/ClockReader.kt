@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.rules.datetime
 
 import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.WordMatch
 import net.akazakov.unitcast.parser.core.token.Token
@@ -12,29 +13,44 @@ internal class ClockMatch(
     val end: Int,
     private val hours: Int,
     private val minutes: Int,
-    private val seconds: BigDecimal,
+    /** `null` if there are only two numbers. */
+    private val seconds: BigDecimal?,
     /** Hours that the half of the day adds, or `null` if the clock has 24 hours. */
     private val offset: Int?,
 ) {
     /** Whether the digits can also be a duration. */
     val isDuration: Boolean get() = offset == null
 
-    private val isWithinHour: Boolean get() = minutes < SIXTY && seconds < SIXTY.toBigDecimal()
+    private val isWithinHour: Boolean get() = minutes < SIXTY && (seconds ?: BigDecimal.ZERO) < SIXTY.toBigDecimal()
 
     /** Without a fraction of the second; `null` if no clock shows this. */
     val time: LocalTime?
         get() {
             val isPossible = isWithinHour && if (offset == null) hours < HOURS else hours in 1..HOURS / 2
             val hour = if (offset == null) hours else hours % (HOURS / 2) + offset
-            return if (isPossible) LocalTime.of(hour, minutes, seconds.toInt()) else null
+            return if (isPossible) LocalTime.of(hour, minutes, seconds?.toInt() ?: 0) else null
         }
 
     /** The number of the first part, with the others as sixtieths; `null` if they are sixty or more. */
     val sixtieths: Fraction?
         get() {
-            val rest = Fraction.of(minutes, SIXTY) + Fraction.of(seconds) / Fraction.of(SIXTY * SIXTY)
+            val rest =
+                Fraction.of(minutes, SIXTY) + Fraction.of(seconds ?: BigDecimal.ZERO) / Fraction.of(SIXTY * SIXTY)
             return if (isWithinHour) Fraction.of(hours) + rest else null
         }
+
+    /**
+     * The numbers of a duration, the first of which has the [largest] unit and each following one a part of the one
+     * before
+     * it; `null` if there is no such duration. Two numbers begin with the second unit if the first one is more than a
+     * day or if [isShort].
+     */
+    fun duration(largest: CatalogUnit, isShort: Boolean): List<Pair<BigDecimal, CatalogUnit>>? {
+        val numbers = listOfNotNull(hours.toBigDecimal(), minutes.toBigDecimal(), seconds)
+        val first = if (seconds == null && (isShort || hours >= HOURS)) largest.part else largest
+        val units = generateSequence(first) { it.part }.take(numbers.size).toList()
+        return numbers.zip(units).takeIf { isWithinHour && units.size == numbers.size }
+    }
 
     private companion object {
         const val SIXTY = 60
@@ -55,7 +71,7 @@ internal class ClockReader(private val scope: LiteralScope) {
         return if (hours == null || (minutes == null && half == null)) {
             null
         } else {
-            ClockMatch(half?.end ?: end, hours, minutes ?: 0, seconds ?: BigDecimal.ZERO, half?.value)
+            ClockMatch(half?.end ?: end, hours, minutes ?: 0, seconds, half?.value)
         }
     }
 

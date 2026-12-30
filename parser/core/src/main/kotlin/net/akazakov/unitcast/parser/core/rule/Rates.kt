@@ -1,23 +1,100 @@
 package net.akazakov.unitcast.parser.core.rule
 
+import net.akazakov.unitcast.parser.core.tree.Binary
+import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.PerUnit
+import net.akazakov.unitcast.parser.core.tree.Quantity
+import net.akazakov.unitcast.parser.core.tree.UnitExpression
+import net.akazakov.unitcast.parser.core.tree.foldedOrNull
+import net.akazakov.unitcast.parser.core.tree.unitFactors
+import net.akazakov.unitcast.parser.core.tree.writtenFactors
+
+/** A longer number after a slash is not looked at. */
+private const val MAX_DIVISOR_DIGITS = 1000
+
 /** Whether [divisor] matches a denominator that is written in the text of [value]. */
 public fun Algebra.cancels(value: Operand, divisor: Operand): Boolean =
     divisor.type.kind == ValueType.Kind.Quantity && divisor.type.dimension in value.type.denominators
 
-/** Whether [divisor] matches a denominator of [value], written or only implied by its unit. */
-public fun Algebra.cancelsRate(value: Operand, divisor: Operand): Boolean {
-    val implied = value.type.impliedRate?.denominator
-    return cancels(value, divisor) ||
-        (divisor.type.kind == ValueType.Kind.Quantity && divisor.type.dimension == implied)
+/**
+ * What the rate on one side amounts to over the other side, or else [value] divided by [duration]. A reading in
+ * which the value is the rate comes before the others: `5/blip` for `3 z` are three blips if `z` can mean blips.
+ */
+public fun Algebra.spread(value: Operand, duration: Operand): Outcome = when {
+    value.isRateFor(duration) -> multiply(value, duration)
+    duration.isRateFor(value) -> multiply(value, duration).asFallback()
+    else -> divide(value, duration).asFallback()
 }
 
-/** What a rate amounts to over [duration], or else [value] divided by it. */
-public fun Algebra.spread(value: Operand, duration: Operand): Outcome =
-    if (cancelsRate(value, duration)) multiply(value, duration) else divide(value, duration)
+/** Whether a denominator of this rate, written or implied by its unit, is the [amount] or a factor of it. */
+public fun Operand.isRateFor(amount: Operand): Boolean {
+    val below = type.denominators + listOfNotNull(type.impliedRate?.denominator)
+    // Of two rates of one kind, one is a multiple of the other.
+    val factors = if (amount.type.dimension == type.dimension) emptyList() else amount.type.numerators
+    return amount.type.kind == ValueType.Kind.Quantity && (factors + amount.type.dimension).any { it in below }
+}
 
-/** Multiplies if [divisor] cancels a written denominator of [value], and divides otherwise. */
+/** Multiplies if a reading of [divisor] cancels a written denominator of [value], and divides otherwise. */
 public fun Algebra.cancelOrDivide(value: Operand, divisor: Operand): Outcome = when {
     value.type.isMoment || divisor.type.kind != ValueType.Kind.Quantity -> incompatible
     cancels(value, divisor) -> multiply(value, divisor)
-    else -> divide(value, divisor)
+    else -> divide(value, divisor).asFallback()
+}
+
+/**
+ * Whether this is a rate that the [amount] uses as a whole: `5/blip`, `5 zorks / 3 blips` or `5 zorks / 12`. A word
+ * between the two must not take only the part before the slash. The amount is what the rate is for, or else it leaves
+ * at most the last divisor of the rate: `8 zorks` at `5 zorks / 3 blips`, but not `8 zorks` at
+ * `5 zorks/blip / 2 whirls`, which divides the answer. An amount that cancels something on the left side after the rate
+ * is separate from it as well: `8 zorks/whirl` at `5 blips/zork` for `2 whirls`.
+ */
+public fun Operand.isWholeRateFor(amount: Operand): Boolean {
+    val rate = node
+    val rest = type.denominators.toMutableList().apply { amount.type.denominators.forEach(::remove) }
+    return when {
+        rate is Binary && (rate.operator != Operator.Divide || goesOnAfterRate(rate, amount)) -> false
+
+        rate is Binary && rate.right.foldedOrNull(MAX_DIVISOR_DIGITS) != null -> rest.isEmpty() &&
+            type.impliedRate == null
+
+        rate is Binary || rate is Quantity || rate is PerUnit ->
+            (type.denominators.isNotEmpty() && rest.size <= 1) || isRateFor(amount)
+
+        else -> false
+    }
+}
+
+/** Whether a factor follows a rate in this [rate], or a divisor that cancels a denominator of the [amount]. */
+private fun Operand.goesOnAfterRate(rate: Binary, amount: Operand): Boolean {
+    var rest = type.denominators
+    return generateSequence(rate) { it.left as? Binary }.any { step ->
+        val before = UnitExpression(step.left.writtenFactors()).valueType().denominators
+        // The difference of two times of day has no written unit.
+        val divisor = UnitExpression(step.right.writtenFactors()).valueType().numerators
+            .ifEmpty { rest.toMutableList().apply { before.forEach(::remove) } }
+        rest = before
+        before.isNotEmpty() &&
+            (step.operator == Operator.Multiply || divisor.any { it in amount.type.denominators })
+    }
+}
+
+/** The sides of a rate. */
+public enum class RateSide { Above, Below }
+
+/** The side of the [rate] that is written in the unit of this amount, first in the denominator, or `null`. */
+public fun Operand.sideOf(rate: Operand): RateSide? {
+    val unit = node.unitFactors().singleOrNull()?.unit
+    val exponents = rate.node.writtenFactors().filter { it.unit == unit }.map { it.exponent }
+    return when {
+        exponents.any { it < 0 } -> RateSide.Below
+        exponents.any { it > 0 } -> RateSide.Above
+        else -> null
+    }
+}
+
+/** An [amount] for one of the unit in which the text writes [value], or `null` if it writes none. */
+public fun Algebra.perUnitOf(value: Operand, amount: Operand): Outcome? {
+    val unit = value.node.unitFactors()
+    val divisors = UnitExpression(unit.map { it.copy(exponent = -it.exponent) })
+    return if (unit.isEmpty() || unit.any { it.exponent < 0 }) null else perUnit(amount, divisors)
 }

@@ -18,8 +18,8 @@ import java.math.BigDecimal
  * Fractions and mixed numbers, without any word: `1/2`, `½`, `1 1/2` and `1½`.
  *
  * - The parts of a fraction are whole numbers around a slash without spaces.
- * - A whole number, a space and a fraction smaller than one is their sum. A fraction with the denominator zero
- *   counts too, so the division by zero is found later.
+ * - A whole number, a space or the word `and`, and a fraction smaller than one is their sum. A fraction with the
+ *   denominator zero counts too, so the division by zero is found later.
  * - `a/b` stays a division if one of its numbers goes with something else first: after `/` or `^`, even with
  *   a sign between them, and before `/` without a space, `^`, `!` or `(`. After `/` and a space it is still a
  *   fraction if a word follows it that is not an operator.
@@ -31,10 +31,11 @@ import java.math.BigDecimal
  */
 public object MixedNumberRule : ContextRule {
     private val percent = WordRole("percent")
+    private val and = WordRole("and")
 
     override val id: String = "mixed"
 
-    override val parts: List<RulePart> = listOf(LiteralPart(setOf(percent), ::readNumbers))
+    override val parts: List<RulePart> = listOf(LiteralPart(setOf(percent, and), ::readNumbers))
 
     private class Part(val end: Int, val numerator: BigDecimal, val denominator: BigDecimal)
 
@@ -49,14 +50,15 @@ public object MixedNumberRule : ContextRule {
 
     private fun readMixed(scope: LiteralScope): LiteralMatch? {
         val whole = scope.wholeAt(scope.start)
-        val next = scope.token(scope.start + 1)
+        val index = scope.roleAt(scope.start + 1, and)?.end ?: (scope.start + 1)
+        val next = scope.token(index)
         val isApart = next is Token.VulgarFraction || next.spaceBefore
-        val part = partAt(scope, scope.start + 1)?.takeIf { isApart && it.isBelowOne() && !isInChain(scope, it.end) }
+        val part = partAt(scope, index)?.takeIf { isApart && it.isBelowOne() && !isInChain(scope, it.end) }
         return if (whole == null || part == null) {
             null
         } else {
             val number = Operand(NumberLiteral(whole.value, whole.digits, whole.span), ValueType.Number)
-            LiteralMatch(part.end, divide(scope, scope.start + 1, part).then { scope.context.algebra.add(number, it) })
+            LiteralMatch(part.end, divide(scope, index, part).then { scope.context.algebra.add(number, it) })
         }
     }
 

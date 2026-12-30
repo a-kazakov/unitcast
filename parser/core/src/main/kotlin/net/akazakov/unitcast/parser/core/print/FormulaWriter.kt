@@ -99,7 +99,8 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
         text.append(node.operator.sign)
         // A sign directly after another sign would be hard to read, and a unit after a slash would divide everything.
         val needsGroup = node.right.binding == Binding.Sign ||
-            (node.operator == Operator.Divide && (node.right is PerUnit || node.right.isNumberPerUnit))
+            node.right is PerUnit ||
+            (node.operator == Operator.Divide && node.right.isNumberPerUnit)
         if (needsGroup) writeGroup(node.right) else writeAtLeast(tighter, node.right)
     }
 

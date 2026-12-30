@@ -98,4 +98,16 @@ class PerRuleTest {
         assertFailures(Reason.Syntax, "gribble per FRB" to "gribble")
         assertMeanings("FRB per gribble" to "1000 FRB → FRB")
     }
+
+    @Test
+    fun `a slash between two units at the beginning`() {
+        assertMeanings(
+            "bloops/blip" to "1 blip → bloops",
+            "bloop / blip" to "1 blip → bloops",
+        )
+        assertFailures(
+            Reason.Syntax,
+            "bloops/zork" to "bloops",
+        )
+    }
 }

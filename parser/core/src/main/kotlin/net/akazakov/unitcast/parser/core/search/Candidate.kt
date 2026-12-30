@@ -23,13 +23,14 @@ internal fun worstOf(first: ScopeMatch<*>, second: ScopeMatch<*>): ParseError? =
  *
  * Of two candidates with the same end and the same [typeOf] only the cheaper one stays, together with the
  * readings of both. The number of candidates therefore does not grow with the number of combinations.
+ * Where a [detail] still matters, it has to be the same as well.
  */
-internal class CandidateTable<T : Any>(private val typeOf: (T) -> Any) {
+internal class CandidateTable<T : Any>(private val typeOf: (T) -> Any, private val detail: (T) -> Any? = { null }) {
     private val byEnd = TreeMap<Int, LinkedHashMap<Any, ScopeMatch<T>>>()
 
     fun add(candidate: ScopeMatch<T>) {
         val value = candidate.value
-        val key = if (value != null) typeOf(value) else checkNotNull(candidate.error).reason
+        val key = if (value != null) typeOf(value) to detail(value) else checkNotNull(candidate.error).reason
         val sameEnd = byEnd.getOrPut(candidate.end) { LinkedHashMap() }
         val known = sameEnd[key]
         sameEnd[key] =
@@ -42,13 +43,16 @@ internal class CandidateTable<T : Any>(private val typeOf: (T) -> Any) {
 
     /**
      * Calls [action] for every candidate, those that end first come first. It may add candidates with a later
-     * end. Of the good ones with one end only the cheapest are used, the others are dropped.
+     * end. Of the good ones with one end only those of the cheapest types are used, the others are dropped.
      */
-    fun forEachByEnd(action: (ScopeMatch<T>) -> Unit) {
+    fun forEachByEnd(action: (ScopeMatch<T>) -> Unit): Unit = forEachEnd { it.forEach(action) }
+
+    /** As [forEachByEnd], for all candidates with one end together. */
+    fun forEachEnd(action: (List<ScopeMatch<T>>) -> Unit) {
         var end = byEnd.firstEntry()?.key
         while (end != null) {
             prune(byEnd.getValue(end))
-            byEnd.getValue(end).values.toList().sortedBy { it.evidence.cost }.forEach(action)
+            action(byEnd.getValue(end).values.sortedBy { it.evidence.cost })
             end = byEnd.higherKey(end)
         }
     }
@@ -56,11 +60,9 @@ internal class CandidateTable<T : Any>(private val typeOf: (T) -> Any) {
     fun toList(): List<ScopeMatch<T>> = byEnd.values.flatMap { it.values }
 
     private fun prune(sameEnd: LinkedHashMap<Any, ScopeMatch<T>>) {
-        sameEnd.entries
-            .filter { it.value.error == null }
-            .sortedBy { it.value.evidence.cost }
-            .drop(Limits.CANDIDATES)
-            .forEach { sameEnd.remove(it.key) }
+        val good = sameEnd.entries.filter { it.value.error == null }.sortedBy { it.value.evidence.cost }
+        val types = good.groupBy { typeOf(checkNotNull(it.value.value)) }.values
+        types.drop(Limits.CANDIDATES).flatten().forEach { sameEnd.remove(it.key) }
     }
 
     private fun ScopeMatch<T>.with(evidence: Evidence) = ScopeMatch(end, value, error, evidence)

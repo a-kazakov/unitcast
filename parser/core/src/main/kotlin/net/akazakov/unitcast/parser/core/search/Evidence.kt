@@ -55,8 +55,7 @@ internal val Reason.precedence: Int
         Reason.TooComplex -> 1
         Reason.Incomplete -> 2
         Reason.InvalidNumber -> 3
-        Reason.AmbiguousRate -> 4
-        Reason.Syntax -> 5
-        Reason.MissingOperator -> 6
-        Reason.IncompatibleUnits -> 7
+        Reason.Syntax -> 4
+        Reason.MissingOperator -> 5
+        Reason.IncompatibleUnits -> 6
     }

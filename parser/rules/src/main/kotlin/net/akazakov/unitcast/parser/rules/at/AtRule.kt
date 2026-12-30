@@ -8,12 +8,17 @@ import net.akazakov.unitcast.parser.core.rule.InfixPart
 import net.akazakov.unitcast.parser.core.rule.Level
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
+import net.akazakov.unitcast.parser.core.rule.RateSide
 import net.akazakov.unitcast.parser.core.rule.RuleContext
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.rule.isWholeRateFor
+import net.akazakov.unitcast.parser.core.rule.perUnitOf
+import net.akazakov.unitcast.parser.core.rule.sideOf
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
+import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 
 /**
@@ -28,11 +33,17 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
  * |---|---|
  * | the denominator of the rate | multiplied |
  * | the numerator of the rate | divided |
- * | both | ambiguous rate |
+ * | both | as for the side that is written in the same unit, the denominator first, or else incompatible |
+ * | neither, but a factor of the left side does | the same with this factor |
  * | neither | incompatible |
  *
  * A side of a rate matches with one of its written parts or with all of them together. A unit that implies a
- * rate, but is not written as one, is a rate too. Anything without a unit on either side is incompatible.
+ * rate, but is not written as one, is a rate too. A quantity that is not written as a rate and
+ * does not match is for one of the unit on the left, or for one if there is no unit; a reading that matches goes
+ * first. A right side without a unit is incompatible.
+ *
+ * The rate may be for an amount: `at 5 bloops / 3 blips`. The word takes the factor on its left, or the whole sum if
+ * only that has the right dimension.
  */
 public object AtRule : ContextRule {
     private val at = WordRole("at")
@@ -44,10 +55,20 @@ public object AtRule : ContextRule {
             InfixPart(Trigger.Word(at), Level.Join, right = Level.Power) { context, left, right ->
                 joinDayAndTime(context, left, right)
             },
-            InfixPart(Trigger.Word(at), Level.Product, right = Level.Phrase) { context, left, right ->
-                applyRate(context, left, right)
-            },
+            wholeRate(Level.Product),
+            wholeRate(Level.Conversion),
+            rate(Level.Product, Level.Phrase),
+            rate(Level.Conversion, Level.Sum),
         )
+
+    private fun wholeRate(level: Level): RulePart =
+        InfixPart(Trigger.Word(at), level, right = Level.Product, isWhole = true, combine = ::applyWholeRate)
+
+    private fun rate(level: Level, right: Level): RulePart =
+        InfixPart(Trigger.Word(at), level, right) { context, left, amount ->
+            val outcome = applyRate(context, left, amount)
+            if (amount.isRate) outcome else outcome.asFallback()
+        }
 
     private fun joinDayAndTime(context: RuleContext, left: Operand, right: Operand): Outcome? {
         val day = left.node as? DateValue
@@ -60,25 +81,60 @@ public object AtRule : ContextRule {
         }
     }
 
+    /** A rate that goes on after its first unit, such as `5 zorks / 3 blips`, is one rate. */
+    private fun applyWholeRate(context: RuleContext, left: Operand, right: Operand): Outcome? {
+        val isRate = right.isWholeRateFor(left) && matchingSides(left, right).isNotEmpty()
+        return if (isRate) applyRate(context, left, right) else null
+    }
+
     private fun applyRate(context: RuleContext, left: Operand, right: Operand): Outcome {
-        val isQuantity = left.type.kind == ValueType.Kind.Quantity
-        val matchesDenominator = isQuantity && left.type.dimension.isOneOf(right.type.rateDenominators())
-        val matchesNumerator = isQuantity && left.type.dimension.isOneOf(right.type.rateNumerators())
+        val sides = matchingSides(left, right)
+        val side = if (sides.size > 1 && !left.type.isPlain) left.sideOf(right) else sides.lastOrNull()
         return when {
-            matchesDenominator && matchesNumerator -> Outcome.Rejected(Reason.AmbiguousRate)
-            matchesDenominator -> context.algebra.multiply(left, right)
-            matchesNumerator -> context.algebra.divide(left, right)
-            else -> Outcome.Rejected(Reason.IncompatibleUnits)
+            right.type.isMoment || (right.type.isPlain && !right.isRate) -> null
+            side == RateSide.Above -> context.algebra.divide(left, right)
+            side == RateSide.Below && right.isRate -> context.algebra.multiply(left, right)
+            left.isRate || right.type.denominators.isNotEmpty() -> null
+            else -> applyAmount(context, left, right)?.asFallback()
+        } ?: Outcome.Rejected(Reason.IncompatibleUnits)
+    }
+
+    /** An [amount] for each one on the left; the total is of the same type. */
+    private fun applyAmount(context: RuleContext, left: Operand, amount: Operand): Outcome? = with(context.algebra) {
+        if (left.type.isPlain) {
+            multiply(left, amount)
+        } else {
+            perUnitOf(left, amount)?.then { multiply(left, it) }?.then {
+                Outcome.Accepted(Operand(it.node, amount.type))
+            }
         }
     }
 
-    private fun ValueType.rateDenominators(): List<Dimension> =
-        denominators.ifEmpty { listOfNotNull(impliedRate?.denominator) }
+    /** The sides of the [rate] with the dimension of [left] or a factor of it, first a factor if [left] is a rate. */
+    private fun matchingSides(left: Operand, rate: Operand): List<RateSide> {
+        val above = rate.type.rateNumerators()
+        val below = rate.type.rateDenominators()
+        val whole = sidesOf(above, below) { left.type.dimension.isOneOf(it) }
+        val factors = sidesOf(above, below) { left.type.numerators.any(it::contains) }
+        return if (left.type.denominators.isEmpty()) whole.ifEmpty { factors } else factors.ifEmpty { whole }
+    }
 
-    /** Empty if the type is not a rate. */
+    private fun sidesOf(
+        above: List<Dimension>,
+        below: List<Dimension>,
+        isMatch: (List<Dimension>) -> Boolean,
+    ): List<RateSide> =
+        listOfNotNull(RateSide.Above.takeIf { isMatch(above) }, RateSide.Below.takeIf { isMatch(below) })
+
+    private val Operand.isRate: Boolean get() = type.denominators.isNotEmpty() || type.impliedRate != null
+
+    /** An amount that is not a rate applies to one. */
+    private fun ValueType.rateDenominators(): List<Dimension> =
+        denominators.ifEmpty { listOf(impliedRate?.denominator ?: Dimension.None) }
+
     private fun ValueType.rateNumerators(): List<Dimension> = when {
         denominators.isNotEmpty() -> numerators
-        else -> listOfNotNull(impliedRate?.numerator)
+        else -> listOf(impliedRate?.numerator ?: dimension)
     }
 
     private fun Dimension.isOneOf(parts: List<Dimension>): Boolean =

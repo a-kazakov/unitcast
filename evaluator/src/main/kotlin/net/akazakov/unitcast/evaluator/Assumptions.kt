@@ -23,12 +23,11 @@ import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import net.akazakov.unitcast.parser.core.tree.foldedOrNull
 import net.akazakov.unitcast.units.Average
+import net.akazakov.unitcast.units.CalendarUnits
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.pow
 import java.math.BigDecimal
 import java.math.BigInteger
-
-private val day = UnitData.unit("day")
 
 /**
  * The same tree for the parsed line, with the average length of every month, year, decade and century that the value
@@ -83,7 +82,7 @@ private class AverageLengths(private val evaluator: Evaluator) {
             val average = averageOf(factor.unit)
             when {
                 average == null -> factor
-                factor.exponent > 0 -> factor.copy(unit = day)
+                factor.exponent > 0 -> factor.copy(unit = CalendarUnits.day)
                 else -> factor.copy(unit = average.divisor)
             }
         }
@@ -93,7 +92,7 @@ private class AverageLengths(private val evaluator: Evaluator) {
 
 /** The unit that a reader of the line takes `365.2425 days` for after a division sign, whatever follows it. */
 private fun Quantity.asAverage(): Average? {
-    val factor = unit.factors.first().takeIf { it.unit == day && it.exponent == 1 }
+    val factor = unit.factors.first().takeIf { it.unit == CalendarUnits.day && it.exponent == 1 }
     val days = (magnitude as? NumberLiteral)?.value
     return if (factor == null || days == null) null else UnitData.averageOf(days)
 }

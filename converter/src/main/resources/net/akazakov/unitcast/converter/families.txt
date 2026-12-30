@@ -18,6 +18,7 @@ mass | ladder | kilogram, gram, milligram, tonne, microgram | pound, ounce, shor
 volume | ladder | liter, milliliter, meter^3 | gallon, quart, cup, fluid-ounce, tablespoon, teaspoon, foot^3 |
 area | ladder | kilometer^2, hectare, meter^2, centimeter^2, millimeter^2 | mile^2, acre, foot^2, inch^2, yard^2 |
 fuel-use | ladder | liter-per-100-km, kilometer/liter | mile/gallon |
+energy-use | special | kilowatt-hour-per-100-km, watt-hour/kilometer | mile/kilowatt-hour, watt-hour/mile |
 speed | ladder | kilometer/hour, meter/second | mile/hour, foot/second | knot
 pace | ladder | minute/kilometer, second/meter | minute/mile |
 acceleration | ladder | meter/second^2 | foot/second^2 | standard-gravity

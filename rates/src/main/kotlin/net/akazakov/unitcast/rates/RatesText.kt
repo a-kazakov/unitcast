@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.rates
 
 import net.akazakov.unitcast.units.ExchangeRates
+import net.akazakov.unitcast.units.UnitData
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.format.DateTimeParseException
@@ -8,9 +9,7 @@ import java.time.format.DateTimeParseException
 /** A complete file has hundreds of currencies. */
 private const val MIN_RATES = 100
 
-/** Without these there is nothing to show an amount of money in. */
-private val requiredCodes = listOf("EUR", "JPY", "GBP", "CNY")
-
+private val base = ExchangeRates.BASE_CURRENCY.lowercase()
 private val dateField = Regex(""""date"\s*:\s*"([\d-]+)"""")
 private val rateField = Regex(""""([a-z]+)"\s*:\s*([\d.eE+-]+)""")
 
@@ -24,9 +23,9 @@ private const val MATHEMATICAL_CONSTANT = "pi"
 public fun exchangeRatesFrom(json: String): ExchangeRates? {
     val text = json.trim()
     val date = dateField.find(text)?.let { dateOrNull(it.groupValues[1]) }
-    val rates = ratesIn(text.substringAfter("\"usd\"", ""))
+    val rates = ratesIn(text.substringAfter("\"$base\"", ""))
     val isComplete = text.startsWith("{") && text.endsWith("}") && rates.size >= MIN_RATES &&
-        rates.keys.containsAll(requiredCodes)
+        rates.keys.containsAll(UnitData.mainCurrencies - ExchangeRates.BASE_CURRENCY)
     return if (date == null || !isComplete) null else ExchangeRates(date, rates)
 }
 

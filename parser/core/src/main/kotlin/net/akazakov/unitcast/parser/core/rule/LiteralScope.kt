@@ -95,7 +95,9 @@ public class LiteralMatch internal constructor(
     /** The failure of a part of the phrase. */
     internal val cause: ParseError?,
 ) {
-    public constructor(end: Int, outcome: Outcome) : this(end, outcome, Evidence.None, cause = null)
+    /** A match that [isLastResort] only applies if there is no other way to read the query. */
+    public constructor(end: Int, outcome: Outcome, isLastResort: Boolean = false) :
+        this(end, outcome, if (isLastResort) Evidence.lastResort() else Evidence.None, cause = null)
 }
 
 /** A target that a rule has read up to the token [end]. */

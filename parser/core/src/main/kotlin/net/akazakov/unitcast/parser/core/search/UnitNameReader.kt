@@ -8,6 +8,7 @@ import net.akazakov.unitcast.parser.core.token.NumberSuffixes
 import net.akazakov.unitcast.parser.core.token.QueryWords
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.TokenList
+import net.akazakov.unitcast.parser.core.token.WordUse
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 
@@ -58,7 +59,8 @@ internal class UnitNameReader(
                 // The number is the amount of this unit, not its exponent.
                 else -> spellings.filter { unit -> unit.writtenAfter && before.none { it.reading == unit.reading } }
             }
-            namesOf(start, end, usable, isShorter).also { isShorter = isShorter || usable.isNotEmpty() }
+            namesOf(start, end, usable, isShorter)
+                .also { isShorter = isShorter || (usable.isNotEmpty() && !endsWithRole(start, end)) }
         }
     }
 
@@ -74,10 +76,11 @@ internal class UnitNameReader(
     private fun namesOf(start: Int, end: Int, spellings: List<UnitSpelling>, isShorter: Boolean): List<UnitName> {
         val span = tokens.span(start, end)
         val choice = choices.firstOrNull { it.span.overlaps(span) }
+        val isLater = isShorter || isOtherwiseUsed(start, end) || endsWithRole(start, end)
         return spellings.distinctBy { it.reading }.withIndex()
             .filter { (_, spelling) -> choice == null || (choice.span == span && choice.reading == spelling.reading) }
             .map { (rank, spelling) ->
-                val cost = if (choice == null) costOf(rank, isShorter || isMultiplier(start)) else 0
+                val cost = if (choice == null) costOf(rank, isLater) else 0
                 UnitName(end, spelling, Evidence.of(readings.numberOf(span, rank, spelling.reading), cost), span)
             }
     }
@@ -89,8 +92,18 @@ internal class UnitNameReader(
         else -> 0
     }
 
-    /** Whether the word at [start] multiplies the number before it, whatever follows. */
-    private fun isMultiplier(start: Int): Boolean = suffixes.suffixAloneAt(start) != null
+    /** Whether the first word multiplies the number before it, or a longer phrase begins with a word of a rule. */
+    private fun isOtherwiseUsed(start: Int, end: Int): Boolean = suffixes.suffixAloneAt(start) != null ||
+        words.phrases[start].any { phrase ->
+            phrase.end < end && tokens[phrase.end].spaceBefore && phrase.uses.any { it is WordUse.Role }
+        }
+
+    /** Whether the last word of a phrase is one of a rule and the text goes on, as `in` before a target. */
+    private fun endsWithRole(start: Int, end: Int): Boolean {
+        val last = end - 1
+        return end < tokens.size && last > start && tokens[last].spaceBefore &&
+            words.phrases[last].any { phrase -> phrase.end == end && phrase.uses.any { it is WordUse.Role } }
+    }
 
     private fun isFunction(start: Int, end: Int): Boolean =
         tokens.isSymbol(end, "(") && words.functionAt(start)?.end == end

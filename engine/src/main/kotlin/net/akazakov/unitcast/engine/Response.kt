@@ -49,9 +49,9 @@ public class ShownAnswer(
     /** Identifies the unit, even in [Options.favourites]; `null` if there is none. */
     public val key: String? = null,
 ) {
-    /** The whole answer, as a tap copies it. */
+    /** The whole answer, as a tap copies it. A sign follows the number without a space, unlike `°C`. */
     public val text: String = when {
-        unit.isEmpty() || unit in attachedUnits -> number + unit
+        unit.none { it.isLetterOrDigit() } -> number + unit
         else -> "$number $unit"
     }
 
@@ -76,10 +76,5 @@ public class ShownAnswer(
 
         /** Seconds since the Unix epoch. */
         Unix,
-    }
-
-    private companion object {
-        /** Signs that follow a number without a space, unlike `°C`. */
-        val attachedUnits = setOf("%", "°")
     }
 }

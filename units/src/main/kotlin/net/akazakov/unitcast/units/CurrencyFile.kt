@@ -8,6 +8,9 @@ internal class CurrencyFile(text: String) {
     /** The codes of all currencies, those of the [lines] first. */
     val codes: List<String>
 
+    /** The codes of the main currencies. */
+    val main: List<String> get() = codes.take(MAIN)
+
     init {
         val (named, others) = contentLines(text).partition { SEPARATOR in it }
         lines = named.map { CurrencyLine(it.split(SEPARATOR)) }
@@ -16,6 +19,7 @@ internal class CurrencyFile(text: String) {
 
     private companion object {
         const val SEPARATOR = "|"
+        const val MAIN = 7
     }
 }
 

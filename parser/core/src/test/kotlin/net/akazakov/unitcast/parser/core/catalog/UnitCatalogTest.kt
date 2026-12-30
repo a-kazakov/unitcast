@@ -73,7 +73,7 @@ class UnitCatalogTest {
 
         val preference = mapOf(UnitReading(whirl) to 0, UnitReading(blip) to 1)
         val preferred = catalog.find("wum", "YY", preference).map { it.reading.factors.single().unit }
-        assertEquals(listOf(zork, whirl, blip), preferred, "a preference is weaker than the region")
+        assertEquals(listOf(whirl, blip, zork), preferred, "a preference is stronger than the region")
     }
 
     @Test
@@ -86,9 +86,9 @@ class UnitCatalogTest {
 
     @Test
     fun `a full name has to mean its unit first`() {
-        assertThrows<IllegalArgumentException> { UnitCatalog(emptyList(), lapse, whirl) }
+        assertThrows<IllegalArgumentException> { UnitCatalog(emptyList(), zork, whirl) }
         assertThrows<IllegalArgumentException> {
-            UnitCatalog(listOf(spelling("blip", zork)) + fullNames, lapse, whirl)
+            UnitCatalog(listOf(spelling("blip", zork)) + fullNames, zork, whirl)
         }
         assertThrows<IllegalArgumentException> {
             catalogOf(UnitSpelling("blip", UnitReading(zork), regions = setOf("XX")))
@@ -107,7 +107,7 @@ class UnitCatalogTest {
     private fun sensitive(text: String, unit: CatalogUnit, standing: Standing = Standing.Usual) =
         UnitSpelling(text, UnitReading(unit), caseSensitive = true, standing = standing)
 
-    private fun catalogOf(vararg spellings: UnitSpelling) = UnitCatalog(fullNames + spellings, lapse, whirl)
+    private fun catalogOf(vararg spellings: UnitSpelling) = UnitCatalog(fullNames + spellings, zork, whirl)
 
     private fun UnitCatalog.unitsOf(phrase: String, region: String? = null): List<CatalogUnit> =
         find(phrase, region).map { it.reading.factors.single().unit }

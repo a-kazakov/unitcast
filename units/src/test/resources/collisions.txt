@@ -1,7 +1,10 @@
 # Spellings with several readings, highest priority first. Each one is deliberate: US and imperial units, mass and
 # force, weight and volume, the money of several countries, one letter that science uses twice, or an abbreviation
 # that people use for two units.
+": inch, arcsecond
 $: USD, AUD, CAD, HKD, SGD, NZD, MXN, TWD, CLP, COP, ARS, CUP, DOP, UYU, XCD
+'': inch, arcsecond
+': foot, arcminute
 AR: AR, MGA
 B$: BND, BSD
 Br: ETB, BYN
@@ -37,6 +40,8 @@ c: celsius, cup, light-speed
 cal: calorie, kilocalorie
 calorie: calorie, kilocalorie
 calories: calorie, kilocalorie
+cent: US-cent, EUR-cent, AUD-cent, CAD-cent, HKD-cent, SGD-cent, NZD-cent
+cents: US-cent, EUR-cent, AUD-cent, CAD-cent, HKD-cent, SGD-cent, NZD-cent
 cfa franc: XOF, XAF
 cfa francs: XOF, XAF
 crown: SEK, NOK, DKK, CZK, ISK
@@ -85,6 +90,8 @@ nm: nanometer, nautical-mile
 ounce: ounce, fluid-ounce
 ounces: ounce, fluid-ounce
 oz: ounce, fluid-ounce
+pennies: penny, US-cent
+penny: penny, US-cent
 peso: MXN, CLP, PHP, COP, ARS, CUP, DOP, UYU
 pesos: MXN, CLP, PHP, COP, ARS, CUP, DOP, UYU
 pint: pint, imperial-pint
@@ -107,6 +114,7 @@ shilling: TZS, KES, UGX, SOS
 shillings: TZS, KES, UGX, SOS
 som: UZS, KGS
 soms: UZS, KGS
+t: tonne, short-ton
 ton: short-ton, tonne
 tons: short-ton, tonne
 w: watt, week
@@ -115,6 +123,10 @@ won: KRW, KPW
 ¥: JPY, CNY
 °: degree, celsius, fahrenheit
 ƒ: XCG, AWG, ANG
+’: foot, arcminute
+”: inch, arcsecond
+′: foot, arcminute
+″: inch, arcsecond
 ₩: KRW, KPW
 元: CNY, TWD
 ﷼: SAR, IRR, YER, OMR, QAR

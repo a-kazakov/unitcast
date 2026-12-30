@@ -1,24 +1,20 @@
 package net.akazakov.unitcast.parser.rules.datetime
 
-import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.Reason
-import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.rule.LiteralMatch
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.WordMatch
-import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
-import java.math.BigDecimal
 import java.time.LocalTime
 
-/** Reads one point in time, or a duration that is written with colons. */
+/** Reads one point in time. */
 internal class DateTimeReader(private val scope: LiteralScope) {
     private val dates = DateReader(scope)
     private val clocks = ClockReader(scope)
@@ -28,7 +24,7 @@ internal class DateTimeReader(private val scope: LiteralScope) {
         val date = dates.read(scope.start)
         return when {
             date != null -> listOf(readDateAndTime(date))
-            else -> listOfNotNull(readNow(), readTime()) + readDurations()
+            else -> listOfNotNull(readNow(), readTime()) + DurationReader(scope).read()
         }
     }
 
@@ -44,10 +40,13 @@ internal class DateTimeReader(private val scope: LiteralScope) {
         val zone: NamedZone?,
     )
 
-    /** A date and the time after it, if there is one. An impossible part spoils the whole phrase. */
     private fun readDateAndTime(date: DateMatch): LiteralMatch {
         val time = readTimeAfter(date)
-        val end = time?.end ?: date.end
+        return join(date, time, time?.end ?: date.end)
+    }
+
+    /** A date and a time up to the token [end]. An impossible part spoils the whole phrase. */
+    private fun join(date: DateMatch, time: TimeMatch?, end: Int): LiteralMatch {
         val span = scope.span(scope.start, end)
         val outcome = when {
             date.date == null || (time != null && time.time == null) -> Outcome.Rejected(Reason.InvalidNumber)
@@ -70,7 +69,12 @@ internal class DateTimeReader(private val scope: LiteralScope) {
         return readTimeAt(index) { if (date.isIso) zones.readIso(it) else zones.read(it) }
     }
 
+    /** A time, and the date after it, if there is one. */
     private fun readTime(): LiteralMatch? = readTimeAt(scope.start, zones::read)?.let { match ->
+        dates.read(match.end)?.let { join(it, match, it.end) } ?: readTimeOfDay(match)
+    }
+
+    private fun readTimeOfDay(match: TimeMatch): LiteralMatch {
         val time = match.time
         val outcome = if (time == null) {
             Outcome.Rejected(Reason.InvalidNumber)
@@ -78,7 +82,7 @@ internal class DateTimeReader(private val scope: LiteralScope) {
             val node = TimeOfDay(time, match.zone, scope.span(scope.start, match.end))
             Outcome.Accepted(Operand(node, ValueType.TimeOfDay))
         }
-        LiteralMatch(match.end, outcome)
+        return LiteralMatch(match.end, outcome)
     }
 
     private fun readTimeAt(index: Int, readZone: (Int) -> WordMatch<NamedZone?>?): TimeMatch? {
@@ -93,41 +97,4 @@ internal class DateTimeReader(private val scope: LiteralScope) {
     private fun readNamedTime(index: Int): WordMatch<LocalTime?>? =
         scope.roleAt(index, DateTimeRule.noon)?.let { WordMatch(it.end, LocalTime.NOON) }
             ?: scope.roleAt(index, DateTimeRule.midnight)?.let { WordMatch(it.end, LocalTime.MIDNIGHT) }
-
-    /** Digits with a colon before a unit of duration are a number of it and its sixtieths. */
-    private fun readDurations(): List<LiteralMatch> {
-        val clock = clocks.read(scope.start)?.takeIf { it.isDuration } ?: return emptyList()
-        val span = scope.span(scope.start, clock.end)
-        return scope.unitsAt(clock.end).mapNotNull { unit ->
-            unit.toLiteral { written ->
-                val sixtieths = clock.sixtieths
-                when {
-                    !startsWithDuration(written) -> null
-                    sixtieths == null -> Outcome.Rejected(Reason.InvalidNumber)
-                    else -> numberOf(sixtieths, span).then { scope.context.algebra.quantity(it, written) }
-                }
-            }
-        }
-    }
-
-    private fun startsWithDuration(unit: WrittenUnit): Boolean {
-        val first = unit.expression.factors.first()
-        return first.exponent == 1 && first.unit.dimension == scope.context.moments.duration
-    }
-
-    /** A decimal number if there is an exact one, and a division otherwise. */
-    private fun numberOf(value: Fraction, span: Span): Outcome {
-        val numerator = value.numerator.toBigDecimal()
-        val denominator = value.denominator.toBigDecimal()
-        val isDecimal = BigDecimal.TEN.pow(MAX_DECIMALS).remainder(denominator).signum() == 0
-        return if (isDecimal) {
-            Outcome.Accepted(Operand.number(numerator.divide(denominator), span))
-        } else {
-            scope.context.algebra.divide(Operand.number(numerator, span), Operand.number(denominator, span))
-        }
-    }
-
-    private companion object {
-        const val MAX_DECIMALS = 20
-    }
 }

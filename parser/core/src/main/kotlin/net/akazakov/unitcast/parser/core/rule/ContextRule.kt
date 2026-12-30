@@ -35,6 +35,11 @@ public class InfixPart(
     public val level: Level,
     /** The loosest level on the right side. */
     public val right: Level,
+    /**
+     * Whether no reading may split the right side: if this part has a meaning for it, or refuses it, the
+     * word does not take only the beginning of it.
+     */
+    public val isWhole: Boolean = false,
     /** The meaning of the two sides together, or `null` if this part has nothing to say about them. */
     public val combine: (context: RuleContext, left: Operand, right: Operand) -> Outcome?,
 ) : RulePart {
@@ -78,8 +83,7 @@ public class ConversionPart(public val role: WordRole) : RulePart {
 }
 
 /**
- * Makes a unit without a word before it a target. It has to end the query, and a quantity of the same dimension has to
- * come before it.
+ * Makes a target without a word before it one. It has to end the query and to fit the value before it.
  */
 public data object AdjacentTargetPart : RulePart {
     override val roles: Set<WordRole> = emptySet()
@@ -88,6 +92,8 @@ public data object AdjacentTargetPart : RulePart {
 /** A form of the answer other than a unit. */
 public class TargetPart(
     override val roles: Set<WordRole>,
+    /** Whether it means something else directly after a value, so it is a target only after a word or a sign. */
+    public val needsWord: Boolean = false,
     /** All targets that start where the scope starts. */
     public val read: (scope: LiteralScope) -> List<TargetMatch>,
 ) : RulePart

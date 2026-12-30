@@ -1,5 +1,7 @@
 package net.akazakov.unitcast.parser.core.catalog
 
+import java.math.BigInteger
+
 /**
  * What the parser knows about a unit. It never learns how large the unit is.
  *
@@ -19,7 +21,18 @@ public class CatalogUnit(
     public val sizeRank: Int,
     /** Set if the unit stands for a quotient of two dimensions. */
     public val rate: RateShape? = null,
+    /**
+     * What the size of the unit depends on, if it is not fixed. Units with different standards have no constant ratio,
+     * so their [sizeRank] is meaningless and they do not add up in a chain.
+     */
+    public val standard: String? = null,
+    /** The smaller unit that a number without a unit has directly after this one, or `null`. */
+    public val part: CatalogUnit? = null,
 ) {
+    /** This many of this unit as one, for a rate such as one for each 100 blips. */
+    public fun times(count: BigInteger): CatalogUnit =
+        CatalogUnit("$count $id", "$count $many", "$count $many", dimension, sizeRank, standard = standard)
+
     override fun equals(other: Any?): Boolean = other is CatalogUnit && id == other.id
 
     override fun hashCode(): Int = id.hashCode()

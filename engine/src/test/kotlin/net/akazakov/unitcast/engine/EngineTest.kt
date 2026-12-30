@@ -296,7 +296,7 @@ class EngineTest {
     fun `every kind of answer has its own text`() {
         assertEquals(Kind.Quantity to "1 day", main("24 h in days"))
         assertEquals(Kind.Quantity to "90°", main("90 deg in degrees"))
-        assertEquals(Kind.Quantity to "300 ¢", main("3 dollars in cents"))
+        assertEquals(Kind.Quantity to "300¢", main("3 dollars in cents"))
         assertEquals(Kind.Number to "1,000", main("10^3"))
         assertEquals(Kind.Percent to "50%", main("1/2 in percent"))
         assertEquals(Kind.Digits to "1010", main("10 in binary"))

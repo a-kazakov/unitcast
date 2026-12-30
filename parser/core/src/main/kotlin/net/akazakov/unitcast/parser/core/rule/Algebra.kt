@@ -3,6 +3,8 @@ package net.akazakov.unitcast.parser.core.rule
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
+import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Convert
 import net.akazakov.unitcast.parser.core.tree.Negate
@@ -14,8 +16,12 @@ import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.Timestamp
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
+import net.akazakov.unitcast.parser.core.tree.UnitFactor
+import net.akazakov.unitcast.parser.core.tree.divisors
 import net.akazakov.unitcast.parser.core.tree.foldedOrNull
 import net.akazakov.unitcast.parser.core.tree.hasSameFactorsAs
+import net.akazakov.unitcast.parser.core.tree.simplified
+import net.akazakov.unitcast.parser.core.tree.writtenFactors
 import java.math.BigDecimal
 
 /** An exponent of a quantity determines its dimension, so it has to be a number of a reasonable length. */
@@ -40,12 +46,27 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
 
     public fun multiply(left: Operand, right: Operand): Outcome = when {
         left.type.isMoment || right.type.isMoment -> incompatible
-        else -> accepted(Operator.Multiply, left, right, productType(left.type, right.type))
+
+        else -> accepted(
+            Operator.Multiply,
+            left,
+            right,
+            rateType(left, right, right.type) ?: productType(left.type, right.type),
+        )
     }
 
     public fun divide(left: Operand, right: Operand): Outcome = when {
         left.type.isMoment || right.type.isMoment -> incompatible
-        else -> accepted(Operator.Divide, left, right, quotientType(left.type, right.type))
+
+        else -> {
+            val inverse = right.type.power(-Fraction.One)
+            accepted(
+                Operator.Divide,
+                left,
+                right,
+                rateType(left, right, inverse) ?: quotientType(left.type, right.type),
+            )
+        }
     }
 
     public fun power(base: Operand, exponent: Operand): Outcome {
@@ -83,6 +104,12 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
         }
     }
 
+    /** A [number] of a [unit] that the text leaves out. */
+    public fun quantity(number: Operand, unit: CatalogUnit): Outcome {
+        val expression = UnitExpression(listOf(UnitFactor(unit, exponent = 1, number.node.span)))
+        return quantity(number, WrittenUnit(expression, BigDecimal.ONE))
+    }
+
     /** A [value] for each one of the [divisors] after a slash, all exponents of which have to be negative. */
     public fun perUnit(value: Operand, divisors: UnitExpression): Outcome {
         val node = value.node
@@ -100,15 +127,18 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
     }
 
     /**
-     * Shows a [value] in the form [target]. A dimension may also be converted into its inverse. The [span]
-     * covers the value and the words for the target.
+     * Shows a [value] in the form [target]. A dimension may also be converted into its inverse. A unit that fits what
+     * the value has in the numerator keeps the units below it, unless another reading fits as it is.
+     * The [span] covers the value and the words for the target.
      */
     public fun convert(value: Operand, target: Target, span: Span): Outcome = when (target) {
         is Target.Unit -> {
-            val type = target.expression.valueType()
-            converted(Convert(value.node, target, span), value.type, type) {
+            val shown = target.expression.over(value)
+            val type = shown.valueType()
+            val outcome = converted(Convert(value.node, Target.Unit(shown), span), value.type, type) {
                 !it.isMoment && (it.dimension == type.dimension || it.dimension == type.dimension.inverse())
             }
+            if (shown.factors.size > target.expression.factors.size) outcome.asFallback() else outcome
         }
 
         is Target.Zone, Target.Timestamp -> moments.convert(value, target, span)
@@ -118,7 +148,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
         }
 
         is Target.NumberBase -> converted(Convert(value.node, target, span), value.type, ValueType.Number) {
-            it.kind == ValueType.Kind.Number
+            it.isPlain
         }
     }
 
@@ -156,6 +186,14 @@ private fun quantityOf(magnitude: Operand, unit: WrittenUnit, number: Node): Out
     return Outcome.Accepted(Operand(Quantity(total, unit.expression, span), type))
 }
 
+/** This unit over what the [value] has in the denominator, if it measures what the value has in the numerator. */
+private fun UnitExpression.over(value: Operand): UnitExpression {
+    val quotient = UnitExpression(factors + value.node.divisors())
+    val isAbove = factors.all { it.exponent > 0 } &&
+        valueType().dimension == value.type.numerators.fold(Dimension.None, Dimension::times)
+    return if (isAbove && quotient.valueType().dimension == value.type.dimension) quotient else this
+}
+
 private inline fun converted(
     conversion: Convert,
     from: ValueType,
@@ -166,6 +204,22 @@ private inline fun converted(
 /** A number of hundredths keeps its type only among its kind. */
 private fun sumType(left: Operand, right: Operand): ValueType =
     if (left.type.kind == ValueType.Kind.Percent) right.type else left.type
+
+/**
+ * The type of the product of two rates that share a dimension both ways, or else `null`. Only equal units
+ * cancel: `5 blips/zork` times `6 zorklets/blip` is a number of zorklets for each zork. The [factor] is the type of the
+ * right side, or of its inverse in a quotient.
+ */
+private fun rateType(left: Operand, right: Operand, factor: ValueType): ValueType? {
+    val isCrossed = left.type.denominators.any { it in factor.numerators } &&
+        left.type.numerators.any { it in factor.denominators }
+    val sign = if (factor === right.type) 1 else -1
+    val units = right.node.writtenFactors().map { it.copy(exponent = sign * it.exponent) }
+    val written = UnitExpression((left.node.writtenFactors() + units).simplified()).valueType()
+    val dimension = left.type.dimension * factor.dimension
+    return ValueType.rate(dimension, written.numerators, written.denominators)
+        .takeIf { isCrossed && written.dimension == dimension }
+}
 
 private fun productType(left: ValueType, right: ValueType): ValueType = when {
     left.isPlain && right.isPlain && !left.isRatio && !right.isRatio -> ValueType.Number
