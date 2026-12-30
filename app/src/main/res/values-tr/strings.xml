@@ -43,4 +43,16 @@
     <string name="out_of_domain">Bu değer için sonuç yok</string>
     <string name="too_large">Sayı çok büyük</string>
     <string name="missing_rate">Bu para birimi için döviz kuru yok</string>
+
+    <string name="settings">Ayarlar</string>
+    <string name="languages">Diller</string>
+    <string name="languages_explained">Sorgular bu dillerde anlaşılır. Bir kelimenin birden fazla dilde anlamı varsa üstteki dil geçerli olur.</string>
+    <string name="add_language">Dil ekle</string>
+    <string name="search_language">Ara</string>
+    <string name="no_such_language">Böyle bir dil yok</string>
+    <string name="remove_language">Kaldır: %1$s</string>
+    <string name="move_up">Yukarı taşı</string>
+    <string name="move_down">Aşağı taşı</string>
+    <string name="exchange_rates">Döviz kurları</string>
+    <string name="version">Sürüm</string>
 </resources>

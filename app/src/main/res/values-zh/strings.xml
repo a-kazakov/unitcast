@@ -43,4 +43,16 @@
     <string name="out_of_domain">这个值没有结果</string>
     <string name="too_large">数字太大</string>
     <string name="missing_rate">没有这种货币的汇率</string>
+
+    <string name="settings">设置</string>
+    <string name="languages">语言</string>
+    <string name="languages_explained">可以用这些语言输入。如果一个词在多种语言中都有意义，以排在上面的语言为准。</string>
+    <string name="add_language">添加语言</string>
+    <string name="search_language">搜索</string>
+    <string name="no_such_language">没有这种语言</string>
+    <string name="remove_language">移除%1$s</string>
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+    <string name="exchange_rates">汇率</string>
+    <string name="version">版本</string>
 </resources>

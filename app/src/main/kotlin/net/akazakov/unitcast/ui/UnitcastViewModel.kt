@@ -16,6 +16,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.runningFold
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
@@ -26,6 +28,7 @@ import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.keptAfterEdit
 import net.akazakov.unitcast.data.HistoryEntry
+import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.engine.ShownAnswer
@@ -42,6 +45,7 @@ class UnitcastViewModel(
     private val calculator: Calculator,
     private val userData: UserData,
     private val rates: Rates,
+    private val languages: Languages,
     private val saved: SavedStateHandle,
 ) : ViewModel() {
     private val input = MutableStateFlow(
@@ -60,7 +64,9 @@ class UnitcastViewModel(
             input.transformLatest { outcomes(it) }
                 .runningFold(ScreenState()) { state, outcome -> state.after(outcome) },
             userData.history,
-        ) { state, history -> state.copy(history = history) }
+            // The other parts of the state do not wait for the languages.
+            languages.active.map<List<String>, List<String>?> { it }.onStart { emit(null) },
+        ) { state, history, languages -> state.copy(history = history, languages = languages) }
             .stateIn(viewModelScope, SharingStarted.Eagerly, ScreenState())
 
     init {
@@ -70,6 +76,7 @@ class UnitcastViewModel(
         }
         // The background work downloads rates too.
         viewModelScope.launch { rates.downloaded.drop(1).collect { change(Input::again) } }
+        viewModelScope.launch { languages.active.drop(1).collect { change(Input::again) } }
     }
 
     fun onTextChange(text: String) {
@@ -121,9 +128,10 @@ class UnitcastViewModel(
         return { userData.restoreHistory(cleared) }
     }
 
-    /** The screen is visible again: the time, the time zone and the rates may have changed. */
+    /** The screen is visible again: the time, the time zone, the rates and the keyboards may have changed. */
     fun onStart() {
         change(Input::again)
+        languages.followDevice()
         viewModelScope.launch { rates.refresh(LocalDate.now(ZoneOffset.UTC)) }
     }
 
@@ -196,11 +204,13 @@ class UnitcastViewModel(
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val services = application().services
-                UnitcastViewModel(services.calculator, services.userData, services.rates, createSavedStateHandle())
+                with(services) {
+                    UnitcastViewModel(calculator, userData, rates, languages, createSavedStateHandle())
+                }
             }
         }
-
-        private fun CreationExtras.application() =
-            this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as UnitcastApplication
     }
 }
+
+internal fun CreationExtras.application(): UnitcastApplication =
+    this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as UnitcastApplication

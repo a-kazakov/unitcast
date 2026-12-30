@@ -26,6 +26,8 @@ data class ScreenState(
     /** The units that one tap types; `null` until the first ones are known. */
     val units: List<UnitWord>? = null,
     val history: List<HistoryEntry> = emptyList(),
+    /** The languages that a query may use, the most important one first; `null` until they are known. */
+    val languages: List<String>? = null,
 )
 
 /** The answers to the query [text]. */

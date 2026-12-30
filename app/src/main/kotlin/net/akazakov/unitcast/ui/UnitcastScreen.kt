@@ -2,7 +2,6 @@ package net.akazakov.unitcast.ui
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.LinearOutSlowInEasing
-import androidx.compose.animation.core.SeekableTransitionState
 import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -33,10 +32,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.NavigationEventTransitionState
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import kotlinx.coroutines.delay
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.data.HistoryEntry
@@ -48,9 +43,9 @@ private const val FADE_IN_MILLIS = 210
 /** After this time, a window that has turned keeps its keyboard. */
 private const val TURN_MILLIS = 700L
 
-/** The app, connected to its [viewModel]. */
+/** The app, connected to its view models. */
 @Composable
-fun UnitcastScreen(viewModel: UnitcastViewModel, modifier: Modifier = Modifier) {
+fun UnitcastScreen(viewModel: UnitcastViewModel, settingsViewModel: SettingsViewModel, modifier: Modifier = Modifier) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val field = rememberTextFieldState()
     LaunchedEffect(field, viewModel) {
@@ -60,7 +55,7 @@ fun UnitcastScreen(viewModel: UnitcastViewModel, modifier: Modifier = Modifier) 
         viewModel.onStart()
         onStopOrDispose { viewModel.onStop() }
     }
-    val actions = remember(viewModel) {
+    val actions = remember(viewModel, settingsViewModel) {
         ScreenActions(
             viewModel::onDone,
             viewModel::record,
@@ -70,9 +65,17 @@ fun UnitcastScreen(viewModel: UnitcastViewModel, modifier: Modifier = Modifier) 
             viewModel::onOpen,
             { viewModel.onOpen(HistoryEntry(it, answer = ""), isExample = true) },
             viewModel::onClearHistory,
+            settingsViewModel::onLanguagesChange,
         )
     }
-    UnitcastContent(state, field, actions, modifier)
+    UnitcastContent(
+        state,
+        field,
+        actions,
+        modifier,
+        // Read only while a page needs them.
+        settings = { settingsViewModel.state.collectAsStateWithLifecycle().value },
+    )
 }
 
 internal class ScreenActions(
@@ -85,18 +88,20 @@ internal class ScreenActions(
     val onExample: (String) -> Unit = {},
     /** Returns what undoes it. */
     val onClearHistory: () -> () -> Unit = { {} },
+    val onLanguagesChange: (List<String>) -> Unit = {},
 )
 
-/** The app without its view model: the main screen, and the history on top of it. */
+/** The app without its view models: the main screen, and the other pages on top of it. */
 @Composable
 internal fun UnitcastContent(
     state: ScreenState,
     field: TextFieldState,
     actions: ScreenActions,
     modifier: Modifier = Modifier,
+    settings: @Composable () -> SettingsState? = { null },
 ) {
-    var showsHistory by rememberSaveable { mutableStateOf(false) }
-    val transition = rememberTransition(historyTransition(showsHistory) { showsHistory = false })
+    var page by rememberSaveable { mutableStateOf(Page.Main) }
+    val transition = rememberTransition(pageTransition(page) { page = it })
     transition.AnimatedContent(
         modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
         transitionSpec = {
@@ -104,47 +109,50 @@ internal fun UnitcastContent(
             fadeIn(tween(FADE_IN_MILLIS, FADE_OUT_MILLIS, LinearOutSlowInEasing)) togetherWith
                 fadeOut(tween(FADE_OUT_MILLIS)) + scaleOut(tween(FADE_OUT_MILLIS + FADE_IN_MILLIS), targetScale = 0.9f)
         },
-    ) { isHistory ->
-        if (isHistory) {
-            HistoryScreen(
-                state.history,
-                onClick = { entry ->
-                    actions.onOpen(entry)
-                    field.setTextAndPlaceCursorAtEnd(entry.text)
-                    showsHistory = false
-                },
-                actions.onClearHistory,
-                onBack = { showsHistory = false },
-            )
-        } else {
-            MainScreen(
+    ) { shown ->
+        when (shown) {
+            Page.Main -> MainScreen(
                 state,
                 field,
                 actions,
                 onHistoryClick = {
                     actions.onShowHistory()
-                    showsHistory = true
+                    page = Page.History
                 },
-                isActive = !showsHistory,
+                onSettingsClick = { page = Page.Settings },
+                isActive = page == Page.Main,
             )
+
+            Page.History -> HistoryScreen(
+                state.history,
+                onClick = { entry ->
+                    actions.onOpen(entry)
+                    field.setTextAndPlaceCursorAtEnd(entry.text)
+                    page = Page.Main
+                },
+                actions.onClearHistory,
+                onBack = { page = Page.Main },
+            )
+
+            Page.Settings -> SettingsScreen(
+                settings(),
+                actions.onLanguagesChange,
+                onAddLanguage = { page = Page.AddLanguage },
+                onBack = { page = Page.Main },
+            )
+
+            Page.AddLanguage -> settings()?.let { current ->
+                AddLanguageScreen(
+                    current.supported - current.languages.toSet(),
+                    onAdd = { language ->
+                        actions.onLanguagesChange(current.languages + language)
+                        page = Page.Settings
+                    },
+                    onBack = { page = Page.Settings },
+                )
+            }
         }
     }
-}
-
-/** Follows [showsHistory], and the finger during a gesture that goes back from the history. */
-@Composable
-private fun historyTransition(showsHistory: Boolean, onBack: () -> Unit): SeekableTransitionState<Boolean> {
-    val transition = remember { SeekableTransitionState(showsHistory) }
-    val back = rememberNavigationEventState(NavigationEventInfo.None)
-    NavigationBackHandler(back, isBackEnabled = showsHistory, onBackCompleted = onBack)
-    val gesture = back.transitionState as? NavigationEventTransitionState.InProgress
-    if (gesture != null && showsHistory) {
-        val progress = gesture.latestEvent.progress
-        LaunchedEffect(progress) { transition.seekTo(progress, targetState = false) }
-    } else {
-        LaunchedEffect(showsHistory) { transition.animateTo(showsHistory) }
-    }
-    return transition
 }
 
 @Composable
@@ -153,6 +161,7 @@ private fun MainScreen(
     field: TextFieldState,
     actions: ScreenActions,
     onHistoryClick: () -> Unit,
+    onSettingsClick: () -> Unit,
     isActive: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -172,6 +181,7 @@ private fun MainScreen(
                     actions.onDone,
                     actions.onClear,
                     onHistoryClick,
+                    onSettingsClick,
                     Modifier.focusRequester(focus),
                 )
             },
@@ -179,9 +189,9 @@ private fun MainScreen(
             answer = { MainAnswer(shown.result, shown.isStale, copy) },
             rest = { Rest(shown, copy) },
             examples = {
-                if (isEmpty) {
+                if (isEmpty && state.languages != null) {
                     Examples(
-                        exampleQueries(),
+                        exampleQueries(state.languages),
                         onClick = { query ->
                             actions.onExample(query)
                             field.setTextAndPlaceCursorAtEnd(query)

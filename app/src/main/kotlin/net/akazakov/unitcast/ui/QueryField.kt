@@ -4,7 +4,6 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.OutputTransformation
@@ -35,7 +34,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
 
 @Composable
@@ -46,6 +44,7 @@ internal fun QueryField(
     onDone: () -> Unit,
     onClear: () -> Unit,
     onHistoryClick: () -> Unit,
+    onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -85,12 +84,12 @@ internal fun QueryField(
                         }
                         innerField()
                     }
-                    Box(Modifier.size(48.dp)) {
-                        if (state.text.isNotEmpty()) {
-                            Action(R.drawable.ic_close, R.string.clear) {
-                                onClear()
-                                state.clearText()
-                            }
+                    if (state.text.isEmpty()) {
+                        Action(R.drawable.ic_settings, R.string.settings, onSettingsClick)
+                    } else {
+                        Action(R.drawable.ic_close, R.string.clear) {
+                            onClear()
+                            state.clearText()
                         }
                     }
                 }

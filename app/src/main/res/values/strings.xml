@@ -15,6 +15,20 @@
     <string name="history_cleared">History cleared</string>
     <string name="undo">Undo</string>
     <string name="use_again">Use again</string>
+
+    <string name="settings">Settings</string>
+    <string name="languages">Languages</string>
+    <string name="languages_explained">Queries are understood in these languages. If a word has a meaning in more than one, the upper language decides.</string>
+    <string name="add_language">Add language</string>
+    <string name="search_language">Search</string>
+    <string name="no_such_language">No such language</string>
+    <!-- For TalkBack. The parameter is the name of a language. -->
+    <string name="remove_language">Remove %1$s</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="exchange_rates">Exchange rates</string>
+    <string name="version">Version</string>
+
     <!-- Two lines: the date has a line of its own. -->
     <string name="rates_of">Rates of\n%1$s</string>
     <string name="unix_time">Unix time</string>

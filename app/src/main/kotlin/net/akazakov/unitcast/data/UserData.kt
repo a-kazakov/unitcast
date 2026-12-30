@@ -58,6 +58,11 @@ class UserData(
         store.data.map { UnitScores.decoded(it[UNITS]).ranked() }.distinctUntilChanged()
             .shareIn(scope, SharingStarted.Eagerly, replay = 1)
 
+    /** The choice of the user, or `null` before the first one. The first value waits for the disk. */
+    val languages: Flow<List<String>?> =
+        store.data.map { it[LANGUAGES]?.lines() }.distinctUntilChanged()
+            .shareIn(scope, SharingStarted.Eagerly, replay = 1)
+
     /** Puts [entry] on top. It takes the place of an earlier one with the same query, and of [replaced]. */
     fun remember(entry: HistoryEntry, replaced: HistoryEntry? = null) = change { data ->
         val older = readHistory(data[HISTORY]).filterNot { old ->
@@ -78,6 +83,8 @@ class UserData(
         data[UNITS] = UnitScores.decoded(data[UNITS]).after(added, removed, clock.instant()).encoded()
     }
 
+    fun chooseLanguages(languages: List<String>) = change { it[LANGUAGES] = languages.joinToString("\n") }
+
     private fun change(edit: (MutablePreferences) -> Unit) {
         scope.launch { store.edit(edit) }
     }
@@ -85,6 +92,7 @@ class UserData(
     private companion object {
         val HISTORY = stringPreferencesKey("history")
         val UNITS = stringPreferencesKey("units")
+        val LANGUAGES = stringPreferencesKey("languages")
     }
 }
 

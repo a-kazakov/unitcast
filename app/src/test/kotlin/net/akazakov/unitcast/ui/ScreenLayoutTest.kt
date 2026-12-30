@@ -255,7 +255,12 @@ class ScreenLayoutTest {
         screen.assertKeysAreAboveTheKeyboard()
         val places = places()
         listOf(crowded, ounces, francs, long, moment).forEach { result ->
-            screen.state = ScreenState(result, history = earlier, units = unitsAt(result.text))
+            screen.state = ScreenState(
+                result,
+                history = earlier,
+                units = unitsAt(result.text),
+                languages = listOf("en"),
+            )
             rule.waitForIdle()
             screen.assertNothingIsClipped()
             assertEquals(minOf(options, result.answers.size - 1), screen.options.size)
