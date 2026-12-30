@@ -38,7 +38,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.PickedReading
-import net.akazakov.unitcast.parser.core.AmbiguousWord
+import net.akazakov.unitcast.engine.WordChoice
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.print.ParsedLine
 
@@ -61,7 +61,7 @@ internal fun ParsedLineText(state: ScreenState, onPick: (PickedReading) -> Unit,
 /** The formula of a [result]. A tap on an ambiguous word opens a menu of its readings at the word. */
 @Composable
 private fun Formula(result: Result, isStale: Boolean, onPick: (PickedReading) -> Unit) {
-    var tapped by remember(result) { mutableStateOf<AmbiguousWord?>(null) }
+    var tapped by remember(result) { mutableStateOf<WordChoice?>(null) }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val link = SpanStyle(MaterialTheme.colorScheme.primary, textDecoration = TextDecoration.Underline)
     // Remembered, because links are never equal: a new text would be laid out again, and so on without an end.
@@ -94,7 +94,7 @@ private fun Formula(result: Result, isStale: Boolean, onPick: (PickedReading) ->
 /** The meanings that [word] can have in this query, in a menu below the place that [modifier] covers. */
 @Composable
 private fun Readings(
-    word: AmbiguousWord,
+    word: WordChoice,
     onClick: (PickedReading) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
@@ -109,11 +109,11 @@ private fun Readings(
             shape = MaterialTheme.shapes.large,
             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
         ) {
-            word.options.forEachIndexed { index, reading ->
+            word.options.forEachIndexed { index, option ->
                 SelectableDropdownMenuItem(
-                    selected = reading == word.selected,
-                    onClick = { onClick(PickedReading.of(word.span, reading)) },
-                    text = { Text(reading.words()) },
+                    selected = option.reading == word.selected,
+                    onClick = { onClick(PickedReading.of(word.span, option.reading)) },
+                    text = { Text(option.name) },
                     shapes = MenuDefaults.itemShape(index, word.options.size),
                     modifier = Modifier.testTag(Tags.READING),
                     selectedLeadingIcon = { Icon(painterResource(R.drawable.ic_check), contentDescription = null) },
@@ -135,9 +135,9 @@ private fun Modifier.over(text: TextLayoutResult, range: Span): Modifier {
 /** The text of [line], where each of the [words] can be tapped. */
 internal fun linked(
     line: ParsedLine,
-    words: List<AmbiguousWord>,
+    words: List<WordChoice>,
     styles: TextLinkStyles,
-    onWordClick: (AmbiguousWord) -> Unit,
+    onWordClick: (WordChoice) -> Unit,
 ): AnnotatedString = with(AnnotatedString.Builder(line.text.unbroken())) {
     words.forEach { word ->
         val printed = line.placeOf(word.span) ?: return@forEach

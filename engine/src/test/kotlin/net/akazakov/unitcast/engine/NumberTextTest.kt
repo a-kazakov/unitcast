@@ -1,6 +1,5 @@
 package net.akazakov.unitcast.engine
 
-import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.LocaleData

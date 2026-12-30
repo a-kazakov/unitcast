@@ -26,7 +26,7 @@ tasks.test {
         files(
             rootDirectory.dir("parser").asFileTree.matching { include("*/src/**") },
             rootDirectory.dir("units").asFileTree.matching { include("src/main/**") },
-            rootDirectory.dir("language").asFileTree.matching { include("*/src/main/**") },
+            rootDirectory.dir("language").asFileTree.matching { include("src/main/**") },
         )
     inputs.files(graph).withPropertyName("moduleGraph").withPathSensitivity(PathSensitivity.NAME_ONLY)
     inputs.files(sources).withPropertyName("sources").withPathSensitivity(PathSensitivity.RELATIVE)

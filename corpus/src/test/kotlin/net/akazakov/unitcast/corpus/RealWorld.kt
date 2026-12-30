@@ -3,13 +3,16 @@ package net.akazakov.unitcast.corpus
 import net.akazakov.unitcast.evaluator.Evaluation
 import net.akazakov.unitcast.evaluator.Evaluator
 import net.akazakov.unitcast.evaluator.withAverages
-import net.akazakov.unitcast.language.english.EnglishLanguage
-import net.akazakov.unitcast.language.english.enUs
+import net.akazakov.unitcast.language.LanguageSet
+import net.akazakov.unitcast.language.localeOf
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Reading
+import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
+import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
@@ -24,6 +27,10 @@ import java.time.ZoneId
 internal val corpusNow: Instant = Instant.parse("2026-12-30T05:36:00Z")
 internal val corpusZone: ZoneId = ZoneId.of("America/Los_Angeles")
 
+/** How numbers and dates are written in the United States. */
+internal val enUs: LocaleData = localeOf("en")
+internal val english: LanguageSet = LanguageSet(listOf("en"), shown = "en")
+
 /** The user of the corpus with a clock that counts to 24. */
 internal val with24Hours: LocaleData =
     with(enUs) { LocaleData(region, decimalSeparator, groupSeparator, dateOrder, is24Hour = true) }
@@ -31,10 +38,14 @@ internal val corpusRates: ExchangeRates = checkNotNull(exchangeRatesFrom(readRes
 
 /** The parser with all rules, English and real units, and the evaluator, where and when the corpus is. */
 internal object RealWorld {
-    private val parser = QueryParser(UnitData.catalog, EnglishLanguage, contextRules)
-    private val printer = ParsedLinePrinter(EnglishLanguage)
+    private val parser = QueryParser(
+        UnitCatalog(english.spellings, UnitData.clock, UnitData.angles),
+        english,
+        contextRules,
+    )
+    private val printer = ParsedLinePrinter(english)
 
-    private val evaluator = Evaluator(corpusRates, EnglishLanguage.zones.nameOf(corpusZone))
+    private val evaluator = Evaluator(corpusRates, english.zones.nameOf(corpusZone))
 
     fun parse(text: String, zone: ZoneId = corpusZone, preferred: List<Reading> = emptyList()): ParseResult =
         parser.parse(Query(text, enUs, corpusNow, zone, preferred = preferred))
@@ -43,6 +54,9 @@ internal object RealWorld {
 
     /** The line as the engine shows it, see [withAverages]. */
     fun print(tree: Node, locale: LocaleData = enUs): String = printer.print(evaluator.withAverages(tree), locale).text
+
+    /** The name of a unit without a number, as in the parsed line. */
+    fun nameOf(unit: CatalogUnit): String = english.units.nameOf(unit, UnitPlace.Alone)
 
     /** Whether both trees have the same meaning, if every month and year has its average length. */
     fun areSame(one: Node, other: Node): Boolean = evaluator.withAverages(one).hasSameMeaningAs(

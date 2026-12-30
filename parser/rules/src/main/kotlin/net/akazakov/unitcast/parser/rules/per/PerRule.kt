@@ -11,6 +11,7 @@ import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.RulePart
+import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
@@ -46,11 +47,17 @@ public object PerRule : ContextRule {
         )
 
     /** Two units of one dimension with nothing before them ask how many of the first are in the second. */
-    private fun readFactor(scope: LiteralScope): List<LiteralMatch> = scope.unitNamesAt(scope.start).flatMap { shown ->
+    private fun readFactor(scope: LiteralScope): List<LiteralMatch> {
+        // After a word, the unit belongs to it.
+        val isPossible = scope.start == 0 || scope.token(scope.start - 1) is Token.Symbol
+        return if (isPossible) scope.unitNamesAt(scope.start).flatMap { readFactor(scope, it) } else emptyList()
+    }
+
+    private fun readFactor(scope: LiteralScope, shown: ScopeMatch<WrittenUnit>): List<LiteralMatch> {
         val slash = (shown.end + 1)
             .takeIf { scope.start == 0 && (scope.token(shown.end) as? Token.Symbol)?.text == "/" }
         val index = scope.roleAt(shown.end, per)?.end ?: slash
-        index?.let(scope::unitsAt).orEmpty().mapNotNull { counted ->
+        return index?.let(scope::unitsAt).orEmpty().mapNotNull { counted ->
             val span = scope.span(scope.start, counted.end)
             shown.toLiteral(counted) { target, unit -> convertOne(scope, unit, target, span) }
         }

@@ -1,34 +1,59 @@
 package net.akazakov.unitcast.engine
 
+import net.akazakov.unitcast.language.SetStyle
+import net.akazakov.unitcast.language.UnitWords
+import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
+import net.akazakov.unitcast.parser.core.catalog.Reading
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.ZoneReading
+import net.akazakov.unitcast.parser.core.language.UnitPlace
+import net.akazakov.unitcast.parser.core.language.ZoneNames
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
-import net.akazakov.unitcast.units.UnitData
+import net.akazakov.unitcast.units.UnitSet
+import net.akazakov.unitcast.units.key
+import java.math.BigDecimal
 
 private val superscripts = "-0123456789".toList().zip("⁻⁰¹²³⁴⁵⁶⁷⁸⁹".toList()).toMap()
 
-/** The short name of a [unit], such as `km/h` or `lb/ft³`. A unit without a symbol is in the [plural][isPlural]. */
-internal fun unitText(unit: UnitExpression, isPlural: Boolean): String = UnitData.shownAs(unit)
-    ?: written(unit, isPlural) { UnitData.definitionOf(it).symbol.run { UnitName(one, many) } }
+/** Writes units and [places] in the [words] of one language. */
+internal class UnitText(private val words: UnitWords, private val places: ZoneNames) {
+    /** The short name of a [unit], such as `km/h` or `lb/ft³`, which may depend on the number at its [place]. */
+    fun symbol(unit: UnitExpression, place: UnitPlace = UnitPlace.After(null)): String =
+        words.shownAs(unit.key()) ?: written(unit, place, words::symbolOf)
 
-/** The full name of a [unit], such as `kilometers/hour`. */
-internal fun unitName(unit: UnitExpression, isPlural: Boolean = true): String =
-    written(unit, isPlural) { UnitName(it.one, it.many) }
+    /** The full name of a [unit], such as `kilometers/hour`. */
+    fun name(unit: UnitExpression, place: UnitPlace = UnitPlace.After(null)): String =
+        written(unit, place, words::nameOf)
 
-private class UnitName(val one: String, val many: String)
+    /** The full name of a [reading]. */
+    fun name(reading: Reading): String = when (reading) {
+        is ZoneReading -> places.textOf(reading.name)
 
-private fun written(unit: UnitExpression, isPlural: Boolean, nameOf: (CatalogUnit) -> UnitName): String {
-    fun power(factor: UnitFactor, exponent: Int, isPlural: Boolean): String {
-        val name = nameOf(factor.unit)
-        return (if (isPlural) name.many else name.one) + if (exponent == 1) "" else superscript(exponent)
+        is UnitReading -> {
+            val unit = UnitExpression(reading.factors.map { UnitFactor(it.unit, it.exponent, Span(0, 0)) })
+            val count = if (reading.count.compareTo(BigDecimal.ONE) == 0) "" else "${reading.count.toPlainString()} "
+            count + name(unit)
+        }
     }
 
-    val (above, below) = unit.factors.partition { it.exponent > 0 }
-    return if (above.isEmpty()) {
-        below.joinToString("·") { power(it, it.exponent, isPlural = false) }
-    } else {
-        above.joinToString("·") { power(it, it.exponent, isPlural && it === above.last()) } +
-            below.joinToString("") { "/" + power(it, -it.exponent, isPlural = false) }
+    fun styleOf(set: UnitSet): SetStyle = words.styleOf(set)
+
+    private fun written(unit: UnitExpression, place: UnitPlace, nameOf: (CatalogUnit, UnitPlace) -> String): String {
+        fun power(factor: UnitFactor, exponent: Int, place: UnitPlace): String {
+            val single = nameOf(factor.unit.single, place)
+            val name = if (factor.unit.isSingle) single else "${factor.unit.count} $single"
+            return name + if (exponent == 1) "" else superscript(exponent)
+        }
+
+        val (above, below) = unit.factors.partition { it.exponent > 0 }
+        return if (above.isEmpty()) {
+            below.joinToString("·") { power(it, it.exponent, UnitPlace.Each) }
+        } else {
+            above.joinToString("·") { power(it, it.exponent, if (it === above.last()) place else UnitPlace.Each) } +
+                below.joinToString("") { "/" + power(it, -it.exponent, UnitPlace.Each) }
+        }
     }
 }
 

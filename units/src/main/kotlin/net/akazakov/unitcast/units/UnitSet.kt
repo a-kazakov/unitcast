@@ -6,10 +6,6 @@ import net.akazakov.unitcast.parser.core.tree.UnitExpression
 /** [units] of one dimension that people use together for one amount, as in `5 ft 3 in`, the largest first. */
 public class UnitSet(
     public val units: List<CatalogUnit>,
-    /** How this set writes some of its units, by their ids. The others have their usual symbols. */
-    public val symbols: Map<String, String>,
-    /** Whether there are no spaces between the numbers and the symbols. */
-    public val isJoined: Boolean,
     /** Where people use this set, and rather than another one of its dimension; everywhere if there are none. */
     public val regions: Set<String>,
 ) {

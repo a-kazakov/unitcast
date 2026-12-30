@@ -32,7 +32,7 @@ internal class Search(
     private val dateOrder: DateOrder,
 ) {
     private val tokens = state.tokens
-    private val units = UnitReader(state, names, parts.unitJoins)
+    private val units = UnitReader(state, names, parts.unitJoins, parts.conversions)
     private val known = HashMap<Pair<Level, Int>, List<Candidate>>()
     private val calls = CallReader(state, units, ::expressions)
     private val primaries = PrimaryReader(state, units, calls, ::expressions, parts.literals, ::Scope)
@@ -89,17 +89,17 @@ internal class Search(
             }
         }
 
-        override fun numberWordAt(index: Int): NumberWord? = state.words.numberWordAt(index)
+        override fun numberWordAt(index: Int): WordMatch<NumberWord>? = state.words.numberWordAt(index)
 
-        override fun monthAt(index: Int): Int? = state.words.monthAt(index)
+        override fun monthAt(index: Int): WordMatch<Int>? = state.words.monthAt(index)
 
-        override fun weekdayAt(index: Int): Int? = state.words.weekdayAt(index)
+        override fun weekdayAt(index: Int): WordMatch<Int>? = state.words.weekdayAt(index)
 
         override fun zoneAt(index: Int): WordMatch<NamedZone>? = state.words.zoneAt(index)
 
         override fun unitsAt(index: Int): List<ScopeMatch<WrittenUnit>> = units.unitsAt(index)
 
-        override fun unitNamesAt(index: Int): List<ScopeMatch<WrittenUnit>> = units.powersAt(index)
+        override fun unitNamesAt(index: Int): List<ScopeMatch<WrittenUnit>> = units.powers.at(index)
 
         override fun expressionsAt(index: Int): List<ScopeMatch<Operand>> {
             require(index > start) { "a phrase cannot begin with itself" }

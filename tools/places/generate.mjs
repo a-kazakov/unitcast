@@ -4,10 +4,10 @@
 //
 // The folder keeps the downloaded files, 220 MB; what is there already is not downloaded again. Needs `unzip`.
 //
-// places.txt has one line for each meaning of a name: the name as the app looks it up, the name that the app shows,
+// world-places.txt has one line for each meaning of a name: the name as the app looks it up, the name that the app shows,
 // the time zone and the region. The lines are sorted by name; of the lines with one name, the first is the place that
 // the name means alone. Those with a `+` at the end are offered beside it, and the others need a region after them.
-// regions.txt has the names of the regions.
+// world-regions.txt has the names of the regions.
 
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +16,7 @@ import { createInterface } from 'node:readline';
 
 const SOURCE = 'https://download.geonames.org/export/dump/';
 const TARGET = new URL(
-  '../../language/english/src/main/resources/net/akazakov/unitcast/language/english/', import.meta.url);
+  '../../language/src/main/resources/net/akazakov/unitcast/language/', import.meta.url);
 /** Every town with so many people is a place. */
 const LARGE = 100_000;
 /** A smaller town is one too if it shares the name of another place: with the region after it, people mean it. */
@@ -304,7 +304,7 @@ const lines = [...meanings.keys()].sort(byCodeUnits).flatMap((key) => {
   return meanings.get(key).map(({ place }) => [key, shownName(place), place.zone, place.region,
     ...(others.includes(place) ? ['+'] : [])]).filter(([, shown]) => shown).map((line) => line.join('|'));
 });
-writeFileSync(new URL('places.txt', TARGET), [CREDIT, ...lines, ''].join('\n'));
+writeFileSync(new URL('world-places.txt', TARGET), [CREDIT, ...lines, ''].join('\n'));
 
 // 5. The names of the regions, as they stand after a town.
 const regionLines = new Set();
@@ -320,5 +320,5 @@ for (const line of names.states) {
     for (const name of abbreviations) regionLines.add(`${keyOf(name)}|${country}-${number}`);
   }
 }
-writeFileSync(new URL('regions.txt', TARGET), [...regionLines].sort(byCodeUnits).join('\n') + '\n');
+writeFileSync(new URL('world-regions.txt', TARGET), [...regionLines].sort(byCodeUnits).join('\n') + '\n');
 console.log(`${chosen.size} towns, ${regions.length} regions, ${meanings.size} names, ${lines.length} lines`);

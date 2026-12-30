@@ -7,16 +7,17 @@ import java.math.BigDecimal
 /** What the evaluator and the converter know about a [unit]. */
 public class UnitDefinition(
     public val unit: CatalogUnit,
-    public val symbol: UnitSymbol,
     public val scale: Scale,
     public val traits: Traits,
+    /** The prefixes that it takes; none if it has one. */
+    public val prefixes: List<Prefix> = emptyList(),
     /** Set for a unit whose length depends on the calendar, such as a month. */
     public val average: Average? = null,
 )
 
 /**
  * The average length of a unit that has no fixed one, which every calculation without a date uses. The parsed line
- * states it: both units are the same unit under a name that contains the length, and the catalog knows these names.
+ * states it: both are the same unit with a name that contains the length.
  */
 public class Average(
     /** An exact number of days. */
@@ -26,9 +27,6 @@ public class Average(
     /** With its length in parentheses, for the unit of an answer. */
     public val target: CatalogUnit,
 )
-
-/** How answers write a unit after the number one and after other numbers: a symbol, or the full name. */
-public class UnitSymbol(public val one: String, public val many: String)
 
 /** The size of a unit. An amount x of it is (x + [shift]) × [factor] base units. */
 public class Scale(

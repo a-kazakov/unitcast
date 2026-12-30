@@ -10,9 +10,12 @@ import java.math.BigDecimal
  *
  * A phrase is one or more words, numbers and signs, written as in a query. Case does not matter unless a
  * property says so. A phrase may appear in several lists; the parser then tries all its meanings.
+ *
+ * `_x` is an ending and `x_` a beginning that is written together with another word. After a number or a sign, an
+ * ending needs no word.
  */
 public interface LanguagePack {
-    /** The words that context rules listen to. */
+    /** The words that context rules listen to, and the silent ones, which the parser leaves out. */
     public val roles: List<RoleWord>
 
     /** Words for arithmetic operations. The signs are part of the grammar and not listed. */
@@ -34,6 +37,7 @@ public interface LanguagePack {
     public val numberSyntax: NumberSyntax
     public val calendar: CalendarWords
     public val zones: ZoneNames
+    public val units: UnitNames
 
     /** Signs at the end of a query that have no meaning. */
     public val ignoredEndings: Set<String>
@@ -73,7 +77,7 @@ public class ConstantName(
     public val isCircular: Boolean = false,
 )
 
-/** A single word for a number. */
+/** A word or a phrase for a number. */
 public class NumberWord(
     public val text: String,
     /** The number itself; for a [NumberWordKind.Fraction] its denominator. */
@@ -83,16 +87,22 @@ public class NumberWord(
 
 /** How a number word combines with its neighbours. */
 public enum class NumberWordKind {
-    /** Zero to nineteen. */
+    /** Zero to nineteen, and what is one word below a hundred, such as thirty-one. */
     Unit,
 
     /** Twenty, thirty and so on. */
     Ten,
     Hundred,
+
+    /** Several hundreds in one word. */
+    Hundreds,
     Dozen,
 
-    /** A power of a thousand. */
+    /** A power of a thousand, or another large number that multiplies what stands before it. */
     Scale,
+
+    /** A power of ten thousand, which multiplies all smaller scales before it. */
+    Myriad,
 
     /** The name of a part, such as a third. */
     Fraction,

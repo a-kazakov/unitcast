@@ -1,0 +1,168 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: EG . , day 12
+plural zero: n = 0
+plural one: n = 1
+plural two: n = 2
+plural few: n % 100 = 3..10
+plural many: n % 100 = 11..99
+month 1: يناير
+month 2: فبراير
+month 3: مارس
+month 4: أبريل
+month 5: مايو
+month 6: يونيو
+month 7: يوليو
+month 8: أغسطس
+month 9: سبتمبر
+month 10: أكتوبر
+month 11: نوفمبر
+month 12: ديسمبر
+weekday 1: الاثنين
+last-weekday 1: الإثنين الماضي
+this-weekday 1: الإثنين الحالي
+next-weekday 1: الإثنين القادم
+weekday 2: الثلاثاء
+last-weekday 2: الثلاثاء الماضي
+this-weekday 2: الثلاثاء الحالي
+next-weekday 2: الثلاثاء القادم
+weekday 3: الأربعاء
+last-weekday 3: الأربعاء الماضي
+this-weekday 3: الأربعاء الحالي
+next-weekday 3: الأربعاء القادم
+weekday 4: الخميس
+last-weekday 4: الخميس الماضي
+this-weekday 4: الخميس الحالي
+next-weekday 4: الخميس القادم
+weekday 5: الجمعة
+last-weekday 5: الجمعة الماضي
+this-weekday 5: الجمعة الحالي
+next-weekday 5: الجمعة القادم
+weekday 6: السبت
+last-weekday 6: السبت الماضي
+this-weekday 6: السبت الحالي
+next-weekday 6: السبت القادم
+weekday 7: الأحد
+last-weekday 7: الأحد الماضي
+this-weekday 7: الأحد الحالي
+next-weekday 7: الأحد القادم
+from-today 0: اليوم
+from-today 1: غدًا
+from-today 2: بعد الغد
+from-today -1: أمس
+from-today -2: أول أمس
+before-noon: ص
+after-noon: م
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: one=خلال سنة واحدة;two=خلال سنتين;few=خلال {0} سنوات;خلال {0} سنة
+ahead day: one=خلال يوم واحد;two=خلال يومين;few=خلال {0} أيام;many=خلال {0} يومًا;خلال {0} يوم
+ahead hour: one=خلال ساعة واحدة;two=خلال ساعتين;few=خلال {0} ساعات;خلال {0} ساعة
+ahead minute: one=خلال دقيقة واحدة;two=خلال دقيقتين;few=خلال {0} دقائق;خلال {0} دقيقة
+ahead second: one=خلال ثانية واحدة;two=خلال ثانيتين;few=خلال {0} ثوانٍ;خلال {0} ثانية
+passed year: one=قبل سنة واحدة;two=قبل سنتين;few=قبل {0} سنوات;قبل {0} سنة
+passed day: one=قبل يوم واحد;two=قبل يومين;few=قبل {0} أيام;many=قبل {0} يومًا;قبل {0} يوم
+passed hour: one=قبل ساعة واحدة;two=قبل ساعتين;few=قبل {0} ساعات;قبل {0} ساعة
+passed minute: one=قبل دقيقة واحدة;two=قبل دقيقتين;few=قبل {0} دقائق;قبل {0} دقيقة
+passed second: one=قبل ثانية واحدة;two=قبل ثانيتين;few=قبل {0} ثوانِ;قبل {0} ثانية
+number 0: صفر
+number 1: واحد, واحدة
+number 2: إثنان, إثنتان
+number 3: ثلاثة
+number 4: أربعة
+number 5: خمسة
+number 6: ستة
+number 7: سبعة
+number 8: ثمانية
+number 9: تسعة
+number 10: عشرة
+number 11: إحدى عشر
+number 12: إثنا عشر, إثنتا عشرة
+number 13: ثلاثة عشر
+number 14: أربعة عشر
+number 15: خمسة عشر
+number 16: ستة عشر
+number 17: سبعة عشر
+number 18: ثمانية عشر
+number 19: تسعة عشر
+number 20: عشرون
+number 21: واحد وعشرون
+number 22: إثنان وعشرون
+number 23: ثلاثة وعشرون
+number 24: أربعة وعشرون
+number 25: خمسة وعشرون
+number 26: ستة وعشرون
+number 27: سبعة وعشرون
+number 28: ثمانية وعشرون
+number 29: تسعة وعشرون
+number 30: ثلاثون
+number 31: واحد وثلاثون
+number 32: إثنان وثلاثون
+number 33: ثلاثة وثلاثون
+number 34: أربعة وثلاثون
+number 35: خمسة وثلاثون
+number 36: ستة وثلاثون
+number 37: سبعة وثلاثون
+number 38: ثمانية وثلاثون
+number 39: تسعة وثلاثون
+number 40: أربعون
+number 41: واحد وأربعون
+number 42: إثنان وأربعون
+number 43: ثلاثة وأربعون
+number 44: أربعة وأربعون
+number 45: خمسة وأربعون
+number 46: ستة وأربعون
+number 47: سبعة وأربعون
+number 48: ثمانية وأربعون
+number 49: تسعة وأربعون
+number 50: خمسون
+number 51: واحد وخمسون
+number 52: إثنان وخمسون
+number 53: ثلاثة وخمسون
+number 54: أربعة وخمسون
+number 55: خمسة وخمسون
+number 56: ستة وخمسون
+number 57: سبعة وخمسون
+number 58: ثمانية وخمسون
+number 59: تسعة وخمسون
+number 60: ستون
+number 61: واحد وستون
+number 62: إثنان وستون
+number 63: ثلاثة وستون
+number 64: أربعة وستون
+number 65: خمسة وستون
+number 66: ستة وستون
+number 67: سبعة وستون
+number 68: ثمانية وستون
+number 69: تسعة وستون
+number 70: سبعون
+number 71: واحد وسبعون
+number 72: إثنان وسبعون
+number 73: ثلاثة وسبعون
+number 74: أربعة وسبعون
+number 75: خمسة وسبعون
+number 76: ستة وسبعون
+number 77: سبعة وسبعون
+number 78: ثمانية وسبعون
+number 79: تسعة وسبعون
+number 80: ثمانون
+number 81: واحد وثمانون
+number 82: إثنان وثمانون
+number 83: ثلاثة وثمانون
+number 84: أربعة وثمانون
+number 85: خمسة وثمانون
+number 86: ستة وثمانون
+number 87: سبعة وثمانون
+number 88: ثمانية وثمانون
+number 89: تسعة وثمانون
+number 90: تسعون
+number 91: واحد وتسعون
+number 92: إثنان وتسعون
+number 93: ثلاثة وتسعون
+number 94: أربعة وتسعون
+number 95: خمسة وتسعون
+number 96: ستة وتسعون
+number 97: سبعة وتسعون
+number 98: ثمانية وتسعون
+number 99: تسعة وتسعون
+number 100: مائة
+number 200: مائتان

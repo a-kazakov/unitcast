@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.rule.PostfixLevel
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.tree.Convert
 import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.isNumberPerUnit
 
@@ -28,6 +29,7 @@ internal class InfixReader(
     private class Continuation(
         val rights: List<Candidate>,
         val isWhole: Boolean = false,
+        val evidence: Evidence = Evidence.None,
         val combine: (Operand, Operand) -> Outcome?,
     )
 
@@ -60,31 +62,40 @@ internal class InfixReader(
         }
         val (whole, others) = continuations(level, left.end).partition { it.isWhole }
         // A left side with an error decides nothing.
-        val complete = whole.filter { left.error == null }.flatMap { combined(start, left, it.rights, it.combine) }
-        // Neither does a longer one that needs rarer readings than a shorter one.
-        val cost = complete.minOfOrNull { it.evidence.cost }
+        val complete = whole.filter { left.error == null }.flatMap { combined(start, left, it) }
+        // Neither does a longer one that is less likely than a shorter one.
+        val cost = complete.minOfOrNull { it.evidence.cost } ?: 0
         val end = complete.filter { it.evidence.cost == cost && !endings.isOpen(it) }.maxOfOrNull { it.end } ?: 0
+        // One that makes no sense as a whole makes none in parts either.
+        val refused = complete.filter { it.error != null }.maxOfOrNull { it.end } ?: 0
+        val isUsed = { right: Candidate ->
+            right.end >= end || (right.end >= refused && (left.evidence + right.evidence).isLikelierThan(cost))
+        }
         return special + complete.filter { it.end >= end } +
-            others.flatMap { next -> combined(start, left, next.rights.filter { it.end >= end }, next.combine) }
+            others.flatMap { next -> combined(start, left, next, isUsed) }
     }
 
     private fun combined(
         start: Int,
         left: Candidate,
-        rights: List<Candidate>,
-        combine: (Operand, Operand) -> Outcome?,
-    ): List<Candidate> = rights.mapNotNull { right ->
-        state.budget.step()
-        state.combine(start, left, right, combine)
+        next: Continuation,
+        isUsed: (Candidate) -> Boolean = { true },
+    ): List<Candidate> {
+        val first = left.with(next.evidence)
+        return next.rights.filter(isUsed).mapNotNull { right ->
+            state.budget.step()
+            state.combine(start, first, right, next.combine)
+        }
     }
 
     /** The whole value on the left for each one of the units after a slash. */
     private fun dividedByUnits(start: Int, left: Candidate): List<Candidate> =
-        units.divisorsAfter(left.end).mapNotNull { unit ->
+        units.divisorsAfter(left.end, left.value?.type).mapNotNull { unit ->
             state.budget.step()
             val value = left.value
             val divisor = unit.value
-            val evidence = left.evidence + unit.evidence
+            val fallback = if (value?.isFallback == true) Evidence.of(Likelihood.DividedFallback) else Evidence.None
+            val evidence = left.evidence + unit.evidence + fallback
             if (value == null || divisor == null) {
                 broken(unit.end, checkNotNull(worstOf(left, unit)), evidence)
             } else {
@@ -101,7 +112,13 @@ internal class InfixReader(
         return signs + parts.infix[level].orEmpty().mapNotNull { part ->
             rightsOf(part, index)?.let { rights ->
                 val complete = if (part.isWhole) rights.filter { it.error == null } else rights
-                Continuation(complete, part.isWhole) { left, right -> part.combine(context, left, right) }
+                Continuation(complete, part.isWhole, part.evidence) { left, right ->
+                    part.combine(
+                        context,
+                        left,
+                        right,
+                    )
+                }
             }
         }
     }
@@ -150,6 +167,15 @@ internal class InfixReader(
             }
         }
 }
+
+/** This value on the left of something that needs the evidence of a [word]. */
+private fun Candidate.with(word: Evidence): Candidate {
+    val conversion = if (value?.node is Convert) Evidence.of(Likelihood.AfterConversion) else Evidence.None
+    return Candidate(end, value, error, evidence + word + conversion)
+}
+
+private val InfixPart.evidence: Evidence
+    get() = if (isUnusual) Evidence.of(Likelihood.RateForAmount) else Evidence.None
 
 private fun signsOf(level: Level): List<Operator> = when (level) {
     Level.Sum -> listOf(Operator.Add, Operator.Subtract)

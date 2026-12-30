@@ -12,7 +12,7 @@ import java.time.ZoneId
 class ZoneRoundTripTest {
     @Test
     fun `the name that the line shows for every place can be parsed`() {
-        val names = readResource("net/akazakov/unitcast/language/english/places.txt").lines()
+        val names = readResource("net/akazakov/unitcast/language/world-places.txt").lines()
             .mapNotNull { it.split('|').getOrNull(1) }.distinct()
         val failures = names.filter { RealWorld.parse("3 pm $it") !is ParseResult.Success }
 
@@ -22,7 +22,7 @@ class ZoneRoundTripTest {
 
     @Test
     fun `every place that is offered for a name has a name of its own`() {
-        val names = readResource("net/akazakov/unitcast/language/english/places.txt").lines()
+        val names = readResource("net/akazakov/unitcast/language/world-places.txt").lines()
             .filter { it.endsWith("|+") }.map { it.substringBefore('|') }.distinct()
         val failures = names.mapNotNull { name ->
             val places = placesIn("3 pm $name").singleOrNull()?.options.orEmpty().map { (it as ZoneReading).name }

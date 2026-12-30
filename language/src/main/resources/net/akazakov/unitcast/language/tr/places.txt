@@ -1,0 +1,360 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Kinshasa|Kinşasa
+Brazzaville|Brazzavil|Brazavil
+Djibouti|Cibuti
+Algiers|Cezayir
+Cairo|Kahire|Mısır
+Laayoune|Laayoune|Layun
+Asmera|Asmara
+Ceuta|Septe
+Libreville|Librevil
+Accra|Akra
+Conakry|Konakri
+Tripoli, Libya|Trablus
+Casablanca|Kazablanka|Dâr-ül-Beydâ
+Khartoum|Hartum
+Mogadishu|Mogadişu
+Juba|Cuba
+N'Djamena|N’Djamena
+Tunis|Tunus
+Dar es Salaam|Darüsselam
+Rio Gallegos|Río Gallegos
+San Miguel de Tucumán|San Miguel de Tucumán|Tucumán
+Córdoba, Argentina|Córdoba
+Eirunepe|Eirunepé
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+Noronha|Fernando de Noronha
+Coral Harbour|Atikokan
+St. John's, Canada|St. John’s
+Bogota|Bogotá|Kolombiya
+Costa Rica|Kosta Rika
+Curacao|Curaçao
+Dominica|Dominika
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+Jamaica|Jamaika
+St Kitts|St. Kitts
+Saint Lucia|St. Lucia
+Mexico City|Ciudad de México|Ciudad de Mexico|Meksika
+Miquelon|Saint-Pierre
+Puerto Rico|Porto Riko
+Lower Princes|Lower Prince’s Quarter
+St Vincent|St. Vincent
+St Thomas|St. Thomas
+Kabul|Kabil|Kâbil
+Yerevan|Erivan
+Baku|Bakü
+Dhaka|Dakka|Bangladeş
+Bahrain|Bahreyn
+Ürümqi|Urumçi
+Shanghai|Şanghay
+Nicosia|Lefkoşa
+Famagusta|Gazimağusa
+Tbilisi|Tiflis
+Jakarta|Cakarta|Endonezya
+Jerusalem|Kudüs|İsrail
+Kolkata|Kalküta
+Baghdad|Bağdat
+Tehran|Tahran
+Bishkek|Bişkek
+Seoul|Seul|Güney Kore
+Kuwait|Kuveyt
+Aktau|Aktau|Aktav
+Atyrau|Atırav
+Qyzylorda|Kızılorda
+Almaty|Almatı
+Beirut|Beyrut
+Colombo, Sri Lanka|Kolombo
+Hovd|Khovd
+Ulaanbaatar|Ulan Batur|Moğolistan
+Macau|Makao
+Kuching|Kuçing
+Muscat|Maskat
+Karachi|Karaçi
+Gaza|Gazze
+Hebron|El Halil
+Qatar|Katar
+Irkutsk|İrkutsk
+Chita, Russia|Çita
+Khandyga|Handiga
+Sakhalin|Sahalin
+Kamchatka|Kamçatka
+Anadyr|Anadır
+Riyadh|Riyad|Suudi Arabistan
+Singapore|Singapur
+Damascus|Şam
+Dushanbe|Duşanbe
+Ashgabat|Aşkabat
+Samarkand|Semerkant
+Tashkent|Taşkent|Özbekistan
+Ho Chi Minh City|Ho Chi Minh City|Ho Chi Minh Kenti
+Canary|Kanarya Adaları
+Faeroe|Faroe
+South Georgia|Güney Georgia
+Azores|Azor Adaları
+Madeira|Madeira Adaları
+Saint Helena|St. Helena
+Sydney|Sidney
+Tirana|Tiran
+Vienna|Viyana|Avusturya
+Sarajevo|Saraybosna
+Brussels|Brüksel|Belçika
+Sofia|Sofya
+Zurich|Zürih|İsviçre
+Prague|Prag|Çekya
+Busingen|Büsingen
+Copenhagen|Kopenhag|Danimarka
+London, United Kingdom|Londra
+Gibraltar|Cebelitarık
+Athens, Greece|Atina
+Budapest|Budapeşte|Macaristan
+Isle of Man|Man Adası
+Rome|Roma|İtalya
+Luxembourg|Lüksemburg
+Monaco|Monako
+Chisinau|Kişinev
+Skopje|Üsküp
+Warsaw|Varşova|Polonya
+Lisbon|Lizbon|Portekiz
+Bucharest|Bükreş|Romanya
+Belgrade|Belgrad
+Moscow|Moskova|Rusya
+Astrakhan|Astrahan
+Stockholm|Stokholm|İsveç
+Istanbul|İstanbul
+Vatican|Vatikan
+Comoro|Komor
+Maldives|Maldivler
+Reunion|Réunion
+Mahe|Mahé
+Easter|Paskalya Adası
+Galapagos|Galápagos
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Canton Adası
+Noumea|Nouméa
+Marquesas|Markiz Adaları
+Wallis|Wallis & Futuna
+Ascension Island|Ascension Adası
+Dubai|Dubai|Birleşik Arap Emirlikleri
+Afghanistan|Afganistan
+Antigua & Barbuda|Antigua ve Barbuda
+Albania|Arnavutluk
+Armenia|Ermenistan
+Antarctica|Antarktika
+Buenos Aires|Buenos Aires|Arjantin
+American Samoa|Amerikan Samoası
+Canberra|Kanberra|Avustralya
+Aland Islands|Åland Adaları
+Azerbaijan|Azerbaycan
+Bosnia & Herzegovina|Bosna-Hersek
+Bulgaria|Bulgaristan
+Bolivia|Bolivya
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Karayip Hollandası
+Brasilia|Brasilia|Brezilya
+Bahamas|Bahamalar
+Bhutan|Butan
+Bouvet Island|Bouvet Adası
+Botswana|Botsvana
+Ottawa|Ottawa|Kanada
+Cocos|Cocos (Keeling) Adaları
+Congo - Kinshasa|Kongo - Kinşasa
+Central African Republic|Orta Afrika Cumhuriyeti
+Congo - Brazzaville|Kongo - Brazavil
+Cook Islands|Cook Adaları
+Santiago|Santiago|Şili
+Cameroon|Kamerun
+Beijing|Pekin|Çin
+Clipperton Island|Clipperton Adası
+Cuba|Küba
+Christmas Island|Christmas Adası
+Cyprus|Kıbrıs
+Berlin|Berlin|Almanya
+Dominican Republic|Dominik Cumhuriyeti
+Algeria|Cezayir
+Ceuta & Melilla|Ceuta ve Melilla
+Quito|Quito|Ekvador
+Estonia|Estonya
+Western Sahara|Batı Sahra
+Eritrea|Eritre
+Madrid|Madrid|İspanya
+Ethiopia|Etiyopya
+European Union|Avrupa Birliği
+Eurozone|Euro Bölgesi
+Helsinki|Helsinki|Finlandiya
+Falkland Islands|Falkland Adaları
+Palikir|Palikir|Mikronezya
+Faroe Islands|Faroe Adaları
+Paris|Paris|Fransa
+London|London|Birleşik Krallık|BK
+Tbilisi, Georgia|Tiflis|Gürcistan
+French Guiana|Fransız Guyanası
+Ghana|Gana
+Greenland|Grönland
+Gambia|Gambiya
+Guinea|Gine
+Equatorial Guinea|Ekvator Ginesi
+Athens|Athens|Yunanistan
+South Georgia & South Sandwich Islands|Güney Georgia ve Güney Sandwich Adaları
+Guinea-Bissau|Gine-Bissau
+Hong Kong SAR China|Çin Hong Kong ÖİB
+Heard Island & McDonald Islands|Heard Adası ve McDonald Adaları
+Croatia|Hırvatistan
+Canary Islands|Kanarya Adaları
+Dublin|Dublin|İrlanda
+India|Hindistan|Yeni Delhi
+British Indian Ocean Territory|Britanya Hint Okyanusu Toprakları
+Iraq|Irak
+Iran|İran
+Iceland|İzlanda
+Jordan|Ürdün
+Tokyo|Tokyo|Japonya
+Kyrgyzstan|Kırgızistan
+Cambodia|Kamboçya
+Comoros|Komorlar
+St. Kitts & Nevis|Saint Kitts ve Nevis
+North Korea|Kuzey Kore
+Cayman Islands|Cayman Adaları
+Kazakhstan|Kazakistan
+Lebanon|Lübnan
+Liberia|Liberya
+Lithuania|Litvanya
+Latvia|Letonya
+Morocco|Fas
+Montenegro|Karadağ
+Madagascar|Madagaskar
+Marshall Islands|Marshall Adaları
+North Macedonia|Kuzey Makedonya
+Nay Pyi Taw|Nay Pyi Taw|Myanmar (Burma)
+Macao SAR China|Çin Makao ÖİB
+Macao|Makao
+Northern Mariana Islands|Kuzey Mariana Adaları
+Martinique|Martinik
+Mauritania|Moritanya
+Malawi|Malavi
+Kuala Lumpur|Kuala Lumpur|Malezya
+Mozambique|Mozambik
+Namibia|Namibya
+New Caledonia|Yeni Kaledonya
+Niger|Nijer
+Norfolk Island|Norfolk Adası
+Lagos|Lagos|Nijerya
+Nicaragua|Nikaragua
+Amsterdam|Amsterdam|Hollanda
+Oslo|Oslo|Norveç
+Wellington|Wellington|Yeni Zelanda
+Oman|Umman
+French Polynesia|Fransız Polinezyası
+Port Moresby|Port Moresby|Papua Yeni Gine
+Manila|Manila|Filipinler
+St. Pierre & Miquelon|Saint Pierre ve Miquelon
+Pitcairn|Pitcairn|Pitcairn Adaları
+Palestinian Territory|Palestinian Territory|Filistin Bölgeleri|Filistin
+Outlying Oceania|Uzak Okyanusya
+Serbia|Sırbistan
+Rwanda|Ruanda
+Solomon Islands|Solomon Adaları
+Seychelles|Seyşeller
+St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|Saint Helena
+Slovenia|Slovenya
+Svalbard & Jan Mayen|Svalbard ve Jan Mayen
+Slovakia|Slovakya
+Somalia|Somali
+Suriname|Surinam
+South Sudan|Güney Sudan
+São Tomé & Príncipe|Sao Tome ve Principe
+Syria|Suriye
+Eswatini|Esvatini
+Turks & Caicos Islands|Turks ve Caicos Adaları
+Chad|Çad
+French Southern and Antarctic Lands|Fransız Güney Toprakları
+Bangkok|Bangkok|Tayland
+Tajikistan|Tacikistan
+Turkmenistan|Türkmenistan
+Tunisia|Tunus
+Trinidad & Tobago|Trinidad ve Tobago
+Taipei|Taipei|Tayvan
+Tanzania|Tanzanya
+Kyiv|Kiev|Ukrayna
+U.S. Outlying Islands|ABD Küçük Harici Adaları
+United Nations|Birleşmiş Milletler
+UN|BM
+Washington D.C.|Washington D.C.|Amerika Birleşik Devletleri|ABD
+Vatican City|Vatikan
+St. Vincent & Grenadines|Saint Vincent ve Grenadinler
+British Virgin Islands|Britanya Virjin Adaları
+U.S. Virgin Islands|ABD Virjin Adaları
+Wallis & Futuna|Wallis ve Futuna
+Pseudo-Accents|Psödo Aksanlar
+Pseudo-Bidi|Psödo Bidi
+Kosovo|Kosova
+Johannesburg|Johannesburg|Güney Afrika
+Zambia|Zambiya
+Zimbabwe|Zimbabve
+Unknown Region|Bilinmeyen Bölge
+Chongqing|Çongçing
+Chengdu|Çengdu
+Wuhan|Vuhan
+Lahore|Lahor
+Nanjing|Nankin
+New York|New York|New York kenti
+Zhengzhou|Çengçou
+Changchun|Çangçun
+St. Petersburg, Russia|Sankt Peterburg
+Alexandria|İskenderiye
+Peshawar|Peşaver
+Jeddah|Cidde
+New Taipei City|Yeni Taipei
+Chittagong|Chattogram
+Ibadan|İbadan
+Hohhot|Huhhot
+Rawalpindi|Ravalpindi
+Busan|Pusan
+Incheon|İncheon
+Caracas|Karakas
+Kaohsiung City|Kaohsiung
+Chicago|Şikago
+Mashhad|Meşhed
+Aleppo|Halep
+Medellín|Medellin
+Sanaa|San'a
+Davao City|Davao
+Abu Dhabi|Abu Dhabi|Abu Dabi
+Sharjah city|Şarika
+Barcelona, Spain|Barselona
+Mosul|Musul
+Mecca|Mekke
+Quetta|Ketta
+Isfahan|İsfahan
+Munich|Münih
+Karaj|Kerec
+Kathmandu|Katmandu
+Tabriz|Tebriz
+Kharkiv|Kharkov
+Huế|Hué
+Milan|Milano
+Jamshedpur|Cemşidpur
+Madinah|Madinah|Medine
+Yaoundé|Yaunde
+Nizhny Novgorod|Nijni Novgorod
+Dammam|Ed Dammam
+Shiraz|Şiraz
+Karbala|Kerbela
+Chelyabinsk|Çelyabinsk
+Mérida, Mexico|Merida
+Hiroshima|Hiroşima
+Shymkent|Çimkent
+Nouakchott|Nuakşot
+Jiujiang|Ciuciang
+Rostov-on-Don|Rostov-na-Donu
+Tangier|Tanca
+Kirkuk|Kerkük
+Cologne|Köln
+Islamabad|İslamabad
+Pristina|Priştine
+Vilnius|Vilnüs
+Bandar Seri Begawan|Bandar Seri Begavan
+Belmopan|Belmopán
+San Marino|San Marino şehri
+US Central|Şikago

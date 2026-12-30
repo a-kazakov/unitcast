@@ -13,7 +13,7 @@ class AlternativesTest {
     fun `every unit has other answers than the query`() {
         val kinds = UnitData.definitions.groupBy { it.unit.dimension }.values.filter { it.size >= 3 }
         val amounts = kinds.flatten().filter { it.isConvertible() }.flatMap { unit ->
-            listOf("2", "2000000").map { "$it ${unit.unit.many}" to unit.unit.id }
+            listOf("2", "2000000").map { "$it ${RealWorld.nameOf(unit.unit)}" to unit.unit.id }
         }
         val failures = amounts.mapNotNull { (query, own) ->
             val answers = (CorpusEngine.answer(query) as Response.Answered).answers

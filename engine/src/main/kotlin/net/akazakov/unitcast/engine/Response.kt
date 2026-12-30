@@ -1,7 +1,6 @@
 package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.evaluator.EvaluationError
-import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.ParseError
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.print.ParsedLine
@@ -13,8 +12,8 @@ public sealed interface Response {
     public class Answered(
         /** The query as a formula. */
         public val parsed: ParsedLine,
-        /** Words of the query with other readings. Send one back as a choice in [Options] to switch to it. */
-        public val alternatives: List<AmbiguousWord>,
+        /** Words of the query with other readings. */
+        public val alternatives: List<WordChoice>,
         /**
          * One or more answers. The first is the main one. If the query has the name of several places, the next ones
          * are for the other places. The rest say the same as the main one in other units.
@@ -41,7 +40,7 @@ public sealed interface Response {
     public class NotComputable(
         public val error: EvaluationError,
         public val parsed: ParsedLine,
-        public val alternatives: List<AmbiguousWord>,
+        public val alternatives: List<WordChoice>,
     ) : Response
 }
 

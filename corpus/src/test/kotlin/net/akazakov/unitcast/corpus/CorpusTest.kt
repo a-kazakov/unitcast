@@ -1,7 +1,5 @@
 package net.akazakov.unitcast.corpus
 
-import net.akazakov.unitcast.language.english.EnglishLanguage
-import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
@@ -50,7 +48,7 @@ class CorpusTest {
         )
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(listOf(3720, 3672, 47), listOf(rows.size, checked.size, deferred.size))
+        assertEquals(listOf(3722, 3674, 47), listOf(rows.size, checked.size, deferred.size))
     }
 
     @Test
@@ -69,7 +67,7 @@ class CorpusTest {
         }
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(3062, trees.size)
+        assertEquals(3064, trees.size)
     }
 
     @Test

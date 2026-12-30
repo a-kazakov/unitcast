@@ -9,7 +9,7 @@ import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.dimension
 
-private val duration = UnitData.catalog.duration
+private val duration = UnitData.clock.dimension
 
 /** Turns numbers with units into base units, and changes the unit of an amount. */
 internal class Quantities(private val conversion: Conversion) {

@@ -18,16 +18,18 @@ import java.time.ZoneOffset
 internal val span: Span = Span(0, 1)
 internal val stretch: Dimension = Dimension.of(BaseDimension("stretch"))
 internal val lapse: Dimension = Dimension.of(BaseDimension("lapse"))
-internal val blip: CatalogUnit = CatalogUnit("blip", "blip", "blips", stretch, sizeRank = 1)
-internal val zork: CatalogUnit = CatalogUnit("zork", "zork", "zorks", lapse, sizeRank = 1)
-internal val whirl: CatalogUnit = CatalogUnit("whirl", "whirl", "whirls", Dimension.None, sizeRank = 1)
-internal val twirl: CatalogUnit = CatalogUnit("twirl", "twirl", "twirls", Dimension.None, sizeRank = 0)
+internal val blip: CatalogUnit = CatalogUnit("blip", stretch, sizeRank = 1)
+internal val zork: CatalogUnit = CatalogUnit("zork", lapse, sizeRank = 1)
+internal val whirl: CatalogUnit = CatalogUnit("whirl", Dimension.None, sizeRank = 1)
+internal val twirl: CatalogUnit = CatalogUnit("twirl", Dimension.None, sizeRank = 0)
 
 /** Two units, one function name of two tokens and no context rule: what the core can do alone. */
 internal object TinyWorld {
     val catalog: UnitCatalog = UnitCatalog(
         spellings = listOf(blip, zork, whirl, twirl)
-            .flatMap { unit -> listOf(unit.one, unit.many).map { UnitSpelling(it, UnitReading(unit)) } } +
+            .flatMap { unit ->
+                listOf(unit.id, unit.id + "s").map { UnitSpelling(it, UnitReading(unit), isName = true) }
+            } +
             listOf(
                 UnitSpelling("¤", UnitReading(blip), writtenBefore = true),
                 UnitSpelling("Bl.", UnitReading(blip), writtenBefore = true),

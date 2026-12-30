@@ -2,13 +2,14 @@ package net.akazakov.unitcast.parser.rules.datetime
 
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
+import net.akazakov.unitcast.parser.core.language.NumberWordKind
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.WordMatch
 import net.akazakov.unitcast.parser.core.token.Token
 import java.math.BigDecimal
 import java.time.LocalTime
 
-/** Digits with colons, or an hour with a half of the day, up to the token [end]. */
+/** Digits with colons, or an hour with a word that makes it one, up to the token [end]. */
 internal class ClockMatch(
     val end: Int,
     private val hours: Int,
@@ -17,9 +18,13 @@ internal class ClockMatch(
     private val seconds: BigDecimal?,
     /** Hours that the half of the day adds, or `null` if the clock counts the whole day. */
     private val offset: Int?,
+    /** Whether there is a word for the hour, so that the digits cannot be a duration. */
+    private val hasMark: Boolean,
+    /** Whether that word is also a unit, which is the more likely meaning. */
+    val isLastResort: Boolean,
 ) {
     /** Whether the digits can also be a duration. */
-    val isDuration: Boolean get() = offset == null
+    val isDuration: Boolean get() = offset == null && !hasMark
 
     private val isWithinHour: Boolean get() = minutes < SIXTY && (seconds ?: BigDecimal.ZERO) < SIXTY.toBigDecimal()
 
@@ -60,18 +65,59 @@ internal class ClockMatch(
 /** Reads times of day. */
 internal class ClockReader(private val scope: LiteralScope) {
     fun read(index: Int): ClockMatch? {
-        val minutes = if (scope.isTight(index + 1, ":")) scope.tightDigitsAt(index + 2) else null
-        val hours = scope.numberAt(index, if (minutes == null) 1..2 else 1..MAX_HOUR_DIGITS)
-        val seconds = if (minutes != null && scope.isTight(index + 3, ":")) secondsAt(index + 4) else null
-        val end = index + 1 + (if (minutes == null) 0 else 2) + if (seconds == null) 0 else 2
-        val half = halves.firstNotNullOfOrNull { (role, hour) ->
-            scope.roleAt(end, role)?.let { WordMatch(it.end, hour) }
-        }
-        return if (hours == null || (minutes == null && half == null)) {
+        val before = halfAt(index)
+        val start = before?.end ?: index
+        return (if (scope.isTight(start + 1, ":")) readColons(start, before) else null) ?: readHour(start, before)
+    }
+
+    private fun readColons(index: Int, before: WordMatch<Int>?): ClockMatch? {
+        val minutes = scope.tightDigitsAt(index + 2)
+        val hours = scope.numberAt(index, 1..MAX_HOUR_DIGITS)
+        val seconds = if (scope.isTight(index + 3, ":")) secondsAt(index + 4) else null
+        val digits = index + if (seconds == null) 3 else 5
+        val mark = scope.roleAt(digits, DateTimeRule.oclock)?.takeIf { scope.unitNamesAt(digits).isEmpty() }
+        val end = mark?.end ?: digits
+        val half = before ?: halfAt(end)
+        return if (hours == null || minutes == null) {
             null
         } else {
-            ClockMatch(half?.end ?: end, hours, minutes ?: 0, seconds, half?.value)
+            ClockMatch(maxOf(half?.end ?: end, end), hours, minutes, seconds, half?.value, mark != null, false)
         }
+    }
+
+    /** An hour with the half of the day or a word after it, which minutes may follow. */
+    private fun readHour(index: Int, before: WordMatch<Int>?): ClockMatch? {
+        val hours = hoursAt(index) ?: return null
+        // The phrase for the half of the day may begin with the word for the hour.
+        val mark = scope.roleAt(hours.end, DateTimeRule.oclock)?.takeIf { halfAt(hours.end) == null }
+        val minutes = mark?.let { minutesAt(it.end) }
+        val end = minutes?.end ?: mark?.end ?: hours.end
+        val half = before ?: halfAt(end)
+        val isUnit = mark != null && half == null && scope.unitNamesAt(hours.end).isNotEmpty()
+        return if (mark == null && half == null) {
+            null
+        } else {
+            val last = maxOf(half?.end ?: end, end)
+            ClockMatch(last, hours.value, minutes?.value ?: 0, seconds = null, half?.value, mark != null, isUnit)
+        }
+    }
+
+    /** Digits or one word for a number. */
+    private fun hoursAt(index: Int): WordMatch<Int>? = scope.numberAt(index, 1..2)?.let { WordMatch(index + 1, it) }
+        ?: scope.numberWordAt(index)?.takeIf { it.value.kind == NumberWordKind.Unit }
+            ?.let { WordMatch(it.end, it.value.value.toInt()) }
+
+    private fun halfAt(index: Int): WordMatch<Int>? = halves.firstNotNullOfOrNull { (role, hour) ->
+        scope.roleAt(index, role)?.let { WordMatch(it.end, hour) }
+    }
+
+    /** The minutes after the word for the hour: a word for the half of it, or digits that a word may follow. */
+    private fun minutesAt(index: Int): WordMatch<Int>? {
+        val half = scope.roleAt(index, DateTimeRule.halfPast)?.let { WordMatch(it.end, SIXTY / 2) }
+        val number = scope.numberAt(index, 1..2)?.takeIf { it < SIXTY }
+        val mark = scope.roleAt(index + 1, DateTimeRule.pastHour)
+        return half ?: number?.takeIf { mark != null || scope.numberAt(index, 2..2) != null }
+            ?.let { WordMatch(mark?.end ?: (index + 1), it) }
     }
 
     private fun secondsAt(index: Int): BigDecimal? {
@@ -81,6 +127,7 @@ internal class ClockReader(private val scope: LiteralScope) {
 
     private companion object {
         const val MAX_HOUR_DIGITS = 6
+        const val SIXTY = 60
         val secondsFormat = Regex("""\d\d(\.\d{1,9})?""")
         val halves = listOf(DateTimeRule.beforeNoon to 0, DateTimeRule.afterNoon to 12)
     }

@@ -16,7 +16,10 @@ internal class ZoneReader(private val scope: LiteralScope) {
      * is no such offset.
      */
     fun read(index: Int): WordMatch<NamedZone?>? {
-        val named = scope.zoneAt(index)
+        val start = scope.roleAt(index, DateTimeRule.zoneBefore)?.end ?: index
+        val named = scope.zoneAt(start)?.let { zone ->
+            WordMatch(scope.roleAt(zone.end, DateTimeRule.zoneAfter)?.end ?: zone.end, zone.value)
+        }
         val offset = named?.takeIf { it.value.id.rules == universalTime.rules }?.let { readOffset(it.end) }
         return offset ?: named
     }

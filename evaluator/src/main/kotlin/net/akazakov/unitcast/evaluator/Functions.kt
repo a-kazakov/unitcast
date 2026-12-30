@@ -29,7 +29,7 @@ import kotlin.math.tanh
 private const val MAX_DEGREE = 100
 
 /** Of an angle whose function was not called by a query. */
-private val usualAngle = UnitFactor(UnitData.catalog.angles.all.first(), exponent = 1, Span(0, 0))
+private val usualAngle = UnitFactor(UnitData.angles.all.first(), exponent = 1, Span(0, 0))
 
 /** The functions of the grammar. The parser has checked the number and the dimensions of the arguments. */
 internal class Functions(private val arithmetic: Arithmetic, private val quantities: Quantities) {

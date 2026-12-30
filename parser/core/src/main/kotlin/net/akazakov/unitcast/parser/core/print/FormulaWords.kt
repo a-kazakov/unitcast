@@ -3,6 +3,8 @@ package net.akazakov.unitcast.parser.core.print
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.language.FunctionName
 import net.akazakov.unitcast.parser.core.language.LanguagePack
+import net.akazakov.unitcast.parser.core.language.UnitNames
+import net.akazakov.unitcast.parser.core.language.ZoneNames
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.MathFunction
@@ -11,7 +13,6 @@ import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import java.math.BigDecimal
-import java.time.LocalDate
 import java.time.LocalTime
 import kotlin.math.abs
 
@@ -24,17 +25,20 @@ internal class FormulaWords(private val language: LanguagePack) {
     private val constants = language.constants.reversed().associate { it.constant to it.phrase }
     private val words = language.printed
 
+    val units: UnitNames get() = language.units
     val percent: String get() = words.percent
     val timestamp: String get() = words.timestamp
     val numberBase: String get() = words.numberBase
+    val arrow: String get() = words.arrow
+    val zones: ZoneNames get() = language.zones
 
     /** A node that has no parts, without the name of its zone. */
     fun leaf(node: Node, locale: LocaleData): String = when (node) {
         is NumberLiteral -> (node.written ?: digits(node.value)).replace('.', locale.decimalSeparator)
         is ConstantValue -> constants.getValue(node.constant)
-        is DateValue -> date(node.date)
+        is DateValue -> words.date(node.date)
         is TimeOfDay -> time(node.time, locale)
-        is Moment -> "${date(node.dateTime.toLocalDate())}, ${time(node.dateTime.toLocalTime(), locale)}"
+        is Moment -> "${words.date(node.dateTime.toLocalDate())}, ${time(node.dateTime.toLocalTime(), locale)}"
         else -> error("a node with parts: $node")
     }
 
@@ -62,25 +66,22 @@ internal class FormulaWords(private val language: LanguagePack) {
         return if (isPlain) short.toPlainString() else "${short.unscaledValue()}$mark$exponent"
     }
 
-    private fun date(date: LocalDate): String {
-        val year = date.year.toString().padStart(YEAR_DIGITS, '0')
-        return "${words.months[date.monthValue - 1]} ${date.dayOfMonth}, $year"
-    }
-
     /** A time on the clock of the user; seconds only if there are any, and never a fraction of them. */
     private fun time(time: LocalTime, locale: LocaleData): String {
         val seconds = if (time.second == 0) "" else ":${twoDigits(time.second)}"
         val rest = ":${twoDigits(time.minute)}$seconds"
         val hour = (time.hour + HALF_DAY - 1) % HALF_DAY + 1
-        val half = if (time.hour < HALF_DAY) words.beforeNoon else words.afterNoon
-        return if (locale.is24Hour) "${time.hour}$rest" else "$hour$rest $half"
+        return if (locale.is24Hour) {
+            "${time.hour}$rest"
+        } else {
+            words.time("$hour$rest", time.hour < HALF_DAY)
+        }
     }
 
     private fun twoDigits(number: Int): String = number.toString().padStart(2, '0')
 
     private companion object {
         const val HALF_DAY = 12
-        const val YEAR_DIGITS = 4
 
         /** 9999 is easy to read without groups. */
         const val GROUPED_DIGITS = 5

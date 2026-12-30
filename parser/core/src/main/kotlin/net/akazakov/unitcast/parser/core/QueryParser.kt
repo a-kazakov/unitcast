@@ -23,8 +23,12 @@ import net.akazakov.unitcast.parser.core.token.LexicalCheck
 import net.akazakov.unitcast.parser.core.token.Lexicon
 import net.akazakov.unitcast.parser.core.token.NumberSuffixes
 import net.akazakov.unitcast.parser.core.token.QueryWords
+import net.akazakov.unitcast.parser.core.token.SilentWords
 import net.akazakov.unitcast.parser.core.token.TokenList
 import net.akazakov.unitcast.parser.core.token.Tokenizer
+import net.akazakov.unitcast.parser.core.token.WordSplitter
+import net.akazakov.unitcast.parser.core.token.silent
+import net.akazakov.unitcast.parser.core.token.withoutSilentWords
 import net.akazakov.unitcast.parser.core.tree.ambiguousPlaces
 import net.akazakov.unitcast.parser.core.tree.openUnits
 import java.time.temporal.ChronoUnit
@@ -39,8 +43,8 @@ import java.util.BitSet
  *
  * Creating a parser builds indexes, so keep it. It is immutable and can be used by several threads.
  *
- * @throws IllegalArgumentException if two rules have the same identifier, or if a role of the language pack
- *   has no rule or the other way round.
+ * @throws IllegalArgumentException if two rules have the same identifier, or if a role of the language pack has no
+ * rule.
  */
 public class QueryParser(
     private val catalog: UnitCatalog,
@@ -51,15 +55,14 @@ public class QueryParser(
     private val lexicon = Lexicon(catalog, language)
     private val tokenizer =
         Tokenizer(language.numberSyntax, language.ignoredEndings, lexicon::functionOf, lexicon::isAbbreviation)
+    private val splitter = WordSplitter(lexicon)
     private val circular = language.constants.filter { it.isCircular }.map { it.constant }.toSet()
 
     init {
         val identifiers = rules.map { it.id }
         require(identifiers.distinct() == identifiers) { "rules with the same identifier: $identifiers" }
-        val spoken = language.roles.map { it.role }.toSet()
-        require(spoken == parts.roles) {
-            "roles without a rule: ${spoken - parts.roles}, roles without a word: ${parts.roles - spoken}"
-        }
+        val unknown = language.roles.map { it.role }.toSet() - parts.roles - silent
+        require(unknown.isEmpty()) { "roles without a rule: $unknown" }
     }
 
     public fun parse(query: Query): ParseResult {
@@ -69,16 +72,34 @@ public class QueryParser(
             ParseResult.Failure(ParseError(Reason.TooComplex, whole))
         } else {
             val preferred = query.seen.map { it.reading } + query.preferred
-            val result = parse(query, tokens, preferred)
             // A preference chooses between meanings. A query that has one must not become an error.
-            val isWrong = result is ParseResult.Failure && preferred.isNotEmpty()
-            if (isWrong) parse(query, tokens, emptyList()) else result
+            val attempts = listOf(preferred, emptyList()).distinct()
+            val spoken = spokenTokens(tokens, query)
+            val results = spoken.asSequence().flatMap { list -> attempts.map { list to it } }
+                .map { (list, preference) -> parse(query, list, preference) }
+            results.firstOrNull { it is ParseResult.Success } ?: results.first()
         }
     }
 
+    /** The [tokens] as words with a meaning. Each list lacks more of the silent ones. */
+    private fun spokenTokens(tokens: TokenList, query: Query): List<TokenList> {
+        val words = wordsOf(tokens, query, emptyList())
+        val known = LexicalCheck(lexicon, tokens, words, suffixesOf(tokens, words)).known()
+        val pieces = splitter.split(tokens, known)
+        val piecesInQuery = if (pieces === tokens) words else wordsOf(pieces, query, emptyList())
+        return SilentWords.entries.map { withoutSilentWords(pieces, piecesInQuery, it) }
+            .distinctBy { it.size }
+    }
+
+    private fun wordsOf(tokens: TokenList, query: Query, preferred: List<Reading>) =
+        QueryWords(tokens, lexicon, query.locale.region, preferred, query.choices)
+
+    private fun suffixesOf(tokens: TokenList, words: QueryWords) =
+        NumberSuffixes(language.numberSuffixes, tokens, words)
+
     private fun parse(query: Query, tokens: TokenList, preferred: List<Reading>): ParseResult {
-        val words = QueryWords(tokens, lexicon, query.locale.region, preferred, query.choices)
-        val suffixes = NumberSuffixes(language.numberSuffixes, tokens, words)
+        val words = wordsOf(tokens, query, preferred)
+        val suffixes = suffixesOf(tokens, words)
         val error = LexicalCheck(lexicon, tokens, words, suffixes).error()
         return if (error != null) ParseResult.Failure(error) else search(query, tokens, words, suffixes)
     }

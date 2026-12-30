@@ -9,7 +9,6 @@ import net.akazakov.unitcast.engine.ShownAnswer.Kind
 import net.akazakov.unitcast.evaluator.Amount
 import net.akazakov.unitcast.evaluator.Evaluation
 import net.akazakov.unitcast.evaluator.realOrNull
-import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ParseResult
@@ -41,7 +40,7 @@ class CombinedAnswersTest {
                     index == 0 || Fraction.of(number.toBigDecimal()) < ratios[index - 1]
                 }.map { number ->
                     val amount = Fraction.of(number.toBigDecimal()) * sizeOf(unit) / scale
-                    set to "${amount.toDecimal(12).toPlainString()} ${base.many}"
+                    set to "${amount.toDecimal(12).toPlainString()} ${RealWorld.nameOf(base)}"
                 }
             }
         }
@@ -75,7 +74,9 @@ class CombinedAnswersTest {
     fun `the text of a target is that of the list`() {
         val problems = amounts.mapNotNull { (set, query) ->
             val listed = answersTo(query, set.home).first { it.kind == Kind.Combined }.text
-            val asked = answersTo("$query in ${set.units.joinToString(" + ") { it.many }}", set.home).map { it.text }
+            val asked = answersTo("$query in ${set.units.joinToString(" + ") { RealWorld.nameOf(it) }}", set.home).map {
+                it.text
+            }
             if (asked == listOf(listed)) null else "$query is $listed and $asked"
         }
         assertEquals(emptyList<String>(), problems)
@@ -84,11 +85,11 @@ class CombinedAnswersTest {
     @Test
     fun `one unit is enough for a whole number of it, and nobody counts to a thousand`() {
         sets.forEach { set ->
-            set.units.forEach { assertEquals(null, combined("2 ${it.many}", set.home), it.id) }
+            set.units.forEach { assertEquals(null, combined("2 ${RealWorld.nameOf(it)}", set.home), it.id) }
             val largest = set.units.first()
             // The whole numbers of the units after it make one half of any unit of the data.
-            assertEquals(set.key, combined("999.5 ${largest.many}", set.home)?.units?.last())
-            assertTrue(combined("1000.5 ${largest.many}", set.home)?.units?.last() != set.key, set.key)
+            assertEquals(set.key, combined("999.5 ${RealWorld.nameOf(largest)}", set.home)?.units?.last())
+            assertTrue(combined("1000.5 ${RealWorld.nameOf(largest)}", set.home)?.units?.last() != set.key, set.key)
         }
     }
 
@@ -96,7 +97,7 @@ class CombinedAnswersTest {
     fun `a set that the user asks for goes first, until other units are used more`() {
         sets.forEach { set ->
             val (_, query) = amounts.first { it.first === set }
-            val asked = "$query in ${set.units.joinToString(" + ") { it.many }}"
+            val asked = "$query in ${set.units.joinToString(" + ") { RealWorld.nameOf(it) }}"
             val uses = usesAfter(asked, times = 5)
             fun placeWith(uses: Map<String, Double>) =
                 answersTo(query, set.home, uses).indexOfFirst { it.units.lastOrNull() == set.key }

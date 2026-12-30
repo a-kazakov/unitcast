@@ -10,6 +10,8 @@ import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
 import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
+import net.akazakov.unitcast.parser.core.language.UnitNames
+import net.akazakov.unitcast.parser.core.language.UnitPlace
 import java.math.BigDecimal
 
 private val stretch = Dimension.of(BaseDimension("stretch"))
@@ -20,35 +22,52 @@ private val worth = Dimension.of(BaseDimension("worth"))
 private val buzz = Dimension.of(BaseDimension("buzz"))
 private val space = stretch.power(Fraction.of(3))
 
-private val blip = CatalogUnit("blip", "blip", "blips", stretch, sizeRank = 1)
-private val bloop = CatalogUnit("bloop", "bloop", "bloops", stretch, sizeRank = 2)
-private val blorp = CatalogUnit("blorp", "blorp", "blorps", stretch, sizeRank = 3)
-private val zorkling = CatalogUnit("zorkling", "zorkling", "zorklings", lapse, sizeRank = 1)
-private val zorklet = CatalogUnit("zorklet", "zorklet", "zorklets", lapse, sizeRank = 2, part = zorkling)
-private val zork = CatalogUnit("zork", "zork", "zorks", lapse, sizeRank = 3, part = zorklet)
-private val zorkage = CatalogUnit("zorkage", "zorkage", "zorkages", lapse, sizeRank = 4)
-private val glim = CatalogUnit("glim", "glim", "glims", bulk, sizeRank = 1)
-private val heavyDax = CatalogUnit("heavy-dax", "heavy dax", "heavy daxes", bulk, sizeRank = 2)
-private val dollop = CatalogUnit("dollop", "dollop", "dollops", space, sizeRank = 2)
-private val wetDax = CatalogUnit("wet-dax", "wet dax", "wet daxes", space, sizeRank = 1)
-private val frob = CatalogUnit("frob", "FRB", "FRB", worth, sizeRank = 4, standard = "frob")
-private val frobling = CatalogUnit("frobling", "frobling", "froblings", worth, sizeRank = 1, standard = "frob")
-private val dreck = CatalogUnit("dreck", "dreck", "drecks", worth, sizeRank = 3, standard = "dreck")
-private val dreckling = CatalogUnit("dreckling", "dreckling", "drecklings", worth, sizeRank = 2, standard = "dreck")
-private val fizzle = CatalogUnit("fizzle", "fizzle", "fizzles", buzz, sizeRank = 1)
-private val hum = CatalogUnit("hum", "hum", "hums", buzz / lapse, sizeRank = 1, RateShape(buzz, lapse, written = false))
+private val blip = CatalogUnit("blip", stretch, sizeRank = 1)
+private val bloop = CatalogUnit("bloop", stretch, sizeRank = 2)
+private val blorp = CatalogUnit("blorp", stretch, sizeRank = 3)
+private val zorkling = CatalogUnit("zorkling", lapse, sizeRank = 1)
+private val zorklet = CatalogUnit("zorklet", lapse, sizeRank = 2, part = zorkling)
+private val zork = CatalogUnit("zork", lapse, sizeRank = 3, part = zorklet)
+private val zorkage = CatalogUnit("zorkage", lapse, sizeRank = 4)
+private val glim = CatalogUnit("glim", bulk, sizeRank = 1)
+private val heavyDax = CatalogUnit("heavy-dax", bulk, sizeRank = 2)
+private val dollop = CatalogUnit("dollop", space, sizeRank = 2)
+private val wetDax = CatalogUnit("wet-dax", space, sizeRank = 1)
+private val frob = CatalogUnit("frob", worth, sizeRank = 4, standard = "frob")
+private val frobling = CatalogUnit("frobling", worth, sizeRank = 1, standard = "frob")
+private val dreck = CatalogUnit("dreck", worth, sizeRank = 3, standard = "dreck")
+private val dreckling = CatalogUnit("dreckling", worth, sizeRank = 2, standard = "dreck")
+private val fizzle = CatalogUnit("fizzle", buzz, sizeRank = 1)
+private val hum = CatalogUnit("hum", buzz / lapse, sizeRank = 1, RateShape(buzz, lapse, written = false))
 private val guzzle =
     CatalogUnit(
         "guzzle",
-        "dollop/9 bloops",
-        "dollops/9 bloops",
         space / stretch,
         1,
         RateShape(space, stretch, written = true),
     )
 private val swelter =
-    CatalogUnit("swelter", "swelter", "swelters", glow, sizeRank = 1, hasArbitraryZero = true)
-private val whirl = CatalogUnit("whirl", "whirl", "whirls", Dimension.None, sizeRank = 1)
+    CatalogUnit("swelter", glow, sizeRank = 1, hasArbitraryZero = true)
+private val whirl = CatalogUnit("whirl", Dimension.None, sizeRank = 1)
+
+/** How the invented language writes a unit. */
+internal val inventedNames: UnitNames = UnitNames { unit, place ->
+    val isOne = place == UnitPlace.Each || (place is UnitPlace.After && place.number?.compareTo(BigDecimal.ONE) == 0)
+    if (isOne) singularOf(unit) else pluralOf(unit)
+}
+
+private fun singularOf(unit: CatalogUnit): String = when (unit) {
+    frob -> "FRB"
+    guzzle -> "dollop/9 bloops"
+    else -> unit.id.replace('-', ' ')
+}
+
+private fun pluralOf(unit: CatalogUnit): String = when (unit) {
+    frob -> "FRB"
+    guzzle -> "dollops/9 bloops"
+    heavyDax, wetDax -> "${singularOf(unit)}es"
+    else -> "${singularOf(unit)}s"
+}
 
 private val units =
     listOf(blip, bloop, blorp, zorkling, zorklet, zork, zorkage, glim, heavyDax, dollop, wetDax) +
@@ -58,6 +77,7 @@ private val units =
  * Made-up units, one for each situation that a rule has to tell apart:
  *
  * - `in` is both a word and a spelling of the blip, which is smaller than the bloop and the blorp;
+ * - `euler` is both a number and a spelling of the bloop;
  * - `glim in` is a name that ends with this word;
  * - the zork, its part the zorklet and the part of that, the zorkling, are durations;
  * - the zorkage is one too, but longer than the unit of the clock, the zork;
@@ -70,9 +90,12 @@ private val units =
  * - the zero of the swelter is arbitrary, and `swig` is a swelter first and a fizzle second.
  */
 internal val inventedCatalog: UnitCatalog = UnitCatalog(
-    spellings = units.flatMap { unit -> setOf(unit.one, unit.many).map { UnitSpelling(it, UnitReading(unit)) } } +
+    spellings = units.flatMap { unit ->
+        setOf(singularOf(unit), pluralOf(unit)).map { UnitSpelling(it, UnitReading(unit), isName = true) }
+    } +
         listOf(
             UnitSpelling("in", UnitReading(blip)),
+            UnitSpelling("euler", UnitReading(bloop)),
             UnitSpelling("glim in", UnitReading(listOf(TemplateFactor(glim, 1), TemplateFactor(blip, 1)))),
             UnitSpelling("zz", UnitReading(glim)),
             UnitSpelling("zz", UnitReading(zork)),

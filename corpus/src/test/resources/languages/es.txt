@@ -1,0 +1,32 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 millas en km | 5 miles → kilometers
+5 millas a kilómetros | 5 miles → kilometers
+cuántos km son 5 millas | 5 miles → kilometers
+20 dólares en euros | 20 USD → EUR
+100 pesos en dólares | 100 MXN → USD
+mañana a las 15:00 | December 31, 2026, 15:00 Berlin
+15:00 hora de Tokio | December 31, 2026, 15:00 Tokyo
+dentro de 3 días | December 30, 2026 + 3 days
+hace 3 días | December 30, 2026 − 3 days
+15 de enero de 2026 | January 15, 2026
+15/01/2026 | January 15, 2026
+20% de 500 | 20% × 500
+20% de descuento en 80 € | 80 EUR − 20% × 80 EUR
+5 pies 3 pulgadas en cm | 5 feet + 3 inches → centimeters
+80 metros cuadrados en pies cuadrados | 80 meters^2 → feet^2
+37 grados en fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+60 km por hora | 60 kilometers/hour
+2 horas y media en minutos | 2 hours + 0,5 hours → minutes
+mil quinientos euros en dólares | 1500 EUR → USD
+dos millones de pesos en euros | 2.000.000 MXN → EUR
+1.234,56 € en libras | 1234,56 EUR → GBP
+qué hora es en Tokio | December 30, 2026, 19:00 Berlin → Tokyo
+las 5 de la tarde en Madrid | December 30, 2026, 17:00 Berlin → Madrid
+100 caballos en kW | 100 metric horsepower → kilowatts
+el próximo lunes | January 4, 2027
+1 taza en ml | 1 US cup → milliliters
+180 libras en kilos | 180 pounds → kilograms
+2 y media tazas en ml | 2,5 US cups → milliliters
+100 entre 4 | 100 ÷ 4
+350 grados fahrenheit a centígrados | 350 degrees Fahrenheit → degrees Celsius
+a las tres de la tarde | December 30, 2026, 15:00 Berlin

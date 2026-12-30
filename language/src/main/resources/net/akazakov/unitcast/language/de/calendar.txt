@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: DE , . day 24
+latin: yes
+plural one: i = 1 and v = 0
+month 1: Januar, Jan., Jan
+month 2: Februar, Feb., Feb
+month 3: März, Mär
+month 4: April, Apr., Apr
+month 5: Mai
+month 6: Juni, Jun
+month 7: Juli, Jul
+month 8: August, Aug., Aug
+month 9: September, Sept., Sept, Sep
+month 10: Oktober, Okt., Okt
+month 11: November, Nov., Nov
+month 12: Dezember, Dez., Dez
+weekday 1: Montag, Mo., Mo
+last-weekday 1: letzten Montag
+this-weekday 1: diesen Montag
+next-weekday 1: nächsten Montag
+weekday 2: Dienstag, Di., Di
+last-weekday 2: letzten Dienstag
+this-weekday 2: diesen Dienstag
+next-weekday 2: nächsten Dienstag
+weekday 3: Mittwoch, Mi., Mi
+last-weekday 3: letzten Mittwoch
+this-weekday 3: diesen Mittwoch
+next-weekday 3: nächsten Mittwoch
+weekday 4: Donnerstag, Do., Do
+last-weekday 4: letzten Donnerstag
+this-weekday 4: diesen Donnerstag
+next-weekday 4: nächsten Donnerstag
+weekday 5: Freitag, Fr., Fr
+last-weekday 5: letzten Freitag
+this-weekday 5: diesen Freitag
+next-weekday 5: nächsten Freitag
+weekday 6: Samstag, Sa., Sa
+last-weekday 6: letzten Samstag
+this-weekday 6: diesen Samstag
+next-weekday 6: nächsten Samstag
+weekday 7: Sonntag, So., So
+last-weekday 7: letzten Sonntag
+this-weekday 7: diesen Sonntag
+next-weekday 7: nächsten Sonntag
+from-today 0: heute
+from-today 1: morgen
+from-today 2: übermorgen
+from-today -1: gestern
+from-today -2: vorgestern
+before-noon: AM
+after-noon: PM
+date: {day}. {month} {year}
+time: {time} {half}
+ahead year: one=in {0} Jahr;in {0} Jahren
+ahead day: one=in {0} Tag;in {0} Tagen
+ahead hour: one=in {0} Stunde;in {0} Stunden
+ahead minute: one=in {0} Minute;in {0} Minuten
+ahead second: one=in {0} Sekunde;in {0} Sekunden
+passed year: one=vor {0} Jahr;vor {0} Jahren
+passed day: one=vor {0} Tag;vor {0} Tagen
+passed hour: one=vor {0} Stunde;vor {0} Stunden
+passed minute: one=vor {0} Minute;vor {0} Minuten
+passed second: one=vor {0} Sekunde;vor {0} Sekunden
+number 0: null
+number 1: eins, ein, eine, einen, einer, eines, einem
+number 2: zwei, zweier
+number 3: drei, dreier
+number 4: vier
+number 5: fünf
+number 6: sechs
+number 7: sieben
+number 8: acht
+number 9: neun
+number 10: zehn
+number 11: elf
+number 12: zwölf
+number 13: dreizehn
+number 14: vierzehn
+number 15: fünfzehn
+number 16: sechzehn
+number 17: siebzehn
+number 18: achtzehn
+number 19: neunzehn
+number 20: zwanzig
+number 21: einundzwanzig
+number 22: zweiundzwanzig
+number 23: dreiundzwanzig
+number 24: vierundzwanzig
+number 25: fünfundzwanzig
+number 26: sechsundzwanzig
+number 27: siebenundzwanzig
+number 28: achtundzwanzig
+number 29: neunundzwanzig
+number 30: dreißig
+number 31: einunddreißig
+number 32: zweiunddreißig
+number 33: dreiunddreißig
+number 34: vierunddreißig
+number 35: fünfunddreißig
+number 36: sechsunddreißig
+number 37: siebenunddreißig
+number 38: achtunddreißig
+number 39: neununddreißig
+number 40: vierzig
+number 41: einundvierzig
+number 42: zweiundvierzig
+number 43: dreiundvierzig
+number 44: vierundvierzig
+number 45: fünfundvierzig
+number 46: sechsundvierzig
+number 47: siebenundvierzig
+number 48: achtundvierzig
+number 49: neunundvierzig
+number 50: fünfzig
+number 51: einundfünfzig
+number 52: zweiundfünfzig
+number 53: dreiundfünfzig
+number 54: vierundfünfzig
+number 55: fünfundfünfzig
+number 56: sechsundfünfzig
+number 57: siebenundfünfzig
+number 58: achtundfünfzig
+number 59: neunundfünfzig
+number 60: sechzig
+number 61: einundsechzig
+number 62: zweiundsechzig
+number 63: dreiundsechzig
+number 64: vierundsechzig
+number 65: fünfundsechzig
+number 66: sechsundsechzig
+number 67: siebenundsechzig
+number 68: achtundsechzig
+number 69: neunundsechzig
+number 70: siebzig
+number 71: einundsiebzig
+number 72: zweiundsiebzig
+number 73: dreiundsiebzig
+number 74: vierundsiebzig
+number 75: fünfundsiebzig
+number 76: sechsundsiebzig
+number 77: siebenundsiebzig
+number 78: achtundsiebzig
+number 79: neunundsiebzig
+number 80: achtzig
+number 81: einundachtzig
+number 82: zweiundachtzig
+number 83: dreiundachtzig
+number 84: vierundachtzig
+number 85: fünfundachtzig
+number 86: sechsundachtzig
+number 87: siebenundachtzig
+number 88: achtundachtzig
+number 89: neunundachtzig
+number 90: neunzig
+number 91: einundneunzig
+number 92: zweiundneunzig
+number 93: dreiundneunzig
+number 94: vierundneunzig
+number 95: fünfundneunzig
+number 96: sechsundneunzig
+number 97: siebenundneunzig
+number 98: achtundneunzig
+number 99: neunundneunzig
+number 100: einhundert
+number 200: zweihundert
+number 300: dreihundert
+number 400: vierhundert
+number 500: fünfhundert
+number 600: sechshundert
+number 700: siebenhundert
+number 800: achthundert
+number 900: neunhundert

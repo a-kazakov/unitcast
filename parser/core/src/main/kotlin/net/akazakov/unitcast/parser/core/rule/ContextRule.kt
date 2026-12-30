@@ -40,6 +40,8 @@ public class InfixPart(
      * word does not take only the beginning of it.
      */
     public val isWhole: Boolean = false,
+    /** Whether the word usually stands before something else, so that an equally likely reading goes first. */
+    public val isUnusual: Boolean = false,
     /** The meaning of the two sides together, or `null` if this part has nothing to say about them. */
     public val combine: (context: RuleContext, left: Operand, right: Operand) -> Outcome?,
 ) : RulePart {

@@ -6,7 +6,7 @@ import net.akazakov.unitcast.evaluator.Evaluation
 import net.akazakov.unitcast.evaluator.Evaluator
 import net.akazakov.unitcast.evaluator.Result
 import net.akazakov.unitcast.evaluator.withAverages
-import net.akazakov.unitcast.language.english.EnglishLanguage
+import net.akazakov.unitcast.language.LanguageSet
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.catalog.Reading
@@ -25,10 +25,12 @@ internal class UnderstoodQuery(
     private val parsed: ParseResult.Success,
     private val request: Request,
     private val printer: ParsedLinePrinter,
+    private val language: LanguageSet,
+    private val unitText: UnitText,
     /** The units of a query if this user types it, or `null` if it has no meaning. */
     private val unitsIn: (String) -> List<UnitExpression>?,
 ) {
-    private val here = EnglishLanguage.zones.nameOf(request.zone)
+    private val here = language.zones.nameOf(request.zone)
     private val evaluator = Evaluator(request.rates, here)
     private val places = parsed.ambiguousWords.filter { it.selected is ZoneReading }
 
@@ -71,7 +73,7 @@ internal class UnderstoodQuery(
         val now = request.now.truncatedTo(ChronoUnit.SECONDS)
         // One more, because one of them may be left out.
         val wanted = AnswerRequest(options.answers + 1, favourites, units, now, here, request.locale.region)
-        val text = AnswerText(request.locale, printer, request.rates, unitsIn)
+        val text = AnswerText(request.locale, printer, language.answers, unitText, request.rates, unitsIn)
         val answers = Converter(request.rates).answersTo(result, wanted).map(text::show).filterNot(::isQuery)
         val main = answers.first()
         val unnamed = places.mapNotNull { (it.selected as? ZoneReading)?.name }.distinct().filter { it !in main.text }

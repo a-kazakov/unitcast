@@ -1,18 +1,15 @@
 package net.akazakov.unitcast.parser.core.catalog
 
+import java.math.BigDecimal
 import java.math.BigInteger
 
 /**
- * What the parser knows about a unit. It never learns how large the unit is.
+ * What the parser knows about a unit. It never learns how large the unit is, and its names belong to the languages.
  *
  * Units are equal if their [id] is equal.
  */
 public class CatalogUnit(
     public val id: String,
-    /** The full name after the number one. */
-    public val one: String,
-    /** The full name after other numbers. */
-    public val many: String,
     public val dimension: Dimension,
     /**
      * Position among the units of the same dimension, smaller units first. It says which unit may follow
@@ -30,21 +27,31 @@ public class CatalogUnit(
     public val part: CatalogUnit? = null,
     /** Whether its zero is just a point on a scale, so that twice an amount of it has no meaning. */
     public val hasArbitraryZero: Boolean = false,
+    /** Set if the name of the unit has to state how long it is. */
+    public val statedLength: StatedLength? = null,
+    /** How many of the [single] unit this one is. */
+    public val count: BigInteger = BigInteger.ONE,
     private val multipleOf: CatalogUnit? = null,
 ) {
     /** The unit itself, or for a multiple such as 100 blips the unit that it counts. */
     public val single: CatalogUnit get() = multipleOf ?: this
 
+    public val isSingle: Boolean get() = multipleOf == null
+
     /** So many of this unit as one, for a rate such as one for each 100 blips. */
     public fun times(count: BigInteger): CatalogUnit = CatalogUnit(
         "$count $id",
-        "$count $many",
-        "$count $many",
         dimension,
         sizeRank,
         standard = standard,
+        statedLength = statedLength,
+        count = count,
         multipleOf = this,
     )
+
+    /** The same unit with a name that states its [length]. */
+    public fun stating(length: StatedLength): CatalogUnit =
+        CatalogUnit(id, dimension, sizeRank, rate, standard, part, hasArbitraryZero, length, count, multipleOf)
 
     override fun equals(other: Any?): Boolean = other is CatalogUnit && id == other.id
 
@@ -52,6 +59,14 @@ public class CatalogUnit(
 
     override fun toString(): String = id
 }
+
+/** The average length of a unit that has no fixed one: this [number] of a [unit]. */
+public class StatedLength(
+    public val number: BigDecimal,
+    public val unit: CatalogUnit,
+    /** Whether the length stands instead of the usual name, and not in parentheses after it. */
+    public val isWholeName: Boolean,
+)
 
 /** The quotient that a unit stands for. */
 public data class RateShape(

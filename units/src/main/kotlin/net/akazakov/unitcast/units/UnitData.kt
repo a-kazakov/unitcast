@@ -17,41 +17,38 @@ import java.math.BigInteger
  */
 public object UnitData {
     private val file = UnitFile(readData("units.txt"))
-    private val currencies = CurrencyFile(readData("currencies.txt"))
-    private val built = CatalogBuilder(file, currencies)
 
-    private val angles: AngleUnits = file.units.filter { it.isOpenAngle }.let { lines ->
+    /** The codes of all currencies. People expect the first ones when a name says too little. */
+    public val currencies: List<String> = contentLines(readData("currencies.txt")).flatMap { it.split(" ") }
+    private val byId = DefinitionBuilder(file.units, currencies).definitions
+
+    /** The unit of the first number of a duration with colons. */
+    public val clock: CatalogUnit = unit("hour")
+
+    /** The units of angles that a query may leave open. */
+    public val angles: AngleUnits = file.units.filter { it.isOpenAngle }.let { lines ->
         AngleUnits(lines.map { unit(it.id) }, circular = unit(lines.single { it.isCircular }.id))
     }
 
-    /** What the parser needs to know. */
-    public val catalog: UnitCatalog = UnitCatalog(built.spellings, clock = unit("hour"), angles)
-
     /** The codes of the currencies without which exchange rates are not complete. */
-    public val mainCurrencies: List<String> get() = currencies.main
+    public val mainCurrencies: List<String> get() = currencies.take(MAIN)
 
     private val shiftedDimensions: Set<Dimension> =
         definitions.filter { it.scale.shift.sign != 0 }.map { it.unit.dimension }.toSet()
 
-    private val shownForms: Map<String, String> =
-        file.compounds.flatMap { line ->
-            line.forms.filter { it.isShown }.map { expressionOf(line.factors).key() to it.text }
-        }.toMap()
-
     /** The units that people use together for one amount. Of the sets of one dimension the first is the usual one. */
     public val sets: List<UnitSet> =
-        file.sets.map { UnitSet(it.ids.map(::unit), it.symbols, it.isJoined, it.regions) }
+        file.sets.map { UnitSet(it.ids.map(::unit), it.regions) }
 
     /** Every unit in the order of the files. */
-    public val definitions: Collection<UnitDefinition> get() = built.definitions.values
+    public val definitions: Collection<UnitDefinition> get() = byId.values
 
-    internal val spellings get() = built.spellings
-
-    /** What is known about a [unit] of the [catalog]. */
+    /** What is known about a [unit]. */
     public fun definitionOf(unit: CatalogUnit): UnitDefinition = definitionOf(unit.id)
 
-    private fun definitionOf(id: String): UnitDefinition =
-        built.definitions[id] ?: multipleOf(id.substringBefore(' '), built.definitions.getValue(id.substringAfter(' ')))
+    /** What is known about the unit with this [id]. Throws [NoSuchElementException] if there is none. */
+    public fun definitionOf(id: String): UnitDefinition =
+        byId[id] ?: multipleOf(id.substringBefore(' '), byId.getValue(id.substringAfter(' ')))
 
     /** The first unit that is this many days long on average, or `null`. */
     public fun averageOf(days: BigDecimal): Average? =
@@ -85,11 +82,10 @@ public object UnitData {
             definition.scale.shift.sign == 0
     }.unit
 
-    /** The short name of a compound unit, such as `mph`, or `null`. */
-    public fun shownAs(expression: UnitExpression): String? = shownForms[expression.key()]
-
     private fun expressionOf(factors: List<Pair<String, Int>>): UnitExpression =
         UnitExpression(factors.map { (id, exponent) -> UnitFactor(unit(id), exponent, Span(0, 0)) })
+
+    private const val MAIN = 7
 
     // An absolute path, so that it survives when R8 renames the class.
     private fun readData(name: String): String =
@@ -114,12 +110,16 @@ public fun UnitExpression.key(): String {
 /** So many of a unit as one, see [CatalogUnit.times]. */
 private fun multipleOf(text: String, one: UnitDefinition): UnitDefinition {
     val count = text.toBigInteger()
-    val name = "$text ${one.symbol.many}"
     return UnitDefinition(
         one.unit.times(count),
-        UnitSymbol(name, name),
         Scale(one.scale.factor * Fraction.of(count, BigInteger.ONE), Fraction.Zero, one.scale.currency),
         one.traits.copy(days = null, months = null),
-        one.average?.let { Average(it.days * BigDecimal(count), it.divisor.times(count), it.target.times(count)) },
+        average = one.average?.let {
+            Average(
+                it.days * BigDecimal(count),
+                it.divisor.times(count),
+                it.target.times(count),
+            )
+        },
     )
 }

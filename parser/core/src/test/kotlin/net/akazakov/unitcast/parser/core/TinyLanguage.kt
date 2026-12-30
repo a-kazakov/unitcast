@@ -11,6 +11,8 @@ import net.akazakov.unitcast.parser.core.language.OperatorWord
 import net.akazakov.unitcast.parser.core.language.PowerWord
 import net.akazakov.unitcast.parser.core.language.PrintedWords
 import net.akazakov.unitcast.parser.core.language.RoleWord
+import net.akazakov.unitcast.parser.core.language.UnitNames
+import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.language.ZoneNames
 import net.akazakov.unitcast.parser.core.tree.Constant
 import net.akazakov.unitcast.parser.core.tree.MathFunction
@@ -47,10 +49,26 @@ internal class TinyLanguage(override val roles: List<RoleWord> = emptyList()) : 
     override val numberSyntax: NumberSyntax = NumberSyntax(listOf('e', 'E'), mapOf('x' to 16, 'b' to 2))
     override val calendar: CalendarWords = CalendarWords(emptyMap(), emptyMap())
     override val zones: ZoneNames = NoZones
+    override val units: UnitNames = UnitNames { unit, place -> if (place.isOne) unit.id else unit.id + "s" }
     override val ignoredEndings: Set<String> = setOf("=", "?")
     override val printed: PrintedWords =
-        PrintedWords(List(12) { "Moon${'a' + it}" }, "early", "late", "%", "stamp", "base", "in %s", "%s ago", "today")
+        PrintedWords(
+            date = { "Moon" + ('a' + it.monthValue - 1) + " ${it.dayOfMonth}, " + it.year.toString().padStart(4, '0') },
+            time = { digits, isEarly -> digits + if (isEarly) " early" else " late" },
+            percent = "%",
+            timestamp = "stamp",
+            numberBase = "base",
+            arrow = "→",
+        )
 }
+
+/** Whether a unit at this place is in the singular. */
+internal val UnitPlace.isOne: Boolean
+    get() = when (this) {
+        is UnitPlace.After -> number?.compareTo(BigDecimal.ONE) == 0
+        UnitPlace.Each -> true
+        UnitPlace.Alone -> false
+    }
 
 private object NoZones : ZoneNames {
     override fun isBeginning(phrase: String): Boolean = false

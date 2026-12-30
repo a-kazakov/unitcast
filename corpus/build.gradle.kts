@@ -7,7 +7,7 @@ dependencies {
     testImplementation(projects.converter)
     testImplementation(projects.engine)
     testImplementation(projects.evaluator)
-    testImplementation(projects.language.english)
+    testImplementation(projects.language)
     testImplementation(projects.parser.core)
     testImplementation(projects.parser.rules)
     testImplementation(projects.rates)

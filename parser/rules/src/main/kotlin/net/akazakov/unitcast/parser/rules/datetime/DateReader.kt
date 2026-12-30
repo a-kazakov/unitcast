@@ -21,53 +21,32 @@ internal class DateReader(private val scope: LiteralScope) {
     private val today: LocalDate = scope.context.now.toLocalDate()
 
     fun read(index: Int): DateMatch? =
-        readDigits(index) ?: readNamedMonth(index) ?: readRelativeDay(index) ?: readWeekday(index)
+        scope.digitDateAt(index) ?: readNamedMonth(index) ?: readRelativeDay(index) ?: readWeekday(index)
 
-    private fun readDigits(index: Int): DateMatch? {
-        val parts = listOf(index, index + 2, index + 4).map { scope.token(it) as? Token.Number }
-        val isTight = (index + 1..index + 4).none { scope.token(it).spaceBefore }
-        val signs =
-            listOf(index + 1, index + 3).map { (scope.token(it) as? Token.Symbol)?.text }.distinct().singleOrNull()
-        val order = if (signs == "-") DateOrder.YearFirst else scope.dateOrder
-        val lengths = parts.map { if (it?.isPlainInteger == true) it.text.length else 0 }
-        val isDate = when {
-            !isTight -> false
-
-            signs == "-" -> lengths == listOf(YEAR_DIGITS, 2, 2)
-
-            signs == "/" && order == DateOrder.YearFirst -> lengths[0] == YEAR_DIGITS &&
-                lengths.drop(1).all { it in 1..2 }
-
-            signs == "/" -> lengths[2] == YEAR_DIGITS && lengths.take(2).all { it in 1..2 }
-
-            else -> false
-        }
-        return if (isDate) {
-            val (first, middle, last) = parts.map { checkNotNull(it).text.toInt() }
-            DateMatch(index + 5, dateOf(order, first, middle, last), isIso = signs == "-")
-        } else {
-            null
-        }
-    }
-
-    private fun dateOf(order: DateOrder, first: Int, middle: Int, last: Int): LocalDate? = when (order) {
-        DateOrder.YearFirst -> dateOrNull(year = first, month = middle, day = last)
-        DateOrder.MonthFirst -> dateOrNull(year = last, month = first, day = middle)
-        DateOrder.DayFirst -> dateOrNull(year = last, month = middle, day = first)
-    }
-
-    /** The name of a month and a day in either order, and possibly a year. */
+    /** The name of a month and a day in either order, and possibly a year on either side. */
     private fun readNamedMonth(index: Int): DateMatch? {
-        val firstDay = dayAt(index)
-        return if (firstDay == null) {
-            val month = scope.monthAt(index)
-            val day = dayAt(index + 1)
-            if (month == null || day == null) null else withYear(day.end, month, day.value)
-        } else {
-            val position = scope.roleAt(firstDay.end, DateTimeRule.of)?.end ?: firstDay.end
-            scope.monthAt(position)?.let { withYear(position + 1, it, firstDay.value) }
+        val year = yearAt(index)
+        val date = monthAndDayAt(year?.end ?: index) ?: if (year == null) dayAndMonthAt(index) else null
+        return when {
+            date == null -> null
+            year == null -> withYear(date.end, date.value)
+            else -> DateMatch(date.end, dateOrNull(year.value, date.value.monthValue, date.value.dayOfMonth))
         }
     }
+
+    private fun monthAndDayAt(index: Int): WordMatch<MonthDay>? {
+        val month = scope.monthAt(index)
+        val day = month?.let { dayAt(scope.roleAt(it.end, DateTimeRule.of)?.end ?: it.end) }
+        return day?.let { WordMatch(it.end, MonthDay(month.value, it.value)) }
+    }
+
+    private fun dayAndMonthAt(index: Int): WordMatch<MonthDay>? {
+        val day = dayAt(index)
+        val month = day?.let { scope.monthAt(scope.roleAt(it.end, DateTimeRule.of)?.end ?: it.end) }
+        return month?.let { WordMatch(it.end, MonthDay(it.value, day.value)) }
+    }
+
+    private class MonthDay(val monthValue: Int, val dayOfMonth: Int)
 
     /** A number of a day, possibly with the ending of an ordinal. */
     private fun dayAt(index: Int): WordMatch<Int>? = scope.numberAt(index, 1..2)?.let { day ->
@@ -75,14 +54,18 @@ internal class DateReader(private val scope: LiteralScope) {
         WordMatch(ending?.end ?: (index + 1), day)
     }
 
-    private fun withYear(end: Int, month: Int, day: Int): DateMatch {
+    private fun yearAt(index: Int): WordMatch<Int>? = scope.numberAt(index, YEAR_DIGITS..YEAR_DIGITS)?.let { year ->
+        WordMatch(scope.roleAt(index + 1, DateTimeRule.era)?.end ?: (index + 1), year)
+    }
+
+    private fun withYear(end: Int, date: MonthDay): DateMatch {
         val comma = scope.token(end).let { it is Token.Symbol && it.text == "," }
-        val position = if (comma) end + 1 else end
-        val year = scope.numberAt(position, YEAR_DIGITS..YEAR_DIGITS)
-        return if (year != null && scope.token(position).spaceBefore) {
-            DateMatch(position + 1, dateOrNull(year, month, day))
+        val position = scope.roleAt(end, DateTimeRule.of)?.end ?: if (comma) end + 1 else end
+        val year = yearAt(position)?.takeIf { scope.token(position).spaceBefore }
+        return if (year != null) {
+            DateMatch(year.end, dateOrNull(year.value, date.monthValue, date.dayOfMonth))
         } else {
-            DateMatch(end, nextOccurrence(month, day))
+            DateMatch(end, nextOccurrence(date.monthValue, date.dayOfMonth))
         }
     }
 
@@ -90,40 +73,30 @@ internal class DateReader(private val scope: LiteralScope) {
     private fun nextOccurrence(month: Int, day: Int): LocalDate? = (today.year..today.year + YEARS_BETWEEN_LEAP_DAYS)
         .firstNotNullOfOrNull { year -> dateOrNull(year, month, day)?.takeIf { it >= today } }
 
-    private fun readRelativeDay(index: Int): DateMatch? = relativeDays.firstNotNullOfOrNull { (role, days) ->
-        scope.roleAt(index, role)?.let { DateMatch(it.end, today.plusDays(days)) }
+    private fun readRelativeDay(index: Int): DateMatch? = scope.roleAt(index, DateTimeRule.fromToday)?.let {
+        DateMatch(it.end, today.plusDays(checkNotNull(it.value).toLong()))
     }
 
     /** A day of the week, alone or in the current, the next or the last week. */
     private fun readWeekday(index: Int): DateMatch? {
-        val alone = scope.weekdayAt(index)?.let { weekday ->
-            DateMatch(index + 1, today.plusDays((daysUntil(weekday) + DAYS_IN_WEEK) % DAYS_IN_WEEK))
+        val alone = scope.weekdayAt(index)
+        val inWeek = DateTimeRule.weeks.firstNotNullOfOrNull { week ->
+            val whole = scope.roleAt(index, week.weekday)?.let { WordMatch(it.end, checkNotNull(it.value)) }
+            val after = alone?.let { scope.roleAt(it.end, week.word) }?.let { WordMatch(it.end, alone.value) }
+            val weekday = whole ?: after ?: scope.roleAt(index, week.word)?.let { scope.weekdayAt(it.end) }
+            weekday?.let { DateMatch(it.end, today.plusDays(daysUntil(it.value) + week.offset * DAYS_IN_WEEK)) }
         }
-        return alone ?: relativeWeeks.firstNotNullOfOrNull { (role, weeks) ->
-            val position = scope.roleAt(index, role)?.end
-            val weekday = position?.let { scope.weekdayAt(it) }
-            weekday?.let { DateMatch(position + 1, today.plusDays(daysUntil(it) + weeks * DAYS_IN_WEEK)) }
+        return inWeek ?: alone?.let {
+            DateMatch(it.end, today.plusDays((daysUntil(it.value) + DAYS_IN_WEEK) % DAYS_IN_WEEK))
         }
     }
 
     /** Days from today to a [weekday] of the current week, which starts as in ISO 8601. */
     private fun daysUntil(weekday: Int): Long = (weekday - today.dayOfWeek.value).toLong()
 
-    private fun dateOrNull(year: Int, month: Int, day: Int): LocalDate? =
-        if (month in 1..MONTHS && day in 1..YearMonth.of(year, month).lengthOfMonth()) {
-            LocalDate.of(year, month, day)
-        } else {
-            null
-        }
-
     private companion object {
-        const val YEAR_DIGITS = 4
         const val YEARS_BETWEEN_LEAP_DAYS = 8
         const val DAYS_IN_WEEK = 7L
-        const val MONTHS = 12
-        val relativeDays =
-            listOf(DateTimeRule.today to 0L, DateTimeRule.tomorrow to 1L, DateTimeRule.yesterday to -1L)
-        val relativeWeeks = listOf(DateTimeRule.current to 0L, DateTimeRule.next to 1L, DateTimeRule.last to -1L)
     }
 }
 

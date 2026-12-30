@@ -16,6 +16,14 @@ internal class Evidence private constructor(
     /** The readings of all ways to get it. */
     val alive: BitSet,
 ) {
+    val isLastResort: Boolean get() = cost >= LAST_RESORT
+
+    /** Whether this evidence of a longer text needs a last resort that the [shorter] one does not need. */
+    fun isUnlikelyAfter(shorter: Evidence): Boolean = cost - shorter.cost >= LAST_RESORT
+
+    /** Whether this is better than the [other] cost for more reasons than the order of the readings of a word. */
+    fun isLikelierThan(other: Int): Boolean = other - cost >= Likelihood.PartialConversion.cost
+
     /** The evidence of a candidate that needs both parts. */
     operator fun plus(other: Evidence): Evidence = when {
         this === None -> other
@@ -37,6 +45,9 @@ internal class Evidence private constructor(
             return Evidence(cost, readings, readings)
         }
 
+        /** Of two equally likely ones, the one that begins earlier, at the token [index], goes first. */
+        fun of(likelihood: Likelihood, index: Int = 0): Evidence = Evidence(likelihood.cost + index, BitSet(), BitSet())
+
         /** The evidence of a candidate that is only right if there is no other. */
         fun lastResort(): Evidence = Evidence(LAST_RESORT, BitSet(), BitSet())
 
@@ -46,6 +57,48 @@ internal class Evidence private constructor(
         private operator fun BitSet.plus(other: BitSet): BitSet =
             if (this === other) this else (clone() as BitSet).also { it.or(other) }
     }
+}
+
+/**
+ * How likely a construct is where one word can divide units and also convert, the most likely one first. The costs from
+ * a thousand up are more than the ranks of ambiguous words, and less than a last resort.
+ */
+internal enum class Likelihood(val cost: Int) {
+    /** A conversion into units of the same dimension. */
+    Exact(0),
+
+    /** A rate after a word that usually stands before an amount. It only decides between equal ones. */
+    RateForAmount(50),
+
+    /** A conversion that only says what to write above the line of a rate. */
+    PartialConversion(1000),
+
+    /** A conversion into the inverse dimension. */
+    InverseConversion(1500),
+
+    /** Two units that the word divides. */
+    JoinedUnits(2000),
+
+    /** A partial conversion into the unit that the value has already, as in five zorks for eight bloops in zorks. */
+    SameUnits(2500),
+
+    /** A reading that a word only has for lack of another one. */
+    SecondReading(3000),
+
+    /** A unit that divides a result of the last choice, instead of being a part of the rate before it. */
+    DividedFallback(4000),
+
+    /** Two units that the word divides although it could convert one into the other, as in five zorks a zorkage. */
+    JoinedSameUnits(10_000),
+
+    /** A calculation that goes on after a conversion. */
+    AfterConversion(15_000),
+
+    /** A conversion of a quotient that is no rate, or into one unit for each angle that the value does not have. */
+    ConversionOfRatio(20_000),
+
+    /** A conversion of what another one has just converted. */
+    ChainedConversion(40_000),
 }
 
 /** Of several failures the one with the lowest number explains the query best. */

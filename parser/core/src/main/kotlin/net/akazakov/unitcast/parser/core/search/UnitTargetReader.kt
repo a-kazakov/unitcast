@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.search
 
+import net.akazakov.unitcast.parser.core.rule.ConversionPart
 import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
@@ -14,8 +15,9 @@ internal class UnitTargetReader(
     private val state: SearchState,
     private val units: UnitReader,
     joins: List<UnitJoinPart>,
+    conversions: List<ConversionPart>,
 ) {
-    private val joins = UnitJoins(state, joins)
+    private val joins = UnitJoins(state, joins, conversions)
 
     fun targetsAt(start: Int): List<ScopeMatch<WrittenUnit>> =
         units.unitsAt(start).flatMap { listOf(it) + perAmount(it) }
@@ -27,7 +29,7 @@ internal class UnitTargetReader(
         return if (index == null || count == null || above == null) {
             emptyList()
         } else {
-            units.powersAt(index + 1).mapNotNull { amount ->
+            units.powers.at(index + 1).mapNotNull { amount ->
                 amount.value?.expression?.factors?.singleOrNull()?.takeIf { it.exponent == 1 }?.let {
                     val divisor = UnitFactor(it.unit.times(count), exponent = -1, it.span)
                     val whole = WrittenUnit(UnitExpression(above + divisor), BigDecimal.ONE)

@@ -1,0 +1,42 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 miles en km | 5 miles → kilometers
+combien de km dans 5 miles | 5 miles → kilometers
+20 dollars en euros | 20 USD → EUR
+demain à 15h | December 31, 2026, 15:00 Berlin
+15h30 à Tokyo | December 30, 2026, 15:30 Berlin → Tokyo
+dans 3 jours | December 30, 2026 + 3 days
+il y a 3 jours | December 30, 2026 − 3 days
+15 janvier 2026 | January 15, 2026
+1er mai | May 1, 2027
+20% de 500 | 20% × 500
+20 % de réduction sur 80 € | 80 EUR − 20% × 80 EUR
+5 pieds 3 pouces en cm | 5 feet + 3 inches → centimeters
+80 mètres carrés en pieds carrés | 80 meters^2 → feet^2
+37 degrés en fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+60 km par heure | 60 kilometers/hour
+2 heures et demie en minutes | 2 hours + 0,5 hours → minutes
+mille cinq cents euros en dollars | 1500 EUR → USD
+quatre-vingt-dix km en miles | 90 kilometers → miles
+1 234,56 € en livres | 1234,56 EUR → GBP
+quelle heure est-il à Tokyo | December 30, 2026, 19:00 Berlin → Tokyo
+100 chevaux en kW | 100 metric horsepower → kilowatts
+lundi prochain | January 4, 2027
+une tasse en ml | 1 US cup → milliliters
+5 euros le kg | 5 EUR/kilogram
+15h30 | 15 hours + 30 minutes
+2h30 en minutes | 2 hours + 30 minutes → minutes
+180 livres en kilos | 180 pounds → kilograms
+100 divisé par 4 | 100 ÷ 4
+180 °C en °F | 180 degrees Celsius → degrees Fahrenheit
+2,5 litres en gallons | 2,5 liters → US gallons
+le 14 juillet 2027 | July 14, 2027
+9h à New York | December 30, 2026, 9:00 Berlin → New York
+50 m² en pieds carrés | 50 meters^2 → feet^2
+2pi | 2 × pi
+180/π | 180 ÷ pi
+5 pi 3 po en cm | 5 feet + 3 inches → centimeters
+10 cm * π | 10 centimeters × pi
+10 cm * pi | 10 centimeters × pi
+10 cm / pi | 10 centimeters ÷ pi
+100 l/pi en l/cm | 100 liters/foot → liters/centimeter
+10 cm/(pi) | 10 centimeters ÷ pi

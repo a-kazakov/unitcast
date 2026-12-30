@@ -11,7 +11,7 @@ import org.junit.jupiter.api.assertThrows
 
 class UnitCatalogTest {
     private val fullNames =
-        listOf(blip, zork, whirl).flatMap { listOf(spelling(it.one, it), spelling(it.many, it)) }
+        listOf(blip, zork, whirl).flatMap { listOf(name(it.id, it), name(it.id + "s", it)) }
 
     @Test
     fun `exact spellings go before those in another case`() {
@@ -85,15 +85,11 @@ class UnitCatalogTest {
     }
 
     @Test
-    fun `a full name has to mean its unit first`() {
-        assertThrows<IllegalArgumentException> { UnitCatalog(emptyList(), zork, angles) }
-        assertThrows<IllegalArgumentException> {
-            UnitCatalog(listOf(spelling("blip", zork)) + fullNames, zork, angles)
-        }
-        assertThrows<IllegalArgumentException> {
-            catalogOf(UnitSpelling("blip", UnitReading(zork), regions = setOf("XX")))
-        }
-        assertEquals(listOf(blip, zork), catalogOf(spelling("blip", zork)).unitsOf("blip"))
+    fun `a full name keeps its meaning whatever the user prefers`() {
+        val catalog = catalogOf(spelling("blip", zork))
+        val preferred = catalog.find("blip", region = null, mapOf(UnitReading(zork) to 0))
+
+        assertEquals(listOf(blip, zork), preferred.map { it.reading.factors.single().unit })
     }
 
     @Test
@@ -110,6 +106,8 @@ class UnitCatalogTest {
     private val angles get() = AngleUnits(listOf(whirl), circular = whirl)
 
     private fun spelling(text: String, unit: CatalogUnit) = UnitSpelling(text, UnitReading(unit))
+
+    private fun name(text: String, unit: CatalogUnit) = UnitSpelling(text, UnitReading(unit), isName = true)
 
     private fun sensitive(text: String, unit: CatalogUnit, standing: Standing = Standing.Usual) =
         UnitSpelling(text, UnitReading(unit), caseSensitive = true, standing = standing)

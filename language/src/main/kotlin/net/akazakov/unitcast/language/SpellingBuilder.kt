@@ -1,0 +1,158 @@
+package net.akazakov.unitcast.language
+
+import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
+import net.akazakov.unitcast.parser.core.language.UnitPlace
+import net.akazakov.unitcast.parser.core.language.textOf
+import net.akazakov.unitcast.units.Average
+import net.akazakov.unitcast.units.Prefix
+import net.akazakov.unitcast.units.UnitData
+import java.text.Normalizer
+
+/** Collects all spellings of the units in one language, those with the highest priority first. */
+internal class SpellingBuilder(private val lines: UnitLines, private val words: UnitWords) {
+    private val prefixes = lines.prefixes.associateBy { it.id }
+    private val taken = HashSet<String>()
+
+    val spellings: MutableList<UnitSpelling> = mutableListOf()
+
+    init {
+        lines.firstForms.forEach { line -> line.forms.forEach { addForm(it, line.id, isOnlyMeaning = false) } }
+        lines.names.forEach(::addUnit)
+        lines.sets.flatMap { it.symbols.entries }.filterNot { (id, symbol) -> hasForm(id, symbol) }
+            .forEach { (id, symbol) -> add(symbol, id, caseSensitive = true, Standing.Second) }
+        UnitData.currencies.forEach(::addCurrency)
+        lines.currencies.forEach { line -> line.forms.forEach { addForm(it, line.code) } }
+        lines.names.forEach { line -> UnitData.definitionOf(line.id).prefixes.forEach { addPrefixed(line, it) } }
+        lines.aliases.forEach { alias -> alias.forms.forEach { addForm(it, alias.id) } }
+        lines.compounds.forEach(::addCompound)
+        // What an answer writes can be typed, unless it already means something else.
+        val known = spellings.mapTo(HashSet()) { it.text }
+        lines.names.forEach { line ->
+            line.symbol?.all.orEmpty().filterNot { it in known }
+                .forEach { add(it, line.id, caseSensitive = true, Standing.Second) }
+        }
+        lines.names.forEach(::addBinaryReadings)
+        UnitData.definitions.forEach { definition -> definition.average?.let(::addAverage) }
+    }
+
+    /** Whether the forms of the unit [id], or more forms of it, have this [text]. */
+    private fun hasForm(id: String, text: String): Boolean {
+        val forms = lines.names.filter { it.id == id }.flatMap { it.forms }
+        return (forms + lines.aliases.filter { it.id == id }.flatMap { it.forms }).any { it.text == text }
+    }
+
+    private fun addUnit(line: UnitNameLine) {
+        line.name.all.forEach { name -> withSpaces(name).forEach { add(it, line.id, isName = it == name) } }
+        line.forms.forEach { addForm(it, line.id) }
+    }
+
+    /** If this [isOnlyMeaning] of the form, no unit with a prefix gets it. */
+    private fun addForm(form: UnitForm, id: String, isOnlyMeaning: Boolean = form.writtenAfter) {
+        for (text in withSpaces(form.text)) {
+            if (isOnlyMeaning) taken += plain(text)
+            spellings += UnitSpelling(
+                text,
+                readingOf(id),
+                form.caseSensitive,
+                form.writtenBefore,
+                setOfNotNull(form.region),
+                form.writtenAfter,
+                isPart = form.isPart,
+            )
+        }
+    }
+
+    private fun addCurrency(code: String) {
+        add(code, code, isName = true)
+        addForm(UnitForm("<$code"), code)
+    }
+
+    /** Adds a unit with a prefix. A form that already means something else is left out. */
+    private fun addPrefixed(line: UnitNameLine, prefix: Prefix) {
+        val id = prefix.id + line.id
+        val written = prefixes.getValue(prefix.id)
+        for (name in line.name.all) {
+            withSpaces(name).forEach { addUnlessTaken(written.word.before(it), id, isName = it == name) }
+        }
+        val aliases = lines.aliases.filter { it.id == line.id }.flatMap { it.forms }
+        val forms = (line.forms + aliases).filter { it.takesPrefixWords }.flatMap { withSpaces(it.text) }
+        for (word in written.words) {
+            val names = if (word == written.word) emptySet() else line.name.all
+            (names + forms).forEach { addUnlessTaken(word.before(it), id) }
+        }
+        for (form in line.forms.filter { it.takesPrefixSymbols }) {
+            for (symbol in if (form.isLatin) written.latinSymbols else written.symbols) {
+                addUnlessTaken(symbol + form.text, id, caseSensitive = true, prefix.standing)
+            }
+        }
+    }
+
+    /** `KB` is a kilobyte, but many people mean a kibibyte. */
+    private fun addBinaryReadings(line: UnitNameLine) {
+        for (form in line.forms.filter { it.hasBinaryReadings }) {
+            for (prefix in UnitData.definitionOf(line.id).prefixes) {
+                prefixes.getValue(prefix.id).borrowed?.let {
+                    add(it + form.text, prefix.id + line.id, caseSensitive = true, Standing.Second)
+                }
+            }
+        }
+    }
+
+    private fun addCompound(line: CompoundLine) {
+        val factors = line.factors.map { (id, exponent) -> TemplateFactor(UnitData.unit(id), exponent) }
+        line.forms.mapTo(spellings) { form ->
+            UnitSpelling(
+                form.text,
+                UnitReading(factors, line.count),
+                form.caseSensitive,
+                form.writtenBefore,
+                writtenAfter = form.writtenAfter,
+            )
+        }
+    }
+
+    /** The names with the average length. Two units of the same length share one, which means the first of them. */
+    private fun addAverage(average: Average) {
+        val length = words.textOf(average.divisor, UnitPlace.Alone)
+        val id = average.divisor.id
+        (listOf(length) + words.namesOf(average.divisor).map { "$it ($length)" }).forEach {
+            addUnlessTaken(
+                it,
+                id,
+                isName = true,
+            )
+        }
+    }
+
+    private fun addUnlessTaken(
+        text: String,
+        id: String,
+        caseSensitive: Boolean = false,
+        standing: Standing = Standing.Usual,
+        isName: Boolean = false,
+    ) {
+        if (plain(text) !in taken) add(text, id, caseSensitive, standing, isName)
+    }
+
+    private fun add(
+        text: String,
+        id: String,
+        caseSensitive: Boolean = false,
+        standing: Standing = Standing.Usual,
+        isName: Boolean = false,
+    ) {
+        taken += plain(text)
+        spellings += UnitSpelling(text, readingOf(id), caseSensitive, standing = standing, isName = isName)
+    }
+
+    private fun readingOf(id: String) = UnitReading(UnitData.unit(id))
+}
+
+/** Instead of a hyphen, people also write a space. */
+private fun withSpaces(text: String): Set<String> = setOf(text, text.replace('-', ' '))
+
+/** The form in which the parser compares characters: the two micro signs, for example, are the same. */
+private fun plain(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFKC)

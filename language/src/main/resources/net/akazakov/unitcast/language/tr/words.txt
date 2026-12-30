@@ -1,0 +1,82 @@
+# The Turkish words. The header of ../common/words.txt explains the lines.
+silent: kaç, kaçtır, ne kadar, ne kadar eder, eder, yapar, kaç eder, kaç yapar, çevir, dönüştür, kaçta, 'e, 'a, 'ye, 'ya, 'i, 'ı, 'u, 'ü, 'yi, 'yı, 'yu, 'yü, 'de, 'da, 'te, 'ta, 'den, 'dan, 'ten, 'tan, 'si, 'sı, 'su, 'sü, 'in, 'ın, 'un, 'ün, 'nin, 'nın, 'nun, 'nün, _e, _a, _ye, _ya, _i, _ı, _u, _ü, _yi, _yı, _yu, _yü, _de, _da, _te, _ta, _den, _dan, _ten, _tan, _si, _sı, _su, _sü, _in, _ın, _un, _ün, _nin, _nın, _nun, _nün, _dir, _dır, _dur, _dür, _tir, _tır, _tur, _tür, _lık, _lik, _luk, _lük
+# --- words of rules
+per: başına, bölü, her
+for: için
+over: -
+in: eşittir
+to: ile
+into: -
+of: -
+on: -
+off: -
+percent-off: -
+off-after: indirim, indirimli, indirimi
+by: çarpı, x
+choose: -
+at: saat, saatte, hızla
+article: -
+each: her, her bir, tanesi
+percent: yüzde
+percent-before: %, yüzde
+of-reversed: 'den, 'dan, 'ten, 'tan, 'ye, 'ya, 'e, 'a, _den, _dan, _ten, _tan, _ye, _ya, _e, _a, 'in, 'ın, 'un, 'ün, 'nin, 'nın, 'nun, 'nün, _in, _ın, _un, _ün, _nin, _nın, _nun, _nün
+more-than: -
+less-than: -
+modulo: mod
+after: -
+before: -
+from: -
+ago: önce, evvel
+ago-before: -
+ahead-before: -
+ahead-after: sonra, içinde
+between: -
+and: ve
+until: ile, -
+base: taban
+radix 16: onaltılık, on altılık
+radix 2: ikilik
+radix 8: sekizlik
+radix 10: onluk
+decimal-mark: virgül
+# --- dates and times
+ordinal: -
+era: -
+now: şimdi, şu an, saat, saat kaç, şu anki saat, saati, yerel saat
+noon: öğlen, öğle
+midnight: gece yarısı
+before-noon: sabah
+after-noon: akşam, öğleden sonra, gece
+oclock: -
+and-half: buçuk
+past-oclock: -
+zone-before: -
+zone-after: saati, saatiyle, saatine göre, yerel saati, zamanı
+this: bu, bu hafta
+next: gelecek, gelecek hafta, önümüzdeki, haftaya
+last: geçen, geçen hafta
+place-ending: -
+place London: Londra
+# --- arithmetic
+plus: artı
+minus: eksi
+times: çarpı, kere, kez
+divided-by: bölü, bölünür
+to-the-power-of: üssü, üzeri
+exponent-after 2: kare, karesi
+exponent-after 3: küp, küpü
+exponent-before 2: kare
+exponent-before 3: küp
+dozen: düzine
+part 2: yarım, yarı
+part 3: -
+part 4: çeyrek
+letters-alone 3: k
+letters 6: M, mn
+letters 9: mr
+letters 12: tn
+number 1.5: bir buçuk
+number 1000: bin
+number 1000000: milyon, mn
+number 1000000000: milyar, mr, mlr
+number 1000000000000: trilyon, trn

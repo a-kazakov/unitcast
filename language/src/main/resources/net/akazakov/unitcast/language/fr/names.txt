@@ -1,0 +1,61 @@
+# French names that CLDR does not have. The header of ../common/units.txt explains the lines.
+decade|one=décennie;décennies||
+# Answers do not write `pi`, which is the constant after a number.
+foot|one=pied;pieds|one=pied;pieds|pi
+&week:sem,day:j,hour:h,minute:m,second:s|joined
+metric-horsepower|one=cheval-vapeur;chevaux-vapeur|ch|ch,cv,cheval,chevaux
+horsepower|one=cheval-vapeur britannique;chevaux-vapeur britanniques|hp|hp
+arcminute|one=minute d'arc;minutes d'arc|arcmin|
+arcsecond|one=seconde d'arc;secondes d'arc|arcsec|
+watt-hour|one=wattheure;wattheures|Wh|+wattheure,+wattheures,+watt-heure,+watt-heures
+ampere-hour|one=ampère-heure;ampères-heures|Ah|+ampère-heure,+ampères-heures
+person|one=personne;personnes||pers,pers.
+user|one=utilisateur;utilisateurs||
+piece|one=pièce;pièces||unité,unités
+item|one=article;articles||
+token|one=jeton;jetons||
+decibel|one=décibel;décibels|dB|
+EUR-cent|one=centime d'euro;centimes d'euro||centime,centimes,cent,cents
+US-cent|one=cent américain;cents américains|¢|cent,cents
+penny|one=penny;pence||
+kopeck|one=kopeck;kopecks||
+turn|one=tour complet;tours complets||
+revolution|one=tour;tours|tr|tr,révolution,révolutions
+beat|one=battement;battements||
+millennium|one=millénaire;millénaires||
+angstrom|one=ångström;ångströms|Å|
+long-ton|one=tonne longue;tonnes longues||
+league|one=lieue;lieues||
+cubit|one=coudée;coudées||
+hand|one=paume;paumes||
+torr|one=torr;torrs|Torr|
+gradian|one=grade;grades|gon|
+curie|one=curie;curies|Ci|
+roentgen|one=röntgen;röntgens|R|
+ton-of-tnt|one=tonne de TNT;tonnes de TNT|t TNT|
+ton-of-oil|one=tonne équivalent pétrole;tonnes équivalent pétrole|tep|tep
+diopter|one=dioptrie;dioptries|dpt|
++kilogram|kilo,kilos,kgs
++gram|gr
++byte|~o
++cup|tasse,tasses
++gallon|gallon,gallons
++pint|pinte,pintes
++quart|quart de gallon
++fluid-ounce|once liquide,onces liquides
++hour|hrs
++minute|mn,min.
++second|sec
++day|j,jour,jours
++month|mois
++year|an,ans,année,années
++celsius|degré Celsius,degrés Celsius,Celsius,degrés C,degré,degrés
++fahrenheit|degré Fahrenheit,degrés Fahrenheit,Fahrenheit,degrés F,degré,degrés
++oil-barrel|baril,barils
++tablespoon|cs,c. à s.,cuillère à soupe,cuillères à soupe
++teaspoon|cc,c. à c.,cuillère à café,cuillères à café
+>kilometer/hour|kmh,kilomètres heure,kilomètres-heure
+=USD||dollar américain,dollars américains,dollar US,dollars US
+=EUR||balles
+=BTC||bitcoin,bitcoins
++liter-per-100-km|l aux 100 km,litres aux 100 km,litres aux 100,l aux 100,litres pour 100 km,l pour 100 km

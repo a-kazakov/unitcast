@@ -2,7 +2,7 @@ package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.converter.Answer
 import net.akazakov.unitcast.engine.ShownAnswer.Kind
-import net.akazakov.unitcast.language.english.EnglishLanguage
+import net.akazakov.unitcast.language.AnswerWords
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.Span
@@ -24,12 +24,14 @@ private val nowhere = Span(0, 0)
 
 /** People use the number of an angle that pi counts as a plain number. */
 private val UnitExpression.isCircular: Boolean
-    get() = factors.size == 1 && factors.all { it.unit == UnitData.catalog.angles.circular && it.exponent == 1 }
+    get() = factors.size == 1 && factors.all { it.unit == UnitData.angles.circular && it.exponent == 1 }
 
 /** Writes answers as text in one [locale]. */
 internal class AnswerText(
     private val locale: LocaleData,
     private val printer: ParsedLinePrinter,
+    private val words: AnswerWords,
+    private val units: UnitText,
     rates: ExchangeRates,
     /** The units of a query if this user types it, or `null` if it has no meaning. */
     private val unitsIn: (String) -> List<UnitExpression>?,
@@ -37,7 +39,7 @@ internal class AnswerText(
     private val numbers = NumberText(locale)
     private val complex = ScalarText(numbers)
     private val conversion = Conversion(rates)
-    private val combinedText = CombinedText(numbers) { text, units ->
+    private val combinedText = CombinedText(numbers, units) { text, units ->
         unitsIn(text)?.map(::measureOf) == units.map(::measureOf)
     }
 
@@ -56,33 +58,32 @@ internal class AnswerText(
 
     private fun quantity(answer: Answer.Quantity): ShownAnswer {
         val precision = if (answer.unit.isCircular) Precision.Plain else precisionOf(answer.unit)
-        val number = numbers.format(answer.amount, precision, answer.step)
-        return ShownAnswer(Kind.Quantity, number, unitText(answer.unit, isPlural = number != ONE), answer.unit.key())
+        val number = numbers.write(answer.amount, precision, answer.step)
+        return ShownAnswer(Kind.Quantity, number.text, units.symbol(answer.unit, number.place), answer.unit.key())
     }
 
     private fun unusual(answer: Answer.Unusual): ShownAnswer {
         val unit = answer.unit ?: return ShownAnswer(Kind.Number, complex.text(answer.value))
         val number = complex.textBeforeUnit(answer.value)
-        return ShownAnswer(Kind.Quantity, number, unitText(unit, isPlural = true), unit.key())
+        return ShownAnswer(Kind.Quantity, number, units.symbol(unit), unit.key())
     }
 
     private fun polar(answer: Answer.Polar): String {
         val size = numbers.format(answer.size, Precision.Quantity)
         val angle = numbers.format(answer.angle, Precision.Quantity)
-        return "$size ∠ ${ShownAnswer(Kind.Quantity, angle, unitText(answer.unit, isPlural = true)).text}"
+        return "$size ∠ ${ShownAnswer(Kind.Quantity, angle, units.symbol(answer.unit)).text}"
     }
 
     private fun combined(answer: Answer.Combined): ShownAnswer =
         ShownAnswer(Kind.Combined, combinedText.write(answer), units = keysOf(answer.parts.map { it.unit }))
 
     private fun fromNow(answer: Answer.FromNow): ShownAnswer {
-        val number = numbers.format(answer.amount.absolute(), Precision.Quantity)
-        val duration = amountText(number, unitText(answer.unit, isPlural = number != ONE))
-        val words = EnglishLanguage.printed
+        val number = numbers.write(answer.amount.absolute(), Precision.Quantity)
+        val unit = answer.unit.key()
         val text = when (answer.amount.sign) {
             0 -> words.today
-            1 -> words.ahead.replace("%s", duration)
-            else -> words.passed.replace("%s", duration)
+            1 -> words.ahead(unit, number.text, number.place)
+            else -> words.passed(unit, number.text, number.place)
         }
         return ShownAnswer(Kind.FromNow, text)
     }

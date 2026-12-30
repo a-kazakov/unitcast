@@ -17,7 +17,7 @@ import java.math.BigDecimal
 /**
  * The words `a`, `an`, `each` and `every`, roles `article` and `each`.
  *
- * - `article` before a unit is the number one.
+ * - `article` before a unit is the number one. A name that says how many units it means needs no number at all.
  * - Both between two units divide the first by the second, like a unit after `per`.
  * - `each` before a quantity multiplies if the quantity cancels a written denominator on the left, and
  *   divides otherwise. Moments and a right side without a unit are incompatible.
@@ -39,10 +39,13 @@ public object ArticleRule : ContextRule {
         )
 
     private fun readOne(scope: LiteralScope): List<LiteralMatch> {
-        val word = scope.roleAt(scope.start, article) ?: return emptyList()
-        val one = Operand.number(BigDecimal.ONE, scope.span(scope.start, word.end))
-        return scope.unitsAt(word.end).mapNotNull { unit ->
-            unit.toLiteral { scope.context.algebra.quantity(one, it) }
+        val word = scope.roleAt(scope.start, article)
+        val end = word?.end ?: scope.start
+        val one = Operand.number(BigDecimal.ONE, scope.span(scope.start, maxOf(end, scope.start + 1)))
+        return scope.unitsAt(end).mapNotNull { unit ->
+            unit.toLiteral { name ->
+                if (word != null || name.hasOwnCount) scope.context.algebra.quantity(one, name) else null
+            }
         }
     }
 }

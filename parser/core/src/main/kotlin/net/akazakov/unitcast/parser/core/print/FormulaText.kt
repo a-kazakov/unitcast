@@ -1,13 +1,21 @@
 package net.akazakov.unitcast.parser.core.print
 
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.language.UnitNames
+import net.akazakov.unitcast.parser.core.language.UnitPlace
+import net.akazakov.unitcast.parser.core.language.ZoneNames
+import net.akazakov.unitcast.parser.core.language.textOf
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import kotlin.math.abs
 
 /** The characters of a formula and where they come from. */
-internal class FormulaText(private val decimalSeparator: Char) {
+internal class FormulaText(
+    private val names: UnitNames,
+    private val zones: ZoneNames,
+    private val decimalSeparator: Char,
+) {
     private val text = StringBuilder()
     private val segments = mutableListOf<Segment>()
 
@@ -25,13 +33,15 @@ internal class FormulaText(private val decimalSeparator: Char) {
 
     /** The name of a [zone]. If it could mean another place, it is a segment, so that the interface can find it. */
     fun append(zone: NamedZone?, before: String = "") {
-        val word = zone?.word
-        if (zone != null) append(before)
-        if (word != null) append(zone.name, word.span) else append(zone?.name.orEmpty())
+        if (zone == null) return
+        val word = zone.word
+        val name = zones.textOf(zone.name)
+        append(before)
+        if (word != null) append(name, word.span) else append(name)
     }
 
-    /** The multiplied units and then the units that divide them, each after a slash. */
-    fun append(unit: UnitExpression, isPlural: Boolean) {
+    /** The multiplied units, the last of them in this [place], and then the units that divide them after a slash. */
+    fun append(unit: UnitExpression, place: UnitPlace) {
         val (above, below) = unit.factors.partition { it.exponent > 0 }
         for ((index, factor) in (above + below).withIndex()) {
             when {
@@ -39,7 +49,7 @@ internal class FormulaText(private val decimalSeparator: Char) {
                 index > 0 -> append("\u00d7")
             }
             val isLast = factor === above.lastOrNull()
-            appendPower(factor, isPlural && isLast, abs(factor.exponent))
+            appendPower(factor, if (isLast) place else UnitPlace.Each, abs(factor.exponent))
         }
     }
 
@@ -47,17 +57,20 @@ internal class FormulaText(private val decimalSeparator: Char) {
     fun appendTarget(unit: UnitExpression) {
         val first = unit.factors.first()
         if (unit.factors.all { it.exponent < 0 }) {
-            appendPower(first, isPlural = false, first.exponent)
-            if (unit.factors.size > 1) append(UnitExpression(unit.factors.drop(1)), isPlural = false)
+            appendPower(first, UnitPlace.Each, first.exponent)
+            if (unit.factors.size > 1) append(UnitExpression(unit.factors.drop(1)), UnitPlace.Each)
         } else {
-            append(unit, isPlural = true)
+            append(unit, UnitPlace.Alone)
         }
     }
 
-    private fun appendPower(factor: UnitFactor, isPlural: Boolean, exponent: Int) {
-        // The only point in the name of a unit is that of a number, such as the average length of the unit.
-        val name = if (isPlural) factor.unit.many else factor.unit.one
-        append(name.replace('.', decimalSeparator), factor.span)
+    private companion object {
+        val point = Regex("""(?<=\d)\.(?=\d)""")
+    }
+
+    private fun appendPower(factor: UnitFactor, place: UnitPlace, exponent: Int) {
+        // A number in the name of a unit is, for example, the average length of the unit.
+        append(names.textOf(factor.unit, place).replace(point, "$decimalSeparator"), factor.span)
         if (exponent != 1) append("^$exponent")
     }
 }

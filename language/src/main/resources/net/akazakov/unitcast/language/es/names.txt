@@ -1,0 +1,59 @@
+# Spanish names that CLDR does not have. The header of ../common/units.txt explains the lines.
+joule|one=joule;joules|J|julio,julios,+joule,+joules
+&week:sem,day:d,hour:h,minute:m,second:s|joined
+metric-horsepower|one=caballo de vapor;caballos de vapor|CV|!CV,cv,caballo,caballos
+horsepower|one=caballo de fuerza;caballos de fuerza|hp|hp
+arcminute|one=minuto de arco;minutos de arco|arcmin|minuto de arco
+arcsecond|one=segundo de arco;segundos de arco|arcsec|segundo de arco
+watt-hour|one=vatio-hora;vatios-hora|Wh|+vatios-hora,+watt-hora
+ampere-hour|one=amperio-hora;amperios-hora|Ah|+amperios-hora
+person|one=persona;personas||
+user|one=usuario;usuarios||
+piece|one=pieza;piezas||unidad,unidades,ud,uds
+item|one=artículo;artículos||
+token|one=token;tokens||
+decibel|one=decibelio;decibelios|dB|decibel,decibeles
+EUR-cent|one=céntimo de euro;céntimos de euro||céntimo,céntimos,cent,cents,centavo,centavos
+US-cent|one=centavo de dólar;centavos de dólar|¢|centavo,centavos,céntimo,céntimos,cent,cents
+penny|one=penique;peniques||
+kopeck|one=kopek;kopeks||
+turn|one=vuelta;vueltas||
+revolution|one=revolución;revoluciones|rev|rev
+beat|one=latido;latidos||pulsación,pulsaciones
+millennium|one=milenio;milenios||
+angstrom|one=ángstrom;ángstroms|Å|
+long-ton|one=tonelada larga;toneladas largas||
+league|one=legua;leguas||
+cubit|one=codo;codos||
+hand|one=palmo menor;palmos menores||
+torr|one=torr;torr|Torr|
+gradian|one=gradián;gradianes|gon|
+curie|one=curio;curios|Ci|
+roentgen|one=roentgen;roentgens|R|
+ton-of-tnt|one=tonelada de TNT;toneladas de TNT|t TNT|
+ton-of-oil|one=tonelada equivalente de petróleo;toneladas equivalentes de petróleo|tep|tep
+diopter|one=dioptría;dioptrías|dpt|
++kilogram|kilo,kilos,kgs
++gram|gr,grs
++tonne|tonelada,toneladas,ton
++cup|taza,tazas
++gallon|galón,galones
++pint|pinta,pintas
++quart|cuarto de galón,cuartos de galón
++fluid-ounce|onza líquida,onzas líquidas
++hour|hs,hrs,hr
++minute|mins,minuto,minutos
++second|seg,segs,segundo,segundos
++day|día,días
++month|mes,meses
++year|año,años
++celsius|grado Celsius,grados Celsius,centígrado,centígrados,grado centígrado,grados centígrados,Celsius,grados C,grado,grados
++fahrenheit|grado Fahrenheit,grados Fahrenheit,Fahrenheit,grados F,grado,grados
++oil-barrel|barril,barriles
++tablespoon|cda,cdas
++teaspoon|cdta,cdtas
+>kilometer/hour|kph,kmh,kilómetros por hora
+=USD||dólar americano,dólares americanos,dólar de EE. UU.
+=GBP||libra,libras
+=BTC||bitcoin,bitcoins
++liter-per-100-km|l a los 100 km,litros a los 100 km,litros por cada 100 km,litros cada 100 km,l por 100 km,litros por 100 km

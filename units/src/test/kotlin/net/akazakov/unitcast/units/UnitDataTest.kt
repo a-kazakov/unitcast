@@ -18,7 +18,7 @@ class UnitDataTest {
         assertEquals(emptyList<String>(), repeated(lines.map { it.id }))
         assertEquals(
             emptyList<String>(),
-            repeated(lines.map { it.id } + CurrencyFile(resource("currencies.txt")).codes),
+            repeated(lines.map { it.id } + UnitData.currencies),
         )
         assertTrue(definitions.size > 900) { "only ${definitions.size} units" }
     }
@@ -49,15 +49,6 @@ class UnitDataTest {
     }
 
     @Test
-    fun `units of one dimension have different symbols`() {
-        val shared = definitions.groupBy { it.unit.dimension to it.symbol.many }.values
-            .filter { it.size > 1 }
-            .map { units -> units.map { it.unit.id } }
-
-        assertEquals(emptyList<List<String>>(), shared)
-    }
-
-    @Test
     fun `units are ranked by size`() {
         fun rank(id: String) = UnitData.unit(id).sizeRank
 
@@ -67,13 +58,8 @@ class UnitDataTest {
     }
 
     @Test
-    fun `a prefix multiplies the size and completes the symbol`() {
-        val kilometer = UnitData.definitionOf(UnitData.unit("kilometer"))
-        val kilosmoot = UnitData.definitionOf(UnitData.unit("kilosmoot"))
-
-        assertEquals(Fraction.of(1000), kilometer.scale.factor)
-        assertEquals("km", kilometer.symbol.many)
-        assertEquals("kilosmoots", kilosmoot.symbol.many)
+    fun `a prefix multiplies the size`() {
+        assertEquals(Fraction.of(1000), UnitData.definitionOf("kilometer").scale.factor)
     }
 
     @Test
@@ -89,7 +75,7 @@ class UnitDataTest {
         UnitData.sets.forEach { set ->
             assertEquals(1, set.units.map { it.dimension }.distinct().size, set.key)
             assertEquals(set.units.sortedByDescending { it.sizeRank }, set.units)
-            assertTrue(set.units.size > 1 && set.units.map { it.id }.containsAll(set.symbols.keys), set.key)
+            assertTrue(set.units.size > 1, set.key)
             assertTrue(definitions.none { it.unit.id == set.key }, set.key)
             // A part of a set belongs to it, but one unit alone does not.
             val units = set.units.map { UnitData.expression(it.id) }
@@ -101,23 +87,18 @@ class UnitDataTest {
     }
 
     @Test
-    fun `the average length of a unit is another name for it`() {
+    fun `units without a fixed length have an average one`() {
         val month = UnitData.unit("month")
-        val names = UnitData.spellings.filter { it.reading.factors.singleOrNull()?.unit == month }.map { it.text }
 
         assertEquals("30.436875", UnitData.definitionOf(month).average?.days?.toPlainString())
         assertEquals("365.2425", UnitData.definitionOf(UnitData.unit("year")).average?.days?.toPlainString())
         assertNull(UnitData.definitionOf(UnitData.unit("week")).average)
-        assertTrue(names.containsAll(listOf("30.436875 days", "months (30.436875 days)")), "$names")
     }
 
     @Test
-    fun `keys ignore the order of the factors, and the short names are found by them`() {
+    fun `keys ignore the order of the factors`() {
         assertEquals("foot*pound-force", UnitData.expression("pound-force*foot").key())
         assertEquals("USD/foot^2/month", UnitData.expression("USD/month/foot^2").key())
-        assertEquals("mph", UnitData.shownAs(UnitData.expression("mile/hour")))
-        assertEquals("Mbps", UnitData.shownAs(UnitData.expression("megabit/second")))
-        assertNull(UnitData.shownAs(UnitData.expression("kilometer/hour")))
     }
 
     @Test

@@ -1,8 +1,8 @@
 package net.akazakov.unitcast.parser.core.print
 
 import net.akazakov.unitcast.parser.core.LocaleData
+import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.token.ARGUMENT_SEPARATOR
-import net.akazakov.unitcast.parser.core.token.ARROW
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Call
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
@@ -22,13 +22,12 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import net.akazakov.unitcast.parser.core.tree.Timestamp
 import net.akazakov.unitcast.parser.core.tree.isNumberPerUnit
 import net.akazakov.unitcast.parser.core.tree.namedZone
-import java.math.BigDecimal
 
 private const val MINUS = "\u2212"
 
 /** Writes one formula. */
 internal class FormulaWriter(private val words: FormulaWords, private val locale: LocaleData) {
-    private val text = FormulaText(locale.decimalSeparator)
+    private val text = FormulaText(words.units, words.zones, locale.decimalSeparator)
 
     /** Whether the group separator cannot be read, because it would separate the arguments of a function. */
     private var isArgument = false
@@ -68,7 +67,7 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
 
             is PerUnit -> {
                 writeAtLeast(Binding.Unit, node.value)
-                text.append(node.unit, isPlural = false)
+                text.append(node.unit, UnitPlace.Each)
             }
 
             is Binary -> writeBinary(node)
@@ -81,9 +80,8 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
 
     private fun writeQuantity(node: Quantity) {
         writeMagnitude(node.magnitude)
-        val isOne = (node.magnitude as? NumberLiteral)?.value?.compareTo(BigDecimal.ONE) == 0
         if (node.unit.factors.any { it.exponent > 0 }) text.append(" ")
-        text.append(node.unit, isPlural = !isOne)
+        text.append(node.unit, UnitPlace.After((node.magnitude as? NumberLiteral)?.value))
     }
 
     /** A magnitude is a number or a call, possibly with a sign, or a constant; anything longer needs parentheses. */
@@ -128,7 +126,7 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
 
     private fun writeConversion(node: Convert) {
         write(node.value)
-        text.append(" $ARROW ")
+        text.append(" ${words.arrow} ")
         when (val target = node.target) {
             is Target.Unit -> text.appendTarget(target.expression)
 

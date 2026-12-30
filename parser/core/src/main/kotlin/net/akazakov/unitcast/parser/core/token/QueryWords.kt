@@ -63,14 +63,11 @@ internal class QueryWords(
     fun zoneAt(start: Int): WordMatch<NamedZone>? =
         ends(start).firstNotNullOfOrNull { end -> places.zoneOf(start, end)?.let { WordMatch(end, it) } }
 
-    fun numberWordAt(index: Int): NumberWord? = singleWordAt<WordUse.Number>(index)?.word
+    fun numberWordAt(start: Int): WordMatch<NumberWord>? = find<WordUse.Number, NumberWord>(start) { it.word }
 
-    fun monthAt(index: Int): Int? = singleWordAt<WordUse.Month>(index)?.number
+    fun monthAt(start: Int): WordMatch<Int>? = find<WordUse.Month, Int>(start) { it.number }
 
-    fun weekdayAt(index: Int): Int? = singleWordAt<WordUse.Weekday>(index)?.number
-
-    private inline fun <reified T : WordUse> singleWordAt(index: Int): T? =
-        find<T, T>(index) { it }?.takeIf { it.end == index + 1 }?.value
+    fun weekdayAt(start: Int): WordMatch<Int>? = find<WordUse.Weekday, Int>(start) { it.number }
 
     /** Whether the catalog or the language pack knows this phrase. Some units have a meaning only before a number. */
     fun isKnown(start: Int, end: Int): Boolean = phrases[start].any { it.end == end } ||

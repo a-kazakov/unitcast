@@ -53,6 +53,9 @@ public class ValueType internal constructor(
     /** Whether this is a number that the text writes as a quotient of two quantities of one dimension. */
     internal val isRatio: Boolean get() = isPlain && denominators.isNotEmpty()
 
+    /** Whether this is a quotient in which the units cancel, so that a number or one base dimension is left. */
+    internal val isNoRate: Boolean get() = isRatio || (dimension.isBase && dimension !in numerators)
+
     /** The same rate as a unit, such as one of a dimension for each other one of it. */
     internal fun asQuantity(): ValueType = ValueType(Kind.Quantity, dimension, numerators, denominators, impliedRate)
 

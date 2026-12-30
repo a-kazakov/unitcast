@@ -34,13 +34,13 @@ public interface LiteralScope {
     /** What the core itself reads at [index], directly after a number, or `null` if it is neither of the two. */
     public fun followerAt(index: Int): Follower?
 
-    public fun numberWordAt(index: Int): NumberWord?
+    public fun numberWordAt(index: Int): WordMatch<NumberWord>?
 
-    /** The number of the month that the word at [index] names. */
-    public fun monthAt(index: Int): Int?
+    /** The number of the month that the phrase at [index] names. */
+    public fun monthAt(index: Int): WordMatch<Int>?
 
-    /** The number of the day of the week that the word at [index] names, from 1 to 7 as in ISO 8601. */
-    public fun weekdayAt(index: Int): Int?
+    /** The number of the day of the week that the phrase at [index] names, from 1 to 7 as in ISO 8601. */
+    public fun weekdayAt(index: Int): WordMatch<Int>?
 
     public fun zoneAt(index: Int): WordMatch<NamedZone>?
 

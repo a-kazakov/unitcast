@@ -13,9 +13,28 @@ import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 
 /** A word or a phrase for a unit, up to the token [end]. */
-internal class UnitName(val end: Int, val spelling: UnitSpelling, val evidence: Evidence, private val span: Span) {
-    fun toUnit(exponent: Int): WrittenUnit {
-        val factors = spelling.reading.factors.map { UnitFactor(it.unit, it.exponent * exponent, span) }
+internal class UnitName(
+    val end: Int,
+    val spelling: UnitSpelling,
+    val evidence: Evidence,
+    private val span: Span,
+    /** Whether it has several words. */
+    private val isPhrase: Boolean,
+) {
+    /**
+     * The unit with the exponents before and after it. In a phrase for a quotient, such as `blip/zork`, each of them
+     * belongs to the word next to it.
+     */
+    fun toUnit(before: Int = 1, after: Int = 1): WrittenUnit {
+        val isQuotient = isPhrase && spelling.reading.factors.map { it.exponent > 0 }.toSet().size > 1
+        val factors = spelling.reading.factors.map {
+            val exponent = when {
+                !isQuotient -> before * after
+                it.exponent > 0 -> before
+                else -> after
+            }
+            UnitFactor(it.unit, it.exponent * exponent, span)
+        }
         return WrittenUnit(UnitExpression(factors), spelling.reading.count, spelling.isPart)
     }
 }
@@ -76,12 +95,15 @@ internal class UnitNameReader(
     private fun namesOf(start: Int, end: Int, spellings: List<UnitSpelling>, isShorter: Boolean): List<UnitName> {
         val span = tokens.span(start, end)
         val choice = choices.firstOrNull { it.span.overlaps(span) }
-        val isLater = isShorter || isOtherwiseUsed(start, end) || endsWithRole(start, end)
+        val isLater = isShorter || isOtherwiseUsed(start, end) || endsWithRole(start, end) || isConstant(start, end)
         return spellings.distinctBy { it.reading }.withIndex()
             .filter { (_, spelling) -> choice == null || (choice.span == span && choice.reading == spelling.reading) }
             .map { (rank, spelling) ->
-                val cost = if (choice == null) costOf(rank, isLater) else 0
-                UnitName(end, spelling, Evidence.of(readings.numberOf(span, rank, spelling.reading), cost), span)
+                val isSecond = rank > 0 && spelling.standing == UnitSpelling.Standing.Second
+                val likelihood = if (isSecond) Likelihood.SecondReading.cost else 0
+                val cost = if (choice == null) costOf(rank, isLater) + likelihood else 0
+                val evidence = Evidence.of(readings.numberOf(span, rank, spelling.reading), cost)
+                UnitName(end, spelling, evidence, span, isPhrase = end - start > 1)
             }
     }
 
@@ -107,6 +129,9 @@ internal class UnitNameReader(
 
     private fun isFunction(start: Int, end: Int): Boolean =
         tokens.isSymbol(end, "(") && words.functions.callAt(start)?.end == end
+
+    /** Whether the name is also the one of a number, which it means unless this makes no sense. */
+    private fun isConstant(start: Int, end: Int): Boolean = words.constantAt(start)?.end == end
 
     private fun readingsAt(start: Int, span: Span) =
         words.ends(start).filter { tokens.span(start, it) == span }.flatMap { words.unitsAt(start, it) }.map {

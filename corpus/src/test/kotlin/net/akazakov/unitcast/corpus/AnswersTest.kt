@@ -11,8 +11,6 @@ import net.akazakov.unitcast.engine.ShownAnswer
 import net.akazakov.unitcast.evaluator.Amount
 import net.akazakov.unitcast.evaluator.Evaluation
 import net.akazakov.unitcast.evaluator.realOrNull
-import net.akazakov.unitcast.language.english.EnglishLanguage
-import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.tree.Target
@@ -65,7 +63,7 @@ class AnswersTest {
     @Test
     fun `the unit that a query asks for is the main answer, with the value of the corpus`() {
         val converter = Converter(corpusRates)
-        val request = AnswerRequest(5, emptyMap(), emptyList(), corpusNow, EnglishLanguage.zones.nameOf(corpusZone))
+        val request = AnswerRequest(5, emptyMap(), emptyList(), corpusNow, english.zones.nameOf(corpusZone))
         val ordinary = rows.mapNotNull { row -> amountFor(row)?.let { row to it } }
             .filter { (_, amount) -> amount.value.realOrNull() != null }
         val asked = ordinary.filter { (_, amount) -> amount.target is Target.Unit }

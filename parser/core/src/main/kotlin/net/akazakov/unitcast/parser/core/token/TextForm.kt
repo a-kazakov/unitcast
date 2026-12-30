@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.token
 
+import java.lang.Character.UnicodeScript
 import java.text.Normalizer
 
 private const val SIGN_VARIANTS = "\u2212\u2013\u2010\u2011\u00d7\u00b7\u22c5\u00f7\u2215\u2044\u2192"
@@ -25,5 +26,45 @@ private fun isKey(phrase: String): Boolean = phrase.indices.all { index ->
     phrase[index] in '!'..'~' ||
         (phrase[index] == ' ' && index in 1..<phrase.lastIndex && phrase[index - 1] != ' ')
 }
+
+/**
+ * The form in which a [key] is compared: in lower case, and without accents and other marks that are often left out. In
+ * a short word they make a difference, as in the sign of a unit.
+ */
+internal fun foldedKey(key: String): String {
+    val lower = key.lowercase()
+    return if (lower.all { it < FIRST_VARIANT }) lower else fold(lower)
+}
+
+private fun fold(text: String): String {
+    val isShort = text.length < MIN_FOLDED
+    val plain = if (isShort || text.none { it in accented }) text else Normalizer.normalize(text, Normalizer.Form.NFD)
+    return buildString(plain.length) {
+        for (char in plain) {
+            val index = LETTER_VARIANTS.indexOf(char)
+            when {
+                index >= 0 -> append(LETTERS[index])
+                char == DOT_ABOVE || (!isShort && isIgnored(char)) -> Unit
+                else -> append(char)
+            }
+        }
+    }
+}
+
+private const val FIRST_VARIANT = '\u00c0'
+private const val DOT_ABOVE = '\u0307'
+private const val MIN_FOLDED = 3
+private val accented = '\u00c0'..'\u04ff'
+
+private const val ARABIC_STRETCH = '\u0640'
+private val scriptsWithOptionalMarks = setOf(UnicodeScript.INHERITED, UnicodeScript.ARABIC, UnicodeScript.HEBREW)
+
+/** Accents, and the vowels that Arabic and Hebrew texts for adults do not have. */
+private fun isIgnored(char: Char): Boolean = char == ARABIC_STRETCH ||
+    (char.category == CharCategory.NON_SPACING_MARK && UnicodeScript.of(char.code) in scriptsWithOptionalMarks)
+
+/** Letters that are often written for each other, the dotless i among them, and apostrophes. */
+private const val LETTER_VARIANTS = "ıأإآٱىةیک’‘ʼʻ"
+private const val LETTERS = "iاااايهيك''''"
 
 private val whitespace = Regex("""\s+""")

@@ -1,0 +1,105 @@
+package net.akazakov.unitcast.corpus
+
+import net.akazakov.unitcast.engine.Engine
+import net.akazakov.unitcast.engine.Options
+import net.akazakov.unitcast.engine.Request
+import net.akazakov.unitcast.engine.Response
+import net.akazakov.unitcast.language.languageCodes
+import net.akazakov.unitcast.language.localeOf
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.MethodSource
+import java.time.Instant
+import java.time.ZoneId
+
+/** Goes through `languages/<code>.txt`: what people type in each language, and the parsed line in English. */
+class LanguagesTest {
+    private class Row(val query: String, val parsed: String)
+
+    private class Reader(private val code: String, shown: String, vararg others: String) {
+        private val engine = Engine(listOf(code) + others, shown)
+
+        fun answer(text: String): Response =
+            engine.answer(Request(text, localeOf(code), now, zone, corpusRates, Options(answers = 5)))
+
+        fun parsed(text: String): String = when (val response = answer(text)) {
+            is Response.Answered -> response.parsed.text
+            is Response.NotComputable -> response.error.reason.toString()
+            is Response.NotUnderstood -> response.error.reason.toString()
+        }
+    }
+
+    @ParameterizedTest
+    @MethodSource("languages")
+    fun `the queries mean what the file says`(code: String) {
+        val rows = rowsOf(code)
+        val reader = Reader(code, shown = "en")
+
+        assertEquals(
+            rows.joinToString("\n") { "${it.query} | ${it.parsed}" },
+            rows.joinToString("\n") { "${it.query} | ${reader.parsed(it.query)}" },
+        )
+        assertTrue(rows.size >= 25) { "only ${rows.size} queries" }
+    }
+
+    @ParameterizedTest
+    @MethodSource("languages")
+    fun `the parsed line and the answers can be typed in their own language`(code: String) {
+        val own = Reader(code, shown = code)
+        val lines = rowsOf(code).map { own.parsed(it.query) }
+        val answers = rowsOf(code).flatMap { (own.answer(it.query) as Response.Answered).answers }.map { it.text }
+
+        assertEquals(lines.joinToString("\n"), lines.joinToString("\n") { own.parsed(it) })
+        assertEquals("", answers.filter { own.answer(it) !is Response.Answered }.distinct().joinToString("\n"))
+    }
+
+    @Test
+    fun `of two active languages the first one decides about a word of both`() {
+        assertEquals("5 miles → kilometers", Reader("en", "en", "de").parsed("5 Meilen in km"))
+    }
+
+    @Test
+    fun `the s after km is an hour in Turkish`() {
+        assertEquals("1 kilometer/second → meters/second", Reader("en", "en", "tr").parsed("1 km/s in m/s"))
+        assertEquals("1 kilometer/hour → meters/second", Reader("tr", "en", "en").parsed("1 km/s in m/s"))
+    }
+
+    /** Kanji, both kinds of kana, wide, narrow and square signs, and Latin letters. */
+    @Test
+    fun `Japanese is read in all its ways of writing`() {
+        val expected = mapOf(
+            "三メートル" to "3 meters",
+            "3ﾒｰﾄﾙ" to "3 meters",
+            "２０ｋｍをマイルで" to "20 kilometers → miles",
+            "5㎞" to "5 kilometers",
+            "5㌔" to "5 kilometers",
+            "百円" to "100 JPY",
+            "500えん" to "500 JPY",
+            "￥５００" to "500 JPY",
+            "500 yen" to "500 JPY",
+        )
+        assertEquals(expected, expected.mapValues { (query) -> Reader("ja", "en", "en").parsed(query) })
+    }
+
+    @Test
+    fun `another language takes no place away from an English name`() {
+        fun places(reader: Reader) = (reader.answer("now in London") as Response.Answered).answers.map { it.text }
+
+        assertEquals(places(Reader("en", "en")), places(Reader("en", "en", "ar")))
+    }
+
+    private fun rowsOf(code: String): List<Row> = readResource("languages/$code.txt").lines()
+        .filter { it.isNotBlank() && !it.startsWith("#") }
+        .map { Row(it.substringBefore(" | "), it.substringAfter(" | ")) }
+
+    private companion object {
+        val now: Instant = Instant.parse("2026-12-30T18:00:00Z")
+        val zone: ZoneId = ZoneId.of("Europe/Berlin")
+
+        /** English has a corpus of its own. */
+        @JvmStatic
+        fun languages(): List<String> = languageCodes - "en"
+    }
+}

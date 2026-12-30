@@ -7,6 +7,8 @@ import net.akazakov.unitcast.parser.core.rule.InfixPart
 import net.akazakov.unitcast.parser.core.rule.Level
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
+import net.akazakov.unitcast.parser.core.rule.PostfixLevel
+import net.akazakov.unitcast.parser.core.rule.PostfixPart
 import net.akazakov.unitcast.parser.core.rule.RuleContext
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.Trigger
@@ -14,6 +16,7 @@ import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.isBelowOne
+import java.math.BigDecimal
 
 /**
  * Quantities next to each other, without a word: `5 bloops 3 blips` is their sum.
@@ -24,6 +27,8 @@ import net.akazakov.unitcast.parser.core.tree.isBelowOne
  *
  * The word `and`, role `and`, may stand between them. After it a number below one is a part of the unit before it:
  * `5 bloops and a half`.
+ *
+ * The word `and-half` after a unit is half of one: `5 bloops and-half`.
  *
  * The rule does not apply to anything else or
  * after a parenthesis, so such values lack an operator.
@@ -40,6 +45,9 @@ public object NeighbourRule : ContextRule {
             },
             InfixPart(Trigger.Word(and), Level.Neighbour, right = Level.Join) { context, left, right ->
                 joinSmaller(context, left, right) ?: joinPart(context, left, right)
+            },
+            PostfixPart(WordRole("and-half"), PostfixLevel.Neighbour) { context, operand, word ->
+                joinPart(context, operand, Operand.number(BigDecimal("0.5"), word))
             },
         )
 

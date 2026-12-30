@@ -2,7 +2,6 @@ package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.engine.ShownAnswer.Kind
 import net.akazakov.unitcast.evaluator.EvaluationError
-import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ReadingChoice
@@ -44,8 +43,8 @@ class EngineTest {
     @Test
     fun `another reading of a word can be chosen`() {
         val word = answered("8 oz").alternatives.single()
-        val other = word.options.first { it != word.selected }
-        val response = answered("8 oz", Options(1, choices = listOf(ReadingChoice(word.span, other))))
+        val other = word.options.first { it.reading != word.selected }
+        val response = answered("8 oz", Options(1, choices = listOf(ReadingChoice(word.span, other.reading))))
 
         assertEquals("8 ounces", answered("8 oz").parsed.text)
         assertEquals("8 US fluid ounces", response.parsed.text)
@@ -161,12 +160,12 @@ class EngineTest {
     @Test
     fun `nautical miles are the second reading of nm`() {
         val word = answered("20 nm").alternatives.single()
-        val other = word.options.first { it != word.selected }
+        val other = word.options.first { it.reading != word.selected }
 
         assertEquals("20 nanometers", answered("20 nm").parsed.text)
         assertEquals(
             "20 nautical miles",
-            answered("20 nm", Options(1, choices = listOf(ReadingChoice(word.span, other)))).parsed.text,
+            answered("20 nm", Options(1, choices = listOf(ReadingChoice(word.span, other.reading)))).parsed.text,
         )
     }
 
@@ -323,10 +322,10 @@ class EngineTest {
         val response = answered("sin(30)")
         val word = response.alternatives.single()
         val degree = word.options.single {
-            it != word.selected &&
-                (it as UnitReading).factors.single().unit.id == "degree"
+            it.reading != word.selected &&
+                (it.reading as UnitReading).factors.single().unit.id == "degree"
         }
-        val picked = answered("sin(30)", Options(5, choices = listOf(ReadingChoice(word.span, degree))))
+        val picked = answered("sin(30)", Options(5, choices = listOf(ReadingChoice(word.span, degree.reading))))
 
         assertEquals(emptyList<String>(), response.units)
         assertEquals("sin(30 degrees)" to listOf("degree"), picked.parsed.text to picked.units)
