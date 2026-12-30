@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.search
 
 import net.akazakov.unitcast.parser.core.language.WordRole
+import net.akazakov.unitcast.parser.core.rule.AdjacentTargetPart
 import net.akazakov.unitcast.parser.core.rule.ContextRule
 import net.akazakov.unitcast.parser.core.rule.ConversionPart
 import net.akazakov.unitcast.parser.core.rule.InfixPart
@@ -24,6 +25,7 @@ internal class RuleParts(rules: List<ContextRule>) {
     val literals: List<LiteralPart> = parts.filterIsInstance<LiteralPart>()
     val unitJoins: List<UnitJoinPart> = parts.filterIsInstance<UnitJoinPart>()
     val conversions: List<ConversionPart> = parts.filterIsInstance<ConversionPart>()
+    val hasAdjacentTargets: Boolean = AdjacentTargetPart in parts
     val targets: List<TargetPart> = parts.filterIsInstance<TargetPart>()
 
     /** Every role that a rule listens to. */

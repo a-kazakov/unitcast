@@ -69,6 +69,25 @@ class ConversionRuleTest {
     }
 
     @Test
+    fun `a quantity that cancels a denominator multiplies`() {
+        assertMeanings(
+            "¤5/zork in 3 zorklets" to "5 FRB/zork × 3 zorklets",
+            "5 hums in 3 zorks" to "5 hums × 3 zorks",
+            "(¤5 + 3 froblings)/zork in 3 zorks" to "(5 FRB + 3 froblings)/zork × 3 zorks",
+            "(5 blips + 3 blips)/bloop in 3 bloops" to "(5 blips + 3 blips)/bloop × 3 bloops",
+            "5 bloops 3 blips per blorp in 3 blorps" to "(5 bloops + 3 blips)/blorp × 3 blorps",
+        )
+    }
+
+    @Test
+    fun `a unit without a number is one of it`() {
+        assertMeanings(
+            "¤/zork in froblings/zorklet" to "1 FRB/zork → froblings/zorklet",
+            "bloop in blips" to "1 bloop → blips",
+        )
+    }
+
+    @Test
     fun `the dimensions differ`() {
         assertFailures(
             Reason.IncompatibleUnits,

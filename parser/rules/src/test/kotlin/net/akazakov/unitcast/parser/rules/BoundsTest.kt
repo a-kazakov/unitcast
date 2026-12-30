@@ -24,7 +24,7 @@ class BoundsTest {
     @Test
     fun `the same ambiguous word many times`() {
         assertEquals("MissingOperator", outcomeOf("5" + repeated(" in", 120) + " 5"))
-        assertEquals("Syntax", outcomeOf(repeated("in", 120, " ")))
+        assertEquals("Incomplete", outcomeOf(repeated("in", 120, " ")))
         assertEquals("TooComplex", outcomeOf("5 " + repeated("dax", 120, "/")))
         assertEquals("fine", outcomeOf("5 " + repeated("dax", 15, "/")))
     }

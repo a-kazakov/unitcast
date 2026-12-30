@@ -57,7 +57,7 @@ internal class UnitForm(mark: String) {
 /** More [forms] of the unit [id]. */
 internal class AliasLine(line: String) {
     val id: String = line.drop(1).substringBefore('|')
-    val forms: List<String> = splitList(line.substringAfter('|'))
+    val forms: List<UnitForm> = splitList(line.substringAfter('|')).map(::UnitForm)
 }
 
 /** Spellings for a product of units, taken [count] times. */

@@ -11,7 +11,7 @@ import net.akazakov.unitcast.units.ExchangeRates
 /**
  * Decides in which forms to show a result. It knows nothing about the query but what the evaluator says.
  *
- * The first answer is the main one: the form that the query asks for, if there is one. There is always at least one
+ * The first answer is the main one. If the query asks for a form, it is the only one. There is always at least one
  * answer, and no form appears twice.
  */
 public class Converter(rates: ExchangeRates) {

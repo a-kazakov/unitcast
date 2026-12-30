@@ -24,7 +24,7 @@ internal class UnitChoice(private val conversion: Conversion, private val amount
     private val target = candidateOf(amount.target)
     private val source = candidateOf(amount.source)
 
-    /** The unit whose family and system the user thinks in. */
+    /** The unit in which the evaluator gives the amount: its family and system are those the user thinks in. */
     private val reference = target ?: source
     private val family = Families.of(reference, amount.dimension)
     private val columns = family?.columns ?: listOf(relativesOf(reference))
@@ -32,12 +32,14 @@ internal class UnitChoice(private val conversion: Conversion, private val amount
     private val limit = family?.limit ?: ladderMaximum
 
     /** Whether the user wants to know the result of a calculation, and not a unit for an amount. */
-    private val isCalculated = target == null && !amount.isWritten
+    private val isCalculated = !amount.isWritten
 
+    /** Only the unit that the query asks for, or else the most useful ones. */
     fun answers(favourites: List<String>): List<Answer.Quantity> {
+        if (target != null) return listOf(answerIn(target) ?: lastResort())
         val listed = listed().filterNot { isKnownToUser(it) }
         val favourite = favourites.mapNotNull { key -> listed.find { it.key == key } }
-        val chosen = listOfNotNull(target, source.takeIf { isGoodSource() }) + favourite + listed
+        val chosen = listOfNotNull(source.takeIf { isGoodSource() }) + favourite + listed
         return chosen.distinctBy { it.key }.mapNotNull(::answerIn).ifEmpty { listOf(lastResort()) }
     }
 
@@ -70,7 +72,7 @@ internal class UnitChoice(private val conversion: Conversion, private val amount
         reference?.unit?.turning() == null && unit.unit.turning() == Turning.Angle
 
     /** There is no point in repeating a unit that the user has written. */
-    private fun isKnownToUser(unit: Candidate): Boolean = target == null && amount.isWritten && unit.key == source?.key
+    private fun isKnownToUser(unit: Candidate): Boolean = amount.isWritten && unit.key == source?.key
 
     /** Whether the unit that a calculation suggests makes a good main answer. */
     private fun isGoodSource(): Boolean =

@@ -20,8 +20,14 @@ internal class QueryWords(private val tokens: TokenList, private val lexicon: Le
     /** The ends of all phrases that could start at [start], the longest first. */
     fun ends(start: Int): IntProgression = minOf(start + MAX_PHRASE_TOKENS, tokens.size) downTo start + 1
 
-    fun unitsAt(start: Int, end: Int): List<UnitSpelling> =
-        if (tokens[start] is Token.Number) emptyList() else lexicon.unitsOf(tokens.key(start, end), region)
+    /**
+     * Units whose name has these tokens. If [isNumbered], the name has to begin with a number: only a slash or a word
+     * like it makes a number a part of a name.
+     */
+    fun unitsAt(start: Int, end: Int, isNumbered: Boolean = false): List<UnitSpelling> {
+        val isNumber = tokens[start] is Token.Number
+        return if (isNumber == isNumbered) lexicon.unitsOf(tokens.key(start, end), region) else emptyList()
+    }
 
     /** The longest phrase at [start] with a use of the type [T] that [select] maps to a value. */
     inline fun <reified T : WordUse, R> find(start: Int, select: (T) -> R?): WordMatch<R>? {

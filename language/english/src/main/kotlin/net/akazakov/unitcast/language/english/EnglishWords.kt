@@ -26,8 +26,8 @@ private val phrasesByRole: Map<String, List<String>> =
     )
 
 private val plainRoles =
-    listOf("per", "for", "in", "to", "into", "of", "off", "on", "by", "choose", "after", "before", "from", "ago") +
-        listOf("between", "and", "base", "unix", "now", "today", "tomorrow", "yesterday", "noon", "midnight") +
+    listOf("per", "for", "over", "in", "to", "into", "of", "off", "on", "by", "choose", "after", "before", "from") +
+        listOf("ago", "between", "and", "base", "unix", "now", "today", "tomorrow", "yesterday", "noon", "midnight") +
         listOf("this", "next", "last")
 
 private val radixes = mapOf("hex" to 16, "hexadecimal" to 16, "binary" to 2, "octal" to 8, "decimal" to 10)
@@ -55,6 +55,7 @@ internal val powerSuffixWords: List<PowerWord> = listOf(PowerWord("squared", 2),
 internal val powerPrefixWords: List<PowerWord> =
     listOf(PowerWord("square", 2), PowerWord("sq", 2), PowerWord("cubic", 3), PowerWord("cu", 3))
 
+/** The parsed line prints the first name of each, which states what the others leave open. */
 internal val functionNames: List<FunctionName> =
     mapOf(
         MathFunction.SquareRoot to listOf("sqrt"),
@@ -68,9 +69,9 @@ internal val functionNames: List<FunctionName> =
         MathFunction.Sum to listOf("sum"),
         MathFunction.Minimum to listOf("min"),
         MathFunction.Maximum to listOf("max"),
-        MathFunction.StandardDeviation to listOf("stdev"),
+        MathFunction.StandardDeviation to listOf("sample stdev", "stdev"),
         MathFunction.NaturalLogarithm to listOf("ln"),
-        MathFunction.DecimalLogarithm to listOf("log", "log10"),
+        MathFunction.DecimalLogarithm to listOf("log10", "log"),
         MathFunction.BinaryLogarithm to listOf("log2"),
         MathFunction.Exponential to listOf("exp"),
         MathFunction.Sine to listOf("sin"),

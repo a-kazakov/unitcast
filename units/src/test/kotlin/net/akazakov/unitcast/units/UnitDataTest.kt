@@ -81,6 +81,17 @@ class UnitDataTest {
     }
 
     @Test
+    fun `the average length of a unit is another name for it`() {
+        val month = UnitData.unit("month")
+        val names = UnitData.spellings.filter { it.reading.factors.singleOrNull()?.unit == month }.map { it.text }
+
+        assertEquals("30.436875", UnitData.definitionOf(month).average?.days?.toPlainString())
+        assertEquals("365.2425", UnitData.definitionOf(UnitData.unit("year")).average?.days?.toPlainString())
+        assertNull(UnitData.definitionOf(UnitData.unit("week")).average)
+        assertTrue(names.containsAll(listOf("30.436875 days", "months (30.436875 days)")), "$names")
+    }
+
+    @Test
     fun `keys ignore the order of the factors, and the short names are found by them`() {
         assertEquals("foot*pound-force", UnitData.expression("pound-force*foot").key())
         assertEquals("USD/foot^2/month", UnitData.expression("USD/month/foot^2").key())

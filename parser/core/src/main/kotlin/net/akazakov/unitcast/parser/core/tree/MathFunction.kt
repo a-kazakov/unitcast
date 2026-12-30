@@ -24,9 +24,9 @@ public enum class MathFunction(
     Sine(Signature.Angle),
     Cosine(Signature.Angle),
     Tangent(Signature.Angle),
-    ArcSine(Signature.Plain(1)),
-    ArcCosine(Signature.Plain(1)),
-    ArcTangent(Signature.Plain(1)),
+    ArcSine(Signature.ToAngle),
+    ArcCosine(Signature.ToAngle),
+    ArcTangent(Signature.ToAngle),
     GreatestCommonDivisor(Signature.Plain(null)),
     LeastCommonMultiple(Signature.Plain(null)),
 
@@ -47,6 +47,11 @@ public sealed interface Signature {
 
     /** An angle in, a number out. A plain number becomes a quantity of the unit that the catalog names. */
     public data object Angle : Signature {
+        override val arity: Int = 1
+    }
+
+    /** A number in, an angle out. The result is a number of the unit that the catalog names. */
+    public data object ToAngle : Signature {
         override val arity: Int = 1
     }
 

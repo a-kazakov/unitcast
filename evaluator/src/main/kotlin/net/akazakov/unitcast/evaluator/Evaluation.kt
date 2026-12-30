@@ -48,7 +48,7 @@ public class Amount(
     public val isWritten: Boolean,
 ) : Result
 
-/** A moment, together with the zone whose clock shows it. */
+/** A moment without a fraction of its second, together with the zone whose clock shows it. */
 public class PointInTime(
     public val at: ZonedDateTime,
     public val zone: NamedZone,

@@ -14,18 +14,20 @@ import net.akazakov.unitcast.parser.core.tree.Negate
 import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.PerUnit
 import net.akazakov.unitcast.parser.core.tree.Percent
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import net.akazakov.unitcast.parser.core.tree.Timestamp
+import net.akazakov.unitcast.parser.core.tree.isNumberPerUnit
 import java.math.BigDecimal
 
 private const val MINUS = "\u2212"
 
 /** Writes one formula. */
 internal class FormulaWriter(private val words: FormulaWords, private val locale: LocaleData) {
-    private val text = FormulaText()
+    private val text = FormulaText(locale.decimalSeparator)
 
     fun finish(): ParsedLine = text.finish()
 
@@ -47,7 +49,13 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
 
             is Negate -> {
                 text.append(MINUS)
-                writeAtLeast(Binding.Power, node.operand)
+                // Not everybody knows that the sign comes after the power.
+                writeAtLeast(Binding.Unit, node.operand)
+            }
+
+            is PerUnit -> {
+                writeAtLeast(Binding.Unit, node.value)
+                text.append(node.unit, isPlural = false)
             }
 
             is Binary -> writeBinary(node)
@@ -65,10 +73,11 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
         text.append(node.unit, isPlural = !isOne)
     }
 
-    /** A magnitude is a number, possibly with a sign, or a constant; anything longer needs parentheses. */
+    /** A magnitude is a number or a call, possibly with a sign, or a constant; anything longer needs parentheses. */
     private fun writeMagnitude(node: Node) {
-        val isSigned = node is Negate && node.operand is NumberLiteral
-        if (isSigned || node is NumberLiteral || node is ConstantValue) write(node) else writeGroup(node)
+        val unsigned = if (node is Negate) node.operand else node
+        val isShort = unsigned is NumberLiteral || unsigned is Call || node is ConstantValue
+        if (isShort) write(node) else writeGroup(node)
     }
 
     private fun writePostfix(operand: Node, postfix: String, isAlone: (Node) -> Boolean) {
@@ -81,8 +90,10 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
         val tighter = if (isPower) Binding.Atom else Binding.entries[node.binding.ordinal + 1]
         writeAtLeast(if (isPower) Binding.Atom else node.binding, node.left)
         text.append(node.operator.sign)
-        // A sign directly after another sign would be hard to read.
-        if (node.right.binding == Binding.Sign) writeGroup(node.right) else writeAtLeast(tighter, node.right)
+        // A sign directly after another sign would be hard to read, and a unit after a slash would divide everything.
+        val needsGroup = node.right.binding == Binding.Sign ||
+            (node.operator == Operator.Divide && (node.right is PerUnit || node.right.isNumberPerUnit))
+        if (needsGroup) writeGroup(node.right) else writeAtLeast(tighter, node.right)
     }
 
     private fun writeCall(node: Call) {

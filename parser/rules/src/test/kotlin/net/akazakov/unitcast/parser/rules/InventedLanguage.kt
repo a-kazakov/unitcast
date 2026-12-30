@@ -28,7 +28,7 @@ private val monthNames =
 /** A small language. Most words are the names of their roles, so a test reads like its rule. */
 internal object InventedLanguage : LanguagePack {
     private val sameAsRole =
-        listOf("per", "at", "for", "in", "to", "into", "percent", "of", "off", "on") +
+        listOf("per", "at", "for", "over", "in", "to", "into", "percent", "of", "off", "on") +
             listOf("by", "choose", "article", "each", "after", "before", "from", "ago", "until", "between") +
             listOf("and", "decimal-mark", "base", "unix", "now", "today", "tomorrow", "yesterday", "this", "next") +
             listOf("last", "noon", "midnight")

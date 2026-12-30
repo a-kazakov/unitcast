@@ -10,9 +10,9 @@ amp = ampere, AMP = AMP
 bps = bit*second^-1, Bps = byte*second^-1
 cC = centicoulomb, cc = centimeter^3
 cHz = centihertz, CHZ = CHZ
-cal = calorie, Cal = kilocalorie
-calorie = calorie, Calorie = kilocalorie
-calories = calorie, Calories = kilocalorie
+cal = calorie, Cal = kilocalorie, cal = kilocalorie
+calorie = calorie, Calorie = kilocalorie, calorie = kilocalorie
+calories = calorie, Calories = kilocalorie, calories = kilocalorie
 cup = cup, CUP = CUP
 gal = gallon, gal = imperial-gallon, Gal = galileo
 ha = hectare, hA = hectoampere

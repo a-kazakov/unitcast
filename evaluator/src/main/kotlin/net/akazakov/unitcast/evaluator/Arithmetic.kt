@@ -9,6 +9,8 @@ import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.dimension
 
+private const val DOLLAR = "USD"
+private val dollar = UnitData.unit(DOLLAR)
 private val temperature = UnitData.unit("kelvin").dimension
 
 /** The operations on quantities. */
@@ -29,7 +31,8 @@ internal class Arithmetic(private val conversion: Conversion) {
         operand.value * conversion.turnFactor(operand.unit, reference.unit)
 
     private fun combine(left: Measure, step: Measure): Measure {
-        val source = if (left.source == null || left.source == Target.Percent) step.source else left.source
+        val isLeftSilent = left.source == null || left.source == Target.Percent
+        val source = if (isLeftSilent || isDollarAmong(left, step)) step.source else left.source
         val span = if (left.span == null || step.span == null) null else left.span + step.span
         return Measure(left.value + step.value, left.dimension, source, left.zero, span).aboveAbsoluteZero()
     }
@@ -84,6 +87,11 @@ internal class Arithmetic(private val conversion: Conversion) {
         return Measure(value + zero, dimension, unit?.let { Target.Unit(it) }, zero, span, isStep = true)
     }
 }
+
+/** A sum of several currencies is in dollars if they are among them, on either side. */
+private fun isDollarAmong(left: Measure, right: Measure): Boolean =
+    right.unit?.factors.orEmpty().any { it.unit == dollar } &&
+        left.unit?.factors.orEmpty().any { UnitData.definitionOf(it.unit).scale.currency !in setOf(null, DOLLAR) }
 
 private val Measure.isPlain: Boolean get() = dimension.isNone && unit == null
 

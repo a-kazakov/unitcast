@@ -8,7 +8,7 @@ import net.akazakov.unitcast.parser.core.rule.Level
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.Trigger
-import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.rule.cancelsRate
 
 /**
  * The word `for`, role `for`: something goes on for an amount, usually a duration.
@@ -27,9 +27,7 @@ public object ForRule : ContextRule {
     override val parts: List<RulePart> =
         listOf(
             InfixPart(Trigger.Word(lasting), Level.Product, right = Level.Phrase) { context, left, right ->
-                val isQuantity = right.type.kind == ValueType.Kind.Quantity
-                val isImplied = isQuantity && left.type.impliedRate?.denominator == right.type.dimension
-                if (isImplied || context.algebra.cancels(left, right)) {
+                if (context.algebra.cancelsRate(left, right)) {
                     context.algebra.multiply(left, right)
                 } else {
                     Outcome.Rejected(Reason.IncompatibleUnits)

@@ -11,6 +11,7 @@ import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
+import net.akazakov.unitcast.parser.core.rule.cancelOrDivide
 import java.math.BigDecimal
 
 /**

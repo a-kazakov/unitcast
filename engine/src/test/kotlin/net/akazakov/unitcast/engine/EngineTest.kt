@@ -21,6 +21,8 @@ import java.time.ZoneId
 private val rates =
     ExchangeRates(LocalDate.of(2026, 12, 29), mapOf("EUR" to BigDecimal("0.8"), "CAD" to BigDecimal("1.25")))
 
+private val defaultNow = Instant.parse("2026-12-30T05:36:00Z")
+
 class EngineTest {
     private val engine = Engine()
 
@@ -62,6 +64,99 @@ class EngineTest {
     }
 
     @Test
+    fun `a target is the only answer`() {
+        assertEquals(listOf("1.25 USD"), texts("1 EUR in usd"))
+        assertEquals(listOf("8.04672 km"), texts("5 miles km"))
+        assertEquals(listOf("1798608960"), texts("now in unix"))
+        assertEquals(listOf("December 30, 2026, 5:36 am UTC"), texts("now in UTC"))
+    }
+
+    @Test
+    fun `a fraction of a second never appears`() {
+        val response = answered("December 30, 2026, 9:06:46.816181 am UTC")
+
+        assertEquals("December 30, 2026, 9:06:46 am UTC", response.parsed.text)
+        assertEquals("December 30, 2026, 9:06:46 am UTC", response.answers[1].text)
+        assertEquals("1798621606", response.answers.last().text)
+        assertEquals(listOf("1798608960"), texts("now in unix", Instant.parse("2026-12-30T05:36:00.999Z")))
+        assertEquals("December 29, 2026, 9:36 pm Pacific", texts("now + 0.4 s").first())
+    }
+
+    @Test
+    fun `nautical miles are the second reading of nm`() {
+        val word = answered("20 nm").alternatives.single()
+        val other = word.options.first { it != word.selected }
+
+        assertEquals("20 nanometers", answered("20 nm").parsed.text)
+        assertEquals(
+            "20 nautical miles",
+            answered("20 nm", Options(1, choices = listOf(ReadingChoice(word.span, other)))).parsed.text,
+        )
+    }
+
+    @Test
+    fun `the parsed line states what the value relies on`() {
+        listOf(
+            "20 EUR/mo" to "20 EUR/30.436875 days",
+            "3 months in days" to "91.310625 days → days",
+            "2.5 usd/h * 1 year" to "2.5 USD/hour × 365.2425 days",
+            "usd/day in usd/mo" to "1 USD/day → USD/month (30.436875 days)",
+            "(20 EUR + 10 usd)/mo eur/mo" to "(20 EUR + 10 USD)/30.436875 days → EUR/month (30.436875 days)",
+            "10 USD / 1 year" to "10 USD/365.2425 days",
+            "sqrt(2) months" to "(sqrt(2) × 30.436875) days",
+            "Jan 31 + 1 month" to "January 31, 2027 + 1 month",
+            "Jan 31 + 1.5 months" to "January 31, 2027 + (1 month + 15.2184375 days)",
+            "Jan 31 + 1/52 year" to "January 31, 2027 + (91.310625 ÷ 13) days",
+            "Jan 31 + (0.5 month + 0.5 month)" to "January 31, 2027 + (0.5 months + 0.5 months)",
+            "Jan 31 - 3 * 0.5 month" to "January 31, 2027 − (1 month + 15.2184375 days)",
+            "Jan 31 + (1.5 months + 2 days)" to "January 31, 2027 + (1 month + 17.2184375 days)",
+            "log(100)" to "log10(100)",
+            "stdev(1, 2)" to "sample stdev(1, 2)",
+            "asin(1)" to "asin(1) radians",
+        ).forEach { (query, line) ->
+            assertEquals(line, answered(query).parsed.text)
+            assertEquals(line, answered(line).parsed.text)
+            if (query.startsWith("Jan")) assertEquals(texts(query), texts(line))
+        }
+        assertEquals("20.00 EUR/mo", texts("20 EUR/mo + 0 EUR/mo").first())
+    }
+
+    @Test
+    fun `a rate of one dimension is not a plain number`() {
+        assertEquals("60 g", texts("(10 g + 2 g)/kg in 5 kg").first())
+        assertEquals("10.5 h", texts("1 hour 30 min per day in 7 days").first())
+    }
+
+    @Test
+    fun `a letter after the degrees is the scale`() {
+        listOf("100 degrees F", "100 ° F", "100 deg F").forEach { assertEquals("37.78 °C", texts(it).first()) }
+        assertEquals("212 °F", texts("100 degrees C").first())
+    }
+
+    @Test
+    fun `an average length has the decimal separator of the locale`() {
+        val germany = LocaleData("DE", ',', '.', DateOrder.DayFirst)
+        val line = "20 EUR/30,436875 days → USD/month (30,436875 days)"
+
+        listOf("20 EUR/mo in usd/mo", line).forEach { query ->
+            assertEquals(line, (answer(query, locale = germany) as Response.Answered).parsed.text)
+        }
+    }
+
+    @Test
+    fun `a sum of several currencies is in dollars`() {
+        assertEquals("35.00 USD/mo", texts("(20 EUR + 10 USD)/mo").first())
+        assertEquals("35.00 USD", texts("20 EUR + 10 USD").first())
+        assertEquals("36.00 EUR", texts("20 EUR + 25 CAD").first())
+    }
+
+    @Test
+    fun `an inverse function returns an angle`() {
+        assertEquals(listOf("90°"), texts("asin(1) deg"))
+        assertEquals(listOf("30"), texts("round(asin(0.5) * 180 / pi)"))
+    }
+
+    @Test
     fun `errors have a type and a place`() {
         val unknown = answer("5 kilometters") as Response.NotUnderstood
         val impossible = answer("2 + 1/0") as Response.NotComputable
@@ -76,7 +171,12 @@ class EngineTest {
 
     @Test
     fun `rates matter whenever there is money`() {
-        listOf("5 USD", "10 EUR / 2 USD", "20% off (5 USD + 1 EUR)").forEach { assertTrue(answered(it).usesRates, it) }
+        listOf("5 USD", "10 EUR / 2 USD", "20% off (5 USD + 1 EUR)", "(5 km + 2 km)/EUR").forEach {
+            assertTrue(
+                answered(it).usesRates,
+                it,
+            )
+        }
         listOf("5 km", "2 + 2", "now", "sqrt(5)", "20%").forEach { assertFalse(answered(it).usesRates, it) }
     }
 
@@ -103,8 +203,13 @@ class EngineTest {
 
     private fun Response.main(): String = (this as Response.Answered).answers.first().text
 
-    private fun answer(text: String, options: Options = Options(5), locale: LocaleData = enUs): Response {
-        val now = Instant.parse("2026-12-30T05:36:00Z")
-        return engine.answer(Request(text, locale, now, ZoneId.of("America/Los_Angeles"), rates, options))
-    }
+    private fun texts(text: String, now: Instant = defaultNow): List<String> =
+        (answer(text, now = now) as Response.Answered).answers.map { it.text }
+
+    private fun answer(
+        text: String,
+        options: Options = Options(5),
+        locale: LocaleData = enUs,
+        now: Instant = defaultNow,
+    ): Response = engine.answer(Request(text, locale, now, ZoneId.of("America/Los_Angeles"), rates, options))
 }

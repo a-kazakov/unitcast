@@ -35,11 +35,11 @@ class ParsedLinePrinterTest {
     private val day = LocalDate.of(2026, 2, 3)
 
     @Test
-    fun `dates and times have one form`() {
+    fun `dates and times have one form, without a fraction of a second`() {
         assertEquals("Moonb 3, 2026", print(DateValue(day, span)))
         assertEquals("Moonb 3, 2026, 12:05 early far away", print(Moment(day.atTime(0, 5), away, span)))
         assertEquals("12:00 late", print(TimeOfDay(LocalTime.NOON, zone = null, span)))
-        assertEquals("1:02:03,25 late far away", print(time(13, 250_000_000), TinyWorld.commaLocale))
+        assertEquals("1:02:03 late far away", print(time(13, 250_000_000), TinyWorld.commaLocale))
         assertEquals("5 stamp", print(Timestamp(five, span)))
     }
 

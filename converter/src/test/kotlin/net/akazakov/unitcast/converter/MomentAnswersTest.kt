@@ -34,7 +34,7 @@ class MomentAnswersTest {
     }
 
     @Test
-    fun `the zone of the query comes second, and first if the query asks for it`() {
+    fun `the zone of the query comes second, and alone if the query asks for it`() {
         val noon = moment("2026-12-30T12:00", tokyo)
         val asked = moment("2026-12-30T12:00", tokyo, Target.Zone(tokyo))
 
@@ -42,10 +42,7 @@ class MomentAnswersTest {
             listOf("2026-12-29T19:00 Pacific", "2026-12-30T12:00 Tokyo", "2026-12-30T03:00 UTC"),
             answers(noon).take(3),
         )
-        assertEquals(
-            listOf("2026-12-30T12:00 Tokyo", "2026-12-29T19:00 Pacific", "2026-12-30T03:00 UTC"),
-            answers(asked).take(3),
-        )
+        assertEquals(listOf("2026-12-30T12:00 Tokyo"), answers(asked))
         assertEquals("-2.6 hour", answers(noon)[3])
     }
 
@@ -62,11 +59,10 @@ class MomentAnswersTest {
     }
 
     @Test
-    fun `seconds come first if the query asks for them`() {
+    fun `seconds are shown alone if the query asks for them`() {
         val asked = moment("2026-12-30T00:36", pacific, Target.Timestamp)
 
-        assertEquals(listOf("unix 1798619760", "2026-12-30T00:36 Pacific"), answers(asked).take(2))
-        assertEquals(4, answers(asked).size)
+        assertEquals(listOf("unix 1798619760"), answers(asked))
     }
 
     @Test

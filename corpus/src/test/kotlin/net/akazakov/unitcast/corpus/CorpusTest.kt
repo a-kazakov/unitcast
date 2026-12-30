@@ -8,7 +8,6 @@ import net.akazakov.unitcast.parser.core.QueryParser
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.Node
-import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
 import net.akazakov.unitcast.parser.rules.contextRules
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
@@ -47,7 +46,7 @@ class CorpusTest {
         )
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(listOf(2666, 2579, 86), listOf(rows.size, checked.size, deferred.size))
+        assertEquals(listOf(2709, 2622, 86), listOf(rows.size, checked.size, deferred.size))
     }
 
     @Test
@@ -56,12 +55,12 @@ class CorpusTest {
         val failures = trees.mapNotNull { (row, tree) ->
             val line = RealWorld.print(tree)
             val again = treeOf(line)
-            val isSame = again != null && again.hasSameMeaningAs(tree) && RealWorld.print(again) == line
+            val isSame = again != null && RealWorld.areSame(again, tree) && RealWorld.print(again) == line
             if (isSame) null else "${row.id} `${row.query}` prints `$line`, which means ${describe(line)}"
         }
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(2006, trees.size)
+        assertEquals(2048, trees.size)
     }
 
     @Test
@@ -76,7 +75,7 @@ class CorpusTest {
     private fun problemWith(row: CorpusRow): String? {
         val tree = treeOf(row.query)
         val isExpected = when {
-            row.parsed != null -> tree != null && treeOf(row.parsed)?.hasSameMeaningAs(tree) == true
+            row.parsed != null -> tree != null && treeOf(row.parsed)?.let { RealWorld.areSame(it, tree) } == true
             row.error in errorsOfTheEvaluator -> tree != null
             else -> reasonOf(row.query) == expectedReasons.getValue(checkNotNull(row.error))
         }
