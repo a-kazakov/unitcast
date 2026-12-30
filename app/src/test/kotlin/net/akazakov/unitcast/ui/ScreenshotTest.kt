@@ -116,7 +116,7 @@ class ScreenshotTest {
         show((outcome as? Outcome.Success)?.result, 260, units = unitsAt(text, ownUnits))
     }
 
-    private val ownUnits = listOf("AUD", "USD", "nautical-mile", "kilometer")
+    private val ownUnits = usesOf("AUD", "USD", "nautical-mile", "kilometer")
 
     @Test
     @Config(qualifiers = "w640dp-h360dp-land-mdpi")

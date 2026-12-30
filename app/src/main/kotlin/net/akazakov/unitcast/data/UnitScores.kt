@@ -20,10 +20,13 @@ internal class UnitScores private constructor(private val uses: Map<String, Use>
         }
     }
 
-    /** Keys of the units, the highest score first. All scores fade alike, so the order is the same at any time. */
-    fun ranked(): List<String> {
-        val now = uses.values.maxOfOrNull { it.last } ?: return emptyList()
-        return uses.entries.sortedByDescending { it.value.scoreAt(now) }.map { it.key }
+    /**
+     * The score of each unit at the time of the last use of any, the highest first. All scores fade alike, so their
+     * proportions are the same at any time.
+     */
+    fun ranked(): Map<String, Double> {
+        val now = uses.values.maxOfOrNull { it.last } ?: return emptyMap()
+        return uses.mapValues { it.value.scoreAt(now) }.toList().sortedByDescending { it.second }.toMap()
     }
 
     /** After a use of each unit of [added] at the moment [now], and without an earlier use of those in [removed]. */

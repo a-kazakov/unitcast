@@ -5,6 +5,7 @@ import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 import net.akazakov.unitcast.parser.core.tree.Target
+import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.ExchangeRates
 import net.akazakov.unitcast.units.UnitData
@@ -58,17 +59,16 @@ class ConverterTest {
     }
 
     @Test
-    fun `numbers that read well come first and unreadable ones are missing`() {
-        val units = listOf("1 micrometer", "3 meter", "1e5 kilometer").flatMap { answers(amount(it, true)) }
-
+    fun `numbers that read well come first and unreadable ones last`() {
         assertEquals("1000 milligram", written("1 gram", count = 1))
-        assertTrue(units.all { it.amount >= Fraction.of(1, 10) && it.amount < Fraction.of(1_000_000) })
+        assertEquals("0.000000002 second, 0.002 microsecond, 0.000002 millisecond", written("2 nanosecond", count = 3))
+        assertEquals("2000 millisecond, 2000000 microsecond, 0.03333 minute", written("2 second", count = 3))
     }
 
     @Test
     fun `an amount that no unit makes readable is still shown`() {
-        assertEquals("0.${"0".repeat(29)}1 meter", written("1e-30 meter"))
-        assertEquals("1${"0".repeat(40)} meter", calculated("1e40 meter").substringBefore(','))
+        assertEquals("0.${"0".repeat(20)}1 nanometer", written("1e-30 meter", count = 1))
+        assertEquals("1${"0".repeat(40)} meter", calculated("1e40 meter", count = 1))
         assertEquals("5 person", written("5 person"))
     }
 
@@ -109,11 +109,11 @@ class ConverterTest {
 
     @Test
     fun `turns are counted, but not made up`() {
-        assertEquals("1 hertz", written("60 revolution/minute"))
-        assertEquals("120 revolution/minute", written("2 hertz"))
-        assertEquals("5 hertz, 300 revolution/minute", calculated("5 beat/second").substringAfter(", "))
+        assertEquals("1 hertz", written("60 revolution/minute", count = 1))
+        assertEquals("120 revolution/minute", written("2 hertz", count = 1))
+        assertEquals("5 hertz, 300 revolution/minute", calculated("5 beat/second", count = 3).substringAfter(", "))
         val frequency = with(UnitData.unit("hertz")) { Amount(Fraction.of(5), dimension, null, null, false) }
-        assertEquals("5 hertz", answers(frequency).joinToString { show(it) })
+        assertFalse("revolution" in answers(frequency).joinToString { show(it) })
     }
 
     @Test
@@ -221,11 +221,20 @@ class ConverterTest {
         return Amount(value, unit.dimension(), Target.Unit(unit), null, isWritten)
     }
 
-    private fun answers(amount: Amount, count: Int = 9, favourites: List<String> = emptyList()) =
-        converter.answersTo(amount, request(count, favourites)).filterIsInstance<Answer.Quantity>()
+    private fun answers(amount: Amount, count: Int = 9, favourites: List<String> = emptyList()): List<Answer.Quantity> {
+        val written = listOfNotNull((amount.source as? Target.Unit)?.expression)
+        return converter.answersTo(amount, request(count, favourites, written)).filterIsInstance<Answer.Quantity>()
+    }
 
-    private fun request(count: Int, favourites: List<String> = emptyList()) =
-        AnswerRequest(count, favourites, Instant.EPOCH, NamedZone(ZoneId.of("UTC"), "UTC"))
+    /** The first of the [favourites] is the one that the user uses most. */
+    private fun request(
+        count: Int,
+        favourites: List<String> = emptyList(),
+        written: List<UnitExpression> = emptyList(),
+    ): AnswerRequest {
+        val scores = favourites.withIndex().associate { (index, unit) -> unit to (favourites.size - index).toDouble() }
+        return AnswerRequest(count, scores, written, Instant.EPOCH, NamedZone(ZoneId.of("UTC"), "UTC"))
+    }
 
     private fun show(answer: Answer.Quantity): String {
         val number = answer.amount.toDecimal(4).stripTrailingZeros().toPlainString()

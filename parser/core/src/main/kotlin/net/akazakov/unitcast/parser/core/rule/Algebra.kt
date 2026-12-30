@@ -45,7 +45,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
     }
 
     public fun multiply(left: Operand, right: Operand): Outcome = when {
-        left.type.isMoment || right.type.isMoment -> incompatible
+        !left.type.hasMultiples || !right.type.hasMultiples -> incompatible
 
         else -> accepted(
             Operator.Multiply,
@@ -56,7 +56,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
     }
 
     public fun divide(left: Operand, right: Operand): Outcome = when {
-        left.type.isMoment || right.type.isMoment -> incompatible
+        !left.type.hasMultiples || !right.type.hasMultiples -> incompatible
 
         else -> {
             val inverse = right.type.power(-Fraction.One)
@@ -72,7 +72,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
     public fun power(base: Operand, exponent: Operand): Outcome {
         val number = exponent.node.takeIf { exponent.type.isPlain }?.foldedOrNull(MAX_EXPONENT_DIGITS)
         return when {
-            base.type.isMoment || !exponent.type.isPlain -> incompatible
+            !base.type.hasMultiples || !exponent.type.isPlain -> incompatible
             base.type.isPlain -> accepted(Operator.Power, base, exponent, ValueType.Number)
             number == null -> incompatible
             else -> accepted(Operator.Power, base, exponent, base.type.power(number))
@@ -86,7 +86,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
         val negated = when {
             node is Quantity -> node.copy(magnitude = node.magnitude.negated(sign), span = span)
             node is Timestamp -> node.copy(seconds = node.seconds.negated(sign), span = span)
-            operand.type.isMoment -> null
+            !operand.type.hasMultiples -> null
             else -> Negate(node, span)
         }
         return negated?.let { Outcome.Accepted(Operand(it, operand.type)) } ?: incompatible
@@ -118,6 +118,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
             value.type.isMoment || divisors.factors.any { it.exponent > 0 } -> null
             node is Quantity -> Quantity(node.magnitude, UnitExpression(node.unit.factors + divisors.factors), span)
             value.type.kind == ValueType.Kind.Number && value.type.dimension.isNone -> Quantity(node, divisors, span)
+            !value.type.hasMultiples -> null
             node is PerUnit -> PerUnit(node.value, UnitExpression(node.unit.factors + divisors.factors), span)
             else -> PerUnit(node, divisors, span)
         }
@@ -162,6 +163,8 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
         return when {
             base.type.isMoment || amount.type.isMoment -> incompatible
 
+            isPart && !base.type.hasMultiples -> incompatible
+
             isPart -> {
                 val part = Binary(Operator.Multiply, amount.node, base.node, amount.node.span.union(base.node.span))
                 accepted(operator, base, Operand(part, base.type), base.type)
@@ -200,6 +203,9 @@ private inline fun converted(
     to: ValueType,
     isPossible: (ValueType) -> Boolean,
 ): Outcome = if (isPossible(from)) Outcome.Accepted(Operand(conversion, to)) else incompatible
+
+/** Whether something can be a multiple of this. */
+internal val ValueType.hasMultiples: Boolean get() = !isMoment && !hasArbitraryZero
 
 /** A number of hundredths keeps its type only among its kind. */
 private fun sumType(left: Operand, right: Operand): ValueType =

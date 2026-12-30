@@ -55,9 +55,9 @@ class UserDataTest {
         process { data ->
             listOf("gram", "euro", "euro", "pound", "euro", "pound").forEach { data.count(setOf(it)) }
             data.count(setOf("mile"), removed = setOf("gram"))
-            assertEquals(listOf("euro", "pound", "mile"), data.favourites.first())
+            assertEquals(listOf("euro", "pound", "mile"), data.favourites.first().keys.toList())
         }
-        process { data -> assertEquals(listOf("euro", "pound", "mile"), data.favourites.first()) }
+        process { data -> assertEquals(listOf("euro", "pound", "mile"), data.favourites.first().keys.toList()) }
     }
 
     @Test
@@ -71,10 +71,10 @@ class UserDataTest {
             val days = generateSequence(1) { it + 1 }.first {
                 repeat(3) { data.count(setOf("won")) }
                 pass(days = 1)
-                data.favourites.first().first() == "won"
+                data.favourites.first().keys.first() == "won"
             }
             assertTrue("$days days", days in 5..8)
-            assertEquals(listOf("won", "yen"), data.favourites.first())
+            assertEquals(listOf("won", "yen"), data.favourites.first().keys.toList())
         }
     }
 
@@ -84,9 +84,9 @@ class UserDataTest {
             repeat(3) { data.count(setOf("old")) }
             pass(days = 7)
             data.count(setOf("new"))
-            assertEquals("1.5 against 1", listOf("old", "new"), data.favourites.first())
+            assertEquals("1.5 against 1", listOf("old", "new"), data.favourites.first().keys.toList())
             data.count(setOf("new"))
-            assertEquals("1.5 against 2", listOf("new", "old"), data.favourites.first())
+            assertEquals("1.5 against 2", listOf("new", "old"), data.favourites.first().keys.toList())
         }
     }
 

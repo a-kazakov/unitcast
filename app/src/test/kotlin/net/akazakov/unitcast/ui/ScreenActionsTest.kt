@@ -168,7 +168,7 @@ class ScreenActionsTest {
 
     @Test
     fun `a unit in an empty field waits for its number`() {
-        screen.show(null, 310, units = unitsAt("", listOf("BRL", "USD")))
+        screen.show(null, 310, units = unitsAt("", usesOf("BRL", "USD")))
         rule.onNodeWithText("BRL").performClick()
         rule.onNodeWithTag(Tags.FIELD).performTextInput("50")
         assertEquals("50 BRL", screen.field.text.toString())

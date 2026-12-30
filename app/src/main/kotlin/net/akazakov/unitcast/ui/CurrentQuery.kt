@@ -33,9 +33,9 @@ internal class CurrentQuery(private val userData: UserData, private val saved: S
         }
     }
 
-    /** The user has copied an answer in this [unit]. */
-    fun copy(unit: String) {
-        saved[COPIED] = (units(COPIED) + unit).toTypedArray()
+    /** The user has copied an answer in these [units]. */
+    fun copy(units: List<String>) {
+        saved[COPIED] = (units(COPIED) + units).toTypedArray()
     }
 
     /** Counts the units of the query as it is now. If it changes after that, the new ones replace them. */

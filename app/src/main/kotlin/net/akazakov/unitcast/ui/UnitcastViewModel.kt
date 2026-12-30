@@ -101,7 +101,7 @@ class UnitcastViewModel(
     }
 
     fun onCopy(answer: ShownAnswer) {
-        answer.key?.let(query::copy)
+        query.copy(answer.units)
         record(isCopied = true)
     }
 

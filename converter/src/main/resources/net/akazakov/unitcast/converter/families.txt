@@ -22,7 +22,7 @@ energy-use | special | kilowatt-hour-per-100-km, watt-hour/kilometer | mile/kilo
 speed | ladder | kilometer/hour, meter/second | mile/hour, foot/second | knot
 pace | ladder | minute/kilometer, second/meter | minute/mile |
 acceleration | ladder | meter/second^2 | foot/second^2 | standard-gravity
-flow | ladder | liter/minute, meter^3/hour, milliliter/minute | gallon/minute, foot^3/minute | liter/second
+flow | ladder | liter/minute, meter^3/hour, milliliter/minute | gallon/minute, foot^3/minute | liter/second, meter^3/second
 density | ladder | kilogram/meter^3, gram/milliliter, gram/liter, milligram/liter | pound/foot^3, pound/gallon |
 time | clock | | | year, day, hour, minute, second, millisecond, microsecond, nanosecond, week, month
 force | ladder | newton, kilonewton | pound-force | kilogram-force
@@ -38,8 +38,10 @@ angle | ladder | | | degree, radian, turn, arcminute, arcsecond
 absorbed-dose | special | | | gray, milligray, rad
 dose | ladder | | | millisievert, microsievert, sievert, rem
 activity | ladder | | | gigabecquerel, megabecquerel, kilobecquerel, becquerel, curie
-illuminance | ladder | lux | foot-candle |
-luminance | ladder | nit | foot-lambert |
+luminous-flux | ladder | | | lumen, kilolumen, millilumen
+luminous-intensity | ladder | | | candela, kilocandela, millicandela
+illuminance | ladder | lux, kilolux, millilux | foot-candle |
+luminance | ladder | nit | foot-lambert | stilb
 charge | ladder | | | ampere-hour, milliampere-hour, coulomb
 current | ladder | | | ampere, milliampere, microampere
 voltage | ladder | | | kilovolt, volt, millivolt

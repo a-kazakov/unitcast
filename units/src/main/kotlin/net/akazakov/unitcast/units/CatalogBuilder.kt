@@ -23,6 +23,7 @@ internal class CatalogBuilder(private val file: UnitFile, currencies: CurrencyFi
     init {
         file.firstForms.forEach { line -> line.forms.forEach { addForm(it, line.id, isOnlyMeaning = false) } }
         file.units.forEach(::addUnit)
+        file.parts.forEach { (id, symbol) -> addSpelling(symbol, id, caseSensitive = true, Standing.Second) }
         currencies.codes.forEach(::addCurrency)
         currencies.lines.forEach { line -> line.forms.forEach { addForm(it, line.code) } }
         file.units.forEach { line -> line.prefixes.forEach { addPrefixed(line, it) } }
@@ -148,8 +149,18 @@ internal class CatalogBuilder(private val file: UnitFile, currencies: CurrencyFi
             // A prefixed unit has a line for the unit without the prefix.
             val part = line.part?.takeIf { line.id == id }
                 ?.let { unitOf(it, entries.getValue(it).one, entries.getValue(it).many) }
-            val standard = scales.getValue(id).currency
-            return CatalogUnit(id, one, many, line.dimension, ranks.getValue(id), line.rate, standard, part)
+            val scale = scales.getValue(id)
+            return CatalogUnit(
+                id,
+                one,
+                many,
+                line.dimension,
+                ranks.getValue(id),
+                line.rate,
+                standard = scale.currency,
+                part,
+                hasArbitraryZero = scale.shift.sign != 0,
+            )
         }
         return entries.mapValues { (id, entry) ->
             val line = entry.line

@@ -28,7 +28,7 @@ class EngineCalculator(
     scope: CoroutineScope,
     private val rates: () -> ExchangeRates,
     private val is24Hour: () -> Boolean,
-    private val favourites: suspend () -> List<String>,
+    private val favourites: suspend () -> Map<String, Double>,
 ) : Calculator {
     private val engine = scope.async(Dispatchers.Default) { Engine() }
 
@@ -53,8 +53,9 @@ class EngineCalculator(
             )
             val engine = engine.await()
             val response = engine.answer(request)
-            val known = (liked + startingUnits(locale.country)).distinct()
-            val words = wordsFor(locale, liked)
+            val ranked = liked.keys.toList()
+            val known = (ranked + startingUnits(locale.country)).distinct()
+            val words = wordsFor(locale, ranked)
             val units = engine.unitsAfter(request, response, known) { key ->
                 words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()
             }

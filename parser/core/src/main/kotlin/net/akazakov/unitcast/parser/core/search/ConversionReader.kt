@@ -23,10 +23,13 @@ internal class ConversionReader(
     fun convert(start: Int, left: Candidate): List<Candidate> {
         val words = parts.conversions.mapNotNull { state.words.roleAt(left.end, it.role)?.end }
         val sign = listOf(left.end + 1).filter { tokens.isSymbol(left.end, ARROW) }
-        val named = (words + sign).distinct().flatMap { targetsAt(it) }.map { converted(start, left, it) }
-        // A word that converts may also name a unit, but then the query is not finished yet.
-        val isAdjacent = named.isEmpty() && parts.hasAdjacentTargets && left.error == null
-        return if (isAdjacent) adjacent(start, left) else named
+        val ends = (words + sign).distinct()
+        val named = ends.flatMap { targetsAt(it) }.map { converted(start, left, it) }
+        // A word that converts may also name a unit. It is one if nothing follows it and the value converts to it, but
+        // no other word changes its meaning for that: then the query is not finished yet.
+        val isFree = ends.isEmpty() || (ends.all { it >= tokens.size } && left.evidence.cost == 0)
+        val isAdjacent = isFree && parts.hasAdjacentTargets && left.error == null
+        return if (isAdjacent) adjacent(start, left).ifEmpty { named } else named
     }
 
     /** The value converted into a target that ends the query directly after it, if that is possible. */

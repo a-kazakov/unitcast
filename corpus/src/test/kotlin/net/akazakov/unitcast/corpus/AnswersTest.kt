@@ -51,7 +51,7 @@ class AnswersTest {
     @Test
     fun `the unit that a query asks for is the main answer, with the value of the corpus`() {
         val converter = Converter(corpusRates)
-        val request = AnswerRequest(5, emptyList(), corpusNow, EnglishLanguage.zones.nameOf(corpusZone))
+        val request = AnswerRequest(5, emptyMap(), emptyList(), corpusNow, EnglishLanguage.zones.nameOf(corpusZone))
         val asked = rows.mapNotNull { row -> amountFor(row)?.takeIf { it.target is Target.Unit }?.let { row to it } }
         val problems = asked.filterNot { (row, amount) ->
             val main = converter.answersTo(amount, request).first() as Answer.Quantity

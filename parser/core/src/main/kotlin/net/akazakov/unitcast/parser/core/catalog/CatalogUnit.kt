@@ -28,10 +28,23 @@ public class CatalogUnit(
     public val standard: String? = null,
     /** The smaller unit that a number without a unit has directly after this one, or `null`. */
     public val part: CatalogUnit? = null,
+    /** Whether its zero is just a point on a scale, so twice an amount of it has no meaning. */
+    public val hasArbitraryZero: Boolean = false,
+    private val multipleOf: CatalogUnit? = null,
 ) {
+    /** The unit itself, or for a multiple such as 100 blips the unit that it counts. */
+    public val single: CatalogUnit get() = multipleOf ?: this
+
     /** This many of this unit as one, for a rate such as one for each 100 blips. */
-    public fun times(count: BigInteger): CatalogUnit =
-        CatalogUnit("$count $id", "$count $many", "$count $many", dimension, sizeRank, standard = standard)
+    public fun times(count: BigInteger): CatalogUnit = CatalogUnit(
+        "$count $id",
+        "$count $many",
+        "$count $many",
+        dimension,
+        sizeRank,
+        standard = standard,
+        multipleOf = this,
+    )
 
     override fun equals(other: Any?): Boolean = other is CatalogUnit && id == other.id
 

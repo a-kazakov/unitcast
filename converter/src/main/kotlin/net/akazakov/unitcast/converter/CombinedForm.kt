@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.converter
 
 import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.absolute
@@ -18,16 +19,18 @@ private val largestNumber = BigInteger.TEN.pow(12)
  */
 internal fun combinedFormOf(value: Fraction, dimension: Dimension): Answer.Combined? {
     if (UnitData.parts.first().first.dimension != dimension) return null
-    val sizes = UnitData.parts.map { (unit, symbol) -> UnitData.definitionOf(unit).scale.factor to symbol }
-    val (smallest, lastSymbol) = sizes.last()
+    fun sizeOf(unit: CatalogUnit) = UnitData.definitionOf(unit).scale.factor
+    val (lastUnit, lastSymbol) = UnitData.parts.last()
+    val smallest = sizeOf(lastUnit)
     // The whole amount is rounded and not its parts, so no part gets as large as the next unit.
     var rest = rounded(value.absolute() / smallest * Fraction.of(steps, BigInteger.ONE))
-    val numbers = sizes.dropLast(1).map { (size, symbol) ->
-        val (number, left) = rest.divideAndRemainder((size / smallest).numerator * steps)
+    val numbers = UnitData.parts.dropLast(1).map { (unit, symbol) ->
+        val (number, left) = rest.divideAndRemainder((sizeOf(unit) / smallest).numerator * steps)
         rest = left
-        Answer.Combined.Part(Fraction.of(number, BigInteger.ONE), symbol)
+        Answer.Combined.Part(Fraction.of(number, BigInteger.ONE), unit, symbol)
     }
-    val parts = (numbers + Answer.Combined.Part(Fraction.of(rest, steps), lastSymbol)).filter { it.number.sign != 0 }
+    val last = Answer.Combined.Part(Fraction.of(rest, steps), lastUnit, lastSymbol)
+    val parts = (numbers + last).filter { it.number.sign != 0 }
     val isReadable = numbers.first().number.numerator < largestNumber
     return if (parts.size > 1 && isReadable) Answer.Combined(value.sign < 0, parts) else null
 }

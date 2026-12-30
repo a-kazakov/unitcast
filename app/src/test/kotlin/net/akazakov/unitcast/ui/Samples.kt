@@ -38,11 +38,15 @@ private val ratesOfTheDay = ExchangeRates(
     ).mapValues { it.value.toBigDecimal() },
 )
 
+/** The history of a user who uses these [units], the first one most. */
+internal fun usesOf(vararg units: String): Map<String, Double> =
+    units.withIndex().associate { (index, unit) -> unit to (units.size - index).toDouble() }
+
 /** What the real engine says about [text] on December 29, 2026, 9:36 pm Pacific, to a user with [favourites]. */
 internal fun calculated(
     text: String,
     picks: List<PickedReading> = emptyList(),
-    favourites: List<String> = emptyList(),
+    favourites: Map<String, Double> = emptyMap(),
     ratesDate: LocalDate = today,
     is24Hour: Boolean = false,
 ): Calculation {
@@ -55,12 +59,12 @@ internal fun calculated(
         options = optionsOf(answers = 24, picks, favourites),
     )
     val response = engine.answer(request)
-    val known = (favourites + startingUnits(Locale.US.country)).distinct()
+    val known = (favourites.keys + startingUnits(Locale.US.country)).distinct()
     val units = engine.unitsAfter(request, response, known) { engine.wordFor(it, request) }
     return Calculation(response, ratesDate, today, units)
 }
 
-internal fun unitsAt(text: String, favourites: List<String> = emptyList()): List<UnitWord> =
+internal fun unitsAt(text: String, favourites: Map<String, Double> = emptyMap()): List<UnitWord> =
     calculated(text, favourites = favourites).units.orEmpty()
 
 internal fun result(text: String, ratesDate: LocalDate = today, is24Hour: Boolean = false): Result =

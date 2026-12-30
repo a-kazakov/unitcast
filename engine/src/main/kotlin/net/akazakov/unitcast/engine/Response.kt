@@ -48,6 +48,8 @@ public class ShownAnswer(
     public val unit: String = "",
     /** Identifies the unit, even in [Options.favourites]; `null` if there is none. */
     public val key: String? = null,
+    /** The keys of all units in it. */
+    public val units: List<String> = listOfNotNull(key),
 ) {
     /** The whole answer, as a tap copies it. A sign follows the number without a space, unlike `°C`. */
     public val text: String = when {

@@ -45,7 +45,7 @@ internal fun Keys(units: List<UnitWord>?, field: TextFieldState, modifier: Modif
         spacedBy(4.dp),
         Alignment.CenterVertically,
     ) {
-        units.orEmpty().forEach { unit -> Key(unit.label) { field.typeUnit(unit.text) } }
+        units.orEmpty().forEach { unit -> Key(unit.text) { field.typeUnit(unit.text) } }
     }
 }
 

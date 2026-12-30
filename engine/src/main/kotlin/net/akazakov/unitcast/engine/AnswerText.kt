@@ -35,7 +35,7 @@ internal class AnswerText(
 
     fun show(answer: Answer): ShownAnswer = when (answer) {
         is Answer.Quantity -> quantity(answer)
-        is Answer.Combined -> ShownAnswer(Kind.Combined, combined(answer))
+        is Answer.Combined -> ShownAnswer(Kind.Combined, combined(answer), units = answer.parts.map { it.unit.id })
         is Answer.Number -> ShownAnswer(Kind.Number, numbers.format(answer.value, Precision.Plain))
         is Answer.Percent -> ShownAnswer(Kind.Percent, numbers.format(answer.hundredths, Precision.Plain), unit = "%")
         is Answer.Digits -> ShownAnswer(Kind.Digits, numbers.digits(answer.value, answer.radix))

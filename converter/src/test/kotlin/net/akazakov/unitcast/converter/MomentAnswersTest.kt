@@ -92,7 +92,7 @@ class MomentAnswersTest {
 
     private fun answers(point: PointInTime, here: NamedZone = pacific): List<String> {
         val converter = Converter(ExchangeRates(LocalDate.of(2026, 12, 29), emptyMap()))
-        return converter.answersTo(point, AnswerRequest(9, emptyList(), now, here)).map(::show)
+        return converter.answersTo(point, AnswerRequest(9, emptyMap(), emptyList(), now, here)).map(::show)
     }
 
     private fun show(answer: Answer): String = when (answer) {
