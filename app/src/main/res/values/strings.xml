@@ -1,5 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">unitcast</string>
-    <string name="app_tagline">One-line calculator and unit converter</string>
+    <string name="query">Query</string>
+    <string name="query_hint">5 miles in km</string>
+    <string name="clear">Clear</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="history">History</string>
+    <string name="clear_history">Clear</string>
+    <string name="use_again">Use again</string>
+    <string name="rates_of">Rates of %1$s</string>
+    <string name="unix_time">Unix time</string>
+    <!-- A moment in the future, as in "in 3 hours". -->
+    <string name="from_now">in %1$s</string>
+    <!-- A moment in the past, as in "3 hours ago". -->
+    <string name="ago">%1$s ago</string>
+
+    <string name="unknown_word">Unknown word</string>
+    <string name="invalid_number">Not a valid number or date</string>
+    <string name="missing_operator">An operator is missing here</string>
+    <string name="syntax">This does not fit here</string>
+    <string name="incompatible_units">These units do not go together</string>
+    <string name="ambiguous_rate">The rate fits both ways</string>
+    <string name="too_complex">The query is too long</string>
+    <string name="division_by_zero">Division by zero</string>
+    <string name="out_of_domain">There is no result for this value</string>
+    <string name="too_large">The number is too large</string>
+    <string name="missing_rate">There is no exchange rate for this currency</string>
+
+    <!-- Names of the keys + − × ÷ ^ ( ) in, for screen readers. -->
+    <string-array name="key_names">
+        <item>Plus</item>
+        <item>Minus</item>
+        <item>Times</item>
+        <item>Divided by</item>
+        <item>To the power of</item>
+        <item>Open parenthesis</item>
+        <item>Close parenthesis</item>
+        <item>In</item>
+    </string-array>
 </resources>
