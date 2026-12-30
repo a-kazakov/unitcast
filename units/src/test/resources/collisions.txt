@@ -1,41 +1,119 @@
 # Spellings with several readings, highest priority first. Each one is deliberate: US and imperial units, mass and
-# force, weight and volume, the dollars of several countries, one letter that science uses twice, or an abbreviation
+# force, weight and volume, the money of several countries, one letter that science uses twice, or an abbreviation
 # that people use for two units.
-$: USD, AUD, CAD, HKD, SGD, NZD
+$: USD, AUD, CAD, HKD, SGD, NZD, MXN, TWD, CLP, COP, ARS, CUP, DOP, UYU, XCD
+AR: AR, MGA
+B$: BND, BSD
+Br: ETB, BYN
+Bs.: VES, BOB
+Bs: VES, BOB
+C$: CAD, NIO
 C: celsius, coulomb
+CFA: XOF, XAF
+Dh.: AED, MAD
+Dh: AED, MAD
+Dhs.: AED, MAD
+Dhs: AED, MAD
+EB: exabyte, exbibyte
 F: fahrenheit, farad
-c: cup, light-speed
+FCFA: XOF, XAF
+GB: gigabyte, gibibyte
+K: kelvin, MMK, ZMW, PGK
+KB: kilobyte, kibibyte
+L: liter, HNL
+MB: megabyte, mebibyte
+MK: MWK, megakelvin
+Mb: megabit, megabar
+P: PHP, BWP
+PB: petabyte, pebibyte
+Rs.: INR, PKR, NPR, LKR, MUR, SCR
+Rs: INR, PKR, NPR, LKR, MUR, SCR
+SOL: SOL, PEN
+SR: SAR, SCR
+Sh.: TZS, KES, UGX, SOS
+Sh: TZS, KES, UGX, SOS
+TB: terabyte, tebibyte
+c: celsius, cup, light-speed
 cal: calorie, kilocalorie
 calorie: calorie, kilocalorie
 calories: calorie, kilocalorie
+cfa franc: XOF, XAF
+cfa francs: XOF, XAF
+crown: SEK, NOK, DKK, CZK, ISK
+crowns: SEK, NOK, DKK, CZK, ISK
 deg: degree, celsius, fahrenheit
 degree: degree, celsius, fahrenheit
 degrees: degree, celsius, fahrenheit
-dollar: USD, AUD, CAD, HKD, SGD, NZD
-dollars: USD, AUD, CAD, HKD, SGD, NZD
+dinar: BHD, DZD, IQD, JOD, TND, LYD, RSD, KWD
+dinars: BHD, DZD, IQD, JOD, TND, LYD, RSD, KWD
+dirham: AED, MAD
+dirhams: AED, MAD
+dollar: USD, AUD, CAD, HKD, SGD, NZD, TWD, LRD, JMD, NAD, TTD, FJD, GYD, SBD, SRD, XCD, BND, BZD, BSD, BBD, BMD, KYD
+dollars: USD, AUD, CAD, HKD, SGD, NZD, TWD, LRD, JMD, NAD, TTD, FJD, GYD, SBD, SRD, XCD, BND, BZD, BSD, BBD, BMD, KYD
+franc: CHF, XOF, CDF, XAF, GNF, RWF, BIF, DJF, KMF, XPF
+francs: CHF, XOF, CDF, XAF, GNF, RWF, BIF, DJF, KMF, XPF
 g: gram, standard-gravity
 gal: gallon, imperial-gallon
 gallon: gallon, imperial-gallon
 gallons: gallon, imperial-gallon
 gr: grain, gram
+guilder: XCG, ANG
+guilders: XCG, ANG
 hp: horsepower, metric-horsepower
-kb: kilobit, kilobyte
+kb: kilobyte, kilobit
+kip: kip, LAK
+kips: kip, LAK
+kr.: SEK, NOK, DKK, ISK
+kr: SEK, NOK, DKK, ISK
+krona: SEK, ISK
+krone: NOK, DKK
+kroner: NOK, DKK
 kt: knot, kiloton-of-tnt
+kwacha: MWK, ZMW
+kwachas: MWK, ZMW
 lb: pound, pound-force
 lbs: pound, pound-force
+lei: RON, MDL
+leu: RON, MDL
+lira: TRY, SYP, LBP
+liras: TRY, SYP, LBP
 m: meter, minute
+manat: AZN, TMT
+manats: AZN, TMT
 mb: megabyte, millibar
 nm: nanometer, nautical-mile
 ounce: ounce, fluid-ounce
 ounces: ounce, fluid-ounce
 oz: ounce, fluid-ounce
+peso: MXN, CLP, PHP, COP, ARS, CUP, DOP, UYU
+pesos: MXN, CLP, PHP, COP, ARS, CUP, DOP, UYU
 pint: pint, imperial-pint
 pints: pint, imperial-pint
-pound: pound, pound-force, GBP
-pounds: pound, pound-force, GBP
+pound: pound, pound-force, GBP, EGP, SDG, SYP, SSP, LBP, GIP, SHP, FKP
+pounds: pound, pound-force, GBP, EGP, SDG, SYP, SSP, LBP, GIP, SHP, FKP
 pt: pint, imperial-pint
 rad: radian, rad
+rial: IRR, YER, OMR
+rials: IRR, YER, OMR
+riyal: SAR, QAR
+riyals: SAR, QAR
+rouble: RUB, BYN
+roubles: RUB, BYN
+ruble: RUB, BYN
+rubles: RUB, BYN
+rupee: INR, PKR, NPR, LKR, MUR, SCR
+rupees: INR, PKR, NPR, LKR, MUR, SCR
+shilling: TZS, KES, UGX, SOS
+shillings: TZS, KES, UGX, SOS
+som: UZS, KGS
+soms: UZS, KGS
 ton: short-ton, tonne
 tons: short-ton, tonne
+won: KRW, KPW
+£: GBP, EGP, LBP, GIP, SHP, FKP
 ¥: JPY, CNY
 °: degree, celsius, fahrenheit
+ƒ: XCG, AWG, ANG
+₩: KRW, KPW
+元: CNY, TWD
+﷼: SAR, IRR, YER, OMR, QAR

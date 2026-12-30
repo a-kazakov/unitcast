@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.catalog
 
 import net.akazakov.unitcast.parser.core.blip
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
 import net.akazakov.unitcast.parser.core.lapse
 import net.akazakov.unitcast.parser.core.whirl
 import net.akazakov.unitcast.parser.core.zork
@@ -22,18 +23,39 @@ class UnitCatalogTest {
     }
 
     @Test
-    fun `a case-sensitive word in the wrong case is the last resort`() {
+    fun `a case-sensitive word in the wrong case goes last`() {
         val catalog = catalogOf(
             sensitive("Qv", blip),
             sensitive("Q", blip),
+            sensitive("Q/", blip),
             spelling("qw", zork),
             sensitive("QW", blip),
         )
 
         assertEquals(listOf(blip), catalog.unitsOf("qv"))
+        assertEquals(listOf(zork, blip), catalog.unitsOf("Qw"))
+        assertEquals(listOf(blip, zork), catalog.unitsOf("QW"))
+        assertEquals(listOf(blip), catalog.unitsOf("q"))
+        // A letter and a sign may be the beginning of something else.
+        assertEquals(emptyList<CatalogUnit>(), catalog.unitsOf("q/"))
+    }
+
+    @Test
+    fun `rare and secondary meanings rank behind the usual ones`() {
+        val catalog = catalogOf(
+            sensitive("QW", blip, Standing.Rare),
+            sensitive("qw", zork),
+            sensitive("qV", blip, Standing.Rare),
+            sensitive("Vv", blip, Standing.Second),
+            sensitive("Vv", zork),
+        )
+
+        assertEquals(listOf(blip, zork), catalog.unitsOf("QW"))
+        assertEquals(listOf(zork), catalog.unitsOf("qw"))
         assertEquals(listOf(zork), catalog.unitsOf("Qw"))
-        // One letter is too little to guess from.
-        assertEquals(emptyList<CatalogUnit>(), catalog.unitsOf("q"))
+        assertEquals(listOf(blip), catalog.unitsOf("QV"), "there is no other meaning")
+        val preferred = catalog.find("Vv", region = null, mapOf(UnitReading(blip) to 0))
+        assertEquals(listOf(UnitReading(zork), UnitReading(blip)), preferred.map { it.reading })
     }
 
     @Test
@@ -82,7 +104,8 @@ class UnitCatalogTest {
 
     private fun spelling(text: String, unit: CatalogUnit) = UnitSpelling(text, UnitReading(unit))
 
-    private fun sensitive(text: String, unit: CatalogUnit) = UnitSpelling(text, UnitReading(unit), caseSensitive = true)
+    private fun sensitive(text: String, unit: CatalogUnit, standing: Standing = Standing.Usual) =
+        UnitSpelling(text, UnitReading(unit), caseSensitive = true, standing = standing)
 
     private fun catalogOf(vararg spellings: UnitSpelling) = UnitCatalog(fullNames + spellings, lapse, whirl)
 

@@ -15,8 +15,7 @@ import java.math.BigDecimal
  */
 public object UnitData {
     private val file = UnitFile(readData("units.txt"))
-    private val built =
-        CatalogBuilder(file, contentLines(readData("currencies.txt")).flatMap { it.trim().split(" ") })
+    private val built = CatalogBuilder(file, CurrencyFile(readData("currencies.txt")))
 
     /** What the parser needs to know. */
     public val catalog: UnitCatalog =

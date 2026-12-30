@@ -29,11 +29,17 @@ private const val MINUS = "\u2212"
 internal class FormulaWriter(private val words: FormulaWords, private val locale: LocaleData) {
     private val text = FormulaText(locale.decimalSeparator)
 
+    /** Whether the group separator cannot be read, because it would separate the arguments of a function. */
+    private var isArgument = false
+
     fun finish(): ParsedLine = text.finish()
 
     fun write(node: Node) {
         when (node) {
-            is NumberLiteral, is ConstantValue, is DateValue, is TimeOfDay, is Moment ->
+            is NumberLiteral ->
+                text.append(if (isArgument) words.leaf(node, locale) else words.grouped(node, locale), node.span)
+
+            is ConstantValue, is DateValue, is TimeOfDay, is Moment ->
                 text.append(words.leaf(node, locale), node.span)
 
             is Quantity -> writeQuantity(node)
@@ -43,7 +49,8 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
             is Factorial -> writePostfix(node.operand, "!") { it.binding == Binding.Atom }
 
             is Timestamp -> {
-                writeMagnitude(node.seconds)
+                // Like the number of a year, this one has no groups.
+                asArguments(true) { writeMagnitude(node.seconds) }
                 text.append(" ${words.timestamp}")
             }
 
@@ -99,9 +106,11 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
     private fun writeCall(node: Call) {
         val separator = if (locale.decimalSeparator == ARGUMENT_SEPARATOR) ";" else "$ARGUMENT_SEPARATOR"
         text.append("${words.nameOf(node.function)}(")
-        node.arguments.forEachIndexed { index, argument ->
-            if (index > 0) text.append("$separator ")
-            write(argument)
+        asArguments(true) {
+            node.arguments.forEachIndexed { index, argument ->
+                if (index > 0) text.append("$separator ")
+                write(argument)
+            }
         }
         text.append(")")
     }
@@ -124,8 +133,15 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
 
     private fun writeGroup(node: Node) {
         text.append("(")
-        write(node)
+        asArguments(false) { write(node) }
         text.append(")")
+    }
+
+    private inline fun asArguments(areArguments: Boolean, write: () -> Unit) {
+        val before = isArgument
+        isArgument = areArguments
+        write()
+        isArgument = before
     }
 }
 

@@ -86,7 +86,7 @@ class AssumptionsTest {
         val units = per("day")
 
         assertSame(quantity("35 USD/day"), PerUnit(sum, units, nowhere))
-        assertEquals("USD/day", sourceOf(PerUnit(sum, units, nowhere)))
+        assertEquals("EUR/day", sourceOf(PerUnit(sum, units, nowhere)))
     }
 
     private fun per(unit: String) = UnitExpression(listOf(UnitFactor(UnitData.unit(unit), exponent = -1, nowhere)))

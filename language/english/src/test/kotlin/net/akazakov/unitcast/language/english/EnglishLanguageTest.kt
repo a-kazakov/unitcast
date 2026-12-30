@@ -73,7 +73,7 @@ class EnglishLanguageTest {
 
     @Test
     fun `only a thousand needs no unit before the number`() {
-        assertEquals(listOf("k"), EnglishLanguage.numberSuffixes.filter { !it.needsUnitBefore }.map { it.text })
+        assertEquals(listOf("k"), EnglishLanguage.numberSuffixes.filter { it.standsAlone }.map { it.text })
     }
 
     private fun wordsOf(kind: NumberWordKind): List<String> =

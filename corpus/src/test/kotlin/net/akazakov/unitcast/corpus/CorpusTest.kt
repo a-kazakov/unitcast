@@ -6,11 +6,13 @@ import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
 import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.rules.contextRules
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.time.Instant
 import java.time.ZoneId
@@ -46,7 +48,7 @@ class CorpusTest {
         )
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(listOf(2709, 2622, 86), listOf(rows.size, checked.size, deferred.size))
+        assertEquals(listOf(2912, 2823, 88), listOf(rows.size, checked.size, deferred.size))
     }
 
     @Test
@@ -60,7 +62,16 @@ class CorpusTest {
         }
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(2048, trees.size)
+        assertEquals(2253, trees.size)
+    }
+
+    @Test
+    fun `the readings of a word are offered in the expected order`() {
+        val stated = rows.filter { it.readings != null }
+        val actual = stated.map { "${it.id} ${readingsOf(it.query)}" }
+
+        assertEquals(stated.map { "${it.id} ${it.readings}" }, actual)
+        assertTrue(stated.size >= 29) { "only ${stated.size} rows state their readings" }
     }
 
     @Test
@@ -84,6 +95,15 @@ class CorpusTest {
     }
 
     private fun treeOf(text: String): Node? = (RealWorld.parse(text) as? ParseResult.Success)?.tree
+
+    /** The options for each ambiguous word, separated by commas, and the words by semicolons. */
+    private fun readingsOf(text: String): String {
+        val words = (RealWorld.parse(text) as? ParseResult.Success)?.ambiguousWords.orEmpty()
+        return words.joinToString("; ") { word -> word.options.joinToString(", ", transform = ::idsOf) }
+    }
+
+    private fun idsOf(reading: UnitReading): String =
+        reading.factors.joinToString("*") { if (it.exponent == 1) it.unit.id else "${it.unit.id}^${it.exponent}" }
 
     private fun reasonOf(text: String): Reason? = (RealWorld.parse(text) as? ParseResult.Failure)?.error?.reason
 

@@ -144,9 +144,10 @@ class EngineTest {
     }
 
     @Test
-    fun `a sum of several currencies is in dollars`() {
-        assertEquals("35.00 USD/mo", texts("(20 EUR + 10 USD)/mo").first())
-        assertEquals("35.00 USD", texts("20 EUR + 10 USD").first())
+    fun `a sum of several currencies is in the first of them`() {
+        assertEquals("28.00 EUR/mo", texts("(20 EUR + 10 USD)/mo").first())
+        assertEquals("28.00 EUR", texts("20 EUR + 10 USD").first())
+        assertEquals("35.00 USD", texts("10 USD + 20 EUR").first())
         assertEquals("36.00 EUR", texts("20 EUR + 25 CAD").first())
     }
 

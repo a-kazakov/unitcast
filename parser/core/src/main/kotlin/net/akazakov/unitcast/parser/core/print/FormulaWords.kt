@@ -29,7 +29,7 @@ internal class FormulaWords(private val language: LanguagePack) {
 
     /** A node that has no parts. */
     fun leaf(node: Node, locale: LocaleData): String = when (node) {
-        is NumberLiteral -> number(node, locale)
+        is NumberLiteral -> (node.written ?: digits(node.value)).replace('.', locale.decimalSeparator)
 
         is ConstantValue -> constants.getValue(node.constant)
 
@@ -47,8 +47,19 @@ internal class FormulaWords(private val language: LanguagePack) {
 
     fun nameOf(function: MathFunction): String = functions.getValue(function)
 
-    private fun number(literal: NumberLiteral, locale: LocaleData): String =
-        (literal.written ?: digits(literal.value)).replace('.', locale.decimalSeparator)
+    /** Like [leaf], but with grouped digits if the number is long and has no exponent. */
+    fun grouped(number: NumberLiteral, locale: LocaleData): String {
+        val text = leaf(number, locale)
+        val whole = text.takeWhile { it in '0'..'9' }
+        val rest = text.drop(whole.length)
+        val isPlain = whole.length >= GROUPED_DIGITS && rest.none { it.isLetter() }
+        val separator = locale.groupSeparator
+        return if (separator == null || !isPlain) {
+            text
+        } else {
+            whole.reversed().chunked(GROUP_SIZE).joinToString(separator.toString()).reversed() + rest
+        }
+    }
 
     private fun digits(value: BigDecimal): String {
         val short = value.stripTrailingZeros()
@@ -76,5 +87,9 @@ internal class FormulaWords(private val language: LanguagePack) {
     private companion object {
         const val HALF_DAY = 12
         const val YEAR_DIGITS = 4
+
+        /** 9999 is easy to read without groups. */
+        const val GROUPED_DIGITS = 5
+        const val GROUP_SIZE = 3
     }
 }

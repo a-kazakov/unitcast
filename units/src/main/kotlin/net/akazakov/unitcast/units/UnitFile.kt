@@ -12,18 +12,24 @@ internal class UnitFile(text: String) {
     val aliases: List<AliasLine>
     val compounds: List<CompoundLine>
 
+    /** Forms that come before those of all units. */
+    val firstForms: List<AliasLine>
+
     init {
         val lines = contentLines(text)
         val (compoundLines, others) = lines.partition { it.startsWith(COMPOUND) }
-        val (aliasLines, unitLines) = others.partition { it.startsWith(ALIAS) }
+        val (firstLines, rest) = others.partition { it.startsWith(FIRST) }
+        val (aliasLines, unitLines) = rest.partition { it.startsWith(ALIAS) }
         units = unitLines.map { UnitLine(it.split("|")) }
         aliases = aliasLines.map(::AliasLine)
+        firstForms = firstLines.map(::AliasLine)
         compounds = compoundLines.map(::CompoundLine)
     }
 
     private companion object {
         const val COMPOUND = ">"
         const val ALIAS = "+"
+        const val FIRST = "*"
     }
 }
 
@@ -39,19 +45,29 @@ internal class UnitLine(fields: List<String>) {
     val forms: List<UnitForm> = splitList(fields[7]).map(::UnitForm)
     private val marks = fields[6].split("+").toSet()
     val prefixes: List<Prefix> = prefixesFor(marks)
-    val traits: Traits = Traits(turningOf(marks), days = numberAfter("days:"), months = numberAfter("months:"))
+    val traits: Traits = Traits(
+        turningOf(marks),
+        days = numberAfter("days:"),
+        months = numberAfter("months:"),
+        isLogarithmic = "log" in marks,
+    )
 
     private fun numberAfter(mark: String): Int? = marks.firstOrNull { it.startsWith(mark) }?.removePrefix(mark)?.toInt()
 }
 
 /** One of the other forms of a unit. */
 internal class UnitForm(mark: String) {
-    val text: String = mark.trimStart('!', '~', '+').removePrefix("$").substringBefore('@')
-    val caseSensitive: Boolean = mark.first() in "!~"
-    val writtenBefore: Boolean = mark.startsWith("$")
+    private val placed = mark.trimStart('!', '~', '%', '+')
+    val text: String = placed.removePrefix("$").removePrefix("<").substringBefore('@')
+    val caseSensitive: Boolean = mark.first() in "!~%"
+    val writtenBefore: Boolean = placed.first() in "$<"
+    val writtenAfter: Boolean = !placed.startsWith("<")
     val region: String? = mark.substringAfter('@', "").ifEmpty { null }
     val takesPrefixWords: Boolean = mark.startsWith("+")
-    val takesPrefixSymbols: Boolean = mark.startsWith("~")
+    val takesPrefixSymbols: Boolean = mark.first() in "~%"
+
+    /** Whether the symbols of the decimal prefixes can also mean the binary ones. */
+    val hasBinaryReadings: Boolean = mark.startsWith("%")
 }
 
 /** More [forms] of the unit [id]. */
@@ -86,7 +102,7 @@ internal fun factorsOf(product: String): List<Pair<String, Int>> = product.split
 
 internal fun contentLines(text: String): List<String> = text.lines().filter { it.isNotBlank() && !it.startsWith("#") }
 
-private fun splitList(text: String): List<String> = text.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+internal fun splitList(text: String): List<String> = text.split(",").map { it.trim() }.filter { it.isNotEmpty() }
 
 private fun turningOf(marks: Set<String>): Turning? = when {
     "angle" in marks -> Turning.Angle

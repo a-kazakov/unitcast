@@ -29,10 +29,27 @@ public data class TemplateFactor(val unit: CatalogUnit, val exponent: Int) {
 public class UnitSpelling(
     public val text: String,
     public val reading: UnitReading,
-    /** `true` if another mix of upper and lower case is another word. */
+    /** `true` if another mix of upper and lower case usually means something else. */
     public val caseSensitive: Boolean = false,
     /** `true` if the word may come directly before its number. */
     public val writtenBefore: Boolean = false,
     /** Regions where this spelling comes before the others. An empty set means no preference. */
     public val regions: Set<String> = emptySet(),
-)
+    /**
+     * `false` if the word may only come before its number. A word that may appear on both sides is not a unit between
+     * two numbers. To allow that, add one spelling for each side.
+     */
+    public val writtenAfter: Boolean = true,
+    public val standing: Standing = Standing.Usual,
+) {
+    /** How much a spelling counts against other meanings of the same letters. */
+    public enum class Standing {
+        Usual,
+
+        /** Ranks behind the usual spellings in exactly the same case, whatever the user prefers. */
+        Second,
+
+        /** Nobody expects this meaning from a word in another case, unless it has no other. */
+        Rare,
+    }
+}

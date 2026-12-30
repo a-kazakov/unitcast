@@ -69,8 +69,8 @@ internal class QueryWords(
     private inline fun <reified T : WordUse> singleWordAt(index: Int): T? =
         find<T, T>(index) { it }?.takeIf { it.end == index + 1 }?.value
 
-    /** Whether the catalog or the language pack knows this phrase. */
+    /** Whether the catalog or the language pack knows this phrase. Some units have a meaning only before a number. */
     fun isKnown(start: Int, end: Int): Boolean = phrases[start].any { it.end == end } ||
-        unitsAt(start, end).isNotEmpty() ||
+        unitsAt(start, end).any { it.writtenAfter || tokens[end] is Token.Number } ||
         lexicon.zoneOf(tokens.key(start, end)) != null
 }

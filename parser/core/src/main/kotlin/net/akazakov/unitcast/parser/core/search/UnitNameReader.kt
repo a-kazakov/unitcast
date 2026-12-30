@@ -4,6 +4,7 @@ import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
+import net.akazakov.unitcast.parser.core.token.NumberSuffixes
 import net.akazakov.unitcast.parser.core.token.QueryWords
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.TokenList
@@ -22,6 +23,7 @@ internal class UnitName(val end: Int, val spelling: UnitSpelling, val evidence: 
 internal class UnitNameReader(
     private val tokens: TokenList,
     private val words: QueryWords,
+    private val suffixes: NumberSuffixes,
     private val readings: ReadingIndex,
     choices: List<ReadingChoice>,
 ) {
@@ -38,16 +40,30 @@ internal class UnitNameReader(
     /**
      * All readings of all names at [start]. The first reading of the longest name costs nothing.
      *
-     * A sign that is written before a number is not a unit after another number, unless [isBeforeNumber].
+     * If [isBeforeNumber], only the names that may come before a number. Otherwise a sign that may appear on both sides
+     * goes with the number after it.
      */
     fun namesAt(start: Int, isBeforeNumber: Boolean = false): List<UnitName> = names.getOrPut(start to isBeforeNumber) {
         var isShorter = false
         words.ends(start).flatMap { end ->
             val spellings = words.unitsAt(start, end).takeUnless { isFunction(start, end) }.orEmpty()
-            val usable = spellings.filter { isBeforeNumber || !it.writtenBefore || tokens[end] !is Token.Number }
-            namesOf(start, end, usable, isShorter).also { isShorter = isShorter || spellings.isNotEmpty() }
+            val before = spellings.filter { it.writtenBefore }
+            val usable = when {
+                isBeforeNumber -> before
+
+                tokens[end] !is Token.Number -> spellings.filter { it.writtenAfter }
+
+                isAfterNumber(start) -> spellings.filter { it.writtenAfter && !it.writtenBefore }
+
+                // The number is the amount of this unit, not its exponent.
+                else -> spellings.filter { unit -> unit.writtenAfter && before.none { it.reading == unit.reading } }
+            }
+            namesOf(start, end, usable, isShorter).also { isShorter = isShorter || usable.isNotEmpty() }
         }
     }
+
+    private fun isAfterNumber(start: Int): Boolean =
+        start > 0 && (tokens[start - 1] is Token.Number || suffixes.suffixAt(start - 1) != null)
 
     /** The longest name at [start] that begins with a number, such as the length of a unit in a smaller one. */
     fun numberedNamesAt(start: Int): List<UnitName> = words.ends(start)
@@ -61,7 +77,7 @@ internal class UnitNameReader(
         return spellings.distinctBy { it.reading }.withIndex()
             .filter { (_, spelling) -> choice == null || (choice.span == span && choice.reading == spelling.reading) }
             .map { (rank, spelling) ->
-                val cost = if (choice == null) costOf(rank, isShorter) else 0
+                val cost = if (choice == null) costOf(rank, isShorter || isMultiplier(start)) else 0
                 UnitName(end, spelling, Evidence.of(readings.numberOf(span, rank, spelling.reading), cost), span)
             }
     }
@@ -72,6 +88,9 @@ internal class UnitNameReader(
         rank > 0 -> DEMOTION + rank
         else -> 0
     }
+
+    /** Whether the word at [start] multiplies the number before it, whatever follows. */
+    private fun isMultiplier(start: Int): Boolean = suffixes.suffixAloneAt(start) != null
 
     private fun isFunction(start: Int, end: Int): Boolean =
         tokens.isSymbol(end, "(") && words.functionAt(start)?.end == end

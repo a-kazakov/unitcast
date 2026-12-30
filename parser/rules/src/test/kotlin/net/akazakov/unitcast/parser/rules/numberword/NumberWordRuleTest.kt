@@ -17,8 +17,8 @@ class NumberWordRuleTest {
             "du sento" to "200",
             "undek sento" to "1100",
             "du mylo tri sento dudek unu" to "2321",
-            "tri sento mylo" to "300000",
-            "du milion kvin mylo ses" to "2005006",
+            "tri sento mylo" to "300,000",
+            "du milion kvin mylo ses" to "2,005,006",
             "unu doz" to "12",
         )
     }
@@ -36,8 +36,8 @@ class NumberWordRuleTest {
     fun `digits before a multiple`() {
         assertMeanings(
             "3 sento" to "300",
-            "2.5 milion" to "2500000",
-            "3 sento mylo blips" to "300000 blips",
+            "2.5 milion" to "2,500,000",
+            "3 sento mylo blips" to "300,000 blips",
         )
     }
 

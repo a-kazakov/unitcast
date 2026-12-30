@@ -37,8 +37,9 @@ internal class TinyLanguage(override val roles: List<RoleWord> = emptyList()) : 
     override val numberWords: List<NumberWord> = emptyList()
     override val numberSuffixes: List<NumberSuffix> =
         listOf(
-            NumberSuffix("k", BigDecimal(1000), needsUnitBefore = false),
-            NumberSuffix("M", BigDecimal(1_000_000), needsUnitBefore = true),
+            NumberSuffix("k", BigDecimal(1000), standsAlone = true),
+            NumberSuffix("M", BigDecimal(1_000_000)),
+            NumberSuffix("lots", BigDecimal(1_000_000)),
         )
     override val numberSyntax: NumberSyntax = NumberSyntax(listOf('e', 'E'), mapOf('x' to 16, 'b' to 2))
     override val calendar: CalendarWords = CalendarWords(emptyMap(), emptyMap())

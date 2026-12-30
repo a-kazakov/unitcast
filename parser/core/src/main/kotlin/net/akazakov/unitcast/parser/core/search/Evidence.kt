@@ -37,6 +37,12 @@ internal class Evidence private constructor(
             return Evidence(cost, readings, readings)
         }
 
+        /** The evidence of a candidate that is only right if there is no other. */
+        fun lastResort(): Evidence = Evidence(LAST_RESORT, BitSet(), BitSet())
+
+        /** More than all demotions of a query together. */
+        private const val LAST_RESORT = 100_000
+
         private operator fun BitSet.plus(other: BitSet): BitSet =
             if (this === other) this else (clone() as BitSet).also { it.or(other) }
     }

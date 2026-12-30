@@ -86,12 +86,15 @@ public enum class NumberWordKind {
     Fraction,
 }
 
-/** Letters directly after the digits that multiply a number. Case matters. */
+/**
+ * Letters after the digits that multiply a number. They do so next to a unit, which comes before the number or after
+ * the letters, in any case and with or without a space.
+ */
 public class NumberSuffix(
     public val text: String,
     public val factor: BigDecimal,
-    /** `true` if the suffix is only understood when a unit is written before the number. */
-    public val needsUnitBefore: Boolean,
+    /** `true` if this very text after the digits needs no unit. */
+    public val standsAlone: Boolean = false,
 )
 
 /** Letters inside numbers. */

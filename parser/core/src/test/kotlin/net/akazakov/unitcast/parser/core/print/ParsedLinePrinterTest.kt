@@ -55,9 +55,25 @@ class ParsedLinePrinterTest {
 
     @Test
     fun `numbers without digits of their own are written in full or with an exponent`() {
-        assertEquals("1250000", print(NumberLiteral(BigDecimal("1.25e6"), written = null, span)))
+        assertEquals("1,250,000", print(NumberLiteral(BigDecimal("1.25e6"), written = null, span)))
         assertEquals("0,125", print(NumberLiteral(BigDecimal("0.1250"), written = null, span), TinyWorld.commaLocale))
         assertEquals("1e500", print(NumberLiteral(BigDecimal("1e500"), written = null, span)))
+    }
+
+    @Test
+    fun `long numbers have grouped digits where a separator can be read`() {
+        listOf(
+            "9999" to "9999",
+            "12345.6789" to "12,345.6789",
+            "12345678 blips" to "12,345,678 blips",
+            "1e30" to "1e30",
+            "root(12345678)" to "root(12345678)",
+            "biggest(10000; 5)" to "biggest(10000, 5)",
+        ).forEach { (text, line) ->
+            assertEquals(line, TinyWorld.read(text))
+            assertEquals(line, TinyWorld.read(line))
+        }
+        assertEquals("12.345.678,5", TinyWorld.read("12345678,5", TinyWorld.commaLocale))
     }
 
     @Test

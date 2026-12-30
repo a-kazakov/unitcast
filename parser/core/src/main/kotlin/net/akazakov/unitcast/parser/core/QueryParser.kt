@@ -45,7 +45,8 @@ public class QueryParser(
 ) {
     private val parts = RuleParts(rules)
     private val lexicon = Lexicon(catalog, language)
-    private val tokenizer = Tokenizer(language.numberSyntax, language.ignoredEndings, lexicon::isFunctionName)
+    private val tokenizer =
+        Tokenizer(language.numberSyntax, language.ignoredEndings, lexicon::isFunctionName, lexicon::isAbbreviation)
     private val functions = FunctionCalls(catalog.angle)
 
     init {
@@ -79,12 +80,11 @@ public class QueryParser(
 
     private fun search(query: Query, tokens: TokenList, words: QueryWords, suffixes: NumberSuffixes): ParseResult {
         val readings = ReadingIndex()
-
         val context = contextOf(query)
 
         fun verdict(choices: List<ReadingChoice>): Verdict {
             val state = SearchState(tokens, words, suffixes, context)
-            val names = UnitNameReader(tokens, words, readings, choices)
+            val names = UnitNameReader(tokens, words, suffixes, readings, choices)
             return Diagnosis(state, Search(state, names, parts, functions, query.locale.dateOrder)).verdict()
         }
         return try {

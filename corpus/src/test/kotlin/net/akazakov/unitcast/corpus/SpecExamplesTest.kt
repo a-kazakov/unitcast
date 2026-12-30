@@ -15,7 +15,7 @@ class SpecExamplesTest {
         20% off 80 | 64
         5 in in cm | 12.7 cm
         8 oz in liters | 0.24 L
-        (20 EUR + 10 usd)/mo over 3 months | 93.99 USD · 88.13 EUR · …
+        (20 EUR + 10 usd)/mo over 3 months | 88.13 EUR · 93.99 USD · …
         1000 days in months | 32.85 mo
         5 miles km | 8.04672 km
         50 CAD USD | 34.80 USD

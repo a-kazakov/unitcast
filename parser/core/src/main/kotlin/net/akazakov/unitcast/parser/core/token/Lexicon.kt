@@ -15,6 +15,7 @@ internal class Lexicon(private val catalog: UnitCatalog, private val language: L
     private val uses: Map<String, List<WordUse>> = wordUses(language)
     private val phraseBeginnings: Set<String> =
         (catalog.phrases + uses.keys + language.zones.phrases).flatMapTo(HashSet(), ::beginnings)
+    private val abbreviations: Set<String> = (catalog.phrases + uses.keys).filterTo(HashSet()) { it.endsWith(DOT) }
 
     fun usesOf(key: String): List<WordUse> =
         uses[key.lowercase()].orEmpty().filter { it !is WordUse.Role || it.exactKey == null || it.exactKey == key }
@@ -29,9 +30,16 @@ internal class Lexicon(private val catalog: UnitCatalog, private val language: L
 
     fun functionOf(key: String): MathFunction? = usesOf(key).firstNotNullOfOrNull { it as? WordUse.Function }?.function
 
+    /** Whether [key] is a phrase if a dot follows it. */
+    fun isAbbreviation(key: String): Boolean = key.lowercase() + DOT in abbreviations
+
     /** Whether more words have to follow for [key] to be a phrase. */
     fun isBeginning(key: String): Boolean = key.lowercase() in phraseBeginnings
 
     private fun beginnings(phrase: String): List<String> =
         phrase.indices.filter { phrase[it] == ' ' }.map { phrase.substring(0, it) }
+
+    private companion object {
+        const val DOT = "."
+    }
 }

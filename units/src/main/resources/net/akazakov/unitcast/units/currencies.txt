@@ -1,14 +1,181 @@
-# The codes of all currencies that may have a rate. Those with other names are in units.txt.
-AAVE ADA AED AFN AKT ALGO ALL AMD AMP ANG AOA APE APT AR ARB ARS ATOM ATS AUD AVAX AWG AXS AZM AZN BAKE BAM
-BAT BBD BCH BDT BEF BGN BHD BIF BMD BNB BND BOB BRL BSD BSV BSW BTC BTG BTN BTT BUSD BWP BYN BYR BZD CAD CAKE
-CDF CELO CFX CHF CHZ CLP CNH CNY COMP COP CRC CRO CRV CSPR CUC CUP CVE CVX CYP CZK DAI DASH DCR DEM DFI DJF
-DKK DOGE DOP DOT DYDX DZD EEK EGLD EGP ENJ EOS ERN ESP ETB ETC ETH EUR EURC FEI FIL FIM FJD FKP FLOW FLR FRAX
-FRF FTT GALA GBP GEL GGP GHC GHS GIP GMD GMX GNF GNO GRD GRT GT GTQ GUSD GYD HBAR HKD HNL HNT HOT HRK HT HTG
-HUF ICP IDR IEP ILS IMP IMX INJ INR IQD IRR ISK ITL JEP JMD JOD JPY KAS KAVA KCS KDA KES KGS KHR KLAY KMF KNC
-KPW KRW KSM KWD KYD KZT LAK LBP LDO LEO LINK LKR LRC LRD LSL LTC LTL LUF LUNA LUNC LVL LYD MAD MANA MBX MDL
-MGA MGF MINA MKD MKR MMK MNT MOP MRO MRU MTL MUR MVR MWK MXN MXV MYR MZM MZN NAD NEAR NEO NEXO NFT NGN NIO
-NLG NOK NPR NZD OKB OMR ONE OP ORDI PAB PAXG PEN PEPE PGK PHP PKR PLN POL PTE PYG QAR QNT QTUM ROL RON RPL
-RSD RUB RUNE RVN RWF SAND SAR SBD SCR SDD SDG SEK SGD SHIB SHP SIT SKK SLE SLL SNX SOL SOS SPL SRD SRG SSP
-STD STN STX SUI SVC SYP SZL THB THETA TJS TMM TMT TND TOP TRL TRX TRY TTD TUSD TVD TWD TWT TZS UAH UGX UNI
-USD USDC USDD USDP USDT UYU UZS VAL VEB VED VEF VES VET VND VUV WAVES WEMIX WOO WST XAF XAG XAU XAUT XBT XCD
-XCG XCH XDC XDR XEC XEM XLM XMR XNO XOF XPD XPF XPT XRP XTZ YER ZAR ZEC ZIL ZMK ZMW ZWD ZWG ZWL
+# The currencies: all that may have a rate. An answer shows the code. The order of the lines is the priority of the
+# readings of a shared sign or name, the most traded currency first (BIS
+# Triennial Central Bank Survey, April 2025), then that of the most people.
+#
+# code | signs | names | countries
+#
+# code: comes before or after its number, in any case, like every sign. It always means its own currency first.
+# signs: signs and the abbreviations of price tags, comma separated. `!x` = case-sensitive; `<x` = only before the
+#        number, because after it the letter is a unit or nothing; `x@CA` = comes first in region CA.
+# names: come after the number, singular and plural. Each of them is also combined with each country in front.
+#
+# Left out, because people write other things that way: Ft (feet), KM (kilometers), MT (metric tons), dB (decibels), UM
+# (micrometers), DA (deciamperes), FC (foot-candles), FG (femtograms), Cg (centigrams), B/. (bytes), G and E.
+USD|$,US$|dollar,dollars,buck,bucks|us,u.s.,american
+EUR|€|euro,euros|
+JPY|¥,JP¥,円|yen,yens|japanese
+GBP|£|pound,pounds,quid,pound sterling,pounds sterling|british,uk
+CNY|¥,CN¥,RMB,元|yuan,yuans,renminbi|chinese
+CHF|Fr,Fr.,SFr,SFr.|franc,francs|swiss
+AUD|$@AU,A$,AU$|dollar@AU,dollars@AU|australian
+CAD|$@CA,CA$,C$|dollar@CA,dollars@CA|canadian
+HKD|$@HK,HK$|dollar@HK,dollars@HK|hong kong
+SGD|$@SG,S$,SG$|dollar@SG,dollars@SG|singapore,singaporean
+INR|₹,Rs,Rs.|rupee,rupees|indian
+KRW|₩,원|won|korean,south korean
+SEK|kr,kr.|krona,kronor,kronas,crown,crowns|swedish
+NZD|$@NZ,NZ$|dollar@NZ,dollars@NZ|new zealand
+MXN|$@MX,MX$,Mex$|peso,pesos|mexican
+NOK|kr,kr.|krone,kroner,crown,crowns|norwegian
+TWD|$@TW,NT$,元|dollar@TW,dollars@TW|taiwan,taiwanese,new taiwan
+BRL|R$|real,reais,reals|brazilian
+ZAR|<R|rand,rands|south african
+PLN|zł,zl,ZL|zloty,zlotys,zloties,złoty,zlotych|polish
+DKK|kr,kr.|krone,kroner,crown,crowns|danish
+IDR|Rp,Rp.|rupiah,rupiahs|indonesian
+TRY|₺,TL|lira,liras|turkish
+THB|฿|baht,bahts|thai
+ILS|₪,NIS|shekel,shekels,sheqel,sheqels,new shekel,new shekels|israeli
+HUF||forint,forints|hungarian
+CZK|Kč,Kc|koruna,korunas,koruny,korun,crown,crowns|czech
+CLP|$@CL,CLP$|peso,pesos|chilean
+PHP|₱,<P|peso,pesos|philippine,filipino
+COP|$@CO,COL$|peso,pesos|colombian
+MYR|RM|ringgit,ringgits|malaysian
+AED|⃃,Dh,Dhs,Dh.,Dhs.|dirham,dirhams|uae,emirati
+SAR|⃁,SR,﷼|riyal,riyals|saudi,saudi arabian
+RON|lei|leu,lei|romanian
+PEN|!<S/|SOL,sols,soles|peruvian
+BGN|лв,лв.,lv,lv.|lev,leva,levs|bulgarian
+RUB|₽|ruble,rubles,rouble,roubles|russian
+ARS|$@AR,AR$|peso,pesos|argentine,argentinian
+BHD|BD|dinar,dinars|bahraini
+PKR|Rs,Rs.|rupee,rupees|pakistani
+NGN|₦|naira,nairas|nigerian
+BDT|৳,Tk,TK,Tk.|taka,takas|bangladeshi
+XOF|CFA,FCFA|franc,francs,cfa franc,cfa francs|west african
+ETB|Br|birr,birrs|ethiopian
+CDF||franc,francs|congolese
+EGP|£@EG,E£,£E,LE,L.E.|pound,pounds|egyptian
+VND|₫,đ,VNĐ|dong,dongs,đồng|vietnamese
+IRR|﷼|rial,rials|iranian
+TZS|TSh,TSh.,Sh,Sh.|shilling,shillings|tanzanian
+XAF|CFA,FCFA|franc,francs,cfa franc,cfa francs|central african
+KES|KSh,KSh.,Sh,Sh.|shilling,shillings|kenyan
+MMK|Ks,!<K|kyat,kyats|myanmar,burmese
+SDG||pound,pounds|sudanese
+UGX|USh,USh.,Sh,Sh.|shilling,shillings|ugandan
+DZD||dinar,dinars|algerian
+IQD||dinar,dinars|iraqi
+AFN|؋,Afs|afghani,afghanis|afghan
+MAD|Dh,Dhs,Dh.,Dhs.|dirham,dirhams|moroccan
+AOA|Kz|kwanza,kwanzas|angolan
+UZS|so'm,soʻm,сум|som,soms,soum|uzbek,uzbekistani
+UAH|₴,грн,грн.|hryvnia,hryvnias,hryvna,hryven|ukrainian
+GHS|₵,GH₵,GH¢|cedi,cedis|ghanaian
+MZN|MTn|metical,meticais,meticals|mozambican
+YER|﷼|rial,rials|yemeni
+VES|Bs,Bs.|bolivar,bolivars,bolivares,bolívar,bolívares|venezuelan
+NPR|Rs,Rs.|rupee,rupees|nepalese,nepali
+MGA|AR|ariary,ariarys|malagasy
+KPW|₩|won|north korean
+SYP|£S,LS|pound,pounds,lira,liras|syrian
+LKR|Rs,Rs.|rupee,rupees|sri lankan
+MWK|!<MK|kwacha,kwachas|malawian
+ZMW|!<K|kwacha,kwachas|zambian
+KZT|₸,тг,тг.|tenge,tenges|kazakhstani,kazakh
+GTQ|<Q|quetzal,quetzals,quetzales|guatemalan
+ZWG|ZiG|zig,zimbabwe gold|zimbabwean
+KHR|៛|riel,riels|cambodian
+JOD|JD|dinar,dinars|jordanian
+GNF||franc,francs|guinean
+RWF|FRw|franc,francs|rwandan
+BIF|FBu|franc,francs|burundian
+SOS|Sh,Sh.|shilling,shillings|somali
+SSP||pound,pounds|south sudanese
+BOB|Bs,Bs.|boliviano,bolivianos|bolivian
+TND|DT|dinar,dinars|tunisian
+HTG||gourde,gourdes|haitian
+CUP|$@CU|peso,pesos|cuban
+DOP|$@DO,RD$|peso,pesos|dominican
+AZN|₼|manat,manats|azerbaijani,azeri
+TJS||somoni,somonis|tajik,tajikistani
+PGK|!<K|kina,kinas|papua new guinean,papua new guinea
+HNL|!<L|lempira,lempiras|honduran
+BYN|Br|ruble,rubles,rouble,roubles|belarusian
+SLE|Le|leone,leones|sierra leonean,sierra leone
+LAK|₭|kip,kips|lao,laotian
+PYG|₲,Gs,Gs.|guarani,guaranis,guaraní,guaraníes|paraguayan
+LYD|LD|dinar,dinars|libyan
+NIO|C$@NI|cordoba,cordobas,córdoba,córdobas|nicaraguan
+RSD|дин,дин.,din,din.|dinar,dinars|serbian
+ERN|Nfk|nakfa,nakfas|eritrean
+KGS|⃀,сом|som,soms|kyrgyz,kyrgyzstani
+TMT||manat,manats|turkmen,turkmenistani
+LRD|L$,LD$|dollar@LR,dollars@LR|liberian
+LBP|£@LB,L£|pound,pounds,lira,liras|lebanese
+CRC|₡|colon,colones,colons,colón|costa rican
+GEL|₾|lari,laris|georgian
+PAB||balboa,balboas|panamanian
+MRU||ouguiya,ouguiyas|mauritanian
+OMR|⃄,﷼|rial,rials|omani
+BAM||convertible mark,convertible marks,marka|bosnian
+MDL|lei|leu,lei|moldovan
+UYU|$@UY,$U|peso,pesos|uruguayan
+MNT|₮|tugrik,tugriks,togrog,tögrög|mongolian
+KWD|KD|dinar,dinars|kuwaiti
+ALL||lek,leks,leke|albanian
+AMD|֏|dram,drams|armenian
+JMD|J$|dollar@JM,dollars@JM|jamaican
+NAD|N$|dollar@NA,dollars@NA|namibian,namibia
+QAR|QR,﷼|riyal,riyals|qatari
+GMD|!<D|dalasi,dalasis|gambian
+BWP|<P|pula,pulas|botswana
+LSL||loti,maloti|lesotho
+MKD|ден,ден.|denar,denars,denari|macedonian
+TTD|TT$|dollar@TT,dollars@TT|trinidad,trinidad and tobago
+MUR|Rs,Rs.|rupee,rupees|mauritian
+SZL||lilangeni,emalangeni|swazi,eswatini
+DJF|Fdj|franc,francs|djiboutian,djibouti
+FJD|FJ$|dollar@FJ,dollars@FJ|fijian,fiji
+KMF||franc,francs|comorian
+BTN|Nu,Nu.|ngultrum,ngultrums|bhutanese
+GYD|G$|dollar@GY,dollars@GY|guyanese,guyana
+SBD|SI$|dollar@SB,dollars@SB|solomon islands
+SRD||dollar@SR,dollars@SR|surinamese,suriname
+MOP|MOP$|pataca,patacas|macanese,macau
+XCD|$@AG,EC$|dollar@AG,dollars@AG|east caribbean,eastern caribbean
+XPF|CFP|franc,francs,cfp franc,cfp francs|pacific
+CVE||escudo,escudos|cape verdean,cape verde
+BND|B$|dollar@BN,dollars@BN|brunei
+BZD|BZ$|dollar@BZ,dollars@BZ|belize
+BSD|B$|dollar@BS,dollars@BS|bahamian
+MVR|⃂,Rf,Rf.|rufiyaa,rufiyaas|maldivian
+ISK|kr,kr.|krona,kronur,króna,krónur,crown,crowns|icelandic
+VUV|VT|vatu,vatus|vanuatu
+BBD|Bds$|dollar@BB,dollars@BB|barbadian,barbados
+STN||dobra,dobras|sao tome,são tomé
+WST|WS$|tala,talas|samoan
+XCG|ƒ|guilder,guilders|caribbean
+AWG|Afl,Afl.,ƒ|florin,florins|aruban
+TOP|T$|paanga,pa'anga|tongan
+SCR|Rs,Rs.,SR|rupee,rupees|seychellois,seychelles
+BMD|BD$|dollar@BM,dollars@BM|bermudian,bermudan,bermuda
+KYD|CI$|dollar@KY,dollars@KY|cayman,cayman islands
+GIP|£@GI|pound,pounds|gibraltar
+SHP|£@SH|pound,pounds|saint helena,st helena
+FKP|£@FK|pound,pounds|falkland,falkland islands
+ANG|ƒ|guilder,guilders|netherlands antillean,antillean
+BTC|₿|bitcoin,bitcoins|
+DEM||deutsche mark,deutsche marks|
+DOGE||dogecoin|
+ETH||ethereum|
+# --- codes only: local issues, metals, cryptocurrencies and historical money
+AAVE ADA AKT ALGO AMP APE APT AR ARB ATOM ATS AVAX AXS AZM BAKE BAT BCH BEF BNB BSV BSW BTG BTT BUSD BYR CAKE
+CELO CFX CHZ CNH COMP CRO CRV CSPR CUC CVX CYP DAI DASH DCR DFI DOT DYDX EEK EGLD ENJ EOS ESP ETC EURC FEI
+FIL FIM FLOW FLR FRAX FRF FTT GALA GGP GHC GMX GNO GRD GRT GT GUSD HBAR HNT HOT HRK HT ICP IEP IMP IMX INJ
+ITL JEP KAS KAVA KCS KDA KLAY KNC KSM LDO LEO LINK LRC LTC LTL LUF LUNA LUNC LVL MANA MBX MGF MINA MKR MRO
+MTL MXV MZM NEAR NEO NEXO NFT NLG OKB ONE OP ORDI PAXG PEPE POL PTE QNT QTUM ROL RPL RUNE RVN SAND SDD SHIB
+SIT SKK SLL SNX SOL SPL SRG STD STX SUI SVC THETA TMM TRL TRX TUSD TVD TWT UNI USDC USDD USDP USDT VAL VEB
+VED VEF VET WAVES WEMIX WOO XAG XAU XAUT XBT XCH XDC XDR XEC XEM XLM XMR XNO XPD XPT XRP XTZ ZEC ZIL ZMK ZWD
+ZWL

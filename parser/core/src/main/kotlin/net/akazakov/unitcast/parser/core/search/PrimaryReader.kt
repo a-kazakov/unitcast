@@ -6,6 +6,7 @@ import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.WordUse
 import net.akazakov.unitcast.parser.core.tree.Constant
@@ -49,27 +50,49 @@ internal class PrimaryReader(
     private fun numbersAt(start: Int): List<Candidate> {
         val number = tokens[start] as? Token.Number ?: return emptyList()
         val plain = NumberLiteral(number.value, number.digits.removeSuffix("."), number.span)
-        return listOf(numberCandidate(start + 1, plain)) + listOfNotNull(withSuffix(start, needsUnit = false))
+        val isAlone = state.suffixes.suffixAloneAt(start + 1) != null
+        val multiplied = when {
+            !state.suffixes.isSuffix(start + 1) || isConversion(start + 1, canBeSame = !isAlone) -> null
+            else -> withSuffix(start, if (isAlone) Evidence.None else Evidence.lastResort())
+        }
+        return listOfNotNull(numberCandidate(start + 1, plain, Evidence.None), multiplied)
     }
 
-    /** The number at [index] multiplied by the letters that are attached to it. */
-    private fun withSuffix(index: Int, needsUnit: Boolean): Candidate? {
-        val suffix = state.suffixes.suffixAt(index + 1)?.takeIf { needsUnit || !it.needsUnitBefore }
+    /**
+     * Whether the token at [index] is a unit that converts to the unit after it: `5 blips blops`. Only if it
+     * [canBeSame], the second one may be the same unit.
+     */
+    private fun isConversion(index: Int, canBeSame: Boolean): Boolean {
+        val sources = units.unitsAt(index).mapNotNull { it.value }
+        val targets = units.unitsAt(index + 1).mapNotNull { it.value }
+        return sources.any { source ->
+            targets.any { target ->
+                source.type.dimension == target.type.dimension &&
+                    (canBeSame || source.idsAndPowers != target.idsAndPowers)
+            }
+        }
+    }
+
+    private val WrittenUnit.idsAndPowers get() = expression.factors.map { it.unit to it.exponent }
+
+    /** The number at [index] multiplied by the letters after it. */
+    private fun withSuffix(index: Int, evidence: Evidence): Candidate? {
+        val suffix = state.suffixes.suffixAt(index + 1)
         val number = tokens[index] as? Token.Number
         return if (suffix == null || number == null) {
             null
         } else {
             val span = tokens.span(index, index + 2)
-            numberCandidate(index + 2, NumberLiteral(number.value * suffix.factor, written = null, span))
+            numberCandidate(index + 2, NumberLiteral(number.value * suffix.factor, written = null, span), evidence)
         }
     }
 
-    private fun numberCandidate(end: Int, node: NumberLiteral): Candidate =
-        good(end, Operand(node, ValueType.Number), Evidence.None)
+    private fun numberCandidate(end: Int, node: NumberLiteral, evidence: Evidence): Candidate =
+        good(end, Operand(node, ValueType.Number), evidence)
 
     /** A unit that is written before its number, and the units that continue it after the number. */
     private fun quantitiesAfterUnit(start: Int): List<Candidate> = units.unitsBeforeNumber(start).flatMap { unit ->
-        val number = withSuffix(unit.end, needsUnit = true) ?: numbersAt(unit.end).first()
+        val number = withSuffix(unit.end, Evidence.None) ?: numbersAt(unit.end).first()
         units.withFollowingUnits(listOf(good(number.end, checkNotNull(unit.value), unit.evidence))).map { whole ->
             val value = whole.value
             if (value == null) {

@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.catalog
 
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
 import net.akazakov.unitcast.parser.core.token.phraseKey
 
 /**
@@ -35,8 +36,9 @@ public class UnitCatalog(
     }
 
     /**
-     * Spellings of the [phrase] by priority. Exactly equal ones come first, then those where case does not
-     * matter. Only if there is none, a longer case-sensitive word is accepted in the wrong case.
+     * Spellings of the [phrase] by priority. The case of the letters is a hint: those in exactly this case come first,
+     * but the same letters in every other case follow them. Spellings that nobody expects from a word in another case
+     * are left out if there is anything else.
      *
      * Of spellings that are equally exact and equally close to the [region], those with a [preference] come first, the
      * smallest number before the others. But a full name keeps its meaning, because the parsed line consists of full
@@ -47,19 +49,16 @@ public class UnitCatalog(
         region: String?,
         preference: Map<UnitReading, Int> = emptyMap(),
     ): List<UnitSpelling> {
-        val entries = spellingsByKey[phrase.lowercase()] ?: return emptyList()
-        val exact = entries.filter { it.key == phrase }
-        val similar = entries.filter { it.key != phrase && !it.spelling.caseSensitive }
-        val tiers =
-            listOf(exact, similar)
-                .filter { it.isNotEmpty() }
-                .ifEmpty { listOf(entries.filter { it.key.length > 1 }) }
-        return tiers
+        val (exact, others) = spellingsByKey[phrase.lowercase()].orEmpty().partition { it.key == phrase }
+        val (second, usual) = exact.partition { it.spelling.standing == Standing.Second }
+        val likely = others.filter { it.spelling.standing != Standing.Rare }
+        val guessed = likely.ifEmpty { if (exact.isEmpty()) others else emptyList() }
+        return listOf(usual, second, guessed.filter { it.mayChangeCase }.sortedBy { it.isSymbol })
             .flatMap { tier ->
                 val ordered = tier.sortedBy { it.spelling.distanceFrom(region) }
                 val name = ordered.firstOrNull()?.takeIf { it.isFullName }
-                val others = ordered - setOfNotNull(name)
-                listOfNotNull(name) + others.sortedWith(
+                val rest = ordered - setOfNotNull(name)
+                listOfNotNull(name) + rest.sortedWith(
                     compareBy(
                         { it.spelling.distanceFrom(region) },
                         { preference[it.spelling.reading] ?: preference.size },
@@ -78,6 +77,12 @@ public class UnitCatalog(
     }
 
     private class Entry(val key: String, val spelling: UnitSpelling) {
+        /** Whether the case of the letters has a meaning. */
+        val isSymbol: Boolean = spelling.caseSensitive
+
+        /** One letter and a sign could be the beginning of something else, such as a unit and a slash. */
+        val mayChangeCase: Boolean = !isSymbol || key.length == 1 || key.count(Char::isLetter) > 1
+
         /** Whether the parsed line writes the reading like this. */
         val isFullName: Boolean = spelling.reading.factors.singleOrNull()?.unit.let { unit ->
             unit != null && spelling.reading == UnitReading(unit) && key in setOf(unit.one, unit.many).map(::phraseKey)

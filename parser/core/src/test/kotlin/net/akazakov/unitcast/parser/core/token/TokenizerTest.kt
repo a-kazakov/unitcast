@@ -12,7 +12,8 @@ import org.junit.jupiter.api.Test
 class TokenizerTest {
     private val language = TinyLanguage()
     private val names = setOf("biggest", "log2")
-    private val tokenizer = Tokenizer(language.numberSyntax, language.ignoredEndings) { it in names }
+    private val tokenizer =
+        Tokenizer(language.numberSyntax, language.ignoredEndings, { it in names }, { it.lowercase() == "bl" })
 
     @Test
     fun `letters, digits and signs are separate tokens`() {
@@ -58,6 +59,14 @@ class TokenizerTest {
     fun `a separator before something else does not belong to the number`() {
         assertEquals("number(5) sign(,) word(q)", tokensOf("5, q"))
         assertEquals("number(5.) word(q)", tokensOf("5. q"))
+    }
+
+    @Test
+    fun `a dot directly after an abbreviation is part of it`() {
+        assertEquals("word(Bl) sign(.) number(500)", tokensOf("Bl.500"))
+        assertEquals("word(bl) sign(.) number(1.5)", tokensOf("bl. 1.5"))
+        assertEquals("word(bl) number(.5)", tokensOf("bl .5"))
+        assertEquals("word(q) number(.5)", tokensOf("q.5"))
     }
 
     @Test

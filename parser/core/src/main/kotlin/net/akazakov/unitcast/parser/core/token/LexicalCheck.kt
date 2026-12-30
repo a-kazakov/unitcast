@@ -28,7 +28,7 @@ internal class LexicalCheck(
             words.ends(start).firstOrNull { words.isKnown(start, it) }?.let { known.fill(true, start, it) }
         }
         val unknown = known.indices.firstOrNull {
-            !known[it] && tokens[it] is Token.Word && suffixes.suffixAt(it) == null
+            !known[it] && tokens[it] is Token.Word && !suffixes.isSuffix(it)
         }
         return unknown?.let {
             if (lexicon.isBeginning(tokens.key(it, tokens.size))) {

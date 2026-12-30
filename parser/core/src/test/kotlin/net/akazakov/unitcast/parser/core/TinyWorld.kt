@@ -28,6 +28,12 @@ internal object TinyWorld {
             .flatMap { unit -> listOf(unit.one, unit.many).map { UnitSpelling(it, UnitReading(unit)) } } +
             listOf(
                 UnitSpelling("¤", UnitReading(blip), writtenBefore = true),
+                UnitSpelling("Bl.", UnitReading(blip), writtenBefore = true),
+                UnitSpelling("BLP", UnitReading(blip)),
+                UnitSpelling("BLP", UnitReading(blip), writtenBefore = true, writtenAfter = false),
+                UnitSpelling("Z/", UnitReading(zork), caseSensitive = true, writtenBefore = true, writtenAfter = false),
+                UnitSpelling("z", UnitReading(blip)),
+                UnitSpelling("M", UnitReading(zork), caseSensitive = true),
                 UnitSpelling("heap of blips", UnitReading(UnitReading(blip).factors, count = BigDecimal(20))),
             ),
         duration = lapse,
