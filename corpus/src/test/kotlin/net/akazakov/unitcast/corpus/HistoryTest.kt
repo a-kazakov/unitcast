@@ -1,0 +1,119 @@
+package net.akazakov.unitcast.corpus
+
+import net.akazakov.unitcast.engine.Engine
+import net.akazakov.unitcast.engine.Options
+import net.akazakov.unitcast.engine.Request
+import net.akazakov.unitcast.engine.Response
+import net.akazakov.unitcast.language.english.enUs
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+
+/** Which units lead the answers of a user who has used some units more than others. */
+class HistoryTest {
+    private val engine = Engine()
+
+    @Test
+    fun `the unit of a calculation is the one of the query that the user uses most`() {
+        check(
+            """
+            20 EUR + 10 USD | | 29.38 EUR · 31.33 USD · 5,099.29 JPY
+            20 EUR + 10 USD | USD 2, EUR 1 | 31.33 USD · 29.38 EUR · 5,099.29 JPY
+            20 EUR + 10 USD | EUR 2, USD 1 | 29.38 EUR · 31.33 USD · 5,099.29 JPY
+            (20 EUR + 10 usd)/mo | | 29.38 EUR/mo · 31.33 USD/mo · 5,099.29 JPY/mo
+            (20 EUR + 10 usd)/mo | USD 2, EUR 1 | 31.33 USD/mo · 29.38 EUR/mo · 5,099.29 JPY/mo
+            (20 EUR + 10 usd)/mo | EUR 2, USD 1 | 29.38 EUR/mo · 31.33 USD/mo · 5,099.29 JPY/mo
+            (20 EUR + 10 usd)/mo over 3 months | | 88.13 EUR · 93.99 USD · 15,297.87 JPY
+            (20 EUR + 10 usd)/mo over 3 months | USD 2, EUR 1 | 93.99 USD · 88.13 EUR · 15,297.87 JPY
+            (20 EUR + 10 usd)/mo over 3 months | EUR 2, USD 1 | 88.13 EUR · 93.99 USD · 15,297.87 JPY
+            5 km + 3 mi | | 9.83 km · 6.11 mi
+            5 km + 3 mi | mile 2, kilometer 1 | 6.11 mi · 9.83 km
+            5 km + 3 mi | kilometer 2, mile 1 | 9.83 km · 6.11 mi
+            (5 km + 3 mi)/h | | 9.83 km/h · 6.11 mph
+            (5 km + 3 mi)/h | mile 2, kilometer 1 | 6.11 mph · 9.83 km/h
+            (5 km + 3 mi)/h | kilometer 2, mile 1 | 9.83 km/h · 6.11 mph
+            2.5 USD/h + 20 EUR/mo | EUR 1 | 1,732.22 EUR/mo · 2.37 EUR/h · 2.53 USD/h
+            1 acre + 500 m^2 | meter 1 | 4,546.86 m² · 1.12 acres
+            """,
+        )
+    }
+
+    @Test
+    fun `other units follow those of the query, the most used first`() {
+        check(
+            """
+            100 usd + 50 usd | | 150.00 USD · 140.64 EUR
+            100 usd + 50 usd | CHF 5, USD 1 | 150.00 USD · 129.90 CHF · 140.64 EUR
+            20 EUR + 10 USD | CHF 5, USD 1 | 31.33 USD · 29.38 EUR · 27.13 CHF
+            20 USD/mo | | 18.75 EUR/mo · 3,255.05 JPY/mo
+            20 USD/mo | CHF 5, EUR 1 | 17.32 CHF/mo · 18.75 EUR/mo · 3,255.05 JPY/mo
+            50 USD/h | day 2 | 1,200.00 USD/day · 46.88 EUR/h
+            20 g/person | ounce 1 | 0.71 oz/person
+            100 km/h | meter 1, second 1 | 27.78 m/s · 62.14 mph
+            """,
+        )
+    }
+
+    @Test
+    fun `a use of a compound unit counts for its parts`() {
+        check(
+            """
+            20 EUR + 10 USD | EUR 3, USD 2 | 29.38 EUR · 31.33 USD
+            20 EUR + 10 USD | EUR 3, USD 2, USD/month 2 | 31.33 USD · 29.38 EUR
+            20 USD/day | CHF/month 1 | 17.32 CHF/day · 608.74 USD/mo
+            1 kg | EUR/100 gram 1 | 1,000 g · 2.2 lb
+            300 km | USD/100 kilometer 1 | 186.41 mi · 984,251.97 ft
+            ${'$'}30/kg | EUR/100 gram 1 | 28.13 EUR/kg · 2.81 EUR/100 g
+            """,
+        )
+    }
+
+    @Test
+    fun `a unit that the query converts away, or that has an odd number, does not lead`() {
+        check(
+            """
+            0.5 btc at 60000 usd/btc | BTC 5, USD 1 | 30,000.00 USD · 0.613026 BTC
+            40 h/week at ${'$'}20/h | hour 5 | 800.00 USD/week · 4.76 USD/h
+            20 USD/mo | hour 9, CHF 1 | 17.32 CHF/mo · 18.75 EUR/mo
+            100 km/h | minute 9 | 62.14 mph · 54 kt
+            10 W * 3 h | day 9 | 30 Wh · 108 kJ
+            """,
+        )
+    }
+
+    @Test
+    fun `the parts of a unit do not change what a word means`() {
+        val pressure = uses("pound-force/inch^2 9")
+
+        assertEquals("5 pounds", answer("5 pounds", pressure, 1).parsed.text)
+    }
+
+    @Test
+    fun `the short symbols of a combined duration mean nothing else for somebody who uses its units`() {
+        val uses = uses("week 9, minute 9")
+
+        assertEquals("10 watts × 3 hours", answer("10 w * 3 h", uses, 1).parsed.text)
+        assertEquals("10 watts", answer("10w", uses, 1).parsed.text)
+        assertEquals("10 meters", answer("10 m", uses, 1).parsed.text)
+        assertEquals("1 week + 2 days", answer("1w2d", uses, 1).parsed.text)
+        assertEquals("13 minutes + 20 seconds", answer("13m20s", uses, 1).parsed.text)
+    }
+
+    /** Lines of a query, the uses of the user and the first answers. */
+    private fun check(table: String) {
+        val expected = table.trimIndent().trim().lines()
+        val actual = expected.map { line ->
+            val (query, uses, answers) = line.split("|").map { it.trim() }
+            val shown = answer(query, uses(uses), answers.split(" · ").size).answers.joinToString(" · ") { it.text }
+            listOf(query, uses, shown).joinToString(" | ").replace("|  |", "| |")
+        }
+        assertEquals(expected.joinToString("\n"), actual.joinToString("\n"))
+    }
+
+    private fun uses(text: String): Map<String, Double> = text.split(", ").filter { it.isNotEmpty() }
+        .associate { it.substringBeforeLast(' ') to it.substringAfterLast(' ').toDouble() }
+
+    private fun answer(query: String, uses: Map<String, Double>, count: Int): Response.Answered {
+        val options = Options(count, favourites = uses)
+        return engine.answer(Request(query, enUs, corpusNow, corpusZone, corpusRates, options)) as Response.Answered
+    }
+}

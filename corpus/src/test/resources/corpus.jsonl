@@ -170,7 +170,7 @@
 {"id": "05-34", "domain": "temperature", "query": "20 C into", "expect": "error", "error": "incomplete", "note": "conversion without a target"}
 {"id": "05-35", "domain": "temperature", "query": "20 C + 5 C", "expect": "ok", "parsed": "20 degrees Celsius + 5 degrees Celsius", "value": "25", "unit": "°C", "note": "the second term is a step on the same scale"}
 {"id": "05-36", "domain": "temperature", "query": "70 F + 10 F in C", "expect": "ok", "parsed": "70 degrees Fahrenheit + 10 degrees Fahrenheit → degrees Celsius", "value": "26.666666666666666667", "unit": "°C", "note": "the sum is 80 °F, converted once"}
-{"id": "05-37", "domain": "temperature", "query": "20 C * 2", "expect": "error", "error": "out_of_domain", "note": "a temperature cannot be multiplied"}
+{"id": "05-37", "domain": "temperature", "query": "20 C * 2", "expect": "ok", "parsed": "20 coulombs × 2", "value": "40", "unit": "C", "note": "a temperature cannot be multiplied, so C is coulombs"}
 {"id": "05-38", "domain": "temperature", "query": "-300 C in F", "expect": "error", "error": "out_of_domain", "note": "below absolute zero"}
 {"id": "05-39", "domain": "temperature", "query": "-1 K in C", "expect": "error", "error": "out_of_domain", "note": "kelvins do not go below zero"}
 {"id": "06-01", "domain": "speed", "query": "60 mph in km/h", "expect": "ok", "parsed": "60 miles/hour → kilometers/hour", "value": "96.56064", "unit": "km/h", "note": "mph is a compound unit in one word"}
@@ -1630,7 +1630,7 @@
 {"id": "51-33", "domain": "astronomy units", "query": "how many AU in a parsec", "expect": "error", "error": "unknown_word", "note": "question words are extra words"}
 {"id": "51-34", "domain": "astronomy units", "query": "2(3 AU + 1 ly)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "51-35", "domain": "astronomy units", "query": "1..5 AU in km", "expect": "error", "error": "invalid_number", "note": "two decimal points in a row"}
-{"id": "51-36", "domain": "astronomy units", "query": "4 ly in", "expect": "error", "error": "incomplete", "note": "target is missing"}
+{"id": "51-36", "domain": "astronomy units", "query": "4 ly in", "expect": "ok", "parsed": "4 light-years → inches", "value": "1489878814579653543.307086614173", "unit": "in", "note": "in ends the query and fits, so it is the unit"}
 {"id": "51-37", "domain": "astronomy units", "query": "1 AU at 0 km/s", "expect": "error", "error": "division_by_zero", "note": "at divides by a zero speed"}
 {"id": "51-38", "domain": "astronomy units", "query": "1 AU + * 2 AU", "expect": "error", "error": "syntax", "note": "two operators in a row"}
 {"id": "51-39", "domain": "astronomy units", "query": "sqrt(-4 AU^2)", "expect": "error", "error": "out_of_domain", "note": "square root of a negative area"}
@@ -2466,7 +2466,7 @@
 {"id": "78-08", "domain": "unfinished", "query": "2^", "expect": "error", "error": "incomplete", "note": "power without an exponent"}
 {"id": "78-09", "domain": "unfinished", "query": "5 km to", "expect": "error", "error": "incomplete", "note": "conversion without a target"}
 {"id": "78-10", "domain": "unfinished", "query": "5 km into", "expect": "error", "error": "incomplete", "note": "into without a target"}
-{"id": "78-11", "domain": "unfinished", "query": "5 in in", "expect": "error", "error": "incomplete", "note": "5 inches converted to nothing yet"}
+{"id": "78-11", "domain": "unfinished", "query": "5 in in", "expect": "ok", "parsed": "5 inches → inches", "value": "5", "unit": "in", "note": "in ends the query and fits, so it is the unit"}
 {"id": "78-12", "domain": "unfinished", "query": "20% of", "expect": "error", "error": "incomplete", "note": "share of nothing yet"}
 {"id": "78-13", "domain": "unfinished", "query": "20% off", "expect": "error", "error": "incomplete", "note": "discount without a price"}
 {"id": "78-14", "domain": "unfinished", "query": "60 miles per", "expect": "error", "error": "incomplete", "note": "per without a unit"}

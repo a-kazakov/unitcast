@@ -1,8 +1,11 @@
 package net.akazakov.unitcast.converter
 
 import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
+import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.dimension
 import net.akazakov.unitcast.units.key
@@ -11,7 +14,31 @@ import net.akazakov.unitcast.units.key
 internal class Candidate(val unit: UnitExpression) {
     val key: String = unit.key()
     val dimension: Dimension = unit.dimension()
-    val isCurrency: Boolean get() = unit.factors.any { UnitData.definitionOf(it.unit).scale.currency != null }
+
+    /** The units that it consists of, without their exponents. */
+    val factorUnits: List<CatalogUnit> = unit.factors.map { it.unit }
+
+    /** Their ids. A price for 100 g is one in grams: nobody measures anything else in units of 100 g. */
+    val parts: Set<String> = factorUnits.map { it.single.id }.toSet()
+
+    /** Whether it is one unit, or a power of one. */
+    val isSingle: Boolean get() = unit.factors.size == 1
+
+    constructor(unit: CatalogUnit) : this(UnitExpression(listOf(UnitFactor(unit, 1, Span(0, 0)))))
+
+    /** Whether both have as many units above the line and as many below it. */
+    fun isBuiltLike(other: Candidate): Boolean =
+        unit.factors.map { it.exponent > 0 }.sorted() == other.unit.factors.map { it.exponent > 0 }.sorted()
+
+    /** Whether the symbols of the two factors of a [product] are the symbol of this unit. */
+    fun isWrittenLike(product: Candidate): Boolean {
+        val symbols = product.unit.factors.filter { it.exponent == 1 }.map { symbolOf(it.unit) }
+        val symbol = symbolOf(factorUnits.first())
+        return symbols.size == 2 && product.unit.factors.size == 2 && dimension == product.dimension &&
+            (symbols.joinToString("") == symbol || symbols.reversed().joinToString("") == symbol)
+    }
+
+    private fun symbolOf(unit: CatalogUnit): String = UnitData.definitionOf(unit).symbol.one
 }
 
 /** Units for the same kind of thing in [columns]: metric, US and other ones. */
@@ -27,6 +54,17 @@ internal class Family(
     val members: List<Candidate> = columns.flatten()
 
     fun columnOf(key: String?): Int = columns.indexOfFirst { column -> column.any { it.key == key } }
+
+    /**
+     * Whether people read this [unit]. A product or a quotient of units is only a step on the way if the family has
+     * names for such amounts, but no unit that is built like it: C is read and not A·s, but m/min is, like km/h.
+     */
+    fun isReadable(unit: Candidate): Boolean =
+        unit.isSingle || members.none { it.isSingle } || members.any { it.isBuiltLike(unit) }
+
+    /** The member with a name that is written like the product [unit], as Ah is like A·h, or else the unit itself. */
+    fun namedLike(unit: Candidate): Candidate =
+        members.find { it.isSingle && !unit.isSingle && it.isWrittenLike(unit) } ?: unit
 }
 
 /** The keys of the units that people in this [region] start with, best first. */
@@ -59,8 +97,8 @@ internal object Families {
             regions to units
         }
 
-    /** The currencies that stand for another one in a compound unit. */
-    val money: List<Candidate> = all.first { family -> family.members.any { it.isCurrency } }.members
+    /** The units that are useful whatever the numbers look like, also in a compound unit. */
+    val fixed: List<CatalogUnit> = all.filter { it.isFixed }.flatMap { it.members }.flatMap { it.factorUnits }
     val time: Family = all.first { family -> family.members.any { it.dimension == UnitData.catalog.duration } }
 
     /** The family for a [unit], which may be unknown, of this [dimension]. The file explains the choice. */
@@ -77,6 +115,13 @@ internal object Families {
      */
     fun contains(family: Family?, unit: Candidate): Boolean = (family?.columnOf(unit.key) ?: -1) >= 0 ||
         (!unit.dimension.isNone && of(unit, unit.dimension) === family)
+
+    /** Whether amounts in units like the one with this [id] are useful whatever the numbers look like. */
+    fun isFixed(id: String): Boolean = UnitData.unit(id).let { of(Candidate(it), it.dimension) }?.isFixed == true
+
+    /** Whether people use both units for the same kind of thing. */
+    fun areAlike(one: CatalogUnit, other: CatalogUnit): Boolean =
+        one.dimension == other.dimension && contains(of(Candidate(one), one.dimension), Candidate(other))
 
     private fun Family.hasShapeOf(unit: Candidate?): Boolean = members.any { member ->
         member.unit.factors.size == unit?.unit?.factors?.size &&

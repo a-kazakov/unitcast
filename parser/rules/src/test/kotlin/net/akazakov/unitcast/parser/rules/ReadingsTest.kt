@@ -36,6 +36,28 @@ class ReadingsTest {
     }
 
     @Test
+    fun `a point on a scale has no multiples, so another reading is taken`() {
+        assertMeanings(
+            "8 swig" to "8 swelters",
+            "8 swig + 3 swig" to "8 swelters + 3 swelters",
+            "8 swig/zork * 3 zorks" to "8 swelters/zork × 3 zorks",
+            "8 swig * 2" to "8 fizzles × 2",
+            "8 swig / 2 zorks" to "8 fizzles ÷ 2 zorks",
+            "2 blips * 8 swig" to "2 blips × 8 fizzles",
+            "(8 swig)^2" to "(8 fizzles)^2",
+            "squareroot((8 swig)^2)" to "squareroot((8 fizzles)^2)",
+            "8 swig + 10%" to "8 fizzles + 10% × 8 fizzles",
+        )
+        assertFailures(
+            Reason.IncompatibleUnits,
+            "8 swelters * 2" to "8 swelters * 2",
+            "squareroot(8 swelters)" to "squareroot(8 swelters)",
+            "-(8 swelters + 3 swelters)" to "-(8 swelters + 3 swelters)",
+        )
+        assertEquals(emptyList<String>(), ambiguousWordsIn("8 swig * 2"))
+    }
+
+    @Test
     fun `the error is that of the first reading`() {
         assertFailures(Reason.IncompatibleUnits, "8 dax in blips" to "8 dax in blips")
     }

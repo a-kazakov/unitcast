@@ -4,7 +4,6 @@ import net.akazakov.unitcast.engine.Engine
 import net.akazakov.unitcast.engine.Options
 import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.Response
-import net.akazakov.unitcast.engine.UnitWord
 import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
@@ -54,8 +53,8 @@ class PreferencesTest {
         val failures = answered.map { it.first }.distinct().flatMap { query ->
             val before = answer(query)?.answers.orEmpty()
             val request = request(query, emptyList())
-            val words = before.mapNotNull { it.key }.distinct().mapNotNull(::wordOf)
-            engine.targetsAmong(words.asSequence(), request).toList().mapNotNull { word ->
+            val keys = before.mapNotNull { it.key }.distinct()
+            engine.targetsAmong(keys.asSequence(), request).toList().mapNotNull { word ->
                 offered++
                 val after = answer("$query ${word.text}")?.answers.orEmpty().map { it.key to it.number }
                 val expected = before.first { it.key == word.key }.let { it.key to it.number }
@@ -65,10 +64,6 @@ class PreferencesTest {
         assertEquals(emptyList<String>(), failures)
         assertTrue(offered > 1_000, "$offered")
     }
-
-    private val words = HashMap<String, UnitWord?>()
-
-    private fun wordOf(key: String): UnitWord? = words.getOrPut(key) { engine.wordFor(key, request("", emptyList())) }
 
     @Test
     fun `a parsed line keeps its meaning whatever the user prefers`() {
@@ -112,5 +107,9 @@ class PreferencesTest {
         engine.answer(request(text, favourites)) as? Response.Answered
 
     private fun request(text: String, favourites: List<String>) =
-        Request(text, enUs, corpusNow, corpusZone, corpusRates, Options(5, favourites = favourites))
+        Request(text, enUs, corpusNow, corpusZone, corpusRates, Options(5, favourites = usesOf(favourites)))
 }
+
+/** The history of a user who uses these [units], the first one most. */
+internal fun usesOf(units: List<String>): Map<String, Double> =
+    units.withIndex().associate { (index, unit) -> unit to (units.size - index).toDouble() }

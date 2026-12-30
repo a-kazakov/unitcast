@@ -106,6 +106,8 @@ class UnitcastViewModelTest {
         }
     }
 
+    private fun UnitcastViewModel.answers() = state.value.result?.answers.orEmpty()
+
     private fun UnitcastViewModel.answerIn(unit: String) = state.value.result?.answers?.single { it.key == unit }?.text
 
     private fun UnitcastViewModel.parsed() = state.value.result?.parsed?.text
@@ -121,9 +123,9 @@ class UnitcastViewModelTest {
         val data = userData()
         val model = realModel(data)
         type(model, "5 lb + 5 lb in kg")
-        assertEquals("a pause does not count", emptyList<String>(), data.favourites.first())
+        assertEquals("a pause does not count", emptyList<String>(), data.favourites.first().keys.toList())
         model.onDone()
-        assertEquals(setOf("pound", "kilogram"), data.favourites.first().toSet())
+        assertEquals(setOf("pound", "kilogram"), data.favourites.first().keys)
         repeat(3) { model.onDone() }
         repeat(3) { model.onStop() }
         // Two uses are more than one, however often the user pressed Enter.
@@ -132,7 +134,7 @@ class UnitcastViewModelTest {
             model.onTextChange(it)
             model.onStop()
         }
-        assertEquals("mile", data.favourites.first().first())
+        assertEquals("mile", data.favourites.first().keys.first())
     }
 
     @Test
@@ -142,12 +144,12 @@ class UnitcastViewModelTest {
         val model = realModel(data, saved)
         model.onTextChange("5 km")
         model.onStop()
-        assertEquals(listOf("kilometer"), data.favourites.first())
+        assertEquals(listOf("kilometer"), data.favourites.first().keys.toList())
         val restored = realModel(data, saved.copy())
         restored.onTextChange("5 km")
         restored.onTextChange("5 kg")
         restored.onStop()
-        assertEquals(listOf("kilogram"), data.favourites.first())
+        assertEquals(listOf("kilogram"), data.favourites.first().keys.toList())
     }
 
     @Test
@@ -159,7 +161,7 @@ class UnitcastViewModelTest {
         // The clear button.
         model.record()
         model.onTextChange("")
-        assertEquals(setOf("kilometer", "foot"), data.favourites.first().toSet())
+        assertEquals(setOf("kilometer", "foot"), data.favourites.first().keys)
         assertEquals("the row is up to date", setOf("km", "ft"), model.units().take(2).toSet())
     }
 
@@ -180,7 +182,7 @@ class UnitcastViewModelTest {
         restored.onTextChange("")
         restored.onStop()
         assertEquals(emptyList<String>(), restored.texts())
-        assertEquals(emptyList<String>(), data.favourites.first())
+        assertEquals(emptyMap<String, Double>(), data.favourites.first())
     }
 
     @Test
@@ -192,7 +194,7 @@ class UnitcastViewModelTest {
         advanceTimeBy(2 * RECORD_MILLIS)
         model.onStop()
         assertEquals(listOf("1 lb in g"), model.texts())
-        assertEquals(setOf("pound", "gram"), data.favourites.first().toSet())
+        assertEquals(setOf("pound", "gram"), data.favourites.first().keys)
     }
 
     @Test
@@ -203,7 +205,7 @@ class UnitcastViewModelTest {
         model.onCopy(checkNotNull(model.state.value.result).answers.first())
         model.onStop()
         assertEquals(listOf("1 lb in kg"), model.texts())
-        assertEquals(setOf("pound", "kilogram"), data.favourites.first().toSet())
+        assertEquals(setOf("pound", "kilogram"), data.favourites.first().keys)
     }
 
     /** As the screen does. */
@@ -213,7 +215,7 @@ class UnitcastViewModelTest {
         onTextChange("1 lb in kg")
     }
 
-    private fun UnitcastViewModel.units() = state.value.units.orEmpty().map { it.label }
+    private fun UnitcastViewModel.units() = state.value.units.orEmpty().map { it.text }
 
     @Test
     fun `the default reading is the one with the highest score`() = runTest(dispatcher) {
@@ -245,9 +247,9 @@ class UnitcastViewModelTest {
         val model = realModel(data)
         model.onTextChange("8 oz")
         model.onDone()
-        assertEquals(listOf("ounce"), data.favourites.first())
+        assertEquals(listOf("ounce"), data.favourites.first().keys.toList())
         model.choose("US fluid ounces")
-        assertEquals(listOf("fluid-ounce"), data.favourites.first())
+        assertEquals(listOf("fluid-ounce"), data.favourites.first().keys.toList())
     }
 
     @Test
@@ -265,6 +267,29 @@ class UnitcastViewModelTest {
         model.onOpen(entry)
         model.onTextChange("8 oz")
         assertEquals("8 ounces", model.parsed())
+    }
+
+    @Test
+    fun `a copied duration in several units is a use of each of them`() = runTest(dispatcher) {
+        val data = userData()
+        val model = realModel(data)
+        model.onTextChange("800 s")
+        model.onCopy(model.answers().single { it.text == "13m20s" })
+        model.onStop()
+        assertEquals(setOf("minute", "second"), data.favourites.first().keys)
+    }
+
+    @Test
+    fun `a charge is in coulombs whatever the user has used`() = runTest(dispatcher) {
+        val everyday = listOf("USD", "CAD", "kilometer", "celsius", "second", "ampere", "ampere*second")
+        for (used in listOf(emptyList(), everyday)) {
+            val data = userData("used ${used.size}")
+            used.forEach { data.count(setOf(it)) }
+            val model = realModel(data)
+            model.onTextChange("1s * 3a")
+            assertEquals("3 C", model.answers().first().text)
+            assertEquals(null, model.answers().find { it.key == "ampere*second" })
+        }
     }
 
     @Test

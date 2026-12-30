@@ -26,10 +26,10 @@ public class Options(
     /** Readings of ambiguous words that the user has picked for this text. */
     public val choices: List<ReadingChoice> = emptyList(),
     /**
-     * Keys of the units that the user likes, best first. They go first among the answers and among the readings of an
-     * ambiguous word. Unknown ones are ignored.
+     * Keys of the units that the user uses, and how much; every score is above zero. The highest go first among the
+     * answers and among the readings of an ambiguous word. Unknown ones are ignored.
      */
-    public val favourites: List<String> = emptyList(),
+    public val favourites: Map<String, Double> = emptyMap(),
     /** Readings that this text showed the user earlier. Those that fit go before the favourites. */
     public val readings: List<UnitReading> = emptyList(),
 ) {

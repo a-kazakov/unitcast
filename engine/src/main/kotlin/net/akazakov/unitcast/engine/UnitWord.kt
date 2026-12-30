@@ -4,8 +4,6 @@ package net.akazakov.unitcast.engine
 public class UnitWord(
     /** Identifies the unit, like [ShownAnswer.key]. */
     public val key: String,
-    /** The short name. */
-    public val label: String,
-    /** What to type: the short name, or the full one if the short one means another unit to this user. */
+    /** What to show and to type: the short name, or a longer one where the short one would mean something else. */
     public val text: String,
 )

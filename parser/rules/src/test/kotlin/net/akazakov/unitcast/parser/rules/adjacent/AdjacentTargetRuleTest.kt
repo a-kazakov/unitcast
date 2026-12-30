@@ -35,6 +35,17 @@ class AdjacentTargetRuleTest {
     }
 
     @Test
+    fun `a word for a conversion is a unit if it ends the query and fits`() {
+        assertMeanings(
+            "5 bloops in" to "5 bloops → blips",
+            "5 bloops + 3 blips in" to "5 bloops + 3 blips → blips",
+            "5 bloops in blorps" to "5 bloops → blorps",
+            "5 bloops 3 in" to "5 bloops + 3 blips",
+        )
+        assertFailures(Reason.Incomplete, "5 zorks in" to "in", "5 bloops to" to "to")
+    }
+
+    @Test
     fun `a unit of another dimension is no target`() {
         assertFailures(
             Reason.Syntax,

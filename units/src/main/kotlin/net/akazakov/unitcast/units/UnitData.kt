@@ -41,7 +41,7 @@ public object UnitData {
     public val parts: List<Pair<CatalogUnit, String>> = file.parts.map { (id, symbol) -> unit(id) to symbol }
 
     /** Every unit in the order of the files. */
-    internal val definitions: Collection<UnitDefinition> get() = built.definitions.values
+    public val definitions: Collection<UnitDefinition> get() = built.definitions.values
 
     internal val spellings get() = built.spellings
 

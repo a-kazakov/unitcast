@@ -7,6 +7,7 @@ import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.rule.hasMultiples
 import net.akazakov.unitcast.parser.core.rule.incompatible
 import net.akazakov.unitcast.parser.core.rule.power
 import net.akazakov.unitcast.parser.core.tree.Binary
@@ -51,7 +52,11 @@ internal class FunctionCalls(
                 arguments.all { it.dimension.isNone }
             }
 
-            is Signature.Root -> if (first.isPlain) ValueType.Number else first.power(Fraction.of(1, signature.degree))
+            is Signature.Root -> when {
+                first.isPlain -> ValueType.Number
+                first.hasMultiples -> first.power(Fraction.of(1, signature.degree))
+                else -> null
+            }
 
             is Signature.SameDimension -> commonType(arguments).takeIf {
                 arguments.all { it.dimension == first.dimension }

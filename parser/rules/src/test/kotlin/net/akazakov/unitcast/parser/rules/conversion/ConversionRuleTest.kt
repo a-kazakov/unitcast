@@ -129,8 +129,8 @@ class ConversionRuleTest {
     fun `nothing after the word`() {
         assertFailures(
             Reason.Incomplete,
-            "5 bloops in" to "in",
-            "5 in in" to "in",
+            "5 zorks in" to "in",
+            "5 bloops to" to "to",
             "5 bloops →" to "→",
         )
     }

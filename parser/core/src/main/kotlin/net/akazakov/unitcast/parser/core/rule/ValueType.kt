@@ -21,6 +21,8 @@ public class ValueType internal constructor(
     public val denominators: List<Dimension> = emptyList(),
     /** The quotient that a single unit implies although it is not written as one. */
     public val impliedRate: RateShape? = null,
+    /** Whether this is a point on a scale whose zero is arbitrary. It has no multiples and no powers. */
+    internal val hasArbitraryZero: Boolean = false,
 ) {
     private val hash = listOf(kind, dimension, numerators, denominators).hashCode()
 
@@ -41,7 +43,8 @@ public class ValueType internal constructor(
     override fun equals(other: Any?): Boolean = this === other ||
         (other is ValueType && hash == other.hash && hasSameAmountAs(other) && hasSameRateAs(other))
 
-    private fun hasSameAmountAs(other: ValueType): Boolean = kind == other.kind && dimension == other.dimension
+    private fun hasSameAmountAs(other: ValueType): Boolean =
+        kind == other.kind && dimension == other.dimension && hasArbitraryZero == other.hasArbitraryZero
 
     private fun hasSameRateAs(other: ValueType): Boolean =
         numerators == other.numerators && denominators == other.denominators && impliedRate == other.impliedRate
@@ -98,13 +101,14 @@ internal fun UnitExpression.valueType(): ValueType {
         }
         dimension *= factor.unit.dimension.power(Fraction.of(factor.exponent))
     }
-    val implied = factors.singleOrNull()?.takeIf { it.exponent == 1 }?.unit?.rate?.takeIf { !it.written }
+    val single = factors.singleOrNull()?.takeIf { it.exponent == 1 }?.unit
     return ValueType(
         kind = ValueType.Kind.Quantity,
         dimension = dimension,
         numerators = numerators.inFixedOrder(),
         denominators = denominators.inFixedOrder(),
-        impliedRate = implied,
+        impliedRate = single?.rate?.takeIf { !it.written },
+        hasArbitraryZero = single?.hasArbitraryZero == true,
     )
 }
 

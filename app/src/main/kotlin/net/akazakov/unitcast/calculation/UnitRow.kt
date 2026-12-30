@@ -14,7 +14,7 @@ private val numberAtEnd = Regex("""\d[.,]?\s*$""")
 /**
  * The units of [known], best first, that may follow the text of the [request], or `null` if the text does not tell:
  * then the row should stay as it is. More digits never change the row. After an amount, the units of its answers follow
- * the known ones, and only those are there that convert it. [wordOf] says how to type a unit.
+ * the known ones, and only those are there that convert it. [wordOf] says how to type a unit after a number.
  */
 internal fun Engine.unitsAfter(
     request: Request,
@@ -25,7 +25,7 @@ internal fun Engine.unitsAfter(
     val words = when {
         response is Response.Answered && response.answers.first().kind != Kind.Number -> {
             val units = (known + response.answers.mapNotNull { it.key }).distinct().filter(response::convertsTo)
-            targetsAmong(units.asSequence().mapNotNull(wordOf), request)
+            targetsAmong(units.asSequence(), request)
         }
 
         response is Response.Answered || request.text.isBlank() || numberAtEnd.containsMatchIn(request.text) ->

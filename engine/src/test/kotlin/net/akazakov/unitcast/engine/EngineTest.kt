@@ -23,6 +23,10 @@ private val rates =
 
 private val defaultNow = Instant.parse("2026-12-30T05:36:00Z")
 
+/** The history of a user who uses these [units], the first one most. */
+private fun usesOf(vararg units: String): Map<String, Double> =
+    units.withIndex().associate { (index, unit) -> unit to (units.size - index).toDouble() }
+
 class EngineTest {
     private val engine = Engine()
 
@@ -60,7 +64,7 @@ class EngineTest {
     @Test
     fun `the number of answers and the favourites are up to the caller`() {
         assertEquals(1, answered("5 km", Options(1)).answers.size)
-        assertEquals("500,000 cm", answered("5 km", Options(3, favourites = listOf("centimeter"))).answers.first().text)
+        assertEquals("500,000 cm", answered("5 km", Options(3, favourites = usesOf("centimeter"))).answers.first().text)
     }
 
     @Test
@@ -183,8 +187,8 @@ class EngineTest {
 
     @Test
     fun `favourites decide between the readings that fit, and unknown ones are ignored`() {
-        val nautical = Options(5, favourites = listOf("no-such-unit", "nautical-mile", "nanometer"))
-        val tiny = Options(5, favourites = listOf("nanometer", "nautical-mile"))
+        val nautical = Options(5, favourites = usesOf("no-such-unit", "nautical-mile", "nanometer"))
+        val tiny = Options(5, favourites = usesOf("nanometer", "nautical-mile"))
 
         assertEquals("20 nanometers", answered("20 nm").parsed.text)
         assertEquals("20 nautical miles", answered("20 nm", nautical).parsed.text)
@@ -194,7 +198,7 @@ class EngineTest {
 
     @Test
     fun `the units of the query are stronger than favourites`() {
-        val fluid = Options(5, favourites = listOf("fluid-ounce"))
+        val fluid = Options(5, favourites = usesOf("fluid-ounce"))
 
         assertEquals("8 US fluid ounces", answered("8 oz", fluid).parsed.text)
         assertEquals("8 ounces → grams", answered("8 oz in g", fluid).parsed.text)
@@ -203,7 +207,7 @@ class EngineTest {
     @Test
     fun `a unit without a numerator is a unit too`() {
         val used = answered("(20 EUR + 10 USD)/mo").units
-        val options = Options(5, favourites = used)
+        val options = Options(5, favourites = usesOf(*used.toTypedArray()))
 
         assertTrue("/month" in used, "$used")
         assertFalse(answered("5 km", options).convertsTo("/month"))
@@ -213,8 +217,8 @@ class EngineTest {
 
     @Test
     fun `a ratio is no angle`() {
-        val hoursADay = answered("1 year * 2 h/day in hours").units
-        val answers = answered("90 degrees", Options(5, favourites = hoursADay + "hour/day")).answers
+        val used = answered("1 year * 2 h/day in hours").units + "hour/day"
+        val answers = answered("90 degrees", Options(5, favourites = usesOf(*used.toTypedArray()))).answers
 
         assertFalse(answers.any { "/" in it.unit }, "$answers")
     }
@@ -240,10 +244,11 @@ class EngineTest {
     @Test
     fun `a unit is typed by its short name unless that means another one`() {
         fun word(key: String, vararg favourites: String) =
-            engine.wordFor(key, request("", Options(1, favourites = favourites.toList())))?.let { it.label to it.text }
+            engine.wordFor(key, request("", Options(1, favourites = usesOf(*favourites))))?.text
 
         listOf(
             "CAD" to "CAD",
+            "inch" to "in",
             "mile" to "mi",
             "kilometer" to "km",
             "pound" to "lb",
@@ -251,9 +256,9 @@ class EngineTest {
             "mile/hour" to "mph",
             "meter^2" to "m²",
             "USD/hour" to "USD/h",
-        ).forEach { (key, name) -> assertEquals(name to name, word(key)) }
-        assertEquals("nm" to "nm", word("nanometer"))
-        assertEquals("nm" to "nanometers", word("nanometer", "nautical-mile", "nanometer"))
+        ).forEach { (key, name) -> assertEquals(name, word(key)) }
+        assertEquals("nm", word("nanometer"))
+        assertEquals("nanometers", word("nanometer", "nautical-mile", "nanometer"))
         assertEquals(null, word("no-such-unit"))
     }
 
@@ -262,9 +267,22 @@ class EngineTest {
         val amounts = listOf("5 ft" to "inch", "20 USD" to "CAD", "20 lb" to "ounce", "3 h" to "minute") +
             listOf("20 mph" to "kilometer/hour", "50 CAD/h" to "USD/hour", "20 °C" to "fahrenheit")
         amounts.forEach { (amount, key) ->
-            val word = checkNotNull(engine.wordFor(key, request("", Options(1))))
+            val word = engine.targetsAmong(sequenceOf(key), request(amount, Options(1))).single()
             assertTrue(answered(amount).convertsTo(key), amount)
             assertEquals(listOf(key), answered("$amount ${word.text}").answers.map { it.key }, "$amount ${word.text}")
+        }
+    }
+
+    @Test
+    fun `a word with two roles is the unit if it ends the query and fits`() {
+        listOf(
+            "5 ft in" to "5 feet → inches",
+            "2 m in" to "2 meters → inches",
+            "5 ft 3 in in" to "5 feet + 3 inches → inches",
+            "5 ft in cm" to "5 feet → centimeters",
+        ).forEach { (query, line) -> assertEquals(line, answered(query).parsed.text) }
+        listOf("5 kg in", "10 pounds in", "40 Nm in").forEach {
+            assertEquals(Reason.Incomplete, (answer(it) as Response.NotUnderstood).error.reason, it)
         }
     }
 

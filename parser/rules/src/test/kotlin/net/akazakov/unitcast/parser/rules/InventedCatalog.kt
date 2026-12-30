@@ -14,6 +14,7 @@ import java.math.BigDecimal
 private val stretch = Dimension.of(BaseDimension("stretch"))
 private val lapse = Dimension.of(BaseDimension("lapse"))
 private val bulk = Dimension.of(BaseDimension("bulk"))
+private val glow = Dimension.of(BaseDimension("glow"))
 private val worth = Dimension.of(BaseDimension("worth"))
 private val buzz = Dimension.of(BaseDimension("buzz"))
 private val space = stretch.power(Fraction.of(3))
@@ -43,11 +44,13 @@ private val guzzle =
         1,
         RateShape(space, stretch, written = true),
     )
+private val swelter =
+    CatalogUnit("swelter", "swelter", "swelters", glow, sizeRank = 1, hasArbitraryZero = true)
 private val whirl = CatalogUnit("whirl", "whirl", "whirls", Dimension.None, sizeRank = 1)
 
 private val units =
     listOf(blip, bloop, blorp, zorkling, zorklet, zork, glim, heavyDax, dollop, wetDax) +
-        listOf(frob, frobling, dreck, dreckling, fizzle, hum, guzzle, whirl)
+        listOf(frob, frobling, dreck, dreckling, fizzle, hum, guzzle, whirl, swelter)
 
 /**
  * Made-up units, one for each situation that a rule has to tell apart:
@@ -60,7 +63,8 @@ private val units =
  * - `zz` is a glim first and a zork second;
  * - `¤` is written before a number, and a gribble is a thousand of them;
  * - a warble is written as a quotient of units, a hum only implies one, a guzzle has one in its name;
- * - the whirl has no dimension.
+ * - the whirl has no dimension;
+ * - the zero of the swelter is arbitrary, and `swig` is a swelter first and a fizzle second.
  */
 internal val inventedCatalog: UnitCatalog = UnitCatalog(
     spellings = units.flatMap { unit -> setOf(unit.one, unit.many).map { UnitSpelling(it, UnitReading(unit)) } } +
@@ -77,6 +81,8 @@ internal val inventedCatalog: UnitCatalog = UnitCatalog(
             UnitSpelling("daxy", UnitReading(wetDax), regions = setOf("WW")),
             UnitSpelling("¤", UnitReading(frob), writtenBefore = true),
             UnitSpelling("gribble", UnitReading(listOf(TemplateFactor(frob, 1)), count = BigDecimal(1000))),
+            UnitSpelling("swig", UnitReading(swelter)),
+            UnitSpelling("swig", UnitReading(fizzle)),
             UnitSpelling("warble", UnitReading(listOf(TemplateFactor(blip, 1), TemplateFactor(zork, -1)))),
         ),
     clock = zork,

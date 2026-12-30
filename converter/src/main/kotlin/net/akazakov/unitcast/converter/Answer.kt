@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.converter
 
 import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import java.time.Instant
@@ -12,7 +13,7 @@ public sealed interface Answer {
 
     /** The sum of whole numbers of several units, the largest first; the last number may have a fraction. */
     public class Combined(public val isNegative: Boolean, public val parts: List<Part>) : Answer {
-        public class Part(public val number: Fraction, public val symbol: String)
+        public class Part(public val number: Fraction, public val unit: CatalogUnit, public val symbol: String)
     }
 
     public class Number(public val value: Fraction) : Answer
@@ -40,8 +41,10 @@ public sealed interface Answer {
 public class AnswerRequest(
     /** The largest number of answers, at least 1. */
     public val count: Int,
-    /** Keys of the units that the user likes, best first. All of them exist. */
-    public val favourites: List<String>,
+    /** Keys of the units that the user uses, and how much. All of them exist, and all scores are above zero. */
+    public val favourites: Map<String, Double>,
+    /** The units of the query in its order. */
+    public val written: List<UnitExpression>,
     public val now: Instant,
     /** The time zone of the user. */
     public val here: NamedZone,

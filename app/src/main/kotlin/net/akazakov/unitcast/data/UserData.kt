@@ -49,8 +49,8 @@ class UserData(
     val history: StateFlow<List<HistoryEntry>> =
         store.data.map { readHistory(it[HISTORY]) }.stateIn(scope, SharingStarted.Eagerly, emptyList())
 
-    /** Keys of the units that the user has lately used, the most frequent first. The first list waits for the disk. */
-    val favourites: Flow<List<String>> =
+    /** The scores of the units that the user has lately used, the highest first. The first map waits for the disk. */
+    val favourites: Flow<Map<String, Double>> =
         store.data.map { UnitScores.decoded(it[UNITS]).ranked() }.distinctUntilChanged()
             .shareIn(scope, SharingStarted.Eagerly, replay = 1)
 

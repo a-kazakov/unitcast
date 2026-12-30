@@ -4,6 +4,7 @@ import net.akazakov.unitcast.converter.startingUnits
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.ui.calculated
 import net.akazakov.unitcast.ui.unitsAt
+import net.akazakov.unitcast.ui.usesOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -13,7 +14,7 @@ import java.util.Locale
 /** What the buttons offer in each state of the text. */
 class UnitRowTest {
     private fun after(text: String) =
-        calculated(text, favourites = listOf("CHF", "nautical-mile")).units?.map { it.key }
+        calculated(text, favourites = usesOf("CHF", "nautical-mile")).units?.map { it.key }
 
     @Test
     fun `where a unit is expected the row has the best units, the same for all digits`() {
