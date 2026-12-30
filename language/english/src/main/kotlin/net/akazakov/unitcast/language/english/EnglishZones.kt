@@ -6,57 +6,68 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 import kotlin.math.abs
 
-/** English names of time zones: the usual abbreviations, countries, and the cities of the time zone database. */
+/** English names of time zones: the curated ones, the places of the data file, and the time zone database. */
 internal object EnglishZones : ZoneNames {
     private val regions = setOf("Africa", "America", "Asia", "Atlantic", "Australia", "Europe", "Pacific")
 
     /** The holiday is more common than the island; the island has an entry of its own. */
     private const val NOT_A_PLACE = "Easter"
 
-    private val zones: List<ZoneId> = ZoneId.getAvailableZoneIds().sorted().map(ZoneId::of)
-
-    private val cities: List<Pair<String, NamedZone>> =
-        zones.filter { it.id.substringBefore('/') in regions }
-            .map { it to it.id.substringAfterLast('/').replace('_', ' ') }
-            .filter { (_, name) -> name != NOT_A_PLACE }
-            .map { (zone, name) -> name to NamedZone(zone, name) }
-
-    private val named: List<Pair<String, NamedZone>> =
+    private val curated: List<Pair<String, NamedZone>> =
         curatedZones.flatMap { place ->
             val zone = NamedZone(ZoneId.of(place.zone), place.name)
-            place.names.map { it to zone }
+            place.names.map { it.lowercase() to zone }
         }
 
-    /** The first entry for a phrase counts, so the curated names win over the names of cities. */
-    private val byPhrase: Map<String, NamedZone> =
-        HashMap<String, NamedZone>().apply {
-            for ((phrase, zone) in named + cities) putIfAbsent(phrase.lowercase(), zone)
-        }
+    private val byPhrase: Map<String, NamedZone> = curated.toMap()
 
-    private val byId: Map<ZoneId, NamedZone> =
-        HashMap<ZoneId, NamedZone>().apply {
-            for ((phrase, zone) in named + cities) {
-                if (byPhrase[phrase.lowercase()] == zone) putIfAbsent(zone.id, zone)
-            }
-        }
+    /** The first name of a zone is the one for the zone of the user. */
+    private val byId: Map<ZoneId, NamedZone> = curated.map { it.second }.reversed().associateBy { it.id }
 
-    /** Zones without a name of their own, such as old identifiers, by the identifier in lower case. */
-    private val unnamed: Map<String, ZoneId> = zones.filter { it !in byId }.associateBy { it.id.lowercase() }
+    /** The identifiers that this device knows, in lower case. */
+    private val identifiers: Map<String, String> by lazy {
+        ZoneId.getAvailableZoneIds().associateBy { it.lowercase() }
+    }
 
-    override val phrases: Set<String> = byPhrase.keys + unnamed.keys
+    /** The identifiers by the name of the city in them; the first one of a name counts. */
+    private val cities: Map<String, String> by lazy {
+        identifiers.values.sortedDescending().mapNotNull { id -> cityOf(id)?.let { it.lowercase() to id } }.toMap()
+    }
 
-    override fun find(phrase: String): NamedZone? {
+    override fun find(phrase: String): NamedZone? = findPlace(phrase) ?: zoneOf(phrase)?.let(::nameOf)
+
+    private fun findPlace(phrase: String): NamedZone? {
         val key = phrase.lowercase()
-        return byPhrase[key] ?: unnamed[key]?.let(::nameOf)
+        return byPhrase[key]
+            ?: Places.find(phrase)?.let(::zoneOf)
+            ?: cities[key]?.let { NamedZone(ZoneId.of(it), checkNotNull(cityOf(it))) }
+    }
+
+    override fun isBeginning(phrase: String): Boolean {
+        val beginning = "${phrase.lowercase()} "
+        return byPhrase.keys.any { it.startsWith(beginning) } || Places.isBeginning(phrase) ||
+            cities.keys.any { it.startsWith(beginning) }
     }
 
     override fun nameOf(zone: ZoneId): NamedZone {
         val offset = zone.normalized() as? ZoneOffset
         return byId[zone]
+            ?: findPlace(cityOf(zone.id) ?: zone.id)?.takeIf { it.id.rules == zone.rules }
             ?: byId.values.firstOrNull { it.id.rules == zone.rules && offset == null }
             ?: offset?.let { NamedZone(it, nameOf(it)) }
             ?: NamedZone(zone, zone.id)
     }
+
+    /** A place with a curated name has the form of it. */
+    private fun zoneOf(place: Places.Meaning): NamedZone? =
+        byPhrase[place.shownName.lowercase()] ?: zoneOf(place.zone)?.let { NamedZone(it, place.shownName) }
+
+    /** An old device does not know the newest zones. */
+    private fun zoneOf(identifier: String): ZoneId? = identifiers[identifier.lowercase()]?.let(ZoneId::of)
+
+    /** The city in the [identifier] of a zone, or `null`. */
+    private fun cityOf(identifier: String): String? = identifier.substringAfterLast('/').replace('_', ' ')
+        .takeIf { identifier.substringBefore('/') in regions && it != NOT_A_PLACE }
 
     private fun nameOf(offset: ZoneOffset): String {
         val minutes = abs(offset.totalSeconds) / SECONDS_IN_MINUTE

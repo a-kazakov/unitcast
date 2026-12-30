@@ -90,7 +90,7 @@ internal object InventedZones : ZoneNames {
     val away: ZoneId = ZoneId.of("Asia/Kolkata")
     private val names = mapOf("home" to home, "far away" to away, "middle" to ZoneId.of("UTC"))
 
-    override val phrases: Set<String> = names.keys
+    override fun isBeginning(phrase: String): Boolean = names.keys.any { it.startsWith("${phrase.lowercase()} ") }
 
     override fun find(phrase: String): NamedZone? = names[phrase.lowercase()]?.let(::nameOf)
 

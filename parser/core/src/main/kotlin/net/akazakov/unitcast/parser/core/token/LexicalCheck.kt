@@ -27,15 +27,20 @@ internal class LexicalCheck(
         for (start in known.indices) {
             words.ends(start).firstOrNull { words.isKnown(start, it) }?.let { known.fill(true, start, it) }
         }
-        val unknown = known.indices.firstOrNull {
-            !known[it] && tokens[it] is Token.Word && !suffixes.isSuffix(it)
+        // Most queries name no place, and the names of places are many.
+        if (firstUnknown(known) != null) {
+            for (start in known.indices) words.zoneAt(start)?.let { known.fill(true, start, it.end) }
         }
-        return unknown?.let {
+        return firstUnknown(known)?.let {
             if (lexicon.isBeginning(tokens.key(it, tokens.size))) {
                 ParseError(Reason.Incomplete, tokens.span(it, tokens.size))
             } else {
                 ParseError(Reason.UnknownWord, tokens[it].span)
             }
         }
+    }
+
+    private fun firstUnknown(known: BooleanArray): Int? = known.indices.firstOrNull {
+        !known[it] && tokens[it] is Token.Word && !suffixes.isSuffix(it)
     }
 }

@@ -43,7 +43,7 @@ internal val curatedZones: List<Place> =
         Place("Europe/Helsinki", "Helsinki", "Finland"),
         Place("Europe/Athens", "Athens", "Greece"),
         Place("Europe/Bucharest", "Bucharest", "Romania"),
-        Place("Europe/Kyiv", "Kyiv", "Kiev", "Ukraine"),
+        Place("Europe/Kiev", "Kyiv", "Kiev", "Ukraine"),
         Place("Europe/Istanbul", "Istanbul", "Turkey"),
         Place("Europe/Moscow", "Moscow", "Russia"),
         Place("Africa/Cairo", "Cairo", "Egypt"),

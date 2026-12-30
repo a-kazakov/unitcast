@@ -18,4 +18,5 @@ You need JDK 21 and the Android SDK with `platforms;android-37.2` and `build-too
 ## Licence
 
 [LICENSE](LICENSE). The files in `.claude/skills` come from other authors under their own licences, see
-[.claude/skills/SOURCES.md](.claude/skills/SOURCES.md).
+[.claude/skills/SOURCES.md](.claude/skills/SOURCES.md). The names of places come from GeoNames under CC BY 4.0, see
+[NOTICE](NOTICE).

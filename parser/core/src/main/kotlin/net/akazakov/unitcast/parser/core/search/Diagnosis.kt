@@ -55,7 +55,15 @@ internal class Diagnosis(private val state: SearchState, private val search: Sea
 
     /** Nothing reached the end of the query. The search got stuck at the token [index]. */
     private fun errorAt(index: Int): ParseError {
-        val reason = if (search.startsValue(index)) Reason.MissingOperator else Reason.Syntax
+        val reason = when {
+            search.startsValue(index) -> Reason.MissingOperator
+            isOnlyPlace(index) -> Reason.UnknownWord
+            else -> Reason.Syntax
+        }
         return ParseError(reason, tokens[index].span)
     }
+
+    /** Whether the word at [index] has no meaning but the name of a place, which only counts where a zone can stand. */
+    private fun isOnlyPlace(index: Int): Boolean = index < tokens.size &&
+        state.words.ends(index).none { state.words.isKnown(index, it) } && state.words.zoneAt(index) != null
 }
