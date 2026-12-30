@@ -5,9 +5,13 @@ import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Convert
+import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
 import net.akazakov.unitcast.parser.core.tree.NamedZone
+import net.akazakov.unitcast.parser.core.tree.Node
+import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import java.time.LocalDate
@@ -29,6 +33,16 @@ public class MomentAlgebra internal constructor(
     /** Whether [operand] is a quantity that can be added to a moment. */
     public fun isDuration(operand: Operand): Boolean =
         operand.type.kind == ValueType.Kind.Quantity && operand.type.dimension == duration
+
+    /**
+     * Where a [duration] from now begins, for the word at [span]: with the current day if it is a whole number of
+     * units longer than those of the [clock], which are counted on the calendar, and otherwise now.
+     */
+    public fun startOf(duration: Operand, span: Span): Operand = if (duration.node.isWholeAbove(clock)) {
+        Operand(DateValue(now.toLocalDate(), span), ValueType.Day)
+    } else {
+        Operand(Moment(now.toLocalDateTime(), here, span), ValueType.Moment)
+    }
 
     /** A time of day as a moment of the current date in its zone; other operands do not change. */
     public fun anchor(operand: Operand): Operand = when (val node = operand.node) {
@@ -84,6 +98,19 @@ public class MomentAlgebra internal constructor(
         val today: LocalDate = now.withZoneSameInstant(zone.id).toLocalDate()
         return Operand(Moment(today.plusDays(daysLater).atTime(time.time), zone, time.span), ValueType.Moment)
     }
+}
+
+/** Whether this is written in whole numbers of units that are longer than [unit]. */
+private fun Node.isWholeAbove(unit: CatalogUnit): Boolean = when (this) {
+    is Quantity -> {
+        val number = (magnitude as? NumberLiteral)?.value
+        val isLonger = this.unit.factors.singleOrNull()?.let { it.unit.sizeRank > unit.sizeRank } == true
+        isLonger && number != null && number.stripTrailingZeros().scale() <= 0
+    }
+
+    is Binary -> operator == Operator.Add && left.isWholeAbove(unit) && right.isWholeAbove(unit)
+
+    else -> false
 }
 
 private fun binary(operator: Operator, left: Operand, right: Operand): Binary =

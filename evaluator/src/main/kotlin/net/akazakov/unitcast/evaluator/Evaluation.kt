@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.evaluator
 
+import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Dimension
@@ -47,9 +48,12 @@ public class Amount(
     override val target: Target?,
     /** Whether the query only names an amount, like `5 ft 3 in`, and does not calculate one. */
     public val isWritten: Boolean,
-    /** The last unit, if the query names the amount in several. The number in one of them is then something new. */
-    public val smallestPart: CatalogUnit? = null,
+    /** What the query adds up, if it gives the amount in several units. The number in one of them is then new. */
+    public val parts: List<AmountPart> = emptyList(),
 ) : Result
+
+/** A [number] of a [unit] in an amount such as `5 ft 3 in`. */
+public data class AmountPart(val number: Fraction, val unit: CatalogUnit)
 
 /** A moment without a fraction of its second, together with the zone whose clock shows it. */
 public class PointInTime(

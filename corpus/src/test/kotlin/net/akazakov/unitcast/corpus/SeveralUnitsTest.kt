@@ -64,7 +64,7 @@ class SeveralUnitsTest {
 
         return when {
             answer?.kind != ShownAnswer.Kind.Combined -> "is ${response.answers}"
-            answer.units.toSet() != setOf(larger.unit.id, smaller.unit.id) -> "uses ${answer.units}"
+            answer.units.take(2) != listOf(larger.unit.id, smaller.unit.id) -> "uses ${answer.units}"
             line != listOf(answer.text) -> "prints `${response.parsed.text}`, which is $line"
             copied == null || expected == null -> "is `$answer`, which cannot be typed"
             (copied - expected).absolute() > limit -> "is `$answer`, which is another amount"

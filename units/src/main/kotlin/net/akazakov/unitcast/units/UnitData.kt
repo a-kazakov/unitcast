@@ -38,11 +38,9 @@ public object UnitData {
             line.forms.filter { it.isShown }.map { expressionOf(line.factors).key() to it.text }
         }.toMap()
 
-    /**
-     * The units that form one amount together, as in `1h30m`, the largest first, each with its symbol there. All have
-     * the same dimension.
-     */
-    public val parts: List<Pair<CatalogUnit, String>> = file.parts.map { (id, symbol) -> unit(id) to symbol }
+    /** The units that people use together for one amount. Of the sets of one dimension the first is the usual one. */
+    public val sets: List<UnitSet> =
+        file.sets.map { UnitSet(it.ids.map(::unit), it.symbols, it.isJoined, it.regions) }
 
     /** Every unit in the order of the files. */
     public val definitions: Collection<UnitDefinition> get() = built.definitions.values

@@ -23,8 +23,8 @@ public sealed interface Response {
         /** Whether the exchange rates matter, so the interface should show their date. */
         public val usesRates: Boolean,
         /**
-         * Keys of the units in the query as it was understood, the target included, and of the places that the user has
-         * picked, without repetitions.
+         * Keys of the units in the query as it was understood, the target included, of the set of units that it asks
+         * for, and of the places that the user has picked, without repetitions.
          */
         public val units: List<String>,
         /** The dimension of the units that may follow the query as its target; `null` if there is no place for one. */
@@ -57,7 +57,7 @@ public class ShownAnswer(
     public val unit: String = "",
     /** Identifies the unit, even in [Options.favourites]; `null` if there is none. */
     public val key: String? = null,
-    /** The keys of all units in it, and of the place if the query has another one first. */
+    /** The keys of all units in it, of their set, and of the place if the query has another one first. */
     public val units: List<String> = listOfNotNull(key),
     /** The places that the answer is for, if the query leaves this open and the answer does not name them itself. */
     private val place: String = "",
@@ -87,7 +87,7 @@ public class ShownAnswer(
         /** A date, or a date and a time, with the zone. */
         LocalTime,
 
-        /** The signed time from now to the moment of the query: `+3 h` lies ahead, `−2 days` has passed. */
+        /** The time from now to the moment of the query in words: `in 3 h`, `2 days ago`, `today`. */
         FromNow,
 
         /** Seconds since the Unix epoch. */

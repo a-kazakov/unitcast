@@ -14,10 +14,6 @@
     <!-- Two lines: the date has a line of its own. -->
     <string name="rates_of">Rates of\n%1$s</string>
     <string name="unix_time">Unix time</string>
-    <!-- A moment in the future, as in "in 3 hours". -->
-    <string name="from_now">in %1$s</string>
-    <!-- A moment in the past, as in "3 hours ago". -->
-    <string name="ago">%1$s ago</string>
 
     <!-- What an empty field shows: this sentence and, below the second text, the queries. -->
     <string name="how_it_works">Type a calculation or a conversion in plain words, and the answer appears as you type.</string>

@@ -17,10 +17,13 @@ class ButtonsTest {
 
     private val simple = UnitData.definitions.map { it.unit.id }
 
+    /** Nobody can type a set of units with one button. */
+    private val sets = UnitData.sets.map { it.key }.toSet()
+
     /** Every unit of the data, and the compound ones in the corpus and its answers. */
     private val units: List<String> = run {
         val answered = readCorpus().mapNotNull { answer(it.query) }
-        (simple + answered.flatMap { it.units + it.answers.mapNotNull { shown -> shown.key } } - "").distinct()
+        (simple + answered.flatMap { it.units + it.answers.mapNotNull { shown -> shown.key } } - "" - sets).distinct()
     }
 
     @Test

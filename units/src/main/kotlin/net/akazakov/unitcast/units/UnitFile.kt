@@ -15,11 +15,11 @@ internal class UnitFile(text: String) {
     /** Forms that come before those of all units. */
     val firstForms: List<AliasLine>
 
-    /** The ids and symbols of the units that form one amount together. */
-    val parts: List<Pair<String, String>>
+    /** The units that people use together for one amount. */
+    val sets: List<SetLine>
 
     init {
-        val (partLines, lines) = contentLines(text).partition { it.startsWith(PARTS) }
+        val (setLines, lines) = contentLines(text).partition { it.startsWith(SET) }
         val (compoundLines, others) = lines.partition { it.startsWith(COMPOUND) }
         val (firstLines, rest) = others.partition { it.startsWith(FIRST) }
         val (aliasLines, unitLines) = rest.partition { it.startsWith(ALIAS) }
@@ -27,15 +27,14 @@ internal class UnitFile(text: String) {
         aliases = aliasLines.map(::AliasLine)
         firstForms = firstLines.map(::AliasLine)
         compounds = compoundLines.map(::CompoundLine)
-        parts = partLines.flatMap { splitList(it.removePrefix(PARTS)) }
-            .map { it.substringBefore(':') to it.substringAfter(':') }
+        sets = setLines.map(::SetLine)
     }
 
     private companion object {
         const val COMPOUND = ">"
         const val ALIAS = "+"
         const val FIRST = "*"
-        const val PARTS = "&"
+        const val SET = "&"
     }
 }
 
@@ -63,9 +62,6 @@ internal class UnitLine(fields: List<String>) {
 
     /** Whether pi refers to this unit. */
     val isCircular: Boolean = "pi" in marks
-
-    /** The sign of the unit after an amount of a larger one, or `null`. */
-    val sign: String? = textAfter("sign:")
 
     /** The id of the unit that a number directly after this one has, or `null`. */
     val part: String? = textAfter("part:")
@@ -97,6 +93,19 @@ internal class UnitForm(mark: String) {
 internal class AliasLine(line: String) {
     val id: String = line.drop(1).substringBefore('|')
     val forms: List<UnitForm> = splitList(line.substringAfter('|')).map(::UnitForm)
+}
+
+/** Units for one amount, the largest first. */
+internal class SetLine(line: String) {
+    private val fields = line.drop(1).split("|").map { it.trim() }
+    private val units = splitList(fields[0])
+    val ids: List<String> = units.map { it.substringBefore(':') }
+
+    /** What this set writes instead of the usual symbols, by the ids of the units. */
+    val symbols: Map<String, String> =
+        units.filter { ':' in it }.associate { it.substringBefore(':') to it.substringAfter(':') }
+    val isJoined: Boolean = fields.getOrNull(1) == "joined"
+    val regions: Set<String> = splitList(fields.getOrElse(2) { "" }).toSet()
 }
 
 /** Spellings for a product of units, taken [count] times. */

@@ -99,7 +99,7 @@ public class Engine {
                     parsed.ambiguousWords,
                     all.take(request.options.answers),
                     usesRates = query.units.any { it.hasMoney() },
-                    units = query.units.map { it.key() }.distinct() + query.pickedPlaces.mapNotNull(::placeKeyOf),
+                    units = query.keys + query.pickedPlaces.mapNotNull(::placeKeyOf),
                     open = openDimension(evaluation.result),
                 )
             }

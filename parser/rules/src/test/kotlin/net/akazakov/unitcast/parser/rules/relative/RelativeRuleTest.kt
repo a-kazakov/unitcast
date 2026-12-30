@@ -31,6 +31,25 @@ class RelativeRuleTest {
     }
 
     @Test
+    fun `a duration ahead`() {
+        assertMeanings(
+            "in 3 zorks" to "Dudeka 29, 2026, 9:36 late home + 3 zorks",
+            "in 2 zorks 5 zorklets" to "Dudeka 29, 2026, 9:36 late home + (2 zorks + 5 zorklets)",
+        )
+    }
+
+    @Test
+    fun `whole units longer than those of the clock are counted from the current day`() {
+        assertMeanings(
+            "in 3 zorkages" to "Dudeka 29, 2026 + 3 zorkages",
+            "3 zorkages ago" to "Dudeka 29, 2026 − 3 zorkages",
+            "1.5 zorkages ago" to "Dudeka 29, 2026, 9:36 late home − 1.5 zorkages",
+            "3 zorkages 2 zorks ago" to "Dudeka 29, 2026, 9:36 late home − (3 zorkages + 2 zorks)",
+            "3 zorkages from now" to "Dudeka 29, 2026, 9:36 late home + 3 zorkages",
+        )
+    }
+
+    @Test
     fun `anything else is incompatible`() {
         assertFailures(
             Reason.IncompatibleUnits,

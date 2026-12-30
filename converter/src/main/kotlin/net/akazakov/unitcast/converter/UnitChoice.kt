@@ -10,17 +10,14 @@ import net.akazakov.unitcast.units.Turning
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.turning
 
-/**
- * Chooses the units for one [amount] of [size] base units, the result of a query with the units [written], for a user
- * with [scores].
- */
+/** Chooses the units for one [amount] of [size] base units, the result of the query of a [request]. */
 internal class UnitChoice(
     private val conversion: Conversion,
     private val amount: Amount,
-    size: Fraction,
-    private val written: List<UnitExpression>,
-    private val scores: Scores,
+    private val size: Fraction,
+    private val request: AnswerRequest,
 ) {
+    private val scores = Scores(request.favourites)
     private val target = candidateOf(amount.target)
 
     /** The unit in which the evaluator gives the amount: its family and system are those the user thinks in. */
@@ -34,19 +31,45 @@ internal class UnitChoice(
     /** Whether the user wants to know the result of a calculation, and not a unit for an amount. */
     private val isCalculated = !amount.isWritten
 
+    /**
+     * Whether it is unknown if the amount means turns. Five per second is 5 Hz, but not 5 rad/s, so it cannot be
+     * shown as revolutions.
+     */
+    private val isGuess: (Candidate) -> Boolean = {
+        reference?.unit?.turning() == null && it.unit.turning() == Turning.Angle
+    }
+
+    /** The answer in several units, unless the query asks for a form. */
+    private val combined: CombinedChoice? =
+        if (target != null) {
+            null
+        } else {
+            CombinedChoice(
+                amount,
+                request,
+                scores,
+                conversion,
+                sizeFor = { size * conversion.turnFactor(reference?.unit, it) },
+                isOfKind = { Families.contains(family, it) && !isGuess(it) },
+            )
+        }
+
     /** Only the unit that the query asks for, or else the most useful ones. */
-    fun answers(): List<Answer.Quantity> {
-        val answers = (target?.let(::listOf) ?: chosen()).mapNotNull(numbers::answerIn)
+    fun answers(): List<Answer> {
+        val units = target?.let(::listOf) ?: chosen()
+        val answers = units.mapNotNull(numbers::answerIn)
         val main = answers.firstOrNull() ?: numbers.lastResort(source)
-        return listOf(Answer.Quantity(main.amount, main.unit, numbers.stepIn(main.unit))) + answers.drop(1)
+        val all = listOf(Answer.Quantity(main.amount, main.unit, numbers.stepIn(main.unit))) + answers.drop(1)
+        val led = leading().map { it.key }
+        return combined?.placedAmong(all) { if (it.key in led) Double.MAX_VALUE else useOf(it) } ?: all
     }
 
     /** The most useful units, best first. */
     private fun chosen(): List<Candidate> {
         val listed = listed()
         // There is no point in repeating a unit that the user has written, unless the number in it is new.
-        return (leading() + liked(listed) + listed + numbers.unreadable(columns.flatten()).filterNot(::isGuess))
-            .filterNot { amount.isWritten && amount.smallestPart == null && it.key == source?.key }
+        return (leading() + liked(listed) + listed + numbers.unreadable(columns.flatten()).filterNot(isGuess))
+            .filterNot { amount.isWritten && amount.parts.isEmpty() && it.key == source?.key }
             .distinctBy { it.key }
     }
 
@@ -57,7 +80,7 @@ internal class UnitChoice(
     private fun leading(): List<Candidate> {
         if (!isCalculated) return emptyList()
         // A rate between units of one kind, such as USD/EUR or h/week, says which of them the user wants.
-        val (rates, others) = written.map(::Candidate).partition { it.isRateOfOneKind() }
+        val (rates, others) = request.written.map(::Candidate).partition { it.isRateOfOneKind() }
         val converted = rates.flatMap { it.parts }.toSet() - source?.parts.orEmpty()
         val open = others.filter { unit -> unit.parts.none { it in converted } }
         val exchanged = source?.exchangedFor(open.flatMap { it.factorUnits }).orEmpty()
@@ -76,11 +99,17 @@ internal class UnitChoice(
             it.dimension == amount.dimension || it.dimension == amount.dimension.inverse()
         }
         return (exchanged + fitting).filter { Families.contains(family, it) && isReadable(it) && isUseful(it) }
-            .filterNot(::isGuess)
+            .filterNot(isGuess)
             .plus(listed)
             .filter { unit -> newPartsOf(unit).all(scores::isLiked) }
-            .sortedByDescending { scores.of(newPartsOf(it)) }
+            .sortedByDescending(::useOf)
     }
+
+    /**
+     * How much the user uses a [unit]. A use of the set that is among the answers has counted for its units too, but
+     * here they compete with it: otherwise a unit would always be used more.
+     */
+    private fun useOf(unit: Candidate): Double = scores.of(newPartsOf(unit)) - (combined?.usesWith(unit) ?: 0.0)
 
     /** What makes a [unit] different from the one of the query. The rest does not show what the user likes. */
     private fun newPartsOf(unit: Candidate): Set<String> =
@@ -107,13 +136,6 @@ internal class UnitChoice(
         }
         return order.map(columns::get)
     }
-
-    /**
-     * Whether it is unknown if the amount means turns. Five per second is 5 Hz, but not 5 rad/s, so it cannot be
-     * shown as revolutions.
-     */
-    private fun isGuess(unit: Candidate): Boolean =
-        reference?.unit?.turning() == null && unit.unit.turning() == Turning.Angle
 
     private fun isReadable(unit: Candidate): Boolean = family?.isReadable(unit) != false
 

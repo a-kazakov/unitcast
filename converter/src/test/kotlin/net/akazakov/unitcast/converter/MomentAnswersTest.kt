@@ -92,6 +92,20 @@ class MomentAnswersTest {
     }
 
     @Test
+    fun `a day that is merely written leads with its distance in days`() {
+        fun written(text: String) = with(day(text)) { PointInTime(at, zone, isDay, target, Target.Zone(zone)) }
+
+        assertEquals(
+            listOf("10 day", "2027-01-08 Pacific", "2027-01-08T08:00 UTC", "unix 1799395200"),
+            answers(written("2027-01-08")),
+        )
+        assertEquals(listOf("0 day", "2026-12-29 Pacific"), answers(written("2026-12-29")).take(2))
+        // Another unit says something new.
+        assertEquals("-731 day", answers(written("2024-12-28")).first())
+        assertEquals("year", answers(written("2024-12-28"))[3].substringAfter(' '))
+    }
+
+    @Test
     fun `now has no distance from now`() {
         assertEquals(
             listOf("2026-12-29T21:36 Pacific", "2026-12-30T05:36 UTC", "unix 1798608960"),

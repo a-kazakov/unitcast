@@ -2,7 +2,6 @@ package net.akazakov.unitcast.converter
 
 import net.akazakov.unitcast.evaluator.Scalar
 import net.akazakov.unitcast.parser.core.Fraction
-import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import java.time.Instant
@@ -17,18 +16,12 @@ public sealed interface Answer {
         public val step: Fraction? = null,
     ) : Answer
 
-    /** The sum of whole numbers of several units, the largest first; the last number may have a fraction. */
-    public class Combined(public val isNegative: Boolean, public val parts: List<Part>) : Answer {
-        public class Part(public val number: Fraction, public val unit: CatalogUnit, public val symbol: String)
-    }
-
     /**
-     * An [amount] of base units as whole numbers of several [units], the largest first, and what is left in the last
-     * one. The interface divides it, because the last number has to be rounded first.
+     * An amount in several units, the largest first, without those whose number is zero. The numbers have no sign and
+     * are whole, but the last one may have a fraction. It is rounded here, because that can change the other numbers.
      */
-    public class Divided(public val amount: Fraction, public val units: List<Part>) : Answer {
-        /** A [unit] and its [size] in the base units of the amount. */
-        public class Part(public val unit: UnitExpression, public val size: Fraction)
+    public class Combined(public val isNegative: Boolean, public val parts: List<Part>) : Answer {
+        public class Part(public val number: Fraction, public val unit: UnitExpression)
     }
 
     public class Number(public val value: Fraction) : Answer
@@ -51,7 +44,7 @@ public sealed interface Answer {
         public val isDay: Boolean,
     ) : Answer
 
-    /** The time until a moment, or, if it is negative, since then. */
+    /** The time until a moment, or, if it is negative, since then. Zero days are the current day. */
     public class FromNow(public val amount: Fraction, public val unit: UnitExpression) : Answer
 
     /** Seconds since the Unix epoch. */
@@ -62,11 +55,13 @@ public sealed interface Answer {
 public class AnswerRequest(
     /** The largest number of answers, at least 1. */
     public val count: Int,
-    /** Keys of the units that the user uses, and how much. All of them exist, and all scores are above zero. */
+    /** Keys of the units, and of the sets of units, that the user uses, and how much. All of them exist, above zero. */
     public val favourites: Map<String, Double>,
     /** The units of the query in its order. */
     public val written: List<UnitExpression>,
     public val now: Instant,
     /** The time zone of the user. */
     public val here: NamedZone,
+    /** The country of the user, which picks between sets of units until the user does. */
+    public val region: String = "",
 )

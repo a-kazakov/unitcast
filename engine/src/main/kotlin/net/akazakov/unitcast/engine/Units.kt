@@ -19,6 +19,8 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import net.akazakov.unitcast.parser.core.tree.Timestamp
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.UnitData
+import net.akazakov.unitcast.units.key
+import net.akazakov.unitcast.units.unitSetOf
 
 /** Whether a [unit] is a currency itself, and not a part of one, like a cent. */
 internal fun isCurrency(unit: CatalogUnit): Boolean = UnitData.definitionOf(unit).scale.currency == unit.id
@@ -31,6 +33,10 @@ private fun Target.units(): List<UnitExpression> = when (this) {
     is Target.Units -> expressions
     is Target.Zone, is Target.NumberBase, Target.Percent, Target.Timestamp -> emptyList()
 }
+
+/** The keys of [units] that one amount has together, and of their set if there is one. */
+internal fun keysOf(units: List<UnitExpression>): List<String> =
+    units.map { it.key() } + listOfNotNull(unitSetOf(units)?.key)
 
 /** The units of this tree in the order of the query, the target included. */
 internal fun Node.units(): List<UnitExpression> = when (this) {

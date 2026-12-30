@@ -53,7 +53,7 @@ private const val TEXT_SHARE = 0.87f
 @Composable
 internal fun MainAnswer(result: Result?, isStale: Boolean, copy: CopyState, modifier: Modifier = Modifier) {
     val answer = result?.answers?.firstOrNull() ?: return
-    val text = answer.words()
+    val text = answer.text
     Surface(
         onClick = { copy.copy(answer, text) },
         modifier = modifier
@@ -99,7 +99,7 @@ internal fun AnswerRow(
     copy: CopyState,
     modifier: Modifier = Modifier,
 ) {
-    val text = answer.words()
+    val text = answer.text
     Surface(
         onClick = { copy.copy(answer, text) },
         modifier = modifier

@@ -149,7 +149,7 @@ private fun amountOf(measure: Measure, target: Target?, tree: Node): Amount = lo
     // The root of a length may be a step on the way, but as a result it means nothing.
     if (measure.dimension.exponents.values.any { it.denominator != BigInteger.ONE }) fail(Reason.OutOfDomain)
     with(measure) {
-        Amount(value.withoutNoise(), dimension, source, target, tree.isWrittenAmount(), tree.smallestPart())
+        Amount(value.withoutNoise(), dimension, source, target, tree.isWrittenAmount(), tree.writtenParts())
     }
 }
 

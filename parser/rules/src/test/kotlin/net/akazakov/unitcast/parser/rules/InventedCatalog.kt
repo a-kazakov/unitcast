@@ -26,6 +26,7 @@ private val blorp = CatalogUnit("blorp", "blorp", "blorps", stretch, sizeRank = 
 private val zorkling = CatalogUnit("zorkling", "zorkling", "zorklings", lapse, sizeRank = 1)
 private val zorklet = CatalogUnit("zorklet", "zorklet", "zorklets", lapse, sizeRank = 2, part = zorkling)
 private val zork = CatalogUnit("zork", "zork", "zorks", lapse, sizeRank = 3, part = zorklet)
+private val zorkage = CatalogUnit("zorkage", "zorkage", "zorkages", lapse, sizeRank = 4)
 private val glim = CatalogUnit("glim", "glim", "glims", bulk, sizeRank = 1)
 private val heavyDax = CatalogUnit("heavy-dax", "heavy dax", "heavy daxes", bulk, sizeRank = 2)
 private val dollop = CatalogUnit("dollop", "dollop", "dollops", space, sizeRank = 2)
@@ -50,7 +51,7 @@ private val swelter =
 private val whirl = CatalogUnit("whirl", "whirl", "whirls", Dimension.None, sizeRank = 1)
 
 private val units =
-    listOf(blip, bloop, blorp, zorkling, zorklet, zork, glim, heavyDax, dollop, wetDax) +
+    listOf(blip, bloop, blorp, zorkling, zorklet, zork, zorkage, glim, heavyDax, dollop, wetDax) +
         listOf(frob, frobling, dreck, dreckling, fizzle, hum, guzzle, whirl, swelter)
 
 /**
@@ -59,6 +60,7 @@ private val units =
  * - `in` is both a word and a spelling of the blip, which is smaller than the bloop and the blorp;
  * - `glim in` is a name that ends with this word;
  * - the zork, its part the zorklet and the part of that, the zorkling, are durations;
+ * - the zorkage is one too, but longer than the unit of the clock, the zork;
  * - the FRB and the frobling share one standard, the dreck has another one, and `smidge` is a part of either;
  * - `dax` is heavy first and wet second, `daxy` the other way round in the region `WW`;
  * - `zz` is a glim first and a zork second;
