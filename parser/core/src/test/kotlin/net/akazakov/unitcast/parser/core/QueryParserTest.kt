@@ -25,7 +25,8 @@ class QueryParserTest {
             "8 / 4 / 2" to "8 ÷ 4 ÷ 2",
             "2^3^2" to "2^(3^2)",
             "(2^3)^2" to "(2^3)^2",
-            "-2^2" to "−2^2",
+            "-2^2" to "−(2^2)",
+            "2**3" to "2^3",
             "(-2)^2" to "(−2)^2",
             "2^-1" to "2^(−1)",
             "2 * -3" to "2 × (−3)",
@@ -70,6 +71,21 @@ class QueryParserTest {
             "5/(zork*blip)" to "5/zork/blip",
             "5/heap of blips" to "Syntax: heap",
             "5 blips/(zork*blip)" to "5 blips/zork/blip",
+        )
+    }
+
+    @Test
+    fun `a unit after a slash divides everything before it`() {
+        assertMeanings(
+            "(5 blips + 3 blips)/zork" to "(5 blips + 3 blips)/zork",
+            "(5 blips + 3 blips)/zork/blip" to "(5 blips + 3 blips)/zork/blip",
+            "(5 blips)/zork" to "5 blips/zork",
+            "(5 + 3)/zork" to "(5 + 3)/zork",
+            "300 blips / 2 / zork" to "(300 blips ÷ 2)/zork",
+            "300 blips / (2/zork)" to "300 blips ÷ (2/zork)",
+            "300 blips / ((2 blips + 1 blip)/zork)" to "300 blips ÷ ((2 blips + 1 blip)/zork)",
+            "5 blips + 3 blips/zork" to "IncompatibleUnits: 5 blips + 3 blips/zork",
+            "(5 blips + 3 blips)/zork + 1 blip/zork" to "(5 blips + 3 blips)/zork + 1 blip/zork",
         )
     }
 

@@ -35,10 +35,10 @@ internal class FormulaWords(private val language: LanguagePack) {
 
         is DateValue -> date(node.date)
 
-        is TimeOfDay -> listOfNotNull(time(node.time, locale), node.zone?.name).joinToString(" ")
+        is TimeOfDay -> listOfNotNull(time(node.time), node.zone?.name).joinToString(" ")
 
         is Moment -> {
-            val time = time(node.dateTime.toLocalTime(), locale)
+            val time = time(node.dateTime.toLocalTime())
             "${date(node.dateTime.toLocalDate())}, $time ${node.zone.name}"
         }
 
@@ -63,14 +63,12 @@ internal class FormulaWords(private val language: LanguagePack) {
         return "${words.months[date.monthValue - 1]} ${date.dayOfMonth}, $year"
     }
 
-    /** A time on a clock with twelve hours; seconds only if there are any. */
-    private fun time(time: LocalTime, locale: LocaleData): String {
+    /** A time on a clock with twelve hours; seconds only if there are any, and never a fraction of them. */
+    private fun time(time: LocalTime): String {
         val hour = (time.hour + HALF_DAY - 1) % HALF_DAY + 1
         val half = if (time.hour < HALF_DAY) words.beforeNoon else words.afterNoon
-        val seconds = if (time.second == 0 && time.nano == 0) "" else ":${twoDigits(time.second)}"
-        val fraction = if (time.nano == 0) "" else time.nano.toString().padStart(NANO_DIGITS, '0').trimEnd('0')
-        val separator = if (time.nano == 0) "" else locale.decimalSeparator.toString()
-        return "$hour:${twoDigits(time.minute)}$seconds$separator$fraction $half"
+        val seconds = if (time.second == 0) "" else ":${twoDigits(time.second)}"
+        return "$hour:${twoDigits(time.minute)}$seconds $half"
     }
 
     private fun twoDigits(number: Int): String = number.toString().padStart(2, '0')
@@ -78,6 +76,5 @@ internal class FormulaWords(private val language: LanguagePack) {
     private companion object {
         const val HALF_DAY = 12
         const val YEAR_DIGITS = 4
-        const val NANO_DIGITS = 9
     }
 }

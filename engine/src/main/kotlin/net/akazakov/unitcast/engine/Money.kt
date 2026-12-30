@@ -11,6 +11,7 @@ import net.akazakov.unitcast.parser.core.tree.Moment
 import net.akazakov.unitcast.parser.core.tree.Negate
 import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
+import net.akazakov.unitcast.parser.core.tree.PerUnit
 import net.akazakov.unitcast.parser.core.tree.Percent
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
@@ -24,6 +25,7 @@ internal fun isCurrency(unit: CatalogUnit): Boolean = UnitData.definitionOf(unit
 /** Whether the value of this tree, or an answer to it, needs an exchange rate. */
 internal fun Node.mentionsMoney(): Boolean = when (this) {
     is Quantity -> unit.hasMoney() || magnitude.mentionsMoney()
+    is PerUnit -> unit.hasMoney() || value.mentionsMoney()
     is Percent -> magnitude.mentionsMoney()
     is Negate -> operand.mentionsMoney()
     is Factorial -> operand.mentionsMoney()

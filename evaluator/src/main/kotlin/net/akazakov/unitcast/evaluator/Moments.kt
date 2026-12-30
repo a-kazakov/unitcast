@@ -23,8 +23,8 @@ private const val NANO_DIGITS = 9
 private val nanosPerSecond = BigInteger.TEN.pow(NANO_DIGITS)
 private val secondsPerDay = Fraction.of(86_400)
 
-/** What is left of a month after the whole ones: a twelfth of an average year. */
-private val daysPerMonth = Fraction.of(BigDecimal("30.436875"))
+/** What is left of a month after the whole ones is a part of an average one. */
+private val daysPerMonth = Fraction.of(averageMonth)
 
 /** Moments, their differences and the durations that move them. [here] is where the user is. */
 internal class Moments(private val here: NamedZone) {

@@ -19,6 +19,11 @@ import net.akazakov.unitcast.units.key
 /** Above this price in dollars, a currency is precious. */
 private val preciousFrom = Fraction.of(100)
 private val nowhere = Span(0, 0)
+private val radian = UnitData.unit("radian")
+
+/** An inverse trigonometric function returns radians, but people calculate with them as with plain numbers. */
+private val UnitExpression.isRadian: Boolean
+    get() = factors.size == 1 && factors.all { it.unit == radian && it.exponent == 1 }
 
 /** Writes answers as text in one [locale]. */
 internal class AnswerText(
@@ -40,7 +45,8 @@ internal class AnswerText(
     }
 
     private fun quantity(answer: Answer.Quantity): ShownAnswer {
-        val number = numbers.format(answer.amount, precisionOf(answer.unit))
+        val precision = if (answer.unit.isRadian) Precision.Plain else precisionOf(answer.unit)
+        val number = numbers.format(answer.amount, precision)
         return ShownAnswer(Kind.Quantity, number, unitText(answer.unit, isPlural = number != ONE), answer.unit.key())
     }
 

@@ -49,6 +49,12 @@ internal class UnitNameReader(
         }
     }
 
+    /** The longest name at [start] that begins with a number, such as the length of a unit in a smaller one. */
+    fun numberedNamesAt(start: Int): List<UnitName> = words.ends(start)
+        .map { end -> namesOf(start, end, words.unitsAt(start, end, isNumbered = true), isShorter = false) }
+        .firstOrNull { it.isNotEmpty() }
+        .orEmpty()
+
     private fun namesOf(start: Int, end: Int, spellings: List<UnitSpelling>, isShorter: Boolean): List<UnitName> {
         val span = tokens.span(start, end)
         val choice = choices.firstOrNull { it.span.overlaps(span) }

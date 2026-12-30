@@ -8,7 +8,7 @@ import java.time.ZoneId
 public class Query(
     public val text: String,
     public val locale: LocaleData,
-    /** The current moment. */
+    /** The current moment. The parser ignores the fraction of its second. */
     public val now: Instant,
     /** The time zone of the user. */
     public val zone: ZoneId,

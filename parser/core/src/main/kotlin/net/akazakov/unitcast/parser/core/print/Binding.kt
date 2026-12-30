@@ -11,6 +11,7 @@ import net.akazakov.unitcast.parser.core.tree.Negate
 import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.PerUnit
 import net.akazakov.unitcast.parser.core.tree.Percent
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
@@ -26,7 +27,7 @@ internal val Node.binding: Binding
         is Negate -> Binding.Sign
         is Quantity -> if (magnitude is Negate) Binding.Sign else Binding.Unit
         is Timestamp -> if (seconds is Negate) Binding.Sign else Binding.Unit
-        is Percent -> Binding.Unit
+        is Percent, is PerUnit -> Binding.Unit
         is NumberLiteral, is ConstantValue, is Call, is Factorial -> Binding.Atom
         is DateValue, is TimeOfDay, is Moment -> Binding.Atom
     }

@@ -21,13 +21,12 @@ internal class ClockMatch(
 
     private val isWithinHour: Boolean get() = minutes < SIXTY && seconds < SIXTY.toBigDecimal()
 
-    /** `null` if no clock shows this. */
+    /** Without a fraction of the second; `null` if no clock shows this. */
     val time: LocalTime?
         get() {
             val isPossible = isWithinHour && if (offset == null) hours < HOURS else hours in 1..HOURS / 2
             val hour = if (offset == null) hours else hours % (HOURS / 2) + offset
-            val nanos = (seconds.remainder(BigDecimal.ONE) * NANOS).toInt()
-            return if (isPossible) LocalTime.of(hour, minutes, seconds.toInt(), nanos) else null
+            return if (isPossible) LocalTime.of(hour, minutes, seconds.toInt()) else null
         }
 
     /** The number of the first part, with the others as sixtieths; `null` if they are sixty or more. */
@@ -40,7 +39,6 @@ internal class ClockMatch(
     private companion object {
         const val SIXTY = 60
         const val HOURS = 24
-        val NANOS: BigDecimal = 1_000_000_000.toBigDecimal()
     }
 }
 

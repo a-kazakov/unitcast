@@ -9,10 +9,13 @@ import net.akazakov.unitcast.parser.core.tree.Negate
 import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.PerUnit
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.Timestamp
+import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.foldedOrNull
+import net.akazakov.unitcast.parser.core.tree.hasSameFactorsAs
 import java.math.BigDecimal
 
 /** An exponent of a quantity decides about its dimension, so it has to be a number of a reasonable length. */
@@ -68,17 +71,32 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
         return negated?.let { Outcome.Accepted(Operand(it, operand.type)) } ?: incompatible
     }
 
-    /** A number of units. */
+    /** A number of units. The angle that a function returns has a unit already, so another one converts it. */
     public fun quantity(magnitude: Operand, unit: WrittenUnit): Outcome {
-        val number = magnitude.node
-        val count = NumberLiteral(unit.count, written = null, span = unit.expression.factors.first().span)
-        val total = when {
-            unit.count.compareTo(BigDecimal.ONE) == 0 -> number
-            number is NumberLiteral -> number.copy(value = number.value * unit.count, written = null)
-            else -> Binary(Operator.Multiply, number, count, number.span)
+        val angle = magnitude.node as? Quantity
+        val target = unit.toTarget()
+        return when {
+            angle == null -> quantityOf(magnitude, unit, magnitude.node)
+            angle.unit.begins(unit.expression) -> quantityOf(magnitude, unit, angle.magnitude)
+            target == null || !unit.type.dimension.isNone -> incompatible
+            else -> convert(magnitude, target, angle.span.union(unit.expression.factors.last().span))
         }
-        val span = unit.expression.factors.fold(number.span) { covered, factor -> covered.union(factor.span) }
-        return Outcome.Accepted(Operand(Quantity(total, unit.expression, span), unit.type))
+    }
+
+    /** A [value] for each one of the [divisors] after a slash, all exponents of which have to be negative. */
+    public fun perUnit(value: Operand, divisors: UnitExpression): Outcome {
+        val node = value.node
+        val span = divisors.factors.fold(node.span) { covered, factor -> covered.union(factor.span) }
+        val rate = when {
+            value.type.isMoment || divisors.factors.any { it.exponent > 0 } -> null
+            node is Quantity -> Quantity(node.magnitude, UnitExpression(node.unit.factors + divisors.factors), span)
+            value.type.kind == ValueType.Kind.Number && value.type.dimension.isNone -> Quantity(node, divisors, span)
+            node is PerUnit -> PerUnit(node.value, UnitExpression(node.unit.factors + divisors.factors), span)
+            else -> PerUnit(node, divisors, span)
+        }
+        val quotient = quotientType(value.type, divisors.valueType().power(-Fraction.One))
+        val type = if (quotient.isRatio) quotient.asQuantity() else quotient
+        return rate?.let { Outcome.Accepted(Operand(it, type)) } ?: incompatible
     }
 
     /**
@@ -104,17 +122,6 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
         }
     }
 
-    /** Whether [divisor] matches a denominator that is written in the text of [value]. */
-    public fun cancels(value: Operand, divisor: Operand): Boolean =
-        divisor.type.kind == ValueType.Kind.Quantity && divisor.type.dimension in value.type.denominators
-
-    /** Multiplies if [divisor] cancels a written denominator of [value], and divides otherwise. */
-    public fun cancelOrDivide(value: Operand, divisor: Operand): Outcome = when {
-        value.type.isMoment || divisor.type.kind != ValueType.Kind.Quantity -> incompatible
-        cancels(value, divisor) -> multiply(value, divisor)
-        else -> divide(value, divisor)
-    }
-
     /**
      * The [base] increased or decreased by an [amount]. If only the amount is a percentage, it is a part of
      * the base. The [operator] is an addition or a subtraction.
@@ -135,6 +142,18 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
             else -> subtract(base, amount)
         }
     }
+}
+
+private fun quantityOf(magnitude: Operand, unit: WrittenUnit, number: Node): Outcome {
+    val count = NumberLiteral(unit.count, written = null, span = unit.expression.factors.first().span)
+    val total = when {
+        unit.count.compareTo(BigDecimal.ONE) == 0 -> number
+        number is NumberLiteral -> number.copy(value = number.value * unit.count, written = null)
+        else -> Binary(Operator.Multiply, number, count, number.span)
+    }
+    val span = unit.expression.factors.fold(number.span) { covered, factor -> covered.union(factor.span) }
+    val type = if (number === magnitude.node || !unit.type.dimension.isNone) unit.type else magnitude.type
+    return Outcome.Accepted(Operand(Quantity(total, unit.expression, span), type))
 }
 
 private inline fun converted(
@@ -172,5 +191,9 @@ private fun accepted(operator: Operator, left: Operand, right: Operand, type: Va
     Outcome.Accepted(Operand(Binary(operator, left.node, right.node, left.node.span.union(right.node.span)), type))
 
 internal val incompatible: Outcome = Outcome.Rejected(Reason.IncompatibleUnits)
+
+/** Whether the [longer] unit starts with this one. */
+private fun UnitExpression.begins(longer: UnitExpression): Boolean =
+    hasSameFactorsAs(UnitExpression(longer.factors.take(factors.size)))
 
 private fun Node.negated(sign: Span): Node = Negate(this, sign.union(span))

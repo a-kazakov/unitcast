@@ -77,6 +77,14 @@ public class ConversionPart(public val role: WordRole) : RulePart {
     override val roles: Set<WordRole> = setOf(role)
 }
 
+/**
+ * Makes a unit without a word before it a target. It has to end the query, and a quantity of the same dimension has to
+ * stand before it.
+ */
+public data object AdjacentTargetPart : RulePart {
+    override val roles: Set<WordRole> = emptySet()
+}
+
 /** A form of the answer other than a unit. */
 public class TargetPart(
     override val roles: Set<WordRole>,

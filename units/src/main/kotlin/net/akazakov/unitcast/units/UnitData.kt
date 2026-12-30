@@ -7,6 +7,7 @@ import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
+import java.math.BigDecimal
 
 /**
  * All units and currencies. The data is in `units.txt` and `currencies.txt`; it is read once, on the first use,
@@ -33,6 +34,10 @@ public object UnitData {
 
     /** What is known about a [unit] of the [catalog]. */
     public fun definitionOf(unit: CatalogUnit): UnitDefinition = built.definitions.getValue(unit.id)
+
+    /** The first unit that is this many days long on average, or `null`. */
+    public fun averageOf(days: BigDecimal): Average? =
+        definitions.firstNotNullOfOrNull { definition -> definition.average?.takeIf { it.days.compareTo(days) == 0 } }
 
     /** The unit with this [id]. Throws [NoSuchElementException] if there is none. */
     public fun unit(id: String): CatalogUnit = built.definitions.getValue(id).unit

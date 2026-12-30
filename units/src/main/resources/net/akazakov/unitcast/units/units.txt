@@ -14,8 +14,18 @@
 # forms: comma separated. `!x` = case-sensitive; `$x` = written before the number; `+x` = also takes the prefix words;
 #        `~x` = case-sensitive symbol that takes the prefix symbols; `x@GB` = goes first in region GB
 #
-# `+id | forms`: more forms of a unit, which may have a prefix
+# `+id | forms`: more forms of a unit, which may have a prefix. All of them go after the forms of the units.
 # `>count and factors | forms`: a spelling for a product of units; `=x` marks the one that answers show
+# --- second readings of abbreviations that people use for two units; the usual one is with its unit
++nautical-mile|!nm,!NM
++gram|gr
++tonne|ton,tons
++kilocalorie|cal,calorie,calories
++metric-horsepower|hp
++kiloton-of-tnt|!kt
++celsius|deg,°,degree,degrees
++fahrenheit|deg,°,degree,degrees
++CNY|$¥
 # --- length
 meter|meter|meters|m|L|1|si|~m,+metre,+metres
 mile|mile|miles|mi|L|5280*foot|-|mi
@@ -134,8 +144,8 @@ century|century|centuries||T|100*year|si+months:1200|
 millennium|millennium|millennia||T|1000*year|months:12000|millenniums
 shake|shake|shakes||T|1e-8|-|
 # --- temperature, speed, acceleration
-celsius|degree Celsius|degrees Celsius|°C|K|1+273.15|-|celsius,centigrade,!C,°C
-fahrenheit|degree Fahrenheit|degrees Fahrenheit|°F|K|5/9+459.67|-|fahrenheit,!F,°F
+celsius|degree Celsius|degrees Celsius|°C|K|1+273.15|-|celsius,centigrade,!C,°C,° C,degree C,degrees C,deg C
+fahrenheit|degree Fahrenheit|degrees Fahrenheit|°F|K|5/9+459.67|-|fahrenheit,!F,°F,° F,degree F,degrees F,deg F
 kelvin|kelvin|kelvins|K|K|1|si|~K
 rankine|degree Rankine|degrees Rankine|°R|K|5/9|-|rankine,°R
 reaumur|degree Réaumur|degrees Réaumur|°Ré|K|5/4+218.52|-|reaumur,réaumur,degrees reaumur
@@ -231,12 +241,12 @@ item|item|items||item|1|-|
 token|token|tokens||token|1|-|
 piece|piece|pieces||piece|1|-|
 # --- money: the display is the code; the other currencies are in currencies.txt
-USD|USD|USD|USD|S|rate|-|$$,dollar,dollars,US dollar,US dollars,buck,bucks
-CAD|CAD|CAD|CAD|S|rate|-|$$@CA,dollar@CA,dollars@CA,canadian dollar,canadian dollars
-AUD|AUD|AUD|AUD|S|rate|-|$$@AU,dollar@AU,dollars@AU,australian dollar,australian dollars
-NZD|NZD|NZD|NZD|S|rate|-|$$@NZ,dollar@NZ,dollars@NZ,new zealand dollar,new zealand dollars
-SGD|SGD|SGD|SGD|S|rate|-|$$@SG,dollar@SG,dollars@SG,singapore dollar,singapore dollars
-HKD|HKD|HKD|HKD|S|rate|-|$$@HK,dollar@HK,dollars@HK,hong kong dollar,hong kong dollars
+USD|USD|USD|USD|S|rate|-|$$,$US$,dollar,dollars,US dollar,US dollars,buck,bucks
+CAD|CAD|CAD|CAD|S|rate|-|$$@CA,$CA$,$C$,dollar@CA,dollars@CA,canadian dollar,canadian dollars
+AUD|AUD|AUD|AUD|S|rate|-|$$@AU,$A$,$AU$,dollar@AU,dollars@AU,australian dollar,australian dollars
+NZD|NZD|NZD|NZD|S|rate|-|$$@NZ,$NZ$,dollar@NZ,dollars@NZ,new zealand dollar,new zealand dollars
+SGD|SGD|SGD|SGD|S|rate|-|$$@SG,$S$,$SG$,dollar@SG,dollars@SG,singapore dollar,singapore dollars
+HKD|HKD|HKD|HKD|S|rate|-|$$@HK,$HK$,dollar@HK,dollars@HK,hong kong dollar,hong kong dollars
 US-cent|US cent|US cents|¢|S|1/100*USD|-|cent,cents
 EUR|EUR|EUR|EUR|S|rate|-|$€,euro,euros
 GBP|GBP|GBP|GBP|S|rate|-|$£,pound,pounds,quid,pound sterling,pounds sterling

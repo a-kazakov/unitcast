@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.rule.PostfixLevel
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.isNumberPerUnit
 
 /** Reads chains of values that words, signs or nothing at all join on one level. */
 internal class InfixReader(
@@ -37,6 +38,7 @@ internal class InfixReader(
         val special = when (level) {
             Level.Neighbour -> withPostfixes(start, left)
             Level.Conversion -> conversions.convert(start, left)
+            Level.Product -> dividedByUnits(start, left)
             else -> emptyList()
         }
         return special + continuations(level, left.end).flatMap { next ->
@@ -46,6 +48,20 @@ internal class InfixReader(
             }
         }
     }
+
+    /** The whole value on the left for each one of the units after a slash. */
+    private fun dividedByUnits(start: Int, left: Candidate): List<Candidate> =
+        units.divisorsAfter(left.end).mapNotNull { unit ->
+            state.budget.step()
+            val value = left.value
+            val divisor = unit.value
+            val evidence = left.evidence + unit.evidence
+            if (value == null || divisor == null) {
+                broken(unit.end, checkNotNull(worstOf(left, unit)), evidence)
+            } else {
+                state.candidate(start, unit.end, context.algebra.perUnit(value, divisor.expression), evidence)
+            }
+        }
 
     private fun continuations(level: Level, index: Int): List<Continuation> {
         val signs = signsOf(level).mapNotNull { operator ->
@@ -77,9 +93,13 @@ internal class InfixReader(
         else -> state.words.numberWordAt(index) != null || units.unitsBeforeNumber(index).isNotEmpty()
     }
 
-    private fun apply(operator: Operator, left: Operand, right: Operand): Outcome =
-        parts.signs[operator].orEmpty().firstNotNullOfOrNull { it.combine(context, left, right) }
+    /** `a / 2 / unit` divides from left to right, so the number does not take the unit. */
+    private fun apply(operator: Operator, left: Operand, right: Operand): Outcome? = when {
+        operator == Operator.Divide && !right.isGrouped && right.node.isNumberPerUnit -> null
+
+        else -> parts.signs[operator].orEmpty().firstNotNullOfOrNull { it.combine(context, left, right) }
             ?: context.algebra.apply(operator, left, right)
+    }
 
     /** Words after a chain of quantities. */
     private fun withPostfixes(start: Int, left: Candidate): List<Candidate> =

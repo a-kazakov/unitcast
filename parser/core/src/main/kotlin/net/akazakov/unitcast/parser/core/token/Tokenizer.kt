@@ -21,10 +21,11 @@ internal class TokenList(
 
     fun isSymbol(index: Int, sign: String): Boolean = get(index).let { it is Token.Symbol && it.text == sign }
 
-    /** The text of the tokens as it is looked up: one space where the tokens are separated. */
+    /** The text of the tokens as it is looked up: one space between separated tokens, numbers without a locale. */
     fun key(start: Int, end: Int): String = (start..<end).joinToString("") { index ->
         val token = this[index]
-        if (index > start && token.spaceBefore) " ${token.text}" else token.text
+        val text = if (token is Token.Number) token.digits else token.text
+        if (index > start && token.spaceBefore) " $text" else text
     }
 
     /** From the first to the last of these tokens; at the end of the query, the last token of all. */
@@ -112,9 +113,13 @@ internal class Tokenizer(
         }
 
         private fun readSign(start: Int, spaceBefore: Boolean) {
-            val isArrow = text.startsWith(ASCII_ARROW, start)
-            val span = Span(start, if (isArrow) start + ASCII_ARROW.length else text.nextCodePoint(start))
-            val sign = if (isArrow) ARROW else normalized(text.substring(span.start, span.end))
+            val pair = listOf(ASCII_ARROW, DOUBLE_ASTERISK).find { text.startsWith(it, start) }
+            val span = Span(start, if (pair == null) text.nextCodePoint(start) else start + pair.length)
+            val sign = when (val written = text.substring(span.start, span.end)) {
+                ASCII_ARROW -> ARROW
+                DOUBLE_ASTERISK -> POWER
+                else -> normalized(written)
+            }
             tokens += fractionOrNull(sign, span, spaceBefore) ?: Token.Symbol(span, sign, spaceBefore)
             when (sign) {
                 "(" -> parentheses.addLast(isAfterFunctionName())
@@ -144,6 +149,8 @@ internal class Tokenizer(
 
     private companion object {
         const val ASCII_ARROW = "->"
+        const val DOUBLE_ASTERISK = "**"
+        const val POWER = "^"
         const val MAX_NAME_TOKENS = 2
         const val FRACTION_SLASH = '/'
         const val SUPERSCRIPT_DIGITS = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079"

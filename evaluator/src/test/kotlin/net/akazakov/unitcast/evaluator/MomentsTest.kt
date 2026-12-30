@@ -83,7 +83,7 @@ class MomentsTest {
         assertEquals(point(noon).at, unix.at)
         assertEquals(Target.Timestamp, unix.target)
         assertEquals("2023-11-14T14:13:20", timeOf(Timestamp(number("1700000000"), nowhere)))
-        assertEquals("1969-12-31T15:59:59.500", timeOf(Timestamp(number("-0.5"), nowhere)))
+        assertEquals("1969-12-31T15:59:59", timeOf(Timestamp(number("-0.5"), nowhere)))
     }
 
     @Test

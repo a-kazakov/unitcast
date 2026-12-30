@@ -43,6 +43,12 @@ public data class Quantity(val magnitude: Node, val unit: UnitExpression, overri
         listOf(magnitude),
     )
 
+/** Whether this is a number that is only divided by units, as in `5/unit`. */
+internal val Node.isNumberPerUnit: Boolean get() = this is Quantity && unit.factors.all { it.exponent < 0 }
+
+/** A calculated [value] for each one of a [unit], all exponents of which are negative. */
+public data class PerUnit(val value: Node, val unit: UnitExpression, override val span: Span) : Node(listOf(value))
+
 /** A [magnitude] of hundredths. */
 public data class Percent(val magnitude: Node, override val span: Span) : Node(listOf(magnitude))
 
@@ -83,6 +89,10 @@ public data class Convert(val value: Node, val target: Target, override val span
 
 /** A product of powers of units, in the order in which they are written. */
 public data class UnitExpression(val factors: List<UnitFactor>)
+
+/** Whether both are the same product of powers in the same order. */
+internal fun UnitExpression.hasSameFactorsAs(other: UnitExpression): Boolean =
+    factors.map { it.unit to it.exponent } == other.factors.map { it.unit to it.exponent }
 
 /** A power of a [unit]. */
 public data class UnitFactor(

@@ -2,6 +2,7 @@ package net.akazakov.unitcast.units
 
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
+import java.math.BigDecimal
 
 /** What the evaluator and the converter know about a [unit]. */
 public class UnitDefinition(
@@ -9,6 +10,21 @@ public class UnitDefinition(
     public val symbol: UnitSymbol,
     public val scale: Scale,
     public val traits: Traits,
+    /** Set for a unit whose length depends on the calendar, such as a month. */
+    public val average: Average? = null,
+)
+
+/**
+ * The average length of a unit that has no fixed one, which every calculation without a date uses. The parsed line
+ * states it: both units are the same unit under a name that contains the length, and the catalog knows these names.
+ */
+public class Average(
+    /** An exact number of days. */
+    public val days: BigDecimal,
+    /** Named by its length, for the place after a slash. */
+    public val divisor: CatalogUnit,
+    /** With its length in parentheses, for the unit of an answer. */
+    public val target: CatalogUnit,
 )
 
 /** How answers write a unit after the number one and after other numbers: a symbol, or the full name. */

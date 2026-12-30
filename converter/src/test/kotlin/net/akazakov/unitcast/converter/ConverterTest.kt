@@ -45,9 +45,9 @@ class ConverterTest {
     }
 
     @Test
-    fun `the unit that the query asks for is always first`() {
-        assertEquals("0.001 kilometer, 3.281 foot, 1 meter", asked("0.001 kilometer", count = 3))
-        assertEquals("1000 JPY, 10 USD, 8 EUR, 5 GBP, 50 CNY", asked("1000 JPY"))
+    fun `the unit that the query asks for is the only answer`() {
+        assertEquals("0.001 kilometer", asked("0.001 kilometer"))
+        assertEquals("1000 JPY", asked("1000 JPY"))
     }
 
     @Test
@@ -77,7 +77,7 @@ class ConverterTest {
 
         assertEquals("5468 yard, 500000 centimeter, 3.107 mile", written("5 kilometer", 3, favourites))
         assertEquals("5 kilometer, 5468 yard, 500000 centimeter", calculated("5 kilometer", 3, favourites))
-        assertEquals("5 kilometer, 5468 yard, 500000 centimeter", asked("5 kilometer", 3, favourites))
+        assertEquals("5 kilometer", asked("5 kilometer", 3, favourites))
     }
 
     @Test

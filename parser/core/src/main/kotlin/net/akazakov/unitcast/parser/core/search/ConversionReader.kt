@@ -4,6 +4,7 @@ import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.rule.TargetMatch
+import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.token.ARROW
 import net.akazakov.unitcast.parser.core.tree.Target
 
@@ -20,9 +21,23 @@ internal class ConversionReader(
     fun convert(start: Int, left: Candidate): List<Candidate> {
         val words = parts.conversions.mapNotNull { state.words.roleAt(left.end, it.role)?.end }
         val sign = listOf(left.end + 1).filter { tokens.isSymbol(left.end, ARROW) }
-        return (words + sign).distinct().flatMap { targetsAt(it) }.map { target ->
+        // A word that converts may also name a unit, but then the query is not finished yet.
+        val adjacent = if (words.isEmpty()) adjacentTargets(left) else emptyList()
+        return ((words + sign).distinct().flatMap { targetsAt(it) } + adjacent).map { target ->
             state.budget.step()
             converted(start, left, target)
+        }
+    }
+
+    /** The last unit of the query if it stands directly after a quantity of the same dimension. */
+    private fun adjacentTargets(left: Candidate): List<ScopeMatch<Target>> {
+        val type = left.value?.type?.takeIf { parts.hasAdjacentTargets && it.kind == ValueType.Kind.Quantity }
+        return if (type == null) {
+            emptyList()
+        } else {
+            units.unitsAt(left.end)
+                .filter { it.end >= tokens.size && it.value?.type?.dimension == type.dimension }
+                .mapNotNull { unit -> unit.value?.toTarget()?.let { good(unit.end, it, unit.evidence) } }
         }
     }
 

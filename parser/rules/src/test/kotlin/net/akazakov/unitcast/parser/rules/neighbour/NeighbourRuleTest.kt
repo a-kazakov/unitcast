@@ -23,6 +23,8 @@ class NeighbourRuleTest {
         assertMeanings(
             "2 * 5 bloops 3 blips" to "2 × (5 bloops + 3 blips)",
             "-5 bloops 3 blips" to "−(5 bloops + 3 blips)",
+            "5 bloops 3 blips/zork" to "(5 bloops + 3 blips)/zork",
+            "5 bloops 3 blips per zork" to "(5 bloops + 3 blips)/zork",
         )
     }
 

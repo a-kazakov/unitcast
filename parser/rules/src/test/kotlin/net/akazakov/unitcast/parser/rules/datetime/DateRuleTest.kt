@@ -72,7 +72,7 @@ class DateRuleTest {
             "2027-01-31T10:00:00Z" to "Primo 31, 2027, 10:00 early middle",
             "2027-01-31T10:00" to "Primo 31, 2027, 10:00 early home",
             "2027-01-31 10:00+05:30" to "Primo 31, 2027, 10:00 early middle+05:30",
-            "2027-01-31T10:00:05.25-03:00" to "Primo 31, 2027, 10:00:05.25 early middle-03:00",
+            "2027-01-31T10:00:05.25-03:00" to "Primo 31, 2027, 10:00:05 early middle-03:00",
         )
     }
 

@@ -18,6 +18,7 @@ import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.Signature
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
+import net.akazakov.unitcast.parser.core.tree.hasSameFactorsAs
 import java.math.BigDecimal
 
 /** Checks the arguments of functions against their signatures. */
@@ -35,8 +36,9 @@ internal class FunctionCalls(
             type == null -> incompatible
 
             else -> {
-                val nodes = arguments.map { if (signature is Signature.Angle) it.asAngle().node else it.node }
-                Outcome.Accepted(Operand(Call(function, nodes, span), type))
+                val nodes = arguments.map { (if (signature is Signature.Angle) it.asAngle() else it).node }
+                val result = Operand(Call(function, nodes, span), type)
+                Outcome.Accepted(if (signature is Signature.ToAngle) result.asAngle() else result)
             }
         }
     }
@@ -45,7 +47,9 @@ internal class FunctionCalls(
     private fun resultType(signature: Signature, arguments: List<ValueType>): ValueType? {
         val first = arguments.first()
         return when (signature) {
-            is Signature.Plain, Signature.Angle -> ValueType.Number.takeIf { arguments.all { it.dimension.isNone } }
+            is Signature.Plain, Signature.Angle, Signature.ToAngle -> ValueType.Number.takeIf {
+                arguments.all { it.dimension.isNone }
+            }
 
             is Signature.Root -> if (first.isPlain) ValueType.Number else first.power(Fraction.of(1, signature.degree))
 
@@ -62,6 +66,8 @@ internal class FunctionCalls(
         val unit = UnitExpression(listOf(UnitFactor(angle, exponent = 1, node.span)))
         val one = NumberLiteral(BigDecimal.ONE, written = null, node.span)
         return when (type.kind) {
+            ValueType.Kind.Number if node is Quantity && node.unit.hasSameFactorsAs(unit) -> this
+
             ValueType.Kind.Number -> Operand(Quantity(node, unit, node.span), type)
 
             // A quantity of a percentage cannot be written.

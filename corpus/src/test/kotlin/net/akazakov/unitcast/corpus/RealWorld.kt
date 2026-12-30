@@ -2,6 +2,7 @@ package net.akazakov.unitcast.corpus
 
 import net.akazakov.unitcast.evaluator.Evaluation
 import net.akazakov.unitcast.evaluator.Evaluator
+import net.akazakov.unitcast.evaluator.withAverages
 import net.akazakov.unitcast.language.english.EnglishLanguage
 import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.ParseResult
@@ -9,6 +10,7 @@ import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.Node
+import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
 import net.akazakov.unitcast.parser.rules.contextRules
 import net.akazakov.unitcast.rates.exchangeRatesFrom
 import net.akazakov.unitcast.units.ExchangeRates
@@ -32,5 +34,11 @@ internal object RealWorld {
 
     fun evaluate(tree: Node): Evaluation = evaluator.evaluate(tree)
 
-    fun print(tree: Node): String = printer.print(tree, enUs).text
+    /** The line as the engine shows it, see [withAverages]. */
+    fun print(tree: Node): String = printer.print(evaluator.withAverages(tree), enUs).text
+
+    /** Whether both trees have the same meaning, if every month and year has its average length. */
+    fun areSame(one: Node, other: Node): Boolean = evaluator.withAverages(one).hasSameMeaningAs(
+        evaluator.withAverages(other),
+    )
 }

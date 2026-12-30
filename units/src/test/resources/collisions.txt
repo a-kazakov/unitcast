@@ -1,20 +1,31 @@
 # Spellings with several readings, first priority first. Each of them is on purpose: US and imperial units, mass and
-# force, weight and volume, the dollars of several countries, or one letter that science uses twice.
+# force, weight and volume, the dollars of several countries, one letter that science uses twice, or an abbreviation
+# that people use for two units.
 $: USD, AUD, CAD, HKD, SGD, NZD
 C: celsius, coulomb
 F: fahrenheit, farad
 c: cup, light-speed
+cal: calorie, kilocalorie
+calorie: calorie, kilocalorie
+calories: calorie, kilocalorie
+deg: degree, celsius, fahrenheit
+degree: degree, celsius, fahrenheit
+degrees: degree, celsius, fahrenheit
 dollar: USD, AUD, CAD, HKD, SGD, NZD
 dollars: USD, AUD, CAD, HKD, SGD, NZD
 g: gram, standard-gravity
 gal: gallon, imperial-gallon
 gallon: gallon, imperial-gallon
 gallons: gallon, imperial-gallon
+gr: grain, gram
+hp: horsepower, metric-horsepower
 kb: kilobit, kilobyte
+kt: knot, kiloton-of-tnt
 lb: pound, pound-force
 lbs: pound, pound-force
 m: meter, minute
 mb: megabyte, millibar
+nm: nanometer, nautical-mile
 ounce: ounce, fluid-ounce
 ounces: ounce, fluid-ounce
 oz: ounce, fluid-ounce
@@ -24,3 +35,7 @@ pound: pound, pound-force, GBP
 pounds: pound, pound-force, GBP
 pt: pint, imperial-pint
 rad: radian, rad
+ton: short-ton, tonne
+tons: short-ton, tonne
+¥: JPY, CNY
+°: degree, celsius, fahrenheit

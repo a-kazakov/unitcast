@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.rules
 
 import net.akazakov.unitcast.parser.core.rule.ContextRule
+import net.akazakov.unitcast.parser.rules.adjacent.AdjacentTargetRule
 import net.akazakov.unitcast.parser.rules.article.ArticleRule
 import net.akazakov.unitcast.parser.rules.at.AtRule
 import net.akazakov.unitcast.parser.rules.by.ByRule
@@ -14,6 +15,7 @@ import net.akazakov.unitcast.parser.rules.mixed.MixedNumberRule
 import net.akazakov.unitcast.parser.rules.neighbour.NeighbourRule
 import net.akazakov.unitcast.parser.rules.numberword.NumberWordRule
 import net.akazakov.unitcast.parser.rules.numeralbase.NumeralBaseRule
+import net.akazakov.unitcast.parser.rules.over.OverRule
 import net.akazakov.unitcast.parser.rules.per.PerRule
 import net.akazakov.unitcast.parser.rules.percent.PercentRule
 import net.akazakov.unitcast.parser.rules.relative.RelativeRule
@@ -29,8 +31,10 @@ public val contextRules: List<ContextRule> =
         PerRule,
         AtRule,
         ForRule,
+        OverRule,
         ConversionRule,
         IntoRule,
+        AdjacentTargetRule,
         ByRule,
         ThanRule,
         ChooseRule,

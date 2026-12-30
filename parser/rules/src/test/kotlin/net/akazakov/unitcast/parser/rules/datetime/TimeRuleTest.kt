@@ -14,7 +14,7 @@ class TimeRuleTest {
             "12 early" to "Dudeka 29, 2026, 12:00 early home",
             "12 late" to "Dudeka 29, 2026, 12:00 late home",
             "0:05" to "Dudeka 29, 2026, 12:05 early home",
-            "23:59:58.5" to "Dudeka 29, 2026, 11:59:58.5 late home",
+            "23:59:58.5" to "Dudeka 29, 2026, 11:59:58 late home",
             "noon" to "Dudeka 29, 2026, 12:00 late home",
             "midnight" to "Dudeka 29, 2026, 12:00 early home",
         )

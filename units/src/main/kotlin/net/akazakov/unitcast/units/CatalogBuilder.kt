@@ -5,6 +5,7 @@ import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
+import java.math.BigDecimal
 import java.text.Normalizer
 
 /** Turns the data files into units, their definitions and their spellings by priority. */
@@ -22,9 +23,10 @@ internal class CatalogBuilder(private val file: UnitFile, currencyCodes: List<St
         file.units.forEach(::addUnit)
         file.units.forEach { line -> line.prefixes.forEach { addPrefixed(line, it) } }
         currencyCodes.filter { it !in entries }.forEach(::addCurrency)
-        file.aliases.forEach { alias -> alias.forms.forEach { addSpelling(it, alias.id) } }
+        file.aliases.forEach { alias -> alias.forms.forEach { addForm(it, alias.id) } }
         file.compounds.forEach(::addCompound)
         definitions = define()
+        definitions.values.forEach(::addAverage)
         spellings = drafts.map { it(definitions) }
     }
 
@@ -48,18 +50,27 @@ internal class CatalogBuilder(private val file: UnitFile, currencyCodes: List<St
     private fun addUnit(line: UnitLine) {
         entries[line.id] = Entry(line, prefix = null)
         setOf(line.one, line.many).forEach { addSpelling(it, line.id) }
-        line.forms.forEach { form ->
-            takenForms += plain(form.text)
-            drafts += { units ->
-                UnitSpelling(
-                    form.text,
-                    UnitReading(units.getValue(line.id).unit),
-                    form.caseSensitive,
-                    form.writtenBefore,
-                    setOfNotNull(form.region),
-                )
-            }
+        line.forms.forEach { addForm(it, line.id) }
+    }
+
+    private fun addForm(form: UnitForm, id: String) {
+        takenForms += plain(form.text)
+        drafts += { units ->
+            UnitSpelling(
+                form.text,
+                UnitReading(units.getValue(id).unit),
+                form.caseSensitive,
+                form.writtenBefore,
+                setOfNotNull(form.region),
+            )
         }
+    }
+
+    /** The names with the average length. Two units of the same length share one, which means the first of them. */
+    private fun addAverage(definition: UnitDefinition) {
+        val average = definition.average ?: return
+        listOf(average.divisor, average.target).flatMap { setOf(it.one, it.many) }.filter { it !in takenForms }
+            .forEach { addSpelling(it, definition.unit.id) }
     }
 
     /** Adds a unit with a prefix. A form that already means something else is left out. */
@@ -105,11 +116,26 @@ internal class CatalogBuilder(private val file: UnitFile, currencyCodes: List<St
             .withIndex().associate { (rank, id) -> id to rank }
         return entries.mapValues { (id, entry) ->
             val line = entry.line
-            val unit = CatalogUnit(id, entry.one, entry.many, line.dimension, ranks.getValue(id), line.rate)
-            UnitDefinition(unit, entry.symbol, scales.getValue(id), entry.traits)
+            val scale = scales.getValue(id)
+            fun named(one: String, many: String) =
+                CatalogUnit(id, one, many, line.dimension, ranks.getValue(id), line.rate)
+            // A thousandth of a century is as uncertain as the century.
+            val average = line.traits.months?.let {
+                val days = exactDecimal(scale.factor / scales.getValue(DAY).factor)
+                val length = "${days.toPlainString()} ${entries.getValue(DAY).many}"
+                Average(days, named(length, length), named("${entry.one} ($length)", "${entry.many} ($length)"))
+            }
+            UnitDefinition(named(entry.one, entry.many), entry.symbol, scale, entry.traits, average)
         }
     }
+
+    private companion object {
+        const val DAY = "day"
+    }
 }
+
+private fun exactDecimal(value: Fraction): BigDecimal =
+    value.numerator.toBigDecimal().divide(value.denominator.toBigDecimal()).stripTrailingZeros()
 
 /** The form in which the parser compares characters: the two micro signs, for example, are the same. */
 private fun plain(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFKC)

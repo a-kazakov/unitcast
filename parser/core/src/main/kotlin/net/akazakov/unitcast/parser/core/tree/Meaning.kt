@@ -37,11 +37,10 @@ private fun Node.toForm(): Form {
 private fun Node.toUnfoldedForm(): Form = when (this) {
     is NumberLiteral -> Form.Fixed(value)
     is ConstantValue -> Form.Fixed(constant)
-    is Quantity -> Form.Measured(magnitude.toForm(), unit.toExponents())
     is Percent -> Form.Composite(Head.Percent, listOf(magnitude.toForm()))
     is Negate -> Form.Composite(Head.Negate, listOf(operand.toForm()))
     is Factorial -> Form.Composite(Head.Factorial, listOf(operand.toForm()))
-    is Binary -> toUnfoldedForm(this)
+    is Quantity, is Binary, is PerUnit -> operationOf(this)
     is Call -> Form.Composite(function, arguments.map { it.toForm() })
     is DateValue -> Form.Fixed(date)
     is TimeOfDay -> Form.Fixed(time to zone?.id)
@@ -50,12 +49,16 @@ private fun Node.toUnfoldedForm(): Form = when (this) {
     is Convert -> Form.Composite(target.toKey(), listOf(value.toForm()))
 }
 
-private fun toUnfoldedForm(node: Binary): Form = when (node.operator) {
-    Operator.Multiply, Operator.Divide -> productOf(node)
-    else -> Form.Composite(node.operator, listOf(node.left.toForm(), node.right.toForm()))
+private fun operationOf(node: Node): Form = when {
+    node is Quantity && !node.isNumberPerUnit -> Form.Measured(node.magnitude.toForm(), node.unit.toExponents())
+
+    node is Binary && node.operator != Operator.Multiply && node.operator != Operator.Divide ->
+        Form.Composite(node.operator, listOf(node.left.toForm(), node.right.toForm()))
+
+    else -> productOf(node)
 }
 
-private fun productOf(node: Binary): Form {
+private fun productOf(node: Node): Form {
     var coefficient = Fraction.One
     val factors = mutableListOf<Factor>()
 
@@ -69,6 +72,16 @@ private fun productOf(node: Binary): Form {
                 collect(part.right, isDivisor != (part.operator == Operator.Divide))
             }
 
+            part is PerUnit -> {
+                collect(part.value, isDivisor)
+                factors += Factor(Form.Measured(Form.Number(Fraction.One), part.unit.toDivisors()), !isDivisor)
+            }
+
+            part is Quantity && part.isNumberPerUnit -> {
+                collect(part.magnitude, isDivisor)
+                factors += Factor(Form.Measured(Form.Number(Fraction.One), part.unit.toDivisors()), !isDivisor)
+            }
+
             else -> factors += Factor(part.toForm(), isDivisor)
         }
     }
@@ -78,6 +91,9 @@ private fun productOf(node: Binary): Form {
 
 private fun UnitExpression.toExponents(): Map<String, Int> =
     factors.groupingBy { it.unit.id }.fold(0) { sum, factor -> sum + factor.exponent }.filterValues { it != 0 }
+
+/** The units that something is divided by, with positive exponents. */
+private fun UnitExpression.toDivisors(): Map<String, Int> = toExponents().mapValues { -it.value }
 
 private fun Target.toKey(): Any = when (this) {
     is Target.Unit -> expression.toExponents()

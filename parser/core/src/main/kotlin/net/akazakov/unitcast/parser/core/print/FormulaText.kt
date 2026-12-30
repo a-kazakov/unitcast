@@ -6,7 +6,7 @@ import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import kotlin.math.abs
 
 /** The characters of a formula and where they come from. */
-internal class FormulaText {
+internal class FormulaText(private val decimalSeparator: Char) {
     private val text = StringBuilder()
     private val segments = mutableListOf<Segment>()
 
@@ -47,7 +47,9 @@ internal class FormulaText {
     }
 
     private fun appendPower(factor: UnitFactor, isPlural: Boolean, exponent: Int) {
-        append(if (isPlural) factor.unit.many else factor.unit.one, factor.span)
+        // The only point in the name of a unit is that of a number, such as the average length of the unit.
+        val name = if (isPlural) factor.unit.many else factor.unit.one
+        append(name.replace('.', decimalSeparator), factor.span)
         if (exponent != 1) append("^$exponent")
     }
 }

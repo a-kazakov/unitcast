@@ -22,6 +22,7 @@ import net.akazakov.unitcast.parser.core.token.NumberSuffixes
 import net.akazakov.unitcast.parser.core.token.QueryWords
 import net.akazakov.unitcast.parser.core.token.TokenList
 import net.akazakov.unitcast.parser.core.token.Tokenizer
+import java.time.temporal.ChronoUnit
 import java.util.BitSet
 
 /**
@@ -99,7 +100,7 @@ public class QueryParser(
     }
 
     private fun contextOf(query: Query): RuleContext {
-        val now = query.now.atZone(query.zone)
+        val now = query.now.truncatedTo(ChronoUnit.SECONDS).atZone(query.zone)
         val here = language.zones.nameOf(query.zone)
         val moments = MomentAlgebra(now, here, catalog.duration)
         return RuleContext(now, here, Algebra(moments), moments, language)
