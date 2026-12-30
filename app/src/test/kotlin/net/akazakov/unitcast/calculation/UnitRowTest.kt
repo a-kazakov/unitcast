@@ -18,7 +18,7 @@ class UnitRowTest {
 
     @Test
     fun `where a unit is expected the row has the best units, the same for all digits`() {
-        val best = listOf("CHF", "nautical-mile") + startingUnits(Locale.US.country)
+        val best = (listOf("CHF", "nautical-mile") + startingUnits(Locale.US.country)).take(UNITS_SHOWN)
         listOf("", "5", "50", "50.", "50.5", "1,000", "1/2", "5 thousand", "2 + 3", "5 km + 3").forEach {
             assertEquals(it, best, after(it))
         }
@@ -30,6 +30,8 @@ class UnitRowTest {
         assertEquals(listOf("CHF", "EUR", "JPY"), after("\$50")?.take(3))
         assertEquals(listOf("nautical-mile", "mile"), after("5 km")?.take(2))
         assertEquals("nautical-mile", after("5 km + 3 mi")?.first())
+        // What a new user is offered after 5 cm starts with an inch, not with a mile.
+        assertEquals("inch", unitsAt("5 cm").first().key)
         listOf("50 CHF" to "CHF", "5 km + 3 mi" to "kilometer").forEach { (text, own) ->
             assertFalse(text, own in checkNotNull(after(text)))
         }
@@ -70,7 +72,9 @@ class UnitRowTest {
     @Test
     fun `the region decides what is there before any use`() {
         val american = listOf("USD", "EUR", "mile", "kilometer", "pound", "kilogram", "fahrenheit", "celsius")
-        assertEquals(american, startingUnits(Locale.US.country))
+        assertEquals(american, startingUnits(Locale.US.country).take(8))
+        // Every one of them can be typed.
+        assertEquals(startingUnits(Locale.US.country), unitsAt("").map { it.key })
         assertEquals("kilometer", startingUnits(Locale.GERMANY.country)[2])
     }
 }

@@ -54,7 +54,7 @@ private fun Key(label: String, onClick: () -> Unit) {
     FilledTonalButton(
         onClick,
         shapes = ButtonDefaults.shapes(),
-        modifier = Modifier.testTag(Tags.UNIT).defaultMinSize(minWidth = 44.dp),
+        modifier = Modifier.testTag(Tags.UNIT).defaultMinSize(minWidth = 48.dp),
         contentPadding = PaddingValues(horizontal = 12.dp),
     ) {
         Text(label, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge)

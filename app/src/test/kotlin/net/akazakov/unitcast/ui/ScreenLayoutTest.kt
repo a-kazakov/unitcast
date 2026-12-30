@@ -167,6 +167,24 @@ class ScreenLayoutTest {
         val units = rule.onAllNodesWithTag(Tags.UNIT).fetchSemanticsNodes()
         assertEquals(unitsAt("").size, units.size)
         assertTrue(units.all { it.boundsInRoot.width == it.size.width.toFloat() })
+        // The row is full, even before the app knows the user.
+        val end = rule.onAllNodesWithTag(Tags.UNIT)[units.size - 1].fetchSemanticsNode().boundsInRoot.right
+        assertTrue("the last unit ends at $end", end > 1280 * 0.85)
+    }
+
+    @Test
+    @Config(qualifiers = PHONE)
+    fun `all units are the same distance apart`() {
+        screen.show(null, keyboard = 310)
+        val units = rule.onAllNodesWithTag(Tags.UNIT).fetchSemanticsNodes().take(6).map { it.boundsInRoot }
+        assertEquals(setOf(4f), units.zipWithNext { left, right -> right.left - left.right }.toSet())
+    }
+
+    @Test
+    @Config(qualifiers = PHONE, fontScale = 2f)
+    fun `the whole hint is visible with a large font`() {
+        screen.show(null, keyboard = 310)
+        screen.assertWholeTexts(Tags.FIELD)
     }
 
     @Test

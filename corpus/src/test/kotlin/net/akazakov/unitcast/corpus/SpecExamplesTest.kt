@@ -35,7 +35,7 @@ class SpecExamplesTest {
         1/3 | 0.3333333333
         255 in hex | ff
         1 / 8 in percent | 12.5%
-        3 pm Tokyo | December 29, 2026, 10:00 pm Pacific · December 30, 2026, 3:00 pm Tokyo · …
+        3 pm Tokyo | December 29, 2026, 10:00 pm Pacific · December 30, 2026, 6:00 am UTC · …
         now + 1 hour | December 29, 2026, 10:36 pm Pacific · December 30, 2026, 6:36 am UTC · +1 h · 1798612560
         January 1 | January 1, 2027 · January 1, 2027, 8:00 am UTC · +3 days · 1798790400
         60 rev / 1 min in Hz | 1 Hz

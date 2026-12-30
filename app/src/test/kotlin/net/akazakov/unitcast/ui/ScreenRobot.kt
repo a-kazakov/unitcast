@@ -135,7 +135,8 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         // The field scrolls sideways, so only its height counts.
         assertFalse(
             "${layout.layoutInput.text} is cut off",
-            layout.didOverflowHeight || layout.multiParagraph.height > node.size.height + 1,
+            layout.isLineEllipsized(layout.lineCount - 1) || layout.didOverflowHeight ||
+                layout.multiParagraph.height > node.size.height + 1,
         )
     }
 }

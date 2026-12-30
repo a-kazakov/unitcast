@@ -17,6 +17,13 @@ private fun plainSign(char: Char): Char = when (val index = SIGN_VARIANTS.indexO
 }
 
 /** The form in which phrases of the catalog and of the language pack are looked up; its case is kept. */
-internal fun phraseKey(phrase: String): String = normalized(phrase).trim().split(whitespace).joinToString(" ")
+internal fun phraseKey(phrase: String): String =
+    if (isKey(phrase)) phrase else normalized(phrase).trim().split(whitespace).joinToString(" ")
+
+/** Most phrases are plain ASCII, which has one form. A catalog has thousands of them, and the user waits for it. */
+private fun isKey(phrase: String): Boolean = phrase.indices.all { index ->
+    phrase[index] in '!'..'~' ||
+        (phrase[index] == ' ' && index in 1..<phrase.lastIndex && phrase[index - 1] != ' ')
+}
 
 private val whitespace = Regex("""\s+""")

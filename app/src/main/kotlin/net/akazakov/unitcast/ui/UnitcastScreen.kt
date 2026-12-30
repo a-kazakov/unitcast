@@ -1,20 +1,25 @@
 package net.akazakov.unitcast.ui
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.SeekableTransitionState
 import androidx.compose.animation.core.rememberTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -23,6 +28,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -31,9 +37,16 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import kotlinx.coroutines.delay
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.ShownAnswer
+
+private const val FADE_OUT_MILLIS = 90
+private const val FADE_IN_MILLIS = 210
+
+/** After this time, a window that has turned keeps its keyboard. */
+private const val TURN_MILLIS = 700L
 
 /** The app, connected to its [viewModel]. */
 @Composable
@@ -84,8 +97,12 @@ internal fun UnitcastContent(
     var showsHistory by rememberSaveable { mutableStateOf(false) }
     val transition = rememberTransition(historyTransition(showsHistory) { showsHistory = false })
     transition.AnimatedContent(
-        modifier.fillMaxSize(),
-        transitionSpec = { fadeIn() togetherWith fadeOut() + scaleOut(targetScale = 0.9f) },
+        modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
+        transitionSpec = {
+            // One after the other: during a slow gesture, two texts on top of each other cannot be read.
+            fadeIn(tween(FADE_IN_MILLIS, FADE_OUT_MILLIS, LinearOutSlowInEasing)) togetherWith
+                fadeOut(tween(FADE_OUT_MILLIS)) + scaleOut(tween(FADE_OUT_MILLIS + FADE_IN_MILLIS), targetScale = 0.9f)
+        },
     ) { isHistory ->
         if (isHistory) {
             HistoryScreen(
@@ -184,12 +201,20 @@ private fun MainScreen(
 private fun Keyboard(isActive: Boolean, focus: FocusRequester) {
     val hasWindow = LocalWindowInfo.current.isWindowFocused
     val keyboard = LocalSoftwareKeyboardController.current
+    val orientation = LocalConfiguration.current.orientation
+    var lastOrientation by rememberSaveable { mutableIntStateOf(orientation) }
     LaunchedEffect(isActive, hasWindow) {
         if (!isActive) {
             keyboard?.hide()
         } else if (hasWindow) {
             focus.requestFocus()
             keyboard?.show()
+            if (orientation != lastOrientation) {
+                // While the device turns, Android closes the keyboard again. If it is open, this does nothing.
+                delay(TURN_MILLIS)
+                keyboard?.show()
+                lastOrientation = orientation
+            }
         }
     }
 }

@@ -6,6 +6,12 @@ import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedDispatcher
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -27,10 +33,15 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
+import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.ui.theme.UnitcastTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -187,6 +198,45 @@ class ScreenActionsTest {
         assertEquals("50 BRL", screen.field.text.toString())
         rule.onNodeWithText("USD").performClick()
         assertEquals("50 BRL USD", screen.field.text.toString())
+    }
+
+    /** A new connection drops what the user types while it is being made. */
+    @OptIn(ExperimentalComposeUiApi::class)
+    @Test
+    fun `an error comes and goes without a new connection to the keyboard`() {
+        var connections = 0
+        var problem by mutableStateOf<Problem?>(null)
+        val field = TextFieldState("5 oo")
+        rule.setContent {
+            InterceptPlatformTextInput({ request, next ->
+                connections++
+                next.startInputMethod(request)
+            }) {
+                UnitcastTheme { QueryField(field, problem, MaterialTheme.typography.titleLarge, {}, {}, {}) }
+            }
+        }
+        rule.onNodeWithTag(Tags.FIELD).performClick()
+        rule.waitForIdle()
+        assertEquals(1, connections)
+        problem = Problem("5 oo", Span(2, 4), Problem.Kind.UnknownWord)
+        rule.waitForIdle()
+        problem = null
+        rule.waitForIdle()
+        assertEquals(1, connections)
+    }
+
+    @Test
+    fun `in the history the longer text gets the space that the shorter one leaves`() {
+        val query = "9.99 usd/mo over 12 months"
+        val date = "December 30, 2026, 6:00 am UTC"
+        val entries = listOf(HistoryEntry(query, "119.88 USD"), HistoryEntry("3 pm Tokyo", date))
+        rule.setContent { UnitcastTheme { HistoryScreen(entries, {}, {}, {}) } }
+        listOf(query, date).forEach { text ->
+            val layouts = mutableListOf<TextLayoutResult>()
+            rule.onNodeWithText(text, useUnmergedTree = true)
+                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+            assertFalse(text, layouts.single().isLineEllipsized(0))
+        }
     }
 
     @Test

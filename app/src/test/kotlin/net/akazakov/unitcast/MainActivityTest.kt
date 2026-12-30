@@ -22,12 +22,15 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import net.akazakov.unitcast.ui.Tags
+import net.akazakov.unitcast.ui.unbroken
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
@@ -60,6 +63,27 @@ class MainActivityTest {
         rule.activityRule.scenario.recreate()
         rule.waitUntilAtLeastOneExists(hasText("0.24 L"), TIMEOUT_MILLIS)
         rule.onNodeWithTag(Tags.FIELD).assertIsFocused()
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-port")
+    fun `a closed keyboard stays closed, unless turning the phone has closed it`() {
+        /** Whether the keyboard is open a second after it has been closed. */
+        fun comesBack(): Boolean {
+            rule.waitForIdle()
+            val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            keyboard.hideSoftInputFromWindow(rule.activity.window.decorView.windowToken, 0)
+            assertFalse(shadowOf(keyboard).isSoftInputVisible)
+            rule.mainClock.advanceTimeBy(1_000)
+            rule.waitForIdle()
+            return shadowOf(keyboard).isSoftInputVisible
+        }
+
+        assertFalse(comesBack())
+        RuntimeEnvironment.setQualifiers("w915dp-h411dp-land")
+        rule.activityRule.scenario.recreate()
+        assertTrue(comesBack())
+        assertFalse(comesBack())
     }
 
     @Test
@@ -109,16 +133,17 @@ class MainActivityTest {
         setClock("12")
         rule.onNodeWithTag(Tags.FIELD).performTextInput("6 pm UTC in UTC")
         rule.waitUntilAtLeastOneExists(
-            hasTestTag(Tags.PARSED).and(hasText("6:00 pm", substring = true)),
+            hasTestTag(Tags.PARSED).and(hasText("6:00 pm".unbroken(), substring = true)),
             TIMEOUT_MILLIS,
         )
 
         listOf("24" to "18:00 UTC", "12" to "6:00 pm UTC").forEach { (clock, time) ->
+            val shown = hasText(time.unbroken(), substring = true)
             rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
             setClock(clock)
             rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
             listOf(Tags.PARSED, Tags.ANSWER).forEach { tag ->
-                rule.waitUntilAtLeastOneExists(hasTestTag(tag).and(hasText(time, substring = true)), TIMEOUT_MILLIS)
+                rule.waitUntilAtLeastOneExists(hasTestTag(tag).and(shown), TIMEOUT_MILLIS)
             }
         }
     }

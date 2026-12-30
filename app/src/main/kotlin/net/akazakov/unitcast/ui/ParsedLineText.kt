@@ -138,7 +138,7 @@ internal fun linked(
     words: List<AmbiguousWord>,
     styles: TextLinkStyles,
     onWordClick: (AmbiguousWord) -> Unit,
-): AnnotatedString = with(AnnotatedString.Builder(line.text)) {
+): AnnotatedString = with(AnnotatedString.Builder(line.text.unbroken())) {
     words.forEach { word ->
         val printed = line.placeOf(word.span) ?: return@forEach
         addLink(LinkAnnotation.Clickable("word", styles) { onWordClick(word) }, printed.start, printed.end)

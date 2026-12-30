@@ -58,4 +58,6 @@ public class PointInTime(
     /** Whether it stands for a whole day, so its time of day is irrelevant. */
     public val isDay: Boolean,
     override val target: Target?,
+    /** The form in which the query names exactly this moment, or `null` if it calculates it. */
+    public val writtenAs: Target? = null,
 ) : Result
