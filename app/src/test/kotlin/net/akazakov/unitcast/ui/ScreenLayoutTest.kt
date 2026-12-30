@@ -20,9 +20,12 @@ import org.robolectric.annotation.Config
 private const val SMALL_PHONE = "w360dp-h640dp-mdpi"
 private const val PHONE = "w412dp-h915dp-mdpi"
 private const val LANDSCAPE = "w640dp-h360dp-land-mdpi"
+private const val COMMON_LANDSCAPE = "w915dp-h411dp-land-mdpi"
 private const val SPLIT_TOP = "w360dp-h310dp-mdpi"
 private const val SPLIT_BOTTOM = "w360dp-h400dp-mdpi"
 private const val TABLET = "w1280dp-h800dp-land-mdpi"
+private const val TABLET_HALF = "w640dp-h800dp-mdpi"
+private const val FOLDABLE = "w841dp-h701dp-land-mdpi"
 private const val TABLET_PORTRAIT = "w800dp-h1280dp-mdpi"
 
 private const val MENU_PADDING = 16
@@ -60,15 +63,19 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = LANDSCAPE)
-    fun `landscape, keyboard open`() = check(options = 1, keyboard = 200)
+    fun `landscape, keyboard open`() = check(options = 0, keyboard = 200)
 
     @Test
     @Config(qualifiers = LANDSCAPE)
-    fun `landscape, keyboard closed`() = check(options = 5, keyboard = 0)
+    fun `landscape, keyboard closed`() = check(options = 3, keyboard = 0)
 
     @Test
     @Config(qualifiers = LANDSCAPE, fontScale = 2f)
-    fun `landscape, keyboard open, large font`() = check(options = 1, keyboard = 200)
+    fun `landscape, keyboard open, large font`() = check(options = 0, keyboard = 200)
+
+    @Test
+    @Config(qualifiers = COMMON_LANDSCAPE)
+    fun `common phone in landscape, keyboard open`() = check(options = 1, keyboard = 210)
 
     @Test
     @Config(qualifiers = SPLIT_TOP)
@@ -144,6 +151,23 @@ class ScreenLayoutTest {
     @Test
     @Config(qualifiers = TABLET_PORTRAIT)
     fun `tablet in portrait, keyboard open`() = check(options = 12, keyboard = 380)
+
+    @Test
+    @Config(qualifiers = TABLET_HALF)
+    fun `half of a tablet, keyboard open`() = check(options = 3, keyboard = 380)
+
+    @Test
+    @Config(qualifiers = FOLDABLE)
+    fun `unfolded foldable, keyboard open`() = check(options = 5, keyboard = 330)
+
+    @Test
+    @Config(qualifiers = TABLET)
+    fun `tablet, all units are visible at once`() {
+        screen.show(null, keyboard = 380)
+        val units = rule.onAllNodesWithTag(Tags.UNIT).fetchSemanticsNodes()
+        assertEquals(unitsAt("").size, units.size)
+        assertTrue(units.all { it.boundsInRoot.width == it.size.width.toFloat() })
+    }
 
     @Test
     @Config(qualifiers = PHONE)

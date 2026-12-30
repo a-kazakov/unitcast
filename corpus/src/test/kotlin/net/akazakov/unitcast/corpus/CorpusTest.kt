@@ -2,6 +2,7 @@ package net.akazakov.unitcast.corpus
 
 import net.akazakov.unitcast.language.english.EnglishLanguage
 import net.akazakov.unitcast.language.english.enUs
+import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
@@ -48,21 +49,26 @@ class CorpusTest {
         )
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(listOf(2917, 2828, 88), listOf(rows.size, checked.size, deferred.size))
+        assertEquals(listOf(2925, 2836, 88), listOf(rows.size, checked.size, deferred.size))
     }
 
     @Test
-    fun `every parsed line has the meaning of its query`() {
+    fun `every parsed line has the meaning of its query`() = checkLines(enUs)
+
+    @Test
+    fun `every parsed line with a clock of 24 hours has the meaning of its query`() = checkLines(with24Hours)
+
+    private fun checkLines(locale: LocaleData) {
         val trees = rows.mapNotNull { row -> treeOf(row.query)?.let { row to it } }
         val failures = trees.mapNotNull { (row, tree) ->
-            val line = RealWorld.print(tree)
+            val line = RealWorld.print(tree, locale)
             val again = treeOf(line)
-            val isSame = again != null && RealWorld.areSame(again, tree) && RealWorld.print(again) == line
+            val isSame = again != null && RealWorld.areSame(again, tree) && RealWorld.print(again, locale) == line
             if (isSame) null else "${row.id} `${row.query}` prints `$line`, which means ${describe(line)}"
         }
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(2258, trees.size)
+        assertEquals(2266, trees.size)
     }
 
     @Test

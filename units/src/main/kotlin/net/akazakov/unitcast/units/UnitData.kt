@@ -26,6 +26,12 @@ public object UnitData {
             line.forms.filter { it.isShown }.map { expressionOf(line.factors).key() to it.text }
         }.toMap()
 
+    /**
+     * The units that write one amount together, as in `1h30m`, the largest first, each with its symbol there. All have
+     * the same dimension.
+     */
+    public val parts: List<Pair<CatalogUnit, String>> = file.parts.map { (id, symbol) -> unit(id) to symbol }
+
     /** Every unit in the order of the files. */
     internal val definitions: Collection<UnitDefinition> get() = built.definitions.values
 

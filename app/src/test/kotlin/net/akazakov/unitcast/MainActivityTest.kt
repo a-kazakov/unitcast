@@ -1,6 +1,7 @@
 package net.akazakov.unitcast
 
 import android.content.Context
+import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
@@ -19,6 +20,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
 import net.akazakov.unitcast.ui.Tags
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -63,7 +65,7 @@ class MainActivityTest {
     @Test
     fun `a tap on an example answers it, and the keyboard stays open`() {
         rule.waitUntilAtLeastOneExists(hasText("240 miles at 60 mph"), TIMEOUT_MILLIS)
-        rule.onNodeWithText("240 miles at 60 mph").assertTextContains("4 h").performClick()
+        rule.onNodeWithText("240 miles at 60 mph").performClick()
         rule.waitUntilAtLeastOneExists(hasTestTag(Tags.ANSWER).and(hasText("4 h")), TIMEOUT_MILLIS)
         rule.onNodeWithTag(Tags.FIELD).assertTextContains("240 miles at 60 mph").assertIsFocused()
         val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
@@ -100,6 +102,29 @@ class MainActivityTest {
                 assertTrue(unit.fetchSemanticsNode().boundsInWindow.bottom <= row.bottom)
             }
         }
+    }
+
+    @Test
+    fun `times follow the clock of the device when the app is visible again`() {
+        setClock("12")
+        rule.onNodeWithTag(Tags.FIELD).performTextInput("6 pm UTC in UTC")
+        rule.waitUntilAtLeastOneExists(
+            hasTestTag(Tags.PARSED).and(hasText("6:00 pm", substring = true)),
+            TIMEOUT_MILLIS,
+        )
+
+        listOf("24" to "18:00 UTC", "12" to "6:00 pm UTC").forEach { (clock, time) ->
+            rule.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
+            setClock(clock)
+            rule.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+            listOf(Tags.PARSED, Tags.ANSWER).forEach { tag ->
+                rule.waitUntilAtLeastOneExists(hasTestTag(tag).and(hasText(time, substring = true)), TIMEOUT_MILLIS)
+            }
+        }
+    }
+
+    private fun setClock(hours: String) {
+        Settings.System.putString(rule.activity.contentResolver, Settings.System.TIME_12_24, hours)
     }
 
     /** Tells the window about a keyboard of this [height], as the system does. */

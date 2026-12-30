@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.placeCursorAtEnd
@@ -30,14 +31,17 @@ import net.akazakov.unitcast.engine.UnitWord
 internal fun keysHeight(): Dp =
     with(LocalDensity.current) { maxOf(48.dp, MaterialTheme.typography.labelLarge.lineHeight.toDp() + 16.dp) }
 
-/** One row right above the keyboard: the [units] that may follow the text. It keeps its place if there are none. */
+/**
+ * One row right above the keyboard and as wide as it: the [units] that may follow the text. It keeps its place if there
+ * are none.
+ */
 @Composable
 internal fun Keys(units: List<UnitWord>?, field: TextFieldState, modifier: Modifier = Modifier) {
     val scroll = rememberScrollState()
     // New units start where the user can see them.
     LaunchedEffect(units) { scroll.scrollTo(0) }
     Row(
-        modifier.testTag(Tags.KEYS).height(keysHeight()).horizontalScroll(scroll),
+        modifier.testTag(Tags.KEYS).height(keysHeight()).horizontalScroll(scroll).padding(horizontal = Margin),
         spacedBy(4.dp),
         Alignment.CenterVertically,
     ) {

@@ -55,7 +55,7 @@ fun UnitcastScreen(viewModel: UnitcastViewModel, modifier: Modifier = Modifier) 
             viewModel::onPick,
             viewModel::record,
             viewModel::onOpen,
-            { viewModel.onOpen(it, isExample = true) },
+            { viewModel.onOpen(HistoryEntry(it, answer = ""), isExample = true) },
             viewModel::onClearHistory,
         )
     }
@@ -69,7 +69,7 @@ internal class ScreenActions(
     val onPick: (PickedReading) -> Unit = {},
     val onShowHistory: () -> Unit = {},
     val onOpen: (HistoryEntry) -> Unit = {},
-    val onExample: (HistoryEntry) -> Unit = {},
+    val onExample: (String) -> Unit = {},
     val onClearHistory: () -> Unit = {},
 )
 
@@ -159,18 +159,19 @@ private fun MainScreen(
             },
             parsed = { ParsedLineText(shown, actions.onPick) },
             answer = { MainAnswer(shown.result, shown.isStale, copy) },
-            rest = { Rest(shown, field, copy) },
+            rest = { Rest(shown, copy) },
             examples = {
                 if (isEmpty) {
                     Examples(
-                        state.examples,
-                        onClick = { example ->
-                            actions.onExample(example)
-                            field.setTextAndPlaceCursorAtEnd(example.text)
+                        exampleQueries(),
+                        onClick = { query ->
+                            actions.onExample(query)
+                            field.setTextAndPlaceCursorAtEnd(query)
                         },
                     )
                 }
             },
+            keys = { Keys(state.units, field) },
         )
     }
 }

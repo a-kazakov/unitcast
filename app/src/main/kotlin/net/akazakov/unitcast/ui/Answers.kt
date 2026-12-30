@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -21,8 +23,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
@@ -59,18 +64,23 @@ internal fun MainAnswer(result: Result?, isStale: Boolean, copy: CopyState, modi
         Row(Modifier.padding(horizontal = 20.dp), spacedBy(12.dp), Alignment.CenterVertically) {
             val style = MaterialTheme.typography.headlineLargeEmphasized
             FittingText(AnnotatedString(text), style, Modifier.weight(1f), maxLines = 2)
-            if (copy.isCopied(answer)) {
-                CopiedMark()
-            } else if (result.ratesDate != null) {
-                FittingText(
-                    AnnotatedString(stringResource(R.string.rates_of, shortDate(result.ratesDate))),
-                    MaterialTheme.typography.labelSmall.copy(textAlign = TextAlign.End),
-                    Modifier.widthIn(max = 72.dp),
-                    maxLines = 2,
-                )
-            }
+            if (result.oldRatesDate != null) RatesDate(result.oldRatesDate)
+            CopyMark(copy.isCopied(answer))
         }
     }
+}
+
+/** Two lines, the second one is the date. If it does not fit into its line, the text shrinks. */
+@Composable
+private fun RatesDate(date: LocalDate) {
+    val text = stringResource(R.string.rates_of, shortDate(date))
+    FittingText(
+        AnnotatedString(text),
+        MaterialTheme.typography.labelSmall.copy(textAlign = TextAlign.End),
+        // Spoken as one phrase, without a pause at the end of the line.
+        Modifier.widthIn(max = 72.dp).semantics { contentDescription = text.replace('\n', ' ') },
+        maxLines = 2,
+    )
 }
 
 /** One alternative answer. */
@@ -98,11 +108,10 @@ internal fun AnswerRow(
         Row(Modifier.padding(horizontal = 20.dp), spacedBy(12.dp), Alignment.CenterVertically) {
             val style = MaterialTheme.typography.bodyLarge
             FittingText(AnnotatedString(text), style, Modifier.weight(1f), maxLines = 2)
-            if (copy.isCopied(answer)) {
-                CopiedMark()
-            } else if (answer.kind == ShownAnswer.Kind.Unix) {
+            if (answer.kind == ShownAnswer.Kind.Unix) {
                 Text(stringResource(R.string.unix_time), style = MaterialTheme.typography.labelMedium)
             }
+            CopyMark(copy.isCopied(answer))
         }
     }
 }
@@ -120,9 +129,16 @@ internal data class Position(val index: Int, val count: Int)
 internal fun wholeRows(available: Dp, row: Dp): Int =
     maxOf(0, ((available + ListItemDefaults.SegmentedGap) / (row + ListItemDefaults.SegmentedGap)).toInt())
 
+/** Shows that a tap on the answer copies it, or that it has just done so. The answer says the same to TalkBack. */
 @Composable
-private fun CopiedMark() {
-    Icon(painterResource(R.drawable.ic_check), contentDescription = null)
+private fun CopyMark(isCopied: Boolean) {
+    val color = LocalContentColor.current
+    Icon(
+        painterResource(if (isCopied) R.drawable.ic_check else R.drawable.ic_copy),
+        contentDescription = null,
+        Modifier.size(20.dp),
+        tint = if (isCopied) color else color.copy(alpha = 0.6f),
+    )
 }
 
 @Composable
@@ -130,6 +146,7 @@ private fun Modifier.copyable(isCopied: Boolean): Modifier {
     val label = stringResource(R.string.copy)
     val copied = stringResource(R.string.copied)
     return semantics {
+        role = Role.Button
         onClick(label, null)
         if (isCopied) stateDescription = copied
     }

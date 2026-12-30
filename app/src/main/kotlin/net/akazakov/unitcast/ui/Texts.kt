@@ -22,6 +22,7 @@ internal object Tags {
     const val KEYS = "keys"
     const val UNIT = "unit"
     const val EXAMPLE = "example"
+    const val EXPLANATION = "explanation"
 }
 
 @StringRes

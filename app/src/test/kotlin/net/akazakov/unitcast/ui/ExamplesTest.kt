@@ -18,7 +18,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.TextRange
-import net.akazakov.unitcast.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -26,6 +25,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 private const val SMALL_PHONE = "w360dp-h640dp-mdpi"
 private const val PHONE = "w411dp-h915dp-mdpi"
@@ -39,69 +39,83 @@ class ExamplesTest {
     private val screen = ScreenRobot(rule)
 
     @Test
-    fun `every example has an answer`() {
-        val queries = rule.activity.resources.getStringArray(R.array.examples).asList()
-        assertEquals(queries, examples().map { it.text })
+    fun `every example has an answer`() = examples().forEach { result(it) }
+
+    @Test
+    fun `examples have the decimal separator of the user`() {
+        val before = Locale.getDefault()
+        Locale.setDefault(Locale.GERMANY)
+        try {
+            screen.show(null)
+            rule.onNodeWithText("9,99 usd/mo over 1 year").assertExists()
+        } finally {
+            Locale.setDefault(before)
+        }
     }
 
     @Test
-    fun `phone, keyboard open`() = check(rows = 8, keyboard = 340)
+    fun `phone, keyboard open`() = check(rows = 6, keyboard = 340)
 
     @Test
     fun `phone, keyboard closed`() = check(rows = 10, keyboard = 0)
 
     @Test
     @Config(fontScale = 2f)
-    fun `phone, keyboard open, large font`() = check(rows = 8, keyboard = 340)
+    fun `phone, keyboard open, large font`() = check(rows = 3, keyboard = 340)
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
-    fun `small phone, keyboard open`() = check(rows = 4, keyboard = 260)
+    fun `small phone, keyboard open`() = check(rows = 2, keyboard = 260)
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
-    fun `small phone, keyboard closed`() = check(rows = 9, keyboard = 0)
+    fun `small phone, keyboard closed`() = check(rows = 7, keyboard = 0)
 
     @Test
     @Config(qualifiers = SMALL_PHONE, fontScale = 2f)
-    fun `small phone, keyboard open, large font`() = check(rows = 4, keyboard = 260)
+    fun `small phone, keyboard open, large font`() = check(rows = 4, keyboard = 260, isExplained = false)
 
     @Test
     @Config(qualifiers = LANDSCAPE)
-    fun `landscape, keyboard open`() = check(rows = 1, keyboard = 200)
+    fun `landscape, keyboard open`() = check(rows = 1, keyboard = 200, isExplained = false)
 
     @Test
     @Config(qualifiers = LANDSCAPE)
-    fun `landscape, keyboard closed`() = check(rows = 5, keyboard = 0)
+    fun `landscape, keyboard closed`() = check(rows = 2, keyboard = 0)
 
     @Test
     @Config(qualifiers = LANDSCAPE, fontScale = 2f)
-    fun `landscape, keyboard open, large font`() = check(rows = 1, keyboard = 200)
+    fun `landscape, keyboard open, large font`() = check(rows = 1, keyboard = 200, isExplained = false)
 
-    /** Expects the first [rows] examples, whole, between the field and the keys, and a layout that never moves. */
-    private fun check(rows: Int, keyboard: Int) {
+    /**
+     * Expects the first [rows] examples, whole, between the field and the keys, below the whole explanation if there
+     * is one, and a layout that never moves.
+     */
+    private fun check(rows: Int, keyboard: Int, isExplained: Boolean = true) {
         screen.show(null, keyboard)
         val field = screen.bounds(Tags.FIELD)
         val keys = screen.bounds(Tags.KEYS)
         val shown = rule.onAllNodesWithTag(Tags.EXAMPLE)
         val places = shown.fetchSemanticsNodes().map { it.boundsInRoot }
         assertEquals(rows, places.size)
-        examples().take(rows).forEachIndexed { index, example ->
-            shown[index].assertTextEquals(example.text, example.answer)
-        }
+        examples().take(rows).forEachIndexed { index, query -> shown[index].assertTextEquals(query) }
+        val explanation = rule.onAllNodesWithTag(Tags.EXPLANATION).fetchSemanticsNodes().map { it.boundsInRoot }
+        assertEquals(if (isExplained) 2 else 0, explanation.size)
+        assertTrue(explanation.all { !it.overlaps(field) && it.bottom <= places.first().top })
         places.forEach { place ->
             assertTrue("$place is too low", place.height >= 48)
             assertTrue("$place is not between $field and $keys", !place.overlaps(field) && place.bottom <= keys.top)
         }
         assertTrue("overlap: $places", places.zipWithNext().all { (upper, lower) -> upper.bottom <= lower.top })
         screen.assertWholeTexts(Tags.EXAMPLE)
+        screen.assertWholeTexts(Tags.EXPLANATION)
 
         rule.onNodeWithTag(Tags.FIELD).performTextInput("8")
         assertGone(field, keys)
     }
 
     private fun assertGone(field: Rect, keys: Rect) {
-        rule.onNodeWithTag(Tags.EXAMPLE).assertDoesNotExist()
+        listOf(Tags.EXAMPLE, Tags.EXPLANATION).forEach { rule.onNodeWithTag(it).assertDoesNotExist() }
         assertEquals(field, screen.bounds(Tags.FIELD))
         assertEquals(keys, screen.bounds(Tags.KEYS))
     }
@@ -109,7 +123,7 @@ class ExamplesTest {
     @Test
     fun `a tap types the query, and the field keeps the focus and the keyboard`() {
         val tapped = mutableListOf<String>()
-        screen.show(null, 340, actions = ScreenActions(onExample = { tapped += it.text }))
+        screen.show(null, 340, actions = ScreenActions(onExample = { tapped += it }))
         rule.onNodeWithText("20% off 80")
             .assertHasClickAction()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))

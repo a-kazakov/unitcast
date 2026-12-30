@@ -22,8 +22,11 @@ import java.util.Locale
 
 private val engine = Engine()
 
+/** The date of [calculated] in California, where the user is. In UTC it is already the next one. */
+internal val today: LocalDate = LocalDate.of(2026, 12, 29)
+
 private val ratesOfTheDay = ExchangeRates(
-    LocalDate.of(2026, 12, 29),
+    today,
     mapOf(
         "CAD" to "1.4366",
         "CHF" to "0.86595",
@@ -41,10 +44,12 @@ internal fun calculated(
     text: String,
     picks: List<PickedReading> = emptyList(),
     favourites: List<String> = emptyList(),
+    ratesDate: LocalDate = today,
+    is24Hour: Boolean = false,
 ): Calculation {
     val request = Request(
         text = text,
-        locale = LocaleData("US", '.', ',', DateOrder.MonthFirst),
+        locale = LocaleData("US", '.', ',', DateOrder.MonthFirst, is24Hour),
         now = Instant.parse("2026-12-30T05:36:00Z"),
         zone = ZoneId.of("America/Los_Angeles"),
         rates = ratesOfTheDay,
@@ -53,13 +58,14 @@ internal fun calculated(
     val response = engine.answer(request)
     val known = (favourites + defaultUnits(Locale.US)).distinct()
     val units = engine.unitsAfter(request, response, known) { engine.wordFor(it, request) }
-    return Calculation(response, ratesOfTheDay.date, units)
+    return Calculation(response, ratesDate, today, units)
 }
 
 internal fun unitsAt(text: String, favourites: List<String> = emptyList()): List<UnitWord> =
     calculated(text, favourites = favourites).units.orEmpty()
 
-internal fun result(text: String): Result = (outcomeOf(text, calculated(text)) as Outcome.Success).result
+internal fun result(text: String, ratesDate: LocalDate = today, is24Hour: Boolean = false): Result =
+    (outcomeOf(text, calculated(text, ratesDate = ratesDate, is24Hour = is24Hour)) as Outcome.Success).result
 
 internal fun quantity(number: String, unit: String, key: String? = unit) =
     ShownAnswer(ShownAnswer.Kind.Quantity, number, unit, key)
@@ -70,11 +76,9 @@ internal val francs = result("100 swiss francs")
 internal val long = result("(next Friday at 2:15 UTC - now) at (14 USD/h + 2 EUR/day)")
 internal val moment = result("3 pm in Tokyo")
 
-/** The examples of the app, answered by the real engine. */
-internal fun examples(): List<HistoryEntry> =
-    RuntimeEnvironment.getApplication().resources.getStringArray(R.array.examples).map { query ->
-        HistoryEntry(query, result(query).answers.first().text)
-    }
+/** The queries that an empty field offers. */
+internal fun examples(): List<String> =
+    RuntimeEnvironment.getApplication().resources.getStringArray(R.array.examples).asList()
 
 /** More answers than one query has, to fill large windows. */
 internal val crowded = with(ounces) {

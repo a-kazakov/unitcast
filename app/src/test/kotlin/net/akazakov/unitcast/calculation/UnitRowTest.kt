@@ -16,7 +16,7 @@ class UnitRowTest {
 
     @Test
     fun `where a unit is expected the row has the best units, the same for all digits`() {
-        val best = listOf("CHF", "nautical-mile", "USD", "EUR", "mile", "kilometer", "pound", "kilogram")
+        val best = listOf("CHF", "nautical-mile") + defaultUnits(Locale.US)
         listOf("", "5", "50", "50.", "50.5", "1,000", "1/2", "5 thousand", "2 + 3", "5 km + 3").forEach {
             assertEquals(it, best, after(it))
         }

@@ -7,8 +7,8 @@ import net.akazakov.unitcast.engine.ShownAnswer.Kind
 import net.akazakov.unitcast.engine.UnitWord
 import java.util.Locale
 
-/** How many units a tap can type. */
-internal const val UNITS_SHOWN = 8
+/** How many units a tap can type: enough for the whole width of a tablet. A narrower row scrolls. */
+internal const val UNITS_SHOWN = 24
 
 private val americanUnits = listOf("USD", "EUR", "mile", "kilometer", "pound", "kilogram", "fahrenheit", "celsius")
 private val metricUnits = listOf("USD", "EUR", "kilometer", "mile", "kilogram", "pound", "celsius", "fahrenheit")

@@ -1,6 +1,7 @@
 package net.akazakov.unitcast
 
 import android.app.Application
+import android.text.format.DateFormat
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
 import kotlinx.coroutines.CoroutineScope
@@ -34,5 +35,10 @@ class Services(application: Application) {
         scope,
     )
     val rates: Rates = StoredRates(RatesStore(application.noBackupFilesDir.resolve("rates.json")))
-    val calculator: Calculator = EngineCalculator(scope, rates::current) { userData.favourites.first() }
+    val calculator: Calculator = EngineCalculator(
+        scope,
+        rates::current,
+        is24Hour = { DateFormat.is24HourFormat(application) },
+        favourites = { userData.favourites.first() },
+    )
 }

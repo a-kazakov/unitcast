@@ -5,6 +5,7 @@ import net.akazakov.unitcast.evaluator.Evaluator
 import net.akazakov.unitcast.evaluator.withAverages
 import net.akazakov.unitcast.language.english.EnglishLanguage
 import net.akazakov.unitcast.language.english.enUs
+import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
@@ -22,6 +23,10 @@ import java.time.ZoneId
 /** The moment, the place and the exchange rates that the corpus assumes. */
 internal val corpusNow: Instant = Instant.parse("2026-12-30T05:36:00Z")
 internal val corpusZone: ZoneId = ZoneId.of("America/Los_Angeles")
+
+/** The user of the corpus with a clock that counts to 24. */
+internal val with24Hours: LocaleData =
+    with(enUs) { LocaleData(region, decimalSeparator, groupSeparator, dateOrder, is24Hour = true) }
 internal val corpusRates: ExchangeRates = checkNotNull(exchangeRatesFrom(readResource("rates-usd.json")))
 
 /** The parser with all rules, English and real units, and the evaluator, where and when the corpus is. */
@@ -37,7 +42,7 @@ internal object RealWorld {
     fun evaluate(tree: Node): Evaluation = evaluator.evaluate(tree)
 
     /** The line as the engine shows it, see [withAverages]. */
-    fun print(tree: Node): String = printer.print(evaluator.withAverages(tree), enUs).text
+    fun print(tree: Node, locale: LocaleData = enUs): String = printer.print(evaluator.withAverages(tree), locale).text
 
     /** Whether both trees have the same meaning, if every month and year has its average length. */
     fun areSame(one: Node, other: Node): Boolean = evaluator.withAverages(one).hasSameMeaningAs(

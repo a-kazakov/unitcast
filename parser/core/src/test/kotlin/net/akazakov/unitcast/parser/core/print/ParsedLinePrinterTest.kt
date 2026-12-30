@@ -44,6 +44,17 @@ class ParsedLinePrinterTest {
     }
 
     @Test
+    fun `a clock with 24 hours has no halves of the day`() {
+        val locale = with(TinyWorld.locale) {
+            LocaleData(region, decimalSeparator, groupSeparator, dateOrder, is24Hour = true)
+        }
+
+        assertEquals("Moonb 3, 2026, 0:05 far away", print(Moment(day.atTime(0, 5), away, span), locale))
+        assertEquals("12:00", print(TimeOfDay(LocalTime.NOON, zone = null, span), locale))
+        assertEquals("13:02:03 far away", print(time(13, 250_000_000), locale))
+    }
+
+    @Test
     fun `targets follow an arrow`() {
         val targets = listOf(Target.Zone(away), Target.Percent, Target.NumberBase(7), Target.Timestamp)
 

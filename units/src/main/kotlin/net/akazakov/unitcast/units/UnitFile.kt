@@ -15,8 +15,11 @@ internal class UnitFile(text: String) {
     /** Forms that go before those of all units. */
     val firstForms: List<AliasLine>
 
+    /** The ids and symbols of the units that write one amount together. */
+    val parts: List<Pair<String, String>>
+
     init {
-        val lines = contentLines(text)
+        val (partLines, lines) = contentLines(text).partition { it.startsWith(PARTS) }
         val (compoundLines, others) = lines.partition { it.startsWith(COMPOUND) }
         val (firstLines, rest) = others.partition { it.startsWith(FIRST) }
         val (aliasLines, unitLines) = rest.partition { it.startsWith(ALIAS) }
@@ -24,12 +27,15 @@ internal class UnitFile(text: String) {
         aliases = aliasLines.map(::AliasLine)
         firstForms = firstLines.map(::AliasLine)
         compounds = compoundLines.map(::CompoundLine)
+        parts = partLines.flatMap { splitList(it.removePrefix(PARTS)) }
+            .map { it.substringBefore(':') to it.substringAfter(':') }
     }
 
     private companion object {
         const val COMPOUND = ">"
         const val ALIAS = "+"
         const val FIRST = "*"
+        const val PARTS = "&"
     }
 }
 

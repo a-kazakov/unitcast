@@ -16,6 +16,7 @@ private const val TREES = 2000
 /** The parsed line, read as a query, has the meaning of the query that it stands for. */
 class RoundTripTest {
     private val withDecimalComma = LocaleData("YY", decimalSeparator = ',', groupSeparator = '.', DateOrder.DayFirst)
+    private val with24Hours = LocaleData("XX", '.', ',', DateOrder.MonthFirst, is24Hour = true)
     private val queries: List<Pair<String, ParseResult.Success>> = run {
         val random = RandomQueries(Random(SEED))
         generateSequence { random.next() }
@@ -33,7 +34,7 @@ class RoundTripTest {
 
     @Test
     fun `printing and parsing keeps the meaning`() {
-        for (locale in listOf(InventedWorld.locale, withDecimalComma)) {
+        for (locale in listOf(InventedWorld.locale, withDecimalComma, with24Hours)) {
             for ((text, result) in queries) {
                 val line = InventedWorld.print(result.tree, locale)
                 val again = InventedWorld.treeOf(line, locale)

@@ -35,10 +35,10 @@ internal class FormulaWords(private val language: LanguagePack) {
 
         is DateValue -> date(node.date)
 
-        is TimeOfDay -> listOfNotNull(time(node.time), node.zone?.name).joinToString(" ")
+        is TimeOfDay -> listOfNotNull(time(node.time, locale), node.zone?.name).joinToString(" ")
 
         is Moment -> {
-            val time = time(node.dateTime.toLocalTime())
+            val time = time(node.dateTime.toLocalTime(), locale)
             "${date(node.dateTime.toLocalDate())}, $time ${node.zone.name}"
         }
 
@@ -74,12 +74,13 @@ internal class FormulaWords(private val language: LanguagePack) {
         return "${words.months[date.monthValue - 1]} ${date.dayOfMonth}, $year"
     }
 
-    /** A time on a clock with twelve hours; seconds only if there are any, and never a fraction of them. */
-    private fun time(time: LocalTime): String {
+    /** A time on the clock of the user; seconds only if there are any, and never a fraction of them. */
+    private fun time(time: LocalTime, locale: LocaleData): String {
+        val seconds = if (time.second == 0) "" else ":${twoDigits(time.second)}"
+        val rest = ":${twoDigits(time.minute)}$seconds"
         val hour = (time.hour + HALF_DAY - 1) % HALF_DAY + 1
         val half = if (time.hour < HALF_DAY) words.beforeNoon else words.afterNoon
-        val seconds = if (time.second == 0) "" else ":${twoDigits(time.second)}"
-        return "$hour:${twoDigits(time.minute)}$seconds $half"
+        return if (locale.is24Hour) "${time.hour}$rest" else "$hour$rest $half"
     }
 
     private fun twoDigits(number: Int): String = number.toString().padStart(2, '0')

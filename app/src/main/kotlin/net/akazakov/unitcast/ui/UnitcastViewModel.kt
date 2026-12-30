@@ -21,7 +21,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import net.akazakov.unitcast.R
 import net.akazakov.unitcast.UnitcastApplication
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.PickedReading
@@ -39,18 +38,11 @@ internal const val RECORD_MILLIS = 1_500L
 private const val PICKS = "picks"
 private const val STAGE = "stage"
 
-/** The example [query] with its answer, or `null` if it has none, as `9.99` where the decimal separator is a comma. */
-private suspend fun Calculator.answered(query: String): HistoryEntry? {
-    val outcome = outcomeOf(query, calculate(query, emptyList()))
-    return (outcome as? Outcome.Success)?.let { HistoryEntry(query, it.result.answers.first().text) }
-}
-
 class UnitcastViewModel(
     private val calculator: Calculator,
     private val userData: UserData,
     private val rates: Rates,
     private val saved: SavedStateHandle,
-    private val examples: List<String> = emptyList(),
 ) : ViewModel() {
     private val input = MutableStateFlow(
         Input(
@@ -169,12 +161,7 @@ class UnitcastViewModel(
                 if (isEntered) query.finish()
             }
 
-            outcome == Outcome.Nothing -> {
-                emit(outcome)
-                emit(Outcome.Examples(examples.mapNotNull { calculator.answered(it) }))
-            }
-
-            isEntered -> {
+            outcome == Outcome.Nothing || isEntered -> {
                 emit(outcome)
             }
 
@@ -201,15 +188,8 @@ class UnitcastViewModel(
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
-                val application = application()
-                val services = application.services
-                UnitcastViewModel(
-                    services.calculator,
-                    services.userData,
-                    services.rates,
-                    createSavedStateHandle(),
-                    application.resources.getStringArray(R.array.examples).asList(),
-                )
+                val services = application().services
+                UnitcastViewModel(services.calculator, services.userData, services.rates, createSavedStateHandle())
             }
         }
 
