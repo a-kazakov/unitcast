@@ -1,0 +1,31 @@
+name: codex-review-bootstrap
+
+# Temporary, removed by the next pull request. codex-review.yml only runs from main, so the pull request that
+# introduces it would never get its required status. This publishes it from the reviewer's real verdict.
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions: {}
+
+jobs:
+  status:
+    name: Publish the first review status
+    if: >-
+      github.event.review.user.login == 'a-kazakov-doppelganger[bot]' &&
+      github.event.review.commit_id == github.event.pull_request.head.sha &&
+      startsWith(github.event.review.body, 'CODEX-VERDICT: ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          STATE: >-
+            ${{ startsWith(github.event.review.body, 'CODEX-VERDICT: APPROVE') && 'success' || 'failure' }}
+          URL: ${{ github.event.review.html_url }}
+        run: gh api --silent "repos/$REPOSITORY/statuses/$HEAD_SHA" -f state="$STATE" -f context=codex-review -f target_url="$URL"
