@@ -187,8 +187,8 @@ class EngineTest {
 
     @Test
     fun `an amount in several units is also shown in one of them`() {
-        listOf("40deg21m3s", "40 deg 21 min 3 sec", "40°21'3\"").forEach { assertEquals("40.35°", texts(it).first()) }
-        assertEquals("−40.35°", texts("-40°21'3\"").first())
+        listOf("40deg21m3s", "40 deg 21 min 3 sec", "40°21'3\"").forEach { assertEquals("40.3508°", texts(it).first()) }
+        assertEquals("−40.3508°", texts("-40°21'3\"").first())
         assertEquals("1.6002 m", texts("5 ft 3 in").first())
         assertTrue("5.25 ft" in texts("5 ft 3 in"))
     }
@@ -385,15 +385,47 @@ class EngineTest {
     }
 
     @Test
+    fun `the main answer shows the smallest part that the user wrote`() {
+        fun main(query: String) = answered(query).answers.first().text
+
+        listOf(
+            "20deg + 2m + 3s" to "20.0342°",
+            "20deg + 2m + 3s in deg" to "20.0342°",
+            "-(20deg + 2m + 3s)" to "−20.0342°",
+            "5 km + 3 m in km" to "5.003 km",
+            "1 h + 2 s" to "1.0006 h",
+            "2 h 5 min 3 s" to "2.0842 h",
+            "123 km + 456 m in mi" to "76.712 mi",
+            "5 euros 50 cents in USD" to "6.88 USD",
+            "5 h 20 min" to "5.33 h",
+        ).forEach { (query, answer) -> assertEquals(answer, main(query), query) }
+        assertEquals("60.03 min", answered("1 h + 2 s").answers[2].text)
+    }
+
+    @Test
+    fun `complex and infinite numbers are written as people type them`() {
+        fun texts(query: String) = answered(query).answers.map { it.text }
+
+        assertEquals(listOf("11 − 2i", "11.18 ∠ −10.3°"), texts("(3 + 4i) * (1 - 2i)"))
+        assertEquals(listOf("−i", "1 ∠ −90°"), texts("1/i"))
+        assertEquals(listOf("(3 + 4i) Ω"), texts("(3 + 4i) ohm"))
+        assertEquals(listOf("2i A"), texts("2i A"))
+        assertEquals(listOf("−1"), texts("e^(i*pi)"))
+        assertEquals(listOf("∞ km/h"), texts("5 km / 0 h"))
+        assertEquals(listOf("−∞"), texts("ln(0)"))
+        assertEquals(listOf("∞"), texts("tan(90 deg)"))
+    }
+
+    @Test
     fun `errors have a type and a place`() {
         val unknown = answer("5 kilometters") as Response.NotUnderstood
-        val impossible = answer("2 + 1/0") as Response.NotComputable
+        val impossible = answer("2 + 0/0") as Response.NotComputable
         val withoutRate = answer("5 GBP") as Response.NotComputable
 
         assertEquals(Reason.UnknownWord, unknown.error.reason)
         assertEquals(Span(2, 13), unknown.error.span)
-        assertEquals(EvaluationError(EvaluationError.Reason.DivisionByZero, Span(4, 7)), impossible.error)
-        assertEquals("2 + 1 ÷ 0", impossible.parsed.text)
+        assertEquals(EvaluationError(EvaluationError.Reason.Undefined, Span(4, 7)), impossible.error)
+        assertEquals("2 + 0 ÷ 0", impossible.parsed.text)
         assertEquals(EvaluationError.Reason.MissingRate, withoutRate.error.reason)
     }
 

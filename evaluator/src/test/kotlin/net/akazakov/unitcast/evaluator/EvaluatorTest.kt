@@ -15,10 +15,10 @@ import org.junit.jupiter.api.Test
 class EvaluatorTest {
     @Test
     fun `an error points at the operation that failed`() {
-        val broken = Binary(Operator.Divide, number("1"), number("0"), Span(4, 9))
+        val broken = Binary(Operator.Divide, number("0"), number("0"), Span(4, 9))
         val evaluation = evaluator.evaluate(number("2") + (number("3") * broken)) as Evaluation.Failure
 
-        assertEquals(EvaluationError(Reason.DivisionByZero, Span(4, 9)), evaluation.error)
+        assertEquals(EvaluationError(Reason.Undefined, Span(4, 9)), evaluation.error)
     }
 
     @Test

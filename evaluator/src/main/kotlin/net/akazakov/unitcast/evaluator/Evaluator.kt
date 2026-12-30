@@ -59,12 +59,12 @@ public class Evaluator(rates: ExchangeRates, here: NamedZone) {
     private fun calculate(node: Node): Value = when (node) {
         is NumberLiteral -> plain(literal(node.value))
         is ConstantValue -> plain(node.constant.value())
-        is Quantity -> quantities.quantity(numberOf(node.magnitude), node.unit)
+        is Quantity -> quantities.quantity(amountIn(node.magnitude).value, node.unit)
         is Percent -> percent(numberOf(node.magnitude))
         is Negate -> arithmetic.negate(amountIn(node.operand))
         is Factorial -> plain(factorial(numberOf(node.operand), node.step).toFraction())
         is Binary -> binary(node)
-        is PerUnit -> arithmetic.product(amountIn(node.value), quantities.quantity(Fraction.One, node.unit))
+        is PerUnit -> arithmetic.product(amountIn(node.value), quantities.quantity(Scalar.One, node.unit))
         is Call -> functions.call(node, node.arguments.map(::amountIn))
         is Convert if node.isNumber -> numberIn(node)
         is Convert -> convert(valueOf(node.value), node.target)
@@ -80,7 +80,8 @@ public class Evaluator(rates: ExchangeRates, here: NamedZone) {
 
     private fun amountIn(node: Node): Measure = valueOf(node) as Measure
 
-    private fun numberOf(node: Node): Fraction = (valueOf(node) as Measure).value
+    /** An ordinary number: nobody counts to infinity. */
+    private fun numberOf(node: Node): Fraction = amountIn(node).value.real()
 
     /** The number before the unit of the target. */
     private fun numberIn(node: Convert): Measure {
@@ -111,7 +112,7 @@ public class Evaluator(rates: ExchangeRates, here: NamedZone) {
         is PointValue -> moments.difference(point, other)
 
         is Measure -> {
-            val time = other.span ?: CalendarSpan.ofSeconds(other.value)
+            val time = other.span ?: CalendarSpan.ofSeconds(other.value.real())
             moments.shift(point, if (operator == Operator.Subtract) -time else time)
         }
     }
@@ -136,7 +137,9 @@ private fun resultOf(tree: Node, value: Value): Result {
 private fun amountOf(measure: Measure, target: Target?, tree: Node): Amount = locating(tree) {
     // The root of a length may be a step on the way, but as a result it means nothing.
     if (measure.dimension.exponents.values.any { it.denominator != BigInteger.ONE }) fail(Reason.OutOfDomain)
-    with(measure) { Amount(value, dimension, source, target, tree.isWrittenAmount(), tree.isChain()) }
+    with(measure) {
+        Amount(value.withoutNoise(), dimension, source, target, tree.isWrittenAmount(), tree.smallestPart())
+    }
 }
 
 /** Errors point at the [node] whose operation failed. */
@@ -146,11 +149,13 @@ private fun <T> locating(node: Node, operation: () -> T): T = try {
     throw EvaluationException(EvaluationError(exception.reason, node.span), exception)
 }
 
-private fun Constant.value(): Fraction = when (this) {
-    Constant.Pi -> Pi
-    Constant.Tau -> Pi * Fraction.of(2)
-    Constant.E -> EulersNumber
-    Constant.Phi -> (Fraction.One + root(Fraction.of(5), 2)) / Fraction.of(2)
+private fun Constant.value(): Scalar = when (this) {
+    Constant.Pi -> Pi.toScalar()
+    Constant.Tau -> (Pi * Fraction.of(2)).toScalar()
+    Constant.E -> EulersNumber.toScalar()
+    Constant.Phi -> ((Fraction.One + root(Fraction.of(5), 2)) / Fraction.of(2)).toScalar()
+    Constant.ImaginaryUnit -> Scalar.ImaginaryUnit
+    Constant.Infinity -> Scalar.Infinite.Positive
 }
 
 private fun literal(value: BigDecimal): Fraction {

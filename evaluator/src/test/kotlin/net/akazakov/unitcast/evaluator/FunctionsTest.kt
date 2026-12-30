@@ -27,6 +27,9 @@ class FunctionsTest {
             call(MathFunction.Floor, number("-1.5")) to "-2",
             call(MathFunction.Ceiling, number("-1.5")) to "-1",
             call(MathFunction.Round, number("-2.5")) to "-3",
+            call(MathFunction.Re, two) to "2",
+            call(MathFunction.Im, two) to "0",
+            call(MathFunction.Conjugate, two) to "2",
             call(MathFunction.Average, one, two, number("6")) to "3",
             call(MathFunction.Median, number("6"), one, two) to "2",
             call(MathFunction.Median, number("6"), one, two, number("3")) to "2.5",
@@ -54,6 +57,7 @@ class FunctionsTest {
             call(MathFunction.ArcCosine, one) to "0",
             call(MathFunction.ArcTangent, number("0")) to "0",
             call(MathFunction.ArcCotangent, number("-1")) / quantity("135 degree") to "1",
+            call(MathFunction.Argument, number("-2")) / quantity("180 degree") to "1",
             call(MathFunction.ArcSecant, one) to "0",
             call(MathFunction.ArcCosecant, two) / quantity("30 degree") to "1",
         )
@@ -94,40 +98,27 @@ class FunctionsTest {
         assertSame(number("0"), call(MathFunction.Sine, quantity("1080 degree")))
         assertSame(number("0"), call(MathFunction.Cosine, quantity("-3690 degree")))
         assertSame(number("0.5"), call(MathFunction.Sine, quantity("360000000030 degree")))
-        assertEquals(Reason.OutOfDomain, reason(call(MathFunction.Tangent, quantity("810 degree"))))
+        assertEquals(Scalar.Infinite.Positive, amount(call(MathFunction.Tangent, quantity("810 degree"))).value)
     }
 
     @Test
     fun `some arguments have no result`() {
         val outOfDomain =
             listOf(
-                call(MathFunction.SquareRoot, number("-4")),
-                call(MathFunction.NaturalLogarithm, number("0")),
-                call(MathFunction.Logarithm, number("-1"), two),
                 call(MathFunction.Logarithm, two, one),
                 call(MathFunction.Logarithm, two, number("0")),
-                call(MathFunction.Logarithm, two, number("-2")),
                 call(MathFunction.AnyRoot, two, number("0")),
-                call(MathFunction.AnyRoot, number("-4"), two),
                 call(MathFunction.Factorial, number("-1")),
                 call(MathFunction.Factorial, number("1.5")),
                 call(MathFunction.Variance, one),
-                call(MathFunction.Cotangent, quantity("180 degree")),
-                call(MathFunction.Secant, quantity("90 degree")),
-                call(MathFunction.Cosecant, quantity("0 degree")),
                 call(MathFunction.ArcSecant, number("0.5")),
                 call(MathFunction.ArcCosecant, number("0")),
-                call(MathFunction.HyperbolicCotangent, number("0")),
                 call(MathFunction.InverseHyperbolicCosine, number("0.5")),
-                call(MathFunction.InverseHyperbolicTangent, one),
-                call(MathFunction.InverseHyperbolicCotangent, one),
                 call(MathFunction.ArcSine, number("1.1")),
                 call(MathFunction.ArcCosine, number("-1.1")),
-                call(MathFunction.Tangent, quantity("90 degree")),
                 call(MathFunction.GreatestCommonDivisor, number("1.5"), two),
                 call(MathFunction.StandardDeviation, one),
                 call(MathFunction.Combinations, number("-5"), two),
-                number("-8") power number("0.3"),
             )
 
         outOfDomain.forEach { assertEquals(Reason.OutOfDomain, reason(it), it.toString()) }
@@ -155,19 +146,19 @@ class FunctionsTest {
         assertSame(number("0.5"), call(MathFunction.SquareRoot, number("0.25")))
         assertEquals("1.41421356237309504880168872420", root(decimal("2"), 2).let { floorOf(it, 29) })
         assertSame(number("4"), number("8") power (two / number("3")))
-        assertEquals("1.00000000000000000000", floorOf(amount(root * root / two).value + decimal("1e-30"), 20))
+        assertEquals("1.00000000000000000000", floorOf(real(root * root / two) + decimal("1e-30"), 20))
     }
 
     @Test
     fun `a power that is too long to be exact has fifty digits`() {
-        val large = amount(call(MathFunction.Exponential, number("100"))).value
-        val growth = amount(number("1.000001") power number("1000000")).value
-        val negative = amount(number("-1.000001") power number("-1000001")).value
+        val large = real(call(MathFunction.Exponential, number("100")))
+        val growth = real(number("1.000001") power number("1000000"))
+        val negative = real(number("-1.000001") power number("-1000001"))
 
         assertEquals("2.68811714181614E+43", large.toDecimal(15).toString())
         assertEquals("2.71828046931938", growth.toDecimal(15).toPlainString())
         assertEquals("-0.367879257", negative.toDecimal(9).toPlainString())
-        assertEquals("3.147E-18", amount(call(MathFunction.Exponential, number("-40.3"))).value.toDecimal(4).toString())
+        assertEquals("3.147E-18", real(call(MathFunction.Exponential, number("-40.3"))).toDecimal(4).toString())
     }
 
     @Test

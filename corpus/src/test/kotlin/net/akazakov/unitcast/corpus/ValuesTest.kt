@@ -5,6 +5,8 @@ import net.akazakov.unitcast.evaluator.Evaluation
 import net.akazakov.unitcast.evaluator.EvaluationError
 import net.akazakov.unitcast.evaluator.PointInTime
 import net.akazakov.unitcast.evaluator.Result
+import net.akazakov.unitcast.evaluator.Scalar
+import net.akazakov.unitcast.evaluator.modulus
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.units.absolute
@@ -32,7 +34,7 @@ private val typedNames =
 
 private val errorsOfTheEvaluator =
     mapOf(
-        "division_by_zero" to EvaluationError.Reason.DivisionByZero,
+        "undefined" to EvaluationError.Reason.Undefined,
         "out_of_domain" to EvaluationError.Reason.OutOfDomain,
     )
 
@@ -40,6 +42,15 @@ private val tolerance = Fraction.of(BigDecimal("1e-9"))
 
 internal fun isClose(expected: Fraction, actual: Fraction): Boolean =
     (expected - actual).absolute() <= expected.absolute() * tolerance
+
+/** Both parts must be accurate relative to the number's magnitude. */
+internal fun isClose(expected: Scalar, actual: Scalar): Boolean =
+    if (expected is Scalar.Finite && actual is Scalar.Finite) {
+        val limit = expected.modulus() * tolerance
+        (expected.real - actual.real).absolute() <= limit && (expected.imaginary - actual.imaginary).absolute() <= limit
+    } else {
+        expected == actual
+    }
 
 /** Checks what every query of the corpus is worth: its value and dimension, its moment, or its error. */
 class ValuesTest {
@@ -56,7 +67,7 @@ class ValuesTest {
         )
 
         assertEquals(emptyList<String>(), problems)
-        assertEquals(3490, rows.size)
+        assertEquals(3616, rows.size)
     }
 
     @Test
@@ -85,7 +96,7 @@ class ValuesTest {
         is PointInTime -> isExpected(row, result)
 
         is Amount if row.unit in numberForms ->
-            result.dimension.isNone && isClose(Fraction.of(BigDecimal(row.value)), result.value)
+            result.dimension.isNone && isClose(numberOf(row.value), result.value)
 
         is Amount -> {
             val unit = typedNames[row.unit] ?: row.unit
@@ -93,6 +104,10 @@ class ValuesTest {
             expected.dimension == result.dimension && isClose(expected.value, result.value)
         }
     }
+
+    /** The number of a row, which is a formula such as `3 + 4i` if it is not an ordinary one. */
+    private fun numberOf(value: String): Scalar = value.toBigDecimalOrNull()?.let { Scalar.Finite(Fraction.of(it)) }
+        ?: ((evaluate(value) as Evaluation.Success).result as Amount).value
 
     private fun isExpected(row: CorpusRow, point: PointInTime): Boolean = if (row.unit == "unix") {
         point.at.toInstant() == Instant.ofEpochSecond(row.value.toLong())

@@ -52,7 +52,7 @@ data class Problem(val text: String, val span: Span, val kind: Kind) {
         Syntax,
         IncompatibleUnits,
         TooComplex,
-        DivisionByZero,
+        Undefined,
         OutOfDomain,
         TooLarge,
         MissingRate,
@@ -114,7 +114,7 @@ private fun kindOf(error: ParseError): Problem.Kind = when (error.reason) {
 }
 
 private fun kindOf(error: EvaluationError): Problem.Kind = when (error.reason) {
-    EvaluationError.Reason.DivisionByZero -> Problem.Kind.DivisionByZero
+    EvaluationError.Reason.Undefined -> Problem.Kind.Undefined
     EvaluationError.Reason.OutOfDomain -> Problem.Kind.OutOfDomain
     EvaluationError.Reason.TooLarge -> Problem.Kind.TooLarge
     EvaluationError.Reason.MissingRate -> Problem.Kind.MissingRate

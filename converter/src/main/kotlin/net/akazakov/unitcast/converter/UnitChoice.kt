@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.converter
 
 import net.akazakov.unitcast.evaluator.Amount
+import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
@@ -9,10 +10,14 @@ import net.akazakov.unitcast.units.Turning
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.turning
 
-/** Chooses the units for one [amount], the result of a query with the units [written], for a user with [scores]. */
+/**
+ * Chooses the units for one [amount] of [size] base units, the result of a query with the units [written], for a user
+ * with [scores].
+ */
 internal class UnitChoice(
     private val conversion: Conversion,
     private val amount: Amount,
+    size: Fraction,
     private val written: List<UnitExpression>,
     private val scores: Scores,
 ) {
@@ -24,19 +29,25 @@ internal class UnitChoice(
     private val family = Families.of(reference, amount.dimension)
     private val columns = family?.columns ?: listOf(relativesOf(reference))
     private val isFixed = family?.isFixed ?: true
-    private val numbers = Numbers(conversion, amount, reference, family)
+    private val numbers = Numbers(conversion, amount, size, reference, family)
 
     /** Whether the user wants to know the result of a calculation, and not a unit for an amount. */
     private val isCalculated = !amount.isWritten
 
     /** Only the unit that the query asks for, or else the most useful ones. */
     fun answers(): List<Answer.Quantity> {
-        if (target != null) return listOf(numbers.answerIn(target) ?: lastResort())
+        val answers = (target?.let(::listOf) ?: chosen()).mapNotNull(numbers::answerIn)
+        val main = answers.firstOrNull() ?: numbers.lastResort(source)
+        return listOf(Answer.Quantity(main.amount, main.unit, numbers.stepIn(main.unit))) + answers.drop(1)
+    }
+
+    /** The most useful units, best first. */
+    private fun chosen(): List<Candidate> {
         val listed = listed()
         // There is no point in repeating a unit that the user has written, unless the number in it is new.
-        val chosen = (leading() + liked(listed) + listed + numbers.unreadable(columns.flatten()).filterNot(::isGuess))
-            .filterNot { amount.isWritten && !amount.isChain && it.key == source?.key }
-        return chosen.distinctBy { it.key }.mapNotNull(numbers::answerIn).ifEmpty { listOf(lastResort()) }
+        return (leading() + liked(listed) + listed + numbers.unreadable(columns.flatten()).filterNot(::isGuess))
+            .filterNot { amount.isWritten && amount.smallestPart == null && it.key == source?.key }
+            .distinctBy { it.key }
     }
 
     /**
@@ -119,10 +130,6 @@ internal class UnitChoice(
      */
     private fun isUseful(unit: Candidate): Boolean =
         numbers.readsWell(unit) || (numbers.isAcceptable(unit) && (!isFixed || newPartsOf(unit).all(Families::isFixed)))
-
-    /** For an amount that has no other unit. */
-    private fun lastResort(): Answer.Quantity = source?.let(numbers::answerIn)
-        ?: checkNotNull(numbers.answerIn(Candidate(UnitData.baseUnits(amount.dimension))))
 }
 
 /** The first units of all columns, then the second ones and so on. */
@@ -134,10 +141,10 @@ private fun sourceOf(amount: Amount): Candidate? = candidateOf(amount.source)?.l
     Families.of(unit, amount.dimension)?.namedLike(unit) ?: unit
 }
 
-private fun candidateOf(form: Target?): Candidate? = (form as? Target.Unit)?.let { Candidate(it.expression) }
+internal fun candidateOf(form: Target?): Candidate? = (form as? Target.Unit)?.let { Candidate(it.expression) }
 
 /** At most two factors, and none of them measures what another one measures too, as in kWh/day. */
-private fun isSimple(unit: UnitExpression): Boolean {
+internal fun isSimple(unit: UnitExpression): Boolean {
     val bases = unit.factors.flatMap { it.unit.dimension.exponents.keys }
     return unit.factors.size <= 2 && bases.distinct() == bases
 }

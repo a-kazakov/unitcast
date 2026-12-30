@@ -71,6 +71,10 @@ internal val functionNames: List<FunctionName> =
         MathFunction.CubeRoot to listOf("cbrt", "∛"),
         MathFunction.Power to listOf("pow"),
         MathFunction.Absolute to listOf("abs"),
+        MathFunction.Re to listOf("re"),
+        MathFunction.Im to listOf("im"),
+        MathFunction.Conjugate to listOf("conj"),
+        MathFunction.Argument to listOf("arg"),
         MathFunction.Sign to listOf("sign", "sgn", "signum"),
         MathFunction.Truncate to listOf("trunc", "truncate"),
         MathFunction.Floor to listOf("floor"),
@@ -118,7 +122,8 @@ internal val functionNames: List<FunctionName> =
         FunctionName("lb", MathFunction.Logarithm, lastArgument = BigDecimal(2)) +
         FunctionName("root", MathFunction.AnyRoot, lastArgument = BigDecimal(2), isIndexed = true)
 
-private val circularConstants = setOf(Constant.Pi, Constant.Tau)
+/** Exponents and arguments with the imaginary unit are angles in radians, as in Euler's formula. */
+private val circularConstants = setOf(Constant.Pi, Constant.Tau, Constant.ImaginaryUnit)
 
 internal val constantNames: List<ConstantName> =
     mapOf(
@@ -126,6 +131,8 @@ internal val constantNames: List<ConstantName> =
         Constant.Tau to listOf("tau", "τ"),
         Constant.E to listOf("e"),
         Constant.Phi to listOf("phi", "φ"),
+        Constant.ImaginaryUnit to listOf("i"),
+        Constant.Infinity to listOf("∞", "inf", "infinity"),
     ).flatMap { (constant, phrases) ->
         phrases.map {
             ConstantName(

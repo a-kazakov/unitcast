@@ -44,6 +44,8 @@ public enum class Constant {
 
     /** The golden ratio. */
     Phi,
+    ImaginaryUnit,
+    Infinity,
 }
 
 /** A [magnitude] of a [unit]. */

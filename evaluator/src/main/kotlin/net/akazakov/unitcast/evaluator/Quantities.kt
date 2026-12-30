@@ -16,17 +16,18 @@ internal class Quantities(private val conversion: Conversion) {
     /** How many base units a [unit] is. */
     fun factorOf(unit: UnitExpression): Fraction = conversion.factorOf(unit) ?: fail(Reason.MissingRate)
 
-    fun quantity(magnitude: Fraction, unit: UnitExpression): Measure {
+    fun quantity(magnitude: Scalar, unit: UnitExpression): Measure {
         val zero = conversion.zeroOf(unit)
         val value = magnitude * factorOf(unit) + zero
         val dimension = unit.dimension()
-        val span = if (dimension == duration) spanOf(magnitude, unit) ?: CalendarSpan.ofSeconds(value) else null
+        val span = magnitude.realOrNull()?.takeIf { dimension == duration }
+            ?.let { spanOf(it, unit) ?: CalendarSpan.ofSeconds(it * factorOf(unit)) }
         return Measure(value, dimension, Target.Unit(unit), zero, span).aboveAbsoluteZero()
     }
 
     /** The same amount in another form. A value of the inverse dimension becomes its reciprocal. */
     fun convert(value: Measure, target: Target): Measure {
-        if (target !is Target.Unit) return Measure(value.value, value.dimension, target)
+        if (target !is Target.Unit) return Measure(value.value.real().toScalar(), value.dimension, target)
         val unit = target.expression
         // An unknown rate is an error even if the value does not need it.
         factorOf(unit)
@@ -35,8 +36,7 @@ internal class Quantities(private val conversion: Conversion) {
         val zero = conversion.zeroOf(unit)
         return when {
             dimension == value.dimension -> Measure(turned, dimension, target, zero, value.span)
-            turned.sign == 0 -> fail(Reason.DivisionByZero)
-            else -> Measure(Fraction.One / turned, dimension, target, zero)
+            else -> Measure(Scalar.One / turned, dimension, target, zero)
         }
     }
 
@@ -55,4 +55,8 @@ internal class Quantities(private val conversion: Conversion) {
 }
 
 internal fun percent(hundredths: Fraction): Measure =
-    Measure(hundredths / Fraction.of(100), Dimension.None, Target.Percent)
+    Measure((hundredths / Fraction.of(100)).toScalar(), Dimension.None, Target.Percent)
+
+/** The number before the [unit] for this [value] in base units of the same dimension. */
+public fun Conversion.numberOf(value: Scalar, unit: UnitExpression): Scalar =
+    (value - zeroOf(unit)) / (factorOf(unit) ?: fail(Reason.MissingRate))

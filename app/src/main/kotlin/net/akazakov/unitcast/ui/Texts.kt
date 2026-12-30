@@ -34,7 +34,7 @@ internal fun Problem.Kind.message(): Int = when (this) {
     Problem.Kind.Syntax -> R.string.syntax
     Problem.Kind.IncompatibleUnits -> R.string.incompatible_units
     Problem.Kind.TooComplex -> R.string.too_complex
-    Problem.Kind.DivisionByZero -> R.string.division_by_zero
+    Problem.Kind.Undefined -> R.string.undefined
     Problem.Kind.OutOfDomain -> R.string.out_of_domain
     Problem.Kind.TooLarge -> R.string.too_large
     Problem.Kind.MissingRate -> R.string.missing_rate

@@ -64,7 +64,7 @@
 {"id": "02-26", "domain": "weight", "query": "1 elephant in tonnes", "expect": "error", "error": "unknown_word", "note": "an object is not a unit"}
 {"id": "02-27", "domain": "weight", "query": "my weight in kg", "expect": "error", "error": "unknown_word", "note": "the calculator does not know the user"}
 {"id": "02-28", "domain": "weight", "query": "4 kg -", "expect": "error", "error": "incomplete", "note": "minus without a right side"}
-{"id": "02-29", "domain": "weight", "query": "10 kg / (2 - 2)", "expect": "error", "error": "division_by_zero", "note": "the divisor becomes zero only after calculation"}
+{"id": "02-29", "domain": "weight", "query": "10 kg / (2 - 2)", "expect": "ok", "parsed": "10 kilograms ÷ (2 − 2)", "value": "inf", "unit": "kg", "note": "the divisor becomes zero only after calculation"}
 {"id": "02-30", "domain": "weight", "query": "1..5 kg in lb", "expect": "error", "error": "invalid_number", "note": "double decimal point"}
 {"id": "02-31", "domain": "weight", "query": "(2 kg)(3)", "expect": "error", "error": "missing_operator", "note": "no implied multiplication between parentheses"}
 {"id": "02-32", "domain": "weight", "query": "12 stone 5 lb in kg", "expect": "ok", "parsed": "(12 stone + 5 pounds) → kilograms", "value": "78.47148001", "unit": "kg", "note": "British body weight without a plus"}
@@ -96,7 +96,7 @@
 {"id": "03-25", "domain": "volume", "query": "1 liter in kg", "expect": "error", "error": "incompatible_units", "note": "needs a density: which liquid?"}
 {"id": "03-26", "domain": "volume", "query": "3 bathtubs in liters", "expect": "error", "error": "unknown_word", "note": "an object is not a unit"}
 {"id": "03-27", "domain": "volume", "query": "2 cups sugar in ml", "expect": "error", "error": "unknown_word", "note": "sugar is an extra word"}
-{"id": "03-28", "domain": "volume", "query": "5 liters / 0 in gallons", "expect": "error", "error": "division_by_zero", "note": "0 in is not zero inches; the divisor is a plain zero"}
+{"id": "03-28", "domain": "volume", "query": "5 liters / 0 in gallons", "expect": "ok", "parsed": "5 liters ÷ 0 → US gallons", "value": "inf", "unit": "gal", "note": "0 in is not zero inches; the divisor is a plain zero"}
 {"id": "03-29", "domain": "volume", "query": "3,00 ml in oz", "expect": "error", "error": "invalid_number", "note": "a comma needs three digits after it in en-US"}
 {"id": "03-30", "domain": "volume", "query": "1/2(4 L + 2 L)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "03-31", "domain": "volume", "query": "2 L + * 3 L", "expect": "error", "error": "syntax", "note": "plus followed by times"}
@@ -127,7 +127,7 @@
 {"id": "04-24", "domain": "area", "query": "2 football fields in acres", "expect": "error", "error": "unknown_word", "note": "an object is not a unit"}
 {"id": "04-25", "domain": "area", "query": "my garden in acres", "expect": "error", "error": "unknown_word", "note": "needs outside knowledge"}
 {"id": "04-26", "domain": "area", "query": "5 acres *", "expect": "error", "error": "incomplete", "note": "times without a right side"}
-{"id": "04-27", "domain": "area", "query": "10 m^2 / 0 m", "expect": "error", "error": "division_by_zero", "note": "the zero has a unit"}
+{"id": "04-27", "domain": "area", "query": "10 m^2 / 0 m", "expect": "ok", "parsed": "10 meters^2 ÷ 0 meters", "value": "inf", "unit": "m", "note": "the zero has a unit"}
 {"id": "04-28", "domain": "area", "query": "1.000.000 m^2 in hectares", "expect": "error", "error": "invalid_number", "note": "European grouping is not valid in en-US"}
 {"id": "04-29", "domain": "area", "query": "4(2 m * 3 m)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "04-30", "domain": "area", "query": "100 sq ft × ÷ 2", "expect": "error", "error": "syntax", "note": "two typographic operators in a row"}
@@ -204,7 +204,7 @@
 {"id": "06-29", "domain": "speed", "query": "warp 9 in km/h", "expect": "error", "error": "unknown_word", "note": "fiction is not in the unit table"}
 {"id": "06-30", "domain": "speed", "query": "60 mph uphill in km/h", "expect": "error", "error": "unknown_word", "note": "uphill is an extra word"}
 {"id": "06-31", "domain": "speed", "query": "60 mph +", "expect": "error", "error": "incomplete", "note": "plus without a right side"}
-{"id": "06-32", "domain": "speed", "query": "100 km / 0 h in mph", "expect": "error", "error": "division_by_zero", "note": "the zero has a unit"}
+{"id": "06-32", "domain": "speed", "query": "100 km / 0 h in mph", "expect": "ok", "parsed": "100 kilometers ÷ 0 hours → miles/hour", "value": "inf", "unit": "mph", "note": "the zero has a unit"}
 {"id": "06-33", "domain": "speed", "query": "6.0.5 km/h in mph", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
 {"id": "06-34", "domain": "speed", "query": "(60 mph)) in km/h", "expect": "error", "error": "syntax", "note": "one closing parenthesis too many"}
 {"id": "06-35", "domain": "speed", "query": "10 km in 45 minutes in km/h", "expect": "ok", "parsed": "10 kilometers ÷ 45 minutes → kilometers/hour", "value": "13.333333333333333333", "unit": "km/h", "note": "in before a number with a unit divides"}
@@ -241,7 +241,7 @@
 {"id": "07-30", "domain": "duration", "query": "15 minutes of fame in seconds", "expect": "error", "error": "unknown_word", "note": "fame is an extra word"}
 {"id": "07-31", "domain": "duration", "query": "a while in minutes", "expect": "error", "error": "unknown_word", "note": "while is not a unit"}
 {"id": "07-32", "domain": "duration", "query": "5 hours -", "expect": "error", "error": "incomplete", "note": "minus without a right side"}
-{"id": "07-33", "domain": "duration", "query": "2 h / 0", "expect": "error", "error": "division_by_zero", "note": "plain zero"}
+{"id": "07-33", "domain": "duration", "query": "2 h / 0", "expect": "ok", "parsed": "2 hours ÷ 0", "value": "inf", "unit": "h", "note": "plain zero"}
 {"id": "07-34", "domain": "duration", "query": "1,0 h in min", "expect": "error", "error": "invalid_number", "note": "decimal comma is not en-US"}
 {"id": "07-35", "domain": "duration", "query": "3(1 h + 10 min)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "07-36", "domain": "duration", "query": "1 h 30 min", "expect": "ok", "parsed": "1 hour + 30 minutes", "value": "5400", "unit": "s", "note": "neighbours add up"}
@@ -282,7 +282,7 @@
 {"id": "08-32", "domain": "pressure", "query": "1 candy bar in psi", "expect": "error", "error": "unknown_word", "note": "candy is an extra word although bar is a unit"}
 {"id": "08-33", "domain": "pressure", "query": "35 psi cold in bar", "expect": "error", "error": "unknown_word", "note": "cold is an extra word"}
 {"id": "08-34", "domain": "pressure", "query": "30 psi *", "expect": "error", "error": "incomplete", "note": "times without a right side"}
-{"id": "08-35", "domain": "pressure", "query": "1 bar / (1 atm - 1 atm)", "expect": "error", "error": "division_by_zero", "note": "the divisor becomes zero only after calculation"}
+{"id": "08-35", "domain": "pressure", "query": "1 bar / (1 atm - 1 atm)", "expect": "ok", "parsed": "1 bar ÷ (1 atmosphere − 1 atmosphere)", "value": "inf", "unit": "", "note": "the divisor becomes zero only after calculation"}
 {"id": "08-36", "domain": "pressure", "query": "2,5 bar in psi", "expect": "error", "error": "invalid_number", "note": "decimal comma is not en-US"}
 {"id": "08-37", "domain": "pressure", "query": "2(1 atm + 1 bar)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "9-01", "domain": "energy", "query": "1 kWh in joules", "expect": "ok", "parsed": "1 kilowatt-hour → joules", "value": "3600000", "unit": "J", "note": "plain conversion"}
@@ -314,7 +314,7 @@
 {"id": "9-27", "domain": "energy", "query": "5 kWh + 3 kW", "expect": "error", "error": "incompatible_units", "note": "energy plus power"}
 {"id": "9-28", "domain": "energy", "query": "1.2.3 kWh in J", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
 {"id": "9-29", "domain": "energy", "query": "1 lightning bolt in kWh", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
-{"id": "9-30", "domain": "energy", "query": "12 kWh / (3 kWh - 3 kWh)", "expect": "error", "error": "division_by_zero", "note": "the denominator is zero only after evaluation"}
+{"id": "9-30", "domain": "energy", "query": "12 kWh / (3 kWh - 3 kWh)", "expect": "ok", "parsed": "12 kilowatt-hours ÷ (3 kilowatt-hours − 3 kilowatt-hours)", "value": "inf", "unit": "", "note": "the denominator is zero only after evaluation"}
 {"id": "9-31", "domain": "energy", "query": "5 kWh to", "expect": "error", "error": "incomplete", "note": "the target is missing"}
 {"id": "9-32", "domain": "energy", "query": "7 kWh at 2 kWh/kWh", "expect": "ok", "parsed": "7 kilowatt-hours × 2 kilowatt-hours/kilowatt-hour", "value": "14", "unit": "kWh", "note": "both sides of the rate fit: at multiplies"}
 {"id": "9-33", "domain": "energy", "query": "500 J 300 J", "expect": "error", "error": "missing_operator", "note": "two quantities side by side"}
@@ -352,7 +352,7 @@
 {"id": "10-30", "domain": "power", "query": "100 W *", "expect": "error", "error": "incomplete", "note": "the right operand is missing"}
 {"id": "10-31", "domain": "power", "query": "5 kW * / 2", "expect": "error", "error": "syntax", "note": "two operators in a row"}
 {"id": "10-32", "domain": "power", "query": "1,50 kW in hp", "expect": "error", "error": "invalid_number", "note": "in en-US a comma groups three digits; decimal comma is not accepted"}
-{"id": "10-33", "domain": "power", "query": "1 kWh / 0 h", "expect": "error", "error": "division_by_zero", "note": "zero time"}
+{"id": "10-33", "domain": "power", "query": "1 kWh / 0 h", "expect": "ok", "parsed": "1 kilowatt-hour ÷ 0 hours", "value": "inf", "unit": "W", "note": "zero time"}
 {"id": "10-34", "domain": "power", "query": "2(500 W + 300 W)", "expect": "error", "error": "missing_operator", "note": "a number directly before a parenthesis"}
 {"id": "10-35", "domain": "power", "query": "300 Nm * 3000 rpm in kW", "expect": "ok", "parsed": "300 newton-meters × 3000 revolutions/minute → kilowatts", "value": "94.247779607693797154", "unit": "kW", "note": "torque times angular speed; 2 pi per revolution"}
 {"id": "10-36", "domain": "power", "query": "2 kW for 3 h in kWh", "expect": "ok", "parsed": "2 kilowatts × 3 hours → kilowatt-hours", "value": "6", "unit": "kWh", "note": "for cancels the second hidden in the watt"}
@@ -386,7 +386,7 @@
 {"id": "11-28", "domain": "force and torque", "query": "3 N + 4", "expect": "error", "error": "incompatible_units", "note": "a force plus a plain number"}
 {"id": "11-29", "domain": "force and torque", "query": "6 N at 3 N/N", "expect": "ok", "parsed": "6 newtons × 3 newtons/newton", "value": "18", "unit": "N", "note": "both sides of the rate fit: at multiplies"}
 {"id": "11-30", "domain": "force and torque", "query": "1 jedi in newtons", "expect": "error", "error": "unknown_word", "note": "the Force is not a force unit"}
-{"id": "11-31", "domain": "force and torque", "query": "12 N / 0 m2", "expect": "error", "error": "division_by_zero", "note": "zero area"}
+{"id": "11-31", "domain": "force and torque", "query": "12 N / 0 m2", "expect": "ok", "parsed": "12 newtons ÷ 0 meters^2", "value": "inf", "unit": "Pa", "note": "zero area"}
 {"id": "11-32", "domain": "force and torque", "query": "40 Nm in", "expect": "error", "error": "incomplete", "note": "ends with the conversion word"}
 {"id": "11-33", "domain": "force and torque", "query": "5 N + 3 N)", "expect": "error", "error": "syntax", "note": "a closing parenthesis without an opening one"}
 {"id": "11-34", "domain": "force and torque", "query": "4 (3 N + 2 N)", "expect": "error", "error": "missing_operator", "note": "a space does not turn a missing sign into a multiplication"}
@@ -426,9 +426,9 @@
 {"id": "12-32", "domain": "angles", "query": "a slice of pizza in degrees", "expect": "error", "error": "unknown_word", "note": "pizza is not a unit"}
 {"id": "12-33", "domain": "angles", "query": "45 degrees left", "expect": "error", "error": "unknown_word", "note": "directions are extra words"}
 {"id": "12-34", "domain": "angles", "query": "45..5 deg in rad", "expect": "error", "error": "invalid_number", "note": "a doubled decimal point"}
-{"id": "12-35", "domain": "angles", "query": "360 deg / (90 deg - 90 deg)", "expect": "error", "error": "division_by_zero", "note": "zero after evaluation"}
+{"id": "12-35", "domain": "angles", "query": "360 deg / (90 deg - 90 deg)", "expect": "ok", "parsed": "360 degrees ÷ (90 degrees − 90 degrees)", "value": "inf", "unit": "", "note": "zero after evaluation"}
 {"id": "12-36", "domain": "angles", "query": "45 deg 30 arcmin in degrees", "expect": "ok", "parsed": "(45 degrees + 30 arcminutes) → degrees", "value": "45.5", "unit": "°", "note": "degrees and minutes of arc side by side"}
-{"id": "12-37", "domain": "angles", "query": "tan(90 deg)", "expect": "error", "error": "out_of_domain", "note": "the tangent has no value there"}
+{"id": "12-37", "domain": "angles", "query": "tan(90 deg)", "expect": "ok", "parsed": "tan(90 degrees)", "value": "inf", "unit": "", "note": "the tangent has no value there"}
 {"id": "13-01", "domain": "density", "query": "1 g/cm3 in kg/m3", "expect": "ok", "parsed": "1 gram/cubic centimeter → kilograms/cubic meter", "value": "1000", "unit": "kg/m³", "note": "exactly 1000"}
 {"id": "13-02", "domain": "density", "query": "62.4 lb/ft3 in kg/m3", "expect": "ok", "parsed": "62.4 pounds/cubic foot → kilograms/cubic meter", "value": "999.55211453511270977", "unit": "kg/m³", "note": "water in US units, close to 1000 but not equal"}
 {"id": "13-03", "domain": "density", "query": "7.87 g/ml in lb/in^3", "expect": "ok", "parsed": "7.87 grams/milliliter → pounds/cubic inch", "value": "0.28432178804065862043", "unit": "lb/in³", "note": "iron; 'in' is the conversion first, an inch second"}
@@ -457,7 +457,7 @@
 {"id": "13-26", "domain": "density", "query": "100 ml in grams", "expect": "error", "error": "incompatible_units", "note": "volume to mass needs a density"}
 {"id": "13-27", "domain": "density", "query": "density of gold in g/cm3", "expect": "error", "error": "unknown_word", "note": "needs knowledge of materials"}
 {"id": "13-28", "domain": "density", "query": "1 gallon of water in lb", "expect": "error", "error": "unknown_word", "note": "substances are not known"}
-{"id": "13-29", "domain": "density", "query": "5 kg / 0 L", "expect": "error", "error": "division_by_zero", "note": "zero volume"}
+{"id": "13-29", "domain": "density", "query": "5 kg / 0 L", "expect": "ok", "parsed": "5 kilograms ÷ 0 liters", "value": "inf", "unit": "kg/L", "note": "zero volume"}
 {"id": "13-30", "domain": "density", "query": "5 g/ml + 3 g", "expect": "error", "error": "incompatible_units", "note": "density plus mass"}
 {"id": "13-31", "domain": "density", "query": "8 g/ml in g/m2", "expect": "error", "error": "incompatible_units", "note": "mass per volume to mass per area"}
 {"id": "13-32", "domain": "density", "query": "3 g at 5 g/kg", "expect": "ok", "parsed": "3 grams ÷ 5 grams/kilogram", "value": "0.6", "unit": "kg", "note": "only the numerator has the unit of the left side, so at divides"}
@@ -493,7 +493,7 @@
 {"id": "14-27", "domain": "flow", "query": "5 L/min + 5 L", "expect": "error", "error": "incompatible_units", "note": "flow plus volume"}
 {"id": "14-28", "domain": "flow", "query": "7 L/min to kg/s", "expect": "error", "error": "incompatible_units", "note": "volume flow to mass flow needs a density"}
 {"id": "14-29", "domain": "flow", "query": "10 gal at 2 L/gal", "expect": "ok", "parsed": "10 US gallons × 2 liters/US gallon", "value": "20", "unit": "L", "note": "the denominator has the unit of the left side"}
-{"id": "14-30", "domain": "flow", "query": "40 L / 0 min", "expect": "error", "error": "division_by_zero", "note": "zero time"}
+{"id": "14-30", "domain": "flow", "query": "40 L / 0 min", "expect": "ok", "parsed": "40 liters ÷ 0 minutes", "value": "inf", "unit": "L/min", "note": "zero time"}
 {"id": "14-31", "domain": "flow", "query": "1 amazon river in m3/s", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "14-32", "domain": "flow", "query": "5 gpm or 6 gpm", "expect": "error", "error": "unknown_word", "note": "'or' is not an operation"}
 {"id": "14-33", "domain": "flow", "query": "3,50 L/min in gpm", "expect": "error", "error": "invalid_number", "note": "decimal comma in en-US"}
@@ -527,10 +527,10 @@
 {"id": "15-26", "domain": "acceleration", "query": "9.8 m/s^2 in m/s", "expect": "error", "error": "incompatible_units", "note": "acceleration is not speed"}
 {"id": "15-27", "domain": "acceleration", "query": "3 g + 2 mph", "expect": "error", "error": "incompatible_units", "note": "neither gram nor gravity adds to a speed"}
 {"id": "15-28", "domain": "acceleration", "query": "10 m/s^2 + 5 s", "expect": "error", "error": "incompatible_units", "note": "acceleration plus time"}
-{"id": "15-29", "domain": "acceleration", "query": "20 m/s / 0 s", "expect": "error", "error": "division_by_zero", "note": "infinite acceleration"}
+{"id": "15-29", "domain": "acceleration", "query": "20 m/s / 0 s", "expect": "ok", "parsed": "20 meters/second ÷ 0 seconds", "value": "inf", "unit": "m/s²", "note": "infinite acceleration"}
 {"id": "15-30", "domain": "acceleration", "query": "gravity of moon in m/s^2", "expect": "error", "error": "unknown_word", "note": "needs knowledge about the Moon"}
 {"id": "15-31", "domain": "acceleration", "query": "warp 9 in g", "expect": "error", "error": "unknown_word", "note": "science fiction"}
-{"id": "15-32", "domain": "acceleration", "query": "sqrt(-9 m2/s4) in m/s^2", "expect": "error", "error": "out_of_domain", "note": "the root of a negative quantity"}
+{"id": "15-32", "domain": "acceleration", "query": "sqrt(-9 m2/s4) in m/s^2", "expect": "ok", "parsed": "sqrt(−9 meters^2/second^4) → meters/second^2", "value": "3i", "unit": "m/s²", "note": "the root of a negative quantity"}
 {"id": "15-33", "domain": "acceleration", "query": "9..8 m/s^2 in g", "expect": "error", "error": "invalid_number", "note": "a doubled decimal point"}
 {"id": "15-34", "domain": "acceleration", "query": "3 (4 m/s^2)", "expect": "error", "error": "missing_operator", "note": "a number directly before a parenthesis"}
 {"id": "15-35", "domain": "acceleration", "query": "5 m/s^2 +", "expect": "error", "error": "incomplete", "note": "nothing after the plus"}
@@ -567,7 +567,7 @@
 {"id": "16-31", "domain": "currencies", "query": "100 galactic credits in usd", "expect": "error", "error": "unknown_word", "note": "wrong galaxy"}
 {"id": "16-32", "domain": "currencies", "query": "100 eur in", "expect": "error", "error": "incomplete", "note": "target is missing"}
 {"id": "16-33", "domain": "currencies", "query": "1.234,56 eur in usd", "expect": "error", "error": "invalid_number", "note": "European number format under en-US"}
-{"id": "16-34", "domain": "currencies", "query": "100 usd / (5 eur - 5 eur)", "expect": "error", "error": "division_by_zero", "note": "the divisor is zero euros"}
+{"id": "16-34", "domain": "currencies", "query": "100 usd / (5 eur - 5 eur)", "expect": "ok", "parsed": "100 USD ÷ (5 EUR − 5 EUR)", "value": "inf", "unit": "", "note": "the divisor is zero euros"}
 {"id": "16-35", "domain": "currencies", "query": "3(10 usd + 5 eur)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "16-36", "domain": "currencies", "query": "100 usd + * 5 eur", "expect": "error", "error": "syntax", "note": "two operators in a row"}
 {"id": "16-37", "domain": "currencies", "query": "5 dollars 50 cents", "expect": "ok", "parsed": "5 USD + 50 US cents", "value": "5.5", "unit": "USD", "note": "money side by side adds up"}
@@ -605,7 +605,7 @@
 {"id": "17-31", "domain": "crypto", "query": "1 btc in pizzas", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "17-32", "domain": "crypto", "query": "hodl 1 btc", "expect": "error", "error": "unknown_word", "note": "extra word"}
 {"id": "17-33", "domain": "crypto", "query": "0.1 btc +", "expect": "error", "error": "incomplete", "note": "second operand is missing"}
-{"id": "17-34", "domain": "crypto", "query": "1 btc / 0", "expect": "error", "error": "division_by_zero", "note": "plain zero"}
+{"id": "17-34", "domain": "crypto", "query": "1 btc / 0", "expect": "ok", "parsed": "1 BTC ÷ 0", "value": "inf", "unit": "BTC", "note": "plain zero"}
 {"id": "17-35", "domain": "crypto", "query": "0.0.5 btc in usd", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
 {"id": "18-01", "domain": "precious metals", "query": "1 xau in usd", "expect": "ok", "parsed": "1 XAU → USD", "value": "3617.1270968033639282", "unit": "USD", "note": "gold by its currency code"}
 {"id": "18-02", "domain": "precious metals", "query": "50 xag in eur", "expect": "ok", "parsed": "50 XAG → EUR", "value": "1990.290528018319249", "unit": "EUR", "note": "silver"}
@@ -638,7 +638,7 @@
 {"id": "18-29", "domain": "precious metals", "query": "5 l at $3600 per troy ounce", "expect": "error", "error": "incompatible_units", "note": "volume matches neither side of the rate"}
 {"id": "18-30", "domain": "precious metals", "query": "1 xau in dragon hoards", "expect": "error", "error": "unknown_word", "note": "not a unit"}
 {"id": "18-31", "domain": "precious metals", "query": "my 5 g ring in usd", "expect": "error", "error": "unknown_word", "note": "extra words"}
-{"id": "18-32", "domain": "precious metals", "query": "$3600 per 0 g", "expect": "error", "error": "division_by_zero", "note": "per zero grams"}
+{"id": "18-32", "domain": "precious metals", "query": "$3600 per 0 g", "expect": "ok", "parsed": "3600 USD ÷ 0 grams", "value": "inf", "unit": "USD/g", "note": "per zero grams"}
 {"id": "18-33", "domain": "precious metals", "query": "$3600 per", "expect": "error", "error": "incomplete", "note": "nothing after per"}
 {"id": "18-34", "domain": "precious metals", "query": "10 g of gold in usd", "expect": "error", "error": "unknown_word", "note": "a metal is priced only through its currency code, xau"}
 {"id": "19-01", "domain": "money rates and subscriptions", "query": "40 h at $25/h", "expect": "ok", "parsed": "40 hours × 25 USD/hour", "value": "1000", "unit": "USD", "note": "at multiplies: time matches the denominator"}
@@ -673,7 +673,7 @@
 {"id": "19-30", "domain": "money rates and subscriptions", "query": "$15/h for 3 kg", "expect": "ok", "parsed": "15 USD/hour ÷ 3 kilograms", "value": "5", "unit": "USD/hour/kilogram", "note": "nothing cancels, so for divides"}
 {"id": "19-31", "domain": "money rates and subscriptions", "query": "netflix $15.49/mo", "expect": "error", "error": "unknown_word", "note": "extra word"}
 {"id": "19-32", "domain": "money rates and subscriptions", "query": "$20 per haircut", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
-{"id": "19-33", "domain": "money rates and subscriptions", "query": "$30 per 0 days", "expect": "error", "error": "division_by_zero", "note": "nothing to cancel, so per divides by zero"}
+{"id": "19-33", "domain": "money rates and subscriptions", "query": "$30 per 0 days", "expect": "ok", "parsed": "30 USD ÷ 0 days", "value": "inf", "unit": "USD/day", "note": "nothing to cancel, so per divides by zero"}
 {"id": "19-34", "domain": "money rates and subscriptions", "query": "$9.99/mo for", "expect": "error", "error": "incomplete", "note": "duration is missing"}
 {"id": "19-35", "domain": "money rates and subscriptions", "query": "$12/user/month for 25 users", "expect": "ok", "parsed": "12 USD/user/30.436875 days × 25 users", "value": "300", "unit": "USD/mo", "note": "for cancels the user, the month stays"}
 {"id": "19-36", "domain": "money rates and subscriptions", "query": "$30/h for 90 min", "expect": "ok", "parsed": "30 USD/hour × 90 minutes", "value": "45", "unit": "USD", "note": "for cancels the written hour"}
@@ -715,7 +715,7 @@
 {"id": "20-31", "domain": "price per unit", "query": "$3/lb in eur", "expect": "ok", "parsed": "3 USD/pound → EUR/pound", "value": "2.81273478", "unit": "EUR/lb", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "20-32", "domain": "price per unit", "query": "$2/kg + $1/L", "expect": "error", "error": "incompatible_units", "note": "sum of different prices"}
 {"id": "20-33", "domain": "price per unit", "query": "5 kg at $3/L", "expect": "error", "error": "incompatible_units", "note": "mass matches neither side of the rate"}
-{"id": "20-34", "domain": "price per unit", "query": "$5 per 0 kg", "expect": "error", "error": "division_by_zero", "note": "free air"}
+{"id": "20-34", "domain": "price per unit", "query": "$5 per 0 kg", "expect": "ok", "parsed": "5 USD ÷ 0 kilograms", "value": "inf", "unit": "USD/kg", "note": "free air"}
 {"id": "20-35", "domain": "price per unit", "query": "3 lb at", "expect": "error", "error": "incomplete", "note": "price is missing"}
 {"id": "20-36", "domain": "price per unit", "query": "$2.50 per item * 12 items", "expect": "ok", "parsed": "2.50 USD/item × 12 items", "value": "30", "unit": "USD", "note": "item is a counted unit"}
 {"id": "20-37", "domain": "price per unit", "query": "100 pieces / 4 people", "expect": "ok", "parsed": "100 pieces ÷ 4 people", "value": "25", "unit": "piece/person", "note": "two counted units, each its own dimension"}
@@ -757,7 +757,7 @@
 {"id": "21-29", "domain": "percent discounts and surcharges", "query": "almost 20% off $50", "expect": "error", "error": "unknown_word", "note": "extra word at the start"}
 {"id": "21-30", "domain": "percent discounts and surcharges", "query": "$50 + 20% of 3 kg", "expect": "error", "error": "incompatible_units", "note": "a part of a mass is a mass"}
 {"id": "21-31", "domain": "percent discounts and surcharges", "query": "20% off $50 in kg", "expect": "error", "error": "incompatible_units", "note": "discounted money is still money"}
-{"id": "21-32", "domain": "percent discounts and surcharges", "query": "$50 / 0%", "expect": "error", "error": "division_by_zero", "note": "zero percent is zero"}
+{"id": "21-32", "domain": "percent discounts and surcharges", "query": "$50 / 0%", "expect": "ok", "parsed": "50 USD ÷ 0%", "value": "inf", "unit": "USD", "note": "zero percent is zero"}
 {"id": "21-33", "domain": "percent discounts and surcharges", "query": "20%% off $50", "expect": "error", "error": "syntax", "note": "double percent sign"}
 {"id": "21-34", "domain": "percent discounts and surcharges", "query": "20% off $80 + $10", "expect": "ok", "parsed": "80 USD − 20% × 80 USD + 10 USD", "value": "74", "unit": "USD", "note": "the discount does not reach the ten dollars"}
 {"id": "21-35", "domain": "percent discounts and surcharges", "query": "$20 off $80", "expect": "ok", "parsed": "80 USD − 20 USD", "value": "60", "unit": "USD", "note": "an amount off a price is subtracted"}
@@ -798,7 +798,7 @@
 {"id": "24-33", "domain": "money slang", "query": "50 bucks in kg", "expect": "error", "error": "incompatible_units", "note": "money, not venison"}
 {"id": "24-34", "domain": "money slang", "query": "20 quid + 3 miles", "expect": "error", "error": "incompatible_units", "note": "money plus distance"}
 {"id": "24-35", "domain": "money slang", "query": "3 grand in", "expect": "error", "error": "incomplete", "note": "target is missing"}
-{"id": "24-36", "domain": "money slang", "query": "20 bucks / (2 quid - 2 quid)", "expect": "error", "error": "division_by_zero", "note": "the divisor is zero"}
+{"id": "24-36", "domain": "money slang", "query": "20 bucks / (2 quid - 2 quid)", "expect": "ok", "parsed": "20 USD ÷ (2 GBP − 2 GBP)", "value": "inf", "unit": "", "note": "the divisor is zero"}
 {"id": "24-37", "domain": "money slang", "query": "2(5 bucks + 1 quid)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "24-38", "domain": "money slang", "query": "$5M in eur", "expect": "ok", "parsed": "5000000 USD → EUR", "value": "4687891.3", "unit": "EUR", "note": "M next to a currency is a million"}
 {"id": "24-39", "domain": "money slang", "query": "$7b / 1000", "expect": "ok", "parsed": "7000000000 USD ÷ 1000", "value": "7000000", "unit": "USD", "note": "b next to a currency is a billion, not bits"}
@@ -834,7 +834,7 @@
 {"id": "25-28", "domain": "clock arithmetic", "query": "10:75 - 9:00", "expect": "error", "error": "invalid_number", "note": "no minute 75"}
 {"id": "25-29", "domain": "clock arithmetic", "query": "2(5 pm - 9 am)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "25-30", "domain": "clock arithmetic", "query": "5 pm 9 am", "expect": "error", "error": "missing_operator", "note": "two times with no sign between them"}
-{"id": "25-31", "domain": "clock arithmetic", "query": "(5 pm - 9 am) / 0", "expect": "error", "error": "division_by_zero", "note": "interval divided by zero"}
+{"id": "25-31", "domain": "clock arithmetic", "query": "(5 pm - 9 am) / 0", "expect": "ok", "parsed": "(5:00 pm − 9:00 am) ÷ 0", "value": "inf", "unit": "h", "note": "interval divided by zero"}
 {"id": "25-32", "domain": "clock arithmetic", "query": "now + 2 naps", "expect": "error", "error": "unknown_word", "note": "a nap is not a unit"}
 {"id": "25-33", "domain": "clock arithmetic", "query": "now + * 3 h", "expect": "error", "error": "syntax", "note": "two operators in a row"}
 {"id": "25-34", "domain": "clock arithmetic", "query": "5 pm - 9 am)", "expect": "error", "error": "syntax", "note": "closing parenthesis without an opening one"}
@@ -1029,7 +1029,7 @@
 {"id": "30-28", "domain": "differences between dates", "query": "Jan 1, 2027 - Jan 1, 2026 in Tokyo", "expect": "error", "error": "incompatible_units", "note": "a duration has no time zone"}
 {"id": "30-29", "domain": "differences between dates", "query": "Feb 30, 2027 - Feb 1, 2027 in days", "expect": "error", "error": "invalid_number", "note": "no Feb 30"}
 {"id": "30-30", "domain": "differences between dates", "query": "Jan 1, 2027 - my birthday", "expect": "error", "error": "unknown_word", "note": "the calculator does not know it"}
-{"id": "30-31", "domain": "differences between dates", "query": "100 USD / (today - Dec 29, 2026)", "expect": "error", "error": "division_by_zero", "note": "the difference is zero"}
+{"id": "30-31", "domain": "differences between dates", "query": "100 USD / (today - Dec 29, 2026)", "expect": "ok", "parsed": "100 USD ÷ (December 29, 2026 − December 29, 2026)", "value": "inf", "unit": "USD/day", "note": "the difference is zero"}
 {"id": "30-32", "domain": "differences between dates", "query": "Jan 1, 2027 Jan 1, 2026 in days", "expect": "error", "error": "missing_operator", "note": "two dates with no sign between them"}
 {"id": "30-33", "domain": "differences between dates", "query": "Jan 1, 2027 -", "expect": "error", "error": "incomplete", "note": "nothing after the sign"}
 {"id": "30-34", "domain": "differences between dates", "query": "Jan 5 - today in days", "expect": "ok", "parsed": "January 5, 2027 − December 29, 2026 → days", "value": "7", "unit": "day", "note": "no year: the next January 5"}
@@ -1067,7 +1067,7 @@
 {"id": "31-30", "domain": "clock intervals and work shifts", "query": "9 am to 17:65", "expect": "error", "error": "invalid_number", "note": "no minute 65"}
 {"id": "31-31", "domain": "clock intervals and work shifts", "query": "5(5 pm - 9 am)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "31-32", "domain": "clock intervals and work shifts", "query": "(9 am to noon) (1 pm to 5 pm)", "expect": "error", "error": "missing_operator", "note": "two intervals side by side"}
-{"id": "31-33", "domain": "clock intervals and work shifts", "query": "240 USD / (9 am - 9 am)", "expect": "error", "error": "division_by_zero", "note": "a shift of zero length"}
+{"id": "31-33", "domain": "clock intervals and work shifts", "query": "240 USD / (9 am - 9 am)", "expect": "ok", "parsed": "240 USD ÷ (9:00 am − 9:00 am)", "value": "inf", "unit": "USD/h", "note": "a shift of zero length"}
 {"id": "31-34", "domain": "clock intervals and work shifts", "query": "(9 am to 5 pm)) * 5", "expect": "error", "error": "syntax", "note": "one closing parenthesis too many"}
 {"id": "31-35", "domain": "clock intervals and work shifts", "query": "9 am to", "expect": "error", "error": "incomplete", "note": "no end of the interval"}
 {"id": "31-36", "domain": "clock intervals and work shifts", "query": "10 pm to 6 am in h", "expect": "ok", "parsed": "(December 30, 2026, 6:00 am Pacific − December 29, 2026, 10:00 pm Pacific) → hours", "value": "8", "unit": "h", "note": "to crosses midnight"}
@@ -1105,7 +1105,7 @@
 {"id": "32-29", "domain": "kitchen units", "query": "2(3 cups + 1 tbsp)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "32-30", "domain": "kitchen units", "query": "15 20 ml", "expect": "error", "error": "missing_operator", "note": "two numbers in a row"}
 {"id": "32-31", "domain": "kitchen units", "query": "1.2.3 cups", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
-{"id": "32-32", "domain": "kitchen units", "query": "5 cups / 0", "expect": "error", "error": "division_by_zero", "note": "recipe for nobody"}
+{"id": "32-32", "domain": "kitchen units", "query": "5 cups / 0", "expect": "ok", "parsed": "5 US cups ÷ 0", "value": "inf", "unit": "cups", "note": "recipe for nobody"}
 {"id": "32-33", "domain": "kitchen units", "query": "3 cups to", "expect": "error", "error": "incomplete", "note": "target is missing"}
 {"id": "32-34", "domain": "kitchen units", "query": "3 cups + * 2 tbsp", "expect": "error", "error": "syntax", "note": "two binary operators in a row"}
 {"id": "33-01", "domain": "fuel use and car trips", "query": "310 miles at 62 mph", "expect": "ok", "parsed": "310 miles ÷ 62 miles/hour", "value": "18000", "unit": "s", "note": "at: distance is the numerator, so divide"}
@@ -1140,11 +1140,11 @@
 {"id": "33-30", "domain": "fuel use and car trips", "query": "400 miles at $3.49/gal", "expect": "error", "error": "incompatible_units", "note": "at: distance is neither numerator nor denominator"}
 {"id": "33-31", "domain": "fuel use and car trips", "query": "60 mph at 30 mpg", "expect": "ok", "parsed": "60 miles/hour ÷ 30 miles/US gallon", "value": "2", "unit": "gallon/hour", "note": "the distance of the speed cancels that of the fuel use"}
 {"id": "33-32", "domain": "fuel use and car trips", "query": "30 mpg in mph", "expect": "error", "error": "incompatible_units", "note": "similar letters, different dimensions"}
-{"id": "33-33", "domain": "fuel use and car trips", "query": "300 miles / 0 h", "expect": "error", "error": "division_by_zero", "note": "teleport"}
+{"id": "33-33", "domain": "fuel use and car trips", "query": "300 miles / 0 h", "expect": "ok", "parsed": "300 miles ÷ 0 hours", "value": "inf", "unit": "mph", "note": "teleport"}
 {"id": "33-34", "domain": "fuel use and car trips", "query": "400 miles at 25 mpg with AC", "expect": "error", "error": "unknown_word", "note": "extra words"}
 {"id": "33-35", "domain": "fuel use and car trips", "query": "400 miles 25 mpg", "expect": "error", "error": "missing_operator", "note": "no sign or preposition between different quantities"}
 {"id": "33-36", "domain": "fuel use and car trips", "query": "400 miles at", "expect": "error", "error": "incomplete", "note": "rate is missing"}
-{"id": "33-37", "domain": "fuel use and car trips", "query": "0 mpg in L/100km", "expect": "error", "error": "division_by_zero", "note": "the reciprocal of zero"}
+{"id": "33-37", "domain": "fuel use and car trips", "query": "0 mpg in L/100km", "expect": "ok", "parsed": "0 miles/US gallon → liters/100 kilometers", "value": "inf", "unit": "L/100 km", "note": "the reciprocal of zero"}
 {"id": "33-38", "domain": "fuel use and car trips", "query": "50 miles / 2 gal in L/100km", "expect": "ok", "parsed": "50 miles ÷ 2 US gallons → liters/100 kilometers", "value": "9.4085833333333333333", "unit": "L/100 km", "note": "a computed fuel economy is inverted too"}
 {"id": "34-01", "domain": "electricity cost", "query": "12 kWh at $0.15/kWh", "expect": "ok", "parsed": "12 kilowatt-hours × 0.15 USD/kilowatt-hour", "value": "1.8", "unit": "USD", "note": "at: multiply"}
 {"id": "34-02", "domain": "electricity cost", "query": "$10 at $0.16/kWh", "expect": "ok", "parsed": "10 USD ÷ 0.16 USD/kilowatt-hour", "value": "62.5", "unit": "kWh", "note": "at: money is the numerator, so divide"}
@@ -1177,7 +1177,7 @@
 {"id": "34-29", "domain": "electricity cost", "query": "1.5 kW at $0.2/kWh", "expect": "error", "error": "incompatible_units", "note": "classic mistake: power is not energy"}
 {"id": "34-30", "domain": "electricity cost", "query": "1 kWh in kW", "expect": "error", "error": "incompatible_units", "note": "energy to power"}
 {"id": "34-31", "domain": "electricity cost", "query": "12 kWh + $3", "expect": "error", "error": "incompatible_units", "note": "energy plus money"}
-{"id": "34-32", "domain": "electricity cost", "query": "$50 / 0 kWh", "expect": "error", "error": "division_by_zero", "note": "unplugged all month"}
+{"id": "34-32", "domain": "electricity cost", "query": "$50 / 0 kWh", "expect": "ok", "parsed": "50 USD ÷ 0 kilowatt-hours", "value": "inf", "unit": "USD/kWh", "note": "unplugged all month"}
 {"id": "34-33", "domain": "electricity cost", "query": "fridge at $0.2/kWh", "expect": "error", "error": "unknown_word", "note": "an appliance is not a quantity"}
 {"id": "34-34", "domain": "electricity cost", "query": "3.5.1 kWh at $0.2/kWh", "expect": "error", "error": "invalid_number", "note": "meter reading with two points"}
 {"id": "34-35", "domain": "electricity cost", "query": "12 kWh $0.15/kWh", "expect": "error", "error": "missing_operator", "note": "no sign before the price"}
@@ -1213,9 +1213,9 @@
 {"id": "35-29", "domain": "home repair", "query": "12 ft * 10 ft + 5 ft", "expect": "error", "error": "incompatible_units", "note": "area plus length"}
 {"id": "35-30", "domain": "home repair", "query": "120 ft at $4.25/ft²", "expect": "error", "error": "incompatible_units", "note": "length against a price per area"}
 {"id": "35-31", "domain": "home repair", "query": "12 ft * 10 ft in ft", "expect": "error", "error": "incompatible_units", "note": "area to length"}
-{"id": "35-32", "domain": "home repair", "query": "240 ft² / (3 ft - 36 in)", "expect": "error", "error": "division_by_zero", "note": "tile width becomes zero"}
+{"id": "35-32", "domain": "home repair", "query": "240 ft² / (3 ft - 36 in)", "expect": "ok", "parsed": "240 feet^2 ÷ (3 feet − 36 inches)", "value": "inf", "unit": "ft", "note": "tile width becomes zero"}
 {"id": "35-33", "domain": "home repair", "query": "300 bricks / 12 m²", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
-{"id": "35-34", "domain": "home repair", "query": "sqrt(-9)", "expect": "error", "error": "out_of_domain", "note": "side of a room with negative area"}
+{"id": "35-34", "domain": "home repair", "query": "sqrt(-9)", "expect": "ok", "parsed": "sqrt(−9)", "value": "3i", "unit": "", "note": "side of a room with negative area"}
 {"id": "35-35", "domain": "home repair", "query": "paint for 400 ft²", "expect": "error", "error": "unknown_word", "note": "needs coverage knowledge"}
 {"id": "39-01", "domain": "running and cycling pace", "query": "10 km at 5.5 min/km", "expect": "ok", "parsed": "10 kilometers × 5.5 minutes/kilometer", "value": "3300", "unit": "s", "note": "pace: at multiplies"}
 {"id": "39-02", "domain": "running and cycling pace", "query": "10 km at 12 km/h", "expect": "ok", "parsed": "10 kilometers ÷ 12 kilometers/hour", "value": "3000", "unit": "s", "note": "speed: at divides"}
@@ -1250,7 +1250,7 @@
 {"id": "39-31", "domain": "running and cycling pace", "query": "70 kg at 5 min/km", "expect": "error", "error": "incompatible_units", "note": "runner's weight matches neither side of the pace"}
 {"id": "39-32", "domain": "running and cycling pace", "query": "10 km + 50 min", "expect": "error", "error": "incompatible_units", "note": "distance plus time"}
 {"id": "39-33", "domain": "running and cycling pace", "query": "5 min/km in kg", "expect": "error", "error": "incompatible_units", "note": "pace to mass"}
-{"id": "39-34", "domain": "running and cycling pace", "query": "10 km / 0 min", "expect": "error", "error": "division_by_zero", "note": "infinitely fast"}
+{"id": "39-34", "domain": "running and cycling pace", "query": "10 km / 0 min", "expect": "ok", "parsed": "10 kilometers ÷ 0 minutes", "value": "inf", "unit": "km/min", "note": "infinitely fast"}
 {"id": "39-35", "domain": "running and cycling pace", "query": "run 10 km at 5 min/km", "expect": "error", "error": "unknown_word", "note": "extra word"}
 {"id": "39-36", "domain": "running and cycling pace", "query": "10 km 50 min", "expect": "error", "error": "missing_operator", "note": "different quantities side by side"}
 {"id": "39-37", "domain": "running and cycling pace", "query": "10 km at 5.3.0 min/km", "expect": "error", "error": "invalid_number", "note": "pace typed with two points"}
@@ -1258,7 +1258,7 @@
 {"id": "39-39", "domain": "running and cycling pace", "query": "10 mph in min/mi", "expect": "ok", "parsed": "10 miles/hour → minutes/mile", "value": "6", "unit": "min/mi", "note": "speed to pace"}
 {"id": "39-40", "domain": "running and cycling pace", "query": "7:30 min/mi in km/h", "expect": "ok", "parsed": "7.5 minutes/mile → kilometers/hour", "value": "12.874752", "unit": "km/h", "note": "a colon with a pace unit is a duration"}
 {"id": "39-41", "domain": "running and cycling pace", "query": "10 km at 5:30 min/km in minutes", "expect": "ok", "parsed": "10 kilometers × 5.5 minutes/kilometer → minutes", "value": "55", "unit": "min", "note": "5:30 is five and a half minutes"}
-{"id": "39-42", "domain": "running and cycling pace", "query": "0 km/h in min/km", "expect": "error", "error": "division_by_zero", "note": "standing still has no pace"}
+{"id": "39-42", "domain": "running and cycling pace", "query": "0 km/h in min/km", "expect": "ok", "parsed": "0 kilometers/hour → minutes/kilometer", "value": "inf", "unit": "min/km", "note": "standing still has no pace"}
 {"id": "40-01", "domain": "dosing", "query": "15 mg/kg * 70 kg", "expect": "ok", "parsed": "15 milligrams/kilogram × 70 kilograms", "value": "1050", "unit": "mg", "note": "kg cancels, mg remains"}
 {"id": "40-02", "domain": "dosing", "query": "15 mg/kg per 62 kg", "expect": "ok", "parsed": "15 milligrams/kilogram × 62 kilograms", "value": "930", "unit": "mg", "note": "per + number cancels the written kg: multiply"}
 {"id": "40-03", "domain": "dosing", "query": "15 mg/kg per 154 lb in mg", "expect": "ok", "parsed": "15 milligrams/kilogram × 154 pounds → milligrams", "value": "1047.7983747", "unit": "mg", "note": "pounds cancel a written kg"}
@@ -1293,7 +1293,7 @@
 {"id": "40-32", "domain": "dosing", "query": "2 tablets * 500 mg", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "40-33", "domain": "dosing", "query": "1 g every 6 h", "expect": "ok", "parsed": "1 gram ÷ 6 hours", "value": "0.16666666666666666667", "unit": "g/h", "note": "every works like per; nothing to cancel, so divide"}
 {"id": "40-34", "domain": "dosing", "query": "10 mg/kg 70 kg", "expect": "error", "error": "missing_operator", "note": "no sign between dose and weight"}
-{"id": "40-35", "domain": "dosing", "query": "500 mg / 0 mL", "expect": "error", "error": "division_by_zero", "note": "empty syringe"}
+{"id": "40-35", "domain": "dosing", "query": "500 mg / 0 mL", "expect": "ok", "parsed": "500 milligrams ÷ 0 milliliters", "value": "inf", "unit": "mg/mL", "note": "empty syringe"}
 {"id": "40-36", "domain": "dosing", "query": "15 mg/kg *", "expect": "error", "error": "incomplete", "note": "weight is missing"}
 {"id": "41-01", "domain": "luggage weights", "query": "50 lb in kg", "expect": "ok", "parsed": "50 pounds → kilograms", "value": "22.6796185", "unit": "kg", "note": "usual airline limit"}
 {"id": "41-02", "domain": "luggage weights", "query": "23 kg in lb", "expect": "ok", "parsed": "23 kilograms → pounds", "value": "50.706320302521843566", "unit": "lb", "note": "the limit is not exactly 50 lb"}
@@ -1327,7 +1327,7 @@
 {"id": "41-30", "domain": "luggage weights", "query": "my suitcase - 23 kg", "expect": "error", "error": "unknown_word", "note": "extra words"}
 {"id": "41-31", "domain": "luggage weights", "query": "23 kg 3", "expect": "error", "error": "missing_operator", "note": "number after a quantity"}
 {"id": "41-32", "domain": "luggage weights", "query": "23 kg +", "expect": "error", "error": "incomplete", "note": "second operand is missing"}
-{"id": "41-33", "domain": "luggage weights", "query": "$75 / 0 kg", "expect": "error", "error": "division_by_zero", "note": "fee for an empty bag"}
+{"id": "41-33", "domain": "luggage weights", "query": "$75 / 0 kg", "expect": "ok", "parsed": "75 USD ÷ 0 kilograms", "value": "inf", "unit": "USD/kg", "note": "fee for an empty bag"}
 {"id": "41-34", "domain": "luggage weights", "query": "23.5.1 kg in lb", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
 {"id": "41-35", "domain": "luggage weights", "query": "50 lb) in kg", "expect": "error", "error": "syntax", "note": "closing parenthesis without an opening one"}
 {"id": "42-01", "domain": "rent per area", "query": "$2,400 / 800 ft²", "expect": "ok", "parsed": "2,400 USD ÷ 800 square feet", "value": "3", "unit": "USD/ft²", "note": "comma groups thousands in en-US"}
@@ -1360,7 +1360,7 @@
 {"id": "42-28", "domain": "rent per area", "query": "€900/month in USD", "expect": "ok", "parsed": "900 EUR/30.436875 days → USD/month (30.436875 days)", "value": "959.91986844", "unit": "USD/month", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "42-29", "domain": "rent per area", "query": "$2,400/month + 800 ft²", "expect": "error", "error": "incompatible_units", "note": "rent plus area"}
 {"id": "42-30", "domain": "rent per area", "query": "80 meters at €14/m²/month", "expect": "error", "error": "incompatible_units", "note": "meters typed instead of square meters; a bare m could be minutes"}
-{"id": "42-31", "domain": "rent per area", "query": "$2,400 / 0 ft²", "expect": "error", "error": "division_by_zero", "note": "no apartment"}
+{"id": "42-31", "domain": "rent per area", "query": "$2,400 / 0 ft²", "expect": "ok", "parsed": "2400 USD ÷ 0 feet^2", "value": "inf", "unit": "USD/ft²", "note": "no apartment"}
 {"id": "42-32", "domain": "rent per area", "query": "2 rooms at $700/room", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "42-33", "domain": "rent per area", "query": "€14/m²/month utilities included", "expect": "error", "error": "unknown_word", "note": "extra words from the listing"}
 {"id": "42-34", "domain": "rent per area", "query": "$2,400 800 ft²", "expect": "error", "error": "missing_operator", "note": "no sign between rent and area"}
@@ -1391,7 +1391,7 @@
 {"id": "43-22", "domain": "data sizes", "query": "0.1 GB + 0.2 GB", "expect": "ok", "parsed": "0.1 gigabytes + 0.2 gigabytes", "value": "0.3", "unit": "GB", "note": "must not print 0.30000000000000004"}
 {"id": "43-23", "domain": "data sizes", "query": "5 GB in kg", "expect": "error", "error": "incompatible_units", "note": "the internet has no weight here"}
 {"id": "43-24", "domain": "data sizes", "query": "5 GB + 3 min", "expect": "error", "error": "incompatible_units", "note": "size plus time"}
-{"id": "43-25", "domain": "data sizes", "query": "64 GB / 0 GB", "expect": "error", "error": "division_by_zero", "note": "zero with a unit is still zero"}
+{"id": "43-25", "domain": "data sizes", "query": "64 GB / 0 GB", "expect": "ok", "parsed": "64 gigabytes ÷ 0 gigabytes", "value": "inf", "unit": "", "note": "zero with a unit is still zero"}
 {"id": "43-26", "domain": "data sizes", "query": "128 GB in selfies", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "43-27", "domain": "data sizes", "query": "approximately 5 GB in MB", "expect": "error", "error": "unknown_word", "note": "extra word"}
 {"id": "43-28", "domain": "data sizes", "query": "2(3 GB + 1 GB)", "expect": "error", "error": "missing_operator", "note": "a number directly before a parenthesis"}
@@ -1424,7 +1424,7 @@
 {"id": "44-20", "domain": "transfer time", "query": "4.7 GB / 10 min in Mbps", "expect": "ok", "parsed": "4.7 gigabytes ÷ 10 minutes → megabits/second", "value": "62.666666666666666667", "unit": "Mbps", "note": "speed needed to finish in ten minutes"}
 {"id": "44-21", "domain": "transfer time", "query": "20 TB / 14 h in Gbps", "expect": "ok", "parsed": "20 terabytes ÷ 14 hours → gigabits/second", "value": "3.1746031746031746032", "unit": "Gbps", "note": "bandwidth of a suitcase of disks on a flight"}
 {"id": "44-22", "domain": "transfer time", "query": "24 GB/day in kbps", "expect": "ok", "parsed": "24 gigabytes/day → kilobits/second", "value": "2222.2222222222222222", "unit": "kbps", "note": "daily quota as a constant speed"}
-{"id": "44-23", "domain": "transfer time", "query": "100 GB at 0 Mbps", "expect": "error", "error": "division_by_zero", "note": "the provider is down"}
+{"id": "44-23", "domain": "transfer time", "query": "100 GB at 0 Mbps", "expect": "ok", "parsed": "100 gigabytes ÷ 0 megabits/second", "value": "inf", "unit": "s", "note": "the provider is down"}
 {"id": "44-24", "domain": "transfer time", "query": "4.7 GB in Mbps", "expect": "error", "error": "incompatible_units", "note": "a size is not a speed"}
 {"id": "44-25", "domain": "transfer time", "query": "100 Mbps in GB", "expect": "ok", "parsed": "100 megabits/second → gigabytes/second", "value": "0.0125", "unit": "GB/second", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "44-26", "domain": "transfer time", "query": "30 GB + 30 Mbps", "expect": "error", "error": "incompatible_units", "note": "size plus speed"}
@@ -1461,7 +1461,7 @@
 {"id": "45-25", "domain": "number bases", "query": "0xFG in decimal", "expect": "error", "error": "invalid_number", "note": "G is not a hex digit"}
 {"id": "45-26", "domain": "number bases", "query": "0b1010 0b0101", "expect": "error", "error": "missing_operator", "note": "two numbers with nothing between them"}
 {"id": "45-27", "domain": "number bases", "query": "0xF(2 + 1)", "expect": "error", "error": "missing_operator", "note": "a hex number directly before a parenthesis"}
-{"id": "45-28", "domain": "number bases", "query": "0xFF / 0x0", "expect": "error", "error": "division_by_zero", "note": "zero in hex"}
+{"id": "45-28", "domain": "number bases", "query": "0xFF / 0x0", "expect": "ok", "parsed": "0xFF ÷ 0x0", "value": "inf", "unit": "", "note": "zero in hex"}
 {"id": "45-29", "domain": "number bases", "query": "0xFF in kg", "expect": "error", "error": "incompatible_units", "note": "a plain number has no mass"}
 {"id": "45-30", "domain": "number bases", "query": "0xFF in klingon", "expect": "error", "error": "unknown_word", "note": "not a number base"}
 {"id": "45-31", "domain": "number bases", "query": "0b1 +", "expect": "error", "error": "incomplete", "note": "the second binary number is missing"}
@@ -1493,7 +1493,7 @@
 {"id": "47-23", "domain": "media bitrate", "query": "(1.4 GB - 90 min * 128 kbps) / 90 min in kbps", "expect": "ok", "parsed": "(1.4 gigabytes − 90 minutes × 128 kilobits/second) ÷ 90 minutes → kilobits/second", "value": "1946.0740740740740741", "unit": "kbps", "note": "what is left for video after audio"}
 {"id": "47-24", "domain": "media bitrate", "query": "320 kbps in MB", "expect": "ok", "parsed": "320 kilobits/second → megabytes/second", "value": "0.04", "unit": "MB/second", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "47-25", "domain": "media bitrate", "query": "320 kbps + 4 min", "expect": "error", "error": "incompatible_units", "note": "plus instead of times"}
-{"id": "47-26", "domain": "media bitrate", "query": "9.6 MB / 0 min in kbps", "expect": "error", "error": "division_by_zero", "note": "a song of no length"}
+{"id": "47-26", "domain": "media bitrate", "query": "9.6 MB / 0 min in kbps", "expect": "ok", "parsed": "9.6 megabytes ÷ 0 minutes → kilobits/second", "value": "inf", "unit": "kbps", "note": "a song of no length"}
 {"id": "47-27", "domain": "media bitrate", "query": "5 Mbps for", "expect": "error", "error": "incomplete", "note": "for how long?"}
 {"id": "47-28", "domain": "media bitrate", "query": "netflix for 2 h in GB", "expect": "error", "error": "unknown_word", "note": "needs outside knowledge of the service's bitrate"}
 {"id": "47-29", "domain": "media bitrate", "query": "5 Mbps for 2 h in GB please", "expect": "error", "error": "unknown_word", "note": "politeness is an extra word"}
@@ -1524,7 +1524,7 @@
 {"id": "48-23", "domain": "cloud and token prices", "query": "0.09 USD/GB in USD", "expect": "ok", "parsed": "0.09 USD/gigabyte → USD/gigabyte", "value": "0.09", "unit": "USD/GB", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "48-24", "domain": "cloud and token prices", "query": "10 TB in USD", "expect": "error", "error": "incompatible_units", "note": "no price given"}
 {"id": "48-25", "domain": "cloud and token prices", "query": "5 USD/GB + 3 USD/h", "expect": "error", "error": "incompatible_units", "note": "storage price plus server price"}
-{"id": "48-26", "domain": "cloud and token prices", "query": "$100 at $0/GB", "expect": "error", "error": "division_by_zero", "note": "free storage: unlimited data"}
+{"id": "48-26", "domain": "cloud and token prices", "query": "$100 at $0/GB", "expect": "ok", "parsed": "100 USD ÷ 0 USD/gigabyte", "value": "inf", "unit": "GB", "note": "free storage: unlimited data"}
 {"id": "48-27", "domain": "cloud and token prices", "query": "10 TB at", "expect": "error", "error": "incomplete", "note": "price missing"}
 {"id": "48-28", "domain": "cloud and token prices", "query": "10 TB in S3 at 0.023 USD/GB", "expect": "error", "error": "incompatible_units", "note": "service names are extra words"}
 {"id": "48-29", "domain": "cloud and token prices", "query": "$0.0.9/GB * 10 GB", "expect": "error", "error": "invalid_number", "note": "stray decimal point in a price"}
@@ -1558,7 +1558,7 @@
 {"id": "49-24", "domain": "electronics", "query": "5 V in A", "expect": "error", "error": "incompatible_units", "note": "no resistance given"}
 {"id": "49-25", "domain": "electronics", "query": "5 V + 2 A", "expect": "error", "error": "incompatible_units", "note": "voltage plus current"}
 {"id": "49-26", "domain": "electronics", "query": "12 V * 2 A in ohms", "expect": "error", "error": "incompatible_units", "note": "the product is power, not resistance"}
-{"id": "49-27", "domain": "electronics", "query": "5 V / 0 Ω in A", "expect": "error", "error": "division_by_zero", "note": "short circuit"}
+{"id": "49-27", "domain": "electronics", "query": "5 V / 0 Ω in A", "expect": "ok", "parsed": "5 volts ÷ 0 ohms → amperes", "value": "inf", "unit": "A", "note": "short circuit"}
 {"id": "49-28", "domain": "electronics", "query": "2(100 Ω + 220 Ω)", "expect": "error", "error": "missing_operator", "note": "a number directly before a parenthesis"}
 {"id": "49-29", "domain": "electronics", "query": "5 V / 2.2.0 Ω in A", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
 {"id": "49-30", "domain": "electronics", "query": "red red brown in ohms", "expect": "error", "error": "unknown_word", "note": "colour bands need outside knowledge"}
@@ -1589,7 +1589,7 @@
 {"id": "50-23", "domain": "batteries", "query": "5000 mAh in Wh", "expect": "error", "error": "incompatible_units", "note": "the classic mistake: no voltage given"}
 {"id": "50-24", "domain": "batteries", "query": "5000 mAh in mA", "expect": "error", "error": "incompatible_units", "note": "charge is not current"}
 {"id": "50-25", "domain": "batteries", "query": "50 Wh + 10 W", "expect": "error", "error": "incompatible_units", "note": "energy plus power"}
-{"id": "50-26", "domain": "batteries", "query": "3000 mAh / 0 mA", "expect": "error", "error": "division_by_zero", "note": "switched off, lasts forever"}
+{"id": "50-26", "domain": "batteries", "query": "3000 mAh / 0 mA", "expect": "ok", "parsed": "3000 milliampere-hours ÷ 0 milliamperes", "value": "inf", "unit": "s", "note": "switched off, lasts forever"}
 {"id": "50-27", "domain": "batteries", "query": "3000 mAh in potatoes", "expect": "error", "error": "unknown_word", "note": "a potato battery is an object, not a unit"}
 {"id": "50-28", "domain": "batteries", "query": "iphone battery / 500 mA", "expect": "error", "error": "unknown_word", "note": "needs outside knowledge of the phone"}
 {"id": "50-29", "domain": "batteries", "query": "4(3.7 V * 2.5 Ah) in Wh", "expect": "error", "error": "missing_operator", "note": "a number directly before a parenthesis"}
@@ -1631,9 +1631,9 @@
 {"id": "51-34", "domain": "astronomy units", "query": "2(3 AU + 1 ly)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "51-35", "domain": "astronomy units", "query": "1..5 AU in km", "expect": "error", "error": "invalid_number", "note": "two decimal points in a row"}
 {"id": "51-36", "domain": "astronomy units", "query": "4 ly in", "expect": "ok", "parsed": "4 light-years → inches", "value": "1489878814579653543.307086614173", "unit": "in", "note": "in ends the query and fits, so it is the unit"}
-{"id": "51-37", "domain": "astronomy units", "query": "1 AU at 0 km/s", "expect": "error", "error": "division_by_zero", "note": "at divides by a zero speed"}
+{"id": "51-37", "domain": "astronomy units", "query": "1 AU at 0 km/s", "expect": "ok", "parsed": "1 astronomical unit ÷ 0 kilometers/second", "value": "inf", "unit": "s", "note": "at divides by a zero speed"}
 {"id": "51-38", "domain": "astronomy units", "query": "1 AU + * 2 AU", "expect": "error", "error": "syntax", "note": "two operators in a row"}
-{"id": "51-39", "domain": "astronomy units", "query": "sqrt(-4 AU^2)", "expect": "error", "error": "out_of_domain", "note": "square root of a negative area"}
+{"id": "51-39", "domain": "astronomy units", "query": "sqrt(-4 AU^2)", "expect": "ok", "parsed": "sqrt(−4 astronomical units^2)", "value": "2i", "unit": "AU", "note": "square root of a negative area"}
 {"id": "51-40", "domain": "astronomy units", "query": "1 c in km/s", "expect": "ok", "parsed": "1 speed of light → kilometers/second", "value": "299792.458", "unit": "km/s", "note": "the speed of light is a unit"}
 {"id": "51-41", "domain": "astronomy units", "query": "0.1 c in mph", "expect": "ok", "parsed": "0.1 speeds of light → miles/hour", "value": "67061662.938439513243", "unit": "mph", "note": "c is a speed because the target is one"}
 {"id": "51-42", "domain": "astronomy units", "query": "1 AU / 1 c in minutes", "expect": "ok", "parsed": "1 astronomical unit ÷ 1 speed of light → minutes", "value": "8.3167463972692735319", "unit": "min", "note": "sunlight on the way to Earth"}
@@ -1675,10 +1675,10 @@
 {"id": "52-35", "domain": "particle energies", "query": "3 protons at 7 TeV", "expect": "error", "error": "unknown_word", "note": "objects as units"}
 {"id": "52-36", "domain": "particle energies", "query": "7 TeV +", "expect": "error", "error": "incomplete", "note": "right side is missing"}
 {"id": "52-37", "domain": "particle energies", "query": "0.5.11 MeV", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
-{"id": "52-38", "domain": "particle energies", "query": "7 TeV / (2 - 2)", "expect": "error", "error": "division_by_zero", "note": "the zero is computed"}
+{"id": "52-38", "domain": "particle energies", "query": "7 TeV / (2 - 2)", "expect": "ok", "parsed": "7 teraelectronvolts ÷ (2 − 2)", "value": "inf", "unit": "TeV", "note": "the zero is computed"}
 {"id": "52-39", "domain": "particle energies", "query": "2(6.5 TeV)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "52-40", "domain": "particle energies", "query": "13 TeV ) / 2", "expect": "error", "error": "syntax", "note": "closing parenthesis without an opening one"}
-{"id": "52-41", "domain": "particle energies", "query": "log(-5 GeV / 1 GeV)", "expect": "error", "error": "out_of_domain", "note": "logarithm of a negative number"}
+{"id": "52-41", "domain": "particle energies", "query": "log(-5 GeV / 1 GeV)", "expect": "ok", "parsed": "log10(−5 gigaelectronvolts ÷ 1 gigaelectronvolt)", "value": "0.6989700043 + 1.364376354i", "unit": "", "note": "logarithm of a negative number"}
 {"id": "54-01", "domain": "radiation dose", "query": "1 Sv in rem", "expect": "ok", "parsed": "1 sievert → rems", "value": "100", "unit": "rem", "note": "definition"}
 {"id": "54-02", "domain": "radiation dose", "query": "620 mrem in mSv", "expect": "ok", "parsed": "620 millirems → millisieverts", "value": "6.2", "unit": "mSv", "note": "old unit to SI"}
 {"id": "54-03", "domain": "radiation dose", "query": "5 mSv + 20 mrem in uSv", "expect": "ok", "parsed": "5 millisieverts + 20 millirems → microsieverts", "value": "5200", "unit": "µSv", "note": "old and new units in one sum; u means micro"}
@@ -1713,7 +1713,7 @@
 {"id": "54-32", "domain": "radiation dose", "query": "5 mSv + 5 mSv/h", "expect": "error", "error": "incompatible_units", "note": "dose plus dose rate"}
 {"id": "54-33", "domain": "radiation dose", "query": "4 pCi/L in Bq", "expect": "ok", "parsed": "4 picocuries/liter → becquerels/liter", "value": "0.148", "unit": "Bq/L", "note": "the target fits the numerator and keeps what is below it"}
 {"id": "54-34", "domain": "radiation dose", "query": "0.0.5 mSv", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
-{"id": "54-35", "domain": "radiation dose", "query": "5 mSv / 0 h", "expect": "error", "error": "division_by_zero", "note": "zero duration"}
+{"id": "54-35", "domain": "radiation dose", "query": "5 mSv / 0 h", "expect": "ok", "parsed": "5 millisieverts ÷ 0 hours", "value": "inf", "unit": "mSv/h", "note": "zero duration"}
 {"id": "54-36", "domain": "radiation dose", "query": "20 mSv at", "expect": "error", "error": "incomplete", "note": "rate is missing"}
 {"id": "54-37", "domain": "radiation dose", "query": "4(2 Gy + 1 Gy)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "54-38", "domain": "radiation dose", "query": "5 mSv * / 2", "expect": "error", "error": "syntax", "note": "two operators in a row"}
@@ -1756,10 +1756,10 @@
 {"id": "56-35", "domain": "light", "query": "warm white in K", "expect": "error", "error": "unknown_word", "note": "needs outside knowledge"}
 {"id": "56-36", "domain": "light", "query": "300 400 lux", "expect": "error", "error": "missing_operator", "note": "two numbers in a row"}
 {"id": "56-37", "domain": "light", "query": "10..5 lux", "expect": "error", "error": "invalid_number", "note": "two decimal points in a row"}
-{"id": "56-38", "domain": "light", "query": "800 lm / 0 m^2", "expect": "error", "error": "division_by_zero", "note": "zero area"}
+{"id": "56-38", "domain": "light", "query": "800 lm / 0 m^2", "expect": "ok", "parsed": "800 lumens ÷ 0 meters^2", "value": "inf", "unit": "lm/m²", "note": "zero area"}
 {"id": "56-39", "domain": "light", "query": "500 lux in", "expect": "error", "error": "incomplete", "note": "target is missing"}
 {"id": "56-40", "domain": "light", "query": "(400 lux + 100 lux))", "expect": "error", "error": "syntax", "note": "one closing parenthesis too many"}
-{"id": "56-41", "domain": "light", "query": "log((0 lux) / (100 lux))", "expect": "error", "error": "out_of_domain", "note": "logarithm of zero"}
+{"id": "56-41", "domain": "light", "query": "log((0 lux) / (100 lux))", "expect": "ok", "parsed": "log10(0 lux ÷ 100 lux)", "value": "-inf", "unit": "", "note": "logarithm of zero"}
 {"id": "56-42", "domain": "light", "query": "100 cd in lumens", "expect": "error", "error": "incompatible_units", "note": "a beam angle is missing"}
 {"id": "57-01", "domain": "music tempo and frequency", "query": "120 bpm in Hz", "expect": "ok", "parsed": "120 beats/minute → hertz", "value": "2", "unit": "Hz", "note": "beats are a count"}
 {"id": "57-02", "domain": "music tempo and frequency", "query": "440 Hz in kHz", "expect": "ok", "parsed": "440 hertz → kilohertz", "value": "0.44", "unit": "kHz", "note": "concert pitch"}
@@ -1798,14 +1798,14 @@
 {"id": "57-35", "domain": "music tempo and frequency", "query": "drop the bass at 140 bpm", "expect": "error", "error": "unknown_word", "note": "extra words"}
 {"id": "57-36", "domain": "music tempo and frequency", "query": "120(2 Hz)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "57-37", "domain": "music tempo and frequency", "query": "4..40 Hz", "expect": "error", "error": "invalid_number", "note": "two decimal points in a row"}
-{"id": "57-38", "domain": "music tempo and frequency", "query": "1 / 0 Hz", "expect": "error", "error": "division_by_zero", "note": "period of nothing"}
+{"id": "57-38", "domain": "music tempo and frequency", "query": "1 / 0 Hz", "expect": "ok", "parsed": "1 ÷ 0 hertz", "value": "inf", "unit": "Hz⁻¹", "note": "period of nothing"}
 {"id": "57-39", "domain": "music tempo and frequency", "query": "120 bpm *", "expect": "error", "error": "incomplete", "note": "right side is missing"}
 {"id": "57-40", "domain": "music tempo and frequency", "query": "* 440 Hz", "expect": "error", "error": "syntax", "note": "starts with a binary operator"}
-{"id": "57-41", "domain": "music tempo and frequency", "query": "sqrt(-440)", "expect": "error", "error": "out_of_domain", "note": "square root of a negative number"}
+{"id": "57-41", "domain": "music tempo and frequency", "query": "sqrt(-440)", "expect": "ok", "parsed": "sqrt(−440)", "value": "20.97617696i", "unit": "", "note": "square root of a negative number"}
 {"id": "57-42", "domain": "music tempo and frequency", "query": "60 rpm in Hz", "expect": "ok", "parsed": "60 revolutions/minute → hertz", "value": "1", "unit": "Hz", "note": "a revolution is one cycle here"}
 {"id": "57-43", "domain": "music tempo and frequency", "query": "33 1/3 rpm in Hz", "expect": "ok", "parsed": "(33 + 1 ÷ 3) revolutions/minute → hertz", "value": "0.55555555555555555556", "unit": "Hz", "note": "a mixed number on a turntable"}
 {"id": "57-44", "domain": "music tempo and frequency", "query": "50 Hz in ms", "expect": "ok", "parsed": "50 hertz → milliseconds", "value": "20", "unit": "ms", "note": "exact inverse: the period"}
-{"id": "57-45", "domain": "music tempo and frequency", "query": "0 Hz in ms", "expect": "error", "error": "division_by_zero", "note": "the reciprocal of zero"}
+{"id": "57-45", "domain": "music tempo and frequency", "query": "0 Hz in ms", "expect": "ok", "parsed": "0 hertz → milliseconds", "value": "inf", "unit": "ms", "note": "the reciprocal of zero"}
 {"id": "58-01", "domain": "rain and weather quantities", "query": "1.5 in in mm", "expect": "ok", "parsed": "1.5 inches → millimeters", "value": "38.1", "unit": "mm", "note": "first 'in' is inches, second is the conversion"}
 {"id": "58-02", "domain": "rain and weather quantities", "query": "25 mm in liters per square meter", "expect": "ok", "parsed": "25 millimeters → liters/square meter", "value": "25", "unit": "L/m²", "note": "volume over area is a length"}
 {"id": "58-03", "domain": "rain and weather quantities", "query": "5 L/m^2 in inches", "expect": "ok", "parsed": "5 liters/square meter → inches", "value": "0.196850393700787", "unit": "in", "note": "the other direction"}
@@ -1845,7 +1845,7 @@
 {"id": "58-37", "domain": "rain and weather quantities", "query": "feels like 20 C", "expect": "error", "error": "unknown_word", "note": "extra words before a valid quantity"}
 {"id": "58-38", "domain": "rain and weather quantities", "query": "2(10 mm + 5 mm)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "58-39", "domain": "rain and weather quantities", "query": "12..7 mm in inches", "expect": "error", "error": "invalid_number", "note": "two decimal points in a row"}
-{"id": "58-40", "domain": "rain and weather quantities", "query": "20 mm / 0 h", "expect": "error", "error": "division_by_zero", "note": "zero duration"}
+{"id": "58-40", "domain": "rain and weather quantities", "query": "20 mm / 0 h", "expect": "ok", "parsed": "20 millimeters ÷ 0 hours", "value": "inf", "unit": "mm/h", "note": "zero duration"}
 {"id": "58-41", "domain": "rain and weather quantities", "query": "25 mm at", "expect": "error", "error": "incomplete", "note": "rate is missing"}
 {"id": "58-42", "domain": "rain and weather quantities", "query": "10 mm + ) 5 mm", "expect": "error", "error": "syntax", "note": "stray closing parenthesis"}
 {"id": "60-01", "domain": "aviation and nautical units", "query": "1 nautical mile in km", "expect": "ok", "parsed": "1 nautical mile → kilometers", "value": "1.852", "unit": "km", "note": "two-word unit, not a plain mile"}
@@ -1885,10 +1885,10 @@
 {"id": "60-35", "domain": "aviation and nautical units", "query": "3 boats in fathoms", "expect": "error", "error": "unknown_word", "note": "objects as units"}
 {"id": "60-36", "domain": "aviation and nautical units", "query": "2(100 nmi + 50 nmi)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "60-37", "domain": "aviation and nautical units", "query": "120..5 kt", "expect": "error", "error": "invalid_number", "note": "two decimal points in a row"}
-{"id": "60-38", "domain": "aviation and nautical units", "query": "10 nmi at 0 kt", "expect": "error", "error": "division_by_zero", "note": "never arrives"}
+{"id": "60-38", "domain": "aviation and nautical units", "query": "10 nmi at 0 kt", "expect": "ok", "parsed": "10 nautical miles ÷ 0 knots", "value": "inf", "unit": "s", "note": "never arrives"}
 {"id": "60-39", "domain": "aviation and nautical units", "query": "500 nmi at", "expect": "error", "error": "incomplete", "note": "speed is missing"}
 {"id": "60-40", "domain": "aviation and nautical units", "query": "100 kt / / 2", "expect": "error", "error": "syntax", "note": "two operators in a row"}
-{"id": "60-41", "domain": "aviation and nautical units", "query": "sqrt(-9 nmi^2)", "expect": "error", "error": "out_of_domain", "note": "square root of a negative area"}
+{"id": "60-41", "domain": "aviation and nautical units", "query": "sqrt(-9 nmi^2)", "expect": "ok", "parsed": "sqrt(−9 nautical miles^2)", "value": "3i", "unit": "nmi", "note": "square root of a negative area"}
 {"id": "61-01", "domain": "operator order", "query": "2 + 3 * 4", "expect": "ok", "parsed": "2 + 3 × 4", "value": "14", "unit": "", "note": "multiplication before addition"}
 {"id": "61-02", "domain": "operator order", "query": "(2 + 3) * 4", "expect": "ok", "parsed": "(2 + 3) × 4", "value": "20", "unit": "", "note": "parentheses first"}
 {"id": "61-03", "domain": "operator order", "query": "20 - 8 + 5", "expect": "ok", "parsed": "20 − 8 + 5", "value": "17", "unit": "", "note": "PEMDAS trap: + and - have equal rank, left to right, not 7"}
@@ -1918,7 +1918,7 @@
 {"id": "61-27", "domain": "operator order", "query": "12 * / 4", "expect": "error", "error": "syntax", "note": "two binary operators in a row"}
 {"id": "61-28", "domain": "operator order", "query": "2 + 3 * 4)", "expect": "error", "error": "syntax", "note": "closing parenthesis that was never opened"}
 {"id": "61-29", "domain": "operator order", "query": "7 * 8 -", "expect": "error", "error": "incomplete", "note": "ends with an operator"}
-{"id": "61-30", "domain": "operator order", "query": "42 / (3 * 2 - 6)", "expect": "error", "error": "division_by_zero", "note": "the denominator is zero only after evaluation"}
+{"id": "61-30", "domain": "operator order", "query": "42 / (3 * 2 - 6)", "expect": "ok", "parsed": "42 ÷ (3 × 2 − 6)", "value": "inf", "unit": "", "note": "the denominator is zero only after evaluation"}
 {"id": "61-31", "domain": "operator order", "query": "3 kg + 2 * 5", "expect": "error", "error": "incompatible_units", "note": "2 * 5 is a plain number, it cannot be added to a mass"}
 {"id": "61-32", "domain": "operator order", "query": "3 + 4 * 2 bananas", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "61-33", "domain": "operator order", "query": "-2^2", "expect": "ok", "parsed": "−(2^2)", "value": "-4", "unit": "", "note": "the power binds tighter than the sign"}
@@ -1954,7 +1954,7 @@
 {"id": "62-25", "domain": "percentages", "query": "(5% of 3 h) + 1 min in min", "expect": "ok", "parsed": "(5% × 3 hours) + 1 minute → minutes", "value": "10", "unit": "min", "note": "parenthesised percentage inside a sum"}
 {"id": "62-26", "domain": "percentages", "query": "100% - 35%", "expect": "ok", "parsed": "100% − 35%", "value": "65", "unit": "%", "note": "difference of percentages stays a percentage"}
 {"id": "62-27", "domain": "percentages", "query": "10% 80", "expect": "error", "error": "missing_operator", "note": "'of' or a sign is missing"}
-{"id": "62-28", "domain": "percentages", "query": "80 / 0%", "expect": "error", "error": "division_by_zero", "note": "0% is zero"}
+{"id": "62-28", "domain": "percentages", "query": "80 / 0%", "expect": "ok", "parsed": "80 ÷ 0%", "value": "inf", "unit": "", "note": "0% is zero"}
 {"id": "62-29", "domain": "percentages", "query": "20% in kg", "expect": "error", "error": "incompatible_units", "note": "a ratio is not a mass"}
 {"id": "62-30", "domain": "percentages", "query": "10% of 5 kg + 3 h", "expect": "error", "error": "incompatible_units", "note": "mass and time do not add in any grouping"}
 {"id": "62-31", "domain": "percentages", "query": "20% off off 80", "expect": "error", "error": "syntax", "note": "doubled 'off'"}
@@ -1994,13 +1994,13 @@
 {"id": "63-24", "domain": "functions and constants", "query": "round(6.4)", "expect": "ok", "parsed": "round(6.4)", "value": "6", "unit": "", "note": "no tie involved"}
 {"id": "63-25", "domain": "functions and constants", "query": "floor(pi * 100) / 100", "expect": "ok", "parsed": "floor(pi × 100) ÷ 100", "value": "3.14", "unit": "", "note": "truncating pi"}
 {"id": "63-26", "domain": "functions and constants", "query": "2 * pi * 6371 km in miles", "expect": "ok", "parsed": "2 × pi × 6371 kilometers → miles", "value": "24873.596690354048260962853181", "unit": "mi", "note": "around the Earth"}
-{"id": "63-27", "domain": "functions and constants", "query": "sqrt(-4)", "expect": "error", "error": "out_of_domain", "note": "no real square root"}
+{"id": "63-27", "domain": "functions and constants", "query": "sqrt(-4)", "expect": "ok", "parsed": "sqrt(−4)", "value": "2i", "unit": "", "note": "no real square root"}
 {"id": "63-28", "domain": "functions and constants", "query": "asin(2)", "expect": "error", "error": "out_of_domain", "note": "a sine never reaches 2"}
 {"id": "63-29", "domain": "functions and constants", "query": "sin(5 kg)", "expect": "error", "error": "incompatible_units", "note": "an angle cannot be a mass"}
 {"id": "63-30", "domain": "functions and constants", "query": "abs(5 kg - 2 h)", "expect": "error", "error": "incompatible_units", "note": "bad sum inside a function"}
 {"id": "63-31", "domain": "functions and constants", "query": "2 pi", "expect": "ok", "parsed": "2 × pi", "value": "6.28318530717959", "unit": "", "note": "a number directly before a constant multiplies it"}
 {"id": "63-32", "domain": "functions and constants", "query": "squirt(9)", "expect": "error", "error": "unknown_word", "note": "misspelled function"}
-{"id": "63-33", "domain": "functions and constants", "query": "1 / (pi - pi)", "expect": "error", "error": "division_by_zero", "note": "zero made of irrational numbers"}
+{"id": "63-33", "domain": "functions and constants", "query": "1 / (pi - pi)", "expect": "ok", "parsed": "1 ÷ (pi − pi)", "value": "inf", "unit": "", "note": "zero made of irrational numbers"}
 {"id": "63-34", "domain": "functions and constants", "query": "log(1000)", "expect": "ok", "parsed": "log10(1000)", "value": "3", "unit": "", "note": "log is base 10"}
 {"id": "63-35", "domain": "functions and constants", "query": "sin(1)", "expect": "ok", "parsed": "sin(1 radian)", "value": "0.84147098480789650665", "unit": "", "note": "a bare number is in radians and the parsed line says so"}
 {"id": "63-36", "domain": "functions and constants", "query": "sin(pi / 2)", "expect": "ok", "parsed": "sin((pi ÷ 2) radians)", "value": "1", "unit": "", "note": "a plain expression is in radians too"}
@@ -2033,8 +2033,8 @@
 {"id": "64-24", "domain": "fractions and mixed numbers", "query": "3/4 of 120", "expect": "ok", "parsed": "(3 ÷ 4) × 120", "value": "90", "unit": "", "note": "fraction of a number"}
 {"id": "64-25", "domain": "fractions and mixed numbers", "query": "1/3 of 1 h in min", "expect": "ok", "parsed": "(1 ÷ 3) × 1 hour → minutes", "value": "20", "unit": "min", "note": "fraction of a duration"}
 {"id": "64-26", "domain": "fractions and mixed numbers", "query": ".5 cup in tsp", "expect": "ok", "parsed": "0.5 US cups → US teaspoons", "value": "24", "unit": "tsp", "note": "decimal without a leading zero"}
-{"id": "64-27", "domain": "fractions and mixed numbers", "query": "1 1/0", "expect": "error", "error": "division_by_zero", "note": "mixed number with a zero denominator"}
-{"id": "64-28", "domain": "fractions and mixed numbers", "query": "4 / (0.5 - 1/2)", "expect": "error", "error": "division_by_zero", "note": "decimal and fraction cancel exactly"}
+{"id": "64-27", "domain": "fractions and mixed numbers", "query": "1 1/0", "expect": "ok", "parsed": "1 + 1 ÷ 0", "value": "inf", "unit": "", "note": "mixed number with a zero denominator"}
+{"id": "64-28", "domain": "fractions and mixed numbers", "query": "4 / (0.5 - 1/2)", "expect": "ok", "parsed": "4 ÷ (0.5 − 1 ÷ 2)", "value": "inf", "unit": "", "note": "decimal and fraction cancel exactly"}
 {"id": "64-29", "domain": "fractions and mixed numbers", "query": "1/2 kg + 1/3 h", "expect": "error", "error": "incompatible_units", "note": "a mass and a time"}
 {"id": "64-30", "domain": "fractions and mixed numbers", "query": "1/3 banana", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
 {"id": "64-31", "domain": "fractions and mixed numbers", "query": "3/", "expect": "error", "error": "incomplete", "note": "denominator is missing"}
@@ -2068,7 +2068,7 @@
 {"id": "65-23", "domain": "huge and tiny numbers", "query": "1e12 VND in USD", "expect": "ok", "parsed": "1e12 VND → USD", "value": "38506414.6786293375344423247321", "unit": "USD", "note": "a trillion dong"}
 {"id": "65-24", "domain": "huge and tiny numbers", "query": "1,00,000 * 2", "expect": "error", "error": "invalid_number", "note": "Indian grouping is not en-US"}
 {"id": "65-25", "domain": "huge and tiny numbers", "query": "1.2.3e10", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
-{"id": "65-26", "domain": "huge and tiny numbers", "query": "1 / (1e-20 - 1e-20)", "expect": "error", "error": "division_by_zero", "note": "zero, although each term is tiny"}
+{"id": "65-26", "domain": "huge and tiny numbers", "query": "1 / (1e-20 - 1e-20)", "expect": "ok", "parsed": "1 ÷ (1e-20 − 1e-20)", "value": "inf", "unit": "", "note": "zero, although each term is tiny"}
 {"id": "65-27", "domain": "huge and tiny numbers", "query": "1e30 kg + 1e30 m", "expect": "error", "error": "incompatible_units", "note": "size does not help"}
 {"id": "65-28", "domain": "huge and tiny numbers", "query": "1e9 floofs", "expect": "error", "error": "unknown_word", "note": "invented unit"}
 {"id": "65-29", "domain": "huge and tiny numbers", "query": "5k * 2", "expect": "ok", "parsed": "5000 × 2", "value": "10000", "unit": "", "note": "k after a number is a thousand"}
@@ -2104,7 +2104,7 @@
 {"id": "66-30", "domain": "averages and other list functions", "query": "average(3, , 5)", "expect": "error", "error": "syntax", "note": "empty item"}
 {"id": "66-31", "domain": "averages and other list functions", "query": "max(3, 5.6.7)", "expect": "error", "error": "invalid_number", "note": "two decimal points in one item"}
 {"id": "66-32", "domain": "averages and other list functions", "query": "avrage(1, 2)", "expect": "error", "error": "unknown_word", "note": "misspelled function"}
-{"id": "66-33", "domain": "averages and other list functions", "query": "10 / sum(5, -5)", "expect": "error", "error": "division_by_zero", "note": "the list adds up to zero"}
+{"id": "66-33", "domain": "averages and other list functions", "query": "10 / sum(5, -5)", "expect": "ok", "parsed": "10 ÷ sum(5, −5)", "value": "inf", "unit": "", "note": "the list adds up to zero"}
 {"id": "66-34", "domain": "averages and other list functions", "query": "stdev(2, 4, 4, 4, 5, 5, 7, 9)", "expect": "ok", "parsed": "sample stdev(2, 4, 4, 4, 5, 5, 7, 9)", "value": "2.1380899352993950775", "unit": "", "note": "sample deviation; the population one would be 2"}
 {"id": "66-35", "domain": "averages and other list functions", "query": "stdev(10 kg, 12 kg, 14 kg)", "expect": "ok", "parsed": "sample stdev(10 kilograms, 12 kilograms, 14 kilograms)", "value": "2", "unit": "kg", "note": "sample deviation keeps the unit"}
 {"id": "66-36", "domain": "averages and other list functions", "query": "sum(1,500)", "expect": "ok", "parsed": "sum(1, 500)", "value": "501", "unit": "", "note": "inside a function a comma separates arguments"}
@@ -2140,7 +2140,7 @@
 {"id": "67-30", "domain": "combinatorics", "query": "10 choose", "expect": "error", "error": "incomplete", "note": "the second number is missing"}
 {"id": "67-31", "domain": "combinatorics", "query": "10 chose 3", "expect": "error", "error": "unknown_word", "note": "misspelled 'choose'"}
 {"id": "67-32", "domain": "combinatorics", "query": "4! (2 + 1)", "expect": "error", "error": "missing_operator", "note": "factorial directly before a parenthesis"}
-{"id": "67-33", "domain": "combinatorics", "query": "7! / (3! - 6)", "expect": "error", "error": "division_by_zero", "note": "3! is 6"}
+{"id": "67-33", "domain": "combinatorics", "query": "7! / (3! - 6)", "expect": "ok", "parsed": "7! ÷ (3! − 6)", "value": "inf", "unit": "", "note": "3! is 6"}
 {"id": "67-34", "domain": "combinatorics", "query": "3 choose 5", "expect": "ok", "parsed": "nCr(3, 5)", "value": "0", "unit": "", "note": "no way to choose more than there is"}
 {"id": "68-01", "domain": "historical units", "query": "300 cubits in feet", "expect": "ok", "parsed": "300 cubits → feet", "value": "450", "unit": "ft", "note": "Noah's ark; the English cubit is 18 inches"}
 {"id": "68-02", "domain": "historical units", "query": "300 cubits * 50 cubits in acres", "expect": "ok", "parsed": "300 cubits × 50 cubits → acres", "value": "0.77479338842975206612", "unit": "acre", "note": "the deck of the ark"}
@@ -2175,7 +2175,7 @@
 {"id": "68-32", "domain": "historical units", "query": "1 cubit + 1 fortnight", "expect": "error", "error": "incompatible_units", "note": "length plus time"}
 {"id": "68-33", "domain": "historical units", "query": "30 pieces of silver in usd", "expect": "error", "error": "unknown_word", "note": "piece is a counted unit, but silver is not a word of the language"}
 {"id": "68-34", "domain": "historical units", "query": "a peck of pickled peppers in liters", "expect": "error", "error": "unknown_word", "note": "extra words after a real unit"}
-{"id": "68-35", "domain": "historical units", "query": "2 leagues / 0 fortnights", "expect": "error", "error": "division_by_zero", "note": "zero time"}
+{"id": "68-35", "domain": "historical units", "query": "2 leagues / 0 fortnights", "expect": "ok", "parsed": "2 leagues ÷ 0 fortnights", "value": "inf", "unit": "leagues/fortnight", "note": "zero time"}
 {"id": "68-36", "domain": "historical units", "query": "1 furlong per", "expect": "error", "error": "incomplete", "note": "'per' without a right side"}
 {"id": "68-37", "domain": "historical units", "query": "5 fathoms ^ ^ 2", "expect": "error", "error": "syntax", "note": "two power signs"}
 {"id": "69-01", "domain": "national units", "query": "34 pyeong in m2", "expect": "ok", "parsed": "34 pyeong → square meters", "value": "112.39669421487603306", "unit": "m²", "note": "a Korean flat; pyeong = 400/121 m²"}
@@ -2207,7 +2207,7 @@
 {"id": "69-31", "domain": "national units", "query": "3 tatami in kg", "expect": "error", "error": "incompatible_units", "note": "a floor mat as a weight"}
 {"id": "69-32", "domain": "national units", "query": "5 jin + 3 li", "expect": "error", "error": "incompatible_units", "note": "mass plus length"}
 {"id": "69-33", "domain": "national units", "query": "6 jin at 2 jin/liang", "expect": "ok", "parsed": "6 jin ÷ 2 jin/liang", "value": "3", "unit": "liang", "note": "only the numerator has the unit of the left side"}
-{"id": "69-34", "domain": "national units", "query": "10 pyeong / 0 pyeong", "expect": "error", "error": "division_by_zero", "note": "zero area"}
+{"id": "69-34", "domain": "national units", "query": "10 pyeong / 0 pyeong", "expect": "ok", "parsed": "10 pyeong ÷ 0 pyeong", "value": "inf", "unit": "", "note": "zero area"}
 {"id": "69-35", "domain": "national units", "query": "4 sumo wrestlers in jin", "expect": "error", "error": "unknown_word", "note": "people are not units"}
 {"id": "69-36", "domain": "national units", "query": "12,34 jin in kg", "expect": "error", "error": "invalid_number", "note": "wrong digit grouping"}
 {"id": "69-37", "domain": "national units", "query": "6 tatami in", "expect": "error", "error": "incomplete", "note": "the target is missing"}
@@ -2246,7 +2246,7 @@
 {"id": "70-31", "domain": "joke units", "query": "3 bananas in smoots", "expect": "error", "error": "unknown_word", "note": "fruit is not a unit"}
 {"id": "70-32", "domain": "joke units", "query": "364.4 smoots + 1 ear", "expect": "error", "error": "unknown_word", "note": "the ear on the bridge is not a unit"}
 {"id": "70-33", "domain": "joke units", "query": "how many smoots in a mile", "expect": "error", "error": "unknown_word", "note": "'how many' are extra words"}
-{"id": "70-34", "domain": "joke units", "query": "10 smoots / (5 smoots - 5 smoots)", "expect": "error", "error": "division_by_zero", "note": "zero after evaluation"}
+{"id": "70-34", "domain": "joke units", "query": "10 smoots / (5 smoots - 5 smoots)", "expect": "ok", "parsed": "10 smoots ÷ (5 smoots − 5 smoots)", "value": "inf", "unit": "", "note": "zero after evaluation"}
 {"id": "70-35", "domain": "joke units", "query": "7 smoots at 3 smoots/smoot", "expect": "ok", "parsed": "7 smoots × 3 smoots/smoot", "value": "21", "unit": "smoot", "note": "both sides of the rate fit: at multiplies"}
 {"id": "70-36", "domain": "joke units", "query": "2 smoots 1 barn", "expect": "error", "error": "missing_operator", "note": "two quantities without a sign"}
 {"id": "70-37", "domain": "joke units", "query": "* 7 smoots", "expect": "error", "error": "syntax", "note": "starts with a multiplication sign"}
@@ -2313,7 +2313,7 @@
 {"id": "73-28", "domain": "no_spaces", "query": "(3+4)5", "expect": "error", "error": "missing_operator", "note": "number right after a group"}
 {"id": "73-29", "domain": "no_spaces", "query": "5km3kg", "expect": "error", "error": "missing_operator", "note": "two quantities glued together"}
 {"id": "73-30", "domain": "no_spaces", "query": "5kg+3km", "expect": "error", "error": "incompatible_units", "note": "mass plus length"}
-{"id": "73-31", "domain": "no_spaces", "query": "4/0", "expect": "error", "error": "division_by_zero", "note": "shortest division by zero"}
+{"id": "73-31", "domain": "no_spaces", "query": "4/0", "expect": "ok", "parsed": "4 ÷ 0", "value": "inf", "unit": "", "note": "shortest division by zero"}
 {"id": "74-01", "domain": "number_words", "query": "seventeen + five", "expect": "ok", "parsed": "17 + 5", "value": "22", "unit": "", "note": "number words with a sign"}
 {"id": "74-02", "domain": "number_words", "query": "twenty-five km in miles", "expect": "ok", "parsed": "25 kilometers → miles", "value": "15.53427980593334924", "unit": "mi", "note": "hyphenated number is not a subtraction"}
 {"id": "74-03", "domain": "number_words", "query": "seventy six * 2", "expect": "ok", "parsed": "76 × 2", "value": "152", "unit": "", "note": "the same kind of number without a hyphen"}
@@ -2344,7 +2344,7 @@
 {"id": "74-28", "domain": "number_words", "query": "several kg in lb", "expect": "error", "error": "unknown_word", "note": "a vague quantity is not a number"}
 {"id": "74-29", "domain": "number_words", "query": "fourty km in miles", "expect": "error", "error": "unknown_word", "note": "misspelled forty"}
 {"id": "74-30", "domain": "number_words", "query": "five six", "expect": "error", "error": "missing_operator", "note": "two separate numbers, not 56 or 11"}
-{"id": "74-31", "domain": "number_words", "query": "twelve / zero", "expect": "error", "error": "division_by_zero", "note": "zero in words divides too"}
+{"id": "74-31", "domain": "number_words", "query": "twelve / zero", "expect": "ok", "parsed": "12 ÷ 0", "value": "inf", "unit": "", "note": "zero in words divides too"}
 {"id": "74-32", "domain": "number_words", "query": "three kg + three hours", "expect": "error", "error": "incompatible_units", "note": "number words do not hide the mismatch"}
 {"id": "74-33", "domain": "number_words", "query": "a dozen / 4", "expect": "ok", "parsed": "12 ÷ 4", "value": "3", "unit": "", "note": "dozen is a number word"}
 {"id": "74-34", "domain": "number_words", "query": "a quarter of 80", "expect": "ok", "parsed": "0.25 × 80", "value": "20", "unit": "", "note": "quarter as a fraction, not a coin"}
@@ -2540,12 +2540,12 @@
 {"id": "80-25", "domain": "edge_values", "query": "Feb 28, 2028 at 12:00 + 24 h", "expect": "ok", "parsed": "February 28, 2028, 12:00 pm Pacific + 24 hours", "value": "2028-02-29T12:00:00-08:00", "unit": "America/Los_Angeles", "note": "2028 is a leap year; 12:00 is noon"}
 {"id": "80-26", "domain": "edge_values", "query": "Feb 28, 2027 at 12:00 + 24 h", "expect": "ok", "parsed": "February 28, 2027, 12:00 pm Pacific + 24 hours", "value": "2027-03-01T12:00:00-08:00", "unit": "America/Los_Angeles", "note": "2027 is not a leap year"}
 {"id": "80-27", "domain": "edge_values", "query": "Mar 14, 2027 at 1:30 + 1 h", "expect": "ok", "parsed": "March 14, 2027, 1:30 am Pacific + 1 hour", "value": "2027-03-14T03:30:00-07:00", "unit": "America/Los_Angeles", "note": "clocks jump from 2:00 to 3:00"}
-{"id": "80-28", "domain": "edge_values", "query": "5 / 0", "expect": "error", "error": "division_by_zero", "note": "plain division by zero"}
-{"id": "80-29", "domain": "edge_values", "query": "0 / 0", "expect": "error", "error": "division_by_zero", "note": "not one and not zero"}
-{"id": "80-30", "domain": "edge_values", "query": "10 km / (3 h - 180 min)", "expect": "error", "error": "division_by_zero", "note": "zero hidden in the parentheses and in the units"}
-{"id": "80-31", "domain": "edge_values", "query": "1 / (0.1 + 0.2 - 0.3)", "expect": "error", "error": "division_by_zero", "note": "exact arithmetic gives a real zero here"}
-{"id": "80-32", "domain": "edge_values", "query": "sqrt(-1)", "expect": "error", "error": "out_of_domain", "note": "no complex numbers"}
-{"id": "80-33", "domain": "edge_values", "query": "ln(0)", "expect": "error", "error": "out_of_domain", "note": "logarithm of zero"}
+{"id": "80-28", "domain": "edge_values", "query": "5 / 0", "expect": "ok", "parsed": "5 ÷ 0", "value": "inf", "unit": "", "note": "plain division by zero"}
+{"id": "80-29", "domain": "edge_values", "query": "0 / 0", "expect": "error", "error": "undefined", "note": "not one and not zero"}
+{"id": "80-30", "domain": "edge_values", "query": "10 km / (3 h - 180 min)", "expect": "ok", "parsed": "10 kilometers ÷ (3 hours − 180 minutes)", "value": "inf", "unit": "km/h", "note": "zero hidden in the parentheses and in the units"}
+{"id": "80-31", "domain": "edge_values", "query": "1 / (0.1 + 0.2 - 0.3)", "expect": "ok", "parsed": "1 ÷ (0.1 + 0.2 − 0.3)", "value": "inf", "unit": "", "note": "exact arithmetic gives a real zero here"}
+{"id": "80-32", "domain": "edge_values", "query": "sqrt(-1)", "expect": "ok", "parsed": "sqrt(−1)", "value": "i", "unit": "", "note": "no complex numbers"}
+{"id": "80-33", "domain": "edge_values", "query": "ln(0)", "expect": "ok", "parsed": "ln(0)", "value": "-inf", "unit": "", "note": "logarithm of zero"}
 {"id": "80-34", "domain": "edge_values", "query": "1.2.3 + 4", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
 {"id": "80-35", "domain": "edge_values", "query": "1,23,4.5 + 1", "expect": "error", "error": "invalid_number", "note": "broken thousands grouping"}
 {"id": "81-01", "domain": "extra_words", "query": "please 5 km in miles", "expect": "error", "error": "unknown_word", "note": "politeness"}
@@ -2609,7 +2609,7 @@
 {"id": "82-28", "domain": "dictated", "query": "five kilometers to smiles", "expect": "error", "error": "unknown_word", "note": "misheard miles"}
 {"id": "82-29", "domain": "dictated", "query": "ate ounces in grams", "expect": "error", "error": "unknown_word", "note": "misheard eight"}
 {"id": "82-30", "domain": "dictated", "query": "five kilometers plus three kilograms", "expect": "error", "error": "incompatible_units", "note": "two similar words, different quantities"}
-{"id": "82-31", "domain": "dictated", "query": "ten divided by zero", "expect": "error", "error": "division_by_zero", "note": "spoken division by zero"}
+{"id": "82-31", "domain": "dictated", "query": "ten divided by zero", "expect": "ok", "parsed": "10 ÷ 0", "value": "inf", "unit": "", "note": "spoken division by zero"}
 {"id": "82-32", "domain": "dictated", "query": "twenty percent of", "expect": "error", "error": "incomplete", "note": "the speaker stopped halfway"}
 {"id": "83-01", "domain": "pasted_unicode", "query": "6 × 7", "expect": "ok", "parsed": "6 × 7", "value": "42", "unit": "", "note": "real multiplication sign U+00D7"}
 {"id": "83-02", "domain": "pasted_unicode", "query": "84 ÷ 2", "expect": "ok", "parsed": "84 ÷ 2", "value": "42", "unit": "", "note": "real division sign U+00F7"}
@@ -2642,7 +2642,7 @@
 {"id": "83-29", "domain": "pasted_unicode", "query": "5 キロ in miles", "expect": "error", "error": "unknown_word", "note": "Japanese word for kilometer; the language is English"}
 {"id": "83-30", "domain": "pasted_unicode", "query": "1.234,56 EUR in USD", "expect": "error", "error": "invalid_number", "note": "European number format under a US locale"}
 {"id": "83-31", "domain": "pasted_unicode", "query": "5 + 3 km × 2 kg", "expect": "error", "error": "incompatible_units", "note": "a real sign does not repair the sum"}
-{"id": "83-32", "domain": "pasted_unicode", "query": "7 ÷ 0", "expect": "error", "error": "division_by_zero", "note": "division sign and zero"}
+{"id": "83-32", "domain": "pasted_unicode", "query": "7 ÷ 0", "expect": "ok", "parsed": "7 ÷ 0", "value": "inf", "unit": "", "note": "division sign and zero"}
 {"id": "83-33", "domain": "pasted_unicode", "query": "6÷2(1+2)", "expect": "error", "error": "missing_operator", "note": "the viral picture with its original sign"}
 {"id": "90-01", "domain": "refusals", "query": "loan 250000 usd at 6% for 30 years", "expect": "error", "error": "unknown_word", "note": "loans: needs an amortisation formula"}
 {"id": "90-02", "domain": "refusals", "query": "monthly payment on 20000 usd over 4 years", "expect": "error", "error": "unknown_word", "note": "loans: needs a rate and a payment scheme"}
@@ -3276,7 +3276,7 @@
 {"id": "98-133", "domain": "functions", "query": "10 ft mod 36 in", "expect": "ok", "parsed": "mod(10 feet, 36 inches)", "value": "1", "unit": "ft", "note": "function"}
 {"id": "98-134", "domain": "functions", "query": "370 deg mod 360 deg in deg", "expect": "ok", "parsed": "mod(370 degrees, 360 degrees) → degrees", "value": "10", "unit": "°", "note": "function"}
 {"id": "98-135", "domain": "functions", "query": "7 mod 3 kg", "expect": "error", "error": "incompatible_units", "note": "function"}
-{"id": "98-136", "domain": "functions", "query": "7 mod 0", "expect": "error", "error": "division_by_zero", "note": "function"}
+{"id": "98-136", "domain": "functions", "query": "7 mod 0", "expect": "error", "error": "out_of_domain", "note": "function"}
 {"id": "98-137", "domain": "functions", "query": "7 mod", "expect": "error", "error": "incomplete", "note": "function"}
 {"id": "98-138", "domain": "functions", "query": "tau", "expect": "ok", "parsed": "tau", "value": "6.28318530717959", "unit": "", "note": "function"}
 {"id": "98-139", "domain": "functions", "query": "TAU / 2", "expect": "ok", "parsed": "tau ÷ 2", "value": "3.14159265358979", "unit": "", "note": "function"}
@@ -3300,21 +3300,21 @@
 {"id": "98-157", "domain": "functions", "query": "acot(0) in deg", "expect": "ok", "parsed": "acot(0) → degrees", "value": "90", "unit": "°", "note": "function"}
 {"id": "98-158", "domain": "functions", "query": "acot(-1) in deg", "expect": "ok", "parsed": "acot(−1) → degrees", "value": "135", "unit": "°", "note": "between 0 and 180 degrees"}
 {"id": "98-159", "domain": "functions", "query": "acosh(0.5)", "expect": "error", "error": "out_of_domain", "note": "function"}
-{"id": "98-160", "domain": "functions", "query": "atanh(1)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-160", "domain": "functions", "query": "atanh(1)", "expect": "ok", "parsed": "atanh(1)", "value": "inf", "unit": "", "note": "function"}
 {"id": "98-161", "domain": "functions", "query": "atanh(-1.5)", "expect": "error", "error": "out_of_domain", "note": "function"}
-{"id": "98-162", "domain": "functions", "query": "acoth(1)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-162", "domain": "functions", "query": "acoth(1)", "expect": "ok", "parsed": "acoth(1)", "value": "inf", "unit": "", "note": "function"}
 {"id": "98-163", "domain": "functions", "query": "acoth(0)", "expect": "error", "error": "out_of_domain", "note": "function"}
-{"id": "98-164", "domain": "functions", "query": "coth(0)", "expect": "error", "error": "out_of_domain", "note": "function"}
-{"id": "98-165", "domain": "functions", "query": "cot(0)", "expect": "error", "error": "out_of_domain", "note": "function"}
-{"id": "98-166", "domain": "functions", "query": "cot(180 deg)", "expect": "error", "error": "out_of_domain", "note": "function"}
-{"id": "98-167", "domain": "functions", "query": "sec(90 deg)", "expect": "error", "error": "out_of_domain", "note": "function"}
-{"id": "98-168", "domain": "functions", "query": "csc(0)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-164", "domain": "functions", "query": "coth(0)", "expect": "ok", "parsed": "coth(0)", "value": "inf", "unit": "", "note": "function"}
+{"id": "98-165", "domain": "functions", "query": "cot(0)", "expect": "ok", "parsed": "cot(0 radians)", "value": "inf", "unit": "", "note": "function"}
+{"id": "98-166", "domain": "functions", "query": "cot(180 deg)", "expect": "ok", "parsed": "cot(180 degrees)", "value": "inf", "unit": "", "note": "function"}
+{"id": "98-167", "domain": "functions", "query": "sec(90 deg)", "expect": "ok", "parsed": "sec(90 degrees)", "value": "inf", "unit": "", "note": "function"}
+{"id": "98-168", "domain": "functions", "query": "csc(0)", "expect": "ok", "parsed": "csc(0 radians)", "value": "inf", "unit": "", "note": "function"}
 {"id": "98-169", "domain": "functions", "query": "asec(0.5)", "expect": "error", "error": "out_of_domain", "note": "function"}
 {"id": "98-170", "domain": "functions", "query": "acsc(0)", "expect": "error", "error": "out_of_domain", "note": "function"}
 {"id": "98-171", "domain": "functions", "query": "log(8, 1)", "expect": "error", "error": "out_of_domain", "note": "function"}
-{"id": "98-172", "domain": "functions", "query": "log(8, -2)", "expect": "error", "error": "out_of_domain", "note": "function"}
-{"id": "98-173", "domain": "functions", "query": "log(0, 2)", "expect": "error", "error": "out_of_domain", "note": "function"}
-{"id": "98-174", "domain": "functions", "query": "root(-16, 2)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-172", "domain": "functions", "query": "log(8, -2)", "expect": "ok", "parsed": "log(8, −2)", "value": "0.1392609706 - 0.6311808726i", "unit": "", "note": "function"}
+{"id": "98-173", "domain": "functions", "query": "log(0, 2)", "expect": "ok", "parsed": "log2(0)", "value": "-inf", "unit": "", "note": "function"}
+{"id": "98-174", "domain": "functions", "query": "root(-16, 2)", "expect": "ok", "parsed": "root2(−16)", "value": "4i", "unit": "", "note": "function"}
 {"id": "98-175", "domain": "functions", "query": "root(2, 0)", "expect": "error", "error": "out_of_domain", "note": "function"}
 {"id": "98-176", "domain": "functions", "query": "var(1)", "expect": "error", "error": "out_of_domain", "note": "function"}
 {"id": "98-177", "domain": "functions", "query": "factorial(-1)", "expect": "error", "error": "out_of_domain", "note": "function"}
@@ -3488,3 +3488,129 @@
 {"id": "98-346", "domain": "angles without a unit", "query": "round(atan(1)/pi * 180°)", "expect": "ok", "parsed": "round((atan(1) → radians) ÷ pi × 180 degrees)", "value": "45", "unit": "deg", "note": "a number stays a number in a rounding function"}
 {"id": "98-347", "domain": "angles without a unit", "query": "round(atan(1) / 2 s) in deg/s", "expect": "ok", "parsed": "round((atan(1) → radians) ÷ 2 seconds) → degrees/second", "value": "0", "unit": "deg/s", "note": "the line shows the rounding unit of a rate"}
 {"id": "98-348", "domain": "angles without a unit", "query": "atan(1)/pi * 180 deg + 1", "expect": "ok", "parsed": "(atan(1) → radians) ÷ pi × 180 degrees + 1 degree", "value": "46", "unit": "deg", "note": "the unit next to the number is the one that is written"}
+{"id": "100-30", "domain": "complex numbers", "query": "sqrt(-4)", "expect": "ok", "parsed": "sqrt(−4)", "value": "2i", "unit": "", "note": "a root of a negative number"}
+{"id": "100-01", "domain": "complex numbers", "query": "i", "expect": "ok", "parsed": "i", "value": "i", "unit": "", "note": "the imaginary unit"}
+{"id": "100-02", "domain": "complex numbers", "query": "2i", "expect": "ok", "parsed": "2 × i", "value": "2i", "unit": "", "note": "a coefficient of i"}
+{"id": "100-03", "domain": "complex numbers", "query": "10 i", "expect": "ok", "parsed": "10 × i", "value": "10i", "unit": "", "note": "a space before i"}
+{"id": "100-04", "domain": "complex numbers", "query": "3 + 4i", "expect": "ok", "parsed": "3 + 4 × i", "value": "3 + 4i", "unit": "", "note": "both parts"}
+{"id": "100-05", "domain": "complex numbers", "query": "I*pi", "expect": "ok", "parsed": "i × pi", "value": "3.141592654i", "unit": "", "note": "a phone capitalizes the first letter"}
+{"id": "100-06", "domain": "complex numbers", "query": "i*pi", "expect": "ok", "parsed": "i × pi", "value": "3.141592654i", "unit": "", "note": "i first"}
+{"id": "100-07", "domain": "complex numbers", "query": "pi*i", "expect": "ok", "parsed": "pi × i", "value": "3.141592654i", "unit": "", "note": "pi first"}
+{"id": "100-08", "domain": "complex numbers", "query": "pi i", "expect": "ok", "parsed": "pi × i", "value": "3.141592654i", "unit": "", "note": "constants next to each other"}
+{"id": "100-09", "domain": "complex numbers", "query": "3 in", "expect": "ok", "parsed": "3 inches", "value": "7.62", "unit": "cm", "note": "not 3 times i"}
+{"id": "100-10", "domain": "complex numbers", "query": "i^2", "expect": "ok", "parsed": "i^2", "value": "-1", "unit": "", "note": "the definition"}
+{"id": "100-11", "domain": "complex numbers", "query": "-i", "expect": "ok", "parsed": "−i", "value": "-i", "unit": "", "note": "a sign"}
+{"id": "100-12", "domain": "complex numbers", "query": "i*i", "expect": "ok", "parsed": "i × i", "value": "-1", "unit": "", "note": "a real product"}
+{"id": "100-13", "domain": "complex numbers", "query": "1/i", "expect": "ok", "parsed": "1 ÷ i", "value": "-i", "unit": "", "note": "minus i"}
+{"id": "100-14", "domain": "complex numbers", "query": "1/2i", "expect": "ok", "parsed": "1 ÷ (2 × i)", "value": "-0.5i", "unit": "", "note": "the coefficient binds first"}
+{"id": "100-15", "domain": "complex numbers", "query": "(1 + 2i) * (3 - 4i)", "expect": "ok", "parsed": "(1 + 2 × i) × (3 − 4 × i)", "value": "11 + 2i", "unit": "", "note": "a product"}
+{"id": "100-16", "domain": "complex numbers", "query": "(3 + 4i) * (1 - 2i)", "expect": "ok", "parsed": "(3 + 4 × i) × (1 − 2 × i)", "value": "11 - 2i", "unit": "", "note": "a product of two sums"}
+{"id": "100-17", "domain": "complex numbers", "query": "(3 + 4i) / (1 - 2i)", "expect": "ok", "parsed": "(3 + 4 × i) ÷ (1 − 2 × i)", "value": "-1 + 2i", "unit": "", "note": "an exact quotient"}
+{"id": "100-18", "domain": "complex numbers", "query": "(3 + 4i) - 4i", "expect": "ok", "parsed": "3 + 4 × i − 4 × i", "value": "3", "unit": "", "note": "a real difference is an ordinary number"}
+{"id": "100-19", "domain": "complex numbers", "query": "(2 + 0i)!", "expect": "ok", "parsed": "(2 + 0 × i)!", "value": "2", "unit": "", "note": "no imaginary part: an ordinary number"}
+{"id": "100-20", "domain": "complex numbers", "query": "e^(i*pi)", "expect": "ok", "parsed": "e^(i × pi)", "value": "-1", "unit": "", "note": "exactly -1"}
+{"id": "100-21", "domain": "complex numbers", "query": "e^(i*pi) + 1", "expect": "ok", "parsed": "e^(i × pi) + 1", "value": "0", "unit": "", "note": "exactly 0"}
+{"id": "100-22", "domain": "complex numbers", "query": "e^(i pi)", "expect": "ok", "parsed": "e^(i × pi)", "value": "-1", "unit": "", "note": "without a sign between the constants"}
+{"id": "100-23", "domain": "complex numbers", "query": "exp(i*pi)", "expect": "ok", "parsed": "exp(i × pi)", "value": "-1", "unit": "", "note": "the function"}
+{"id": "100-24", "domain": "complex numbers", "query": "e^(i*tau)", "expect": "ok", "parsed": "e^(i × tau)", "value": "1", "unit": "", "note": "a whole turn"}
+{"id": "100-25", "domain": "complex numbers", "query": "e^(i*pi/4)", "expect": "ok", "parsed": "e^(i × pi ÷ 4)", "value": "0.7071067812 + 0.7071067812i", "unit": "", "note": "both parts"}
+{"id": "100-26", "domain": "complex numbers", "query": "i^i", "expect": "ok", "parsed": "i^i", "value": "0.2078795764", "unit": "", "note": "a real number"}
+{"id": "100-27", "domain": "complex numbers", "query": "(1+i)^10", "expect": "ok", "parsed": "(1 + i)^10", "value": "32i", "unit": "", "note": "exact"}
+{"id": "100-28", "domain": "complex numbers", "query": "(1+i)^-1", "expect": "ok", "parsed": "(1 + i)^(−1)", "value": "0.5 - 0.5i", "unit": "", "note": "a negative exponent"}
+{"id": "100-29", "domain": "complex numbers", "query": "(1+i)^0.5", "expect": "ok", "parsed": "(1 + i)^0.5", "value": "1.098684113 + 0.4550898606i", "unit": "", "note": "the principal value"}
+{"id": "100-31", "domain": "complex numbers", "query": "sqrt(-2)", "expect": "ok", "parsed": "sqrt(−2)", "value": "1.414213562i", "unit": "", "note": "not exact"}
+{"id": "100-32", "domain": "complex numbers", "query": "sqrt(i)", "expect": "ok", "parsed": "sqrt(i)", "value": "0.7071067812 + 0.7071067812i", "unit": "", "note": "a root of i"}
+{"id": "100-33", "domain": "complex numbers", "query": "sqrt(3 - 4i)", "expect": "ok", "parsed": "sqrt(3 − 4 × i)", "value": "2 - i", "unit": "", "note": "exact parts"}
+{"id": "100-34", "domain": "complex numbers", "query": "(-8)^(1/3)", "expect": "ok", "parsed": "(−8)^(1 ÷ 3)", "value": "1 + 1.732050808i", "unit": "", "note": "the principal value"}
+{"id": "100-35", "domain": "complex numbers", "query": "cbrt(-8)", "expect": "ok", "parsed": "cbrt(−8)", "value": "-2", "unit": "", "note": "the real root"}
+{"id": "100-36", "domain": "complex numbers", "query": "cbrt(-8i)", "expect": "ok", "parsed": "cbrt(−(8 × i))", "value": "1.732050808 - i", "unit": "", "note": "the principal value"}
+{"id": "100-37", "domain": "complex numbers", "query": "root(-16, 4)", "expect": "ok", "parsed": "root4(−16)", "value": "1.414213562 + 1.414213562i", "unit": "", "note": "a root of an even degree"}
+{"id": "100-38", "domain": "complex numbers", "query": "ln(-1)", "expect": "ok", "parsed": "ln(−1)", "value": "3.141592654i", "unit": "", "note": "pi i"}
+{"id": "100-39", "domain": "complex numbers", "query": "ln(i)", "expect": "ok", "parsed": "ln(i)", "value": "1.570796327i", "unit": "", "note": "half of pi"}
+{"id": "100-40", "domain": "complex numbers", "query": "log(-1000)", "expect": "ok", "parsed": "log10(−1000)", "value": "3 + 1.364376354i", "unit": "", "note": "any base"}
+{"id": "100-41", "domain": "complex numbers", "query": "log2(-8)", "expect": "ok", "parsed": "log2(−8)", "value": "3 + 4.532360142i", "unit": "", "note": "any base"}
+{"id": "100-42", "domain": "complex numbers", "query": "log(8, 2i)", "expect": "ok", "parsed": "log(8, 2 × i)", "value": "0.4889519582 - 1.108053183i", "unit": "", "note": "a complex base"}
+{"id": "100-43", "domain": "complex numbers", "query": "abs(3 + 4i)", "expect": "ok", "parsed": "abs(3 + 4 × i)", "value": "5", "unit": "", "note": "the distance from zero"}
+{"id": "100-44", "domain": "complex numbers", "query": "re(3 + 4i)", "expect": "ok", "parsed": "re(3 + 4 × i)", "value": "3", "unit": "", "note": "real part"}
+{"id": "100-45", "domain": "complex numbers", "query": "im(3 + 4i)", "expect": "ok", "parsed": "im(3 + 4 × i)", "value": "4", "unit": "", "note": "imaginary part"}
+{"id": "100-46", "domain": "complex numbers", "query": "im(5)", "expect": "ok", "parsed": "im(5)", "value": "0", "unit": "", "note": "of a real number"}
+{"id": "100-47", "domain": "complex numbers", "query": "conj(3 + 4i)", "expect": "ok", "parsed": "conj(3 + 4 × i)", "value": "3 - 4i", "unit": "", "note": "the other sign"}
+{"id": "100-48", "domain": "complex numbers", "query": "arg(i)", "expect": "ok", "parsed": "arg(i)", "value": "1.570796327", "unit": "rad", "note": "a right angle"}
+{"id": "100-49", "domain": "complex numbers", "query": "arg(-1) in deg", "expect": "ok", "parsed": "arg(−1) → degrees", "value": "180", "unit": "°", "note": "half a turn"}
+{"id": "100-50", "domain": "complex numbers", "query": "arg(3 + 4i) to deg", "expect": "ok", "parsed": "arg(3 + 4 × i) → degrees", "value": "53.13010235415598", "unit": "°", "note": "with a target"}
+{"id": "100-51", "domain": "complex numbers", "query": "sin(i)", "expect": "ok", "parsed": "sin(i radians)", "value": "1.175201194i", "unit": "", "note": "an angle in radians"}
+{"id": "100-52", "domain": "complex numbers", "query": "cos(i)", "expect": "ok", "parsed": "cos(i radians)", "value": "1.543080635", "unit": "", "note": "a real value"}
+{"id": "100-53", "domain": "complex numbers", "query": "tan(1 + i)", "expect": "ok", "parsed": "tan((1 + i) radians)", "value": "0.2717525853 + 1.083923327i", "unit": "", "note": "both parts"}
+{"id": "100-54", "domain": "complex numbers", "query": "sinh(i*pi/2)", "expect": "ok", "parsed": "sinh(i × pi ÷ 2)", "value": "i", "unit": "", "note": "a circular function on the other axis"}
+{"id": "100-55", "domain": "complex numbers", "query": "cosh(i*pi)", "expect": "ok", "parsed": "cosh(i × pi)", "value": "-1", "unit": "", "note": "a real value"}
+{"id": "100-56", "domain": "complex numbers", "query": "tanh(i)", "expect": "ok", "parsed": "tanh(i)", "value": "1.557407725i", "unit": "", "note": "tangent of 1"}
+{"id": "100-57", "domain": "complex numbers", "query": "sum(i, 1, 2)", "expect": "ok", "parsed": "sum(i, 1, 2)", "value": "3 + i", "unit": "", "note": "a sum of several"}
+{"id": "100-58", "domain": "complex numbers", "query": "(3 + 4i) ohm", "expect": "ok", "parsed": "(3 + 4 × i) ohms", "value": "(3 + 4i)", "unit": "Ω", "note": "a quantity"}
+{"id": "100-59", "domain": "complex numbers", "query": "(3 + 4i) ohm * 2 A", "expect": "ok", "parsed": "(3 + 4 × i) ohms × 2 amperes", "value": "(6 + 8i)", "unit": "V", "note": "a product of quantities"}
+{"id": "100-60", "domain": "complex numbers", "query": "(3 + 4i) kohm in ohm", "expect": "ok", "parsed": "(3 + 4 × i) kiloohms → ohms", "value": "(3000 + 4000i)", "unit": "Ω", "note": "with a target"}
+{"id": "100-61", "domain": "complex numbers", "query": "sqrt(-9 m^2)", "expect": "ok", "parsed": "sqrt(−9 meters^2)", "value": "3i", "unit": "m", "note": "a quantity"}
+{"id": "100-62", "domain": "complex numbers", "query": "max(i, 2)", "expect": "error", "error": "out_of_domain", "note": "complex numbers have no order"}
+{"id": "100-63", "domain": "complex numbers", "query": "round(1.5i)", "expect": "error", "error": "out_of_domain", "note": "rounding"}
+{"id": "100-64", "domain": "complex numbers", "query": "floor(1 + i)", "expect": "error", "error": "out_of_domain", "note": "rounding"}
+{"id": "100-65", "domain": "complex numbers", "query": "sign(i)", "expect": "error", "error": "out_of_domain", "note": "no sign"}
+{"id": "100-66", "domain": "complex numbers", "query": "5i%", "expect": "error", "error": "out_of_domain", "note": "a percent"}
+{"id": "100-67", "domain": "complex numbers", "query": "i!", "expect": "error", "error": "out_of_domain", "note": "a count"}
+{"id": "100-68", "domain": "complex numbers", "query": "gcd(i, 2)", "expect": "error", "error": "out_of_domain", "note": "a count"}
+{"id": "100-69", "domain": "complex numbers", "query": "today + i days", "expect": "error", "error": "out_of_domain", "note": "a date"}
+{"id": "100-70", "domain": "complex numbers", "query": "i in hex", "expect": "error", "error": "out_of_domain", "note": "a base"}
+{"id": "100-71", "domain": "infinity", "query": "inf", "expect": "ok", "parsed": "∞", "value": "inf", "unit": "", "note": "a word"}
+{"id": "100-72", "domain": "infinity", "query": "infinity", "expect": "ok", "parsed": "∞", "value": "inf", "unit": "", "note": "the full word"}
+{"id": "100-73", "domain": "infinity", "query": "∞", "expect": "ok", "parsed": "∞", "value": "inf", "unit": "", "note": "the sign"}
+{"id": "100-74", "domain": "infinity", "query": "-inf", "expect": "ok", "parsed": "−∞", "value": "-inf", "unit": "", "note": "negative"}
+{"id": "100-75", "domain": "infinity", "query": "1/0", "expect": "ok", "parsed": "1 ÷ 0", "value": "inf", "unit": "", "note": "a pole"}
+{"id": "100-76", "domain": "infinity", "query": "1/inf", "expect": "ok", "parsed": "1 ÷ ∞", "value": "0", "unit": "", "note": "zero"}
+{"id": "100-77", "domain": "infinity", "query": "inf + 1", "expect": "ok", "parsed": "∞ + 1", "value": "inf", "unit": "", "note": "stays infinite"}
+{"id": "100-78", "domain": "infinity", "query": "2 * inf", "expect": "ok", "parsed": "2 × ∞", "value": "inf", "unit": "", "note": "stays infinite"}
+{"id": "100-79", "domain": "infinity", "query": "-3 * inf", "expect": "ok", "parsed": "−3 × ∞", "value": "-inf", "unit": "", "note": "the other end"}
+{"id": "100-80", "domain": "infinity", "query": "inf - inf", "expect": "error", "error": "undefined", "note": "no value"}
+{"id": "100-81", "domain": "infinity", "query": "0 * inf", "expect": "error", "error": "undefined", "note": "no value"}
+{"id": "100-82", "domain": "infinity", "query": "inf/inf", "expect": "error", "error": "undefined", "note": "no value"}
+{"id": "100-83", "domain": "infinity", "query": "inf * i", "expect": "error", "error": "undefined", "note": "no value"}
+{"id": "100-84", "domain": "infinity", "query": "e^-inf", "expect": "ok", "parsed": "e^(−∞)", "value": "0", "unit": "", "note": "zero"}
+{"id": "100-85", "domain": "infinity", "query": "e^inf", "expect": "ok", "parsed": "e^∞", "value": "inf", "unit": "", "note": "grows"}
+{"id": "100-86", "domain": "infinity", "query": "0.5^inf", "expect": "ok", "parsed": "0.5^∞", "value": "0", "unit": "", "note": "zero"}
+{"id": "100-87", "domain": "infinity", "query": "1^inf", "expect": "error", "error": "undefined", "note": "no value"}
+{"id": "100-88", "domain": "infinity", "query": "inf^2", "expect": "ok", "parsed": "∞^2", "value": "inf", "unit": "", "note": "grows"}
+{"id": "100-89", "domain": "infinity", "query": "(-inf)^3", "expect": "ok", "parsed": "(−∞)^3", "value": "-inf", "unit": "", "note": "the other end"}
+{"id": "100-90", "domain": "infinity", "query": "inf^-1", "expect": "ok", "parsed": "∞^(−1)", "value": "0", "unit": "", "note": "zero"}
+{"id": "100-91", "domain": "infinity", "query": "0^-1", "expect": "ok", "parsed": "0^(−1)", "value": "inf", "unit": "", "note": "a pole"}
+{"id": "100-92", "domain": "infinity", "query": "sqrt(inf)", "expect": "ok", "parsed": "sqrt(∞)", "value": "inf", "unit": "", "note": "grows"}
+{"id": "100-93", "domain": "infinity", "query": "cbrt(-inf)", "expect": "ok", "parsed": "cbrt(−∞)", "value": "-inf", "unit": "", "note": "the other end"}
+{"id": "100-94", "domain": "infinity", "query": "ln(inf)", "expect": "ok", "parsed": "ln(∞)", "value": "inf", "unit": "", "note": "grows"}
+{"id": "100-95", "domain": "infinity", "query": "log(0)", "expect": "ok", "parsed": "log10(0)", "value": "-inf", "unit": "", "note": "the other end"}
+{"id": "100-96", "domain": "infinity", "query": "abs(-inf)", "expect": "ok", "parsed": "abs(−∞)", "value": "inf", "unit": "", "note": "a distance"}
+{"id": "100-97", "domain": "infinity", "query": "sign(-inf)", "expect": "ok", "parsed": "sign(−∞)", "value": "-1", "unit": "", "note": "a sign"}
+{"id": "100-98", "domain": "infinity", "query": "max(inf, 3)", "expect": "ok", "parsed": "max(∞, 3)", "value": "inf", "unit": "", "note": "the largest"}
+{"id": "100-99", "domain": "infinity", "query": "min(inf, 3)", "expect": "ok", "parsed": "min(∞, 3)", "value": "3", "unit": "", "note": "the smallest"}
+{"id": "100-100", "domain": "infinity", "query": "avg(1, inf)", "expect": "ok", "parsed": "average(1, ∞)", "value": "inf", "unit": "", "note": "infinite"}
+{"id": "100-101", "domain": "infinity", "query": "atan(inf)", "expect": "ok", "parsed": "atan(∞)", "value": "1.570796327", "unit": "rad", "note": "a right angle"}
+{"id": "100-102", "domain": "infinity", "query": "atan(-inf) in deg", "expect": "ok", "parsed": "atan(−∞) → degrees", "value": "-90", "unit": "°", "note": "a right angle"}
+{"id": "100-103", "domain": "infinity", "query": "tanh(inf)", "expect": "ok", "parsed": "tanh(∞)", "value": "1", "unit": "", "note": "one"}
+{"id": "100-104", "domain": "infinity", "query": "sinh(-inf)", "expect": "ok", "parsed": "sinh(−∞)", "value": "-inf", "unit": "", "note": "the other end"}
+{"id": "100-105", "domain": "infinity", "query": "cosh(-inf)", "expect": "ok", "parsed": "cosh(−∞)", "value": "inf", "unit": "", "note": "grows"}
+{"id": "100-106", "domain": "infinity", "query": "sin(inf)", "expect": "error", "error": "undefined", "note": "no value"}
+{"id": "100-107", "domain": "infinity", "query": "atanh(-1)", "expect": "ok", "parsed": "atanh(−1)", "value": "-inf", "unit": "", "note": "the other end"}
+{"id": "100-108", "domain": "infinity", "query": "tan(-90 deg)", "expect": "ok", "parsed": "tan(−90 degrees)", "value": "inf", "unit": "", "note": "a pole has both signs"}
+{"id": "100-109", "domain": "infinity", "query": "tan(270 deg)", "expect": "ok", "parsed": "tan(270 degrees)", "value": "inf", "unit": "", "note": "a pole"}
+{"id": "100-110", "domain": "infinity", "query": "tan(pi/2)", "expect": "ok", "parsed": "tan((pi ÷ 2) radians)", "value": "inf", "unit": "", "note": "exactly the pole"}
+{"id": "100-111", "domain": "infinity", "query": "tan(89.9999 deg)", "expect": "ok", "parsed": "tan(89.9999 degrees)", "value": "572957.7951", "unit": "", "note": "a large number"}
+{"id": "100-112", "domain": "infinity", "query": "5 km / 0 h", "expect": "ok", "parsed": "5 kilometers ÷ 0 hours", "value": "inf", "unit": "km/h", "note": "a speed"}
+{"id": "100-113", "domain": "infinity", "query": "inf km", "expect": "ok", "parsed": "∞ kilometers", "value": "inf", "unit": "km", "note": "a quantity"}
+{"id": "100-114", "domain": "infinity", "query": "inf km in miles", "expect": "ok", "parsed": "∞ kilometers → miles", "value": "inf", "unit": "mi", "note": "converted"}
+{"id": "100-115", "domain": "infinity", "query": "inf C in F", "expect": "ok", "parsed": "∞ degrees Celsius → degrees Fahrenheit", "value": "inf", "unit": "°F", "note": "a temperature"}
+{"id": "100-116", "domain": "infinity", "query": "-inf C in F", "expect": "error", "error": "out_of_domain", "note": "below absolute zero"}
+{"id": "100-117", "domain": "infinity", "query": "inf mph in min/km", "expect": "ok", "parsed": "∞ miles/hour → minutes/kilometer", "value": "0", "unit": "min/km", "note": "the reciprocal"}
+{"id": "100-118", "domain": "infinity", "query": "1/0 in hex", "expect": "error", "error": "out_of_domain", "note": "a base"}
+{"id": "100-119", "domain": "infinity", "query": "inf%", "expect": "error", "error": "out_of_domain", "note": "a percent"}
+{"id": "100-120", "domain": "infinity", "query": "inf!", "expect": "error", "error": "out_of_domain", "note": "a count"}
+{"id": "100-121", "domain": "infinity", "query": "today + inf days", "expect": "error", "error": "out_of_domain", "note": "a date"}
+{"id": "100-122", "domain": "infinity", "query": "today + 1/0 days", "expect": "error", "error": "out_of_domain", "note": "a date"}
+{"id": "100-123", "domain": "infinity", "query": "round(inf)", "expect": "error", "error": "out_of_domain", "note": "no whole number"}
+{"id": "100-124", "domain": "complex numbers", "query": "sqrt(exp(i*pi/3)^3)", "expect": "ok", "parsed": "sqrt(exp(i × pi ÷ 3)^3)", "value": "i", "unit": "", "note": "rounding does not choose the other root"}
+{"id": "100-125", "domain": "complex numbers", "query": "ln(exp(i*pi/3)^3)", "expect": "ok", "parsed": "ln(exp(i × pi ÷ 3)^3)", "value": "3.141592653589793i", "unit": "", "note": "rounding does not choose the other side"}
+{"id": "100-126", "domain": "complex numbers", "query": "root(-1, 101)", "expect": "ok", "parsed": "root(−1, 101)", "value": "-1", "unit": "", "note": "an odd root is real"}
