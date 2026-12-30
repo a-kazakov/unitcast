@@ -44,8 +44,8 @@ class NumberWordRuleTest {
     @Test
     fun `decimals`() {
         assertMeanings(
-            "tri dot unu kvar" to "3.14",
-            "nil dot nil kvin" to "0.05",
+            "tri punkto unu kvar" to "3.14",
+            "nil punkto nil kvin" to "0.05",
         )
     }
 
@@ -85,7 +85,7 @@ class NumberWordRuleTest {
     fun `an unfinished number leaves its last word unused`() {
         assertFailures(
             Reason.Syntax,
-            "tri dot" to "dot",
+            "tri punkto" to "punkto",
             "sento and" to "and",
             "a unu" to "a",
         )

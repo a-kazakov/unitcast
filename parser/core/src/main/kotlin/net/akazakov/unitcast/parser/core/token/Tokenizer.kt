@@ -147,7 +147,7 @@ internal class Tokenizer(
         const val MAX_NAME_TOKENS = 2
         const val FRACTION_SLASH = '/'
         const val SUPERSCRIPT_DIGITS = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079"
-        const val SUPERSCRIPTS = "$SUPERSCRIPT_DIGITS\u207b"
+        const val SUPERSCRIPTS = "$SUPERSCRIPT_DIGITS⁻"
 
         operator fun String.contains(codePoint: Int): Boolean =
             indexOf(codePoint.toChar()) >= 0 && codePoint <= Char.MAX_VALUE.code

@@ -2,7 +2,6 @@ package net.akazakov.unitcast.architecture
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
@@ -12,7 +11,7 @@ class SourceRulesTest {
     private val core = parser.resolve("core")
     private val rules = parser.resolve("rules")
     private val vocabularies = dataModules.associateWith { vocabulariesOf(it, productionClasses, ROOT_PACKAGE) }
-    private val forbidden = ForbiddenWords(vocabularies.values.flatten() + SeedVocabulary)
+    private val forbidden = ForbiddenWords(vocabularies.values.flatten())
 
     @Test
     fun `parser sources are really read`() {
@@ -28,11 +27,8 @@ class SourceRulesTest {
         assertEquals(emptyMap<String, List<String>>(), found)
     }
 
-    /** Skipped while [SeedVocabulary] stands in for a data module: until then most of these words are not found. */
     @Test
     fun `the words that guard the parser include those that hand-written lists missed`() {
-        assumeTrue(vocabularies.values.none { it.isEmpty() }, "The data modules have no vocabulary yet")
-
         missedRequests.forEach { (request, expected) ->
             assertEquals(expected.toSet(), forbidden.inText(request).toSet().intersect(expected.toSet()), request)
         }
@@ -49,14 +45,14 @@ class SourceRulesTest {
     fun `violation - unit names in a parser test and its data, next to a clean file of the same name`(
         @TempDir directory: File,
     ) {
-        directory.write("rules/src/test/kotlin/a/Rule.kt", """val request = "8 oz in liters"""")
+        directory.write("rules/src/test/kotlin/a/Rule.kt", """val request = "8 oz to liters"""")
         directory.write("rules/src/test/kotlin/b/Rule.kt", """val request = "8 blips in blops"""")
         directory.write("rules/src/test/resources/requests.txt", "8 oz\n5 kg")
         directory.write("rules/build/Rule.kt", "val generated = \"mile\"")
 
         assertEquals(
             mapOf(
-                "rules/src/test/kotlin/a/Rule.kt" to listOf("liters", "oz"),
+                "rules/src/test/kotlin/a/Rule.kt" to listOf("oz", "liters"),
                 "rules/src/test/resources/requests.txt" to listOf("oz", "kg"),
             ),
             violationsIn(directory, sources(directory), forbidden::inFile),

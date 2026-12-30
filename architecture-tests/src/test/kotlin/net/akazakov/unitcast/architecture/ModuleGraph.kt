@@ -29,18 +29,48 @@ internal val modulePolicies: Map<String, ModulePolicy> =
     mapOf(
         ":parser:core" to ModulePolicy(),
         ":parser:rules" to ModulePolicy(projects = setOf(":parser:core")),
-        // Tests only: the check of real queries needs the rules and the words together.
-        ":corpus" to ModulePolicy(projects = setOf(":language:english", ":parser:core", ":parser:rules")),
+        // Tests only: the check of real queries needs everything but the interface.
+        ":corpus" to
+            ModulePolicy(
+                projects =
+                setOf(
+                    ":converter",
+                    ":engine",
+                    ":evaluator",
+                    ":language:english",
+                    ":parser:core",
+                    ":parser:rules",
+                    ":rates",
+                    ":units",
+                ),
+            ),
         ":units" to ModulePolicy(projects = setOf(":parser:core")),
         ":language:english" to ModulePolicy(projects = setOf(":parser:core", ":units")),
         ":evaluator" to ModulePolicy(projects = setOf(":parser:core", ":units")),
-        ":converter" to ModulePolicy(projects = setOf(":evaluator", ":units")),
+        ":converter" to ModulePolicy(projects = setOf(":evaluator", ":parser:core", ":units")),
         ":rates" to ModulePolicy(projects = setOf(":units"), externals = null),
+        // Wires the calculation together, so the app, the command line and the corpus run the same code.
+        ":engine" to
+            ModulePolicy(
+                projects =
+                setOf(
+                    ":converter",
+                    ":evaluator",
+                    ":language:english",
+                    ":parser:core",
+                    ":parser:rules",
+                    ":units",
+                ),
+            ),
+        // A tool for developers. The app does not depend on it.
+        ":cli" to
+            ModulePolicy(projects = setOf(":engine", ":language:english", ":parser:core", ":rates", ":units")),
         ":app" to
             ModulePolicy(
                 projects =
                 setOf(
                     ":converter",
+                    ":engine",
                     ":evaluator",
                     ":language:english",
                     ":parser:core",

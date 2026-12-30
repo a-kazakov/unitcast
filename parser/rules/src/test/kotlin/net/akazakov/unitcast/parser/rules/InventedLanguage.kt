@@ -38,7 +38,7 @@ internal object InventedLanguage : LanguagePack {
             listOf(
                 RoleWord("%", WordRole("percent")),
                 RoleWord("a", WordRole("article")),
-                RoleWord("dot", WordRole("decimal-mark")),
+                RoleWord("punkto", WordRole("decimal-mark")),
                 RoleWord("more than", WordRole("more-than")),
                 RoleWord("less than", WordRole("less-than")),
                 RoleWord("dozenal", WordRole("radix"), value = 12),

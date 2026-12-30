@@ -1,5 +1,7 @@
 package net.akazakov.unitcast.corpus
 
+import net.akazakov.unitcast.evaluator.Evaluation
+import net.akazakov.unitcast.evaluator.Evaluator
 import net.akazakov.unitcast.language.english.EnglishLanguage
 import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.ParseResult
@@ -8,17 +10,27 @@ import net.akazakov.unitcast.parser.core.QueryParser
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.rules.contextRules
+import net.akazakov.unitcast.rates.exchangeRatesFrom
+import net.akazakov.unitcast.units.ExchangeRates
+import net.akazakov.unitcast.units.UnitData
 import java.time.Instant
 import java.time.ZoneId
 
-/** The parser with all rules, English and real units, at the moment and place that the corpus assumes. */
+/** The moment, the place and the exchange rates that the corpus assumes. */
+internal val corpusNow: Instant = Instant.parse("2026-12-30T05:36:00Z")
+internal val corpusZone: ZoneId = ZoneId.of("America/Los_Angeles")
+internal val corpusRates: ExchangeRates = checkNotNull(exchangeRatesFrom(readResource("rates-usd.json")))
+
+/** The parser with all rules, English and real units, and the evaluator, at the corpus's place and time. */
 internal object RealWorld {
-    private val catalog = TestCatalog(readResource("units.txt").lines(), readCurrencyCodes()).catalog
-    private val parser = QueryParser(catalog, EnglishLanguage, contextRules)
+    private val parser = QueryParser(UnitData.catalog, EnglishLanguage, contextRules)
     private val printer = ParsedLinePrinter(EnglishLanguage)
 
-    fun parse(text: String, zone: ZoneId = ZoneId.of("America/Los_Angeles")): ParseResult =
-        parser.parse(Query(text, enUs, Instant.parse("2026-12-30T05:36:00Z"), zone))
+    private val evaluator = Evaluator(corpusRates, EnglishLanguage.zones.nameOf(corpusZone))
+
+    fun parse(text: String, zone: ZoneId = corpusZone): ParseResult = parser.parse(Query(text, enUs, corpusNow, zone))
+
+    fun evaluate(tree: Node): Evaluation = evaluator.evaluate(tree)
 
     fun print(tree: Node): String = printer.print(tree, enUs).text
 }

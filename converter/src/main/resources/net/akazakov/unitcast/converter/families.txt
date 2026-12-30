@@ -1,0 +1,46 @@
+# Units that people use for the same kind of thing, best first. Members have one dimension or its inverse.
+#
+# name | order | metric units | US units | other units
+#
+# order: `ladder` prefers the units in which the number is neither tiny nor huge; `clock` is a ladder that changes to a
+#        larger unit earlier; `fixed` always keeps the order; `special` is a ladder for units like its own, while other
+#        units of its dimension mean something else: J/kg is not always a dose of radiation.
+#
+# A unit that is not listed belongs to the first family of its dimension with a member of the same shape (L/mile is like
+# km/L, a rood is like an acre), or else to the first of its dimension. Energy therefore comes before torque.
+#
+# The currencies are the five most traded ones in the world, in this order: 89.2%, 28.9%, 16.8%, 10.2% and 8.5% of the
+# turnover in April 2025, BIS Triennial Central Bank Survey, https://www.bis.org/statistics/rpfx25_fx.pdf
+money | fixed | | | USD, EUR, JPY, GBP, CNY
+temperature | fixed | celsius | fahrenheit | kelvin
+length | ladder | kilometer, meter, centimeter, millimeter, micrometer, nanometer | mile, foot, inch, yard | light-year, astronomical-unit
+mass | ladder | kilogram, gram, milligram, tonne, microgram | pound, ounce, short-ton, stone |
+volume | ladder | liter, milliliter, meter^3 | gallon, quart, cup, fluid-ounce, tablespoon, teaspoon, foot^3 |
+area | ladder | kilometer^2, hectare, meter^2, centimeter^2, millimeter^2 | mile^2, acre, foot^2, inch^2, yard^2 |
+fuel-use | ladder | liter-per-100-km, kilometer/liter | mile/gallon |
+speed | ladder | kilometer/hour, meter/second | mile/hour, foot/second | knot
+pace | ladder | minute/kilometer, second/meter | minute/mile |
+acceleration | ladder | meter/second^2 | foot/second^2 | standard-gravity
+flow | ladder | liter/minute, meter^3/hour, milliliter/minute | gallon/minute, foot^3/minute | liter/second
+density | ladder | kilogram/meter^3, gram/milliliter, gram/liter, milligram/liter | pound/foot^3, pound/gallon |
+time | clock | | | year, day, hour, minute, second, millisecond, microsecond, nanosecond, week, month
+force | ladder | newton, kilonewton | pound-force | kilogram-force
+energy | ladder | kilowatt-hour, kilojoule, joule, watt-hour, megajoule | btu | kilocalorie, calorie, electronvolt
+torque | ladder | newton-meter | pound-foot, inch-pound | kilogram-force-centimeter
+power | ladder | kilowatt, watt, milliwatt, megawatt | horsepower, btu/hour |
+pressure | ladder | bar, kilopascal, pascal, megapascal | pound-force/inch^2 | atmosphere, millimeter-mercury
+data | ladder | | | terabyte, gigabyte, megabyte, kilobyte, byte, bit, gibibyte, mebibyte
+data-rate | ladder | | | gigabit/second, megabit/second, kilobit/second, bit/second, megabyte/second, gigabyte/hour
+frequency | ladder | | | gigahertz, megahertz, kilohertz, hertz, revolution/minute
+rotation | ladder | | | revolution/minute, degree/second, radian/second, hertz
+angle | ladder | | | degree, radian, turn, arcminute, arcsecond
+absorbed-dose | special | | | gray, milligray, rad
+dose | ladder | | | millisievert, microsievert, sievert, rem
+activity | ladder | | | gigabecquerel, megabecquerel, kilobecquerel, becquerel, curie
+illuminance | ladder | lux | foot-candle |
+luminance | ladder | nit | foot-lambert |
+charge | ladder | | | ampere-hour, milliampere-hour, coulomb
+current | ladder | | | ampere, milliampere, microampere
+voltage | ladder | | | kilovolt, volt, millivolt
+resistance | ladder | | | megaohm, kiloohm, ohm, milliohm
+capacitance | ladder | | | farad, millifarad, microfarad, nanofarad, picofarad

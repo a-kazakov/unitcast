@@ -1,0 +1,26 @@
+# Spellings with several readings, highest priority first. Each one is deliberate: US and imperial units, mass and
+# force, weight and volume, the dollars of several countries, or one letter that science uses twice.
+$: USD, AUD, CAD, HKD, SGD, NZD
+C: celsius, coulomb
+F: fahrenheit, farad
+c: cup, light-speed
+dollar: USD, AUD, CAD, HKD, SGD, NZD
+dollars: USD, AUD, CAD, HKD, SGD, NZD
+g: gram, standard-gravity
+gal: gallon, imperial-gallon
+gallon: gallon, imperial-gallon
+gallons: gallon, imperial-gallon
+kb: kilobit, kilobyte
+lb: pound, pound-force
+lbs: pound, pound-force
+m: meter, minute
+mb: megabyte, millibar
+ounce: ounce, fluid-ounce
+ounces: ounce, fluid-ounce
+oz: ounce, fluid-ounce
+pint: pint, imperial-pint
+pints: pint, imperial-pint
+pound: pound, pound-force, GBP
+pounds: pound, pound-force, GBP
+pt: pint, imperial-pint
+rad: radian, rad

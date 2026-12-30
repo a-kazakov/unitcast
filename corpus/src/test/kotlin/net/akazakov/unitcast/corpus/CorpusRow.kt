@@ -8,6 +8,10 @@ internal class CorpusRow(fields: Map<String, String>) {
     /** The query as a formula, or `null` if an error is expected. */
     val parsed: String? = fields["parsed"].takeIf { fields["expect"] == "ok" }
 
+    /** The expected number or moment, and the [unit] it is in. Both are empty if an error is expected. */
+    val value: String = fields["value"].orEmpty()
+    val unit: String = fields["unit"].orEmpty()
+
     /** The expected error, or `null`. */
     val error: String? = fields["error"].takeIf { fields["expect"] == "error" }
 
@@ -21,19 +25,6 @@ internal fun readResource(name: String): String =
 
 internal fun readCorpus(): List<CorpusRow> =
     readResource("corpus.jsonl").lines().filter { it.isNotBlank() }.map { CorpusRow(flatJson(it)) }
-
-/** The codes of all currencies with a rate, in upper case. */
-internal fun readCurrencyCodes(): List<String> = codeWithRate.findAll(
-    readResource("rates-usd.json").substringAfter("\"usd\""),
-)
-    .map { it.groupValues[1] }
-    .filter { it != MATHEMATICAL_CONSTANT }
-    .map { it.uppercase() }
-    .toList()
-
-/** A token with the code of a number that every query may use. */
-private const val MATHEMATICAL_CONSTANT = "pi"
-private val codeWithRate = Regex(""""([a-z]+)"\s*:\s*[-\d]""")
 
 private val jsonField = Regex(""""((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"""")
 private val jsonEscape = Regex("""\\(?:u([0-9a-fA-F]{4})|(.))""")

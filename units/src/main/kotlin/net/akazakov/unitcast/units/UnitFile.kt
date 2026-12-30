@@ -1,0 +1,106 @@
+package net.akazakov.unitcast.units
+
+import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.catalog.BaseDimension
+import net.akazakov.unitcast.parser.core.catalog.Dimension
+import net.akazakov.unitcast.parser.core.catalog.RateShape
+import java.math.BigDecimal
+
+/** The lines of `units.txt`, whose header explains the format, without any calculation. */
+internal class UnitFile(text: String) {
+    val units: List<UnitLine>
+    val aliases: List<AliasLine>
+    val compounds: List<CompoundLine>
+
+    init {
+        val lines = contentLines(text)
+        val (compoundLines, others) = lines.partition { it.startsWith(COMPOUND) }
+        val (aliasLines, unitLines) = others.partition { it.startsWith(ALIAS) }
+        units = unitLines.map { UnitLine(it.split("|")) }
+        aliases = aliasLines.map(::AliasLine)
+        compounds = compoundLines.map(::CompoundLine)
+    }
+
+    private companion object {
+        const val COMPOUND = ">"
+        const val ALIAS = "+"
+    }
+}
+
+/** A unit with its own forms. */
+internal class UnitLine(fields: List<String>) {
+    val id: String = fields[0]
+    val one: String = fields[1]
+    val many: String = fields[2]
+    val symbol: String = fields[3]
+    val dimension: Dimension = dimensionOf(fields[4].substringBefore(';'))
+    val rate: RateShape? = fields[4].substringAfter(';', "").ifEmpty { null }?.let(::rateOf)
+    val factor: String = fields[5]
+    val forms: List<UnitForm> = splitList(fields[7]).map(::UnitForm)
+    private val marks = fields[6].split("+").toSet()
+    val prefixes: List<Prefix> = prefixesFor(marks)
+    val traits: Traits = Traits(turningOf(marks), days = numberAfter("days:"), months = numberAfter("months:"))
+
+    private fun numberAfter(mark: String): Int? = marks.firstOrNull { it.startsWith(mark) }?.removePrefix(mark)?.toInt()
+}
+
+/** One of the other forms of a unit. */
+internal class UnitForm(mark: String) {
+    val text: String = mark.trimStart('!', '~', '+').removePrefix("$").substringBefore('@')
+    val caseSensitive: Boolean = mark.first() in "!~"
+    val writtenBefore: Boolean = mark.startsWith("$")
+    val region: String? = mark.substringAfter('@', "").ifEmpty { null }
+    val takesPrefixWords: Boolean = mark.startsWith("+")
+    val takesPrefixSymbols: Boolean = mark.startsWith("~")
+}
+
+/** More [forms] of the unit [id]. */
+internal class AliasLine(line: String) {
+    val id: String = line.drop(1).substringBefore('|')
+    val forms: List<String> = splitList(line.substringAfter('|'))
+}
+
+/** Spellings for a product of units, taken [count] times. */
+internal class CompoundLine(line: String) {
+    private val product = line.drop(1).substringBefore('|')
+    private val written: BigDecimal? = product.substringBefore(' ').toBigDecimalOrNull()
+    val count: BigDecimal = written ?: BigDecimal.ONE
+    val factors: List<Pair<String, Int>> = factorsOf(if (written == null) product else product.substringAfter(' '))
+    val forms: List<CompoundForm> = splitList(line.substringAfter('|')).map(::CompoundForm)
+}
+
+internal class CompoundForm(mark: String) {
+    val text: String = mark.removePrefix("!").removePrefix("=")
+    val caseSensitive: Boolean = mark.startsWith("!")
+
+    /** Whether answers use this form. */
+    val isShown: Boolean = mark.removePrefix("!").startsWith("=")
+}
+
+/** The ids and exponents in a product such as `foot^3/minute`. */
+internal fun factorsOf(product: String): List<Pair<String, Int>> = product.split("/").flatMapIndexed { index, part ->
+    val sign = if (index == 0) 1 else -1
+    part.split("*").map { it.substringBefore('^') to sign * it.substringAfter('^', "1").toInt() }
+}
+
+internal fun contentLines(text: String): List<String> = text.lines().filter { it.isNotBlank() && !it.startsWith("#") }
+
+private fun splitList(text: String): List<String> = text.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+
+private fun turningOf(marks: Set<String>): Turning? = when {
+    "angle" in marks -> Turning.Angle
+    "cycle" in marks -> Turning.Cycle
+    else -> null
+}
+
+internal fun dimensionOf(text: String): Dimension = text.split(" ")
+    .filter { it != "1" }
+    .fold(Dimension.None) { product, power ->
+        val base = Dimension.of(BaseDimension(power.substringBefore('^')))
+        product * base.power(Fraction.of(power.substringAfter('^', "1").toInt()))
+    }
+
+private fun rateOf(text: String): RateShape {
+    val (numerator, denominator) = text.removePrefix("!").split("/").map(::dimensionOf)
+    return RateShape(numerator, denominator, written = text.startsWith("!"))
+}

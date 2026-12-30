@@ -51,6 +51,7 @@ android {
 
 dependencies {
     implementation(projects.converter)
+    implementation(projects.engine)
     implementation(projects.evaluator)
     implementation(projects.language.english)
     implementation(projects.parser.core)

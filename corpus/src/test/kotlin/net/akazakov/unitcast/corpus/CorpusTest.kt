@@ -17,7 +17,7 @@ import java.time.Instant
 import java.time.ZoneId
 
 /** Rows that contradict other rows or a decision. */
-private val disputedRows = setOf("82-25")
+internal val disputedRows = setOf("82-25")
 
 /** Errors that nobody can see before the values are calculated. The query itself is well formed. */
 private val errorsOfTheEvaluator = setOf("division_by_zero", "out_of_domain")
@@ -33,7 +33,7 @@ private val expectedReasons =
         "ambiguous_rate" to Reason.AmbiguousRate,
     )
 
-/** Checks the meaning of real queries. The values follow when there is an evaluator. */
+/** Checks the meaning of real queries. [ValuesTest] checks what they are worth. */
 class CorpusTest {
     private val rows = readCorpus()
 

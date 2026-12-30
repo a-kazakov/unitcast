@@ -136,12 +136,4 @@ class ForbiddenWordsTest {
             assertEquals(expected.toSet(), words.inFile("requests.txt", request).toSet())
         }
     }
-
-    @Test
-    fun `the seed list guards the parser until there is data`() {
-        val seed = ForbiddenWords(listOf(SeedVocabulary))
-
-        assertEquals(listOf("miles", "km"), seed.inKotlin("""val request = "5 km in miles""""))
-        assertEquals(listOf("uSd", "eUr"), seed.inKotlin("""val request = "100 uSd in eUr""""))
-    }
 }

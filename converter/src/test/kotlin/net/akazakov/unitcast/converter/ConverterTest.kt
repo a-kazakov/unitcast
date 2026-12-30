@@ -1,0 +1,188 @@
+package net.akazakov.unitcast.converter
+
+import net.akazakov.unitcast.evaluator.Amount
+import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.catalog.Dimension
+import net.akazakov.unitcast.parser.core.tree.NamedZone
+import net.akazakov.unitcast.parser.core.tree.Target
+import net.akazakov.unitcast.units.Conversion
+import net.akazakov.unitcast.units.ExchangeRates
+import net.akazakov.unitcast.units.UnitData
+import net.akazakov.unitcast.units.compareTo
+import net.akazakov.unitcast.units.dimension
+import net.akazakov.unitcast.units.key
+import net.akazakov.unitcast.units.toDecimal
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import java.math.BigDecimal
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
+private val rates =
+    ExchangeRates(
+        LocalDate.of(2026, 12, 29),
+        mapOf("EUR" to "0.8", "JPY" to "100", "GBP" to "0.5", "CNY" to "5", "CHF" to "2")
+            .mapValues { BigDecimal(it.value) },
+    )
+
+class ConverterTest {
+    private val converter = Converter(rates)
+    private val conversion = Conversion(rates)
+
+    @Test
+    fun `an amount is shown in the other system first and never in its own unit`() {
+        assertEquals("3.107 mile, 5468 yard, 5000 meter", written("5 kilometer", count = 3))
+        assertEquals("8.047 kilometer, 8047 meter, 8800 yard", written("5 mile", count = 3))
+        assertEquals("212 fahrenheit, 373.2 kelvin", written("100 celsius"))
+    }
+
+    @Test
+    fun `a calculation is shown in its own unit first`() {
+        assertEquals("8 kilometer, 4.971 mile, 8000 meter", calculated("8 kilometer", count = 3))
+        assertEquals("100 USD, 80 EUR, 10000 JPY, 50 GBP, 500 CNY", calculated("100 USD"))
+    }
+
+    @Test
+    fun `the unit that the query asks for is always first`() {
+        assertEquals("0.001 kilometer, 3.281 foot, 1 meter", asked("0.001 kilometer", count = 3))
+        assertEquals("1000 JPY, 10 USD, 8 EUR, 5 GBP, 50 CNY", asked("1000 JPY"))
+    }
+
+    @Test
+    fun `currencies keep their order, without the one in the query`() {
+        assertEquals("100 USD, 10000 JPY, 50 GBP, 500 CNY", written("80 EUR"))
+        assertEquals("1.25 USD, 1 EUR, 0.625 GBP, 6.25 CNY", written("125 JPY"))
+    }
+
+    @Test
+    fun `numbers that read well come first and unreadable ones are missing`() {
+        val units = listOf("1 micrometer", "3 meter", "1e5 kilometer").flatMap { answers(amount(it, true)) }
+
+        assertEquals("1000 milligram", written("1 gram", count = 1))
+        assertTrue(units.all { it.amount >= Fraction.of(1, 10) && it.amount < Fraction.of(1_000_000) })
+    }
+
+    @Test
+    fun `an amount that no unit makes readable is still shown`() {
+        assertEquals("0.${"0".repeat(29)}1 meter", written("1e-30 meter"))
+        assertEquals("1${"0".repeat(40)} meter", calculated("1e40 meter").substringBefore(','))
+        assertEquals("5 person", written("5 person"))
+    }
+
+    @Test
+    fun `units that the user picks often go to the front, but not before the main unit`() {
+        val favourites = listOf("yard", "centimeter", "gram", "lightyear")
+
+        assertEquals("5468 yard, 500000 centimeter, 3.107 mile", written("5 kilometer", 3, favourites))
+        assertEquals("5 kilometer, 5468 yard, 500000 centimeter", calculated("5 kilometer", 3, favourites))
+        assertEquals("5 kilometer, 5468 yard, 500000 centimeter", asked("5 kilometer", 3, favourites))
+    }
+
+    @Test
+    fun `a family may hold inverse units`() {
+        assertEquals("7.84 liter-per-100-km, 12.75 kilometer/liter", written("30 mile/gallon"))
+        assertEquals("0 mile/gallon", calculated("0 mile/gallon").substringBefore(','))
+    }
+
+    @Test
+    fun `a unit outside of the families belongs to the one with units like it`() {
+        assertEquals("1012 meter^2, 1210 yard^2", written("1 rood", count = 2))
+        assertEquals("5 liter-per-100-km, 47.04 mile/gallon", calculated("0.05 liter/kilometer", count = 2))
+        assertEquals("4 joule/kilogram", calculated("4 joule/kilogram", count = 1))
+        assertEquals("50 milligray, 5 rad", written("5 centigray", count = 2))
+    }
+
+    @Test
+    fun `turns are counted, but not made up`() {
+        assertEquals("1 hertz", written("60 revolution/minute"))
+        assertEquals("120 revolution/minute", written("2 hertz"))
+        assertEquals("5 hertz, 300 revolution/minute", calculated("5 beat/second").substringAfter(", "))
+        val frequency = with(UnitData.unit("hertz")) { Amount(Fraction.of(5), dimension, null, null, false) }
+        assertEquals("5 hertz", answers(frequency).joinToString { show(it) })
+    }
+
+    @Test
+    fun `zero is zero in every unit but a degree`() {
+        assertEquals("0 mile, 0 light-year", written("0 kilometer", count = 2))
+        assertEquals("32 fahrenheit, 273.2 kelvin", written("0 celsius"))
+    }
+
+    @Test
+    fun `a compound unit is exchanged factor by factor`() {
+        assertEquals(
+            "10.76 USD/meter^2/month, 0.8 EUR/foot^2/month, 100 JPY/foot^2/month",
+            written("1 USD/foot^2/month", count = 3),
+        )
+    }
+
+    @Test
+    fun `a result without any known unit is shown in the units of its dimension`() {
+        val area = Amount(Fraction.of(12), UnitData.unit("acre").dimension, null, null, isWritten = false)
+        val odd = Amount(Fraction.of(12), UnitData.expression("kilogram^2/meter").dimension(), null, null, false)
+
+        assertEquals("12 meter^2", show(answers(area).first { it.unit.key() == "meter^2" }))
+        assertEquals("12 kilogram^2/meter", answers(odd).joinToString { show(it) })
+    }
+
+    @Test
+    fun `a currency without a rate is left out`() {
+        val onlyEuros = Converter(ExchangeRates(rates.date, mapOf("EUR" to BigDecimal("0.8"))))
+        val shown = onlyEuros.answersTo(amount("5 USD", isWritten = true), request(5))
+
+        assertEquals(listOf("EUR"), shown.map { (it as Answer.Quantity).unit.key() })
+    }
+
+    @Test
+    fun `the list has as many answers as asked for, each once`() {
+        listOf(1, 3, 50).forEach { count ->
+            val keys = answers(amount("5 kilometer", isWritten = false), count).map { it.unit.key() }
+            assertEquals(keys.distinct(), keys)
+            assertTrue(keys.size == count || (count == 50 && keys.size > 5)) { "$count: $keys" }
+        }
+    }
+
+    @Test
+    fun `numbers, percentages and digits have one answer`() {
+        fun answer(source: Target?, target: Target?): Answer {
+            val amount = Amount(Fraction.of(1, 4), Dimension.None, source, target, isWritten = false)
+            return converter.answersTo(amount, request(5)).single()
+        }
+
+        assertEquals(Fraction.of(1, 4), (answer(null, null) as Answer.Number).value)
+        assertEquals(Fraction.of(25), (answer(null, Target.Percent) as Answer.Percent).hundredths)
+        assertEquals(Fraction.of(25), (answer(Target.Percent, null) as Answer.Percent).hundredths)
+        assertEquals(16, (answer(null, Target.NumberBase(16)) as Answer.Digits).radix)
+    }
+
+    private fun written(text: String, count: Int = 9, favourites: List<String> = emptyList()): String =
+        answers(amount(text, isWritten = true), count, favourites).joinToString { show(it) }
+
+    private fun calculated(text: String, count: Int = 9, favourites: List<String> = emptyList()): String =
+        answers(amount(text, isWritten = false), count, favourites).joinToString { show(it) }
+
+    private fun asked(text: String, count: Int = 9, favourites: List<String> = emptyList()): String {
+        val amount = with(amount(text, isWritten = true)) { Amount(value, dimension, source, source, isWritten) }
+        return answers(amount, count, favourites).joinToString { show(it) }
+    }
+
+    /** What the evaluator would make of `5 kilometer`. */
+    private fun amount(text: String, isWritten: Boolean): Amount {
+        val unit = UnitData.expression(text.substringAfter(' '))
+        val number = Fraction.of(BigDecimal(text.substringBefore(' ')))
+        val value = number * checkNotNull(conversion.factorOf(unit)) + conversion.zeroOf(unit)
+        return Amount(value, unit.dimension(), Target.Unit(unit), null, isWritten)
+    }
+
+    private fun answers(amount: Amount, count: Int = 9, favourites: List<String> = emptyList()) =
+        converter.answersTo(amount, request(count, favourites)).map { it as Answer.Quantity }
+
+    private fun request(count: Int, favourites: List<String> = emptyList()) =
+        AnswerRequest(count, favourites, Instant.EPOCH, NamedZone(ZoneId.of("UTC"), "UTC"))
+
+    private fun show(answer: Answer.Quantity): String {
+        val number = answer.amount.toDecimal(4).stripTrailingZeros().toPlainString()
+        return "$number ${answer.unit.key()}"
+    }
+}

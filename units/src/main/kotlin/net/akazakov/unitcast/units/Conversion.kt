@@ -1,0 +1,52 @@
+package net.akazakov.unitcast.units
+
+import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.tree.UnitExpression
+
+/** How this unit measures turns; `null` if it does not. */
+public fun UnitExpression.turning(): Turning? =
+    factors.mapNotNull { UnitData.definitionOf(it.unit).traits.turning }.distinct().singleOrNull()
+
+/** The sizes of units on a day with these [rates]. */
+public class Conversion(private val rates: ExchangeRates) {
+    /** How many base units one [expression] is, or `null` if a currency has no rate. */
+    public fun factorOf(expression: UnitExpression): Fraction? =
+        expression.factors.fold<_, Fraction?>(Fraction.One) { product, factor ->
+            val size = sizeOf(UnitData.definitionOf(factor.unit).scale)
+            if (product == null || size == null) null else product * size.pow(factor.exponent)
+        }
+
+    /**
+     * Where the scale of the [expression] has its zero, in base units. Only a unit that stands alone has a zero of
+     * its own; in a product, a degree is just a step.
+     */
+    public fun zeroOf(expression: UnitExpression): Fraction {
+        val scale = expression.factors.singleOrNull()?.takeIf { it.exponent == 1 }
+            ?.let { UnitData.definitionOf(it.unit).scale }
+        return if (scale == null) Fraction.Zero else scale.shift * scale.factor
+    }
+
+    /** What a value in [from] has to be multiplied by for [to], because one counts turns and the other angles. */
+    public fun turnFactor(from: UnitExpression?, to: UnitExpression?): Fraction {
+        val source = from?.turning()
+        val target = to?.turning()
+        return when {
+            source == null || target == null || source == target -> Fraction.One
+            source == Turning.Angle -> fullTurn.pow(-from.turns())
+            else -> fullTurn.pow(from.turns())
+        }
+    }
+
+    /** The exponent of the turns in a unit: 1 for revolutions a minute, -1 for minutes a revolution. */
+    private fun UnitExpression.turns(): Int =
+        factors.filter { UnitData.definitionOf(it.unit).traits.turning != null }.sumOf { it.exponent }
+
+    private fun sizeOf(scale: Scale): Fraction? = when (val currency = scale.currency) {
+        null -> scale.factor
+        else -> rates.perDollar(currency)?.let { scale.factor / Fraction.of(it) }
+    }
+
+    private companion object {
+        val fullTurn = Pi * Fraction.of(2)
+    }
+}
