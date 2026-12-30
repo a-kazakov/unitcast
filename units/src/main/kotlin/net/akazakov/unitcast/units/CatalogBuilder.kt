@@ -45,6 +45,7 @@ internal class CatalogBuilder(private val file: UnitFile, currencies: CurrencyFi
             UnitSymbol(
                 prefix?.symbol.orEmpty() + line.symbol.substringBefore('~'),
                 prefix?.symbol.orEmpty() + line.symbol.substringAfter('~'),
+                line.sign.takeIf { prefix == null },
             )
         }
 

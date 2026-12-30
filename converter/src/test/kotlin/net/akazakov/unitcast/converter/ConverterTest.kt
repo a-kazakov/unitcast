@@ -191,6 +191,19 @@ class ConverterTest {
     }
 
     @Test
+    fun `several units are one answer, the largest unit first`() {
+        val units = listOf("inch", "mile", "foot").map(UnitData::expression)
+        val amount = with(amount("2 mile", isWritten = true)) {
+            Amount(value, dimension, source, Target.Units(units), isWritten)
+        }
+        val answer = converter.answersTo(amount, request(9)).single() as Answer.Divided
+
+        assertEquals(listOf("mile", "foot", "inch"), answer.units.map { it.unit.key() })
+        assertEquals(Fraction.of(5280), answer.units[0].size / answer.units[1].size)
+        assertEquals(Fraction.of(2), answer.amount / answer.units[0].size)
+    }
+
+    @Test
     fun `numbers, percentages and digits have one answer`() {
         fun answer(source: Target?, target: Target?): Answer {
             val amount = Amount(Scalar.Finite(Fraction.of(1, 4)), Dimension.None, source, target, isWritten = false)

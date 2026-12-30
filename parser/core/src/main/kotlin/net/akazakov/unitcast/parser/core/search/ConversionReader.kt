@@ -6,7 +6,9 @@ import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.rule.TargetMatch
 import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.token.ARROW
+import net.akazakov.unitcast.parser.core.tree.Convert
 import net.akazakov.unitcast.parser.core.tree.Target
+import net.akazakov.unitcast.parser.core.tree.unit
 
 /** Reads what follows a value to say how it has to be shown. */
 internal class ConversionReader(
@@ -18,6 +20,7 @@ internal class ConversionReader(
     private val tokens = state.tokens
     private val endings = Endings(state, units, parts)
     private val unitTargets = UnitTargetReader(state, units, parts.unitJoins)
+    private val unitLists = UnitListReader(state, units, parts.unitLists, endings)
 
     /** The value [left], which starts at [start], converted into each target that follows it. */
     fun convert(start: Int, left: Candidate): List<Candidate> {
@@ -26,18 +29,30 @@ internal class ConversionReader(
         val ends = (words + sign).distinct()
         val named = ends.flatMap { targetsAt(it, left) }.map { converted(start, left, it) }
         // A word that converts may also name a unit. It is one if nothing follows it and the value converts to it, but
-        // no other word changes its meaning for that: then the query is not finished yet.
-        val isFree = ends.isEmpty() || (ends.all { it >= tokens.size } && left.evidence.cost == 0)
+        // no other word changes its meaning for that: then the query is not finished yet. It is also one if it begins a
+        // list of units.
+        val isLast = ends.all { it >= tokens.size } && left.evidence.cost == 0
+        val isFree = isLast || ends.all(unitLists::goesOnAt)
         val isAdjacent = isFree && parts.hasAdjacentTargets && left.error == null
         return if (isAdjacent) adjacent(start, left).ifEmpty { named } else named
     }
 
-    /** The value converted into a target that ends the query directly after it, if that is possible. */
-    private fun adjacent(start: Int, left: Candidate): List<Candidate> = targetsAfter(left.end, left, isAdjacent = true)
-        .filterNot { it.value is Target.Unit && endings.endsWithNumber(left) }
-        .filter { it.end >= tokens.size && it.error == null }
-        .map { converted(start, left, it) }
-        .filter { it.error == null }
+    /**
+     * The value converted into a target that ends the query directly after it, if that is possible. After another
+     * target it is rather one more unit of that one.
+     */
+    private fun adjacent(start: Int, left: Candidate): List<Candidate> {
+        val value = if (left.value?.node is Convert) {
+            good(left.end, left.value, left.evidence + Evidence.lastResort())
+        } else {
+            left
+        }
+        return targetsAfter(left.end, left, isAdjacent = true)
+            .filterNot { it.value?.unit != null && endings.endsWithNumber(left) }
+            .filter { it.end >= tokens.size && it.error == null }
+            .map { converted(start, value, it) }
+            .filter { it.error == null }
+    }
 
     private fun converted(start: Int, left: Candidate, right: ScopeMatch<Target>): Candidate {
         state.budget.step()
@@ -65,6 +80,7 @@ internal class ConversionReader(
             val error = unit.error ?: state.failure(Reason.Syntax, start, unit.end).takeIf { target == null }
             ScopeMatch<Target>(unit.end, target, error, unit.evidence)
         }
+        val inSeveralUnits = unitLists.targetsAt(start, hasQuantity)
         val scope = scopeAt(start)
         val usable = parts.targets.filterNot { isAdjacent && it.needsWord }
         val inOtherForms = usable.flatMap { it.read(scope) }.map { match ->
@@ -75,6 +91,6 @@ internal class ConversionReader(
                     broken(match.end, state.failure(match.reason, start, match.end), Evidence.None)
             }
         }
-        return inUnits + inOtherForms
+        return inUnits + inSeveralUnits + inOtherForms
     }
 }

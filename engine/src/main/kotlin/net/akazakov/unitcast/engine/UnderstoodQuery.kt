@@ -21,6 +21,8 @@ internal class UnderstoodQuery(
     private val parsed: ParseResult.Success,
     private val request: Request,
     private val printer: ParsedLinePrinter,
+    /** The units of a query if this user types it, or `null` if it has no meaning. */
+    private val unitsIn: (String) -> List<UnitExpression>?,
 ) {
     private val here = EnglishLanguage.zones.nameOf(request.zone)
     private val evaluator = Evaluator(request.rates, here)
@@ -52,7 +54,7 @@ internal class UnderstoodQuery(
         val favourites = options.favourites.filterKeys { unitOf(it) != null }
         val now = request.now.truncatedTo(ChronoUnit.SECONDS)
         val wanted = AnswerRequest(options.answers, favourites, units, now, here)
-        val text = AnswerText(request.locale, printer, request.rates)
+        val text = AnswerText(request.locale, printer, request.rates, unitsIn)
         val answers = Converter(request.rates).answersTo(result, wanted).map(text::show)
         val main = answers.first()
         val unnamed = places.mapNotNull { (it.selected as? ZoneReading)?.name }.distinct().filter { it !in main.text }

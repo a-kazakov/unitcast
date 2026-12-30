@@ -45,6 +45,9 @@ public sealed interface Response {
     ) : Response
 }
 
+internal fun amountText(number: String, unit: String): String =
+    if (unit.none { it.isLetterOrDigit() }) number + unit else "$number $unit"
+
 /** One answer as text. */
 public class ShownAnswer(
     public val kind: Kind,
@@ -60,10 +63,7 @@ public class ShownAnswer(
     private val place: String = "",
 ) {
     /** The whole answer, as a tap copies it. A sign follows the number without a space, unlike `°C`. */
-    public val text: String = when {
-        unit.none { it.isLetterOrDigit() } -> number + unit
-        else -> "$number $unit"
-    } + if (place.isEmpty()) "" else " ($place)"
+    public val text: String = amountText(number, unit) + if (place.isEmpty()) "" else " ($place)"
 
     /** The same answer for a [place], which it does not name itself. */
     internal fun at(place: String): ShownAnswer = ShownAnswer(kind, number, unit, key, units, place)
@@ -76,7 +76,7 @@ public class ShownAnswer(
     public enum class Kind {
         Quantity,
 
-        /** One amount in several units, such as `1h30m`. */
+        /** One amount in several units, such as `1h30m` or `5 ft 3 in`. */
         Combined,
         Number,
         Percent,

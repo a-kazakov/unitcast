@@ -21,6 +21,7 @@ import net.akazakov.unitcast.parser.core.tree.Signature
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
+import net.akazakov.unitcast.parser.core.tree.unit
 import net.akazakov.unitcast.parser.core.tree.unitFactors
 import java.math.BigDecimal
 
@@ -151,7 +152,7 @@ internal class OpenAngles(
 
         is PerUnit -> copy(value = value.inUnits(isNumber, unit))
 
-        is Convert if target is Target.Unit -> copy(isNumber = isNumber || this.isNumber)
+        is Convert if target.unit != null -> copy(isNumber = isNumber || this.isNumber)
 
         is Call if function.signature == Signature.ToAngle ->
             Convert(this, Target.Unit(UnitExpression(listOf(unit(angle?.span ?: span)))), span, isNumber)

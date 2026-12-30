@@ -12,7 +12,8 @@ internal fun unitText(unit: UnitExpression, isPlural: Boolean): String = UnitDat
     ?: written(unit, isPlural) { UnitData.definitionOf(it).symbol.run { UnitName(one, many) } }
 
 /** The full name of a [unit], such as `kilometers/hour`. */
-internal fun unitName(unit: UnitExpression): String = written(unit, isPlural = true) { UnitName(it.one, it.many) }
+internal fun unitName(unit: UnitExpression, isPlural: Boolean = true): String =
+    written(unit, isPlural) { UnitName(it.one, it.many) }
 
 private class UnitName(val one: String, val many: String)
 

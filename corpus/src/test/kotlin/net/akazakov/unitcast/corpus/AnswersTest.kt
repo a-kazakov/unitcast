@@ -50,6 +50,19 @@ class AnswersTest {
     }
 
     @Test
+    fun `a row that states its answer has only this one, and it can be typed again`() {
+        val stated = rows.filter { it.answer != null }
+        val actual = stated.map { "${it.query} | ${answersTo(it.query)}" }
+
+        assertEquals(stated.map { "${it.query} | [${it.answer}]" }, actual)
+        assertEquals(emptyList<String>(), stated.mapNotNull { it.answer }.filter { answersTo(it) == null })
+        assertTrue(stated.size > 50) { "only ${stated.size} rows state their answer" }
+    }
+
+    private fun answersTo(text: String): List<String>? =
+        (CorpusEngine.answer(text) as? Response.Answered)?.answers?.map { it.text }
+
+    @Test
     fun `the unit that a query asks for is the main answer, with the value of the corpus`() {
         val converter = Converter(corpusRates)
         val request = AnswerRequest(5, emptyMap(), emptyList(), corpusNow, EnglishLanguage.zones.nameOf(corpusZone))

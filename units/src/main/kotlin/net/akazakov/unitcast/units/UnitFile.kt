@@ -64,6 +64,9 @@ internal class UnitLine(fields: List<String>) {
     /** Whether pi refers to this unit. */
     val isCircular: Boolean = "pi" in marks
 
+    /** The sign of the unit after an amount of a larger one, or `null`. */
+    val sign: String? = textAfter("sign:")
+
     /** The id of the unit that a number directly after this one has, or `null`. */
     val part: String? = textAfter("part:")
 

@@ -1,0 +1,91 @@
+package net.akazakov.unitcast.corpus
+
+import net.akazakov.unitcast.engine.Response
+import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.evaluator.Amount
+import net.akazakov.unitcast.evaluator.Evaluation
+import net.akazakov.unitcast.evaluator.realOrNull
+import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.ParseResult
+import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.units.UnitData
+import net.akazakov.unitcast.units.UnitDefinition
+import net.akazakov.unitcast.units.absolute
+import net.akazakov.unitcast.units.compareTo
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import java.math.BigDecimal
+import java.util.Random
+
+private const val PAIRS = 5_000
+private val MAX_RATIO = Fraction.of(BigDecimal("1e12"))
+
+/** A target of several units works for the units of every kind. The data gives the pairs, the same ones in each run. */
+class SeveralUnitsTest {
+    private val random = Random(20_261_214)
+    private val units = UnitData.definitions.toList()
+
+    /** Units with a constant ratio, by what they measure. */
+    private val kinds = units.filter { it.scale.shift.sign == 0 }
+        .groupBy { listOf(it.unit.dimension, it.scale.currency, it.traits.turning) }.values.filter { it.size > 1 }
+
+    /** The larger unit first. Beyond [MAX_RATIO] the number of the smaller one is rounded to six digits. */
+    private val pairs: List<Pair<UnitDefinition, UnitDefinition>> = List(PAIRS) { index ->
+        val kind = kinds[index % kinds.size]
+        pick(kind) to pick(kind)
+    }.filter { (one, other) ->
+        val ratio = one.scale.factor / other.scale.factor
+        ratio > Fraction.One && ratio < MAX_RATIO
+    }.distinct()
+
+    @Test
+    fun `an amount in two units is a whole number of the larger one and a rest, whatever comes first`() {
+        val wrong = pairs.flatMap { (larger, smaller) ->
+            val amount = "${1 + random.nextInt(9)}.37 ${larger.unit.many}"
+            listOf(larger to smaller, smaller to larger).mapNotNull { (first, second) ->
+                val query = "$amount in ${first.unit.many} + ${second.unit.many}"
+                problemWith(query, larger, smaller)?.let { "`$query` $it" }
+            }
+        }
+
+        assertEquals(emptyList<String>(), wrong)
+        assertTrue(kinds.size >= 20 && pairs.size > 500) { "${kinds.size} kinds, ${pairs.size} pairs" }
+    }
+
+    private fun problemWith(query: String, larger: UnitDefinition, smaller: UnitDefinition): String? {
+        val response = CorpusEngine.answer(query) as? Response.Answered ?: return "has no answer"
+        val answer = response.answers.singleOrNull()
+        val line = (CorpusEngine.answer(response.parsed.text) as? Response.Answered)?.answers?.map { it.text }
+        val expected = valueOf(query)
+        val copied = answer?.let { valueOf(it.text) }
+        // Two decimals.
+        val limit = smaller.scale.factor * Fraction.of(1, 100)
+
+        return when {
+            answer?.kind != ShownAnswer.Kind.Combined -> "is ${response.answers}"
+            answer.units.toSet() != setOf(larger.unit.id, smaller.unit.id) -> "uses ${answer.units}"
+            line != listOf(answer.text) -> "prints `${response.parsed.text}`, which is $line"
+            copied == null || expected == null -> "is `$answer`, which cannot be typed"
+            (copied - expected).absolute() > limit -> "is `$answer`, which is another amount"
+            else -> null
+        }
+    }
+
+    /** The value of an amount in the base units of its currency or its dimension. */
+    private fun valueOf(text: String): Fraction? = (RealWorld.parse(text) as? ParseResult.Success)
+        ?.let { RealWorld.evaluate(it.tree) as? Evaluation.Success }
+        ?.let { (it.result as? Amount)?.value?.realOrNull() }
+
+    @Test
+    fun `units of two dimensions are incompatible`() {
+        val wrong = List(200) { pick(units).unit to pick(units).unit }
+            .filter { (one, other) -> one.dimension != other.dimension }
+            .map { (one, other) -> "5 ${one.many} in ${one.many} + ${other.many}" }
+            .filter { (RealWorld.parse(it) as? ParseResult.Failure)?.error?.reason != Reason.IncompatibleUnits }
+
+        assertEquals(emptyList<String>(), wrong)
+    }
+
+    private fun <T> pick(options: List<T>): T = options[random.nextInt(options.size)]
+}

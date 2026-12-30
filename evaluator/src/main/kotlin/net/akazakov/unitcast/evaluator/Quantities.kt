@@ -25,18 +25,25 @@ internal class Quantities(private val conversion: Conversion) {
         return Measure(value, dimension, Target.Unit(unit), zero, span).aboveAbsoluteZero()
     }
 
-    /** The same amount in another form. A value of the inverse dimension becomes its reciprocal. */
+    /**
+     * The same amount in another form. A value of the inverse dimension becomes its reciprocal. Of several units, a
+     * formula continues with the first one.
+     */
     fun convert(value: Measure, target: Target): Measure {
-        if (target !is Target.Unit) return Measure(value.value.real().toScalar(), value.dimension, target)
-        val unit = target.expression
+        val units = when (target) {
+            is Target.Unit -> listOf(target.expression)
+            is Target.Units -> target.expressions
+            else -> return Measure(value.value.real().toScalar(), value.dimension, target)
+        }
         // An unknown rate is an error even if the value does not need it.
-        factorOf(unit)
+        units.forEach(::factorOf)
+        val unit = units.first()
         val turned = value.value * conversion.turnFactor(value.unit, unit)
         val dimension = unit.dimension()
         val zero = conversion.zeroOf(unit)
         return when {
-            dimension == value.dimension -> Measure(turned, dimension, target, zero, value.span)
-            else -> Measure(Scalar.One / turned, dimension, target, zero)
+            dimension == value.dimension -> Measure(turned, dimension, Target.Unit(unit), zero, value.span)
+            else -> Measure(Scalar.One / turned, dimension, Target.Unit(unit), zero)
         }
     }
 

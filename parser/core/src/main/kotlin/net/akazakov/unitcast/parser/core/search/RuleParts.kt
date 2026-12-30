@@ -13,6 +13,7 @@ import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.SignPart
 import net.akazakov.unitcast.parser.core.rule.TargetPart
 import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
+import net.akazakov.unitcast.parser.core.rule.UnitListPart
 import net.akazakov.unitcast.parser.core.tree.Operator
 
 /** The parts of all rules by the place where the search needs them, in the order of registration. */
@@ -24,6 +25,7 @@ internal class RuleParts(rules: List<ContextRule>) {
     val postfix: Map<PostfixLevel, List<PostfixPart>> = parts.filterIsInstance<PostfixPart>().groupBy { it.level }
     val literals: List<LiteralPart> = parts.filterIsInstance<LiteralPart>()
     val unitJoins: List<UnitJoinPart> = parts.filterIsInstance<UnitJoinPart>()
+    val unitLists: List<UnitListPart> = parts.filterIsInstance<UnitListPart>()
     val conversions: List<ConversionPart> = parts.filterIsInstance<ConversionPart>()
     val hasAdjacentTargets: Boolean = AdjacentTargetPart in parts
     val targets: List<TargetPart> = parts.filterIsInstance<TargetPart>()

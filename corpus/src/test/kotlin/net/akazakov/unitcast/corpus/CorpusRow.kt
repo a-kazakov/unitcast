@@ -12,6 +12,9 @@ internal class CorpusRow(fields: Map<String, String>) {
     val value: String = fields["value"].orEmpty()
     val unit: String = fields["unit"].orEmpty()
 
+    /** The main answer as the user reads it, or `null` if the row does not say. */
+    val answer: String? = fields["answer"]
+
     /** The expected error, or `null`. */
     val error: String? = fields["error"].takeIf { fields["expect"] == "error" }
 

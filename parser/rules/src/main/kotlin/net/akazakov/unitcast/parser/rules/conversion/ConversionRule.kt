@@ -74,7 +74,7 @@ public object ConversionRule : ContextRule {
     private fun readOne(scope: LiteralScope, unit: ScopeMatch<WrittenUnit>): LiteralMatch? {
         val isConverted = conversions.any { scope.roleAt(unit.end, it) != null } ||
             (scope.token(unit.end) as? Token.Symbol)?.text == ARROW ||
-            scope.unitsAt(unit.end).any { scope.token(it.end) is Token.End }
+            scope.unitsAt(unit.end).isNotEmpty()
         return unit.takeIf { isConverted }
             ?.toLiteral { scope.context.algebra.quantity(oneAt(scope, unit.end), it) }
     }

@@ -117,22 +117,15 @@ public class Algebra internal constructor(private val moments: MomentAlgebra, pr
 
     /**
      * Shows a [value] in the form [target]. A dimension may also be converted into its inverse. A unit that fits what
-     * the value has in the numerator keeps the units below it, unless another reading fits as it is.
+     * the value has in the numerator keeps the units below it, unless another reading fits as it is. Several units
+     * share
+     * the value, so none of them can have a zero of its own.
      * The [span] covers the value and the words for the target.
      */
     public fun convert(value: Operand, target: Target, span: Span): Outcome = when (target) {
-        is Target.Unit -> {
-            val isNumberAsAngle = value.type.isPlain && target.expression.valueType().isAngular
-            val amount =
-                if (isNumberAsAngle) angles.angle(value, without = target.expression.factors.first().unit) else value
-            val shown = target.expression.over(amount)
-            val type = shown.valueType()
-            val result = if (type.isAngular) ValueType.Angle else type
-            val outcome = converted(Convert(amount.node, Target.Unit(shown), span), amount.type, result) {
-                it.isAmount && (it.dimension == type.dimension || it.dimension == type.dimension.inverse())
-            }
-            if (shown.factors.size > target.expression.factors.size) outcome.asFallback() else outcome
-        }
+        is Target.Unit -> angles.convert(value, listOf(target.expression), span)
+
+        is Target.Units -> angles.convert(value, target.expressions, span)
 
         is Target.Zone, Target.Timestamp -> moments.convert(value, target, span)
 
@@ -181,6 +174,24 @@ private fun OpenAngles.combined(
 ): Outcome {
     val (first, second) = operands(operator, left, right)
     return accepted(operator, first, second, typeOf(first.type, second.type))
+}
+
+/** The [value] in one unit or in several. A plain number is an angle if the first of the [units] measures angles. */
+private fun OpenAngles.convert(value: Operand, units: List<UnitExpression>, span: Span): Outcome {
+    val first = units.first()
+    val isAngle = value.type.isPlain && first.valueType().isAngular
+    val amount = if (isAngle) angle(value, without = first.factors.first().unit) else value
+    val shown = units.map { it.over(amount) }
+    val types = shown.map { it.valueType() }
+    val type = types.first()
+    val target = if (shown.size == 1) Target.Unit(shown.first()) else Target.Units(shown)
+    val result = if (type.isAngular) ValueType.Angle else type
+    val outcome = converted(Convert(amount.node, target, span), amount.type, result) { from ->
+        val isInverse = shown.size == 1 && from.dimension == type.dimension.inverse()
+        val haveShares = shown.size == 1 || types.all { it.hasMultiples }
+        from.isAmount && haveShares && (isInverse || types.all { it.dimension == from.dimension })
+    }
+    return if (shown != units) outcome.asFallback() else outcome
 }
 
 private fun quantityOf(number: Node, unit: WrittenUnit): Outcome {
