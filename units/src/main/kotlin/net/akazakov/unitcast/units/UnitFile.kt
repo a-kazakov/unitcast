@@ -77,10 +77,11 @@ internal class CompoundForm(mark: String) {
     val isShown: Boolean = mark.removePrefix("!").startsWith("=")
 }
 
-/** The ids and exponents in a product such as `foot^3/minute`. */
+/** The ids and exponents in a product such as `foot^3/minute` or `/day`. */
 internal fun factorsOf(product: String): List<Pair<String, Int>> = product.split("/").flatMapIndexed { index, part ->
     val sign = if (index == 0) 1 else -1
-    part.split("*").map { it.substringBefore('^') to sign * it.substringAfter('^', "1").toInt() }
+    val factors = part.split("*").filter { index > 0 || it.isNotEmpty() }
+    factors.map { it.substringBefore('^') to sign * it.substringAfter('^', "1").toInt() }
 }
 
 internal fun contentLines(text: String): List<String> = text.lines().filter { it.isNotBlank() && !it.startsWith("#") }

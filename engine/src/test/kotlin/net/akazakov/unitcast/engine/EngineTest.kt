@@ -157,6 +157,93 @@ class EngineTest {
     }
 
     @Test
+    fun `favourites decide between the readings that fit, and unknown ones are ignored`() {
+        val nautical = Options(5, favourites = listOf("no-such-unit", "nautical-mile", "nanometer"))
+        val tiny = Options(5, favourites = listOf("nanometer", "nautical-mile"))
+
+        assertEquals("20 nanometers", answered("20 nm").parsed.text)
+        assertEquals("20 nautical miles", answered("20 nm", nautical).parsed.text)
+        assertEquals(listOf("nautical-mile"), answered("20 nm", nautical).units)
+        assertEquals("20 nanometers", answered("20 nm", tiny).parsed.text)
+    }
+
+    @Test
+    fun `the units of the query are stronger than favourites`() {
+        val fluid = Options(5, favourites = listOf("fluid-ounce"))
+
+        assertEquals("8 US fluid ounces", answered("8 oz", fluid).parsed.text)
+        assertEquals("8 ounces → grams", answered("8 oz in g", fluid).parsed.text)
+    }
+
+    @Test
+    fun `a unit without a numerator is a unit too`() {
+        val used = answered("(20 EUR + 10 USD)/mo").units
+        val options = Options(5, favourites = used)
+
+        assertTrue("/month" in used, "$used")
+        assertFalse(answered("5 km", options).convertsTo("/month"))
+        assertFalse(answered("5 km", options).convertsTo("no-such-unit"))
+        assertEquals("/month", answered("50 ${engine.wordFor("/month", request("", options))?.text}").units.single())
+    }
+
+    @Test
+    fun `a ratio is no angle`() {
+        val hoursADay = answered("1 year * 2 h/day in hours").units
+        val answers = answered("90 degrees", Options(5, favourites = hoursADay + "hour/day")).answers
+
+        assertFalse(answers.any { "/" in it.unit }, "$answers")
+    }
+
+    @Test
+    fun `an answer names the units of the query`() {
+        assertEquals(listOf("kilometer", "mile"), answered("5 km + 3 mi + 1 km").units)
+        assertEquals(listOf("USD/hour", "EUR/hour"), answered("\$20/h in EUR/h").units)
+        assertEquals(emptyList<String>(), answered("2 + 2").units)
+    }
+
+    @Test
+    fun `an amount without a target converts to the other units of its dimension`() {
+        val amount = answered("50 CAD")
+
+        assertTrue(amount.convertsTo("USD"))
+        assertFalse(amount.convertsTo("CAD"), "already there")
+        assertFalse(amount.convertsTo("mile"))
+        assertTrue(answered("5 km + 3 mi").convertsTo("foot"))
+        listOf("50 CAD in USD", "2 + 2", "now").forEach { assertFalse(answered(it).convertsTo("EUR"), it) }
+    }
+
+    @Test
+    fun `a unit is typed by its short name unless that means another one`() {
+        fun word(key: String, vararg favourites: String) =
+            engine.wordFor(key, request("", Options(1, favourites = favourites.toList())))?.let { it.label to it.text }
+
+        listOf(
+            "CAD" to "CAD",
+            "mile" to "mi",
+            "kilometer" to "km",
+            "pound" to "lb",
+            "fahrenheit" to "°F",
+            "mile/hour" to "mph",
+            "meter^2" to "m²",
+            "USD/hour" to "USD/h",
+        ).forEach { (key, name) -> assertEquals(name to name, word(key)) }
+        assertEquals("nm" to "nm", word("nanometer"))
+        assertEquals("nm" to "nanometers", word("nanometer", "nautical-mile", "nanometer"))
+        assertEquals(null, word("no-such-unit"))
+    }
+
+    @Test
+    fun `the word of a unit is a target after an amount of its kind`() {
+        val amounts = listOf("5 ft" to "inch", "20 USD" to "CAD", "20 lb" to "ounce", "3 h" to "minute") +
+            listOf("20 mph" to "kilometer/hour", "50 CAD/h" to "USD/hour", "20 °C" to "fahrenheit")
+        amounts.forEach { (amount, key) ->
+            val word = checkNotNull(engine.wordFor(key, request("", Options(1))))
+            assertTrue(answered(amount).convertsTo(key), amount)
+            assertEquals(listOf(key), answered("$amount ${word.text}").answers.map { it.key }, "$amount ${word.text}")
+        }
+    }
+
+    @Test
     fun `errors have a type and a place`() {
         val unknown = answer("5 kilometters") as Response.NotUnderstood
         val impossible = answer("2 + 1/0") as Response.NotComputable
@@ -211,5 +298,8 @@ class EngineTest {
         options: Options = Options(5),
         locale: LocaleData = enUs,
         now: Instant = defaultNow,
-    ): Response = engine.answer(Request(text, locale, now, ZoneId.of("America/Los_Angeles"), rates, options))
+    ): Response = engine.answer(request(text, options, locale, now))
+
+    private fun request(text: String, options: Options, locale: LocaleData = enUs, now: Instant = defaultNow) =
+        Request(text, locale, now, ZoneId.of("America/Los_Angeles"), rates, options)
 }

@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.token
 
 import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.language.LanguagePack
 import net.akazakov.unitcast.parser.core.tree.MathFunction
@@ -18,7 +19,9 @@ internal class Lexicon(private val catalog: UnitCatalog, private val language: L
     fun usesOf(key: String): List<WordUse> =
         uses[key.lowercase()].orEmpty().filter { it !is WordUse.Role || it.exactKey == null || it.exactKey == key }
 
-    fun unitsOf(key: String, region: String): List<UnitSpelling> = catalog.find(key, region)
+    /** The smallest number in [preference] goes first. */
+    fun unitsOf(key: String, region: String, preference: Map<UnitReading, Int>): List<UnitSpelling> =
+        catalog.find(key, region, preference)
 
     fun zoneOf(key: String): NamedZone? = language.zones.find(key)
 

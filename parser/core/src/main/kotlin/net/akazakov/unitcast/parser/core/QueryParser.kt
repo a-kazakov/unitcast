@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core
 
 import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.language.LanguagePack
 import net.akazakov.unitcast.parser.core.rule.Algebra
 import net.akazakov.unitcast.parser.core.rule.ContextRule
@@ -62,12 +63,15 @@ public class QueryParser(
         return if (tokens == null || tokens.size > Limits.TOKENS) {
             ParseResult.Failure(ParseError(Reason.TooComplex, whole))
         } else {
-            parse(query, tokens)
+            val result = parse(query, tokens, query.preferred)
+            // A preference chooses between meanings. A query that has one must not become an error.
+            val isWrong = result is ParseResult.Failure && query.preferred.isNotEmpty()
+            if (isWrong) parse(query, tokens, emptyList()) else result
         }
     }
 
-    private fun parse(query: Query, tokens: TokenList): ParseResult {
-        val words = QueryWords(tokens, lexicon, query.locale.region)
+    private fun parse(query: Query, tokens: TokenList, preferred: List<UnitReading>): ParseResult {
+        val words = QueryWords(tokens, lexicon, query.locale.region, preferred)
         val suffixes = NumberSuffixes(language.numberSuffixes, tokens, words)
         val error = LexicalCheck(lexicon, tokens, words, suffixes).error()
         return if (error != null) ParseResult.Failure(error) else search(query, tokens, words, suffixes)
@@ -75,6 +79,7 @@ public class QueryParser(
 
     private fun search(query: Query, tokens: TokenList, words: QueryWords, suffixes: NumberSuffixes): ParseResult {
         val readings = ReadingIndex()
+
         val context = contextOf(query)
 
         fun verdict(choices: List<ReadingChoice>): Verdict {

@@ -58,8 +58,7 @@ internal class UnitNameReader(
     private fun namesOf(start: Int, end: Int, spellings: List<UnitSpelling>, isShorter: Boolean): List<UnitName> {
         val span = tokens.span(start, end)
         val choice = choices.firstOrNull { it.span.overlaps(span) }
-        val distinct = spellings.distinctBy { it.reading }
-        return distinct.withIndex()
+        return spellings.distinctBy { it.reading }.withIndex()
             .filter { (_, spelling) -> choice == null || (choice.span == span && choice.reading == spelling.reading) }
             .map { (rank, spelling) ->
                 val cost = if (choice == null) costOf(rank, isShorter) else 0

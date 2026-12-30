@@ -36,7 +36,7 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
-    fun `small phone, keyboard open`() = check(options = 3, keyboard = 260, hasKeys = false)
+    fun `small phone, keyboard open`() = check(options = 2, keyboard = 260)
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
@@ -44,7 +44,7 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = SMALL_PHONE, fontScale = 2f)
-    fun `small phone, keyboard open, large font`() = check(options = 2, keyboard = 260, hasKeys = false)
+    fun `small phone, keyboard open, large font`() = check(options = 1, keyboard = 260)
 
     @Test
     @Config(qualifiers = SMALL_PHONE, fontScale = 2f)
@@ -52,7 +52,7 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = PHONE)
-    fun `phone, keyboard open`() = check(options = 6, keyboard = 310)
+    fun `phone, keyboard open`() = check(options = 7, keyboard = 310)
 
     @Test
     @Config(qualifiers = PHONE, fontScale = 2f)
@@ -60,27 +60,78 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = LANDSCAPE)
-    fun `landscape, keyboard open`() = check(options = 2, keyboard = 200, hasKeys = false)
+    fun `landscape, keyboard open`() = check(options = 1, keyboard = 200)
 
     @Test
     @Config(qualifiers = LANDSCAPE)
-    fun `landscape, keyboard closed`() = check(options = 6, keyboard = 0, hasKeys = false)
+    fun `landscape, keyboard closed`() = check(options = 5, keyboard = 0)
 
     @Test
     @Config(qualifiers = LANDSCAPE, fontScale = 2f)
-    fun `landscape, keyboard open, large font`() = check(options = 2, keyboard = 200, hasKeys = false)
+    fun `landscape, keyboard open, large font`() = check(options = 1, keyboard = 200)
 
     @Test
     @Config(qualifiers = SPLIT_TOP)
-    fun `upper half of a split screen`() = check(options = 1, keyboard = 0, hasKeys = false)
+    fun `upper half of a split screen`() = check(options = 1, keyboard = 0)
 
     @Test
     @Config(qualifiers = SPLIT_TOP, fontScale = 2f)
-    fun `upper half of a split screen, large font`() = check(options = 1, keyboard = 0, hasKeys = false)
+    fun `upper half of a split screen, large font`() = check(options = 1, keyboard = 0)
 
     @Test
     @Config(qualifiers = SPLIT_BOTTOM)
-    fun `lower half of a split screen, keyboard open`() = check(options = 0, keyboard = 230, hasKeys = false)
+    fun `lower half of a split screen, keyboard open`() = check(options = 0, keyboard = 230)
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun `common phone, the row is above every keyboard`() = checkRow()
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi", fontScale = 1.3f)
+    fun `common phone, larger font, the row is above every keyboard`() = checkRow()
+
+    @Test
+    @Config(qualifiers = "w384dp-h832dp-mdpi")
+    fun `narrower phone, the row is above every keyboard`() = checkRow()
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-mdpi")
+    fun `narrow phone, the row is above every keyboard`() = checkRow()
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-mdpi", fontScale = 2f)
+    fun `narrow phone, large font, the row is above every keyboard`() = checkRow()
+
+    /** From a plain keyboard to a high one with a strip of suggestions. The answers give way, and never the row. */
+    private fun checkRow() {
+        screen.show(crowded)
+        listOf(280, 300, 320, 340, 380, 420).forEach { height ->
+            screen.keyboard = height
+            rule.waitForIdle()
+            screen.assertKeysAreAboveTheKeyboard()
+            screen.assertNothingIsClipped()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = SPLIT_BOTTOM)
+    fun `lower half of a split screen, high keyboard`() {
+        screen.show(crowded, keyboard = 230)
+        // Down to 60 dp for the query between the status bar and the keyboard.
+        listOf(250, 270, 290, 316).forEach { height ->
+            screen.keyboard = height
+            rule.waitForIdle()
+            screen.assertNothingIsClipped()
+        }
+        rule.onNodeWithTag(Tags.KEYS).assertDoesNotExist()
+        // A keyboard that slides in may cover everything for a moment.
+        listOf(360, 376, 400, 230).forEach { height ->
+            screen.keyboard = height
+            rule.waitForIdle()
+        }
+        screen.assertNothingIsClipped()
+        screen.assertKeysAreAboveTheKeyboard()
+    }
 
     @Test
     @Config(qualifiers = TABLET)
@@ -105,7 +156,7 @@ class ScreenLayoutTest {
             screen.assertNothingIsClipped()
             screen.options.size
         }
-        assertEquals(listOf(12, 9, 6, 5, 6, 12), counts)
+        assertEquals(listOf(12, 9, 7, 4, 7, 12), counts)
     }
 
     @Test
@@ -156,13 +207,13 @@ class ScreenLayoutTest {
     }
 
     /** Expects [options] for a query with more of them, and the same places for all queries. */
-    private fun check(options: Int, keyboard: Int, hasKeys: Boolean = true) {
+    private fun check(options: Int, keyboard: Int) {
         screen.show(crowded, keyboard)
         assertEquals(options, screen.options.size)
-        assertEquals(if (hasKeys) 1 else 0, rule.onAllNodesWithTag(Tags.KEYS).fetchSemanticsNodes().size)
+        screen.assertKeysAreAboveTheKeyboard()
         val places = places()
         listOf(crowded, ounces, francs, long, moment).forEach { result ->
-            screen.state = ScreenState(result, history = earlier)
+            screen.state = ScreenState(result, history = earlier, units = unitsAt(result.text))
             rule.waitForIdle()
             screen.assertNothingIsClipped()
             assertEquals(minOf(options, result.answers.size - 1), screen.options.size)

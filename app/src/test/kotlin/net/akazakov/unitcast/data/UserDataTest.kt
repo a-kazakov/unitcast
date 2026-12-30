@@ -11,9 +11,15 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import net.akazakov.unitcast.calculation.PickedReading
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.time.Clock
+import java.time.Duration
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class UserDataTest {
@@ -25,7 +31,7 @@ class UserDataTest {
         val job = Job()
         val scope = CoroutineScope(UnconfinedTestDispatcher(testScheduler) + job)
         val file = folder.root.resolve("user.preferences_pb")
-        block(UserData(PreferenceDataStoreFactory.create(scope = scope) { file }, scope))
+        block(UserData(PreferenceDataStoreFactory.create(scope = scope) { file }, scope, clock))
         job.cancelAndJoin()
     }
 
@@ -45,11 +51,56 @@ class UserDataTest {
     }
 
     @Test
-    fun `units that are copied often become favourites`() = runTest {
+    fun `the units with the most uses go first, also after a restart`() = runTest {
         process { data ->
-            listOf("gram", "euro", "euro", "pound", "euro", "pound").forEach(data::countPick)
-            data.favourites.first { it.size == 2 }
+            listOf("gram", "euro", "euro", "pound", "euro", "pound").forEach { data.count(setOf(it)) }
+            data.count(setOf("mile"), removed = setOf("gram"))
+            assertEquals(listOf("euro", "pound", "mile"), data.favourites.first())
         }
-        process { data -> assertEquals(listOf("euro", "pound"), data.favourites.first { it.isNotEmpty() }) }
+        process { data -> assertEquals(listOf("euro", "pound", "mile"), data.favourites.first()) }
+    }
+
+    @Test
+    fun `the units of a new country take over within days`() = runTest {
+        process { data ->
+            // Two months in one country, with three uses a day.
+            repeat(60) {
+                repeat(3) { data.count(setOf("yen")) }
+                pass(days = 1)
+            }
+            val days = generateSequence(1) { it + 1 }.first {
+                repeat(3) { data.count(setOf("won")) }
+                pass(days = 1)
+                data.favourites.first().first() == "won"
+            }
+            assertTrue("$days days", days in 5..8)
+            assertEquals(listOf("won", "yen"), data.favourites.first())
+        }
+    }
+
+    @Test
+    fun `a use a week ago is worth half a use`() = runTest {
+        process { data ->
+            repeat(3) { data.count(setOf("old")) }
+            pass(days = 7)
+            data.count(setOf("new"))
+            assertEquals("1.5 against 1", listOf("old", "new"), data.favourites.first())
+            data.count(setOf("new"))
+            assertEquals("1.5 against 2", listOf("new", "old"), data.favourites.first())
+        }
+    }
+
+    private var now = Instant.parse("2026-12-30T05:36:00Z")
+
+    private fun pass(days: Long) {
+        now += Duration.ofDays(days)
+    }
+
+    private val clock = object : Clock() {
+        override fun getZone() = ZoneOffset.UTC
+
+        override fun withZone(zone: ZoneId) = this
+
+        override fun instant() = now
     }
 }

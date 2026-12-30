@@ -42,7 +42,10 @@ public object UnitData {
     /** The unit with this [id]. Throws [NoSuchElementException] if there is none. */
     public fun unit(id: String): CatalogUnit = built.definitions.getValue(id).unit
 
-    /** Reads a product of ids such as `mile/hour` or `foot^3/minute`. Its factors come from no query. */
+    /**
+     * Reads what [key] writes, such as `mile/hour`, `foot^3/minute` or `/day`. The factors come from no query. Throws
+     * [NoSuchElementException] if there is no such unit.
+     */
     public fun expression(text: String): UnitExpression = expressionOf(factorsOf(text))
 
     /** The product of base units that measures a [dimension], whose exponents must be whole numbers. */

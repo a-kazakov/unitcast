@@ -60,6 +60,13 @@ internal object Families {
             ?: related.find { !it.isSpecial }
     }
 
+    /**
+     * Whether [unit] is listed in the [family] or, if no family lists it, belongs to it all the same. The dimension of
+     * a plain number says nothing: hours a day are no angle.
+     */
+    fun contains(family: Family?, unit: Candidate): Boolean = (family?.columnOf(unit.key) ?: -1) >= 0 ||
+        (!unit.dimension.isNone && of(unit, unit.dimension) === family)
+
     private fun Family.hasShapeOf(unit: Candidate?): Boolean = members.any { member ->
         member.unit.factors.size == unit?.unit?.factors?.size &&
             (member.dimension == unit.dimension || member.dimension == unit.dimension.inverse())

@@ -8,6 +8,7 @@ import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
@@ -30,7 +31,8 @@ internal object RealWorld {
 
     private val evaluator = Evaluator(corpusRates, EnglishLanguage.zones.nameOf(corpusZone))
 
-    fun parse(text: String, zone: ZoneId = corpusZone): ParseResult = parser.parse(Query(text, enUs, corpusNow, zone))
+    fun parse(text: String, zone: ZoneId = corpusZone, preferred: List<UnitReading> = emptyList()): ParseResult =
+        parser.parse(Query(text, enUs, corpusNow, zone, preferred = preferred))
 
     fun evaluate(tree: Node): Evaluation = evaluator.evaluate(tree)
 

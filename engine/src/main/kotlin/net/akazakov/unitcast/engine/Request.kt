@@ -2,6 +2,7 @@ package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ReadingChoice
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.units.ExchangeRates
 import java.time.Instant
 import java.time.ZoneId
@@ -24,8 +25,13 @@ public class Options(
     public val answers: Int,
     /** Readings of ambiguous words that the user has picked for this text. */
     public val choices: List<ReadingChoice> = emptyList(),
-    /** [ShownAnswer.key] of the units that the user picks, most often picked first. */
+    /**
+     * Keys of the units that the user likes, best first. They go first among the answers and among the readings of an
+     * ambiguous word. Unknown ones are ignored.
+     */
     public val favourites: List<String> = emptyList(),
+    /** Readings that this text showed the user earlier. Those that fit go before the favourites. */
+    public val readings: List<UnitReading> = emptyList(),
 ) {
     init {
         require(answers >= 1) { "the main answer is always there" }

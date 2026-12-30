@@ -5,6 +5,7 @@ import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.engine.UnitWord
 import net.akazakov.unitcast.evaluator.EvaluationError
 import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.ParseError
@@ -22,6 +23,8 @@ data class ScreenState(
     val problem: Problem? = null,
     /** Whether [result] belongs to an earlier text and must not look like the answer to the current one. */
     val isStale: Boolean = false,
+    /** The units that one tap types; `null` until the first ones are known. */
+    val units: List<UnitWord>? = null,
     val history: List<HistoryEntry> = emptyList(),
 )
 
@@ -34,6 +37,8 @@ class Result(
     val answers: List<ShownAnswer>,
     /** The date of the exchange rates, if the answers depend on them. */
     val ratesDate: LocalDate?,
+    /** Keys of the units of the query. */
+    val units: List<String> = emptyList(),
 )
 
 /** An error at [span] of the query [text]. */
@@ -59,38 +64,42 @@ data class Problem(val text: String, val span: Span, val kind: Kind) {
 internal sealed interface Outcome {
     data object Nothing : Outcome
 
+    /** Not about the result: other units may follow the text now. */
+    class Offer(val units: List<UnitWord>) : Outcome
+
     class Success(val result: Result) : Outcome
 
-    /** The text has no answer, and the user may still be typing. */
-    data object Unfinished : Outcome
-
-    /** The text has no answer, and the user has stopped typing. */
+    /** The text has no answer, but the user may still be typing. */
     data object Stale : Outcome
 
     /** The user has finished a text that has no answer. */
     class Failure(val problem: Problem) : Outcome
 }
 
-internal fun outcomeOf(text: String, calculation: Calculation): Outcome = when (val response = calculation.response) {
-    is Response.Answered -> Outcome.Success(
-        Result(
-            text,
-            response.parsed,
-            response.alternatives,
-            response.answers,
-            calculation.ratesDate.takeIf { response.usesRates },
-        ),
-    )
+internal fun outcomeOf(text: String, calculation: Calculation): Outcome {
+    if (text.isBlank()) return Outcome.Nothing
+    return when (val response = calculation.response) {
+        is Response.Answered -> Outcome.Success(
+            Result(
+                text,
+                response.parsed,
+                response.alternatives,
+                response.answers,
+                calculation.ratesDate.takeIf { response.usesRates },
+                response.units,
+            ),
+        )
 
-    is Response.NotUnderstood -> Outcome.Failure(Problem(text, response.error.span, kindOf(response.error)))
+        is Response.NotUnderstood -> Outcome.Failure(Problem(text, response.error.span, kindOf(response.error)))
 
-    is Response.NotComputable -> Outcome.Failure(Problem(text, response.error.span, kindOf(response.error)))
+        is Response.NotComputable -> Outcome.Failure(Problem(text, response.error.span, kindOf(response.error)))
+    }
 }
 
 internal fun ScreenState.after(outcome: Outcome): ScreenState = when (outcome) {
     Outcome.Nothing -> copy(result = null, problem = null, isStale = false)
-    Outcome.Unfinished -> copy(problem = null)
-    Outcome.Stale -> copy(isStale = true)
+    is Outcome.Offer -> copy(units = outcome.units)
+    Outcome.Stale -> copy(problem = null, isStale = true)
     is Outcome.Success -> copy(result = outcome.result, problem = null, isStale = false)
     is Outcome.Failure -> copy(problem = outcome.problem, isStale = true)
 }

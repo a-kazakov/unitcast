@@ -3,22 +3,31 @@ package net.akazakov.unitcast
 import android.content.Context
 import android.view.inputmethod.InputMethodManager
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performFirstLinkClick
 import androidx.compose.ui.test.performTextInput
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import net.akazakov.unitcast.ui.Tags
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 
 private const val TIMEOUT_MILLIS = 20_000L
 
@@ -49,6 +58,50 @@ class MainActivityTest {
         rule.activityRule.scenario.recreate()
         rule.waitUntilAtLeastOneExists(hasText("0.24 L"), TIMEOUT_MILLIS)
         rule.onNodeWithTag(Tags.FIELD).assertIsFocused()
+    }
+
+    @Test
+    fun `an amount of money is converted with two taps`() {
+        val data = (rule.activity.application as UnitcastApplication).services.userData
+        listOf("INR", "INR", "USD").forEach { data.count(setOf(it)) }
+        rule.waitUntilAtLeastOneExists(hasText("INR"), TIMEOUT_MILLIS)
+
+        rule.onNodeWithTag(Tags.FIELD).performTextInput("50")
+        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.PARSED).and(hasText("50")), TIMEOUT_MILLIS)
+        rule.onNode(hasTestTag(Tags.UNIT).and(hasText("INR"))).performClick()
+        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.PARSED).and(hasText("50 INR")), TIMEOUT_MILLIS)
+        rule.onNode(hasTestTag(Tags.UNIT).and(hasText("INR"))).assertDoesNotExist()
+        rule.onNode(hasTestTag(Tags.UNIT).and(hasText("USD"))).performClick()
+        rule.onNodeWithTag(Tags.FIELD).assertTextContains("50 INR USD")
+        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.PARSED).and(hasText("50 INR → USD")), TIMEOUT_MILLIS)
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun `the units are above the keyboard of a phone`() {
+        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.UNIT), TIMEOUT_MILLIS)
+        listOf("", "8 oz").forEach { text ->
+            rule.onNodeWithTag(Tags.FIELD).performTextInput(text)
+            listOf(300, 340).forEach { keyboard ->
+                openKeyboard(keyboard)
+                val row = rule.onNodeWithTag(Tags.KEYS).assertIsDisplayed().fetchSemanticsNode().boundsInWindow
+                assertEquals(915f - keyboard, row.bottom, 5f)
+                val unit = rule.onAllNodesWithTag(Tags.UNIT).onFirst().assertIsDisplayed()
+                assertTrue(unit.fetchSemanticsNode().boundsInWindow.bottom <= row.bottom)
+            }
+        }
+    }
+
+    /** Tells the window about a keyboard of this [height], as the system does. */
+    private fun openKeyboard(height: Int) {
+        val insets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, 24, 0, 0))
+            .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, 24))
+            .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, height))
+            .setVisible(WindowInsetsCompat.Type.ime(), true)
+            .build()
+        rule.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(rule.activity.window.decorView, insets) }
+        rule.waitForIdle()
     }
 
     @Test

@@ -1,5 +1,7 @@
 package net.akazakov.unitcast.ui
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -71,9 +73,7 @@ internal fun QueryField(
         decorator = { innerField ->
             Surface(shape = MaterialTheme.shapes.extraLarge, color = colors.surfaceContainerHigh) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onHistoryClick) {
-                        Icon(painterResource(R.drawable.ic_history), stringResource(R.string.history))
-                    }
+                    Action(R.drawable.ic_history, R.string.history, onHistoryClick)
                     Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         if (state.text.isEmpty()) {
                             Text(
@@ -88,13 +88,9 @@ internal fun QueryField(
                     }
                     Box(Modifier.size(48.dp)) {
                         if (state.text.isNotEmpty()) {
-                            IconButton(
-                                onClick = {
-                                    onClear()
-                                    state.clearText()
-                                },
-                            ) {
-                                Icon(painterResource(R.drawable.ic_close), stringResource(R.string.clear))
+                            Action(R.drawable.ic_close, R.string.clear) {
+                                onClear()
+                                state.clearText()
                             }
                         }
                     }
@@ -102,6 +98,11 @@ internal fun QueryField(
             }
         },
     )
+}
+
+@Composable
+private fun Action(@DrawableRes icon: Int, @StringRes name: Int, onClick: () -> Unit) {
+    IconButton(onClick) { Icon(painterResource(icon), stringResource(name)) }
 }
 
 /** Marks the place of the [problem] while the field still has the text that it belongs to. */

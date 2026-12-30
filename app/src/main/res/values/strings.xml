@@ -18,6 +18,22 @@
     <!-- A moment in the past, as in "3 hours ago". -->
     <string name="ago">%1$s ago</string>
 
+    <string name="how_it_works">How it works</string>
+    <string name="got_it">Got it</string>
+    <string name="help_type">Type a calculation or a conversion in plain words:</string>
+    <!-- A query, the sign = and its answer. A test compares them with the calculator. -->
+    <string-array name="help_examples">
+        <item>20% off 80 = 64</item>
+        <item>240 miles at 60 mph = 4 h</item>
+        <item>6 ft in cm = 182.88 cm</item>
+    </string-array>
+    <string-array name="help_lines">
+        <item>The line below the field shows how it was understood and what was assumed. Tap an underlined word to choose another meaning.</item>
+        <item>Tap an answer to copy it.</item>
+        <item>The buttons above the keyboard are the units you use most.</item>
+        <item>The clock in the field opens your earlier queries.</item>
+    </string-array>
+
     <string name="unfinished">The query is not finished</string>
     <string name="unknown_word">Unknown word</string>
     <string name="invalid_number">Not a valid number or date</string>
@@ -30,16 +46,4 @@
     <string name="out_of_domain">There is no result for this value</string>
     <string name="too_large">The number is too large</string>
     <string name="missing_rate">There is no exchange rate for this currency</string>
-
-    <!-- Names of the keys + − × ÷ ^ ( ) in, for screen readers. -->
-    <string-array name="key_names">
-        <item>Plus</item>
-        <item>Minus</item>
-        <item>Times</item>
-        <item>Divided by</item>
-        <item>To the power of</item>
-        <item>Open parenthesis</item>
-        <item>Close parenthesis</item>
-        <item>In</item>
-    </string-array>
 </resources>

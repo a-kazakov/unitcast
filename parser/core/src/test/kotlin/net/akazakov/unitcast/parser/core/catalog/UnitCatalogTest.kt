@@ -48,6 +48,10 @@ class UnitCatalogTest {
         assertEquals(listOf(whirl, zork, blip), catalog.unitsOf("wum", "XX"))
         assertEquals(listOf(blip, zork, whirl), catalog.unitsOf("wum", "WW"))
         assertEquals(listOf(zork, blip, whirl), catalog.unitsOf("wum", "YY"))
+
+        val preference = mapOf(UnitReading(whirl) to 0, UnitReading(blip) to 1)
+        val preferred = catalog.find("wum", "YY", preference).map { it.reading.factors.single().unit }
+        assertEquals(listOf(zork, whirl, blip), preferred, "a preference is weaker than the region")
     }
 
     @Test

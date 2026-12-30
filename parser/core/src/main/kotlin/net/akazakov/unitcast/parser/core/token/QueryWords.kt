@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.token
 
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.language.NumberWord
 import net.akazakov.unitcast.parser.core.language.WordRole
@@ -8,7 +9,14 @@ import net.akazakov.unitcast.parser.core.tree.MathFunction
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 
 /** What the phrases of one query can stand for. */
-internal class QueryWords(private val tokens: TokenList, private val lexicon: Lexicon, private val region: String) {
+internal class QueryWords(
+    private val tokens: TokenList,
+    private val lexicon: Lexicon,
+    private val region: String,
+    preferred: List<UnitReading>,
+) {
+    private val preference = preferred.distinct().withIndex().associate { (rank, reading) -> reading to rank }
+
     val phrases: List<List<Phrase>> =
         List(tokens.size) { start ->
             ends(start).map { Phrase(it, lexicon.usesOf(tokens.key(start, it))) }.filter { it.uses.isNotEmpty() }
@@ -26,7 +34,8 @@ internal class QueryWords(private val tokens: TokenList, private val lexicon: Le
      */
     fun unitsAt(start: Int, end: Int, isNumbered: Boolean = false): List<UnitSpelling> {
         val isNumber = tokens[start] is Token.Number
-        return if (isNumber == isNumbered) lexicon.unitsOf(tokens.key(start, end), region) else emptyList()
+        if (isNumber != isNumbered) return emptyList()
+        return lexicon.unitsOf(tokens.key(start, end), region, preference)
     }
 
     /** The longest phrase at [start] with a use of the type [T] that [select] maps to a value. */

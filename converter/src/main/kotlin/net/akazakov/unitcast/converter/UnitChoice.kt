@@ -38,7 +38,10 @@ internal class UnitChoice(private val conversion: Conversion, private val amount
     fun answers(favourites: List<String>): List<Answer.Quantity> {
         if (target != null) return listOf(answerIn(target) ?: lastResort())
         val listed = listed().filterNot { isKnownToUser(it) }
-        val favourite = favourites.mapNotNull { key -> listed.find { it.key == key } }
+        // The family does not list every unit, for example not every currency. A favourite only has to be of its kind.
+        val favourite = favourites.map { Candidate(UnitData.expression(it)) }
+            .filter { it.dimension == amount.dimension || it.dimension == amount.dimension.inverse() }
+            .filter { Families.contains(family, it) && isAcceptable(it) && !isGuess(it) && !isKnownToUser(it) }
         val chosen = listOfNotNull(source.takeIf { isGoodSource() }) + favourite + listed
         return chosen.distinctBy { it.key }.mapNotNull(::answerIn).ifEmpty { listOf(lastResort()) }
     }

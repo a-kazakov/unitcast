@@ -45,7 +45,7 @@ fun UnitcastScreen(viewModel: UnitcastViewModel, modifier: Modifier = Modifier) 
     }
     LifecycleStartEffect(viewModel) {
         viewModel.onStart()
-        onStopOrDispose { viewModel.record() }
+        onStopOrDispose { viewModel.onStop() }
     }
     val actions = remember(viewModel) {
         ScreenActions(
@@ -138,14 +138,16 @@ private fun MainScreen(
 ) {
     val copy = rememberCopyState(actions.onCopy)
     val focus = remember { FocusRequester() }
+    var showsHelp by rememberSaveable { mutableStateOf(false) }
     Keyboard(isActive, focus)
+    if (showsHelp) Help(onDismiss = { showsHelp = false })
     Surface(modifier.fillMaxSize()) {
         ScreenLayout(
-            field = { arrangement ->
+            field = { style ->
                 QueryField(
                     field,
                     state.problem,
-                    fieldStyle(arrangement),
+                    style,
                     actions.onDone,
                     actions.onClear,
                     onHistoryClick,
@@ -153,10 +155,15 @@ private fun MainScreen(
                 )
             },
             parsed = { ParsedLineText(state, actions.onPick) },
-            answer = { MainAnswer(state.result, state.isStale, copy) },
-            rest = { arrangement ->
-                Rest(state, copy, field::type, offersKeys = arrangement != Arrangement.SideBySide)
+            answer = {
+                // The place of the answer is free while there is no text.
+                if (field.text.isEmpty()) {
+                    HelpButton(onClick = { showsHelp = true })
+                } else {
+                    MainAnswer(state.result, state.isStale, copy)
+                }
             },
+            rest = { Rest(state, field, copy) },
         )
     }
 }

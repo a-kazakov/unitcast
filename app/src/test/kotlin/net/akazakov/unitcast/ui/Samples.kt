@@ -2,17 +2,21 @@ package net.akazakov.unitcast.ui
 
 import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.calculation.PickedReading
+import net.akazakov.unitcast.calculation.defaultUnits
+import net.akazakov.unitcast.calculation.optionsOf
+import net.akazakov.unitcast.calculation.unitsAfter
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.Engine
-import net.akazakov.unitcast.engine.Options
 import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.engine.UnitWord
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.units.ExchangeRates
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Locale
 
 private val engine = Engine()
 
@@ -30,20 +34,30 @@ private val ratesOfTheDay = ExchangeRates(
     ).mapValues { it.value.toBigDecimal() },
 )
 
-/** What the real engine says about [text] on December 29, 2026, 9:36 pm Pacific. */
-internal fun calculated(text: String, picks: List<PickedReading> = emptyList()): Calculation {
+/** What the real engine says about [text] on December 29, 2026, 9:36 pm Pacific, to a user with [favourites]. */
+internal fun calculated(
+    text: String,
+    picks: List<PickedReading> = emptyList(),
+    favourites: List<String> = emptyList(),
+): Calculation {
     val request = Request(
         text = text,
         locale = LocaleData("US", '.', ',', DateOrder.MonthFirst),
         now = Instant.parse("2026-12-30T05:36:00Z"),
         zone = ZoneId.of("America/Los_Angeles"),
         rates = ratesOfTheDay,
-        options = Options(answers = 24, choices = picks.mapNotNull { it.toChoice() }),
+        options = optionsOf(answers = 24, picks, favourites),
     )
-    return Calculation(engine.answer(request), ratesOfTheDay.date)
+    val response = engine.answer(request)
+    val known = (favourites + defaultUnits(Locale.US)).distinct()
+    val units = engine.unitsAfter(request, response, known) { engine.wordFor(it, request) }
+    return Calculation(response, ratesOfTheDay.date, units)
 }
 
-private fun result(text: String): Result = (outcomeOf(text, calculated(text)) as Outcome.Success).result
+internal fun unitsAt(text: String, favourites: List<String> = emptyList()): List<UnitWord> =
+    calculated(text, favourites = favourites).units.orEmpty()
+
+internal fun result(text: String): Result = (outcomeOf(text, calculated(text)) as Outcome.Success).result
 
 internal fun quantity(number: String, unit: String, key: String? = unit) =
     ShownAnswer(ShownAnswer.Kind.Quantity, number, unit, key)

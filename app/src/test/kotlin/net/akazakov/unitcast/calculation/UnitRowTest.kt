@@ -1,0 +1,74 @@
+package net.akazakov.unitcast.calculation
+
+import net.akazakov.unitcast.engine.Response
+import net.akazakov.unitcast.ui.calculated
+import net.akazakov.unitcast.ui.unitsAt
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.util.Locale
+
+/** What the buttons offer in each state of the text. */
+class UnitRowTest {
+    private fun after(text: String) =
+        calculated(text, favourites = listOf("CHF", "nautical-mile")).units?.map { it.key }
+
+    @Test
+    fun `where a unit is expected the row has the best units, the same for all digits`() {
+        val best = listOf("CHF", "nautical-mile", "USD", "EUR", "mile", "kilometer", "pound", "kilogram")
+        listOf("", "5", "50", "50.", "50.5", "1,000", "1/2", "5 thousand", "2 + 3", "5 km + 3").forEach {
+            assertEquals(it, best, after(it))
+        }
+    }
+
+    @Test
+    fun `after an amount the row has the units that it converts to, without its own`() {
+        assertEquals(listOf("USD", "EUR", "JPY"), after("50 CHF")?.take(3))
+        assertEquals(listOf("CHF", "EUR", "JPY"), after("\$50")?.take(3))
+        assertEquals(listOf("nautical-mile", "mile"), after("5 km")?.take(2))
+        assertEquals("nautical-mile", after("5 km + 3 mi")?.first())
+        listOf("50 CHF" to "CHF", "5 km + 3 mi" to "kilometer").forEach { (text, own) ->
+            assertFalse(text, own in checkNotNull(after(text)))
+        }
+    }
+
+    @Test
+    fun `an amount that has none of the known units gets those of its answers`() {
+        assertEquals(listOf("pound-force/inch^2", "atmosphere"), after("5 bar")?.take(2))
+        listOf("5 GB", "60 mph", "3 h", "200 kWh", "1 acre", "20 °C").forEach {
+            assertTrue(it, checkNotNull(after(it)).isNotEmpty())
+        }
+    }
+
+    @Test
+    fun `a unit that would change the calculation is not offered`() {
+        listOf("750 ml * 12", "17:00 - 8:20", "10 kg / 4", "5 km + 3 mi").forEach { text ->
+            val before = (calculated(text).response as Response.Answered).answers
+            unitsAt(text).forEach { unit ->
+                val after = calculated("$text ${unit.text}").response as Response.Answered
+                assertEquals("$text ${unit.text}", listOf(unit.key), after.answers.map { it.key })
+                before.find { it.key == unit.key }?.let { assertEquals(it.text, after.answers.single().text) }
+            }
+        }
+        assertEquals(emptyList<String>(), after("750 ml * 12"))
+        assertEquals("nautical-mile", after("2 * 5 km")?.first())
+    }
+
+    @Test
+    fun `there is nothing to offer after a target or a moment`() {
+        listOf("50 CHF in USD", "now").forEach { assertEquals(it, emptyList<String>(), after(it)) }
+    }
+
+    @Test
+    fun `in the middle of a word the row stays`() {
+        listOf("50 kilom", "50 CHF in", "50 CHF +").forEach { assertEquals(it, null, after(it)) }
+    }
+
+    @Test
+    fun `the region decides what is there before any use`() {
+        val american = listOf("USD", "EUR", "mile", "kilometer", "pound", "kilogram", "fahrenheit", "celsius")
+        assertEquals(american, defaultUnits(Locale.US))
+        assertEquals("kilometer", defaultUnits(Locale.GERMANY)[2])
+    }
+}

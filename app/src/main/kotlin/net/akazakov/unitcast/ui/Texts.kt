@@ -20,6 +20,8 @@ internal object Tags {
     const val HISTORY = "history"
     const val HISTORY_SCREEN = "history screen"
     const val KEYS = "keys"
+    const val UNIT = "unit"
+    const val HELP = "help"
 }
 
 @StringRes

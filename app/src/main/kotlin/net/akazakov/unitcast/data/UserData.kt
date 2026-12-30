@@ -6,18 +6,18 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import net.akazakov.unitcast.calculation.PickedReading
+import java.time.Clock
 
 private const val HISTORY_SIZE = 100
-private const val UNITS_KEPT = 50
-
-/** A unit moves up after the user has copied an answer in it this many times. */
-private const val PICKS_OF_FAVOURITE = 2
 
 /** A query that had an answer. */
 data class HistoryEntry(val text: String, val answer: String, val picks: List<PickedReading> = emptyList()) {
@@ -26,7 +26,9 @@ data class HistoryEntry(val text: String, val answer: String, val picks: List<Pi
         (listOf(text, answer).map { it.replace(Regex("[\t\n]"), " ") } + picks.map { it.encoded() }).joinToString("\t")
 
     /** Whether both ask the same. The answer may have changed since. */
-    fun hasSameQueryAs(other: HistoryEntry): Boolean = text == other.text && picks == other.picks
+    fun hasSameQueryAs(other: HistoryEntry): Boolean = text == other.text && readings() == other.readings()
+
+    private fun readings() = picks.map { it.copy(isDefault = false) }.toSet()
 
     companion object {
         fun decoded(line: String): HistoryEntry? {
@@ -38,14 +40,19 @@ data class HistoryEntry(val text: String, val answer: String, val picks: List<Pi
 }
 
 /** What the app remembers about the user, on the disk of the device. Writes outlive the screen. */
-class UserData(private val store: DataStore<Preferences>, private val scope: CoroutineScope) {
+class UserData(
+    private val store: DataStore<Preferences>,
+    private val scope: CoroutineScope,
+    private val clock: Clock = Clock.systemUTC(),
+) {
     /** Latest first. */
     val history: StateFlow<List<HistoryEntry>> =
         store.data.map { readHistory(it[HISTORY]) }.stateIn(scope, SharingStarted.Eagerly, emptyList())
 
-    /** Keys of the units that the user copies often, most copied first. */
-    val favourites: StateFlow<List<String>> =
-        store.data.map { favouritesOf(readCounts(it[UNITS])) }.stateIn(scope, SharingStarted.Eagerly, emptyList())
+    /** Keys of the units that the user has lately used, the most frequent first. The first list waits for the disk. */
+    val favourites: Flow<List<String>> =
+        store.data.map { UnitScores.decoded(it[UNITS]).ranked() }.distinctUntilChanged()
+            .shareIn(scope, SharingStarted.Eagerly, replay = 1)
 
     /** Puts [entry] on top. It takes the place of an earlier one with the same query, and of [replaced]. */
     fun remember(entry: HistoryEntry, replaced: HistoryEntry? = null) = change { data ->
@@ -57,10 +64,9 @@ class UserData(private val store: DataStore<Preferences>, private val scope: Cor
 
     fun clearHistory() = change { it.remove(HISTORY) }
 
-    fun countPick(unit: String) = change { data ->
-        val counts = readCounts(data[UNITS])
-        val changed = listOf(unit to (counts[unit] ?: 0) + 1) + (counts - unit).toList()
-        data[UNITS] = changed.take(UNITS_KEPT).joinToString("\n") { (key, count) -> "$count\t$key" }
+    /** Counts one use of each unit of [added], and takes back one of each unit of [removed]. */
+    fun count(added: Set<String>, removed: Set<String> = emptySet()) = change { data ->
+        data[UNITS] = UnitScores.decoded(data[UNITS]).after(added, removed, clock.instant()).encoded()
     }
 
     private fun change(edit: (MutablePreferences) -> Unit) {
@@ -75,11 +81,3 @@ class UserData(private val store: DataStore<Preferences>, private val scope: Cor
 
 private fun readHistory(stored: String?): List<HistoryEntry> =
     stored.orEmpty().lines().mapNotNull(HistoryEntry::decoded)
-
-/** Counts by unit, the latest pick first. */
-private fun readCounts(stored: String?): Map<String, Int> = stored.orEmpty().lines().mapNotNull { line ->
-    line.substringBefore('\t').toIntOrNull()?.let { line.substringAfter('\t') to it }
-}.toMap()
-
-private fun favouritesOf(counts: Map<String, Int>): List<String> =
-    counts.entries.filter { it.value >= PICKS_OF_FAVOURITE }.sortedByDescending { it.value }.map { it.key }

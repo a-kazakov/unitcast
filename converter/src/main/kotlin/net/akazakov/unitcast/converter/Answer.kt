@@ -35,7 +35,7 @@ public sealed interface Answer {
 public class AnswerRequest(
     /** The largest number of answers, at least 1. */
     public val count: Int,
-    /** Keys of the units that the user picks, most often picked first. */
+    /** Keys of the units that the user likes, best first. All of them exist. */
     public val favourites: List<String>,
     public val now: Instant,
     /** The time zone of the user. */

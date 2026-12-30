@@ -6,8 +6,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
 import net.akazakov.unitcast.engine.Engine
-import net.akazakov.unitcast.engine.Options
 import net.akazakov.unitcast.engine.Request
+import net.akazakov.unitcast.engine.UnitWord
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.units.ExchangeRates
@@ -15,6 +15,9 @@ import java.text.DecimalFormatSymbols
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
+import java.util.Optional
+import java.util.concurrent.ConcurrentHashMap
+import kotlin.jvm.optionals.getOrNull
 
 /** More answers than fit on a tablet, so that a change of the window needs no new calculation. */
 private const val MOST_ANSWERS = 24
@@ -23,23 +26,45 @@ private const val MOST_ANSWERS = 24
 class EngineCalculator(
     scope: CoroutineScope,
     private val rates: () -> ExchangeRates,
-    private val favourites: () -> List<String>,
+    private val favourites: suspend () -> List<String>,
 ) : Calculator {
     private val engine = scope.async(Dispatchers.Default) { Engine() }
+
+    /** The words found so far. A word depends on what the user prefers, so they serve one state of it. */
+    @Volatile
+    private var words = Words(Locale.ROOT, emptyList())
 
     override suspend fun calculate(text: String, picks: List<PickedReading>): Calculation =
         withContext(Dispatchers.Default) {
             val current = rates()
+            val locale = Locale.getDefault(Locale.Category.FORMAT)
+            val liked = favourites()
             val request = Request(
                 text = text,
-                locale = localeDataOf(Locale.getDefault(Locale.Category.FORMAT)),
+                locale = localeDataOf(locale),
                 now = Instant.now(),
                 zone = ZoneId.systemDefault(),
                 rates = current,
-                options = Options(MOST_ANSWERS, picks.mapNotNull { it.toChoice() }, favourites()),
+                options = optionsOf(MOST_ANSWERS, picks, liked),
             )
-            Calculation(engine.await().answer(request), current.date)
+            val engine = engine.await()
+            val response = engine.answer(request)
+            val known = (liked + defaultUnits(locale)).distinct()
+            val words = wordsFor(locale, liked)
+            val units = engine.unitsAfter(request, response, known) { key ->
+                words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()
+            }
+            Calculation(response, current.date, units)
         }
+
+    private fun wordsFor(locale: Locale, liked: List<String>): MutableMap<String, Optional<UnitWord>> {
+        val known = words.takeIf { it.locale == locale && it.favourites == liked }
+        return (known ?: Words(locale, liked).also { words = it }).byUnit
+    }
+
+    private class Words(val locale: Locale, val favourites: List<String>) {
+        val byUnit = ConcurrentHashMap<String, Optional<UnitWord>>()
+    }
 }
 
 /** How [locale] writes numbers and dates. */
