@@ -4,7 +4,6 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -32,6 +31,14 @@ class ScreenshotTest {
 
     @Test fun empty() = capture("empty") { show(null, 260) }
 
+    @Test
+    @Config(fontScale = 2f)
+    fun empty_font_200() = capture("empty_font_200") { show(null, 260) }
+
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-mdpi")
+    fun empty_landscape() = capture("empty_landscape") { show(null, 0) }
+
     @Test fun error() = capture("error") {
         show(ounces, 260)
         field.edit { append(" in litter") }
@@ -57,19 +64,6 @@ class ScreenshotTest {
         openReadings()
     }
 
-    @Test
-    fun help() = captureWindows("help") {
-        show(null, 0)
-        rule.onNodeWithText("How it works").performClick()
-    }
-
-    @Test
-    @Config(fontScale = 2f)
-    fun help_font_200() = captureWindows("help_font_200") {
-        show(null, 0)
-        rule.onNodeWithText("How it works").performClick()
-    }
-
     @Test fun history() = capture("history") {
         show(ounces, 0)
         rule.onNodeWithContentDescription("History").performClick()
@@ -88,6 +82,14 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "w411dp-h915dp-mdpi")
     fun phone_empty() = capture("phone_empty") { show(null, 340) }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun phone_empty_dark() = capture("phone_empty_dark") { show(null, 340, dark = true) }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun phone_empty_no_keyboard() = capture("phone_empty_no_keyboard") { show(null, 0) }
 
     /** An amount in two taps: `50`, then AUD, then USD. */
     @Test

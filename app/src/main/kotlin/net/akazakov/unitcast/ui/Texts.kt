@@ -21,7 +21,7 @@ internal object Tags {
     const val HISTORY_SCREEN = "history screen"
     const val KEYS = "keys"
     const val UNIT = "unit"
-    const val HELP = "help"
+    const val EXAMPLE = "example"
 }
 
 @StringRes

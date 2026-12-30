@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.ui
 
+import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.defaultUnits
@@ -13,6 +14,7 @@ import net.akazakov.unitcast.engine.UnitWord
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.units.ExchangeRates
+import org.robolectric.RuntimeEnvironment
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -67,6 +69,12 @@ internal val ounces = result("8 oz")
 internal val francs = result("100 swiss francs")
 internal val long = result("(next Friday at 2:15 UTC - now) at (14 USD/h + 2 EUR/day)")
 internal val moment = result("3 pm in Tokyo")
+
+/** The examples of the app, answered by the real engine. */
+internal fun examples(): List<HistoryEntry> =
+    RuntimeEnvironment.getApplication().resources.getStringArray(R.array.examples).map { query ->
+        HistoryEntry(query, result(query).answers.first().text)
+    }
 
 /** More answers than one query has, to fill large windows. */
 internal val crowded = with(ounces) {

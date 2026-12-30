@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import net.akazakov.unitcast.R
 import net.akazakov.unitcast.UnitcastApplication
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.PickedReading
@@ -38,11 +39,18 @@ internal const val RECORD_MILLIS = 1_500L
 private const val PICKS = "picks"
 private const val STAGE = "stage"
 
+/** The example [query] with its answer, or `null` if it has none, as `9.99` where the decimal separator is a comma. */
+private suspend fun Calculator.answered(query: String): HistoryEntry? {
+    val outcome = outcomeOf(query, calculate(query, emptyList()))
+    return (outcome as? Outcome.Success)?.let { HistoryEntry(query, it.result.answers.first().text) }
+}
+
 class UnitcastViewModel(
     private val calculator: Calculator,
     private val userData: UserData,
     private val rates: Rates,
     private val saved: SavedStateHandle,
+    private val examples: List<String> = emptyList(),
 ) : ViewModel() {
     private val input = MutableStateFlow(
         Input(
@@ -88,7 +96,7 @@ class UnitcastViewModel(
     /** The user says that the text is complete, or asks for the answer at this moment. */
     fun onDone() {
         query.recordAgain()
-        change { it.again().copy(stage = Stage.Entered) }
+        change { if (it.stage == Stage.Example) it.again() else it.again().copy(stage = Stage.Entered) }
     }
 
     /** The [pick] is for the formula on the screen, and the user may have typed on since. */
@@ -102,14 +110,14 @@ class UnitcastViewModel(
 
     fun onCopy(answer: ShownAnswer) {
         answer.key?.let(query::copy)
-        record()
+        record(isCopied = true)
     }
 
-    /** The caller puts the text of the [entry] into the field. */
-    fun onOpen(entry: HistoryEntry) {
+    /** The caller puts the text of the [entry] of the history, or of an example, into the field. */
+    fun onOpen(entry: HistoryEntry, isExample: Boolean = false) {
         record()
         query.startNext()
-        change { Input(entry.text, entry.picks, Stage.Opened) }
+        change { Input(entry.text, entry.picks, if (isExample) Stage.Example else Stage.Opened) }
     }
 
     fun onClearHistory() = userData.clearHistory()
@@ -126,10 +134,14 @@ class UnitcastViewModel(
         query.finish()
     }
 
-    /** Adds the current query to the history if [result] is its answer. */
-    fun record(result: Result? = state.value.result) {
+    /**
+     * Adds the current query to the history if [result] is its answer. An example is not a query of the user until its
+     * text changes or an answer [is copied][isCopied].
+     */
+    fun record(result: Result? = state.value.result, isCopied: Boolean = false) {
         val current = input.value
-        if (result == null || current.text != result.text) return
+        val isOnlyExample = current.stage == Stage.Example && !isCopied
+        if (result == null || current.text != result.text || isOnlyExample) return
         // Spaces at the start stay, because the places of the picks count them.
         val text = result.text.trimEnd().replace('\t', ' ')
         // The preferences may change, and the entry has to keep its meaning.
@@ -159,6 +171,7 @@ class UnitcastViewModel(
 
             outcome == Outcome.Nothing -> {
                 emit(outcome)
+                emit(Outcome.Examples(examples.mapNotNull { calculator.answered(it) }))
             }
 
             isEntered -> {
@@ -182,14 +195,21 @@ class UnitcastViewModel(
         fun again() = copy(revision = revision + 1)
     }
 
-    /** How the text got its last change. After [Opened] and [Entered], the next change starts a new query. */
-    private enum class Stage { Typed, Opened, Entered }
+    /** How the text got its last change. After any but [Typed], the next change starts a new query. */
+    private enum class Stage { Typed, Opened, Example, Entered }
 
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
-                val services = application().services
-                UnitcastViewModel(services.calculator, services.userData, services.rates, createSavedStateHandle())
+                val application = application()
+                val services = application.services
+                UnitcastViewModel(
+                    services.calculator,
+                    services.userData,
+                    services.rates,
+                    createSavedStateHandle(),
+                    application.resources.getStringArray(R.array.examples).asList(),
+                )
             }
         }
 

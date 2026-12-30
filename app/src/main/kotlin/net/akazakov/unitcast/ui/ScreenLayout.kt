@@ -76,7 +76,8 @@ internal fun queryHeights(lines: LineHeights, height: Dp, below: Dp): QueryHeigh
 }
 
 /**
- * Places the parts of the screen in the area that the keyboard and the system bars leave free.
+ * Places the parts of the screen in the area that the keyboard and the system bars leave free. The [examples] get all
+ * the space above the keys that the field leaves: they are there only while the other parts are empty.
  *
  * There is one layout for all arrangements on purpose: the field keeps its place in the composition, so it keeps the
  * focus, and with it the keyboard, when the window changes.
@@ -87,6 +88,7 @@ internal fun ScreenLayout(
     parsed: @Composable () -> Unit,
     answer: @Composable () -> Unit,
     rest: @Composable () -> Unit,
+    examples: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
@@ -95,11 +97,12 @@ internal fun ScreenLayout(
         val policy = remember(arrangement, lines.row, lines.keys) { ScreenMeasurePolicy(arrangement, lines) }
         Layout(
             content = {
-                // Exactly four children, in the order that the policy expects.
+                // Exactly five children, in the order that the policy expects.
                 BoxWithConstraints(propagateMinConstraints = true) { field(fieldStyle(arrangement).fitting(maxHeight)) }
                 Box(propagateMinConstraints = true) { parsed() }
                 Box(propagateMinConstraints = true) { answer() }
                 Box { rest() }
+                Box { examples() }
             },
             // One modifier for the bars, the cutout and the keyboard. It is applied in the layout phase, so the
             // content follows the animation of the keyboard without a delay and without a recomposition.
@@ -138,10 +141,13 @@ private fun TextStyle.fitting(height: Dp): TextStyle {
     return if (share >= 1f) this else copy(fontSize = fontSize * share, lineHeight = lineHeight * share)
 }
 
+/** A full touch target. */
+internal val SmallestRow = 48.dp
+
 /** The height of one alternative answer: a full touch target, more with a large font. */
 @Composable
 internal fun rowHeight(): Dp =
-    with(LocalDensity.current) { maxOf(48.dp, MaterialTheme.typography.bodyLarge.lineHeight.toDp() + 16.dp) }
+    with(LocalDensity.current) { maxOf(SmallestRow, MaterialTheme.typography.bodyLarge.lineHeight.toDp() + 16.dp) }
 
 /** Texts that shrink to this part of their height can still be read. */
 private const val SMALLEST_SHARE = 0.6f
@@ -168,6 +174,9 @@ private class ScreenMeasurePolicy(private val arrangement: Arrangement, private 
         val queryHeight = query.sumOf { it.height } + 2 * gap
         val restHeight = if (isStacked) maxOf(0, height - queryHeight - gap) else height
         val rest = measurables[REST].measure(Constraints.fixed(column, restHeight))
+        val top = if (isStacked) query.first().height + gap else 0
+        val keys = lines.keys.roundToPx() + gap
+        val examples = measurables[EXAMPLES].measure(Constraints.fixed(column, maxOf(0, height - top - keys)))
 
         return layout(constraints.maxWidth, constraints.maxHeight) {
             val start = if (isStacked) (constraints.maxWidth - column) / 2 else margin
@@ -176,11 +185,14 @@ private class ScreenMeasurePolicy(private val arrangement: Arrangement, private 
                 part.placeRelative(start, y)
                 y += part.height + gap
             }
-            if (isStacked) rest.placeRelative(start, y) else rest.placeRelative(start + column + margin, gap)
+            val restStart = if (isStacked) start else start + column + margin
+            rest.placeRelative(restStart, if (isStacked) y else gap)
+            examples.placeRelative(restStart, gap + top)
         }
     }
 
     private companion object {
         const val REST = 3
+        const val EXAMPLES = 4
     }
 }

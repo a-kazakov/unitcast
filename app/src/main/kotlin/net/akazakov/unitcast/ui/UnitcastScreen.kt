@@ -55,6 +55,7 @@ fun UnitcastScreen(viewModel: UnitcastViewModel, modifier: Modifier = Modifier) 
             viewModel::onPick,
             viewModel::record,
             viewModel::onOpen,
+            { viewModel.onOpen(it, isExample = true) },
             viewModel::onClearHistory,
         )
     }
@@ -68,6 +69,7 @@ internal class ScreenActions(
     val onPick: (PickedReading) -> Unit = {},
     val onShowHistory: () -> Unit = {},
     val onOpen: (HistoryEntry) -> Unit = {},
+    val onExample: (HistoryEntry) -> Unit = {},
     val onClearHistory: () -> Unit = {},
 )
 
@@ -138,15 +140,16 @@ private fun MainScreen(
 ) {
     val copy = rememberCopyState(actions.onCopy)
     val focus = remember { FocusRequester() }
-    var showsHelp by rememberSaveable { mutableStateOf(false) }
     Keyboard(isActive, focus)
-    if (showsHelp) Help(onDismiss = { showsHelp = false })
+    val isEmpty = field.text.isEmpty()
+    // The state follows the field a moment later. Without a text, nothing may be left of the old one.
+    val shown = if (isEmpty) state.copy(result = null, problem = null) else state
     Surface(modifier.fillMaxSize()) {
         ScreenLayout(
             field = { style ->
                 QueryField(
                     field,
-                    state.problem,
+                    shown.problem,
                     style,
                     actions.onDone,
                     actions.onClear,
@@ -154,16 +157,20 @@ private fun MainScreen(
                     Modifier.focusRequester(focus),
                 )
             },
-            parsed = { ParsedLineText(state, actions.onPick) },
-            answer = {
-                // The place of the answer is free while there is no text.
-                if (field.text.isEmpty()) {
-                    HelpButton(onClick = { showsHelp = true })
-                } else {
-                    MainAnswer(state.result, state.isStale, copy)
+            parsed = { ParsedLineText(shown, actions.onPick) },
+            answer = { MainAnswer(shown.result, shown.isStale, copy) },
+            rest = { Rest(shown, field, copy) },
+            examples = {
+                if (isEmpty) {
+                    Examples(
+                        state.examples,
+                        onClick = { example ->
+                            actions.onExample(example)
+                            field.setTextAndPlaceCursorAtEnd(example.text)
+                        },
+                    )
                 }
             },
-            rest = { Rest(state, field, copy) },
         )
     }
 }

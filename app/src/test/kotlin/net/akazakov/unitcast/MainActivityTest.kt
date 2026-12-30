@@ -61,6 +61,16 @@ class MainActivityTest {
     }
 
     @Test
+    fun `a tap on an example answers it, and the keyboard stays open`() {
+        rule.waitUntilAtLeastOneExists(hasText("240 miles at 60 mph"), TIMEOUT_MILLIS)
+        rule.onNodeWithText("240 miles at 60 mph").assertTextContains("4 h").performClick()
+        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.ANSWER).and(hasText("4 h")), TIMEOUT_MILLIS)
+        rule.onNodeWithTag(Tags.FIELD).assertTextContains("240 miles at 60 mph").assertIsFocused()
+        val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        assertTrue(shadowOf(keyboard).isSoftInputVisible)
+    }
+
+    @Test
     fun `an amount of money is converted with two taps`() {
         val data = (rule.activity.application as UnitcastApplication).services.userData
         listOf("INR", "INR", "USD").forEach { data.count(setOf(it)) }

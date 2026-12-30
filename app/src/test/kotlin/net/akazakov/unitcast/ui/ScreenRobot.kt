@@ -53,7 +53,7 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         units: List<UnitWord> = unitsAt(result?.text.orEmpty()),
     ) {
         this.keyboard = keyboard
-        state = ScreenState(result, history = earlier, units = units)
+        state = ScreenState(result, history = earlier, units = units, examples = examples())
         field = TextFieldState(result?.text.orEmpty())
         rule.setContent {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {
@@ -101,9 +101,13 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         }
         assertTrue("overlap: $parts", parts.zipWithNext().all { (upper, lower) -> upper.bottom <= lower.top })
         listOf(hasTestTag(Tags.FIELD), hasTestTag(Tags.PARSED)).forEach { assertWholeText(rule.onNode(it)) }
-        rule.onAllNodes(hasAnyAncestor(hasTestTag(Tags.ANSWER)), useUnmergedTree = true).let { texts ->
-            repeat(texts.fetchSemanticsNodes().size) { assertWholeText(texts[it]) }
-        }
+        assertWholeTexts(Tags.ANSWER)
+    }
+
+    /** No text in the parts with this [tag] is cut off. */
+    fun assertWholeTexts(tag: String) {
+        val texts = rule.onAllNodes(hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
+        repeat(texts.fetchSemanticsNodes().size) { assertWholeText(texts[it]) }
     }
 
     /** The row is whole, ends right above the keyboard, and covers no answer. */

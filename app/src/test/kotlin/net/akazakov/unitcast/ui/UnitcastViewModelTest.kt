@@ -94,6 +94,7 @@ class UnitcastViewModelTest {
         data,
         NoRates(),
         saved,
+        listOf("5 km", "now +", "1 lb in kg"),
     ).also { runCurrent() }
 
     /** Types all of [text] letter by letter into an empty field, with a long pause after each one. */
@@ -160,6 +161,66 @@ class UnitcastViewModelTest {
         model.onTextChange("")
         assertEquals(setOf("kilometer", "foot"), data.favourites.first().toSet())
         assertEquals("the row is up to date", setOf("km", "ft"), model.units().take(2).toSet())
+    }
+
+    @Test
+    fun `an empty field offers the examples that have an answer`() = runTest(dispatcher) {
+        val model = realModel(userData())
+        assertEquals("the field has not reported its text", 0, model.state.value.examples.size)
+        model.onTextChange("")
+        val expected = listOf(HistoryEntry("5 km", "3.11 mi"), HistoryEntry("1 lb in kg", "0.45 kg"))
+        assertEquals(expected, model.state.value.examples)
+    }
+
+    @Test
+    fun `an example is answered at once, but neither counted nor recorded`() = runTest(dispatcher) {
+        val data = userData()
+        val saved = SavedStateHandle()
+        val model = realModel(data, saved)
+        model.tapExample()
+        assertEquals("1 pound → kilograms", model.parsed())
+        advanceTimeBy(2 * RECORD_MILLIS)
+        model.onDone()
+        model.record()
+        model.onStop()
+        val restored = realModel(data, saved.copy())
+        restored.onTextChange("1 lb in kg")
+        advanceTimeBy(2 * RECORD_MILLIS)
+        restored.onTextChange("")
+        restored.onStop()
+        assertEquals(emptyList<String>(), restored.texts())
+        assertEquals(emptyList<String>(), data.favourites.first())
+    }
+
+    @Test
+    fun `an example that the user changes is a query like any other`() = runTest(dispatcher) {
+        val data = userData()
+        val model = realModel(data)
+        model.tapExample()
+        model.onTextChange("1 lb in g")
+        advanceTimeBy(2 * RECORD_MILLIS)
+        model.onStop()
+        assertEquals(listOf("1 lb in g"), model.texts())
+        assertEquals(setOf("pound", "gram"), data.favourites.first().toSet())
+    }
+
+    @Test
+    fun `an example counts when its answer is copied`() = runTest(dispatcher) {
+        val data = userData()
+        val model = realModel(data)
+        model.tapExample()
+        model.onCopy(checkNotNull(model.state.value.result).answers.first())
+        model.onStop()
+        assertEquals(listOf("1 lb in kg"), model.texts())
+        assertEquals(setOf("pound", "kilogram"), data.favourites.first().toSet())
+    }
+
+    /** As the screen does. */
+    private fun UnitcastViewModel.tapExample() {
+        onTextChange("")
+        val example = state.value.examples.last()
+        onOpen(example, isExample = true)
+        onTextChange(example.text)
     }
 
     private fun UnitcastViewModel.units() = state.value.units.orEmpty().map { it.label }
