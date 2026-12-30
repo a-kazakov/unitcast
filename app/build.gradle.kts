@@ -1,0 +1,78 @@
+import java.util.Properties
+
+plugins {
+    id("unitcast.android.application")
+}
+
+val versionFile = rootProject.layout.projectDirectory.file("version.properties")
+val releaseVersion =
+    Properties().apply {
+        load(providers.fileContents(versionFile).asText.get().reader())
+    }
+
+val signingKeystore: Provider<String> = providers.environmentVariable("SIGNING_KEYSTORE_FILE")
+val signingPassword: Provider<String> = providers.environmentVariable("SIGNING_KEYSTORE_PASSWORD")
+
+android {
+    namespace = "net.akazakov.unitcast"
+
+    defaultConfig {
+        applicationId = "net.akazakov.unitcast"
+        versionName = releaseVersion.getProperty("versionName")
+        versionCode = releaseVersion.getProperty("versionCode").toInt()
+    }
+
+    signingConfigs {
+        // Only the release workflow provides the key; without it `assembleRelease` stays unsigned.
+        if (signingKeystore.isPresent) {
+            create("release") {
+                storeFile = file(signingKeystore.get())
+                storeType = "PKCS12"
+                storePassword = signingPassword.get()
+                keyAlias = "unitcast"
+                keyPassword = signingPassword.get()
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
+        release {
+            optimization {
+                enable = true
+            }
+            signingConfig = signingConfigs.findByName("release")
+        }
+    }
+}
+
+dependencies {
+    implementation(projects.converter)
+    implementation(projects.evaluator)
+    implementation(projects.language.english)
+    implementation(projects.parser.core)
+    implementation(projects.parser.rules)
+    implementation(projects.rates)
+    implementation(projects.units)
+
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.core.ktx)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+}

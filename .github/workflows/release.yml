@@ -1,0 +1,125 @@
+name: release
+
+# Publishes a release when a push to main changes the version in version.properties.
+# A manual run publishes the current version if it has no release yet.
+
+on:
+  push:
+    branches: [main]
+    paths: [version.properties]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release
+  # Every version is published, even when several version changes wait for a running build.
+  queue: max
+
+jobs:
+  version:
+    name: Read the version
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      name: ${{ steps.version.outputs.name }}
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Compare with the previous version
+        id: version
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          read_version() { sed -n 's/^versionName=//p'; }
+          name=$(read_version < version.properties)
+          if ! [[ "$name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error file=version.properties::versionName must look like 1.2.3, found '$name'"
+            exit 1
+          fi
+          release=true
+          if git rev-parse -q --verify "refs/tags/v$name" > /dev/null; then
+            echo "v$name is already tagged."
+            release=false
+          elif [ "$EVENT" = push ]; then
+            previous=$(git show "$BEFORE:version.properties" 2> /dev/null | read_version || true)
+            if [ -z "$previous" ] || [ "$previous" = "$name" ]; then
+              echo "The version did not change (previous: '${previous:-none}', current: '$name')."
+              release=false
+            fi
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Build and publish
+    needs: version
+    if: needs.version.outputs.release == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      TAG: v${{ needs.version.outputs.name }}
+    steps:
+      - name: Check that the signing secrets exist
+        env:
+          KEYSTORE: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ] || [ -z "$PASSWORD" ]; then
+            echo "::error::Set the secrets SIGNING_KEYSTORE_BASE64 and SIGNING_KEYSTORE_PASSWORD, then run this workflow again."
+            exit 1
+          fi
+
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-disabled: true
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;36.0.0"
+
+      - name: Build the signed APK
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+          SIGNING_KEYSTORE_FILE: ${{ runner.temp }}/release.p12
+          SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+        run: |
+          trap 'rm -f "$SIGNING_KEYSTORE_FILE"' EXIT
+          printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$SIGNING_KEYSTORE_FILE"
+          ./gradlew --no-configuration-cache :app:assembleRelease
+
+      - name: Verify the signature
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk "unitcast-$TAG.apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "unitcast-$TAG.apk"
+
+      - name: Tag and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" "unitcast-$TAG.apk" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "unitcast $TAG" --generate-notes

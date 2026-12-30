@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      kotlin-and-android-build:
+        patterns:
+          - "com.android.*"
+          - "org.jetbrains.kotlin*"
+          - "dev.detekt*"
+          - "io.nlopez.compose.rules*"
+      androidx:
+        patterns:
+          - "androidx.*"
+      test-libraries:
+        patterns:
+          - "com.tngtech.archunit*"
+          - "io.github.takahirom.roborazzi*"
+          - "junit*"
+          - "org.junit*"
+          - "org.robolectric*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
