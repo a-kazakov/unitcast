@@ -4,6 +4,7 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -56,14 +57,54 @@ class ScreenshotTest {
         openReadings()
     }
 
+    @Test
+    fun help() = captureWindows("help") {
+        show(null, 0)
+        rule.onNodeWithText("How it works").performClick()
+    }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun help_font_200() = captureWindows("help_font_200") {
+        show(null, 0)
+        rule.onNodeWithText("How it works").performClick()
+    }
+
     @Test fun history() = capture("history") {
         show(ounces, 0)
         rule.onNodeWithContentDescription("History").performClick()
     }
 
+    /** 60 dp are left between the status bar and the keyboard. */
     @Test
-    @Config(qualifiers = "w412dp-h915dp-mdpi")
-    fun phone_keys() = capture("phone_keys") { show(moment, 310) }
+    @Config(qualifiers = "w360dp-h400dp-mdpi")
+    fun split_low() = capture("split_low") { show(ounces, 316) }
+
+    /** A common phone, whose keyboard has a strip of suggestions. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun phone_row() = capture("phone_row") { show(result("50 AUD"), 340, units = unitsAt("50 AUD", ownUnits)) }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun phone_empty() = capture("phone_empty") { show(null, 340) }
+
+    /** An amount in two taps: `50`, then AUD, then USD. */
+    @Test
+    fun row_empty() = captureRow("row_empty", "")
+
+    @Test
+    fun row_number() = captureRow("row_number", "50")
+
+    @Test
+    fun row_amount() = captureRow("row_amount", "50 AUD")
+
+    private fun captureRow(name: String, text: String) = capture(name) {
+        val outcome = outcomeOf(text, calculated(text, favourites = ownUnits))
+        show((outcome as? Outcome.Success)?.result, 260, units = unitsAt(text, ownUnits))
+    }
+
+    private val ownUnits = listOf("AUD", "USD", "nautical-mile", "kilometer")
 
     @Test
     @Config(qualifiers = "w640dp-h360dp-land-mdpi")

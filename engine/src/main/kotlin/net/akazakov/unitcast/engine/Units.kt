@@ -14,6 +14,7 @@ import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.PerUnit
 import net.akazakov.unitcast.parser.core.tree.Percent
 import net.akazakov.unitcast.parser.core.tree.Quantity
+import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import net.akazakov.unitcast.parser.core.tree.Timestamp
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
@@ -22,18 +23,19 @@ import net.akazakov.unitcast.units.UnitData
 /** Whether a [unit] is a currency itself, and not a part of one, like a cent. */
 internal fun isCurrency(unit: CatalogUnit): Boolean = UnitData.definitionOf(unit).scale.currency == unit.id
 
-/** Whether the value of this tree, or an answer to it, needs an exchange rate. */
-internal fun Node.mentionsMoney(): Boolean = when (this) {
-    is Quantity -> unit.hasMoney() || magnitude.mentionsMoney()
-    is PerUnit -> unit.hasMoney() || value.mentionsMoney()
-    is Percent -> magnitude.mentionsMoney()
-    is Negate -> operand.mentionsMoney()
-    is Factorial -> operand.mentionsMoney()
-    is Binary -> left.mentionsMoney() || right.mentionsMoney()
-    is Call -> arguments.any { it.mentionsMoney() }
-    is Timestamp -> seconds.mentionsMoney()
-    is Convert -> value.mentionsMoney()
-    is NumberLiteral, is ConstantValue, is DateValue, is TimeOfDay, is Moment -> false
-}
+/** Whether a part of this unit needs an exchange rate. */
+internal fun UnitExpression.hasMoney(): Boolean = factors.any { UnitData.definitionOf(it.unit).scale.currency != null }
 
-private fun UnitExpression.hasMoney(): Boolean = factors.any { UnitData.definitionOf(it.unit).scale.currency != null }
+/** The units of this tree in the order of the query, the target included. */
+internal fun Node.units(): List<UnitExpression> = when (this) {
+    is Quantity -> magnitude.units() + unit
+    is PerUnit -> value.units() + unit
+    is Percent -> magnitude.units()
+    is Negate -> operand.units()
+    is Factorial -> operand.units()
+    is Binary -> left.units() + right.units()
+    is Call -> arguments.flatMap { it.units() }
+    is Timestamp -> seconds.units()
+    is Convert -> value.units() + listOfNotNull((target as? Target.Unit)?.expression)
+    is NumberLiteral, is ConstantValue, is DateValue, is TimeOfDay, is Moment -> emptyList()
+}

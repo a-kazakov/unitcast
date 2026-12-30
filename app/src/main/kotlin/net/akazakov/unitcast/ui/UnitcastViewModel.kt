@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.runningFold
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
@@ -31,15 +32,11 @@ import net.akazakov.unitcast.engine.ShownAnswer
 import java.time.LocalDate
 import java.time.ZoneOffset
 
-/** After this pause, answers to an earlier text are dimmed if the new text has none. */
-internal const val DIM_MILLIS = 1_000L
-
 /** After this pause, an answered query enters the history. */
 internal const val RECORD_MILLIS = 1_500L
 
 private const val PICKS = "picks"
 private const val STAGE = "stage"
-private const val RECORDED = "recorded"
 
 class UnitcastViewModel(
     private val calculator: Calculator,
@@ -54,12 +51,7 @@ class UnitcastViewModel(
         ),
     )
 
-    /** The history entry of the query that the user is typing: a later version of the query replaces it. */
-    private var recorded: HistoryEntry? = saved.get<String>(RECORDED)?.let(HistoryEntry::decoded)
-        set(value) {
-            field = value
-            saved[RECORDED] = value?.encoded()
-        }
+    private val query = CurrentQuery(userData, saved)
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val state: StateFlow<ScreenState> =
@@ -71,6 +63,13 @@ class UnitcastViewModel(
         ) { state, history -> state.copy(history = history) }
             .stateIn(viewModelScope, SharingStarted.Eagerly, ScreenState())
 
+    init {
+        viewModelScope.launch {
+            // The units that are offered first change after a query, and not while the user types one.
+            userData.favourites.drop(1).collect { if (input.value.text.isNullOrBlank()) change(Input::again) }
+        }
+    }
+
     fun onTextChange(text: String) {
         val old = input.value
         when (old.text) {
@@ -80,7 +79,7 @@ class UnitcastViewModel(
             null -> change { it.copy(text = text) }
 
             else -> {
-                if (text.isBlank() || old.stage != Stage.Typed) recorded = null
+                if (text.isBlank() || old.stage != Stage.Typed) query.startNext()
                 change { Input(text, it.picks.keptAfterEdit(old.text, text)) }
             }
         }
@@ -88,9 +87,8 @@ class UnitcastViewModel(
 
     /** The user says that the text is complete, or asks for the answer now. */
     fun onDone() {
-        // After the history was cleared, the query may enter it again.
-        if (recorded !in userData.history.value) recorded = null
-        change { it.copy(stage = Stage.Entered, revision = it.revision + 1) }
+        query.recordAgain()
+        change { it.again().copy(stage = Stage.Entered) }
     }
 
     /** The [pick] is for the formula on the screen, and the user may have typed on since. */
@@ -103,14 +101,14 @@ class UnitcastViewModel(
     }
 
     fun onCopy(answer: ShownAnswer) {
-        answer.key?.let(userData::countPick)
+        answer.key?.let(query::copy)
         record()
     }
 
     /** The caller puts the text of the [entry] into the field. */
     fun onOpen(entry: HistoryEntry) {
         record()
-        recorded = null
+        query.startNext()
         change { Input(entry.text, entry.picks, Stage.Opened) }
     }
 
@@ -118,26 +116,26 @@ class UnitcastViewModel(
 
     /** The screen is visible again: the time, the time zone and the rates may have changed. */
     fun onStart() {
-        change { it.copy(revision = it.revision + 1) }
-        viewModelScope.launch {
-            if (rates.refresh(LocalDate.now(ZoneOffset.UTC))) change { it.copy(revision = it.revision + 1) }
-        }
+        change(Input::again)
+        viewModelScope.launch { if (rates.refresh(LocalDate.now(ZoneOffset.UTC))) change(Input::again) }
     }
 
-    /** Adds the current query to the history if it has an answer. */
-    fun record() {
-        state.value.result?.let(::record)
+    /** The user leaves the app, maybe for good. */
+    fun onStop() {
+        record()
+        query.finish()
     }
 
-    private fun record(result: Result) {
+    /** Adds the current query to the history if [result] is its answer. */
+    fun record(result: Result? = state.value.result) {
         val current = input.value
+        if (result == null || current.text != result.text) return
         // Spaces at the start stay, because the places of the picks count them.
         val text = result.text.trimEnd().replace('\t', ' ')
-        val entry = HistoryEntry(text, result.answers.first().text, current.picks)
-        if (current.text == result.text && entry != recorded) {
-            userData.remember(entry, replaced = recorded)
-            recorded = entry
-        }
+        // The preferences may change, and the entry has to keep its meaning.
+        val readings = result.words.map { PickedReading.of(it.span, it.selected, isDefault = true) }
+        val picks = (current.picks.filterNot { it.isDefault } + readings).distinctBy { it.start }
+        query.record(HistoryEntry(text, result.answers.first().text, picks), result.units)
     }
 
     private fun change(edit: (Input) -> Input) {
@@ -147,14 +145,20 @@ class UnitcastViewModel(
     }
 
     private suspend fun FlowCollector<Outcome>.outcomes(input: Input) {
-        if (input.text.isNullOrBlank()) return emit(Outcome.Nothing)
-        val outcome = outcomeOf(input.text, calculator.calculate(input.text, input.picks))
+        val calculation = calculator.calculate(input.text ?: return, input.picks)
+        calculation.units?.let { emit(Outcome.Offer(it)) }
+        val outcome = outcomeOf(input.text, calculation)
         val isEntered = input.stage == Stage.Entered
         when {
             outcome is Outcome.Success -> {
                 emit(outcome)
                 if (!isEntered) delay(RECORD_MILLIS)
                 record(outcome.result)
+                if (isEntered) query.finish()
+            }
+
+            outcome == Outcome.Nothing -> {
+                emit(outcome)
             }
 
             isEntered -> {
@@ -162,8 +166,6 @@ class UnitcastViewModel(
             }
 
             else -> {
-                emit(Outcome.Unfinished)
-                delay(DIM_MILLIS)
                 emit(Outcome.Stale)
             }
         }
@@ -175,7 +177,10 @@ class UnitcastViewModel(
         val picks: List<PickedReading> = emptyList(),
         val stage: Stage = Stage.Typed,
         val revision: Int = 0,
-    )
+    ) {
+        /** The same input, but it is calculated again. */
+        fun again() = copy(revision = revision + 1)
+    }
 
     /** How the text was last changed. After [Opened] and [Entered], the next change starts a new query. */
     private enum class Stage { Typed, Opened, Entered }

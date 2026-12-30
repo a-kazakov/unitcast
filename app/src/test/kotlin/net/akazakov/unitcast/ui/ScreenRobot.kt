@@ -1,11 +1,18 @@
 package net.akazakov.unitcast.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment.Companion.BottomCenter
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color.Companion.Gray
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -20,9 +27,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performFirstLinkClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
+import net.akazakov.unitcast.engine.UnitWord
 import net.akazakov.unitcast.ui.theme.UnitcastTheme
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 
@@ -35,14 +45,30 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
     var state by mutableStateOf(ScreenState())
     lateinit var field: TextFieldState
 
-    fun show(result: Result?, keyboard: Int = 0, dark: Boolean = false, actions: ScreenActions = ScreenActions()) {
+    fun show(
+        result: Result?,
+        keyboard: Int = 0,
+        dark: Boolean = false,
+        actions: ScreenActions = ScreenActions(),
+        units: List<UnitWord> = unitsAt(result?.text.orEmpty()),
+    ) {
         this.keyboard = keyboard
-        state = ScreenState(result, history = earlier)
+        state = ScreenState(result, history = earlier, units = units)
         field = TextFieldState(result?.text.orEmpty())
         rule.setContent {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {
                 // Dynamic colour depends on the system image, so the tests use the static schemes.
-                UnitcastTheme(darkTheme = dark, dynamicColor = false) { UnitcastContent(state, field, actions) }
+                UnitcastTheme(darkTheme = dark, dynamicColor = false) {
+                    Box {
+                        UnitcastContent(state, field, actions)
+                        // In screenshots, this hides what a real keyboard would hide.
+                        Box(
+                            Modifier.align(BottomCenter).fillMaxWidth().height(this@ScreenRobot.keyboard.dp).background(
+                                Gray,
+                            ),
+                        )
+                    }
+                }
             }
         }
     }
@@ -78,6 +104,17 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         rule.onAllNodes(hasAnyAncestor(hasTestTag(Tags.ANSWER)), useUnmergedTree = true).let { texts ->
             repeat(texts.fetchSemanticsNodes().size) { assertWholeText(texts[it]) }
         }
+    }
+
+    /** The row is complete, ends right above the keyboard, and covers no answer. */
+    fun assertKeysAreAboveTheKeyboard() {
+        val root = rule.onAllNodes(isRoot()).onFirst().fetchSemanticsNode().boundsInRoot
+        val keys = bounds(Tags.KEYS)
+        assertTrue("$keys is too low", keys.height >= 48)
+        assertEquals(root.bottom - maxOf(keyboard, NAVIGATION_BAR) - Gap.value, keys.bottom, 1f)
+        (options + bounds(Tags.ANSWER)).forEach { assertFalse("$keys covers $it", keys.overlaps(it)) }
+        val button = rule.onAllNodesWithTag(Tags.UNIT).onFirst().fetchSemanticsNode().boundsInRoot
+        assertTrue("$button is cut off in $keys", button.top >= keys.top && button.bottom <= keys.bottom)
     }
 
     private fun assertWholeText(text: SemanticsNodeInteraction) {

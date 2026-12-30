@@ -6,6 +6,7 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.EngineCalculator
 import net.akazakov.unitcast.data.Rates
@@ -33,5 +34,5 @@ class Services(application: Application) {
         scope,
     )
     val rates: Rates = StoredRates(RatesStore(application.noBackupFilesDir.resolve("rates.json")))
-    val calculator: Calculator = EngineCalculator(scope, rates::current) { userData.favourites.value }
+    val calculator: Calculator = EngineCalculator(scope, rates::current) { userData.favourites.first() }
 }

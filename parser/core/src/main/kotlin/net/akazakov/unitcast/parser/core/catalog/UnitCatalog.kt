@@ -37,8 +37,16 @@ public class UnitCatalog(
     /**
      * Spellings of the [phrase] by priority. Exactly equal ones come first, then those where case does not
      * matter. Only if there is none, a longer case-sensitive word is accepted in the wrong case.
+     *
+     * Of spellings that are equally exact and equally close to the [region], those with a [preference] come first, the
+     * smallest number before the others. But a full name keeps its meaning, because the parsed line consists of full
+     * names.
      */
-    internal fun find(phrase: String, region: String?): List<UnitSpelling> {
+    internal fun find(
+        phrase: String,
+        region: String?,
+        preference: Map<UnitReading, Int> = emptyMap(),
+    ): List<UnitSpelling> {
         val entries = spellingsByKey[phrase.lowercase()] ?: return emptyList()
         val exact = entries.filter { it.key == phrase }
         val similar = entries.filter { it.key != phrase && !it.spelling.caseSensitive }
@@ -47,7 +55,18 @@ public class UnitCatalog(
                 .filter { it.isNotEmpty() }
                 .ifEmpty { listOf(entries.filter { it.key.length > 1 }) }
         return tiers
-            .flatMap { tier -> tier.map { it.spelling }.sortedBy { it.distanceFrom(region) } }
+            .flatMap { tier ->
+                val ordered = tier.sortedBy { it.spelling.distanceFrom(region) }
+                val name = ordered.firstOrNull()?.takeIf { it.isFullName }
+                val others = ordered - setOfNotNull(name)
+                listOfNotNull(name) + others.sortedWith(
+                    compareBy(
+                        { it.spelling.distanceFrom(region) },
+                        { preference[it.spelling.reading] ?: preference.size },
+                    ),
+                )
+            }
+            .map { it.spelling }
             .distinctBy { it.reading to it.writtenBefore }
     }
 
@@ -58,5 +77,10 @@ public class UnitCatalog(
         else -> 2
     }
 
-    private class Entry(val key: String, val spelling: UnitSpelling)
+    private class Entry(val key: String, val spelling: UnitSpelling) {
+        /** Whether the parsed line writes the reading like this. */
+        val isFullName: Boolean = spelling.reading.factors.singleOrNull()?.unit.let { unit ->
+            unit != null && spelling.reading == UnitReading(unit) && key in setOf(unit.one, unit.many).map(::phraseKey)
+        }
+    }
 }

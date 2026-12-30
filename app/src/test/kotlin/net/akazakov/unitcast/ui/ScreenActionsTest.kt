@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedDispatcher
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -21,6 +22,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.text.TextRange
 import net.akazakov.unitcast.parser.core.Span
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -130,10 +133,28 @@ class ScreenActionsTest {
     }
 
     @Test
-    fun `clear, keys and done`() {
+    fun `a unit is added to the end, with a space only where it is needed`() {
+        listOf("50" to "50 USD", "50 " to "50 USD", "50 BRL" to "50 BRL USD", "5 km/" to "5 km/USD").forEach {
+            val field = TextFieldState(it.first)
+            field.typeUnit("USD")
+            assertEquals(it.second, field.text.toString())
+            assertEquals(TextRange(it.second.length), field.selection)
+        }
+    }
+
+    @Test
+    fun `a unit in an empty field waits for its number`() {
+        screen.show(null, 310, units = unitsAt("", listOf("BRL", "USD")))
+        rule.onNodeWithText("BRL").performClick()
+        rule.onNodeWithTag(Tags.FIELD).performTextInput("50")
+        assertEquals("50 BRL", screen.field.text.toString())
+        rule.onNodeWithText("USD").performClick()
+        assertEquals("50 BRL USD", screen.field.text.toString())
+    }
+
+    @Test
+    fun `clear and done`() {
         screen.show(moment, 310, actions = actions)
-        rule.onNodeWithContentDescription("In").performClick()
-        rule.onNodeWithTag(Tags.FIELD).assertTextEquals("3 pm in Tokyo in ")
         rule.onNodeWithTag(Tags.FIELD).performImeAction()
         rule.onNodeWithContentDescription("Clear").performClick()
         assertEquals("", screen.field.text.toString())

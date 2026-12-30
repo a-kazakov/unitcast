@@ -75,6 +75,23 @@ class ReadingsTest {
     }
 
     @Test
+    fun `a preferred reading comes first among those that fit`() {
+        val (heavy, wet) = wordsIn("8 dax").single().options
+        val unrelated = heavy.copy(count = 7.toBigDecimal())
+
+        fun read(text: String, vararg preferred: UnitReading) =
+            InventedWorld.parse(text, preferred = preferred.toList()) as ParseResult.Success
+
+        assertEquals("8 wet daxes", InventedWorld.print(read("8 dax", unrelated, wet).tree))
+        assertEquals("8 wet daxes", InventedWorld.print(read("8 dax", wet, heavy).tree))
+        assertEquals("8 heavy daxes", InventedWorld.print(read("8 dax", heavy, wet).tree))
+        assertEquals("8 wet daxes", InventedWorld.print(read("8 dax", wet, heavy, wet).tree), "the first place counts")
+        assertEquals("8 heavy daxes → glims", InventedWorld.print(read("8 dax in glims", wet).tree))
+        assertEquals("8 wet daxes → dollops", InventedWorld.print(read("8 dax in dollops", heavy).tree))
+        assertEquals(listOf("dax: wet-dax of wet-dax, heavy-dax"), describe(read("8 dax", wet), "8 dax"))
+    }
+
+    @Test
     fun `a choice for another text is ignored`() {
         val wet = wordsIn("8 dax").single().options.last()
 

@@ -14,6 +14,12 @@ public class Query(
     public val zone: ZoneId,
     /** Readings that the user has picked. A choice that does not fit the text is ignored. */
     public val choices: List<ReadingChoice> = emptyList(),
+    /**
+     * Readings that the user prefers, best first. Of the readings of an ambiguous word that fit the query, these go
+     * before the others, which keep the order of the catalog. A spelling in the exact case still comes before one in
+     * another case, one from the region before those from others, and the full name of a unit always means it.
+     */
+    public val preferred: List<UnitReading> = emptyList(),
 )
 
 /** Forces the word at [span] to have the meaning [reading]. */

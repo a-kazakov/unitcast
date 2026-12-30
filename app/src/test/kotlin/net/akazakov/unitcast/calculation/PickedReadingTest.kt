@@ -36,4 +36,14 @@ class PickedReadingTest {
         assertEquals(emptyList<PickedReading>(), picks.keptAfterEdit("8 oz", "8 lb"))
         assertEquals(emptyList<PickedReading>(), picks.keptAfterEdit("8 oz", ""))
     }
+
+    @Test
+    fun `a default reading is stored, moves with its word, and forces nothing`() {
+        val pick = PickedReading(2, 4, "1*ounce^1", isDefault = true)
+        assertEquals(pick, PickedReading.decoded(pick.encoded()))
+        assertEquals(listOf(pick), listOf(pick).keptAfterEdit("8 oz", "8 oz in"))
+        val options = optionsOf(1, listOf(pick), emptyList())
+        assertEquals(0, options.choices.size)
+        assertEquals(1, options.readings.size)
+    }
 }

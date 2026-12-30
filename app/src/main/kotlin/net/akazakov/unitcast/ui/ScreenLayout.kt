@@ -44,22 +44,35 @@ internal data class QueryHeights(val field: Dp, val parsed: Dp, val answer: Dp) 
     val sum: Dp = field + parsed + answer + Gap * 2
 
     fun scaledTo(height: Dp): QueryHeights {
-        val factor = (height - Gap * 2) / (sum - Gap * 2)
+        val factor = maxOf(0f, (height - Gap * 2) / (sum - Gap * 2))
         return if (factor >= 1f) this else QueryHeights(field * factor, parsed * factor, answer * factor)
     }
 }
 
 /** Line heights of the texts, with the user's font scale. */
-internal class LineHeights(val field: Dp, val parsed: Dp, val answer: Dp, val smallAnswer: Dp, val row: Dp)
+internal class LineHeights(
+    val field: Dp,
+    val parsed: Dp,
+    val answer: Dp,
+    val smallAnswer: Dp,
+    /** One alternative answer. */
+    val row: Dp,
+    val keys: Dp,
+)
 
-/** The most comfortable heights that leave [rest] free below them, or else the smallest ones, which always fit. */
-internal fun queryHeights(lines: LineHeights, available: Dp, rest: Dp): QueryHeights {
+/**
+ * The most comfortable heights with room for one more answer, or else the smallest ones, which always
+ * fit. If the window is too short for the query and the space [below], the query gets all of it.
+ */
+internal fun queryHeights(lines: LineHeights, height: Dp, below: Dp): QueryHeights {
     val levels = listOf(
         QueryHeights(maxOf(56.dp, lines.field + 16.dp), lines.parsed * 2, lines.answer + 20.dp),
         QueryHeights(maxOf(56.dp, lines.field + 16.dp), lines.parsed, lines.answer + 16.dp),
         QueryHeights(maxOf(48.dp, lines.field + 4.dp), lines.parsed, maxOf(48.dp, lines.smallAnswer + 8.dp)),
     )
-    return levels.firstOrNull { it.sum + Gap + rest <= available } ?: levels.last().scaledTo(available)
+    val smallest = levels.last()
+    val available = if (height - below >= smallest.sum * SMALLEST_SHARE) height - below else height
+    return levels.firstOrNull { it.sum + Gap + lines.row <= available } ?: smallest.scaledTo(available)
 }
 
 /**
@@ -70,23 +83,23 @@ internal fun queryHeights(lines: LineHeights, available: Dp, rest: Dp): QueryHei
  */
 @Composable
 internal fun ScreenLayout(
-    field: @Composable (Arrangement) -> Unit,
+    field: @Composable (TextStyle) -> Unit,
     parsed: @Composable () -> Unit,
     answer: @Composable () -> Unit,
-    rest: @Composable (Arrangement) -> Unit,
+    rest: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         val arrangement = arrangementFor(maxWidth, maxHeight)
         val lines = lineHeights(arrangement)
-        val policy = remember(arrangement, lines.row, lines.field) { ScreenMeasurePolicy(arrangement, lines) }
+        val policy = remember(arrangement, lines.row, lines.keys) { ScreenMeasurePolicy(arrangement, lines) }
         Layout(
             content = {
                 // Exactly four children, in the order that the policy expects.
-                Box(propagateMinConstraints = true) { field(arrangement) }
+                BoxWithConstraints(propagateMinConstraints = true) { field(fieldStyle(arrangement).fitting(maxHeight)) }
                 Box(propagateMinConstraints = true) { parsed() }
                 Box(propagateMinConstraints = true) { answer() }
-                Box { rest(arrangement) }
+                Box { rest() }
             },
             // One modifier for the bars, the cutout and the keyboard. It is applied in the layout phase, so the
             // content follows the animation of the keyboard without a delay and without a recomposition.
@@ -106,6 +119,7 @@ private fun lineHeights(arrangement: Arrangement): LineHeights {
             answer = type.headlineLarge.lineHeight.toDp(),
             smallAnswer = type.titleLarge.lineHeight.toDp(),
             row = rowHeight(),
+            keys = keysHeight(),
         )
     }
 }
@@ -117,10 +131,20 @@ internal fun fieldStyle(arrangement: Arrangement): TextStyle = if (arrangement =
     MaterialTheme.typography.titleLarge
 }
 
+/** This style, or a smaller one in a window so short that a line does not fit into the [height]. */
+@Composable
+private fun TextStyle.fitting(height: Dp): TextStyle {
+    val share = height / with(LocalDensity.current) { lineHeight.toDp() }
+    return if (share >= 1f) this else copy(fontSize = fontSize * share, lineHeight = lineHeight * share)
+}
+
 /** The height of one alternative answer: a full touch target, more with a large font. */
 @Composable
 internal fun rowHeight(): Dp =
     with(LocalDensity.current) { maxOf(48.dp, MaterialTheme.typography.bodyLarge.lineHeight.toDp() + 16.dp) }
+
+/** Texts that shrink to this fraction of their height can still be read. */
+private const val SMALLEST_SHARE = 0.6f
 
 internal val Gap = 4.dp
 private val Margin = 12.dp
@@ -135,7 +159,8 @@ private class ScreenMeasurePolicy(private val arrangement: Arrangement, private 
         val height = constraints.maxHeight - 2 * gap
         val isStacked = arrangement == Arrangement.Stacked
         val column = if (isStacked) minOf(width, WidestColumn.roundToPx()) else (width - margin) / 2
-        val heights = queryHeights(lines, height.toDp(), if (isStacked) lines.row else 0.dp)
+        // The keys are below the query, or else in the other column.
+        val heights = queryHeights(lines, height.toDp(), below = if (isStacked) lines.keys + Gap else 0.dp)
 
         val query = listOf(heights.field, heights.parsed, heights.answer).mapIndexed { index, part ->
             measurables[index].measure(Constraints.fixed(column, part.roundToPx()))

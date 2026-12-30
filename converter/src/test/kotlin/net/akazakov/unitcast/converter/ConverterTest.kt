@@ -13,6 +13,7 @@ import net.akazakov.unitcast.units.dimension
 import net.akazakov.unitcast.units.key
 import net.akazakov.unitcast.units.toDecimal
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.math.BigDecimal
@@ -72,8 +73,20 @@ class ConverterTest {
     }
 
     @Test
+    fun `a favourite that converts is shown even if it is not in the usual list`() {
+        assertEquals("CHF, EUR, JPY, GBP, CNY", unitsOf("20 USD", listOf("USD", "CHF", "gram")))
+        assertEquals("nautical-mile", unitsOf("5 kilometer", listOf("nautical-mile")).substringBefore(','))
+        // Of the same dimension, but people use it for other things: a torque is not an energy.
+        assertFalse("newton-meter" in unitsOf("5 joule", listOf("newton-meter")))
+        assertFalse("light-year" in unitsOf("5 kilometer", listOf("light-year")))
+    }
+
+    private fun unitsOf(text: String, favourites: List<String>): String =
+        answers(amount(text, isWritten = true), favourites = favourites).joinToString { it.unit.key() }
+
+    @Test
     fun `units that the user picks often go to the front, but not before the main unit`() {
-        val favourites = listOf("yard", "centimeter", "gram", "lightyear")
+        val favourites = listOf("yard", "centimeter", "gram", "light-year")
 
         assertEquals("5468 yard, 500000 centimeter, 3.107 mile", written("5 kilometer", 3, favourites))
         assertEquals("5 kilometer, 5468 yard, 500000 centimeter", calculated("5 kilometer", 3, favourites))

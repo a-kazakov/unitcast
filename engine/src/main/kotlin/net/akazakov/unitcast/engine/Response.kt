@@ -3,7 +3,9 @@ package net.akazakov.unitcast.engine
 import net.akazakov.unitcast.evaluator.EvaluationError
 import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.ParseError
+import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.print.ParsedLine
+import net.akazakov.unitcast.units.dimension
 
 /** What the engine makes of a request. */
 public sealed interface Response {
@@ -17,7 +19,14 @@ public sealed interface Response {
         public val answers: List<ShownAnswer>,
         /** Whether the exchange rates matter, so the interface should show their date. */
         public val usesRates: Boolean,
-    ) : Response
+        /** Keys of the units in the query as it was understood, the target included, without repetitions. */
+        public val units: List<String>,
+        /** The dimension of the units that may follow the query as its target; `null` if there is no place for one. */
+        private val open: Dimension?,
+    ) : Response {
+        /** Whether the query is an amount that is not converted yet, and the unit [key] would be a new one for it. */
+        public fun convertsTo(key: String): Boolean = open != null && key !in units && unitOf(key)?.dimension() == open
+    }
 
     /** The query has no meaning. */
     public class NotUnderstood(public val error: ParseError) : Response
@@ -37,7 +46,7 @@ public class ShownAnswer(
     public val number: String,
     /** The short name of the unit; empty if there is none. */
     public val unit: String = "",
-    /** Identifies the unit for [Options.favourites]; `null` if it cannot be a favourite. */
+    /** Identifies the unit, even in [Options.favourites]; `null` if there is none. */
     public val key: String? = null,
 ) {
     /** The whole answer, as a tap copies it. */

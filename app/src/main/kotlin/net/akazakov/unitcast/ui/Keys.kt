@@ -1,52 +1,76 @@
 package net.akazakov.unitcast.ui
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.placeCursorAtEnd
+import androidx.compose.foundation.text.input.setTextAndSelectAll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringArrayResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import net.akazakov.unitcast.R
+import net.akazakov.unitcast.engine.UnitWord
 
-private val keys = listOf("+", "−", "×", "÷", "^", "(", ")", "in")
-
-internal val KeysHeight = 52.dp
-
-/** Signs that a letter keyboard hides behind a switch. */
+/** The height of the row of keys: a full touch target, more with a large font. */
 @Composable
-internal fun Keys(onClick: (String) -> Unit, modifier: Modifier = Modifier) {
-    val names = stringArrayResource(R.array.key_names)
-    Row(modifier.testTag(Tags.KEYS), spacedBy(4.dp), Alignment.CenterVertically) {
-        keys.forEachIndexed { index, key ->
-            FilledTonalButton(
-                onClick = { onClick(key) },
-                shapes = ButtonDefaults.shapes(),
-                modifier = Modifier.weight(1f).semantics { contentDescription = names[index] },
-                contentPadding = PaddingValues(0.dp),
-            ) {
-                Text(key, maxLines = 1, softWrap = false, style = MaterialTheme.typography.titleMedium)
-            }
-        }
+internal fun keysHeight(): Dp =
+    with(LocalDensity.current) { maxOf(48.dp, MaterialTheme.typography.labelLarge.lineHeight.toDp() + 16.dp) }
+
+/** One row right above the keyboard: the [units] that may follow the text. It keeps its place if there are none. */
+@Composable
+internal fun Keys(units: List<UnitWord>?, field: TextFieldState, modifier: Modifier = Modifier) {
+    val scroll = rememberScrollState()
+    // New units start where the user can see them.
+    LaunchedEffect(units) { scroll.scrollTo(0) }
+    Row(
+        modifier.testTag(Tags.KEYS).height(keysHeight()).horizontalScroll(scroll),
+        spacedBy(4.dp),
+        Alignment.CenterVertically,
+    ) {
+        units.orEmpty().forEach { unit -> Key(unit.label) { field.typeUnit(unit.text) } }
     }
 }
 
-/** Types [key] at the cursor, a word with spaces around it. */
-internal fun TextFieldState.type(key: String) = edit {
-    val start = selection.min
-    val isWord = key.first().isLetter()
-    val before = if (isWord && start > 0 && charAt(start - 1) != ' ') " " else ""
-    val typed = before + key + if (isWord) " " else ""
-    replace(start, selection.max, typed)
-    selection = TextRange(start + typed.length)
+@Composable
+private fun Key(label: String, onClick: () -> Unit) {
+    FilledTonalButton(
+        onClick,
+        shapes = ButtonDefaults.shapes(),
+        modifier = Modifier.testTag(Tags.UNIT).defaultMinSize(minWidth = 44.dp),
+        contentPadding = PaddingValues(horizontal = 12.dp),
+    ) {
+        Text(label, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge)
+    }
 }
+
+/**
+ * Adds [unit] to the end of the text, because the row of units is about the whole text. In an empty field the cursor
+ * stays before the unit: the number goes there.
+ */
+internal fun TextFieldState.typeUnit(unit: String) = if (text.isBlank()) {
+    setTextAndSelectAll(" $unit")
+    edit { selection = TextRange.Zero }
+} else {
+    val end = spaceAt(text.length) + unit
+    edit {
+        append(end)
+        placeCursorAtEnd()
+    }
+}
+
+/** What separates a word from the text before the position [index]. */
+private fun TextFieldState.spaceAt(index: Int): String = if (index == 0 || text[index - 1] in " (/") "" else " "

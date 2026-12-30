@@ -81,9 +81,202 @@ class UnitcastViewModelTest {
                 emptyList(),
                 listOf(quantity(if (text == "now") clock else text, "km")),
                 usesRates = false,
+                units = emptyList(),
+                open = null,
             )
         }
-        return Calculation(response, LocalDate.of(2026, 12, 29))
+        return Calculation(response, LocalDate.of(2026, 12, 29), units = null)
+    }
+
+    /** With the real engine, which gets the units that the user prefers. */
+    private fun TestScope.realModel(data: UserData, saved: SavedStateHandle = SavedStateHandle()) = UnitcastViewModel(
+        { text, picks -> calculated(text, picks, data.favourites.first()) },
+        data,
+        NoRates(),
+        saved,
+    ).also { runCurrent() }
+
+    /** Types all of [text] letter by letter into an empty field, with a long pause after each one. */
+    private fun TestScope.type(model: UnitcastViewModel, text: String) {
+        model.onTextChange("")
+        text.indices.forEach {
+            model.onTextChange(text.take(it + 1))
+            advanceTimeBy(2 * RECORD_MILLIS)
+        }
+    }
+
+    private fun UnitcastViewModel.answerIn(unit: String) = state.value.result?.answers?.single { it.key == unit }?.text
+
+    private fun UnitcastViewModel.parsed() = state.value.result?.parsed?.text
+
+    /** Chooses the reading of the only ambiguous word that has this [name]. */
+    private fun UnitcastViewModel.choose(name: String) {
+        val word = checkNotNull(state.value.result).words.single()
+        onPick(PickedReading.of(word.span, word.options.single { it.words() == name }))
+    }
+
+    @Test
+    fun `a query counts each of its units once, when it is finished`() = runTest(dispatcher) {
+        val data = userData()
+        val model = realModel(data)
+        type(model, "5 lb + 5 lb in kg")
+        assertEquals("a pause does not count", emptyList<String>(), data.favourites.first())
+        model.onDone()
+        assertEquals(setOf("pound", "kilogram"), data.favourites.first().toSet())
+        repeat(3) { model.onDone() }
+        repeat(3) { model.onStop() }
+        // Two uses are more than one, however often the user pressed Enter.
+        listOf("1 mi", "2 miles", "").forEach {
+            model.onTextChange("")
+            model.onTextChange(it)
+            model.onStop()
+        }
+        assertEquals("mile", data.favourites.first().first())
+    }
+
+    @Test
+    fun `a query that goes on after a pause counts its last version`() = runTest(dispatcher) {
+        val data = userData()
+        val saved = SavedStateHandle()
+        val model = realModel(data, saved)
+        model.onTextChange("5 km")
+        model.onStop()
+        assertEquals(listOf("kilometer"), data.favourites.first())
+        val restored = realModel(data, saved.copy())
+        restored.onTextChange("5 km")
+        restored.onTextChange("5 kg")
+        restored.onStop()
+        assertEquals(listOf("kilogram"), data.favourites.first())
+    }
+
+    @Test
+    fun `clearing the field and a copy count too`() = runTest(dispatcher) {
+        val data = userData()
+        val model = realModel(data)
+        model.onTextChange("5 km")
+        model.onCopy(checkNotNull(model.state.value.result).answers.single { it.key == "foot" })
+        // The clear button.
+        model.record()
+        model.onTextChange("")
+        assertEquals(setOf("kilometer", "foot"), data.favourites.first().toSet())
+        assertEquals("the row is up to date", setOf("km", "ft"), model.units().take(2).toSet())
+    }
+
+    private fun UnitcastViewModel.units() = state.value.units.orEmpty().map { it.label }
+
+    @Test
+    fun `the default reading is the one with the highest score`() = runTest(dispatcher) {
+        val data = userData()
+        val model = realModel(data)
+
+        fun ask(text: String): String? {
+            // As the button that clears the field does.
+            model.record()
+            model.onTextChange("")
+            model.onTextChange(text)
+            return model.parsed()
+        }
+        assertEquals("20 nanometers", ask("20 nm"))
+        model.choose("nautical miles")
+        assertEquals("20 nautical miles", model.parsed())
+        assertEquals("one use is enough", "20 nautical miles", ask("20 nm"))
+        repeat(3) { ask("20 nm") }
+
+        ask("20 nm")
+        model.choose("nanometers")
+        assertEquals("20 nanometers", model.parsed())
+        assertEquals("one choice does not outweigh many", "20 nautical miles", ask("20 nm"))
+    }
+
+    @Test
+    fun `a choice after Enter replaces the default in the count`() = runTest(dispatcher) {
+        val data = userData()
+        val model = realModel(data)
+        model.onTextChange("8 oz")
+        model.onDone()
+        assertEquals(listOf("ounce"), data.favourites.first())
+        model.choose("US fluid ounces")
+        assertEquals(listOf("fluid-ounce"), data.favourites.first())
+    }
+
+    @Test
+    fun `a history entry keeps its reading when the preferences change`() = runTest(dispatcher) {
+        val data = userData()
+        val model = realModel(data)
+        model.onTextChange("8 oz")
+        model.onDone()
+        val entry = model.state.value.history.single()
+        data.count(setOf("fluid-ounce"))
+        data.count(setOf("fluid-ounce"))
+        model.onTextChange("")
+        model.onTextChange("8 oz")
+        assertEquals("8 US fluid ounces", model.parsed())
+        model.onOpen(entry)
+        model.onTextChange("8 oz")
+        assertEquals("8 ounces", model.parsed())
+    }
+
+    @Test
+    fun `a history entry gets the reading that its changes ask for`() = runTest(dispatcher) {
+        val model = realModel(userData())
+        model.onTextChange("8 oz")
+        model.onDone()
+        model.onOpen(model.state.value.history.single())
+        model.onTextChange("8 oz in liters")
+        assertEquals("8 US fluid ounces → liters", model.parsed())
+    }
+
+    @Test
+    fun `a history entry keeps the reading that it shows when a unit is added`() = runTest(dispatcher) {
+        val cases = listOf(Triple("500 cal", "kilocalorie", "kilojoule"), Triple("¥100", "CNY", "USD"))
+        cases.forEach { (text, liked, to) ->
+            val data = userData(text)
+            val model = realModel(data)
+            model.onTextChange(text)
+            model.onDone()
+            val shown = model.answerIn(to)
+            val entry = model.state.value.history.single()
+            repeat(3) { data.count(setOf(liked)) }
+            model.onOpen(entry)
+            model.onTextChange(entry.text)
+            assertEquals("the entry means what it meant", shown, model.answerIn(to))
+            val unit = checkNotNull(model.state.value.units).first { it.key == to }
+
+            // A tap adds the unit at once, and a finger types it letter by letter.
+            listOf("$text ${unit.text}", "$text i", "$text in ${unit.text}").forEach(model::onTextChange)
+            assertEquals(1, model.state.value.result?.answers?.size)
+            assertEquals(shown, model.answerIn(to))
+            model.onOpen(entry)
+            model.onTextChange(entry.text)
+            model.onTextChange("$text ${unit.text}")
+            assertEquals(1, model.state.value.result?.answers?.size)
+            assertEquals(shown, model.answerIn(to))
+        }
+    }
+
+    @Test
+    fun `a unit without a numerator breaks no later query`() = runTest(dispatcher) {
+        val data = userData()
+        val model = realModel(data)
+        listOf("5 per day", "(20 EUR + 10 USD)/mo").forEach {
+            model.onTextChange(it)
+            model.onDone()
+        }
+        assertTrue("/day" in data.favourites.first())
+        model.onTextChange("5 km")
+        assertEquals("5 kilometers", model.parsed())
+    }
+
+    @Test
+    fun `a frequent unit leads the answers`() = runTest(dispatcher) {
+        val data = userData()
+        val model = realModel(data)
+        model.onTextChange("20 USD")
+        assertFalse(checkNotNull(model.state.value.result).answers.any { it.key == "CAD" })
+        type(model, "50 CAD")
+        model.onTextChange("")
+        model.onTextChange("20 USD")
+        assertEquals("28.73 CAD", model.state.value.result?.answers?.first()?.text)
     }
 
     @Test
@@ -97,20 +290,14 @@ class UnitcastViewModelTest {
     }
 
     @Test
-    fun `an unfinished query keeps the last answer and is dimmed after a pause`() = runTest(dispatcher) {
+    fun `an unfinished query keeps the last answer and is dimmed at once`() = runTest(dispatcher) {
         val model = model()
         model.onTextChange("1")
         listOf("1 +", "1 foo").forEach { text ->
             model.onTextChange(text)
-            advanceTimeBy(DIM_MILLIS - 1)
-            assertFalse(model.state.value.isStale)
-            model.onTextChange("$text ")
-            advanceTimeBy(DIM_MILLIS - 1)
-            assertFalse("typing on starts the pause again", model.state.value.isStale)
-            advanceTimeBy(2)
             assertTrue(model.state.value.isStale)
             assertEquals("1", model.state.value.result?.text)
-            advanceTimeBy(100 * DIM_MILLIS)
+            advanceTimeBy(100 * RECORD_MILLIS)
             assertNull(model.state.value.problem)
             model.onTextChange("1")
             assertFalse(model.state.value.isStale)
@@ -123,7 +310,7 @@ class UnitcastViewModelTest {
         val model = model(saved)
         val problem = Problem("1 foo", Span(2, 5), Problem.Kind.UnknownWord)
         model.onTextChange("1 foo")
-        advanceTimeBy(100 * DIM_MILLIS)
+        advanceTimeBy(100 * RECORD_MILLIS)
         assertNull(model.state.value.problem)
         model.onDone()
         assertEquals(problem, model.state.value.problem)
@@ -131,7 +318,7 @@ class UnitcastViewModelTest {
         // The user leaves the app and comes back.
         model.record()
         model.onStart()
-        advanceTimeBy(100 * DIM_MILLIS)
+        advanceTimeBy(100 * RECORD_MILLIS)
         assertEquals(problem, model.state.value.problem)
 
         val restored = model(saved.copy(), userData("restored"))
@@ -140,7 +327,7 @@ class UnitcastViewModelTest {
         assertEquals(problem, restored.state.value.problem)
 
         model.onTextChange("1 foo 2")
-        advanceTimeBy(100 * DIM_MILLIS)
+        advanceTimeBy(100 * RECORD_MILLIS)
         assertNull(model.state.value.problem)
     }
 
@@ -288,6 +475,23 @@ class UnitcastViewModelTest {
         assertEquals(emptyList<String>(), model.texts())
         model.onDone()
         assertEquals(listOf("1"), model.texts())
+    }
+
+    @Test
+    fun `a cleared history stays empty although the answer changes`() = runTest(dispatcher) {
+        val model = model()
+        model.onTextChange("now")
+        model.record()
+        model.onClearHistory()
+        clock = "00:01"
+        model.onStart()
+        advanceTimeBy(2 * RECORD_MILLIS)
+        model.onStop()
+        assertEquals(emptyList<String>(), model.texts())
+        model.onTextChange("now ")
+        model.onTextChange("now + 1")
+        model.record()
+        assertEquals(listOf("now + 1"), model.texts())
     }
 
     @Test
