@@ -1,0 +1,109 @@
+package net.akazakov.unitcast.engine
+
+import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.LocaleData
+import net.akazakov.unitcast.units.absolute
+import net.akazakov.unitcast.units.compareTo
+import net.akazakov.unitcast.units.toDecimal
+import java.math.BigDecimal
+import java.math.BigInteger
+import java.math.MathContext
+import java.math.RoundingMode
+
+/** What a number counts, which decides how many digits help the reader. */
+internal enum class Precision(
+    /** Digits of a number that is too small for two places after the point, or too long to be written out. */
+    val digits: Int,
+    val exponentDigits: Int,
+) {
+    /** No unit: people compare such numbers with other calculators. */
+    Plain(digits = 10, exponentDigits = 10),
+    Quantity(digits = 3, exponentDigits = 6),
+
+    /** Two places after the point, also if they are zeros. */
+    Money(digits = 3, exponentDigits = 6),
+
+    /** A currency with a unit so large that people deal in small parts of it, like a bitcoin or an ounce of gold. */
+    PreciousMoney(digits = 6, exponentDigits = 6),
+}
+
+/** More digits than anybody sees, to round from. */
+private const val WORKING_DIGITS = 40
+
+/** A quantity with no more digits than this is not rounded. */
+private const val SHORT_DIGITS = 6
+private const val DIGITS_AFTER_POINT = 12
+internal const val MINUS = '\u2212'
+
+private val twoPlacesFrom = BigDecimal("0.1")
+private val exponentFrom = BigDecimal("1e21")
+private val exponentBelow = BigDecimal("1e-7")
+
+/** Writes numbers as people do in one [locale]. */
+internal class NumberText(private val locale: LocaleData) {
+    fun format(value: Fraction, precision: Precision): String {
+        if (value.sign == 0) return "0"
+        val number = value.absolute().toDecimal(WORKING_DIGITS)
+        val text = when {
+            number >= exponentFrom || number < exponentBelow -> withExponent(number, precision.exponentDigits)
+            value.denominator == BigInteger.ONE && precision == Precision.Plain -> grouped(number)
+            else -> grouped(rounded(number, precision))
+        }
+        return signOf(value) + text
+    }
+
+    /** The digits in base [radix], cut after some places if they do not end. */
+    fun digits(value: Fraction, radix: Int): String {
+        val size = value.absolute()
+        val whole = size.numerator / size.denominator
+        val base = Fraction.of(radix)
+        var rest = size - Fraction.of(whole, BigInteger.ONE)
+        val places = StringBuilder()
+        // A small number needs more places, or nothing would be left of it.
+        while (rest.sign != 0 && (places.length < DIGITS_AFTER_POINT || isStillZero(whole, places))) {
+            rest *= base
+            val digit = rest.numerator / rest.denominator
+            places.append(digit.toString(radix))
+            rest -= Fraction.of(digit, BigInteger.ONE)
+        }
+        val point = if (places.isEmpty()) "" else locale.decimalSeparator.toString()
+        return signOf(value) + whole.toString(radix) + point + places
+    }
+
+    private fun isStillZero(whole: BigInteger, places: CharSequence): Boolean =
+        whole.signum() == 0 && places.all { it == '0' }
+
+    /** A number that is an identifier rather than an amount, without groups. */
+    fun ungrouped(value: Fraction): String {
+        val number = value.absolute().toDecimal(WORKING_DIGITS).stripTrailingZeros()
+        return signOf(value) + number.toPlainString().replace('.', locale.decimalSeparator)
+    }
+
+    private fun signOf(value: Fraction): String = if (value < Fraction.Zero) "$MINUS" else ""
+
+    private fun rounded(number: BigDecimal, precision: Precision): BigDecimal {
+        val exact = number.stripTrailingZeros()
+        val cents = number.setScale(2, RoundingMode.HALF_UP)
+        return when (precision) {
+            Precision.Money if number >= twoPlacesFrom -> cents
+            Precision.Quantity if exact.precision() <= SHORT_DIGITS -> exact
+            Precision.Quantity if number >= twoPlacesFrom -> cents.stripTrailingZeros()
+            else -> number.round(MathContext(precision.digits)).stripTrailingZeros()
+        }
+    }
+
+    private fun withExponent(number: BigDecimal, digits: Int): String {
+        val rounded = number.round(MathContext(digits)).stripTrailingZeros()
+        val exponent = rounded.precision() - rounded.scale() - 1
+        return grouped(rounded.movePointLeft(exponent)) + "e" + exponent
+    }
+
+    private fun grouped(number: BigDecimal): String {
+        val parts = number.toPlainString().split(".")
+        val whole = parts[0]
+        val groups = locale.groupSeparator?.let { separator ->
+            whole.reversed().chunked(3).joinToString(separator.toString()).reversed()
+        }
+        return (groups ?: whole) + (parts.getOrNull(1)?.let { locale.decimalSeparator + it } ?: "")
+    }
+}

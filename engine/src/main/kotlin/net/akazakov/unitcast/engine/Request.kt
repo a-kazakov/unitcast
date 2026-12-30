@@ -1,0 +1,33 @@
+package net.akazakov.unitcast.engine
+
+import net.akazakov.unitcast.parser.core.LocaleData
+import net.akazakov.unitcast.parser.core.ReadingChoice
+import net.akazakov.unitcast.units.ExchangeRates
+import java.time.Instant
+import java.time.ZoneId
+
+/** Everything that an answer depends on. Equal requests get equal responses. */
+public class Request(
+    public val text: String,
+    public val locale: LocaleData,
+    /** The current moment. */
+    public val now: Instant,
+    /** The time zone of the user. */
+    public val zone: ZoneId,
+    public val rates: ExchangeRates,
+    public val options: Options,
+)
+
+/** What the user sees and prefers. */
+public class Options(
+    /** The largest number of answers that is useful, the main one included. */
+    public val answers: Int,
+    /** Readings of ambiguous words that the user has picked for this text. */
+    public val choices: List<ReadingChoice> = emptyList(),
+    /** [ShownAnswer.key] of the units that the user picks, most often picked first. */
+    public val favourites: List<String> = emptyList(),
+) {
+    init {
+        require(answers >= 1) { "the main answer is always there" }
+    }
+}

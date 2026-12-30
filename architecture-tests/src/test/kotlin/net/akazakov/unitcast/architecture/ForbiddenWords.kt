@@ -19,6 +19,7 @@ private val ordinaryWords =
     setOf(
         "second", "minute", "hour", "day", "week", "month", "year", "time", "point", "bar", "degree", "length",
         "area", "volume", "power", "force", "speed", "weight", "data", "bit", "byte", "may",
+        "all", "as", "atom", "chain", "dot", "min", "nano", "one", "piece", "span", "token", "try", "user", "val",
     )
 
 private val identifier = Regex("""[\p{L}_]+""")
@@ -69,7 +70,7 @@ internal class ForbiddenWords(vocabularies: List<Vocabulary>) {
         val inTexts =
             commentOrLiteral.findAll(source).map { it.value }.toList().flatMap { text ->
                 if (text.startsWith("//") || text.startsWith("/*")) {
-                    find(text, namesInCode) + quantitiesIn(text)
+                    find(text, namesInCode, symbols - ordinaryWords) + quantitiesIn(text)
                 } else {
                     inText(text.trim('"', '\'').replace(template, " "))
                 }
@@ -80,7 +81,7 @@ internal class ForbiddenWords(vocabularies: List<Vocabulary>) {
     /** Names and symbols in [text], which is a request or a table rather than code. */
     fun inText(text: String): List<String> = find(text, names)
 
-    private fun find(text: String, names: Set<String>): List<String> {
+    private fun find(text: String, names: Set<String>, symbols: Set<String> = this.symbols): List<String> {
         val phrases = phrases(token.findAll(text).map { it.value }.toList())
         // One letter says nothing by itself, except after a number.
         val letters = letterAfterNumber.findAll(text).map { it.groupValues[1] }

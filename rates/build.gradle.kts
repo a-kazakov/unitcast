@@ -3,5 +3,5 @@ plugins {
 }
 
 dependencies {
-    implementation(projects.units)
+    api(projects.units)
 }

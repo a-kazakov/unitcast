@@ -1,0 +1,292 @@
+# The units. The order of the lines is the priority of the readings of an ambiguous spelling: do not sort them.
+#
+# id | singular | plural | symbol | dimension[;rate] | factor | traits | other forms
+#
+# symbol: how answers write the unit; `a~b` = singular and plural; empty = the full name. A prefixed unit gets the
+#        symbol of the prefix in front, or its full name if there is no symbol.
+# dimension: base^exponent separated by spaces; `1` = none. After `;` the quotient of dimensions that the unit
+#        implies, or, with `!`, that its name writes out.
+# factor: the size in SI base units, bits or US dollars: numbers, `pi` and ids of units, multiplied and divided from
+#        left to right. `rate` = the exchange rate of the currency with this id. `f+s` = a scale with its own zero:
+#        the amount plus s, times f.
+# traits: joined by `+`, `-` = none. Prefixes: `si`, `bin` (binary), `big` (kilo and above). Turns: `angle` and
+#        `cycle`, see `Turning`. Length in the calendar: `days:n`, `months:n`; prefixed units do not have it.
+# forms: comma separated. `!x` = case-sensitive; `$x` = written before the number; `+x` = also takes the prefix words;
+#        `~x` = case-sensitive symbol that takes the prefix symbols; `x@GB` = goes first in region GB
+#
+# `+id | forms`: more forms of a unit, which may have a prefix
+# `>count and factors | forms`: a spelling for a product of units; `=x` marks the one that answers show
+# --- length
+meter|meter|meters|m|L|1|si|~m,+metre,+metres
+mile|mile|miles|mi|L|5280*foot|-|mi
+yard|yard|yards|yd|L|3*foot|-|yd,yds
+foot|foot|feet|ft|L|0.3048|-|ft
+inch|inch|inches|in|L|0.0254|-|in
++micrometer|micron,microns
+smoot|smoot|smoots||L|67*inch|si|
+furlong|furlong|furlongs||L|660*foot|-|
+hand|hand|hands||L|4*inch|-|
+fathom|fathom|fathoms||L|6*foot|-|
+nautical-mile|nautical mile|nautical miles|nmi|L|1852|-|nmi
+light-year|light-year|light-years|ly|L|9460730472580800|si|light year,light years,lightyear,lightyears,~ly
+light-day|light-day|light-days||L|299792458*86400|-|light day,light days
+light-hour|light-hour|light-hours||L|299792458*3600|-|light hour,light hours
+light-minute|light-minute|light-minutes||L|299792458*60|-|light minute,light minutes
+light-second|light-second|light-seconds||L|299792458|-|light second,light seconds
+astronomical-unit|astronomical unit|astronomical units|AU|L|149597870700|-|!AU,au
+parsec|parsec|parsecs|pc|L|648000/pi*astronomical-unit|si|~pc
+angstrom|angstrom|angstroms|Å|L|1e-10|-|!Å,ångström
+cubit|cubit|cubits||L|1.5*foot|-|
+league|league|leagues||L|3*mile|-|
+chain|chain|chains||L|66*foot|-|
+rod|rod|rods||L|16.5*foot|-|
+link|link|links||L|0.66*foot|-|
+barleycorn|barleycorn|barleycorns||L|1/3*inch|-|
+arshin|arshin|arshins||L|28*inch|-|
+chi|chi|chi||L|1/3|-|
+cun|cun|cun||L|1/30|-|
+ell|ell|ells||L|45*inch|-|
+ken|ken|ken||L|60/33|-|
+li|li|li||L|500|-|
+sazhen|sazhen|sazhens||L|7*foot|-|
+shaku|shaku|shaku||L|10/33|-|
+span|span|spans||L|9*inch|-|
+sun|sun|sun||L|1/33|-|
+vershok|vershok|vershoks||L|1.75*inch|-|
+verst|verst|versts||L|3500*foot|-|
+wa|wa|wa||L|2|-|
+zhang|zhang|zhang||L|10/3|-|
+potrzebie|potrzebie|potrzebies||L|0.0022633484517438173216473|-|
+# --- mass
++kilogram|kilo,kilos
+gram|gram|grams|g|M|0.001|si|~g
+ounce|ounce|ounces|oz|M|1/16*pound|-|oz
+pound|pound|pounds|lb|M|0.45359237|-|lb,lbs
+stone|stone|stone|st|M|14*pound|-|stones,st
+tonne|tonne|tonnes|t|M|1000|-|metric ton,metric tons,!t
+short-ton|short ton|short tons|short ton~short tons|M|2000*pound|-|ton,tons
+long-ton|long ton|long tons|long ton~long tons|M|2240*pound|-|
+troy-ounce|troy ounce|troy ounces|troy oz|M|480*grain|-|troy oz,ozt
+troy-pound|troy pound|troy pounds|troy lb|M|5760*grain|-|troy lb
+pennyweight|pennyweight|pennyweights|dwt|M|24*grain|-|dwt
+carat|carat|carats|ct|M|0.0002|-|ct
+grain|grain|grains|gr|M|1/7000*pound|-|gr
+scruple|scruple|scruples||M|20*grain|-|
+slug|slug|slugs||M|pound*standard-gravity/foot|-|
+blob|blob|blobs||M|12*slug|-|
+hundredweight|US hundredweight|US hundredweight|cwt|M|100*pound|-|hundredweight,cwt,hundredweight@GB
+solar-mass|solar mass|solar masses|M☉|M|1.98841e30|-|
+don|don|don||M|0.00375|-|
+funt|funt|funts||M|0.40951241|-|
+jin|jin|jin||M|0.5|-|
+kan|kan|kan||M|3.75|-|
+kin|kin|kin||M|0.6|-|
+liang|liang|liang||M|0.05|-|
+momme|momme|momme||M|0.00375|-|
+pood|pood|poods||M|40*funt|-|
+tola|tola|tolas||M|180*grain|-|
+# --- volume
+liter|liter|liters|L|L^3|0.001|si|+litre,+litres,~L,~l
+cup|US cup|US cups|cup~cups|L^3|1/16*gallon|-|cup,cups,!c
+gallon|US gallon|US gallons|gal|L^3|0.003785411784|-|gallon,gallons,gal
+imperial-gallon|imperial gallon|imperial gallons|imp gal|L^3|0.00454609|-|gallon@GB,gallons@GB,gal@GB
+fluid-ounce|US fluid ounce|US fluid ounces|fl oz|L^3|1/128*gallon|-|fluid ounce,fluid ounces,fl oz,oz,ounce,ounces
+pint|US pint|US pints|pt|L^3|1/8*gallon|-|pint,pints,pt
+imperial-pint|imperial pint|imperial pints|imp pt|L^3|1/8*imperial-gallon|-|pint@GB,pints@GB,pt@GB
+quart|US quart|US quarts|qt|L^3|1/4*gallon|-|quart,quarts,qt
+tablespoon|US tablespoon|US tablespoons|tbsp|L^3|1/256*gallon|-|tablespoon,tablespoons,tbsp
+teaspoon|US teaspoon|US teaspoons|tsp|L^3|1/768*gallon|-|teaspoon,teaspoons,tsp
+gill|US gill|US gills|gill~gills|L^3|1/32*gallon|-|gill,gills
+hogshead|US hogshead|US hogsheads|hogshead~hogsheads|L^3|63*gallon|-|hogshead,hogsheads
+bushel|US bushel|US bushels|bu|L^3|0.03523907016688|-|bushel,bushels,bu
+peck|US peck|US pecks|peck~pecks|L^3|1/4*bushel|-|peck,pecks
+oil-barrel|oil barrel|oil barrels|bbl|L^3|42*gallon|-|barrel,barrels,bbl
+acre-foot|acre-foot|acre-feet|acre·ft|L^3|acre*foot|-|acre foot,acre feet
+cord|cord|cords||L^3|3.624556363776|-|
+koku|koku|koku||L^3|100*sho|-|
+sho|sho|sho||L^3|2401/1331000|-|
+# --- area
+acre|acre|acres||L^2|4046.8564224|-|
+hectare|hectare|hectares|ha|L^2|10000|-|ha
+rood|rood|roods||L^2|1/4*acre|-|
+barn|barn|barns||L^2|1e-28|si|
+shed|shed|sheds||L^2|1e-52|-|
+outhouse|outhouse|outhouses||L^2|1e-34|-|
+pyeong|pyeong|pyeong||L^2|400/121|-|
+tsubo|tsubo|tsubo||L^2|400/121|-|
+tatami|tatami|tatami||L^2|1.6529|-|
+mu|mu|mu||L^2|2000/3|-|
+rai|rai|rai||L^2|1600|-|
+ngan|ngan|ngan||L^2|400|-|
+dunam|dunam|dunams||L^2|1000|-|
+stremma|stremma|stremmata||L^2|1000|-|
+# --- time
+second|second|seconds|s|T|1|si|~s,sec,secs
+minute|minute|minutes|min|T|60|-|min,mins,!m
+hour|hour|hours|h|T|3600|-|!h,hr,hrs
+day|day|days||T|86400|days:1|!d
+week|week|weeks||T|604800|days:7|wk,wks
+fortnight|fortnight|fortnights||T|14*day|si+days:14|
+month|month|months|mo|T|1/12*year|months:1|mo,mos
+year|year|years|yr|T|365.2425*day|months:12|yr,yrs
+decade|decade|decades||T|10*year|months:120|
+century|century|centuries||T|100*year|si+months:1200|
+millennium|millennium|millennia||T|1000*year|months:12000|millenniums
+shake|shake|shakes||T|1e-8|-|
+# --- temperature, speed, acceleration
+celsius|degree Celsius|degrees Celsius|°C|K|1+273.15|-|celsius,centigrade,!C,°C
+fahrenheit|degree Fahrenheit|degrees Fahrenheit|°F|K|5/9+459.67|-|fahrenheit,!F,°F
+kelvin|kelvin|kelvins|K|K|1|si|~K
+rankine|degree Rankine|degrees Rankine|°R|K|5/9|-|rankine,°R
+reaumur|degree Réaumur|degrees Réaumur|°Ré|K|5/4+218.52|-|reaumur,réaumur,degrees reaumur
+knot|knot|knots|kt|L T^-1;L/T|1852/3600|-|kt,kts,kn
+light-speed|speed of light|speeds of light|c|L T^-1;L/T|299792458|-|!c
+standard-gravity|standard gravity|standard gravities|g₀|L T^-2|9.80665|-|gee,gees,!g,g0
+galileo|galileo|galileos|Gal|L T^-2|0.01|-|!Gal
+milligal|milligal|milligals|mGal|L T^-2|0.00001|-|!mGal
+# --- force, torque, energy, power
+newton|newton|newtons|N|M L T^-2|1|si|~N
+pound-force|pound-force|pounds-force|lbf|M L T^-2|pound*standard-gravity|-|lbf,pound,pounds,lb,lbs
+kilogram-force|kilogram-force|kilograms-force|kgf|M L T^-2|9.80665|-|kgf
+kip|kip|kips||M L T^-2|1000*pound-force|-|kilopound-force,kilopounds-force
+poundal|poundal|poundals|pdl|M L T^-2|0.45359237*0.3048|-|
+dyne|dyne|dynes|dyn|M L T^-2|1e-5|-|dyn
+newton-meter|newton-meter|newton-meters|N·m|M L^2 T^-2|1|-|!Nm,!N·m,N-m
+pound-foot|pound-foot|pound-feet|lbf·ft|M L^2 T^-2|pound-force*foot|-|lb-ft,lbf-ft
+inch-pound|inch-pound|inch-pounds|in·lbf|M L^2 T^-2|inch*pound-force|-|in-lb,in-lbf
+ounce-inch|ounce-inch|ounce-inches|ozf·in|M L^2 T^-2|1/16*pound-force*inch|-|oz-in
+kilogram-force-centimeter|kilogram-force-centimeter|kilogram-force-centimeters|kgf·cm|M L^2 T^-2|0.01*9.80665|-|kgf-cm
+joule|joule|joules|J|M L^2 T^-2|1|si|~J
+watt-hour|watt-hour|watt-hours|Wh|M L^2 T^-2|3600|si|~Wh
+calorie|calorie|calories|cal|M L^2 T^-2|4.184|-|cal
+kilocalorie|kilocalorie|kilocalories|kcal|M L^2 T^-2|4184|-|kcal,!Cal,!Calorie,!Calories
+electronvolt|electronvolt|electronvolts|eV|M L^2 T^-2|1.602176634e-19|si|electron volt,electron volts,~eV
+btu|British thermal unit|British thermal units|BTU|M L^2 T^-2|1055.05585262|-|btu,btus
+therm|US therm|US therms|therm|M L^2 T^-2|105480400|-|therm,therms
+quad|quad|quads||M L^2 T^-2|1e15*btu|-|
+erg|erg|ergs|erg|M L^2 T^-2|1e-7|-|
+foe|foe|foes||M L^2 T^-2|1e44|-|
+foot-pound|foot-pound|foot-pounds|ft·lbf|M L^2 T^-2|foot*pound-force|-|ft-lb,ft-lbs,ft-lbf
+horsepower-hour|horsepower-hour|horsepower-hours|hp·h|M L^2 T^-2|horsepower*hour|-|hph
+ton-of-oil|tonne of oil equivalent|tonnes of oil equivalent|toe|M L^2 T^-2|41868000000|-|toe
+ton-of-tnt|ton of TNT|tons of TNT|t TNT|M L^2 T^-2|4184000000|si|
+watt|watt|watts|W|M L^2 T^-3;M L^2 T^-2/T|1|si|~W
+horsepower|horsepower|horsepower|hp|M L^2 T^-3;M L^2 T^-2/T|550*0.3048*0.45359237*9.80665|-|hp
+metric-horsepower|metric horsepower|metric horsepower|PS|M L^2 T^-3;M L^2 T^-2/T|75*9.80665|-|!PS
+ton-of-refrigeration|ton of refrigeration|tons of refrigeration|TR|M L^2 T^-3;M L^2 T^-2/T|12000*btu/hour|-|!TR
+# --- pressure
+pascal|pascal|pascals|Pa|M L^-1 T^-2|1|si|~Pa
+bar|bar|bars|bar|M L^-1 T^-2|100000|si|~bar
+atmosphere|atmosphere|atmospheres|atm|M L^-1 T^-2|101325|-|atm
+torr|torr|torr|Torr|M L^-1 T^-2|101325/760|-|
+millimeter-mercury|millimeter-mercury|millimeters-mercury|mmHg|M L^-1 T^-2|133.322387415|-|mmHg
+inch-mercury|inch-mercury|inches-mercury|inHg|M L^-1 T^-2|25.4*133.322387415|-|inHg
+# --- data
+byte|byte|bytes|B|B|8|big+bin|~B
+bit|bit|bits|bit|B|1|big+bin|~b,~bit
+# --- frequency, flow, angle and other dimensionless
+hertz|hertz|hertz|Hz|T^-1|1|si+cycle|~Hz
+sverdrup|sverdrup|sverdrups||L^3 T^-1;L^3/T|1000000|-|
+revolution|revolution|revolutions|rev|1|2*pi|angle|rev,revs
+turn|turn|turns||1|2*pi|angle|
+radian|radian|radians|rad|1|1|si+angle|~rad
+degree|degree|degrees|°|1|pi/180|angle|deg,°
+gradian|gradian|gradians|gon|1|pi/200|angle|gon
+arcminute|arcminute|arcminutes|arcmin|1|pi/10800|angle|arcmin
+arcsecond|arcsecond|arcseconds|arcsec|1|pi/648000|si+angle|arcsec
++milliarcsecond|mas
+beat|beat|beats||1|1|cycle|
+# --- electricity
+ampere|ampere|amperes|A|A;A T/T|1|si|amp,amps,~A
+volt|volt|volts|V|M L^2 T^-3 A^-1|1|si|~V
+ohm|ohm|ohms|Ω|M L^2 T^-3 A^-2|1|si|~Ω
+farad|farad|farads|F|A^2 T^4 M^-1 L^-2|1|si|~F
+coulomb|coulomb|coulombs|C|A T|1|si|~C
+ampere-hour|ampere-hour|ampere-hours|Ah|A T|3600|si|~Ah
+# --- radiation
+sievert|sievert|sieverts|Sv|Sv|1|si|~Sv
+rem|rem|rems|rem|Sv|0.01|si|~rem
+gray|gray|grays|Gy|L^2 T^-2|1|si|~Gy
+rad|dose rad|rads|rd|L^2 T^-2|0.01|-|rad
+becquerel|becquerel|becquerels|Bq|Bq|1|si|~Bq
+curie|curie|curies|Ci|Bq|3.7e10|si|~Ci
+roentgen|roentgen|roentgens|R|A T M^-1|0.000258|-|
+# --- light
+lumen|lumen|lumens|lm|Lm|1|si|~lm
+candela|candela|candelas|cd|Cd|1|si|~cd
+lux|lux|lux|lx|Lm L^-2|1|si|~lx
+foot-candle|foot-candle|foot-candles|fc|Lm L^-2|1/0.3048/0.3048|-|footcandle,footcandles,!fc
+phot|phot|phots|ph|Lm L^-2|10000|-|
+nit|nit|nits|nt|Cd L^-2|1|-|
+stilb|stilb|stilbs|sb|Cd L^-2|10000|-|
+foot-lambert|foot-lambert|foot-lamberts|fL|Cd L^-2|1/pi/0.3048/0.3048|-|!fL
+diopter|diopter|diopters|dpt|L^-1|1|-|
+jansky|jansky|janskys|Jy|M T^-2|1e-26|-|!Jy
+# --- fuel use
+liter-per-100-km|liter/100 kilometers|liters/100 kilometers|L/100 km|L^2;!L^3/L|0.001/100000|-|L/100km,L/100 km,L / 100 km
+# --- counted things
+person|person|people||person|1|-|persons
+user|user|users||user|1|-|
+item|item|items||item|1|-|
+token|token|tokens||token|1|-|
+piece|piece|pieces||piece|1|-|
+# --- money: the display is the code; the other currencies are in currencies.txt
+USD|USD|USD|USD|S|rate|-|$$,dollar,dollars,US dollar,US dollars,buck,bucks
+CAD|CAD|CAD|CAD|S|rate|-|$$@CA,dollar@CA,dollars@CA,canadian dollar,canadian dollars
+AUD|AUD|AUD|AUD|S|rate|-|$$@AU,dollar@AU,dollars@AU,australian dollar,australian dollars
+NZD|NZD|NZD|NZD|S|rate|-|$$@NZ,dollar@NZ,dollars@NZ,new zealand dollar,new zealand dollars
+SGD|SGD|SGD|SGD|S|rate|-|$$@SG,dollar@SG,dollars@SG,singapore dollar,singapore dollars
+HKD|HKD|HKD|HKD|S|rate|-|$$@HK,dollar@HK,dollars@HK,hong kong dollar,hong kong dollars
+US-cent|US cent|US cents|¢|S|1/100*USD|-|cent,cents
+EUR|EUR|EUR|EUR|S|rate|-|$€,euro,euros
+GBP|GBP|GBP|GBP|S|rate|-|$£,pound,pounds,quid,pound sterling,pounds sterling
+JPY|JPY|JPY|JPY|S|rate|-|$¥,yen,japanese yen
+INR|INR|INR|INR|S|rate|-|$₹,indian rupee,indian rupees
+KRW|KRW|KRW|KRW|S|rate|-|$₩,korean won
+CHF|CHF|CHF|CHF|S|rate|-|swiss franc,swiss francs
+SEK|SEK|SEK|SEK|S|rate|-|swedish krona,swedish kronor
+VND|VND|VND|VND|S|rate|-|vietnamese dong
+IRR|IRR|IRR|IRR|S|rate|-|iranian rial,iranian rials
+KWD|KWD|KWD|KWD|S|rate|-|kuwaiti dinar,kuwaiti dinars
+DEM|DEM|DEM|DEM|S|rate|-|deutsche mark,deutsche marks
+MXN|MXN|MXN|MXN|S|rate|-|mexican peso,mexican pesos
+CZK|CZK|CZK|CZK|S|rate|-|czech koruna,czech korunas
+PLN|PLN|PLN|PLN|S|rate|-|polish zloty
+HUF|HUF|HUF|HUF|S|rate|-|hungarian forint,hungarian forints
+BTC|BTC|BTC|BTC|S|rate|-|$₿,bitcoin,bitcoins
+satoshi|satoshi|satoshis||S|1e-8*BTC|-|
+ETH|ETH|ETH|ETH|S|rate|-|ethereum
+gwei|gwei|gwei||S|1e-9*ETH|-|
+DOGE|DOGE|DOGE|DOGE|S|rate|-|dogecoin
+# --- compound spellings: `>` count and written factors | forms
+>mile/hour|=mph
+>kilometer/hour|kph,kmh
+>foot/minute|fpm
+>foot/second|fps
+>foot^3/second|cfs
+>foot^3/minute|cfm
+>gallon/minute|gpm
+>revolution/minute|=rpm
+>beat/minute|=bpm
+>mile/gallon|=mpg
+>pound-force/inch^2|=psi
+>kip/inch^2|=ksi
+>foot^2|sqft
+>centimeter^3|cc
+>microgram|mcg
+>1000 USD|grand
+>megabyte|mb
+>millibar|mb,mbar
+>kilobyte|KB,kb
+>gigabyte|gb
+>terabyte|tb
+>bit/second|=bps
+>kilobit/second|=kbps
+>megabit/second|!=Mbps,mbps
+>gigabit/second|!=Gbps,gbps
+>terabit/second|=Tbps
+>byte/second|!Bps
+>kilobyte/second|!kBps,!KBps
+>megabyte/second|!MBps
+>gigabyte/second|!GBps
+>terabyte/second|!TBps

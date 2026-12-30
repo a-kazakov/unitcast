@@ -1,0 +1,115 @@
+package net.akazakov.unitcast.units
+
+import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
+import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
+import java.text.Normalizer
+
+/** Turns the data files into units, their definitions and their spellings by priority. */
+internal class CatalogBuilder(private val file: UnitFile, currencyCodes: List<String>) {
+    private val entries = LinkedHashMap<String, Entry>()
+
+    /** Spellings by priority. A unit exists when all sizes are known, so until then they know its id only. */
+    private val drafts = mutableListOf<(Map<String, UnitDefinition>) -> UnitSpelling>()
+    private val takenForms = mutableSetOf<String>()
+
+    val definitions: Map<String, UnitDefinition>
+    val spellings: List<UnitSpelling>
+
+    init {
+        file.units.forEach(::addUnit)
+        file.units.forEach { line -> line.prefixes.forEach { addPrefixed(line, it) } }
+        currencyCodes.filter { it !in entries }.forEach(::addCurrency)
+        file.aliases.forEach { alias -> alias.forms.forEach { addSpelling(it, alias.id) } }
+        file.compounds.forEach(::addCompound)
+        definitions = define()
+        spellings = drafts.map { it(definitions) }
+    }
+
+    /** A line of the file, with a prefix or without. */
+    private class Entry(val line: UnitLine, val prefix: Prefix?) {
+        val one = prefix?.word.orEmpty() + line.one
+        val many = prefix?.word.orEmpty() + line.many
+        val symbol = if (line.symbol.isEmpty()) {
+            UnitSymbol(one, many)
+        } else {
+            UnitSymbol(
+                prefix?.symbol.orEmpty() + line.symbol.substringBefore('~'),
+                prefix?.symbol.orEmpty() + line.symbol.substringAfter('~'),
+            )
+        }
+
+        /** The calendar knows weeks and centuries, but no thousandth of them. */
+        val traits = if (prefix == null) line.traits else Traits(line.traits.turning, days = null, months = null)
+    }
+
+    private fun addUnit(line: UnitLine) {
+        entries[line.id] = Entry(line, prefix = null)
+        setOf(line.one, line.many).forEach { addSpelling(it, line.id) }
+        line.forms.forEach { form ->
+            takenForms += plain(form.text)
+            drafts += { units ->
+                UnitSpelling(
+                    form.text,
+                    UnitReading(units.getValue(line.id).unit),
+                    form.caseSensitive,
+                    form.writtenBefore,
+                    setOfNotNull(form.region),
+                )
+            }
+        }
+    }
+
+    /** Adds a unit with a prefix. A form that already means something else is left out. */
+    private fun addPrefixed(line: UnitLine, prefix: Prefix) {
+        val id = prefix.word + line.id
+        if (id !in entries) entries[id] = Entry(line, prefix)
+        val names = listOf(line.one, line.many) + line.forms.filter { it.takesPrefixWords }.map { it.text }
+        names.map { prefix.word + it }.filter { plain(it) !in takenForms }.forEach { addSpelling(it, id) }
+        line.forms.filter { it.takesPrefixSymbols }
+            .map { prefix.symbol + it.text }
+            .filter { plain(it) !in takenForms }
+            .forEach { addSpelling(it, id, caseSensitive = true) }
+    }
+
+    private fun addCurrency(code: String) {
+        entries[code] = Entry(UnitLine(listOf(code, code, code, code, "S", RATE, "-", "")), prefix = null)
+        addSpelling(code, code)
+    }
+
+    private fun addCompound(line: CompoundLine) {
+        line.forms.forEach { form ->
+            drafts += { units ->
+                val factors = line.factors.map { (id, exponent) -> TemplateFactor(units.getValue(id).unit, exponent) }
+                UnitSpelling(form.text, UnitReading(factors, line.count), form.caseSensitive)
+            }
+        }
+    }
+
+    private fun addSpelling(text: String, id: String, caseSensitive: Boolean = false) {
+        takenForms += plain(text)
+        drafts += { units -> UnitSpelling(text, UnitReading(units.getValue(id).unit), caseSensitive) }
+    }
+
+    /** Gives every unit its size, and its place in the order of sizes. */
+    private fun define(): Map<String, UnitDefinition> {
+        val factors = FactorReader { id -> entries.getValue(id).line.factor }
+        val scales = entries.mapValues { (_, entry) ->
+            factors.scaleOf(entry.line.id, entry.prefix?.factor ?: Fraction.One)
+        }
+        val ranks = entries.keys.sortedWith { left, right ->
+            scales.getValue(left).factor.compareTo(scales.getValue(right).factor)
+        }
+            .withIndex().associate { (rank, id) -> id to rank }
+        return entries.mapValues { (id, entry) ->
+            val line = entry.line
+            val unit = CatalogUnit(id, entry.one, entry.many, line.dimension, ranks.getValue(id), line.rate)
+            UnitDefinition(unit, entry.symbol, scales.getValue(id), entry.traits)
+        }
+    }
+}
+
+/** The form in which the parser compares characters: the two micro signs, for example, are the same. */
+private fun plain(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFKC)
