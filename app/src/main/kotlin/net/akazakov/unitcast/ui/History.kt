@@ -2,20 +2,30 @@ package net.akazakov.unitcast.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -25,27 +35,40 @@ import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.data.HistoryEntry
 
-/** Earlier queries, latest first. A tap puts one back into the field. */
+/** The screen of earlier queries, latest first. A tap puts one back into the field. */
 @Composable
-internal fun History(
+internal fun HistoryScreen(
     entries: List<HistoryEntry>,
     onClick: (HistoryEntry) -> Unit,
     onClear: () -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    if (entries.isEmpty()) return
-    Column(modifier) {
-        Row(Modifier.padding(start = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(R.string.history),
-                Modifier.weight(1f).semantics { heading() },
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.labelLarge,
-            )
-            TextButton(onClear) { Text(stringResource(R.string.clear_history)) }
-        }
-        LazyColumn {
-            items(entries) { entry -> HistoryRow(entry) { onClick(entry) } }
+    Surface(modifier.testTag(Tags.HISTORY_SCREEN).fillMaxSize()) {
+        Box(Modifier.windowInsetsPadding(WindowInsets.safeDrawing), contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.widthIn(max = WidestColumn)) {
+                Row(Modifier.padding(horizontal = 4.dp), spacedBy(4.dp), Alignment.CenterVertically) {
+                    IconButton(onBack) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
+                    Text(
+                        stringResource(R.string.history),
+                        Modifier.weight(1f).semantics { heading() },
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                    if (entries.isNotEmpty()) {
+                        TextButton(onClear) { Text(stringResource(R.string.clear_history)) }
+                    }
+                }
+                if (entries.isEmpty()) {
+                    Text(
+                        stringResource(R.string.no_history),
+                        Modifier.padding(20.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                LazyColumn(Modifier.weight(1f)) {
+                    items(entries) { entry -> HistoryRow(entry) { onClick(entry) } }
+                }
+            }
         }
     }
 }

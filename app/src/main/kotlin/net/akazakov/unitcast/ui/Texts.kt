@@ -18,11 +18,13 @@ internal object Tags {
     const val OPTION = "option"
     const val READING = "reading"
     const val HISTORY = "history"
+    const val HISTORY_SCREEN = "history screen"
     const val KEYS = "keys"
 }
 
 @StringRes
 internal fun Problem.Kind.message(): Int = when (this) {
+    Problem.Kind.Unfinished -> R.string.unfinished
     Problem.Kind.UnknownWord -> R.string.unknown_word
     Problem.Kind.InvalidNumber -> R.string.invalid_number
     Problem.Kind.MissingOperator -> R.string.missing_operator

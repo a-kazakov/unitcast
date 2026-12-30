@@ -2,11 +2,13 @@
 <resources>
     <string name="app_name">unitcast</string>
     <string name="query">Query</string>
-    <string name="query_hint">5 miles in km</string>
+    <string name="query_hint">Calculate or convert</string>
     <string name="clear">Clear</string>
     <string name="copy">Copy</string>
     <string name="copied">Copied</string>
     <string name="history">History</string>
+    <string name="no_history">Your queries will be here</string>
+    <string name="back">Back</string>
     <string name="clear_history">Clear</string>
     <string name="use_again">Use again</string>
     <string name="rates_of">Rates of %1$s</string>
@@ -16,6 +18,7 @@
     <!-- A moment in the past, as in "3 hours ago". -->
     <string name="ago">%1$s ago</string>
 
+    <string name="unfinished">The query is not finished</string>
     <string name="unknown_word">Unknown word</string>
     <string name="invalid_number">Not a valid number or date</string>
     <string name="missing_operator">An operator is missing here</string>

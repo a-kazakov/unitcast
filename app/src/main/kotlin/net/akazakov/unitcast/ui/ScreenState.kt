@@ -18,8 +18,10 @@ import java.time.LocalDate
 data class ScreenState(
     /** The last useful result; `null` if the field is empty. It stays while the user is in the middle of a query. */
     val result: Result? = null,
-    /** What is wrong with the text in the field. Then [result] belongs to an earlier text. */
+    /** What is wrong with the text in the field, once the user has finished it. */
     val problem: Problem? = null,
+    /** Whether [result] belongs to an earlier text and must not look like the answer to the current one. */
+    val isStale: Boolean = false,
     val history: List<HistoryEntry> = emptyList(),
 )
 
@@ -38,6 +40,7 @@ class Result(
 @Immutable
 data class Problem(val text: String, val span: Span, val kind: Kind) {
     enum class Kind {
+        Unfinished,
         UnknownWord,
         InvalidNumber,
         MissingOperator,
@@ -58,9 +61,13 @@ internal sealed interface Outcome {
 
     class Success(val result: Result) : Outcome
 
-    /** The user has not finished typing. */
+    /** The text has no answer, and the user may still be typing. */
     data object Unfinished : Outcome
 
+    /** The text has no answer, and the user has stopped typing. */
+    data object Stale : Outcome
+
+    /** The user has finished a text that has no answer. */
     class Failure(val problem: Problem) : Outcome
 }
 
@@ -75,23 +82,21 @@ internal fun outcomeOf(text: String, calculation: Calculation): Outcome = when (
         ),
     )
 
-    is Response.NotUnderstood -> kindOf(response.error).toOutcome(text, response.error.span)
+    is Response.NotUnderstood -> Outcome.Failure(Problem(text, response.error.span, kindOf(response.error)))
 
-    is Response.NotComputable -> kindOf(response.error).toOutcome(text, response.error.span)
+    is Response.NotComputable -> Outcome.Failure(Problem(text, response.error.span, kindOf(response.error)))
 }
 
 internal fun ScreenState.after(outcome: Outcome): ScreenState = when (outcome) {
-    Outcome.Nothing -> copy(result = null, problem = null)
+    Outcome.Nothing -> copy(result = null, problem = null, isStale = false)
     Outcome.Unfinished -> copy(problem = null)
-    is Outcome.Success -> copy(result = outcome.result, problem = null)
-    is Outcome.Failure -> copy(problem = outcome.problem)
+    Outcome.Stale -> copy(isStale = true)
+    is Outcome.Success -> copy(result = outcome.result, problem = null, isStale = false)
+    is Outcome.Failure -> copy(problem = outcome.problem, isStale = true)
 }
 
-private fun Problem.Kind?.toOutcome(text: String, span: Span): Outcome =
-    if (this == null) Outcome.Unfinished else Outcome.Failure(Problem(text, span, this))
-
-private fun kindOf(error: ParseError): Problem.Kind? = when (error.reason) {
-    Reason.Incomplete -> null
+private fun kindOf(error: ParseError): Problem.Kind = when (error.reason) {
+    Reason.Incomplete -> Problem.Kind.Unfinished
     Reason.UnknownWord -> Problem.Kind.UnknownWord
     Reason.InvalidNumber -> Problem.Kind.InvalidNumber
     Reason.MissingOperator -> Problem.Kind.MissingOperator

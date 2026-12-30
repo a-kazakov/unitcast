@@ -8,7 +8,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
-import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.hasAnyAncestor
@@ -18,8 +17,8 @@ import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performFirstLinkClick
 import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.test.then
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
@@ -36,23 +35,22 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
     var state by mutableStateOf(ScreenState())
     lateinit var field: TextFieldState
 
-    fun show(
-        result: Result?,
-        keyboard: Int = 0,
-        fontScale: Float = 1f,
-        dark: Boolean = false,
-        actions: ScreenActions = ScreenActions(),
-    ) {
+    fun show(result: Result?, keyboard: Int = 0, dark: Boolean = false, actions: ScreenActions = ScreenActions()) {
         this.keyboard = keyboard
         state = ScreenState(result, history = earlier)
         field = TextFieldState(result?.text.orEmpty())
         rule.setContent {
-            val window = DeviceConfigurationOverride.WindowInsets(insets())
-            DeviceConfigurationOverride(window then DeviceConfigurationOverride.FontScale(fontScale)) {
+            DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {
                 // Dynamic colour depends on the system image, so the tests use the static schemes.
                 UnitcastTheme(darkTheme = dark, dynamicColor = false) { UnitcastContent(state, field, actions) }
             }
         }
+    }
+
+    /** Taps the first ambiguous word of the formula. */
+    fun openReadings() {
+        rule.onNodeWithTag(Tags.PARSED).performFirstLinkClick()
+        rule.waitForIdle()
     }
 
     private fun insets() = WindowInsetsCompat.Builder()
