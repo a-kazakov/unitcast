@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.ui
 
+import android.content.res.Configuration
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -10,8 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringArrayResource
@@ -23,6 +27,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
+import java.util.Locale
 
 /** The explanation is there only above at least this many queries. */
 private const val FEWEST_QUERIES = 2
@@ -30,9 +35,21 @@ private const val FEWEST_QUERIES = 2
 private val SidePadding = 20.dp
 private val ParagraphPadding = 8.dp
 
-/** What an empty field can be filled with, the most useful first. */
+/**
+ * What an empty field can be filled with, the most useful first. The queries are in the language of the app if it is
+ * [active], and otherwise in the first active one, because a query understands no other language.
+ */
 @Composable
-internal fun exampleQueries(): List<String> = stringArrayResource(R.array.examples).asList()
+internal fun exampleQueries(active: List<String>): List<String> {
+    if (stringResource(R.string.language) in active) return stringArrayResource(R.array.examples).asList()
+    val context = LocalContext.current
+    val configuration = Configuration(LocalConfiguration.current).apply {
+        setLocale(Locale.forLanguageTag(active.first()))
+    }
+    return remember(context, configuration) {
+        context.createConfigurationContext(configuration).resources.getStringArray(R.array.examples).asList()
+    }
+}
 
 /** What the app does, in one sentence, and as many of the [queries] as fit, the first ones first. */
 @Composable

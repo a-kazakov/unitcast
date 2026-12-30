@@ -240,7 +240,7 @@ class ScreenActionsTest {
                 connections++
                 next.startInputMethod(request)
             }) {
-                UnitcastTheme { QueryField(field, problem, MaterialTheme.typography.titleLarge, {}, {}, {}) }
+                UnitcastTheme { QueryField(field, problem, MaterialTheme.typography.titleLarge, {}, {}, {}, {}) }
             }
         }
         rule.onNodeWithTag(Tags.FIELD).performClick()

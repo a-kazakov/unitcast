@@ -43,4 +43,16 @@
     <string name="out_of_domain">Для этого значения нет результата</string>
     <string name="too_large">Слишком большое число</string>
     <string name="missing_rate">Нет курса для этой валюты</string>
+
+    <string name="settings">Настройки</string>
+    <string name="languages">Языки</string>
+    <string name="languages_explained">Запросы можно писать на этих языках. Если слово что-то значит в нескольких, выбирается верхний.</string>
+    <string name="add_language">Добавить язык</string>
+    <string name="search_language">Поиск</string>
+    <string name="no_such_language">Нет такого языка</string>
+    <string name="remove_language">Удалить: %1$s</string>
+    <string name="move_up">Поднять</string>
+    <string name="move_down">Опустить</string>
+    <string name="exchange_rates">Курсы валют</string>
+    <string name="version">Версия</string>
 </resources>

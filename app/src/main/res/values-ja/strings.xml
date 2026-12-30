@@ -43,4 +43,16 @@
     <string name="out_of_domain">この値には結果がありません</string>
     <string name="too_large">数が大きすぎます</string>
     <string name="missing_rate">この通貨の為替レートがありません</string>
+
+    <string name="settings">設定</string>
+    <string name="languages">言語</string>
+    <string name="languages_explained">これらの言語で入力できます。複数の言語で意味を持つ言葉は、上の言語が優先されます。</string>
+    <string name="add_language">言語を追加</string>
+    <string name="search_language">検索</string>
+    <string name="no_such_language">該当する言語がありません</string>
+    <string name="remove_language">%1$sを削除</string>
+    <string name="move_up">上へ移動</string>
+    <string name="move_down">下へ移動</string>
+    <string name="exchange_rates">為替レート</string>
+    <string name="version">バージョン</string>
 </resources>

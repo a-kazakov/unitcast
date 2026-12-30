@@ -35,6 +35,11 @@ android {
         }
     }
 
+    bundle {
+        // The examples may be in another language than the texts of the app.
+        language { enableSplit = false }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"

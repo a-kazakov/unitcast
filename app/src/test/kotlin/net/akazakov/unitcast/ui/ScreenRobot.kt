@@ -30,12 +30,14 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
+import net.akazakov.unitcast.R
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.UnitWord
 import net.akazakov.unitcast.ui.theme.UnitcastTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.robolectric.RuntimeEnvironment
 
 internal const val STATUS_BAR = 24
 internal const val NAVIGATION_BAR = 24
@@ -45,6 +47,9 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
     var keyboard by mutableIntStateOf(0)
     var state by mutableStateOf(ScreenState())
     lateinit var field: TextFieldState
+    var settings by mutableStateOf(
+        SettingsState(listOf("en", "ja"), listOf("ar", "de", "en", "es", "ja"), today, version = "1.2.3"),
+    )
 
     fun show(
         result: Result?,
@@ -55,14 +60,14 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         history: List<HistoryEntry> = earlier,
     ) {
         this.keyboard = keyboard
-        state = ScreenState(result, history = history, units = units)
+        state = ScreenState(result, history = history, units = units, languages = listOf(appLanguage()))
         field = TextFieldState(result?.text.orEmpty())
         rule.setContent {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {
                 // Dynamic colour depends on the system image, so the tests use the static schemes.
                 UnitcastTheme(darkTheme = dark, dynamicColor = false) {
                     Box {
-                        UnitcastContent(state, field, actions)
+                        UnitcastContent(state, field, actions, settings = { settings })
                         // In screenshots, this hides what a real keyboard would hide.
                         Box(
                             Modifier.align(BottomCenter).fillMaxWidth().height(this@ScreenRobot.keyboard.dp).background(
@@ -142,3 +147,6 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         )
     }
 }
+
+/** The language of the texts in this test. */
+private fun appLanguage(): String = RuntimeEnvironment.getApplication().getString(R.string.language)

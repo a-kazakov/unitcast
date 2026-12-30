@@ -3,17 +3,18 @@ package net.akazakov.unitcast.calculation
 import android.icu.text.DateTimePatternGenerator
 import android.icu.text.DecimalFormatSymbols
 import android.icu.util.ULocale
-import android.os.LocaleList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.akazakov.unitcast.converter.startingUnits
 import net.akazakov.unitcast.engine.Engine
 import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.UnitWord
-import net.akazakov.unitcast.engine.languageOf
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.units.ExchangeRates
@@ -28,17 +29,23 @@ import kotlin.jvm.optionals.getOrNull
 private const val MOST_ANSWERS = 24
 
 /**
- * The real engine. It is built in the background as soon as this object exists, and again after a change of the
- * languages. [shownLanguage] is the one of the texts of the app: the parsed line and the answers use it too.
+ * The real engine. It is built in the background as soon as the [activeLanguages] are known, and again after a change
+ * of the languages. [shownLanguage] is the one of the texts of the app: the parsed line and the answers
+ * use it too.
  */
 class EngineCalculator(
     private val scope: CoroutineScope,
+    private val activeLanguages: Flow<List<String>>,
     private val shownLanguage: () -> String,
     private val rates: () -> ExchangeRates,
     private val is24Hour: () -> Boolean,
     private val favourites: suspend () -> Map<String, Double>,
 ) : Calculator {
-    private var reader = readerFor(currentLanguages())
+    private var reader: Reader? = null
+
+    init {
+        scope.launch { currentReader() }
+    }
 
     override suspend fun calculate(text: String, picks: List<PickedReading>): Calculation =
         withContext(Dispatchers.Default) {
@@ -66,17 +73,12 @@ class EngineCalculator(
             Calculation(response, current.date, now.atZone(zone).toLocalDate(), units)
         }
 
-    private fun currentLanguages() = shownLanguage().let { shown -> UsedLanguages(systemLanguages(shown), shown) }
+    private suspend fun currentReader(): Reader = readerFor(UsedLanguages(activeLanguages.first(), shownLanguage()))
 
     @Synchronized
-    private fun currentReader(): Reader {
-        val languages = currentLanguages()
-        if (languages != reader.languages) reader = readerFor(languages)
-        return reader
-    }
-
-    private fun readerFor(languages: UsedLanguages) =
-        Reader(languages, scope.async(Dispatchers.Default) { Engine(languages.active, languages.shown) })
+    private fun readerFor(languages: UsedLanguages): Reader = reader?.takeIf { it.languages == languages }
+        ?: Reader(languages, scope.async(Dispatchers.Default) { Engine(languages.active, languages.shown) })
+            .also { reader = it }
 
     private data class UsedLanguages(val active: List<String>, val shown: String)
 
@@ -95,12 +97,6 @@ class EngineCalculator(
     private class Words(val locale: Locale, val favourites: List<String>) {
         val byUnit = ConcurrentHashMap<String, Optional<UnitWord>>()
     }
-}
-
-/** Queries can be written in the [shown] language, in those of the system, and in English. */
-private fun systemLanguages(shown: String): List<String> {
-    val system = LocaleList.getDefault()
-    return (listOf(shown) + (0..<system.size()).mapNotNull { languageOf(system[it].toLanguageTag()) } + "en").distinct()
 }
 
 /** How [locale] writes numbers with the digits 0 to 9, and dates, and the clock that the user has set. */

@@ -43,4 +43,16 @@
     <string name="out_of_domain">इस मान के लिए कोई नतीजा नहीं है</string>
     <string name="too_large">संख्या बहुत बड़ी है</string>
     <string name="missing_rate">इस मुद्रा की विनिमय दर नहीं है</string>
+
+    <string name="settings">सेटिंग</string>
+    <string name="languages">भाषाएँ</string>
+    <string name="languages_explained">इनपुट इन भाषाओं में समझा जाता है। अगर किसी शब्द का अर्थ एक से ज़्यादा भाषाओं में है, तो ऊपर वाली भाषा मानी जाती है।</string>
+    <string name="add_language">भाषा जोड़ें</string>
+    <string name="search_language">खोजें</string>
+    <string name="no_such_language">ऐसी कोई भाषा नहीं है</string>
+    <string name="remove_language">%1$s हटाएँ</string>
+    <string name="move_up">ऊपर ले जाएँ</string>
+    <string name="move_down">नीचे ले जाएँ</string>
+    <string name="exchange_rates">विनिमय दरें</string>
+    <string name="version">वर्शन</string>
 </resources>

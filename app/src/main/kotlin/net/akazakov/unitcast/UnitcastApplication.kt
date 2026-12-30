@@ -11,10 +11,14 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.EngineCalculator
+import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.data.RatesWorker
 import net.akazakov.unitcast.data.StoredRates
 import net.akazakov.unitcast.data.UserData
+import net.akazakov.unitcast.data.keyboardTags
+import net.akazakov.unitcast.data.systemTags
+import net.akazakov.unitcast.engine.languageOf
 import net.akazakov.unitcast.rates.RatesStore
 
 /** Starts to build the engine before the first frame, in the background. */
@@ -43,11 +47,19 @@ class Services(application: Application) {
         scope,
     )
     val rates: Rates = StoredRates(RatesStore(application.noBackupFilesDir.resolve("rates.json")))
+    val languages = Languages(userData, scope, ::languageOf, { keyboardTags(application) }, ::systemTags)
+
     val calculator: Calculator = EngineCalculator(
         scope,
+        activeLanguages = languages.active,
         shownLanguage = { application.getString(R.string.language) },
         rates::current,
         is24Hour = { DateFormat.is24HourFormat(application) },
         favourites = { userData.favourites.first() },
     )
+
+    init {
+        // The engine waits for the languages.
+        languages.followDevice()
+    }
 }

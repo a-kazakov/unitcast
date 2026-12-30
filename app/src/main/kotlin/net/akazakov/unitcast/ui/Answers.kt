@@ -125,8 +125,7 @@ internal fun AnswerRow(
 
 /** Day and month in the [language] of the texts: the rates are at most a few days old, and the place is small. */
 private fun shortDate(date: LocalDate, language: String): String {
-    val system = Locale.getDefault(Locale.Category.FORMAT)
-    val locale = if (system.language == language) system else Locale.forLanguageTag(language)
+    val locale = formatLocaleOf(language)
     return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "MMMd"), locale).format(date)
 }
 
@@ -159,3 +158,7 @@ private fun Modifier.copyable(isCopied: Boolean): Modifier {
         if (isCopied) stateDescription = copied
     }
 }
+
+/** The locale of dates in the [language] of the texts: the one of the system, if it has this language. */
+internal fun formatLocaleOf(language: String): Locale =
+    Locale.getDefault(Locale.Category.FORMAT).takeIf { it.language == language } ?: Locale.forLanguageTag(language)

@@ -1,31 +1,22 @@
 package net.akazakov.unitcast.ui
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,10 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
@@ -62,48 +50,36 @@ internal fun HistoryScreen(
     val scope = rememberCoroutineScope()
     val cleared = stringResource(R.string.history_cleared)
     val undo = stringResource(R.string.undo)
-    Surface(modifier.testTag(Tags.HISTORY_SCREEN).fillMaxSize()) {
-        val bars = WindowInsets.safeDrawing
-        val sides = bars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
-        Box(Modifier.windowInsetsPadding(sides), contentAlignment = Alignment.TopCenter) {
-            Column(Modifier.widthIn(max = WidestColumn)) {
-                Row(Modifier.padding(horizontal = 4.dp), spacedBy(4.dp), Alignment.CenterVertically) {
-                    IconButton(onBack) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
-                    Text(
-                        stringResource(R.string.history),
-                        Modifier.weight(1f).semantics { heading() },
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    if (entries.isNotEmpty()) {
-                        val onClick: () -> Unit = {
-                            val restore = onClear()
-                            scope.launch {
-                                val result = snackbar.showSnackbar(cleared, undo, duration = SnackbarDuration.Long)
-                                if (result == SnackbarResult.ActionPerformed) restore()
-                            }
+    Box(modifier.testTag(Tags.HISTORY_SCREEN)) {
+        PageLayout(
+            stringResource(R.string.history),
+            onBack,
+            action = {
+                if (entries.isNotEmpty()) {
+                    val onClick: () -> Unit = {
+                        val restore = onClear()
+                        scope.launch {
+                            val result = snackbar.showSnackbar(cleared, undo, duration = SnackbarDuration.Long)
+                            if (result == SnackbarResult.ActionPerformed) restore()
                         }
-                        TextButton(onClick) { Text(stringResource(R.string.clear_history)) }
                     }
+                    TextButton(onClick) { Text(stringResource(R.string.clear_history)) }
                 }
-                if (entries.isEmpty()) {
-                    Text(
-                        stringResource(R.string.no_history),
-                        Modifier.padding(20.dp),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                // The rows scroll behind the lower bar, and the last one ends above it.
-                val end = bars.only(WindowInsetsSides.Bottom).asPaddingValues()
-                LazyColumn(Modifier.weight(1f), contentPadding = end) {
-                    items(entries) { entry -> HistoryRow(entry) { onClick(entry) } }
-                }
+            },
+        ) { end ->
+            if (entries.isEmpty()) {
+                Text(
+                    stringResource(R.string.no_history),
+                    Modifier.padding(20.dp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
-            SnackbarHost(
-                snackbar,
-                Modifier.align(Alignment.BottomCenter)
-                    .windowInsetsPadding(bars.only(WindowInsetsSides.Bottom)),
-            )
+            LazyColumn(Modifier.weight(1f), contentPadding = end) {
+                items(entries) { entry -> HistoryRow(entry) { onClick(entry) } }
+            }
         }
+        val sides = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).windowInsetsPadding(sides))
     }
 }
 

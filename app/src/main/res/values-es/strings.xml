@@ -43,4 +43,16 @@
     <string name="out_of_domain">No hay resultado para este valor</string>
     <string name="too_large">El número es demasiado grande</string>
     <string name="missing_rate">No hay tipo de cambio para esta moneda</string>
+
+    <string name="settings">Ajustes</string>
+    <string name="languages">Idiomas</string>
+    <string name="languages_explained">Las consultas se entienden en estos idiomas. Si una palabra significa algo en varios, decide el de más arriba.</string>
+    <string name="add_language">Añadir idioma</string>
+    <string name="search_language">Buscar</string>
+    <string name="no_such_language">No existe ese idioma</string>
+    <string name="remove_language">Quitar %1$s</string>
+    <string name="move_up">Subir</string>
+    <string name="move_down">Bajar</string>
+    <string name="exchange_rates">Tipos de cambio</string>
+    <string name="version">Versión</string>
 </resources>

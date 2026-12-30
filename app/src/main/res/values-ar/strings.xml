@@ -43,4 +43,16 @@
     <string name="out_of_domain">لا توجد نتيجة لهذه القيمة</string>
     <string name="too_large">الرقم كبير جدا</string>
     <string name="missing_rate">لا يوجد سعر صرف لهذه العملة</string>
+
+    <string name="settings">الإعدادات</string>
+    <string name="languages">اللغات</string>
+    <string name="languages_explained">تُفهم العمليات بهذه اللغات. إذا كان للكلمة معنى في أكثر من لغة، فالأولوية للغة الأعلى.</string>
+    <string name="add_language">إضافة لغة</string>
+    <string name="search_language">بحث</string>
+    <string name="no_such_language">لا توجد لغة بهذا الاسم</string>
+    <string name="remove_language">إزالة %1$s</string>
+    <string name="move_up">تحريك لأعلى</string>
+    <string name="move_down">تحريك لأسفل</string>
+    <string name="exchange_rates">أسعار الصرف</string>
+    <string name="version">الإصدار</string>
 </resources>

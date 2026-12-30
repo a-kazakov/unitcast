@@ -12,6 +12,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -178,6 +179,29 @@ class MainActivityTest {
                 rule.waitUntilAtLeastOneExists(hasTestTag(tag).and(shown), TIMEOUT_MILLIS)
             }
         }
+    }
+
+    @Test
+    fun `the settings show the languages, the date of the rates and the version`() {
+        rule.onNodeWithContentDescription("Settings").performClick()
+        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.LANGUAGE).and(hasText("English")), TIMEOUT_MILLIS)
+        val services = (rule.activity.application as UnitcastApplication).services
+        val year = "${services.rates.current().date.year}"
+        rule.onNode(hasText("Exchange rates").and(hasText(year, substring = true))).assertExists()
+        val version = rule.activity.packageManager.getPackageInfo(rule.activity.packageName, 0).versionName.orEmpty()
+        rule.onNode(hasText("Version").and(hasText(version))).assertExists()
+    }
+
+    @Test
+    fun `another language takes effect at once`() {
+        val languages = (rule.activity.application as UnitcastApplication).services.languages
+        val parsed = hasTestTag(Tags.PARSED).and(hasText("5 kilometers"))
+        languages.choose(listOf("en"))
+        rule.onNodeWithTag(Tags.FIELD).performTextInput("5 キロ")
+        rule.waitForIdle()
+        rule.onNode(parsed).assertDoesNotExist()
+        languages.choose(listOf("en", "ja"))
+        rule.waitUntilAtLeastOneExists(parsed, TIMEOUT_MILLIS)
     }
 
     private fun setClock(hours: String) {

@@ -43,4 +43,16 @@
     <string name="out_of_domain">這個值沒有結果</string>
     <string name="too_large">數字太大</string>
     <string name="missing_rate">沒有這種貨幣的匯率</string>
+
+    <string name="settings">設定</string>
+    <string name="languages">語言</string>
+    <string name="languages_explained">可以用這些語言輸入。如果一個詞在多種語言中都有意義，以排在上面的語言為準。</string>
+    <string name="add_language">新增語言</string>
+    <string name="search_language">搜尋</string>
+    <string name="no_such_language">沒有這種語言</string>
+    <string name="remove_language">移除%1$s</string>
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+    <string name="exchange_rates">匯率</string>
+    <string name="version">版本</string>
 </resources>

@@ -17,8 +17,10 @@ import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.data.FakeRates
 import net.akazakov.unitcast.data.HistoryEntry
+import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.data.UserData
+import net.akazakov.unitcast.data.followingLanguages
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.parser.core.ParseError
 import net.akazakov.unitcast.parser.core.Reason
@@ -62,7 +64,8 @@ class UnitcastViewModelTest {
         saved: SavedStateHandle = SavedStateHandle(),
         data: UserData = userData(),
         rates: Rates = FakeRates(),
-    ) = UnitcastViewModel(::answer, data, rates, saved)
+        languages: Languages = followingLanguages(data),
+    ) = UnitcastViewModel(::answer, data, rates, languages, saved)
 
     /** What a new process gets. */
     private fun SavedStateHandle.copy() = SavedStateHandle(keys().associateWith { get<Any?>(it) })
@@ -98,6 +101,7 @@ class UnitcastViewModelTest {
         { text, picks -> calculated(text, picks, data.favourites.first()) },
         data,
         FakeRates(),
+        followingLanguages(data),
         saved,
     ).also { runCurrent() }
 
@@ -466,6 +470,16 @@ class UnitcastViewModelTest {
         model.onTextChange("1")
         assertEquals(1, asked.size)
         rates.downloaded.value = LocalDate.of(2026, 12, 30)
+        assertEquals(listOf("1", "1"), asked.map { it.first })
+    }
+
+    @Test
+    fun `another list of languages calculates the answer again`() = runTest(dispatcher) {
+        val data = userData()
+        val languages = followingLanguages(data).apply { followDevice() }
+        val model = model(data = data, languages = languages)
+        model.onTextChange("1")
+        languages.choose(listOf("de", "en"))
         assertEquals(listOf("1", "1"), asked.map { it.first })
     }
 

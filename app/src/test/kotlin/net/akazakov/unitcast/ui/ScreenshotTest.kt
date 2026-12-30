@@ -118,6 +118,45 @@ class ScreenshotTest {
         rule.onNodeWithContentDescription("History").performClick()
     }
 
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun settings() = capture("settings") { openSettings() }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun settings_dark() = capture("settings_dark") { openSettings(dark = true) }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun settings_font_200() = capture("settings_font_200") { openSettings() }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun settings_tablet() = capture("settings_tablet") { openSettings() }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun settings_tablet_dark() = capture("settings_tablet_dark") { openSettings(dark = true) }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun add_language() = capture("add_language") {
+        openSettings(keyboard = 340)
+        rule.onNodeWithText("Add language").performClick()
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_settings() = capture("arabic_settings") {
+        show(null)
+        rule.onNodeWithContentDescription("الإعدادات").performClick()
+    }
+
+    private fun ScreenRobot.openSettings(dark: Boolean = false, keyboard: Int = 0) {
+        show(null, keyboard, dark)
+        rule.onNodeWithContentDescription("Settings").performClick()
+    }
+
     /** One of the answers is in several units. */
     @Test
     @Config(qualifiers = "w411dp-h915dp-mdpi")

@@ -4,6 +4,13 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Without this, Android 11 and later hide the keyboards that other apps bring and that are not the current one. -->
+    <queries>
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
+    </queries>
+
     <application
         android:name=".UnitcastApplication"
         android:allowBackup="true"

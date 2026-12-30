@@ -108,6 +108,16 @@ class ExamplesTest {
     }
 
     @Test
+    fun `the examples are in the language of the app if it is active, and otherwise in the first active one`() {
+        screen.show(null, 340)
+        screen.state = screen.state.copy(languages = listOf("ja", "en"))
+        rule.onNodeWithText("20 usd in eur").assertExists()
+        screen.state = screen.state.copy(languages = listOf("ja", "de"))
+        rule.onNodeWithText("20 usd in eur").assertDoesNotExist()
+        rule.onNodeWithText("20ドルをユーロに").assertExists()
+    }
+
+    @Test
     fun `a tap types the query, and the field keeps the focus and the keyboard`() {
         val tapped = mutableListOf<String>()
         screen.show(null, 340, actions = ScreenActions(onExample = { tapped += it }))
