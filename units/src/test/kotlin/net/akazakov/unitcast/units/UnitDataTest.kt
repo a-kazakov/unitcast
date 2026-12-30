@@ -81,6 +81,8 @@ class UnitDataTest {
         assertEquals(7, UnitData.definitionOf(UnitData.unit("week")).traits.days)
         assertEquals(1200, UnitData.definitionOf(UnitData.unit("century")).traits.months)
         assertNull(UnitData.definitionOf(UnitData.unit("millicentury")).traits.months)
+        assertEquals("″", UnitData.definitionOf(UnitData.unit("arcsecond")).symbol.asPart)
+        assertNull(UnitData.definitionOf(UnitData.unit("milliarcsecond")).symbol.asPart)
     }
 
     @Test

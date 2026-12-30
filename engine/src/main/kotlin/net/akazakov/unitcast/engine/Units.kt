@@ -26,6 +26,12 @@ internal fun isCurrency(unit: CatalogUnit): Boolean = UnitData.definitionOf(unit
 /** Whether a part of this unit needs an exchange rate. */
 internal fun UnitExpression.hasMoney(): Boolean = factors.any { UnitData.definitionOf(it.unit).scale.currency != null }
 
+private fun Target.units(): List<UnitExpression> = when (this) {
+    is Target.Unit -> listOf(expression)
+    is Target.Units -> expressions
+    is Target.Zone, is Target.NumberBase, Target.Percent, Target.Timestamp -> emptyList()
+}
+
 /** The units of this tree in the order of the query, the target included. */
 internal fun Node.units(): List<UnitExpression> = when (this) {
     is Quantity -> magnitude.units() + unit
@@ -36,6 +42,6 @@ internal fun Node.units(): List<UnitExpression> = when (this) {
     is Binary -> left.units() + right.units()
     is Call -> arguments.flatMap { it.units() }
     is Timestamp -> seconds.units()
-    is Convert -> value.units() + listOfNotNull((target as? Target.Unit)?.expression)
+    is Convert -> value.units() + target.units()
     is NumberLiteral, is ConstantValue, is DateValue, is TimeOfDay, is Moment -> emptyList()
 }

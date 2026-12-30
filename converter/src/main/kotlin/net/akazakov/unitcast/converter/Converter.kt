@@ -6,8 +6,10 @@ import net.akazakov.unitcast.evaluator.Result
 import net.akazakov.unitcast.evaluator.realOrNull
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.tree.Target
+import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.ExchangeRates
+import net.akazakov.unitcast.units.compareTo
 
 /**
  * Decides in which forms to show a result. It knows nothing about the query but its units and what the evaluator says.
@@ -34,9 +36,20 @@ public class Converter(rates: ExchangeRates) {
         return if (combined == null) answers else answers.take(1) + combined + answers.drop(1)
     }
 
+    /** The evaluator gives an [amount] that is converted into the first of the [units]. */
+    private fun divided(amount: Fraction, units: List<UnitExpression>): Answer.Divided {
+        val parts = units.map {
+            val size = checkNotNull(conversion.factorOf(it)) { "the evaluator needs all rates" }
+            Answer.Divided.Part(it, size / conversion.turnFactor(units.first(), it))
+        }
+        return Answer.Divided(amount, parts.sortedWith { one, other -> other.size.compareTo(one.size) })
+    }
+
     private fun answersTo(amount: Amount, value: Fraction, request: AnswerRequest): List<Answer> =
         when (val form = amount.target ?: amount.source) {
             is Target.Percent -> listOf(Answer.Percent(value * Fraction.of(100)))
+
+            is Target.Units -> listOf(divided(value, form.expressions))
 
             is Target.NumberBase -> listOf(Answer.Digits(value, form.radix))
 

@@ -22,6 +22,15 @@ public sealed interface Answer {
         public class Part(public val number: Fraction, public val unit: CatalogUnit, public val symbol: String)
     }
 
+    /**
+     * An [amount] of base units as whole numbers of several [units], the largest first, and what is left in the last
+     * one. The interface divides it, because the last number has to be rounded before.
+     */
+    public class Divided(public val amount: Fraction, public val units: List<Part>) : Answer {
+        /** A [unit] and its [size] in the base units of the amount. */
+        public class Part(public val unit: UnitExpression, public val size: Fraction)
+    }
+
     public class Number(public val value: Fraction) : Answer
 
     /** A number that is not real, or infinite, with its unit if it has one. */

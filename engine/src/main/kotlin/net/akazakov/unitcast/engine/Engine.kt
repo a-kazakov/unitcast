@@ -83,8 +83,11 @@ public class Engine {
         )
     }
 
+    private fun understood(parsed: ParseResult.Success, request: Request) =
+        UnderstoodQuery(parsed, request, printer) { treeOf(it, request, choices = false)?.units() }
+
     private fun calculate(parsed: ParseResult.Success, request: Request): Response {
-        val query = UnderstoodQuery(parsed, request, printer)
+        val query = understood(parsed, request)
         return when (val evaluation = query.evaluation) {
             is Evaluation.Failure -> Response.NotComputable(evaluation.error, query.line, parsed.ambiguousWords)
 
@@ -110,7 +113,7 @@ public class Engine {
             val choices = options.choices.filter { it.span != place.span } + place
             val picked = Options(answers = 1, choices, options.favourites, options.readings)
             val parsed = parse(request.text, request, picked) as? ParseResult.Success
-            val other = parsed?.let { UnderstoodQuery(it, request, printer) }
+            val other = parsed?.let { understood(it, request) }
             val result = (other?.evaluation as? Evaluation.Success)?.result
             result?.let { other.answersTo(it).first().usedAs(listOfNotNull(placeKeyOf(place.reading))) }
         }

@@ -82,6 +82,11 @@ public class ConversionPart(public val role: WordRole) : RulePart {
     override val roles: Set<WordRole> = setOf(role)
 }
 
+/** What may stand between two units of one target, besides nothing: one of the [signs], the word, or both. */
+public class UnitListPart(public val role: WordRole, public val signs: Set<String>) : RulePart {
+    override val roles: Set<WordRole> = setOf(role)
+}
+
 /**
  * Makes a target without a word before it one. It has to end the query and to fit the value before it.
  */

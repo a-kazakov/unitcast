@@ -14,6 +14,7 @@ import net.akazakov.unitcast.units.ExchangeRates
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.absolute
 import net.akazakov.unitcast.units.compareTo
+import net.akazakov.unitcast.units.dimension
 import net.akazakov.unitcast.units.key
 
 /** Above this price in dollars, a currency is precious. */
@@ -29,14 +30,20 @@ internal class AnswerText(
     private val locale: LocaleData,
     private val printer: ParsedLinePrinter,
     rates: ExchangeRates,
+    /** The units of a query if this user types it, or `null` if it has no meaning. */
+    private val unitsIn: (String) -> List<UnitExpression>?,
 ) {
     private val numbers = NumberText(locale)
     private val complex = ScalarText(numbers)
     private val conversion = Conversion(rates)
+    private val dividedText = DividedText(numbers, ::precisionOf) { text, units ->
+        unitsIn(text)?.map(::measureOf) == units.map(::measureOf)
+    }
 
     fun show(answer: Answer): ShownAnswer = when (answer) {
         is Answer.Quantity -> quantity(answer)
         is Answer.Combined -> ShownAnswer(Kind.Combined, combined(answer), units = answer.parts.map { it.unit.id })
+        is Answer.Divided -> divided(answer)
         is Answer.Number -> ShownAnswer(Kind.Number, numbers.format(answer.value, Precision.Plain))
         is Answer.Unusual -> unusual(answer)
         is Answer.Polar -> ShownAnswer(Kind.Number, polar(answer))
@@ -71,6 +78,9 @@ internal class AnswerText(
             numbers.ungrouped(it.number) + it.symbol
         }
 
+    private fun divided(answer: Answer.Divided): ShownAnswer =
+        ShownAnswer(Kind.Combined, dividedText.write(answer), units = answer.units.map { it.unit.key() })
+
     private fun fromNow(answer: Answer.FromNow): ShownAnswer {
         val number = numbers.format(answer.amount.absolute(), Precision.Quantity)
         val sign = if (answer.amount.sign > 0) '+' else MINUS
@@ -83,6 +93,9 @@ internal class AnswerText(
         val node = if (answer.isDay) DateValue(time.toLocalDate(), nowhere) else Moment(time, answer.zone, nowhere)
         return printer.print(node, locale).text
     }
+
+    /** What a [unit] measures, and how large it is. Two ways to write a unit have the same one. */
+    private fun measureOf(unit: UnitExpression) = unit.dimension() to conversion.factorOf(unit)
 
     private fun precisionOf(unit: UnitExpression): Precision {
         val currency = unit.factors.filter { it.exponent > 0 }.map { it.unit }.find(::isCurrency)

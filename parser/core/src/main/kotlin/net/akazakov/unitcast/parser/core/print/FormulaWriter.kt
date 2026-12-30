@@ -131,9 +131,18 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
         text.append(" $ARROW ")
         when (val target = node.target) {
             is Target.Unit -> text.appendTarget(target.expression)
+
+            is Target.Units -> target.expressions.forEachIndexed { index, unit ->
+                if (index > 0) text.append(Operator.Add.sign)
+                text.appendTarget(unit)
+            }
+
             is Target.Zone -> text.append(target.zone)
+
             is Target.NumberBase -> text.append("${words.numberBase} ${target.radix}")
+
             Target.Percent -> text.append(words.percent)
+
             Target.Timestamp -> text.append(words.timestamp)
         }
     }

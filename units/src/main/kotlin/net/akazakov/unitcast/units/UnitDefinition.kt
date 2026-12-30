@@ -28,7 +28,12 @@ public class Average(
 )
 
 /** How answers write a unit after the number one and after other numbers: a symbol, or the full name. */
-public class UnitSymbol(public val one: String, public val many: String)
+public class UnitSymbol(
+    public val one: String,
+    public val many: String,
+    /** The sign that it has only after an amount of a larger unit, or `null`. Alone, the sign means something else. */
+    public val asPart: String? = null,
+)
 
 /** The size of a unit. An amount x of it is (x + [shift]) × [factor] base units. */
 public class Scale(

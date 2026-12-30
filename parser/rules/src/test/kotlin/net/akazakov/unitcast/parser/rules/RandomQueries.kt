@@ -116,10 +116,10 @@ internal class RandomQueries(private val random: Random) {
     private fun target(type: Type): String = when (type) {
         Type.Number -> pick("%", "base 7", "dozenal")
         Type.Percent -> "%"
-        Type.Stretch -> pick("in", "bloops")
-        Type.Lapse -> pick("zorklets", "1/zork")
-        Type.Worth -> "froblings"
-        Type.Rate -> pick("FRB/zorklet", "FRB per zork")
+        Type.Stretch -> pick("in", "bloops", "bloops + in", "blips bloops blorps")
+        Type.Lapse -> pick("zorklets", "1/zork", "zorks, zorklets and zorklings")
+        Type.Worth -> pick("froblings", "FRB froblings")
+        Type.Rate -> pick("FRB/zorklet", "FRB per zork", "FRB + froblings")
         Type.Moment -> pick("far away", "unix", "middle+05:30")
     }
 

@@ -15,6 +15,7 @@
 #        `open` = an angle without a written unit, as in a sine, can be in it; the first line with this mark is the usual
 #        one. `pi` = the one of them that pi counts.
 #        `log` = a logarithmic scale, whose amounts cannot be added.
+#        `sign:x` = what an answer in several units writes after a larger unit, where the form `&x` has this meaning.
 # forms: comma separated. `!x` = case-sensitive; `$x` = before or after the number; `<x` = only before it;
 #        `+x` = also takes the prefix words; `~x` = case-sensitive symbol that takes the prefix symbols;
 #        `%x` = like `~x`, and the symbols of the decimal prefixes can also mean the binary ones;
@@ -241,8 +242,8 @@ turn|turn|turns||1|2*pi|angle|
 radian|radian|radians|rad|1|1|si+angle+open+pi|~rad
 degree|degree|degrees|°|1|pi/180|angle+open|deg,°
 gradian|gradian|gradians|gon|1|pi/200|angle+open|gon,grad,grads
-arcminute|arcminute|arcminutes|arcmin|1|pi/10800|angle|arcmin
-arcsecond|arcsecond|arcseconds|arcsec|1|pi/648000|si+angle|arcsec
+arcminute|arcminute|arcminutes|arcmin|1|pi/10800|angle+sign:′|arcmin
+arcsecond|arcsecond|arcseconds|arcsec|1|pi/648000|si+angle+sign:″|arcsec
 +milliarcsecond|mas
 beat|beat|beats||1|1|cycle|
 # --- electricity

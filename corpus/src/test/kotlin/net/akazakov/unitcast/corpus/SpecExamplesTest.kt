@@ -21,6 +21,7 @@ class SpecExamplesTest {
         1000 days in months | 32.85 mo
         5 miles km | 8.04672 km
         50 CAD USD | 34.80 USD
+        176 cm to ft+in | 5 ft 9.29 in
         60 mph | 96.56 km/h · 52.14 kt · 26.8224 m/s · 88 ft/s
         5 km + 3 km | 8 km · 4.97 mi · …
         100 C | 212 °F · 373.15 K

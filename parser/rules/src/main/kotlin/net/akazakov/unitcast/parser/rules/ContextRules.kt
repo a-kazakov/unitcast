@@ -21,6 +21,7 @@ import net.akazakov.unitcast.parser.rules.per.PerRule
 import net.akazakov.unitcast.parser.rules.percent.PercentRule
 import net.akazakov.unitcast.parser.rules.relative.RelativeRule
 import net.akazakov.unitcast.parser.rules.than.ThanRule
+import net.akazakov.unitcast.parser.rules.unitlist.UnitListRule
 
 /** Every context rule of the parser, in registration order. The application passes it to the parser. */
 public val contextRules: List<ContextRule> =
@@ -36,6 +37,7 @@ public val contextRules: List<ContextRule> =
         ConversionRule,
         IntoRule,
         AdjacentTargetRule,
+        UnitListRule,
         ByRule,
         ThanRule,
         ChooseRule,

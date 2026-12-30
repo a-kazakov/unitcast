@@ -29,7 +29,7 @@ internal fun Node.writtenFactors(): List<UnitFactor> = when (this) {
 
     is Negate -> operand.writtenFactors()
 
-    is Convert -> (target as? Target.Unit)?.takeIf { !isNumber }?.expression?.factors.orEmpty()
+    is Convert -> target.takeIf { !isNumber }?.unit?.factors.orEmpty()
 
     is Binary -> when (operator) {
         // A plain number next to a ratio says nothing about units.

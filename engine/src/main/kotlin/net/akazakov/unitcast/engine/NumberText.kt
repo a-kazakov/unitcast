@@ -20,6 +20,9 @@ internal enum class Precision(
     Plain(digits = 10, exponentDigits = 10),
     Quantity(digits = 3, exponentDigits = 6),
 
+    /** What is left of a quantity after whole numbers of larger units: it needs no more places if it is small. */
+    Rest(digits = 3, exponentDigits = 6),
+
     /** Two places after the point, also if they are zeros. */
     Money(digits = 3, exponentDigits = 6),
 
@@ -60,6 +63,10 @@ internal class NumberText(private val locale: LocaleData) {
         return signOf(value) + text
     }
 
+    /** The positive number that [format] writes for a [value] of usual size. */
+    fun rounded(value: Fraction, precision: Precision): Fraction =
+        Fraction.of(rounded(value.toDecimal(WORKING_DIGITS), precision))
+
     /** The digits in base [radix], cut after some places if they do not end. */
     fun digits(value: Fraction, radix: Int): String {
         val size = value.absolute()
@@ -99,6 +106,7 @@ internal class NumberText(private val locale: LocaleData) {
             Precision.Money if number >= twoPlacesFrom -> cents
             Precision.Quantity if exact.precision() <= SHORT_DIGITS -> exact
             Precision.Quantity if number >= twoPlacesFrom -> cents.stripTrailingZeros()
+            Precision.Rest -> if (exact.precision() <= SHORT_DIGITS) exact else cents.stripTrailingZeros()
             else -> number.round(MathContext(precision.digits)).stripTrailingZeros()
         }
     }

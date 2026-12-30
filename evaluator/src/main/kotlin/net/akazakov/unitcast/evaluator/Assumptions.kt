@@ -113,7 +113,11 @@ private fun Node.per(divisor: UnitFactor): Node {
     }
 }
 
-private fun Target.withLength(): Target = if (this is Target.Unit) Target.Unit(expression.named { it.target }) else this
+private fun Target.withLength(): Target = when (this) {
+    is Target.Unit -> Target.Unit(expression.named { it.target })
+    is Target.Units -> Target.Units(expressions.map { unit -> unit.named { it.target } })
+    is Target.Zone, is Target.NumberBase, Target.Percent, Target.Timestamp -> this
+}
 
 private fun UnitExpression.named(name: (Average) -> CatalogUnit) =
     UnitExpression(factors.map { it.copy(unit = averageOf(it.unit)?.let(name) ?: it.unit) })

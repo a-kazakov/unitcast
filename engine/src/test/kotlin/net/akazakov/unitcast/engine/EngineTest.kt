@@ -69,6 +69,42 @@ class EngineTest {
     }
 
     @Test
+    fun `the units of a target count once each, in the query and in the answer`() {
+        val response = answered("5 ft to ft+in", Options(5, favourites = usesOf("yard")))
+        val answer = response.answers.single()
+
+        assertEquals(listOf("foot", "inch"), response.units)
+        assertEquals(listOf("foot", "inch"), answer.units)
+        assertEquals(Kind.Combined, answer.kind)
+        assertEquals("5 ft", answer.text)
+        assertFalse(response.convertsTo("yard"))
+    }
+
+    @Test
+    fun `the numbers of several units are written as in the locale`() {
+        val germany = LocaleData("DE", ',', '.', DateOrder.DayFirst)
+
+        assertEquals("5 ft 9,29 in", answer("176 cm to ft+in", locale = germany).main())
+        assertEquals("5.280 ft", answer("1 mile to ft+in", locale = germany).main())
+    }
+
+    @Test
+    fun `an answer in several units has full names if its symbols mean other units to the user`() {
+        val britain = LocaleData("GB", '.', ',', DateOrder.DayFirst)
+        val fluid = Options(1, favourites = usesOf("fluid-ounce"))
+        val query = "1.5 US gallons to US gallons + US pints"
+
+        assertEquals("1 gal 4 pt", answer(query).main())
+        assertEquals("1 US gallon + 4 US pints", answer(query, locale = britain).main())
+        assertEquals("−(1 US gallon + 4 US pints)", answer("-$query", locale = britain).main())
+        assertEquals("1 US gallon + 4 US pints", answer("1 US gallon + 4 US pints", locale = britain).line())
+        assertEquals("3.53 oz", answer("100 g to lb+oz").main())
+        assertEquals("3.53 ounces", answer("100 g to lb+oz", fluid).main())
+        assertEquals("3.53 ounces", answer("3.53 ounces", fluid).line())
+        assertEquals("2 lb 3.27 oz", answer("1000 g to lb+oz", fluid).main())
+    }
+
+    @Test
     fun `a target is the only answer`() {
         assertEquals(listOf("1.25 USD"), texts("1 EUR in usd"))
         assertEquals(listOf("8.04672 km"), texts("5 miles km"))
@@ -466,6 +502,8 @@ class EngineTest {
     private fun answered(text: String, options: Options = Options(5)) = answer(text, options) as Response.Answered
 
     private fun Response.main(): String = (this as Response.Answered).answers.first().text
+
+    private fun Response.line(): String = (this as Response.Answered).parsed.text
 
     private fun texts(text: String, now: Instant = defaultNow): List<String> =
         (answer(text, now = now) as Response.Answered).answers.map { it.text }
