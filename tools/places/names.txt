@@ -1,0 +1,344 @@
+# What GeoNames does not say about the names of places. Read by generate.mjs, which explains the sections.
+# A region is a country (ES), or a state for the countries whose states tell towns apart (US-ME).
+
+[aliases]
+# other name = town or state, region
+CA = California, US
+TX = Texas, US
+FL = Florida, US
+NJ = New Jersey, US
+NYC = New York, US-NY
+NY = New York, US-NY
+LA = Los Angeles, US-CA
+SF = San Francisco, US-CA
+San Fran = San Francisco, US-CA
+DC = Washington, US-DC
+Washington DC = Washington, US-DC
+Philly = Philadelphia, US-PA
+Vegas = Las Vegas, US-NV
+NOLA = New Orleans, US-LA
+SLC = Salt Lake City, US-UT
+KL = Kuala Lumpur, MY
+JB = Johor Bahru, MY
+HCMC = Ho Chi Minh City, VN
+Saigon = Ho Chi Minh City, VN
+Bombay = Mumbai, IN
+Calcutta = Kolkata, IN
+Madras = Chennai, IN
+Bangalore = Bengaluru, IN
+Poona = Pune, IN
+Baroda = Vadodara, IN
+Trivandrum = Thiruvananthapuram, IN
+Cochin = Kochi, IN
+Mysore = Mysuru, IN
+Peking = Beijing, CN
+Canton = Guangzhou, CN
+Rangoon = Yangon, MM
+Leningrad = Saint Petersburg, RU
+Constantinople = Istanbul, TR
+Kharkov = Kharkiv, UA
+Lvov = Lviv, UA
+Odessa = Odesa, UA
+Joburg = Johannesburg, ZA
+CDMX = Mexico City, MX
+HK = Hong Kong, HK
+Fez = Fes, MA
+Danang = Da Nang, VN
+Dalat = Da Lat, VN
+Cebu = Cebu City, PH
+Jogja = Yogyakarta, ID
+Cluj = Cluj-Napoca, RO
+Dunkirk = Dunkerque, FR
+Mantua = Mantova, IT
+St Gallen = Sankt Gallen, CH
+Noosa = Noosa Heads, AU
+Buzios = Armação dos Búzios, BR
+Leon = León de los Aldama, MX
+Rio = Rio de Janeiro, BR
+Cabo = Cabo San Lucas, MX
+Frankfurt = Frankfurt am Main, DE
+Newcastle = Newcastle upon Tyne, GB
+Hull = Kingston upon Hull, GB
+Monte Carlo = Monaco, MC
+Petra = Wadi Musa, JO
+San Remo = Sanremo, IT
+Panaji = Panjim, IN
+Bruges = Brugge, BE
+Seville = Sevilla, ES
+Bariloche = San Carlos de Bariloche, AR
+Chamonix = Chamonix-Mont-Blanc, FR
+Kona = Kailua-Kona, US-HI
+
+[regions]
+# island, region or village that is not a town of GeoNames = time zone, country
+Silicon Valley = America/Los_Angeles, US
+Bay Area = America/Los_Angeles, US
+Lake Tahoe = America/Los_Angeles, US
+Tahoe = America/Los_Angeles, US
+Big Sur = America/Los_Angeles, US
+Death Valley = America/Los_Angeles, US
+Joshua Tree = America/Los_Angeles, US
+Napa Valley = America/Los_Angeles, US
+Yosemite = America/Los_Angeles, US
+Yellowstone = America/Denver, US
+Grand Canyon = America/Phoenix, US
+Long Island = America/New_York, US
+Cape Cod = America/New_York, US
+Nantucket = America/New_York, US
+Martha's Vineyard = America/New_York, US
+New England = America/New_York, US
+Hamptons = America/New_York, US
+Wall Street = America/New_York, US
+Big Island = Pacific/Honolulu, US
+Waikiki = Pacific/Honolulu, US
+Maui = Pacific/Honolulu, US
+Oahu = Pacific/Honolulu, US
+Kauai = Pacific/Honolulu, US
+Galapagos = Pacific/Galapagos, EC
+Antigua = America/Antigua, AG
+Grand Cayman = America/Cayman, KY
+Virgin Islands = America/St_Thomas, VI
+Roatan = America/Tegucigalpa, HN
+Riviera Maya = America/Cancun, MX
+Machu Picchu = America/Lima, PE
+Fernando de Noronha = America/Noronha, BR
+Iguazu = America/Argentina/Cordoba, AR
+Isle of Skye = Europe/London, GB
+Lake District = Europe/London, GB
+Greenwich = GMT, GB
+Cornwall = Europe/London, GB
+Isle of Wight = Europe/London, GB
+Corsica = Europe/Paris, FR
+Normandy = Europe/Paris, FR
+Brittany = Europe/Paris, FR
+Provence = Europe/Paris, FR
+Bavaria = Europe/Berlin, DE
+Tuscany = Europe/Rome, IT
+Lake Como = Europe/Rome, IT
+Cinque Terre = Europe/Rome, IT
+Black Forest = Europe/Berlin, DE
+Tyrol = Europe/Vienna, AT
+Lofoten = Europe/Oslo, NO
+Sicily = Europe/Rome, IT
+Sardinia = Europe/Rome, IT
+Capri = Europe/Rome, IT
+Catalonia = Europe/Madrid, ES
+Andalusia = Europe/Madrid, ES
+Basque Country = Europe/Madrid, ES
+Mallorca = Europe/Madrid, ES
+Majorca = Europe/Madrid, ES
+Menorca = Europe/Madrid, ES
+Ibiza = Europe/Madrid, ES
+Canary Islands = Atlantic/Canary, ES
+Tenerife = Atlantic/Canary, ES
+Gran Canaria = Atlantic/Canary, ES
+Lanzarote = Atlantic/Canary, ES
+Fuerteventura = Atlantic/Canary, ES
+Algarve = Europe/Lisbon, PT
+Madeira = Atlantic/Madeira, PT
+Azores = Atlantic/Azores, PT
+Crete = Europe/Athens, GR
+Kos = Europe/Athens, GR
+Naxos = Europe/Athens, GR
+Paros = Europe/Athens, GR
+Zakynthos = Europe/Athens, GR
+Kefalonia = Europe/Athens, GR
+Corfu = Europe/Athens, GR
+Rhodes = Europe/Athens, GR
+Santorini = Europe/Athens, GR
+Mykonos = Europe/Athens, GR
+Lapland = Europe/Helsinki, FI
+Svalbard = Arctic/Longyearbyen, SJ
+Cappadocia = Europe/Istanbul, TR
+Djerba = Africa/Tunis, TN
+Kilimanjaro = Africa/Dar_es_Salaam, TZ
+Serengeti = Africa/Dar_es_Salaam, TZ
+Masai Mara = Africa/Nairobi, KE
+Dead Sea = Asia/Jerusalem, IL
+Lake Baikal = Asia/Irkutsk, RU
+Zanzibar = Africa/Dar_es_Salaam, TZ
+Kurdistan = Asia/Baghdad, IQ
+Ladakh = Asia/Kolkata, IN
+Goa = Asia/Kolkata, IN
+Kerala = Asia/Kolkata, IN
+Punjab = Asia/Kolkata, IN
+Kashmir = Asia/Kolkata, IN
+Tibet = Asia/Shanghai, CN
+Hainan = Asia/Shanghai, CN
+Hokkaido = Asia/Tokyo, JP
+Okinawa = Asia/Tokyo, JP
+Jeju = Asia/Seoul, KR
+Phuket = Asia/Bangkok, TH
+Krabi = Asia/Bangkok, TH
+Koh Tao = Asia/Bangkok, TH
+Koh Chang = Asia/Bangkok, TH
+Ko Samui = Asia/Bangkok, TH
+Koh Samui = Asia/Bangkok, TH
+Koh Phangan = Asia/Bangkok, TH
+Koh Phi Phi = Asia/Bangkok, TH
+Ha Long Bay = Asia/Ho_Chi_Minh, VN
+Halong Bay = Asia/Ho_Chi_Minh, VN
+Mui Ne = Asia/Ho_Chi_Minh, VN
+Phu Quoc = Asia/Ho_Chi_Minh, VN
+Penang = Asia/Kuala_Lumpur, MY
+Langkawi = Asia/Kuala_Lumpur, MY
+Sabah = Asia/Kuching, MY
+Sarawak = Asia/Kuching, MY
+Bagan = Asia/Yangon, MM
+Ella = Asia/Colombo, LK
+Hallstatt = Europe/Vienna, AT
+Seminyak = Asia/Makassar, ID
+Bali = Asia/Makassar, ID
+Canggu = Asia/Makassar, ID
+Gili Islands = Asia/Makassar, ID
+Lombok = Asia/Makassar, ID
+Java = Asia/Jakarta, ID
+Sumatra = Asia/Jakarta, ID
+Siargao = Asia/Manila, PH
+El Nido = Asia/Manila, PH
+Boracay = Asia/Manila, PH
+Palawan = Asia/Manila, PH
+Uluru = Australia/Darwin, AU
+Ayers Rock = Australia/Darwin, AU
+Great Barrier Reef = Australia/Brisbane, AU
+Whitsundays = Australia/Brisbane, AU
+Milford Sound = Pacific/Auckland, NZ
+Rarotonga = Pacific/Rarotonga, CK
+Tahiti = Pacific/Tahiti, PF
+Bora Bora = Pacific/Tahiti, PF
+
+[destinations]
+# region: towns with fewer than 100,000 people
+US-AK: Fairbanks
+US-AZ: Flagstaff, Sedona
+US-CA: Beverly Hills, Carmel-by-the-Sea, Culver City, Cupertino, Half Moon Bay, La Jolla, Laguna Beach, Los Gatos, Malibu, Mammoth Lakes, Menlo Park, Monterey, Mountain View, Napa, Newport Beach, Palm Springs, Palo Alto, Paso Robles, Pleasanton, Redwood City, San Luis Obispo, San Mateo, Santa Barbara, Santa Cruz, Santa Monica, Saratoga, Sausalito, South Lake Tahoe, Truckee, Walnut Creek, West Hollywood
+US-CO: Aspen, Breckenridge, Steamboat Springs, Telluride, Vail
+US-DE: Wilmington
+US-FL: Daytona Beach, Fort Myers, Key Largo, Key West, Miami Beach, Naples
+US-HI: Hilo, Kahului, Kailua-Kona, Lahaina
+US-MA: Provincetown, Salem
+US-ME: Bangor, Bar Harbor, Portland
+US-MT: Big Sky, Bozeman, Missoula
+US-NC: Asheville
+US-NH: Portsmouth
+US-NJ: Atlantic City, Hoboken, Princeton
+US-NM: Los Alamos, Roswell, Taos
+US-NY: Ithaca, Lake Placid, Niagara Falls, White Plains
+US-RI: Newport
+US-SC: Hilton Head Island, Myrtle Beach
+US-TX: Galveston
+US-UT: Moab, Park City
+US-VA: Reston, Williamsburg
+US-VT: Burlington
+US-WA: Bellingham, Bothell, Issaquah, Kirkland, Redmond
+US-WY: Jackson
+CA-01: Banff, Jasper
+CA-02: Tofino, Whistler
+CA-08: Niagara Falls
+MX: Cabo San Lucas, Cozumel, Guanajuato, Playa del Carmen, Puerto Escondido, San Miguel de Allende, Sayulita, Tulum
+JM: Montego Bay, Negril, Ocho Rios
+DO: Punta Cana
+CU: Varadero
+AR: El Calafate, Ushuaia
+CL: Puerto Natales, San Pedro de Atacama
+UY: Punta del Este
+BR: Armação dos Búzios, Paraty
+GB: Bath, Canterbury, Durham, Fort William, Inverness, Salisbury, St Andrews, Stirling, Stratford-upon-Avon, Winchester, Windsor
+IE: Galway, Kilkenny, Killarney
+FR: Annecy, Antibes, Arles, Avignon, Biarritz, Calais, Cannes, Carcassonne, Chamonix-Mont-Blanc, Colmar, Courchevel, Dunkerque, La Rochelle, Lourdes, Megève, Saint-Tropez, Val-d'Isère, Versailles
+MC: Monte-Carlo
+CH: Davos, Grindelwald, Gstaad, Interlaken, Lucerne, Lugano, Montreux, Sankt Gallen, Schwyz, St. Moritz, Verbier, Zermatt, Zug
+AT: Kitzbühel
+DE: Baden-Baden, Bamberg, Garmisch-Partenkirchen, Rothenburg ob der Tauber, Tübingen
+IT: Amalfi, Assisi, Como, Cortina d'Ampezzo, Lecce, Lucca, Mantova, Matera, Pisa, Positano, Ravenna, Sanremo, Siena, Sorrento, Taormina, Treviso, Venice
+ES: Benidorm, Girona, Nerja, Ronda, Santiago de Compostela, Segovia, Sitges, Tarifa, Toledo
+PT: Aveiro, Cascais, Faro, Funchal, Lagos, Ponta Delgada, Sintra, Évora
+CZ: Český Krumlov, Karlovy Vary, Kutná Hora
+PL: Sopot, Zakopane
+HR: Dubrovnik, Hvar, Pula, Rovinj, Zadar
+ME: Budva, Kotor
+SI: Bled
+TR: Bodrum, Fethiye, Göreme, Kuşadası, Marmaris, Side, Çeşme
+NO: Lillehammer, Tromsø, Ålesund
+SE: Kiruna, Visby
+FI: Rovaniemi
+IS: Akureyri, Keflavík
+EG: Dahab, Luxor, Sharm el-Sheikh
+MA: Chefchaouen, Essaouira
+JO: Wadi Musa
+IL: Eilat, Nazareth
+ZA: Stellenbosch
+ZW: Victoria Falls
+ZM: Livingstone
+IN: Darjeeling, Dharamsala, Leh, Manali, Panjim, Pushkar, Rishikesh
+LK: Galle, Kandy
+BT: Paro
+LA: Luang Prabang, Vang Vieng
+VN: Hoi An, Sa Pa
+KH: Kampot, Siem Reap, Sihanoukville
+TH: Chiang Rai, Hua Hin, Pai, Pattaya
+ID: Kuta, Sanur, Ubud
+JP: Hakone, Ishigaki, Karuizawa, Nikko
+CN: Yangshuo, Lijiang
+AU: Alice Springs, Byron Bay, Fremantle, Launceston, Margaret River, Noosa Heads, Port Douglas
+NZ: Napier, Nelson, Queenstown, Rotorua, Wanaka
+FJ: Nadi
+US-CT: Greenwich
+US-ID: Coeur d'Alene, Ketchum
+US-MD: Bethesda
+US-MN: Duluth
+US-MO: Branson
+US-OR: Beaverton, Bend
+US-TN: Gatlinburg
+GT: Antigua Guatemala
+NL: Delft
+GR: Chania
+MK: Ohrid
+PS: Bethlehem
+NA: Swakopmund
+
+[first]
+# towns that a name means although there is a larger one, or an island or a state, with that name
+Santa Cruz, US-CA
+Newcastle, GB-ENG
+San Juan, PR
+Valencia, ES
+Quebec, CA-10
+Athlone, IE
+Cadiz, ES
+Frankfort, US-KY
+Gloucester, GB-ENG
+Jasper, CA-01
+Killarney, IE
+Los Alamos, US-NM
+Motherwell, GB-SCT
+Orleans, FR
+Queenstown, NZ
+San Mateo, US-CA
+Santa Clara, US-CA
+Santa Fe, US-NM
+Santa Rosa, US-CA
+St Andrews, GB-SCT
+Stanley, FK
+
+[states]
+# Abbreviations that GeoNames does not have. The two letters of the states of the US come from there.
+CA: 01 AB, 02 BC, 03 MB, 04 NB, 05 NL, 07 NS, 08 ON, 09 PE PEI, 10 QC, 11 SK, 12 YT, 13 NT NWT, 14 NU
+AU: 01 ACT, 02 NSW, 03 NT, 04 QLD, 05 SA, 06 TAS, 07 VIC, 08 WA
+
+[shown]
+# state = the name that tells it apart from a town with another time
+US-WA = Washington State
+
+[zones]
+# What the app calls a time zone with several states. The others have the name of their city.
+America/Los_Angeles = Pacific
+America/Denver = Mountain
+America/Chicago = US Central
+America/New_York = Eastern
+
+[links]
+# New names of time zones, which old versions of Android do not know, and the old names, which all versions know.
+Europe/Kyiv = Europe/Kiev
+America/Nuuk = America/Godthab
+Pacific/Kanton = Pacific/Enderbury

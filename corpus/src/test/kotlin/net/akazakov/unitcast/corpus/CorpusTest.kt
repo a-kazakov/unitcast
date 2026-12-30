@@ -49,7 +49,7 @@ class CorpusTest {
         )
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(listOf(2920, 2831, 88), listOf(rows.size, checked.size, deferred.size))
+        assertEquals(listOf(3007, 2918, 88), listOf(rows.size, checked.size, deferred.size))
     }
 
     @Test
@@ -68,7 +68,7 @@ class CorpusTest {
         }
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(2261, trees.size)
+        assertEquals(2342, trees.size)
     }
 
     @Test

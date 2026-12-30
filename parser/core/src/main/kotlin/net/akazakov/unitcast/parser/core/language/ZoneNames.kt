@@ -5,10 +5,10 @@ import java.time.ZoneId
 
 /** Names of places and time zones. */
 public interface ZoneNames {
-    /** Every phrase that [find] knows, in lower case. */
-    public val phrases: Set<String>
+    /** Whether more words have to follow for [phrase] to be a name that [find] knows. */
+    public fun isBeginning(phrase: String): Boolean
 
-    /** The zone that a [phrase] in any case names. The result has the name that [nameOf] gives. */
+    /** The zone that a [phrase] in any case names, with the name for the parsed line, which means the same clock. */
     public fun find(phrase: String): NamedZone?
 
     /** The [zone], which may be a fixed offset, with the name for the parsed line. The parser has to understand it. */

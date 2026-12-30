@@ -14,7 +14,7 @@ internal const val MAX_PHRASE_TOKENS = 7
 internal class Lexicon(private val catalog: UnitCatalog, private val language: LanguagePack) {
     private val uses: Map<String, List<WordUse>> = wordUses(language)
     private val phraseBeginnings: Set<String> =
-        (catalog.phrases + uses.keys + language.zones.phrases).flatMapTo(HashSet(), ::beginnings)
+        (catalog.phrases + uses.keys).flatMapTo(HashSet(), ::beginnings)
     private val abbreviations: Set<String> = (catalog.phrases + uses.keys).filterTo(HashSet()) { it.endsWith(DOT) }
 
     fun usesOf(key: String): List<WordUse> =
@@ -34,7 +34,7 @@ internal class Lexicon(private val catalog: UnitCatalog, private val language: L
     fun isAbbreviation(key: String): Boolean = key.lowercase() + DOT in abbreviations
 
     /** Whether more words have to follow for [key] to be a phrase. */
-    fun isBeginning(key: String): Boolean = key.lowercase() in phraseBeginnings
+    fun isBeginning(key: String): Boolean = key.lowercase() in phraseBeginnings || language.zones.isBeginning(key)
 
     private fun beginnings(phrase: String): List<String> =
         phrase.indices.filter { phrase[it] == ' ' }.map { phrase.substring(0, it) }

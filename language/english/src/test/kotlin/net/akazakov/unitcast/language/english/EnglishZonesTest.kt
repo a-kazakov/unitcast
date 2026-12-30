@@ -1,7 +1,9 @@
 package net.akazakov.unitcast.language.english
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.time.ZoneId
 import java.time.ZoneOffset
@@ -31,9 +33,37 @@ class EnglishZonesTest {
     }
 
     @Test
-    fun `every phrase names a zone`() {
-        assertEquals(emptyList<String>(), EnglishZones.phrases.filter { EnglishZones.find(it) == null })
-        assertEquals(emptyList<String>(), EnglishZones.phrases.filter { it != it.lowercase() })
+    fun `the parsed line shows the usual name of a place`() {
+        val shown = listOf("nyc", "SF", "dc", "KL", "bombay", "Torino", "saint petersburg", "Kiev", "mumbai")
+            .associateWith { EnglishZones.find(it)?.name }
+
+        assertEquals(
+            listOf("New York", "San Francisco", "Washington D.C.", "Kuala Lumpur", "India", "Turin") +
+                listOf("St. Petersburg", "Kyiv", "India"),
+            shown.values.toList(),
+        )
+    }
+
+    @Test
+    fun `a region after the name decides between places`() {
+        val shown = listOf("Portland", "Portland Oregon", "Portland Maine", "portland, me", "Portland, Maine, USA")
+            .map { EnglishZones.find(it)?.name }
+
+        assertEquals(listOf("Portland", "Portland", "Portland, Maine", "Portland, Maine", null), shown)
+    }
+
+    @Test
+    fun `a region with several zones shows which one it means`() {
+        assertEquals("US Central", EnglishZones.find("Texas")?.name)
+        assertEquals("Eastern", EnglishZones.find("Florida")?.name)
+        assertEquals("California", EnglishZones.find("California")?.name)
+        assertEquals("Ulaanbaatar", EnglishZones.find("Mongolia")?.name)
+    }
+
+    @Test
+    fun `the first words of a name are a beginning`() {
+        assertTrue(listOf("san", "Rio de", "New", "St.").all(EnglishZones::isBeginning))
+        assertFalse(listOf("seattle", "atlantis", "").any(EnglishZones::isBeginning))
     }
 
     @Test

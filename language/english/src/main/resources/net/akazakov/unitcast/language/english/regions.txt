@@ -1,0 +1,1003 @@
+ab|CA-01
+acre|BR-01
+act|AU-01
+ac|BR-01
+adygeya republic|RU-01
+afghanistan|AF
+ags|MX-01
+aguascalientes|MX-01
+agu|MX-01
+ak|US-AK
+alabama|US-AL
+alagoas|BR-02
+aland islands|AX
+aland|AX
+alaska|US-AK
+albania|AL
+alberta|CA-01
+alb|CA-01
+algeria|DZ
+altai krai|RU-04
+altai republic|RU-03
+altai|RU-03
+altay kray|RU-04
+altay republic|RU-03
+alta|CA-01
+al|BR-02
+al|US-AL
+amapa|BR-03
+amazonas|BR-04
+american samoa|AS
+amur oblast|RU-05
+am|BR-04
+andorra|AD
+angola|AO
+anguilla|AI
+antarctica|AQ
+antigua and barbuda|AG
+ap|BR-03
+arab republic of egypt|EG
+argentina|AR
+argentine republic|AR
+arizona|US-AZ
+ariz|US-AZ
+arkansas|US-AR
+arkhangelsk oblast|RU-06
+arkhangelskaya oblast|RU-06
+arkhangelskaya|RU-06
+armenia|AM
+aruba|AW
+arym|MK
+ar|US-AR
+astrakhan oblast|RU-07
+as|AS
+australian capital territory|AU-01
+australia|AU
+austria|AT
+azerbaijan|AZ
+az|US-AZ
+bahamas|BS
+bahia|BR-05
+bahrain|BH
+baja california sur|MX-03
+baja california|MX-02
+bangladesh|BD
+barbados|BB
+bashkortostan republic|RU-08
+ba|BR-05
+bcn|MX-02
+bcs|MX-03
+bc|CA-02
+bc|MX-02
+belarus|BY
+belgian congo|CD
+belgium|BE
+belgorod oblast|RU-09
+belize|BZ
+benin|BJ
+bermuda|BM
+bhutan|BT
+bohemia|CZ
+bolivarian republic of venezuela|VE
+bolivia plurinational state of|BO
+bolivia|BO
+bonaire sint eustatius and saba|BQ
+bonaire st eustatius and saba|BQ
+bosnia and herzegovina|BA
+botswana|BW
+bouvet island|BV
+brazil|BR
+britain|GB
+british columbia|CA-02
+british indian ocean territory|IO
+british virgin islands|VG
+brunei darussalam|BN
+brunei|BN
+bryansk oblast|RU-10
+bulgaria|BG
+burkina faso|BF
+burma|MM
+burundi|BI
+buryatiya republic|RU-11
+bvi|VG
+cabo verde|CV
+california republic|US-CA
+california|US-CA
+calif|US-CA
+cambodia|KH
+cameroon|CM
+campeche|MX-04
+camps|MX-04
+cam|MX-04
+canada|CA
+cape verde|CV
+caribbean netherlands|BQ
+cayman islands|KY
+ca|US-CA
+cdmx|MX-09
+ceara|BR-06
+central african republic|CF
+ce|BR-06
+chad|TD
+chechen republic|RU-12
+chechnya republic|RU-12
+chechnya|RU-12
+chelyabinsk oblast|RU-13
+chelyabinsk|RU-13
+chh|MX-06
+chiapas|MX-05
+chihuahua|MX-06
+chile|CL
+china|CN
+chinese taiwan|TW
+chis|MX-05
+chp|MX-05
+christmas island|CX
+chukotka autonomous okrug|RU-15
+chukotka|RU-15
+chuvash republic|RU-16
+chuvashiya republic|RU-16
+ch|MX-06
+cmx|MX-09
+coahuila|MX-07
+coah|MX-07
+coa|MX-07
+cocos islands|CC
+colima|MX-08
+colombia|CO
+colony of the falkland islands|FK
+colorado|US-CO
+col|MX-08
+commonwealth of dominica|DM
+commonwealth of kentucky|US-KY
+commonwealth of massachusetts|US-MA
+commonwealth of pennsylvania|US-PA
+commonwealth of puerto rico|PR
+commonwealth of virginia|US-VA
+comoros|KM
+congo brazzaville|CG
+congo kinshasa|CD
+congo republic|CG
+congo the democratic republic of|CD
+congo|CG
+connecticut|US-CT
+cook islands|CK
+costa rica|CR
+cote divoire|CI
+country of aruba|AW
+country of curacao|CW
+country of sint maarten|SX
+co|US-CO
+croatia|HR
+ct|US-CT
+cuba|CU
+curacao|CW
+cyprus|CY
+czech republic|CZ
+czechia|CZ
+dagestan republic|RU-17
+dagestan|RU-17
+dc|US-DC
+delaware|US-DE
+democratic cambodia|KH
+democratic federal macedonia|MK
+democratic kampuchea|KH
+democratic peoples republic of korea|KP
+democratic republic of congo|CD
+democratic republic of sao tome and principe|ST
+democratic republic of the congo|CD
+democratic republic of timor leste|TL
+denmark|DK
+de|US-DE
+df|BR-07
+dgo|MX-10
+district of columbia|US-DC
+djibouti|DJ
+dominican republic|DO
+dominica|DM
+dprk|KP
+dr congo|CD
+durango|MX-10
+dur|MX-10
+east timor|TL
+ecuador|EC
+egypt|EG
+el salvador|SV
+empire of iran|IR
+england|GB-ENG
+equatorial guinea|GQ
+eritrea|ER
+espirito santo|BR-08
+estado de bahia|BR-05
+estonia|EE
+eswatini|SZ
+es|BR-08
+ethiopia|ET
+falkland islands dependencies|GS
+falkland islands|FK
+faroe islands|FO
+federal democratic republic of ethiopia|ET
+federal democratic republic of nepal|NP
+federal district|BR-07
+federal islamic republic of the comoros|KM
+federal republic of germany|DE
+federal republic of somalia|SO
+federal republic of yugoslavia|CS
+federated states of micronesia|FM
+federative republic of brazil|BR
+fiji|FJ
+finland|FI
+fla|US-FL
+florida|US-FL
+fl|US-FL
+former yugoslav republic of macedonia|MK
+france|FR
+free and sovereign state of baja california|MX-02
+french guiana|GF
+french polynesia|PF
+french southern territories|TF
+fsm|FM
+fyrom|MK
+gabonese republic|GA
+gabon|GA
+gambia|GM
+ga|US-GA
+georgian soviet socialist republic|GE
+georgia|GE
+georgia|US-GA
+germany|DE
+ghana|GH
+gibraltar|GI
+goias|BR-29
+golden state|US-CA
+go|BR-29
+grand duchy of luxembourg|LU
+great britain|GB
+greece|GR
+greenland|GL
+grenada|GD
+gro|MX-12
+gto|MX-11
+guadeloupe|GP
+guam|GU
+guanajuato|MX-11
+guatemala|GT
+gua|MX-11
+guernsey|GG
+guerrero|MX-12
+guinea bissau|GW
+guinea|GN
+guyana|GY
+gu|GU
+haiti|HT
+hashemite kingdom of jordan|JO
+hawaii|US-HI
+heard and mcdonald islands|HM
+heard island and mcdonald islands|HM
+hellenic republic|GR
+hgo|MX-13
+hidalgo|MX-13
+hid|MX-13
+hi|US-HI
+holland|NL
+holy see|VA
+honduras|HN
+hong kong sar|HK
+hong kong special administrative region|HK
+hong kong|HK
+hungary|HU
+ia|US-IA
+iceland|IS
+idaho|US-ID
+id|US-ID
+illinois|US-IL
+il|US-IL
+independent state of samoa|WS
+indiana|US-IN
+india|IN
+indonesia|ID
+ingushetiya republic|RU-19
+in|US-IN
+iowa|US-IA
+iran islamic republic of|IR
+iran|IR
+iraq|IQ
+ireland|IE
+ire|IE
+irkutsk oblast|RU-20
+islamic republic of afghanistan|AF
+islamic republic of iran|IR
+islamic republic of mauritania|MR
+islamic republic of pakistan|PK
+islamic republic of the gambia|GM
+isle of man|IM
+israel|IL
+italian republic|IT
+italy|IT
+ivanovo oblast|RU-21
+ivory coast|CI
+jalisco|MX-14
+jal|MX-14
+jamaica|JM
+japan|JP
+jersey|JE
+jewish autonomous oblast|RU-89
+jordan|JO
+kabardino balkariya republic|RU-22
+kaliningrad oblast|RU-23
+kalmykiya republic|RU-24
+kaluga oblast|RU-25
+kamchatka krai|RU-92
+kamchatka|RU-92
+kansas|US-KS
+karachayevo cherkesiya republic|RU-27
+karelia|RU-28
+kareliya republic|RU-28
+kazakhstan|KZ
+kemerovo oblast kuzbass|RU-29
+kemerovo oblast|RU-29
+kentucky|US-KY
+kenya|KE
+khabarovsk krai|RU-30
+khabarovsk|RU-30
+khakasiya republic|RU-31
+khanty mansi yugra|RU-32
+khanty mansia|RU-32
+khmer republic|KH
+kingdom of bahrain|BH
+kingdom of belgium|BE
+kingdom of cambodia|KH
+kingdom of denmark|DK
+kingdom of hawaii|US-HI
+kingdom of libya|LY
+kingdom of morocco|MA
+kingdom of norway|NO
+kingdom of saudi arabia|SA
+kingdom of spain|ES
+kingdom of sweden|SE
+kingdom of thailand|TH
+kiribati|KI
+kirov oblast|RU-33
+komi republic|RU-34
+komi|RU-34
+korea republic of|KR
+kosovo|XK
+kostroma oblast|RU-37
+krasnodar krai|RU-38
+krasnoyarsk krai|RU-91
+ks|US-KS
+kurgan oblast|RU-40
+kursk oblast|RU-41
+kuwait|KW
+kuzbass|RU-29
+kyrgyz republic|KG
+kyrgyzstan|KG
+ky|US-KY
+lao peoples democratic republic|LA
+laos|LA
+latvia|LV
+la|US-LA
+lebanon|LB
+leningrad oblast|RU-42
+leningradskaya oblast|RU-42
+leningrad|RU-66
+lesotho|LS
+liberia|LR
+libyan arab jamahiriyah|LY
+libyan arab republic|LY
+libya|LY
+liechtenstein|LI
+lipetsk oblast|RU-43
+lithuanian soviet socialist republic|LT
+lithuania|LT
+louisiana|US-LA
+luxembourg|LU
+macao sar|MO
+macao|MO
+macau special administrative region|MO
+macau|MO
+macedonia the former yugoslav republic of|MK
+macedonia|MK
+madagascar|MG
+magadan oblast|RU-44
+maine|US-ME
+malawi|MW
+malaysia|MY
+maldives|MV
+mali|ML
+malta island|MT
+malta|MT
+manitoba|CA-03
+man|CA-03
+maranhao|BR-13
+mariy el republic|RU-45
+marshall islands|MH
+martinique|MQ
+maryland|US-MD
+massachusetts|US-MA
+mass|US-MA
+mato grosso do sul|BR-11
+mato grosso|BR-14
+mauritania|MR
+mauritius|MU
+mayotte|YT
+ma|BR-13
+ma|US-MA
+mb|CA-03
+md|US-MD
+mexican republic|MX
+mexico city|MX-09
+mexico|MX
+mexico|MX-15
+mex|MX-15
+me|US-ME
+mg|BR-15
+michigan|US-MI
+michoacan|MX-16
+mich|MX-16
+micronesia federated states of|FM
+micronesia|FM
+mic|MX-16
+minas gerais|BR-15
+minnesota|US-MN
+mississippi|US-MS
+missouri|US-MO
+mi|US-MI
+mn|US-MN
+moldova republic of|MD
+moldova|MD
+monaco|MC
+mongol peoples republic|MN
+mongolian peoples republic|MN
+mongolia|MN
+montana|US-MT
+montenegro|ME
+montserrat|MS
+mordoviya republic|RU-46
+morelos|MX-17
+moroccan sahara|EH
+morocco|MA
+mor|MX-17
+moscow oblast|RU-47
+moscow|RU-47
+moscow|RU-48
+moskovskaya oblast|RU-47
+mozambique|MZ
+mo|RU-47
+mo|US-MO
+mp|MP
+ms|BR-11
+ms|US-MS
+mt|BR-14
+mt|US-MT
+murmansk oblast|RU-49
+murmansk|RU-49
+myanmar|MM
+n ireland|GB-NIR
+namibia|NA
+nauru|NR
+nayarit|MX-18
+nay|MX-18
+nb|CA-04
+nc|US-NC
+nd|US-ND
+nebraska|US-NE
+nenets autonomous okrug|RU-50
+nenets|RU-50
+nepal|NP
+netherlands antilles|AN
+netherlands|NL
+nevada|US-NV
+new brunswick|CA-04
+new caledonia|NC
+new hampshire|US-NH
+new jersey|US-NJ
+new mexico|US-NM
+new south wales|AU-02
+new york state|US-NY
+new york|US-NY
+new zealand|NZ
+newfoundland and labrador|CA-05
+ne|US-NE
+nh|US-NH
+nicaragua|NI
+nigeria|NG
+niger|NE
+niue|NU
+nizhny novgorod oblast|RU-51
+nj|US-NJ
+nle|MX-19
+nl|CA-05
+nl|MX-19
+nm|US-NM
+norfolk island|NF
+north carolina|US-NC
+north dakota|US-ND
+north korea|KP
+north macedonia|MK
+north ossetia alania|RU-68
+northern ireland|GB-NIR
+northern mariana islands|MP
+northern rhodesia|ZM
+northern territory|AU-03
+northwest territories|CA-13
+norway|NO
+nova scotia|CA-07
+novgorod oblast|RU-52
+novosibirsk oblast|RU-53
+nsw|AU-02
+ns|CA-07
+nt|AU-03
+nt|CA-13
+nuevo leon|MX-19
+nunavut|CA-14
+nu|CA-14
+nvt|CA-14
+nv|US-NV
+nwt|CA-13
+ny|US-NY
+oaxaca|MX-20
+oax|MX-20
+occupied palestinian territory|PS
+ohio|US-OH
+oh|US-OH
+oklahoma|US-OK
+ok|US-OK
+oman|OM
+omsk oblast|RU-54
+ontario|CA-08
+ont|CA-08
+on|CA-08
+opt|PS
+oregon|US-OR
+orel oblast|RU-56
+orenburg oblast|RU-55
+oriental republic of uruguay|UY
+orlovshchina|RU-56
+oryol oblast|RU-56
+or|US-OR
+pakistan|PK
+palau|PW
+palestine|PS
+palestinian territories|PS
+palestinian territory|PS
+panama|PA
+papua new guinea|PG
+paraguay|PY
+paraiba|BR-17
+parana|BR-18
+para|BR-16
+pa|BR-16
+pa|US-PA
+pb|BR-17
+pei|CA-09
+pennsylvania|US-PA
+penza oblast|RU-57
+peoples democratic republic of algeria|DZ
+peoples republic of china|CN
+peoples republic of macedonia|MK
+perm krai|RU-90
+pernambuco|BR-30
+peru|PE
+petrograd|RU-66
+pe|BR-30
+pe|CA-09
+philippines|PH
+piaui|BR-20
+pitcairn islands|PN
+pitcairn|PN
+pi|BR-20
+plurinational state of bolivia|BO
+poland|PL
+portugal|PT
+portuguese republic|PT
+primorye|RU-59
+prince edward island|CA-09
+principality of andorra|AD
+principality of liechtenstein|LI
+principality of monaco|MC
+province of aland|AX
+pr|BR-18
+pr|PR
+pskov oblast|RU-60
+puebla|MX-21
+puerto rico|PR
+pue|MX-21
+q roo|MX-23
+qatar|QA
+qc|CA-10
+qld|AU-04
+qro|MX-22
+quebec|CA-10
+queensland|AU-04
+queretaro|MX-22
+que|CA-10
+que|MX-22
+quintana roo|MX-23
+republic of albania|AL
+republic of angola|AO
+republic of armenia|AM
+republic of austria|AT
+republic of azerbaijan|AZ
+republic of belarus|BY
+republic of benin|BJ
+republic of bolivia|BO
+republic of bulgaria|BG
+republic of burundi|BI
+republic of cabo verde|CV
+republic of cameroon|CM
+republic of cape verde|CV
+republic of chad|TD
+republic of chile|CL
+republic of colombia|CO
+republic of costa rica|CR
+republic of cote divoire|CI
+republic of croatia|HR
+republic of cuba|CU
+republic of cyprus|CY
+republic of djibouti|DJ
+republic of ecuador|EC
+republic of el salvador|SV
+republic of equatorial guinea|GQ
+republic of estonia|EE
+republic of finland|FI
+republic of guatemala|GT
+republic of guinea bissau|GW
+republic of guinea|GN
+republic of haiti|HT
+republic of hawaii|US-HI
+republic of honduras|HN
+republic of hungary|HU
+republic of iceland|IS
+republic of indonesia|ID
+republic of iraq|IQ
+republic of ireland|IE
+republic of italy|IT
+republic of karelia|RU-28
+republic of kazakhstan|KZ
+republic of korea|KR
+republic of kosovo|XK
+republic of latvia|LV
+republic of lebanon|LB
+republic of lithuania|LT
+republic of madagascar|MG
+republic of maldives|MV
+republic of malta|MT
+republic of mauritius|MU
+republic of moldova|MD
+republic of montenegro|ME
+republic of mozambique|MZ
+republic of naoero|NR
+republic of nauru|NR
+republic of nicaragua|NI
+republic of niger|NE
+republic of north macedonia|MK
+republic of panama|PA
+republic of paraguay|PY
+republic of peru|PE
+republic of poland|PL
+republic of rwanda|RW
+republic of senegal|SN
+republic of singapore|SG
+republic of slovenia|SI
+republic of south africa|ZA
+republic of south sudan|SS
+republic of suriname|SR
+republic of tajikistan|TJ
+republic of the comoros|KM
+republic of the congo|CG
+republic of the gambia|GM
+republic of the philippines|PH
+republic of the union of myanmar|MM
+republic of turkey|TR
+republic of turkiye|TR
+republic of tyva|RU-79
+republic of uzbekistan|UZ
+republic of vanuatu|VU
+republic of venezuela|VE
+republic of yemen|YE
+republic of zaire|CD
+republic of zambia|ZM
+reunion|RE
+rhode island and providence plantations|US-RI
+rhode island|US-RI
+rio de janeiro|BR-21
+rio grande do norte|BR-22
+rio grande do sul|BR-23
+ri|US-RI
+rj|BR-21
+rn|BR-22
+romania|RO
+rondonia|BR-24
+roo|MX-23
+roraima|BR-25
+rostov oblast|RU-61
+rostovskaya oblast|RU-61
+rostov|RU-61
+ro|BR-24
+rr|BR-25
+rsa|ZA
+rs|BR-23
+russian federation|RU
+russian socialist federative soviet republic|RU
+russian soviet federated socialist republic|RU
+russian soviet federative socialist republic|RU
+russia|RU
+rwanda|RW
+ryazan oblast|RU-62
+sadr|EH
+sakhalin oblast|RU-64
+sakha|RU-63
+samara oblast|RU-65
+samoa|WS
+san luis potosi|MX-24
+san marino|SM
+santa catarina|BR-26
+sao paulo|BR-27
+sao tome and principe|ST
+saratov oblast|RU-67
+saskatchewan|CA-11
+sask|CA-11
+saudi arabia|SA
+sa|AU-05
+scotland|GB-SCT
+sc|BR-26
+sc|US-SC
+sd|US-SD
+senegal|SN
+serbia and montenegro|CS
+serbia|RS
+sergipe|BR-28
+seychelles|SC
+se|BR-28
+sgssi|GS
+sierra leone|SL
+sinaloa|MX-25
+singapore|SG
+sint maarten|SX
+sin|MX-25
+sk|CA-11
+slovak republic|SK
+slovakia|SK
+slovenia|SI
+slp|MX-24
+smolensk oblast|RU-69
+smolenskaya oblast|RU-69
+socialist peoples libyan arab jamahiriya|LY
+socialist republic of macedonia|MK
+socialist republic of montenegro|ME
+socialist republic of vietnam|VN
+solomon islands|SB
+somalia|SO
+sonora|MX-26
+son|MX-26
+south africa|ZA
+south australia|AU-05
+south carolina|US-SC
+south dakota|US-SD
+south georgia and south sandwich islands|GS
+south georgia and the south sandwich islands|GS
+south korea|KR
+south sudan|SS
+southern rhodesia|ZW
+spain|ES
+spanish guinea|GQ
+spanish haiti|DO
+spanish sahara|EH
+spanish state|ES
+spanish western sahara|EH
+sp|BR-27
+sri lanka|LK
+st barthelemy|BL
+st barth|BL
+st barts|BL
+st helena|SH
+st kitts and nevis|KN
+st lucia|LC
+st martin collectivity|MF
+st martin|MF
+st petersburg|RU-66
+st pierre and miquelon|PM
+st vincent and grenadines|VC
+st vincent and the grenadines|VC
+state of alabama|US-AL
+state of alaska|US-AK
+state of arizona|US-AZ
+state of arkansas|US-AR
+state of california|US-CA
+state of colorado|US-CO
+state of connecticut|US-CT
+state of delaware|US-DE
+state of eritrea|ER
+state of florida|US-FL
+state of georgia|US-GA
+state of hawaii|US-HI
+state of idaho|US-ID
+state of illinois|US-IL
+state of indiana|US-IN
+state of iowa|US-IA
+state of israel|IL
+state of kansas|US-KS
+state of kuwait|KW
+state of libya|LY
+state of louisiana|US-LA
+state of maine|US-ME
+state of maryland|US-MD
+state of mexico|MX-15
+state of michigan|US-MI
+state of minnesota|US-MN
+state of mississippi|US-MS
+state of missouri|US-MO
+state of montana|US-MT
+state of nebraska|US-NE
+state of nevada|US-NV
+state of new hampshire|US-NH
+state of new jersey|US-NJ
+state of new mexico|US-NM
+state of new york|US-NY
+state of north carolina|US-NC
+state of north dakota|US-ND
+state of ohio|US-OH
+state of oklahoma|US-OK
+state of oregon|US-OR
+state of palestine|PS
+state of qatar|QA
+state of rhode island and providence plantations|US-RI
+state of south carolina|US-SC
+state of south dakota|US-SD
+state of tasmania|AU-06
+state of tennessee|US-TN
+state of texas|US-TX
+state of utah|US-UT
+state of vermont|US-VT
+state of victoria|AU-07
+state of washington|US-WA
+state of west virginia|US-WV
+state of western australia|AU-08
+state of wisconsin|US-WI
+state of wyoming|US-WY
+state union of serbia and montenegro|CS
+stavropol kray|RU-70
+sudan|SD
+sultanate of oman|OM
+suriname|SR
+svalbard and jan mayen|SJ
+sverdlovsk oblast|RU-71
+swaziland|SZ
+sweden|SE
+switzerland|CH
+syrian arab republic|SY
+syria|SY
+taaf|TF
+tabasco|MX-27
+tab|MX-27
+taiwan china|TW
+taiwan province prc|TW
+taiwan province|TW
+taiwan roc|TW
+taiwan|TW
+tajikistan|TJ
+tamaulipas|MX-28
+tambov oblast|RU-72
+tamps|MX-28
+tam|MX-28
+tanzania|TZ
+tasmania|AU-06
+tas|AU-06
+tatarstan republic|RU-73
+tennessee|US-TN
+territorial collectivity of st barthelemy|BL
+territory of new caledonia and dependencies|NC
+texas|US-TX
+thailand|TH
+the bahamas|BS
+the former yugoslav republic of macedonia|MK
+the gambia|GM
+the netherlands|NL
+the somali republic|SO
+timor leste|TL
+tlaxcala|MX-29
+tlax|MX-29
+tla|MX-29
+tn|US-TN
+tocantins|BR-31
+togolese republic|TG
+togo|TG
+tokelau|TK
+tomsk oblast|RU-75
+tonga|TO
+to|BR-31
+transbaikal territory|RU-93
+trinidad and tobago|TT
+tula oblast|RU-76
+tunisian republic|TN
+tunisia|TN
+turkey|TR
+turkiye|TR
+turkmenistan|TM
+turks and caicos islands|TC
+turks and caicos|TC
+tuvalu|TV
+tver oblast|RU-77
+tx|US-TX
+tyumen oblast|RU-78
+tyva republic|RU-79
+uae|AE
+udmurtiya republic|RU-80
+uganda|UG
+ukraine|UA
+uk|GB
+ulyanovsk oblast|RU-81
+ulyanovsk|RU-81
+union of burma|MM
+union of south africa|ZA
+union of the comoros|KM
+united arab emirates|AE
+united kingdom|GB
+united mexican states|MX
+united states minor outlying islands|UM
+united states of america|US
+united states of venezuela|VE
+united states|US
+uruguay|UY
+us virgin islands|VI
+usa|US
+usa|ZA
+us|US
+utah|US-UT
+ut|US-UT
+uzbekistan|UZ
+van diemens land|AU-06
+vanuatu|VU
+vatican city state|VA
+vatican city|VA
+vatican hill|VA
+vatican|VA
+va|US-VA
+venezuela bolivarian republic of|VE
+venezuela|VE
+veracruz|MX-30
+vermont|US-VT
+ver|MX-30
+victoria|AU-07
+vic|AU-07
+vietnam|VN
+virginia|US-VA
+vi|VI
+vladimir oblast|RU-83
+volgograd oblast|RU-84
+vologda oblast|RU-85
+voronezh oblast|RU-86
+vt|US-VT
+wales|GB-WLS
+wallis and futuna|WF
+washington state|US-WA
+washington|US-WA
+wash|US-WA
+wa|AU-08
+wa|US-WA
+west australia|AU-08
+west coast|AU-08
+west germany|DE
+west virginia|US-WV
+western australia|AU-08
+western sahara|EH
+western samoa|WS
+wisconsin|US-WI
+wi|US-WI
+wv|US-WV
+wyoming|US-WY
+wy|US-WY
+yamalo nenets autonomous okrug|RU-87
+yamalo nenets|RU-87
+yaroslavl oblast|RU-88
+yemen|YE
+yt|CA-12
+yucatan|MX-31
+yuc|MX-31
+yukon territory|CA-12
+yukon|CA-12
+zacatecas|MX-32
+zac|MX-32
+zambia|ZM
+zimbabwe|ZW
