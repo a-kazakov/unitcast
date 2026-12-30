@@ -1,0 +1,101 @@
+package net.akazakov.unitcast.parser.rules
+
+import net.akazakov.unitcast.parser.core.language.CalendarWords
+import net.akazakov.unitcast.parser.core.language.ConstantName
+import net.akazakov.unitcast.parser.core.language.FunctionName
+import net.akazakov.unitcast.parser.core.language.LanguagePack
+import net.akazakov.unitcast.parser.core.language.NumberSuffix
+import net.akazakov.unitcast.parser.core.language.NumberSyntax
+import net.akazakov.unitcast.parser.core.language.NumberWord
+import net.akazakov.unitcast.parser.core.language.NumberWordKind
+import net.akazakov.unitcast.parser.core.language.OperatorWord
+import net.akazakov.unitcast.parser.core.language.PowerWord
+import net.akazakov.unitcast.parser.core.language.PrintedWords
+import net.akazakov.unitcast.parser.core.language.RoleWord
+import net.akazakov.unitcast.parser.core.language.WordRole
+import net.akazakov.unitcast.parser.core.language.ZoneNames
+import net.akazakov.unitcast.parser.core.tree.Constant
+import net.akazakov.unitcast.parser.core.tree.MathFunction
+import net.akazakov.unitcast.parser.core.tree.NamedZone
+import net.akazakov.unitcast.parser.core.tree.Operator
+import java.math.BigDecimal
+import java.time.ZoneId
+import java.time.ZoneOffset
+
+private val monthNames =
+    listOf("Primo", "Dua", "Tria", "Kvara", "Kvina", "Sesa", "Sepa", "Okto", "Nauxa", "Deka", "Undeka", "Dudeka")
+
+/** A small language. Most words are the names of their roles, so that a test reads like its rule. */
+internal object InventedLanguage : LanguagePack {
+    private val sameAsRole =
+        listOf("per", "at", "for", "in", "to", "into", "percent", "of", "off", "on") +
+            listOf("by", "choose", "article", "each", "after", "before", "from", "ago", "until", "between") +
+            listOf("and", "decimal-mark", "base", "unix", "now", "today", "tomorrow", "yesterday", "this", "next") +
+            listOf("last", "noon", "midnight")
+
+    override val roles: List<RoleWord> =
+        sameAsRole.map { RoleWord(it, WordRole(it)) } +
+            listOf(
+                RoleWord("%", WordRole("percent")),
+                RoleWord("a", WordRole("article")),
+                RoleWord("dot", WordRole("decimal-mark")),
+                RoleWord("more than", WordRole("more-than")),
+                RoleWord("less than", WordRole("less-than")),
+                RoleWord("dozenal", WordRole("radix"), value = 12),
+                RoleWord("early", WordRole("before-noon")),
+                RoleWord("late", WordRole("after-noon")),
+                RoleWord("T", WordRole("iso-separator"), caseSensitive = true),
+                RoleWord("Z", WordRole("iso-utc"), caseSensitive = true),
+            )
+    override val operators: List<OperatorWord> = listOf(OperatorWord("multiplied", Operator.Multiply))
+    override val powerSuffixes: List<PowerWord> = listOf(PowerWord("squared", 2))
+    override val powerPrefixes: List<PowerWord> = listOf(PowerWord("cubic", 3))
+    override val functions: List<FunctionName> =
+        MathFunction.entries.map { FunctionName(it.name.map { char -> char.lowercase() }.joinToString(""), it) }
+    override val constants: List<ConstantName> =
+        listOf(ConstantName("pi", Constant.Pi), ConstantName("euler", Constant.E))
+    override val numberWords: List<NumberWord> =
+        listOf("nil", "unu", "du", "tri", "kvar", "kvin", "ses", "hept", "ok", "naux", "dek", "undek")
+            .mapIndexed { index, text -> NumberWord(text, index.toBigDecimal(), NumberWordKind.Unit) } +
+            listOf(
+                NumberWord("dudek", BigDecimal(20), NumberWordKind.Ten),
+                NumberWord("tridek", BigDecimal(30), NumberWordKind.Ten),
+                NumberWord("sento", BigDecimal(100), NumberWordKind.Hundred),
+                NumberWord("doz", BigDecimal(12), NumberWordKind.Dozen),
+                NumberWord("mylo", BigDecimal(1000), NumberWordKind.Scale),
+                NumberWord("milion", BigDecimal(1_000_000), NumberWordKind.Scale),
+                NumberWord("duono", BigDecimal(2), NumberWordKind.Fraction),
+                NumberWord("triono", BigDecimal(3), NumberWordKind.Fraction),
+            )
+    override val numberSuffixes: List<NumberSuffix> =
+        listOf(
+            NumberSuffix("k", BigDecimal(1000), needsUnitBefore = false),
+            NumberSuffix("M", BigDecimal(1_000_000), needsUnitBefore = true),
+        )
+    override val numberSyntax: NumberSyntax = NumberSyntax(listOf('e'), mapOf('x' to 16))
+    override val calendar: CalendarWords =
+        CalendarWords(
+            months = monthNames.withIndex().associate { (index, name) -> name.lowercase() to index + 1 },
+            weekdays = listOf("lun", "mard", "mer", "jov", "ven", "sab", "dim").withIndex()
+                .associate { (index, name) -> name to index + 1 },
+        )
+    override val zones: ZoneNames = InventedZones
+    override val ignoredEndings: Set<String> = setOf("=")
+    override val printed: PrintedWords = PrintedWords(monthNames, "early", "late", "%", "unix", "base")
+}
+
+/** Home is where the user lives, Away half an hour off the full, and Middle is universal time. */
+internal object InventedZones : ZoneNames {
+    val home: ZoneId = ZoneId.of("America/Los_Angeles")
+    val away: ZoneId = ZoneId.of("Asia/Kolkata")
+    private val names = mapOf("home" to home, "far away" to away, "middle" to ZoneId.of("UTC"))
+
+    override val phrases: Set<String> = names.keys
+
+    override fun find(phrase: String): NamedZone? = names[phrase.lowercase()]?.let(::nameOf)
+
+    override fun nameOf(zone: ZoneId): NamedZone {
+        val name = names.entries.firstOrNull { it.value == zone }?.key ?: "middle$zone"
+        return NamedZone(zone, if (zone == ZoneOffset.UTC) "middle+00:00" else name)
+    }
+}

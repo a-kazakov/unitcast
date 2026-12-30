@@ -1,0 +1,107 @@
+package net.akazakov.unitcast.parser.core
+
+import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
+import net.akazakov.unitcast.parser.core.language.LanguagePack
+import net.akazakov.unitcast.parser.core.rule.Algebra
+import net.akazakov.unitcast.parser.core.rule.ContextRule
+import net.akazakov.unitcast.parser.core.rule.MomentAlgebra
+import net.akazakov.unitcast.parser.core.rule.RuleContext
+import net.akazakov.unitcast.parser.core.search.Diagnosis
+import net.akazakov.unitcast.parser.core.search.FunctionCalls
+import net.akazakov.unitcast.parser.core.search.Limits
+import net.akazakov.unitcast.parser.core.search.ReadingIndex
+import net.akazakov.unitcast.parser.core.search.RuleParts
+import net.akazakov.unitcast.parser.core.search.Search
+import net.akazakov.unitcast.parser.core.search.SearchState
+import net.akazakov.unitcast.parser.core.search.TooComplexException
+import net.akazakov.unitcast.parser.core.search.UnitNameReader
+import net.akazakov.unitcast.parser.core.search.Verdict
+import net.akazakov.unitcast.parser.core.token.LexicalCheck
+import net.akazakov.unitcast.parser.core.token.Lexicon
+import net.akazakov.unitcast.parser.core.token.NumberSuffixes
+import net.akazakov.unitcast.parser.core.token.QueryWords
+import net.akazakov.unitcast.parser.core.token.TokenList
+import net.akazakov.unitcast.parser.core.token.Tokenizer
+import java.util.BitSet
+
+/**
+ * Finds out what a line of text says.
+ *
+ * The parser itself knows numbers, parentheses and arithmetic. Units come from the [catalog], words from the
+ * [language] and the meaning of the words that depend on their context from the [rules]. It does not
+ * calculate, and it depends on nothing but its arguments.
+ *
+ * Creating a parser builds indexes, so keep it. It is immutable and can be used by several threads.
+ *
+ * @throws IllegalArgumentException if two rules have the same identifier, or if a role of the language pack
+ *   has no rule or the other way round.
+ */
+public class QueryParser(
+    private val catalog: UnitCatalog,
+    private val language: LanguagePack,
+    rules: List<ContextRule>,
+) {
+    private val parts = RuleParts(rules)
+    private val lexicon = Lexicon(catalog, language)
+    private val tokenizer = Tokenizer(language.numberSyntax, language.ignoredEndings, lexicon::isFunctionName)
+    private val functions = FunctionCalls(catalog.angle)
+
+    init {
+        val identifiers = rules.map { it.id }
+        require(identifiers.distinct() == identifiers) { "rules with the same identifier: $identifiers" }
+        val spoken = language.roles.map { it.role }.toSet()
+        require(spoken == parts.roles) {
+            "roles without a rule: ${spoken - parts.roles}, roles without a word: ${parts.roles - spoken}"
+        }
+    }
+
+    public fun parse(query: Query): ParseResult {
+        val whole = Span(0, query.text.length)
+        val tokens = if (query.text.length > Limits.CHARACTERS) null else tokenizer.tokenize(query.text, query.locale)
+        return if (tokens == null || tokens.size > Limits.TOKENS) {
+            ParseResult.Failure(ParseError(Reason.TooComplex, whole))
+        } else {
+            parse(query, tokens)
+        }
+    }
+
+    private fun parse(query: Query, tokens: TokenList): ParseResult {
+        val words = QueryWords(tokens, lexicon, query.locale.region)
+        val suffixes = NumberSuffixes(language.numberSuffixes, tokens, words)
+        val error = LexicalCheck(lexicon, tokens, words, suffixes).error()
+        return if (error != null) ParseResult.Failure(error) else search(query, tokens, words, suffixes)
+    }
+
+    private fun search(query: Query, tokens: TokenList, words: QueryWords, suffixes: NumberSuffixes): ParseResult {
+        val readings = ReadingIndex()
+        val context = contextOf(query)
+
+        fun verdict(choices: List<ReadingChoice>): Verdict {
+            val state = SearchState(tokens, words, suffixes, context)
+            val names = UnitNameReader(tokens, words, readings, choices)
+            return Diagnosis(state, Search(state, names, parts, functions, query.locale.dateOrder)).verdict()
+        }
+        return try {
+            val verdict = verdict(query.choices)
+            val tree = verdict.tree
+            if (tree == null) {
+                ParseResult.Failure(checkNotNull(verdict.error))
+            } else {
+                // The user can take a choice back, so its word keeps the readings that it had before.
+                val spans = query.choices.map { it.span }.toSet()
+                val before = if (spans.isEmpty()) verdict.alive else readings.at(spans, verdict(emptyList()).alive)
+                val alive = BitSet().apply { or(verdict.alive) }.apply { or(before) }
+                ParseResult.Success(tree, readings.ambiguousWords(verdict.chosen, alive))
+            }
+        } catch (_: TooComplexException) {
+            ParseResult.Failure(ParseError(Reason.TooComplex, Span(0, query.text.length)))
+        }
+    }
+
+    private fun contextOf(query: Query): RuleContext {
+        val now = query.now.atZone(query.zone)
+        val here = language.zones.nameOf(query.zone)
+        val moments = MomentAlgebra(now, here, catalog.duration)
+        return RuleContext(now, here, Algebra(moments), moments, language)
+    }
+}

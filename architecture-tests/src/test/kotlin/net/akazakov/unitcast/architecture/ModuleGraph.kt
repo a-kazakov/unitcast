@@ -29,6 +29,8 @@ internal val modulePolicies: Map<String, ModulePolicy> =
     mapOf(
         ":parser:core" to ModulePolicy(),
         ":parser:rules" to ModulePolicy(projects = setOf(":parser:core")),
+        // Tests only: the check of real queries needs the rules and the words together.
+        ":corpus" to ModulePolicy(projects = setOf(":language:english", ":parser:core", ":parser:rules")),
         ":units" to ModulePolicy(projects = setOf(":parser:core")),
         ":language:english" to ModulePolicy(projects = setOf(":parser:core", ":units")),
         ":evaluator" to ModulePolicy(projects = setOf(":parser:core", ":units")),

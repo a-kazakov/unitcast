@@ -1,0 +1,57 @@
+package net.akazakov.unitcast.parser.core
+
+import net.akazakov.unitcast.parser.core.language.CalendarWords
+import net.akazakov.unitcast.parser.core.language.ConstantName
+import net.akazakov.unitcast.parser.core.language.FunctionName
+import net.akazakov.unitcast.parser.core.language.LanguagePack
+import net.akazakov.unitcast.parser.core.language.NumberSuffix
+import net.akazakov.unitcast.parser.core.language.NumberSyntax
+import net.akazakov.unitcast.parser.core.language.NumberWord
+import net.akazakov.unitcast.parser.core.language.OperatorWord
+import net.akazakov.unitcast.parser.core.language.PowerWord
+import net.akazakov.unitcast.parser.core.language.PrintedWords
+import net.akazakov.unitcast.parser.core.language.RoleWord
+import net.akazakov.unitcast.parser.core.language.ZoneNames
+import net.akazakov.unitcast.parser.core.tree.Constant
+import net.akazakov.unitcast.parser.core.tree.MathFunction
+import net.akazakov.unitcast.parser.core.tree.NamedZone
+import net.akazakov.unitcast.parser.core.tree.Operator
+import java.math.BigDecimal
+import java.time.ZoneId
+
+/** Words for arithmetic only, unless a test adds [roles]. */
+internal class TinyLanguage(override val roles: List<RoleWord> = emptyList()) : LanguagePack {
+    override val operators: List<OperatorWord> =
+        listOf(OperatorWord("plus", Operator.Add), OperatorWord("shared among", Operator.Divide))
+    override val powerSuffixes: List<PowerWord> = listOf(PowerWord("squared", 2))
+    override val powerPrefixes: List<PowerWord> = listOf(PowerWord("cubic", 3))
+    override val functions: List<FunctionName> =
+        listOf(
+            FunctionName("root", MathFunction.SquareRoot),
+            FunctionName("sine", MathFunction.Sine),
+            FunctionName("biggest", MathFunction.Maximum),
+            FunctionName("log2", MathFunction.BinaryLogarithm),
+            FunctionName("pick", MathFunction.Combinations),
+        )
+    override val constants: List<ConstantName> = listOf(ConstantName("pi", Constant.Pi))
+    override val numberWords: List<NumberWord> = emptyList()
+    override val numberSuffixes: List<NumberSuffix> =
+        listOf(
+            NumberSuffix("k", BigDecimal(1000), needsUnitBefore = false),
+            NumberSuffix("M", BigDecimal(1_000_000), needsUnitBefore = true),
+        )
+    override val numberSyntax: NumberSyntax = NumberSyntax(listOf('e', 'E'), mapOf('x' to 16, 'b' to 2))
+    override val calendar: CalendarWords = CalendarWords(emptyMap(), emptyMap())
+    override val zones: ZoneNames = NoZones
+    override val ignoredEndings: Set<String> = setOf("=", "?")
+    override val printed: PrintedWords =
+        PrintedWords(List(12) { "Moon${'a' + it}" }, "early", "late", "%", "stamp", "base")
+}
+
+private object NoZones : ZoneNames {
+    override val phrases: Set<String> = emptySet()
+
+    override fun find(phrase: String): NamedZone? = null
+
+    override fun nameOf(zone: ZoneId): NamedZone = NamedZone(zone, "here")
+}

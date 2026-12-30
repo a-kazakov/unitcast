@@ -1,0 +1,31 @@
+package net.akazakov.unitcast.parser.core.search
+
+import net.akazakov.unitcast.parser.core.language.WordRole
+import net.akazakov.unitcast.parser.core.rule.ContextRule
+import net.akazakov.unitcast.parser.core.rule.ConversionPart
+import net.akazakov.unitcast.parser.core.rule.InfixPart
+import net.akazakov.unitcast.parser.core.rule.Level
+import net.akazakov.unitcast.parser.core.rule.LiteralPart
+import net.akazakov.unitcast.parser.core.rule.PostfixLevel
+import net.akazakov.unitcast.parser.core.rule.PostfixPart
+import net.akazakov.unitcast.parser.core.rule.RulePart
+import net.akazakov.unitcast.parser.core.rule.SignPart
+import net.akazakov.unitcast.parser.core.rule.TargetPart
+import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
+import net.akazakov.unitcast.parser.core.tree.Operator
+
+/** The parts of all rules by the place where the search needs them, in the order of registration. */
+internal class RuleParts(rules: List<ContextRule>) {
+    private val parts: List<RulePart> = rules.flatMap { it.parts }
+
+    val infix: Map<Level, List<InfixPart>> = parts.filterIsInstance<InfixPart>().groupBy { it.level }
+    val signs: Map<Operator, List<SignPart>> = parts.filterIsInstance<SignPart>().groupBy { it.operator }
+    val postfix: Map<PostfixLevel, List<PostfixPart>> = parts.filterIsInstance<PostfixPart>().groupBy { it.level }
+    val literals: List<LiteralPart> = parts.filterIsInstance<LiteralPart>()
+    val unitJoins: List<UnitJoinPart> = parts.filterIsInstance<UnitJoinPart>()
+    val conversions: List<ConversionPart> = parts.filterIsInstance<ConversionPart>()
+    val targets: List<TargetPart> = parts.filterIsInstance<TargetPart>()
+
+    /** Every role that a rule listens to. */
+    val roles: Set<WordRole> = parts.flatMap { it.roles }.toSet()
+}

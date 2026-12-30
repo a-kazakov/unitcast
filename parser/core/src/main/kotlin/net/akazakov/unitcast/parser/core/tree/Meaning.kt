@@ -1,0 +1,87 @@
+package net.akazakov.unitcast.parser.core.tree
+
+import net.akazakov.unitcast.parser.core.Fraction
+
+/**
+ * Whether two trees say the same, whatever their spans and notation are.
+ *
+ * - Plain numbers are compared by value, so `1/2`, `0.5` and `1 - 0.5` are equal.
+ * - A product is a coefficient and a list of factors, however it is grouped.
+ * - The order of the terms of a sum matters, because adding calendar durations to a date is not commutative.
+ */
+public fun Node.hasSameMeaningAs(other: Node): Boolean = toForm() == other.toForm()
+
+/** A tree without spans, notation and grouping. */
+private sealed interface Form {
+    data class Number(val value: Fraction) : Form
+
+    data class Product(val coefficient: Fraction, val factors: List<Factor>) : Form
+
+    data class Measured(val magnitude: Form, val exponents: Map<String, Int>) : Form
+
+    /** An operation that is not simplified; [head] tells which. */
+    data class Composite(val head: Any, val parts: List<Form>) : Form
+
+    data class Fixed(val value: Any) : Form
+}
+
+private data class Factor(val form: Form, val isDivisor: Boolean)
+
+private enum class Head { Percent, Negate, Factorial, Timestamp }
+
+private fun Node.toForm(): Form {
+    val number = foldedOrNull()
+    return if (number != null) Form.Number(number) else toUnfoldedForm()
+}
+
+private fun Node.toUnfoldedForm(): Form = when (this) {
+    is NumberLiteral -> Form.Fixed(value)
+    is ConstantValue -> Form.Fixed(constant)
+    is Quantity -> Form.Measured(magnitude.toForm(), unit.toExponents())
+    is Percent -> Form.Composite(Head.Percent, listOf(magnitude.toForm()))
+    is Negate -> Form.Composite(Head.Negate, listOf(operand.toForm()))
+    is Factorial -> Form.Composite(Head.Factorial, listOf(operand.toForm()))
+    is Binary -> toUnfoldedForm(this)
+    is Call -> Form.Composite(function, arguments.map { it.toForm() })
+    is DateValue -> Form.Fixed(date)
+    is TimeOfDay -> Form.Fixed(time to zone?.id)
+    is Moment -> Form.Fixed(dateTime to zone.id)
+    is Timestamp -> Form.Composite(Head.Timestamp, listOf(seconds.toForm()))
+    is Convert -> Form.Composite(target.toKey(), listOf(value.toForm()))
+}
+
+private fun toUnfoldedForm(node: Binary): Form = when (node.operator) {
+    Operator.Multiply, Operator.Divide -> productOf(node)
+    else -> Form.Composite(node.operator, listOf(node.left.toForm(), node.right.toForm()))
+}
+
+private fun productOf(node: Binary): Form {
+    var coefficient = Fraction.One
+    val factors = mutableListOf<Factor>()
+
+    fun collect(part: Node, isDivisor: Boolean) {
+        val number = part.foldedOrNull()?.takeUnless { isDivisor && it.sign == 0 }
+        when {
+            number != null -> coefficient = if (isDivisor) coefficient / number else coefficient * number
+
+            part is Binary && (part.operator == Operator.Multiply || part.operator == Operator.Divide) -> {
+                collect(part.left, isDivisor)
+                collect(part.right, isDivisor != (part.operator == Operator.Divide))
+            }
+
+            else -> factors += Factor(part.toForm(), isDivisor)
+        }
+    }
+    collect(node, isDivisor = false)
+    return Form.Product(coefficient, factors)
+}
+
+private fun UnitExpression.toExponents(): Map<String, Int> =
+    factors.groupingBy { it.unit.id }.fold(0) { sum, factor -> sum + factor.exponent }.filterValues { it != 0 }
+
+private fun Target.toKey(): Any = when (this) {
+    is Target.Unit -> expression.toExponents()
+    is Target.Zone -> zone.id
+    is Target.NumberBase -> radix
+    Target.Percent, Target.Timestamp -> this
+}

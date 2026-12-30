@@ -1,0 +1,112 @@
+package net.akazakov.unitcast.parser.core.token
+
+import net.akazakov.unitcast.parser.core.LocaleData
+import net.akazakov.unitcast.parser.core.ParseError
+import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.TinyLanguage
+import net.akazakov.unitcast.parser.core.TinyWorld
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+
+class TokenizerTest {
+    private val language = TinyLanguage()
+    private val names = setOf("biggest", "log2")
+    private val tokenizer = Tokenizer(language.numberSyntax, language.ignoredEndings) { it in names }
+
+    @Test
+    fun `letters, digits and signs are separate tokens`() {
+        assertEquals("word(wum) number(5) word(qv) sign(/) word(q)", tokensOf("wum5qv/q"))
+        assertEquals("number(8) sign(-) number(3)", tokensOf("8-3"))
+        assertEquals("sign(#) sign(#) word(été)", tokensOf("## e\u0301te\u0301"))
+        assertEquals("", tokensOf("  "))
+    }
+
+    @Test
+    fun `signs with several encodings are written in one way`() {
+        assertEquals("sign(-) sign(-) sign(-) sign(*) sign(*) sign(/) sign(/) sign(→) sign(→)", tokensOf("−–-×·÷∕→->"))
+        assertEquals("word(µ)", tokensOf("\u00b5").replace("\u03bc", "µ"))
+    }
+
+    @Test
+    fun `raised digits are exponents and small fractions are numbers`() {
+        assertEquals("word(q) exponent(2)", tokensOf("q²"))
+        assertEquals("word(q) exponent(-12)", tokensOf("q⁻¹²"))
+        assertEquals("number(2) fraction(1/2)", tokensOf("2½"))
+    }
+
+    @Test
+    fun `spans and spaces are those of the text`() {
+        val tokens = tokenizer.tokenize("  12 wum\u00a0(3", TinyWorld.locale)
+
+        assertEquals(listOf(Span(2, 4), Span(5, 8), Span(9, 10), Span(10, 11)), List(tokens.size) { tokens[it].span })
+        assertEquals(listOf(true, true, true, false), List(tokens.size) { tokens[it].spaceBefore })
+        assertEquals(Span(11, 11), tokens[tokens.size].span)
+        assertEquals("12 wum (3", tokens.key(0, 4))
+    }
+
+    @Test
+    fun `numbers have groups, decimals, exponents and other bases`() {
+        assertEquals("number(1234567.5)", tokensOf("1,234,567.5"))
+        assertEquals("number(.5)", tokensOf(".5"))
+        assertEquals("number(3e-4)", tokensOf("3e-4"))
+        assertEquals("number(3) word(e)", tokensOf("3e"))
+        assertEquals("number(0xff) number(0b101)", tokensOf("0xFF 0b101").lowercase())
+    }
+
+    @Test
+    fun `a separator before something else does not belong to the number`() {
+        assertEquals("number(5) sign(,) word(q)", tokensOf("5, q"))
+        assertEquals("number(5.) word(q)", tokensOf("5. q"))
+    }
+
+    @Test
+    fun `the locale chooses the separators`() {
+        assertEquals("number(1234.5)", tokensOf("1.234,5", TinyWorld.commaLocale))
+        assertEquals("number(1.5) sign(;) number(2)", tokensOf("1,5; 2", TinyWorld.commaLocale))
+    }
+
+    @Test
+    fun `commas between arguments do not group digits`() {
+        assertEquals("word(biggest) sign(() number(1) sign(,) number(234) sign())", tokensOf("biggest(1,234)"))
+        assertEquals("word(log) number(2) sign(() number(1) sign(,) number(234)", tokensOf("log2(1,234"))
+        assertEquals("word(biggest) sign(() sign(() number(1234) sign())", tokensOf("biggest((1,234)"))
+        assertEquals("word(wum) sign(() number(1234) sign())", tokensOf("wum(1,234)"))
+    }
+
+    @Test
+    fun `digits that cannot be a number are found from the left`() {
+        assertEquals(Span(0, 4), invalidNumberIn("1,23 + 1.2.3"))
+        assertEquals(Span(2, 7), invalidNumberIn("+ 1.2.3"))
+        assertEquals(Span(0, 5), invalidNumberIn("0b102"))
+        assertEquals(Span(0, 2), invalidNumberIn("0x"))
+        assertEquals(Span(0, 10), invalidNumberIn("1e99999999"))
+        assertEquals(Span(1, 13), invalidNumberIn("q²²²²²²²²²²²²"))
+    }
+
+    @Test
+    fun `signs of a question at the end are ignored`() {
+        assertEquals("number(5)", tokensOf("5 = ?"))
+        assertEquals("sign(=) number(5)", tokensOf("= 5"))
+    }
+
+    private fun invalidNumberIn(text: String): Span? {
+        val error = tokenizer.tokenize(text, TinyWorld.locale).invalidNumber
+        assertEquals(error?.let { ParseError(Reason.InvalidNumber, it.span) }, error)
+        return error?.span
+    }
+
+    private fun tokensOf(text: String, locale: LocaleData = TinyWorld.locale): String {
+        val tokens = tokenizer.tokenize(text, locale)
+        return List(tokens.size) { index ->
+            when (val token = tokens[index]) {
+                is Token.Number -> "number(${token.digits})"
+                is Token.Word -> "word(${token.text})"
+                is Token.Symbol -> "sign(${token.text})"
+                is Token.Superscript -> "exponent(${token.exponent})"
+                is Token.VulgarFraction -> "fraction(${token.numerator}/${token.denominator})"
+                is Token.End -> "end"
+            }
+        }.joinToString(" ")
+    }
+}

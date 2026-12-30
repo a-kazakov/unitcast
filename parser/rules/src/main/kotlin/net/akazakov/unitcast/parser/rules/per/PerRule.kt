@@ -1,0 +1,62 @@
+package net.akazakov.unitcast.parser.rules.per
+
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.language.WordRole
+import net.akazakov.unitcast.parser.core.rule.ContextRule
+import net.akazakov.unitcast.parser.core.rule.InfixPart
+import net.akazakov.unitcast.parser.core.rule.Level
+import net.akazakov.unitcast.parser.core.rule.LiteralMatch
+import net.akazakov.unitcast.parser.core.rule.LiteralPart
+import net.akazakov.unitcast.parser.core.rule.LiteralScope
+import net.akazakov.unitcast.parser.core.rule.Operand
+import net.akazakov.unitcast.parser.core.rule.Outcome
+import net.akazakov.unitcast.parser.core.rule.RulePart
+import net.akazakov.unitcast.parser.core.rule.Trigger
+import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
+import net.akazakov.unitcast.parser.core.rule.WrittenUnit
+import java.math.BigDecimal
+
+/**
+ * The word `per`, role `per`.
+ *
+ * | Left | Right | Result |
+ * |---|---|---|
+ * | a unit | a unit | one unit, the left divided by the right |
+ * | a value whose text has the dimension of the right side in a denominator | a quantity | multiplied |
+ * | any other value | a quantity | divided |
+ * | nothing but a unit | a unit of the same dimension | one of the right, shown in the left |
+ *
+ * Only a *written* denominator is cancelled, not one that a unit implies. Moments, and a right side that is
+ * not a quantity, are incompatible.
+ */
+public object PerRule : ContextRule {
+    private val per = WordRole("per")
+
+    override val id: String = "per"
+
+    override val parts: List<RulePart> =
+        listOf(
+            UnitJoinPart(per),
+            InfixPart(Trigger.Word(per), Level.Product, right = Level.Phrase) { context, left, right ->
+                context.algebra.cancelOrDivide(left, right)
+            },
+            LiteralPart(setOf(per), ::readFactor),
+        )
+
+    /** Two units of one dimension with nothing before them ask how many of the first are in the second. */
+    private fun readFactor(scope: LiteralScope): List<LiteralMatch> = scope.unitNamesAt(scope.start).flatMap { shown ->
+        val word = scope.roleAt(shown.end, per)
+        word?.let { scope.unitsAt(it.end) }.orEmpty().mapNotNull { counted ->
+            val span = scope.span(scope.start, counted.end)
+            shown.toLiteral(counted) { target, unit -> convertOne(scope, unit, target, span) }
+        }
+    }
+
+    private fun convertOne(scope: LiteralScope, unit: WrittenUnit, target: WrittenUnit, span: Span): Outcome? {
+        val algebra = scope.context.algebra
+        val one = Operand.number(BigDecimal.ONE, unit.expression.factors.first().span)
+        return target.toTarget()?.takeIf { unit.type.dimension == target.type.dimension }?.let { shown ->
+            algebra.quantity(one, unit).then { algebra.convert(it, shown, span) }
+        }
+    }
+}

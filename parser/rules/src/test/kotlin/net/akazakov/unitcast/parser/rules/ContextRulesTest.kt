@@ -10,4 +10,11 @@ class ContextRulesTest {
 
         assertEquals(identifiers.distinct(), identifiers)
     }
+
+    @Test
+    fun `every rule has a package of its own`() {
+        val packages = contextRules.map { it.javaClass.packageName }
+
+        assertEquals(packages.distinct(), packages)
+    }
 }

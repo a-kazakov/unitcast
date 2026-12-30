@@ -1,0 +1,38 @@
+package net.akazakov.unitcast.parser.core.catalog
+
+import java.math.BigDecimal
+
+/** One meaning of a spelling: a product of powers of units, taken [count] times. */
+public data class UnitReading(
+    val factors: List<TemplateFactor>,
+    /**
+     * A number that is part of the word, like `dozen`, and that the parsed line writes out. It is a written
+     * number, not a conversion factor.
+     */
+    val count: BigDecimal = BigDecimal.ONE,
+) {
+    init {
+        require(factors.isNotEmpty()) { "a reading needs a unit" }
+    }
+
+    public constructor(unit: CatalogUnit) : this(listOf(TemplateFactor(unit, 1)))
+}
+
+/** A power of a [unit] in a [UnitReading]. */
+public data class TemplateFactor(val unit: CatalogUnit, val exponent: Int) {
+    init {
+        require(exponent != 0) { "$unit has the exponent zero" }
+    }
+}
+
+/** A way to write a [reading]. */
+public class UnitSpelling(
+    public val text: String,
+    public val reading: UnitReading,
+    /** `true` if another mix of upper and lower case is another word. */
+    public val caseSensitive: Boolean = false,
+    /** `true` if the word may stand directly before its number. */
+    public val writtenBefore: Boolean = false,
+    /** Regions where this spelling goes before the others. An empty set means no preference. */
+    public val regions: Set<String> = emptySet(),
+)

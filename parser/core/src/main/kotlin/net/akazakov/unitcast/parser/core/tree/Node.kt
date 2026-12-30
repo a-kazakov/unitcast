@@ -1,0 +1,94 @@
+package net.akazakov.unitcast.parser.core.tree
+
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
+import java.math.BigDecimal
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.LocalTime
+
+/**
+ * What a query says, without ambiguity. Nothing is evaluated: a division by zero is still a tree.
+ *
+ * A value that the query mentions once and uses twice, like the base of a percent change, appears twice
+ * with the same [span].
+ */
+public sealed class Node(parts: List<Node> = emptyList()) {
+    /** The part of the query that this node comes from. */
+    public abstract val span: Span
+
+    /** Number of nodes that the parsed line has to write for this one. */
+    internal val weight: Int = 1 + parts.sumOf { it.weight }
+
+    /** Number of nodes on the longest way down from this one. */
+    internal val height: Int = 1 + (parts.maxOfOrNull { it.height } ?: 0)
+}
+
+/** A plain number. */
+public data class NumberLiteral(
+    val value: BigDecimal,
+    /** The digits as written, with `.` as the decimal separator and without groups; `null` if there are none. */
+    val written: String?,
+    override val span: Span,
+) : Node()
+
+/** A mathematical constant. */
+public data class ConstantValue(val constant: Constant, override val span: Span) : Node()
+
+public enum class Constant { Pi, E }
+
+/** A [magnitude] of a [unit]. */
+public data class Quantity(val magnitude: Node, val unit: UnitExpression, override val span: Span) :
+    Node(
+        listOf(magnitude),
+    )
+
+/** A [magnitude] of hundredths. */
+public data class Percent(val magnitude: Node, override val span: Span) : Node(listOf(magnitude))
+
+public data class Negate(val operand: Node, override val span: Span) : Node(listOf(operand))
+
+public data class Factorial(val operand: Node, override val span: Span) : Node(listOf(operand))
+
+/** An arithmetic operation. The left side may be a moment, the right side may be a duration to add to it. */
+public data class Binary(val operator: Operator, val left: Node, val right: Node, override val span: Span) :
+    Node(
+        listOf(left, right),
+    )
+
+public enum class Operator { Add, Subtract, Multiply, Divide, Power }
+
+/** A function applied to one or more [arguments]. */
+public data class Call(val function: MathFunction, val arguments: List<Node>, override val span: Span) : Node(arguments)
+
+/** A calendar date. As a moment it is the start of the day in the zone of the user. */
+public data class DateValue(val date: LocalDate, override val span: Span) : Node()
+
+/**
+ * A time of day without a date.
+ *
+ * In a finished tree it only appears in the difference of two of them, and its [zone] is `null`. Everywhere
+ * else the parser has replaced it by a [Moment].
+ */
+public data class TimeOfDay(val time: LocalTime, val zone: NamedZone?, override val span: Span) : Node()
+
+/** The moment when the clocks of a [zone] show [dateTime]. A gap or an overlap of the clocks is not resolved here. */
+public data class Moment(val dateTime: LocalDateTime, val zone: NamedZone, override val span: Span) : Node()
+
+/** The moment that is a number of [seconds] after the Unix epoch. */
+public data class Timestamp(val seconds: Node, override val span: Span) : Node(listOf(seconds))
+
+/** A [value] that has to be shown in the form [target]. */
+public data class Convert(val value: Node, val target: Target, override val span: Span) : Node(listOf(value))
+
+/** A product of powers of units, in the order in which they are written. */
+public data class UnitExpression(val factors: List<UnitFactor>)
+
+/** A power of a [unit]. */
+public data class UnitFactor(
+    val unit: CatalogUnit,
+    /** Never zero; negative for a unit in the denominator. */
+    val exponent: Int,
+    /** The word that names the unit. One word can stand for several factors. */
+    val span: Span,
+)

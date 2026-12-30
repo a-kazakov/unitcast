@@ -1,0 +1,176 @@
+package net.akazakov.unitcast.parser.core.rule
+
+import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.tree.Binary
+import net.akazakov.unitcast.parser.core.tree.Convert
+import net.akazakov.unitcast.parser.core.tree.Negate
+import net.akazakov.unitcast.parser.core.tree.Node
+import net.akazakov.unitcast.parser.core.tree.NumberLiteral
+import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.Quantity
+import net.akazakov.unitcast.parser.core.tree.Target
+import net.akazakov.unitcast.parser.core.tree.Timestamp
+import net.akazakov.unitcast.parser.core.tree.foldedOrNull
+import java.math.BigDecimal
+
+/** An exponent of a quantity decides about its dimension, so it has to be a number of a reasonable length. */
+private const val MAX_EXPONENT_DIGITS = 1000
+
+/**
+ * The operations that rules and the grammar build trees with. Each one checks the types of its operands and
+ * rejects what has no meaning; none of them calculates.
+ */
+public class Algebra internal constructor(private val moments: MomentAlgebra) {
+    public fun add(left: Operand, right: Operand): Outcome = when {
+        left.type.isMoment || right.type.isMoment -> moments.add(left, right)
+        left.type.dimension != right.type.dimension -> incompatible
+        else -> accepted(Operator.Add, left, right, sumType(left, right))
+    }
+
+    public fun subtract(left: Operand, right: Operand): Outcome = when {
+        left.type.isMoment || right.type.isMoment -> moments.subtract(left, right)
+        left.type.dimension != right.type.dimension -> incompatible
+        else -> accepted(Operator.Subtract, left, right, sumType(left, right))
+    }
+
+    public fun multiply(left: Operand, right: Operand): Outcome = when {
+        left.type.isMoment || right.type.isMoment -> incompatible
+        else -> accepted(Operator.Multiply, left, right, productType(left.type, right.type))
+    }
+
+    public fun divide(left: Operand, right: Operand): Outcome = when {
+        left.type.isMoment || right.type.isMoment -> incompatible
+        else -> accepted(Operator.Divide, left, right, quotientType(left.type, right.type))
+    }
+
+    public fun power(base: Operand, exponent: Operand): Outcome {
+        val number = exponent.node.takeIf { exponent.type.isPlain }?.foldedOrNull(MAX_EXPONENT_DIGITS)
+        return when {
+            base.type.isMoment || !exponent.type.isPlain -> incompatible
+            base.type.isPlain -> accepted(Operator.Power, base, exponent, ValueType.Number)
+            number == null -> incompatible
+            else -> accepted(Operator.Power, base, exponent, base.type.power(number))
+        }
+    }
+
+    /** The opposite of an amount, with its [sign]. The sign of a quantity belongs to its magnitude. */
+    public fun negate(operand: Operand, sign: Span): Outcome {
+        val node = operand.node
+        val span = sign.union(node.span)
+        val negated = when {
+            node is Quantity -> node.copy(magnitude = node.magnitude.negated(sign), span = span)
+            node is Timestamp -> node.copy(seconds = node.seconds.negated(sign), span = span)
+            operand.type.isMoment -> null
+            else -> Negate(node, span)
+        }
+        return negated?.let { Outcome.Accepted(Operand(it, operand.type)) } ?: incompatible
+    }
+
+    /** A number of units. */
+    public fun quantity(magnitude: Operand, unit: WrittenUnit): Outcome {
+        val number = magnitude.node
+        val count = NumberLiteral(unit.count, written = null, span = unit.expression.factors.first().span)
+        val total = when {
+            unit.count.compareTo(BigDecimal.ONE) == 0 -> number
+            number is NumberLiteral -> number.copy(value = number.value * unit.count, written = null)
+            else -> Binary(Operator.Multiply, number, count, number.span)
+        }
+        val span = unit.expression.factors.fold(number.span) { covered, factor -> covered.union(factor.span) }
+        return Outcome.Accepted(Operand(Quantity(total, unit.expression, span), unit.type))
+    }
+
+    /**
+     * Shows a [value] in the form [target]. A dimension may also be converted into its inverse. The [span]
+     * covers the value and the words for the target.
+     */
+    public fun convert(value: Operand, target: Target, span: Span): Outcome = when (target) {
+        is Target.Unit -> {
+            val type = target.expression.valueType()
+            converted(Convert(value.node, target, span), value.type, type) {
+                !it.isMoment && (it.dimension == type.dimension || it.dimension == type.dimension.inverse())
+            }
+        }
+
+        is Target.Zone, Target.Timestamp -> moments.convert(value, target, span)
+
+        Target.Percent -> converted(Convert(value.node, target, span), value.type, ValueType.Percent) {
+            it.isPlain || (it.kind == ValueType.Kind.Quantity && it.dimension.isNone)
+        }
+
+        is Target.NumberBase -> converted(Convert(value.node, target, span), value.type, ValueType.Number) {
+            it.kind == ValueType.Kind.Number
+        }
+    }
+
+    /** Whether [divisor] matches a denominator that is written in the text of [value]. */
+    public fun cancels(value: Operand, divisor: Operand): Boolean =
+        divisor.type.kind == ValueType.Kind.Quantity && divisor.type.dimension in value.type.denominators
+
+    /** Multiplies if [divisor] cancels a written denominator of [value], and divides otherwise. */
+    public fun cancelOrDivide(value: Operand, divisor: Operand): Outcome = when {
+        value.type.isMoment || divisor.type.kind != ValueType.Kind.Quantity -> incompatible
+        cancels(value, divisor) -> multiply(value, divisor)
+        else -> divide(value, divisor)
+    }
+
+    /**
+     * The [base] increased or decreased by an [amount]. If only the amount is a percentage, it is a part of
+     * the base. The [operator] is an addition or a subtraction.
+     */
+    public fun change(base: Operand, amount: Operand, operator: Operator): Outcome {
+        require(operator == Operator.Add || operator == Operator.Subtract) { "$operator changes no value" }
+        val isPart = amount.type.kind == ValueType.Kind.Percent && base.type.kind != ValueType.Kind.Percent
+        return when {
+            base.type.isMoment || amount.type.isMoment -> incompatible
+
+            isPart -> {
+                val part = Binary(Operator.Multiply, amount.node, base.node, amount.node.span.union(base.node.span))
+                accepted(operator, base, Operand(part, base.type), base.type)
+            }
+
+            operator == Operator.Add -> add(base, amount)
+
+            else -> subtract(base, amount)
+        }
+    }
+}
+
+private inline fun converted(
+    conversion: Convert,
+    from: ValueType,
+    to: ValueType,
+    isPossible: (ValueType) -> Boolean,
+): Outcome = if (isPossible(from)) Outcome.Accepted(Operand(conversion, to)) else incompatible
+
+/** A number of hundredths keeps its type only among its kind. */
+private fun sumType(left: Operand, right: Operand): ValueType =
+    if (left.type.kind == ValueType.Kind.Percent) right.type else left.type
+
+private fun productType(left: ValueType, right: ValueType): ValueType = when {
+    left.isPlain && right.isPlain && !left.isRatio && !right.isRatio -> ValueType.Number
+
+    right.isPlain && !right.isRatio -> left
+
+    left.isPlain && !left.isRatio -> right
+
+    // A ratio only scales the other side, which stays the rate that its unit implies.
+    right.isRatio && left.impliedRate != null -> left
+
+    left.isRatio && right.impliedRate != null -> right
+
+    else -> left * right
+}
+
+private fun quotientType(left: ValueType, right: ValueType): ValueType = when {
+    right.isPlain && !right.isRatio -> productType(left, right)
+    else -> productType(left, right.power(-Fraction.One)).keeping(left, right)
+}
+
+private fun accepted(operator: Operator, left: Operand, right: Operand, type: ValueType): Outcome =
+    Outcome.Accepted(Operand(Binary(operator, left.node, right.node, left.node.span.union(right.node.span)), type))
+
+internal val incompatible: Outcome = Outcome.Rejected(Reason.IncompatibleUnits)
+
+private fun Node.negated(sign: Span): Node = Negate(this, sign.union(span))

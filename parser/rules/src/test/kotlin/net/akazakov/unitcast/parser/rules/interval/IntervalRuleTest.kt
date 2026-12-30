@@ -1,0 +1,83 @@
+package net.akazakov.unitcast.parser.rules.interval
+
+import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.parser.rules.InventedWorld.assertFailures
+import net.akazakov.unitcast.parser.rules.InventedWorld.assertMeanings
+import org.junit.jupiter.api.Test
+
+class IntervalRuleTest {
+    @Test
+    fun `times of day`() {
+        assertMeanings(
+            "9:00 to 17:30" to "5:30 late − 9:00 early",
+            "9:00 until 17:30" to "5:30 late − 9:00 early",
+            "from 9:00 to 17:30" to "5:30 late − 9:00 early",
+            "from 9:00 until noon" to "12:00 late − 9:00 early",
+            "between 9:00 and 17:30" to "5:30 late − 9:00 early",
+            "9:00 to 9:00" to "9:00 early − 9:00 early",
+        )
+    }
+
+    @Test
+    fun `a time before the start is on the next day`() {
+        assertMeanings(
+            "22:00 to 6:00" to "Dudeka 30, 2026, 6:00 early home − Dudeka 29, 2026, 10:00 late home",
+        )
+    }
+
+    @Test
+    fun `a time with a zone is a moment`() {
+        assertMeanings(
+            "22:00 middle to 6:00" to "Dudeka 29, 2026, 6:00 early home − Dudeka 30, 2026, 10:00 late middle",
+        )
+    }
+
+    @Test
+    fun `days and moments`() {
+        assertMeanings(
+            "today to Primo 5" to "Primo 5, 2027 − Dudeka 29, 2026",
+            "between today and tomorrow" to "Dudeka 30, 2026 − Dudeka 29, 2026",
+            "from now to tomorrow in zorklets" to "Dudeka 30, 2026 − Dudeka 29, 2026, 9:36 late home → zorklets",
+        )
+    }
+
+    @Test
+    fun `the phrase is a value`() {
+        assertMeanings(
+            "2 * between 9:00 and 17:30" to "2 × (5:30 late − 9:00 early)",
+            "(9:00 to 17:30) - 1 zork" to "5:30 late − 9:00 early − 1 zork",
+        )
+    }
+
+    @Test
+    fun `amounts have no time between them`() {
+        assertFailures(
+            Reason.IncompatibleUnits,
+            "3 to 5" to "3 to 5",
+            "between 3 blips and 5 blips" to "between 3 blips and 5 blips",
+            "from 3 to now" to "from 3 to now",
+        )
+    }
+
+    @Test
+    fun `the end is missing`() {
+        assertFailures(
+            Reason.Incomplete,
+            "from 9:00" to "00",
+            "from 9:00 to" to "to",
+            "between 9:00" to "00",
+            "between 9:00 and" to "and",
+            "9:00 to" to "to",
+            "between" to "between",
+        )
+    }
+
+    @Test
+    fun `another word in the middle`() {
+        assertFailures(
+            Reason.Syntax,
+            "from 9:00 and 17:30" to "from",
+            "between 9:00 to 17:30" to "between",
+        )
+    }
+}
