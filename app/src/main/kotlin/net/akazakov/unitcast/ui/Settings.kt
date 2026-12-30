@@ -41,12 +41,13 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-/** The active languages, which the user can change, the date of the exchange rates and the version of the app. */
+/** The active languages, which the user can change, facts about the app, and the way to the page about it. */
 @Composable
 internal fun SettingsScreen(
     state: SettingsState?,
     onLanguagesChange: (List<String>) -> Unit,
     onAddLanguage: () -> Unit,
+    onAbout: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -77,7 +78,7 @@ internal fun SettingsScreen(
                 )
             }
             if (canAdd) item { AddRow(Position(rows - 1, rows), onAddLanguage) }
-            item { Facts(state, Modifier.padding(vertical = 24.dp)) }
+            item { Facts(state, onAbout, Modifier.padding(vertical = 24.dp)) }
         }
     }
 }
@@ -174,9 +175,9 @@ private fun AddRow(position: Position, onClick: () -> Unit) {
     }
 }
 
-/** What the user can only read. */
+/** Read-only information, and the link to the page about the app. */
 @Composable
-private fun Facts(state: SettingsState, modifier: Modifier = Modifier) {
+private fun Facts(state: SettingsState, onAbout: () -> Unit, modifier: Modifier = Modifier) {
     val facts = listOf(
         R.string.exchange_rates to longDate(state.ratesDate, stringResource(R.string.language)),
         R.string.version to state.version,
@@ -184,13 +185,20 @@ private fun Facts(state: SettingsState, modifier: Modifier = Modifier) {
     Column(modifier, spacedBy(ListItemDefaults.SegmentedGap)) {
         facts.forEachIndexed { index, (name, value) ->
             SegmentedListItem(
-                ListItemDefaults.segmentedShapes(index, facts.size),
+                ListItemDefaults.segmentedShapes(index, facts.size + 1),
                 Modifier.semantics(mergeDescendants = true) {},
                 supportingContent = { Text(value) },
                 colors = rowColors(),
             ) {
                 Text(stringResource(name))
             }
+        }
+        SegmentedListItem(
+            onAbout,
+            ListItemDefaults.segmentedShapes(facts.size, facts.size + 1),
+            colors = rowColors(),
+        ) {
+            Text(stringResource(R.string.about))
         }
     }
 }

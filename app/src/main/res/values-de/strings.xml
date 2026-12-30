@@ -55,4 +55,13 @@
     <string name="move_down">Nach unten</string>
     <string name="exchange_rates">Wechselkurse</string>
     <string name="version">Version</string>
+
+    <string name="about">Über die App</string>
+    <string name="source_code">Quellcode</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="licences">Lizenzen</string>
+    <string name="data_and_libraries">Daten und Bibliotheken</string>
+    <string name="places">Orte</string>
+    <string name="names_of_units">Namen der Einheiten und Daten</string>
+    <string name="libraries">Bibliotheken</string>
 </resources>

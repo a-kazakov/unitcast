@@ -55,4 +55,13 @@
     <string name="move_down">Descendre</string>
     <string name="exchange_rates">Taux de change</string>
     <string name="version">Version</string>
+
+    <string name="about">À propos</string>
+    <string name="source_code">Code source</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="licences">Licences</string>
+    <string name="data_and_libraries">Données et bibliothèques</string>
+    <string name="places">Lieux</string>
+    <string name="names_of_units">Noms des unités et des dates</string>
+    <string name="libraries">Bibliothèques</string>
 </resources>

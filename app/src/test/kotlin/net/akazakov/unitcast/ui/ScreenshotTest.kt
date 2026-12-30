@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
@@ -150,6 +151,28 @@ class ScreenshotTest {
     fun arabic_settings() = capture("arabic_settings") {
         show(null)
         rule.onNodeWithContentDescription("الإعدادات").performClick()
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun about() = capture("about") {
+        openSettings()
+        rule.onNodeWithText("About").performClick()
+    }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun about_font_200() = capture("about_font_200") {
+        openSettings()
+        rule.onNodeWithText("About").performScrollTo().performClick()
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_about() = capture("arabic_about") {
+        show(null)
+        rule.onNodeWithContentDescription("الإعدادات").performClick()
+        rule.onNodeWithText("حول التطبيق").performClick()
     }
 
     private fun ScreenRobot.openSettings(dark: Boolean = false, keyboard: Int = 0) {

@@ -55,4 +55,13 @@
     <string name="move_down">Опустить</string>
     <string name="exchange_rates">Курсы валют</string>
     <string name="version">Версия</string>
+
+    <string name="about">О приложении</string>
+    <string name="source_code">Исходный код</string>
+    <string name="privacy_policy">Политика конфиденциальности</string>
+    <string name="licences">Лицензии</string>
+    <string name="data_and_libraries">Данные и библиотеки</string>
+    <string name="places">Города и страны</string>
+    <string name="names_of_units">Названия единиц и дат</string>
+    <string name="libraries">Библиотеки</string>
 </resources>

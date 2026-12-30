@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The marks of tools/icon/icon.svg, as large as in the foreground, in the single colour of a themed icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M27.6,47.84v-12.32M30.24,47.84v-6.16M32.88,47.84v-6.16M35.52,47.84v-6.16M38.16,47.84v-6.16M40.8,47.84v-12.32M43.44,47.84v-6.16M46.08,47.84v-6.16M48.72,47.84v-6.16M51.36,47.84v-6.16M54,47.84v-12.32M56.64,47.84v-6.16M59.28,47.84v-6.16M61.92,47.84v-6.16M64.56,47.84v-6.16M67.2,47.84v-12.32M69.84,47.84v-6.16M72.48,47.84v-6.16M75.12,47.84v-6.16M77.76,47.84v-6.16M80.4,47.84v-12.32"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M27.6,60.16v12.32M32,60.16v6.16M36.4,60.16v6.16M40.8,60.16v12.32M45.2,60.16v6.16M49.6,60.16v6.16M54,60.16v12.32M58.4,60.16v6.16M62.8,60.16v6.16M67.2,60.16v12.32M71.6,60.16v6.16M76,60.16v6.16M80.4,60.16v12.32"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,51.54h108v4.93h-108z" />
+</vector>

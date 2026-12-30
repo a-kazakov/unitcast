@@ -55,4 +55,13 @@
     <string name="move_down">下へ移動</string>
     <string name="exchange_rates">為替レート</string>
     <string name="version">バージョン</string>
+
+    <string name="about">このアプリについて</string>
+    <string name="source_code">ソースコード</string>
+    <string name="privacy_policy">プライバシー ポリシー</string>
+    <string name="licences">ライセンス</string>
+    <string name="data_and_libraries">データとライブラリ</string>
+    <string name="places">地名</string>
+    <string name="names_of_units">単位と日付の名称</string>
+    <string name="libraries">ライブラリ</string>
 </resources>

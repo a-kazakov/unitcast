@@ -102,7 +102,7 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;36.0.0"
 
-      - name: Build the signed APK
+      - name: Build the signed APK and the bundle for the stores
         env:
           SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
           SIGNING_KEYSTORE_FILE: ${{ runner.temp }}/release.p12
@@ -110,16 +110,19 @@ jobs:
         run: |
           trap 'rm -f "$SIGNING_KEYSTORE_FILE"' EXIT
           printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$SIGNING_KEYSTORE_FILE"
-          ./gradlew --no-configuration-cache :app:assembleRelease
+          ./gradlew --no-configuration-cache :app:assembleRelease :app:bundleRelease
 
-      - name: Verify the signature
+      - name: Verify the signatures
         run: |
           cp app/build/outputs/apk/release/app-release.apk "unitcast-$TAG.apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "unitcast-$TAG.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "unitcast-$TAG.aab"
+          # jarsigner accepts a file with no signature, so check its output instead.
+          jarsigner -verify "unitcast-$TAG.aab" | grep "jar verified"
 
       - name: Tag and publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$TAG" "unitcast-$TAG.apk" \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "unitcast $TAG" --generate-notes
+          gh release create "$TAG" "unitcast-$TAG.apk" "unitcast-$TAG.aab" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "One-Line Calculator $TAG" --generate-notes
