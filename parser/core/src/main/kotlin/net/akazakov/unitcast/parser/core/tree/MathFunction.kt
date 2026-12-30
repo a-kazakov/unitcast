@@ -8,6 +8,16 @@ public enum class MathFunction(
     SquareRoot(Signature.Root(2)),
     CubeRoot(Signature.Root(3)),
     Absolute(Signature.SameDimension(1)),
+
+    /** The part of a complex number without the imaginary unit. */
+    Re(Signature.SameDimension(1)),
+
+    /** The coefficient of the imaginary unit. */
+    Im(Signature.SameDimension(1)),
+    Conjugate(Signature.SameDimension(1)),
+
+    /** The angle of a complex number in the plane. */
+    Argument(Signature.ToAngle),
     Sign(Signature.Plain(1)),
     Truncate(Signature.SameDimension(1, countsUnits = true)),
     Floor(Signature.SameDimension(1, countsUnits = true)),

@@ -2,7 +2,9 @@ package net.akazakov.unitcast.converter
 
 import net.akazakov.unitcast.evaluator.Amount
 import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.Conversion
+import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.absolute
 import net.akazakov.unitcast.units.compareTo
 
@@ -13,10 +15,14 @@ private val fixedMinimum = Fraction.of(1, 10_000)
 private val ladderMinimum = Fraction.of(1, 10)
 private val ladderMaximum = Fraction.of(1_000_000)
 
-/** The number of one [amount] in every unit of its [family]. Its own unit is [reference], if there is one. */
+/**
+ * The number of one [amount] of [size] base units in every unit of its [family]. Its own unit is [reference], if there
+ * is one.
+ */
 internal class Numbers(
     private val conversion: Conversion,
     private val amount: Amount,
+    private val size: Fraction,
     private val reference: Candidate?,
     family: Family?,
 ) {
@@ -25,10 +31,21 @@ internal class Numbers(
 
     fun answerIn(unit: Candidate): Answer.Quantity? = numberIn(unit)?.let { Answer.Quantity(it, unit.unit) }
 
+    /** For an amount that has no unit but, possibly, its [source]. */
+    fun lastResort(source: Candidate?): Answer.Quantity = source?.let(::answerIn)
+        ?: checkNotNull(answerIn(Candidate(UnitData.baseUnits(amount.dimension))))
+
+    /** One of the smallest part that the user has written, in this [unit]. */
+    fun stepIn(unit: UnitExpression): Fraction? {
+        val part = amount.smallestPart?.let { conversion.factorOf(UnitData.expression(it.id)) }
+        val whole = conversion.factorOf(unit).takeIf { Candidate(unit).dimension == amount.dimension }
+        return if (part == null || whole == null) null else part / whole
+    }
+
     /** The amount in this [unit], or `null` if there is no rate or if it is one divided by zero. */
     private fun numberIn(unit: Candidate): Fraction? {
         val factor = conversion.factorOf(unit.unit)
-        val value = amount.value * conversion.turnFactor(reference?.unit, unit.unit)
+        val value = size * conversion.turnFactor(reference?.unit, unit.unit)
         return when {
             factor == null -> null
             unit.dimension == amount.dimension -> (value - conversion.zeroOf(unit.unit)) / factor

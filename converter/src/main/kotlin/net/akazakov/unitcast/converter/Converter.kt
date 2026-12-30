@@ -3,6 +3,7 @@ package net.akazakov.unitcast.converter
 import net.akazakov.unitcast.evaluator.Amount
 import net.akazakov.unitcast.evaluator.PointInTime
 import net.akazakov.unitcast.evaluator.Result
+import net.akazakov.unitcast.evaluator.realOrNull
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.units.Conversion
@@ -19,27 +20,29 @@ public class Converter(rates: ExchangeRates) {
 
     public fun answersTo(result: Result, request: AnswerRequest): List<Answer> {
         val answers = when (result) {
-            is Amount -> withCombined(answersTo(result, request), result)
+            is Amount -> answersTo(result, request)
             is PointInTime -> answersToMoment(result, request.now, request.here)
         }
         return answers.take(request.count)
     }
 
-    /** The combined form goes right after the main answer, where it is always visible. */
-    private fun withCombined(answers: List<Answer>, amount: Amount): List<Answer> {
-        val combined = if (amount.target == null) combinedFormOf(amount.value, amount.dimension) else null
+    private fun answersTo(amount: Amount, request: AnswerRequest): List<Answer> {
+        val value = amount.value.realOrNull() ?: return unusualAnswers(amount, request.favourites, conversion)
+        val answers = answersTo(amount, value, request)
+        // The combined form goes right after the main answer, where it is always visible.
+        val combined = if (amount.target == null) combinedFormOf(value, amount.dimension) else null
         return if (combined == null) answers else answers.take(1) + combined + answers.drop(1)
     }
 
-    private fun answersTo(amount: Amount, request: AnswerRequest): List<Answer> =
+    private fun answersTo(amount: Amount, value: Fraction, request: AnswerRequest): List<Answer> =
         when (val form = amount.target ?: amount.source) {
-            is Target.Percent -> listOf(Answer.Percent(amount.value * Fraction.of(100)))
+            is Target.Percent -> listOf(Answer.Percent(value * Fraction.of(100)))
 
-            is Target.NumberBase -> listOf(Answer.Digits(amount.value, form.radix))
+            is Target.NumberBase -> listOf(Answer.Digits(value, form.radix))
 
-            null if amount.dimension.isNone -> listOf(Answer.Number(amount.value))
+            null if amount.dimension.isNone -> listOf(Answer.Number(value))
 
             is Target.Unit, is Target.Zone, Target.Timestamp, null ->
-                UnitChoice(conversion, amount, request.written, Scores(request.favourites)).answers()
+                UnitChoice(conversion, amount, value, request.written, Scores(request.favourites)).answers()
         }
 }

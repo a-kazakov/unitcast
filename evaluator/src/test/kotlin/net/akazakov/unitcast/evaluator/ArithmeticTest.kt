@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test
 class ArithmeticTest {
     @Test
     fun `sums are exact and keep the left unit`() {
-        assertEquals(decimal("0.3"), amount(number("0.1") + number("0.2")).value)
+        assertEquals(decimal("0.3"), real(number("0.1") + number("0.2")))
         assertSame(quantity("9.609344 kilometer"), quantity("8 kilometer") + quantity("1 mile"))
         assertEquals("kilometer", sourceOf(quantity("8 kilometer") + quantity("1 mile")))
         assertEquals("mile", sourceOf(quantity("1 mile") - quantity("1 kilometer")))
@@ -56,9 +56,11 @@ class ArithmeticTest {
     }
 
     @Test
-    fun `a division by zero is an error`() {
-        assertEquals(Reason.DivisionByZero, reason(quantity("1 meter") / number("0")))
-        assertEquals(Reason.DivisionByZero, reason(number("0") power number("-1")))
+    fun `a division by zero is infinite, or has no value`() {
+        assertEquals(Scalar.Infinite.Positive, amount(quantity("1 meter") / number("0")).value)
+        assertEquals("meter", sourceOf(quantity("1 meter") / number("0")))
+        assertEquals(Scalar.Infinite.Positive, amount(number("0") power number("-1")).value)
+        assertEquals(Reason.Undefined, reason(number("0") / number("0")))
         assertEquals(Reason.OutOfDomain, reason(number("0") power number("0")))
         assertSame(number("0"), number("0") power number("0.3"))
     }
@@ -84,14 +86,14 @@ class ArithmeticTest {
     fun `turns and radians meet in the unit of the answer`() {
         assertSame(quantity("1 hertz"), quantity("60 revolution/minute") into "hertz")
         assertSame(quantity("90 beat/minute"), quantity("60 beat/minute") + quantity("30 revolution/minute"))
-        val power = amount(quantity("300 newton-meter") * quantity("3000 revolution/minute"))
-        assertEquals("94247.77961", power.value.toDecimal(10).toPlainString())
+        val power = real(quantity("300 newton-meter") * quantity("3000 revolution/minute"))
+        assertEquals("94247.77961", power.toDecimal(10).toPlainString())
     }
 
     @Test
     fun `a target with the inverse dimension takes the reciprocal`() {
         assertSame(quantity("0.1 hour/kilometer"), quantity("10 kilometer/hour") into "hour/kilometer")
-        assertEquals(Reason.DivisionByZero, reason(quantity("0 mile/gallon") into "liter-per-100-km"))
+        assertEquals(Scalar.Infinite.Positive, amount(quantity("0 mile/gallon") into "liter-per-100-km").value)
         assertEquals(
             "meter",
             ((amount(quantity("1 mile") into "meter").target as Target.Unit).expression.factors.single().unit.id),

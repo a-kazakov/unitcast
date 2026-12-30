@@ -63,6 +63,9 @@ internal fun point(tree: Node): PointInTime = (evaluator.evaluate(tree) as Evalu
 
 internal fun reason(tree: Node): EvaluationError.Reason = (evaluator.evaluate(tree) as Evaluation.Failure).error.reason
 
+/** The value of an amount that is an ordinary number. */
+internal fun real(tree: Node): Fraction = checkNotNull(amount(tree).value.realOrNull())
+
 /** The key of the source unit, or `null`. */
 internal fun sourceOf(tree: Node): String? = (amount(tree).source as? Target.Unit)?.expression?.key()
 

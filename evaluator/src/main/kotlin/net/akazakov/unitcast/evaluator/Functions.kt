@@ -37,15 +37,19 @@ internal class Functions(private val arithmetic: Arithmetic, private val quantit
         mapOf(
             MathFunction.SquareRoot to { arithmetic.rootOf(it.first(), 2) },
             MathFunction.CubeRoot to { arithmetic.rootOf(it.first(), 3) },
-            MathFunction.AnyRoot to { (value, degree) -> anyRoot(value, degree.value) },
+            MathFunction.AnyRoot to { (value, degree) -> anyRoot(value, degree.value.real()) },
             MathFunction.Power to { (base, exponent) -> arithmetic.power(base, exponent.value) },
-            MathFunction.Factorial to { plain(factorial(it.first().value).toFraction()) },
-            MathFunction.Absolute to { inUnit(it.first(), Fraction::absolute) },
-            MathFunction.Sign to { plain(Fraction.of(it.first().value.sign)) },
-            MathFunction.Truncate to { inUnit(it.first()) { value -> truncate(value).toFraction() } },
-            MathFunction.Floor to { inUnit(it.first()) { value -> floor(value).toFraction() } },
-            MathFunction.Ceiling to { inUnit(it.first()) { value -> -floor(-value).toFraction() } },
-            MathFunction.Round to { inUnit(it.first()) { value -> roundHalfAway(value).toFraction() } },
+            MathFunction.Factorial to { plain(factorial(it.first().value.real()).toFraction()) },
+            MathFunction.Absolute to { inUnit(it.first(), Scalar::size) },
+            MathFunction.Re to { inUnit(it.first()) { value -> value.parts().real.toScalar() } },
+            MathFunction.Im to { inUnit(it.first()) { value -> value.parts().imaginary.toScalar() } },
+            MathFunction.Conjugate to { inUnit(it.first()) { value -> value.parts().conjugate() } },
+            MathFunction.Argument to { plain(it.first().value.parts().direction()) },
+            MathFunction.Sign to { plain(Fraction.of(it.first().value.sign())) },
+            MathFunction.Truncate to { rounded(it.first(), ::truncate) },
+            MathFunction.Floor to { rounded(it.first(), ::floor) },
+            MathFunction.Ceiling to { rounded(it.first()) { value -> -floor(-value) } },
+            MathFunction.Round to { rounded(it.first(), ::roundHalfAway) },
             MathFunction.Average to { it.first().withValue(mean(it)) },
             MathFunction.Median to { it.first().withValue(median(it)) },
             MathFunction.Sum to { it.reduce(arithmetic::sum) },
@@ -57,13 +61,13 @@ internal class Functions(private val arithmetic: Arithmetic, private val quantit
             MathFunction.Modulo to { (value, divisor) -> rest(value, divisor) },
             MathFunction.NaturalLogarithm to { logarithm(it.first(), plain(EulersNumber)) },
             MathFunction.Logarithm to { (value, base) -> logarithm(value, base) },
-            MathFunction.Exponential to { plain(power(EulersNumber, it.first().value)) },
-            MathFunction.Sine to { real(withinOneTurn(it.first()), ::sin) },
-            MathFunction.Cosine to { real(withinOneTurn(it.first()), ::cos) },
-            MathFunction.Tangent to { real(withinOneTurn(it.first())) { angle -> sin(angle).over(cos(angle)) } },
-            MathFunction.Cotangent to { real(withinOneTurn(it.first())) { angle -> cos(angle).over(sin(angle)) } },
-            MathFunction.Secant to { real(withinOneTurn(it.first())) { angle -> 1.0.over(cos(angle)) } },
-            MathFunction.Cosecant to { real(withinOneTurn(it.first())) { angle -> 1.0.over(sin(angle)) } },
+            MathFunction.Exponential to { plain(power(EulersNumber.toScalar(), it.first().value)) },
+            MathFunction.Sine to { plain(sine(it.first().value)) },
+            MathFunction.Cosine to { plain(cosine(it.first().value)) },
+            MathFunction.Tangent to { plain(tangent(it.first().value)) },
+            MathFunction.Cotangent to { plain(Scalar.One / tangent(it.first().value)) },
+            MathFunction.Secant to { plain(Scalar.One / cosine(it.first().value)) },
+            MathFunction.Cosecant to { plain(Scalar.One / sine(it.first().value)) },
             MathFunction.ArcSine to { angle(ratio(it.first()), ::asin) },
             MathFunction.ArcCosine to { angle(ratio(it.first()), ::acos) },
             MathFunction.ArcTangent to { angle(it.first(), ::atan) },
@@ -71,18 +75,18 @@ internal class Functions(private val arithmetic: Arithmetic, private val quantit
             MathFunction.ArcCotangent to { angle(it.first()) { value -> atan2(1.0, value) } },
             MathFunction.ArcSecant to { angle(ratio(reciprocal(it.first())), ::acos) },
             MathFunction.ArcCosecant to { angle(ratio(reciprocal(it.first())), ::asin) },
-            MathFunction.HyperbolicSine to { hyperbolic(it.first(), ::sinh) },
-            MathFunction.HyperbolicCosine to { hyperbolic(it.first(), ::cosh) },
-            MathFunction.HyperbolicTangent to { hyperbolic(it.first(), ::tanh) },
-            MathFunction.HyperbolicCotangent to { reciprocal(hyperbolic(it.first(), ::tanh)) },
+            MathFunction.HyperbolicSine to { hyperbolic(it.first(), ::sinh, ::hyperbolicSine) },
+            MathFunction.HyperbolicCosine to { hyperbolic(it.first(), ::cosh, ::hyperbolicCosine) },
+            MathFunction.HyperbolicTangent to { hyperbolicTangent(it.first()) },
+            MathFunction.HyperbolicCotangent to { reciprocal(hyperbolicTangent(it.first())) },
             MathFunction.InverseHyperbolicSine to { hyperbolic(it.first(), ::asinh) },
             MathFunction.InverseHyperbolicCosine to { hyperbolic(it.first(), ::acosh) },
             MathFunction.InverseHyperbolicTangent to { inverseTangent(it.first()) },
             MathFunction.InverseHyperbolicCotangent to { inverseTangent(reciprocal(it.first())) },
             MathFunction.GreatestCommonDivisor to { whole(it) { left, right -> left.gcd(right) } },
             MathFunction.LeastCommonMultiple to { whole(it, ::leastCommonMultiple) },
-            MathFunction.Combinations to { (all, some) -> plain(combinations(all.value, some.value).toFraction()) },
-            MathFunction.Permutations to { (all, some) -> plain(permutations(all.value, some.value).toFraction()) },
+            MathFunction.Combinations to { counted(it, ::combinations) },
+            MathFunction.Permutations to { counted(it, ::permutations) },
         )
 
     /** The value of a [call]. An angle has the unit that the call asks for. */
@@ -104,7 +108,7 @@ internal class Functions(private val arithmetic: Arithmetic, private val quantit
     }
 
     /** Applies [function] to the number that stands before the unit, so that 5 ft 7 in rounds to whole feet. */
-    private fun inUnit(argument: Measure, function: (Fraction) -> Fraction): Measure {
+    private fun inUnit(argument: Measure, function: (Scalar) -> Scalar): Measure {
         val unit = argument.unit
         val size = when {
             unit != null -> quantities.factorOf(unit)
@@ -115,59 +119,80 @@ internal class Functions(private val arithmetic: Arithmetic, private val quantit
         return argument.withValue(function(number) * size + argument.zero)
     }
 
+    private fun rounded(argument: Measure, function: (Fraction) -> BigInteger): Measure =
+        inUnit(argument) { function(it.real()).toFraction().toScalar() }
+
     /** The sample standard deviation. It is a difference, so on a scale it counts from the zero of the scale. */
     private fun standardDeviation(arguments: List<Measure>): Measure {
         val first = arguments.first()
-        return first.withValue(root(variance(arguments), 2) + first.zero)
+        return first.withValue((root(variance(arguments), 2) + first.zero).toScalar())
     }
 
     private fun squaredDeviation(arguments: List<Measure>): Measure {
         val first = arguments.first()
         val two = Fraction.of(2)
         val source = first.unit?.raisedTo(two)?.let { Target.Unit(it) }
-        return Measure(variance(arguments), first.dimension.power(two), source)
+        return Measure(variance(arguments).toScalar(), first.dimension.power(two), source)
     }
 
     private fun hypotenuse(sides: List<Measure>): Measure =
-        arithmetic.rootOf(sides.map { arithmetic.power(it, Fraction.of(2)) }.reduce(arithmetic::sum), 2)
+        arithmetic.rootOf(sides.map { arithmetic.power(it, Fraction.of(2).toScalar()) }.reduce(arithmetic::sum), 2)
 
     private fun anyRoot(value: Measure, degree: Fraction): Measure {
-        val isExact = degree.denominator == BigInteger.ONE && degree.sign > 0 && degree <= Fraction.of(MAX_DEGREE)
+        val isWhole = degree.denominator == BigInteger.ONE
+        val isOdd = isWhole && degree.numerator.testBit(0)
         return when {
-            isExact -> arithmetic.rootOf(value, degree.numerator.toInt())
+            isWhole && degree.sign > 0 && degree <= Fraction.of(MAX_DEGREE) ->
+                arithmetic.rootOf(value, degree.numerator.toInt())
+
             degree.sign == 0 -> fail(Reason.OutOfDomain)
-            else -> arithmetic.power(value, Fraction.One / degree)
+
+            // An odd root of a negative number is real.
+            isOdd && value.value.realOrNull()?.sign == -1 ->
+                anyRoot(value.withValue(-value.value), degree).let { it.withValue(-it.value) }
+
+            else -> arithmetic.power(value, (Fraction.One / degree).toScalar())
         }
     }
 
     /** What is left of the [value]; it has the sign of the [divisor]. */
     private fun rest(value: Measure, divisor: Measure): Measure {
-        val times = floor(arithmetic.quotient(value, divisor).value).toFraction()
+        val times = floor(arithmetic.quotient(value, divisor).value.real()).toFraction()
         return arithmetic.difference(value, arithmetic.product(divisor, plain(times)))
     }
 }
 
 /** The same kind of amount with another value. The calendar does not know how long it is. */
-private fun Measure.withValue(value: Fraction): Measure = Measure(value, dimension, source, zero)
+private fun Measure.withValue(value: Scalar): Measure = Measure(value, dimension, source, zero)
 
-private fun mean(arguments: List<Measure>): Fraction =
-    arguments.map { it.value }.reduce(Fraction::plus) / Fraction.of(arguments.size)
+private fun mean(arguments: List<Measure>): Scalar =
+    arguments.map { it.value }.reduce(Scalar::plus) / Fraction.of(arguments.size)
 
 /** The sample variance in base units. */
 private fun variance(arguments: List<Measure>): Fraction {
     if (arguments.size < 2) fail(Reason.OutOfDomain)
-    val mean = mean(arguments)
-    val squares = arguments.map { (it.value - mean) * (it.value - mean) }.reduce(Fraction::plus)
+    val mean = mean(arguments).real()
+    val squares = arguments.map { it.value.real() - mean }.map { it * it }.reduce(Fraction::plus)
     return squares / Fraction.of(arguments.size - 1)
 }
 
-private fun sorted(arguments: List<Measure>): List<Fraction> =
-    arguments.map { it.value }.sortedWith { left, right -> left.compareTo(right) }
+private fun sorted(arguments: List<Measure>): List<Scalar> = arguments.map { it.value }.sortedWith(lineOfNumbers)
 
-private fun median(arguments: List<Measure>): Fraction {
+private fun median(arguments: List<Measure>): Scalar {
     val values = sorted(arguments)
     return (values[(values.size - 1) / 2] + values[values.size / 2]) / Fraction.of(2)
 }
 
 private fun whole(arguments: List<Measure>, function: (BigInteger, BigInteger) -> BigInteger): Measure =
-    plain(arguments.map { wholeNumber(it.value) }.reduce(function).toFraction())
+    plain(arguments.map { wholeNumber(it.value.real()) }.reduce(function).toFraction())
+
+private fun hyperbolicTangent(argument: Measure): Measure =
+    hyperbolic(argument, ::tanh) { hyperbolicSine(it) / hyperbolicCosine(it) }
+
+private fun counted(arguments: List<Measure>, function: (Fraction, Fraction) -> BigInteger): Measure {
+    val (all, some) = arguments.map { it.value.real() }
+    return plain(function(all, some).toFraction())
+}
+
+/** Both parts of a number that has them. */
+private fun Scalar.parts(): Scalar.Finite = this as? Scalar.Finite ?: fail(Reason.OutOfDomain)

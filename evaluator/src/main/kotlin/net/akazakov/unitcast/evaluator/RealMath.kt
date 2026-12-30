@@ -48,6 +48,8 @@ internal fun fromDouble(value: Double): Fraction =
 
 /** The same for a function whose steps can cancel out, like the sine of 180°: a tiny result is really zero. */
 internal fun fromDoubleNearZero(value: Double): Fraction {
+    // It comes from a number that is too large for the machine, times zero.
+    if (value.isNaN()) fail(Reason.TooLarge)
     val places = BigDecimal.valueOf(value.coerceIn(-1.0, 1.0)).setScale(doubleDigits.precision, RoundingMode.HALF_EVEN)
     return if (places.signum() == 0) Fraction.Zero else fromDouble(value)
 }

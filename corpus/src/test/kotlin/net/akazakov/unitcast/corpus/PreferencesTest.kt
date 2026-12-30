@@ -13,6 +13,7 @@ import net.akazakov.unitcast.units.UnitData
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.math.RoundingMode
 
 /** The units that a user prefers choose between readings, but they break nothing. */
 class PreferencesTest {
@@ -56,9 +57,10 @@ class PreferencesTest {
             val keys = before.mapNotNull { it.key }.distinct()
             engine.targetsAmong(keys.asSequence(), request).toList().mapNotNull { word ->
                 offered++
-                val after = answer("$query ${word.text}")?.answers.orEmpty().map { it.key to it.number }
-                val expected = before.first { it.key == word.key }.let { it.key to it.number }
-                if (after == listOf(expected)) null else "`$query ${word.text}` is $after, not $expected"
+                val after = answer("$query ${word.text}")?.answers.orEmpty().singleOrNull()
+                val expected = before.first { it.key == word.key }
+                val isSame = after?.key == expected.key && after?.number.orEmpty().isLike(expected.number)
+                if (isSame) null else "`$query ${word.text}` is ${after?.text}, not ${expected.text}"
             }
         }
         assertEquals(emptyList<String>(), failures)
@@ -113,3 +115,10 @@ class PreferencesTest {
 /** The history of a user who uses these [units], the first one most. */
 internal fun usesOf(units: List<String>): Map<String, Double> =
     units.withIndex().associate { (index, unit) -> unit to (units.size - index).toDouble() }
+
+/** Whether this is the number [other] or, because a main answer may have more digits, rounds to it. */
+private fun String.isLike(other: String): Boolean {
+    val (number, rounded) = listOf(this, other).map { it.replace(",", "").replace('−', '-').toBigDecimalOrNull() }
+    if (number == null || rounded == null) return this == other
+    return number.setScale(rounded.scale(), RoundingMode.HALF_UP).compareTo(rounded) == 0
+}

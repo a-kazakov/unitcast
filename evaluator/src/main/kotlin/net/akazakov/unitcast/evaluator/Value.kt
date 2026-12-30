@@ -12,7 +12,7 @@ internal sealed interface Value
 
 /** A number of base units. */
 internal class Measure(
-    val value: Fraction,
+    val value: Scalar,
     val dimension: Dimension,
     /** How the operands suggest to show it; `null` for a plain number, or if they suggest nothing. */
     val source: Target? = null,
@@ -47,4 +47,6 @@ internal class CalendarSpan(val months: Fraction, val days: Fraction, val second
     }
 }
 
-internal fun plain(value: Fraction): Measure = Measure(value, Dimension.None)
+internal fun plain(value: Scalar): Measure = Measure(value, Dimension.None)
+
+internal fun plain(value: Fraction): Measure = plain(value.toScalar())

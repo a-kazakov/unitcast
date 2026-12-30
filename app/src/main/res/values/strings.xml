@@ -44,7 +44,7 @@
     <string name="syntax">This does not fit here</string>
     <string name="incompatible_units">These units do not go together</string>
     <string name="too_complex">The query is too long</string>
-    <string name="division_by_zero">Division by zero</string>
+    <string name="undefined">Undefined</string>
     <string name="out_of_domain">There is no result for this value</string>
     <string name="too_large">The number is too large</string>
     <string name="missing_rate">There is no exchange rate for this currency</string>

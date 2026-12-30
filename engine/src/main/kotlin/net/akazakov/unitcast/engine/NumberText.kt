@@ -41,13 +41,21 @@ private val exponentBelow = BigDecimal("1e-7")
 
 /** Writes numbers as people do in one [locale]. */
 internal class NumberText(private val locale: LocaleData) {
-    fun format(value: Fraction, precision: Precision): String {
+    /** A [value] with enough places after the point to show one [step]. Money has its own places. */
+    fun format(value: Fraction, precision: Precision, step: Fraction? = null): String {
         if (value.sign == 0) return "0"
         val number = value.absolute().toDecimal(WORKING_DIGITS)
         val text = when {
             number >= exponentFrom || number < exponentBelow -> withExponent(number, precision.exponentDigits)
+
             value.denominator == BigInteger.ONE && precision == Precision.Plain -> grouped(number)
-            else -> grouped(rounded(number, precision))
+
+            else -> {
+                val rounded = rounded(number, precision)
+                val places = step?.takeIf { precision == Precision.Quantity }?.let(::placesOf) ?: 0
+                val isEnough = rounded.scale() >= places
+                grouped(if (isEnough) rounded else number.setScale(places, RoundingMode.HALF_UP).stripTrailingZeros())
+            }
         }
         return signOf(value) + text
     }
@@ -80,6 +88,9 @@ internal class NumberText(private val locale: LocaleData) {
     }
 
     private fun signOf(value: Fraction): String = if (value < Fraction.Zero) "$MINUS" else ""
+
+    /** The place of the first digit that is not zero. */
+    private fun placesOf(step: Fraction): Int = with(step.toDecimal(WORKING_DIGITS)) { scale() - precision() + 1 }
 
     private fun rounded(number: BigDecimal, precision: Precision): BigDecimal {
         val exact = number.stripTrailingZeros()

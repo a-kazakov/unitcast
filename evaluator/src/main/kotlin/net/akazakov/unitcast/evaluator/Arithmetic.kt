@@ -23,7 +23,7 @@ internal class Arithmetic(private val conversion: Conversion) {
         Measure(turned(right, left) - right.zero, right.dimension, right.source, span = right.span)
 
     /** The value of [operand] as [reference] counts turns, so that both can be compared. */
-    fun turned(operand: Measure, reference: Measure): Fraction =
+    fun turned(operand: Measure, reference: Measure): Scalar =
         operand.value * conversion.turnFactor(operand.unit, reference.unit)
 
     private fun combine(left: Measure, step: Measure): Measure {
@@ -42,40 +42,38 @@ internal class Arithmetic(private val conversion: Conversion) {
     fun product(left: Measure, right: Measure): Measure {
         val dimension = left.dimension * right.dimension
         val span = when {
-            right.isPlain -> left.span?.times(right.value)
-            left.isPlain -> right.span?.times(left.value)
+            right.isPlain -> right.value.realOrNull()?.let { left.span?.times(it) }
+            left.isPlain -> left.value.realOrNull()?.let { right.span?.times(it) }
             else -> null
         }
         return result(factor(left) * factor(right), dimension, unitOfProduct(left, right, 1, dimension), span)
     }
 
     fun quotient(left: Measure, right: Measure): Measure {
-        val divisor = factor(right)
-        if (divisor.sign == 0) fail(Reason.DivisionByZero)
         val dimension = left.dimension / right.dimension
-        val span = if (right.isPlain) left.span?.times(Fraction.One / right.value) else null
-        return result(factor(left) / divisor, dimension, unitOfProduct(left, right, -1, dimension), span)
+        val part = right.value.realOrNull()?.takeIf { right.isPlain && it.sign != 0 }
+        val span = part?.let { left.span?.times(Fraction.One / it) }
+        return result(factor(left) / factor(right), dimension, unitOfProduct(left, right, -1, dimension), span)
     }
 
-    fun power(base: Measure, exponent: Fraction): Measure {
+    fun power(base: Measure, exponent: Scalar): Measure {
         requireOwnZero(base)
-        if (base.value.sign == 0 && exponent.sign == 0) fail(Reason.OutOfDomain)
-        if (base.value.sign == 0 && exponent.sign < 0) fail(Reason.DivisionByZero)
-        return result(power(base.value, exponent), base.dimension.power(exponent), base.unit?.raisedTo(exponent))
+        val value = power(base.value, exponent)
+        if (base.isPlain) return plain(value)
+        // The dimension of the result needs an ordinary number.
+        val size = exponent.real()
+        return result(value, base.dimension.power(size), base.unit?.raisedTo(size))
     }
 
     fun rootOf(operand: Measure, degree: Int): Measure {
         requireOwnZero(operand)
-        val isNegative = operand.value.sign < 0
-        if (isNegative && degree % 2 == 0) fail(Reason.OutOfDomain)
-        val value = if (isNegative) -root(-operand.value, degree) else root(operand.value, degree)
         val exponent = Fraction.of(1, degree)
-        return result(value, operand.dimension.power(exponent), operand.unit?.raisedTo(exponent))
+        return result(root(operand.value, degree), operand.dimension.power(exponent), operand.unit?.raisedTo(exponent))
     }
 
     /** An amount of [unit]. Degrees that come out of a product are a step, which a scale counts from its zero. */
     private fun result(
-        value: Fraction,
+        value: Scalar,
         dimension: Dimension,
         unit: UnitExpression?,
         span: CalendarSpan? = null,
@@ -92,10 +90,10 @@ private val Measure.isLogarithmic: Boolean
     get() = unit?.factors.orEmpty().any { UnitData.definitionOf(it.unit).traits.isLogarithmic }
 
 internal fun Measure.aboveAbsoluteZero(): Measure =
-    if (value.sign < 0 && UnitData.hasAbsoluteZero(dimension)) fail(Reason.OutOfDomain) else this
+    if (UnitData.hasAbsoluteZero(dimension) && value.sign() < 0) fail(Reason.OutOfDomain) else this
 
 /** What [operand] is worth in a product. */
-private fun factor(operand: Measure): Fraction {
+private fun factor(operand: Measure): Scalar {
     if (operand.isStep) return operand.value - operand.zero
     requireOwnZero(operand)
     return operand.value

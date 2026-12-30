@@ -31,12 +31,15 @@ internal class AnswerText(
     rates: ExchangeRates,
 ) {
     private val numbers = NumberText(locale)
+    private val complex = ScalarText(numbers)
     private val conversion = Conversion(rates)
 
     fun show(answer: Answer): ShownAnswer = when (answer) {
         is Answer.Quantity -> quantity(answer)
         is Answer.Combined -> ShownAnswer(Kind.Combined, combined(answer), units = answer.parts.map { it.unit.id })
         is Answer.Number -> ShownAnswer(Kind.Number, numbers.format(answer.value, Precision.Plain))
+        is Answer.Unusual -> unusual(answer)
+        is Answer.Polar -> ShownAnswer(Kind.Number, polar(answer))
         is Answer.Percent -> ShownAnswer(Kind.Percent, numbers.format(answer.hundredths, Precision.Plain), unit = "%")
         is Answer.Digits -> ShownAnswer(Kind.Digits, numbers.digits(answer.value, answer.radix))
         is Answer.LocalTime -> ShownAnswer(Kind.LocalTime, time(answer))
@@ -46,8 +49,20 @@ internal class AnswerText(
 
     private fun quantity(answer: Answer.Quantity): ShownAnswer {
         val precision = if (answer.unit.isCircular) Precision.Plain else precisionOf(answer.unit)
-        val number = numbers.format(answer.amount, precision)
+        val number = numbers.format(answer.amount, precision, answer.step)
         return ShownAnswer(Kind.Quantity, number, unitText(answer.unit, isPlural = number != ONE), answer.unit.key())
+    }
+
+    private fun unusual(answer: Answer.Unusual): ShownAnswer {
+        val unit = answer.unit ?: return ShownAnswer(Kind.Number, complex.text(answer.value))
+        val number = complex.textBeforeUnit(answer.value)
+        return ShownAnswer(Kind.Quantity, number, unitText(unit, isPlural = true), unit.key())
+    }
+
+    private fun polar(answer: Answer.Polar): String {
+        val size = numbers.format(answer.size, Precision.Quantity)
+        val angle = numbers.format(answer.angle, Precision.Quantity)
+        return "$size ∠ ${ShownAnswer(Kind.Quantity, angle, unitText(answer.unit, isPlural = true)).text}"
     }
 
     /** Without spaces and groups of digits, so that it can be typed. */

@@ -57,7 +57,7 @@ internal class Moments(private val here: NamedZone) {
     fun difference(left: PointValue, right: PointValue): Measure = if (left.isDay && right.isDay) {
         val days = ChronoUnit.DAYS.between(right.at.toLocalDate(), left.at.toLocalDate())
         val count = days.toBigInteger().toFraction()
-        Measure(count * secondsPerDay, duration, day, span = CalendarSpan.ofDays(count))
+        Measure((count * secondsPerDay).toScalar(), duration, day, span = CalendarSpan.ofDays(count))
     } else {
         elapsed(Duration.between(right.at, left.at))
     }
@@ -69,7 +69,7 @@ internal class Moments(private val here: NamedZone) {
         val seconds = Fraction.of(
             BigDecimal.valueOf(time.seconds) + BigDecimal.valueOf(time.nano.toLong(), NANO_DIGITS),
         )
-        return Measure(seconds, duration, hour, span = CalendarSpan.ofSeconds(seconds))
+        return Measure(seconds.toScalar(), duration, hour, span = CalendarSpan.ofSeconds(seconds))
     }
 
     private fun secondsAndNanos(seconds: Fraction): Pair<Long, Long> {

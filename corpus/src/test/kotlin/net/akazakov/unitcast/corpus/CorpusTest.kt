@@ -22,7 +22,7 @@ import java.time.ZoneId
 internal val disputedRows = setOf("82-25")
 
 /** Errors that nobody can see before the values are calculated. The query itself is well formed. */
-private val errorsOfTheEvaluator = setOf("division_by_zero", "out_of_domain")
+private val errorsOfTheEvaluator = setOf("undefined", "out_of_domain")
 
 private val expectedReasons =
     mapOf(
@@ -48,7 +48,7 @@ class CorpusTest {
         )
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(listOf(3495, 3382, 112), listOf(rows.size, checked.size, deferred.size))
+        assertEquals(listOf(3621, 3573, 47), listOf(rows.size, checked.size, deferred.size))
     }
 
     @Test
@@ -67,7 +67,7 @@ class CorpusTest {
         }
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(2844, trees.size)
+        assertEquals(2970, trees.size)
     }
 
     @Test

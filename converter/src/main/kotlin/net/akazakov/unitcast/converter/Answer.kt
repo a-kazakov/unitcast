@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.converter
 
+import net.akazakov.unitcast.evaluator.Scalar
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.tree.NamedZone
@@ -9,7 +10,12 @@ import java.time.ZonedDateTime
 
 /** One form in which a result can be shown. The numbers are exact; the interface rounds them. */
 public sealed interface Answer {
-    public class Quantity(public val amount: Fraction, public val unit: UnitExpression) : Answer
+    public class Quantity(
+        public val amount: Fraction,
+        public val unit: UnitExpression,
+        /** An amount that has to be visible, because the user has written it: seconds in `1 h 2 s`. */
+        public val step: Fraction? = null,
+    ) : Answer
 
     /** The sum of whole numbers of several units, the largest first; the last number may have a fraction. */
     public class Combined(public val isNegative: Boolean, public val parts: List<Part>) : Answer {
@@ -17,6 +23,12 @@ public sealed interface Answer {
     }
 
     public class Number(public val value: Fraction) : Answer
+
+    /** A number that is not real, or infinite, with its unit if it has one. */
+    public class Unusual(public val value: Scalar, public val unit: UnitExpression?) : Answer
+
+    /** The complex number of this [size] in the direction of an [angle] in [unit]. */
+    public class Polar(public val size: Fraction, public val angle: Fraction, public val unit: UnitExpression) : Answer
 
     public class Percent(public val hundredths: Fraction) : Answer
 

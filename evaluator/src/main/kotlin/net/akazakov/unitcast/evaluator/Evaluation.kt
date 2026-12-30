@@ -1,7 +1,7 @@
 package net.akazakov.unitcast.evaluator
 
-import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 import net.akazakov.unitcast.parser.core.tree.Target
@@ -17,9 +17,10 @@ public sealed interface Evaluation {
 /** Why a well-formed query has no value, and the part of its text that is to blame. */
 public data class EvaluationError(val reason: Reason, val span: Span) {
     public enum class Reason {
-        DivisionByZero,
+        /** The limit can be anything: 0/0, or infinity minus infinity. */
+        Undefined,
 
-        /** The operation has no result for this value: a root of a negative number, 0^0, a day in the year 10000. */
+        /** The operation has no result for this value: the arcsine of 2, 0^0, a day in the year 10000. */
         OutOfDomain,
 
         /** The number has more digits than anybody would read. */
@@ -39,15 +40,15 @@ public sealed interface Result {
 /** A number, or a quantity of anything but time on a calendar. */
 public class Amount(
     /** In base units: SI, bits, US dollars, kelvins above absolute zero. */
-    public val value: Fraction,
+    public val value: Scalar,
     public val dimension: Dimension,
     /** The form that the operands suggest; `null` for a plain number, or if they suggest none. */
     public val source: Target?,
     override val target: Target?,
     /** Whether the query only names an amount, like `5 ft 3 in`, and does not calculate one. */
     public val isWritten: Boolean,
-    /** Whether the query names it in several units. The number in one of them is then something new. */
-    public val isChain: Boolean = false,
+    /** The last unit, if the query names the amount in several. The number in one of them is then something new. */
+    public val smallestPart: CatalogUnit? = null,
 ) : Result
 
 /** A moment without a fraction of its second, together with the zone whose clock shows it. */

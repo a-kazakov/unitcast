@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.converter
 
 import net.akazakov.unitcast.evaluator.Amount
+import net.akazakov.unitcast.evaluator.Scalar
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.tree.NamedZone
@@ -112,7 +113,7 @@ class ConverterTest {
         assertEquals("1 hertz", written("60 revolution/minute", count = 1))
         assertEquals("120 revolution/minute", written("2 hertz", count = 1))
         assertEquals("5 hertz, 300 revolution/minute", calculated("5 beat/second", count = 3).substringAfter(", "))
-        val frequency = with(UnitData.unit("hertz")) { Amount(Fraction.of(5), dimension, null, null, false) }
+        val frequency = with(UnitData.unit("hertz")) { Amount(scalar(5), dimension, null, null, false) }
         assertFalse("revolution" in answers(frequency).joinToString { show(it) })
     }
 
@@ -132,8 +133,8 @@ class ConverterTest {
 
     @Test
     fun `a result without any known unit is shown in the units of its dimension`() {
-        val area = Amount(Fraction.of(12), UnitData.unit("acre").dimension, null, null, isWritten = false)
-        val odd = Amount(Fraction.of(12), UnitData.expression("kilogram^2/meter").dimension(), null, null, false)
+        val area = Amount(scalar(12), UnitData.unit("acre").dimension, null, null, isWritten = false)
+        val odd = Amount(scalar(12), UnitData.expression("kilogram^2/meter").dimension(), null, null, false)
 
         assertEquals("12 meter^2", show(answers(area).first { it.unit.key() == "meter^2" }))
         assertEquals("12 kilogram^2/meter", answers(odd).joinToString { show(it) })
@@ -192,7 +193,7 @@ class ConverterTest {
     @Test
     fun `numbers, percentages and digits have one answer`() {
         fun answer(source: Target?, target: Target?): Answer {
-            val amount = Amount(Fraction.of(1, 4), Dimension.None, source, target, isWritten = false)
+            val amount = Amount(Scalar.Finite(Fraction.of(1, 4)), Dimension.None, source, target, isWritten = false)
             return converter.answersTo(amount, request(5)).single()
         }
 
@@ -200,6 +201,38 @@ class ConverterTest {
         assertEquals(Fraction.of(25), (answer(null, Target.Percent) as Answer.Percent).hundredths)
         assertEquals(Fraction.of(25), (answer(Target.Percent, null) as Answer.Percent).hundredths)
         assertEquals(16, (answer(null, Target.NumberBase(16)) as Answer.Digits).radix)
+    }
+
+    @Test
+    fun `an infinite amount has one answer in the unit of the calculation, or in a usual one`() {
+        fun answer(unit: String, target: String? = null): String {
+            val forms = listOf(unit, target).map { form -> form?.let { Target.Unit(UnitData.expression(it)) } }
+            val dimension = UnitData.expression(unit).dimension()
+            val amount = Amount(Scalar.Infinite.Positive, dimension, forms[0], forms[1], isWritten = false)
+            val answer = converter.answersTo(amount, request(5)).single() as Answer.Unusual
+            assertEquals(Scalar.Infinite.Positive, answer.value)
+            return checkNotNull(answer.unit).key()
+        }
+
+        assertEquals("kilometer/hour", answer("kilometer/hour"))
+        assertEquals("fahrenheit", answer("celsius", "fahrenheit"))
+        assertEquals("second", answer("gigabyte*second/megabit"))
+    }
+
+    @Test
+    fun `a complex number is also shown in its polar form, in the unit of angles that the user likes`() {
+        fun polar(favourites: List<String>): Answer.Polar {
+            val number = Scalar.Finite(Fraction.Zero, Fraction.of(-2))
+            val amount = Amount(number, Dimension.None, null, null, isWritten = false)
+            val (first, second) = converter.answersTo(amount, request(5, favourites))
+            assertEquals(number, (first as Answer.Unusual).value)
+            return second as Answer.Polar
+        }
+
+        assertEquals(Fraction.of(2), polar(emptyList()).size)
+        assertEquals(Fraction.of(-90), polar(listOf("meter")).angle)
+        assertEquals("degree", polar(emptyList()).unit.key())
+        assertEquals("radian", polar(listOf("radian", "degree")).unit.key())
     }
 
     private fun written(text: String, count: Int = 9, favourites: List<String> = emptyList()): String =
@@ -213,12 +246,14 @@ class ConverterTest {
         return answers(amount, count, favourites).joinToString { show(it) }
     }
 
+    private fun scalar(number: Int): Scalar = Scalar.Finite(Fraction.of(number))
+
     /** What the evaluator would make of `5 kilometer`. */
     private fun amount(text: String, isWritten: Boolean): Amount {
         val unit = UnitData.expression(text.substringAfter(' '))
         val number = Fraction.of(BigDecimal(text.substringBefore(' ')))
         val value = number * checkNotNull(conversion.factorOf(unit)) + conversion.zeroOf(unit)
-        return Amount(value, unit.dimension(), Target.Unit(unit), null, isWritten)
+        return Amount(Scalar.Finite(value), unit.dimension(), Target.Unit(unit), null, isWritten)
     }
 
     private fun answers(amount: Amount, count: Int = 9, favourites: List<String> = emptyList()): List<Answer.Quantity> {
