@@ -1,0 +1,85 @@
+package net.akazakov.unitcast.parser.core.rule
+
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.Dimension
+import net.akazakov.unitcast.parser.core.tree.Binary
+import net.akazakov.unitcast.parser.core.tree.Convert
+import net.akazakov.unitcast.parser.core.tree.Moment
+import net.akazakov.unitcast.parser.core.tree.NamedZone
+import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.Target
+import net.akazakov.unitcast.parser.core.tree.TimeOfDay
+import java.time.LocalDate
+import java.time.ZonedDateTime
+
+/** The operations on points in time. A moment is not an amount: only a duration can be added to it. */
+public class MomentAlgebra internal constructor(
+    private val now: ZonedDateTime,
+    private val here: NamedZone,
+    /** The dimension of the quantities that can be added to a moment. */
+    public val duration: Dimension,
+) {
+    /** Whether [operand] is a quantity that can be added to a moment. */
+    public fun isDuration(operand: Operand): Boolean =
+        operand.type.kind == ValueType.Kind.Quantity && operand.type.dimension == duration
+
+    /** A time of day as a moment of the current date in its zone; other operands do not change. */
+    public fun anchor(operand: Operand): Operand = when (val node = operand.node) {
+        is TimeOfDay -> anchor(node, daysLater = 0)
+        else -> operand
+    }
+
+    /**
+     * The time from [start] to [end], which have to be moments, days or times of day. If both are times of day
+     * without a zone and the end is before the start, the end is on the next day.
+     */
+    public fun interval(start: Operand, end: Operand): Outcome {
+        val first = start.undatedTime()
+        val last = end.undatedTime()
+        return when {
+            !start.type.isMoment || !end.type.isMoment -> incompatible
+
+            first != null && last != null && last.time < first.time ->
+                difference(anchor(last, daysLater = 1), anchor(start))
+
+            else -> subtract(end, start)
+        }
+    }
+
+    internal fun add(left: Operand, right: Operand): Outcome = when {
+        left.type.isMoment && isDuration(right) -> shifted(left, right, Operator.Add)
+        isDuration(left) && right.type.isMoment -> shifted(right, left, Operator.Add)
+        else -> incompatible
+    }
+
+    internal fun subtract(left: Operand, right: Operand): Outcome = when {
+        left.type.isMoment && isDuration(right) -> shifted(left, right, Operator.Subtract)
+        !left.type.isMoment || !right.type.isMoment -> incompatible
+        left.undatedTime() != null && right.undatedTime() != null -> difference(left, right)
+        else -> difference(anchor(left), anchor(right))
+    }
+
+    /** Shows the moment [value] in the form [target]. */
+    internal fun convert(value: Operand, target: Target, span: Span): Outcome = if (value.type.isMoment) {
+        Outcome.Accepted(Operand(Convert(anchor(value).node, target, span), ValueType.Moment))
+    } else {
+        incompatible
+    }
+
+    private fun shifted(moment: Operand, duration: Operand, operator: Operator): Outcome =
+        Outcome.Accepted(Operand(binary(operator, anchor(moment), duration), ValueType.Moment))
+
+    private fun difference(end: Operand, start: Operand): Outcome =
+        Outcome.Accepted(Operand(binary(Operator.Subtract, end, start), ValueType.quantity(duration)))
+
+    private fun anchor(time: TimeOfDay, daysLater: Long): Operand {
+        val zone = time.zone ?: here
+        val today: LocalDate = now.withZoneSameInstant(zone.id).toLocalDate()
+        return Operand(Moment(today.plusDays(daysLater).atTime(time.time), zone, time.span), ValueType.Moment)
+    }
+}
+
+private fun binary(operator: Operator, left: Operand, right: Operand): Binary =
+    Binary(operator, left.node, right.node, left.node.span.union(right.node.span))
+
+private fun Operand.undatedTime(): TimeOfDay? = (node as? TimeOfDay)?.takeIf { it.zone == null }

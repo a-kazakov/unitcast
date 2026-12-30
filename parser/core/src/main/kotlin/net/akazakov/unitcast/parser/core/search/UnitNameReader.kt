@@ -1,0 +1,85 @@
+package net.akazakov.unitcast.parser.core.search
+
+import net.akazakov.unitcast.parser.core.ReadingChoice
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
+import net.akazakov.unitcast.parser.core.rule.WrittenUnit
+import net.akazakov.unitcast.parser.core.token.QueryWords
+import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.token.TokenList
+import net.akazakov.unitcast.parser.core.tree.UnitExpression
+import net.akazakov.unitcast.parser.core.tree.UnitFactor
+
+/** A word or a phrase for a unit, up to the token [end]. */
+internal class UnitName(val end: Int, val spelling: UnitSpelling, val evidence: Evidence, private val span: Span) {
+    fun toUnit(exponent: Int): WrittenUnit {
+        val factors = spelling.reading.factors.map { UnitFactor(it.unit, it.exponent * exponent, span) }
+        return WrittenUnit(UnitExpression(factors), spelling.reading.count)
+    }
+}
+
+/** Reads the names of units and gives a cost to each of their readings. */
+internal class UnitNameReader(
+    private val tokens: TokenList,
+    private val words: QueryWords,
+    private val readings: ReadingIndex,
+    choices: List<ReadingChoice>,
+) {
+    private val names = HashMap<Pair<Int, Boolean>, List<UnitName>>()
+
+    /** The choices that name a reading which exists at their place. */
+    private val choices: List<ReadingChoice> =
+        choices.filter { choice ->
+            (0..<tokens.size).any { start ->
+                tokens[start].span.start == choice.span.start && readingsAt(start, choice.span).contains(choice.reading)
+            }
+        }
+
+    /**
+     * All readings of all names at [start]. The first reading of the longest name costs nothing.
+     *
+     * A sign that is written before a number is not a unit after another number, unless [isBeforeNumber].
+     */
+    fun namesAt(start: Int, isBeforeNumber: Boolean = false): List<UnitName> = names.getOrPut(start to isBeforeNumber) {
+        var isShorter = false
+        words.ends(start).flatMap { end ->
+            val spellings = words.unitsAt(start, end).takeUnless { isFunction(start, end) }.orEmpty()
+            val usable = spellings.filter { isBeforeNumber || !it.writtenBefore || tokens[end] !is Token.Number }
+            namesOf(start, end, usable, isShorter).also { isShorter = isShorter || spellings.isNotEmpty() }
+        }
+    }
+
+    private fun namesOf(start: Int, end: Int, spellings: List<UnitSpelling>, isShorter: Boolean): List<UnitName> {
+        val span = tokens.span(start, end)
+        val choice = choices.firstOrNull { it.span.overlaps(span) }
+        val distinct = spellings.distinctBy { it.reading }
+        return distinct.withIndex()
+            .filter { (_, spelling) -> choice == null || (choice.span == span && choice.reading == spelling.reading) }
+            .map { (rank, spelling) ->
+                val cost = if (choice == null) costOf(rank, isShorter) else 0
+                UnitName(end, spelling, Evidence.of(readings.numberOf(span, rank, spelling.reading), cost), span)
+            }
+    }
+
+    /** One demotion costs more than any sum of ranks that can decide between equal numbers of demotions. */
+    private fun costOf(rank: Int, isShorter: Boolean): Int = when {
+        isShorter -> DEMOTION + SHORTER + rank
+        rank > 0 -> DEMOTION + rank
+        else -> 0
+    }
+
+    private fun isFunction(start: Int, end: Int): Boolean =
+        tokens.isSymbol(end, "(") && words.functionAt(start)?.end == end
+
+    private fun readingsAt(start: Int, span: Span) =
+        words.ends(start).filter { tokens.span(start, it) == span }.flatMap { words.unitsAt(start, it) }.map {
+            it.reading
+        }
+
+    private fun Span.overlaps(other: Span): Boolean = start < other.end && other.start < end
+
+    private companion object {
+        const val DEMOTION = 100
+        const val SHORTER = 50
+    }
+}

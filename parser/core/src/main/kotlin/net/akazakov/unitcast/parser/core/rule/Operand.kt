@@ -1,0 +1,56 @@
+package net.akazakov.unitcast.parser.core.rule
+
+import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.tree.Node
+import net.akazakov.unitcast.parser.core.tree.NumberLiteral
+import net.akazakov.unitcast.parser.core.tree.Target
+import net.akazakov.unitcast.parser.core.tree.UnitExpression
+import java.math.BigDecimal
+
+/** A part of the query with one meaning. */
+public class Operand(
+    public val node: Node,
+    public val type: ValueType,
+    /**
+     * The operands that a rule has joined into this one, for a word whose meaning depends on the whole chain,
+     * as in `a by b by c`. Only the rule that sets it reads it.
+     */
+    public val chain: List<Operand> = emptyList(),
+    /** Whether the operand is in parentheses of its own. */
+    public val isGrouped: Boolean = false,
+) {
+    internal fun grouped(): Operand = Operand(node, type, isGrouped = true)
+
+    public companion object {
+        /** A plain number that the text says without digits, such as a number word. */
+        public fun number(value: BigDecimal, span: Span): Operand =
+            Operand(NumberLiteral(value, written = null, span), ValueType.Number)
+    }
+}
+
+/** The result of an operation. */
+public sealed interface Outcome {
+    /** Continues with an accepted operand; a rejection stays as it is. */
+    public fun then(next: (Operand) -> Outcome): Outcome = when (this) {
+        is Accepted -> next(operand)
+        is Rejected -> this
+    }
+
+    public class Accepted(public val operand: Operand) : Outcome
+
+    public class Rejected(public val reason: Reason) : Outcome
+}
+
+/** A unit as the query writes it, without a number. */
+public class WrittenUnit internal constructor(
+    public val expression: UnitExpression,
+    /** A number that the word for the unit contains; usually one. */
+    internal val count: BigDecimal,
+) {
+    /** The type of a quantity of this unit. */
+    public val type: ValueType = expression.valueType()
+
+    /** The unit as the form of an answer, or `null` if its word contains a number, which no answer can show. */
+    public fun toTarget(): Target.Unit? = Target.Unit(expression).takeIf { count.compareTo(BigDecimal.ONE) == 0 }
+}

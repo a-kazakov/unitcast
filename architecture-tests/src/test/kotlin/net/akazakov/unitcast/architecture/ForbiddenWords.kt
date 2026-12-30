@@ -10,15 +10,15 @@ private val contextWords =
     )
 
 /**
- * Ordinary words of programming, mathematics and the calendar that also name a unit or a dimension. They
- * are allowed in identifiers and the prose of comments, but not in string literals or in a quantity such as
- * "3 blips" in a comment. When new data clashes with another ordinary word, the build fails and the word is
- * added here.
+ * Ordinary words of programming, mathematics and the calendar that also name a unit or a dimension, or, like
+ * "may", something else in the data. They are allowed in identifiers and the prose of comments, but not in
+ * string literals or in a quantity such as "3 blips" in a comment. When new data clashes with another ordinary
+ * word, the build fails and the word is added here.
  */
 private val ordinaryWords =
     setOf(
         "second", "minute", "hour", "day", "week", "month", "year", "time", "point", "bar", "degree", "length",
-        "area", "volume", "power", "force", "speed", "weight", "data", "bit", "byte",
+        "area", "volume", "power", "force", "speed", "weight", "data", "bit", "byte", "may",
     )
 
 private val identifier = Regex("""[\p{L}_]+""")

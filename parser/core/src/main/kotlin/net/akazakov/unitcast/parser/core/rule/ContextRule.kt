@@ -1,0 +1,139 @@
+package net.akazakov.unitcast.parser.core.rule
+
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.language.LanguagePack
+import net.akazakov.unitcast.parser.core.language.WordRole
+import net.akazakov.unitcast.parser.core.tree.NamedZone
+import net.akazakov.unitcast.parser.core.tree.Operator
+import java.time.ZonedDateTime
+
+/**
+ * A rule for one context-dependent word or family of phrases.
+ *
+ * The parser core knows this interface and nothing about its implementations. Each implementation
+ * lives in its own package of the rules module and is registered in one list there. The core tries
+ * every part that listens to a word, and the types of the operands decide which one applies.
+ */
+public interface ContextRule {
+    /** Stable identifier of the rule, unique among registered rules. */
+    public val id: String
+
+    /** The places in the grammar where the rule takes part. */
+    public val parts: List<RulePart>
+}
+
+/** One place in the grammar where a rule takes part. */
+public sealed interface RulePart {
+    /** The roles of the words that this part listens to. */
+    public val roles: Set<WordRole>
+}
+
+/** Joins the values on both sides of a word. */
+public class InfixPart(
+    public val trigger: Trigger,
+    /** How tightly the word binds. The left side is anything of this level or a tighter one. */
+    public val level: Level,
+    /** The loosest level on the right side. */
+    public val right: Level,
+    /** The meaning of the two sides together, or `null` if this part has nothing to say about them. */
+    public val combine: (context: RuleContext, left: Operand, right: Operand) -> Outcome?,
+) : RulePart {
+    override val roles: Set<WordRole> = setOfNotNull((trigger as? Trigger.Word)?.role)
+}
+
+/** Changes what an arithmetic sign means for some operands. */
+public class SignPart(
+    public val operator: Operator,
+    /** The meaning of the two sides together, or `null` if the usual arithmetic applies. */
+    public val combine: (context: RuleContext, left: Operand, right: Operand) -> Outcome?,
+) : RulePart {
+    override val roles: Set<WordRole> = emptySet()
+}
+
+/** A word that comes after a value. */
+public class PostfixPart(
+    public val role: WordRole,
+    public val level: PostfixLevel,
+    /** The meaning of the value with the word at `word` after it, or `null` if there is none. */
+    public val apply: (context: RuleContext, operand: Operand, word: Span) -> Outcome?,
+) : RulePart {
+    override val roles: Set<WordRole> = setOf(role)
+}
+
+/** A phrase that is a value by itself. If one matches, the core does not read a plain number there. */
+public class LiteralPart(
+    override val roles: Set<WordRole>,
+    /** All ways to read a value that starts where the scope starts. */
+    public val read: (scope: LiteralScope) -> List<LiteralMatch>,
+) : RulePart
+
+/** A word between two units without a number, which divides the first by the second. */
+public class UnitJoinPart(public val role: WordRole) : RulePart {
+    override val roles: Set<WordRole> = setOf(role)
+}
+
+/** A word that converts the value on its left into the target on its right. */
+public class ConversionPart(public val role: WordRole) : RulePart {
+    override val roles: Set<WordRole> = setOf(role)
+}
+
+/** A form of the answer other than a unit. */
+public class TargetPart(
+    override val roles: Set<WordRole>,
+    /** All targets that start where the scope starts. */
+    public val read: (scope: LiteralScope) -> List<TargetMatch>,
+) : RulePart
+
+/** What has to come between the operands of an [InfixPart]. */
+public sealed interface Trigger {
+    public class Word(public val role: WordRole) : Trigger
+
+    /** Nothing. The right side then has to start with a number. */
+    public data object Adjacent : Trigger
+}
+
+/** How tightly parts of a query stick together, the loosest first. */
+public enum class Level {
+    /** The answer as a whole: conversions and intervals. */
+    Conversion,
+
+    /** Terms. */
+    Sum,
+
+    /** Factors. */
+    Product,
+
+    /** Phrases that bind to the next value only, such as a part of something. */
+    Phrase,
+
+    /** A value with its sign. */
+    Unary,
+
+    /** Quantities next to each other. */
+    Neighbour,
+
+    /** The parts of one moment. */
+    Join,
+
+    /** A number with its unit, its exponent and its postfixes. */
+    Power,
+}
+
+public enum class PostfixLevel {
+    /** Directly after a number without a unit. */
+    Number,
+
+    /** After a chain of neighbouring quantities. */
+    Neighbour,
+}
+
+/** What the meaning of a query may depend on besides its text. */
+public class RuleContext internal constructor(
+    /** The current moment in the zone of the user. */
+    public val now: ZonedDateTime,
+    /** The zone of the user. */
+    public val here: NamedZone,
+    public val algebra: Algebra,
+    public val moments: MomentAlgebra,
+    public val language: LanguagePack,
+)

@@ -1,0 +1,133 @@
+package net.akazakov.unitcast.parser.rules
+
+import net.akazakov.unitcast.parser.core.AmbiguousWord
+import net.akazakov.unitcast.parser.core.DateOrder
+import net.akazakov.unitcast.parser.core.LocaleData
+import net.akazakov.unitcast.parser.core.ParseResult
+import net.akazakov.unitcast.parser.core.ReadingChoice
+import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.rules.InventedWorld.assertFailures
+import net.akazakov.unitcast.parser.rules.InventedWorld.assertMeanings
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+
+/** Ambiguous words, and words that several rules want. `dax` is heavy first and wet second. */
+class ReadingsTest {
+    @Test
+    fun `the first reading wins if nothing rules it out`() {
+        assertMeanings(
+            "8 dax" to "8 heavy daxes",
+            "8 dax + 3 dax" to "8 heavy daxes + 3 heavy daxes",
+            "8 dax * 3 blips" to "8 heavy daxes × 3 blips",
+        )
+    }
+
+    @Test
+    fun `the dimensions choose another reading`() {
+        assertMeanings(
+            "8 dax in dollops" to "8 wet daxes → dollops",
+            "1/2 dax in dollops" to "(1 ÷ 2) wet daxes → dollops",
+            "8 dax + 3 dollops" to "8 wet daxes + 3 dollops",
+            "8 dax + 3 dax in dollops" to "8 wet daxes + 3 wet daxes → dollops",
+            "3 dollops at ¤2/dax" to "3 dollops × 2 FRB/wet dax",
+        )
+    }
+
+    @Test
+    fun `the error is that of the first reading`() {
+        assertFailures(Reason.IncompatibleUnits, "8 dax in blips" to "8 dax in blips")
+        // As a wet one it would be a valid rate, but nobody would expect that.
+        assertFailures(Reason.AmbiguousRate, "5 glims at 3 dax/glim" to "5 glims at 3 dax/glim")
+    }
+
+    @Test
+    fun `words whose other readings survive are listed`() {
+        assertEquals(listOf("dax: heavy-dax of heavy-dax, wet-dax"), ambiguousWordsIn("8 dax"))
+        assertEquals(emptyList<String>(), ambiguousWordsIn("8 dax in dollops"))
+        assertEquals(
+            listOf("dax: heavy-dax of heavy-dax, wet-dax", "dax: heavy-dax of heavy-dax, wet-dax"),
+            ambiguousWordsIn("8 dax + 3 dax"),
+        )
+        assertEquals(listOf("dax: heavy-dax of heavy-dax, wet-dax"), ambiguousWordsIn("8 dax * (3 dax in dollops)"))
+    }
+
+    @Test
+    fun `a choice forces a reading`() {
+        val (heavy, wet) = wordsIn("8 dax").single().options
+
+        assertEquals("8 wet daxes", readWith(ReadingChoice(Span(2, 5), wet), "8 dax"))
+        assertEquals("8 heavy daxes", readWith(ReadingChoice(Span(2, 5), heavy), "8 dax"))
+        assertEquals("8 wet daxes + 3 wet daxes", readWith(ReadingChoice(Span(10, 13), wet), "8 dax + 3 dax"))
+        assertEquals("IncompatibleUnits", readWith(ReadingChoice(Span(2, 5), wet), "8 dax in glims"))
+    }
+
+    @Test
+    fun `a choice keeps the other options`() {
+        val wet = wordsIn("8 dax").single().options.last()
+        val result = InventedWorld.parse("8 dax * 3 dax", choices = listOf(ReadingChoice(Span(2, 5), wet)))
+
+        assertEquals(
+            listOf("dax: wet-dax of heavy-dax, wet-dax", "dax: heavy-dax of heavy-dax, wet-dax"),
+            describe(result, "8 dax * 3 dax"),
+        )
+    }
+
+    @Test
+    fun `a choice for another text is ignored`() {
+        val wet = wordsIn("8 dax").single().options.last()
+
+        assertEquals("8 blips", readWith(ReadingChoice(Span(2, 7), wet), "8 blips"))
+        assertEquals("8 heavy daxes", readWith(ReadingChoice(Span(1, 4), wet), "8 dax"))
+        assertEquals("8", readWith(ReadingChoice(Span(20, 30), wet), "8"))
+    }
+
+    @Test
+    fun `the region puts its spelling first`() {
+        val elsewhere = LocaleData("WW", decimalSeparator = '.', groupSeparator = ',', DateOrder.MonthFirst)
+
+        assertEquals("8 heavy daxes", InventedWorld.read("8 daxy"))
+        assertEquals("8 wet daxes", InventedWorld.read("8 daxy", elsewhere))
+        assertEquals("8 heavy daxes → glims", InventedWorld.read("8 daxy in glims", elsewhere))
+    }
+
+    @Test
+    fun `one word for several rules`() {
+        assertMeanings(
+            // The unit, the conversion and the division.
+            "5 in in in" to "5 blips → blips",
+            "5 in in 2 zorks" to "5 blips ÷ 2 zorks",
+            // The conversion and the interval.
+            "9:00 to far away" to "Dudeka 29, 2026, 9:00 early home → far away",
+            "9:00 to 17:30 to zorklets" to "5:30 late − 9:00 early → zorklets",
+            // The rate and the moment.
+            "tomorrow at noon - now at noon" to "IncompatibleUnits: now at noon",
+            // The word in a number and between two moments.
+            "between sento and kvin zorks ago and now" to
+                "Dudeka 29, 2026, 9:36 late home − (Dudeka 29, 2026, 9:36 late home − 105 zorks)",
+            // Before a duration, and inside a phrase.
+            "3 zorks from now" to "Dudeka 29, 2026, 9:36 late home + 3 zorks",
+            "from now to tomorrow" to "Dudeka 30, 2026 − Dudeka 29, 2026, 9:36 late home",
+        )
+    }
+
+    private fun wordsIn(text: String): List<AmbiguousWord> =
+        (InventedWorld.parse(text) as ParseResult.Success).ambiguousWords
+
+    private fun ambiguousWordsIn(text: String): List<String> = describe(InventedWorld.parse(text), text)
+
+    private fun describe(result: ParseResult, text: String): List<String> =
+        (result as ParseResult.Success).ambiguousWords.map { word ->
+            val options = word.options.joinToString { it.name }
+            "${text.substring(word.span.start, word.span.end)}: ${word.selected.name} of $options"
+        }
+
+    private val UnitReading.name: String get() = factors.single().unit.id
+
+    private fun readWith(choice: ReadingChoice, text: String): String =
+        when (val result = InventedWorld.parse(text, choices = listOf(choice))) {
+            is ParseResult.Success -> InventedWorld.print(result.tree)
+            is ParseResult.Failure -> result.error.reason.toString()
+        }
+}
