@@ -1,0 +1,109 @@
+package net.akazakov.unitcast.ui
+
+import androidx.compose.runtime.Immutable
+import net.akazakov.unitcast.calculation.Calculation
+import net.akazakov.unitcast.data.HistoryEntry
+import net.akazakov.unitcast.engine.Response
+import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.evaluator.EvaluationError
+import net.akazakov.unitcast.parser.core.AmbiguousWord
+import net.akazakov.unitcast.parser.core.ParseError
+import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.print.ParsedLine
+import java.time.LocalDate
+
+/** Everything that the screen shows, except the text in the field, which belongs to the field. */
+@Immutable
+data class ScreenState(
+    /** The last useful result; `null` if the field is empty. It stays while the user is in the middle of a query. */
+    val result: Result? = null,
+    /** What is wrong with the text in the field. Then [result] belongs to an earlier text. */
+    val problem: Problem? = null,
+    val history: List<HistoryEntry> = emptyList(),
+)
+
+/** The answers to the query [text]. */
+@Immutable
+class Result(
+    val text: String,
+    val parsed: ParsedLine,
+    val words: List<AmbiguousWord>,
+    val answers: List<ShownAnswer>,
+    /** The date of the exchange rates, if the answers depend on them. */
+    val ratesDate: LocalDate?,
+)
+
+/** An error at [span] of the query [text]. */
+@Immutable
+data class Problem(val text: String, val span: Span, val kind: Kind) {
+    enum class Kind {
+        UnknownWord,
+        InvalidNumber,
+        MissingOperator,
+        Syntax,
+        IncompatibleUnits,
+        AmbiguousRate,
+        TooComplex,
+        DivisionByZero,
+        OutOfDomain,
+        TooLarge,
+        MissingRate,
+    }
+}
+
+/** What one calculation means for the screen. */
+internal sealed interface Outcome {
+    data object Nothing : Outcome
+
+    class Success(val result: Result) : Outcome
+
+    /** The user has not finished typing. */
+    data object Unfinished : Outcome
+
+    class Failure(val problem: Problem) : Outcome
+}
+
+internal fun outcomeOf(text: String, calculation: Calculation): Outcome = when (val response = calculation.response) {
+    is Response.Answered -> Outcome.Success(
+        Result(
+            text,
+            response.parsed,
+            response.alternatives,
+            response.answers,
+            calculation.ratesDate.takeIf { response.usesRates },
+        ),
+    )
+
+    is Response.NotUnderstood -> kindOf(response.error).toOutcome(text, response.error.span)
+
+    is Response.NotComputable -> kindOf(response.error).toOutcome(text, response.error.span)
+}
+
+internal fun ScreenState.after(outcome: Outcome): ScreenState = when (outcome) {
+    Outcome.Nothing -> copy(result = null, problem = null)
+    Outcome.Unfinished -> copy(problem = null)
+    is Outcome.Success -> copy(result = outcome.result, problem = null)
+    is Outcome.Failure -> copy(problem = outcome.problem)
+}
+
+private fun Problem.Kind?.toOutcome(text: String, span: Span): Outcome =
+    if (this == null) Outcome.Unfinished else Outcome.Failure(Problem(text, span, this))
+
+private fun kindOf(error: ParseError): Problem.Kind? = when (error.reason) {
+    Reason.Incomplete -> null
+    Reason.UnknownWord -> Problem.Kind.UnknownWord
+    Reason.InvalidNumber -> Problem.Kind.InvalidNumber
+    Reason.MissingOperator -> Problem.Kind.MissingOperator
+    Reason.Syntax -> Problem.Kind.Syntax
+    Reason.IncompatibleUnits -> Problem.Kind.IncompatibleUnits
+    Reason.AmbiguousRate -> Problem.Kind.AmbiguousRate
+    Reason.TooComplex -> Problem.Kind.TooComplex
+}
+
+private fun kindOf(error: EvaluationError): Problem.Kind = when (error.reason) {
+    EvaluationError.Reason.DivisionByZero -> Problem.Kind.DivisionByZero
+    EvaluationError.Reason.OutOfDomain -> Problem.Kind.OutOfDomain
+    EvaluationError.Reason.TooLarge -> Problem.Kind.TooLarge
+    EvaluationError.Reason.MissingRate -> Problem.Kind.MissingRate
+}

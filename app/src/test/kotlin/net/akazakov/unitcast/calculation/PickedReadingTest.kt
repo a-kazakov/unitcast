@@ -1,0 +1,39 @@
+package net.akazakov.unitcast.calculation
+
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.units.UnitData
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+import java.math.BigDecimal
+
+class PickedReadingTest {
+    @Test
+    fun `a pick survives storage`() {
+        val factors = listOf(TemplateFactor(UnitData.unit("mile"), 1), TemplateFactor(UnitData.unit("hour"), -1))
+        val reading = UnitReading(factors, BigDecimal("12"))
+        val pick = PickedReading.of(Span(2, 4), reading)
+        val restored = PickedReading.decoded(pick.encoded())
+        assertEquals(pick, restored)
+        assertEquals(reading, restored?.toChoice()?.reading)
+    }
+
+    @Test
+    fun `a pick of an unknown unit is ignored`() {
+        assertNull(PickedReading(0, 1, "1*no-such-unit^1").toChoice())
+        assertNull(PickedReading.decoded("garbage"))
+    }
+
+    @Test
+    fun `an edit around the word keeps the pick and an edit of the word does not`() {
+        val picks = listOf(PickedReading(2, 4, "1*ounce^1"))
+        assertEquals(picks, picks.keptAfterEdit("8 oz", "8 oz in"))
+        assertEquals(picks, picks.keptAfterEdit("8 oz", "9 oz"))
+        assertEquals(listOf(PickedReading(4, 6, "1*ounce^1")), picks.keptAfterEdit("8 oz", "1.8 oz"))
+        assertEquals(listOf(PickedReading(1, 3, "1*ounce^1")), picks.keptAfterEdit("8 oz", " oz"))
+        assertEquals(emptyList<PickedReading>(), picks.keptAfterEdit("8 oz", "8 lb"))
+        assertEquals(emptyList<PickedReading>(), picks.keptAfterEdit("8 oz", ""))
+    }
+}
