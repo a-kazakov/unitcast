@@ -73,11 +73,22 @@ class EngineTest {
         val response = answered("5 ft to ft+in", Options(5, favourites = usesOf("yard")))
         val answer = response.answers.single()
 
-        assertEquals(listOf("foot", "inch"), response.units)
-        assertEquals(listOf("foot", "inch"), answer.units)
+        assertEquals(listOf("foot", "inch", "foot+inch"), response.units)
+        assertEquals(listOf("foot"), answer.units)
         assertEquals(Kind.Combined, answer.kind)
         assertEquals("5 ft", answer.text)
         assertFalse(response.convertsTo("yard"))
+        assertEquals(listOf("foot", "inch", "foot+inch"), answered("176 cm to ft+in").answers.single().units)
+        // These two are no set of the data.
+        assertEquals(listOf("mile", "foot"), answered("2 miles in mi+ft").units)
+    }
+
+    @Test
+    fun `a set of units is no unit that a button can type`() {
+        val history = Options(5, favourites = usesOf("foot+inch", "foot"))
+
+        assertFalse(answered("176 cm", history).convertsTo("foot+inch"))
+        assertEquals("5 ft 9.29 in", answered("176 cm", history).answers.first().text)
     }
 
     @Test
@@ -439,7 +450,7 @@ class EngineTest {
             "5 euros 50 cents in USD" to "6.88 USD",
             "5 h 20 min" to "5.33 h",
         ).forEach { (query, answer) -> assertEquals(answer, main(query), query) }
-        assertEquals("60.03 min", answered("1 h + 2 s").answers[2].text)
+        assertEquals("60.03 min", answered("1 h + 2 s").answers[1].text)
     }
 
     @Test
@@ -489,12 +500,36 @@ class EngineTest {
         assertEquals(Kind.Percent to "50%", main("1/2 in percent"))
         assertEquals(Kind.Digits to "1010", main("10 in binary"))
         assertEquals(Kind.Unix to "1798608960", main("now in unix"))
-        assertEquals(Kind.LocalTime to "December 30, 2026", main("tomorrow"))
+        assertEquals(Kind.LocalTime to "December 29, 2026, 9:36 pm Pacific", main("now"))
+        assertEquals(Kind.FromNow to "in 1 day", main("tomorrow"))
+        assertEquals("in 3 h", answered("now + 3 h").answers[2].text)
+    }
+
+    @Test
+    fun `a query that is only a date answers how far it is, and this answer can be typed to get the date`() {
+        fun answers(query: String) = answered(query).answers.map { it.text }
+
         assertEquals(
-            listOf("December 30, 2026", "December 30, 2026, 8:00 am UTC", "+1 day", "1798617600"),
-            answered("tomorrow").answers.map { it.text },
+            listOf("in 7 days", "January 5, 2027", "January 5, 2027, 8:00 am UTC", "1799136000"),
+            answers("jan 5"),
         )
-        assertEquals("−2 h", answered("2 hours ago").answers[2].text)
+        assertEquals(listOf("4 days ago", "December 25, 2026"), answers("dec 25, 2026").take(2))
+        assertEquals(listOf("today", "December 29, 2026"), answers("dec 29").take(2))
+        assertEquals("in 368 days", answers("january 1, 2028").first())
+        // What the query writes is not repeated.
+        assertEquals(listOf("January 5, 2027", "January 5, 2027, 8:00 am UTC", "1799136000"), answers("In 7 days"))
+        assertEquals("December 29, 2026", answers("today").first())
+        assertEquals("December 25, 2026", answers("4 days ago").first())
+        assertEquals("December 29, 2026, 7:36 pm Pacific", answers("2 hours ago").first())
+        assertEquals(1, answered("today", Options(1)).answers.size)
+        // A calculation and a time of day are not only a date.
+        assertEquals("January 5, 2027", answers("dec 29 + 7 days").first())
+        assertEquals("January 5, 2027, 9:00 am Pacific", answers("jan 5 at 9 am").first())
+        assertEquals(listOf("1799136000"), answers("jan 5 in unix"))
+        listOf("jan 5", "next friday", "march 3, 1985", "january 1, 2030").forEach { query ->
+            val (distance, date) = answers(query)
+            assertEquals(date, answers(distance).first(), query)
+        }
     }
 
     private fun main(text: String): Pair<Kind, String> = answered(text).answers.first().let { it.kind to it.text }

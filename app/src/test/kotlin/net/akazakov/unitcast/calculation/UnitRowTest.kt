@@ -38,6 +38,14 @@ class UnitRowTest {
     }
 
     @Test
+    fun `a set of units has no button`() {
+        val liked = usesOf("foot+inch", "foot", "inch", "centimeter")
+
+        assertEquals(listOf("foot", "inch"), calculated("176 cm", favourites = liked).units?.map { it.key }?.take(2))
+        assertEquals("foot", calculated("", favourites = liked).units?.first()?.key)
+    }
+
+    @Test
     fun `an amount that has none of the known units gets those of its answers`() {
         assertEquals(listOf("pound-force/inch^2", "atmosphere"), after("5 bar")?.take(2))
         listOf("5 GB", "60 mph", "3 h", "200 kWh", "1 acre", "20 °C").forEach {

@@ -2,6 +2,7 @@ package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.converter.Answer
 import net.akazakov.unitcast.engine.ShownAnswer.Kind
+import net.akazakov.unitcast.language.english.EnglishLanguage
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.Span
@@ -36,14 +37,13 @@ internal class AnswerText(
     private val numbers = NumberText(locale)
     private val complex = ScalarText(numbers)
     private val conversion = Conversion(rates)
-    private val dividedText = DividedText(numbers, ::precisionOf) { text, units ->
+    private val combinedText = CombinedText(numbers) { text, units ->
         unitsIn(text)?.map(::measureOf) == units.map(::measureOf)
     }
 
     fun show(answer: Answer): ShownAnswer = when (answer) {
         is Answer.Quantity -> quantity(answer)
-        is Answer.Combined -> ShownAnswer(Kind.Combined, combined(answer), units = answer.parts.map { it.unit.id })
-        is Answer.Divided -> divided(answer)
+        is Answer.Combined -> combined(answer)
         is Answer.Number -> ShownAnswer(Kind.Number, numbers.format(answer.value, Precision.Plain))
         is Answer.Unusual -> unusual(answer)
         is Answer.Polar -> ShownAnswer(Kind.Number, polar(answer))
@@ -72,19 +72,19 @@ internal class AnswerText(
         return "$size ∠ ${ShownAnswer(Kind.Quantity, angle, unitText(answer.unit, isPlural = true)).text}"
     }
 
-    /** Without spaces and groups of digits, so that it can be typed. */
-    private fun combined(answer: Answer.Combined): String =
-        answer.parts.joinToString("", prefix = if (answer.isNegative) "$MINUS" else "") {
-            numbers.ungrouped(it.number) + it.symbol
-        }
-
-    private fun divided(answer: Answer.Divided): ShownAnswer =
-        ShownAnswer(Kind.Combined, dividedText.write(answer), units = answer.units.map { it.unit.key() })
+    private fun combined(answer: Answer.Combined): ShownAnswer =
+        ShownAnswer(Kind.Combined, combinedText.write(answer), units = keysOf(answer.parts.map { it.unit }))
 
     private fun fromNow(answer: Answer.FromNow): ShownAnswer {
         val number = numbers.format(answer.amount.absolute(), Precision.Quantity)
-        val sign = if (answer.amount.sign > 0) '+' else MINUS
-        return ShownAnswer(Kind.FromNow, sign + number, unitText(answer.unit, isPlural = number != ONE))
+        val duration = amountText(number, unitText(answer.unit, isPlural = number != ONE))
+        val words = EnglishLanguage.printed
+        val text = when (answer.amount.sign) {
+            0 -> words.today
+            1 -> words.ahead.replace("%s", duration)
+            else -> words.passed.replace("%s", duration)
+        }
+        return ShownAnswer(Kind.FromNow, text)
     }
 
     /** The parsed line writes dates in the same way. */
@@ -105,9 +105,5 @@ internal class AnswerText(
             price > preciousFrom -> Precision.PreciousMoney
             else -> Precision.Money
         }
-    }
-
-    private companion object {
-        const val ONE = "1"
     }
 }

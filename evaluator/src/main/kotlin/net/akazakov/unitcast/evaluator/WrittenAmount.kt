@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.evaluator
 
+import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Convert
@@ -17,15 +18,15 @@ import java.math.BigInteger
  */
 internal fun Node.isWrittenAmount(): Boolean {
     val body = if (this is Convert) value else this
-    return body.isWrittenQuantity() || body.smallestPart() != null
+    return body.isWrittenQuantity() || body.writtenParts().isNotEmpty()
 }
 
-/** The last unit of an amount that is written in several units, possibly with a sign before all of them. */
-internal fun Node.smallestPart(): CatalogUnit? = when (this) {
-    is Convert -> value.smallestPart()
-    is Negate -> operand.smallestPart()
-    is Binary -> smallestUnitOfChain(this)
-    else -> null
+/** The parts of an amount that is written in several units, possibly with a sign before all of them; else none. */
+internal fun Node.writtenParts(): List<AmountPart> = when (this) {
+    is Convert -> value.writtenParts()
+    is Negate -> operand.writtenParts()
+    is Binary -> chainOf(this)
+    else -> emptyList()
 }
 
 private fun Node.isWrittenQuantity(): Boolean = when (this) {
@@ -34,19 +35,30 @@ private fun Node.isWrittenQuantity(): Boolean = when (this) {
     else -> false
 }
 
-private fun Node.isLiteral(): Boolean = this is NumberLiteral || (this is Negate && operand is NumberLiteral)
+private fun Node.isLiteral(): Boolean = literal() != null
 
-/** The last unit of quantities that add up from the largest to the smallest, or `null` if [node] is no such chain. */
-private fun smallestUnitOfChain(node: Node): CatalogUnit? = when (node) {
-    is Quantity if node.magnitude.isLiteral() -> node.unit.factors.singleOrNull()?.takeIf { it.exponent == 1 }?.unit
+private fun Node.literal(): Fraction? = when (this) {
+    is NumberLiteral -> Fraction.of(value)
+    is Negate -> (operand as? NumberLiteral)?.let { -Fraction.of(it.value) }
+    else -> null
+}
 
-    is Binary if node.operator == Operator.Add -> {
-        val larger = smallestUnitOfChain(node.left)
-        val smaller = smallestUnitOfChain(node.right).takeIf { node.right is Quantity }
-        smaller?.takeIf { larger != null && it.follows(larger) }
+/** The quantities that add up from the largest to the smallest, or none if [node] is no such chain. */
+private fun chainOf(node: Node): List<AmountPart> = when (node) {
+    is Quantity -> {
+        val unit = node.unit.factors.singleOrNull()?.takeIf { it.exponent == 1 }?.unit
+        val number = node.magnitude.literal()
+        if (unit == null || number == null) emptyList() else listOf(AmountPart(number, unit))
     }
 
-    else -> null
+    is Binary if node.operator == Operator.Add && node.right is Quantity -> {
+        val larger = chainOf(node.left)
+        val smaller = chainOf(node.right)
+        val isChain = larger.isNotEmpty() && smaller.isNotEmpty() && smaller.last().unit.follows(larger.last().unit)
+        if (isChain) larger + smaller else emptyList()
+    }
+
+    else -> emptyList()
 }
 
 /**

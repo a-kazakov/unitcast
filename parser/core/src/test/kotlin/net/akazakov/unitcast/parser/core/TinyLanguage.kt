@@ -49,7 +49,7 @@ internal class TinyLanguage(override val roles: List<RoleWord> = emptyList()) : 
     override val zones: ZoneNames = NoZones
     override val ignoredEndings: Set<String> = setOf("=", "?")
     override val printed: PrintedWords =
-        PrintedWords(List(12) { "Moon${'a' + it}" }, "early", "late", "%", "stamp", "base")
+        PrintedWords(List(12) { "Moon${'a' + it}" }, "early", "late", "%", "stamp", "base", "in %s", "%s ago", "today")
 }
 
 private object NoZones : ZoneNames {

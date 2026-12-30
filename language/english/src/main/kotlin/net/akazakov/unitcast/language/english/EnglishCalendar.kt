@@ -27,4 +27,7 @@ internal val printedWords: PrintedWords =
         percent = "%",
         timestamp = "unix",
         numberBase = "base",
+        ahead = "in %s",
+        passed = "%s ago",
+        today = "today",
     )

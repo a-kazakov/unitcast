@@ -82,7 +82,8 @@ internal object InventedLanguage : LanguagePack {
         )
     override val zones: ZoneNames = InventedZones
     override val ignoredEndings: Set<String> = setOf("=")
-    override val printed: PrintedWords = PrintedWords(monthNames, "early", "late", "%", "unix", "base")
+    override val printed: PrintedWords =
+        PrintedWords(monthNames, "early", "late", "%", "unix", "base", "in %s", "%s ago", "today")
 }
 
 /**

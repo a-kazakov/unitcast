@@ -26,8 +26,8 @@ public class Options(
     public val choices: List<ReadingChoice> = emptyList(),
     /**
      * Keys of the units that the user uses, and how much; every score is above zero. The highest go first among the
-     * answers and among the readings of an ambiguous word. The key of a place is in [Response.Answered.units] after the
-     * user has picked it. Unknown ones are ignored.
+     * answers and among the readings of an ambiguous word. The key of a set of units is in [Response.Answered.units]
+     * after the user has asked for it, and that of a place after the user has picked it. Unknown ones are ignored.
      */
     public val favourites: Map<String, Double> = emptyMap(),
     /** Readings that this text showed the user earlier, at their places. Those that fit go before the favourites. */

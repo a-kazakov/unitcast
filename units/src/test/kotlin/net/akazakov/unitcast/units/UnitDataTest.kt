@@ -81,8 +81,23 @@ class UnitDataTest {
         assertEquals(7, UnitData.definitionOf(UnitData.unit("week")).traits.days)
         assertEquals(1200, UnitData.definitionOf(UnitData.unit("century")).traits.months)
         assertNull(UnitData.definitionOf(UnitData.unit("millicentury")).traits.months)
-        assertEquals("″", UnitData.definitionOf(UnitData.unit("arcsecond")).symbol.asPart)
-        assertNull(UnitData.definitionOf(UnitData.unit("milliarcsecond")).symbol.asPart)
+    }
+
+    @Test
+    fun `the units of a set have one dimension, go from the largest to the smallest and have a key of their own`() {
+        assertTrue(UnitData.sets.size >= 5)
+        UnitData.sets.forEach { set ->
+            assertEquals(1, set.units.map { it.dimension }.distinct().size, set.key)
+            assertEquals(set.units.sortedByDescending { it.sizeRank }, set.units)
+            assertTrue(set.units.size > 1 && set.units.map { it.id }.containsAll(set.symbols.keys), set.key)
+            assertTrue(definitions.none { it.unit.id == set.key }, set.key)
+            // A part of a set belongs to it, but one unit alone does not.
+            val units = set.units.map { UnitData.expression(it.id) }
+            assertEquals(set, unitSetOf(units.takeLast(2).reversed()))
+            assertNull(unitSetOf(units.take(1)))
+        }
+        assertEquals(UnitData.sets.size, UnitData.sets.distinctBy { it.key }.size)
+        assertNull(unitSetOf(listOf("mile", "foot").map(UnitData::expression)))
     }
 
     @Test

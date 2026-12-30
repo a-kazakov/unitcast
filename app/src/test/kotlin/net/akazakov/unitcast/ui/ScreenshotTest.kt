@@ -100,6 +100,22 @@ class ScreenshotTest {
         rule.onNodeWithContentDescription("History").performClick()
     }
 
+    /** One of the answers is in several units. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun phone_combined() = capture("phone_combined") {
+        show(result("176 cm"), 340, units = unitsAt("176 cm"))
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun phone_combined_angle() = capture("phone_combined_angle") { show(result("34.12345 deg"), 340) }
+
+    /** The query is only a date, so the distance leads. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun phone_date() = capture("phone_date") { show(result("jan 5"), 340) }
+
     /** The main answer has two lines. */
     @Test
     @Config(qualifiers = "w411dp-h915dp-mdpi")

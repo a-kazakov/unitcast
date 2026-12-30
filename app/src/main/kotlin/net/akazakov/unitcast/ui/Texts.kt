@@ -1,16 +1,12 @@
 package net.akazakov.unitcast.ui
 
 import androidx.annotation.StringRes
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
 import net.akazakov.unitcast.R
-import net.akazakov.unitcast.engine.ShownAnswer
 import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 
-private const val MINUS = '\u2212'
 private const val SUPERSCRIPTS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 
 internal object Tags {
@@ -40,14 +36,6 @@ internal fun Problem.Kind.message(): Int = when (this) {
     Problem.Kind.OutOfDomain -> R.string.out_of_domain
     Problem.Kind.TooLarge -> R.string.too_large
     Problem.Kind.MissingRate -> R.string.missing_rate
-}
-
-/** The answer as the user reads and copies it. */
-@Composable
-internal fun ShownAnswer.words(): String = when {
-    kind != ShownAnswer.Kind.FromNow -> text
-    text.startsWith(MINUS) -> stringResource(R.string.ago, text.drop(1))
-    else -> stringResource(R.string.from_now, text.removePrefix("+"))
 }
 
 /** The spaces inside of `December 30, 2026` and `2:15:00 pm`. */

@@ -15,7 +15,6 @@
 #        `open` = an angle without a written unit, as in a sine, can be in it; the first line with this mark is the usual
 #        one. `pi` = the one of them that pi counts.
 #        `log` = a logarithmic scale, whose amounts cannot be added.
-#        `sign:x` = what an answer in several units writes after a larger unit, where the form `&x` has this meaning.
 # forms: comma separated. `!x` = case-sensitive; `$x` = before or after the number; `<x` = only before it;
 #        `+x` = also takes the prefix words; `~x` = case-sensitive symbol that takes the prefix symbols;
 #        `%x` = like `~x`, and the symbols of the decimal prefixes can also mean the binary ones;
@@ -26,9 +25,15 @@
 # `+id | forms`: more forms of a unit, which may have a prefix. All of them go after the forms of the units.
 # `*id | forms`: the same, but they go before the forms of the units.
 # `>count and factors | forms`: a spelling for a product of units; `=x` marks the one that answers show
-# `&id:symbol,...`: the units that can write one amount together, the largest first, each with its short symbol there.
-#        Such a symbol is also a form of its unit, but it goes behind the other meanings, whatever the user prefers.
-&week:w,day:d,hour:h,minute:m,second:s
+# `&id:symbol,...|style|regions`: a set of units that people use together for one amount, the largest first. Without
+#        `:symbol` a unit has its usual symbol. A symbol that is no form of its unit yet becomes one, but it goes behind
+#        the other meanings, whatever the user prefers. style: `joined` = without spaces. Of the sets for one amount the
+#        first one is the usual one. A set with `regions` goes before it there, and elsewhere waits until it is used.
+&week:w,day:d,hour:h,minute:m,second:s|joined
+&foot,inch
+&pound,ounce
+&stone,pound||GB,IE
+&degree,arcminute:′,arcsecond:″
 # --- the usual readings of abbreviations that would mean something rarer first
 *watt|!w
 *celsius|!c
@@ -242,8 +247,8 @@ turn|turn|turns||1|2*pi|angle|
 radian|radian|radians|rad|1|1|si+angle+open+pi|~rad
 degree|degree|degrees|°|1|pi/180|angle+open|deg,°
 gradian|gradian|gradians|gon|1|pi/200|angle+open|gon,grad,grads
-arcminute|arcminute|arcminutes|arcmin|1|pi/10800|angle+sign:′|arcmin
-arcsecond|arcsecond|arcseconds|arcsec|1|pi/648000|si+angle+sign:″|arcsec
+arcminute|arcminute|arcminutes|arcmin|1|pi/10800|angle|arcmin
+arcsecond|arcsecond|arcseconds|arcsec|1|pi/648000|si+angle|arcsec
 +milliarcsecond|mas
 beat|beat|beats||1|1|cycle|
 # --- electricity

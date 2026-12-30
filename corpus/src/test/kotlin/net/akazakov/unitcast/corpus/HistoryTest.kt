@@ -54,6 +54,22 @@ class HistoryTest {
     }
 
     @Test
+    fun `an answer in several units has a place by the uses of its set, and never a later one than without them`() {
+        check(
+            """
+            180 cm | | 5.91 ft · 5 ft 10.87 in · 1.8 m
+            180 cm | centimeter 5, foot 5, inch 5, foot+inch 5 | 5 ft 10.87 in · 5.91 ft · 70.87 in
+            180 cm | centimeter 6, foot 6, inch 5, foot+inch 5 | 5 ft 10.87 in · 5.91 ft · 70.87 in
+            180 cm | meter 7, foot 5, inch 5, foot+inch 5 | 1.8 m · 5 ft 10.87 in · 5.91 ft
+            180 cm | foot 9, meter 8, inch 1, foot+inch 1 | 5.91 ft · 5 ft 10.87 in · 1.8 m
+            1 m + 80 cm + 0 m | foot 5, inch 5, foot+inch 5 | 1.8 m · 180 cm · 5 ft 10.87 in
+            75 kg | stone 1, pound 1, stone+pound 1 | 11 st 11.35 lb · 11.81 st · 165.35 lb
+            75 kg | pound 4, stone 1 | 165.35 lb · 11.81 st · 11 st 11.35 lb
+            """,
+        )
+    }
+
+    @Test
     fun `a use of a compound unit counts for its parts`() {
         check(
             """

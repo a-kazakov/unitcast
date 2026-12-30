@@ -34,9 +34,8 @@ class PlacesTest {
         """
         3 pm Birmingham | December 30, 2026, 7:00 am Pacific (Birmingham, United Kingdom)
         | December 29, 2026, 1:00 pm Pacific (Birmingham, Alabama)
-        | December 30, 2026, 12:00 pm UTC
-        | +6.4 h
-        | 1798632000
+        | in 9.4 h
+        | 1798642800
         """,
     )
 
@@ -48,7 +47,7 @@ class PlacesTest {
         3 pm Portland | December 29, 2026, 3:00 pm Pacific (Portland, Oregon)
         | December 30, 2026, 12:00 pm Pacific (Portland, Maine)
         | December 29, 2026, 11:00 pm UTC
-        | −6.6 h
+        | 6.6 h ago
         | 1798585200
         """,
     )

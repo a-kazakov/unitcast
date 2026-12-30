@@ -158,49 +158,51 @@ class ConverterTest {
     }
 
     @Test
-    fun `a duration also has a form with all units, right after the main answer`() {
+    fun `an amount also has a form in several units, if at least two of them are needed`() {
         val forms = mapOf(
-            "90 minute" to "1h 30m",
-            "100000 second" to "1d 3h 46m 40s",
-            "31556952 second" to "52w 1d 5h 49m 12s",
-            "788645.678 second" to "1w 2d 3h 4m 5.678s",
-            "-5400 second" to "- 1h 30m",
+            "90 minute" to "1 hour, 30 minute",
+            "100000 second" to "1 day, 3 hour, 46 minute, 40 second",
+            "31556952 second" to "52 week, 1 day, 5 hour, 49 minute, 12 second",
+            "788645.678 second" to "1 week, 2 day, 3 hour, 4 minute, 5.678 second",
+            "-5400 second" to "- 1 hour, 30 minute",
             // Rounded once, as a whole.
-            "119.9996 second" to null,
-            "3659.9996 second" to "1h 1m",
-            "61.0004 second" to "1m 1s",
+            "119.99999 second" to null,
+            "3659.99999 second" to "1 hour, 1 minute",
+            "61.00001 second" to "1 minute, 1.00001 second",
             "4.5 second" to null,
-            "59.9996 second" to null,
+            "59.99999 second" to null,
             "0 second" to null,
             "2 week" to null,
-            "1e20 week" to null,
+            "999.5 week" to "999 week, 3 day, 12 hour",
+            "1000.5 week" to null,
+            "176 centimeter" to "5 foot, 9.29 inch",
+            "30 centimeter" to null,
             "5 kilometer" to null,
+            "75 kilogram" to "165 pound, 5.55 ounce",
+            "500 kilogram" to null,
+            "5 kilometer/hour" to null,
+            "20 celsius" to null,
         )
         assertEquals(forms, forms.mapValues { (text) -> combinedFormOf(text) })
-        val answers = converter.answersTo(amount("90 minute", isWritten = false), request(9))
-        assertTrue(answers[1] is Answer.Combined && answers.count { it is Answer.Combined } == 1)
         val asked = with(amount("90 minute", isWritten = false)) { Amount(value, dimension, source, source, isWritten) }
         assertTrue(converter.answersTo(asked, request(9)).single() is Answer.Quantity)
     }
 
-    private fun combinedFormOf(text: String): String? {
-        val answers = converter.answersTo(amount(text, isWritten = false), request(9))
-        val form = answers.filterIsInstance<Answer.Combined>().singleOrNull() ?: return null
-        val parts = form.parts.map { it.number.toDecimal(20).toPlainString() + it.symbol }
-        return (if (form.isNegative) listOf("-") + parts else parts).joinToString(" ")
-    }
+    private fun combinedFormOf(text: String): String? = converter.answersTo(amount(text, isWritten = false), request(9))
+        .filterIsInstance<Answer.Combined>().singleOrNull()?.let(::show)
+
+    private fun show(answer: Answer.Combined): String = (if (answer.isNegative) "- " else "") +
+        answer.parts.joinToString { "${it.number.toDecimal(20).stripTrailingZeros().toPlainString()} ${it.unit.key()}" }
 
     @Test
     fun `several units are one answer, the largest unit first`() {
         val units = listOf("inch", "mile", "foot").map(UnitData::expression)
-        val amount = with(amount("2 mile", isWritten = true)) {
+        val amount = with(amount("158406 inch", isWritten = true)) {
             Amount(value, dimension, source, Target.Units(units), isWritten)
         }
-        val answer = converter.answersTo(amount, request(9)).single() as Answer.Divided
+        val answer = converter.answersTo(amount, request(9)).single() as Answer.Combined
 
-        assertEquals(listOf("mile", "foot", "inch"), answer.units.map { it.unit.key() })
-        assertEquals(Fraction.of(5280), answer.units[0].size / answer.units[1].size)
-        assertEquals(Fraction.of(2), answer.amount / answer.units[0].size)
+        assertEquals("2 mile, 2640 foot, 6 inch", show(answer))
     }
 
     @Test

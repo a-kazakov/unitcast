@@ -23,7 +23,8 @@ internal class CatalogBuilder(private val file: UnitFile, currencies: CurrencyFi
     init {
         file.firstForms.forEach { line -> line.forms.forEach { addForm(it, line.id, isOnlyMeaning = false) } }
         file.units.forEach(::addUnit)
-        file.parts.forEach { (id, symbol) -> addSpelling(symbol, id, caseSensitive = true, Standing.Second) }
+        file.sets.flatMap { it.symbols.entries }.filterNot { (id, symbol) -> hasForm(id, symbol) }
+            .forEach { (id, symbol) -> addSpelling(symbol, id, caseSensitive = true, Standing.Second) }
         currencies.codes.forEach(::addCurrency)
         currencies.lines.forEach { line -> line.forms.forEach { addForm(it, line.code) } }
         file.units.forEach { line -> line.prefixes.forEach { addPrefixed(line, it) } }
@@ -45,12 +46,17 @@ internal class CatalogBuilder(private val file: UnitFile, currencies: CurrencyFi
             UnitSymbol(
                 prefix?.symbol.orEmpty() + line.symbol.substringBefore('~'),
                 prefix?.symbol.orEmpty() + line.symbol.substringAfter('~'),
-                line.sign.takeIf { prefix == null },
             )
         }
 
         /** The calendar knows weeks and centuries, but no thousandth of them. */
         val traits = if (prefix == null) line.traits else line.traits.copy(days = null, months = null)
+    }
+
+    /** Whether the forms of the unit [id], or more forms of it, have this [text]. */
+    private fun hasForm(id: String, text: String): Boolean {
+        val forms = file.units.filter { it.id == id }.flatMap { it.forms }
+        return (forms + file.aliases.filter { it.id == id }.flatMap { it.forms }).any { it.text == text }
     }
 
     private fun addUnit(line: UnitLine) {

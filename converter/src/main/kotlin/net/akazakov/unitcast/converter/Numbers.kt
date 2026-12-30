@@ -37,7 +37,7 @@ internal class Numbers(
 
     /** One of the smallest part that the user has written, in this [unit]. */
     fun stepIn(unit: UnitExpression): Fraction? {
-        val part = amount.smallestPart?.let { conversion.factorOf(UnitData.expression(it.id)) }
+        val part = amount.parts.lastOrNull()?.let { conversion.factorOf(UnitData.expression(it.unit.id)) }
         val whole = conversion.factorOf(unit).takeIf { Candidate(unit).dimension == amount.dimension }
         return if (part == null || whole == null) null else part / whole
     }
