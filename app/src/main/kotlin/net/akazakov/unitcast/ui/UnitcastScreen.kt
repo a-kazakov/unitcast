@@ -83,7 +83,8 @@ internal class ScreenActions(
     val onShowHistory: () -> Unit = {},
     val onOpen: (HistoryEntry) -> Unit = {},
     val onExample: (String) -> Unit = {},
-    val onClearHistory: () -> Unit = {},
+    /** Returns what undoes it. */
+    val onClearHistory: () -> () -> Unit = { {} },
 )
 
 /** The app without its view model: the main screen, and the history on top of it. */

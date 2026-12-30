@@ -21,6 +21,9 @@ import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
+import androidx.work.WorkManager
+import androidx.work.testing.WorkManagerTestInitHelper
+import net.akazakov.unitcast.data.RatesWorker
 import net.akazakov.unitcast.ui.Tags
 import net.akazakov.unitcast.ui.unbroken
 import org.junit.Assert.assertEquals
@@ -28,6 +31,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.ExternalResource
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
@@ -40,7 +44,13 @@ private const val TIMEOUT_MILLIS = 20_000L
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 class MainActivityTest {
-    @get:Rule
+    /** The tests must not start real background work. */
+    @get:Rule(order = 0)
+    val work = object : ExternalResource() {
+        override fun before() = WorkManagerTestInitHelper.initializeTestWorkManager(RuntimeEnvironment.getApplication())
+    }
+
+    @get:Rule(order = 1)
     val rule = createAndroidComposeRule<MainActivity>()
 
     @Test
@@ -66,6 +76,15 @@ class MainActivityTest {
     }
 
     @Test
+    fun `the app schedules the background work`() {
+        val manager = WorkManager.getInstance(rule.activity)
+        rule.waitUntil(TIMEOUT_MILLIS) {
+            rule.waitForIdle()
+            manager.getWorkInfosForUniqueWork(RatesWorker.NAME).get().size == 1
+        }
+    }
+
+    @Test
     @Config(qualifiers = "w411dp-h915dp-port")
     fun `a closed keyboard stays closed, unless the turn of the phone has closed it`() {
         /** Whether the keyboard is open a second after it has been closed. */
@@ -88,10 +107,10 @@ class MainActivityTest {
 
     @Test
     fun `a tap on an example answers it, and the keyboard stays open`() {
-        rule.waitUntilAtLeastOneExists(hasText("240 miles at 60 mph"), TIMEOUT_MILLIS)
-        rule.onNodeWithText("240 miles at 60 mph").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.ANSWER).and(hasText("4 h")), TIMEOUT_MILLIS)
-        rule.onNodeWithTag(Tags.FIELD).assertTextContains("240 miles at 60 mph").assertIsFocused()
+        rule.waitUntilAtLeastOneExists(hasText("sqrt(3^2 + 4^2)"), TIMEOUT_MILLIS)
+        rule.onNodeWithText("sqrt(3^2 + 4^2)").performClick()
+        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.ANSWER).and(hasText("5")), TIMEOUT_MILLIS)
+        rule.onNodeWithTag(Tags.FIELD).assertTextContains("sqrt(3^2 + 4^2)").assertIsFocused()
         val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         assertTrue(shadowOf(keyboard).isSoftInputVisible)
     }

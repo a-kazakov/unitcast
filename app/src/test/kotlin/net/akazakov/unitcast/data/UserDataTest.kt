@@ -51,6 +51,32 @@ class UserDataTest {
     }
 
     @Test
+    fun `the 1,001st entry drops the oldest one`() = runTest {
+        process { data ->
+            (1..HISTORY_SIZE + 1).forEach { data.remember(HistoryEntry("$it", "$it")) }
+            assertEquals((1_001 downTo 2).map { "$it" }, data.history.value.map { it.text })
+        }
+    }
+
+    @Test
+    fun `a cleared history comes back whole and in its order, and the units stay as they are`() = runTest {
+        val entries = (HISTORY_SIZE downTo 2).map { HistoryEntry("$it km", "$it,000 m") } +
+            HistoryEntry("8 oz", "0.24 L", listOf(PickedReading(2, 4, "1*fluid-ounce^1", isDefault = true)))
+        process { data ->
+            data.count(setOf("mile"))
+            entries.reversed().forEach { data.remember(it) }
+            data.clearHistory()
+            assertEquals(emptyList<HistoryEntry>(), data.history.value)
+            assertEquals(setOf("mile"), data.favourites.first().keys)
+            data.restoreHistory(entries)
+        }
+        process { data ->
+            assertEquals(entries, data.history.first { it.isNotEmpty() })
+            assertEquals(mapOf("mile" to 1.0), data.favourites.first())
+        }
+    }
+
+    @Test
     fun `the units with the most uses go first, also after a restart`() = runTest {
         process { data ->
             listOf("gram", "euro", "euro", "pound", "euro", "pound").forEach { data.count(setOf(it)) }

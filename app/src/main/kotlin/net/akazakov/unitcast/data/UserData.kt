@@ -17,13 +17,16 @@ import kotlinx.coroutines.launch
 import net.akazakov.unitcast.calculation.PickedReading
 import java.time.Clock
 
-private const val HISTORY_SIZE = 100
+internal const val HISTORY_SIZE = 1_000
+
+/** What separates the entries, and the parts of one. */
+private val separators = Regex("[\t\n]")
 
 /** A query that had an answer. */
 data class HistoryEntry(val text: String, val answer: String, val picks: List<PickedReading> = emptyList()) {
     /** One line. */
     fun encoded(): String =
-        (listOf(text, answer).map { it.replace(Regex("[\t\n]"), " ") } + picks.map { it.encoded() }).joinToString("\t")
+        (listOf(text, answer).map { it.replace(separators, " ") } + picks.map { it.encoded() }).joinToString("\t")
 
     /** Whether both ask the same. The answer may have changed since. */
     fun hasSameQueryAs(other: HistoryEntry): Boolean = text == other.text && readings() == other.readings()
@@ -47,7 +50,8 @@ class UserData(
 ) {
     /** Latest first. */
     val history: StateFlow<List<HistoryEntry>> =
-        store.data.map { readHistory(it[HISTORY]) }.stateIn(scope, SharingStarted.Eagerly, emptyList())
+        store.data.map { it[HISTORY] }.distinctUntilChanged().map(::readHistory)
+            .stateIn(scope, SharingStarted.Eagerly, emptyList())
 
     /** The scores of the units that the user has lately used, the highest first. The first map waits for the disk. */
     val favourites: Flow<Map<String, Double>> =
@@ -59,10 +63,15 @@ class UserData(
         val older = readHistory(data[HISTORY]).filterNot { old ->
             old.hasSameQueryAs(entry) || (replaced != null && old.hasSameQueryAs(replaced))
         }
-        data[HISTORY] = (listOf(entry) + older).take(HISTORY_SIZE).joinToString("\n") { it.encoded() }
+        data[HISTORY] = encoded(listOf(entry) + older)
     }
 
     fun clearHistory() = change { it.remove(HISTORY) }
+
+    /** Puts the [cleared] entries back, below those that are newer. */
+    fun restoreHistory(cleared: List<HistoryEntry>) = change { data ->
+        data[HISTORY] = encoded(readHistory(data[HISTORY]) + cleared)
+    }
 
     /** Counts one use of each unit of [added], and takes back one of each unit of [removed]. */
     fun count(added: Set<String>, removed: Set<String> = emptySet()) = change { data ->
@@ -78,6 +87,10 @@ class UserData(
         val UNITS = stringPreferencesKey("units")
     }
 }
+
+/** The latest of the [entries]. */
+private fun encoded(entries: List<HistoryEntry>): String =
+    entries.take(HISTORY_SIZE).joinToString("\n") { it.encoded() }
 
 private fun readHistory(stored: String?): List<HistoryEntry> =
     stored.orEmpty().lines().mapNotNull(HistoryEntry::decoded)

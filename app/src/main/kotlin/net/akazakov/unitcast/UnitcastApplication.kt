@@ -4,6 +4,7 @@ import android.app.Application
 import android.text.format.DateFormat
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
+import androidx.work.Configuration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -11,14 +12,21 @@ import kotlinx.coroutines.flow.first
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.EngineCalculator
 import net.akazakov.unitcast.data.Rates
+import net.akazakov.unitcast.data.RatesWorker
 import net.akazakov.unitcast.data.StoredRates
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.rates.RatesStore
 
 /** Starts to build the engine before the first frame, in the background. */
-class UnitcastApplication : Application() {
+class UnitcastApplication :
+    Application(),
+    Configuration.Provider {
     lateinit var services: Services
         private set
+
+    /** For the first use of the work manager. It does not start with the app, which would slow the start down. */
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder().setWorkerFactory(RatesWorker.Factory(services.rates)).build()
 
     override fun onCreate() {
         super.onCreate()

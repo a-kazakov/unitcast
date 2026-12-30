@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <string name="app_name">unitcast</string>
     <string name="query">Query</string>
     <string name="query_hint">Calculate or convert</string>
@@ -10,27 +10,28 @@
     <string name="no_history">Your queries will be here</string>
     <string name="back">Back</string>
     <string name="clear_history">Clear</string>
+    <string name="history_cleared">History cleared</string>
+    <string name="undo">Undo</string>
     <string name="use_again">Use again</string>
     <!-- Two lines: the date has a line of its own. -->
     <string name="rates_of">Rates of\n%1$s</string>
     <string name="unix_time">Unix time</string>
 
     <!-- What an empty field shows: this sentence and, below the second text, the queries. -->
-    <string name="how_it_works">Type a calculation or a conversion in plain words, and the answer appears as you type.</string>
+    <string name="how_it_works">Type a calculation or a conversion in plain words.</string>
     <string name="try_this">Try this:</string>
-    <!-- The most useful first. A point is a decimal separator. A test calculates every query.
-         "in in" is no typo: inches in another unit. -->
-    <string-array name="examples" tools:ignore="Typos">
+    <!-- The most useful first. A test calculates every query. -->
+    <string-array name="examples">
         <item>20 usd in eur</item>
-        <item>240 miles at 60 mph</item>
+        <item>sqrt(3^2 + 4^2)</item>
         <item>20% off 80</item>
+        <item>(20 eur + 10 usd) / 3</item>
         <item>95 f in c</item>
-        <item>$30/h for 90 min</item>
+        <item>sin(30 deg)</item>
         <item>3 pm Tokyo</item>
-        <item>6 ft 2 in in cm</item>
-        <item>100 MB at 20 Mbps</item>
-        <item>now + 36 h</item>
-        <item>9.99 usd/mo over 1 year</item>
+        <item>pi * (5 cm)^2</item>
+        <item>$30/h for 90 min</item>
+        <item>240 miles at 60 mph</item>
     </string-array>
 
     <string name="unfinished">The query is not finished</string>

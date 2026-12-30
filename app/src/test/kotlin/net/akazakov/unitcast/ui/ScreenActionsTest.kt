@@ -63,7 +63,16 @@ class ScreenActionsTest {
         onPick = { events += "pick ${it.encoded()}" },
         onShowHistory = { events += "history" },
         onOpen = { events += "open ${it.text}" },
-        onClearHistory = { events += "clear history" },
+        onClearHistory = {
+            events += "clear history"
+            val before = screen.state
+            screen.state = before.copy(history = emptyList())
+            val restore = {
+                events += "restore history"
+                screen.state = before
+            }
+            restore
+        },
     )
 
     @Test
@@ -153,6 +162,25 @@ class ScreenActionsTest {
     }
 
     @Test
+    fun `for some seconds, Undo brings a cleared history back`() {
+        screen.show(ounces, 0, actions = actions)
+        rule.onNodeWithContentDescription("History").performClick()
+        rule.onNodeWithText("Clear").performClick()
+        rule.onNodeWithTag(Tags.HISTORY).assertDoesNotExist()
+        rule.onNodeWithText("Undo").performClick()
+        assertEquals(earlier, screen.state.history)
+        assertEquals(listOf("history", "clear history", "restore history"), events)
+        rule.onNodeWithText("Undo").assertDoesNotExist()
+
+        rule.onNodeWithText("Clear").performClick()
+        rule.mainClock.advanceTimeBy(9_000)
+        rule.onNodeWithText("Undo").assertExists()
+        rule.mainClock.advanceTimeBy(3_000)
+        rule.onNodeWithText("Undo").assertDoesNotExist()
+        assertEquals(emptyList<HistoryEntry>(), screen.state.history)
+    }
+
+    @Test
     fun `the back gesture shows the main screen, and the history stays when it is cancelled`() {
         screen.show(ounces, 310, actions = actions)
         rule.onNodeWithContentDescription("History").performClick()
@@ -230,7 +258,7 @@ class ScreenActionsTest {
         val query = "9.99 usd/mo over 12 months"
         val date = "December 30, 2026, 6:00 am UTC"
         val entries = listOf(HistoryEntry(query, "119.88 USD"), HistoryEntry("3 pm Tokyo", date))
-        rule.setContent { UnitcastTheme { HistoryScreen(entries, {}, {}, {}) } }
+        rule.setContent { UnitcastTheme { HistoryScreen(entries, {}, { {} }, {}) } }
         listOf(query, date).forEach { text ->
             val layouts = mutableListOf<TextLayoutResult>()
             rule.onNodeWithText(text, useUnmergedTree = true)

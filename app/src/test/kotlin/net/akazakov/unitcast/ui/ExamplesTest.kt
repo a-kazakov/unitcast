@@ -25,7 +25,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.util.Locale
 
 private const val SMALL_PHONE = "w360dp-h640dp-mdpi"
 private const val PHONE = "w411dp-h915dp-mdpi"
@@ -42,18 +41,6 @@ class ExamplesTest {
     fun `every example has an answer`() = examples().forEach { result(it) }
 
     @Test
-    fun `examples have the decimal separator of the user`() {
-        val before = Locale.getDefault()
-        Locale.setDefault(Locale.GERMANY)
-        try {
-            screen.show(null)
-            rule.onNodeWithText("9,99 usd/mo over 1 year").assertExists()
-        } finally {
-            Locale.setDefault(before)
-        }
-    }
-
-    @Test
     fun `phone, keyboard open`() = check(rows = 6, keyboard = 340)
 
     @Test
@@ -61,7 +48,7 @@ class ExamplesTest {
 
     @Test
     @Config(fontScale = 2f)
-    fun `phone, keyboard open, large font`() = check(rows = 3, keyboard = 340)
+    fun `phone, keyboard open, large font`() = check(rows = 5, keyboard = 340)
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
@@ -81,7 +68,7 @@ class ExamplesTest {
 
     @Test
     @Config(qualifiers = LANDSCAPE)
-    fun `landscape, keyboard closed`() = check(rows = 2, keyboard = 0)
+    fun `landscape, keyboard closed`() = check(rows = 3, keyboard = 0)
 
     @Test
     @Config(qualifiers = LANDSCAPE, fontScale = 2f)

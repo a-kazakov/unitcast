@@ -38,7 +38,7 @@ public class RatesStore internal constructor(
 
     /**
      * Downloads the rates of [today], the date in UTC, unless they are here already. It blocks for up to a minute,
-     * so call it off the main thread, at the start of the app and once a day.
+     * so call it off the main thread, at the start of the app and every few hours.
      */
     @Synchronized
     public fun refresh(today: LocalDate): RefreshResult {

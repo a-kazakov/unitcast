@@ -68,6 +68,8 @@ class UnitcastViewModel(
             // The units that are offered first change after a query, and not while the user types one.
             userData.favourites.drop(1).collect { if (input.value.text.isNullOrBlank()) change(Input::again) }
         }
+        // The background work downloads rates too.
+        viewModelScope.launch { rates.downloaded.drop(1).collect { change(Input::again) } }
     }
 
     fun onTextChange(text: String) {
@@ -112,12 +114,17 @@ class UnitcastViewModel(
         change { Input(entry.text, entry.picks, if (isExample) Stage.Example else Stage.Opened) }
     }
 
-    fun onClearHistory() = userData.clearHistory()
+    /** Returns what brings the entries back. */
+    fun onClearHistory(): () -> Unit {
+        val cleared = userData.history.value
+        userData.clearHistory()
+        return { userData.restoreHistory(cleared) }
+    }
 
     /** The screen is visible again: the time, the time zone and the rates may have changed. */
     fun onStart() {
         change(Input::again)
-        viewModelScope.launch { if (rates.refresh(LocalDate.now(ZoneOffset.UTC))) change(Input::again) }
+        viewModelScope.launch { rates.refresh(LocalDate.now(ZoneOffset.UTC)) }
     }
 
     /** The user leaves the app, maybe for good. */
