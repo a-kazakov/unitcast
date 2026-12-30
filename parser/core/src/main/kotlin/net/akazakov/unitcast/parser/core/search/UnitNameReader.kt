@@ -16,7 +16,7 @@ import net.akazakov.unitcast.parser.core.tree.UnitFactor
 internal class UnitName(val end: Int, val spelling: UnitSpelling, val evidence: Evidence, private val span: Span) {
     fun toUnit(exponent: Int): WrittenUnit {
         val factors = spelling.reading.factors.map { UnitFactor(it.unit, it.exponent * exponent, span) }
-        return WrittenUnit(UnitExpression(factors), spelling.reading.count)
+        return WrittenUnit(UnitExpression(factors), spelling.reading.count, spelling.isPart)
     }
 }
 
@@ -106,7 +106,7 @@ internal class UnitNameReader(
     }
 
     private fun isFunction(start: Int, end: Int): Boolean =
-        tokens.isSymbol(end, "(") && words.functionAt(start)?.end == end
+        tokens.isSymbol(end, "(") && words.functions.callAt(start)?.end == end
 
     private fun readingsAt(start: Int, span: Span) =
         words.ends(start).filter { tokens.span(start, it) == span }.flatMap { words.unitsAt(start, it) }.map {

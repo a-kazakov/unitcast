@@ -57,9 +57,21 @@ public class OperatorWord(public val phrase: String, public val operator: Operat
 
 public class PowerWord(public val phrase: String, public val exponent: Int)
 
-public class FunctionName(public val phrase: String, public val function: MathFunction)
+public class FunctionName(
+    public val phrase: String,
+    public val function: MathFunction,
+    /** The last argument if the text has one fewer, such as the usual base of a logarithm. */
+    public val lastArgument: BigDecimal? = null,
+    /** Whether a number directly after the name is the last argument. The parsed line then writes it there. */
+    public val isIndexed: Boolean = false,
+)
 
-public class ConstantName(public val phrase: String, public val constant: Constant)
+public class ConstantName(
+    public val phrase: String,
+    public val constant: Constant,
+    /** Whether it is the size of an angle, so a number next to it counts the unit for this. */
+    public val isCircular: Boolean = false,
+)
 
 /** A single word for a number. */
 public class NumberWord(

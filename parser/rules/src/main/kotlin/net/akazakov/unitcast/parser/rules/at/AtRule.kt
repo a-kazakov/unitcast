@@ -105,7 +105,8 @@ public object AtRule : ContextRule {
             multiply(left, amount)
         } else {
             perUnitOf(left, amount)?.then { multiply(left, it) }?.then {
-                Outcome.Accepted(Operand(it.node, amount.type))
+                // An angle of a function for one unit is a quantity, as the line says.
+                Outcome.Accepted(if (amount.type.kind == ValueType.Kind.Angle) it else Operand(it.node, amount.type))
             }
         }
     }

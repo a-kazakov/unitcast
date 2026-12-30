@@ -58,6 +58,12 @@ internal class UnitLine(fields: List<String>) {
         isLogarithmic = "log" in marks,
     )
 
+    /** Whether an angle without a written unit can be in this one. */
+    val isOpenAngle: Boolean = "open" in marks
+
+    /** Whether pi refers to this unit. */
+    val isCircular: Boolean = "pi" in marks
+
     /** The id of the unit that a number directly after this one has, or `null`. */
     val part: String? = textAfter("part:")
 
@@ -68,11 +74,14 @@ internal class UnitLine(fields: List<String>) {
 
 /** One of the other forms of a unit. */
 internal class UnitForm(mark: String) {
-    private val placed = mark.trimStart('!', '~', '%', '+')
+    private val placed = mark.trimStart('&', '!', '~', '%', '+')
     val text: String = placed.removePrefix("$").removePrefix("<").substringBefore('@')
-    val caseSensitive: Boolean = mark.first() in "!~%"
+    val caseSensitive: Boolean = mark.trimStart('&').first() in "!~%"
     val writtenBefore: Boolean = placed.first() in "$<"
     val writtenAfter: Boolean = !placed.startsWith("<")
+
+    /** Whether it only means the unit next to a quantity of the same dimension. */
+    val isPart: Boolean = mark.startsWith("&")
     val region: String? = mark.substringAfter('@', "").ifEmpty { null }
     val takesPrefixWords: Boolean = mark.startsWith("+")
     val takesPrefixSymbols: Boolean = mark.first() in "~%"

@@ -59,8 +59,8 @@ class BoundsTest {
         assertEquals("fine", outcomeOf("9:00" + repeated(" + 1 zork", 300)))
         assertEquals("fine", outcomeOf(repeated("tri", 100, " by ") + " blips"))
         assertEquals("fine", outcomeOf("1" + repeated("!", 500)))
-        assertEquals("TooComplex", outcomeOf("1" + repeated("!", 520)))
-        assertEquals("TooComplex", outcomeOf(repeated("(", 15) + "1" + repeated(repeated("!", 50) + ")", 15)))
+        assertEquals("TooComplex", outcomeOf("1" + repeated("!²", 260)))
+        assertEquals("TooComplex", outcomeOf(repeated("(", 15) + "1" + repeated(repeated("!²", 25) + ")", 15)))
         assertEquals("TooComplex", outcomeOf(repeated("a", 20_001)))
         assertEquals("UnknownWord", outcomeOf(repeated("q", 20_000)))
     }

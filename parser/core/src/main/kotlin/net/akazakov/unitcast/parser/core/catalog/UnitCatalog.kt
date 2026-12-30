@@ -15,8 +15,7 @@ public class UnitCatalog(
     spellings: List<UnitSpelling>,
     /** The unit of the first number of a duration with colons. The next one has its [CatalogUnit.part], and so on. */
     public val clock: CatalogUnit,
-    /** The unit of a plain number inside a trigonometric function. */
-    public val angle: CatalogUnit,
+    public val angles: AngleUnits,
 ) {
     private val spellingsByKey: Map<String, List<Entry>> =
         spellings.map { Entry(phraseKey(it.text), it) }.groupBy { it.key.lowercase() }
@@ -28,7 +27,7 @@ public class UnitCatalog(
     internal val phrases: Set<String> get() = spellingsByKey.keys
 
     init {
-        val units = spellings.flatMap { it.reading.factors }.map { it.unit }.toSet() + angle
+        val units = spellings.flatMap { it.reading.factors }.map { it.unit }.toSet() + angles.all
         val regions = spellings.flatMap { it.regions }.toSet() + null
         for (unit in units) {
             for (name in setOf(unit.one, unit.many)) {

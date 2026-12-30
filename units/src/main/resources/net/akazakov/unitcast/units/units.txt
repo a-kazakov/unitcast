@@ -12,11 +12,13 @@
 # traits: joined by `+`, `-` = none. Prefixes: `si`, `bin` (binary), `big` (kilo and above). Turns: `angle` and
 #        `cycle`, see `Turning`. Length in the calendar: `days:n`, `months:n`; prefixed units do not have it.
 #        `part:id` = the unit that a number after it has, as in `5 ft 11` or `1h30`.
+#        `open` = an angle without a written unit, as in a sine, can be in it; the first line with this mark is the usual
+#        one. `pi` = the one of them that pi refers to.
 #        `log` = a logarithmic scale, whose amounts cannot be added.
 # forms: comma separated. `!x` = case-sensitive; `$x` = before or after the number; `<x` = only before it;
 #        `+x` = also takes the prefix words; `~x` = case-sensitive symbol that takes the prefix symbols;
 #        `%x` = like `~x`, and the symbols of the decimal prefixes can also mean the binary ones;
-#        `x@GB` = comes first in region GB
+#        `x@GB` = comes first in region GB; `&x` = only next to a quantity of the same dimension, as in `40deg 21m`
 # A name or a form with a hyphen may also have a space there.
 # A form in another case still means the unit, but a form in exactly the case of the query comes first.
 #
@@ -53,8 +55,8 @@
 +kiloton-of-tnt|!kt
 +celsius|deg,°,degree,degrees
 +fahrenheit|deg,°,degree,degrees
-+arcminute|',′,’
-+arcsecond|",″,”,''
++arcminute|&!m,&min,&mins,&minute,&minutes,',′,’
++arcsecond|&!s,&sec,&secs,&second,&seconds,",″,”,''
 +US-cent|penny,pennies
 # --- other forms of units with a prefix
 +kilogram|kgs
@@ -230,9 +232,9 @@ hertz|hertz|hertz|Hz|T^-1|1|si+cycle|~Hz
 sverdrup|sverdrup|sverdrups||L^3 T^-1;L^3/T|1000000|-|
 revolution|revolution|revolutions|rev|1|2*pi|angle|rev,revs
 turn|turn|turns||1|2*pi|angle|
-radian|radian|radians|rad|1|1|si+angle|~rad
-degree|degree|degrees|°|1|pi/180|angle|deg,°
-gradian|gradian|gradians|gon|1|pi/200|angle|gon
+radian|radian|radians|rad|1|1|si+angle+open+pi|~rad
+degree|degree|degrees|°|1|pi/180|angle+open|deg,°
+gradian|gradian|gradians|gon|1|pi/200|angle+open|gon,grad,grads
 arcminute|arcminute|arcminutes|arcmin|1|pi/10800|angle|arcmin
 arcsecond|arcsecond|arcseconds|arcsec|1|pi/648000|si+angle|arcsec
 +milliarcsecond|mas

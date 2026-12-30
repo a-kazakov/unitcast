@@ -2,6 +2,7 @@ package net.akazakov.unitcast.units
 
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.AngleUnits
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
@@ -19,9 +20,12 @@ public object UnitData {
     private val currencies = CurrencyFile(readData("currencies.txt"))
     private val built = CatalogBuilder(file, currencies)
 
+    private val angles: AngleUnits = file.units.filter { it.isOpenAngle }.let { lines ->
+        AngleUnits(lines.map { unit(it.id) }, circular = unit(lines.single { it.isCircular }.id))
+    }
+
     /** What the parser needs to know. */
-    public val catalog: UnitCatalog =
-        UnitCatalog(built.spellings, clock = unit("hour"), angle = unit("radian"))
+    public val catalog: UnitCatalog = UnitCatalog(built.spellings, clock = unit("hour"), angles)
 
     /** The codes of the currencies without which exchange rates are not complete. */
     public val mainCurrencies: List<String> get() = currencies.main

@@ -41,6 +41,8 @@ public class UnitSpelling(
      */
     public val writtenAfter: Boolean = true,
     public val standing: Standing = Standing.Usual,
+    /** `true` if the word only has this meaning in a sum with a quantity of the same dimension, or as its target. */
+    public val isPart: Boolean = false,
 ) {
     /** How much a spelling counts against other meanings of the same letters. */
     public enum class Standing {

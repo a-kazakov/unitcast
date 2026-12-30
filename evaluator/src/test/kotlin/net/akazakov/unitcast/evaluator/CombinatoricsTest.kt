@@ -17,6 +17,17 @@ class CombinatoricsTest {
     }
 
     @Test
+    fun `several signs skip numbers in a factorial`() {
+        listOf(10 to 2 to "3840", 9 to 2 to "945", 0 to 2 to "1", 1 to 2 to "1", 10 to 3 to "280", 2 to 5 to "2")
+            .forEach { (query, product) ->
+                val (first, step) = query
+                assertSame(number(product), Factorial(number("$first"), nowhere, step))
+            }
+        assertEquals(Reason.OutOfDomain, reason(Factorial(number("2.5"), nowhere, step = 2)))
+        assertEquals(Reason.TooLarge, reason(Factorial(number("7000"), nowhere, step = 2)))
+    }
+
+    @Test
     fun `there is no way to choose more than there is`() {
         assertSame(number("0"), call(MathFunction.Combinations, number("3"), number("5")))
         assertSame(number("0"), call(MathFunction.Permutations, number("3"), number("5")))

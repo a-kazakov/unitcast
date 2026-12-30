@@ -19,9 +19,6 @@ import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import net.akazakov.unitcast.parser.core.tree.divisors
 import net.akazakov.unitcast.parser.core.tree.foldedOrNull
-import net.akazakov.unitcast.parser.core.tree.hasSameFactorsAs
-import net.akazakov.unitcast.parser.core.tree.simplified
-import net.akazakov.unitcast.parser.core.tree.writtenFactors
 import java.math.BigDecimal
 
 /** An exponent of a quantity determines its dimension, so it has to be a number of a reasonable length. */
@@ -31,45 +28,37 @@ private const val MAX_EXPONENT_DIGITS = 1000
  * The operations that rules and the grammar build trees with. Each one checks the types of its operands and
  * rejects what has no meaning; none of them calculates.
  */
-public class Algebra internal constructor(private val moments: MomentAlgebra) {
+public class Algebra internal constructor(private val moments: MomentAlgebra, private val angles: OpenAngles) {
     public fun add(left: Operand, right: Operand): Outcome = when {
         left.type.isMoment || right.type.isMoment -> moments.add(left, right)
-        left.type.dimension != right.type.dimension -> incompatible
-        else -> accepted(Operator.Add, left, right, sumType(left, right))
+        !left.type.fits(right.type) -> incompatible
+        else -> angles.combined(Operator.Add, left, right, ::sumType)
     }
 
     public fun subtract(left: Operand, right: Operand): Outcome = when {
         left.type.isMoment || right.type.isMoment -> moments.subtract(left, right)
-        left.type.dimension != right.type.dimension -> incompatible
-        else -> accepted(Operator.Subtract, left, right, sumType(left, right))
+        !left.type.fits(right.type) -> incompatible
+        else -> angles.combined(Operator.Subtract, left, right, ::sumType)
     }
 
     public fun multiply(left: Operand, right: Operand): Outcome = when {
         !left.type.hasMultiples || !right.type.hasMultiples -> incompatible
 
-        else -> accepted(
-            Operator.Multiply,
-            left,
-            right,
-            rateType(left, right, right.type) ?: productType(left.type, right.type),
-        )
+        else ->
+            rateType(left, right, right.type)?.let { accepted(Operator.Multiply, left, right, it) }
+                ?: angles.combined(Operator.Multiply, left, right, ::productType)
     }
 
     public fun divide(left: Operand, right: Operand): Outcome = when {
         !left.type.hasMultiples || !right.type.hasMultiples -> incompatible
 
-        else -> {
-            val inverse = right.type.power(-Fraction.One)
-            accepted(
-                Operator.Divide,
-                left,
-                right,
-                rateType(left, right, inverse) ?: quotientType(left.type, right.type),
-            )
-        }
+        else ->
+            rateType(left, right, right.type.power(-Fraction.One))?.let { accepted(Operator.Divide, left, right, it) }
+                ?: angles.combined(Operator.Divide, left, right, ::quotientType)
     }
 
-    public fun power(base: Operand, exponent: Operand): Outcome {
+    public fun power(left: Operand, right: Operand): Outcome {
+        val (base, exponent) = angles.operands(Operator.Power, left, right)
         val number = exponent.node.takeIf { exponent.type.isPlain }?.foldedOrNull(MAX_EXPONENT_DIGITS)
         return when {
             !base.type.hasMultiples || !exponent.type.isPlain -> incompatible
@@ -86,7 +75,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
         val negated = when {
             node is Quantity -> node.copy(magnitude = node.magnitude.negated(sign), span = span)
             node is Timestamp -> node.copy(seconds = node.seconds.negated(sign), span = span)
-            !operand.type.hasMultiples -> null
+            operand.type.isMoment || operand.type.hasArbitraryZero -> null
             else -> Negate(node, span)
         }
         return negated?.let { Outcome.Accepted(Operand(it, operand.type)) } ?: incompatible
@@ -94,13 +83,12 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
 
     /** A number of units. The angle that a function returns has a unit already, so another one converts it. */
     public fun quantity(magnitude: Operand, unit: WrittenUnit): Outcome {
-        val angle = magnitude.node as? Quantity
         val target = unit.toTarget()
+        val isDivision = unit.expression.factors.none { it.exponent > 0 }
         return when {
-            angle == null -> quantityOf(magnitude, unit, magnitude.node)
-            angle.unit.begins(unit.expression) -> quantityOf(magnitude, unit, angle.magnitude)
-            target == null || !unit.type.dimension.isNone -> incompatible
-            else -> convert(magnitude, target, angle.span.union(unit.expression.factors.last().span))
+            !magnitude.type.isAngle -> quantityOf(magnitude.node, unit)
+            target == null || unit.isPart || !unit.type.dimension.isNone || isDivision -> incompatible
+            else -> convert(magnitude, target, magnitude.node.span.union(unit.expression.factors.last().span))
         }
     }
 
@@ -115,7 +103,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
         val node = value.node
         val span = divisors.factors.fold(node.span) { covered, factor -> covered.union(factor.span) }
         val rate = when {
-            value.type.isMoment || divisors.factors.any { it.exponent > 0 } -> null
+            !value.type.isAmount || divisors.factors.any { it.exponent > 0 } -> null
             node is Quantity -> Quantity(node.magnitude, UnitExpression(node.unit.factors + divisors.factors), span)
             value.type.kind == ValueType.Kind.Number && value.type.dimension.isNone -> Quantity(node, divisors, span)
             !value.type.hasMultiples -> null
@@ -134,22 +122,30 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
      */
     public fun convert(value: Operand, target: Target, span: Span): Outcome = when (target) {
         is Target.Unit -> {
-            val shown = target.expression.over(value)
+            val isNumberAsAngle = value.type.isPlain && target.expression.valueType().isAngular
+            val amount =
+                if (isNumberAsAngle) angles.angle(value, without = target.expression.factors.first().unit) else value
+            val shown = target.expression.over(amount)
             val type = shown.valueType()
-            val outcome = converted(Convert(value.node, Target.Unit(shown), span), value.type, type) {
-                !it.isMoment && (it.dimension == type.dimension || it.dimension == type.dimension.inverse())
+            val result = if (type.isAngular) ValueType.Angle else type
+            val outcome = converted(Convert(amount.node, Target.Unit(shown), span), amount.type, result) {
+                it.isAmount && (it.dimension == type.dimension || it.dimension == type.dimension.inverse())
             }
             if (shown.factors.size > target.expression.factors.size) outcome.asFallback() else outcome
         }
 
         is Target.Zone, Target.Timestamp -> moments.convert(value, target, span)
 
-        Target.Percent -> converted(Convert(value.node, target, span), value.type, ValueType.Percent) {
-            it.isPlain || (it.kind == ValueType.Kind.Quantity && it.dimension.isNone)
+        Target.Percent -> converted(Convert(angles.number(value).node, target, span), value.type, ValueType.Percent) {
+            it.dimension.isNone && it.isAmount
         }
 
-        is Target.NumberBase -> converted(Convert(value.node, target, span), value.type, ValueType.Number) {
-            it.isPlain
+        is Target.NumberBase -> converted(
+            Convert(angles.number(value).node, target, span),
+            value.type,
+            ValueType.Number,
+        ) {
+            it.isPlain || it.isAngle
         }
     }
 
@@ -177,7 +173,17 @@ public class Algebra internal constructor(private val moments: MomentAlgebra) {
     }
 }
 
-private fun quantityOf(magnitude: Operand, unit: WrittenUnit, number: Node): Outcome {
+private fun OpenAngles.combined(
+    operator: Operator,
+    left: Operand,
+    right: Operand,
+    typeOf: (ValueType, ValueType) -> ValueType,
+): Outcome {
+    val (first, second) = operands(operator, left, right)
+    return accepted(operator, first, second, typeOf(first.type, second.type))
+}
+
+private fun quantityOf(number: Node, unit: WrittenUnit): Outcome {
     val count = NumberLiteral(unit.count, written = null, span = unit.expression.factors.first().span)
     val total = when {
         unit.count.compareTo(BigDecimal.ONE) == 0 -> number
@@ -185,8 +191,7 @@ private fun quantityOf(magnitude: Operand, unit: WrittenUnit, number: Node): Out
         else -> Binary(Operator.Multiply, number, count, number.span)
     }
     val span = unit.expression.factors.fold(number.span) { covered, factor -> covered.union(factor.span) }
-    val type = if (number === magnitude.node || !unit.type.dimension.isNone) unit.type else magnitude.type
-    return Outcome.Accepted(Operand(Quantity(total, unit.expression, span), type))
+    return Outcome.Accepted(Operand(Quantity(total, unit.expression, span), unit.type))
 }
 
 /** This unit over what the [value] has in the denominator, if it measures what the value has in the numerator. */
@@ -205,55 +210,11 @@ private inline fun converted(
 ): Outcome = if (isPossible(from)) Outcome.Accepted(Operand(conversion, to)) else incompatible
 
 /** Whether something can be a multiple of this. */
-internal val ValueType.hasMultiples: Boolean get() = !isMoment && !hasArbitraryZero
-
-/** A number of hundredths keeps its type only among its kind. */
-private fun sumType(left: Operand, right: Operand): ValueType =
-    if (left.type.kind == ValueType.Kind.Percent) right.type else left.type
-
-/**
- * The type of the product of two rates that share a dimension both ways, or else `null`. Only equal units
- * cancel: `5 blips/zork` times `6 zorklets/blip` is a number of zorklets for each zork. The [factor] is the type of the
- * right side, or of its inverse in a quotient.
- */
-private fun rateType(left: Operand, right: Operand, factor: ValueType): ValueType? {
-    val isCrossed = left.type.denominators.any { it in factor.numerators } &&
-        left.type.numerators.any { it in factor.denominators }
-    val sign = if (factor === right.type) 1 else -1
-    val units = right.node.writtenFactors().map { it.copy(exponent = sign * it.exponent) }
-    val written = UnitExpression((left.node.writtenFactors() + units).simplified()).valueType()
-    val dimension = left.type.dimension * factor.dimension
-    return ValueType.rate(dimension, written.numerators, written.denominators)
-        .takeIf { isCrossed && written.dimension == dimension }
-}
-
-private fun productType(left: ValueType, right: ValueType): ValueType = when {
-    left.isPlain && right.isPlain && !left.isRatio && !right.isRatio -> ValueType.Number
-
-    right.isPlain && !right.isRatio -> left
-
-    left.isPlain && !left.isRatio -> right
-
-    // A ratio only scales the other side, which stays the rate that its unit implies.
-    right.isRatio && left.impliedRate != null -> left
-
-    left.isRatio && right.impliedRate != null -> right
-
-    else -> left * right
-}
-
-private fun quotientType(left: ValueType, right: ValueType): ValueType = when {
-    right.isPlain && !right.isRatio -> productType(left, right)
-    else -> productType(left, right.power(-Fraction.One)).keeping(left, right)
-}
+internal val ValueType.hasMultiples: Boolean get() = isAmount && !hasArbitraryZero
 
 private fun accepted(operator: Operator, left: Operand, right: Operand, type: ValueType): Outcome =
     Outcome.Accepted(Operand(Binary(operator, left.node, right.node, left.node.span.union(right.node.span)), type))
 
 internal val incompatible: Outcome = Outcome.Rejected(Reason.IncompatibleUnits)
-
-/** Whether the [longer] unit starts with this one. */
-private fun UnitExpression.begins(longer: UnitExpression): Boolean =
-    hasSameFactorsAs(UnitExpression(longer.factors.take(factors.size)))
 
 private fun Node.negated(sign: Span): Node = Negate(this, sign.union(span))

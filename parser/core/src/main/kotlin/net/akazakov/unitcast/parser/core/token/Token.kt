@@ -38,6 +38,14 @@ public sealed interface Token {
         public val exponent: Int,
     ) : Token
 
+    /** A number in subscript digits or after an underscore. */
+    public class Subscript(
+        override val span: Span,
+        override val text: String,
+        override val spaceBefore: Boolean,
+        public val value: BigDecimal,
+    ) : Token
+
     /** One character for a fraction. */
     public class VulgarFraction(
         override val span: Span,

@@ -30,10 +30,13 @@ internal class TinyLanguage(override val roles: List<RoleWord> = emptyList()) : 
             FunctionName("root", MathFunction.SquareRoot),
             FunctionName("sine", MathFunction.Sine),
             FunctionName("biggest", MathFunction.Maximum),
-            FunctionName("log2", MathFunction.BinaryLogarithm),
+            FunctionName("log", MathFunction.Logarithm, lastArgument = BigDecimal.TEN, isIndexed = true),
+            FunctionName("tenlog", MathFunction.Logarithm, lastArgument = BigDecimal.TEN),
+            FunctionName("arcsine", MathFunction.ArcSine),
+            FunctionName("nearest", MathFunction.Round),
             FunctionName("pick", MathFunction.Combinations),
         )
-    override val constants: List<ConstantName> = listOf(ConstantName("pi", Constant.Pi))
+    override val constants: List<ConstantName> = listOf(ConstantName("pi", Constant.Pi, isCircular = true))
     override val numberWords: List<NumberWord> = emptyList()
     override val numberSuffixes: List<NumberSuffix> =
         listOf(

@@ -1,10 +1,10 @@
 package net.akazakov.unitcast.parser.core.token
 
+import net.akazakov.unitcast.parser.core.language.FunctionName
 import net.akazakov.unitcast.parser.core.language.LanguagePack
 import net.akazakov.unitcast.parser.core.language.NumberWord
 import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.tree.Constant
-import net.akazakov.unitcast.parser.core.tree.MathFunction
 
 /** One of the things that a phrase of the language pack can stand for. */
 internal sealed interface WordUse {
@@ -21,7 +21,7 @@ internal sealed interface WordUse {
 
     class PowerPrefix(val exponent: Int) : WordUse
 
-    class Function(val function: MathFunction) : WordUse
+    class Function(val name: FunctionName) : WordUse
 
     class Mathematical(val constant: Constant) : WordUse
 
@@ -43,7 +43,7 @@ internal fun wordUses(language: LanguagePack): Map<String, List<WordUse>> {
         language.operators.map { it.phrase to WordUse.Operator(it.operator) } +
             language.powerSuffixes.map { it.phrase to WordUse.PowerSuffix(it.exponent) } +
             language.powerPrefixes.map { it.phrase to WordUse.PowerPrefix(it.exponent) } +
-            language.functions.map { it.phrase to WordUse.Function(it.function) } +
+            language.functions.map { it.phrase to WordUse.Function(it) } +
             language.constants.map { it.phrase to WordUse.Mathematical(it.constant) }
     val calendar =
         language.calendar.months.map { it.key to WordUse.Month(it.value) } +

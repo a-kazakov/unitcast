@@ -17,7 +17,14 @@ import java.math.BigInteger
  */
 internal fun Node.isWrittenAmount(): Boolean {
     val body = if (this is Convert) value else this
-    return body.isWrittenQuantity() || smallestUnitOfChain(body) != null
+    return body.isWrittenQuantity() || body.isChain()
+}
+
+/** Whether this is an amount that is written in several units, possibly with a sign before all of them. */
+internal fun Node.isChain(): Boolean = when (this) {
+    is Negate -> operand.isChain()
+    is Binary -> smallestUnitOfChain(this) != null
+    else -> false
 }
 
 private fun Node.isWrittenQuantity(): Boolean = when (this) {

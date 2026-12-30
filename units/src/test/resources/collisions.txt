@@ -82,10 +82,14 @@ lei: RON, MDL
 leu: RON, MDL
 lira: TRY, SYP, LBP
 liras: TRY, SYP, LBP
-m: meter, minute
+m: meter, minute, arcminute
 manat: AZN, TMT
 manats: AZN, TMT
 mb: megabyte, millibar
+min: minute, arcminute
+mins: minute, arcminute
+minute: minute, arcminute
+minutes: minute, arcminute
 nm: nanometer, nautical-mile
 ounce: ounce, fluid-ounce
 ounces: ounce, fluid-ounce
@@ -110,6 +114,11 @@ ruble: RUB, BYN
 rubles: RUB, BYN
 rupee: INR, PKR, NPR, LKR, MUR, SCR
 rupees: INR, PKR, NPR, LKR, MUR, SCR
+s: second, arcsecond
+sec: second, arcsecond
+second: second, arcsecond
+seconds: second, arcsecond
+secs: second, arcsecond
 shilling: TZS, KES, UGX, SOS
 shillings: TZS, KES, UGX, SOS
 som: UZS, KGS

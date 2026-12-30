@@ -11,9 +11,9 @@ import org.junit.jupiter.api.Test
 
 class TokenizerTest {
     private val language = TinyLanguage()
-    private val names = setOf("biggest", "log2")
+    private val names = language.functions.associateBy { it.phrase }
     private val tokenizer =
-        Tokenizer(language.numberSyntax, language.ignoredEndings, { it in names }, { it.lowercase() == "bl" })
+        Tokenizer(language.numberSyntax, language.ignoredEndings, names::get, { it.lowercase() == "bl" })
 
     @Test
     fun `letters, digits and signs are separate tokens`() {
@@ -34,6 +34,14 @@ class TokenizerTest {
         assertEquals("word(q) exponent(2)", tokensOf("q²"))
         assertEquals("word(q) exponent(-12)", tokensOf("q⁻¹²"))
         assertEquals("number(2) fraction(1/2)", tokensOf("2½"))
+    }
+
+    @Test
+    fun `subscript digits and numbers after an underscore are indexes`() {
+        assertEquals("word(log) index(12) sign(()", tokensOf("log₁₂("))
+        assertEquals("word(log) index(1.5) number(3)", tokensOf("log_1.5 3"))
+        assertEquals("word(log) sign(_) word(q)", tokensOf("log_q"))
+        assertEquals(Span(3, 9), invalidNumberIn("log_1.2.3(5)"))
     }
 
     @Test
@@ -79,6 +87,8 @@ class TokenizerTest {
     fun `commas between arguments do not group digits`() {
         assertEquals("word(biggest) sign(() number(1) sign(,) number(234) sign())", tokensOf("biggest(1,234)"))
         assertEquals("word(log) number(2) sign(() number(1) sign(,) number(234)", tokensOf("log2(1,234"))
+        assertEquals("word(log) index(2) sign(() number(1) sign(,) number(234)", tokensOf("log_2(1,234"))
+        assertEquals("word(root) number(2) sign(() number(1234)", tokensOf("root 2(1,234"))
         assertEquals("word(biggest) sign(() sign(() number(1234) sign())", tokensOf("biggest((1,234)"))
         assertEquals("word(wum) sign(() number(1234) sign())", tokensOf("wum(1,234)"))
     }
@@ -112,6 +122,7 @@ class TokenizerTest {
                 is Token.Number -> "number(${token.digits})"
                 is Token.Word -> "word(${token.text})"
                 is Token.Symbol -> "sign(${token.text})"
+                is Token.Subscript -> "index(${token.text})"
                 is Token.Superscript -> "exponent(${token.exponent})"
                 is Token.VulgarFraction -> "fraction(${token.numerator}/${token.denominator})"
                 is Token.End -> "end"

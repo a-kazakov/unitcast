@@ -18,7 +18,6 @@ import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.PerUnit
 import net.akazakov.unitcast.parser.core.tree.Percent
 import net.akazakov.unitcast.parser.core.tree.Quantity
-import net.akazakov.unitcast.parser.core.tree.Signature
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import net.akazakov.unitcast.parser.core.tree.Timestamp
@@ -59,14 +58,15 @@ public class Evaluator(rates: ExchangeRates, here: NamedZone) {
 
     private fun calculate(node: Node): Value = when (node) {
         is NumberLiteral -> plain(literal(node.value))
-        is ConstantValue -> plain(if (node.constant == Constant.Pi) Pi else EulersNumber)
+        is ConstantValue -> plain(node.constant.value())
         is Quantity -> quantities.quantity(numberOf(node.magnitude), node.unit)
         is Percent -> percent(numberOf(node.magnitude))
         is Negate -> arithmetic.negate(amountIn(node.operand))
-        is Factorial -> plain(factorial(numberOf(node.operand)).toFraction())
+        is Factorial -> plain(factorial(numberOf(node.operand), node.step).toFraction())
         is Binary -> binary(node)
         is PerUnit -> arithmetic.product(amountIn(node.value), quantities.quantity(Fraction.One, node.unit))
-        is Call -> functions.call(node.function, node.arguments.map(::amountIn))
+        is Call -> functions.call(node, node.arguments.map(::amountIn))
+        is Convert if node.isNumber -> numberIn(node)
         is Convert -> convert(valueOf(node.value), node.target)
         is DateValue, is Moment, is Timestamp, is TimeOfDay -> momentOf(node)
     }
@@ -78,15 +78,15 @@ public class Evaluator(rates: ExchangeRates, here: NamedZone) {
         else -> error("$node is not a moment. The parser gives every other time of day a date.")
     }
 
-    /** In a formula, the angle that a function returns is a number: `asin(0.5) * 180 / pi` is 30, and not radians. */
-    private fun operandOf(node: Node): Value {
-        val value = valueOf(node)
-        return if (value is Measure && node.isAngleOfFunction) plain(value.value) else value
-    }
-
-    private fun amountIn(node: Node): Measure = operandOf(node) as Measure
+    private fun amountIn(node: Node): Measure = valueOf(node) as Measure
 
     private fun numberOf(node: Node): Fraction = (valueOf(node) as Measure).value
+
+    /** The number before the unit of the target. */
+    private fun numberIn(node: Convert): Measure {
+        val amount = convert(valueOf(node.value), node.target) as Measure
+        return plain(amount.value / quantities.factorOf(checkNotNull(amount.unit)))
+    }
 
     private fun convert(value: Value, target: Target): Value = when (value) {
         is Measure -> quantities.convert(value, target)
@@ -101,7 +101,7 @@ public class Evaluator(rates: ExchangeRates, here: NamedZone) {
         val left = node.left
         val right = node.right
         if (left is TimeOfDay && right is TimeOfDay) return moments.difference(left.time, right.time)
-        return when (val value = operandOf(left)) {
+        return when (val value = valueOf(left)) {
             is Measure -> arithmetic.apply(node.operator, value, amountIn(right))
             is PointValue -> move(value, node.operator, valueOf(right))
         }
@@ -136,7 +136,7 @@ private fun resultOf(tree: Node, value: Value): Result {
 private fun amountOf(measure: Measure, target: Target?, tree: Node): Amount = locating(tree) {
     // The root of a length may be a step on the way, but as a result it means nothing.
     if (measure.dimension.exponents.values.any { it.denominator != BigInteger.ONE }) fail(Reason.OutOfDomain)
-    with(measure) { Amount(value, dimension, source, target, tree.isWrittenAmount()) }
+    with(measure) { Amount(value, dimension, source, target, tree.isWrittenAmount(), tree.isChain()) }
 }
 
 /** Errors point at the [node] whose operation failed. */
@@ -146,12 +146,12 @@ private fun <T> locating(node: Node, operation: () -> T): T = try {
     throw EvaluationException(EvaluationError(exception.reason, node.span), exception)
 }
 
-private val Node.isAngleOfFunction: Boolean
-    get() {
-        val magnitude = (this as? Quantity)?.takeIf { it.unit.dimension().isNone }?.magnitude
-        val call = (if (magnitude is Negate) magnitude.operand else magnitude) as? Call
-        return call?.function?.signature == Signature.ToAngle
-    }
+private fun Constant.value(): Fraction = when (this) {
+    Constant.Pi -> Pi
+    Constant.Tau -> Pi * Fraction.of(2)
+    Constant.E -> EulersNumber
+    Constant.Phi -> (Fraction.One + root(Fraction.of(5), 2)) / Fraction.of(2)
+}
 
 private fun literal(value: BigDecimal): Fraction {
     val digits = value.precision().toLong() + abs(value.scale().toLong())

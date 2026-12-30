@@ -46,6 +46,8 @@ public class Amount(
     override val target: Target?,
     /** Whether the query only names an amount, like `5 ft 3 in`, and does not calculate one. */
     public val isWritten: Boolean,
+    /** Whether the query names it in several units. The number in one of them is then something new. */
+    public val isChain: Boolean = false,
 ) : Result
 
 /** A moment without a fraction of its second, together with the zone whose clock shows it. */

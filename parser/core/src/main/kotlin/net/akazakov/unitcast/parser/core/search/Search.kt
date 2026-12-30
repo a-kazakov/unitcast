@@ -29,15 +29,14 @@ internal class Search(
     private val state: SearchState,
     names: UnitNameReader,
     parts: RuleParts,
-    functions: FunctionCalls,
     private val dateOrder: DateOrder,
 ) {
     private val tokens = state.tokens
     private val units = UnitReader(state, names, parts.unitJoins)
     private val known = HashMap<Pair<Level, Int>, List<Candidate>>()
-    private val primaries =
-        PrimaryReader(state, units, CallReader(state, ::expressions, functions), ::expressions, parts.literals, ::Scope)
-    private val powers = PowerReader(state, units, primaries, parts.postfix[PostfixLevel.Number].orEmpty())
+    private val calls = CallReader(state, units, ::expressions)
+    private val primaries = PrimaryReader(state, units, calls, ::expressions, parts.literals, ::Scope)
+    private val powers = PowerReader(state, units, primaries, calls, parts.postfix[PostfixLevel.Number].orEmpty())
     private val chains = InfixReader(state, units, ConversionReader(state, units, parts, ::Scope), ::expressions, parts)
 
     /** All values at [start] that consist of constructs of this [level] or a tighter one. */
@@ -51,7 +50,8 @@ internal class Search(
     }
 
     /** Whether some value starts at the token [index]. */
-    fun startsValue(index: Int): Boolean = index < tokens.size && primaries.primaries(index).isNotEmpty()
+    fun startsValue(index: Int): Boolean =
+        index < tokens.size && (primaries.primaries(index) + calls.prefixCallsAt(index)).isNotEmpty()
 
     private fun signed(start: Int): List<Candidate> {
         val negative = state.operatorEnd(start, Operator.Subtract)
@@ -62,7 +62,7 @@ internal class Search(
 
             positive != null -> state.budget.nested { expressions(Level.Unary, positive) }
 
-            else -> expressions(Level.Neighbour, start)
+            else -> calls.prefixCallsAt(start) + expressions(Level.Neighbour, start)
         }
     }
 
@@ -80,7 +80,8 @@ internal class Search(
             val isNumberPart = tokens[index] is Token.Superscript ||
                 state.operatorEnd(index, Operator.Power) != null ||
                 state.words.find<WordUse.PowerSuffix, Int>(index) { it.exponent } != null ||
-                state.suffixes.suffixAloneAt(index) != null
+                state.suffixes.suffixAloneAt(index) != null ||
+                powers.isFactorAt(index)
             return when {
                 isNumberPart -> Follower.NumberPart
                 Operator.entries.any { state.operatorEnd(index, it) != null } -> Follower.Operator

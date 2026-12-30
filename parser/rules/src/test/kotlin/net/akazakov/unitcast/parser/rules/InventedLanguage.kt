@@ -29,7 +29,7 @@ private val monthNames =
 internal object InventedLanguage : LanguagePack {
     private val sameAsRole =
         listOf("per", "at", "for", "over", "in", "to", "into", "percent", "of", "off", "on") +
-            listOf("by", "choose", "article", "each", "after", "before", "from", "ago", "until", "between") +
+            listOf("by", "choose", "modulo", "article", "each", "after", "before", "from", "ago", "until", "between") +
             listOf("and", "decimal-mark", "base", "unix", "now", "today", "tomorrow", "yesterday", "this", "next") +
             listOf("last", "noon", "midnight")
 

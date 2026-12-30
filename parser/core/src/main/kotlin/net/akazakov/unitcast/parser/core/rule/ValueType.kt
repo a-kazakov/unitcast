@@ -32,11 +32,32 @@ public class ValueType internal constructor(
     /** Whether this is a number without a unit, possibly a number of hundredths. */
     public val isPlain: Boolean get() = kind == Kind.Number || kind == Kind.Percent
 
+    /** Whether this is an angle that can become a number, see [OpenAngles]. */
+    internal val isAngle: Boolean get() = kind == Kind.Angle
+
+    /** Whether this is an amount that can be calculated with. */
+    internal val isAmount: Boolean get() = !isMoment && !isPart
+
+    /** Whether this needs a quantity of its dimension to be added to. */
+    internal val isPart: Boolean get() = kind == Kind.Part
+
+    /** Whether a unit that needs a quantity next to it has one in this: an amount of one dimension that does not express a rate. */
+    internal val takesParts: Boolean
+        get() = isPart || isAngle || (kind == Kind.Quantity && !dimensionIsRate)
+
+    private val dimensionIsRate: Boolean get() = denominators.isNotEmpty() || numerators != listOf(dimension)
+
+    /** Whether this is the type of a single unit of angles. */
+    internal val isAngular: Boolean get() = this == quantity(Dimension.None)
+
     /** Whether this is a number that the text writes as a quotient of two quantities of one dimension. */
     internal val isRatio: Boolean get() = isPlain && denominators.isNotEmpty()
 
     /** The same rate as a unit, such as one of a dimension for each other one of it. */
     internal fun asQuantity(): ValueType = ValueType(Kind.Quantity, dimension, numerators, denominators, impliedRate)
+
+    /** The type of the same amount if its unit has a meaning only next to a quantity. */
+    internal fun asPart(): ValueType = ValueType(Kind.Part, dimension, numerators, denominators, impliedRate)
 
     override fun hashCode(): Int = hash
 
@@ -51,11 +72,25 @@ public class ValueType internal constructor(
 
     override fun toString(): String = "$kind $numerators / $denominators"
 
-    public enum class Kind { Number, Percent, Quantity, Day, TimeOfDay, Moment }
+    public enum class Kind {
+        Number,
+        Percent,
+
+        /** An angle of a function or a conversion, which becomes a number where the formula needs one. */
+        Angle,
+        Quantity,
+
+        /** A quantity whose unit is understood only in a sum with another one. */
+        Part,
+        Day,
+        TimeOfDay,
+        Moment,
+    }
 
     public companion object {
         public val Number: ValueType = ValueType(Kind.Number, Dimension.None)
         public val Percent: ValueType = ValueType(Kind.Percent, Dimension.None)
+        internal val Angle: ValueType = ValueType(Kind.Angle, Dimension.None, numerators = listOf(Dimension.None))
         public val Day: ValueType = ValueType(Kind.Day, Dimension.None)
         public val TimeOfDay: ValueType = ValueType(Kind.TimeOfDay, Dimension.None)
         public val Moment: ValueType = ValueType(Kind.Moment, Dimension.None)

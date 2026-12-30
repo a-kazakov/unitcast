@@ -54,7 +54,7 @@ fun List<PickedReading>.keptAfterEdit(before: String, after: String): List<Picke
 /** What the engine has to know about a user with these [picks], who prefers the units [liked]. */
 internal fun optionsOf(answers: Int, picks: List<PickedReading>, liked: Map<String, Double>): Options {
     val (seen, chosen) = picks.partition { it.isDefault }
-    return Options(answers, chosen.mapNotNull { it.toChoice() }, liked, seen.mapNotNull { it.toChoice()?.reading })
+    return Options(answers, chosen.mapNotNull { it.toChoice() }, liked, seen.mapNotNull { it.toChoice() })
 }
 
 /** `12*dozen-id` style code: the count, then the id and the exponent of each unit. */

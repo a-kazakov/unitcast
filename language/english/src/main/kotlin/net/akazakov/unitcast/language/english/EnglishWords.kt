@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.tree.Constant
 import net.akazakov.unitcast.parser.core.tree.MathFunction
 import net.akazakov.unitcast.parser.core.tree.Operator
+import java.math.BigDecimal
 
 /** Phrases for each role. A role with its own name as the only phrase is in [plainRoles]. */
 private val phrasesByRole: Map<String, List<String>> =
@@ -18,6 +19,7 @@ private val phrasesByRole: Map<String, List<String>> =
         "ordinal" to listOf("st", "nd", "rd", "th"),
         "percent" to listOf("%", "percent", "per cent"),
         "more-than" to listOf("more than"),
+        "modulo" to listOf("mod"),
         "less-than" to listOf("less than"),
         "until" to listOf("until", "till"),
         "article" to listOf("a", "an"),
@@ -57,36 +59,79 @@ internal val powerSuffixWords: List<PowerWord> = listOf(PowerWord("squared", 2),
 internal val powerPrefixWords: List<PowerWord> =
     listOf(PowerWord("square", 2), PowerWord("sq", 2), PowerWord("cubic", 3), PowerWord("cu", 3))
 
-/** The parsed line prints the first name of each, which states what the others leave open. */
+/**
+ * The parsed line prints the first name of each, which states what the others leave open. The other names of the
+ * circular
+ * and hyperbolic functions are regional conventions, listed alphabetically: `cosec` in Britain, `cotan` and
+ * `sh` in France, `ctg` in Poland, `tgh` in Portugal.
+ */
 internal val functionNames: List<FunctionName> =
     mapOf(
-        MathFunction.SquareRoot to listOf("sqrt"),
-        MathFunction.CubeRoot to listOf("cbrt"),
+        MathFunction.SquareRoot to listOf("sqrt", "√"),
+        MathFunction.CubeRoot to listOf("cbrt", "∛"),
+        MathFunction.Power to listOf("pow"),
         MathFunction.Absolute to listOf("abs"),
+        MathFunction.Sign to listOf("sign", "sgn", "signum"),
+        MathFunction.Truncate to listOf("trunc", "truncate"),
         MathFunction.Floor to listOf("floor"),
-        MathFunction.Ceiling to listOf("ceil"),
+        MathFunction.Ceiling to listOf("ceil", "ceiling"),
         MathFunction.Round to listOf("round"),
         MathFunction.Average to listOf("average", "avg", "mean"),
         MathFunction.Median to listOf("median"),
         MathFunction.Sum to listOf("sum"),
-        MathFunction.Minimum to listOf("min"),
-        MathFunction.Maximum to listOf("max"),
-        MathFunction.StandardDeviation to listOf("sample stdev", "stdev"),
+        MathFunction.Minimum to listOf("min", "minimum"),
+        MathFunction.Maximum to listOf("max", "maximum"),
+        MathFunction.StandardDeviation to listOf("sample stdev", "stdev", "stddev"),
+        MathFunction.Variance to listOf("sample var", "var", "variance", "sample variance"),
+        MathFunction.Hypotenuse to listOf("hypot"),
+        MathFunction.Modulo to listOf("mod"),
+        MathFunction.Factorial to listOf("factorial"),
         MathFunction.NaturalLogarithm to listOf("ln"),
-        MathFunction.DecimalLogarithm to listOf("log10", "log"),
-        MathFunction.BinaryLogarithm to listOf("log2"),
         MathFunction.Exponential to listOf("exp"),
         MathFunction.Sine to listOf("sin"),
         MathFunction.Cosine to listOf("cos"),
-        MathFunction.Tangent to listOf("tan"),
-        MathFunction.ArcSine to listOf("asin"),
-        MathFunction.ArcCosine to listOf("acos"),
-        MathFunction.ArcTangent to listOf("atan"),
+        MathFunction.Tangent to listOf("tan", "tg"),
+        MathFunction.Cotangent to listOf("cot", "cotan", "cotg", "ctg"),
+        MathFunction.Secant to listOf("sec"),
+        MathFunction.Cosecant to listOf("csc", "cosec"),
+        MathFunction.ArcSine to listOf("asin", "arcsin"),
+        MathFunction.ArcCosine to listOf("acos", "arccos"),
+        MathFunction.ArcTangent to listOf("atan", "arctan", "arctg", "atg"),
+        MathFunction.ArcCotangent to listOf("acot", "actg", "arccot", "arccotan", "arccotg", "arcctg"),
+        MathFunction.ArcSecant to listOf("asec", "arcsec"),
+        MathFunction.ArcCosecant to listOf("acsc", "acosec", "arccosec", "arccsc"),
+        MathFunction.HyperbolicSine to listOf("sinh", "sh"),
+        MathFunction.HyperbolicCosine to listOf("cosh", "ch"),
+        MathFunction.HyperbolicTangent to listOf("tanh", "tgh", "th"),
+        MathFunction.HyperbolicCotangent to listOf("coth", "ctgh", "cth"),
+        MathFunction.InverseHyperbolicSine to listOf("asinh", "arcsh", "arcsinh", "arsh", "arsinh"),
+        MathFunction.InverseHyperbolicCosine to listOf("acosh", "arcch", "arccosh", "arch", "arcosh"),
+        MathFunction.InverseHyperbolicTangent to listOf("atanh", "arctanh", "artanh", "arth"),
+        MathFunction.InverseHyperbolicCotangent to listOf("acoth", "arccoth", "arcoth", "arcth"),
         MathFunction.GreatestCommonDivisor to listOf("gcd"),
         MathFunction.LeastCommonMultiple to listOf("lcm"),
         MathFunction.Combinations to listOf("nCr"),
         MathFunction.Permutations to listOf("nPr"),
-    ).flatMap { (function, phrases) -> phrases.map { FunctionName(it, function) } }
+    ).flatMap { (function, phrases) -> phrases.map { FunctionName(it, function) } } +
+        FunctionName("log", MathFunction.Logarithm, lastArgument = BigDecimal.TEN, isIndexed = true) +
+        FunctionName("lg", MathFunction.Logarithm, lastArgument = BigDecimal.TEN) +
+        FunctionName("lb", MathFunction.Logarithm, lastArgument = BigDecimal(2)) +
+        FunctionName("root", MathFunction.AnyRoot, lastArgument = BigDecimal(2), isIndexed = true)
+
+private val circularConstants = setOf(Constant.Pi, Constant.Tau)
 
 internal val constantNames: List<ConstantName> =
-    listOf(ConstantName("pi", Constant.Pi), ConstantName("π", Constant.Pi), ConstantName("e", Constant.E))
+    mapOf(
+        Constant.Pi to listOf("pi", "π"),
+        Constant.Tau to listOf("tau", "τ"),
+        Constant.E to listOf("e"),
+        Constant.Phi to listOf("phi", "φ"),
+    ).flatMap { (constant, phrases) ->
+        phrases.map {
+            ConstantName(
+                it,
+                constant,
+                isCircular = constant in circularConstants,
+            )
+        }
+    }

@@ -20,6 +20,11 @@ public class Query(
      * another case, one from the region before those from others, and the full name of a unit always means it.
      */
     public val preferred: List<UnitReading> = emptyList(),
+    /**
+     * Readings that this text had earlier. A word prefers them to those of [preferred]. The unit of an angle that the
+     * text leaves open stays the one of its place.
+     */
+    public val seen: List<ReadingChoice> = emptyList(),
 )
 
 /** Forces the word at [span] to have the meaning [reading]. */
