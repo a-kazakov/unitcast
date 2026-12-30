@@ -2,7 +2,6 @@ package net.akazakov.unitcast.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -31,6 +30,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
 
@@ -41,6 +41,7 @@ internal fun QueryField(
     style: TextStyle,
     onDone: () -> Unit,
     onClear: () -> Unit,
+    onHistoryClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -70,11 +71,15 @@ internal fun QueryField(
         decorator = { innerField ->
             Surface(shape = MaterialTheme.shapes.extraLarge, color = colors.surfaceContainerHigh) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.weight(1f).padding(start = 20.dp), contentAlignment = Alignment.CenterStart) {
+                    IconButton(onHistoryClick) {
+                        Icon(painterResource(R.drawable.ic_history), stringResource(R.string.history))
+                    }
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         if (state.text.isEmpty()) {
                             Text(
                                 stringResource(R.string.query_hint),
                                 color = colors.onSurfaceVariant,
+                                overflow = TextOverflow.Ellipsis,
                                 maxLines = 1,
                                 style = style,
                             )

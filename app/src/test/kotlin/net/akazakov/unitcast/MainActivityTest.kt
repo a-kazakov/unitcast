@@ -57,6 +57,8 @@ class MainActivityTest {
         rule.waitUntilAtLeastOneExists(hasText("8 ounces"), TIMEOUT_MILLIS)
 
         rule.onNodeWithTag(Tags.PARSED).performFirstLinkClick()
+        val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        assertTrue("the menu closes the keyboard", shadowOf(keyboard).isSoftInputVisible)
         rule.onNodeWithText("US fluid ounces").performClick()
         rule.waitUntilAtLeastOneExists(hasText("8 US fluid ounces"), TIMEOUT_MILLIS)
 

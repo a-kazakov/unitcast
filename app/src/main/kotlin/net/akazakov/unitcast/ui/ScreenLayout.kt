@@ -29,7 +29,7 @@ internal enum class Arrangement {
     /** Low windows, like a phone on its side: the query at the start, the rest at the end. */
     SideBySide,
 
-    /** Large windows: the history has a column of its own. */
+    /** Large windows: the same with larger text. */
     Wide,
 }
 
@@ -75,7 +75,6 @@ internal fun ScreenLayout(
     answer: @Composable () -> Unit,
     rest: @Composable (Arrangement) -> Unit,
     modifier: Modifier = Modifier,
-    side: @Composable () -> Unit = {},
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         val arrangement = arrangementFor(maxWidth, maxHeight)
@@ -83,12 +82,11 @@ internal fun ScreenLayout(
         val policy = remember(arrangement, lines.row, lines.field) { ScreenMeasurePolicy(arrangement, lines) }
         Layout(
             content = {
-                // Exactly five children, in the order that the policy expects.
+                // Exactly four children, in the order that the policy expects.
                 Box(propagateMinConstraints = true) { field(arrangement) }
                 Box(propagateMinConstraints = true) { parsed() }
                 Box(propagateMinConstraints = true) { answer() }
                 Box { rest(arrangement) }
-                Box { if (arrangement == Arrangement.Wide) side() }
             },
             // One modifier for the bars, the cutout and the keyboard. It is applied in the layout phase, so the
             // content follows the animation of the keyboard without a delay and without a recomposition.
@@ -126,7 +124,7 @@ internal fun rowHeight(): Dp =
 
 internal val Gap = 4.dp
 private val Margin = 12.dp
-private val WidestColumn = 640.dp
+internal val WidestColumn = 640.dp
 
 private class ScreenMeasurePolicy(private val arrangement: Arrangement, private val lines: LineHeights) :
     MeasurePolicy {
@@ -137,32 +135,27 @@ private class ScreenMeasurePolicy(private val arrangement: Arrangement, private 
         val height = constraints.maxHeight - 2 * gap
         val isStacked = arrangement == Arrangement.Stacked
         val column = if (isStacked) minOf(width, WidestColumn.roundToPx()) else (width - margin) / 2
-        val restNextToQuery = arrangement == Arrangement.SideBySide
-        val heights = queryHeights(lines, height.toDp(), if (restNextToQuery) 0.dp else lines.row)
+        val heights = queryHeights(lines, height.toDp(), if (isStacked) lines.row else 0.dp)
 
         val query = listOf(heights.field, heights.parsed, heights.answer).mapIndexed { index, part ->
             measurables[index].measure(Constraints.fixed(column, part.roundToPx()))
         }
         val queryHeight = query.sumOf { it.height } + 2 * gap
-        val restHeight = if (restNextToQuery) height else maxOf(0, height - queryHeight - gap)
+        val restHeight = if (isStacked) maxOf(0, height - queryHeight - gap) else height
         val rest = measurables[REST].measure(Constraints.fixed(column, restHeight))
-        val side = measurables[SIDE].measure(Constraints.fixed(if (isStacked) 0 else column, height))
 
         return layout(constraints.maxWidth, constraints.maxHeight) {
             val start = if (isStacked) (constraints.maxWidth - column) / 2 else margin
-            val end = start + column + margin
             var y = gap
             query.forEach { part ->
                 part.placeRelative(start, y)
                 y += part.height + gap
             }
-            if (restNextToQuery) rest.placeRelative(end, gap) else rest.placeRelative(start, y)
-            if (arrangement == Arrangement.Wide) side.placeRelative(end, gap)
+            if (isStacked) rest.placeRelative(start, y) else rest.placeRelative(start + column + margin, gap)
         }
     }
 
     private companion object {
         const val REST = 3
-        const val SIDE = 4
     }
 }

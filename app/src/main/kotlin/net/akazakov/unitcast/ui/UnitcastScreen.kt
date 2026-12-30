@@ -1,5 +1,12 @@
 package net.akazakov.unitcast.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.SeekableTransitionState
+import androidx.compose.animation.core.rememberTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
@@ -10,6 +17,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -20,14 +28,14 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.ShownAnswer
-import net.akazakov.unitcast.parser.core.AmbiguousWord
 
-/** The only screen, connected to its [viewModel]. */
+/** The app, connected to its [viewModel]. */
 @Composable
 fun UnitcastScreen(viewModel: UnitcastViewModel, modifier: Modifier = Modifier) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -37,14 +45,15 @@ fun UnitcastScreen(viewModel: UnitcastViewModel, modifier: Modifier = Modifier) 
     }
     LifecycleStartEffect(viewModel) {
         viewModel.onStart()
-        onStopOrDispose { viewModel.remember() }
+        onStopOrDispose { viewModel.record() }
     }
     val actions = remember(viewModel) {
         ScreenActions(
             viewModel::onDone,
-            viewModel::remember,
+            viewModel::record,
             viewModel::onCopy,
             viewModel::onPick,
+            viewModel::record,
             viewModel::onOpen,
             viewModel::onClearHistory,
         )
@@ -57,11 +66,12 @@ internal class ScreenActions(
     val onClear: () -> Unit = {},
     val onCopy: (ShownAnswer) -> Unit = {},
     val onPick: (PickedReading) -> Unit = {},
+    val onShowHistory: () -> Unit = {},
     val onOpen: (HistoryEntry) -> Unit = {},
     val onClearHistory: () -> Unit = {},
 )
 
-/** The screen without its view model. */
+/** The app without its view model: the main screen, and the history on top of it. */
 @Composable
 internal fun UnitcastContent(
     state: ScreenState,
@@ -69,32 +79,66 @@ internal fun UnitcastContent(
     actions: ScreenActions,
     modifier: Modifier = Modifier,
 ) {
+    var showsHistory by rememberSaveable { mutableStateOf(false) }
+    val transition = rememberTransition(historyTransition(showsHistory) { showsHistory = false })
+    transition.AnimatedContent(
+        modifier.fillMaxSize(),
+        transitionSpec = { fadeIn() togetherWith fadeOut() + scaleOut(targetScale = 0.9f) },
+    ) { isHistory ->
+        if (isHistory) {
+            HistoryScreen(
+                state.history,
+                onClick = { entry ->
+                    actions.onOpen(entry)
+                    field.setTextAndPlaceCursorAtEnd(entry.text)
+                    showsHistory = false
+                },
+                actions.onClearHistory,
+                onBack = { showsHistory = false },
+            )
+        } else {
+            MainScreen(
+                state,
+                field,
+                actions,
+                onHistoryClick = {
+                    actions.onShowHistory()
+                    showsHistory = true
+                },
+                isActive = !showsHistory,
+            )
+        }
+    }
+}
+
+/** Follows [showsHistory], and the finger during a gesture that goes back from the history. */
+@Composable
+private fun historyTransition(showsHistory: Boolean, onBack: () -> Unit): SeekableTransitionState<Boolean> {
+    val transition = remember { SeekableTransitionState(showsHistory) }
+    val back = rememberNavigationEventState(NavigationEventInfo.None)
+    NavigationBackHandler(back, isBackEnabled = showsHistory, onBackCompleted = onBack)
+    val gesture = back.transitionState as? NavigationEventTransitionState.InProgress
+    if (gesture != null && showsHistory) {
+        val progress = gesture.latestEvent.progress
+        LaunchedEffect(progress) { transition.seekTo(progress, targetState = false) }
+    } else {
+        LaunchedEffect(showsHistory) { transition.animateTo(showsHistory) }
+    }
+    return transition
+}
+
+@Composable
+private fun MainScreen(
+    state: ScreenState,
+    field: TextFieldState,
+    actions: ScreenActions,
+    onHistoryClick: () -> Unit,
+    isActive: Boolean,
+    modifier: Modifier = Modifier,
+) {
     val copy = rememberCopyState(actions.onCopy)
     val focus = remember { FocusRequester() }
-    // The word whose meanings are offered; it belongs to one result and goes away with it.
-    var tapped by remember(state.result) { mutableStateOf<AmbiguousWord?>(null) }
-    val word = tapped.takeIf { state.problem == null }
-    KeyboardOnReturn(focus)
-    NavigationBackHandler(
-        rememberNavigationEventState(NavigationEventInfo.None),
-        isBackEnabled = word != null,
-        onBackCompleted = { tapped = null },
-    )
-    // Keyed by the result as well, because `tapped` is another state for each result.
-    val restActions = remember(actions, field, state.result) {
-        RestActions(
-            onReadingClick = { reading ->
-                tapped?.let { actions.onPick(PickedReading.of(it.span, reading)) }
-                tapped = null
-            },
-            onHistoryClick = { entry ->
-                actions.onOpen(entry)
-                field.setTextAndPlaceCursorAtEnd(entry.text)
-            },
-            onClearHistory = actions.onClearHistory,
-            onKeyClick = field::type,
-        )
-    }
+    Keyboard(isActive, focus)
     Surface(modifier.fillMaxSize()) {
         ScreenLayout(
             field = { arrangement ->
@@ -104,33 +148,31 @@ internal fun UnitcastContent(
                     fieldStyle(arrangement),
                     actions.onDone,
                     actions.onClear,
+                    onHistoryClick,
                     Modifier.focusRequester(focus),
                 )
             },
-            parsed = { ParsedLineText(state.result, state.problem, { tapped = if (tapped === it) null else it }) },
-            answer = { MainAnswer(state.result, state.problem != null, copy) },
+            parsed = { ParsedLineText(state, actions.onPick) },
+            answer = { MainAnswer(state.result, state.isStale, copy) },
             rest = { arrangement ->
-                Rest(
-                    state,
-                    word,
-                    copy,
-                    restActions,
-                    showsHistory = arrangement != Arrangement.Wide,
-                    offersKeys = arrangement != Arrangement.SideBySide,
-                )
+                Rest(state, copy, field::type, offersKeys = arrangement != Arrangement.SideBySide)
             },
-            side = { History(state.history, restActions.onHistoryClick, actions.onClearHistory) },
         )
     }
 }
 
-/** Puts the cursor into the field and opens the keyboard each time the window becomes the active one. */
+/**
+ * Puts the cursor into the field and opens the keyboard each time the screen gets [active][isActive] or its window
+ * does. The keyboard closes with the screen.
+ */
 @Composable
-private fun KeyboardOnReturn(focus: FocusRequester) {
-    val isActive = LocalWindowInfo.current.isWindowFocused
+private fun Keyboard(isActive: Boolean, focus: FocusRequester) {
+    val hasWindow = LocalWindowInfo.current.isWindowFocused
     val keyboard = LocalSoftwareKeyboardController.current
-    LaunchedEffect(isActive) {
-        if (isActive) {
+    LaunchedEffect(isActive, hasWindow) {
+        if (!isActive) {
+            keyboard?.hide()
+        } else if (hasWindow) {
             focus.requestFocus()
             keyboard?.show()
         }

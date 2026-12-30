@@ -1,80 +1,69 @@
 package net.akazakov.unitcast.ui
 
+import net.akazakov.unitcast.calculation.Calculation
+import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.data.HistoryEntry
+import net.akazakov.unitcast.engine.Engine
+import net.akazakov.unitcast.engine.Options
+import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.ShownAnswer
-import net.akazakov.unitcast.parser.core.AmbiguousWord
-import net.akazakov.unitcast.parser.core.Span
-import net.akazakov.unitcast.parser.core.catalog.UnitReading
-import net.akazakov.unitcast.parser.core.print.ParsedLine
-import net.akazakov.unitcast.parser.core.print.Segment
-import net.akazakov.unitcast.units.UnitData
+import net.akazakov.unitcast.parser.core.DateOrder
+import net.akazakov.unitcast.parser.core.LocaleData
+import net.akazakov.unitcast.units.ExchangeRates
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
+
+private val engine = Engine()
+
+private val ratesOfTheDay = ExchangeRates(
+    LocalDate.of(2026, 12, 29),
+    mapOf(
+        "CAD" to "1.4366",
+        "CHF" to "0.86595",
+        "CNY" to "7.3001",
+        "EUR" to "0.93757",
+        "GBP" to "0.79754",
+        "JPY" to "155.73",
+        "MYR" to "4.0615",
+        "RUB" to "91.03",
+    ).mapValues { it.value.toBigDecimal() },
+)
+
+/** What the real engine says about [text] on December 29, 2026, 9:36 pm Pacific. */
+internal fun calculated(text: String, picks: List<PickedReading> = emptyList()): Calculation {
+    val request = Request(
+        text = text,
+        locale = LocaleData("US", '.', ',', DateOrder.MonthFirst),
+        now = Instant.parse("2026-12-30T05:36:00Z"),
+        zone = ZoneId.of("America/Los_Angeles"),
+        rates = ratesOfTheDay,
+        options = Options(answers = 24, choices = picks.mapNotNull { it.toChoice() }),
+    )
+    return Calculation(engine.answer(request), ratesOfTheDay.date)
+}
+
+private fun result(text: String): Result = (outcomeOf(text, calculated(text)) as Outcome.Success).result
 
 internal fun quantity(number: String, unit: String, key: String? = unit) =
     ShownAnswer(ShownAnswer.Kind.Quantity, number, unit, key)
 
-internal val weight = UnitReading(UnitData.unit("ounce"))
-internal val volume = UnitReading(UnitData.unit("fluid-ounce"))
+/** A weight that could be a volume. */
+internal val ounces = result("8 oz")
+internal val francs = result("100 swiss francs")
+internal val long = result("(next Friday at 2:15 UTC - now) at (14 USD/h + 2 EUR/day)")
+internal val moment = result("3 pm in Tokyo")
 
-/** `8 oz`, a weight that could be a volume. */
-internal val ounces = Result(
-    text = "8 oz",
-    parsed = ParsedLine("8 ounces", listOf(Segment(Span(0, 1), Span(0, 1)), Segment(Span(2, 8), Span(2, 4)))),
-    words = listOf(AmbiguousWord(Span(2, 4), weight, listOf(weight, volume))),
-    answers = listOf(
-        quantity("226.8", "g"), quantity("0.5", "lb"), quantity("0.23", "kg"), quantity("7.29", "troy oz"),
-        quantity("3,500", "gr"), quantity("226,796.19", "mg"), quantity("1,133.98", "ct"), quantity("0.04", "st"),
-        quantity("0.0002", "t"), quantity("0.0003", "short tons"), quantity("0.0155", "slugs"),
-    ),
-    ratesDate = null,
-)
-
-internal val francs = Result(
-    text = "100 swiss francs",
-    parsed = ParsedLine("100 CHF", emptyList()),
-    words = emptyList(),
-    answers = listOf(
-        quantity("115.48", "USD"),
-        quantity("108.27", "EUR"),
-        quantity("17,984.11", "JPY"),
-        quantity("92.10", "GBP"),
-        quantity("843.02", "CNY"),
-        quantity("157.90", "CAD"),
-        quantity("172.31", "AUD"),
-    ),
-    ratesDate = LocalDate.of(2026, 12, 29),
-)
-
-internal const val LONG_LINE =
-    "(January 8, 2027, 2:15 am UTC − December 29, 2026, 9:36 pm Pacific) " +
-        "× (14 USD/hour + 2 EUR/day)"
-
-internal val long = Result(
-    text = "(next Friday at 2:15 UTC - now) at (14 USD/h + 2 EUR/day)",
-    parsed = ParsedLine(LONG_LINE, emptyList()),
-    words = emptyList(),
-    answers = listOf(quantity("2,996.00", "USD")) + francs.answers.drop(1),
-    ratesDate = LocalDate.of(2026, 12, 29),
-)
-
-internal val moment = Result(
-    text = "3 pm in Tokyo",
-    parsed = ParsedLine("December 30, 2026, 3:00 pm Pacific → Tokyo", emptyList()),
-    words = emptyList(),
-    answers = listOf(
-        ShownAnswer(ShownAnswer.Kind.LocalTime, "Wednesday, December 30, 2026, 11:45 pm Pacific", "", null),
-        ShownAnswer(ShownAnswer.Kind.LocalTime, "December 31, 2026, 7:45 am UTC", "", null),
-        ShownAnswer(ShownAnswer.Kind.FromNow, "+3", "h", null),
-        ShownAnswer(ShownAnswer.Kind.Unix, "1798703100", "", null),
-    ),
-    ratesDate = null,
-)
+/** More answers than one query has, to fill large windows. */
+internal val crowded = with(ounces) {
+    Result(text, parsed, words, answers + francs.answers + result("60 mph").answers + result("1 atm").answers, null)
+}
 
 internal val earlier = listOf(
-    HistoryEntry("240 miles at 60 mph", "4 h"),
-    HistoryEntry("20% off 80", "64"),
-    HistoryEntry("5 in in cm", "12.7 cm"),
-    HistoryEntry("350 F in C", "176.67 °C"),
-    HistoryEntry("6 ft 2 in", "187.96 cm"),
-    HistoryEntry("100 swiss francs", "115.48 USD"),
-)
+    "240 miles at 60 mph",
+    "20% off 80",
+    "5 in in cm",
+    "350 F in C",
+    "6 ft 2 in",
+    "100 swiss francs",
+).map { HistoryEntry(it, result(it).answers.first().text) }

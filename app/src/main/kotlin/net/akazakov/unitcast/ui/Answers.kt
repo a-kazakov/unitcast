@@ -38,7 +38,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /** Answers of an earlier text, which the user cannot copy. */
-private const val STALE_ALPHA = 0.4f
+internal const val STALE_ALPHA = 0.4f
 
 /** The main answer. The text shrinks until all of it is visible. */
 @Composable
