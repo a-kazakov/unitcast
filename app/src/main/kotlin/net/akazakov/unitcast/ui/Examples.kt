@@ -23,8 +23,6 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
-import java.text.DecimalFormatSymbols
-import java.util.Locale
 
 /** The explanation is there only above at least this many queries. */
 private const val FEWEST_QUERIES = 2
@@ -34,12 +32,7 @@ private val ParagraphPadding = 8.dp
 
 /** What an empty field can be filled with, the most useful first. */
 @Composable
-internal fun exampleQueries(): List<String> = stringArrayResource(R.array.examples).map(::withLocalSeparator)
-
-private fun withLocalSeparator(query: String): String {
-    val locale = Locale.getDefault(Locale.Category.FORMAT)
-    return query.replace('.', DecimalFormatSymbols.getInstance(locale).decimalSeparator)
-}
+internal fun exampleQueries(): List<String> = stringArrayResource(R.array.examples).asList()
 
 /** What the app does, in one sentence, and as many of the [queries] as fit, the first ones first. */
 @Composable

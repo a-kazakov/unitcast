@@ -4,6 +4,7 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -89,6 +90,23 @@ class ScreenshotTest {
     @Test fun history() = capture("history") {
         show(ounces, 0)
         rule.onNodeWithContentDescription("History").performClick()
+    }
+
+    @Test fun history_undo() = capture("history_undo") { showCleared() }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun history_undo_font_200() = capture("history_undo_font_200") { showCleared() }
+
+    private fun ScreenRobot.showCleared() {
+        val clear = {
+            state = state.copy(history = emptyList())
+            val undo = {}
+            undo
+        }
+        show(ounces, 0, actions = ScreenActions(onClearHistory = clear))
+        rule.onNodeWithContentDescription("History").performClick()
+        rule.onNodeWithText("Clear").performClick()
     }
 
     @Test

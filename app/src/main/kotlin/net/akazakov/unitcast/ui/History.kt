@@ -21,10 +21,16 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
@@ -36,18 +42,26 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.data.HistoryEntry
 
-/** The screen of earlier queries, latest first. A tap puts one back into the field. */
+/**
+ * The screen of earlier queries, latest first. A tap puts one back into the field. For a few seconds after [onClear],
+ * the user can call what it returns, which brings the entries back.
+ */
 @Composable
 internal fun HistoryScreen(
     entries: List<HistoryEntry>,
     onClick: (HistoryEntry) -> Unit,
-    onClear: () -> Unit,
+    onClear: () -> () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val cleared = stringResource(R.string.history_cleared)
+    val undo = stringResource(R.string.undo)
     Surface(modifier.testTag(Tags.HISTORY_SCREEN).fillMaxSize()) {
         val bars = WindowInsets.safeDrawing
         val sides = bars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
@@ -61,7 +75,14 @@ internal fun HistoryScreen(
                         style = MaterialTheme.typography.titleLarge,
                     )
                     if (entries.isNotEmpty()) {
-                        TextButton(onClear) { Text(stringResource(R.string.clear_history)) }
+                        val onClick: () -> Unit = {
+                            val restore = onClear()
+                            scope.launch {
+                                val result = snackbar.showSnackbar(cleared, undo, duration = SnackbarDuration.Long)
+                                if (result == SnackbarResult.ActionPerformed) restore()
+                            }
+                        }
+                        TextButton(onClick) { Text(stringResource(R.string.clear_history)) }
                     }
                 }
                 if (entries.isEmpty()) {
@@ -77,6 +98,11 @@ internal fun HistoryScreen(
                     items(entries) { entry -> HistoryRow(entry) { onClick(entry) } }
                 }
             }
+            SnackbarHost(
+                snackbar,
+                Modifier.align(Alignment.BottomCenter)
+                    .windowInsetsPadding(bars.only(WindowInsetsSides.Bottom)),
+            )
         }
     }
 }

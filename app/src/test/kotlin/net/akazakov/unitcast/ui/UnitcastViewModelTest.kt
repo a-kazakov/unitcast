@@ -15,8 +15,9 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.calculation.PickedReading
+import net.akazakov.unitcast.data.FakeRates
 import net.akazakov.unitcast.data.HistoryEntry
-import net.akazakov.unitcast.data.NoRates
+import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.parser.core.ParseError
@@ -57,8 +58,11 @@ class UnitcastViewModelTest {
         return UserData(store, backgroundScope)
     }
 
-    private fun TestScope.model(saved: SavedStateHandle = SavedStateHandle(), data: UserData = userData()) =
-        UnitcastViewModel(::answer, data, NoRates(), saved)
+    private fun TestScope.model(
+        saved: SavedStateHandle = SavedStateHandle(),
+        data: UserData = userData(),
+        rates: Rates = FakeRates(),
+    ) = UnitcastViewModel(::answer, data, rates, saved)
 
     /** What a new process gets. */
     private fun SavedStateHandle.copy() = SavedStateHandle(keys().associateWith { get<Any?>(it) })
@@ -93,7 +97,7 @@ class UnitcastViewModelTest {
     private fun TestScope.realModel(data: UserData, saved: SavedStateHandle = SavedStateHandle()) = UnitcastViewModel(
         { text, picks -> calculated(text, picks, data.favourites.first()) },
         data,
-        NoRates(),
+        FakeRates(),
         saved,
     ).also { runCurrent() }
 
@@ -456,6 +460,16 @@ class UnitcastViewModelTest {
     }
 
     @Test
+    fun `rates downloaded by anything give a new answer`() = runTest(dispatcher) {
+        val rates = FakeRates()
+        val model = model(rates = rates)
+        model.onTextChange("1")
+        assertEquals(1, asked.size)
+        rates.downloaded.value = LocalDate.of(2026, 12, 30)
+        assertEquals(listOf("1", "1"), asked.map { it.first })
+    }
+
+    @Test
     fun `an empty field shows nothing`() = runTest(dispatcher) {
         val model = model()
         model.onTextChange("1")
@@ -579,6 +593,23 @@ class UnitcastViewModelTest {
         assertEquals(emptyList<String>(), model.texts())
         model.onDone()
         assertEquals(listOf("1"), model.texts())
+    }
+
+    @Test
+    fun `after an undo the query on the screen goes on in its entry`() = runTest(dispatcher) {
+        val model = model()
+        model.onTextChange("1")
+        model.onDone()
+        model.onTextChange("2")
+        model.record()
+        val entries = model.state.value.history
+        val undo = model.onClearHistory()
+        assertEquals(emptyList<String>(), model.texts())
+        undo()
+        assertEquals(entries, model.state.value.history)
+        model.onTextChange("2 km")
+        model.record()
+        assertEquals(listOf("2 km", "1"), model.texts())
     }
 
     @Test
