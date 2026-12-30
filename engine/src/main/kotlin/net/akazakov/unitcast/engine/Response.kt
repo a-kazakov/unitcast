@@ -15,11 +15,17 @@ public sealed interface Response {
         public val parsed: ParsedLine,
         /** Words of the query with other readings. Send one back as a choice in [Options] to switch to it. */
         public val alternatives: List<AmbiguousWord>,
-        /** One or more answers. The first is the main one, the others say the same in other units. */
+        /**
+         * One or more answers. The first is the main one. If the query has the name of several places, the next ones
+         * are for the other places. The rest say the same as the main one in other units.
+         */
         public val answers: List<ShownAnswer>,
         /** Whether the exchange rates matter, so that the interface should show their date. */
         public val usesRates: Boolean,
-        /** Keys of the units in the query as it was understood, the target included, without repetitions. */
+        /**
+         * Keys of the units in the query as it was understood, the target included, and of the places that the user has
+         * picked, without repetitions.
+         */
         public val units: List<String>,
         /** The dimension of the units that may follow the query as its target; `null` if there is no place for one. */
         private val open: Dimension?,
@@ -48,14 +54,22 @@ public class ShownAnswer(
     public val unit: String = "",
     /** Identifies the unit, also in [Options.favourites]; `null` if there is none. */
     public val key: String? = null,
-    /** The keys of all units in it. */
+    /** The keys of all units in it, and of the place if the query has another one first. */
     public val units: List<String> = listOfNotNull(key),
+    /** The places that the answer is for, if the query leaves this open and the answer does not name them itself. */
+    private val place: String = "",
 ) {
     /** The whole answer, as a tap copies it. A sign follows the number without a space, unlike `°C`. */
     public val text: String = when {
         unit.none { it.isLetterOrDigit() } -> number + unit
         else -> "$number $unit"
-    }
+    } + if (place.isEmpty()) "" else " ($place)"
+
+    /** The same answer for a [place], which it does not name itself. */
+    internal fun at(place: String): ShownAnswer = ShownAnswer(kind, number, unit, key, units, place)
+
+    /** The same answer, a copy of which is a use of these [units]. */
+    internal fun usedAs(units: List<String>): ShownAnswer = ShownAnswer(kind, number, unit, key, units, place)
 
     override fun toString(): String = text
 

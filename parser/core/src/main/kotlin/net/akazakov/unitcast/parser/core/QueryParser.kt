@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core
 
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.language.LanguagePack
@@ -24,6 +25,7 @@ import net.akazakov.unitcast.parser.core.token.NumberSuffixes
 import net.akazakov.unitcast.parser.core.token.QueryWords
 import net.akazakov.unitcast.parser.core.token.TokenList
 import net.akazakov.unitcast.parser.core.token.Tokenizer
+import net.akazakov.unitcast.parser.core.tree.ambiguousPlaces
 import net.akazakov.unitcast.parser.core.tree.openUnits
 import java.time.temporal.ChronoUnit
 import java.util.BitSet
@@ -74,8 +76,8 @@ public class QueryParser(
         }
     }
 
-    private fun parse(query: Query, tokens: TokenList, preferred: List<UnitReading>): ParseResult {
-        val words = QueryWords(tokens, lexicon, query.locale.region, preferred)
+    private fun parse(query: Query, tokens: TokenList, preferred: List<Reading>): ParseResult {
+        val words = QueryWords(tokens, lexicon, query.locale.region, preferred, query.choices)
         val suffixes = NumberSuffixes(language.numberSuffixes, tokens, words)
         val error = LexicalCheck(lexicon, tokens, words, suffixes).error()
         return if (error != null) ParseResult.Failure(error) else search(query, tokens, words, suffixes)
@@ -102,7 +104,7 @@ public class QueryParser(
                 val before = if (spans.isEmpty()) verdict.alive else readings.at(spans, verdict(emptyList()).alive)
                 val alive = BitSet().apply { or(verdict.alive) }.apply { or(before) }
                 val open = tree.openUnits().map { AmbiguousWord(it.span, UnitReading(it.unit), angles.readings) }
-                val words = readings.ambiguousWords(verdict.chosen, alive) + open
+                val words = readings.ambiguousWords(verdict.chosen, alive) + open + tree.ambiguousPlaces()
                 ParseResult.Success(tree, words.sortedBy { it.span.start })
             }
         } catch (_: TooComplexException) {

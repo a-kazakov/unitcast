@@ -208,7 +208,8 @@ Tahiti = Pacific/Tahiti, PF
 Bora Bora = Pacific/Tahiti, PF
 
 [destinations]
-# region: towns with fewer than 100,000 people
+# region: towns that people mean although they have fewer than 100,000 people, or although there is a much larger place,
+# a country or a state with the same name
 US-AK: Fairbanks
 US-AZ: Flagstaff, Sedona
 US-CA: Beverly Hills, Carmel-by-the-Sea, Culver City, Cupertino, Half Moon Bay, La Jolla, Laguna Beach, Los Gatos, Malibu, Mammoth Lakes, Menlo Park, Monterey, Mountain View, Napa, Newport Beach, Palm Springs, Palo Alto, Paso Robles, Pleasanton, Redwood City, San Luis Obispo, San Mateo, Santa Barbara, Santa Cruz, Santa Monica, Saratoga, Sausalito, South Lake Tahoe, Truckee, Walnut Creek, West Hollywood
@@ -221,7 +222,7 @@ US-ME: Bangor, Bar Harbor, Portland
 US-MT: Big Sky, Bozeman, Missoula
 US-NC: Asheville
 US-NH: Portsmouth
-US-NJ: Atlantic City, Hoboken, Princeton
+US-NJ: Atlantic City, Hoboken, New Brunswick, Princeton
 US-NM: Los Alamos, Roswell, Taos
 US-NY: Ithaca, Lake Placid, Niagara Falls, White Plains
 US-RI: Newport
@@ -233,7 +234,7 @@ US-VT: Burlington
 US-WA: Bellingham, Bothell, Issaquah, Kirkland, Redmond
 US-WY: Jackson
 CA-01: Banff, Jasper
-CA-02: Tofino, Whistler
+CA-02: Tofino, Victoria, Whistler
 CA-08: Niagara Falls
 MX: Cabo San Lucas, Cozumel, Guanajuato, Playa del Carmen, Puerto Escondido, San Miguel de Allende, Sayulita, Tulum
 JM: Montego Bay, Negril, Ocho Rios
@@ -303,6 +304,7 @@ Santa Cruz, US-CA
 Newcastle, GB-ENG
 San Juan, PR
 Valencia, ES
+Washington, US-DC
 Quebec, CA-10
 Athlone, IE
 Cadiz, ES
@@ -320,6 +322,30 @@ Santa Fe, US-NM
 Santa Rosa, US-CA
 St Andrews, GB-SCT
 Stanley, FK
+
+[alone]
+# names of one place, although others are large enough: nobody has them in mind
+San Francisco
+Belfast
+Boston
+Buffalo
+Christchurch
+Edmonton
+Geneva
+Hobart
+Irvine
+Kandahar
+Lille
+Liverpool
+Long Beach
+Macau
+Madrid
+Palm Springs
+Sacramento
+San Antonio
+Santa Barbara
+Sevilla
+Venice
 
 [states]
 # Abbreviations that GeoNames does not have. The two letters of the states of the US come from there.

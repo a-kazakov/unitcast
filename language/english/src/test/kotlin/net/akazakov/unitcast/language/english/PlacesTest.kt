@@ -20,9 +20,10 @@ class PlacesTest {
 
     @Test
     fun `every name is found, and what the parsed line shows means the same clock`() {
-        val lost = places.map { it.key }.distinct().filter { Places.find(it)?.key != it }
+        val lost = places.map { it.key }.distinct().filter { find(it)?.key != it }
         val changed = places.filter { place ->
-            EnglishZones.find(place.shownName)?.let { clockOf(it.id) } != clockOf(ZoneId.of(place.zone))
+            val shown = EnglishZones.meaningsOf(place.shownName).firstOrNull()
+            shown?.let { clockOf(it.id) } != clockOf(ZoneId.of(place.zone))
         }
 
         assertEquals(emptyList<String>(), lost)
@@ -51,16 +52,18 @@ class PlacesTest {
     fun `a sign after a name does not belong to it`() {
         val phrases = listOf("London - Ontario", "London-", "London,", "London'")
 
-        assertEquals(emptyList<String>(), phrases.filter { Places.find(it) != null })
+        assertEquals(emptyList<String>(), phrases.filter { find(it) != null })
     }
 
     @Test
     fun `the abbreviation of a state that is also a word needs capitals or a comma`() {
-        assertEquals("Columbus, Indiana", Places.find("Columbus IN")?.shownName)
-        assertEquals("Columbus, Indiana", Places.find("columbus, in")?.shownName)
-        assertNull(Places.find("columbus in"))
-        assertEquals("Portland, Maine", Places.find("portland me")?.shownName)
+        assertEquals("Columbus, Indiana", find("Columbus IN")?.shownName)
+        assertEquals("Columbus, Indiana", find("columbus, in")?.shownName)
+        assertNull(find("columbus in"))
+        assertEquals("Portland, Maine", find("portland me")?.shownName)
     }
+
+    private fun find(phrase: String): Places.Meaning? = Places.find(phrase).firstOrNull()
 
     /** What the zone shows in winter and in summer; many zones only differ in the past. */
     private fun clockOf(zone: ZoneId) = listOf("2027-01-01T00:00:00Z", "2027-07-01T00:00:00Z").map {

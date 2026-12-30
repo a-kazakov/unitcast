@@ -7,7 +7,9 @@ import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.parser.rules.InventedWorld.assertFailures
 import net.akazakov.unitcast.parser.rules.InventedWorld.assertMeanings
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -102,9 +104,9 @@ class ReadingsTest {
     @Test
     fun `a preferred reading goes first among those that fit`() {
         val (heavy, wet) = wordsIn("8 dax").single().options
-        val unrelated = heavy.copy(count = 7.toBigDecimal())
+        val unrelated = (heavy as UnitReading).copy(count = 7.toBigDecimal())
 
-        fun read(text: String, vararg preferred: UnitReading) =
+        fun read(text: String, vararg preferred: Reading) =
             InventedWorld.parse(text, preferred = preferred.toList()) as ParseResult.Success
 
         assertEquals("8 wet daxes", InventedWorld.print(read("8 dax", unrelated, wet).tree))
@@ -123,6 +125,45 @@ class ReadingsTest {
         assertEquals("8 blips", readWith(ReadingChoice(Span(2, 7), wet), "8 blips"))
         assertEquals("8 heavy daxes", readWith(ReadingChoice(Span(1, 4), wet), "8 dax"))
         assertEquals("8", readWith(ReadingChoice(Span(20, 30), wet), "8"))
+    }
+
+    @Test
+    fun `a name of several places is an ambiguous word`() {
+        assertMeanings(
+            "9:00 twin" to "Dudeka 30, 2026, 9:00 early Twin, Up",
+            "now in twin" to "Dudeka 29, 2026, 9:36 late home → Twin, Up",
+            "now in twin, down" to "Dudeka 29, 2026, 9:36 late home → Twin, Down",
+        )
+        assertEquals(listOf("twin: Twin, Up of Twin, Up, Twin, Down"), ambiguousWordsIn("now in twin"))
+        assertEquals(emptyList<String>(), ambiguousWordsIn("now in twin, down"))
+        assertEquals(2, ambiguousWordsIn("9:00 twin in twin").size)
+    }
+
+    @Test
+    fun `the user decides which place a name means, in every word of its own`() {
+        val query = "9:00 twin in twin"
+        val (up, down) = wordsIn("now in twin").single().options
+        val picked = InventedWorld.parse(query, choices = listOf(ReadingChoice(Span(13, 17), down)))
+        val preferred = InventedWorld.parse(query, preferred = listOf(down, up))
+        val other = listOf(ReadingChoice(Span(7, 10), down))
+
+        assertEquals(
+            listOf("twin: Twin, Up of Twin, Up, Twin, Down", "twin: Twin, Down of Twin, Up, Twin, Down"),
+            describe(picked, query),
+        )
+        assertEquals(List(2) { "twin: Twin, Down of Twin, Down, Twin, Up" }, describe(preferred, query))
+        assertEquals(
+            listOf("twin: Twin, Up of Twin, Up, Twin, Down"),
+            describe(InventedWorld.parse("now in twin", choices = other), "now in twin"),
+        )
+    }
+
+    @Test
+    fun `the line knows where it shows the name of an ambiguous place`() {
+        val line = InventedWorld.lineOf("9:00 twin")
+        val name = line.segments.single { it.source == Span(5, 9) }
+
+        assertEquals("Twin, Up", line.text.substring(name.printed.start, name.printed.end))
     }
 
     @Test
@@ -165,7 +206,11 @@ class ReadingsTest {
             "${text.substring(word.span.start, word.span.end)}: ${word.selected.name} of $options"
         }
 
-    private val UnitReading.name: String get() = factors.single().unit.id
+    private val Reading.name: String
+        get() = when (this) {
+            is UnitReading -> factors.single().unit.id
+            is ZoneReading -> name
+        }
 
     private fun readWith(choice: ReadingChoice, text: String): String =
         when (val result = InventedWorld.parse(text, choices = listOf(choice))) {

@@ -4,6 +4,7 @@ import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.AngleUnits
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Call
@@ -37,7 +38,7 @@ internal class OpenAngles(
     private val circular: Set<Constant>,
     private val choices: List<ReadingChoice>,
     private val seen: List<ReadingChoice>,
-    preferred: List<UnitReading>,
+    preferred: List<Reading>,
 ) {
     private val ranked: List<CatalogUnit> =
         (preferred.mapNotNull { reading -> units.all.find { UnitReading(it) == reading } } + units.all).distinct()

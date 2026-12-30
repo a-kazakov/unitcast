@@ -21,6 +21,7 @@ import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import net.akazakov.unitcast.parser.core.tree.Timestamp
 import net.akazakov.unitcast.parser.core.tree.isNumberPerUnit
+import net.akazakov.unitcast.parser.core.tree.namedZone
 import java.math.BigDecimal
 
 private const val MINUS = "\u2212"
@@ -39,8 +40,10 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
             is NumberLiteral ->
                 text.append(if (isArgument) words.leaf(node, locale) else words.grouped(node, locale), node.span)
 
-            is ConstantValue, is DateValue, is TimeOfDay, is Moment ->
+            is ConstantValue, is DateValue, is TimeOfDay, is Moment -> {
                 text.append(words.leaf(node, locale), node.span)
+                text.append(node.namedZone(), before = " ")
+            }
 
             is Quantity -> writeQuantity(node)
 
@@ -128,7 +131,7 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
         text.append(" $ARROW ")
         when (val target = node.target) {
             is Target.Unit -> text.appendTarget(target.expression)
-            is Target.Zone -> text.append(target.zone.name)
+            is Target.Zone -> text.append(target.zone)
             is Target.NumberBase -> text.append("${words.numberBase} ${target.radix}")
             Target.Percent -> text.append(words.percent)
             Target.Timestamp -> text.append(words.timestamp)

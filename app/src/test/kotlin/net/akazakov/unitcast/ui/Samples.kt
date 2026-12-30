@@ -76,6 +76,9 @@ internal fun quantity(number: String, unit: String, key: String? = unit) =
 
 /** A weight that could be a volume. */
 internal val ounces = result("8 oz")
+
+/** A city in England or in Alabama. */
+internal val birmingham = result("now in Birmingham")
 internal val francs = result("100 swiss francs")
 internal val long = result("(next Friday at 2:15 UTC - now) at (14 USD/h + 2 EUR/day)")
 internal val moment = result("3 pm in Tokyo")

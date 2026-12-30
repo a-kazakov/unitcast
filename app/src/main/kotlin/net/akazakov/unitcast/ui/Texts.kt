@@ -5,8 +5,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 
 private const val MINUS = '\u2212'
 private const val SUPERSCRIPTS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
@@ -48,8 +50,13 @@ internal fun ShownAnswer.words(): String = when {
     else -> stringResource(R.string.from_now, text.removePrefix("+"))
 }
 
-/** The full name of a meaning, such as `US fluid ounces` or `miles/hour`. */
-internal fun UnitReading.words(): String {
+/** The full name of a meaning, such as `US fluid ounces`, `miles/hour` or that of a town with its country. */
+internal fun Reading.words(): String = when (this) {
+    is ZoneReading -> name
+    is UnitReading -> unitWords()
+}
+
+private fun UnitReading.unitWords(): String {
     val (above, below) = factors.partition { it.exponent > 0 }
     val count = if (count.compareTo(java.math.BigDecimal.ONE) == 0) "" else "${count.toPlainString()} "
     return count + above.joinToString("·") { it.words(it.unit.many) } +

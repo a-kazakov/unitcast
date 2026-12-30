@@ -8,6 +8,7 @@ import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.units.ExchangeRates
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -274,7 +275,10 @@ class EngineTest {
     fun `only a picked unit of an open angle is one that the user uses`() {
         val response = answered("sin(30)")
         val word = response.alternatives.single()
-        val degree = word.options.single { it != word.selected && it.factors.single().unit.id == "degree" }
+        val degree = word.options.single {
+            it != word.selected &&
+                (it as UnitReading).factors.single().unit.id == "degree"
+        }
         val picked = answered("sin(30)", Options(5, choices = listOf(ReadingChoice(word.span, degree))))
 
         assertEquals(emptyList<String>(), response.units)

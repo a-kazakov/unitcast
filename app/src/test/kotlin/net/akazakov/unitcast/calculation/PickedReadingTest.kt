@@ -3,6 +3,7 @@ package net.akazakov.unitcast.calculation
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.units.UnitData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -18,6 +19,14 @@ class PickedReadingTest {
         val restored = PickedReading.decoded(pick.encoded())
         assertEquals(pick, restored)
         assertEquals(reading, restored?.toChoice()?.reading)
+    }
+
+    @Test
+    fun `a picked place survives storage`() {
+        val reading = ZoneReading("Birmingham, Alabama")
+        val pick = PickedReading.of(Span(7, 17), reading, isDefault = true)
+        assertEquals(pick, PickedReading.decoded(pick.encoded()))
+        assertEquals(reading, pick.toChoice()?.reading)
     }
 
     @Test

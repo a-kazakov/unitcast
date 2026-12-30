@@ -85,7 +85,10 @@ internal object InventedLanguage : LanguagePack {
     override val printed: PrintedWords = PrintedWords(monthNames, "early", "late", "%", "unix", "base")
 }
 
-/** Home is where the user lives, Away half an hour off the full, and Middle is universal time. */
+/**
+ * Home is where the user lives, Away half an hour off the full, and Middle is universal time. Twin is the name of two
+ * places, the better known one with the time of Away and the other one with that of Home.
+ */
 internal object InventedZones : ZoneNames {
     val home: ZoneId = ZoneId.of("America/Los_Angeles")
     val away: ZoneId = ZoneId.of("Asia/Kolkata")
@@ -93,7 +96,12 @@ internal object InventedZones : ZoneNames {
 
     override fun isBeginning(phrase: String): Boolean = names.keys.any { it.startsWith("${phrase.lowercase()} ") }
 
-    override fun find(phrase: String): NamedZone? = names[phrase.lowercase()]?.let(::nameOf)
+    override fun meaningsOf(phrase: String): List<NamedZone> = when (val key = phrase.lowercase()) {
+        "twin" -> listOf(NamedZone(away, "Twin, Up"), NamedZone(home, "Twin, Down"))
+        "twin, up" -> listOf(NamedZone(away, "Twin, Up"))
+        "twin, down" -> listOf(NamedZone(home, "Twin, Down"))
+        else -> listOfNotNull(names[key]?.let(::nameOf))
+    }
 
     override fun nameOf(zone: ZoneId): NamedZone {
         val name = names.entries.firstOrNull { it.value == zone }?.key ?: "middle$zone"

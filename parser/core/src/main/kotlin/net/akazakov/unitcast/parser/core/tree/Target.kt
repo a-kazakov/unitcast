@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.tree
 
+import net.akazakov.unitcast.parser.core.AmbiguousWord
 import java.time.ZoneId
 
 /** The form in which a query asks for its answer. */
@@ -21,4 +22,9 @@ public sealed interface Target {
 }
 
 /** A time zone and the name under which the parsed line shows it. */
-public data class NamedZone(val id: ZoneId, val name: String)
+public data class NamedZone(
+    val id: ZoneId,
+    val name: String,
+    /** The word of the query that names the zone, if it could also name another place. */
+    val word: AmbiguousWord? = null,
+)

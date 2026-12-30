@@ -7,7 +7,9 @@ import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.rates.RatesStore
 import java.io.File
 import java.time.Instant
@@ -67,8 +69,12 @@ private fun readings(words: List<AmbiguousWord>, text: String): List<String> = w
     "reading ${text.substring(word.span.start, word.span.end)}: $options"
 }
 
-private fun nameOf(reading: UnitReading): String = reading.factors.joinToString(" × ") { (unit, exponent) ->
-    if (exponent == 1) unit.many else "${unit.many}^$exponent"
+private fun nameOf(reading: Reading): String = when (reading) {
+    is ZoneReading -> reading.name
+
+    is UnitReading -> reading.factors.joinToString(" × ") { (unit, exponent) ->
+        if (exponent == 1) unit.many else "${unit.many}^$exponent"
+    }
 }
 
 /** The query with carets below the place of an error. */

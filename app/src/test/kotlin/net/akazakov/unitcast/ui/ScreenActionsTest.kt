@@ -15,6 +15,7 @@ import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -90,6 +91,18 @@ class ScreenActionsTest {
         rule.onNodeWithText("US fluid ounces").performClick()
         assertEquals(listOf("pick 2:4:1*fluid-ounce^1"), events)
         rule.onNodeWithTag(Tags.READING).assertDoesNotExist()
+    }
+
+    @Test
+    fun `the name of several places offers all of them, each by its full name`() {
+        screen.show(birmingham, 310, actions = actions)
+        rule.onNodeWithTag(Tags.PARSED).assertTextContains("Birmingham, United Kingdom", substring = true)
+        rule.onNodeWithTag(Tags.ANSWER).assertTextContains("Birmingham, United Kingdom", substring = true)
+        rule.onNodeWithTag(Tags.OPTION).assertTextContains("Birmingham, Alabama", substring = true)
+        screen.openReadings()
+        rule.onNodeWithText("Birmingham, United Kingdom").assertIsSelected()
+        rule.onNodeWithText("Birmingham, Alabama").performClick()
+        assertEquals(listOf("pick 7:17:@Birmingham, Alabama"), events)
     }
 
     @Test

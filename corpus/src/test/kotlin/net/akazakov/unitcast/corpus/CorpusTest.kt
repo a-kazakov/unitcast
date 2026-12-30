@@ -7,7 +7,9 @@ import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
 import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.rules.contextRules
@@ -48,7 +50,7 @@ class CorpusTest {
         )
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(listOf(3621, 3573, 47), listOf(rows.size, checked.size, deferred.size))
+        assertEquals(listOf(3646, 3598, 47), listOf(rows.size, checked.size, deferred.size))
     }
 
     @Test
@@ -67,7 +69,7 @@ class CorpusTest {
         }
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(2970, trees.size)
+        assertEquals(2995, trees.size)
     }
 
     @Test
@@ -107,8 +109,12 @@ class CorpusTest {
         return words.joinToString("; ") { word -> word.options.joinToString(", ", transform = ::idsOf) }
     }
 
-    private fun idsOf(reading: UnitReading): String =
-        reading.factors.joinToString("*") { if (it.exponent == 1) it.unit.id else "${it.unit.id}^${it.exponent}" }
+    private fun idsOf(reading: Reading): String = when (reading) {
+        is ZoneReading -> reading.name
+
+        is UnitReading ->
+            reading.factors.joinToString("*") { if (it.exponent == 1) it.unit.id else "${it.unit.id}^${it.exponent}" }
+    }
 
     private fun reasonOf(text: String): Reason? = (RealWorld.parse(text) as? ParseResult.Failure)?.error?.reason
 

@@ -13,7 +13,7 @@ internal val curatedZones: List<Place> =
         Place("America/Chicago", "US Central", "CT", "CST", "CDT"),
         Place("America/New_York", "Eastern", "ET", "EST", "EDT"),
         Place("Asia/Kolkata", "India", "IST", "New Delhi", "Delhi", "Mumbai"),
-        Place("America/New_York", "Washington", "USA", "US", "United States"),
+        Place("America/New_York", "Washington D.C.", "USA", "US", "United States"),
         Place("America/Toronto", "Toronto"),
         Place("America/Toronto", "Ottawa", "Canada"),
         Place("America/Mexico_City", "Mexico City", "Mexico"),

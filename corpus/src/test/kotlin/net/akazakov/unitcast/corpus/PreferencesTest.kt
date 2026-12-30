@@ -6,6 +6,7 @@ import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.ParseResult
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.tree.Node
@@ -57,7 +58,7 @@ class PreferencesTest {
             val keys = before.mapNotNull { it.key }.distinct()
             engine.targetsAmong(keys.asSequence(), request).toList().mapNotNull { word ->
                 offered++
-                val after = answer("$query ${word.text}")?.answers.orEmpty().singleOrNull()
+                val after = answer("$query ${word.text}")?.answers.orEmpty().firstOrNull()
                 val expected = before.first { it.key == word.key }
                 val isSame = after?.key == expected.key && after?.number.orEmpty().isLike(expected.number)
                 if (isSame) null else "`$query ${word.text}` is ${after?.text}, not ${expected.text}"
@@ -100,7 +101,7 @@ class PreferencesTest {
         }
     }
 
-    private fun treeOf(text: String, preferred: List<UnitReading>): Node? =
+    private fun treeOf(text: String, preferred: List<Reading>): Node? =
         (RealWorld.parse(text, preferred = preferred) as? ParseResult.Success)?.tree
 
     private val engine = Engine()
