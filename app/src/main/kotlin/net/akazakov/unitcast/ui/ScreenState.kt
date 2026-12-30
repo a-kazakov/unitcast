@@ -26,8 +26,6 @@ data class ScreenState(
     /** The units that one tap types; `null` until the first ones are known. */
     val units: List<UnitWord>? = null,
     val history: List<HistoryEntry> = emptyList(),
-    /** What the user can try while the field is empty, the most useful first, with the current answers. */
-    val examples: List<HistoryEntry> = emptyList(),
 )
 
 /** The answers to the query [text]. */
@@ -37,8 +35,8 @@ class Result(
     val parsed: ParsedLine,
     val words: List<AmbiguousWord>,
     val answers: List<ShownAnswer>,
-    /** The date of the exchange rates, if the answers depend on them. */
-    val ratesDate: LocalDate?,
+    /** The date of the exchange rates, if the answers depend on them and they are older than yesterday. */
+    val oldRatesDate: LocalDate?,
     /** Keys of the units of the query. */
     val units: List<String> = emptyList(),
 )
@@ -69,9 +67,6 @@ internal sealed interface Outcome {
     /** Not about the result: other units may follow the text now. */
     class Offer(val units: List<UnitWord>) : Outcome
 
-    /** Not about the result either: the examples have their answers. */
-    class Examples(val examples: List<HistoryEntry>) : Outcome
-
     class Success(val result: Result) : Outcome
 
     /** The text has no answer, but the user may still be typing. */
@@ -90,7 +85,7 @@ internal fun outcomeOf(text: String, calculation: Calculation): Outcome {
                 response.parsed,
                 response.alternatives,
                 response.answers,
-                calculation.ratesDate.takeIf { response.usesRates },
+                calculation.ratesDate.takeIf { response.usesRates && it < calculation.today.minusDays(1) },
                 response.units,
             ),
         )
@@ -104,7 +99,6 @@ internal fun outcomeOf(text: String, calculation: Calculation): Outcome {
 internal fun ScreenState.after(outcome: Outcome): ScreenState = when (outcome) {
     Outcome.Nothing -> copy(result = null, problem = null, isStale = false)
     is Outcome.Offer -> copy(units = outcome.units)
-    is Outcome.Examples -> copy(examples = outcome.examples)
     Outcome.Stale -> copy(problem = null, isStale = true)
     is Outcome.Success -> copy(result = outcome.result, problem = null, isStale = false)
     is Outcome.Failure -> copy(problem = outcome.problem, isStale = true)

@@ -12,7 +12,7 @@ class LocaleDataTest {
     @Test
     fun `numbers and dates follow the locale`() {
         val seen = listOf(Locale.US, Locale.UK, Locale.GERMANY).map { locale ->
-            with(localeDataOf(locale)) { "$region $decimalSeparator $groupSeparator $dateOrder" }
+            with(localeDataOf(locale, is24Hour = false)) { "$region $decimalSeparator $groupSeparator $dateOrder" }
         }
         assertEquals(listOf("US . , MonthFirst", "GB . , DayFirst", "DE , . DayFirst"), seen)
     }

@@ -59,6 +59,9 @@ public class ShownAnswer(
 
     public enum class Kind {
         Quantity,
+
+        /** One amount in several units, such as `1h30m`. */
+        Combined,
         Number,
         Percent,
 

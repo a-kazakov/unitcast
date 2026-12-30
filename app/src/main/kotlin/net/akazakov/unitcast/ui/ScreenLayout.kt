@@ -26,10 +26,10 @@ internal enum class Arrangement {
     /** One column: the query, then the rest. */
     Stacked,
 
-    /** Short windows, like a phone on its side: the query at the start, the rest at the end. */
+    /** Short windows, like a phone on its side: the field and the formula at the start, all answers at the end. */
     SideBySide,
 
-    /** Large windows: the same with larger text. */
+    /** Large windows: the query with the main answer at the start, the rest at the end. */
     Wide,
 }
 
@@ -41,13 +41,22 @@ internal fun arrangementFor(width: Dp, height: Dp): Arrangement = when {
 
 /** Heights of the parts that are always visible. They never depend on the text, so typing moves nothing. */
 internal data class QueryHeights(val field: Dp, val parsed: Dp, val answer: Dp) {
-    val sum: Dp = field + parsed + answer + Gap * 2
+    /** What the query takes: the answer is below the formula, or else [next to it][isAnswerBeside]. */
+    fun sum(isAnswerBeside: Boolean): Dp = field + parsed + Gap + if (isAnswerBeside) 0.dp else answer + Gap
 
-    fun scaledTo(height: Dp): QueryHeights {
-        val factor = maxOf(0f, (height - Gap * 2) / (sum - Gap * 2))
+    /** The same with one more answer below the main one. */
+    fun sumWithRow(row: Dp, isAnswerBeside: Boolean): Dp =
+        maxOf(sum(isAnswerBeside), (if (isAnswerBeside) answer else sum(false)) + Gap + row)
+
+    fun scaledTo(height: Dp, isAnswerBeside: Boolean): QueryHeights {
+        val gaps = if (isAnswerBeside) Gap else Gap * 2
+        val factor = maxOf(0f, (height - gaps) / (sum(isAnswerBeside) - gaps))
         return if (factor >= 1f) this else QueryHeights(field * factor, parsed * factor, answer * factor)
     }
 }
+
+/** How the parts share the height: [columns] is what the row of units leaves, if there [is][hasKeys] one. */
+internal class Heights(val query: QueryHeights, val columns: Dp, val hasKeys: Boolean)
 
 /** Line heights of the texts, with the user's font scale. */
 internal class LineHeights(
@@ -62,22 +71,27 @@ internal class LineHeights(
 
 /**
  * The most comfortable heights with room for one more answer, or else the smallest ones, which always
- * fit. If the window is too short for the query and the space [below], the query gets all of it.
+ * fit. If the window is too short for the query and the row of units, the query gets all of it.
  */
-internal fun queryHeights(lines: LineHeights, height: Dp, below: Dp): QueryHeights {
+internal fun heightsFor(lines: LineHeights, height: Dp, isAnswerBeside: Boolean): Heights {
     val levels = listOf(
         QueryHeights(maxOf(56.dp, lines.field + 16.dp), lines.parsed * 2, lines.answer + 20.dp),
         QueryHeights(maxOf(56.dp, lines.field + 16.dp), lines.parsed, lines.answer + 16.dp),
         QueryHeights(maxOf(48.dp, lines.field + 4.dp), lines.parsed, maxOf(48.dp, lines.smallAnswer + 8.dp)),
     )
     val smallest = levels.last()
-    val available = if (height - below >= smallest.sum * SMALLEST_SHARE) height - below else height
-    return levels.firstOrNull { it.sum + Gap + lines.row <= available } ?: smallest.scaledTo(available)
+    // The row has some space around its buttons, so it needs no gap.
+    val aboveKeys = height - lines.keys
+    val hasKeys = aboveKeys >= smallest.sum(isAnswerBeside) * SMALLEST_SHARE
+    val columns = if (hasKeys) aboveKeys else height
+    val query = levels.firstOrNull { it.sumWithRow(lines.row, isAnswerBeside) <= columns }
+    return Heights(query ?: smallest.scaledTo(columns, isAnswerBeside), columns, hasKeys)
 }
 
 /**
- * Places the parts of the screen in the area that the keyboard and the system bars leave free. The [examples] get all
- * the space above the keys that the field leaves: they are there only while the other parts are empty.
+ * Places the parts of the screen in the area that the keyboard and the system bars leave free. The [keys] are as wide
+ * as this area and have its lower edge to themselves, below all columns. The [examples] get all the space above the
+ * keys that the field leaves: they are there only while the other parts are empty.
  *
  * There is one layout for all arrangements on purpose: the field keeps its place in the composition, so it keeps the
  * focus, and with it the keyboard, when the window changes.
@@ -89,6 +103,7 @@ internal fun ScreenLayout(
     answer: @Composable () -> Unit,
     rest: @Composable () -> Unit,
     examples: @Composable () -> Unit,
+    keys: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
@@ -97,12 +112,14 @@ internal fun ScreenLayout(
         val policy = remember(arrangement, lines.row, lines.keys) { ScreenMeasurePolicy(arrangement, lines) }
         Layout(
             content = {
-                // Exactly five children, in the order that the policy expects.
+                // Exactly six children, in the order that the policy expects.
                 BoxWithConstraints(propagateMinConstraints = true) { field(fieldStyle(arrangement).fitting(maxHeight)) }
                 Box(propagateMinConstraints = true) { parsed() }
                 Box(propagateMinConstraints = true) { answer() }
                 Box { rest() }
                 Box { examples() }
+                // A very short window has room for the query only.
+                BoxWithConstraints(propagateMinConstraints = true) { if (maxHeight > 0.dp) keys() }
             },
             // One modifier for the bars, the cutout and the keyboard. It is applied in the layout phase, so the
             // content follows the animation of the keyboard without a delay and without a recomposition.
@@ -153,7 +170,7 @@ internal fun rowHeight(): Dp =
 private const val SMALLEST_SHARE = 0.6f
 
 internal val Gap = 4.dp
-private val Margin = 12.dp
+internal val Margin = 12.dp
 internal val WidestColumn = 640.dp
 
 private class ScreenMeasurePolicy(private val arrangement: Arrangement, private val lines: LineHeights) :
@@ -162,37 +179,48 @@ private class ScreenMeasurePolicy(private val arrangement: Arrangement, private 
         val margin = Margin.roundToPx()
         val gap = Gap.roundToPx()
         val width = constraints.maxWidth - 2 * margin
-        val height = constraints.maxHeight - 2 * gap
+        val height = maxOf(0, constraints.maxHeight - 2 * gap)
         val isStacked = arrangement == Arrangement.Stacked
+        val isAnswerBeside = arrangement == Arrangement.SideBySide
         val column = if (isStacked) minOf(width, WidestColumn.roundToPx()) else (width - margin) / 2
-        // The keys are below the query, or else in the other column.
-        val heights = queryHeights(lines, height.toDp(), below = if (isStacked) lines.keys + Gap else 0.dp)
+        val heights = heightsFor(lines, height.toDp(), isAnswerBeside)
+        val keysHeight = if (heights.hasKeys) lines.keys.roundToPx() else 0
+        // The columns end here.
+        val bottom = gap + height - keysHeight
 
-        val query = listOf(heights.field, heights.parsed, heights.answer).mapIndexed { index, part ->
-            measurables[index].measure(Constraints.fixed(column, part.roundToPx()))
-        }
-        val queryHeight = query.sumOf { it.height } + 2 * gap
-        val restHeight = if (isStacked) maxOf(0, height - queryHeight - gap) else height
-        val rest = measurables[REST].measure(Constraints.fixed(column, restHeight))
-        val top = if (isStacked) query.first().height + gap else 0
-        val keys = lines.keys.roundToPx() + gap
-        val examples = measurables[EXAMPLES].measure(Constraints.fixed(column, maxOf(0, height - top - keys)))
+        fun measure(index: Int, partHeight: Int, partWidth: Int = column) =
+            measurables[index].measure(Constraints.fixed(partWidth, maxOf(0, partHeight)))
+
+        // Rounded down, so together they are never higher than the column.
+        val field = measure(FIELD, heights.query.field.toPx().toInt())
+        val parsed = measure(PARSED, heights.query.parsed.toPx().toInt())
+        val answer = measure(ANSWER, heights.query.answer.toPx().toInt())
+        val belowField = gap + field.height + gap
+        val answerTop = if (isAnswerBeside) gap else belowField + parsed.height + gap
+        val restTop = if (arrangement == Arrangement.Wide) gap else answerTop + answer.height + gap
+        val examplesTop = if (isStacked) belowField else gap
+        val rest = measure(REST, bottom - restTop)
+        val examples = measure(EXAMPLES, bottom - examplesTop)
+        val keys = measure(KEYS, keysHeight, constraints.maxWidth)
 
         return layout(constraints.maxWidth, constraints.maxHeight) {
             val start = if (isStacked) (constraints.maxWidth - column) / 2 else margin
-            var y = gap
-            query.forEach { part ->
-                part.placeRelative(start, y)
-                y += part.height + gap
-            }
-            val restStart = if (isStacked) start else start + column + margin
-            rest.placeRelative(restStart, if (isStacked) y else gap)
-            examples.placeRelative(restStart, gap + top)
+            val end = if (isStacked) start else start + column + margin
+            field.placeRelative(start, gap)
+            parsed.placeRelative(start, belowField)
+            answer.placeRelative(if (isAnswerBeside) end else start, answerTop)
+            rest.placeRelative(end, restTop)
+            examples.placeRelative(end, examplesTop)
+            keys.placeRelative(0, bottom)
         }
     }
 
     private companion object {
+        const val FIELD = 0
+        const val PARSED = 1
+        const val ANSWER = 2
         const val REST = 3
         const val EXAMPLES = 4
+        const val KEYS = 5
     }
 }

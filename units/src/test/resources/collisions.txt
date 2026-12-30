@@ -109,6 +109,7 @@ som: UZS, KGS
 soms: UZS, KGS
 ton: short-ton, tonne
 tons: short-ton, tonne
+w: watt, week
 won: KRW, KPW
 £: GBP, EGP, LBP, GIP, SHP, FKP
 ¥: JPY, CNY

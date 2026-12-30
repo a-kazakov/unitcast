@@ -157,6 +157,39 @@ class ConverterTest {
     }
 
     @Test
+    fun `a duration also has a form with all units, right after the main answer`() {
+        val forms = mapOf(
+            "90 minute" to "1h 30m",
+            "100000 second" to "1d 3h 46m 40s",
+            "31556952 second" to "52w 1d 5h 49m 12s",
+            "788645.678 second" to "1w 2d 3h 4m 5.678s",
+            "-5400 second" to "- 1h 30m",
+            // Rounded once, as a whole.
+            "119.9996 second" to null,
+            "3659.9996 second" to "1h 1m",
+            "61.0004 second" to "1m 1s",
+            "4.5 second" to null,
+            "59.9996 second" to null,
+            "0 second" to null,
+            "2 week" to null,
+            "1e20 week" to null,
+            "5 kilometer" to null,
+        )
+        assertEquals(forms, forms.mapValues { (text) -> combinedFormOf(text) })
+        val answers = converter.answersTo(amount("90 minute", isWritten = false), request(9))
+        assertTrue(answers[1] is Answer.Combined && answers.count { it is Answer.Combined } == 1)
+        val asked = with(amount("90 minute", isWritten = false)) { Amount(value, dimension, source, source, isWritten) }
+        assertTrue(converter.answersTo(asked, request(9)).single() is Answer.Quantity)
+    }
+
+    private fun combinedFormOf(text: String): String? {
+        val answers = converter.answersTo(amount(text, isWritten = false), request(9))
+        val form = answers.filterIsInstance<Answer.Combined>().singleOrNull() ?: return null
+        val parts = form.parts.map { it.number.toDecimal(20).toPlainString() + it.symbol }
+        return (if (form.isNegative) listOf("-") + parts else parts).joinToString(" ")
+    }
+
+    @Test
     fun `numbers, percentages and digits have one answer`() {
         fun answer(source: Target?, target: Target?): Answer {
             val amount = Amount(Fraction.of(1, 4), Dimension.None, source, target, isWritten = false)
@@ -189,7 +222,7 @@ class ConverterTest {
     }
 
     private fun answers(amount: Amount, count: Int = 9, favourites: List<String> = emptyList()) =
-        converter.answersTo(amount, request(count, favourites)).map { it as Answer.Quantity }
+        converter.answersTo(amount, request(count, favourites)).filterIsInstance<Answer.Quantity>()
 
     private fun request(count: Int, favourites: List<String> = emptyList()) =
         AnswerRequest(count, favourites, Instant.EPOCH, NamedZone(ZoneId.of("UTC"), "UTC"))

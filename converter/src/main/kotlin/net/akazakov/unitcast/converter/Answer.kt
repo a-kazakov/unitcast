@@ -10,6 +10,11 @@ import java.time.ZonedDateTime
 public sealed interface Answer {
     public class Quantity(public val amount: Fraction, public val unit: UnitExpression) : Answer
 
+    /** The sum of whole numbers of several units, the largest first; the last number may have a fraction. */
+    public class Combined(public val isNegative: Boolean, public val parts: List<Part>) : Answer {
+        public class Part(public val number: Fraction, public val symbol: String)
+    }
+
     public class Number(public val value: Fraction) : Answer
 
     public class Percent(public val hundredths: Fraction) : Answer

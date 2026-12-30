@@ -6,6 +6,8 @@ import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedDispatcher
 import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -14,6 +16,8 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
@@ -26,6 +30,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.TextRange
 import net.akazakov.unitcast.parser.core.Span
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -56,6 +61,25 @@ class ScreenActionsTest {
         val clipboard = rule.activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         assertEquals("0.5 lb", clipboard.primaryClip?.getItemAt(0)?.text)
         assertEquals(listOf("copy pound"), events)
+    }
+
+    @Test
+    fun `every answer is one button that ends with an icon, and its text stays clear of it`() {
+        val longest = with(moment) { Result(text, parsed, words, answers.take(1) + answers, today.minusDays(9)) }
+        screen.show(longest, 310, actions = actions)
+        listOf(Tags.ANSWER, Tags.OPTION).forEach { tag ->
+            val answer = rule.onAllNodesWithTag(tag).onFirst()
+                .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+            val place = answer.fetchSemanticsNode().boundsInRoot
+            val inside = rule.onAllNodes(hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true).fetchSemanticsNodes()
+            assertTrue(inside.none { SemanticsActions.OnClick in it.config })
+            // 20 dp of padding, the icon of 20 dp and 12 dp between them.
+            assertTrue(inside.all { it.boundsInRoot.right <= place.right - 52 })
+        }
+        screen.assertNothingIsClipped()
+        rule.onNodeWithTag(Tags.ANSWER).performClick()
+        rule.onNodeWithTag(Tags.ANSWER)
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Copied"))
     }
 
     @Test

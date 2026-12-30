@@ -72,6 +72,30 @@ class EngineTest {
     }
 
     @Test
+    fun `a 24-hour clock is everywhere, and its line gives the same answers`() {
+        val locale = LocaleData("US", '.', ',', DateOrder.MonthFirst, is24Hour = true)
+        val lines = mapOf(
+            "6 pm UTC in Tokyo" to "18:00 UTC → Tokyo",
+            "12:05 am" to "0:05 Pacific",
+            "noon" to "12:00 Pacific",
+            "11:59:30 pm" to "23:59:30 Pacific",
+        )
+        lines.forEach { (query, line) ->
+            val response = answer(query, locale = locale) as Response.Answered
+
+            assertEquals(line, response.parsed.text.substringAfter("2026, "))
+            val times = response.answers.map { it.text }
+            assertTrue(times.none { " am " in it || " pm " in it }) { "$times" }
+            assertEquals(
+                times,
+                (answer(response.parsed.text, locale = locale) as Response.Answered).answers.map { it.text },
+            )
+        }
+        assertEquals("December 30, 2026, 5:36 UTC", answer("now in UTC", locale = locale).main())
+        assertEquals(texts("6 pm UTC"), texts("18:00 UTC"), "both can be typed on any clock")
+    }
+
+    @Test
     fun `a fraction of a second never appears`() {
         val response = answered("December 30, 2026, 9:06:46.816181 am UTC")
 

@@ -85,7 +85,8 @@ class UnitcastViewModelTest {
                 open = null,
             )
         }
-        return Calculation(response, LocalDate.of(2026, 12, 29), units = null)
+        val today = LocalDate.of(2026, 12, 29)
+        return Calculation(response, today, today, units = null)
     }
 
     /** With the real engine, which gets the units that the user prefers. */
@@ -94,7 +95,6 @@ class UnitcastViewModelTest {
         data,
         NoRates(),
         saved,
-        listOf("5 km", "now +", "1 lb in kg"),
     ).also { runCurrent() }
 
     /** Types all of [text] letter by letter into an empty field, with a long pause after each one. */
@@ -164,15 +164,6 @@ class UnitcastViewModelTest {
     }
 
     @Test
-    fun `an empty field offers the examples that have an answer`() = runTest(dispatcher) {
-        val model = realModel(userData())
-        assertEquals("the field has not reported its text", 0, model.state.value.examples.size)
-        model.onTextChange("")
-        val expected = listOf(HistoryEntry("5 km", "3.11 mi"), HistoryEntry("1 lb in kg", "0.45 kg"))
-        assertEquals(expected, model.state.value.examples)
-    }
-
-    @Test
     fun `an example is answered at once, but neither counted nor recorded`() = runTest(dispatcher) {
         val data = userData()
         val saved = SavedStateHandle()
@@ -218,9 +209,8 @@ class UnitcastViewModelTest {
     /** As the screen does. */
     private fun UnitcastViewModel.tapExample() {
         onTextChange("")
-        val example = state.value.examples.last()
-        onOpen(example, isExample = true)
-        onTextChange(example.text)
+        onOpen(HistoryEntry("1 lb in kg", answer = ""), isExample = true)
+        onTextChange("1 lb in kg")
     }
 
     private fun UnitcastViewModel.units() = state.value.units.orEmpty().map { it.label }

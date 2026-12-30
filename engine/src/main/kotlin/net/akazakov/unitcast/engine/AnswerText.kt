@@ -36,6 +36,7 @@ internal class AnswerText(
 
     fun show(answer: Answer): ShownAnswer = when (answer) {
         is Answer.Quantity -> quantity(answer)
+        is Answer.Combined -> ShownAnswer(Kind.Combined, combined(answer))
         is Answer.Number -> ShownAnswer(Kind.Number, numbers.format(answer.value, Precision.Plain))
         is Answer.Percent -> ShownAnswer(Kind.Percent, numbers.format(answer.hundredths, Precision.Plain), unit = "%")
         is Answer.Digits -> ShownAnswer(Kind.Digits, numbers.digits(answer.value, answer.radix))
@@ -49,6 +50,12 @@ internal class AnswerText(
         val number = numbers.format(answer.amount, precision)
         return ShownAnswer(Kind.Quantity, number, unitText(answer.unit, isPlural = number != ONE), answer.unit.key())
     }
+
+    /** Without spaces and digit grouping, so it can be typed. */
+    private fun combined(answer: Answer.Combined): String =
+        answer.parts.joinToString("", prefix = if (answer.isNegative) "$MINUS" else "") {
+            numbers.ungrouped(it.number) + it.symbol
+        }
 
     private fun fromNow(answer: Answer.FromNow): ShownAnswer {
         val number = numbers.format(answer.amount.absolute(), Precision.Quantity)

@@ -21,7 +21,10 @@
 # `+id | forms`: more forms of a unit, which may have a prefix. All of them go after the forms of the units.
 # `*id | forms`: the same, but they come before the forms of the units.
 # `>count and factors | forms`: a spelling for a product of units; `=x` marks the one that answers show
+# `&id:symbol,...`: the units that can form one amount together, the largest first, each with its short symbol there
+&week:w,day:d,hour:h,minute:m,second:s
 # --- the usual readings of abbreviations that would mean something rarer first
+*watt|!w
 *celsius|!c
 *kilobyte|!kb
 *milliampere-hour|!mah
@@ -146,7 +149,7 @@ second|second|seconds|s|T|1|si|~s,sec,secs
 minute|minute|minutes|min|T|60|-|min,mins,!m
 hour|hour|hours|h|T|3600|-|!h,hr,hrs
 day|day|days||T|86400|days:1|!d
-week|week|weeks||T|604800|days:7|wk,wks
+week|week|weeks||T|604800|days:7|wk,wks,!w
 fortnight|fortnight|fortnights||T|14*day|si+days:14|
 month|month|months|mo|T|1/12*year|months:1|mo,mos
 year|year|years|yr|T|365.2425*day|months:12|yr,yrs

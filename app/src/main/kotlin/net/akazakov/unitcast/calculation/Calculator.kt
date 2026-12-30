@@ -13,6 +13,8 @@ class Calculation(
     val response: Response,
     /** The date of the exchange rates that the [response] was calculated with. */
     val ratesDate: LocalDate,
+    /** The date of the calculation where the user is. */
+    val today: LocalDate,
     /** The units that may follow the text, best first; `null` if the text does not say. */
     val units: List<UnitWord>?,
 )

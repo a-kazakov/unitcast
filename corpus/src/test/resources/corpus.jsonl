@@ -2910,3 +2910,11 @@
 {"id": "93-92", "domain": "suffixes and letter case", "query": "300 k c", "expect": "ok", "parsed": "300 kelvins → degrees Celsius", "value": "26.85", "unit": "°C", "note": "a conversion is stronger than the thousands"}
 {"id": "93-93", "domain": "suffixes and letter case", "query": "300k f", "expect": "ok", "parsed": "300 kelvins → degrees Fahrenheit", "value": "80.33", "unit": "°F", "note": "a conversion is stronger than the thousands"}
 {"id": "93-94", "domain": "suffixes and letter case", "query": "300k K", "expect": "ok", "parsed": "300000 kelvins", "value": "300000", "unit": "K", "note": "the same unit is not a conversion"}
+{"id": "97-01", "domain": "combined durations", "query": "1w2d3h4m5.678s", "expect": "ok", "parsed": "1 week + 2 days + 3 hours + 4 minutes + 5.678 seconds", "value": "788645.678", "unit": "s", "note": "the combined form of an answer can be typed"}
+{"id": "97-02", "domain": "combined durations", "query": "1h30m", "expect": "ok", "parsed": "1 hour + 30 minutes", "value": "5400", "unit": "s", "note": "m after hours means minutes"}
+{"id": "97-03", "domain": "combined durations", "query": "52w1d5h49m12s", "expect": "ok", "parsed": "52 weeks + 1 day + 5 hours + 49 minutes + 12 seconds", "value": "31556952", "unit": "s", "note": "the combined form of a year"}
+{"id": "97-04", "domain": "combined durations", "query": "13m20s", "expect": "ok", "parsed": "13 minutes + 20 seconds", "value": "800", "unit": "s", "note": "m before seconds means minutes"}
+{"id": "97-05", "domain": "combined durations", "query": "1w5s", "expect": "ok", "parsed": "1 week + 5 seconds", "value": "604805", "unit": "s", "note": "w before seconds means weeks"}
+{"id": "97-06", "domain": "combined durations", "query": "2d3h in min", "expect": "ok", "parsed": "2 days + 3 hours → minutes", "value": "3060", "unit": "min", "note": "a combined form with a target"}
+{"id": "97-07", "domain": "combined durations", "query": "−1h30m", "expect": "ok", "parsed": "−(1 hour + 30 minutes)", "value": "-5400", "unit": "s", "note": "one minus for the whole duration"}
+{"id": "97-08", "domain": "combined durations", "query": "100 w * 3 h in Wh", "expect": "ok", "parsed": "100 watts × 3 hours → watt-hours", "value": "300", "unit": "Wh", "note": "w alone means watts"}

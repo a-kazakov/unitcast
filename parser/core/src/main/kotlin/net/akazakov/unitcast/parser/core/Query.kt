@@ -33,6 +33,8 @@ public class LocaleData(
     /** Separates groups of three digits, or `null` if digits are never grouped. */
     public val groupSeparator: Char?,
     public val dateOrder: DateOrder,
+    /** Whether the user's clock is a 24-hour one. It decides how times are printed, and never how they are read. */
+    public val is24Hour: Boolean = false,
 )
 
 /** The order of the numbers in a date such as `1/2/2027`. */

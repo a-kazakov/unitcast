@@ -53,7 +53,7 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         units: List<UnitWord> = unitsAt(result?.text.orEmpty()),
     ) {
         this.keyboard = keyboard
-        state = ScreenState(result, history = earlier, units = units, examples = examples())
+        state = ScreenState(result, history = earlier, units = units)
         field = TextFieldState(result?.text.orEmpty())
         rule.setContent {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {
@@ -95,28 +95,33 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         val root = rule.onAllNodes(isRoot()).onFirst().fetchSemanticsNode().boundsInRoot
         val bottom = root.bottom - maxOf(keyboard, NAVIGATION_BAR)
         val parts = listOf(Tags.FIELD, Tags.PARSED, Tags.ANSWER).map(::bounds)
-        (parts + options).forEach { part ->
+        val all = parts + options
+        all.forEach { part ->
             assertTrue("$part is outside of the free area of $root", part.top >= STATUS_BAR && part.bottom <= bottom)
             assertTrue("$part is empty", part.width > 0 && part.height > 0)
         }
-        assertTrue("overlap: $parts", parts.zipWithNext().all { (upper, lower) -> upper.bottom <= lower.top })
+        all.forEachIndexed { index, part ->
+            all.drop(index + 1).forEach { other -> assertFalse("$part covers $other", part.overlaps(other)) }
+        }
         listOf(hasTestTag(Tags.FIELD), hasTestTag(Tags.PARSED)).forEach { assertWholeText(rule.onNode(it)) }
         assertWholeTexts(Tags.ANSWER)
     }
 
-    /** No text in the parts with this [tag] is cut off. */
+    /** No text of the parts with this [tag] is cut off. */
     fun assertWholeTexts(tag: String) {
-        val texts = rule.onAllNodes(hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
+        val texts = rule.onAllNodes(hasTestTag(tag).or(hasAnyAncestor(hasTestTag(tag))), useUnmergedTree = true)
         repeat(texts.fetchSemanticsNodes().size) { assertWholeText(texts[it]) }
     }
 
-    /** The row is complete, ends right above the keyboard, and covers no answer. */
+    /** The row is whole, as wide as the window, ends right above the keyboard, and covers nothing. */
     fun assertKeysAreAboveTheKeyboard() {
         val root = rule.onAllNodes(isRoot()).onFirst().fetchSemanticsNode().boundsInRoot
         val keys = bounds(Tags.KEYS)
         assertTrue("$keys is too low", keys.height >= 48)
         assertEquals(root.bottom - maxOf(keyboard, NAVIGATION_BAR) - Gap.value, keys.bottom, 1f)
-        (options + bounds(Tags.ANSWER)).forEach { assertFalse("$keys covers $it", keys.overlaps(it)) }
+        assertEquals(root.left to root.right, keys.left to keys.right)
+        val others = options + listOf(Tags.FIELD, Tags.PARSED, Tags.ANSWER).map(::bounds)
+        others.forEach { assertFalse("$keys covers $it", keys.overlaps(it)) }
         val button = rule.onAllNodesWithTag(Tags.UNIT).onFirst().fetchSemanticsNode().boundsInRoot
         assertTrue("$button is cut off in $keys", button.top >= keys.top && button.bottom <= keys.bottom)
     }

@@ -26,6 +26,7 @@ private const val MOST_ANSWERS = 24
 class EngineCalculator(
     scope: CoroutineScope,
     private val rates: () -> ExchangeRates,
+    private val is24Hour: () -> Boolean,
     private val favourites: suspend () -> List<String>,
 ) : Calculator {
     private val engine = scope.async(Dispatchers.Default) { Engine() }
@@ -39,11 +40,13 @@ class EngineCalculator(
             val current = rates()
             val locale = Locale.getDefault(Locale.Category.FORMAT)
             val liked = favourites()
+            val now = Instant.now()
+            val zone = ZoneId.systemDefault()
             val request = Request(
                 text = text,
-                locale = localeDataOf(locale),
-                now = Instant.now(),
-                zone = ZoneId.systemDefault(),
+                locale = localeDataOf(locale, is24Hour()),
+                now = now,
+                zone = zone,
                 rates = current,
                 options = optionsOf(MOST_ANSWERS, picks, liked),
             )
@@ -54,7 +57,7 @@ class EngineCalculator(
             val units = engine.unitsAfter(request, response, known) { key ->
                 words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()
             }
-            Calculation(response, current.date, units)
+            Calculation(response, current.date, now.atZone(zone).toLocalDate(), units)
         }
 
     private fun wordsFor(locale: Locale, liked: List<String>): MutableMap<String, Optional<UnitWord>> {
@@ -67,8 +70,8 @@ class EngineCalculator(
     }
 }
 
-/** How [locale] writes numbers and dates. */
-internal fun localeDataOf(locale: Locale): LocaleData {
+/** How [locale] writes numbers and dates, and the clock that the user has set. */
+internal fun localeDataOf(locale: Locale, is24Hour: Boolean): LocaleData {
     val symbols = DecimalFormatSymbols.getInstance(locale)
     val pattern = DateTimePatternGenerator.getInstance(locale).getBestPattern("yMd")
     val order = when (pattern.first { it in "yMLd" }) {
@@ -76,5 +79,5 @@ internal fun localeDataOf(locale: Locale): LocaleData {
         'd' -> DateOrder.DayFirst
         else -> DateOrder.MonthFirst
     }
-    return LocaleData(locale.country, symbols.decimalSeparator, symbols.groupingSeparator, order)
+    return LocaleData(locale.country, symbols.decimalSeparator, symbols.groupingSeparator, order, is24Hour)
 }

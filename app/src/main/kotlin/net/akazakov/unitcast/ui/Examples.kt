@@ -1,66 +1,91 @@
 package net.akazakov.unitcast.ui
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import net.akazakov.unitcast.data.HistoryEntry
+import net.akazakov.unitcast.R
+import java.text.DecimalFormatSymbols
+import java.util.Locale
 
-/** The most of a row that the query may take. The rest is enough for an amount with its unit. */
-private const val QUERY_SHARE = 0.6f
+/** The explanation is there only above at least this many queries. */
+private const val FEWEST_QUERIES = 2
 
-/** What an empty field can be filled with: as many of the [examples] as fit, the first ones first. */
+private val SidePadding = 20.dp
+private val ParagraphPadding = 8.dp
+
+/** What an empty field can be filled with, the most useful first. */
 @Composable
-internal fun Examples(examples: List<HistoryEntry>, onClick: (HistoryEntry) -> Unit, modifier: Modifier = Modifier) {
+internal fun exampleQueries(): List<String> = stringArrayResource(R.array.examples).map(::withLocalSeparator)
+
+private fun withLocalSeparator(query: String): String {
+    val locale = Locale.getDefault(Locale.Category.FORMAT)
+    return query.replace('.', DecimalFormatSymbols.getInstance(locale).decimalSeparator)
+}
+
+/** What the app does, in one sentence, and as many of the [queries] as fit, the first ones first. */
+@Composable
+internal fun Examples(queries: List<String>, onClick: (String) -> Unit, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier) {
-        val rows = (maxHeight / rowHeight()).toInt()
-        val queryWidth = maxWidth * QUERY_SHARE
+        val paragraphs = listOf(stringResource(R.string.how_it_works), stringResource(R.string.try_this))
+        val explanation = paragraphs.map { heightOf(it, maxWidth) }.reduce(Dp::plus)
+        val isExplained = maxHeight - explanation >= rowHeight() * FEWEST_QUERIES
+        val rows = ((if (isExplained) maxHeight - explanation else maxHeight) / rowHeight()).toInt()
         Column {
-            examples.take(rows).forEach { example -> ExampleRow(example, queryWidth) { onClick(example) } }
+            if (isExplained) {
+                paragraphs.forEach {
+                    Text(
+                        it,
+                        Modifier.testTag(Tags.EXPLANATION).padding(SidePadding, ParagraphPadding),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                }
+            }
+            queries.take(rows).forEach { query -> ExampleRow(query) { onClick(query) } }
         }
     }
 }
 
-/**
- * Looks like a row of the history, but nothing is cut off. The query takes the width that it needs, up to
- * [queryWidth], and the answer shrinks to fit into the rest.
- */
+/** The height of a whole [paragraph] with its padding. */
 @Composable
-private fun ExampleRow(example: HistoryEntry, queryWidth: Dp, onClick: () -> Unit) {
-    Row(
+private fun heightOf(paragraph: String, width: Dp): Dp = with(LocalDensity.current) {
+    val lineWidth = maxOf(0, (width - SidePadding * 2).roundToPx())
+    val style = MaterialTheme.typography.bodyLarge
+    val text = rememberTextMeasurer().measure(paragraph, style, constraints = Constraints(maxWidth = lineWidth))
+    text.size.height.toDp() + ParagraphPadding * 2
+}
+
+@Composable
+private fun ExampleRow(query: String, onClick: () -> Unit) {
+    Box(
         Modifier
             .testTag(Tags.EXAMPLE)
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick)
             .height(rowHeight())
-            .padding(horizontal = 20.dp),
-        spacedBy(12.dp),
-        Alignment.CenterVertically,
+            .padding(horizontal = SidePadding),
+        Alignment.CenterStart,
     ) {
-        val style = MaterialTheme.typography.bodyLarge
+        val style = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.primary)
         // With a large font, the row has room for two lines.
-        val lines = if (rowHeight() > SmallestRow) 2 else 1
-        FittingText(AnnotatedString(example.text), style, Modifier.widthIn(max = queryWidth), lines)
-        FittingText(
-            AnnotatedString(example.answer),
-            style.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End),
-            Modifier.weight(1f),
-            lines,
-        )
+        FittingText(AnnotatedString(query), style, maxLines = if (rowHeight() > SmallestRow) 2 else 1)
     }
 }

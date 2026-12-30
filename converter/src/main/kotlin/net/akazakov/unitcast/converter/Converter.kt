@@ -19,10 +19,16 @@ public class Converter(rates: ExchangeRates) {
 
     public fun answersTo(result: Result, request: AnswerRequest): List<Answer> {
         val answers = when (result) {
-            is Amount -> answersTo(result, request.favourites)
+            is Amount -> withCombined(answersTo(result, request.favourites), result)
             is PointInTime -> answersToMoment(result, request.now, request.here)
         }
         return answers.take(request.count)
+    }
+
+    /** The combined form goes right after the main answer, where it is always visible. */
+    private fun withCombined(answers: List<Answer>, amount: Amount): List<Answer> {
+        val combined = if (amount.target == null) combinedFormOf(amount.value, amount.dimension) else null
+        return if (combined == null) answers else answers.take(1) + combined + answers.drop(1)
     }
 
     private fun answersTo(amount: Amount, favourites: List<String>): List<Answer> =

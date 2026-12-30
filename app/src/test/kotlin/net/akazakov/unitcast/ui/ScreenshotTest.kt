@@ -23,6 +23,10 @@ class ScreenshotTest {
 
     @Test fun small_phone_keyboard() = capture("small_phone_keyboard") { show(francs, 260) }
 
+    @Test fun old_rates() = capture("old_rates") { show(result("100 swiss francs", today.minusDays(9)), 260) }
+
+    @Test fun clock_24_hours() = capture("clock_24_hours") { show(result("6 pm UTC in Tokyo", is24Hour = true), 260) }
+
     @Test fun small_phone_dark() = capture("small_phone_dark") { show(ounces, 0, dark = true) }
 
     @Test
@@ -38,6 +42,12 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "w640dp-h360dp-land-mdpi")
     fun empty_landscape() = capture("empty_landscape") { show(null, 0) }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun empty_tablet() = capture("empty_tablet") { show(null, 380) }
+
+    @Test fun duration() = capture("duration") { show(result("100 MB at 1 Mbps"), 260) }
 
     @Test fun error() = capture("error") {
         show(ounces, 260)
@@ -115,6 +125,15 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "w640dp-h360dp-land-mdpi", fontScale = 2f)
     fun landscape_font_200() = capture("landscape_font_200") { show(long, 200) }
+
+    /** A common phone on its side. */
+    @Test
+    @Config(qualifiers = "w915dp-h411dp-land-mdpi")
+    fun phone_landscape() = capture("phone_landscape") { show(francs, 210) }
+
+    @Test
+    @Config(qualifiers = "w841dp-h701dp-land-mdpi")
+    fun foldable() = capture("foldable") { show(francs, 330) }
 
     @Test
     @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
