@@ -3,7 +3,6 @@ package net.akazakov.unitcast.engine
 import net.akazakov.unitcast.evaluator.Amount
 import net.akazakov.unitcast.evaluator.Evaluation
 import net.akazakov.unitcast.evaluator.Result
-import net.akazakov.unitcast.language.english.EnglishLanguage
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
@@ -28,10 +27,15 @@ import net.akazakov.unitcast.units.key
  *
  * Creating an engine reads the unit data and builds indexes: create it once, off the main thread, and keep it. It is
  * immutable, so several threads can use it. It has no clock and does no input or output.
+ *
+ * A query may use the words of all [languages], which are codes of [supportedLanguages]. If a word means something in
+ * two of them, the earlier one goes first. Other codes are ignored, and without any the first supported language is
+ * read. Another list needs another engine.
  */
-public class Engine {
-    private val parser = QueryParser(UnitData.catalog, EnglishLanguage, contextRules)
-    private val printer = ParsedLinePrinter(EnglishLanguage)
+public class Engine(languages: List<String> = supportedLanguages().take(1)) {
+    private val language = packsOf(languages).first()
+    private val parser = QueryParser(UnitData.catalog, language, contextRules)
+    private val printer = ParsedLinePrinter(language)
 
     /** Nothing in the [request] is more exact than a second. */
     public fun answer(request: Request): Response = when (val parsed = parse(request.text, request)) {
