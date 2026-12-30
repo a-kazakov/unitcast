@@ -3,8 +3,10 @@ package net.akazakov.unitcast.calculation
 import net.akazakov.unitcast.engine.Options
 import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.units.UnitData
 
 /** The meaning that the user has picked for the word at [start]..[end], in a form that can be stored. */
@@ -24,7 +26,7 @@ data class PickedReading(
     companion object {
         private const val DEFAULT = ":default"
 
-        fun of(span: Span, reading: UnitReading, isDefault: Boolean = false): PickedReading =
+        fun of(span: Span, reading: Reading, isDefault: Boolean = false): PickedReading =
             PickedReading(span.start, span.end, codeOf(reading), isDefault)
 
         fun decoded(text: String): PickedReading? {
@@ -57,11 +59,19 @@ internal fun optionsOf(answers: Int, picks: List<PickedReading>, liked: Map<Stri
     return Options(answers, chosen.mapNotNull { it.toChoice() }, liked, seen.mapNotNull { it.toChoice() })
 }
 
-/** `12*dozen-id` style code: the count, then the id and the exponent of each unit. */
-private fun codeOf(reading: UnitReading): String =
-    (listOf(reading.count.toString()) + reading.factors.map { "${it.unit.id}^${it.exponent}" }).joinToString("*")
+/** Before the name of a place. The code of a unit starts with a digit. */
+private const val PLACE = '@'
 
-private fun readingOf(code: String): UnitReading {
+/** `12*dozen-id` style code: the count, then the id and the exponent of each unit. A place has its name. */
+private fun codeOf(reading: Reading): String = when (reading) {
+    is ZoneReading -> PLACE + reading.name
+
+    is UnitReading ->
+        (listOf(reading.count.toString()) + reading.factors.map { "${it.unit.id}^${it.exponent}" }).joinToString("*")
+}
+
+private fun readingOf(code: String): Reading {
+    if (code.startsWith(PLACE)) return ZoneReading(code.drop(1))
     val parts = code.split('*')
     val factors = parts.drop(1).map { factor ->
         TemplateFactor(UnitData.unit(factor.substringBeforeLast('^')), factor.substringAfterLast('^').toInt())

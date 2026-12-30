@@ -19,14 +19,22 @@ internal object Places {
     private val ordinaryWords: Set<String> = roleWords.mapTo(HashSet()) { it.phrase }
 
     /** One meaning of a name. The [shownName] means the same time zone. */
-    class Meaning(val key: String, val shownName: String, val zone: String, private val region: String) {
+    class Meaning(
+        val key: String,
+        val shownName: String,
+        val zone: String,
+        private val region: String,
+        /** Whether the name alone may mean this place, although it means another one first. */
+        val isOffered: Boolean,
+    ) {
         fun isIn(code: String): Boolean = region == code || region.startsWith("$code-")
     }
 
-    /** The place that a [phrase] means: the best one with this name, or the one in the region that ends the phrase. */
-    fun find(phrase: String): Meaning? {
+    /** The places that a [phrase] can mean, best first, or the one in the region that ends the phrase. */
+    fun find(phrase: String): List<Meaning> {
         val key = keyOf(phrase)
-        return meaningsOf(key).firstOrNull() ?: findInRegion(key, phrase)
+        val places = meaningsOf(key).filterIndexed { index, place -> index == 0 || place.isOffered }.toList()
+        return places.ifEmpty { listOfNotNull(findInRegion(key, phrase)) }
     }
 
     fun isBeginning(phrase: String): Boolean = keyOf(phrase).let { text.startsWith("$it ", lineOf("$it ")) }
@@ -56,8 +64,9 @@ internal object Places {
             .map { meaningOf(text.substring(it, text.indexOf('\n', it))) }
 
     private fun meaningOf(line: String): Meaning {
-        val (key, name, zone, region) = line.split(SEPARATOR)
-        return Meaning(key, name, zone, region)
+        val parts = line.split(SEPARATOR)
+        val (key, name, zone, region) = parts
+        return Meaning(key, name, zone, region, isOffered = parts.last() == OFFERED)
     }
 
     /** Where the first line whose name isn't before the [key] starts. */
@@ -81,6 +90,7 @@ internal object Places {
             .readText()
 
     private const val SEPARATOR = '|'
+    private const val OFFERED = "+"
 }
 
 private val marks = Regex("""\p{M}+""")

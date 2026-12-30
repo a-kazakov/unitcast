@@ -74,6 +74,17 @@ class ScreenshotTest {
         openReadings()
     }
 
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun places() = capture("places") { show(birmingham, 340) }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun places_menu() = captureWindows("places_menu") {
+        show(birmingham, 340)
+        openReadings()
+    }
+
     @Test fun history() = capture("history") {
         show(ounces, 0)
         rule.onNodeWithContentDescription("History").performClick()

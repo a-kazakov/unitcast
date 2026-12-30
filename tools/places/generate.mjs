@@ -6,7 +6,8 @@
 //
 // places.txt has one line for each meaning of a name: the name as the app looks it up, the name that the app shows,
 // the time zone and the region. The lines are sorted by name; of the lines with one name, the first is the place that
-// the name means alone, and the others need a region after them. regions.txt has the names of the regions.
+// the name means alone. Those ending with a `+` are offered alongside it, and the others need a region after them.
+// regions.txt has the names of the regions.
 
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -20,6 +21,8 @@ const TARGET = new URL(
 const LARGE = 100_000;
 /** A smaller town is one too if it shares its name with another place: with the region after it, people mean it. */
 const NAMESAKE = 15_000;
+/** Next to a better known place, a name offers a town only if it has at least this share of that population. */
+const NOTABLE = 0.04;
 /** The towns that decide which time zone most people in a region have. */
 const COUNTED = 5_000;
 /** Countries whose states and provinces are places, and tell towns with the same name apart. */
@@ -46,6 +49,8 @@ const isName = (name) => !name.includes(' - ') && /^[a-z][a-z0-9 ]+$/.test(keyOf
 
 /** Some transliterations end with an apostrophe, which nobody types. */
 const withoutEnd = (name) => name.replace(/['’‘ʻ`]+$/, '');
+/** The long vowels of a transliteration, as in Hyderābād, which nobody types either. */
+const hasLongVowel = (name) => /[aeiou]\u0304/i.test(name.normalize('NFD'));
 
 async function sourceFile(name) {
   const path = join(folder, name);
@@ -146,6 +151,7 @@ function regionPlace(code, region) {
   return {
     names: [region.name],
     otherNames: region.otherNames,
+    code,
     region: code.slice(0, 2),
     people: region.people ?? zones.reduce((sum, [, people]) => sum + people, 0),
     zone,
@@ -181,7 +187,11 @@ const chosen = new Set(towns.filter((town) => town.people >= LARGE || town.kind 
   (town.kind === 'PPLA' && WITH_STATES.has(town.country))));
 for (const line of names.destinations) {
   const [region, list] = line.split(': ');
-  for (const name of list.split(', ')) chosen.add(townOf(name, region));
+  for (const name of list.split(', ')) {
+    const town = townOf(name, region);
+    chosen.add(town);
+    if (town) town.isDestination = true;
+  }
 }
 for (const line of names.aliases) {
   const [alias, [name, region]] = [pair(line, '=')[0], pair(pair(line, '=')[1], ',')];
@@ -224,26 +234,76 @@ for (const [key, list] of meanings) {
   const seen = new Set();
   meanings.set(key, list.filter(({ place }) => !seen.has(place.region) && seen.add(place.region)));
 }
+const countryOf = (place) => place.region.slice(0, 2);
+const alone = new Set(names.alone.map(keyOf));
+/** Whether one place contains the other and has the same time, like a state and the town with its name. */
+const isWithin = (one, other) => clockOf(one.zone) === clockOf(other.zone) &&
+  (one.region.startsWith(`${other.region}-`) || other.region.startsWith(`${one.region}-`));
+/**
+ * The meanings of a name that people may mean, the first of all included: places with a usual name that are
+ * large next to the first one, or a destination. Nobody uses a country's or state's name to mean a town.
+ */
+function notable(key) {
+  const list = meanings.get(key);
+  const [first] = list;
+  // A state with a town of the same name and time is no other meaning, and neither is that town.
+  const towns = list.filter(({ place }) => !place.shown).map(({ place }) => place);
+  const hasRegion = list.some(({ place }) => place.shown && !towns.some((town) => isWithin(town, place)));
+  const found = [first.place];
+  if (alone.has(key)) return found;
+  for (const { place, rank } of list.slice(1)) {
+    const isKnown = place.isDestination || place.shown ||
+      (!hasRegion && place.people >= NOTABLE * first.place.people);
+    if (rank < 3 && isKnown && !found.some((other) => isWithin(place, other))) found.push(place);
+  }
+  return found;
+}
+/**
+ * The other meanings that the app offers. In one country with one time there is nothing to choose. Two countries can
+ * change their clocks at any time, as British Columbia did in 2026.
+ */
+function offered(key) {
+  const [first, ...others] = notable(key);
+  const isOther = (place) => countryOf(place) !== countryOf(first) || clockOf(place.zone) !== clockOf(first.zone);
+  return others.some(isOther) ? others : [];
+}
 function regionNames(code) {
   const region = states.get(code) ?? countries.get(code);
   return [region.name, ...region.otherNames];
 }
+/** What tells a town apart from others with its name: the country, or the state where that is usual or necessary. */
+function placesAround(place, key) {
+  const isUsual = ['US', 'CA', 'AU'].includes(countryOf(place));
+  const isSame = (other) => countryOf(other) === countryOf(place);
+  const first = meanings.get(key).find((meaning) => isSame(meaning.place)).place;
+  const isEnough = (first === place || isWithin(first, place)) && notable(key).filter(isSame).length < 2;
+  return [...(isUsual || !isEnough ? regionNames(place.region) : []), ...regionNames(countryOf(place))];
+}
+function shownRegion(place) {
+  const key = keyOf(place.names[0]);
+  if (!meanings.has(key) || notable(key).length === 1 || !notable(key).includes(place)) return place.shown;
+  // A name of its own, such as that of the capital, says enough about a state, but not about a country.
+  const isOwn = keyOf(place.shown) !== key;
+  return isOwn && !countries.has(place.code) ? place.shown : `${place.shown}, ${countries.get(countryOf(place)).name}`;
+}
 function shownName(place) {
-  if (place.shown) return place.shown;
-  const own = [place.english, ...place.names, ...place.otherNames].filter((name) => name && isName(name));
+  if (place.shown) return shownRegion(place);
+  const own = [place.english, ...place.names, ...place.otherNames].filter((name) => name && isName(name))
+    .sort((a, b) => hasLongVowel(a) - hasLongVowel(b));
   // A larger town of the same region can have the first name.
   const name = own.find((other) => meanings.get(keyOf(other)).some((meaning) => meaning.place === place)) ?? own[0];
-  const best = meanings.get(keyOf(name))[0].place;
-  // A state has the same time as a town with its name.
-  const isEnough = best === place || (best.shown && best.zone === place.zone);
-  if (isEnough) return name;
-  const full = own.flatMap((other) => regionNames(place.region).map((region) => `${other}, ${region}`)).filter(isName);
+  const [best, ...others] = notable(keyOf(name));
+  if ((best === place || isWithin(best, place)) && !others.length) return name;
+  const full = own.flatMap((other) => placesAround(place, keyOf(name)).map((region) => `${other}, ${region}`))
+    .filter(isName);
   return full[0] ?? null;
 }
 const byCodeUnits = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-const lines = [...meanings.keys()].sort(byCodeUnits).flatMap((key) =>
-  meanings.get(key).map(({ place }) => [key, shownName(place), place.zone, place.region])
-    .filter(([, shown]) => shown).map((line) => line.join('|')));
+const lines = [...meanings.keys()].sort(byCodeUnits).flatMap((key) => {
+  const others = offered(key);
+  return meanings.get(key).map(({ place }) => [key, shownName(place), place.zone, place.region,
+    ...(others.includes(place) ? ['+'] : [])]).filter(([, shown]) => shown).map((line) => line.join('|'));
+});
 writeFileSync(new URL('places.txt', TARGET), [CREDIT, ...lines, ''].join('\n'));
 
 // 5. The names of the regions, as they appear after a town.

@@ -253,6 +253,33 @@ class UnitcastViewModelTest {
     }
 
     @Test
+    fun `a picked place comes first next time, and the history keeps the one that it showed`() = runTest(dispatcher) {
+        val data = userData()
+        val model = realModel(data)
+        val query = "now in Birmingham"
+        model.onTextChange(query)
+        model.onDone()
+        val british = model.state.value.history.single()
+        assertEquals("a default does not add a use", emptyMap<String, Double>(), data.favourites.first())
+
+        model.choose("Birmingham, Alabama")
+        assertEquals("one choice adds one use", listOf(1.0), data.favourites.first().values.toList())
+        assertEquals("December 29, 2026, 11:36 pm Birmingham, Alabama", model.answers().first().text)
+        val american = model.state.value.history.first()
+
+        model.onTextChange("")
+        model.onTextChange(query)
+        assertEquals("December 29, 2026, 9:36 pm Pacific → Birmingham, Alabama", model.parsed())
+        model.onTextChange("")
+        model.onOpen(british)
+        model.onTextChange(query)
+        assertEquals("December 29, 2026, 9:36 pm Pacific → Birmingham, United Kingdom", model.parsed())
+        model.onOpen(american)
+        model.onTextChange(query)
+        assertEquals("December 29, 2026, 9:36 pm Pacific → Birmingham, Alabama", model.parsed())
+    }
+
+    @Test
     fun `a history entry keeps its reading when the preferences change`() = runTest(dispatcher) {
         val data = userData()
         val model = realModel(data)

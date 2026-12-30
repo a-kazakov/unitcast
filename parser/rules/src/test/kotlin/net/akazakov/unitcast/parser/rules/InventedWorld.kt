@@ -7,7 +7,8 @@ import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
 import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.Reason
-import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.Reading
+import net.akazakov.unitcast.parser.core.print.ParsedLine
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.Node
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -23,7 +24,7 @@ internal object InventedWorld {
         text: String,
         locale: LocaleData = InventedWorld.locale,
         choices: List<ReadingChoice> = emptyList(),
-        preferred: List<UnitReading> = emptyList(),
+        preferred: List<Reading> = emptyList(),
     ): ParseResult {
         val now = Instant.parse("2026-12-30T05:36:00Z")
         return parser.parse(Query(text, locale, now, InventedZones.home, choices, preferred))
@@ -36,6 +37,8 @@ internal object InventedWorld {
         }
 
     fun print(tree: Node, locale: LocaleData = InventedWorld.locale): String = printer.print(tree, locale).text
+
+    fun lineOf(text: String): ParsedLine = printer.print(treeOf(text), locale)
 
     /** The parsed line, or the reason for the failure and the text that it blames. */
     fun read(text: String, locale: LocaleData = InventedWorld.locale): String =

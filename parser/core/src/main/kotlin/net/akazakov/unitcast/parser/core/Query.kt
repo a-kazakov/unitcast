@@ -1,6 +1,6 @@
 package net.akazakov.unitcast.parser.core
 
-import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import java.time.Instant
 import java.time.ZoneId
 
@@ -19,7 +19,7 @@ public class Query(
      * before the others, which keep the order of the catalog. A spelling in the exact case still comes before one in
      * another case, one from the region before those from others, and the full name of a unit always means it.
      */
-    public val preferred: List<UnitReading> = emptyList(),
+    public val preferred: List<Reading> = emptyList(),
     /**
      * Readings that this text had earlier. A word prefers them to those of [preferred]. The unit of an angle that the
      * text leaves open stays the one of its place.
@@ -28,7 +28,7 @@ public class Query(
 )
 
 /** Forces the word at [span] to have the meaning [reading]. */
-public class ReadingChoice(public val span: Span, public val reading: UnitReading)
+public class ReadingChoice(public val span: Span, public val reading: Reading)
 
 /** How numbers and dates are written where the user lives. */
 public class LocaleData(

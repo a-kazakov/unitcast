@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.language.english
 
+import net.akazakov.unitcast.parser.core.tree.NamedZone
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
@@ -28,18 +29,18 @@ class EnglishZonesTest {
     fun `cities come from the time zone database`() {
         assertEquals("America/Argentina/Ushuaia", idOf("Ushuaia"))
         assertEquals("America/Port_of_Spain", idOf("port of spain"))
-        assertNull(EnglishZones.find("Easter"))
-        assertNull(EnglishZones.find("Atlantis"))
+        assertNull(find("Easter"))
+        assertNull(find("Atlantis"))
     }
 
     @Test
     fun `the parsed line shows the usual name of a place`() {
         val shown = listOf("nyc", "SF", "dc", "KL", "bombay", "Torino", "saint petersburg", "Kiev", "mumbai")
-            .associateWith { EnglishZones.find(it)?.name }
+            .associateWith { find(it)?.name }
 
         assertEquals(
             listOf("New York", "San Francisco", "Washington D.C.", "Kuala Lumpur", "India", "Turin") +
-                listOf("St. Petersburg", "Kyiv", "India"),
+                listOf("St. Petersburg, Russia", "Kyiv", "India"),
             shown.values.toList(),
         )
     }
@@ -47,17 +48,20 @@ class EnglishZonesTest {
     @Test
     fun `a region after the name decides between places`() {
         val shown = listOf("Portland", "Portland Oregon", "Portland Maine", "portland, me", "Portland, Maine, USA")
-            .map { EnglishZones.find(it)?.name }
+            .map { find(it)?.name }
 
-        assertEquals(listOf("Portland", "Portland", "Portland, Maine", "Portland, Maine", null), shown)
+        assertEquals(
+            listOf("Portland, Oregon", "Portland, Oregon", "Portland, Maine", "Portland, Maine", null),
+            shown,
+        )
     }
 
     @Test
     fun `a region with several zones shows which one it means`() {
-        assertEquals("US Central", EnglishZones.find("Texas")?.name)
-        assertEquals("Eastern", EnglishZones.find("Florida")?.name)
-        assertEquals("California", EnglishZones.find("California")?.name)
-        assertEquals("Ulaanbaatar", EnglishZones.find("Mongolia")?.name)
+        assertEquals("US Central", find("Texas")?.name)
+        assertEquals("Eastern", find("Florida")?.name)
+        assertEquals("California", find("California")?.name)
+        assertEquals("Ulaanbaatar", find("Mongolia")?.name)
     }
 
     @Test
@@ -71,7 +75,7 @@ class EnglishZonesTest {
         val lost = ZoneId.getAvailableZoneIds().map(ZoneId::of).filter { zone ->
             val name = EnglishZones.nameOf(zone)
             val isOffset = name.id is ZoneOffset
-            name.id.rules != zone.rules || (!isOffset && EnglishZones.find(name.name) != name)
+            name.id.rules != zone.rules || (!isOffset && find(name.name)?.id != name.id)
         }
 
         assertEquals(emptyList<ZoneId>(), lost)
@@ -84,5 +88,15 @@ class EnglishZonesTest {
         assertEquals("UTC+00:00", EnglishZones.nameOf(ZoneOffset.UTC).name)
     }
 
-    private fun idOf(phrase: String): String? = EnglishZones.find(phrase)?.id?.id
+    @Test
+    fun `the zone of the user has a short name even if other places share it`() {
+        val names = listOf("America/Vancouver", "Europe/London", "America/Halifax", "Europe/Lisbon")
+            .map { EnglishZones.nameOf(ZoneId.of(it)).name }
+
+        assertEquals(listOf("Vancouver", "London", "Halifax", "Lisbon"), names)
+    }
+
+    private fun find(phrase: String): NamedZone? = EnglishZones.meaningsOf(phrase).firstOrNull()
+
+    private fun idOf(phrase: String): String? = find(phrase)?.id?.id
 }

@@ -2,6 +2,12 @@ package net.akazakov.unitcast.parser.core.catalog
 
 import java.math.BigDecimal
 
+/** One meaning of an ambiguous word. */
+public sealed interface Reading
+
+/** The place whose full [name] the parsed line shows, for a name that several places have. */
+public data class ZoneReading(val name: String) : Reading
+
 /** One meaning of a spelling: a product of powers of units, taken [count] times. */
 public data class UnitReading(
     val factors: List<TemplateFactor>,
@@ -10,7 +16,7 @@ public data class UnitReading(
      * number, not a conversion factor.
      */
     val count: BigDecimal = BigDecimal.ONE,
-) {
+) : Reading {
     init {
         require(factors.isNotEmpty()) { "a reading needs a unit" }
     }

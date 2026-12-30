@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.corpus
 
 import net.akazakov.unitcast.parser.core.ParseResult
+import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -18,6 +19,23 @@ class ZoneRoundTripTest {
         assertTrue(names.size > 7_000) { "only ${names.size} names" }
         assertEquals(emptyList<String>(), failures)
     }
+
+    @Test
+    fun `every place that is offered for a name has a name of its own`() {
+        val names = readResource("net/akazakov/unitcast/language/english/places.txt").lines()
+            .filter { it.endsWith("|+") }.map { it.substringBefore('|') }.distinct()
+        val failures = names.mapNotNull { name ->
+            val places = placesIn("3 pm $name").singleOrNull()?.options.orEmpty().map { (it as ZoneReading).name }
+            val unclear = places.filter { placesIn("3 pm $it").isNotEmpty() }
+            val isGood = places.size > 1 && places.distinct() == places && unclear.isEmpty()
+            if (isGood) null else "$name: $places, unclear: $unclear"
+        }
+
+        assertTrue(names.size > 300) { "only ${names.size} names" }
+        assertEquals(emptyList<String>(), failures)
+    }
+
+    private fun placesIn(text: String) = (RealWorld.parse(text) as ParseResult.Success).ambiguousWords
 
     @Test
     fun `the zone of every user can be printed and parsed`() {

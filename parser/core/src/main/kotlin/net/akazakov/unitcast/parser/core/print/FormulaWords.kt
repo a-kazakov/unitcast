@@ -28,21 +28,13 @@ internal class FormulaWords(private val language: LanguagePack) {
     val timestamp: String get() = words.timestamp
     val numberBase: String get() = words.numberBase
 
-    /** A node that has no parts. */
+    /** A node that has no parts, without the name of its zone. */
     fun leaf(node: Node, locale: LocaleData): String = when (node) {
         is NumberLiteral -> (node.written ?: digits(node.value)).replace('.', locale.decimalSeparator)
-
         is ConstantValue -> constants.getValue(node.constant)
-
         is DateValue -> date(node.date)
-
-        is TimeOfDay -> listOfNotNull(time(node.time, locale), node.zone?.name).joinToString(" ")
-
-        is Moment -> {
-            val time = time(node.dateTime.toLocalTime(), locale)
-            "${date(node.dateTime.toLocalDate())}, $time ${node.zone.name}"
-        }
-
+        is TimeOfDay -> time(node.time, locale)
+        is Moment -> "${date(node.dateTime.toLocalDate())}, ${time(node.dateTime.toLocalTime(), locale)}"
         else -> error("a node with parts: $node")
     }
 

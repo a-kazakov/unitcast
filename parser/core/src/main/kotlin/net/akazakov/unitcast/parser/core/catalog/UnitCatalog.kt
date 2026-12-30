@@ -49,7 +49,7 @@ public class UnitCatalog(
     internal fun find(
         phrase: String,
         region: String?,
-        preference: Map<UnitReading, Int> = emptyMap(),
+        preference: Map<Reading, Int> = emptyMap(),
     ): List<UnitSpelling> {
         val (exact, others) = spellingsByKey[phrase.lowercase()].orEmpty().partition { it.key == phrase }
         val (second, usual) = exact.partition { it.spelling.standing == Standing.Second }

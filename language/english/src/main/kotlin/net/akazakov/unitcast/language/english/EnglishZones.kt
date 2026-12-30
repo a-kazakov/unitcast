@@ -34,13 +34,20 @@ internal object EnglishZones : ZoneNames {
         identifiers.values.sortedDescending().mapNotNull { id -> cityOf(id)?.let { it.lowercase() to id } }.toMap()
     }
 
-    override fun find(phrase: String): NamedZone? = findPlace(phrase) ?: zoneOf(phrase)?.let(::nameOf)
+    override fun meaningsOf(phrase: String): List<NamedZone> =
+        placesOf(phrase).ifEmpty { listOfNotNull(zoneOf(phrase)?.let(::nameOf)) }
 
-    private fun findPlace(phrase: String): NamedZone? {
+    private fun placesOf(phrase: String): List<NamedZone> {
         val key = phrase.lowercase()
-        return byPhrase[key]
-            ?: Places.find(phrase)?.let(::zoneOf)
-            ?: cities[key]?.let { NamedZone(ZoneId.of(it), checkNotNull(cityOf(it))) }
+        val places = Places.find(phrase).mapNotNull(::zoneOf)
+        return if (places.size > 1) {
+            places
+        } else {
+            val zone = byPhrase[key]
+                ?: places.firstOrNull()
+                ?: cities[key]?.let { NamedZone(ZoneId.of(it), checkNotNull(cityOf(it))) }
+            listOfNotNull(zone)
+        }
     }
 
     override fun isBeginning(phrase: String): Boolean {
@@ -52,10 +59,18 @@ internal object EnglishZones : ZoneNames {
     override fun nameOf(zone: ZoneId): NamedZone {
         val offset = zone.normalized() as? ZoneOffset
         return byId[zone]
-            ?: findPlace(cityOf(zone.id) ?: zone.id)?.takeIf { it.id.rules == zone.rules }
+            ?: cityName(zone)
             ?: byId.values.firstOrNull { it.id.rules == zone.rules && offset == null }
             ?: offset?.let { NamedZone(it, nameOf(it)) }
             ?: NamedZone(zone, zone.id)
+    }
+
+    /** The user knows where they are: the short name suffices for their zone's city, whatever else has it. */
+    private fun cityName(zone: ZoneId): NamedZone? {
+        val city = cityOf(zone.id)
+        val places = placesOf(city ?: zone.id)
+        val place = places.firstOrNull()?.takeIf { it.id.rules == zone.rules }
+        return if (places.size > 1 && city != null) place?.copy(name = city) else place
     }
 
     /** A place with a curated name uses that name. */

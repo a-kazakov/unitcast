@@ -6,6 +6,7 @@ import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
@@ -79,7 +80,10 @@ class ProductsTest {
     fun `a meaning that cannot be calculated is not offered`() {
         val options = (answer("3 C / 1 s") as Response.Answered).alternatives.single().options
 
-        assertEquals(listOf("coulomb", "cup", "light-speed"), options.map { it.factors.single().unit.id })
+        assertEquals(
+            listOf("coulomb", "cup", "light-speed"),
+            options.map { (it as UnitReading).factors.single().unit.id },
+        )
     }
 
     private fun answers(query: String, uses: Map<String, Double> = emptyMap()): List<String> =

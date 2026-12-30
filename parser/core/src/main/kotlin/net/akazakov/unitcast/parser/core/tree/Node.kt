@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.tree
 
+import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import java.math.BigDecimal
@@ -122,6 +123,20 @@ internal fun Node.openUnits(): List<UnitFactor> {
         else -> emptyList()
     }
     return (own.filter { it.isOpen } + parts.flatMap { it.openUnits() }).distinctBy { it.span }
+}
+
+/** The names in this tree that several places have. */
+internal fun Node.ambiguousPlaces(): List<AmbiguousWord> {
+    val own = listOfNotNull(namedZone()?.word)
+    return (own + parts.flatMap { it.ambiguousPlaces() }).distinctBy { it.span }
+}
+
+/** The zone that this node itself names. */
+internal fun Node.namedZone(): NamedZone? = when (this) {
+    is Moment -> zone
+    is TimeOfDay -> zone
+    is Convert -> (target as? Target.Zone)?.zone
+    else -> null
 }
 
 /** A product of powers of units, in the order in which they are written. */

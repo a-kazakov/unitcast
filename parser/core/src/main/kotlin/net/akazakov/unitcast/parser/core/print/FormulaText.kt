@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.print
 
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.tree.NamedZone
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import kotlin.math.abs
@@ -20,6 +21,13 @@ internal class FormulaText(private val decimalSeparator: Char) {
     fun append(printed: String, source: Span) {
         segments += Segment(Span(text.length, text.length + printed.length), source)
         text.append(printed)
+    }
+
+    /** The name of a [zone]. If it could mean another place, it is a segment, so the interface can find it. */
+    fun append(zone: NamedZone?, before: String = "") {
+        val word = zone?.word
+        if (zone != null) append(before)
+        if (word != null) append(zone.name, word.span) else append(zone?.name.orEmpty())
     }
 
     /** The multiplied units and then the units that divide them, each after a slash. */

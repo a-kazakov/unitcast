@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.corpus
 
 import net.akazakov.unitcast.parser.core.ParseResult
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -52,7 +53,7 @@ class CurrenciesTest {
     private fun readingsOf(text: String): List<String> {
         val result = RealWorld.parse(text) as? ParseResult.Success ?: return emptyList()
         val unit = (result.tree as? Quantity)?.unit?.factors?.singleOrNull()?.unit?.id
-        val others = result.ambiguousWords.flatMap { it.options }.map { it.factors.first().unit.id }
+        val others = result.ambiguousWords.flatMap { it.options }.map { (it as UnitReading).factors.first().unit.id }
         return listOfNotNull(unit) + others
     }
 }

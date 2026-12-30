@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.token
 
-import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.ReadingChoice
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.language.NumberWord
 import net.akazakov.unitcast.parser.core.language.WordRole
@@ -13,7 +14,8 @@ internal class QueryWords(
     private val tokens: TokenList,
     private val lexicon: Lexicon,
     private val region: String,
-    preferred: List<UnitReading>,
+    preferred: List<Reading>,
+    choices: List<ReadingChoice>,
 ) {
     private val preference = preferred.distinct().withIndex().associate { (rank, reading) -> reading to rank }
 
@@ -23,6 +25,7 @@ internal class QueryWords(
         }
 
     val functions: FunctionWords = FunctionWords(tokens, lexicon)
+    private val places = PlaceWords(tokens, lexicon, preference, choices)
 
     /** What can be written with the tokens from the start up to [end]. */
     class Phrase(val end: Int, val uses: List<WordUse>)
@@ -56,8 +59,9 @@ internal class QueryWords(
 
     fun constantAt(start: Int): WordMatch<Constant>? = find<WordUse.Mathematical, Constant>(start) { it.constant }
 
+    /** The longest name of a zone or a place at [start]. */
     fun zoneAt(start: Int): WordMatch<NamedZone>? =
-        ends(start).firstNotNullOfOrNull { end -> lexicon.zoneOf(tokens.key(start, end))?.let { WordMatch(end, it) } }
+        ends(start).firstNotNullOfOrNull { end -> places.zoneOf(start, end)?.let { WordMatch(end, it) } }
 
     fun numberWordAt(index: Int): NumberWord? = singleWordAt<WordUse.Number>(index)?.word
 

@@ -55,7 +55,7 @@ internal class TinyLanguage(override val roles: List<RoleWord> = emptyList()) : 
 private object NoZones : ZoneNames {
     override fun isBeginning(phrase: String): Boolean = false
 
-    override fun find(phrase: String): NamedZone? = null
+    override fun meaningsOf(phrase: String): List<NamedZone> = emptyList()
 
     override fun nameOf(zone: ZoneId): NamedZone = NamedZone(zone, "here")
 }

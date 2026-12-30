@@ -1,19 +1,17 @@
 package net.akazakov.unitcast.engine
 
-import net.akazakov.unitcast.converter.AnswerRequest
-import net.akazakov.unitcast.converter.Converter
 import net.akazakov.unitcast.evaluator.Amount
 import net.akazakov.unitcast.evaluator.Evaluation
-import net.akazakov.unitcast.evaluator.Evaluator
 import net.akazakov.unitcast.evaluator.Result
-import net.akazakov.unitcast.evaluator.withAverages
 import net.akazakov.unitcast.language.english.EnglishLanguage
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
 import net.akazakov.unitcast.parser.core.catalog.Dimension
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.Convert
 import net.akazakov.unitcast.parser.core.tree.Node
@@ -24,7 +22,6 @@ import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
 import net.akazakov.unitcast.parser.rules.contextRules
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.key
-import java.time.temporal.ChronoUnit
 
 /**
  * Answers a line of text. This is the only entry point that an interface needs.
@@ -37,7 +34,7 @@ public class Engine {
     private val printer = ParsedLinePrinter(EnglishLanguage)
 
     /** Nothing in the [request] is more exact than a second. */
-    public fun answer(request: Request): Response = when (val parsed = parse(request.text, request, choices = true)) {
+    public fun answer(request: Request): Response = when (val parsed = parse(request.text, request)) {
         is ParseResult.Failure -> Response.NotUnderstood(parsed.error)
         is ParseResult.Success -> calculate(parsed, request)
     }
@@ -73,43 +70,49 @@ public class Engine {
         unitOf(key)?.let { listOf(unitText(it, isPlural = true), unitName(it)) }?.find(isUnderstood)
             ?.let { UnitWord(key, it) }
 
-    private fun treeOf(text: String, request: Request, choices: Boolean = true): Node? =
-        (parse(text, request, choices) as? ParseResult.Success)?.tree
+    private fun treeOf(text: String, request: Request, choices: Boolean = true): Node? {
+        val options = if (choices) request.options else Options(1, favourites = request.options.favourites)
+        return (parse(text, request, options) as? ParseResult.Success)?.tree
+    }
 
-    private fun parse(text: String, request: Request, choices: Boolean): ParseResult {
-        val options = request.options
-        val picked = if (choices) options.choices else emptyList()
-        val seen = if (choices) options.readings else emptyList()
-        val preferred = options.favourites.entries.sortedByDescending { it.value }
-            .mapNotNull { (key) -> unitOf(key)?.toReading() }
-        return parser.parse(Query(text, request.locale, request.now, request.zone, picked, preferred, seen))
+    private fun parse(text: String, request: Request, options: Options = request.options): ParseResult {
+        val favourites = options.favourites.entries.sortedByDescending { it.value }
+        val preferred = favourites.mapNotNull { (key) -> readingOf(key) }
+        return parser.parse(
+            Query(text, request.locale, request.now, request.zone, options.choices, preferred, options.readings),
+        )
     }
 
     private fun calculate(parsed: ParseResult.Success, request: Request): Response {
-        val now = request.now.truncatedTo(ChronoUnit.SECONDS)
-        val here = EnglishLanguage.zones.nameOf(request.zone)
-        val evaluator = Evaluator(request.rates, here)
-        val line = printer.print(evaluator.withAverages(parsed.tree), request.locale)
-        return when (val evaluation = evaluator.evaluate(parsed.tree)) {
-            is Evaluation.Failure -> Response.NotComputable(evaluation.error, line, parsed.ambiguousWords)
+        val query = UnderstoodQuery(parsed, request, printer)
+        return when (val evaluation = query.evaluation) {
+            is Evaluation.Failure -> Response.NotComputable(evaluation.error, query.line, parsed.ambiguousWords)
 
             is Evaluation.Success -> {
-                val favourites = request.options.favourites.filterKeys { unitOf(it) != null }
-                // The user has neither written nor picked a unit that the line only assumes.
-                val picked = request.options.choices.map { it.span }.toSet()
-                val units = parsed.tree.units().filter { unit -> unit.factors.none { it.isOpen && it.span !in picked } }
-                val wanted = AnswerRequest(request.options.answers, favourites, units, now, here)
-                val answers = Converter(request.rates).answersTo(evaluation.result, wanted)
-                val text = AnswerText(request.locale, printer, request.rates)
+                val answers = query.answersTo(evaluation.result)
+                val all = answers.take(1) + answersElsewhere(query, request) + answers.drop(1)
                 Response.Answered(
-                    line,
+                    query.line,
                     parsed.ambiguousWords,
-                    answers.map(text::show),
-                    usesRates = units.any { it.hasMoney() },
-                    units = units.map { it.key() }.distinct(),
+                    all.take(request.options.answers),
+                    usesRates = query.units.any { it.hasMoney() },
+                    units = query.units.map { it.key() }.distinct() + query.pickedPlaces.mapNotNull(::placeKeyOf),
                     open = openDimension(evaluation.result),
                 )
             }
+        }
+    }
+
+    /** The main answer for each other place that a name in the query could mean. */
+    private fun answersElsewhere(query: UnderstoodQuery, request: Request): List<ShownAnswer> {
+        val options = request.options
+        return query.otherPlaces.take(options.answers - 1).mapNotNull { place ->
+            val choices = options.choices.filter { it.span != place.span } + place
+            val picked = Options(answers = 1, choices, options.favourites, options.readings)
+            val parsed = parse(request.text, request, picked) as? ParseResult.Success
+            val other = parsed?.let { UnderstoodQuery(it, request, printer) }
+            val result = (other?.evaluation as? Evaluation.Success)?.result
+            result?.let { other.answersTo(it).first().usedAs(listOfNotNull(placeKeyOf(place.reading))) }
         }
     }
 }
@@ -124,5 +127,13 @@ internal fun unitOf(key: String): UnitExpression? = try {
 } catch (_: NoSuchElementException) {
     null
 }
+
+/** No unit has this sign in its key. */
+private const val PLACE_SIGN = '@'
+
+private fun placeKeyOf(reading: Reading): String? = (reading as? ZoneReading)?.let { PLACE_SIGN + it.name }
+
+private fun readingOf(key: String): Reading? =
+    if (key.startsWith(PLACE_SIGN)) ZoneReading(key.drop(1)) else unitOf(key)?.toReading()
 
 private fun UnitExpression.toReading() = UnitReading(factors.map { TemplateFactor(it.unit, it.exponent) })
