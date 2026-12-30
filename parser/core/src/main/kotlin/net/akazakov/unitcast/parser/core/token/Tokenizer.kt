@@ -193,4 +193,4 @@ internal class Tokenizer(
 }
 
 /** The sign of a conversion. */
-internal const val ARROW = "\u2192"
+public const val ARROW: String = "\u2192"

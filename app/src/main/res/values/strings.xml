@@ -43,7 +43,6 @@
     <string name="missing_operator">An operator is missing here</string>
     <string name="syntax">This does not fit here</string>
     <string name="incompatible_units">These units do not go together</string>
-    <string name="ambiguous_rate">The rate fits both ways</string>
     <string name="too_complex">The query is too long</string>
     <string name="division_by_zero">Division by zero</string>
     <string name="out_of_domain">There is no result for this value</string>

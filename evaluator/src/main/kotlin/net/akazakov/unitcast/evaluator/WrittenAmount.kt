@@ -43,11 +43,11 @@ private fun smallestUnitOfChain(node: Node): CatalogUnit? = when (node) {
 
 /**
  * Whether a unit can continue an amount in a [larger] one: a foot has exactly 12 inches, but 1 kg + 3 lb is a sum.
- * Money does not count, because its units do not have fixed sizes.
+ * Units with different standards, such as two currencies, have no constant ratio.
  */
 private fun CatalogUnit.follows(larger: CatalogUnit): Boolean {
     val whole = UnitData.definitionOf(larger).scale
     val part = UnitData.definitionOf(this).scale
-    return dimension == larger.dimension && sizeRank < larger.sizeRank && part.currency == null &&
+    return dimension == larger.dimension && sizeRank < larger.sizeRank && part.currency == whole.currency &&
         (whole.factor / part.factor).denominator == BigInteger.ONE
 }

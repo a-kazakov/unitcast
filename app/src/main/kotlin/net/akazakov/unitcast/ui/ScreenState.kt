@@ -51,7 +51,6 @@ data class Problem(val text: String, val span: Span, val kind: Kind) {
         MissingOperator,
         Syntax,
         IncompatibleUnits,
-        AmbiguousRate,
         TooComplex,
         DivisionByZero,
         OutOfDomain,
@@ -111,7 +110,6 @@ private fun kindOf(error: ParseError): Problem.Kind = when (error.reason) {
     Reason.MissingOperator -> Problem.Kind.MissingOperator
     Reason.Syntax -> Problem.Kind.Syntax
     Reason.IncompatibleUnits -> Problem.Kind.IncompatibleUnits
-    Reason.AmbiguousRate -> Problem.Kind.AmbiguousRate
     Reason.TooComplex -> Problem.Kind.TooComplex
 }
 

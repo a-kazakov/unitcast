@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.rule
 
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Convert
@@ -16,9 +17,15 @@ import java.time.ZonedDateTime
 public class MomentAlgebra internal constructor(
     private val now: ZonedDateTime,
     private val here: NamedZone,
-    /** The dimension of the quantities that can be added to a moment. */
-    public val duration: Dimension,
+    /** The unit of the first number of a duration with colons. */
+    public val clock: CatalogUnit,
 ) {
+    /** The dimension of the quantities that can be added to a moment. */
+    public val duration: Dimension get() = clock.dimension
+
+    /** Whether [operand] is a time of day without a zone. */
+    public fun isBareTime(operand: Operand): Boolean = operand.undatedTime() != null
+
     /** Whether [operand] is a quantity that can be added to a moment. */
     public fun isDuration(operand: Operand): Boolean =
         operand.type.kind == ValueType.Kind.Quantity && operand.type.dimension == duration

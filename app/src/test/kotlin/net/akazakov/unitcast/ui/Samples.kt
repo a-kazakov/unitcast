@@ -3,9 +3,9 @@ package net.akazakov.unitcast.ui
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.calculation.PickedReading
-import net.akazakov.unitcast.calculation.defaultUnits
 import net.akazakov.unitcast.calculation.optionsOf
 import net.akazakov.unitcast.calculation.unitsAfter
+import net.akazakov.unitcast.converter.startingUnits
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.Engine
 import net.akazakov.unitcast.engine.Request
@@ -56,7 +56,7 @@ internal fun calculated(
         options = optionsOf(answers = 24, picks, favourites),
     )
     val response = engine.answer(request)
-    val known = (favourites + defaultUnits(Locale.US)).distinct()
+    val known = (favourites + startingUnits(Locale.US.country)).distinct()
     val units = engine.unitsAfter(request, response, known) { engine.wordFor(it, request) }
     return Calculation(response, ratesDate, today, units)
 }

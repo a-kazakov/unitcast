@@ -2,6 +2,7 @@ package net.akazakov.unitcast.parser.rules.datetime
 
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
+import net.akazakov.unitcast.parser.core.rule.WordMatch
 import net.akazakov.unitcast.parser.core.token.Token
 import java.time.LocalDate
 import java.time.YearMonth
@@ -20,7 +21,7 @@ internal class DateReader(private val scope: LiteralScope) {
     private val today: LocalDate = scope.context.now.toLocalDate()
 
     fun read(index: Int): DateMatch? =
-        readDigits(index) ?: readMonth(index) ?: readRelativeDay(index) ?: readWeekday(index)
+        readDigits(index) ?: readNamedMonth(index) ?: readRelativeDay(index) ?: readWeekday(index)
 
     private fun readDigits(index: Int): DateMatch? {
         val parts = listOf(index, index + 2, index + 4).map { scope.token(it) as? Token.Number }
@@ -55,21 +56,33 @@ internal class DateReader(private val scope: LiteralScope) {
         DateOrder.DayFirst -> dateOrNull(year = last, month = middle, day = first)
     }
 
-    /** The name of a month, a day and possibly a year. */
-    private fun readMonth(index: Int): DateMatch? {
-        val month = scope.monthAt(index)
-        val day = scope.numberAt(index + 1, 1..2)
-        return if (month == null || day == null) {
-            null
+    /** The name of a month and a day in either order, and possibly a year. */
+    private fun readNamedMonth(index: Int): DateMatch? {
+        val firstDay = dayAt(index)
+        return if (firstDay == null) {
+            val month = scope.monthAt(index)
+            val day = dayAt(index + 1)
+            if (month == null || day == null) null else withYear(day.end, month, day.value)
         } else {
-            val comma = scope.token(index + 2).let { it is Token.Symbol && it.text == "," }
-            val position = if (comma) index + 3 else index + 2
-            val year = scope.numberAt(position, YEAR_DIGITS..YEAR_DIGITS)
-            if (year != null && scope.token(position).spaceBefore) {
-                DateMatch(position + 1, dateOrNull(year, month, day))
-            } else {
-                DateMatch(index + 2, nextOccurrence(month, day))
-            }
+            val position = scope.roleAt(firstDay.end, DateTimeRule.of)?.end ?: firstDay.end
+            scope.monthAt(position)?.let { withYear(position + 1, it, firstDay.value) }
+        }
+    }
+
+    /** A number of a day, possibly with the ending of an ordinal. */
+    private fun dayAt(index: Int): WordMatch<Int>? = scope.numberAt(index, 1..2)?.let { day ->
+        val ending = scope.roleAt(index + 1, DateTimeRule.ordinal)?.takeIf { !scope.token(index + 1).spaceBefore }
+        WordMatch(ending?.end ?: (index + 1), day)
+    }
+
+    private fun withYear(end: Int, month: Int, day: Int): DateMatch {
+        val comma = scope.token(end).let { it is Token.Symbol && it.text == "," }
+        val position = if (comma) end + 1 else end
+        val year = scope.numberAt(position, YEAR_DIGITS..YEAR_DIGITS)
+        return if (year != null && scope.token(position).spaceBefore) {
+            DateMatch(position + 1, dateOrNull(year, month, day))
+        } else {
+            DateMatch(end, nextOccurrence(month, day))
         }
     }
 

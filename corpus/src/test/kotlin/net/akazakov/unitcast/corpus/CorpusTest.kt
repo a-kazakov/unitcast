@@ -32,7 +32,6 @@ private val expectedReasons =
         "incomplete" to Reason.Incomplete,
         "syntax" to Reason.Syntax,
         "incompatible_units" to Reason.IncompatibleUnits,
-        "ambiguous_rate" to Reason.AmbiguousRate,
     )
 
 /** Checks the meaning of real queries. [ValuesTest] checks what they are worth. */
@@ -49,7 +48,7 @@ class CorpusTest {
         )
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(listOf(3012, 2923, 88), listOf(rows.size, checked.size, deferred.size))
+        assertEquals(listOf(3148, 3059, 88), listOf(rows.size, checked.size, deferred.size))
     }
 
     @Test
@@ -68,7 +67,7 @@ class CorpusTest {
         }
 
         assertEquals(emptyList<String>(), failures)
-        assertEquals(2347, trees.size)
+        assertEquals(2510, trees.size)
     }
 
     @Test

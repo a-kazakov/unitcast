@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.rules.neighbour
 
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
+import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.ContextRule
 import net.akazakov.unitcast.parser.core.rule.InfixPart
 import net.akazakov.unitcast.parser.core.rule.Level
@@ -9,31 +10,66 @@ import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.RuleContext
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.Trigger
+import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
+import net.akazakov.unitcast.parser.core.tree.isBelowOne
 
 /**
  * Quantities next to each other, without a word: `5 bloops 3 blips` is their sum.
  *
- * Each has one unit, all have the same dimension, and each unit is smaller than the one before it. Units that
- * divide the last one divide the whole chain: `5 bloops 3 blips/zork`. The rule does not apply to anything else or
+ * Each has one unit, all have the same dimension and a constant ratio, and each unit is smaller than the one before
+ * it. A number without a unit has the usual part of the unit before it, if the catalog knows one. Units that
+ * divide the last one divide the whole chain: `5 bloops 3 blips/zork`.
+ *
+ * The word `and`, role `and`, may stand between them. After it a number below one is a part of the unit before it:
+ * `5 bloops and a half`.
+ *
+ * The rule does not apply to anything else or
  * after a parenthesis, so such values lack an operator.
  */
 public object NeighbourRule : ContextRule {
+    private val and = WordRole("and")
+
     override val id: String = "neighbour"
 
     override val parts: List<RulePart> =
         listOf(
             InfixPart(Trigger.Adjacent, Level.Neighbour, right = Level.Join) { context, left, right ->
-                val previous = unitOf(left.chain.lastOrNull() ?: left)
-                val next = largestUnitOf(right)
-                val isDescending = previous != null &&
-                    next != null &&
-                    previous.dimension == next.dimension &&
-                    previous.sizeRank > next.sizeRank
-                if (isDescending && !left.isGrouped) join(context, left, right) else null
+                joinSmaller(context, left, right) ?: joinNumber(context, left, right)
+            },
+            InfixPart(Trigger.Word(and), Level.Neighbour, right = Level.Join) { context, left, right ->
+                joinSmaller(context, left, right) ?: joinPart(context, left, right)
             },
         )
+
+    private fun joinSmaller(context: RuleContext, left: Operand, right: Operand): Outcome? {
+        val previous = unitOf(left.chain.lastOrNull() ?: left)
+        val next = largestUnitOf(right)
+        val isDescending = previous != null &&
+            next != null &&
+            previous.dimension == next.dimension &&
+            previous.standard == next.standard &&
+            previous.sizeRank > next.sizeRank
+        return if (isDescending && !left.isGrouped) join(context, left, right) else null
+    }
+
+    /** A part of one has the unit of the quantity before it. */
+    private fun joinPart(context: RuleContext, left: Operand, part: Operand): Outcome? {
+        val unit = unitOf(left.chain.lastOrNull() ?: left)
+        return if (unit != null && part.node.isBelowOne()) joinWith(unit, context, left, part) else null
+    }
+
+    /** A number directly after a unit has the unit that is usually left out there. */
+    private fun joinNumber(context: RuleContext, left: Operand, number: Operand): Outcome? {
+        val unit = unitOf(left.chain.lastOrNull() ?: left)?.part
+        return if (unit != null) joinWith(unit, context, left, number) else null
+    }
+
+    private fun joinWith(unit: CatalogUnit, context: RuleContext, left: Operand, number: Operand): Outcome? {
+        if (left.isGrouped || number.type.kind != ValueType.Kind.Number) return null
+        return context.algebra.quantity(number, unit).then { join(context, left, it) }
+    }
 
     private fun join(context: RuleContext, left: Operand, right: Operand): Outcome {
         val quantity = right.node as Quantity

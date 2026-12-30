@@ -10,16 +10,14 @@ import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
+import net.akazakov.unitcast.units.CalendarUnits
 import net.akazakov.unitcast.units.UnitData
 import java.math.BigDecimal
 import java.math.BigInteger
 
-private val month = UnitData.unit("month")
-private val day = UnitData.unit("day")
-private val hour = UnitData.unit("hour")
 private val secondsPerHour = Fraction.of(3_600)
 
-internal val averageMonth: BigDecimal = checkNotNull(UnitData.definitionOf(month).average).days
+internal val averageMonth: BigDecimal = checkNotNull(UnitData.definitionOf(CalendarUnits.month).average).days
 
 /** A denominator without other primes has a decimal form. */
 private val decimalPrimes = listOf(2, 5).map { it.toBigInteger() }
@@ -28,7 +26,11 @@ private val decimalPrimes = listOf(2, 5).map { it.toBigInteger() }
 internal fun CalendarSpan.toNode(place: Span): Node {
     val whole = (months.numerator / months.denominator).toFraction()
     val allDays = days + (months - whole) * Fraction.of(averageMonth)
-    return listOf(whole to month, allDays to day, seconds / secondsPerHour to hour)
+    return listOf(
+        whole to CalendarUnits.month,
+        allDays to CalendarUnits.day,
+        seconds / secondsPerHour to CalendarUnits.hour,
+    )
         .filter { (count) -> count.sign != 0 }
         .map<Pair<Fraction, CatalogUnit>, Node> { (count, unit) -> quantityOf(count, unit, place) }
         .reduce { sum, part -> Binary(Operator.Add, sum, part, place) }

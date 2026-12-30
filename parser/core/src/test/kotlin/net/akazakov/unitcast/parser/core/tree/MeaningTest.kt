@@ -15,6 +15,7 @@ class MeaningTest {
         assertSame("5 blip*zork", "5 zork*blip")
         assertSame("5/zork", "5 / (1 zork)")
         assertSame("(5 blips + 1 blip)/zork", "((5 blips) + 1 blip)/zork")
+        assertSame("-(5 blips + 1 blip)/zork", "-((5 blips + 1 blip)/zork)")
         assertSame("5 blips/zork → blip/zork", "5 blip*zork^-1 → blip*zork^-1")
     }
 
@@ -25,6 +26,7 @@ class MeaningTest {
         assertDifferent("5 blips * 3 zorks", "5 blips / 3 zorks")
         assertDifferent("5 blips → blips", "5 blips")
         assertDifferent("(5 blips + 1 blip)/zork", "(5 blips + 1 blip)/blip")
+        assertDifferent("-(5 blips + 1 blip)", "5 blips + 1 blip")
         assertDifferent("pi", "3.14")
         assertDifferent("3!", "6")
         assertDifferent("root(4)", "log2(4)")

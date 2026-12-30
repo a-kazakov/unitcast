@@ -13,13 +13,16 @@ import net.akazakov.unitcast.parser.core.token.phraseKey
  */
 public class UnitCatalog(
     spellings: List<UnitSpelling>,
-    /** The dimension of the quantities that can be added to a moment. */
-    public val duration: Dimension,
+    /** The unit of the first number of a duration with colons. The next one has its [CatalogUnit.part], and so on. */
+    public val clock: CatalogUnit,
     /** The unit of a plain number inside a trigonometric function. */
     public val angle: CatalogUnit,
 ) {
     private val spellingsByKey: Map<String, List<Entry>> =
         spellings.map { Entry(phraseKey(it.text), it) }.groupBy { it.key.lowercase() }
+
+    /** The dimension of the quantities that can be added to a moment. */
+    public val duration: Dimension get() = clock.dimension
 
     /** The lower-case phrases of all spellings. */
     internal val phrases: Set<String> get() = spellingsByKey.keys
@@ -40,8 +43,8 @@ public class UnitCatalog(
      * but the same letters in every other case follow them. Spellings that nobody expects behind a word in another case
      * are left out if there is anything else.
      *
-     * Of spellings that are equally exact and equally close to the [region], those with a [preference] go first, the
-     * smallest number before the others. But a full name keeps its meaning, because the parsed line consists of full
+     * Of spellings that are equally exact, those with a [preference] go first, the smallest number before the others,
+     * and then those of the [region]. But a full name keeps its meaning, because the parsed line consists of full
      * names.
      */
     internal fun find(
@@ -60,8 +63,8 @@ public class UnitCatalog(
                 val rest = ordered - setOfNotNull(name)
                 listOfNotNull(name) + rest.sortedWith(
                     compareBy(
-                        { it.spelling.distanceFrom(region) },
                         { preference[it.spelling.reading] ?: preference.size },
+                        { it.spelling.distanceFrom(region) },
                     ),
                 )
             }

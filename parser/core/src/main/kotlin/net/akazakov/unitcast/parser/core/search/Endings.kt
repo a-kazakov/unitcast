@@ -1,0 +1,28 @@
+package net.akazakov.unitcast.parser.core.search
+
+import net.akazakov.unitcast.parser.core.tree.NumberLiteral
+import net.akazakov.unitcast.parser.core.tree.lastOperand
+
+/** Tells whether the text may go on where a value ends, so that the value is only a part of what is written. */
+internal class Endings(private val state: SearchState, private val units: UnitReader, private val parts: RuleParts) {
+    private val tokens = state.tokens
+
+    /** Whether the word at [index] converts what stands before it. */
+    fun converts(index: Int): Boolean = parts.conversions.any { state.words.roleAt(index, it.role) != null }
+
+    /** Whether a unit after this value would be the unit of its last number, as in `6 zorks / 2 blips`. */
+    fun endsWithNumber(candidate: Candidate): Boolean {
+        val last = candidate.value?.node?.lastOperand()
+        return last is NumberLiteral && last.span.end == tokens[candidate.end - 1].span.end
+    }
+
+    /**
+     * Whether another reading of the last words may be meant: the last number has a unit, or the last word is no unit
+     * but converts the value into what follows, as one named `in` does.
+     */
+    fun isOpen(candidate: Candidate): Boolean {
+        val end = candidate.end
+        val takesConversion = converts(end - 1) && !converts(end)
+        return end < tokens.size && (takesConversion || (endsWithNumber(candidate) && units.unitsAt(end).isNotEmpty()))
+    }
+}

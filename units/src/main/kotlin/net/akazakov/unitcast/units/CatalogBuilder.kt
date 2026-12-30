@@ -53,22 +53,24 @@ internal class CatalogBuilder(private val file: UnitFile, currencies: CurrencyFi
 
     private fun addUnit(line: UnitLine) {
         entries[line.id] = Entry(line, prefix = null)
-        setOf(line.one, line.many).forEach { addSpelling(it, line.id) }
+        setOf(line.one, line.many).flatMap(::withSpaces).forEach { addSpelling(it, line.id) }
         line.forms.forEach { addForm(it, line.id) }
     }
 
     /** If this [isOnlyMeaning] of the form, no unit with a prefix gets it. */
     private fun addForm(form: UnitForm, id: String, isOnlyMeaning: Boolean = form.writtenAfter) {
-        if (isOnlyMeaning) takenForms += plain(form.text)
-        drafts += { units ->
-            UnitSpelling(
-                form.text,
-                UnitReading(units.getValue(id).unit),
-                form.caseSensitive,
-                form.writtenBefore,
-                setOfNotNull(form.region),
-                form.writtenAfter,
-            )
+        for (text in withSpaces(form.text)) {
+            if (isOnlyMeaning) takenForms += plain(text)
+            drafts += { units ->
+                UnitSpelling(
+                    text,
+                    UnitReading(units.getValue(id).unit),
+                    form.caseSensitive,
+                    form.writtenBefore,
+                    setOfNotNull(form.region),
+                    form.writtenAfter,
+                )
+            }
         }
     }
 
@@ -84,7 +86,9 @@ internal class CatalogBuilder(private val file: UnitFile, currencies: CurrencyFi
         val id = prefix.word + line.id
         if (id !in entries) entries[id] = Entry(line, prefix)
         val names = listOf(line.one, line.many) + line.forms.filter { it.takesPrefixWords }.map { it.text }
-        names.map { prefix.word + it }.filter { plain(it) !in takenForms }.forEach { addSpelling(it, id) }
+        names.flatMap(::withSpaces).map { prefix.word + it }
+            .filter { plain(it) !in takenForms }
+            .forEach { addSpelling(it, id) }
         line.forms.filter { it.takesPrefixSymbols }
             .map { prefix.symbol + it.text }
             .filter { plain(it) !in takenForms }
@@ -135,15 +139,22 @@ internal class CatalogBuilder(private val file: UnitFile, currencies: CurrencyFi
         val scales = entries.mapValues { (_, entry) ->
             factors.scaleOf(entry.line.id, entry.prefix?.factor ?: Fraction.One)
         }
-        val ranks = entries.keys.sortedWith { left, right ->
-            scales.getValue(left).factor.compareTo(scales.getValue(right).factor)
-        }
+        val ranks = entries.keys
+            .sortedWith { left, right -> scales.getValue(left).factor.compareTo(scales.getValue(right).factor) }
             .withIndex().associate { (rank, id) -> id to rank }
+
+        fun unitOf(id: String, one: String, many: String): CatalogUnit {
+            val line = entries.getValue(id).line
+            // A unit with a prefix has a line of the unit without it.
+            val part = line.part?.takeIf { line.id == id }
+                ?.let { unitOf(it, entries.getValue(it).one, entries.getValue(it).many) }
+            val standard = scales.getValue(id).currency
+            return CatalogUnit(id, one, many, line.dimension, ranks.getValue(id), line.rate, standard, part)
+        }
         return entries.mapValues { (id, entry) ->
             val line = entry.line
             val scale = scales.getValue(id)
-            fun named(one: String, many: String) =
-                CatalogUnit(id, one, many, line.dimension, ranks.getValue(id), line.rate)
+            fun named(one: String, many: String) = unitOf(id, one, many)
             // A thousandth of a century is as uncertain as the century.
             val average = line.traits.months?.let {
                 val days = exactDecimal(scale.factor / scales.getValue(DAY).factor)
@@ -158,6 +169,9 @@ internal class CatalogBuilder(private val file: UnitFile, currencies: CurrencyFi
         const val DAY = "day"
     }
 }
+
+/** Instead of a hyphen, people also write a space. */
+private fun withSpaces(text: String): Set<String> = setOf(text, text.replace('-', ' '))
 
 private fun exactDecimal(value: Fraction): BigDecimal =
     value.numerator.toBigDecimal().divide(value.denominator.toBigDecimal()).stripTrailingZeros()

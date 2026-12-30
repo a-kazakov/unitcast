@@ -1,6 +1,7 @@
 # The currencies: all that may have a rate. An answer writes the code. The order of the lines is the priority of the
 # readings of a shared sign or name, the most traded currency first (BIS
-# Triennial Central Bank Survey, April 2025), then that of the most people.
+# Triennial Central Bank Survey, April 2025), then that of the most people. The first seven are the main ones: exchange
+# rates without them are not complete.
 #
 # code | signs | names | countries
 #

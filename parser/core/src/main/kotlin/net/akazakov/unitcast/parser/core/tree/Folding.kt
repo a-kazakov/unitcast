@@ -3,6 +3,9 @@ package net.akazakov.unitcast.parser.core.tree
 import net.akazakov.unitcast.parser.core.Fraction
 import kotlin.math.abs
 
+/** Longer numbers are not parts of one that somebody writes. */
+private const val MAX_PART_DIGITS = 100
+
 /**
  * The exact value of a tree of plain numbers, negations and the four basic operations, or `null` if there is
  * anything else in it, if it divides by zero, or if a number in it has more than [maxDigits] digits.
@@ -26,3 +29,6 @@ private fun foldedOrNull(node: Binary, maxDigits: Int): Fraction? {
         else -> null
     }
 }
+
+/** Whether this is a tree of plain numbers with a value below one, that is, a part of one. */
+public fun Node.isBelowOne(): Boolean = foldedOrNull(MAX_PART_DIGITS)?.let { (it - Fraction.One).sign < 0 } == true

@@ -123,4 +123,23 @@ class DateRuleTest {
             "next Primo 5" to "next",
         )
     }
+
+    @Test
+    fun `a day before its month`() {
+        assertMeanings(
+            "5 Primo" to "Primo 5, 2027",
+            "5 Primo 2028" to "Primo 5, 2028",
+            "5ono of Primo" to "Primo 5, 2027",
+            "Primo 5ono, 2028" to "Primo 5, 2028",
+        )
+    }
+
+    @Test
+    fun `a time before its date`() {
+        assertMeanings(
+            "noon tomorrow" to "Dudeka 30, 2026, 12:00 late home",
+            "3:15 late far away Primo 5" to "Primo 5, 2027, 3:15 late far away",
+            "15:15 mard" to "Dudeka 29, 2026, 3:15 late home",
+        )
+    }
 }

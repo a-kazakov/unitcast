@@ -48,6 +48,9 @@ private val commentOrLiteral =
 /** Code inside a string literal: `$name` or `${expression}`, unlike `$5` or `\$`. */
 private val template = Regex("""(?<!\\)\$(?:\{[^{}]*\}|`[^`]+`|[\p{L}_][\p{L}\p{N}_]*)""")
 
+/** Words and what can stand between the units of a product or of a list. */
+private val listOfUnits = Regex("""(?:[\s\d/*·×^,;|-]|\\")*(?:(?:$token)(?:[\s\d/*·×^,;|-]|\\")*)+""")
+
 /** Finds the spellings of [vocabularies] in the files of the parser modules. */
 internal class ForbiddenWords(vocabularies: List<Vocabulary>) {
     private val names = vocabularies.flatMap { it.names }.map { it.lowercase().normalized() }.toSet() - contextWords
@@ -78,6 +81,20 @@ internal class ForbiddenWords(vocabularies: List<Vocabulary>) {
             }
         return (inIdentifiers.filter { it.lowercase() in namesInCode } + inTexts).distinct()
     }
+
+    /**
+     * The literals of a program that consist of names and symbols, such as "USD" or "mile/hour". A comment may explain
+     * with real units what the program does, and a sentence for a person may contain an ordinary word.
+     */
+    fun inLiterals(source: String): List<String> = commentOrLiteral.findAll(source).map { it.value }
+        .filterNot { it.startsWith("/") }
+        .map { it.trim('"', '\'').replace(template, " ") }
+        .filter { text -> listOfUnits.matches(text) && token.findAll(text).all { isName(it.value) } }
+        .distinct().toList()
+
+    /** One letter says nothing by itself. */
+    private fun isName(word: String) =
+        (word in symbols || word.lowercase() in names) && !(word.length == 1 && word.single().isLetter())
 
     /** Names and symbols in [text], which is a request or a table rather than code. */
     fun inText(text: String): List<String> = find(text, names)

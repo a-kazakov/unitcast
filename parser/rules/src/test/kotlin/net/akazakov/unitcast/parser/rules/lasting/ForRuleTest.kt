@@ -7,10 +7,24 @@ import org.junit.jupiter.api.Test
 
 class ForRuleTest {
     @Test
+    fun `a rate for an amount is one rate`() {
+        assertMeanings(
+            "3 glims for 5 FRB/2 glims" to "3 glims × (5 FRB ÷ 2 glims)",
+            "3 glims/zork for 5 FRB/2 glims" to "3 glims/zork × (5 FRB ÷ 2 glims)",
+            "3 glims for 5 FRB/zork per 2 glims" to "3 glims × (5 FRB/zork ÷ 2 glims)",
+            "3 zorks for 5 FRB per (9:00-17:00)" to "3 zorks × (5 FRB ÷ (5:00 late − 9:00 early))",
+            "5 FRB/zork for 3 zorks / 2 glims" to "5 FRB/zork × 3 zorks ÷ 2 glims",
+            "3 glims for 5 FRB / 2" to "3 glims ÷ 5 FRB ÷ 2",
+        )
+    }
+
+    @Test
     fun `it cancels a written denominator`() {
         assertMeanings(
             "¤5/zork for 3 zorklets" to "5 FRB/zork × 3 zorklets",
             "5 blips/zork for 2 zorks" to "5 blips/zork × 2 zorks",
+            "5 blips/zork at 6 zorklets/blip for 2 zorks" to "5 blips/zork × 6 zorklets/blip × 2 zorks",
+            "5 blips/zork at 6 blips/zorklet for 2 zorks" to "5 blips/zork ÷ 6 blips/zorklet × 2 zorks",
             "¤5/blip/zork for 2 zorks" to "5 FRB/blip/zork × 2 zorks",
         )
     }
@@ -29,10 +43,8 @@ class ForRuleTest {
     fun `nothing to cancel`() {
         assertFailures(
             Reason.IncompatibleUnits,
-            "5 blips for 3 zorks" to "5 blips for 3 zorks",
-            "¤5/zork for 3 glims" to "¤5/zork for 3 glims",
-            "5 hums for 3 fizzles" to "5 hums for 3 fizzles",
-            "¤5/zork for 3" to "¤5/zork for 3",
+            "5 for 3 zorks" to "5 for 3 zorks",
+            "(6 blips/zork / 2 blips/zork) for 3 zorks" to "(6 blips/zork / 2 blips/zork) for 3 zorks",
             "now for 3 zorks" to "now for 3 zorks",
         )
     }
@@ -42,6 +54,41 @@ class ForRuleTest {
         assertFailures(
             Reason.Incomplete,
             "5 hums for" to "for",
+        )
+    }
+
+    @Test
+    fun `it divides if there is nothing to cancel`() {
+        assertMeanings(
+            "5 blips for 3 zorks" to "5 blips ÷ 3 zorks",
+            "¤5/zork for 3 glims" to "5 FRB/zork ÷ 3 glims",
+            "¤5 for 3" to "5 FRB ÷ 3",
+        )
+    }
+
+    @Test
+    fun `the reading that cancels goes before one that divides`() {
+        assertMeanings(
+            "¤5/dollop for 3 dax" to "5 FRB/dollop × 3 wet daxes",
+            "¤5/dollop for 3 dax in drecks" to "5 FRB/dollop × 3 wet daxes → drecks",
+            "¤5/dollop for 3 dax in FRB/dollop/glim" to "5 FRB/dollop ÷ 3 heavy daxes → FRB/dollop/glim",
+            "¤5 for 3 dax" to "5 FRB ÷ 3 heavy daxes",
+            "3 zorks at ¤5/zork for 2 zorks" to "3 zorks × 5 FRB/zork ÷ 2 zorks",
+        )
+    }
+
+    @Test
+    fun `a rate on the right cancels too`() {
+        assertMeanings(
+            "3 zorks for ¤5/zork" to "3 zorks × 5 FRB/zork",
+            "¤5/zork for 3 zorks/blorp" to "5 FRB/zork × 3 zorks/blorp",
+        )
+    }
+
+    @Test
+    fun `the whole left side counts if the last factor does not match`() {
+        assertMeanings(
+            "1 zork + 3 zorklets for ¤5/zork" to "(1 zork + 3 zorklets) × 5 FRB/zork",
         )
     }
 }

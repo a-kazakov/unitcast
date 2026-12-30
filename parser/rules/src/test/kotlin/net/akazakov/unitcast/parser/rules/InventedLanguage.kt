@@ -42,6 +42,7 @@ internal object InventedLanguage : LanguagePack {
                 RoleWord("more than", WordRole("more-than")),
                 RoleWord("less than", WordRole("less-than")),
                 RoleWord("dozenal", WordRole("radix"), value = 12),
+                RoleWord("ono", WordRole("ordinal")),
                 RoleWord("early", WordRole("before-noon")),
                 RoleWord("late", WordRole("after-noon")),
                 RoleWord("T", WordRole("iso-separator"), caseSensitive = true),

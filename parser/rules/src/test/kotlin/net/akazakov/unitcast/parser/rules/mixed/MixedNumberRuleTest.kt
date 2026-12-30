@@ -74,4 +74,12 @@ class MixedNumberRuleTest {
             "12 / -3/2 blips" to "12 ÷ ((−(3 ÷ 2)) blips)",
         )
     }
+
+    @Test
+    fun `a word may join the whole and the part`() {
+        assertMeanings(
+            "1 and 1/2 blips" to "(1 + 1 ÷ 2) blips",
+            "1 and ½" to "1 + 1 ÷ 2",
+        )
+    }
 }

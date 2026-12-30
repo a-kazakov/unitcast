@@ -3,11 +3,9 @@ package net.akazakov.unitcast.units
 import java.math.BigDecimal
 import java.time.LocalDate
 
-private const val DOLLAR = "USD"
-
 /** What one US dollar was worth on a [date], by currency code in upper case. */
 public class ExchangeRates(public val date: LocalDate, perDollar: Map<String, BigDecimal>) {
-    private val unitsPerDollar = perDollar + (DOLLAR to BigDecimal.ONE)
+    private val unitsPerDollar = perDollar + (BASE_CURRENCY to BigDecimal.ONE)
 
     init {
         require(unitsPerDollar.values.all { it.signum() > 0 }) { "a rate is not positive" }
@@ -15,4 +13,9 @@ public class ExchangeRates(public val date: LocalDate, perDollar: Map<String, Bi
 
     /** The number of units of the currency [code] for one dollar, or `null` if there is no rate. */
     public fun perDollar(code: String): BigDecimal? = unitsPerDollar[code]
+
+    public companion object {
+        /** The code of the currency in which all rates are quoted. */
+        public const val BASE_CURRENCY: String = "USD"
+    }
 }

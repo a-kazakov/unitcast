@@ -5,6 +5,7 @@ import net.akazakov.unitcast.parser.core.rule.LiteralPart
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
+import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
@@ -12,6 +13,7 @@ import net.akazakov.unitcast.parser.core.token.WordUse
 import net.akazakov.unitcast.parser.core.tree.Constant
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
+import net.akazakov.unitcast.parser.core.tree.Operator
 
 /** Reads values that no operator splits: numbers, phrases of rules, constants, calls and parentheses. */
 internal class PrimaryReader(
@@ -87,21 +89,32 @@ internal class PrimaryReader(
         }
     }
 
-    private fun numberCandidate(end: Int, node: NumberLiteral, evidence: Evidence): Candidate =
-        good(end, Operand(node, ValueType.Number), evidence)
-
     /** A unit that is written before its number, and the units that continue it after the number. */
     private fun quantitiesAfterUnit(start: Int): List<Candidate> = units.unitsBeforeNumber(start).flatMap { unit ->
-        val number = withSuffix(unit.end, Evidence.None) ?: numbersAt(unit.end).first()
-        units.withFollowingUnits(listOf(good(number.end, checkNotNull(unit.value), unit.evidence))).map { whole ->
+        amountsAt(unit.end).flatMap { number -> quantitiesOf(start, unit, number) }
+    }
+
+    private fun quantitiesOf(start: Int, unit: ScopeMatch<WrittenUnit>, number: Candidate): List<Candidate> {
+        val magnitude = number.value ?: return listOf(number)
+        val evidence = unit.evidence + number.evidence
+        return units.withFollowingUnits(listOf(good(number.end, checkNotNull(unit.value), evidence))).map { whole ->
             val value = whole.value
             if (value == null) {
                 broken(whole.end, checkNotNull(whole.error), whole.evidence)
             } else {
-                val quantity = state.context.algebra.quantity(checkNotNull(number.value), value)
-                state.candidate(start, whole.end, quantity, whole.evidence)
+                state.candidate(start, whole.end, state.context.algebra.quantity(magnitude, value), whole.evidence)
             }
         }
+    }
+
+    /** Every plain number that can stand after its unit: digits, a phrase, a call, parentheses, also with a sign. */
+    private fun amountsAt(start: Int): List<Candidate> {
+        val sign = state.operatorEnd(start, Operator.Subtract)?.takeIf { !tokens[it].spaceBefore }
+        if (sign != null) return state.budget.nested { amountsAt(sign) }.map { state.negated(start, it) }
+        val digits = withSuffix(start, Evidence.None) ?: numbersAt(start).firstOrNull()
+        val others = literalsAt(start) + calls.callsAt(start) + groupsAt(start)
+        return listOfNotNull(digits) +
+            others.filter { it.value == null || it.value.type.kind == ValueType.Kind.Number }
     }
 
     private fun constantsAt(start: Int): List<Candidate> {
@@ -127,3 +140,6 @@ internal class PrimaryReader(
         }
     }
 }
+
+private fun numberCandidate(end: Int, node: NumberLiteral, evidence: Evidence): Candidate =
+    good(end, Operand(node, ValueType.Number), evidence)

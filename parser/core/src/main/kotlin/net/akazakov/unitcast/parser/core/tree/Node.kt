@@ -62,6 +62,9 @@ public data class Binary(val operator: Operator, val left: Node, val right: Node
         listOf(left, right),
     )
 
+/** What stands after the last sign. */
+internal tailrec fun Node.lastOperand(): Node = if (this is Binary) right.lastOperand() else this
+
 public enum class Operator { Add, Subtract, Multiply, Divide, Power }
 
 /** A function applied to one or more [arguments]. */

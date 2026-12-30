@@ -2,8 +2,10 @@ package net.akazakov.unitcast.evaluator
 
 import net.akazakov.unitcast.evaluator.EvaluationError.Reason
 import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 import net.akazakov.unitcast.parser.core.tree.Target
+import net.akazakov.unitcast.units.CalendarUnits
 import net.akazakov.unitcast.units.UnitData
 import java.math.BigDecimal
 import java.math.BigInteger
@@ -16,8 +18,10 @@ import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 
 private val duration = UnitData.catalog.duration
-private val hour = Target.Unit(UnitData.expression("hour"))
-private val day = Target.Unit(UnitData.expression("day"))
+private val hour = Target.Unit(unitOf(CalendarUnits.hour))
+private val day = Target.Unit(unitOf(CalendarUnits.day))
+
+private fun unitOf(unit: CatalogUnit) = UnitData.expression(unit.id)
 
 private const val NANO_DIGITS = 9
 private val nanosPerSecond = BigInteger.TEN.pow(NANO_DIGITS)

@@ -100,4 +100,13 @@ class PercentRuleTest {
             "sine(50% × 1 whirl)" to "sine(50% × 1 whirl)",
         )
     }
+
+    @Test
+    fun `a number below one is a part of the base`() {
+        assertMeanings(
+            "duono off 80 blips" to "80 blips − 1 ÷ 2 × 80 blips",
+            "0.5 off 80" to "80 − 0.5 × 80",
+            "3 off 80" to "80 − 3",
+        )
+    }
 }

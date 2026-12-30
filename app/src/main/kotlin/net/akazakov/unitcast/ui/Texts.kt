@@ -33,7 +33,6 @@ internal fun Problem.Kind.message(): Int = when (this) {
     Problem.Kind.MissingOperator -> R.string.missing_operator
     Problem.Kind.Syntax -> R.string.syntax
     Problem.Kind.IncompatibleUnits -> R.string.incompatible_units
-    Problem.Kind.AmbiguousRate -> R.string.ambiguous_rate
     Problem.Kind.TooComplex -> R.string.too_complex
     Problem.Kind.DivisionByZero -> R.string.division_by_zero
     Problem.Kind.OutOfDomain -> R.string.out_of_domain

@@ -1,8 +1,11 @@
 package net.akazakov.unitcast.parser.rules.datetime
 
+import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
+import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.WordMatch
 import net.akazakov.unitcast.parser.core.tree.NamedZone
+import java.math.BigDecimal
 import java.time.ZoneId
 import java.time.ZoneOffset
 
@@ -14,21 +17,24 @@ internal class ZoneReader(private val scope: LiteralScope) {
      */
     fun read(index: Int): WordMatch<NamedZone?>? {
         val named = scope.zoneAt(index)
-        val offset = named?.takeIf { it.value.id == universalTime }?.let { readOffset(it.end) }
+        val offset = named?.takeIf { it.value.id.rules == universalTime.rules }?.let { readOffset(it.end) }
         return offset ?: named
     }
 
-    /** An offset such as `+01:30`, without a space before it. */
+    /** An offset such as `+01:30` or `+1`, without a space before it. A duration is not an offset. */
     fun readOffset(index: Int): WordMatch<NamedZone?>? {
         val sign = signs.firstOrNull { scope.isTight(index, it.first) }?.second
-        val hours = scope.tightDigitsAt(index + 1)
+        val hours = scope.numberAt(index + 1, 1..2)?.takeIf { !scope.token(index + 1).spaceBefore }
         val minutes = scope.tightDigitsAt(index + 3)?.takeIf { scope.isTight(index + 2, ":") }
-        return if (sign == null || hours == null || minutes == null) {
+        val end = if (minutes == null) index + 2 else index + 4
+        val isDuration = minutes == null && scope.isDurationAt(end)
+        return if (sign == null || hours == null || isDuration) {
             null
         } else {
-            val isPossible = minutes < SIXTY && hours * SIXTY + minutes <= MAX_HOURS * SIXTY
-            val zone = if (isPossible) ZoneOffset.ofHoursMinutes(sign * hours, sign * minutes) else null
-            WordMatch(index + 4, zone?.let { scope.context.language.zones.nameOf(it) })
+            val total = hours * SIXTY + (minutes ?: 0)
+            val isPossible = (minutes ?: 0) < SIXTY && total <= MAX_HOURS * SIXTY
+            val zone = if (isPossible) ZoneOffset.ofTotalSeconds(sign * total * SIXTY) else null
+            WordMatch(end, zone?.let { scope.context.language.zones.nameOf(it) })
         }
     }
 
@@ -40,7 +46,14 @@ internal class ZoneReader(private val scope: LiteralScope) {
             ?: read(index)
     }
 
+    private fun LiteralScope.isDurationAt(index: Int): Boolean = unitsAt(index).any { unit ->
+        unit.toLiteral { written ->
+            written.takeIf { it.type.dimension == context.moments.duration }?.let { context.algebra.quantity(one, it) }
+        } != null
+    }
+
     private companion object {
+        val one = Operand.number(BigDecimal.ONE, Span(0, 0))
         const val SIXTY = 60
         const val MAX_HOURS = 18
         val universalTime: ZoneId = ZoneId.of("UTC")

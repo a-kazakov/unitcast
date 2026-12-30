@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.calculation
 
+import net.akazakov.unitcast.converter.startingUnits
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.ui.calculated
 import net.akazakov.unitcast.ui.unitsAt
@@ -16,7 +17,7 @@ class UnitRowTest {
 
     @Test
     fun `where a unit is expected the row has the best units, the same for all digits`() {
-        val best = listOf("CHF", "nautical-mile") + defaultUnits(Locale.US)
+        val best = listOf("CHF", "nautical-mile") + startingUnits(Locale.US.country)
         listOf("", "5", "50", "50.", "50.5", "1,000", "1/2", "5 thousand", "2 + 3", "5 km + 3").forEach {
             assertEquals(it, best, after(it))
         }
@@ -68,7 +69,7 @@ class UnitRowTest {
     @Test
     fun `the region decides what is there before any use`() {
         val american = listOf("USD", "EUR", "mile", "kilometer", "pound", "kilogram", "fahrenheit", "celsius")
-        assertEquals(american, defaultUnits(Locale.US))
-        assertEquals("kilometer", defaultUnits(Locale.GERMANY)[2])
+        assertEquals(american, startingUnits(Locale.US.country))
+        assertEquals("kilometer", startingUnits(Locale.GERMANY.country)[2])
     }
 }

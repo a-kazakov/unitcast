@@ -15,10 +15,11 @@ import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.rule.cancelOrDivide
+import net.akazakov.unitcast.parser.core.token.Token
 import java.math.BigDecimal
 
 /**
- * The word `per`, role `per`.
+ * The word `per`, role `per`. A slash means the same between two units at the beginning of the query.
  *
  * | Left | Right | Result |
  * |---|---|---|
@@ -46,8 +47,10 @@ public object PerRule : ContextRule {
 
     /** Two units of one dimension with nothing before them ask how many of the first are in the second. */
     private fun readFactor(scope: LiteralScope): List<LiteralMatch> = scope.unitNamesAt(scope.start).flatMap { shown ->
-        val word = scope.roleAt(shown.end, per)
-        word?.let { scope.unitsAt(it.end) }.orEmpty().mapNotNull { counted ->
+        val slash = (shown.end + 1)
+            .takeIf { scope.start == 0 && (scope.token(shown.end) as? Token.Symbol)?.text == "/" }
+        val index = scope.roleAt(shown.end, per)?.end ?: slash
+        index?.let(scope::unitsAt).orEmpty().mapNotNull { counted ->
             val span = scope.span(scope.start, counted.end)
             shown.toLiteral(counted) { target, unit -> convertOne(scope, unit, target, span) }
         }

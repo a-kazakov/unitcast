@@ -107,7 +107,7 @@ public class QueryParser(
     private fun contextOf(query: Query): RuleContext {
         val now = query.now.truncatedTo(ChronoUnit.SECONDS).atZone(query.zone)
         val here = language.zones.nameOf(query.zone)
-        val moments = MomentAlgebra(now, here, catalog.duration)
+        val moments = MomentAlgebra(now, here, catalog.clock)
         return RuleContext(now, here, Algebra(moments), moments, language)
     }
 }

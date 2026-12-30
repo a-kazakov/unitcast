@@ -29,6 +29,9 @@ internal class Family(
     fun columnOf(key: String?): Int = columns.indexOfFirst { column -> column.any { it.key == key } }
 }
 
+/** The keys of the units that people in this [region] start with, best first. */
+public fun startingUnits(region: String): List<String> = Families.startersOf(region)
+
 /** The data files of this module, read once. */
 internal object Families {
     private val defaultLimit = Fraction.of(10_000)
@@ -49,6 +52,12 @@ internal object Families {
 
     private val pairs: List<Pair<String, String>> =
         readLines("partners.txt").map { it.substringBefore(' ') to it.substringAfter(' ') }
+
+    private val starters: List<Pair<List<String>, List<String>>> =
+        readLines("starters.txt").map { line ->
+            val (regions, units) = line.split("|").map { side -> side.split(",").map { it.trim() } }
+            regions to units
+        }
 
     /** The currencies that stand for another one in a compound unit. */
     val money: List<Candidate> = all.first { family -> family.members.any { it.isCurrency } }.members
@@ -82,6 +91,9 @@ internal object Families {
             else -> null
         }
     }
+
+    fun startersOf(region: String): List<String> =
+        starters.first { (regions) -> region in regions || "*" in regions }.second
 
     // An absolute path, so that it survives when R8 renames the class.
     private fun readLines(name: String): List<String> =

@@ -7,6 +7,7 @@ import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.PostfixLevel
 import net.akazakov.unitcast.parser.core.rule.Trigger
+import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.isNumberPerUnit
@@ -21,17 +22,33 @@ internal class InfixReader(
 ) {
     private val tokens = state.tokens
     private val context = state.context
+    private val endings = Endings(state, units, parts)
 
     /** A way to continue a value: what may follow, and what the two mean together. */
-    private class Continuation(val rights: List<Candidate>, val combine: (Operand, Operand) -> Outcome?)
+    private class Continuation(
+        val rights: List<Candidate>,
+        val isWhole: Boolean = false,
+        val combine: (Operand, Operand) -> Outcome?,
+    )
 
     fun chains(level: Level, start: Int): List<Candidate> {
-        val table = operandTable()
+        val table = if (level == Level.Join) neighbourTable() else operandTable()
         source.expressions(level.tighter, start).forEach(table::add)
-        table.forEachByEnd { left ->
-            if (left.end < tokens.size) extend(level, start, left).forEach(table::add)
+        table.forEachEnd { lefts ->
+            val longer = lefts.filter { it.end < tokens.size }.flatMap { extend(level, start, it) }
+            withLateFallbacks(longer).forEach(table::add)
         }
         return table.toList()
+    }
+
+    /** All these candidates continue one text. A fallback goes behind every other meaning with the same end. */
+    private fun withLateFallbacks(candidates: List<Candidate>): List<Candidate> {
+        val ends = candidates.filter { it.value?.isFallback == false }.mapTo(HashSet()) { it.end }
+        return candidates.map {
+            val value = it.value
+            val isLate = value != null && value.isFallback && it.end in ends
+            if (isLate) good(it.end, value, it.evidence + Evidence.lastResort()) else it
+        }
     }
 
     private fun extend(level: Level, start: Int, left: Candidate): List<Candidate> {
@@ -41,12 +58,24 @@ internal class InfixReader(
             Level.Product -> dividedByUnits(start, left)
             else -> emptyList()
         }
-        return special + continuations(level, left.end).flatMap { next ->
-            next.rights.mapNotNull { right ->
-                state.budget.step()
-                state.combine(start, left, right, next.combine)
-            }
-        }
+        val (whole, others) = continuations(level, left.end).partition { it.isWhole }
+        // A left side with an error decides nothing.
+        val complete = whole.filter { left.error == null }.flatMap { combined(start, left, it.rights, it.combine) }
+        // Neither does a longer one that needs rarer readings than a shorter one.
+        val cost = complete.minOfOrNull { it.evidence.cost }
+        val end = complete.filter { it.evidence.cost == cost && !endings.isOpen(it) }.maxOfOrNull { it.end } ?: 0
+        return special + complete.filter { it.end >= end } +
+            others.flatMap { next -> combined(start, left, next.rights.filter { it.end >= end }, next.combine) }
+    }
+
+    private fun combined(
+        start: Int,
+        left: Candidate,
+        rights: List<Candidate>,
+        combine: (Operand, Operand) -> Outcome?,
+    ): List<Candidate> = rights.mapNotNull { right ->
+        state.budget.step()
+        state.combine(start, left, right, combine)
     }
 
     /** The whole value on the left for each one of the units after a slash. */
@@ -71,22 +100,28 @@ internal class InfixReader(
         }
         return signs + parts.infix[level].orEmpty().mapNotNull { part ->
             rightsOf(part, index)?.let { rights ->
-                Continuation(rights) { left, right -> part.combine(context, left, right) }
+                val complete = if (part.isWhole) rights.filter { it.error == null } else rights
+                Continuation(complete, part.isWhole) { left, right -> part.combine(context, left, right) }
             }
         }
     }
 
     /** The values on the right side of a [part], or `null` if its word does not stand at [index]. */
-    private fun rightsOf(part: InfixPart, index: Int): List<Candidate>? = when (val trigger = part.trigger) {
-        is Trigger.Word -> state.words.roleAt(index, trigger.role)?.let { source.expressions(part.right, it.end) }
+    private fun rightsOf(part: InfixPart, index: Int): List<Candidate>? {
+        val rights = when (val trigger = part.trigger) {
+            is Trigger.Word -> state.words.roleAt(index, trigger.role)?.let { source.expressions(part.right, it.end) }
 
-        // Two values without a word between them are only joined if both are complete.
-        Trigger.Adjacent -> if (startsNumber(index)) {
-            source.expressions(part.right, index).filter { it.error == null }
-        } else {
-            null
+            // Two values without a word between them are only joined if both are complete.
+            Trigger.Adjacent ->
+                if (startsNumber(index)) source.expressions(part.right, index).filter { it.error == null } else null
         }
+        return if (part.level == Level.Neighbour) rights?.filterNot { it.lacksUnit(rights) } else rights
     }
+
+    /** Whether this number is the beginning of a quantity among all [rights], so that it is not a plain one. */
+    private fun Candidate.lacksUnit(rights: List<Candidate>): Boolean = value?.type?.kind == ValueType.Kind.Number &&
+        !endings.converts(end) &&
+        rights.any { it.end > end && it.value?.type?.kind == ValueType.Kind.Quantity }
 
     private fun startsNumber(index: Int): Boolean = when (tokens[index]) {
         is Token.Number, is Token.VulgarFraction -> true

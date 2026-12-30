@@ -5,6 +5,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
+import net.akazakov.unitcast.converter.startingUnits
 import net.akazakov.unitcast.engine.Engine
 import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.UnitWord
@@ -52,7 +53,7 @@ class EngineCalculator(
             )
             val engine = engine.await()
             val response = engine.answer(request)
-            val known = (liked + defaultUnits(locale)).distinct()
+            val known = (liked + startingUnits(locale.country)).distinct()
             val words = wordsFor(locale, liked)
             val units = engine.unitsAfter(request, response, known) { key ->
                 words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()

@@ -27,13 +27,19 @@ import net.akazakov.unitcast.parser.core.tree.Timestamp
  * | `noon`, `midnight` | a time of day |
  * | `before-noon`, `after-noon` | after an hour from 1 to 12: a half of the day |
  * | `iso-separator`, `iso-utc` | the letters in `2027-01-31T10:00:00Z` |
+ * | `ordinal` | directly after the number of a day in a month |
+ * | `of` | between a day and its month |
+ * | `per` | after digits with a colon: they are a pace |
  * | `unix` | after a number, or as a target: seconds since the start of 1970 |
  *
- * Further forms: a month with a day and possibly a year, numbers in the order of the locale, and a day of the
- * week. A date without a year and a day of the week alone mean the next one, today included. A date and a
- * time, with or without a comma, are one moment. The name of a zone may follow a time, and it is a target.
+ * Further forms: a month with a day, in either order, and possibly a year, numbers in the order of the locale, and a
+ * day of the week. A date without a year and a day of the week alone mean the next one, today included. A date and a
+ * time, in either order, are one moment. The name of a zone may follow a time, and it is a target.
  *
  * Digits with a colon before a unit of duration are a quantity: `1:30` of it is one and a half.
+ *
+ * Without a unit they are a duration where a time of day has no meaning. Two numbers have the first two units of the
+ * clock, or the last two if the first number is no hour of a day or if a unit divides them, as in a pace.
  *
  * A date, a time or an offset that does not exist is an invalid number. It still covers the whole phrase, so
  * nothing after it is reported instead.
@@ -52,6 +58,9 @@ public object DateTimeRule : ContextRule {
     internal val afterNoon = WordRole("after-noon")
     internal val isoSeparator = WordRole("iso-separator")
     internal val isoUtc = WordRole("iso-utc")
+    internal val of = WordRole("of")
+    internal val ordinal = WordRole("ordinal")
+    internal val per = WordRole("per")
     private val unix = WordRole("unix")
 
     override val id: String = "date-time"
@@ -73,13 +82,16 @@ public object DateTimeRule : ContextRule {
                     afterNoon,
                     isoSeparator,
                     isoUtc,
+                    of,
+                    ordinal,
+                    per,
                 ),
             ) { scope -> DateTimeReader(scope).read() },
             PostfixPart(unix, PostfixLevel.Number) { _, operand, word ->
                 val node = Timestamp(operand.node, operand.node.span.union(word))
                 Outcome.Accepted(Operand(node, ValueType.Moment))
             },
-            TargetPart(setOf(unix), ::readTargets),
+            TargetPart(setOf(unix), read = ::readTargets),
         )
 
     private fun readTargets(scope: LiteralScope): List<TargetMatch> {

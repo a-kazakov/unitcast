@@ -27,6 +27,14 @@ class AdjacentTargetRuleTest {
     }
 
     @Test
+    fun `a unit after a number belongs to it even if that is an error`() {
+        assertFailures(
+            Reason.IncompatibleUnits,
+            "6 bloops/blorp at 2 bloops/1 blip" to "6 bloops/blorp at 2 bloops/1 blip",
+        )
+    }
+
+    @Test
     fun `a unit of another dimension is no target`() {
         assertFailures(
             Reason.Syntax,
@@ -40,5 +48,30 @@ class AdjacentTargetRuleTest {
     fun `a number has no unit to convert`() {
         assertMeanings("5 blips" to "5 blips")
         assertFailures(Reason.Syntax, "now blips" to "blips")
+    }
+
+    @Test
+    fun `every other target needs no word either`() {
+        assertMeanings(
+            "5 blips/zork zorks/blip" to "5 blips/zork → zorks/blip",
+            "noon home far away" to "Dudeka 29, 2026, 12:00 late home → far away",
+            "now unix" to "Dudeka 29, 2026, 9:36 late home → unix",
+            "255 base 16" to "255 → base 16",
+        )
+    }
+
+    @Test
+    fun `a word for hundredths belongs to the number before it`() {
+        assertMeanings(
+            "20% on 5" to "5 + 20% × 5",
+        )
+    }
+
+    @Test
+    fun `a percentage is no target without a word`() {
+        assertFailures(
+            Reason.IncompatibleUnits,
+            "20% on 5%" to "20% on 5%",
+        )
     }
 }

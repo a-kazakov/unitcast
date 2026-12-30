@@ -30,9 +30,9 @@ internal class UnitReader(
     fun unitsAt(start: Int): List<ScopeMatch<WrittenUnit>> =
         expressions.getOrPut(start) { withFollowingUnits(powersAt(start)) }
 
-    /** The units that are written directly before the number at the end of the match. */
+    /** The units that may be written before a number. Whether there is one is for the caller to see. */
     fun unitsBeforeNumber(start: Int): List<ScopeMatch<WrittenUnit>> = names.namesAt(start, isBeforeNumber = true)
-        .filter { tokens[it.end] is Token.Number }
+        .filter { it.end < tokens.size }
         .map { good(it.end, it.toUnit(exponent = 1), it.evidence) }
 
     /** The units after the slash at the token before [start]. Only the first of them divides the number. */
@@ -56,7 +56,7 @@ internal class UnitReader(
 
     /** Continues each of the [units] with the quotients and products that follow it. */
     fun withFollowingUnits(units: List<ScopeMatch<WrittenUnit>>): List<ScopeMatch<WrittenUnit>> {
-        val table = CandidateTable<WrittenUnit> { it.type }
+        val table = CandidateTable<WrittenUnit>({ it.type }, detail = { it.expression.standard })
         val finished = mutableListOf<ScopeMatch<WrittenUnit>>()
         units.forEach(table::add)
         table.forEachByEnd { unit ->
@@ -139,7 +139,7 @@ internal class UnitReader(
 }
 
 /** What stands between two units. */
-private class UnitJoins(private val state: SearchState, private val parts: List<UnitJoinPart>) {
+internal class UnitJoins(private val state: SearchState, private val parts: List<UnitJoinPart>) {
     class Join(
         val end: Int,
         /** 1 if the next unit is multiplied, -1 if it divides. */

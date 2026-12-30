@@ -23,9 +23,6 @@ public enum class Reason {
     /** The dimensions of the operands do not allow the operation. */
     IncompatibleUnits,
 
-    /** The value before a rate matches both sides of the rate. */
-    AmbiguousRate,
-
     /** The query is longer, deeper or more ambiguous than the parser accepts. */
     TooComplex,
 }
