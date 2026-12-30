@@ -43,6 +43,7 @@ internal enum class Page(val parent: Page?) {
     History(Main),
     Settings(Main),
     AddLanguage(Settings),
+    About(Settings),
 }
 
 /** Follows the [page], and the finger during a gesture that goes back from it. */

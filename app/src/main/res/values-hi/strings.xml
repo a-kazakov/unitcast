@@ -55,4 +55,13 @@
     <string name="move_down">नीचे ले जाएँ</string>
     <string name="exchange_rates">विनिमय दरें</string>
     <string name="version">वर्शन</string>
+
+    <string name="about">ऐप्लिकेशन के बारे में</string>
+    <string name="source_code">सोर्स कोड</string>
+    <string name="privacy_policy">निजता नीति</string>
+    <string name="licences">लाइसेंस</string>
+    <string name="data_and_libraries">डेटा और लाइब्रेरी</string>
+    <string name="places">जगहें</string>
+    <string name="names_of_units">इकाइयों और तारीखों के नाम</string>
+    <string name="libraries">लाइब्रेरी</string>
 </resources>

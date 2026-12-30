@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The background of tools/icon/icon.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="108"
+                android:endY="108"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#5B6CFF"
+                    android:offset="0" />
+                <item
+                    android:color="#3A2FE0"
+                    android:offset="0.55" />
+                <item
+                    android:color="#21107F"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="38"
+                android:centerY="24"
+                android:endColor="#00A8BAFF"
+                android:gradientRadius="60"
+                android:startColor="#BFA8BAFF"
+                android:type="radial" />
+        </aapt:attr>
+    </path>
+</vector>

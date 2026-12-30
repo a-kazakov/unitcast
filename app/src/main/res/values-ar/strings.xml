@@ -55,4 +55,13 @@
     <string name="move_down">تحريك لأسفل</string>
     <string name="exchange_rates">أسعار الصرف</string>
     <string name="version">الإصدار</string>
+
+    <string name="about">حول التطبيق</string>
+    <string name="source_code">الشفرة المصدرية</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="licences">التراخيص</string>
+    <string name="data_and_libraries">البيانات والمكتبات</string>
+    <string name="places">الأماكن</string>
+    <string name="names_of_units">أسماء الوحدات والتواريخ</string>
+    <string name="libraries">المكتبات</string>
 </resources>

@@ -138,6 +138,7 @@ internal fun UnitcastContent(
                 settings(),
                 actions.onLanguagesChange,
                 onAddLanguage = { page = Page.AddLanguage },
+                onAbout = { page = Page.About },
                 onBack = { page = Page.Main },
             )
 
@@ -151,6 +152,8 @@ internal fun UnitcastContent(
                     onBack = { page = Page.Settings },
                 )
             }
+
+            Page.About -> AboutScreen(onBack = { page = Page.Settings })
         }
     }
 }

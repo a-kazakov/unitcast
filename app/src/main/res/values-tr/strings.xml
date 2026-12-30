@@ -55,4 +55,13 @@
     <string name="move_down">Aşağı taşı</string>
     <string name="exchange_rates">Döviz kurları</string>
     <string name="version">Sürüm</string>
+
+    <string name="about">Uygulama hakkında</string>
+    <string name="source_code">Kaynak kodu</string>
+    <string name="privacy_policy">Gizlilik politikası</string>
+    <string name="licences">Lisanslar</string>
+    <string name="data_and_libraries">Veriler ve kitaplıklar</string>
+    <string name="places">Yerler</string>
+    <string name="names_of_units">Birim ve tarih adları</string>
+    <string name="libraries">Kitaplıklar</string>
 </resources>

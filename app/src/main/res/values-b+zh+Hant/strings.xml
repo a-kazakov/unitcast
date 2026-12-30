@@ -55,4 +55,13 @@
     <string name="move_down">下移</string>
     <string name="exchange_rates">匯率</string>
     <string name="version">版本</string>
+
+    <string name="about">關於</string>
+    <string name="source_code">原始碼</string>
+    <string name="privacy_policy">隱私權政策</string>
+    <string name="licences">授權</string>
+    <string name="data_and_libraries">資料和程式庫</string>
+    <string name="places">地名</string>
+    <string name="names_of_units">單位和日期名稱</string>
+    <string name="libraries">程式庫</string>
 </resources>

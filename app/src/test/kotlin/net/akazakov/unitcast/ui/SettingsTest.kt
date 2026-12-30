@@ -29,6 +29,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.util.Locale
 
@@ -98,6 +99,19 @@ class SettingsTest {
         rule.onNodeWithTag(Tags.SETTINGS_SCREEN).assertExists()
         rule.onNodeWithTag(Tags.SEARCH).assertDoesNotExist()
         assertTrue(chosen.isEmpty())
+    }
+
+    @Test
+    fun `the page about the app names its sources and opens their pages`() {
+        open("en")
+        rule.onNodeWithText("About").performClick()
+        rule.onNodeWithText("One-Line Calculator").assertExists()
+        rule.onNodeWithText("GeoNames, CC BY 4.0").assertExists()
+        rule.onNodeWithText("Privacy policy").performClick()
+        val opened = shadowOf(rule.activity).nextStartedActivity
+        assertEquals("https://github.com/a-kazakov/unitcast/blob/main/PRIVACY.md", opened.dataString)
+        back()
+        rule.onNodeWithTag(Tags.SETTINGS_SCREEN).assertExists()
     }
 
     @Test

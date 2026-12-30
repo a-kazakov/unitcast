@@ -9,6 +9,7 @@ internal object Tags {
     const val HISTORY = "history"
     const val HISTORY_SCREEN = "history screen"
     const val SETTINGS_SCREEN = "settings screen"
+    const val ABOUT_SCREEN = "about screen"
     const val LANGUAGE = "language"
     const val HANDLE = "handle"
     const val SEARCH = "search"

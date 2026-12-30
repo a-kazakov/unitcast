@@ -8,11 +8,14 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.time.LocalDate
 
-/** The free source of https://github.com/fawazahmed0/exchange-api and the fallback that it documents. */
+/**
+ * The two addresses of https://github.com/fawazahmed0/exchange-api. The second one keeps `@latest` for up to 12 hours,
+ * so it is only the fallback.
+ */
 internal val defaultRateSources: List<URI> =
     listOf(
-        URI("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json"),
         URI("https://latest.currency-api.pages.dev/v1/currencies/usd.min.json"),
+        URI("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json"),
     )
 
 private const val TIMEOUT_MILLISECONDS = 10_000

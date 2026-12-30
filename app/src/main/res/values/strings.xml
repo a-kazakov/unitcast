@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">unitcast</string>
+    <!-- Neither name is translated. The second one is short enough for the place under the icon. -->
+    <string name="app_name" translatable="false">One-Line Calculator</string>
+    <string name="launcher_name" translatable="false">One-Line</string>
     <!-- The code of the language of this file, for the parsed line and the answers. -->
     <string name="language">en</string>
     <string name="query">Query</string>
@@ -28,6 +30,22 @@
     <string name="move_down">Move down</string>
     <string name="exchange_rates">Exchange rates</string>
     <string name="version">Version</string>
+
+    <!-- The page about the app. -->
+    <string name="about">About</string>
+    <string name="source_code">Source code</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="licences">Licences</string>
+    <string name="data_and_libraries">Data and libraries</string>
+    <string name="places">Places</string>
+    <string name="names_of_units">Names of units and dates</string>
+    <string name="libraries">Libraries</string>
+    <!-- Below the texts of this page: names of works, their authors and licences. -->
+    <string name="source_code_licence" translatable="false">GitHub</string>
+    <string name="places_credit" translatable="false">GeoNames, CC BY 4.0</string>
+    <string name="names_of_units_credit" translatable="false">Unicode CLDR, Unicode License v3</string>
+    <string name="exchange_rates_credit" translatable="false">fawazahmed0/exchange-api, CC0 1.0</string>
+    <string name="libraries_credit" translatable="false">AndroidX and Kotlin, Apache License 2.0</string>
 
     <!-- Two lines: the date has a line of its own. -->
     <string name="rates_of">Rates of\n%1$s</string>
