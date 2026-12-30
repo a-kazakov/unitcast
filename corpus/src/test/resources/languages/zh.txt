@@ -41,3 +41,9 @@
 5元每公斤 | 5 CNY/kilogram
 100公里每小时等于多少米每秒 | 100 kilometers/hour → meters/second
 100元每公斤换成美元每磅 | 100 CNY/kilogram → USD/pound
+16的平方根 | sqrt(16)
+根号2 | sqrt(2)
+100马力等于多少千瓦 | 100 metric horsepower → kilowatts
+每小时六十公里 | 60 kilometers/hour
+每人100元 | 100 CNY/person
+西雅图现在几点 | December 30, 2026, 19:00 Berlin → Seattle

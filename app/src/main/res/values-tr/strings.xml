@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">tr</string>
+
+    <string name="query">Sorgu</string>
+    <string name="query_hint">Hesapla veya çevir</string>
+    <string name="clear">Sil</string>
+    <string name="copy">Kopyala</string>
+    <string name="copied">Kopyalandı</string>
+    <string name="history">Geçmiş</string>
+    <string name="no_history">Sorguların burada görünecek</string>
+    <string name="back">Geri</string>
+    <string name="clear_history">Temizle</string>
+    <string name="history_cleared">Geçmiş temizlendi</string>
+    <string name="undo">Geri al</string>
+    <string name="use_again">Tekrar kullan</string>
+    <string name="rates_of">Kur tarihi\n%1$s</string>
+    <string name="unix_time">Unix zamanı</string>
+
+    <string name="how_it_works">Hesaplamak veya çevirmek istediğini günlük kelimelerle yaz.</string>
+    <string name="try_this">Örneğin:</string>
+    <string-array name="examples">
+        <item>20 dolar kaç euro</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>80 TL\'den %20 indirim</item>
+        <item>(20 euro + 10 dolar) / 3</item>
+        <item>180 derece kaç fahrenheit</item>
+        <item>sin(30 derece)</item>
+        <item>Tokyo saatiyle 15:00</item>
+        <item>pi * (5 cm)^2</item>
+        <item>200 TL/saat * 90 dakika</item>
+        <item>5 mili km\'ye çevir</item>
+    </string-array>
+
+    <string name="unfinished">Sorgu tamamlanmadı</string>
+    <string name="unknown_word">Bilinmeyen kelime</string>
+    <string name="invalid_number">Geçerli bir sayı veya tarih değil</string>
+    <string name="missing_operator">Burada bir işlem işareti eksik</string>
+    <string name="syntax">Bu buraya uymuyor</string>
+    <string name="incompatible_units">Bu birimler birlikte kullanılamaz</string>
+    <string name="too_complex">Sorgu çok uzun</string>
+    <string name="undefined">Tanımsız</string>
+    <string name="out_of_domain">Bu değer için sonuç yok</string>
+    <string name="too_large">Sayı çok büyük</string>
+    <string name="missing_rate">Bu para birimi için döviz kuru yok</string>
+</resources>

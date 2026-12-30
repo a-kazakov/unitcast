@@ -40,3 +40,5 @@ le 14 juillet 2027 | July 14, 2027
 10 cm / pi | 10 centimeters ÷ pi
 100 l/pi en l/cm | 100 liters/foot → liters/centimeter
 10 cm/(pi) | 10 centimeters ÷ pi
+racine carrée de 2 | sqrt(2)
+20 centigrades en fahrenheit | 20 degrees Celsius → degrees Fahrenheit

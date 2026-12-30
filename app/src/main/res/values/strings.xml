@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">unitcast</string>
+    <string name="app_name" translatable="false">unitcast</string>
+    <!-- The code of the language of this file, for the parsed line and the answers. -->
+    <string name="language">en</string>
     <string name="query">Query</string>
     <string name="query_hint">Calculate or convert</string>
     <string name="clear">Clear</string>
@@ -20,7 +22,7 @@
     <!-- What an empty field shows: this sentence and, below the second text, the queries. -->
     <string name="how_it_works">Type a calculation or a conversion in plain words.</string>
     <string name="try_this">Try this:</string>
-    <!-- The most useful first. A test calculates every query. -->
+    <!-- The most useful first. A test calculates every query, so a translation has to be a query in its language. -->
     <string-array name="examples">
         <item>20 usd in eur</item>
         <item>sqrt(3^2 + 4^2)</item>

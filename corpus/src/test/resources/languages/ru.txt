@@ -34,4 +34,8 @@ sin(30 градусов) | sin(30 degrees)
 через неделю | December 30, 2026 + 1 week
 через час | December 30, 2026, 19:00 Berlin + 1 hour
 час назад | December 30, 2026, 19:00 Berlin − 1 hour
+10 квадратных метров в кв футах | 10 meters^2 → feet^2
+sin(30 град) | sin(30 degrees)
+500 Р в долларах | 500 RUB → USD
+36,6 градусов в фаренгейтах | 36,6 degrees Celsius → degrees Fahrenheit
 5kk рублей | 5 000 000 RUB

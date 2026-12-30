@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">es</string>
+
+    <string name="query">Consulta</string>
+    <string name="query_hint">Calcular o convertir</string>
+    <string name="clear">Borrar</string>
+    <string name="copy">Copiar</string>
+    <string name="copied">Copiado</string>
+    <string name="history">Historial</string>
+    <string name="no_history">Aquí aparecerán tus consultas</string>
+    <string name="back">Atrás</string>
+    <string name="clear_history">Borrar</string>
+    <string name="history_cleared">Historial borrado</string>
+    <string name="undo">Deshacer</string>
+    <string name="use_again">Usar de nuevo</string>
+    <string name="rates_of">Cambio del\n%1$s</string>
+    <string name="unix_time">Hora Unix</string>
+
+    <string name="how_it_works">Escribe un cálculo o una conversión con palabras sencillas.</string>
+    <string name="try_this">Por ejemplo:</string>
+    <string-array name="examples">
+        <item>20 dólares en euros</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>20% de descuento en 80</item>
+        <item>(20 euros + 10 dólares) / 3</item>
+        <item>350 grados fahrenheit a centígrados</item>
+        <item>sin(30 grados)</item>
+        <item>15:00 hora de Tokio</item>
+        <item>pi * (5 cm)^2</item>
+        <item>15 €/h * 90 min</item>
+        <item>cuántos km son 5 millas</item>
+    </string-array>
+
+    <string name="unfinished">La consulta no está terminada</string>
+    <string name="unknown_word">Palabra desconocida</string>
+    <string name="invalid_number">No es un número ni una fecha válida</string>
+    <string name="missing_operator">Aquí falta un signo de operación</string>
+    <string name="syntax">Esto no encaja aquí</string>
+    <string name="incompatible_units">Estas unidades no se pueden combinar</string>
+    <string name="too_complex">La consulta es demasiado larga</string>
+    <string name="undefined">No definido</string>
+    <string name="out_of_domain">No hay resultado para este valor</string>
+    <string name="too_large">El número es demasiado grande</string>
+    <string name="missing_rate">No hay tipo de cambio para esta moneda</string>
+</resources>

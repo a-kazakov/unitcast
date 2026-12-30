@@ -1,4 +1,6 @@
 # French names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*EUR-cent|cent,cents
 decade|one=décennie;décennies||
 # Answers do not write `pi`, which is the constant after a number.
 foot|one=pied;pieds|one=pied;pieds|pi
@@ -49,7 +51,7 @@ diopter|one=dioptrie;dioptries|dpt|
 +day|j,jour,jours
 +month|mois
 +year|an,ans,année,années
-+celsius|degré Celsius,degrés Celsius,Celsius,degrés C,degré,degrés
++celsius|degré Celsius,degrés Celsius,Celsius,degrés C,degré,degrés,degré centigrade,degrés centigrades,centigrade,centigrades
 +fahrenheit|degré Fahrenheit,degrés Fahrenheit,Fahrenheit,degrés F,degré,degrés
 +oil-barrel|baril,barils
 +tablespoon|cs,c. à s.,cuillère à soupe,cuillères à soupe

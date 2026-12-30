@@ -58,7 +58,7 @@ internal class TinyLanguage(override val roles: List<RoleWord> = emptyList()) : 
             percent = "%",
             timestamp = "stamp",
             numberBase = "base",
-            arrow = "→",
+            moment = { date, time -> "$date, $time" },
         )
 }
 

@@ -116,7 +116,7 @@ internal object InventedLanguage : LanguagePack {
             percent = "%",
             timestamp = "unix",
             numberBase = "base",
-            arrow = "→",
+            moment = { date, time -> "$date, $time" },
         )
 }
 

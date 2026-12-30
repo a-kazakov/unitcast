@@ -23,6 +23,9 @@ internal sealed interface WordUse {
 
     class Function(val name: FunctionName) : WordUse
 
+    /** The name of a function that stands after its argument. */
+    class FunctionSuffix(val name: FunctionName) : WordUse
+
     class Mathematical(val constant: Constant) : WordUse
 
     class Number(val word: NumberWord) : WordUse
@@ -46,7 +49,9 @@ internal fun wordUses(language: LanguagePack): Map<String, List<KnownPhrase>> {
         language.operators.map { it.phrase to WordUse.Operator(it.operator) } +
             language.powerSuffixes.map { it.phrase to WordUse.PowerSuffix(it.exponent) } +
             language.powerPrefixes.map { it.phrase to WordUse.PowerPrefix(it.exponent) } +
-            language.functions.map { it.phrase to WordUse.Function(it) } +
+            language.functions.map {
+                it.phrase to if (it.isAfter) WordUse.FunctionSuffix(it) else WordUse.Function(it)
+            } +
             language.constants.map { it.phrase to WordUse.Mathematical(it.constant) }
     val calendar =
         language.calendar.months.map { it.key to WordUse.Month(it.value) } +

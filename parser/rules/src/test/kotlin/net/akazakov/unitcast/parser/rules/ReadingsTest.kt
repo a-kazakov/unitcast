@@ -38,6 +38,16 @@ class ReadingsTest {
     }
 
     @Test
+    fun `a word for a quotient and a conversion makes the usual quotient`() {
+        assertMeanings(
+            "3 zorks for 2 FRB wo zork wo drecks" to "3 zorks × 2 FRB/zork → drecks",
+            "3 glims for 2 FRB wo glim wo drecks" to "3 glims × 2 FRB/glim → drecks",
+            "3 zorks for 2 blips wo zork wo bloops" to "3 zorks × 2 blips/zork → bloops",
+            "3 blips for 2 zorks wo blips wo zorkling" to "3 blips ÷ 2 zorks → blips/zorkling",
+        )
+    }
+
+    @Test
     fun `a point on a scale has no multiples, so another reading is taken`() {
         assertMeanings(
             "8 swig" to "8 swelters",

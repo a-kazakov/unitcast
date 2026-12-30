@@ -138,6 +138,14 @@ public class QueryParser(
         val here = language.zones.nameOf(query.zone)
         val moments = MomentAlgebra(now, here, catalog.clock)
         val algebra = Algebra(moments, angles)
-        return RuleContext(now, here, algebra, moments, FunctionCalls(algebra, angles), language)
+        return RuleContext(
+            now,
+            here,
+            algebra,
+            moments,
+            FunctionCalls(algebra, angles),
+            language,
+            catalog.usualDenominators,
+        )
     }
 }

@@ -80,3 +80,20 @@ number 1000: bin
 number 1000000: milyon, mn
 number 1000000000: milyar, mr, mlr
 number 1000000000000: trilyon, trn
+# --- functions; the international names are always known
+function sqrt: karekök, kök
+function cbrt: küpkök, küp kök
+function sin: sinüs
+function cos: kosinüs
+function tan: tanjant
+function ln: doğal logaritma
+function log: logaritma
+function abs: mutlak değer
+function average: ortalama
+function sum: toplam
+function min: en küçük, minimum
+function max: en büyük, maksimum
+function factorial: faktöriyel
+function-after sqrt: karekökü, kare kökü, karekök
+function-after cbrt: küpkökü, küp kökü
+function-after factorial: faktöriyeli, faktöriyel

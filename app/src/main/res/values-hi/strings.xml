@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">hi</string>
+
+    <string name="query">इनपुट</string>
+    <string name="query_hint">हिसाब करें या बदलें</string>
+    <string name="clear">मिटाएँ</string>
+    <string name="copy">कॉपी करें</string>
+    <string name="copied">कॉपी हो गया</string>
+    <string name="history">इतिहास</string>
+    <string name="no_history">आपके हिसाब यहाँ दिखेंगे</string>
+    <string name="back">वापस</string>
+    <string name="clear_history">मिटाएँ</string>
+    <string name="history_cleared">इतिहास मिटा दिया गया</string>
+    <string name="undo">वापस लाएँ</string>
+    <string name="use_again">फिर से इस्तेमाल करें</string>
+    <string name="rates_of">दरें\n%1$s</string>
+    <string name="unix_time">यूनिक्स समय</string>
+
+    <string name="how_it_works">जो हिसाब करना या बदलना है, उसे आम शब्दों में लिखें।</string>
+    <string name="try_this">जैसे:</string>
+    <string-array name="examples">
+        <item>20 डॉलर को रुपये में</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>500 पर 20% छूट</item>
+        <item>(20 यूरो + 10 डॉलर) / 3</item>
+        <item>5 फुट 3 इंच सेमी में</item>
+        <item>sin(30 डिग्री)</item>
+        <item>शाम 5 बजे टोक्यो</item>
+        <item>pi * (5 सेमी)^2</item>
+        <item>500 रुपये/घंटा * 90 मिनट</item>
+        <item>5 मील में कितने किलोमीटर</item>
+    </string-array>
+
+    <string name="unfinished">इनपुट अधूरा है</string>
+    <string name="unknown_word">अनजान शब्द</string>
+    <string name="invalid_number">यह सही संख्या या तारीख नहीं है</string>
+    <string name="missing_operator">यहाँ जोड़, घटा जैसा चिह्न चाहिए</string>
+    <string name="syntax">यह यहाँ ठीक नहीं बैठता</string>
+    <string name="incompatible_units">ये इकाइयाँ एक साथ नहीं आ सकतीं</string>
+    <string name="too_complex">इनपुट बहुत लंबा है</string>
+    <string name="undefined">अपरिभाषित</string>
+    <string name="out_of_domain">इस मान के लिए कोई नतीजा नहीं है</string>
+    <string name="too_large">संख्या बहुत बड़ी है</string>
+    <string name="missing_rate">इस मुद्रा की विनिमय दर नहीं है</string>
+</resources>

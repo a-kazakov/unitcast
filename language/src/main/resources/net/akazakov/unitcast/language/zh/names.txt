@@ -1,4 +1,6 @@
 # Chinese names in both scripts that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*metric-horsepower|马力,馬力,匹
 degree|度角||度,角度
 &week:周,day:天,hour:小时,minute:分,second:秒|joined
 *kilometer|公里
@@ -93,7 +95,10 @@ atmosphere|标准大气压|atm|標準大氣壓,大气压,大氣壓,个大气压,
 >/second|<每秒
 >/week|<每周,<每星期
 >/month|<每个月,<每個月
->/kilogram|<每公斤
+>/kilogram|<每公斤,<每千克
+>/person|<每人,<每个人,<每個人,<人均
+>/day|<每天,<每日
+>/liter|<每升
 =USD||美金,美元,刀,美刀,美圆,美圓
 =EUR||欧,歐
 =JPY||日币,日幣,日元,日圆,円

@@ -10,6 +10,10 @@ import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import kotlin.math.abs
 
+/** The sign of a conversion. It points to the end of the line, also if this is on the left. */
+internal const val ARROW = '\u2192'
+private const val ARROW_LEFT = '\u2190'
+
 /** The characters of a formula and where they come from. */
 internal class FormulaText(
     private val names: UnitNames,
@@ -19,7 +23,10 @@ internal class FormulaText(
     private val text = StringBuilder()
     private val segments = mutableListOf<Segment>()
 
-    fun finish(): ParsedLine = ParsedLine(text.toString(), segments)
+    fun finish(): ParsedLine {
+        val isRightToLeft = text.any { Character.getDirectionality(it) in rightToLeft }
+        return ParsedLine(if (isRightToLeft) text.toString().replace(ARROW, ARROW_LEFT) else text.toString(), segments)
+    }
 
     fun append(printed: String) {
         text.append(printed)
@@ -65,6 +72,7 @@ internal class FormulaText(
     }
 
     private companion object {
+        val rightToLeft = setOf(Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC)
         val point = Regex("""(?<=\d)\.(?=\d)""")
     }
 

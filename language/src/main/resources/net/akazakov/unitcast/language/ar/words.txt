@@ -1,5 +1,5 @@
 # The Arabic words. The header of ../common/words.txt explains the lines.
-arrow: ←
+moment: {date}، {time}
 silent: واحد, واحدة, خصم, تخفيض, هو, هي, كم, كم يساوي, كم تساوي, تحويل, حول, ما هو, ما هي, هل, تقريبا, ال_
 # --- words of rules
 per: لكل, في, كل, بال_, لل_
@@ -82,3 +82,20 @@ number 1000: ألف, آلاف, الف, الاف, ألفا
 number 1000000: مليون, ملايين, مليونا
 number 1000000000: مليار, مليارات, بليون
 number 1000000000000: تريليون, ترليون, تريليونات
+# --- functions; the international names are always known
+function sqrt: الجذر التربيعي للعدد, الجذر التربيعي لـ, الجذر التربيعي ل, الجذر التربيعي, جذر تربيعي, جذر العدد, جذر
+function cbrt: الجذر التكعيبي للعدد, الجذر التكعيبي لـ, الجذر التكعيبي ل, الجذر التكعيبي, جذر تكعيبي
+function sin: جيب, جا
+function cos: جيب التمام, جيب تمام, جتا
+function tan: ظل, ظا
+function ln: اللوغاريتم الطبيعي, لوغاريتم طبيعي
+function log: لوغاريتم, اللوغاريتم
+function abs: القيمة المطلقة
+function average: متوسط, المتوسط
+function sum: مجموع, المجموع
+function min: أصغر, الحد الأدنى
+function max: أكبر, الحد الأقصى
+function factorial: مضروب العدد, مضروب
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: مضروب

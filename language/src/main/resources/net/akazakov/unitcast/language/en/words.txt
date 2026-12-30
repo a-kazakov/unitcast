@@ -77,3 +77,20 @@ letters-alone 3: k
 letters 6: m, mm, mn, mln, mil
 letters 9: b, bn, bln
 letters 12: t, tn, trn
+# --- functions; the international names are always known
+function sqrt: square root of, square root, sqrt of, root of
+function cbrt: cube root of, cube root, cubic root of, cubic root
+function sin: sine of, sine
+function cos: cosine of, cosine
+function tan: tangent of, tangent
+function ln: natural logarithm of, natural logarithm, natural log of, natural log
+function log: logarithm of, logarithm, log of
+function abs: absolute value of, absolute value
+function average: average of, mean of
+function sum: sum of
+function min: minimum of
+function max: maximum of
+function factorial: factorial of
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: factorial

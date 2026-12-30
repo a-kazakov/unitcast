@@ -32,3 +32,7 @@ wie spät ist es in Tokio | December 30, 2026, 19:00 Berlin → Tokyo
 180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
 um drei Uhr | December 30, 2026, 3:00 Berlin
 2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2
+Wurzel aus 16 | sqrt(16)
+Sinus von 30 Grad | sin(30 degrees)
+30 ct in Dollar | 30 euro cents → USD
+500 J in kcal | 500 joules → kilocalories

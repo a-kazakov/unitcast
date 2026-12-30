@@ -30,6 +30,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
+import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.UnitWord
 import net.akazakov.unitcast.ui.theme.UnitcastTheme
 import org.junit.Assert.assertEquals
@@ -51,9 +52,10 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         dark: Boolean = false,
         actions: ScreenActions = ScreenActions(),
         units: List<UnitWord> = unitsAt(result?.text.orEmpty()),
+        history: List<HistoryEntry> = earlier,
     ) {
         this.keyboard = keyboard
-        state = ScreenState(result, history = earlier, units = units)
+        state = ScreenState(result, history = history, units = units)
         field = TextFieldState(result?.text.orEmpty())
         rule.setContent {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {

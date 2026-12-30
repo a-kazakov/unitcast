@@ -27,7 +27,7 @@ class EnglishLanguageTest {
             listOf(
                 english.roles.map { "${it.role.id}: ${it.phrase}" },
                 english.operators.map { it.phrase },
-                english.functions.map { it.phrase },
+                english.functions.map { it.phrase to it.isAfter },
                 english.numberWords.map { it.text },
                 english.numberSuffixes.map { it.text },
             )

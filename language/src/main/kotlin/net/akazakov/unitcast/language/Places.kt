@@ -88,7 +88,11 @@ internal object Places {
     private const val OFFERED = "+"
 }
 
-private val marks = Regex("""\p{M}+""")
+/**
+ * Accents and characters that only join letters, but not the vowels of the scripts of South and Southeast Asia and the
+ * voice marks of kana, which make another letter.
+ */
+private val marks = Regex("""(?![\u0900-\u1cff\u3099\u309a])[\p{M}\u200c\u200d]""")
 private val apostrophes = Regex("""\.|['’‘ʻ`](?=[\p{L}-])""")
 
 /** Only between words: at the end of a name, a hyphen is a minus and a comma separates arguments. */

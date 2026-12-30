@@ -82,3 +82,20 @@ number 1000: tausend, Tsd, Tsd.
 number 1000000: Million, Millionen, Mio, Mio.
 number 1000000000: Milliarde, Milliarden, Mrd, Mrd.
 number 1000000000000: Billion, Billionen, Bio.
+# --- functions; the international names are always known
+function sqrt: Wurzel aus, Quadratwurzel aus, Quadratwurzel von, Quadratwurzel, Wurzel von, Wurzel
+function cbrt: Kubikwurzel aus, Kubikwurzel von, Kubikwurzel, dritte Wurzel aus
+function sin: Sinus von, Sinus
+function cos: Kosinus von, Kosinus, Cosinus von, Cosinus
+function tan: Tangens von, Tangens
+function ln: natürlicher Logarithmus von, natürlicher Logarithmus
+function log: Logarithmus von, Logarithmus
+function abs: Betrag von, Betrag
+function average: Durchschnitt von, Durchschnitt, Mittelwert von, Mittelwert
+function sum: Summe von, Summe
+function min: Minimum von
+function max: Maximum von
+function factorial: Fakultät von, Fakultät
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: Fakultät

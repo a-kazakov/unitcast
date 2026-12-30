@@ -22,7 +22,7 @@
 ١٬٢٣٤٫٥٦ يورو بالدولار | 1234.56 EUR → USD
 الوقت في طوكيو | December 30, 2026, 7:00 pm Berlin → Tokyo
 يوم الاثنين القادم | January 4, 2027
-100 حصان بالكيلوواط | 100 horsepower → kilowatts
+100 حصان بالكيلوواط | 100 metric horsepower → kilowatts
 5 كيلو بالباوند | 5 kilograms → pounds
 3 أكواب بالمل | 3 US cups → milliliters
 بعد يومين | December 30, 2026 + 2 days
@@ -38,5 +38,9 @@
 8 ساعات في اليوم لمدة 5 أيام | 8 hours/day × 5 days
 100 ريال في الساعة | 100 SAR/hour
 100 ريال في اليوم بالدولار | 100 SAR/day → USD/day
+جذر 16 | sqrt(16)
+5 أطنان بالكيلو | 5 metric tons → kilograms
+الوقت في سياتل | December 30, 2026, 7:00 pm Berlin → Seattle
+100 ريال للكيلو | 100 SAR/kilogram
 100 كيلو في الساعة | 100 kilometers/hour
 500 غرام ب10 دولار للكيلو | 500 grams × 10 USD/kilogram

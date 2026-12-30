@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.rule
 
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.language.LanguagePack
 import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.tree.NamedZone
@@ -158,4 +159,5 @@ public class RuleContext internal constructor(
     public val moments: MomentAlgebra,
     public val functions: FunctionCalls,
     public val language: LanguagePack,
+    internal val usualDenominators: Set<Dimension>,
 )

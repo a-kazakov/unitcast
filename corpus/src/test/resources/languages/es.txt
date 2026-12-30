@@ -30,3 +30,7 @@ el próximo lunes | January 4, 2027
 100 entre 4 | 100 ÷ 4
 350 grados fahrenheit a centígrados | 350 degrees Fahrenheit → degrees Celsius
 a las tres de la tarde | December 30, 2026, 15:00 Berlin
+raíz de 16 | sqrt(16)
+raíz cúbica de 27 | cbrt(27)
+500 gr en kg | 500 grams → kilograms
+15:00 en Sevilla | December 30, 2026, 15:00 Berlin → Seville

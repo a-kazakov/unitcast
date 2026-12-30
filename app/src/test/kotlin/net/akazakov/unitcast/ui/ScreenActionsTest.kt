@@ -261,7 +261,7 @@ class ScreenActionsTest {
         rule.setContent { UnitcastTheme { HistoryScreen(entries, {}, { {} }, {}) } }
         listOf(query, date).forEach { text ->
             val layouts = mutableListOf<TextLayoutResult>()
-            rule.onNodeWithText(text, useUnmergedTree = true)
+            rule.onNodeWithText(ShownText(text).text, useUnmergedTree = true)
                 .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
             assertFalse(text, layouts.single().isLineEllipsized(0))
         }

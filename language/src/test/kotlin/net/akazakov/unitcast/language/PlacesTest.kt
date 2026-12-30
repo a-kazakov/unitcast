@@ -31,6 +31,20 @@ class PlacesTest {
     }
 
     @Test
+    fun `every name in another language means the place that it was written for`() {
+        val changed = languageCodes.flatMap { code ->
+            val places = Language(code).places
+            LanguageFiles(code).lines("places.txt").map { it.split('|') }.flatMap { names ->
+                val clock = clockOf(names[0])
+                names.drop(1).filter { clock != null && clockOf(places.englishNameOf(it).orEmpty()) != clock }
+                    .map { "$code: $it, ${names[0]}" }
+            }
+        }
+
+        assertEquals(emptyList<String>(), changed)
+    }
+
+    @Test
     fun `no place has the name of a word of the language`() {
         val words = with(LanguageSet(listOf("en"), shown = "en")) {
             roles.map { it.phrase } + operators.map { it.phrase } + functions.map { it.phrase } +
@@ -66,6 +80,8 @@ class PlacesTest {
     }
 
     private fun find(phrase: String): Places.Meaning? = Places.find(phrase).firstOrNull()
+
+    private fun clockOf(name: String) = WorldZones.meaningsOf(name).firstOrNull()?.let { clockOf(it.id) }
 
     /** What the zone shows in winter and in summer; many zones only differ in the past. */
     private fun clockOf(zone: ZoneId) = listOf("2027-01-01T00:00:00Z", "2027-07-01T00:00:00Z").map {

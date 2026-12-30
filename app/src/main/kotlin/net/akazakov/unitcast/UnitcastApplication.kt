@@ -45,6 +45,7 @@ class Services(application: Application) {
     val rates: Rates = StoredRates(RatesStore(application.noBackupFilesDir.resolve("rates.json")))
     val calculator: Calculator = EngineCalculator(
         scope,
+        shownLanguage = { application.getString(R.string.language) },
         rates::current,
         is24Hour = { DateFormat.is24HourFormat(application) },
         favourites = { userData.favourites.first() },

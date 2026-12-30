@@ -19,8 +19,17 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
-private val engine = Engine()
+private val engines = ConcurrentHashMap<String, Engine>()
+
+/** How numbers and dates are written where people speak the languages of the tests. */
+private fun localeOf(language: String, is24Hour: Boolean) = when (language) {
+    "en" -> LocaleData("US", '.', ',', DateOrder.MonthFirst, is24Hour)
+    "ar", "hi" -> LocaleData("EG", '.', ',', DateOrder.DayFirst, is24Hour)
+    "ja" -> LocaleData("JP", '.', ',', DateOrder.YearFirst, is24Hour)
+    else -> LocaleData("DE", ',', '.', DateOrder.DayFirst, is24Hour)
+}
 
 /** The date of [calculated] in California, where the user is. In UTC it is already the next one. */
 internal val today: LocalDate = LocalDate.of(2026, 12, 29)
@@ -33,9 +42,12 @@ private val ratesOfTheDay = ExchangeRates(
         "CNY" to "7.3001",
         "EUR" to "0.93757",
         "GBP" to "0.79754",
+        "INR" to "89.87",
         "JPY" to "155.73",
         "MYR" to "4.0615",
         "RUB" to "91.03",
+        "SAR" to "3.75",
+        "TRY" to "42.93",
     ).mapValues { it.value.toBigDecimal() },
 )
 
@@ -43,17 +55,22 @@ private val ratesOfTheDay = ExchangeRates(
 internal fun usesOf(vararg units: String): Map<String, Double> =
     units.withIndex().associate { (index, unit) -> unit to (units.size - index).toDouble() }
 
-/** What the real engine says about [text] on December 29, 2026, 9:36 pm Pacific, to a user with [favourites]. */
+/**
+ * What the real engine says about [text] on December 29, 2026, 9:36 pm Pacific, to a user with [favourites] who speaks
+ * [language].
+ */
 internal fun calculated(
     text: String,
     picks: List<PickedReading> = emptyList(),
     favourites: Map<String, Double> = emptyMap(),
     ratesDate: LocalDate = today,
     is24Hour: Boolean = false,
+    language: String = "en",
 ): Calculation {
+    val engine = engines.getOrPut(language) { Engine(listOf(language)) }
     val request = Request(
         text = text,
-        locale = LocaleData("US", '.', ',', DateOrder.MonthFirst, is24Hour),
+        locale = localeOf(language, is24Hour),
         now = Instant.parse("2026-12-30T05:36:00Z"),
         zone = ZoneId.of("America/Los_Angeles"),
         rates = ratesOfTheDay,
@@ -65,11 +82,21 @@ internal fun calculated(
     return Calculation(response, ratesDate, today, units)
 }
 
-internal fun unitsAt(text: String, favourites: Map<String, Double> = emptyMap()): List<UnitWord> =
-    calculated(text, favourites = favourites).units.orEmpty()
+internal fun unitsAt(
+    text: String,
+    favourites: Map<String, Double> = emptyMap(),
+    language: String = "en",
+): List<UnitWord> = calculated(text, favourites = favourites, language = language).units.orEmpty()
 
-internal fun result(text: String, ratesDate: LocalDate = today, is24Hour: Boolean = false): Result =
-    (outcomeOf(text, calculated(text, ratesDate = ratesDate, is24Hour = is24Hour)) as Outcome.Success).result
+internal fun result(
+    text: String,
+    ratesDate: LocalDate = today,
+    is24Hour: Boolean = false,
+    language: String = "en",
+): Result {
+    val calculation = calculated(text, ratesDate = ratesDate, is24Hour = is24Hour, language = language)
+    return (outcomeOf(text, calculation) as Outcome.Success).result
+}
 
 internal fun quantity(number: String, unit: String, key: String? = unit) =
     ShownAnswer(ShownAnswer.Kind.Quantity, number, unit, key)

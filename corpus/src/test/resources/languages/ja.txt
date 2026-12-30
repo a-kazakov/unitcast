@@ -33,3 +33,8 @@
 5000円の30%引き | (100 − 30)% × 5000 JPY
 100円の20%オフ | (100 − 20)% × 100 JPY
 1.5リットルは何ミリリットル | 1.5 liters → milliliters
+16の平方根 | sqrt(16)
+ルート2 | sqrt(2)
+100馬力をkWに | 100 metric horsepower → kilowatts
+シアトルの時間 | December 30, 2026, 19:00 Berlin → Seattle
+トゥルクの時間 | December 30, 2026, 19:00 Berlin → Turku

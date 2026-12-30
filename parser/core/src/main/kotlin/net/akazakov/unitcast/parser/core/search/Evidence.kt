@@ -70,6 +70,12 @@ internal enum class Likelihood(val cost: Int) {
     /** A rate after a word that usually stands before an amount. It only decides between equal ones. */
     RateForAmount(50),
 
+    /**
+     * A quotient that is usually written the other way round. Rather an amount is multiplied by a rate, and only the
+     * product is converted.
+     */
+    UnusualQuotient(60),
+
     /** A conversion that only says what to write above the line of a rate. */
     PartialConversion(1000),
 

@@ -2,6 +2,7 @@ package net.akazakov.unitcast.language
 
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
+import net.akazakov.unitcast.parser.core.language.FunctionName
 import net.akazakov.unitcast.parser.core.language.NumberSuffix
 import net.akazakov.unitcast.parser.core.language.NumberWord
 import net.akazakov.unitcast.parser.core.language.NumberWordKind
@@ -39,6 +40,8 @@ internal class Language(val code: String) {
     }
     val operators: List<OperatorWord> =
         operatorKeys.flatMap { (key, operator) -> words.map(key) { phrase, _ -> OperatorWord(phrase, operator) } }
+    val functions: List<FunctionName> = functionsOf("function", isAfter = false) +
+        functionsOf("function-after", isAfter = true)
     val powerSuffixes: List<PowerWord> = powersOf("exponent-after")
     val powerPrefixes: List<PowerWord> = powersOf("exponent-before")
     val numberWords: List<NumberWord> = words.map("number") { phrase, entry ->
@@ -76,6 +79,12 @@ internal class Language(val code: String) {
         )
     }
 
+    /** The words mean the same as the international name after the key. */
+    private fun functionsOf(key: String, isAfter: Boolean) = words.map(key) { phrase, entry ->
+        val known = functionNames.first { it.phrase == entry.argument }
+        FunctionName(phrase, known.function, known.lastArgument, isAfter = isAfter)
+    }
+
     private fun powersOf(key: String) = words.map(key) { phrase, entry ->
         PowerWord(phrase, checkNotNull(entry.number))
     }
@@ -100,8 +109,9 @@ internal class Language(val code: String) {
 
         /** Lines that name no role. */
         val otherKeys = operatorKeys.keys +
+            setOf("function", "function-after") +
             setOf("exponent-after", "exponent-before", "number", "myriad", "dozen", "part", "letters") +
-            setOf("letters-alone", "month", "weekday", "locale", "latin", "plural", "date", "time", "arrow") +
+            setOf("letters-alone", "month", "weekday", "locale", "latin", "plural", "date", "time", "moment") +
             setOf("ahead", "passed", "place", "place-ending")
 
         fun kindOf(value: BigDecimal): NumberWordKind = when {

@@ -121,14 +121,14 @@ private fun HistoryRow(entry: HistoryEntry, onClick: () -> Unit) {
             entry.text,
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyLarge.directedAs(entry.text),
         )
         Text(
-            entry.answer,
+            ShownText(entry.answer).text,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.bodyLarge.directedAs(entry.answer),
         )
     }
 }

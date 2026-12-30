@@ -1,8 +1,11 @@
 package net.akazakov.unitcast.calculation
 
 import android.icu.text.DateTimePatternGenerator
+import android.icu.text.DecimalFormatSymbols
+import android.icu.util.ULocale
 import android.os.LocaleList
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
@@ -14,7 +17,6 @@ import net.akazakov.unitcast.engine.languageOf
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.units.ExchangeRates
-import java.text.DecimalFormatSymbols
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
@@ -25,21 +27,18 @@ import kotlin.jvm.optionals.getOrNull
 /** More answers than fit on a tablet, so that a change of the window needs no new calculation. */
 private const val MOST_ANSWERS = 24
 
-/** The app has no other texts yet, so the parsed line and the answers are in this language too. */
-private const val APP_LANGUAGE = "en"
-
-/** The real engine. It is built in the background as soon as this object exists. */
+/**
+ * The real engine. It is built in the background as soon as this object exists, and again after a change of the
+ * languages. [shownLanguage] is the one of the texts of the app: the parsed line and the answers use it too.
+ */
 class EngineCalculator(
-    scope: CoroutineScope,
+    private val scope: CoroutineScope,
+    private val shownLanguage: () -> String,
     private val rates: () -> ExchangeRates,
     private val is24Hour: () -> Boolean,
     private val favourites: suspend () -> Map<String, Double>,
 ) : Calculator {
-    private val engine = scope.async(Dispatchers.Default) { Engine(systemLanguages(), shown = APP_LANGUAGE) }
-
-    /** The words found so far. A word depends on what the user prefers, so they serve one state of it. */
-    @Volatile
-    private var words = Words(Locale.ROOT, emptyList())
+    private var reader = readerFor(currentLanguages())
 
     override suspend fun calculate(text: String, picks: List<PickedReading>): Calculation =
         withContext(Dispatchers.Default) {
@@ -56,19 +55,41 @@ class EngineCalculator(
                 rates = current,
                 options = optionsOf(MOST_ANSWERS, picks, liked),
             )
-            val engine = engine.await()
+            val reader = currentReader()
+            val engine = reader.engine.await()
             val response = engine.answer(request)
             val ranked = liked.keys.toList()
-            val words = wordsFor(locale, ranked)
+            val words = reader.wordsFor(locale, ranked)
             val units = engine.unitsAfter(request, response, ranked, startingUnits(locale.country)) { key ->
                 words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()
             }
             Calculation(response, current.date, now.atZone(zone).toLocalDate(), units)
         }
 
-    private fun wordsFor(locale: Locale, liked: List<String>): MutableMap<String, Optional<UnitWord>> {
-        val known = words.takeIf { it.locale == locale && it.favourites == liked }
-        return (known ?: Words(locale, liked).also { words = it }).byUnit
+    private fun currentLanguages() = shownLanguage().let { shown -> UsedLanguages(systemLanguages(shown), shown) }
+
+    @Synchronized
+    private fun currentReader(): Reader {
+        val languages = currentLanguages()
+        if (languages != reader.languages) reader = readerFor(languages)
+        return reader
+    }
+
+    private fun readerFor(languages: UsedLanguages) =
+        Reader(languages, scope.async(Dispatchers.Default) { Engine(languages.active, languages.shown) })
+
+    private data class UsedLanguages(val active: List<String>, val shown: String)
+
+    /** An [engine] for the [languages]. */
+    private class Reader(val languages: UsedLanguages, val engine: Deferred<Engine>) {
+        /** The words found so far. A word depends on what the user prefers, so they serve one state of it. */
+        @Volatile
+        private var words = Words(Locale.ROOT, emptyList())
+
+        fun wordsFor(locale: Locale, liked: List<String>): MutableMap<String, Optional<UnitWord>> {
+            val known = words.takeIf { it.locale == locale && it.favourites == liked }
+            return (known ?: Words(locale, liked).also { words = it }).byUnit
+        }
     }
 
     private class Words(val locale: Locale, val favourites: List<String>) {
@@ -76,15 +97,15 @@ class EngineCalculator(
     }
 }
 
-/** Queries can be written in the languages of the system and in English, the language of the app. */
-private fun systemLanguages(): List<String> {
+/** Queries can be written in the [shown] language, in those of the system, and in English. */
+private fun systemLanguages(shown: String): List<String> {
     val system = LocaleList.getDefault()
-    return ((0..<system.size()).mapNotNull { languageOf(system[it].toLanguageTag()) } + APP_LANGUAGE).distinct()
+    return (listOf(shown) + (0..<system.size()).mapNotNull { languageOf(system[it].toLanguageTag()) } + "en").distinct()
 }
 
-/** How [locale] writes numbers and dates, and the clock that the user has set. */
+/** How [locale] writes numbers with the digits 0 to 9, and dates, and the clock that the user has set. */
 internal fun localeDataOf(locale: Locale, is24Hour: Boolean): LocaleData {
-    val symbols = DecimalFormatSymbols.getInstance(locale)
+    val symbols = DecimalFormatSymbols.getInstance(ULocale.forLocale(locale).setKeywordValue("numbers", "latn"))
     val pattern = DateTimePatternGenerator.getInstance(locale).getBestPattern("yMd")
     val order = when (pattern.first { it in "yMLd" }) {
         'y' -> DateOrder.YearFirst

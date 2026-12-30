@@ -29,3 +29,7 @@
 200 घटा 50 | 200 − 50
 आधा घंटा | (1 ÷ 2) hours
 500 पर 20% छूट | (100 − 20)% × 500
+16 का वर्गमूल | sqrt(16)
+5 टन किलो में | 5 metric tons → kilograms
+सिएटल में समय | December 30, 2026, 7:00 pm Berlin → Seattle
+मैसूर में समय | December 30, 2026, 7:00 pm Berlin → Mysuru
