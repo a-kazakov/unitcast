@@ -1,0 +1,92 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: TR , . day 24
+latin: yes
+plural one: n = 1
+month 1: Ocak, Oca
+month 2: Şubat, Şub
+month 3: Mart, Mar
+month 4: Nisan, Nis
+month 5: Mayıs, May
+month 6: Haziran, Haz
+month 7: Temmuz, Tem
+month 8: Ağustos, Ağu
+month 9: Eylül, Eyl
+month 10: Ekim, Eki
+month 11: Kasım, Kas
+month 12: Aralık, Ara
+weekday 1: Pazartesi, Pzt
+last-weekday 1: geçen pazartesi
+this-weekday 1: bu pazartesi
+next-weekday 1: gelecek pazartesi
+weekday 2: Salı, Sal
+last-weekday 2: geçen salı
+this-weekday 2: bu salı
+next-weekday 2: gelecek salı
+weekday 3: Çarşamba, Çar
+last-weekday 3: geçen çarşamba
+this-weekday 3: bu çarşamba
+next-weekday 3: gelecek çarşamba
+weekday 4: Perşembe, Per
+last-weekday 4: geçen perşembe
+this-weekday 4: bu perşembe
+next-weekday 4: gelecek perşembe
+weekday 5: Cuma, Cum
+last-weekday 5: geçen cuma
+this-weekday 5: bu cuma
+next-weekday 5: gelecek cuma
+weekday 6: Cumartesi, Cmt
+last-weekday 6: geçen cumartesi
+this-weekday 6: bu cumartesi
+next-weekday 6: gelecek cumartesi
+weekday 7: Pazar, Paz
+last-weekday 7: geçen pazar
+this-weekday 7: bu pazar
+next-weekday 7: gelecek pazar
+from-today 0: bugün
+from-today 1: yarın
+from-today 2: öbür gün
+from-today -1: dün
+from-today -2: evvelsi gün
+before-noon: ÖÖ
+after-noon: ÖS
+date: {day} {month} {year}
+time: {half} {time}
+ahead year: {0} yıl sonra
+ahead day: {0} gün sonra
+ahead hour: {0} saat sonra
+ahead minute: {0} dakika sonra
+ahead second: {0} saniye sonra
+passed year: {0} yıl önce
+passed day: {0} gün önce
+passed hour: {0} saat önce
+passed minute: {0} dakika önce
+passed second: {0} saniye önce
+number 0: sıfır
+number 1: bir
+number 2: iki
+number 3: üç
+number 4: dört
+number 5: beş
+number 6: altı
+number 7: yedi
+number 8: sekiz
+number 9: dokuz
+number 10: on
+number 11: on bir
+number 12: on iki
+number 13: on üç
+number 14: on dört
+number 15: on beş
+number 16: on altı
+number 17: on yedi
+number 18: on sekiz
+number 19: on dokuz
+number 20: yirmi
+number 30: otuz
+number 40: kırk
+number 50: elli
+number 60: altmış
+number 70: yetmiş
+number 80: seksen
+number 90: doksan
+number 100: yüz

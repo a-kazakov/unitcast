@@ -50,12 +50,12 @@ internal class PowerReader(
     }
 
     /**
-     * Whether a constant or a function starts at [index], so a number before it multiplies it. A word that is
-     * also a unit is the unit there.
+     * Whether a constant or a function starts at [index], so a number before it multiplies it. The name of a
+     * function without parentheses that is also a unit is the unit there.
      */
     fun isFactorAt(index: Int): Boolean {
-        val isName = state.words.constantAt(index) != null || state.words.functions.prefixAt(index) != null
-        return state.words.functions.callAt(index) != null || (isName && units.unitsAt(index).isEmpty())
+        val isFunction = state.words.functions.prefixAt(index) != null && units.unitsAt(index).isEmpty()
+        return state.words.functions.callAt(index) != null || state.words.constantAt(index) != null || isFunction
     }
 
     /** The number or constant [left], also multiplied by the constants and functions directly after it. */

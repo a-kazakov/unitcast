@@ -186,12 +186,11 @@ private fun OpenAngles.convert(value: Operand, units: List<UnitExpression>, span
     val type = types.first()
     val target = if (shown.size == 1) Target.Unit(shown.first()) else Target.Units(shown)
     val result = if (type.isAngular) ValueType.Angle else type
-    val outcome = converted(Convert(amount.node, target, span), amount.type, result) { from ->
+    return converted(Convert(amount.node, target, span), amount.type, result) { from ->
         val isInverse = shown.size == 1 && from.dimension == type.dimension.inverse()
         val haveShares = shown.size == 1 || types.all { it.hasMultiples }
         from.isAmount && haveShares && (isInverse || types.all { it.dimension == from.dimension })
     }
-    return if (shown != units) outcome.asFallback() else outcome
 }
 
 private fun quantityOf(number: Node, unit: WrittenUnit): Outcome {

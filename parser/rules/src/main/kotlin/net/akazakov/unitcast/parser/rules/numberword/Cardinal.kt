@@ -14,7 +14,11 @@ internal class Cardinal {
     var last: NumberWordKind? = null
         private set
 
-    val value: BigDecimal get() = finished + (group ?: BigDecimal.ZERO)
+    /** Everything before the last myriad, including it. */
+    private var myriads = BigDecimal.ZERO
+    private var smallestMyriad: BigDecimal? = null
+
+    val value: BigDecimal get() = myriads + finished + (group ?: BigDecimal.ZERO)
 
     /** Starts with a word such as an article that counts as one of the next word. */
     fun startWithOne() {
@@ -23,21 +27,26 @@ internal class Cardinal {
 
     /** Takes one more word, or returns `false` if the number ends before it. */
     fun accept(word: NumberWord): Boolean {
-        val isAccepted = when (word.kind) {
-            NumberWordKind.Unit -> last.allowsUnit(word.value) && add(word.value)
-            NumberWordKind.Ten -> (last == null || last in multiples) && add(word.value)
-            NumberWordKind.Hundred, NumberWordKind.Dozen -> last != NumberWordKind.Hundred && multiply(word.value)
+        val isAccepted = canFollow(word) && when (word.kind) {
+            NumberWordKind.Unit, NumberWordKind.Ten, NumberWordKind.Hundreds -> add(word.value)
+            NumberWordKind.Hundred, NumberWordKind.Dozen -> multiply(word.value)
             NumberWordKind.Scale -> finishGroup(word.value)
+            NumberWordKind.Myriad -> finishMyriad(word.value)
             NumberWordKind.Fraction -> false
         }
         if (isAccepted) last = word.kind
         return isAccepted
     }
 
-    private fun NumberWordKind?.allowsUnit(value: BigDecimal): Boolean = when (this) {
-        null, NumberWordKind.Hundred, NumberWordKind.Scale -> true
-        NumberWordKind.Ten -> value.signum() > 0 && value < BigDecimal.TEN
-        else -> false
+    private fun canFollow(word: NumberWord): Boolean {
+        val isBelowTen = word.value.signum() > 0 && word.value < BigDecimal.TEN
+        return when (word.kind) {
+            NumberWordKind.Unit -> last == null || last in multiples || (last == NumberWordKind.Ten && isBelowTen)
+            NumberWordKind.Ten -> last == null || last in multiples
+            NumberWordKind.Hundreds -> last == null || last in scales
+            NumberWordKind.Hundred, NumberWordKind.Dozen -> last !in hundreds
+            else -> true
+        }
     }
 
     private fun add(value: BigDecimal): Boolean {
@@ -61,7 +70,23 @@ internal class Cardinal {
         return isSmaller
     }
 
+    /** Like [finishGroup], for everything since the last myriad. */
+    private fun finishMyriad(myriad: BigDecimal): Boolean {
+        val isSmaller = smallestMyriad.let { it == null || myriad < it }
+        if (isSmaller) {
+            val count = finished + (group ?: BigDecimal.ZERO)
+            myriads += (if (last == null || last == NumberWordKind.Myriad) BigDecimal.ONE else count) * myriad
+            finished = BigDecimal.ZERO
+            group = null
+            smallestScale = null
+            smallestMyriad = myriad
+        }
+        return isSmaller
+    }
+
     private companion object {
-        val multiples = setOf(NumberWordKind.Hundred, NumberWordKind.Scale)
+        val scales = setOf(NumberWordKind.Scale, NumberWordKind.Myriad)
+        val hundreds = setOf(NumberWordKind.Hundred, NumberWordKind.Hundreds)
+        val multiples = scales + hundreds
     }
 }

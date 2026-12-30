@@ -1,0 +1,82 @@
+# The Spanish words. The header of ../common/words.txt explains the lines.
+silent: cuánto es, cuánto son, cuánto, cuánta, cuántos, cuántas, convertir, pasar, el, los, las, equivale, equivalen
+# --- words of rules
+per: por, al, a la, por cada
+for: por, para, durante
+over: en
+in: en, son, es, equivale a, equivalen a
+to: a
+into: -
+of: de, del
+on: sobre
+off: de descuento en, de descuento sobre, de descuento de, menos de
+percent-off: -
+off-after: -
+by: por, x
+choose: sobre
+at: a, a las, a la, al, el
+article: un, una
+each: cada, cada una, cada uno
+percent: por ciento, porciento
+percent-before: -
+of-reversed: -
+more-than: más que
+less-than: menos que
+modulo: módulo
+after: después de, después del
+before: antes de, antes del
+from: desde, de, del, desde las, desde el, de las
+ago: atrás, antes
+ago-before: hace
+ahead-before: en, dentro de
+ahead-after: después, más tarde
+between: entre, entre las, entre el
+and: y, con, e, y el, y las
+until: hasta, a, hasta las, hasta el, a las
+base: base, en base
+radix 16: hexadecimal
+radix 2: binario
+radix 8: octal
+radix 10: decimal
+decimal-mark: coma, punto
+# --- dates and times
+ordinal: º, o, ro
+era: -
+now: ahora, hora, hora actual, qué hora es, la hora
+noon: mediodía, el mediodía, al mediodía
+midnight: medianoche, la medianoche
+before-noon: de la mañana, de la madrugada
+after-noon: de la tarde, de la noche
+oclock: h, horas, hora, en punto
+and-half: y media
+past-oclock: min, minutos
+zone-before: hora de
+zone-after: -
+this: este, esta
+next: próximo, próxima, el próximo
+last: pasado, último, el pasado
+place-ending: -
+place New York: New York
+# --- arithmetic
+plus: más
+minus: menos
+times: por, multiplicado por, veces
+divided-by: entre, dividido entre, dividido por, dividido
+to-the-power-of: elevado a, elevado a la, a la potencia de
+exponent-after 2: al cuadrado, cuadrado, cuadrados, cuadradas
+exponent-after 3: al cubo, cúbico, cúbicos, cúbicas
+exponent-before 2: -
+exponent-before 3: -
+dozen: docena, docenas, docena de, docenas de
+part 2: medio, media, mitad, mitad de
+part 3: tercio, tercios
+part 4: cuarto, cuartos
+letters-alone 3: k
+letters 6: M, mill, mm
+letters 9: -
+letters 12: -
+number 1: un, una
+number 1000: mil
+number 1000000: millón, millones, millón de, millones de, mill.
+number 1000000000: mil millones, mil millones de, millardo, millardos
+number 1000000000000: billón, billones, billón de, billones de

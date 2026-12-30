@@ -21,10 +21,10 @@ private val secondsPerDay = Fraction.of(86_400)
 
 private val day = UnitData.expression(CalendarUnits.day.id)
 
-/** Units of time with their length in seconds. */
+/** Units of time, down to the second, with their length in seconds. */
 private val timeUnits = Families.time.members.map { member ->
     member.unit to UnitData.definitionOf(member.unit.factors.single().unit).scale.factor
-}
+}.filter { (_, length) -> length >= Fraction.One }
 
 /**
  * A moment in the form that the query asks for, or else on the clocks here, in the zone of the query, in universal
@@ -68,7 +68,7 @@ private fun localTimeIn(zone: NamedZone, point: PointInTime): Answer.LocalTime {
     return Answer.LocalTime(at, zone, point.isDay && at.toLocalDateTime() == point.at.toLocalDateTime())
 }
 
-/** Elapsed time, or whole days on the calendar if the moment is a day; `null` if it is now. */
+/** Elapsed time, or whole days on the calendar if the moment is a day; `null` if it is less than a second. */
 private fun fromNow(point: PointInTime, now: Instant, here: NamedZone): Answer.FromNow? {
     val seconds = if (point.isDay) {
         daysUntil(point, now, here) * secondsPerDay
@@ -78,7 +78,7 @@ private fun fromNow(point: PointInTime, now: Instant, here: NamedZone): Answer.F
     val size = seconds.absolute()
     val (unit, length) = timeUnits.find { (_, length) -> size >= length && size < Families.time.limit * length }
         ?: timeUnits.first()
-    return if (seconds.sign == 0) null else Answer.FromNow(seconds / length, unit)
+    return if (size < Fraction.One) null else Answer.FromNow(seconds / length, unit)
 }
 
 private fun daysUntil(point: PointInTime, now: Instant, here: NamedZone): Fraction =

@@ -95,8 +95,10 @@ class PerRuleTest {
 
     @Test
     fun `a word with a number in it is not a form of an answer`() {
-        assertFailures(Reason.Syntax, "gribble per FRB" to "gribble")
-        assertMeanings("FRB per gribble" to "1000 FRB → FRB")
+        assertMeanings(
+            "gribble per FRB" to "1000 FRB/FRB",
+            "FRB per gribble" to "1000 FRB → FRB",
+        )
     }
 
     @Test

@@ -60,6 +60,9 @@ public class WrittenUnit internal constructor(
     /** The type of a quantity of this unit. */
     public val type: ValueType = expression.valueType().let { if (isPart) it.asPart() else it }
 
+    /** Whether the word itself says how many units it means. */
+    public val hasOwnCount: Boolean get() = count.compareTo(BigDecimal.ONE) != 0
+
     /** The unit as the form of an answer, or `null` if its word contains a number, which no answer can show. */
-    public fun toTarget(): Target.Unit? = Target.Unit(expression).takeIf { count.compareTo(BigDecimal.ONE) == 0 }
+    public fun toTarget(): Target.Unit? = Target.Unit(expression).takeIf { !hasOwnCount }
 }

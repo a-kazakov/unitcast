@@ -59,10 +59,9 @@ class ConversionRuleTest {
     }
 
     @Test
-    fun `a word that contains a number cannot divide a unit`() {
-        assertFailures(
-            Reason.Syntax,
-            "5 dollops/gribble" to "gribble",
+    fun `a word that contains a number divides as this amount`() {
+        assertMeanings(
+            "5 dollops/gribble" to "5 dollops ÷ 1000 FRB",
         )
     }
 

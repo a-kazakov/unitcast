@@ -4,7 +4,6 @@ import net.akazakov.unitcast.engine.Engine
 import net.akazakov.unitcast.engine.Options
 import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.Response
-import net.akazakov.unitcast.language.english.enUs
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor

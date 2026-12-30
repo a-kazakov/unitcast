@@ -12,8 +12,10 @@ import net.akazakov.unitcast.parser.core.language.OperatorWord
 import net.akazakov.unitcast.parser.core.language.PowerWord
 import net.akazakov.unitcast.parser.core.language.PrintedWords
 import net.akazakov.unitcast.parser.core.language.RoleWord
+import net.akazakov.unitcast.parser.core.language.UnitNames
 import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.language.ZoneNames
+import net.akazakov.unitcast.parser.core.token.silent
 import net.akazakov.unitcast.parser.core.tree.Constant
 import net.akazakov.unitcast.parser.core.tree.MathFunction
 import net.akazakov.unitcast.parser.core.tree.NamedZone
@@ -30,14 +32,36 @@ internal object InventedLanguage : LanguagePack {
     private val sameAsRole =
         listOf("per", "at", "for", "over", "in", "to", "into", "percent", "of", "off", "on") +
             listOf("by", "choose", "modulo", "article", "each", "after", "before", "from", "ago", "until", "between") +
-            listOf("and", "decimal-mark", "base", "unix", "now", "today", "tomorrow", "yesterday", "this", "next") +
+            listOf("and", "decimal-mark", "base", "unix", "now", "this", "next") +
             listOf("last", "noon", "midnight")
 
     override val roles: List<RoleWord> =
         sameAsRole.map { RoleWord(it, WordRole(it)) } +
             listOf(
                 RoleWord("%", WordRole("percent")),
+                RoleWord("in", WordRole("ahead-before")),
+                RoleWord("poste", WordRole("ahead-after")),
+                RoleWord("pasinte", WordRole("ago-before")),
+                RoleWord("cente", WordRole("percent-before")),
+                RoleWord("ies", WordRole("of-reversed")),
+                RoleWord("rabate", WordRole("percent-off")),
+                RoleWord("rabato", WordRole("off-after")),
+                RoleWord("horloge", WordRole("oclock")),
+                RoleWord("kajduono", WordRole("and-half")),
+                RoleWord("poe", WordRole("past-oclock")),
+                RoleWord("jaro", WordRole("era")),
+                RoleWord("laue", WordRole("zone-before")),
+                RoleWord("zono", WordRole("zone-after")),
+                RoleWord("kiom", silent),
+                RoleWord("wo", WordRole("per")),
+                RoleWord("wo", WordRole("in")),
+                RoleWord("wo", WordRole("over")),
+                RoleWord("_n", silent),
+                RoleWord("kur_", WordRole("to")),
                 RoleWord("a", WordRole("article")),
+                RoleWord("yesterday", WordRole("from-today"), value = -1),
+                RoleWord("today", WordRole("from-today"), value = 0),
+                RoleWord("tomorrow", WordRole("from-today"), value = 1),
                 RoleWord("punkto", WordRole("decimal-mark")),
                 RoleWord("more than", WordRole("more-than")),
                 RoleWord("less than", WordRole("less-than")),
@@ -62,6 +86,8 @@ internal object InventedLanguage : LanguagePack {
                 NumberWord("dudek", BigDecimal(20), NumberWordKind.Ten),
                 NumberWord("tridek", BigDecimal(30), NumberWordKind.Ten),
                 NumberWord("sento", BigDecimal(100), NumberWordKind.Hundred),
+                NumberWord("dusento", BigDecimal(200), NumberWordKind.Hundreds),
+                NumberWord("miriado", BigDecimal(10_000), NumberWordKind.Myriad),
                 NumberWord("doz", BigDecimal(12), NumberWordKind.Dozen),
                 NumberWord("mylo", BigDecimal(1000), NumberWordKind.Scale),
                 NumberWord("milion", BigDecimal(1_000_000), NumberWordKind.Scale),
@@ -81,9 +107,17 @@ internal object InventedLanguage : LanguagePack {
                 .associate { (index, name) -> name to index + 1 },
         )
     override val zones: ZoneNames = InventedZones
+    override val units: UnitNames = inventedNames
     override val ignoredEndings: Set<String> = setOf("=")
     override val printed: PrintedWords =
-        PrintedWords(monthNames, "early", "late", "%", "unix", "base", "in %s", "%s ago", "today")
+        PrintedWords(
+            date = { monthNames[it.monthValue - 1] + " ${it.dayOfMonth}, " + it.year.toString().padStart(4, '0') },
+            time = { digits, isEarly -> digits + if (isEarly) " early" else " late" },
+            percent = "%",
+            timestamp = "unix",
+            numberBase = "base",
+            arrow = "→",
+        )
 }
 
 /**

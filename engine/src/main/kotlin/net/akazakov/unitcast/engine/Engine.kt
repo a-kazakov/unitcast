@@ -3,12 +3,14 @@ package net.akazakov.unitcast.engine
 import net.akazakov.unitcast.evaluator.Amount
 import net.akazakov.unitcast.evaluator.Evaluation
 import net.akazakov.unitcast.evaluator.Result
+import net.akazakov.unitcast.language.LanguageSet
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
+import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
@@ -30,12 +32,18 @@ import net.akazakov.unitcast.units.key
  *
  * A query may use the words of all [languages], which are codes of [supportedLanguages]. If a word means something in
  * two of them, the earlier one comes first. Other codes are ignored, and without any the first supported language is
- * read. Another list needs another engine.
+ * read. The parsed line and the answers are in the language [shown], or else in the first one. Other languages need
+ * another engine.
  */
-public class Engine(languages: List<String> = supportedLanguages().take(1)) {
-    private val language = packsOf(languages).first()
-    private val parser = QueryParser(UnitData.catalog, language, contextRules)
+public class Engine(languages: List<String> = supportedLanguages().take(1), shown: String? = null) {
+    private val language = knownLanguages(languages).let { active ->
+        LanguageSet(active, shown = shown?.takeIf { it in supportedLanguages() } ?: active.first())
+    }
+    private val parser =
+        QueryParser(UnitCatalog(language.spellings, UnitData.clock, UnitData.angles), language, contextRules)
     private val printer = ParsedLinePrinter(language)
+    private val unitText = UnitText(language.units, language.zones)
+    private val typedText = UnitText(language.typedUnits, language.zones)
 
     /** Nothing in the [request] is more exact than a second. */
     public fun answer(request: Request): Response = when (val parsed = parse(request.text, request)) {
@@ -69,9 +77,9 @@ public class Engine(languages: List<String> = supportedLanguages().take(1)) {
         }
     }
 
-    /** The unit [key] by the shortest of its names that [isUnderstood]. */
+    /** The unit [key] by the shortest of its names in an active language that [isUnderstood]. */
     private fun wordFor(key: String, isUnderstood: (String) -> Boolean): UnitWord? =
-        unitOf(key)?.let { listOf(unitText(it, isPlural = true), unitName(it)) }?.find(isUnderstood)
+        unitOf(key)?.let { listOf(typedText.symbol(it), typedText.name(it)) }?.find(isUnderstood)
             ?.let { UnitWord(key, it) }
 
     private fun treeOf(text: String, request: Request, choices: Boolean = true): Node? {
@@ -88,19 +96,21 @@ public class Engine(languages: List<String> = supportedLanguages().take(1)) {
     }
 
     private fun understood(parsed: ParseResult.Success, request: Request) =
-        UnderstoodQuery(parsed, request, printer) { treeOf(it, request, choices = false)?.units() }
+        UnderstoodQuery(parsed, request, printer, language, unitText) {
+            treeOf(it, request, choices = false)?.units()
+        }
 
     private fun calculate(parsed: ParseResult.Success, request: Request): Response {
         val query = understood(parsed, request)
         return when (val evaluation = query.evaluation) {
-            is Evaluation.Failure -> Response.NotComputable(evaluation.error, query.line, parsed.ambiguousWords)
+            is Evaluation.Failure -> Response.NotComputable(evaluation.error, query.line, choicesOf(parsed))
 
             is Evaluation.Success -> {
                 val answers = query.answersTo(evaluation.result)
                 val all = answers.take(1) + answersElsewhere(query, request) + answers.drop(1)
                 Response.Answered(
                     query.line,
-                    parsed.ambiguousWords,
+                    choicesOf(parsed),
                     all.take(request.options.answers),
                     usesRates = query.units.any { it.hasMoney() },
                     units = query.keys + query.pickedPlaces.mapNotNull(::placeKeyOf),
@@ -108,6 +118,10 @@ public class Engine(languages: List<String> = supportedLanguages().take(1)) {
                 )
             }
         }
+    }
+
+    private fun choicesOf(parsed: ParseResult.Success): List<WordChoice> = parsed.ambiguousWords.map { word ->
+        WordChoice(word.span, word.selected, word.options.map { NamedReading(it, unitText.name(it)) })
     }
 
     /** The main answer for each other place that a name in the query could mean. */

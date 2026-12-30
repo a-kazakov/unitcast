@@ -1,0 +1,27 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 mil kaç km | 5 miles → kilometers
+5 mili km'ye çevir | 5 miles → kilometers
+20 dolar kaç euro | 20 USD → EUR
+100'ün %20'si | 20% × 100
+yarın saat 15:00 | December 31, 2026, 15:00 Luxembourg
+İstanbul'da saat kaç | December 30, 2026, 19:00 Luxembourg → Istanbul
+3 gün sonra | December 30, 2026 + 3 days
+3 gün önce | December 30, 2026 − 3 days
+bir buçuk saat | 1,5 hours
+15 Ocak 2026 | January 15, 2026
+15.01.2026 | January 15, 2026
+60 km/sa | 60 kilometers/hour
+36,6 derece kaç fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit
+5 kiloyu pounda çevir | 5 kilograms → pounds
+5 kilometre kaç mildir | 5 kilometers → miles
+10 inç kaç cm | 10 inches → centimeters
+180 libre kaç kilo | 180 pounds → kilograms
+500'ün yüzde 20'si | 20% × 500
+yarım saat kaç dakika | (1 ÷ 2) hours → minutes
+2,5 litre kaç ml | 2,5 liters → milliliters
+100 bölü 4 | 100 ÷ 4
+250 gram kaç ons | 250 grams → ounces
+gelecek pazartesi | January 4, 2027
+80 TL'den %20 indirim | (100 − 20)% × 80 TRY
+10 km/s^2 | 10 kilometers/hour^2
+10 TL | 10 TRY

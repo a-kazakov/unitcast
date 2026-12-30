@@ -1,0 +1,297 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Porto-Novo|Porto Novo
+Djibouti|Dschibuti
+Algiers|Algier
+Cairo|Kairo|Ägypten
+Laayoune|Laayoune|El Aaiún
+Asmera|Asmara
+Addis Ababa|Addis Abeba
+Tripoli, Libya|Tripolis
+Khartoum|Khartum
+Mogadishu|Mogadischu
+N'Djamena|N’Djamena
+Dar es Salaam|Daressalam
+Rio Gallegos|Río Gallegos
+San Miguel de Tucumán|San Miguel de Tucumán|Tucumán
+Córdoba, Argentina|Córdoba
+Saint Barthelemy|Saint-Barthélemy
+Eirunepe|Eirunepé
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+Noronha|Fernando de Noronha
+Coral Harbour|Atikokan
+St. John's, Canada|St. John’s
+Bogota|Bogotá|Kolumbien
+Havana|Havanna
+Curacao|Curaçao
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+Jamaica|Jamaika
+St Kitts|St. Kitts
+Cayman|Kaimaninseln
+Saint Lucia|St. Lucia
+Mexico City|Mexiko-Stadt|Mexiko
+Miquelon|Saint-Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|St. Vincent
+St Thomas|St. Thomas
+Yerevan|Eriwan|Jerewan
+Bandar Seri Begawan|Bandar Seri Begawan|Brunei Darussalam
+Nicosia|Nikosia
+Tbilisi|Tiflis
+Hong Kong|Hongkong
+Kolkata|Kolkata|Kalkutta
+Baghdad|Bagdad
+Tehran|Teheran
+Tokyo|Tokio
+Bishkek|Bischkek
+Pyongyang|Pjöngjang
+Kostanay|Kostanay|Qostanai
+Qyzylorda|Qysylorda
+Yangon|Yangon|Rangun
+Hovd|Chowd
+Katmandu|Kathmandu
+Muscat|Maskat
+Karachi|Karatschi
+Qatar|Katar
+Yekaterinburg|Jekaterinburg
+Novosibirsk|Nowosibirsk
+Novokuznetsk|Nowokuznetsk
+Krasnoyarsk|Krasnojarsk
+Chita, Russia|Tschita
+Yakutsk|Jakutsk
+Vladivostok|Wladiwostok
+Khandyga|Chandyga
+Sakhalin|Sachalin
+Kamchatka|Kamtschatka
+Riyadh|Riad|Saudi-Arabien
+Singapore|Singapur
+Damascus|Damaskus
+Dushanbe|Duschanbe
+Ashgabat|Aşgabat|Aschgabat
+Taipei|Taipeh
+Tashkent|Taschkent|Usbekistan
+Ho Chi Minh City|Ho-Chi-Minh-Stadt
+Canary|Kanaren
+Faeroe|Färöer
+South Georgia|Südgeorgien
+Reykjavik|Reyk­ja­vík
+Azores|Azoren
+Saint Helena|St. Helena
+Vienna|Wien|Österreich
+Brussels|Brüssel|Belgien
+Zurich|Zürich|Schweiz
+Prague|Prag|Tschechien
+Busingen|Büsingen
+Copenhagen|Kopenhagen|Dänemark
+Athens, Greece|Athen
+Rome|Rom|Italien
+Luxembourg|Luxemburg
+Chisinau|Chișinău
+Warsaw|Warschau|Polen
+Lisbon|Lissabon
+Bucharest|Bukarest|Rumänien
+Belgrade|Belgrad
+Moscow|Moskau|Russland
+Volgograd|Wolgograd
+Saratov|Saratow
+Astrakhan|Astrachan
+Ulyanovsk|Uljanowsk
+Kirov, Kirov Oblast|Kirow
+Kyiv|Kyjiw|Kiew
+Vatican|Vatikan
+Christmas|Weihnachtsinsel
+Comoro|Komoren
+Maldives|Malediven
+Reunion|Réunion
+Mahe|Mahé
+Easter|Osterinsel
+Galapagos|Galápagos
+Fiji|Fidschi
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Canton
+Noumea|Nouméa
+Wallis|Wallis & Futuna
+Ascension Island|Ascension
+Dubai|Dubai|Vereinigte Arabische Emirate
+Antigua & Barbuda|Antigua und Barbuda
+Albania|Albanien
+Armenia|Armenien
+Antarctica|Antarktis
+Buenos Aires|Buenos Aires|Argentinien
+American Samoa|Amerikanisch-Samoa
+Canberra|Canberra|Australien
+Aland Islands|Ålandinseln
+Azerbaijan|Aserbaidschan
+Bosnia & Herzegovina|Bosnien und Herzegowina
+Dhaka|Dhaka|Bangladesch
+Bulgaria|Bulgarien
+Bolivia|Bolivien
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Karibische Niederlande
+Brasilia|Brasilia|Brasilien
+Bouvet Island|Bouvetinsel
+Botswana|Botsuana
+Ottawa|Ottawa|Kanada
+Cocos|Kokosinseln
+Congo - Kinshasa|Kongo-Kinshasa
+Central African Republic|Zentralafrikanische Republik
+Congo - Brazzaville|Kongo-Brazzaville
+Cook Islands|Cookinseln
+Cameroon|Kamerun
+Clipperton Island|Clipperton-Insel
+Cuba|Kuba
+Christmas Island|Weihnachtsinsel
+Cyprus|Zypern
+Berlin|Berlin|Deutschland
+Dominican Republic|Dominikanische Republik
+Algeria|Algerien
+Ceuta & Melilla|Ceuta und Melilla
+Estonia|Estland
+Western Sahara|Westsahara
+Madrid|Madrid|Spanien
+Ethiopia|Äthiopien
+European Union|Europäische Union
+Helsinki|Helsinki|Finnland
+Falkland Islands|Falklandinseln
+Palikir|Palikir|Mikronesien
+Faroe Islands|Färöer
+Paris|Paris|Frankreich
+Gabon|Gabun
+London|London|Vereinigtes Königreich
+Tbilisi, Georgia|Tiflis|Georgien
+French Guiana|Französisch-Guayana
+Greenland|Grönland
+Equatorial Guinea|Äquatorialguinea
+Athens|Athens|Griechenland
+South Georgia & South Sandwich Islands|Südgeorgien und die Südlichen Sandwichinseln
+Hong Kong SAR China|Sonderverwaltungsregion Hongkong
+Heard Island & McDonald Islands|Heard und McDonaldinseln
+Croatia|Kroatien
+Budapest|Budapest|Ungarn
+Canary Islands|Kanarische Inseln
+Jakarta|Jakarta|Indonesien
+Dublin|Dublin|Irland
+India|Indien|Neu-Delhi
+British Indian Ocean Territory|Britisches Territorium im Indischen Ozean
+Iraq|Irak
+Iceland|Island
+Jordan|Jordanien
+Nairobi|Nairobi|Kenia
+Kyrgyzstan|Kirgisistan
+Cambodia|Kambodscha
+Comoros|Komoren
+St. Kitts & Nevis|St. Kitts und Nevis
+North Korea|Nordkorea
+Seoul|Seoul|Südkorea
+Cayman Islands|Kaimaninseln
+Kazakhstan|Kasachstan
+Lebanon|Libanon
+Lithuania|Litauen
+Latvia|Lettland
+Libya|Libyen
+Morocco|Marokko
+Moldova|Republik Moldau
+Madagascar|Madagaskar
+Marshall Islands|Marshallinseln
+North Macedonia|Nordmazedonien
+Ulaanbaatar|Ulaanbaatar|Mongolei
+Macao SAR China|Sonderverwaltungsregion Macau
+Macao|Macau
+Northern Mariana Islands|Nördliche Marianen
+Mauritania|Mauretanien
+Mozambique|Mosambik
+New Caledonia|Neukaledonien
+Norfolk Island|Norfolkinsel
+Amsterdam|Amsterdam|Niederlande
+Oslo|Oslo|Norwegen
+Wellington|Wellington|Neuseeland
+French Polynesia|Französisch-Polynesien
+Port Moresby|Port Moresby|Papua-Neuguinea
+Manila|Manila|Philippinen
+St. Pierre & Miquelon|St. Pierre und Miquelon
+Pitcairn|Pitcairn|Pitcairninseln
+Palestinian Territory|Palestinian Territory|Palästinensische Autonomiegebiete|Palästina
+Outlying Oceania|Äußeres Ozeanien
+Serbia|Serbien
+Rwanda|Ruanda
+Solomon Islands|Salomonen
+Seychelles|Seychellen
+Stockholm|Stockholm|Schweden
+St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|St. Helena
+Slovenia|Slowenien
+Svalbard & Jan Mayen|Spitzbergen und Jan Mayen
+Slovakia|Slowakei
+South Sudan|Südsudan
+São Tomé & Príncipe|São Tomé und Príncipe
+Syria|Syrien
+Turks & Caicos Islands|Turks- und Caicosinseln
+Chad|Tschad
+French Southern and Antarctic Lands|Französische Süd- und Antarktisgebiete
+Tajikistan|Tadschikistan
+Tunisia|Tunesien
+Turkey|Turkey|Türkei
+Trinidad & Tobago|Trinidad und Tobago
+Tanzania|Tansania
+U.S. Outlying Islands|Amerikanische Überseeinseln
+United Nations|Vereinte Nationen
+Washington D.C.|Washington|Vereinigte Staaten|USA
+Vatican City|Vatikanstadt
+St. Vincent & Grenadines|St. Vincent und die Grenadinen
+British Virgin Islands|Britische Jungferninseln
+U.S. Virgin Islands|Amerikanische Jungferninseln
+Wallis & Futuna|Wallis und Futuna
+Pseudo-Accents|Pseudo-Akzente
+Yemen|Jemen
+Johannesburg|Johannesburg|Südafrika
+Zambia|Sambia
+Zimbabwe|Simbabwe
+Unknown Region|Unbekannte Region
+St. Petersburg, Russia|Sankt Petersburg
+Cape Town|Kapstadt
+Peshawar|Peschawar
+Jeddah|Dschidda
+Huai'an|Huai’an
+Giza|Gizeh
+New Taipei City|Neu-Taipeh
+Osaka|Ōsaka
+Kaohsiung City|Kaohsiung
+Jilin City|Jilin
+Davao City|Davao
+Sharjah city|Schardscha
+Benin City|Benin-Stadt
+Mosul|Mossul
+Mecca|Mekka
+Kobe|Kōbe
+Munich|München
+Kyoto|Kyōto
+Karaj|Karadsch
+Tabriz|Täbris
+Kharkiv|Charkiw
+Milan|Mailand
+Madinah|Madinah|Medina
+Da Nang|Đà Nẵng
+Nizhny Novgorod|Nischni Nowgorod
+Shiraz|Schiras
+Kazan|Kasan
+Meerut|Merath
+Karbala|Kerbela
+Chelyabinsk|Tscheljabinsk
+Shymkent|Schymkent
+Fes|Fès
+Chhatrapati Sambhajinagar|Aurangabad
+Rostov-on-Don|Rostow am Don
+Ciudad Nezahualcoyotl|Ciudad Nezahualcóyotl
+Prayagraj|Allahabad
+Voronezh|Woronesch
+Tangier|Tanger
+Howrah|Haora
+Cologne|Köln
+Guatemala City|Guatemala-Stadt
+Nay Pyi Taw|Naypyidaw
+Panama City, Panama|Panama-Stadt
+Kuwait City|Kuwait-Stadt
+Port of Spain|Port-of-Spain
+Nuku‘alofa|Nuku‘alofa|Nuku’alofa
+Nuuk|Nuuk (Godthåb)
+Stanley, Falkland Islands|Port Stanley

@@ -1,0 +1,28 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 Meilen in km | 5 miles → kilometers
+wie viele Meter sind 5 Meilen | 5 miles → meters
+20 Dollar in Euro | 20 USD → EUR
+5 Fuß 3 Zoll in cm | 5 feet + 3 inches → centimeters
+morgen um 15 Uhr | December 31, 2026, 15:00 Luxembourg
+15:30 Uhr in Tokio | December 30, 2026, 15:30 Luxembourg → Tokyo
+in 3 Tagen | December 30, 2026 + 3 days
+vor 3 Tagen | December 30, 2026 − 3 days
+15. Januar 2026 | January 15, 2026
+15.01.2026 | January 15, 2026
+20% von 500 | 20% × 500
+20 % Rabatt auf 80 € | 80 EUR − 20% × 80 EUR
+100 plus 19% | 100 + 19% × 100
+anderthalb Stunden in Minuten | 1,5 hours → minutes
+zweihundertfünfzig Gramm in Unzen | 250 grams → ounces
+100 PS in kW | 100 metric horsepower → kilowatts
+120 km/h in m/s | 120 kilometers/hour → meters/second
+80 Quadratmeter in Quadratfuß | 80 meters^2 → feet^2
+36,6 Grad in Fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit
+3 Tassen in ml | 3 US cups → milliliters
+nächsten Montag | January 4, 2027
+15 Uhr New York | December 30, 2026, 15:00 New York
+5 Pfund in Kilo | 5 pounds → kilograms
+50 Euro durch 4 | 50 EUR ÷ 4
+180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
+um drei Uhr | December 30, 2026, 3:00 Luxembourg
+10 US$ | 10 USD

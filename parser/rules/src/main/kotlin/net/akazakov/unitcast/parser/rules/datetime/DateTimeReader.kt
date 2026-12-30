@@ -21,10 +21,10 @@ internal class DateTimeReader(private val scope: LiteralScope) {
     private val zones = ZoneReader(scope)
 
     fun read(): List<LiteralMatch> {
-        val date = dates.read(scope.start)
+        val date = dates.read(firstIndex())
         return when {
             date != null -> listOf(readDateAndTime(date))
-            else -> listOfNotNull(readNow(), readTime()) + DurationReader(scope).read()
+            else -> listOfNotNull(readNow(), readTime(), ZoneFirstReader(scope).read()) + DurationReader(scope).read()
         }
     }
 
@@ -38,6 +38,7 @@ internal class DateTimeReader(private val scope: LiteralScope) {
         /** `null` if there is no such time or zone. */
         val time: LocalTime?,
         val zone: NamedZone?,
+        val isLastResort: Boolean,
     )
 
     private fun readDateAndTime(date: DateMatch): LiteralMatch {
@@ -70,9 +71,13 @@ internal class DateTimeReader(private val scope: LiteralScope) {
     }
 
     /** A time, and the date after it, if there is one. */
-    private fun readTime(): LiteralMatch? = readTimeAt(scope.start, zones::read)?.let { match ->
+    private fun readTime(): LiteralMatch? = readTimeAt(firstIndex(), zones::read)?.let { match ->
         dates.read(match.end)?.let { join(it, match, it.end) } ?: readTimeOfDay(match)
     }
+
+    /** A word such as "at" means nothing at the beginning of the query. */
+    private fun firstIndex(): Int =
+        scope.roleAt(scope.start, DateTimeRule.at)?.end?.takeIf { scope.start == 0 } ?: scope.start
 
     private fun readTimeOfDay(match: TimeMatch): LiteralMatch {
         val time = match.time
@@ -82,15 +87,21 @@ internal class DateTimeReader(private val scope: LiteralScope) {
             val node = TimeOfDay(time, match.zone, scope.span(scope.start, match.end))
             Outcome.Accepted(Operand(node, ValueType.TimeOfDay))
         }
-        return LiteralMatch(match.end, outcome)
+        return LiteralMatch(match.end, outcome, match.isLastResort)
     }
 
     private fun readTimeAt(index: Int, readZone: (Int) -> WordMatch<NamedZone?>?): TimeMatch? {
-        val clock = clocks.read(index)?.let { WordMatch(it.end, it.time) } ?: readNamedTime(index)
+        val digits = clocks.read(index)
+        val clock = digits?.let { WordMatch(it.end, it.time) } ?: readNamedTime(index)
         return clock?.let {
             val zone = readZone(it.end)
             val isZonePossible = zone == null || zone.value != null
-            TimeMatch(zone?.end ?: it.end, it.value.takeIf { isZonePossible }, zone?.value)
+            // The name of a place can be a small word that follows an amount.
+            val isWord = listOf(DateTimeRule.per, DateTimeRule.lasting).any { role ->
+                scope.roleAt(it.end, role) != null
+            }
+            val isLastResort = (zone == null || isWord) && digits?.isLastResort == true
+            TimeMatch(zone?.end ?: it.end, it.value.takeIf { isZonePossible }, zone?.value, isLastResort)
         }
     }
 

@@ -32,14 +32,17 @@ class AssumptionsTest {
     }
 
     @Test
-    fun `a divisor and a target keep the unit, but their name gives the length`() {
+    fun `a divisor and a target keep the unit, but their name states the length`() {
         val rate = evaluator.withAverages(quantity("20 EUR/month")) as Quantity
         val target = evaluator.withAverages(quantity("1000 day") into "month") as Convert
 
         assertEquals(quantity("20 EUR/month"), rate)
-        assertEquals("30.436875 days", rate.unit.factors.last().unit.many)
-        assertEquals("months (30.436875 days)", (target.target as Target.Unit).expression.factors.single().unit.many)
+        assertEquals("30.436875 only", lengthOf(rate.unit))
+        assertEquals("30.436875 beside the name", lengthOf((target.target as Target.Unit).expression))
     }
+
+    private fun lengthOf(unit: UnitExpression): String? = unit.factors.last().unit.statedLength
+        ?.let { "${it.number.toPlainString()} ${if (it.isWholeName) "only" else "beside the name"}" }
 
     @Test
     fun `a division by the length of a unit is a division by the unit`() {

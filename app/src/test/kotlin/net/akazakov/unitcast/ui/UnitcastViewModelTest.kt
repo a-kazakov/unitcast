@@ -119,7 +119,7 @@ class UnitcastViewModelTest {
     /** Chooses the reading of the only ambiguous word that has this [name]. */
     private fun UnitcastViewModel.choose(name: String) {
         val word = checkNotNull(state.value.result).words.single()
-        onPick(PickedReading.of(word.span, word.options.single { it.words() == name }))
+        onPick(PickedReading.of(word.span, word.options.single { it.name == name }.reading))
     }
 
     @Test

@@ -30,15 +30,13 @@ internal class Candidate(val unit: UnitExpression) {
     fun isBuiltLike(other: Candidate): Boolean =
         unit.factors.map { it.exponent > 0 }.sorted() == other.unit.factors.map { it.exponent > 0 }.sorted()
 
-    /** Whether the symbols of the two factors of a [product] are the symbol of this unit. */
-    fun isWrittenLike(product: Candidate): Boolean {
-        val symbols = product.unit.factors.filter { it.exponent == 1 }.map { symbolOf(it.unit) }
-        val symbol = symbolOf(factorUnits.first())
-        return symbols.size == 2 && product.unit.factors.size == 2 && dimension == product.dimension &&
-            (symbols.joinToString("") == symbol || symbols.reversed().joinToString("") == symbol)
+    /** Whether this unit is named after the two factors of a [product]. */
+    fun isNamedAfter(product: Candidate): Boolean {
+        val ids = product.unit.factors.filter { it.exponent == 1 }.map { it.unit.id }
+        val id = factorUnits.first().id
+        return ids.size == 2 && product.unit.factors.size == 2 && dimension == product.dimension &&
+            (ids.joinToString("-") == id || ids.reversed().joinToString("-") == id)
     }
-
-    private fun symbolOf(unit: CatalogUnit): String = UnitData.definitionOf(unit).symbol.one
 }
 
 /** Units for the same kind of thing in [columns]: metric, US and other ones. */
@@ -62,9 +60,9 @@ internal class Family(
     fun isReadable(unit: Candidate): Boolean =
         unit.isSingle || members.none { it.isSingle } || members.any { it.isBuiltLike(unit) }
 
-    /** The member with a name that is written like the product [unit], as Ah is like A·h, or else the unit itself. */
+    /** The member that is named after the product [unit], as Ah is after A·h, or else the unit itself. */
     fun namedLike(unit: Candidate): Candidate =
-        members.find { it.isSingle && !unit.isSingle && it.isWrittenLike(unit) } ?: unit
+        members.find { it.isSingle && !unit.isSingle && it.isNamedAfter(unit) } ?: unit
 }
 
 /** The keys of the units that people in this [region] start with, best first. */
@@ -99,7 +97,7 @@ internal object Families {
 
     /** The units that are useful whatever the numbers look like, even in a compound unit. */
     val fixed: List<CatalogUnit> = all.filter { it.isFixed }.flatMap { it.members }.flatMap { it.factorUnits }
-    val time: Family = all.first { family -> family.members.any { it.dimension == UnitData.catalog.duration } }
+    val time: Family = all.first { family -> family.members.any { it.dimension == UnitData.clock.dimension } }
 
     /** The family for a [unit], which may be unknown, of this [dimension]. The file explains the choice. */
     fun of(unit: Candidate?, dimension: Dimension): Family? {

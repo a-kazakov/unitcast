@@ -6,9 +6,9 @@ import com.tngtech.archunit.core.domain.JavaModifier
 import net.akazakov.unitcast.parser.core.Vocabulary
 import java.io.File
 
-/** The modules whose data the parser must not know. A new language belongs to them by its path. */
+/** The modules whose data the parser must not know. */
 internal val dataModules: Set<String> =
-    modulePolicies.keys.filter { it == ":units" || it.startsWith(":language:") }.toSet()
+    modulePolicies.keys.filter { it == ":units" || it == ":language" }.toSet()
 
 private fun packageOf(module: String, rootPackage: String): String = rootPackage + module.replace(':', '.')
 

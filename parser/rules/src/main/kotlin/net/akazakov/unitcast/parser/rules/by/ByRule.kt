@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.rules.by
 
+import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.ContextRule
 import net.akazakov.unitcast.parser.core.rule.InfixPart
@@ -17,7 +18,7 @@ import net.akazakov.unitcast.parser.core.tree.Quantity
  *
  * Multiplies its two sides. Numbers without a unit take the unit of a quantity that ends the chain, so
  * `3 by 4 by 5 blips` has three sides in that unit. A number in parentheses stays a number. Moments are
- * incompatible.
+ * incompatible. All sides must have the same dimension.
  */
 public object ByRule : ContextRule {
     override val id: String = "by"
@@ -28,10 +29,13 @@ public object ByRule : ContextRule {
                 val sides = left.chain.ifEmpty { listOf(left) }
                 val last = right.node as? Quantity
                 val lacksUnits = !left.isGrouped && sides.all { it.type.kind == ValueType.Kind.Number }
-                if (last != null && lacksUnits) {
-                    multiply(context, sides.map { it.withUnitOf(right, last) } + right)
-                } else {
-                    multiply(context, listOf(left, right), sides + right)
+                when {
+                    last != null && lacksUnits -> multiply(context, sides.map { it.withUnitOf(right, last) } + right)
+
+                    (sides + right).filter { it.type.kind == ValueType.Kind.Quantity }.isMixed() ->
+                        Outcome.Rejected(Reason.IncompatibleUnits)
+
+                    else -> multiply(context, listOf(left, right), sides + right)
                 }
             },
         )
@@ -41,6 +45,8 @@ public object ByRule : ContextRule {
             .fold<Operand, Outcome>(Outcome.Accepted(factors.first())) { product, factor ->
                 product.then { context.algebra.multiply(it, factor) }
             }.then { Outcome.Accepted(Operand(it.node, it.type, chain)) }
+
+    private fun List<Operand>.isMixed() = distinctBy { it.type.dimension }.size > 1
 
     private fun Operand.withUnitOf(quantity: Operand, node: Quantity): Operand =
         Operand(Quantity(this.node, node.unit, this.node.span), quantity.type)

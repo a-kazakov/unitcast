@@ -32,8 +32,11 @@ internal sealed interface WordUse {
     class Weekday(val number: Int) : WordUse
 }
 
-/** All uses of each phrase of a language pack, by the lower-case key of the phrase. */
-internal fun wordUses(language: LanguagePack): Map<String, List<WordUse>> {
+/** A [use] of the phrase with this [key], which is in lower case. */
+internal class KnownPhrase(val key: String, val use: WordUse)
+
+/** All uses of each phrase of a language pack, by the folded key of the phrase. */
+internal fun wordUses(language: LanguagePack): Map<String, List<KnownPhrase>> {
     val roles =
         language.roles.map { word ->
             val exactKey = if (word.caseSensitive) phraseKey(word.phrase) else null
@@ -49,5 +52,6 @@ internal fun wordUses(language: LanguagePack): Map<String, List<WordUse>> {
         language.calendar.months.map { it.key to WordUse.Month(it.value) } +
             language.calendar.weekdays.map { it.key to WordUse.Weekday(it.value) }
     val numbers = language.numberWords.map { it.text to WordUse.Number(it) }
-    return (roles + arithmetic + calendar + numbers).groupBy({ phraseKey(it.first).lowercase() }, { it.second })
+    return (roles + arithmetic + calendar + numbers)
+        .map { (phrase, use) -> KnownPhrase(phraseKey(phrase).lowercase(), use) }.groupBy { foldedKey(it.key) }
 }

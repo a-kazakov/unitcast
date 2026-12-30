@@ -17,7 +17,7 @@ import java.time.LocalTime
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 
-private val duration = UnitData.catalog.duration
+private val duration = UnitData.clock.dimension
 private val hour = Target.Unit(unitOf(CalendarUnits.hour))
 private val day = Target.Unit(unitOf(CalendarUnits.day))
 

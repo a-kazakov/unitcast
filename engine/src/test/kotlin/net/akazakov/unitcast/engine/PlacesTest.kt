@@ -3,7 +3,6 @@ package net.akazakov.unitcast.engine
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ReadingChoice
-import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.units.ExchangeRates
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -76,7 +75,7 @@ class PlacesTest {
     @Test
     fun `a choice leads, and the other places stay below it`() {
         val word = answer("now in Birmingham").alternatives.single()
-        val picked = answer("now in Birmingham", choices = listOf(ReadingChoice(word.span, word.options[1])))
+        val picked = answer("now in Birmingham", choices = listOf(ReadingChoice(word.span, word.options[1].reading)))
 
         assertEquals(listOf("Birmingham, United Kingdom", "Birmingham, Alabama"), namesOf(word.options))
         assertEquals("December 29, 2026, 9:36 pm Pacific → Birmingham, Alabama", picked.parsed.text)
@@ -93,7 +92,7 @@ class PlacesTest {
     @Test
     fun `a picked place is a use that puts it first the next time`() {
         val word = answer("now in Portland").alternatives.single()
-        val picked = answer("now in Portland", choices = listOf(ReadingChoice(word.span, word.options[1])))
+        val picked = answer("now in Portland", choices = listOf(ReadingChoice(word.span, word.options[1].reading)))
         val again = answer("9 am Portland", favourites = picked.units.associateWith { 1.0 })
 
         assertEquals(emptyList<String>(), answer("now in Portland").units)
@@ -110,7 +109,7 @@ class PlacesTest {
         assertEquals(1, answer("now in Springfield", count = 1).answers.size)
     }
 
-    private fun namesOf(readings: List<Any>) = readings.map { (it as ZoneReading).name }
+    private fun namesOf(readings: List<NamedReading>) = readings.map { it.name }
 
     /** Lines with a query and its answers; a line without a query continues with the answers of the one before. */
     private fun check(table: String) {

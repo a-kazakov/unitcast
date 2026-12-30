@@ -1,0 +1,83 @@
+// Which units of CLDR are ours. Units that CLDR does not have get their names in names.txt or stay English.
+
+/** Our id, or a product of ids after `>`, by the key of CLDR. */
+export const UNITS = {
+  'length-meter': 'meter', 'length-mile': 'mile', 'length-yard': 'yard', 'length-foot': 'foot', 'length-inch': 'inch',
+  'length-furlong': 'furlong', 'length-fathom': 'fathom', 'length-nautical-mile': 'nautical-mile',
+  'length-light-year': 'light-year', 'length-astronomical-unit': 'astronomical-unit', 'length-parsec': 'parsec',
+  'length-chain': 'chain', 'length-rod': 'rod',
+  'mass-gram': 'gram', 'mass-ounce': 'ounce', 'mass-pound': 'pound', 'mass-stone': 'stone', 'mass-tonne': 'tonne',
+  'mass-ton': 'short-ton', 'mass-ounce-troy': 'troy-ounce', 'mass-carat': 'carat', 'mass-grain': 'grain',
+  'mass-slug': 'slug', 'mass-solar-mass': 'solar-mass',
+  'volume-liter': 'liter', 'volume-cup': 'cup', 'volume-gallon': 'gallon', 'volume-gallon-imperial': 'imperial-gallon',
+  'volume-fluid-ounce': 'fluid-ounce', 'volume-pint': 'pint', 'volume-pint-imperial': 'imperial-pint',
+  'volume-quart': 'quart', 'volume-tablespoon': 'tablespoon', 'volume-teaspoon': 'teaspoon',
+  'volume-bushel': 'bushel', 'volume-barrel': 'oil-barrel', 'volume-acre-foot': 'acre-foot',
+  'area-acre': 'acre', 'area-hectare': 'hectare', 'area-dunam': 'dunam',
+  'duration-second': 'second', 'duration-minute': 'minute', 'duration-hour': 'hour', 'duration-day': 'day',
+  'duration-week': 'week', 'duration-fortnight': 'fortnight', 'duration-month': 'month', 'duration-year': 'year',
+  'duration-decade': 'decade', 'duration-century': 'century',
+  'temperature-celsius': 'celsius', 'temperature-fahrenheit': 'fahrenheit', 'temperature-kelvin': 'kelvin',
+  'temperature-rankine': 'rankine',
+  'speed-knot': 'knot', 'speed-light-speed': 'light-speed', 'acceleration-g-force': 'standard-gravity',
+  'force-newton': 'newton', 'force-pound-force': 'pound-force', 'force-kilogram-force': 'kilogram-force',
+  'force-poundal': 'poundal', 'force-dyne': 'dyne',
+  'torque-newton-meter': 'newton-meter', 'torque-pound-force-foot': 'pound-foot',
+  'energy-joule': 'joule', 'energy-calorie': 'calorie', 'energy-kilocalorie': 'kilocalorie',
+  'energy-electronvolt': 'electronvolt', 'energy-british-thermal-unit': 'btu', 'energy-therm-us': 'therm',
+  'power-watt': 'watt', 'power-horsepower': 'horsepower',
+  'pressure-pascal': 'pascal', 'pressure-bar': 'bar', 'pressure-atmosphere': 'atmosphere',
+  'pressure-millimeter-ofhg': 'millimeter-mercury', 'pressure-inch-ofhg': 'inch-mercury',
+  'digital-byte': 'byte', 'digital-bit': 'bit', 'frequency-hertz': 'hertz',
+  'angle-revolution': 'revolution', 'angle-radian': 'radian', 'angle-degree': 'degree',
+  'angle-arc-minute': 'arcminute', 'angle-arc-second': 'arcsecond',
+  'electric-ampere': 'ampere', 'electric-volt': 'volt', 'electric-ohm': 'ohm', 'electric-farad': 'farad',
+  'electric-coulomb': 'coulomb',
+  'energy-becquerel': 'becquerel', 'energy-sievert': 'sievert', 'energy-gray': 'gray',
+  'light-lumen': 'lumen', 'light-candela': 'candela', 'light-lux': 'lux',
+  'consumption-liter-per-100-kilometer': 'liter-per-100-km',
+  'force-kilowatt-hour-per-100-kilometer': 'kilowatt-hour-per-100-km',
+  'concentr-item': 'item',
+  // With a prefix: only where the name is not the prefix and the name of the unit.
+  'length-kilometer': 'kilometer', 'length-decimeter': 'decimeter', 'length-centimeter': 'centimeter',
+  'length-millimeter': 'millimeter', 'length-micrometer': 'micrometer', 'length-nanometer': 'nanometer',
+  'length-picometer': 'picometer', 'mass-kilogram': 'kilogram', 'mass-milligram': 'milligram',
+  'mass-microgram': 'microgram', 'volume-megaliter': 'megaliter', 'volume-hectoliter': 'hectoliter',
+  'volume-deciliter': 'deciliter', 'volume-centiliter': 'centiliter', 'volume-milliliter': 'milliliter',
+  'duration-millisecond': 'millisecond', 'duration-microsecond': 'microsecond', 'duration-nanosecond': 'nanosecond',
+  'digital-kilobyte': 'kilobyte', 'digital-megabyte': 'megabyte', 'digital-gigabyte': 'gigabyte',
+  'digital-terabyte': 'terabyte', 'digital-petabyte': 'petabyte', 'digital-kilobit': 'kilobit',
+  'digital-megabit': 'megabit', 'digital-gigabit': 'gigabit', 'digital-terabit': 'terabit',
+  'energy-kilojoule': 'kilojoule', 'energy-kilowatt-hour': 'kilowatt-hour',
+  'power-kilowatt': 'kilowatt', 'power-megawatt': 'megawatt', 'power-gigawatt': 'gigawatt',
+  'power-milliwatt': 'milliwatt', 'electric-milliampere': 'milliampere',
+  'frequency-kilohertz': 'kilohertz', 'frequency-megahertz': 'megahertz', 'frequency-gigahertz': 'gigahertz',
+  'pressure-millibar': 'millibar', 'pressure-hectopascal': 'hectopascal', 'pressure-kilopascal': 'kilopascal',
+  'pressure-megapascal': 'megapascal',
+  // Products.
+  'area-square-kilometer': '>kilometer^2', 'area-square-meter': '>meter^2', 'area-square-centimeter': '>centimeter^2',
+  'area-square-mile': '>mile^2', 'area-square-yard': '>yard^2', 'area-square-foot': '>foot^2',
+  'area-square-inch': '>inch^2',
+  'volume-cubic-kilometer': '>kilometer^3', 'volume-cubic-meter': '>meter^3', 'volume-cubic-centimeter': '>centimeter^3',
+  'volume-cubic-mile': '>mile^3', 'volume-cubic-yard': '>yard^3', 'volume-cubic-foot': '>foot^3',
+  'volume-cubic-inch': '>inch^3',
+  'speed-kilometer-per-hour': '>kilometer/hour', 'speed-meter-per-second': '>meter/second',
+  'speed-mile-per-hour': '>mile/hour', 'acceleration-meter-per-square-second': '>meter/second^2',
+  'consumption-mile-per-gallon': '>mile/gallon', 'consumption-mile-per-gallon-imperial': '>mile/imperial-gallon',
+  'consumption-liter-per-kilometer': '>liter/kilometer',
+  'pressure-pound-force-per-square-inch': '>pound-force/inch^2',
+};
+
+/** The powers of ten and of 1024 in CLDR by our prefixes. */
+export const PREFIXES = {
+  yotta: '10p24', zetta: '10p21', exa: '10p18', peta: '10p15', tera: '10p12', giga: '10p9', mega: '10p6', kilo: '10p3',
+  hecto: '10p2', deca: '10p1', deci: '10p-1', centi: '10p-2', milli: '10p-3', micro: '10p-6', nano: '10p-9',
+  pico: '10p-12', femto: '10p-15', atto: '10p-18', zepto: '10p-21', yocto: '10p-24',
+  kibi: '1024p1', mebi: '1024p2', gibi: '1024p3', tebi: '1024p4', pebi: '1024p5', exbi: '1024p6',
+};
+
+/** Units whose divisor some languages write before the number, as in 毎時60キロ. */
+export const DIVISORS = {
+  'duration-second': 'second', 'duration-minute': 'minute', 'duration-hour': 'hour', 'duration-day': 'day',
+  'duration-week': 'week', 'duration-month': 'month', 'duration-year': 'year', 'mass-kilogram': 'kilogram',
+};

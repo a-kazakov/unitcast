@@ -53,7 +53,7 @@ dependencies {
     implementation(projects.converter)
     implementation(projects.engine)
     implementation(projects.evaluator)
-    implementation(projects.language.english)
+    implementation(projects.language)
     implementation(projects.parser.core)
     implementation(projects.parser.rules)
     implementation(projects.rates)

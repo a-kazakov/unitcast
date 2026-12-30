@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.calculation
 
 import android.icu.text.DateTimePatternGenerator
+import android.os.LocaleList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -9,6 +10,7 @@ import net.akazakov.unitcast.converter.startingUnits
 import net.akazakov.unitcast.engine.Engine
 import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.UnitWord
+import net.akazakov.unitcast.engine.languageOf
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.units.ExchangeRates
@@ -23,6 +25,9 @@ import kotlin.jvm.optionals.getOrNull
 /** More answers than fit on a tablet, so resizing the window needs no new calculation. */
 private const val MOST_ANSWERS = 24
 
+/** The app has no other texts yet, so the parsed line and the answers are in this language too. */
+private const val APP_LANGUAGE = "en"
+
 /** The real engine. It is built in the background as soon as this object exists. */
 class EngineCalculator(
     scope: CoroutineScope,
@@ -30,7 +35,7 @@ class EngineCalculator(
     private val is24Hour: () -> Boolean,
     private val favourites: suspend () -> Map<String, Double>,
 ) : Calculator {
-    private val engine = scope.async(Dispatchers.Default) { Engine() }
+    private val engine = scope.async(Dispatchers.Default) { Engine(systemLanguages(), shown = APP_LANGUAGE) }
 
     /** The words found so far. Words depend on user preferences, so they serve only one state of those. */
     @Volatile
@@ -69,6 +74,12 @@ class EngineCalculator(
     private class Words(val locale: Locale, val favourites: List<String>) {
         val byUnit = ConcurrentHashMap<String, Optional<UnitWord>>()
     }
+}
+
+/** Queries can be written in the languages of the system and in English, the language of the app. */
+private fun systemLanguages(): List<String> {
+    val system = LocaleList.getDefault()
+    return ((0..<system.size()).mapNotNull { languageOf(system[it].toLanguageTag()) } + APP_LANGUAGE).distinct()
 }
 
 /** How [locale] writes numbers and dates, and the clock that the user has set. */

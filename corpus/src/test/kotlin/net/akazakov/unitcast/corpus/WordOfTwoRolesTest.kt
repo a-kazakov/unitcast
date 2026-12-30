@@ -1,0 +1,187 @@
+package net.akazakov.unitcast.corpus
+
+import net.akazakov.unitcast.engine.Engine
+import net.akazakov.unitcast.engine.Options
+import net.akazakov.unitcast.engine.Request
+import net.akazakov.unitcast.engine.Response
+import net.akazakov.unitcast.language.LanguageSet
+import net.akazakov.unitcast.language.languageCodes
+import net.akazakov.unitcast.language.localeOf
+import net.akazakov.unitcast.parser.core.language.UnitPlace
+import net.akazakov.unitcast.units.UnitData
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+
+/**
+ * In many languages one word both divides units and converts. Such a query means the same as with `/` and `→`, which
+ * have one meaning each, and so does every other word for a quotient.
+ */
+class WordOfTwoRolesTest {
+    /** A query in words, and the same with signs. */
+    private data class Pair(val query: String, val signs: String)
+
+    private class Reader(val code: String) {
+        val words = LanguageSet(listOf(code), shown = code)
+        private val engine = Engine(listOf(code), shown = code)
+        private val expected = HashMap<String, String>()
+
+        fun phrases(vararg roles: String): Set<String> =
+            words.roles.filter { it.role.id in roles }.mapTo(LinkedHashSet()) { it.phrase }
+
+        val unitNames: Set<String> = words.spellings.mapTo(HashSet()) { it.text }
+
+        /** The main answer. */
+        fun answer(text: String): String {
+            val request = Request(text, localeOf(code), corpusNow, corpusZone, corpusRates, Options(answers = 1))
+            return (engine.answer(request) as? Response.Answered)?.answers?.first()?.text ?: "error"
+        }
+
+        fun differences(pairs: List<Pair>): List<String> = pairs.distinct()
+            .map { Triple(it, answer(it.query), expected.getOrPut(it.signs) { answer(it.signs) }) }
+            .filter { (_, actual, expected) -> actual != expected || expected == "error" }
+            .map { (pair, actual, expected) -> "$code `${pair.query}` $actual, `${pair.signs}` $expected" }
+    }
+
+    /** The queries of one language in which the word [per] divides units and the word [into] converts. */
+    private class Templates(private val reader: Reader, private val per: String, private val into: String) {
+        /** A word that has both roles is tried with all the others. */
+        private val tried = if (per == into) Int.MAX_VALUE else 1
+        private val overs = (reader.phrases("for", "over") - per - into).take(tried)
+        private val lasting = (reader.phrases("for") - into).take(tried)
+
+        // Keep the multiplier unambiguous when the divisor can also convert.
+        private val other = reader.phrases("per") +
+            if (per == into) reader.phrases("in") else emptySet()
+        private val ats = (reader.phrases("at") - other - into - reader.unitNames).take(tried)
+
+        /** Rates of the units [above] for each of the units [below]. */
+        fun ofRates(above: List<String>, below: List<String>): List<Pair> = above.flatMap { a ->
+            below.flatMap { b ->
+                val rate = rate(a, b)
+                val conversions = targets(above, below) + above.flatMap { c -> below.map { converted(it, c) } }
+                val rates = listOf(rate) + conversions.map { rate + it } + productsOf(rate, above - a, below)
+                rates + amountsFor(b, rate) +
+                    (overs + lasting).flatMap { word -> (conversions - converted(a)).map { quotient(word, a, b) + it } }
+            }
+        }
+
+        /** Units of which one is the inverse of the other. */
+        fun ofInverses(): List<Pair> = listOf("second", "millisecond").flatMap {
+            listOf(convertedFrom(it, "hertz"), convertedFrom("hertz", it))
+        }
+
+        /** Hours of a day and the like. Without a target they are converted: eight hours are a third of a day. */
+        fun ofShares(units: List<String>): List<Pair> = units.flatMap { a ->
+            (units - a).flatMap { b ->
+                val rate = rate(a, b)
+                val products = overs.map { rate + times(it, amount(5, b)) } + ats.map { times(it, amount(5, b), rate) }
+                targets(units, units).map { rate + it } + products + products.flatMap { product ->
+                    (units - a).map { product + converted(it) }
+                } + ats.flatMap { at -> money.map { rate + times(at, "", rate(it, a)) } }
+            }
+        }
+
+        private fun targets(above: List<String>, below: List<String>): List<Pair> =
+            above.flatMap { c -> listOf(converted(c)) + (below - c).map { converted(c, it) } }
+
+        private fun productsOf(rate: Pair, above: List<String>, below: List<String>): List<Pair> {
+            val products = below.flatMap { m ->
+                overs.map { rate + times(it, amount(5, m)) } + ats.map { times(it, amount(5, m), rate) }
+            }
+            return products + products.flatMap { product -> above.map { product + converted(it) } }
+        }
+
+        /** An amount for an amount of something else. Before its own unit again it is one of [amountsFor]. */
+        private fun quotient(word: String, above: String, below: String) = Pair(
+            "${amount(12, above)} ${joined(word, amount(5, below))}",
+            "${amount(12, above)} / (${amount(5, below)})",
+        )
+
+        /**
+         * An amount for a rate of the same [unit]. In another unit the query asks for a rate that is shown in it, as
+         * `100 km for 5 h in meters` does.
+         */
+        private fun amountsFor(unit: String, rate: Pair): List<Pair> = lasting.map { times(it, amount(5, unit), rate) }
+
+        private fun rate(above: String, below: String) = Pair(
+            "${amount(12, above)} ${joined(per, each(below))}",
+            "${amount(12, above)}/${each(below)}",
+        )
+
+        private fun converted(unit: String, below: String? = null) = Pair(
+            joined(into, alone(unit)) + below?.let { " " + joined(per, each(it)) }.orEmpty(),
+            "→ " + alone(unit) + below?.let { "/" + each(it) }.orEmpty(),
+        )
+
+        private fun convertedFrom(from: String, unit: String) = amount(12, from).let { amount ->
+            Pair(amount, amount) + converted(unit)
+        }
+
+        private fun times(word: String, right: String) = Pair(joined(word, right), "* $right")
+
+        private fun times(word: String, left: String, right: Pair) =
+            Pair("$left ${joined(word, right.query)}".trim(), "$left * ${right.signs}".trim())
+
+        private operator fun Pair.plus(next: Pair) = Pair("$query ${next.query}", "$signs ${next.signs}")
+
+        private fun joined(word: String, next: String): String = when {
+            word.endsWith("_") || word.endsWith("'") -> word.removeSuffix("_") + next
+            else -> "$word $next"
+        }
+
+        private fun amount(number: Int, unit: String) =
+            "$number ${nameOf(unit, UnitPlace.After(number.toBigDecimal()))}"
+
+        private fun each(unit: String) = nameOf(unit, UnitPlace.Each)
+
+        private fun alone(unit: String) = nameOf(unit, UnitPlace.Alone)
+
+        private fun nameOf(unit: String, place: UnitPlace) = reader.words.units.nameOf(UnitData.unit(unit), place)
+    }
+
+    @Test
+    fun `a chain of words for quotients and conversions means the same as with signs`() {
+        val problems = languageCodes.parallelStream().map(::Reader).map { reader ->
+            val converting = reader.phrases("in", "to")
+            val templates = reader.phrases("per").map { per ->
+                Templates(reader, per, into = if (per in converting) per else converting.first())
+            }
+            val pairs = templates.flatMap { words ->
+                rates.flatMap { (above, below) -> words.ofRates(above, below) } + words.ofShares(time) +
+                    words.ofInverses()
+            }
+            reader.differences(pairs)
+        }.toList().flatten()
+        assertEquals("", problems.joinToString("\n"))
+    }
+
+    @Test
+    fun `pi, which is also a foot in French, means the same as its sign`() {
+        val formulas = listOf(
+            "12 * π", "π * 12", "12 / π", "π / 12", "12 π", "2π", "(π)", "(π + 1) * 2", "2 * (π)", "12 / (π)", "2 ^ π",
+            "π ^ 2", "2 ^ (π)", "2 π ^ 2", "-π", "π + π", "sin(π)", "sin(π / 2)", "cos(2 * π)", "sqrt(π)", "10 cm * π",
+            "π * 10 cm", "10 cm / π", "10 cm / (π)", "10 cm * π / 2", "2 * π * 10 cm", "π * (10 cm) ^ 2", "10 m/s * π",
+            "10 m/s / π", "100 USD / π", "5 kg / (2 * π)", "4 / 3 * π * (10 cm) ^ 3",
+        )
+        val problems = Reader("fr").differences(formulas.map { Pair(it.replace("π", "pi"), it) })
+        assertEquals("", problems.joinToString("\n"))
+    }
+
+    private companion object {
+        val time = listOf("hour", "minute", "day")
+        val money = listOf("USD", "EUR")
+        val length = listOf("kilometer", "meter")
+        val mass = listOf("kilogram", "gram")
+        val energy = listOf("kilocalorie", "kilojoule")
+
+        val rates = listOf(
+            length to time,
+            money to time,
+            time to length,
+            energy to mass,
+            money to mass,
+            listOf("liter") to time,
+            money to energy,
+        )
+    }
+}

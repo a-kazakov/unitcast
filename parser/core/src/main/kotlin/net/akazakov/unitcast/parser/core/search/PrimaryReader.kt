@@ -31,7 +31,9 @@ internal class PrimaryReader(
 
     private fun read(start: Int): List<Candidate> {
         val phrases = literalsAt(start)
-        val numbers = if (phrases.isEmpty()) numbersAt(start) else emptyList()
+        // Digits with a colon are never a plain number, whatever they mean.
+        val isOnlyPhrase = phrases.any { !it.evidence.isLastResort } || tokens.isSymbol(start + 1, ":")
+        val numbers = if (phrases.isEmpty() || !isOnlyPhrase) numbersAt(start) else emptyList()
         val others = quantitiesAfterUnit(start) + constantsAt(start) + calls.callsAt(start) + groupsAt(start)
         return phrases + numbers + others
     }
@@ -96,7 +98,11 @@ internal class PrimaryReader(
     private fun quantitiesOf(start: Int, unit: ScopeMatch<WrittenUnit>, number: Candidate): List<Candidate> {
         val magnitude = number.value ?: return listOf(number)
         val evidence = unit.evidence + number.evidence
-        return units.withFollowingUnits(listOf(good(number.end, checkNotNull(unit.value), evidence))).map { whole ->
+        val value = checkNotNull(unit.value)
+        val divides = value.expression.factors.all { it.exponent < 0 }
+        val alone = if (divides) emptyList() else units.withFollowingUnits(listOf(good(number.end, value, evidence)))
+        val around = units.unitsAround(good(unit.end, value, evidence), number.end)
+        return (alone + around).map { whole ->
             val value = whole.value
             if (value == null) {
                 broken(whole.end, checkNotNull(whole.error), whole.evidence)

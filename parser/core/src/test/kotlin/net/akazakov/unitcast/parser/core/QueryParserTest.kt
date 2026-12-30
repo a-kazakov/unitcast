@@ -379,7 +379,6 @@ class QueryParserTest {
         val result = TinyWorld.parserWith(listOf(rule), language).parse(TinyWorld.query("5 blips becomes blips"))
 
         assertEquals("5 blips → blips", TinyWorld.print((result as ParseResult.Success).tree))
-        assertThrows<IllegalArgumentException> { TinyWorld.parserWith(listOf(rule)) }
         assertThrows<IllegalArgumentException> { TinyWorld.parserWith(emptyList(), language) }
         assertThrows<IllegalArgumentException> { TinyWorld.parserWith(listOf(rule, rule), language) }
     }

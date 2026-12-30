@@ -58,7 +58,7 @@ private fun simplified(factors: List<UnitFactor>, dimension: Dimension): UnitExp
  * A length or an energy times an angle is just a length or an energy.
  */
 private fun countsTurns(single: UnitFactor, others: List<UnitFactor>): Boolean {
-    val isRate = single.exponent < 0 || single.unit.dimension == UnitData.catalog.duration
+    val isRate = single.exponent < 0 || single.unit.dimension == UnitData.clock.dimension
     return isRate && single.turning == null && others.any { it.turning != null }
 }
 

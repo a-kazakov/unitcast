@@ -2,6 +2,7 @@ package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.LocaleData
+import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.units.absolute
 import net.akazakov.unitcast.units.compareTo
 import net.akazakov.unitcast.units.toDecimal
@@ -39,25 +40,39 @@ private val twoPlacesFrom = BigDecimal("0.1")
 private val exponentFrom = BigDecimal("1e21")
 private val exponentBelow = BigDecimal("1e-7")
 
+/** A number as [text], and the [value] of its digits without the sign, which decides the form of its unit. */
+internal class WrittenNumber(val text: String, val value: BigDecimal) {
+    val place: UnitPlace get() = UnitPlace.After(value)
+}
+
 /** Writes numbers as people do in one [locale]. */
 internal class NumberText(private val locale: LocaleData) {
     /** A [value] with enough decimal places to show one [step]. Money has its own places. */
-    fun format(value: Fraction, precision: Precision, step: Fraction? = null): String {
-        if (value.sign == 0) return "0"
+    fun format(value: Fraction, precision: Precision, step: Fraction? = null): String =
+        write(value, precision, step).text
+
+    /** Like [format], with the number as the reader sees it. */
+    fun write(value: Fraction, precision: Precision, step: Fraction? = null): WrittenNumber {
+        if (value.sign == 0) return WrittenNumber("0", BigDecimal.ZERO)
         val number = value.absolute().toDecimal(WORKING_DIGITS)
-        val text = when {
+        val written = when {
             number >= exponentFrom || number < exponentBelow -> withExponent(number, precision.exponentDigits)
 
-            value.denominator == BigInteger.ONE && precision == Precision.Plain -> grouped(number)
+            value.denominator == BigInteger.ONE && precision == Precision.Plain -> WrittenNumber(
+                grouped(number),
+                number,
+            )
 
             else -> {
                 val rounded = rounded(number, precision)
                 val places = step?.takeIf { precision == Precision.Quantity }?.let(::placesOf) ?: 0
                 val isEnough = rounded.scale() >= places
-                grouped(if (isEnough) rounded else number.setScale(places, RoundingMode.HALF_UP).stripTrailingZeros())
+                val shown =
+                    if (isEnough) rounded else number.setScale(places, RoundingMode.HALF_UP).stripTrailingZeros()
+                WrittenNumber(grouped(shown), shown)
             }
         }
-        return signOf(value) + text
+        return WrittenNumber(signOf(value) + written.text, written.value)
     }
 
     /** The digits in base [radix], cut after some places if they do not end. */
@@ -103,10 +118,10 @@ internal class NumberText(private val locale: LocaleData) {
         }
     }
 
-    private fun withExponent(number: BigDecimal, digits: Int): String {
+    private fun withExponent(number: BigDecimal, digits: Int): WrittenNumber {
         val rounded = number.round(MathContext(digits)).stripTrailingZeros()
         val exponent = rounded.precision() - rounded.scale() - 1
-        return grouped(rounded.movePointLeft(exponent)) + "e" + exponent
+        return WrittenNumber(grouped(rounded.movePointLeft(exponent)) + "e" + exponent, rounded)
     }
 
     private fun grouped(number: BigDecimal): String {

@@ -5,12 +5,17 @@ import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.ContextRule
 import net.akazakov.unitcast.parser.core.rule.InfixPart
 import net.akazakov.unitcast.parser.core.rule.Level
+import net.akazakov.unitcast.parser.core.rule.LiteralMatch
+import net.akazakov.unitcast.parser.core.rule.LiteralPart
+import net.akazakov.unitcast.parser.core.rule.LiteralScope
+import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.isRateFor
 import net.akazakov.unitcast.parser.core.rule.isWholeRateFor
 import net.akazakov.unitcast.parser.core.rule.spread
+import java.math.BigDecimal
 
 /**
  * The word `for`, role `for`: an amount or a rate for an amount.
@@ -22,10 +27,12 @@ import net.akazakov.unitcast.parser.core.rule.spread
  * | any other quantity | any amount | divided |
  * | a number without a unit | anything | incompatible |
  *
- * It takes the factor on its left, or the whole sum if only that has the right dimension.
+ * It takes the factor on its left, or the whole sum if only that has the right dimension. A unit without a number after
+ * the word is one of it, unless the word also converts, role `in` or `to`: then it is the target.
  */
 public object ForRule : ContextRule {
     private val lasting = WordRole("for")
+    private val converting = setOf(WordRole("in"), WordRole("to"))
 
     override val id: String = "for"
 
@@ -35,10 +42,27 @@ public object ForRule : ContextRule {
             wholeRate(Level.Conversion),
             part(Level.Product, Level.Phrase),
             part(Level.Conversion, Level.Sum),
+            LiteralPart(setOf(lasting), ::readOne),
         )
 
+    private fun readOne(scope: LiteralScope): List<LiteralMatch> {
+        val isAfterWord = (0..<scope.start).any { index ->
+            scope.roleAt(index, lasting)?.end == scope.start && converting.none { scope.roleAt(index, it) != null }
+        }
+        val one = Operand.number(BigDecimal.ONE, scope.span(scope.start, scope.start + 1))
+        return if (!isAfterWord) {
+            emptyList()
+        } else {
+            scope.unitsAt(scope.start).mapNotNull { unit -> unit.toLiteral { scope.context.algebra.quantity(one, it) } }
+        }
+    }
+
     private fun wholeRate(level: Level): RulePart =
-        InfixPart(Trigger.Word(lasting), level, right = Level.Product, isWhole = true) { context, left, rate ->
+        InfixPart(Trigger.Word(lasting), level, right = Level.Product, isWhole = true, isUnusual = true) {
+                context,
+                left,
+                rate,
+            ->
             val isRate = rate.type.denominators.isNotEmpty() && rate.isRateFor(left) && rate.isWholeRateFor(left)
             if (isRate) context.algebra.multiply(left, rate) else null
         }

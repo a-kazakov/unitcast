@@ -7,6 +7,11 @@ import org.junit.jupiter.api.Test
 
 class ByRuleTest {
     @Test
+    fun `amounts of different kinds are not sides`() {
+        assertFailures(Reason.IncompatibleUnits, "3 blips by 4 zorks" to "3 blips by 4 zorks")
+    }
+
+    @Test
     fun `it multiplies`() {
         assertMeanings(
             "3 by 4" to "3 × 4",

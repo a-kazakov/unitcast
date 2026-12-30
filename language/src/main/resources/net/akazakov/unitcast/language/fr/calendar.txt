@@ -1,0 +1,127 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: FR , _ day 24
+latin: yes
+plural one: i = 0..1
+plural many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
+month 1: janvier, janv., janv
+month 2: février, févr., févr
+month 3: mars
+month 4: avril, avr., avr
+month 5: mai
+month 6: juin
+month 7: juillet, juil., juil
+month 8: août
+month 9: septembre, sept., sept
+month 10: octobre, oct., oct
+month 11: novembre, nov., nov
+month 12: décembre, déc., déc
+weekday 1: lundi, lun., lun
+last-weekday 1: lundi dernier
+this-weekday 1: ce lundi
+next-weekday 1: lundi prochain
+weekday 2: mardi, mar., mar
+last-weekday 2: mardi dernier
+this-weekday 2: ce mardi
+next-weekday 2: mardi prochain
+weekday 3: mercredi, mer., mer
+last-weekday 3: mercredi dernier
+this-weekday 3: ce mercredi
+next-weekday 3: mercredi prochain
+weekday 4: jeudi, jeu., jeu
+last-weekday 4: jeudi dernier
+this-weekday 4: ce jeudi
+next-weekday 4: jeudi prochain
+weekday 5: vendredi, ven., ven
+last-weekday 5: vendredi dernier
+this-weekday 5: ce vendredi
+next-weekday 5: vendredi prochain
+weekday 6: samedi, sam., sam
+last-weekday 6: samedi dernier
+this-weekday 6: ce samedi
+next-weekday 6: samedi prochain
+weekday 7: dimanche, dim., dim
+last-weekday 7: dimanche dernier
+this-weekday 7: ce dimanche
+next-weekday 7: dimanche prochain
+from-today 0: aujourd’hui
+from-today 1: demain
+from-today 2: après-demain
+from-today -1: hier
+from-today -2: avant-hier
+before-noon: AM
+after-noon: PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: one=dans {0} an;dans {0} ans
+ahead day: one=dans {0} jour;dans {0} jours
+ahead hour: one=dans {0} heure;dans {0} heures
+ahead minute: one=dans {0} minute;dans {0} minutes
+ahead second: one=dans {0} seconde;dans {0} secondes
+passed year: one=il y a {0} an;il y a {0} ans
+passed day: one=il y a {0} jour;il y a {0} jours
+passed hour: one=il y a {0} heure;il y a {0} heures
+passed minute: one=il y a {0} minute;il y a {0} minutes
+passed second: one=il y a {0} seconde;il y a {0} secondes
+number 0: zéro
+number 1: un, une
+number 2: deux
+number 3: trois
+number 4: quatre
+number 5: cinq
+number 6: six
+number 7: sept
+number 8: huit
+number 9: neuf
+number 10: dix
+number 11: onze
+number 12: douze
+number 13: treize
+number 14: quatorze
+number 15: quinze
+number 16: seize
+number 17: dix-sept
+number 18: dix-huit
+number 19: dix-neuf
+number 20: vingt
+number 21: vingt-et-un
+number 30: trente
+number 31: trente-et-un
+number 40: quarante
+number 41: quarante-et-un
+number 50: cinquante
+number 51: cinquante-et-un
+number 60: soixante
+number 61: soixante-et-un
+number 70: soixante-dix
+number 71: soixante-et-onze
+number 72: soixante-douze
+number 73: soixante-treize
+number 74: soixante-quatorze
+number 75: soixante-quinze
+number 76: soixante-seize
+number 80: quatre-vingts
+number 81: quatre-vingt-un
+number 82: quatre-vingt-deux
+number 83: quatre-vingt-trois
+number 84: quatre-vingt-quatre
+number 85: quatre-vingt-cinq
+number 86: quatre-vingt-six
+number 87: quatre-vingt-sept
+number 88: quatre-vingt-huit
+number 89: quatre-vingt-neuf
+number 90: quatre-vingt-dix
+number 91: quatre-vingt-onze
+number 92: quatre-vingt-douze
+number 93: quatre-vingt-treize
+number 94: quatre-vingt-quatorze
+number 95: quatre-vingt-quinze
+number 96: quatre-vingt-seize
+number 100: cent
+number 200: deux cents
+number 300: trois cents
+number 400: quatre cents
+number 500: cinq cents
+number 600: six cents
+number 700: sept cents
+number 800: huit cents
+number 900: neuf cents

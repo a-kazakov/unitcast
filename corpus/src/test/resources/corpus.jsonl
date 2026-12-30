@@ -3713,3 +3713,5 @@
 {"id": "102-07", "domain": "distances from now", "query": "in 2 hours", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific + 2 hours", "value": "2026-12-29T23:36:00-08:00", "unit": "America/Los_Angeles", "note": "hours are counted from this minute"}
 {"id": "102-08", "domain": "distances from now", "query": "in 90 min in Tokyo", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific + 90 minutes → Tokyo", "value": "2026-12-30T16:06:00+09:00", "unit": "Asia/Tokyo", "note": "a zone may follow"}
 {"id": "102-09", "domain": "distances from now", "query": "1.5 days ago", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific − 1.5 days", "value": "2026-12-28T09:36:00-08:00", "unit": "America/Los_Angeles", "note": "a part of a day needs a time of day"}
+{"id": "103-01", "domain": "over a rate", "query": "1 hour over 100 Mbps in GB", "expect": "ok", "parsed": "1 hour × 100 megabits/second → gigabytes", "value": "45", "unit": "GB", "note": "a rate after over"}
+{"id": "103-02", "domain": "over a rate", "query": "8 hours over $20/h", "expect": "ok", "parsed": "8 hours × 20 USD/hour", "value": "160", "unit": "USD", "note": "a rate after over"}

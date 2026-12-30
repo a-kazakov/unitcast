@@ -19,7 +19,7 @@ class VocabulariesTest {
 
     @Test
     fun `the unit data and every language are data modules`() {
-        assertEquals(setOf(":units", ":language:english"), dataModules)
+        assertEquals(setOf(":units", ":language"), dataModules)
     }
 
     @Test

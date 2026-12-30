@@ -1,0 +1,79 @@
+# The English words. The header of ../common/words.txt explains the lines.
+silent: -
+# --- words of rules
+per: per
+for: for
+over: over
+in: in
+to: to
+into: into
+of: of
+on: on
+off: off, off of
+percent-off: -
+off-after: -
+by: by
+choose: choose
+at: at
+article: a, an
+each: each, every
+percent: percent, per cent
+percent-before: -
+of-reversed: -
+more-than: more than
+less-than: less than
+modulo: mod
+after: after
+before: before
+from: from
+ago: ago
+ago-before: -
+ahead-before: in
+ahead-after: -
+between: between
+and: and
+until: until, till
+base: base
+radix 16: hex, hexadecimal
+radix 2: binary
+radix 8: octal
+radix 10: decimal
+decimal-mark: point
+# --- dates and times
+ordinal: st, nd, rd, th
+era: -
+now: now
+from-today -1: yesterday
+from-today 0: today
+from-today 1: tomorrow
+noon: noon
+midnight: midnight
+before-noon: am, a.m.
+after-noon: pm, p.m.
+oclock: o'clock
+and-half: -
+past-oclock: -
+zone-before: -
+zone-after: -
+this: this
+next: next
+last: last
+place-ending: -
+# --- arithmetic
+plus: plus
+minus: minus
+times: times, multiplied by
+divided-by: divided by
+to-the-power-of: to the power of
+exponent-after 2: squared
+exponent-after 3: cubed
+exponent-before 2: square, sq
+exponent-before 3: cubic, cu
+dozen: dozen
+part 2: half, halves
+part 3: third, thirds
+part 4: quarter, quarters
+letters-alone 3: k
+letters 6: m, mm, mn, mln, mil
+letters 9: b, bn, bln
+letters 12: t, tn, trn

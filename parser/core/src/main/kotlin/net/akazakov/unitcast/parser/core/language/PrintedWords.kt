@@ -1,20 +1,18 @@
 package net.akazakov.unitcast.parser.core.language
 
-/** The words that the parsed line and the answers use. The parser has to understand each of them. */
+import java.time.LocalDate
+
+/** The words that the parsed line uses. The parser has to understand each of them. */
 public class PrintedWords(
-    /** Twelve names in the order of the year. */
-    public val months: List<String>,
-    public val beforeNoon: String,
-    public val afterNoon: String,
+    /** A date in full. */
+    public val date: (LocalDate) -> String,
+    /** The digits of a clock with twelve hours together with the half of the day. */
+    public val time: (digits: String, isBeforeNoon: Boolean) -> String,
     public val percent: String,
     /** Follows the number of seconds after the Unix epoch. */
     public val timestamp: String,
     /** Comes before the radix of a number base. */
     public val numberBase: String,
-    /** The distance to a day or a moment that is still to come, with `%s` for the duration. */
-    public val ahead: String,
-    /** The same for one that has passed. */
-    public val passed: String,
-    /** The current day. */
-    public val today: String,
+    /** The sign of a conversion, which points to the end of the line. */
+    public val arrow: String,
 )

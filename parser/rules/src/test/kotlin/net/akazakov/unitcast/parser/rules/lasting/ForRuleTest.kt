@@ -23,6 +23,7 @@ class ForRuleTest {
         assertMeanings(
             "¤5/zork for 3 zorklets" to "5 FRB/zork × 3 zorklets",
             "5 blips/zork for 2 zorks" to "5 blips/zork × 2 zorks",
+            "5 blips/zork for zorklet" to "5 blips/zork × 1 zorklet",
             "5 blips/zork at 6 zorklets/blip for 2 zorks" to "5 blips/zork × 6 zorklets/blip × 2 zorks",
             "5 blips/zork at 6 blips/zorklet for 2 zorks" to "5 blips/zork ÷ 6 blips/zorklet × 2 zorks",
             "¤5/blip/zork for 2 zorks" to "5 FRB/blip/zork × 2 zorks",

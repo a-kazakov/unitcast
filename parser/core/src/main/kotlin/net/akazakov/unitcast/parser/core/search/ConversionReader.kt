@@ -2,13 +2,18 @@ package net.akazakov.unitcast.parser.core.search
 
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
+import net.akazakov.unitcast.parser.core.rule.Operand
+import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.rule.TargetMatch
 import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.rule.valueType
 import net.akazakov.unitcast.parser.core.token.ARROW
 import net.akazakov.unitcast.parser.core.tree.Convert
 import net.akazakov.unitcast.parser.core.tree.Target
+import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.unit
+import net.akazakov.unitcast.parser.core.tree.unitFactors
 
 /** Reads what follows a value to say how it has to be shown. */
 internal class ConversionReader(
@@ -19,7 +24,7 @@ internal class ConversionReader(
 ) {
     private val tokens = state.tokens
     private val endings = Endings(state, units, parts)
-    private val unitTargets = UnitTargetReader(state, units, parts.unitJoins)
+    private val unitTargets = UnitTargetReader(state, units, parts.unitJoins, parts.conversions)
     private val unitLists = UnitListReader(state, units, parts.unitLists, endings)
 
     /** The value [left], which starts at [start], converted into each target that follows it. */
@@ -63,9 +68,41 @@ internal class ConversionReader(
             broken(right.end, checkNotNull(worstOf(left, right)), evidence)
         } else {
             val outcome = state.context.algebra.convert(value, target, tokens.span(start, right.end))
-            state.candidate(start, right.end, outcome, evidence)
+            val chain = if (value.node is Convert) Evidence.of(Likelihood.ChainedConversion) else Evidence.None
+            val likelihood = Evidence.of(likelihoodOf(outcome, value, target))
+            state.candidate(start, right.end, outcome, evidence + chain + likelihood)
         }
     }
+
+    private fun likelihoodOf(outcome: Outcome, value: Operand, target: Target): Likelihood {
+        val result = (outcome as? Outcome.Accepted)?.operand
+        val shown = (result?.node as? Convert)?.target
+        val isPartial = shown != target
+        val isInverse = result != null && result.type.dimension != value.type.dimension
+        return when {
+            result == null -> Likelihood.Exact
+            shown?.unit?.addsAngle(value.type, isInverse) == true -> Likelihood.ConversionOfRatio
+            isPartial && value.type.isNoRate -> Likelihood.ConversionOfRatio
+            isPartial && shown?.unit.isUnitOf(value) -> Likelihood.SameUnits
+            isPartial -> Likelihood.PartialConversion
+            isInverse -> Likelihood.InverseConversion
+            else -> Likelihood.Exact
+        }
+    }
+
+    /**
+     * Whether this target has a unit of angles that the [value] lacks: it always fits, having no dimension. Nor does
+     * anybody ask for angles for each few zorks instead of zorks.
+     */
+    private fun UnitExpression.addsAngle(value: ValueType, isInverse: Boolean): Boolean {
+        val type = valueType()
+        return (type.denominators.any { it.isNone } && value.denominators.none { it.isNone }) ||
+            (isInverse && type.numerators.any { it.isNone } && factors.any { !it.unit.isSingle })
+    }
+
+    private fun UnitExpression?.isUnitOf(value: Operand): Boolean =
+        this?.factors?.mapTo(HashSet()) { it.unit to it.exponent } ==
+            value.node.unitFactors().mapTo(HashSet()) { it.unit to it.exponent }
 
     private fun targetsAt(start: Int, value: Candidate): List<ScopeMatch<Target>> {
         if (start >= tokens.size) return listOf(broken(tokens.size, state.incomplete, Evidence.None))

@@ -1,0 +1,66 @@
+locale: US . , month 12
+ahead year: in {0} yr
+passed year: {0} yr ago
+ahead day: one=in {0} day;in {0} days
+ahead hour: in {0} h
+ahead minute: in {0} min
+ahead second: in {0} s
+passed day: one={0} day ago;{0} days ago
+passed hour: {0} h ago
+passed minute: {0} min ago
+passed second: {0} s ago
+date: {month} {day}, {year}
+time: {time} {half}
+plural one: i = 1 and v = 0
+month 1: January, Jan
+month 2: February, Feb
+month 3: March, Mar
+month 4: April, Apr
+month 5: May
+month 6: June, Jun
+month 7: July, Jul
+month 8: August, Aug
+month 9: September, Sep, Sept
+month 10: October, Oct
+month 11: November, Nov
+month 12: December, Dec
+weekday 1: Monday, Mon
+weekday 2: Tuesday, Tue
+weekday 3: Wednesday, Wed
+weekday 4: Thursday, Thu
+weekday 5: Friday, Fri
+weekday 6: Saturday, Sat
+weekday 7: Sunday, Sun
+number 0: zero
+number 1: one
+number 2: two
+number 3: three
+number 4: four
+number 5: five
+number 6: six
+number 7: seven
+number 8: eight
+number 9: nine
+number 10: ten
+number 11: eleven
+number 12: twelve
+number 13: thirteen
+number 14: fourteen
+number 15: fifteen
+number 16: sixteen
+number 17: seventeen
+number 18: eighteen
+number 19: nineteen
+number 20: twenty
+number 30: thirty
+number 40: forty
+number 50: fifty
+number 60: sixty
+number 70: seventy
+number 80: eighty
+number 90: ninety
+number 100: hundred
+number 1000: thousand
+number 1000000: million
+number 1000000000: billion
+number 1000000000000: trillion

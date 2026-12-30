@@ -1,0 +1,85 @@
+# The Hindi words. The header of ../common/words.txt explains the lines.
+silent: को, में, का, के, की, कितना, कितने, कितनी, कितना होता है, कितने होते हैं, होता है, होते हैं, है, हैं, बदलें, बदलो, क्या, बराबर, पर, मे
+# --- words of rules
+per: प्रति, हर, फी
+for: के लिए
+over: -
+in: बराबर
+to: से
+into: -
+of: -
+on: -
+off: -
+percent-off: -
+off-after: छूट, की छूट, डिस्काउंट, कम
+by: गुणा, x
+choose: -
+at: की दर से, पर, को, की रफ़्तार से
+article: एक
+each: प्रत्येक, हर
+percent: प्रतिशत, फीसदी, फ़ीसदी, परसेंट
+percent-before: -
+of-reversed: पर, का, के, की
+more-than: -
+less-than: -
+modulo: मॉड्यूलो
+after: -
+before: -
+from: -
+ago: पहले, पूर्व
+ago-before: -
+ahead-before: अगले
+ahead-after: बाद, के बाद, में, बाद में
+between: -
+and: और, व
+until: से, तक
+base: आधार
+radix 16: हेक्साडेसिमल, षोडश आधारी
+radix 2: बाइनरी, द्विआधारी
+radix 8: ऑक्टल, अष्टाधारी
+radix 10: दशमलव
+decimal-mark: दशमलव, पॉइंट
+# --- dates and times
+ordinal: -
+era: -
+now: अभी, अब, समय, अभी का समय, वर्तमान समय, कितने बजे, कितने बजे हैं, टाइम, कितना समय
+noon: दोपहर 12 बजे
+midnight: आधी रात, मध्यरात्रि
+before-noon: सुबह, सुबह के, पूर्वाह्न, सवेरे
+after-noon: शाम, शाम के, दोपहर, दोपहर के, रात, रात के, अपराह्न
+oclock: बजे, बजकर
+and-half: -
+past-oclock: मिनट
+zone-before: -
+zone-after: समय, के समय, टाइम
+this: इस
+next: अगले
+last: पिछले
+place-ending: -
+place Delhi: नई दिल्ली, दिल्ली
+# --- arithmetic
+plus: जमा, धन, प्लस, जोड़
+minus: घटा, घटाव, माइनस, ऋण
+times: गुणा, गुना, इंटू
+divided-by: भाग, बटा, भाग दें
+to-the-power-of: की घात
+exponent-after 2: का वर्ग, स्क्वायर
+exponent-after 3: का घन, क्यूब
+exponent-before 2: वर्ग, वर्ग_
+exponent-before 3: घन, घन_
+dozen: दर्जन
+part 2: आधा, आधी, आधे
+part 3: तिहाई
+part 4: चौथाई, पाव
+letters-alone 3: k
+letters 6: -
+letters 9: -
+letters 12: -
+number 1.5: डेढ़
+number 2.5: ढाई
+number 1000: हज़ार, हजार
+number 100000: लाख
+number 1000000: मिलियन
+number 10000000: करोड़
+number 1000000000: अरब, बिलियन
+number 1000000000000: ट्रिलियन

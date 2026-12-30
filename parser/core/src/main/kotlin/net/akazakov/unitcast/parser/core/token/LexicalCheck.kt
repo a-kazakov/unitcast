@@ -22,8 +22,17 @@ internal class LexicalCheck(
         }
     }
 
-    private fun wordError(): ParseError? {
-        val known = BooleanArray(tokens.size)
+    private fun wordError(): ParseError? = firstUnknown(known())?.let {
+        if (lexicon.isBeginning(tokens.key(it, tokens.size))) {
+            ParseError(Reason.Incomplete, tokens.span(it, tokens.size))
+        } else {
+            ParseError(Reason.UnknownWord, tokens[it].span)
+        }
+    }
+
+    /** For each token whether it belongs to something with a meaning. */
+    fun known(): BooleanArray {
+        val known = BooleanArray(tokens.size) { tokens[it] !is Token.Word || suffixes.isSuffix(it) }
         for (start in known.indices) {
             words.ends(start).firstOrNull { words.isKnown(start, it) }?.let { known.fill(true, start, it) }
         }
@@ -31,16 +40,8 @@ internal class LexicalCheck(
         if (firstUnknown(known) != null) {
             for (start in known.indices) words.zoneAt(start)?.let { known.fill(true, start, it.end) }
         }
-        return firstUnknown(known)?.let {
-            if (lexicon.isBeginning(tokens.key(it, tokens.size))) {
-                ParseError(Reason.Incomplete, tokens.span(it, tokens.size))
-            } else {
-                ParseError(Reason.UnknownWord, tokens[it].span)
-            }
-        }
+        return known
     }
 
-    private fun firstUnknown(known: BooleanArray): Int? = known.indices.firstOrNull {
-        !known[it] && tokens[it] is Token.Word && !suffixes.isSuffix(it)
-    }
+    private fun firstUnknown(known: BooleanArray): Int? = known.indices.firstOrNull { !known[it] }
 }

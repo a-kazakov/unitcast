@@ -9,7 +9,7 @@ application {
 
 dependencies {
     implementation(projects.engine)
-    implementation(projects.language.english)
+    implementation(projects.language)
     implementation(projects.parser.core)
     implementation(projects.rates)
     implementation(projects.units)

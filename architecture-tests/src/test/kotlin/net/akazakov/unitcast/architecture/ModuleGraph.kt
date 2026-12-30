@@ -37,7 +37,7 @@ internal val modulePolicies: Map<String, ModulePolicy> =
                     ":converter",
                     ":engine",
                     ":evaluator",
-                    ":language:english",
+                    ":language",
                     ":parser:core",
                     ":parser:rules",
                     ":rates",
@@ -45,7 +45,7 @@ internal val modulePolicies: Map<String, ModulePolicy> =
                 ),
             ),
         ":units" to ModulePolicy(projects = setOf(":parser:core")),
-        ":language:english" to ModulePolicy(projects = setOf(":parser:core", ":units")),
+        ":language" to ModulePolicy(projects = setOf(":parser:core", ":units")),
         ":evaluator" to ModulePolicy(projects = setOf(":parser:core", ":units")),
         ":converter" to ModulePolicy(projects = setOf(":evaluator", ":parser:core", ":units")),
         ":rates" to ModulePolicy(projects = setOf(":units"), externals = null),
@@ -56,7 +56,7 @@ internal val modulePolicies: Map<String, ModulePolicy> =
                 setOf(
                     ":converter",
                     ":evaluator",
-                    ":language:english",
+                    ":language",
                     ":parser:core",
                     ":parser:rules",
                     ":units",
@@ -64,7 +64,7 @@ internal val modulePolicies: Map<String, ModulePolicy> =
             ),
         // A tool for developers. The app does not depend on it.
         ":cli" to
-            ModulePolicy(projects = setOf(":engine", ":language:english", ":parser:core", ":rates", ":units")),
+            ModulePolicy(projects = setOf(":engine", ":language", ":parser:core", ":rates", ":units")),
         ":app" to
             ModulePolicy(
                 projects =
@@ -72,7 +72,7 @@ internal val modulePolicies: Map<String, ModulePolicy> =
                     ":converter",
                     ":engine",
                     ":evaluator",
-                    ":language:english",
+                    ":language",
                     ":parser:core",
                     ":parser:rules",
                     ":rates",

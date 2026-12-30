@@ -1,0 +1,171 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: CN . , year 24
+latin: yes
+month 1: 一月, 1月
+month 2: 二月, 2月
+month 3: 三月, 3月
+month 4: 四月, 4月
+month 5: 五月, 5月
+month 6: 六月, 6月
+month 7: 七月, 7月
+month 8: 八月, 8月
+month 9: 九月, 9月
+month 10: 十月, 10月
+month 11: 十一月, 11月
+month 12: 十二月, 12月
+weekday 1: 星期一, 周一, 週一
+last-weekday 1: 上周一, 上週一
+this-weekday 1: 本周一, 本週一
+next-weekday 1: 下周一, 下週一
+weekday 2: 星期二, 周二, 週二
+last-weekday 2: 上周二, 上週二
+this-weekday 2: 本周二, 本週二
+next-weekday 2: 下周二, 下週二
+weekday 3: 星期三, 周三, 週三
+last-weekday 3: 上周三, 上週三
+this-weekday 3: 本周三, 本週三
+next-weekday 3: 下周三, 下週三
+weekday 4: 星期四, 周四, 週四
+last-weekday 4: 上周四, 上週四
+this-weekday 4: 本周四, 本週四
+next-weekday 4: 下周四, 下週四
+weekday 5: 星期五, 周五, 週五
+last-weekday 5: 上周五, 上週五
+this-weekday 5: 本周五, 本週五
+next-weekday 5: 下周五, 下週五
+weekday 6: 星期六, 周六, 週六
+last-weekday 6: 上周六, 上週六
+this-weekday 6: 本周六, 本週六
+next-weekday 6: 下周六, 下週六
+weekday 7: 星期日, 周日, 週日
+last-weekday 7: 上周日, 上週日
+this-weekday 7: 本周日, 本週日
+next-weekday 7: 下周日, 下週日
+from-today 0: 今天
+from-today 1: 明天
+from-today 2: 后天, 後天
+from-today -1: 昨天
+from-today -2: 前天
+before-noon: 上午
+after-noon: 下午
+date: {year}年{number}月{day}日
+time: {half}{time}
+ahead year: {0}年后
+ahead day: {0}天后
+ahead hour: {0}小时后
+ahead minute: {0}分钟后
+ahead second: {0}秒钟后
+passed year: {0}年前
+passed day: {0}天前
+passed hour: {0}小时前
+passed minute: {0}分钟前
+passed second: {0}秒钟前
+number 0: 〇, 零
+number 1: 一
+number 2: 二, 两
+number 3: 三
+number 4: 四
+number 5: 五
+number 6: 六
+number 7: 七
+number 8: 八
+number 9: 九
+number 10: 十
+number 11: 十一
+number 12: 十二
+number 13: 十三
+number 14: 十四
+number 15: 十五
+number 16: 十六
+number 17: 十七
+number 18: 十八
+number 19: 十九
+number 20: 二十
+number 21: 二十一
+number 22: 二十二
+number 23: 二十三
+number 24: 二十四
+number 25: 二十五
+number 26: 二十六
+number 27: 二十七
+number 28: 二十八
+number 29: 二十九
+number 30: 三十
+number 31: 三十一
+number 32: 三十二
+number 33: 三十三
+number 34: 三十四
+number 35: 三十五
+number 36: 三十六
+number 37: 三十七
+number 38: 三十八
+number 39: 三十九
+number 40: 四十
+number 41: 四十一
+number 42: 四十二
+number 43: 四十三
+number 44: 四十四
+number 45: 四十五
+number 46: 四十六
+number 47: 四十七
+number 48: 四十八
+number 49: 四十九
+number 50: 五十
+number 51: 五十一
+number 52: 五十二
+number 53: 五十三
+number 54: 五十四
+number 55: 五十五
+number 56: 五十六
+number 57: 五十七
+number 58: 五十八
+number 59: 五十九
+number 60: 六十
+number 61: 六十一
+number 62: 六十二
+number 63: 六十三
+number 64: 六十四
+number 65: 六十五
+number 66: 六十六
+number 67: 六十七
+number 68: 六十八
+number 69: 六十九
+number 70: 七十
+number 71: 七十一
+number 72: 七十二
+number 73: 七十三
+number 74: 七十四
+number 75: 七十五
+number 76: 七十六
+number 77: 七十七
+number 78: 七十八
+number 79: 七十九
+number 80: 八十
+number 81: 八十一
+number 82: 八十二
+number 83: 八十三
+number 84: 八十四
+number 85: 八十五
+number 86: 八十六
+number 87: 八十七
+number 88: 八十八
+number 89: 八十九
+number 90: 九十
+number 91: 九十一
+number 92: 九十二
+number 93: 九十三
+number 94: 九十四
+number 95: 九十五
+number 96: 九十六
+number 97: 九十七
+number 98: 九十八
+number 99: 九十九
+number 100: 一百
+number 200: 二百, 两百
+number 300: 三百
+number 400: 四百
+number 500: 五百
+number 600: 六百
+number 700: 七百
+number 800: 八百
+number 900: 九百

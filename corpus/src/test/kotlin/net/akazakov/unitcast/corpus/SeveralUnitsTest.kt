@@ -42,9 +42,9 @@ class SeveralUnitsTest {
     @Test
     fun `an amount in two units is a whole number of the larger one and a rest, whatever comes first`() {
         val wrong = pairs.flatMap { (larger, smaller) ->
-            val amount = "${1 + random.nextInt(9)}.37 ${larger.unit.many}"
+            val amount = "${1 + random.nextInt(9)}.37 ${RealWorld.nameOf(larger.unit)}"
             listOf(larger to smaller, smaller to larger).mapNotNull { (first, second) ->
-                val query = "$amount in ${first.unit.many} + ${second.unit.many}"
+                val query = "$amount in ${RealWorld.nameOf(first.unit)} + ${RealWorld.nameOf(second.unit)}"
                 problemWith(query, larger, smaller)?.let { "`$query` $it" }
             }
         }
@@ -81,7 +81,9 @@ class SeveralUnitsTest {
     fun `units of two dimensions are incompatible`() {
         val wrong = List(200) { pick(units).unit to pick(units).unit }
             .filter { (one, other) -> one.dimension != other.dimension }
-            .map { (one, other) -> "5 ${one.many} in ${one.many} + ${other.many}" }
+            .map { (one, other) ->
+                "5 ${RealWorld.nameOf(one)} in ${RealWorld.nameOf(one)} + ${RealWorld.nameOf(other)}"
+            }
             .filter { (RealWorld.parse(it) as? ParseResult.Failure)?.error?.reason != Reason.IncompatibleUnits }
 
         assertEquals(emptyList<String>(), wrong)

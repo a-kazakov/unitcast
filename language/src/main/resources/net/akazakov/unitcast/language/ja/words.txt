@@ -1,0 +1,85 @@
+# The Japanese words. The header of ../common/words.txt explains the lines.
+silent: 杯, 杯は, を, は, に, へ, で, が, の, と, も, 何, いくら, いくつ, どのくらい, どれくらい, なん, ですか, でしょうか, です, だと, なら, 換算, 変換, 換算すると, に変換, に換算, にすると, って, とは, 約
+# --- words of rules
+per: 毎, 当たり, あたり, につき, 当り
+for: -
+over: -
+in: イコール
+to: から
+into: -
+of: -
+on: -
+off: 引き, オフ, 割引
+percent-off: -
+off-after: 引き, オフ, 割引, 引
+by: かける
+choose: -
+at: -
+article: -
+each: 各
+percent: パーセント, ％
+percent-before: -
+of-reversed: の
+more-than: -
+less-than: -
+modulo: 割った余り
+after: -
+before: -
+from: -
+ago: 前, まえ
+ago-before: -
+ahead-before: あと
+ahead-after: 後, あと, 後に
+between: -
+and: と
+until: から, 〜, ～
+base: 基数
+radix 16: 16進数, 十六進数, 16進
+radix 2: 2進数, 二進数, 2進
+radix 8: 8進数, 八進数, 8進
+radix 10: 10進数, 十進数, 10進
+decimal-mark: -
+# --- dates and times
+ordinal: 日
+era: 年
+now: 今, いま, 現在, 現在時刻, 時刻, 今何時, 何時, 現地時間, 今の時間, 時差
+noon: 正午, 昼の12時
+midnight: 真夜中, 深夜0時
+before-noon: 朝, 朝の, 午前の
+after-noon: 夕方, 夜, 夜の, 午後の, 夕方の
+oclock: 時
+and-half: 半
+past-oclock: 分
+zone-before: -
+zone-after: 時間, 現地時間
+this: 今週の, 今週, 今度の, この
+next: 来週の, 来週, 次の
+last: 先週の, 先週, 前の
+place-ending: -
+place London: ロンドン
+# --- arithmetic
+plus: 足す, たす, プラス
+minus: 引く, ひく, マイナス
+times: 掛ける, かける
+divided-by: 割る, わる
+to-the-power-of: -
+exponent-after 2: の2乗, の二乗, 2乗, 二乗
+exponent-after 3: の3乗, の三乗, 3乗, 三乗
+exponent-before 2: 平方
+exponent-before 3: 立方
+dozen: ダース
+part 2: 半分
+part 3: -
+part 4: -
+letters-alone 3: k
+letters 6: M
+letters 9: -
+letters 12: -
+number 0: ゼロ, 零
+number 1000: 千
+number 1000000: ミリオン
+number 1000000000: ビリオン
+number 1000000000000: -
+myriad 10000: 万
+myriad 100000000: 億
+myriad 1000000000000: 兆

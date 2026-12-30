@@ -60,7 +60,9 @@ internal class Tokenizer(
     private val functionOf: (String) -> FunctionName?,
     private val isAbbreviation: (String) -> Boolean,
 ) {
-    fun tokenize(text: String, locale: LocaleData): TokenList = Run(text, NumberScanner(text, locale, syntax)).readAll()
+    fun tokenize(text: String, locale: LocaleData): TokenList = plainText(text, locale).let { plain ->
+        Run(plain, NumberScanner(plain, locale, syntax)).readAll()
+    }
 
     private inner class Run(private val text: String, private val numbers: NumberScanner) {
         private val tokens = mutableListOf<Token>()
@@ -82,7 +84,10 @@ internal class Tokenizer(
 
         private fun readToken(start: Int, spaceBefore: Boolean) {
             val code = text.codePointAt(start)
+            val date = dateFormat.matchAt(text, start)
             when {
+                date != null -> readDate(date.value, start, spaceBefore)
+
                 numbers.startsAt(start) && !(text[start] == '.' && isAfterAbbreviation(start)) -> readNumber(
                     start,
                     spaceBefore,
@@ -126,6 +131,17 @@ internal class Tokenizer(
                     digits = number.digits,
                     isPlainInteger = number.isPlainInteger,
                 )
+        }
+
+        /** Numbers and the dots between them, which are not decimal separators in any language. */
+        private fun readDate(date: String, start: Int, spaceBefore: Boolean) {
+            var position = start
+            for ((index, digits) in date.split(DOT).withIndex()) {
+                if (index > 0) tokens += Token.Symbol(Span(position - 1, position), DOT, spaceBefore = false)
+                val span = Span(position, position + digits.length)
+                tokens += Token.Number(span, digits, index == 0 && spaceBefore, digits.toBigDecimal(), digits, true)
+                position = span.end + 1
+            }
         }
 
         private fun readWord(start: Int, spaceBefore: Boolean) {
@@ -174,18 +190,6 @@ internal class Tokenizer(
             }
         }
 
-        /** Reads a sign such as `½`, whose plain form is two numbers and a slash. */
-        private fun fractionOrNull(sign: String, span: Span, spaceBefore: Boolean): Token? {
-            val parts = sign.split(FRACTION_SLASH).map { it.toIntOrNull() }
-            val numerator = parts.first()
-            val denominator = parts.getOrNull(1)
-            return if (parts.size != 2 || numerator == null || denominator == null) {
-                null
-            } else {
-                Token.VulgarFraction(span, sign, spaceBefore, numerator, denominator)
-            }
-        }
-
         /** The name of a function is one or two words, maybe with a number. The parenthesis is already in the list. */
         private fun isAfterFunctionName(): Boolean {
             val list = TokenList(tokens, invalidNumber = null)
@@ -205,11 +209,14 @@ internal class Tokenizer(
     }
 
     private companion object {
+        const val DOT = "."
+
+        /** Day, month and year, or the other way round. */
+        val dateFormat = Regex("""(?:\d{1,2}\.\d{1,2}\.\d{4}|\d{4}\.\d{1,2}\.\d{1,2})(?![\d.]*\d)""")
         const val ASCII_ARROW = "->"
         const val DOUBLE_ASTERISK = "**"
         const val POWER = "^"
         const val MAX_NAME_TOKENS = 2
-        const val FRACTION_SLASH = '/'
         const val SUBSCRIPT_MARK = '_'
         const val SUBSCRIPT_DIGITS = "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089"
         const val SUPERSCRIPT_DIGITS = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079"
@@ -240,3 +247,15 @@ internal class Tokenizer(
 
 /** The conversion sign. */
 public const val ARROW: String = "\u2192"
+
+/** Reads a sign such as `½`, whose plain form is two numbers and a slash. */
+private fun fractionOrNull(sign: String, span: Span, spaceBefore: Boolean): Token? {
+    val parts = sign.split('/').map { it.toIntOrNull() }
+    val numerator = parts.first()
+    val denominator = parts.getOrNull(1)
+    return if (parts.size != 2 || numerator == null || denominator == null) {
+        null
+    } else {
+        Token.VulgarFraction(span, sign, spaceBefore, numerator, denominator)
+    }
+}

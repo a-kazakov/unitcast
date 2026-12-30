@@ -1,0 +1,28 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 मील को किमी में | 5 miles → kilometers
+5 मील में कितने किलोमीटर | 5 miles → kilometers
+५ मील किलोमीटर में | 5 miles → kilometers
+20 डॉलर को रुपये में | 20 USD → INR
+कल सुबह 9 बजे | December 31, 2026, 9:00 am Luxembourg
+शाम 5 बजे टोक्यो | December 31, 2026, 5:00 pm Tokyo
+टोक्यो में समय | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+3 दिन बाद | December 30, 2026 + 3 days
+3 दिन पहले | December 30, 2026 − 3 days
+15 जनवरी 2026 | January 15, 2026
+500 का 20% | 20% × 500
+5 फुट 3 इंच सेमी में | 5 feet + 3 inches → centimeters
+80 वर्ग मीटर को वर्ग फुट में | 80 meters^2 → feet^2
+37 डिग्री सेल्सियस को फ़ारेनहाइट में | 37 degrees Celsius → degrees Fahrenheit
+60 किमी प्रति घंटा | 60 kilometers/hour
+ढाई घंटे को मिनट में | 2.5 hours → minutes
+पच्चीस किलो को पाउंड में | 25 kilograms → pounds
+1 तोला ग्राम में | 1 tola → grams
+100 हॉर्सपावर को किलोवाट में | 100 horsepower → kilowatts
+अगले सोमवार | January 4, 2027
+डेढ़ लीटर मिली में | 1.5 liters → milliliters
+10 इंच में कितने सेंटीमीटर | 10 inches → centimeters
+180 पाउंड को किलो में | 180 pounds → kilograms
+200 घटा 50 | 200 − 50
+आधा घंटा | (1 ÷ 2) hours
+500 पर 20% छूट | (100 − 20)% × 500
+10 रु | 10 INR

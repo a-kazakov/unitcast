@@ -12,46 +12,66 @@ import java.math.BigDecimal
 
 /** Reads the longest number in words at the start of a [scope]. */
 internal class NumberPhraseReader(private val scope: LiteralScope) {
+    private val start = scope.start
     private val algebra = scope.context.algebra
 
     fun read(): LiteralMatch? {
-        val article = scope.roleAt(scope.start, NumberWordRule.article)
-        val first = article?.end ?: scope.start
+        val article = scope.roleAt(start, NumberWordRule.article)
+        val first = article?.end ?: start
         val word = scope.numberWordAt(first)
         return when {
             word == null -> readDigits()
-            word.kind == NumberWordKind.Fraction -> readPart(first, word, hasArticle = article != null)
-            article != null && word.kind !in multiples -> null
+            word.value.kind == NumberWordKind.Fraction -> readPart(word, hasArticle = article != null)
+            article != null && word.value.kind !in multiples -> null
             else -> readCardinal(first, startsWithOne = article != null)
         }
     }
 
-    /** Digits and then words that multiply them. */
+    /** Digits and then words that multiply them, possibly several times with smaller and smaller words. */
     private fun readDigits(): LiteralMatch? {
-        val number = scope.token(scope.start) as? Token.Number
-        var end = scope.start + 1
-        var value = number?.value ?: BigDecimal.ONE
-        while (true) {
-            value *= multipleAt(end) ?: break
-            end++
+        var last = readMultiplied(start) ?: return null
+        var value = last.value
+        while (last.smallest > BigDecimal.ONE) {
+            val next = readMultiplied(last.end)?.takeIf { it.value < last.smallest } ?: break
+            value += next.value
+            last = next
         }
-        val phrase = if (number == null) null else readSum(value, end)
-        return phrase?.takeIf { it.end > scope.start + 1 }
+        return readSum(value, last.end).takeIf { it.end > start + 1 }
     }
 
-    private fun multipleAt(index: Int): BigDecimal? = scope.numberWordAt(index)?.takeIf { it.kind in multiples }?.value
+    private class Multiplied(
+        val end: Int,
+        val value: BigDecimal,
+        /** What the last word multiplies by, or one if there is no such word. */
+        val smallest: BigDecimal,
+    )
+
+    /** Digits at [index] and the words after them that multiply them. */
+    private fun readMultiplied(index: Int): Multiplied? {
+        var match = (scope.token(index) as? Token.Number)?.let { Multiplied(index + 1, it.value, BigDecimal.ONE) }
+        while (match != null) {
+            val multiple = scope.multipleAt(match.end) ?: break
+            match = Multiplied(multiple.end, match.value * multiple.value, multiple.value)
+        }
+        return match
+    }
 
     /** One part, such as a half. An article between it and a unit or a multiple is part of it. */
-    private fun readPart(index: Int, word: NumberWord, hasArticle: Boolean): LiteralMatch {
-        val article = scope.roleAt(index + 1, NumberWordRule.article)?.takeIf { !hasArticle }
-        val end = article?.end?.takeIf { scope.unitNamesAt(it).isNotEmpty() || multipleAt(it) != null } ?: (index + 1)
-        return multiplied(end, partOf(BigDecimal.ONE, word, scope.start, end))
+    private fun readPart(word: WordMatch<NumberWord>, hasArticle: Boolean): LiteralMatch {
+        val article = scope.roleAt(word.end, NumberWordRule.article)?.takeIf { !hasArticle }
+        val isBeforeMore = article != null &&
+            (scope.unitNamesAt(article.end).isNotEmpty() || scope.multipleAt(article.end) != null)
+        val end = if (isBeforeMore) article.end else word.end
+        return multiplied(end, partOf(BigDecimal.ONE, word.value, start, end))
     }
 
     /** The [number] up to the token [end] times the word after it, if that is a multiple. */
     private fun multiplied(end: Int, number: Outcome): LiteralMatch {
-        val multiple = multipleAt(end) ?: return LiteralMatch(end, number)
-        return LiteralMatch(end + 1, number.then { algebra.multiply(it, number(multiple, end, end + 1)) })
+        val multiple = scope.multipleAt(end) ?: return LiteralMatch(end, number)
+        return LiteralMatch(
+            multiple.end,
+            number.then { algebra.multiply(it, number(multiple.value, end, multiple.end)) },
+        )
     }
 
     private fun readCardinal(first: Int, startsWithOne: Boolean): LiteralMatch {
@@ -65,7 +85,7 @@ internal class NumberPhraseReader(private val scope: LiteralScope) {
         }
         val part = next?.takeIf { it.value.kind == NumberWordKind.Fraction && cardinal.last in countable }
         return when {
-            part != null -> multiplied(part.end, partOf(cardinal.value, part.value, scope.start, part.end))
+            part != null -> multiplied(part.end, partOf(cardinal.value, part.value, start, part.end))
             else -> readDecimals(cardinal.value, end) ?: readSum(cardinal.value, end)
         }
     }
@@ -73,14 +93,14 @@ internal class NumberPhraseReader(private val scope: LiteralScope) {
     /** The number word at [index], or the one after a hyphen or after a word that only connects. */
     private fun wordAfter(index: Int, cardinal: Cardinal): WordMatch<NumberWord>? {
         val hyphen = scope.token(index)
-        val isHyphen = index > scope.start && hyphen is Token.Symbol && hyphen.text == "-" && !hyphen.spaceBefore
+        val isHyphen = index > start && hyphen is Token.Symbol && hyphen.text == "-" && !hyphen.spaceBefore
         val connector = scope.roleAt(index, NumberWordRule.and)?.takeIf { cardinal.last in connectable }
         val position = when {
             isHyphen && !scope.token(index + 1).spaceBefore -> index + 1
-            connector != null && scope.numberWordAt(connector.end)?.kind in countable -> connector.end
+            connector != null && scope.numberWordAt(connector.end)?.value?.kind in countable -> connector.end
             else -> index
         }
-        return scope.numberWordAt(position)?.let { WordMatch(position + 1, it) }
+        return scope.numberWordAt(position)
     }
 
     /** Digits in words after a decimal mark. */
@@ -90,26 +110,31 @@ internal class NumberPhraseReader(private val scope: LiteralScope) {
         var value = whole
         var place = BigDecimal.ONE
         while (true) {
-            val digit = scope.numberWordAt(end)?.takeIf { it.kind == NumberWordKind.Unit && it.value < BigDecimal.TEN }
+            val digit = scope.numberWordAt(end)
+                ?.takeIf { it.value.kind == NumberWordKind.Unit && it.value.value < BigDecimal.TEN } ?: break
             place = place.movePointLeft(1)
-            value += place * (digit ?: break).value
-            end++
+            value += place * digit.value.value
+            end = digit.end
         }
-        return if (end == mark.end) null else LiteralMatch(end, Outcome.Accepted(number(value, scope.start, end)))
+        return if (end == mark.end) null else LiteralMatch(end, Outcome.Accepted(number(value, start, end)))
     }
 
     /** The number itself, or the sum of it and one part: two and a half. */
     private fun readSum(whole: BigDecimal, end: Int): LiteralMatch {
-        val number = number(whole, scope.start, end)
+        val number = number(whole, start, end)
+        val half = scope.roleAt(end, NumberWordRule.andHalf)
+        if (half != null) {
+            return LiteralMatch(half.end, Outcome.Accepted(number(whole + oneHalf, start, half.end)))
+        }
         val and = scope.roleAt(end, NumberWordRule.and)
         val article = and?.let { scope.roleAt(it.end, NumberWordRule.article) }
         val index = article?.end ?: and?.end
-        val part = index?.let { scope.numberWordAt(it) }?.takeIf { it.kind == NumberWordKind.Fraction }
+        val part = index?.let { scope.numberWordAt(it) }?.takeIf { it.value.kind == NumberWordKind.Fraction }
         return if (part == null) {
             LiteralMatch(end, Outcome.Accepted(number))
         } else {
-            val outcome = partOf(BigDecimal.ONE, part, index, index + 1).then { algebra.add(number, it) }
-            multiplied(index + 1, outcome)
+            val outcome = partOf(BigDecimal.ONE, part.value, index, part.end).then { algebra.add(number, it) }
+            multiplied(part.end, outcome)
         }
     }
 
@@ -119,13 +144,22 @@ internal class NumberPhraseReader(private val scope: LiteralScope) {
     private fun number(value: BigDecimal, start: Int, end: Int): Operand = Operand.number(value, scope.span(start, end))
 
     private companion object {
-        /** Words that can follow digits or an article. */
-        val multiples = setOf(NumberWordKind.Hundred, NumberWordKind.Dozen, NumberWordKind.Scale)
+        val oneHalf = BigDecimal("0.5")
 
         /** Words after which a connecting word can come. */
-        val connectable = setOf(NumberWordKind.Hundred, NumberWordKind.Scale)
+        val connectable =
+            setOf(NumberWordKind.Hundred, NumberWordKind.Hundreds, NumberWordKind.Scale, NumberWordKind.Myriad)
 
         /** Words that count parts, and words that can follow a connecting word. */
         val countable = setOf(NumberWordKind.Unit, NumberWordKind.Ten)
     }
 }
+
+/** Words that can follow digits or an article. */
+private val multiples =
+    setOf(NumberWordKind.Hundred, NumberWordKind.Dozen, NumberWordKind.Scale, NumberWordKind.Myriad)
+
+private fun LiteralScope.multipleAt(index: Int): WordMatch<BigDecimal>? =
+    numberWordAt(index)?.takeIf { it.value.kind in multiples }?.let { WordMatch(it.end, it.value.value) }
+        // The word may only be the beginning of the name of a unit.
+        ?.takeIf { word -> unitNamesAt(index).none { it.end > word.end } }

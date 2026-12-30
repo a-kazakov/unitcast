@@ -7,6 +7,6 @@ dependencies {
     api(projects.parser.core)
     api(projects.units)
     implementation(projects.converter)
-    implementation(projects.language.english)
+    implementation(projects.language)
     implementation(projects.parser.rules)
 }

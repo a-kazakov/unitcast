@@ -34,7 +34,7 @@ private fun usualUnitOf(amount: Amount, conversion: Conversion): UnitExpression?
 
 /** The angle is in the unit of angles that the user likes most. */
 private fun polarForm(value: Scalar.Finite, favourites: Map<String, Double>, conversion: Conversion): Answer.Polar {
-    val angles = UnitData.catalog.angles.all.map { Candidate(UnitData.expression(it.id)) }
+    val angles = UnitData.angles.all.map { Candidate(UnitData.expression(it.id)) }
     val family = checkNotNull(Families.of(angles.first(), angles.first().dimension)) { "no family has angles" }
     val liked = angles.filter { it.key in favourites }.maxByOrNull { favourites.getValue(it.key) }
     val unit = (liked ?: family.members.first()).unit

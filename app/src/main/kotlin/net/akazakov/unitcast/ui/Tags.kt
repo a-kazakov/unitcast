@@ -1,0 +1,15 @@
+package net.akazakov.unitcast.ui
+
+internal object Tags {
+    const val FIELD = "field"
+    const val PARSED = "parsed"
+    const val ANSWER = "answer"
+    const val OPTION = "option"
+    const val READING = "reading"
+    const val HISTORY = "history"
+    const val HISTORY_SCREEN = "history screen"
+    const val KEYS = "keys"
+    const val UNIT = "unit"
+    const val EXAMPLE = "example"
+    const val EXPLANATION = "explanation"
+}

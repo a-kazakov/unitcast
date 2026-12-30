@@ -61,6 +61,7 @@ class SubstitutionTest {
             "3 B for 2 A/B" to "(3 B) * (2 A/B)",
             "6 A in 2 B" to "(6 A) / (2 B)",
             "6 A over 2 B" to "(6 A) / (2 B)",
+            "3 B over 2 A/B" to "(3 B) * (2 A/B)",
             "6 A per 2 B" to "(6 A) / (2 B)",
             "2 A per B * 3 B" to "(2 A/B) * (3 B)",
             "2 A/B in a" to "(2 A/B) in a/B",

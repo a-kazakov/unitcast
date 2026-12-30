@@ -6,8 +6,8 @@ import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.engine.ShownAnswer
 import net.akazakov.unitcast.engine.UnitWord
+import net.akazakov.unitcast.engine.WordChoice
 import net.akazakov.unitcast.evaluator.EvaluationError
-import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.ParseError
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.Span
@@ -33,7 +33,7 @@ data class ScreenState(
 class Result(
     val text: String,
     val parsed: ParsedLine,
-    val words: List<AmbiguousWord>,
+    val words: List<WordChoice>,
     val answers: List<ShownAnswer>,
     /** The date of the exchange rates, if the answers depend on them and they are older than yesterday. */
     val oldRatesDate: LocalDate?,

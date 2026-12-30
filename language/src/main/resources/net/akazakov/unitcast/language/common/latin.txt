@@ -1,0 +1,140 @@
+# The international symbols of units and prefixes, `id||symbol|other forms`. They are for the languages that write units
+# in Latin letters and for units without a symbol of their own; English has its own ones in its files.
+meter||m|~m
+mile||mi|mi
+yard||yd|yd
+foot||ft|ft
+inch||in|in
+nautical-mile||nmi|nmi
+light-year||ly|~ly
+astronomical-unit||AU|!AU,au
+parsec||pc|~pc
+angstrom||Å|!Å
+gram||g|~g
+ounce||oz|oz
+pound||lb|lb,lbs
+tonne||t|t
+troy-ounce||troy oz|troy oz,ozt
+troy-pound||troy lb|troy lb
+pennyweight||dwt|dwt
+carat||ct|ct
+hundredweight||cwt|cwt
+solar-mass||M☉|
+liter||L|~L,~l
+gallon||gal|gal
+imperial-gallon||imp gal|imp gal
+fluid-ounce||fl oz|fl oz
+pint||pt|pt
+imperial-pint||imp pt|imp pt
+quart||qt|qt
+tablespoon||tbsp|tbsp
+teaspoon||tsp|tsp
+bushel||bu|bu
+oil-barrel||bbl|bbl
+acre-foot||acre·ft|
+hectare||ha|ha
+second||s|~s
+minute||min|min
+hour||h|!h
+celsius||°C|!C,°C,° C
+fahrenheit||°F|!F,°F,° F
+kelvin||K|~K
+rankine||°R|°R
+reaumur||°Ré|
+knot||kt|kt,kn
+light-speed||c|!c
+standard-gravity||g₀|!g,g0
+galileo||Gal|!Gal
+milligal||mGal|!mGal
+newton||N|~N
+pound-force||lbf|lbf
+kilogram-force||kgf|kgf
+poundal||pdl|
+dyne||dyn|dyn
+newton-meter||N·m|!Nm,!N·m,N-m
+pound-foot||lbf·ft|lb-ft,lbf-ft
+inch-pound||in·lbf|in-lb,in-lbs,in-lbf
+ounce-inch||ozf·in|oz-in
+kilogram-force-centimeter||kgf·cm|kgf-cm
+joule||J|~J
+watt-hour||Wh|~Wh
+calorie||cal|cal
+kilocalorie||kcal|kcal
+electronvolt||eV|~eV
+btu||BTU|btu
+erg||erg|
+foot-pound||ft·lbf|ft-lb,ft-lbs,ft-lbf
+horsepower-hour||hp·h|hph
+ton-of-oil||toe|toe
+watt||W|~W
+horsepower||hp|hp
+metric-horsepower||PS|!PS
+ton-of-refrigeration||TR|!TR
+pascal||Pa|~Pa
+bar||bar|~bar
+atmosphere||atm|atm
+torr||Torr|
+millimeter-mercury||mmHg|mmHg,mm Hg
+inch-mercury||inHg|inHg,in Hg
+byte||B|%B
+bit||bit|~b,~bit
+hertz||Hz|~Hz
+revolution||rev|rev
+radian||rad|~rad
+degree||°|
+gradian||gon|gon,grad
+arcminute||arcmin|arcmin
+arcsecond||arcsec|arcsec
+ampere||A|~A
+volt||V|~V
+ohm||Ω|~Ω,~ohm
+farad||F|~F
+coulomb||C|~C
+ampere-hour||Ah|~Ah
+sievert||Sv|~Sv
+rem||rem|~rem
+gray||Gy|~Gy
+rad||rd|rad
+becquerel||Bq|~Bq
+curie||Ci|~Ci
+roentgen||R|
+lumen||lm|~lm
+candela||cd|~cd
+lux||lx|~lx
+foot-candle||fc|!fc
+phot||ph|
+nit||nt|
+stilb||sb|
+foot-lambert||fL|!fL
+diopter||dpt|
+jansky||Jy|!Jy
+liter-per-100-km||L/100 km|L/100km,L/100 km,L / 100 km
+kilowatt-hour-per-100-km||kWh/100 km|kWh/100km,kWh/100 km,kWh / 100 km
+decibel||dB|!dB
+^yotta||Y
+^zetta||Z
+^exa||E
+^peta||P
+^tera||T
+^giga||G
+^mega||M
+^kilo||k
+^hecto||h
+^deca||da
+^deci||d
+^centi||c
+^milli||m
+^micro||µ,u
+^nano||n
+^pico||p
+^femto||f
+^atto||a
+^zepto||z
+^yocto||y
+^kibi||Ki|K
+^mebi||Mi|M
+^gibi||Gi|G
+^tebi||Ti|T
+^pebi||Pi|P
+^exbi||Ei|E
+>kilometer/second|!km/s

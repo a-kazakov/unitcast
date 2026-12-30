@@ -18,6 +18,9 @@ public class Dimension(exponents: Map<BaseDimension, Fraction>) {
     /** Whether this is the dimension of a plain number. */
     public val isNone: Boolean get() = exponents.isEmpty()
 
+    /** Whether this is one base dimension and no product. */
+    internal val isBase: Boolean get() = exponents.values.singleOrNull() == Fraction.One
+
     private val hash = this.exponents.hashCode()
 
     public operator fun times(other: Dimension): Dimension = when {
