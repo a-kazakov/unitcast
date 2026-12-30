@@ -12,6 +12,7 @@ import net.akazakov.unitcast.parser.rules.interval.IntervalRule
 import net.akazakov.unitcast.parser.rules.into.IntoRule
 import net.akazakov.unitcast.parser.rules.lasting.ForRule
 import net.akazakov.unitcast.parser.rules.mixed.MixedNumberRule
+import net.akazakov.unitcast.parser.rules.modulo.ModuloRule
 import net.akazakov.unitcast.parser.rules.neighbour.NeighbourRule
 import net.akazakov.unitcast.parser.rules.numberword.NumberWordRule
 import net.akazakov.unitcast.parser.rules.numeralbase.NumeralBaseRule
@@ -38,6 +39,7 @@ public val contextRules: List<ContextRule> =
         ByRule,
         ThanRule,
         ChooseRule,
+        ModuloRule,
         NumeralBaseRule,
         NumberWordRule,
         DateTimeRule,

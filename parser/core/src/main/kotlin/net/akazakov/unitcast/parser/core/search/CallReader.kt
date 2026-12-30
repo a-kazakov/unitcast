@@ -4,13 +4,13 @@ import net.akazakov.unitcast.parser.core.rule.Level
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.token.ARGUMENT_SEPARATOR
-import net.akazakov.unitcast.parser.core.tree.MathFunction
+import net.akazakov.unitcast.parser.core.token.FunctionWord
 
-/** Reads calls of functions. */
+/** Reads calls of functions, with and without parentheses. */
 internal class CallReader(
     private val state: SearchState,
+    private val units: UnitReader,
     private val source: ExpressionSource,
-    private val functions: FunctionCalls,
 ) {
     private val tokens = state.tokens
 
@@ -32,7 +32,7 @@ internal class CallReader(
     }
 
     fun callsAt(start: Int): List<Candidate> {
-        val name = state.words.functionAt(start) ?: return emptyList()
+        val name = state.words.functions.callAt(start) ?: return emptyList()
         val calls = mutableListOf<Candidate>()
         val open = CandidateTable<Arguments>({ it.key })
         open.add(good(name.end + 1, Arguments(emptyList()), Evidence.None))
@@ -43,12 +43,33 @@ internal class CallReader(
                 when {
                     next.end >= tokens.size -> calls += broken(tokens.size, state.incomplete, extended.evidence)
                     isSeparator(next.end) -> open.add(extended)
-                    tokens.isSymbol(next.end, ")") -> calls += finished(start, name.value, extended)
+                    tokens.isSymbol(next.end, ")") -> calls += finished(start, name, extended)
                     else -> state.stopAt(next.end)
                 }
             }
         }
         return calls
+    }
+
+    /**
+     * A function without parentheses, which takes the next value with its sign and its unit. If that value could also
+     * be shorter, this only counts if the query has no other meaning. A unit that stands before numbers stays a unit.
+     */
+    fun prefixCallsAt(start: Int): List<Candidate> {
+        val name = state.words.functions.prefixAt(start)?.takeIf { units.unitsBeforeNumber(start).isEmpty() }
+            ?: return emptyList()
+        val operands = state.budget.nested { source.expressions(Level.Unary, name.end) }
+        val longest = operands.filter { it.error == null }.maxOfOrNull { it.end }
+        return operands.map { operand ->
+            val isShorter = longest != null && operand.end < longest
+            val evidence = if (isShorter) operand.evidence + Evidence.lastResort() else operand.evidence
+            val argument = operand.value
+            if (argument == null) {
+                broken(operand.end, checkNotNull(operand.error), evidence)
+            } else {
+                called(start, name, listOf(argument), operand.end, evidence)
+            }
+        }
     }
 
     private fun isSeparator(index: Int): Boolean = SEPARATORS.any { tokens.isSymbol(index, it) }
@@ -65,15 +86,24 @@ internal class CallReader(
         }
     }
 
-    private fun finished(start: Int, function: MathFunction, arguments: ScopeMatch<Arguments>): Candidate {
+    private fun finished(start: Int, function: FunctionWord, arguments: ScopeMatch<Arguments>): Candidate {
         val error = arguments.error
         return if (error != null) {
             broken(arguments.end, error, arguments.evidence)
         } else {
-            val operands = arguments.value?.operands.orEmpty()
-            val outcome = functions.call(function, operands, tokens.span(start, arguments.end))
-            state.candidate(start, arguments.end, outcome, arguments.evidence)
+            called(start, function, arguments.value?.operands.orEmpty(), arguments.end, arguments.evidence)
         }
+    }
+
+    private fun called(
+        start: Int,
+        function: FunctionWord,
+        arguments: List<Operand>,
+        end: Int,
+        evidence: Evidence,
+    ): Candidate {
+        val outcome = state.context.functions.call(function, arguments, tokens.span(start, end))
+        return state.candidate(start, end, outcome, evidence)
     }
 
     private companion object {

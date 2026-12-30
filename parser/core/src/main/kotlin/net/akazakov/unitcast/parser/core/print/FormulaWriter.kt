@@ -46,7 +46,10 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
 
             is Percent -> writePostfix(node.magnitude, words.percent) { it is NumberLiteral }
 
-            is Factorial -> writePostfix(node.operand, "!") { it.binding == Binding.Atom }
+            is Factorial -> writePostfix(node.operand, "!".repeat(node.step)) {
+                // Two signs next to each other are one operator.
+                it.binding == Binding.Atom && it !is Factorial
+            }
 
             is Timestamp -> {
                 // Like the number of a year, this one has no groups.
@@ -106,9 +109,13 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
 
     private fun writeCall(node: Call) {
         val separator = if (locale.decimalSeparator == ARGUMENT_SEPARATOR) ";" else "$ARGUMENT_SEPARATOR"
-        text.append("${words.nameOf(node.function)}(")
+        val name = words.nameOf(node.function)
+        val index = node.arguments.last().takeIf { name.isIndexed } as? NumberLiteral
+        text.append(name.phrase)
+        if (index != null) text.append(words.leaf(index, locale), index.span)
+        text.append("(")
         asArguments(true) {
-            node.arguments.forEachIndexed { index, argument ->
+            node.arguments.filter { it !== index }.forEachIndexed { index, argument ->
                 if (index > 0) text.append("$separator ")
                 write(argument)
             }

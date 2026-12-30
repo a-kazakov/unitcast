@@ -4,7 +4,11 @@ import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ParseError
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.language.FunctionName
 import net.akazakov.unitcast.parser.core.language.NumberSyntax
+import net.akazakov.unitcast.parser.core.rule.Operand
+import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import java.math.BigDecimal
 
 /** Tokens of one query; the last one is [Token.End]. */
@@ -20,6 +24,16 @@ internal class TokenList(
     operator fun get(index: Int): Token = tokens[minOf(index, size)]
 
     fun isSymbol(index: Int, sign: String): Boolean = get(index).let { it is Token.Symbol && it.text == sign }
+
+    /** The number at [index] if it belongs to the word before it. */
+    fun indexAt(index: Int): Operand? = when (val token = get(index)) {
+        is Token.Subscript -> Operand(NumberLiteral(token.value, token.text, token.span), ValueType.Number)
+
+        is Token.Number if !token.spaceBefore ->
+            Operand(NumberLiteral(token.value, token.digits.removeSuffix("."), token.span), ValueType.Number)
+
+        else -> null
+    }
 
     /** The text of the tokens as it is looked up: one space between separated tokens, numbers without a locale. */
     fun key(start: Int, end: Int): String = (start..<end).joinToString("") { index ->
@@ -37,13 +51,13 @@ internal class TokenList(
 }
 
 /**
- * Splits a text into tokens. It knows no word: [isFunctionName] tells it where commas separate arguments, and
+ * Splits a text into tokens. It knows no word: [functionOf] tells it where commas separate arguments, and
  * [isAbbreviation] which words a dot belongs to, so that it does not begin the number after them.
  */
 internal class Tokenizer(
     private val syntax: NumberSyntax,
     private val ignoredEndings: Set<String>,
-    private val isFunctionName: (String) -> Boolean,
+    private val functionOf: (String) -> FunctionName?,
     private val isAbbreviation: (String) -> Boolean,
 ) {
     fun tokenize(text: String, locale: LocaleData): TokenList = Run(text, NumberScanner(text, locale, syntax)).readAll()
@@ -75,6 +89,10 @@ internal class Tokenizer(
                 )
 
                 code in SUPERSCRIPTS -> readSuperscript(start, spaceBefore)
+
+                code in SUBSCRIPT_DIGITS -> readSubscript(start, spaceBefore)
+
+                text[start] == SUBSCRIPT_MARK && numbers.startsAt(start + 1) -> readSubscript(start, spaceBefore)
 
                 Character.isLetter(code) -> readWord(start, spaceBefore)
 
@@ -125,6 +143,22 @@ internal class Tokenizer(
             tokens += Token.Superscript(span, digits, spaceBefore, exponent ?: 1)
         }
 
+        /** Lowered digits, or a number after an underscore, which is how a keyboard writes them. */
+        private fun readSubscript(start: Int, spaceBefore: Boolean) {
+            if (text[start] == SUBSCRIPT_MARK) {
+                val number = numbers.scan(start + 1, grouping = false)
+                val span = Span(start, number.end)
+                if (number.value == null && invalidNumber == null) {
+                    invalidNumber = ParseError(Reason.InvalidNumber, span)
+                }
+                tokens += Token.Subscript(span, number.digits, spaceBefore, number.value ?: BigDecimal.ZERO)
+            } else {
+                val end = text.endOfRun(start) { it in SUBSCRIPT_DIGITS }
+                val digits = normalized(text.substring(start, end))
+                tokens += Token.Subscript(Span(start, end), digits, spaceBefore, digits.toBigDecimal())
+            }
+        }
+
         private fun readSign(start: Int, spaceBefore: Boolean) {
             val pair = listOf(ASCII_ARROW, DOUBLE_ASTERISK).find { text.startsWith(it, start) }
             val span = Span(start, if (pair == null) text.nextCodePoint(start) else start + pair.length)
@@ -152,11 +186,21 @@ internal class Tokenizer(
             }
         }
 
-        /** The name of a function is a word, or a word and digits. The parenthesis is already in the list. */
+        /** The name of a function is one or two words, maybe with a number. The parenthesis is already in the list. */
         private fun isAfterFunctionName(): Boolean {
-            val end = tokens.lastIndex
             val list = TokenList(tokens, invalidNumber = null)
-            return (1..MAX_NAME_TOKENS).any { it <= end && isFunctionName(list.key(end - it, end)) }
+            val end = tokens.lastIndex
+            fun nameBefore(index: Int) = (1..MAX_NAME_TOKENS).firstNotNullOfOrNull {
+                if (it > index) {
+                    null
+                } else {
+                    functionOf(
+                        list.key(index - it, index),
+                    )
+                }
+            }
+            return nameBefore(end) != null ||
+                (end > 0 && list.indexAt(end - 1) != null && nameBefore(end - 1)?.isIndexed == true)
         }
     }
 
@@ -166,6 +210,8 @@ internal class Tokenizer(
         const val POWER = "^"
         const val MAX_NAME_TOKENS = 2
         const val FRACTION_SLASH = '/'
+        const val SUBSCRIPT_MARK = '_'
+        const val SUBSCRIPT_DIGITS = "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089"
         const val SUPERSCRIPT_DIGITS = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079"
         const val SUPERSCRIPTS = "$SUPERSCRIPT_DIGITS⁻"
 

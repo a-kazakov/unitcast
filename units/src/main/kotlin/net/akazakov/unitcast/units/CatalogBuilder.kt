@@ -70,6 +70,7 @@ internal class CatalogBuilder(private val file: UnitFile, currencies: CurrencyFi
                     form.writtenBefore,
                     setOfNotNull(form.region),
                     form.writtenAfter,
+                    isPart = form.isPart,
                 )
             }
         }

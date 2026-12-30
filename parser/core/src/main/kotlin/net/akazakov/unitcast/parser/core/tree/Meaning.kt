@@ -38,14 +38,14 @@ private fun Node.toUnfoldedForm(): Form = when (this) {
     is NumberLiteral -> Form.Fixed(value)
     is ConstantValue -> Form.Fixed(constant)
     is Percent -> Form.Composite(Head.Percent, listOf(magnitude.toForm()))
-    is Factorial -> Form.Composite(Head.Factorial, listOf(operand.toForm()))
+    is Factorial -> Form.Composite(Head.Factorial to step, listOf(operand.toForm()))
     is Quantity, is Binary, is PerUnit, is Negate -> operationOf(this)
     is Call -> Form.Composite(function, arguments.map { it.toForm() })
     is DateValue -> Form.Fixed(date)
     is TimeOfDay -> Form.Fixed(time to zone?.id)
     is Moment -> Form.Fixed(dateTime to zone.id)
     is Timestamp -> Form.Composite(Head.Timestamp, listOf(seconds.toForm()))
-    is Convert -> Form.Composite(target.toKey(), listOf(value.toForm()))
+    is Convert -> Form.Composite(target.toKey() to isNumber, listOf(value.toForm()))
 }
 
 private fun operationOf(node: Node): Form = when {

@@ -21,7 +21,9 @@ internal class Diagnosis(private val state: SearchState, private val search: Sea
     private val tokens = state.tokens
 
     fun verdict(): Verdict {
-        val (whole, partial) = search.expressions(Level.Conversion, 0).partition { it.end >= tokens.size }
+        val (whole, partial) = search.expressions(Level.Conversion, 0)
+            .filterNot { it.value?.type?.isPart == true }
+            .partition { it.end >= tokens.size }
         partial.forEach { state.stopAt(it.end) }
         val best = whole.filter { it.error == null }.minByOrNull { it.evidence.cost }
         return if (best == null) {

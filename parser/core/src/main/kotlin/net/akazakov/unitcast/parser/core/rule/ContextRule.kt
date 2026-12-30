@@ -149,5 +149,6 @@ public class RuleContext internal constructor(
     public val here: NamedZone,
     public val algebra: Algebra,
     public val moments: MomentAlgebra,
+    public val functions: FunctionCalls,
     public val language: LanguagePack,
 )

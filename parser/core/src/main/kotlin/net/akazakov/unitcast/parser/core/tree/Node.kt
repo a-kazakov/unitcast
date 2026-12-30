@@ -13,7 +13,7 @@ import java.time.LocalTime
  * A value that the query mentions once and uses twice, like the base of a percent change, appears twice
  * with the same [span].
  */
-public sealed class Node(parts: List<Node> = emptyList()) {
+public sealed class Node(internal val parts: List<Node> = emptyList()) {
     /** The part of the query that this node comes from. */
     public abstract val span: Span
 
@@ -35,7 +35,16 @@ public data class NumberLiteral(
 /** A mathematical constant. */
 public data class ConstantValue(val constant: Constant, override val span: Span) : Node()
 
-public enum class Constant { Pi, E }
+public enum class Constant {
+    Pi,
+
+    /** Two pi. */
+    Tau,
+    E,
+
+    /** The golden ratio. */
+    Phi,
+}
 
 /** A [magnitude] of a [unit]. */
 public data class Quantity(val magnitude: Node, val unit: UnitExpression, override val span: Span) :
@@ -54,7 +63,8 @@ public data class Percent(val magnitude: Node, override val span: Span) : Node(l
 
 public data class Negate(val operand: Node, override val span: Span) : Node(listOf(operand))
 
-public data class Factorial(val operand: Node, override val span: Span) : Node(listOf(operand))
+/** The product of the [operand] and all smaller numbers above zero, each less than the one before it by the [step]. */
+public data class Factorial(val operand: Node, override val span: Span, val step: Int = 1) : Node(listOf(operand))
 
 /** An arithmetic operation. The left side may be a moment, the right side may be a duration to add to it. */
 public data class Binary(val operator: Operator, val left: Node, val right: Node, override val span: Span) :
@@ -68,7 +78,13 @@ internal tailrec fun Node.lastOperand(): Node = if (this is Binary) right.lastOp
 public enum class Operator { Add, Subtract, Multiply, Divide, Power }
 
 /** A function applied to one or more [arguments]. */
-public data class Call(val function: MathFunction, val arguments: List<Node>, override val span: Span) : Node(arguments)
+public data class Call(
+    val function: MathFunction,
+    val arguments: List<Node>,
+    override val span: Span,
+    /** The unit that the user prefers for the angle that an inverse function returns. */
+    val angle: UnitFactor? = null,
+) : Node(arguments)
 
 /** A calendar date. As a moment it is the start of the day in the zone of the user. */
 public data class DateValue(val date: LocalDate, override val span: Span) : Node()
@@ -88,7 +104,23 @@ public data class Moment(val dateTime: LocalDateTime, val zone: NamedZone, overr
 public data class Timestamp(val seconds: Node, override val span: Span) : Node(listOf(seconds))
 
 /** A [value] that has to be shown in the form [target]. */
-public data class Convert(val value: Node, val target: Target, override val span: Span) : Node(listOf(value))
+public data class Convert(
+    val value: Node,
+    val target: Target,
+    override val span: Span,
+    /** Whether the formula around it only needs the number before the unit of the target. */
+    val isNumber: Boolean = false,
+) : Node(listOf(value))
+
+/** The units in this tree that the text leaves open, one for each place. */
+internal fun Node.openUnits(): List<UnitFactor> {
+    val own = when (this) {
+        is Quantity -> unit.factors
+        is Convert -> (target as? Target.Unit)?.expression?.factors.orEmpty()
+        else -> emptyList()
+    }
+    return (own.filter { it.isOpen } + parts.flatMap { it.openUnits() }).distinctBy { it.span }
+}
 
 /** A product of powers of units, in the order in which they are written. */
 public data class UnitExpression(val factors: List<UnitFactor>)
@@ -102,6 +134,11 @@ public data class UnitFactor(
     val unit: CatalogUnit,
     /** Never zero; negative for a unit in the denominator. */
     val exponent: Int,
-    /** The word that names the unit. One word can stand for several factors. */
+    /**
+     * The word that names the unit. One word can stand for several factors. For a unit that [isOpen] this is the place
+     * that a choice of the user refers to.
+     */
     val span: Span,
+    /** Whether the text leaves the unit out and says nothing about it, so that the user may want another one. */
+    val isOpen: Boolean = false,
 )

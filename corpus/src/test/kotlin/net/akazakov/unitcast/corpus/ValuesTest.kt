@@ -56,7 +56,7 @@ class ValuesTest {
         )
 
         assertEquals(emptyList<String>(), problems)
-        assertEquals(3148, rows.size)
+        assertEquals(3495, rows.size)
     }
 
     @Test

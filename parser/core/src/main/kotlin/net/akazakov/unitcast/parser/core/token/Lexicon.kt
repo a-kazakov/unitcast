@@ -3,8 +3,8 @@ package net.akazakov.unitcast.parser.core.token
 import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
+import net.akazakov.unitcast.parser.core.language.FunctionName
 import net.akazakov.unitcast.parser.core.language.LanguagePack
-import net.akazakov.unitcast.parser.core.tree.MathFunction
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 
 /** The longest phrase of the catalog or of the language pack has this many tokens. */
@@ -26,9 +26,7 @@ internal class Lexicon(private val catalog: UnitCatalog, private val language: L
 
     fun zoneOf(key: String): NamedZone? = language.zones.find(key)
 
-    fun isFunctionName(key: String): Boolean = functionOf(key) != null
-
-    fun functionOf(key: String): MathFunction? = usesOf(key).firstNotNullOfOrNull { it as? WordUse.Function }?.function
+    fun functionOf(key: String): FunctionName? = usesOf(key).firstNotNullOfOrNull { it as? WordUse.Function }?.name
 
     /** Whether [key] is a phrase if a dot follows it. */
     fun isAbbreviation(key: String): Boolean = key.lowercase() + DOT in abbreviations

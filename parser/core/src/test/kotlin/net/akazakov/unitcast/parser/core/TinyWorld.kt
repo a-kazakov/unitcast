@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core
 
+import net.akazakov.unitcast.parser.core.catalog.AngleUnits
 import net.akazakov.unitcast.parser.core.catalog.BaseDimension
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Dimension
@@ -20,11 +21,12 @@ internal val lapse: Dimension = Dimension.of(BaseDimension("lapse"))
 internal val blip: CatalogUnit = CatalogUnit("blip", "blip", "blips", stretch, sizeRank = 1)
 internal val zork: CatalogUnit = CatalogUnit("zork", "zork", "zorks", lapse, sizeRank = 1)
 internal val whirl: CatalogUnit = CatalogUnit("whirl", "whirl", "whirls", Dimension.None, sizeRank = 1)
+internal val twirl: CatalogUnit = CatalogUnit("twirl", "twirl", "twirls", Dimension.None, sizeRank = 0)
 
 /** Two units, one function name of two tokens and no context rule: what the core can do alone. */
 internal object TinyWorld {
     val catalog: UnitCatalog = UnitCatalog(
-        spellings = listOf(blip, zork, whirl)
+        spellings = listOf(blip, zork, whirl, twirl)
             .flatMap { unit -> listOf(unit.one, unit.many).map { UnitSpelling(it, UnitReading(unit)) } } +
             listOf(
                 UnitSpelling("¤", UnitReading(blip), writtenBefore = true),
@@ -34,10 +36,12 @@ internal object TinyWorld {
                 UnitSpelling("Z/", UnitReading(zork), caseSensitive = true, writtenBefore = true, writtenAfter = false),
                 UnitSpelling("z", UnitReading(blip)),
                 UnitSpelling("M", UnitReading(zork), caseSensitive = true),
+                UnitSpelling("tick", UnitReading(zork)),
+                UnitSpelling("tick", UnitReading(twirl), isPart = true),
                 UnitSpelling("heap of blips", UnitReading(UnitReading(blip).factors, count = BigDecimal(20))),
             ),
         clock = zork,
-        angle = whirl,
+        angles = AngleUnits(listOf(whirl, twirl), circular = whirl),
     )
     val locale: LocaleData = LocaleData("XX", decimalSeparator = '.', groupSeparator = ',', DateOrder.MonthFirst)
 

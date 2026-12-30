@@ -111,7 +111,10 @@ public sealed interface TargetMatch {
 
 /** Something after a number that is part of the arithmetic and not of a rule. */
 public enum class Follower {
-    /** It belongs to the number and to nothing else: an exponent in any form, or letters that multiply it. */
+    /**
+     * It belongs to the number and to nothing else: an exponent in any form, letters that multiply it, or a constant or
+     * a function that it multiplies.
+     */
     NumberPart,
 
     /** A sign or a word for an operation with the next value. */

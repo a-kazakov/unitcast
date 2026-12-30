@@ -33,9 +33,9 @@ internal class UnitChoice(
     fun answers(): List<Answer.Quantity> {
         if (target != null) return listOf(numbers.answerIn(target) ?: lastResort())
         val listed = listed()
-        // It says nothing to repeat a unit that the user has written.
+        // It says nothing to repeat a unit that the user has written, unless the number in it is new.
         val chosen = (leading() + liked(listed) + listed + numbers.unreadable(columns.flatten()).filterNot(::isGuess))
-            .filterNot { amount.isWritten && it.key == source?.key }
+            .filterNot { amount.isWritten && !amount.isChain && it.key == source?.key }
         return chosen.distinctBy { it.key }.mapNotNull(numbers::answerIn).ifEmpty { listOf(lastResort()) }
     }
 

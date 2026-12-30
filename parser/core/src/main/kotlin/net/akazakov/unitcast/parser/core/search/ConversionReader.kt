@@ -24,7 +24,7 @@ internal class ConversionReader(
         val words = parts.conversions.mapNotNull { state.words.roleAt(left.end, it.role)?.end }
         val sign = listOf(left.end + 1).filter { tokens.isSymbol(left.end, ARROW) }
         val ends = (words + sign).distinct()
-        val named = ends.flatMap { targetsAt(it) }.map { converted(start, left, it) }
+        val named = ends.flatMap { targetsAt(it, left) }.map { converted(start, left, it) }
         // A word that converts may also name a unit. It is one if nothing follows it and the value converts to it, but
         // no other word changes its meaning for that: then the query is not finished yet.
         val isFree = ends.isEmpty() || (ends.all { it >= tokens.size } && left.evidence.cost == 0)
@@ -33,7 +33,7 @@ internal class ConversionReader(
     }
 
     /** The value converted into a target that ends the query directly after it, if that is possible. */
-    private fun adjacent(start: Int, left: Candidate): List<Candidate> = targetsAfter(left.end, isAdjacent = true)
+    private fun adjacent(start: Int, left: Candidate): List<Candidate> = targetsAfter(left.end, left, isAdjacent = true)
         .filterNot { it.value is Target.Unit && endings.endsWithNumber(left) }
         .filter { it.end >= tokens.size && it.error == null }
         .map { converted(start, left, it) }
@@ -52,13 +52,15 @@ internal class ConversionReader(
         }
     }
 
-    private fun targetsAt(start: Int): List<ScopeMatch<Target>> {
+    private fun targetsAt(start: Int, value: Candidate): List<ScopeMatch<Target>> {
         if (start >= tokens.size) return listOf(broken(tokens.size, state.incomplete, Evidence.None))
-        return targetsAfter(start).also { if (it.isEmpty()) state.stopAt(start) }
+        return targetsAfter(start, value).also { if (it.isEmpty()) state.stopAt(start) }
     }
 
-    private fun targetsAfter(start: Int, isAdjacent: Boolean = false): List<ScopeMatch<Target>> {
-        val inUnits = unitTargets.targetsAt(start).map { unit ->
+    private fun targetsAfter(start: Int, value: Candidate, isAdjacent: Boolean = false): List<ScopeMatch<Target>> {
+        // A unit that needs a quantity next to it has one here.
+        val hasQuantity = value.value?.type?.takesParts == true
+        val inUnits = unitTargets.targetsAt(start).filter { hasQuantity || it.value?.isPart != true }.map { unit ->
             val target = unit.value?.toTarget()
             val error = unit.error ?: state.failure(Reason.Syntax, start, unit.end).takeIf { target == null }
             ScopeMatch<Target>(unit.end, target, error, unit.evidence)

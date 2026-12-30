@@ -5,7 +5,7 @@ import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.language.NumberWord
 import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.WordMatch
-import net.akazakov.unitcast.parser.core.tree.MathFunction
+import net.akazakov.unitcast.parser.core.tree.Constant
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 
 /** What the phrases of one query can stand for. */
@@ -21,6 +21,8 @@ internal class QueryWords(
         List(tokens.size) { start ->
             ends(start).map { Phrase(it, lexicon.usesOf(tokens.key(start, it))) }.filter { it.uses.isNotEmpty() }
         }
+
+    val functions: FunctionWords = FunctionWords(tokens, lexicon)
 
     /** What can be written with the tokens from the start up to [end]. */
     class Phrase(val end: Int, val uses: List<WordUse>)
@@ -52,10 +54,7 @@ internal class QueryWords(
         find<WordUse.Role, WordUse.Role>(start) { use -> use.takeIf { it.role == role } }
             ?.let { WordMatch(it.end, it.value.value) }
 
-    /** The longest name of a function at [start] that is followed by a parenthesis. */
-    fun functionAt(start: Int): WordMatch<MathFunction>? = ends(start)
-        .filter { tokens.isSymbol(it, "(") }
-        .firstNotNullOfOrNull { end -> lexicon.functionOf(tokens.key(start, end))?.let { WordMatch(end, it) } }
+    fun constantAt(start: Int): WordMatch<Constant>? = find<WordUse.Mathematical, Constant>(start) { it.constant }
 
     fun zoneAt(start: Int): WordMatch<NamedZone>? =
         ends(start).firstNotNullOfOrNull { end -> lexicon.zoneOf(tokens.key(start, end))?.let { WordMatch(end, it) } }

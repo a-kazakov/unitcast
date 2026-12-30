@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.rules
 
 import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.catalog.AngleUnits
 import net.akazakov.unitcast.parser.core.catalog.BaseDimension
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Dimension
@@ -86,5 +87,5 @@ internal val inventedCatalog: UnitCatalog = UnitCatalog(
             UnitSpelling("warble", UnitReading(listOf(TemplateFactor(blip, 1), TemplateFactor(zork, -1)))),
         ),
     clock = zork,
-    angle = whirl,
+    angles = AngleUnits(listOf(whirl), circular = whirl),
 )

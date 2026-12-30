@@ -86,6 +86,9 @@ internal class UnitReader(
         return when {
             right == null -> broken(next.end, checkNotNull(next.error), evidence + next.evidence)
 
+            // Only a whole quantity can be a part of another one.
+            right.isPart || left?.isPart == true -> null
+
             // The word for the number would end up in the middle of the unit.
             right.count.compareTo(BigDecimal.ONE) != 0 -> null
 
@@ -127,7 +130,7 @@ internal class UnitReader(
             abs(exponent) !in 1..MAX_EXPONENT ->
                 broken(end, state.failure(Reason.InvalidNumber, start, end), name.evidence)
 
-            isCount && exponent * prefixExponent != 1 -> null
+            (isCount || name.spelling.isPart) && exponent * prefixExponent != 1 -> null
 
             else -> good(end, name.toUnit(exponent * prefixExponent), name.evidence)
         }

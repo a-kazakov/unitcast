@@ -140,7 +140,7 @@ class EngineTest {
             "Jan 31 + (1.5 months + 2 days)" to "January 31, 2027 + (1 month + 17.2184375 days)",
             "log(100)" to "log10(100)",
             "stdev(1, 2)" to "sample stdev(1, 2)",
-            "asin(1)" to "asin(1) radians",
+            "asin(1)" to "asin(1)",
         ).forEach { (query, line) ->
             assertEquals(line, answered(query).parsed.text)
             assertEquals(line, answered(line).parsed.text)
@@ -183,6 +183,104 @@ class EngineTest {
     fun `an inverse function returns an angle`() {
         assertEquals(listOf("90°"), texts("asin(1) deg"))
         assertEquals(listOf("30"), texts("round(asin(0.5) * 180 / pi)"))
+    }
+
+    @Test
+    fun `an amount in several units is also shown in one of them`() {
+        listOf("40deg21m3s", "40 deg 21 min 3 sec", "40°21'3\"").forEach { assertEquals("40.35°", texts(it).first()) }
+        assertEquals("−40.35°", texts("-40°21'3\"").first())
+        assertEquals("1.6002 m", texts("5 ft 3 in").first())
+        assertTrue("5.25 ft" in texts("5 ft 3 in"))
+    }
+
+    @Test
+    fun `the user decides about the unit of an angle that the query leaves open`() {
+        val degrees = Options(5, favourites = usesOf("kilometer", "degree", "radian"))
+        val radians = Options(5, favourites = usesOf("radian", "degree"))
+        fun shown(text: String, options: Options = Options(5)) =
+            answered(text, options).let { "${it.parsed.text} = ${it.answers.first().text}" }
+
+        listOf(
+            Triple("atan(10)", "atan(10) = 1.471127674 rad", "atan(10) = 84.29°"),
+            Triple("sin(30)", "sin(30 radians) = −0.9880316241", "sin(30 degrees) = 0.5"),
+            Triple("sin 30", "sin(30 radians) = −0.9880316241", "sin(30 degrees) = 0.5"),
+            Triple("asin(0.5) + 1", "(asin(0.5) → radians) + 1 = 1.523598776", "(asin(0.5) → degrees) + 1 = 31"),
+        ).forEach { (query, inRadians, inDegrees) ->
+            val lines = listOf(shown(query), shown(query, radians), shown(query, degrees))
+            assertEquals(listOf(inRadians, inRadians, inDegrees), lines)
+        }
+        listOf(
+            "sin(pi/2)" to "sin((pi ÷ 2) radians) = 1",
+            "sin(2pi/4)" to "sin((2 × pi ÷ 4) radians) = 1",
+            "sin(tau/4)" to "sin((tau ÷ 4) radians) = 1",
+            "asin(0.5) * 180 / pi" to "(asin(0.5) → radians) × 180 ÷ pi = 30",
+            "tau to deg" to "tau radians → degrees = 360°",
+            "pi to rad" to "pi radians → radians = 3.141592654 rad",
+            "25 to deg" to "25 radians → degrees = 1,432.39°",
+            "25 to rad" to "25 degrees → radians = 0.436332313 rad",
+        ).forEach { (query, answer) ->
+            assertEquals(List(3) { answer }, listOf(shown(query), shown(query, radians), shown(query, degrees)))
+        }
+    }
+
+    @Test
+    fun `a query from the history keeps the unit of each open angle`() {
+        fun again(text: String, before: Options, after: Options): List<String> {
+            val first = answered(text, before)
+            val seen = first.alternatives.map { ReadingChoice(it.span, it.selected) }
+            val second = answered(text, Options(5, favourites = after.favourites, readings = seen))
+            assertEquals(first.parsed.text, second.parsed.text)
+            return listOf(first, second).map { it.answers.first().text }
+        }
+        val none = Options(5)
+        val degrees = Options(5, favourites = usesOf("degree"))
+
+        assertEquals(listOf("1.5", "1.5"), again("sin(pi/2) + cos(60)", degrees, degrees))
+        assertEquals(listOf("1.5", "1.5"), again("sin(pi/2) + cos(60)", degrees, none))
+        assertEquals(listOf("57.3°", "57.3°"), again("round(atan(1)) in degrees", none, degrees))
+        assertEquals(listOf("45°", "45°"), again("round(atan(1)) in degrees", degrees, none))
+        assertEquals(listOf("0 °/s", "0 °/s"), again("round(atan(1) / 2 s) in deg/s", none, degrees))
+    }
+
+    @Test
+    fun `the line says in which unit an angle is rounded`() {
+        assertEquals("round(atan(1) → radians)", answered("round(atan(1))").parsed.text)
+        assertEquals("floor(2 × (atan(1) → radians)) → degrees", answered("floor(2 atan(1)) in deg").parsed.text)
+        assertEquals("45°", texts("round(atan(1) in deg)").first())
+        assertEquals("round((atan(1) → degrees) + 45 degrees)", answered("round(atan(1) + 45 deg)").parsed.text)
+        assertEquals(listOf(Span(6, 10)), answered("round(atan(1))").alternatives.map { it.span })
+        assertEquals(
+            "round((atan(1) → radians) ÷ 2 seconds) → degrees/second",
+            answered("round(atan(1) / 2 s) in deg/s").parsed.text,
+        )
+        assertEquals("round((atan(1) → radians)/second)", answered("round(atan(1)/s)").parsed.text)
+        listOf(Options(5), Options(5, favourites = usesOf("degree"))).forEach { options ->
+            assertEquals("45°", answered("round(atan(1)/pi * 180°)", options).answers.first().text)
+        }
+    }
+
+    @Test
+    fun `an angle of a function goes with parts of an angle and with percentages`() {
+        val degrees = Options(5, favourites = usesOf("degree"))
+        val sum = answered("atan(1) + 30 min + 1", degrees)
+
+        assertEquals("atan(1) + 30 arcminutes + 1 degree", sum.parsed.text)
+        assertEquals(sum.answers.first().text, answered(sum.parsed.text, degrees).answers.first().text)
+        assertTrue(sum.answers.any { it.text == "46.5°" }) { "${sum.answers}" }
+        assertEquals("1.392699082", texts("atan(1) * (0.5 in %) + 1").first())
+    }
+
+    @Test
+    fun `only a picked unit of an open angle is one that the user uses`() {
+        val response = answered("sin(30)")
+        val word = response.alternatives.single()
+        val degree = word.options.single { it != word.selected && it.factors.single().unit.id == "degree" }
+        val picked = answered("sin(30)", Options(5, choices = listOf(ReadingChoice(word.span, degree))))
+
+        assertEquals(emptyList<String>(), response.units)
+        assertEquals("sin(30 degrees)" to listOf("degree"), picked.parsed.text to picked.units)
+        assertEquals(listOf("degree"), answered("25 to deg").units)
+        assertEquals(listOf("degree"), answered("sin(30 deg)").units)
     }
 
     @Test

@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.print
 
 import net.akazakov.unitcast.parser.core.LocaleData
+import net.akazakov.unitcast.parser.core.language.FunctionName
 import net.akazakov.unitcast.parser.core.language.LanguagePack
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
 import net.akazakov.unitcast.parser.core.tree.DateValue
@@ -19,7 +20,7 @@ private const val MAX_PLAIN_DIGITS = 40
 
 /** Writes the parts of a formula that depend on the [language]. */
 internal class FormulaWords(private val language: LanguagePack) {
-    private val functions = language.functions.reversed().associate { it.function to it.phrase }
+    private val functions = language.functions.reversed().associateBy { it.function }
     private val constants = language.constants.reversed().associate { it.constant to it.phrase }
     private val words = language.printed
 
@@ -45,7 +46,7 @@ internal class FormulaWords(private val language: LanguagePack) {
         else -> error("a node with parts: $node")
     }
 
-    fun nameOf(function: MathFunction): String = functions.getValue(function)
+    fun nameOf(function: MathFunction): FunctionName = functions.getValue(function)
 
     /** Like [leaf], but with groups of digits if the number is long and has no exponent. */
     fun grouped(number: NumberLiteral, locale: LocaleData): String {

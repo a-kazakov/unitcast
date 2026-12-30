@@ -54,9 +54,11 @@ public class WrittenUnit internal constructor(
     public val expression: UnitExpression,
     /** A number that the word for the unit contains; usually one. */
     internal val count: BigDecimal,
+    /** Whether the word only means this unit next to a quantity of the same dimension. */
+    internal val isPart: Boolean = false,
 ) {
     /** The type of a quantity of this unit. */
-    public val type: ValueType = expression.valueType()
+    public val type: ValueType = expression.valueType().let { if (isPart) it.asPart() else it }
 
     /** The unit as the form of an answer, or `null` if its word contains a number, which no answer can show. */
     public fun toTarget(): Target.Unit? = Target.Unit(expression).takeIf { count.compareTo(BigDecimal.ONE) == 0 }

@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core
 
 import net.akazakov.unitcast.parser.core.TinyWorld.assertMeanings
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.language.RoleWord
 import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.ContextRule
@@ -8,10 +9,14 @@ import net.akazakov.unitcast.parser.core.rule.ConversionPart
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Quantity
+import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import java.time.Instant
+import java.time.ZoneOffset
 
 /** The grammar without any context rule. */
 class QueryParserTest {
@@ -151,8 +156,156 @@ class QueryParserTest {
             "biggest(5 blips, 3)" to "IncompatibleUnits: biggest(5 blips, 3)",
             "sine(1 blip)" to "IncompatibleUnits: sine(1 blip)",
             "pick(5)" to "Syntax: pick(5)",
-            "root 4" to "Syntax: root",
         )
+    }
+
+    @Test
+    fun `a function without parentheses takes the next value`() {
+        assertMeanings(
+            "root 4" to "root(4)",
+            "root4" to "root(4)",
+            "root 4 + 5" to "root(4) + 5",
+            "root 2^4" to "root(2^4)",
+            "root -4" to "root(−4)",
+            "-root 4" to "−root(4)",
+            "2^root 4" to "2^root(4)",
+            "root root 16" to "root(root(16))",
+            "root 4 blip^2" to "root(4 blips^2)",
+            "sine 3 twirls" to "sine(3 twirls)",
+            "biggest 4" to "Syntax: biggest",
+            "root" to "Incomplete: root",
+            "root 4 5" to "MissingOperator: 5",
+        )
+    }
+
+    @Test
+    fun `a number directly before a constant or a function multiplies it`() {
+        assertMeanings(
+            "2pi" to "2 × pi",
+            "2 pi blips" to "(2 × pi) blips",
+            "2 root(9)" to "2 × root(9)",
+            "2 root 9" to "2 × root(9)",
+            "2pi root(9)" to "2 × pi × root(9)",
+            "1/2pi" to "1 ÷ (2 × pi)",
+            "2pi^2" to "2 × pi^2",
+            "-2pi" to "−(2 × pi)",
+            "sine(2pi / 3)" to "sine((2 × pi ÷ 3) whirls)",
+            "2 pi(3)" to "MissingOperator: (",
+            "2^2pi" to "MissingOperator: pi",
+            "(1 + 2) pi" to "MissingOperator: pi",
+            "5 blips pi" to "MissingOperator: pi",
+        )
+    }
+
+    @Test
+    fun `several signs of a factorial are one operator`() {
+        assertMeanings(
+            "5!!" to "5!!",
+            "5! !!" to "5!!!",
+            "(5!)!" to "(5!)!",
+            "(5!!)!!!" to "(5!!)!!!",
+            "-5!!" to "−5!!",
+            "5!!^2" to "5!!^2",
+        )
+        assertFalse(TinyWorld.treeOf("5!!").hasSameMeaningAs(TinyWorld.treeOf("(5!)!")))
+        assertFalse(TinyWorld.treeOf("5!!").hasSameMeaningAs(TinyWorld.treeOf("5!")))
+    }
+
+    @Test
+    fun `some words only mean a unit next to a quantity of its kind`() {
+        assertMeanings(
+            "5 tick" to "5 zorks",
+            "3 whirls + 5 tick" to "3 whirls + 5 twirls",
+            "5 tick + 3 whirls" to "5 twirls + 3 whirls",
+            "3 whirls - (5 tick + 1 tick)" to "3 whirls − (5 twirls + 1 twirl)",
+            "arcsine(1) + 5 tick" to "arcsine(1) + 5 twirls",
+            "3 whirls -> tick" to "3 whirls → twirls",
+            "3 whirls / 5 tick" to "3 whirls ÷ 5 zorks",
+            "3 whirls/tick" to "3 whirls/zork",
+            "sine(5 tick)" to "IncompatibleUnits: sine(5 tick)",
+            "3 + 5 tick" to "IncompatibleUnits: 3 + 5 tick",
+            "3 blips + 5 tick" to "IncompatibleUnits: 3 blips + 5 tick",
+            "biggest(3 whirls; 5 tick)" to "IncompatibleUnits: biggest(3 whirls; 5 tick)",
+            "3 -> tick" to "IncompatibleUnits: 3 -> tick",
+        )
+    }
+
+    @Test
+    fun `a plain number has a unit where only an angle fits`() {
+        assertMeanings(
+            "25 -> twirls" to "25 whirls → twirls",
+            "25 -> whirls" to "25 twirls → whirls",
+            "pi / 2 -> twirls" to "(pi ÷ 2) whirls → twirls",
+            "arcsine(1) -> twirls" to "arcsine(1) → twirls",
+            "3 twirls + 1" to "3 twirls + 1 twirl",
+            "1 - 3 twirls" to "1 twirl − 3 twirls",
+            "biggest(3 twirls; pi)" to "biggest(3 twirls, pi whirls)",
+            "25 -> blips" to "IncompatibleUnits: 25 -> blips",
+        )
+    }
+
+    @Test
+    fun `a number directly after some names is the last argument`() {
+        assertMeanings(
+            "log3(9)" to "log3(9)",
+            "log(9, 3)" to "log3(9)",
+            "log₃(9)" to "log3(9)",
+            "log_1.5 9" to "log1.5(9)",
+            "log 9" to "log10(9)",
+            "tenlog(9)" to "log10(9)",
+            "log(9, 1 + 2)" to "log(9, 1 + 2)",
+            "log3(9, 3)" to "Syntax: log3(9, 3)",
+            "tenlog(9, 3)" to "Syntax: tenlog(9, 3)",
+            "log3" to "Incomplete: 3",
+        )
+    }
+
+    @Test
+    fun `the angle of a function only has a unit where it is a number`() {
+        assertMeanings(
+            "arcsine(1)" to "arcsine(1)",
+            "arcsine(1) twirls" to "arcsine(1) → twirls",
+            "arcsine(1) * 2" to "arcsine(1) × 2",
+            "arcsine(1) + 3 twirls" to "arcsine(1) + 3 twirls",
+            "sine(arcsine(1))" to "sine(arcsine(1))",
+            "5 blips * arcsine(1)" to "5 blips × arcsine(1)",
+            "arcsine(1) / arcsine(2)" to "arcsine(1) ÷ arcsine(2)",
+            "arcsine(1) + 1" to "(arcsine(1) → whirls) + 1",
+            "arcsine(1) * 2 + 1" to "(arcsine(1) → whirls) × 2 + 1",
+            "nearest(arcsine(1)) + 1" to "nearest(arcsine(1) → whirls) + 1",
+            "arcsine(1) * 2 / pi" to "(arcsine(1) → whirls) × 2 ÷ pi",
+            "1 / arcsine(1)" to "1 ÷ (arcsine(1) → whirls)",
+            "arcsine(1) * arcsine(2)" to "(arcsine(1) → whirls) × (arcsine(2) → whirls)",
+            "(arcsine(1) -> twirls) + 1" to "(arcsine(1) → twirls) + 1",
+            "root(arcsine(1))" to "root(arcsine(1) → whirls)",
+            "arcsine(1) blips" to "IncompatibleUnits: arcsine(1) blips",
+        )
+    }
+
+    @Test
+    fun `the user decides about the unit of an angle, but pi counts its own`() {
+        val twirls = UnitReading(twirl)
+
+        fun lineOf(text: String, choices: List<ReadingChoice> = emptyList(), vararg preferred: UnitReading): String {
+            val query = Query(text, TinyWorld.locale, Instant.EPOCH, ZoneOffset.UTC, choices, preferred.toList())
+            val result = TinyWorld.parserWith(emptyList()).parse(query) as ParseResult.Success
+            val words = result.ambiguousWords.joinToString {
+                "${text.substring(it.span.start, it.span.end)}: ${it.options.size}"
+            }
+            return TinyWorld.print(result.tree) + if (words.isEmpty()) "" else " | $words"
+        }
+
+        assertEquals("sine(1 whirl) | sine: 2", lineOf("sine(1)"))
+        assertEquals("sine(1 twirl) | sine: 2", lineOf("sine(1)", emptyList(), UnitReading(blip), twirls))
+        assertEquals("sine((pi ÷ 2) whirls) | sine: 2", lineOf("sine(pi / 2)", emptyList(), twirls))
+        assertEquals("sine(pi twirls) | sine: 2", lineOf("sine(pi)", listOf(ReadingChoice(Span(0, 4), twirls))))
+        assertEquals("sine(1 whirl)", lineOf("sine(1 whirl)", emptyList(), twirls))
+        assertEquals("arcsine(1)", lineOf("arcsine(1)", emptyList(), twirls))
+        assertEquals("(arcsine(1) → twirls) + 1 | arcsine: 2", lineOf("arcsine(1) + 1", emptyList(), twirls))
+        assertEquals("(arcsine(1) → whirls) ÷ pi | arcsine: 2", lineOf("arcsine(1) / pi", emptyList(), twirls))
+        assertEquals("5 whirls → twirls | : 2", lineOf("5 -> twirls", emptyList(), twirls))
+        assertEquals("5 twirls → whirls | : 2", lineOf("5 -> whirls", emptyList(), UnitReading(whirl)))
+        assertEquals("5 twirls → twirls | : 2", lineOf("5 -> twirls", listOf(ReadingChoice(Span(1, 1), twirls))))
     }
 
     @Test

@@ -5,10 +5,11 @@ import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.language.LanguagePack
 import net.akazakov.unitcast.parser.core.rule.Algebra
 import net.akazakov.unitcast.parser.core.rule.ContextRule
+import net.akazakov.unitcast.parser.core.rule.FunctionCalls
 import net.akazakov.unitcast.parser.core.rule.MomentAlgebra
+import net.akazakov.unitcast.parser.core.rule.OpenAngles
 import net.akazakov.unitcast.parser.core.rule.RuleContext
 import net.akazakov.unitcast.parser.core.search.Diagnosis
-import net.akazakov.unitcast.parser.core.search.FunctionCalls
 import net.akazakov.unitcast.parser.core.search.Limits
 import net.akazakov.unitcast.parser.core.search.ReadingIndex
 import net.akazakov.unitcast.parser.core.search.RuleParts
@@ -23,6 +24,7 @@ import net.akazakov.unitcast.parser.core.token.NumberSuffixes
 import net.akazakov.unitcast.parser.core.token.QueryWords
 import net.akazakov.unitcast.parser.core.token.TokenList
 import net.akazakov.unitcast.parser.core.token.Tokenizer
+import net.akazakov.unitcast.parser.core.tree.openUnits
 import java.time.temporal.ChronoUnit
 import java.util.BitSet
 
@@ -46,8 +48,8 @@ public class QueryParser(
     private val parts = RuleParts(rules)
     private val lexicon = Lexicon(catalog, language)
     private val tokenizer =
-        Tokenizer(language.numberSyntax, language.ignoredEndings, lexicon::isFunctionName, lexicon::isAbbreviation)
-    private val functions = FunctionCalls(catalog.angle)
+        Tokenizer(language.numberSyntax, language.ignoredEndings, lexicon::functionOf, lexicon::isAbbreviation)
+    private val circular = language.constants.filter { it.isCircular }.map { it.constant }.toSet()
 
     init {
         val identifiers = rules.map { it.id }
@@ -64,9 +66,10 @@ public class QueryParser(
         return if (tokens == null || tokens.size > Limits.TOKENS) {
             ParseResult.Failure(ParseError(Reason.TooComplex, whole))
         } else {
-            val result = parse(query, tokens, query.preferred)
+            val preferred = query.seen.map { it.reading } + query.preferred
+            val result = parse(query, tokens, preferred)
             // A preference chooses between meanings. A query that has one must not become an error.
-            val isWrong = result is ParseResult.Failure && query.preferred.isNotEmpty()
+            val isWrong = result is ParseResult.Failure && preferred.isNotEmpty()
             if (isWrong) parse(query, tokens, emptyList()) else result
         }
     }
@@ -80,12 +83,13 @@ public class QueryParser(
 
     private fun search(query: Query, tokens: TokenList, words: QueryWords, suffixes: NumberSuffixes): ParseResult {
         val readings = ReadingIndex()
-        val context = contextOf(query)
+        val angles = OpenAngles(catalog.angles, circular, query.choices, query.seen, query.preferred)
+        val context = contextOf(query, angles)
 
         fun verdict(choices: List<ReadingChoice>): Verdict {
             val state = SearchState(tokens, words, suffixes, context)
             val names = UnitNameReader(tokens, words, suffixes, readings, choices)
-            return Diagnosis(state, Search(state, names, parts, functions, query.locale.dateOrder)).verdict()
+            return Diagnosis(state, Search(state, names, parts, query.locale.dateOrder)).verdict()
         }
         return try {
             val verdict = verdict(query.choices)
@@ -97,17 +101,20 @@ public class QueryParser(
                 val spans = query.choices.map { it.span }.toSet()
                 val before = if (spans.isEmpty()) verdict.alive else readings.at(spans, verdict(emptyList()).alive)
                 val alive = BitSet().apply { or(verdict.alive) }.apply { or(before) }
-                ParseResult.Success(tree, readings.ambiguousWords(verdict.chosen, alive))
+                val open = tree.openUnits().map { AmbiguousWord(it.span, UnitReading(it.unit), angles.readings) }
+                val words = readings.ambiguousWords(verdict.chosen, alive) + open
+                ParseResult.Success(tree, words.sortedBy { it.span.start })
             }
         } catch (_: TooComplexException) {
             ParseResult.Failure(ParseError(Reason.TooComplex, Span(0, query.text.length)))
         }
     }
 
-    private fun contextOf(query: Query): RuleContext {
+    private fun contextOf(query: Query, angles: OpenAngles): RuleContext {
         val now = query.now.truncatedTo(ChronoUnit.SECONDS).atZone(query.zone)
         val here = language.zones.nameOf(query.zone)
         val moments = MomentAlgebra(now, here, catalog.clock)
-        return RuleContext(now, here, Algebra(moments), moments, language)
+        val algebra = Algebra(moments, angles)
+        return RuleContext(now, here, algebra, moments, FunctionCalls(algebra, angles), language)
     }
 }

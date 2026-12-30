@@ -19,6 +19,7 @@ calorie = calorie, Calorie = kilocalorie, calorie = kilocalorie
 calories = calorie, Calories = kilocalorie, calories = kilocalorie
 cup = cup, CUP = CUP
 gal = gallon, gal = imperial-gallon, Gal = galileo
+grad = gradian, Grad = gigaradian
 ha = hectare, hA = hectoampere
 kbps = kilobit*second^-1, kBps = kilobyte*second^-1, KBps = kilobyte*second^-1
 kgs = kilogram, KGS = KGS

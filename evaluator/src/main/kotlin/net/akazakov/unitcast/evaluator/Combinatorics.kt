@@ -17,9 +17,13 @@ private fun countOf(value: Fraction): BigInteger =
 private fun stepsOf(count: BigInteger): Int =
     if (count > MAX_STEPS.toBigInteger()) fail(Reason.TooLarge) else count.toInt()
 
-internal fun factorial(value: Fraction): BigInteger {
-    val steps = stepsOf(countOf(value))
-    return (2..steps).fold(BigInteger.ONE) { product, factor -> product * factor.toBigInteger() }
+internal fun factorial(value: Fraction, step: Int = 1): BigInteger {
+    val first = countOf(value)
+    val distance = step.toBigInteger()
+    val steps = stepsOf((first + distance - BigInteger.ONE) / distance)
+    return (0 until steps).fold(BigInteger.ONE) { product, index ->
+        product * (first - index.toBigInteger() * distance)
+    }
 }
 
 /** The ways to pick [chosen] of [total] elements in an order; none if there are not enough. */

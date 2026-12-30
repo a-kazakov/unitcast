@@ -10,7 +10,6 @@ import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.WordUse
-import net.akazakov.unitcast.parser.core.tree.Constant
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
@@ -65,8 +64,8 @@ internal class PrimaryReader(
      * [canBeSame], the second one may be the same unit.
      */
     private fun isConversion(index: Int, canBeSame: Boolean): Boolean {
-        val sources = units.unitsAt(index).mapNotNull { it.value }
-        val targets = units.unitsAt(index + 1).mapNotNull { it.value }
+        val sources = units.unitsAt(index).mapNotNull { it.value }.filterNot { it.isPart }
+        val targets = units.unitsAt(index + 1).mapNotNull { it.value }.filterNot { it.isPart }
         return sources.any { source ->
             targets.any { target ->
                 source.type.dimension == target.type.dimension &&
@@ -117,12 +116,9 @@ internal class PrimaryReader(
             others.filter { it.value == null || it.value.type.kind == ValueType.Kind.Number }
     }
 
-    private fun constantsAt(start: Int): List<Candidate> {
-        val word = state.words.find<WordUse.Mathematical, Constant>(start) { it.constant }
-        return listOfNotNull(word).map {
-            val node = ConstantValue(it.value, tokens.span(start, it.end))
-            state.candidate(start, it.end, Outcome.Accepted(Operand(node, ValueType.Number)), Evidence.None)
-        }
+    private fun constantsAt(start: Int): List<Candidate> = listOfNotNull(state.words.constantAt(start)).map {
+        val node = ConstantValue(it.value, tokens.span(start, it.end))
+        state.candidate(start, it.end, Outcome.Accepted(Operand(node, ValueType.Number)), Evidence.None)
     }
 
     /** Anything in parentheses. */

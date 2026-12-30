@@ -20,9 +20,9 @@ import net.akazakov.unitcast.units.key
 private val preciousFrom = Fraction.of(100)
 private val nowhere = Span(0, 0)
 
-/** An inverse trigonometric function returns the angle of the catalog, which people use as a number. */
-private val UnitExpression.isRadian: Boolean
-    get() = factors.size == 1 && factors.all { it.unit == UnitData.catalog.angle && it.exponent == 1 }
+/** People use the number of an angle that pi counts as a plain number. */
+private val UnitExpression.isCircular: Boolean
+    get() = factors.size == 1 && factors.all { it.unit == UnitData.catalog.angles.circular && it.exponent == 1 }
 
 /** Writes answers as text in one [locale]. */
 internal class AnswerText(
@@ -45,7 +45,7 @@ internal class AnswerText(
     }
 
     private fun quantity(answer: Answer.Quantity): ShownAnswer {
-        val precision = if (answer.unit.isRadian) Precision.Plain else precisionOf(answer.unit)
+        val precision = if (answer.unit.isCircular) Precision.Plain else precisionOf(answer.unit)
         val number = numbers.format(answer.amount, precision)
         return ShownAnswer(Kind.Quantity, number, unitText(answer.unit, isPlural = number != ONE), answer.unit.key())
     }

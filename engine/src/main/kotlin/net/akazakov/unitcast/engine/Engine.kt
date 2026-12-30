@@ -80,9 +80,9 @@ public class Engine {
         val options = request.options
         val picked = if (choices) options.choices else emptyList()
         val seen = if (choices) options.readings else emptyList()
-        val preferred = seen + options.favourites.entries.sortedByDescending { it.value }
+        val preferred = options.favourites.entries.sortedByDescending { it.value }
             .mapNotNull { (key) -> unitOf(key)?.toReading() }
-        return parser.parse(Query(text, request.locale, request.now, request.zone, picked, preferred))
+        return parser.parse(Query(text, request.locale, request.now, request.zone, picked, preferred, seen))
     }
 
     private fun calculate(parsed: ParseResult.Success, request: Request): Response {
@@ -95,7 +95,9 @@ public class Engine {
 
             is Evaluation.Success -> {
                 val favourites = request.options.favourites.filterKeys { unitOf(it) != null }
-                val units = parsed.tree.units()
+                // The user has neither written nor picked a unit that the line only assumes.
+                val picked = request.options.choices.map { it.span }.toSet()
+                val units = parsed.tree.units().filter { unit -> unit.factors.none { it.isOpen && it.span !in picked } }
                 val wanted = AnswerRequest(request.options.answers, favourites, units, now, here)
                 val answers = Converter(request.rates).answersTo(evaluation.result, wanted)
                 val text = AnswerText(request.locale, printer, request.rates)

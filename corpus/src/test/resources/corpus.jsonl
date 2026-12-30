@@ -408,9 +408,9 @@
 {"id": "12-14", "domain": "angles", "query": "sin(1 rad)", "expect": "ok", "parsed": "sin(1 radian)", "value": "0.84147098480789650665", "unit": "", "note": "explicit radians"}
 {"id": "12-15", "domain": "angles", "query": "sin(100 gradians)", "expect": "ok", "parsed": "sin(100 gradians)", "value": "1", "unit": "", "note": "the function takes any angle unit"}
 {"id": "12-16", "domain": "angles", "query": "cos(0.5 turns)", "expect": "ok", "parsed": "cos(0.5 turns)", "value": "-1", "unit": "", "note": "half a turn gives -1"}
-{"id": "12-17", "domain": "angles", "query": "asin(0.5) in degrees", "expect": "ok", "parsed": "asin(0.5) radians → degrees", "value": "30", "unit": "°", "note": "inverse function returns an angle"}
-{"id": "12-18", "domain": "angles", "query": "atan(1) in degrees", "expect": "ok", "parsed": "atan(1) radians → degrees", "value": "45", "unit": "°", "note": "exactly 45"}
-{"id": "12-19", "domain": "angles", "query": "acos(-1) in gradians", "expect": "ok", "parsed": "acos(−1) radians → gradians", "value": "200", "unit": "gon", "note": "the lower edge of the domain is still allowed"}
+{"id": "12-17", "domain": "angles", "query": "asin(0.5) in degrees", "expect": "ok", "parsed": "asin(0.5) → degrees", "value": "30", "unit": "°", "note": "inverse function returns an angle"}
+{"id": "12-18", "domain": "angles", "query": "atan(1) in degrees", "expect": "ok", "parsed": "atan(1) → degrees", "value": "45", "unit": "°", "note": "exactly 45"}
+{"id": "12-19", "domain": "angles", "query": "acos(-1) in gradians", "expect": "ok", "parsed": "acos(−1) → gradians", "value": "200", "unit": "gon", "note": "the lower edge of the domain is still allowed"}
 {"id": "12-20", "domain": "angles", "query": "33 rpm in deg/s", "expect": "ok", "parsed": "33 revolutions/minute → degrees/second", "value": "198", "unit": "°/s", "note": "a record player; rpm is revolutions per minute"}
 {"id": "12-21", "domain": "angles", "query": "7200 rpm in rad/s", "expect": "ok", "parsed": "7200 revolutions/minute → radians/second", "value": "753.98223686155037723", "unit": "rad/s", "note": "disk speed, 240 pi"}
 {"id": "12-22", "domain": "angles", "query": "15 deg/h * 24 h in turns", "expect": "ok", "parsed": "15 degrees/hour × 24 hours → turns", "value": "1", "unit": "turn", "note": "the Earth turns once a day"}
@@ -1988,8 +1988,8 @@
 {"id": "63-18", "domain": "functions and constants", "query": "tan(45 deg)", "expect": "ok", "parsed": "tan(45 degrees)", "value": "1", "unit": "", "note": "exactly 1"}
 {"id": "63-19", "domain": "functions and constants", "query": "cos(1 rad)", "expect": "ok", "parsed": "cos(1 radian)", "value": "0.540302305868139717400936607443", "unit": "", "note": "radians explicit"}
 {"id": "63-20", "domain": "functions and constants", "query": "sin(20 deg)^2 + cos(20 deg)^2", "expect": "ok", "parsed": "sin(20 degrees)^2 + cos(20 degrees)^2", "value": "1", "unit": "", "note": "identity: exactly 1"}
-{"id": "63-21", "domain": "functions and constants", "query": "asin(1) in degrees", "expect": "ok", "parsed": "asin(1) radians → degrees", "value": "90", "unit": "°", "note": "inverse function with a target unit"}
-{"id": "63-22", "domain": "functions and constants", "query": "acos(-1) in rad", "expect": "ok", "parsed": "acos(−1) radians → radians", "value": "3.14159265358979323846264338328", "unit": "rad", "note": "inverse function in radians gives pi"}
+{"id": "63-21", "domain": "functions and constants", "query": "asin(1) in degrees", "expect": "ok", "parsed": "asin(1) → degrees", "value": "90", "unit": "°", "note": "inverse function with a target unit"}
+{"id": "63-22", "domain": "functions and constants", "query": "acos(-1) in rad", "expect": "ok", "parsed": "acos(−1) → radians", "value": "3.14159265358979323846264338328", "unit": "rad", "note": "inverse function in radians gives pi"}
 {"id": "63-23", "domain": "functions and constants", "query": "floor(-2.5)", "expect": "ok", "parsed": "floor(−2.5)", "value": "-3", "unit": "", "note": "down means towards minus infinity"}
 {"id": "63-24", "domain": "functions and constants", "query": "round(6.4)", "expect": "ok", "parsed": "round(6.4)", "value": "6", "unit": "", "note": "no tie involved"}
 {"id": "63-25", "domain": "functions and constants", "query": "floor(pi * 100) / 100", "expect": "ok", "parsed": "floor(pi × 100) ÷ 100", "value": "3.14", "unit": "", "note": "truncating pi"}
@@ -1998,7 +1998,7 @@
 {"id": "63-28", "domain": "functions and constants", "query": "asin(2)", "expect": "error", "error": "out_of_domain", "note": "a sine never reaches 2"}
 {"id": "63-29", "domain": "functions and constants", "query": "sin(5 kg)", "expect": "error", "error": "incompatible_units", "note": "an angle cannot be a mass"}
 {"id": "63-30", "domain": "functions and constants", "query": "abs(5 kg - 2 h)", "expect": "error", "error": "incompatible_units", "note": "bad sum inside a function"}
-{"id": "63-31", "domain": "functions and constants", "query": "2 pi", "expect": "error", "error": "missing_operator", "note": "no implicit multiplication, even with a constant"}
+{"id": "63-31", "domain": "functions and constants", "query": "2 pi", "expect": "ok", "parsed": "2 × pi", "value": "6.28318530717959", "unit": "", "note": "a number directly before a constant multiplies it"}
 {"id": "63-32", "domain": "functions and constants", "query": "squirt(9)", "expect": "error", "error": "unknown_word", "note": "misspelled function"}
 {"id": "63-33", "domain": "functions and constants", "query": "1 / (pi - pi)", "expect": "error", "error": "division_by_zero", "note": "zero made of irrational numbers"}
 {"id": "63-34", "domain": "functions and constants", "query": "log(1000)", "expect": "ok", "parsed": "log10(1000)", "value": "3", "unit": "", "note": "log is base 10"}
@@ -2706,7 +2706,7 @@
 {"id": "91-35", "domain": "everyday queries", "query": "log(100)", "expect": "ok", "parsed": "log10(100)", "value": "2", "unit": "", "note": "the line states the base"}
 {"id": "91-36", "domain": "everyday queries", "query": "log10(100)", "expect": "ok", "parsed": "log10(100)", "value": "2", "unit": "", "note": "the parsed line as a query"}
 {"id": "91-37", "domain": "everyday queries", "query": "stdev(1, 2, 3, 4)", "expect": "ok", "parsed": "sample stdev(1, 2, 3, 4)", "value": "1.2909944487358056284", "unit": "", "note": "the line states which deviation"}
-{"id": "91-38", "domain": "everyday queries", "query": "asin(0.5)", "expect": "ok", "parsed": "asin(0.5) radians", "value": "0.52359877559829887308", "unit": "radian", "note": "the line states the unit of the angle"}
+{"id": "91-38", "domain": "everyday queries", "query": "asin(0.5)", "expect": "ok", "parsed": "asin(0.5)", "value": "0.52359877559829887308", "unit": "radian", "note": "the line states the unit of the angle"}
 {"id": "91-39", "domain": "everyday queries", "query": "50 CAD USD", "expect": "ok", "parsed": "50 CAD → USD", "value": "34.80254480383911", "unit": "USD", "note": "a target without a word"}
 {"id": "91-40", "domain": "everyday queries", "query": "5 miles km", "expect": "ok", "parsed": "5 miles → kilometers", "value": "8.04672", "unit": "km", "note": "a target without a word"}
 {"id": "91-41", "domain": "everyday queries", "query": "(20 EUR + 10 usd)/mo eur/mo", "expect": "ok", "parsed": "(20 EUR + 10 USD)/30.436875 days → EUR/month (30.436875 days)", "value": "29.3757826", "unit": "EUR/month", "note": "a target without a word"}
@@ -3146,3 +3146,350 @@
 {"id": "99-85", "domain": "places", "query": "3 pm Seatle", "expect": "error", "error": "unknown_word", "note": "typos are not corrected"}
 {"id": "99-86", "domain": "places", "query": "1:30 h in min", "expect": "ok", "parsed": "1.5 hours → minutes", "value": "90", "unit": "min", "note": "a unit wins over a place"}
 {"id": "99-87", "domain": "places", "query": "20 kl in l", "expect": "ok", "parsed": "20 kiloliters → liters", "value": "20000", "unit": "L", "note": "a unit, not Kuala Lumpur"}
+{"id": "98-01", "domain": "functions", "query": "sinh(1)", "expect": "ok", "parsed": "sinh(1)", "value": "1.1752011936438", "unit": "", "note": "the common name"}
+{"id": "98-02", "domain": "functions", "query": "SINH(1)", "expect": "ok", "parsed": "sinh(1)", "value": "1.1752011936438", "unit": "", "note": "another name of sinh"}
+{"id": "98-03", "domain": "functions", "query": "sh(1)", "expect": "ok", "parsed": "sinh(1)", "value": "1.1752011936438", "unit": "", "note": "another name of sinh"}
+{"id": "98-04", "domain": "functions", "query": "cosh(2)", "expect": "ok", "parsed": "cosh(2)", "value": "3.76219569108363", "unit": "", "note": "the common name"}
+{"id": "98-05", "domain": "functions", "query": "ch(2)", "expect": "ok", "parsed": "cosh(2)", "value": "3.76219569108363", "unit": "", "note": "another name of cosh"}
+{"id": "98-06", "domain": "functions", "query": "Cosh(2)", "expect": "ok", "parsed": "cosh(2)", "value": "3.76219569108363", "unit": "", "note": "another name of cosh"}
+{"id": "98-07", "domain": "functions", "query": "tanh(0.5)", "expect": "ok", "parsed": "tanh(0.5)", "value": "0.46211715726001", "unit": "", "note": "the common name"}
+{"id": "98-08", "domain": "functions", "query": "th(0.5)", "expect": "ok", "parsed": "tanh(0.5)", "value": "0.46211715726001", "unit": "", "note": "another name of tanh"}
+{"id": "98-09", "domain": "functions", "query": "tgh(0.5)", "expect": "ok", "parsed": "tanh(0.5)", "value": "0.46211715726001", "unit": "", "note": "another name of tanh"}
+{"id": "98-10", "domain": "functions", "query": "coth(2)", "expect": "ok", "parsed": "coth(2)", "value": "1.03731472072755", "unit": "", "note": "the common name"}
+{"id": "98-11", "domain": "functions", "query": "cth(2)", "expect": "ok", "parsed": "coth(2)", "value": "1.03731472072755", "unit": "", "note": "another name of coth"}
+{"id": "98-12", "domain": "functions", "query": "ctgh(2)", "expect": "ok", "parsed": "coth(2)", "value": "1.03731472072755", "unit": "", "note": "another name of coth"}
+{"id": "98-13", "domain": "functions", "query": "asinh(1)", "expect": "ok", "parsed": "asinh(1)", "value": "0.881373587019543", "unit": "", "note": "the common name"}
+{"id": "98-14", "domain": "functions", "query": "arsinh(1)", "expect": "ok", "parsed": "asinh(1)", "value": "0.881373587019543", "unit": "", "note": "another name of asinh"}
+{"id": "98-15", "domain": "functions", "query": "arcsinh(1)", "expect": "ok", "parsed": "asinh(1)", "value": "0.881373587019543", "unit": "", "note": "another name of asinh"}
+{"id": "98-16", "domain": "functions", "query": "arsh(1)", "expect": "ok", "parsed": "asinh(1)", "value": "0.881373587019543", "unit": "", "note": "another name of asinh"}
+{"id": "98-17", "domain": "functions", "query": "arcsh(1)", "expect": "ok", "parsed": "asinh(1)", "value": "0.881373587019543", "unit": "", "note": "another name of asinh"}
+{"id": "98-18", "domain": "functions", "query": "acosh(2)", "expect": "ok", "parsed": "acosh(2)", "value": "1.31695789692482", "unit": "", "note": "the common name"}
+{"id": "98-19", "domain": "functions", "query": "arcosh(2)", "expect": "ok", "parsed": "acosh(2)", "value": "1.31695789692482", "unit": "", "note": "another name of acosh"}
+{"id": "98-20", "domain": "functions", "query": "arccosh(2)", "expect": "ok", "parsed": "acosh(2)", "value": "1.31695789692482", "unit": "", "note": "another name of acosh"}
+{"id": "98-21", "domain": "functions", "query": "arch(2)", "expect": "ok", "parsed": "acosh(2)", "value": "1.31695789692482", "unit": "", "note": "another name of acosh"}
+{"id": "98-22", "domain": "functions", "query": "arcch(2)", "expect": "ok", "parsed": "acosh(2)", "value": "1.31695789692482", "unit": "", "note": "another name of acosh"}
+{"id": "98-23", "domain": "functions", "query": "atanh(0.5)", "expect": "ok", "parsed": "atanh(0.5)", "value": "0.549306144334055", "unit": "", "note": "the common name"}
+{"id": "98-24", "domain": "functions", "query": "artanh(0.5)", "expect": "ok", "parsed": "atanh(0.5)", "value": "0.549306144334055", "unit": "", "note": "another name of atanh"}
+{"id": "98-25", "domain": "functions", "query": "arctanh(0.5)", "expect": "ok", "parsed": "atanh(0.5)", "value": "0.549306144334055", "unit": "", "note": "another name of atanh"}
+{"id": "98-26", "domain": "functions", "query": "arth(0.5)", "expect": "ok", "parsed": "atanh(0.5)", "value": "0.549306144334055", "unit": "", "note": "another name of atanh"}
+{"id": "98-27", "domain": "functions", "query": "acoth(2)", "expect": "ok", "parsed": "acoth(2)", "value": "0.549306144334055", "unit": "", "note": "the common name"}
+{"id": "98-28", "domain": "functions", "query": "arcoth(2)", "expect": "ok", "parsed": "acoth(2)", "value": "0.549306144334055", "unit": "", "note": "another name of acoth"}
+{"id": "98-29", "domain": "functions", "query": "arccoth(2)", "expect": "ok", "parsed": "acoth(2)", "value": "0.549306144334055", "unit": "", "note": "another name of acoth"}
+{"id": "98-30", "domain": "functions", "query": "arcth(2)", "expect": "ok", "parsed": "acoth(2)", "value": "0.549306144334055", "unit": "", "note": "another name of acoth"}
+{"id": "98-31", "domain": "functions", "query": "tg(45 deg)", "expect": "ok", "parsed": "tan(45 degrees)", "value": "1", "unit": "", "note": "another name of tan"}
+{"id": "98-32", "domain": "functions", "query": "TG(45 deg)", "expect": "ok", "parsed": "tan(45 degrees)", "value": "1", "unit": "", "note": "another name of tan"}
+{"id": "98-33", "domain": "functions", "query": "cot(45 deg)", "expect": "ok", "parsed": "cot(45 degrees)", "value": "1", "unit": "", "note": "the common name"}
+{"id": "98-34", "domain": "functions", "query": "ctg(45 deg)", "expect": "ok", "parsed": "cot(45 degrees)", "value": "1", "unit": "", "note": "another name of cot"}
+{"id": "98-35", "domain": "functions", "query": "cotg(45 deg)", "expect": "ok", "parsed": "cot(45 degrees)", "value": "1", "unit": "", "note": "another name of cot"}
+{"id": "98-36", "domain": "functions", "query": "cotan(45 deg)", "expect": "ok", "parsed": "cot(45 degrees)", "value": "1", "unit": "", "note": "another name of cot"}
+{"id": "98-37", "domain": "functions", "query": "CTG(45 deg)", "expect": "ok", "parsed": "cot(45 degrees)", "value": "1", "unit": "", "note": "another name of cot"}
+{"id": "98-38", "domain": "functions", "query": "sec(60 deg)", "expect": "ok", "parsed": "sec(60 degrees)", "value": "2", "unit": "", "note": "the common name"}
+{"id": "98-39", "domain": "functions", "query": "Sec(60 deg)", "expect": "ok", "parsed": "sec(60 degrees)", "value": "2", "unit": "", "note": "another name of sec"}
+{"id": "98-40", "domain": "functions", "query": "csc(30 deg)", "expect": "ok", "parsed": "csc(30 degrees)", "value": "2", "unit": "", "note": "the common name"}
+{"id": "98-41", "domain": "functions", "query": "cosec(30 deg)", "expect": "ok", "parsed": "csc(30 degrees)", "value": "2", "unit": "", "note": "another name of csc"}
+{"id": "98-42", "domain": "functions", "query": "arcsin(0.5)", "expect": "ok", "parsed": "asin(0.5)", "value": "0.523598775598299", "unit": "rad", "note": "another name of asin"}
+{"id": "98-43", "domain": "functions", "query": "ArcSin(0.5)", "expect": "ok", "parsed": "asin(0.5)", "value": "0.523598775598299", "unit": "rad", "note": "another name of asin"}
+{"id": "98-44", "domain": "functions", "query": "acos(0.5)", "expect": "ok", "parsed": "acos(0.5)", "value": "1.0471975511966", "unit": "rad", "note": "the common name"}
+{"id": "98-45", "domain": "functions", "query": "arccos(0.5)", "expect": "ok", "parsed": "acos(0.5)", "value": "1.0471975511966", "unit": "rad", "note": "another name of acos"}
+{"id": "98-46", "domain": "functions", "query": "atan(10)", "expect": "ok", "parsed": "atan(10)", "value": "1.47112767430373", "unit": "rad", "note": "the common name"}
+{"id": "98-47", "domain": "functions", "query": "arctan(10)", "expect": "ok", "parsed": "atan(10)", "value": "1.47112767430373", "unit": "rad", "note": "another name of atan"}
+{"id": "98-48", "domain": "functions", "query": "arctg(10)", "expect": "ok", "parsed": "atan(10)", "value": "1.47112767430373", "unit": "rad", "note": "another name of atan"}
+{"id": "98-49", "domain": "functions", "query": "atg(10)", "expect": "ok", "parsed": "atan(10)", "value": "1.47112767430373", "unit": "rad", "note": "another name of atan"}
+{"id": "98-50", "domain": "functions", "query": "acot(2)", "expect": "ok", "parsed": "acot(2)", "value": "0.463647609000806", "unit": "rad", "note": "the common name"}
+{"id": "98-51", "domain": "functions", "query": "arccot(2)", "expect": "ok", "parsed": "acot(2)", "value": "0.463647609000806", "unit": "rad", "note": "another name of acot"}
+{"id": "98-52", "domain": "functions", "query": "arcctg(2)", "expect": "ok", "parsed": "acot(2)", "value": "0.463647609000806", "unit": "rad", "note": "another name of acot"}
+{"id": "98-53", "domain": "functions", "query": "arccotg(2)", "expect": "ok", "parsed": "acot(2)", "value": "0.463647609000806", "unit": "rad", "note": "another name of acot"}
+{"id": "98-54", "domain": "functions", "query": "arccotan(2)", "expect": "ok", "parsed": "acot(2)", "value": "0.463647609000806", "unit": "rad", "note": "another name of acot"}
+{"id": "98-55", "domain": "functions", "query": "actg(2)", "expect": "ok", "parsed": "acot(2)", "value": "0.463647609000806", "unit": "rad", "note": "another name of acot"}
+{"id": "98-56", "domain": "functions", "query": "asec(2)", "expect": "ok", "parsed": "asec(2)", "value": "1.0471975511966", "unit": "rad", "note": "the common name"}
+{"id": "98-57", "domain": "functions", "query": "arcsec(2)", "expect": "ok", "parsed": "asec(2)", "value": "1.0471975511966", "unit": "rad", "note": "another name of asec"}
+{"id": "98-58", "domain": "functions", "query": "acsc(2)", "expect": "ok", "parsed": "acsc(2)", "value": "0.523598775598299", "unit": "rad", "note": "the common name"}
+{"id": "98-59", "domain": "functions", "query": "arccsc(2)", "expect": "ok", "parsed": "acsc(2)", "value": "0.523598775598299", "unit": "rad", "note": "another name of acsc"}
+{"id": "98-60", "domain": "functions", "query": "arccosec(2)", "expect": "ok", "parsed": "acsc(2)", "value": "0.523598775598299", "unit": "rad", "note": "another name of acsc"}
+{"id": "98-61", "domain": "functions", "query": "acosec(2)", "expect": "ok", "parsed": "acsc(2)", "value": "0.523598775598299", "unit": "rad", "note": "another name of acsc"}
+{"id": "98-62", "domain": "functions", "query": "sqrt(16)", "expect": "ok", "parsed": "sqrt(16)", "value": "4", "unit": "", "note": "the common name"}
+{"id": "98-63", "domain": "functions", "query": "√(16)", "expect": "ok", "parsed": "sqrt(16)", "value": "4", "unit": "", "note": "another name of sqrt"}
+{"id": "98-64", "domain": "functions", "query": "root(16)", "expect": "ok", "parsed": "root2(16)", "value": "4", "unit": "", "note": "the usual root"}
+{"id": "98-65", "domain": "functions", "query": "cbrt(27)", "expect": "ok", "parsed": "cbrt(27)", "value": "3", "unit": "", "note": "the common name"}
+{"id": "98-66", "domain": "functions", "query": "∛(27)", "expect": "ok", "parsed": "cbrt(27)", "value": "3", "unit": "", "note": "another name of cbrt"}
+{"id": "98-67", "domain": "functions", "query": "sign(-3)", "expect": "ok", "parsed": "sign(−3)", "value": "-1", "unit": "", "note": "the common name"}
+{"id": "98-68", "domain": "functions", "query": "sgn(-3)", "expect": "ok", "parsed": "sign(−3)", "value": "-1", "unit": "", "note": "another name of sign"}
+{"id": "98-69", "domain": "functions", "query": "signum(-3)", "expect": "ok", "parsed": "sign(−3)", "value": "-1", "unit": "", "note": "another name of sign"}
+{"id": "98-70", "domain": "functions", "query": "trunc(-2.7)", "expect": "ok", "parsed": "trunc(−2.7)", "value": "-2", "unit": "", "note": "the common name"}
+{"id": "98-71", "domain": "functions", "query": "truncate(-2.7)", "expect": "ok", "parsed": "trunc(−2.7)", "value": "-2", "unit": "", "note": "another name of trunc"}
+{"id": "98-72", "domain": "functions", "query": "ceil(2.1)", "expect": "ok", "parsed": "ceil(2.1)", "value": "3", "unit": "", "note": "the common name"}
+{"id": "98-73", "domain": "functions", "query": "ceiling(2.1)", "expect": "ok", "parsed": "ceil(2.1)", "value": "3", "unit": "", "note": "another name of ceil"}
+{"id": "98-74", "domain": "functions", "query": "log10(1000)", "expect": "ok", "parsed": "log10(1000)", "value": "3", "unit": "", "note": "the common name"}
+{"id": "98-75", "domain": "functions", "query": "lg(1000)", "expect": "ok", "parsed": "log10(1000)", "value": "3", "unit": "", "note": "another name of log10"}
+{"id": "98-76", "domain": "functions", "query": "LG(1000)", "expect": "ok", "parsed": "log10(1000)", "value": "3", "unit": "", "note": "another name of log10"}
+{"id": "98-77", "domain": "functions", "query": "log2(8)", "expect": "ok", "parsed": "log2(8)", "value": "3", "unit": "", "note": "the common name"}
+{"id": "98-78", "domain": "functions", "query": "lb(8)", "expect": "ok", "parsed": "log2(8)", "value": "3", "unit": "", "note": "another name of log2"}
+{"id": "98-79", "domain": "functions", "query": "average(1, 2, 6)", "expect": "ok", "parsed": "average(1, 2, 6)", "value": "3", "unit": "", "note": "the common name"}
+{"id": "98-80", "domain": "functions", "query": "avg(1, 2, 6)", "expect": "ok", "parsed": "average(1, 2, 6)", "value": "3", "unit": "", "note": "another name of average"}
+{"id": "98-81", "domain": "functions", "query": "mean(1, 2, 6)", "expect": "ok", "parsed": "average(1, 2, 6)", "value": "3", "unit": "", "note": "another name of average"}
+{"id": "98-82", "domain": "functions", "query": "min(3, 2)", "expect": "ok", "parsed": "min(3, 2)", "value": "2", "unit": "", "note": "the common name"}
+{"id": "98-83", "domain": "functions", "query": "minimum(3, 2)", "expect": "ok", "parsed": "min(3, 2)", "value": "2", "unit": "", "note": "another name of min"}
+{"id": "98-84", "domain": "functions", "query": "max(3, 2)", "expect": "ok", "parsed": "max(3, 2)", "value": "3", "unit": "", "note": "the common name"}
+{"id": "98-85", "domain": "functions", "query": "maximum(3, 2)", "expect": "ok", "parsed": "max(3, 2)", "value": "3", "unit": "", "note": "another name of max"}
+{"id": "98-86", "domain": "functions", "query": "stdev(1, 2, 3)", "expect": "ok", "parsed": "sample stdev(1, 2, 3)", "value": "1", "unit": "", "note": "the common name"}
+{"id": "98-87", "domain": "functions", "query": "stddev(1, 2, 3)", "expect": "ok", "parsed": "sample stdev(1, 2, 3)", "value": "1", "unit": "", "note": "another name of sample stdev"}
+{"id": "98-88", "domain": "functions", "query": "var(1, 2, 3, 4)", "expect": "ok", "parsed": "sample var(1, 2, 3, 4)", "value": "1.66666666666667", "unit": "", "note": "the common name"}
+{"id": "98-89", "domain": "functions", "query": "variance(1, 2, 3, 4)", "expect": "ok", "parsed": "sample var(1, 2, 3, 4)", "value": "1.66666666666667", "unit": "", "note": "another name of sample var"}
+{"id": "98-90", "domain": "functions", "query": "sample variance(1, 2, 3)", "expect": "ok", "parsed": "sample var(1, 2, 3)", "value": "1", "unit": "", "note": "function"}
+{"id": "98-91", "domain": "functions", "query": "sample var(5 kg, 7 kg)", "expect": "ok", "parsed": "sample var(5 kilograms, 7 kilograms)", "value": "2", "unit": "kg^2", "note": "the square of the unit"}
+{"id": "98-92", "domain": "functions", "query": "hypot(3, 4)", "expect": "ok", "parsed": "hypot(3, 4)", "value": "5", "unit": "", "note": "the common name"}
+{"id": "98-93", "domain": "functions", "query": "hypot(3 m, 400 cm) in ft", "expect": "ok", "parsed": "hypot(3 meters, 400 centimeters) → feet", "value": "16.4041994750656", "unit": "ft", "note": "function"}
+{"id": "98-94", "domain": "functions", "query": "log(8, 2)", "expect": "ok", "parsed": "log2(8)", "value": "3", "unit": "", "note": "function"}
+{"id": "98-95", "domain": "functions", "query": "log(1000, 10)", "expect": "ok", "parsed": "log10(1000)", "value": "3", "unit": "", "note": "function"}
+{"id": "98-96", "domain": "functions", "query": "log(2, 8)", "expect": "ok", "parsed": "log8(2)", "value": "0.333333333333333", "unit": "", "note": "function"}
+{"id": "98-97", "domain": "functions", "query": "log3(10)", "expect": "ok", "parsed": "log3(10)", "value": "2.09590327428938", "unit": "", "note": "any base after the name"}
+{"id": "98-98", "domain": "functions", "query": "log(10, 3)", "expect": "ok", "parsed": "log3(10)", "value": "2.09590327428938", "unit": "", "note": "the same as log3(10)"}
+{"id": "98-99", "domain": "functions", "query": "log3(81)", "expect": "ok", "parsed": "log3(81)", "value": "4", "unit": "", "note": "exact"}
+{"id": "98-100", "domain": "functions", "query": "log1.5(3)", "expect": "ok", "parsed": "log1.5(3)", "value": "2.70951129135145", "unit": "", "note": "any base after the name"}
+{"id": "98-101", "domain": "functions", "query": "log_3(10)", "expect": "ok", "parsed": "log3(10)", "value": "2.09590327428938", "unit": "", "note": "any base after the name"}
+{"id": "98-102", "domain": "functions", "query": "log₃(10)", "expect": "ok", "parsed": "log3(10)", "value": "2.09590327428938", "unit": "", "note": "any base after the name"}
+{"id": "98-103", "domain": "functions", "query": "LOG₁₀(1000)", "expect": "ok", "parsed": "log10(1000)", "value": "3", "unit": "", "note": "any base after the name"}
+{"id": "98-104", "domain": "functions", "query": "log_1.5 3", "expect": "ok", "parsed": "log1.5(3)", "value": "2.70951129135145", "unit": "", "note": "any base after the name"}
+{"id": "98-105", "domain": "functions", "query": "log3 10", "expect": "ok", "parsed": "log3(10)", "value": "2.09590327428938", "unit": "", "note": "without parentheses"}
+{"id": "98-106", "domain": "functions", "query": "log2 8 + 1", "expect": "ok", "parsed": "log2(8) + 1", "value": "4", "unit": "", "note": "function"}
+{"id": "98-107", "domain": "functions", "query": "log 2", "expect": "ok", "parsed": "log10(2)", "value": "0.301029995663981", "unit": "", "note": "a space, so the number is the argument"}
+{"id": "98-108", "domain": "functions", "query": "log(10, e)", "expect": "ok", "parsed": "log(10, e)", "value": "2.30258509299405", "unit": "", "note": "a base that is not a plain number"}
+{"id": "98-109", "domain": "functions", "query": "log(8, 1 + 1)", "expect": "ok", "parsed": "log(8, 1 + 1)", "value": "3", "unit": "", "note": "function"}
+{"id": "98-110", "domain": "functions", "query": "max(log3(9), 1)", "expect": "ok", "parsed": "max(log3(9), 1)", "value": "2", "unit": "", "note": "function"}
+{"id": "98-111", "domain": "functions", "query": "log0(5)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-112", "domain": "functions", "query": "log1(5)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-113", "domain": "functions", "query": "log3", "expect": "error", "error": "incomplete", "note": "function"}
+{"id": "98-114", "domain": "functions", "query": "log3(10, 3)", "expect": "error", "error": "syntax", "note": "function"}
+{"id": "98-115", "domain": "functions", "query": "log_3.4.5(10)", "expect": "error", "error": "invalid_number", "note": "function"}
+{"id": "98-116", "domain": "functions", "query": "root(-27, 3)", "expect": "ok", "parsed": "root3(−27)", "value": "-3", "unit": "", "note": "function"}
+{"id": "98-117", "domain": "functions", "query": "root(27, 3)", "expect": "ok", "parsed": "root3(27)", "value": "3", "unit": "", "note": "function"}
+{"id": "98-118", "domain": "functions", "query": "root3(27)", "expect": "ok", "parsed": "root3(27)", "value": "3", "unit": "", "note": "the degree after the name"}
+{"id": "98-119", "domain": "functions", "query": "root₃ 27", "expect": "ok", "parsed": "root3(27)", "value": "3", "unit": "", "note": "function"}
+{"id": "98-120", "domain": "functions", "query": "root(32, 5)", "expect": "ok", "parsed": "root5(32)", "value": "2", "unit": "", "note": "function"}
+{"id": "98-121", "domain": "functions", "query": "root(27 m^3, 3)", "expect": "ok", "parsed": "root3(27 meters^3)", "value": "3", "unit": "m", "note": "function"}
+{"id": "98-122", "domain": "functions", "query": "root(4, -2)", "expect": "ok", "parsed": "root(4, −2)", "value": "0.5", "unit": "", "note": "function"}
+{"id": "98-123", "domain": "functions", "query": "pow(2, 10)", "expect": "ok", "parsed": "pow(2, 10)", "value": "1024", "unit": "", "note": "the common name"}
+{"id": "98-124", "domain": "functions", "query": "pow(2 m, 3)", "expect": "ok", "parsed": "pow(2 meters, 3)", "value": "8", "unit": "m^3", "note": "function"}
+{"id": "98-125", "domain": "functions", "query": "pow(9, 1/2)", "expect": "ok", "parsed": "pow(9, 1 ÷ 2)", "value": "3", "unit": "", "note": "function"}
+{"id": "98-126", "domain": "functions", "query": "factorial(5)", "expect": "ok", "parsed": "factorial(5)", "value": "120", "unit": "", "note": "the common name"}
+{"id": "98-127", "domain": "functions", "query": "mod(17, 5)", "expect": "ok", "parsed": "mod(17, 5)", "value": "2", "unit": "", "note": "the common name"}
+{"id": "98-128", "domain": "functions", "query": "17 mod 5", "expect": "ok", "parsed": "mod(17, 5)", "value": "2", "unit": "", "note": "function"}
+{"id": "98-129", "domain": "functions", "query": "-7 MOD 3", "expect": "ok", "parsed": "mod(−7, 3)", "value": "2", "unit": "", "note": "the rest has the sign of the divisor"}
+{"id": "98-130", "domain": "functions", "query": "7.5 mod 2", "expect": "ok", "parsed": "mod(7.5, 2)", "value": "1.5", "unit": "", "note": "function"}
+{"id": "98-131", "domain": "functions", "query": "2^10 mod 7", "expect": "ok", "parsed": "mod(2^10, 7)", "value": "2", "unit": "", "note": "function"}
+{"id": "98-132", "domain": "functions", "query": "1 + 2 * 7 mod 4", "expect": "ok", "parsed": "1 + mod(2 × 7, 4)", "value": "3", "unit": "", "note": "binds like a division"}
+{"id": "98-133", "domain": "functions", "query": "10 ft mod 36 in", "expect": "ok", "parsed": "mod(10 feet, 36 inches)", "value": "1", "unit": "ft", "note": "function"}
+{"id": "98-134", "domain": "functions", "query": "370 deg mod 360 deg in deg", "expect": "ok", "parsed": "mod(370 degrees, 360 degrees) → degrees", "value": "10", "unit": "°", "note": "function"}
+{"id": "98-135", "domain": "functions", "query": "7 mod 3 kg", "expect": "error", "error": "incompatible_units", "note": "function"}
+{"id": "98-136", "domain": "functions", "query": "7 mod 0", "expect": "error", "error": "division_by_zero", "note": "function"}
+{"id": "98-137", "domain": "functions", "query": "7 mod", "expect": "error", "error": "incomplete", "note": "function"}
+{"id": "98-138", "domain": "functions", "query": "tau", "expect": "ok", "parsed": "tau", "value": "6.28318530717959", "unit": "", "note": "function"}
+{"id": "98-139", "domain": "functions", "query": "TAU / 2", "expect": "ok", "parsed": "tau ÷ 2", "value": "3.14159265358979", "unit": "", "note": "function"}
+{"id": "98-140", "domain": "functions", "query": "τ", "expect": "ok", "parsed": "tau", "value": "6.28318530717959", "unit": "", "note": "function"}
+{"id": "98-141", "domain": "functions", "query": "phi", "expect": "ok", "parsed": "phi", "value": "1.61803398874989", "unit": "", "note": "function"}
+{"id": "98-142", "domain": "functions", "query": "φ^2", "expect": "ok", "parsed": "phi^2", "value": "2.61803398874989", "unit": "", "note": "function"}
+{"id": "98-143", "domain": "functions", "query": "sin(tau / 4)", "expect": "ok", "parsed": "sin((tau ÷ 4) radians)", "value": "1", "unit": "", "note": "function"}
+{"id": "98-144", "domain": "functions", "query": "sec(1)", "expect": "ok", "parsed": "sec(1 radian)", "value": "1.85081571768093", "unit": "", "note": "before a parenthesis it is the function"}
+{"id": "98-145", "domain": "functions", "query": "5 sec", "expect": "ok", "parsed": "5 seconds", "value": "5", "unit": "s", "note": "elsewhere the unit"}
+{"id": "98-146", "domain": "functions", "query": "60 sec in min", "expect": "ok", "parsed": "60 seconds → minutes", "value": "1", "unit": "min", "note": "function"}
+{"id": "98-147", "domain": "functions", "query": "sec in min", "expect": "ok", "parsed": "1 second → minutes", "value": "0.0166666666666667", "unit": "min", "note": "function"}
+{"id": "98-148", "domain": "functions", "query": "lb in kg", "expect": "ok", "parsed": "1 pound → kilograms", "value": "0.45359237", "unit": "kg", "note": "function"}
+{"id": "98-149", "domain": "functions", "query": "5 lb in kg", "expect": "ok", "parsed": "5 pounds → kilograms", "value": "2.26796185", "unit": "kg", "note": "function"}
+{"id": "98-150", "domain": "functions", "query": "5 tg in kg", "expect": "ok", "parsed": "5 teragrams → kilograms", "value": "5000000000", "unit": "kg", "note": "function"}
+{"id": "98-151", "domain": "functions", "query": "Sh 100", "expect": "ok", "parsed": "100 TZS", "value": "100", "unit": "TZS", "note": "a sign before its number is the unit"}
+{"id": "98-152", "domain": "functions", "query": "sinh(0)", "expect": "ok", "parsed": "sinh(0)", "value": "0", "unit": "", "note": "function"}
+{"id": "98-153", "domain": "functions", "query": "cosh(0)", "expect": "ok", "parsed": "cosh(0)", "value": "1", "unit": "", "note": "function"}
+{"id": "98-154", "domain": "functions", "query": "acosh(1)", "expect": "ok", "parsed": "acosh(1)", "value": "0", "unit": "", "note": "function"}
+{"id": "98-155", "domain": "functions", "query": "sinh(10)", "expect": "ok", "parsed": "sinh(10)", "value": "11013.2328747034", "unit": "", "note": "function"}
+{"id": "98-156", "domain": "functions", "query": "cot(90 deg)", "expect": "ok", "parsed": "cot(90 degrees)", "value": "0", "unit": "", "note": "function"}
+{"id": "98-157", "domain": "functions", "query": "acot(0) in deg", "expect": "ok", "parsed": "acot(0) → degrees", "value": "90", "unit": "°", "note": "function"}
+{"id": "98-158", "domain": "functions", "query": "acot(-1) in deg", "expect": "ok", "parsed": "acot(−1) → degrees", "value": "135", "unit": "°", "note": "between 0 and 180 degrees"}
+{"id": "98-159", "domain": "functions", "query": "acosh(0.5)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-160", "domain": "functions", "query": "atanh(1)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-161", "domain": "functions", "query": "atanh(-1.5)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-162", "domain": "functions", "query": "acoth(1)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-163", "domain": "functions", "query": "acoth(0)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-164", "domain": "functions", "query": "coth(0)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-165", "domain": "functions", "query": "cot(0)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-166", "domain": "functions", "query": "cot(180 deg)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-167", "domain": "functions", "query": "sec(90 deg)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-168", "domain": "functions", "query": "csc(0)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-169", "domain": "functions", "query": "asec(0.5)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-170", "domain": "functions", "query": "acsc(0)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-171", "domain": "functions", "query": "log(8, 1)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-172", "domain": "functions", "query": "log(8, -2)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-173", "domain": "functions", "query": "log(0, 2)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-174", "domain": "functions", "query": "root(-16, 2)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-175", "domain": "functions", "query": "root(2, 0)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-176", "domain": "functions", "query": "var(1)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-177", "domain": "functions", "query": "factorial(-1)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-178", "domain": "functions", "query": "factorial(2.5)", "expect": "error", "error": "out_of_domain", "note": "function"}
+{"id": "98-179", "domain": "functions", "query": "floor(atan(1) in deg)", "expect": "ok", "parsed": "floor(atan(1) → degrees)", "value": "45", "unit": "°", "note": "exactly 45"}
+{"id": "98-180", "domain": "functions", "query": "(asin(0.5) in deg) + 1", "expect": "ok", "parsed": "(asin(0.5) → degrees) + 1", "value": "31", "unit": "", "note": "the unit that the query names"}
+{"id": "98-181", "domain": "functions", "query": "sinh(5 kg)", "expect": "error", "error": "incompatible_units", "note": "function"}
+{"id": "98-182", "domain": "functions", "query": "log(8, 2, 2)", "expect": "error", "error": "syntax", "note": "function"}
+{"id": "98-183", "domain": "functions", "query": "hypot(3 m, 4 kg)", "expect": "error", "error": "incompatible_units", "note": "function"}
+{"id": "98-184", "domain": "functions", "query": "pow(2, 3 m)", "expect": "error", "error": "incompatible_units", "note": "function"}
+{"id": "98-185", "domain": "functions", "query": "sqrt 16", "expect": "ok", "parsed": "sqrt(16)", "value": "4", "unit": "", "note": "without parentheses"}
+{"id": "98-186", "domain": "functions", "query": "sqrt16", "expect": "ok", "parsed": "sqrt(16)", "value": "4", "unit": "", "note": "without parentheses"}
+{"id": "98-187", "domain": "functions", "query": "sqrt 16 + 9", "expect": "ok", "parsed": "sqrt(16) + 9", "value": "13", "unit": "", "note": "only the next operand"}
+{"id": "98-188", "domain": "functions", "query": "2 * sqrt 16", "expect": "ok", "parsed": "2 × sqrt(16)", "value": "8", "unit": "", "note": "function"}
+{"id": "98-189", "domain": "functions", "query": "-sqrt 16", "expect": "ok", "parsed": "−sqrt(16)", "value": "-4", "unit": "", "note": "function"}
+{"id": "98-190", "domain": "functions", "query": "sqrt 2^4", "expect": "ok", "parsed": "sqrt(2^4)", "value": "4", "unit": "", "note": "with its exponent"}
+{"id": "98-191", "domain": "functions", "query": "sin 30 deg", "expect": "ok", "parsed": "sin(30 degrees)", "value": "0.5", "unit": "", "note": "with its unit"}
+{"id": "98-192", "domain": "functions", "query": "sin 30", "expect": "ok", "parsed": "sin(30 radians)", "value": "-0.988031624092862", "unit": "", "note": "function"}
+{"id": "98-193", "domain": "functions", "query": "sin -30 deg", "expect": "ok", "parsed": "sin(−30 degrees)", "value": "-0.5", "unit": "", "note": "with its sign"}
+{"id": "98-194", "domain": "functions", "query": "cos 60 deg + 1", "expect": "ok", "parsed": "cos(60 degrees) + 1", "value": "1.5", "unit": "", "note": "function"}
+{"id": "98-195", "domain": "functions", "query": "ln 10", "expect": "ok", "parsed": "ln(10)", "value": "2.30258509299405", "unit": "", "note": "function"}
+{"id": "98-196", "domain": "functions", "query": "ln e^3", "expect": "ok", "parsed": "ln(e^3)", "value": "3", "unit": "", "note": "function"}
+{"id": "98-197", "domain": "functions", "query": "tg 45 deg", "expect": "ok", "parsed": "tan(45 degrees)", "value": "1", "unit": "", "note": "function"}
+{"id": "98-198", "domain": "functions", "query": "CTG 45°", "expect": "ok", "parsed": "cot(45 degrees)", "value": "1", "unit": "", "note": "function"}
+{"id": "98-199", "domain": "functions", "query": "sin pi / 2", "expect": "ok", "parsed": "sin(pi radians) ÷ 2", "value": "0", "unit": "", "note": "only the next operand"}
+{"id": "98-200", "domain": "functions", "query": "√16", "expect": "ok", "parsed": "sqrt(16)", "value": "4", "unit": "", "note": "function"}
+{"id": "98-201", "domain": "functions", "query": "√(9+16)", "expect": "ok", "parsed": "sqrt(9 + 16)", "value": "5", "unit": "", "note": "function"}
+{"id": "98-202", "domain": "functions", "query": "√16 + 9", "expect": "ok", "parsed": "sqrt(16) + 9", "value": "13", "unit": "", "note": "function"}
+{"id": "98-203", "domain": "functions", "query": "∛27", "expect": "ok", "parsed": "cbrt(27)", "value": "3", "unit": "", "note": "function"}
+{"id": "98-204", "domain": "functions", "query": "2^√4", "expect": "ok", "parsed": "2^sqrt(4)", "value": "4", "unit": "", "note": "function"}
+{"id": "98-205", "domain": "functions", "query": "√√16", "expect": "ok", "parsed": "sqrt(sqrt(16))", "value": "2", "unit": "", "note": "function"}
+{"id": "98-206", "domain": "functions", "query": "sqrt 16 m^2 in ft", "expect": "ok", "parsed": "sqrt(16 meters^2) → feet", "value": "13.1233595800525", "unit": "ft", "note": "function"}
+{"id": "98-207", "domain": "functions", "query": "log 1000", "expect": "ok", "parsed": "log10(1000)", "value": "3", "unit": "", "note": "function"}
+{"id": "98-208", "domain": "functions", "query": "lb 8", "expect": "ok", "parsed": "log2(8)", "value": "3", "unit": "", "note": "function"}
+{"id": "98-209", "domain": "functions", "query": "arctg 1 in deg", "expect": "ok", "parsed": "atan(1) → degrees", "value": "45", "unit": "°", "note": "function"}
+{"id": "98-210", "domain": "functions", "query": "asin 0.5 deg", "expect": "ok", "parsed": "asin(0.5 degrees)", "value": "0.00872675702578704", "unit": "rad", "note": "the unit belongs to the operand"}
+{"id": "98-211", "domain": "functions", "query": "sqrt 16 in binary", "expect": "ok", "parsed": "sqrt(16) → base 2", "value": "4", "unit": "binary", "note": "a number and a target"}
+{"id": "98-212", "domain": "functions", "query": "20% of sqrt 25", "expect": "ok", "parsed": "20% × sqrt(25)", "value": "1", "unit": "", "note": "function"}
+{"id": "98-213", "domain": "functions", "query": "sin asin 0.5", "expect": "ok", "parsed": "sin(asin(0.5))", "value": "0.5", "unit": "", "note": "function"}
+{"id": "98-214", "domain": "functions", "query": "trunc -2.7", "expect": "ok", "parsed": "trunc(−2.7)", "value": "-2", "unit": "", "note": "function"}
+{"id": "98-215", "domain": "functions", "query": "sqrt", "expect": "error", "error": "incomplete", "note": "function"}
+{"id": "98-216", "domain": "functions", "query": "sqrt 16 9", "expect": "error", "error": "missing_operator", "note": "function"}
+{"id": "98-217", "domain": "functions", "query": "ln 10 kg", "expect": "error", "error": "incompatible_units", "note": "function"}
+{"id": "98-218", "domain": "functions", "query": "2 sqrt 16", "expect": "ok", "parsed": "2 × sqrt(16)", "value": "8", "unit": "", "note": "a number directly before a function multiplies it"}
+{"id": "98-219", "domain": "functions", "query": "atan(10) → degrees", "expect": "ok", "parsed": "atan(10) → degrees", "value": "84.2894068625004", "unit": "°", "note": "no assumption, so the line says nothing about radians"}
+{"id": "98-220", "domain": "functions", "query": "atan(10) deg", "expect": "ok", "parsed": "atan(10) → degrees", "value": "84.2894068625004", "unit": "°", "note": "function"}
+{"id": "98-221", "domain": "functions", "query": "atan(10) in rad", "expect": "ok", "parsed": "atan(10) → radians", "value": "1.47112767430373", "unit": "rad", "note": "function"}
+{"id": "98-222", "domain": "functions", "query": "atan(1) + 10 deg", "expect": "ok", "parsed": "atan(1) + 10 degrees", "value": "55", "unit": "°", "note": "an angle and an angle"}
+{"id": "98-223", "domain": "functions", "query": "90 deg - atan(1)", "expect": "ok", "parsed": "90 degrees − atan(1)", "value": "45", "unit": "°", "note": "function"}
+{"id": "98-224", "domain": "functions", "query": "atan(1) + atan(1)", "expect": "ok", "parsed": "atan(1) + atan(1)", "value": "1.5707963267949", "unit": "rad", "note": "function"}
+{"id": "98-225", "domain": "functions", "query": "-atan(1)", "expect": "ok", "parsed": "−atan(1)", "value": "-0.785398163397448", "unit": "rad", "note": "function"}
+{"id": "98-226", "domain": "functions", "query": "sin(asin(0.5))", "expect": "ok", "parsed": "sin(asin(0.5))", "value": "0.5", "unit": "", "note": "a function of an angle"}
+{"id": "98-227", "domain": "functions", "query": "sin(2 * atan(1))", "expect": "ok", "parsed": "sin(2 × atan(1))", "value": "1", "unit": "", "note": "function"}
+{"id": "98-228", "domain": "functions", "query": "cos(atan(1) + 45 deg)", "expect": "ok", "parsed": "cos(atan(1) + 45 degrees)", "value": "0", "unit": "", "note": "function"}
+{"id": "98-229", "domain": "functions", "query": "atan(10) * 2 in deg", "expect": "ok", "parsed": "atan(10) × 2 → degrees", "value": "168.578813725001", "unit": "°", "note": "times a number it stays an angle"}
+{"id": "98-230", "domain": "functions", "query": "atan(10) * 2", "expect": "ok", "parsed": "atan(10) × 2", "value": "2.94225534860747", "unit": "rad", "note": "function"}
+{"id": "98-231", "domain": "functions", "query": "atan(10) / 2", "expect": "ok", "parsed": "atan(10) ÷ 2", "value": "0.735563837151867", "unit": "rad", "note": "function"}
+{"id": "98-232", "domain": "functions", "query": "atan(10) + 10%", "expect": "ok", "parsed": "atan(10) + 10% × atan(10)", "value": "1.61824044173411", "unit": "rad", "note": "function"}
+{"id": "98-233", "domain": "functions", "query": "max(atan(1), 30 deg) in deg", "expect": "ok", "parsed": "max(atan(1), 30 degrees) → degrees", "value": "45", "unit": "°", "note": "function"}
+{"id": "98-234", "domain": "functions", "query": "atan(1) / atan(0.5)", "expect": "ok", "parsed": "atan(1) ÷ atan(0.5)", "value": "1.69395495231829", "unit": "", "note": "the ratio of two angles needs no unit"}
+{"id": "98-235", "domain": "functions", "query": "360 deg / acos(0.5)", "expect": "ok", "parsed": "360 degrees ÷ acos(0.5)", "value": "6", "unit": "", "note": "function"}
+{"id": "98-236", "domain": "functions", "query": "atan(1) / 2 s in rad/s", "expect": "ok", "parsed": "atan(1) ÷ 2 seconds → radians/second", "value": "0.392699081698724", "unit": "rad/s", "note": "function"}
+{"id": "98-237", "domain": "functions", "query": "atan(1)/s in rad/s", "expect": "ok", "parsed": "atan(1)/second → radians/second", "value": "0.785398163397448", "unit": "rad/s", "note": "function"}
+{"id": "98-238", "domain": "functions", "query": "asin(0.5) + 1", "expect": "ok", "parsed": "(asin(0.5) → radians) + 1", "value": "1.5235987755983", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-239", "domain": "functions", "query": "asin(0.5) * 180 / pi", "expect": "ok", "parsed": "(asin(0.5) → radians) × 180 ÷ pi", "value": "30", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-240", "domain": "functions", "query": "180 / pi * asin(0.5)", "expect": "ok", "parsed": "180 ÷ pi × (asin(0.5) → radians)", "value": "30", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-241", "domain": "functions", "query": "asin(0.5) * 360 / tau", "expect": "ok", "parsed": "(asin(0.5) → radians) × 360 ÷ tau", "value": "30", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-242", "domain": "functions", "query": "acos(-1) / pi", "expect": "ok", "parsed": "(acos(−1) → radians) ÷ pi", "value": "1", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-243", "domain": "functions", "query": "atan(1)^2", "expect": "ok", "parsed": "(atan(1) → radians)^2", "value": "0.616850275068085", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-244", "domain": "functions", "query": "ln(atan(1))", "expect": "ok", "parsed": "ln(atan(1) → radians)", "value": "-0.24156447527049", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-245", "domain": "functions", "query": "1 / atan(1)", "expect": "ok", "parsed": "1 ÷ (atan(1) → radians)", "value": "1.27323954473516", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-246", "domain": "functions", "query": "pi - atan(1) * 2", "expect": "ok", "parsed": "pi − (atan(1) → radians) × 2", "value": "1.5707963267949", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-247", "domain": "functions", "query": "5 m * asin(0.5)", "expect": "ok", "parsed": "5 meters × asin(0.5)", "value": "2.61799387799149", "unit": "m", "note": "the same in every unit of angles"}
+{"id": "98-248", "domain": "functions", "query": "sin(asin(0.5) + 1)", "expect": "ok", "parsed": "sin(((asin(0.5) → radians) + 1) radians)", "value": "0.998886402325218", "unit": "", "note": "a plain number, so the line says radians"}
+{"id": "98-249", "domain": "functions", "query": "(asin(0.5) in rad) * 180 / pi", "expect": "ok", "parsed": "(asin(0.5) → radians) × 180 ÷ pi", "value": "30", "unit": "", "note": "the same if the query says it"}
+{"id": "98-250", "domain": "functions", "query": "sin(90 deg in rad)", "expect": "ok", "parsed": "sin(90 degrees → radians)", "value": "1", "unit": "", "note": "function"}
+{"id": "98-251", "domain": "functions", "query": "(90 deg in rad) / 2 s in rad/s", "expect": "ok", "parsed": "(90 degrees → radians) ÷ 2 seconds → radians/second", "value": "0.785398163397448", "unit": "rad/s", "note": "function"}
+{"id": "98-252", "domain": "arc minutes and seconds", "query": "40deg21m3s", "expect": "ok", "parsed": "40 degrees + 21 arcminutes + 3 arcseconds", "value": "40.3508333333333", "unit": "°", "note": "minutes and seconds next to an angle are parts of it"}
+{"id": "98-253", "domain": "arc minutes and seconds", "query": "40deg + 21m + 3s", "expect": "ok", "parsed": "40 degrees + 21 arcminutes + 3 arcseconds", "value": "40.3508333333333", "unit": "°", "note": "minutes and seconds next to an angle are parts of it"}
+{"id": "98-254", "domain": "arc minutes and seconds", "query": "40 degrees 21 minutes 3 seconds", "expect": "ok", "parsed": "40 degrees + 21 arcminutes + 3 arcseconds", "value": "40.3508333333333", "unit": "°", "note": "minutes and seconds next to an angle are parts of it"}
+{"id": "98-255", "domain": "arc minutes and seconds", "query": "40°21'3\"", "expect": "ok", "parsed": "40 degrees + 21 arcminutes + 3 arcseconds", "value": "40.3508333333333", "unit": "°", "note": "minutes and seconds next to an angle are parts of it"}
+{"id": "98-256", "domain": "arc minutes and seconds", "query": "40° 21′ 3″", "expect": "ok", "parsed": "40 degrees + 21 arcminutes + 3 arcseconds", "value": "40.3508333333333", "unit": "°", "note": "minutes and seconds next to an angle are parts of it"}
+{"id": "98-257", "domain": "arc minutes and seconds", "query": "40 deg 21 min 3 sec", "expect": "ok", "parsed": "40 degrees + 21 arcminutes + 3 arcseconds", "value": "40.3508333333333", "unit": "°", "note": "minutes and seconds next to an angle are parts of it"}
+{"id": "98-258", "domain": "arc minutes and seconds", "query": "40deg 21mins 3secs", "expect": "ok", "parsed": "40 degrees + 21 arcminutes + 3 arcseconds", "value": "40.3508333333333", "unit": "°", "note": "minutes and seconds next to an angle are parts of it"}
+{"id": "98-259", "domain": "arc minutes and seconds", "query": "1 degree 1 minute 1 second", "expect": "ok", "parsed": "1 degree + 1 arcminute + 1 arcsecond", "value": "1.01694444444444", "unit": "°", "note": "the singular"}
+{"id": "98-260", "domain": "arc minutes and seconds", "query": "40deg21m", "expect": "ok", "parsed": "40 degrees + 21 arcminutes", "value": "40.35", "unit": "°", "note": "no seconds"}
+{"id": "98-261", "domain": "arc minutes and seconds", "query": "3s + 40deg", "expect": "ok", "parsed": "3 arcseconds + 40 degrees", "value": "40.0008333333333", "unit": "°", "note": "the angle may stand behind"}
+{"id": "98-262", "domain": "arc minutes and seconds", "query": "40deg21m in rad", "expect": "ok", "parsed": "40 degrees + 21 arcminutes → radians", "value": "0.704240353179712", "unit": "rad", "note": "converted"}
+{"id": "98-263", "domain": "arc minutes and seconds", "query": "sin(40deg21m)", "expect": "ok", "parsed": "sin(40 degrees + 21 arcminutes)", "value": "0.647455086819402", "unit": "", "note": "inside a function"}
+{"id": "98-264", "domain": "arc minutes and seconds", "query": "-40°21'3\"", "expect": "ok", "parsed": "−(40 degrees + 21 arcminutes + 3 arcseconds)", "value": "-40.3508333333333", "unit": "°", "note": "minus the whole angle"}
+{"id": "98-265", "domain": "arc minutes and seconds", "query": "-40deg21m3s", "expect": "ok", "parsed": "−(40 degrees + 21 arcminutes + 3 arcseconds)", "value": "-40.3508333333333", "unit": "°", "note": "minus the whole angle"}
+{"id": "98-266", "domain": "arc minutes and seconds", "query": "(40deg21m) * 2", "expect": "ok", "parsed": "(40 degrees + 21 arcminutes) × 2", "value": "80.7", "unit": "°", "note": "a product of the whole"}
+{"id": "98-267", "domain": "arc minutes and seconds", "query": "90 deg - 21 min", "expect": "ok", "parsed": "90 degrees − 21 arcminutes", "value": "89.65", "unit": "°", "note": "a difference"}
+{"id": "98-268", "domain": "arc minutes and seconds", "query": "2.5 deg in minutes", "expect": "ok", "parsed": "2.5 degrees → arcminutes", "value": "150", "unit": "arcminute", "note": "a target of an angle"}
+{"id": "98-269", "domain": "arc minutes and seconds", "query": "asin(0.5) in sec", "expect": "ok", "parsed": "asin(0.5) → arcseconds", "value": "108000", "unit": "arcsecond", "note": "a target of the angle of a function"}
+{"id": "98-270", "domain": "arc minutes and seconds", "query": "atan(1) + 30 min", "expect": "ok", "parsed": "atan(1) + 30 arcminutes", "value": "45.5", "unit": "°", "note": "next to the angle of a function"}
+{"id": "98-271", "domain": "arc minutes and seconds", "query": "21m", "expect": "ok", "parsed": "21 meters", "value": "21", "unit": "m", "note": "no angle next to it"}
+{"id": "98-272", "domain": "arc minutes and seconds", "query": "5 min", "expect": "ok", "parsed": "5 minutes", "value": "5", "unit": "min", "note": "no angle next to it"}
+{"id": "98-274", "domain": "arc minutes and seconds", "query": "21 min 3 s", "expect": "ok", "parsed": "21 minutes + 3 seconds", "value": "1263", "unit": "s", "note": "a duration"}
+{"id": "98-275", "domain": "arc minutes and seconds", "query": "60 deg / 5 min", "expect": "ok", "parsed": "60 degrees ÷ 5 minutes", "value": "0.00349065850398866", "unit": "rad/s", "note": "a minute of time below the line"}
+{"id": "98-276", "domain": "arc minutes and seconds", "query": "6 deg/s * 5 s", "expect": "ok", "parsed": "6 degrees/second × 5 seconds", "value": "30", "unit": "°", "note": "seconds of time in a product"}
+{"id": "98-277", "domain": "arc minutes and seconds", "query": "cos(3 min)", "expect": "error", "error": "incompatible_units", "note": "a duration has no cosine"}
+{"id": "98-278", "domain": "arc minutes and seconds", "query": "5 + 3 min", "expect": "error", "error": "incompatible_units", "note": "a plain number is no angle"}
+{"id": "98-279", "domain": "angles without a unit", "query": "25 to deg", "expect": "ok", "parsed": "25 radians → degrees", "value": "1432.39448782706", "unit": "°", "note": "degrees would change nothing", "readings": "radian, degree, gradian"}
+{"id": "98-280", "domain": "angles without a unit", "query": "25 to rad", "expect": "ok", "parsed": "25 degrees → radians", "value": "0.436332312998582", "unit": "rad", "note": "radians would change nothing", "readings": "radian, degree, gradian"}
+{"id": "98-281", "domain": "angles without a unit", "query": "25 in turns", "expect": "ok", "parsed": "25 radians → turns", "value": "3.97887357729738", "unit": "turn", "note": "the first unit of the data", "readings": "radian, degree, gradian"}
+{"id": "98-282", "domain": "angles without a unit", "query": "pi to deg", "expect": "ok", "parsed": "pi radians → degrees", "value": "180", "unit": "°", "note": "pi counts radians", "readings": "radian, degree, gradian"}
+{"id": "98-283", "domain": "angles without a unit", "query": "pi/2 in deg", "expect": "ok", "parsed": "(pi ÷ 2) radians → degrees", "value": "90", "unit": "°", "note": "pi counts radians", "readings": "radian, degree, gradian"}
+{"id": "98-284", "domain": "angles without a unit", "query": "tau to deg", "expect": "ok", "parsed": "tau radians → degrees", "value": "360", "unit": "°", "note": "tau counts radians", "readings": "radian, degree, gradian"}
+{"id": "98-285", "domain": "angles without a unit", "query": "pi to rad", "expect": "ok", "parsed": "pi radians → radians", "value": "3.14159265358979", "unit": "rad", "note": "pi counts radians, whatever the target is", "readings": "radian, degree, gradian"}
+{"id": "98-286", "domain": "angles without a unit", "query": "90 to grad", "expect": "ok", "parsed": "90 radians → gradians", "value": "5729.57795130823", "unit": "gradian", "note": "the short name of gradians", "readings": "radian, degree, gradian; gradian, gigaradian"}
+{"id": "98-287", "domain": "angles without a unit", "query": "50% to deg", "expect": "ok", "parsed": "50% × 1 radian → degrees", "value": "28.6478897565412", "unit": "°", "note": "a percentage", "readings": "radian, degree, gradian"}
+{"id": "98-288", "domain": "angles without a unit", "query": "45 deg + 1", "expect": "ok", "parsed": "45 degrees + 1 degree", "value": "46", "unit": "°", "note": "a plain number next to an angle has its unit", "readings": "radian, degree, gradian"}
+{"id": "98-289", "domain": "angles without a unit", "query": "max(5 deg, 3)", "expect": "ok", "parsed": "max(5 degrees, 3 degrees)", "value": "5", "unit": "°", "note": "a plain number next to an angle has its unit", "readings": "radian, degree, gradian"}
+{"id": "98-290", "domain": "angles without a unit", "query": "sin(30)", "expect": "ok", "parsed": "sin(30 radians)", "value": "-0.988031624092862", "unit": "", "note": "the argument of a function", "readings": "radian, degree, gradian"}
+{"id": "98-291", "domain": "coefficients", "query": "2pi", "expect": "ok", "parsed": "2 × pi", "value": "6.28318530717959", "unit": "", "note": "a constant"}
+{"id": "98-292", "domain": "coefficients", "query": "2π", "expect": "ok", "parsed": "2 × pi", "value": "6.28318530717959", "unit": "", "note": "the sign"}
+{"id": "98-293", "domain": "coefficients", "query": "2PI", "expect": "ok", "parsed": "2 × pi", "value": "6.28318530717959", "unit": "", "note": "any case"}
+{"id": "98-294", "domain": "coefficients", "query": "0.5pi", "expect": "ok", "parsed": "0.5 × pi", "value": "1.5707963267949", "unit": "", "note": "a decimal number"}
+{"id": "98-295", "domain": "coefficients", "query": "-2pi", "expect": "ok", "parsed": "−(2 × pi)", "value": "-6.28318530717959", "unit": "", "note": "minus the product"}
+{"id": "98-296", "domain": "coefficients", "query": "two pi", "expect": "ok", "parsed": "2 × pi", "value": "6.28318530717959", "unit": "", "note": "a number word"}
+{"id": "98-297", "domain": "coefficients", "query": "1 1/2 pi", "expect": "ok", "parsed": "(1 + 1/2) × pi", "value": "4.71238898038469", "unit": "", "note": "a mixed number"}
+{"id": "98-298", "domain": "coefficients", "query": "½pi", "expect": "ok", "parsed": "1/2 × pi", "value": "1.5707963267949", "unit": "", "note": "one character for a fraction"}
+{"id": "98-299", "domain": "coefficients", "query": "2tau", "expect": "ok", "parsed": "2 × tau", "value": "12.5663706143592", "unit": "", "note": "tau"}
+{"id": "98-300", "domain": "coefficients", "query": "2 τ", "expect": "ok", "parsed": "2 × tau", "value": "12.5663706143592", "unit": "", "note": "the sign"}
+{"id": "98-301", "domain": "coefficients", "query": "tau/4", "expect": "ok", "parsed": "tau ÷ 4", "value": "1.5707963267949", "unit": "", "note": "without a coefficient"}
+{"id": "98-302", "domain": "coefficients", "query": "2phi", "expect": "ok", "parsed": "2 × phi", "value": "3.23606797749979", "unit": "", "note": "phi"}
+{"id": "98-303", "domain": "coefficients", "query": "2 φ", "expect": "ok", "parsed": "2 × phi", "value": "3.23606797749979", "unit": "", "note": "the sign"}
+{"id": "98-304", "domain": "coefficients", "query": "3e", "expect": "ok", "parsed": "3 × e", "value": "8.15484548537714", "unit": "", "note": "no exponent follows"}
+{"id": "98-305", "domain": "coefficients", "query": "3 e", "expect": "ok", "parsed": "3 × e", "value": "8.15484548537714", "unit": "", "note": "with a space"}
+{"id": "98-306", "domain": "coefficients", "query": "2e3", "expect": "ok", "parsed": "2000", "value": "2000", "unit": "", "note": "the exponent of a number"}
+{"id": "98-307", "domain": "coefficients", "query": "5k pi", "expect": "ok", "parsed": "5000 × pi", "value": "15707.963267949", "unit": "", "note": "letters that multiply"}
+{"id": "98-308", "domain": "coefficients", "query": "2sqrt(3)", "expect": "ok", "parsed": "2 × sqrt(3)", "value": "3.46410161513775", "unit": "", "note": "a function"}
+{"id": "98-309", "domain": "coefficients", "query": "3 sin(30 deg)", "expect": "ok", "parsed": "3 × sin(30 degrees)", "value": "1.5", "unit": "", "note": "a function"}
+{"id": "98-310", "domain": "coefficients", "query": "3 sin 30 deg", "expect": "ok", "parsed": "3 × sin(30 degrees)", "value": "1.5", "unit": "", "note": "a function without parentheses"}
+{"id": "98-311", "domain": "coefficients", "query": "2√9", "expect": "ok", "parsed": "2 × sqrt(9)", "value": "6", "unit": "", "note": "the sign of a root"}
+{"id": "98-312", "domain": "coefficients", "query": "5 min(3, 4)", "expect": "ok", "parsed": "5 × min(3, 4)", "value": "15", "unit": "", "note": "a function, although it is also a unit"}
+{"id": "98-313", "domain": "coefficients", "query": "2pi*5", "expect": "ok", "parsed": "2 × pi × 5", "value": "31.4159265358979", "unit": "", "note": "a product"}
+{"id": "98-314", "domain": "coefficients", "query": "2pi^2", "expect": "ok", "parsed": "2 × pi^2", "value": "19.7392088021787", "unit": "", "note": "the power comes first"}
+{"id": "98-315", "domain": "coefficients", "query": "2sqrt(9)^2", "expect": "ok", "parsed": "2 × sqrt(9)^2", "value": "18", "unit": "", "note": "the power comes first"}
+{"id": "98-316", "domain": "coefficients", "query": "1/2pi", "expect": "ok", "parsed": "1 ÷ (2 × pi)", "value": "0.159154943091895", "unit": "", "note": "as tight as a unit"}
+{"id": "98-317", "domain": "coefficients", "query": "1/2 pi", "expect": "ok", "parsed": "1 ÷ (2 × pi)", "value": "0.159154943091895", "unit": "", "note": "a space changes nothing"}
+{"id": "98-318", "domain": "coefficients", "query": "10 / 2 sqrt(4)", "expect": "ok", "parsed": "10 ÷ (2 × sqrt(4))", "value": "2.5", "unit": "", "note": "as tight as a unit"}
+{"id": "98-319", "domain": "coefficients", "query": "2pi sqrt(4)", "expect": "ok", "parsed": "2 × pi × sqrt(4)", "value": "12.5663706143592", "unit": "", "note": "several factors"}
+{"id": "98-320", "domain": "coefficients", "query": "2 pi e", "expect": "ok", "parsed": "2 × pi × e", "value": "17.0794684453471", "unit": "", "note": "several factors"}
+{"id": "98-321", "domain": "coefficients", "query": "sin(2pi)", "expect": "ok", "parsed": "sin((2 × pi) radians)", "value": "0", "unit": "", "note": "pi counts radians through its coefficient"}
+{"id": "98-322", "domain": "coefficients", "query": "sin(2pi/3)", "expect": "ok", "parsed": "sin((2 × pi ÷ 3) radians)", "value": "0.866025403784439", "unit": "", "note": "pi counts radians through its coefficient"}
+{"id": "98-323", "domain": "coefficients", "query": "cos(2tau)", "expect": "ok", "parsed": "cos((2 × tau) radians)", "value": "1", "unit": "", "note": "tau counts radians through its coefficient"}
+{"id": "98-324", "domain": "coefficients", "query": "2pi m", "expect": "ok", "parsed": "(2 × pi) meters", "value": "6.28318530717959", "unit": "m", "note": "with a unit"}
+{"id": "98-325", "domain": "coefficients", "query": "2pi rad in deg", "expect": "ok", "parsed": "(2 × pi) radians → degrees", "value": "360", "unit": "°", "note": "with a unit"}
+{"id": "98-326", "domain": "coefficients", "query": "2 atan(1)", "expect": "ok", "parsed": "2 × atan(1)", "value": "90", "unit": "°", "note": "twice an angle"}
+{"id": "98-327", "domain": "coefficients", "query": "5 sec(0)", "expect": "ok", "parsed": "5 × sec(0 radians)", "value": "5", "unit": "", "note": "a function, although it is also a unit"}
+{"id": "98-328", "domain": "coefficients", "query": "e^2pi", "expect": "error", "error": "missing_operator", "note": "nobody knows where the exponent ends"}
+{"id": "98-329", "domain": "coefficients", "query": "2pi(3)", "expect": "error", "error": "missing_operator", "note": "a constant directly before a parenthesis"}
+{"id": "98-330", "domain": "multiple factorials", "query": "10!!", "expect": "ok", "parsed": "10!!", "value": "3840", "unit": "", "note": "every second number"}
+{"id": "98-331", "domain": "multiple factorials", "query": "9!!", "expect": "ok", "parsed": "9!!", "value": "945", "unit": "", "note": "every second number"}
+{"id": "98-332", "domain": "multiple factorials", "query": "0!!", "expect": "ok", "parsed": "0!!", "value": "1", "unit": "", "note": "no number at all"}
+{"id": "98-333", "domain": "multiple factorials", "query": "1!!", "expect": "ok", "parsed": "1!!", "value": "1", "unit": "", "note": "one number"}
+{"id": "98-334", "domain": "multiple factorials", "query": "10!!!", "expect": "ok", "parsed": "10!!!", "value": "280", "unit": "", "note": "every third number"}
+{"id": "98-335", "domain": "multiple factorials", "query": "3! !", "expect": "ok", "parsed": "3!!", "value": "3", "unit": "", "note": "a space changes nothing"}
+{"id": "98-336", "domain": "multiple factorials", "query": "(4!!)!", "expect": "ok", "parsed": "(4!!)!", "value": "40320", "unit": "", "note": "the factorial of a double factorial"}
+{"id": "98-337", "domain": "multiple factorials", "query": "-5!!", "expect": "ok", "parsed": "−5!!", "value": "-15", "unit": "", "note": "the sign comes last"}
+{"id": "98-338", "domain": "multiple factorials", "query": "2.5!!", "expect": "error", "error": "out_of_domain", "note": "no whole number"}
+{"id": "98-339", "domain": "multiple factorials", "query": "(-3)!!", "expect": "error", "error": "out_of_domain", "note": "a negative number"}
+{"id": "98-340", "domain": "angles without a unit", "query": "acos(-1)/degree", "expect": "ok", "parsed": "acos(−1)/degree", "value": "180", "unit": "", "note": "a division by a unit is no conversion"}
+{"id": "98-341", "domain": "angles without a unit", "query": "acos(-1) per degree", "expect": "ok", "parsed": "acos(−1)/degree", "value": "180", "unit": "", "note": "the same in words"}
+{"id": "98-342", "domain": "angles without a unit", "query": "round(atan(1))", "expect": "ok", "parsed": "round(atan(1) → radians)", "value": "1", "unit": "rad", "note": "the line says in which unit it is rounded"}
+{"id": "98-343", "domain": "angles without a unit", "query": "round(atan(1) + 45 deg)", "expect": "ok", "parsed": "round((atan(1) → degrees) + 45 degrees)", "value": "90", "unit": "deg", "note": "rounded in the unit of the written angle"}
+{"id": "98-344", "domain": "angles without a unit", "query": "atan(1) * (0.5 in %) + 1", "expect": "ok", "parsed": "(atan(1) → radians) × (0.5 → %) + 1", "value": "1.3926990816987241", "unit": "", "note": "a percentage is no angle"}
+{"id": "98-345", "domain": "angles without a unit", "query": "atan(1) + 30 min + 1 deg", "expect": "ok", "parsed": "atan(1) + 30 arcminutes + 1 degree", "value": "46.5", "unit": "deg", "note": "parts of an angle next to a function"}
+{"id": "98-346", "domain": "angles without a unit", "query": "round(atan(1)/pi * 180°)", "expect": "ok", "parsed": "round((atan(1) → radians) ÷ pi × 180 degrees)", "value": "45", "unit": "deg", "note": "a number stays a number in a rounding function"}
+{"id": "98-347", "domain": "angles without a unit", "query": "round(atan(1) / 2 s) in deg/s", "expect": "ok", "parsed": "round((atan(1) → radians) ÷ 2 seconds) → degrees/second", "value": "0", "unit": "deg/s", "note": "the line says in which unit a rate is rounded"}
+{"id": "98-348", "domain": "angles without a unit", "query": "atan(1)/pi * 180 deg + 1", "expect": "ok", "parsed": "(atan(1) → radians) ÷ pi × 180 degrees + 1 degree", "value": "46", "unit": "deg", "note": "the unit next to the number is the one that is written"}

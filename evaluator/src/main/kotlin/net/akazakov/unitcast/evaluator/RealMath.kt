@@ -33,6 +33,9 @@ internal fun floor(value: Fraction): BigInteger {
     return if (remainder.signum() < 0) quotient - BigInteger.ONE else quotient
 }
 
+/** The whole number without the digits after the point. */
+internal fun truncate(value: Fraction): BigInteger = value.numerator / value.denominator
+
 /** The nearest whole number; a half goes away from zero. */
 internal fun roundHalfAway(value: Fraction): BigInteger {
     val rounded = floor(value.absolute() + Fraction.of(1, 2))
