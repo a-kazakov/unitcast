@@ -11,6 +11,9 @@ public val howMany: WordRole = WordRole("how-many")
 /** The role of a word that ends a time where it stands. After a time with a beginning it is silent. */
 public val untilAfter: WordRole = WordRole("until-after")
 
+/** The role of a unit of duration in the form for a conversion to it, and not for an amount of it. */
+public val inUnit: WordRole = WordRole("in-unit")
+
 /** Which silent words the parser leaves out: more and more of them, until the query has a meaning. */
 internal enum class SilentWords {
     /** Those that mean nothing else. */
@@ -18,6 +21,9 @@ internal enum class SilentWords {
 
     /** Including those that ask for a number, and those for the end of a time. */
     Questions,
+
+    /** Including those that could mean something else, after a word that asks for a number. */
+    AfterQuestion,
 
     /** Including those that could mean something else. */
     Ambiguous,
@@ -46,10 +52,8 @@ internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: Sil
             words.endAt(index, tokens)
         }
         val uses = words.phrases[index].find { it.end == end }?.uses.orEmpty()
-        val isSilent = uses.any { it is WordUse.Role && it.role == silent }
-        val hasMeaning = words.meanings.unitsAt(index, end).isNotEmpty() ||
-            uses.any { it !is WordUse.Role || it.role !in which.meaningless(isFirst = kept.isEmpty()) }
-        if (isSilent && (which >= SilentWords.Ambiguous || !hasMeaning)) {
+        val isUnit = words.meanings.unitsAt(index, end).isNotEmpty()
+        if (which.leavesOut(uses, isUnit, isFirst = kept.isEmpty())) {
             isAfterSilent = true
         } else {
             (index..<end).mapTo(kept) { if (isAfterSilent && it == index) tokens[it].withSpace() else tokens[it] }
@@ -58,6 +62,16 @@ internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: Sil
         index = end
     }
     return if (kept.size == tokens.size) tokens else TokenList(kept + tokens[tokens.size], tokens.invalidNumber)
+}
+
+private fun SilentWords.leavesOut(uses: List<WordUse>, isUnit: Boolean, isFirst: Boolean): Boolean {
+    val roles = uses.filterIsInstance<WordUse.Role>().map { it.role }
+    val hasMeaning = isUnit || roles.size < uses.size || !meaningless(isFirst).containsAll(roles)
+    return when {
+        silent !in roles -> false
+        this == SilentWords.AfterQuestion && isFirst && howMany in roles -> false
+        else -> this >= SilentWords.AfterQuestion || !hasMeaning
+    }
 }
 
 /** The end of the longest phrase or name of a place at [index]. */

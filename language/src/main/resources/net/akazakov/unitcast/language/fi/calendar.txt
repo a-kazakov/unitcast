@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: FI , _ day 24
+latin: yes
+plural one: i = 1 and v = 0
+month 1: tammikuuta, tammikuu, tammi
+month 2: helmikuuta, helmikuu, helmi
+month 3: maaliskuuta, maaliskuu, maalis
+month 4: huhtikuuta, huhtikuu, huhti
+month 5: toukokuuta, toukokuu, touko
+month 6: kesäkuuta, kesäkuu, kesä
+month 7: heinäkuuta, heinäkuu, heinä
+month 8: elokuuta, elokuu, elo
+month 9: syyskuuta, syyskuu, syys
+month 10: lokakuuta, lokakuu, loka
+month 11: marraskuuta, marraskuu, marras
+month 12: joulukuuta, joulukuu, joulu
+weekday 1: maanantai, maanantaina, ma
+last-weekday 1: viime maanantaina
+this-weekday 1: tänä maanantaina
+next-weekday 1: ensi maanantaina
+weekday 2: tiistai, tiistaina, ti
+last-weekday 2: viime tiistaina
+this-weekday 2: tänä tiistaina
+next-weekday 2: ensi tiistaina
+weekday 3: keskiviikko, keskiviikkona, ke
+last-weekday 3: viime keskiviikkona
+this-weekday 3: tänä keskiviikkona
+next-weekday 3: ensi keskiviikkona
+weekday 4: torstai, torstaina, to
+last-weekday 4: viime torstaina
+this-weekday 4: tänä torstaina
+next-weekday 4: ensi torstaina
+weekday 5: perjantai, perjantaina, pe
+last-weekday 5: viime perjantaina
+this-weekday 5: tänä perjantaina
+next-weekday 5: ensi perjantaina
+weekday 6: lauantai, lauantaina, la
+last-weekday 6: viime lauantaina
+this-weekday 6: tänä lauantaina
+next-weekday 6: ensi lauantaina
+weekday 7: sunnuntai, sunnuntaina, su
+last-weekday 7: viime sunnuntaina
+this-weekday 7: tänä sunnuntaina
+next-weekday 7: ensi sunnuntaina
+from-today 0: tänään
+from-today 1: huomenna
+from-today 2: ylihuomenna
+from-today -1: eilen
+from-today -2: toissa päivänä
+before-noon: ap., ap, AM
+after-noon: ip., ip, PM
+date: {day}. {month} {year}
+time: {time} {half}
+ahead year: {0} vuoden päästä
+ahead day: {0} päivän päästä
+ahead hour: {0} tunnin päästä
+ahead minute: {0} minuutin päästä
+ahead second: {0} sekunnin päästä
+passed year: one={0} vuosi sitten;{0} vuotta sitten
+passed day: one={0} päivä sitten;{0} päivää sitten
+passed hour: one={0} tunti sitten;{0} tuntia sitten
+passed minute: one={0} minuutti sitten;{0} minuuttia sitten
+passed second: one={0} sekunti sitten;{0} sekuntia sitten
+number 0: nolla, nollan, nollaa, nollana, nollaksi, nollassa, nollasta, nollaan, nollalla, nollalta, nollalle, nollat, nollien, nollia, nollina, nolliksi, nollissa, nollista, nolliin, nollilla, nollilta, nollille
+number 1: yksi, yhden, yhtä, yhtenä, yhdeksi, yhdessä, yhdestä, yhteen, yhdellä, yhdeltä, yhdelle, yhdet, yksien, yksiä, yksinä, yksiksi, yksissä, yksistä, yksiin, yksillä, yksiltä, yksille
+number 2: kaksi, kahden, kahta, kahtena, kahdeksi, kahdessa, kahdesta, kahteen, kahdella, kahdelta, kahdelle, kahdet, kaksien, kaksia, kaksina, kaksiksi, kaksissa, kaksista, kaksiin, kaksilla, kaksilta, kaksille
+number 3: kolme, kolmen, kolmea, kolmena, kolmeksi, kolmessa, kolmesta, kolmeen, kolmella, kolmelta, kolmelle, kolmet, kolmien, kolmia, kolmina, kolmiksi, kolmissa, kolmista, kolmiin, kolmilla, kolmilta, kolmille
+number 4: neljä, neljän, neljää, neljänä, neljäksi, neljässä, neljästä, neljään, neljällä, neljältä, neljälle, neljät, neljien, neljiä, neljinä, neljiksi, neljissä, neljistä, neljiin, neljillä, neljiltä, neljille
+number 5: viisi, viiden, viittä, viitenä, viideksi, viidessä, viidestä, viiteen, viidellä, viideltä, viidelle, viidet, viisien, viisiä, viisinä, viisiksi, viisissä, viisistä, viisiin, viisillä, viisiltä, viisille
+number 6: kuusi, kuuden, kuutta, kuutena, kuudeksi, kuudessa, kuudesta, kuuteen, kuudella, kuudelta, kuudelle, kuudet, kuusien, kuusia, kuusina, kuusiksi, kuusissa, kuusista, kuusiin, kuusilla, kuusilta, kuusille
+number 7: seitsemän, seitsemää, seitsemänä, seitsemäksi, seitsemässä, seitsemästä, seitsemään, seitsemällä, seitsemältä, seitsemälle, seitsemät, seitsemien, seitsemiä, seitseminä, seitsemiksi, seitsemissä, seitsemistä, seitsemiin, seitsemillä, seitsemiltä, seitsemille
+number 8: kahdeksan, kahdeksaa, kahdeksana, kahdeksaksi, kahdeksassa, kahdeksasta, kahdeksaan, kahdeksalla, kahdeksalta, kahdeksalle, kahdeksat, kahdeksien, kahdeksia, kahdeksina, kahdeksiksi, kahdeksissa, kahdeksista, kahdeksiin, kahdeksilla, kahdeksilta, kahdeksille
+number 9: yhdeksän, yhdeksää, yhdeksänä, yhdeksäksi, yhdeksässä, yhdeksästä, yhdeksään, yhdeksällä, yhdeksältä, yhdeksälle, yhdeksät, yhdeksien, yhdeksiä, yhdeksinä, yhdeksiksi, yhdeksissä, yhdeksistä, yhdeksiin, yhdeksillä, yhdeksiltä, yhdeksille
+number 10: kymmenen, kymmentä, kymmenenä, kymmeneksi, kymmenessä, kymmenestä, kymmeneen, kymmenellä, kymmeneltä, kymmenelle, kymmenet, kymmenien, kymmeniä, kymmeninä, kymmeniksi, kymmenissä, kymmenistä, kymmeniin, kymmenillä, kymmeniltä, kymmenille
+number 11: yksitoista, yhdentoista, yhtätoista, yhtenätoista, yhdeksitoista, yhdessätoista, yhdestätoista, yhteentoista, yhdellätoista, yhdeltätoista, yhdelletoista, yhdettoista, yksientoista, yksiätoista, yksinätoista, yksiksitoista, yksissätoista, yksistätoista, yksiintoista, yksillätoista, yksiltätoista, yksilletoista
+number 12: kaksitoista, kahdentoista, kahtatoista, kahtenatoista, kahdeksitoista, kahdessatoista, kahdestatoista, kahteentoista, kahdellatoista, kahdeltatoista, kahdelletoista, kahdettoista, kaksientoista, kaksiatoista, kaksinatoista, kaksiksitoista, kaksissatoista, kaksistatoista, kaksiintoista, kaksillatoista, kaksiltatoista, kaksilletoista
+number 13: kolmetoista, kolmentoista, kolmeatoista, kolmenatoista, kolmeksitoista, kolmessatoista, kolmestatoista, kolmeentoista, kolmellatoista, kolmeltatoista, kolmelletoista, kolmettoista, kolmientoista, kolmiatoista, kolminatoista, kolmiksitoista, kolmissatoista, kolmistatoista, kolmiintoista, kolmillatoista, kolmiltatoista, kolmilletoista
+number 14: neljätoista, neljäntoista, neljäätoista, neljänätoista, neljäksitoista, neljässätoista, neljästätoista, neljääntoista, neljällätoista, neljältätoista, neljälletoista, neljättoista, neljientoista, neljiätoista, neljinätoista, neljiksitoista, neljissätoista, neljistätoista, neljiintoista, neljillätoista, neljiltätoista, neljilletoista
+number 15: viisitoista, viidentoista, viittätoista, viitenätoista, viideksitoista, viidessätoista, viidestätoista, viiteentoista, viidellätoista, viideltätoista, viidelletoista, viidettoista, viisientoista, viisiätoista, viisinätoista, viisiksitoista, viisissätoista, viisistätoista, viisiintoista, viisillätoista, viisiltätoista, viisilletoista
+number 16: kuusitoista, kuudentoista, kuuttatoista, kuutenatoista, kuudeksitoista, kuudessatoista, kuudestatoista, kuuteentoista, kuudellatoista, kuudeltatoista, kuudelletoista, kuudettoista, kuusientoista, kuusiatoista, kuusinatoista, kuusiksitoista, kuusissatoista, kuusistatoista, kuusiintoista, kuusillatoista, kuusiltatoista, kuusilletoista
+number 17: seitsemäntoista, seitsemäätoista, seitsemänätoista, seitsemäksitoista, seitsemässätoista, seitsemästätoista, seitsemääntoista, seitsemällätoista, seitsemältätoista, seitsemälletoista, seitsemättoista, seitsemientoista, seitsemiätoista, seitseminätoista, seitsemiksitoista, seitsemissätoista, seitsemistätoista, seitsemiintoista, seitsemillätoista, seitsemiltätoista, seitsemilletoista
+number 18: kahdeksantoista, kahdeksaatoista, kahdeksanatoista, kahdeksaksitoista, kahdeksassatoista, kahdeksastatoista, kahdeksaantoista, kahdeksallatoista, kahdeksaltatoista, kahdeksalletoista, kahdeksattoista, kahdeksientoista, kahdeksiatoista, kahdeksinatoista, kahdeksiksitoista, kahdeksissatoista, kahdeksistatoista, kahdeksiintoista, kahdeksillatoista, kahdeksiltatoista, kahdeksilletoista
+number 19: yhdeksäntoista, yhdeksäätoista, yhdeksänätoista, yhdeksäksitoista, yhdeksässätoista, yhdeksästätoista, yhdeksääntoista, yhdeksällätoista, yhdeksältätoista, yhdeksälletoista, yhdeksättoista, yhdeksientoista, yhdeksiätoista, yhdeksinätoista, yhdeksiksitoista, yhdeksissätoista, yhdeksistätoista, yhdeksiintoista, yhdeksillätoista, yhdeksiltätoista, yhdeksilletoista
+number 20: kaksikymmentä, kahdenkymmenen, kahtakymmentä, kahtenakymmenenä, kahdeksikymmeneksi, kahdessakymmenessä, kahdestakymmenestä, kahteenkymmeneen, kahdellakymmenellä, kahdeltakymmeneltä, kahdellekymmenelle, kahdet-kymmenet, kaksienkymmenien, kaksiakymmeniä, kaksinakymmeninä, kaksiksikymmeniksi, kaksissakymmenissä, kaksistakymmenistä, kaksiinkymmeniin, kaksillakymmenillä, kaksiltakymmeniltä, kaksillekymmenille
+number 21: kaksikymmentäyksi
+number 22: kaksikymmentäkaksi
+number 23: kaksikymmentäkolme
+number 24: kaksikymmentäneljä
+number 25: kaksikymmentäviisi
+number 26: kaksikymmentäkuusi
+number 27: kaksikymmentäseitsemän
+number 28: kaksikymmentäkahdeksan
+number 29: kaksikymmentäyhdeksän
+number 30: kolmekymmentä, kolmenkymmenen, kolmeakymmentä, kolmenakymmenenä, kolmeksikymmeneksi, kolmessakymmenessä, kolmestakymmenestä, kolmeenkymmeneen, kolmellakymmenellä, kolmeltakymmeneltä, kolmellekymmenelle, kolmet-kymmenet, kolmienkymmenien, kolmiakymmeniä, kolminakymmeninä, kolmiksikymmeniksi, kolmissakymmenissä, kolmistakymmenistä, kolmiinkymmeniin, kolmillakymmenillä, kolmiltakymmeniltä, kolmillekymmenille
+number 31: kolmekymmentäyksi
+number 32: kolmekymmentäkaksi
+number 33: kolmekymmentäkolme
+number 34: kolmekymmentäneljä
+number 35: kolmekymmentäviisi
+number 36: kolmekymmentäkuusi
+number 37: kolmekymmentäseitsemän
+number 38: kolmekymmentäkahdeksan
+number 39: kolmekymmentäyhdeksän
+number 40: neljäkymmentä, neljänkymmenen, neljääkymmentä, neljänäkymmenenä, neljäksikymmeneksi, neljässäkymmenessä, neljästäkymmenestä, neljäänkymmeneen, neljälläkymmenellä, neljältäkymmeneltä, neljällekymmenelle, neljät-kymmenet, neljienkymmenien, neljiäkymmeniä, neljinäkymmeninä, neljiksikymmeniksi, neljissäkymmenissä, neljistäkymmenistä, neljiinkymmeniin, neljilläkymmenillä, neljiltäkymmeniltä, neljillekymmenille
+number 41: neljäkymmentäyksi
+number 42: neljäkymmentäkaksi
+number 43: neljäkymmentäkolme
+number 44: neljäkymmentäneljä
+number 45: neljäkymmentäviisi
+number 46: neljäkymmentäkuusi
+number 47: neljäkymmentäseitsemän
+number 48: neljäkymmentäkahdeksan
+number 49: neljäkymmentäyhdeksän
+number 50: viisikymmentä, viidenkymmenen, viittäkymmentä, viitenäkymmenenä, viideksikymmeneksi, viidessäkymmenessä, viidestäkymmenestä, viiteenkymmeneen, viidelläkymmenellä, viideltäkymmeneltä, viidellekymmenelle, viidet-kymmenet, viisienkymmenien, viisiäkymmeniä, viisinäkymmeninä, viisiksikymmeniksi, viisissäkymmenissä, viisistäkymmenistä, viisiinkymmeniin, viisilläkymmenillä, viisiltäkymmeniltä, viisillekymmenille
+number 51: viisikymmentäyksi
+number 52: viisikymmentäkaksi
+number 53: viisikymmentäkolme
+number 54: viisikymmentäneljä
+number 55: viisikymmentäviisi
+number 56: viisikymmentäkuusi
+number 57: viisikymmentäseitsemän
+number 58: viisikymmentäkahdeksan
+number 59: viisikymmentäyhdeksän
+number 60: kuusikymmentä, kuudenkymmenen, kuuttakymmentä, kuutenakymmenenä, kuudeksikymmeneksi, kuudessakymmenessä, kuudestakymmenestä, kuuteenkymmeneen, kuudellakymmenellä, kuudeltakymmeneltä, kuudellekymmenelle, kuudet-kymmenet, kuusienkymmenien, kuusiakymmeniä, kuusinakymmeninä, kuusiksikymmeniksi, kuusissakymmenissä, kuusistakymmenistä, kuusiinkymmeniin, kuusillakymmenillä, kuusiltakymmeniltä, kuusillekymmenille
+number 61: kuusikymmentäyksi
+number 62: kuusikymmentäkaksi
+number 63: kuusikymmentäkolme
+number 64: kuusikymmentäneljä
+number 65: kuusikymmentäviisi
+number 66: kuusikymmentäkuusi
+number 67: kuusikymmentäseitsemän
+number 68: kuusikymmentäkahdeksan
+number 69: kuusikymmentäyhdeksän
+number 70: seitsemänkymmentä, seitsemänkymmenen, seitsemääkymmentä, seitsemänäkymmenenä, seitsemäksikymmeneksi, seitsemässäkymmenessä, seitsemästäkymmenestä, seitsemäänkymmeneen, seitsemälläkymmenellä, seitsemältäkymmeneltä, seitsemällekymmenelle, seitsemät-kymmenet, seitsemienkymmenien, seitsemiäkymmeniä, seitseminäkymmeninä, seitsemiksikymmeniksi, seitsemissäkymmenissä, seitsemistäkymmenistä, seitsemiinkymmeniin, seitsemilläkymmenillä, seitsemiltäkymmeniltä, seitsemillekymmenille
+number 71: seitsemänkymmentäyksi
+number 72: seitsemänkymmentäkaksi
+number 73: seitsemänkymmentäkolme
+number 74: seitsemänkymmentäneljä
+number 75: seitsemänkymmentäviisi
+number 76: seitsemänkymmentäkuusi
+number 77: seitsemänkymmentäseitsemän
+number 78: seitsemänkymmentäkahdeksan
+number 79: seitsemänkymmentäyhdeksän
+number 80: kahdeksankymmentä, kahdeksankymmenen, kahdeksaakymmentä, kahdeksanakymmenenä, kahdeksaksikymmeneksi, kahdeksassakymmenessä, kahdeksastakymmenestä, kahdeksaankymmeneen, kahdeksallakymmenellä, kahdeksaltakymmeneltä, kahdeksallekymmenelle, kahdeksat-kymmenet, kahdeksienkymmenien, kahdeksiakymmeniä, kahdeksinakymmeninä, kahdeksiksikymmeniksi, kahdeksissakymmenissä, kahdeksistakymmenistä, kahdeksiinkymmeniin, kahdeksillakymmenillä, kahdeksiltakymmeniltä, kahdeksillekymmenille
+number 81: kahdeksankymmentäyksi
+number 82: kahdeksankymmentäkaksi
+number 83: kahdeksankymmentäkolme
+number 84: kahdeksankymmentäneljä
+number 85: kahdeksankymmentäviisi
+number 86: kahdeksankymmentäkuusi
+number 87: kahdeksankymmentäseitsemän
+number 88: kahdeksankymmentäkahdeksan
+number 89: kahdeksankymmentäyhdeksän
+number 90: yhdeksänkymmentä, yhdeksänkymmenen, yhdeksääkymmentä, yhdeksänäkymmenenä, yhdeksäksikymmeneksi, yhdeksässäkymmenessä, yhdeksästäkymmenestä, yhdeksäänkymmeneen, yhdeksälläkymmenellä, yhdeksältäkymmeneltä, yhdeksällekymmenelle, yhdeksät-kymmenet, yhdeksienkymmenien, yhdeksiäkymmeniä, yhdeksinäkymmeninä, yhdeksiksikymmeniksi, yhdeksissäkymmenissä, yhdeksistäkymmenistä, yhdeksiinkymmeniin, yhdeksilläkymmenillä, yhdeksiltäkymmeniltä, yhdeksillekymmenille
+number 91: yhdeksänkymmentäyksi
+number 92: yhdeksänkymmentäkaksi
+number 93: yhdeksänkymmentäkolme
+number 94: yhdeksänkymmentäneljä
+number 95: yhdeksänkymmentäviisi
+number 96: yhdeksänkymmentäkuusi
+number 97: yhdeksänkymmentäseitsemän
+number 98: yhdeksänkymmentäkahdeksan
+number 99: yhdeksänkymmentäyhdeksän
+number 100: sata, sadan, sataa, satana, sadaksi, sadassa, sadasta, sataan, sadalla, sadalta, sadalle, sadat, satojen, satoja, satoina, sadoiksi, sadoissa, sadoista, satoihin, sadoilla, sadoilta, sadoille
+number 200: kaksisataa, kahdensadan, kahtasataa, kahtenasatana, kahdeksisadaksi, kahdessasadassa, kahdestasadasta, kahteensataan, kahdellasadalla, kahdeltasadalta, kahdellesadalle, kahdet-sadat, kaksiensatojen, kaksiasatoja, kaksinasatoina, kaksiksisadoiksi, kaksissasadoissa, kaksistasadoista, kaksiinsatoihin, kaksillasadoilla, kaksiltasadoilta, kaksillesadoille
+number 300: kolmesataa, kolmensadan, kolmeasataa, kolmenasatana, kolmeksisadaksi, kolmessasadassa, kolmestasadasta, kolmeensataan, kolmellasadalla, kolmeltasadalta, kolmellesadalle, kolmet-sadat, kolmiensatojen, kolmiasatoja, kolminasatoina, kolmiksisadoiksi, kolmissasadoissa, kolmistasadoista, kolmiinsatoihin, kolmillasadoilla, kolmiltasadoilta, kolmillesadoille
+number 400: neljäsataa, neljänsadan, neljääsataa, neljänäsatana, neljäksisadaksi, neljässäsadassa, neljästäsadasta, neljäänsataan, neljälläsadalla, neljältäsadalta, neljällesadalle, neljät-sadat, neljiensatojen, neljiäsatoja, neljinäsatoina, neljiksisadoiksi, neljissäsadoissa, neljistäsadoista, neljiinsatoihin, neljilläsadoilla, neljiltäsadoilta, neljillesadoille
+number 500: viisisataa, viidensadan, viittäsataa, viitenäsatana, viideksisadaksi, viidessäsadassa, viidestäsadasta, viiteensataan, viidelläsadalla, viideltäsadalta, viidellesadalle, viidet-sadat, viisiensatojen, viisiäsatoja, viisinäsatoina, viisiksisadoiksi, viisissäsadoissa, viisistäsadoista, viisiinsatoihin, viisilläsadoilla, viisiltäsadoilta, viisillesadoille
+number 600: kuusisataa, kuudensadan, kuuttasataa, kuutenasatana, kuudeksisadaksi, kuudessasadassa, kuudestasadasta, kuuteensataan, kuudellasadalla, kuudeltasadalta, kuudellesadalle, kuudet-sadat, kuusiensatojen, kuusiasatoja, kuusinasatoina, kuusiksisadoiksi, kuusissasadoissa, kuusistasadoista, kuusiinsatoihin, kuusillasadoilla, kuusiltasadoilta, kuusillesadoille
+number 700: seitsemänsataa, seitsemänsadan, seitsemääsataa, seitsemänäsatana, seitsemäksisadaksi, seitsemässäsadassa, seitsemästäsadasta, seitsemäänsataan, seitsemälläsadalla, seitsemältäsadalta, seitsemällesadalle, seitsemät-sadat, seitsemiensatojen, seitsemiäsatoja, seitseminäsatoina, seitsemiksisadoiksi, seitsemissäsadoissa, seitsemistäsadoista, seitsemiinsatoihin, seitsemilläsadoilla, seitsemiltäsadoilta, seitsemillesadoille
+number 800: kahdeksansataa, kahdeksansadan, kahdeksaasataa, kahdeksanasatana, kahdeksaksisadaksi, kahdeksassasadassa, kahdeksastasadasta, kahdeksaansataan, kahdeksallasadalla, kahdeksaltasadalta, kahdeksallesadalle, kahdeksat-sadat, kahdeksiensatojen, kahdeksiasatoja, kahdeksinasatoina, kahdeksiksisadoiksi, kahdeksissasadoissa, kahdeksistasadoista, kahdeksiinsatoihin, kahdeksillasadoilla, kahdeksiltasadoilta, kahdeksillesadoille
+number 900: yhdeksänsataa, yhdeksänsadan, yhdeksääsataa, yhdeksänäsatana, yhdeksäksisadaksi, yhdeksässäsadassa, yhdeksästäsadasta, yhdeksäänsataan, yhdeksälläsadalla, yhdeksältäsadalta, yhdeksällesadalle, yhdeksät-sadat, yhdeksiensatojen, yhdeksiäsatoja, yhdeksinäsatoina, yhdeksiksisadoiksi, yhdeksissäsadoissa, yhdeksistäsadoista, yhdeksiinsatoihin, yhdeksilläsadoilla, yhdeksiltäsadoilta, yhdeksillesadoille

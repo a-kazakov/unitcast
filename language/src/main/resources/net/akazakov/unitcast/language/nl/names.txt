@@ -9,7 +9,7 @@
 *tablespoon|el
 >500 gram|pond,pondje
 >100 gram|ons,onsje
->0.25 hour|kwartier,kwartiertje,kwartieren
+>15 minute|kwartier,kwartiertje,kwartieren
 >0.5 hour|halfuur,half uur,halfuurtje,half uurtje
 >meter^3|kuub
 >centimeter^3|cc

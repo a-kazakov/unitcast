@@ -26,6 +26,8 @@ class WordOrderTest {
             "kiom blips wo bloop" to "1 bloop → blips",
             "kiom unubloop in blips" to "1 bloop → blips",
             "kiom unublip in enbloop" to "1 bloop → blips",
+            "kiom blips 5 bloops la" to "5 bloops → blips",
+            "kiom zorklets 5 zorks postea" to "5 zorks → zorklets",
             "kiom blips in la bloop" to "1 bloop → blips",
             "kiom blips la bloop" to "1 bloop → blips",
         )
@@ -111,6 +113,7 @@ class WordOrderTest {
             "cente dudek of 50 blips" to "20% × 50 blips",
             "50 blips ies 20%" to "20% × 50 blips",
             "20% rabate 50 blips" to "50 blips − 20% × 50 blips",
+            "50 blips ies 0.5" to "0.5 × 50 blips",
             "50 blips ies -20%" to "50 blips − 20% × 50 blips",
             "50 blips ies 20% rabato" to "50 blips − 20% × 50 blips",
             "20% 50 blips iesante" to "20% × 50 blips",
@@ -125,8 +128,20 @@ class WordOrderTest {
             "50 blips - 20% rabato" to "50 blips − 20% × 50 blips",
             "50 blips rabatante 20%" to "50 blips − 20% × 50 blips",
             "rabatante 20% of 50 blips" to "50 blips − 20% × 50 blips",
+            "rabatante 20% 50 blips" to "50 blips − 20% × 50 blips",
+            "rabatante 20% on 50" to "50 − 20% × 50",
+            "rabatante 20% for 50 blips" to "50 blips − 20% × 50 blips",
+            "rabatante 20% per 50 blips" to "50 blips − 20% × 50 blips",
+            "20% rabato in 50 blips" to "50 blips − 20% × 50 blips",
+            "50 blips for 20% rabato" to "50 blips − 20% × 50 blips",
+            "50 blips daure 20% rabato" to "50 blips − 20% × 50 blips",
+            "rabatante 20% on 50 blips in bloops" to "50 blips − 20% × 50 blips → bloops",
             "rabatante 20% rabate 50 blips" to "50 blips − 20% × 50 blips",
             "20% rabato" to "(100 − 20)%",
+            "50 blips 8 dekonoj" to "50 blips − 20% × 50 blips",
+            "50 blips 7.5 dekonoj" to "50 blips − 25% × 50 blips",
+            "50 blips ies 75 dekonoj" to "50 blips − 25% × 50 blips",
+            "8 dekonoj of 50 blips" to "50 blips − 20% × 50 blips",
         )
     }
 
@@ -178,9 +193,22 @@ class WordOrderTest {
     }
 
     @Test
+    fun `the word for the hour is also a unit`() {
+        assertMeanings(
+            "9:30 zorko" to "9.5 zorks",
+            "9:30 zorko + 1 zork" to "9.5 zorks + 1 zork",
+            "horo 9:30 zorko" to "Dudeka 29, 2026, 9:30 early home",
+            "tomorrow 9:30 zorko" to "Dudeka 30, 2026, 9:30 early home",
+            "from 9:30 zorko to 17 zorko" to "5:00 late − 9:30 early",
+        )
+    }
+
+    @Test
     fun `an hour with a word before it`() {
         assertMeanings(
             "horo 15" to "Dudeka 29, 2026, 3:00 late home",
+            "5 late" to "Dudeka 29, 2026, 5:00 late home",
+            "5 late gribble" to "5 FRB",
             "tomorrow horo 15.30" to "Dudeka 30, 2026, 3:30 late home",
             "horo 15 far away" to "Dudeka 30, 2026, 3:00 late far away",
             "sunhoro 3 early" to "Dudeka 29, 2026, 9:00 early home",

@@ -1,0 +1,1097 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Ouagadougou|Vagadugu
+Bujumbura|Bužumbura
+Porto-Novo|Portonovo
+Kinshasa|Kinšasa
+Lubumbashi|Lubumbaši
+Bangui|Bangi
+Brazzaville|Brazavila
+Abidjan|Abidžana
+Douala|Duala
+Djibouti|Džibutija|Džibuti
+Algiers|Alžīra
+Cairo|Kaira|Ēģipte
+Laayoune|Laayoune|Ajūna
+Addis Ababa|Adisabeba
+Libreville|Librevila
+Accra|Akra
+Banjul|Bandžula
+Conakry|Konakri
+Bissau, Guinea-Bissau|Bisava
+Monrovia|Monrovija
+Tripoli, Libya|Tripole
+Casablanca|Kasablanka
+Nouakchott|Nuakšota
+Blantyre|Blantaira
+Maputo|Maputu
+Windhoek|Vindhuka
+Niamey|Niameja
+Lagos, Nigeria|Lagosa
+Khartoum|Hartūma
+Freetown|Frītauna
+Dakar|Dakara
+Mogadishu|Mogadīšo
+Juba|Džūba
+São Tomé|Santome
+N'Djamena|Ndžamena
+Tunis|Tunisa
+Dar es Salaam|Dāresalāma
+Johannesburg|Johannesburga|Dienvidāfrikas Republika
+Antigua|Antigva
+Anguilla|Angilja
+San Juan, Puerto Rico|Sanhuana
+Ushuaia|Ušuaja
+La Rioja|Larjoha
+San Luis, Argentina|Sanluisa
+San Miguel de Tucumán|San Miguel de Tucumán|Tukumana
+Mendoza|Mendosa
+Catamarca|Katamarka
+Córdoba, Argentina|Kordova
+Buenos Aires|Buenosairesa|Argentīna
+Barbados|Barbadosa
+Saint Barthelemy|Senbartelmī
+La Paz, Bolivia|Lapasa
+Kralendijk|Krālendeika
+Rio Branco|Riobranko|Riubranku
+Porto Velho|Portuveļu
+Boa Vista|Boavista
+Manaus|Manausa
+Cuiabá|Kujaba
+Santarém, Brazil|Santarena
+Campo Grande, Mato Grosso do Sul|Kampugrandi
+Belém|Belena
+Araguaína|Aragvaina
+Sao Paulo|Sanpaulu
+Bahia|Baija
+Maceió|Masejo
+Recife|Resifi
+Nassau|Naso
+Belize|Beliza
+Whitehorse|Vaithorsa
+Vancouver, British Columbia|Vankūvera
+Edmonton|Edmontona
+Regina|Ridžaina
+Winnipeg|Vinipega
+Iqaluit|Ikaluita
+Halifax, Nova Scotia|Helifeksa
+St. John's, Canada|Sentdžonsa
+Punta Arenas|Puntaarenasa
+Santiago|Santjago|Čīle
+Bogota|Bogotá|Kolumbija
+Costa Rica|Kostarika
+Curacao|Kirasao
+Dominica|Dominika
+Santo Domingo|Santodomingo
+Guayaquil|Gvajakila
+Grenada|Grenāda
+Cayenne|Kajenna
+Guadeloupe|Gvadelupa
+Guatemala|Gvatemala
+Guyana|Gajāna
+Tegucigalpa|Tegusigalpa
+Port-au-Prince|Portoprensa
+Jamaica|Jamaika
+Saint Lucia|Sentlūsija
+Marigot|Merigota
+Martinique|Martinika
+Montserrat|Montserrata
+Tijuana|Tihuana
+Hermosillo|Ermosiljo
+Ciudad Juárez|Huaresa
+Mazatlán|Masatlana
+Chihuahua|Čivava
+Monterrey|Monterreja
+Mexico City|Mehiko|Meksika
+Heroica Matamoros|Heroica Matamoros|Matamorosa
+Cancún|Kankuna
+Managua|Managva
+Puerto Rico|Puertoriko
+Asunción|Asunsjona
+El Salvador|Salvadora
+Port of Spain|Portofspeina
+Anchorage|Ankurāža|Ankoridža
+Juneau|Džuno
+Los Angeles|Losandželosa
+Boise|Boisisitija
+Phoenix|Fīniksa
+Denver|Denvera
+Chicago|Čikāga
+Indianapolis|Indianapolisa
+Louisville|Lūivila
+Detroit|Detroita
+New York|Ņujorka
+Caracas|Karakasa
+Dubai|Dubaija|Apvienotie Arābu Emirāti
+Kabul|Kabula
+Yerevan|Erevāna
+Dhaka|Daka|Bangladeša
+Bahrain|Bahreina
+Bandar Seri Begawan|Bandarseribegavana|Bruneja
+Ürümqi|Urumči
+Shanghai|Šanhaja
+Nicosia|Nikosija
+Hong Kong|Honkonga
+Jakarta|Džakarta|Indonēzija
+Pontianak|Pontianaka
+Makassar|Makasara
+Jayapura|Džajapura
+Jerusalem|Jeruzaleme|Izraēla
+Kolkata|Kolkata|Kalkāta
+Baghdad|Bagdāde
+Tehran|Teherāna
+Amman|Ammāna
+Tokyo|Tokija|Japāna
+Bishkek|Biškeka
+Phnom Penh|Pnompeņa
+Pyongyang|Phenjana
+Seoul|Seula|Dienvidkoreja
+Kuwait|Kuveita
+Oral|Orala
+Atyrau|Atirau
+Aktobe|Aktobe|Aktebe
+Kostanay|Kostanay|Kostanaja
+Qyzylorda|Kizilorda
+Almaty|Almati
+Vientiane|Vjenčana
+Beirut|Beirūta
+Colombo, Sri Lanka|Kolombo
+Yangon|Jangona|Ranguna
+Ulaanbaatar|Ulanbatora|Mongolija
+Macau|Makao
+Kuala Lumpur|Kualalumpura|Kualalumpūra|Malaizija
+Kuching|Kučina
+Muscat|Maskata
+Karachi|Karāči|Pakistāna
+Hebron|Hebrona
+Qatar|Katara
+Yekaterinburg|Jekaterinburga
+Omsk|Omska
+Novosibirsk|Novosibirska
+Barnaul|Barnaula
+Tomsk|Tomska
+Novokuznetsk|Novokuzņecka
+Krasnoyarsk|Krasnojarska
+Irkutsk|Irkutska
+Chita, Russia|Čita
+Yakutsk|Jakutska
+Vladivostok|Vladivostoka
+Magadan|Magadana
+Kamchatka|Kamčatka
+Anadyr|Anadira
+Riyadh|Rijāda|Saūda Arābija
+Singapore|Singapūra
+Damascus|Damaska
+Bangkok|Bangkoka|Taizeme
+Dushanbe|Dušanbe
+Ashgabat|Ašgabata
+Taipei|Taibei|Taivāna
+Samarkand|Samarkanda
+Tashkent|Taškenta|Uzbekistāna
+Ho Chi Minh City|Hošimina
+Aden|Adena
+Cabo Verde|Cabo Verde|Kaboverde
+Stanley, Falkland Islands|Stenli
+Reykjavik|Reikjavika|Reikjavīka
+Azores|Azoru salas
+Saint Helena|Sv.Helēnas sala
+Perth|Pērta
+Darwin|Dārvina
+Adelaide|Adelaida
+Melbourne|Melburna
+Hobart|Hobārta
+Sydney|Sidneja
+Brisbane|Brisbena
+Andorra|Andora
+Tirana|Tirāna
+Vienna|Vīne|Austrija
+Mariehamn|Mariehamna
+Sarajevo|Sarajeva
+Brussels|Brisele|Beļģija
+Sofia|Sofija
+Minsk|Minska
+Zurich|Cīrihe|Šveice
+Prague|Prāga|Čehija
+Berlin|Berlīne|Vācija
+Copenhagen|Kopenhāgena|Dānija
+Tallinn|Tallina
+Madrid|Madride|Spānija
+Paris|Parīze|Francija
+London, United Kingdom|Londona
+Guernsey|Gērnsija
+Gibraltar|Gibraltārs
+Athens, Greece|Atēnas
+Zagreb|Zagreba
+Budapest|Budapešta|Ungārija
+Dublin, Ireland|Dublina
+Isle of Man|Menas sala
+Rome|Roma|Itālija
+Jersey|Džērsija
+Vaduz|Vaduca
+Vilnius|Viļņa
+Luxembourg|Luksemburga
+Riga|Rīga
+Monaco|Monako
+Chisinau|Kišiņeva
+Amsterdam|Amsterdama|Nīderlande
+Warsaw|Varšava|Polija
+Lisbon|Lisabona|Portugāle
+Bucharest|Bukareste|Rumānija
+Belgrade|Belgrada
+Kaliningrad|Kaļiņingrada
+Moscow|Maskava|Krievija
+Volgograd|Volgograda
+Saratov|Saratova
+Astrakhan|Astrahaņa
+Ulyanovsk|Uļjanovska
+Kirov, Kirov Oblast|Kirova
+Stockholm|Stokholma|Zviedrija
+Ljubljana|Ļubļana
+San Marino|Sanmarīno
+Istanbul|Stambula
+Kyiv|Kijeva|Ukraina
+Simferopol|Simferopole
+Vatican|Vatikāns
+Antananarivo|Antananarivu
+Mauritius|Maurīcija
+Maldives|Maldīvija
+Reunion|Reinjona
+Mayotte|Majota
+Pago Pago|Pagopago
+Galapagos|Galapagu salas
+Fiji|Fidži
+Guam|Guama
+Tarawa|Tarava
+Majuro|Madžuro
+Saipan|Saipana
+Noumea|Numea
+Norfolk, Virginia|Norfolka
+Auckland|Oklenda
+Tahiti|Taiti
+Port Moresby|Portmorsbi|Papua-Jaungvineja
+Pitcairn|Pitkērna|Pitkērnas salas
+Apia|Apija
+Afghanistan|Afganistāna
+Albania|Albānija
+Armenia|Armēnija
+American Samoa|ASV Samoa
+Canberra|Kanbera|Austrālija
+Aland Islands|Olandes salas
+Azerbaijan|Azerbaidžāna
+Burkina Faso|Burkinafaso
+Bulgaria|Bulgārija
+Burundi|Burundija
+Benin|Benina
+Bermuda|Bermudu salas
+Bolivia|Bolīvija
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Nīderlandes Karību salas
+Brasilia|Brazilja|Brazīlija
+Bahamas|Bahamu salas
+Bhutan|Butāna
+Botswana|Botsvāna
+Belarus|Baltkrievija
+Ottawa|Otava|Kanāda
+Central African Republic|Centrālāfrikas Republika
+Ivory Coast|Ivory Coast|Kotdivuāra
+Cook Islands|Kuka salas
+Cameroon|Kamerūna
+Beijing|Pekina|Ķīna
+Cuba|Kuba
+Christmas Island|Ziemsvētku sala
+Cyprus|Kipra
+Dominican Republic|Dominikāna
+Algeria|Alžīrija
+Quito|Kito|Ekvadora
+Estonia|Igaunija
+Western Sahara|Rietumsahāra
+Eritrea|Eritreja
+Ethiopia|Etiopija
+Helsinki|Helsinki|Somija
+Falkland Islands|Folklenda salas
+Palikir|Palikir|Mikronēzija
+Faroe Islands|Fēru salas
+Gabon|Gabona
+London|London|Apvienotā Karaliste
+Tbilisi, Georgia|Tbilisi, Georgia|Gruzija
+French Guiana|Francijas Gviāna
+Ghana|Gana
+Greenland|Grenlande
+Gambia|Gambija
+Guinea|Gvineja
+Equatorial Guinea|Ekvatoriālā Gvineja
+Athens|Athens|Grieķija
+Guinea-Bissau|Gvineja-Bisava
+Honduras|Hondurasa
+Croatia|Horvātija
+Canary Islands|Kanāriju salas
+Dublin|Dublin|Īrija
+India|Indija|Mumbaja|Deli
+Iraq|Irāka
+Iran|Irāna
+Iceland|Islande
+Jordan|Jordānija
+Nairobi|Nairobi|Kenija
+Kyrgyzstan|Kirgizstāna
+Cambodia|Kambodža
+Comoros|Komoru salas
+North Korea|Ziemeļkoreja
+Cayman Islands|Kaimanu salas
+Kazakhstan|Kazahstāna
+Laos|Laosa
+Lebanon|Libāna
+Liechtenstein|Lihtenšteina
+Sri Lanka|Šrilanka
+Liberia|Libērija
+Lesotho|Lesoto
+Lithuania|Lietuva
+Latvia|Latvija
+Libya|Lībija
+Morocco|Maroka
+Montenegro|Melnkalne
+Saint Martin|Senmartēna
+Madagascar|Madagaskara
+Marshall Islands|Māršala salas
+North Macedonia|Ziemeļmaķedonija
+Nay Pyi Taw|Nay Pyi Taw|Mjanma (Birma)
+Macao|Makao
+Northern Mariana Islands|Ziemeļu Marianas salas
+Mauritania|Mauritānija
+Malawi|Malāvija
+Mozambique|Mozambika
+Namibia|Namībija
+New Caledonia|Jaunkaledonija
+Niger|Nigēra
+Norfolk Island|Norfolkas sala
+Lagos|Lagos|Nigērija
+Nicaragua|Nikaragva
+Oslo|Oslo|Norvēģija
+Kathmandu|Katmandu|Nepāla
+Wellington|Wellington|Jaunzēlande
+Oman|Omāna
+French Polynesia|Francijas Polinēzija
+Manila|Manila|Filipīnas
+Palestinian Territory|Palestinian Territory|Palestīnas teritorijas|Palestīna
+Paraguay|Paragvaja
+Serbia|Serbija
+Rwanda|Ruanda
+Solomon Islands|Zālamana salas
+Seychelles|Seišelu salas
+Sudan|Sudāna
+Slovenia|Slovēnija
+Slovakia|Slovākija
+Sierra Leone|Sjerraleone
+Senegal|Senegāla
+Somalia|Somālija
+Suriname|Surinama
+South Sudan|Dienvidsudāna
+Sint Maarten|Sintmārtena
+Syria|Sīrija
+Eswatini|Svatini
+Chad|Čada
+Tajikistan|Tadžikistāna
+Timor Leste|Austrumtimora
+Turkmenistan|Turkmenistāna
+Tunisia|Tunisija
+Turkey|Turkey|Turcija
+Tanzania|Tanzānija
+Washington D.C.|Washington D.C.|Amerikas Savienotās Valstis|ASV
+Uruguay|Urugvaja
+Vatican City|Vatikāns
+Venezuela|Venecuēla
+British Virgin Islands|Britu Virdžīnas
+U.S. Virgin Islands|ASV Virdžīnas
+Ho Chi Minh|Ho Chi Minh|Vjetnama
+Kosovo|Kosova
+Yemen|Jemena
+Zambia|Zambija
+Zimbabwe|Zimbabve
+Chongqing|Čuncjina
+Chengdu|Čendu
+Guangzhou|Guandžou
+Tianjin|Tjaņdziņa
+Wuhan|Uhaņa
+Lahore|Lahora
+Xi'an|Siaņa
+Hangzhou|Handžou
+Harbin|Harbina
+Nanjing|Naņdzjina
+Shenyang|Šeņjana
+Jinan|Dzjinaņa
+Hanoi|Hanoja
+Qingdao|Cjindao
+Rio de Janeiro|Riodežaneiro
+Suzhou|Sudžou
+Zhengzhou|Džendžou
+Ahmedabad|Amdāvāda
+Nanning|Naņnina
+Kunming|Kuņmina
+Shijiazhuang|Šidzjadžuana
+Changchun|Čančuņa
+St. Petersburg, Russia|Sanktpēterburga
+Taiyuan|Taijuaņa
+Alexandria|Aleksandrija
+Cape Town|Keiptauna
+Peshawar|Pešāvara
+Jeddah|Džida
+Chennai|Čennai
+Lanzhou|Laņdžou
+Fuzhou|Fudžou
+Chittagong|Čitagonga
+Faisalabad|Faisalābāda
+Yokohama|Jokohama
+Ibadan|Ibadana
+Rawalpindi|Rāvalpindi
+Durban|Durbana
+Busan|Pusana
+Changsha|Čanša
+Jaipur|Džajpura
+Incheon|Inčhona
+İzmir|Izmira
+Baoding|Baodina
+Brooklyn|Bruklina
+Belo Horizonte|Belu Orizonti
+Abuja|Abudža
+Bandung|Banduna
+Medan|Medana
+Lucknow|Laknava
+Nagpur|Nāgpura
+Cali|Cali|Kali
+Daegu|Tegu
+Nanchang|Naņčana
+Houston|Hjūstona
+Mashhad|Mešheda
+Gaziantep|Gaziantepa
+Havana|Havanna
+Pretoria|Pretorija
+Aleppo|Haleba
+Medellín|Medeljina
+Hamburg|Hamburga
+Sapporo|Saporo
+Curitiba|Kuritiba
+Omdurman|Omdurmāna
+Diyarbakır|Dijarbakira
+Abu Dhabi|Abu Dhabi|Abū Dabī
+Bhopal|Bhopāla
+Montreal|Monreāla
+Soweto|Soueto
+Puebla|Puebla|Puebla de Saragosa
+Barcelona, Spain|Barselona
+Mosul|Mosula
+Rabat|Rabāta
+Philadelphia|Filadelfija
+Isfahan|Isfahāna
+Kawasaki|Kawasaki|Kavasaki
+San Antonio|Sanantonio
+Munich|Minhene
+Porto Alegre|Portualegri
+Kayseri|Kajseri
+Konya|Konja
+Tabriz|Tebrīza
+Kharkiv|Harkiva
+San Diego|Sandjego
+Gwangju|Kvandžu
+Guadalajara, Mexico|Gvadalahara
+Milan|Milāna
+Jamshedpur|Džamšedpura
+Antalya|Antalja
+Dallas|Dalasa
+Calgary|Kalgari
+Madinah|Madinah|Medīna
+Yaoundé|Jaunde
+Shiraz|Šīrāza
+Kazan|Kazaņa
+Mandalay|Mandalaja
+Chelyabinsk|Čeļabinska
+Mérida, Mexico|Merida
+Shymkent|Šimkenta
+Arequipa|Arekipa
+Samara, Russia|Samāra
+Amritsar|Amritsara
+Birmingham, United Kingdom|Birmingema
+Rostov-on-Don|Rostova pie Donas
+Lilongwe|Lilongve
+Jodhpur|Džodhpura
+Gqeberha|Gqeberha|Portelizabeta
+Voronezh|Voroņeža
+Raipur, India|Raipura
+Cologne|Ķelne
+Jacksonville, Florida|Džeksonvila
+Fort Worth|Fortvērta
+San Jose, California|Sanhosē
+Lviv|Ļvova
+Perm|Perma
+Dnipro|Dņipro
+Austin|Ostina
+Eskişehir|Eskišehira
+Columbus, Ohio|Kolumbusa
+Charlotte|Šarlota
+Naples, Italy|Neapole
+Bobo-Dioulasso|Bobodjulaso
+Donetsk, Ukraine|Doņecka
+Krasnodar|Krasnodara
+Gurugram|Guragaona
+Marseille|Marseļa
+Jalandhar|Džalandhara
+Rotterdam|Roterdama
+Turin|Turīna
+Ahvaz|Ahvāza
+San Francisco|Sanfrancisko
+Valencia, Spain|Valensija
+Krakow|Krakova
+Oran|Orāna
+Seattle|Sietla
+Homs|Himsa
+Tyumen|Tjumeņa
+Erzurum|Erzuruma
+Ipoh|Ipoha
+Benghazi|Bengāzī
+Shah Alam|Šahalama
+Latakia|Lādikīja
+Tolyatti|Toljati
+Nashville|Našvila
+Ta'if|Tāifa
+Zaragoza, Spain|Saragosa
+Seville|Seville|Sevilja
+Oklahoma City|Oklahomasitija
+Wroclaw|Vroclava
+Guntur|Guntūra
+Acapulco de Juárez|Akapulko
+Boston|Bostona
+Portland, Oregon|Portlenda
+Frankfurt am Main|Frankfurte pie Mainas
+Izhevsk|Iževska
+Las Vegas|Lasvegasa
+Lodz|Lodza
+Memphis|Memfisa
+Glasgow|Glāzgova
+Düsseldorf|Diseldorfa
+Khabarovsk|Habarovska
+Stuttgart|Štutgarte
+Yaroslavl|Jaroslavļa
+Gothenburg|Gothenburg|Gēteborga
+Kryvyy Rih|Kryvyy Rih|Krivijriha
+Islamabad|Islāmābāda
+Jamnagar|Džāmnagara
+Essen|Esene
+Málaga|Malaga
+Dortmund|Dortmunde
+Baltimore|Baltimora
+Bucaramanga|Bukaramanga
+Genoa|Dženova
+Nha Trang|Ņačana
+Manchester, United Kingdom|Mančestra
+Dresden|Drēzdene
+Orenburg|Orenburga
+Albuquerque|Albuquerque|Albukerke
+Asmara|Asmera
+Milwaukee|Milvoki
+Kemerovo|Kemerova
+Bloemfontein|Blumfonteina
+Sheffield|Šefīlda
+Sevastopol|Sevastopole
+Bremen|Brēmene
+Tucson|Tūsona
+Fresno|Frezno
+Leeds|Līdsa
+Poznan|Poznaņa
+Québec|Kvebeka
+Antwerp|Antverpene
+San Salvador|Sansalvadora
+Van|Vana
+Sacramento|Sakramento
+Lyon|Liona
+Ulhasnagar|Ulasnagara
+Nuremberg|Nirnberga
+Ujjain|Udžaina
+Hanover|Hannovere
+Edinburgh|Edinburga
+Toulouse|Tulūza
+Lipetsk|Ļipecka
+Kikwit|Kikvita
+Florianópolis|Florjanopolisa
+Kashgar|Kašgara
+Leipzig|Leipciga
+Duisburg|Dīsburga
+Homyel|Gomeļa
+Liverpool|Liverpūle
+Cheboksary|Čeboksari
+Gdansk|Gdaņska
+Miami|Maiami
+Raleigh|Roli
+Bristol, United Kingdom|Bristole
+Kansas City, Missouri|Kanzassitija
+The Hague|Hāga
+Long Beach|Longbīča
+Mandaluyong|Manadalujonga
+Sanliurfa|Šanliurfa
+Tel Aviv|Telaviva
+Cusco|Kusko
+Luxor|Luksora
+Tver|Tvera
+Christchurch|Kraistčērča
+Santos|Santusa
+Minneapolis|Mineapolisa
+Ivanovo|Ivanova
+Luhansk|Luhanska
+Szczecin|Ščecina
+Bologna|Boloņa
+Samsun|Samsuna
+Lobito|Lobita
+Bochum|Bohuma
+Wellington, New Zealand|Velingtona
+Iași|Jasi
+Utrecht|Utrehta
+Bhawana|Bhavana
+Cardiff|Kārdifa
+Bharatpur, Nepal|Baratpura
+Leicester|Lestera
+Cleveland, Ohio|Klīvlenda
+Hrodna|Grodņa
+New Orleans|Ņūorleāna
+Malmö|Malme
+Wuppertal|Vupertāle
+Vitebsk|Vitebska
+Taraz|Taraza
+Muzaffarpur|Muzafarpura
+Mogilev|Mogiļeva
+Alicante|Alikante
+Belfast|Belfāsta
+Brest, Belarus|Bresta
+Belgorod|Belgoroda
+Nice|Nica
+Randburg|Randburga
+Lublin|Ļubļina
+Ganja|Gendže
+Bydgoszcz|Bidgošča
+Smolensk|Smoļenska
+Plovdiv|Plovdiva
+Pavlodar|Pavlodara
+Chanda|Chanda|Čandrapura
+Roodepoort|Rūdeporta
+Nantes|Nante
+Alwar|Alvara
+Osh|Oša
+Saransk|Saranska
+Constanţa|Konstanca
+Thessaloníki|Saloniki
+Cincinnati|Sinsinati
+Kurgan|Kurgāna
+Münster, Germany|Minstere
+Mannheim|Manheima
+Vladikavkaz|Vladikaukāza
+Posadas|Posadasa
+Pittsburgh|Pitsburga
+Graz|Graca
+Saint Paul, Minnesota|Sentpola
+Augsburg|Augsburga
+Valladolid, Spain|Valjadolida
+San Pablo, Philippines|Sanpablo
+Newcastle upon Tyne|Ņūkāsla pie Tainas
+Białystok|Białystok|Bjalistoka
+Rufisque|Riufiska
+Murmansk|Murmanska
+Lincoln, Nebraska|Linkolna
+Bergen, Norway|Bergena
+Tambov|Tambova
+Vigo|Bigo
+Semey|Semeja
+Thanjavur|Tandžavura
+Resistencia|Resistensija
+Kaunas|Kauņa
+Machala|Mačala
+Wiesbaden|Vīsbādene
+Katowice|Katovice
+Cluj-Napoca|Kluža-Napoka
+Brighton, United Kingdom|Braitona
+Karlsruhe|Karlsrūe
+Valparaíso, Chile|Valparaiso
+Purnia|Purnija
+Newark, New Jersey|Ņuarka
+Madison, Wisconsin|Medisona
+Bukhara|Buhāra
+St Louis, Missouri|Sentluisa
+Petrozavodsk|Petrozavodska
+Taganrog|Taganroga
+Yamoussoukro|Jamusukro
+Strasbourg|Strasbūra
+Baguio|Baguio|Bagio
+Polokwane|Polokvane
+Derby, United Kingdom|Dārbi
+Petah Tikva|Petah-Tikva
+Dessie|Dese
+Gelsenkirchen|Gelzenkirhene
+Cherkasy|Čerkasi
+Southampton|Sauthemptona
+Durg|Durga
+Bordeaux|Bordo
+Aachen|Āhene
+Gent|Gent|Gente
+Chernivtsi|Čerņivci
+Chandler|Čandlera
+Plymouth, United Kingdom|Plimuta
+Buffalo|Bufalo
+Gdynia|Gdiņa
+Oaxaca|Oaxaca|Oahaka
+Porto|Portu
+Kiel|Ķīle
+Afyonkarahisar|Afjonkarahisara
+Jimma|Džima
+Timişoara|Timišoara
+A Coruña|Akoruņa
+Montpellier|Monpeljē
+Częstochowa|Čenstohova
+Chemnitz|Hemnica
+Puerto Montt|Puerto Montt|Puertomonta
+Syktyvkar|Siktivkara
+Groningen|Groningena
+Braunschweig|Braunšveiga
+Magdeburg|Magdeburga
+Trabzon|Trabzona
+Arica|Arika
+Balıkesir|Balikesira
+Temuco|Temuko
+Garland|Garlanda
+Irving|Irvinga
+Eindhoven|Eindhovena
+Georgetown, Guyana|Džordžtauna
+Craiova|Krajova
+Granada, Spain|Grenada
+Magugpo Poblacion|Magugpo Poblacion|Taguma
+Dzerzhinsk|Dzeržinska
+Fremont, California|Frīmonta
+Abadan|Ābadāna
+Netanya|Netanija
+Rennes|Renna
+Baton Rouge|Batonrūža
+Richmond, Virginia|Ričmonda
+Blagoveshchensk, Amur Oblast|Blagoveščenska
+Kremenchuk|Kremenčuka
+Sucre, Bolivia|Sukre
+Puerto Vallarta|Puertovalarta
+Cork|Korka
+Concepción, Chile|Konsepsjona
+Mainz|Mainca
+Banja Luka|Baņa Luka
+Oviedo, Spain|Ovjedo
+Erfurt|Erfurte
+Trondheim|Tronheima
+Salt Lake City|Soltleiksitija
+Novi Sad|Novisada
+Linz|Linca
+Des Moines, Iowa|Demoina
+Gojra|Godžra
+Bukit Mertajam|Bukita Mertadžama
+Lübeck|Lībeka
+Santa Cruz de Tenerife|Santakrusa de Tenerife
+Burgas|Burgasa
+Pskov|Pleskava
+Portsmouth, United Kingdom|Portsmuta
+Oxnard|Oksnarda
+Moreno Valley|Morenovaleja
+Cabo San Lucas|Kabo Sanlukasa
+Little Rock|Litlroka
+Debrecen|Debrecena
+Geneva|Ženēva
+Tallahassee|Talahasī
+Petropavl|Petropavla
+Charleroi|Šarlruā
+Yuzhno-Sakhalinsk|Južnosahaļinska
+Bulandshahr|Bulandšara
+Aberdeen, United Kingdom|Aberdīna
+Rzeszów|Žešova
+Rostock|Rostoka
+Kassel|Kasele
+Torun|Toruņa
+Almería|Almerija
+Durrës|Durresa
+La Plata, Argentina|Laplata
+Montgomery, Alabama|Montgomeri
+Liège|Ljēža
+Bago City|Bago
+Kielce|Kelce
+Peoria, Arizona|Peorija
+Ashaiman|Ašaimana
+Providence|Providensa
+Pilsen|Plzeņa
+Beersheba|Beerševa
+Le Havre|Havra
+Bilbeis|Bilbeisa
+Abakan|Abakana
+Oradea|Oradja
+Saarbrücken|Zārbrikene
+Petropavlovsk-Kamchatskiy|Petropavlovska-Kamčatska
+Sacaba|Sakaba
+Berazategui|Berasategija
+Basel|Bāzele
+Nijmegen|Neimegena
+Uppsala|Upsāla
+Saint-Étienne|Sentetjēna
+Karaman|Karamana
+Santander|Santandera
+Myeik|Mjeika
+Quillacollo|Kiljakoljo
+Klaipėda|Klaipēda
+Prizren|Prizrena
+Toulon|Tulona
+Angers|Anžē
+Hasilpur|Hasilpura
+Linköping|Linšēpinga
+Udupi|Udupisa
+Corona, California|Korona
+Piraeus|Pireja
+Haarlem|Hārlema
+Arnhem|Arnema
+Oxford, United Kingdom|Oksforda
+Dijon|Dižona
+Hayward|Hejvorda
+Salzburg|Zalcburga
+Tiraspol|Tiraspole
+York, United Kingdom|Jorka
+Örebro|Erebrū
+Port Louis|Portluī
+La Serena|Laserena
+Miskolc|Miškolca
+Jackson, Mississippi|Džeksona
+Cairns|Kērnsa
+Stavanger|Stavangera
+Regensburg|Rēgensburga
+Logroño|Logronjo
+Escondido|Eskondida
+Kokshetau|Kekšetau
+Jaranwala|Džaranvala
+Playa del Carmen|Plaja del Karmena
+Split|Splita
+Cagliari|Kaljāri
+Kerch|Kerča
+Nîmes|Nīma
+Dundee, United Kingdom|Dandī
+Ciudad Delicias|Delisijasa
+Clermont-Ferrand|Klermonferāna
+Manama|Manāma
+Debre Birhan|Debre Birhan|Debre Birhana
+Aix-en-Provence|Ēksanprovansa
+Cambridge, United Kingdom|Kembridža
+Pécs|Pēča
+Le Mans|Lemāna
+Torrance|Torrensa
+Heidelberg, Germany|Heidelberga
+Amiens|Amjēna
+Aalborg|Olborga
+Myingyan|Mjindžana
+Tours|Tūra
+Limoges|Limoža
+Korolyov, Russia|Koroļova
+Haldwani|Haldvani
+Lausanne|Lozanna
+Srikakulam|Srikakulama
+Praia|Praja
+Hinthada|Hintada
+Warren, Michigan|Vorena
+Würzburg|Vircburga
+Innsbruck|Insbruka
+Kombolcha|Kombolča
+Isidro Casanova|Isidrokasanova
+Lashio|Lašio
+New Haven, Connecticut|Ņūheivena
+Colchester, United Kingdom|Kolčestera
+Umeå|Ūmeo
+Nankana Sahib|Nankana Sahiba
+Zwolle|Zvolle
+Besançon|Bezansona
+Koidu|Koidutauna
+Västerås|Vesterosa
+Bayawan|Bajavana
+Maxixe|Mašiše
+Topeka|Topīka
+Willemstad|Vilemstade
+Leeuwarden|Leuvardena
+Metz|Meca
+Manas|Džalalabada
+Maastricht|Māstrihta
+Victorville|Viktorvile
+Göttingen|Getingene
+Siracusa|Sirakūzas
+Hartford|Hārtforda
+Berkeley|Bērkli
+Ulm|Ulma
+Leiden|Leidene
+Brugge|Brugge|Brige
+Zielona Góra|Zelona Gura
+Setúbal|Setubala
+Achinsk|Ačinska
+Independence, Missouri|Independensa
+Kristiansand|Krisjānsanna
+Kyzyl|Kizila
+Orléans, France|Orleāna
+Rouen|Ruāna
+Round Rock|Raundroka
+Ar Rifa|Ar Rifa|Rifa
+Vlorë|Vļora
+Gorzów Wielkopolski|Gožova Velkopolska
+Springfield, Missouri|Springfīlda
+Downey|Davnija
+Lower Hutt|Loverhata
+Dumaguete|Dumageta
+Jönköping|Jenšēpinga
+Lansing, Michigan|Lansinga
+Elgin, Illinois|Elgina
+Ballarat|Balarata
+Bagalkot|Bagalkota
+Inglewood|Ingelvuda
+Mulhouse|Miluza
+Namur|Namīra
+Perpignan|Perpiņāna
+Lowell|Louela
+Caen|Kāna
+Antioch|Antioka
+Bender|Bender|Bendera
+Pisa|Piza
+Talisay|Taliseja
+An Nuhud|An Nuhud|Ennahuda
+Castelar|Kastelara
+Pompano Beach|Pompanobīča
+Bolzano|Bolcāno
+Norwalk, California|Norvolka
+Sirte|Sirta
+Funchal|Funšala
+Jena|Jēna
+Mostar|Mostara
+Lakeland|Leiklande
+Helsingborg|Helsingborja
+Roorkee|Rurke
+El Cajon|Elkahona
+Brandon, Florida|Brendona
+West Bromwich|Vestbromviča
+Liberec|Libereca
+Iğdır|Īgdira
+Bath|Bāta
+Khanty-Mansiysk|Hantimansijska
+Malappuram|Malapurama
+Dartmouth|Dārtmuta
+Albany, New York|Olbani
+Red Deer|Reddīra
+Klagenfurt am Wörthersee|Klagenfurt am Wörthersee|Klāgenfurte
+Udine|Udīne
+Trier|Trīre
+Renala Khurd|Renala Hurda
+Fort-de-France|Fordefransa
+Oranjestad|Oranjestade
+Kingstown|Kingstauna
+Castries|Kastri
+Roseau|Rozo
+Saint Peter Port|Sentpīterporta
+Nuuk|Nūka
+Belmopan|Belmopana
+Tórshavn|Touršhavna
+Basseterre|Bastera
+Basse-Terre|Bastēra
+Valletta|Valleta
+Longyearbyen|Longjērbīene
+Philipsburg|Filipsburga
+Yaren|Yaren|Jarena
+Port-aux-Français|Portofransē
+Pacific|Losandželosa
+Mountain|Denvera
+US Central|Čikāga
+Eastern|Ņujorka
+Asmera|Asmara
+Ceuta|Seuta
+Rio Gallegos|Riogaljegosa
+Jujuy|Huhuja
+Eirunepe|Eirunepé
+Noronha|Noroņa
+Dawson|Dousona
+Inuvik|Inuvika
+Fort Nelson|Fortnelsona
+Dawson Creek|Dousonkrīka
+Creston|Krestona
+Swift Current|Sviftkarenta
+Cambridge Bay|Kembridžbeja
+Resolute|Rezolūta
+Rankin Inlet|Rankininleta
+Coral Harbour|Atikokana
+Moncton|Monktona
+Goose Bay|Gūsbeja
+Glace Bay|Gleisbeja
+Blanc-Sablon|Blansablona
+Coyhaique|Kojhaika
+Thule|Tule
+Scoresbysund|Itokortormita
+Danmarkshavn|Denmārkšavna
+St Kitts|Sentkitsa
+Bahia Banderas|Bajabanderasa
+Ojinaga|Ohinaga
+Miquelon|Mikelona
+Lower Princes|Louerprinseskvotera
+Grand Turk|Grandtkērka
+Adak|Adaka
+Nome|Noma
+Yakutat|Jakutata
+Menominee|Menominī
+St Vincent|Sentvinsenta
+St Thomas|Sentomasa
+Hovd|Hovda
+Khandyga|Handiga
+Sakhalin|Sahalīna
+Ust-Nera|Ustjņera
+Srednekolymsk|Sredņekolimska
+South Georgia|Dienviddžordžija
+Eucla|Jukla
+Broken Hill|Brokenhila
+Lindeman|Lindemana
+Lord Howe|Lordhava
+Busingen|Bīzingene
+Cocos|Kokosu (Kīlinga) sala|Kokosu (Kīlinga) salas
+Chagos|Čagosa
+Comoro|Komoras
+Mahe|Mae
+Kerguelen|Kergelēna sala
+Easter|Lieldienu sala
+Truk|Čūka
+Ponape|Ponpeja
+Kosrae|Kosraja
+Enderbury|Kantona
+Kiritimati|Kirisimasi
+Kwajalein|Kvadžaleina
+Chatham|Četema
+Marquesas|Marķīza salas
+Gambier|Gambjē salas
+Bougainville|Bugenvila sala
+Guadalcanal|Gvadalkanala
+Midway|Midvejs
+Wake|Veika sala
+Wallis|Volisa
+Ascension Island|Debesbraukšanas sala
+Antigua & Barbuda|Antigva un Barbuda
+Antarctica|Antarktika
+Bosnia & Herzegovina|Bosnija un Hercegovina
+Bouvet Island|Buvē sala
+Congo - Kinshasa|Kongo (Kinšasa)
+Congo - Brazzaville|Kongo (Brazavila)
+Clipperton Island|Klipertona sala
+Sark|Sarka
+Diego Garcia|Djego Garsijas atols
+Ceuta & Melilla|Seūta un Melilja
+European Union|Eiropas Savienība
+Eurozone|Eirozona
+South Georgia & South Sandwich Islands|Dienviddžordžija un Dienvidsendviču salas
+Hong Kong SAR China|Ķīnas īpašās pārvaldes apgabals Honkonga
+Heard Island & McDonald Islands|Hērda sala un Makdonalda salas
+British Indian Ocean Territory|Indijas okeāna Britu teritorija
+St. Kitts & Nevis|Sentkitsa un Nevisa
+Macao SAR China|ĶTR īpašais administratīvais reģions Makao
+St. Pierre & Miquelon|Senpjēra un Mikelona
+Outlying Oceania|Okeānijas attālās salas
+Svalbard & Jan Mayen|Svalbāra un Jana Majena sala
+São Tomé & Príncipe|Santome un Prinsipi
+Tristan da Cunha|Tristana da Kuņjas salu teritorijas
+Turks & Caicos Islands|Tērksas un Kaikosas salas
+French Southern and Antarctic Lands|Francijas Dienvidjūru teritorija
+Trinidad & Tobago|Trinidāda un Tobāgo
+U.S. Outlying Islands|ASV Mazās Aizjūras salas
+United Nations|Apvienoto Nāciju Organizācija
+UN|ANO
+St. Vincent & Grenadines|Sentvinsenta un Grenadīnas
+Wallis & Futuna|Volisa un Futunas salas
+Pseudo-Accents|pseidoakcenti
+Pseudo-Bidi|pseidodivvirzienu
+Unknown Region|nezināms reģions

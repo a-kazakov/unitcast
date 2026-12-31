@@ -1,0 +1,208 @@
+# The Hebrew words. The header of ../common/words.txt explains the lines.
+silent: זה, זו, הוא, היא, הם, יש, כמה, כמה זה, כמה הם, כמה יש, כמה יוצא, כמה עולה, כמה שווה, המר, המרה, להמיר, תמיר, המרת, חשב, לחשב, תחשב, מה, מה זה, בבקשה, נא, את, בערך, ה_, ש_, ב-, כמה זמן, אחד, אחת, עם
+# --- words of rules
+per: ל_, לכל, כל, ב_, עבור כל, ל-, ל
+per-after: -
+how-many: כמה, כמה הם, כמה יש
+for: במשך, למשך, עבור, תמורת, בעד, ב-
+for-after: -
+over: על פני, לאורך, במשך, ל-
+in: ב_, ב-, שווה, שווה ל_, זה, הם, יוצא
+to: ל_, ל-, אל
+into: -
+of: מתוך, מ_, מ-, של, מן, ב_, מ
+of-after: -
+on: -
+off: הנחה על, הנחה מ_, הנחה מ-, הנחה ל_, הנחה של, הנחה ב_
+percent-off: על
+off-after: הנחה
+off-before: הנחה של, הנחה, הנחת
+by: על
+choose: -
+at: ב_, במהירות, במהירות של, במחיר, במחיר של, לפי
+at-after: -
+article: ה_
+each: כל, לכל
+percent: אחוז, אחוזים, אחוזי
+percent-before: -
+percent-of: -
+of-reversed: אחרי, לאחר
+more-than: יותר מ_, יותר מ-, יותר
+less-than: פחות מ_, פחות מ-
+modulo: מודולו
+after: אחרי, לאחר
+before: לפני
+from: מ_, מ-, מאז, החל מ_, בין
+from-after: -
+ago: -
+ago-before: לפני
+ahead-before: בעוד, עוד, תוך
+ahead-after: מהיום, מעכשיו
+between: בין, בין ה_
+and: ו_, ו-, ועוד, לבין, ו
+until: עד, עד ה_, נשארו עד, נותרו עד, נשאר עד, נותר עד
+until-after: -
+base: בסיס, בבסיס, לבסיס
+radix 16: הקסדצימלי, הקסדצימלית, הקס
+radix 2: בינארי, בינרי, בינארית
+radix 8: אוקטלי, אוקטלית
+radix 10: עשרוני, עשרונית, דצימלי
+decimal-mark: נקודה
+# --- dates and times
+ordinal: -
+era: לספירה
+now: עכשיו, כעת, השעה, מה השעה, מה השעה עכשיו, מה השעה כרגע, השעה עכשיו, כרגע, הזמן, שעה נוכחית, איזו שעה, איזה שעה
+noon: צהריים, בצהריים, בצהרים
+midnight: חצות, בחצות
+before-noon: בבוקר, לפנות בוקר, לפני הצהריים, לפנה״צ, לפנה"צ, הבוקר
+after-noon: אחר הצהריים, אחר הצהרים, אחרי הצהריים, אחה״צ, אחה"צ, בצהריים, בצהרים, בערב, הערב, היום בערב
+night: בלילה, לילה, הלילה
+oclock: -
+oclock-before: ב_, שעה, השעה
+and-half: וחצי
+past-oclock: דקות, דקה
+zone-before: שעון, לפי שעון, בשעון, לפי, זמן
+zone-after: -
+weekday 1: שני, יום ב'
+weekday 2: שלישי, יום ג'
+weekday 3: רביעי, יום ד'
+weekday 4: חמישי, יום ה'
+weekday 5: שישי, יום ו'
+weekday 6: שבת
+weekday 7: ראשון, יום א'
+month 3: מארס
+this: הזה, הזאת, הזו, הקרוב, הקרובה
+next: הבא, הבאה
+last: שעבר, שעברה, האחרון, האחרונה, הקודם, הקודמת
+place-ending: -
+place Washington D.C.: וושינגטון, ושינגטון
+place Tel Aviv: תל אביב, ת״א, ת"א, תל-אביב
+place New York: ניו-יורק, נוי יורק
+place Los Angeles: לוס אנג'לס, לוס אנג׳לס, לוס-אנג'לס, אל איי
+place Beersheba: באר שבע, באר-שבע
+place Jerusalem: ישראל, י-ם
+# --- arithmetic
+plus: ועוד, פלוס, בתוספת
+minus: פחות, מינוס, בהנחה של, עם הנחה של, אחרי הנחה של, בהנחת
+times: כפול, פעמים
+divided-by: חלקי, לחלק ל_, לחלק ל-, מחולק ב_, מחולק ב-, לחלק ב_, לחלק ב-, לחלק ל
+to-the-power-of: בחזקת
+exponent-after 2: בריבוע, רבוע, רבועים, רבועה, רבועות, מרובע, מרובעים, ריבוע
+exponent-after 3: בשלישית, מעוקב, מעוקבים, מעוקבת, מעוקבות
+exponent-before 2: -
+exponent-before 3: -
+dozen: תריסר
+part 2: חצי, מחצית, חצאי
+part 3: שליש, שלישים, שלישי
+part 4: רבע, רבעים, רבעי
+letters-alone 3: k
+letters 6: M, מיל׳, מיל'
+letters 9: B
+letters 12: -
+number 0.1: עשירית
+number 100: ומאה
+number 200: ומאתיים
+number 300: ושלוש מאות
+number 400: וארבע מאות
+number 500: וחמש מאות
+number 600: ושש מאות
+number 700: ושבע מאות
+number 800: ושמונה מאות
+number 900: ותשע מאות
+number 21: עשרים ואחד
+number 22: עשרים ושניים
+number 23: עשרים ושלושה
+number 24: עשרים וארבעה
+number 25: עשרים וחמישה
+number 26: עשרים ושישה
+number 27: עשרים ושבעה
+number 29: עשרים ותשעה
+number 31: שלושים ואחד
+number 32: שלושים ושניים
+number 33: שלושים ושלושה
+number 34: שלושים וארבעה
+number 35: שלושים וחמישה
+number 36: שלושים ושישה
+number 37: שלושים ושבעה
+number 39: שלושים ותשעה
+number 41: ארבעים ואחד
+number 42: ארבעים ושניים
+number 43: ארבעים ושלושה
+number 44: ארבעים וארבעה
+number 45: ארבעים וחמישה
+number 46: ארבעים ושישה
+number 47: ארבעים ושבעה
+number 49: ארבעים ותשעה
+number 51: חמישים ואחד
+number 52: חמישים ושניים
+number 53: חמישים ושלושה
+number 54: חמישים וארבעה
+number 55: חמישים וחמישה
+number 56: חמישים ושישה
+number 57: חמישים ושבעה
+number 59: חמישים ותשעה
+number 61: שישים ואחד
+number 62: שישים ושניים
+number 63: שישים ושלושה
+number 64: שישים וארבעה
+number 65: שישים וחמישה
+number 66: שישים ושישה
+number 67: שישים ושבעה
+number 69: שישים ותשעה
+number 71: שבעים ואחד
+number 72: שבעים ושניים
+number 73: שבעים ושלושה
+number 74: שבעים וארבעה
+number 75: שבעים וחמישה
+number 76: שבעים ושישה
+number 77: שבעים ושבעה
+number 79: שבעים ותשעה
+number 81: שמונים ואחד
+number 82: שמונים ושניים
+number 83: שמונים ושלושה
+number 84: שמונים וארבעה
+number 85: שמונים וחמישה
+number 86: שמונים ושישה
+number 87: שמונים ושבעה
+number 89: שמונים ותשעה
+number 91: תשעים ואחד
+number 92: תשעים ושניים
+number 93: תשעים ושלושה
+number 94: תשעים וארבעה
+number 95: תשעים וחמישה
+number 96: תשעים ושישה
+number 97: תשעים ושבעה
+number 99: תשעים ותשעה
+number 1000: אלף, אלפים, אלפי
+number 2000: אלפיים
+number 3000: שלושת אלפים
+number 4000: ארבעת אלפים
+number 5000: חמשת אלפים
+number 6000: ששת אלפים
+number 7000: שבעת אלפים
+number 8000: שמונת אלפים
+number 9000: תשעת אלפים
+number 10000: עשרת אלפים
+number 1000000: מיליון, מליון, מיליונים, מיליוני
+number 1000000000: מיליארד, מיליארדים, מיליארדי
+number 1000000000000: טריליון, טריליונים
+# --- functions; the international names are always known
+function sqrt: שורש ריבועי של, שורש של, שורש ריבועי, השורש של, השורש הריבועי של, שורש
+function cbrt: שורש שלישי של, שורש שלישי, שורש מעוקב של, השורש השלישי של
+function sin: סינוס של, סינוס
+function cos: קוסינוס של, קוסינוס
+function tan: טנגנס של, טנגנס
+function ln: לוגריתם טבעי של, לוגריתם טבעי
+function log: לוגריתם של, לוגריתם, לוג
+function abs: ערך מוחלט של, ערך מוחלט
+function average: ממוצע של, ממוצע, הממוצע של
+function sum: סכום של, סכום, הסכום של
+function min: מינימום של, מינימום
+function max: מקסימום של, מקסימום
+function factorial: עצרת של
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: עצרת
+number 11: אחד-עשר, אחת-עשרה
+number 12: שנים עשר, שנים-עשר, שניים-עשר, שתיים עשרה, שתים-עשרה, שתיים-עשרה
+number 0.75: שלושת רבעי, שלושת רבעי ה

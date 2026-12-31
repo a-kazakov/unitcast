@@ -1,6 +1,6 @@
 # The Chinese words in both scripts. The header of ../common/words.txt explains the lines.
 moment: {date} {time}
-silent: 是, 等于, 等於, 多少, 几, 幾, 换算成, 換算成, 转换为, 轉換為, 转换成, 轉換成, 换成, 換成, 转成, 轉成, 换算, 換算, 兑换, 兌換, 兑, 兌, 的, 有, 有多少, 为, 為, 相当于, 相當於, 约, 約, 合, 请问, 請問, 是多少, 折合, 换, 換, 起
+silent: 是, 等于, 等於, 多少, 几, 幾, 换算成, 換算成, 转换为, 轉換為, 转换成, 轉換成, 换成, 換成, 转成, 轉成, 换算, 換算, 兑换, 兌換, 兑, 兌, 的, 有, 有多少, 为, 為, 相当于, 相當於, 约, 約, 合, 请问, 請問, 是多少, 折合, 换, 換, 起, 之间, 之間
 # --- words of rules
 per: 每, 每一
 per-after: -
@@ -17,7 +17,8 @@ on: -
 off: -
 percent-off: -
 off-after: 折扣, 优惠, 優惠
-off-before: -
+off-before: 优惠, 優惠, 折扣
+tenths-left: 折
 by: 乘
 choose: -
 at: 在, 以
@@ -34,7 +35,7 @@ modulo: 模, 除以余, 取余, 取餘
 after: -
 before: -
 from: 从, 從
-from-after: 起, 开始, 開始, 之后, 後, 后, 之後, 以后, 以後
+from-after: 打, 起, 开始, 開始, 之后, 後, 后, 之後, 以后, 以後
 ago: 前, 以前, 之前
 ago-before: -
 ahead-before: 再过, 再過, 过, 過
@@ -60,6 +61,7 @@ before-noon: 早上, 凌晨, 清晨, 早晨
 after-noon: 傍晚, 中午
 night: 晚上, 夜里, 夜裡, 深夜
 oclock: 点, 點, 点钟, 點鐘, 时, 時
+in-unit: 换秒, 換秒, 等于多少秒, 换分钟, 換分鐘, 等于多少分钟, 换小时, 換小時, 等于多少小时
 oclock-before: -
 and-half: 半, 个半, 個半
 past-oclock: 分
@@ -80,7 +82,11 @@ exponent-after 2: 的平方
 exponent-after 3: 的立方
 exponent-before 2: 平方
 exponent-before 3: 立方
-dozen: 打
+dozen: -
+number 6: 半打
+number 12: 一打
+number 24: 两打, 兩打
+number 36: 三打
 part 2: 半, 一半, 半个, 半個
 part 3: 三分之一
 part 4: 四分之一

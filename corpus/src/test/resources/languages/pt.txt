@@ -18,6 +18,7 @@ mil e quinhentos euros em reais | 1500 EUR → BRL
 20% de 500 | 20% × 500
 20% de desconto em 80 reais | 80 BRL − 20% × 80 BRL
 80 reais com 20% de desconto | 80 BRL − 20% × 80 BRL
+80 reais com desconto de 20% | 80 BRL − 20% × 80 BRL
 30% a mais que 200 | 200 + 30% × 200
 60 km por hora | 60 kilometers/hour
 10 reais o quilo | 10 BRL/kilogram
@@ -45,6 +46,7 @@ dez vezes três mais dois | 10 × 3 + 2
 raiz quadrada de 16 | sqrt(16)
 raiz cúbica de 27 | cbrt(27)
 seno de 30 graus | sin(30 degrees)
+desconto de 20% em 80 reais | 80 BRL − 20% × 80 BRL
 10% sobre 200 | 10% × 200
 antes de ontem | December 28, 2026
 5 reais e 50 centavos | 5 BRL + 50 Brazilian centavos
@@ -59,6 +61,10 @@ dois mil e cem reais em dólares | 2100 BRL → dólares (USD)
 quantos gramas tem uma libra | 1 pound → grams
 quantos cm em uma polegada | 1 inch → centimeters
 das 9 às 17h | 17:00 − 9:00
+desconto 20% em 80 | 80 − 20% × 80
+desconto de 20% em 80 | 80 − 20% × 80
+desconto de 20% sobre 80 | 80 − 20% × 80
+80 com 20% de desconto | 80 − 20% × 80
 20 contos em dólares | 20 BRL → dólares (USD)
 4 ares em metros quadrados | 4 square decameters → meters^2
 10 R$ | 10 BRL

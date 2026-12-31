@@ -1,5 +1,5 @@
 # The Indonesian words. The header of ../common/words.txt explains the lines.
-silent: berapa, berapakah, itu, adalah, ada, itu berapa, sama dengan berapa, setara dengan, setara, konversi, konversikan, ubah, hitung, tolong, mohon, tukar, kurs, harga, yaitu, ya, diskon, sekitar, kira-kira, tanggal, gaji, upah, hasil, jam, hari
+silent: berapa, berapakah, itu, adalah, ada, itu berapa, sama dengan berapa, setara dengan, setara, konversi, konversikan, ubah, hitung, tolong, mohon, tukar, kurs, harga, yaitu, ya, sekitar, kira-kira, tanggal, gaji, upah, hasil, jam, hari
 # --- words of rules
 per: per, tiap, setiap, se_, untuk
 per-after: -
@@ -17,7 +17,7 @@ off: diskon dari, diskon untuk, potongan dari, potongan untuk
 percent-off: -
 off-after: diskon, potongan
 off-before: diskon, potongan
-by: kali, x
+by: kali
 choose: -
 at: pukul, pada, pada jam, pada pukul, di, dengan, seharga, dengan kecepatan, kecepatan, pada kecepatan, dengan harga, pada hari
 at-after: -
@@ -79,7 +79,7 @@ this: ini, minggu ini
 next: depan, minggu depan, berikutnya, mendatang, yang akan datang
 last: lalu, yang lalu, minggu lalu, kemarin
 place-ending: -
-place Jakarta: WIB, Waktu Indonesia Barat
+place Jakarta: Jakarta, WIB, Waktu Indonesia Barat
 place Makassar: WITA, Waktu Indonesia Tengah
 place Jayapura: WIT, Waktu Indonesia Timur
 place Mecca: Mekah, Makkah

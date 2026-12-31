@@ -45,6 +45,9 @@ másfél millió forint euróban | 1 500 000 HUF → EUR
 500-nak a 20 százaléka | 20% × 500
 8000 Ft-ból 20% kedvezmény | 8000 HUF − 20% × 8000 HUF
 8000 Ft-ra 20% kedvezmény | 8000 HUF − 20% × 8000 HUF
+20% kedvezmény 8000 forintból | 8000 HUF − 20% × 8000 HUF
+8000 Ft - 20% | 8000 HUF − 20% × 8000 HUF
+8000 Ft mínusz 20% | 8000 HUF − 20% × 8000 HUF
 1000 Ft + 27% | 1000 HUF + 27% × 1000 HUF
 100 km/h m/s-ban | 100 kilometers/hour → meters/second
 3000 Ft óránként | 3000 HUF/hour
@@ -101,7 +104,7 @@ szinusz 30 fok | sin(30 degrees)
 5 A | 5 amperes
 5 faktoriális | factorial(5)
 255 kettes számrendszerben | 255 → base 2
-4 x 5 méter | 4 meters × 5 meters
+4 x 5 méter | 4 × 5 meters
 hány perc az 2 óra | 2 hours → minutes
 18:00 New York-i idő szerint | December 30, 2026, 18:00 New York
 18:00 pekingi idő Budapesten | December 31, 2026, 18:00 Beijing → Budapest
@@ -111,15 +114,24 @@ hány dollár az 5000 forint | 5000 HUF → dollár (USD)
 sin(30 fok) | sin(30 degrees)
 háromszáznegyvenöt forint | 345 HUF
 harmincöt fok fahrenheitben | 35 degrees Celsius → degrees Fahrenheit
+20% kedvezmény 8000 Ft-ra | 8000 HUF − 20% × 8000 HUF
 5 mérföldet kilométerre | 5 miles → kilometers
 12 col cm-ben | 12 inches → centimeters
 hány gramm egy font | 1 pound → grams
 hány cm egy hüvelyk | 1 inch → centimeters
 hány gramm van egy fontban | 1 pound → grams
 9-től 17 óráig | 17:00 − 9:00
+9 órától 17 óráig | 17:00 − 9:00
 5000 Ft 20%-a | 20% × 5000 HUF
 hány cm 5 láb | 5 feet → centimeters
 12 négyzete | 12^2
 január 1-től 3 nap múlva | January 1, 2027 + 3 days
 1-től délután 5-ig | 17:00 − 13:00
 hány gramm a kiló | 1 kilogram → grams
+80-ra 20% kedvezmény | 80 − 20% × 80
+20% kedvezmény 80-ra | 80 − 20% × 80
+20% kedvezmény a 80-ból | 80 − 20% × 80
+80 20% kedvezménnyel | 80 − 20% × 80
+1:30 percben | 1 hour + 30 minutes → minutes
+8:15 - 16:45 órában | 16:45 − 8:15 → hours
+9:00-17 órában | 17:00 − 9:00 → hours

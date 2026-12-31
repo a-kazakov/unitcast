@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.rule.TargetMatch
 import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.valueType
 import net.akazakov.unitcast.parser.core.token.ARROW
+import net.akazakov.unitcast.parser.core.token.inUnit
 import net.akazakov.unitcast.parser.core.tree.Convert
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
@@ -52,8 +53,10 @@ internal class ConversionReader(
         } else {
             left
         }
+        // A unit after a number belongs to the number, if its form does not say that something is converted to it.
+        val isAmount = endings.endsWithNumber(left) && state.words.roleAt(left.end, inUnit) == null
         return targetsAfter(left.end, left, isAdjacent = true)
-            .filterNot { it.value?.unit != null && endings.endsWithNumber(left) }
+            .filterNot { it.value?.unit != null && isAmount }
             .filter { it.end >= tokens.size && it.error == null }
             .map { converted(start, value, it) }
             .filter { it.error == null }

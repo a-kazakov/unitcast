@@ -1,0 +1,174 @@
+# The Lithuanian words. The header of ../common/words.txt explains the lines.
+silent: d., dieną, kiek yra, kiek tai, kiek bus, kiek kainuoja, kiek sudaro, kiek, nuolaidą, greičiu, paversk, paversti, pakeisti, konvertuok, konvertuoti, perskaičiuok, perskaičiuoti, apskaičiuok, apskaičiuoti, suskaičiuok, prašau, tai
+# --- words of rules
+per: per, už, kas, vienam, vienai
+per-after: -
+how-many: kiek, kiek yra, kiek tai, kiek bus, kiek sudaro
+for: per, už
+for-after: -
+over: per
+in: yra, į, i, lygu, sudaro, tai yra, turi, atitinka
+to: į, i, iki
+into: -
+of: nuo, iš
+of-after: -
+on: -
+off: nuolaida nuo, nuolaida, nuolaidos nuo, nuolaidos, nuolaida iš, nuolaida prekei už, pigiau nei
+percent-off: -
+off-after: nuolaida, nuolaidos, su nuolaida
+off-before: nuolaida, nuolaidos
+by: ant, iš
+choose: -
+at: po, važiuojant, esant, judant, greičiu, už
+at-after: greičiu
+article: -
+each: kiekvienas, kiekviena, kiekvieną, kiekvienam, kiekvienai, vieną
+percent: procentų, procentai, procentas, procento, procentus, procentais, procentą, proc., proc, nuošimčių
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: daugiau nei, daugiau negu, daugiau už
+less-than: mažiau nei, mažiau negu, mažiau už
+modulo: moduliu, modulo
+after: po
+before: prieš, iki
+from: nuo, iš
+from-after: -
+ago: atgal
+ago-before: prieš
+ahead-before: po, už
+ahead-after: vėliau
+between: tarp
+and: ir, su
+until: iki, liko iki, liko dienų iki
+until-after: -
+base: pagrindas, pagrindu, sistema, sistemoje
+radix 16: šešioliktainis, šešioliktainė, šešioliktaine, šešioliktainėje, šešioliktainiu
+radix 2: dvejetainis, dvejetainė, dvejetaine, dvejetainėje, dvejetainiu
+radix 8: aštuntainis, aštuntainė, aštuntaine, aštuntainėje, aštuntainiu
+radix 10: dešimtainis, dešimtainė, dešimtaine, dešimtainėje, dešimtainiu
+decimal-mark: kablelis, sveikų, sveiki, sveikas
+# --- dates and times
+ordinal: d., d, -oji, -ąją, -ąja, -osios, -os, -tą, -a, -ą, dieną, diena, dienos
+era: m., metų, metai, metais
+now: dabar, laikas, kiek valandų, kiek dabar valandų, kiek valandų dabar, kuri valanda, kuri dabar valanda, kelinta valanda, kelinta dabar valanda, tikslus laikas, dabartinis laikas, vietos laikas, koks laikas, koks dabar laikas
+from-today 0: šiandien, šiandiena, šiandieną
+from-today 1: rytoj, rytdiena
+noon: vidurdienis, vidurdienį, vidudienis, vidudienį
+midnight: vidurnaktis, vidurnaktį
+before-noon: ryto, ryte, rytą, priešpiet, prieš pietus, šįryt
+after-noon: vakaro, vakare, vakarą, popiet, po pietų, valanda dienos, valandą dienos, valandos dienos, val. dienos, val dienos, h dienos, šįvakar, šiandien vakare
+night: nakties, naktį
+oclock: val., val, valandą, valanda, h, valandos, valandų
+in-unit: sekundėmis, minutėmis, valandomis
+oclock-before: -
+and-half: -
+past-oclock: min., min, minučių, minutės, minutė
+half-past 12: pusė pirmos, pusę pirmos, pusiau pirmos, pusė 1, pusę 1, pusiau 1
+half-past 1: pusė antros, pusė dviejų, pusę antros, pusę dviejų, pusiau antros, pusiau dviejų, pusė 2, pusę 2, pusiau 2
+half-past 2: pusė trečios, pusė trijų, pusę trečios, pusę trijų, pusiau trečios, pusiau trijų, pusė 3, pusę 3, pusiau 3
+half-past 3: pusė ketvirtos, pusė keturių, pusę ketvirtos, pusę keturių, pusiau ketvirtos, pusiau keturių, pusė 4, pusę 4, pusiau 4
+half-past 4: pusė penktos, pusė penkių, pusę penktos, pusę penkių, pusiau penktos, pusiau penkių, pusė 5, pusę 5, pusiau 5
+half-past 5: pusė šeštos, pusė šešių, pusę šeštos, pusę šešių, pusiau šeštos, pusiau šešių, pusė 6, pusę 6, pusiau 6
+half-past 6: pusė septintos, pusė septynių, pusę septintos, pusę septynių, pusiau septintos, pusiau septynių, pusė 7, pusę 7, pusiau 7
+half-past 7: pusė aštuntos, pusė aštuonių, pusę aštuntos, pusę aštuonių, pusiau aštuntos, pusiau aštuonių, pusė 8, pusę 8, pusiau 8
+half-past 8: pusė devintos, pusė devynių, pusę devintos, pusę devynių, pusiau devintos, pusiau devynių, pusė 9, pusę 9, pusiau 9
+half-past 9: pusė dešimtos, pusė dešimties, pusę dešimtos, pusę dešimties, pusiau dešimtos, pusiau dešimties, pusė 10, pusę 10, pusiau 10
+half-past 10: pusė vienuoliktos, pusė vienuolikos, pusę vienuoliktos, pusę vienuolikos, pusiau vienuoliktos, pusiau vienuolikos, pusė 11, pusę 11, pusiau 11
+half-past 11: pusė dvyliktos, pusė dvylikos, pusę dvyliktos, pusę dvylikos, pusiau dvyliktos, pusiau dvylikos, pusė 12, pusę 12, pusiau 12
+zone-before: -
+zone-after: laiku, laikas, laiko
+month 1: sausį
+month 2: vasarį
+month 3: kovą
+month 4: balandį
+month 5: gegužę
+month 6: birželį
+month 7: liepą
+month 8: rugpjūtį
+month 9: rugsėjį
+month 10: spalį
+month 11: lapkritį
+month 12: gruodį
+weekday 1: pirmadienio, pirmadieniui, pirmad.
+weekday 2: antradienio, antradieniui, antrad.
+weekday 3: trečiadienio, trečiadieniui, trečiad.
+weekday 4: ketvirtadienio, ketvirtadieniui, ketvirtad.
+weekday 5: penktadienio, penktadieniui, penktad.
+weekday 6: šeštadienio, šeštadieniui, šeštad.
+weekday 7: sekmadienio, sekmadieniui, sekmad.
+this: šis, šį, ši, šią, šio, šios
+next: kitas, kitą, kita, kito, kitos, ateinantis, ateinantį, ateinančią, sekantis, sekantį, sekančią, artimiausias, artimiausią
+last: praėjęs, praėjusį, praėjusi, praėjusią, praėjusio, praeitas, praeitą, praeita, pereitą, paskutinis, paskutinį
+place-ending: iuje>ius, uje>us, juje>jas, e>as, oje>a, ėje>ė, uose>ai, iuose>iai, yje>is, ose>os, o>as, aus>us, os>a, ės>ė, io>is, ų>ai, ių>iai, ą>as, ą>a, ę>ė, į>is, ų>us, us>ai, us>as
+place Vilnius: Vilnius, Lietuva
+place Kaunas: Kaunas
+place Klaipėda: Klaipėda
+place London, United Kingdom: Anglija, Didžioji Britanija, Didžiojoje Britanijoje
+place New York: Niujorkas, New Yorkas
+place Riga: Ryga
+place Los Angeles: Los Andželas, Los Andžele, LA
+place San Francisco: San Franciskas, San Franciske
+place Washington D.C.: Vašingtonas, JAV, Amerika
+# --- arithmetic
+plus: plius, plus, pridėti, pridėjus
+minus: minus, atimti, atėmus, su, su nuolaida, pritaikius
+times: kart, kartus, kartų, padauginti iš, padauginta iš, padauginus iš, dauginti iš, dauginta iš
+divided-by: padalinti iš, padalinta iš, padalinus iš, dalinti iš, dalinta iš, padalyti iš, padalyta iš, padalijus iš, dalyti iš
+to-the-power-of: pakelta, pakelti, laipsnyje
+exponent-after 2: kvadratu, kvadratinis, kvadratiniai, kvadratinių, pakelta kvadratu
+exponent-after 3: kubu, kubinis, kubiniai, kubinių, pakelta kubu
+exponent-before 2: kvadratinis, kvadratiniai, kvadratinio, kvadratinių, kvadratinį, kvadratinius, kvadratiniais, kvadratiniu, kvadratiniam, kvadratiniuose, kvadratinė, kvadratinės, kvadratinę, kvadratines, kvadratinėmis, kvadratinėse, kv., kv
+exponent-before 3: kubinis, kubiniai, kubinio, kubinių, kubinį, kubinius, kubiniais, kubiniu, kubiniam, kubiniuose, kubinė, kubinės, kubinę, kubines, kubinėmis, kub., kub
+dozen: tuzinas, tuziną, tuzinai, tuzinų, tuzinus, tuzino
+part 2: pusė, pusę, pusės, puse
+part 3: trečdalis, trečdalį, trečdalio, trečdaliai, trečdalių, trečdalius, trečioji
+part 4: ketvirtis, ketvirtį, ketvirčio, ketvirčiai, ketvirčių, ketvirtadalis, ketvirtadalį, ketvirtadalio, ketvirtadaliai, ketvirtadalių, ketvirtadalius, ketvirtoji
+letters-alone 3: k
+letters 6: M, mln, mln.
+letters 9: mlrd, mlrd.
+letters 12: trln, trln.
+number 1: pirma, pirmą, pirmos, pirmoji
+number 1.5: pusantro, pusantros, pusantra, pusantrą
+number 2: antra, antrą, antros
+number 3: trečia, trečią, trečios
+number 4: ketvirta, ketvirtą, ketvirtos
+number 5: penkta, penktą, penktos
+number 6: šešta, šeštą, šeštos
+number 7: septinta, septintą, septintos
+number 8: aštunta, aštuntą, aštuntos
+number 9: devinta, devintą, devintos
+number 10: dešimta, dešimtą, dešimtos, dešimties, dešimčiai
+number 11: vienuolikta, vienuoliktą, vienuoliktos
+number 12: dvylikta, dvyliktą, dvyliktos
+number 20: dvidešimties
+number 30: trisdešimties
+number 40: keturiasdešimties
+number 50: penkiasdešimties
+number 60: šešiasdešimties
+number 70: septyniasdešimties
+number 80: aštuoniasdešimties
+number 90: devyniasdešimties
+number 100: šimtą, šimto, šimtai, šimtų, šimtus, šimtui, šimtais
+number 1000: tūkstantis, tūkstančiai, tūkstančių, tūkstantį, tūkstančio, tūkstančius, tūkstančiui, tūkstančiais, tūkst, tūkst.
+number 1000000: milijonas, milijonai, milijonų, milijoną, milijono, milijonus, milijonui, milijonais, mln, mln.
+number 1000000000: milijardas, milijardai, milijardų, milijardą, milijardo, milijardus, mlrd, mlrd.
+number 1000000000000: trilijonas, trilijonai, trilijonų, trilijoną, trilijono, trilijonus, trln, trln.
+# --- functions; the international names are always known
+function sqrt: kvadratinė šaknis iš, šaknis iš, kvadratinė šaknis, šaknis
+function cbrt: kubinė šaknis iš, trečiojo laipsnio šaknis iš, kubinė šaknis
+function sin: sinusas
+function cos: kosinusas
+function tan: tangentas
+function ln: natūrinis logaritmas iš, natūrinis logaritmas, natūralusis logaritmas
+function log: logaritmas iš, dešimtainis logaritmas, logaritmas
+function abs: modulis, absoliutinė vertė
+function average: vidurkis, vidurkis iš
+function sum: suma
+function min: minimumas
+function max: maksimumas
+function factorial: faktorialas iš
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: faktorialas
+number 2.5: pustrečio, pustrečios

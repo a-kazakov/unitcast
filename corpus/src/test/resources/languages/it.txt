@@ -26,6 +26,7 @@ centoventi km in miglia | 120 kilometers → miles
 il 15% su 200 | 15% × 200
 20% di sconto su 80 euro | 80 EUR − 20% × 80 EUR
 80 euro con il 20% di sconto | 80 EUR − 20% × 80 EUR
+80 euro scontato del 20% | 80 EUR − 20% × 80 EUR
 80 € + 22% | 80 EUR + 22% × 80 EUR
 100 km all'ora in m/s | 100 kilometers/hour → meters/second
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
@@ -50,10 +51,16 @@ radice cubica di 27 | cbrt(27)
 seno di 30 gradi | sin(30 degrees)
 l'altro ieri | December 28, 2026
 domani alle 15.30 | December 31, 2026, 15:30 Luxembourg
+sconto del 20% su 80 euro | 80 EUR − 20% × 80 EUR
+80 € con il 20% di sconto | 80 EUR − 20% × 80 EUR
 2 milioni e mezzo di euro | 2.500.000 EUR
 2 ore e mezza | 2 hours + 0,5 hours
 quanti grammi in una libbra | 1 pound → grams
 quanti cm sono un pollice | 1 inch → centimeters
+sconto 20% su 80 | 80 − 20% × 80
+sconto del 20% su 80 | 80 − 20% × 80
+80 con sconto del 20% | 80 − 20% × 80
+80 con 20% di sconto | 80 − 20% × 80
 15 euri in USD | 15 EUR → USD
 6 are in metri quadri | 6 square decameters → meters^2
 10 UK£ | 10 GBP

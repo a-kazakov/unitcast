@@ -1,0 +1,118 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 милји во километри | 5 miles → kilometers
+5 милји во км | 5 miles → kilometers
+колку километри се 5 милји | 5 miles → kilometers
+колку км се 5 милји | 5 miles → kilometers
+претвори 5 милји во километри | 5 miles → kilometers
+180 фунти во килограми | 180 pounds → kilograms
+6 стапки 2 инчи во см | 6 feet + 2 inches → centimeters
+6 стапки и 2 инчи во сантиметри | 6 feet + 2 inches → centimeters
+250 грама во унци | 250 grams → ounces
+литар и половина во мл | 1 liter + 0,5 liters → milliliters
+2 чаши во мл | 2 US cups → milliliters
+3 супени лажици во мл | 3 US tablespoons → milliliters
+80 квадратни метри во квадратни стапки | 80 meters^2 → feet^2
+80 м2 во квадратни стапки | 80 meters^2 → feet^2
+2 хектари во м2 | 2 hectares → meters^2
+5 декари во квадратни метри | 5 decares → meters^2
+5 кубни метри во литри | 5 meters^3 → liters
+37 степени во фаренхајти | 37 degrees Celsius → degrees Fahrenheit
+180 °C во °F | 180 degrees Celsius → degrees Fahrenheit
+100 долари во евра | 100 USD → EUR
+колку денари се 100 евра | 100 EUR → MKD
+колку е 100 евра во денари | 100 EUR → MKD
+сто евра во денари | 100 EUR → MKD
+1000 денари во евра | 1000 MKD → EUR
+5 илјади денари во евра | 5000 MKD → EUR
+две илјади евра во швајцарски франци | 2000 EUR → CHF
+2 милиони денари во евра | 2.000.000 MKD → EUR
+50 центи во денари | 50 euro cents → MKD
+100 британски фунти во евра | 100 GBP → EUR
+20% од 500 | 20% × 500
+20 проценти од 500 | 20% × 500
+20 отсто од 500 | 20% × 500
+20% попуст на 80 евра | 80 EUR − 20% × 80 EUR
+80 евра со 20% попуст | 80 EUR − 20% × 80 EUR
+80 евра минус 20% | 80 EUR − 20% × 80 EUR
+80 евра со попуст од 20% | 80 EUR − 20% × 80 EUR
+1000 денари + 18% | 1000 MKD + 18% × 1000 MKD
+60 км на час во м/с | 60 kilometers/hour → meters/second
+3 евра за килограм | 3 EUR/kilogram
+60 денари за кило | 60 MKD/kilogram
+60 денари килото | 60 MKD/kilogram
+100 евра за 3 часа | 100 EUR ÷ 3 hours
+6 литри на 100 км | 6 liters/100 kilometers
+15:00 по токиско време | December 31, 2026, 15:00 Tokyo
+15:00 скопско време во Њујорк | December 30, 2026, 15:00 Skopje → New York
+3 попладне | December 30, 2026, 15:00 Luxembourg
+во 8 часот наутро | December 30, 2026, 8:00 Luxembourg
+8 навечер | December 30, 2026, 20:00 Luxembourg
+15 јануари 2026 | January 15, 2026
+15 јануари | January 15, 2027
+15.01.2026 | January 15, 2026
+за 3 дена | December 30, 2026 + 3 days
+после 3 дена | December 30, 2026 + 3 days
+пред 3 дена | December 30, 2026 − 3 days
+3 дена наназад | December 30, 2026 − 3 days
+за две недели | December 30, 2026 + 2 weeks
+пред две недели | December 30, 2026 − 2 weeks
+за еден час | December 30, 2026, 19:00 Luxembourg + 1 hour
+следниот понеделник | January 4, 2027
+утре во 15:00 | December 31, 2026, 15:00 Luxembourg
+во петок во 20:00 | January 1, 2027, 20:00 Luxembourg
+од 9:00 до 17:30 | 17:30 − 9:00
+два и пол часа во минути | 2,5 hours → minutes
+2 часа и 15 минути во секунди | 2 hours + 15 minutes → seconds
+час и половина во минути | 1 hour + 0,5 hours → minutes
+половина час во минути | (1 ÷ 2) hours → minutes
+четврт час во минути | (1 ÷ 4) hours → minutes
+два плус три пати четири | 2 + 3 × 4
+100 поделено со 4 | 100 ÷ 4
+десет помножено со три | 10 × 3
+5 на квадрат | 5^2
+корен од 16 | sqrt(16)
+квадратен корен од 16 | sqrt(16)
+кубен корен од 27 | cbrt(27)
+синус од 30 степени | sin(30 degrees)
+sin(30 степени) | sin(30 degrees)
+100 кс во kW | 100 metric horsepower → kilowatts
+5 GB во MB | 5 gigabytes → MB (MB)
+2 kWh во џули | 2 kilowatt-hours → joules
+4 х 5 метри | 4 × 5 meters
+дваесет и пет километри во милји | 25 kilometers → miles
+колку е 2+2 | 2 + 2
+1000 ден. во евра | 1000 MKD → EUR
+12:00 по белградско време | December 30, 2026, 12:00 Belgrade
+1,5 милиони евра во денари | 1.500.000 EUR → MKD
+сто дваесет и пет евра во денари | 125 EUR → MKD
+7 л/100 км | 7 liters/100 kilometers
+1 инч е колку см | 1 inch → centimeters
+од 9 до 17 часот | 17:00 − 9:00
+колку грама има една фунта | 1 pound → grams
+колку см е еден инч | 1 inch → centimeters
+500 ден. + 18% | 500 MKD + 18% × 500 MKD
+500 ден. | 500 MKD
+1000 мкд во евра | 1000 MKD → EUR
+колку минути има во 3 часа | 3 hours → minutes
+20:30 часот | December 30, 2026, 20:30 Luxembourg
+8 часот | December 30, 2026, 8:00 Luxembourg
+утре во 20:30 часот | December 31, 2026, 20:30 Luxembourg
+од 9:00 часот до 17:30 часот | 17:30 − 9:00
+1000 динари во евра | 1000 RSD → EUR
+час и 20 минути | 1 hour + 20 minutes
+колку дена има до 1 мај | May 1, 2027 − December 30, 2026 → days
+колку време од 9:00 до 17:30 | 17:30 − 9:00
+12 напладне | December 30, 2026, 12:00 Luxembourg
+кило и 200 грама | 1 kilogram + 200 grams
+од 9 до 17 | 17:00 − 9:00
+намалување 20% од 350 | 350 − 20% × 350
+70 кг во либри | 70 kilograms → pounds
+колку е час во минути | 1 hour → minutes
+колку минути има во час | 1 hour → minutes
+колку минути се во еден час | 1 hour → minutes
+попуст 20% на 80 | 80 − 20% × 80
+попуст од 20% на 80 | 80 − 20% × 80
+80 со 20% попуст | 80 − 20% × 80
+3 по 5 | 3 × 5
+5 м по 3 м | 5 meters × 3 meters
+1 kV во волти | 1 kilovolt → volts

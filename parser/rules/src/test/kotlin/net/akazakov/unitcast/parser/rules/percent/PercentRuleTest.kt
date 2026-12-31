@@ -20,6 +20,8 @@ class PercentRuleTest {
     fun `off takes a part or an amount away`() {
         assertMeanings(
             "20% off 80 blips" to "80 blips − 20% × 80 blips",
+            "80 blips off 20%" to "80 blips − 20% × 80 blips",
+            "2 bloops off 20% off 80 bloops" to "80 bloops − 20% × 80 bloops − 2 bloops",
             "3 blips off 2 bloops" to "2 bloops − 3 blips",
             "10% off 20% off 80" to "80 − 20% × 80 − 10% × (80 − 20% × 80)",
             "5% off 20%" to "20% − 5%",

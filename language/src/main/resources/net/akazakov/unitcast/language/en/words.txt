@@ -16,7 +16,7 @@ on: on
 off: off, off of, discount, discount on, discount of, discount from
 percent-off: -
 off-after: -
-off-before: -
+off-before: discount, discount of, a discount of
 by: by
 choose: choose
 at: at

@@ -1,0 +1,308 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|jota|
+^zetta|zeta|
+^exa|ekza|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekto|
+^deca|deka|
+^deci|deci|
+^centi|centi|
+^milli|mili|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|ato|
+^zepto|zepto|
+^yocto|josto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|eksbi|
+meter|one=metër;metra||
+mile|milje||
+yard|one=jard;jardë||
+foot|këmbë||
+inch|inç||
+furlong|one=furlong;furlongë|fur|fur
+fathom|one=pash detar;pashë detare|fth|fth
+nautical-mile|milje nautike||
+light-year|one=vit dritë;vite dritë||
+astronomical-unit|njësi astronomike|au|au
+parsec|one=parsek;parsekë||
+chain|chain|chain|
+rod|rod|rod|
+gram|one=gram;gramë||
+ounce|one=ons;onsë||
+pound|paund||
+stone|st|st|
+tonne|one=ton metrik;tonë metrikë||
+short-ton|one=ton;tonë|tn|tn
+troy-ounce|one=ons troi;onsë troi|oz t|oz t
+carat|one=karat;karatë|CD|CD
+grain|one=gran;alone=gran;granë|one=gran;granë|
+slug|slug|slug|
+solar-mass|one=masë diellore;masa diellore||
+liter|one=litër;litra||
+cup|one=kupë;kupa|c|c
+gallon|one=gallon;gallonë||
+imperial-gallon|one=gallon imperial;gallonë imperial|gal Imp.|gal Imp.
+fluid-ounce|one=ons i lëngshëm;onsë të lëngshëm||
+pint|one=pintë;pinta||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|one=çerek;çerekë||
+tablespoon|lugë gjelle||
+teaspoon|lugë kafeje||
+bushel|one=shinik;shinikë|one=shinik;shinikë|
+oil-barrel|fuçi||
+acre-foot|këmbë-akër|ac ft|ac ft
+acre|one=akër;akra|ac|ac
+hectare|one=hektar;hektarë||
+dunam|one=dynym;alone=dynym;dynymë|one=dynym;dynymë|
+second|one=sekondë;sekonda|sek.|sek.
+minute|one=minutë;minuta|min.|min.
+hour|orë|orë|
+day|ditë|ditë|
+week|javë|javë|
+fortnight|alone=fortnight;fw|fw|
+month|muaj|muaj|
+year|one=vit;vjet|one=vit;vjet|
+decade|one=dekadë;dekada|one=dekadë;dekada|
+century|one=shekull;shekuj|shek.|shek.
+celsius|gradë Celsius|gradë C|gradë C
+fahrenheit|gradë Farenhait||
+kelvin|Kelvin||
+rankine|°R||
+knot|milje nautike në orë|kn|kn
+light-speed|dritë|dritë|
+standard-gravity|g-forcë|G|G
+newton|njuton||
+pound-force|paund force||
+kilogram-force|kilogram-forcë||
+poundal|pdl||
+dyne|dyn||
+newton-meter|one=njuton-metër;njuton-metra|N⋅m|N⋅m
+pound-foot|paund-këmbë|lbf⋅ft|lbf⋅ft
+joule|zhul||
+calorie|kalori||
+kilocalorie|kilokalori||
+electronvolt|elektrovolt||
+btu|njësi termale britanike|Btu|Btu
+therm|njësi termale amerikane|UStu|UStu
+watt|vat||
+horsepower|one=kalë-fuqi;kuaj-fuqi||
+pascal|paskal||
+bar|one=bar;bare||
+atmosphere|atmosferë||
+millimeter-mercury|one=milimetër mërkuri;milimetra mërkuri|mm Hg|mm Hg
+inch-mercury|inç merkuri||
+byte|bajt|bajt|
+bit|bit||
+hertz|herc||
+revolution|one=rrotullim;alone=rrotullim;rrotullime|rrot.|rrot.
+radian|radianë||
+degree|gradë||
+arcminute|one=hark-minutë;hark-minuta|hark-min.|hark-min.
+arcsecond|one=hark-sekondë;hark-sekonda|hark-sek.|hark-sek.
+ampere|amper||
+volt|volt||
+ohm|om||
+farad|one=farad;faradë||
+coulomb|coulomb||
+sievert|one=sievert;sievertë||
+gray|grej||
+becquerel|one=bekuerel;bekuerelë||
+lumen|one=lumen;alone=lumen;lumenë||
+candela|one=kandelë;kandela||
+lux|luks||
+liter-per-100-km|one=litër për 100 kilometra;litra për 100 kilometra|L/100km|L/100km
+kilowatt-hour-per-100-km|kilovat-orë në 100 kilometra||
+item|njësi|njësi|
+kilowatt-hour|kilovat-orë|kWh|kWh
+>kilometer^2|kilometër katror,kilometra katrore,km²
+>meter^2|metër katror,metra katrore,m²
+>centimeter^2|centimetër katror,centimetra katrore,cm²
+>mile^2|milje katror,milje katrore,mi²
+>yard^2|jard katror,jardë katrore,yd²
+>foot^2|këmbë katror,këmbë katrore,ft²
+>inch^2|inç katror,inç katrore,in²
+>kilometer^3|kilometër kub,kilometra kub,km³
+>meter^3|metër kub,metra kub,m³
+>centimeter^3|centimetër kub,centimetra kub,cm³
+>mile^3|milje në kub,mi³
+>yard^3|jard në kub,jardë në kub,yd³
+>foot^3|këmbë kub,ft³
+>inch^3|inç në kub,in³
+>kilometer/hour|kilomentër në orë,kilometra në orë,km/orë
+>meter/second|metër në sekondë,metra në sekondë,=m/s
+>mile/hour|milje në orë,=mi/h
+>meter/second^2|metër për sekondë në katror,metra për sekondë në katror,=m/s²
+>mile/gallon|milje për gallon,mi/gal
+>mile/imperial-gallon|milje për gallon imperial,mi/gal Imp.
+>liter/kilometer|litër për kilometër,litra për kilometër,L/km
+>pound-force/inch^2|paund për inç në katror,=psi
+=USD||Dollari amerikan,dollar amerikan,dollarë amerikanë,Dollari,dollar,dollarë
+=EUR||Euroja,euro
+=JPY||Jeni japonez,jen japonez,jenë japonezë,Jeni,jen,jenë
+=GBP||Sterlina britanike,sterlinë britanike,sterlina britanike,Sterlina,sterlinë,sterlina
+=CNY||Juani kinez,juan kinez,juanë kinezë,Juani,juan,juanë
+=CHF||Franga zvicerane,frangë zvicerane,franga zvicerane,Franga,frangë,franga
+=AUD||Dollari australian,dollar australian,dollarë australianë,Dollari,dollar,dollarë
+=CAD||Dollari kanadez,dollar kanadez,dollarë kanadezë,Dollari,dollar,dollarë
+=HKD||Dollari i Hong-Kongut,dollar hong-kongu,dollarë hong-kongu,Dollari
+=SGD||Dollari i Singaporit,dollar singapori,dollarë singapori,Dollari
+=INR||Rupia indiane,rupi indiane,Rupia,rupi
+=KRW||Uoni koreano-jugor,uon koreano-jugor,uonë koreano-jugorë,Uoni,uon,uonë
+=SEK||Korona suedeze,koronë suedeze,korona suedeze,Korona,koronë,korona
+=NZD||Dollari i Zelandës së Re,dollar i Zelandës së Re,dollarë të Zelandës së Re,Dollari,dollar,dollarë
+=MXN||Pesoja meksikane,peso meksikane,Pesoja,peso
+=NOK||Korona norvegjeze,koronë norvegjeze,korona norvegjeze,Korona,koronë,korona
+=TWD||Dollari tajvanez,dollar tajvanez,dollarë tajvanezë,Dollari,dollar,dollarë
+=BRL||Reali brazilian,real brazilian,realë brazilianë,Reali,real,realë
+=ZAR||Randi afrikano-jugor,rand afrikano-jugor,randë afrikano-jugorë,Randi,rand,randë
+=PLN||Zllota polake,zllotë polake,zllota polake,Zllota,zllotë,zllota
+=DKK||Korona daneze,koronë daneze,korona daneze,Korona,koronë,korona
+=IDR||Rupia indoneziane,rupi indoneziane,Rupia,rupi
+=TRY||Lira turke,lirë turke,lira turke,Lira,lirë,lira
+=THB||Bata tajlandeze,batë tajlandeze,bata tajlandeze,Bata,batë,bata
+=ILS||Shekeli izrealit,shekel izrealit,shekelë izrealit,Shekeli,shekel,shekelë
+=HUF||Forinta hungareze,forintë hungareze,forinta hungareze,Forinta,forintë,forinta
+=CZK||Koruna e Çekisë,korunë çeke,koruna çeke,Koruna
+=CLP||Pesoja kiliane,peso kiliane,Pesoja,peso
+=PHP||Pesoja filipinase,peso filipinase,Pesoja,peso
+=COP||Pesoja kolumbiane,peso kolumbiane,Pesoja,peso
+=MYR||Ringiti malajzian,ringit malajzian,ringitë malajzianë,Ringiti,ringit,ringitë
+=AED||Dirhami i Emirateve të Bashkuara Arabe,dirham i Emirateve të Bashkuara Arabe,dirhamë të Emirateve të Bashkuara Arabe,Dirhami,dirham,dirhamë
+=SAR||Riali saudit,rial saudit,rialë sauditë,Riali,rial,rialë
+=RON||Leuja rumune,leu rumune,Leuja,leu
+=PEN||Sola peruane,solë peruane,sola peruane,Sola,solë,sola
+=BGN||Leva bullgare,levë bullgare,leva bullgare,Leva,levë,leva
+=RUB||Rubla ruse,rubël ruse,rubla ruse,Rubla,rubël,rubla
+=ARS||Pesoja argjentinase,peso argjentinase,Pesoja,peso
+=BHD||Dinari i Bahreinit,dinar bahreini,dinarë bahreini,Dinari
+=PKR||Rupia pakistaneze,rupi pakistaneze,Rupia,rupi
+=NGN||Naira nigeriane,nairë nigeriane,naira nigeriane,Naira,nairë,naira
+=BDT||Taka e Bangladeshit,takë bangladeshi,taka bangladeshi,Taka
+=XOF||Franga e Bregut të Fildishtë,frangë e Bregut të Fildishtë,franga të Bregut të Fildishtë,Franga,frangë,franga
+=ETB||Bira etiopiane,birë etiopiane,bira etiopiane,Bira,birë,bira
+=CDF||Franga kongole,frangë kongole,franga kongole,Franga,frangë,franga
+=EGP||Sterlina egjiptiane,sterlinë egjiptiane,sterlina egjiptiane,Sterlina,sterlinë,sterlina
+=VND||Donga vietnameze,dongë vietnameze,donga vietnameze,Donga,dongë,donga
+=IRR||Riali iranian,rial iranian,rialë iranianë,Riali,rial,rialë
+=TZS||Shilinga e Tanzanisë,shilingë tanzanie,shilinga tanzanie,Shilinga
+=XAF||Franga kamerunase,frangë kamerunase,franga kamerunase,Franga,frangë,franga
+=KES||Shilinga keniane,shilingë keniane,shilinga keniane,Shilinga,shilingë,shilinga
+=MMK||Kiata e Mianmarit,kiatë mianmari,kiata mianmari,Kiata
+=SDG||Sterlina sudaneze,sterlinë sudaneze,sterlina sudaneze,Sterlina,sterlinë,sterlina
+=UGX||Shilinga ugandeze,shilingë ugandeze,shilinga ugandeze,Shilinga,shilingë,shilinga
+=DZD||Dinari algjerian,dinar algjerian,dinarë algjerianë,Dinari,dinar,dinarë
+=IQD||Dinari irakian,dinar irakian,dinarë irakianë,Dinari,dinar,dinarë
+=AFN||Afgani afgan,afgan afgan,afganë afganë,Afgani,afgan,afganë
+=MAD||Dirhami maroken,dirham maroken,dirhamë marokenë,Dirhami,dirham,dirhamë
+=AOA||Kuanza e Angolës,kuanzë angole,kuanza angole,Kuanza
+=UZS||Soma uzbeke,somë uzbeke,soma uzbeke,Soma,somë,soma
+=UAH||Rivnia ukrainase,rivni ukrainase,Rivnia,rivni
+=GHS||Sejda ganeze,sejdë ganeze,sejda ganeze,Sejda,sejdë,sejda
+=MZN||Metikali i Mozambikut,metikal mozambiku,metikalë mozambiku,Metikali
+=YER||Riali i Jemenit,rial jemeni,rialë jemeni,Riali
+=VES||Bolivari venezuelas,bolivar venezuelas,bolivarë venezuelas,Bolivari,bolivar,bolivarë
+=NPR||Rupia nepaleze,rupi nepaleze,Rupia,rupi
+=MGA||Arieri malagez,arier malagez,arierë malagezë,Arieri,arier,arierë
+=KPW||Uoni koreano-verior,uon koreano-verior,uonë koreano-veriorë,Uoni,uon,uonë
+=SYP||Sterlina siriane,sterlinë siriane,sterlina siriane,Sterlina,sterlinë,sterlina
+=LKR||Rupia e Sri-Lankës,rupi sri-lanke,Rupia
+=MWK||Kuaça malaviane,kuaçë malaviane,kuaça malaviane,Kuaça,kuaçë,kuaça
+=ZMW||Kuaça e Zambisë,kuaçë zambie,kuaça zambie,Kuaça
+=KZT||Tenga kazake,tengë kazake,tenga kazake,Tenga,tengë,tenga
+=GTQ||Kuecali i Guatemalës,kuecal guatemalas,kuecalë guatemalas,Kuecali
+=ZWG||Ari i Zimbabves,ar i Zimbabves,arë të Zimbabves
+=KHR||Riali kamboxhian,rial kamboxhian,rialë kamboxhianë,Riali,rial,rialë
+=JOD||Dinari jordanez,dinar jordanez,dinarë jordanezë,Dinari,dinar,dinarë
+=GNF||Franga guinease,frangë guineje,franga guineje,Franga,frangë,franga
+=RWF||Franga ruandeze,frangë ruandeze,franga ruandeze,Franga,frangë,franga
+=BIF||Franga burundiane,frangë burundiane,franga burundiane,Franga,frangë,franga
+=SOS||Shilinga somaleze,shilingë somaleze,shilinga somaleze,Shilinga,shilingë,shilinga
+=SSP||Sterlina sudanezo-jugore,sterlinë sudanezo-jugore,sterlina sudanezo-jugore,Sterlina,sterlinë,sterlina
+=BOB||Boliviani i Bolivisë,bolivian i Bolivisë,bolivianë të Bolivisë,Boliviani,bolivian,bolivianë
+=TND||Dinari tunizian,dinar tunizian,dinarë tunizianë,Dinari,dinar,dinarë
+=HTG||Gurdi haitian,gurd haitian,gurdë haitianë,Gurdi,gurd,gurdë
+=CUP||Pesoja kubaneze,peso kubaneze,Pesoja,peso
+=DOP||Pesoja dominikane,peso dominikane,Pesoja,peso
+=AZN||Manata azerbajxhanase,manatë azerbajxhanase,manata azerbajxhanase,Manata,manatë,manata
+=TJS||Somona taxhike,somonë taxhike,somona taxhike,Somona,somonë,somona
+=PGK||Kina e Guinesë së Re-Papua,kinë e Guinesë së Re-Papua,kina të Guinesë së Re-Papua,Kina,kinë,kina
+=HNL||Lempira hondurase,lempirë hondurase,lempira hondurase,Lempira,lempirë,lempira
+=BYN||Rubla bjelloruse,rubël bjelloruse,rubla bjelloruse,Rubla,rubël,rubla
+=SLE||Leoni i Siera-Leones,leon i Siera-Leones,leonë të Siera-Leones,Leoni,leon,leonë
+=LAK||Kipa e Laosit,kipë laosi,kipa laosi,Kipa
+=PYG||Guarani paraguaian,guaran paraguaian,guaranë paraguaianë,Guarani,guaran,guaranë
+=LYD||Dinari libian,dinar libian,dinarë libianë,Dinari,dinar,dinarë
+=NIO||Kordoba nikaraguane,kordobë nikaraguane,kordoba nikaraguane,Kordoba,kordobë,kordoba
+=RSD||Dinari serb,dinar serb,dinarë serbë,Dinari,dinar,dinarë
+=ERN||Nakfa e Eritresë,nakfë eritreje,nakfa eritreje,Nakfa
+=KGS||Soma kirgize,somë kirgize,soma kirgize,Soma,somë,soma
+=TMT||Manata turkmene,manatë turkmene,manata turkmene,Manata,manatë,manata
+=LRD||Dollari liberian,dollar liberian,dollarë liberianë,Dollari,dollar,dollarë
+=LBP||Sterlina libaneze,sterlinë libaneze,sterlina libaneze,Sterlina,sterlinë,sterlina
+=CRC||Koloni kostarikan,kolon kostarikan,kolonë kostarikanë,Koloni,kolon,kolonë
+=GEL||Laria gjeorgjiane,lari gjeorgjian,lari gjeorgjiane,Laria,lari
+=PAB||Balboa panameze,balboa panameze,Balboa,balboa
+=MRU||Ugija mauritane,ugijë mauritane,ugija mauritane,Ugija,ugijë,ugija
+=OMR||Riali i Omanit,rial omani,rialë omani,Riali
+=BAM||Marka e Bosnjë-Hercegovinës e shkëmbyeshme,markë e Bosnjë-Hercegovinës e shkëmbyeshme,marka të Bosnjë-Hercegovinës të shkëmbyeshme,Marka,markë,marka
+=MDL||Leuja moldave,leu moldave,Leuja,leu
+=UYU||Pesoja uruguaiane,peso uruguaiane,Pesoja,peso
+=MNT||Tugrika mongole,tugrikë mongole,tugrika mongole,Tugrika,tugrikë,tugrika
+=KWD||Dinari kuvajtian,dinar kuvajtian,dinarë kuvajtianë,Dinari,dinar,dinarë
+=ALL|Lekë|Leku shqiptar,lek shqiptar,lekë shqiptar,Leku,lek,lekë
+=AMD||Dramia armene,drami armene,Dramia,drami
+=JMD||Dollari xhamajkan,dollar xhamajkan,dollarë xhamajkanë,Dollari,dollar,dollarë
+=NAD||Dollari i Namibisë,dollar namibie,dollarë namibie,Dollari
+=QAR||Riali i Katarit,rial katari,rialë katari,Riali
+=GMD||Dalasi gambian,dalas gambian,dalasë gambianë,Dalasi,dalas,dalasë
+=BWP||Pula botsuane,pulë botsuane,pula botsuane,Pula,pulë,pula
+=LSL||Lota lesotiane,lotë lesotiane,lota lesotiane,Lota,lotë,lota
+=MKD||Denari maqedonas,denar maqedonas,denarë maqedonas,Denari,denar,denarë
+=TTD||Dollari i Trinidadit dhe Tobagos,dollar i Trinidadit dhe Tobagos,dollarë të Trinidadit dhe Tobagos,Dollari,dollar,dollarë
+=MUR||Rupia mauritiane,rupi mauritiane,Rupia,rupi
+=SZL||Lilangeni i Suazilandës,lilangen suazilande,lilangenë suazilande,Lilangeni
+=DJF||Franga xhibutiane,frangë xhibutiane,franga xhibutiane,Franga,frangë,franga
+=FJD||Dollari i Fixhit,dollar fixhi,dollarë fixhi,Dollari
+=KMF||Franga komore,frangë komore,franga komore,Franga,frangë,franga
+=BTN||Ngultrumi butanez,ngultrum butanez,ngultrumë butanezë,Ngultrumi,ngultrum,ngultrumë
+=GYD||Dollari guajanez,dollar guajanez,dollarë guajanezë,Dollari,dollar,dollarë
+=SBD||Dollari i Ishujve Solomonë,dollar i Ishujve Solomonë,dollarë të Ishujve Solomonë,Dollari,dollar,dollarë
+=SRD||Dollari surinamez,dollar surinamez,dollarë surinamezë,Dollari,dollar,dollarë
+=MOP||Pataka e Makaos,patakë e Makaos,pataka të Makaos,Pataka,patakë,pataka
+=XCD||Dollari i Karaibeve Lindore,dollar i Karaibeve Lindore,dollarë të Karaibeve Lindore,Dollari,dollar,dollarë
+=XPF||Franga franceze e Polinezisë,frangë franceze e Polinezisë,franga franceze të Polinezisë,Franga,frangë,franga
+=CVE||Eskudoja e Kepit të Gjelbër,eskudo e Kepit të Gjelbër,eskudo të Kepit të Gjelbër,Eskudoja,eskudo
+=BND||Dollari i Bruneit,dollar brunei,dollarë brunei,Dollari
+=BZD||Dollari i Ishujve Belize,dollar belize,dollarë belize,Dollari
+=BSD||Dollari i Bahamasit,dollar bahamez,dollarë bahamezë,Dollari
+=MVR||Rufiu i Maldivit,rufi maldivi,Rufiu
+=ISK||Korona islandeze,koronë islandeze,korona islandeze,Korona,koronë,korona
+=VUV||Vatuja e Vanuatusë,vatu vanuatuje,Vatuja
+=BBD||Dollari barbadian,dollar barbadian,dollarë barbadianë,Dollari,dollar,dollarë
+=STN||Dobra e Sao-Tomes dhe Prinsipes,dobër e Sao-Tomes dhe Prinsipes,dobra të Sao-Tomes dhe Prinsipes,Dobra,dobër,dobra
+=WST||Tala samoane,talë samoane,tala samoane,Tala,talë,tala
+=XCG||gilder karaibian,gilderë karaibianë,gilder,gilderë
+=AWG||Florini aruban,florin aruban,florinë arubanë,Florini,florin,florinë
+=TOP||Panga tongane,pangë tongane,panga tongane,Panga,pangë,panga
+=SCR||Rupia e Ishujve Sishelë,rupi e Ishujve Sishelë,rupi të Ishujve Sishelë,Rupia,rupi
+=BMD||Dollari i Bermudeve,dollar bermude,dollarë bermude,Dollari
+=KYD||Dollari i Ishujve Kajman,dollar i Ishujve Kajman,dollarë të Ishujve Kajman,Dollari,dollar,dollarë
+=GIP||Sterlina e Gjibraltarit,sterlinë gjibraltari,sterlina gjibraltari,Sterlina
+=SHP||Sterlina e Ishullit të Shën-Helenës,sterlinë e Ishullit të Shën-Helenës,sterlina e Ishullit të Shën-Helenës,Sterlina,sterlinë,sterlina
+=FKP||Stërlina e Ishujve Falkland,stërlinë e Ishujve Falkland,stërlina të Ishujve Falkland,Stërlina,stërlinë,stërlina
+=ANG||Gilderi antilian holandez,gilder antilian holandez,gilderë antilianë holandezë,Gilderi,gilder,gilderë
+=CUC||Pesoja kubaneze e shkëmbyeshme,peso kubaneze e shkëmbyeshme,Pesoja,peso
+=HRK||Kuna kroate,kunë kroate,kuna kroate,Kuna,kunë,kuna
+=LTL||Lita lituaneze,litë lituaneze,lita lituaneze,Lita,litë,lita
+=LVL||Lata letoneze,latë letoneze,lata letoneze,Lata,latë,lata

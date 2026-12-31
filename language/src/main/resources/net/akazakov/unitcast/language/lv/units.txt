@@ -1,0 +1,336 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|jota|
+^zetta|zeta|
+^exa|eksa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekto|
+^deca|deka|
+^deci|deci|
+^centi|centi|
+^milli|mili|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|ato|
+^zepto|zepto|
+^yocto|jokto|j
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|eksbi|
+meter|zero=metru;one=metrs;metri||+metram,+metra,+metrā,+metrus,+metriem,+metros
+mile|zero=jūdžu;one=jūdze;jūdzes|one=jūdze;jūdzes|
+yard|zero=jardu;one=jards;jardi|one=jards;jardi|
+foot|zero=pēdu;one=pēda;pēdas||
+inch|zero=collu;one=colla;collas||
+furlong|zero=furlongu;one=furlongs;furlongi|zero=furlongu;one=furlongs;furlongi|
+fathom|zero=fatomu;one=fatoms;fatomi|zero=fatomu;one=fatoms;fatomi|
+nautical-mile|zero=jūras jūdžu;one=jūras jūdze;jūras jūdzes||
+light-year|zero=gaismas gadu;one=gaismas gads;gaismas gadi|g.g.|g.g.
+astronomical-unit|zero=astronomisko vienību;one=astronomiskā vienība;astronomiskās vienības|a.v.|a.v.
+parsec|zero=parseku;one=parseks;parseki||
+chain|chain|chain|
+rod|rod|rod|
+gram|zero=gramu;one=grams;grami||+gramam,+grama,+gramā,+gramus,+gramiem,+gramos
+ounce|zero=unču;one=unce;unces|zero=unču;one=unce;unces|
+pound|zero=mārciņu;one=mārciņa;mārciņas||
+stone|zero=stounu;one=stouns;stouni|zero=stounu;one=stouns;stouni|
+tonne|zero=metrisko tonnu;one=metriskā tonna;metriskās tonnas||metriskajai tonnai,metriskajā tonnā,metriskajām tonnām,metriskajās tonnās
+short-ton|zero=tonnu;one=tonna;tonnas|one=tonna;tonnas|
+troy-ounce|zero=Trojas unču;one=Trojas unce;Trojas unces|one=Trojas unce;Trojas unces|
+carat|zero=karātu;one=karāts;karāti||karātam,karāta,karātā,karātus,karātiem,karātos
+grain|zero=granu;one=grans;alone=grans;grana|gr.|gr.
+slug|slug|slug|
+solar-mass|zero=M☉;one=Saules masa;Saules masas||
+liter|zero=litru;one=litrs;litri|l|+litram,+litra,+litrā,+litrus,+litriem,+litros,l
+cup|zero=glāžu;one=glāze;glāzes|gl.|gl.
+gallon|zero=galonu;one=galons;galoni||
+imperial-gallon|zero=britu galonu;one=britu galons;britu galoni|zero=britu galonu;one=britu galons;britu galoni|
+fluid-ounce|zero=šķidruma unču;one=šķidruma unce;šķidruma unces||
+pint|zero=pinšu;one=pinte;pintes||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|zero=kvartu;one=kvarta;kvartas||
+tablespoon|zero=ēdamkarošu;one=ēdamkarote;ēdamkarotes|ĒK|ĒK
+teaspoon|zero=tējkarošu;one=tējkarote;tējkarotes|TK|TK
+bushel|zero=bušeļu;one=bušelis;alone=bušelis;bušeļi||
+oil-barrel|zero=bbl;one=barels;bareli||
+acre-foot|zero=akrpēdu;one=akrpēda;alone=akrpēda;akrpēdas|ac ft|ac ft
+acre|zero=akru;one=akrs;akri|ac|ac
+hectare|zero=hektāru;one=hektārs;hektāri||hektāram,hektāra,hektārā,hektāriem,hektāros
+dunam|zero=dunamu;one=dunams;dunami|zero=dunamu;one=dunams;dunami|
+second|zero=sekunžu;one=sekunde;sekundes|sek.|+sekundi,+sekundei,+sekundē,+sekundēm,+sekundēs,sek.
+minute|zero=minūšu;one=minūte;minūtes||minūti,minūtei,minūtē,minūtēm,minūtēs
+hour|zero=stundu;one=stunda;stundas|st.|stundai,stundā,stundām,stundās,st.
+day|zero=dienu;one=diena;dienas|d.|dienai,dienā,dienām,dienās,d.
+week|zero=nedēļu;one=nedēļa;nedēļas|ned.|nedēļai,nedēļā,nedēļām,nedēļās,ned.
+fortnight|alone=fortnight;fw|fw|
+month|zero=mēnešu;one=mēnesis;mēneši|mēn.|mēnesi,mēnesim,mēneša,mēnesī,mēnešus,mēnešiem,mēnešos,mēn.
+year|zero=gadu;one=gads;gadi|g.|gadam,gada,gadā,gadus,gadiem,gados,g.
+decade|zero=dekāžu;one=dekāde;dekādes|dek|dekādi,dekādei,dekādē,dekādēm,dekādēs,dek
+century|zero=gadsimtu;one=gadsimts;gadsimti|gs.|+gadsimtam,+gadsimta,+gadsimtā,+gadsimtus,+gadsimtiem,+gadsimtos,gs.
+celsius|zero=Celsija grādu;one=Celsija grāds;Celsija grādi||Celsija grādam,Celsija grāda,Celsija grādā,Celsija grādus,Celsija grādiem,Celsija grādos
+fahrenheit|zero=Fārenheita grādu;one=Fārenheita grāds;Fārenheita grādi||
+kelvin|zero=kelvinu;one=kelvins;kelvini||+kelvinam,+kelvina,+kelvinā,+kelvinus,+kelvinos
+rankine|°R||
+knot|zero=mezglu;one=mezgls;alone=mezgls;mezgli|kn|kn
+light-speed|one=gaisma;alone=gaisma;gaismas|zero=gaismu;one=gaisma;gaismas|gaismu,gaismai,gaismā,gaismām,gaismās
+standard-gravity|zero=smagumspēku;smagumspēks|G|smagumspēkam,smagumspēka,smagumspēkā,smagumspēkus,smagumspēkiem,smagumspēkos,G
+newton|zero=ņūtonu;one=ņūtons;ņūtoni||+ņūtonam,+ņūtona,+ņūtonā,+ņūtonus,+ņūtoniem,+ņūtonos
+pound-force|zero=jaudas mārciņu;one=jaudas mārciņa;alone=jaudas māciņas;jaudas mārciņas||
+kilogram-force|zero=spēka kilogramu;one=spēka kilograms;alone=spēka kilograms;spēka kilogrami||
+poundal|pdl||
+dyne|dyn||
+newton-meter|zero=ņūtonmetru;one=ņūtonmetrs;ņūtonmetri|N⋅m|ņūtonmetram,ņūtonmetra,ņūtonmetrā,ņūtonmetus,ņūtonmetriem,ņūtonmetros,N⋅m
+pound-foot|zero=mārciņpēdu;one=mārciņpēda;alone=mārciņpēda;mārciņpēdas|zero=mārc. pēdu;one=mārc. pēda;mārc. pēdas|mārc. pēdu,mārc. pēda,mārc. pēdas
+joule|zero=džoulu;one=džouls;džouli||+džoulam,+džoula,+džoulā,+džoulus,+džouliem,+džoulos
+calorie|zero=kaloriju;one=kalorija;kalorijas||kalorijai,kalorijā,kalorijām,kalorijās
+kilocalorie|zero=kilokaloriju;one=kilokalorija;kilokalorijas||kilokalorijai,kilokalorijā,kilokalorijām,kilokalorijās
+electronvolt|zero=elektronvoltu;one=elektronvolts;elektronvolti||
+btu|zero=britu termisko mērvienību;one=britu termiskā mērvienība;britu termiskās mērvienības|Btu|Btu
+therm|zero=ASV termisko vienību;one=ASV termiskā vienība;ASV termiskās vienības|US therm|US therm
+watt|zero=vatu;one=vats;vati||+vatam,+vata,+vatā,+vatus,+vatiem,+vatos
+horsepower|zero=zirgspēku;one=zirgspēks;zirgspēki|ZS|ZS
+pascal|zero=paskālu;one=paskāls;paskāli||+paskālam,+paskāla,+paskālā,+paskālus,+paskāliem,+paskālos
+bar|zero=bāru;one=bārs;bāri||+bāram,+bāra,+bārā,+bārus,+bāriem,+bāros
+atmosphere|one=atmosfēra;atmosfēras||atmosfēru,atmosfērai,atmosfērā,atmosfērām,atmosfērās
+millimeter-mercury|zero=dzīvsudraba stabiņa milimetru;one=dzīvsudraba stabiņa milimetrs;dzīvsudraba stabiņa milimetri||dzīvsudraba stabiņa milimetram,dzīvsudraba stabiņa milimetra,dzīvsudraba stabiņa milimetrā,dzīvsudraba stabiņa milimetrus,dzīvsudraba stabiņa milimetriem,dzīvsudraba stabiņa milimetros
+inch-mercury|zero=dzīvsudraba stabiņa collu;one=dzīvsudraba stabiņa colla;dzīvsudraba stabiņa collas||
+byte|zero=baitu;one=baits;baiti||baitam,baita,baitā,baitus,baitiem,baitos
+bit|zero=bitu;one=bits;biti|b|bitam,bita,bitā,bitus,bitiem,bitos,b
+hertz|zero=hercu;one=hercs;herci||+hercam,+herca,+hercā,+hercus,+herciem,+hercos
+revolution|zero=apgriezienu;one=apgrieziens;alone=apgrieziens;apgriezieni|apgr.|apgriezienam,apgrieziena,apgriezienā,apgriezienus,apgriezieniem,apgriezienos,apgr.
+radian|zero=radiānu;one=radiāns;radiāni||+radiānam,+radiāna,+radiānā,+radiānus,+radiāniem,+radiānos
+degree|zero=grādu;one=grāds;grādi||grādam,grāda,grādā,grādus,grādiem,grādos
+arcminute|zero=leņķa minūšu;one=leņķa minūte;leņķa minūtes|′|leņķa minūti,leņķa minūtei,leņķa minūtē,leņķa minūtēm,leņķa minūtēs,′
+arcsecond|zero=leņķa sekunžu;one=leņķa sekunde;leņķa sekundes|″|+leņķa sekundi,+leņķa sekundei,+leņķa sekundē,+leņķa sekundēm,+leņķa sekundēs,″
+ampere|zero=ampēru;one=ampērs;ampēri||+ampēram,+ampēra,+ampērā,+ampērus,+ampēriem,+ampēros
+volt|zero=voltu;one=volts;volti||+voltam,+volta,+voltā,+voltus,+voltiem,+voltos
+ohm|zero=omu;one=oms;omi||+omam,+oma,+omā,+omus,+omiem,+omos
+farad|zero=faradu;one=farads;faradi||
+coulomb|zero=kulonu;one=kulons;kuloni||
+sievert|zero=zīvertu;one=zīverts;zīverti||
+gray|zero=greju;one=grejs;greji||
+becquerel|zero=bekerels;one=bekerels;alone=bekerels;bekereli||
+lumen|zero=lūmenu;one=lūmens;alone=lūmens;lūmeni||+lūmenam,+lūmena,+lūmenā,+lūmenus,+lūmeniem,+lūmenos
+candela|zero=kandelu;one=kandela;alone=kandela;kandelas||+kandelai,+kandelā,+kandelām
+lux|zero=luksu;one=lukss;alone=lukss;luksi||+luksam,+luksa,+luksā,+luksus,+luksiem,+luksos
+liter-per-100-km|zero=litru uz 100 kilometriem;one=litrs uz 100 kilometriem;litri uz 100 kilometriem|l/100 km|litram uz 100 kilometriem,litra uz 100 kilometriem,litrā uz 100 kilometriem,litrus uz 100 kilometriem,litriem uz 100 kilometriem,litros uz 100 kilometriem,l/100 km
+kilowatt-hour-per-100-km|zero=kilovatstundu uz 100 kilometriem;one=kilovatstunda uz 100 kilometriem;alone=kilovatstunda uz 100 kilometriem;kilovatstundas uz 100 kilometriem|kWh/100km|kilovatstundai uz 100 kilometriem,kilovatstundā uz 100 kilometriem,kilovatstundām uz 100 kilometriem,kilovatstundās uz 100 kilometriem,kWh/100km
+item|zero=vienumu;one=vienums;vienumi|zero=vienuma;one=vienums;vienumi|vienumam,vienuma,vienumā,vienumus,vienumiem,vienumos
+megabyte|zero=megabaitu;alone=megabaiti;megabaits|MB|megabaitam,megabaita,megabaitā,megabaitus,megabaitiem,megabaitos,MB
+kilowatt-hour|zero=kilovatstundu;one=kilovatstunda;kilovatstundas|kWh|kilovatstundai,kilovatstundā,kilovatstundām,kilovatstundās,kWh
+>kilometer^2|kvadrātkilometru,kvadrātkilometrs,kvadrātkilometri,kvadrātkilometram,kvadrātkilometra,kvadrātkilometrā,kvadrātkilometrus,kvadrātkilometriem,kvadrātkilometros,km²
+>meter^2|kvadrātmetru,kvadrātmetrs,kvadrātmetri,kvadrātmetram,kvadrātmetra,kvadrātmetrā,kvadrātmetrus,kvadrātmetriem,kvadrātmetros,m²
+>centimeter^2|kvadrātcentimetru,kvadrātcentimetrs,kvadrātcentimetri,kvadrātcentimetram,kvadrātcentimetra,kvadrātcentimetrā,kvadrātcentimetrus,kvadrātcentimetriem,kvadrātcentimetros,cm²
+>mile^2|kvadrātjūdžu,kvadrātjūdze,kvadrātjūdzes,mi²
+>yard^2|kvadrātjardu,kvadrātjards,kvadrātjardi,yd²
+>foot^2|kvadrātpēdu,kvadrātpēda,kvadrātpēdas,ft²
+>inch^2|kvadrātcollu,kvadrātcolla,kvadrātcollas,in²
+>kilometer^3|kubikkilometru,kubikkilometrs,kubikkilometri,kubikkilometram,kubikkilometra,kubikkilometrā,kubikkilometrus,kubikkilometriem,kubikkilometros,km³
+>meter^3|kubikmetru,kubikmetrs,kubikmetri,kubikmetram,kubikmetra,kubikmetrā,kubikmetrus,kubikmetriem,kubikmetros,m³
+>centimeter^3|kubikcentimetru,kubikcentimetrs,kubikcentimetri,kubikcentimetram,kubikcentimetrā,kubikcentimetrus,kubikcentimetriem,kubikcentimetros,cm³
+>mile^3|kubikjūdžu,kubikjūdze,kubikjūdzes,mi³
+>yard^3|kubikjardu,kubikjards,kubikjardi,yd³
+>foot^3|kubikpēdu,kubikpēda,kubikpēdas,ft³
+>inch^3|kubikcollu,kubikcolla,kubikcollas,in³
+>kilometer/hour|kilometru stundā,kilometrs stundā,kilometri stundā,kilometram stundā,kilometra stundā,kilometrā stundā,kilometrus stundā,kilometriem stundā,kilometros stundā,km/st.
+>meter/second|metru sekundē,metrs sekundē,metri sekundē,metram sekundē,metra sekundē,metrā sekundē,metrus sekundē,metriem sekundē,metros sekundē,=m/s
+>mile/hour|jūdžu stundā,jūdze stundā,jūdzes stundā,=mi/h
+>meter/second^2|metru sekundē kvadrātā,metrs sekundē kvadrātā,metri sekundē kvadrātā,metram sekundē kvadrātā,metra sekundē kvadrātā,metrā sekundē kvadrātā,metrus sekundē kvadrātā,metriem sekundē kvadrātā,metros sekundē kvadrātā,=m/s²
+>mile/gallon|jūdžu uz galonu,jūdze uz galonu,jūdzes uz galonu,=mpg
+>mile/imperial-gallon|jūdžu uz britu galonu,jūdze uz britu galonu,jūdzes uz britu galonu,=mpg Imp.
+>liter/kilometer|litru uz kilometru,litrs uz kilometru,litri uz kilometru,litram uz kilometru,litra uz kilometru,litrā uz kilometru,litrus uz kilometru,litriem uz kilometru,litros uz kilometru,l/km
+>pound-force/inch^2|mārciņu uz kvadrātcollu,mārciņa uz kvadrātcollu,mārciņas uz kvadrātcollu,=psi
+=USD||ASV dolārs,ASV dolāri,dolārs,dolāri
+=EUR||eiro
+=JPY||Japānas jena,Japānas jenas,jena,jenas
+=GBP||Lielbritānijas mārciņa,Lielbritānijas mārciņas,mārciņa,mārciņas
+=CNY||Ķīnas juaņs,Ķīnas juaņi,juaņs,juaņi
+=CHF||Šveices franks,Šveices franki,franks,franki
+=AUD||Austrālijas dolārs,Austrālijas dolāri,dolārs,dolāri
+=CAD||Kanādas dolārs,Kanādas dolāri,dolārs,dolāri
+=HKD||Honkongas dolārs,Honkongas dolāri,dolārs,dolāri
+=SGD||Singapūras dolārs,Singapūras dolāri,dolārs,dolāri
+=INR||Indijas rūpija,Indijas rūpijas,rūpija,rūpijas
+=KRW||Dienvidkorejas vona,Dienvidkorejas vonas,vona,vonas
+=SEK||Zviedrijas krona,Zviedrijas kronas,krona,kronas
+=NZD||Jaunzēlandes dolārs,Jaunzēlandes dolāri,dolārs,dolāri
+=MXN||Meksikas peso,peso
+=NOK||Norvēģijas krona,Norvēģijas kronas,krona,kronas
+=TWD||Taivānas jaunais dolārs,Taivānas jaunie dolāri,dolārs,dolāri
+=BRL||Brazīlijas reāls,Brazīlijas reāli,reāls,reāli
+=ZAR||Dienvidāfrikas rends,Dienvidāfrikas rendi,rends,rendi
+=PLN||Polijas zlots,Polijas zloti,zlots,zloti
+=DKK||Dānijas krona,Dānijas kronas,krona,kronas
+=IDR||Indonēzijas rūpija,Indonēzijas rūpijas,rūpija,rūpijas
+=TRY||Turcijas lira,Turcijas liras,lira,liras
+=THB||Taizemes bāts,Taizemes bāti,bāts,bāti
+=ILS||Izraēlas šekelis,Izraēlas šekeļi,šekelis,šekeļi
+=HUF||Ungārijas forints,Ungārijas forinti,forints,forinti
+=CZK||Čehijas krona,Čehijas kronas,krona,kronas
+=CLP||Čīles peso,peso
+=PHP||Filipīnu peso,peso
+=COP||Kolumbijas peso,peso
+=MYR||Malaizijas ringits,Malaizijas ringiti,ringits,ringiti
+=AED||Apvienoto Arābu Emirātu dirhēms,AAE dirhēmi,AAE dirhēms,dirhēms
+=SAR||Saūda Arābijas riāls,Saūda riāli,Saūda riāls,riāls
+=RON||Rumānijas leja,Rumānijas lejas,leja,lejas
+=PEN||Peru sols,Peru soli,sols,soli
+=BGN||Bulgārijas leva,Bulgārijas levas,leva,levas
+=RUB||Krievijas rublis,Krievijas rubļi,rublis,rubļi
+=ARS||Argentīnas peso,peso
+=BHD||Bahreinas dinārs,Bahreinas dināri,dinārs,dināri
+=PKR||Pakistānas rūpija,Pakistānas rūpijas,rūpija,rūpijas
+=NGN||Nigērijas naira,Nigērijas nairas,naira,nairas
+=BDT||Bangladešas taka,Bangladešas takas,taka,takas
+=XOF||Rietumāfrikas CFA franks,Rietumāfrikas CFA franki,franks,franki
+=ETB||Etiopijas birs,Etiopijas biri,birs,biri
+=CDF||KDR franks,KDR franki,franks,franki
+=EGP||Ēģiptes mārciņa,Ēģiptes mārciņas,mārciņa,mārciņas
+=VND||Vjetnamas dongi,dongi
+=IRR||Irānas riāls,Irānas riāli,riāls,riāli
+=TZS||Tanzānijas šiliņš,Tanzānijas šiliņi,šiliņš,šiliņi
+=XAF||Centrālāfrikas CFA franks,Centrālāfrikas CFA franki,franks,franki
+=KES||Kenijas šiliņš,Kenijas šiliņi,šiliņš,šiliņi
+=MMK||Mjanmas kjats,Mjanmas kjati,kjats,kjati
+=SDG||Sudānas mārciņa,Sudānas mārciņas,mārciņa,mārciņas
+=UGX||Ugandas šiliņš,Ugandas šiliņi,šiliņš,šiliņi
+=DZD||Alžīrijas dinārs,Alžīrijas dināri,dinārs,dināri
+=IQD||Irākas dinārs,Irākas dināri,dinārs,dināri
+=AFN||Afganistānas afgāns,Afganistānas afgāni,afgāns,afgāni
+=MAD||Marokas dirhēms,Marokas dirhēmi,dirhēms,dirhēmi
+=AOA||Angolas kvanza,Angolas kvanzas,kvanza,kvanzas
+=UZS||Uzbekistānas sums,Uzbekistānas sumi,sums,sumi
+=UAH||Ukrainas grivna,Ukrainas grivnas,grivna,grivnas
+=GHS||Ganas sedi,sedi
+=MZN||Mozambikas metikals,Mozambikas metikali,metikals,metikali
+=YER||Jemenas riāls,Jemenas riāli,riāls,riāli
+=VES||Venecuēlas bolivārs,Venecuēlas bolivāri,bolivārs,bolivāri
+=NPR||Nepālas rūpija,Nepālas rūpijas,rūpija,rūpijas
+=MGA||Madagaskaras ariari,ariari
+=KPW||Ziemeļkorejas vona,Ziemeļkorejas vonas,vona,vonas
+=SYP||Sīrijas mārciņa,Sīrijas mārciņas,mārciņa,mārciņas
+=LKR||Šrilankas rūpija,Šrilankas rūpijas,rūpija,rūpijas
+=MWK||Malāvijas kvača,Malāvijas kvačas,kvača,kvačas
+=ZMW||Zambijas kvača,Zambijas kvačas,kvača,kvačas
+=KZT||Kazahstānas tenge,Kazahstānas tenges,tenge,tenges
+=GTQ||Gvatemalas ketsals,Gvatemalas ketsali,ketsals,ketsali
+=ZWG||Zimbabves zelts
+=KHR||Kambodžas riels,Kambodžas rieli,riels,rieli
+=JOD||Jordānas dinārs,Jordānas dināri,dinārs,dināri
+=GNF||Gvinejas franks,Gvinejas franki,franks,franki
+=RWF||Ruandas franks,Ruandas franki,franks,franki
+=BIF||Burundi franks,Burundi franki,franks,franki
+=SOS||Somālijas šiliņš,Somālijas šiliņi,šiliņš,šiliņi
+=SSP||Dienvidsudānas mārciņa,Dienvidsudānas mārciņas,mārciņa,mārciņas
+=BOB||Bolīvijas boliviano,boliviano
+=TND||Tunisijas dinārs,Tunisijas dināri,dinārs,dināri
+=HTG||Haiti gurds,Haiti gurdi,gurds,gurdi
+=CUP||Kubas peso,peso
+=DOP||Dominikānas peso,peso
+=AZN||Azerbaidžānas manats,Azerbaidžānas manati,manats,manati
+=TJS||Tadžikistānas somons,Tadžikistānas somoni,somons,somoni
+=PGK||Papua-Jaungvinejas kina,Papua-Jaungvinejas kinas,kina,kinas
+=HNL||Hondurasas lempīra,Hondurasas lempīras,lempīra,lempīras
+=BYN||Baltkrievijas rubelis,Baltkrievijas rubeļi,rubelis,rubeļi
+=SLE||Sjerraleones leone,Sjerraleones leones,leone,leones
+=LAK||Laosas kips,Laosas kipi,kips,kipi
+=PYG||Paragvajas guarani,guarani
+=LYD||Lībijas dinārs,Lībijas dināri,dinārs,dināri
+=NIO||Nikaragvas kordoba,Nikaragvas kordobas,kordoba,kordobas
+=RSD||Serbijas dinārs,Serbijas dināri,dinārs,dināri
+=ERN||Eritrejas nakfa,Eritrejas nakfas,nakfa,nakfas
+=KGS||Kirgizstānas soms,Kirgizstānas somi,soms,somi
+=TMT||Turkmenistānas manats,Turkmenistānas manati,manats,manati
+=LRD||Libērijas dolārs,Libērijas dolāri,dolārs,dolāri
+=LBP||Libānas mārciņa,Libānas mārciņas,mārciņa,mārciņas
+=CRC||Kostarikas kolons,Kostarikas koloni,kolons,koloni
+=GEL||Gruzijas lari,lari
+=PAB||Panamas balboa,balboa
+=MRU||Mauritānijas ugija,Mauritānijas ugijas,ugija,ugijas
+=OMR||Omānas riāls,Omānas riāli,riāls,riāli
+=BAM||Bosnijas un Hercogovinas konvertējamā marka,Bosnijas un Hercogovinas konvertējamās markas,marka,markas
+=MDL||Moldovas leja,Moldovas lejas,leja,lejas
+=UYU||Urugvajas peso,peso
+=MNT||Mongolijas tugriks,Mongolijas tugriki,tugriks,tugriki
+=KWD||Kuveitas dinārs,Kuveitas dināri,dinārs,dināri
+=ALL||Albānijas leks,Albānijas leki,leks,leki
+=AMD||Armēnijas drams,Armēnijas drami,drams,drami
+=JMD||Jamaikas dolārs,Jamaikas dolāri,dolārs,dolāri
+=NAD||Namībijas dolārs,Namībijas dolāri,dolārs,dolāri
+=QAR||Kataras riāls,Kataras riāli,riāls,riāli
+=GMD||Gambijas dalasi,dalasi
+=BWP||Botsvanas pula,Botsvanas pulas,pula,pulas
+=LSL||Lesoto loti,loti
+=MKD||Maķedonijas denārs,Maķedonijas denāri,denārs,denāri
+=TTD||Trinidādas un Tobāgo dolārs,Trinidādas un Tobāgo dolāri,dolārs,dolāri
+=MUR||Maurīcijas rūpija,Maurīcijas rūpijas,rūpija,rūpijas
+=SZL||Svazilendas lilangeni,lilangeni
+=DJF||Džibutijas franks,Džibutijas franki,franks,franki
+=FJD||Fidži dolārs,Fidži dolāri,dolārs,dolāri
+=KMF||Komoru franks,Komoru franki,franks,franki
+=BTN||Butānas ngultrums,Butānas ngultrumi,ngultrums,ngultrumi
+=GYD||Gajānas dolārs,Gajānas dolāri,dolārs,dolāri
+=SBD||Zālamana Salu dolārs,Zālamana Salu dolāri,dolārs,dolāri
+=SRD||Surinamas dolārs,Surinamas dolāri,dolārs,dolāri
+=MOP||Makao pataka,Makao patakas,pataka,patakas
+=XCD||Austrumkarību dolārs,Austrumkarību dolāri,dolārs,dolāri
+=XPF||CFP franks,CFP franki,franks,franki
+=CVE||Kaboverdes eskudo,eskudo
+=BND||Brunejas dolārs,Brunejas dolāri,dolārs,dolāri
+=BZD||Belizas dolārs,Belizas dolāri,dolārs,dolāri
+=BSD||Bahamu dolārs,Bahamu dolāri,dolārs,dolāri
+=MVR||Maldīvijas rūfija,Maldīvijas rūfijas,rūfija,rūfijas
+=ISK||Islandes krona,Islandes kronas,krona,kronas
+=VUV||Vanuatu vatu,vatu
+=BBD||Barbadosas dolārs,Barbadosas dolāri,dolārs,dolāri
+=STN||Santome un Prinsipi dobra,Santome un Prinsipi dobras,dobra,dobras
+=WST||Samoa tala,Samoa talas,tala,talas
+=XCG||Karību guldenis,guldenis
+=AWG||Arubas guldenis,Arubas guldeņi,guldenis,guldeņi
+=TOP||Tongas paanga,Tongas paangas,paanga,paangas
+=SCR||Seišelu salu rūpija,Seišelu salu rūpijas,rūpija,rūpijas
+=BMD||Bermudu dolārs,Bermudu dolāri,dolārs,dolāri
+=KYD||Kaimanu salu dolārs,Kaimanu salu dolāri,dolārs,dolāri
+=GIP||Gibraltāra mārciņa,Gibraltāra mārciņas,mārciņa,mārciņas
+=SHP||Sv.Helēnas salas mārciņa,Sv.Helēnas salas mārciņas,mārciņa,mārciņas
+=FKP||Folklenda Salu mārciņa,Folklenda Salu mārciņas,mārciņa,mārciņas
+=ANG||Nīderlandes Antiļu guldenis,Nīderlandes Antiļu guldeņi,guldenis,guldeņi
+=ATS||Austrijas šiliņš,šiliņš
+=BEF||Beļģijas franks,Beļģijas franki,franks,franki
+=CUC||Kubas konvertējamais peso,Kubas konvertējamie peso,peso
+=CYP||Kipras mārciņa,mārciņa
+=DEM||Vācijas marka,marka
+=EEK||Igaunijas krona,krona
+=ESP||Spānijas peseta,peseta
+=FIM||Somijas marka,marka
+=FRF||Francijas franks,franks
+=GRD||Grieķijas drahma,drahma
+=HRK||Horvātijas kuna,Horvātijas kunas,kuna,kunas
+=IEP||Īrijas mārciņa,mārciņa
+=ITL||Itālijas lira,lira
+=LTL||Lietuvas lits,Lietuvas liti,lits,liti
+=LUF||Luksemburgas franks,franks
+=LVL||Latvijas lats,Latvijas lati,lats,lati
+=MTL||Maltas lira,lira
+=MZM||Mozambikas vecais metikals,Mozambikas vecie metikali,metikals,metikali
+=NLG||Nīderlandes guldenis,guldenis
+=PTE||Portugāles eskudo,eskudo
+=ROL||Rumānijas vecā leja,Rumānijas vecās levas,Rumānijas vecā leva,leja,levas,leva
+=SIT||Slovēnijas tolars,tolars
+=SKK||Slovakijas krona,krona
+=SRG||Surinamas guldenis,guldenis
+=SVC||Salvadoras kolons,kolons
+=XAG||sudrabs
+=XAU||zelts
+=XDR||Speciālās aizņēmuma tiesības,tiesības
+=XPD||pallādijs
+=XPT||platīns
+=ZWD||Zimbabves dolārs,dolārs

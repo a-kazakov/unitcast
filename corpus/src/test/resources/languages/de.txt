@@ -41,12 +41,20 @@ wie viele Tage bis 24. Dezember | December 24, 2027 − December 30, 2026 → da
 zweieinhalb Millionen Euro | 2.500.000 EUR
 1-5-2026 | May 1, 2026
 von 9 bis 17 Uhr | 17:00 − 9:00
+9 bis 17 Uhr | 17:00 − 9:00
+von 9 Uhr bis 17 Uhr | 17:00 − 9:00
 wie viele Gramm hat ein Pfund | 1 pound → grams
 wie viele Zentimeter sind ein Zoll | 1 inch → centimeters
 wie viele Gramm in einer Unze | 1 ounce → grams
+9-17 Uhr | 17:00 − 9:00
 tage bis 24.12. | December 24, 2027 − December 30, 2026 → days
 wie viele gramm hat das kilo | 1 kilogram → grams
 wie viele minuten hat die stunde | 1 hour → minutes
+1'500 Franken in Euro | 1500 CHF → EUR
+Rabatt 20% auf 80 | 80 − 20% × 80
+20% Rabatt auf 80 | 80 − 20% × 80
+Rabatt von 20% auf 80 | 80 − 20% × 80
+80 mit 20% Rabatt | 80 − 20% × 80
 12 Euronen in Dollar | 12 EUR → Dollar (USD)
 4 Ar in Quadratmeter | 4 square decameters → meters^2
 10 US$ | 10 USD

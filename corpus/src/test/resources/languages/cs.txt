@@ -51,6 +51,10 @@ pětadvacet eur v korunách | 25 EUR → CZK
 20 procent z 500 | 20% × 500
 20% sleva z 800 Kč | 800 CZK − 20% × 800 CZK
 20% sleva na 800 Kč | 800 CZK − 20% × 800 CZK
+800 Kč se slevou 20 % | 800 CZK − 20% × 800 CZK
+800 Kč po slevě 20 % | 800 CZK − 20% × 800 CZK
+800 Kč minus 20 % | 800 CZK − 20% × 800 CZK
+800 Kč - 20% | 800 CZK − 20% × 800 CZK
 1000 Kč + 21 % | 1000 CZK + 21% × 1000 CZK
 130 km/h v m/s | 130 kilometers/hour → meters/second
 35 Kč za kilo | 35 CZK/kilogram
@@ -91,7 +95,7 @@ druhá odmocnina z 16 | sqrt(16)
 třetí odmocnina z 27 | cbrt(27)
 sinus 30 stupňů | sin(30 degrees)
 5 faktoriál | factorial(5)
-4 x 5 metrů | 4 meters × 5 meters
+4 x 5 metrů | 4 × 5 meters
 255 binárně | 255 → base 2
 26,2 mil v km | 26,2 miles → kilometers
 2 mil Kč v eurech | 2 000 000 CZK → EUR
@@ -114,6 +118,8 @@ kolik cm má palec | 1 inch → centimeters
 kolik gramů je v libře | 1 pound → grams
 od 9 do 17 hodin | 17:00 − 9:00
 17 hodin | 17 hours
+od 9:00 do 17 hodin | 17:00 − 9:00
+od 9 do 17 h | 17:00 − 9:00
 týden v hodinách | 1 week → hours
 kolik dní zbývá do 1. června | June 1, 2027 − December 30, 2026 → days
 kolik hodin od 9:30 do 17:15 | 17:15 − 9:30 → hours
@@ -123,3 +129,9 @@ kolik je gramů v kilogramu | 1 kilogram → grams
 kolik je 5 liber v kg | 5 pounds → kilograms
 kolik minut je hodina | 1 hour → minutes
 od 9:00 do 00 | December 31, 2026, 0:00 Luxembourg − December 30, 2026, 9:00 Luxembourg
+kolik minut je v hodině | 1 hour → minutes
+sleva 20% z 80 | 80 − 20% × 80
+sleva 20% na 80 | 80 − 20% × 80
+80 se slevou 20% | 80 − 20% × 80
+5 Kč 50 haléřů | 5 CZK + 50 halers
+1 kW ve wattech | 1 kilowatt → watts

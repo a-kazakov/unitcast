@@ -1,0 +1,158 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: DK , . day 24
+latin: yes
+plural one: n = 1 or t != 0 and i = 0,1
+month 1: januar, jan., jan
+month 2: februar, feb., feb
+month 3: marts, mar., mar
+month 4: april, apr., apr
+month 5: maj
+month 6: juni, jun., jun
+month 7: juli, jul., jul
+month 8: august, aug., aug
+month 9: september, sep., sep
+month 10: oktober, okt., okt
+month 11: november, nov., nov
+month 12: december, dec., dec
+weekday 1: mandag, man., man
+last-weekday 1: sidste mandag
+weekday 2: tirsdag, tirs., tirs
+last-weekday 2: sidste tirsdag
+weekday 3: onsdag, ons., ons
+last-weekday 3: sidste onsdag
+weekday 4: torsdag, tors., tors
+last-weekday 4: sidste torsdag
+weekday 5: fredag, fre., fre
+last-weekday 5: sidste fredag
+weekday 6: lørdag, lør., lør
+last-weekday 6: sidste lørdag
+weekday 7: søndag, søn., søn
+last-weekday 7: sidste søndag
+from-today 0: i dag
+from-today 1: i morgen
+from-today 2: i overmorgen
+from-today -1: i går
+from-today -2: i forgårs
+before-noon: AM
+after-noon: PM
+date: {day}. {month} {year}
+time: {time} {half}
+ahead year: om {0} år
+ahead day: one=om {0} dag;om {0} dage
+ahead hour: one=om {0} time;om {0} timer
+ahead minute: one=om {0} minut;om {0} minutter
+ahead second: one=om {0} sekund;om {0} sekunder
+passed year: for {0} år siden
+passed day: one=for {0} dag siden;for {0} dage siden
+passed hour: one=for {0} time siden;for {0} timer siden
+passed minute: one=for {0} minut siden;for {0} minutter siden
+passed second: one=for {0} sekund siden;for {0} sekunder siden
+number 0: nul
+number 1: et, en
+number 2: to
+number 3: tre
+number 4: fire
+number 5: fem
+number 6: seks
+number 7: syv
+number 8: otte
+number 9: ni
+number 10: ti
+number 11: elleve
+number 12: tolv
+number 13: tretten
+number 14: fjorten
+number 15: femten
+number 16: seksten
+number 17: sytten
+number 18: atten
+number 19: nitten
+number 20: tyve
+number 21: enogtyve
+number 22: toogtyve
+number 23: treogtyve
+number 24: fireogtyve
+number 25: femogtyve
+number 26: seksogtyve
+number 27: syvogtyve
+number 28: otteogtyve
+number 29: niogtyve
+number 30: tredive
+number 31: enogtredive
+number 32: toogtredive
+number 33: treogtredive
+number 34: fireogtredive
+number 35: femogtredive
+number 36: seksogtredive
+number 37: syvogtredive
+number 38: otteogtredive
+number 39: niogtredive
+number 40: fyrre
+number 41: enogfyrre
+number 42: toogfyrre
+number 43: treogfyrre
+number 44: fireogfyrre
+number 45: femogfyrre
+number 46: seksogfyrre
+number 47: syvogfyrre
+number 48: otteogfyrre
+number 49: niogfyrre
+number 50: halvtreds
+number 51: enoghalvtreds
+number 52: tooghalvtreds
+number 53: treoghalvtreds
+number 54: fireoghalvtreds
+number 55: femoghalvtreds
+number 56: seksoghalvtreds
+number 57: syvoghalvtreds
+number 58: otteoghalvtreds
+number 59: nioghalvtreds
+number 60: tres
+number 61: enogtres
+number 62: toogtres
+number 63: treogtres
+number 64: fireogtres
+number 65: femogtres
+number 66: seksogtres
+number 67: syvogtres
+number 68: otteogtres
+number 69: niogtres
+number 70: halvfjerds
+number 71: enoghalvfjerds
+number 72: tooghalvfjerds
+number 73: treoghalvfjerds
+number 74: fireoghalvfjerds
+number 75: femoghalvfjerds
+number 76: seksoghalvfjerds
+number 77: syvoghalvfjerds
+number 78: otteoghalvfjerds
+number 79: nioghalvfjerds
+number 80: firs
+number 81: enogfirs
+number 82: toogfirs
+number 83: treogfirs
+number 84: fireogfirs
+number 85: femogfirs
+number 86: seksogfirs
+number 87: syvogfirs
+number 88: otteogfirs
+number 89: niogfirs
+number 90: halvfems
+number 91: enoghalvfems
+number 92: tooghalvfems
+number 93: treoghalvfems
+number 94: fireoghalvfems
+number 95: femoghalvfems
+number 96: seksoghalvfems
+number 97: syvoghalvfems
+number 98: otteoghalvfems
+number 99: nioghalvfems
+number 100: hundrede
+number 200: tohundrede
+number 300: trehundrede
+number 400: firehundrede
+number 500: femhundrede
+number 600: sekshundrede
+number 700: syvhundrede
+number 800: ottehundrede
+number 900: nihundrede

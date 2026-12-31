@@ -1,0 +1,173 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: HR , . day 24
+latin: yes
+plural one: v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11
+plural few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14 or f % 10 = 2..4 and f % 100 != 12..14
+month 1: siječnja, siječanj, sij
+month 2: veljače, veljača, velj
+month 3: ožujka, ožujak, ožu
+month 4: travnja, travanj, tra
+month 5: svibnja, svibanj, svi
+month 6: lipnja, lipanj, lip
+month 7: srpnja, srpanj, srp
+month 8: kolovoza, kolovoz, kol
+month 9: rujna, rujan, ruj
+month 10: listopada, listopad, lis
+month 11: studenoga, studeni, stu
+month 12: prosinca, prosinac, pro
+weekday 1: ponedjeljak, pon
+last-weekday 1: prošli ponedjeljak
+this-weekday 1: ovaj ponedjeljak
+next-weekday 1: sljedeći ponedjeljak
+weekday 2: utorak, uto
+last-weekday 2: prošli utorak
+this-weekday 2: ovaj utorak
+next-weekday 2: sljedeći utorak
+weekday 3: srijeda, sri
+last-weekday 3: prošla srijeda
+this-weekday 3: ova srijeda
+next-weekday 3: sljedeća srijeda
+weekday 4: četvrtak, čet
+last-weekday 4: prošli četvrtak
+this-weekday 4: ovaj četvrtak
+next-weekday 4: sljedeći četvrtak
+weekday 5: petak
+last-weekday 5: prošli petak
+this-weekday 5: ovaj petak
+next-weekday 5: sljedeći petak
+weekday 6: subota, sub
+last-weekday 6: prošla subota
+this-weekday 6: ova subota
+next-weekday 6: sljedeća subota
+weekday 7: nedjelja, ned
+last-weekday 7: prošla nedjelja
+this-weekday 7: ova nedjelja
+next-weekday 7: sljedeća nedjelja
+from-today 0: danas
+from-today 1: sutra
+from-today 2: prekosutra
+from-today -1: jučer
+from-today -2: prekjučer
+before-noon: AM
+after-noon: PM
+date: {day}. {month} {year}.
+time: {time} {half}
+ahead year: one=za {0} godinu;few=za {0} godine;za {0} godina
+ahead day: one=za {0} dan;za {0} dana
+ahead hour: one=za {0} sat;few=za {0} sata;za {0} sati
+ahead minute: one=za {0} minutu;few=za {0} minute;za {0} minuta
+ahead second: one=za {0} sekundu;few=za {0} sekunde;za {0} sekundi
+passed year: one=prije {0} godinu;few=prije {0} godine;prije {0} godina
+passed day: one=prije {0} dan;prije {0} dana
+passed hour: one=prije {0} sat;few=prije {0} sata;prije {0} sati
+passed minute: one=prije {0} minutu;few=prije {0} minute;prije {0} minuta
+passed second: one=prije {0} sekundu;few=prije {0} sekunde;prije {0} sekundi
+number 0: nula, nule, nuli, nulu, nulom
+number 1: jedan, jedno, jedna, jednog, jedne, jednom, jednoj, jednu, jednim
+number 2: dva, dvije, dvaju, dviju, dvama, dvjema
+number 3: tri, triju, trima
+number 4: četiri, četiriju, četirima
+number 5: pet
+number 6: šest
+number 7: sedam
+number 8: osam
+number 9: devet
+number 10: deset
+number 11: jedanaest
+number 12: dvanaest
+number 13: trinaest
+number 14: četrnaest
+number 15: petnaest
+number 16: šesnaest
+number 17: sedamnaest
+number 18: osamnaest
+number 19: devetnaest
+number 20: dvadeset
+number 21: dvadeset i jedan
+number 22: dvadeset i dva
+number 23: dvadeset i tri
+number 24: dvadeset i četiri
+number 25: dvadeset i pet
+number 26: dvadeset i šest
+number 27: dvadeset i sedam
+number 28: dvadeset i osam
+number 29: dvadeset i devet
+number 30: trideset
+number 31: trideset i jedan
+number 32: trideset i dva
+number 33: trideset i tri
+number 34: trideset i četiri
+number 35: trideset i pet
+number 36: trideset i šest
+number 37: trideset i sedam
+number 38: trideset i osam
+number 39: trideset i devet
+number 40: četrdeset
+number 41: četrdeset i jedan
+number 42: četrdeset i dva
+number 43: četrdeset i tri
+number 44: četrdeset i četiri
+number 45: četrdeset i pet
+number 46: četrdeset i šest
+number 47: četrdeset i sedam
+number 48: četrdeset i osam
+number 49: četrdeset i devet
+number 50: pedeset
+number 51: pedeset i jedan
+number 52: pedeset i dva
+number 53: pedeset i tri
+number 54: pedeset i četiri
+number 55: pedeset i pet
+number 56: pedeset i šest
+number 57: pedeset i sedam
+number 58: pedeset i osam
+number 59: pedeset i devet
+number 60: šezdeset
+number 61: šezdeset i jedan
+number 62: šezdeset i dva
+number 63: šezdeset i tri
+number 64: šezdeset i četiri
+number 65: šezdeset i pet
+number 66: šezdeset i šest
+number 67: šezdeset i sedam
+number 68: šezdeset i osam
+number 69: šezdeset i devet
+number 70: sedamdeset
+number 71: sedamdeset i jedan
+number 72: sedamdeset i dva
+number 73: sedamdeset i tri
+number 74: sedamdeset i četiri
+number 75: sedamdeset i pet
+number 76: sedamdeset i šest
+number 77: sedamdeset i sedam
+number 78: sedamdeset i osam
+number 79: sedamdeset i devet
+number 80: osamdeset
+number 81: osamdeset i jedan
+number 82: osamdeset i dva
+number 83: osamdeset i tri
+number 84: osamdeset i četiri
+number 85: osamdeset i pet
+number 86: osamdeset i šest
+number 87: osamdeset i sedam
+number 88: osamdeset i osam
+number 89: osamdeset i devet
+number 90: devedeset
+number 91: devedeset i jedan
+number 92: devedeset i dva
+number 93: devedeset i tri
+number 94: devedeset i četiri
+number 95: devedeset i pet
+number 96: devedeset i šest
+number 97: devedeset i sedam
+number 98: devedeset i osam
+number 99: devedeset i devet
+number 100: sto
+number 200: dvjesto
+number 300: tristo
+number 400: četiristo
+number 500: petsto
+number 600: šeststo
+number 700: sedamsto
+number 800: osamsto
+number 900: devetsto

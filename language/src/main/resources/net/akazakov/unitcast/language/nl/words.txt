@@ -1,5 +1,5 @@
 # The Dutch words. The header of ../common/words.txt explains the lines.
-silent: aanstaande, komende, aankomende, korting, hoeveel is, hoeveel zijn, hoeveel, wat is, wat zijn, wat kost, hoe veel, reken om, omrekenen, omgerekend, omzetten, zet om, converteer, converteren, bereken, alstublieft, alsjeblieft, aub, de, het
+silent: aanstaande, komende, aankomende, hoeveel is, hoeveel zijn, hoeveel, wat is, wat zijn, wat kost, hoe veel, reken om, omrekenen, omgerekend, omzetten, zet om, converteer, converteren, bereken, alstublieft, alsjeblieft, aub, de, het
 # --- words of rules
 per: per, de, het, een, elke, elk, iedere, ieder, 't
 per-after: -
@@ -10,14 +10,14 @@ over: over, onder, door
 in: in, is, zijn, zit er in, zitten er in, zit in, zitten in, gaan er in, gaat er in, gaan in, is gelijk aan, staat gelijk aan
 to: naar, tot
 into: -
-of: van, van de, van het, van een
+of: van, van de, van het, van een, op
 of-after: -
 on: -
 off: korting op, korting van, korting over, korting op de, korting op het, afslag op
 percent-off: -
 off-after: korting
-off-before: korting van
-by: bij, op, x
+off-before: korting, korting van, afslag van
+by: bij, op
 choose: uit
 at: om, à, a, op, met, tegen, bij, met een snelheid van, bij een snelheid van
 at-after: -

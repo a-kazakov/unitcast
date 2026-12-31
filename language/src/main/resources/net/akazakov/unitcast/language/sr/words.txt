@@ -1,0 +1,295 @@
+# The Serbian words, in Cyrillic and in Latin letters. The header of ../common/words.txt explains the lines.
+silent: колико је, колико су, колико износи, колико кошта, колико, износи, претвори, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko
+# --- words of rules
+per: на, у, за, сваки, свака, има, има у, na, u, za, svaki, svaka, ima, ima u
+per-after: -
+how-many: колико, koliko, колико је, колико су, колико износи, колико кошта, koliko je, koliko su, koliko iznosi
+for: за, на, током, у трајању од, za, na, tokom, u trajanju od
+for-after: -
+over: током, tokom
+in: у, је, јесте, су, има, имају, износи, једнако, је једнако, има у, u, je, jeste, su, ima, imaju, iznosi, jednako, je jednako, ima u, je u, је у
+to: у, на, до, u, na, do
+into: -
+of: од, od
+of-after: -
+on: -
+off: попуста на, попуст на, попуста од, попуста за, попуст за, снижења на, снижење на, јефтиније од, popusta na, popust na, popusta od, popusta za, popust za, sniženja na, sniženje na, jeftinije od
+percent-off: на, na
+off-after: попуста, попуст, popusta, popust
+off-before: попуст, попуст од, popust, popust od
+by: пута, на, puta, na
+choose: -
+at: у, по, при, брзином, брзином од, при брзини, при брзини од, по цени, по цени од, по цијени, u, po, pri, brzinom, brzinom od, pri brzini, pri brzini od, po ceni, po ceni od, po cijeni
+at-after: -
+article: po, по
+each: сваки, свака, свако, svaki, svaka, svako
+percent: одсто, посто, процената, проценат, процента, проценти, од сто, постотака, odsto, posto, procenata, procenat, procenta, procenti, od sto, postotaka
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: више од, више него, više od, više nego
+less-than: мање од, мање него, manje od, manje nego
+modulo: модуло, мод, modulo, mod
+after: после, након, послије, posle, nakon, poslije
+before: пре, прије, pre, prije
+from: од, из, od, iz
+from-after: -
+ago: -
+ago-before: пре, прије, pre, prije
+ahead-before: за, кроз, za, kroz
+ahead-after: касније, kasnije
+between: између, između
+and: и, а, i, a
+until: до, do
+until-after: -
+base: основа, у основи, са основом, osnova, u osnovi, sa osnovom
+radix 16: хексадецимално, хексадецимални, хексадецимална, heksadecimalno, heksadecimalni, heksadecimalna
+radix 2: бинарно, бинарни, бинарна, binarno, binarni, binarna
+radix 8: октално, октални, октална, oktalno, oktalni, oktalna
+radix 10: децимално, децимални, децимална, декадни, decimalno, decimalni, decimalna, dekadni
+decimal-mark: запета, зарез, целих, цела, цело, zapeta, zarez, celih, cela, celo
+# --- dates and times
+ordinal: -ог, -и, -ти, ., -og, -i, -ti
+era: ., г, г., године, година, . године, . г., . год., g, g., godine, godina, . godine, . g., . god.
+now: сада, сад, колико је сати, време, тачно време, тренутно време, колико је сада сати, колико је сад сати, колико је сати сада, вријеме, тачно вријеме, sada, sad, koliko je sati, vreme, tačno vreme, trenutno vreme, koliko je sada sati, koliko je sad sati, koliko je sati sada, vrijeme, tačno vrijeme
+noon: подне, у подне, podne, u podne
+midnight: поноћ, у поноћ, поноћи, ponoć, u ponoć, ponoći
+before-noon: ујутру, ујутро, преподне, пре подне, пријеподне, прије подне, изјутра, ujutru, ujutro, prepodne, pre podne, prijepodne, prije podne, izjutra, јутрос, jutros
+after-noon: поподне, по подне, после подне, послеподне, увече, предвече, навечер, послијеподне, popodne, po podne, posle podne, poslepodne, uveče, predveče, navečer, poslijepodne, вечерас, večeras
+night: ноћу, у ноћи, noću, u noći, ноћас, noćas
+oclock: часова, часа, час, сати, сата, сат, h, časova, časa, čas, sati, sata, sat, ч, х
+oclock-before: у, u
+and-half: и по, ипо, и пол, i po, ipo, i pol
+past-oclock: минута, минут, минуте, мин, minuta, minut, minute, min
+half-past 12: пола један, пола 1, у пола један, у пола 1, pola jedan, pola 1, u pola jedan, u pola 1
+half-past 1: пола два, пола 2, у пола два, у пола 2, pola dva, pola 2, u pola dva, u pola 2
+half-past 2: пола три, пола 3, у пола три, у пола 3, pola tri, pola 3, u pola tri, u pola 3
+half-past 3: пола четири, пола 4, у пола четири, у пола 4, pola četiri, pola 4, u pola četiri, u pola 4
+half-past 4: пола пет, пола 5, у пола пет, у пола 5, pola pet, pola 5, u pola pet, u pola 5
+half-past 5: пола шест, пола 6, у пола шест, у пола 6, pola šest, pola 6, u pola šest, u pola 6
+half-past 6: пола седам, пола 7, у пола седам, у пола 7, pola sedam, pola 7, u pola sedam, u pola 7
+half-past 7: пола осам, пола 8, у пола осам, у пола 8, pola osam, pola 8, u pola osam, u pola 8
+half-past 8: пола девет, пола 9, у пола девет, у пола 9, pola devet, pola 9, u pola devet, u pola 9
+half-past 9: пола десет, пола 10, у пола десет, у пола 10, pola deset, pola 10, u pola deset, u pola 10
+half-past 10: пола једанаест, пола 11, у пола једанаест, у пола 11, pola jedanaest, pola 11, u pola jedanaest, u pola 11
+half-past 11: пола дванаест, пола 12, у пола дванаест, у пола 12, pola dvanaest, pola 12, u pola dvanaest, u pola 12
+zone-before: по, време у, вријеме у, po, vreme u, vrijeme u
+zone-after: времену, време, по времену, вријеме, vremenu, vreme, po vremenu, vrijeme
+weekday 1: понедељка, понедељком, понедјељак, понедјељка, ponedeljka, ponedeljkom, ponedjeljak, ponedjeljka
+weekday 2: уторка, уторком, utorka, utorkom
+weekday 3: среде, среду, средом, сриједа, сриједу, сриједе, srede, sredu, sredom, srijeda, srijedu, srijede
+weekday 4: четвртка, четвртком, četvrtka, četvrtkom
+weekday 5: петка, петком, petka, petkom
+weekday 6: суботе, суботу, суботом, subote, subotu, subotom
+weekday 7: недеље, недељу, недељом, недјеља, недјељу, недјеље, nedelje, nedelju, nedeljom, nedjelja, nedjelju, nedjelje
+month 1: јануара, januara
+month 2: фебруара, februara
+month 3: марта, marta
+month 4: априла, aprila
+month 5: маја, maja
+month 6: јуна, јуни, juna, juni
+month 7: јула, јули, jula, juli
+month 8: августа, аугуст, аугуста, avgusta, august, augusta
+month 9: септембра, septembra
+month 10: октобра, oktobra
+month 11: новембра, novembra
+month 12: децембра, decembra
+this: овај, ова, ову, ово, ове, овог, ovaj, ova, ovu, ovo, ove, ovog
+next: следећи, следећа, следећу, следеће, следећег, наредни, наредна, наредну, наредне, наредног, идући, идућа, идућу, идуће, идућег, сљедећи, сљедећа, сљедећу, сљедеће, сљедећег, sledeći, sledeća, sledeću, sledeće, sledećeg, naredni, naredna, narednu, naredne, narednog, idući, iduća, iduću, iduće, idućeg, sljedeći, sljedeća, sljedeću, sljedeće, sljedećeg
+last: прошли, прошла, прошлу, прошле, прошлог, протекли, протеклу, задњи, задњу, задња, prošli, prošla, prošlu, prošle, prošlog, protekli, proteklu, zadnji, zadnju, zadnja
+place-ending: у>, а>, ију>ио, ија>ио, у>о, а>о, ју>, ја>, и>а, е>а, ци>ка, зи>га, ој>а, цу>ац, ца>ац, дру>дар, дра>дар, шу>ш, u>, a>, iju>io, ija>io, u>o, a>o, ju>, ja>, i>a, e>a, ci>ka, zi>ga, oj>a, cu>ac, ca>ac, dru>dar, dra>dar, šu>š
+place Washington D.C.: Вашингтон, Vašington
+place Belgrade: Београд, Србија, Србији, београдском, српском, Beograd, Srbija, Srbiji, beogradskom, srpskom
+place Nis: Ниш, Niš
+place Novi Sad: Нови Сад, Новом Саду, Novi Sad, Novom Sadu
+place Kragujevac: Крагујевац, Kragujevac
+place Subotica: Суботица, Subotica
+place New York: Њујорк, њујоршком, Njujork, njujorškom
+place Tokyo: Токио, Јапан, токијском, јапанском, Tokio, Japan, tokijskom, japanskom
+place London, United Kingdom: Лондон, Енглеска, Енглеској, лондонском, London, Engleska, Engleskoj, londonskom
+place Berlin: Берлин, берлинском, немачком, Њемачкој, Berlin, berlinskom, nemačkom, Njemačkoj
+place Paris: париском, pariskom
+place Moscow: московском, moskovskom
+place Zagreb: Загреб, Хрватска, Хрватској, загребачком, Zagreb, Hrvatska, Hrvatskoj, zagrebačkom
+place Split: Сплит, Split
+place Los Angeles: Лос Анђелес, Лос Анђелесу, Los Anđeles, Los Anđelesu
+place Sarajevo: Сарајево, Босна, Босни, сарајевском, Sarajevo, Bosna, Bosni, sarajevskom
+place Mostar: Мостар, Mostar
+place Banja Luka: Бања Лука, Бањој Луци, Бањалука, Banja Luka, Banjoj Luci, Banjaluka
+place Ljubljana: Љубљана, Словенија, Ljubljana, Slovenija
+place Podgorica: Подгорица, Црна Гора, Црној Гори, Podgorica, Crna Gora, Crnoj Gori
+place Skopje: Скопље, Скопљу, Skoplje, Skoplju
+place Madrid: Мадрид, Madrid
+place Barcelona: Барселона, Barselona
+place Amsterdam: Амстердам, Amsterdam
+place Dublin: Даблин, Dablin
+place Frankfurt: Франкфурт, Frankfurt
+place Hamburg: Хамбург, Hamburg
+place Stuttgart: Штутгарт, Štutgart
+place Milan: Милано, Milano
+place Istanbul: Истанбул, Цариград, Istanbul, Carigrad
+place Dubai: Дубаи, Dubai
+place Sydney: Сиднеј, Sidnej
+place Toronto: Торонто, Toronto
+place Chicago: Чикаго, Čikago
+place San Francisco: Сан Франциско, San Francisko
+place Singapore: Сингапур, Singapur
+place Hong Kong: Хонг Конг, Hong Kong
+# --- arithmetic
+plus: плус, додај, и још, plus, dodaj, i još, увећано за, повећано за, uvećano za, povećano za
+minus: минус, уз попуст, уз попуст од, с попустом, с попустом од, са попустом, са попустом од, уз снижење од, умањено за, са, с, уз, minus, uz popust, uz popust od, s popustom, s popustom od, sa popustom, sa popustom od, uz sniženje od, umanjeno za, sa, s, uz, мање, manje
+times: пута, помножено са, помножено с, помножи са, помножи с, puta, pomnoženo sa, pomnoženo s, pomnoži sa, pomnoži s, puta po, пута по
+divided-by: подељено са, подељено с, подели са, подијељено са, подијељено с, подијели са, дељено са, дељено с, кроз, podeljeno sa, podeljeno s, podeli sa, podijeljeno sa, podijeljeno s, podijeli sa, deljeno sa, deljeno s, kroz
+to-the-power-of: на степен, на потенцију, na stepen, na potenciju
+exponent-after 2: на квадрат, на други, на другу, квадратни, квадратних, квадратна, na kvadrat, na drugi, na drugu, kvadratni, kvadratnih, kvadratna, na drugi stepen, на други степен, na drugu potenciju, на другу потенцију
+exponent-after 3: на куб, на трећи, на трећу, кубни, кубних, кубна, na kub, na treći, na treću, kubni, kubnih, kubna, na treći stepen, на трећи степен, na treću potenciju, на трећу потенцију
+exponent-before 2: квадратни, квадратна, квадратних, квадратне, квадратног, квадратном, квадратним, кв., кв, kvadratni, kvadratna, kvadratnih, kvadratne, kvadratnog, kvadratnom, kvadratnim, kv., kv
+exponent-before 3: кубни, кубна, кубних, кубне, кубног, кубном, кубним, куб., куб, kubni, kubna, kubnih, kubne, kubnog, kubnom, kubnim, kub., kub
+dozen: туце, туцета, туцет, tuce, tuceta, tucet
+part 2: пола, пол, половина, половине, половину, половини, половица, pola, pol, polovina, polovine, polovinu, polovini, polovica
+part 3: трећина, трећине, трећину, трећини, trećina, trećine, trećinu, trećini
+part 4: четвртина, четвртине, четвртину, четврт, četvrtina, četvrtine, četvrtinu, četvrt
+letters-alone 3: к, k
+letters 6: мил., мил, M, мио, mil., mil, mio
+letters 9: млрд, млрд., mlrd, mlrd.
+letters 12: -
+number 0: нула, nula
+number 1: један, једна, једно, једног, једне, једну, jedan, jedna, jedno, jednog, jedne, jednu
+number 2: два, две, двије, dva, dve, dvije
+number 3: три, tri
+number 4: четири, četiri
+number 5: пет, pet
+number 6: шест, šest
+number 7: седам, sedam
+number 8: осам, osam
+number 9: девет, devet
+number 10: десет, deset
+number 11: једанаест, jedanaest
+number 12: дванаест, dvanaest
+number 13: тринаест, trinaest
+number 14: четрнаест, četrnaest
+number 15: петнаест, petnaest
+number 16: шеснаест, šesnaest
+number 17: седамнаест, sedamnaest
+number 18: осамнаест, osamnaest
+number 19: деветнаест, devetnaest
+number 20: двадесет, dvadeset
+number 21: двадесет и један, двадесет и једна, двадесет и једно, dvadeset i jedan, dvadeset i jedna, dvadeset i jedno
+number 22: двадесет и два, двадесет и две, двадесет и двије, dvadeset i dva, dvadeset i dve, dvadeset i dvije
+number 23: двадесет и три, dvadeset i tri
+number 24: двадесет и четири, dvadeset i četiri
+number 25: двадесет и пет, dvadeset i pet
+number 26: двадесет и шест, dvadeset i šest
+number 27: двадесет и седам, dvadeset i sedam
+number 28: двадесет и осам, dvadeset i osam
+number 29: двадесет и девет, dvadeset i devet
+number 30: тридесет, trideset
+number 31: тридесет и један, тридесет и једна, тридесет и једно, trideset i jedan, trideset i jedna, trideset i jedno
+number 32: тридесет и два, тридесет и две, тридесет и двије, trideset i dva, trideset i dve, trideset i dvije
+number 33: тридесет и три, trideset i tri
+number 34: тридесет и четири, trideset i četiri
+number 35: тридесет и пет, trideset i pet
+number 36: тридесет и шест, trideset i šest
+number 37: тридесет и седам, trideset i sedam
+number 38: тридесет и осам, trideset i osam
+number 39: тридесет и девет, trideset i devet
+number 40: четрдесет, četrdeset
+number 41: четрдесет и један, четрдесет и једна, четрдесет и једно, četrdeset i jedan, četrdeset i jedna, četrdeset i jedno
+number 42: четрдесет и два, четрдесет и две, четрдесет и двије, četrdeset i dva, četrdeset i dve, četrdeset i dvije
+number 43: четрдесет и три, četrdeset i tri
+number 44: четрдесет и четири, četrdeset i četiri
+number 45: четрдесет и пет, četrdeset i pet
+number 46: четрдесет и шест, četrdeset i šest
+number 47: четрдесет и седам, četrdeset i sedam
+number 48: четрдесет и осам, četrdeset i osam
+number 49: четрдесет и девет, četrdeset i devet
+number 50: педесет, pedeset
+number 51: педесет и један, педесет и једна, педесет и једно, pedeset i jedan, pedeset i jedna, pedeset i jedno
+number 52: педесет и два, педесет и две, педесет и двије, pedeset i dva, pedeset i dve, pedeset i dvije
+number 53: педесет и три, pedeset i tri
+number 54: педесет и четири, pedeset i četiri
+number 55: педесет и пет, pedeset i pet
+number 56: педесет и шест, pedeset i šest
+number 57: педесет и седам, pedeset i sedam
+number 58: педесет и осам, pedeset i osam
+number 59: педесет и девет, pedeset i devet
+number 60: шездесет, šezdeset
+number 61: шездесет и један, шездесет и једна, шездесет и једно, šezdeset i jedan, šezdeset i jedna, šezdeset i jedno
+number 62: шездесет и два, шездесет и две, шездесет и двије, šezdeset i dva, šezdeset i dve, šezdeset i dvije
+number 63: шездесет и три, šezdeset i tri
+number 64: шездесет и четири, šezdeset i četiri
+number 65: шездесет и пет, šezdeset i pet
+number 66: шездесет и шест, šezdeset i šest
+number 67: шездесет и седам, šezdeset i sedam
+number 68: шездесет и осам, šezdeset i osam
+number 69: шездесет и девет, šezdeset i devet
+number 70: седамдесет, sedamdeset
+number 71: седамдесет и један, седамдесет и једна, седамдесет и једно, sedamdeset i jedan, sedamdeset i jedna, sedamdeset i jedno
+number 72: седамдесет и два, седамдесет и две, седамдесет и двије, sedamdeset i dva, sedamdeset i dve, sedamdeset i dvije
+number 73: седамдесет и три, sedamdeset i tri
+number 74: седамдесет и четири, sedamdeset i četiri
+number 75: седамдесет и пет, sedamdeset i pet
+number 76: седамдесет и шест, sedamdeset i šest
+number 77: седамдесет и седам, sedamdeset i sedam
+number 78: седамдесет и осам, sedamdeset i osam
+number 79: седамдесет и девет, sedamdeset i devet
+number 80: осамдесет, osamdeset
+number 81: осамдесет и један, осамдесет и једна, осамдесет и једно, osamdeset i jedan, osamdeset i jedna, osamdeset i jedno
+number 82: осамдесет и два, осамдесет и две, осамдесет и двије, osamdeset i dva, osamdeset i dve, osamdeset i dvije
+number 83: осамдесет и три, osamdeset i tri
+number 84: осамдесет и четири, osamdeset i četiri
+number 85: осамдесет и пет, osamdeset i pet
+number 86: осамдесет и шест, osamdeset i šest
+number 87: осамдесет и седам, osamdeset i sedam
+number 88: осамдесет и осам, osamdeset i osam
+number 89: осамдесет и девет, osamdeset i devet
+number 90: деведесет, devedeset
+number 91: деведесет и један, деведесет и једна, деведесет и једно, devedeset i jedan, devedeset i jedna, devedeset i jedno
+number 92: деведесет и два, деведесет и две, деведесет и двије, devedeset i dva, devedeset i dve, devedeset i dvije
+number 93: деведесет и три, devedeset i tri
+number 94: деведесет и четири, devedeset i četiri
+number 95: деведесет и пет, devedeset i pet
+number 96: деведесет и шест, devedeset i šest
+number 97: деведесет и седам, devedeset i sedam
+number 98: деведесет и осам, devedeset i osam
+number 99: деведесет и девет, devedeset i devet
+number 1.5: један и по, један ипо, један и пол, једна и по, једна ипо, једна и пол, једно и по, једно ипо, једно и пол, једног и по, једног ипо, једног и пол, једне и по, једне ипо, једне и пол, једну и по, једну ипо, једну и пол, jedan i po, jedan ipo, jedan i pol, jedna i po, jedna ipo, jedna i pol, jedno i po, jedno ipo, jedno i pol, jednog i po, jednog ipo, jednog i pol, jedne i po, jedne ipo, jedne i pol, jednu i po, jednu ipo, jednu i pol
+number 2.5: два и по, два ипо, два и пол, две и по, две ипо, две и пол, двије и по, двије ипо, двије и пол, dva i po, dva ipo, dva i pol, dve i po, dve ipo, dve i pol, dvije i po, dvije ipo, dvije i pol
+number 3.5: три и по, три ипо, три и пол, tri i po, tri ipo, tri i pol
+number 4.5: четири и по, четири ипо, четири и пол, četiri i po, četiri ipo, četiri i pol
+number 5.5: пет и по, пет ипо, пет и пол, pet i po, pet ipo, pet i pol
+number 6.5: шест и по, шест ипо, шест и пол, šest i po, šest ipo, šest i pol
+number 7.5: седам и по, седам ипо, седам и пол, sedam i po, sedam ipo, sedam i pol
+number 8.5: осам и по, осам ипо, осам и пол, osam i po, osam ipo, osam i pol
+number 9.5: девет и по, девет ипо, девет и пол, devet i po, devet ipo, devet i pol
+number 10.5: десет и по, десет ипо, десет и пол, deset i po, deset ipo, deset i pol
+number 100: сто, стотину, стотина, стотине, и сто, sto, stotinu, stotina, stotine, i sto
+number 200: двеста, двесто, две стотине, двјеста, двјесто, двије стотине, и двеста, и двесто, и две стотине, dvesta, dvesto, dve stotine, dvjesta, dvjesto, dvije stotine, i dvesta, i dvesto, i dve stotine
+number 300: триста, тристо, три стотине, и триста, и тристо, trista, tristo, tri stotine, i trista, i tristo
+number 400: четиристо, четири стотине, и четиристо, četiristo, četiri stotine, i četiristo
+number 500: петсто, пет стотина, и петсто, petsto, pet stotina, i petsto
+number 600: шестсто, шесто, шест стотина, и шестсто, и шесто, šeststo, šesto, šest stotina, i šeststo, i šesto
+number 700: седамсто, седам стотина, и седамсто, sedamsto, sedam stotina, i sedamsto
+number 800: осамсто, осам стотина, и осамсто, osamsto, osam stotina, i osamsto
+number 900: деветсто, девет стотина, и деветсто, devetsto, devet stotina, i devetsto
+number 1000: хиљада, хиљаде, хиљаду, хиљадама, хиљ., хиљ, тисућа, тисуће, тисућу, hiljada, hiljade, hiljadu, hiljadama, hilj., hilj, tisuća, tisuće, tisuću
+number 1000000: милион, милиона, милиони, мил., милијун, милијуна, milion, miliona, milioni, mil., milijun, milijuna
+number 1000000000: милијарда, милијарде, милијарди, милијарду, млрд., млрд, milijarda, milijarde, milijardi, milijardu, mlrd., mlrd
+number 1000000000000: билион, билиона, билиони, bilion, biliona, bilioni
+# --- functions; the international names are always known
+function sqrt: корен из, квадратни корен из, квадратни корен од, корен од, други корен из, квадратни корен, корен, коријен из, квадратни коријен из, коријен, koren iz, kvadratni koren iz, kvadratni koren od, koren od, drugi koren iz, kvadratni koren, koren, korijen iz, kvadratni korijen iz, korijen
+function cbrt: кубни корен из, трећи корен из, кубни корен од, трећи корен од, кубни корен, трећи корен, кубни коријен из, трећи коријен из, kubni koren iz, treći koren iz, kubni koren od, treći koren od, kubni koren, treći koren, kubni korijen iz, treći korijen iz
+function sin: синус од, синус, sinus od, sinus
+function cos: косинус од, косинус, kosinus od, kosinus
+function tan: тангенс од, тангенс, tangens od, tangens
+function ln: природни логаритам од, природни логаритам, prirodni logaritam od, prirodni logaritam
+function log: логаритам од, логаритам, декадни логаритам, logaritam od, logaritam, dekadni logaritam
+function abs: апсолутна вредност од, апсолутна вредност, апсолутна вриједност, apsolutna vrednost od, apsolutna vrednost, apsolutna vrijednost
+function average: просек од, просек, аритметичка средина од, аритметичка средина, просјек, prosek od, prosek, aritmetička sredina od, aritmetička sredina, prosjek
+function sum: збир од, збир, сума, zbir od, zbir, suma
+function min: минимум од, минимум, најмањи од, minimum od, minimum, najmanji od
+function max: максимум од, максимум, највећи од, maksimum od, maksimum, najveći od
+function factorial: факторијел од, faktorijel od
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: факторијел, faktorijel

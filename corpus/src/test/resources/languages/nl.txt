@@ -29,6 +29,7 @@ anderhalf miljoen euro in dollars | 1.500.000 EUR → USD
 20% van 500 | 20% × 500
 20% korting op 80 euro | 80 EUR − 20% × 80 EUR
 80 euro met 20% korting | 80 EUR − 20% × 80 EUR
+80 euro min 20% korting | 80 EUR − 20% × 80 EUR
 80 euro plus 21% | 80 EUR + 21% × 80 EUR
 100 km per uur in m/s | 100 kilometers/hour → meters/second
 5 euro de kilo | 5 EUR/kilogram
@@ -39,7 +40,7 @@ anderhalf miljoen euro in dollars | 1.500.000 EUR → USD
 tweeënhalf uur in minuten | 2,5 hours → minutes
 1 uur 30 min in minuten | 1 hour + 30 minutes → minutes
 een half uur in seconden | (1 ÷ 2) hours → seconds
-drie kwartier in minuten | 0,75 hours → minutes
+drie kwartier in minuten | 45 minutes → minutes
 15:00 Tokio | December 31, 2026, 15:00 Tokyo
 15:00 Nederlandse tijd in New York | December 30, 2026, 15:00 Amsterdam → New York
 3 uur 's middags | December 30, 2026, 15:00 Luxembourg
@@ -72,6 +73,7 @@ sinus van 30 graden | sin(30 degrees)
 half drie | December 30, 2026, 2:30 Luxembourg
 morgen om 15.30 | December 31, 2026, 15:30 Luxembourg
 3 x 20 euro | 3 × 20 EUR
+80 € met 20% korting | 80 EUR − 20% × 80 EUR
 15 uur in Seattle hoe laat in Londen | December 30, 2026, 15:00 Seattle → London, United Kingdom
 15-1-2026 | January 15, 2026
 1-5-2026 | May 1, 2026
@@ -84,5 +86,8 @@ twee miljoen en een half euro in dollars | (2.000.000 + 1.000.000 ÷ 2) EUR → 
 hoeveel gram in een pond | 1 pound → grams
 hoeveel cm is een inch | 1 inch → centimeters
 hoeveel gram is het kilo | 1 kilogram → grams
+korting 20% op 80 | 80 − 20% × 80
+korting van 20% op 80 | 80 − 20% × 80
+80 met 20% korting | 80 − 20% × 80
 6 are in vierkante meter | 6 square decameters → meters^2
 10 $AU | 10 AUD

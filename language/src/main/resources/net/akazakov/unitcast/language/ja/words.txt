@@ -1,6 +1,6 @@
 # The Japanese words. The header of ../common/words.txt explains the lines.
 moment: {date} {time}
-silent: まで, 杯, 杯は, を, は, に, へ, で, が, の, と, も, 何, いくら, いくつ, どのくらい, どれくらい, なん, ですか, でしょうか, です, だと, なら, 換算, 変換, 換算すると, に変換, に換算, にすると, って, とは, 約, 走って, 走ると
+silent: まで, 杯, 杯は, を, は, に, へ, で, が, の, と, も, 何, いくら, いくつ, どのくらい, どれくらい, なん, ですか, でしょうか, です, だと, なら, 換算, 変換, 換算すると, に変換, に換算, にすると, って, とは, 約, 走って, 走ると, の間, 間, の間は
 # --- words of rules
 per: 毎
 per-after: 当たり, あたり, につき, 当り
@@ -59,6 +59,7 @@ before-noon: 朝, 朝の, 午前の
 after-noon: 夕方, 午後の, 夕方の
 night: 夜, 夜の, 深夜
 oclock: 時
+in-unit: 秒に, 秒で, は何秒, 分に, 分で, は何分, 時間に, 時間で, は何時間, 何時間
 oclock-before: -
 and-half: 半
 past-oclock: 分

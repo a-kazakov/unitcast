@@ -1,0 +1,334 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|exa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekto|
+^deca|deka|
+^deci|deci|
+^centi|centi|
+^milli|milli|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|yokto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|exbi|
+meter|meter||+meters
+mile|mile||
+yard|yard||
+foot|fot|fot|
+inch|tum|tum|
+furlong|one=engelsk plogfårelängd;engelska plogfårelängder|en.pfrld|en.pfrld,eng. plogfårelgd
+fathom|one=famn;famnar|one=famn;famnar|
+nautical-mile|one=nautisk mil;nautiska mil|naut. mil|naut. mil
+light-year|ljusår|ljusår|
+astronomical-unit|one=astronomisk enhet;astronomiska enheter|AE|AE
+parsec|parsec|parsec|
+chain|chain|chain|
+rod|rod|rod|
+gram|gram||+grams
+ounce|uns|uns|
+pound|pund|pund|
+stone|one=engelsk sten;engelska stenar|eng. sten|eng. sten
+tonne|ton||tons
+short-ton|one=engelskt kort ton;engelska korta ton|eng. k. ton|eng. k. ton
+troy-ounce|troy uns|ozt|ozt
+carat|karat||karats
+grain|one=grain;alone=grain;grains|grain|
+slug|slug|slug|
+solar-mass|one=solmassa;solmassor||
+liter|liter|l|+liters,l
+cup|one=kopp;koppar|one=kopp;koppar|
+gallon|gallon||
+imperial-gallon|alone=Br. gallon;br. gallon|br. gal|br. gal,Br. gal
+fluid-ounce|one=fluid ounce;alone=flytande uns;fluid ounces||
+pint|pint||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|quart|quart|
+tablespoon|one=matsked;matskedar|msk|msk
+teaspoon|one=tesked;teskedar|tsk|tsk
+bushel|one=skäppa;skäppor|one=skäppa;skäppor|
+oil-barrel|fat|fat|
+acre-foot|one=engelskt tunnland gånger fot;engelska tunnland gånger fot|eng. t:d·fot|eng. t:d·fot,eng. t:land·fot
+acre|one=engelskt tunnland;engelska tunnland|ac|ac,eng. tunnland
+hectare|hektar||hektars
+dunam|dunam|dunam|
+second|one=sekund;sekunder||+sekunds,+sekunders,+sek
+minute|one=minut;minuter||minuts,minuters
+hour|one=timme;timmar|tim|timmes,timmars,tim
+day|dygn|d|dygns,d
+week|one=vecka;veckor|v|veckas,veckors,v,vkr
+fortnight|alone=fortnight;fw|fw|
+month|one=månad;månader|mån|månads,månaders,mån
+year|år|år|års
+decade|one=årtionde;årtionden|årt|årtiondes,årtiondens,årt
+century|one=århundrade;århundraden|årh|+århundrades,+århundradens,årh
+celsius|one=grad Celsius;grader Celsius||
+fahrenheit|one=grad Fahrenheit;grader Fahrenheit||
+kelvin|kelvin||+kelvins
+rankine|°R||
+knot|knop|knop|
+light-speed|ljus|ljus|
+standard-gravity|g-kraft|G|g-krafts,g-krafters,G
+newton|newton||+newtons
+pound-force|one=pound of force;pounds of force||pound-force
+kilogram-force|one=kilogramkraft;alone=kilogramkraft;kilogramkrafter||
+poundal|pdl||
+dyne|dyn||
+newton-meter|newton-meter|Nm|newton-meters,Nm
+pound-foot|one=pound-force-foot;pound-force-feet|lbf⋅ft|lbf⋅ft
+joule|joule||+joules
+calorie|one=kalori;kalorier||kaloris,kaloriers
+kilocalorie|one=kilokalori;kilokalorier||kilokaloris,kilokaloriers
+electronvolt|elektronvolt||
+btu|one=British thermal unit;British thermal units|Btu|Btu
+therm|one=am. therm;alone=am. therm;am. therms|one=am. therm;am. therms|
+watt|watt||+watts
+horsepower|one=hästkraft;hästkrafter|hk|hk
+pascal|pascal||+pascals
+bar|bar||+bars
+atmosphere|one=atmosfär;atmosfärer||atmosfärs
+millimeter-mercury|millimeter kvicksilver|mm Hg|millimeter kvicksilvers,mm Hg
+inch-mercury|tum kvicksilver|tum Hg|tum Hg
+byte|byte||bytes
+bit|bit|b|bits,b
+hertz|hertz||
+revolution|varv|varv|varvs
+radian|one=radian;radianer||+radians,+radianers
+degree|one=grad;grader||grads,graders
+arcminute|one=bågminut;bågminuter|′|bågminuts,bågminuters,′
+arcsecond|one=bågsekund;bågsekunder|″|+bågsekunds,+bågsekunders,″
+ampere|ampere||+amperes
+volt|volt||+volts
+ohm|ohm||+ohms
+farad|farad||
+coulomb|coulomb||
+sievert|sievert||
+gray|gray||
+becquerel|becquerel||
+lumen|lumen||+lumens
+candela|candela||+candelas
+lux|lux|lux|
+liter-per-100-km|liter per 100 kilometer|l/100 km|liter per 100 kilometers,l/100 km
+kilowatt-hour-per-100-km|kWh/100 km||
+item|objekt|objekt|objekts
+kilowatt-hour|one=kilowattimme;kilowattimmar|kWh|kilowattimmes,kilowattimmars,kWh
+>kilometer^2|kvadratkilometer,kvadratkilometers,km²
+>meter^2|kvadratmeter,kvadratmeters,m²
+>centimeter^2|kvadratcentimeter,kvadratcentimeters,cm²
+>mile^2|kvadratmile,kv.mile
+>yard^2|kvadratyard,yd²,yard²
+>foot^2|kvadratfot,kv.fot
+>inch^2|kvadrattum,tum²
+>kilometer^3|kubikkilometer,kubikkilometers,km³
+>meter^3|kubikmeter,kubikmeters,m³
+>centimeter^3|kubikcentimeter,kubikcentimeters,cm³
+>mile^3|kubikmile,mi³
+>yard^3|kubikyard,yd³,yard³
+>foot^3|kubikfot,fot³
+>inch^3|kubiktum,tum³
+>kilometer/hour|kilometer per timme,kilometer per timmes,=km/h
+>meter/second|meter per sekund,meter per sekunds,m/s
+>mile/hour|mile per timme,=mi/h,mile/timme
+>meter/second^2|meter per kvadratsekund,meter per kvadratsekunds,=m/s²
+>mile/gallon|mile per gallon,miles per gallon,=mpg
+>mile/imperial-gallon|UK mil/gn,UK mpg,=mpg UK
+>liter/kilometer|liter per kilometer,liter per kilometers,l/km,liter/km
+>pound-force/inch^2|pund per kvadrattum,=psi
+=USD||amerikansk dollar,amerikanska dollar,dollar
+=EUR||euro
+=JPY||japansk yen,japanska yen,yen
+=GBP||brittiskt pund,brittiska pund,pund
+=CNY||kinesisk yuan,kinesiska yuan,yuan
+=CHF||schweizisk franc,schweiziska franc,franc
+=AUD||australisk dollar,australiska dollar,dollar
+=CAD||kanadensisk dollar,kanadensiska dollar,dollar
+=HKD||Hongkongdollar
+=SGD||singaporiansk dollar,singaporianska dollar,dollar
+=INR||indisk rupie,indiska rupier,rupie,rupier
+=KRW||sydkoreansk won,sydkoreanska won,won
+=SEK||svensk krona,svenska kronor,krona,kronor
+=NZD||nyzeeländsk dollar,nyzeeländska dollar,dollar
+=MXN||mexikansk peso,mexikanska pesos,peso,pesos
+=NOK||norsk krona,norska kronor,krona,kronor
+=TWD||taiwanesisk dollar,taiwanesiska dollar,dollar
+=BRL||brasiliansk real,brasilianska real,real
+=ZAR||sydafrikansk rand,sydafrikanska rand,rand
+=PLN||polsk zloty,polska zloty,zloty
+=DKK||dansk krona,danska kronor,krona,kronor
+=IDR||indonesisk rupie,indonesiska rupier,rupie,rupier
+=TRY||turkisk lira,turkiska lira,lira
+=THB||thailändsk baht,thailändska baht,baht
+=ILS||israelisk ny shekel,israeliska nya shekel,shekel
+=HUF||ungersk forint,ungerska forinter,forint,forinter
+=CZK||tjeckisk koruna,tjeckiska koruna,koruna
+=CLP||chilensk peso,chilenska pesos,peso,pesos
+=PHP||filippinsk peso,filippinska pesos,peso,pesos
+=COP||colombiansk peso,colombianska pesos,peso,pesos
+=MYR||malaysisk ringgit,malaysiska ringgiter,ringgit,ringgiter
+=AED||emiratisk dirham,dirham
+=SAR||saudisk riyal,saudiska riyal,riyal
+=RON||rumänsk leu,rumänska lei,leu,lei
+=PEN||peruansk sol,peruanska sol,sol
+=BGN||bulgarisk lev,bulgariska leva,lev,leva
+=RUB||rysk rubel,ryska rubel,rubel
+=ARS||argentinsk peso,argentinska pesos,peso,pesos
+=BHD||bahrainsk dinar,bahrainska dinarer,dinar,dinarer
+=PKR||pakistansk rupie,pakistanska rupier,rupie,rupier
+=NGN||nigeriansk naira,nigerianska naira,naira
+=BDT||bangladeshisk taka,bangladeshiska taka,taka
+=XOF||västafrikansk franc,västafrikanska franc,franc
+=ETB||etiopisk birr,etiopiska birr,birr
+=CDF||kongolesisk franc,kongolesiska franc,franc
+=EGP|EG£|egyptiskt pund,egyptiska pund,pund
+=VND||vietnamesisk dong,vietnamesiska dong,dong
+=IRR||iransk rial,iranska rial,rial
+=TZS||tanzanisk shilling,tanzaniska shilling,shilling
+=XAF||centralafrikansk franc,centralafrikanska franc,franc
+=KES||kenyansk shilling,kenyanska shilling,shilling
+=MMK||myanmarisk kyat,myanmariska kyat,kyat
+=SDG||sudanesiskt pund,sudanesiska pund,pund
+=UGX||ugandisk shilling,ugandiska shilling,shilling
+=DZD||algerisk dinar,algeriska dinarer,dinar,dinarer
+=IQD||irakisk dinar,irakiska dinarer,dinar,dinarer
+=AFN||afghansk afghani,afghanska afghani,afghani
+=MAD||marockansk dirham,marockanska dirhamer,dirham,dirhamer
+=AOA||angolansk kwanza,angolanska kwanza,kwanza
+=UZS||uzbekisk sum,uzbekiska sum,sum
+=UAH||ukrainsk hryvnia,ukrainska hryvnia,hryvnia
+=GHS||ghanansk cedi,ghananska cedi,cedi
+=MZN||moçambikisk metical,moçambikiska metical,metical
+=YER||jemenitisk rial,jemenitiska rial,rial
+=VES||venezuelansk bolívar,venezuelanska bolívar,bolívar
+=NPR||nepalesisk rupie,nepalesiska rupier,rupie,rupier
+=MGA||madagaskisk ariary,madagaskiska ariary,ariary
+=KPW||nordkoreansk won,nordkoreanska won,won
+=SYP||syriskt pund,syriska pund,pund
+=LKR||srilankesisk rupie,srilankesiska rupier,rupie,rupier
+=MWK||malawisk kwacha,malawiska kwacha,kwacha
+=ZMW||zambisk kwacha,zambiska kwacha,kwacha
+=KZT||kazakisk tenge,kazakiska tenge,tenge
+=GTQ||guatemalansk quetzal,guatemalanska quetzal,quetzal
+=ZWG||zimbabwiskt guld
+=KHR||kambodjansk riel,kambodjanska riel,riel
+=JOD||jordansk dinar,jordanska dinarer,dinar,dinarer
+=GNF||guineansk franc,guineanska franc,franc
+=RWF||rwandisk franc,rwandiska franc,franc
+=BIF||burundisk franc,burundiska franc,franc
+=SOS||somalisk shilling,somaliska shilling,shilling
+=SSP||sydsudanesiskt pund,sydsudanesiska pund,pund
+=BOB||boliviansk boliviano,bolivianska bolivianos,boliviano,bolivianos
+=TND||tunisisk dinar,tunisiska dinarer,dinar,dinarer
+=HTG||haitisk gourde,haitiska gourder,gourde,gourder
+=CUP||kubansk peso,kubanska pesos,peso,pesos
+=DOP||dominikansk peso,dominikanska pesos,peso,pesos
+=AZN||azerbajdzjansk manat,azerbajdzjanska manat,manat
+=TJS||tadzjikisk somoni,tadzjikiska somoni,somoni
+=PGK||papuansk kina,papuanska kinor,kina,kinor
+=HNL||honduransk lempira,honduranska lempira,lempira
+=BYN||belarusisk rubel,belarusiska rubel,rubel
+=SLE||sierraleonsk leone,sierraleonska leoner,leone,leoner
+=LAK||laotisk kip,laotiska kip,kip
+=PYG||paraguayansk guarani,paraguayska guarani,guarani
+=LYD||libysk dinar,libyska dinarer,dinar,dinarer
+=NIO||nicaraguansk córdoba,nicaraguanska córdobas,córdoba,córdobas
+=RSD||serbisk dinar,serbiska dinarer,dinar,dinarer
+=ERN||eritreansk nakfa,eritreanska nakfa,nakfa
+=KGS||kirgizisk som,kirgiziska somer,som,somer
+=TMT||turkmenistansk manat,turkmenistanska manat,manat
+=LRD||liberiansk dollar,liberianska dollar,dollar
+=LBP||libanesiskt pund,libanesiska pund,pund
+=CRC||costarikansk colón,costarikanska colón,colón
+=GEL||georgisk lari,georgiska lari,lari
+=PAB||panamansk balboa,panamanska balboa,balboa
+=MRU||mauretansk ouguiya,mauretanska ouguiya,ouguiya
+=OMR||omansk rial,omanska rial,rial
+=MDL||moldavisk leu,moldaviska lei,leu,lei
+=UYU||uruguayansk peso,uruguayanska pesos,peso,pesos
+=MNT||mongolisk tögrög,mongoliska tögrög,tögrög
+=KWD||kuwaitisk dinar,kuwaitiska dinarer,dinar,dinarer
+=ALL||albansk lek,albanska leke,lek,leke
+=AMD||armenisk dram,armeniska dram,dram
+=JMD||jamaicansk dollar,jamaicanska dollar,dollar
+=NAD||namibisk dollar,namibiska dollar,dollar
+=QAR||qatarisk rial,qatariska rial,rial
+=GMD||gambisk dalasi,gambiska dalasi,dalasi
+=BWP||botswansk pula,botswanska pula,pula
+=LSL||lesothisk loti,lesothiska lotier,loti,lotier
+=MKD||makedonisk denar,makedoniska denarer,denar,denarer
+=TTD||Trinidaddollar
+=MUR||mauritisk rupie,mauritiska rupier,rupie,rupier
+=SZL||swaziländsk lilangeni,swaziländska lilangeni,lilangeni
+=DJF||djiboutisk franc,djiboutiska franc,franc
+=FJD||Fijidollar
+=KMF||komorisk franc,komoriska franc,franc
+=BTN||bhutanesisk ngultrum,bhutanesiska ngultrum,ngultrum
+=GYD||Guyanadollar
+=SBD||Salomondollar
+=SRD||surinamesisk dollar,surinamesiska dollar,dollar
+=MOP||makanesisk pataca,makanesiska pataca,pataca
+=XCD||östkaribisk dollar,östkaribiska dollar,dollar
+=XPF||CFP-franc,franc
+=CVE||kapverdisk escudo,kapverdiska escudos,escudo,escudos
+=BND||bruneisk dollar,bruneiska dollar,dollar
+=BZD||belizisk dollar,beliziska dollar,dollar
+=BSD||bahamansk dollar,bahamanska dollar,dollar
+=MVR||maldivisk rufiyaa,maldiviska rufiyer,rufiyaa,rufiyer
+=ISK||isländsk krona,isländska kronor,krona,kronor
+=VUV||vanuatisk vatu,vanuatiska vatu,vatu
+=BBD||barbadisk dollar,barbadiska dollar,dollar
+=STN||saotomeansk dobra,saotomeanska dobra,dobra
+=WST||västsamoansk tala,västsamoanska tala,tala
+=XCG||karibisk gulden,gulden
+=AWG||arubansk florin,arubanska floriner,florin,floriner
+=TOP||tongansk paʻanga,tonganska paʻanga,paʻanga
+=SCR||seychellisk rupie,seychelliska rupier,rupie,rupier
+=BMD||bermudisk dollar,bermudiska dollar,dollar
+=KYD||caymansk dollar,caymanska dollar,dollar
+=GIP||gibraltiskt pund,gibraltiska pund,pund
+=SHP||sankthelenskt pund,sankthelenska pund,pund
+=FKP||Falklandspund
+=ANG||antillergulden
+=ATS||österrikisk schilling,österrikiska schilling,schilling
+=BEF||belgisk franc,belgiska franc,franc
+=CYP||cypriotiskt pund,cypriotiska pund,pund
+=DEM||tysk mark,tyska mark,mark
+=EEK||estnisk krona,estniska kronor,krona,kronor
+=ESP||spansk peseta,spanska pesetas,peseta,pesetas
+=FIM||finsk mark,finska mark,mark
+=FRF||fransk franc,franska franc,franc
+=GRD||grekisk drachma,grekiska drachmer,drachma,drachmer
+=HRK||kroatisk kuna,kroatiska kunor,kuna,kunor
+=IEP|IE£|irländskt pund,irländska pund,pund
+=ITL||italiensk lire,italienska lire,lire
+=LTL||litauisk litas,litauiska litai,litas,litai
+=LUF||luxemburgsk franc,luxemburgska franc,franc
+=LVL||lettisk lats,lettiska lati,lats,lati
+=MGF||madagaskisk franc,madagaskiska franc,franc
+=MTL||maltesisk lire,maltesiska lire,lire
+=MXV||mexikansk unidad de inversion,mexikanska unidad de inversion,inversion
+=MZM||gammal moçambikisk metical,gammla moçambikiska metical,metical
+=NLG||nederländsk gulden,nederländska gulden,gulden
+=PTE||portugisisk escudo,portugisiska escudos,escudo,escudos
+=SIT||slovensk tolar,slovenska tolar,tolar
+=SKK||slovakisk koruna,slovakisk krona,slovakiska korunor,koruna,krona,korunor
+=SRG||surinamesisk gulden,surinamesiska gulden,gulden
+=SVC||salvadoransk colón,salvadoranska colón,colón
+=XAG||silver,uns silver,silveruns
+=XAU||guld,uns guld,gulduns
+=XDR||IMF särskild dragningsrätt,IMF särskilda dragningsrätter,dragningsrätt,dragningsrätter
+=XPD||palladium,uns palladium
+=XPT||platina,uns platina
+=ZWD||Zimbabwe-dollar,dollar

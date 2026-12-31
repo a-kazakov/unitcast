@@ -1,0 +1,333 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|jota|
+^zetta|zeta|
+^exa|eksa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekto|
+^deca|deka|
+^deci|detsi|
+^centi|senti|
+^milli|milli|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|ato|
+^zepto|zepto|
+^yocto|jokto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|eksbi|
+meter|one=meeter;alone=meetrid;meetrit||
+mile|one=miil;alone=miilid;miili||
+yard|one=jard;alone=jardid;jardi||
+foot|one=jalg;alone=jalad;jalga||
+inch|one=toll;alone=tollid;tolli||
+furlong|one=furlong;alone=furlongid;furlongi|fur|fur
+fathom|one=süld;alone=süllad;sülda|fth|fth
+nautical-mile|one=meremiil;alone=meremiilid;meremiili||
+light-year|one=valgusaasta;alone=valgusaastad;valgusaastat|valgusa.|valgusa.
+astronomical-unit|one=astronoomiline ühik;alone=astronoomilised ühikud;astronoomilist ühikut|aü|aü
+parsec|one=parsek;alone=parsekid;parsekit||
+chain|chain|chain|
+rod|rod|rod|
+gram|one=gramm;alone=grammid;grammi||
+ounce|one=unts;alone=untsid;untsi||
+pound|one=nael;alone=naelad;naela||
+stone|alone=kivid;kivi|st|st
+tonne|one=tonn;alone=tonnid;tonni||
+short-ton|one=lühike tonn;alone=lühikesed tonnid;lühikest tonni|lüh t|lüh t
+troy-ounce|one=troiunts;alone=troiuntsid;troiuntsi|oz t|oz t
+carat|one=karaat;alone=karaadid;karaati||
+grain|one=graan;alone=graan;graani|one=graan;graani|
+slug|slug|slug|
+solar-mass|alone=Päikese massid;Päikese massi||
+liter|one=liiter;alone=liitrid;liitrit|l|l
+cup|one=tass;alone=tassid;tassi|c|c
+gallon|one=gallon;alone=gallonid;gallonit||
+imperial-gallon|one=inglise gallon;alone=inglise gallonid;inglise gallonit|gal Imp.|gal Imp.,Imp. gal
+fluid-ounce|one=vedelikuunts;alone=vedelikuuntsid;vedelikuuntsi||
+pint|one=pint;alone=pindid;pinti||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|one=kvart;alone=kvardid;kvarti||
+tablespoon|one=supilusikas;alone=supilusikad;supilusikat|spl|spl
+teaspoon|one=teelusikas;alone=teelusikad;teelusikat|tl|tl
+bushel|one=buššel;alone=buššelid;buššelit||
+oil-barrel|one=barrel;alone=barrelid;barrelit||
+acre-foot|one=aakerjalg;alone=aakerjalad;aakerjalga|ac ft|ac ft
+acre|one=aaker;alone=aakrid;aakrit|ac|ac
+hectare|one=hektar;alone=hektarid;hektarit||
+dunam|one=dunam;alone=dunamid;dunami|one=dunam;dunami|
+second|one=sekund;alone=sekundid;sekundit|sek|sek
+minute|one=minut;alone=minutid;minutit||
+hour|one=tund;alone=tunnid;tundi|t|t
+day|one=ööpäev;alone=ööpäevad;ööpäeva|one=päev;päeva|päev,päeva,päevad
+week|one=nädal;alone=nädalad;nädalat|näd|näd
+fortnight|alone=fortnight;fw|fw|
+month|one=kuu;kuud|one=kuu;kuud|
+year|one=aasta;alone=aastad;aastat|a|a
+decade|one=dekaad;alone=dekaadid;dekaadi|dek|dek
+century|one=sajand;alone=sajandid;sajandit|saj|saj
+celsius|one=Celsiuse kraad;alone=Celsiuse kraadid;Celsiuse kraadi||
+fahrenheit|one=Fahrenheiti kraad;alone=Fahrenheiti kraadid;Fahrenheiti kraadi||
+kelvin|one=kelvin;alone=kelvinid;kelvinit||
+rankine|°R||
+knot|one=sõlm;alone=sõlm;sõlme|kn|kn
+light-speed|one=valgus;alone=valgus;valgust|one=valgus;valgust|
+standard-gravity|one=Maa raskuskiirendus;alone=Maa raskuskiirendus;Maa raskuskiirendust|G|G
+newton|one=njuuton;alone=njuutonid;njuutonit||
+pound-force|one=jõunael;alone=jõunaelad;jõunaela||
+kilogram-force|one=jõukilogramm;alone=jõukilogramm;jõukilogrammi||
+poundal|pdl||
+dyne|dyn||
+newton-meter|one=njuutonmeeter;alone=njuutonmeetrid;njuutonmeetrit|Nm|Nm
+pound-foot|one=naeljalg;alone=naeljalad;naeljalga|lbf⋅ft|lbf⋅ft
+joule|one=džaul;alone=džaulid;džauli||
+calorie|one=kalor;alone=kalorid;kalorit||
+kilocalorie|one=kilokalor;alone=kilokalorid;kilokalorit||
+electronvolt|one=elektronvolt;alone=elektronvoldid;elektronvolti||
+btu|one=Briti soojusühik;alone=Briti soojusühikud;Briti soojusühikut|Btu|Btu
+therm|one=USA term;alone=USA termid;USA termi|one=USA term;USA termi|
+watt|one=vatt;alone=vatid;vatti||
+horsepower|one=hobujõud;alone=hobujõud;hobujõudu|hj|hj
+pascal|one=paskal;alone=paskalid;paskalit||
+bar|one=baar;alone=baarid;baari|one=baar;baari|
+atmosphere|one=atmosfäär;alone=atmosfäärid;atmosfääri||
+millimeter-mercury|one=millimeeter elavhõbedasammast;alone=millimeetrid elavhõbedasammast;millimeetrit elavhõbedasammast|mm Hg|mm Hg
+inch-mercury|one=toll elavhõbedasammast;alone=tollid elavhõbedasammast;tolli elavhõbedasammast|in Hg|in Hg
+byte|one=bait;alone=baidid;baiti|one=bait;baiti|
+bit|one=bitt;alone=bitid;bitti|b|b
+hertz|one=herts;alone=hertsid;hertsi||
+revolution|one=täispööre;alone=täispööre;täispööret|one=pööre;pööret|pööre,pööret
+radian|one=radiaan;alone=radiaanid;radiaani||
+degree|one=kraad;alone=kraadid;kraadi||
+arcminute|one=kaareminut;alone=kaareminutid;kaareminutit|′|′
+arcsecond|one=kaaresekund;alone=kaaresekundid;kaaresekundit|″|″
+ampere|one=amper;alone=amprid;amprit||
+volt|one=volt;alone=voldid;volti||
+ohm|one=oom;alone=oomid;oomi||
+farad|one=farad;alone=farad;faradit||
+coulomb|one=kulon;alone=kulon;kulonit||
+sievert|one=siivert;alone=siivert;siivertit||
+gray|one=grei;greid||
+becquerel|one=bekrell;alone=bekrellid;bekrelli||
+lumen|one=luumen;alone=luumen;luumenit||
+candela|one=kandela;alone=kandela;kandelat||
+lux|one=luks;alone=luks;luksi||
+liter-per-100-km|one=liiter 100 kilomeetri kohta;alone=liitrid 100 kilomeetri kohta;liitrit 100 kilomeetri kohta|l/100 km|l/100 km
+kilowatt-hour-per-100-km|one=kilovatt-tund 100 kilomeetri kohta;alone=kilovatt-tunnid 100 kilomeetri kohta;kilovatt-tundi 100 kilomeetri kohta|kWh / 100 km|kWh / 100 km
+item|one=üksus;alone=üksus;üksust|one=üksus;üksust|
+kilowatt-hour|one=kilovatt-tund;alone=kilovatt-tunnid;kilovatt-tundi|kWh|kWh,kW-tund
+>kilometer^2|ruutkilomeeter,ruutkilomeetrit,ruutkilomeetrid,km²
+>meter^2|ruutmeeter,ruutmeetrit,ruutmeetrid,m²
+>centimeter^2|ruutsentimeeter,ruutsentimeetrit,ruutsentimeetrid,cm²
+>mile^2|ruutmiil,ruutmiili,ruutmiilid,mi²
+>yard^2|ruutjard,ruutjardi,ruutjardid,yd²
+>foot^2|ruutjalg,ruutjalga,ruutjalad,ft²
+>inch^2|ruuttoll,ruuttolli,ruuttollid,in²
+>kilometer^3|kuupkilomeeter,kuupkilomeetrit,kuupkilomeetrid,km³
+>meter^3|kuupmeeter,kuupmeetrit,kuupmeetrid,m³
+>centimeter^3|kuupsentimeeter,kuupsentimeetrit,kuupsentimeetrid,cm³
+>mile^3|kuupmiil,kuupmiili,kuupmiilid,mi³
+>yard^3|kuupjard,kuupjardi,kuupjardid,yd³
+>foot^3|kuupjalg,kuupjalga,kuupjalad,ft³
+>inch^3|kuuptoll,kuuptolli,kuuptollid,in³
+>kilometer/hour|kilomeeter tunnis,kilomeetrit tunnis,kilomeetrid tunnis,=km/h
+>meter/second|meeter sekundis,meetrit sekundis,meetrid sekundis,=m/s
+>mile/hour|miil tunnis,miili tunnis,miilid tunnis,=mi/h
+>meter/second^2|meeter sekundi ruudu kohta,meetrit sekundi ruudu kohta,meetrid sekundi ruudu kohta,=m/s²
+>mile/gallon|miil galloni kohta,miili galloni kohta,miilid galloni kohta,=mpg,miil/gallon
+>mile/imperial-gallon|miil inglise galloni kohta,miili inglise galloni kohta,miilid inglise galloni kohta,=mpg imp.,miil / gal imp.
+>liter/kilometer|liiter kilomeetri kohta,liitrit kilomeetri kohta,liitrid kilomeetri kohta,l/km
+>pound-force/inch^2|nael ruuttolli kohta,naela ruuttolli kohta,naelad ruuttolli kohta,=psi
+=USD||USA dollar,USA dollarit,dollar,dollarit
+=EUR||euro,eurot
+=JPY||Jaapani jeen,Jaapani jeeni,jeen,jeeni
+=GBP||Suurbritannia naelsterling,Suurbritannia naelsterlingit,naelsterling,naelsterlingit
+=CNY||Hiina jüaan,Hiina jüaani,jüaan,jüaani
+=CHF||Šveitsi frank,Šveitsi franki,frank,franki
+=AUD||Austraalia dollar,Austraalia dollarit,dollar,dollarit
+=CAD||Kanada dollar,Kanada dollarit,dollar,dollarit
+=HKD||Hongkongi dollar,Hongkongi dollarit,dollar,dollarit
+=SGD||Singapuri dollar,Singapuri dollarit,dollar,dollarit
+=INR||India ruupia,India ruupiat,ruupia,ruupiat
+=KRW||Lõuna-Korea vonn,Lõuna-Korea vonni,vonn,vonni
+=SEK||Rootsi kroon,Rootsi krooni,kroon,krooni
+=NZD||Uus-Meremaa dollar,Uus-Meremaa dollarit,dollar,dollarit
+=MXN||Mehhiko peeso,Mehhiko peesot,peeso,peesot
+=NOK||Norra kroon,Norra krooni,kroon,krooni
+=TWD||uus Taiwani dollar,uut Taiwani dollarit,dollar,dollarit
+=BRL||Brasiilia reaal,Brasiilia reaali,reaal,reaali
+=ZAR||Lõuna-Aafrika rand,Lõuna-Aafrika randi,rand,randi
+=PLN||Poola zlott,Poola zlotti,zlott,zlotti
+=DKK||Taani kroon,Taani krooni,kroon,krooni
+=IDR||Indoneesia ruupia,Indoneesia ruupiat,ruupia,ruupiat
+=TRY||Türgi liir,Türgi liiri,liir,liiri
+=THB||Tai baat,Tai baati,baat,baati
+=ILS||Iisraeli uus seekel,Iisraeli uut seeklit,seekel,seeklit
+=HUF||Ungari forint,Ungari forintit,forint,forintit
+=CZK||Tšehhi kroon,Tšehhi krooni,kroon,krooni
+=CLP||Tšiili peeso,Tšiili peesot,peeso,peesot
+=PHP||Filipiini peeso,Filipiini peesot,peeso,peesot
+=COP||Colombia peeso,Colombia peesot,peeso,peesot
+=MYR||Malaisia ringgit,Malaisia ringgitit,ringgit,ringgitit
+=AED||Araabia Ühendemiraatide dirhem,Araabia Ühendemiraatide dirhemit,dirhem,dirhemit
+=SAR||Saudi Araabia riaal,Saudi Araabia riaali,riaal,riaali
+=RON||Rumeenia leu,Rumeenia leud,leu,leud
+=PEN||Peruu soll,Peruu solli,soll,solli
+=BGN||Bulgaaria leev,Bulgaaria leevi,leev,leevi
+=RUB||Venemaa rubla,rubla
+=ARS||Argentina peeso,Argentina peesot,peeso,peesot
+=BHD||Bahreini dinaar,Bahreini dinaari,dinaar,dinaari
+=PKR||Pakistani ruupia,Pakistani ruupiat,ruupia,ruupiat
+=NGN||Nigeeria naira,Nigeeria nairat,naira,nairat
+=BDT||Bangladeshi taka,Bangladeshi takat,taka,takat
+=XOF||Lääne-Aafrika CFA frank,Lääne-Aafrika CFA franki,frank,franki
+=ETB||Etioopia birr,Etioopia birri,birr,birri
+=CDF||Kongo frank,Kongo franki,frank,franki
+=EGP||Egiptuse nael,Egiptuse naela,nael,naela
+=VND||Vietnami dong,Vietnami dongi,dong,dongi
+=IRR||Iraani riaal,Iraani riaali,riaal,riaali
+=TZS||Tansaania šilling,Tansaania šillingit,šilling,šillingit
+=XAF||Kesk-Aafrika CFA frank,Kesk-Aafrika CFA franki,frank,franki
+=KES||Keenia šilling,Keenia šillingit,šilling,šillingit
+=MMK||Myanmari kjatt,Myanmari kjatti,kjatt,kjatti
+=SDG||Sudaani nael,Sudaani naela,nael,naela
+=UGX||Uganda šilling,Uganda šillingit,šilling,šillingit
+=DZD||Alžeeria dinaar,Alžeeria dinaari,dinaar,dinaari
+=IQD||Iraagi dinaar,Iraagi dinaari,dinaar,dinaari
+=AFN||Afganistani afgaani,Afganistani afgaanit,afgaani,afgaanit
+=MAD||Maroko dirhem,Maroko dirhemit,dirhem,dirhemit
+=AOA||Angola kvanza,Angola kvanzat,kvanza,kvanzat
+=UZS||Usbekistani somm,Usbekistani sommi,somm,sommi
+=UAH||Ukraina grivna,Ukraina grivnat,grivna,grivnat
+=GHS||Ghana sedi,Ghana sedit,sedi,sedit
+=MZN||Mosambiigi metikal,Mosambiigi metikali,metikal,metikali
+=YER||Jeemeni riaal,Jeemeni riaali,riaal,riaali
+=VES||Venezuela boliivar,Venezuela boliivarit,boliivar,boliivarit
+=NPR||Nepali ruupia,Nepali ruupiat,ruupia,ruupiat
+=MGA||Madagaskari ariari,Madagaskari ariarit,ariari,ariarit
+=KPW||Põhja-Korea vonn,Põhja-Korea vonni,vonn,vonni
+=SYP||Süüria nael,Süüria naela,nael,naela
+=LKR||Sri Lanka ruupia,Sri Lanka ruupiat,ruupia,ruupiat
+=MWK||Malawi kvatša,Malawi kvatšat,kvatša,kvatšat
+=ZMW||Sambia kvatša,Sambia kvatšat,kvatša,kvatšat
+=KZT||Kasahstani tenge,Kasahstani tenget,tenge,tenget
+=GTQ||Guatemala ketsaal,Guatemala ketsaali,ketsaal,ketsaali
+=ZWG||Zimbabwe kuld,Zimbabwe kulda
+=KHR||Kambodža riaal,Kambodža riaali,riaal,riaali
+=JOD||Jordaania dinaar,Jordaania dinaari,dinaar,dinaari
+=GNF||Guinea frank,Guinea franki,frank,franki
+=RWF||Rwanda frank,Rwanda franki,frank,franki
+=BIF||Burundi frank,Burundi franki,frank,franki
+=SOS||Somaalia šilling,Somaalia šillingit,šilling,šillingit
+=SSP||Lõuna-Sudaani nael,Lõuna-Sudaani naela,nael,naela
+=BOB||Boliivia boliviaano,Boliivia boliviaanot,boliviaano,boliviaanot
+=TND||Tuneesia dinaar,Tuneesia dinaari,dinaar,dinaari
+=HTG||Haiti gurd,Haiti gurdi,gurd,gurdi
+=CUP||Kuuba peeso,Kuuba peesot,peeso,peesot
+=DOP||Dominikaani peeso,Dominikaani peesot,peeso,peesot
+=AZN||Aserbaidžaani manat,Aserbaidžaani manatit,manat,manatit
+=TJS||Tadžikistani somoni,Tadžikistani somonit,somoni,somonit
+=PGK||Paapua Uus-Guinea kina,Paapua Uus-Guinea kinat,kina,kinat
+=HNL||Hondurase lempiira,Hondurase lempiirat,lempiira,lempiirat
+=BYN||Valgevene rubla,rubla
+=SLE||Sierra Leone leoone,Sierra Leone leoonet,leoone,leoonet
+=LAK||Laose kiip,Laose kiipi,kiip,kiipi
+=PYG||Paraguay guaranii,Paraguay guaraniid,guaranii,guaraniid
+=LYD||Liibüa dinaar,Liibüa dinaari,dinaar,dinaari
+=NIO||Nicaragua kordoba,Nicaragua kordobat,kordoba,kordobat
+=RSD||Serbia dinaar,Serbia dinaari,dinaar,dinaari
+=ERN||Eritrea nakfa,Eritrea nakfat,nakfa,nakfat
+=KGS||Kõrgõzstani somm,Kõrgõzstani sommi,somm,sommi
+=TMT||Türkmenistani manat,Türkmenistani manatit,manat,manatit
+=LRD||Libeeria dollar,Libeeria dollarit,dollar,dollarit
+=LBP||Liibanoni nael,Liibanoni naela,nael,naela
+=CRC||Costa Rica koloon,Costa Rica kolooni,koloon,kolooni
+=GEL||Gruusia lari,lari
+=PAB||Panama balboa,Panama balboad,balboa,balboad
+=MRU||Mauritaania ugia,Mauritaania ugiat,ugia,ugiat
+=OMR||Omaani riaal,Omaani riaali,riaal,riaali
+=BAM||Bosnia ja Hertsegoviina konverteeritav mark,Bosnia ja Hertsegoviina konverteeritavat marka,mark,marka
+=MDL||Moldova leu,Moldova leud,leu,leud
+=UYU||Uruguay peeso,Uruguay peesot,peeso,peesot
+=MNT||Mongoolia tugrik,Mongoolia tugrikut,tugrik,tugrikut
+=KWD||Kuveidi dinaar,Kuveidi dinaari,dinaar,dinaari
+=ALL||Albaania lekk,Albaania lekki,lekk,lekki
+=AMD||Armeenia dramm,Armeenia drammi,dramm,drammi
+=JMD||Jamaica dollar,Jamaica dollarit,dollar,dollarit
+=NAD||Namiibia dollar,Namiibia dollarit,dollar,dollarit
+=QAR||Katari riaal,Katari riaali,riaal,riaali
+=GMD||Gambia dalasi,Gambia dalasit,dalasi,dalasit
+=BWP||Botswana pula,Botswana pulat,pula,pulat
+=LSL||Lesotho loti,Lesotho lotit,loti,lotit
+=MKD||Makedoonia dinaar,Makedoonia dinaari,dinaar,dinaari
+=TTD||Trinidadi ja Tobago dollar,Trinidadi ja Tobago dollarit,dollar,dollarit
+=MUR||Mauritiuse ruupia,Mauritiuse ruupiat,ruupia,ruupiat
+=SZL||Svaasimaa lilangeni,Svaasimaa lilangenit,lilangeni,lilangenit
+=DJF||Djibouti frank,Djibouti franki,frank,franki
+=FJD||Fidži dollar,Fidži dollarit,dollar,dollarit
+=KMF||Komoori frank,Komoori franki,frank,franki
+=BTN||Bhutani ngultrum,Bhutani ngultrumit,ngultrum,ngultrumit
+=GYD||Guyana dollar,Guyana dollarit,dollar,dollarit
+=SBD||Saalomoni Saarte dollar,Saalomoni Saarte dollarit,dollar,dollarit
+=SRD||Suriname dollar,Suriname dollarit,dollar,dollarit
+=MOP||Macau pataaka,Macau pataakat,pataaka,pataakat
+=XCD||Ida-Kariibi dollar,Ida-Kariibi dollarit,dollar,dollarit
+=XPF||CFP frank,CFP franki,frank,franki
+=CVE||Cabo Verde eskuudo,Cabo Verde eskuudot,eskuudo,eskuudot
+=BND||Brunei dollar,Brunei dollarit,dollar,dollarit
+=BZD||Belize’i dollar,Belize’i dollarit,dollar,dollarit
+=BSD||Bahama dollar,Bahama dollarit,dollar,dollarit
+=MVR||Maldiivi ruupia,Maldiivi ruupiat,ruupia,ruupiat
+=ISK||Islandi kroon,Islandi krooni,kroon,krooni
+=VUV||Vanuatu vatu,Vanuatu vatut,vatu,vatut
+=BBD||Barbadose dollar,Barbadose dollarit,dollar,dollarit
+=STN||São Tomé ja Príncipe dobra,São Tomé ja Príncipe dobrat,dobra,dobrat
+=WST||Samoa taala,Samoa taalat,taala,taalat
+=XCG||Kariibi kulden,Kariibi kuldnat,kulden,kuldnat
+=AWG||Aruba kulden,Aruba kuldnat,kulden,kuldnat
+=TOP||Tonga pa’anga,Tonga pa’angat,pa’anga,pa’angat
+=SCR||Seišelli ruupia,Seišelli ruupiat,ruupia,ruupiat
+=BMD||Bermuda dollar,Bermuda dollarit,dollar,dollarit
+=KYD||Kaimanisaarte dollar,Kaimanisaarte dollarit,dollar,dollarit
+=GIP||Gibraltari nael,Gibraltari naela,nael,naela
+=SHP||Saint Helena nael,Saint Helena naela,nael,naela
+=FKP||Falklandi saarte nael,Falklandi saarte naela,nael,naela
+=ANG||Hollandi Antillide kulden,Hollandi Antillide kuldnat,kulden,kuldnat
+=ATS||Austria šilling,Austria šillingit,šilling,šillingit
+=BEF||Belgia frank,Belgia franki,frank,franki
+=CUC||Kuuba konverteeritav peeso,Kuuba konverteeritavat peesot,peeso,peesot
+=CYP||Küprose nael,Küprose naela,nael,naela
+=DEM||Saksa mark,Saksa marka,mark,marka
+=EEK||Eesti kroon,Eesti krooni,kroon,krooni
+=ESP||Hispaania peseeta,Hispaania peseetat,peseeta,peseetat
+=FIM||Soome mark,Soome marka,mark,marka
+=FRF||Prantsuse frank,Prantsuse franki,frank,franki
+=GRD||Kreeka drahm,Kreeka drahmi,drahm,drahmi
+=HRK||Horvaatia kuna,kuna
+=IEP||Iiri nael,Iiri naela,nael,naela
+=ITL||Itaalia liir,Itaalia liiri,liir,liiri
+=LTL||Leedu litt,Leedu litti,litt,litti
+=LUF||Luksemburgi frank,Luksemburgi franki,frank,franki
+=LVL||Läti latt,Läti latti,latt,latti
+=MGF||Madagaskari frank,frank
+=MTL||Malta liir,Malta liiri,liir,liiri
+=NLG||Hollandi kulden,Hollandi kuldnat,kulden,kuldnat
+=PTE||Portugali eskuudo,Portugali eskuudot,eskuudo,eskuudot
+=SIT||Sloveenia tolar,Sloveenia tolarit,tolar,tolarit
+=SKK||Slovaki kroon,Slovaki krooni,kroon,krooni
+=SRG||Suriname kulden,Suriname kuldnat,kulden,kuldnat
+=SVC||El Salvadori koloon,El Salvadori kolooni,koloon,kolooni
+=XAG||hõbe,troiunts hõbedat,troiuntsi hõbedat
+=XAU||kuld,troiunts kulda,troiuntsi kulda
+=XDR||Rahvusvahelise Valuutafondi arvestusühik,arvestusühik
+=XPD||pallaadium,troiunts pallaadiumit,troiuntsi pallaadiumit
+=XPT||plaatina,troiunts plaatinat,troiuntsi plaatinat

@@ -20,6 +20,7 @@ import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.rule.fromNow
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.tree.Binary
+import net.akazakov.unitcast.parser.core.tree.Convert
 import net.akazakov.unitcast.parser.core.tree.Operator
 import java.math.BigDecimal
 
@@ -71,7 +72,12 @@ public object RelativeRule : ContextRule {
 
     private fun postfix(role: String, operator: Operator): RulePart =
         PostfixPart(WordRole(role), PostfixLevel.Neighbour) { context, operand, word ->
-            shift(context, operand, context.moments.startOf(operand, word), operator)
+            // The answer to a question asking for a number of units is not a distance.
+            if (operand.node is Convert) {
+                null
+            } else {
+                shift(context, operand, context.moments.startOf(operand, word), operator)
+            }
         }
 
     private fun prefix(role: WordRole, operator: Operator): RulePart = LiteralPart(setOf(role)) { scope ->

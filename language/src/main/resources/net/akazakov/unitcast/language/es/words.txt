@@ -17,7 +17,7 @@ off: de descuento en, de descuento sobre, de descuento de, menos de
 percent-off: -
 off-after: de descuento, descuento, de rebaja
 off-before: descuento del, descuento de, descuento
-by: por, x
+by: por
 choose: sobre
 at: a, a las, a la, al, el
 at-after: -

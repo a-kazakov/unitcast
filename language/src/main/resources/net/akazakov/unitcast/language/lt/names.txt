@@ -1,0 +1,165 @@
+# Lithuanian names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*gram|g,gr
+*tonne|t
+*meter|m
+*day|d.
+*minute|min.,min
+*EUR-cent|centas,centai,cento,centų,centą,centui,centu,cente,centus,centams,centais,centuose,ct,ct.,cnt
+*pound|svaras,svarai,svaro,svarų,svarą,svarui,svaru,svare,svarus,svarams,svarais,svaruose
+>1000 EUR|tūkst. eurų,tūkst. eur,tūkst. €
+>1000000 EUR|mln. eurų,mln. eur,mln. €
+>EUR/month|eurų per mėn.,€ per mėn.
+quintal|one=centneris;few=centneriai;centnerių||centnerio,centnerį,centneriui,centneriu,centneryje,centnerius,centneriams,centneriais,centneriuose
+square-decameter|one=aras;few=arai;arų||aro,arą,arui,aru,are,arus,arams,arais,aruose,a
+>0.25 liter|stiklinė,stiklinės,stiklinių,stiklinę,stiklinei,stikline,stiklinėje,stiklines,stiklinėms,stiklinėmis,stiklinėse,stikl.
+>0.5 hour|pusvalandis,pusvalandžiai,pusvalandžio,pusvalandžių,pusvalandį,pusvalandžiui,pusvalandžiu,pusvalandyje,pusvalandžius,pusvalandžiams,pusvalandžiais,pusvalandžiuose
+>0.5 kilogram|puskilogramis,puskilogramį,puskilogramio,puskilogramiai,puskilogramių,puskilogramius
+>0.5 liter|puslitris,puslitrį,puslitrio,puslitriai,puslitrių,puslitrius
+>meter^2|kvadratas,kvadratai,kvadratų,kvadratus,kv.m,kv.m.,kv. m.,kvm,kvadratiniais metrais,kvadratiniuose metruose
+>kilometer^2|kv.km
+>meter^3|kubas,kubai,kubų,kubus,kubais,kub.m,kub. m.,kubametris,kubametriai,kubametrių,kubametrius,kubametriais,kubiniais metrais,kubiniuose metruose
+>centimeter^3|cc,ccm,kub. cm
+>revolution/minute|=rpm,aps./min,aps./min.,aps/min,apsisukimai per minutę,apsisukimų per minutę,sūkiai per minutę,sūkių per minutę
+>beat/minute|=bpm,dūžiai per minutę,dūžių per minutę
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|km į valandą,kilometrų į valandą,kilometrai į valandą,kmh,km per valandą,km per val,km per val.,km/val,km/val.,kilometrais per valandą
+>meter/second|metrais per sekundę
+>mile/hour|=mph,my/val.,myliomis per valandą
+>mile/gallon|mpg,mylių už galoną
+&week:sav.,day:d.,hour:val.,minute:min.,second:s
+tonne|one=tona;few=tonos;many=tonos;alone=tonos;tonų|t|+toną,+tonai,+tonoje,+tonas,+tonoms,+tonomis,+tonose,metrinė tona,metrinės tonos,metrinių tonų
+short-ton|one=trumpoji tona;few=trumposios tonos;many=trumposios tonos;alone=trumposios tonos;trumpųjų tonų|sh tn|trumposios tonose,sh tn,JAV tona
+long-ton|one=britų tona;few=britų tonos;many=britų tonos;alone=britų tonos;britų tonų||britų toną,britų tonai,britų tonoje,britų tonas,britų tonoms,britų tonomis,britų tonose
+nautical-mile|one=jūrmylė;few=jūrmylės;many=jūrmylės;alone=jūrmylės;jūrmylių|NM|jūrmylę,jūrmylei,jūrmyle,jūrmylėje,jūrmyles,jūrmylėms,jūrmylėmis,jūrmylėse,jūrinė mylia,jūrinės mylios,jūrinių mylių,jūrmylias
+mile|one=mylia;few=mylios;many=mylios;alone=mylios;mylių||mylią,myliai,mylioje,mylias,mylioms,myliomis,myliose
+inch|one=colis;few=coliai;many=colio;alone=coliai;colių||colį,coliui,coliu,colyje,colius,coliams,coliais,coliuose,cole
+cup|one=JAV puodelis;few=JAV puodeliai;many=JAV puodelio;alone=JAV puodeliai;JAV puodelių|cup|JAV puodelį,JAV puodeliui,JAV puodeliu,JAV puodelyje,JAV puodelius,JAV puodeliams,JAV puodeliais,JAV puodeliuose,puodelis,puodeliai,puodelio,puodelių,puodelį,puodelius,puodeliais,cup,cups
+imperial-pint|one=britų pinta;few=britų pintos;many=britų pintos;alone=britų pintos;britų pintų|imp pt|britų pintą,britų pintai,britų pintoje,britų pintas,britų pintoms,britų pintomis,britų pintose,imp pt
+carat|one=karatas;few=karatai;many=karato;alone=karatai;karatų||karatą,karatui,karatu,karate,karatus,karatams,karatais,karatuose
+grain|one=granas;few=granai;many=grano;alone=granai;granų||graną,granui,granu,grane,granus,granams,granais,granuose
+knot|one=mazgas;few=mazgai;many=mazgo;alone=mazgai;mazgų|kn|mazgą,mazgui,mazgu,mazge,mazgus,mazgams,mazgais,mazguose,kn
+bar|one=baras;few=barai;many=baro;alone=barai;barų|bar|+barą,+barui,+baru,+bare,+barus,+barams,+barais,+baruose,bar
+lumen|one=liumenas;few=liumenai;many=liumeno;alone=liumenai;liumenų|lm|+liumeną,+liumenui,+liumenu,+liumene,+liumenus,+liumenams,+liumenais,+liumenuose,lm
+candela|one=kandela;few=kandelos;many=kandelos;alone=kandelos;kandelų|cd|+kandelą,+kandelai,+kandeloje,+kandelas,+kandeloms,+kandelomis,+kandelose,cd
+becquerel|one=bekerelis;few=bekereliai;many=bekerelio;alone=bekereliai;bekerelių||bekerelį,bekereliui,bekereliu,bekerelyje,bekerelius,bekereliams,bekereliais,bekereliuose
+petabyte|one=petabaitas;few=petabaitai;many=petabaito;alone=petabaitai;petabaitų|PB|petabaitą,petabaitui,petabaitu,petabaite,petabaitus,petabaitams,petabaitais,petabaituose,PB
+therm|one=termas;few=termai;many=termo;alone=termai;termų|thm|termą,termui,termu,terme,termus,termams,termais,termuose,thm
+metric-horsepower|one=arklio galia;few=arklio galios;many=arklio galios;alone=arklio galios;arklio galių|AG|arklio galią,arklio galiai,arklio galioje,arklio galias,arklio galioms,arklio galiomis,arklio galiose,AG,arklių galios,arklių galių,arklių galiomis,arklio jėga,arklio jėgos,arklio jėgų,arklių,arkliai
+horsepower|one=britų arklio galia;few=britų arklio galios;many=britų arklio galios;alone=britų arklio galios;britų arklio galių|hp|britų arklio galią,britų arklio galiai,britų arklio galioje,britų arklio galias,britų arklio galioms,britų arklio galiomis,britų arklio galiose,hp
+light-speed|one=šviesos greitis;few=šviesos greičiai;many=šviesos greičio;alone=šviesos greitis;šviesos greičių|c|šviesos greitį,šviesos greičiui,šviesos greičiu,šviesos greityje,šviesos greičius,šviesos greičiams,šviesos greičiais,šviesos greičiuose
+standard-gravity|one=laisvojo kritimo pagreitis;few=laisvojo kritimo pagreičiai;many=laisvojo kritimo pagreičio;alone=laisvojo kritimo pagreičiai;laisvojo kritimo pagreičių|g₀|laisvojo kritimo pagreitį,laisvojo kritimo pagreičiui,laisvojo kritimo pagreičiu,laisvojo kritimo pagreityje,laisvojo kritimo pagreičius,laisvojo kritimo pagreičiams,laisvojo kritimo pagreičiais,laisvojo kritimo pagreičiuose
+fortnight|one=dviejų savaičių laikotarpis;few=dviejų savaičių laikotarpiai;many=dviejų savaičių laikotarpio;alone=dviejų savaičių laikotarpiai;dviejų savaičių laikotarpių||
+millimeter-mercury|one=gyvsidabrio stulpelio milimetras;few=gyvsidabrio stulpelio milimetrai;many=gyvsidabrio stulpelio milimetro;alone=gyvsidabrio stulpelio milimetrai;gyvsidabrio stulpelio milimetrų|mm Hg|mm Hg
+imperial-gallon|one=britų galonas;few=britų galonai;many=britų galono;alone=britų galonai;britų galonų||britų galoną,britų galonui,britų galonu,britų galone,britų galonus,britų galonams,britų galonais,britų galonuose,imperinis galonas,imperiniai galonai,imperinių galonų
+arcminute|one=kampo minutė;few=kampo minutės;many=kampo minutės;alone=kampo minutės;kampo minučių|arcmin|kampo minutę,kampo minutei,kampo minute,kampo minutėje,kampo minutes,kampo minutėms,kampo minutėmis,kampo minutėse
+arcsecond|one=kampo sekundė;few=kampo sekundės;many=kampo sekundės;alone=kampo sekundės;kampo sekundžių|arcsec|kampo sekundę,kampo sekundei,kampo sekunde,kampo sekundėje,kampo sekundes,kampo sekundėms,kampo sekundėmis,kampo sekundėse
+revolution|one=apsisukimas;few=apsisukimai;many=apsisukimo;alone=apsisukimai;apsisukimų|aps.|apsisukimą,apsisukimui,apsisukimu,apsisukime,apsisukimus,apsisukimams,apsisukimais,apsisukimuose,aps.,sūkis,sūkiai,sūkių
+turn|one=pilnas ratas;few=pilni ratai;many=pilno rato;alone=pilni ratai;pilnų ratų||
+beat|one=dūžis;few=dūžiai;many=dūžio;alone=dūžiai;dūžių||dūžį,dūžiui,dūžiu,dūžyje,dūžius,dūžiams,dūžiais,dūžiuose
+person|one=asmuo;few=asmenys;many=asmens;alone=asmenys;asmenų|asm.|asm.,asm,asmenį,asmeniui,asmenis,asmenims,žmogus,žmonės,žmonių,žmones,žmogų,žmogui,žmonėms,žmogui,žmogaus
+user|one=vartotojas;few=vartotojai;many=vartotojo;alone=vartotojai;vartotojų||vartotoją,vartotojui,vartotoju,vartotoje,vartotojus,vartotojams,vartotojais,vartotojuose
+item|one=elementas;few=elementai;many=elemento;alone=elementai;elementų||elementą,elementui,elementu,elemente,elementus,elementams,elementais,elementuose,daiktas,daiktai,daiktų
+piece|one=vienetas;few=vienetai;many=vieneto;alone=vienetai;vienetų|vnt.|vienetą,vienetui,vienetu,vienete,vienetus,vienetams,vienetais,vienetuose,vnt.,vnt,gabalas,gabalai,gabalų,štuka,štukos,štukų
+token|one=žetonas;few=žetonai;many=žetono;alone=žetonai;žetonų||žetoną,žetonui,žetonu,žetone,žetonus,žetonams,žetonais,žetonuose,tokenas,tokenai,tokenų
+decibel|one=decibelas;few=decibelai;many=decibelo;alone=decibelai;decibelų|dB|decibelą,decibelui,decibelu,decibele,decibelus,decibelams,decibelais,decibeluose,decibelų
+watt-hour|one=vatvalandė;few=vatvalandės;many=vatvalandės;alone=vatvalandės;vatvalandžių|Wh|+vatvalandę,+vatvalandei,+vatvalande,+vatvalandėje,+vatvalandes,+vatvalandėms,+vatvalandėmis,+vatvalandėse
+ampere-hour|one=ampervalandė;few=ampervalandės;many=ampervalandės;alone=ampervalandės;ampervalandžių|Ah|+ampervalandę,+ampervalandei,+ampervalande,+ampervalandėje,+ampervalandes,+ampervalandėms,+ampervalandėmis,+ampervalandėse
+EUR-cent|one=euro centas;few=euro centai;many=euro cento;alone=euro centai;euro centų||euro centą,euro centui,euro centu,euro cente,euro centus,euro centams,euro centais,euro centuose,eurocentas,eurocentai,eurocentų
+US-cent|one=JAV centas;few=JAV centai;many=JAV cento;alone=JAV centai;JAV centų|¢|JAV centą,JAV centui,JAV centu,JAV cente,JAV centus,JAV centams,JAV centais,JAV centuose,centas,centai,centų,centus,centais
+penny|one=pensas;few=pensai;many=penso;alone=pensai;pensų||pensą,pensui,pensu,pense,pensus,pensams,pensais,pensuose
+kopeck|one=kapeika;few=kapeikos;many=kapeikos;alone=kapeikos;kapeikų||kapeiką,kapeikai,kapeikoje,kapeikas,kapeikoms,kapeikomis,kapeikose
+millennium|one=tūkstantmetis;few=tūkstantmečiai;many=tūkstantmečio;alone=tūkstantmečiai;tūkstantmečių||tūkstantmetį,tūkstantmečiui,tūkstantmečiu,tūkstantmetyje,tūkstantmečius,tūkstantmečiams,tūkstantmečiais,tūkstantmečiuose
+angstrom|one=angstremas;few=angstremai;many=angstremo;alone=angstremai;angstremų|Å|angstremą,angstremui,angstremu,angstreme,angstremus,angstremams,angstremais,angstremuose
+league|one=lyga;few=lygos;many=lygos;alone=lygos;lygų||lygą,lygai,lygoje,lygas,lygoms,lygomis,lygose
+cubit|one=uolektis;few=uolektys;many=uolekties;alone=uolektys;uolekčių||
+span|one=sprindis;few=sprindžiai;many=sprindžio;alone=sprindžiai;sprindžių||
+hand|one=plaštaka;few=plaštakos;many=plaštakos;alone=plaštakos;plaštakų||
+torr|one=toras;few=torai;many=toro;alone=torai;torų|Torr|torą,torui,toru,tore,torus,torams,torais,toruose
+gradian|one=gonas;few=gonai;many=gono;alone=gonai;gonų|gon|goną,gonui,gonu,gone,gonus,gonams,gonais,gonuose,gradas,gradai,gradų
+curie|one=kiuris;few=kiuriai;many=kiurio;alone=kiuriai;kiurių|Ci|kiurį,kiuriui,kiuriu,kiuryje,kiurius,kiuriams,kiuriais,kiuriuose
+roentgen|one=rentgenas;few=rentgenai;many=rentgeno;alone=rentgenai;rentgenų|R|rentgeną,rentgenui,rentgenu,rentgene,rentgenus,rentgenams,rentgenais,rentgenuose
+ton-of-tnt|one=tona TNT;few=tonos TNT;many=tonos TNT;alone=tonos TNT;tonų TNT|t TNT|toną TNT,tonai TNT,tonoje TNT,tonas TNT,tonoms TNT,tonomis TNT,tonose TNT
+ton-of-oil|one=tona naftos ekvivalento;few=tonos naftos ekvivalento;many=tonos naftos ekvivalento;alone=tonos naftos ekvivalento;tonų naftos ekvivalento|toe|toną naftos ekvivalento,tonai naftos ekvivalento,tonoje naftos ekvivalento,tonas naftos ekvivalento,tonoms naftos ekvivalento,tonomis naftos ekvivalento,tonose naftos ekvivalento
+diopter|one=dioptrija;few=dioptrijos;many=dioptrijos;alone=dioptrijos;dioptrijų|dpt|dioptriją,dioptrijai,dioptrijoje,dioptrijas,dioptrijoms,dioptrijomis,dioptrijose
+funt|one=rusų svaras;few=rusų svarai;many=rusų svaro;alone=rusų svarai;rusų svarų||rusų svarą,rusų svarui,rusų svaru,rusų svare,rusų svarus,rusų svarams,rusų svarais,rusų svaruose
++kilogram|kilo,kg.,kilogramais,kilogramus,kilograme
++decagram|deka,dekos,dekų,deką,dekai,dekoje,dekas,dekoms,dekomis,dekose,dag,dkg
++gram|gr.,grame
++yard|jardas,jardai,jardo,jardų,jardą,jardui,jardu,jarde,jardus,jardams,jardais,jarduose
++ounce|uncija,uncijos,uncijų,unciją,uncijai,uncijoje,uncijas,uncijoms,uncijomis,uncijose
++pound|svaras,svarai,svaro,svarų,svarą,svarui,svaru,svare,svarus,svarams,svarais,svaruose
++gallon|galonas,galonai,galono,galonų,galoną,galonui,galonu,galone,galonus,galonams,galonais,galonuose
++pint|pinta,pintos,pintų,pintą,pintai,pintoje,pintas,pintoms,pintomis,pintose
++foot|pėda,pėdos,pėdų,pėdą,pėdai,pėdoje,pėdas,pėdoms,pėdomis,pėdose
++acre|akras,akrai,akro,akrų,akrą,akrui,akru,akre,akrus,akrams,akrais,akruose
++oil-barrel|barelis,bareliai,barelio,barelių,barelį,bareliui,bareliu,barelyje,barelius,bareliams,bareliais,bareliuose
++quart|kvorta,kvortos,kvortų,kvortą,kvortai,kvortoje,kvortas,kvortoms,kvortomis,kvortose
++oil-barrel|statinė,statinės,statinių
++tablespoon|valgomųjų šaukštų,šaukštas,šaukštai,šaukštų,šaukštą,šaukštus,šaukštais,valgomaisiais šaukštais,v.š.
++teaspoon|šaukštelis,šaukšteliai,šaukštelių,šaukštelį,šaukštelius,šaukšteliais,arbatiniais šaukšteliais,a.š.
++foot|pėdom
++minute|minutėmis,minutes,min,minutėje
++hour|h,val,valandom,valandoje
++second|sek,s.,sekundėje
++day|para,paros,parų,parą,paras,paromis,d,dienoje
++week|sav,savaitėje
++month|mėn,mėnesyje
++year|metai,metų,metus,m.,metuose
++century|šimtmetis,šimtmečiai,šimtmečių
++celsius|Celsijus,Celsijaus,Celsijų,Celsijais,Celsijumi,Celsijuje,Celsijum,Celsius,laipsnių Celsijaus,laipsniai Celsijaus,laipsnis Celsijaus,laipsniais Celsijaus,laipsnių C,laipsniai C,laipsnis C,laipsnis,laipsniai,laipsnių,laipsnio,laipsnius,laipsniais,laipsnį
++fahrenheit|Farenheitas,Farenheito,Farenheitą,Farenheitu,Farenheitais,Farenheitus,Farenheite,Fahrenheitas,Fahrenheito,Fahrenheitais,Fahrenheitą,Farenheito laipsniais,Farenheito laipsnius,laipsnių Farenheito,laipsniai Farenheito,laipsnis Farenheito,laipsnių F,laipsniai F,laipsnis F,laipsnis,laipsniai,laipsnių,laipsnio,laipsnius,laipsniais,laipsnį
++megabyte|mega,megai,megų,megabaitais,megabaitus,megabaite
++gigabyte|giga,gigai,gigų,gigabaitais,gigabaitus,gigabaite
++kilowatt|kilovatais,kilovatus,kilovate
++kilowatt-hour|kilovatvalandėmis
+=USD||doleris,doleriai,dolerio,dolerių,dolerį,doleriui,doleriu,doleryje,dolerius,doleriams,doleriais,doleriuose,JAV doleriais,JAV dolerius,baksas,baksai,baksų,baksus,baksais
+=EUR||euras,eurai,euro,eurų,eurą,eurui,euru,eure,eurus,eurams,eurais,euruose,eurui,eur.
+=JPY||jena,jenos,jenų,jeną,jenai,jenoje,jenas,jenoms,jenomis,jenose
+=GBP||svaras,svarai,svaro,svarų,svarą,svarui,svaru,svare,svarus,svarams,svarais,svaruose,svarai sterlingų,svarų sterlingų,svarus sterlingų,svaras sterlingų,Didžiosios Britanijos svarais,britų svarai,britų svarų,britų svarais,britų svarus
+=CNY||juanis,juaniai,juanio,juanių,juanį,juaniui,juaniu,juanyje,juanius,juaniams,juaniais,juaniuose
+=CHF||frankas,frankai,franko,frankų,franką,frankui,franku,franke,frankus,frankams,frankais,frankuose,Šveicarijos frankais,Šveicarijos frankus
+=SEK||krona,kronos,kronų,kroną,kronai,kronoje,kronas,kronoms,kronomis,kronose,Švedijos kronomis,Švedijos kronas
+=NOK||krona,kronos,kronų,kroną,kronai,kronoje,kronas,kronoms,kronomis,kronose,Norvegijos kronomis,Norvegijos kronas
+=PLN||zlotas,zlotai,zloto,zlotų,zlotą,zlotui,zlotu,zlote,zlotus,zlotams,zlotais,zlotuose,zlotys,zlotai,Lenkijos zlotais,Lenkijos zlotus
+=DKK||krona,kronos,kronų,kroną,kronai,kronoje,kronas,kronoms,kronomis,kronose,Danijos kronomis
+=TRY||lira,liros,lirų,lirą,lirai,liroje,liras,liroms,liromis,lirose,Turkijos liromis
+=HUF||forintas,forintai,forinto,forintų,forintą,forintui,forintu,forinte,forintus,forintams,forintais,forintuose
+=CZK||krona,kronos,kronų,kroną,kronai,kronoje,kronas,kronoms,kronomis,kronose,Čekijos kronomis
+=RUB||rublis,rubliai,rublio,rublių,rublį,rubliui,rubliu,rublyje,rublius,rubliams,rubliais,rubliuose,Rusijos rubliais
+=UAH||grivina,grivinos,grivinų,griviną,grivinai,grivinoje,grivinas,grivinoms,grivinomis,grivinose,Ukrainos grivinomis,grivnos,grivnų,grivnomis
+=BTC||bitkoinas,bitkoinai,bitkoino,bitkoinų,bitkoiną,bitkoinui,bitkoinu,bitkoine,bitkoinus,bitkoinams,bitkoinais,bitkoinuose,bitcoin,bitcoinas,bitcoinai,bitcoinų,bitcoinais,bitcoinus
+=LTL||litas,litai,lito,litų,litą,litui,litu,lite,litus,litams,litais,lituose,Lt
++liter-per-100-km|l 100 km,litrų 100 km,litrai 100 km,litro 100 km,l 100 kilometrų,litrų šimtui kilometrų,litrai šimtui kilometrų,litrų šimtui km,l/100,l šimtui km,l šimtui kilometrų
++SEK|švediškų kronų,švedų kronų,švediškos kronos,švedų kronos
++NOK|norvegiškų kronų,norvegų kronų,norvegų kronos
++DKK|daniškų kronų,danų kronų,danų kronos
++CZK|čekiškų kronų,čekų kronų,čekų kronos
++PLN|lenkiškų zlotų,lenkų zlotų,lenkiški zlotai,zlote
++USD|amerikietiškų dolerių,amerikietiški doleriai,amerikos dolerių,doleryje
++GBP|britiškų svarų,anglijos svarų,anglų svarų
+# One of a unit: these are not counted after the word for "how many", which also asks "how much".
+?|sekundė,minutė,valanda,diena,savaitė,mėnuo,metras,kilometras,centimetras,milimetras,mylia,jardas,pėda,colis,gramas,kilogramas,tona,uncija,svaras,litras,mililitras,galonas,puodelis,stiklinė,hektaras,akras,baitas,kilobaitas,megabaitas,gigabaitas,terabaitas,kalorija,kilokalorija,džaulis,vatas,kilovatas,doleris,euras,frankas,zlotas,rublis,jena,juanis,krona,grivina
+?|in|sekundėje,minutėje,valandoje,dienoje,paroje,savaitėje,mėnesyje,metuose,metre,kilometre,centimetre,milimetre,mylioje,jarde,pėdoje,colyje,grame,kilograme,tonoje,uncijoje,svare,litre,mililitre,galone,puodelyje,stiklinėje,hektare,akre,are,baite,kilobaite,megabaite,gigabaite,terabaite,kalorijoje,kilokalorijoje,vate,kilovate,doleryje,eure,franke,zlote,rublyje,kronoje
++meter|metre
++kilometer|kilometre
++centimeter|centimetre
++millimeter|milimetre
++mile|mylioje
++inch|colyje
++tonne|tonoje
++liter|litre
++milliliter|mililitre
++hectare|hektare
++byte|baite
++kilobyte|kilobaite
++terabyte|terabaite
++calorie|kalorijoje
++kilocalorie|kilokalorijoje
++watt|vate
++EUR|eure
+%average|vidurkis
+%julian|Julijaus metai
+%twelfth|dvyliktoji 365 dienų dalis

@@ -1,6 +1,6 @@
 # The Arabic words. The header of ../common/words.txt explains the lines.
 moment: {date}، {time}
-silent: واحد, واحدة, خصم, تخفيض, هو, هي, كم, كم يساوي, كم تساوي, تحويل, حول, ما هو, ما هي, هل, تقريبا, ال_
+silent: واحد, واحدة, هو, هي, كم, كم يساوي, كم تساوي, تحويل, حول, ما هو, ما هي, هل, تقريبا, ال_, مع
 # --- words of rules
 per: لكل, في, كل, بال_, لل_
 per-after: -
@@ -17,8 +17,8 @@ on: -
 off: خصم على, خصم من, تخفيض على
 percent-off: على
 off-after: خصم, تخفيض
-off-before: -
-by: في, x
+off-before: خصم, تخفيض
+by: في
 choose: -
 at: يوم, في يوم, في, الساعة, في الساعة, عند, بسعر, بسرعة, ب_
 at-after: -

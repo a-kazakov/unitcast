@@ -1,5 +1,5 @@
 # The Vietnamese words. The header of ../common/words.txt explains the lines.
-silent: bao nhiêu, là bao nhiêu, bằng bao nhiêu, thì bằng bao nhiêu, mấy, là mấy, bằng mấy, là, thì, đổi, quy đổi, chuyển, chuyển đổi, tính, giúp, hãy, tương đương, khoảng, giá, giảm giá, giảm, được, cái, ở, bên, nữa
+silent: bao nhiêu, là bao nhiêu, bằng bao nhiêu, thì bằng bao nhiêu, mấy, là mấy, bằng mấy, là, thì, đổi, quy đổi, chuyển, chuyển đổi, tính, giúp, hãy, tương đương, khoảng, giá, được, cái, ở, bên, nữa
 # --- words of rules
 per: mỗi, trên, cho
 per-after: -
@@ -17,7 +17,7 @@ off: giảm giá của, giảm giá cho, giảm giá trên, giảm cho
 percent-off: -
 off-after: giảm giá, giảm
 off-before: giảm, giảm giá
-by: nhân, x
+by: nhân
 choose: -
 at: lúc, vào lúc, vào, ở, với, với giá, giá, với vận tốc, vận tốc, với tốc độ, tốc độ, ngày, vào ngày
 at-after: -

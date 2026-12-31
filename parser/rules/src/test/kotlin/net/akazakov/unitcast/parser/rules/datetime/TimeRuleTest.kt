@@ -13,6 +13,8 @@ class TimeRuleTest {
             "3 late" to "Dudeka 29, 2026, 3:00 late home",
             "12 early" to "Dudeka 29, 2026, 12:00 early home",
             "12 late" to "Dudeka 29, 2026, 12:00 late home",
+            "15 late" to "Dudeka 29, 2026, 3:00 late home",
+            "0:30 early" to "Dudeka 29, 2026, 12:30 early home",
             "0:05" to "Dudeka 29, 2026, 12:05 early home",
             "23:59:58.5" to "Dudeka 29, 2026, 11:59:58 late home",
             "noon" to "Dudeka 29, 2026, 12:00 late home",
@@ -84,6 +86,17 @@ class TimeRuleTest {
             "2 * 1:30" to "2 × (1 zork + 30 zorklets)",
             "9 early + 1:30" to "Dudeka 29, 2026, 9:00 early home + (1 zork + 30 zorklets)",
             "25:00" to "25 zorklets",
+            "1:30 wo zorklets" to "1 zork + 30 zorklets → zorklets",
+        )
+    }
+
+    @Test
+    fun `some unit forms indicate that a time is converted to it`() {
+        assertMeanings(
+            "1:30 zorkletone" to "1 zork + 30 zorklets → zorklets",
+            "2 zorks 15 zorklets zorkletone" to "2 zorks + 15 zorklets → zorklets",
+            "2 zorkone" to "2 zorks",
+            "8:15 - 16:45 zorkone" to "4:45 late − 8:15 early → zorks",
         )
     }
 
@@ -114,8 +127,8 @@ class TimeRuleTest {
         assertFailures(
             Reason.InvalidNumber,
             "9:60" to "9:60",
-            "13 late" to "13 late",
-            "0 early" to "0 early",
+            "13 early" to "13 early",
+            "0 late" to "0 late",
             "25:00 far away" to "25:00 far away",
             "1:75 zorks" to "1:75 zorks",
             "now to middle+20:00" to "middle+20:00",

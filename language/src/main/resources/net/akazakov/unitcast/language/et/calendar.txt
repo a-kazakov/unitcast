@@ -1,0 +1,100 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: EE , _ day 24
+latin: yes
+plural one: i = 1 and v = 0
+month 1: jaanuar, jaan
+month 2: veebruar, veebr
+month 3: märts
+month 4: aprill, apr
+month 5: mai
+month 6: juuni
+month 7: juuli
+month 8: august, aug
+month 9: september, sept
+month 10: oktoober, okt
+month 11: november, nov
+month 12: detsember, dets
+weekday 1: esmaspäev
+last-weekday 1: eelmine esmaspäev
+this-weekday 1: käesolev esmaspäev
+next-weekday 1: järgmine esmaspäev
+weekday 2: teisipäev
+last-weekday 2: eelmine teisipäev
+this-weekday 2: käesolev teisipäev
+next-weekday 2: järgmine teisipäev
+weekday 3: kolmapäev
+last-weekday 3: eelmine kolmapäev
+this-weekday 3: käesolev kolmapäev
+next-weekday 3: järgmine kolmapäev
+weekday 4: neljapäev
+last-weekday 4: eelmine neljapäev
+this-weekday 4: käesolev neljapäev
+next-weekday 4: järgmine neljapäev
+weekday 5: reede
+last-weekday 5: eelmine reede
+this-weekday 5: käesolev reede
+next-weekday 5: järgmine reede
+weekday 6: laupäev
+last-weekday 6: eelmine laupäev
+this-weekday 6: käesolev laupäev
+next-weekday 6: järgmine laupäev
+weekday 7: pühapäev
+last-weekday 7: eelmine pühapäev
+this-weekday 7: käesolev pühapäev
+next-weekday 7: järgmine pühapäev
+from-today 0: täna
+from-today 1: homme
+from-today 2: ülehomme
+from-today -1: eile
+from-today -2: üleeile
+before-noon: AM
+after-noon: PM
+date: {day}. {month} {year}
+time: {time} {half}
+ahead year: {0} aasta pärast
+ahead day: {0} päeva pärast
+ahead hour: {0} tunni pärast
+ahead minute: {0} minuti pärast
+ahead second: {0} sekundi pärast
+passed year: {0} aasta eest
+passed day: {0} päeva eest
+passed hour: {0} tunni eest
+passed minute: {0} minuti eest
+passed second: {0} sekundi eest
+number 0: null
+number 1: üks
+number 2: kaks
+number 3: kolm
+number 4: neli
+number 5: viis
+number 6: kuus
+number 7: seitse
+number 8: kaheksa
+number 9: üheksa
+number 10: kümme
+number 11: üksteist
+number 12: kaksteist
+number 13: kolmteist
+number 14: neliteist
+number 15: viisteist
+number 16: kuusteist
+number 17: seitseteist
+number 18: kaheksateist
+number 19: üheksateist
+number 20: kakskümmend
+number 30: kolmkümmend
+number 40: nelikümmend
+number 50: viiskümmend
+number 60: kuuskümmend
+number 70: seitsekümmend
+number 80: kaheksakümmend
+number 90: üheksakümmend
+number 100: ükssada
+number 200: kakssada
+number 300: kolmsada
+number 400: nelisada
+number 500: viissada
+number 600: kuussada
+number 700: seitsesada
+number 800: kaheksasada
+number 900: üheksasada

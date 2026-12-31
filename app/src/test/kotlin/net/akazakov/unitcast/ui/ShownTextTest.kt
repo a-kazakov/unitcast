@@ -20,6 +20,12 @@ class ShownTextTest {
     }
 
     @Test
+    fun `a Bulgarian date ends with its abbreviation for year`() = assertEquals(
+        "30_декември_2026_г., 14:15_Берлин",
+        ShownText("30 декември 2026 г., 14:15 Берлин").text.replace('\u00a0', '_'),
+    )
+
+    @Test
     fun `the vowel signs of a Hindi month do not end its date`() = assertEquals(
         "30_दिसंबर_2026",
         ShownText("30 दिसंबर 2026").text.replace('\u00a0', '_'),

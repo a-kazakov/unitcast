@@ -1,5 +1,5 @@
 # The Hungarian words. The header of ../common/words.txt explains the lines.
-silent: a, az, _ból, _ből, -ból, -ből, hány, hányat, mennyi, mennyit, mennyi az, mennyibe kerül, mennyit ér, mennyi lesz, hány darab, van, az hány, az mennyi, váltsd át, válts át, váltsa át, átváltás, átváltva, átszámítás, átszámítva, átszámolva, számold ki, számítsd ki, számolja ki, kérlek, kérem, legyen szíves, vannak, _t, _at, _et, _ot, _öt, -t, -at, -et, -ot, -öt, _ban, _ben, -ban, -ben, _ba, _be, -ba, -be, _ra, _re, -ra, -re, _on, _en, _ön, _n, -on, -en, -ön, -n, _i, -i, -s, -es, -os, -ös, _nak, _nek, -nak, -nek, _ig, -ig, -a, -e, -ja, -je, _val, _vel, -val, -vel, -gyel, -mal, -mel, -tal, -tel, -cal, -cel, -rel, -ral, -zal, -zel, -szal, -lal, -lel, -nal, -nel, _mal, _tel, _tal, _cal, _cel, _zel, _gyel, _szal
+silent: a, az, _ból, _ből, -ból, -ből, hány, hányat, mennyi, mennyit, mennyi az, mennyibe kerül, mennyit ér, mennyi lesz, hány darab, van, az hány, az mennyi, váltsd át, válts át, váltsa át, átváltás, átváltva, átszámítás, átszámítva, átszámolva, számold ki, számítsd ki, számolja ki, kérlek, kérem, legyen szíves, vannak, _t, _at, _et, _ot, _öt, -t, -at, -et, -ot, -öt, _ban, _ben, -ban, -ben, _ba, _be, -ba, -be, _ra, _re, -ra, -re, _on, _en, _ön, _n, -on, -en, -ön, -n, _i, -i, -s, -es, -os, -ös, _nak, _nek, -nak, -nek, _ig, -ig, -a, -e, -ja, -je, _val, _vel, -val, -vel, -gyel, -mal, -mel, -tal, -tel, -cal, -cel, -rel, -ral, -zal, -zel, -szal, -lal, -lel, -nal, -nel, _mal, _tel, _tal, _cal, _cel, _zel, _gyel, _szal, között, közt
 # --- words of rules
 per: per, egy, minden
 per-after: -
@@ -17,7 +17,7 @@ off: kedvezmény, engedmény, leárazás, árengedmény
 percent-off: -
 off-after: kedvezmény, kedvezménnyel, kedvezményes, engedmény, engedménnyel, engedménye, árengedmény, árengedménnyel, leárazás, leárazással, akció, akcióval, kedvezménye
 off-before: -
-by: x, szer
+by: szer
 choose: alatt a
 at: sebességgel, áron, órakor, ekkor
 at-after: sebességgel, áron, -val, -vel, -os sebességgel, -ás sebességgel
@@ -58,21 +58,22 @@ before-noon: reggel, délelőtt, hajnalban, hajnali
 after-noon: délután
 night: éjjel, este
 oclock: óra, óráig, órakor, -kor, _kor, ó
+in-unit: másodpercben, másodpercre, percben, percre, órában, órára
 oclock-before: -
 and-half: -
 past-oclock: perc, perckor, p
-half-past 12: fél egy, fél egykor
-half-past 1: fél kettő, fél kettőkor
-half-past 2: fél három, fél háromkor
-half-past 3: fél négy, fél négykor
-half-past 4: fél öt, fél ötkor
-half-past 5: fél hat, fél hatkor
-half-past 6: fél hét, fél hétkor
-half-past 7: fél nyolc, fél nyolckor
-half-past 8: fél kilenc, fél kilenckor
-half-past 9: fél tíz, fél tízkor
-half-past 10: fél tizenegy, fél tizenegykor
-half-past 11: fél tizenkettő, fél tizenkettőkor
+half-past 12: fél egy, fél egykor, fél 1, fél 1-kor
+half-past 1: fél kettő, fél kettőkor, fél 2, fél 2-kor
+half-past 2: fél három, fél háromkor, fél 3, fél 3-kor
+half-past 3: fél négy, fél négykor, fél 4, fél 4-kor
+half-past 4: fél öt, fél ötkor, fél 5, fél 5-kor
+half-past 5: fél hat, fél hatkor, fél 6, fél 6-kor
+half-past 6: fél hét, fél hétkor, fél 7, fél 7-kor
+half-past 7: fél nyolc, fél nyolckor, fél 8, fél 8-kor
+half-past 8: fél kilenc, fél kilenckor, fél 9, fél 9-kor
+half-past 9: fél tíz, fél tízkor, fél 10, fél 10-kor
+half-past 10: fél tizenegy, fél tizenegykor, fél 11, fél 11-kor
+half-past 11: fél tizenkettő, fél tizenkettőkor, fél 12, fél 12-kor
 zone-before: -
 zone-after: idő szerint, idő, időben, szerint, idő szerinti, helyi idő szerint
 this: ez a, ez, ezen a, ezen, ebben a, most

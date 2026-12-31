@@ -1,0 +1,101 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: BA , . day 24
+latin: yes
+plural one: v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11
+plural few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14 or f % 10 = 2..4 and f % 100 != 12..14
+month 1: januar, jan
+month 2: februar, feb
+month 3: mart, mar
+month 4: april, apr
+month 5: maj
+month 6: juni, jun
+month 7: juli, jul
+month 8: august, aug
+month 9: septembar, sep
+month 10: oktobar, okt
+month 11: novembar, nov
+month 12: decembar, dec
+weekday 1: ponedjeljak, pon
+last-weekday 1: prošli ponedjeljak
+this-weekday 1: ovaj ponedjeljak
+next-weekday 1: sljedeći ponedjeljak
+weekday 2: utorak, uto
+last-weekday 2: prošli utorak
+this-weekday 2: ovaj utorak
+next-weekday 2: sljedeći utorak
+weekday 3: srijeda, sri
+last-weekday 3: prošla srijeda
+this-weekday 3: ova srijeda
+next-weekday 3: sljedeća srijeda
+weekday 4: četvrtak, čet
+last-weekday 4: prošli četvrtak
+this-weekday 4: ovaj četvrtak
+next-weekday 4: sljedeći četvrtak
+weekday 5: petak
+last-weekday 5: prošli petak
+this-weekday 5: ovaj petak
+next-weekday 5: sljedeći petak
+weekday 6: subota, sub
+last-weekday 6: prošla subota
+this-weekday 6: ova subota
+next-weekday 6: sljedeća subota
+weekday 7: nedjelja, ned
+last-weekday 7: prošla nedjelja
+this-weekday 7: ova nedjelja
+next-weekday 7: sljedeća nedjelja
+from-today 0: danas
+from-today 1: sutra
+from-today 2: prekosutra
+from-today -1: jučer
+from-today -2: prekjučer
+before-noon: a. m., a m, prijepodne, AM
+after-noon: p. m., p m, popodne, PM
+date: {day}. {month} {year}.
+time: {time} {half}
+ahead year: one=za {0} godinu;few=za {0} godine;za {0} godina
+ahead day: one=za {0} dan;za {0} dana
+ahead hour: one=za {0} sat;few=za {0} sata;za {0} sati
+ahead minute: one=za {0} minutu;few=za {0} minute;za {0} minuta
+ahead second: one=za {0} sekundu;few=za {0} sekunde;za {0} sekundi
+passed year: one=prije {0} godinu;few=prije {0} godine;prije {0} godina
+passed day: one=prije {0} dan;prije {0} dana
+passed hour: one=prije {0} sat;few=prije {0} sata;prije {0} sati
+passed minute: one=prije {0} minutu;few=prije {0} minute;prije {0} minuta
+passed second: one=prije {0} sekundu;few=prije {0} sekunde;prije {0} sekundi
+number 0: nula
+number 1: jedan, jedno, jedinica
+number 2: dva, dve
+number 3: tri
+number 4: četiri
+number 5: pet
+number 6: šest
+number 7: sedam
+number 8: osam
+number 9: devet
+number 10: deset
+number 11: jedenaest
+number 12: dvanaest
+number 13: trinaest
+number 14: četrnaest
+number 15: petnaest
+number 16: šestnaest
+number 17: sedamnaest
+number 18: osamnaest
+number 19: devetnaest
+number 20: dvadeset
+number 30: trideset
+number 40: četrdeset
+number 50: pedeset
+number 60: šezdeset
+number 70: sedamdeset
+number 80: osamdeset
+number 90: devedeset
+number 100: sto
+number 200: dvesta
+number 300: trista
+number 400: četristo
+number 500: petsto
+number 600: šesto
+number 700: sedamsto
+number 800: osamsto
+number 900: devetsto

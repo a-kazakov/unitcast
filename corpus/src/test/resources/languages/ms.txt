@@ -21,6 +21,7 @@ RM15 sekilo | 15 MYR/kilogram
 20 peratus daripada RM150 | 20% × 150 MYR
 RM80 dengan diskaun 20% | 80 MYR − 20% × 80 MYR
 diskaun 20% untuk RM80 | 80 MYR − 20% × 80 MYR
+20% diskaun daripada RM80 | 80 MYR − 20% × 80 MYR
 60 km/j ke m/s | 60 kilometers/hour → meters/second
 gaji RM3000 sebulan | 3000 MYR/30 days
 8 jam sehari | 8 hours/day
@@ -57,3 +58,6 @@ dari 9 pagi hingga 5 petang | 5:00 pm − 9:00 am
 6% atas RM200 | 6% × 200 MYR
 12 tengah malam | December 30, 2026, 12:00 am Luxembourg
 berapa hari lagi hingga 31 ogos | August 31, 2027 − December 30, 2026 → days
+diskaun 20% untuk 80 | 80 − 20% × 80
+diskaun 20% daripada 80 | 80 − 20% × 80
+80 diskaun 20% | 80 − 20% × 80

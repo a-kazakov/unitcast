@@ -60,9 +60,18 @@ kg당 5000원 | 5000 KRW/kilogram
 밤 11시 | December 30, 2026, 11:00 pm Luxembourg
 시애틀 오후 3시는 런던 몇 시 | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
 3pm 도쿄 | December 31, 2026, 3:00 pm Tokyo
+200원에서 마이너스 20% | 200 KRW − 20% × 200 KRW
 9시부터 17시까지 | 5:00 pm − 9:00 am
 1월 1일부터 3일 후 | January 1, 2027 + 3 days
+80에서 20% 할인 | 80 − 20% × 80
+80의 20% 할인 | 80 − 20% × 80
+80 20% 할인 | 80 − 20% × 80
+20% 할인 80 | 80 − 20% × 80
+1:30 분으로 | 1 hour + 30 minutes → minutes
+1:30은 몇 분 | 1 hour + 30 minutes → minutes
+9시-17시 시간으로 | 5:00 pm − 9:00 am → hours
 20불은 몇 원 | 20 USD → KRW
 2근은 몇 그램 | 2 kin → grams
 10 원 | 10 KRW
 10불은 몇 원 | 10 USD → KRW
+6평은 몇 제곱미터 | 6 pyeong → meters^2

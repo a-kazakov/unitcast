@@ -56,4 +56,7 @@ saa 8 usiku | December 30, 2026, 2:00 Luxembourg
 saa kutoka 10:00 hadi adhuhuri | 12:00 − 10:00 → hours
 saa kutoka adhuhuri hadi 12:30 | 12:30 − 12:00 → hours
 1:30 kwenda saa | 1 hour + 30 minutes → hours
+punguzo la 20% kwa 80 | 80 − 20% × 80
+punguzo 20% kwa 80 | 80 − 20% × 80
+80 kwa punguzo la 20% | 80 − 20% × 80
 10 KSh. | 10 KES

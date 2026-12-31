@@ -35,11 +35,17 @@ const NO_LATIN = new Set(['be', 'en', 'kk', 'ky', 'mn', 'ru', 'uk']);
 const FIXED = {
   // July is also written like the joule.
   bn: { 'month 7': 'জুলাই' },
+  // People write 24-hour times.
+  gl: { locale: 'ES , . day 24' },
   // CLDR has the names of the lunar months.
   si: Object.fromEntries(['ජනවාරි, ජන', 'පෙබරවාරි, පෙබ', 'මාර්තු, මාර්', 'අප්‍රේල්, අප්‍රේ', 'මැයි', 'ජූනි', 'ජූලි', 'අගෝස්තු, අගෝ', 'සැප්තැම්බර්, සැප්',
     'ඔක්තෝබර්, ඔක්', 'නොවැම්බර්, නොවැ', 'දෙසැම්බර්, දෙසැ'].map((it, index) => [`month ${index + 1}`, it])),
+  // The short form of Friday is the number.
+  sk: { 'weekday 5': 'piatok' },
   // The short form of March is a small angle.
   zu: { 'month 3': 'Mashi' },
+  // The short forms are single letters, which are units: 30 L, 5 N.
+  et: Object.fromEntries(['esmaspäev', 'teisipäev', 'kolmapäev', 'neljapäev', 'reede', 'laupäev', 'pühapäev'].map((it, index) => [`weekday ${index + 1}`, it])),
   // The same word means yesterday and tomorrow, and a query is more often about the future.
   ur: { 'from-today 1': 'کل, آئندہ کل', 'from-today -1': 'گزشتہ کل, کل' },
 };
@@ -55,6 +61,8 @@ const NOUNS = {
   sl: 'last', sq: 'first', sr: 'last', sv: 'last', sw: 'first', ta: 'last', te: 'last', tr: 'last',
   uk: /(ий|ій|а|я|е|є)$/, ur: 'last', uz: 'last', zu: 'last',
 };
+/** A noun that would hide more common words: in Hebrew "to a kg" begins with the letters of a lek. */
+const HIDING = { ca: ['nou', 'nous'], he: ['לק'] };
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
 const [folder, ...codes] = process.argv.slice(2);
@@ -162,7 +170,7 @@ function calendarLines(code, languages) {
   for (const [key, type] of [['ahead', 'future'], ['passed', 'past']]) {
     for (const unit of ['year', 'day', 'hour', 'minute', 'second']) {
       const patterns = Object.entries(fields[0][unit][`relativeTime-type-${type}`]);
-      const text = forms(Object.fromEntries(patterns.map(([name, it]) => [name.split('-').at(-1), clean(it)])));
+      const text = forms(Object.fromEntries(patterns.map(([name, it]) => [name.split('-').at(-1), clean(it.replace(' ({0})', ''))])));
       lines.push(`${key} ${unit}: ${text}`);
     }
   }
@@ -224,7 +232,7 @@ function nounsOf(code, currency, names) {
   const words = names.map((it) => it.split(/ |(?<=\p{L})-(?=\p{L})/u));
   if (rule === undefined || words.length === 0 || words[0].length < 2) return [];
   const index = typeof rule === 'function' ? Math.max(rule(words[0]), -1) : rule === 'first' ? 0 : rule === 'last' ? -1 : words[0].findIndex((it) => !rule.test(it));
-  return unique(words.filter((it) => it.length === words[0].length).map((it) => it.at(index))).filter((it) => it.length > (ownLetters.test(it) ? 1 : 2));
+  return unique(words.filter((it) => it.length === words[0].length).map((it) => it.at(index))).filter((it) => it.length > (ownLetters.test(it) ? 1 : 2) && !HIDING[code]?.includes(it));
 }
 
 function unitFile(code, languages) {

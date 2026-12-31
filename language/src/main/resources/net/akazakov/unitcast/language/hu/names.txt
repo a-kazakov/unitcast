@@ -124,6 +124,9 @@ funt|orosz font||
 =BTC||bitcoin
 +liter-per-100-km|liter 100 km-en,l 100 km-en,l/100,liter 100 kilométeren,liter/100 kilométer
 >5754.64 meter^2|hold,kat. hold,katasztrális hold,kataszteri hold,kh
++second|másodpercben,másodpercre
++minute|percben,percre
++hour|órában,órára
 %average|átlag
 %julian|Julián-év
 %twelfth|365 nap tizenketted része

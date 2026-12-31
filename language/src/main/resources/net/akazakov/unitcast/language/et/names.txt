@@ -1,0 +1,214 @@
+# Estonian names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*tonne|t
+*gram|gr,g
+*pound|nael,naela,naelad,naelades
+*EUR-cent|sent,senti,sendid,sentides,ct
+*GBP|nael,naela,naelad,naelades
+*EEK|kroon,krooni,kroonid,kroonides
+*DEM|mark,marka,margad,markades
+*IRR|riaal,riaali,riaalid
+quintal|one=tsentner;tsentnerit||
+square-decameter|one=aar;aari||aarides
+>0.2 liter|klaas,klaasi,klaasid
+>0.5 hour|pooltund,pooltundi
+>meter^2|ruutu
+>centimeter^3|cc
+>mile/hour|=mph
+>revolution/minute|=rpm,p/min,pööret minutis
+>beat/minute|=bpm,lööki minutis
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|kmh,km/t
+# "Per hour" is the hour in the inessive; "per kilogram" has the word after the unit.
+>EUR/hour|eurot tunnis,eurot tunni kohta,eurot tunni eest,euro tunnis,euro tunni kohta,euro tunni eest,€ tunnis,€ tunni kohta,€ tunni eest,EUR tunnis,EUR tunni kohta,EUR tunni eest
+>EUR/minute|eurot minutis,eurot minuti kohta,euro minutis,euro minuti kohta,€ minutis,€ minuti kohta,EUR minutis,EUR minuti kohta
+>EUR/day|eurot päevas,eurot ööpäevas,eurot päeva kohta,euro päevas,euro ööpäevas,euro päeva kohta,€ päevas,€ ööpäevas,€ päeva kohta,EUR päevas,EUR ööpäevas,EUR päeva kohta
+>EUR/week|eurot nädalas,euro nädalas,€ nädalas,EUR nädalas
+>EUR/month|eurot kuus,euro kuus,€ kuus,EUR kuus
+>EUR/year|eurot aastas,euro aastas,€ aastas,EUR aastas
+>EUR/kilogram|eurot kilogrammi kohta,eurot kilogrammi eest,eurot kg kohta,eurot kg eest,eurot kilo kohta,eurot kilo eest,eurot kilogramm,eurot kilo,eurot kg,euro kilogrammi kohta,euro kilogrammi eest,euro kg kohta,euro kg eest,euro kilo kohta,euro kilo eest,euro kilogramm,euro kilo,euro kg,€ kilogrammi kohta,€ kilogrammi eest,€ kg kohta,€ kg eest,€ kilo kohta,€ kilo eest,€ kilogramm,€ kilo,€ kg,EUR kilogrammi kohta,EUR kilogrammi eest,EUR kg kohta,EUR kg eest,EUR kilo kohta,EUR kilo eest,EUR kilogramm,EUR kilo,EUR kg
+>EUR/liter|eurot liitri kohta,eurot liitri eest,eurot liiter,euro liitri kohta,euro liitri eest,euro liiter,€ liitri kohta,€ liitri eest,€ liiter,EUR liitri kohta,EUR liitri eest,EUR liiter
+>EUR/piece|eurot tüki kohta,eurot tükk,euro tüki kohta,euro tükk,€ tüki kohta,€ tükk,EUR tüki kohta,EUR tükk
+>EUR/person|eurot inimese kohta,eurot inimese eest,eurot inimene,eurot inimeselt,euro inimese kohta,euro inimese eest,euro inimene,euro inimeselt,€ inimese kohta,€ inimese eest,€ inimene,€ inimeselt,EUR inimese kohta,EUR inimese eest,EUR inimene,EUR inimeselt
+>EUR/meter^2|eurot ruutmeetri kohta,eurot ruutmeetri eest,eurot ruutmeeter,euro ruutmeetri kohta,euro ruutmeetri eest,euro ruutmeeter,€ ruutmeetri kohta,€ ruutmeetri eest,€ ruutmeeter,EUR ruutmeetri kohta,EUR ruutmeetri eest,EUR ruutmeeter
+>USD/hour|dollarit tunnis,dollarit tunni kohta,dollarit tunni eest,dollar tunnis,dollar tunni kohta,dollar tunni eest,USD tunnis,USD tunni kohta,USD tunni eest
+>USD/minute|dollarit minutis,dollarit minuti kohta,dollar minutis,dollar minuti kohta,USD minutis,USD minuti kohta
+>USD/day|dollarit päevas,dollarit ööpäevas,dollarit päeva kohta,dollar päevas,dollar ööpäevas,dollar päeva kohta,USD päevas,USD ööpäevas,USD päeva kohta
+>USD/week|dollarit nädalas,dollar nädalas,USD nädalas
+>USD/month|dollarit kuus,dollar kuus,USD kuus
+>USD/year|dollarit aastas,dollar aastas,USD aastas
+>USD/kilogram|dollarit kilogrammi kohta,dollarit kilogrammi eest,dollarit kg kohta,dollarit kg eest,dollarit kilo kohta,dollarit kilo eest,dollarit kilogramm,dollarit kilo,dollarit kg,dollar kilogrammi kohta,dollar kilogrammi eest,dollar kg kohta,dollar kg eest,dollar kilo kohta,dollar kilo eest,dollar kilogramm,dollar kilo,dollar kg,USD kilogrammi kohta,USD kilogrammi eest,USD kg kohta,USD kg eest,USD kilo kohta,USD kilo eest,USD kilogramm,USD kilo,USD kg
+>USD/liter|dollarit liitri kohta,dollarit liitri eest,dollarit liiter,dollar liitri kohta,dollar liitri eest,dollar liiter,USD liitri kohta,USD liitri eest,USD liiter
+>USD/piece|dollarit tüki kohta,dollarit tükk,dollar tüki kohta,dollar tükk,USD tüki kohta,USD tükk
+>USD/person|dollarit inimese kohta,dollarit inimese eest,dollarit inimene,dollarit inimeselt,dollar inimese kohta,dollar inimese eest,dollar inimene,dollar inimeselt,USD inimese kohta,USD inimese eest,USD inimene,USD inimeselt
+>USD/meter^2|dollarit ruutmeetri kohta,dollarit ruutmeetri eest,dollarit ruutmeeter,dollar ruutmeetri kohta,dollar ruutmeetri eest,dollar ruutmeeter,USD ruutmeetri kohta,USD ruutmeetri eest,USD ruutmeeter
+>kilometer/hour|km tunnis,kilomeetrit tunnis,kilomeeter tunnis
+>kilometer/day|km päevas,km ööpäevas,kilomeetrit päevas,kilomeetrit ööpäevas
+>meter/second|m sekundis
+>meter/minute|m minutis,meetrit minutis
+>mile/hour|mi tunnis
+>liter/hour|l tunnis,liitrit tunnis
+>liter/minute|l minutis,liitrit minutis
+>liter/day|l päevas,liitrit päevas
+>hour/day|tundi päevas,h päevas
+>hour/week|tundi nädalas,h nädalas
+>minute/day|minutit päevas,min päevas
+>kilometer/liter|km liitri kohta,kilomeetrit liitri kohta
+&week:näd,day:p,hour:h,minute:min,second:s
+hour|one=tund;alone=tunnid;tundi|h|t,h
+day|one=päev;alone=päevad;päeva|one=päev;päeva|ööpäev,ööpäeva,ööpäevad,p
+year|one=aasta;alone=aastad;aastat||
+cup|one=USA tass;alone=USA tassid;USA tassi||tass,tassi,tassid
+metric-horsepower|one=hobujõud;alone=hobujõud;hobujõudu|hj|hj,hobust
+horsepower|one=inglise hobujõud;alone=inglise hobujõud;inglise hobujõudu|hp|hp
+long-ton|one=inglise tonn;alone=inglise tonnid;inglise tonni||pikk tonn,pikka tonni
+decade|one=aastakümme;alone=aastakümned;aastakümmet||kümnend,kümnendit,dekaad,dekaadi
+millennium|one=aastatuhat;alone=aastatuhanded;aastatuhandet||
+fortnight|one=kahenädalane periood;alone=kahenädalased perioodid;kahenädalast perioodi||
+light-speed|one=valguse kiirus;alone=valguse kiirused;valguse kiirust|c|
+standard-gravity|one=raskuskiirendus;alone=raskuskiirendused;raskuskiirendust|G|G,Maa raskuskiirendus
+imperial-pint|one=inglise pint;alone=inglise pindid;inglise pinti||
+grain|one=graan;alone=graanid;graani||
+solar-mass|one=Päikese mass;alone=Päikese massid;Päikese massi||
+bar|one=baar;alone=baarid;baari||
+gray|one=grei;alone=greid;greid||
+revolution|one=pööre;alone=pöörded;pööret||täispööre,täispööret,pöördeid
+turn|one=täisring;alone=täisringid;täisringi||
+beat|one=löök;alone=löögid;lööki||
+watt-hour|one=vatt-tund;alone=vatt-tunnid;vatt-tundi|Wh|+vatt-tundi,+vatt-tundides
+ampere-hour|one=ampertund;alone=ampertunnid;ampertundi|Ah|+ampertundi,+ampertundides
+person|one=inimene;alone=inimesed;inimest||inimese,isik,isikut,inimeste
+user|one=kasutaja;alone=kasutajad;kasutajat||
+piece|one=tükk;alone=tükid;tükki|tk|tk,tk.,tüki,tükkides
+item|one=üksus;alone=üksused;üksust||
+token|one=token;alone=tokenid;tokenit||
+decibel|one=detsibell;alone=detsibellid;detsibelli|dB|
+EUR-cent|one=eurosent;alone=eurosendid;eurosenti||eurosentides
+US-cent|one=USA sent;alone=USA sendid;USA senti|¢|sent,senti,sendid,sentides
+penny|one=penn;alone=pennid;penni||
+kopeck|one=kopikas;alone=kopikad;kopikat||
+angstrom|one=ongström;alone=ongströmid;ongströmi|Å|
+torr|one=torr;alone=torrid;torri|Torr|
+gradian|one=goon;alone=goonid;gooni|gon|
+curie|one=kürii;alone=küriid;küriid|Ci|
+roentgen|one=röntgen;alone=röntgenid;röntgenit|R|
+ton-of-tnt|one=tonn TNT-d;alone=tonnid TNT-d;tonni TNT-d|t TNT|
+ton-of-oil|one=tonn õliekvivalenti;alone=tonnid õliekvivalenti;tonni õliekvivalenti|toe|naftaekvivalenttonni
+diopter|one=dioptria;alone=dioptriad;dioptriat|dpt|
+league|one=liiga;alone=liigad;liigat||
+cubit|one=küünar;alone=küünrad;küünart||
+span|one=vaks;alone=vaksad;vaksa||
+hand|one=kämmal;alone=kämblad;kämmalt||
+verst|one=verst;alone=verstad;versta||
+pood|one=puud;alone=puudad;puuda||
++kilogram|kilo,kilod,kilot,kilodes,kilosid,kilodeks
++deciliter|detsi
++celsius|kraad,kraadi,kraadid,kraadides,Celsius,Celsiust,Celsiuse,Celsiuses,Celsiusi,Celsiustes,kraadi Celsiust,kraadi Celsiuse järgi,Celsiuse järgi,kraadi C
++fahrenheit|kraad,kraadi,kraadid,kraadides,Fahrenheit,Fahrenheiti,Fahrenheitis,Fahrenheitides,Fahrenheiti järgi,kraadi Fahrenheiti,kraadi Fahrenheiti järgi,kraadi F
++tablespoon|sl,spl.,supilusikatäis,supilusikatäit
++teaspoon|tl.,teelusikatäis,teelusikatäit
++hour|tunde,tunni aja,tunniks ajaks,tunnis
++month|k,kuu aega,kuu aja,kuus
++year|a,aastas
++oil-barrel|vaat,vaati
++megabyte|mega,megat
++gigabyte|giga,gigat
++liter-per-100-km|l 100 km kohta,liitrit 100 km kohta,liitrit 100 km peale,l 100 km peale,liitrit sajale
+=USD||USA dollarid,dollarid,taala,taalat,taalad,taalades,buck
+=USD||USA dollari,USA dollaris,USA dollarite,USA dollarites,USA dollaritesse,dollari,dollaris,dollarite,dollarites,dollaritesse
+=EUR||eurod,eurosid,eur,eurik,eurikut
+=EUR||euros,eurost,euroks,euroga,eurolt,eurole,euroni,eurode,eurodes,eurodesse
+=JPY||jeenid
+=JPY||Jaapani jeenis,Jaapani jeenist,Jaapani jeeniks,Jaapani jeeniga,Jaapani jeenilt,Jaapani jeenile,Jaapani jeenini,Jaapani jeenide,Jaapani jeenides,Jaapani jeenidesse,jeenis,jeenist,jeeniks,jeeniga,jeenilt,jeenile,jeenini,jeenide,jeenides,jeenidesse
++meter|+meetri,+meetris,+meetrite,+meetrites,+meetritesse
++mile|miilis,miilist,miiliks,miiliga,miililt,miilile,miilini,miilide,miilides,miilidesse
++yard|jardis,jardist,jardiks,jardiga,jardilt,jardile,jardini,jardide,jardides,jardidesse
++foot|jala,jalas,jalgade,jalgades,jalgadesse
++inch|tollis,tollist,tolliks,tolliga,tollilt,tollile,tollini,tollide,tollides,tollidesse
++nautical-mile|meremiilis,meremiilist,meremiiliks,meremiiliga,meremiililt,meremiilile,meremiilini,meremiilide,meremiilides,meremiilidesse
++light-year|valgusaastas,valgusaastast,valgusaastaks,valgusaastaga,valgusaastalt,valgusaastale,valgusaastani,valgusaastate,valgusaastates,valgusaastatesse
++gram|+grammis,+grammist,+grammiks,+grammiga,+grammilt,+grammile,+grammini,+grammide,+grammides,+grammidesse
++ounce|untsis,untsist,untsiks,untsiga,untsilt,untsile,untsini,untside,untsides,untsidesse
++pound|naelas,naelast,naelaks,naelaga,naelalt,naelale,naelani,naelade,naelades,naeladesse,naelte,naeltes,naeltesse
++tonne|tonnis,tonnist,tonniks,tonniga,tonnilt,tonnile,tonnini,tonnide,tonnides,tonnidesse
++carat|karaadi,karaadis,karaatide,karaatides,karaatidesse
++liter|+liitri,+liitris,+liitrite,+liitrites,+liitritesse
++cup|tassis,tassist,tassiks,tassiga,tassilt,tassile,tassini,tasside,tassides,tassidesse
++gallon|galloni,gallonis,gallonite,gallonites,gallonitesse
++pint|pindi,pindis,pintide,pintides,pintidesse
++quart|kvardi,kvardis,kvartide,kvartides,kvartidesse
++fluid-ounce|vedelikuuntsis,vedelikuuntsist,vedelikuuntsiks,vedelikuuntsiga,vedelikuuntsilt,vedelikuuntsile,vedelikuuntsini,vedelikuuntside,vedelikuuntsides,vedelikuuntsidesse
++tablespoon|supilusika,supilusikate,supilusikates,supilusikatesse
++teaspoon|teelusika,teelusikate,teelusikates,teelusikatesse
++oil-barrel|barreli,barrelis,barrelite,barrelites,barrelitesse
++acre|aakri,aakris,aakrite,aakrites,aakritesse
++hectare|hektari,hektaris,hektarite,hektarites,hektaritesse
++second|+sekundi,+sekundis,+sekundite,+sekundites,+sekunditesse
++minute|minuti,minutite,minutites,minutitesse,minutis
++hour|tunni,tundide,tundides,tundidesse
++day|päevast,päevaks,päevaga,päevalt,päevale,päevani,päevade,päevades,päevadesse,ööpäevast,ööpäevaks,ööpäevaga,ööpäevalt,ööpäevale,ööpäevani,ööpäevade,ööpäevades,ööpäevadesse,päevas,ööpäevas
++week|nädala,nädalate,nädalates,nädalatesse,nädalas
++month|kuust,kuuks,kuuga,kuult,kuule,kuuni,kuude,kuudes,kuudesse
++year|aastast,aastaks,aastaga,aastalt,aastale,aastani,aastate,aastates,aastatesse
++celsius|Celsiuse kraadis,Celsiuse kraadist,Celsiuse kraadiks,Celsiuse kraadiga,Celsiuse kraadilt,Celsiuse kraadile,Celsiuse kraadini,Celsiuse kraadide,Celsiuse kraadides,Celsiuse kraadidesse
++fahrenheit|Fahrenheiti kraadis,Fahrenheiti kraadist,Fahrenheiti kraadiks,Fahrenheiti kraadiga,Fahrenheiti kraadilt,Fahrenheiti kraadile,Fahrenheiti kraadini,Fahrenheiti kraadide,Fahrenheiti kraadides,Fahrenheiti kraadidesse
++kelvin|+kelvini,+kelvinis,+kelvinite,+kelvinites,+kelvinitesse
++knot|sõlmes,sõlmest,sõlmeks,sõlmega,sõlmelt,sõlmele,sõlmeni,sõlmede,sõlmedes,sõlmedesse
++degree|kraadis,kraadist,kraadiks,kraadiga,kraadilt,kraadile,kraadini,kraadide,kraadides,kraadidesse
++radian|radiaanis,radiaanist,radiaaniks,radiaaniga,radiaanilt,radiaanile,radiaanini,radiaanide,radiaanides,radiaanidesse
++watt|+vati,+vatis,+vattide,+vattides,+vattidesse
++metric-horsepower|hobujõu,hobujõus,hobujõudude,hobujõududes,hobujõududesse
++pascal|+paskali,+paskalis,+paskalite,+paskalites,+paskalitesse
++bar|+baaris,+baarist,+baariks,+baariga,+baarilt,+baarile,+baarini,+baaride,+baarides,+baaridesse
++joule|+džaulis,+džaulist,+džauliks,+džauliga,+džaulilt,+džaulile,+džaulini,+džaulide,+džaulides,+džaulidesse
++calorie|kalori,kaloris,kalorite,kalorites,kaloritesse
++kilocalorie|kilokalori,kilokaloris,kilokalorite,kilokalorites,kilokaloritesse
++kilowatt-hour|kilovatt-tunni,kilovatt-tunnis,kilovatt-tundide,kilovatt-tundides,kilovatt-tundidesse
++byte|+baidi,+baidis,+baitide,+baitides,+baitidesse
++bit|+biti,+bitis,+bittide,+bittides,+bittidesse
++hertz|+hertsis,+hertsist,+hertsiks,+hertsiga,+hertsilt,+hertsile,+hertsini,+hertside,+hertsides,+hertsidesse
++newton|+njuutoni,+njuutonis,+njuutonite,+njuutonites,+njuutonitesse
++volt|+voldi,+voldis,+voltide,+voltides,+voltidesse
++ampere|+ampri,+ampris,+amprite,+amprites,+ampritesse
++atmosphere|atmosfääris,atmosfäärist,atmosfääriks,atmosfääriga,atmosfäärilt,atmosfäärile,atmosfäärini,atmosfääride,atmosfäärides,atmosfääridesse
+>meter^2|ruutmeetri,ruutmeetris,ruutmeetrite,ruutmeetrites,ruutmeetritesse
+>kilometer^2|ruutkilomeetri,ruutkilomeetris,ruutkilomeetrite,ruutkilomeetrites,ruutkilomeetritesse
+>centimeter^2|ruutsentimeetri,ruutsentimeetris,ruutsentimeetrite,ruutsentimeetrites,ruutsentimeetritesse
+>foot^2|ruutjala,ruutjalas,ruutjalgade,ruutjalgades,ruutjalgadesse
+>inch^2|ruuttollis,ruuttollist,ruuttolliks,ruuttolliga,ruuttollilt,ruuttollile,ruuttollini,ruuttollide,ruuttollides,ruuttollidesse
+>mile^2|ruutmiilis,ruutmiilist,ruutmiiliks,ruutmiiliga,ruutmiililt,ruutmiilile,ruutmiilini,ruutmiilide,ruutmiilides,ruutmiilidesse
+>yard^2|ruutjardis,ruutjardist,ruutjardiks,ruutjardiga,ruutjardilt,ruutjardile,ruutjardini,ruutjardide,ruutjardides,ruutjardidesse
+>meter^3|kuupmeetri,kuupmeetris,kuupmeetrite,kuupmeetrites,kuupmeetritesse
+>centimeter^3|kuupsentimeetri,kuupsentimeetris,kuupsentimeetrite,kuupsentimeetrites,kuupsentimeetritesse
+>foot^3|kuupjala,kuupjalas,kuupjalgade,kuupjalgades,kuupjalgadesse
+>inch^3|kuuptollis,kuuptollist,kuuptolliks,kuuptolliga,kuuptollilt,kuuptollile,kuuptollini,kuuptollide,kuuptollides,kuuptollidesse
+=GBP||Briti nael,Briti naela,Briti naelad,Briti naelades,Inglise nael,Inglise naela
+=GBP||Suurbritannia naelsterlingi,Suurbritannia naelsterlingis,Suurbritannia naelsterlingite,Suurbritannia naelsterlingites,Suurbritannia naelsterlingitesse,naelsterlingi,naelsterlingis,naelsterlingite,naelsterlingites,naelsterlingitesse
+=CNY||Hiina jüaanis,Hiina jüaanist,Hiina jüaaniks,Hiina jüaaniga,Hiina jüaanilt,Hiina jüaanile,Hiina jüaanini,Hiina jüaanide,Hiina jüaanides,Hiina jüaanidesse,jüaanis,jüaanist,jüaaniks,jüaaniga,jüaanilt,jüaanile,jüaanini,jüaanide,jüaanides,jüaanidesse
+=CHF||Šveitsi frangi,Šveitsi frangis,Šveitsi frankide,Šveitsi frankides,Šveitsi frankidesse,frangi,frangis,frankide,frankides,frankidesse
+=AUD||Austraalia dollari,Austraalia dollaris,Austraalia dollarite,Austraalia dollarites,Austraalia dollaritesse,dollari,dollaris,dollarite,dollarites,dollaritesse
+=CAD||Kanada dollari,Kanada dollaris,Kanada dollarite,Kanada dollarites,Kanada dollaritesse,dollari,dollaris,dollarite,dollarites,dollaritesse
+=INR||India ruupias,India ruupiast,India ruupiaks,India ruupiaga,India ruupialt,India ruupiale,India ruupiani,India ruupiate,India ruupiates,India ruupiatesse,ruupias,ruupiast,ruupiaks,ruupiaga,ruupialt,ruupiale,ruupiani,ruupiate,ruupiates,ruupiatesse
+=SEK||Rootsi kroonis,Rootsi kroonist,Rootsi krooniks,Rootsi krooniga,Rootsi kroonilt,Rootsi kroonile,Rootsi kroonini,Rootsi kroonide,Rootsi kroonides,Rootsi kroonidesse,kroonis,kroonist,krooniks,krooniga,kroonilt,kroonile,kroonini,kroonide,kroonides,kroonidesse
+=NOK||Norra kroonis,Norra kroonist,Norra krooniks,Norra krooniga,Norra kroonilt,Norra kroonile,Norra kroonini,Norra kroonide,Norra kroonides,Norra kroonidesse,kroonis,kroonist,krooniks,krooniga,kroonilt,kroonile,kroonini,kroonide,kroonides,kroonidesse
+=PLN||Poola zloti,Poola zlotis,Poola zlottide,Poola zlottides,Poola zlottidesse,zloti,zlotis,zlottide,zlottides,zlottidesse
+=DKK||Taani kroonis,Taani kroonist,Taani krooniks,Taani krooniga,Taani kroonilt,Taani kroonile,Taani kroonini,Taani kroonide,Taani kroonides,Taani kroonidesse,kroonis,kroonist,krooniks,krooniga,kroonilt,kroonile,kroonini,kroonide,kroonides,kroonidesse
+=TRY||Türgi liiris,Türgi liirist,Türgi liiriks,Türgi liiriga,Türgi liirilt,Türgi liirile,Türgi liirini,Türgi liiride,Türgi liirides,Türgi liiridesse,liiris,liirist,liiriks,liiriga,liirilt,liirile,liirini,liiride,liirides,liiridesse
+=HUF||Ungari forinti,Ungari forintis,Ungari forintite,Ungari forintites,Ungari forintitesse,forinti,forintis,forintite,forintites,forintitesse
+=CZK||Tšehhi kroonis,Tšehhi kroonist,Tšehhi krooniks,Tšehhi krooniga,Tšehhi kroonilt,Tšehhi kroonile,Tšehhi kroonini,Tšehhi kroonide,Tšehhi kroonides,Tšehhi kroonidesse,kroonis,kroonist,krooniks,krooniga,kroonilt,kroonile,kroonini,kroonide,kroonides,kroonidesse
+=RUB||Vene rubla,Vene rublat,rublat,rublad
+=RUB||Vene rubla,Vene rublas,Vene rublade,Vene rublades,Vene rubladesse,rublas,rublast,rublaks,rublaga,rublalt,rublale,rublani,rublade,rublades,rubladesse
+=UAH||Ukraina grivnas,Ukraina grivnast,Ukraina grivnaks,Ukraina grivnaga,Ukraina grivnalt,Ukraina grivnale,Ukraina grivnani,Ukraina grivnade,Ukraina grivnades,Ukraina grivnadesse,grivnas,grivnast,grivnaks,grivnaga,grivnalt,grivnale,grivnani,grivnade,grivnades,grivnadesse
+=ISK||Islandi kroonis,Islandi kroonist,Islandi krooniks,Islandi krooniga,Islandi kroonilt,Islandi kroonile,Islandi kroonini,Islandi kroonide,Islandi kroonides,Islandi kroonidesse,kroonis,kroonist,krooniks,krooniga,kroonilt,kroonile,kroonini,kroonide,kroonides,kroonidesse
+=BTC||bitcoini,bitcoinis,bitcoinide,bitcoinides,bitcoinidesse
+=EEK||Eesti kroonid,eesti kroonides
+=EEK||Eesti kroonis,Eesti kroonist,Eesti krooniks,Eesti krooniga,Eesti kroonilt,Eesti kroonile,Eesti kroonini,Eesti kroonide,Eesti kroonides,Eesti kroonidesse,kroonis,kroonist,krooniks,krooniga,kroonilt,kroonile,kroonini,kroonide,kroonides,kroonidesse
+>1.5 hour|poolteist tundi,pooleteise tunni
++GBP|naeltes
+# "9st 17ni" is from 9 to 17, not a weight.
+stone|alone=kivid;kivi||
+%average|keskmine
+%julian|Juliuse aasta
+%twelfth|kaheteistkümnendik 365 päevast

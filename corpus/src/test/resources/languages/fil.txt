@@ -11,6 +11,7 @@ limandaang piso sa dolyar | 500 PHP → dolyar (USD)
 20% ng 500 | 20% × 500
 20% off sa 1500 | 1500 − 20% × 1500
 1500 less 20% | 1500 − 20% × 1500
+1500 pesos na may 20% discount | 1500 PHP − 20% × 1500 PHP
 37 celsius sa fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 100 kilometro kada oras sa metro kada segundo | 100 kilometers/hour → meters/second
 240 km sa takbong 80 kph | 240 kilometers ÷ 80 kilometers/hour
@@ -42,3 +43,5 @@ dec 25 | December 25, 2027
 isandaang piso | 100 PHP
 makalawa | January 1, 2027
 12 nn | December 30, 2026, 12:00 pm Luxembourg
+diskwento 20% sa 80 | 80 − 20% × 80
+20% diskwento sa 80 | 80 − 20% × 80

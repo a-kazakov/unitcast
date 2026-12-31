@@ -95,6 +95,7 @@ từ ngày 1/1/2026 đến ngày 30/4/2026 | April 30, 2026 − January 1, 2026
 1m75 | 1 meter + 75 centimeters
 12 giờ đêm | December 30, 2026, 0:00 Luxembourg
 2 giờ sang phút | 2 hours → minutes
+giảm 20% của 800k | 800.000 − 20% × 800.000
 2 triệu rưỡi | 2.500.000
 2 triệu rưỡi đồng | 2.500.000 VND
 1 triệu 2 | 1.200.000
@@ -111,3 +112,7 @@ hai trăm rưỡi đô sang đồng | 250 USD → VND
 1 triệu hai trăm rưỡi nghìn đồng sang đô | 1.250.000 VND → USD
 bao nhiêu gam trong một pound | 1 pound → grams
 từ 9 giờ đến 17 giờ | 17:00 − 9:00
+giảm 20% cho 80 | 80 − 20% × 80
+giảm giá 20% của 80 | 80 − 20% × 80
+giảm giá 20% trên 80 | 80 − 20% × 80
+80 giảm 20% | 80 − 20% × 80

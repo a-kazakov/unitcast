@@ -1,0 +1,178 @@
+# Serbian names that CLDR does not have, in Cyrillic and in Latin letters. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*tonne|тона,тоне,тону,!т,tona,tone,tonu,!t
+*metric-horsepower|коњска снага,коњске снаге,коњских снага,KS,КС,кс,konjska snaga,konjske snage,konjskih snaga,ks
+*EUR-cent|цент,цента,центи,центима,cent,centa,centi,centima
+*kilogram|кила,киле,килу,кило,kila,kile,kilu,kilo
+*kilocalorie|калорија,калорије,калоријама,kalorija,kalorije,kalorijama
+*hour|h
+*minute|мин,min
+*second|s
+*gram|!г,гр,!g,gr
+*century|в.,v.
+*celsius|!C,!c
+*month|мес,мес.,mes,mes.
+*week|недеља,недеље,недељу,седмица,nedelja,nedelje,nedelju,sedmica
+*BAM|марка,марке,марака,маркама,marka,marke,maraka,markama
+*RSD|динар,динара,динари,динаре,динарима,dinar,dinara,dinari,dinare,dinarima
+>meter^3|кубик,кубика,кубици,куб. м,м куб,кубним метрима,кубном метру,kubik,kubika,kubici,kub. m,m kub,kubnim metrima,kubnom metru
+>meter^2|квадрат,квадрата,квадрати,кв. м,кв.м,кв м,м кв,м кв.,квадратним метрима,квадратном метру,квадратног метра,м2,м²,kvadrat,kvadrata,kvadrati,kv. m,kv.m,kv m,m kv,m kv.,kvadratnim metrima,kvadratnom metru,kvadratnog metra
+>kilometer^2|кв. км,квадратним километрима,км2,kv. km,kvadratnim kilometrima
+>centimeter^2|квадратним центиметрима,kvadratnim centimetrima
+>foot^2|квадратним стопама,kvadratnim stopama
+square-decameter|one=ар;few=ара;ари||ar,ara,ari
+>0.5 hour|пола сата,pola sata
+>0.5 kilogram|пола киле,pola kile
+>0.5 liter|пола литра,пола литре,pola litra,pola litre
+>kilometer/hour|км/ч,км/х,км/h,kmh,км на сат,км на час,километара на час,километар на час,километра на час,километрима на сат,километрима на час,km na sat,km na čas,kilometara na čas,kilometar na čas,kilometra na čas,kilometrima na sat,kilometrima na čas
+>meter/second|м/с,метрима у секунди,metrima u sekundi
+>mile/hour|=mph,миљама на сат,миља на час,miljama na sat,milja na čas,мпх
+>megabit/second|=Mbps,мегабита у секунди,мегабит у секунди,megabita u sekundi,megabit u sekundi
+>revolution/minute|=rpm,обртаја у минути,обртаја у минуту,о/мин,обрт/мин,obrtaja u minuti,obrtaja u minutu,o/min,obrt/min
+&week:нед,day:д,hour:ч,minute:мин,second:с
+stone|one=стон;alone=стони;стона|st|ston,stoni,stona,ст,st
+tonne|one=тона;few=тоне;alone=тоне;тона|t|tona,tone,метричка тона,метричке тоне,метричких тона,тону,тоном,тонама,metrička tona,metričke tone,metričkih tona,tonu,tonom,tonama
+short-ton|one=кратка тона;few=кратке тоне;alone=кратке тоне;кратких тона||kratka tona,kratke tone,kratkih tona,америчка тона,америчке тоне,америчких тона,тона,тоне,američka tona,američke tone,američkih tona,tona,tone
+long-ton|one=дуга тона;few=дуге тоне;alone=дуге тоне;дугих тона||duga tona,duge tone,dugih tona,енглеска тона,енглеских тона,тона,engleska tona,engleskih tona,tona
+troy-ounce|one=тројска унца;few=тројске унце;alone=тројске унце;тројских унци|oz t|trojska unca,trojske unce,trojskih unci,оз т,фина унца,фине унце,финих унци,oz t,fina unca,fine unce,finih unci
+therm|one=терм;alone=терми;терма||term,termi,terma
+carat|one=карат;alone=карати;карата|ct|karat,karati,karata,каратом,цт,karatom,ct
+hour|one=сат;few=сата;сати|h|sat,sata,sati,х,сатом,сатима,сату,час,часа,часова,часови,часом,сат времена,сата времена,сати времена,h,satom,satima,satu,čas,časa,časova,časovi,časom,sat vremena,sata vremena,sati vremena
+decade|one=деценија;few=деценије;alone=деценије;деценија||decenija,decenije,деценију,деценијом,deceniju,decenijom
+century|one=век;few=века;alone=векови;векова|век|vek,veka,vekovi,vekova,+веком,вијек,вијека,вековима,+vekom,vijek,vijeka,vekovima
+person|few=особе;alone=особе;особа||osobe,osoba,особу,особи,људи,човек,човека,човјек,особама,ос.,osobu,osobi,ljudi,čovek,čoveka,čovjek,osobama,os.
+user|one=корисник;alone=корисници;корисника||korisnik,korisnici,korisnika,корисницима,korisnicima
+piece|one=комад;alone=комади;комада|ком.|komad,komadi,komada,ком.,ком,комаду,комадима,kom.,kom,komadu,komadima
+item|few=ставке;one=ставка;alone=ставке;ставки||stavke,stavka,stavki,ставку,ставком,артикал,артикла,артикала,stavku,stavkom,artikal,artikla,artikala
+token|one=токен;alone=токени;токена||token,tokeni,tokena,токенима,tokenima
+decibel|one=децибел;alone=децибели;децибела|dB|decibel,decibeli,decibela,децибелима,decibelima
+US-cent|one=амерички цент;few=америчка цента;alone=амерички центи;америчких центи|¢|američki cent,američka centa,američki centi,američkih centi,цент,цента,центи,центима,cent,centa,centi,centima
+EUR-cent|one=евроцент;few=евроцента;alone=евроценти;евроценти||evrocent,evrocenta,evrocenti,еуроцент,еуроцента,еуроценти,цент,цента,центи,центима,eurocent,eurocenta,eurocenti,cent,centa,centi,centima
+penny|one=пени;few=пенија;alone=пенији;пенија||peni,penija,peniji,пенс,пенса,пенси,pens,pensa,pensi
+kopeck|few=копејке;one=копејка;alone=копејке;копејки||kopejke,kopejka,kopejki
+calorie|one=мала калорија;few=мале калорије;alone=мале калорије;малих калорија|cal|mala kalorija,male kalorije,malih kalorija
+arcminute|one=угаони минут;few=угаона минута;alone=угаони минути;угаоних минута|уг. мин|ugaoni minut,ugaona minuta,ugaoni minuti,ugaonih minuta,уг. мин,лучни минут,лучна минута,лучних минута,лучни минути,&минут,&минута,&минути,&мин,ug. min,lučni minut,lučna minuta,lučnih minuta,lučni minuti,&minut,&minuta,&minuti,&min
+arcsecond|one=угаона секунда;few=угаоне секунде;alone=угаоне секунде;угаоних секунди|уг. сек|ugaona sekunda,ugaone sekunde,ugaonih sekundi,уг. сек,лучна секунда,лучне секунде,лучних секунди,&секунда,&секунде,&секунди,&сек,ug. sek,lučna sekunda,lučne sekunde,lučnih sekundi,&sekunda,&sekunde,&sekundi,&sek
+watt-hour|one=ват-сат;few=ват-сата;ват-сати|Wh|vat-sat,vat-sata,vat-sati,+ват-сат,+ват-сата,+ват-сати,+ватсат,+ватсати,+vat-sat,+vat-sata,+vat-sati,+vatsat,+vatsati
+ampere-hour|one=ампер-сат;few=ампер-сата;ампер-сати|Ah|amper-sat,amper-sata,amper-sati,+ампер-сат,+ампер-сата,+ампер-сати,+amper-sat,+amper-sata,+amper-sati
+metric-horsepower|one=коњска снага;few=коњске снаге;alone=коњске снаге;коњских снага|КС|konjska snaga,konjske snage,konjskih snaga,KS,КС,ks,к.с.,коњ,коња,k.s.,konj,konja
+horsepower|one=британска коњска снага;few=британске коњске снаге;alone=британске коњске снаге;британских коњских снага|hp|britanska konjska snaga,britanske konjske snage,britanskih konjskih snaga,коњска снага,коњске снаге,коњских снага,konjska snaga,konjske snage,konjskih snaga
+turn|one=пун окрет;few=пуна окрета;alone=пуни окрети;пуних окрета||pun okret,puna okreta,puni okreti,punih okreta,окрет,окрета,okret,okreta
+revolution|one=обртај;alone=обртаји;обртаја|обрт.|obrtaj,obrtaji,obrtaja,обрт.,обртајем,obrt.,obrtajem
+beat|one=откуцај;alone=откуцаји;откуцаја||otkucaj,otkucaji,otkucaja,ударац,удараца,udarac,udaraca
+millennium|one=миленијум;alone=миленијуми;миленијума||milenijum,milenijumi,milenijuma,хиљадугодиште,hiljadugodište
+angstrom|one=ангстрем;alone=ангстреми;ангстрема|Å|angstrem,angstremi,angstrema
+torr|one=тор;alone=тори;тора|Torr|tor,tori,tora
+gradian|one=градијан;alone=градијани;градијана|gon|gradijan,gradijani,gradijana,гон,гона,gon,gona
+curie|one=кири;alone=кирији;кирија|Ci|kiri,kiriji,kirija
+roentgen|one=рендген;alone=рендгени;рендгена|R|rendgen,rendgeni,rendgena
+rem|one=рем;alone=реми;рема|rem|rem,remi,rema
+erg|one=ерг;alone=ерги;ерга|erg|erg,ergi,erga
+diopter|few=диоптрије;one=диоптрија;alone=диоптрије;диоптрија||dioptrije,dioptrija,диоптрију,dioptriju
+league|few=лиге;one=лига;alone=лиге;лига||lige,liga
+cubit|one=лакат;few=лакта;alone=лакти;лаката||lakat,lakta,lakti,lakata
+hand|one=длан;few=длана;alone=длани;дланова||dlan,dlana,dlani,dlanova
+ton-of-tnt|one=тона тротила;few=тоне тротила;alone=тоне тротила;тона тротила|t TNT|tona trotila,tone trotila
+ton-of-oil|one=тона еквивалентне нафте;few=тоне еквивалентне нафте;alone=тоне еквивалентне нафте;тона еквивалентне нафте|toe|tona ekvivalentne nafte,tone ekvivalentne nafte,тона нафте,tona nafte
++meter|м,м.,+метру,+метрима,мет.,+metru,+metrima,met.,+метре,метрима,+metre,metru,метру
++kilometer|км,км.,km.,kilometru,километру
++centimeter|цм,см,цм.,сантиметар,сантиметра,сантиметара,сантиметри,santimetar,santimetra,santimetara,santimetri,santimetre,santimetru,santimetrima,santimetrom,сантиметре,сантиметру,сантиметрима,сантиметром,centimetru,центиметру
++millimeter|мм,milimetru,милиметру
++decimeter|дм
++mile|миљу,миљама,миљи,миља,миље,milju,miljama,milji,milja,milje
++yard|јардима,jardima,jardu,јарду
++foot|стопа,стопама,стопу,stopa,stopama,stopu,stopi,стопи
++inch|инчима,инчу,цол,цола,цоле,палац,палца,палаца,inčima,inču,col,cola,cole,palac,palca,palaca,инче
++nautical-mile|наутичким миљама,морска миља,морске миље,морских миља,NM,nautičkim miljama,morska milja,morske milje,morskih milja
++gram|г,гр,гр.,+граму,+грамима,+gramu,+gramima,gr.,граме,грамима,+grame,+граме,gramu,граму
++kilogram|кг,кг.,киле,кила,килу,килама,кило,kg.,kile,kila,kilu,kilama,kilo,kilogramu,килограму
++milligram|мг
++decagram|дека,dag,dkg,даг,деке,deka,deke
++ounce|унцу,унцама,унца,uncu,uncama,unca,unci,унци
++pound|фунту,фунтама,фунта,funtu,funtama,funta,funti,фунти
++liter|л,л.,+литру,+литрима,лит.,литре,литри,литара,+litru,+litrima,lit.,litre,litri,litara,литрима,litru,литру
++milliliter|мл,mililitru,милилитру
++deciliter|дл,деци,deci
++hectoliter|хл
++cup|чаша,чаше,чашу,чашама,шољу,шољама,шалица,шалице,čaša,čaše,čašu,čašama,šolju,šoljama,šalica,šalice
++gallon|галонима,галону,galonima,galonu,галоне
++tablespoon|супена кашика,супене кашике,супених кашика,велика кашика,велике кашике,великих кашика,кашику,кашикама,жлица,жлице,supena kašika,supene kašike,supenih kašika,velika kašika,velike kašike,velikih kašika,kašiku,kašikama,žlica,žlice
++teaspoon|кафена кашичица,кафене кашичице,кафених кашичица,мала кашика,мале кашике,чајна кашичица,чајне кашичице,кашичицу,кашичицама,kafena kašičica,kafene kašičice,kafenih kašičica,mala kašika,male kašike,čajna kašičica,čajne kašičice,kašičicu,kašičicama
++pint|пинту,пинтама,pintu,pintama
++hectare|ха,хектарима,хектару,hektarima,hektaru,хектаре
++second|с,+секундама,сек.,секунд,+sekundama,sek.,sekund,sekundi,секунди
++minute|минутима,минуту,минуте,минути,мин.,minutima,minutu,minute,minuti,min.
++hour|ч,ч.,х.,h.,сате,сатима,sate,satima,satu,сату
++day|данима,дн.,д,danima,dn.,d,дане,dane,danu,дану
++week|седмица,седмице,седмицу,седмици,седмицама,недељама,недељу дана,недеље дана,недеља дана,седмицу дана,нед,тједан,sedmica,sedmice,sedmicu,sedmici,sedmicama,nedeljama,nedelju dana,nedelje dana,nedelja dana,sedmicu dana,ned,tjedan,nedelji,недељи
++month|месецима,месецу,месечно,месец дана,мјесец,мјесеца,мјесеци,мјесец дана,mesecima,mesecu,mesečno,mesec dana,mjesec,mjeseca,mjeseci,mjesec dana
++year|годинама,години,г.,годину дана,година дана,godinama,godini,g.,godinu dana,godina dana
++celsius|°Ц,степен Целзијусов,степени Целзијусових,Целзијус,Целзијуса,Целзијусу,Целзијусе,Целзијуси,Целзијусима,Целзијусов,Целзијусове,Целзијусових,Целзијевих степени,степен,степена,степени,ступањ,ступња,ступњева,степенима,stepen Celzijusov,stepeni Celzijusovih,Celzijus,Celzijusa,Celzijusu,Celzijuse,Celzijusi,Celzijusima,Celzijusov,Celzijusove,Celzijusovih,Celzijevih stepeni,stepen,stepena,stepeni,stupanj,stupnja,stupnjeva,stepenima
++fahrenheit|степен Фаренхајтов,степени Фаренхајтових,Фаренхајт,Фаренхајта,Фаренхајту,Фаренхајте,Фаренхајти,Фаренхајтима,Fahrenheit,Fahrenheita,степен,степена,степени,степенима,stepen Farenhajtov,stepeni Farenhajtovih,Farenhajt,Farenhajta,Farenhajtu,Farenhajte,Farenhajti,Farenhajtima,stepen,stepena,stepeni,stepenima
++kelvin|степени Келвина,келвинима,келвини,stepeni Kelvina,kelvinima,kelvini
++oil-barrel|барелима,буре,бурета,буради,barelima,bure,bureta,buradi,бареле
++byte|Б,бајтове,бајтовима,bajtu,бајту
++kilobyte|КБ,килобајте,килобајтима,kilobajtu,килобајту
++megabyte|МБ,мега,мегабајтима,mega,megabajtima,мегабајте,megabajtu,мегабајту
++gigabyte|ГБ,гига,гигабајтима,giga,gigabajtima,гигабајте,gigabajtu,гигабајту
++kilowatt|кВ,кв,киловатима,kilovatima,kilovatu,киловату
++watt|+ватима,+vatima,vatu,вату
++joule|+џулима,+džulima,џуле,џулима
++bar|барима,barima,баре
++kilowatt-hour|кВч,киловатсат,киловатсати,киловатсата,киловат сати,киловат-сатима,kilovatsat,kilovatsati,kilovatsata,kilovat sati,kilovat-satima
++knot|чворовима,čvorovima
++atmosphere|атм.,atm.
+=USD||долар,долара,долари,доларе,доларима,долару,амерички долари,америчке доларе,америчким доларима,dolar,dolara,dolari,dolare,dolarima,dolaru,američki dolari,američke dolare,američkim dolarima
+=EUR||евро,евра,еври,евре,евру,еврима,еуро,еура,еуре,еурима,еврића,еврићу,evro,evra,evri,evre,evru,evrima,euro,eura,eure,eurima,evrića,evriću
+=GBP||фунта,фунте,фунти,фунтама,британским фунтама,фунта стерлинга,фунти стерлинга,funta,funte,funti,funtama,britanskim funtama,funta sterlinga,funti sterlinga
+=CHF||франак,франка,франака,франци,франке,францима,швајцарски франци,швајцарске франке,швајцарским францима,franak,franka,franaka,franci,franke,francima,švajcarski franci,švajcarske franke,švajcarskim francima
+=TRY||турских лира,лира,лире,лирама,turskih lira,lira,lire,lirama
+=HUF||форинти,форинтама,форинта,forinti,forintama,forinta
+=RUB||рубља,рубље,рубљи,рубаља,рубљама,rublja,rublje,rublji,rubalja,rubljama
+=RSD|дин,дин.,din,din.|динар,динара,динари,динаре,динарима,динару,српских динара,српски динари,српским динарима,dinar,dinara,dinari,dinare,dinarima,dinaru,srpskih dinara,srpski dinari,srpskim dinarima
+=BAM|!!КМ,!!KM|конвертибилна марка,конвертибилне марке,конвертибилних марака,марака,конвертибилним маркама,маркама,konvertibilna marka,konvertibilne marke,konvertibilnih maraka,maraka,konvertibilnim markama,markama
+=MKD||денари,денарима,denari,denarima
+=BTC||биткоин,биткоина,биткоини,биткоинима,битцоин,битцоина,bitkoin,bitkoina,bitkoini,bitkoinima,bitcoin,bitcoina
+=HRK||куна,куне,кунама,kuna,kune,kunama
+>0.01 RSD|пара,паре,para,pare
++liter-per-100-km|l na 100 km,литара на 100 км,литра на 100 км,литар на 100 км,l na 100,литара на сто,litara na 100 km,litra na 100 km,litar na 100 km,litara na sto,л/100 км,л на 100 км,л на 100
++furlong|фурлонзе,фурлонзима
++parsec|парсеце,парсецима
++carat|карате,каратима
++quart|кварте,квартима
++bushel|бушеле,бушелима
++acre|акере,акерима,akru,акру
++dunam|дунаме,дунамима
++century|векове,вековима
++newton|њутне,њутнима
++newton-meter|њутн-метре,њутн-метрима
++pascal|паскале,паскалима
++bit|битове,битовима
++hertz|херце,херцима
++radian|радијане,радијанима
++ampere|ампере,амперима
++ohm|оме,омима
++farad|фараде,фарадима
++coulomb|кулоне,кулонима
++sievert|сиверте,сивертима
++gray|греје,грејима
++becquerel|бекереле,бекерелима
++terabyte|терабајте,терабајтима,terabajtu,терабајту
++petabyte|петабајте,петабајтима
+*gigabyte|gb
+*terabyte|tb
++RSD|рсд,dinaru,динару
++EUR|еур,evru,евру
++USD|усд,dolaru,долару
++kilocalorie|ккал,кцал,kilokaloriji,килокалорији
++kilojoule|кј
+>meter^2|квадрату,kvadratu
+# One of a unit: these are not counted after the word for "how many", which also asks "how much".
+?|сат,дан,месец,минут,метар,километар,центиметар,сантиметар,милиметар,јард,инч,грам,килограм,литар,милилитар,галон,хектар,акер,бајт,килобајт,мегабајт,гигабајт,терабајт,џул,ват,киловат,долар,евро,франак,динар,форинт,јен,јуан,sat,dan,mesec,minut,metar,kilometar,centimetar,santimetar,milimetar,jard,inč,gram,kilogram,litar,mililitar,galon,hektar,aker,bajt,kilobajt,megabajt,gigabajt,terabajt,džul,vat,kilovat,dolar,evro,franak,dinar,forint,jen,juan
+?|in|sekundi,minuti,minutu,satu,času,danu,nedelji,sedmici,mesecu,godini,metru,kilometru,centimetru,santimetru,milimetru,milji,jardu,stopi,palcu,inču,gramu,kilogramu,toni,unci,funti,litru,mililitru,decilitru,galonu,hektaru,bajtu,kilobajtu,megabajtu,gigabajtu,terabajtu,kaloriji,kilokaloriji,vatu,kilovatu,dolaru,euru,franku,dinaru,forintu,rublju,jenu,juanu,kruni,kuni,секунди,минути,минуту,сату,часу,дану,недељи,седмици,месецу,години,метру,километру,центиметру,сантиметру,милиметру,миљи,јарду,стопи,палцу,инчу,граму,килограму,тони,унци,фунти,литру,милилитру,децилитру,галону,хектару,бајту,килобајту,мегабајту,гигабајту,терабајту,калорији,килокалорији,вату,киловату,долару,еуру,франку,динару,форинту,рубљу,јену,јуану,круни,куни
++tonne|toni,тони
++calorie|kaloriji,калорији
++CHF|franku,франку
+%average|просек
+%julian|јулијанска година
+%twelfth|дванаестина од 365 дана

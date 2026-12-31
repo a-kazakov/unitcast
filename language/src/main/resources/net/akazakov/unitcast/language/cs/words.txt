@@ -17,7 +17,7 @@ off: sleva z, slevy z, slevu z, sleva na, slevy na, slevu na, sleva ze, slevy ze
 percent-off: -
 off-after: sleva, slevy, slevou, se slevou
 off-before: sleva, slevy, slevu
-by: krát, na, x
+by: krát, na
 choose: nad
 at: v, ve, při, po, o, rychlostí, při rychlosti, průměrnou rychlostí, u
 at-after: -
@@ -55,24 +55,24 @@ now: teď, nyní, kolik je hodin, kolik je teď hodin, kolik je nyní hodin, kol
 noon: poledne, v poledne
 midnight: půlnoc, o půlnoci, půlnoci
 before-noon: ráno, dopoledne, nad ránem, hodin ráno, hodiny ráno, hodin dopoledne
-after-noon: odpoledne, večer, hodin odpoledne, hodiny odpoledne, hodin večer
+after-noon: odpoledne, večer, hodin odpoledne, hodiny odpoledne, hodin večer, dnes večer
 night: v noci
 oclock: h, hod, hod., hodin
 oclock-before: v, ve
 and-half: -
 past-oclock: min, min., minut, minuty
-half-past 12: půl jedné, v půl jedné
-half-past 1: půl druhé, v půl druhé
-half-past 2: půl třetí, v půl třetí
-half-past 3: půl čtvrté, v půl čtvrté
-half-past 4: půl páté, v půl páté
-half-past 5: půl šesté, v půl šesté
-half-past 6: půl sedmé, v půl sedmé
-half-past 7: půl osmé, v půl osmé
-half-past 8: půl deváté, v půl deváté
-half-past 9: půl desáté, v půl desáté
-half-past 10: půl jedenácté, v půl jedenácté
-half-past 11: půl dvanácté, v půl dvanácté
+half-past 12: půl jedné, v půl jedné, půl 1
+half-past 1: půl druhé, v půl druhé, půl 2
+half-past 2: půl třetí, v půl třetí, půl 3
+half-past 3: půl čtvrté, v půl čtvrté, půl 4
+half-past 4: půl páté, v půl páté, půl 5
+half-past 5: půl šesté, v půl šesté, půl 6
+half-past 6: půl sedmé, v půl sedmé, půl 7
+half-past 7: půl osmé, v půl osmé, půl 8
+half-past 8: půl deváté, v půl deváté, půl 9
+half-past 9: půl desáté, v půl desáté, půl 10
+half-past 10: půl jedenácté, v půl jedenácté, půl 11
+half-past 11: půl dvanácté, v půl dvanácté, půl 12
 zone-before: -
 zone-after: času, čas, místního času
 this: tento, tato, toto, tuto, tenhle, tahle, tuhle, tohle
@@ -80,6 +80,7 @@ next: příští, další, následující
 last: minulý, minulá, minulé, minulou, minulého
 place-ending: ze>ha, ze>ga, ze>cha, ce>ka, ře>ra, ě>o, ě>a, ě>, e>a, e>o, e>, y>a, a>, a>o, u>o, u>, i>, ni>eň, i>ň, i>ť, zni>zeň, ci>ec, ích>e, ách>y, ech>y, ých>é, ých>y, ém>ý, ém>é, ém>o, é>á, ou>a
 place Prague: Praha, pražského, českého, středoevropského, SEČ, Česku
+place Brno: Brno, Brně
 place London, United Kingdom: londýnského, britského
 place New York: New York, newyorského, newyorkského
 place Tokyo: tokijského, japonského
@@ -93,13 +94,19 @@ place San Francisco: San Francisco
 place Chicago: Chicago
 place Toronto: Toronto
 place Barcelona, Spain: Barcelona
+place Ostrava: Ostrava
+place Liberec: Liberec
 place Bratislava: Bratislava, slovenského
+place Kosice: Košice
+place Karlovy Vary: Karlovy Vary
 place Istanbul: Istanbul
 place Athens, Greece: Atény
 place Washington D.C.: Washington
 place Miami: Miami
 place Boston: Boston
 place Riga: Riga, Rize
+place Zadar: Zadar
+place Split: Split
 place Manila: Manila
 place Melbourne: Melbourne
 place Canberra: Austrálie

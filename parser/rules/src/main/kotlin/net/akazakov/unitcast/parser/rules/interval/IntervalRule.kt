@@ -28,6 +28,7 @@ import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
 import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 
 /**
@@ -37,9 +38,10 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
  * |---|---|
  * | `a to b`, `a until b` | b − a |
  * | `from a to b`, `from a until b` | b − a |
- * | `between a and b` | b − a |
+ * | `between a and b`, `a and b` | b − a |
  * | a unit and then `from a to b` or `between a and b`, at the beginning | the same in this unit |
- * | `9 to b`, `from 9 to b`, `9 - b`, `a to 5`, a and b times of day | the same: the whole number is an hour |
+ * | `9 to b`, `from 9 to b`, `9 - b`, `a to 5`, a and b times of day | the same: the number is an hour, or `9.30` |
+ * | `from 9 to 17` | the same; from an hour after 12, both are 24-hour times |
  * | `until b` and a unit before it, at the beginning | b − now, in this unit; a time of day is the next one |
  * | `until b` at the beginning, `b until-after` | b − now; a time of day is the next one |
  * | `a - b`, two times of day without a zone, a before b | b − a |
@@ -63,6 +65,8 @@ public object IntervalRule : ContextRule {
         listOf(
             infix(to),
             infix(until),
+            // Some languages put "between" after the two moments, or not at all.
+            infix(and) { left, right -> left.type.isMoment && left.type == right.type },
             SignPart(Operator.Subtract) { context, left, right ->
                 val end = PlainHours.of(right) ?: right
                 context.moments.takeIf { it.isBareTime(left) && it.isBareTime(end) && left.isBefore(end) }
@@ -81,15 +85,17 @@ public object IntervalRule : ContextRule {
             },
         )
 
-    private fun infix(role: WordRole): RulePart =
+    private fun infix(role: WordRole, isPossible: (Operand, Operand) -> Boolean = { _, _ -> true }): RulePart =
         InfixPart(Trigger.Word(role), Level.Conversion, right = Level.Sum, isUnusual = true) { context, left, right ->
-            interval(context.moments, left, right)
+            if (isPossible(left, right)) interval(context.moments, left, right) else null
         }
 
-    /** A whole number after a time of day is an hour. */
-    private fun interval(moments: MomentAlgebra, start: Operand, end: Operand): Outcome {
-        val hour = if (moments.isBareTime(start)) PlainHours.after(start, end) else null
-        return moments.interval(start, hour ?: end)
+    /** A whole number after a time of day is an hour. A unit of duration after it is separate from it. */
+    private fun interval(moments: MomentAlgebra, start: Operand, end: Operand): Outcome? {
+        val isTime = moments.isBareTime(start)
+        val hour = if (isTime) PlainHours.after(start, end) else null
+        val isDuration = end.node is Quantity && end.type.dimension == moments.duration
+        return if (isTime && isDuration) null else moments.interval(start, hour ?: end)
     }
 
     private fun Operand.isBefore(other: Operand): Boolean = (node as TimeOfDay).time < (other.node as TimeOfDay).time
@@ -153,7 +159,11 @@ public object IntervalRule : ContextRule {
                 middles.mapNotNull { scope.roleAt(start.end, it) }
                     .flatMap { scope.expressionsAt(it.end) }
                     .mapNotNull { end ->
-                        start.toLiteral(end) { first, last -> interval(scope.context.moments, first, last) }
+                        start.toLiteral(end) { first, last ->
+                            val hour = if (opens == from && last.type.isPlain) PlainHours.of(first) else null
+                            val end = if (hour == null) null else PlainHours.endAfter(first, last)
+                            interval(scope.context.moments, hour ?: first, end ?: last)
+                        }
                     }
             }
         }

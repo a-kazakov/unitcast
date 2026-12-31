@@ -1,0 +1,127 @@
+# Swedish names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*scandinavian-mile|mil,milen
+*SEK|$kr,$kr.,krona,kronor
+*USD|dollar
+*pound|pund
+*GBP|pund
+*CHF|franc
+*piece|st,st.
+*EUR-cent|cent
+*celsius|!c,!C
+*IRR|rial
+*hour|h
+*week|v,v.
+>meter^2|kvm
+>meter^3|kubik,kbm
+>centimeter^3|cc
+>15 minute|kvart,kvarten,kvartar,kvarts timme,kvarts
+>0.5 hour|halvtimme,halvtimmar,halvtimmen
+SEK-cent|öre||ören
+>1000 SEK|tkr,tusenlapp,tusenlappar
+>1000000 SEK|mkr,mnkr,Mkr
+>1000000000 SEK|mdkr
+>SEK/kilogram|kr kilot,kronor kilot
+>SEK/hour|kr timmen,kronor timmen
+>SEK/liter|kr litern,kronor litern
+>SEK/meter|kr metern,kronor metern
+>SEK/piece|kr styck,kronor styck,kr styckt,kr stycket,kr st
+>revolution/minute|=rpm,varv per minut,varv/min,v/min
+>beat/minute|=bpm,slag per minut,slag/min
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|km/tim,km/timme,kmh,km i timmen,kilometer i timmen
+>mile/hour|mph,miles i timmen,miles per timme
+&week:v,day:d,hour:h,minute:min,second:s
+metric-horsepower|one=hästkraft;hästkrafter|hk|hk,hästar
+horsepower|one=brittisk hästkraft;brittiska hästkrafter|hp|hp
+day|one=dag;dagar|d|dagen,dygn,dygnet,dygns,dags,dagars,d
+short-ton|one=amerikanskt ton;amerikanska ton|short ton|short ton
+long-ton|one=brittiskt ton;brittiska ton||
+nautical-mile|one=nautisk mil;nautiska mil|NM|!NM,sjömil,distansminut,distansminuter
+fluid-ounce|one=flytande uns;flytande uns|fl oz|fluid ounce,fluid ounces
+imperial-gallon|one=brittisk gallon;brittiska gallon|br. gal|br. gal
+imperial-pint|one=brittisk pint;brittiska pint|br. pt|br. pt
+acre-foot|acre-fot|ac·ft|
+fortnight|one=tvåveckorsperiod;tvåveckorsperioder||
+light-speed|one=ljushastighet;ljushastigheter||ljusets hastighet,ljushastigheten
+pound-force|pundkraft|lbf|
+pound-foot|pundfot|lbf·ft|
+kilowatt-hour-per-100-km|one=kilowattimme per 100 kilometer;kilowattimmar per 100 kilometer|kWh/100 km|kWh/100km
+watt-hour|one=wattimme;wattimmar|Wh|+wattimme,+wattimmar
+ampere-hour|one=amperetimme;amperetimmar|Ah|+amperetimme,+amperetimmar
+person|one=person;personer|pers.|pers.,pers,människor,människa
+user|one=användare;användare||
+piece|one=styck;stycken|st|st,st.,stycke
+token|one=token;token||tokens
+decibel|decibel|dB|
+EUR-cent|eurocent||
+US-cent|one=amerikansk cent;amerikanska cent|¢|cent
+penny|one=penny;pence||
+kopeck|kopek||kopeker
+turn|one=vindning;vindningar||
+beat|slag||hjärtslag
+millennium|one=årtusende;årtusenden||millennium,millennier
+angstrom|ångström|Å|
+league|one=league;leagues||
+cubit|one=kubit;kubiter||
+scandinavian-mile|one=mil;mil||
+hand|one=handsbredd;handsbredder||
+torr|torr|Torr|
+gradian|one=nygrad;nygrader|gon|
+curie|curie|Ci|
+roentgen|röntgen|R|
+ton-of-tnt|ton TNT|t TNT|
+ton-of-oil|ton oljeekvivalenter|toe|ton oljeekvivalent
+diopter|one=dioptri;dioptrier|dpt|
++kilogram|kilo,kilon,kilot
++hectogram|hekto,hektot
++gram|gr
++tonne|tonnet
++mile|miles,engelsk mil,engelska mil
++ounce|ounce
++inch|tums
++meter|metern
++liter|litern
++deciliter|deci
++centimeter|centi
++cup|cup,cups,koppen
++tablespoon|matskeden
++teaspoon|teskeden
++hour|tim.,timmen,timma
++minute|minuten,min.
++second|sekunden,sek.
++week|veckan
++month|månaden,mån.
++year|året
++celsius|Celsius,grader,grad,grader C,grad C,celsiusgrader,plusgrader
++fahrenheit|Fahrenheit,grader,grad,grader F,grad F
++acre|acre,acres
++oil-barrel|oljefat
++byte|bytes
++megabyte|mega,meg
++gigabyte|giga,gig
++kilocalorie|kalori,kalorier
+=USD||dollars,US-dollar,amerikanska dollars
+=EUR||euros,euron
+=GBP||engelska pund,engelskt pund,pund sterling
+=CHF||schweizerfranc,schweiziska francs,francs
+=SEK||spänn,svenska kr,kronorna,kronan
+=NOK||norska kr
+=PLN||zlotys
+=DKK||danska kr
+=CZK||tjeckiska kronor,tjeckisk krona
+=ISK||isländska kr
+=BTC||bitcoin,bitcoins
++liter-per-100-km|l på 100 km,liter på 100 km,liter per 100 km,l per 100 km
++day|dar
+>0.75 hour|trekvart,tre kvart,trekvarts timme
+>meter^2|kvadrat
++SEK|svenska
++DKK|danska
++NOK|norska
++SEK|kr
+%average|genomsnitt
+%julian|julianskt år
+%twelfth|en tolftedel av 365 dagar

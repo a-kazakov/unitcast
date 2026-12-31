@@ -1,0 +1,93 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: RS , . day 24
+latin: yes
+plural one: v = 0 and i % 10 = 1 and i % 100 != 11 or f % 10 = 1 and f % 100 != 11
+plural few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14 or f % 10 = 2..4 and f % 100 != 12..14
+month 1: јануар, јан, januar, jan
+month 2: фебруар, феб, februar, feb
+month 3: март, мар, mart, mar
+month 4: април, апр, april, apr
+month 5: мај, maj
+month 6: јун, jun
+month 7: јул, jul
+month 8: август, авг, avgust, avg
+month 9: септембар, сеп, septembar, sep
+month 10: октобар, окт, oktobar, okt
+month 11: новембар, нов, novembar, nov
+month 12: децембар, дец, decembar, dec
+weekday 1: понедељак, пон, ponedeljak, pon, понедељка
+last-weekday 1: прошлог понедељка, prošlog ponedeljka
+this-weekday 1: у понедељак, u ponedeljak
+next-weekday 1: следећег понедељка, sledećeg ponedeljka
+weekday 2: уторак, уто, utorak, uto, уторка
+last-weekday 2: прошлог уторка, prošlog utorka
+this-weekday 2: у уторак, u utorak
+next-weekday 2: следећег уторка, sledećeg utorka
+weekday 3: среда, сре, sreda, sre, среде, среду
+last-weekday 3: прошле среде, prošle srede
+this-weekday 3: у среду, u sredu
+next-weekday 3: следеће среде, sledeće srede
+weekday 4: четвртак, чет, četvrtak, čet, четвртка
+last-weekday 4: прошлог четвртка, prošlog četvrtka
+this-weekday 4: у четвртак, u četvrtak
+next-weekday 4: следећег четвртка, sledećeg četvrtka
+weekday 5: петак, petak, петка
+last-weekday 5: прошлог петка, prošlog petka
+this-weekday 5: у петак, u petak
+next-weekday 5: следећег петка, sledećeg petka
+weekday 6: субота, суб, subota, sub, суботе, суботу
+last-weekday 6: прошле суботе, prošle subote
+this-weekday 6: у суботу, u subotu
+next-weekday 6: следеће суботе, sledeće subote
+weekday 7: недеља, нед, nedelja, ned, недеље, недељу
+last-weekday 7: прошле недеље, prošle nedelje
+this-weekday 7: у недељу, u nedelju
+next-weekday 7: следеће недеље, sledeće nedelje
+from-today 0: данас, danas
+from-today 1: сутра, sutra
+from-today 2: прекосутра, prekosutra
+from-today -1: јуче, juče
+from-today -2: прекјуче, prekjuče
+before-noon: AM
+after-noon: PM
+date: {day}. {month} {year}.
+time: {time} {half}
+ahead year: one=за {0} годину;few=за {0} године;за {0} година
+ahead day: one=за {0} дан;за {0} дана
+ahead hour: one=за {0} сат;few=за {0} сата;за {0} сати
+ahead minute: one=за {0} минут;за {0} минута
+ahead second: one=за {0} секунду;few=за {0} секунде;за {0} секунди
+passed year: one=пре {0} године;few=пре {0} године;пре {0} година
+passed day: пре {0} дана
+passed hour: one=пре {0} сата;few=пре {0} сата;пре {0} сати
+passed minute: пре {0} минута
+passed second: one=пре {0} секунде;few=пре {0} секунде;пре {0} секунди
+number 0: нула, нуле, нули, нулу, нулом
+number 1: један, једно, једна, једног, једне, једном, једној, једну, једним
+number 2: два, две, двају, двију, двама, двема
+number 3: три, трију, трима
+number 4: четири, четирију, четирима
+number 5: пет
+number 6: шест
+number 7: седам
+number 8: осам
+number 9: девет
+number 10: десет
+number 11: једанаест
+number 12: дванаест
+number 13: тринаест
+number 14: четрнаест
+number 15: петнаест
+number 16: шеснаест
+number 17: седамнаест
+number 18: осамнаест
+number 19: деветнаест
+number 20: двадесет
+number 30: тридесет
+number 40: четрдесет
+number 50: педесет
+number 60: шездесет
+number 70: седамдесет
+number 80: осамдесет
+number 90: деведесет
+number 100: сто

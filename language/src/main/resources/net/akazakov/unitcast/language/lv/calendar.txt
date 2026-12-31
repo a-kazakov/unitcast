@@ -1,0 +1,101 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: LV , _ day 24
+latin: yes
+plural zero: n % 10 = 0 or n % 100 = 11..19 or v = 2 and f % 100 = 11..19
+plural one: n % 10 = 1 and n % 100 != 11 or v = 2 and f % 10 = 1 and f % 100 != 11 or v != 2 and f % 10 = 1
+month 1: janvāris, janv., janv
+month 2: februāris, febr., febr
+month 3: marts
+month 4: aprīlis, apr., apr
+month 5: maijs
+month 6: jūnijs, jūn., jūn
+month 7: jūlijs, jūl., jūl
+month 8: augusts, aug., aug
+month 9: septembris, sept., sept
+month 10: oktobris, okt., okt
+month 11: novembris, nov., nov
+month 12: decembris, dec., dec
+weekday 1: Pirmdiena, pirmdiena, pirmd., pirmd
+last-weekday 1: pagājušajā pirmdienā
+this-weekday 1: šajā pirmdienā
+next-weekday 1: nākamajā pirmdienā
+weekday 2: Otrdiena, otrdiena, otrd., otrd
+last-weekday 2: pagājušajā otrdienā
+this-weekday 2: šajā otrdienā
+next-weekday 2: nākamajā otrdienā
+weekday 3: Trešdiena, trešdiena, trešd., trešd
+last-weekday 3: pagājušajā trešdienā
+this-weekday 3: šajā trešdienā
+next-weekday 3: nākamajā trešdienā
+weekday 4: Ceturtdiena, ceturtdiena, ceturtd., ceturtd
+last-weekday 4: pagājušajā ceturtdienā
+this-weekday 4: šajā ceturtdienā
+next-weekday 4: nākamajā ceturtdienā
+weekday 5: Piektdiena, piektdiena, piektd., piektd
+last-weekday 5: pagājušajā piektdienā
+this-weekday 5: šajā piektdienā
+next-weekday 5: nākamajā piektdienā
+weekday 6: Sestdiena, sestdiena, sestd., sestd
+last-weekday 6: pagājušajā sestdienā
+this-weekday 6: šajā sestdienā
+next-weekday 6: nākamajā sestdienā
+weekday 7: Svētdiena, svētdiena, svētd., svētd
+last-weekday 7: pagājušajā svētdienā
+this-weekday 7: šajā svētdienā
+next-weekday 7: nākamajā svētdienā
+from-today 0: šodien
+from-today 1: rīt
+from-today 2: parīt
+from-today -1: vakar
+from-today -2: aizvakar
+before-noon: priekšp., priekšp, priekšpusdienā, AM
+after-noon: pēcp., pēcp, pēcpusdienā, PM
+date: {year}. gada {day}. {month}
+time: {time} {half}
+ahead year: one=pēc {0} gada;pēc {0} gadiem
+ahead day: one=pēc {0} dienas;pēc {0} dienām
+ahead hour: one=pēc {0} stundas;pēc {0} stundām
+ahead minute: one=pēc {0} minūtes;pēc {0} minūtēm
+ahead second: one=pēc {0} sekundes;pēc {0} sekundēm
+passed year: one=pirms {0} gada;pirms {0} gadiem
+passed day: one=pirms {0} dienas;pirms {0} dienām
+passed hour: one=pirms {0} stundas;pirms {0} stundām
+passed minute: one=pirms {0} minūtes;pirms {0} minūtēm
+passed second: one=pirms {0} sekundes;pirms {0} sekundēm
+number 0: nulle
+number 1: viens, viena
+number 2: divi, divas
+number 3: trīs
+number 4: četri, četras
+number 5: pieci, piecas
+number 6: seši, sešas
+number 7: septiņi, septiņas
+number 8: astoņi, astoņas
+number 9: deviņi, deviņas
+number 10: desmit
+number 11: vienpadsmit
+number 12: divpadsmit
+number 13: trīspadsmit
+number 14: četrpadsmit
+number 15: piecpadsmit
+number 16: sešpadsmit
+number 17: septiņpadsmit
+number 18: astoņpadsmit
+number 19: deviņpadsmit
+number 20: divdesmit
+number 30: trīsdesmit
+number 40: četrdesmit
+number 50: piecdesmit
+number 60: sešdesmit
+number 70: septiņdesmit
+number 80: astoņdesmit
+number 90: deviņdesmit
+number 100: simt
+number 200: divsimt
+number 300: trīssimt
+number 400: četrsimt
+number 500: piecsimt
+number 600: sešsimt
+number 700: septiņsimt
+number 800: astoņsimt
+number 900: deviņsimt

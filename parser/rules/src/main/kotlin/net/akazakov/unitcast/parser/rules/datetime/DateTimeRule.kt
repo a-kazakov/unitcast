@@ -13,6 +13,7 @@ import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.TargetMatch
 import net.akazakov.unitcast.parser.core.rule.TargetPart
 import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.token.inUnit
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.Timestamp
 
@@ -39,6 +40,7 @@ import net.akazakov.unitcast.parser.core.tree.Timestamp
  * | `era` | after the number of a year |
  * | `of-reversed` | between a place and its time |
  * | `per` | after digits with a colon: they are a pace |
+ * | `in-unit` | also a unit of duration, to which digits with a colon and a range of times before it are converted |
  * | `unix` | after a number, or as a target: seconds since the start of 1970 |
  *
  * The number of `oclock` and `oclock-before` says when their clock starts to count, which is at six in East Africa.
@@ -103,7 +105,7 @@ public object DateTimeRule : ContextRule {
             LiteralPart(
                 setOf(now, fromToday, noon, midnight, beforeNoon, afterNoon, night) +
                     setOf(oclock, oclockBefore, halfHour, halfPast, pastHour) +
-                    setOf(at, isoSeparator, isoUtc, of, ordinal, per, era, zoneBefore, zoneAfter, ofReversed) +
+                    setOf(at, isoSeparator, isoUtc, of, ordinal, per, inUnit, era, zoneBefore, zoneAfter, ofReversed) +
                     weeks.flatMap { listOf(it.word, it.weekday) },
             ) { scope -> DateTimeReader(scope).read() },
             PostfixPart(unix, PostfixLevel.Number) { _, operand, word ->

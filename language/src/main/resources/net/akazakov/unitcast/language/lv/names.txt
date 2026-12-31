@@ -1,0 +1,195 @@
+# Latvian names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*tonne|t,t.
+*gram|gr,gr.
+*pound|mārciņa,mārciņas,mārciņu,mārciņām,mārciņai
+*EUR-cent|cents,centi,centu,centa,centus,centiem,centos,ct
+*GBP|mārciņa,mārciņas,mārciņu,mārciņām,mārciņai
+*IRR|riāls,riāli,riālu,riālos
+*SEK|krona,kronas,kronu,kronām,kronai
+*DEM|marka,markas,marku,markām
+*hour|st,st.
+quintal|one=centners;centneri||centneru,centneros
+square-decameter|one=ārs;āri||āru,āros
+>0.5 hour|pusstunda,pusstundas,pusstundu
+>meter^2|m kvadrātā
+>meter^3|kubs,kubi,kubu,kubos
+>centimeter^3|cc
+>mile/hour|=mph
+>revolution/minute|=rpm,apgr./min,apgriezieni minūtē,apgriezienu minūtē
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|kmh,km stundā,km/stundā
+&week:ned.,day:d.,hour:st.,minute:min,second:s
+# "Per hour" is the hour in the locative without a preposition.
+>EUR/hour|eiro stundā,€ stundā
+>EUR/minute|eiro minūtē,€ minūtē
+>EUR/day|eiro dienā,€ dienā
+>EUR/week|eiro nedēļā,€ nedēļā
+>EUR/month|eiro mēnesī,€ mēnesī
+>EUR/year|eiro gadā,€ gadā
+>EUR/kilogram|eiro kilogramā,€ kilogramā
+>EUR/liter|eiro litrā,€ litrā
+>EUR/piece|eiro gabalā,€ gabalā
+>USD/hour|dolāri stundā,dolāru stundā
+>USD/minute|dolāri minūtē,dolāru minūtē
+>USD/day|dolāri dienā,dolāru dienā
+>USD/week|dolāri nedēļā,dolāru nedēļā
+>USD/month|dolāri mēnesī,dolāru mēnesī
+>USD/year|dolāri gadā,dolāru gadā
+>USD/kilogram|dolāri kilogramā,dolāru kilogramā
+>USD/liter|dolāri litrā,dolāru litrā
+>USD/piece|dolāri gabalā,dolāru gabalā
+>liter/minute|litri minūtē,litru minūtē,litrs minūtē,l minūtē
+>liter/hour|litri stundā,litru stundā,litrs stundā,l stundā
+>liter/day|litri dienā,litru dienā,litrs dienā,l dienā
+>meter/minute|metri minūtē,metru minūtē,m minūtē
+>kilometer/day|kilometri dienā,kilometru dienā,km dienā
+>hour/day|stundas dienā,stundu dienā,h dienā
+>hour/week|stundas nedēļā,stundu nedēļā,h nedēļā
+>minute/day|minūtes dienā,minūšu dienā,min dienā
+tonne|zero=tonnu;one=tonna;tonnas|t|metriskā tonna,metriskās tonnas,metrisko tonnu,metriskajām tonnām
+short-ton|zero=ASV tonnu;one=ASV tonna;ASV tonnas|sh tn|īsā tonna,īsās tonnas,īso tonnu
+long-ton|zero=britu tonnu;one=britu tonna;britu tonnas||garā tonna,garās tonnas,garo tonnu
+metric-horsepower|zero=zirgspēku;one=zirgspēks;zirgspēki|ZS|ZS,zs,z.s.
+horsepower|zero=britu zirgspēku;one=britu zirgspēks;britu zirgspēki|hp|hp
+decade|zero=desmitgažu;one=desmitgade;desmitgades||desmitgadēm,dekāde,dekādes,dekāžu
+millennium|zero=tūkstošgažu;one=tūkstošgade;tūkstošgades||tūkstošgadēm
+fortnight|divas nedēļas||
+light-speed|zero=gaismas ātrumu;one=gaismas ātrums;gaismas ātrumi|c|gaismas ātruma,gaismas ātrumā
+standard-gravity|zero=brīvās krišanas paātrinājumu;one=brīvās krišanas paātrinājums;brīvās krišanas paātrinājumi|G|G
+pound-force|zero=spēka mārciņu;one=spēka mārciņa;spēka mārciņas||
+imperial-pint|zero=britu pinšu;one=britu pinte;britu pintes||
+solar-mass|zero=Saules masu;one=Saules masa;Saules masas||
+oil-barrel|zero=barelu;one=barels;bareli|bbl|barela,barelam,barelus,bareliem,barelos,muca,mucas,mucu,mucām
+becquerel|zero=bekerelu;one=bekerels;bekereli||
+watt-hour|zero=vatstundu;one=vatstunda;vatstundas|Wh|+vatstundām,+vatstundai
+ampere-hour|zero=ampērstundu;one=ampērstunda;ampērstundas|Ah|+ampērstundām,+ampērstundai
+person|zero=cilvēku;one=cilvēks;cilvēki||cilvēkam,cilvēka,cilvēkus,cilvēkiem,persona,personas,personu,personām,personai
+user|zero=lietotāju;one=lietotājs;lietotāji||lietotājam,lietotāja,lietotājiem
+piece|zero=gabalu;one=gabals;gabali|gab.|gab.,gab,gabalam,gabala,gabalus,gabaliem,gabalos
+token|zero=tokenu;one=tokens;tokeni||tokenam,tokeniem,tokenos
+decibel|zero=decibelu;one=decibels;decibeli|dB|decibelos
+EUR-cent|zero=eirocentu;one=eirocents;eirocenti||eirocentiem,eirocentos
+US-cent|zero=ASV centu;one=ASV cents;ASV centi|¢|cents,centi,centu,centiem,centos
+penny|zero=pensu;one=penijs;pensi||penss,pensos,peniji
+kopeck|zero=kapeiku;one=kapeika;kapeikas||kapeikām
+turn|zero=pilnu apgriezienu;one=pilns apgrieziens;pilni apgriezieni||
+beat|zero=sitienu;one=sitiens;sitieni||sitienos
+angstrom|zero=angstrēmu;one=angstrēms;angstrēmi|Å|angstrēmos
+torr|zero=toru;one=tors;tori|Torr|
+gradian|zero=gonu;one=gons;goni|gon|gradi
+curie|kirī|Ci|
+roentgen|zero=rentgenu;one=rentgens;rentgeni|R|
+ton-of-tnt|zero=tonnu trotila;one=tonna trotila;tonnas trotila|t TNT|
+ton-of-oil|zero=tonnu naftas ekvivalenta;one=tonna naftas ekvivalenta;tonnas naftas ekvivalenta|toe|
+diopter|zero=dioptriju;one=dioptrija;dioptrijas|dpt|
+league|zero=ligu;one=liga;ligas||
+cubit|zero=olekšu;one=olekts;olektis||
+span|zero=sprīžu;one=sprīdis;sprīži||
+hand|zero=plaukstu;one=plauksta;plaukstas||
+verst|zero=verstu;one=versta;verstas||
+pood|zero=pudu;one=puds;pudi||
++kilogram|kilo,kilogramā
++kilometer|kilometrs,kilometrā
++celsius|grāds,grādi,grādu,grādos,grādiem,grādus,Celsijs,Celsija,Celsiju,Celsiji,Celsijos,pēc Celsija,grādi pēc Celsija,grādu pēc Celsija,grāds pēc Celsija,grādi C,grādi Celsija,grādu Celsija
++fahrenheit|grāds,grādi,grādu,grādos,grādiem,grādus,Fārenheits,Fārenheita,Fārenheitu,Fārenheiti,Fārenheitos,pēc Fārenheita,grādi pēc Fārenheita,grādu pēc Fārenheita,grāds pēc Fārenheita,grādi F,grādi Fārenheita,grādu Fārenheita
++day|diennakts,diennaktis,diennakšu,diennaktīm,dienā
++tablespoon|ēd.k.,ēd. k.,ēdamk.
++teaspoon|tējk.
++minute|min.,minūtē
++second|sek,sekundē
++year|gadi,gadā
++megabyte|mega,megi,megabaitā
++gigabyte|giga,gigi,gigabaitā
++liter-per-100-km|l uz 100 km,litri uz 100 km,litru uz 100 km,litrs uz 100 km,litri uz 100,l uz 100
+=USD||bakss,baksi,baksu,baksus,baksos,ASV dolāru
+=USD||ASV dolāra,ASV dolāram,ASV dolāru,ASV dolārus,ASV dolāriem,ASV dolāros,dolāra,dolāram,dolāru,dolārus,dolāriem,dolāros
+=EUR||eirītis,eirīši,eirīšu,euro
+=JPY||Japānas jenai,Japānas jenu,Japānas jenām,jenai,jenu,jenām
++mile|jūdzei,jūdzi,jūdzēm,jūdzē
++yard|jarda,jardam,jardus,jardiem,jardos,jardā
++foot|pēdai,pēdām,pēdā
++inch|collai,collām,collā
++nautical-mile|jūras jūdzei,jūras jūdzi,jūras jūdzēm
++light-year|gaismas gada,gaismas gadam,gaismas gadus,gaismas gadiem,gaismas gados
++parsec|+parseka,+parsekam,+parsekus,+parsekiem,+parsekos
++ounce|uncei,unci,uncēm,uncē
++pound|mārciņai,mārciņām,mārciņā
++cup|glāzei,glāzi,glāzēm,krūze,krūzes,krūzei,krūzi,krūzēm,krūžu,tase,tases,tasei,tasi,tasēm,tašu
++gallon|galona,galonam,galonus,galoniem,galonos,galonā
++fluid-ounce|šķidruma uncei,šķidruma unci,šķidruma uncēm
++pint|pintei,pinti,pintēm
++quart|kvartai,kvartām
++tablespoon|ēdamkarotei,ēdamkaroti,ēdamkarotēm
++teaspoon|tējkarotei,tējkaroti,tējkarotēm
++acre|akra,akram,akrus,akriem,akros,akrā
++hectare|hektārus,hektārā
++fahrenheit|Fārenheita grāda,Fārenheita grādam,Fārenheita grādus,Fārenheita grādiem,Fārenheita grādos
++knot|mezgla,mezglam,mezglus,mezgliem,mezglos
++kelvin|+kelviniem
+=GBP||Lielbritānijas mārciņai,Lielbritānijas mārciņu,Lielbritānijas mārciņām,mārciņai,mārciņu,mārciņām
+=CNY||Ķīnas juaņa,Ķīnas juaņam,Ķīnas juaņu,Ķīnas juaņus,Ķīnas juaņiem,Ķīnas juaņos,juaņa,juaņam,juaņu,juaņus,juaņiem,juaņos
+=CHF||Šveices franka,Šveices frankam,Šveices franku,Šveices frankus,Šveices frankiem,Šveices frankos,franka,frankam,franku,frankus,frankiem,frankos
+=AUD||Austrālijas dolāra,Austrālijas dolāram,Austrālijas dolāru,Austrālijas dolārus,Austrālijas dolāriem,Austrālijas dolāros,dolāra,dolāram,dolāru,dolārus,dolāriem,dolāros
+=CAD||Kanādas dolāra,Kanādas dolāram,Kanādas dolāru,Kanādas dolārus,Kanādas dolāriem,Kanādas dolāros,dolāra,dolāram,dolāru,dolārus,dolāriem,dolāros
+=INR||Indijas rūpijai,Indijas rūpiju,Indijas rūpijām,rūpijai,rūpiju,rūpijām
+=KRW||Dienvidkorejas vonai,Dienvidkorejas vonu,Dienvidkorejas vonām,vonai,vonu,vonām
+=SEK||Zviedrijas kronai,Zviedrijas kronu,Zviedrijas kronām,kronai,kronu,kronām
+=NZD||Jaunzēlandes dolāra,Jaunzēlandes dolāram,Jaunzēlandes dolāru,Jaunzēlandes dolārus,Jaunzēlandes dolāriem,Jaunzēlandes dolāros,dolāra,dolāram,dolāru,dolārus,dolāriem,dolāros
+=NOK||Norvēģijas kronai,Norvēģijas kronu,Norvēģijas kronām,kronai,kronu,kronām
+=PLN||Polijas zlota,Polijas zlotam,Polijas zlotu,Polijas zlotus,Polijas zlotiem,Polijas zlotos,zlota,zlotam,zlotu,zlotus,zlotiem,zlotos
+=DKK||Dānijas kronai,Dānijas kronu,Dānijas kronām,kronai,kronu,kronām
+=TRY||Turcijas lirai,Turcijas liru,Turcijas lirām,lirai,liru,lirām
+=THB||Taizemes bāta,Taizemes bātam,Taizemes bātu,Taizemes bātus,Taizemes bātiem,Taizemes bātos,bāta,bātam,bātu,bātus,bātiem,bātos
+=ILS||Izraēlas šekeļs,Izraēlas šekeļa,Izraēlas šekeļam,Izraēlas šekeļu,Izraēlas šekeļus,Izraēlas šekeļiem,Izraēlas šekeļos,šekeļs,šekeļa,šekeļam,šekeļu,šekeļus,šekeļiem,šekeļos
+=HUF||Ungārijas forinta,Ungārijas forintam,Ungārijas forintu,Ungārijas forintus,Ungārijas forintiem,Ungārijas forintos,forinta,forintam,forintu,forintus,forintiem,forintos
+=CZK||Čehijas kronai,Čehijas kronu,Čehijas kronām,kronai,kronu,kronām
+=AED||AAE dirhēma,AAE dirhēmam,AAE dirhēmu,AAE dirhēmus,AAE dirhēmiem,AAE dirhēmos,dirhēma,dirhēmam,dirhēmu,dirhēmi,dirhēmus,dirhēmiem,dirhēmos
+=RON||Rumānijas lejai,Rumānijas leju,Rumānijas lejām,lejai,leju,lejām
+=BGN||Bulgārijas levai,Bulgārijas levu,Bulgārijas levām,levai,levu,levām
+=RUB||Krievijas rubļu,Krievijas rubļos,rubļu,rubļos,rubļiem,rubļus
+=UAH||Ukrainas grivnai,Ukrainas grivnu,Ukrainas grivnām,grivnai,grivnu,grivnām
+=BYN||Baltkrievijas rubļi,Baltkrievijas rubļu
+=RSD||Serbijas dināra,Serbijas dināram,Serbijas dināru,Serbijas dinārus,Serbijas dināriem,Serbijas dināros,dināra,dināram,dināru,dinārus,dināriem,dināros
+=ISK||Islandes kronai,Islandes kronu,Islandes kronām,kronai,kronu,kronām
+=BTC||bitkoins,bitkoina,bitkoinam,bitkoinu,bitkoini,bitkoinus,bitkoiniem,bitkoinos
+=EEK||Igaunijas kronas,Igaunijas kronu,Igaunijas kronām
+=LTL||Lietuvas lita,Lietuvas litam,Lietuvas litu,Lietuvas litus,Lietuvas litiem,Lietuvas litos,lita,litam,litu,litus,litiem,litos
+=LVL||Latvijas lata,Latvijas latam,Latvijas latu,Latvijas latus,Latvijas latiem,Latvijas latos,lata,latam,latu,latus,latiem,latos
++SEK|zviedru kronas,zviedru kronu,zviedru kronās
++NOK|norvēģu kronas,norvēģu kronu,norvēģu kronās
++DKK|dāņu kronas,dāņu kronu,dāņu kronās
++CZK|čehu kronas,čehu kronu,čehu kronās
++PLN|poļu zloti,poļu zlotu,poļu zlotos,zlotā
++USD|amerikas dolāri,amerikas dolāru,amerikāņu dolāri,dolārā
++GBP|sterliņu mārciņas,sterliņu mārciņu,britu mārciņas,britu mārciņu,angļu mārciņas
+>15 minute|ceturtdaļstunda,ceturtdaļstundu
+>0.25 kilogram|ceturtdaļkilograms,ceturtdaļkilogramu
+>0.25 liter|ceturtdaļlitrs,ceturtdaļlitru
++metric-horsepower|zirgspēkos
+# One of a unit: these are not counted after the word for "how many", which also asks "how much".
+?|sekunde,minūte,stunda,diena,nedēļa,mēnesis,gads,metrs,kilometrs,centimetrs,milimetrs,jūdze,jards,pēda,colla,grams,kilograms,tonna,unce,mārciņa,litrs,mililitrs,galons,krūze,glāze,hektārs,akrs,baits,kilobaits,megabaits,gigabaits,terabaits,kalorija,kilokalorija,džouls,vats,kilovats,dolārs,eiro,franks,zlots,rublis,jena,juaņa,krona,grivna
+?|in|sekundē,minūtē,stundā,dienā,diennaktī,nedēļā,mēnesī,gadā,metrā,kilometrā,centimetrā,milimetrā,jūdzē,jardā,pēdā,collā,gramā,kilogramā,tonnā,uncē,mārciņā,litrā,mililitrā,galonā,krūzē,glāzē,hektārā,akrā,ārā,baitā,kilobaitā,megabaitā,gigabaitā,terabaitā,kalorijā,kilokalorijā,vatā,kilovatā,dolārā,frankā,zlotā,rublī,jenā,kronā
++hour|stundā
++week|nedēļā
++month|mēnesī
++meter|metrā
++centimeter|centimetrā
++millimeter|milimetrā
++gram|gramā
++tonne|tonnā
++liter|litrā
++milliliter|mililitrā
++byte|baitā
++kilobyte|kilobaitā
++terabyte|terabaitā
++calorie|kalorijā
++kilocalorie|kilokalorijā
++watt|vatā
++kilowatt|kilovatā
+%average|vidēji
+%julian|Jūlija gads
+%twelfth|divpadsmitā daļa no 365 dienām

@@ -1,0 +1,507 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Ouagadougou|Uagëdugu
+Bujumbura|Buxhumburë
+Brazzaville|Brazavillë
+Abidjan|Abixhan
+Djibouti|Xhibuti
+Algiers|Algjer
+Cairo|Kajro|Egjipt
+Laayoune|Laayoune|El Ajun
+Addis Ababa|Adis-Ababë
+Libreville|Librevilë
+Accra|Akra
+Banjul|Banxhul
+Conakry|Konakri
+Bissau, Guinea-Bissau|Bisau
+Casablanca|Kazablankë
+Nouakchott|Nouakot
+Blantyre|Blantirë
+Windhoek|Vint’huk
+Niamey|Niamej
+Khartoum|Kartum
+Freetown|Fritaun
+Juba|Xhuba
+São Tomé|Sao-Tome
+N'Djamena|N’Djamena
+Tunis|Tuniz
+Dar es Salaam|Dar-es-Salam
+Johannesburg|Johanesburg|Afrika e Jugut
+Anguilla|Anguilë
+San Juan, Puerto Rico|San-Huan
+Ushuaia|Ushuaja
+La Rioja|La Rioha
+San Luis, Argentina|Shën-Luis
+Salta|Saltë
+San Miguel de Tucumán|San Miguel de Tucumán|Tukuman
+Catamarca|Katamarka
+Córdoba, Argentina|Kordoba
+Buenos Aires|Buenos-Ajres|Argjentinë
+Aruba|Arubë
+Saint Barthelemy|Sen-Bartelemi
+Rio Branco|Rio-Branko
+Porto Velho|Porto-Velho
+Boa Vista|Boa-Vista
+Cuiabá|Kujaba
+Santarém, Brazil|Santarém
+Campo Grande, Mato Grosso do Sul|Kampo-Grande
+Araguaína|Araguajana
+Sao Paulo|Sao-Paulo
+Maceió|Makejo
+Nassau|Nasao
+Belize|Belizë
+Whitehorse|Uajt’hors
+Vancouver, British Columbia|Vankuver
+Regina|Rexhina
+Winnipeg|Uinipeg
+Iqaluit|Ikaluit
+Halifax, Nova Scotia|Halifaks
+St. John's, Canada|Shën-Gjon|Saint John's
+Punta Arenas|Punta-Arenas
+Bogota|Bogotë|Kolumbi
+Costa Rica|Kosta-Rikë
+Havana|Havanë
+Curacao|Kurasao
+Dominica|Dominikë
+Santo Domingo|Santo-Domingo
+Guayaquil|Guajakuil
+Grenada|Granadë
+Cayenne|Kajenë
+Guadeloupe|Guadelupë
+Guatemala|Guatemalë
+Guyana|Guajanë
+Tegucigalpa|Tegusigalpa
+Port-au-Prince|Port-o-Prins
+Jamaica|Xhamajkë
+Saint Lucia|Shën-Luçia
+Martinique|Martinikë
+Montserrat|Montserat
+Tijuana|Tihuana
+Hermosillo|Hermosijo
+Ciudad Juárez|Siudad-Huarez
+Chihuahua|Çihahua
+Monterrey|Monterrej
+Mexico City|Qyteti i Meksikës|Meksikë
+Cancún|Kankun
+Lima|Limë
+Puerto Rico|Porto-Riko
+Asunción|Asunsion
+El Salvador|Salvador
+Anchorage|Ankorejxh
+Juneau|Xhunou
+Los Angeles|Los Anxhelos
+Boise|Boizë
+Phoenix|Feniks
+Chicago|Çikago
+Louisville|Luizvilë
+New York|Nju-Jork
+Caracas|Karakas
+Yerevan|Jerevan|Jerevani
+Dhaka|Daka
+Bahrain|Bahrejn
+Thimphu|Thimpu
+Shanghai|Shangai
+Nicosia|Nikozia|Nikosia
+Tbilisi|Tbilis
+Hong Kong|Hong-Kong
+Jakarta|Xhakartë|Xhakarta|Indonezi
+Makassar|Makasar
+Jayapura|Xhajapurë
+Kolkata|Kalkuta|Kalkutë
+Baghdad|Bagdad
+Tehran|Teheran
+Amman|Aman|Amani
+Tokyo|Tokio|Japoni
+Phnom Penh|Pnom-Pen
+Pyongyang|Penian|Pjongian
+Seoul|Seul|Kore e Jugut
+Kuwait|Kuvajt
+Atyrau|Atirau
+Kostanay|Kostanay|Kostanaj
+Qyzylorda|Kizilorda
+Almaty|Almati
+Vientiane|Vjentianë
+Beirut|Bejrut|Bejruti
+Colombo, Sri Lanka|Kolombo
+Yangon|Yangon|Rangun
+Ulaanbaatar|Ulanbatar|Mongoli
+Macau|Makao
+Kuala Lumpur|Kuala-Lumpur|Malajzi
+Kuching|Kuçing
+Muscat|Muskat
+Manila|Manilë|Filipine
+Karachi|Karaçi
+Qatar|Katar
+Yekaterinburg|Ekaterinburg
+Krasnoyarsk|Krasnojarsk
+Chita, Russia|Çita
+Yakutsk|Jakutsk
+Kamchatka|Kamçatkë
+Anadyr|Anadir
+Riyadh|Riad|Riadi|Arabi Saudite
+Singapore|Singapor
+Damascus|Damask|Damasku
+Taipei|Tajpej|Tajvan
+Ho Chi Minh City|Ho Chi Minh City|Ho-Çi-Min
+Bermuda|Bermude
+Cabo Verde|Cabo Verde|Kepi i Gjelbër
+Stanley, Falkland Islands|Stenli
+Reykjavik|Reikjavik
+Azores|Azore
+Saint Helena|Shën-Elenë
+Perth|Përth
+Darwin|Darvin
+Adelaide|Adelajde
+Melbourne|Melburn
+Sydney|Sidnej
+Brisbane|Brisbejn
+Andorra|Andorrë
+Tirana|Tiranë
+Vienna|Vjenë|Vjena|Austri
+Sarajevo|Sarajevë|Sarajeva
+Brussels|Bruksel|Belgjikë|Brukseli
+Sofia|Sofje|Sofja
+Zurich|Zyrih|Zyrihu|Zvicër
+Prague|Pragë|Praga|Çeki
+Copenhagen|Kopenhagen|Danimarkë
+Tallinn|Talin|Talini
+London, United Kingdom|Londër|Londra
+Guernsey|Gernsej
+Gibraltar|Gjibraltar
+Athens, Greece|Athinë|Athina
+Isle of Man|Ishulli i Manit
+Rome|Romë|Roma|Itali
+Jersey|Xhersej
+Luxembourg|Luksemburg|Luksemburgu
+Riga|Rigë
+Monaco|Monako
+Chisinau|Kishineu
+Podgorica|Podgoricë
+Skopje|Shkup|Shkupi
+Malta|Maltë
+Warsaw|Varshavë|Varshava|Poloni
+Lisbon|Lisbonë|Portugali
+Bucharest|Bukuresht|Bukureshti|Rumani
+Belgrade|Beograd|Beogradi
+Moscow|Moskë|Moska|Rusi
+Astrakhan|Astrakan
+Ulyanovsk|Uljanovsk
+Stockholm|Stokholm|Stokholmi|Suedi
+Ljubljana|Lubjanë|Lubjana
+Bratislava|Bratislavë
+San Marino|San-Marino
+Istanbul|Stamboll
+Vatican|Vatikan
+Maldives|Maldive
+Reunion|Réunion
+Mayotte|Majotë
+Pago Pago|Pago-Pago
+Rarotonga|Rarotongë
+Galapagos|Galápagos
+Fiji|Fixhi
+Tarawa|Taravë
+Majuro|Mahuro
+Noumea|Nouméa
+Auckland|Okland
+Port Moresby|Port-Moresbi|Guineja e Re-Papua
+Pitcairn|Pitkern|Ishujt Pitkern
+Dubai|Dubai|Emiratet e Bashkuara Arabe
+Afghanistan|Afganistan
+Albania|Shqipëri
+Armenia|Armeni
+Angola|Angolë
+American Samoa|Samoa Amerikane
+Canberra|Canberra|Australi
+Aland Islands|Ishujt Alandë
+Azerbaijan|Azerbajxhan
+Burkina Faso|Burkina-Faso
+Bulgaria|Bullgari
+Bolivia|Bolivi
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Karaibet holandeze
+Bahamas|Bahama
+Bhutan|Butan
+Botswana|Botsvanë
+Belarus|Bjellorusi
+Ottawa|Ottawa|Kanada
+Central African Republic|Republika e Afrikës Qendrore
+Cook Islands|Ishujt Kuk
+Santiago|Santiago|Kili
+Cameroon|Kamerun
+Beijing|Pekini|Kinë
+Cuba|Kubë
+Christmas Island|Ishulli i Krishtlindjes
+Cyprus|Qipro
+Berlin|Berlini|Gjermani
+Dominican Republic|Republika Dominikane
+Algeria|Algjeri
+Quito|Kuito|Ekuador
+Estonia|Estoni
+Western Sahara|Saharaja Perëndimore
+Eritrea|Eritre
+Madrid|Madrid|Spanjë
+Ethiopia|Etiopi
+Helsinki|Helsinki|Finlandë
+Falkland Islands|Ishujt Falkland
+Palikir|Palikir|Mikronezi
+Faroe Islands|Ishujt Faroe
+Paris|Paris|Francë
+London|London|Mbretëria e Bashkuar|MB
+Tbilisi, Georgia|Tbilis|Gjeorgji
+French Guiana|Guajana Franceze
+Ghana|Ganë
+Greenland|Grënlandë
+Gambia|Gambi
+Guinea|Guine
+Equatorial Guinea|Guineja Ekuatoriale
+Athens|Athens|Greqi
+Guinea-Bissau|Guine-Bisau
+Croatia|Kroaci
+Budapest|Budapesti|Hungari
+Canary Islands|Ishujt Kanarie
+Dublin|Dublin|Irlandë
+Jerusalem|Jerusalemi|Izrael
+India|Indi
+Iraq|Irak
+Iceland|Islandë
+Jordan|Jordani
+Nairobi|Nairobi|Kenia
+Kyrgyzstan|Kirgizi
+Cambodia|Kamboxhia
+Comoros|Komore
+North Korea|Kore e Veriut
+Cayman Islands|Ishujt Kajman
+Kazakhstan|Kazakistan
+Lebanon|Liban
+Liechtenstein|Lihtenshtajn
+Sri Lanka|Sri-Lankë
+Liberia|Liberi
+Lesotho|Lesoto
+Lithuania|Lituani
+Latvia|Letoni
+Libya|Libi
+Morocco|Marok
+Moldova|Moldavi
+Montenegro|Mal i Zi
+Saint Martin|Sen-Marten
+Madagascar|Madagaskar
+Marshall Islands|Ishujt Marshall
+North Macedonia|Maqedonia e Veriut
+Nay Pyi Taw|Nay Pyi Taw|Mianmar (Burmë)
+Macao|Makao
+Northern Mariana Islands|Ishujt e Marianës Veriore
+Mauritania|Mauritani
+Malawi|Malavi
+Mozambique|Mozambik
+Namibia|Namibi
+New Caledonia|Kaledoni e Re
+Norfolk Island|Ishulli Norfolk
+Lagos|Lagos|Nigeri
+Nicaragua|Nikaragua
+Amsterdam|Amsterdami|Holandë
+Oslo|Oslo|Norvegji
+Wellington|Wellington|Zelandë e Re
+French Polynesia|Polinezia Franceze
+Palestinian Territory|Palestinian Territory|Territoret Palestineze|Palestinë
+Paraguay|Paraguai
+Serbia|Serbi
+Rwanda|Ruandë
+Solomon Islands|Ishujt Solomon
+Seychelles|Sejshelle
+Slovenia|Slloveni
+Slovakia|Sllovaki
+Sierra Leone|Sierra-Leone
+Somalia|Somali
+Suriname|Surinami
+South Sudan|Sudani i Jugut
+Sint Maarten|Sint-Marten
+Syria|Siri
+Eswatini|Esvatini
+Chad|Çad
+Bangkok|Bangkok|Tajlandë
+Tajikistan|Taxhikistan
+Tunisia|Tunizi
+Turkey|Turkey|Turqi
+Tanzania|Tanzani
+Kyiv|Kievi|Ukrainë
+Uganda|Ugandë
+Washington D.C.|Washington D.C.|SHBA
+Uruguay|Uruguai
+Vatican City|Vatikan
+Venezuela|Venezuelë
+British Virgin Islands|Ishujt e Virgjër Britanikë
+U.S. Virgin Islands|Ishujt e Virgjër të SHBA-së
+Kosovo|Kosovë
+Yemen|Jemen
+Zambia|Zambi
+Zimbabwe|Zimbabve
+Wuhan|Vuhani
+Rio de Janeiro|Rio de Zhaneiro
+Alexandria|Aleksandria
+Kabul|Kabuli
+Brasilia|Brazilia
+Tashkent|Tashkenti
+Hamburg|Hamburgu
+Adana|Adanë
+Abu Dhabi|Abu Dhabi|Ebu Dhabi
+Montreal|Montreali
+Philadelphia|Filadelfia
+Munich|Mynihu
+Kazan|Kazani
+Karbala|Qerbelaja
+Ashgabat|Aschgabat
+Cologne|Këlni
+Dublin, Ireland|Dublini
+Rotterdam|Roterdami
+Krakow|Krakovi
+Suez|Suezi
+Seville|Seville|Sevilja
+Wroclaw|Vrocuav
+Zagreb|Zagrebi
+Irkutsk|Irkuck
+Düsseldorf|Dyzeldorfi
+Stuttgart|Shtutgarti
+Islamabad|Islamabadi
+Dortmund|Dortmundi
+Pristina|Prishtinë
+Bremen|Bremeni
+Québec|Kebeku
+San Salvador|San Salvadori
+Lyon|Lion
+Nuremberg|Nyrëmberg
+Ujjain|Ujjaini
+Hanover|Hanoveri
+Edinburgh|Edinburg
+Kashgar|Kash
+Leipzig|Lajpcigu
+The Hague|Haga
+Sanliurfa|Shanllëurfa
+Florence, Italy|Firenca
+Mannheim|Manhajmi
+Cluj-Napoca|Kluzh-Napoka
+Gelsenkirchen|Gelzenkirheni
+Magdeburg|Magdeburgu
+Eindhoven|Ajntovën
+Granada, Spain|Grenada
+Netanya|Netania
+Mainz|Majnci
+Kanchipuram|Kanchipurami
+Erfurt|Erfurti
+Lübeck|Lybeku
+Kassel|Kaseli
+Saarbrücken|Sarëbryken
+Edirne|Adrianopoja
+Basel|Bazeli
+Nijmegen|Nimega
+Prizren|Prizreni
+Béchar|Bechar
+Oxford, United Kingdom|Oksford
+Hebron|Hebroni
+Heidelberg, Germany|Hajdelberg
+Leiden|Lejdeni
+Kyzyl|Këzëlli
+Mostar|Mostari
+Trier|Triri
+Bandar Seri Begawan|Bandar Seri Begauan
+Valletta|Valeta
+Pacific|Los Anxhelos
+US Central|Çikago
+Eastern|Nju-Jork
+Asmera|Asmarë
+Ceuta|Theuta
+Rio Gallegos|Rio-Galegos
+Jujuy|Huhui
+Eirunepe|Ejrunep
+Noronha|Noronja
+Dawson|Douson
+Fort Nelson|Fort-Nelson
+Dawson Creek|Gjiri i Dousonit
+Creston|Kreston
+Swift Current|Rryma e Shpejtë
+Cambridge Bay|Gjiri i Kembrixhit
+Rankin Inlet|Gryka Inlet
+Coral Harbour|Atikokan
+Moncton|Monkton
+Goose Bay|Gjiri i Patës
+Glace Bay|Gjiri i Ngrirë
+Blanc-Sablon|Blank-Sablon
+Coyhaique|Koihaiku
+Thule|Dhule
+Godthab|Njuk
+Scoresbysund|Itokorturmit
+Danmarkshavn|Denmarkshavën
+St Kitts|Shën-Kits
+Cayman|Kajman
+Bahia Banderas|Bahia-Banderas
+Ojinaga|Ohinaga
+Miquelon|Mikelon
+Lower Princes|Louer-Prinsis-Kuortër
+Grand Turk|Turku i Madh
+Yakutat|Jakutat
+Menominee|Menomini
+St Vincent|Shën-Vincent
+Tortola|Tortolë
+St Thomas|Shën-Tomas
+Famagusta|Famagustë
+Hovd|Kovd
+Khandyga|Kandigë
+Sakhalin|Sakalin
+Srednekolymsk|Srednekolimsk
+Canary|Kanari
+Faeroe|Faroe
+South Georgia|Xhorxha e Jugut
+Eucla|Eukla
+Broken Hill|Brokën-Hill
+Lindeman|Lindëmen
+Lord Howe|Lord-Houi
+Busingen|Büsingen
+Cocos|Kokos|Ishujt Kokos
+Christmas|Krishtlindje
+Chagos|Çagos
+Mahe|Mahé
+Easter|Pashkë
+Truk|Çuk
+Ponape|Ponapei
+Kosrae|Kosre
+Enderbury|Ishulli i Kantonit
+Kiritimati|Kiritimat
+Kwajalein|Kuaxhalein
+Chatham|Çatman
+Marquesas|Markez
+Bougainville|Bunganvilë
+Guadalcanal|Guadalkanal
+Midway|Miduej
+Wake|Uejk
+Wallis|Uollis
+Ascension Island|Ishulli Asenshion
+Antigua & Barbuda|Antigua e Barbuda
+Antarctica|Antarktikë
+Bosnia & Herzegovina|Bosnjë-Hercegovinë
+Bouvet Island|Ishulli Bove
+Congo - Kinshasa|Kongo-Kinshasa
+Congo - Brazzaville|Kongo-Brazavilë
+Clipperton Island|Ishulli Klipërton
+Diego Garcia|Diego-Garsia
+Ceuta & Melilla|Theuta e Melila
+European Union|Bashkimi Evropian
+Eurozone|Zona euro
+South Georgia & South Sandwich Islands|Xhorxha Jugore dhe Ishujt Senduiçë të Jugut
+Hong Kong SAR China|RPA i Hong-Kongut
+Heard Island & McDonald Islands|Ishujt Hërd e Mekdonald
+British Indian Ocean Territory|Territori Britanik i Oqeanit Indian
+St. Kitts & Nevis|Shën-Kits dhe Nevis
+Macao SAR China|RPA i Makaos
+St. Pierre & Miquelon|Shën-Pier dhe Mikelon
+Outlying Oceania|Oqeania e Largët (Lindja e Largët)
+Svalbard & Jan Mayen|Svalbard e Jan-Majen
+São Tomé & Príncipe|Sao-Tome e Principe
+Tristan da Cunha|Tristan-da-Kuna
+Turks & Caicos Islands|Ishujt Turks dhe Kaikos
+French Southern and Antarctic Lands|Territoret Jugore Franceze
+Trinidad & Tobago|Trinidad e Tobago
+U.S. Outlying Islands|Ishujt Periferikë të SHBA-së
+United Nations|Organizata e Kombeve të Bashkuara
+UN|OKB
+St. Vincent & Grenadines|Shën-Vincent dhe Grenadine
+Wallis & Futuna|Uollis e Futuna
+Pseudo-Accents|Pseudo-thekse
+Pseudo-Bidi|Pseudo-bidi
+Unknown Region|I panjohur

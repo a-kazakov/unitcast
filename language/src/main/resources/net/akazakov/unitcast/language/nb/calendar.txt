@@ -1,0 +1,157 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: NO , _ day 24
+latin: yes
+plural one: n = 1
+month 1: januar, jan., jan
+month 2: februar, feb., feb
+month 3: mars, mar
+month 4: april, apr., apr
+month 5: mai
+month 6: juni, jun
+month 7: juli, jul
+month 8: august, aug., aug
+month 9: september, sep., sep
+month 10: oktober, okt., okt
+month 11: november, nov., nov
+month 12: desember, des., des
+weekday 1: mandag, man., man
+last-weekday 1: forrige mandag
+next-weekday 1: neste mandag
+weekday 2: tirsdag, tir., tir
+last-weekday 2: forrige tirsdag
+next-weekday 2: neste tirsdag
+weekday 3: onsdag, ons., ons
+last-weekday 3: forrige onsdag
+next-weekday 3: neste onsdag
+weekday 4: torsdag, tor., tor
+last-weekday 4: forrige torsdag
+next-weekday 4: neste torsdag
+weekday 5: fredag, fre., fre
+last-weekday 5: forrige fredag
+next-weekday 5: neste fredag
+weekday 6: lørdag, lør., lør
+last-weekday 6: forrige lørdag
+next-weekday 6: neste lørdag
+weekday 7: søndag, søn., søn
+last-weekday 7: forrige søndag
+next-weekday 7: neste søndag
+from-today 0: i dag
+from-today 1: i morgen
+from-today 2: i overmorgen
+from-today -1: i går
+from-today -2: i forgårs
+before-noon: a.m., a.m, AM
+after-noon: p.m., p.m, PM
+date: {day}. {month} {year}
+time: {time} {half}
+ahead year: om {0} år
+ahead day: om {0} døgn
+ahead hour: one=om {0} time;om {0} timer
+ahead minute: one=om {0} minutt;om {0} minutter
+ahead second: one=om {0} sekund;om {0} sekunder
+passed year: for {0} år siden
+passed day: for {0} døgn siden
+passed hour: one=for {0} time siden;for {0} timer siden
+passed minute: one=for {0} minutt siden;for {0} minutter siden
+passed second: one=for {0} sekund siden;for {0} sekunder siden
+number 0: null
+number 1: én, ei, ett
+number 2: to
+number 3: tre
+number 4: fire
+number 5: fem
+number 6: seks
+number 7: sju
+number 8: åtte
+number 9: ni
+number 10: ti
+number 11: elleve
+number 12: tolv
+number 13: tretten
+number 14: fjorten
+number 15: femten
+number 16: seksten
+number 17: sytten
+number 18: atten
+number 19: nitten
+number 20: tjue
+number 21: tjueén
+number 22: tjueto
+number 23: tjuetre
+number 24: tjuefire
+number 25: tjuefem
+number 26: tjueseks
+number 27: tjuesju
+number 28: tjueåtte
+number 29: tjueni
+number 30: tretti
+number 31: trettién
+number 32: trettito
+number 33: trettitre
+number 34: trettifire
+number 35: trettifem
+number 36: trettiseks
+number 37: trettisju
+number 38: trettiåtte
+number 39: trettini
+number 40: førti
+number 41: førtién
+number 42: førtito
+number 43: førtitre
+number 44: førtifire
+number 45: førtifem
+number 46: førtiseks
+number 47: førtisju
+number 48: førtiåtte
+number 49: førtini
+number 50: femti
+number 51: femtién
+number 52: femtito
+number 53: femtitre
+number 54: femtifire
+number 55: femtifem
+number 56: femtiseks
+number 57: femtisju
+number 58: femtiåtte
+number 59: femtini
+number 60: seksti
+number 61: sekstién
+number 62: sekstito
+number 63: sekstitre
+number 64: sekstifire
+number 65: sekstifem
+number 66: sekstiseks
+number 67: sekstisju
+number 68: sekstiåtte
+number 69: sekstini
+number 70: sytti
+number 71: syttién
+number 72: syttito
+number 73: syttitre
+number 74: syttifire
+number 75: syttifem
+number 76: syttiseks
+number 77: syttisju
+number 78: syttiåtte
+number 79: syttini
+number 80: åtti
+number 81: åttién
+number 82: åttito
+number 83: åttitre
+number 84: åttifire
+number 85: åttifem
+number 86: åttiseks
+number 87: åttisju
+number 88: åttiåtte
+number 89: åttini
+number 90: nitti
+number 91: nittién
+number 92: nittito
+number 93: nittitre
+number 94: nittifire
+number 95: nittifem
+number 96: nittiseks
+number 97: nittisju
+number 98: nittiåtte
+number 99: nittini
+number 100: hundre

@@ -1,0 +1,129 @@
+# Danish names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*DKK|$kr,$kr.,krone,kroner
+*USD|dollar
+*pound|pund
+*GBP|pund
+*CHF|franc
+*INR|rupee,rupees
+*SAR|riyal
+*DEM|mark
+*IRR|rial,rialer
+*piece|stk,stk.
+*EUR-cent|cent
+*hour|t
+*celsius|!c,!C
+*tonne|ton,tons
+>500 gram|pund
+>meter^2|kvm,kvm.
+>meter^3|kbm
+>centimeter^3|cc
+>15 minute|kvarter,kvarteret
+>0.5 hour|halv time,halvtime,halve timer
+DKK-cent|øre||
+>1000 DKK|t.kr.,tkr,tusindlap,tusindlapper
+>1000000 DKK|mio. kr.,mio. kr,mio kr,mio. kroner,mio kroner
+>1000000000 DKK|mia. kr.,mia. kr,mia kr,mia. kroner,mia kroner
+>DKK/kilogram|kr kiloet,kroner kiloet,kr. kiloet
+>DKK/hour|kr timen,kroner timen,kr. timen
+>DKK/liter|kr literen,kroner literen,kr. literen
+>DKK/meter|kr meteren,kroner meteren,kr. meteren
+>DKK/piece|kr stykket,kroner stykket,kr. stykket,kr stk
+>revolution/minute|=rpm,omdrejninger pr. minut,omdr./min,o/min
+>beat/minute|=bpm,slag i minuttet,slag pr. minut
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|=km/t,km i timen,kmt,kmh,km/time
+>mile/hour|mph,miles i timen,miles pr. time
+&week:u,day:d,hour:t,minute:min,second:s
+metric-horsepower|one=hestekraft;hestekræfter|hk|hk,heste
+horsepower|one=britisk hestekraft;britiske hestekræfter|hp|hp
+second|one=sekund;sekunder|s|+sekunds,+sekunders,sek,sek.,sekundet
+minute|one=minut;minutter|min|min.,minuttet,minuts,minutters
+hour|one=time;timer|t|t,t.,tim.,timen,timers,times
+day|one=dag;dage|d|dags,dages,dagen,døgn,døgnet
+week|one=uge;uger|u|uges,ugers,ugen
+month|one=måned;måneder|md.|md.,mdr.,md,mdr,måneden
+stone|stone|st|
+gallon|one=gallon;gallons|gal|gal
+fluid-ounce|one=fluid ounce;fluid ounces|fl oz|
+quart|one=quart;quarts|qt|
+cup|one=cup;cups||kop,kopper
+tablespoon|one=spiseske;spiseskeer|spsk|spsk,spsk.
+teaspoon|one=teske;teskeer|tsk|tsk,tsk.
+nautical-mile|sømil|sm|sm,nautisk mil,nautiske mil
+short-ton|one=amerikansk ton;amerikanske tons|short ton|short ton
+long-ton|one=britisk ton;britiske tons||
+troy-ounce|one=troy ounce;troy ounces|oz t|oz t
+imperial-pint|one=britisk pint;britiske pints|br. pt|br. pt,engelsk pint,engelske pints
+fortnight|one=fjortendagesperiode;fjortendagesperioder||
+decade|one=årti;årtier||
+light-speed|lysets hastighed||lyshastighed,lyshastigheden
+standard-gravity|G-kraft|G|G-kræfter
+pound-force|pundkraft|lbf|
+pound-foot|pundfod|lbf·ft|
+kilowatt-hour|one=kilowatttime;kilowatttimer|kWh|kWh,kilowatt-time,kilowatt-timer,kilowattime,kilowattimer
+kilowatt-hour-per-100-km|one=kilowatttime pr. 100 kilometer;kilowatttimer pr. 100 kilometer|kWh/100 km|kWh/100km,kWh pr. 100 km
+watt-hour|one=watttime;watttimer|Wh|+watttime,+watttimer,+watt-time,+watt-timer
+ampere-hour|one=amperetime;amperetimer|Ah|+amperetime,+amperetimer
+item|one=genstand;genstande||emne,emner
+person|one=person;personer|pers.|pers.,pers,mennesker,menneske
+user|one=bruger;brugere||
+piece|one=stykke;stykker|stk.|stk.,stk
+token|one=token;tokens||
+decibel|decibel|dB|
+EUR-cent|eurocent||
+US-cent|amerikansk cent|¢|cent,amerikanske cent
+penny|one=penny;pence||
+kopeck|one=kopek;kopek||
+turn|one=vinding;vindinger||
+beat|slag||hjerteslag
+millennium|one=årtusinde;årtusinder||
+angstrom|ångstrøm|Å|
+league|one=league;leagues||
+cubit|one=cubit;cubits||
+hand|one=håndsbredde;håndsbredder||
+torr|torr|Torr|
+gradian|one=nygrad;nygrader|gon|
+curie|curie|Ci|
+roentgen|røntgen|R|
+ton-of-tnt|ton TNT|t TNT|tons TNT
+ton-of-oil|ton olieækvivalent|toe|tons olieækvivalent
+diopter|one=dioptri;dioptrier|dpt|
++celsius|Celsius,grader,grad,grader C,grad C,plusgrader
++fahrenheit|Fahrenheit,grader,grad,grader F,grad F
++kilogram|kilo,kiloet
++gram|gr
++hectogram|hekto
++mile|engelsk mil,engelske mil,miles
++ounce|unse,unser
++inch|tom.
++meter|meteren
++liter|literen
++deciliter|deci
++centimeter|centi
++year|året
++oil-barrel|olietønde,olietønder
++byte|bytes
++megabyte|mega
++gigabyte|giga
++kilocalorie|kalorie,kalorier
+=USD||dollars,US-dollar,amerikanske dollars
+=EUR||euros,euroen
+=GBP||engelske pund,engelsk pund,pund sterling
+=CHF||schweizerfranc,schweiziske franc,francs
+=SEK||svenske kr,svenske kr.
+=NOK||norske kr,norske kr.
+=DKK||danske kr,danske kr.,kronen
+=CZK||tjekkiske kroner,tjekkisk krone
+=RUB||rubler
+=BTC||bitcoin,bitcoins
++liter-per-100-km|l på 100 km,liter på 100 km,liter pr. 100 km,l pr. 100 km,l pr 100 km
++SEK|svenske
++DKK|danske
++NOK|norske
++DKK|kr
+%average|gennemsnit
+%julian|juliansk år
+%twelfth|en tolvtedel af 365 dage

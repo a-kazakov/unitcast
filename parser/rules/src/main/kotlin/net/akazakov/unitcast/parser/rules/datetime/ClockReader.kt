@@ -9,33 +9,45 @@ import net.akazakov.unitcast.parser.core.token.Token
 import java.math.BigDecimal
 import java.time.LocalTime
 
+/** The hour [written] in the text, and the [number] of it on the 24-hour clock. */
+internal class WrittenHour(
+    val written: Int,
+    val number: Int = written,
+    /** Whether the word next to it is for a clock that starts counting at another hour. */
+    val isShifted: Boolean = false,
+)
+
 /** Digits with colons, or an hour with a word that makes it one, up to the token [end]. */
 internal class ClockMatch(
     val end: Int,
-    private val hours: Int,
+    /** Where the digits end. */
+    val digitsEnd: Int,
+    private val hour: WrittenHour,
     private val minutes: Int,
     /** `null` if there are only two numbers. */
     private val seconds: BigDecimal?,
     /** `null` if the clock has 24 hours. */
     private val part: DayPart?,
-    /** Whether there is a word for the hour, so the digits cannot be a duration. */
-    private val hasMark: Boolean,
-    /** Whether that word, or one more likely a unit, is for a clock that starts to count at another hour. */
-    val isShifted: Boolean,
-    /** Whether that word is also a unit, which is the more likely meaning. */
+    /** Whether the digits can also be a duration. */
+    val isDuration: Boolean,
+    /** Whether the word for the hour is also a unit, which is the more likely meaning. */
     val isLastResort: Boolean,
 ) {
-    /** Whether the digits can also be a duration. */
-    val isDuration: Boolean get() = part == null && !hasMark
+    val isShifted: Boolean get() = hour.isShifted
+
+    /** Whether only a 24-hour clock shows this hour. */
+    val isOfWholeDay: Boolean get() = part == null && hour.written !in 1..HOURS / 2
 
     private val isWithinHour: Boolean get() = minutes < SIXTY && (seconds ?: BigDecimal.ZERO) < SIXTY.toBigDecimal()
 
     /** Without a fraction of the second; `null` if no clock shows this. */
     val time: LocalTime?
         get() {
-            val isPossible = isWithinHour && if (part == null) hours < HOURS else hours in 1..HOURS / 2
-            val hour = part?.hourOf(hours % (HOURS / 2)) ?: hours
-            return if (isPossible) LocalTime.of(hour, minutes, seconds?.toInt() ?: 0) else null
+            val number = hour.number
+            val ofDay = part?.hourOf(number % (HOURS / 2)) ?: number
+            // A 24-hour time may agree with the word next to it.
+            val isPossible = isWithinHour && number < HOURS && (ofDay == number || number in 1..HOURS / 2)
+            return if (isPossible) LocalTime.of(ofDay, minutes, seconds?.toInt() ?: 0) else null
         }
 
     /** The number of the first part, with the others as sixtieths; `null` if they are sixty or more. */
@@ -43,7 +55,7 @@ internal class ClockMatch(
         get() {
             val rest =
                 Fraction.of(minutes, SIXTY) + Fraction.of(seconds ?: BigDecimal.ZERO) / Fraction.of(SIXTY * SIXTY)
-            return if (isWithinHour) Fraction.of(hours) + rest else null
+            return if (isWithinHour) Fraction.of(hour.written) + rest else null
         }
 
     /**
@@ -53,8 +65,8 @@ internal class ClockMatch(
      * day or if [isShort].
      */
     fun duration(largest: CatalogUnit, isShort: Boolean): List<Pair<BigDecimal, CatalogUnit>>? {
-        val numbers = listOfNotNull(hours.toBigDecimal(), minutes.toBigDecimal(), seconds)
-        val first = if (seconds == null && (isShort || hours >= HOURS)) largest.part else largest
+        val numbers = listOfNotNull(hour.written.toBigDecimal(), minutes.toBigDecimal(), seconds)
+        val first = if (seconds == null && (isShort || hour.written >= HOURS)) largest.part else largest
         val units = generateSequence(first) { it.part }.take(numbers.size).toList()
         return numbers.zip(units).takeIf { isWithinHour && units.size == numbers.size }
     }
@@ -104,16 +116,17 @@ internal class ClockReader(private val scope: LiteralScope) {
         val hours = scope.numberAt(index, 1..MAX_HOUR_DIGITS)
         val seconds = if (scope.isTight(index + 3, ":")) secondsAt(index + 4) else null
         val digits = index + if (seconds == null) 3 else 5
-        val word = scope.roleAt(digits, DateTimeRule.oclock)
-        val mark = word?.takeIf { scope.unitNamesAt(digits).isEmpty() }
+        // The phrase for a zone may begin with the word for the hour.
+        val mark = scope.roleAt(digits, DateTimeRule.oclock)
+            ?.takeIf { scope.roleAt(digits, DateTimeRule.zoneBefore) == null }
         val part = partAfter(before, mark?.end ?: digits)
         return if (hours == null || minutes == null) {
             null
         } else {
-            val hasMark = before.hasMark || mark != null
             val hour = hourOf(index, hours, mark?.value ?: before.zero, part.value)
-            val isShifted = (word?.value ?: before.zero) in 1..<HALF_DAY
-            ClockMatch(part.end, hour, minutes, seconds, part.value, hasMark, isShifted, false)
+            val isUnit = mark != null && scope.unitNamesAt(digits).isNotEmpty()
+            val isDuration = part.value == null && !before.hasMark && (mark == null || isUnit)
+            ClockMatch(part.end, digits, hour, minutes, seconds, part.value, isDuration, isDuration && isUnit)
         }
     }
 
@@ -126,12 +139,11 @@ internal class ClockReader(private val scope: LiteralScope) {
         val minutes = minutesAfter(before, hours.end, mark?.end)
         val part = partAfter(before, minutes?.end ?: mark?.end ?: hours.end)
         val hasMark = mark != null || before.hasMark
-        val isUnit = hasMark && part.value == null && scope.unitNamesAt(hours.end).isNotEmpty()
+        val units = scope.unitNamesAt(hours.end)
+        val isUnit = if (hasMark && part.value == null) units.isNotEmpty() else units.any { it.end > part.end }
         val sixtieths = minutes?.value ?: hours.value.second
-        val zero = word?.value ?: before.zero
-        val hour = hourOf(before.end, hours.value.first, zero, part.value)
-        val isShifted = zero in 1..<HALF_DAY
-        return ClockMatch(part.end, hour, sixtieths, seconds = null, part.value, hasMark, isShifted, isUnit)
+        val hour = hourOf(before.end, hours.value.first, word?.value ?: before.zero, part.value)
+        return ClockMatch(part.end, hours.end, hour, sixtieths, seconds = null, part.value, isDuration = false, isUnit)
             .takeIf { hasMark || (part.value != null && !(sixtieths > 0 && isUnitAt(before, hours.end))) }
     }
 
@@ -144,9 +156,8 @@ internal class ClockReader(private val scope: LiteralScope) {
     private fun readHalfHour(before: Beginning): ClockMatch? {
         val phrase = scope.roleAt(before.end, DateTimeRule.halfHour) ?: return null
         val part = partAfter(before, phrase.end)
-        val hour = checkNotNull(phrase.value)
-        val isShifted = before.zero in 1..<HALF_DAY
-        return ClockMatch(part.end, hour, SIXTY / 2, null, part.value, hasMark = true, isShifted, false)
+        val hour = checkNotNull(phrase.value).let { WrittenHour(it, it, isShifted = before.zero in 1..<HALF_DAY) }
+        return ClockMatch(part.end, phrase.end, hour, SIXTY / 2, null, part.value, isDuration = false, false)
     }
 
     /** The part of the day from [before] the hour, or else the one at [end], where the time ends otherwise. */
@@ -158,13 +169,13 @@ internal class ClockReader(private val scope: LiteralScope) {
      * word for the [part] of the day, or else a 24-hour time. Only the 24-hour clock shows numbers
      * with a zero before them, zero and those above twelve.
      */
-    private fun hourOf(index: Int, number: Int, zero: Int, part: DayPart?): Int {
+    private fun hourOf(index: Int, number: Int, zero: Int, part: DayPart?): WrittenHour {
         val isPadded = (scope.token(index) as? Token.Number)?.digits.orEmpty().let { it.length > 1 && it[0] == '0' }
         return when {
             zero == 0 || isPadded || number !in 1..HALF_DAY -> number
             part != null -> (number + zero - 1) % HALF_DAY + 1
             else -> (number % HALF_DAY + zero) % (2 * HALF_DAY)
-        }
+        }.let { WrittenHour(number, it, isShifted = zero in 1..<HALF_DAY) }
     }
 
     /** Digits, two of which may follow a point, or one word for a number, and the minutes that they say. */

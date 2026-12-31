@@ -39,6 +39,7 @@ internal class DateTimeReader(private val scope: LiteralScope) {
         val time: LocalTime?,
         val zone: NamedZone?,
         val isShifted: Boolean,
+        val isOfWholeDay: Boolean,
         val isLastResort: Boolean,
     )
 
@@ -91,7 +92,8 @@ internal class DateTimeReader(private val scope: LiteralScope) {
         val outcome = if (time == null) {
             Outcome.Rejected(Reason.InvalidNumber)
         } else {
-            val node = TimeOfDay(time, match.zone, scope.span(scope.start, match.end), match.isShifted)
+            val span = scope.span(scope.start, match.end)
+            val node = TimeOfDay(time, match.zone, span, match.isShifted, match.isOfWholeDay)
             Outcome.Accepted(Operand(node, ValueType.TimeOfDay))
         }
         return LiteralMatch(match.end, outcome, match.isLastResort)
@@ -109,7 +111,8 @@ internal class DateTimeReader(private val scope: LiteralScope) {
             }
             val isLastResort = (zone == null || isWord) && digits?.isLastResort == true
             val time = it.value.takeIf { isZonePossible }
-            TimeMatch(zone?.end ?: it.end, time, zone?.value, digits?.isShifted == true, isLastResort)
+            val end = zone?.end ?: it.end
+            TimeMatch(end, time, zone?.value, digits?.isShifted == true, digits?.isOfWholeDay == true, isLastResort)
         }
     }
 

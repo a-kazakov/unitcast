@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: SE , _ year 24
+latin: yes
+plural one: i = 1 and v = 0
+month 1: januari, jan., jan
+month 2: februari, feb., feb
+month 3: mars
+month 4: april, apr., apr
+month 5: maj
+month 6: juni
+month 7: juli
+month 8: augusti, aug., aug
+month 9: september, sep., sep
+month 10: oktober, okt., okt
+month 11: november, nov., nov
+month 12: december, dec., dec
+weekday 1: måndag, mån
+last-weekday 1: måndag förra veckan
+this-weekday 1: måndag denna vecka
+next-weekday 1: måndag nästa vecka
+weekday 2: tisdag, tis
+last-weekday 2: tisdag förra veckan
+this-weekday 2: tisdag denna vecka
+next-weekday 2: tisdag nästa vecka
+weekday 3: onsdag, ons
+last-weekday 3: onsdag förra veckan
+this-weekday 3: onsdag denna vecka
+next-weekday 3: onsdag nästa vecka
+weekday 4: torsdag, tors
+last-weekday 4: torsdag förra veckan
+this-weekday 4: torsdag denna vecka
+next-weekday 4: torsdag nästa vecka
+weekday 5: fredag, fre
+last-weekday 5: fredag förra veckan
+this-weekday 5: fredag denna vecka
+next-weekday 5: fredag nästa vecka
+weekday 6: lördag, lör
+last-weekday 6: lördag förra veckan
+this-weekday 6: lördag denna vecka
+next-weekday 6: lördag nästa vecka
+weekday 7: söndag, sön
+last-weekday 7: söndag förra veckan
+this-weekday 7: söndag denna vecka
+next-weekday 7: söndag nästa vecka
+from-today 0: i dag
+from-today 1: i morgon
+from-today 2: i övermorgon
+from-today -1: i går
+from-today -2: i förrgår
+before-noon: fm, AM
+after-noon: em, PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: om {0} år
+ahead day: one=om {0} dag;om {0} dagar
+ahead hour: one=om {0} timme;om {0} timmar
+ahead minute: one=om {0} minut;om {0} minuter
+ahead second: one=om {0} sekund;om {0} sekunder
+passed year: för {0} år sedan
+passed day: one=för {0} dag sedan;för {0} dagar sedan
+passed hour: one=för {0} timme sedan;för {0} timmar sedan
+passed minute: one=för {0} minut sedan;för {0} minuter sedan
+passed second: one=för {0} sekund sedan;för {0} sekunder sedan
+number 0: noll
+number 1: ett, en
+number 2: två
+number 3: tre
+number 4: fyra
+number 5: fem
+number 6: sex
+number 7: sju
+number 8: åtta
+number 9: nio
+number 10: tio
+number 11: elva
+number 12: tolv
+number 13: tretton
+number 14: fjorton
+number 15: femton
+number 16: sexton
+number 17: sjutton
+number 18: arton
+number 19: nitton
+number 20: tjugo
+number 21: tjugoett
+number 22: tjugotvå
+number 23: tjugotre
+number 24: tjugofyra
+number 25: tjugofem
+number 26: tjugosex
+number 27: tjugosju
+number 28: tjugoåtta
+number 29: tjugonio
+number 30: trettio
+number 31: trettioett
+number 32: trettiotvå
+number 33: trettiotre
+number 34: trettiofyra
+number 35: trettiofem
+number 36: trettiosex
+number 37: trettiosju
+number 38: trettioåtta
+number 39: trettionio
+number 40: fyrtio
+number 41: fyrtioett
+number 42: fyrtiotvå
+number 43: fyrtiotre
+number 44: fyrtiofyra
+number 45: fyrtiofem
+number 46: fyrtiosex
+number 47: fyrtiosju
+number 48: fyrtioåtta
+number 49: fyrtionio
+number 50: femtio
+number 51: femtioett
+number 52: femtiotvå
+number 53: femtiotre
+number 54: femtiofyra
+number 55: femtiofem
+number 56: femtiosex
+number 57: femtiosju
+number 58: femtioåtta
+number 59: femtionio
+number 60: sextio
+number 61: sextioett
+number 62: sextiotvå
+number 63: sextiotre
+number 64: sextiofyra
+number 65: sextiofem
+number 66: sextiosex
+number 67: sextiosju
+number 68: sextioåtta
+number 69: sextionio
+number 70: sjuttio
+number 71: sjuttioett
+number 72: sjuttiotvå
+number 73: sjuttiotre
+number 74: sjuttiofyra
+number 75: sjuttiofem
+number 76: sjuttiosex
+number 77: sjuttiosju
+number 78: sjuttioåtta
+number 79: sjuttionio
+number 80: åttio
+number 81: åttioett
+number 82: åttiotvå
+number 83: åttiotre
+number 84: åttiofyra
+number 85: åttiofem
+number 86: åttiosex
+number 87: åttiosju
+number 88: åttioåtta
+number 89: åttionio
+number 90: nittio
+number 91: nittioett
+number 92: nittiotvå
+number 93: nittiotre
+number 94: nittiofyra
+number 95: nittiofem
+number 96: nittiosex
+number 97: nittiosju
+number 98: nittioåtta
+number 99: nittionio
+number 100: etthundra
+number 200: tvåhundra
+number 300: trehundra
+number 400: fyrahundra
+number 500: femhundra
+number 600: sexhundra
+number 700: sjuhundra
+number 800: åttahundra
+number 900: niohundra
