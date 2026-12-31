@@ -4,6 +4,7 @@ import net.akazakov.unitcast.engine.Engine
 import net.akazakov.unitcast.engine.Options
 import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.Response
+import net.akazakov.unitcast.engine.usualKeyOf
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
@@ -54,12 +55,12 @@ class PreferencesTest {
         val failures = answered.map { it.first }.distinct().flatMap { query ->
             val before = answer(query)?.answers.orEmpty()
             val request = request(query, emptyList())
-            val keys = before.mapNotNull { it.key }.distinct()
+            val keys = before.mapNotNull { it.key }.map(::usualKeyOf).distinct()
             engine.targetsAmong(keys.asSequence(), request).toList().mapNotNull { word ->
                 offered++
                 val after = answer("$query ${word.text}")?.answers.orEmpty().firstOrNull()
-                val expected = before.first { it.key == word.key }
-                val isSame = after?.key == expected.key && after?.number.orEmpty().isLike(expected.number)
+                val expected = before.first { answer -> answer.key?.let(::usualKeyOf) == word.key }
+                val isSame = after?.key?.let(::usualKeyOf) == word.key && after.number.isLike(expected.number)
                 if (isSame) null else "`$query ${word.text}` is ${after?.text}, not ${expected.text}"
             }
         }

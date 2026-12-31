@@ -64,7 +64,7 @@ class ReadingsControlTest {
 
     @Test
     fun `only words with several readings are controls`() {
-        screen.show(result("\$12/mo in eur"), 260)
+        screen.show(result("\$12/day in eur"), 260)
         rule.onNodeWithTag(Tags.WORD).assertTextEquals("USD")
         screen.state = ScreenState(result("50 SEK USD"))
         rule.onNodeWithTag(Tags.WORD).assertDoesNotExist()
@@ -120,7 +120,7 @@ class ReadingsControlTest {
 
     private fun checkWholeNames() {
         screen.show(ounces, 260)
-        listOf(SPEED, PLACES, "\$12/mo in eur").forEach { query ->
+        listOf(SPEED, PLACES, "\$12/day in eur").forEach { query ->
             screen.state = ScreenState(result(query))
             rule.waitForIdle()
             screen.assertNothingIsClipped()

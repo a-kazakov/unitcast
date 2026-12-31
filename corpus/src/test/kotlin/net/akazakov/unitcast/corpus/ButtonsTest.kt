@@ -4,6 +4,7 @@ import net.akazakov.unitcast.engine.Engine
 import net.akazakov.unitcast.engine.Options
 import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.Response
+import net.akazakov.unitcast.engine.usualKeyOf
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.dimension
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -14,7 +15,7 @@ import org.junit.jupiter.api.Test
 class ButtonsTest {
     private val engine = Engine()
 
-    private val simple = UnitData.definitions.map { it.unit.id }
+    private val simple = UnitData.definitions.map { it.unit.usual.id }.distinct()
 
     /** Nobody can type a set of units with one button. */
     private val sets = UnitData.sets.map { it.key }.toSet()
@@ -22,7 +23,8 @@ class ButtonsTest {
     /** Every unit of the data, and the compound ones of the corpus and of its answers. */
     private val units: List<String> = run {
         val answered = readCorpus().mapNotNull { answer(it.query) }
-        (simple + answered.flatMap { it.units + it.answers.mapNotNull { shown -> shown.key } } - "" - sets).distinct()
+        val used = answered.flatMap { it.units + it.answers.mapNotNull { shown -> shown.key } } - "" - sets
+        (simple + used.map(::usualKeyOf)).distinct()
     }
 
     @Test

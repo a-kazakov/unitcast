@@ -92,8 +92,8 @@ public enum class RateSide { Above, Below }
 
 /** The side of the [rate] that is written in the unit of this amount, first below the line, or `null`. */
 public fun Operand.sideOf(rate: Operand): RateSide? {
-    val unit = node.unitFactors().singleOrNull()?.unit
-    val exponents = rate.node.writtenFactors().filter { it.unit == unit }.map { it.exponent }
+    val unit = node.unitFactors().singleOrNull()?.unit?.usual
+    val exponents = rate.node.writtenFactors().filter { it.unit.usual == unit }.map { it.exponent }
     return when {
         exponents.any { it < 0 } -> RateSide.Below
         exponents.any { it > 0 } -> RateSide.Above

@@ -16,6 +16,11 @@
 #        one. `pi` = the one of them that pi counts.
 #        `log` = a logarithmic scale, whose amounts cannot be added.
 #
+# `%id|days,...`: the other lengths of a unit whose length is a matter of agreement; its own line has the usual one. Each
+#        of them is a unit of its own with the same names, so a word for it has several readings, in this order. A unit
+#        whose factor names such a unit has a length for each of these. `=note`: what the length is; the languages
+#        have the words for the note.
+#
 # `&id,...|regions`: a set of units that people use together for one amount, the largest first. Of the sets for one amount
 #        the first one is the usual one. A set with `regions` goes before it there, and elsewhere waits until it is used.
 &week,day,hour,minute,second
@@ -23,6 +28,9 @@
 &pound,ounce
 &stone,pound|GB,IE
 &degree,arcminute,arcsecond
+# --- the lengths of units that have no fixed one
+%month|31,28,29,365/12=twelfth,365.2425/12=average
+%year|366,365.25=julian,365.2425=average
 # --- length
 meter|L|1|si+part:centimeter
 mile|L|5280*foot|-
@@ -142,8 +150,8 @@ hour|T|3600|part:minute
 day|T|86400|days:1
 week|T|604800|days:7
 fortnight|T|14*day|si+days:14
-month|T|1/12*year|months:1
-year|T|365.2425*day|months:12
+month|T|30*day|months:1
+year|T|365*day|months:12
 decade|T|10*year|months:120
 century|T|100*year|si+months:1200
 millennium|T|1000*year|months:12000

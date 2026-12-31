@@ -62,7 +62,7 @@
 50 тис грн в євро | 50 000 UAH → EUR
 100 злотих у гривнях | 100 PLN → UAH
 120 мм рт ст в кПа | 120 millimeters-mercury → kilopascals
-2 роки і 3 місяці в днях | 730,485 days + 91,310625 days → days
+2 роки і 3 місяці в днях | 2 × 365 days + 3 × 30 days → days
 1000 грн на 5 осіб | 1000 UAH ÷ 5 people
 5 кг по 100 грн за кг | 5 kilograms × 100 UAH/kilogram
 2 год при 80 км/год | 2 hours × 80 kilometers/hour
@@ -78,7 +78,7 @@
 45 грн/л | 45 UAH/liter
 45 хвилин по 300 грн за годину | 45 minutes × 300 UAH/hour
 100 кВт·год по 4,32 грн | 100 kilowatt-hours × 4,32 UAH/kilowatt-hour
-25 тис. грн на місяць у доларах | 25 000 UAH/30,436875 days → USD/month (30,436875 days)
+25 тис. грн на місяць у доларах | 25 000 UAH/30 days → USD/30 days
 38 °C у фаренгейтах | 38 degrees Celsius → degrees Fahrenheit
 сьома вечора | December 30, 2026, 19:00 Berlin
 опівдні за Києвом | December 30, 2026, 12:00 Kyiv

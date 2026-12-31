@@ -152,3 +152,6 @@ ton-of-oil|tonelada ng katumbas na langis|toe|toe
 =BTC||bitcoin,bitcoins
 +celsius|grado,digri
 +fahrenheit|grado,digri
+%average|karaniwan
+%julian|taong Julian
+%twelfth|ikalabindalawang bahagi ng 365 araw

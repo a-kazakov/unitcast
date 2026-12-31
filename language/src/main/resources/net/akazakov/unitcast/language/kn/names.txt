@@ -240,3 +240,6 @@ quintal|ಕ್ವಿಂಟಲ್||ಕ್ವಿಂಟಾಲ್
 >kilometer/hour|km/h,kmh,kmph
 >mile/hour|mph
 +KWD|ಕುವೈತ್ ದಿನಾರ್,ಕುವೈಟ್ ದಿನಾರ್
+%average|ಸರಾಸರಿ
+%julian|ಜೂಲಿಯನ್ ವರ್ಷ
+%twelfth|365 ದಿನಗಳ ಹನ್ನೆರಡನೇ ಒಂದು ಭಾಗ

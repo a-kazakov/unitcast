@@ -77,7 +77,7 @@ sin 30 độ | sin(30 degrees)
 8 lít cho 100 km | 8 liters/100 kilometers
 2 tiếng với tốc độ 60 km/h | 2 hours × 60 kilometers/hour
 bao nhiêu km trong 5 dặm | 5 miles → kilometers
-5 năm | 1826,2125 days
+5 năm | 5 × 365 days
 2 tiếng sang phút | 2 hours → minutes
 2 giờ 30 phút bằng bao nhiêu phút | 2 hours + 30 minutes → minutes
 2 giờ 30 phút | 2 hours + 30 minutes
@@ -91,7 +91,7 @@ một triệu rưỡi đồng sang đô | 1.500.000 VND → USD
 1 tỷ rưỡi | 1.500.000.000
 trăm rưỡi nghìn | 150.000
 1 triệu đồng cho 5 người | 1.000.000 VND ÷ 5 people
-5 năm | 1826,2125 days
+5 năm | 5 × 365 days
 20% của 500 nghìn | 20% × 500.000
 800k giảm giá 20% | 800.000 − 20% × 800.000
 12 giờ trưa | December 30, 2026, 12:00 Berlin
@@ -123,7 +123,7 @@ với vận tốc 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
 1tr050 đồng sang đô | 1.050.000 VND → USD
 10 triệu rưỡi đồng sang đô | 10.500.000 VND → USD
 5 trăm rưỡi | 550
-1 trăm năm là bao nhiêu tháng | 36.524,25 days → months (30,436875 days)
+1 trăm năm là bao nhiêu tháng | 100 × 365 days → months (30 days) (mo)
 hai trăm rưỡi đô sang đồng | 250 USD → VND
 2 trăm rưỡi đô sang đồng | 250 USD → VND
 1 triệu hai trăm rưỡi nghìn đồng sang đô | 1.250.000 VND → USD

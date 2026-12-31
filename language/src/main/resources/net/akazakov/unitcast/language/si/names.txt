@@ -207,3 +207,6 @@ tola|තෝලා||$තෝලා,$තෝල
 >kilometer/hour|km/h,kmh,kmph
 >mile/hour|mph
 +LKR|ලංකා රුපියල්,ලංකාවේ රුපියල්
+%average|සාමාන්‍යය
+%julian|ජූලියානු වසර
+%twelfth|දින 365න් දොළහෙන් එකක්

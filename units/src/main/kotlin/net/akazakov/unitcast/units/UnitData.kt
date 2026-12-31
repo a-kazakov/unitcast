@@ -8,7 +8,6 @@ import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
-import java.math.BigDecimal
 import java.math.BigInteger
 
 /**
@@ -49,10 +48,6 @@ public object UnitData {
     /** What is known about the unit with this [id]. Throws [NoSuchElementException] if there is none. */
     public fun definitionOf(id: String): UnitDefinition =
         byId[id] ?: multipleOf(id.substringBefore(' '), byId.getValue(id.substringAfter(' ')))
-
-    /** The first unit that is this many days long on average, or `null`. */
-    public fun averageOf(days: BigDecimal): Average? =
-        definitions.firstNotNullOfOrNull { definition -> definition.average?.takeIf { it.days.compareTo(days) == 0 } }
 
     /**
      * Whether nothing of this [dimension] can be below zero in its base unit. If a scale of it starts elsewhere, as °C
@@ -98,6 +93,9 @@ public fun UnitExpression.dimension(): Dimension = factors.fold(Dimension.None) 
     product * factor.unit.dimension.power(Fraction.of(factor.exponent))
 }
 
+/** The same product with the usual length of every unit that has no fixed one. */
+public fun UnitExpression.usual(): UnitExpression = UnitExpression(factors.map { it.copy(unit = it.unit.usual) })
+
 /** Ids and exponents, such as `mile/hour`. Two expressions are the same unit if their keys are equal. */
 public fun UnitExpression.key(): String {
     val exponents = factors.groupBy({ it.unit.id }, { it.exponent }).mapValues { it.value.sum() }.toSortedMap()
@@ -114,12 +112,10 @@ private fun multipleOf(text: String, one: UnitDefinition): UnitDefinition {
         one.unit.times(count),
         Scale(one.scale.factor * Fraction.of(count, BigInteger.ONE), Fraction.Zero, one.scale.currency),
         one.traits.copy(days = null, months = null),
-        average = one.average?.let {
-            Average(
-                it.days * BigDecimal(count),
-                it.divisor.times(count),
-                it.target.times(count),
-            )
+        // So many of them are written as such: a price for 3 months, and not one for 90 days.
+        length = one.length?.let {
+            val name = it.besideName.times(count)
+            Length(it.days * Fraction.of(count, BigInteger.ONE), name, name, it.note, it.decidedBy)
         },
     )
 }

@@ -38,8 +38,7 @@ class MomentsTest {
         assertEquals("2027-03-14T12:00", timeOf(beforeTheChange + quantity("1 day")))
         assertEquals("2027-03-14T13:00", timeOf(beforeTheChange + quantity("24 hour")))
         assertEquals("2027-03-14T00:00", timeOf(beforeTheChange + quantity("0.5 day")))
-        // Half a month is 15 days and 5.2425 hours.
-        assertEquals("2027-06-16T05:14:33", timeOf(date("2027-06-01") + quantity("0.5 month")))
+        assertEquals("2027-06-16T00:00", timeOf(date("2027-06-01") + quantity("0.5 month")))
     }
 
     @Test

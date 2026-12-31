@@ -1,6 +1,6 @@
 package net.akazakov.unitcast.parser.core.catalog
 
-import java.math.BigDecimal
+import net.akazakov.unitcast.parser.core.Fraction
 import java.math.BigInteger
 
 /**
@@ -32,7 +32,11 @@ public class CatalogUnit(
     /** How many of the [single] unit this one is. */
     public val count: BigInteger = BigInteger.ONE,
     private val multipleOf: CatalogUnit? = null,
+    private val variantOf: CatalogUnit? = null,
 ) {
+    /** This unit, or the one that it is with another length. Both have the same names and the same [sizeRank]. */
+    public val usual: CatalogUnit get() = variantOf ?: this
+
     /** The unit itself, or for a multiple such as 100 blips the unit that it counts. */
     public val single: CatalogUnit get() = multipleOf ?: this
 
@@ -47,11 +51,27 @@ public class CatalogUnit(
         statedLength = statedLength,
         count = count,
         multipleOf = this,
+        variantOf = variantOf?.times(count),
     )
 
     /** The same unit with a name that states its [length]. */
-    public fun stating(length: StatedLength): CatalogUnit =
-        CatalogUnit(id, dimension, sizeRank, rate, standard, part, hasArbitraryZero, length, count, multipleOf)
+    public fun stating(length: StatedLength): CatalogUnit = CatalogUnit(
+        id,
+        dimension,
+        sizeRank,
+        rate,
+        standard,
+        part,
+        hasArbitraryZero,
+        length,
+        count,
+        multipleOf,
+        variantOf,
+    )
+
+    /** The same unit with another length, which makes it one of its own with this [id]. */
+    public fun variant(id: String): CatalogUnit =
+        CatalogUnit(id, dimension, sizeRank, rate, standard, part, hasArbitraryZero, variantOf = this)
 
     override fun equals(other: Any?): Boolean = other is CatalogUnit && id == other.id
 
@@ -60,9 +80,9 @@ public class CatalogUnit(
     override fun toString(): String = id
 }
 
-/** The average length of a unit that has no fixed one: this [number] of a [unit]. */
+/** The length that is taken for a unit without a fixed one: this [number] of a [unit]. */
 public class StatedLength(
-    public val number: BigDecimal,
+    public val number: Fraction,
     public val unit: CatalogUnit,
     /** Whether the length stands instead of the usual name, and not in parentheses after it. */
     public val isWholeName: Boolean,

@@ -104,3 +104,6 @@ tatami|畳||帖
 =PHP||ペソ
 =VND||ドン
 =BTC||ビットコイン
+%average|平均
+%julian|ユリウス年
+%twelfth|365日の12分の1

@@ -24,6 +24,8 @@
 # `?|forms`: forms that name one of a unit, for languages in which one word asks how many and how much. After it such a
 #        form is not counted: "how much is a dollar in rubles". `?|in|forms`: the forms for one of a unit after a word for
 #        "in", where the first form is also one for several: "how many euros are in a dollar".
+# `%note | words`: what the length of a unit is, for a note of `units.txt` in `:units`. The menu shows it after the
+#        number of days.
 # `&id:symbol,... | style`: how a set of units for one amount is written. Without `:symbol` a unit has its usual symbol. A
 #        symbol that is no form of its unit yet becomes one, but it goes behind the other meanings, whatever the user
 #        prefers. style: `joined` = without spaces.

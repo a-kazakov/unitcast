@@ -17,6 +17,7 @@ import net.akazakov.unitcast.units.absolute
 import net.akazakov.unitcast.units.compareTo
 import net.akazakov.unitcast.units.dimension
 import net.akazakov.unitcast.units.key
+import net.akazakov.unitcast.units.usual
 
 /** Above this price in dollars, a currency is precious. */
 private val preciousFrom = Fraction.of(100)
@@ -95,8 +96,10 @@ internal class AnswerText(
         return printer.print(node, locale).text
     }
 
-    /** What a [unit] measures, and how large it is. Two ways to write a unit have the same one. */
-    private fun measureOf(unit: UnitExpression) = unit.dimension() to conversion.factorOf(unit)
+    /**
+     * What a [unit] measures, and how large it usually is. Two ways to write a unit have the same one.
+     */
+    private fun measureOf(unit: UnitExpression) = unit.dimension() to conversion.factorOf(unit.usual())
 
     private fun precisionOf(unit: UnitExpression): Precision {
         val currency = unit.factors.filter { it.exponent > 0 }.map { it.unit }.find(::isCurrency)

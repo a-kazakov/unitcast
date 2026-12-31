@@ -62,3 +62,6 @@ diopter|one=dioptría;dioptrías|dpt|
 =BTC||bitcoin,bitcoins
 +liter-per-100-km|l a los 100 km,litros a los 100 km,litros por cada 100 km,litros cada 100 km,l por 100 km,litros por 100 km
 quintal|one=quintal;quintales||
+%average|promedio
+%julian|año juliano
+%twelfth|la doceava parte de 365 días

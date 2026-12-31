@@ -34,9 +34,10 @@ class UnitCollisionTest {
         assertEquals(listed("case-collisions.txt").joinToString("\n"), collisions.joinToString("\n"))
     }
 
+    /** All lengths of a unit without a fixed one share its names, which is no accident. */
     private fun nameOf(reading: UnitReading): String {
         val factors = reading.factors.joinToString("*") { (unit, exponent) ->
-            if (exponent == 1) unit.id else "${unit.id}^$exponent"
+            if (exponent == 1) unit.usual.id else "${unit.usual.id}^$exponent"
         }
         return if (reading.count.toInt() == 1) factors else "${reading.count} $factors"
     }

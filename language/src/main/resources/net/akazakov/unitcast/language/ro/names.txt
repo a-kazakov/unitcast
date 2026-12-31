@@ -117,3 +117,6 @@ diopter|one=dioptrie;few=dioptrii;alone=dioptrii;de dioptrii|dpt|
 =MDL||de lei moldovenești
 =BTC||bitcoin,bitcoini,de bitcoini
 +liter-per-100-km|l la 100 km,litri la 100 km,litri la 100,l la sută,litri la sută,l la suta de km,litri la suta de km,l la 100
+%average|medie
+%julian|an iulian
+%twelfth|a douăsprezecea parte din 365 de zile

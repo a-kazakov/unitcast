@@ -18,7 +18,8 @@ class UnitWordsTest {
     @Test
     fun `units of one dimension have different symbols`() {
         val shared =
-            UnitData.definitions.map { it.unit }.groupBy { it.dimension to names.symbolOf(it, anywhere) }.values
+            UnitData.definitions.map { it.unit }.filter { it == it.usual }
+                .groupBy { it.dimension to names.symbolOf(it, anywhere) }.values
                 .filter { it.size > 1 }
                 .map { units -> units.map { it.id } }
 
@@ -41,11 +42,23 @@ class UnitWordsTest {
     }
 
     @Test
-    fun `the average length of a unit is another name for it`() {
-        val month = UnitData.unit("month")
-        val spellings = english.spellings.filter { it.reading.factors.singleOrNull()?.unit == month }.map { it.text }
+    fun `the length of a unit is another name for it`() {
+        fun spellingsOf(id: String) =
+            english.spellings.filter { it.reading.factors.singleOrNull()?.unit == UnitData.unit(id) }.map { it.text }
 
-        assertTrue(spellings.containsAll(listOf("30.436875 days", "months (30.436875 days)")), "$spellings")
+        assertTrue(spellingsOf("month").containsAll(listOf("month", "30 days", "months (30 days)")))
+        assertTrue(spellingsOf("month-31").containsAll(listOf("month", "31 days", "months (31 days)")))
+    }
+
+    @Test
+    fun `every language explains the lengths that are more than a number of days`() {
+        val lengths = UnitData.definitions.mapNotNull { it.length }.filter { it.note != null }
+
+        assertEquals(setOf("average", "julian", "twelfth"), lengths.map { it.note }.toSet())
+        languageCodes.forEach { code ->
+            val words = LanguageSet(listOf(code), shown = code).units
+            lengths.forEach { assertTrue(", " in words.lengthOf(it), "$code: ${words.lengthOf(it)}") }
+        }
     }
 
     @Test

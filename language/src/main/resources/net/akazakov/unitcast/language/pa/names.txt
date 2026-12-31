@@ -124,3 +124,6 @@ quintal|ਕੁਇੰਟਲ||
 >250 gram|ਪਾਅ,ਪਾਈਆ
 >37.3242 kilogram|ਮਣ
 >0.933105 kilogram|ਸੇਰ
+%average|ਔਸਤ
+%julian|ਜੂਲੀਅਨ ਸਾਲ
+%twelfth|365 ਦਿਨਾਂ ਦਾ ਬਾਰ੍ਹਵਾਂ ਹਿੱਸਾ

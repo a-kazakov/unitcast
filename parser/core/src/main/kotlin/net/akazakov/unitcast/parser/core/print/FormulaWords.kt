@@ -44,18 +44,7 @@ internal class FormulaWords(private val language: LanguagePack) {
     fun nameOf(function: MathFunction): FunctionName = functions.getValue(function)
 
     /** Like [leaf], but with groups of digits if the number is long and has no exponent. */
-    fun grouped(number: NumberLiteral, locale: LocaleData): String {
-        val text = leaf(number, locale)
-        val whole = text.takeWhile { it in '0'..'9' }
-        val rest = text.drop(whole.length)
-        val isPlain = whole.length >= GROUPED_DIGITS && rest.none { it.isLetter() }
-        val separator = locale.groupSeparator
-        return if (separator == null || !isPlain) {
-            text
-        } else {
-            whole.reversed().chunked(GROUP_SIZE).joinToString(separator.toString()).reversed() + rest
-        }
-    }
+    fun grouped(number: NumberLiteral, locale: LocaleData): String = locale.grouped(leaf(number, locale))
 
     private fun digits(value: BigDecimal): String {
         val short = value.stripTrailingZeros()
@@ -81,9 +70,29 @@ internal class FormulaWords(private val language: LanguagePack) {
 
     private companion object {
         const val HALF_DAY = 12
-
-        /** 9999 is easy to read without groups. */
-        const val GROUPED_DIGITS = 5
-        const val GROUP_SIZE = 3
     }
 }
+
+/** 9999 is easy to read without groups. */
+private const val GROUPED_DIGITS = 5
+private const val GROUP_SIZE = 3
+private val numberInName = Regex("""\d+(\.\d+)?""")
+
+private fun LocaleData.grouped(number: String): String {
+    val whole = number.takeWhile { it in '0'..'9' }
+    val rest = number.drop(whole.length)
+    val isPlain = whole.length >= GROUPED_DIGITS && rest.none { it.isLetter() }
+    val separator = groupSeparator
+    return if (separator == null || !isPlain) {
+        number
+    } else {
+        whole.reversed().chunked(GROUP_SIZE).joinToString(separator.toString()).reversed() + rest
+    }
+}
+
+/** The [name] of a unit with its numbers, such as its length, as the line writes them. */
+public fun LocaleData.withNumbersOf(name: String, areGrouped: Boolean = true): String =
+    name.replace(numberInName) { match ->
+        val number = match.value.replace('.', decimalSeparator)
+        if (areGrouped) grouped(number) else number
+    }

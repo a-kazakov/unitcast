@@ -67,3 +67,6 @@ diopter|one=Dioptrie;Dioptrien|dpt|
 square-decameter|Ar||
 quintal|Doppelzentner||
 >50 kilogram|Zentner,Zentnern
+%average|Durchschnitt
+%julian|julianisches Jahr
+%twelfth|ein Zwölftel von 365 Tagen

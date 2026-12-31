@@ -2,7 +2,7 @@ package net.akazakov.unitcast.corpus
 
 import net.akazakov.unitcast.evaluator.Evaluation
 import net.akazakov.unitcast.evaluator.Evaluator
-import net.akazakov.unitcast.evaluator.withAverages
+import net.akazakov.unitcast.evaluator.withLengths
 import net.akazakov.unitcast.language.LanguageSet
 import net.akazakov.unitcast.language.localeOf
 import net.akazakov.unitcast.parser.core.LocaleData
@@ -54,14 +54,14 @@ internal object RealWorld {
 
     fun evaluate(tree: Node): Evaluation = evaluator.evaluate(tree)
 
-    /** The line as the engine shows it, see [withAverages]. */
-    fun print(tree: Node, locale: LocaleData = enUs): String = printer.print(evaluator.withAverages(tree), locale).text
+    /** The line as the engine shows it, see [withLengths]. */
+    fun print(tree: Node, locale: LocaleData = enUs): String = printer.print(evaluator.withLengths(tree), locale).text
 
     /** The name of a unit without a number, as in the parsed line. */
     fun nameOf(unit: CatalogUnit): String = english.units.nameOf(unit, UnitPlace.Alone)
 
-    /** Whether both trees have the same meaning, if every month and year has its average length. */
-    fun areSame(one: Node, other: Node): Boolean = evaluator.withAverages(one).hasSameMeaningAs(
-        evaluator.withAverages(other),
+    /** Whether both trees have the same meaning, if the length of every month and year is written out. */
+    fun areSame(one: Node, other: Node): Boolean = evaluator.withLengths(one).hasSameMeaningAs(
+        evaluator.withLengths(other),
     )
 }

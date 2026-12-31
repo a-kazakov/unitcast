@@ -107,3 +107,6 @@ ton-of-oil|tấn dầu tương đương|toe|
 =VND|₫|đồng,đ,tiền Việt,tiền Việt Nam,Việt Nam đồng,vnđ,vnd,dong
 =BTC||bitcoin
 +liter-per-100-km|lít trên 100 km,lít cho 100 km,lít/100 km,lít/100km
+%average|trung bình
+%julian|năm Julius
+%twelfth|một phần mười hai của 365 ngày

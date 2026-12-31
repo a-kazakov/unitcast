@@ -9,17 +9,19 @@ import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.dimension
 import net.akazakov.unitcast.units.key
+import net.akazakov.unitcast.units.usual
 
 /** A unit that answers may use. */
 internal class Candidate(val unit: UnitExpression) {
-    val key: String = unit.key()
+    /** All lengths of a unit without a fixed one are the same to the user. */
+    val key: String = unit.usual().key()
     val dimension: Dimension = unit.dimension()
 
     /** The units that it consists of, without their exponents. */
     val factorUnits: List<CatalogUnit> = unit.factors.map { it.unit }
 
     /** Their ids. A price for 100 g is one in grams: nobody measures anything else in units of 100 g. */
-    val parts: Set<String> = factorUnits.map { it.single.id }.toSet()
+    val parts: Set<String> = factorUnits.map { it.usual.single.id }.toSet()
 
     /** Whether it is one unit, or a power of one. */
     val isSingle: Boolean get() = unit.factors.size == 1

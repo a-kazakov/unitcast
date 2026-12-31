@@ -57,7 +57,7 @@ reducere 20% la 80 de lei | 80 RON − 20% × 80 RON
 35 de lei pe oră timp de 8 ore | 35 RON/hour × 8 hours
 35 de lei pe oră * 8 ore | 35 RON/hour × 8 hours
 35 lei pe ora pentru 8 ore | 35 RON/hour × 8 hours
-4500 de lei pe lună în euro pe an | 4500 RON/30,436875 days → EUR/year (365,2425 days)
+4500 de lei pe lună în euro pe an | 4500 RON/30 days → EUR/365 days (EUR/yr)
 240 km cu 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 litri la 100 km în km/l | 6 liters/100 kilometers → kilometers/liter
 7 l la suta de km | 7 liters/100 kilometers

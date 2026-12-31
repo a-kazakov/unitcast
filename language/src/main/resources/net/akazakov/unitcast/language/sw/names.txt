@@ -211,3 +211,6 @@ ton-of-oil|tani sawa na mafuta|toe|
 =BTC||$bitcoin,$bitikoini
 +kilogram|kilo
 +GBP|paundi
+%average|wastani
+%julian|mwaka wa Juliasi
+%twelfth|sehemu ya kumi na mbili ya siku 365

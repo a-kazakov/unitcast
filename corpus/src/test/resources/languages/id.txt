@@ -29,7 +29,7 @@ Rp15.000 per kg ke dolar | 15.000 IDR/kilogram → USD/kilogram
 15 ribu rupiah sekilo | 15.000 IDR/kilogram
 Rp50.000 per jam x 8 jam | 50.000 IDR/hour × 8 hours
 50 ribu per jam selama 90 menit | 50.000/hour × 90 minutes
-gaji 5 juta rupiah sebulan | 5.000.000 IDR/30,436875 days
+gaji 5 juta rupiah sebulan | 5.000.000 IDR/30 days
 8 jam sehari | 8 hours/day
 jam 3 sore waktu Tokyo | December 31, 2026, 15:00 Tokyo
 jam berapa di Tokyo | December 30, 2026, 19:00 Berlin → Tokyo

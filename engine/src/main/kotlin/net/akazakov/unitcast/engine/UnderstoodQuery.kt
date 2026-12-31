@@ -5,7 +5,7 @@ import net.akazakov.unitcast.converter.Converter
 import net.akazakov.unitcast.evaluator.Evaluation
 import net.akazakov.unitcast.evaluator.Evaluator
 import net.akazakov.unitcast.evaluator.Result
-import net.akazakov.unitcast.evaluator.withAverages
+import net.akazakov.unitcast.evaluator.withLengths
 import net.akazakov.unitcast.language.LanguageSet
 import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.ParseResult
@@ -106,20 +106,33 @@ internal class UnderstoodQuery(
 
     val evaluation: Evaluation = evaluator.evaluate(parsed.tree)
 
+    private val names = ReadingNames(parsed.tree, unitText, request.locale)
+
     val line: ParsedLine get() = lineOf(parsed.tree)
 
     /** The words before the target with several readings that have a value. */
     val choices: List<WordChoice>
         get() = sourceWords.mapNotNull { word ->
             val isUnit = word.options.none { it is WordReading }
-            val names = if (isUnit) word.options.map { NamedReading(it, unitText.name(it)) } else formulasOf(word)
-            if (names.size < 2) null else WordChoice(word.span, word.selected, names)
+            val options = if (isUnit) {
+                names.optionsOf(word).map { NamedReading(it, names.nameOf(it, word)) }
+            } else {
+                formulasOf(word)
+            }
+            if (options.size < 2) null else WordChoice(word.span, word.selected, options)
         }
 
-    /** The line for this [tree]. A word of the target that has several meanings stays what it is. */
+    /**
+     * The line for this [tree]. A word of the target that means several units or places stays what it is. If only the
+     * length of the unit is open, the line has the one of the main answer.
+     */
     private fun lineOf(tree: Node): ParsedLine {
-        val line = printer.print(evaluator.withAverages(tree), request.locale)
-        return openWords.fold(line) { all, word -> all.renamed(word.span, plainNameOf(word), powerOf(word)) }
+        val line = printer.print(evaluator.withLengths(tree), request.locale)
+        val words = openWords.filter { word ->
+            val index = targetWords.indexOf(word)
+            targets.distinctBy { it.readings[index].usual() }.size > 1
+        }
+        return words.fold(line) { all, word -> all.renamed(word.span, plainNameOf(word), powerOf(word)) }
     }
 
     /** The power of the [word] in the target: 2 for `ft²`, whatever power of another unit a foot is. */
@@ -143,7 +156,7 @@ internal class UnderstoodQuery(
      */
     private fun formulasOf(word: AmbiguousWord): List<NamedReading> {
         val others = request.options.choices.filter { it.span != word.span }
-        val lines = word.options.mapNotNull { reading ->
+        val lines = names.optionsOf(word).mapNotNull { reading ->
             val isNow = reading == word.selected
             val tree = if (isNow) parsed.tree else parsed.treeWith(others + ReadingChoice(word.span, reading))
             val hasValue = isNow || tree?.let(evaluator::evaluate) is Evaluation.Success
@@ -151,7 +164,11 @@ internal class UnderstoodQuery(
         }
         val pieces = lines.map { (reading, line) ->
             val shown = line.segmentOf(word.span)?.printed
-            if (reading is WordReading) shown?.let { line.text.substring(it.start, it.end) } else unitText.name(reading)
+            if (reading is WordReading) {
+                shown?.let { line.text.substring(it.start, it.end) }
+            } else {
+                names.nameOf(reading, word)
+            }
         }
         val isClear = null !in pieces && pieces.distinct().size == pieces.size
         return lines.zip(pieces) { (reading, line), piece ->
@@ -194,7 +211,7 @@ internal class UnderstoodQuery(
     private fun answerFor(target: PossibleTarget): ShownAnswer {
         val answer = formsOf(target.result).first()
         val open = target.readings.zip(targetWords).filter { (_, word) -> word in openWords }.map { it.first }
-        val unnamed = open.map(unitText::name).distinct().filter { it !in answer.text }
+        val unnamed = open.map(names::nameOf).distinct().filter { it !in answer.text }
         return answer.of(unnamed.joinToString("; "), answer.units + target.readings.mapNotNull(::signedKeyOf))
     }
 
@@ -206,7 +223,8 @@ internal class UnderstoodQuery(
         // One more, because one of them may be left out.
         val wanted = AnswerRequest(options.answers + 1, favourites, units, now, here, request.locale.region)
         val text = AnswerText(request.locale, printer, language.answers, unitText, request.rates, unitsIn)
-        return Converter(request.rates).answersTo(result, wanted).map(text::show).filterNot(::isQuery)
+        return Converter(request.rates).answersTo(result, wanted).map { names.withLengths(text.show(it), unitsOf(it)) }
+            .filterNot(::isQuery)
     }
 }
 

@@ -43,7 +43,7 @@ sin(30 градусов) | sin(30 degrees)
 100 км/ч в милях в час | 100 kilometers/hour → miles/hour
 6 соток в кв м | 6 square decameters → meters^2
 120 мм рт ст в кПа | 120 millimeters-mercury → kilopascals
-2 года и 3 месяца в днях | 730,485 days + 91,310625 days → days
+2 года и 3 месяца в днях | 2 × 365 days + 3 × 30 days → days
 в три часа дня | December 30, 2026, 15:00 Berlin
 3 часа дня | December 30, 2026, 15:00 Berlin
 в 3 часа | December 30, 2026, 3:00 Berlin

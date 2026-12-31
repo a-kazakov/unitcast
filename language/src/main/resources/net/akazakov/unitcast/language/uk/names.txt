@@ -136,3 +136,6 @@ quintal|one=центнер;few=центнери;центнерів||
 +gigabyte|гігабайті
 +terabyte|терабайті
 +square-decameter|сотці
+%average|середнє
+%julian|юліанський рік
+%twelfth|дванадцята частина 365 днів

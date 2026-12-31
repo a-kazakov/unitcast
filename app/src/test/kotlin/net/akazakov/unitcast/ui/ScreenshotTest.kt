@@ -116,6 +116,18 @@ class ScreenshotTest {
         openReadings()
     }
 
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun lengths_menu() = captureWindows("lengths_menu") {
+        show(result("20 EUR/mo in EUR/day"), 340)
+        openReadings()
+    }
+
+    /** Each length of the unit in a target is an answer. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun target_lengths() = capture("target_lengths") { show(result("1 year in months"), 340) }
+
     /** Many ambiguous words, also in denominators and with an exponent. */
     @Test
     fun readings_many() = capture("readings_many") { show(result(MANY_WORDS), 260) }

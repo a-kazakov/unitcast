@@ -18,7 +18,8 @@ private const val ARROW_LEFT = '\u2190'
 internal class FormulaText(
     private val names: UnitNames,
     private val zones: ZoneNames,
-    private val decimalSeparator: Char,
+    /** Writes the numbers in the name of a unit. */
+    private val withNumbers: (String) -> String,
 ) {
     private val text = StringBuilder()
     private val segments = mutableListOf<Segment>()
@@ -47,8 +48,11 @@ internal class FormulaText(
         if (word != null) append(name, word.span) else append(name)
     }
 
-    /** The multiplied units, the last of them in this [place], and then the units that divide them after a slash. */
-    fun append(unit: UnitExpression, place: UnitPlace) {
+    /**
+     * The multiplied units, the last of them in this [place], and then the units that divide them after a slash. If
+     * there is only a number before the slash, `5/12 bloops` would be a part of a bloop, so a length needs parentheses.
+     */
+    fun append(unit: UnitExpression, place: UnitPlace, isAfterNumber: Boolean = false) {
         val (above, below) = unit.factors.partition { it.exponent > 0 }
         for ((index, factor) in (above + below).withIndex()) {
             when {
@@ -56,7 +60,8 @@ internal class FormulaText(
                 index > 0 -> append("\u00d7")
             }
             val isLast = factor === above.lastOrNull()
-            appendPower(factor, if (isLast) place else UnitPlace.Each, abs(factor.exponent))
+            val needsGroup = isAfterNumber && index == 0 && factor.unit.statedLength?.isWholeName == true
+            appendPower(factor, if (isLast) place else UnitPlace.Each, abs(factor.exponent), needsGroup)
         }
     }
 
@@ -73,12 +78,12 @@ internal class FormulaText(
 
     private companion object {
         val rightToLeft = setOf(Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC)
-        val point = Regex("""(?<=\d)\.(?=\d)""")
     }
 
-    private fun appendPower(factor: UnitFactor, place: UnitPlace, exponent: Int) {
-        // A number in the name of a unit is, for example, the average length of the unit.
-        append(names.textOf(factor.unit, place).replace(point, "$decimalSeparator"), factor.span)
+    private fun appendPower(factor: UnitFactor, place: UnitPlace, exponent: Int, needsGroup: Boolean = false) {
+        if (needsGroup) append("(")
+        append(withNumbers(names.textOf(factor.unit, place)), factor.span)
+        if (needsGroup) append(")")
         if (exponent != 1) append("^$exponent")
     }
 }

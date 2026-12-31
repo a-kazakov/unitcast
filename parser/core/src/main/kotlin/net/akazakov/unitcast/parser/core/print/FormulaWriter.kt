@@ -20,6 +20,7 @@ import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import net.akazakov.unitcast.parser.core.tree.Timestamp
+import net.akazakov.unitcast.parser.core.tree.isLength
 import net.akazakov.unitcast.parser.core.tree.isNumberPerUnit
 import net.akazakov.unitcast.parser.core.tree.namedZone
 
@@ -27,10 +28,10 @@ private const val MINUS = "\u2212"
 
 /** Writes one formula. */
 internal class FormulaWriter(private val words: FormulaWords, private val locale: LocaleData) {
-    private val text = FormulaText(words.units, words.zones, locale.decimalSeparator)
-
     /** Whether the group separator cannot be read, because it would separate the arguments of a function. */
     private var isArgument = false
+
+    private val text = FormulaText(words.units, words.zones) { locale.withNumbersOf(it, areGrouped = !isArgument) }
 
     fun finish(): ParsedLine = text.finish()
 
@@ -79,9 +80,13 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
     }
 
     private fun writeQuantity(node: Quantity) {
-        writeMagnitude(node.magnitude)
-        if (node.unit.factors.any { it.exponent > 0 }) text.append(" ")
-        text.append(node.unit, UnitPlace.After((node.magnitude as? NumberLiteral)?.value))
+        // The name of such a unit already has a number: `12 bloops` is one of it.
+        if (!node.isLength) {
+            writeMagnitude(node.magnitude)
+            if (node.unit.factors.any { it.exponent > 0 }) text.append(" ")
+        }
+        val place = UnitPlace.After((node.magnitude as? NumberLiteral)?.value)
+        text.append(node.unit, place, isAfterNumber = node.isNumberPerUnit)
     }
 
     /** A magnitude is a number or a call, possibly with a sign, or a constant; anything longer needs parentheses. */

@@ -139,3 +139,6 @@ diopter|디옵터|dpt|
 =KGS||솜
 =KWD||디나르
 =BTC||비트코인
+%average|평균
+%julian|율리우스년
+%twelfth|365일의 12분의 1

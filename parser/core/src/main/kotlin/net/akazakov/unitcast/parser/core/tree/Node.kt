@@ -14,7 +14,10 @@ import java.time.LocalTime
  * A value that the query mentions once and uses twice, like the base of a percent change, appears twice
  * with the same [span].
  */
-public sealed class Node(internal val parts: List<Node> = emptyList()) {
+public sealed class Node(
+    /** The nodes directly below this one. */
+    public val parts: List<Node> = emptyList(),
+) {
     /** The part of the query that this node comes from. */
     public abstract val span: Span
 
@@ -57,6 +60,10 @@ public data class Quantity(val magnitude: Node, val unit: UnitExpression, overri
 
 /** Whether this is a number that is only divided by units, as in `5/unit`. */
 internal val Node.isNumberPerUnit: Boolean get() = this is Quantity && unit.factors.all { it.exponent < 0 }
+
+/** Whether this is one of a unit whose name is only a length, such as the `12 bloops` that make a zork. */
+internal val Quantity.isLength: Boolean
+    get() = unit.factors.singleOrNull()?.takeIf { it.exponent == 1 }?.unit?.statedLength?.isWholeName == true
 
 /** A calculated [value] for each one of a [unit], all exponents of which are negative. */
 public data class PerUnit(val value: Node, val unit: UnitExpression, override val span: Span) : Node(listOf(value))

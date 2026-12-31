@@ -63,8 +63,13 @@ public class UnitSpelling(
     internal val isLater: Boolean = false,
     public val singular: Singular? = null,
 ) {
+    /** The same spelling with another [reading], of which it is not the one name. */
+    public fun meaning(reading: UnitReading): UnitSpelling = copy(reading, isName = false, isLater)
+
     /** The same spelling behind those of a language that goes first. */
-    internal fun asLater(): UnitSpelling = UnitSpelling(
+    internal fun asLater(): UnitSpelling = copy(reading, isName, isLater = true)
+
+    private fun copy(reading: UnitReading, isName: Boolean, isLater: Boolean) = UnitSpelling(
         text,
         reading,
         caseSensitive,
@@ -75,7 +80,7 @@ public class UnitSpelling(
         isPart,
         isName,
         language,
-        isLater = true,
+        isLater,
         singular,
     )
 

@@ -24,7 +24,9 @@ import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
 import net.akazakov.unitcast.parser.rules.contextRules
 import net.akazakov.unitcast.units.UnitData
+import net.akazakov.unitcast.units.UnitLengths
 import net.akazakov.unitcast.units.key
+import net.akazakov.unitcast.units.usual
 
 /**
  * Answers a line of text. This is the only entry point that an interface needs.
@@ -54,12 +56,13 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
     }
 
     /**
-     * How to type the unit [key] after a number into a query with the locale and the favourites of [request], whose
-     * text does not matter. `null` if there is no such unit, or if none of its names means it to this user.
+     * How to type the unit [key], one of [usualKeyOf], after a number into a query with the locale and the favourites
+     * of [request], whose text does not matter. `null` if there is no such unit, or if none of its names means it to
+     * this user.
      */
     public fun wordFor(key: String, request: Request): UnitWord? = wordFor(key) { word ->
         val amount = treeOf("1 $word", request, choices = false) as? Quantity
-        amount?.unit?.key() == key
+        amount?.unit?.usual()?.key() == key
     }
 
     /**
@@ -74,7 +77,7 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
             wordFor(key) { word ->
                 val converted = treeOf("${request.text.trimEnd()} $word", request) as? Convert
                 val target = converted?.target as? Target.Unit
-                target?.expression?.key() == key && converted.value.hasSameMeaningAs(amount)
+                target?.expression?.usual()?.key() == key && converted.value.hasSameMeaningAs(amount)
             }
         }
     }
@@ -95,7 +98,8 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
     }
 
     private fun parse(text: String, request: Request, options: Options = request.options): ParseResult {
-        val preferred = options.favourites.entries.mapNotNull { (key, score) -> readingOf(key)?.to(score) }.toMap()
+        val preferred = options.favourites.entries.flatMap { (key, score) -> readingsOf(key).map { it to score } }
+            .groupBy({ it.first }, { it.second }).mapValues { (_, scores) -> scores.sum() }
         return parser.parse(
             Query(
                 text,
@@ -163,6 +167,16 @@ private fun readingOf(key: String): Reading? = when {
     key.startsWith(PLACE_SIGN) -> ZoneReading(key.drop(1))
     key.startsWith(WORD_SIGN) -> WordReading(key.drop(1))
     else -> unitOf(key)?.toReading()
+}
+
+/**
+ * What a use of the unit or of the word with this [key] prefers. The length of a month in a price for each month is one
+ * for every month, and that of a year is one for a decade too.
+ */
+private fun readingsOf(key: String): List<Reading> {
+    val reading = readingOf(key)
+    val lengths = (reading as? UnitReading)?.factors.orEmpty().flatMap { UnitLengths.followersOf(it.unit) }
+    return (listOfNotNull(reading) + lengths.map { UnitReading(listOf(TemplateFactor(it, exponent = 1))) }).distinct()
 }
 
 private fun UnitExpression.toReading() = UnitReading(factors.map { TemplateFactor(it.unit, it.exponent) })

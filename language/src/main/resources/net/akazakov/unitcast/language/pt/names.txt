@@ -104,3 +104,6 @@ diopter|one=dioptria;dioptrias|dpt|
 =UAH||grívnia,grívnias
 =BTC||bitcoin,bitcoins
 +liter-per-100-km|l aos 100 km,litros aos 100 km,litro aos 100 km,l aos 100,litros aos 100,l por 100 km,l a cada 100 km,litros a cada 100 km
+%average|média
+%julian|ano juliano
+%twelfth|um doze avos de 365 dias

@@ -135,7 +135,7 @@ hány óra van Pécsett | December 30, 2026, 19:00 Berlin → Pécs
 délután háromkor | December 30, 2026, 15:00 Berlin
 hány dollár az 5000 forint | 5000 HUF → dollár (USD)
 50 nm négyzetlábban | 50 meters^2 → feet^2
-havi 500 000 Ft euróban | 500 000 HUF/30,436875 days → EUR/month (30,436875 days)
+havi 500 000 Ft euróban | 500 000 HUF/30 days → EUR/30 days
 sin(30 fok) | sin(30 degrees)
 háromszáznegyvenöt forint | 345 HUF
 harmincöt fok fahrenheitben | 35 degrees Celsius → degrees Fahrenheit

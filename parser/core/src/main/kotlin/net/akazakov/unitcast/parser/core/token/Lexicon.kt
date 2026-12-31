@@ -9,7 +9,7 @@ import net.akazakov.unitcast.parser.core.language.NumberSuffix
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 
 /** The longest phrase of the catalog or of the language pack has this many tokens. */
-internal const val MAX_PHRASE_TOKENS = 7
+internal const val MAX_PHRASE_TOKENS = 9
 
 /** Everything that is known about words, whatever the query is. */
 internal class Lexicon(

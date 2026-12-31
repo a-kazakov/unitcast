@@ -143,3 +143,6 @@ quintal|क्विंटल||
 +watt|!W
 >kilometer/hour|km/h,kmh,kmph
 >mile/hour|mph
+%average|सरासरी
+%julian|ज्युलियन वर्ष
+%twelfth|365 दिवसांचा बारावा भाग

@@ -84,7 +84,7 @@ class AnswersTest {
         ?.let { RealWorld.evaluate(it.tree) as? Evaluation.Success }?.result as? Amount
 
     private fun problemWith(answers: List<ShownAnswer>): String? {
-        val texts = answers.map { it.text }
+        val texts = answers.map { it.label }
         val quantities = answers.filter { it.kind == ShownAnswer.Kind.Quantity && it.unit !in temperatures }
         val zeros = quantities.count { it.number == "0" }
         return when {

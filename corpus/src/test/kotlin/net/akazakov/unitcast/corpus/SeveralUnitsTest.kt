@@ -10,6 +10,7 @@ import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.UnitDefinition
+import net.akazakov.unitcast.units.UnitLengths
 import net.akazakov.unitcast.units.absolute
 import net.akazakov.unitcast.units.compareTo
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -24,7 +25,7 @@ private val MAX_RATIO = Fraction.of(BigDecimal("1e12"))
 /** A target of several units works for the units of every kind. The data gives the pairs, the same ones in each run. */
 class SeveralUnitsTest {
     private val random = Random(20_261_230)
-    private val units = UnitData.definitions.toList()
+    private val units = UnitData.definitions.filter { it.unit == it.unit.usual }
 
     /** Units with a constant ratio, by what they measure. */
     private val kinds = units.filter { it.scale.shift.sign == 0 }
@@ -55,8 +56,9 @@ class SeveralUnitsTest {
 
     private fun problemWith(query: String, larger: UnitDefinition, smaller: UnitDefinition): String? {
         val response = CorpusEngine.answer(query) as? Response.Answered ?: return "has no answer"
-        val answer = response.answers.singleOrNull()
-        val line = (CorpusEngine.answer(response.parsed.text) as? Response.Answered)?.answers?.map { it.text }
+        // Each other length of a unit without a fixed one is one more answer.
+        val answer = response.answers.first().takeIf { response.answers.size == lengthsOf(larger, smaller) }
+        val line = (CorpusEngine.answer(response.parsed.text) as? Response.Answered)?.answers?.first()?.text
         val expected = valueOf(query)
         val copied = answer?.let { valueOf(it.text) }
         // Two decimals.
@@ -65,12 +67,15 @@ class SeveralUnitsTest {
         return when {
             answer?.kind != ShownAnswer.Kind.Combined -> "is ${response.answers}"
             answer.units.take(2) != listOf(larger.unit.id, smaller.unit.id) -> "uses ${answer.units}"
-            line != listOf(answer.text) -> "prints `${response.parsed.text}`, which is $line"
+            line != answer.text -> "prints `${response.parsed.text}`, which is $line"
             copied == null || expected == null -> "is `$answer`, which cannot be typed"
             (copied - expected).absolute() > limit -> "is `$answer`, which is another amount"
             else -> null
         }
     }
+
+    private fun lengthsOf(vararg units: UnitDefinition): Int =
+        units.map { UnitLengths.allOf(it.unit).size }.reduce(Int::times)
 
     /** The value of an amount in the base units of its currency or its dimension. */
     private fun valueOf(text: String): Fraction? = (RealWorld.parse(text) as? ParseResult.Success)

@@ -36,7 +36,7 @@ il 15% su 200 | 15% × 200
 15 euro al chilo per 300 g | 15 EUR/kilogram × 300 grams
 1,50 € l'etto in euro al kg | 1,50 EUR/hectogram → EUR/kilogram
 10 euro l'ora per 8 ore | 10 EUR/hour × 8 hours
-1500 euro al mese in euro all'anno | 1500 EUR/30,436875 days → EUR/year (365,2425 days)
+1500 euro al mese in euro all'anno | 1500 EUR/30 days → EUR/365 days (EUR/yr)
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 litri ogni 100 km in km/l | 6 liters/100 kilometers → kilometers/liter
 100 euro in 5 persone | 100 EUR ÷ 5 people
