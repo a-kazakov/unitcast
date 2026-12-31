@@ -53,13 +53,14 @@ class EngineTest {
     }
 
     @Test
-    fun `a dollar is the one of the region`() {
-        val canada = LocaleData("CA", '.', ',', DateOrder.DayFirst)
+    fun `a dollar is the local one`() {
+        val canada = Options(5, local = setOf("CAD"))
 
         assertEquals("100.00 USD", answer("$100 in USD").main())
-        assertEquals("80.00 USD", answer("$100 in USD", locale = canada).main())
-        assertEquals("80.00 USD", answer("100 dollars in USD", locale = canada).main())
-        assertEquals("100.00 USD", answer("100 US dollars in USD", locale = canada).main())
+        assertEquals("80.00 USD", answer("$100 in USD", canada).main())
+        assertEquals("80.00 USD", answer("100 dollars in USD", canada).main())
+        assertEquals("100.00 USD", answer("100 US dollars in USD", canada).main())
+        assertEquals("20.00 USD", answer("25 cents * 100 in USD", canada).main())
     }
 
     @Test

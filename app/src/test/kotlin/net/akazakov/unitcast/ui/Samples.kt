@@ -7,7 +7,6 @@ import net.akazakov.unitcast.calculation.localUnits
 import net.akazakov.unitcast.calculation.localeDataOf
 import net.akazakov.unitcast.calculation.optionsOf
 import net.akazakov.unitcast.calculation.unitsAfter
-import net.akazakov.unitcast.calculation.withLocalCurrency
 import net.akazakov.unitcast.converter.startingUnits
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.Engine
@@ -124,7 +123,7 @@ internal fun calculated(
     spoken: Map<String, Double> = emptyMap(),
     home: Locale? = null,
 ): Calculation {
-    val liked = home?.let { favourites.withLocalCurrency(it, ratesOfTheDay) } ?: favourites
+    val local = home?.let { localUnits(it, ratesOfTheDay) }.orEmpty()
     val engine = engines.getOrPut(languages) { Engine(languages, shown = language) }
     val request = Request(
         text = text,
@@ -132,11 +131,11 @@ internal fun calculated(
         now = Instant.parse("2026-12-30T05:36:00Z"),
         zone = ZoneId.of("America/Los_Angeles"),
         rates = ratesOfTheDay,
-        options = optionsOf(answers = 24, picks, liked, spoken, home?.let { localUnits(it, ratesOfTheDay) }.orEmpty()),
+        options = optionsOf(answers = 24, picks, favourites, spoken, local),
     )
     val response = engine.answer(request)
-    val starting = startingUnits(Locale.US.country)
-    val units = engine.unitsAfter(request, response, liked.keys, starting) { engine.wordFor(it, request) }
+    val starting = startingUnits(Locale.US.country, local)
+    val units = engine.unitsAfter(request, response, favourites.keys, starting) { engine.wordFor(it, request) }
     return Calculation(response, ratesDate, today, units)
 }
 

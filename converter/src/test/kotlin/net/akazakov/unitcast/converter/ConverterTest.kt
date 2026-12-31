@@ -141,6 +141,22 @@ class ConverterTest {
     }
 
     @Test
+    fun `a local unit goes before the first that measures the same, unless the user uses another one`() {
+        fun answers(text: String, favourites: List<String> = emptyList(), local: String = "CHF") =
+            converter.answersTo(amount(text, isWritten = true), request(9, favourites, local = setOf(local)))
+                .filterIsInstance<Answer.Quantity>().map { it.unit.key() }
+
+        assertEquals(listOf("CHF", "USD", "JPY", "GBP", "CNY"), answers("80 EUR"))
+        assertEquals(listOf("GBP", "USD", "JPY", "CNY"), answers("80 EUR", local = "GBP"))
+        assertEquals(listOf("GBP", "CHF", "USD"), answers("80 EUR", listOf("GBP")).take(3))
+        assertEquals("CHF/kilogram", answers("5 USD/kilogram").first())
+        assertEquals(answers("5 kilometer", local = "EUR"), answers("5 kilometer"))
+        val usual = startingUnits("*")
+        assertEquals(listOf("CHF") + usual, startingUnits("*", setOf("CHF")))
+        assertEquals(listOf("JPY") + (usual - "JPY"), startingUnits("*", setOf("JPY")))
+    }
+
+    @Test
     fun `a currency without a rate is left out`() {
         val onlyEuros = Converter(ExchangeRates(rates.date, mapOf("EUR" to BigDecimal("0.8"))))
         val shown = onlyEuros.answersTo(amount("5 USD", isWritten = true), request(5))
@@ -281,9 +297,11 @@ class ConverterTest {
         count: Int,
         favourites: List<String> = emptyList(),
         written: List<UnitExpression> = emptyList(),
+        local: Set<String> = emptySet(),
     ): AnswerRequest {
         val scores = favourites.withIndex().associate { (index, unit) -> unit to (favourites.size - index).toDouble() }
-        return AnswerRequest(count, scores, written, Instant.EPOCH, NamedZone(ZoneId.of("UTC"), "UTC"))
+        val here = NamedZone(ZoneId.of("UTC"), "UTC")
+        return AnswerRequest(count, scores, written, Instant.EPOCH, here, local = local)
     }
 
     private fun show(answer: Answer.Quantity): String {

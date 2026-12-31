@@ -222,7 +222,8 @@ internal class UnderstoodQuery(
         val favourites = options.favourites.filterKeys { it in sets || unitOf(it) != null }
         val now = request.now.truncatedTo(ChronoUnit.SECONDS)
         // One more, because one of them may be left out.
-        val wanted = AnswerRequest(options.answers + 1, favourites, units, now, here, request.locale.region)
+        val local = options.local.filterTo(HashSet()) { unitOf(it) != null }
+        val wanted = AnswerRequest(options.answers + 1, favourites, units, now, here, request.locale.region, local)
         val long = LongNumbers(tree, request.rates, here)
         val text =
             AnswerText(request.locale, printer, language.answers, unitText, clearNames, request.rates, unitsIn, long)

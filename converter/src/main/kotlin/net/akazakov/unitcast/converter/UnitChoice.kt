@@ -24,7 +24,8 @@ internal class UnitChoice(
     private val reference = target ?: sourceOf(amount)
     private val source = reference.takeIf { target == null }
     private val family = Families.of(reference, amount.dimension)
-    private val columns = family?.columns ?: listOf(relativesOf(reference))
+    private val columns = family?.columns?.map { Families.withLocal(it, request.local) }
+        ?: listOf(relativesOf(reference, request.local.map(UnitData::unit)))
     private val isFixed = family?.isFixed ?: true
     private val numbers = Numbers(conversion, amount, size, reference, family)
 
@@ -172,13 +173,13 @@ internal fun isSimple(unit: UnitExpression): Boolean {
     return unit.factors.size <= 2 && bases.distinct() == bases
 }
 
-/** The same compound unit in the other system, and with the units that are always useful. */
-private fun relativesOf(unit: Candidate?): List<Candidate> {
+/** The same compound unit with the [local] ones, in the other system, and with the units that are always useful. */
+private fun relativesOf(unit: Candidate?, local: List<CatalogUnit>): List<Candidate> {
     val factors = unit?.unit?.factors ?: return emptyList()
     val swapped = factors.map { factor ->
         Families.partnerOf(factor.unit.id)?.let { factor.copy(unit = UnitData.unit(it)) } ?: factor
     }
-    return listOf(Candidate(UnitExpression(swapped))) + unit.exchangedFor(Families.fixed)
+    return unit.exchangedFor(local) + Candidate(UnitExpression(swapped)) + unit.exchangedFor(Families.fixed)
 }
 
 /** Whether two of the factors measure the same. */
