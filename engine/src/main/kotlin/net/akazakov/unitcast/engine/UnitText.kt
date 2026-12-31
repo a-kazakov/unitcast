@@ -12,8 +12,10 @@ import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.language.ZoneNames
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
+import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.UnitSet
 import net.akazakov.unitcast.units.key
+import net.akazakov.unitcast.units.usual
 import java.math.BigDecimal
 
 private val superscripts = "-0123456789".toList().zip("⁻⁰¹²³⁴⁵⁶⁷⁸⁹".toList()).toMap()
@@ -22,24 +24,38 @@ private val superscripts = "-0123456789".toList().zip("⁻⁰¹²³⁴⁵⁶⁷�
 internal class UnitText(private val words: UnitWords, private val places: ZoneNames) {
     /** The short name of a [unit], such as `km/h` or `lb/ft³`, which may depend on the number at its [place]. */
     fun symbol(unit: UnitExpression, place: UnitPlace = UnitPlace.After(null)): String =
-        words.shownAs(unit.key()) ?: written(unit, place, words::symbolOf)
+        words.shownAs(unit.usual().key()) ?: written(unit, place, words::symbolOf)
 
     /** The full name of a [unit], such as `kilometers/hour`. */
     fun name(unit: UnitExpression, place: UnitPlace = UnitPlace.After(null)): String =
         written(unit, place, words::nameOf)
 
-    /** The full name of a [reading], unless it only has a meaning in its query. */
+    /** The full name of a [reading], or its length if it is not fixed, unless it only has a meaning in its query. */
     fun name(reading: Reading): String = when (reading) {
         is WordReading -> reading.id
 
         is ZoneReading -> places.textOf(reading.name)
 
         is UnitReading -> {
-            val unit = UnitExpression(reading.factors.map { UnitFactor(it.unit, it.exponent, Span(0, 0)) })
-            val count = if (reading.count.compareTo(BigDecimal.ONE) == 0) "" else "${reading.count.toPlainString()} "
-            count + name(unit)
+            val length = lengthsOf(listOf(reading.unit())).firstOrNull()
+            when {
+                length == null -> nameWithoutLength(reading)
+                reading.factors.size == 1 -> length
+                else -> "${nameWithoutLength(reading)} ($length)"
+            }
         }
     }
+
+    /** The full name of a [reading], whatever its length is. */
+    fun nameWithoutLength(reading: UnitReading): String {
+        val count = if (reading.count.compareTo(BigDecimal.ONE) == 0) "" else "${reading.count.toPlainString()} "
+        return count + name(reading.unit())
+    }
+
+    /** The lengths of those [units] that have no fixed one. */
+    fun lengthsOf(units: List<UnitExpression>): List<String> =
+        units.flatMap { it.factors }.mapNotNull { UnitData.definitionOf(it.unit).length }.map(words::lengthOf)
+            .distinct()
 
     fun styleOf(set: UnitSet): SetStyle = words.styleOf(set)
 
@@ -59,5 +75,7 @@ internal class UnitText(private val words: UnitWords, private val places: ZoneNa
         }
     }
 }
+
+private fun UnitReading.unit() = UnitExpression(factors.map { UnitFactor(it.unit, it.exponent, Span(0, 0)) })
 
 private fun superscript(exponent: Int): String = exponent.toString().map { superscripts.getValue(it) }.joinToString("")

@@ -63,3 +63,6 @@ square-decameter|one=are;ares||
 =BTC||bitcoin,bitcoins
 +liter-per-100-km|l aux 100 km,litres aux 100 km,litres aux 100,l aux 100,litres pour 100 km,l pour 100 km
 quintal|one=quintal;quintaux||
+%average|moyenne
+%julian|année julienne
+%twelfth|un douzième de 365 jours

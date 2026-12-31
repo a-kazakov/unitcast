@@ -68,9 +68,10 @@ internal class UnitChoice(
     private fun chosen(): List<Candidate> {
         val listed = listed()
         // There is no point in repeating a unit that the user has written, unless the number in it is new.
-        return (leading() + liked(listed) + listed + numbers.unreadable(columns.flatten()).filterNot(isGuess))
+        val all = (leading() + liked(listed) + listed + numbers.unreadable(columns.flatten()).filterNot(isGuess))
             .filterNot { amount.isWritten && amount.parts.isEmpty() && it.key == source?.key }
             .distinctBy { it.key }
+        return all.map { scores.withLengths(it, request.written) }
     }
 
     /**

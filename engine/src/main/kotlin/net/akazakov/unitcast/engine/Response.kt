@@ -42,7 +42,8 @@ public sealed interface Response {
         private val open: Dimension?,
     ) : Response {
         /** Whether the query is an amount that is not converted yet, and the unit [key] would be a new one for it. */
-        public fun convertsTo(key: String): Boolean = open != null && key !in units && unitOf(key)?.dimension() == open
+        public fun convertsTo(key: String): Boolean =
+            open != null && usualKeyOf(key) !in units.map(::usualKeyOf) && unitOf(key)?.dimension() == open
     }
 
     /** The query has no meaning. */

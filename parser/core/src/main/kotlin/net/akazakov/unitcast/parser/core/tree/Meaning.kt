@@ -49,12 +49,28 @@ private fun Node.toUnfoldedForm(): Form = when (this) {
 }
 
 private fun operationOf(node: Node): Form = when {
-    node is Quantity && !node.isNumberPerUnit -> Form.Measured(node.magnitude.toForm(), node.unit.toExponents())
-
     node is Binary && node.operator != Operator.Multiply && node.operator != Operator.Divide ->
         Form.Composite(node.operator, listOf(node.left.toForm(), node.right.toForm()))
 
-    else -> productOf(node)
+    else -> node.measured() ?: productOf(node)
+}
+
+/** An amount in units in the numerator, even if it is divided by others afterwards, or `null`. */
+private fun Node.measured(): Form.Measured? = when {
+    // The line says `12 bloops` for a zork, and whoever types that means bloops.
+    this is Quantity && isLength -> checkNotNull(unit.factors.single().unit.statedLength).let {
+        Form.Measured(Form.Number(it.number), mapOf(it.unit.id to 1))
+    }
+
+    this is Quantity && !isNumberPerUnit -> Form.Measured(magnitude.toForm(), unit.toExponents())
+
+    this is PerUnit -> value.measured()?.let { amount ->
+        val ids = amount.exponents.keys + unit.toExponents().keys
+        val exponents = ids.associateWith { (amount.exponents[it] ?: 0) + (unit.toExponents()[it] ?: 0) }
+        Form.Measured(amount.magnitude, exponents.filterValues { it != 0 })
+    }
+
+    else -> null
 }
 
 private fun productOf(node: Node): Form {
@@ -76,7 +92,7 @@ private fun productOf(node: Node): Form {
                 collect(part.operand, isDivisor)
             }
 
-            part is PerUnit -> {
+            part is PerUnit && part.measured() == null -> {
                 collect(part.value, isDivisor)
                 factors += Factor(Form.Measured(Form.Number(Fraction.One), part.unit.toDivisors()), !isDivisor)
             }

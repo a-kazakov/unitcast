@@ -3,6 +3,7 @@ package net.akazakov.unitcast.parser.core.tree
 import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
@@ -38,14 +39,36 @@ public sealed interface Target {
  */
 public fun Target.exchanged(span: Span, old: Reading, new: Reading): Target? {
     val isAlike = old is UnitReading && new is UnitReading && old.dimension == new.dimension && old.count == new.count
-    val factors = (this as? Target.Unit)?.expression?.factors.orEmpty()
-    val first = factors.find { it.span == span }?.takeIf { isAlike } ?: return null
-    val sign = first.exponent / (old as UnitReading).factors.first().exponent
-    val exchanged = (new as UnitReading).factors.map { UnitFactor(it.unit, it.exponent * sign, span) }
+    if (!isAlike) return null
+    return when (this) {
+        is Target.Unit -> expression.exchanged(span, old, new)?.let(Target::Unit)
+
+        // Units that stand together have to fit each other, and only another length of the same one surely does.
+        is Target.Units -> if (old.hasSameUnitsAs(new)) {
+            Target.Units(expressions.map { it.exchanged(span, old, new) ?: it })
+        } else {
+            null
+        }
+
+        is Target.Zone, is Target.NumberBase, Target.Percent, Target.Timestamp -> null
+    }
+}
+
+private fun UnitExpression.exchanged(span: Span, old: UnitReading, new: UnitReading): UnitExpression? {
+    val first = factors.find { it.span == span } ?: return null
+    val sign = first.exponent / old.factors.first().exponent
+    val exchanged = new.factors.map { UnitFactor(it.unit.countedLike(first.unit), it.exponent * sign, span) }
     val before = factors.takeWhile { it !== first }
     val after = factors.drop(before.size).filter { it.span != span }
-    return Target.Unit(UnitExpression(before + exchanged + after))
+    return UnitExpression(before + exchanged + after)
 }
+
+/** Whether the units are the same but for their length. */
+private fun UnitReading.hasSameUnitsAs(other: UnitReading): Boolean =
+    factors.map { it.unit.usual to it.exponent } == other.factors.map { it.unit.usual to it.exponent }
+
+/** After `blips/100 zorks`, a zork can be another unit too, but it is still 100 of them. */
+private fun CatalogUnit.countedLike(other: CatalogUnit): CatalogUnit = if (other.isSingle) this else times(other.count)
 
 private val UnitReading.dimension: Dimension
     get() = factors.fold(Dimension.None) { all, factor ->

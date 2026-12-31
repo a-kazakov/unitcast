@@ -133,3 +133,6 @@ funt|one=ruská libra;few=ruské libry;many=ruské libry;alone=ruské libry;rusk
 +JPY|jenu
 +UAH|hřivně
 +HUF|forintu
+%average|průměr
+%julian|juliánský rok
+%twelfth|dvanáctina z 365 dnů

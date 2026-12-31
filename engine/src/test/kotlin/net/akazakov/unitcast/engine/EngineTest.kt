@@ -172,19 +172,19 @@ class EngineTest {
     @Test
     fun `the parsed line states what the value relies on`() {
         listOf(
-            "20 EUR/mo" to "20 EUR/30.436875 days",
-            "3 months in days" to "91.310625 days → days",
-            "2.5 usd/h * 1 year" to "2.5 USD/hour × 365.2425 days",
-            "usd/day in usd/mo" to "1 USD/day → USD/month (30.436875 days)",
-            "(20 EUR + 10 usd)/mo eur/mo" to "(20 EUR + 10 USD)/30.436875 days → EUR/month (30.436875 days)",
-            "10 USD / 1 year" to "10 USD/365.2425 days",
-            "sqrt(2) months" to "(sqrt(2) × 30.436875) days",
+            "20 EUR/mo" to "20 EUR/30 days",
+            "3 months in days" to "3 × 30 days → days",
+            "2.5 usd/h * 1 year" to "2.5 USD/hour × 365 days",
+            "usd/day in usd/mo" to "1 USD/day → USD/30 days",
+            "(20 EUR + 10 usd)/mo eur/mo" to "(20 EUR + 10 USD)/30 days → EUR/30 days",
+            "10 USD / 1 year" to "10 USD/365 days",
+            "sqrt(2) months" to "sqrt(2) × 30 days",
             "Jan 31 + 1 month" to "January 31, 2027 + 1 month",
-            "Jan 31 + 1.5 months" to "January 31, 2027 + (1 month + 15.2184375 days)",
-            "Jan 31 + 1/52 year" to "January 31, 2027 + (91.310625 ÷ 13) days",
+            "Jan 31 + 1.5 months" to "January 31, 2027 + (1 month + 15 days)",
+            "Jan 31 + 1/52 year" to "January 31, 2027 + (90 ÷ 13) days",
             "Jan 31 + (0.5 month + 0.5 month)" to "January 31, 2027 + (0.5 months + 0.5 months)",
-            "Jan 31 - 3 * 0.5 month" to "January 31, 2027 − (1 month + 15.2184375 days)",
-            "Jan 31 + (1.5 months + 2 days)" to "January 31, 2027 + (1 month + 17.2184375 days)",
+            "Jan 31 - 3 * 0.5 month" to "January 31, 2027 − (1 month + 15 days)",
+            "Jan 31 + (1.5 months + 2 days)" to "January 31, 2027 + (1 month + 17 days)",
             "log(100)" to "log10(100)",
             "stdev(1, 2)" to "sample stdev(1, 2)",
             "asin(1)" to "asin(1)",
@@ -209,13 +209,14 @@ class EngineTest {
     }
 
     @Test
-    fun `an average length has the decimal separator of the locale`() {
+    fun `a length has the decimal separator of the locale`() {
         val germany = LocaleData("DE", ',', '.', DateOrder.DayFirst)
-        val line = "20 EUR/30,436875 days → USD/month (30,436875 days)"
+        val line = "20 EUR/30,436875 days → USD/365,25 days"
 
-        listOf("20 EUR/mo in usd/mo", line).forEach { query ->
-            assertEquals(line, (answer(query, locale = germany) as Response.Answered).parsed.text)
-        }
+        val year = (answer("1 year", locale = germany) as Response.Answered).alternatives.single()
+
+        assertEquals(line, (answer(line, locale = germany) as Response.Answered).parsed.text)
+        assertEquals("365,25 days, Julian year", year.options[2].name)
     }
 
     @Test

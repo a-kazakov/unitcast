@@ -24,7 +24,7 @@ berapa km dalam 5 mil | 5 miles → kilometers
 60 km/jam ke m/s | 60 kilometers/hour → meters/second
 60 km per jam | 60 kilometers/hour
 15 ribu rupiah sekilo | 15.000 IDR/kilogram
-gaji 5 juta rupiah sebulan | 5.000.000 IDR/30,436875 days
+gaji 5 juta rupiah sebulan | 5.000.000 IDR/30 days
 8 jam sehari | 8 hours/day
 jam 3 sore waktu Tokyo | December 31, 2026, 15:00 Tokyo
 jam berapa di Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo

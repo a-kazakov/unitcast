@@ -37,6 +37,9 @@ internal class UnitLines(lines: List<String>, private val fallback: Fallback? = 
     }
     val currencies: List<CurrencyLine> = linesWith('=').map(::CurrencyLine)
 
+    /** What unit lengths are when they are more than a number of days. */
+    val notes: Map<String, String> = linesWith('%').associate { it.substringBefore('|') to it.substringAfter('|') }
+
     private val singulars: Map<String, Singular> = linesWith('?').flatMap { line ->
         val kind = if (line.startsWith("|in|")) Singular.Whole else Singular.Asked
         splitList(line.substringAfterLast('|')).map { it to kind }
@@ -61,7 +64,7 @@ internal class UnitLines(lines: List<String>, private val fallback: Fallback? = 
     private fun linesWith(mark: Char?): List<String> = byMark[mark].orEmpty()
 
     private companion object {
-        const val MARKS = "+*>&^=?"
+        const val MARKS = "+*>&^=?%"
     }
 }
 

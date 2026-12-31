@@ -136,3 +136,6 @@ quintal|ક્વિન્ટલ||
 +watt|!W
 >kilometer/hour|km/h,kmh,kmph
 >mile/hour|mph
+%average|સરેરાશ
+%julian|જુલિયન વર્ષ
+%twelfth|365 દિવસનો બારમો ભાગ

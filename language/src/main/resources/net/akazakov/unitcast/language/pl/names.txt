@@ -123,3 +123,6 @@ pood|one=pud;few=pudy;many=pudów;alone=pudy;puda||
 +joule|dżulu
 +watt|wacie
 +kilowatt|kilowacie
+%average|średnia
+%julian|rok juliański
+%twelfth|jedna dwunasta z 365 dni

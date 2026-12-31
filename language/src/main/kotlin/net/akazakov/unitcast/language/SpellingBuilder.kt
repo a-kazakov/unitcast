@@ -6,9 +6,10 @@ import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
 import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.language.textOf
-import net.akazakov.unitcast.units.Average
+import net.akazakov.unitcast.units.Length
 import net.akazakov.unitcast.units.Prefix
 import net.akazakov.unitcast.units.UnitData
+import net.akazakov.unitcast.units.UnitLengths
 import java.text.Normalizer
 
 /** Collects all spellings of the units in one language, those with the highest priority first. */
@@ -22,7 +23,10 @@ internal class SpellingBuilder(
     private val prefixes = lines.prefixes.asReversed().associateBy { it.id }
     private val taken = HashSet<String>()
 
-    val spellings: MutableList<UnitSpelling> = mutableListOf()
+    private val collected: MutableList<UnitSpelling> = mutableListOf()
+
+    /** The names that state a length go last, and mean only this length. */
+    val spellings: List<UnitSpelling>
 
     init {
         lines.firstForms.forEach { line -> line.forms.forEach { addForm(it, line.id, isOnlyMeaning = false) } }
@@ -35,13 +39,16 @@ internal class SpellingBuilder(
         lines.aliases.forEach { alias -> alias.forms.forEach { addForm(it, alias.id) } }
         lines.compounds.forEach(::addCompound)
         // What an answer writes can be typed, unless it already means something else.
-        val known = spellings.mapTo(HashSet()) { it.text }
+        val known = collected.mapTo(HashSet()) { it.text }
         lines.names.forEach { line ->
             line.symbol?.all.orEmpty().filterNot { it in known }
                 .forEach { add(it, line.id, caseSensitive = true, Standing.Second) }
         }
         lines.names.forEach(::addBinaryReadings)
-        UnitData.definitions.forEach { definition -> definition.average?.let(::addAverage) }
+        val open = collected.flatMap(::withAllLengths)
+        collected.clear()
+        UnitData.definitions.forEach { definition -> definition.length?.let(::addLength) }
+        spellings = open + collected
     }
 
     /** Whether the forms of the unit [id], or more forms of it, have this [text]. */
@@ -59,7 +66,7 @@ internal class SpellingBuilder(
     private fun addForm(form: UnitForm, id: String, isOnlyMeaning: Boolean = form.writtenAfter) {
         for (text in withSpaces(form.text)) {
             if (isOnlyMeaning) taken += plain(text)
-            spellings += UnitSpelling(
+            collected += UnitSpelling(
                 text,
                 readingOf(id),
                 form.caseSensitive,
@@ -112,7 +119,7 @@ internal class SpellingBuilder(
 
     private fun addCompound(line: CompoundLine) {
         val factors = line.factors.map { (id, exponent) -> TemplateFactor(UnitData.unit(id), exponent) }
-        line.forms.mapTo(spellings) { form ->
+        line.forms.mapTo(collected) { form ->
             UnitSpelling(
                 form.text,
                 UnitReading(factors, line.count),
@@ -125,17 +132,12 @@ internal class SpellingBuilder(
         }
     }
 
-    /** The names with the average length. Two units of the same length share one, which means the first of them. */
-    private fun addAverage(average: Average) {
-        val length = words.textOf(average.divisor, UnitPlace.Alone)
-        val id = average.divisor.id
-        (listOf(length) + words.namesOf(average.divisor).map { "$it ($length)" }).forEach {
-            addUnlessTaken(
-                it,
-                id,
-                isName = true,
-            )
-        }
+    /** The names with a length. Two units of the same length share one, which means the first of them. */
+    private fun addLength(length: Length) {
+        val unit = length.alone
+        val text = words.textOf(unit, UnitPlace.Alone)
+        val names = listOf(text) + words.namesOf(unit).map { "$it ($text)" }
+        names.forEach { addUnlessTaken(it, unit.id, isName = true) }
     }
 
     private fun addUnlessTaken(
@@ -156,7 +158,7 @@ internal class SpellingBuilder(
         isName: Boolean = false,
     ) {
         taken += plain(text)
-        spellings += UnitSpelling(
+        collected += UnitSpelling(
             text,
             readingOf(id),
             caseSensitive,
@@ -168,6 +170,16 @@ internal class SpellingBuilder(
     }
 
     private fun readingOf(id: String) = UnitReading(UnitData.unit(id))
+}
+
+/** The spelling with each length that its unit can have. None of them is the one name of its unit. */
+private fun withAllLengths(spelling: UnitSpelling): List<UnitSpelling> {
+    val factors = spelling.reading.factors
+    val open = factors.find { UnitData.definitionOf(it.unit).length != null } ?: return listOf(spelling)
+    return UnitLengths.allOf(open.unit).map { unit ->
+        val exchanged = factors.map { if (it === open) it.copy(unit = unit) else it }
+        spelling.meaning(UnitReading(exchanged, spelling.reading.count))
+    }
 }
 
 /** Instead of a hyphen, people also write a space. */

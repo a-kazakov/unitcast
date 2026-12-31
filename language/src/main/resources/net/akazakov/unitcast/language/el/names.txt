@@ -185,3 +185,6 @@ decade|one=δεκαετία;δεκαετίες||δεκαετίας,δεκαετ�
 +newton-meter|!Nm
 +EUR|euro,euros
 +EUR-cent|λεπτά,λεπτό
+%average|μέσος όρος
+%julian|ιουλιανό έτος
+%twelfth|ένα δωδέκατο των 365 ημερών

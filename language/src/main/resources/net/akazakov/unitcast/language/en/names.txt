@@ -522,3 +522,6 @@ gwei|gwei||
 =DEM||deutsche mark,deutsche marks|
 =DOGE||dogecoin|
 =ETH||ethereum|
+%average|average
+%julian|Julian year
+%twelfth|a twelfth of 365 days

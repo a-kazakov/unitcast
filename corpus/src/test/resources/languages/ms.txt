@@ -22,7 +22,7 @@ RM15 sekilo | 15 MYR/kilogram
 RM80 dengan diskaun 20% | 80 MYR − 20% × 80 MYR
 diskaun 20% untuk RM80 | 80 MYR − 20% × 80 MYR
 60 km/j ke m/s | 60 kilometers/hour → meters/second
-gaji RM3000 sebulan | 3000 MYR/30.436875 days
+gaji RM3000 sebulan | 3000 MYR/30 days
 8 jam sehari | 8 hours/day
 pukul 3 petang waktu Tokyo | December 31, 2026, 3:00 pm Tokyo
 pukul berapa di London | December 30, 2026, 7:00 pm Luxembourg → London (December 30, 2026, 6:00 pm London, United Kingdom)

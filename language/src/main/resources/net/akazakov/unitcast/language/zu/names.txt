@@ -165,3 +165,6 @@ ton-of-oil|amathani kawoyela|toe|
 +gram|grams
 +ZAR-cent|c,cents,cent
 *USD|dollars,dollar
+%average|isilinganiso
+%julian|unyaka kaJulian
+%twelfth|ingxenye yeshumi nambili yezinsuku ezingu-365

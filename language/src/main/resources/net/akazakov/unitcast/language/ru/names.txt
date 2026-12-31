@@ -115,3 +115,6 @@ quintal|one=центнер;few=центнера;центнеров||
 +terabyte|терабайте
 +quintal|центнере
 +square-decameter|сотке
+%average|среднее
+%julian|юлианский год
+%twelfth|двенадцатая часть 365 дней

@@ -102,3 +102,6 @@ ton-of-oil|tan setara minyak|toe|
 =BND|B$|dolar Brunei
 =BTC||bitcoin
 +liter-per-100-km|liter per 100 km,l per 100 km
+%average|purata
+%julian|tahun Julian
+%twelfth|satu per dua belas daripada 365 hari

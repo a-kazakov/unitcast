@@ -3,7 +3,6 @@ package net.akazakov.unitcast.units
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.StatedLength
-import java.math.BigDecimal
 
 /** Turns the lines of the data files into units with their sizes. */
 internal class DefinitionBuilder(units: List<UnitLine>, currencies: List<String>) {
@@ -25,6 +24,9 @@ internal class DefinitionBuilder(units: List<UnitLine>, currencies: List<String>
     private class Entry(val line: UnitLine, val prefix: Prefix?) {
         /** The calendar knows weeks and centuries, but no thousandth of them. */
         val traits = if (prefix == null) line.traits else line.traits.copy(days = null, months = null)
+
+        /** The id of the unit this is a different-length variant of. */
+        val usualId = prefix?.id.orEmpty() + line.usualId
     }
 
     /** Gives every unit its size, and its place in the order of sizes. */
@@ -37,7 +39,9 @@ internal class DefinitionBuilder(units: List<UnitLine>, currencies: List<String>
             .withIndex().associate { (rank, id) -> id to rank }
 
         fun unitOf(id: String): CatalogUnit {
-            val line = entries.getValue(id).line
+            val entry = entries.getValue(id)
+            if (id != entry.usualId) return unitOf(entry.usualId).variant(id)
+            val line = entry.line
             val scale = scales.getValue(id)
             return CatalogUnit(
                 id,
@@ -55,15 +59,15 @@ internal class DefinitionBuilder(units: List<UnitLine>, currencies: List<String>
             val unit = unitOf(id)
             val scale = scales.getValue(id)
             // A thousandth of a century is as uncertain as the century.
-            val average = entry.line.traits.months?.let {
-                averageOf(unit, exactDecimal(scale.factor / scales.getValue(DAY).factor), day)
+            val length = entry.line.lengthOf?.let { decidedBy ->
+                lengthOf(unit, scale.factor / scales.getValue(DAY).factor, day, entry.line.note, decidedBy)
             }
             UnitDefinition(
                 unit,
                 scale,
                 entry.traits,
                 entry.line.prefixes.takeIf { entry.prefix == null }.orEmpty(),
-                average,
+                length,
             )
         }
     }
@@ -73,11 +77,10 @@ internal class DefinitionBuilder(units: List<UnitLine>, currencies: List<String>
     }
 }
 
-private fun averageOf(unit: CatalogUnit, days: BigDecimal, day: CatalogUnit) = Average(
+private fun lengthOf(unit: CatalogUnit, days: Fraction, day: CatalogUnit, note: String?, decidedBy: String) = Length(
     days,
     unit.stating(StatedLength(days, day, isWholeName = true)),
     unit.stating(StatedLength(days, day, isWholeName = false)),
+    note,
+    decidedBy,
 )
-
-private fun exactDecimal(value: Fraction): BigDecimal =
-    value.numerator.toBigDecimal().divide(value.denominator.toBigDecimal()).stripTrailingZeros()

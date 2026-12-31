@@ -82,3 +82,6 @@ ton-of-oil|ton setara minyak|toe|
 =SAR||riyal,real
 =BTC||bitcoin
 +liter-per-100-km|liter per 100 km,l per 100 km
+%average|rata-rata
+%julian|tahun Julian
+%twelfth|seperdua belas dari 365 hari

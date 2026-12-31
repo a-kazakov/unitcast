@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import java.math.BigDecimal
 import java.time.LocalDate
 
 /** Checks the data files as a whole. [KnownFactorsTest] checks the values. */
@@ -87,13 +88,22 @@ class UnitDataTest {
     }
 
     @Test
-    fun `units without a fixed length have an average length`() {
-        val month = UnitData.unit("month")
+    fun `a unit without a fixed length is a unit for each of its lengths, the usual one first`() {
+        fun lengthsOf(id: String) = UnitLengths.allOf(UnitData.unit(id)).map { unit ->
+            assertEquals(UnitData.unit(id), unit.usual)
+            checkNotNull(UnitData.definitionOf(unit).length).days
+        }
+        val year = listOf(Fraction.of(365), Fraction.of(366), decimal("365.25"), decimal("365.2425"))
+        val twelfths = listOf(Fraction.of(365), decimal("365.2425")).map { it / Fraction.of(12) }
 
-        assertEquals("30.436875", UnitData.definitionOf(month).average?.days?.toPlainString())
-        assertEquals("365.2425", UnitData.definitionOf(UnitData.unit("year")).average?.days?.toPlainString())
-        assertNull(UnitData.definitionOf(UnitData.unit("week")).average)
+        assertEquals(year, lengthsOf("year"))
+        assertEquals(listOf(30, 31, 28, 29).map { Fraction.of(it) } + twelfths, lengthsOf("month"))
+        assertEquals(year.map { it * Fraction.of(10) }, lengthsOf("decade"))
+        assertNull(UnitData.definitionOf(UnitData.unit("week")).length)
+        assertEquals(listOf(UnitData.unit("week")), UnitLengths.allOf(UnitData.unit("week")))
     }
+
+    private fun decimal(text: String) = Fraction.of(BigDecimal(text))
 
     @Test
     fun `keys ignore the order of the factors`() {

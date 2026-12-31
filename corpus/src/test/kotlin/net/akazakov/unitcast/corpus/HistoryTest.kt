@@ -30,7 +30,7 @@ class HistoryTest {
             (5 km + 3 mi)/h | | 9.83 km/h · 6.11 mph
             (5 km + 3 mi)/h | mile 2, kilometer 1 | 6.11 mph · 9.83 km/h
             (5 km + 3 mi)/h | kilometer 2, mile 1 | 9.83 km/h · 6.11 mph
-            2.5 USD/h + 20 EUR/mo | EUR 1 | 1,732.22 EUR/mo · 2.37 EUR/h · 2.53 USD/h
+            2.5 USD/h + 20 EUR/mo | EUR 1 | 1,707.64 EUR/mo · 2.37 EUR/h · 2.53 USD/h
             1 acre + 500 m^2 | meter 1 | 4,546.86 m² · 1.12 acres
             """,
         )
@@ -74,7 +74,7 @@ class HistoryTest {
             """
             20 EUR + 10 USD | EUR 3, USD 2 | 29.38 EUR · 31.33 USD
             20 EUR + 10 USD | EUR 3, USD 2, USD/month 2 | 31.33 USD · 29.38 EUR
-            20 USD/day | CHF/month 1 | 17.32 CHF/day · 608.74 USD/mo
+            20 USD/day | CHF/month 1 | 17.32 CHF/day · 600.00 USD/mo
             1 kg | EUR/100 gram 1 | 1,000 g · 2.2 lb
             300 km | USD/100 kilometer 1 | 186.41 mi · 984,251.97 ft
             ${'$'}30/kg | EUR/100 gram 1 | 28.13 EUR/kg · 2.81 EUR/100 g

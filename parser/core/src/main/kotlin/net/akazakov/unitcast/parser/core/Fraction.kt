@@ -22,6 +22,13 @@ public class Fraction private constructor(public val numerator: BigInteger, publ
 
     public operator fun unaryMinus(): Fraction = Fraction(-numerator, denominator)
 
+    /** The same number with a decimal point, or `null` if it would never end. */
+    public fun toDecimalOrNull(): BigDecimal? = try {
+        numerator.toBigDecimal().divide(denominator.toBigDecimal())
+    } catch (_: ArithmeticException) {
+        null
+    }
+
     override fun equals(other: Any?): Boolean =
         other is Fraction && numerator == other.numerator && denominator == other.denominator
 

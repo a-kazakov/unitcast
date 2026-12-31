@@ -80,3 +80,6 @@ diopter|diyoptri|dpt|
 =KWD||dinar
 =BTC||bitcoin
 +liter-per-100-km|100 km başına litre
+%average|ortalama
+%julian|Jülyen yılı
+%twelfth|365 günün on ikide biri

@@ -40,7 +40,7 @@ amahora amabili nemizuzu engu-30 ngemizuzu | 2 hours + 30 minutes → minutes
 imizuzu engu-90 ngamahora | 90 minutes → hours
 uhhafu wehora ngemizuzu | (1 ÷ 2) hours → minutes
 amakhilomitha angamashumi amabili nanhlanu ngamamayela | 25 kilometers → miles
-iminyaka emi-5 ngezinsuku | 1826.2125 days → days
+iminyaka emi-5 ngezinsuku | 5 × 365 days → days
 R5 million ngamadola | 5,000,000 ZAR → USD
 impande yesikwele ka-144 | sqrt(144)
 impande yesithathu ka-27 | cbrt(27)

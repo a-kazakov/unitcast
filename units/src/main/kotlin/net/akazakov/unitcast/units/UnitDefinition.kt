@@ -2,7 +2,6 @@ package net.akazakov.unitcast.units
 
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
-import java.math.BigDecimal
 
 /** What the evaluator and the converter know about a [unit]. */
 public class UnitDefinition(
@@ -11,21 +10,25 @@ public class UnitDefinition(
     public val traits: Traits,
     /** The prefixes that it takes; none if it has one. */
     public val prefixes: List<Prefix> = emptyList(),
-    /** Set for a unit whose length depends on the calendar, such as a month. */
-    public val average: Average? = null,
+    /** Set for a unit without a fixed length, such as a month. */
+    public val length: Length? = null,
 )
 
 /**
- * The average length of a unit that has no fixed one, which every calculation without a date uses. The parsed line
- * states it: both are the same unit with a name that contains the length.
+ * The length of a unit that has no fixed one, which every calculation without a date uses. The unit with another length
+ * is a separate unit. The parsed line states the length: both forms are the same unit with a name that contains it.
  */
-public class Average(
+public class Length(
     /** An exact number of days. */
-    public val days: BigDecimal,
-    /** Named by its length, for use after a slash. */
-    public val divisor: CatalogUnit,
+    public val days: Fraction,
+    /** Named by its length, for the query. */
+    public val alone: CatalogUnit,
     /** With its length in parentheses, for the unit of an answer. */
-    public val target: CatalogUnit,
+    public val besideName: CatalogUnit,
+    /** What the length is, a key for the languages, if it is more than a number of days. */
+    public val note: String?,
+    /** The id of the unit that determines it: that of a year for a decade, otherwise its own. */
+    public val decidedBy: String,
 )
 
 /** The size of a unit. An amount x of it is (x + [shift]) × [factor] base units. */

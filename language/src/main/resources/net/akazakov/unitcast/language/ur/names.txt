@@ -129,3 +129,6 @@ kanal|کنال||کنالوں
 +watt|!W
 >kilometer/hour|km/h,kmh,kmph
 >mile/hour|mph
+%average|اوسط
+%julian|جولینی سال
+%twelfth|365 دن کا بارہواں حصہ

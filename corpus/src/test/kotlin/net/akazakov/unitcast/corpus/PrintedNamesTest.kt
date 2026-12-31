@@ -87,7 +87,8 @@ class PrintedNamesTest {
         fun languages(): List<String> = languageCodes
 
         /** With all their prefixes. Answers write currencies as codes. */
-        val units: List<CatalogUnit> = UnitData.definitions.map { it.unit }.filter { it.id !in UnitData.currencies }
+        val units: List<CatalogUnit> =
+            UnitData.definitions.map { it.unit }.filter { it.id !in UnitData.currencies && it == it.usual }
 
         /** `5 pm` is a time, and nobody measures in picometers without knowing that. */
         val withRarePrefixes: Set<CatalogUnit> = UnitData.definitions.flatMap { definition ->

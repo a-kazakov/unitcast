@@ -5,6 +5,7 @@ import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.engine.ShownAnswer.Kind
 import net.akazakov.unitcast.engine.UnitWord
+import net.akazakov.unitcast.engine.usualKeyOf
 
 /** How many units a tap can type: enough for the whole width of a tablet. A narrower row scrolls. */
 internal const val UNITS_SHOWN = 24
@@ -28,11 +29,11 @@ internal fun Engine.unitsAfter(
     val words = when {
         response is Response.Answered && response.answers.first().kind != Kind.Number -> {
             val units = liked + response.answers.mapNotNull { it.key } + starting
-            targetsAmong(units.distinct().filter(response::convertsTo).asSequence(), request)
+            targetsAmong(units.map(::usualKeyOf).distinct().filter(response::convertsTo).asSequence(), request)
         }
 
         response is Response.Answered || request.text.isBlank() || numberAtEnd.containsMatchIn(request.text) ->
-            (liked + starting).distinct().asSequence().mapNotNull(wordOf)
+            (liked + starting).map(::usualKeyOf).distinct().asSequence().mapNotNull(wordOf)
 
         else -> null
     }
