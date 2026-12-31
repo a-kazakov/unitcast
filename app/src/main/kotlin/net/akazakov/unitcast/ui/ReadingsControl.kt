@@ -56,6 +56,7 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.engine.WordChoice
+import net.akazakov.unitcast.ui.theme.inPosterFont
 
 // Sizes of the control in em of the formula, so it shrinks with it.
 private const val HEIGHT = 1.25f
@@ -80,7 +81,7 @@ internal fun readingsControl(
     val measurer = rememberTextMeasurer()
     val fontSize = with(LocalDensity.current) { style.fontSize.toPx() }
     val nameWidth = remember(measurer, name, nameStyle) {
-        measurer.measure(name, nameStyle, softWrap = false).size.width
+        measurer.measure(name.inPosterFont(), nameStyle, softWrap = false).size.width
     }
     val width = MARGIN + START + (nameWidth + 1) / fontSize + ARROW + END + MARGIN
     return InlineTextContent(Placeholder(width.em, HEIGHT.em, PlaceholderVerticalAlign.TextCenter)) {
@@ -162,7 +163,7 @@ private fun NameAndArrow(name: String, style: TextStyle, em: Dp, isOpen: Boolean
     val color = MaterialTheme.colorScheme.onSecondaryContainer
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Text(
-            name,
+            name.inPosterFont(),
             // The letters of some languages are taller than the control, but only their blank edges.
             Modifier.weight(1f).wrapContentHeight(unbounded = true),
             color = color,
@@ -190,13 +191,13 @@ private fun Readings(word: WordChoice, onClick: (PickedReading) -> Unit, onDismi
         onDismiss,
         properties = PopupProperties(focusable = false),
         shape = MaterialTheme.shapes.large,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         word.options.forEachIndexed { index, option ->
             SelectableDropdownMenuItem(
                 selected = option.reading == word.selected,
                 onClick = { onClick(PickedReading.of(word.span, option.reading)) },
-                text = { Text(option.name) },
+                text = { Text(option.name.inPosterFont(), style = MaterialTheme.typography.titleMedium) },
                 shapes = MenuDefaults.itemShape(index, word.options.size),
                 modifier = Modifier.testTag(Tags.READING),
                 selectedLeadingIcon = { Icon(painterResource(R.drawable.ic_check), contentDescription = null) },

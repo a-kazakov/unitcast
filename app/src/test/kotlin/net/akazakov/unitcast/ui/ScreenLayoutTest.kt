@@ -43,7 +43,7 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
-    fun `small phone, keyboard closed`() = check(options = 7, keyboard = 0)
+    fun `small phone, keyboard closed`() = check(options = 6, keyboard = 0)
 
     @Test
     @Config(qualifiers = SMALL_PHONE, fontScale = 2f)
@@ -51,15 +51,15 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = SMALL_PHONE, fontScale = 2f)
-    fun `small phone, keyboard closed, large font`() = check(options = 6, keyboard = 0)
+    fun `small phone, keyboard closed, large font`() = check(options = 5, keyboard = 0)
 
     @Test
     @Config(qualifiers = PHONE)
-    fun `phone, keyboard open`() = check(options = 7, keyboard = 310)
+    fun `phone, keyboard open`() = check(options = 6, keyboard = 310)
 
     @Test
     @Config(qualifiers = PHONE, fontScale = 2f)
-    fun `phone, keyboard open, large font`() = check(options = 5, keyboard = 310)
+    fun `phone, keyboard open, large font`() = check(options = 4, keyboard = 310)
 
     @Test
     @Config(qualifiers = LANDSCAPE)
@@ -83,7 +83,7 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = SPLIT_TOP, fontScale = 2f)
-    fun `top half of a split screen, large font`() = check(options = 1, keyboard = 0)
+    fun `top half of a split screen, large font`() = check(options = 0, keyboard = 0)
 
     @Test
     @Config(qualifiers = SPLIT_BOTTOM)
@@ -142,11 +142,11 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = TABLET)
-    fun `tablet, keyboard open`() = check(options = 6, keyboard = 380)
+    fun `tablet, keyboard open`() = check(options = 5, keyboard = 380)
 
     @Test
     @Config(qualifiers = TABLET)
-    fun `tablet, keyboard closed`() = check(options = 13, keyboard = 0)
+    fun `tablet, keyboard closed`() = check(options = 12, keyboard = 0)
 
     @Test
     @Config(qualifiers = TABLET_PORTRAIT)
@@ -158,7 +158,7 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = FOLDABLE)
-    fun `unfolded foldable, keyboard open`() = check(options = 5, keyboard = 330)
+    fun `unfolded foldable, keyboard open`() = check(options = 4, keyboard = 330)
 
     @Test
     @Config(qualifiers = TABLET)
@@ -177,7 +177,7 @@ class ScreenLayoutTest {
     fun `all units are the same distance apart`() {
         screen.show(null, keyboard = 310)
         val units = rule.onAllNodesWithTag(Tags.UNIT).fetchSemanticsNodes().take(6).map { it.boundsInRoot }
-        assertEquals(setOf(4f), units.zipWithNext { left, right -> right.left - left.right }.toSet())
+        assertEquals(setOf(6f), units.zipWithNext { left, right -> right.left - left.right }.toSet())
     }
 
     @Test
@@ -198,7 +198,21 @@ class ScreenLayoutTest {
             screen.assertNothingIsClipped()
             screen.options.size
         }
-        assertEquals(listOf(12, 9, 7, 4, 7, 12), counts)
+        assertEquals(listOf(12, 8, 6, 3, 6, 12), counts)
+    }
+
+    @Test
+    @Config(qualifiers = SMALL_PHONE)
+    fun `the texts have their full size again when the keyboard is closed`() {
+        val tags = listOf(Tags.PARSED, Tags.ANSWER)
+        screen.show(long)
+        val widths = tags.map(screen::lineWidthOf)
+        screen.keyboard = 380
+        rule.waitForIdle()
+        tags.zip(widths).forEach { (tag, width) -> assertTrue(tag, screen.lineWidthOf(tag) < width) }
+        screen.keyboard = 0
+        rule.waitForIdle()
+        assertEquals(widths, tags.map(screen::lineWidthOf))
     }
 
     @Test

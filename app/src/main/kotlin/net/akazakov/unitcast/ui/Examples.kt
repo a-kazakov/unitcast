@@ -22,17 +22,18 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.ui.theme.inPosterFont
 import java.util.Locale
 
 /** The explanation is there only above at least this many queries. */
 private const val FEWEST_QUERIES = 2
 
-private val SidePadding = 20.dp
 private val ParagraphPadding = 8.dp
 
 /**
@@ -55,17 +56,22 @@ internal fun exampleQueries(active: List<String>): List<String> {
 @Composable
 internal fun Examples(queries: List<String>, onClick: (String) -> Unit, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier) {
-        val paragraphs = listOf(stringResource(R.string.how_it_works), stringResource(R.string.try_this))
-        val explanation = paragraphs.map { heightOf(it, maxWidth) }.reduce(Dp::plus)
+        val type = MaterialTheme.typography
+        val paragraphs = listOf(
+            stringResource(R.string.how_it_works).inPosterFont() to type.titleLarge,
+            stringResource(R.string.try_this).inPosterFont() to
+                type.titleSmall.copy(MaterialTheme.colorScheme.onSurfaceVariant),
+        )
+        val explanation = paragraphs.map { (text, style) -> heightOf(text, style, maxWidth) }.reduce(Dp::plus)
         val isExplained = maxHeight - explanation >= rowHeight() * FEWEST_QUERIES
         val rows = ((if (isExplained) maxHeight - explanation else maxHeight) / rowHeight()).toInt()
         Column {
             if (isExplained) {
-                paragraphs.forEach {
+                paragraphs.forEach { (text, style) ->
                     Text(
-                        it,
+                        text,
                         Modifier.testTag(Tags.EXPLANATION).padding(SidePadding, ParagraphPadding),
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = style,
                     )
                 }
             }
@@ -74,11 +80,10 @@ internal fun Examples(queries: List<String>, onClick: (String) -> Unit, modifier
     }
 }
 
-/** The height of a whole [paragraph] with its padding. */
+/** The height of a whole [paragraph] in this [style] with its padding. */
 @Composable
-private fun heightOf(paragraph: String, width: Dp): Dp = with(LocalDensity.current) {
+private fun heightOf(paragraph: AnnotatedString, style: TextStyle, width: Dp): Dp = with(LocalDensity.current) {
     val lineWidth = maxOf(0, (width - SidePadding * 2).roundToPx())
-    val style = MaterialTheme.typography.bodyLarge
     val text = rememberTextMeasurer().measure(paragraph, style, constraints = Constraints(maxWidth = lineWidth))
     text.size.height.toDp() + ParagraphPadding * 2
 }
@@ -94,8 +99,7 @@ private fun ExampleRow(query: String, onClick: () -> Unit) {
             .padding(horizontal = SidePadding),
         Alignment.CenterStart,
     ) {
-        val style = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.primary)
         // With a large font, the row has room for two lines.
-        FittingText(AnnotatedString(query), style, maxLines = if (rowHeight() > SmallestRow) 2 else 1)
+        FittingText(AnnotatedString(query), answerStyle(), maxLines = if (rowHeight() > SmallestRow) 2 else 1)
     }
 }

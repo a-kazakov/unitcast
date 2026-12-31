@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.ui.theme.inPosterFont
 
 private const val REPOSITORY = "https://github.com/a-kazakov/unitcast"
 
@@ -38,6 +39,7 @@ private val credits = listOf(
     Link(R.string.places, "https://www.geonames.org", R.string.places_credit),
     Link(R.string.names_of_units, "https://cldr.unicode.org", R.string.names_of_units_credit),
     Link(R.string.exchange_rates, "https://github.com/fawazahmed0/exchange-api", R.string.exchange_rates_credit),
+    Link(R.string.font_name, "https://github.com/lettersoup/Sofia-Sans", R.string.font_credit),
     Link(R.string.libraries, "https://developer.android.com/jetpack/androidx", R.string.libraries_credit),
 )
 
@@ -47,16 +49,16 @@ internal fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     PageLayout(stringResource(R.string.about), onBack, modifier.testTag(Tags.ABOUT_SCREEN)) { end ->
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(end)) {
             Text(
-                stringResource(R.string.app_name),
+                stringResource(R.string.app_name).inPosterFont(),
                 Modifier.padding(horizontal = 4.dp, vertical = 12.dp),
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineLarge,
             )
             Links(ownPages)
             Text(
-                stringResource(R.string.data_and_libraries),
+                stringResource(R.string.data_and_libraries).inPosterFont(),
                 Modifier.padding(start = 4.dp, top = 24.dp, end = 4.dp, bottom = 12.dp).semantics { heading() },
                 color = MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.titleSmallEmphasized,
+                style = MaterialTheme.typography.titleMediumEmphasized,
             )
             Links(credits)
         }

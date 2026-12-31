@@ -64,8 +64,7 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         field = TextFieldState(result?.text.orEmpty())
         rule.setContent {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {
-                // Dynamic colour depends on the system image, so the tests use the static schemes.
-                UnitcastTheme(darkTheme = dark, dynamicColor = false) {
+                UnitcastTheme(darkTheme = dark) {
                     Box {
                         UnitcastContent(state, field, actions, settings = { settings })
                         // In screenshots, this hides what a real keyboard would hide.
@@ -87,10 +86,12 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
     }
 
     private fun insets() = WindowInsetsCompat.Builder()
-        .setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, STATUS_BAR, 0, 0))
-        .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, NAVIGATION_BAR))
-        .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, keyboard))
+        .setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, px(STATUS_BAR), 0, 0))
+        .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, px(NAVIGATION_BAR)))
+        .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, px(keyboard)))
         .build()
+
+    private fun px(dp: Int): Int = (dp * RuntimeEnvironment.getApplication().resources.displayMetrics.density).toInt()
 
     val options: List<Rect>
         get() = rule.onAllNodesWithTag(Tags.OPTION).fetchSemanticsNodes().map { it.boundsInRoot }
@@ -133,12 +134,23 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         assertTrue("$button is cut off in $keys", button.top >= keys.top && button.bottom <= keys.bottom)
     }
 
-    private fun assertWholeText(text: SemanticsNodeInteraction) {
-        val node = text.fetchSemanticsNode()
-        if (SemanticsActions.GetTextLayoutResult !in node.config) return
+    /** The width in one line of the first text of the part with this [tag]. It serves as a measure of its font size. */
+    fun lineWidthOf(tag: String): Float {
+        val texts = rule.onAllNodes(hasTestTag(tag).or(hasAnyAncestor(hasTestTag(tag))), useUnmergedTree = true)
+        return texts.fetchSemanticsNodes().indices.firstNotNullOf { layoutOf(texts[it]) }
+            .multiParagraph.maxIntrinsicWidth
+    }
+
+    private fun layoutOf(text: SemanticsNodeInteraction): TextLayoutResult? {
+        if (SemanticsActions.GetTextLayoutResult !in text.fetchSemanticsNode().config) return null
         val layouts = mutableListOf<TextLayoutResult>()
         text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
-        val layout = layouts.single()
+        return layouts.single()
+    }
+
+    private fun assertWholeText(text: SemanticsNodeInteraction) {
+        val node = text.fetchSemanticsNode()
+        val layout = layoutOf(text) ?: return
         // The field scrolls sideways, so only its height counts.
         assertFalse(
             "${layout.layoutInput.text} is cut off",

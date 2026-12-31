@@ -42,7 +42,7 @@ class RatesDateTest {
         rule.onNodeWithTag(Tags.ANSWER).assertTextEquals("115.48 USD")
         val whole = answerWidth()
         // The padding on both sides, and the icon with its distance.
-        assertEquals(screen.bounds(Tags.ANSWER).width - 40 - 32, whole, 1f)
+        assertEquals(screen.bounds(Tags.ANSWER).width - 24 - 32, whole, 1f)
 
         screen.state = screen.state.copy(result = result("100 swiss francs", today.minusDays(1)))
         rule.onNodeWithTag(Tags.ANSWER).assertTextEquals("115.48 USD")

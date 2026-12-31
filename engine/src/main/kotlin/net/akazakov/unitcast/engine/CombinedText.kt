@@ -1,9 +1,13 @@
 package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.converter.Answer
+import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.key
 import net.akazakov.unitcast.units.unitSetOf
+
+/** An amount in several units as [text], and where its [numbers] are. */
+internal class WrittenSum(val text: String, val numbers: List<Span>)
 
 /** Writes an amount in several units, such as `5 ft 3 in`, so it can be typed. */
 internal class CombinedText(
@@ -16,13 +20,13 @@ internal class CombinedText(
      * In its set's style, or else with the usual symbols, if they mean the same units to this user, and otherwise
      * with full names, like the parsed line.
      */
-    fun write(answer: Answer.Combined): String {
+    fun write(answer: Answer.Combined): WrittenSum {
         val units = answer.parts.map { it.unit }
-        return sequenceOf(asInSet(answer), withSymbols(answer)).filterNotNull().find { hasUnits(it, units) }
+        return sequenceOf(asInSet(answer), withSymbols(answer)).filterNotNull().find { hasUnits(it.text, units) }
             ?: sum(answer, " + ") { number, unit -> amountText(number.text, names.name(unit, number.place)) }
     }
 
-    private fun asInSet(answer: Answer.Combined): String? {
+    private fun asInSet(answer: Answer.Combined): WrittenSum? {
         val set = unitSetOf(answer.parts.map { it.unit }) ?: return null
         val style = names.styleOf(set)
         return sum(answer, if (style.isJoined) "" else " ") { number, unit ->
@@ -31,7 +35,7 @@ internal class CombinedText(
         }
     }
 
-    private fun withSymbols(answer: Answer.Combined): String {
+    private fun withSymbols(answer: Answer.Combined): WrittenSum {
         // Adjacent amounts add up if each of them has one unit.
         val areNeighbours = answer.parts.map { it.unit }.all { unit ->
             unit.factors.singleOrNull()?.exponent == 1 && names.symbol(unit).none { it in "·/" }
@@ -41,18 +45,27 @@ internal class CombinedText(
         }
     }
 
+    /** Each part starts with its number. */
     private fun sum(
         answer: Answer.Combined,
         separator: String,
         write: (number: WrittenNumber, unit: UnitExpression) -> String,
-    ): String {
-        val sum = answer.parts.joinToString(separator) {
-            write(numbers.write(it.number, Precision.Quantity), it.unit)
+    ): WrittenSum {
+        val isInParentheses = answer.isNegative && '+' in separator && answer.parts.size > 1
+        val places = mutableListOf<Span>()
+        val text = buildString {
+            if (isInParentheses) append(MINUS).append('(')
+            answer.parts.forEachIndexed { index, part ->
+                if (index > 0) append(separator)
+                val number = numbers.write(part.number, Precision.Quantity)
+                val start = length
+                // This sign belongs to the first number.
+                if (index == 0 && answer.isNegative && !isInParentheses) append(MINUS)
+                places += Span(start, length + number.text.length)
+                append(write(number, part.unit))
+            }
+            if (isInParentheses) append(')')
         }
-        return when {
-            !answer.isNegative -> sum
-            '+' in separator && answer.parts.size > 1 -> "$MINUS($sum)"
-            else -> "$MINUS$sum"
-        }
+        return WrittenSum(text, places)
     }
 }

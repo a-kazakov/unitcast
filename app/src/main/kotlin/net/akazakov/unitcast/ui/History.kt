@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.data.HistoryEntry
+import net.akazakov.unitcast.ui.theme.inPosterFont
 
 /**
  * The screen of earlier queries, latest first. A tap puts one back into the field. For a few seconds after [onClear],
@@ -94,17 +95,17 @@ private fun HistoryRow(entry: HistoryEntry, onClick: () -> Unit) {
             .padding(horizontal = 20.dp),
     ) {
         Text(
-            entry.text,
+            entry.text.inPosterFont(),
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
-            style = MaterialTheme.typography.bodyLarge.directedAs(entry.text),
+            style = MaterialTheme.typography.titleLarge.directedAs(entry.text),
         )
         Text(
-            ShownText(entry.answer).text,
+            ShownText(entry.answer).text.inPosterFont(),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
-            style = MaterialTheme.typography.bodyLarge.directedAs(entry.answer),
+            style = MaterialTheme.typography.titleLarge.directedAs(entry.answer),
         )
     }
 }

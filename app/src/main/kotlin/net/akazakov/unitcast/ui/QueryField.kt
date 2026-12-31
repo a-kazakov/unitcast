@@ -13,7 +13,6 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -35,6 +34,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.ui.theme.SystemWords
+import net.akazakov.unitcast.ui.theme.systemWords
 
 @Composable
 internal fun QueryField(
@@ -59,7 +60,7 @@ internal fun QueryField(
                 if (message != null) error(message)
             },
         textStyle = style.copy(color = colors.onSurface).directedAs(state.text),
-        cursorBrush = SolidColor(colors.primary),
+        cursorBrush = SolidColor(colors.tertiaryFixedDim),
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.None,
             autoCorrectEnabled = false,
@@ -69,28 +70,26 @@ internal fun QueryField(
         // Not calling the default action keeps the keyboard open.
         onKeyboardAction = { onDone() },
         lineLimits = TextFieldLineLimits.SingleLine,
-        outputTransformation = rememberMark(problem),
+        outputTransformation = rememberLook(problem),
         decorator = { innerField ->
-            Surface(shape = MaterialTheme.shapes.extraLarge, color = colors.surfaceContainerHigh) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Action(R.drawable.ic_history, R.string.history, onHistoryClick)
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                        if (state.text.isEmpty()) {
-                            FittingText(
-                                AnnotatedString(stringResource(R.string.query_hint)),
-                                style.copy(color = colors.onSurfaceVariant),
-                                maxLines = 1,
-                            )
-                        }
-                        innerField()
-                    }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Action(R.drawable.ic_history, R.string.history, onHistoryClick)
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (state.text.isEmpty()) {
-                        Action(R.drawable.ic_settings, R.string.settings, onSettingsClick)
-                    } else {
-                        Action(R.drawable.ic_close, R.string.clear) {
-                            onClear()
-                            state.clearText()
-                        }
+                        FittingText(
+                            AnnotatedString(stringResource(R.string.query_hint)),
+                            style.copy(color = colors.onSurfaceVariant),
+                            maxLines = 1,
+                        )
+                    }
+                    innerField()
+                }
+                if (state.text.isEmpty()) {
+                    Action(R.drawable.ic_settings, R.string.settings, onSettingsClick)
+                } else {
+                    Action(R.drawable.ic_close, R.string.clear) {
+                        onClear()
+                        state.clearText()
                     }
                 }
             }
@@ -104,11 +103,12 @@ private fun Action(@DrawableRes icon: Int, @StringRes name: Int, onClick: () -> 
 }
 
 /**
- * Marks the place of the [problem] while the field still has the text that it belongs to. It is the same object with
- * and without a problem: another one would connect the keyboard again, and a character typed meanwhile would be lost.
+ * Puts the words that the poster font does not have into the font of the system, and marks the place of the [problem]
+ * while the field still has the text that it belongs to. It is the same object with and without a problem: another one
+ * would connect the keyboard again, and a character typed meanwhile would be lost.
  */
 @Composable
-private fun rememberMark(problem: Problem?): OutputTransformation {
+private fun rememberLook(problem: Problem?): OutputTransformation {
     val colors = MaterialTheme.colorScheme
     val style by rememberUpdatedState(
         SpanStyle(colors.error, background = colors.errorContainer, textDecoration = TextDecoration.Underline),
@@ -116,6 +116,7 @@ private fun rememberMark(problem: Problem?): OutputTransformation {
     val current by rememberUpdatedState(problem)
     return remember {
         OutputTransformation {
+            originalText.systemWords().forEach { addStyle(SystemWords, it.first, it.last + 1) }
             val span = current?.takeIf { originalText.contentEquals(it.text) }?.span ?: return@OutputTransformation
             // A problem at the very end of the text has no character of its own: mark the last one.
             val end = span.end.coerceIn(minOf(1, length), length)

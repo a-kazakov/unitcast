@@ -44,6 +44,20 @@ class ShownTextTest {
     }
 
     @Test
+    fun `in a mirrored table, numbers and foreign names keep their own direction`() {
+        fun mirrored(line: String, vararg numbers: String): String {
+            val places = numbers.map { Span(line.indexOf(it), line.indexOf(it) + it.length) }
+            return ShownText.mirrored(line, places).text.replace('\u200e', '<').replace('\u200f', '>')
+        }
+        assertEquals("><5<> ><ft<> ><9.29<> ><in<>", mirrored("5 ft 9.29 in", "5", "9.29"))
+        assertEquals("><−3<>><°C<>", mirrored("−3°C", "−3"))
+        assertEquals("><(1 + 2i)<> ><km<>", mirrored("(1 + 2i) km", "(1 + 2i)"))
+        assertEquals("><33.81<> ><fl oz<>", mirrored("33.81 fl oz", "33.81"))
+        assertEquals("><1.32<> ><gal (US gallons)<>", mirrored("1.32 gal (US gallons)", "1.32"))
+        assertEquals("180 >كم", mirrored("180 كم", "180"))
+    }
+
+    @Test
     fun `a part of the line is found in the shown text`() {
         val line = "−5 كم + 3^2 م"
         val shown = ShownText(line)

@@ -99,6 +99,21 @@ class EngineTest {
     }
 
     @Test
+    fun `an answer says where the numbers of its amounts are`() {
+        fun numbersOf(query: String): Map<String, List<String>> = answered(query).answers
+            .associate { answer -> answer.text to answer.numbers.map { answer.text.substring(it.start, it.end) } }
+        assertEquals(mapOf("5 ft 9.29 in" to listOf("5", "9.29")), numbersOf("176 cm to ft+in"))
+        assertEquals(mapOf("−5 ft 9.29 in" to listOf("−5", "9.29")), numbersOf("-176 cm to ft+in"))
+        assertEquals(mapOf("27h46m40s" to listOf("27", "46", "40")), numbersOf("100000 s to h+m+s"))
+        assertEquals(listOf("226.8"), numbersOf("8 oz")["226.8 g"])
+        // No amounts: a plain number, a formula, a time and a phrase.
+        listOf("2 + 2", "e^(i*pi)", "(3 + 4i) * 2", "3 pm Tokyo in UTC", "in 7 days").forEach { query ->
+            val answer = answered(query).answers.first()
+            assertEquals(emptyList<Span>(), answer.numbers, answer.text)
+        }
+    }
+
+    @Test
     fun `an answer in several units has full names if its symbols mean other units to the user`() {
         val britain = LocaleData("GB", '.', ',', DateOrder.DayFirst)
         val fluid = Options(1, favourites = usesOf("fluid-ounce"))

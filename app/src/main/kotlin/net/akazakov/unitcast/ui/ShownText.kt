@@ -25,16 +25,12 @@ private val signedNumbers = Regex("""−[\d.,]+(?:[e^][-−]?\d+)?|[\d.,]+[e^][-
  * keeps
  * its direction.
  */
-internal class ShownText(line: String) {
+internal class ShownText private constructor(
+    line: String,
     /** Invisible marks of the direction and the places in the line where they are inserted, in order. */
-    private val marks: List<Pair<Int, Char>> = if (line.isRightToLeft()) {
-        val words = line.indices.filter { line[it] == ' ' }.map { it + 1 to RIGHT_TO_LEFT }
-        val numbers = signedNumbers.findAll(line)
-            .flatMap { listOf(it.range.first to LEFT_TO_RIGHT, it.range.last + 1 to RIGHT_TO_LEFT) }
-        (words + numbers).sortedBy { it.first }
-    } else {
-        emptyList()
-    }
+    private val marks: List<Pair<Int, Char>>,
+) {
+    constructor(line: String) : this(line, if (line.isRightToLeft()) marksOf(line) else emptyList())
 
     val text: String = StringBuilder(dates.replace(line) { it.value.replace(' ', '\u00a0') })
         .apply { marks.asReversed().forEach { (place, mark) -> insert(place, mark) } }
@@ -43,6 +39,50 @@ internal class ShownText(line: String) {
     /** Where the text shows the part [span] of the line. */
     fun placeOf(span: Span): Span =
         Span(span.start + marks.count { it.first <= span.start }, span.end + marks.count { it.first < span.end })
+
+    companion object {
+        /**
+         * The [line] of an amount for a table that goes from right to left, even if it has no words of that direction.
+         * Each of its [numbers] keeps its own direction, and so do the words between two of them, as one name.
+         */
+        fun mirrored(line: String, numbers: List<Span>): ShownText {
+            if (line.isRightToLeft()) return ShownText(line)
+            val names = Span(0, line.length).without(numbers).mapNotNull { it.trimmed(line) }
+            val marks = (numbers + names).sortedBy { it.start }.flatMap {
+                // The second mark from left to right keeps a sign at the end, such as a parenthesis, in its place.
+                listOf(
+                    it.start to RIGHT_TO_LEFT,
+                    it.start to LEFT_TO_RIGHT,
+                    it.end to LEFT_TO_RIGHT,
+                    it.end to RIGHT_TO_LEFT,
+                )
+            }
+            return ShownText(line, marks)
+        }
+
+        private fun marksOf(line: String): List<Pair<Int, Char>> {
+            val words = line.indices.filter { line[it] == ' ' }.map { it + 1 to RIGHT_TO_LEFT }
+            val numbers = signedNumbers.findAll(line)
+                .flatMap { listOf(it.range.first to LEFT_TO_RIGHT, it.range.last + 1 to RIGHT_TO_LEFT) }
+            return (words + numbers).sortedBy { it.first }
+        }
+    }
+}
+
+/** What the [others], in order, leave of this span. */
+private fun Span.without(others: List<Span>): List<Span> = buildList {
+    var from = start
+    others.filter { it.start < end && it.end > start }.forEach {
+        if (it.start > from) add(Span(from, it.start))
+        from = it.end
+    }
+    if (from < end) add(Span(from, end))
+}
+
+/** This part of the [line] without the spaces at its ends, or `null` if nothing is left. */
+private fun Span.trimmed(line: String): Span? {
+    val places = (start..<end).filter { line[it] != ' ' }
+    return if (places.isEmpty()) null else Span(places.first(), places.last() + 1)
 }
 
 internal fun CharSequence.isRightToLeft(): Boolean = any {
