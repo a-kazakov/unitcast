@@ -12,6 +12,7 @@
     <string name="copy_with_units">Skaičius su vienetais</string>
     <string name="copy_formatted">Suformatuota</string>
     <string name="copy_precise">Didelis tikslumas, skaitmenų: %1$s</string>
+    <string name="exact_value">Tiksli reikšmė: %1$s</string>
     <string name="history">Istorija</string>
     <string name="no_history">Čia bus rodomos jūsų užklausos</string>
     <string name="back">Atgal</string>

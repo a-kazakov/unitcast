@@ -12,6 +12,7 @@
     <string name="copy_with_units">इकाई के साथ संख्या</string>
     <string name="copy_formatted">फ़ॉर्मैट किया हुआ</string>
     <string name="copy_precise">उच्च सटीकता, अंक: %1$s</string>
+    <string name="exact_value">सटीक मान: %1$s</string>
     <string name="history">इतिहास</string>
     <string name="no_history">आपके हिसाब यहाँ दिखेंगे</string>
     <string name="back">वापस</string>

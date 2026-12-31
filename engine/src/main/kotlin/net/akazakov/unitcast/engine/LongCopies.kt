@@ -9,6 +9,9 @@ import java.math.BigDecimal
 private const val SHOWN_LENGTH = 17
 private const val ELLIPSIS = "…"
 
+/** The digits of the longest number that is copied in full. */
+private const val MOST_DIGITS = 10_000
+
 /** That many zeros at the end of a long number are not an accident. */
 private const val END_ZEROS = 20
 
@@ -28,10 +31,15 @@ internal class LongCopies(private val numbers: LongNumbers, private val decimalS
         return copy.takeIf { digits.compareTo(shown) != 0 }
     }
 
-    /** All digits of a terminating decimal, or [LONG_DIGITS] of another one, even if the last ones are zeros. */
+    /**
+     * All digits of a terminating decimal, up to [MOST_DIGITS]. Of any other one [LONG_DIGITS], even if the last ones
+     * are
+     * zeros.
+     */
     private fun digitsOf(number: LongNumber): BigDecimal {
         val size = number.value.absolute()
-        val exact = if (number.isExact) size.toDecimalOrNull() else null
+        val whole = if (number.isExact) size.toDecimalOrNull()?.stripTrailingZeros() else null
+        val exact = whole?.takeIf { it.precision() <= MOST_DIGITS }
         val digits = (exact ?: size.toDecimal(LONG_DIGITS)).stripTrailingZeros()
         val missing = LONG_DIGITS - digits.precision()
         // Many zeros in a row are not digits, but the end of the number.

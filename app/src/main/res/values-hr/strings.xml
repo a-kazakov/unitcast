@@ -12,6 +12,7 @@
     <string name="copy_with_units">Broj s jedinicama</string>
     <string name="copy_formatted">Oblikovano</string>
     <string name="copy_precise">Visoka preciznost, znamenki: %1$s</string>
+    <string name="exact_value">Točna vrijednost: %1$s</string>
     <string name="history">Povijest</string>
     <string name="no_history">Ovdje će se prikazivati vaši upiti</string>
     <string name="back">Natrag</string>

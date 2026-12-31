@@ -12,6 +12,7 @@
     <string name="copy_with_units">Número com unidades</string>
     <string name="copy_formatted">Formatado</string>
     <string name="copy_precise">Alta precisão, dígitos: %1$s</string>
+    <string name="exact_value">Valor exato: %1$s</string>
     <string name="history">Histórico</string>
     <string name="no_history">Suas consultas aparecerão aqui</string>
     <string name="back">Voltar</string>

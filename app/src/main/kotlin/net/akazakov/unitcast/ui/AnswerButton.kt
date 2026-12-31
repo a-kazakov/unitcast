@@ -39,7 +39,6 @@ internal fun AnswerButton(
     content: @Composable () -> Unit,
 ) {
     val copied = stringResource(R.string.copied)
-    val hasChoice = answer.copies.size > 1 || answer.mayBePrecise
     Box(
         modifier
             .minimumInteractiveComponentSize()
@@ -50,7 +49,7 @@ internal fun AnswerButton(
                 enabled = !isStale,
                 onClickLabel = stringResource(R.string.copy),
                 role = Role.Button,
-                onLongClickLabel = stringResource(if (hasChoice) R.string.copy_ways else R.string.copy),
+                onLongClickLabel = stringResource(if (answer.hasCopyWays) R.string.copy_ways else R.string.copy),
                 onLongClick = { copy.onLongClick(answer) },
                 onClick = { copy.onClick(answer) },
             )

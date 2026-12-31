@@ -21,6 +21,9 @@ internal interface RealMath {
     /** The digits of a root that is not a fraction. */
     val rootDigits: Int
 
+    /** A power with more bits than this is not exact. */
+    val exactBits: Int
+
     /** The digits of a power that is too long to be exact. */
     val powerDigits: Int
 

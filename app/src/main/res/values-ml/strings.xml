@@ -12,6 +12,7 @@
     <string name="copy_with_units">യൂണിറ്റോടുകൂടിയ സംഖ്യ</string>
     <string name="copy_formatted">ഫോർമാറ്റ് ചെയ്തത്</string>
     <string name="copy_precise">ഉയർന്ന കൃത്യത, അക്കങ്ങൾ: %1$s</string>
+    <string name="exact_value">കൃത്യമായ മൂല്യം: %1$s</string>
     <string name="history">ചരിത്രം</string>
     <string name="no_history">നിങ്ങളുടെ കണക്കുകൾ ഇവിടെ കാണാം</string>
     <string name="back">മടങ്ങുക</string>

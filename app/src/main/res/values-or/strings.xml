@@ -12,6 +12,7 @@
     <string name="copy_with_units">ଏକକ ସହ ସଂଖ୍ୟା</string>
     <string name="copy_formatted">ଫର୍ମାଟ୍ କରାଯାଇଥିବା</string>
     <string name="copy_precise">ଉଚ୍ଚ ସଠିକତା, ଅଙ୍କ: %1$s</string>
+    <string name="exact_value">ସଠିକ ମୂଲ୍ୟ: %1$s</string>
     <string name="history">ଇତିହାସ</string>
     <string name="no_history">ଆପଣଙ୍କ ହିସାବ ଏଠାରେ ଦେଖାଯିବ</string>
     <string name="back">ପଛକୁ</string>

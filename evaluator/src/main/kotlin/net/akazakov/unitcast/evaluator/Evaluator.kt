@@ -29,6 +29,9 @@ import java.math.BigInteger
 import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 
+/** The digits of the second calculation for a screen. */
+private const val OTHER_DIGITS = 60
+
 /**
  * Finds out what a tree is worth, with exact fractions. Money is converted with the [rates][ExchangeRates], days begin
  * where the user is. It decides nothing about how to show the result.
@@ -36,15 +39,33 @@ import kotlin.math.abs
  * Numbers that are not fractions have the digits that a screen needs, or about as many as `digits` says. Each step may
  * lose some of them, so only two evaluations with different numbers of digits show which ones are right.
  */
-public class Evaluator(rates: ExchangeRates, here: NamedZone, digits: Int? = null) {
+public class Evaluator private constructor(rates: ExchangeRates, here: NamedZone, digits: Int?, isSecond: Boolean) {
+    public constructor(rates: ExchangeRates, here: NamedZone, digits: Int? = null) :
+        this(rates, here, digits, isSecond = false)
+
     private val math: RealMath = if (digits == null) MachineMath else LongMath(digits)
 
     /** The sizes of units with the same value of pi. */
     public val conversion: Conversion = Conversion(rates, math.pi)
     private val quantities = Quantities(conversion)
     private val arithmetic = Arithmetic(conversion)
-    private val functions = Functions(arithmetic, quantities, math)
+
+    /** The same query with other digits. Only a number without any rounding is the same in both. */
+    private val second by lazy {
+        if (isSecond) null else Evaluator(rates, here, digits?.let { it / 2 } ?: OTHER_DIGITS, isSecond = true)
+    }
+    private val functions =
+        Functions(arithmetic, quantities, math, Jumps(quantities, conversion, digits) { second?.amountAt?.invoke(it) })
     private val moments = Moments(here)
+
+    /** What a part of the tree is worth, or `null` if it is not an amount. */
+    private val amountAt: (Node) -> Measure? = { node ->
+        try {
+            context(math) { valueOf(node) as? Measure }
+        } catch (_: EvaluationException) {
+            null
+        }
+    }
 
     public fun evaluate(tree: Node): Evaluation = try {
         context(math) { Evaluation.Success(resultOf(tree, valueOf(tree))) }

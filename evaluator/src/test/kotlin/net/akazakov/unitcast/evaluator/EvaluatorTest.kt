@@ -41,6 +41,7 @@ class EvaluatorTest {
             number("10") power number("400.3"),
             number("10") power number("-400.3"),
             number("2") power number("20001"),
+            number("-2") power number("123456789"),
             number("1.0000001") power number("1e12"),
         ).forEach { assertEquals(Reason.TooLarge, reason(it), it.toString()) }
         assertSame(number("1"), number("1") power number("99999999999"))

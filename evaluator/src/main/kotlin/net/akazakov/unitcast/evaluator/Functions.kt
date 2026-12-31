@@ -15,7 +15,7 @@ import net.akazakov.unitcast.units.compareTo
 import java.math.BigInteger
 
 /** Roots of a higher degree are not exact. */
-private const val MAX_DEGREE = 100
+internal const val MAX_DEGREE = 100
 
 /** Of an angle whose function a query did not call. */
 private val usualAngle = UnitFactor(UnitData.angles.all.first(), exponent = 1, Span(0, 0))
@@ -25,6 +25,8 @@ internal class Functions(
     private val arithmetic: Arithmetic,
     private val quantities: Quantities,
     private val math: RealMath,
+    /** Not needed if the results of the [math] have no errors. */
+    private val jumps: Jumps? = null,
 ) {
     private val functions: Map<MathFunction, (List<Measure>) -> Measure> = context(math) {
         mapOf(
@@ -88,15 +90,17 @@ internal class Functions(
 
     /** The value of a [call]. An angle has the unit that the call asks for. */
     fun call(call: Call, arguments: List<Measure>): Measure {
-        val first = arguments.first()
-        val comparable = arguments.map { if (it === first) it else it.turnedLike(first) }
-        val result = functions.getValue(call.function)(comparable)
+        val sure = jumps?.let { context(math) { it.sure(call, arguments, ::comparable) } } ?: comparable(arguments)
+        val result = functions.getValue(call.function)(sure)
         return if (call.function.signature == Signature.ToAngle) {
             Measure(result.value, result.dimension, Target.Unit(UnitExpression(listOf(call.angle ?: usualAngle))))
         } else {
             result
         }
     }
+
+    private fun comparable(arguments: List<Measure>): List<Measure> =
+        arguments.map { if (it === arguments.first()) it else it.turnedLike(arguments.first()) }
 
     /** The same amount in the unit of [first] if one of them counts turns and the other angles. */
     private fun Measure.turnedLike(first: Measure): Measure {
@@ -106,12 +110,7 @@ internal class Functions(
 
     /** Applies [function] to the number that comes before the unit, so 5 ft 7 in rounds to whole feet. */
     private fun inUnit(argument: Measure, function: (Scalar) -> Scalar): Measure {
-        val unit = argument.unit
-        val size = when {
-            unit != null -> quantities.factorOf(unit)
-            argument.source == Target.Percent -> Fraction.of(1, 100)
-            else -> Fraction.One
-        }
+        val size = quantities.sizeOf(argument)
         val number = (argument.value - argument.zero) / size
         return argument.withValue(function(number) * size + argument.zero)
     }
@@ -168,7 +167,7 @@ internal class Functions(
 }
 
 /** The same kind of amount with another value. The calendar does not know how long it is. */
-private fun Measure.withValue(value: Scalar): Measure = Measure(value, dimension, source, zero)
+internal fun Measure.withValue(value: Scalar): Measure = Measure(value, dimension, source, zero)
 
 private fun mean(arguments: List<Measure>): Scalar =
     arguments.map { it.value }.reduce(Scalar::plus) / Fraction.of(arguments.size)

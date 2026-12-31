@@ -40,6 +40,7 @@ internal class AnswerText(
     private val unitsIn: (String) -> List<UnitExpression>?,
     /** The numbers of the same answers with many digits. */
     longNumbers: LongNumbers,
+    private val exactAnswers: ExactAnswers,
 ) {
     private val longCopies = LongCopies(longNumbers, locale.decimalSeparator)
     private val numbers = NumberText(locale)
@@ -71,6 +72,8 @@ internal class AnswerText(
             key,
             plain = PlainAnswer.of(number.plain, unit),
             long = { longCopies.of(answer, number.value) },
+            isRounded = number.isRounded,
+            exact = exactAnswers.of(answer, number.value)?.let { ExactAnswer(it.text, unit) },
         )
 
     /** A [number] without groups. */
@@ -98,14 +101,15 @@ internal class AnswerText(
     private fun combined(answer: Answer.Combined): ShownAnswer {
         val sum = combinedText.write(answer)
         val units = keysOf(answer.parts.map { it.unit })
-        val only = answer.parts.singleOrNull()?.let { numbers.write(it.number, Precision.Quantity).value }
+        val only = answer.parts.singleOrNull()?.let { numbers.write(it.number, Precision.Quantity) }
         return ShownAnswer(
             Kind.Combined,
             sum.text,
             units = units,
             numbers = sum.numbers,
             plain = sum.plain,
-            long = only?.let { { longCopies.of(answer, it) } },
+            long = only?.let { { longCopies.of(answer, it.value) } },
+            isRounded = only?.isRounded == true,
         )
     }
 

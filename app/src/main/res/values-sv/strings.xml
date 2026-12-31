@@ -12,6 +12,7 @@
     <string name="copy_with_units">Tal med enheter</string>
     <string name="copy_formatted">Formaterat</string>
     <string name="copy_precise">Hög precision, siffror: %1$s</string>
+    <string name="exact_value">Exakt värde: %1$s</string>
     <string name="history">Historik</string>
     <string name="no_history">Här visas det du har räknat ut</string>
     <string name="back">Tillbaka</string>

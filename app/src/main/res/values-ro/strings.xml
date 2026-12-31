@@ -12,6 +12,7 @@
     <string name="copy_with_units">Număr cu unități</string>
     <string name="copy_formatted">Formatat</string>
     <string name="copy_precise">Precizie ridicată, cifre: %1$s</string>
+    <string name="exact_value">Valoare exactă: %1$s</string>
     <string name="history">Istoric</string>
     <string name="no_history">Aici vor apărea expresiile dvs.</string>
     <string name="back">Înapoi</string>

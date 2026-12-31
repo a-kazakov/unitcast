@@ -36,8 +36,8 @@ public class Length(
  * [powerOfPi], which is 0 for nearly all units.
  */
 public class Scale(
-    private val withoutPi: Fraction,
-    private val powerOfPi: Int,
+    public val withoutPi: Fraction,
+    public val powerOfPi: Int,
     /** Zero, unless the scale has its own zero, as a thermometer does. */
     public val shift: Fraction,
     /** Code of the currency that [factor] is a multiple of, or `null`. */

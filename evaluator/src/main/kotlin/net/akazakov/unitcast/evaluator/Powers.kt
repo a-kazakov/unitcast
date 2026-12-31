@@ -13,9 +13,6 @@ import kotlin.math.ln
 
 private val two = BigInteger.valueOf(2)
 
-/** A power with more bits than this is not exact. */
-private const val MAX_BITS = 20_000.0
-
 /** The limit of [BigDecimal.pow]. */
 private val maxExponent = BigInteger.valueOf(999_999_999)
 
@@ -36,10 +33,10 @@ internal fun power(base: Fraction, exponent: Fraction): Fraction = when {
     }
 }
 
-context(_: RealMath)
+context(math: RealMath)
 private fun wholePower(base: Fraction, exponent: BigInteger): Fraction {
-    val bits = maxOf(base.numerator.bitLength(), base.denominator.bitLength()).toLong()
-    val isShort = bits <= 1 || bits * abs(exponent.toDouble()) <= MAX_BITS
+    val bits = maxOf(base.numerator.abs().bitLength(), base.denominator.bitLength()).toLong()
+    val isShort = bits <= 1 || bits * abs(exponent.toDouble()) <= math.exactBits
     return when {
         base == Fraction.One || base.sign == 0 -> base
         exponent.bitLength() < Int.SIZE_BITS && isShort -> base.pow(exponent.toInt())

@@ -24,6 +24,7 @@ import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.exchanged
 import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
+import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.key
 import java.time.temporal.ChronoUnit
@@ -225,8 +226,10 @@ internal class UnderstoodQuery(
         val local = options.local.filterTo(HashSet()) { unitOf(it) != null }
         val wanted = AnswerRequest(options.answers + 1, favourites, units, now, here, request.locale.region, local)
         val long = LongNumbers(tree, request.rates, here)
-        val text =
-            AnswerText(request.locale, printer, language.answers, unitText, clearNames, request.rates, unitsIn, long)
+        val exact = ExactAnswers(tree, Conversion(request.rates))
+        val text = AnswerText(
+            request.locale, printer, language.answers, unitText, clearNames, request.rates, unitsIn, long, exact,
+        )
         return Converter(request.rates).answersTo(result, wanted).map { names.withLengths(text.show(it), unitsOf(it)) }
             .filterNot(::isQuery)
     }

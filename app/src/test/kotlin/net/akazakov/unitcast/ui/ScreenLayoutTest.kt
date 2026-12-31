@@ -268,7 +268,7 @@ class ScreenLayoutTest {
         assertEquals(options, screen.options.size)
         screen.assertKeysAreAboveTheKeyboard()
         val places = places()
-        listOf(crowded, ounces, francs, long, moment).forEach { result ->
+        listOf(crowded, ounces, francs, long, moment, rootForm).forEach { result ->
             screen.state = ScreenState(
                 result,
                 history = earlier,

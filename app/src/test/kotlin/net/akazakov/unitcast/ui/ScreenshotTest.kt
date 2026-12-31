@@ -54,6 +54,11 @@ class ScreenshotTest {
     @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
     fun empty_tablet() = capture("empty_tablet") { show(null, 380) }
 
+    /** The same number without rounding is below the main answer, in the same space. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun exact_form() = capture("exact_form") { show(rootForm, 340) }
+
     @Test fun duration() = capture("duration") { show(result("100 MB at 1 Mbps"), 260) }
 
     @Test fun error() = capture("error") {

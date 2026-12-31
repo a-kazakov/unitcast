@@ -15,6 +15,9 @@ private const val GUARD_DIGITS = 25
 /** The digits of a double that a logarithm starts from. */
 private const val DOUBLE_DIGITS = 14
 
+/** Enough for every power of up to 10,000 digits. */
+private const val EXACT_BITS = 40_000
+
 private val halfTurn = BigDecimal(180)
 private val two = BigDecimal(2)
 
@@ -27,6 +30,7 @@ internal class LongMath(private val digits: Int) : RealMath {
     override val pi: Fraction by lazy { Fraction.of(longPi) }
     override val e: Fraction by lazy { Fraction.of(fixed.decimal(fixed.exponential(fixed.one))) }
     override val rootDigits: Int = context.precision
+    override val exactBits: Int = EXACT_BITS
     override val powerDigits: Int = context.precision
     override val noise: Fraction = Fraction.of(BigDecimal.ONE.movePointLeft(digits - 2))
 

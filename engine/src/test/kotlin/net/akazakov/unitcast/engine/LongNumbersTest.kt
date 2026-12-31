@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.math.BigDecimal
+import java.math.BigInteger
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -82,6 +83,83 @@ class LongNumbersTest {
             "ln(1 + 1e-400) * 1e400 + 1" to "2",
             "(sqrt(1 + 1e-400) - 1) * 1e400 + 1" to "1.5",
         ).forEach { (query, number) -> assertEquals(number, precise(query)?.text, query) }
+    }
+
+    @Test
+    fun `a rounding error does not decide a jump`() {
+        val unsure = "log(16)/log(2)"
+        listOf(
+            "ceil($unsure)",
+            "ceil($unsure) * sqrt(2)",
+            "floor($unsure) * sqrt(2)",
+            "round($unsure + 1/2) * sqrt(2)",
+            "mod($unsure, 2) + sqrt(2)",
+            "sign($unsure - 4) + sqrt(2)",
+            "ceil(1000 * $unsure) / 7",
+        ).forEach { assertNull(precise(it), it) }
+        assertEquals("4", answer("floor($unsure)").text)
+        assertEquals("0", answer("mod($unsure, 2)").text)
+        // Here the exact value is known, or the number is far from the jump.
+        val four = precise("4 * sqrt(2)")!!.text
+        listOf(
+            "ceil(sqrt(2) * sqrt(8)) * sqrt(2)",
+            "floor(8/2) * sqrt(2)",
+            "round(8 * cos(60 deg)) * sqrt(2)",
+            "ceil(sqrt(10)) * sqrt(2)",
+            "round(4.2 m) / 1 m * sqrt(2)",
+            "round(3.5) * sqrt(2)",
+            "(4 + mod(sqrt(2) * sqrt(8), 2)) * sqrt(2)",
+            "floor(4 ft) / 1 ft * sqrt(2)",
+        ).forEach { assertEquals(four, precise(it)?.text, it) }
+    }
+
+    @Test
+    fun `neither does it at zero, and a number without rounding or a small one stays what it is`() {
+        mapOf(
+            "sign(sin(45 deg) - cos(45 deg))" to "0",
+            "floor(sin(45 deg) - cos(45 deg))" to "0",
+            "sign(log(16)/log(2) - 4)" to "0",
+            "sign(e^-50)" to "1",
+            "sign(-e^-100)" to "−1",
+            "sign(1 - cos(1e-10))" to "1",
+            "floor(cos(1e-10))" to "0",
+            "ceil(1 + 1e-100)" to "2",
+            "ceil(1 + 1e-400)" to "2",
+            "ceil((1 + 1e-20)^150)" to "2",
+            "ceil(sqrt(4) + 1e-100)" to "3",
+            "ceil((1e40)^(1e-20))" to "2",
+            "mod(720 deg, 1 turn)" to "0°",
+            "mod(400 deg, 1 turn)" to "40°",
+        ).forEach { (query, text) ->
+            assertEquals(text, answer(query).text, query)
+            assertNull(precise(query), query)
+        }
+        // The rate is the same in every calculation.
+        assertEquals(precise("20/3")!!.text, precise("floor(20 USD) / 3")?.text)
+    }
+
+    @Test
+    fun `a long terminating decimal is copied in full`() {
+        val two = BigInteger.TWO
+        val powers = listOf(
+            "2^10001" to two.pow(10001),
+            "2^16000" to two.pow(16000),
+            "3^10000 + 1" to 3.toBigInteger().pow(10000) + BigInteger.ONE,
+        )
+        powers.forEach { (query, number) ->
+            val copy = precise(query)!!
+            assertEquals(0, BigDecimal(number).compareTo(BigDecimal(copy.text)), query)
+            assertEquals(BigDecimal(number).stripTrailingZeros().precision(), copy.digits, query)
+        }
+        assertEquals(0, BigDecimal("1.1").pow(9000).compareTo(BigDecimal(precise("1.1^9000")!!.text)))
+        // This one has more than 10,000 digits.
+        assertEquals(100, precise("1.5^9999")!!.digits)
+    }
+
+    @Test
+    fun `a number without more digits has one way to copy, even for a screen reader`() {
+        listOf("2 + 2", "log(100)", "sin(30 deg)").forEach { assertFalse(answer(it).hasCopyWays, it) }
+        listOf("1/3", "sqrt(2)", "2^200", "5 m").forEach { assertTrue(answer(it).hasCopyWays, it) }
     }
 
     @Test
