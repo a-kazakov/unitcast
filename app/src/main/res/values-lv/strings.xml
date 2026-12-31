@@ -11,6 +11,7 @@
     <string name="copy_number">Tikai skaitlis</string>
     <string name="copy_with_units">Skaitlis ar mērvienībām</string>
     <string name="copy_formatted">Formatēts</string>
+    <string name="copy_precise">Augsta precizitāte, cipari: %1$s</string>
     <string name="history">Vēsture</string>
     <string name="no_history">Šeit būs redzami jūsu vaicājumi</string>
     <string name="back">Atpakaļ</string>

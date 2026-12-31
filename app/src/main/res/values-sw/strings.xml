@@ -11,6 +11,7 @@
     <string name="copy_number">Nambari pekee</string>
     <string name="copy_with_units">Nambari pamoja na vipimo</string>
     <string name="copy_formatted">Iliyoumbizwa</string>
+    <string name="copy_precise">Usahihi wa juu, tarakimu: %1$s</string>
     <string name="history">Historia</string>
     <string name="no_history">Maswali yako yataonekana hapa</string>
     <string name="back">Rudi nyuma</string>

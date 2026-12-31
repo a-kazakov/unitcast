@@ -11,9 +11,9 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 
 /**
- * Puts a menu below or above its anchor and not on it, if there is any room. The keyboard is a place too, though the
- * last one: the menu lies above it, in a window of this [height]. It begins [start] pixels after the anchor and stays
- * [margin] pixels away from the edges.
+ * Puts a menu below its anchor, so that the query and the answers before this one stay visible. The menu may lie on the
+ * keyboard, in a window of this [height]. It is above the anchor only if there is no room below. It begins [start]
+ * pixels after the anchor and stays [margin] pixels away from the edges.
  */
 internal class MenuPosition(private val height: Int, private val start: Int, private val margin: Int) :
     DropdownMenuPopupPositionProvider {
@@ -29,13 +29,14 @@ internal class MenuPosition(private val height: Int, private val start: Int, pri
     ): IntOffset {
         val isLtr = layoutDirection == LayoutDirection.Ltr
         val x = if (isLtr) anchorBounds.left + start else anchorBounds.right - start - popupContentSize.width
+        val bottom = maxOf(height, windowSize.height)
         val above = anchorBounds.top - popupContentSize.height
-        val isAbove = anchorBounds.bottom + popupContentSize.height > windowSize.height - margin && above >= margin
+        val isAbove = anchorBounds.bottom + popupContentSize.height > bottom - margin && above >= margin
         val y = if (isAbove) above else anchorBounds.bottom
         transformOrigin = TransformOrigin(if (isLtr) 0f else 1f, if (isAbove) 1f else 0f)
         return IntOffset(
             x.within(windowSize.width - popupContentSize.width),
-            y.within(maxOf(height, windowSize.height) - popupContentSize.height),
+            y.within(bottom - popupContentSize.height),
         )
     }
 

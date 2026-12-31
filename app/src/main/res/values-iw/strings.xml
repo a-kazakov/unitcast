@@ -11,6 +11,7 @@
     <string name="copy_number">המספר בלבד</string>
     <string name="copy_with_units">המספר עם היחידות</string>
     <string name="copy_formatted">מעוצב</string>
+    <string name="copy_precise">דיוק גבוה, ספרות: %1$s</string>
     <string name="history">היסטוריה</string>
     <string name="no_history">השאילתות שלך יופיעו כאן</string>
     <string name="back">חזרה</string>

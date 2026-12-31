@@ -110,7 +110,7 @@ private fun multipleOf(text: String, one: UnitDefinition): UnitDefinition {
     val count = text.toBigInteger()
     return UnitDefinition(
         one.unit.times(count),
-        Scale(one.scale.factor * Fraction.of(count, BigInteger.ONE), Fraction.Zero, one.scale.currency),
+        one.scale.times(Fraction.of(count, BigInteger.ONE)),
         one.traits.copy(days = null, months = null),
         // So many of them are written as such: a price for 3 months, and not one for 90 days.
         length = one.length?.let {

@@ -15,8 +15,10 @@ internal class Arithmetic(private val conversion: Conversion) {
      * The right operand of a sum of temperatures is a step: 20 °C + 5 °C is 25 °C, wherever the zero of the
      * scale is.
      */
+    context(_: RealMath)
     fun sum(left: Measure, right: Measure): Measure = combine(left, step(right, left))
 
+    context(_: RealMath)
     fun difference(left: Measure, right: Measure): Measure = combine(left, negate(step(right, left)))
 
     private fun step(right: Measure, left: Measure): Measure =
@@ -26,6 +28,7 @@ internal class Arithmetic(private val conversion: Conversion) {
     fun turned(operand: Measure, reference: Measure): Scalar =
         operand.value * conversion.turnFactor(operand.unit, reference.unit)
 
+    context(_: RealMath)
     private fun combine(left: Measure, step: Measure): Measure {
         if (left.isLogarithmic) fail(Reason.OutOfDomain)
         val isLeftSilent = left.source == null || left.source == Target.Percent
@@ -56,6 +59,7 @@ internal class Arithmetic(private val conversion: Conversion) {
         return result(factor(left) / factor(right), dimension, unitOfProduct(left, right, -1, dimension), span)
     }
 
+    context(_: RealMath)
     fun power(base: Measure, exponent: Scalar): Measure {
         requireOwnZero(base)
         val value = power(base.value, exponent)
@@ -65,6 +69,7 @@ internal class Arithmetic(private val conversion: Conversion) {
         return result(value, base.dimension.power(size), base.unit?.raisedTo(size))
     }
 
+    context(_: RealMath)
     fun rootOf(operand: Measure, degree: Int): Measure {
         requireOwnZero(operand)
         val exponent = Fraction.of(1, degree)
@@ -89,6 +94,7 @@ private val Measure.isPlain: Boolean get() = dimension.isNone && unit == null
 private val Measure.isLogarithmic: Boolean
     get() = unit?.factors.orEmpty().any { UnitData.definitionOf(it.unit).traits.isLogarithmic }
 
+context(_: RealMath)
 internal fun Measure.aboveAbsoluteZero(): Measure =
     if (UnitData.hasAbsoluteZero(dimension) && value.sign() < 0) fail(Reason.OutOfDomain) else this
 

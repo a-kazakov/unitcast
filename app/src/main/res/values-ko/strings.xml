@@ -11,6 +11,7 @@
     <string name="copy_number">숫자만</string>
     <string name="copy_with_units">단위 포함 숫자</string>
     <string name="copy_formatted">서식 적용</string>
+    <string name="copy_precise">높은 정밀도, 자릿수: %1$s</string>
     <string name="history">기록</string>
     <string name="no_history">입력한 계산이 여기에 표시됩니다</string>
     <string name="back">뒤로</string>

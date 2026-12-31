@@ -16,9 +16,11 @@ import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.toClipEntry
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import net.akazakov.unitcast.engine.AnswerCopy
 import net.akazakov.unitcast.engine.ShownAnswer
 
@@ -36,6 +38,11 @@ internal class CopyState(
     private var job: Job? = null
     val menu = MenuState()
     private var offered by mutableStateOf<ShownAnswer?>(null)
+    private var offer: Job? = null
+
+    /** What the menu offers. The number with many digits comes last, when it is ready. */
+    var ways by mutableStateOf(emptyList<AnswerCopy>())
+        private set
 
     fun isCopied(answer: ShownAnswer): Boolean = copied === answer
 
@@ -48,13 +55,34 @@ internal class CopyState(
 
     /** Without a choice, a long press does the same as a tap. */
     fun onLongClick(answer: ShownAnswer) {
-        val first = answer.copies.first()
-        if (answer.copies.size == 1) return copy(answer, first)
+        offer?.cancel()
+        val copies = answer.copies
+        if (copies.size > 1) {
+            open(answer, copies)
+        } else if (!answer.mayBePrecise) {
+            return copy(answer, copies.first())
+        }
+        offer = scope.launch {
+            val precise = withContext(Dispatchers.Default) { answer.preciseCopy() }
+            when {
+                precise == null -> if (copies.size == 1) copy(answer, copies.first())
+
+                copies.size == 1 -> open(answer, copies + precise)
+
+                // The user may have closed the menu in the meantime.
+                isOffered(answer) -> ways = copies + precise
+            }
+        }
+    }
+
+    private fun open(answer: ShownAnswer, ways: List<AnswerCopy>) {
         offered = answer
+        this.ways = ways
         menu.open()
     }
 
     fun copy(answer: ShownAnswer, copy: AnswerCopy) {
+        offer?.cancel()
         menu.close()
         haptics.performHapticFeedback(HapticFeedbackType.Confirm)
         onCopy(answer)

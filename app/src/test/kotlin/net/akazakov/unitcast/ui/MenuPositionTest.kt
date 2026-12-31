@@ -16,14 +16,16 @@ class MenuPositionTest {
             .calculatePosition(IntRect(12, top, 388, top + 100), visible, direction, menu)
 
     @Test
-    fun `a menu is below its answer, or above it if the keyboard is in the way`() {
+    fun `a menu is below its answer, also on the keyboard`() {
         assertEquals(IntOffset(24, 300), place(top = 200, IntSize(150, 292)))
-        assertEquals(IntOffset(24, 108), place(top = 400, IntSize(150, 292)))
+        assertEquals(IntOffset(24, 500), place(top = 400, IntSize(150, 292)))
+        assertEquals(IntOffset(24, 500), place(top = 400, IntSize(150, 392)))
     }
 
     @Test
-    fun `a menu does not cover its answer, but the keyboard`() {
-        assertEquals(IntOffset(24, 300), place(top = 200, IntSize(150, 293)))
+    fun `a menu is above its answer if there is no room below`() {
+        assertEquals(IntOffset(24, 8), place(top = 401, IntSize(150, 393)))
+        assertEquals(IntOffset(24, 499), place(top = 400, IntSize(150, 393)))
     }
 
     @Test

@@ -11,6 +11,7 @@
     <string name="copy_number">Bare tallet</string>
     <string name="copy_with_units">Tall med enheter</string>
     <string name="copy_formatted">Formatert</string>
+    <string name="copy_precise">Høy presisjon, sifre: %1$s</string>
     <string name="history">Historikk</string>
     <string name="no_history">Her vises det du har skrevet inn</string>
     <string name="back">Tilbake</string>

@@ -144,7 +144,7 @@ class FunctionsTest {
         val root: Node = call(MathFunction.SquareRoot, two)
 
         assertSame(number("0.5"), call(MathFunction.SquareRoot, number("0.25")))
-        assertEquals("1.41421356237309504880168872420", root(decimal("2"), 2).let { floorOf(it, 29) })
+        assertEquals("1.41421356237309504880168872420", floorOf(context(MachineMath) { root(decimal("2"), 2) }, 29))
         assertSame(number("4"), number("8") power (two / number("3")))
         assertEquals("1.00000000000000000000", floorOf(real(root * root / two) + decimal("1e-30"), 20))
     }

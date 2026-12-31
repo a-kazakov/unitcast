@@ -23,7 +23,6 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import net.akazakov.unitcast.parser.core.tree.Timestamp
 import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.ExchangeRates
-import net.akazakov.unitcast.units.Pi
 import net.akazakov.unitcast.units.dimension
 import java.math.BigDecimal
 import java.math.BigInteger
@@ -33,29 +32,37 @@ import kotlin.math.abs
 /**
  * Finds out how much a tree is, with exact fractions. Money is converted with the [rates][ExchangeRates], days begin
  * where the user is. It decides nothing about how to show the result.
+ *
+ * Numbers that are no fractions have the digits that a screen needs, or about as many as `digits` says. Each step may
+ * lose some of them, so only two evaluations with different numbers of digits show which ones are right.
  */
-public class Evaluator(rates: ExchangeRates, here: NamedZone) {
-    private val conversion = Conversion(rates)
+public class Evaluator(rates: ExchangeRates, here: NamedZone, digits: Int? = null) {
+    private val math: RealMath = if (digits == null) MachineMath else LongMath(digits)
+
+    /** The sizes of units with the same number pi. */
+    public val conversion: Conversion = Conversion(rates, math.pi)
     private val quantities = Quantities(conversion)
     private val arithmetic = Arithmetic(conversion)
-    private val functions = Functions(arithmetic, quantities)
+    private val functions = Functions(arithmetic, quantities, math)
     private val moments = Moments(here)
 
     public fun evaluate(tree: Node): Evaluation = try {
-        Evaluation.Success(resultOf(tree, valueOf(tree)))
+        context(math) { Evaluation.Success(resultOf(tree, valueOf(tree))) }
     } catch (exception: EvaluationException) {
         Evaluation.Failure(exception.error)
     }
 
     /** How this duration moves a date, or `null` if only its length matters. */
     internal fun spanOf(duration: Node): CalendarSpan? = try {
-        (valueOf(duration) as? Measure)?.span
+        context(math) { (valueOf(duration) as? Measure)?.span }
     } catch (_: EvaluationException) {
         null
     }
 
+    context(_: RealMath)
     private fun valueOf(node: Node): Value = locating(node) { calculate(node) }
 
+    context(_: RealMath)
     private fun calculate(node: Node): Value = when (node) {
         is NumberLiteral -> plain(literal(node.value))
         is ConstantValue -> plain(node.constant.value())
@@ -65,12 +72,13 @@ public class Evaluator(rates: ExchangeRates, here: NamedZone) {
         is Factorial -> plain(factorial(numberOf(node.operand), node.step).toFraction())
         is Binary -> binary(node)
         is PerUnit -> arithmetic.product(amountIn(node.value), quantities.quantity(Scalar.One, node.unit))
-        is Call -> functions.call(node, node.arguments.map(::amountIn))
+        is Call -> functions.call(node, node.arguments.map { amountIn(it) })
         is Convert if node.isNumber -> numberIn(node)
         is Convert -> convert(valueOf(node.value), node.target)
         is DateValue, is Moment, is Timestamp, is TimeOfDay -> momentOf(node)
     }
 
+    context(_: RealMath)
     private fun momentOf(node: Node): PointValue = when (node) {
         is DateValue -> moments.startOf(node.date)
         is Moment -> PointValue(node.dateTime.atZone(node.zone.id), node.zone, isDay = false)
@@ -78,17 +86,21 @@ public class Evaluator(rates: ExchangeRates, here: NamedZone) {
         else -> error("$node is not a moment. The parser gives every other time of day a date.")
     }
 
+    context(_: RealMath)
     private fun amountIn(node: Node): Measure = valueOf(node) as Measure
 
     /** An ordinary number: nobody counts to infinity. */
+    context(_: RealMath)
     private fun numberOf(node: Node): Fraction = amountIn(node).value.real()
 
     /** The number before the unit of the target. */
+    context(_: RealMath)
     private fun numberIn(node: Convert): Measure {
         val amount = convert(valueOf(node.value), node.target) as Measure
         return plain(amount.value / quantities.factorOf(checkNotNull(amount.unit)))
     }
 
+    context(_: RealMath)
     private fun convert(value: Value, target: Target): Value = when (value) {
         is Measure -> quantities.convert(value, target)
 
@@ -98,6 +110,7 @@ public class Evaluator(rates: ExchangeRates, here: NamedZone) {
         is PointValue -> value
     }
 
+    context(_: RealMath)
     private fun binary(node: Binary): Value {
         val left = node.left
         val right = node.right
@@ -108,6 +121,7 @@ public class Evaluator(rates: ExchangeRates, here: NamedZone) {
         }
     }
 
+    context(_: RealMath)
     private fun move(point: PointValue, operator: Operator, other: Value): Value = when (other) {
         is PointValue -> moments.difference(point, other)
 
@@ -118,6 +132,7 @@ public class Evaluator(rates: ExchangeRates, here: NamedZone) {
     }
 }
 
+context(_: RealMath)
 private fun Arithmetic.apply(operator: Operator, left: Measure, right: Measure): Measure = when (operator) {
     Operator.Add -> sum(left, right)
     Operator.Subtract -> difference(left, right)
@@ -126,6 +141,7 @@ private fun Arithmetic.apply(operator: Operator, left: Measure, right: Measure):
     Operator.Power -> power(left, right.value)
 }
 
+context(_: RealMath)
 private fun resultOf(tree: Node, value: Value): Result {
     val target = (tree as? Convert)?.target
     return when (value) {
@@ -145,6 +161,7 @@ private fun Node.writtenFormOf(point: PointValue): Target? = when (this) {
     else -> null
 }
 
+context(_: RealMath)
 private fun amountOf(measure: Measure, target: Target?, tree: Node): Amount = locating(tree) {
     // The root of a length may be a step on the way, but as a result it is nothing.
     if (measure.dimension.exponents.values.any { it.denominator != BigInteger.ONE }) fail(Reason.OutOfDomain)
@@ -160,10 +177,11 @@ private fun <T> locating(node: Node, operation: () -> T): T = try {
     throw EvaluationException(EvaluationError(exception.reason, node.span), exception)
 }
 
+context(math: RealMath)
 private fun Constant.value(): Scalar = when (this) {
-    Constant.Pi -> Pi.toScalar()
-    Constant.Tau -> (Pi * Fraction.of(2)).toScalar()
-    Constant.E -> EulersNumber.toScalar()
+    Constant.Pi -> math.pi.toScalar()
+    Constant.Tau -> (math.pi * Fraction.of(2)).toScalar()
+    Constant.E -> math.e.toScalar()
     Constant.Phi -> ((Fraction.One + root(Fraction.of(5), 2)) / Fraction.of(2)).toScalar()
     Constant.ImaginaryUnit -> Scalar.ImaginaryUnit
     Constant.Infinity -> Scalar.Infinite.Positive

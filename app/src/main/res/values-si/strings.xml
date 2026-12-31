@@ -11,6 +11,7 @@
     <string name="copy_number">අංකය පමණක්</string>
     <string name="copy_with_units">ඒකක සමඟ අංකය</string>
     <string name="copy_formatted">හැඩතල ගැන්වූ</string>
+    <string name="copy_precise">ඉහළ නිරවද්‍යතාව, ඉලක්කම්: %1$s</string>
     <string name="history">ඉතිහාසය</string>
     <string name="no_history">ඔබේ ගණනය කිරීම් මෙහි පෙන්වයි</string>
     <string name="back">ආපසු</string>

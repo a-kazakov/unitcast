@@ -11,6 +11,7 @@
     <string name="copy_number">เฉพาะตัวเลข</string>
     <string name="copy_with_units">ตัวเลขพร้อมหน่วย</string>
     <string name="copy_formatted">จัดรูปแบบแล้ว</string>
+    <string name="copy_precise">ความแม่นยำสูง จำนวนหลัก: %1$s</string>
     <string name="history">ประวัติ</string>
     <string name="no_history">คำค้นของคุณจะแสดงที่นี่</string>
     <string name="back">กลับ</string>

@@ -11,6 +11,7 @@
     <string name="copy_number">仅数字</string>
     <string name="copy_with_units">数字和单位</string>
     <string name="copy_formatted">带格式</string>
+    <string name="copy_precise">高精度，位数：%1$s</string>
     <string name="history">历史记录</string>
     <string name="no_history">您的查询会显示在这里</string>
     <string name="back">返回</string>

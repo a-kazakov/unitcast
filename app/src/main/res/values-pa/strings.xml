@@ -11,6 +11,7 @@
     <string name="copy_number">ਸਿਰਫ਼ ਸੰਖਿਆ</string>
     <string name="copy_with_units">ਇਕਾਈ ਸਮੇਤ ਸੰਖਿਆ</string>
     <string name="copy_formatted">ਫਾਰਮੈਟ ਕੀਤਾ</string>
+    <string name="copy_precise">ਉੱਚ ਸ਼ੁੱਧਤਾ, ਅੰਕ: %1$s</string>
     <string name="history">ਇਤਿਹਾਸ</string>
     <string name="no_history">ਤੁਹਾਡੇ ਹਿਸਾਬ ਇੱਥੇ ਦਿਸਣਗੇ</string>
     <string name="back">ਪਿੱਛੇ</string>

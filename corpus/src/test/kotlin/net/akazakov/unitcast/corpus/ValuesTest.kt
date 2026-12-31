@@ -6,7 +6,7 @@ import net.akazakov.unitcast.evaluator.EvaluationError
 import net.akazakov.unitcast.evaluator.PointInTime
 import net.akazakov.unitcast.evaluator.Result
 import net.akazakov.unitcast.evaluator.Scalar
-import net.akazakov.unitcast.evaluator.modulus
+import net.akazakov.unitcast.evaluator.polarForm
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.units.absolute
@@ -46,7 +46,7 @@ internal fun isClose(expected: Fraction, actual: Fraction): Boolean =
 /** Both parts have to be right in relation to the size of the number. */
 internal fun isClose(expected: Scalar, actual: Scalar): Boolean =
     if (expected is Scalar.Finite && actual is Scalar.Finite) {
-        val limit = expected.modulus() * tolerance
+        val limit = expected.polarForm().size * tolerance
         (expected.real - actual.real).absolute() <= limit && (expected.imaginary - actual.imaginary).absolute() <= limit
     } else {
         expected == actual

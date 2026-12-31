@@ -11,6 +11,7 @@
     <string name="copy_number">फक्त संख्या</string>
     <string name="copy_with_units">एककासह संख्या</string>
     <string name="copy_formatted">फॉरमॅट केलेले</string>
+    <string name="copy_precise">उच्च अचूकता, अंक: %1$s</string>
     <string name="history">इतिहास</string>
     <string name="no_history">तुमचे हिशोब इथे दिसतील</string>
     <string name="back">मागे</string>

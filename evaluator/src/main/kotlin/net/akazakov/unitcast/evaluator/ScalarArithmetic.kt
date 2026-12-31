@@ -19,7 +19,7 @@ internal operator fun Scalar.minus(other: Fraction): Scalar = this + -other
 
 internal operator fun Scalar.unaryMinus(): Scalar = when (this) {
     is Finite -> Finite(-real, -imaginary)
-    is Infinite -> infinity(-sign())
+    is Infinite -> infinity(-sign)
 }
 
 internal operator fun Scalar.times(other: Scalar): Scalar = when {
@@ -50,5 +50,12 @@ internal operator fun Scalar.div(other: Fraction): Scalar = this / other.toScala
 private fun infiniteProduct(left: Scalar, right: Scalar): Scalar {
     val isComplex = listOf(left, right).any { it is Finite && !it.isReal }
     if (isComplex || left.isZero || right.isZero) fail(Reason.Undefined)
-    return infinity(left.sign() * right.sign())
+    return infinity(left.signOnLine * right.signOnLine)
 }
+
+/** The sign of a number that has no imaginary part. */
+private val Scalar.signOnLine: Int
+    get() = when (this) {
+        is Infinite -> sign
+        is Finite -> real.sign
+    }

@@ -31,14 +31,27 @@ public class Length(
     public val decidedBy: String,
 )
 
-/** The size of a unit. An amount x of it is (x + [shift]) × [factor] base units. */
+/**
+ * The size of a unit. An amount x of it is (x + [shift]) × [factor] base units. The factor is [withoutPi] × pi to the
+ * [powerOfPi], which is 0 for nearly all units.
+ */
 public class Scale(
-    public val factor: Fraction,
+    private val withoutPi: Fraction,
+    private val powerOfPi: Int,
     /** Zero, unless the scale has its own zero, like that of a thermometer. */
     public val shift: Fraction,
     /** Code of the currency that [factor] is a multiple of, or `null`. */
     public val currency: String?,
-)
+) {
+    /** With as many digits of pi as a screen needs. */
+    public val factor: Fraction = factorWith(Pi)
+
+    /** The scale of this many units, which has no zero of its own. */
+    internal fun times(count: Fraction): Scale = Scale(withoutPi * count, powerOfPi, Fraction.Zero, currency)
+
+    /** The factor for a [pi] with another number of digits. */
+    internal fun factorWith(pi: Fraction): Fraction = if (powerOfPi == 0) withoutPi else withoutPi * pi.pow(powerOfPi)
+}
 
 /** Properties of a unit beyond its size. */
 public data class Traits(
