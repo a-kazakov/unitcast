@@ -1,0 +1,93 @@
+# Galician names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*gram|gr
+*tonne|t,tonelada,toneladas
+*EUR-cent|cent,cents,céntimo,céntimos
+*IRR|rial,riais
+*metric-horsepower|cabalo de vapor,cabalos de vapor
+*minute|minuto,minutos
+*second|segundo,segundos
+>5 ESP|duro,duros
+quintal|one=quintal métrico;quintais métricos||
+>15 minute|cuarto de hora,cuartos de hora
+>0.75 hour|tres cuartos de hora
+>kilometer/hour|kph,kmh,km por hora,km/hora
+>centimeter^3|cc
+>revolution/minute|=rpm
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+&week:sem,day:d,hour:h,minute:min,second:s|joined
+short-ton|one=tonelada curta;toneladas curtas|tn|tn,tonelada estadounidense,toneladas estadounidenses,tonelada americana,toneladas americanas
+long-ton|one=tonelada longa;toneladas longas||tonelada británica,toneladas británicas
+imperial-pint|one=pinta imperial;pintas imperiais|imp pt|imp pt
+quart|one=cuarto de galón;cuartos de galón|qt|qt
+cup|one=cunca;cuncas|one=cunca;cuncas|taza,tazas
+teaspoon|one=culleriña;culleriñas||culleradiña,culleradiñas,culleriña de café,cullña.,cullñs.
+fortnight|one=quincena;quincenas||
+light-speed|one=velocidade da luz;velocidades da luz|c|
+dyne|one=dina;dinas|dyn|
+poundal|one=poundal;poundals|pdl|
+arcminute|one=minuto de arco;minutos de arco|arcmin|
+arcsecond|one=segundo de arco;segundos de arco|arcsec|
+metric-horsepower|one=cabalo de vapor;cabalos de vapor|CV|!CV,cv,cabalo,cabalos
+horsepower|one=cabalo de potencia;cabalos de potencia|hp|hp
+watt-hour|one=watt hora;watts hora|Wh|+watt-hora,+watts-hora,+vatio-hora,+vatios-hora
+ampere-hour|one=ampere hora;amperes hora|Ah|+ampere-hora,+amperes-hora
+person|one=persoa;persoas||
+user|one=usuario;usuarios||usuaria,usuarias
+piece|one=peza;pezas||
+token|one=token;tokens||
+decibel|one=decibel;decibeis|dB|decibelio,decibelios
+EUR-cent|one=céntimo de euro;céntimos de euro||céntimo,céntimos,cent,cents
+US-cent|one=centavo de dólar;centavos de dólar|¢|centavo,centavos,céntimo de dólar,céntimos de dólar,cent,cents
+penny|one=penique;peniques||
+kopeck|one=copeque;copeques||
+turn|one=volta;voltas||
+beat|one=latexo;latexos||pulsación,pulsacións
+millennium|one=milenio;milenios||
+angstrom|one=ángstrom;ángstroms|Å|
+league|one=legua;leguas||
+cubit|one=cóbado;cóbados||
+span|one=palmo;palmos||
+hand|one=man;mans||
+torr|one=torr;torrs|Torr|
+gradian|one=grao centesimal;graos centesimais|gon|
+curie|one=curie;curies|Ci|
+roentgen|one=roentgen;roentgens|R|
+ton-of-tnt|one=tonelada de TNT;toneladas de TNT|t TNT|
+ton-of-oil|one=tonelada equivalente de petróleo;toneladas equivalentes de petróleo|tep|tep
+diopter|one=dioptría;dioptrías|dpt|
++kilogram|quilo,quilos,kilo,kilos,kgs
++gram|gr,grs
++meter|mt,mts
++gallon|galón,galóns
++fluid-ounce|onza fluída,onzas fluídas
++nautical-mile|milla mariña,millas mariñas
++hour|hs,hrs
++minute|mins
++second|seg,segs
++week|sem
++watt|vatio,vatios
++volt|voltio,voltios
++ampere|amperio,amperios
++celsius|grao centígrado,graos centígrados,centígrado,centígrados,Celsius,graos C,grao C,grao,graos
++fahrenheit|Fahrenheit,graos F,grao F,grao,graos
++oil-barrel|barril de petróleo,barrís de petróleo
++tablespoon|culler sopeira,culleres sopeiras,cullerada sopeira,culleradas sopeiras,culler de sopa,culleres de sopa
++megabyte|mega,megas
++gigabyte|giga,gigas
+=USD||dólar americano,dólares americanos
+=GBP||libra británica,libras británicas,libra inglesa,libras inglesas
+=ILS||shekel,shekels,shequel,shequeis
+=BTC||bitcoin,bitcoins
++liter-per-100-km|l aos 100 km,litros aos 100 km,litros aos 100,l aos 100,litros cada 100 km,l cada 100 km,l por 100 km,litros por 100 km
+decade|one=década;décadas|one=década;décadas|
++foot|pe
++teaspoon|culler de té,culleres de té
+>mile/hour|=mph
+>mile/gallon|=mpg
+%average|media
+%julian|ano xuliano
+%twelfth|unha doceava parte de 365 días

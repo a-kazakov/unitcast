@@ -1,5 +1,5 @@
 # The French words. The header of ../common/words.txt explains the lines.
-silent: combien de, combien, combien font, combien fait, c'est, convertir, le, les, la, avec une, avec un, avec, combien d'
+silent: combien de, combien, combien font, combien fait, c'est, convertir, le, les, la, avec une, avec un, avec, combien d', font, fait
 # --- words of rules
 per: par, au, à la, à l', le, la, l'
 per-after: -

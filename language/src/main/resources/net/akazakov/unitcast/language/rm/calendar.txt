@@ -1,0 +1,63 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: CH , _ day 24
+latin: yes
+plural one: n = 1
+month 1: da schaner, schaner, schan., schan
+month 2: da favrer, favrer, favr., favr
+month 3: da mars, mars
+month 4: d’avrigl, avrigl, avr., avr
+month 5: da matg, matg
+month 6: da zercladur, zercladur, zercl., zercl
+month 7: da fanadur, fanadur, fan., fan
+month 8: d’avust, avust
+month 9: da settember, settember, sett., sett
+month 10: d’october, october, oct., oct
+month 11: da november, november, nov., nov
+month 12: da december, december, dec., dec
+weekday 1: glindesdi, gli
+last-weekday 1: l’ultim glindesdi
+this-weekday 1: quest glindesdi
+next-weekday 1: proxim glindesdi
+weekday 2: mardi, ma
+last-weekday 2: l’ultim mardi
+this-weekday 2: quest mardi
+next-weekday 2: proxim mardi
+weekday 3: mesemna, me
+last-weekday 3: l’ultima mesemna
+this-weekday 3: questa mesemna
+next-weekday 3: proxima mesemna
+weekday 4: gievgia, gie
+last-weekday 4: l’ultima gievgia
+this-weekday 4: questa gievgia
+next-weekday 4: proxima gievgia
+weekday 5: venderdi, ve
+last-weekday 5: l’ultim venderdi
+this-weekday 5: quest venderdi
+next-weekday 5: proxim venderdi
+weekday 6: sonda, so
+last-weekday 6: l’ultima sonda
+this-weekday 6: questa sonda
+next-weekday 6: proxima sonda
+weekday 7: dumengia, du
+last-weekday 7: l’ultima dumengia
+this-weekday 7: questa dumengia
+next-weekday 7: proxima dumengia
+from-today 0: oz
+from-today 1: damaun
+from-today 2: puschmaun
+from-today -1: ier
+from-today -2: stersas
+before-noon: AM
+after-noon: PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: one=en {0} onn;en {0} onns
+ahead day: one=en {0} di;en {0} dis
+ahead hour: one=en {0} ura;en {0} uras
+ahead minute: one=en {0} minuta;en {0} minutas
+ahead second: one=en {0} secunda;en {0} secundas
+passed year: one=avant {0} onn;avant {0} onns
+passed day: one=avant {0} di;avant {0} dis
+passed hour: one=avant {0} ura;avant {0} uras
+passed minute: one=avant {0} minuta;avant {0} minutas
+passed second: one=avant {0} secunda;avant {0} secundas

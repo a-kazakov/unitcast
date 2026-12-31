@@ -1,0 +1,314 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|eksa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekto|
+^deca|deka|
+^deci|desi|
+^centi|senti|
+^milli|milli|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|yokto|
+^kibi|Ki|
+^mebi|Mi|
+^gibi|Gi|
+^tebi|Ti|
+^pebi|Pi|
+^exbi|Ei|
+meter|meter||
+mile|myl|myl|
+yard|jaart|jt.|jt.
+foot|voet|vt.|vt.
+inch|duim|duim|
+furlong|one=furlong;furlongs|fur.|fur.
+fathom|vaam|vaam|
+nautical-mile|seemyl|sm.|sm.
+light-year|one=ligjaar;ligjare|lj.|lj.
+astronomical-unit|one=astronomiese eenheid;astronomiese eenhede|AE|AE
+parsec|parsek||
+chain|chain|chain|
+rod|rod|rod|
+gram|gram||
+ounce|one=ons;onse|oz.|oz.
+pound|pond|lb.|lb.
+stone|stone|st|st
+tonne|metrieke ton|t.|t.
+short-ton|VSA-ton|VSA-t.|VSA-t.
+troy-ounce|ons troois|oz. ts.|oz. ts.,oz. troois
+carat|karaat|kar.|kar.
+grain|korrelgewig|korrelgewig|
+slug|slug|slug|
+solar-mass|one=sonmassa;sonmassas||
+liter|liter|l|l
+cup|one=koppie;koppies|kp.|kp.
+gallon|gelling|gell.|gell.
+imperial-gallon|one=Br. gelling;Britse gelling|Br. gell.|Br. gell.
+fluid-ounce|vloeistofons|vl.oz.|vl.oz.
+pint|one=pint;pinte|pt.|pt.
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|one=kwartgelling;kwartgellings|kw.gell.|kw.gell.
+tablespoon|one=eetlepel;eetlepels|e.|e.
+teaspoon|one=teelepel;teelepels|tl.|tl.
+bushel|skepel|skepel|
+oil-barrel|one=vat;vate|one=vat;vate|
+acre-foot|acre-voet|acre-vt.|acre-vt.
+acre|acre|acre|
+hectare|hektaar||
+dunam|donum|donum|
+second|one=sekonde;sekondes|s.|s.
+minute|one=minuut;minute|min.|min.
+hour|uur|u.|u.
+day|one=dag;dae|one=dag;dae|
+week|one=week;weke|w.|w.
+fortnight|alone=fortnight;fw|fw|
+month|one=maand;maande|md.|md.
+year|jaar|j.|j.
+decade|one=dekade;dekades|dek.|dek.
+century|one=eeu;eeue|e.|e.
+celsius|one=graad Celsius;grade Celsius||
+fahrenheit|one=graad Fahrenheit;grade Fahrenheit||
+kelvin|kelvin||
+rankine|°R||
+knot|one=knoop;alone=knoop;knope|kn.|kn.
+light-speed|lig|lig|
+standard-gravity|swaartekrag|G|G
+newton|newton||
+pound-force|pondkrag|lb.-krag|lb.-krag
+kilogram-force|kilogramkrag||
+poundal|pdl||
+dyne|dyn||
+newton-meter|newtonmeter|Nm|Nm
+pound-foot|one=pondvoetkrag;alone=pondvoetkrag;pondvoet|lb.vt.-krag|lb.vt.-krag
+joule|joule||
+calorie|one=kalorie;kalorieë|kal.|kal.
+kilocalorie|one=kilokalorie;kilokalorieë|kkal.|kkal.
+electronvolt|elektronvolt||
+btu|one=Britse termiese eenheid;Britse termiese eenhede|BTE|BTE
+therm|one=VSA- termiese eenheid;VSA- termiese eenhede|VSA-term.|VSA-term.
+watt|watt||
+horsepower|perdekrag|pk.|pk.
+pascal|one=pascal;pascals||
+bar|bar||
+atmosphere|one=atmosfeer;atmosfere|atm.|atm.
+millimeter-mercury|millimeter kwik||
+inch-mercury|duim kwik|duim Hg|duim Hg
+byte|greep|greep|
+bit|bis|bis|
+hertz|hertz||
+revolution|one=omwenteling;alone=omwenteling;omwentelings|omw.|omw.
+radian|one=radiaal;radiale|rad.|rad.
+degree|one=graad;grade|gr.|gr.
+arcminute|one=boogminuut;boogminute|boogmin.|boogmin.
+arcsecond|one=boogsekonde;boogsekondes|boogsek.|boogsek.
+ampere|ampère||
+volt|volt||
+ohm|ohm||
+farad|alone=farads;farad||
+coulomb|coulomb||
+sievert|one=sievert;sieverts||
+gray|one=gray;grays||
+becquerel|one=becquerel;becquerels||
+lumen|lumen||
+candela|kandela||
+lux|lux||
+liter-per-100-km|liter per 100 kilometer|l/100 km|l/100 km
+kilowatt-hour-per-100-km|kilowattuur per 100 kilometer|kWh/100km|kWh/100km
+item|one=item;items|item|
+kilowatt-hour|kilowatt-uur|kWh|kWh
+hectopascal|hektopascal|hPa|hPa
+kilopascal|kilopascal|kPa|kPa
+megapascal|megapascal|MPa|MPa
+>kilometer^2|vierkante kilometer,km²
+>meter^2|vierkante meter,m²
+>centimeter^2|vierkante sentimeter,cm²
+>mile^2|vierkante myl,myl²
+>yard^2|vierkante jaart,jt.²,jaart²
+>foot^2|vierkante voet,vt.²
+>inch^2|vierkante duim,dm.²,duim²
+>kilometer^3|kubieke kilometer,km³
+>meter^3|kubieke meter,m³
+>centimeter^3|kubieke sentimeter,cm³
+>mile^3|kubieke myl,kubieke myle,myl³
+>yard^3|kubieke jaart,jt.³,jaart³
+>foot^3|kubieke voet,vt³,voet³
+>inch^3|kubieke duim,kubieke duime,dm³,duime³
+>kilometer/hour|kilometer per uur,=km/h,km/uur
+>meter/second|meter per sekonde,m/s.,meter/s.
+>mile/hour|myl per uur,=myl/h
+>meter/second^2|meter per vierkante sekonde,=m/s²
+>mile/gallon|myl per VSA-gelling,myl/VSA-gell.
+>mile/imperial-gallon|myl per Britse gelling,=myl/Br.g.,myl/Br. gelling
+>liter/kilometer|liter per kilometer,l/km,liter/km
+>pound-force/inch^2|pond per vierkante duim,=lb./vk.dm,lb./vk. duim
+=USD||VSA-dollar,dollar
+=EUR||euro
+=JPY||Japannese jen,jen
+=GBP||Britse pond,pond
+=CNY||Chinese joean,joean
+=CHF||Switserse frank,frank
+=AUD||Australiese dollar,dollar
+=CAD||Kanadese dollar,dollar
+=HKD||Hongkongse dollar,dollar
+=SGD||Singapoer-dollar,dollar
+=INR||Indiese roepee,roepee
+=KRW||Suid-Koreaanse won,won
+=SEK||Sweedse kroon,kroon
+=NZD||Nieu-Seelandse dollar,dollar
+=MXN||Meksikaanse peso,peso
+=NOK||Noorse kroon,kroon
+=TWD||Nuwe Taiwanese dollar,dollar
+=BRL||Brasilliaanse reaal,Brasillianse reaal,reaal
+=ZAR||Suid-Afrikaanse rand,rand
+=PLN||Poolse zloty,zloty
+=DKK||Deense kroon,kroon
+=IDR||Indonesiese roepia,roepia
+=TRY||Turkse lira,lira
+=THB||Thaise baht,baht
+=ILS||Israeliese nuwe sikkel,sikkel
+=HUF||Hongaarse florint,florint
+=CZK||Tsjeggiese kroon,kroon
+=CLP||Chileense peso,peso
+=PHP||Filippynse peso,peso
+=COP||Colombiaanse peso,peso
+=MYR||Maleisiese ringgit,ringgit
+=AED||Verenigde Arabiese Emirate-dirham,VAE-dirham,dirham
+=SAR||Saoedi-Arabiese riyal,riyal
+=RON||Roemeense leu,leu
+=PEN||Peruaanse sol,sol
+=BGN||Bulgaarse lev,lev
+=RUB||Russiese roebel,roebel
+=ARS||Argentynse peso,peso
+=BHD||Bahreinse dinar,dinar
+=PKR||Pakistanse roepee,roepee
+=NGN||Nigeriese naira,naira
+=BDT||Bangladesjiese taka,taka
+=XOF||Wes-Afrikaanse CFA-frank,frank
+=ETB||Etiopiese birr,birr
+=CDF||Kongolese frank,frank
+=EGP||Egiptiese pond,pond
+=VND||Viëtnamese dong,dong
+=IRR||Iranse rial,rial
+=TZS||Tanzaniese sjieling,sjieling
+=XAF||Sentraal Afrikaanse CFA-frank,frank
+=KES||Keniaanse sjieling,sjieling
+=MMK||Mianmese kyat,kyat
+=SDG||Soedannese pond,pond
+=UGX||Ugandese sjieling,sjieling
+=DZD||Algeriese dinar,dinar
+=IQD||Irakse dinar,dinar
+=AFN||Afgaanse afgani,afgani
+=MAD||Marokkaanse dirham,dirham
+=AOA||Angolese kwanza,kwanza
+=UZS||Oezbekiese som,som
+=UAH||Oekraïnse hriwna,hriwna
+=GHS||Ghanese cedi,cedi
+=MZN||Mosambiekse metical,metical
+=YER||Jemenitiese rial,rial
+=VES||Venezolaanse bolívar,bolívar
+=NPR||Nepalese roepee,roepee
+=MGA||Malgassiese ariary,ariary
+=KPW||Noord-Koreaanse won,won
+=SYP||Siriese pond,pond
+=LKR||Sri Lankaanse roepee,roepee
+=MWK||Malawiese kwacha,kwacha
+=ZMW||Zambiese kwacha,kwacha
+=KZT||Kazakse tenge,tenge
+=GTQ||Guatemalaanse kwetsal,kwetsal
+=ZWG||Zimbabwiese goud
+=KHR||Kambodjaanse riel,riel
+=JOD||Jordaniese dinar,dinar
+=GNF||Guinese frank,frank
+=RWF||Rwandese frank,frank
+=BIF||Burundiese frank,frank
+=SOS||Somaliese sjieling,sjieling
+=SSP||Suid-Soedanese pond,pond
+=BOB||Boliviaanse boliviano,boliviano
+=TND||Tunisiese dinar,dinar
+=HTG||Haïtiaanse gourde,gourde
+=CUP||Kubaanse peso,peso
+=DOP||Dominikaanse peso,peso
+=AZN||Azerbeidjaanse manat,manat
+=TJS||Tadjikse somoni,somoni
+=PGK||Papoea-Nieu-Guinese kina,kina
+=HNL||Hondurese lempira,lempira
+=BYN||Belarussiese roebel,roebel
+=SLE||Sierra Leoniese leone,leone
+=LAK||Laosiaanse kip,kip
+=PYG||Paraguaanse guarani,guarani
+=LYD||Libiese dinar,dinar
+=NIO||Nicaraguaanse córdoba,córdoba
+=RSD||Serwiese dinar,dinar
+=ERN||Eritrese nakfa,nakfa
+=KGS||Kirgisiese som,som
+=TMT||Turkmeense manat,manat
+=LRD||Liberiese dollar,dollar
+=LBP||Libanese pond,pond
+=CRC||Costa Ricaanse colón,colón
+=GEL||Georgiese lari,lari
+=PAB||Panamese balboa,balboa
+=MRU||Mauritaniese ouguiya,ouguiya
+=OMR||Omaanse rial,rial
+=BAM||Bosnies-Herzegowiniese omskakelbare marka,marka
+=MDL||Moldowiese leu,leu
+=UYU||Uruguaanse peso,peso
+=MNT||Mongoolse toegrik,toegrik
+=KWD||Koeweitse dinar,dinar
+=ALL||Albanese lek,lek
+=AMD||Armeense dram,dram
+=JMD||Jamaikaanse dollar,dollar
+=NAD||Namibiese dollar,dollar
+=QAR||Katarrese rial,Katarese rial,rial
+=GMD||Gambiese dalasi,dalasi
+=BWP||Botswana-pula,pula
+=LSL||Lesotho-loti,loti
+=MKD||Macedoniese denar,denar
+=TTD||Trinidad en Tobago-dollar,dollar
+=MUR||Mauritiaanse roepee,roepee
+=SZL||Swazilandse lilangeni,lilangeni
+=DJF||Djiboeti-frank,frank
+=FJD||Fidjiaanse dollar,dollar
+=KMF||Comoraanse frank,frank
+=BTN||Bhoetanese ngoeltroem,ngoeltroem
+=GYD||Guyanese dollar,dollar
+=SBD||Salomonseilandse dollar,dollar
+=SRD||Surinaamse dollar,dollar
+=MOP||Macaose pataca,pataca
+=XCD||Oos-Karibiese dollar,dollar
+=XPF||CFP-frank,frank
+=CVE||Kaap Verdiese escudo,escudo
+=BND||Broeneise dollar,dollar
+=BZD||Beliziese dollar,dollar
+=BSD||Bahamiaanse dollar,dollar
+=MVR||Malediviese rufia,rufia
+=ISK||Yslandse kroon,kroon
+=VUV||Vanuatuse vatu,vatu
+=BBD||Barbados-dollar,dollar
+=STN||São Tomé en Príncipe-dobra,dobra
+=WST||Samoaanse tala,tala
+=XCG||Karibiese gulde,gulde
+=AWG||Arubaanse floryn,floryn
+=TOP||Tongaanse pa’anga,pa’anga
+=SCR||Seychellese roepee,roepee
+=BMD||Bermuda-dollar,dollar
+=KYD||Cayman-eilandse dollar,dollar
+=GIP||Gibraltarese pond,pond
+=SHP||Sint Helena-pond,pond
+=FKP||Falkland-eilandse pond,pond
+=ANG||Nederlands-Antilliaanse gulde,gulde
+=CUC||Kubaanse omskakelbare peso,peso
+=HRK||Kroatiese kuna,kuna
+=ITL||Italiaanse lier,lier
+=LTL||Litause litas,litas
+=LVL||Lettiese lats,lats
+=VEF||Venezolaanse bolivar,bolivar
+=ZWD||Zimbabwiese dollar,dollar

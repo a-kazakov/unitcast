@@ -47,6 +47,8 @@ item|one=elemento;elementi||articolo,articoli
 token|token||
 decibel|decibel|dB|
 EUR-cent|one=centesimo di euro;centesimi di euro||eurocent
+CHF-cent|one=centesimo svizzero;centesimi svizzeri||rappen
++CHF-cent|centesimo,centesimi
 US-cent|one=centesimo di dollaro;centesimi di dollaro|¢|cent,cents,centesimo,centesimi
 penny|one=penny;pence||
 kopeck|one=copeco;copechi||

@@ -16,6 +16,8 @@ item|one=Objekt;Objekte||
 token|one=Token;Token||Tokens
 decibel|one=Dezibel;Dezibel|dB|
 EUR-cent|Eurocent|ct|ct,Cent,Cents
+CHF-cent|Rappen||Rp,Rp.
++CHF|Fr.
 US-cent|one=US-Cent;US-Cent|¢|Cent,Cents
 penny|one=Penny;Pence||
 kopeck|one=Kopeke;Kopeken||

@@ -1,0 +1,61 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: UZ , _ day 24
+latin: yes
+plural one: n = 1
+month 1: yanvar, Yanvar, yan, Yan
+month 2: fevral, Fevral, fev, Fev
+month 3: mart, Mart, mar, Mar
+month 4: aprel, Aprel, apr, Apr
+month 5: may, May
+month 6: iyun, Iyun, iyn, Iyn
+month 7: iyul, Iyul, iyl, Iyl
+month 8: avgust, Avgust, avg, Avg
+month 9: sentabr, Sentabr, sen, Sen
+month 10: oktabr, Oktabr, okt, Okt
+month 11: noyabr, Noyabr, noy, Noy
+month 12: dekabr, Dekabr, dek, Dek
+weekday 1: dushanba, Dush
+last-weekday 1: o‘tgan dushanba
+this-weekday 1: shu dushanba
+next-weekday 1: keyingi dushanba
+weekday 2: seshanba, Sesh
+last-weekday 2: o‘tgan seshanba
+this-weekday 2: shu seshanba
+next-weekday 2: keyingi seshanba
+weekday 3: chorshanba, Chor
+last-weekday 3: o‘tgan chorshanba
+this-weekday 3: shu chorshanba
+next-weekday 3: keyingi chorshanba
+weekday 4: payshanba, Pay
+last-weekday 4: o‘tgan payshanba
+this-weekday 4: shu payshanba
+next-weekday 4: keyingi payshanba
+weekday 5: juma, Jum
+last-weekday 5: o‘tgan juma
+this-weekday 5: shu juma
+next-weekday 5: keyingi juma
+weekday 6: shanba, Shan
+last-weekday 6: o‘tgan shanba
+this-weekday 6: shu shanba
+next-weekday 6: keyingi shanba
+weekday 7: yakshanba, Yak
+last-weekday 7: o‘tgan yakshanba
+this-weekday 7: shu yakshanba
+next-weekday 7: keyingi yakshanba
+from-today 0: bugun
+from-today 1: ertaga
+from-today -1: kecha
+before-noon: AM
+after-noon: TK, PM
+date: {day}-{month}, {year}
+time: {time} {half}
+ahead year: {0} yildan keyin
+ahead day: {0} kundan keyin
+ahead hour: {0} soatdan keyin
+ahead minute: {0} daqiqadan keyin
+ahead second: {0} soniyadan keyin
+passed year: {0} yil oldin
+passed day: {0} kun oldin
+passed hour: {0} soat oldin
+passed minute: {0} daqiqa oldin
+passed second: {0} soniya oldin

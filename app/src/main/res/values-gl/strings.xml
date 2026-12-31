@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">gl</string>
+
+    <string name="query">Consulta</string>
+    <string name="query_hint">Converter ou calcular</string>
+    <string name="clear">Borrar</string>
+    <string name="copy">Copiar</string>
+    <string name="copied">Copiouse</string>
+    <string name="copy_ways">Formas de copiar</string>
+    <string name="copy_number">Só o número</string>
+    <string name="copy_with_units">Número con unidades</string>
+    <string name="copy_formatted">Con formato</string>
+    <string name="copy_precise">Alta precisión, cifras: %1$s</string>
+    <string name="history">Historial</string>
+    <string name="no_history">Aquí aparecerán as túas consultas</string>
+    <string name="back">Atrás</string>
+    <string name="clear_history">Borrar</string>
+    <string name="history_cleared">Borrouse o historial</string>
+    <string name="undo">Desfacer</string>
+    <string name="use_again">Usar de novo</string>
+    <string name="rates_of">Cambio do\n%1$s</string>
+    <string name="unix_time">Hora Unix</string>
+
+    <string name="how_it_works">Escribe unha conversión ou un cálculo con palabras sinxelas.</string>
+    <string name="try_this">Por exemplo:</string>
+    <string-array name="examples">
+        <item>100 $</item>
+        <item>6 pés en cm</item>
+        <item>95 °F</item>
+        <item>20% de desconto en 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Londres</item>
+    </string-array>
+
+    <string name="unfinished">A consulta non está rematada</string>
+    <string name="unknown_word">Palabra descoñecida</string>
+    <string name="invalid_number">Non é un número nin unha data válida</string>
+    <string name="missing_operator">Aquí falta un signo de operación</string>
+    <string name="syntax">Isto non encaixa aquí</string>
+    <string name="incompatible_units">Estas unidades non se poden combinar</string>
+    <string name="too_complex">A consulta é demasiado longa</string>
+    <string name="undefined">Non definido</string>
+    <string name="out_of_domain">Non hai resultado para este valor</string>
+    <string name="too_large">O número é demasiado grande</string>
+    <string name="missing_rate">Non hai tipo de cambio para esta moeda</string>
+
+    <string name="settings">Configuración</string>
+    <string name="languages">Idiomas</string>
+    <string name="languages_explained">As consultas enténdense nestes idiomas. A súa orde só importa se nin a consulta nin o teu historial mostran que significa unha palabra.</string>
+    <string name="add_language">Engadir idioma</string>
+    <string name="search_language">Buscar</string>
+    <string name="no_such_language">Non existe ese idioma</string>
+    <string name="remove_language">Quitar %1$s</string>
+    <string name="move_up">Mover cara arriba</string>
+    <string name="move_down">Mover cara abaixo</string>
+    <string name="exchange_rates">Tipos de cambio</string>
+    <string name="update_rates">Actualizar os tipos de cambio</string>
+    <string name="rates_updated">Actualizáronse os tipos de cambio</string>
+    <string name="rates_unchanged">Os tipos de cambio non cambiaron</string>
+    <string name="rates_not_updated">Non se puideron actualizar os tipos de cambio</string>
+    <string name="version">Versión</string>
+
+    <string name="about">Acerca da aplicación</string>
+    <string name="source_code">Código fonte</string>
+    <string name="privacy_policy">Política de privacidade</string>
+    <string name="licences">Licenzas</string>
+    <string name="data_and_libraries">Datos e bibliotecas</string>
+    <string name="places">Lugares</string>
+    <string name="names_of_units">Nomes de unidades e datas</string>
+    <string name="libraries">Bibliotecas</string>
+</resources>

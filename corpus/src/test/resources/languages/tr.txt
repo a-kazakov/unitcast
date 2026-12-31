@@ -65,3 +65,6 @@ saat 9'dan 17'ye kadar | 17:00 − 9:00
 1:30 kaç dakika | 1 hour + 30 minutes → minutes
 1:30 dakikaya | 1 hour + 30 minutes → minutes
 saat 9-17 kaç saat | 17:00 − 9:00 → hours
+100 km 2 saatte | 100 kilometers ÷ 2 hours
+25 aralığa kaç gün kaldı | December 25, 2027 − December 30, 2026
+1 ocakta | January 1, 2027

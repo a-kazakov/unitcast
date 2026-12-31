@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: ZA , _ year 24
+latin: yes
+plural one: n = 1
+month 1: Januarie, Jan., Jan
+month 2: Februarie, Feb., Feb
+month 3: Maart, Mrt., Mrt
+month 4: April, Apr., Apr
+month 5: Mei
+month 6: Junie, Jun., Jun
+month 7: Julie, Jul., Jul
+month 8: Augustus, Aug., Aug
+month 9: September, Sep., Sep
+month 10: Oktober, Okt., Okt
+month 11: November, Nov., Nov
+month 12: Desember, Des., Des
+weekday 1: Maandag, Ma., Ma
+last-weekday 1: verlede Maandag
+this-weekday 1: hierdie Maandag
+next-weekday 1: volgende Maandag
+weekday 2: Dinsdag, Di., Di
+last-weekday 2: verlede Dinsdag
+this-weekday 2: hierdie Dinsdag
+next-weekday 2: volgende Dinsdag
+weekday 3: Woensdag, Wo., Wo
+last-weekday 3: verlede Woensdag
+this-weekday 3: hierdie Woensdag
+next-weekday 3: volgende Woensdag
+weekday 4: Donderdag, Do., Do
+last-weekday 4: verlede Donderdag
+this-weekday 4: hierdie Donderdag
+next-weekday 4: volgende Donderdag
+weekday 5: Vrydag, Vr., Vr
+last-weekday 5: verlede Vrydag
+this-weekday 5: hierdie Vrydag
+next-weekday 5: volgende Vrydag
+weekday 6: Saterdag, Sa., Sa
+last-weekday 6: verlede Saterdag
+this-weekday 6: hierdie Saterdag
+next-weekday 6: volgende Saterdag
+weekday 7: Sondag, So., So
+last-weekday 7: verlede Sondag
+this-weekday 7: hierdie Sondag
+next-weekday 7: volgende Sondag
+from-today 0: vandag
+from-today 1: môre
+from-today 2: oormôre
+from-today -1: gister
+from-today -2: eergister
+before-noon: vm., vm, AM
+after-noon: nm., PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: oor {0} jaar
+ahead day: one=oor {0} dag;oor {0} dae
+ahead hour: oor {0} uur
+ahead minute: one=oor {0} minuut;oor {0} minute
+ahead second: one=oor {0} sekonde;oor {0} sekondes
+passed year: {0} jaar gelede
+passed day: one={0} dag gelede;{0} dae gelede
+passed hour: {0} uur gelede
+passed minute: one={0} minuut gelede;{0} minute gelede
+passed second: one={0} sekonde gelede;{0} sekondes gelede
+number 0: nul
+number 1: een
+number 2: twee
+number 3: drie
+number 4: vier
+number 5: vyf
+number 6: ses
+number 7: sewe
+number 8: agt
+number 9: nege
+number 10: tien
+number 11: elf
+number 12: twaalf
+number 13: dertien
+number 14: veertien
+number 15: vyftien
+number 16: sestien
+number 17: sewentien
+number 18: agttien
+number 19: negentien
+number 20: twintig
+number 21: een-en-twintig
+number 22: twee-en-twintig
+number 23: drie-en-twintig
+number 24: vier-en-twintig
+number 25: vyf-en-twintig
+number 26: ses-en-twintig
+number 27: sewe-en-twintig
+number 28: agt-en-twintig
+number 29: nege-en-twintig
+number 30: dertig
+number 31: een-en-dertig
+number 32: twee-en-dertig
+number 33: drie-en-dertig
+number 34: vier-en-dertig
+number 35: vyf-en-dertig
+number 36: ses-en-dertig
+number 37: sewe-en-dertig
+number 38: agt-en-dertig
+number 39: nege-en-dertig
+number 40: veertig
+number 41: een-en-veertig
+number 42: twee-en-veertig
+number 43: drie-en-veertig
+number 44: vier-en-veertig
+number 45: vyf-en-veertig
+number 46: ses-en-veertig
+number 47: sewe-en-veertig
+number 48: agt-en-veertig
+number 49: nege-en-veertig
+number 50: vyftig
+number 51: een-en-vyftig
+number 52: twee-en-vyftig
+number 53: drie-en-vyftig
+number 54: vier-en-vyftig
+number 55: vyf-en-vyftig
+number 56: ses-en-vyftig
+number 57: sewe-en-vyftig
+number 58: agt-en-vyftig
+number 59: nege-en-vyftig
+number 60: sestig
+number 61: een-en-sestig
+number 62: twee-en-sestig
+number 63: drie-en-sestig
+number 64: vier-en-sestig
+number 65: vyf-en-sestig
+number 66: ses-en-sestig
+number 67: sewe-en-sestig
+number 68: agt-en-sestig
+number 69: nege-en-sestig
+number 70: sewentig
+number 71: een-en-sewentig
+number 72: twee-en-sewentig
+number 73: drie-en-sewentig
+number 74: vier-en-sewentig
+number 75: vyf-en-sewentig
+number 76: ses-en-sewentig
+number 77: sewe-en-sewentig
+number 78: agt-en-sewentig
+number 79: nege-en-sewentig
+number 80: tagtig
+number 81: een-en-tagtig
+number 82: twee-en-tagtig
+number 83: drie-en-tagtig
+number 84: vier-en-tagtig
+number 85: vyf-en-tagtig
+number 86: ses-en-tagtig
+number 87: sewe-en-tagtig
+number 88: agt-en-tagtig
+number 89: nege-en-tagtig
+number 90: negentig
+number 91: een-en-negentig
+number 92: twee-en-negentig
+number 93: drie-en-negentig
+number 94: vier-en-negentig
+number 95: vyf-en-negentig
+number 96: ses-en-negentig
+number 97: sewe-en-negentig
+number 98: agt-en-negentig
+number 99: nege-en-negentig
+number 100: honderd
+number 200: tweehonderd
+number 300: driehonderd
+number 400: vierhonderd
+number 500: vyfhonderd
+number 600: seshonderd
+number 700: sewehonderd
+number 800: agthonderd
+number 900: negehonderd

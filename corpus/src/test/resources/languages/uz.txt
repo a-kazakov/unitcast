@@ -1,0 +1,74 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 mil necha km | 5 miles → kilometers
+5 milni kilometrga aylantir | 5 miles → kilometers
+10 dyuym necha sm | 10 inches → centimeters
+180 sm necha fut | 180 centimeters → feet
+70 kilo necha funt | 70 kilograms → pounds
+180 funt necha kilogramm | 180 pounds → kilograms
+3 tonna necha kg | 3 metric tons → kilograms
+2,5 litr necha ml | 2,5 liters → milliliters
+6 sotix necha kvadrat metr | 6 square decameters → meters^2
+80 kv metr necha kv fut | 80 meters^2 → feet^2
+3 kub metr necha litr | 3 meters^3 → liters
+36,6 daraja necha farengeyt | 36,6 degrees Celsius → degrees Fahrenheit
+100 °F selsiyda | 100 degrees Fahrenheit → degrees Celsius
+-10 gradus necha farengeyt | −10 degrees Celsius → degrees Fahrenheit
+100 dollar necha so'm | 100 USD → UZS
+100 dollar so'mga | 100 USD → UZS
+20 dollarni so'mga aylantir | 20 USD → UZS
+50 yevro necha so‘m bo‘ladi | 50 EUR → UZS
+1000 rubl necha som | 1000 RUB → som (UZS)
+1,5 mln so'm necha dollar | 1 500 000 UZS → USD
+besh ming so'm necha rubl | 5000 UZS → RUB
+bir yuz ellik dollar necha so'm | 150 USD → UZS
+ikki yuz ming so'm | 200 000 UZS
+500 ning 20 foizi | 20% × 500
+100 000 so'mning 15%i | 15% × 100 000 UZS
+80 ming so'mdan 20% chegirma | 80 000 UZS − 20% × 80 000 UZS
+20% chegirma bilan 80 dollar | 80 USD − 20% × 80 USD
+200 dollar + 12% | 200 USD + 12% × 200 USD
+120 km/soat necha mil/soat | 120 kilometers/hour → miles/hour
+soatiga 60 km | 60 kilometers/hour
+kilosi 50 ming so'm | 50 000 UZS/kilogram
+soatiga 15 dollar * 8 soat | 15 USD/hour × 8 hours
+15 dollar/soat * 90 daqiqa | 15 USD/hour × 90 minutes
+240 km 60 km/soat tezlikda | 240 kilometers ÷ 60 kilometers/hour
+100 km ga 8 litr | 8 liters ÷ 100 kilometers
+150 ot kuchi necha kVt | 150 metric horsepower → kilowatts
+Toshkentda soat necha | December 30, 2026, 19:00 Berlin → Tashkent
+hozir Tokioda soat necha | December 30, 2026, 19:00 Berlin → Tokyo
+Nyu-Yorkda soat nechi bo'ldi | December 30, 2026, 19:00 Berlin → New York
+Tokio vaqti bilan 15:00 | December 31, 2026, 15:00 Tokyo
+Moskva vaqti bilan kechki soat 7 | December 30, 2026, 19:00 Moscow
+ertalab soat 9 | December 30, 2026, 9:00 Berlin
+kechqurun soat 8 | December 30, 2026, 20:00 Berlin
+soat 3 yarim | December 30, 2026, 3:30 Berlin
+ertaga soat 15:00 da | December 31, 2026, 15:00 Berlin
+15-yanvar 2026 | January 15, 2026
+2026-yil 15-yanvar | January 15, 2026
+15.01.2026 | January 15, 2026
+1-yanvardan 1-martgacha necha kun | March 1, 2027 − January 1, 2027 → days
+3 kundan keyin | December 30, 2026 + 3 days
+3 kun oldin | December 30, 2026 − 3 days
+ikki haftadan so'ng | December 30, 2026 + 2 weeks
+kelasi dushanba | January 4, 2027
+o'tgan juma | December 25, 2026
+yarim soat necha daqiqa | (1 ÷ 2) hours → minutes
+bir yarim soat | 1,5 hours
+2 soat 30 minut necha minut | 2 hours + 30 minutes → minutes
+25 plyus 17 | 25 + 17
+100 bo'lingan 4 | 100 ÷ 4
+16 ning kvadrat ildizi | sqrt(16)
+kvadrat ildiz 16 | sqrt(16)
+sinus 30 gradus | sin(30 degrees)
+5 ning kvadrati | 5^2
+9:00 dan 17:30 gacha | 17:30 − 9:00
+50 tiyin | 50 tiyin
+100 km 2 soatda | 100 kilometers ÷ 2 hours
+1:30 daqiqalarda | 1 hour + 30 minutes → minutes
+5 km 30 daqiqada | 5 kilometers ÷ 30 minutes
+80 dan 20% chegirma | 80 − 20% × 80
+20% chegirma 80 | 80 − 20% × 80
+80 ga 20% chegirma | 80 − 20% × 80
+9 dan 17 gacha | 17:00 − 9:00
+2 soat yarim daqiqaga | 2 hours + 0,5 hours → minutes

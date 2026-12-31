@@ -1,0 +1,208 @@
+# The Uzbek words (Latin script). The header of ../common/words.txt explains the lines.
+silent: hozir, qancha, qanchaga, qanchadir, nechta, nechchi, nechaga, necha bo'ladi, qancha bo'ladi, bo'ladi, buladi, bo'lar, edi, aylantir, aylantiring, aylantirish, konvertatsiya, konvertatsiya qil, o'tkaz, o'tkazish, hisobla, hisoblang, hisoblab ber, iltimos, menga, bor, qoldi, atrofida, taxminan, teng, tengdir, narxi, narx, _ni, _ning, _ga, _ka, _qa, _da, _dan, _i, _si, _dir, _lik, _ta, _gacha, _ini, _sini, ni, ning, ga, da, dan, gacha, -ni, -ning, -ga, -da, -dan, -gacha, -i, -si, boshlab, necha, orasida, orasidagi, qolgan, turadi, ichida qancha, ҳозир, қанча, қанчага, қанчадир, нечта, неччи, нечага, неча бўлади, қанча бўлади, бўлади, булади, бўлар, эди, айлантир, айлантиринг, айлантириш, конвертатсия, конвертатсия қил, ўтказ, ўтказиш, ҳисобла, ҳисобланг, ҳисоблаб бер, илтимос, менга, бор, қолди, атрофида, тахминан, тенг, тенгдир, нархи, нарх, _ни, _нинг, _га, _ка, _қа, _да, _дан, _и, _си, _дир, _лик, _та, _гача, _ини, _сини, ни, нинг, га, да, дан, гача, -ни, -нинг, -га, -да, -дан, -гача, -и, -си, бошлаб, неча, орасида, орасидаги, қолган, туради, ичида қанча
+# --- words of rules
+per: har, har bir, boshiga, ҳар, ҳар бир, бошига
+per-after: _iga, _siga, _i, _si, _ga, _da, boshiga, ga, -ga, _ига, _сига, _и, _си, _га, _да, бошига, га, -га
+how-many: necha, nechta, necha bo'ladi, неча, нечта, неча бўлади
+for: -
+for-after: uchun, davomida, mobaynida, ichida, учун, давомида, мобайнида, ичида, _da, _да
+over: -
+in: necha, nechi, nechta, qancha, teng, неча, нечи, нечта, қанча, тенг
+to: -
+into: -
+of: -
+of-after: -
+on: -
+off: chegirma bilan, chegirmasi bilan, skidka bilan, чегирма билан, чегирмаси билан, скидка билан
+percent-off: -
+off-after: chegirma, chegirmasi, chegirma bilan, skidka, skidkasi, skidka bilan, arzon, arzonlashtirilgan, чегирма, чегирмаси, чегирма билан, скидка, скидкаси, скидка билан, арзон, арзонлаштирилган
+off-before: -
+by: -
+choose: -
+at: tezlikda, tezlik bilan, тезликда, тезлик билан
+at-after: tezlikda, tezlik bilan, tezligida, dan, _dan, narxda, тезликда, тезлик билан, тезлигида, дан, _дан, нархда
+article: -
+each: har, har bir, har biri, donasi, dona, ҳар, ҳар бир, ҳар бири, донаси, дона
+percent: foiz, foizi, foizini, foizga, foizli, foizlik, protsent, protsenti, %i, %ini, %-i, %ni, %ga, %li, %lik, фоиз, фоизи, фоизини, фоизга, фоизли, фоизлик, протсент, протсенти, %ини, %ни, %га, %ли, %лик, %и
+percent-before: -
+percent-of: -
+of-reversed: _ning, _dan, ning, dan, -ning, -dan, ni, _ni, _нинг, _дан, нинг, дан, -нинг, -дан, ни, _ни
+more-than: -
+less-than: -
+modulo: mod, мод
+after: -
+before: -
+from: -
+from-after: dan, _dan, -dan, дан, _дан, -дан
+ago: oldin, avval, ilgari, muqaddam, burun, олдин, аввал, илгари, муқаддам, бурун
+ago-before: -
+ahead-before: -
+ahead-after: keyin, so'ng, sung, _dan keyin, ichida, o'tgach, кейин, сўнг, сунг, _дан кейин, ичида, ўтгач
+between: -
+and: va, bilan, ва, билан
+until: dan, _dan, -dan, дан, _дан, -дан
+until-after: gacha, _gacha, гача, _гача
+base: asosli, асосли
+radix 16: o'n oltilik, o'noltilik
+radix 2: ikkilik
+radix 8: sakkizlik
+radix 10: o'nlik
+decimal-mark: butun, vergul, бутун, вергул
+# --- dates and times
+ordinal: -, -chi, -si, -i, -da, -ga, chi, nchi, -nchi, iga, ida, idan, _iga, _ida, _idan, -чи, -си, -и, -да, -га, чи, нчи, -нчи, ига, ида, идан, _ига, _ида, _идан
+era: yil, -yil, -yilning, -yili, -yilda, -yilgi, yilning, yilda, yili, y., йил, -йил, -йилнинг, -йили, -йилда, -йилги, йилнинг, йилда, йили
+now: hozir, hozirgi, soat, soat necha, soat nechi, soat nechchi, soat necha bo'ldi, soat nechi bo'ldi, soat nechada, soat necha hozir, hozir soat necha, hozir soat nechi, hozir soat necha bo'ldi, hozirgi vaqt, vaqt, vaqti, mahalliy vaqt, ayni vaqt, ҳозир, ҳозирги, соат, соат неча, соат нечи, соат неччи, соат неча бўлди, соат нечи бўлди, соат нечада, соат неча ҳозир, ҳозир соат неча, ҳозир соат нечи, ҳозир соат неча бўлди, ҳозирги вақт, вақт, вақти, маҳаллий вақт, айни вақт
+from-today 0: bugungi, бугун, бугунги
+from-today 1: ertangi, erta, эртага, эртанги, эрта
+from-today 2: indinga, indin, индинга, индин
+from-today -1: kechagi, кеча, кечаги
+from-today -2: avvalgi kun, o'tgan kun, аввалги кун, ўтган кун
+noon: tush, tush payti, tushda, peshin, choshgoh, tushki soat 12, туш, туш пайти, тушда, пешин, чошгоҳ, тушки соат 12
+midnight: yarim tun, yarim kecha, yarim tunda, yarim kechada, ярим тун, ярим кеча, ярим тунда, ярим кечада
+before-noon: ertalab, ertalabki, tong, tongda, tonggi, sahar, ertalab soat, ertalabki soat, tonggi soat, ТО, эрталаб, эрталабки, тонг, тонгда, тонгги, саҳар, эрталаб соат, эрталабки соат, тонгги соат
+after-noon: kechqurun, kechki, tushdan keyin, tushdan so'ng, kunduzi, kunduzgi, kechqurun soat, kechki soat, tushdan keyin soat, tushdan so'ng soat, kunduzgi soat, kunduzi soat, oqshom, ТК, кечқурун, кечки, тушдан кейин, тушдан сўнг, кундузи, кундузги, кечқурун соат, кечки соат, тушдан кейин соат, тушдан сўнг соат, кундузги соат, кундузи соат, оқшом
+night: tunda, tungi, kechasi, tungi soat, kechasi soat, tunda soat, tun, тунда, тунги, кечаси, тунги соат, кечаси соат, тунда соат, тун
+oclock: -
+in-unit: sekundga, sekundlarda, minutga, minutlarda, daqiqaga, daqiqalarda, soatga, soatlarda
+oclock-before: soat, соат
+and-half: yarim, ярим
+past-oclock: daqiqa, minut, daq, min, дақиқа, минут, дақ, мин
+zone-before: -
+zone-after: vaqti bilan, vaqti, vaqtida, vaqti bo'yicha, vaqtiga, mahalliy vaqti bilan, mahalliy vaqti, вақти билан, вақти, вақтида, вақти бўйича, вақтига, маҳаллий вақти билан, маҳаллий вақти
+this: shu, bu, ushbu, joriy, шу, бу, ушбу, жорий
+next: kelasi, keyingi, kelgusi, keladigan, kelayotgan, келаси, кейинги, келгуси, келадиган, келаётган
+last: o'tgan, utgan, oldingi, avvalgi, ўтган, утган, олдинги, аввалги
+weekday 1: dushanba kuni, душанба, Душ, душанба куни
+weekday 2: seshanba kuni, сешанба, Сеш, сешанба куни
+weekday 3: chorshanba kuni, чоршанба, Чор, чоршанба куни
+weekday 4: payshanba kuni, пайшанба, Пай, пайшанба куни
+weekday 5: juma kuni, жума, Жум, жума куни
+weekday 6: shanba kuni, шанба, Шан, шанба куни
+weekday 7: yakshanba kuni, якшанба, Як, якшанба куни
+month 1: -yanvar, -yanvarning, -yanvarda, январ, Январ, ян, Ян, -январ, -январнинг, -январда
+month 2: -fevral, -fevralning, -fevralda, феврал, Феврал, фев, Фев, -феврал, -февралнинг, -февралда
+month 3: -mart, -martning, -martda, март, Март, мар, Мар, -март, -мартнинг, -мартда
+month 4: -aprel, -aprelning, -aprelda, апрел, Апрел, апр, Апр, -апрел, -апрелнинг, -апрелда
+month 5: -may, -mayning, -mayda, май, Май, -май, -майнинг, -майда
+month 6: -iyun, -iyunning, -iyunda, июн, Июн, ийн, Ийн, -июн, -июннинг, -июнда
+month 7: -iyul, -iyulning, -iyulda, июл, Июл, ийл, Ийл, -июл, -июлнинг, -июлда
+month 8: -avgust, -avgustning, -avgustda, август, Август, авг, Авг, -август, -августнинг, -августда
+month 9: -sentabr, sentyabr, -sentyabr, -sentabrning, -sentabrda, сентабр, Сентабр, сен, Сен, -сентабр, сентябр, -сентябр, -сентабрнинг, -сентабрда
+month 10: -oktabr, oktyabr, -oktyabr, -oktabrning, -oktabrda, октабр, Октабр, окт, Окт, -октабр, октябр, -октябр, -октабрнинг, -октабрда
+month 11: -noyabr, -noyabrning, -noyabrda, ноябр, Ноябр, ной, Ной, -ноябр, -ноябрнинг, -ноябрда
+month 12: -dekabr, -dekabrning, -dekabrda, декабр, Декабр, дек, Дек, -декабр, -декабрнинг, -декабрда
+place-ending: -
+place Tashkent: Tashkent, Ташкент, Тошкент, Ўзбекистон
+place New York: Nyu York, Nyuyork, Nyu-Yorkda, Nyu-Yorkdan, Nyu-Yorkka, Ню Ёрк, Нюёрк, Ню-Ёркда, Ню-Ёркдан, Ню-Ёркка, Ню-Ёрк
+place Dubai: Dubay, Дубай, Бирлашган Араб Амирликлари
+place Istanbul: Istanbul, Stambul, Истанбул, Стамбул, Истанбу
+place Los Angeles: Los-Anjelesda, Los Anjelesda, Лос-Анжелесда, Лос Анжелесда, Лос-Анжелес, Лос Анжелес
+place Washington D.C.: Amerika, Vashington, Америка, Вашингтон, Wашингтон Д.C., Америка Қўшма Штатлари, АҚШ
+place Seoul: Koreya, Корея, Сеул, Жанубий Корея
+place Moscow: Moskva, Москва, Россия
+place Saint Petersburg: Sankt-Peterburg, Sankt-Peterburgda, Sankt Peterburg, Peterburg, Санкт-Петербург, Санкт-Петербургда, Санкт Петербург, Петербург
+place Mecca: Makka, Макка
+place London, United Kingdom: London, Angliya, Англия
+# --- arithmetic
+plus: plyus, qo'shuv, qo'shish, qo'shilgan, qo'sh, плюс, қўшув, қўшиш, қўшилган, қўш
+minus: minus, ayirish, ayiruv, ayir, минус, айириш, айирув, айир
+times: ko'paytirish, ko'paytiruv, ko'paytirilgan, ko'paytir, karra, marta, кўпайтириш, кўпайтирув, кўпайтирилган, кўпайтир, карра, марта, х
+divided-by: bo'lish, bo'lingan, bo'linadi, bo'luv, bo'l, бўлиш, бўлинган, бўлинади, бўлув, бўл
+to-the-power-of: darajasi, darajaga, darajaga ko'tarish, даражаси, даражага, даражага кўтариш
+exponent-after 2: kvadrati, kvadratda, квадрати, квадратда
+exponent-after 3: kubi, kubda, куби, кубда
+exponent-before 2: kvadrat, kv, kv., квадрат, кв, кв.
+exponent-before 3: kub, kub., куб, куб.
+dozen: dyujina, дюжина
+part 2: yarim, yarmi, yarmisi, ярим, ярми, ярмиси
+part 3: uchdan bir, uchdan biri, учдан бир, учдан бири
+part 4: chorak, choragi, to'rtdan bir, to'rtdan biri, чорак, чораги, тўртдан бир, тўртдан бири
+letters-alone 3: k
+letters 6: M, mln, млн
+letters 9: mlrd, млрд
+letters 12: trln, трлн
+number 0: nol, нол
+number 0.75: to'rtdan uch, to'rtdan uchi, тўртдан уч, тўртдан учи
+number 1: bir, bitta, бир, битта
+number 1.5: bir yarim, бир ярим
+number 2: ikki, ikkita, икки, иккита
+number 2.5: ikki yarim, икки ярим
+number 3: uch, uchta, уч, учта
+number 4: to'rt, to'rtta, turt, tort, тўрт, тўртта, турт, торт
+number 5: besh, beshta, беш, бешта
+number 6: olti, oltita, олти, олтита
+number 7: yetti, yettita, etti, етти, еттита, этти
+number 8: sakkiz, sakkizta, саккиз, саккизта
+number 9: to'qqiz, to'qqizta, tuqqiz, toqqiz, тўққиз, тўққизта, туққиз, тоққиз
+number 10: o'n, un, o'nta, on, ун, ўнта, он
+number 20: yigirma, йигирма
+number 30: o'ttiz, uttiz, ottiz, ўттиз, уттиз, оттиз
+number 40: qirq, қирқ
+number 50: ellik, эллик
+number 60: oltmish, олтмиш
+number 70: yetmish, етмиш
+number 80: sakson, саксон
+number 90: to'qson, tuqson, toqson, тўқсон, туқсон, тоқсон
+number 100: yuz, юз
+number 1000: ming, минг
+number 1000000: million, mln, mln., миллион, млн.
+number 1000000000: milliard, mlrd, mlrd., миллиард, млрд.
+number 1000000000000: trillion, trln, trln., триллион, трлн.
+# --- functions; the international names are always known
+function sqrt: kvadrat ildiz, ildiz, ildiz ostida, квадрат илдиз, илдиз, илдиз остида
+function cbrt: kub ildiz, uchinchi darajali ildiz, куб илдиз, учинчи даражали илдиз
+function sin: sinus, синус
+function cos: kosinus, косинус
+function tan: tangens, тангенс
+function ln: natural logarifm, натурал логарифм
+function log: logarifm, o'nli logarifm, логарифм, ўнли логарифм
+function abs: modul, absolyut qiymat, mutlaq qiymat, модул, абсолют қиймат, мутлақ қиймат
+function average: o'rtacha, o'rta arifmetik, o'rtacha qiymat, ўртача, ўрта арифметик, ўртача қиймат
+function sum: yig'indi, yig'indisi, jami, йиғинди, йиғиндиси, жами
+function min: minimum, eng kichik, минимум, энг кичик
+function max: maksimum, eng katta, максимум, энг катта
+function factorial: faktorial, факториал
+function-after sqrt: kvadrat ildizi, ildizi, kvadrat ildiz, квадрат илдизи, илдизи, квадрат илдиз
+function-after cbrt: kub ildizi, куб илдизи
+function-after factorial: faktoriali, faktorial, факториали, факториал
+number 11: o'n bir, on bir, ўн бир, он бир
+number 12: o'n ikki, on ikki, ўн икки, он икки
+number 13: o'n uch, on uch, ўн уч, он уч
+number 14: o'n to'rt, on to'rt, o'n tort, on tort, ўн тўрт, он тўрт, ўн торт, он торт
+number 15: o'n besh, on besh, ўн беш, он беш
+number 16: o'n olti, on olti, ўн олти, он олти
+number 17: o'n yetti, on yetti, ўн етти, он етти
+number 18: o'n sakkiz, on sakkiz, ўн саккиз, он саккиз
+number 19: o'n to'qqiz, on to'qqiz, o'n toqqiz, on toqqiz, ўн тўққиз, он тўққиз, ўн тоққиз, он тоққиз
+part 1.5: uchdan ikki, uchdan ikkisi, учдан икки, учдан иккиси
+this-weekday 1: шу душанба
+this-weekday 2: шу сешанба
+this-weekday 3: шу чоршанба
+this-weekday 4: шу пайшанба
+this-weekday 5: шу жума
+this-weekday 6: шу шанба
+this-weekday 7: шу якшанба
+place Cairo: Қоҳира, Миср
+place Kabul: Қобул, Кобул
+place Baku: Боку
+place Hong Kong: Гонконг, Гон Конг
+place Tehran: Теҳрон
+place Tokyo: Токио, Япония
+place Almaty: Алмати
+place Kuala Lumpur: Куала-Лумпур, Малайзия
+place Riyadh: Ар-Риёд, Саудия Арабистони
+place Singapore: Сингапур
+place Ashgabat: Ашхобод
+place Samarkand: Самарқанд
+place Paris: Париж, Франсия
+place Rome: Рим, Италия
+place Kyiv: Кйив, Киев, Украина
+place Beijing: Беижинг, Хитой
+place Berlin: Берлин, Германия
+place Madrid: Мадрид, Испания
+place Tbilisi, Georgia: Тбилиси, Георгиа, Грузия
+place Bangkok: Бангкок, Таиланд
+place Doha: Дўҳа
+place Fergana: Фаргҳона
+place Bukhara: Бухоро
+place Hong Kong SAR China: Гонконг (Хитой ММҲ)

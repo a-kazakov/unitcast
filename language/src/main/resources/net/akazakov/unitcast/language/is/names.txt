@@ -1,0 +1,147 @@
+# Icelandic names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*ISK|$kr,$kr.,króna,krónur,krónum,krónu,krónan,ísl. kr.,ísl. kr,ísl kr,ísl. krónur,ísl krónur
+*USD|dollari,dollarar,dollara,dollurum,dollar,dalur,dalir,dali,dölum,dala
+*pound|pund,pundi,pundum,punda
+*piece|stk,stk.,stykki
+*EUR-cent|sent
+*DEM|mark,mörk
+*celsius|!c,!C
+*metric-horsepower|hestafl,hestöfl
+>15 minute|korter,kortér,stundarfjórðungur,stundarfjórðung
+>0.5 hour|hálftími,hálftíma,hálftímar,hálftímum,hálfur tími,hálfan tíma,hálf klukkustund,hálfa klukkustund
+>1000 ISK|þúsundkall,þúsundkallar,þúsundkalla,þús. kr.,þús. kr,þús kr,þ.kr.
+>1000000 ISK|m.kr.,m.kr,m. kr.,m kr,millj. kr.,millj. kr,millj kr,milljónir króna,milljónir kr.,mkr,mkr.
+>1000000000 ISK|ma.kr.,ma.kr,ma. kr.,milljarðar króna,milljarða króna
+>ISK/kilogram|kr kílóið,kr. kílóið,krónur kílóið,króna kílóið
+>ISK/hour|kr tíminn,kr. tíminn,krónur tíminn,kr tímann,kr. tímann,krónur tímann,kr á tímann,krónur á tímann
+>ISK/liter|kr lítrinn,kr. lítrinn,krónur lítrinn,kr lítrann,krónur lítrann
+>ISK/meter|kr metrinn,kr. metrinn,krónur metrinn
+>ISK/piece|kr stykkið,kr. stykkið,krónur stykkið,kr stk,kr. stk.
+>meter^2|m2,ferm,ferm.,fm,fm.
+>meter^3|m3,rúmm,rúmm.
+>kilometer/hour|=km/klst.,km/klst,km á klst,km á klst.,km á klukkustund,kílómetra hraði,kílómetra hraða,km hraði,km hraða,km á tímann,kílómetrar á tímann,kílómetra á tímann
+>mile/hour|mílur á tímann,mílur/klst,mílur á klst.,mílur á klst
+>meter/second|m/sek,m/sek.,metrar á sekúndu,m á sek
+>revolution/minute|=sn./mín.,snúningar á mínútu
+>beat/minute|=slög/mín.,slög á mínútu
+>megabit/second|=Mbps
+&week:v,day:d,hour:klst,minute:mín,second:sek
+meter|one=metri;metrar|m|+metra,+metrum,+metrinn,+metrann
+inch|one=tomma;tommur|″|+tommu,+tommum,+tommna,t.
+yard|one=yard;yardar|yd|yarda,yördum,stika,stikur
+foot|fet|fet|feti,fetum,feta,ft
+gram|one=gramm;grömm|g|+grammi,+gramms,+grömmum,+gramma,+gramm,gr,gr.
+ounce|one=únsa;únsur|oz|únsu,únsum,únsna
+tonne|tonn|t|+tonni,+tonns,+tonnum,+tonna,~t,tn,tonnið
+short-ton|one=bandarískt tonn;bandarísk tonn|BNA tn|BNA tn,BNA tonn
+long-ton|one=breskt tonn;bresk tonn||
+stone|one=stone;stones|st|steinn,steinar
+carat|one=karat;karöt|kt.|karati,karats,karötum,karata,kt.
+grain|one=korn;korn||ögn,agnir
+liter|one=lítri;lítrar|l|+lítra,+lítrum,~l,+lítrinn,+lítrann
+pint|one=pint;pint|pt|hálfpottur,hálfpottar,pinta,pintur,pintu,pintum
+imperial-pint|bresk pint|pt Imp.|
+imperial-gallon|breskt gallon|breskt gal.|breskt gal.,bresk gallon
+quart|one=kvart;kvartar|qt|kvarta
+cup|one=bolli;bollar||bolla,bollum
+fortnight|one=tveggja vikna tímabil;tveggja vikna tímabil||
+decade|one=áratugur;áratugir|árat.|áratug,áratugi,áratugs,áratugum,áratuga,árat.
+century|one=öld;aldir||aldar,öldum,alda
+millennium|árþúsund||árþúsundum,árþúsunda
+celsius|one=gráða á Celsíus;gráður á Celsíus|°C|gráðu á Celsíus,gráðum á Celsíus,Celsíus,Celsius,gráður Celsíus,gráður Celsius,gráða Celsíus,gráðum Celsíus,gráður C,gráða C,selsíus
+fahrenheit|one=gráða á Fahrenheit;gráður á Fahrenheit|°F|gráðu á Fahrenheit,gráðum á Fahrenheit,Fahrenheit,gráður Fahrenheit,gráða Fahrenheit,gráðum Fahrenheit,gráður F,gráða F,farenheit
+light-speed|ljóshraði|c|ljóshraða
+standard-gravity|þyngdarhröðun jarðar|g₀|g-kraftur,g-krafta,G,g-hröðun,þyngdarhröðun
+pound-force|one=pundkraftur;pundkraftar|lbf|
+kilogram-force|kílópond|kgf|
+pound-foot|pundfet|lbf·ft|
+btu|one=bresk varmaeining;breskar varmaeiningar|Btu|Btu
+therm|therm||bandarísk varmaeining,bandarískar varmaeiningar
+metric-horsepower|one=hestafl;hestöfl|hö|hö,hö.,ha.,hestafla,hestöflum,hestafls
+horsepower|one=breskt hestafl;bresk hestöfl|hp|
+item|one=hlutur;hlutir||atriði,hluti,hlutum
+person|one=maður;manns|manns|menn,mönnum,manna,mann,manni,persóna,persónur,persónum,einstaklingur,einstaklingar,einstaklinga
+user|one=notandi;notendur||notenda,notendum
+piece|one=stykki;stykki|stk.|stk.,stk,stykkjum,stykkja,eintak,eintök
+token|one=token;tokens||tóki,tókar
+decibel|desíbel|dB|desibel
+US-cent|one=bandarískt sent;bandarísk sent|¢|sent
+EUR-cent|one=evrusent;evrusent||
+penny|one=penní;pens||penný
+kopeck|one=kópeki;kópekar||kópeka
+joule|joule|J|+joule,+júl,+júli,+júlum,+júla
+watt|one=vatt;vött|W|+vatti,+vatts,+vöttum,+vatta,+vatt
+watt-hour|one=vattstund;vattstundir|Wh|+vattstund,+vattstundir,+vattstundum
+ampere-hour|one=amperstund;amperstundir|Ah|+amperstund,+amperstundir
+kilowatt-hour|one=kílóvattstund;kílóvattstundir|kWh|kílóvattstundar,kílóvattstundum,kílóvattstunda,kWst,kwst
+kilowatt-hour-per-100-km|one=kílóvattstund á 100 kílómetra;kílóvattstundir á 100 kílómetra|kWh/100 km|kWh/100km,kWh/100 km,kWh á 100 km
+liter-per-100-km|one=lítri á 100 kílómetra;lítrar á 100 kílómetra|l/100 km|lítra á 100 kílómetra,l/100 km,l á 100 km,lítrar á 100 km,lítra á 100 km,lítrum á 100 km,lítrar á hundraðið,lítrar á hundraði
+degree|one=gráða;gráður|°|gráðu,gráðum,gráðna
+turn|one=heill hringur;heilir hringir||
+beat|one=slag;slög||slagi,slögum
+angstrom|ångström|Å|angström
+league|one=league;leagues||
+cubit|one=alin;álnir||álna,álnum
+hand|one=þverhönd;þverhendur||
+torr|torr|Torr|
+gradian|one=nýgráða;nýgráður|gon|
+curie|curie|Ci|
+roentgen|röntgen|R|
+ton-of-tnt|one=tonn af TNT;tonn af TNT|t TNT|tonn TNT
+ton-of-oil|tonn olíuígilda|toe|
+diopter|one=ljósbrotseining;ljósbrotseiningar|dpt|díoptría,díoptríur
+oil-barrel|one=olíutunna;olíutunnur|bbl|tunna,tunnur,tunnu,tunnum
+byte|bæti|B|bætis,bætum,bæta
++mile|mílu,mílum,mílna
++nautical-mile|sjómílu,sjómílum,sjómílna
++kilogram|kíló,kílói,kílóum,kílóa,kílóið
++hour|tími,tímar,tíma,tímum,tímann,tímana,klst,klukkutími,klukkutímar,klukkutíma,klukkutímum,klukkustund,klukkustundina
++minute|mín,mínútuna
++second|sek,sekúnduna
++day|sólarhringur,sólarhringar,sólarhring,sólarhringa,sólarhringum,dagana
++week|vikuna
++month|mán,mánuðina
++year|árið
++tablespoon|matskeiðum,matskeiða,msk.
++teaspoon|teskeiðum,teskeiða,tsk.
++acre|ekru,ekrum
++hectare|hektari
++knot|hnúta,hnútum
++centimeter|sentí,sentimetra,sm,sm.
++celsius|gráður,gráða,gráðu,gráðum,stig,stiga hiti,stiga
++fahrenheit|gráður,gráða,gráðu,gráðum
++fluid-ounce|vökvaúnsum
++megabyte|mega,megabætum
++gigabyte|gíg,gígabæt,gígabæti,gígabætum
+=USD||dollari,dollarar,dollara,dollurum,bandarískir dollarar,bandaríska dollara,Bandaríkjadollari,Bandaríkjadollara,Bandaríkjadali,Bandaríkjadölum
+=EUR||evra,evrur,evru,evrum,evruna,evrunni
+=JPY||jen,jenum,jena
+=GBP||pund,sterlingspund,sterlingspundum,sterlingspunda,bresk pund,breskum pundum
+=CHF||svissneskir frankar,svissneska franka,svissneskum frönkum,frankar,franka,frönkum,franki
+=CAD||kanadískir dollarar,kanadíska dollara,Kanadadollara
+=SEK||sænskar krónur,sænskum krónum,sænskra króna
+=NOK||norskar krónur,norskum krónum,norskra króna
+=PLN||zloty,slot,slotum,pólsk slot,pólskum slotum
+=DKK||danskar krónur,dönskum krónum,danskra króna,dönsk króna
+=THB||bat,taílensk bat
+=RUB||rúblur,rúblum,rúblna,rúbla
+=ISK||íslenskar,íslenskum,kall,kalla,króna,krónur,íslenskar krónur,íslenskum krónum,íslenskra króna
+=BTC||bitcoin,bitcoinar
++GBP|pundum,pundið
+*kilobyte|kb
++liter|líter,líterinn
+>0.25 liter|kvart lítri,kvart líter
+>0.25 kilogram|kvart kíló,kvart kg
++terabyte|terabætum
++kilobyte|kílóbætum
++USD|dollarinn,dollarans,bandarískir dalir,bandaríska dali
++EUR|evran,evruna
+*DKK|danskar,dkr
+*NOK|norskar,nkr
+*SEK|sænskar,skr
+>/kilogram|<kílóið á,<kílóið
+>/liter|<lítrinn á,<lítrinn
+%average|meðaltal
+%julian|júlíanskt ár
+%twelfth|einn tólfti af 365 dögum

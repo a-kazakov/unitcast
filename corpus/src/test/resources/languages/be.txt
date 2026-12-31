@@ -1,0 +1,60 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 міль у км | 5 miles → kilometers
+колькі км у 5 мілях | 5 miles → kilometers
+10 цаляў у см | 10 inches → centimeters
+180 фунтаў у кг | 180 pounds → kilograms
+70 кг у пудах | 70 kilograms → poods
+колькі грамаў у 1 унцыі | 1 ounce → grams
+2,5 літра ў мл | 2,5 liters → milliliters
+3 шклянкі ў мл | 0,75 liters → milliliters
+6 сотак у м² | 6 square decameters → meters^2
+30 квадратных метраў у квадратных футах | 30 meters^2 → feet^2
+3 кубаметры ў літрах | 3 meters^3 → liters
+36,6 градуса ў фарэнгейтах | 36,6 degrees Celsius → degrees Fahrenheit
+100 градусаў па Фарэнгейту ў цэльсій | 100 degrees Fahrenheit → degrees Celsius
+-10 °C у °F | −10 degrees Celsius → degrees Fahrenheit
+20 долараў у рублях | 20 USD → BYN
+100 еўра ў беларускіх рублях | 100 EUR → BYN
+1000 расійскіх рублёў у беларускія | 1000 RUB → BYN
+100 баксаў у рублі | 100 USD → рублі (BYN)
+пяць тысяч рублёў у доларах | 5000 BYN → USD
+сто пяцьдзесят злотых у рублях | 150 PLN → BYN
+50 капеек | 50 Belarusian kopecks
+20% ад 500 | 20% × 500
+20 працэнтаў ад 500 рублёў | 20% × 500 BYN
+зніжка 20% на 80 рублёў | 80 BYN − 20% × 80 BYN
+80 рублёў са зніжкай 20% | 80 BYN − 20% × 80 BYN
+120 км/г у міль/г | 120 kilometers/hour → miles/hour
+60 км за гадзіну | 60 kilometers/hour
+5 рублёў за кіло | 5 BYN/kilogram
+15 рублёў за гадзіну * 8 гадзін | 15 BYN/hour × 8 hours
+240 км з хуткасцю 60 км/г | 240 kilometers ÷ 60 kilometers/hour
+150 конскіх сіл у кВт | 150 metric horsepower → kilowatts
+каторая гадзіна ў Мінску | December 30, 2026, 19:00 Berlin → Minsk
+колькі часу ў Нью-Ёрку | December 30, 2026, 19:00 Berlin → New York
+час у Варшаве | December 30, 2026, 19:00 Berlin → Warsaw
+15:00 па маскоўскім часе | December 30, 2026, 15:00 Moscow
+3 гадзіны дня па Токіа | December 31, 2026, 15:00 Tokyo
+а 3-й гадзіне | December 30, 2026, 3:00 Berlin
+а 7 гадзіне вечара | December 30, 2026, 19:00 Berlin
+палова трэцяй | December 30, 2026, 2:30 Berlin
+у пятніцу а 18:00 | January 1, 2027, 18:00 Berlin
+15 студзеня 2026 г. | January 15, 2026
+колькі дзён да 1 мая | May 1, 2027 − December 30, 2026 → days
+праз 3 дні | December 30, 2026 + 3 days
+3 дні таму | December 30, 2026 − 3 days
+у наступны панядзелак | January 4, 2027
+у мінулую суботу | December 26, 2026
+паўтары гадзіны ў хвілінах | 1,5 hours → minutes
+100 падзяліць на 4 | 100 ÷ 4
+12 памножыць на 5 | 12 × 5
+корань з 144 | sqrt(144)
+сінус 30 градусаў | sin(30 degrees)
+5 у квадраце | 5^2
+колькі км у мілі | 1 mile → kilometers
+колькі мл у шклянцы | 0,25 liters → milliliters
+1 рубель у капейках | 1 BYN → Belarusian kopecks
+зніжка 20% на 80 | 80 − 20% × 80
+зніжка 20% ад 80 | 80 − 20% × 80
+80 са зніжкай 20% | 80 × (100 − 20)%
+5kk рублёў | 5 000 000 BYN

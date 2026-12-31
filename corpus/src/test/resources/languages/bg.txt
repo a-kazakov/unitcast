@@ -109,3 +109,4 @@
 5 кг по 10 лв | 5 kilograms × 10 BGN/kilogram
 5 м по 3 м | 5 meters × 3 meters
 5 лева и 50 стотинки | 5 BGN + 50 stotinki
+2 часа и половина колко минути са | 2 hours + 0,5 hours → minutes

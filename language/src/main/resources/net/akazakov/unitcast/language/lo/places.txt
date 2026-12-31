@@ -1,0 +1,580 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Luanda|ລວນດາ
+Ouagadougou|ອູກາດູກູ
+Bujumbura|ບູຈູມບູຣາ
+Porto-Novo|ປໍໂຕ-ໂນໂວ
+Gaborone|ກາບໍໂຣນ
+Kinshasa|ກິນຊາຊາ
+Lubumbashi|ລູບຳບາຊິ
+Bangui|ບັງກຸຍ
+Brazzaville|ບຣາຊາວິວ
+Abidjan|ອາບິດແຈນ
+Douala|ດູອາລາ
+Djibouti|ຈີບູຕິ|ຈິບູຕິ
+Algiers|ແອວເຈຍ
+Cairo|ໄຄໂຣ|ອີຢິບ
+Laayoune|Laayoune|ເອວ ອາຢູນ
+Addis Ababa|ແອດດິສ ອະບາບາ
+Libreville|ລິເບຼີວິວ
+Accra|ອັກຄຣາ
+Banjul|ບານຈູ
+Conakry|ໂຄນາຄຣີ
+Malabo|ມາລາໂບ
+Bissau, Guinea-Bissau|ບິສເຊົາ
+Nairobi|ໄນໂຣບີ|ເຄນຢາ
+Monrovia|ມອນໂຣເວຍ
+Maseru|ມາເຊຣູ
+Tripoli, Libya|ທຣິໂພລິ
+Casablanca|ຄາຊາບລັງກາ|ກາຊາບັງກາ
+Bamako|ບາມາໂກ
+Nouakchott|ນູແອກຊອດ
+Blantyre|ແບລນໄທຣ໌
+Maputo|ມາປູໂຕ
+Windhoek|ວີນຮູດ
+Niamey|ນີອາເມ
+Lagos, Nigeria|ລາໂກສ
+Kigali|ຄີກາລີ
+Khartoum|ຄາທູມ
+Freetown|ຟຣີທາວ
+Dakar|ດາກາ
+Mogadishu|ໂມກາດີຊູ
+Juba|ຈູບາ
+São Tomé|ຊາວໂຕເມ
+Mbabane|ອຳບາບາເນ
+N'Djamena|ເອນຈາເມນ່າ
+Lomé|ໂລເມ
+Tunis|ຕູນິສ
+Dar es Salaam|ດາເອສສະລາມ
+Kampala|ຄຳປາລາ
+Johannesburg|ໂຈຮັນເນດສເບີກ|ອາຟຣິກາໃຕ້
+Lusaka|ລູຊາກາ
+Harare|ຮາຣາເຣ
+Antigua|ແອນທິກົວ
+Anguilla|ແອນກິນລາ|ແອນກຸຍລາ
+San Juan, Puerto Rico|ແຊນຮວນ
+Ushuaia|ອູຊູເອຍ
+La Rioja|ລາ ຣິໂອຈາ
+San Luis, Argentina|ແຊນລຸຍສ໌
+Salta|ຊານຕາ
+San Miguel de Tucumán|San Miguel de Tucumán|ຕູຄູແມນ
+Mendoza|ເມັນໂດຊ່າ
+Catamarca|ຄາຕາມາກາ
+Córdoba, Argentina|ຄໍໂດບາ
+Buenos Aires|ບົວໂນສ ໄອເຣສ|ອາເຈນທິນາ
+Aruba|ອາຣູບາ
+Barbados|ບາເບດອສ|ບາບາໂດສ
+Saint Barthelemy|ເຊນບາເທເລມີ|ເຊນ ບາເທເລມີ
+La Paz, Bolivia|ລາປາສ
+Kralendijk|ຄຣາເລນດິກ
+Rio Branco|ຣິໂອ ບຣັນໂກ
+Porto Velho|ປໍຕູ ເວວຢູ
+Boa Vista|ບົວ ວິສຕາ
+Manaus|ມາເນົາສ໌
+Cuiabá|ກຸຢາບາ
+Santarém, Brazil|ຊັນຕາເຣມ
+Campo Grande, Mato Grosso do Sul|ກັງປູຣັງຈີ
+Belém|ບີເລມ
+Araguaína|ອາຣາກົວນາ
+Sao Paulo|ເຊົາ ເປົາໂລ
+Bahia|ບາເຢຍ
+Fortaleza|ຟໍຕາເລຊາ
+Maceió|ມາເຊໂອ
+Recife|ເຣຊິເຟ
+Nassau|ແນສຊໍ
+Belize|ເບລີຊ
+Whitehorse|ໄວທ໌ຮອສ
+Vancouver, British Columbia|ແວນຄູເວີ
+Edmonton|ເອດມອນຕອນ
+Regina|ເຣຈິນາ
+Winnipeg|ວິນນີເພກ
+Toronto|ໂທຣອນໂຕ
+Iqaluit|ອີກົວລິດ
+Halifax, Nova Scotia|ຮາລິແຟັກ
+St. John's, Canada|ເຊນ ຈອນ
+Punta Arenas|ພຸນທາ ອະຣີນາສ໌
+Santiago|ຊັນຕີອາໂກ|ຊິລີ
+Bogota|ໂບໂກຕາ|ໂຄລົມເບຍ
+Costa Rica|ຄອສຕາຣິກາ|ໂຄສຕາ ຣິກາ
+Havana|ຮາວານາ
+Curacao|ກືຣາເຊົາ|ຄູຣາຊາວ
+Dominica|ໂດມິນິກາ|ໂດມີນິຄາ
+Santo Domingo|ຊານໂຕໂດມິນໂກ
+Guayaquil|ກົວຢາກິລ
+Grenada|ເກຣນາດາ|ເກຣເນດາ
+Cayenne|ຄາເຢນ
+Guadeloupe|ກາວເດລູບ|ກົວດາລູບ
+Guatemala|ກົວເຕມາລາ|ກົວເທມາລາ
+Guyana|ກູຢານາ|ກາຍຢານາ
+Tegucigalpa|ເຕກູຊີການປາ
+Port-au-Prince|ປໍໂຕແປຣງ
+Jamaica|ຈາໄມກາ|ຈາໄມຄາ
+Saint Lucia|ເຊນ ລູເຊຍ
+Marigot|ມາຣີໂກດ
+Martinique|ມາທີນິກ|ມາຕິນີກ
+Montserrat|ມອນເຊີຣັດ|ມອນເຊີຣາດ
+Tijuana|ທີຈົວນາ
+Hermosillo|ເອໂມຊິໂຢ
+Ciudad Juárez|ຊີອູດັດ ຄົວເຣຊ
+Mazatlán|ມາຊາດລານ
+Chihuahua|ຊິວາວາ
+Monterrey|ມອນເຕີເຣຍ
+Mexico City|ເມັກຊິໂກ ຊິຕີ|ເມັກຊິໂກ
+Heroica Matamoros|Heroica Matamoros|ມາຕາໂມຣອສ
+Mérida, Mexico|ເມີຣິດາ
+Cancún|ແຄນກຸນ
+Managua|ມານາກົວ
+Panama|ພານາມາ
+Lima|ລີມາ|ເປຣູ
+Puerto Rico|ເປີໂທຣິໂກ|ເພືອໂຕ ຣິໂກ
+Asunción|ອະຊຸນຊິອອງ
+Paramaribo|ພາຣາມາຣິໂບ
+El Salvador|ເອວ ຊາວາດໍ|ເອວ ຊໍວາດໍ
+Port of Spain|ພອດອອບສະເປນ
+Anchorage|ແອນເຄີເຣກ
+Juneau|ຈູໂນ
+Los Angeles|ລອສແອນເຈລີສ
+Boise|ບອຍຊ໌
+Phoenix|ຟິນິກ
+Denver|ເດັນເວີ
+Chicago|ຊິຄາໂກ
+Indianapolis|ອິນດີເອນາໂພລິສ
+Louisville|ຫລຸຍວິວ
+Detroit|ດີທຣອຍ
+New York|ນິວຢອກ
+Montevideo|ມອນເຕວິເດໂອ
+Caracas|ຄາຣາກັສ
+Dubai|ດູໄບ|ສະຫະລັດອາຣັບເອມິເຣດ
+Kabul|ຄາບູ
+Yerevan|ເຍເຣວານ
+Baku|ບາກູ
+Dhaka|ດາຫ໌ກາ|ບັງກະລາເທດ
+Bahrain|ບາເຣນ
+Bandar Seri Begawan|Bandar Seri Begawan|ບຣູໄນ
+Thimphu|ທິມພູ
+Ürümqi|ອູຣຸມຊີ
+Shanghai|ຊ່ຽງໄຮ້
+Nicosia|ນິໂຄເຊຍ
+Tbilisi|ທິບີລີຊີ
+Hong Kong|ຮ່ອງກົງ|ຮົງກົງ
+Jakarta|ຈາກາຕາ|ອິນໂດເນເຊຍ
+Pontianak|ພອນເທຍນັກ
+Makassar|ມາກາສຊາ
+Jayapura|ຈາຢາປູຣະ
+Jerusalem|ເຢຣູຊາເລມ|ເຢຣູຊາເລັມ|ອິສຣາເອວ
+Kolkata|Kolkata|ໂກລກາຕາ
+Baghdad|ແບກແດດ
+Tehran|ເຕຣານ
+Amman|ອຳມານ
+Tokyo|ໂຕກຽວ|ຍີ່ປຸ່ນ
+Bishkek|ບິດຊ໌ເຄກ
+Phnom Penh|ພະນົມເປັນ
+Pyongyang|ປຽງຢາງ
+Seoul|ໂຊລ໌|ເກົາຫລີໃຕ້
+Kuwait|ຄູເວດ|ກູເວດ
+Aktau|Aktau|ອັດຕາອູ
+Oral|ອໍຣໍ
+Atyrau|ອັດທີເຣົາ
+Aktobe|Aktobe|ອັດໂທບີ
+Kostanay|Kostanay|ຄອສຕາເນ
+Qyzylorda|ໄຄຊີລໍດາ
+Almaty|ອໍມາຕີ
+Vientiane|ວຽງຈັນ|Viangchan
+Beirut|ເບຣຸດ
+Colombo, Sri Lanka|ໂຄລຳໂບ
+Yangon|Yangon|ຢາງກອນ
+Ulaanbaatar|ອູລານບາຕາຣ໌|ມອງໂກເລຍ
+Macau|ມາເກົາ
+Kuala Lumpur|ກົວລາລຳເປີ|ມາເລເຊຍ
+Kuching|ກູຊີງ
+Muscat|ມາສຄັດ
+Manila|ມານີລາ|ຟິລິບປິນ
+Karachi|ກາຣາຈີ|ປາກິດສະຖານ
+Gaza|ກາຊາ
+Hebron|ເຮບຣອນ
+Qatar|ກາຕາຣ໌|ກາຕາ
+Yekaterinburg|ເຢຄາເຕີຣິນເບີກ
+Omsk|ອອມສຄ໌
+Novosibirsk|ໂນໂວຊີບີສຄ໌
+Barnaul|ບານົວ
+Tomsk|ທອມສກ໌
+Novokuznetsk|ໂນໂວຄຸສເນັດ
+Krasnoyarsk|ຄຣັສໂນຢາສຄ໌
+Irkutsk|ອີຄຸສຄ໌
+Chita, Russia|ຊີຕ່າ
+Yakutsk|ຢາຄຸທຊ໌
+Vladivostok|ວີລາດິໂວສຕອກ
+Magadan|ມາກາແດນ
+Kamchatka|ຄາມຊາດກາ
+Anadyr|ອານາດີ
+Riyadh|ຣີຢາດ|ຊາອຸດິ ອາຣາເບຍ
+Singapore|ສິງກະໂປ|ປະເທດສິງກະໂປ
+Damascus|ດາມາສຄັສ
+Bangkok|ບາງກອກ|ໄທ
+Dushanbe|ດູຊານເບ
+Dili|ດີລີ|ດິລີ
+Ashgabat|ອາດຊ໌ກາບັດ
+Taipei|ໄທເປ|ໄຕ້ຫວັນ
+Samarkand|ຊາມາແຄນ
+Tashkent|ທາດສ໌ເຄນ|ອຸສເບກິສະຖານ
+Ho Chi Minh City|Ho Chi Minh City|ໂຮຈິມິນ
+Aden|ເອເດັນ
+Bermuda|ເບີມິວດາ
+Cabo Verde|Cabo Verde|ເຄບເວີດ|ເຄບ ເວີດ
+Stanley, Falkland Islands|ສະແຕນເລ
+Reykjavik|ເຣກຢາວິກ
+Azores|ອາໂຊເຣສ
+Madeira|ມາເດຣາ
+Saint Helena|ເຊນ ເຮເລນາ
+Perth|ເພີດ
+Darwin|ດາວິນ
+Adelaide|ເອດີແລດ
+Melbourne|ເມວເບິນ
+Hobart|ໂຮບາດ
+Sydney|ຊິດນີ
+Brisbane|ບຣິສເບນ
+Andorra|ອິນດໍຣາ|ອັນດໍຣາ
+Tirana|Tirana|ທິຣານ
+Vienna|ວຽນນາ|ອອສເທຣຍ
+Mariehamn|ມາຣີແຮມນ໌
+Sarajevo|ຊາຣາເຢໂວ
+Brussels|ບຣັສເຊວ|ເບວຢຽມ
+Sofia|ໂຊເຟຍ
+Minsk|ມິນສກ໌
+Zurich|ຊູຣິກ|ສະວິດເຊີແລນ
+Prague|ປຣາກ|ເຊັກເຊຍ
+Berlin|ເບີລິນ|ເຢຍລະມັນ
+Copenhagen|ໂຄເປນເຮເກນ|ເດນມາກ
+Tallinn|ທາລລິນນ໌
+Madrid|ມາດຣິດ|ສະເປນ
+Helsinki|ເຮວຊິນກິ|ຟິນແລນ
+Paris|ປາຣີສ|ຝຣັ່ງ
+London, United Kingdom|ລອນດອນ
+Guernsey|ເກີນຊີ
+Gibraltar|ກິບຣອລທາ|ຈິບບຣອນທາ
+Athens, Greece|ເອເທນສ໌
+Zagreb|ຊາເກຣບ
+Budapest|ບູດາເປສຕ໌|ຮັງກາຣີ
+Dublin, Ireland|ດັບບລິນ
+Isle of Man|ເກາະແມນ|ເອວ ອອບ ແມນ
+Rome|ໂຣມ|ອິຕາລີ
+Jersey|ເຈີຊີ
+Vaduz|ວາດາຊ
+Vilnius|ວິລນິອຸສ
+Luxembourg|ລັກເຊັມເບີກ|ລຸກແຊມເບີກ
+Riga|ຣິກາ
+Monaco|ໂມນາໂຄ
+Chisinau|ຄີຊີເນົາ
+Podgorica|ພອດກໍຣີກາ
+Skopje|ສະໂກເປຍ
+Malta|ມອລຕາ|ມອນທາ
+Amsterdam|ອາມສເຕີດຳ|ເນເທີແລນ
+Oslo|ອອສໂລ|ນໍເວ
+Warsaw|ວໍຊໍ|ໂປແລນ
+Lisbon|ລິສບອນ|ພອລທູໂກ
+Bucharest|ບູຄາເຣສຕ໌|ໂຣແມເນຍ
+Belgrade|ເບວເກຣດ
+Kaliningrad|ຄາລິນິນກຣາດ
+Moscow|ມອສໂຄ|ຣັດເຊຍ
+Volgograd|ວອລໂກກຣາດ
+Saratov|ຊາຣາທອບ
+Astrakhan|ອາສຕຣາຄານ
+Ulyanovsk|ອູລີອານອບສຄ໌
+Kirov, Kirov Oblast|ກິໂຣບ
+Samara, Russia|ຊາມາຣາ
+Stockholm|ສະຕອກໂຮມ|ສະວີເດັນ
+Ljubljana|ລູບລີຍານາ
+Bratislava|ບຣາທິສລາວາ
+San Marino|ຊານມາຣີໂນ|ແຊນ ມາຣິໂນ
+Istanbul|ອິສຕັນບູລ໌
+Kyiv|Kyiv|ຂຽບ|ຢູເຄຣນ
+Simferopol|ຊີມເຟໂລໂປ
+Vatican|ວາຕິກັນ
+Antananarivo|ອັນຕານານາຣິໂວ
+Mauritius|ເມົາຣິທຽສ|ມົວຣິຊຽສ
+Maldives|ມັລດີຟ|ມັນດິຟ
+Reunion|ເຣອູນິຢົງ|ເຣອູນິຍົງ
+Mayotte|ມາຢັອດເຕ|ມາຢັອດ
+Honolulu|ໂຮໂນລູລູ
+Pago Pago|ປາໂກປາໂກ
+Rarotonga|ຣາໂຣຕອງກາ
+Galapagos|ກາລາປາກອສ
+Fiji|ຟູຈິ|ຟິຈິ
+Guam|ກວມ|ກວາມ
+Tarawa|ຕາຣາວາ
+Majuro|ມາຈູໂຣ
+Saipan|ໄຊປານ
+Noumea|ນູເມອາ
+Norfolk, Virginia|ນໍຟອລ໌ກ
+Nauru|ນາອູຣູ
+Niue|ນີອູເອ
+Auckland|ອັກແລນ
+Tahiti|ທາຮີຕິ
+Port Moresby|ພອດ ມໍເຣສບີ|ປາປົວນິວກີນີ
+Pitcairn|ພິດແຄນ|ໝູ່ເກາະພິດແຄນ
+Palau|ປາເລົາ|ປາລາວ
+Funafuti|ຟູນະຟູຕິ
+Apia|ເອປີອາ
+Afghanistan|ອາຟການິດສະຖານ
+Albania|ແອວເບເນຍ
+Armenia|ອາເມເນຍ
+Angola|ແອງໂກລາ
+American Samoa|ອາເມຣິກາ ຊາມົວ
+Canberra|Canberra|ອອສເຕຣເລຍ
+Aland Islands|ຫມູ່ເກາະໂອລັນ
+Azerbaijan|ອາເຊີໄບຈານ
+Burkina Faso|ເບີກິນາ ຟາໂຊ
+Bulgaria|ບັງກາເຣຍ
+Burundi|ບູຣຸນດິ
+Benin|ເບນິນ
+Bolivia|ໂບລິເວຍ
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |ຄາຣິບບຽນ ເນເທີແລນ
+Brasilia|Brasilia|ບຣາຊິວ
+Bahamas|ບາຮາມາສ
+Bhutan|ພູຖານ
+Botswana|ບອດສະວານາ
+Belarus|ເບລາຣຸສ
+Ottawa|Ottawa|ແຄນາດາ
+Central African Republic|ສາທາລະນະລັດອາຟຣິກາກາງ
+Ivory Coast|Ivory Coast|ໂຄຕີ ວົວ
+Cook Islands|ໝູ່ເກາະຄຸກ
+Cameroon|ຄາເມຣູນ
+Beijing|Beijing|ຈີນ
+Cuba|ຄິວບາ
+Christmas Island|ເກາະຄຣິສມາດ
+Cyprus|ໄຊປຣັສ
+Dominican Republic|ສາທາລະນະລັດ ໂດມິນິກັນ
+Algeria|ອັລຈິເຣຍ
+Quito|Quito|ເອກວາດໍ
+Estonia|ເອສໂຕເນຍ
+Western Sahara|ຊາຮາຣາຕາເວັນຕົກ
+Eritrea|ເອຣິເທຣຍ
+Ethiopia|ອີທິໂອເປຍ
+Falkland Islands|ຫມູ່ເກາະຟອກແລນ
+Palikir|Palikir|ໄມໂຄຣນີເຊຍ
+Faroe Islands|ຫມູ່ເກາະແຟໂຣ
+Gabon|ກາບອນ
+London|London|ສະຫະລາດຊະອະນາຈັກ|ສະຫະລາຊະອານາຈັກ
+Tbilisi, Georgia|ທິບີລີຊີ|ຈໍເຈຍ
+French Guiana|ເຟຣນຊ໌ ກຸຍອານາ
+Ghana|ການາ
+Greenland|ກຣີນແລນ
+Gambia|ສາທາລະນະລັດແກມເບຍ
+Guinea|ກິນີ
+Equatorial Guinea|ເອຄົວໂທຣຽວ ກີນີ
+Athens|Athens|ກຣີຊ
+Guinea-Bissau|ກິນີ-ບິສເຊົາ
+Honduras|ຮອນດູຣັສ
+Croatia|ໂຄຣເອເທຍ
+Haiti|ໄຮຕິ
+Canary Islands|ໝູ່ເກາະຄານາຣີ
+Dublin|Dublin|ໄອແລນ
+India|ອິນເດຍ
+Iraq|ອີຣັກ
+Iran|ອີຣານ
+Iceland|ໄອສແລນ
+Jordan|ຈໍແດນ
+Kyrgyzstan|ຄຽກກິດສະຖານ
+Cambodia|ກຳປູເຈຍ
+Kiribati|ຄິຣິບາທິ
+Comoros|ໂຄໂມໂຣສ
+North Korea|ເກົາຫລີເໜືອ
+Cayman Islands|ໝູ່ເກາະ ເຄແມນ
+Kazakhstan|ຄາຊັກສະຖານ
+Laos|ລາວ
+Lebanon|ເລບານອນ
+Liechtenstein|ລິດເທນສະຕາຍ
+Sri Lanka|ສີລັງກາ
+Liberia|ລິເບີເຣຍ
+Lesotho|ເລໂຊໂທ
+Lithuania|ລິທົວເນຍ
+Latvia|ລັດເວຍ
+Libya|ລິເບຍ
+Morocco|ໂມຣັອກໂຄ
+Moldova|ໂມນໂດວາ
+Montenegro|ມອນເຕເນໂກຣ
+Saint Martin|ເຊນ ມາທິນ
+Madagascar|ມາດາກາສະກາ
+Marshall Islands|ຫມູ່ເກາະມາແຊວ
+North Macedonia|ແມຊິໂດເນຍເໜືອ
+Mali|ມາລີ
+Nay Pyi Taw|Nay Pyi Taw|ມຽນມາ (ເບີມາ)
+Macao|ມາກາວ
+Northern Mariana Islands|ໝູ່ເກາະມາເຣຍນາຕອນເໜືອ
+Mauritania|ມົວຣິເທເນຍ
+Malawi|ມາລາວີ
+Mozambique|ໂມແຊມບິກ
+Namibia|ນາມີເບຍ
+New Caledonia|ນິວ ຄາເລໂດເນຍ
+Niger|ນິເຈີ
+Norfolk Island|ເກາະນໍໂຟກ
+Lagos|Lagos|ໄນຈີເຣຍ
+Nicaragua|ນິກຄາຣາກົວ
+Kathmandu|Kathmandu|ເນປານ
+Wellington|Wellington|ນິວຊີແລນ
+Oman|ໂອມານ
+French Polynesia|ເຟຣນຊ໌ ໂພລິນີເຊຍ
+Palestinian Territory|Palestinian Territory|ດິນແດນປາເລດສະຕິນ|ປາເລດສະຕິນ
+Paraguay|ພາຣາກວຍ
+Serbia|ເຊີເບຍ
+Rwanda|ຣວັນດາ
+Solomon Islands|ຫມູ່ເກາະໂຊໂລມອນ
+Seychelles|ເຊເຊວເລສ
+Sudan|ຊູດານ
+Slovenia|ສະໂລເວເນຍ
+Slovakia|ສະໂລວາເກຍ
+Sierra Leone|ເຊຍຣາ ລີໂອນ
+Senegal|ເຊນີໂກລ
+Somalia|ໂຊມາເລຍ
+Suriname|ຊູຣິນາມ
+South Sudan|ຊູດານໃຕ້
+Sint Maarten|ຊິນ ມາເທັນ
+Syria|ຊີເຣຍ
+Eswatini|ເອສະວາຕິນີ
+Chad|ຊາດ
+Togo|ໂຕໂກ
+Tajikistan|ທາຈິກິດສະຖານ
+Timor Leste|ທິມໍ-ເລສເຕ
+Turkmenistan|ເທີກເມນິສະຖານ
+Tunisia|ຕູນິເຊຍ
+Tonga|ທອງກາ
+Turkey|Turkey|ເທີຄີ
+Tuvalu|ຕູວາລູ
+Tanzania|ທານຊາເນຍ
+Uganda|ອູການດາ
+Washington D.C.|Washington D.C.|ສະຫະລັດ
+Uruguay|ອູຣຸກວຍ
+Vatican City|ນະຄອນ ວາຕິກັນ
+Venezuela|ເວເນຊູເອລາ
+British Virgin Islands|ໝູ່ເກາະ ເວີຈິນຂອງອັງກິດ
+U.S. Virgin Islands|ໝູ່ເກາະ ເວີຈິນ ຂອງສະຫະລັດ
+Ho Chi Minh|Ho Chi Minh|ຫວຽດນາມ
+Vanuatu|ວານົວຕູ
+Samoa|ຊາມົວ
+Kosovo|ໂຄໂຊໂວ
+Yemen|ເຢເມນ
+Zambia|ແຊມເບຍ
+Zimbabwe|ຊິມບັບເວ
+Guangzhou|ກວ່າງໂຈວ
+Barcelona, Spain|ບາກເຊໂລນ
+Bordeaux|ບອກໂດ
+Arvada|ອາວາດາ
+Udine|ອູດີເນ
+Pacific|ລອສແອນເຈລີສ
+Mountain|ເດັນເວີ
+US Central|ຊິຄາໂກ
+Eastern|ນິວຢອກ
+Asmera|ອັສມາຣາ
+Ceuta|ຊີວຕາ
+Rio Gallegos|ຣິໂກ ແກວເລກອສ
+Jujuy|ຈູຈຸຍ
+Eirunepe|ເອຣຸເນປີ
+Noronha|ນໍຣອນຮາ
+Dawson|ດໍສັນ
+Inuvik|ອີນູວິກ
+Fort Nelson|ຟອດ ເນວສັນ
+Dawson Creek|ດໍສັນ ຄຣີກ
+Creston|ເຄຣສຕັນ
+Swift Current|ສະວິຟ ເຄີເຣນ
+Cambridge Bay|ແຄມບຣິດ ເບ
+Resolute|ເຣໂຊລຸດ
+Rankin Inlet|ແຣນກິນ ອິນເລັດ
+Coral Harbour|ອາທິໂຄຄານ
+Moncton|ມອນຕັນ
+Goose Bay|ກູສເບ
+Glace Bay|ເກລດເບ
+Blanc-Sablon|ບລານ-ຊາບລອນ
+Thule|ທູເລ
+Godthab|ນູກ
+Scoresbysund|ອິໂຕຄໍທົວມິດ
+Danmarkshavn|ເດນມາກແຊນ
+St Kitts|ເຊນ ຄິດສ໌
+Cayman|ເຄແມນ
+Bahia Banderas|ບາເຮຍ ແບນເດີຣາສ
+Ojinaga|ໂອຈິນາກາ
+Miquelon|ມິກົວລອນ
+Lower Princes|ໂລເວີ ພຣິນຊ໌ ຄວດເຕີ
+Grand Turk|ແກຣນ ເທີກ
+Adak|ອາແດກ
+Nome|ນອມ
+Yakutat|ຢາຄູຕັດ
+Sitka|ຊິດກາ
+Metlakatla|ເມັດລາກັດລາ
+Menominee|ເມໂນມິນີ
+St Vincent|ເຊນ ວິນເຊນ
+Tortola|ທໍໂຕລາ
+St Thomas|ເຊນ ໂທມັສ
+Famagusta|ຟາມາກັສທາ
+Hovd|ຮອບ
+Katmandu|ຄັດມັນດູ
+Khandyga|ແຄນດີກາ
+Sakhalin|ຊາຄາລິນ
+Ust-Nera|ອຸສ ເນຣາ
+Srednekolymsk|ສຣິລເນັກໂກລີດ
+Canary|ຄານາຣີ
+Faeroe|ແຟໂຣ
+South Georgia|ເຊົາຈໍເຈຍ
+Eucla|ຢູຄລາ
+Broken Hill|ໂບຣກເຄນ ຮິວ
+Lindeman|ລິນດີແມນ
+Lord Howe|ໂລດໂຮວີ
+Busingen|ບັດຊິນເກນ
+Cocos|ໂຄໂຄສ|ຫມູ່ເກາະໂກໂກສ
+Christmas|ຄຣິດສະມາດ
+Chagos|ຊາໂກສ
+Comoro|ໂຄໂມໂຣ
+Mahe|ມາເຮ
+Kerguelen|ແກເກີເລນ
+Easter|ເອສເຕີ
+Truk|ຈັກ
+Ponape|ປົນເປີຍ
+Kosrae|ຄໍສແຣ
+Enderbury|ແຄນຕອນ
+Kiritimati|ຄີຣິທີມາຕີ
+Kwajalein|ຄວາຈາເລນ
+Chatham|ແຊແທມ
+Marquesas|ມາຄິວຊາສ
+Gambier|ແກມເບຍ
+Bougainville|ເວລາຕາມເຂດບູນກຽນວິວ
+Guadalcanal|ກົວດັລຄະແນລ
+Fakaofo|ຟາກາວໂຟ
+Tongatapu|ຕອງກາຕາປູ
+Midway|ມິດເວ
+Wake|ເວກ
+Efate|ເອຟາເຕ
+Wallis|ວາລິດ
+Ascension Island|ເກາະອາເຊນຊັນ
+Antigua & Barbuda|ແອນທິກົວ ແລະ ບາບູດາ
+Antarctica|ແອນຕາດຕິກາ
+Bosnia & Herzegovina|ບອດສະເນຍ ແລະ ແຮສໂກວີນາ
+Bouvet Island|ເກາະບູເວດ
+Congo - Kinshasa|ຄອງໂກ - ຄິນຊາຊາ
+Congo - Brazzaville|ຄອງໂກ - ບຣາຊາວິວ
+Clipperton Island|ເກາະຄລິບເປີຕັນ
+Sark|ຊາກຄ໌
+Diego Garcia|ດິເອໂກ ກາເຊຍ
+Ceuta & Melilla|ເຊວຕາ & ເມລິນລາ
+European Union|ສະຫະພາບຢູໂຣບ
+Eurozone|ເຂດຢູໂຣບ
+South Georgia & South Sandwich Islands|ໝູ່ເກາະ ຈໍເຈຍຕອນໃຕ້ ແລະ ແຊນວິດຕອນໃຕ້
+Hong Kong SAR China|ຮົງກົງ ເຂດປົກຄອງພິເສດ ຈີນ
+Heard Island & McDonald Islands|ໝູ່ເກາະເຮີດ & ແມັກໂດນອລ
+British Indian Ocean Territory|ເຂດແດນອັງກິດໃນມະຫາສະໝຸດອິນເດຍ
+St. Kitts & Nevis|ເຊນ ຄິດ ແລະ ເນວິສ
+Macao SAR China|ມາກາວ ເຂດປົກຄອງພິເສດ ຈີນ
+St. Pierre & Miquelon|ເຊນ ປີແອ ມິເກວລອນ
+Outlying Oceania|ເຂດຫ່າງໄກໂອຊີເນຍ
+Svalbard & Jan Mayen|ສະວາບາ ແລະ ແຢນ ມາເຢນ
+São Tomé & Príncipe|ເຊົາທູເມ ແລະ ພຣິນຊິບ
+Tristan da Cunha|ທຣິສຕັນ ດາ ກັນຮາ
+Turks & Caicos Islands|ໝູ່ເກາະ ເທີກ ແລະ ໄຄໂຄສ
+French Southern and Antarctic Lands|ເຂດແດນທາງໃຕ້ຂອງຝຮັ່ງ
+Tokelau|ໂຕເກເລົາ
+Trinidad & Tobago|ທຣິນິແດດ ແລະ ໂທແບໂກ
+U.S. Outlying Islands|ໝູ່ເກາະຮອບນອກຂອງສະຫະລັດຯ
+United Nations|ສະຫະປະຊາຊາດ
+UN|ຢູເອັນ
+St. Vincent & Grenadines|ເຊນ ວິນເຊນ ແລະ ເກຣເນດິນ
+Wallis & Futuna|ວາລລິສ ແລະ ຟູຕູນາ
+Pseudo-Accents|ສຳນຽງຊູໂດ
+Pseudo-Bidi|ຊູໂດບີດີ
+Unknown Region|ຂົງເຂດທີ່ບໍ່ຮູ້ຈັກ

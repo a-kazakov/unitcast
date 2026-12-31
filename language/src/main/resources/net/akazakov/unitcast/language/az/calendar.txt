@@ -1,0 +1,98 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: AZ , . day 24
+latin: yes
+plural one: n = 1
+month 1: yanvar, yan
+month 2: fevral, fev
+month 3: mart, mar
+month 4: aprel, apr
+month 5: may
+month 6: iyun, iyn
+month 7: iyul, iyl
+month 8: avqust, avq
+month 9: sentyabr, sen
+month 10: oktyabr, okt
+month 11: noyabr, noy
+month 12: dekabr, dek
+weekday 1: Bazar ertəsi, B.e., B.e
+last-weekday 1: keçən bazar ertəsi
+this-weekday 1: bu bazar ertəsi
+next-weekday 1: gələn bazar ertəsi
+weekday 2: Çərşənbə axşamı, Ç.a., Ç.a
+last-weekday 2: keçən çərşənbə axşamı
+this-weekday 2: bu çərşənbə axşamı
+next-weekday 2: gələn çərşənbə axşamı
+weekday 3: Çərşənbə, Ç., Ç
+last-weekday 3: keçən çərşənbə
+this-weekday 3: bu çərşənbə
+next-weekday 3: gələn çərşənbə
+weekday 4: Cümə axşamı, C.a., C.a
+last-weekday 4: keçən cümə axşamı
+this-weekday 4: bu cümə axşamı
+next-weekday 4: gələn cümə axşamı
+weekday 5: Cümə, C., C
+last-weekday 5: keçən cümə
+this-weekday 5: bu cümə
+next-weekday 5: gələn cümə
+weekday 6: Şənbə, Ş., Ş
+last-weekday 6: keçən şənbə
+this-weekday 6: bu şənbə
+next-weekday 6: gələn şənbə
+weekday 7: Bazar, B., B
+last-weekday 7: keçən bazar
+this-weekday 7: bu bazar
+next-weekday 7: gələn bazar
+from-today 0: bu gün
+from-today 1: sabah
+from-today -1: dünən
+before-noon: AM
+after-noon: PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: {0} il sonra
+ahead day: {0} gün sonra
+ahead hour: {0} saat sonra
+ahead minute: {0} dəqiqə sonra
+ahead second: {0} saniyə sonra
+passed year: {0} il əvvəl
+passed day: {0} gün əvvəl
+passed hour: {0} saat əvvəl
+passed minute: {0} dəqiqə əvvəl
+passed second: {0} saniyə əvvəl
+number 0: sıfır
+number 1: bir
+number 2: iki
+number 3: üç
+number 4: dörd
+number 5: beş
+number 6: altı
+number 7: yeddi
+number 8: səkkiz
+number 9: doqquz
+number 10: on
+number 11: on bir
+number 12: on iki
+number 13: on üç
+number 14: on dörd
+number 15: on beş
+number 16: on altı
+number 17: on yeddi
+number 18: on səkkiz
+number 19: on doqquz
+number 20: iyirmi
+number 30: otuz
+number 40: qırx
+number 50: əlli
+number 60: atmış
+number 70: yetmiş
+number 80: səqsən
+number 90: doxsan
+number 100: bir yüz
+number 200: iki yüz
+number 300: üç yüz
+number 400: dörd yüz
+number 500: beş yüz
+number 600: altı yüz
+number 700: yeddi yüz
+number 800: səkkiz yüz
+number 900: doqquz yüz

@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: GE , _ day 24
+latin: yes
+plural one: n = 1
+month 1: იანვარი, იან
+month 2: თებერვალი, თებ
+month 3: მარტი, მარ
+month 4: აპრილი, აპრ
+month 5: მაისი, მაი
+month 6: ივნისი, ივნ
+month 7: ივლისი, ივლ
+month 8: აგვისტო, აგვ
+month 9: სექტემბერი, სექ
+month 10: ოქტომბერი, ოქტ
+month 11: ნოემბერი, ნოე
+month 12: დეკემბერი, დეკ
+weekday 1: ორშაბათი, ორშ, ორშაბათს
+last-weekday 1: გასულ ორშაბათს
+this-weekday 1: ამ ორშაბათს
+next-weekday 1: მომავალ ორშაბათს
+weekday 2: სამშაბათი, სამ, სამშაბათს
+last-weekday 2: გასულ სამშაბათს
+this-weekday 2: ამ სამშაბათს
+next-weekday 2: მომავალ სამშაბათს
+weekday 3: ოთხშაბათი, ოთხ, ოთხშაბათს
+last-weekday 3: გასულ ოთხშაბათს
+this-weekday 3: ამ ოთხშაბათს
+next-weekday 3: მომავალ ოთხშაბათს
+weekday 4: ხუთშაბათი, ხუთ, ხუთშაბათს
+last-weekday 4: გასულ ხუთშაბათს
+this-weekday 4: ამ ხუთშაბათს
+next-weekday 4: მომავალ ხუთშაბათს
+weekday 5: პარასკევი, პარ, პარასკევს
+last-weekday 5: გასულ პარასკევს
+this-weekday 5: ამ პარასკევს
+next-weekday 5: მომავალ პარასკევს
+weekday 6: შაბათი, შაბ, შაბათს
+last-weekday 6: გასულ შაბათს
+this-weekday 6: ამ შაბათს
+next-weekday 6: მომავალ შაბათს
+weekday 7: კვირა, კვი, კვირას
+last-weekday 7: გასულ კვირას
+this-weekday 7: ამ კვირას
+next-weekday 7: მომავალ კვირას
+from-today 0: დღეს
+from-today 1: ხვალ
+from-today 2: ზეგ
+from-today -1: გუშინ
+from-today -2: გუშინწინ
+before-noon: AM
+after-noon: PM
+date: {day} {month}, {year}
+time: {time} {half}
+ahead year: {0} წელიწადში
+ahead day: {0} დღეში
+ahead hour: {0} საათში
+ahead minute: {0} წუთში
+ahead second: {0} წამში
+passed year: {0} წლის წინ
+passed day: {0} დღის წინ
+passed hour: {0} საათის წინ
+passed minute: {0} წუთის წინ
+passed second: {0} წამის წინ
+number 0: ნული
+number 1: ერთი
+number 2: ორი
+number 3: სამი
+number 4: ოთხი
+number 5: ხუთი
+number 6: ექვსი
+number 7: შვიდი
+number 8: რვა
+number 9: ცხრა
+number 10: ათი
+number 11: თერთმეტი
+number 12: თორმეტი
+number 13: ცამეტი
+number 14: თოთხმეტი
+number 15: თხუთმეტი
+number 16: თექვსმეტი
+number 17: ჩვიდმეტი
+number 18: თრვამეტი
+number 19: ცხრამეტი
+number 20: ოცი
+number 21: ოცდაერთი
+number 22: ოცდაორი
+number 23: ოცდასამი
+number 24: ოცდაოთხი
+number 25: ოცდახუთი
+number 26: ოცდაექვსი
+number 27: ოცდაშვიდი
+number 28: ოცდარვა
+number 29: ოცდაცხრა
+number 30: ოცდაათი
+number 31: ოცდათერთმეტი
+number 32: ოცდათორმეტი
+number 33: ოცდაცამეტი
+number 34: ოცდათოთხმეტი
+number 35: ოცდათხუთმეტი
+number 36: ოცდათექვსმეტი
+number 37: ოცდაჩვიდმეტი
+number 38: ოცდათრვამეტი
+number 39: ოცდაცხრამეტი
+number 40: ორმოცი
+number 41: ორმოცდაერთი
+number 42: ორმოცდაორი
+number 43: ორმოცდასამი
+number 44: ორმოცდაოთხი
+number 45: ორმოცდახუთი
+number 46: ორმოცდაექვსი
+number 47: ორმოცდაშვიდი
+number 48: ორმოცდარვა
+number 49: ორმოცდაცხრა
+number 50: ორმოცდაათი
+number 51: ორმოცდათერთმეტი
+number 52: ორმოცდათორმეტი
+number 53: ორმოცდაცამეტი
+number 54: ორმოცდათოთხმეტი
+number 55: ორმოცდათხუთმეტი
+number 56: ორმოცდათექვსმეტი
+number 57: ორმოცდაჩვიდმეტი
+number 58: ორმოცდათრვამეტი
+number 59: ორმოცდაცხრამეტი
+number 60: სამოცი
+number 61: სამოცდაერთი
+number 62: სამოცდაორი
+number 63: სამოცდასამი
+number 64: სამოცდაოთხი
+number 65: სამოცდახუთი
+number 66: სამოცდაექვსი
+number 67: სამოცდაშვიდი
+number 68: სამოცდარვა
+number 69: სამოცდაცხრა
+number 70: სამოცდაათი
+number 71: სამოცდათერთმეტი
+number 72: სამოცდათორმეტი
+number 73: სამოცდაცამეტი
+number 74: სამოცდათოთხმეტი
+number 75: სამოცდათხუთმეტი
+number 76: სამოცდათექვსმეტი
+number 77: სამოცდაჩვიდმეტი
+number 78: სამოცდათრვამეტი
+number 79: სამოცდაცხრამეტი
+number 80: ოთხმოცი
+number 81: ოთხმოცდაერთი
+number 82: ოთხმოცდაორი
+number 83: ოთხმოცდასამი
+number 84: ოთხმოცდაოთხი
+number 85: ოთხმოცდახუთი
+number 86: ოთხმოცდაექვსი
+number 87: ოთხმოცდაშვიდი
+number 88: ოთხმოცდარვა
+number 89: ოთხმოცდაცხრა
+number 90: ოთხმოცდაათი
+number 91: ოთხმოცდათერთმეტი
+number 92: ოთხმოცდათორმეტი
+number 93: ოთხმოცდაცამეტი
+number 94: ოთხმოცდათოთხმეტი
+number 95: ოთხმოცდათხუთმეტი
+number 96: ოთხმოცდათექვსმეტი
+number 97: ოთხმოცდაჩვიდმეტი
+number 98: ოთხმოცდათრვამეტი
+number 99: ოთხმოცდაცხრამეტი
+number 100: ასი
+number 200: ორასი
+number 300: სამასი
+number 400: ოთხასი
+number 500: ხუთასი
+number 600: ექვსასი
+number 700: შვიდასი
+number 800: რვაასი
+number 900: ცხრაასი

@@ -1,0 +1,330 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|jótta|
+^zetta|setta|
+^exa|exa|
+^peta|peta|
+^tera|tera|
+^giga|gíga|
+^mega|mega|
+^kilo|kíló|
+^hecto|hektó|
+^deca|deka|
+^deci|desi|
+^centi|senti|
+^milli|milli|
+^micro|míkró|μ
+^nano|nanó|
+^pico|píkó|
+^femto|femtó|
+^atto|attó|
+^zepto|septó|
+^yocto|jóktó|
+^kibi|kíbí|
+^mebi|mebí|
+^gibi|gíbí|
+^tebi|tebí|
+^pebi|pebí|
+^exbi|exbí|
+meter|one=metri;metrar||+metra,+metrum
+mile|one=míla;mílur|mí|mí
+yard|one=yard;yardar||
+foot|fet|fet|
+inch|one=tomma;tommur|t.|t.
+furlong|furlong|fur|fur
+fathom|one=faðmur;faðmar|fth|fth
+nautical-mile|one=sjómíla;sjómílur|sml|sml
+light-year|ljósár|ljósár|
+astronomical-unit|one=stjarnfræðieining;stjarnfræðieiningar|se|se
+parsec|parsek||
+chain|chain|chain|
+rod|rod|rod|
+gram|one=gramm;grömm||+grammi,+gramms,+grömmum,+gramma
+ounce|one=únsa;únsur||
+pound|pund||
+stone|one=stone;stones|st|st
+tonne|tonn|tn|tonni,tonns,tonnum,tonna,tn
+short-ton|one=bandarískt tonn;bandarísk tonn|BNA tn|BNA tn,BNA tonn
+troy-ounce|one=troyesúnsa;troyesúnsur|oz t|oz t,troyesoz
+carat|one=karat;karöt|kt.|karati,karats,karötum,karata,kt.
+grain|one=ögn;alone=ögn;agnir|one=ögn;agnir|
+slug|slug|slug|
+solar-mass|one=sólmassi;sólmassar|Msól|Msól
+liter|one=lítri;lítrar|l|+lítra,+lítrum,l
+cup|one=bolli;bollar|one=bolli;bollar|
+gallon|gallon||
+imperial-gallon|breskt gallon|breskt gal.|breskt gal.
+fluid-ounce|one=vökvaúnsa;vökvaúnsur||
+pint|one=hálfpottur;hálfpottar|hálfp.|hálfp.
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|one=kvart;kvartar||qts
+tablespoon|one=matskeið;matskeiðar|msk|msk
+teaspoon|one=teskeið;teskeiðar|tsk|tsk
+bushel|one=skeppa;skeppur|one=skeppa;skeppur|
+oil-barrel|one=tunna;tunnur|one=tunna;tunnur|
+acre-foot|ekrufet|ekrufet|
+acre|one=ekra;ekrur|ek.|ek.
+hectare|one=hektari;hektarar||hektara,hekturum
+dunam|one=dúnam;dúnöm|dúnam|
+second|one=sekúnda;sekúndur|sek.|+sekúndu,+sekúndum,+sekúndna,sek.
+minute|one=mínúta;mínútur|mín.|mínútu,mínútum,mínútna,mín.
+hour|one=klukkustund;klukkustundir|klst.|klukkustundar,klukkustundum,klukkustunda,klst.
+day|one=dagur;dagar|one=dagur;dagar|dag,degi,dags,daga,dögum
+week|one=vika;vikur|one=vika;vikur|viku,vikum,vikna
+fortnight|alone=fortnight;fw|fw|
+month|one=mánuður;mánuðir|mán.|mánuð,mánuði,mánaðar,mánuðum,mánaða,mán.
+year|ár|ár|ári,árs,árum,ára
+decade|one=áratugur;áratugir|árat.|áratug,áratugi,áratugs,áratugum,áratuga,árat.
+century|one=öld;aldir|árh|+aldar,+öldum,+alda,árh
+celsius|one=gráða á Celsíus;gráður á Celsíus||gráðu á Celsíus,gráðum á Celsíus
+fahrenheit|one=gráða á Fahrenheit;gráður á Fahrenheit||
+kelvin|kelvin||+kelvins,+kelvinum,+kelvina
+rankine|°R||
+knot|one=hnútur;hnútar|kn|kn
+light-speed|one=ljóshraði;alone=ljóshraði;ljóshraðar|one=ljóshraði;ljóshraðar|
+standard-gravity|one=þyngdarhröðun;alone=þyngdarhröðun;þyngdarhraðanir|G|þyngdarhröðunar,þyngdarhröðunum,þyngdarhraðana,G,g-hröðun
+newton|njúton||+njútoni,+njútons
+pound-force|one=kraftur punds;kraftar punds||
+kilogram-force|kílópond||
+poundal|pdl||
+dyne|dyn||
+newton-meter|one=njútonmetri;njútonmetrar|N⋅m|njútonmetra,njútonmetrum,N⋅m
+pound-foot|pundfet|lbf⋅ft|lbf⋅ft
+joule|júl||+júli,+júls,+júlum,+júla
+calorie|one=kaloría;kaloríur||kaloríu,kaloríum
+kilocalorie|one=kílókaloría;kílókaloríur||kílókaloríu,kílókaloríum
+electronvolt|rafeindarvolt||
+btu|one=Bresk varmaeining;Breskar varmaeiningar|Btu|Btu
+therm|one=bandarísk varmaeining;bandarískar varmaeiningar|one=bna varmaeining;bna varmaeiningar|bna varmaeining,bna varmaeiningar
+watt|one=vatt;vött||+vatti,+vatts,+vöttum,+vatta
+horsepower|one=hestafl;hestöfl|hö|hö
+pascal|one=paskal;pasköl||+paskali,+paskals,+paskölum,+paskala
+bar|one=bar;bör|one=bar;bör|+bari,+bars,+börum,+bara
+atmosphere|one=loftþyngd;loftþyngdir||loftþyngdar,loftþyngdum,loftþyngda
+millimeter-mercury|one=millimetri af kvikasilfri;millimetrar af kvikasilfri|mm Hg|millimetra af kvikasilfri,millimetrum af kvikasilfri,mm Hg
+inch-mercury|one=tomma af kvikasilfri;tommur af kvikasilfri|to Hg|to Hg
+byte|bæti|bæti|bætis,bætum,bæta
+bit|one=biti;bitar|one=biti;bitar|bita,bitum
+hertz|hertz||+hertzi,+hertzum,+hertza
+revolution|one=snúningur;alone=snúningur;snúningar|sn.|snúning,snúningi,snúnings,snúninga,snúningum,sn.
+radian|one=radían;radíanar||+radíani,+radíans,+radíana,+radíönum
+degree|one=gráða;gráður||gráðu,gráðum
+arcminute|one=bogamínúta;bogamínútur|bogamín.|bogamínútu,bogamínútum,bogamínútna,bogamín.
+arcsecond|one=bogasekúnda;bogasekúndur|bogasek.|+bogasekúndu,+bogasekúndum,+bogasekúndna,bogasek.
+ampere|amper||+amperi,+ampers,+amperum,+ampera
+volt|volt||+volti,+volts,+voltum,+volta
+ohm|óm||+ómi,+óms,+ómum,+óma
+farad|one=farad;faröd||
+coulomb|kúlomb||
+sievert|sívert||
+gray|grei||
+becquerel|bekerel||
+lumen|lúmen||+lúmeni,+lúmens,+lúmenum,+lúmena
+candela|kerti|kerti|+kertis,+kertum,+kerta
+lux|lúx||+lúxi,+lúxum,+lúxa
+liter-per-100-km|one=lítri á 100 kílómetra;lítrar á 100 kílómetra|l/100 km|lítra á 100 kílómetra,lítrum á 100 kílómetra,l/100 km
+kilowatt-hour-per-100-km|one=kílóvatt á 100 kílómetra;alone=kWh/100km;kílóvött á 100 kílómetra|kWh/100km|kílóvatti á 100 kílómetra,kílóvatts á 100 kílómetra,kílóvöttum á 100 kílómetra,kílóvatta á 100 kílómetra
+item|atriði|atriði|atriðis,atriðum,atriða
+kilowatt-hour|one=kílóvattstund;kílóvattstundir|kWh|kílóvattstundar,kílóvattstundum,kílóvattstunda,kWh
+>kilometer^2|ferkílómetri,ferkílómetrar,ferkílómetra,ferkílómetrum,km²
+>meter^2|fermetri,fermetrar,fermetra,fermetrum,m²
+>centimeter^2|fersentimetri,fersentimetrar,fersentimetra,fersentimetrum,cm²
+>mile^2|fermíla,fermílur
+>yard^2|feryard,feryardar,yd²,yardar²
+>foot^2|ferfet
+>inch^2|fertomma,fertommur,t²,tommur²
+>kilometer^3|rúmkílómetri,rúmkílómetrar,rúmkílómetra,rúmkílómetrum,km³
+>meter^3|rúmmetri,rúmmetrar,rúmmetra,rúmmetrum,m³
+>centimeter^3|rúmsentimetri,rúmsentimetrar,rúmsentimetra,rúmsentimetrum,cm³
+>mile^3|rúmmíla,rúmmílur,mí³
+>yard^3|rúmyard,rúmyardar,yd³,yardar³
+>foot^3|rúmfet,fet³
+>inch^3|rúmtomma,rúmtommur,t³,tommur³
+>kilometer/hour|kílómetri á klukkustund,kílómetrar á klukkustund,kílómetra á klukkustund,kílómetrum á klukkustund,km/klst.
+>meter/second|metri á sekúndu,metrar á sekúndu,metra á sekúndu,metrum á sekúndu,=m/s,metrar/sek.
+>mile/hour|míla á klukkustund,mílur á klukkustund,míla/klst.,=mílur/klst.
+>mile/gallon|míla á gallon,mílur á gallon,=mí./gal.,mílur/gallon
+>mile/imperial-gallon|míla á breskt gallon,mílur á breskt gallon,=mí./br.g.,mílur/breskt gal.
+>liter/kilometer|lítri á kílómetra,lítrar á kílómetra,lítra á kílómetra,lítrum á kílómetra,l/km,lítrar/km
+>pound-force/inch^2|pund á fertommu,=psi
+=USD||Bandaríkjadalur,Bandaríkjadalir
+=EUR||evra,evrur
+=JPY||japanskt jen,japönsk jen,jen
+=GBP||sterlingspund
+=CNY||kínverskt júan,kínversk júön,júan,júön
+=CHF||svissneskur franki,svissneskir frankar,franki,frankar
+=AUD||ástralskur dalur,ástralskir dalir,dalur,dalir
+=CAD||Kanadadalur,Kanadadalir
+=HKD||Hong Kong-dalur,Hong Kong-dalir,dalur,dalir
+=SGD||singapúrskur dalur,singapúrskir dalir,dalur,dalir
+=INR||indversk rúpía,indverskar rúpíur,rúpía,rúpíur
+=KRW||suðurkóreskt vonn,suðurkóresk vonn,vonn
+=SEK||sænsk króna,sænskar krónur,króna,krónur
+=NZD||nýsjálenskur dalur,nýsjálenskir dalir,dalur,dalir
+=MXN||mexíkóskur pesi,mexíkóskir pesar,pesi,pesar
+=NOK||norsk króna,norskar krónur,króna,krónur
+=TWD||taívanskur dalur,taívanskir dalir,dalur,dalir
+=BRL||brasilískt ríal,brasilísk ríöl,ríal,ríöl
+=ZAR||suðurafrískt rand,suðurafrísk rönd,rand,rönd
+=PLN||pólskt slot,pólsk slot,slot
+=DKK||dönsk króna,danskar krónur,króna,krónur
+=IDR||indónesísk rúpía,indónesískar rúpíur,rúpía,rúpíur
+=TRY||tyrknesk líra,tyrkneskar lírur,líra,lírur
+=THB||taílenskt bat,taílensk böt,bat,böt
+=ILS||nýr ísraelskur sikill,nýir ísraelskir siklar,sikill,siklar
+=HUF||ungversk fórinta,ungverskar fórintur,fórinta,fórintur
+=CZK||tékknesk króna,tékkneskar krónur,króna,krónur
+=CLP||síleskur pesi,síleskir pesar,pesi,pesar
+=PHP||filippseyskur pesi,filippseyskir pesar,pesi,pesar
+=COP||kólumbískur pesi,kólumbískir pesar,pesi,pesar
+=MYR||malasískt ringit,malasísk ringit,ringit
+=AED||arabískt dírham,arabísk dírhöm,dírham,dírhöm
+=SAR||sádíarabískt ríal,sádiarabískt ríal,sádiarabísk ríöl,ríal,ríöl
+=RON||rúmenskt lei,rúmensk lei,lei
+=PEN||perúskt sól,perúsk sól,sól
+=BGN||búlgarskt lef,búlgörsk lef,lef
+=RUB||rússnesk rúbla,rússneskar rúblur,rúbla,rúblur
+=ARS||argentínskur pesi,argentínskir pesar,pesi,pesar
+=BHD||bareinskur denari,bareinskir denarar,denari,denarar
+=PKR||pakistönsk rúpía,pakistanskar rúpíur,rúpía,rúpíur
+=NGN||nígerísk næra,nígerískar nærur,næra,nærur
+=BDT||bangladessk taka,bangladesskar tökur,taka,tökur
+=XOF||vesturafrískur franki,vesturafrískir frankar,franki,frankar
+=ETB||eþíópískt birr,eþíópísk birr,birr
+=CDF||kongóskur franki,kongóskir frankar,franki,frankar
+=EGP||egypskt pund,egypsk pund,pund
+=VND||víetnamskt dong,víetnömsk dong,dong
+=IRR||íranskt ríal,írönsk ríöl,ríal,ríöl
+=TZS||tansanískur skildingur,tansanískir skildingar,skildingur,skildingar
+=XAF||miðafrískur franki,miðafrískir frankar,franki,frankar
+=KES||kenískur skildingur,kenískir skildingar,skildingur,skildingar
+=MMK||mjanmarskt kjat,mjanmörsk kjöt,kjat,kjöt
+=SDG||súdanskt pund,súdönsk pund,pund
+=UGX||úgandskur skildingur,úgandskir skildingar,skildingur,skildingar
+=DZD||alsírskur denari,alsírskir denarar,denari,denarar
+=IQD||írakskur denari,írakskir denarar,denari,denarar
+=AFN||afgani,afganar
+=MAD||marokkóskt dírham,marokkósk dírhöm,dírham,dírhöm
+=AOA||angólsk kvansa,angólskar kvönsur,kvansa,kvönsur
+=UZS||úsbekskt súm,úsbeksk súm,súm
+=UAH||úkraínsk hrinja,úkraínskar hrinjur,hrinja,hrinjur
+=GHS||ganverskur sedi,ganverskir sedar,sedi,sedar
+=MZN||mósambískt metikal,mósambísk metiköl,metikal,metiköl
+=YER||jemenskt ríal,jemensk ríöl,ríal,ríöl
+=VES||venesúelskur bólívari,venesúelskir bólívarar,bólívari,bólívarar
+=NPR||nepölsk rúpía,nepalskar rúpíur,rúpía,rúpíur
+=MGA||Madagaskararjari,Madagaskararjarar
+=KPW||norðurkóreskt vonn,norðurkóresk vonn,vonn
+=SYP||sýrlenskt pund,sýrlensk pund,pund
+=LKR||srílönsk rúpía,srílanskar rúpíur,rúpía,rúpíur
+=MWK||malavísk kvaka,malavískar kvökur,kvaka,kvökur
+=ZMW||sambísk kvaka,sambískar kvökur,kvaka,kvökur
+=KZT||kasakst tengi,kasöksk tengi,tengi
+=GTQ||gvatemalskt kvesal,gvatemölsk kvesöl,kvesal,kvesöl
+=ZWG||simbabveskt gold
+=KHR||kambódískt ríal,kambódísk ríöl,ríal,ríöl
+=JOD||jórdanskur denari,jórdanskir denarar,denari,denarar
+=GNF||Gíneufranki,Gíneufrankar
+=RWF||rúandskur franki,rúandskir frankar,franki,frankar
+=BIF||búrúndískur franki,búrúndískir frankar,franki,frankar
+=SOS||sómalískur skildingur,sómalískir skildingar,skildingur,skildingar
+=SSP||suðursúdanskt pund,suðursúdönsk pund,pund
+=BOB||bólivíani,bólivíanar
+=TND||túniskur denari,túniskir denarar,denari,denarar
+=HTG||haítískur gúrdi,haítískir gúrdar,gúrdi,gúrdar
+=CUP||kúbverskur pesi,kúbverskir pesar,pesi,pesar
+=DOP||dóminískur pesi,dóminískir pesar,pesi,pesar
+=AZN||aserskt manat,asersk manöt,manat,manöt
+=TJS||tadsjikskur sómóni,tadsjikskir sómónar,sómóni,sómónar
+=PGK||papúsk kína,papúskar kínur,kína,kínur
+=HNL||hondúrsk lempíra,hondúrskar lempírur,lempíra,lempírur
+=BYN||hvítrússnesk rúbla,hvítrússneskar rúblur,rúbla,rúblur
+=SLE||síerraleónsk ljóna,síerraleónskar ljónur,ljóna,ljónur
+=LAK||laoskt kip,laosk kip,kip
+=PYG||paragvæskt gvaraní,paragvæsk gvaraní,gvaraní
+=LYD||líbískur denari,líbískir denarar,denari,denarar
+=NIO||níkarögsk kordóva,níkaragskar kordóvur,kordóva,kordóvur
+=RSD||serbneskur denari,serbneskir denarar,denari,denarar
+=ERN||erítresk nakfa,erítreskar nökfur,nakfa,nökfur
+=KGS||kirgiskt som,kirgisk som,som
+=TMT||túrkmenskt manat,túrkmensk manöt,manat,manöt
+=LRD||líberískur dalur,líberískir dalir,dalur,dalir
+=LBP||líbanskt pund,líbönsk pund,pund
+=CRC||kostarískt kólon,kostarísk kólon,kólon
+=GEL||georgískur lari,georgískir larar,lari,larar
+=PAB||balbói,balbóar
+=MRU||márítönsk úgía,máritönsk úgía,máritanskar úgíur,úgía,úgíur
+=OMR||ómanskt ríal,ómönsk ríöl,ríal,ríöl
+=BAM||skiptanlegt Bosníu og Hersegóvínu-mark,skiptanleg Bosníu og Hersegóvínu-mörk,mark,mörk
+=MDL||moldavískt lei,moldavísk lei,lei
+=UYU||úrúgvæskur pesi,úrúgvæskir pesar,pesi,pesar
+=MNT||mongólskur túríkur,mongólskir túríkar,túríkur,túríkar
+=KWD||kúveiskur denari,kúveiskir denarar,denari,denarar
+=ALL||albanskt lek,albönsk lek,lek
+=AMD||armenskt dramm,armensk drömm,dramm,drömm
+=JMD||jamaískur dalur,jamaískir dalir,dalur,dalir
+=NAD||namibískur dalur,namibískir dalir,dalur,dalir
+=QAR||katarskt ríal,katörsk ríöl,ríal,ríöl
+=GMD||gambískur dalasi,gambískir dalasar,dalasi,dalasar
+=BWP||botsvönsk púla,botsvanskar púlur,púla,púlur
+=LSL||lesótóskur lóti,lesótóskir lótar,lóti,lótar
+=MKD||makedónskur denari,makedónskir denarar,denari,denarar
+=TTD||Trínidad og Tóbagó-dalur,Trínidad og Tóbagó-dalir,dalur,dalir
+=MUR||máritísk rúpía,máritískar rúpíur,rúpía,rúpíur
+=SZL||svasílenskur lílangeni,svasílenskir lílangenar,lílangeni,lílangenar
+=DJF||djíbútískur franki,djíbútískir frankar,franki,frankar
+=FJD||fídjískur dalur,fídjískir dalir,dalur,dalir
+=KMF||kómoreyskur franki,kómoreyskir frankar,franki,frankar
+=BTN||bútanskt núltrum,bútönsk núltrum,núltrum
+=GYD||gvæjanskur dalur,gvæjanskir dalir,dalur,dalir
+=SBD||salómonseyskur dalur,salómonseyskir dalir,dalur,dalir
+=SRD||Súrínamdalur,Súrínamdalir
+=MOP||makaósk pataka,makaóskar patökur,pataka,patökur
+=XCD||austurkarabískur dalur,austurkarabískir dalir,dalur,dalir
+=XPF||pólinesískur franki,pólinesískir frankar,franki,frankar
+=CVE||grænhöfðeyskur skúti,grænhöfðeyskir skútar,skúti,skútar
+=BND||brúneiskur dalur,brúneiskir dalir,dalur,dalir
+=BZD||belískur dalur,belískir dalir,dalur,dalir
+=BSD||Bahamadalur,Bahamadalir
+=MVR||maldíveysk rúpía,maldíveyskar rúpíur,rúpía,rúpíur
+=ISK||íslensk króna,íslenskar krónur,króna,krónur
+=VUV||vanúatúskt vatú,vanúatúsk vatú,vatú
+=BBD||barbadoskur dalur,barbadoskir dalir,dalur,dalir
+=STN||Saó Tóme og Prinsípe-dóbra,Saó Tóme og Prinsípe-dóbrur,dóbra,dóbrur
+=WST||Samóatala,Samóatölur
+=XCG||Karíbahafsgyllini
+=AWG||arúbönsk flórína,arúbanskar flórínur,flórína,flórínur
+=TOP||Tongapanga,Tongapöngur
+=SCR||Seychellesrúpía,Seychellesrúpíur
+=BMD||Bermúdadalur,Bermúdadalir
+=KYD||caymaneyskur dalur,caymaneyskir dalir,dalur,dalir
+=GIP||Gíbraltarspund
+=SHP||helenskt pund,helensk pund,pund
+=FKP||falklenskt pund,falklensk pund,pund
+=ANG||hollenskt Antillugyllini,hollensk Antillugyllini,Antillugyllini
+=ATS||Austurrískur skildingur,skildingur
+=BEF||Belgískur franki,franki
+=CUC||kúbverskur skiptanlegur pesi,kúbverskir skiptanlegir pesar,pesi,pesar
+=CYP||Kýpverskt pund,pund
+=DEM||Þýskt mark,mark
+=EEK||Eistnesk króna,eistnesk króna,eistneskar krónur,króna,krónur
+=ESP||Spænskur peseti,peseti
+=FIM||Finnskt mark,mark
+=FRF||Franskur franki,franki
+=GRD||Drakma
+=HRK||króatísk kúna,króatískar kúnur,kúna,kúnur
+=IEP||Írskt pund,pund
+=ITL||Ítölsk líra,líra
+=LTL||Litháískt lít,litháískt lít,litháísk lít,lít
+=LUF||Lúxemborgarfranki
+=LVL||Lettneskt lat,lettneskt lat,lettnesk löt,lat,löt
+=MGF||Madagaskur franki,franki
+=MTL||Meltnesk líra,líra
+=NLG||Hollenskt gyllini,gyllini
+=PTE||Portúgalskur skúti,skúti
+=SDD||Súdanskur denari,denari
+=SIT||Slóvenskur dalur,dalur
+=SKK||Slóvakísk króna,króna
+=SRG||Suriname Guilder,Guilder
+=SVC||El Salvador Colon,Colon
+=XDR||Sérstök dráttarréttindi,dráttarréttindi
+=ZWD||Simbabveskur dalur,dalur

@@ -20,9 +20,11 @@ public class Operand(
     public val chain: List<Operand> = emptyList(),
     /** Whether the operand stands in parentheses of its own. */
     public val isGrouped: Boolean = false,
-    /** Whether other readings of the same text go before this one. */
-    internal val isFallback: Boolean = false,
+    /** Readings of the same text with a smaller number go before this one. */
+    internal val lateness: Int = 0,
 ) {
+    internal val isFallback: Boolean get() = lateness > 0
+
     internal fun grouped(): Operand = Operand(node, type, isGrouped = true)
 
     public companion object {
@@ -40,9 +42,12 @@ public sealed interface Outcome {
         is Rejected -> this
     }
 
-    /** The same result, but every other meaning that the same text has with other readings goes before it. */
-    public fun asFallback(): Outcome = then {
-        Accepted(Operand(it.node, it.type, isGrouped = it.isGrouped, isFallback = true))
+    /**
+     * The same result, but every other meaning that the same text has with other readings goes before it, and an
+     * [isUnlikely] one goes behind other fallbacks too.
+     */
+    public fun asFallback(isUnlikely: Boolean = false): Outcome = then {
+        Accepted(Operand(it.node, it.type, it.chain, it.isGrouped, lateness = if (isUnlikely) 2 else 1))
     }
 
     public class Accepted(public val operand: Operand) : Outcome

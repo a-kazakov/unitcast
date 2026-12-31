@@ -86,8 +86,8 @@ class SeveralUnitsTest {
     fun `units of two dimensions are incompatible`() {
         val wrong = List(200) { pick(units).unit to pick(units).unit }
             .filter { (one, other) -> one.dimension != other.dimension }
-            // `degrees` alone go together with angles, and then a word is left over.
-            .filterNot { (_, other) -> RealWorld.nameOf(other).startsWith("degrees ") }
+            // `degrees` alone go together with angles, and `US` with durations. Then a word is left over.
+            .filterNot { (_, other) -> RealWorld.nameOf(other).substringBefore(' ') in listOf("degrees", "US") }
             .map { (one, other) ->
                 "5 ${RealWorld.nameOf(one)} in ${RealWorld.nameOf(one)} + ${RealWorld.nameOf(other)}"
             }

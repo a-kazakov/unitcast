@@ -69,7 +69,10 @@ class WordOfTwoRolesTest {
         private fun ofRates(above: List<String>, below: List<String>): List<Pair> = above.flatMap { a ->
             below.flatMap { b ->
                 val rate = rate(a, b)
-                val conversions = targets(above, below) + above.flatMap { c -> below.map { converted(it, c) } }
+                // In Assamese "hour per kilometer" is the name of the speed.
+                val inverses = above.flatMap { c -> below.map { it to c } }
+                    .filterNot { (unit, one) -> "${alone(unit)} ${joined(per, each(one))}" in reader.unitNames }
+                val conversions = targets(above, below) + inverses.map { (unit, one) -> converted(unit, one) }
                 // An amount of time for so much an hour, in another currency, begins with the same words.
                 val quotients = if (a in time) targets(above - a, below) + converted(a) else conversions
                 val rates = listOf(rate) + conversions.map { rate + it } + productsOf(rate, above - a, below)

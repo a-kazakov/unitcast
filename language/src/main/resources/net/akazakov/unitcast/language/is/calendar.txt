@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IS , . day 24
+latin: yes
+plural one: t = 0 and i % 10 = 1 and i % 100 != 11 or t % 10 = 1 and t % 100 != 11
+month 1: janúar, jan., jan
+month 2: febrúar, feb., feb
+month 3: mars, mar., mar
+month 4: apríl, apr., apr
+month 5: maí
+month 6: júní, jún., jún
+month 7: júlí, júl., júl
+month 8: ágúst, ágú., ágú
+month 9: september, sep., sep
+month 10: október, okt., okt
+month 11: nóvember, nóv., nóv
+month 12: desember, des., des
+weekday 1: mánudagur, mán., mán, mánudag
+last-weekday 1: síðasta mánudag
+this-weekday 1: núna á mánudag
+next-weekday 1: næsta mánudag
+weekday 2: þriðjudagur, þri., þri, þriðjudag, þriðjudaginn
+last-weekday 2: síðasta þriðjudag
+this-weekday 2: núna á þriðjudaginn
+next-weekday 2: næsta þriðjudag
+weekday 3: miðvikudagur, mið., mið, miðvikudag, miðvikudaginn
+last-weekday 3: síðasta miðvikudag
+this-weekday 3: núna á miðvikudaginn
+next-weekday 3: næsta miðvikudag
+weekday 4: fimmtudagur, fim., fim, fimmtudag, fimmtudaginn
+last-weekday 4: síðasta fimmtudag
+this-weekday 4: núna á fimmtudaginn
+next-weekday 4: næsta fimmtudag
+weekday 5: föstudagur, fös., fös, föstudag, föstudaginn
+last-weekday 5: síðasta föstudag
+this-weekday 5: núna á föstudaginn
+next-weekday 5: næsta föstudag
+weekday 6: laugardagur, lau., lau, laugardag, laugardaginn
+last-weekday 6: síðasta laugardag
+this-weekday 6: núna á laugardaginn
+next-weekday 6: næsta laugardag
+weekday 7: sunnudagur, sun., sun, sunnudag
+last-weekday 7: síðasta sunnudag
+this-weekday 7: núna á sunnudag
+next-weekday 7: næsta sunnudag
+from-today 0: í dag
+from-today 1: á morgun
+from-today 2: eftir tvo daga
+from-today -1: í gær
+from-today -2: í fyrradag
+before-noon: f.h., f.h, AM
+after-noon: e.h., e.h, PM
+date: {day}. {month} {year}
+time: {time} {half}
+ahead year: eftir {0} ár
+ahead day: one=eftir {0} dag;eftir {0} daga
+ahead hour: one=eftir {0} klukkustund;eftir {0} klukkustundir
+ahead minute: one=eftir {0} mínútu;eftir {0} mínútur
+ahead second: one=eftir {0} sekúndu;eftir {0} sekúndur
+passed year: one=fyrir {0} ári;fyrir {0} árum
+passed day: one=fyrir {0} degi;fyrir {0} dögum
+passed hour: one=fyrir {0} klukkustund;fyrir {0} klukkustundum
+passed minute: one=fyrir {0} mínútu;fyrir {0} mínútum
+passed second: one=fyrir {0} sekúndu;fyrir {0} sekúndum
+number 0: núll
+number 1: einn, eitt, ein
+number 2: tveir, tvö, tvær
+number 3: þrír, þrjú, þrjár
+number 4: fjórir, fjögur, fjórar
+number 5: fimm
+number 6: sex
+number 7: sjó
+number 8: átta
+number 9: níu
+number 10: tíu
+number 11: ellefu
+number 12: tólf
+number 13: þrettán
+number 14: fjórtán
+number 15: fimmtán
+number 16: sextán
+number 17: sautján
+number 18: átján
+number 19: nítján
+number 20: tuttugu
+number 21: tuttugu og einn
+number 22: tuttugu og tveir
+number 23: tuttugu og þrír
+number 24: tuttugu og fjórir
+number 25: tuttugu og fimm
+number 26: tuttugu og sex
+number 27: tuttugu og sjó
+number 28: tuttugu og átta
+number 29: tuttugu og níu
+number 30: þrjátíu
+number 31: þrjátíu og einn
+number 32: þrjátíu og tveir
+number 33: þrjátíu og þrír
+number 34: þrjátíu og fjórir
+number 35: þrjátíu og fimm
+number 36: þrjátíu og sex
+number 37: þrjátíu og sjó
+number 38: þrjátíu og átta
+number 39: þrjátíu og níu
+number 40: fjörutíu
+number 41: fjörutíu og einn
+number 42: fjörutíu og tveir
+number 43: fjörutíu og þrír
+number 44: fjörutíu og fjórir
+number 45: fjörutíu og fimm
+number 46: fjörutíu og sex
+number 47: fjörutíu og sjó
+number 48: fjörutíu og átta
+number 49: fjörutíu og níu
+number 50: fimmtíu
+number 51: fimmtíu og einn
+number 52: fimmtíu og tveir
+number 53: fimmtíu og þrír
+number 54: fimmtíu og fjórir
+number 55: fimmtíu og fimm
+number 56: fimmtíu og sex
+number 57: fimmtíu og sjó
+number 58: fimmtíu og átta
+number 59: fimmtíu og níu
+number 60: sextíu
+number 61: sextíu og einn
+number 62: sextíu og tveir
+number 63: sextíu og þrír
+number 64: sextíu og fjórir
+number 65: sextíu og fimm
+number 66: sextíu og sex
+number 67: sextíu og sjó
+number 68: sextíu og átta
+number 69: sextíu og níu
+number 70: sjötíu
+number 71: sjötíu og einn
+number 72: sjötíu og tveir
+number 73: sjötíu og þrír
+number 74: sjötíu og fjórir
+number 75: sjötíu og fimm
+number 76: sjötíu og sex
+number 77: sjötíu og sjó
+number 78: sjötíu og átta
+number 79: sjötíu og níu
+number 80: áttatíu
+number 81: áttatíu og einn
+number 82: áttatíu og tveir
+number 83: áttatíu og þrír
+number 84: áttatíu og fjórir
+number 85: áttatíu og fimm
+number 86: áttatíu og sex
+number 87: áttatíu og sjó
+number 88: áttatíu og átta
+number 89: áttatíu og níu
+number 90: níutíu
+number 91: níutíu og einn
+number 92: níutíu og tveir
+number 93: níutíu og þrír
+number 94: níutíu og fjórir
+number 95: níutíu og fimm
+number 96: níutíu og sex
+number 97: níutíu og sjó
+number 98: níutíu og átta
+number 99: níutíu og níu
+number 100: eitthundrað
+number 200: tvöhundrað
+number 300: þrjúhundrað
+number 400: fjögurhundrað
+number 500: fimmhundrað
+number 600: sexhundrað
+number 700: sjóhundrað
+number 800: áttahundrað
+number 900: níuhundrað

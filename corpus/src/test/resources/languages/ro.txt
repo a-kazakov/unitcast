@@ -138,3 +138,5 @@ reducere 20% la 80 | 80 − 20% × 80
 reducere de 20% din 80 | 80 − 20% × 80
 80 cu 20% reducere | 80 − 20% × 80
 80 cu reducere de 20% | 80 − 20% × 80
+5 kg la 10 lei | 5 kilograms × 10 RON/kilogram
+5 mile câți kilometri sunt | 5 miles → kilometers

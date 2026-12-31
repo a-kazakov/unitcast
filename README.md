@@ -31,13 +31,9 @@ tablet with Android 8 or later.
 
 ## Languages
 
-You can write queries in Albanian, Amharic, Arabic, Bengali, Bosnian, Bulgarian, Burmese, Chinese, Croatian, Czech,
-Danish, Dutch, English, Estonian, Filipino, Finnish, French, German, Greek, Gujarati, Hebrew, Hindi, Hungarian,
-Indonesian, Italian, Japanese, Kannada, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Nepali,
-Norwegian, Odia, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Sinhala, Slovak, Slovenian, Spanish,
-Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese and Zulu, also in several of them at once.
-If a word belongs to several of your languages, the rest of the query decides which one is meant, then your history, and
-only then the order of the languages in the settings. The app itself uses the language of your system.
+You can write queries in all 75 languages into which Android itself is translated, from Afrikaans to Zulu, also in several
+of them at once. If a word belongs to several of your languages, the rest of the query decides which one is meant, then
+your history, and only then the order of the languages in the settings. The app itself uses the language of your system.
 
 ## Privacy
 

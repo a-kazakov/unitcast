@@ -7,10 +7,10 @@ import org.junit.jupiter.api.Test
 class LanguageFilesTest {
     /** These lines are there as often as the language needs them. */
     private val optional = setOf("number", "myriad", "letters", "place", "moment", "from-today", "half-past") +
-        setOf("month", "weekday", "decimals-after", "tenths-left", "in-unit")
+        setOf("month", "weekday", "this-weekday", "decimals-after", "tenths-left", "in-unit")
 
-    /** Not every language has a clock that starts to count at another hour. */
-    private val laterClock = Regex("""^oclock(-before)? """)
+    /** Not every language has a clock that starts to count at another hour, or a phrase for two thirds. */
+    private val rare = Regex("""^(oclock(-before)? |part 1\.5$)""")
 
     @Test
     fun `the words of all languages have the same keys`() {
@@ -38,7 +38,7 @@ class LanguageFilesTest {
     }
 
     private fun keysOf(code: String): Set<String> = linesOf(code, "words.txt").map { it.substringBefore(':') }
-        .filter { it.substringBefore(' ') !in optional && !laterClock.containsMatchIn(it) }.toSet()
+        .filter { it.substringBefore(' ') !in optional && !rare.containsMatchIn(it) }.toSet()
 
     private fun linesOf(code: String, name: String): List<String> = LanguageFiles(code).lines(name)
 

@@ -18,6 +18,8 @@ item|one=article;articles||
 token|one=jeton;jetons||
 decibel|one=décibel;décibels|dB|
 EUR-cent|one=centime d'euro;centimes d'euro||centime,centimes,cent,cents
+CHF-cent|one=centime suisse;centimes suisses||rappen
++CHF-cent|centime,centimes
 US-cent|one=cent américain;cents américains|¢|cent,cents
 penny|one=penny;pence||
 kopeck|one=kopeck;kopecks||

@@ -31,6 +31,17 @@ class AtRuleTest {
     }
 
     @Test
+    fun `a word that also divides does not divide by a price`() {
+        assertMeanings(
+            "3 blips pote 5 FRB" to "3 blips × 5 FRB/blip",
+            "3 blips pote 5 FRB/blip" to "3 blips × 5 FRB/blip",
+            "3 blips pote 5 FRB 2 froblings" to "3 blips × ((5 FRB + 2 froblings)/blip)",
+            "5 FRB pote blip" to "5 FRB/blip",
+            "3 blips pote 5 zorks" to "3 blips ÷ 5 zorks",
+        )
+    }
+
+    @Test
     fun `the written unit decides if both sides of the rate fit`() {
         assertMeanings(
             "6 bloops at 2 blips/bloop" to "6 bloops × 2 blips/bloop",

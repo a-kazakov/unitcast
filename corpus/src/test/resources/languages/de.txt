@@ -63,3 +63,7 @@ Rabatt 20% auf 80 | 80 − 20% × 80
 20% Rabatt auf 80 | 80 − 20% × 80
 Rabatt von 20% auf 80 | 80 − 20% × 80
 80 mit 20% Rabatt | 80 − 20% × 80
+5 Franken 50 Rappen | 5 CHF + 50 Swiss centimes
+50 Rappen | 50 Swiss centimes
+5 Fr. 50 Rp. | 5 CHF + 50 Swiss centimes
+5 Fr. in Euro | 5 CHF → EUR

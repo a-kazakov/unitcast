@@ -1,0 +1,171 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: KH . , day 12
+latin: yes
+month 1: មករា
+month 2: កុម្ភៈ
+month 3: មីនា
+month 4: មេសា
+month 5: ឧសភា
+month 6: មិថុនា
+month 7: កក្កដា
+month 8: សីហា
+month 9: កញ្ញា
+month 10: តុលា
+month 11: វិច្ឆិកា
+month 12: ធ្នូ
+weekday 1: ចន្ទ, ច័ន្ទ
+last-weekday 1: ថ្ងៃចន្ទមុន
+this-weekday 1: ថ្ងៃចន្ទនេះ
+next-weekday 1: ថ្ងៃចន្ទក្រោយ
+weekday 2: អង្គារ
+last-weekday 2: ថ្ងៃអង្គារមុន
+this-weekday 2: ថ្ងៃអង្គារនេះ
+next-weekday 2: ថ្ងៃអង្គារក្រោយ
+weekday 3: ពុធ
+last-weekday 3: ថ្ងៃពុធមុន
+this-weekday 3: ថ្ងៃពុធនេះ
+next-weekday 3: ថ្ងៃពុធក្រោយ
+weekday 4: ព្រហស្បតិ៍, ព្រហ
+last-weekday 4: ថ្ងៃព្រហស្បតិ៍មុន
+this-weekday 4: ថ្ងៃព្រហស្បតិ៍នេះ
+next-weekday 4: ថ្ងៃព្រហស្បតិ៍ក្រោយ
+weekday 5: សុក្រ
+last-weekday 5: ថ្ងៃសុក្រមុន
+this-weekday 5: ថ្ងៃសុក្រនេះ
+next-weekday 5: ថ្ងៃសុក្រក្រោយ
+weekday 6: សៅរ៍
+last-weekday 6: ថ្ងៃសៅរ៍មុន
+this-weekday 6: ថ្ងៃសៅរ៍នេះ
+next-weekday 6: ថ្ងៃសៅរ៍ក្រោយ
+weekday 7: អាទិត្យ
+last-weekday 7: ថ្ងៃអាទិត្យមុន
+this-weekday 7: ថ្ងៃអាទិត្យនេះ
+next-weekday 7: ថ្ងៃអាទិត្យក្រោយ
+from-today 0: ថ្ងៃនេះ
+from-today 1: ថ្ងៃស្អែក
+from-today 2: ខានស្អែក
+from-today -1: ម្សិលមិញ
+from-today -2: ម្សិលម៉្ងៃ
+before-noon: AM
+after-noon: PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: {0} ឆ្នាំទៀត
+ahead day: {0} ថ្ងៃទៀត
+ahead hour: ក្នុងរយៈពេល {0} ម៉ោង
+ahead minute: {0} នាទីទៀត
+ahead second: {0} វិនាទីទៀត
+passed year: {0} ឆ្នាំមុន
+passed day: {0} ថ្ងៃមុន
+passed hour: {0} ម៉ោងមុន
+passed minute: {0} នាទីមុន
+passed second: {0} វិនាទីមុន
+number 0: សូន្យ
+number 1: មួយ
+number 2: ពីរ
+number 3: បី
+number 4: បួន
+number 5: ប្រាំ
+number 6: ប្រាំមួយ
+number 7: ប្រាំពីរ
+number 8: ប្រាំបី
+number 9: ប្រាំបួន
+number 10: ដប់
+number 11: ដប់មួយ
+number 12: ដប់ពីរ
+number 13: ដប់បី
+number 14: ដប់បួន
+number 15: ដប់ប្រាំ
+number 16: ដប់ប្រាំមួយ
+number 17: ដប់ប្រាំពីរ
+number 18: ដប់ប្រាំបី
+number 19: ដប់ប្រាំបួន
+number 20: ម្ភៃ
+number 21: ម្ភៃមួយ
+number 22: ម្ភៃពីរ
+number 23: ម្ភៃបី
+number 24: ម្ភៃបួន
+number 25: ម្ភៃប្រាំ
+number 26: ម្ភៃប្រាំមួយ
+number 27: ម្ភៃប្រាំពីរ
+number 28: ម្ភៃប្រាំបី
+number 29: ម្ភៃប្រាំបួន
+number 30: សាមសិប
+number 31: សាមសិបមួយ
+number 32: សាមសិបពីរ
+number 33: សាមសិបបី
+number 34: សាមសិបបួន
+number 35: សាមសិបប្រាំ
+number 36: សាមសិបប្រាំមួយ
+number 37: សាមសិបប្រាំពីរ
+number 38: សាមសិបប្រាំបី
+number 39: សាមសិបប្រាំបួន
+number 40: សែសិប
+number 41: សែសិបមួយ
+number 42: សែសិបពីរ
+number 43: សែសិបបី
+number 44: សែសិបបួន
+number 45: សែសិបប្រាំ
+number 46: សែសិបប្រាំមួយ
+number 47: សែសិបប្រាំពីរ
+number 48: សែសិបប្រាំបី
+number 49: សែសិបប្រាំបួន
+number 50: ហាសិប
+number 51: ហាសិបមួយ
+number 52: ហាសិបពីរ
+number 53: ហាសិបបី
+number 54: ហាសិបបួន
+number 55: ហាសិបប្រាំ
+number 56: ហាសិបប្រាំមួយ
+number 57: ហាសិបប្រាំពីរ
+number 58: ហាសិបប្រាំបី
+number 59: ហាសិបប្រាំបួន
+number 60: ហុកសិប
+number 61: ហុកសិបមួយ
+number 62: ហុកសិបពីរ
+number 63: ហុកសិបបី
+number 64: ហុកសិបបួន
+number 65: ហុកសិបប្រាំ
+number 66: ហុកសិបប្រាំមួយ
+number 67: ហុកសិបប្រាំពីរ
+number 68: ហុកសិបប្រាំបី
+number 69: ហុកសិបប្រាំបួន
+number 70: ចិតសិប
+number 71: ចិតសិបមួយ
+number 72: ចិតសិបពីរ
+number 73: ចិតសិបបី
+number 74: ចិតសិបបួន
+number 75: ចិតសិបប្រាំ
+number 76: ចិតសិបប្រាំមួយ
+number 77: ចិតសិបប្រាំពីរ
+number 78: ចិតសិបប្រាំបី
+number 79: ចិតសិបប្រាំបួន
+number 80: ប៉ែតសិប
+number 81: ប៉ែតសិបមួយ
+number 82: ប៉ែតសិបពីរ
+number 83: ប៉ែតសិបបី
+number 84: ប៉ែតសិបបួន
+number 85: ប៉ែតសិបប្រាំ
+number 86: ប៉ែតសិបប្រាំមួយ
+number 87: ប៉ែតសិបប្រាំពីរ
+number 88: ប៉ែតសិបប្រាំបី
+number 89: ប៉ែតសិបប្រាំបួន
+number 90: កៅសិប
+number 91: កៅសិបមួយ
+number 92: កៅសិបពីរ
+number 93: កៅសិបបី
+number 94: កៅសិបបួន
+number 95: កៅសិបប្រាំ
+number 96: កៅសិបប្រាំមួយ
+number 97: កៅសិបប្រាំពីរ
+number 98: កៅសិបប្រាំបី
+number 99: កៅសិបប្រាំបួន
+number 100: មួយរយ
+number 200: ពីររយ
+number 300: បីរយ
+number 400: បួនរយ
+number 500: ប្រាំរយ
+number 600: ប្រាំមួយរយ
+number 700: ប្រាំពីររយ
+number 800: ប្រាំបីរយ
+number 900: ប្រាំបួនរយ

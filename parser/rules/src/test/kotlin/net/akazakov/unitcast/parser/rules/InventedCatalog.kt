@@ -124,6 +124,7 @@ internal fun catalogWith(vararg words: LanguageUnit): UnitCatalog = UnitCatalog(
             UnitSpelling("¤", UnitReading(frob), writtenBefore = true),
             UnitSpelling("gribble", UnitReading(listOf(TemplateFactor(frob, 1)), count = BigDecimal(1000))),
             UnitSpelling("late gribble", UnitReading(frob)),
+            UnitSpelling("dua gribble", UnitReading(frob)),
             UnitSpelling("swig", UnitReading(swelter)),
             UnitSpelling("swig", UnitReading(fizzle)),
             UnitSpelling("warble", UnitReading(listOf(TemplateFactor(blip, 1), TemplateFactor(zork, -1)))),

@@ -1,6 +1,6 @@
 # The Chinese words in both scripts. The header of ../common/words.txt explains the lines.
 moment: {date} {time}
-silent: 是, 等于, 等於, 多少, 几, 幾, 换算成, 換算成, 转换为, 轉換為, 转换成, 轉換成, 换成, 換成, 转成, 轉成, 换算, 換算, 兑换, 兌換, 兑, 兌, 的, 有, 有多少, 为, 為, 相当于, 相當於, 约, 約, 合, 请问, 請問, 是多少, 折合, 换, 換, 起, 之间, 之間
+silent: 是, 等于, 等於, 多少, 几, 幾, 换算成, 換算成, 转换为, 轉換為, 转换成, 轉換成, 换成, 換成, 转成, 轉成, 换算, 換算, 兑换, 兌換, 兑, 兌, 的, 有, 有多少, 为, 為, 相当于, 相當於, 约, 約, 合, 请问, 請問, 是多少, 折合, 换, 換, 起, 之间, 之間, 还有, 還有, 还剩, 還剩
 # --- words of rules
 per: 每, 每一
 per-after: -
@@ -42,7 +42,7 @@ ahead-before: 再过, 再過, 过, 過
 ahead-after: 后, 後, 以后, 以後, 之后, 之後
 between: -
 and: 又, 和, 零
-until: 到, 至
+until: 到, 至, 距离, 距離, 距
 until-after: -
 base: 基数, 基數
 radix 16: 十六进制, 十六進制, 16进制, 16進制

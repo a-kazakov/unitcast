@@ -1,5 +1,5 @@
 # The Slovene words. The header of ../common/words.txt explains the lines.
-silent: popustom, popusti, koliko je, koliko to znaša, koliko znaša, koliko stane, koliko so, koliko je to, koliko bo, koliko, pretvori, pretvorba, pretvoriti, preračunaj, preračunati, spremeni, izračunaj, izračun, prosim, to
+silent: popustom, popusti, koliko je, koliko to znaša, koliko znaša, koliko stane, koliko so, koliko je to, koliko bo, koliko, pretvori, pretvorba, pretvoriti, preračunaj, preračunati, spremeni, izračunaj, izračun, prosim, to, je, so, znaša
 # --- words of rules
 per: na, za, v, per, na vsak, na vsako, za vsak, za vsako
 per-after: -

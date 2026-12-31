@@ -134,3 +134,5 @@ zniżka 20% na 80 | 80 − 20% × 80
 rabat 20% od 80 | 80 − 20% × 80
 zniżka 20% z 80 | 80 − 20% × 80
 80 ze zniżką 20% | 80 × (100 − 20)%
+5 mil ile kilometrów jest | 5 miles → kilometers
+10 g na 100 g | 10 grams ÷ 100 grams

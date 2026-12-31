@@ -1,5 +1,5 @@
 # The Serbian words, in Cyrillic and in Latin letters. The header of ../common/words.txt explains the lines.
-silent: колико је, колико су, колико износи, колико кошта, колико, износи, претвори, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko
+silent: колико је, колико су, колико износи, колико кошта, колико, износи, претвори, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko, су, је, su, je
 # --- words of rules
 per: на, у, за, сваки, свака, има, има у, na, u, za, svaki, svaka, ima, ima u
 per-after: -

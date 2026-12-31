@@ -1,12 +1,12 @@
 # The Danish words. The header of ../common/words.txt explains the lines.
-silent: på, rabatten, hvad er, hvad bliver, hvad koster, hvor meget er, hvor meget bliver, hvor meget, hvor mange, hvor langt er, hvor tungt er, hvor mange er der, det er, er det, er der, går der, der går, udregn, beregn, omregn, omregn til, omregnet, konverter, konvertér, konverteret, veksle, tak, venligst, den, det, de, d., for, ca., ca, cirka, antal, hvor lang tid, hvor længe
+silent: på, rabatten, hvad er, hvad bliver, hvad koster, hvor meget er, hvor meget bliver, hvor meget, hvor mange, hvor langt er, hvor tungt er, hvor mange er der, det er, er det, er der, går der, der går, udregn, beregn, omregn, omregn til, omregnet, konverter, konvertér, konverteret, veksle, tak, venligst, den, det, de, d., for, ca., ca, cirka, antal, hvor lang tid, hvor længe, er
 # --- words of rules
 per: pr., pr, per, i, om, på, hver, hvert
 per-after: -
 how-many: hvor mange, hvor mange er der
 for: for, i, på, under
 for-after: -
-over: på, over, under, mellem, fordelt på
+over: på, under, mellem, fordelt på
 in: i, er, er der i, er der på, går der på, går der i, til, bliver, er lig med, lig med, svarer til, omregnet til, udtrykt i
 to: til
 into: -

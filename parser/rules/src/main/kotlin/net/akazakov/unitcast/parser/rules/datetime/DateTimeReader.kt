@@ -63,7 +63,9 @@ internal class DateTimeReader(private val scope: LiteralScope) {
                 Outcome.Accepted(Operand(node, ValueType.Moment, chain = listOf(day, timeOfDay)))
             }
         }
-        return LiteralMatch(end, outcome)
+        // The name of a unit can begin with a month.
+        val isLastResort = scope.unitNamesAt(scope.start + 1).any { it.end > end }
+        return LiteralMatch(end, outcome, isLastResort)
     }
 
     private fun readTimeAfter(date: DateMatch): TimeMatch? {

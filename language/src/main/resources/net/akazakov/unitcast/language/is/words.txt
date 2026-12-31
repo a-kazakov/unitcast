@@ -1,0 +1,187 @@
+# The Icelandic words. The header of ../common/words.txt explains the lines.
+silent: síðan, hvað er, hvað eru, hvað kostar, hvað kosta, hvað mikið, hvað margir, hvað margar, hvað mörg, hvað er mikið, hvað eru margir, hvað eru margar, hvað eru mörg, hversu mikið, hversu mikið er, hversu margir, hversu margar, hversu mörg, hversu margir eru, hversu margar eru, hversu mörg eru, hve mikið, hve margir, hve margar, hve mörg, breyta, breyttu, umreikna, umreiknaðu, umreiknað, reikna, reiknaðu, reikna út, vinsamlegast, takk, það er, það eru, er það, eru það, eru, er, um það bil, ca, ca.
+# --- words of rules
+per: á, per, pr., pr, hver, hvern, hvert, hverja, fyrir
+per-after: -
+how-many: hversu margir, hversu margar, hversu mörg, hvað eru margir, hvað eru margar, hvað eru mörg, hversu margir eru, hversu margar eru, hversu mörg eru
+for: fyrir, í
+for-after: -
+over: -
+in: í, er, eru, á, margir, margar, mörg, mikið í, eru í, er í, eru margir, eru margar, eru mörg, jafnt og, er jafnt og, samsvarar, jafngildir, i, eru i, er i
+to: í, til, yfir í, i
+into: -
+of: af
+of-after: -
+on: -
+off: afsláttur af, afslátt af, afslætti af, afsláttur á, lækkun á
+percent-off: -
+off-after: afsláttur, afslætti, afslátt, í afslátt
+off-before: afsláttur, afslátt
+by: sinnum
+choose: -
+at: kl., kl, klukkan, á, á hraðanum, með hraðanum, á hraða
+at-after: hraða
+article: -
+each: hver, hvert, hvern, stykkið, stk.
+percent: prósent, prósenta, prósentur, prósentum, prós., prós, hundraðshlutar
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: meira en, meiri en
+less-than: minna en, minni en
+modulo: mod, módúló
+after: eftir
+before: fyrir, á undan
+from: frá, frá og með
+from-after: -
+ago: síðan
+ago-before: fyrir
+ahead-before: eftir
+ahead-after: seinna, síðar
+between: milli, á milli
+and: og
+until: til, til og með, fram að, fram til, þangað til, þar til, í, i
+until-after: -
+base: grunntala, grunntölu, í grunntölu
+radix 16: sextánda kerfi, sextándakerfi, sextándakerfið, hexadesimal
+radix 2: tvíundakerfi, tvíundakerfið, tvíunda, tvíundatölu, tvíundatala
+radix 8: áttundakerfi, áttundakerfið, áttunda
+radix 10: tugakerfi, tugakerfið, tugatölu
+decimal-mark: komma
+# --- dates and times
+ordinal: .
+era: árið, ársins
+now: núna, nú, klukkan, hvað er klukkan, hvað er klukkan núna, hvað er klukkan orðin, klukkan núna, tími, tíminn, tíminn núna, staðartími, hvaða tími er, hvað er kl, hvað er kl., hvað er kl orðin
+from-today 0: ídag
+from-today 1: ámorgun, morgun
+from-today 2: hinn daginn
+from-today -1: ígær
+noon: hádegi, á hádegi, hádeginu
+midnight: miðnætti, á miðnætti
+before-noon: að morgni, um morguninn, á morgnana, fyrir hádegi, árdegis, fh, fh., í fyrramálið, um morgun
+after-noon: eftir hádegi, síðdegis, um kvöldið, að kvöldi, á kvöldin, um eftirmiðdaginn, eh, eh., í kvöld, um kvöld
+night: um nóttina, að nóttu, á nóttunni, í nótt, um nótt
+oclock: -
+oclock-before: klukkan, kl., kl
+and-half: -
+past-oclock: -
+half-past 12: hálf eitt, hálf 1
+half-past 1: hálf tvö, hálf 2
+half-past 2: hálf þrjú, hálf 3
+half-past 3: hálf fjögur, hálf 4
+half-past 4: hálf fimm, hálf 5
+half-past 5: hálf sex, hálf 6
+half-past 6: hálf sjö, hálf 7
+half-past 7: hálf átta, hálf 8
+half-past 8: hálf níu, hálf 9
+half-past 9: hálf tíu, hálf 10
+half-past 10: hálf ellefu, hálf 11
+half-past 11: hálf tólf, hálf 12
+zone-before: að, að staðartíma í, að tíma í
+zone-after: tíma, að staðartíma, staðartíma, tími, staðartími, að tíma, _tími, _tíma
+weekday 1: mánudaginn, mánudegi, mánudeginum, mánudags, mánudagsins
+weekday 2: þriðjudegi, þriðjudeginum, þriðjudags, þriðjudagsins
+weekday 3: miðvikudegi, miðvikudeginum, miðvikudags, miðvikudagsins
+weekday 4: fimmtudegi, fimmtudeginum, fimmtudags, fimmtudagsins
+weekday 5: föstudegi, föstudeginum, föstudags, föstudagsins
+weekday 6: laugardegi, laugardeginum, laugardags, laugardagsins
+weekday 7: sunnudaginn, sunnudegi, sunnudeginum, sunnudags, sunnudagsins
+this: þessi, þessa, þessum, þennan, þetta, þessu, núna á
+next: næsti, næsta, næstu, næstkomandi, komandi
+last: síðasti, síðasta, síðustu, síðastliðinn, síðastliðna, seinasta
+place-ending: u>a, um>ir, i>ur, i>, s>, s>ur, ar>, ls>ll
+place Reykjavik: Íslandi, Ísland, Íslands, íslenskum, íslenskur, Rvk
+place New York: New York, Nýju Jórvík, Nýja Jórvík
+place London, United Kingdom: London, Lundúnum, Lundúnir
+place Copenhagen: Köben, Kaupmannahafnar
+place Washington D.C.: Washington
+place Los Angeles: Los Angeles
+# --- arithmetic
+plus: plús, að viðbættum, og svo
+minus: mínus, að frádregnum, með, að frádregnu
+times: sinnum, margfaldað með, margfalda með, margfölduð með
+divided-by: deilt með, deilt í, deila með, deilt á
+to-the-power-of: í veldinu, í veldi
+exponent-after 2: í öðru veldi, í 2. veldi, í ferningi
+exponent-after 3: í þriðja veldi, í 3. veldi, í teningi
+exponent-before 2: fer, fer_
+exponent-before 3: rúm, rúm_
+dozen: tylft, tylftir
+part 2: hálfur, hálf, hálft, hálfan, hálfa, hálfu, hálfri, helmingur, helminginn, helming, helmingurinn
+part 3: þriðjungur, þriðjung, þriðjungi, einn þriðji, einn þriðja
+part 4: fjórðungur, fjórðung, fjórðungi, einn fjórði, einn fjórða, kvart, fjórðu, fjórðungur af
+letters-alone 3: k
+letters 6: M, m, millj
+letters 9: ma, ma.
+letters 12: bn
+number 1: eina, einum, einni, einu
+number 1.5: einn og hálfur, ein og hálf, eitt og hálft, einn og hálfan, eina og hálfa, einum og hálfum, einni og hálfri, einu og hálfu
+number 2: tvo, tveim, tveimur
+number 2.5: tveir og hálfur, tvær og hálf, tvö og hálft, tvo og hálfan, tvær og hálfa, tveimur og hálfum
+number 3: þrjá, þrem, þremur
+number 3.5: þrír og hálfur, þrjár og hálf, þrjú og hálft, þrjá og hálfan
+number 4: fjóra, fjórum
+number 4.5: fjórir og hálfur, fjórar og hálf, fjögur og hálft, fjóra og hálfan
+number 7: sjö
+number 21: tuttugu og eitt, tuttugu og ein, tuttugu og eina, tuttugu og einum
+number 22: tuttugu og tvö, tuttugu og tvær, tuttugu og tvo, tuttugu og tveimur
+number 23: tuttugu og þrjú, tuttugu og þrjár, tuttugu og þrjá, tuttugu og þremur
+number 24: tuttugu og fjögur, tuttugu og fjórar, tuttugu og fjóra, tuttugu og fjórum
+number 27: tuttugu og sjö
+number 31: þrjátíu og eitt, þrjátíu og ein, þrjátíu og eina, þrjátíu og einum
+number 32: þrjátíu og tvö, þrjátíu og tvær, þrjátíu og tvo, þrjátíu og tveimur
+number 33: þrjátíu og þrjú, þrjátíu og þrjár, þrjátíu og þrjá, þrjátíu og þremur
+number 34: þrjátíu og fjögur, þrjátíu og fjórar, þrjátíu og fjóra, þrjátíu og fjórum
+number 37: þrjátíu og sjö
+number 41: fjörutíu og eitt, fjörutíu og ein, fjörutíu og eina, fjörutíu og einum
+number 42: fjörutíu og tvö, fjörutíu og tvær, fjörutíu og tvo, fjörutíu og tveimur
+number 43: fjörutíu og þrjú, fjörutíu og þrjár, fjörutíu og þrjá, fjörutíu og þremur
+number 44: fjörutíu og fjögur, fjörutíu og fjórar, fjörutíu og fjóra, fjörutíu og fjórum
+number 47: fjörutíu og sjö
+number 51: fimmtíu og eitt, fimmtíu og ein, fimmtíu og eina, fimmtíu og einum
+number 52: fimmtíu og tvö, fimmtíu og tvær, fimmtíu og tvo, fimmtíu og tveimur
+number 53: fimmtíu og þrjú, fimmtíu og þrjár, fimmtíu og þrjá, fimmtíu og þremur
+number 54: fimmtíu og fjögur, fimmtíu og fjórar, fimmtíu og fjóra, fimmtíu og fjórum
+number 57: fimmtíu og sjö
+number 61: sextíu og eitt, sextíu og ein, sextíu og eina, sextíu og einum
+number 62: sextíu og tvö, sextíu og tvær, sextíu og tvo, sextíu og tveimur
+number 63: sextíu og þrjú, sextíu og þrjár, sextíu og þrjá, sextíu og þremur
+number 64: sextíu og fjögur, sextíu og fjórar, sextíu og fjóra, sextíu og fjórum
+number 67: sextíu og sjö
+number 71: sjötíu og eitt, sjötíu og ein, sjötíu og eina, sjötíu og einum
+number 72: sjötíu og tvö, sjötíu og tvær, sjötíu og tvo, sjötíu og tveimur
+number 73: sjötíu og þrjú, sjötíu og þrjár, sjötíu og þrjá, sjötíu og þremur
+number 74: sjötíu og fjögur, sjötíu og fjórar, sjötíu og fjóra, sjötíu og fjórum
+number 77: sjötíu og sjö
+number 81: áttatíu og eitt, áttatíu og ein, áttatíu og eina, áttatíu og einum
+number 82: áttatíu og tvö, áttatíu og tvær, áttatíu og tvo, áttatíu og tveimur
+number 83: áttatíu og þrjú, áttatíu og þrjár, áttatíu og þrjá, áttatíu og þremur
+number 84: áttatíu og fjögur, áttatíu og fjórar, áttatíu og fjóra, áttatíu og fjórum
+number 87: áttatíu og sjö
+number 91: níutíu og eitt, níutíu og ein, níutíu og eina, níutíu og einum
+number 92: níutíu og tvö, níutíu og tvær, níutíu og tvo, níutíu og tveimur
+number 93: níutíu og þrjú, níutíu og þrjár, níutíu og þrjá, níutíu og þremur
+number 94: níutíu og fjögur, níutíu og fjórar, níutíu og fjóra, níutíu og fjórum
+number 97: níutíu og sjö
+number 100: hundrað, eitt hundrað, hundruð
+number 1000: þúsund, þús., þús, eitt þúsund, þúsundir
+number 1000000: milljón, milljónir, milljónum, milljóna, millj., millj, miljón, miljónir
+number 1000000000: milljarður, milljarðar, milljarð, milljarða, milljarði, milljörðum, ma., mia
+number 1000000000000: billjón, billjónir
+# --- functions; the international names are always known
+function sqrt: kvaðratrót af, kvaðratrótin af, ferningsrót af, ferningsrótin af, rótin af, rót af, kvaðratrót, ferningsrót, kvaðratrótin
+function cbrt: þriðja rót af, þriðja rótin af, teningsrót af, teningsrótin af, kúbikrót af, þriðjarót af
+function sin: sínus af, sínus
+function cos: kósínus af, kósínus
+function tan: tangens af, tangens
+function ln: náttúrulegur logri af, náttúrulegi logrinn af, náttúrulegur logri
+function log: logri af, logrinn af, logri, lógaritmi af
+function abs: algildi af, tölugildi af, algildi
+function average: meðaltal af, meðaltalið af, meðaltal
+function sum: summa af, summan af, samtals
+function min: lágmark af, minnsta af, lággildi
+function max: hámark af, stærsta af, hágildi
+function factorial: aðfeldi af, aðfeldi, hrópmerkt
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: hrópmerkt

@@ -1,0 +1,234 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Djibouti|Dschibuti
+Algiers|Algier
+Laayoune|Laayoune|El Aaiún
+Addis Ababa|Addis Abeba
+Tripoli, Libya|Tripolis
+Khartoum|Khartum
+Mogadishu|Mogadischu
+N'Djamena|N’Djamena
+Dar es Salaam|Daressalam
+San Miguel de Tucumán|San Miguel de Tucumán|Tucumán
+Córdoba, Argentina|Córdoba
+Saint Barthelemy|Son Barthélemy
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+St. John's, Canada|St. John’s
+Bogota|Bogotá|Columbia
+Havana|Havanna
+Curacao|Curaçao
+Guadeloupe|Guadalupa
+Jamaica|Giamaica
+Saint Lucia|Sontga Lucia
+Martinique|Martinica
+Mexico City|Citad dal Mexico
+Mérida, Mexico|Mérida
+Yerevan|Jerevan
+Shanghai|Schanghai
+Tbilisi|Tiflis
+Hong Kong|Hongkong
+Baghdad|Bagdad
+Tehran|Teheran
+Tokyo|Tokio|Giapun
+Bishkek|Bischkek
+Pyongyang|Pjöngjang
+Kostanay|Kostanay|Qostanai
+Qyzylorda|Qysylorda
+Macau|Macao
+Muscat|Mascat
+Karachi|Karatschi
+Yekaterinburg|Jekaterinburg
+Krasnoyarsk|Krasnojarsk
+Chita, Russia|Tschita
+Yakutsk|Jakutsk
+Kamchatka|Kamtschatka
+Riyadh|Riad|Arabia Saudita
+Singapore|Singapur
+Dushanbe|Duschanbe
+Ashgabat|Aşgabat
+Samarkand|Samarcanda
+Tashkent|Taschkent|Usbekistan
+Ho Chi Minh City|Ho Chi Minh City|Citad da Ho Chi Minh
+Bermuda|Bermudas
+Cabo Verde|Cabo Verde|Cap Verd
+Reykjavik|Reykjavík
+Azores|Azoras
+Saint Helena|Sontg’elena
+Brussels|Brüssel|Belgia
+Zurich|Turitg|Svizra
+Prague|Prag|Tschechia
+London, United Kingdom|Londra
+Athens, Greece|Athen
+Isle of Man|Insla da Man
+Rome|Roma|Italia
+Luxembourg|Luxemburg
+Chisinau|Chișinău
+Warsaw|Varsovia|Pologna
+Lisbon|Lissabon
+Bucharest|Bucarest|Bucaresta|Rumenia
+Belgrade|Belgrad
+Moscow|Moscau
+Astrakhan|Astrachan
+Maldives|Maledivas
+Reunion|Réunion
+Galapagos|Galápagos
+Fiji|Fidschi
+Noumea|Nouméa
+Norfolk, Virginia|Insla Norfolk
+Dubai|Dubai|Emirats Arabs Unids
+Afghanistan|Afganistan
+American Samoa|Samoa Americana
+Aland Islands|Inslas Aland
+Azerbaijan|Aserbaidschan
+Dhaka|Dhaka|Bangladesch
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Pajais Bass caribics
+Bhutan|Butan
+Botswana|Botsuana
+Central African Republic|Republica Centralafricana
+Ivory Coast|Ivory Coast|Costa d’Ivur
+Cook Islands|Inslas Cook
+Cameroon|Camerun
+Christmas Island|Insla da Nadal
+Cyprus|Cipra
+Berlin|Berlin|Germania
+Copenhagen|Copenhagen|Danemarc
+Dominican Republic|Republica Dominicana
+Cairo|Cairo|Egipta
+Western Sahara|Sahara Occidentala
+Madrid|Madrid|Spagna
+Ethiopia|Etiopia
+Helsinki|Helsinki|Finlanda
+Falkland Islands|Inslas Falkland
+Faroe Islands|Inslas Feroe
+Paris|Paris|Frantscha
+Gabon|Gabun
+London|London|Reginavel Unì|GB
+French Guiana|Guyana Franzosa
+Greenland|Grönlanda
+Equatorial Guinea|Guinea Equatoriala
+Athens|Athens|Grezia
+Croatia|Croazia
+Budapest|Budapest|Ungaria
+Canary Islands|Inslas Canarias
+Dublin|Dublin|Irlanda
+Iraq|Irac
+Iceland|Islanda
+Jordan|Jordania
+Nairobi|Nairobi|Kenia
+Kyrgyzstan|Kirghistan
+Cambodia|Cambodscha
+Comoros|Comoras
+North Korea|Corea dal Nord
+Seoul|Seoul|Corea dal Sid
+Cayman Islands|Inslas Cayman
+Kazakhstan|Kasachstan
+Lebanon|Libanon
+Lithuania|Lituania
+Latvia|Lettonia
+Libya|Libia
+Morocco|Maroc
+Moldova|Moldavia
+Marshall Islands|Inslas da Marshall
+North Macedonia|Macedonia dal Nord
+Nay Pyi Taw|Nay Pyi Taw|Myanmar (Burma)
+Northern Mariana Islands|Inslas Mariannas dal Nord
+Mauritania|Mauretania
+Kuala Lumpur|Kuala Lumpur|Malaisia
+Mozambique|Mosambic
+New Caledonia|Nova Caledonia
+Amsterdam|Amsterdam|Pajais Bass
+Oslo|Oslo|Norvegia
+Wellington|Wellington|Nova Zelanda
+French Polynesia|Polinesia Franzosa
+Port Moresby|Port Moresby|Papua Nova Guinea
+Manila|Manila|Filippinas
+Palestinian Territory|Palestinian Territory|Territori Palestinais|Palestina
+Paraguay|Paraguai
+Rwanda|Ruanda
+Solomon Islands|Inslas da Salomon
+Seychelles|Seychellas
+Stockholm|Stockholm|Svezia
+Slovakia|Slovachia
+San Marino|Son Marin|Citad da San Marino
+Suriname|Surinam
+South Sudan|Sudan dal Sid
+Syria|Siria
+Chad|Tschad
+Bangkok|Bangkok|Tailanda
+Tajikistan|Tadschikistan
+Timor Leste|Timor da l’Ost
+Tunisia|Tunesia
+Turkey|Turkey|Tirchia
+Tanzania|Tansania
+Kyiv|Kyiv|Ucraina
+Washington D.C.|Washington D.C.|Stadis Unids da l’America|USA
+Uruguay|Uruguai
+Vatican City|Citad dal Vatican
+British Virgin Islands|Inslas Virginas Britannicas
+U.S. Virgin Islands|Inslas Virginas Americanas
+Kosovo|Cosovo
+Yemen|Jemen
+Johannesburg|Johannesburg|Africa dal Sid
+Zambia|Sambia
+Zimbabwe|Simbabwe
+Salvador|Salvador da Bahia
+Munich|Minca
+Frankfurt am Main|Frankfurt
+Mainz|Magonza
+Geneva|Genevra
+Basel|Basilea
+Lausanne|Losanna
+Bern|Bern|Berna
+Bolzano|Bulsaun
+Asmera|Asmara
+Rio Gallegos|Río Gallegos
+Eirunepe|Eirunepé
+Noronha|Fernando de Noronha
+Coral Harbour|Atikokan
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+St Kitts|Saint Kitts
+Bahia Banderas|Bahía de Banderas
+Miquelon|Saint Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|Son Vincenz
+St Thomas|Saint Thomas
+Hovd|Khovd
+Katmandu|Kathmandu
+Khandyga|Chandyga
+Sakhalin|Sachalin
+South Georgia|Georgia dal Sid
+Busingen|Büsingen
+Cocos|Inslas Cocos
+Mahe|Mahé
+Easter|Insla da Pasca
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Canton
+Wallis|Wallis & Futuna
+Ascension Island|Insla da l’Ascensiun
+Antigua & Barbuda|Antigua e Barbuda
+Bosnia & Herzegovina|Bosnia ed Erzegovina
+Bouvet Island|Insla da Bouvet
+Congo - Kinshasa|Congo-Kinshasa
+Congo - Brazzaville|Congo-Brazzaville
+Clipperton Island|Insla Clipperton
+Ceuta & Melilla|Ceuta e Melilla
+European Union|Uniun europeica
+Eurozone|zona da l’euro
+Heard Island & McDonald Islands|Inslas da Heard e McDonald
+British Indian Ocean Territory|Territori Britannic da l’Ocean Indic
+St. Kitts & Nevis|Son Cristof e Nevis
+St. Pierre & Miquelon|Saint Pierre e Miquelon
+Outlying Oceania|Oceania Periferica
+Svalbard & Jan Mayen|Svalbard e Jan Mayen
+São Tomé & Príncipe|São Tomé e Príncipe
+Turks & Caicos Islands|Inslas Turks e Caicos
+French Southern and Antarctic Lands|Territoris Franzos Meridiunals
+Trinidad & Tobago|Trinidad e Tobago
+United Nations|Naziuns unidas
+St. Vincent & Grenadines|Son Vincenz e las Grenadinas
+Wallis & Futuna|Wallis e Futuna
+Pseudo-Accents|pseudo-accents
+Pseudo-Bidi|pseudo-bidi
+Unknown Region|regiun nunenconuschenta

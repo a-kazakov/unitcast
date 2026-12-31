@@ -106,3 +106,4 @@ popust od 20% na 80 | 80 − 20% × 80
 80 s 20% popusta | 80 seconds − 20% × 80 seconds
 od 18.00 do 06.00 | December 31, 2026, 6:00 Berlin − December 30, 2026, 18:00 Berlin
 5 kg po 10 € | 5 kilograms × 10 EUR/kilogram
+5 milja koliko kilometara je | 5 miles → kilometers

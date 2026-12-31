@@ -1,0 +1,285 @@
+# Basque names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*gram|gr
+*tonne|t,tona
+*EUR-cent|cent,zent,zentimo
+*IRR|rial
+*piece|ale
+*pound|libra
+*minute|min
+# The ending for "per", which also stands before the amount.
+>/hour|$orduko,$ordu bakoitzeko
+>/minute|$minutuko,$minutu bakoitzeko
+>/second|$segundoko
+>/day|$eguneko,$egunean,$egun bakoitzeko
+>/week|$asteko,$astean
+>/month|$hileko,$hilean,$hilabeteko,$hilabetean
+>/year|$urteko,$urtean
+>/kilogram|$kiloko,$kilogramoko,$kilo bakoitzeko,$kiloa
+>/gram|$gramoko
+>/tonne|$tonako
+>/liter|$litroko,$litro bakoitzeko,$litroa
+>/meter|$metroko
+>/kilometer|$kilometroko,$kilometro bakoitzeko
+>/meter^2|$metro karratuko,$metro karratu bakoitzeko
+>/hectare|$hektareako
+>/person|$pertsonako,$pertsona bakoitzeko,$buruko
+>/piece|$aleko,$unitateko,$pieza bakoitzeko
+# A rate with the ending for "per" after the unit below the line.
+>EUR/hour|euro orduko,euro ordu bakoitzeko,€ orduko,€ ordu bakoitzeko
+>EUR/minute|euro minutuko,euro minutu bakoitzeko,€ minutuko,€ minutu bakoitzeko
+>EUR/second|euro segundoko,€ segundoko
+>EUR/day|euro eguneko,euro egunean,euro egun bakoitzeko,€ eguneko,€ egunean,€ egun bakoitzeko
+>EUR/week|euro asteko,euro astean,€ asteko,€ astean
+>EUR/month|euro hileko,euro hilean,euro hilabeteko,euro hilabetean,€ hileko,€ hilean,€ hilabeteko,€ hilabetean
+>EUR/year|euro urteko,euro urtean,€ urteko,€ urtean
+>EUR/kilogram|euro kiloko,euro kilogramoko,euro kilo bakoitzeko,€ kiloko,€ kilogramoko,€ kilo bakoitzeko
+>EUR/gram|euro gramoko,€ gramoko
+>EUR/tonne|euro tonako,€ tonako
+>EUR/liter|euro litroko,euro litro bakoitzeko,€ litroko,€ litro bakoitzeko
+>EUR/meter|euro metroko,€ metroko
+>EUR/kilometer|euro kilometroko,euro kilometro bakoitzeko,€ kilometroko,€ kilometro bakoitzeko
+>EUR/meter^2|euro metro karratuko,euro metro karratu bakoitzeko,€ metro karratuko,€ metro karratu bakoitzeko
+>EUR/hectare|euro hektareako,€ hektareako
+>EUR/person|euro pertsonako,euro pertsona bakoitzeko,euro buruko,€ pertsonako,€ pertsona bakoitzeko,€ buruko
+>EUR/piece|euro aleko,euro unitateko,euro pieza bakoitzeko,€ aleko,€ unitateko,€ pieza bakoitzeko
+>USD/hour|dolar orduko,dolar ordu bakoitzeko
+>USD/minute|dolar minutuko,dolar minutu bakoitzeko
+>USD/second|dolar segundoko
+>USD/day|dolar eguneko,dolar egunean,dolar egun bakoitzeko
+>USD/week|dolar asteko,dolar astean
+>USD/month|dolar hileko,dolar hilean,dolar hilabeteko,dolar hilabetean
+>USD/year|dolar urteko,dolar urtean
+>USD/kilogram|dolar kiloko,dolar kilogramoko,dolar kilo bakoitzeko
+>USD/gram|dolar gramoko
+>USD/tonne|dolar tonako
+>USD/liter|dolar litroko,dolar litro bakoitzeko
+>USD/meter|dolar metroko
+>USD/kilometer|dolar kilometroko,dolar kilometro bakoitzeko
+>USD/meter^2|dolar metro karratuko,dolar metro karratu bakoitzeko
+>USD/hectare|dolar hektareako
+>USD/person|dolar pertsonako,dolar pertsona bakoitzeko,dolar buruko
+>USD/piece|dolar aleko,dolar unitateko,dolar pieza bakoitzeko
+>kilometer/hour|kilometro orduko,kilometro ordu bakoitzeko,km orduko,km ordu bakoitzeko
+>kilometer/minute|kilometro minutuko,kilometro minutu bakoitzeko,km minutuko,km minutu bakoitzeko
+>kilometer/second|kilometro segundoko,km segundoko
+>kilometer/day|kilometro eguneko,kilometro egunean,kilometro egun bakoitzeko,km eguneko,km egunean,km egun bakoitzeko
+>kilometer/week|kilometro asteko,kilometro astean,km asteko,km astean
+>kilometer/month|kilometro hileko,kilometro hilean,kilometro hilabeteko,kilometro hilabetean,km hileko,km hilean,km hilabeteko,km hilabetean
+>kilometer/year|kilometro urteko,kilometro urtean,km urteko,km urtean
+>kilometer/liter|kilometro litroko,kilometro litro bakoitzeko,km litroko,km litro bakoitzeko
+>mile/hour|milia orduko,milia ordu bakoitzeko,=mph
+>mile/minute|milia minutuko,milia minutu bakoitzeko
+>mile/second|milia segundoko
+>mile/day|milia eguneko,milia egunean,milia egun bakoitzeko
+>mile/week|milia asteko,milia astean
+>mile/month|milia hileko,milia hilean,milia hilabeteko,milia hilabetean
+>mile/year|milia urteko,milia urtean
+>meter/hour|metro orduko,metro ordu bakoitzeko,m orduko,m ordu bakoitzeko
+>meter/minute|metro minutuko,metro minutu bakoitzeko,m minutuko,m minutu bakoitzeko
+>meter/second|metro segundoko,m segundoko
+>meter/day|metro eguneko,metro egunean,metro egun bakoitzeko,m eguneko,m egunean,m egun bakoitzeko
+>meter/week|metro asteko,metro astean,m asteko,m astean
+>meter/month|metro hileko,metro hilean,metro hilabeteko,metro hilabetean,m hileko,m hilean,m hilabeteko,m hilabetean
+>meter/year|metro urteko,metro urtean,m urteko,m urtean
+>liter/hour|litro orduko,litro ordu bakoitzeko,l orduko,l ordu bakoitzeko
+>liter/minute|litro minutuko,litro minutu bakoitzeko,l minutuko,l minutu bakoitzeko
+>liter/second|litro segundoko,l segundoko
+>liter/day|litro eguneko,litro egunean,litro egun bakoitzeko,l eguneko,l egunean,l egun bakoitzeko
+>liter/week|litro asteko,litro astean,l asteko,l astean
+>liter/month|litro hileko,litro hilean,litro hilabeteko,litro hilabetean,l hileko,l hilean,l hilabeteko,l hilabetean
+>liter/year|litro urteko,litro urtean,l urteko,l urtean
+>liter/kilometer|litro kilometroko,litro kilometro bakoitzeko,l kilometroko,l kilometro bakoitzeko
+>kilogram/hour|kilo orduko,kilo ordu bakoitzeko,kg orduko,kg ordu bakoitzeko
+>kilogram/minute|kilo minutuko,kilo minutu bakoitzeko,kg minutuko,kg minutu bakoitzeko
+>kilogram/second|kilo segundoko,kg segundoko
+>kilogram/day|kilo eguneko,kilo egunean,kilo egun bakoitzeko,kg eguneko,kg egunean,kg egun bakoitzeko
+>kilogram/week|kilo asteko,kilo astean,kg asteko,kg astean
+>kilogram/month|kilo hileko,kilo hilean,kilo hilabeteko,kilo hilabetean,kg hileko,kg hilean,kg hilabeteko,kg hilabetean
+>kilogram/year|kilo urteko,kilo urtean,kg urteko,kg urtean
+>gram/hour|gramo orduko,gramo ordu bakoitzeko,g orduko,g ordu bakoitzeko
+>gram/minute|gramo minutuko,gramo minutu bakoitzeko,g minutuko,g minutu bakoitzeko
+>gram/second|gramo segundoko,g segundoko
+>gram/day|gramo eguneko,gramo egunean,gramo egun bakoitzeko,g eguneko,g egunean,g egun bakoitzeko
+>gram/week|gramo asteko,gramo astean,g asteko,g astean
+>gram/month|gramo hileko,gramo hilean,gramo hilabeteko,gramo hilabetean,g hileko,g hilean,g hilabeteko,g hilabetean
+>gram/year|gramo urteko,gramo urtean,g urteko,g urtean
+>gram/liter|gramo litroko,gramo litro bakoitzeko,g litroko,g litro bakoitzeko
+>person/hour|pertsona orduko,pertsona ordu bakoitzeko
+>person/minute|pertsona minutuko,pertsona minutu bakoitzeko
+>person/second|pertsona segundoko
+>person/day|pertsona eguneko,pertsona egunean,pertsona egun bakoitzeko
+>person/week|pertsona asteko,pertsona astean
+>person/month|pertsona hileko,pertsona hilean,pertsona hilabeteko,pertsona hilabetean
+>person/year|pertsona urteko,pertsona urtean
+>kilocalorie/hour|kilokaloria orduko,kilokaloria ordu bakoitzeko,kcal orduko,kcal ordu bakoitzeko
+>kilocalorie/minute|kilokaloria minutuko,kilokaloria minutu bakoitzeko,kcal minutuko,kcal minutu bakoitzeko
+>kilocalorie/second|kilokaloria segundoko,kcal segundoko
+>kilocalorie/day|kilokaloria eguneko,kilokaloria egunean,kilokaloria egun bakoitzeko,kcal eguneko,kcal egunean,kcal egun bakoitzeko
+>kilocalorie/week|kilokaloria asteko,kilokaloria astean,kcal asteko,kcal astean
+>kilocalorie/month|kilokaloria hileko,kilokaloria hilean,kilokaloria hilabeteko,kilokaloria hilabetean,kcal hileko,kcal hilean,kcal hilabeteko,kcal hilabetean
+>kilocalorie/year|kilokaloria urteko,kilokaloria urtean,kcal urteko,kcal urtean
+# The word for one stands after the unit.
+>1 hour|ordu bat,ordu batean,ordu batek
+>1 minute|minutu bat,minutu batean,minutu batek
+>1 second|segundo bat,segundo batean,segundo batek
+>1 day|egun bat,egun batean,egun batek
+>1 week|aste bat,astebete,batean astean,aste batean,aste batek
+>1 month|hilabete bat,hile bat,hilabete batean,hilabete batek
+>1 year|urte bat,urte batean,urte batek
+>1 kilogram|kilo bat,kilogramo bat,kilo batean,kilo batek
+>1 gram|gramo bat
+>1 tonne|tona bat,tona batean,tona batek
+>1 liter|litro bat,litro batean,litro batek
+>1 meter|metro bat,metro batean,metro batek
+>1 kilometer|kilometro bat,kilometro batean,kilometro batek
+>1 mile|milia bat,milia batean,milia batek
+>1 foot|oin bat,oin batean,oin batek
+>1 inch|hazbete bat,hazbete batean,hazbete batek
+>1 pound|libra bat,libra batean,libra batek
+>1 ounce|ontza bat,ontza batean,ontza batek
+>1 cup|katilu bat,katilukada bat,kopa bat,kikara bat
+>1 tablespoon|koilarakada bat
+>1 EUR|euro bat
+>1 USD|dolar bat
+>1.5 hour|<ordu eta erdi,<ordu t’erdi,ordu bat eta erdi,1 ordu eta erdi
+>1.5 kilogram|<kilo eta erdi,kilo bat eta erdi,1 kilo eta erdi
+>1.5 liter|<litro eta erdi,litro bat eta erdi,1 litro eta erdi
+>1.5 hour|ordu bat eta erdi
+>1.5 kilogram|kilo bat eta erdi
+>5 ESP|duro
+>0.5 hour|ordu erdi
+>15 minute|ordu laurden
+>0.5 kilogram|kilo erdi,kilo erdi bat
+>0.5 liter|litro erdi,litro erdi bat
+>kilometer/hour|kph,kmh,km/ordu
+>centimeter^3|cc
+>revolution/minute|=rpm
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+&week:ast,day:eg,hour:h,minute:min,second:s|joined
+tonne|alone=tonak;tona||tona metriko
+short-ton|alone=tona laburrak;tona labur|tn|tn,AEBko tona,tona amerikar
+long-ton|alone=tona luzeak;tona luze||tona britainiar
+imperial-gallon|galoi britainiar|imp gal|imp gal,galoi brit.
+imperial-pint|pinta britainiar|imp pt|imp pt
+grain|alone=garauak;garau|garau|
+cup|alone=katilukadak;katilukada|katilukada|katilu,kikara,kikarakada,kopa
+fortnight|alone=hamabostaldiak;hamabostaldi|hamabostaldi|
+decade|alone=hamarkadak;hamarkada|hamarkada|
+century|alone=mendeak;mende|mende|
+light-speed|argiaren abiadura|c|
+electronvolt|elektronvolt|eV|
+dyne|dina|dyn|
+poundal|poundal|pdl|
+kilogram-force|kilopond|kp|kp,kilogramo-indar
+metric-horsepower|zaldi-potentzia|ZP|ZP,zaldi
+horsepower|zaldi-potentzia britainiar|hp|hp
+watt-hour|watt-ordu|Wh|+watt-ordu
+ampere-hour|ampere-ordu|Ah|+ampere-ordu
+person|pertsona||lagun
+user|erabiltzaile||
+piece|alone=aleak;ale||pieza,unitate
+token|token||
+decibel|dezibel|dB|
+EUR-cent|euro zentimo||zentimo,zent,cent,euro-zentimo
+US-cent|dolar zentabo|¢|zentabo,zentimo,zent,cent
+penny|penike||
+kopeck|kopeka||
+turn|alone=itzuliak;itzuli||
+beat|taupada||pultsazio
+millennium|alone=milurtekoak;milurteko||
+angstrom|angstrom|Å|
+league|legoa||
+cubit|ukondo||
+span|arra||
+hand|esku||eskubete
+torr|torr|Torr|
+gradian|gradu ehundar|gon|
+curie|curie|Ci|
+roentgen|roentgen|R|
+ton-of-tnt|TNT tona|t TNT|
+ton-of-oil|petrolio-tona baliokide|tpb|tpb
+diopter|dioptria|dpt|
++kilogram|kilo,kg
++gram|gr
++tonne|tona
++liter|litro
++second|seg
++tablespoon|koilarakada handi,koilara
++teaspoon|koilarakada txiki,koilaratxo
++celsius|gradu Celsius,gradu zentigradu,zentigradu,Celsius,gradu C,gradu
++fahrenheit|Fahrenheit,gradu
++oil-barrel|petrolio upel,upel
++megabyte|mega
++gigabyte|giga
++month|hile
+=USD||dolar amerikar,AEBko dolar,dolar estatubatuar
+=GBP||libera ingeles,libera britainiar
+=AED||dirham
+=BTC||bitcoin
++liter-per-100-km|litro 100 kilometroko,l 100 km-ko,litro 100 km-ko,l/100km
++GBP|libra
+>0.25 liter|litro laurden,litro laurden bat
+>0.25 kilogram|kilo laurden,kilo laurden bat
+>mile/gallon|=mpg
+>2.5 hour|bi ordu eta erdi,2 ordu eta erdi
+>3.5 hour|hiru ordu eta erdi,3 ordu eta erdi
+>4.5 hour|lau ordu eta erdi,4 ordu eta erdi
+>5.5 hour|bost ordu eta erdi,5 ordu eta erdi
+>2.5 kilogram|bi kilo eta erdi,2 kilo eta erdi
+>3.5 kilogram|hiru kilo eta erdi,3 kilo eta erdi
+>4.5 kilogram|lau kilo eta erdi,4 kilo eta erdi
+>5.5 kilogram|bost kilo eta erdi,5 kilo eta erdi
+>2.5 liter|bi litro eta erdi,2 litro eta erdi
+>3.5 liter|hiru litro eta erdi,3 litro eta erdi
+>4.5 liter|lau litro eta erdi,4 litro eta erdi
+>5.5 liter|bost litro eta erdi,5 litro eta erdi
+>1.5 meter|metro bat eta erdi,1 metro eta erdi
+>2.5 meter|bi metro eta erdi,2 metro eta erdi
+>3.5 meter|hiru metro eta erdi,3 metro eta erdi
+>4.5 meter|lau metro eta erdi,4 metro eta erdi
+>5.5 meter|bost metro eta erdi,5 metro eta erdi
+>1.5 kilometer|kilometro bat eta erdi,1 kilometro eta erdi
+>2.5 kilometer|bi kilometro eta erdi,2 kilometro eta erdi
+>3.5 kilometer|hiru kilometro eta erdi,3 kilometro eta erdi
+>4.5 kilometer|lau kilometro eta erdi,4 kilometro eta erdi
+>5.5 kilometer|bost kilometro eta erdi,5 kilometro eta erdi
+>1.5 year|urte bat eta erdi,1 urte eta erdi
+>2.5 year|bi urte eta erdi,2 urte eta erdi
+>3.5 year|hiru urte eta erdi,3 urte eta erdi
+>4.5 year|lau urte eta erdi,4 urte eta erdi
+>5.5 year|bost urte eta erdi,5 urte eta erdi
+>1.5 month|hilabete bat eta erdi,1 hilabete eta erdi
+>2.5 month|bi hilabete eta erdi,2 hilabete eta erdi
+>3.5 month|hiru hilabete eta erdi,3 hilabete eta erdi
+>4.5 month|lau hilabete eta erdi,4 hilabete eta erdi
+>5.5 month|bost hilabete eta erdi,5 hilabete eta erdi
+>1.5 day|egun bat eta erdi,1 egun eta erdi
+>2.5 day|bi egun eta erdi,2 egun eta erdi
+>3.5 day|hiru egun eta erdi,3 egun eta erdi
+>4.5 day|lau egun eta erdi,4 egun eta erdi
+>5.5 day|bost egun eta erdi,5 egun eta erdi
+>1.5 week|aste bat eta erdi,1 aste eta erdi
+>2.5 week|bi aste eta erdi,2 aste eta erdi
+>3.5 week|hiru aste eta erdi,3 aste eta erdi
+>4.5 week|lau aste eta erdi,4 aste eta erdi
+>5.5 week|bost aste eta erdi,5 aste eta erdi
+>1.5 tonne|tona bat eta erdi,1 tona eta erdi
+>2.5 tonne|bi tona eta erdi,2 tona eta erdi
+>3.5 tonne|hiru tona eta erdi,3 tona eta erdi
+>4.5 tonne|lau tona eta erdi,4 tona eta erdi
+>5.5 tonne|bost tona eta erdi,5 tona eta erdi
+>1.25 hour|ordu bat eta laurden,1 ordu eta laurden
+>2.25 hour|bi ordu eta laurden,2 ordu eta laurden
+>3.25 hour|hiru ordu eta laurden,3 ordu eta laurden
+>4.25 hour|lau ordu eta laurden,4 ordu eta laurden
+>5.25 hour|bost ordu eta laurden,5 ordu eta laurden
++second|segundotan
++minute|minututan
++hour|ordutan
+%average|batezbestekoa
+%julian|urte juliotarra
+%twelfth|365 egunen hamabirena

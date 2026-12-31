@@ -1,0 +1,91 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: KG , _ day 24
+plural one: n = 1
+month 1: январь, Январь, янв., янв, Янв
+month 2: февраль, Февраль, фев., фев, Фев
+month 3: март, Март, мар., мар, Мар
+month 4: апрель, Апрель, апр., апр, Апр
+month 5: май, Май
+month 6: июнь, Июнь, июн., июн, Июн
+month 7: июль, Июль, июл., июл, Июл
+month 8: август, Август, авг., авг, Авг
+month 9: сентябрь, Сентябрь, сен., сен, Сен
+month 10: октябрь, Октябрь, окт., окт, Окт
+month 11: ноябрь, Ноябрь, ноя., ноя, Ноя
+month 12: декабрь, Декабрь, дек., дек, Дек
+weekday 1: дүйшөмбү, дүй., дүй, дүйшөмбүдө
+last-weekday 1: өткөн дүйшөмбүдө
+this-weekday 1: ушул дүйшөмбүдө
+next-weekday 1: келерки дүйшөмбүдө
+weekday 2: шейшемби, шейш., шейш, шейшембиде
+last-weekday 2: өткөн шейшембиде
+this-weekday 2: ушул шейшембиде
+next-weekday 2: келерки шейшембиде
+weekday 3: шаршемби, шарш., шарш, шаршембиде
+last-weekday 3: өткөн шаршембиде
+this-weekday 3: ушул шаршембиде
+next-weekday 3: келерки шаршембиде
+weekday 4: бейшемби, бейш., бейш, бейшембиде
+last-weekday 4: өткөн бейшембиде
+this-weekday 4: ушул бейшембиде
+next-weekday 4: келерки бейшембиде
+weekday 5: жума
+last-weekday 5: өткөн жума күнү
+this-weekday 5: ушул жума күнү
+next-weekday 5: келерки жума күнү
+weekday 6: ишемби, ишм., ишм, ишембиде
+last-weekday 6: өткөн ишембиде
+this-weekday 6: ушул ишембиде
+next-weekday 6: келерки ишембиде
+weekday 7: жекшемби, жек., жек, жекшембиде
+last-weekday 7: өткөн жекшембиде
+this-weekday 7: ушул жекшембиде
+next-weekday 7: келерки жекшембиде
+from-today 0: бүгүн
+from-today 1: эртең
+from-today 2: бүрсүгүнү
+from-today -1: кечээ
+from-today -2: мурдагы күнү
+before-noon: тң, таңкы, AM
+after-noon: тк, түштөн кийинки, PM
+date: {year}-ж. {day}-{month}
+time: {time} {half}
+ahead year: {0} жылдан кийин
+ahead day: {0} күндөн кийин
+ahead hour: {0} сааттан кийин
+ahead minute: {0} мүнөттөн кийин
+ahead second: {0} секунддан кийин
+passed year: {0} жыл мурун
+passed day: {0} күн мурун
+passed hour: {0} саат мурун
+passed minute: {0} мүнөт мурун
+passed second: {0} секунд мурун
+number 0: нөл
+number 1: бир
+number 2: эки
+number 3: үч
+number 4: төрт
+number 5: беш
+number 6: алты
+number 7: жети
+number 8: сегиз
+number 9: тогуз
+number 10: он
+number 11: он бир
+number 12: он эки
+number 13: он үч
+number 14: он төрт
+number 15: он беш
+number 16: он алты
+number 17: он жети
+number 18: он сегиз
+number 19: он тогуз
+number 20: жыйырма
+number 30: отуз
+number 40: кырк
+number 50: элүү
+number 60: алтымыш
+number 70: жетимиш
+number 80: сексен
+number 90: токсон
+number 100: жүз

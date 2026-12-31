@@ -71,3 +71,4 @@ berapa hari lagi hingga 31 ogos | August 31, 2027 − December 30, 2026 → days
 diskaun 20% untuk 80 | 80 − 20% × 80
 diskaun 20% daripada 80 | 80 − 20% × 80
 80 diskaun 20% | 80 − 20% × 80
+5 jam berapa minit | 5 hours → minutes

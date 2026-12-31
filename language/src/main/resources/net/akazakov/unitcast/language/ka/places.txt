@@ -1,0 +1,1237 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Luanda|ლუანდა
+Ouagadougou|უაგადუგუ
+Bujumbura|ბუჯუმბურა|ბუჟუმბურა
+Porto-Novo|პორტო-ნოვო
+Gaborone|გაბორონე
+Kinshasa|კინშასა
+Lubumbashi|ლუბუმბაში
+Bangui|ბანგი
+Brazzaville|ბრაზავილი
+Abidjan|აბიჯანი
+Douala|დუალა
+Djibouti|ჯიბუტი
+Algiers|ალჟირი
+Cairo|კაირო|ქაირო|ეგვიპტე
+Laayoune|Laayoune|ელ-ააიუნი
+Addis Ababa|ადის-აბება
+Libreville|ლიბრევილი
+Accra|აკრა
+Banjul|ბანჯული
+Conakry|კონაკრი
+Malabo|მალაბო
+Bissau, Guinea-Bissau|ბისაუ
+Nairobi|ნაირობი|კენია
+Monrovia|მონროვია
+Maseru|მასერუ
+Tripoli, Libya|ტრიპოლი
+Casablanca|კასაბლანკა
+Bamako|ბამაკო
+Nouakchott|ნუაკშოტი|ნუაქშოტი
+Blantyre|ბლანტირი
+Maputo|მაპუტო|მაპუტუ
+Windhoek|ვინდხუკი|ვინდჰუკი
+Niamey|ნიამეი
+Lagos, Nigeria|ლაგოსი
+Kigali|კიგალი
+Khartoum|ხარტუმი
+Freetown|ფრიტაუნი
+Dakar|დაკარი
+Mogadishu|მოგადიშუ|მოგადიშო
+Juba|ჯუბა
+São Tomé|სენ-ტომე|სან-ტომე
+Mbabane|მბაბანე
+N'Djamena|ნჯამენა
+Lomé|ლომე
+Tunis|ტუნისი
+Dar es Salaam|დარ-ეს-სალამი
+Kampala|კამპალა
+Johannesburg|იოჰანესბურგი|სამხრეთ აფრიკის რესპუბლიკა
+Lusaka|ლუსაკა
+Harare|ჰარარე
+Antigua|ანტიგუა
+Anguilla|ანგილია
+San Juan, Puerto Rico|სან ხუანი|სან-ხუანი
+Ushuaia|უშუაია
+La Rioja|ლა რიოხა|ლა-რიოხა
+San Luis, Argentina|სან-ლუისი
+Salta|სალტა
+San Miguel de Tucumán|სან-მიგელ-დე-ტუკუმანი|ტუკუმანი
+Mendoza|მენდოზა|მენდოსა
+Catamarca|კატამარკა
+Córdoba, Argentina|კორდობა|კორდოვა
+Buenos Aires|ბუენოს-აირესი|არგენტინა
+Aruba|არუბა
+Barbados|ბარბადოსი
+Saint Barthelemy|სენ-ბართელემი|სენ-ბართელმი
+La Paz, Bolivia|ლა-პაზი|ლა-პასი
+Kralendijk|კრალენდიიკი|კრალენდეიკი
+Rio Branco|რიო ბრანკო|რიუ-ბრანკუ
+Porto Velho|პორტუ-ველიო|პორტუ-ველიუ
+Boa Vista|ბოა ვისტა
+Manaus|მანაუსი
+Cuiabá|კუიაბა
+Santarém, Brazil|სანტარემი
+Campo Grande, Mato Grosso do Sul|კამპო გრანდე|კამპუ-გრანდი
+Belém|ბელემი|ბელენი
+Araguaína|არაგუაინა
+Sao Paulo|სან-პაულუ
+Bahia|ბაია
+Fortaleza|ფორტალეზა
+Maceió|მასეიო
+Recife|რეციფე|რესიფი
+Nassau|ნასაუ
+Belize|ბელიზი
+Whitehorse|უაითჰორსი
+Vancouver, British Columbia|ვანკუვერი
+Edmonton|ედმონტონი
+Regina|რეჯინა|რეჯაინა
+Winnipeg|უინიპეგი
+Toronto|ტორონტო
+Iqaluit|იქალუიტი
+Halifax, Nova Scotia|ჰალიფაქსი
+St. John's, Canada|სენტ-ჯონსი|სენტ-ჯონზი
+Punta Arenas|პუნტა-არენასი
+Santiago|სანტიაგო|სანტიაგო დე ჩილე|ჩილე
+Bogota|ბოგოტა|კოლუმბია
+Costa Rica|კოსტა-რიკა
+Havana|ჰავანა
+Curacao|კიურასაო
+Dominica|დომინიკა
+Santo Domingo|სანტო-დომინგო
+Guayaquil|გუაიაკილი
+Grenada|გრენადა
+Cayenne|კაიენა
+Guadeloupe|გვადელუპა
+Guatemala|გვატემალა
+Guyana|გაიანა
+Tegucigalpa|ტეგუჩიგალპა|ტეგუსიგალპა
+Port-au-Prince|პორტ-ა-პრინსი|პორტ-ო-პრენსი
+Jamaica|იამაიკა
+Saint Lucia|სენტ-ლუსია
+Marigot|მარიგო
+Martinique|მარტინიკი|მარტინიკა
+Montserrat|მონსერატი
+Tijuana|ტიხუანა
+Hermosillo|ჰერმოსილო|ერმოსილიო
+Ciudad Juárez|სიუდად-ხუარესი
+Mazatlán|მაზატლანი
+Chihuahua|ჩიჰუაჰუა|ჩიუაუა
+Monterrey|მონტერეი
+Mexico City|მეხიკო|მექსიკა
+Heroica Matamoros|Heroica Matamoros|მატამოროსი
+Mérida, Mexico|მერიდა
+Cancún|კანკუნი
+Managua|მანაგუა
+Panama|პანამა
+Lima|ლიმა|პერუ
+Puerto Rico|პუერტო-რიკო
+Asunción|ასუნსიონი
+Paramaribo|პარამარიბო
+El Salvador|სალვადორი
+Port of Spain|პორტ-ოვ-სპეინი
+Anchorage|ენქორაჯი|ანკორიჯი
+Juneau|ჯუნო
+Los Angeles|ლოს-ანჯელესი
+Boise|ბუასი|ბოისე
+Phoenix|ფენიქსი|ფინიქსი
+Denver|დენვერი
+Chicago|ჩიკაგო
+Indianapolis|ინდიანაპოლისი
+Louisville|ლუისვილი
+Detroit|დეტროიტი
+New York|ნიუ-იორკი
+Montevideo|მონტევიდეო
+Caracas|კარაკასი
+Dubai|დუბაი|არაბთა გაერთიანებული საამიროები
+Kabul|ქაბული
+Yerevan|ერევანი
+Baku|ბაქო
+Dhaka|დაკა|ბანგლადეში
+Bahrain|ბაჰრეინი
+Bandar Seri Begawan|ბანდარ-სერი-ბეგავანი|ბრუნეი
+Thimphu|თხიმფხუ|თიმფუ
+Ürümqi|ურუმქი|ურუმჩი
+Shanghai|შანხაი|შანჰაი
+Nicosia|ნიკოსია|ნიქოზია
+Tbilisi|თბილისი
+Hong Kong|ჰონკონგი|ჰონგ-კონგი
+Jakarta|ჯაკარტა|ინდონეზია
+Pontianak|პონტიანაკი
+Makassar|მაკასარი
+Jayapura|ჯაიაპურა
+Jerusalem|იერუსალიმი|ისრაელი
+Kolkata|კოლკატა|კალკუტა
+Baghdad|ბაღდადი
+Tehran|თეირანი
+Amman|ამანი
+Tokyo|ტოკიო|იაპონია
+Bishkek|ბიშკეკი
+Phnom Penh|პნომპენი
+Pyongyang|ფხენიანი
+Seoul|სეული|სამხრეთ კორეა
+Kuwait|ქუვეითი
+Aktau|აქთაუ|აქტაუ
+Oral|ორალი
+Atyrau|ატირაუ
+Aktobe|Aktobe|აქტობე
+Kostanay|კოსტანაი
+Qyzylorda|ყიზილორდა
+Almaty|ალმატი|ალმათი
+Vientiane|ვიენტიანი
+Beirut|ბეირუთი
+Colombo, Sri Lanka|კოლომბო
+Yangon|იანგონი|რანგუნი
+Ulaanbaatar|ულანბატარი|მონღოლეთი
+Macau|მაკაო
+Kuala Lumpur|კუალა-ლუმპური|მალაიზია
+Kuching|კუჩინგი
+Muscat|მუსკატი|მასკატი
+Manila|მანილა|ფილიპინები
+Karachi|კარაჩი|პაკისტანი
+Gaza|გაზა
+Hebron|ჰებრონი
+Qatar|კატარი
+Yekaterinburg|ეკატერინბურგი
+Omsk|ომსკი
+Novosibirsk|ნოვოსიბირსკი
+Barnaul|ბარნაული
+Tomsk|ტომსკი
+Novokuznetsk|ნოვოკუზნეცკი
+Krasnoyarsk|კრასნოიარსკი
+Irkutsk|ირკუტსკი
+Chita, Russia|ჩიტა
+Yakutsk|იაკუტსკი
+Vladivostok|ვლადივოსტოკი
+Magadan|მაგადანი
+Kamchatka|კამჩატკა
+Anadyr|ანადირი
+Riyadh|ერ-რიადი|საუდის არაბეთი
+Singapore|სინგაპური
+Damascus|დამასკი
+Bangkok|ბანგკოკი|ტაილანდი
+Dushanbe|დუშანბე
+Dili|დილი
+Ashgabat|აშხაბადი
+Taipei|ტაიპეი|ტაივანი
+Samarkand|სამარყანდი
+Tashkent|ტაშკენტი|უზბეკეთი
+Ho Chi Minh City|Ho Chi Minh City|ჰოჩიმინი
+Aden|ადენი
+Bermuda|ბერმუდა
+Cabo Verde|Cabo Verde|კაბო-ვერდე
+Stanley, Falkland Islands|სტენლი
+Reykjavik|რეიკიავიკი|ქართული
+Azores|აზორის კუნძულები
+Madeira|მადეირა
+Saint Helena|წმ. ელენეს კუნძული
+Perth|პერთი
+Darwin|დარვინი
+Adelaide|ადელაიდა
+Melbourne|მელბურნი
+Hobart|ჰობარტი
+Sydney|სიდნეი
+Brisbane|ბრისბეინი|ბრიზბენი
+Andorra|ანდორა
+Tirana|ტირანა
+Vienna|ვენა|ავსტრია
+Mariehamn|მარიჰამნი
+Sarajevo|სარაევო
+Brussels|ბრიუსელი|ბელგია
+Sofia|სოფია
+Minsk|მინსკი
+Zurich|ციურიხი|შვეიცარია
+Prague|პრაღა|ჩეხეთი
+Berlin|ბერლინი|გერმანია
+Copenhagen|კოპენჰაგენი|დანია
+Tallinn|ტალინი
+Madrid|მადრიდი|ესპანეთი
+Helsinki|ჰელსინკი|ფინეთი
+Paris|პარიზი|საფრანგეთი
+London, United Kingdom|ლონდონი
+Guernsey|გერნსი
+Gibraltar|გიბრალტარი
+Athens, Greece|ათენი
+Zagreb|ზაგრები
+Budapest|ბუდაპეშტი|უნგრეთი
+Dublin, Ireland|დუბლინი
+Isle of Man|მენის კუნძული
+Rome|რომი|იტალია
+Jersey|ჯერსი
+Vaduz|ვადუცი
+Vilnius|ვილნიუსი
+Luxembourg|ლუქსემბურგი
+Riga|რიგა
+Monaco|მონაკო
+Chisinau|კიშინიოვი
+Podgorica|პოდგორიცა
+Skopje|სკოპიე
+Malta|მალტა
+Amsterdam|ამსტერდამი|ნიდერლანდები
+Oslo|ოსლო|ნორვეგია
+Warsaw|ვარშავა|პოლონეთი
+Lisbon|ლისაბონი|პორტუგალია
+Bucharest|ბუქარესტი|რუმინეთი
+Belgrade|ბელგრადი
+Kaliningrad|კალინინგრადი
+Moscow|მოსკოვი|რუსეთი
+Volgograd|ვოლგოგრადი
+Saratov|სარატოვი
+Astrakhan|ასტრახანი
+Ulyanovsk|ულიანოვსკი
+Kirov, Kirov Oblast|კიროვი
+Samara, Russia|სამარა
+Stockholm|სტოკჰოლმი|შვედეთი
+Ljubljana|ლიუბლიანა
+Bratislava|ბრატისლავა
+San Marino|სან-მარინო
+Istanbul|სტამბოლი
+Kyiv|კიევი|უკრაინა
+Simferopol|სიმფეროპოლი
+Vatican|ვატიკანი
+Antananarivo|ანტანანარივუ
+Mauritius|მავრიკი
+Maldives|მალდივები
+Reunion|რეიუნიონი|რეუნიონი
+Mayotte|მაიოტი|მაიოტა
+Honolulu|ჰონოლულუ
+Pago Pago|პაგო-პაგო
+Rarotonga|რაროტონგა
+Galapagos|გალაპაგოსი
+Fiji|ფიჯი
+Guam|გუამი
+Tarawa|ტარაუა
+Majuro|მახურო
+Saipan|საიპანი
+Noumea|ნუმეა
+Norfolk, Virginia|ნორფოლკი
+Nauru|ნაურუ
+Niue|ნიუე
+Auckland|ოკლენდი
+Tahiti|ტაიტი
+Port Moresby|პორტ მორსბი|პორტ-მორზბი|პაპუა-ახალი გვინეა
+Pitcairn|პიტკერნი|პიტკერნის კუნძულები
+Palau|პალაუ
+Funafuti|ფუნაფუტი
+Apia|აპია
+Afghanistan|ავღანეთი
+Albania|ალბანეთი
+Armenia|სომხეთი
+Angola|ანგოლა
+American Samoa|ამერიკის სამოა
+Canberra|კანბერა|ავსტრალია
+Aland Islands|ალანდის კუნძულები
+Azerbaijan|აზერბაიჯანი
+Burkina Faso|ბურკინა-ფასო
+Bulgaria|ბულგარეთი
+Burundi|ბურუნდი
+Benin|ბენინი
+Bolivia|ბოლივია
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |კარიბის ნიდერლანდები
+Brasilia|ბრაზილია
+Bahamas|ბაჰამის კუნძულები
+Bhutan|ბუტანი
+Botswana|ბოტსვანა
+Belarus|ბელარუსი
+Ottawa|ოტავა|კანადა
+Central African Republic|ცენტრალური აფრიკის რესპუბლიკა
+Ivory Coast|Ivory Coast|კოტ-დივუარი
+Cook Islands|კუკის კუნძულები
+Cameroon|კამერუნი
+Beijing|პეკინი|ჩინეთი
+Cuba|კუბა
+Christmas Island|შობის კუნძული
+Cyprus|კვიპროსი
+Dominican Republic|დომინიკელთა რესპუბლიკა
+Algeria|ალჟირი
+Quito|კიტო|ეკვადორი
+Estonia|ესტონეთი
+Western Sahara|დასავლეთ საჰარა
+Eritrea|ერიტრეა
+Ethiopia|ეთიოპია
+Falkland Islands|ფოლკლენდის კუნძულები
+Palikir|Palikir|მიკრონეზია
+Faroe Islands|ფარერის კუნძულები
+Gabon|გაბონი
+London|London|გაერთიანებული სამეფო|გაერთ.სამ.
+Tbilisi, Georgia|თბილისი|საქართველო
+French Guiana|საფრანგეთის გვიანა
+Ghana|განა
+Greenland|გრენლანდია
+Gambia|გამბია
+Guinea|გვინეა
+Equatorial Guinea|ეკვატორული გვინეა
+Athens|Athens|საბერძნეთი
+Guinea-Bissau|გვინეა-ბისაუ
+Honduras|ჰონდურასი
+Croatia|ხორვატია
+Haiti|ჰაიტი
+Canary Islands|კანარის კუნძულები
+Dublin|Dublin|ირლანდია
+India|ინდოეთი|მუმბაი|დელი|ნიუ-დელი
+Iraq|ერაყი
+Iran|ირანი
+Iceland|ისლანდია
+Jordan|იორდანია
+Kyrgyzstan|ყირგიზეთი
+Cambodia|კამბოჯა
+Kiribati|კირიბატი
+Comoros|კომორის კუნძულები
+North Korea|ჩრდილოეთ კორეა
+Cayman Islands|კაიმანის კუნძულები
+Kazakhstan|ყაზახეთი
+Laos|ლაოსი
+Lebanon|ლიბანი
+Liechtenstein|ლიხტენშტაინი
+Sri Lanka|შრი-ლანკა
+Liberia|ლიბერია
+Lesotho|ლესოთო
+Lithuania|ლიეტუვა
+Latvia|ლატვია
+Libya|ლიბია
+Morocco|მაროკო
+Moldova|მოლდოვა
+Montenegro|მონტენეგრო
+Saint Martin|სენ-მარტენი
+Madagascar|მადაგასკარი
+Marshall Islands|მარშალის კუნძულები
+North Macedonia|ჩრდილოეთ მაკედონია
+Mali|მალი
+Nay Pyi Taw|Nay Pyi Taw|მიანმარი (ბირმა)
+Macao|მაკაო
+Northern Mariana Islands|ჩრდილოეთ მარიანას კუნძულები
+Mauritania|მავრიტანია
+Malawi|მალავი
+Mozambique|მოზამბიკი
+Namibia|ნამიბია
+New Caledonia|ახალი კალედონია
+Niger|ნიგერი
+Norfolk Island|ნორფოლკის კუნძული
+Lagos|Lagos|ნიგერია
+Nicaragua|ნიკარაგუა
+Kathmandu|კატმანდუ|ნეპალი
+Wellington|Wellington|ახალი ზელანდია
+Oman|ომანი
+French Polynesia|საფრანგეთის პოლინეზია
+Palestinian Territory|Palestinian Territory|პალესტინის ტერიტორიები|პალესტინა
+Paraguay|პარაგვაი
+Serbia|სერბეთი
+Rwanda|რუანდა
+Solomon Islands|სოლომონის კუნძულები
+Seychelles|სეიშელის კუნძულები
+Sudan|სუდანი
+Slovenia|სლოვენია
+Slovakia|სლოვაკეთი
+Sierra Leone|სიერა-ლეონე
+Senegal|სენეგალი
+Somalia|სომალი
+Suriname|სურინამი
+South Sudan|სამხრეთ სუდანი
+Sint Maarten|სინტ-მარტენი
+Syria|სირია
+Eswatini|სვაზილენდი
+Chad|ჩადი
+Togo|ტოგო
+Tajikistan|ტაჯიკეთი
+Timor Leste|ტიმორ-ლესტე
+Turkmenistan|თურქმენეთი
+Tunisia|ტუნისი
+Tonga|ტონგა
+Turkey|Turkey|თურქეთი
+Tuvalu|ტუვალუ
+Tanzania|ტანზანია
+Uganda|უგანდა
+Washington D.C.|Washington D.C.|ამერიკის შეერთებული შტატები|აშშ
+Uruguay|ურუგვაი
+Vatican City|ქალაქი ვატიკანი
+Venezuela|ვენესუელა
+British Virgin Islands|ბრიტანეთის ვირჯინის კუნძულები
+U.S. Virgin Islands|აშშ-ის ვირჯინის კუნძულები
+Ho Chi Minh|Ho Chi Minh|ვიეტნამი
+Vanuatu|ვანუატუ
+Samoa|სამოა
+Kosovo|კოსოვო
+Yemen|იემენი
+Zambia|ზამბია
+Zimbabwe|ზიმბაბვე
+Guangzhou|გუანჯოუ
+Tianjin|ტიანძინი
+Wuhan|უხანი
+Lahore|ლაჰორი
+Harbin|ხარბინი
+Nanjing|ნანკინი
+Bengaluru|ბენგალურუ
+Hanoi|ჰანოი
+Rio de Janeiro|რიო-დე-ჟანეირო
+Ahmedabad|აჰმადაბადი
+Kunming|კუნმინი
+Shijiazhuang|შიძიაჯუანი
+St. Petersburg, Russia|სანქტ-პეტერბურგი
+Alexandria|ალექსანდრია
+Cape Town|კეიპტაუნი
+Peshawar|პეშავარი
+Jeddah|ჯიდა
+Chennai|ჩენაი
+Xiamen|სიამინი
+Chittagong|ჩიტაგონგი
+Yokohama|იოკოჰამა
+Ankara|ანკარა
+Durban|დურბანი
+Pune|პუნა
+Bursa|ბურსა
+Jaipur|ჯაიპური
+Surabaya|სურაბაია
+İzmir|იზმირი
+Osaka|ოსაკა
+Brooklyn|ბრუკლინი
+Belo Horizonte|ბელუ-ორიზონტი
+Abuja|აბუჯა
+Bekasi|ბეკასი
+Bandung|ბანდუნგი
+Lucknow|ლაქნაუ
+Xining|სინინი
+Nagpur|ნაგპური
+Houston|ჰიუსტონი
+Mashhad|მეშჰედი
+Gaziantep|გაზიანთეფი
+Coimbatore|კოიამპუტური
+Pretoria|პრეტორია
+Aleppo|ალეპო
+Medellín|მედელინი
+Indore|ინდორი
+Hamburg|ჰამბურგი
+Sapporo|საპორო
+Curitiba|კურიტიბა
+Tangerang|ტანგერანგი
+Kakamega|კაკამეგა
+Omdurman|ომდურმანი
+Diyarbakır|დიარბაქირი
+Vadodara|ვადოდარა
+Adana|ადანა
+Abu Dhabi|Abu Dhabi|აბუ-დაბი
+Sharjah city|შარჯა
+Bhopal|ბჰოპალი
+Montreal|მონრეალი
+Maracaibo|მარაკაიბო
+Soweto|სოვეტო
+Semarang|სემარანგი
+Puebla|Puebla|პუებლა
+Barcelona, Spain|ბარსელონა
+Patna|პატნა
+Mosul|მოსული
+Rabat|რაბატი
+Santiago de Querétaro|Santiago de Querétaro|სანტიაგო-დე-კერეტარო
+Mecca|მექა
+Philadelphia|ფილადელფია
+Quetta|კვეტა
+Isfahan|ისპაანი
+Goiânia|გოიანია
+San Antonio|სან-ანტონიო
+Kobe|კობე
+Jinzhou|ძინჯოუ
+Munich|მიუნხენი
+Porto Alegre|პორტუ-ალეგრი
+Nashik|ნაშიკი
+Zapopan|საპოპანი
+Madurai|მადურაი
+Kyoto|კიოტო
+Kayseri|კაისერი
+Kaifeng|კაიფინი
+Karaj|ქარაჯი
+Konya|კონია
+Tabriz|თავრიზი
+Kharkiv|ხარკოვი
+San Diego|სან-დიეგო
+Luoyang|ლოიანი
+Guadalajara, Mexico|გვადალახარა
+Huế|ჰუე
+Milan|მილანი
+Jamshedpur|ჯამშედპური
+Antalya|ანთალია
+Dallas|დალასი
+Calgary|კალგარი
+Madinah|Madinah|მედინა
+Yaoundé|იაუნდე
+Dammam|დამამი
+Shiraz|შირაზი
+Kazan|ყაზანი
+Barquisimeto|ბარკისიმეტო
+Callao|კალიაო
+Karbala|ქარბალა
+Mombasa|მომბასა
+Srinagar|სრინაგარი
+Barranquilla|ბარანკილია
+Chelyabinsk|ჩელიაბინსკი
+Hiroshima|ჰიროშიმა
+Shymkent|შიმქენთი
+Ghaziabad|ღაზიაბადი
+Arequipa|არეკიპა
+Aba|აბა
+Amritsar|ამრიტსარი
+Birmingham, United Kingdom|ბირმინგემი
+Vijayawada|ვიჯაიავადა
+Rostov-on-Don|დონის როსტოვი
+Ufa|უფა
+Lilongwe|ლილონგვე
+Mwanza|მვანზა
+Jabalpur|ჯაბალპური
+Bogor|ბოგორი
+Trujillo, Peru|ტრუხილიო
+Visakhapatnam|ვიშაქაპატნამი
+Jodhpur|ჯოდპური
+Gqeberha|Gqeberha|პორტ-ელიზაბეთი
+Sokoto|სოკოტო
+Mexicali|მეხიკალი
+Campinas|კამპინასი
+Kirkuk|კირკუკი
+Cologne|კელნი
+Jacksonville, Florida|ჯექსონვილი
+Fort Worth|ფორტ-უერთი
+San Jose, California|სან-ხოსე
+Lviv|ლვოვი
+Perm|პერმი
+Dnipro|დნეპრი
+Austin|ოსტინი
+Rosario, Argentina|როსარიო
+Eskişehir|ესქიშეჰირი
+São Luís|სან-ლუისი
+Cartagena, Colombia|კარტახენა
+Columbus, Ohio|კოლუმბუსი
+Charlotte|შარლოტი
+Naples, Italy|ნეაპოლი
+Odesa|ოდესა
+Donetsk, Ukraine|დონეცკი
+Marseille|მარსელი
+Teresina|ტერეზინა
+Jalandhar|ჯალანდჰარი
+Rotterdam|როტერდამი
+Lhasa|ლჰასა
+Thanh Hóa|თანჰუაია
+Turin|ტურინი
+Cochabamba|კოჩაბამბა
+Ahvaz|აჰვაზი
+San Francisco|სან-ფრანცისკო
+Valencia, Spain|ვალენსია
+João Pessoa|ჟუან-პესოა
+Krakow|კრაკოვი
+Culiacán|კულიაკანი
+Oran|ორანი
+Seattle|სიეტლი
+Cúcuta|კუკუტა
+Homs|ჰომსი
+Erzurum|ერზურუმი
+Dodoma|დოდომა
+Benghazi|ბენღაზი
+Morelia|მორელია
+Shah Alam|შაჰ-ალამი
+San Luis Potosí|San Luis Potosí|სან-ლუის-პოტოსი
+Aguascalientes|აგუასკალიენტესი
+Zanzibar|ზანზიბარი
+Saltillo|სალტილიო
+Latakia|ლათაკია
+Tolyatti|ტოლიატი
+Suez|სუეცი
+Nashville|ნეშვილი
+Beira|ბეირა
+Zaragoza, Spain|სარაგოსა
+Seville|Seville|სევილია
+Oklahoma City|ოკლაჰომა-სიტი
+Cotonou|კოტონუ
+Wroclaw|ვროცლავი
+Aracaju|არაკაჟუ
+Acapulco de Juárez|აკაპულკო
+Boston|ბოსტონი
+Portland, Oregon|პორტლენდი
+Frankfurt am Main|ფრანკფურტ-ამ-მაინი
+Izhevsk|იჟევსკი
+Maturín|მატურინი
+Las Vegas|ლას-ვეგასი
+Lodz|ლოძი
+Likasi|ლიკასი
+Memphis|მემფისი
+Piura|პიურა
+Glasgow|გლაზგო
+Düsseldorf|დიუსელდორფი
+Stuttgart|შტუტგარტი
+Chiclayo|ჩიკლაიო
+Yaroslavl|იაროსლავლი
+Gothenburg|Gothenburg|გეტებორგი
+Tuxtla|Tuxtla|ტუსტლა-გუტიერესი
+Kryvyy Rih|Kryvyy Rih|კრივოი-როგი
+Islamabad|ისლამაბადი
+Jamnagar|ჯამნაგარი
+Mar del Plata|მარ-დელ-პლატა
+Essen|ესენი
+Málaga|მალაგა
+Dortmund|დორტმუნდი
+Baltimore|ბალტიმორი
+Bucaramanga|ბუკარამანგა
+Genoa|გენუა
+Manchester, United Kingdom|მანჩესტერი
+Dresden|დრეზდენი
+Orenburg|ორენბურგი
+Albuquerque|Albuquerque|ალბუკერკე
+Asmara|ასმერა
+Milwaukee|მილუოკი
+Bloemfontein|ბლუმფონტეინი
+Sheffield|შეფილდი
+Santiago de Cuba|სანტიაგო-დე-კუბა
+Pristina|პრიშტინა
+Sevastopol|სევასტოპოლი
+Bremen|ბრემენი
+Tucson|ტუსონი
+Fresno|ფრესნო
+Leeds|ლიდზი
+Poznan|პოზნანი
+Québec|კვებეკი
+Antwerp|ანტვერპენი
+San Salvador|სან-სალვადორი
+Van|ვანი
+Sacramento|საკრამენტო
+Lyon|ლიონი
+Nuremberg|ნიურნბერგი
+Ujjain|უჯაინი
+Hanover|ჰანოვერი
+Edinburgh|ედინბურგი
+Macapá|მაკაპა
+Toulouse|ტულუზა
+Atlanta|ატლანტა
+Kikwit|კიკვიტი
+Florianópolis|ფლორიანოპოლისი
+Leipzig|ლაიფციგი
+Duisburg|დუისბურგი
+Liverpool|ლივერპული
+Cheboksary|ჩებოქსარი
+Toluca|ტოლუკა
+Gdansk|გდანსკი
+Miami|მაიამი
+Tula|ტულა
+Najaf|ნაჯაფი
+Raleigh|როლი
+Bristol, United Kingdom|ბრისტოლი
+Kansas City, Missouri|კანზას-სიტი
+The Hague|ჰააგა
+Long Beach|ლონგ-ბიჩი
+Kenitra|კენიტრა
+Maracay|მარაკაი
+Huancayo|უანკაიო
+Batman|ბათმანი
+Elazığ|ელაზიღი
+Manizales|მანისალესი
+Tel Aviv|თელ-ავივი
+Cusco|კუსკო
+Luxor|ლუქსორი
+Tver|ტვერი
+Christchurch|კრაისტჩერჩი
+Ciudad Bolívar, Venezuela|სიუდად-ბოლივარი
+Minneapolis|მინეაპოლისი
+Cumaná|კუმანა
+Brno|ბრნო
+Antofagasta|ანტოფაგასტა
+Agartala|აგარტალა
+Luhansk|ლუგანსკი
+Barinas|ბარინასი
+Szczecin|შჩეცინი
+Samsun|სამსუნი
+Lobito|ლობიტუ
+Bochum|ბოხუმი
+Kahramanmaraş|ქაჰრამანმარაში
+Wellington, New Zealand|უელინგტონი
+Aswan|ასუანი
+Iași|იასი
+Iquitos|იკიტოსი
+Utrecht|უტრეხტი
+Cardiff|კარდიფი
+Uşak|უშაქი
+Florence, Italy|ფლორენცია
+Cleveland, Ohio|კლივლენდი
+New Orleans|ახალი ორლეანი
+Wuppertal|ვუპერტალი
+Vitebsk|ვიტებსკი
+Taraz|ტარაზი
+Tete|ტეტე
+Villahermosa|ვილიაერმოსა
+Bandar Abbas|ბენდერ-აბასი
+Tarsus|თარსუსი
+Quelimane|კელიმანე
+Alicante|ალიკანტე
+Belfast|ბელფასტი
+Brest, Belarus|ბრესტი
+Corrientes|კორიენტესი
+Toamasina|ტუამასინა
+Doha|დოჰა
+Nice|ნიცა
+Cuernavaca|კუერნავაკა
+Lublin|ლუბლინი
+Orlando|ორლანდო
+Tepic|ტეპიკი
+Ciudad Victoria|სიუდად-ვიქტორია
+Ganja|განჯა
+Bydgoszcz|ბიდგოშჩი
+Smolensk|სმოლენსკი
+Plovdiv|პლოვდივი
+Pavlodar|პავლოდარი
+Aksaray|აქსარაი
+Pucallpa|პუკალიპა
+Alwar|ალვარი
+Osh|ოში
+Varna|ვარნა
+Constanţa|კონსტანცა
+Bari, Italy|ბარი
+Denizli|დენიზლი
+Cincinnati|ცინცინატი
+Münster, Germany|მიუნსტერი
+Mannheim|მანჰაიმი
+Vladikavkaz|ვლადიკავკაზი
+Posadas|პოსადასი
+Graz|გრაცი
+Saint Paul, Minnesota|სენტ-პოლი
+Ciudad del Este|სიუდად-დელ-ესტე
+Rosetta|რაშიდი
+Augsburg|აუგსბურგი
+Valladolid, Spain|ვალიადოლიდი
+Newcastle upon Tyne|ნიუკასლ-აპონ-ტაინი
+Bahía Blanca|ბაია-ბლანკა
+Grozny|გროზნო
+Boma|ბომა
+Białystok|Białystok|ბელოსტოკი
+Rufisque|რიუფისკი
+Murmansk|მურმანსკი
+Lincoln, Nebraska|ლინკოლნი
+Bergen, Norway|ბერგენი
+Tambov|ტამბოვი
+Vigo|ვიგო
+Thanjavur|ტანჯავური
+Adıyaman|ადიამანი
+Resistencia|რესისტენსია
+San Cristóbal, Venezuela|სან-კრისტობალი
+Kaunas|კაუნასი
+Machala|მაჩალა
+Wiesbaden|ვისბადენი
+Katowice|კატოვიცე
+Adapazarı|ადაფაზარი
+Cluj-Napoca|კლუჟ-ნაპოკა
+Tacna|ტაკნა
+Haifa|ხაიფა
+Brighton, United Kingdom|ბრაიტონი
+Karlsruhe|კარლსრუე
+Chernihiv|ჩერნიგოვი
+Valparaíso, Chile|ვალპარაისო
+Ica|იკა
+Newark, New Jersey|ნიუარკი
+Sfax|სფაქსი
+Madison, Wisconsin|მადისონი
+Bukhara|ბუხარა
+Wollongong|ვულონგონგი
+St Louis, Missouri|სენტ-ლუისი
+Poltava|პოლტავა
+Petrozavodsk|პეტროზავოდსკი
+Taganrog|ტაგანროგი
+Kostroma|კოსტრომა
+Yamoussoukro|იამუსუკრო
+Strasbourg|სტრასბური
+Deir ez-Zor|დეირ-ელ-ზორი
+Gijón|ხიხონი
+Petah Tikva|ფეთახ თიკვა
+Dessie|დესიე
+Gelsenkirchen|გელზენკირხენი
+Cherkasy|ჩერკასი
+Çorum|ჩორუმი
+Bordeaux|ბორდო
+Aachen|აახენი
+Gent|Gent|გენტი
+Chernivtsi|ჩერნოვცი
+Riobamba|რიობამბა
+Sivas|სივასი
+Quilmes|კილმესი
+Zhytomyr|ჟიტომირი
+Tampere|ტამპერე
+Buffalo|ბუფალო
+San Salvador de Jujuy|სან-სალვადორ-დე-ხუხუი
+Gdynia|გდინია
+Pachuca de Soto|Pachuca de Soto|პაჩუკა
+Sumy|სუმი
+Oaxaca|Oaxaca|ოახაკა-დე-ხუარესი
+Porto|პორტუ
+Kiel|კილი
+Santiago del Estero|სანტიაგო-დელ-ესტერო
+Afyonkarahisar|აფიონ-ყარაჰისარი
+A Coruña|ლა-კორუნია
+Montpellier|მონპელიე
+Chemnitz|კემნიცი
+Coro|სანტა-ანა-დე-კორო
+Puerto Montt|Puerto Montt|პუერტო-მონტი
+Groningen|გრონინგენი
+Braunschweig|ბრაუნშვაიგი
+Magdeburg|მაგდებურგი
+Trabzon|ტრაპიზონი
+Arica|არიკა
+Lille|ლილი
+Balıkesir|ბალიქესირი
+Temuco|ტემუკო
+Eindhoven|ეინდჰოვენი
+Batumi|ბათუმი
+Georgetown, Guyana|ჯორჯტაუნი
+Granada, Spain|გრანადა
+Abadan|აბადანი
+Neuquén|ნეუკენი
+Turkmenabat|თურქმენაბადი
+Bnei Brak|ბნეი-ბრაკი
+Ashdod|აშდოდი
+Netanya|ნათანია
+Rennes|რენი
+Blagoveshchensk, Amur Oblast|ბლაგოვეშჩენსკი
+Košice|კოშიცე
+Kremenchuk|კრემენჩუგი
+Sucre, Bolivia|სუკრე
+Cork|კორკი
+Concepción, Chile|კონსეფსიონი
+Ramadi|რამადი
+Mainz|მაინცი
+Velikiy Novgorod|Velikiy Novgorod|დიდი ნოვგოროდი
+Formosa, Argentina|ფორმოსა
+Kanchipuram|კანჩიპურამი
+Sousse|სუსი
+Banja Luka|ბანია-ლუკა
+Oviedo, Spain|ოვიედო
+Erfurt|ერფურტი
+Trondheim|ტრონჰეიმი
+Salt Lake City|სოლტ-ლეიკ-სიტი
+Novi Sad|ნოვი-სადი
+Linz|ლინცი
+Des Moines, Iowa|დე-მოინი
+Rancagua|რანკაგუა
+Lübeck|ლიუბეკი
+Santa Cruz de Tenerife|სანტა-კრუს-დე-ტენერიფე
+Burgas|ბურგასი
+Pskov|ფსკოვი
+Turku|ტურკუ
+Trieste|ტრიესტი
+Las Tunas|ლას-ტუნასი
+Little Rock|ლიტლ-როკი
+Debrecen|დებრეცენი
+Al Khums|ელ-ხუმსი
+Geneva|ჟენევა
+Tallahassee|ტალაჰასი
+Cajamarca|კახამარკა
+Daşoguz|დაშოგუზი
+Charleroi|შარლერუა
+Iquique|იკიკე
+Aberdeen, United Kingdom|აბერდინი
+Rostock|როსტოკი
+Talca|ტალკა
+Kassel|კასელი
+Torun|ტორუნი
+Huánuco|უანუკო
+Durrës|დურესი
+La Plata, Argentina|ლა-პლატა
+Montgomery, Alabama|მონტგომერი
+Liège|ლიეჟი
+Bago City|ბაგო
+Kielce|კელცე
+Pilsen|პლზენი
+Kırıkkale|ქირიქკალე
+Cienfuegos|სიენფუეგოსი
+Beersheba|ბეერ-შევა
+Le Havre|ჰავრი
+Bolu|ბოლუ
+Breda|ბრედა
+Oradea|ორადია
+Saarbrücken|ზაარბრიუკენი
+Odense|ოდენსე
+Sacaba|საკაბა
+Chandannagar|ჩანდანაგარი
+Edirne|ედირნე
+Basel|ბაზელი
+Nijmegen|ნეიმეგენი
+Uppsala|უფსალა
+Saint-Étienne|სენტ-ეტიენი
+Karaman|ქარამანი
+San Miguel de Allende|სან-მიგელ-დე-ალიენდე
+Quillacollo|კილიაკოლიო
+Isparta|ისპარტა
+Jaffna|ჯაფნა
+Chetumal|ჩეტუმალი
+Toulon|ტულონი
+Angers|ანჟე
+Mary|მარი
+Linköping|ლინჩეპინგი
+Zenica|ზენიცა
+Sidon|სიდონი
+Aydın|აიდინი
+Haarlem|ჰაარლემი
+Arnhem|არნემი
+Oxford, United Kingdom|ოქსფორდი
+Kunduz|ყუნდუზი
+Uzhhorod|უჟგოროდი
+Dijon|დიჟონი
+Tarija|ტარიხა
+Oldenburg|ოლდენბურგი
+Grenoble|გრენობლი
+Salzburg|ზალცბურგი
+Río Cuarto|რიო-კუარტო
+Tiraspol|ტირასპოლი
+York, United Kingdom|იორკი
+Örebro|ერებრე
+Port Louis|პორტ-ლუი
+Bumba|ბუმბა
+La Serena|ლა-სერენა
+Miskolc|მიშკოლცი
+Xai-Xai|შაი-შაი
+Limassol|ლიმასოლი
+Cairns|კერნსი
+Regensburg|რეგენსბურგი
+Erzincan|ერზინჯანი
+Kırşehir|ქირშეჰირი
+Kokshetau|ქოქშეთაუ
+Anantnag|ანანტნაგი
+Split|სპლიტი
+Agadez|აგადესი
+Cagliari|კალიარი
+Kerch|ქერჩი
+Bhuj|ბჰუჯი
+Nîmes|ნიმი
+Dundee, United Kingdom|დანდი
+Clermont-Ferrand|კლერმონ-ფერანი
+Manama|მანამა
+Aix-en-Provence|ექს-ან-პროვანსი
+Cambridge, United Kingdom|კემბრიჯი
+Pécs|პეჩი
+Le Mans|ლე-მანი
+Çanakkale|ჩანაქკალე
+Heidelberg, Germany|ჰაიდელბერგი
+Amiens|ამიენი
+Aalborg|ოლბორგი
+Shahrisabz|შაჰრისაბზი
+Tuzla|ტუზლა
+Tours|ტური
+Tobruk|ტობრუკი
+Potosí|პოტოსი
+Limoges|ლიმოჟი
+Ayacucho, Peru|აიაკუჩო
+Kairouan|კაირუანი
+Praia|პრაია
+Sibiu|სიბიუ
+Würzburg|ვიურცბურგი
+Milagro|მილაგრო
+Valdivia|ვალდივია
+High Wycombe|ჰაი-უიკომი
+Palakkad|პალაკადი
+Innsbruck|ინსბრუკი
+Isidro Casanova|ისიდრო-კასანოვა
+Ajdabiya|აჯდაბია
+New Haven, Connecticut|ნიუ-ჰეივენი
+Colchester, United Kingdom|კოლჩესტერი
+Umeå|უმეო
+Zwolle|ზვოლე
+Tokat|Tokat|თოქათი
+Bat Yam|ბათ-იამი
+Copiapó|კოპიაპო
+Zacatecas|Zacatecas|საკატეკასი
+Puno|პუნო
+Besançon|ბეზანსონი
+Västerås|ვესტეროსი
+Wau|ვაუ
+Bayawan|ბაიავანი
+Maxixe|მაშიშე
+Puerto Ayacucho|პუერტო-აიაკუჩო
+Giresun|გირესუნი
+Kastamonu|კასთამონუ
+Karabük|ყარაბუქი
+Willemstad|ვილემსტადი
+Ağrı|აღრი
+Metz|მეცი
+Maastricht|მაასტრიხტი
+Tekirdağ|თექირდაღი
+Göttingen|გეტინგენი
+Bern|Bern|ბერნი
+Siracusa|სირაკუზა
+Stara Zagora|სტარა-ზაგორა
+Ruse|Ruse|რუსე
+Berkeley|ბერკლი
+Trento, Italy|ტრენტო
+Ulm|ულმი
+Malindi|მალინდი
+Rize|რიზე
+Leiden|ლეიდენი
+Cheltenham|ჩელტნემი
+Huaraz|უარასი
+Brugge|Brugge|ბრიუგე
+Setúbal|სეტუბალი
+Cadiz, Spain|კადისი
+Taldykorgan|თალდიყორღანი
+Orléans, France|ორლეანი
+Rouen|რუანი
+Amasya|ამასია
+Gyumri|გიუმრი
+Lower Hutt|ლოუერ-ჰატი
+Dumaguete|დუმაგეტე
+Jönköping|იენჩეპინგი
+Ballarat|ბალარატი
+Kandy|კანდი
+Kilis|ქილისი
+Mulhouse|მიულუზი
+Lowell|ლოუელი
+Caen|კანი
+Bender|Bender|ბენდერი
+Kufa|კუფა
+Trincomalee|ტრინკომალი
+Castelar|კასტელარი
+Sirte|სურთი
+Funchal|ფუნშალი
+Jena|იენა
+Helsingborg|ჰელსინგბორგი
+West Bromwich|უესტ-ბრომვიჩი
+Bendigo|ბენდიგო
+Liberec|ლიბერეცი
+Zonguldak|ზონგულდაქი
+Iğdır|იგდირი
+Bath|ბათი
+Khanty-Mansiysk|ხანტი-მანსიისკი
+Albany, New York|ალბანი
+Udine|უდინე
+Trier|ტრირი
+Fort-de-France|ფორ-დე-ფრანსი
+Suva|სუვა
+Moroni|მორონი
+Oranjestad|ორანესტადი
+Papeete|პაპეეტე
+Kingstown|კინგსტაუნი
+Castries|კასტრი
+Charlotte Amalie|შარლოტა-ამალია
+Roseau|როზო
+Saint Peter Port|სენტ-პიტერ-პორტი
+Nuuk|ნუუკი
+Belmopan|ბელმოპანი
+Avarua|ავარუა
+Tórshavn|ტორსჰავნი
+Basseterre|ბასტერი
+Basse-Terre|ბას-ტერი
+Road Town|როუდ-ტაუნი
+Valletta|ვალეტა
+Gustavia|გუსტავია
+Cockburn Town|კოკბერნ-ტაუნი
+Longyearbyen|ლონგირი
+The Valley|ვალი
+Philipsburg|ფილიპსბურგი
+Flying Fish Cove|ფლაინგ-ფიში
+Mata-Utu|მატა-უტუ
+Yaren|Yaren|იარენი
+Hagåtña|ჰაგატნა
+Alofi|ალოფი
+Adamstown|ადამსტაუნი
+Pacific|ლოს-ანჯელესი
+Mountain|დენვერი
+US Central|ჩიკაგო
+Eastern|ნიუ-იორკი
+Asmera|ასმარა
+Ceuta|სეუტა
+Rio Gallegos|რიო გალეგოსი
+Jujuy|ჯუჯუი
+Eirunepe|ეირუნეპე
+Noronha|ნორონია
+Dawson|დოუსონი
+Inuvik|ინუვიკი
+Fort Nelson|ფორტ-ნელსონი
+Dawson Creek|დოუსონ ქრიკი
+Creston|კრესტონი
+Swift Current|სვიფტ კარენტი
+Cambridge Bay|კემბრიჯ ბეი
+Resolute|რეზოლუტე
+Rankin Inlet|რენკინ ინლეტი
+Coral Harbour|ატიკოკანი
+Moncton|მონქტონი
+Goose Bay|გუზ ბეი
+Glace Bay|გლეის ბეი
+Blanc-Sablon|ბლან-საბლონი
+Coyhaique|კოიჰაიკე
+Thule|თულე
+Godthab|გოდთები
+Scoresbysund|სკორსბისუნდი
+Danmarkshavn|დენმარკშავნი
+St Kitts|სენტ-კიტსი
+Cayman|კაიმანი
+Bahia Banderas|ბაჰია ბანდერასი
+Ojinaga|ოხინაგა
+Miquelon|მიკელონი
+Lower Princes|ლოერ პრინც კვორტერი
+Grand Turk|გრანდ-ტურკი
+Adak|ადაკი
+Nome|ნომი
+Yakutat|იაკუტატი
+Sitka|სიტკა
+Metlakatla|მეტლაკატლა
+Menominee|მენომინი
+St Vincent|სენ-ვინსენტი
+Tortola|ტორტოლა
+St Thomas|სენ-ტომასი
+Famagusta|ფამაგუსტა
+Hovd|ჰოვდი
+Khandyga|ხანდიგა
+Sakhalin|სახალინი
+Ust-Nera|უსტ-ნერა
+Srednekolymsk|სრედნეკოლიმსკი
+Canary|კანარი
+South Georgia|სამხრეთ ჯორჯია
+Eucla|ეუკლა
+Broken Hill|ბროუკენ ჰილი
+Lindeman|ლინდმანი
+Lord Howe|ლორდ ჰოუი
+Busingen|ბუსინგენი
+Cocos|ქოქოსი|ქოქოსის (კილინგის) კუნძულები
+Chagos|ჩაგოსი
+Comoro|კომორო
+Mahe|მაჰე
+Kerguelen|კერგელენი
+Easter|ისთერი
+Truk|ჩუუკი
+Ponape|პონპეი
+Kosrae|კოსრაე
+Enderbury|კანტონი
+Kiritimati|კირიტიმატი
+Kwajalein|კვაჯალეინი
+Chatham|ჩათამი
+Marquesas|მარკეზასი
+Gambier|გამბიერი
+Bougainville|ბუგენვილი
+Guadalcanal|გვადალკანალი
+Fakaofo|ფაკაოფო
+Tongatapu|ტონგატაპუ
+Midway|მიდუეი
+Wake|უეიკი
+Efate|ეფატე
+Wallis|ვალისი
+Ascension Island|ამაღლების კუნძული
+Antigua & Barbuda|ანტიგუა და ბარბუდა
+Antarctica|ანტარქტიკა
+Bosnia & Herzegovina|ბოსნია და ჰერცეგოვინა
+Bouvet Island|ბუვე
+Congo - Kinshasa|კონგო - კინშასა
+Congo - Brazzaville|კონგო - ბრაზავილი
+Clipperton Island|კლიპერტონის კუნძული
+Sark|სარკი
+Diego Garcia|დიეგო-გარსია
+Ceuta & Melilla|სეუტა და მელილა
+European Union|ევროკავშირი
+Eurozone|ევროზონა
+South Georgia & South Sandwich Islands|სამხრეთ ჯორჯია და სამხრეთ სენდვიჩის კუნძულები
+Heard Island & McDonald Islands|ჰერდი და მაკდონალდის კუნძულები
+British Indian Ocean Territory|ბრიტანეთის ტერიტორია ინდოეთის ოკეანეში
+St. Kitts & Nevis|სენტ-კიტსი და ნევისი
+St. Pierre & Miquelon|სენ-პიერი და მიკელონი
+Outlying Oceania|შორეული ოკეანეთი
+St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|წმინდა ელენეს კუნძული
+Svalbard & Jan Mayen|შპიცბერგენი და იან-მაიენი
+São Tomé & Príncipe|სან-ტომე და პრინსიპი
+Tristan da Cunha|ტრისტან-და-კუნია
+Turks & Caicos Islands|თერქს-ქაიქოსის კუნძულები
+French Southern and Antarctic Lands|ფრანგული სამხრეთის ტერიტორიები
+Tokelau|ტოკელაუ
+Trinidad & Tobago|ტრინიდადი და ტობაგო
+U.S. Outlying Islands|აშშ-ის შორეული კუნძულები
+United Nations|გაერო
+St. Vincent & Grenadines|სენტ-ვინსენტი და გრენადინები
+Wallis & Futuna|უოლისი და ფუტუნა
+Pseudo-Accents|ფსევდო-აქცენტები
+Pseudo-Bidi|ფსევდო-ორმიმართულებიანი
+Unknown Region|უცნობი რეგიონი

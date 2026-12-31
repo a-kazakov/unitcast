@@ -1,0 +1,70 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 миль хэдэн км вэ | 5 miles → kilometers
+5 милийг километр рүү хөрвүүлэх | 5 miles → kilometers
+180 фунт хэдэн кг вэ | 180 pounds → kilograms
+5 фут 11 инч хэдэн см | 5 feet + 11 inches → centimeters
+100 доллар хэдэн төгрөг вэ | 100 USD → MNT
+100 доллар төгрөгөөр | 100 USD → MNT
+20 еврог төгрөг рүү хөрвүүл | 20 EUR → MNT
+мянган юань хэдэн төгрөг вэ | 1000 CNY → MNT
+50 мянган төгрөг хэдэн доллар вэ | 50,000 MNT → доллар (USD)
+хоёр мянга таван зуун төгрөг хэдэн юань вэ | 2500 MNT → CNY
+2 сая төгрөг хэдэн доллар | 2,000,000 MNT → доллар (USD)
+-20 хэм хэдэн Фаренгейт | −20 degrees Celsius → degrees Fahrenheit
+350°F Цельсээр | 350 degrees Fahrenheit → degrees Celsius
+100 Фаренгейт хэдэн Цельс вэ | 100 degrees Fahrenheit → degrees Celsius
+2 аяга хэдэн мл | 2 US cups → milliliters
+60 ам метр хэдэн квадрат фут вэ | 60 meters^2 → feet^2
+2 гектар хэдэн ам метр | 2 hectares → meters^2
+5 шоо метр хэдэн литр вэ | 5 meters^3 → liters
+500-гийн 20% | 20% × 500
+500 төгрөгийн 15 хувь | 15% × 500 MNT
+80000 төгрөгөөс 20% хямдрал | 80,000 MNT − 20% × 80,000 MNT
+20% хямдралтай 80000 төгрөг | 80,000 MNT − 20% × 80,000 MNT
+60 км/ц хэдэн м/с вэ | 60 kilometers/hour → meters/second
+цагт 60 км | 60 kilometers/hour
+кг нь 18000 төгрөг | 18,000 MNT/kilogram
+литр нь 2500 төгрөг * 40 литр | 2500 MNT/liter × 40 liters
+цагт 15000 төгрөг 8 цагийн турш | 15,000 MNT/hour × 8 hours
+240 км 80 км/ц хурдтай | 240 kilometers ÷ 80 kilometers/hour
+8 л/100 км | 8 liters/100 kilometers
+120 морины хүч хэдэн кВт вэ | 120 metric horsepower → kilowatts
+Токиогийн цагаар 15:00 | December 31, 2026, 15:00 Tokyo
+Улаанбаатарт цаг хэд болж байна | December 30, 2026, 19:00 Berlin → Ulaanbaatar
+Лондонд одоо хэдэн цаг болж байна вэ | December 30, 2026, 19:00 Berlin → London, United Kingdom
+Нью-Йоркт цаг хэд болж байна | December 30, 2026, 19:00 Berlin → New York
+Сөүлд цаг хэд болж байна вэ | December 30, 2026, 19:00 Berlin → Seoul
+Москвагийн цагаар 18:00 Улаанбаатарт | December 30, 2026, 18:00 Moscow → Ulaanbaatar
+2026 оны 1-р сарын 15 | January 15, 2026
+2026 оны 1 сарын 15-нд | January 15, 2026
+3 хоногийн дараа | December 30, 2026 + 3 days
+3 өдрийн өмнө | December 30, 2026 − 3 days
+2 долоо хоногийн дараа | December 30, 2026 + 2 weeks
+ирэх даваа гарагт | January 4, 2027
+өнгөрсөн баасан гараг | December 25, 2026
+оройн 8 цагт | December 30, 2026, 20:00 Berlin
+өглөөний 9 цаг | December 30, 2026, 9:00 Berlin
+маргааш 15 цагт | December 31, 2026, 15:00 Berlin
+маргааш үдээс хойш 3 цагт | December 31, 2026, 15:00 Berlin
+9:00-аас 18:30 хүртэл | 18:30 − 9:00
+5 сарын 1-нээс 5 сарын 9 хүртэл | May 9, 2027 − May 1, 2027
+өнөөдөр нэмэх 45 хоног | December 30, 2026 + 45 days
+хоёр хагас цаг хэдэн минут вэ | 2.5 hours → minutes
+хагас цаг хэдэн секунд вэ | (1 ÷ 2) hours → seconds
+хагас кило хэдэн грамм | (1 ÷ 2) kilograms → grams
+12 үржих 8 | 12 × 8
+100 хуваах 4 | 100 ÷ 4
+5 нэмэх 3 | 5 + 3
+16-гийн квадрат язгуур | sqrt(16)
+27-гийн куб язгуур | cbrt(27)
+синус 30 градус | sin(30 degrees)
+нэг хүнд 5000 төгрөг | 5000 MNT/person
+9:00-өөс 17:30 хүртэл | 17:30 − 9:00
+хоёр цаг хагас | 2 hours + 0.5 hours
+1 сарын 1 хүртэл хэдэн өдөр | January 1, 2027 − December 30, 2026 → days
+1:30 минутаар | 1 hour + 30 minutes → minutes
+80-аас 20% хямдрал | 80 − 20% × 80
+20% хямдрал 80 | 80 − 20% × 80
+9-өөс 17 хүртэл | 17:00 − 9:00
+2 цаг хагас минутаар | 2 hours + 0.5 hours → minutes
+12 сарын 25 хүртэл хэдэн өдөр үлдсэн | December 25, 2027 − December 30, 2026 → days

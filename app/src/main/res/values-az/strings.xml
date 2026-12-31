@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">az</string>
+
+    <string name="query">Sorğu</string>
+    <string name="query_hint">Çevirin və ya hesablayın</string>
+    <string name="clear">Sil</string>
+    <string name="copy">Kopyala</string>
+    <string name="copied">Kopyalandı</string>
+    <string name="copy_ways">Kopyalama üsulları</string>
+    <string name="copy_number">Yalnız ədəd</string>
+    <string name="copy_with_units">Vahidləri ilə ədəd</string>
+    <string name="copy_formatted">Formatlanmış</string>
+    <string name="copy_precise">Yüksək dəqiqlik, rəqəmlər: %1$s</string>
+    <string name="history">Tarixçə</string>
+    <string name="no_history">Sorğularınız burada görünəcək</string>
+    <string name="back">Geri</string>
+    <string name="clear_history">Təmizlə</string>
+    <string name="history_cleared">Tarixçə təmizləndi</string>
+    <string name="undo">Geri qaytar</string>
+    <string name="use_again">Yenidən istifadə et</string>
+    <string name="rates_of">Məzənnə tarixi:\n%1$s</string>
+    <string name="unix_time">Unix vaxtı</string>
+
+    <string name="how_it_works">Nəyi çevirmək və ya hesablamaq istədiyinizi adi sözlərlə yazın.</string>
+    <string name="try_this">Məsələn:</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>6 fut neçə sm</item>
+        <item>95 °F</item>
+        <item>80 manatdan 20% endirim</item>
+        <item>$20 + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 İstanbul</item>
+    </string-array>
+
+    <string name="unfinished">Sorğu tamamlanmayıb</string>
+    <string name="unknown_word">Naməlum söz</string>
+    <string name="invalid_number">Düzgün ədəd və ya tarix deyil</string>
+    <string name="missing_operator">Burada əməl işarəsi çatışmır</string>
+    <string name="syntax">Bu, bura uyğun gəlmir</string>
+    <string name="incompatible_units">Bu vahidlər bir-birinə uyğun gəlmir</string>
+    <string name="too_complex">Sorğu çox uzundur</string>
+    <string name="undefined">Müəyyən deyil</string>
+    <string name="out_of_domain">Bu qiymət üçün nəticə yoxdur</string>
+    <string name="too_large">Ədəd çox böyükdür</string>
+    <string name="missing_rate">Bu valyuta üçün məzənnə yoxdur</string>
+
+    <string name="settings">Ayarlar</string>
+    <string name="languages">Dillər</string>
+    <string name="languages_explained">Sorğular bu dillərdə başa düşülür. Onların sırası yalnız nə sorğu, nə də tarixçəniz sözün mənasını göstərmədikdə əhəmiyyət daşıyır.</string>
+    <string name="add_language">Dil əlavə et</string>
+    <string name="search_language">Axtarış</string>
+    <string name="no_such_language">Belə dil yoxdur</string>
+    <string name="remove_language">Sil: %1$s</string>
+    <string name="move_up">Yuxarı köçür</string>
+    <string name="move_down">Aşağı köçür</string>
+    <string name="exchange_rates">Valyuta məzənnələri</string>
+    <string name="update_rates">Valyuta məzənnələrini yeniləyin</string>
+    <string name="rates_updated">Valyuta məzənnələri yeniləndi</string>
+    <string name="rates_unchanged">Valyuta məzənnələri dəyişməyib</string>
+    <string name="rates_not_updated">Valyuta məzənnələrini yeniləmək mümkün olmadı</string>
+    <string name="version">Versiya</string>
+
+    <string name="about">Tətbiq haqqında</string>
+    <string name="source_code">Mənbə kodu</string>
+    <string name="privacy_policy">Məxfilik siyasəti</string>
+    <string name="licences">Lisenziyalar</string>
+    <string name="data_and_libraries">Məlumatlar və kitabxanalar</string>
+    <string name="places">Yerlər</string>
+    <string name="names_of_units">Vahid və tarix adları</string>
+    <string name="libraries">Kitabxanalar</string>
+</resources>

@@ -1,0 +1,69 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 mil neçə km | 5 miles → kilometers
+5 mili kilometrə çevir | 5 miles → kilometers
+10 düym neçə sm | 10 inches → centimeters
+180 funt neçə kiloqramdır | 180 pounds → kilograms
+70 kilo neçə pud | 70 kilograms → poods
+2,5 litr neçə ml | 2,5 liters → milliliters
+3 stəkan neçə ml | 3 US cups → milliliters
+6 sot neçə kvadrat metr | 6 square decameters → meters^2
+5 kv metr neçə kv fut | 5 meters^2 → feet^2
+3 kub metr neçə litr | 3 meters^3 → liters
+36,6 dərəcə neçə farenheyt | 36,6 degrees Celsius → degrees Fahrenheit
+100 °F selsiyə | 100 degrees Fahrenheit → degrees Celsius
+-10 selsi neçə farenheyt | −10 degrees Celsius → degrees Fahrenheit
+20 dollar neçə manatdır | 20 USD → manat (AZN)
+100 avro manata | 100 EUR → manat (AZN)
+1000 rubl neçə manat | 1000 RUB → manat (AZN)
+beş min manat neçə dollar | 5000 AZN → USD
+yüz əlli dollar neçə manat | 150 USD → manat (AZN)
+1,5 mln manat neçə dollar | 1.500.000 AZN → USD
+70 qəpik | 70 qepiks
+500 manatın 20%-i | 20% × 500 AZN
+100-ün 20 faizi | 20% × 100
+80 manatdan 20% endirim | 80 AZN − 20% × 80 AZN
+20% endirimlə 80 manat | 80 AZN − 20% × 80 AZN
+200 manat + 18% | 200 AZN + 18% × 200 AZN
+120 km/saat neçə mil/saat | 120 kilometers/hour → miles/hour
+saatda 60 km | 60 kilometers/hour
+100 km-ə 8 litr | 8 liters ÷ 100 kilometers
+litri 1,2 manat | 1,2 AZN/liter
+15 manat/saat * 8 saat | 15 AZN/hour × 8 hours
+2 kq 5 manatdan | 2 kilograms × 5 AZN/kilogram
+240 km 60 km/saat sürətlə | 240 kilometers ÷ 60 kilometers/hour
+150 at gücü neçə kVt | 150 metric horsepower → kilowatts
+Bakıda saat neçədir | December 30, 2026, 19:00 Berlin → Baku
+Nyu-Yorkda saat neçədir | December 30, 2026, 19:00 Berlin → New York
+Tokio vaxtı ilə 15:00 | December 31, 2026, 15:00 Tokyo
+Moskva vaxtı ilə axşam saat 7 | December 30, 2026, 19:00 Moscow
+Bakıda saat 15:00 Londonda | December 30, 2026, 15:00 Baku → London (December 30, 2026, 11:00 London, United Kingdom)
+səhər saat 8 | December 30, 2026, 8:00 Berlin
+saat üçün yarısı | December 30, 2026, 2:30 Berlin
+cümə günü saat 18:00 | January 1, 2027, 18:00 Berlin
+15 yanvar 2026 | January 15, 2026
+yanvarın 15-i | January 15, 2027
+1 yanvardan 1 marta qədər neçə gün | March 1, 2027 − January 1, 2027 → days
+3 gün sonra | December 30, 2026 + 3 days
+3 gün əvvəl | December 30, 2026 − 3 days
+gələn bazar ertəsi | January 4, 2027
+yarım saat neçə dəqiqə | (1 ÷ 2) hours → minutes
+bir yarım saat | 1,5 hours
+100 böl 4 | 100 ÷ 4
+12 vur 5 | 12 × 5
+25 üstəgəl 17 | 25 + 17
+16-nın kvadrat kökü | sqrt(16)
+sinus 30 dərəcə | sin(30 degrees)
+5-in kvadratı | 5^2
+9:00-dan 17:30-a qədər | 17:30 − 9:00
+9:00-dan 17:30 | 17:30 − 9:00
+9:00-dan 17:30 qədər | 17:30 − 9:00
+100 km 2 saatda | 100 kilometers ÷ 2 hours
+1:30 dəqiqəyə | 1 hour + 30 minutes → minutes
+5 km 30 dəqiqədə | 5 kilometers ÷ 30 minutes
+100 km 2 saatda | 100 kilometers ÷ 2 hours
+80-dən 20% endirim | 80 − 20% × 80
+20% endirim 80 | 80 − 20% × 80
+80 üçün 20% endirim | 80 − 20% × 80
+9-dan 17-yə qədər | 17:00 − 9:00
+2 saat yarım dəqiqəyə | 2 hours + 0,5 hours → minutes
+25 dekabra neçə gün qalıb | December 25, 2027 − December 30, 2026

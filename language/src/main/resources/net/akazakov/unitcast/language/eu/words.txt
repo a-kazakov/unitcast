@@ -1,0 +1,249 @@
+# The Basque words. The header of ../common/words.txt explains the lines.
+# Basque puts words after what they belong to and joins their endings, also to a number: the endings say nothing here.
+silent: zenbat, zenbat da, zenbat dira, zenbat dago, zenbat balio du, zenbat balio dute, zenbat kostatzen da, da, dira, daude, ditu, du, bihurtu, aldatu, pasatu, kalkulatu, mesedez, ak, en, a, arte, ak arte, an, _k, -k, _tan, _etan, _retan, _rretan, _ra, _era, _rera, _rrera, _tara, _etara, _retara, _rretara, _n, _en, _an, _ean, _ren, _rren, _aren, _ko, _eko, _go, _ako, _rako, _tako, _ri, _rri, _ari, _tik, _etik, _tatik, _etatik, _z, _ez, _a, _ak, _ek, _rak, _rrak, _rra, -tan, -etan, -retan, -rretan, -ra, -era, -rera, -rrera, -tara, -etara, -retara, -rretara, -n, -en, -an, -ean, -ren, -rren, -aren, -ko, -eko, -go, -ako, -rako, -tako, -ri, -rri, -ari, -tik, -etik, -tatik, -etatik, -z, -ez, -a, -ak, -ek, -rak, -rrak, -rra, artean, arteko, egunera, egunetara, falta dira, falta da, falta diren
+# --- words of rules
+per: -
+per-after: -
+how-many: zenbat, zenbat da, zenbat dira, zenbat dago
+for: _z, _ez
+for-after: _z, _ez
+over: -
+in: dira, da, berdin
+to: -
+into: -
+of: -
+of-after: _en, _ren
+on: -
+off: deskontua, deskontu, beherapena
+percent-off: -
+off-after: _ko deskontua, _ko deskontu, _ko deskontuarekin, _ko deskontuaz, _ko beherapena, _ko beherapenarekin, deskontua, deskontu, deskontuarekin, deskontuaz, beherapena, beherapen, beherapenarekin, merkeago, gutxiago
+off-before: -
+by: bider
+choose: -
+at: -
+at-after: abiaduran
+article: -
+each: bakoitza, bakoitzak
+percent: ehuneko
+percent-before: %, ehuneko
+percent-of: -
+of-reversed: _ren, en, _en, i, _aren, _rren, _tik, _etik, _ri, _ari, _i, -ren, -en, -aren, -tik, -etik, -ri, -ari
+more-than: -
+less-than: -
+modulo: modulu, modulo
+after: -
+before: -
+from: -
+from-after: _etatik, _tatik, _tik, _etik, -etatik, -tik
+ago: lehenago
+ago-before: duela, orain dela, dela
+ahead-before: hemendik
+ahead-after: barru, geroago, ondoren, beranduago
+between: -
+and: eta
+until: _etatik, _tatik, _tik, _etik, -etatik, -tik
+until-after: arte, _etara, _tara, _ra, -etara, -ra
+base: oinarria
+radix 16: hamaseitar, hexadezimal
+radix 2: bitar
+radix 8: zortzitar
+radix 10: hamartar
+decimal-mark: koma
+# --- dates and times
+ordinal: a, (a), _a, an, _an, en, _en, _ean, _an, _ko, _ra, _garren, .
+era: _ko, (e)ko, _eko, -ko, -eko
+now: orain, zer ordu da, ze ordu da, zer ordu den, zer ordu da orain, ze ordu da orain, ordua, orduak, oraingo ordua, uneko ordua
+noon: eguerdi, eguerdia, eguerdian, eguerdiko 12ak, eguerdiko hamabiak
+midnight: gauerdi, gauerdia, gauerdian
+before-noon: goizeko, goizaldeko, goizean
+after-noon: arratsaldeko, iluntzeko, ilunabarreko, eguerdiko, arratsaldean
+night: gaueko, gauean
+oclock: ak, _ak, _etan, _ean, _rak, _retan, -ak, -etan, -ean, h, orduetan, _ak eta erdi
+in-unit: segundotan, minututan, ordutan
+oclock-before: arratsaldeko ordu, goizeko ordu, gaueko ordu
+and-half: eta erdi, eta erdiak, eta erdietan, eta erditan, t'erdi, t'erdiak, t'erdietan
+past-oclock: min, minutu
+zone-before: -
+zone-after: _ko, _go, _eko, _ako, _ko ordua, ordua, orduan, orduarekin, orduaren arabera, tokiko ordua
+month 1: urtarrilaren, urtarrilak, urtarrilean, urtarrileko, urtarril
+month 2: otsailaren, otsailak, otsailean, otsaileko, otsail
+month 3: martxoaren, martxoak, martxoan, martxoko, martxo
+month 4: apirilaren, apirilak, apirilean, apirileko, apiril
+month 5: maiatzaren, maiatzak, maiatzean, maiatzeko, maiatz
+month 6: ekainaren, ekainak, ekainean, ekaineko, ekain
+month 7: uztailaren, uztailak, uztailean, uztaileko, uztail
+month 8: abuztuaren, abuztuak, abuztuan, abuztuko, abuztu
+month 9: irailaren, irailak, irailean, iraileko, irail
+month 10: urriaren, urriak, urrian, urriko, urri
+month 11: azaroaren, azaroak, azaroan, azaroko, azaro
+month 12: abenduaren, abenduak, abenduan, abenduko, abendu
+weekday 1: astelehen, asteleheneko, astelehenetan, astelehenerako
+weekday 2: astearte, astearteko, asteartetan, astearterako
+weekday 3: asteazken, asteazkeneko, asteazkenetan, asteazkenerako
+weekday 4: ostegun, osteguneko, ostegunetan, ostegunerako
+weekday 5: ostiral, ostiraleko, ostiraletan, ostiralerako
+weekday 6: larunbat, larunbateko, larunbatetan, larunbaterako
+weekday 7: igande, igandeko, igandetan, iganderako
+this: hau, honetan, honetako
+next: hurrengo, datorren
+last: aurreko, joan den, pasa den, pasaden, azken
+place-ending: rren>r, ren>r, en>, n>, eko>, ko>, go>
+place Washington D.C.: Washington
+place New York: York Berri
+place Bilbao: Bilbo
+place Buenos Aires: Buenos Aires, Buenos Airesen, Buenos Airesko
+place Los Angeles: Los Angeles, Los Angelesen, Los Angelesko
+place Pamplona, Spain: Iruñea, Iruña, Iruñe
+place Vitoria, Spain: Gasteiz
+place Bayonne: Baiona
+# --- arithmetic
+plus: gehi
+minus: ken
+times: bider, aldiz
+divided-by: zati, zatituta
+to-the-power-of: ber
+exponent-after 2: karratu, karratua, karratuak
+exponent-after 3: kubiko, kubikoa, kubo, kuboa
+exponent-before 2: -
+exponent-before 3: -
+dozen: dozena
+part 2: erdia
+part 3: heren, herena
+part 4: laurdena
+letters-alone 3: k
+letters 6: M
+letters 9: -
+letters 12: -
+number 0: zero, huts
+number 1: bat, batek, eta bat, eta batek, bata
+number 2: bi, biak, eta bi, eta biak
+number 3: hiru, eta hiru
+number 4: lau, eta lau
+number 5: bost, eta bost
+number 6: sei, eta sei, dozena erdi
+number 7: zazpi, eta zazpi
+number 8: zortzi, eta zortzi
+number 9: bederatzi, eta bederatzi
+number 10: hamar, eta hamar
+number 11: hamaika, eta hamaika
+number 12: hamabi, eta hamabi, dozena bat
+number 13: hamahiru, eta hamahiru
+number 14: hamalau, eta hamalau
+number 15: hamabost, eta hamabost
+number 16: hamasei, eta hamasei
+number 17: hamazazpi, eta hamazazpi
+number 18: hemezortzi, hamazortzi, eta hemezortzi, eta hamazortzi
+number 19: hemeretzi, eta hemeretzi
+number 20: hogei, eta hogei
+number 21: hogeita bat, eta hogeita bat
+number 22: hogeita bi, eta hogeita bi
+number 23: hogeita hiru, eta hogeita hiru
+number 24: hogeita lau, eta hogeita lau
+number 25: hogeita bost, eta hogeita bost
+number 26: hogeita sei, eta hogeita sei
+number 27: hogeita zazpi, eta hogeita zazpi
+number 28: hogeita zortzi, eta hogeita zortzi
+number 29: hogeita bederatzi, eta hogeita bederatzi
+number 30: hogeita hamar, eta hogeita hamar
+number 31: hogeita hamaika, eta hogeita hamaika
+number 32: hogeita hamabi, eta hogeita hamabi
+number 33: hogeita hamahiru, eta hogeita hamahiru
+number 34: hogeita hamalau, eta hogeita hamalau
+number 35: hogeita hamabost, eta hogeita hamabost
+number 36: hogeita hamasei, eta hogeita hamasei
+number 37: hogeita hamazazpi, eta hogeita hamazazpi
+number 38: hogeita hemezortzi, hogeita hamazortzi, eta hogeita hemezortzi, eta hogeita hamazortzi
+number 39: hogeita hemeretzi, eta hogeita hemeretzi
+number 40: berrogei, eta berrogei
+number 41: berrogeita bat, eta berrogeita bat
+number 42: berrogeita bi, eta berrogeita bi
+number 43: berrogeita hiru, eta berrogeita hiru
+number 44: berrogeita lau, eta berrogeita lau
+number 45: berrogeita bost, eta berrogeita bost
+number 46: berrogeita sei, eta berrogeita sei
+number 47: berrogeita zazpi, eta berrogeita zazpi
+number 48: berrogeita zortzi, eta berrogeita zortzi
+number 49: berrogeita bederatzi, eta berrogeita bederatzi
+number 50: berrogeita hamar, eta berrogeita hamar
+number 51: berrogeita hamaika, eta berrogeita hamaika
+number 52: berrogeita hamabi, eta berrogeita hamabi
+number 53: berrogeita hamahiru, eta berrogeita hamahiru
+number 54: berrogeita hamalau, eta berrogeita hamalau
+number 55: berrogeita hamabost, eta berrogeita hamabost
+number 56: berrogeita hamasei, eta berrogeita hamasei
+number 57: berrogeita hamazazpi, eta berrogeita hamazazpi
+number 58: berrogeita hemezortzi, berrogeita hamazortzi, eta berrogeita hemezortzi, eta berrogeita hamazortzi
+number 59: berrogeita hemeretzi, eta berrogeita hemeretzi
+number 60: hirurogei, eta hirurogei
+number 61: hirurogeita bat, eta hirurogeita bat
+number 62: hirurogeita bi, eta hirurogeita bi
+number 63: hirurogeita hiru, eta hirurogeita hiru
+number 64: hirurogeita lau, eta hirurogeita lau
+number 65: hirurogeita bost, eta hirurogeita bost
+number 66: hirurogeita sei, eta hirurogeita sei
+number 67: hirurogeita zazpi, eta hirurogeita zazpi
+number 68: hirurogeita zortzi, eta hirurogeita zortzi
+number 69: hirurogeita bederatzi, eta hirurogeita bederatzi
+number 70: hirurogeita hamar, eta hirurogeita hamar
+number 71: hirurogeita hamaika, eta hirurogeita hamaika
+number 72: hirurogeita hamabi, eta hirurogeita hamabi
+number 73: hirurogeita hamahiru, eta hirurogeita hamahiru
+number 74: hirurogeita hamalau, eta hirurogeita hamalau
+number 75: hirurogeita hamabost, eta hirurogeita hamabost
+number 76: hirurogeita hamasei, eta hirurogeita hamasei
+number 77: hirurogeita hamazazpi, eta hirurogeita hamazazpi
+number 78: hirurogeita hemezortzi, hirurogeita hamazortzi, eta hirurogeita hemezortzi, eta hirurogeita hamazortzi
+number 79: hirurogeita hemeretzi, eta hirurogeita hemeretzi
+number 80: laurogei, eta laurogei
+number 81: laurogeita bat, eta laurogeita bat
+number 82: laurogeita bi, eta laurogeita bi
+number 83: laurogeita hiru, eta laurogeita hiru
+number 84: laurogeita lau, eta laurogeita lau
+number 85: laurogeita bost, eta laurogeita bost
+number 86: laurogeita sei, eta laurogeita sei
+number 87: laurogeita zazpi, eta laurogeita zazpi
+number 88: laurogeita zortzi, eta laurogeita zortzi
+number 89: laurogeita bederatzi, eta laurogeita bederatzi
+number 90: laurogeita hamar, eta laurogeita hamar
+number 91: laurogeita hamaika, eta laurogeita hamaika
+number 92: laurogeita hamabi, eta laurogeita hamabi
+number 93: laurogeita hamahiru, eta laurogeita hamahiru
+number 94: laurogeita hamalau, eta laurogeita hamalau
+number 95: laurogeita hamabost, eta laurogeita hamabost
+number 96: laurogeita hamasei, eta laurogeita hamasei
+number 97: laurogeita hamazazpi, eta laurogeita hamazazpi
+number 98: laurogeita hemezortzi, laurogeita hamazortzi, eta laurogeita hemezortzi, eta laurogeita hamazortzi
+number 99: laurogeita hemeretzi, eta laurogeita hemeretzi
+number 100: ehun, eta ehun
+number 200: berrehun, eta berrehun
+number 300: hirurehun, eta hirurehun
+number 400: laurehun, eta laurehun
+number 500: bostehun, eta bostehun
+number 600: seiehun, seirehun, eta seiehun, eta seirehun
+number 700: zazpiehun, eta zazpiehun
+number 800: zortziehun, eta zortziehun
+number 900: bederatziehun, eta bederatziehun
+number 1000: mila, eta mila
+number 1000000: milioi, milioi bat, miloi, miloi bat
+number 1000000000: mila milioi, miliar
+number 1000000000000: bilioi, bilioi bat
+# --- functions; the international names are always known
+function sqrt: erro karratua, erro karratu, erroa
+function cbrt: erro kubikoa, erro kubiko
+function sin: sinua, sinu
+function cos: kosinua, kosinu
+function tan: tangentea, tangente
+function ln: logaritmo naturala, logaritmo nepertarra
+function log: logaritmoa, logaritmo
+function abs: balio absolutua
+function average: batezbestekoa, batez bestekoa, batezbesteko
+function sum: batura
+function min: minimoa, txikiena
+function max: maximoa, handiena
+function factorial: faktoriala
+function-after sqrt: erro karratua, erroa, erro karratu
+function-after cbrt: erro kubikoa, erro kubiko
+function-after factorial: faktoriala, faktorial
+number 500000: milioi erdi, miloi erdi
+from-today 0: gaurtik
+number 0.5: -

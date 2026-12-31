@@ -11,8 +11,10 @@ import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.token.QueryWords
 import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.token.inUnit
 import net.akazakov.unitcast.parser.core.tree.Convert
 import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.isBelowOne
 import net.akazakov.unitcast.parser.core.tree.isNumberPerUnit
 
 /** Reads chains of values that words, signs or nothing at all join on one level. */
@@ -49,17 +51,16 @@ internal class InfixReader(
     }
 
     /**
-     * All these candidates read one text. A fallback goes behind every other meaning with the same end, unless that
+     * All these candidates read one text. A fallback goes behind every earlier meaning with the same end, unless that
      * one needs a reading of a word that is far less likely.
      */
-    private fun withLateFallbacks(candidates: List<Candidate>): List<Candidate> {
-        val others = candidates.filter { it.value?.isFallback == false }
-        return candidates.map {
-            val value = it.value
-            val isLate = value != null && value.isFallback && !it.evidence.isLastResort &&
-                others.any { other -> other.end == it.end && !other.evidence.isFarBehind(it.evidence) }
-            if (isLate) good(it.end, value, it.evidence + Evidence.lastResort()) else it
+    private fun withLateFallbacks(candidates: List<Candidate>): List<Candidate> = candidates.map {
+        val value = it.value
+        val isLate = value != null && value.isFallback && !it.evidence.isLastResort && candidates.any { other ->
+            val isEarlier = other.value != null && other.value.lateness < value.lateness
+            other.end == it.end && isEarlier && !other.evidence.isFarBehind(it.evidence)
         }
+        if (isLate) good(it.end, value, it.evidence + Evidence.lastResort()) else it
     }
 
     private fun extend(level: Level, start: Int, left: Candidate): List<Candidate> {
@@ -159,9 +160,13 @@ internal class InfixReader(
         return if (part.level == Level.Neighbour) rights?.filterNot { it.lacksUnit(rights) } else rights
     }
 
-    /** Whether this number is the beginning of a quantity among all [rights], so that it is not a plain one. */
+    /**
+     * Whether this number is the beginning of a quantity among all [rights], so that it is not a plain one. A half
+     * before the form for a conversion is none.
+     */
     private fun Candidate.lacksUnit(rights: List<Candidate>): Boolean = value?.type?.kind == ValueType.Kind.Number &&
         !endings.converts(end) &&
+        !(state.words.roleAt(end, inUnit) != null && value.node.isBelowOne()) &&
         rights.any { it.end > end && it.value?.type?.kind == ValueType.Kind.Quantity }
 
     private fun startsNumber(index: Int): Boolean = when (tokens[index]) {

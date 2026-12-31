@@ -1,0 +1,91 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: KZ , _ day 24
+plural one: n = 1
+month 1: қаңтар, Қаңтар, қаң., қаң
+month 2: ақпан, Ақпан, ақп., ақп
+month 3: наурыз, Наурыз, нау., нау
+month 4: сәуір, Сәуір, сәу., сәу
+month 5: мамыр, Мамыр, мам., мам
+month 6: маусым, Маусым, мау., мау
+month 7: шілде, Шілде, шіл., шіл
+month 8: тамыз, Тамыз, там., там
+month 9: қыркүйек, Қыркүйек, қыр., қыр
+month 10: қазан, Қазан, қаз., қаз
+month 11: қараша, Қараша, қар., қар
+month 12: желтоқсан, Желтоқсан, жел., жел
+weekday 1: дүйсенбі, дс
+last-weekday 1: өткен дүйсенбі
+this-weekday 1: осы дүйсенбі
+next-weekday 1: келесі дүйсенбі
+weekday 2: сейсенбі, сс
+last-weekday 2: өткен сейсенбі
+this-weekday 2: осы сейсенбі
+next-weekday 2: келесі сейсенбі
+weekday 3: сәрсенбі, ср
+last-weekday 3: өткен сәрсенбі
+this-weekday 3: осы сәрсенбі
+next-weekday 3: келесі сәрсенбі
+weekday 4: бейсенбі, бс
+last-weekday 4: өткен бейсенбі
+this-weekday 4: осы бейсенбі
+next-weekday 4: келесі бейсенбі
+weekday 5: жұма, жм
+last-weekday 5: өткен жұма
+this-weekday 5: осы жұма
+next-weekday 5: келесі жұма
+weekday 6: сенбі, сб
+last-weekday 6: өткен сенбі
+this-weekday 6: осы сенбі
+next-weekday 6: келесі сенбі
+weekday 7: жексенбі, жс
+last-weekday 7: өткен жексенбі
+this-weekday 7: осы жексенбі
+next-weekday 7: келесі жексенбі
+from-today 0: бүгін
+from-today 1: ертең
+from-today 2: бүрсігүні
+from-today -1: кеше
+from-today -2: алдыңгүні
+before-noon: AM
+after-noon: PM
+date: {year} ж. {day} {month}
+time: {time} {half}
+ahead year: {0} жылдан кейін
+ahead day: {0} күннен кейін
+ahead hour: {0} сағаттан кейін
+ahead minute: {0} минуттан кейін
+ahead second: {0} секундтан кейін
+passed year: {0} жыл бұрын
+passed day: {0} күн бұрын
+passed hour: {0} сағат бұрын
+passed minute: {0} минут бұрын
+passed second: {0} секунд бұрын
+number 0: нөл
+number 1: бір
+number 2: екі
+number 3: үш
+number 4: төрт
+number 5: бес
+number 6: алты
+number 7: жеті
+number 8: сегіз
+number 9: тоғыз
+number 10: он
+number 11: он бір
+number 12: он екі
+number 13: он үш
+number 14: он төрт
+number 15: он бес
+number 16: он алты
+number 17: он жеті
+number 18: он сегіз
+number 19: он тоғыз
+number 20: жиырма
+number 30: отыз
+number 40: қырық
+number 50: елу
+number 60: алпыс
+number 70: жетпіс
+number 80: сексен
+number 90: тоқсан
+number 100: жүз

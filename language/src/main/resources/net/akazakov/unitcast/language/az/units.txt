@@ -1,0 +1,351 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|eksa|
+^peta|peta|
+^tera|tera|
+^giga|giqa|
+^mega|meqa|
+^kilo|kilo|kq
+^hecto|hekto|
+^deca|deka|
+^deci|desi|
+^centi|santi|s
+^milli|milli|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|yokto|
+^kibi|kibi|ki
+^mebi|mebi|mi
+^gibi|gibi|gi
+^tebi|tebi|ti
+^pebi|pebi|pi
+^exbi|eksbi|ei
+meter|metr||
+mile|mil|mil|
+yard|yard||
+foot|fut||
+inch|düym||
+furlong|farlonq|farlonq|
+fathom|fatom|fth|fth
+nautical-mile|nmi||
+light-year|işıq ili|ii|~ii
+astronomical-unit|astronomik vahid|av|av
+parsec|pc||
+chain|chain|chain|
+rod|rod|rod|
+gram|qram|q|~q
+ounce|unsiya||
+pound|funt||
+stone|stone|stone|
+tonne|metrik ton||
+short-ton|ton|tn|tn
+troy-ounce|troy unsiyası|oz t|oz t
+carat|karat|CD|CD
+grain|qranul|qranul|
+slug|slug|slug|
+solar-mass|günəş kütləsi||
+liter|litr|l|~l
+cup|stəkan|st|st
+gallon|qallon|qal|qal
+imperial-gallon|alone=İmp. qallon;imp. qallon|imp. qal|imp. qal,İmp. qal
+fluid-ounce|maye unsiyası||
+pint|pint||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|kvart||
+tablespoon|xörək qaşığı|xrqş|xrqş
+teaspoon|çay qaşığı|çyqş|çyqş
+bushel|buşel|buşel|
+oil-barrel|alone=barrel;bbl||
+acre-foot|akr-fut|ac ft|ac ft
+acre|akr|ak|ak
+hectare|hektar||
+dunam|dönüm|dönüm|
+second|saniyə|san|~san
+minute|dəqiqə|dəq|dəq
+hour|saat|saat|
+day|gün|gün|
+week|həftə|hft|hft
+fortnight|alone=fortnight;fw|fw|
+month|ay|ay|
+year|il|il|
+decade|one=dekada;alone=dekada;dek|dek|
+century|əsr|əsr|
+celsius|dərəcə Selsi||
+fahrenheit|dərəcə Farengeyt||
+kelvin|dərəcə Kelvin||
+rankine|°R||
+knot|kn|kn|
+light-speed|işıq|işıq|
+standard-gravity|g qüvvəsi|G|G
+newton|nyuton||
+pound-force|güc funtu||
+kilogram-force|alone=kiloqram qüvvə;kqq|kqq|
+poundal|pdl||
+dyne|dyn||
+newton-meter|nyuton-metr|N⋅m|N⋅m
+pound-foot|funt-fut|lbf⋅ft|lbf⋅ft
+joule|coul|c|~c
+calorie|kalori|kal|kal
+kilocalorie|kilokalori|kkal|kkal
+electronvolt|elektronvolt||
+btu|alone=Britaniya termal vahidi;Britaniya terman vahidi|Btv|Btv,BTV
+therm|ABŞ termal vahidi|ABŞ tv|ABŞ tv
+watt|vatt||
+horsepower|at gücü||
+pascal|paskal||
+bar|bar||
+atmosphere|atmosfer||
+millimeter-mercury|millimetr civə sütunu|mm Hg|mm Hg
+inch-mercury|civə düymü|civə düymü|
+byte|bayt|bayt|
+bit|bit||
+hertz|hers||
+revolution|dövrə|döv|döv
+radian|radian||
+degree|dərəcə|dər|dər
+ampere|amper||+amp
+volt|volt||
+ohm|om||
+farad|farad||
+coulomb|kulomb|kulomb|
+sievert|zivert|Zv|~Zv
+gray|alone=qrey;Qy|Qy|
+becquerel|bekkerel|Bk|~Bk
+lumen|lümen||
+candela|kandela|kd|~kd
+lux|lüks||
+liter-per-100-km|100 kilometrə litr|l/100km|l/100km
+kilowatt-hour-per-100-km|kVtst/100km|one=kWh/100km;kVtst/100km|kWh/100km
+item|element|element|
+kilometer|kilometr|km|km
+decimeter|dm|dm|
+micrometer|μm|μm|
+nanometer|nm|nm|
+kilogram|kiloqram|kq|kq
+megaliter|meqalitr|ML|ML
+hectoliter|hektolitr|hL|hL
+deciliter|desilitr|dL|dL
+centiliter|santilitr|sL|sL
+milliliter|millilitr|mL|mL
+kilobyte|kilobayt|kB|kB
+megabyte|meqabayt|MB|MB
+gigabyte|giqabayt|GB|GB
+terabyte|terabayt|TB|TB
+petabyte|petabayt|PB|PB,PBayt
+kilobit|kilobit|kb|kb
+megabit|meqabit|Mb|Mb
+gigabit|giqabit|Gb|Gb
+terabit|terabit|Tb|Tb
+kilojoule|kilocoul|kc|kc
+kilowatt-hour|kilovatt-saat|kWh|kWh
+kilowatt|kilovatt|kW|kW
+kilohertz|kilohers|kHz|kHz
+kilopascal|kilopaskal|kPa|kPa
+>kilometer^2|kvadrat kilometr,kv km
+>meter^2|kvadrat metr,kv m
+>centimeter^2|kvadrat santimetr,sm²
+>mile^2|kvadrat mil,kv mil
+>yard^2|yd²
+>foot^2|kvadrat fut,kv ft
+>inch^2|kvadrat düym,in²
+>kilometer^3|kub kilometr,km³
+>meter^3|kub metr,m³
+>centimeter^3|kub santimetr,sm³
+>mile^3|kub mil,mil³
+>yard^3|kub yard,yd³
+>foot^3|kub fut,ft³
+>inch^3|kub düym,in³
+>kilometer/hour|kilometr/saat,km/saat
+>meter/second|metr/saniyə,=m/s
+>mile/hour|mil/saat
+>meter/second^2|metr kvadrat saniyə,=m/s²,metr/s²
+>mile/gallon|qallona mil,mil/qal
+>mile/imperial-gallon|imp. qallona mil,=m/q imp,mil/imp. qal
+>liter/kilometer|litr/kilometr,l/km
+>pound-force/inch^2|funt/kvadrat düym,=psi
+=USD||ABŞ Dolları,ABŞ dolları,Dolları,dolları
+=EUR||Avro
+=JPY||Yaponiya Yeni,Yaponiya yeni,Yeni,yeni
+=GBP||Britaniya Funtu,Britaniya funtu,Funtu,funtu
+=CNY||Çin Yuanı,Çin yuanı,Yuanı,yuanı
+=CHF||İsveçrə Frankı,İsveçrə frankı,Frankı,frankı
+=AUD||Avstraliya Dolları,Avstraliya dolları,Dolları,dolları
+=CAD||Kanada Dolları,Kanada dolları,Dolları,dolları
+=HKD||Honq Konq Dolları,Honq Konq dolları,Dolları,dolları
+=SGD||Sinqapur Dolları,Sinqapur dolları,Dolları,dolları
+=INR||Hindistan Rupisi,Hindistan rupisi,Rupisi,rupisi
+=KRW||Cənubi Koreya Vonu,Cənubi Koreya vonu,Vonu,vonu
+=SEK||İsveç Kronu,İsveç kronu,Kronu,kronu
+=NZD||Yeni Zelandiya Dolları,Yeni Zelandiya dolları,Dolları,dolları
+=MXN||Meksika Pesosu,Meksika pesosu,Pesosu,pesosu
+=NOK||Norveç Kronu,Norveç kronu,Kronu,kronu
+=TWD||Tayvan Yeni Dolları,Tayvan yeni dolları,Dolları,dolları
+=BRL||Braziliya Realı,Braziliya realı,Realı,realı
+=ZAR||Cənubi Afrika Randı,Cənubi Afrika randı,Randı,randı
+=PLN||Polşa Zlotısı,Polşa zlotısı,Zlotısı,zlotısı
+=DKK||Danimarka Kronu,Danimarka kronu,Kronu,kronu
+=IDR||İndoneziya Rupisi,İndoneziya rupisi,Rupisi,rupisi
+=TRY||Türkiyə Lirəsi,Türkiyə lirəsi,Lirəsi,lirəsi
+=THB||Tayland Batı,Tayland batı,Batı,batı
+=ILS||İsrail Yeni Şekeli,İsrail yeni şekeli,Şekeli,şekeli
+=HUF||Macarıstan Forinti,Macarıstan forinti,Forinti,forinti
+=CZK||Çexiya Korunası,Çexiya korunası,Korunası,korunası
+=CLP||Çili Pesosu,Çili pesosu,Pesosu,pesosu
+=PHP||Filippin Pesosu,Filippin pesosu,Pesosu,pesosu
+=COP||Kolumbiya Pesosu,Kolombiya pesosu,Pesosu,pesosu
+=MYR||Malayziya Ringiti,Malayziya ringiti,Ringiti,ringiti
+=AED||Birləşmiş Ərəb Əmirlikləri Dirhəmi,BƏƏ dirhəmi,Dirhəmi
+=SAR||Səudiyyə Riyalı,Səudiyyə riyalı,Riyalı,riyalı
+=RON||Rumıniya Leyi,Rumıniya leyi,Leyi,leyi
+=PEN||Peru Solu,Peru solu,Solu,solu
+=BGN||Bolqarıstan Levi,Bolqarıstan levi,Levi,levi
+=RUB||Rusiya Rublu,Rusiya rublu,Rublu,rublu
+=ARS||Argentina Pesosu,Argentina pesosu,Pesosu,pesosu
+=BHD||Bəhreyn Dinarı,Bəhreyn dinarı,Dinarı,dinarı
+=PKR||Pakistan Rupisi,Pakistan rupisi,Rupisi,rupisi
+=NGN||Nigeriya Nairası,Nigeriya nairası,Nairası,nairası
+=BDT||Banqladeş Takası,Banqladeş takası,Takası,takası
+=XOF||Fil Dişi Sahili Frankı,Fil Dişi Sahili frankı,Frankı,frankı
+=ETB||Efiopiya Bırrı,Efiopiya bırrı,Bırrı,bırrı
+=CDF||Konqo Frankı,Konqo frankı,Frankı,frankı
+=EGP||Misir Funtu,Misir funtu,Funtu,funtu
+=VND||Vyetnam Donqu,Vyetnam donqu,Donqu,donqu
+=IRR||İran Rialı,İran rialı,Rialı,rialı
+=TZS||Tanzaniya Şillinqi,Tanzaniya şillinqi,Şillinqi,şillinqi
+=XAF||Kamerun Frankı,Kamerun frankı,Frankı,frankı
+=KES||Keniya Şillinqi,Keniya şillinqi,Şillinqi,şillinqi
+=MMK||Myanma Kiyatı,Myanmar kiyatı,Kiyatı,kiyatı
+=SDG||Sudan Funtu,Sudan funtu,Funtu,funtu
+=UGX||Uqanda Şillinqi,Uqanda şillinqi,Şillinqi,şillinqi
+=DZD||Əlcəzair Dinarı,Əlcəzair dinarı,Dinarı,dinarı
+=IQD||İraq Dinarı,İraq dinarı,Dinarı,dinarı
+=AFN||Əfqanıstan Əfqanisi,Əfqanıstan əfqanisi,Əfqanisi,əfqanisi
+=MAD||Mərakeş Dirhəmi,Mərakeş dirhəmi,Dirhəmi,dirhəmi
+=AOA||Anqola Kvanzası,Anqola kvanzası,Kvanzası,kvanzası
+=UZS||Özbəkistan Somu,Özbəkistan somu,Somu,somu
+=UAH||Ukrayna Qrivnası,Ukrayna qrivnası,Qrivnası,qrivnası
+=GHS||Qana Sedisi,Qana sedisi,Sedisi,sedisi
+=MZN||Mozambik Metikalı,Mozambik metikalı,Metikalı,metikalı
+=YER||Yəmən Rialı,Yəmən rialı,Rialı,rialı
+=VES||Venesuela Bolivarı,Venesuela bolivarı,Bolivarı,bolivarı
+=NPR||Nepal Rupisi,Nepal rupisi,Rupisi,rupisi
+=MGA||Madaqaskar Ariarisi,Madaqaskar ariarisi,Ariarisi,ariarisi
+=KPW||Şimali Koreya Vonu,Şimali Koreya vonu,Vonu,vonu
+=SYP|S£|Suriya Funtu,Suriya funtu,Funtu,funtu
+=LKR||Şri Lanka Rupisi,Şri Lanka rupisi,Rupisi,rupisi
+=MWK||Malavi Kvaçası,Malavi kvaçası,Kvaçası,kvaçası
+=ZMW||Zambiya Kvaçası,Zambiya kvaçası,Kvaçası,kvaçası
+=KZT||Qazaxıstan Tengesi,Qazaxıstan tengesi,Tengesi,tengesi
+=GTQ||Qvatemala Küetzalı,Qvatemala küetzalı,Küetzalı,küetzalı
+=ZWG||Zimbabve Qızılı,Zimbabve qızılı
+=KHR||Kamboca Rieli,Kamboca rieli,Rieli,rieli
+=JOD||İordaniya Dinarı,İordaniya dinarı,Dinarı,dinarı
+=GNF||Qvineya Frankı,Qvineya frankı,Frankı,frankı
+=RWF||Ruanda Frankı,Ruanda frankı,Frankı,frankı
+=BIF||Burundi Frankı,Burundi frankı,Frankı,frankı
+=SOS||Somali Şillinqi,Somali şillinqi,Şillinqi,şillinqi
+=SSP||Cənubi Sudan Funtu,Cənubi Sudan funtu,Funtu,funtu
+=BOB||Boliviya Bolivianosu,Boliviya bolivianosu,Bolivianosu,bolivianosu
+=TND||Tunis Dinarı,Tunis dinarı,Dinarı,dinarı
+=HTG||Haiti Qourdu,Haiti qourdu,Qourdu,qourdu
+=CUP||Kuba Pesosu,Kuba pesosu,Pesosu,pesosu
+=DOP||Dominika Pesosu,Dominika pesosu,Pesosu,pesosu
+=AZN||Azərbaycan Manatı,Azərbaycan manatı,Manatı,manatı
+=TJS||Tacikistan Somonisi,Tacikistan somonisi,Somonisi,somonisi
+=PGK||Papua Yeni Qvineya Kinası,Papua Yeni Qvineya kinası,Kinası,kinası
+=HNL||Honduras Lempirası,Honduras lempirası,Lempirası,lempirası
+=BYN||Belarus Rublu,Belarus rublu,Rublu,rublu
+=SLE||Sierra Leon Leonu,Sierra Leon leonu,Leonu,leonu
+=LAK||Laos Kipi,Laos kipi,Kipi,kipi
+=PYG||Paraqvay Quaranisi,Paraqvay quaranisi,Quaranisi,quaranisi
+=LYD||Liviya Dinarı,Liviya dinarı,Dinarı,dinarı
+=NIO||Nikaraqua Kordobası,Nikaraqua kordobası,Kordobası,kordobası
+=RSD||Serbiya Dinarı,Serbiya dinarı,Dinarı,dinarı
+=ERN||Eritreya Nakfası,Eritreya nakfası,Nakfası,nakfası
+=KGS||Qırğızıstan Somu,Qırğızıstan somu,Somu,somu
+=TMT||Türkmənistan Manatı,Türkmənistan manatı,Manatı,manatı
+=LRD||Liberiya Dolları,Liberiya dolları,Dolları,dolları
+=LBP||Livan Funtu,Livan funtu,Funtu,funtu
+=CRC||Kosta Rika Kolonu,Kosta Rika kolonu,Kolonu,kolonu
+=GEL||Gürcüstan Larisi,Gürcüstan larisi,Larisi,larisi
+=PAB||Panama Balboası,Panama balboası,Balboası,balboası
+=MRU||Mavritaniya Ugiyası,Mavritaniya ugiyası,Ugiyası,ugiyası
+=OMR||Oman Rialı,Oman rialı,Rialı,rialı
+=BAM||Bosniya-Herseqovina Markası,Bosniya-Herseqovina markası,Markası,markası
+=MDL||Moldova Leyi,Moldova leyi,Leyi,leyi
+=UYU||Uruqvay Pesosu,Uruqvay pesosu,Pesosu,pesosu
+=MNT||Monqoliya Tuqriki,Monqoliya tuqriki,Tuqriki,tuqriki
+=KWD||Küveyt Dinarı,Küveyt dinarı,Dinarı,dinarı
+=ALL||Albaniya Leki,Albaniya leki,Leki,leki
+=AMD||Ermənistan Dramı,Ermənistan dramı,Dramı,dramı
+=JMD||Yamayka Dolları,Yamayka dolları,Dolları,dolları
+=NAD||Namibiya Dolları,Namibiya dolları,Dolları,dolları
+=QAR||Qatar Rialı,Qatar rialı,Rialı,rialı
+=GMD||Qambiya Dalasisi,Qambiya dalasisi,Dalasisi,dalasisi
+=BWP||Botsvana Pulası,Botsvana pulası,Pulası,pulası
+=LSL||Lesoto Lotisi,Lesoto lotisi,Lotisi,lotisi
+=MKD||Makedoniya Dinarı,Makedoniya dinarı,Dinarı,dinarı
+=TTD||Trinidad və Tobaqo Dolları,Trinidad və Tobaqo dolları,Dolları,dolları
+=MUR||Mavriki Rupisi,Mavriki rupisi,Rupisi,rupisi
+=SZL||Svazilend Lilangenini,Svazilend lilangenini,Svazilend emalangenini,Lilangenini,lilangenini,emalangenini
+=DJF||Cibuti Frankı,Cibuti frankı,Frankı,frankı
+=FJD||Fici Dolları,Fici dolları,Dolları,dolları
+=KMF||Komor Frankı,Komor frankı,Frankı,frankı
+=BTN||Butan Nqultrumu,Butan nqultrumu,Nqultrumu,nqultrumu
+=GYD||Qayana Dolları,Qayana dolları,Dolları,dolları
+=SBD||Solomon Adaları Dolları,Solomon Adaları dolları,Dolları,dolları
+=SRD||Surinam Dolları,Surinam dolları,Dolları,dolları
+=MOP||Makao Patakası,Makao patakası,Patakası,patakası
+=XCD||Şərqi Karib Dolları,Şərqi Karib dolları,Dolları,dolları
+=XPF||Fransız Polineziyası Frankı,Fransız Polineziyası frankı,Frankı,frankı
+=CVE||Kape Verde Eskudosu,Kape Verde eskudosu,Eskudosu,eskudosu
+=BND||Bruney Dolları,Bruney dolları,Dolları,dolları
+=BZD||Beliz Dolları,Beliz dolları,Dolları,dolları
+=BSD||Baham Dolları,Baham dolları,Dolları,dolları
+=MVR||Maldiv Rufiyası,Maldiv rufiyası,Rufiyası,rufiyası
+=ISK||İslandiya Kronu,İslandiya kronu,Kronu,kronu
+=VUV||Vanuatu Vatusu,Vanuatu vatusu,Vatusu,vatusu
+=BBD||Barbados Dolları,Barbados dolları,Dolları,dolları
+=STN||San Tom və Prinsip Dobrası,San Tom və Prinsip dobrası,Dobrası,dobrası
+=WST||Samoa Talası,Samoa talası,Talası,talası
+=XCG||Karib gilderi,gilderi
+=AWG||Aruba Florini,Aruba florini,Florini,florini
+=TOP||Tonqa Panqası,Tonqa panqası,Panqası,panqası
+=SCR||Seyşel Rupisi,Seyşel rupisi,Rupisi,rupisi
+=BMD||Bermuda Dolları,Bermuda dolları,Dolları,dolları
+=KYD||Kayman Adaları Dolları,Kayman Adaları dolları,Dolları,dolları
+=GIP||Cəbəli-Tariq Funtu,Cəbəli-Tariq funtu,Funtu,funtu
+=SHP||Müqəddəs Yelena Funtu,Müqəddəs Yelena funtu,Funtu,funtu
+=FKP||Folklend Adaları Funtu,Folklend Adaları funtu,Funtu,funtu
+=ANG||Niderland Antilyası Gilderi,Niderland Antilyası gilderi,Niderland Antilya gilderi,Gilderi,gilderi
+=ATS||Avstriya Şillinqi,Avstriya şillinqi,Şillinqi,şillinqi
+=BEF||Belçika Frankı,Belçika frankı,Frankı,frankı
+=CUC||Kuba Çevrilən Pesosu,Kuba çevrilən pesosu,Pesosu,pesosu
+=CYP||Kipr Paundu,Kipr paundu,Paundu,paundu
+=DEM||Alman Markası,Alman markası,Markası,markası
+=EEK||Estoniya Krunu,Estoniya krunu,Krunu,krunu
+=ESP||İspan Pesetası,İspan pesetası,Pesetası,pesetası
+=FIM||Fin Markası,Fin markası,Markası,markası
+=FRF||Fransız Markası,Fransız markası,Markası,markası
+=GRD||Yunan Draçması,Yunan draxması,Draçması,draxması
+=HRK||Xorvatiya Kunası,Xorvatiya kunası,Kunası,kunası
+=IEP||İrlandiya Paundu,İrlandiya paundu,Paundu,paundu
+=ITL||İtaliya Lirası,İtaliya lirası,Lirası,lirası
+=LTL||Litva Liti,Litva liti,Liti,liti
+=LUF||Luksemburq Frankası,Luksemburq frankası,Frankası,frankası
+=LVL||Latviya Latı,Latviya latı,Latı,latı
+=MGF||Madaqaskar Frankası,Madaqaskar frankası,Frankası,frankası
+=NLG||Hollandiya Gilderi,Hollandiya gilderi,Gilderi,gilderi
+=PTE||Portuqal Eskudosu,Portuqal eskudosu,Eskudosu,eskudosu
+=SIT||Sloveniya Toları,Sloveniya toları,Toları,toları
+=SKK||Slovak Korunası,Slovak korunası,Korunası,korunası
+=SVC||El Salvador kolonu,kolonu
+=XAG||gümüş
+=XAU||qızıl
+=XPD||Palladium
+=XPT||Platinum,platinum

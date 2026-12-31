@@ -1,5 +1,5 @@
 # The Portuguese words, of Portugal and of Brazil. The header of ../common/words.txt explains the lines.
-silent: no, na, quanto é, quanto e, quanto são, quantos são, quanto dá, quanto da, quanto custa, quanto custam, quanto vale, quanto valem, quanto, quanta, quantos, quantas, qual é, converter, converta, converte, conversão de, passar, transformar, calcular, por favor, o, os, as, equivale, equivalem, a
+silent: no, na, quanto é, quanto e, quanto são, quantos são, quanto dá, quanto da, quanto custa, quanto custam, quanto vale, quanto valem, quanto, quanta, quantos, quantas, qual é, converter, converta, converte, conversão de, passar, transformar, calcular, por favor, o, os, as, equivale, equivalem, a, são, é, dá, dão
 # --- words of rules
 per: por, à, ao, o, por cada
 per-after: -

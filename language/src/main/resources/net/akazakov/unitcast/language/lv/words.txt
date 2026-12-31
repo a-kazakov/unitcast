@@ -1,5 +1,5 @@
 # The Latvian words. The header of ../common/words.txt explains the lines.
-silent: cik ir, cik tas ir, cik būs, cik, cik daudz ir, cik daudz, cik maksā, cik sanāk, tas ir, pārvērst, pārvērt, pārrēķināt, pārrēķini, pārrēķins, konvertēt, konvertē, aprēķināt, aprēķini, lūdzu, cik ilgi
+silent: cik ir, cik tas ir, cik būs, cik, cik daudz ir, cik daudz, cik maksā, cik sanāk, tas ir, pārvērst, pārvērt, pārrēķināt, pārrēķini, pārrēķins, konvertēt, konvertē, aprēķināt, aprēķini, lūdzu, cik ilgi, ir
 # --- words of rules
 per: uz, par, katru, uz katru, par katru
 per-after: -

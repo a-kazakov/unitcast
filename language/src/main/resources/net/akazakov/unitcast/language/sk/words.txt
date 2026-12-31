@@ -1,5 +1,5 @@
 # The Slovak words. The header of ../common/words.txt explains the lines.
-silent: vo, koľko je, koľko to je, koľko sú, koľko je to, koľko činí, koľko stojí, koľko bude, koľko, preveď, previesť, prevod, prepočítať, prepočítaj, prepočet, premeň, premeniť, spočítaj, vypočítaj, vypočítať, prosím, prosím ťa, to, kolko
+silent: vo, koľko je, koľko to je, koľko sú, koľko je to, koľko činí, koľko stojí, koľko bude, koľko, preveď, previesť, prevod, prepočítať, prepočítaj, prepočet, premeň, premeniť, spočítaj, vypočítaj, vypočítať, prosím, prosím ťa, to, kolko, je, sú, činí
 # --- words of rules
 per: za, na, v, per, za každý, za každú
 per-after: -

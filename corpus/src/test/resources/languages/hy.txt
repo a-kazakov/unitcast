@@ -1,0 +1,64 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 մղոնը քանի կիլոմետր է | 5 miles → kilometers
+5 մղոն քանի՞ կմ է | 5 miles → kilometers
+10 դյույմը սանտիմետրով | 10 inches → centimeters
+180 ֆունտը քանի կիլոգրամ է | 180 pounds → kilograms
+2,5 լիտրը քանի մլ է | 2,5 liters → milliliters
+3 բաժակը քանի մլ է | 3 US cups → milliliters
+600 քմ քանի հեկտար է | 600 meters^2 → hectares
+30 քառակուսի մետրը քանի քառակուսի ֆուտ է | 30 meters^2 → feet^2
+3 խորանարդ մետրը քանի լիտր է | 3 meters^3 → liters
+36,6 աստիճանը քանի Ֆարենհայթ է | 36,6 degrees Celsius → degrees Fahrenheit
+100 °F Ցելսիուսով | 100 degrees Fahrenheit → degrees Celsius
+20 դոլարը քանի դրամ է | 20 USD → AMD
+100 եվրոն դրամով | 100 EUR → AMD
+1000 ռուբլին քանի դրամ է | 1000 RUB → AMD
+50 հազար դրամը դոլարով | 50 000 AMD → դոլար (USD)
+հինգ հազար դրամ քանի դոլար է | 5000 AMD → դոլար (USD)
+հարյուր հիսուն դոլարը դրամով | 150 USD → AMD
+500 դրամի 20%-ը | 20% × 500 AMD
+500-ի 20 տոկոսը | 20% × 500
+80 դոլարից 20% զեղչ | 80 USD − 20% × 80 USD
+20% զեղչ 80 դոլար | 80 USD − 20% × 80 USD
+5000 դրամ + 20% | 5000 AMD + 20% × 5000 AMD
+120 կմ/ժ քանի մղոն/ժ է | 120 kilometers/hour → miles/hour
+60 կմ ժամում | 60 kilometers/hour
+կիլոն 500 դրամ | 500 AMD/kilogram
+500 դրամ կիլոգրամը | 500 AMD/kilogram
+2000 դրամ ժամում * 8 ժամ | 2000 AMD/hour × 8 hours
+օրական 5000 դրամ | 5000 AMD/day
+240 կմ 60 կմ/ժ արագությամբ | 240 kilometers ÷ 60 kilometers/hour
+8 լիտր 100 կմ-ին | 8 liters/100 kilometers
+150 ձիաուժը քանի կՎտ է | 150 metric horsepower → kilowatts
+ժամը քանի՞սն է Տոկիոյում | December 30, 2026, 19:00 Berlin → Tokyo
+Նյու Յորքում ժամը քանիսն է | December 30, 2026, 19:00 Berlin → New York
+Մոսկվայի ժամանակով 15:00 | December 30, 2026, 15:00 Moscow
+Երևանում 15:00 Մոսկվայում | December 30, 2026, 15:00 Yerevan → Moscow
+ժամը 15:00-ին | December 30, 2026, 15:00 Berlin
+երեկոյան ժամը 7-ին | December 30, 2026, 19:00 Berlin
+առավոտյան 8-ին | December 30, 2026, 8:00 Berlin
+ժամը երեքն անց կես | December 30, 2026, 3:30 Berlin
+երեքն անց կես | December 30, 2026, 3:30 Berlin
+ուրբաթ օրը ժամը 18:00 | January 1, 2027, 18:00 Berlin
+2026 թ. հունվարի 15 | January 15, 2026
+հունվարի 1-ից մինչև մարտի 1-ը քանի օր է | March 1, 2027 − January 1, 2027 → days
+3 օրից | December 30, 2026 + 3 days
+3 օր առաջ | December 30, 2026 − 3 days
+հաջորդ երկուշաբթի | January 4, 2027
+մեկուկես ժամը քանի րոպե է | 1,5 hours → minutes
+90 րոպեն ժամով | 90 minutes → hours
+100 բաժանած 4 | 100 ÷ 4
+12 բազմապատկած 5-ով | 12 × 5
+25 գումարած 17 | 25 + 17
+16-ի քառակուսի արմատը | sqrt(16)
+սինուս 30 աստիճան | sin(30 degrees)
+5-ի քառակուսին | 5^2
+9:00-ից մինչև 17:30 | 17:30 − 9:00
+1:30 րոպեով | 1 hour + 30 minutes → minutes
+8:30 ժամով | 8 hours + 30 minutes → hours
+10 կմ 30 րոպեում | 10 kilometers ÷ 30 minutes
+զեղչ 20% 80 | 80 − 20% × 80
+80-ից 20% զեղչ | 80 − 20% × 80
+80 20% զեղչով | 80 − 20% × 80
+2 ժամ ու կես րոպեով | 2 hours + (1 ÷ 2) hours → minutes
+քանի օր է մնացել մինչև դեկտեմբերի 25 | December 25, 2027 − December 30, 2026 → days

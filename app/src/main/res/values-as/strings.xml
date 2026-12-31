@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">as</string>
+
+    <string name="query">প্ৰশ্ন</string>
+    <string name="query_hint">ৰূপান্তৰ বা হিচাপ কৰক</string>
+    <string name="clear">মচক</string>
+    <string name="copy">কপি কৰক</string>
+    <string name="copied">কপি কৰা হ’ল</string>
+    <string name="copy_ways">কপি কৰাৰ উপায়</string>
+    <string name="copy_number">কেৱল সংখ্যা</string>
+    <string name="copy_with_units">এককৰ সৈতে সংখ্যা</string>
+    <string name="copy_formatted">সজোৱা ৰূপত</string>
+    <string name="copy_precise">উচ্চ নিখুঁততা, অংক: %1$s</string>
+    <string name="history">ইতিহাস</string>
+    <string name="no_history">আপোনাৰ হিচাপবোৰ ইয়াত থাকিব</string>
+    <string name="back">উভতি যাওক</string>
+    <string name="clear_history">মচক</string>
+    <string name="history_cleared">ইতিহাস মচা হ’ল</string>
+    <string name="undo">আনডু কৰক</string>
+    <string name="use_again">পুনৰ ব্যৱহাৰ কৰক</string>
+    <string name="rates_of">বিনিময় হাৰৰ তাৰিখ\n%1$s</string>
+    <string name="unix_time">ইউনিক্স সময়</string>
+
+    <string name="how_it_works">যি ৰূপান্তৰ বা হিচাপ কৰিব বিচাৰে, সাধাৰণ ভাষাত লিখক।</string>
+    <string name="try_this">যেনে:</string>
+    <string-array name="examples">
+        <item>$১০০</item>
+        <item>৬ ফুট কিমান ছেমি</item>
+        <item>৯৫ °F</item>
+        <item>৮০ৰ ওপৰত ২০% ৰেহাই</item>
+        <item>$২০ + €১০</item>
+        <item>sqrt(১৬)</item>
+        <item>আবেলি ৩ বজা দুবাই</item>
+    </string-array>
+
+    <string name="unfinished">লিখাটো অসম্পূৰ্ণ</string>
+    <string name="unknown_word">অজ্ঞাত শব্দ</string>
+    <string name="invalid_number">সংখ্যা বা তাৰিখটো শুদ্ধ নহয়</string>
+    <string name="missing_operator">ইয়াত যোগ বা বিয়োগৰ দৰে চিনৰ প্ৰয়োজন</string>
+    <string name="syntax">এইটো ইয়াত নাখাটে</string>
+    <string name="incompatible_units">এই এককবোৰ একেলগে নচলে</string>
+    <string name="too_complex">লিখাটো বেছি দীঘল</string>
+    <string name="undefined">অসংজ্ঞায়িত</string>
+    <string name="out_of_domain">এই মানৰ কোনো ফলাফল নাই</string>
+    <string name="too_large">সংখ্যাটো বেছি ডাঙৰ</string>
+    <string name="missing_rate">এই মুদ্ৰাৰ বিনিময় হাৰ নাই</string>
+
+    <string name="settings">ছেটিং</string>
+    <string name="languages">ভাষা</string>
+    <string name="languages_explained">এই ভাষাবোৰত লিখা হিচাপ বুজা যায়। প্ৰশ্ন বা আপোনাৰ ইতিহাস কোনোটোৱেই শব্দ এটাৰ অৰ্থ নেদেখুৱালেহে ইয়াৰ ক্ৰম গুৰুত্বপূৰ্ণ।</string>
+    <string name="add_language">ভাষা যোগ কৰক</string>
+    <string name="search_language">সন্ধান কৰক</string>
+    <string name="no_such_language">এনে কোনো ভাষা নাই</string>
+    <string name="remove_language">%1$s আঁতৰাওক</string>
+    <string name="move_up">ওপৰলৈ নিয়ক</string>
+    <string name="move_down">তললৈ নিয়ক</string>
+    <string name="exchange_rates">বিনিময় হাৰ</string>
+    <string name="update_rates">বিনিময় হাৰ আপডে’ট কৰক</string>
+    <string name="rates_updated">বিনিময় হাৰ আপডে’ট কৰা হ’ল</string>
+    <string name="rates_unchanged">বিনিময় হাৰ সলনি হোৱা নাই</string>
+    <string name="rates_not_updated">বিনিময় হাৰ আপডে’ট কৰিব পৰা নগ’ল</string>
+    <string name="version">সংস্কৰণ</string>
+
+    <string name="about">এপৰ বিষয়ে</string>
+    <string name="source_code">উৎস ক’ড</string>
+    <string name="privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="licences">অনুজ্ঞাপত্ৰ</string>
+    <string name="data_and_libraries">ডাটা আৰু লাইব্ৰেৰী</string>
+    <string name="places">স্থান</string>
+    <string name="names_of_units">একক আৰু তাৰিখৰ নাম</string>
+    <string name="libraries">লাইব্ৰেৰী</string>
+</resources>

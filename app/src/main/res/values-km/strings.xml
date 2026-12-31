@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">km</string>
+
+    <string name="query">សំណួរ</string>
+    <string name="query_hint">បំប្លែងឯកតា ឬគណនា</string>
+    <string name="clear">សម្អាត</string>
+    <string name="copy">ចម្លង</string>
+    <string name="copied">បានចម្លង</string>
+    <string name="copy_ways">របៀបចម្លង</string>
+    <string name="copy_number">តែលេខប៉ុណ្ណោះ</string>
+    <string name="copy_with_units">លេខជាមួយឯកតា</string>
+    <string name="copy_formatted">មានទម្រង់</string>
+    <string name="copy_precise">ភាពជាក់លាក់ខ្ពស់ ខ្ទង់៖ %1$s</string>
+    <string name="history">ប្រវត្តិ</string>
+    <string name="no_history">សំណួររបស់អ្នកនឹងបង្ហាញនៅទីនេះ</string>
+    <string name="back">ថយក្រោយ</string>
+    <string name="clear_history">សម្អាត</string>
+    <string name="history_cleared">បានសម្អាតប្រវត្តិ</string>
+    <string name="undo">មិនធ្វើវិញ</string>
+    <string name="use_again">ប្រើម្ដងទៀត</string>
+    <string name="rates_of">អត្រាប្ដូរប្រាក់គិតត្រឹម\n%1$s</string>
+    <string name="unix_time">ម៉ោង Unix</string>
+
+    <string name="how_it_works">វាយបញ្ចូលការបំប្លែង ឬការគណនាជាពាក្យសាមញ្ញ។</string>
+    <string name="try_this">សាកល្បងវាយ៖</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>6 ហ្វីតជាម៉ែត្រ</item>
+        <item>95 °F</item>
+        <item>80 បញ្ចុះតម្លៃ 20%</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>ម៉ោង 15 តូក្យូ</item>
+    </string-array>
+
+    <string name="unfinished">សំណួរមិនទាន់ពេញលេញ</string>
+    <string name="unknown_word">មិនស្គាល់ពាក្យនេះ</string>
+    <string name="invalid_number">មិនមែនជាលេខ ឬកាលបរិច្ឆេទត្រឹមត្រូវ</string>
+    <string name="missing_operator">ខ្វះសញ្ញាគណនានៅត្រង់នេះ</string>
+    <string name="syntax">ផ្នែកនេះមិនអាចប្រើនៅត្រង់នេះបានទេ</string>
+    <string name="incompatible_units">ឯកតាទាំងនេះមិនអាចប្រើជាមួយគ្នាបានទេ</string>
+    <string name="too_complex">សំណួរវែងពេក</string>
+    <string name="undefined">មិនអាចកំណត់បាន</string>
+    <string name="out_of_domain">គ្មានលទ្ធផលសម្រាប់តម្លៃនេះទេ</string>
+    <string name="too_large">លេខធំពេក</string>
+    <string name="missing_rate">គ្មានអត្រាប្ដូរប្រាក់សម្រាប់រូបិយប័ណ្ណនេះទេ</string>
+
+    <string name="settings">ការកំណត់</string>
+    <string name="languages">ភាសា</string>
+    <string name="languages_explained">កម្មវិធីយល់សំណួរជាភាសាទាំងនេះ។ លំដាប់របស់វាសំខាន់តែនៅពេលដែលទាំងសំណួរ ទាំងប្រវត្តិរបស់អ្នកមិនបង្ហាញថាពាក្យមួយមានន័យអ្វី។</string>
+    <string name="add_language">បន្ថែមភាសា</string>
+    <string name="search_language">ស្វែងរក</string>
+    <string name="no_such_language">រកមិនឃើញភាសានេះទេ</string>
+    <string name="remove_language">ដក %1$s ចេញ</string>
+    <string name="move_up">ផ្លាស់ទីឡើងលើ</string>
+    <string name="move_down">ផ្លាស់ទីចុះក្រោម</string>
+    <string name="exchange_rates">អត្រាប្ដូរប្រាក់</string>
+    <string name="update_rates">ធ្វើបច្ចុប្បន្នភាពអត្រាប្ដូរប្រាក់</string>
+    <string name="rates_updated">បានធ្វើបច្ចុប្បន្នភាពអត្រាប្ដូរប្រាក់</string>
+    <string name="rates_unchanged">អត្រាប្ដូរប្រាក់មិនបានផ្លាស់ប្ដូរទេ</string>
+    <string name="rates_not_updated">មិនអាចធ្វើបច្ចុប្បន្នភាពអត្រាប្ដូរប្រាក់បានទេ</string>
+    <string name="version">កំណែ</string>
+
+    <string name="about">អំពីកម្មវិធី</string>
+    <string name="source_code">កូដប្រភព</string>
+    <string name="privacy_policy">គោលការណ៍ឯកជនភាព</string>
+    <string name="licences">អាជ្ញាប័ណ្ណ</string>
+    <string name="data_and_libraries">ទិន្នន័យ និងបណ្ណាល័យកូដ</string>
+    <string name="places">ទីកន្លែង</string>
+    <string name="names_of_units">ឈ្មោះឯកតា និងកាលបរិច្ឆេទ</string>
+    <string name="libraries">បណ្ណាល័យកូដ</string>
+</resources>

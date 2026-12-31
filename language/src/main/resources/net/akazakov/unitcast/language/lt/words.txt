@@ -1,5 +1,5 @@
 # The Lithuanian words. The header of ../common/words.txt explains the lines.
-silent: d., dieną, kiek yra, kiek tai, kiek bus, kiek kainuoja, kiek sudaro, kiek, nuolaidą, greičiu, paversk, paversti, pakeisti, konvertuok, konvertuoti, perskaičiuok, perskaičiuoti, apskaičiuok, apskaičiuoti, suskaičiuok, prašau, tai
+silent: d., dieną, kiek yra, kiek tai, kiek bus, kiek kainuoja, kiek sudaro, kiek, nuolaidą, greičiu, paversk, paversti, pakeisti, konvertuok, konvertuoti, perskaičiuok, perskaičiuoti, apskaičiuok, apskaičiuoti, suskaičiuok, prašau, tai, yra
 # --- words of rules
 per: per, už, kas, vienam, vienai
 per-after: -

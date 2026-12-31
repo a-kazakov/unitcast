@@ -5,7 +5,7 @@ per: iga
 per-after: -
 how-many: mitu
 for: -
-for-after: eest, jooksul, kohta
+for-after: eest, jooksul, kohta, _ga
 over: -
 in: on, võrdub, on võrdne
 to: -

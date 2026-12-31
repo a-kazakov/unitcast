@@ -5,7 +5,7 @@ import net.akazakov.unitcast.parser.core.language.WordRole
 /** The role of words that the parser leaves out, such as a mark of the object of a sentence. */
 public val silent: WordRole = WordRole("silent")
 
-/** The role of the words that ask for a number. They mean something only at the beginning of some queries. */
+/** The role of the words that ask for a number: between a value and a unit, they ask for the value in this unit. */
 public val howMany: WordRole = WordRole("how-many")
 
 /** The role of a word that ends a time where it stands. After a time with a beginning it says nothing. */
@@ -22,8 +22,8 @@ internal enum class SilentWords {
     /** Also those that ask for a number, and those for the end of a time. */
     Questions,
 
-    /** Also those that could mean something else, after a word that asks for a number. */
-    AfterQuestion,
+    /** Those that could mean something else, but not a word that asks for a number. */
+    ExceptQuestions,
 
     /** Also those that could mean something else. */
     Ambiguous,
@@ -32,12 +32,9 @@ internal enum class SilentWords {
     InPhrases,
     ;
 
-    /** The roles that say nothing. A question is only one where it [isFirst]. */
-    fun meaningless(isFirst: Boolean): Set<WordRole> = when {
-        this != OnlySilent -> setOf(silent, howMany, untilAfter)
-        isFirst -> setOf(silent)
-        else -> setOf(silent, howMany)
-    }
+    /** The roles that say nothing. */
+    val meaningless: Set<WordRole>
+        get() = if (this == OnlySilent) setOf(silent) else setOf(silent, howMany, untilAfter)
 }
 
 /** The [tokens] without the silent words. */
@@ -53,7 +50,7 @@ internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: Sil
         }
         val uses = words.phrases[index].find { it.end == end }?.uses.orEmpty()
         val isUnit = words.meanings.unitsAt(index, end).isNotEmpty()
-        if (which.leavesOut(uses, isUnit, isFirst = kept.isEmpty())) {
+        if (which.leavesOut(uses, isUnit)) {
             isAfterSilent = true
         } else {
             (index..<end).mapTo(kept) { if (isAfterSilent && it == index) tokens[it].withSpace() else tokens[it] }
@@ -64,13 +61,13 @@ internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: Sil
     return if (kept.size == tokens.size) tokens else TokenList(kept + tokens[tokens.size], tokens.invalidNumber)
 }
 
-private fun SilentWords.leavesOut(uses: List<WordUse>, isUnit: Boolean, isFirst: Boolean): Boolean {
+private fun SilentWords.leavesOut(uses: List<WordUse>, isUnit: Boolean): Boolean {
     val roles = uses.filterIsInstance<WordUse.Role>().map { it.role }
-    val hasMeaning = isUnit || roles.size < uses.size || !meaningless(isFirst).containsAll(roles)
+    val hasMeaning = isUnit || roles.size < uses.size || !meaningless.containsAll(roles)
     return when {
         silent !in roles -> false
-        this == SilentWords.AfterQuestion && isFirst && howMany in roles -> false
-        else -> this >= SilentWords.AfterQuestion || !hasMeaning
+        this == SilentWords.ExceptQuestions && howMany in roles -> false
+        else -> this >= SilentWords.ExceptQuestions || !hasMeaning
     }
 }
 

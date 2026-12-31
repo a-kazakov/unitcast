@@ -1,5 +1,5 @@
 # The Spanish words. The header of ../common/words.txt explains the lines.
-silent: cuánto es, cuánto son, cuánto, cuánta, cuántos, cuántas, convertir, pasar, el, los, las, equivale, equivalen, con un, con el, con una, con
+silent: cuánto es, cuánto son, cuánto, cuánta, cuántos, cuántas, convertir, pasar, el, los, las, equivale, equivalen, con un, con el, con una, con, son, es
 # --- words of rules
 per: por, al, a la, por cada
 per-after: -
@@ -71,7 +71,7 @@ place New York: New York
 # --- arithmetic
 plus: más
 minus: menos
-times: por, multiplicado por, veces
+times: multiplicado por, veces
 divided-by: entre, dividido entre, dividido por, dividido
 to-the-power-of: elevado a, elevado a la, a la potencia de
 exponent-after 2: al cuadrado, cuadrado, cuadrados, cuadradas

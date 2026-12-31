@@ -1,0 +1,125 @@
+# Afrikaans names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*gram|gr
+*tonne|t,ton,tonne
+*DEM|mark,marke
+*IRR|rial
+*pound|pond,ponde
+*second|s
+*minute|min
+*hour|h,u,u.
+>15 minute|kwartier
+>0.5 hour|halfuur,half uur
+>centimeter^3|cc
+>revolution/minute|=rpm,opm,omwentelings per minuut
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+&week:w,day:d,hour:h,minute:min,second:s|joined
+tonne|metrieke ton|t|t.
+short-ton|Amerikaanse ton|sh tn|sh tn,VSA-ton,kort ton
+long-ton|Britse ton||lang ton
+pound|pond|lb|lb.
+ounce|one=ons;onse|oz|oz.
+yard|jaart|jt|jt.
+foot|voet|vt|vt.
+grain|grein||korrelgewig
+cup|one=koppie;koppies|kp|kp.
+hour|uur|h|u,u.
+minute|one=minuut;minute|min|min.
+second|one=sekonde;sekondes|s|s.
+week|one=week;weke|w|w.
+newton-meter|newtonmeter|N⋅m|N⋅m
+nanometer|nanometer|nanometer|
+gallon|gelling|gell|gell.
+imperial-gallon|one=Britse gelling;Britse gellings|imp gal|imp gal,Br. gelling
+imperial-pint|one=Britse pint;Britse pinte|imp pt|imp pt
+pint|one=pint;pinte|pt|pt.
+tablespoon|one=eetlepel;eetlepels|eetl.|eetl.,eetl
+teaspoon|one=teelepel;teelepels|tl|tl.
+fortnight|one=twee weke;alone=twee weke;tydperke van twee weke||
+decade|one=dekade;dekades||
+century|one=eeu;eeue||
+light-speed|one=ligsnelheid;alone=ligsnelheid;ligsnelhede|c|
+dyne|dyne|dyn|
+poundal|poundal|pdl|
+metric-horsepower|perdekrag|pk|pk,pk.
+horsepower|Britse perdekrag|hp|hp
+degree|one=graad;grade|°|booggraad,booggrade
+arcminute|one=boogminuut;boogminute|arcmin|
+arcsecond|one=boogsekonde;boogsekondes|arcsec|
+watt-hour|watt-uur|Wh|+watt-uur,+wattuur
+ampere-hour|ampère-uur|Ah|+ampère-uur
+person|one=persoon;persone||mense,mens
+user|one=gebruiker;gebruikers||
+piece|one=stuk;stuks||eenheid,eenhede,stukke
+token|one=token;tokens||
+decibel|desibel|dB|
+EUR-cent|eurosent||euro-sent
+US-cent|Amerikaanse sent|¢|&sent,VSA-sent
+penny|one=penny;pennies||
+kopeck|one=kopek;kopeke||
+turn|one=draai;draaie||
+beat|one=slag;slae||hartklop,hartkloppe
+millennium|one=millennium;millennia||
+angstrom|ångström|Å|
+league|one=league;leagues||
+cubit|one=el;elle||
+hand|one=handbreedte;handbreedtes||
+torr|torr|Torr|
+gradian|one=gon;gons|gon|
+curie|curie|Ci|
+roentgen|röntgen|R|
+ton-of-tnt|ton TNT|t TNT|
+ton-of-oil|ton olie-ekwivalent|toe|
+diopter|one=dioptrie;dioptrieë|dpt|
++kilogram|kilo,kilo's,kilos,kg's,kilogramme
++gram|gramme
++mile|myle
++foot|voete
++inch|duime,inch
++yard|jaarts,treë
++meter|meters
++kilometer|kilometers
++centimeter|sentimeters
++liter|liters
++gallon|gellings,gallon,gallons
++cup|kop,koppe
++hour|ure
++minute|minuut,minute
++second|sek,sek.,sekondes
++day|etmaal
++week|weke,wk
++month|mnd
++year|jare,jr
++light-year|ligjare
++celsius|Celsius,grade C,graad C,grade,graad
++fahrenheit|Fahrenheit,grade F,graad F,grade,graad
++oil-barrel|vate olie,vat olie
++megabyte|megagreep,meg
++byte|byte,bytes
++bit|bit,bits
+>kilometer/hour|kmh,kph,km/u,km per uur,kilometer/uur
+>mile/hour|mph
+=USD||Amerikaanse dollar,VS-dollar,dollars
+=EUR||euro's,euros
+=JPY||yen
+=GBP||ponde,pond sterling,Engelse pond
+=CNY||yuan
+=ZAR||rande,rands
+=ILS||sjekel,shekel
+=BWP||pula
+=BTC||bitcoin,bitcoins
++liter-per-100-km|l per 100 km,liter per 100 km,liters per 100 km,l/100km
+*ZAR-cent|sent
+ZAR-cent|Suid-Afrikaanse sent||
++acre|akker,akkers,acres
+>0.5 liter|halfliter,halwe liter
+>0.25 liter|kwartliter
++fluid-ounce|vloeistofonse,vl oz
+>mile/gallon|=mpg
+>pound-force/inch^2|=psi
+%average|gemiddeld
+%julian|Juliaanse jaar
+%twelfth|’n twaalfde van 365 dae

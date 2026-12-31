@@ -1,0 +1,67 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 миль неше км | 5 miles → kilometers
+5 мильді километрге айналдыр | 5 miles → kilometers
+180 фунт неше келі | 180 pounds → kilograms
+5 фут 11 дюйм қанша см | 5 feet + 11 inches → centimeters
+100 доллар қанша теңге | 100 USD → KZT
+20 еуроны теңгеге ауыстыр | 20 EUR → KZT
+мың доллар канша тенге | 1000 USD → KZT
+50 долларда қанша теңге бар | 50 USD → KZT
+екі мың бес жүз теңге неше рубль | 2500 KZT → RUB
+2 млн теңге неше доллар | 2 000 000 KZT → USD
+350°F Цельсиймен | 350 degrees Fahrenheit → degrees Celsius
+100 Фаренгейт неше Цельсий | 100 degrees Fahrenheit → degrees Celsius
+38 градус неше Фаренгейт | 38 degrees Celsius → degrees Fahrenheit
+2 стақан неше мл | 0,5 liters → milliliters
+60 шаршы метр неше шаршы фут | 60 meters^2 → feet^2
+10 сотық неше шаршы метр | 10 square decameters → meters^2
+5 текше метр неше литр | 5 meters^3 → liters
+500-дің 20%-ы | 20% × 500
+500 теңгенің 15 пайызы | 15% × 500 KZT
+8000 теңгеден 20% жеңілдік | 8000 KZT − 20% × 8000 KZT
+20% жеңілдікпен 8000 теңге | 8000 KZT − 20% × 8000 KZT
+60 км/сағ неше м/с | 60 kilometers/hour → meters/second
+сағатына 60 км | 60 kilometers/hour
+килосына 500 теңге | 500 KZT/kilogram
+литріне 250 теңге * 40 литр | 250 KZT/liter × 40 liters
+сағатына 2000 теңге 8 сағат бойы | 2000 KZT/hour × 8 hours
+240 км 80 км/сағ жылдамдықпен | 240 kilometers ÷ 80 kilometers/hour
+8 л/100 км | 8 liters/100 kilometers
+120 ат күші неше кВт | 120 metric horsepower → kilowatts
+Токио уақыты бойынша 15:00 | December 31, 2026, 15:00 Tokyo
+Мәскеу уақытымен 18:00 Астанада | December 30, 2026, 18:00 Moscow → Astana
+Астанада сағат неше | December 30, 2026, 19:00 Berlin → Astana
+Нью-Йоркте сағат қанша | December 30, 2026, 19:00 Berlin → New York
+Лондонда қазір сағат неше | December 30, 2026, 19:00 Berlin → London, United Kingdom
+Шымкентте уақыт қанша | December 30, 2026, 19:00 Berlin → Shymkent
+2026 жылғы 15 қаңтар | January 15, 2026
+3 күннен кейін | December 30, 2026 + 3 days
+3 күн бұрын | December 30, 2026 − 3 days
+2 аптадан кейін | December 30, 2026 + 2 weeks
+келесі дүйсенбі | January 4, 2027
+өткен жұмада | December 25, 2026
+кешкі сағат 8 | December 30, 2026, 20:00 Berlin
+таңғы 9-да | December 30, 2026, 9:00 Berlin
+ертең сағат 15:00-де | December 31, 2026, 15:00 Berlin
+сағат үш жарым | December 30, 2026, 3:30 Berlin
+9:00-ден 18:30-ға дейін | 18:30 − 9:00
+1 мамырдан 9 мамырға дейін | May 9, 2027 − May 1, 2027
+бүгін қосу 45 күн | December 30, 2026 + 45 days
+екі жарым сағат неше минут | 2,5 hours → minutes
+жарты сағат неше секунд | (1 ÷ 2) hours → seconds
+12 көбейту 8 | 12 × 8
+100 бөлу 4 | 100 ÷ 4
+16-ның квадрат түбірі | sqrt(16)
+27-нің куб түбірі | cbrt(27)
+синус 30 градус | sin(30 degrees)
+адам басына 5000 теңге | 5000 KZT/person
+9:00-ден 17:30-ға дейін | 17:30 − 9:00
+50 тиын | 50 tiyn
+100 км 2 сағатта | 100 kilometers ÷ 2 hours
+9:00ден 17:00ге дейін | 17:00 − 9:00
+1 қаңтарға дейін неше күн | January 1, 2027 − December 30, 2026 → days
+1:30 минутпен | 1 hour + 30 minutes → minutes
+1:30 неше минут | 1 hour + 30 minutes → minutes
+80-нен 20% жеңілдік | 80 − 20% × 80
+20% жеңілдік 80 | 80 − 20% × 80
+9-дан 17-ге дейін | 17:00 − 9:00

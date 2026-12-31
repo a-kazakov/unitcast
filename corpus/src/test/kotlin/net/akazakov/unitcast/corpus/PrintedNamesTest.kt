@@ -106,8 +106,8 @@ class PrintedNamesTest {
         val problems = reader.words.spellings
             .mapNotNull { spelling -> spelling.reading.factors.singleOrNull()?.let { spelling.text to it.unit.id } }
             .filter { (text, id) -> id in currencies && text.count(Char::isLetter) > 3 }
-            // `5 marco` is a day in Portuguese, because people leave out the tail of `março`.
-            .filterNot { (text, _) -> text.startsWith("marco", ignoreCase = true) }
+            // `5 marco` and `5 marc` are days in Portuguese and Catalan, because people leave out the tail of the ç.
+            .filterNot { (text, _) -> text == "marc" || text.startsWith("marco", ignoreCase = true) }
             .filter { (text, id) -> id !in reader.unitsIn("5 $text") }
             .map { (text, id) -> "$text is $id: ${reader.unitsIn("5 $text").distinct()}" }
         assertEquals("", problems.joinToString("\n"))

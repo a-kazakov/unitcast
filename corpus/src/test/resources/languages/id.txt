@@ -73,3 +73,4 @@ dari jam 9 sampai 17 | 17:00 − 9:00
 diskon 20% dari 80 | 80 − 20% × 80
 diskon 20% untuk 80 | 80 − 20% × 80
 80 diskon 20% | 80 − 20% × 80
+5 jam berapa menit | 5 hours → minutes

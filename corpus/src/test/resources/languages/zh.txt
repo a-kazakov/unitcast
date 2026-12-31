@@ -77,3 +77,4 @@
 1:30等于多少分钟 | 1 hour + 30 minutes → minutes
 1:30换分钟 | 1 hour + 30 minutes → minutes
 9点到17点等于多少分钟 | 17:00 − 9:00 → minutes
+距离12月25日还有多少天 | December 25, 2027 − December 30, 2026 → days

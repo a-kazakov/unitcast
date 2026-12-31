@@ -42,7 +42,7 @@ ahead-after: 後, あと, 後に
 between: -
 and: と
 until: から, 〜, ～
-until-after: まで
+until-after: まで, まであと, まで残り
 base: 基数
 radix 16: 16進数, 十六進数, 16進
 radix 2: 2進数, 二進数, 2進

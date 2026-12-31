@@ -1,0 +1,110 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: ES , . day 24
+latin: yes
+plural one: i = 1 and v = 0
+plural many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
+month 1: de gener, gener, de gen., de gen, gen., gen
+month 2: de febrer, febrer, de febr., de febr, febr., febr
+month 3: de març, març
+month 4: d’abril, abril, d’abr., d’abr, abr., abr
+month 5: de maig, maig
+month 6: de juny, juny
+month 7: de juliol, juliol, de jul., de jul, jul., jul
+month 8: d’agost, agost, d’ag., d’ag, ag., ag
+month 9: de setembre, setembre, de set., de set, set., set
+month 10: d’octubre, octubre, d’oct., d’oct, oct., oct
+month 11: de novembre, novembre, de nov., de nov, nov., nov
+month 12: de desembre, desembre, de des., de des, des., des
+weekday 1: dilluns, dl., dl
+last-weekday 1: dilluns passat
+this-weekday 1: aquest dilluns
+next-weekday 1: dilluns que ve
+weekday 2: dimarts, dt., dt
+last-weekday 2: dimarts passat
+this-weekday 2: aquest dimarts
+next-weekday 2: dimarts que ve
+weekday 3: dimecres, dc., dc
+last-weekday 3: dimecres passat
+this-weekday 3: aquest dimecres
+next-weekday 3: dimecres que ve
+weekday 4: dijous, dj., dj
+last-weekday 4: dijous passat
+this-weekday 4: aquest dijous
+next-weekday 4: dijous que ve
+weekday 5: divendres, dv., dv
+last-weekday 5: divendres passat
+this-weekday 5: aquest divendres
+next-weekday 5: divendres que ve
+weekday 6: dissabte, ds., ds
+last-weekday 6: dissabte passat
+this-weekday 6: aquest dissabte
+next-weekday 6: dissabte que ve
+weekday 7: diumenge, dg., dg
+last-weekday 7: diumenge passat
+this-weekday 7: aquest diumenge
+next-weekday 7: diumenge que ve
+from-today 0: avui
+from-today 1: demà
+from-today 2: demà passat
+from-today -1: ahir
+from-today -2: abans-d’ahir
+before-noon: a. m., a m, AM
+after-noon: p. m., p m, PM
+date: {day} {month} del {year}
+time: {time} {half}
+ahead year: one=d’aquí a {0} any;d’aquí a {0} anys
+ahead day: one=d’aquí a {0} dia;d’aquí a {0} dies
+ahead hour: one=d’aquí a {0} hora;d’aquí a {0} hores
+ahead minute: one=d’aquí a {0} minut;d’aquí a {0} minuts
+ahead second: one=d’aquí a {0} segon;d’aquí a {0} segons
+passed year: one=fa {0} any;fa {0} anys
+passed day: one=fa {0} dia;fa {0} dies
+passed hour: one=fa {0} hora;fa {0} hores
+passed minute: one=fa {0} minut;fa {0} minuts
+passed second: one=fa {0} segon;fa {0} segons
+number 0: zero
+number 1: u, un, una
+number 2: dos, dues
+number 3: tres
+number 4: quatre
+number 5: cinc
+number 6: sis
+number 7: set
+number 8: vuit
+number 9: nou
+number 10: deu
+number 11: onze
+number 12: dotze
+number 13: tretze
+number 14: catorze
+number 15: quinze
+number 16: setze
+number 17: disset
+number 18: divuit
+number 19: dinou
+number 20: vint
+number 21: vint-i-u
+number 22: vint-i-dos
+number 23: vint-i-tres
+number 24: vint-i-quatre
+number 25: vint-i-cinc
+number 26: vint-i-sis
+number 27: vint-i-set
+number 28: vint-i-vuit
+number 29: vint-i-nou
+number 30: trenta
+number 40: quaranta
+number 50: cinquanta
+number 60: seixanta
+number 70: setanta
+number 80: vuitanta
+number 90: noranta
+number 100: cent
+number 200: dos-cents, dues-centes
+number 300: tres-cents, tres-centes
+number 400: quatre-cents, quatre-centes
+number 500: cinc-cents, cinc-centes
+number 600: sis-cents, sis-centes
+number 700: set-cents, set-centes
+number 800: vuit-cents, vuit-centes
+number 900: nou-cents, nou-centes

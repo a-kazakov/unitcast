@@ -1,0 +1,359 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Djibouti|Djiboeti
+Cairo|Kaïro|Egipte
+Laayoune|Laayoune|El Aaiún
+Addis Ababa|Addis Abeba
+Khartoum|Kartoem
+Mogadishu|Mogadisjoe
+N'Djamena|N’Djamena
+San Miguel de Tucumán|San Miguel de Tucumán|Tucumán
+Córdoba, Argentina|Córdoba
+Saint Barthelemy|Sint Bartholomeus|Sint Barthélemy
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+St. John's, Canada|Sint John’s
+Bogota|Bogotá|Colombië
+Curacao|Curaçao
+Jamaica|Jamaika
+Saint Lucia|Sint Lucia
+Mexico City|Meksikostad|Meksiko
+Mérida, Mexico|Mérida
+Dubai|Doebai|Verenigde Arabiese Emirate
+Kabul|Kaboel
+Baku|Bakoe
+Bahrain|Bahrein
+Bandar Seri Begawan|Bandar Seri Begawan|Broenei
+Hong Kong|Hongkong
+Jakarta|Djakarta|Indonesië
+Kolkata|Kalkutta
+Baghdad|Bagdad
+Tokyo|Tokio
+Bishkek|Bisjkek
+Seoul|Seoel|Suid-Korea
+Kuwait|Koeweit
+Beirut|Beiroet
+Kuala Lumpur|Koeala-Loempoer|Maleisië
+Muscat|Muskat
+Karachi|Karatsji
+Qatar|Katar
+Yekaterinburg|Jekaterinburg
+Krasnoyarsk|Krasnojarsk
+Irkutsk|Irkoetsk
+Yakutsk|Jakoetsk
+Vladivostok|Wladiwostok
+Kamchatka|Kamtsjatka
+Riyadh|Riaad|Saoedi-Arabië
+Singapore|Singapoer
+Damascus|Damaskus
+Ashgabat|Asjchabad|Asjchabat
+Ho Chi Minh City|Ho Chi Minh City|Ho Tsji Minhstad
+Cabo Verde|Cabo Verde|Kaap Verde
+Azores|Asore
+Saint Helena|Sint Helena
+Vienna|Wene|Oostenryk
+Brussels|Brussel|België
+Zurich|Zürich|Switserland
+Prague|Praag|Tsjeggië
+Berlin|Berlyn|Duitsland
+Copenhagen|Kopenhagen|Denemarke
+Paris|Parys|Frankryk
+London, United Kingdom|Londen
+Athens, Greece|Athene
+Budapest|Boedapest|Hongarye
+Isle of Man|Eiland Man
+Luxembourg|Luxemburg
+Chisinau|Chișinău
+Warsaw|Warskou|Pole
+Lisbon|Lissabon
+Bucharest|Boekarest|Roemenië
+Moscow|Moskou|Rusland
+Volgograd|Wolgograd
+Saratov|Saratof
+Kyiv|Kiëf|Oekraïne
+Vatican|Vatikaanstad
+Maldives|Maledive
+Reunion|Réunion
+Galapagos|Galápagos
+Fiji|Fidji
+Noumea|Nouméa
+Pitcairn|Pitcairn-eilande|Pitcairneilande
+Afghanistan|Afganistan
+Albania|Albanië
+Armenia|Armenië
+Buenos Aires|Buenos Aires|Argentinië
+American Samoa|Amerikaanse Samoa
+Canberra|Canberra|Australië
+Aland Islands|Ålandeilande
+Azerbaijan|Azerbeidjan
+Dhaka|Dhaka|Bangladesj
+Bulgaria|Bulgarye
+Bolivia|Bolivië
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Karibiese Nederland
+Brasilia|Brasilia|Brasilië
+Bhutan|Bhoetan
+Ottawa|Ottawa|Kanada
+Central African Republic|Sentraal-Afrikaanse Republiek
+Ivory Coast|Ivory Coast|Ivoorkus
+Cook Islands|Cookeilande
+Santiago|Santiago|Chili
+Cameroon|Kameroen
+Cuba|Kuba
+Christmas Island|Kerseiland
+Cyprus|Siprus
+Dominican Republic|Dominikaanse Republiek
+Algeria|Algerië
+Estonia|Estland
+Western Sahara|Wes-Sahara
+Madrid|Madrid|Spanje
+Ethiopia|Ethiopië
+Falkland Islands|Falklandeilande
+Palikir|Palikir|Mikronesië
+Faroe Islands|Faroëreilande
+Gabon|Gaboen
+London|London|Verenigde Koninkryk|VK
+Tbilisi, Georgia|Tbilisi, Georgia|Georgië
+French Guiana|Frans-Guyana
+Greenland|Groenland
+Gambia|Gambië
+Guinea|Guinee
+Equatorial Guinea|Ekwatoriaal-Guinee
+Athens|Athens|Griekeland
+Guinea-Bissau|Guinee-Bissau
+Croatia|Kroasië
+Haiti|Haïti
+Canary Islands|Kanariese Eilande
+Dublin|Dublin|Ierland
+India|Indië|Moembaai
+Iraq|Irak
+Iceland|Ysland
+Rome|Rome|Italië
+Jordan|Jordanië
+Nairobi|Nairobi|Kenia
+Kyrgyzstan|Kirgistan
+Cambodia|Kambodja
+Comoros|Comore
+North Korea|Noord-Korea
+Cayman Islands|Kaaimanseilande
+Kazakhstan|Kazakstan
+Lebanon|Libanon
+Liberia|Liberië
+Lithuania|Litaue
+Latvia|Letland
+Libya|Libië
+Morocco|Marokko
+Moldova|Moldowa
+Saint Martin|Sint Martin
+Madagascar|Madagaskar
+Marshall Islands|Marshalleilande
+North Macedonia|Noord-Macedonië
+Nay Pyi Taw|Nay Pyi Taw|Mianmar (Birma)
+Ulaanbaatar|Ulaanbaatar|Mongolië
+Macao|Macau
+Northern Mariana Islands|Noord-Mariane-eilande
+Mauritania|Mauritanië
+Mozambique|Mosambiek
+Namibia|Namibië
+New Caledonia|Nieu-Kaledonië
+Norfolk Island|Norfolkeiland
+Lagos|Lagos|Nigerië
+Amsterdam|Amsterdam|Nederland
+Oslo|Oslo|Noorweë
+Wellington|Wellington|Nieu-Seeland
+French Polynesia|Frans-Polinesië
+Port Moresby|Port Moresby|Papoea-Nieu-Guinee
+Manila|Manila|Filippyne
+Palestinian Territory|Palestinian Territory|Palestynse Grondgebiede|Palestina
+Serbia|Serwië
+Solomon Islands|Salomonseilande
+Seychelles|Seychelle
+Sudan|Soedan
+Stockholm|Stockholm|Swede
+Slovenia|Slowenië
+Slovakia|Slowakye
+Somalia|Somalië
+South Sudan|Suid-Soedan
+Syria|Sirië
+Chad|Tsjad
+Tajikistan|Tadjikistan
+Timor Leste|Oos-Timor
+Tunisia|Tunisië
+Turkey|Turkey|Turkye
+Tanzania|Tanzanië
+Washington D.C.|Washington D.C.|Verenigde State van Amerika|VSA
+Tashkent|Tasjkent|Oesbekistan
+Vatican City|Vatikaanstad
+British Virgin Islands|Britse Maagde-eilande
+U.S. Virgin Islands|VSA se Maagde-eilande
+Ho Chi Minh|Ho Chi Minh|Viëtnam
+Yemen|Jemen
+Johannesburg|Johannesburg|Suid-Afrika
+Zambia|Zambië
+Guangzhou|Kwangtsjou
+Hangzhou|Hangtsjou
+Shenyang|Sjenyang
+Foshan|Fosjan
+New York|New York|New York Stad
+Suzhou|Sutsjou
+Zhengzhou|Zhengtsjou
+Dar es Salaam|Dar-es-Salaam
+Alexandria|Alexandrië
+Cape Town|Kaapstad
+Peshawar|Pesjawar
+Jeddah|Djedda
+Yangzhou|Yangtsjou
+Lanzhou|Lantsjou
+Fuzhou|Futsjou
+Shantou|Sjantou
+Anshan|Ansjan
+Changzhou|Changtsjou
+Pyongyang|Pjongjang
+Changsha|Changsja
+Huizhou|Huitsjou
+Salvador|Salvador da Bahia
+Wenzhou|Wentsjou
+Shaoxing|Sjaoxing
+Ganzhou|Gantsjou
+Jilin City|Jilinstad
+Omdurman|Omdoerman
+Davao City|Davao Stad
+Abu Dhabi|Abu Dhabi|Aboe Dhabi
+Benin City|Benin-stad
+Montreal|Montréal
+Chaozhou|Chaotsjou
+Mosul|Mosoel
+Taizhou|Taitsjou
+Jinzhou|Jintsjou
+Munich|München
+Quanzhou|Quantsjou
+Kathmandu|Katmandoe
+Tabriz|Tabris
+Fushun|Fusjun
+Milan|Milaan
+Shiraz|Sjiraz
+Chelyabinsk|Tsjeljabinsk
+Pekanbaru|Pekanbaroe
+Yerevan|Jerewan
+Rostov-on-Don|Rostof aan die Don
+Zhuzhou|Zhutsjou
+Ufa|Oefa
+Shangrao|Sjangrao
+Jingzhou|Jingtsjou
+Gqeberha|Gqeberha|die Baai
+Sokoto|Sokoto stad
+Kirkuk|Kirkoek
+Cologne|Keulen
+Lviv|Lwif
+Naples, Italy|Napels
+Turin|Turyn
+Tyumen|Tjoemen
+Tolyatti|Toljatti
+Ta'if|Taif
+Wroclaw|Wrocław
+Izhevsk|Izjefsk
+Barnaul|Barnaoel
+Ulyanovsk|Oeljanofsk
+Khabarovsk|Chabarofsk
+Yaroslavl|Jaroslawl
+Gothenburg|Gothenburg|Gotenburg
+Genoa|Genua
+Kemerovo|Kemerowo
+Astrakhan|Astrachan
+Québec|Quebecstad
+Nuremberg|Neurenberg
+Edinburgh|Edinburg
+Kirov, Kirov Oblast|Kirof
+Cheboksary|Tsjeboksari
+Tula|Toela
+The Hague|Den Haag
+Gaza|Gaza|Gasa
+Luhansk|Loehansk
+Kaluga|Kaloega
+Kurgan|Koergan
+Vladikavkaz|Wladikafkaz
+Murmansk|Moermansk
+Tambov|Tambof
+Petrozavodsk|Petrozawodsk
+Strasbourg|Straatsburg
+Polokwane|Pietersburg
+Cherkasy|Tsjerkasi
+Aachen|Aken
+Sumy|Soemi
+Syktyvkar|Siktifkar
+Braunschweig|Brunswyk
+Magdeburg|Maagdenburg
+Batumi|Batoemi
+Blagoveshchensk, Amur Oblast|Blagowesjtsjensk
+Burgas|Boergas
+Pskov|Pskof
+Trieste|Triëst
+Geneva|Genève
+Yuzhno-Sakhalinsk|Joezjno-Sachalinsk
+Petropavlovsk-Kamchatskiy|Petropawlofsk-Kamtsjatski
+Tobruk|Tobroek
+Bhisho|Bisho
+Bolzano|Bozen
+Khanty-Mansiysk|Chanti-Mansiisk
+Asmera|Asmara
+Rio Gallegos|Río Gallegos
+Eirunepe|Eirunepé
+Noronha|Fernando de Noronha
+Cambridge Bay|Cambridgebaai
+Coral Harbour|Atikokan
+Goose Bay|Goosebaai
+Glace Bay|Glacebaai
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+St Kitts|Sint Kitts
+Cayman|Kaaiman
+Bahia Banderas|Bahía de Banderas
+Miquelon|Saint-Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|Sint Vincent
+St Thomas|Sint Thomas
+Hovd|Khovd
+Canary|Kanarie
+Faeroe|Faroe
+South Georgia|Suid-Georgië
+Busingen|Büsingen
+Cocos|Kokos|Kokoseilande
+Mahe|Mahé
+Easter|Paaseiland
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Kantoneiland
+Kwajalein|Kwajalein Atoll
+Marquesas|Marquesas-eilande
+Wake|Wake-eiland
+Wallis|Wallis & Futuna
+Ascension Island|Ascensioneiland
+Antigua & Barbuda|Antigua en Barbuda
+Antarctica|Antarktika
+Bosnia & Herzegovina|Bosnië en Herzegowina
+Bouvet Island|Bouvet-eiland
+Congo - Kinshasa|Demokratiese Republiek van die Kongo
+Congo - Brazzaville|Kongo-Brazzaville
+Clipperton Island|Clippertoneiland
+Ceuta & Melilla|Ceuta en Melilla
+European Union|Europese Unie
+Eurozone|Eurosone
+South Georgia & South Sandwich Islands|Suid-Georgië en die Suidelike Sandwicheilande
+Hong Kong SAR China|Hongkong SAS China
+Heard Island & McDonald Islands|Heardeiland en McDonaldeilande
+British Indian Ocean Territory|Brits-Indiese Oseaangebied
+St. Kitts & Nevis|Sint Kitts en Nevis
+Macao SAR China|Macau SAS China
+St. Pierre & Miquelon|Sint Pierre en Miquelon
+Outlying Oceania|Afgeleë Oseanië
+Svalbard & Jan Mayen|Spitsbergen en Jan Mayen
+São Tomé & Príncipe|São Tomé en Príncipe
+Turks & Caicos Islands|Turks- en Caicoseilande
+French Southern and Antarctic Lands|Franse Suidelike Gebiede
+Trinidad & Tobago|Trinidad en Tobago
+U.S. Outlying Islands|Klein afgeleë eilande van die VSA
+United Nations|Verenigde Nasies
+UN|VN
+St. Vincent & Grenadines|Sint Vincent en die Grenadine
+Wallis & Futuna|Wallis en Futuna
+Pseudo-Accents|Pseudoaksente
+Pseudo-Bidi|Pseudotweerigting
+Unknown Region|Onbekende gebied

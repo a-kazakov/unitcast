@@ -1,0 +1,64 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+৫ মাইলত কিমান কিলোমিটাৰ | 5 miles → kilometers
+৫ মাইল কিলোমিটাৰলৈ | 5 miles → kilometers
+১০০ ডলাৰ কিমান টকা | 100 USD → টকা (INR)
+100 ডলাৰত কিমান টকা | 100 USD → টকা (INR)
+৫০০০ টকা ডলাৰলৈ সলনি কৰক | 5000 INR → ডলাৰ (USD)
+পাঁচ হাজাৰ টকা কিমান ডলাৰ | 5000 INR → ডলাৰ (USD)
+১০ লাখ টকা ইউৰোলৈ | 1,000,000 INR → EUR
+১ ইঞ্চি কিমান ছেণ্টিমিটাৰ | 1 inch → centimeters
+৫ ফুট ৭ ইঞ্চি ছেণ্টিমিটাৰত | 5 feet + 7 inches → centimeters
+৭০ কেজি কিমান পাউণ্ড | 70 kilograms → pounds
+আঢ়ৈ কেজি কিমান গ্ৰাম | 2.5 kilograms → grams
+২ টন কিমান কেজি | 2 metric tons → kilograms
+১০২ ডিগ্ৰী ফাৰেনহাইট চেলচিয়াছলৈ | 102 degrees Fahrenheit → degrees Celsius
+৩৮°C ফাৰেনহাইটলৈ | 38 degrees Celsius → degrees Fahrenheit
+৩৭ ডিগ্ৰী কিমান ফাৰেনহাইট | 37 degrees Celsius → degrees Fahrenheit
+১ বিঘাত কিমান বৰ্গফুট | 1 Bengali bigha → feet^2
+২ কঠা কিমান বৰ্গমিটাৰ | 5760 feet^2 → meters^2
+১২০০ বৰ্গফুট কিমান বৰ্গমিটাৰ | 1200 feet^2 → meters^2
+২ লিটাৰ কিমান মিলিলিটাৰ | 2 liters → milliliters
+৫০০ টকাৰ ২০% | 20% × 500 INR
+৮০০ৰ ১৫ শতাংশ | 15% × 800
+৮০০ৰ শতকৰা ১৫ | 15% × 800
+৮০০ টকাত ২০% ৰেহাই | 800 INR − 20% × 800 INR
+৮০০ টকাৰ ওপৰত ২০% ৰেহাই | 800 INR − 20% × 800 INR
+৬০ কিলোমিটাৰ প্ৰতি ঘণ্টা | 60 kilometers/hour
+ঘণ্টাত ৬০ কিমি | 60 kilometers/hour
+প্ৰতি কেজি ১২০ টকা | 120 INR/kilogram
+১২০ টকা প্ৰতি কেজি * ৩ কেজি | 120 INR/kilogram × 3 kilograms
+প্ৰতি ঘণ্টা ৩০০ টকা * ৮ ঘণ্টা | 300 INR/hour × 8 hours
+টোকিঅ’ত আবেলি ৩ বজা | December 31, 2026, 3:00 pm Tokyo
+লণ্ডনৰ সময় ৰাতিপুৱা ৯ বজা | December 30, 2026, 9:00 am London, United Kingdom
+নিউয়ৰ্কত এতিয়া কিমান বাজিছে | December 30, 2026, 7:00 pm Berlin → New York
+টকিঅ’ত কিমান বাজিছে | December 30, 2026, 7:00 pm Berlin → Tokyo
+লণ্ডনত এতিয়া সময় কিমান | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
+কাইলৈ ৰাতিপুৱা ৯ বজাত | December 31, 2026, 9:00 am Berlin
+গধূলি ৬ বজা | December 30, 2026, 6:00 pm Berlin
+ৰাতি ১০ বজা | December 30, 2026, 10:00 pm Berlin
+১৫ জানুৱাৰী ২০২৬ | January 15, 2026
+এপ্ৰিলৰ ১৪ তাৰিখ | April 14, 2027
+৩ দিন পিছত | December 30, 2026 + 3 days
+৩ দিন আগতে | December 30, 2026 − 3 days
+অহা সোমবাৰ | January 4, 2027
+যোৱা শুক্ৰবাৰে | December 25, 2026
+১৪৪ৰ বৰ্গমূল | sqrt(144)
+২৭ৰ ঘনমূল | cbrt(27)
+৫ৰ বৰ্গ | 5^2
+২৫ পূৰণ ৪ | 25 × 4
+১০০ হৰণ ৪ | 100 ÷ 4
+১০ যোগ ৫ বিয়োগ ৩ | 10 + 5 − 3
+আধা ঘণ্টা কিমান মিনিট | (1 ÷ 2) hours → minutes
+ডেৰ ঘণ্টাত কিমান মিনিট | 1.5 hours → minutes
+চাৰে তিনি ঘণ্টা কিমান মিনিট | 3.5 hours → minutes
+১ তোলা কিমান গ্ৰাম | 1 tola → grams
+এশ পঁচিশ কিলোমিটাৰ মাইললৈ | 125 kilometers → miles
+২ ঘণ্টাত ১০০ কিমি | 100 kilometers ÷ 2 hours
+ঘণ্টা প্ৰতি ৬০ কিলোমিটাৰ | 60 kilometers/hour
+5 কিলোমিটাৰ 30 মিনিটত | 5 kilometers ÷ 30 minutes
+৮০ৰ ওপৰত ২০% ৰেহাই | 80 − 20% × 80
+২০% ৰেহাই ৮০ | 80 − 20% × 80
+9ৰ পৰা 17লৈ | 5:00 pm − 9:00 am
+দুঘণ্টাত ১০০ কিমি | 100 kilometers ÷ 2 hours
+দুকেজিত ১২০ টকা | 120 INR ÷ 2 kilograms
+২৫ ডিচেম্বৰলৈ কিমান দিন | December 25, 2027 − December 30, 2026 → days

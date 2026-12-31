@@ -1,12 +1,12 @@
 # The Norwegian words, also those of Nynorsk. The header of ../common/words.txt explains the lines.
-silent: rabatten, hva er, hva blir, hva koster, hvor mye er, hvor mye blir, hvor mye, hvor mange, hvor langt er, hvor tungt er, det er, er det, blir det, går det, det går, regn ut, regn om, omregn, omregne, omregnet, gjør om, konverter, konvertere, konvertert, veksle, takk, vennligst, den, det, de, på, for, ca., ca, cirka, kva er, kva blir, kva kostar, kor mykje er, kor mykje blir, kor mykje, kor mange, kor langt er, rekn ut, rekn om, antall, hvor lenge, hvor lang tid
+silent: rabatten, hva er, hva blir, hva koster, hvor mye er, hvor mye blir, hvor mye, hvor mange, hvor langt er, hvor tungt er, det er, er det, blir det, går det, det går, regn ut, regn om, omregn, omregne, omregnet, gjør om, konverter, konvertere, konvertert, veksle, takk, vennligst, den, det, de, på, for, ca., ca, cirka, kva er, kva blir, kva kostar, kor mykje er, kor mykje blir, kor mykje, kor mange, kor langt er, rekn ut, rekn om, antall, hvor lenge, hvor lang tid, er
 # --- words of rules
 per: per, pr., pr, i, om, på, hver, hvert, kvar
 per-after: -
 how-many: hvor mange
 for: for, i, på, under
 for-after: -
-over: på, over, under, mellom, fordelt på
+over: på, under, mellom, fordelt på
 in: i, er det i, er det på, går det i, går det på, er, blir, er lik, er lik med, lik, tilsvarer, omregnet til, uttrykt i, svarar til
 to: til
 into: -

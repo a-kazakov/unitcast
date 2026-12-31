@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ky</string>
+
+    <string name="query">Суроо</string>
+    <string name="query_hint">Которуу же эсептөө</string>
+    <string name="clear">Тазалоо</string>
+    <string name="copy">Көчүрүү</string>
+    <string name="copied">Көчүрүлдү</string>
+    <string name="copy_ways">Көчүрүү жолдору</string>
+    <string name="copy_number">Сан гана</string>
+    <string name="copy_with_units">Бирдиктери менен сан</string>
+    <string name="copy_formatted">Форматталган</string>
+    <string name="copy_precise">Жогорку тактык, цифралар: %1$s</string>
+    <string name="history">Таржымал</string>
+    <string name="no_history">Суроолоруңуз ушул жерде көрүнөт</string>
+    <string name="back">Артка</string>
+    <string name="clear_history">Тазалоо</string>
+    <string name="history_cleared">Таржымал тазаланды</string>
+    <string name="undo">Кайтаруу</string>
+    <string name="use_again">Кайра колдонуу</string>
+    <string name="rates_of">Курстардын күнү\n%1$s</string>
+    <string name="unix_time">Unix убактысы</string>
+
+    <string name="how_it_works">Которууну же эсепти жөнөкөй сөздөр менен жазыңыз.</string>
+    <string name="try_this">Мисалы:</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>6 фут канча см</item>
+        <item>95 °F</item>
+        <item>80 сомдон 20% арзандатуу</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Москва</item>
+    </string-array>
+
+    <string name="unfinished">Суроо аягына чыккан жок</string>
+    <string name="unknown_word">Белгисиз сөз</string>
+    <string name="invalid_number">Сан же күн туура эмес</string>
+    <string name="missing_operator">Бул жерде амал белгиси жок</string>
+    <string name="syntax">Мындай жазуу бул жерге туура келбейт</string>
+    <string name="incompatible_units">Бул бирдиктерди чогуу колдонууга болбойт</string>
+    <string name="too_complex">Суроо өтө узун</string>
+    <string name="undefined">Аныкталбаган</string>
+    <string name="out_of_domain">Бул маани үчүн жыйынтык жок</string>
+    <string name="too_large">Сан өтө чоң</string>
+    <string name="missing_rate">Бул валютанын курсу жок</string>
+
+    <string name="settings">Параметрлер</string>
+    <string name="languages">Тилдер</string>
+    <string name="languages_explained">Суроолор ушул тилдерде түшүнүлөт. Алардын тартиби сөздүн маанисин суроо да, тарыхыңыз да көрсөтпөгөндө гана маанилүү.</string>
+    <string name="add_language">Тил кошуу</string>
+    <string name="search_language">Издөө</string>
+    <string name="no_such_language">Мындай тил жок</string>
+    <string name="remove_language">Өчүрүү: %1$s</string>
+    <string name="move_up">Жогору жылдыруу</string>
+    <string name="move_down">Төмөн жылдыруу</string>
+    <string name="exchange_rates">Валюта курстары</string>
+    <string name="update_rates">Валюта курстарын жаңыртуу</string>
+    <string name="rates_updated">Валюта курстары жаңыртылды</string>
+    <string name="rates_unchanged">Валюта курстары өзгөргөн жок</string>
+    <string name="rates_not_updated">Валюта курстарын жаңыртуу мүмкүн болгон жок</string>
+    <string name="version">Версия</string>
+
+    <string name="about">Колдонмо жөнүндө</string>
+    <string name="source_code">Баштапкы код</string>
+    <string name="privacy_policy">Купуялык саясаты</string>
+    <string name="licences">Лицензиялар</string>
+    <string name="data_and_libraries">Маалыматтар жана китепканалар</string>
+    <string name="places">Шаарлар жана өлкөлөр</string>
+    <string name="names_of_units">Бирдиктердин жана күндөрдүн аталыштары</string>
+    <string name="libraries">Китепканалар</string>
+</resources>

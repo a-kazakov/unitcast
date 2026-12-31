@@ -1,5 +1,5 @@
 # The Albanian words. The header of ../common/words.txt explains the lines.
-silent: sa është, sa eshte, sa janë, sa bën, sa bëjnë, sa bëhen, sa bëhet, sa kushton, sa kushtojnë, sa, kthe, ktheje, konverto, konvertim, konvertimi, shndërro, llogarit, llogaritje, ju lutem, të lutem, i, sa kohë, sa kohe
+silent: sa është, sa eshte, sa janë, sa bën, sa bëjnë, sa bëhen, sa bëhet, sa kushton, sa kushtojnë, sa, kthe, ktheje, konverto, konvertim, konvertimi, shndërro, llogarit, llogaritje, ju lutem, të lutem, i, sa kohë, sa kohe, janë, është, bëjnë
 # --- words of rules
 per: për, në, ne, çdo, për çdo
 per-after: -

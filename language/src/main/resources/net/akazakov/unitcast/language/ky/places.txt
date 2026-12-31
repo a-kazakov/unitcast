@@ -1,0 +1,1192 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Luanda|Луанда
+Ouagadougou|Уагадугу
+Bujumbura|Бужумбура
+Porto-Novo|Порто-Ново
+Gaborone|Габороне
+Kinshasa|Киншаса
+Lubumbashi|Лубумбаши|Лубумбаши шаары
+Bangui|Баги
+Brazzaville|Браззавилл
+Abidjan|Абиджан|Абиджан шаары
+Douala|Дуала
+Djibouti|Жибути|Джибути|Жибути шаары
+Algiers|Алжир|Алжир шаары
+Cairo|Каир|Египет
+Laayoune|Laayoune|Эл Айун
+Addis Ababa|Аддис-Абеба
+Libreville|Либревилл|Либревил
+Accra|Аккра
+Banjul|Банжул
+Conakry|Конакри
+Malabo|Малабо
+Bissau, Guinea-Bissau|Бисау
+Nairobi|Найроби|Кения
+Monrovia|Монровиа|Монровия
+Maseru|Масеру
+Tripoli, Libya|Триполи
+Casablanca|Касабланка
+Bamako|Бамако
+Nouakchott|Нуакшот
+Blantyre|Блантайр
+Maputo|Мапуто|Мапуту
+Windhoek|Уиндхук|Виндхук
+Niamey|Нйаме|Ниамей
+Lagos, Nigeria|Лагос|Лагос шаары
+Kigali|Кигали
+Khartoum|Картум
+Freetown|Фритаун
+Dakar|Дакар
+Mogadishu|Могадишу|Могадишо
+Juba|Жуба
+São Tomé|Сао Томе|Сан-Томе
+Mbabane|Мбабане
+N'Djamena|Нжамена
+Lomé|Ломе
+Tunis|Тунис|Тунис шаары
+Dar es Salaam|Дар эс Салаам|Дар-эс-Салам шаары
+Kampala|Кампала
+Johannesburg|Йоханнесбург|Түштүк-Африка Республикасы
+Lusaka|Лусака
+Harare|Хараре
+Antigua|Антигуа
+Anguilla|Ангуила|Ангилья
+San Juan, Puerto Rico|Сан Хуан
+Ushuaia|Ушуайа
+La Rioja|Ла-Риоха
+San Luis, Argentina|Сан Луи
+Salta|Салта
+San Miguel de Tucumán|San Miguel de Tucuman|Тукуман
+Mendoza|Мендоза
+Catamarca|Катамарка
+Córdoba, Argentina|Кордова
+Buenos Aires|Буэнос-Айрес|Аргентина
+Aruba|Аруба
+Barbados|Барбадос
+Saint Barthelemy|Сент-Бартелеми|Сент Бартелеми
+La Paz, Bolivia|Ла Пас|Ла-Пас шаары
+Kralendijk|Кралендейк
+Rio Branco|Рио Бранко|Рио-Бранку
+Porto Velho|Порто Велио|Порту-Велью
+Boa Vista|Боа Виста|Боа-Виста
+Manaus|Манаус
+Cuiabá|Куйаба|Куяба
+Santarém, Brazil|Сантарем
+Campo Grande, Mato Grosso do Sul|Кампо Гранде|Кампу-Гранде
+Belém|Белем|Белен
+Araguaína|Арагуаина
+Sao Paulo|Сао Пауло|Сан-Паулу
+Bahia|Байиа
+Fortaleza|Форталеза
+Maceió|Масейо|Мацейо
+Recife|Ресифи
+Nassau|Нассау
+Belize|Белиз
+Whitehorse|Уайтхорс
+Vancouver, British Columbia|Ванкувер
+Edmonton|Эдмонтон
+Regina|Регина|Реджайна
+Winnipeg|Уиннипег|Виннипег
+Toronto|Торонто
+Iqaluit|Икалуит
+Halifax, Nova Scotia|Галифакс
+St. John's, Canada|Сент Жонс|Сент-Джонс
+Punta Arenas|Пунта-Аренас
+Santiago|Сантиаго|Чили
+Bogota|Богота|Колумбия
+Costa Rica|Коста-Рика
+Havana|Гавана
+Curacao|Кюрасао
+Dominica|Доминика
+Santo Domingo|Санто Доминго
+Guayaquil|Гуайакил
+Grenada|Гренада
+Cayenne|Кайен|Кайенна
+Guadeloupe|Гваделупе|Гваделупа
+Guatemala|Гватемала
+Guyana|Гуйана|Гайана
+Tegucigalpa|Тегусигальпа
+Port-au-Prince|Порт-о-Пренс
+Jamaica|Ямайка
+Saint Lucia|Санта Лючия|Сент-Люсия
+Marigot|Мариго
+Martinique|Мартиник|Мартиника
+Montserrat|Монсерат|Монтсеррат
+Tijuana|Тихуана
+Hermosillo|Эрмосилло|Гермосильо
+Ciudad Juárez|Сьюдад-Хуарес
+Mazatlán|Мазатлан
+Chihuahua|Чихуахуа|Чиуауа
+Monterrey|Монтерей|Монтеррей
+Mexico City|Мехико шаары|Мексика
+Heroica Matamoros|Heroica Matamoros|Матаморос
+Mérida, Mexico|Мерида
+Cancún|Канкун
+Managua|Манагуа
+Panama|Панама
+Lima|Лима|Перу
+Puerto Rico|Пуэрто-Рико
+Asunción|Асунсион
+Paramaribo|Парамарибо
+El Salvador|Эл Салвадор|Эль-Сальвадор
+Port of Spain|Порт оф Спейн|Порт-Оф-Спейн
+Anchorage|Анкориж
+Juneau|Жуно
+Los Angeles|Лос-Анжелес|Лос-Анжелес шаары
+Boise|Бойсе
+Phoenix|Феникс|Финикс
+Denver|Денвер
+Chicago|Чикаго
+Indianapolis|Индианаполис
+Louisville|Луизвилл
+Detroit|Детройт
+New York|Нью-Йорк
+Montevideo|Монтевидео
+Caracas|Каракас
+Dubai|Дубай|Бириккен Араб Эмираттары
+Kabul|Кабул
+Yerevan|Ереван
+Baku|Баку
+Dhaka|Дакка|Бангладеш
+Bahrain|Бахрейн
+Bandar Seri Begawan|Бандар-Сери-Бегаван|Бруней
+Thimphu|Тимпу|Тхимпху
+Ürümqi|Үрүмчү
+Shanghai|Шанхай
+Nicosia|Никосия|Лефкоша
+Tbilisi|Тбилиси
+Hong Kong|Гонконг
+Jakarta|Жакарта|Индонезия
+Pontianak|Понтианак
+Makassar|Макассар
+Jayapura|Жайапура
+Jerusalem|Иерусалим|Кудус|Израиль
+Kolkata|Калькутта
+Baghdad|Багдад
+Tehran|Тегеран
+Amman|Амман
+Tokyo|Токио|Жапония
+Bishkek|Бишкек
+Phnom Penh|Пномпень
+Pyongyang|Пхеньян
+Seoul|Сеул|Түштүк Корея
+Kuwait|Кувейт
+Aktau|Актау
+Oral|Орал
+Atyrau|Атырау|Атыроо
+Aktobe|Aktobe|Актобе
+Kostanay|Костанай
+Qyzylorda|Кызылорда
+Almaty|Алматы
+Vientiane|Виентиан|Вьентьян
+Beirut|Бейрут
+Colombo, Sri Lanka|Коломбо
+Yangon|Рангун
+Ulaanbaatar|Улан-Батор|Монголия
+Macau|Макау
+Kuala Lumpur|Куала Лумпур|Малайзия
+Kuching|Кучиң|Кучинг
+Muscat|Мускат|Маскат
+Manila|Манила|Филиппин
+Karachi|Карачи|Пакистан
+Gaza|Газа
+Hebron|Хеброн
+Qatar|Катар
+Yekaterinburg|Екатеринбург
+Omsk|Омск
+Novosibirsk|Новосибирск
+Barnaul|Барнаул
+Tomsk|Томск|Томськ
+Novokuznetsk|Новокузнецк
+Krasnoyarsk|Красноярск|Краснодор
+Irkutsk|Иркутск
+Chita, Russia|Чита
+Yakutsk|Якутск
+Vladivostok|Владивосток
+Magadan|Магадан
+Kamchatka|Камчатка
+Anadyr|Анадыр
+Riyadh|Рийад|Эр-Рияд|Сауд Арабиясы
+Singapore|Сингапур
+Damascus|Дамаск
+Bangkok|Бангкок|Тайланд
+Dushanbe|Душанбе
+Dili|Дили
+Ashgabat|Ашхабад
+Taipei|Тайпей|Тайвань
+Samarkand|Самарканд|Самаркан
+Tashkent|Ташкент|Ташкен|Өзбекстан
+Ho Chi Minh City|Ho Chi Minh City|Хо Ши Мин
+Aden|Аден|Аден шаары
+Bermuda|Бермуда|Бермуд аралдары
+Cabo Verde|Cabo Verde|Капе Верде|Кабо-Верде
+Stanley, Falkland Islands|Стэнли
+Reykjavik|Рейкьявик
+Azores|Азор
+Madeira|Мадейра
+Saint Helena|Сент Елена
+Perth|Перт
+Darwin|Дарвин
+Adelaide|Аделаида
+Melbourne|Мельбурн
+Hobart|Хобарт
+Sydney|Сидней
+Brisbane|Брисбен
+Andorra|Андорра
+Tirana|Tirana|Тирана
+Vienna|Вена|Австрия
+Mariehamn|Мариехамн
+Sarajevo|Сараево
+Brussels|Брюссель|Бельгия
+Sofia|София
+Minsk|Минск
+Zurich|Цюрих|Швейцария
+Prague|Прага|Чехия
+Berlin|Берлин|Германия
+Copenhagen|Копенгаген|Дания
+Tallinn|Таллин
+Madrid|Мадрид|Испания
+Helsinki|Хельсинки|Финляндия
+Paris|Париж|Франция
+London, United Kingdom|Лондон
+Guernsey|Гернси
+Gibraltar|Гибралтар
+Athens, Greece|Афины
+Zagreb|Загреб
+Budapest|Будапешт|Венгрия
+Dublin, Ireland|Дублин
+Isle of Man|Мэн аралы
+Rome|Рим|Италия
+Jersey|Жерси
+Vaduz|Фадуц
+Vilnius|Вильнюс
+Luxembourg|Люксембург
+Riga|Рига
+Monaco|Монако
+Chisinau|Кишинев
+Podgorica|Подгорица
+Skopje|Скопйе
+Malta|Мальта
+Amsterdam|Амстердам|Нидерланд
+Oslo|Осло|Норвегия
+Warsaw|Варшава|Польша
+Lisbon|Лиссабон|Португалия
+Bucharest|Бухарест|Румыния
+Belgrade|Белград
+Kaliningrad|Калининград
+Moscow|Москва|Россия
+Volgograd|Волгоград
+Saratov|Саратов
+Astrakhan|Астрахань
+Ulyanovsk|Ульяновск
+Kirov, Kirov Oblast|Киров
+Samara, Russia|Самара
+Stockholm|Стокгольм|Швеция
+Ljubljana|Любляна
+Bratislava|Братислава
+San Marino|Сан Марино|Сан-Марино
+Istanbul|Стамбул|Ыстанбул
+Kyiv|Киев|Украина
+Simferopol|Симферополь|Ак-Мечит
+Vatican|Ватикан
+Antananarivo|Антананариво|Антананариву
+Mauritius|Маврикий
+Maldives|Мальдив аралдары|Мальдив
+Reunion|Реюнион|Реюньон
+Mayotte|Майотт|Майотта
+Honolulu|Гонолулу
+Pago Pago|Паго Паго
+Rarotonga|Раготонга
+Galapagos|Галапагос
+Fiji|Фижи|Фиджи
+Guam|Гуам
+Tarawa|Тарава
+Majuro|Мажуро
+Saipan|Сайпан
+Noumea|Нумеа
+Norfolk, Virginia|Норфолк
+Nauru|Науру
+Niue|Ниуэ
+Auckland|Оклэнд|Окленд
+Tahiti|Таити
+Port Moresby|Порт Моэрсби|Папуа-Жаңы Гвинея
+Pitcairn|Питкэрн|Питкэрн аралдары
+Palau|Палау
+Funafuti|Фунафути
+Apia|Апиа
+Afghanistan|Афганистан
+Albania|Албания
+Armenia|Армения
+Angola|Ангола
+American Samoa|Америкалык Самоа
+Canberra|Канберра|Австралия
+Aland Islands|Аланд аралдары
+Azerbaijan|Азербайжан
+Burkina Faso|Буркина-Фасо
+Bulgaria|Болгария
+Burundi|Бурунди
+Benin|Бенин
+Bolivia|Боливия
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Кариб Нидерланддары
+Brasilia|Бразилия шаары|Бразилия
+Bahamas|Багама аралдары
+Bhutan|Бутан
+Botswana|Ботсвана
+Belarus|Беларусь
+Ottawa|Ottawa|Канада
+Central African Republic|Борбордук Африка Республикасы
+Ivory Coast|Ivory Coast|Кот-д’Ивуар
+Cook Islands|Кук аралдары
+Cameroon|Камерун
+Beijing|Beijing|Кытай
+Cuba|Куба
+Christmas Island|Рождество аралы
+Cyprus|Кипр
+Dominican Republic|Доминика Республикасы
+Algeria|Алжир
+Quito|Кито|Эквадор
+Estonia|Эстония
+Western Sahara|Батыш Сахара
+Eritrea|Эритрея
+Ethiopia|Эфиопия
+Falkland Islands|Фолкленд аралдары
+Palikir|Palikir|Микронезия
+Faroe Islands|Фарер аралдары
+Gabon|Габон
+London|London|Улуу Британия|УБ
+Tbilisi, Georgia|Тбилиси|Грузия
+French Guiana|Франция Гвианасы
+Ghana|Гана
+Greenland|Гренландия
+Gambia|Гамбия
+Guinea|Гвинея
+Equatorial Guinea|Экватордук Гвинея
+Athens|Athens|Греция
+Guinea-Bissau|Гвинея-Бисау
+Honduras|Гондурас
+Croatia|Хорватия
+Haiti|Гаити
+Canary Islands|Канар аралдары
+Dublin|Dublin|Ирландия
+India|Индия
+Iraq|Ирак
+Iran|Иран
+Iceland|Исландия
+Jordan|Иордания
+Kyrgyzstan|Кыргызстан
+Cambodia|Камбоджа
+Kiribati|Кирибати
+Comoros|Коморос
+North Korea|Түндүк Корея
+Cayman Islands|Кайман аралдары
+Kazakhstan|Казакстан
+Laos|Лаос
+Lebanon|Ливан
+Liechtenstein|Лихтенштейн
+Sri Lanka|Шри-Ланка
+Liberia|Либерия
+Lesotho|Лесото
+Lithuania|Литва
+Latvia|Латвия
+Libya|Ливия
+Morocco|Марокко
+Moldova|Молдова
+Montenegro|Черногория
+Saint Martin|Сент-Мартин
+Madagascar|Мадагаскар
+Marshall Islands|Маршалл аралдары
+North Macedonia|Түндүк Македония
+Mali|Мали
+Nay Pyi Taw|Nay Pyi Taw|Мьянма (Бирма)
+Macao|Макао
+Northern Mariana Islands|Түндүк Мариана аралдары
+Mauritania|Мавритания
+Malawi|Малави
+Mozambique|Мозамбик
+Namibia|Намибия
+New Caledonia|Жаңы Каледония
+Niger|Нигер
+Norfolk Island|Норфолк аралы
+Lagos|Lagos|Нигерия
+Nicaragua|Никарагуа
+Kathmandu|Катманду|Непал
+Wellington|Wellington|Жаңы Зеландия
+Oman|Оман
+French Polynesia|Полинезия (франциялык)
+Palestinian Territory|Palestinian Territory|Палестина аймактары|Палестина
+Paraguay|Парагвай
+Serbia|Сербия
+Rwanda|Руанда
+Solomon Islands|Соломон аралдары
+Seychelles|Сейшел аралдары
+Sudan|Судан
+Slovenia|Словения
+Slovakia|Словакия
+Sierra Leone|Сьерра-Леоне
+Senegal|Сенегал
+Somalia|Сомали
+Suriname|Суринам
+South Sudan|Түштүк Судан
+Sint Maarten|Синт-Мартен
+Syria|Сирия
+Eswatini|Свазиленд
+Chad|Чад
+Togo|Того
+Tajikistan|Тажикстан
+Timor Leste|Тимор-Лесте
+Turkmenistan|Түркмөнстан
+Tunisia|Тунис
+Tonga|Тонга
+Turkey|Turkey|Түркия
+Tuvalu|Тувалу
+Tanzania|Танзания
+Uganda|Уганда
+Washington D.C.|Washington D.C.|Кошмо Штаттар|АКШ
+Uruguay|Уругвай
+Vatican City|Ватикан
+Venezuela|Венесуэла
+British Virgin Islands|Виргин аралдары (Британия)
+U.S. Virgin Islands|Виргин аралдары (АКШ)
+Ho Chi Minh|Ho Chi Minh|Вьетнам
+Vanuatu|Вануату
+Samoa|Самоа
+Kosovo|Косово
+Yemen|Йемен
+Zambia|Замбия
+Zimbabwe|Зимбабве
+Chongqing|Чунцин
+Chengdu|Чэнду
+Guangzhou|Гуанчжоу
+Tianjin|Тяньцзинь
+Wuhan|Ухань
+Lahore|Лахор
+Xi'an|Сиань
+Hangzhou|Ханчжоу
+Harbin|Харбин
+Hefei|Хэфэй
+Nanjing|Нанкин
+Shenyang|Шэньян
+Jinan|Цзинань
+Rio de Janeiro|Рио-де-Жанейро
+Zhengzhou|Чжэнчжоу
+Ahmedabad|Ахмадабад шаары
+Nanning|Наньнин
+Kunming|Куньмин шаары
+Shijiazhuang|Шицзячжуан
+Changchun|Чанчунь
+St. Petersburg, Russia|Санкт-Петербург
+Taiyuan|Тайюань
+Alexandria|Александрия
+Kano|Кано
+Cape Town|Кейптаун
+Peshawar|Пешавар
+Jeddah|Жидда
+Guiyang|Гуйян
+Lanzhou|Ланьчжоу шаары
+Fuzhou|Фучжоу
+Chittagong|Чаттограм
+Ibadan|Ибадан шаары
+Ankara|Анкара
+Hohhot|Хух-Хото
+Anshan|Аньшань
+Busan|Пусан
+Pune|Пуна
+Bursa|Бурса
+Changsha|Чанша
+Jaipur|Жайпур
+Incheon|Инчхон
+Haikou|Хайкоу
+İzmir|Измір
+Yinchuan|Иньчуань
+Baotou|Баотоу шаары
+Kaohsiung City|Каосюн
+Belo Horizonte|Белу-Оризонти
+Salvador|Сальвадор
+Abuja|Абужа
+Gazipur|Газипур
+Haiphong|Хайфон
+Kumasi|Кумаси шаары
+Lucknow|Лакхнау шаары
+Xining|Синин
+Nagpur|Нагпур
+Cali|Cali|Кали
+Daegu|Тэгу
+Nanchang|Наньчан
+Mashhad|Мешхед
+Gaziantep|Газиантеп
+Port Harcourt|Порт-Харкорт
+Pretoria|Претория
+Mbuji-Mayi|Мбужи-Майи
+Aleppo|Алеппо
+Medellín|Медельín
+Hamburg|Гамбург
+Curitiba|Куритиба
+Jilin City|Гирин
+Kaduna|Кадуна
+Omdurman|Омдурман
+Davao City|Давао
+Diyarbakır|Диярбакыр
+Vadodara|Вадодара
+Adana|Адана
+Abu Dhabi|Abu Dhabi|Абу-Даби
+Sharjah city|Шарджа
+Bhopal|Бхопал
+Benin City|Бенин-Сити
+Maracaibo|Маракайбо
+Puebla|Puebla|Пуэбла
+Barcelona, Spain|Барселона
+Patna|Патна
+Mosul|Мосел
+Rabat|Рабат
+Kisangani|Кисангани
+Santiago de Querétaro|Santiago de Querétaro|Керетаро
+Mecca|Мекке
+Philadelphia|Филадельфия
+Quetta|Кветта
+Isfahan|Исфахан
+Kawasaki|Kawasaki|Кавасаки
+Goiânia|Гойас
+Cần Thơ|Кан Тхо
+Munich|Мюнхен
+Khulna|Кхелна
+Porto Alegre|Порту-Алегри
+Nashik|Нашик
+Madurai|Мадурай
+Kayseri|Кайсери
+Karaj|Кереж
+Daejeon|Тэджон
+Tabriz|Тебриз
+Gwangju|Кванже
+Luoyang|Лоян шаары
+Guadalajara, Mexico|Гвадалахара
+Huế|Хюэ
+Antalya|Анталья
+Dallas|Даллас шаары
+Madinah|Madinah|Медина
+Yaoundé|Яунде
+Da Nang|Данан
+Biên Hòa|Бен Хоа
+Kananga|Канага
+Nizhny Novgorod|Нижний Новгород
+Dammam|Даммам
+Kazan|Казан
+Barquisimeto|Баркизимето
+Suwon|Suwon|Сувон
+Callao|Кальяо
+Karbala|Кербела
+Mandalay|Мандалай
+Barranquilla|Барранкилья
+Chelyabinsk|Челябинск
+Santiago de los Caballeros|Сантьяго-де-лос-Кабальерос
+Shymkent|Чымкен
+Matola|Матола
+Arequipa|Арекипа
+Fes|Фес
+Amritsar|Амритсар
+Rostov-on-Don|Ростов-на-Дону
+Ufa|Үпү
+Lilongwe|Лилонгве
+Maiduguri|Майдугури
+Mwanza|Мванза
+Ulsan|Ульсан
+Ilorin|Илорин
+Trujillo, Peru|Трухилло
+Visakhapatnam|Вишакхапатнам
+Sokoto|Сокото
+Jos|Джос
+Tangier|Тангер
+Mexicali|Мексикали
+Pointe-Noire|Пуэнт-Нуар
+Rangpur|Rangpur|Рангпур
+Changwon|Чхангвон
+Jacksonville, Florida|Жэксонвилл
+Marrakesh|Марракеш
+Lviv|Львов
+Perm|Пермь
+Austin|Остин
+Rosario, Argentina|Росарио
+Eskişehir|Эскишехир
+São Luís|Сан-Луис
+Cartagena, Colombia|Картахена
+Columbus, Ohio|Колумбус
+Odesa|Одесса
+Bobo-Dioulasso|Бобо-Диуласо шаары
+Donetsk, Ukraine|Донецк
+Qom|Кум шаары
+Krasnodar|Краснодар
+Natal|Натал
+Teresina|Терезина
+Lhasa|Лхаса шаары
+Johor Bahru|Джохор-Бару
+Thanh Hóa|Тхань Хоа
+Cochabamba|Кочабамба
+Ahvaz|Ахваз шаары
+Pietermaritzburg|Пиетермарицбург
+Valencia, Spain|Валенсия
+João Pessoa|Жуан-Пессоа
+Krakow|Краков
+Culiacán|Кульякан
+Oran|Оран
+Vinh|Винь
+Cúcuta|Кукутá
+Homs|Химс
+Tyumen|Түмень
+Erzurum|Эрзурум
+Dodoma|Додома
+Ipoh|Ипох
+Andijon|Andijon|Андижан
+Morelia|Морелия
+Abeokuta|Абеокута
+San Luis Potosí|San Luis Potosí|Сан-Луис-Потосі
+Aguascalientes|Агуаскалиентес
+Namangan|Наманган
+Zanzibar|Занзибар
+Saltillo|Сальтильо
+Latakia|Латакия шаары
+Agadir|Агадыр
+Nashville|Нэшвилл
+Beira|Бейра
+Oklahoma City|Оклахома-Сити
+Wroclaw|Вроцлав
+Tabuk, Saudi Arabia|Табук
+Bulawayo|Булавайо
+Aracaju|Арасажу
+Boston|Бостон
+Izhevsk|Ижевск
+Maturín|Матурин
+Las Vegas|Лас-Вегас
+Lodz|Лодзь
+Jeonju|Чончжу
+Memphis|Мемфис
+Piura|Пиура
+Glasgow|Глазго
+Düsseldorf|Дүсселдорф
+Khabarovsk|Хабаровск
+Arusha|Аруша
+Stuttgart|Штутгарт
+Chiclayo|Чиклайо
+Gothenburg|Gothenburg|Гётеборг
+Tuxtla|Tuxtla|Тустла
+Kryvyy Rih|Kryvyy Rih|Кривой Рог
+Pokhara|Похара
+Makhachkala|Махачкала
+Huambo|Уамбо
+Mar del Plata|Мар дель Плата
+Baltimore|Балтимор шаары
+Bucaramanga|Букараманга
+Nha Trang|Нячанг
+Herat|Герат
+Dresden|Дрезден
+Orenburg|Орунбор
+Asmara|Асмара
+Kemerovo|Кемерово
+Bloemfontein|Блумфонтейн
+Santiago de Cuba|Сантьяго-де-Куба
+Bremen|Бремен
+Oujda|Ужда
+Ryazan|Рязань
+Poznan|Познань
+Raqqa|Раққа
+Québec|Квебек
+Antwerp|Антверпен
+Van|Ван
+Sacramento|Сакраменто
+Penza|Пенза
+Kandahar|Кандагар
+Hanover|Ганновер
+Macapá|Макапá
+Atlanta|Атланта
+Lipetsk|Липецк шаары
+Florianópolis|Флорианополис
+Kashgar|Кашкар
+Leipzig|Лейпциг
+Homyel|Гомель
+Cheboksary|Чебоксары
+Port Sudan|Порт-Судан
+Toluca|Толука
+Gdansk|Гданськ
+Miami|Майами
+Tula|Тула
+Raleigh|Роли
+Kansas City, Missouri|Канзас-Сити
+Kenitra|Кенитра
+Maracay|Маракай
+Hamah|Hamah|Хама
+Rạch Giá|Рач Жа
+Tartus|Тартус
+Huancayo|Уанкайо
+Batman|Батман
+Sanliurfa|Шанлыурфа
+Kursk|Курськ
+Elazığ|Элазыг
+Mawlamyine|Моламьин
+Manizales|Манисалес
+Cusco|Куско
+Bryansk|Брянськ
+Matadi|Матади
+Al-Hasakah|Хасака
+Luxor|Луксор шаары
+Tver|Тверь
+Christchurch|Крайстчёрч
+Alor Setar|Alor Setar|Алор-Сетар
+Ciudad Bolívar, Venezuela|Сьюдад-Боливар
+Minneapolis|Миннеаполис
+Ivanovo|Иваново шаары
+Cumaná|Кумана
+Brno|Брно
+Kassala|Кассала
+Antofagasta|Антофагаста
+Antakya|Антакия
+Luhansk|Луганск
+Barinas|Барина
+Szczecin|Щецин
+Samsun|Самсун
+Kahramanmaraş|Кахраманмараш
+Wellington, New Zealand|Веллингтон
+Iași|Яссы
+Iquitos|Икитос
+Utrecht|Утрехт
+Seremban|Серембан
+Uşak|Уша
+Florence, Italy|Флоренция
+Gedaref|Эль-Кадариф
+Hrodna|Гродно
+New Orleans|Жаңы орлеан
+Malmö|Мальмё
+Ulan-Ude|Улан-Удэ
+Vitebsk|Витебск
+Taraz|Тараз
+Tete|Тете
+Villahermosa|Вильяэрмоса
+Mogilev|Могилев
+Quelimane|Келимане
+Brest, Belarus|Брест
+Belgorod|Белгород шаары
+Toamasina|Тоамасина
+Doha|Доха
+Annaba|Аннаба
+Nice|Ницца
+Kaluga|Калуга
+Cuernavaca|Куэрнавака
+Lublin|Люблин шаары
+Orlando|Орландо
+Tepic|Тепик
+Nukus|Нукус
+Ciudad Victoria|Сьюдад-Виктория
+Blida|Блида
+Ganja|Ганжа
+Bydgoszcz|Быдгощ
+Smolensk|Смоленск
+Plovdiv|Пловдив
+Pavlodar|Павлодар
+Aksaray|Аксарай
+Chongjin|Чхонджин
+Pucallpa|Пукалпа
+Osh|Ош
+Saransk|Саранск
+Varna|Варна
+Constanţa|Констанца
+Denizli|Денизли
+Vitória|Виториа
+Kurgan|Курган
+Vladikavkaz|Владикавказ
+Pittsburgh|Питсбург
+Oryol|Орёл
+Graz|Грац
+Saint Paul, Minnesota|Сент-Пол
+Ciudad del Este|Сьюдад-дель-Эсте
+Fergana|Фергона
+Bahía Blanca|Баїя-Бланка
+Grozny|Грозный
+Białystok|Białystok|Беластоқ
+Murmansk|Мурманск
+Lincoln, Nebraska|Линкольн
+Bergen, Norway|Берген
+Tambov|Тамбов
+Vigo|Виго шаары
+Semey|Семей
+Adıyaman|Адыяман
+San Cristóbal, Venezuela|Сан-Кристобаль
+Batna|Batna|Батна
+Kaunas|Каунас
+Machala|Мачала
+Wiesbaden|Висбаден
+Adapazarı|Адапазары
+Cluj-Napoca|Клуж-Напока
+Tacna|Такна
+Chuncheon|Чхунчхон
+Valparaíso, Chile|Вальпараисо
+Ica|Ика
+Ostrava|Острава
+Sfax|Сфакс
+Madison, Wisconsin|Мадисон
+Bukhara|Букар
+Wollongong|Вуллонгонг
+Poltava|Полтава
+Petrozavodsk|Петрозаводск
+Qarshi|Каршы
+Kostroma|Кострома
+Yamoussoukro|Ямусукро
+Baguio|Baguio|Багио
+Polokwane|Полокване
+Deir ez-Zor|Дейр-эз-Зор
+Cherkasy|Черкассы
+Çorum|Чорум
+Bordeaux|Бордо
+Gent|Gent|Гент
+Chernivtsi|Черновцы
+Riobamba|Риобамба
+Sivas|Сивас
+Quilmes|Килмес
+Mahajanga|Махаджанга
+Gdynia|Гдыня
+Pachuca de Soto|Pachuca de Soto|Пачука-де-Сото
+Sumy|Сумы
+Oaxaca|Oaxaca|Оахака
+Braşov|Брашов
+Porto|Порту
+Kiel|Киль
+Sétif|Сетиф
+Afyonkarahisar|Афьонқарахисар
+Timişoara|Тимишоара
+Coro|Коро шаары
+Puerto Montt|Puerto Montt|Пуэрто-Монт
+Syktyvkar|Сыктывкар
+Groningen|Гронинген
+Magdeburg|Магдебург
+Trabzon|Трабзон
+Arica|Арика
+Klang|Келанг
+Lille|Лилль
+Balıkesir|Балыкесір
+Temuco|Темуко
+Sylhet|Силхет
+Georgetown, Guyana|Жоржтаун
+Craiova|Крайова
+Kigoma|Кигома
+Neuquén|Neuquen
+Turkmenabat|Түркменабат
+Baton Rouge|Батон-Руж
+Richmond, Virginia|Ричмонд
+Blagoveshchensk, Amur Oblast|Благовещенск шаары
+Košice|Кошице
+Concepción, Chile|Консепсьон
+Mainz|Майнц
+Velikiy Novgorod|Velikiy Novgorod|Великий Новгород
+Sousse|Сус
+Banja Luka|Баня-Лука
+Erfurt|Эрфурт
+Galaţi|Галац
+Salt Lake City|Солт-Лейк-Сити
+Linz|Линц
+Des Moines, Iowa|Де-Мойн
+Târgu Mureş|Тыргу-Муреш
+Rancagua|Ранкагуа
+Abha|Абха
+Burgas|Бургас
+Pskov|Псков
+Beni Mellal|Бени-Миллаль
+Sidi Bel Abbes|Сиди-Бель-Аббес
+Latacunga|Латакунга
+Las Tunas|Лас-Тунас
+Bandundu Province|Бандунду облусу
+Little Rock|Литл-Рок
+Al Khums|Әл-Хумс
+Geneva|Женева
+Tallahassee|Таллахасси
+Cajamarca|Кахамарка
+Daşoguz|Дасогуз
+Petropavl|Петропавл
+Iquique|Икике
+Yuzhno-Sakhalinsk|Түндүк-Сахалинск
+Rzeszów|Жешув
+Talca|Талька
+Huánuco|Уануко
+Durrës|Дуррес
+La Plata, Argentina|Ла-Плата шаары
+Montgomery, Alabama|Монтгомери
+Braga|Брага
+Kielce|Келце
+Providence|Провиденс
+Pilsen|Пильзень
+Kırıkkale|Кырыккале
+Cienfuegos|Сьенфуэгос
+Le Havre|Гавр
+Potsdam|Потсдам
+Bolu|Болу
+Abakan|Абакан шаары
+Oradea|Оради
+Saarbrücken|Саарбрюккен
+Petropavlovsk-Kamchatskiy|Петропавловск-Камчатский
+Odense|Оденсе
+Ploieşti|Плоешти
+Edirne|Эдирне
+Jizzax|Jizzax|Жызак
+Basel|Базель
+Uppsala|Упсала
+Karaman|Караман
+Tlemcen|Тлемсен
+Isparta|Испарта
+Klaipėda|Клайпеда
+Prizren|Призрен
+Jaffna|Яффна
+Chetumal|Четумаль
+Mary|Мары шаары
+Linköping|Линчёпинг
+Béchar|Бешар
+Zenica|Зеница
+Sidon|Сидон
+Aydın|Айдын
+Haarlem|Харлем
+Arnhem|Арнем
+Kunduz|Кундуз
+Tarija|Тариха
+George Town, Malaysia|Джорджтаун
+Salzburg|Зальцбург
+Río Cuarto|Рио-Куарто
+Tiraspol|Тирасполь
+Örebro|Эребру
+Port Louis|Порт-Луи
+Brăila|Браила
+La Serena|Ла-Серена
+Xai-Xai|Хай-Хай
+Limassol|Лимасол шаары
+Jackson, Mississippi|Жэксон
+Souk Ahras|Сук-Ахрас
+Stavanger|Ставангер
+Erzincan|Эрзинжан
+Kırşehir|Кырышехир
+Kokshetau|Көкчө-Тоо
+Agadez|Агадес
+Cagliari|Кальяри
+Kerch|Керчь
+Manama|Манама
+Navoiy|Набайы
+Çanakkale|Чанаккале
+Aalborg|Алборг
+Ghardaïa|Гардая
+Tuzla|Түзла
+Kimberley|Кимберли
+Maykop|Майкоп
+Tobruk|Тобрук
+Piteşti|Питешти
+Potosí|Потосі
+Coimbra|Коимбра
+Ayacucho, Peru|Аякучо
+Siem Reap|Сиемреап
+Lausanne|Лозанна
+Kairouan|Кайруан
+Bizerte|Бизерта
+Praia|Прая
+Bhisho|Бишо
+Sibiu|Сибиу
+Valdivia|Валдивия
+Dunedin, New Zealand|Данидин
+Innsbruck|Инсбрук
+Surat Thani|Сурат-Тани
+Ajdabiya|Аждабия
+Lào Cai|Лаокай
+Udon Thani|Удон-Тхані
+New Haven, Connecticut|Нью Хэвен
+Umeå|Умео
+Zwolle|Зволле
+Tokat|Tokat|Тоқат
+Copiapó|Копиапо
+Zacatecas|Zacatecas|Сакатекас
+Idlib|Идлиб
+Puno|Пуно
+Västerås|Вестерос
+Opole|Ополье
+Wau|Вау
+Chiang Mai|Чіанг-Май
+Topeka|Топика
+Puerto Ayacucho|Пуэрто-Аякучо
+Giresun|Гиресун
+Kastamonu|Қастамону
+Karabük|Карабүк
+Willemstad|Виллемстад
+Ağrı|Агры
+Leeuwarden|Леуварден
+Manas|Jalal-Abad
+Cherkessk|Черкесськ
+Maastricht|Маастрихт
+Tekirdağ|Тегіздаг
+Bern|Bern|Берн
+Stara Zagora|Стара Загора
+Ruse|Ruse|Русе
+Hartford|Харфорд
+Berkeley|Беркли_
+Guelma|Гельма
+Rize|Різе
+Battambang|Баттамбанг
+Fujairah|Фужайра
+Huaraz|Уарас
+Brugge|Brugge|Брюгге
+Zielona Góra|Зелона Гура
+Setúbal|Сетубал
+Independence, Missouri|Индэпенденс
+Kristiansand|Кристиансанн
+Kyzyl|Кызыл шаары
+Taldykorgan|Талды-Коргон
+Orléans, France|Орлеан
+Rouen|Руан
+Westminster, Colorado|Вестминстер
+Arvada|Арвада
+Vlorë|Влёра
+Amasya|Амасия
+Balkh|Балх
+Gyumri|Гюмрі
+Gorzów Wielkopolski|Гожув-Великопольский
+Springfield, Missouri|Спрингфилд
+Jönköping|Йёнчёпинг
+Lansing, Michigan|Лансинг
+Satu Mare|Сату-Маре
+Kandy|Канди
+Kilis|Килис
+Namur|Намюр
+Lowell|Лауэлл
+Gresham|Грэсхам
+Bender|Bender|Бендеры
+Mbombela|Мбомбела
+Gabès|Габес
+Trincomalee|Тринкомали
+Elista|Элиста
+Sirte|Сирт
+Drammen|Драммен
+Funchal|Фуншал
+Mostar|Мостар
+Buzău|Бузау
+Francistown|Францистаун
+Bendigo|Бендиго
+Liberec|Либерец
+Zonguldak|Зонғылдак
+Iğdır|Игдыр
+Khanty-Mansiysk|Ханты-Мансийск
+Albany, New York|Олбани
+Klagenfurt am Wörthersee|Klagenfurt am Wörthersee|Клагенфурт-ам-Вёртерзее
+Moroni|Морони
+Oranjestad|Ораньестад
+Roseau|Розо
+Basseterre|Бастер
+Basse-Terre|Бас-тер
+Valletta|Валлетта
+The Valley|Валли
+Pacific|Лос-Анжелес
+Mountain|Денвер
+US Central|Чикаго
+Eastern|Нью-Йорк
+Ceuta|Сеута
+Rio Gallegos|Рио Галлегос
+Jujuy|Жужуй
+Eirunepe|Эйрунепе
+Noronha|Норониа
+Dawson|Доусон
+Inuvik|Инувик
+Fort Nelson|Форт Нельсон
+Dawson Creek|Доусон Грек
+Creston|Крестон
+Swift Current|Свифт Каррент
+Cambridge Bay|Кэмбриж Бей
+Resolute|Резолут
+Rankin Inlet|Рэнкин Инлет
+Coral Harbour|Атикокан
+Moncton|Монктон
+Goose Bay|Гус Бей
+Glace Bay|Глейс Бей
+Blanc-Sablon|Бланк-Саблон
+Coyhaique|Койайке
+Thule|Туле
+Godthab|Нуук
+Scoresbysund|Иттоккортоормиит
+Danmarkshavn|Данмарксхавн
+St Kitts|Сент-Китс
+Cayman|Кайман
+Bahia Banderas|Баийа Бандерас
+Ojinaga|Охинага
+Miquelon|Микелон
+Lower Princes|Лоуэр Принсес Куате
+Grand Turk|Гранд Түрк
+Adak|Адак
+Nome|Ном
+Yakutat|Якутат
+Sitka|Ситка
+Metlakatla|Метлакатла
+Center|Түндүк Дакотанын борбору
+Menominee|Меномини
+St Vincent|Сент-Винсент
+Tortola|Тортола
+St Thomas|Сент-Томас
+Famagusta|Фамагуста
+Hovd|Ховд
+Khandyga|Кандыга
+Sakhalin|Сахалин
+Ust-Nera|Усть-Нера
+Srednekolymsk|Среднеколымск
+Canary|Канари
+Faeroe|Фарер
+South Georgia|Түштүк Жоржия
+Eucla|Юкла
+Broken Hill|Броукен Хил
+Lindeman|Линдеман
+Lord Howe|Лорд Хау
+Busingen|Бузинген
+Cocos|Кокос|Кокос (Килинг) аралдары
+Christmas|Крисмас
+Chagos|Чагос
+Comoro|Коморо
+Mahe|Маэ
+Kerguelen|Кергелен
+Easter|Истер
+Truk|Чуук
+Ponape|Понпей
+Kosrae|Козрае
+Enderbury|Кантон
+Kiritimati|Киритимати
+Kwajalein|Куажалейн
+Chatham|Чатем
+Marquesas|Маркезас
+Gambier|Гамбие
+Bougainville|Бугенвиль
+Guadalcanal|Гуадалканал
+Fakaofo|Факаофо
+Tongatapu|Тонгатапу
+Midway|Мидуэй
+Wake|Уейк
+Efate|Эфат
+Wallis|Уолис
+Ascension Island|Вознесение аралы
+Antigua & Barbuda|Антигуа жана Барбуда
+Antarctica|Антарктида
+Bosnia & Herzegovina|Босния жана Герцеговина
+Bouvet Island|Буве аралы
+Congo - Kinshasa|Конго-Киншаса
+Congo - Brazzaville|Конго-Браззавил
+Clipperton Island|Клиппертон аралы
+Sark|саркча (нормандча)
+Diego Garcia|Диего Гарсия
+Ceuta & Melilla|Сеута жана Мелилла
+European Union|Европа Биримдиги
+Eurozone|Еврозона
+South Georgia & South Sandwich Islands|Түштүк Жоржия жана Түштүк Сэндвич аралдары
+Hong Kong SAR China|Гонконг Кытай ААА
+Heard Island & McDonald Islands|Херд жана Макдональд аралдары
+British Indian Ocean Territory|Инди океанындагы Британ территориясы
+St. Kitts & Nevis|Сент-Китс жана Невис
+Macao SAR China|Макао Кытай ААА
+St. Pierre & Miquelon|Сен-Пьер жана Микелон
+Outlying Oceania|Алыскы Океания
+St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|Ыйык Елена
+Svalbard & Jan Mayen|Шпицберген жана Ян-Майен
+São Tomé & Príncipe|Сан-Томе жана Принсипи
+Tristan da Cunha|Тристан-да-Кунья
+Turks & Caicos Islands|Түркс жана Кайкос аралдары
+French Southern and Antarctic Lands|Франциянын Түштүктөгү аймактары
+Tokelau|Токелау
+Trinidad & Tobago|Тринидад жана Тобаго
+U.S. Outlying Islands|АКШнын сырткы аралдары
+United Nations|БУ
+St. Vincent & Grenadines|Сент-Винсент жана Гренадиндер
+Wallis & Futuna|Уоллис жана Футуна
+Pseudo-Accents|Жасалма- Акцент
+Pseudo-Bidi|Жасалма - эки тараптуу
+Unknown Region|Белгисиз чөлкөм

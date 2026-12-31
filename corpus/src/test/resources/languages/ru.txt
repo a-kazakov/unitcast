@@ -77,10 +77,22 @@ sin(30 градусов) | sin(30 degrees)
 5 килограммов в граммах | 5 kilograms → grams
 1000 рублей за 5 часов в долларах в час | 1000 RUB ÷ 5 hours → USD/hour
 10 гигабайт за 5 минут в мегабайтах в секунду | 10 gigabytes ÷ 5 minutes → megabytes/second
+5 часов за 500 рублей в час | 5 hours × 500 RUB/hour
 10 квадратных метров в кв футах | 10 meters^2 → feet^2
 sin(30 град) | sin(30 degrees)
 500 Р в долларах | 500 RUB → USD
 36,6 градусов в фаренгейтах | 36,6 degrees Celsius → degrees Fahrenheit
+100 по Фаренгейту в цельсиях | 100 degrees Fahrenheit → degrees Celsius
+15:00 Сиэтл в Лондоне | December 30, 2026, 15:00 Seattle → London, United Kingdom
+15:00 в Петербурге | December 30, 2026, 15:00 Berlin → St. Petersburg, Russia
+18:00 по Москве в Сиэтле | December 30, 2026, 18:00 Moscow → Seattle
+время в Нижнем Новгороде | December 30, 2026, 19:00 Berlin → Nizhny Novgorod
+корень из 16 | sqrt(16)
+кубический корень из 27 | cbrt(27)
+синус 30 градусов | sin(30 degrees)
+5 часов за 500 рублей в час в долларах | 5 hours × 500 RUB/hour → USD
+5 кг за 500 рублей в кг в долларах | 5 kilograms × 500 RUB/kilogram → USD
+время в Окленде | December 30, 2026, 19:00 Berlin → Auckland
 половина третьего | December 30, 2026, 2:30 Berlin
 завтра в 15.30 | December 31, 2026, 15:30 Berlin
 11 ночи | December 30, 2026, 23:00 Berlin
@@ -116,4 +128,6 @@ sin(30 град) | sin(30 degrees)
 80 со скидкой 20% | 80 − 20% × 80
 80 минус скидка 20% | 80 − 20% × 80
 1:30 в минутах | 1 hour + 30 minutes → minutes
+10 г на 100 г | 10 grams ÷ 100 grams
+3 м на 4 м | 3 meters × 4 meters
 5kk рублей | 5 000 000 RUB

@@ -161,3 +161,5 @@ hány gramm a kiló | 1 kilogram → grams
 1:30 percben | 1 hour + 30 minutes → minutes
 8:15 - 16:45 órában | 16:45 − 8:15 → hours
 9:00-17 órában | 17:00 − 9:00 → hours
+9-től 17-ig | 17:00 − 9:00
+2 óra és fél percben | 2 hours + (1 ÷ 2) hours → minutes

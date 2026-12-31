@@ -1,0 +1,340 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|exa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekto|
+^deca|deka|
+^deci|dezi|
+^centi|zenti|
+^milli|mili|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|jokto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|exbi|
+meter|metro||
+mile|milia||
+yard|yarda||
+foot|oin||
+inch|hazbete||
+furlong|alone=fulong;furlong|fur|fur
+fathom|alone=besoa;beso|fm|fm
+nautical-mile|milia nautiko||
+light-year|argi-urte||
+astronomical-unit|unitate astronomiko|ua|ua
+parsec|parsec||
+chain|chain|chain|
+rod|rod|rod|
+gram|alone=gramoak;gramo||
+ounce|alone=ontzak;ontza|ontza|
+pound|alone=librak;libra||
+stone|alone=stone-a;stone|st|st
+tonne|alone=tona metrikoak;tona metriko||
+short-ton|alone=AEBko tonak;AEBko tona|AEBko tona|
+troy-ounce|alone=troy ontzak;troy ontza|troy ontza|
+carat|alone=kilateak;kilate|kilate|
+grain|alone=alea;ale|ale|
+slug|slug|slug|
+solar-mass|eguzki-masa|eguzki-masa|
+liter|litro|l|l
+cup|katilukada|katilukada|
+gallon|galoi|galoi|
+imperial-gallon|galoi brit.|gal brit.|gal brit.
+fluid-ounce|alone=ontza likido;likido-ontza|likido-ontza|
+pint|pinta|pinta|
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|galoi-laurden|galoi-laurden|
+tablespoon|koilarakada|koilarakada|
+teaspoon|koilaratxokada|koilaratxokada|
+bushel|alone=bushelak;bushel||
+oil-barrel|upel|upel|
+acre-foot|akre-oin|akre-oin|
+acre|akre|akre|
+hectare|hektarea||
+dunam|dunam|dunam|
+second|alone=segundoak;segundo||
+minute|alone=minutuak;minutu||
+hour|alone=orduak;ordu||
+day|alone=egunak;egun|egun|
+week|alone=asteak;aste|aste|
+fortnight|alone=fortnight;fw|fw|
+month|alone=hilabeteak;hilabete|hilabete|
+year|alone=urteak;urte|urte|
+decade|alone=hamarkadak;hamarkada|hamark.|hamark.
+century|alone=mendeak;mende|m.|m.
+celsius|alone=Celsius graduak;Celsius gradu||
+fahrenheit|alone=Fahrenheit graduak;Fahrenheit gradu||
+kelvin|alone=kelvin graduak;kelvin gradu||
+rankine|°R||
+knot|korapilo|korapilo|
+light-speed|alone=argia;argi|argi|
+standard-gravity|grabitate-indar|G|G
+newton|alone=newtonak;newton||+newtona
+pound-force|libra indar||
+kilogram-force|alone=kilopondak;kilopond|kilopond|
+poundal|pdl||
+dyne|dyn||
+newton-meter|newton-metro||N⋅m
+pound-foot|alone=oin-librak;oin-libra|oin-libra|
+joule|alone=joule-ak;joule||
+calorie|alone=kaloriak;kaloria||
+kilocalorie|alone=kilokaloriak;kilokaloria||
+electronvolt|eV||
+btu|Btu|Btu|
+therm|alone=AEBko termiak;AEBko termia|AEBko termia|
+watt|alone=watt-ak;watt||
+horsepower|zaldi-potentzia||
+pascal|pascal||
+bar|bar||
+atmosphere|atmosfera|atmosfera|
+millimeter-mercury|alone=merkurio-milimetroak;merkurio-milimetro|mm Hg|mm Hg
+inch-mercury|alone=merkurio-hazbeteak;merkurio-hazbete||
+byte|alone=byte-ak;byte|byte|
+bit|alone=bit-ak;bit||
+hertz|hertz||
+revolution|alone=birak;bira|bira|
+radian|alone=radianak;radian||
+degree|alone=graduak;gradu||
+arcminute|alone=arku-minutuak;arku-minutu|arku-min|arku-min
+arcsecond|alone=arku-segundoak;arku-segundo|arku-seg.|arku-seg.
+ampere|alone=ampereak;ampere||
+volt|alone=voltak;volt||
+ohm|alone=ohm-ak;ohm||
+farad|alone=faradak;farad|farad|
+coulomb|alone=coulombak;coulomb|coulomb|
+sievert|alone=sievertak;sievert|sievert|
+gray|alone=grayak;gray|gray|
+becquerel|alone=becquerelak;becquerel|becquerel|
+lumen|alone=lumena;lumen||
+candela|kandela||
+lux|lux|lux|
+liter-per-100-km|litro 100 kilometro bakoitzeko|l/100 km|l/100 km
+kilowatt-hour-per-100-km|kilowatt-ordu 100 kilometroko|kWh / 100 km|kWh / 100 km
+item|alone=elementuak;elementu|elementu|elementua
+petabyte|petabyte|PB|PB
+kilowatt-hour|kilowatt-ordu|kWh|kWh
+millibar|alone=milibarrak;milibar|mb|mb
+hectopascal|alone=hektopascalak;hektopascal|hPa|hPa
+>kilometer^2|kilometro karratu,km²
+>meter^2|metro karratu,m²
+>centimeter^2|zentimetro karratu,cm²
+>mile^2|milia karratu,mi²
+>yard^2|yarda karratu,yd²
+>foot^2|oin karratu,ft²
+>inch^2|hazbete karratu,in²
+>kilometer^3|kilometro kubiko,km³
+>meter^3|metro kubiko,m³
+>centimeter^3|zentimetro kubiko,cm³
+>mile^3|milia kubiko,mi³
+>yard^3|yarda kubiko,yd³
+>foot^3|oin kubiko,ft³
+>inch^3|hazbete kubiko,in³
+>kilometer/hour|kilometro orduko,km/h
+>meter/second|metro segundoko,m/s
+>mile/hour|milia orduko,=mph,mi/h
+>meter/second^2|metro segundo karratu bakoitzeko,metroak segundo karratu bakoitzeko,=m/s²
+>mile/gallon|milia galoi bakoitzeko,=mi/gal
+>mile/imperial-gallon|milia galoi britainiar bakoitzeko,=mi gal brit.,milia/galoi britainiar
+>liter/kilometer|litro kilometro bakoitzeko,l/km
+>pound-force/inch^2|libra hazbete karratuko,=psi
+=USD||dolar estatubatuarra,dolar estatubatuar,dolar
+=EUR||euroa,euro
+=JPY||yen japoniarra,yen japoniar,yen
+=GBP||libera esterlina,libera
+=CNY||yuan txinatarra,yuan txinatar,yuan
+=CHF||franko suitzarra,franko suitzar,franko
+=AUD||dolar australiarra,dolar australiar,dolar
+=CAD||dolar kanadarra,dolar kanadar,dolar
+=HKD||dolar hongkongtarra,dolar hongkongtar,dolar
+=SGD||dolar singapurtarra,dolar singapurtar,dolar
+=INR||errupia indiarra,errupia indiar,errupia
+=KRW||won hegokorearra,won hegokorear,won
+=SEK||koroa suediarra,koroa suediar,koroa
+=NZD||dolar zeelandaberritarra,dolar zeelandaberritar,dolar
+=MXN||peso mexikarra,peso mexikar,peso
+=NOK||koroa norvegiarra,koroa norvegiar,koroa
+=TWD||dolar taiwandar berria,dolar taiwandar berri,dolar
+=BRL||erreal brasildarra,erreal brasildar,erreal
+=ZAR||rand hegoafrikarra,rand hegoafrikar,rand
+=PLN||zloty poloniarra,zloty poloniar,zloty
+=DKK||koroa danimarkarra,koroa danimarkar,koroa
+=IDR||errupia indonesiarra,errupia indonesiar,errupia
+=TRY||lira turkiarra,lira turkiar,lira
+=THB||baht thailandiarra,baht thailandiar,baht
+=ILS||shekel israeldar berria,shekel israeldar berri,shekel
+=HUF||forint hungariarra,forint hungariar,forint
+=CZK||koroa txekiarra,koroa txekiar,koroa
+=CLP||peso txiletarra,peso txiletar,peso
+=PHP||peso filipinarra,peso filipinar,peso
+=COP||peso kolonbiarra,peso kolonbiar,peso
+=MYR||ringgit malaysiarra,ringgit malaysiar,ringgit
+=AED||Arabiar Emirerri Batuetako dirhama,Arabiar Emirerri Batuetako dirham,Arabiar
+=SAR||riyal saudiarabiarra,riyal saudiarabiar,riyal
+=RON||leu errumaniarra,leu errumaniar,leu
+=PEN||sol perutarra,sol perutar,sol
+=BGN||lev bulgariarra,lev bulgariar,lev
+=RUB||errublo errusiarra,errublo errusiar,errublo
+=ARS||peso argentinarra,peso argentinar,peso
+=BHD||dinar bahraindarra,dinar bahraindar,dinar
+=PKR||errupia pakistandarra,errupia pakistandar,errupia
+=NGN||naira nigeriarra,naira nigeriar,naira
+=BDT||taka bangladeshtarra,taka bangladeshtar,taka
+=XOF||Afrika mendebaldeko CFA frankoa,Afrika mendebaldeko CFA franko,Afrika
+=ETB||birr etiopiarra,birr etiopiar,birr
+=CDF||franko kongoarra,franko kongoar,franko
+=EGP||libera egiptoarra,libera egiptoar,libera
+=VND||dong vietnamdarra,dong vietnamdar,dong
+=IRR||rial irandarra,rial irandar,rial
+=TZS||txelin tanzaniarra,txelin tanzaniar,txelin
+=XAF||Afrika erdialdeko CFA frankoa,Afrika erdialdeko CFA franko,Afrika
+=KES||txelin kenyarra,txelin kenyar,txelin
+=MMK||kyat myanmartarra,kyat myanmartar,kyat
+=SDG||libera sudandarra,libera sudandar,libera
+=UGX||txelin ugandarra,txelin ugandar,txelin
+=DZD||dinar aljeriarra,dinar aljeriar,dinar
+=IQD||dinar irakiarra,dinar irakiar,dinar
+=AFN||afgani afganiarra,afgani afganiar,afgani
+=MAD||dirham marokoarra,dirham marokoar,dirham
+=AOA||kwanza angolarra,kwanza angolar,kwanza
+=UZS||sum uzbekistandarra,sum uzbekistandar,sum
+=UAH||hryvnia ukrainarra,hryvnia ukrainar,hryvnia
+=GHS||cedi ghanatarra,cedi ghanatar,cedi
+=MZN||metical mozambiketarra,metical mozambiketar,metical
+=YER||rial yemendarra,rial yemendar,rial
+=VES||bolivar venezuelarra,bolivar venezuelar,bolivar
+=NPR||errupia nepaldarra,errupia nepaldar,errupia
+=MGA||ariary madagaskartarra,ariary madagaskartar,ariary
+=KPW||won iparkorearra,won iparkorear,won
+=SYP||libera siriarra,libera siriar,libera
+=LKR||errupia srilankarra,errupia srilankar,errupia
+=MWK||kwacha malawiarra,kwacha malawiar,kwacha
+=ZMW||kwacha zambiarra,kwacha zambiar,kwacha
+=KZT||tenge kazakhstandarra,tenge kazakhstandar,tenge
+=GTQ||ketzal guatemalarra,ketzal guatemalar,ketzal
+=ZWG||urre zimbabwetarra
+=KHR||riel kanbodiarra,riel kanbodiar,riel
+=JOD||dinar jordaniarra,dinar jordaniar,dinar
+=GNF||franko ginearra,franko ginear,franko
+=RWF||franko ruandarra,franko ruandar,franko
+=BIF||franko burundiarra,franko burundiar,franko
+=SOS||txelin somaliarra,txelin somaliar,txelin
+=SSP||libera hegosudandarra,libera hegosudandar,libera
+=BOB||boliviano boliviarra,boliviano boliviar,boliviano
+=TND||dinar tunisiarra,dinar tunisiar,dinar
+=HTG||gourde haitiarra,gourde haitiar,gourde
+=CUP||peso kubatarra,peso kubatar,peso
+=DOP||peso dominikarra,peso dominikar,peso
+=AZN||manat azerbaijandarra,manat azerbaijandar,manat
+=TJS||somoni tajikistandarra,somoni tajikistandar,somoni
+=PGK||kina gineaberriarra,kina gineaberriar,kina
+=HNL||lempira hodurastarra,lempira hodurastar,lempira
+=BYN||errublo bielorrusiarra,errublo bielorrusiar,errublo
+=SLE||leone sierraleonar berria,leone sierraleonar berri,leone
+=LAK||kip laostarra,kip laostar,kip
+=PYG||guarani paraguaitarra,guarani paraguaitar,guarani
+=LYD||dinar libiarra,dinar libiar,dinar
+=NIO||cordoba nikaraguarra,cordoba nikaraguar,cordoba
+=RSD||dinar serbiarra,dinar serbiar,dinar
+=ERN||nakfa eritrearra,nakfa eritrear,nakfa
+=KGS||som kirgizistandarra,som kirgizistandar,som
+=TMT||manat turkmenistandarra,manat turkmenistandar,manat
+=LRD||dolar liberiarra,dolar liberiar,dolar
+=LBP||libera libanoarra,libera libanoar,libera
+=CRC||colon costarricarra,colon costarricar,colon
+=GEL||lari georgiarra,lari georgiar,lari
+=PAB||balboa panamarra,balboa panamar,balboa
+=MRU||uguiya mauritaniarra,uguiya mauritaniar,uguiya
+=OMR||rial omandarra,rial omandar,rial
+=BAM||marko bihurgarri bosniarra,marko bihurgarri bosniar,marko
+=MDL||leu moldaviarra,leu moldaviar,leu
+=UYU||peso uruguaitarra,peso uruguaitar,peso
+=MNT||tugrik mongoliarra,tugrik mongoliar,tugrik
+=KWD||dinar kuwaitarra,dinar kuwaitar,dinar
+=ALL||lek albaniarra,lek albaniar,lek
+=AMD||dram armeniarra,dram armeniar,dram
+=JMD||dolar jamaikarra,dolar jamaikar,dolar
+=NAD||dolar namibiarra,dolar namibiar,dolar
+=QAR||riyal qatartarra,riyal qatartar,riyal
+=GMD||dalasi gambiarra,dalasi gambiar,dalasi
+=BWP||pula botswanarra,pula botswanar,pula
+=LSL||loti lesothoarra,loti lesothoar,loti
+=MKD||dinar mazedoniarra,dinar mazedoniar,dinar
+=TTD||dolar trinitatearra,dolar trinitatear,dolar
+=MUR||errupia mauriziarra,errupia mauriziar,errupia
+=SZL||lilangeni swazilandiarra,lilangeni swazilandiar,lilangeni
+=DJF||franko djibutiarra,franko djibutiar,franko
+=FJD||dolar fijiarra,dolar fijiar,dolar
+=KMF||franko komoretarra,franko komoretar,franko
+=BTN||ngultrum bhutandarra,ngultrum bhutandar,ngultrum
+=GYD||dolar guyanarra,dolar guyanar,dolar
+=SBD||dolar salomondarra,dolar salomondar,dolar
+=SRD||dolar surinamdarra,dolar surinamdar,dolar
+=MOP||pataca macauarra,pataca macauar,pataca
+=XCD||dolar ekikaribearra,dolar ekikaribear,dolar
+=XPF||CFP frankoa,CFP franko,CFP
+=CVE||ezkutu caboverdetarra,ezkutu caboverdetar,ezkutu
+=BND||dolar bruneitarra,dolar bruneitar,dolar
+=BZD||dolar belizetarra,dolar belizetar,dolar
+=BSD||dolar bahamarra,dolar bahamar,dolar
+=MVR||rufiyaa maldivarra,rufiyaa maldivar,rufiyaa
+=ISK||koroa islandiarra,koroa islandiar,koroa
+=VUV||vatu vanuatuarra,vatu vanuatuar,vatu
+=BBD||dolar barbadostarra,dolar barbadostar,dolar
+=STN||dobra saotometarra,dobra saotometar,dobra
+=WST||tala samoarra,tala samoar,tala
+=XCG||florin karibetarra,florin
+=AWG||florin arubarra,florin arubar,florin
+=TOP||paʻanga tongatarra,paʻanga tongatar,paʻanga
+=SCR||errupia seychelletarra,errupia seychelletar,errupia
+=BMD||dolar bermudarra,dolar bermudar,dolar
+=KYD||dolar kaimandarra,dolar kaimandar,dolar
+=GIP||libera gibraltartarra,libera gibraltartar,libera
+=SHP||Santa Helenako libera,Santa
+=FKP||libera falklandarra,libera falklandar,libera
+=ANG||florin antillarra,florin antillar,florin
+=ATS||txelin austriarra,txelin austriar,txelin
+=BEF||franko belgikarra,franko belgikar,franko
+=CUC||peso bihurgarri kubatarra,peso bihurgarri kubatar,peso
+=CYP||libera zipretarra,libera zipretar,libera
+=DEM||marko alemana,marko aleman,marko
+=EEK||kroon estoniarra,kroon estoniar,kroon
+=ESP||pezeta espainiarra,pezeta espainiar,pezeta
+=FIM||markka finlandiarra,markka finlandiar,markka
+=FRF||libera frantsesa,libera frantses,libera
+=GRD||drakma greziarra,drakma greziar,drakma
+=HRK||kuna kroaziarra,kuna kroaziar,kuna
+=IEP||libera irlandarra,libera irlandar,libera
+=ITL||lira italiarra,lira italiar,lira
+=LTL||Lituaniako litasa,Lituaniako litas,Lituaniako
+=LUF||Luxenburgoko frankoa,Luxenburgoko franko,Luxenburgoko
+=LVL||Letoniako latsa,Letoniako lats,Letoniako
+=MGF||franko malagasiarra,franko malagasiar,franko
+=MTL||lira maltarra,lira maltar,lira
+=MXV||Inbertsio-unitate mexikarra,Inbertsio-unitate mexikar,Inbertsio
+=MZM||metikal mozambiketarra,metikal mozambiketar,metikal
+=NLG||gilder herbeheretarra,gilder herbeheretar,gilder
+=PTE||ezkutu portugesa,ezkutu portuges,ezkutu
+=SIT||tolar esloveniarra,tolar esloveniar,tolar
+=SKK||koroa eslovakiarra,koroa eslovakiar,koroa
+=SLL||leone sierraleonarra,leone sierraleonar,leone
+=SRG||gilder surinamdarra,gilder surinamdar,gilder
+=SVC||kolon salvadortarra,kolon salvadortar,kolon
+=VED||bolivar subiraua,bolivar subirau,bolivar
+=XAG||zilarra,zilarrezko troy ontza
+=XAU||urrea,urrezko troy ontza
+=XDR||igorpen-eskubide berezia,igorpen-eskubide berezi,igorpen
+=XPD||paladioa,paladiozko troy ontza
+=XPT||platinozko troy ontza,platinozko
