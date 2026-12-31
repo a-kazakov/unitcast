@@ -17,6 +17,7 @@
     <string name="copy_with_units">Number with units</string>
     <string name="copy_formatted">Formatted</string>
     <string name="copy_precise">High precision, digits: %1$s</string>
+    <string name="exact_value">Exact value: %1$s</string>
     <string name="history">History</string>
     <string name="no_history">Your queries will be here</string>
     <string name="back">Back</string>

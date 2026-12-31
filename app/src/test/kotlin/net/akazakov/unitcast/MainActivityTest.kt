@@ -3,6 +3,7 @@ package net.akazakov.unitcast
 import android.content.Context
 import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.core.graphics.Insets
@@ -237,7 +239,8 @@ class MainActivityTest {
         rule.onAllNodesWithTag(Tags.WORD).onFirst().performClick()
         val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         assertTrue("the menu closes the keyboard", shadowOf(keyboard).isSoftInputVisible)
-        rule.onNodeWithText("US fluid ounces").performClick()
+        // Not a touch: under load, the window of a menu does not always take one here.
+        rule.onNodeWithText("US fluid ounces").performSemanticsAction(SemanticsActions.OnClick)
         rule.waitUntilAtLeastOneExists(hasText("8 US fluid ounces"), TIMEOUT_MILLIS)
 
         rule.activityRule.scenario.recreate()

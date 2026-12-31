@@ -79,4 +79,4 @@ internal class UnitText(private val words: UnitWords, private val places: ZoneNa
 
 internal fun UnitReading.unit() = UnitExpression(factors.map { UnitFactor(it.unit, it.exponent, Span(0, 0)) })
 
-private fun superscript(exponent: Int): String = exponent.toString().map { superscripts.getValue(it) }.joinToString("")
+internal fun superscript(exponent: Int): String = exponent.toString().map { superscripts.getValue(it) }.joinToString("")

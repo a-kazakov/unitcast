@@ -82,6 +82,10 @@ public class ShownAnswer(
     private val plain: PlainAnswer? = null,
     /** Calculates the number with many digits, or `null` if the answer is not one number. */
     private val long: (() -> AnswerCopy?)? = null,
+    /** Whether the number has more digits than the screen shows. */
+    private val isRounded: Boolean = false,
+    /** The number without rounding, if it has a short form that says more than the digits. No copy contains it. */
+    public val exact: ExactAnswer? = null,
 ) {
     /** The answer in a form that can be typed again. A sign follows the number without a space. */
     public val text: String = amountText(number, unit)
@@ -94,10 +98,16 @@ public class ShownAnswer(
 
     /** The same answer for a [target], a copy of which is a use of these [units]. */
     internal fun of(target: String, units: List<String>): ShownAnswer =
-        ShownAnswer(kind, number, unit, key, units, numbers, target, plain, long)
+        ShownAnswer(kind, number, unit, key, units, numbers, target, plain, long, isRounded, exact)
 
     /** Whether there can be a [preciseCopy]. */
     public val mayBePrecise: Boolean get() = long != null
+
+    /**
+     * Whether to expect several ways to copy. Only a [preciseCopy] could tell for sure: in rare cases a number that is
+     * not rounded on the screen has more digits too.
+     */
+    public val hasCopyWays: Boolean get() = copies.size > 1 || (mayBePrecise && isRounded)
 
     /**
      * One more way to copy the answer: its number with many digits, or `null` if there are no more than the other ways

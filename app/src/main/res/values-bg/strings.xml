@@ -12,6 +12,7 @@
     <string name="copy_with_units">Число с мерни единици</string>
     <string name="copy_formatted">Форматирано</string>
     <string name="copy_precise">Висока точност, цифри: %1$s</string>
+    <string name="exact_value">Точна стойност: %1$s</string>
     <string name="history">История</string>
     <string name="no_history">Тук ще се показват заявките ви</string>
     <string name="back">Назад</string>

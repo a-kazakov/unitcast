@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import net.akazakov.unitcast.engine.ExactAnswer
 import net.akazakov.unitcast.engine.ShownAnswer
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.ui.theme.inPosterFont
@@ -73,6 +74,9 @@ internal fun mainText(answer: ShownAnswer): AnnotatedString {
     val shown = ShownText(answer.label)
     return AnnotatedString.Builder(shown.text).apply { addSpaces(answer, shown) }.toAnnotatedString()
 }
+
+internal fun exactText(answer: ExactAnswer): AnnotatedString =
+    AnnotatedString(ShownText.ofNumber(answer.text, answer.number.length).text)
 
 /** The units of an answer in a list. Its numbers stand out from them. */
 @Composable

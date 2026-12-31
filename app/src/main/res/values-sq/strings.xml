@@ -12,6 +12,7 @@
     <string name="copy_with_units">Numri me njësi</string>
     <string name="copy_formatted">I formatuar</string>
     <string name="copy_precise">Saktësi e lartë, shifra: %1$s</string>
+    <string name="exact_value">Vlera e saktë: %1$s</string>
     <string name="history">Historiku</string>
     <string name="no_history">Kërkesat tuaja do të shfaqen këtu</string>
     <string name="back">Prapa</string>

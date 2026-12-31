@@ -12,6 +12,7 @@
     <string name="copy_with_units">Nombor dengan unit</string>
     <string name="copy_formatted">Berformat</string>
     <string name="copy_precise">Ketepatan tinggi, digit: %1$s</string>
+    <string name="exact_value">Nilai tepat: %1$s</string>
     <string name="history">Sejarah</string>
     <string name="no_history">Pertanyaan anda akan muncul di sini</string>
     <string name="back">Kembali</string>

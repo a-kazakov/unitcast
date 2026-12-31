@@ -12,6 +12,7 @@
     <string name="copy_with_units">Arv koos ühikutega</string>
     <string name="copy_formatted">Vormindatud</string>
     <string name="copy_precise">Suur täpsus, numbrikohti: %1$s</string>
+    <string name="exact_value">Täpne väärtus: %1$s</string>
     <string name="history">Ajalugu</string>
     <string name="no_history">Siia ilmuvad teie päringud</string>
     <string name="back">Tagasi</string>

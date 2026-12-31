@@ -63,6 +63,15 @@ class ShownTextTest {
     }
 
     @Test
+    fun `an exact form goes from left to right, its unit as the line`() {
+        fun shown(number: String, unit: String) = ShownText.ofNumber("$number $unit", number.length).text
+            .replace('\u200e', '<').replace('\u200f', '>')
+        assertEquals("<−√3/2> راد", shown("−√3/2", "راد"))
+        assertEquals("<(√6 + √2)/4> راد", shown("(√6 + √2)/4", "راد"))
+        assertEquals("π/4 rad", shown("π/4", "rad"))
+    }
+
+    @Test
     fun `a part of the line is found in the shown text`() {
         val line = "−5 كم + 3^2 م"
         val shown = ShownText(line)

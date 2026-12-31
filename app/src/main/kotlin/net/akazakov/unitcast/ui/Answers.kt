@@ -2,6 +2,7 @@ package net.akazakov.unitcast.ui
 
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -42,6 +43,13 @@ internal const val STALE_ALPHA = 0.4f
 
 private const val TEXT_SHARE = 0.87f
 
+/**
+ * The lines of a main answer and of its exact form. Both have empty space where they meet, below the digits and above
+ * the signs, so together they are higher than their row.
+ */
+private const val MAIN_SHARE = 0.74f
+private const val EXACT_SHARE = 0.41f
+
 private val MarkSize = 20.dp
 
 /** Between an answer and what follows it in its row. */
@@ -60,13 +68,37 @@ internal fun MainAnswer(result: Result?, isStale: Boolean, copy: CopyState, modi
         BoxWithConstraints(propagateMinConstraints = true) {
             val space = maxHeight
             Row(Modifier.padding(horizontal = SidePadding), spacedBy(MarkGap), Alignment.CenterVertically) {
-                val style = MaterialTheme.typography.displaySmallEmphasized
-                    .copy(MaterialTheme.colorScheme.onPrimaryContainer)
-                FittingText(mainText(answer), style, Modifier.weight(1f), maxLines = 2, space = space)
+                MainText(answer, space, Modifier.weight(1f))
                 if (result.oldRatesDate != null) RatesDate(result.oldRatesDate, space)
                 CopyMark(copy.isCopied(answer), MaterialTheme.colorScheme.primary)
             }
         }
+    }
+}
+
+/** The main answer in the height [space], with its exact form below it if it has one. The form takes no extra space. */
+@Composable
+private fun MainText(answer: ShownAnswer, space: Dp, modifier: Modifier = Modifier) {
+    val style = MaterialTheme.typography.displaySmallEmphasized.copy(MaterialTheme.colorScheme.onPrimaryContainer)
+    val exact = answer.exact
+    if (exact == null) {
+        FittingText(mainText(answer), style, modifier, maxLines = 2, space = space)
+        return
+    }
+    val spoken = stringResource(R.string.exact_value, exact.text)
+    Box(modifier.fillMaxHeight()) {
+        val part = Modifier.fillMaxHeight(MAIN_SHARE).wrapContentHeight()
+        FittingText(mainText(answer), style, part, maxLines = 1, space = space)
+        FittingText(
+            exactText(exact),
+            MaterialTheme.typography.titleMedium.copy(MaterialTheme.colorScheme.primary),
+            Modifier.align(Alignment.BottomStart)
+                .fillMaxHeight(EXACT_SHARE)
+                .wrapContentHeight()
+                .semantics { contentDescription = spoken },
+            maxLines = 1,
+            space = space,
+        )
     }
 }
 

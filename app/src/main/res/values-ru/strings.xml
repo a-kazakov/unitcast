@@ -12,6 +12,7 @@
     <string name="copy_with_units">Число с единицами</string>
     <string name="copy_formatted">С форматированием</string>
     <string name="copy_precise">Высокая точность, цифр: %1$s</string>
+    <string name="exact_value">Точное значение: %1$s</string>
     <string name="history">История</string>
     <string name="no_history">Здесь появятся ваши запросы</string>
     <string name="back">Назад</string>

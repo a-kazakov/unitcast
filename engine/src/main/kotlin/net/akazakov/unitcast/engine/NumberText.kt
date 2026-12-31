@@ -44,7 +44,13 @@ internal val exponentBelow = BigDecimal("1e-7")
  * A number as [text], the same without groups and with an ordinary minus as [plain] text, and the [value] of its digits
  * without the sign, which decides about the form of its unit.
  */
-internal class WrittenNumber(val text: String, val plain: String, val value: BigDecimal) {
+internal class WrittenNumber(
+    val text: String,
+    val plain: String,
+    val value: BigDecimal,
+    /** Whether the number has more digits than these. */
+    val isRounded: Boolean = false,
+) {
     val place: UnitPlace get() = UnitPlace.After(value)
 }
 
@@ -71,7 +77,13 @@ internal class NumberText(private val locale: LocaleData) {
             }
         }
         val sign = signOf(value)
-        return WrittenNumber(sign + written.text, sign.withPlainMinus() + written.plain, written.value)
+        val isRounded = written.value.compareTo(number) != 0
+        return WrittenNumber(
+            sign + written.text,
+            sign.withPlainMinus() + written.plain,
+            written.value,
+            isRounded,
+        )
     }
 
     /** The digits in base [radix], cut after some places if they do not end. */

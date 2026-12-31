@@ -169,6 +169,9 @@ internal val francs = result("100 swiss francs")
 internal val long = result("(next Friday at 2:15 UTC - now) at (14 USD/h + 2 EUR/day)")
 internal val moment = result("3 pm in Tokyo")
 
+/** An answer with a second line. */
+internal val rootForm = result("cos(30 deg)")
+
 /** The queries that an empty field offers. */
 internal fun examples(): List<String> =
     RuntimeEnvironment.getApplication().resources.getStringArray(R.array.examples).asList()

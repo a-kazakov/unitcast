@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -79,6 +80,16 @@ class ScreenActionsTest {
             restore
         },
     )
+
+    @Test
+    fun `a screen reader names the exact form after the main answer`() {
+        screen.show(rootForm, 310, actions = actions)
+        val answer = rule.onNodeWithTag(Tags.ANSWER)
+        answer.assertContentDescriptionEquals("Exact value: √3/2")
+        answer.assertTextEquals("0.8660254038", "√3/2")
+        answer.performClick()
+        assertEquals("0.8660254038", copied())
+    }
 
     @Test
     fun `a tap copies the number and says so`() {

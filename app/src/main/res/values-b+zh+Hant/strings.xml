@@ -12,6 +12,7 @@
     <string name="copy_with_units">數字與單位</string>
     <string name="copy_formatted">含格式</string>
     <string name="copy_precise">高精度，位數：%1$s</string>
+    <string name="exact_value">精確值：%1$s</string>
     <string name="history">歷史記錄</string>
     <string name="no_history">您的查詢會顯示在這裡</string>
     <string name="back">返回</string>

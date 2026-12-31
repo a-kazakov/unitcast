@@ -12,6 +12,7 @@
     <string name="copy_with_units">Tal med enheder</string>
     <string name="copy_formatted">Formateret</string>
     <string name="copy_precise">Høj præcision, cifre: %1$s</string>
+    <string name="exact_value">Eksakt værdi: %1$s</string>
     <string name="history">Historik</string>
     <string name="no_history">Her vises det, du har indtastet</string>
     <string name="back">Tilbage</string>

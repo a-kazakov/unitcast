@@ -12,6 +12,7 @@
     <string name="copy_with_units">単位付きの数値</string>
     <string name="copy_formatted">書式付き</string>
     <string name="copy_precise">高精度、桁数: %1$s</string>
+    <string name="exact_value">正確な値: %1$s</string>
     <string name="history">履歴</string>
     <string name="no_history">入力した計算がここに表示されます</string>
     <string name="back">戻る</string>

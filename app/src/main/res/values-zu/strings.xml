@@ -12,6 +12,7 @@
     <string name="copy_with_units">Inombolo namayunithi</string>
     <string name="copy_formatted">Okufomethiwe</string>
     <string name="copy_precise">Ukunemba okuphezulu, amadijithi: %1$s</string>
+    <string name="exact_value">Inani eliqondile: %1$s</string>
     <string name="history">Umlando</string>
     <string name="no_history">Imibuzo yakho izovela lapha</string>
     <string name="back">Emuva</string>

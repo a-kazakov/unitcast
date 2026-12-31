@@ -35,6 +35,7 @@ internal object MachineMath : RealMath {
     override val e: Fraction =
         Fraction.of(BigDecimal("2.71828182845904523536028747135266249775724709369995957496696763"))
     override val rootDigits: Int = 40
+    override val exactBits: Int = 20_000
     override val powerDigits: Int = 50
     override val noise: Fraction = Fraction.of(BigDecimal("1e-13"))
 

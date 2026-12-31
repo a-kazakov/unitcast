@@ -16,6 +16,16 @@ internal class Quantities(private val conversion: Conversion) {
     /** How many base units a [unit] is. */
     fun factorOf(unit: UnitExpression): Fraction = conversion.factorOf(unit) ?: fail(Reason.MissingRate)
 
+    /** How many base units one is in the form in which people read this [amount]. */
+    fun sizeOf(amount: Measure): Fraction {
+        val unit = amount.unit
+        return when {
+            unit != null -> factorOf(unit)
+            amount.source == Target.Percent -> Fraction.of(1, 100)
+            else -> Fraction.One
+        }
+    }
+
     context(_: RealMath)
     fun quantity(magnitude: Scalar, unit: UnitExpression): Measure {
         val zero = conversion.zeroOf(unit)

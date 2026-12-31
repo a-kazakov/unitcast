@@ -59,6 +59,15 @@ internal class ShownText private constructor(
             return ShownText(line, marks)
         }
 
+        /**
+         * A [line] that begins with a formula of this [length] and ends with its unit. The formula goes from left to
+         * right as a whole, although it begins with a sign or a parenthesis.
+         */
+        fun ofNumber(line: String, length: Int): ShownText {
+            val marks = listOf(0 to LEFT_TO_RIGHT, length to RIGHT_TO_LEFT)
+            return ShownText(line, if (line.isRightToLeft()) marks else emptyList())
+        }
+
         private fun marksOf(line: String): List<Pair<Int, Char>> {
             val words = line.indices.filter { line[it] == ' ' && !isInsideName(line, it) }
                 .map { it + 1 to RIGHT_TO_LEFT }
