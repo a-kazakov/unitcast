@@ -20,7 +20,7 @@ internal object InventedWorld {
     private val parser = QueryParser(inventedCatalog, InventedLanguage, contextRules)
     private val printer = ParsedLinePrinter(InventedLanguage)
 
-    /** The first of the [preferred] readings has the highest score. */
+    /** The user has used the last of the [preferred] readings three times, the one before it six times, and so on. */
     fun parse(
         text: String,
         locale: LocaleData = InventedWorld.locale,
@@ -28,7 +28,7 @@ internal object InventedWorld {
         preferred: List<Reading> = emptyList(),
     ): ParseResult {
         val now = Instant.parse("2026-12-30T05:36:00Z")
-        val scores = preferred.reversed().withIndex().associate { (index, reading) -> reading to index + 1.0 }
+        val scores = preferred.reversed().withIndex().associate { (index, reading) -> reading to 3.0 * (index + 1) }
         return parser.parse(Query(text, locale, now, InventedZones.home, choices, scores))
     }
 

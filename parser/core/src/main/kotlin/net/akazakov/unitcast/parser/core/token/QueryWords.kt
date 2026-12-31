@@ -11,13 +11,12 @@ import net.akazakov.unitcast.parser.core.tree.NamedZone
 internal class QueryWords(
     private val tokens: TokenList,
     lexicon: Lexicon,
-    region: String,
     priorities: Priorities,
     choices: List<ReadingChoice>,
     precedence: Precedence,
-    languages: WordLanguages = WordLanguages(tokens, lexicon, region, priorities),
+    languages: WordLanguages = WordLanguages(tokens, lexicon, priorities),
 ) {
-    val meanings: PhraseMeanings = PhraseMeanings(tokens, lexicon, region, priorities, choices, precedence, languages)
+    val meanings: PhraseMeanings = PhraseMeanings(tokens, lexicon, priorities, choices, precedence, languages)
 
     val phrases: List<List<Phrase>> =
         List(tokens.size) { start ->
@@ -33,7 +32,7 @@ internal class QueryWords(
     val functions: FunctionWords = FunctionWords(tokens) { start, end ->
         phrases[start].find { it.end == end }?.uses.orEmpty()
     }
-    private val places = PlaceWords(tokens, lexicon, priorities.ranks, choices, languages)
+    private val places = PlaceWords(tokens, lexicon, priorities, choices, languages)
 
     /** What can be written with the tokens from the start up to [end]. */
     class Phrase(val end: Int, val ranked: List<RankedUse>) {

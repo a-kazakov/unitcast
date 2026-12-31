@@ -1,8 +1,10 @@
 package net.akazakov.unitcast.parser.core.token
 
 import net.akazakov.unitcast.parser.core.ReadingChoice
+import net.akazakov.unitcast.parser.core.Score
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.Reading
+import net.akazakov.unitcast.parser.core.catalog.Scored
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.catalog.WordReading
@@ -19,13 +21,12 @@ internal enum class Precedence {
 internal class PhraseMeanings(
     private val tokens: TokenList,
     private val lexicon: Lexicon,
-    private val region: String,
     private val priorities: Priorities,
     private val choices: List<ReadingChoice>,
     private val precedence: Precedence,
-    private val languages: WordLanguages = WordLanguages(tokens, lexicon, region, priorities),
+    private val languages: WordLanguages = WordLanguages(tokens, lexicon, priorities),
 ) {
-    private val units = HashMap<Pair<Int, Int>, List<UnitSpelling>>()
+    private val units = HashMap<Pair<Int, Int>, List<Scored<UnitSpelling>>>()
 
     /**
      * Units whose name has these tokens. If [isNumbered], the name has to begin with a number: only a slash or a word
@@ -33,26 +34,36 @@ internal class PhraseMeanings(
      */
     fun unitsAt(start: Int, end: Int, isNumbered: Boolean = false): List<UnitSpelling> {
         val isNumber = tokens[start] is Token.Number
-        return if (isNumber == isNumbered) units.getOrPut(start to end) { readUnits(start, end) } else emptyList()
+        return if (isNumber == isNumbered) scoredAt(start, end).map { it.value } else emptyList()
     }
 
-    private fun readUnits(start: Int, end: Int): List<UnitSpelling> {
-        val meanings = meaningsAt(start, end)
-        val spellings = lexicon.unitsOf(tokens.key(start, end), region, priorities.ranks, meanings.map { it.language })
-        val other = meanings.indexOfFirst { it.suffix != null || lexicon.relations.hold(it) }.takeIf { it >= 0 }
-        val later = meanings.drop((other ?: return spellings) + 1).map { it.language }
-        return spellings.map { if (it.language in later) it.asLater() else it }
+    /**
+     * Whether these tokens are more likely a number or another word of a language that knows no unit with this name.
+     */
+    fun isWord(start: Int, end: Int): Boolean {
+        val best = partsAt(start, end).firstOrNull() ?: return false
+        return languages.meaningsAt(start, end).none { it.language == best.language && it.units.isNotEmpty() }
     }
 
-    /** Whether the best language only knows this phrase as a word between two values. */
-    fun isRelation(start: Int, end: Int): Boolean =
-        meaningsAt(start, end).firstOrNull()?.let(lexicon.relations::hold) == true
+    /**
+     * How many times likelier the usual meaning of these tokens is than this [reading]. A habit makes its own meaning
+     * likelier, but no other one less likely.
+     */
+    fun distanceOf(start: Int, end: Int, reading: Reading): Double {
+        val scored = scoredAt(start, end)
+        return scored.maxOf { it.everybody } / scored.first { it.value.reading == reading }.score
+    }
 
-    /** The meanings of a phrase, the one that the user has picked first. */
-    private fun meaningsAt(start: Int, end: Int): List<Meaning> {
+    private fun scoredAt(start: Int, end: Int) = units.getOrPut(start to end) {
+        val codes = languages.meaningsAt(start, end).map { it.language }
+        lexicon.unitsOf(tokens.key(start, end), priorities, languages.weightsAt(start, end, codes))
+    }
+
+    /** The words and units that a phrase can be, the one that the user has picked first. */
+    private fun partsAt(start: Int, end: Int): List<Meaning> {
         val picked = pickedAt(start, end)
-        val meanings = languages.meaningsAt(start, end)
-        return if (picked is WordReading) meanings.sortedBy { it.word != picked } else meanings
+        val parts = languages.partsAt(start, end)
+        return if (picked is WordReading) parts.sortedBy { it.word != picked } else parts
     }
 
     /** What the user has picked for this phrase, if it can mean that. */
@@ -61,12 +72,7 @@ internal class PhraseMeanings(
         val reading = choices.find { it.span == span }?.reading
         return when (reading) {
             is WordReading -> reading.takeIf { languages.meaningsAt(start, end).any { it.word == reading } }
-
-            is UnitReading -> reading.takeIf {
-                val codes = languages.meaningsAt(start, end).map { it.language }
-                lexicon.unitsOf(tokens.key(start, end), region, emptyMap(), codes).any { it.reading == reading }
-            }
-
+            is UnitReading -> reading.takeIf { languages.meaningsAt(start, end).any { reading in it.units } }
             else -> null
         }
     }
@@ -85,17 +91,19 @@ internal class PhraseMeanings(
 
     private fun ranked(known: List<KnownPhrase>, start: Int, end: Int): List<RankedUse> {
         val picked = pickedAt(start, end)
-        val meanings = meaningsAt(start, end)
-        val indexes = meanings.withIndex().associate { (index, meaning) -> meaning.language to index }
+        val parts = partsAt(start, end)
+        val indexes = parts.withIndex().filter { (_, part) -> part.uses.isNotEmpty() }
+            .associate { (index, part) -> part.language to index }
         return when {
             picked is UnitReading -> known.filter { it.language == null }.map { RankedUse(it.use) }
 
-            meanings.size < 2 -> known.map { RankedUse(it.use) }
+            parts.distinctBy { it.language }.size < 2 -> known.map { RankedUse(it.use) }
 
             else -> known.sortedBy { indexes[it.language] ?: -1 }.mapNotNull { phrase ->
                 val index = indexes[phrase.language] ?: 0
-                val others = meanings.filter { it.language != phrase.language }
-                lexicon.relations.behind(phrase.use, meanings.take(index), others)
+                val (earlier, later) = listOf(parts.take(index), parts.drop(index))
+                    .map { part -> part.filter { it.language != phrase.language } }
+                lexicon.relations.behind(phrase.use, earlier, earlier + later)
             }
         }
     }
@@ -103,10 +111,11 @@ internal class PhraseMeanings(
     /** The letters at [start] that multiply the number before them. */
     fun suffixAt(start: Int): NumberSuffix? {
         val isLetters = start > 0 && tokens[start] is Token.Word && tokens[start - 1] is Token.Number
-        val meanings =
-            if (isLetters && pickedAt(start, start + 1) !is UnitReading) meaningsAt(start, start + 1) else emptyList()
-        val earlier = meanings.takeWhile { it.suffix == null }
-        val suffix = meanings.getOrNull(earlier.size)?.suffix
+        val parts =
+            if (isLetters && pickedAt(start, start + 1) !is UnitReading) partsAt(start, start + 1) else emptyList()
+        val best = parts.find { it.suffix != null }
+        val suffix = best?.suffix
+        val earlier = parts.takeWhile { it !== best }.filter { it.language != best?.language }
         return when {
             suffix == null -> null
             earlier.any { language -> language.uses.any { it is WordUse.Number } } -> null

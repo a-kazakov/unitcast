@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.catalog
 
-import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
+import net.akazakov.unitcast.parser.core.Score
+import net.akazakov.unitcast.parser.core.token.Priorities
 import net.akazakov.unitcast.parser.core.token.foldedKey
 import net.akazakov.unitcast.parser.core.token.phraseKey
 
@@ -40,66 +41,31 @@ public class UnitCatalog(
     internal val phrases: Set<String> get() = spellingsByKey.keys
 
     /**
-     * Spellings of the [phrase] by priority. The case of the letters is a hint: those in exactly this case come first,
-     * but the same letters in every other case follow them. Spellings that nobody expects from a word in another case
-     * are left out if there is anything else.
-     *
-     * Of spellings that are equally exact, those with a [preference] come first, the smallest number before the others,
-     * and then those of the [region]. But a full name keeps its meaning, because the parsed line consists of full
-     * names.
-     *
-     * The spellings are those of the [languages], all of the first one before those of the next.
+     * Spellings of the [phrase] with their scores, the best one first. In each language the place in the data counts:
+     * the spellings with the same case come first, and of those the local ones.
      */
     internal fun find(
         phrase: String,
-        region: String?,
-        preference: Map<Reading, Int> = emptyMap(),
-        languages: List<String> = emptyList(),
-    ): List<UnitSpelling> {
-        val all = spellingsByKey[foldedKey(phrase)].orEmpty()
-        val isGuess = all.none { it.key == phrase || it.spelling.standing != Standing.Rare }
-        return (listOf(null) + languages)
-            .map { language ->
+        priorities: Priorities,
+        weights: Map<String, Double>,
+    ): List<Scored<UnitSpelling>> {
+        val all = spellingsByKey[foldedKey(phrase)].orEmpty().filter { it.key == phrase || it.mayChangeCase }
+        return (listOf(null) + weights.keys)
+            .flatMap { language ->
                 val known = all.filter { it.spelling.language == language }
-                known.filter { it.key == phrase || isGuess || it.spelling.standing != Standing.Rare }
+                    .sortedWith(compareBy({ it.key != phrase }, { it.spelling.isUnlikely }))
+                val readings = localFirst(known, priorities).map { it.spelling.reading }.distinct()
+                known.map { (key, spelling) ->
+                    val hints = (weights[language] ?: 1.0) *
+                        (if (key == phrase) 1.0 else Score.ANOTHER_CASE) *
+                        (if (spelling.isUnlikely) Score.UNLIKELY else 1.0)
+                    val place = readings.indexOf(spelling.reading)
+                    val uses = priorities.usesOf(spelling.reading)
+                    Scored(spelling, Score.of(place, uses) * hints, Score.of(place, uses = 0.0) * hints)
+                }
             }
-            .filter { it.isNotEmpty() }
-            .flatMapIndexed { index, known ->
-                ranked(known, phrase, region, preference).map { if (index > 0) it.asLater() else it }
-            }
-            .distinctBy { it.reading to it.writtenBefore }
-    }
-
-    /** The [known] spellings of one language by priority. */
-    private fun ranked(
-        known: List<Entry>,
-        phrase: String,
-        region: String?,
-        preference: Map<Reading, Int>,
-    ): List<UnitSpelling> {
-        val (exact, others) = known.partition { it.key == phrase }
-        val guessed = others.filter { it.mayChangeCase }
-        return (exact.sortedBy { it.spelling.standing } + guessed.sortedBy { it.isSymbol })
-            .groupBy { tierOf(it, exact) }.toSortedMap().values
-            .flatMap { tier ->
-                val ordered = tier.sortedBy { it.spelling.distanceFrom(region) }
-                val name = ordered.firstOrNull()?.takeIf { it.spelling.isName }
-                val rest = ordered - setOfNotNull(name)
-                listOfNotNull(name) + rest.sortedWith(
-                    compareBy(
-                        { preference[it.spelling.reading] ?: preference.size },
-                        { it.spelling.distanceFrom(region) },
-                    ),
-                )
-            }
-            .map { it.spelling }
-    }
-
-    /** How sure the meaning of this [entry] is, 0 for the usual one, if [exact] are those with the same case. */
-    private fun tierOf(entry: Entry, exact: List<Entry>): Int = when {
-        entry !in exact -> 2
-        entry.spelling.standing == Standing.Second -> 1
-        else -> 0
+            .sortedByDescending { it.score }
+            .distinctBy { it.value.reading to it.value.writtenBefore }
     }
 
     /** What the [text] means without a change of the case of its letters. */
@@ -117,22 +83,29 @@ public class UnitCatalog(
     /** Whether some unit with the folded name [key] may come after its number. */
     internal fun isAfterNumber(key: String): Boolean = spellingsByKey[key].orEmpty().any { it.spelling.writtenAfter }
 
-    /** Spellings of this region first, those of other regions last. */
-    private fun UnitSpelling.distanceFrom(region: String?): Int = when {
-        regions.isEmpty() -> 1
-        region in regions -> 0
-        else -> 2
-    }
+    /** The [known] entries in which each local one takes the spot of the first one that measures the same. */
+    private fun localFirst(known: List<Entry>, priorities: Priorities): List<Entry> =
+        known.filter { it.spelling.isLocal(priorities) }.asReversed().fold(known) { all, entry ->
+            val place = all.indexOfFirst { it.measure == entry.measure }
+            val others = all - entry
+            others.take(place) + entry + others.drop(place)
+        }
 
-    private class Entry(val key: String, val spelling: UnitSpelling) {
-        /** Whether the case of the letters has a meaning. */
-        val isSymbol: Boolean = spelling.caseSensitive
+    private fun UnitSpelling.isLocal(priorities: Priorities) =
+        reading in priorities.local || priorities.region in regions
+
+    private data class Entry(val key: String, val spelling: UnitSpelling) {
+        /** What it measures. */
+        val measure = spelling.reading.factors.map { it.unit.dimension to it.exponent }
 
         /**
          * One letter and a sign could be the beginning of something else, such as a unit and a slash, and two symbols
          * could be two units.
          */
         val mayChangeCase: Boolean =
-            !isSymbol || key.length == 1 || (' ' !in key && key.count(Char::isLetter) > 1)
+            !spelling.caseSensitive || key.length == 1 || (' ' !in key && key.count(Char::isLetter) > 1)
     }
 }
+
+/** A [value] with its [score], and the one that it has for [everybody], without the uses of this user. */
+internal class Scored<T>(val value: T, val score: Double, val everybody: Double)

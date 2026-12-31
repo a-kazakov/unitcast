@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.print
 
 import net.akazakov.unitcast.parser.core.LocaleData
+import net.akazakov.unitcast.parser.core.language.UnitNames
 import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.token.ARGUMENT_SEPARATOR
 import net.akazakov.unitcast.parser.core.tree.Binary
@@ -27,11 +28,11 @@ import net.akazakov.unitcast.parser.core.tree.namedZone
 private const val MINUS = "\u2212"
 
 /** Writes one formula. */
-internal class FormulaWriter(private val words: FormulaWords, private val locale: LocaleData) {
+internal class FormulaWriter(private val words: FormulaWords, private val locale: LocaleData, units: UnitNames) {
     /** Whether the group separator cannot be read, because it would separate the arguments of a function. */
     private var isArgument = false
 
-    private val text = FormulaText(words.units, words.zones) { locale.withNumbersOf(it, areGrouped = !isArgument) }
+    private val text = FormulaText(units, words.zones) { locale.withNumbersOf(it, areGrouped = !isArgument) }
 
     fun finish(): ParsedLine = text.finish()
 

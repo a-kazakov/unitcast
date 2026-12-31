@@ -67,13 +67,13 @@ class EngineCalculator(
                 now = now,
                 zone = zone,
                 rates = current,
-                options = optionsOf(MOST_ANSWERS, picks, liked, spoken),
+                options = optionsOf(MOST_ANSWERS, picks, liked, spoken, localUnits(home(), current)),
             )
             val reader = currentReader()
             val engine = reader.engine.await()
             val response = engine.answer(request)
             val ranked = liked.keys.toList()
-            val words = reader.wordsFor(locale, ranked + spoken.keys)
+            val words = reader.wordsFor(Preferences(locale, liked, spoken, request.options.local))
             val units = engine.unitsAfter(request, response, ranked, startingUnits(locale.country)) { key ->
                 words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()
             }
@@ -91,17 +91,25 @@ class EngineCalculator(
 
     /** An [engine] for the [languages]. */
     private class Reader(val languages: UsedLanguages, val engine: Deferred<Engine>) {
-        /** The words found so far. Words depend on user preferences, so they serve only one state of those. */
+        /** The words found so far, for the latest state of what they depend on. */
         @Volatile
-        private var words = Words(Locale.ROOT, emptyList())
+        private var words: Words? = null
 
-        fun wordsFor(locale: Locale, liked: List<String>): MutableMap<String, Optional<UnitWord>> {
-            val known = words.takeIf { it.locale == locale && it.preferences == liked }
-            return (known ?: Words(locale, liked).also { words = it }).byUnit
+        fun wordsFor(preferences: Preferences): MutableMap<String, Optional<UnitWord>> {
+            val known = words?.takeIf { it.preferences == preferences }
+            return (known ?: Words(preferences).also { words = it }).byUnit
         }
     }
 
-    private class Words(val locale: Locale, val preferences: List<String>) {
+    /** What decides the meaning of a word. The scores count, not just their order. */
+    private data class Preferences(
+        val locale: Locale,
+        val liked: Map<String, Double>,
+        val spoken: Map<String, Double>,
+        val local: Set<String>,
+    )
+
+    private class Words(val preferences: Preferences) {
         val byUnit = ConcurrentHashMap<String, Optional<UnitWord>>()
     }
 }

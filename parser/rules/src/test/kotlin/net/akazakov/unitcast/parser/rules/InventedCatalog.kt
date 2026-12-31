@@ -82,7 +82,8 @@ private val units =
  * - the zork, its part the zorklet and the part of that, the zorkling, are durations;
  * - the zorkage is one too, but longer than the unit of the clock, the zork;
  * - the FRB and the frobling share one standard, the dreck has another one, and `smidge` is a part of either;
- * - `dax` is heavy first and wet second, `daxy` the other way round in the region `WW`;
+ * - `dax` is heavy first and wet second;
+ * - `lap` is a zork first and a zorklet second, and the other way round in the region `WW`;
  * - `zz` is a glim first and a zork second;
  * - `sunzorko` and `zorkosune` are a zork, or the hour word of another clock;
  * - `unubloop` names one bloop, which nobody counts, and `enbloop` one that holds what is counted;
@@ -118,8 +119,8 @@ internal fun catalogWith(vararg words: LanguageUnit): UnitCatalog = UnitCatalog(
             UnitSpelling("smidge", UnitReading(dreckling)),
             UnitSpelling("dax", UnitReading(heavyDax)),
             UnitSpelling("dax", UnitReading(wetDax)),
-            UnitSpelling("daxy", UnitReading(heavyDax)),
-            UnitSpelling("daxy", UnitReading(wetDax), regions = setOf("WW")),
+            UnitSpelling("lap", UnitReading(zork)),
+            UnitSpelling("lap", UnitReading(zorklet), regions = setOf("WW")),
             UnitSpelling("¤", UnitReading(frob), writtenBefore = true),
             UnitSpelling("gribble", UnitReading(listOf(TemplateFactor(frob, 1)), count = BigDecimal(1000))),
             UnitSpelling("late gribble", UnitReading(frob)),

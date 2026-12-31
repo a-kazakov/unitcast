@@ -54,15 +54,26 @@ fun List<PickedReading>.keptAfterEdit(before: String, after: String): List<Picke
     }
 }
 
-/** What the engine has to know about a user with these [picks], who prefers the units [liked] and the [languages]. */
+/**
+ * What the engine has to know about a user with these [picks], who prefers the units [liked] and the [languages] and
+ * lives where the units [local] are the usual ones.
+ */
 internal fun optionsOf(
     answers: Int,
     picks: List<PickedReading>,
     liked: Map<String, Double>,
     languages: Map<String, Double> = emptyMap(),
+    local: Set<String> = emptySet(),
 ): Options {
     val (seen, chosen) = picks.partition { it.isDefault }
-    return Options(answers, chosen.mapNotNull { it.toChoice() }, liked, seen.mapNotNull { it.toChoice() }, languages)
+    return Options(
+        answers,
+        chosen.mapNotNull { it.toChoice() },
+        liked,
+        seen.mapNotNull { it.toChoice() },
+        languages,
+        local,
+    )
 }
 
 /** Before the name of a place, and before a meaning that does not denote a unit. The code of a unit starts with a digit. */

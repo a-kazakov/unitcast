@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import net.akazakov.unitcast.calculation.PickedReading
 import java.time.Clock
+import java.time.temporal.ChronoUnit
 
 internal const val HISTORY_SIZE = 1_000
 
@@ -56,7 +57,8 @@ class UserData(
     /**
      * The scores of the units that the user has recently used, the highest first. The first map waits for the disk.
      * Every
-     * collector gets the scores of the moment when it starts, because they fade even without a new use.
+     * collector gets the scores of the hour when it starts, because they fade even without a new use. They stay the
+     * same for an hour, so what depends on them can be kept.
      */
     val favourites: Flow<Map<String, Double>> = scoresIn(UNITS)
 
@@ -99,7 +101,7 @@ class UserData(
     private fun scoresIn(list: Preferences.Key<String>): Flow<Map<String, Double>> =
         store.data.map { it[list] }.distinctUntilChanged().map(Scores::decoded)
             .shareIn(scope, SharingStarted.Eagerly, replay = 1)
-            .map { it.ranked(clock.instant()) }
+            .map { it.ranked(clock.instant().truncatedTo(ChronoUnit.HOURS)) }
 
     private fun count(list: Preferences.Key<String>, added: Set<String>, removed: Set<String>) = change { data ->
         data[list] = Scores.decoded(data[list]).after(added, removed, clock.instant()).encoded()

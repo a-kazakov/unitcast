@@ -6,6 +6,7 @@ import net.akazakov.unitcast.language.AnswerWords
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.language.UnitNames
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
@@ -33,6 +34,7 @@ internal class AnswerText(
     private val printer: ParsedLinePrinter,
     private val words: AnswerWords,
     private val units: UnitText,
+    clearNames: UnitNames,
     rates: ExchangeRates,
     /** The units of a query if this user types it, or `null` if it has no meaning. */
     private val unitsIn: (String) -> List<UnitExpression>?,
@@ -40,7 +42,7 @@ internal class AnswerText(
     private val numbers = NumberText(locale)
     private val complex = ScalarText(numbers)
     private val conversion = Conversion(rates)
-    private val combinedText = CombinedText(numbers, units) { text, units ->
+    private val combinedText = CombinedText(numbers, units, clearNames) { text, units ->
         unitsIn(text)?.map(::measureOf) == units.map(::measureOf)
     }
 

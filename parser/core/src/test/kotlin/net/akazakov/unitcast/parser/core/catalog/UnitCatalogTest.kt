@@ -1,8 +1,8 @@
 package net.akazakov.unitcast.parser.core.catalog
 
 import net.akazakov.unitcast.parser.core.blip
-import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
-import net.akazakov.unitcast.parser.core.lapse
+import net.akazakov.unitcast.parser.core.stretch
+import net.akazakov.unitcast.parser.core.token.Priorities
 import net.akazakov.unitcast.parser.core.whirl
 import net.akazakov.unitcast.parser.core.zork
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -10,8 +10,9 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 
 class UnitCatalogTest {
+    private val bloop = CatalogUnit("bloop", stretch, sizeRank = 0)
     private val fullNames =
-        listOf(blip, zork, whirl).flatMap { listOf(name(it.id, it), name(it.id + "s", it)) }
+        listOf(blip, bloop, zork, whirl).flatMap { listOf(name(it.id, it), name(it.id + "s", it)) }
 
     @Test
     fun `exact spellings come before those in another case`() {
@@ -41,39 +42,45 @@ class UnitCatalogTest {
     }
 
     @Test
-    fun `rare and secondary meanings rank behind the usual ones`() {
+    fun `an unlikely meaning ranks behind the others until the user has used it often`() {
         val catalog = catalogOf(
-            sensitive("QW", blip, Standing.Rare),
+            sensitive("QW", blip, isUnlikely = true),
             sensitive("qw", zork),
-            sensitive("qV", blip, Standing.Rare),
-            sensitive("Vv", blip, Standing.Second),
+            sensitive("qV", blip, isUnlikely = true),
+            sensitive("Vv", blip, isUnlikely = true),
             sensitive("Vv", zork),
         )
 
-        assertEquals(listOf(blip, zork), catalog.unitsOf("QW"))
-        assertEquals(listOf(zork), catalog.unitsOf("qw"))
-        assertEquals(listOf(zork), catalog.unitsOf("Qw"))
+        assertEquals(listOf(blip, zork), catalog.unitsOf("QW"), "the case is that of the query")
+        assertEquals(listOf(zork, blip), catalog.unitsOf("qw"))
         assertEquals(listOf(blip), catalog.unitsOf("QV"), "there is no other meaning")
-        val preferred = catalog.find("Vv", region = null, mapOf(UnitReading(blip) to 0))
-        assertEquals(listOf(UnitReading(zork), UnitReading(blip)), preferred.map { it.reading })
+        // The start of the second reading, 1.5, and the uses count a quarter: more than 3 with 10.5 uses.
+        assertEquals(listOf(zork, blip), catalog.unitsOf("Vv", uses = mapOf(blip to 10.4)))
+        assertEquals(listOf(blip, zork), catalog.unitsOf("Vv", uses = mapOf(blip to 10.6)))
     }
 
     @Test
-    fun `spellings of the region come first and those of other regions last`() {
-        val catalog =
-            catalogOf(
-                UnitSpelling("wum", UnitReading(blip), regions = setOf("WW")),
-                spelling("wum", zork),
-                UnitSpelling("wum", UnitReading(whirl), regions = setOf("XX")),
-            )
+    fun `what is local replaces the first one that measures the same`() {
+        val catalog = catalogOf(
+            spelling("wum", whirl),
+            spelling("wum", blip),
+            UnitSpelling("wum", UnitReading(bloop), regions = setOf("XX")),
+        )
 
-        assertEquals(listOf(whirl, zork, blip), catalog.unitsOf("wum", "XX"))
-        assertEquals(listOf(blip, zork, whirl), catalog.unitsOf("wum", "WW"))
-        assertEquals(listOf(zork, blip, whirl), catalog.unitsOf("wum", "YY"))
+        assertEquals(listOf(whirl, bloop, blip), catalog.unitsOf("wum", "XX"))
+        assertEquals(listOf(whirl, blip, bloop), catalog.unitsOf("wum", "YY"))
+        assertEquals(listOf(whirl, bloop, blip), catalog.unitsOf("wum", "YY", local = setOf(bloop)))
+    }
 
-        val preference = mapOf<Reading, Int>(UnitReading(whirl) to 0, UnitReading(blip) to 1)
-        val preferred = catalog.find("wum", "YY", preference).map { it.reading.factors.single().unit }
-        assertEquals(listOf(whirl, blip, zork), preferred, "a preference is stronger than the region")
+    @Test
+    fun `uses are worth as much as the positions in the data say`() {
+        val catalog = catalogOf(spelling("wum", blip), spelling("wum", zork), spelling("wum", whirl))
+
+        assertEquals(listOf(blip, zork, whirl), catalog.unitsOf("wum", uses = mapOf(zork to 1.4)))
+        assertEquals(listOf(zork, blip, whirl), catalog.unitsOf("wum", uses = mapOf(zork to 1.6)))
+        assertEquals(listOf(blip, zork, whirl), catalog.unitsOf("wum", uses = mapOf(whirl to 0.4)))
+        assertEquals(listOf(blip, whirl, zork), catalog.unitsOf("wum", uses = mapOf(whirl to 0.6)))
+        assertEquals(listOf(whirl, blip, zork), catalog.unitsOf("wum", uses = mapOf(whirl to 2.1)))
     }
 
     @Test
@@ -85,11 +92,11 @@ class UnitCatalogTest {
     }
 
     @Test
-    fun `a full name keeps its meaning whatever the user prefers`() {
+    fun `a full name is a form like the others`() {
         val catalog = catalogOf(spelling("blip", zork))
-        val preferred = catalog.find("blip", region = null, mapOf(UnitReading(zork) to 0))
 
-        assertEquals(listOf(blip, zork), preferred.map { it.reading.factors.single().unit })
+        assertEquals(listOf(blip, zork), catalog.unitsOf("blip", uses = mapOf(zork to 1.4)))
+        assertEquals(listOf(zork, blip), catalog.unitsOf("blip", uses = mapOf(zork to 1.6)))
     }
 
     @Test
@@ -109,11 +116,19 @@ class UnitCatalogTest {
 
     private fun name(text: String, unit: CatalogUnit) = UnitSpelling(text, UnitReading(unit), isName = true)
 
-    private fun sensitive(text: String, unit: CatalogUnit, standing: Standing = Standing.Usual) =
-        UnitSpelling(text, UnitReading(unit), caseSensitive = true, standing = standing)
+    private fun sensitive(text: String, unit: CatalogUnit, isUnlikely: Boolean = false) =
+        UnitSpelling(text, UnitReading(unit), caseSensitive = true, isUnlikely = isUnlikely)
 
     private fun catalogOf(vararg spellings: UnitSpelling) = UnitCatalog(fullNames + spellings, zork, angles)
 
-    private fun UnitCatalog.unitsOf(phrase: String, region: String? = null): List<CatalogUnit> =
-        find(phrase, region).map { it.reading.factors.single().unit }
+    private fun UnitCatalog.unitsOf(
+        phrase: String,
+        region: String = "",
+        uses: Map<CatalogUnit, Double> = emptyMap(),
+        local: Set<CatalogUnit> = emptySet(),
+    ): List<CatalogUnit> {
+        val habits = uses.mapKeys<_, _, Reading> { (unit) -> UnitReading(unit) }
+        val priorities = Priorities(emptyList(), region, habits, local = local.map { UnitReading(it) }.toSet())
+        return find(phrase, priorities, emptyMap()).map { it.value.reading.factors.single().unit }
+    }
 }

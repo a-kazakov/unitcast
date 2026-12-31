@@ -25,7 +25,7 @@ private val defaultNow = Instant.parse("2026-12-30T05:36:00Z")
 
 /** The history of a user who uses these [units], the first one most. */
 private fun usesOf(vararg units: String): Map<String, Double> =
-    units.withIndex().associate { (index, unit) -> unit to (units.size - index).toDouble() }
+    units.withIndex().associate { (index, unit) -> unit to (3 * (units.size - index)).toDouble() }
 
 class EngineTest {
     private val engine = Engine()
@@ -124,8 +124,9 @@ class EngineTest {
         assertEquals("−(1 US gallon + 4 US pints)", answer("-$query", locale = britain).main())
         assertEquals("1 US gallon + 4 US pints", answer("1 US gallon + 4 US pints", locale = britain).line())
         assertEquals("3.53 oz", answer("100 g to lb+oz").main())
-        assertEquals("3.53 ounces", answer("100 g to lb+oz", fluid).main())
-        assertEquals("3.53 ounces", answer("3.53 ounces", fluid).line())
+        assertEquals("3.53 oz avdp", answer("100 g to lb+oz", fluid).main())
+        assertEquals("3.53 oz avdp", answer("3.53 oz avdp", fluid).line())
+        assertEquals("100.07 g", answer("3.53 oz avdp to g", fluid).main())
         assertEquals("2 lb 3.27 oz", answer("1000 g to lb+oz", fluid).main())
     }
 
@@ -365,6 +366,7 @@ class EngineTest {
         val fluid = Options(5, favourites = usesOf("fluid-ounce"))
 
         assertEquals("8 US fluid ounces", answered("8 oz", fluid).parsed.text)
+        assertEquals("5 USD/pound → dollars/100 grams", answered("5 USD/lb in dollars/100g", fluid).parsed.text)
         assertEquals("8 ounces → grams", answered("8 oz in g", fluid).parsed.text)
     }
 

@@ -89,7 +89,9 @@ class ReadingsOfUserTest {
         assertEquals("20 nanometers", model.ask("20 nm"))
         model.choose("nautical miles")
         assertEquals("20 nautical miles", model.parsed())
-        assertEquals("one use is enough", "20 nautical miles", model.ask("20 nm"))
+        assertEquals("one use is not enough", "20 nanometers", model.ask("20 nm"))
+        model.choose("nautical miles")
+        assertEquals("two are", "20 nautical miles", model.ask("20 nm"))
         repeat(3) { model.ask("20 nm") }
 
         model.ask("20 nm")
@@ -123,6 +125,7 @@ class ReadingsOfUserTest {
         assertEquals("one choice adds one use", listOf(1.0), data.favourites.first().values.toList())
         assertEquals("December 29, 2026, 1:00 pm Pacific", model.answers().first().text)
         val american = model.state.value.history.first()
+        data.count(data.favourites.first().keys)
 
         model.onTextChange("")
         model.onTextChange(query)
@@ -146,8 +149,11 @@ class ReadingsOfUserTest {
         assertEquals(emptyList<WordChoice>(), model.state.value.result?.words)
         model.onDone()
         val entry = model.state.value.history.single()
-        model.onCopy(model.answers()[1])
-        model.ask(query)
+        repeat(2) {
+            model.onCopy(model.answers()[1])
+            assertEquals(listOf("Portland, Oregon", "Portland, Maine"), places())
+            model.ask(query)
+        }
         assertEquals(listOf("Portland, Maine", "Portland, Oregon"), places())
         model.onTextChange("")
         model.onOpen(entry)
@@ -186,11 +192,11 @@ class ReadingsOfUserTest {
         val data = userData()
         val model = realModel(data, "es", "de")
         assertEquals("the order of the settings", "5 carats", model.parsedAs("5 ct"))
-        listOf("20 Minuten", "20 minutos", "30 Minuten", "").forEach { model.ask(it) }
+        listOf("20 Minuten", "20 minutos", "30 Minuten", "40 Minuten", "50 Minuten", "").forEach { model.ask(it) }
         assertEquals(listOf("de", "es"), data.languageScores.first().keys.toList())
         assertEquals("the languages", "5 euro cents", model.parsedAs("5 ct"))
         assertEquals("the query itself", "5 carats + 30 grams", model.parsedAs("5 ct + 30 g"))
-        data.count(setOf("carat"), removed = emptySet())
+        repeat(2) { data.count(setOf("carat")) }
         assertEquals("the unit", "5 carats", model.parsedAs("5 ct"))
     }
 }

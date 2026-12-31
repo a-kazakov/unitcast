@@ -3,7 +3,6 @@ package net.akazakov.unitcast.language
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
-import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
 import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.language.textOf
 import net.akazakov.unitcast.units.Length
@@ -32,7 +31,7 @@ internal class SpellingBuilder(
         lines.firstForms.forEach { line -> line.forms.forEach { addForm(it, line.id, isOnlyMeaning = false) } }
         lines.names.forEach(::addUnit)
         lines.sets.flatMap { it.symbols.entries }.filterNot { (id, symbol) -> hasForm(id, symbol) }
-            .forEach { (id, symbol) -> add(symbol, id, caseSensitive = true, Standing.Second) }
+            .forEach { (id, symbol) -> add(symbol, id, caseSensitive = true, isUnlikely = true) }
         UnitData.currencies.forEach(::addCurrency)
         lines.currencies.forEach { line -> line.forms.forEach { addForm(it, line.code) } }
         lines.names.forEach { line -> UnitData.definitionOf(line.id).prefixes.forEach { addPrefixed(line, it) } }
@@ -42,7 +41,7 @@ internal class SpellingBuilder(
         val known = collected.mapTo(HashSet()) { it.text }
         lines.names.forEach { line ->
             line.symbol?.all.orEmpty().filterNot { it in known }
-                .forEach { add(it, line.id, caseSensitive = true, Standing.Second) }
+                .forEach { add(it, line.id, caseSensitive = true) }
         }
         lines.names.forEach(::addBinaryReadings)
         val open = collected.flatMap(::withAllLengths)
@@ -73,7 +72,7 @@ internal class SpellingBuilder(
                 form.writtenBefore,
                 setOfNotNull(form.region),
                 form.writtenAfter,
-                form.standing,
+                form.isUnlikely,
                 form.isPart,
                 language = language,
                 singular = lines.singularOf(text),
@@ -101,7 +100,7 @@ internal class SpellingBuilder(
         }
         for (form in line.forms.filter { it.takesPrefixSymbols }) {
             for (symbol in if (form.isLatin) written.latinSymbols else written.symbols) {
-                addUnlessTaken(symbol + form.text, id, caseSensitive = true, prefix.standing)
+                addUnlessTaken(symbol + form.text, id, caseSensitive = true, prefix.isUnlikely)
             }
         }
     }
@@ -111,7 +110,7 @@ internal class SpellingBuilder(
         for (form in line.forms.filter { it.hasBinaryReadings }) {
             for (prefix in UnitData.definitionOf(line.id).prefixes) {
                 prefixes.getValue(prefix.id).borrowed?.let {
-                    add(it + form.text, prefix.id + line.id, caseSensitive = true, Standing.Second)
+                    add(it + form.text, prefix.id + line.id, caseSensitive = true, isUnlikely = true)
                 }
             }
         }
@@ -144,17 +143,17 @@ internal class SpellingBuilder(
         text: String,
         id: String,
         caseSensitive: Boolean = false,
-        standing: Standing = Standing.Usual,
+        isUnlikely: Boolean = false,
         isName: Boolean = false,
     ) {
-        if (plain(text) !in taken) add(text, id, caseSensitive, standing, isName)
+        if (plain(text) !in taken) add(text, id, caseSensitive, isUnlikely, isName)
     }
 
     private fun add(
         text: String,
         id: String,
         caseSensitive: Boolean = false,
-        standing: Standing = Standing.Usual,
+        isUnlikely: Boolean = false,
         isName: Boolean = false,
     ) {
         taken += plain(text)
@@ -162,7 +161,7 @@ internal class SpellingBuilder(
             text,
             readingOf(id),
             caseSensitive,
-            standing = standing,
+            isUnlikely = isUnlikely,
             isName = isName,
             language = language,
             singular = lines.singularOf(text),

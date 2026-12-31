@@ -53,6 +53,9 @@ public class LanguageSet(active: List<String>, shown: String) : LanguagePack {
 
     override val units: UnitWords = shownLanguage.unitWords
 
+    /** Every way to write a unit in the shown language, if a query can have it. */
+    public val shownSpellings: List<UnitSpelling> get() = typed.find { it === shownLanguage }?.spellings.orEmpty()
+
     /** The words for units that a query can have: those that are shown, if this language is active. */
     public val typedUnits: UnitWords = (typed.find { it === shownLanguage } ?: typed.first()).unitWords
 

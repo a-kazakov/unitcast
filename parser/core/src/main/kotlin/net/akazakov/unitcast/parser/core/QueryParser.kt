@@ -18,7 +18,6 @@ import net.akazakov.unitcast.parser.core.token.SilentWords
 import net.akazakov.unitcast.parser.core.token.TokenList
 import net.akazakov.unitcast.parser.core.token.Tokenizer
 import net.akazakov.unitcast.parser.core.token.WordSplitter
-import net.akazakov.unitcast.parser.core.token.isSameAs
 import net.akazakov.unitcast.parser.core.token.silent
 import net.akazakov.unitcast.parser.core.token.withoutSilentWords
 
@@ -55,12 +54,19 @@ public class QueryParser(private val catalog: UnitCatalog, private val pack: Lan
         return if (tokens == null || tokens.size > Limits.TOKENS) {
             ParseResult.Failure(ParseError(Reason.TooComplex, whole))
         } else {
-            // A preference chooses between meanings. A query that has one must not become an error.
-            val usual = Priorities(languages)
-            val spoken = languages.sortedByDescending { query.languages[it] ?: 0.0 }
-            val personal = Priorities(spoken, query.seen, query.preferred)
-            val attempts = if (personal.isSameAs(usual)) listOf(usual) else listOf(personal, usual)
-            val readers = spokenTokens(tokens, query, usual).asSequence().flatMap { list ->
+            // A habit chooses between meanings. A query that has one must not become an error.
+            val usual = Priorities(languages, query.locale.region, local = query.local)
+            val personal = Priorities(
+                languages,
+                query.locale.region,
+                query.preferred,
+                query.seen,
+                query.languages,
+                query.local,
+            )
+            val hasHabits = query.preferred.isNotEmpty() || query.seen.isNotEmpty() || query.languages.isNotEmpty()
+            val attempts = if (hasHabits) listOf(personal, usual) else listOf(usual)
+            val readers = spokenTokens(tokens, query, attempts.first()).asSequence().flatMap { list ->
                 attempts.map { QueryReader(query.choices, Attempts(query, list, it, lexicon, catalog, pack, parts)) }
             }
             val results = readers.map { it.read() }
@@ -69,9 +75,8 @@ public class QueryParser(private val catalog: UnitCatalog, private val pack: Lan
     }
 
     /** The [tokens] as words with a meaning. Each list lacks more of the silent ones. */
-    private fun spokenTokens(tokens: TokenList, query: Query, usual: Priorities): List<TokenList> {
-        fun wordsOf(list: TokenList) =
-            QueryWords(list, lexicon, query.locale.region, usual, query.choices, Precedence.EveryWord)
+    private fun spokenTokens(tokens: TokenList, query: Query, priorities: Priorities): List<TokenList> {
+        fun wordsOf(list: TokenList) = QueryWords(list, lexicon, priorities, query.choices, Precedence.EveryWord)
         val words = wordsOf(tokens)
         val known = LexicalCheck(lexicon, tokens, words, NumberSuffixes(tokens, words)).known()
         val pieces = splitter.split(tokens, known)

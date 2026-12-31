@@ -8,12 +8,19 @@ import java.util.Locale
 private const val HEAD_START = 0.1
 
 /**
+ * The preferred units where the user lives: the currency of the country of [home], if there is one and one of the
+ * [rates] is for it.
+ */
+internal fun localUnits(home: Locale, rates: ExchangeRates): Set<String> =
+    setOfNotNull(currencyOf(home)?.takeIf { rates.perDollar(it) != null })
+
+/**
  * These scores, the highest first, with a small head start for the currency of the country of [home]. Nothing changes
  * if there is no country, no currency of it, or none of the [rates] is for it. It does not count as a use and is not
  * stored.
  */
 internal fun Map<String, Double>.withLocalCurrency(home: Locale, rates: ExchangeRates): Map<String, Double> {
-    val local = currencyOf(home)?.takeIf { rates.perDollar(it) != null } ?: return this
+    val local = localUnits(home, rates).firstOrNull() ?: return this
     return (this + (local to (this[local] ?: 0.0) + HEAD_START)).toList().sortedByDescending { it.second }.toMap()
 }
 

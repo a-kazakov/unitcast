@@ -27,7 +27,6 @@ import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.key
 import java.time.temporal.ChronoUnit
-import kotlin.math.abs
 
 /** The text of a [request] with one meaning, and what it is worth. */
 internal class UnderstoodQuery(
@@ -37,12 +36,16 @@ internal class UnderstoodQuery(
     private val language: LanguageSet,
     private val unitText: UnitText,
     private val catalog: UnitCatalog,
-    /** The units of a query if this user types it, or `null` if it has no meaning. */
-    private val unitsIn: (String) -> List<UnitExpression>?,
+    clear: ClearNames,
+    /** What a text means if this user types it, or `null` if it has no meaning. */
+    private val meaningOf: (String) -> Node?,
 ) {
+    private val unitsIn = { text: String -> meaningOf(text)?.units() }
+    private val clearNames = clear.of(unitsIn)
     private val here = language.zones.nameOf(request.zone)
     private val evaluator = Evaluator(request.rates, here)
     private val target = (parsed.tree as? Convert)?.target
+    private val targetNames = TargetNames(request.text, target, unitText)
 
     /** The ambiguous words of the target, whose readings are answers, and all others, whose readings are choices. */
     private val targetWords: List<AmbiguousWord>
@@ -97,12 +100,10 @@ internal class UnderstoodQuery(
      * case than the word's are not among them, unless there are no others: `ms` are milliseconds.
      */
     private fun choicesOf(word: AmbiguousWord): List<ReadingChoice> {
-        val written = catalog.readingsOf(textOf(word))
+        val written = catalog.readingsOf(targetNames.textOf(word))
         val likely = word.options.filter { it !is UnitReading || it in written || written.isEmpty() }
         return (listOf(word.selected) + likely).distinct().map { ReadingChoice(word.span, it) }
     }
-
-    private fun textOf(word: AmbiguousWord): String = request.text.substring(word.span.start, word.span.end)
 
     val evaluation: Evaluation = evaluator.evaluate(parsed.tree)
 
@@ -123,31 +124,20 @@ internal class UnderstoodQuery(
         }
 
     /**
-     * The line for this [tree]. A word of the target that means several units or places stays ambiguous. If only the
-     * length of the unit is open, the line has the one of the main answer.
+     * The line for this [tree], which means the same if this user types it. A word of the target that means several
+     * units or places stays ambiguous. If only the length of the unit is open, the one from the main answer is used.
      */
     private fun lineOf(tree: Node): ParsedLine {
-        val line = printer.print(evaluator.withLengths(tree), request.locale)
+        val shown = evaluator.withLengths(tree)
+        val plain = printer.print(shown, request.locale)
+        val clear = printer.print(shown, request.locale, clearNames)
+        val isClear = clear.text == plain.text ||
+            meaningOf(plain.text)?.let(evaluator::withLengths)?.hasSameMeaningAs(shown) == true
         val words = openWords.filter { word ->
             val index = targetWords.indexOf(word)
             targets.distinctBy { it.readings[index].usual() }.size > 1
         }
-        return words.fold(line) { all, word -> all.renamed(word.span, plainNameOf(word), powerOf(word)) }
-    }
-
-    /** The power of the [word] in the target: 2 for `ft²`, whatever power of another unit a foot is. */
-    private fun powerOf(word: AmbiguousWord): Int {
-        val factor = (target as? Target.Unit)?.expression?.factors?.find { it.span == word.span }
-        val own = (word.selected as? UnitReading)?.factors?.first()
-        return if (factor == null || own == null) 1 else abs(factor.exponent / own.exponent)
-    }
-
-    /** What the names of the places have in common, or else the [word] as it is in the query. */
-    private fun plainNameOf(word: AmbiguousWord): String {
-        val names = word.options.map { if (it is ZoneReading) unitText.name(it) else "" }
-        val common = names.reduce { all, name -> all.commonPrefixWith(name) }.trimEnd { !it.isLetterOrDigit() }
-        val isName = common.isNotEmpty() && names.none { it.getOrNull(common.length)?.isLetterOrDigit() == true }
-        return if (isName) common else textOf(word)
+        return words.fold(if (isClear) plain else clear, targetNames::write)
     }
 
     /**
@@ -222,7 +212,7 @@ internal class UnderstoodQuery(
         val now = request.now.truncatedTo(ChronoUnit.SECONDS)
         // One more, because one of them may be left out.
         val wanted = AnswerRequest(options.answers + 1, favourites, units, now, here, request.locale.region)
-        val text = AnswerText(request.locale, printer, language.answers, unitText, request.rates, unitsIn)
+        val text = AnswerText(request.locale, printer, language.answers, unitText, clearNames, request.rates, unitsIn)
         return Converter(request.rates).answersTo(result, wanted).map { names.withLengths(text.show(it), unitsOf(it)) }
             .filterNot(::isQuery)
     }

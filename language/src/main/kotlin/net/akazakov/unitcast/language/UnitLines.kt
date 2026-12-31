@@ -1,7 +1,6 @@
 package net.akazakov.unitcast.language
 
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Singular
-import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
 import net.akazakov.unitcast.units.factorsOf
 import java.math.BigDecimal
 
@@ -96,7 +95,7 @@ internal data class UnitForm(
     private val placed = mark.trimStart('&', '!', '~', '%', '+')
     val text: String = placed.removePrefix("$").removePrefix("<").substringBefore('@')
     val caseSensitive: Boolean = mark.trimStart('&').first() in "!~%"
-    val standing: Standing = if (mark.startsWith("!!")) Standing.Rare else Standing.Usual
+    val isUnlikely: Boolean = mark.startsWith("!!")
     val writtenBefore: Boolean = placed.first() in "$<"
     val writtenAfter: Boolean = !placed.startsWith("<")
 
