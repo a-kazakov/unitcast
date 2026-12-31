@@ -3,7 +3,7 @@
     <string name="language">hi</string>
 
     <string name="query">इनपुट</string>
-    <string name="query_hint">हिसाब करें या बदलें</string>
+    <string name="query_hint">बदलें या हिसाब करें</string>
     <string name="clear">मिटाएँ</string>
     <string name="copy">कॉपी करें</string>
     <string name="copied">कॉपी हो गया</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">दरें\n%1$s</string>
     <string name="unix_time">यूनिक्स समय</string>
 
-    <string name="how_it_works">जो हिसाब करना या बदलना है, उसे आम शब्दों में लिखें।</string>
+    <string name="how_it_works">जो बदलना या हिसाब करना है, उसे आम शब्दों में लिखें।</string>
     <string name="try_this">जैसे:</string>
     <string-array name="examples">
         <item>20 डॉलर को रुपये में</item>

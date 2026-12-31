@@ -3,7 +3,7 @@
     <string name="language">te</string>
 
     <string name="query">ఇన్‌పుట్</string>
-    <string name="query_hint">లెక్కించండి లేదా మార్చండి</string>
+    <string name="query_hint">మార్చండి లేదా లెక్కించండి</string>
     <string name="clear">తొలగించు</string>
     <string name="copy">కాపీ చేయి</string>
     <string name="copied">కాపీ అయింది</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">రేట్లు\n%1$s</string>
     <string name="unix_time">యూనిక్స్ సమయం</string>
 
-    <string name="how_it_works">లెక్కను లేదా మార్పిడిని మామూలు మాటల్లో రాయండి.</string>
+    <string name="how_it_works">మార్పిడిని లేదా లెక్కను మామూలు మాటల్లో రాయండి.</string>
     <string name="try_this">ఇలా ప్రయత్నించండి:</string>
     <string-array name="examples">
         <item>20 డాలర్లు ఎన్ని రూపాయలు</item>

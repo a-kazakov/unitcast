@@ -3,7 +3,7 @@
     <string name="language">fr</string>
 
     <string name="query">Requête</string>
-    <string name="query_hint">Calculer ou convertir</string>
+    <string name="query_hint">Convertir ou calculer</string>
     <string name="clear">Effacer</string>
     <string name="copy">Copier</string>
     <string name="copied">Copié</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">Taux du\n%1$s</string>
     <string name="unix_time">Heure Unix</string>
 
-    <string name="how_it_works">Écrivez un calcul ou une conversion avec des mots simples.</string>
+    <string name="how_it_works">Écrivez une conversion ou un calcul avec des mots simples.</string>
     <string name="try_this">Par exemple :</string>
     <string-array name="examples">
         <item>20 dollars en euros</item>

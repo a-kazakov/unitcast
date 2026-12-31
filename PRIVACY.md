@@ -1,4 +1,4 @@
-# Privacy policy of One-Line Calculator
+# Privacy policy of One-Line Unit Converter
 
 Effective from 30 December 2026.
 

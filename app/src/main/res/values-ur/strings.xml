@@ -3,7 +3,7 @@
     <string name="language">ur</string>
 
     <string name="query">ان پٹ</string>
-    <string name="query_hint">حساب کریں یا تبدیل کریں</string>
+    <string name="query_hint">تبدیل کریں یا حساب کریں</string>
     <string name="clear">صاف کریں</string>
     <string name="copy">کاپی کریں</string>
     <string name="copied">کاپی ہو گیا</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">شرح تبادلہ\n%1$s</string>
     <string name="unix_time">یونکس وقت</string>
 
-    <string name="how_it_works">جو حساب یا تبدیلی کرنی ہو، اسے عام الفاظ میں لکھیں۔</string>
+    <string name="how_it_works">جو تبدیلی یا حساب کرنا ہو، اسے عام الفاظ میں لکھیں۔</string>
     <string name="try_this">مثلاً:</string>
     <string-array name="examples">
         <item>100 ڈالر کتنے روپے</item>

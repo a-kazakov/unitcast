@@ -3,7 +3,7 @@
     <string name="language">ru</string>
 
     <string name="query">Запрос</string>
-    <string name="query_hint">Посчитать или перевести</string>
+    <string name="query_hint">Перевести или посчитать</string>
     <string name="clear">Стереть</string>
     <string name="copy">Копировать</string>
     <string name="copied">Скопировано</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">Курсы на\n%1$s</string>
     <string name="unix_time">Время Unix</string>
 
-    <string name="how_it_works">Напишите обычными словами, что посчитать или перевести.</string>
+    <string name="how_it_works">Напишите обычными словами, что перевести или посчитать.</string>
     <string name="try_this">Например:</string>
     <string-array name="examples">
         <item>20 долларов в евро</item>

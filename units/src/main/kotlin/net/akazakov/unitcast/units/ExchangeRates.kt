@@ -11,8 +11,10 @@ public class ExchangeRates(public val date: LocalDate, perDollar: Map<String, Bi
         require(unitsPerDollar.values.all { it.signum() > 0 }) { "a rate is not positive" }
     }
 
-    /** Whether nothing has changed: neither the date nor a value. */
-    public fun isSameAs(other: ExchangeRates): Boolean = date == other.date && unitsPerDollar == other.unitsPerDollar
+    /** Whether nothing has changed: neither the date nor a value, however many zeros it ends with. */
+    public fun isSameAs(other: ExchangeRates): Boolean =
+        date == other.date && unitsPerDollar.keys == other.unitsPerDollar.keys &&
+            unitsPerDollar.all { (code, rate) -> rate.compareTo(other.unitsPerDollar.getValue(code)) == 0 }
 
     /** The number of units of the currency [code] for one dollar, or `null` if there is no rate. */
     public fun perDollar(code: String): BigDecimal? = unitsPerDollar[code]

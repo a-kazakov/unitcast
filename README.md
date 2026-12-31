@@ -1,7 +1,8 @@
-# One-Line Calculator
+# One-Line Unit Converter
 
-**Just type it.** A calculator and unit converter for Android with one text field: you type a question in plain words
-and get the answer while you type. Above the answer, you always see how the question was understood.
+**Just type it.** A unit and currency converter for Android with one text field: you type what you want to convert in
+plain words and get the answer while you type. It also calculates, with the units in place. Above the answer, you always
+see how your question was understood.
 
 ## Try
 

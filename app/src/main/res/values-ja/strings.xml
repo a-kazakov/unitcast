@@ -3,7 +3,7 @@
     <string name="language">ja</string>
 
     <string name="query">入力</string>
-    <string name="query_hint">計算または換算</string>
+    <string name="query_hint">換算または計算</string>
     <string name="clear">消去</string>
     <string name="copy">コピー</string>
     <string name="copied">コピーしました</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">レート\n%1$s</string>
     <string name="unix_time">UNIX時間</string>
 
-    <string name="how_it_works">計算や換算をふだんの言葉で入力してください。</string>
+    <string name="how_it_works">換算や計算をふだんの言葉で入力してください。</string>
     <string name="try_this">例：</string>
     <string-array name="examples">
         <item>20ドルをユーロに</item>

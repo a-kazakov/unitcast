@@ -18,8 +18,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
@@ -229,7 +231,7 @@ private fun Fact(
     }
 }
 
-/** Its icon turns while the rates are downloaded. */
+/** Its icon turns while the rates are downloaded, and TalkBack says that it is disabled. */
 @Composable
 private fun UpdateButton(isUpdating: Boolean, onClick: () -> Unit) {
     val turn = if (isUpdating) {
@@ -238,7 +240,12 @@ private fun UpdateButton(isUpdating: Boolean, onClick: () -> Unit) {
     } else {
         null
     }
-    IconButton(onClick) {
+    IconButton(
+        onClick,
+        enabled = !isUpdating,
+        // The turning icon stays as visible as the resting one.
+        colors = IconButtonDefaults.iconButtonColors(disabledContentColor = LocalContentColor.current),
+    ) {
         Icon(
             painterResource(R.drawable.ic_refresh),
             stringResource(R.string.update_rates),

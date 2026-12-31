@@ -3,7 +3,7 @@
     <string name="language">pl</string>
 
     <string name="query">Zapytanie</string>
-    <string name="query_hint">Oblicz lub przelicz</string>
+    <string name="query_hint">Przelicz lub oblicz</string>
     <string name="clear">Wyczyść</string>
     <string name="copy">Kopiuj</string>
     <string name="copied">Skopiowano</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">Kursy z\n%1$s</string>
     <string name="unix_time">Czas uniksowy</string>
 
-    <string name="how_it_works">Wpisz obliczenie lub przeliczenie zwykłymi słowami.</string>
+    <string name="how_it_works">Wpisz przeliczenie lub obliczenie zwykłymi słowami.</string>
     <string name="try_this">Na przykład:</string>
     <string-array name="examples">
         <item>100 euro w złotych</item>

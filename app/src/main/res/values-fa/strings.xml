@@ -3,7 +3,7 @@
     <string name="language">fa</string>
 
     <string name="query">عبارت</string>
-    <string name="query_hint">محاسبه یا تبدیل</string>
+    <string name="query_hint">تبدیل یا محاسبه</string>
     <string name="clear">پاک کردن</string>
     <string name="copy">کپی</string>
     <string name="copied">کپی شد</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">نرخ‌ها\n%1$s</string>
     <string name="unix_time">زمان یونیکس</string>
 
-    <string name="how_it_works">یک محاسبه یا تبدیل را با کلمات معمولی بنویسید.</string>
+    <string name="how_it_works">یک تبدیل یا محاسبه را با کلمات معمولی بنویسید.</string>
     <string name="try_this">امتحان کنید:</string>
     <string-array name="examples">
         <item>۲۰ دلار به یورو</item>
