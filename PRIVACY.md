@@ -25,12 +25,12 @@ usually Google; the developer has no access to it.
 
 ## Network
 
-The app goes online only to download the exchange rates, which is needed at most every few hours, also while the app is
-closed. It asks `latest.currency-api.pages.dev` (Cloudflare), and `cdn.jsdelivr.net` (jsDelivr) if the first one does not
-answer. Every phone downloads the same file. As with any download, these servers see your IP address, the time, and the
-version of Android and the model of your device, which Android adds to the request. The request contains no query and no
-identifier of you. See the privacy policies of [Cloudflare](https://www.cloudflare.com/privacypolicy/) and
-[jsDelivr](https://www.jsdelivr.com/terms/privacy-policy).
+The app goes online only to download the exchange rates of the day: when you open it, and every few hours while it is
+closed, but not if it has them already. It asks `latest.currency-api.pages.dev` (Cloudflare), and `cdn.jsdelivr.net`
+(jsDelivr) if the first one does not answer. Every phone downloads the same file. As with any download, these servers see
+your IP address, the time, and the version of Android and the model of your device, which Android adds to the request.
+The request contains no query and no identifier of you. See the privacy policies of
+[Cloudflare](https://www.cloudflare.com/privacypolicy/) and [jsDelivr](https://www.jsdelivr.com/terms/privacy-policy).
 
 Links on the page "About" open in your browser.
 

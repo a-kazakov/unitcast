@@ -1,0 +1,12 @@
+A calculator and unit converter with one text field. You type the question, you get the answer:
+
+5 miles in km
+100 usd in eur
+240 miles at 60 mph
+3 pm Seattle in London
+
+It handles units of measurement, currencies, percentages, time zones, and the functions of a scientific calculator, and you can mix them in one calculation. There are no categories to browse and no keypad: you use your normal keyboard.
+
+Above the answer you always see how your question was understood, so you can trust the result.
+
+No ads, no tracking, no account, nothing to buy. The app works offline and goes online only to update exchange rates. The source code is public: https://github.com/a-kazakov/unitcast

@@ -1,22 +1,51 @@
-# unitcast
+# One-Line Calculator
 
-A one-line calculator and unit converter for Android. Type a request as plain text and see at once how
-it was understood and the answer in the units you need.
+**Just type it.** A calculator and unit converter for Android with one text field: you type a question in plain words
+and get the answer while you type. Above the answer, you always see how the question was understood.
 
-The project is at its foundation stage: the build, the module boundaries and the checks are in place,
-the calculator is not written yet.
+## Try
 
-## Build
+| You type | You get |
+|---|---|
+| `5 miles in km` | 8.04672 km |
+| `100 usd in eur` | today's rate |
+| `240 miles at 60 mph` | 4 h |
+| `$30/h for 90 min` | 45.00 USD |
+| `176 cm to ft+in` | 5 ft 9.29 in |
+| `3 pm Seattle in London` | December 30, 2026, 11:00 pm |
+| `20% off 80` | 64 |
+| `sqrt(3^2 + 4^2)` | 5 |
 
-You need JDK 21 and the Android SDK with `platforms;android-37.2` and `build-tools;36.0.0`. Set
-`ANDROID_HOME`, then run:
+You can mix all of this in one calculation: `(20 eur + 10 usd)/mo over 3 months`.
+
+## Install
+
+Download the APK of the [latest release](https://github.com/a-kazakov/unitcast/releases/latest) and open it on a phone or
+tablet with Android 8 or later.
+
+## Languages
+
+You can write queries in Arabic, Chinese, English, French, German, Hindi, Japanese, Russian, Spanish and Turkish, also
+in several of them at once. The app itself uses the language of your system.
+
+## Privacy
+
+No ads, no tracking, no account; the app goes online only for the exchange rates. See the [privacy policy](PRIVACY.md).
+
+## For developers
+
+Kotlin and Jetpack Compose. The app is called `unitcast` in the code. It is split into Gradle modules: the parser knows no
+units, the units and languages are data, and the evaluator, the converter and the app build on them.
+
+You need JDK 21 and the Android SDK with `platforms;android-37.2` and `build-tools;36.0.0`. Set `ANDROID_HOME`, then run:
 
 ```bash
-./gradlew :app:assembleDebug
+./gradlew :app:assembleDebug                       # build
+./gradlew -q :cli:run --args="'8 oz in liters'"    # try a query without a phone
+./gradlew detekt lint test :app:verifyRoborazziDebug   # the checks
 ```
 
 ## Licence
 
-[LICENSE](LICENSE). The files in `.claude/skills` come from other authors under their own licences, see
-[.claude/skills/SOURCES.md](.claude/skills/SOURCES.md). The names of places come from GeoNames under CC BY 4.0, see
-[NOTICE](NOTICE).
+[LICENSE](LICENSE). The data and libraries of others are listed in [NOTICE](NOTICE), and the files in `.claude/skills` in
+[SOURCES.md](.claude/skills/SOURCES.md).
