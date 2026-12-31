@@ -9,6 +9,8 @@ There are no categories to browse and no From and To boxes: you use your normal 
 
 It can also calculate, with the units in place: (20 eur + 10 usd) / 3, 240 miles at 60 mph, 20% off 80, and the functions of a scientific calculator.
 
+You can type in your own language, or in several at once.
+
 Above the answer you always see how your question was understood. If a word has several meanings, like ounces, you pick the right one.
 
 No ads, no tracking, no account, nothing to buy. The app works offline and goes online only to update exchange rates. The source code is public: https://github.com/a-kazakov/unitcast
