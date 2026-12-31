@@ -2,7 +2,6 @@
 &week:w,day:d,hour:h,minute:m,second:s|joined
 # --- the usual readings of abbreviations that would mean something rarer first
 *watt|!w
-*celsius|!c
 *kilobyte|!kb
 *milliampere-hour|!mah
 *kilogram|!kgs

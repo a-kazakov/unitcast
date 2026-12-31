@@ -69,6 +69,17 @@ class LanguagesTest {
         assertEquals("", answers.filter { own.answer(it) !is Response.Answered }.distinct().joinToString("\n"))
     }
 
+    @ParameterizedTest
+    @MethodSource("languages")
+    fun `a usual abbreviation means the same in every language`(code: String) {
+        for (reader in listOf(Reader(code, "en"), Reader(code, "en", "en"), Reader("en", "en", code))) {
+            assertEquals(
+                listOf("20 degrees Celsius", "1 US gallon", "5 galileos"),
+                listOf("20 c", "1 gal", "5 Gal").map(reader::parsed),
+            )
+        }
+    }
+
     @Test
     fun `of two active languages the first one decides about a word of both`() {
         assertEquals("5 miles → kilometers", Reader("en", "en", "de").parsed("5 Meilen in km"))
