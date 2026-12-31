@@ -26,11 +26,19 @@ internal class Diagnosis(private val state: SearchState, private val search: Sea
             .filterNot { it.value?.type?.isPart == true }
             .partition { it.end >= tokens.size }
         partial.forEach { state.stopAt(it.end) }
-        val best = whole.filter { it.error == null }.minByOrNull { it.evidence.cost }
+        val best = bestOf(whole.filter { it.error == null })
         return if (best == null) {
             Verdict(tree = null, errorOf(whole), chosen = BitSet(), alive = BitSet())
         } else {
             success(best, whole)
+        }
+    }
+
+    /** The cheapest one, or one that reads the words in another way and whose result is simpler by more than that. */
+    private fun bestOf(whole: List<Candidate>): Candidate? {
+        val cheapest = whole.minByOrNull { it.evidence.cost } ?: return null
+        return whole.filter { it === cheapest || it.evidence.differsInWords(cheapest.evidence) }.minBy {
+            it.evidence.cost + Evidence.costOfUnits(state.context.unitsIn(checkNotNull(it.value).type))
         }
     }
 

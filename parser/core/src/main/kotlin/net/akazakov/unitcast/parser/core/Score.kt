@@ -21,6 +21,9 @@ public object Score {
     /** Another word of the query indicates it. It decides whatever the user usually does. */
     public const val SAID: Double = 1000.0
 
+    /** Each unit that the result of the query has with this meaning of a word. */
+    public const val UNIT_OF_RESULT: Double = 0.6
+
     /** How many times smaller than the best score that of a reading may be before it makes the sentence unusual. */
     public const val FAR: Double = 5.0
 

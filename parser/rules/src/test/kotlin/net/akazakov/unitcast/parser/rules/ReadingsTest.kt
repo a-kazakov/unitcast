@@ -134,6 +134,17 @@ class ReadingsTest {
     }
 
     @Test
+    fun `a reading with which the result needs fewer units is likelier`() {
+        // The second reading of the word cancels the unit in the denominator.
+        assertMeanings("8 dax / 2 dollops" to "8 wet daxes ÷ 2 dollops")
+        assertMeanings("8 dax / 2 zorks" to "8 heavy daxes ÷ 2 zorks")
+        // It is one hint among others: 3 × 0.6² against 1.5, and with the uses against 1.5 + uses.
+        val heavy = wordsIn("8 dax").single().options.first()
+        val used = InventedWorld.parse("8 dax / 2 dollops", preferred = listOf(heavy)) as ParseResult.Success
+        assertEquals("8 heavy daxes ÷ 2 dollops", InventedWorld.print(used.tree))
+    }
+
+    @Test
     fun `a choice for another text is ignored`() {
         val wet = wordsIn("8 dax").single().options.last()
 

@@ -45,13 +45,11 @@ internal class PhraseMeanings(
         return languages.meaningsAt(start, end).none { it.language == best.language && it.units.isNotEmpty() }
     }
 
-    /**
-     * How many times likelier the usual meaning of these tokens is than this [reading]. A habit makes its own meaning
-     * likelier, but no other one less likely.
-     */
-    fun distanceOf(start: Int, end: Int, reading: Reading): Double {
+    /** How far this [reading] of these tokens is from what they usually mean. */
+    fun distanceOf(start: Int, end: Int, reading: Reading): Distance {
         val scored = scoredAt(start, end)
-        return scored.maxOf { it.everybody } / scored.first { it.value.reading == reading }.score
+        val score = scored.first { it.value.reading == reading }.score
+        return Distance(ofUser = scored.first().score / score, ofEverybody = scored.maxOf { it.everybody } / score)
     }
 
     private fun scoredAt(start: Int, end: Int) = units.getOrPut(start to end) {
@@ -135,6 +133,15 @@ internal class PhraseMeanings(
     /** The languages of the words that leave no doubt, and of those that the user has decided about. */
     fun usedLanguages(): Set<String> = languages.used { start, end -> pickedAt(start, end) }
 }
+
+/**
+ * How many times likelier than a reading the best one of the same word is.
+ *
+ * @property ofUser the best one for this user.
+ * @property ofEverybody the best one without habits: they make their own meaning likelier, but make no other one
+ * stranger.
+ */
+internal class Distance(val ofUser: Double, val ofEverybody: Double)
 
 /** A meaning of a phrase, which after digits may be less likely than a unit. */
 internal class RankedUse(val use: WordUse, val isBehindUnit: Boolean = false) {

@@ -51,12 +51,17 @@ internal class OpenAngles(
 
     /**
      * The unit at the [place] of an angle whose number is, or is next to, the [node], and next to an angle with the
-     * unit [like]. The unit [without] an effect there comes last, unless a constant asks for it.
+     * unit [like]. The units [without] an effect there come last, unless a constant asks for one.
      */
-    fun unitAt(place: Span, node: Node? = null, without: CatalogUnit? = null, like: CatalogUnit? = null): UnitFactor {
+    fun unitAt(
+        place: Span,
+        node: Node? = null,
+        without: Set<CatalogUnit> = emptySet(),
+        like: CatalogUnit? = null,
+    ): UnitFactor {
         val circle = units.circular.takeIf { node?.isCircular() == true }
         val ordered = listOfNotNull(like?.takeIf { it in ranked }, seen.unitAt(place)) + ranked
-        val likely = ordered.firstOrNull { it != without } ?: ranked.first()
+        val likely = ordered.firstOrNull { unit -> without.none { units.areSame(it, unit) } } ?: ranked.first()
         return UnitFactor(choices.unitAt(place) ?: circle ?: likely, exponent = 1, place, isOpen = true)
     }
 
@@ -67,7 +72,12 @@ internal class OpenAngles(
      * The angle that a plain [number] is where nothing else makes sense. Its unit belongs to the [place], or else
      * directly after the number.
      */
-    fun angle(number: Operand, place: Span? = null, without: CatalogUnit? = null, like: CatalogUnit? = null): Operand {
+    fun angle(
+        number: Operand,
+        place: Span? = null,
+        without: Set<CatalogUnit> = emptySet(),
+        like: CatalogUnit? = null,
+    ): Operand {
         val node = number.node
         val end = Span(node.span.end, node.span.end)
         val unit = UnitExpression(listOf(unitAt(place ?: end, node, without, like)))

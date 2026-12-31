@@ -61,12 +61,6 @@ internal class UnitLine(
         isLogarithmic = "log" in marks,
     )
 
-    /** Whether an angle without a written unit can be in this one. */
-    val isOpenAngle: Boolean = "open" in marks
-
-    /** Whether pi refers to this unit. */
-    val isCircular: Boolean = "pi" in marks
-
     /** The id of the unit that a number directly after this one has, or `null`. */
     val part: String? = textAfter("part:")
 

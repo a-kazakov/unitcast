@@ -4,6 +4,8 @@ import net.akazakov.unitcast.evaluator.Amount
 import net.akazakov.unitcast.evaluator.Evaluation
 import net.akazakov.unitcast.evaluator.Result
 import net.akazakov.unitcast.language.LanguageSet
+import net.akazakov.unitcast.parser.core.DateOrder
+import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
@@ -27,6 +29,8 @@ import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.UnitLengths
 import net.akazakov.unitcast.units.key
 import net.akazakov.unitcast.units.usual
+import java.time.Instant
+import java.time.ZoneOffset
 
 /**
  * Answers a line of text. This is the only entry point that an interface needs.
@@ -48,7 +52,7 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
     private val parser = QueryParser(catalog, language, contextRules)
     private val printer = ParsedLinePrinter(language)
     private val unitText = UnitText(language.units, language.zones)
-    private val clearNames = ClearNames(language)
+    private val clearNames = ClearNames(language, ::meaningsOf)
     private val typedText = UnitText(language.typedUnits, language.zones)
 
     /** Nothing in the [request] is more exact than a second. */
@@ -84,10 +88,13 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
         }
     }
 
-    /** The unit [key] by the shortest of its names in an active language that [isUnderstood]. */
-    private fun wordFor(key: String, isUnderstood: (String) -> Boolean): UnitWord? =
-        unitOf(key)?.let { listOf(typedText.symbol(it), typedText.name(it)) }?.find(isUnderstood)
-            ?.let { UnitWord(key, it) }
+    /**
+     * The unit [key] by the first of its symbol, its name and its other spellings that [isUnderstood], in an active
+     * language.
+     */
+    private fun wordFor(key: String, isUnderstood: (String) -> Boolean): UnitWord? = unitOf(key)
+        ?.let { sequenceOf(typedText.symbol(it), typedText.name(it)) + clearNames.spellingsOf(it) }
+        ?.find(isUnderstood)?.let { UnitWord(key, it) }
 
     private fun treeOf(text: String, request: Request, choices: Boolean = true): Node? {
         val preferences = request.options
@@ -122,6 +129,14 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
         )
     }
 
+    /** The units of a [text] with each reading of its words, whoever types it. `null` if it has no meaning. */
+    private fun meaningsOf(text: String): List<List<UnitExpression>>? {
+        val anybody = Query(text, anywhere, Instant.EPOCH, ZoneOffset.UTC)
+        val parsed = parser.parse(anybody) as? ParseResult.Success ?: return null
+        val readings = parsed.ambiguousWords.flatMap { it.options }
+        return listOf(parsed.tree.units()) + readings.map { listOfNotNull((it as? UnitReading)?.unit()) }
+    }
+
     private fun understood(parsed: ParseResult.Success, request: Request) =
         UnderstoodQuery(parsed, request, printer, language, unitText, catalog, clearNames) {
             treeOf(it, request, choices = false)
@@ -148,6 +163,10 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
         }
     }
 }
+
+/** For texts whose meaning must not depend on where the user lives. */
+private val anywhere =
+    LocaleData(region = "", decimalSeparator = '.', groupSeparator = null, dateOrder = DateOrder.YearFirst)
 
 /** The dimension of an amount that the query does not convert, or `null`. */
 private fun openDimension(result: Result): Dimension? =

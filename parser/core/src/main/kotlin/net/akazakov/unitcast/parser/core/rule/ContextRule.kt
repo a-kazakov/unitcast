@@ -174,6 +174,13 @@ public class RuleContext internal constructor(
 ) {
     internal val usualDenominators: Set<Dimension> get() = catalog.usualDenominators
 
+    /** How many units a value of this [type] needs: none for a number, and one for what a single unit measures. */
+    internal fun unitsIn(type: ValueType): Int = when {
+        type.isPlain -> 0
+        type.kind != ValueType.Kind.Quantity || type.dimension in catalog.dimensions -> 1
+        else -> type.numerators.size + type.denominators.size
+    }
+
     /** Whether two quantities of this [dimension] can be the sides of something that has a unit of its own. */
     public fun isSide(dimension: Dimension): Boolean = dimension * dimension in catalog.dimensions
 }

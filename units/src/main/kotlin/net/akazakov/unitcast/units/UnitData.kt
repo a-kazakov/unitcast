@@ -24,10 +24,14 @@ public object UnitData {
     /** The unit of the first number of a duration with colons. */
     public val clock: CatalogUnit = unit("hour")
 
-    /** The units of angles that a query may leave open. */
-    public val angles: AngleUnits = file.units.filter { it.isOpenAngle }.let { lines ->
-        AngleUnits(lines.map { unit(it.id) }, circular = unit(lines.single { it.isCircular }.id))
-    }
+    /** All units of angles without a prefix. A query may leave open which one it means. */
+    public val angles: AngleUnits = file.units.filter { it.traits.turning == Turning.Angle }.map { definitionOf(it.id) }
+        .let { all ->
+            val circular = all.first { it.scale.factor == Fraction.One }.unit
+            AngleUnits(all.map { it.unit }, circular) { one, other ->
+                definitionOf(one).scale.factor == definitionOf(other).scale.factor
+            }
+        }
 
     /** The codes of the currencies without which exchange rates are not complete. */
     public val mainCurrencies: List<String> get() = currencies.take(MAIN)
