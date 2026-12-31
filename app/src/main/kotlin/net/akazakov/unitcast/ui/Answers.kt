@@ -53,9 +53,9 @@ private const val TEXT_SHARE = 0.87f
 @Composable
 internal fun MainAnswer(result: Result?, isStale: Boolean, copy: CopyState, modifier: Modifier = Modifier) {
     val answer = result?.answers?.firstOrNull() ?: return
-    val text = answer.text
+    val label = answer.label
     Surface(
-        onClick = { copy.copy(answer, text) },
+        onClick = { copy.copy(answer, answer.text) },
         modifier = modifier
             .testTag(Tags.ANSWER)
             .alpha(if (isStale) STALE_ALPHA else 1f)
@@ -67,7 +67,7 @@ internal fun MainAnswer(result: Result?, isStale: Boolean, copy: CopyState, modi
     ) {
         Row(Modifier.padding(horizontal = 20.dp), spacedBy(12.dp), Alignment.CenterVertically) {
             val style = MaterialTheme.typography.headlineLargeEmphasized
-            FittingText(AnnotatedString(ShownText(text).text), style, Modifier.weight(1f).clearOfEdges(), maxLines = 2)
+            FittingText(AnnotatedString(ShownText(label).text), style, Modifier.weight(1f).clearOfEdges(), maxLines = 2)
             if (result.oldRatesDate != null) RatesDate(result.oldRatesDate)
             CopyMark(copy.isCopied(answer))
         }
@@ -99,9 +99,9 @@ internal fun AnswerRow(
     copy: CopyState,
     modifier: Modifier = Modifier,
 ) {
-    val text = answer.text
+    val label = answer.label
     Surface(
-        onClick = { copy.copy(answer, text) },
+        onClick = { copy.copy(answer, answer.text) },
         modifier = modifier
             .testTag(Tags.OPTION)
             .fillMaxWidth()
@@ -114,7 +114,7 @@ internal fun AnswerRow(
     ) {
         Row(Modifier.padding(horizontal = 20.dp), spacedBy(12.dp), Alignment.CenterVertically) {
             val style = MaterialTheme.typography.bodyLarge
-            FittingText(AnnotatedString(ShownText(text).text), style, Modifier.weight(1f).clearOfEdges(), maxLines = 2)
+            FittingText(AnnotatedString(ShownText(label).text), style, Modifier.weight(1f).clearOfEdges(), maxLines = 2)
             if (answer.kind == ShownAnswer.Kind.Unix) {
                 Text(stringResource(R.string.unix_time), style = MaterialTheme.typography.labelMedium)
             }

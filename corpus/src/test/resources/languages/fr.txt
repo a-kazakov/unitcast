@@ -16,6 +16,7 @@ il y a 3 jours | December 30, 2026 − 3 days
 60 km par heure | 60 kilometers/hour
 2 heures et demie en minutes | 2 hours + 0,5 hours → minutes
 quatre-vingt-dix km en miles | 90 kilometers → miles
+1 234,56 € en livres | 1234,56 EUR → livres (GBP)
 100 chevaux en kW | 100 metric horsepower → kilowatts
 lundi prochain | January 4, 2027
 une tasse en ml | 1 US cup → milliliters
@@ -37,9 +38,14 @@ racine carrée de 2 | sqrt(2)
 à 15h30 | December 30, 2026, 15:30 Luxembourg
 11 heures de la nuit | December 30, 2026, 23:00 Luxembourg
 80 € avec 20% de remise | 80 EUR − 20% × 80 EUR
+15h à Seattle quelle heure à Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
+15h à Seattle quelle heure est-il à Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
+2 millions et demi d'euros | 2 500 000 EUR
 5 kilos et demi | 5 kilograms + 0,5 kilograms
+15 balles en dollars | 15 EUR → dollars (USD)
 8 ares en mètres carrés | 8 square decameters → meters^2
 10 CA$ | 10 CAD
 10 mètres carrés en ft² | 10 meters^2 → feet^2
 1 hectare en ares | 1 hectare → square decameters
 6 ares en m² | 6 square decameters → meters^2
+150 balles en dollars | 150 EUR → dollars (USD)

@@ -2,9 +2,12 @@
 5 dặm sang km | 5 miles → kilometers
 5 dặm bằng bao nhiêu km | 5 miles → kilometers
 20 đô sang euro | 20 USD → EUR
+100 đô là bao nhiêu đồng | 100 USD → VND
+1 triệu đồng sang đô | 1.000.000 VND → USD
 500k + 250k | 500.000 + 250.000
 1,5 tỷ đồng ra đô | 1.500.000.000 VND → USD
 500.000đ sang yên | 500.000 VND → JPY
+50 nghìn đồng | 50.000 VND
 5 feet 7 inch bằng bao nhiêu cm | 5 feet + 7 inches → centimeters
 37 độ C sang độ F | 37 degrees Celsius → degrees Fahrenheit
 37,5 độ | 37,5 degrees Celsius
@@ -26,6 +29,7 @@
 60 cây số một giờ | 60 kilometers/hour
 60 km/giờ | 60 kilometers/hour
 35.000đ/kg | 35.000 VND/kilogram
+3 giờ chiều giờ Tokyo | December 31, 2026, 15:00 Tokyo
 mấy giờ ở Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
 8 giờ sáng giờ Việt Nam ở Paris | December 31, 2026, 8:00 Ho Chi Minh → Paris
 8h30 sáng | December 30, 2026, 8:30 Luxembourg
@@ -50,6 +54,7 @@ nửa tiếng sang giây | (1 ÷ 2) hours → seconds
 nửa cân | (1 ÷ 2) kilograms
 ba phần tư giờ | (3 ÷ 4) hours
 một trăm hai mươi lăm km sang dặm | 125 kilometers → miles
+hai triệu năm trăm nghìn đồng | 2.500.000 VND
 một trăm linh năm | 105
 căn bậc hai của 144 | sqrt(144)
 căn bậc ba của 27 | cbrt(27)

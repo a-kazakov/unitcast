@@ -55,7 +55,12 @@ class UserData(
 
     /** The scores of the units that the user has recently used, the highest first. The first map waits for the disk. */
     val favourites: Flow<Map<String, Double>> =
-        store.data.map { UnitScores.decoded(it[UNITS]).ranked() }.distinctUntilChanged()
+        store.data.map { Scores.decoded(it[UNITS]).ranked() }.distinctUntilChanged()
+            .shareIn(scope, SharingStarted.Eagerly, replay = 1)
+
+    /** The same for the languages in which the user has recently written. */
+    val languageScores: Flow<Map<String, Double>> =
+        store.data.map { Scores.decoded(it[LANGUAGE_SCORES]).ranked() }.distinctUntilChanged()
             .shareIn(scope, SharingStarted.Eagerly, replay = 1)
 
     /** The languages of the queries, or `null` before the first launch. The first value waits for the disk. */
@@ -79,15 +84,20 @@ class UserData(
     }
 
     /** Counts one use of each unit of [added], and takes back one of each unit of [removed]. */
-    fun count(added: Set<String>, removed: Set<String> = emptySet()) = change { data ->
-        data[UNITS] = UnitScores.decoded(data[UNITS]).after(added, removed, clock.instant()).encoded()
-    }
+    fun count(added: Set<String>, removed: Set<String> = emptySet()) = count(UNITS, added, removed)
+
+    /** The same for languages. */
+    fun countLanguages(added: Set<String>, removed: Set<String> = emptySet()) = count(LANGUAGE_SCORES, added, removed)
 
     fun chooseLanguages(languages: List<String>) = change { it[LANGUAGES] = languages.joinToString("\n") }
 
     /** Stores the [first] list, unless there is one. */
     fun setUpLanguages(first: () -> List<String>) = change {
         if (LANGUAGES !in it) it[LANGUAGES] = first().joinToString("\n")
+    }
+
+    private fun count(list: Preferences.Key<String>, added: Set<String>, removed: Set<String>) = change { data ->
+        data[list] = Scores.decoded(data[list]).after(added, removed, clock.instant()).encoded()
     }
 
     private fun change(edit: (MutablePreferences) -> Unit) {
@@ -98,6 +108,7 @@ class UserData(
         val HISTORY = stringPreferencesKey("history")
         val UNITS = stringPreferencesKey("units")
         val LANGUAGES = stringPreferencesKey("languages")
+        val LANGUAGE_SCORES = stringPreferencesKey("language_scores")
     }
 }
 

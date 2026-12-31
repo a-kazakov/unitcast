@@ -1,13 +1,12 @@
 package net.akazakov.unitcast.language
 
-import net.akazakov.unitcast.parser.core.language.ZoneNames
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 import java.time.ZoneId
 import java.time.ZoneOffset
 import kotlin.math.abs
 
 /** Time zones by English names: the curated ones, the places in the data file, and the time zone database. */
-internal object WorldZones : ZoneNames {
+internal object WorldZones {
     private val regions = setOf("Africa", "America", "Asia", "Atlantic", "Australia", "Europe", "Pacific")
 
     /** The holiday is more common than the island; the island has an entry of its own. */
@@ -34,7 +33,8 @@ internal object WorldZones : ZoneNames {
         identifiers.values.sortedDescending().mapNotNull { id -> cityOf(id)?.let { it.lowercase() to id } }.toMap()
     }
 
-    override fun meaningsOf(phrase: String): List<NamedZone> =
+    /** What the English name or the abbreviation [phrase] means. */
+    fun meaningsOf(phrase: String): List<NamedZone> =
         placesOf(phrase).ifEmpty { listOfNotNull(zoneOf(phrase)?.let(::nameOf)) }
 
     private fun placesOf(phrase: String): List<NamedZone> {
@@ -50,13 +50,13 @@ internal object WorldZones : ZoneNames {
         }
     }
 
-    override fun isBeginning(phrase: String): Boolean {
+    fun isBeginning(phrase: String): Boolean {
         val beginning = "${phrase.lowercase()} "
         return byPhrase.keys.any { it.startsWith(beginning) } || Places.isBeginning(phrase) ||
             cities.keys.any { it.startsWith(beginning) }
     }
 
-    override fun nameOf(zone: ZoneId): NamedZone {
+    fun nameOf(zone: ZoneId): NamedZone {
         val offset = zone.normalized() as? ZoneOffset
         return byId[zone]
             ?: cityName(zone)

@@ -1,10 +1,12 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 ५ मैल म्हणजे किती किलोमीटर | 5 miles → kilometers
-100 डॉलर म्हणजे किती रुपये | 100 USD → INR
+100 डॉलर म्हणजे किती रुपये | 100 USD → रुपये (INR)
+५००० रुपये डॉलरमध्ये | 5000 INR → डॉलर (USD)
 1 इंच म्हणजे किती सेमी | 1 inch → centimeters
 5 फूट 7 इंच सेंटीमीटरमध्ये | 5 feet + 7 inches → centimeters
 ७० किलो किती पाउंड | 70 kilograms → pounds
-10 लाख रुपयांचे डॉलर | 1,000,000 INR → USD
+पाच हजार रुपये युरोमध्ये | 5000 INR → EUR
+10 लाख रुपयांचे डॉलर | 1,000,000 INR → डॉलर (USD)
 38°C फॅरनहाइटमध्ये | 38 degrees Celsius → degrees Fahrenheit
 1200 चौरस फूट चौरस मीटरमध्ये | 1200 feet^2 → meters^2
 २ एकर म्हणजे किती चौरस फूट | 2 acres → feet^2
@@ -24,10 +26,13 @@
 25 गुणिले 4 | 25 × 4
 अर्धा तास म्हणजे किती मिनिटे | (1 ÷ 2) hours → minutes
 साडेतीन तास मिनिटांमध्ये | 3.5 hours → minutes
+दोन लाख पन्नास हजार रुपये | 250,000 INR
 1 जानेवारी ते 1 मार्च | March 1, 2027 − January 1, 2027
 पाव किलो | (1 ÷ 4) kilograms
 2 तासांमध्ये किती मिनिटे | 2 hours → minutes
 3 दिवसांनी | December 30, 2026 + 3 days
 रात्री 9 वाजता | December 30, 2026, 9:00 pm Luxembourg
 उद्या सकाळी 8 वाजता | December 31, 2026, 8:00 am Luxembourg
+सिएटल दुपारी 3 वाजता लंडन किती वाजले | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
 60 किमी/तास वेगाने 240 किमी | 240 kilometers ÷ 60 kilometers/hour
+अडीच लाख रुपये | 250,000 INR

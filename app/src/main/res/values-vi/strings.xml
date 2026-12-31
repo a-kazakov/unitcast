@@ -46,7 +46,7 @@
 
     <string name="settings">Cài đặt</string>
     <string name="languages">Ngôn ngữ</string>
-    <string name="languages_explained">Ứng dụng hiểu truy vấn bằng các ngôn ngữ này. Nếu một từ có nghĩa trong nhiều ngôn ngữ, ngôn ngữ ở trên sẽ được ưu tiên.</string>
+    <string name="languages_explained">Ứng dụng hiểu truy vấn bằng các ngôn ngữ này. Thứ tự chỉ quan trọng khi cả truy vấn lẫn lịch sử đều không cho biết nghĩa của một từ.</string>
     <string name="add_language">Thêm ngôn ngữ</string>
     <string name="search_language">Tìm kiếm</string>
     <string name="no_such_language">Không có ngôn ngữ này</string>

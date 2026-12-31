@@ -18,6 +18,8 @@ ile ml ma szklanka | 0,25 liters → milliliters
 2 tony w kg | 2 metric tons → kilograms
 5 kwintali w kg | 5 quintals → kilograms
 100 dolarów w złotych | 100 USD → PLN
+100 dolarów ile to złotych | 100 USD → PLN
+100 euro w zł | 100 EUR → PLN
 50 zł w euro | 50 PLN → EUR
 20 funtów w złotych | 20 GBP → PLN
 50 groszy w euro | 50 groszy → EUR
@@ -82,4 +84,5 @@ dziś o 18:00 | December 30, 2026, 18:00 Luxembourg
 wpół do trzeciej | December 30, 2026, 2:30 Luxembourg
 5 zł 50 gr | 5 PLN + 50 groszy
 jutro o 15 | December 31, 2026, 15:00 Luxembourg
+2 i pół miliona złotych | ((2 + 1 ÷ 2) × 1 000 000) PLN
 10 dolców w złotych | 10 USD → PLN

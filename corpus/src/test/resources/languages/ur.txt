@@ -1,10 +1,12 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 5 میل میں کتنے کلومیٹر ہوتے ہیں | 5 miles → kilometers
-100 ڈالر کتنے روپے | 100 USD → PKR
+100 ڈالر کتنے روپے | 100 USD → روپے (PKR)
+500 ریال کو پاکستانی روپے میں تبدیل کریں | 500 SAR → PKR
 1 انچ میں کتنے سینٹی میٹر | 1 inch → centimeters
 5 فٹ 7 انچ سینٹی میٹر میں | 5 feet + 7 inches → centimeters
 70 کلو کو پاؤنڈ میں | 70 kilograms → pounds
-10 لاکھ روپے کتنے ڈالر | 1,000,000 PKR → USD
+پانچ ہزار روپے یورو میں | 5000 PKR → EUR
+10 لاکھ روپے کتنے ڈالر | 1,000,000 PKR → ڈالر (USD)
 38°C فارن ہائیٹ میں | 38 degrees Celsius → degrees Fahrenheit
 5 مرلہ مربع فٹ میں | 5 marlas → feet^2
 2 ایکڑ میں کتنے مربع فٹ | 2 acres → feet^2
@@ -26,8 +28,11 @@
 25 ضرب 4 | 25 × 4
 آدھا گھنٹہ کتنے منٹ | (1 ÷ 2) hours → minutes
 ساڑھے تین گھنٹے منٹوں میں | 3.5 hours → minutes
+دو لاکھ پچاس ہزار روپے | 250,000 PKR
 آدھا کلو | (1 ÷ 2) kilograms
 2 گھنٹے میں کتنے منٹ | 2 hours → minutes
 27 کا مکعب جذر | cbrt(27)
 رات 11 بجے | December 30, 2026, 11:00 pm Luxembourg
 8 گھنٹے کے لیے 1000 روپے | 1000 PKR ÷ 8 hours
+سیئٹل میں دوپہر 3 بجے لندن میں کتنے بجے | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+ڈھائی لاکھ روپے | 250,000 PKR

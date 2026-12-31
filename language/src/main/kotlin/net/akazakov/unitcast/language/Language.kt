@@ -3,7 +3,9 @@ package net.akazakov.unitcast.language
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
+import net.akazakov.unitcast.parser.core.language.CalendarWords
 import net.akazakov.unitcast.parser.core.language.FunctionName
+import net.akazakov.unitcast.parser.core.language.LanguageWords
 import net.akazakov.unitcast.parser.core.language.NumberSuffix
 import net.akazakov.unitcast.parser.core.language.NumberWord
 import net.akazakov.unitcast.parser.core.language.NumberWordKind
@@ -14,10 +16,6 @@ import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.tree.Operator
 import java.math.BigDecimal
 
-/** The lines of `words.txt` with words between two values. */
-internal val relationKeys: Set<String> =
-    setOf("per", "for", "over", "in", "to", "into", "of", "on", "off", "by", "at")
-
 private val common = LanguageFiles("common")
 
 /** The language whose names of units and places stand in for those that another one does not have. */
@@ -27,7 +25,7 @@ private val englishUnits by lazy { UnitLines(LanguageFiles(ENGLISH).lines("names
 private val latinUnits by lazy { UnitLines(common.lines("latin.txt")) }
 
 /** Everything that the data files say about the language with this [code]. */
-internal class Language(val code: String) {
+internal class Language(override val code: String) : LanguageWords {
     private val files = LanguageFiles(code)
     val words: WordLines = WordLines(files.lines("calendar.txt") + files.lines("words.txt") + common.lines("words.txt"))
     val unitLines: UnitLines = UnitLines(
@@ -38,36 +36,20 @@ internal class Language(val code: String) {
     val plurals: PluralRules = PluralRules(words.all("plural").associate { checkNotNull(it.argument) to it.text })
     val unitWords: UnitWords = UnitWords(unitLines, plurals)
 
-    val roles: List<RoleWord> = (words.keys - otherKeys).flatMap { key ->
+    override val roles: List<RoleWord> = (words.keys - otherKeys).flatMap { key ->
         words.map(key) { phrase, entry ->
             val exact = phrase.removePrefix(EXACT)
             RoleWord(exact, WordRole(key), entry.number, caseSensitive = exact != phrase || key in caseSensitiveRoles)
         }
     }
-
-    /** The roles between two values that each phrase has. */
-    val relations: Map<String, Set<String>> by lazy {
-        val words = roles.filter { it.role.id in relationKeys }
-        words.groupBy({ it.phrase }, { it.role.id }).mapValues { it.value.toSet() }
-    }
-    val ruleWords: Set<String> by lazy { roles.mapTo(HashSet()) { it.phrase } }
-    val spellings: List<UnitSpelling> by lazy { SpellingBuilder(unitLines, unitWords).spellings }
-
-    /** What stands for a unit, in lower case. */
-    val unitTexts: Set<String> by lazy { spellings.mapTo(HashSet()) { it.text.lowercase() } }
-
-    /** Whether [text], perhaps without its accents, stands for a unit. */
-    fun hasUnit(text: String): Boolean = keyOf(text) in unitTexts
-
-    /** The words for units without the names of currencies. */
-    val unitForms: Set<String> by lazy { unitLines.names.flatMap { it.forms }.mapTo(HashSet()) { it.text } }
-    val operators: List<OperatorWord> =
+    val spellings: List<UnitSpelling> by lazy { SpellingBuilder(code, unitLines, unitWords).spellings }
+    override val operators: List<OperatorWord> =
         operatorKeys.flatMap { (key, operator) -> words.map(key) { phrase, _ -> OperatorWord(phrase, operator) } }
-    val functions: List<FunctionName> = functionsOf("function", isAfter = false) +
+    override val functions: List<FunctionName> = functionsOf("function", isAfter = false) +
         functionsOf("function-after", isAfter = true)
-    val powerSuffixes: List<PowerWord> = powersOf("exponent-after")
-    val powerPrefixes: List<PowerWord> = powersOf("exponent-before")
-    val numberWords: List<NumberWord> = words.map("number") { phrase, entry ->
+    override val powerSuffixes: List<PowerWord> = powersOf("exponent-after")
+    override val powerPrefixes: List<PowerWord> = powersOf("exponent-before")
+    override val numberWords: List<NumberWord> = words.map("number") { phrase, entry ->
         val value = BigDecimal(checkNotNull(entry.argument))
         NumberWord(phrase, value, kindOf(value))
     } + words.map("myriad") { phrase, entry ->
@@ -78,16 +60,13 @@ internal class Language(val code: String) {
         }
 
     /** The argument is a power of ten. Only the first letter of all is clear without a unit. */
-    val numberSuffixes: List<NumberSuffix> = words.map("letters") { phrase, entry ->
+    override val numberSuffixes: List<NumberSuffix> = words.map("letters") { phrase, entry ->
         NumberSuffix(phrase, BigDecimal.ONE.movePointRight(checkNotNull(entry.number)), standsAlone = false)
     } + words.map("letters-alone") { phrase, entry ->
         NumberSuffix(phrase, BigDecimal.ONE.movePointRight(checkNotNull(entry.number)), standsAlone = true)
     }
 
-    fun isSuffix(text: String): Boolean = numberSuffixes.any { it.text == text }
-
-    val months: Map<String, Int> = numbersOf("month")
-    val weekdays: Map<String, Int> = numbersOf("weekday")
+    override val calendar: CalendarWords = CalendarWords(numbersOf("month"), numbersOf("weekday"))
 
     /** How numbers and dates are written where most people speak this language. */
     val locale: LocaleData by lazy {

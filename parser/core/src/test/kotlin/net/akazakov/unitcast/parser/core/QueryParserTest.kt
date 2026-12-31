@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core
 
 import net.akazakov.unitcast.parser.core.TinyWorld.assertMeanings
+import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.language.RoleWord
 import net.akazakov.unitcast.parser.core.language.WordRole
@@ -287,7 +288,9 @@ class QueryParserTest {
         val twirls = UnitReading(twirl)
 
         fun lineOf(text: String, choices: List<ReadingChoice> = emptyList(), vararg preferred: UnitReading): String {
-            val query = Query(text, TinyWorld.locale, Instant.EPOCH, ZoneOffset.UTC, choices, preferred.toList())
+            val scores: Map<Reading, Double> =
+                preferred.reversed().withIndex().associate { (index, reading) -> reading to index + 1.0 }
+            val query = Query(text, TinyWorld.locale, Instant.EPOCH, ZoneOffset.UTC, choices, scores)
             val result = TinyWorld.parserWith(emptyList()).parse(query) as ParseResult.Success
             val words = result.ambiguousWords.joinToString {
                 "${text.substring(it.span.start, it.span.end)}: ${it.options.size}"

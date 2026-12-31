@@ -10,9 +10,10 @@
 ۱۵۰ پوند چند کیلوئه | 150 pounds → kilograms
 ۷۰ کیلو به پوند | 70 kilograms → pounds
 ۲ مثقال چند گرم | 9.216 grams → grams
-۵۰۰ هزار تومان به دلار | 500,000 tomans → USD
-پنج میلیون تومان چند دلار می‌شود | 5,000,000 tomans → USD
+۵۰۰ هزار تومان به دلار | 500,000 tomans → دلار (USD)
+پنج میلیون تومان چند دلار می‌شود | 5,000,000 tomans → دلار (USD)
 ۲۰ دلار به یورو | 20 USD → EUR
+صد دلار به افغانی | 100 USD → AFN
 ۳۷ درجه سانتیگراد به فارنهایت | 37 degrees Celsius → degrees Fahrenheit
 ۲۵ درجه به فارنهایت | 25 degrees Celsius → degrees Fahrenheit
 ۸۰ متر مربع به فوت مربع | 80 meters^2 → feet^2
@@ -25,6 +26,8 @@
 ۱۰۰ کیلومتر بر ساعت به متر بر ثانیه | 100 kilometers/hour → meters/second
 کیلویی ۵ دلار | 5 USD/kilogram
 ۵ دلار هر کیلو | 5 USD/kilogram
+ساعت ۳ بعدازظهر توکیو | December 31, 2026, 15:00 Tokyo
+ساعت ۳ بعد از ظهر به وقت توکیو | December 31, 2026, 15:00 Tokyo
 ۱۵:۰۰ به وقت لندن | December 30, 2026, 15:00 London, United Kingdom
 ساعت در نیویورک | December 30, 2026, 19:00 Luxembourg → New York
 فردا ساعت ۹ صبح | December 31, 2026, 9:00 Luxembourg
@@ -47,9 +50,13 @@
 ۵ تن به کیلو | 5 metric tons → kilograms
 ۱۰۰ اسب بخار به کیلووات | 100 metric horsepower → kilowatts
 ۵ فوت و ۹ اینچ به سانت | 5 feet + 9 inches → centimeters
+یک میلیون و دویست هزار تومان به یورو | 1,200,000 tomans → EUR
 یک و نیم لیتر به میلی‌لیتر | 1.5 liters → milliliters
 از امروز تا ۱ مارس | March 1, 2027 − December 30, 2026
 منفی ۵ درجه به فارنهایت | −5 degrees Celsius → degrees Fahrenheit
 متری ۵۰ میلیون تومان | 50,000,000 tomans/meter^2
 فردا ساعت ۹ | December 31, 2026, 9:00 Luxembourg
+۱۰۰ دلار به تومان | 100 USD → tomans
+ساعت ۳ بعد از ظهر سیاتل به وقت لندن | December 30, 2026, 15:00 Seattle → London, United Kingdom
+ساعت ۱۵ سیاتل ساعت چند لندن | December 30, 2026, 15:00 Seattle → London, United Kingdom
 ۲ میلیون و نیم تومان | 2,500,000 tomans

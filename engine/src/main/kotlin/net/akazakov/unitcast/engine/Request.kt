@@ -20,18 +20,24 @@ public class Request(
 
 /** What the user sees and prefers. */
 public class Options(
-    /** The largest number of answers that is useful, the main one included. */
+    /** The largest number of useful answers, the main one included. A target that means several has them all. */
     public val answers: Int,
     /** Readings of ambiguous words that the user has picked for this text. */
     public val choices: List<ReadingChoice> = emptyList(),
     /**
      * Keys of the units that the user uses, and how much; every score is above zero. The highest come first among the
      * answers and among the readings of an ambiguous word. The key of a set of units is in [Response.Answered.units]
-     * after the user has asked for it, and that of a place after the user has picked it. Unknown ones are ignored.
+     * after the user has asked for it, that of a place after the user has picked it, and that of a word that means
+     * something else in another language after the user has had such a query. Unknown ones are ignored.
      */
     public val favourites: Map<String, Double> = emptyMap(),
     /** Readings that this text showed the user earlier, at their places. Those that fit come before the favourites. */
     public val readings: List<ReadingChoice> = emptyList(),
+    /**
+     * How much the user writes in each language, from [Response.Answered.languages]. The one with the highest score
+     * decides a word with different meanings in two languages if the query and the [favourites] do not.
+     */
+    public val languages: Map<String, Double> = emptyMap(),
 ) {
     init {
         require(answers >= 1) { "the main answer is always there" }

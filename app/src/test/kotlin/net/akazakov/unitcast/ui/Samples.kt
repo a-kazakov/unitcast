@@ -21,7 +21,7 @@ import java.time.ZoneId
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
-private val engines = ConcurrentHashMap<String, Engine>()
+private val engines = ConcurrentHashMap<List<String>, Engine>()
 
 /** How numbers and dates are written where the test languages are spoken. */
 private fun localeOf(language: String, is24Hour: Boolean) = when (language) {
@@ -40,8 +40,10 @@ private val ratesOfTheDay = ExchangeRates(
         "AED" to "3.6725",
         "ALL" to "83.697",
         "AMD" to "356.05",
+        "AUD" to "1.5358",
         "AZN" to "1.7",
         "BAM" to "1.8337",
+        "BBD" to "2",
         "BDT" to "125.53",
         "BRL" to "5.6782",
         "BYN" to "3.0067",
@@ -54,11 +56,13 @@ private val ratesOfTheDay = ExchangeRates(
         "EUR" to "0.93757",
         "GBP" to "0.79754",
         "GEL" to "2.5854",
+        "HKD" to "7.838",
         "HUF" to "342.87",
         "IDR" to "18483",
         "ILS" to "3.3214",
         "INR" to "89.87",
         "ISK" to "127.14",
+        "JMD" to "158.66",
         "JPY" to "155.73",
         "KGS" to "87.46",
         "KHR" to "4085.5",
@@ -72,6 +76,7 @@ private val ratesOfTheDay = ExchangeRates(
         "MYR" to "4.0615",
         "NOK" to "9.9402",
         "NPR" to "149.85",
+        "NZD" to "1.8605",
         "PHP" to "64.335",
         "PKR" to "276.39",
         "PLN" to "4.1617",
@@ -79,8 +84,11 @@ private val ratesOfTheDay = ExchangeRates(
         "RSD" to "110.1",
         "SAR" to "3.75",
         "SEK" to "10.526",
+        "SGD" to "1.3007",
         "THB" to "34.067",
         "TRY" to "42.93",
+        "TTD" to "6.794",
+        "TWD" to "33.072",
         "TZS" to "2810.4",
         "UAH" to "45.031",
         "UZS" to "12091",
@@ -95,7 +103,7 @@ internal fun usesOf(vararg units: String): Map<String, Double> =
 
 /**
  * What the real engine says about [text] on December 29, 2026, 9:36 pm Pacific, to a user with [favourites] who speaks
- * [language].
+ * [language], or with [languages] in this order, and has recently [spoken] some of them more often.
  */
 internal fun calculated(
     text: String,
@@ -104,15 +112,17 @@ internal fun calculated(
     ratesDate: LocalDate = today,
     is24Hour: Boolean = false,
     language: String = "en",
+    languages: List<String> = listOf(language),
+    spoken: Map<String, Double> = emptyMap(),
 ): Calculation {
-    val engine = engines.getOrPut(language) { Engine(listOf(language)) }
+    val engine = engines.getOrPut(languages) { Engine(languages, shown = language) }
     val request = Request(
         text = text,
         locale = localeOf(language, is24Hour),
         now = Instant.parse("2026-12-30T05:36:00Z"),
         zone = ZoneId.of("America/Los_Angeles"),
         rates = ratesOfTheDay,
-        options = optionsOf(answers = 24, picks, favourites),
+        options = optionsOf(answers = 24, picks, favourites, spoken),
     )
     val response = engine.answer(request)
     val starting = startingUnits(Locale.US.country)
@@ -131,8 +141,10 @@ internal fun result(
     ratesDate: LocalDate = today,
     is24Hour: Boolean = false,
     language: String = "en",
+    languages: List<String> = listOf(language),
 ): Result {
-    val calculation = calculated(text, ratesDate = ratesDate, is24Hour = is24Hour, language = language)
+    val calculation =
+        calculated(text, ratesDate = ratesDate, is24Hour = is24Hour, language = language, languages = languages)
     return (outcomeOf(text, calculation) as Outcome.Success).result
 }
 
@@ -143,7 +155,7 @@ internal fun quantity(number: String, unit: String, key: String? = unit) =
 internal val ounces = result("8 oz")
 
 /** A city in England or in Alabama. */
-internal val birmingham = result("now in Birmingham")
+internal val birmingham = result("3 pm Birmingham")
 internal val francs = result("100 swiss francs")
 internal val long = result("(next Friday at 2:15 UTC - now) at (14 USD/h + 2 EUR/day)")
 internal val moment = result("3 pm in Tokyo")

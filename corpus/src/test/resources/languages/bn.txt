@@ -1,9 +1,11 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 ৫ মাইল কত কিলোমিটার | 5 miles → kilometers
-১০০ ডলার কত টাকা | 100 USD → BDT
+১০০ ডলার কত টাকা | 100 USD → টাকা (BDT)
+20 ডলারকে ইউরোতে | 20 USD → EUR
 ১ ইঞ্চি সমান কত সেন্টিমিটার | 1 inch → centimeters
 ৫ ফুট ৭ ইঞ্চি সেমিতে | 5 feet + 7 inches → centimeters
 ৭০ কেজি কত পাউন্ড | 70 kilograms → pounds
+পাঁচ হাজার টাকা কত ডলার | 5000 BDT → ডলার (USD)
 ১০ লাখ টাকা ইউরোতে | 1,000,000 BDT → EUR
 ৩৮°C ফারেনহাইটে | 38 degrees Celsius → degrees Fahrenheit
 ১২০০ বর্গফুট কত বর্গমিটার | 1200 feet^2 → meters^2
@@ -30,5 +32,7 @@
 রাত ১২টা | December 30, 2026, 12:00 am Luxembourg
 ঘণ্টায় ৬০ কিমি | 60 kilometers/hour
 কেজিতে ১০০ টাকা | 100 BDT/kilogram
+সিয়াটলে বিকাল ৩টা লন্ডনে কয়টা বাজে | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
 ঘণ্টায় ৬০ কিমি বেগে ২৪০ কিমি | 240 kilometers ÷ 60 kilometers/hour
+আড়াই লাখ টাকা | 250,000 BDT
 ১ বিঘা কত শতক | 1 Bengali bigha → acre cents

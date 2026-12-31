@@ -6,15 +6,38 @@ import net.akazakov.unitcast.parser.core.tree.Operator
 import java.math.BigDecimal
 
 /**
- * The words of one language, as data.
+ * The words that a query can have, as data: those of each language, and what all of them share.
  *
  * A phrase is one or more words, numbers and signs, written as in a query. Case does not matter unless a
- * property says so. A phrase may appear in several lists; the parser then tries all its meanings.
+ * property says so. A phrase may appear in several lists; the parser then tries all its meanings. If two languages have
+ * different ones, it is decided per query word which language comes first.
  *
  * `_x` is an ending and `x_` a beginning that is written together with another word. After a number or a sign, an
  * ending needs no word.
  */
 public interface LanguagePack {
+    /** The most important language first. */
+    public val languages: List<LanguageWords>
+
+    /** The names of functions that every language knows. The parsed line shows the first one of each. */
+    public val functions: List<FunctionName>
+
+    /** The first phrase of each constant is the one that the parsed line shows. */
+    public val constants: List<ConstantName>
+    public val numberSyntax: NumberSyntax
+    public val zones: ZoneNames
+    public val units: UnitNames
+
+    /** Signs at the end of a query that have no meaning. */
+    public val ignoredEndings: Set<String>
+    public val printed: PrintedWords
+}
+
+/** The words of one language. */
+public interface LanguageWords {
+    /** Stands for this language in a query and in the spellings of the catalog. */
+    public val code: String
+
     /** The words that context rules listen to, and the silent ones, which the parser leaves out. */
     public val roles: List<RoleWord>
 
@@ -27,21 +50,11 @@ public interface LanguagePack {
     /** Words before a unit that raise it to a power. */
     public val powerPrefixes: List<PowerWord>
 
-    /** The first phrase of each function is the one that the parsed line shows. */
+    /** More names of functions. */
     public val functions: List<FunctionName>
-
-    /** The first phrase of each constant is the one that the parsed line shows. */
-    public val constants: List<ConstantName>
     public val numberWords: List<NumberWord>
     public val numberSuffixes: List<NumberSuffix>
-    public val numberSyntax: NumberSyntax
     public val calendar: CalendarWords
-    public val zones: ZoneNames
-    public val units: UnitNames
-
-    /** Signs at the end of a query that have no meaning. */
-    public val ignoredEndings: Set<String>
-    public val printed: PrintedWords
 }
 
 /** The part that a word plays for a context rule. Each rule documents the roles that it understands. */
@@ -55,16 +68,9 @@ public class RoleWord(
     public val value: Int? = null,
     /** `true` if the phrase has the role only in this mix of upper and lower case. */
     public val caseSensitive: Boolean = false,
-    /** `false` if a phrase after digits is more likely to be a unit, and always one without a space between them. */
-    public val followsDigits: Boolean = true,
 )
 
-public class OperatorWord(
-    public val phrase: String,
-    public val operator: Operator,
-    /** The same as for a [RoleWord]. */
-    public val followsDigits: Boolean = true,
-)
+public class OperatorWord(public val phrase: String, public val operator: Operator)
 
 public class PowerWord(public val phrase: String, public val exponent: Int)
 
@@ -92,8 +98,6 @@ public class NumberWord(
     /** The number itself; for a [NumberWordKind.Fraction] its denominator. */
     public val value: BigDecimal,
     public val kind: NumberWordKind,
-    /** `false` if a different reading is more likely after digits. */
-    public val followsDigits: Boolean = true,
 )
 
 /** How a number word combines with its neighbours. */

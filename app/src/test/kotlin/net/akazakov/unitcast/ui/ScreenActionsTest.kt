@@ -34,10 +34,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
+import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.ui.theme.UnitcastTheme
@@ -117,13 +119,50 @@ class ScreenActionsTest {
     @Test
     fun `a name shared by several places offers all, each by its full name`() {
         screen.show(birmingham, 310, actions = actions)
-        rule.onNodeWithTag(Tags.PARSED).assertTextContains("Birmingham, United Kingdom", substring = true)
-        rule.onNodeWithTag(Tags.ANSWER).assertTextContains("Birmingham, United Kingdom", substring = true)
-        rule.onNodeWithTag(Tags.OPTION).assertTextContains("Birmingham, Alabama", substring = true)
+        rule.onNodeWithTag(Tags.WORD).assertTextEquals("Birmingham, United Kingdom")
         screen.openReadings()
         rule.onNode(hasTestTag(Tags.READING).and(hasText("Birmingham, United Kingdom"))).assertIsSelected()
         rule.onNodeWithText("Birmingham, Alabama").performClick()
-        assertEquals(listOf("pick 7:17:@Birmingham, Alabama"), events)
+        assertEquals(listOf("pick 5:15:@Birmingham, Alabama"), events)
+    }
+
+    @Test
+    fun `a target has no menu, and an answer for each place`() {
+        screen.show(result("now in Birmingham"), 310, actions = actions)
+        rule.onNodeWithTag(Tags.WORD).assertDoesNotExist()
+        rule.onNodeWithTag(Tags.PARSED).assertTextContains("→ Birmingham", substring = true)
+        rule.onNodeWithTag(Tags.ANSWER).assertTextContains("Birmingham, United Kingdom", substring = true)
+        rule.onNodeWithTag(Tags.OPTION).assertTextContains("Birmingham, Alabama", substring = true)
+    }
+
+    @Test
+    fun `the answers for all meanings of a target scroll, and none is left out`() {
+        val dollars = result("100 eur in dollars")
+        screen.show(dollars, 310, actions = actions)
+        val shown = screen.options.size
+        assertTrue("$shown of ${dollars.answers.size}", shown in 3..<dollars.answers.size - 1)
+        dollars.answers.drop(1).forEach { answer ->
+            rule.onNodeWithTag(Tags.OPTIONS).performScrollToNode(hasText(ShownText(answer.label).text))
+        }
+        val last = dollars.answers.last()
+        rule.onNode(hasTestTag(Tags.OPTION).and(hasText(ShownText(last.label).text))).performClick()
+        assertEquals(listOf("copy ${last.key}"), events)
+        // The next query starts at the top.
+        screen.state = ScreenState(result("20 eur in dollars"))
+        rule.waitForIdle()
+        rule.onAllNodesWithTag(Tags.OPTION).onFirst().assertTextContains("AUD", substring = true)
+    }
+
+    @Test
+    fun `w, a week in English and a preposition in Polish, offers what the query would say`() {
+        val query = "1w2d"
+        screen.show(result(query, languages = listOf("en", "pl")), 310, actions = actions)
+        screen.openReadings()
+        rule.onNode(hasTestTag(Tags.READING).and(hasText("1 week + 2 days"))).assertIsSelected()
+        rule.onNodeWithText("1 × 2 days").performClick()
+        val pick = checkNotNull(PickedReading.decoded(events.single().removePrefix("pick ")))
+        val calculation = calculated(query, listOf(pick), languages = listOf("en", "pl"))
+        assertEquals("1 × 2 days", (outcomeOf(query, calculation) as Outcome.Success).result.parsed.text)
     }
 
     @Test

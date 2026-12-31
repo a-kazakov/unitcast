@@ -1,6 +1,11 @@
 package net.akazakov.unitcast.parser.core.tree
 
 import net.akazakov.unitcast.parser.core.AmbiguousWord
+import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.Dimension
+import net.akazakov.unitcast.parser.core.catalog.Reading
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import java.time.ZoneId
 
 /** The form in which a query asks for its answer. */
@@ -26,6 +31,26 @@ public sealed interface Target {
     /** As the number of seconds after the Unix epoch. */
     public data object Timestamp : Target
 }
+
+/**
+ * The same target with the reading [new] instead of [old] for the word at [span], or `null` if this could change more
+ * than the unit: only a unit of the same dimension fits wherever the other one does.
+ */
+public fun Target.exchanged(span: Span, old: Reading, new: Reading): Target? {
+    val isAlike = old is UnitReading && new is UnitReading && old.dimension == new.dimension && old.count == new.count
+    val factors = (this as? Target.Unit)?.expression?.factors.orEmpty()
+    val first = factors.find { it.span == span }?.takeIf { isAlike } ?: return null
+    val sign = first.exponent / (old as UnitReading).factors.first().exponent
+    val exchanged = (new as UnitReading).factors.map { UnitFactor(it.unit, it.exponent * sign, span) }
+    val before = factors.takeWhile { it !== first }
+    val after = factors.drop(before.size).filter { it.span != span }
+    return Target.Unit(UnitExpression(before + exchanged + after))
+}
+
+private val UnitReading.dimension: Dimension
+    get() = factors.fold(Dimension.None) { all, factor ->
+        all * factor.unit.dimension.power(Fraction.of(factor.exponent))
+    }
 
 /** The unit in which a formula continues with a value in this form, or `null` if there is none. */
 internal val Target.unit: UnitExpression?

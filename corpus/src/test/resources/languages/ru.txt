@@ -1,6 +1,7 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 5 миль в км | 5 miles → kilometers
 20 долларов в евро | 20 USD → EUR
+завтра в 15:00 по Токио | December 31, 2026, 15:00 Tokyo
 60 км в час | 60 kilometers/hour
 60 км/ч в м/с | 60 kilometers/hour → meters/second
 время в Аккре | December 30, 2026, 19:00 Luxembourg → Accra
@@ -16,6 +17,7 @@
 в пятницу в 15:00 | January 1, 2027, 15:00 Luxembourg
 с 10:00 до 18:30 | 18:30 − 10:00
 два с половиной часа | (2 + 1 ÷ 2) hours
+полтора миллиона рублей в долларах | 1 500 000 RUB → USD
 сто двадцать пять километров в милях | 125 kilometers → miles
 36,6 градусов в фаренгейт | 36,6 degrees Celsius → degrees Fahrenheit
 100 л.с. в кВт | 100 metric horsepower → kilowatts
@@ -49,4 +51,8 @@ sin(30 град) | sin(30 degrees)
 завтра в 15.30 | December 31, 2026, 15:30 Luxembourg
 11 ночи | December 30, 2026, 23:00 Luxembourg
 сколько дней до 10 августа | August 10, 2027 − December 30, 2026 → days
+3 часа дня в Сиэтле это сколько в Лондоне | December 30, 2026, 15:00 Seattle → London, United Kingdom
+3 pm по Токио | December 31, 2026, 15:00 Tokyo
+2 с половиной миллиона евро | ((2 + 1 ÷ 2) × 1 000 000) EUR
+полтора миллиона долларов | 1 500 000 USD
 10 руб | 10 RUB

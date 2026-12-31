@@ -32,7 +32,7 @@ class AlgebraTest {
     private val moments = MomentAlgebra(Instant.parse("2026-12-30T21:00:00Z").atZone(here.id), here, zork)
     private val algebra = Algebra(
         moments,
-        OpenAngles(TinyWorld.catalog.angles, emptySet(), emptyList(), emptyList(), emptyList()),
+        OpenAngles(TinyWorld.catalog.angles, emptySet(), emptyList(), emptyList(), emptyMap()),
     )
     private val two = Operand.number(BigDecimal(2), span)
     private val tenth = Operand(Percent(two.node, span), ValueType.Percent)

@@ -89,6 +89,9 @@ class UnitcastViewModelTest {
                 listOf(quantity(if (text == "now") clock else text, "km")),
                 usesRates = false,
                 units = emptyList(),
+                languages = emptySet(),
+                readings = emptyList(),
+                hasManyTargets = false,
                 open = null,
             )
         }
@@ -224,68 +227,6 @@ class UnitcastViewModelTest {
     }
 
     private fun UnitcastViewModel.units() = state.value.units.orEmpty().map { it.text }
-
-    @Test
-    fun `the default reading is the one with the highest score`() = runTest(dispatcher) {
-        val data = userData()
-        val model = realModel(data)
-
-        fun ask(text: String): String? {
-            // As the button that clears the field does.
-            model.record()
-            model.onTextChange("")
-            model.onTextChange(text)
-            return model.parsed()
-        }
-        assertEquals("20 nanometers", ask("20 nm"))
-        model.choose("nautical miles")
-        assertEquals("20 nautical miles", model.parsed())
-        assertEquals("one use is enough", "20 nautical miles", ask("20 nm"))
-        repeat(3) { ask("20 nm") }
-
-        ask("20 nm")
-        model.choose("nanometers")
-        assertEquals("20 nanometers", model.parsed())
-        assertEquals("one choice does not outweigh many", "20 nautical miles", ask("20 nm"))
-    }
-
-    @Test
-    fun `a choice after Enter replaces the default in the count`() = runTest(dispatcher) {
-        val data = userData()
-        val model = realModel(data)
-        model.onTextChange("8 oz")
-        model.onDone()
-        assertEquals(listOf("ounce"), data.favourites.first().keys.toList())
-        model.choose("US fluid ounces")
-        assertEquals(listOf("fluid-ounce"), data.favourites.first().keys.toList())
-    }
-
-    @Test
-    fun `a picked place comes first next time, and the history keeps the one that it showed`() = runTest(dispatcher) {
-        val data = userData()
-        val model = realModel(data)
-        val query = "now in Birmingham"
-        model.onTextChange(query)
-        model.onDone()
-        val british = model.state.value.history.single()
-        assertEquals("a default does not add a use", emptyMap<String, Double>(), data.favourites.first())
-
-        model.choose("Birmingham, Alabama")
-        assertEquals("one choice adds one use", listOf(1.0), data.favourites.first().values.toList())
-        assertEquals("December 29, 2026, 11:36 pm Birmingham, Alabama", model.answers().first().text)
-        val american = model.state.value.history.first()
-
-        model.onTextChange("")
-        model.onTextChange(query)
-        assertEquals("December 29, 2026, 9:36 pm Pacific → Birmingham, Alabama", model.parsed())
-        model.onTextChange("")
-        model.onOpen(british)
-        model.onTextChange(query)
-        assertEquals("December 29, 2026, 9:36 pm Pacific → Birmingham, United Kingdom", model.parsed())
-        model.onOpen(american)
-        model.onTextChange(query)
-        assertEquals("December 29, 2026, 9:36 pm Pacific → Birmingham, Alabama", model.parsed())
-    }
 
     @Test
     fun `a history entry keeps its reading when the preferences change`() = runTest(dispatcher) {

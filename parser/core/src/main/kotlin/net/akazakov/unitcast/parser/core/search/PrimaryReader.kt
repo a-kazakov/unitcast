@@ -9,7 +9,6 @@ import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
-import net.akazakov.unitcast.parser.core.token.WordUse
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
@@ -42,7 +41,7 @@ internal class PrimaryReader(
         val scope = scopeAt(start)
         return literals.flatMap { it.read(scope) }.map { match ->
             val cause = match.cause
-            val isUnlikely = (start + 1..<match.end).any(state::hasOtherMeaning)
+            val isUnlikely = (start + 1..<match.end).any(state.words::isUnlikelyNumber)
             val evidence = match.evidence +
                 if (isUnlikely) Evidence.lastResort() + Evidence.of(Likelihood.SecondReading) else Evidence.None
             if (cause == null) {
@@ -149,10 +148,6 @@ internal class PrimaryReader(
         }
     }
 }
-
-/** Whether preceding digits make the numeric reading of the word at [index] unlikely. */
-private fun SearchState.hasOtherMeaning(index: Int): Boolean =
-    tokens[index - 1] is Token.Number && words.numberWordAt(index)?.value?.followsDigits == false
 
 private fun numberCandidate(end: Int, node: NumberLiteral, evidence: Evidence): Candidate =
     good(end, Operand(node, ValueType.Number), evidence)

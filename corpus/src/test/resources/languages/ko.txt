@@ -11,8 +11,10 @@
 한 돈은 몇 그램 | 1 don → grams
 20달러는 몇 유로 | 20 USD → EUR
 100달러는 얼마 | 100 USD
-3만 5천원 달러로 | 35,000 KRW → USD
-1억 2천만원을 달러로 | 120,000,000 KRW → USD
+100달러 한국돈으로 | 100 USD → KRW
+5만원을 달러로 | 50,000 KRW → 달러 (USD)
+3만 5천원 달러로 | 35,000 KRW → 달러 (USD)
+1억 2천만원을 달러로 | 120,000,000 KRW → 달러 (USD)
 만엔은 몇 원 | 10,000 JPY → KRW
 백만 원 유로로 | 1,000,000 KRW → EUR
 섭씨 37도를 화씨로 | 37 degrees Celsius → degrees Fahrenheit
@@ -23,6 +25,7 @@
 500의 20% | 20% × 500
 500의 20퍼센트는 얼마 | 20% × 500
 80000원의 20% 할인 | 80,000 KRW − 20% × 80,000 KRW
+8만원에서 30% 할인 | 80,000 KRW − 30% × 80,000 KRW
 시속 60km | 60 kilometers/hour
 시간당 60km | 60 kilometers/hour
 시속 60km로 5시간 | 60 kilometers/hour × 5 hours
@@ -55,6 +58,8 @@ kg당 5000원 | 5000 KRW/kilogram
 80000원 20% 할인 | 80,000 KRW − 20% × 80,000 KRW
 시간당 15000원 | 15,000 KRW/hour
 밤 11시 | December 30, 2026, 11:00 pm Luxembourg
+시애틀 오후 3시는 런던 몇 시 | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
 3pm 도쿄 | December 31, 2026, 3:00 pm Tokyo
 20불은 몇 원 | 20 USD → KRW
 10 원 | 10 KRW
+10불은 몇 원 | 10 USD → KRW

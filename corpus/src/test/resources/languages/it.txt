@@ -15,10 +15,12 @@ a quanti km equivalgono 5 miglia | 5 miles → kilometers
 37 gradi in fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
 100 dollari in euro | 100 USD → EUR
-5 euro e 50 centesimi in dollari | 5 EUR + 50 euro cents → USD
-2 milioni di euro in dollari | 2.000.000 EUR → USD
-un milione e mezzo di euro in dollari | 1.500.000 EUR → USD
-millecinquecento euro in dollari | 1500 EUR → USD
+1.500 € in dollari | 1500 EUR → dollari (USD)
+5 euro e 50 centesimi in dollari | 5 EUR + 50 euro cents → dollari (USD)
+10000 lire in euro | 10.000 ITL → EUR
+2 milioni di euro in dollari | 2.000.000 EUR → dollari (USD)
+un milione e mezzo di euro in dollari | 1.500.000 EUR → dollari (USD)
+millecinquecento euro in dollari | 1500 EUR → dollari (USD)
 centoventi km in miglia | 120 kilometers → miles
 20% di 500 | 20% × 500
 il 15% su 200 | 15% × 200
@@ -48,6 +50,7 @@ radice cubica di 27 | cbrt(27)
 seno di 30 gradi | sin(30 degrees)
 l'altro ieri | December 28, 2026
 domani alle 15.30 | December 31, 2026, 15:30 Luxembourg
+2 milioni e mezzo di euro | 2.500.000 EUR
 2 ore e mezza | 2 hours + 0,5 hours
 15 euri in USD | 15 EUR → USD
 6 are in metri quadri | 6 square decameters → meters^2

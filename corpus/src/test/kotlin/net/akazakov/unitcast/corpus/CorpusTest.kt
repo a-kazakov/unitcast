@@ -2,21 +2,16 @@ package net.akazakov.unitcast.corpus
 
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ParseResult
-import net.akazakov.unitcast.parser.core.Query
-import net.akazakov.unitcast.parser.core.QueryParser
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.WordReading
 import net.akazakov.unitcast.parser.core.catalog.ZoneReading
-import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.Node
-import net.akazakov.unitcast.parser.rules.contextRules
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import java.time.Instant
-import java.time.ZoneId
 
 /** Rows that contradict other rows or a decision. */
 internal val disputedRows = setOf("82-25")
@@ -108,6 +103,8 @@ class CorpusTest {
     }
 
     private fun idsOf(reading: Reading): String = when (reading) {
+        is WordReading -> reading.id
+
         is ZoneReading -> reading.name
 
         is UnitReading ->

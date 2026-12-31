@@ -26,7 +26,7 @@ class WordOfTwoRolesTest {
         private val expected = HashMap<String, String>()
 
         fun phrases(vararg roles: String): Set<String> =
-            words.roles.filter { it.role.id in roles }.mapTo(LinkedHashSet()) { it.phrase }
+            words.languages.single().roles.filter { it.role.id in roles }.mapTo(LinkedHashSet()) { it.phrase }
 
         val unitNames: Set<String> = words.spellings.mapTo(HashSet()) { it.text }
 

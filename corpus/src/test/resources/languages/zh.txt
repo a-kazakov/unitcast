@@ -3,6 +3,7 @@
 5英里是多少公里 | 5 miles → kilometers
 5公里換算成英里 | 5 kilometers → miles
 20美元兑欧元 | 20 USD → EUR
+100人民币等于多少美元 | 100 CNY → USD
 明天下午3点 | December 31, 2026, 15:00 Luxembourg
 東京時間 | December 30, 2026, 19:00 Luxembourg → Tokyo
 北京时间下午3点30分 | December 31, 2026, 15:30 Beijing
@@ -16,6 +17,7 @@
 摄氏37度是多少华氏度 | 37 degrees Celsius → degrees Fahrenheit
 一百二十五公里 | 125 kilometers
 两个半小时 | 2.5 hours
+3万5千日元换人民币 | 35,000 JPY → CNY
 5斤是多少公斤 | 5 jin → kilograms
 180cm是多少英尺 | 180 centimeters → feet
 80平方米是多少平方英尺 | 80 meters^2 → feet^2
@@ -42,8 +44,11 @@
 晚上8点 | December 30, 2026, 20:00 Luxembourg
 3块5毛 | 3 CNY + 5 jiao
 晚上12点 | December 30, 2026, 0:00 Luxembourg
+西雅图下午3点是伦敦几点 | December 30, 2026, 15:00 Seattle → London, United Kingdom
+西雅图下午3点 伦敦几点 | December 30, 2026, 15:00 Seattle → London, United Kingdom
 时速60英里行驶240英里 | 240 miles ÷ 60 miles/hour
 时速60英里 | 60 miles/hour
+两百五十万人民币 | 2,500,000 CNY
 2万5 | 25,000
 两百五 | 250
 一万五人民币换美元 | 15,000 CNY → USD

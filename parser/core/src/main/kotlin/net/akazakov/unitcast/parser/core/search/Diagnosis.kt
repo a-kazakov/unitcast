@@ -3,6 +3,7 @@ package net.akazakov.unitcast.parser.core.search
 import net.akazakov.unitcast.parser.core.ParseError
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.rule.Level
+import net.akazakov.unitcast.parser.core.token.ends
 import net.akazakov.unitcast.parser.core.tree.Node
 import java.util.BitSet
 
@@ -62,5 +63,5 @@ internal class Diagnosis(private val state: SearchState, private val search: Sea
      * Whether the word at [index] has no meaning but the name of a place, which only counts where a zone can appear.
      */
     private fun isOnlyPlace(index: Int): Boolean = index < tokens.size &&
-        state.words.ends(index).none { state.words.isKnown(index, it) } && state.words.zoneAt(index) != null
+        state.tokens.ends(index).none { state.words.isKnown(index, it) } && state.words.zoneAt(index) != null
 }

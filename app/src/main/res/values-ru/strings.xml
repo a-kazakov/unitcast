@@ -46,7 +46,7 @@
 
     <string name="settings">Настройки</string>
     <string name="languages">Языки</string>
-    <string name="languages_explained">Запросы можно писать на этих языках. Если слово что-то значит в нескольких, выбирается верхний.</string>
+    <string name="languages_explained">Запросы можно писать на этих языках. Их порядок важен, только если ни запрос, ни история не подсказывают, что значит слово.</string>
     <string name="add_language">Добавить язык</string>
     <string name="search_language">Поиск</string>
     <string name="no_such_language">Нет такого языка</string>

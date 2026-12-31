@@ -1,6 +1,8 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 5 миль у км | 5 miles → kilometers
 20 доларів у євро | 20 USD → EUR
+100 баксів у гривнях | 100 USD → UAH
+скільки гривень у 50 доларах | 50 USD → UAH
 скільки км у 5 милях | 5 miles → kilometers
 180 фунтів у кг | 180 pounds → kilograms
 5 футів 11 дюймів у см | 5 feet + 11 inches → centimeters
@@ -59,4 +61,5 @@
 о пів на третю | December 30, 2026, 2:30 Luxembourg
 скільки днів до 24 серпня | August 24, 2027 − December 30, 2026 → days
 5 гривень 50 копійок | 5 UAH + 50 kopiykas
+2 з половиною мільйони гривень | ((2 + 1 ÷ 2) × 1 000 000) UAH
 10 грн | 10 UAH

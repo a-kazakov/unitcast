@@ -1,6 +1,8 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 5 mil ke km | 5 miles → kilometers
 20 dolar ke euro | 20 USD → EUR
+500 ribu rupiah ke ringgit | 500.000 IDR → MYR
+Rp500.000 ke USD | 500.000 IDR → USD
 2,5 juta x 12 | 2.500.000 × 12
 50rb + 25rb | 50.000 + 25.000
 5 kaki 7 inci berapa cm | 5 feet + 7 inches → centimeters
@@ -23,6 +25,7 @@ berapa km dalam 5 mil | 5 miles → kilometers
 15 ribu rupiah sekilo | 15.000 IDR/kilogram
 gaji 5 juta rupiah sebulan | 5.000.000 IDR/30,436875 days
 8 jam sehari | 8 hours/day
+jam 3 sore waktu Tokyo | December 31, 2026, 15:00 Tokyo
 jam berapa di Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
 19:00 WIB di Tokyo | December 31, 2026, 19:00 Jakarta → Tokyo
 besok jam 9 pagi | December 31, 2026, 9:00 Luxembourg
@@ -51,3 +54,5 @@ akar pangkat tiga dari 27 | cbrt(27)
 tiga perempat jam | (3 ÷ 4) hours
 jam setengah 3 | December 30, 2026, 2:30 Luxembourg
 besok jam 8 malam | December 31, 2026, 20:00 Luxembourg
+2,5 juta rupiah | 2.500.000 IDR
+dua setengah juta rupiah | 2.500.000 IDR

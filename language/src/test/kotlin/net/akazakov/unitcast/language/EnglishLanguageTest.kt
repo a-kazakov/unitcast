@@ -14,6 +14,7 @@ import java.util.Locale
 
 class EnglishLanguageTest {
     private val english = LanguageSet(listOf("en"), shown = "en")
+    private val words = english.languages.single()
 
     @Test
     fun `every function and constant has a name`() {
@@ -25,11 +26,11 @@ class EnglishLanguageTest {
     fun `no phrase is listed twice with the same meaning`() {
         val lists =
             listOf(
-                english.roles.map { "${it.role.id}: ${it.phrase}" },
-                english.operators.map { it.phrase },
-                english.functions.map { it.phrase to it.isAfter },
-                english.numberWords.map { it.text },
-                english.numberSuffixes.map { it.text },
+                words.roles.map { "${it.role.id}: ${it.phrase}" },
+                words.operators.map { it.phrase },
+                words.functions.map { it.phrase to it.isAfter },
+                words.numberWords.map { it.text },
+                words.numberSuffixes.map { it.text },
             )
 
         lists.forEach { assertEquals(it.distinct(), it) }
@@ -37,7 +38,7 @@ class EnglishLanguageTest {
 
     @Test
     fun `number words have their values`() {
-        val values = english.numberWords.associate { it.text to it.value.toLong() }
+        val values = words.numberWords.associate { it.text to it.value.toLong() }
 
         assertEquals((0L..19L).toList(), wordsOf(NumberWordKind.Unit).map { values[it] })
         assertEquals((20L..90L step 10).toList(), wordsOf(NumberWordKind.Ten).map { values[it] })
@@ -46,7 +47,7 @@ class EnglishLanguageTest {
 
     @Test
     fun `months and weekdays have full and short names`() {
-        val calendar = english.calendar
+        val calendar = words.calendar
 
         for (month in Month.entries) {
             val name = month.getDisplayName(TextStyle.FULL, Locale.US)
@@ -65,7 +66,7 @@ class EnglishLanguageTest {
     @Test
     fun `the words of the parsed line are words of the language`() {
         val printed = english.printed
-        val phrases = english.roles.map { it.phrase }.toSet()
+        val phrases = words.roles.map { it.phrase }.toSet()
 
         assertEquals("8:30 am", printed.time("8:30", true))
         assertEquals("8:30 pm", printed.time("8:30", false))
@@ -78,9 +79,9 @@ class EnglishLanguageTest {
 
     @Test
     fun `only a thousand needs no unit before the number`() {
-        assertEquals(listOf("k"), english.numberSuffixes.filter { it.standsAlone }.map { it.text })
+        assertEquals(listOf("k"), words.numberSuffixes.filter { it.standsAlone }.map { it.text })
     }
 
     private fun wordsOf(kind: NumberWordKind): List<String> =
-        english.numberWords.filter { it.kind == kind }.map { it.text }
+        words.numberWords.filter { it.kind == kind }.map { it.text }
 }

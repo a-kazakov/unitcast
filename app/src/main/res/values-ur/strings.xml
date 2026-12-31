@@ -46,7 +46,7 @@
 
     <string name="settings">ترتیبات</string>
     <string name="languages">زبانیں</string>
-    <string name="languages_explained">ان پٹ ان زبانوں میں سمجھا جاتا ہے۔ اگر کسی لفظ کا مطلب ایک سے زیادہ زبانوں میں ہو تو اوپر والی زبان کو ترجیح ملتی ہے۔</string>
+    <string name="languages_explained">ان پٹ ان زبانوں میں سمجھا جاتا ہے۔ ان کی ترتیب صرف تب اہم ہے جب نہ ان پٹ اور نہ ہی سرگزشت سے لفظ کا مطلب معلوم ہو۔</string>
     <string name="add_language">زبان شامل کریں</string>
     <string name="search_language">تلاش کریں</string>
     <string name="no_such_language">ایسی کوئی زبان نہیں ہے</string>

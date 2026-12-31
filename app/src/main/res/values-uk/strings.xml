@@ -46,7 +46,7 @@
 
     <string name="settings">Налаштування</string>
     <string name="languages">Мови</string>
-    <string name="languages_explained">Запити можна писати цими мовами. Якщо слово щось означає в кількох мовах, вирішує та, що вище.</string>
+    <string name="languages_explained">Запити можна писати цими мовами. Їхній порядок важливий, лише якщо ні запит, ні історія не підказують, що означає слово.</string>
     <string name="add_language">Додати мову</string>
     <string name="search_language">Пошук</string>
     <string name="no_such_language">Такої мови немає</string>

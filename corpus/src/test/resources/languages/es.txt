@@ -16,7 +16,9 @@ hace 3 días | December 30, 2026 − 3 days
 37 grados en fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 60 km por hora | 60 kilometers/hour
 2 horas y media en minutos | 2 hours + 0,5 hours → minutes
-1.234,56 € en libras | 1234,56 EUR → GBP
+mil quinientos euros en dólares | 1500 EUR → dólares (USD)
+dos millones de pesos en euros | 2.000.000 MXN → EUR
+1.234,56 € en libras | 1234,56 EUR → libras (GBP)
 100 caballos en kW | 100 metric horsepower → kilowatts
 el próximo lunes | January 4, 2027
 1 taza en ml | 1 US cup → milliliters
@@ -30,6 +32,9 @@ raíz cúbica de 27 | cbrt(27)
 mañana a las 15 | December 31, 2026, 15:00 Luxembourg
 a las 12 de la noche | December 30, 2026, 0:00 Luxembourg
 80 € con un 20% de descuento | 80 EUR − 20% × 80 EUR
+3 de la tarde en Seattle qué hora es en Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
+3 pm en Seattle qué hora en Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
+2 millones y medio de pesos | 2.500.000 MXN
 5 kilos y medio | 5 kilograms + 0,5 kilograms
 20 pavos en USD | 20 EUR → USD
 6 áreas en metros cuadrados | 6 square decameters → meters^2
@@ -37,3 +42,4 @@ a las 12 de la noche | December 30, 2026, 0:00 Luxembourg
 10 metros cuadrados en ft² | 10 meters^2 → feet^2
 1 hectárea en áreas | 1 hectare → square decameters
 6 áreas en m² | 6 square decameters → meters^2
+150 pavos en dólares | 150 EUR → dólares (USD)

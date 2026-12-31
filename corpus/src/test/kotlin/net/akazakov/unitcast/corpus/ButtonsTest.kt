@@ -52,7 +52,7 @@ class ButtonsTest {
             val word = engine.targetsAmong(sequenceOf(key), request(amount)).singleOrNull() ?: return@mapNotNull null
             offered++
             val answers = answer("$amount ${word.text}")?.answers?.map { it.key }
-            if (answers == listOf(key)) null else "$amount ${word.text} is $answers, not $key"
+            if (answers?.first() == key) null else "$amount ${word.text} is $answers, not $key"
         }
 
         assertEquals(emptyList<String>(), wrong)

@@ -87,6 +87,21 @@ class UserDataTest {
     }
 
     @Test
+    fun `the languages have scores of their own, which fade like those of the units`() = runTest {
+        process { data ->
+            repeat(3) { data.countLanguages(setOf("ko")) }
+            pass(days = 14)
+            data.countLanguages(setOf("es", "en"), removed = setOf("ko"))
+            data.count(setOf("mile"))
+            assertEquals(mapOf("es" to 1.0, "en" to 1.0), data.languageScores.first())
+        }
+        process { data ->
+            assertEquals(setOf("es", "en"), data.languageScores.first().keys)
+            assertEquals(setOf("mile"), data.favourites.first().keys)
+        }
+    }
+
+    @Test
     fun `the units of a new country take over within days`() = runTest {
         process { data ->
             // Two months in one country, with three uses a day.

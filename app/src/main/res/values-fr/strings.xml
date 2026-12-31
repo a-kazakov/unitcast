@@ -46,7 +46,7 @@
 
     <string name="settings">Paramètres</string>
     <string name="languages">Langues</string>
-    <string name="languages_explained">Les requêtes sont comprises dans ces langues. Si un mot a un sens dans plusieurs d\'entre elles, la plus haute l\'emporte.</string>
+    <string name="languages_explained">Les requêtes sont comprises dans ces langues. Leur ordre ne compte que si ni la requête ni l\'historique ne montrent ce que signifie un mot.</string>
     <string name="add_language">Ajouter une langue</string>
     <string name="search_language">Rechercher</string>
     <string name="no_such_language">Aucune langue de ce nom</string>

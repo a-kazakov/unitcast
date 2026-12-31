@@ -13,6 +13,7 @@ bir buçuk saat | 1,5 hours
 60 km/sa | 60 kilometers/hour
 36,6 derece kaç fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit
 5 kiloyu pounda çevir | 5 kilograms → pounds
+beş bin lira kaç dolar | 5000 TRY → USD
 5 kilometre kaç mildir | 5 kilometers → miles
 10 inç kaç cm | 10 inches → centimeters
 180 libre kaç kilo | 180 pounds → kilograms
@@ -22,6 +23,7 @@ yarım saat kaç dakika | (1 ÷ 2) hours → minutes
 100 bölü 4 | 100 ÷ 4
 250 gram kaç ons | 250 grams → ounces
 gelecek pazartesi | January 4, 2027
+Tokyo saatiyle 15:00 | December 31, 2026, 15:00 Tokyo
 80 TL'den %20 indirim | 80 TRY − 20% × 80 TRY
 10 km/s^2 | 10 kilometers/hour^2
 16'nın karekökü | sqrt(16)
@@ -31,6 +33,8 @@ sinüs 30 derece | sin(30 degrees)
 3 küp | 3^3
 yarın saat 15 | December 31, 2026, 15:00 Luxembourg
 500 lira %20 indirim | 500 TRY − 20% × 500 TRY
+Seattle'da 15:00 Londra'da saat kaç | December 30, 2026, 15:00 Seattle → London, United Kingdom
+2 buçuk milyon lira | 2.500.000 TRY
 10 TL | 10 TRY
 10 metrekare kaç ft² | 10 meters^2 → feet^2
 1 hektar kaç dönüm | 1 hectare → dunams

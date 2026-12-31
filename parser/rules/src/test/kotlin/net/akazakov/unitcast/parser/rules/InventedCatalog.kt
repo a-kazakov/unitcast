@@ -89,7 +89,10 @@ private val units =
  * - the whirl has no dimension;
  * - the zero of the swelter is arbitrary, and `swig` is a swelter first and a fizzle second.
  */
-internal val inventedCatalog: UnitCatalog = UnitCatalog(
+internal val inventedCatalog: UnitCatalog = catalogWith()
+
+/** The same with the words that only one language has, each one for the unit `id`, and for no other one. */
+internal fun catalogWith(vararg words: LanguageUnit): UnitCatalog = UnitCatalog(
     spellings = units.flatMap { unit ->
         setOf(singularOf(unit), pluralOf(unit)).map { UnitSpelling(it, UnitReading(unit), isName = true) }
     } +
@@ -110,7 +113,13 @@ internal val inventedCatalog: UnitCatalog = UnitCatalog(
             UnitSpelling("swig", UnitReading(swelter)),
             UnitSpelling("swig", UnitReading(fizzle)),
             UnitSpelling("warble", UnitReading(listOf(TemplateFactor(blip, 1), TemplateFactor(zork, -1)))),
-        ),
+        ) +
+        words.map { word -> UnitSpelling(word.text, readingOf(word.unit), language = word.language) },
     clock = zork,
     angles = AngleUnits(listOf(whirl), circular = whirl),
 )
+
+/** What the [text] means in one [language]. */
+internal class LanguageUnit(val language: String, val text: String, val unit: String)
+
+internal fun readingOf(unit: String): UnitReading = UnitReading(units.single { it.id == unit })

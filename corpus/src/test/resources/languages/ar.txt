@@ -17,6 +17,8 @@
 60 كم في الساعة | 60 kilometers/hour
 ساعتان ونصف بالدقائق | 2 hours + 0.5 hours → minutes
 خمسة وعشرون كيلو بالرطل | 25 kilograms → pounds
+مئة دولار بالجنيه | 100 USD → جنيه (EGP)
+١٬٢٣٤٫٥٦ يورو بالدولار | 1234.56 EUR → USD
 الوقت في طوكيو | December 30, 2026, 7:00 pm Luxembourg → Tokyo
 يوم الاثنين القادم | January 4, 2027
 100 حصان بالكيلوواط | 100 metric horsepower → kilowatts
@@ -37,6 +39,8 @@
 100 ريال للكيلو | 100 SAR/kilogram
 100 كيلو في الساعة | 100 kilometers/hour
 غدا الساعة 3 | December 31, 2026, 3:00 am Luxembourg
+الساعة 3 مساء في سياتل كم الساعة في لندن | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+2 مليون ونصف دولار | 2,500,000 USD
 100 جنية مصري بالدولار | 100 EGP → USD
 3 دونمات إلى متر مربع | 3 dunams → meters^2
 10 ر.س | 10 SAR

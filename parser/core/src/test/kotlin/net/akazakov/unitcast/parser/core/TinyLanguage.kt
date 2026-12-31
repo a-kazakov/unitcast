@@ -4,6 +4,7 @@ import net.akazakov.unitcast.parser.core.language.CalendarWords
 import net.akazakov.unitcast.parser.core.language.ConstantName
 import net.akazakov.unitcast.parser.core.language.FunctionName
 import net.akazakov.unitcast.parser.core.language.LanguagePack
+import net.akazakov.unitcast.parser.core.language.LanguageWords
 import net.akazakov.unitcast.parser.core.language.NumberSuffix
 import net.akazakov.unitcast.parser.core.language.NumberSyntax
 import net.akazakov.unitcast.parser.core.language.NumberWord
@@ -22,7 +23,11 @@ import java.math.BigDecimal
 import java.time.ZoneId
 
 /** Words for arithmetic only, unless a test adds [roles]. */
-internal class TinyLanguage(override val roles: List<RoleWord> = emptyList()) : LanguagePack {
+internal class TinyLanguage(override val roles: List<RoleWord> = emptyList()) :
+    LanguagePack,
+    LanguageWords {
+    override val code: String = "tiny"
+    override val languages: List<LanguageWords> = listOf(this)
     override val operators: List<OperatorWord> =
         listOf(OperatorWord("plus", Operator.Add), OperatorWord("shared among", Operator.Divide))
     override val powerSuffixes: List<PowerWord> = listOf(PowerWord("squared", 2))
@@ -73,7 +78,7 @@ internal val UnitPlace.isOne: Boolean
 private object NoZones : ZoneNames {
     override fun isBeginning(phrase: String): Boolean = false
 
-    override fun meaningsOf(phrase: String): List<NamedZone> = emptyList()
+    override fun meaningsOf(phrase: String, languages: List<String>): List<NamedZone> = emptyList()
 
     override fun nameOf(zone: ZoneId): NamedZone = NamedZone(zone, "here")
 }

@@ -46,7 +46,7 @@
 
     <string name="settings">Instellingen</string>
     <string name="languages">Talen</string>
-    <string name="languages_explained">Invoer wordt in deze talen begrepen. Als een woord in meerdere talen iets betekent, geldt de bovenste taal.</string>
+    <string name="languages_explained">Invoer wordt in deze talen begrepen. De volgorde telt alleen als noch de invoer noch je geschiedenis laat zien wat een woord betekent.</string>
     <string name="add_language">Taal toevoegen</string>
     <string name="search_language">Zoeken</string>
     <string name="no_such_language">Geen taal met deze naam</string>

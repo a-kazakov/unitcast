@@ -19,6 +19,10 @@ internal class ReadingIndex {
     fun at(spans: Set<Span>, alive: BitSet): BitSet =
         BitSet().apply { readings.values.filter { it.span in spans && alive[it.number] }.forEach { set(it.number) } }
 
+    /** The [used] readings of the word at [span]. */
+    fun unitsAt(span: Span, used: BitSet): List<UnitReading> =
+        readings.values.filter { it.span == span && used[it.number] }.map { it.reading }
+
     /** The words with one [chosen] and several [alive] readings, in the order of the text. */
     fun ambiguousWords(chosen: BitSet, alive: BitSet): List<AmbiguousWord> {
         val options = readings.values.filter { alive[it.number] }.groupBy { it.span }

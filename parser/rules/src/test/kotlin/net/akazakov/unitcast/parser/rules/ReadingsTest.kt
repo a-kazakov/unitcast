@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.WordReading
 import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.parser.rules.InventedWorld.assertFailures
 import net.akazakov.unitcast.parser.rules.InventedWorld.assertMeanings
@@ -220,6 +221,7 @@ class ReadingsTest {
         get() = when (this) {
             is UnitReading -> factors.single().unit.id
             is ZoneReading -> name
+            is WordReading -> id
         }
 
     private fun readWith(choice: ReadingChoice, text: String): String =

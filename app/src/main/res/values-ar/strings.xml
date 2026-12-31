@@ -46,7 +46,7 @@
 
     <string name="settings">الإعدادات</string>
     <string name="languages">اللغات</string>
-    <string name="languages_explained">تُفهم العمليات بهذه اللغات. إذا كان للكلمة معنى في أكثر من لغة، فالأولوية للغة الأعلى.</string>
+    <string name="languages_explained">تُفهم العمليات بهذه اللغات. لا يهم ترتيبها إلا إذا لم يوضح الاستعلام ولا السجل معنى الكلمة.</string>
     <string name="add_language">إضافة لغة</string>
     <string name="search_language">بحث</string>
     <string name="no_such_language">لا توجد لغة بهذا الاسم</string>

@@ -5,6 +5,7 @@ import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.units.ExchangeRates
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.time.Instant
 import java.time.LocalDate
@@ -29,10 +30,9 @@ class PlacesTest {
     )
 
     @Test
-    fun `a time at a place is converted for each place, and then shown in other forms`() = check(
+    fun `a time at a place uses the place chosen in the menu`() = check(
         """
-        3 pm Birmingham | December 30, 2026, 7:00 am Pacific (Birmingham, United Kingdom)
-        | December 29, 2026, 1:00 pm Pacific (Birmingham, Alabama)
+        3 pm Birmingham | December 30, 2026, 7:00 am Pacific
         | in 9.4 h
         | 1798642800
         """,
@@ -43,22 +43,23 @@ class PlacesTest {
         """
         now in Portland | December 29, 2026, 9:36 pm Portland, Oregon
         | December 30, 2026, 12:36 am Portland, Maine
-        3 pm Portland | December 29, 2026, 3:00 pm Pacific (Portland, Oregon)
-        | December 30, 2026, 12:00 pm Pacific (Portland, Maine)
-        | December 29, 2026, 11:00 pm UTC
-        | 6.6 h ago
-        | 1798585200
         """,
     )
 
     @Test
-    fun `every answer says which places it is for`() = check(
+    fun `places with the same time each get an answer`() {
+        val answers = answer("now in Springfield").answers.map { it.text }
+        assertEquals(answers.distinct(), answers)
+        assertTrue(answers.any { it.endsWith("Springfield, Missouri") }) { "$answers" }
+        assertTrue(answers.any { it.endsWith("Springfield, Illinois") }) { "$answers" }
+    }
+
+    @Test
+    fun `only the target gets an answer for each place`() = check(
         """
-        3 pm Portland in Birmingham | December 29, 2026, 11:00 pm Birmingham, United Kingdom (Portland, Oregon)
-        | December 30, 2026, 8:00 pm Birmingham, United Kingdom (Portland, Maine)
-        | December 29, 2026, 5:00 pm Birmingham, Alabama (Portland, Oregon)
-        Jan 5 at 9:00 London - Jan 5 at 9:00 Tokyo in h | 9 h (London, United Kingdom)
-        | 14 h (London, Ontario)
+        3 pm Portland in Birmingham | December 29, 2026, 11:00 pm Birmingham, United Kingdom
+        | December 29, 2026, 5:00 pm Birmingham, Alabama
+        Jan 5 at 9:00 London - Jan 5 at 9:00 Tokyo in h | 9 h
         """,
     )
 
@@ -73,40 +74,56 @@ class PlacesTest {
     )
 
     @Test
-    fun `a choice leads, and the other places stay below it`() {
-        val word = answer("now in Birmingham").alternatives.single()
-        val picked = answer("now in Birmingham", choices = listOf(ReadingChoice(word.span, word.options[1].reading)))
+    fun `the target has no menu, and its line does not say which place it is`() {
+        val open = answer("3 pm Seattle in London")
+        val clear = answer("3 pm Seattle in London Ontario")
 
-        assertEquals(listOf("Birmingham, United Kingdom", "Birmingham, Alabama"), namesOf(word.options))
-        assertEquals("December 29, 2026, 9:36 pm Pacific → Birmingham, Alabama", picked.parsed.text)
-        assertEquals(
-            listOf(
-                "December 29, 2026, 11:36 pm Birmingham, Alabama",
-                "December 30, 2026, 5:36 am Birmingham, United Kingdom",
-            ),
-            picked.answers.map { it.text },
+        assertEquals("December 29, 2026, 3:00 pm Seattle → London", open.parsed.text)
+        assertEquals(emptyList<WordChoice>(), open.alternatives)
+        assertEquals(2, open.answers.size)
+        assertEquals("December 29, 2026, 3:00 pm Seattle → London, Ontario", clear.parsed.text)
+        assertEquals(listOf("December 29, 2026, 6:00 pm London, Ontario"), clear.answers.map { it.text })
+    }
+
+    @Test
+    fun `a choice before the target changes the place, its line and the answer`() {
+        val first = answer("3 pm London in Seattle")
+        val word = first.alternatives.single()
+        val picked = answer(
+            "3 pm London in Seattle",
+            choices = listOf(ReadingChoice(word.span, word.options[1].reading)),
         )
+
+        assertEquals(listOf("London, United Kingdom", "London, Ontario"), namesOf(word.options))
+        assertEquals("December 30, 2026, 3:00 pm London, United Kingdom → Seattle", first.parsed.text)
+        assertEquals(listOf("December 30, 2026, 7:00 am Seattle"), first.answers.map { it.text })
+        assertEquals("December 30, 2026, 3:00 pm London, Ontario → Seattle", picked.parsed.text)
+        assertEquals(listOf("December 30, 2026, 12:00 pm Seattle"), picked.answers.map { it.text })
         assertEquals(word.options, picked.alternatives.single().options)
     }
 
     @Test
     fun `a picked place is a use that puts it first the next time`() {
-        val word = answer("now in Portland").alternatives.single()
-        val picked = answer("now in Portland", choices = listOf(ReadingChoice(word.span, word.options[1].reading)))
+        val word = answer("9 am Portland").alternatives.single()
+        val picked = answer("9 am Portland", choices = listOf(ReadingChoice(word.span, word.options[1].reading)))
         val again = answer("9 am Portland", favourites = picked.units.associateWith { 1.0 })
 
-        assertEquals(emptyList<String>(), answer("now in Portland").units)
+        assertEquals(emptyList<String>(), answer("9 am Portland").units)
         assertEquals(1, picked.units.size)
         assertEquals(listOf("Portland, Maine", "Portland, Oregon"), namesOf(again.alternatives.single().options))
         assertEquals("December 30, 2026, 9:00 am Portland, Maine", again.parsed.text)
         assertEquals(emptyList<String>(), again.units)
         assertEquals(picked.units, answer("now in Portland").answers[1].units, "a copy is a use, too")
+        assertEquals(
+            listOf("December 30, 2026, 12:36 am Portland, Maine", "December 29, 2026, 9:36 pm Portland, Oregon"),
+            answer("now in Portland", favourites = picked.units.associateWith { 1.0 }).answers.map { it.text },
+        )
     }
 
     @Test
-    fun `no more answers than wanted`() {
-        assertEquals(3, answer("now in Springfield", count = 3).answers.size)
-        assertEquals(1, answer("now in Springfield", count = 1).answers.size)
+    fun `each meaning of a target is an answer, even if there are more of them than wanted`() {
+        assertEquals(listOf(1, 1), listOf("3 pm Portland", "now in Seattle").map { answer(it, count = 1).answers.size })
+        assertEquals(2, answer("now in Portland", count = 1).answers.size)
     }
 
     private fun namesOf(readings: List<NamedReading>) = readings.map { it.name }

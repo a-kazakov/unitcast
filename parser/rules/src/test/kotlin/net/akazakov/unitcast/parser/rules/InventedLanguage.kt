@@ -4,6 +4,7 @@ import net.akazakov.unitcast.parser.core.language.CalendarWords
 import net.akazakov.unitcast.parser.core.language.ConstantName
 import net.akazakov.unitcast.parser.core.language.FunctionName
 import net.akazakov.unitcast.parser.core.language.LanguagePack
+import net.akazakov.unitcast.parser.core.language.LanguageWords
 import net.akazakov.unitcast.parser.core.language.NumberSuffix
 import net.akazakov.unitcast.parser.core.language.NumberSyntax
 import net.akazakov.unitcast.parser.core.language.NumberWord
@@ -28,7 +29,9 @@ private val monthNames =
     listOf("Primo", "Dua", "Tria", "Kvara", "Kvina", "Sesa", "Sepa", "Okto", "Nauxa", "Deka", "Undeka", "Dudeka")
 
 /** A small language. Most words are the names of their roles, so a test reads like its rule. */
-internal object InventedLanguage : LanguagePack {
+internal object InventedLanguage : LanguagePack, LanguageWords {
+    override val code: String = "invented"
+    override val languages: List<LanguageWords> = listOf(this)
     private val sameAsRole =
         listOf("per", "at", "for", "over", "in", "to", "into", "percent", "of", "off", "on") +
             listOf("by", "choose", "modulo", "article", "each", "after", "before", "from", "ago", "until", "between") +
@@ -143,12 +146,13 @@ internal object InventedZones : ZoneNames {
 
     override fun isBeginning(phrase: String): Boolean = names.keys.any { it.startsWith("${phrase.lowercase()} ") }
 
-    override fun meaningsOf(phrase: String): List<NamedZone> = when (val key = phrase.lowercase()) {
-        "twin" -> listOf(NamedZone(away, "Twin, Up"), NamedZone(home, "Twin, Down"))
-        "twin, up" -> listOf(NamedZone(away, "Twin, Up"))
-        "twin, down" -> listOf(NamedZone(home, "Twin, Down"))
-        else -> listOfNotNull(names[key]?.let(::nameOf))
-    }
+    override fun meaningsOf(phrase: String, languages: List<String>): List<NamedZone> =
+        when (val key = phrase.lowercase()) {
+            "twin" -> listOf(NamedZone(away, "Twin, Up"), NamedZone(home, "Twin, Down"))
+            "twin, up" -> listOf(NamedZone(away, "Twin, Up"))
+            "twin, down" -> listOf(NamedZone(home, "Twin, Down"))
+            else -> listOfNotNull(names[key]?.let(::nameOf))
+        }
 
     override fun nameOf(zone: ZoneId): NamedZone {
         val name = names.entries.firstOrNull { it.value == zone }?.key ?: "middle$zone"

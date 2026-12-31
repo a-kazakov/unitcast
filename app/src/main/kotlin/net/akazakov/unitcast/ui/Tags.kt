@@ -6,6 +6,7 @@ internal object Tags {
     const val WORD = "word"
     const val ANSWER = "answer"
     const val OPTION = "option"
+    const val OPTIONS = "options"
     const val READING = "reading"
     const val HISTORY = "history"
     const val HISTORY_SCREEN = "history screen"

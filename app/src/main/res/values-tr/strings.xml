@@ -46,7 +46,7 @@
 
     <string name="settings">Ayarlar</string>
     <string name="languages">Diller</string>
-    <string name="languages_explained">Sorgular bu dillerde anlaşılır. Bir kelimenin birden fazla dilde anlamı varsa üstteki dil geçerli olur.</string>
+    <string name="languages_explained">Sorgular bu dillerde anlaşılır. Sıraları yalnızca ne sorgu ne de geçmiş bir kelimenin anlamını gösteriyorsa önemlidir.</string>
     <string name="add_language">Dil ekle</string>
     <string name="search_language">Ara</string>
     <string name="no_such_language">Böyle bir dil yok</string>

@@ -46,7 +46,7 @@
 
     <string name="settings">सेटिंग्ज</string>
     <string name="languages">भाषा</string>
-    <string name="languages_explained">इनपुट या भाषांमध्ये समजले जाते. एखाद्या शब्दाला एकापेक्षा जास्त भाषांमध्ये अर्थ असेल, तर वरची भाषा ग्राह्य धरली जाते.</string>
+    <string name="languages_explained">इनपुट या भाषांमध्ये समजले जाते. त्यांचा क्रम फक्त तेव्हाच महत्त्वाचा असतो जेव्हा इनपुट किंवा इतिहासावरून शब्दाचा अर्थ कळत नाही.</string>
     <string name="add_language">भाषा जोडा</string>
     <string name="search_language">शोधा</string>
     <string name="no_such_language">अशी कोणतीही भाषा नाही</string>

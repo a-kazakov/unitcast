@@ -59,8 +59,10 @@ class UnitRowTest {
             val before = (calculated(text).response as Response.Answered).answers
             unitsAt(text).forEach { unit ->
                 val after = calculated("$text ${unit.text}").response as Response.Answered
-                assertEquals("$text ${unit.text}", listOf(unit.key), after.answers.map { it.key })
-                before.find { it.key == unit.key }?.let { assertEquals(it.text, after.answers.single().text) }
+                // A name of several units has more answers, for the others.
+                val answer = after.answers.first()
+                assertEquals("$text ${unit.text}", unit.key, answer.key)
+                before.find { it.key == unit.key }?.let { assertTrue(answer.text, answer.text.startsWith(it.text)) }
             }
         }
         assertEquals(emptyList<String>(), after("750 ml * 12"))
