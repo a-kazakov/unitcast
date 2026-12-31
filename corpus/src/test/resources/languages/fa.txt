@@ -10,10 +10,10 @@
 ۱۵۰ پوند چند کیلوئه | 150 pounds → kilograms
 ۷۰ کیلو به پوند | 70 kilograms → pounds
 ۲ مثقال چند گرم | 9.216 grams → grams
-۵۰۰ هزار تومان به دلار | 500,000 tomans → USD
-پنج میلیون تومان چند دلار می‌شود | 5,000,000 tomans → USD
+۵۰۰ هزار تومان به دلار | 500,000 tomans → دلار (USD)
+پنج میلیون تومان چند دلار می‌شود | 5,000,000 tomans → دلار (USD)
 ۲۰ دلار به یورو | 20 USD → EUR
-۱۰۰ درهم به ریال | 100 AED → IRR
+۱۰۰ درهم به ریال | 100 AED → ریال (IRR)
 صد دلار به افغانی | 100 USD → AFN
 ۳۷ درجه سانتیگراد به فارنهایت | 37 degrees Celsius → degrees Fahrenheit
 ۳۷ درجه سانتی‌گراد به فارنهایت | 37 degrees Celsius → degrees Fahrenheit

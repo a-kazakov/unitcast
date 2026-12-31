@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.runningFold
 import kotlinx.coroutines.flow.stateIn
@@ -72,7 +73,8 @@ class UnitcastViewModel(
     init {
         viewModelScope.launch {
             // The units that are offered first change after a query, and not while the user types one.
-            userData.favourites.drop(1).collect { if (input.value.text.isNullOrBlank()) change(Input::again) }
+            merge(userData.favourites.drop(1), userData.languageScores.drop(1))
+                .collect { if (input.value.text.isNullOrBlank()) change(Input::again) }
         }
         // The background work downloads rates too.
         viewModelScope.launch { rates.downloaded.drop(1).collect { change(Input::again) } }
@@ -151,9 +153,9 @@ class UnitcastViewModel(
         // Spaces at the start stay, because the places of the picks count them.
         val text = result.text.trimEnd().replace('\t', ' ')
         // The preferences may change, and the entry has to keep its meaning.
-        val readings = result.words.map { PickedReading.of(it.span, it.selected, isDefault = true) }
+        val readings = result.readings.map { PickedReading.of(it.span, it.reading, isDefault = true) }
         val picks = (current.picks.filterNot { it.isDefault } + readings).distinctBy { it.start }
-        query.record(HistoryEntry(text, result.answers.first().text, picks), result.units)
+        query.record(HistoryEntry(text, result.answers.first().label, picks), result.units, result.languages)
     }
 
     private fun change(edit: (Input) -> Input) {

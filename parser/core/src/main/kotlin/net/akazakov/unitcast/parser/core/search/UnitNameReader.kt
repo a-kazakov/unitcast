@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.token.QueryWords
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.TokenList
 import net.akazakov.unitcast.parser.core.token.WordUse
+import net.akazakov.unitcast.parser.core.token.ends
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 
@@ -65,8 +66,8 @@ internal class UnitNameReader(
      */
     fun namesAt(start: Int, isBeforeNumber: Boolean = false): List<UnitName> = names.getOrPut(start to isBeforeNumber) {
         var isShorter = false
-        words.ends(start).flatMap { end ->
-            val spellings = words.unitsAt(start, end).takeUnless { isFunction(start, end) }.orEmpty()
+        tokens.ends(start).flatMap { end ->
+            val spellings = words.meanings.unitsAt(start, end).takeUnless { isFunction(start, end) }.orEmpty()
             val before = spellings.filter { it.writtenBefore }
             val usable = when {
                 isBeforeNumber -> before
@@ -90,8 +91,8 @@ internal class UnitNameReader(
         )
 
     /** The longest name at [start] that begins with a number, such as the length of a unit in a smaller one. */
-    fun numberedNamesAt(start: Int): List<UnitName> = words.ends(start)
-        .map { end -> namesOf(start, end, words.unitsAt(start, end, isNumbered = true), isShorter = false) }
+    fun numberedNamesAt(start: Int): List<UnitName> = tokens.ends(start)
+        .map { end -> namesOf(start, end, words.meanings.unitsAt(start, end, isNumbered = true), isShorter = false) }
         .firstOrNull { it.isNotEmpty() }
         .orEmpty()
 
@@ -104,8 +105,9 @@ internal class UnitNameReader(
             .map { (rank, spelling) ->
                 val isSecond = rank > 0 && (spelling.standing == UnitSpelling.Standing.Second || spelling.isLater)
                 val likelihood = if (isSecond) Likelihood.SecondReading.cost else 0
-                // Letters after digits rather multiply the number if they do so in a more important language.
-                val isUnlikely = spelling.isLater && suffixes.isSuffix(start) && isAfterNumber(start)
+                // In a more important language, letters after digits multiply the number, or stand between values.
+                val isSuffix = suffixes.isSuffix(start) && isAfterNumber(start)
+                val isUnlikely = spelling.isLater && (isSuffix || words.meanings.isRelation(start, end))
                 val cost = if (choice == null) costOf(rank, isLater) + likelihood else 0
                 val evidence = Evidence.of(readings.numberOf(span, rank, spelling.reading), cost) +
                     if (isUnlikely) Evidence.lastResort() + Evidence.of(Likelihood.SecondReading) else Evidence.None
@@ -140,7 +142,7 @@ internal class UnitNameReader(
     private fun isConstant(start: Int, end: Int): Boolean = words.constantAt(start)?.end == end
 
     private fun readingsAt(start: Int, span: Span) =
-        words.ends(start).filter { tokens.span(start, it) == span }.flatMap { words.unitsAt(start, it) }.map {
+        tokens.ends(start).filter { tokens.span(start, it) == span }.flatMap { words.meanings.unitsAt(start, it) }.map {
             it.reading
         }
 

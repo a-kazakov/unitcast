@@ -46,7 +46,7 @@
 
     <string name="settings">การตั้งค่า</string>
     <string name="languages">ภาษา</string>
-    <string name="languages_explained">ระบบเข้าใจคำค้นในภาษาเหล่านี้ หากคำใดมีความหมายในหลายภาษา จะใช้ภาษาที่อยู่ด้านบน</string>
+    <string name="languages_explained">ระบบเข้าใจคำค้นในภาษาเหล่านี้ ลำดับมีผลเฉพาะเมื่อทั้งคำค้นและประวัติไม่ได้บอกว่าคำหนึ่งหมายถึงอะไร</string>
     <string name="add_language">เพิ่มภาษา</string>
     <string name="search_language">ค้นหา</string>
     <string name="no_such_language">ไม่พบภาษานี้</string>

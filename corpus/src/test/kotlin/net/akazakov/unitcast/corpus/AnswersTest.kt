@@ -48,9 +48,13 @@ class AnswersTest {
     }
 
     @Test
-    fun `a row that states its answer has only this one, and it can be typed again`() {
+    fun `a row that states its answer has only this one, unless its target means several, and it can be typed again`() {
         val stated = rows.filter { it.answer != null }
-        val actual = stated.map { "${it.query} | ${answersTo(it.query)}" }
+        val actual = stated.map { row ->
+            val answers = answersTo(row.query).orEmpty()
+            val isOpen = (CorpusEngine.answer(row.query) as? Response.Answered)?.hasManyTargets == true
+            "${row.query} | ${if (isOpen) answers.take(1) else answers}"
+        }
 
         assertEquals(stated.map { "${it.query} | [${it.answer}]" }, actual)
         assertEquals(emptyList<String>(), stated.mapNotNull { it.answer }.filter { answersTo(it) == null })

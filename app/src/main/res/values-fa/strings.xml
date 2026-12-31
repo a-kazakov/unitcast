@@ -46,7 +46,7 @@
 
     <string name="settings">تنظیمات</string>
     <string name="languages">زبان‌ها</string>
-    <string name="languages_explained">عبارت‌ها به این زبان‌ها فهمیده می‌شوند. اگر کلمه‌ای در چند زبان معنا داشته باشد، زبان بالاتر در اولویت است.</string>
+    <string name="languages_explained">عبارت‌ها به این زبان‌ها فهمیده می‌شوند. ترتیب آن‌ها فقط وقتی مهم است که نه عبارت و نه سابقه معنای کلمه‌ای را نشان ندهد.</string>
     <string name="add_language">افزودن زبان</string>
     <string name="search_language">جستجو</string>
     <string name="no_such_language">چنین زبانی پیدا نشد</string>

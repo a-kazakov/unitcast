@@ -9,6 +9,7 @@ import net.akazakov.unitcast.engine.UnitWord
 import net.akazakov.unitcast.engine.WordChoice
 import net.akazakov.unitcast.evaluator.EvaluationError
 import net.akazakov.unitcast.parser.core.ParseError
+import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.print.ParsedLine
@@ -41,6 +42,12 @@ class Result(
     val oldRatesDate: LocalDate?,
     /** Keys of the units of the query. */
     val units: List<String> = emptyList(),
+    /** The languages of the query. */
+    val languages: Set<String> = emptySet(),
+    /** What its ambiguous words mean. */
+    val readings: List<ReadingChoice> = emptyList(),
+    /** Whether every answer is for another meaning of the query, so that all of them must be there. */
+    val hasManyTargets: Boolean = false,
 )
 
 /** An error at [span] of the query [text]. */
@@ -88,6 +95,9 @@ internal fun outcomeOf(text: String, calculation: Calculation): Outcome {
                 response.answers,
                 calculation.ratesDate.takeIf { response.usesRates && it < calculation.today.minusDays(1) },
                 response.units,
+                response.languages,
+                response.readings,
+                response.hasManyTargets,
             ),
         )
 

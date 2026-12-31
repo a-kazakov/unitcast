@@ -17,13 +17,13 @@ mezzo chilo in grammi | (1 ÷ 2) kilograms → grams
 350 gradi fahrenheit in celsius | 350 degrees Fahrenheit → degrees Celsius
 180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
 100 dollari in euro | 100 USD → EUR
-100 euro in sterline | 100 EUR → GBP
-1.500 € in dollari | 1500 EUR → USD
-5 euro e 50 centesimi in dollari | 5 EUR + 50 euro cents → USD
+100 euro in sterline | 100 EUR → sterline (GBP)
+1.500 € in dollari | 1500 EUR → dollari (USD)
+5 euro e 50 centesimi in dollari | 5 EUR + 50 euro cents → dollari (USD)
 10000 lire in euro | 10.000 ITL → EUR
-2 milioni di euro in dollari | 2.000.000 EUR → USD
-un milione e mezzo di euro in dollari | 1.500.000 EUR → USD
-millecinquecento euro in dollari | 1500 EUR → USD
+2 milioni di euro in dollari | 2.000.000 EUR → dollari (USD)
+un milione e mezzo di euro in dollari | 1.500.000 EUR → dollari (USD)
+millecinquecento euro in dollari | 1500 EUR → dollari (USD)
 centoventi km in miglia | 120 kilometers → miles
 20% di 500 | 20% × 500
 il 15% su 200 | 15% × 200

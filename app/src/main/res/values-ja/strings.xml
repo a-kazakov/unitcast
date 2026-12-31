@@ -46,7 +46,7 @@
 
     <string name="settings">設定</string>
     <string name="languages">言語</string>
-    <string name="languages_explained">これらの言語で入力できます。複数の言語で意味を持つ言葉は、上の言語が優先されます。</string>
+    <string name="languages_explained">これらの言語で入力できます。順序が関係するのは、入力内容からも履歴からも言葉の意味が決まらないときだけです。</string>
     <string name="add_language">言語を追加</string>
     <string name="search_language">検索</string>
     <string name="no_such_language">該当する言語がありません</string>

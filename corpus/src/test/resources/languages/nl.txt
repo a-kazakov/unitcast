@@ -18,14 +18,14 @@ anderhalve kilo in gram | 1,5 kilograms → grams
 20 pond in euro | 20 GBP → EUR
 € 1.500 in dollars | 1500 EUR → USD
 50 cent in dollars | 50 euro cents → USD
-5 euro en 50 cent in dollar | 5 EUR + 50 euro cents → USD
+5 euro en 50 cent in dollar | 5 EUR + 50 euro cents → dollar (USD)
 100 gulden in euro | 100 NLG → EUR
 vijftienhonderd euro in dollars | 1500 EUR → USD
 honderdvijfentwintig kilometer in mijl | 125 kilometers → miles
 2 miljoen euro in dollars | 2.000.000 EUR → USD
 anderhalf miljoen euro in dollars | 1.500.000 EUR → USD
-2,5 miljoen euro in dollar | 2.500.000 EUR → USD
-5 mln euro in dollar | 5.000.000 EUR → USD
+2,5 miljoen euro in dollar | 2.500.000 EUR → dollar (USD)
+5 mln euro in dollar | 5.000.000 EUR → dollar (USD)
 37 graden in fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 350 graden fahrenheit in celsius | 350 degrees Fahrenheit → degrees Celsius
 180 °C in °F | 180 degrees Celsius → degrees Fahrenheit

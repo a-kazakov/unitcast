@@ -46,7 +46,7 @@
 
     <string name="settings">Ustawienia</string>
     <string name="languages">Języki</string>
-    <string name="languages_explained">Zapytania są rozumiane w tych językach. Jeśli słowo ma znaczenie w kilku z nich, decyduje język położony wyżej.</string>
+    <string name="languages_explained">Zapytania są rozumiane w tych językach. Ich kolejność ma znaczenie tylko wtedy, gdy ani zapytanie, ani historia nie wskazują, co znaczy słowo.</string>
     <string name="add_language">Dodaj język</string>
     <string name="search_language">Szukaj</string>
     <string name="no_such_language">Nie ma takiego języka</string>

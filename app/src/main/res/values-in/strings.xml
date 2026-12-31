@@ -46,7 +46,7 @@
 
     <string name="settings">Setelan</string>
     <string name="languages">Bahasa</string>
-    <string name="languages_explained">Kueri dipahami dalam bahasa-bahasa ini. Jika sebuah kata memiliki arti di lebih dari satu bahasa, bahasa teratas yang menentukan.</string>
+    <string name="languages_explained">Kueri dipahami dalam bahasa-bahasa ini. Urutannya hanya penting jika kueri maupun riwayat tidak menunjukkan arti sebuah kata.</string>
     <string name="add_language">Tambahkan bahasa</string>
     <string name="search_language">Telusuri</string>
     <string name="no_such_language">Bahasa tidak ditemukan</string>

@@ -39,10 +39,10 @@ internal class OpenAngles(
     private val circular: Set<Constant>,
     private val choices: List<ReadingChoice>,
     private val seen: List<ReadingChoice>,
-    preferred: List<Reading>,
+    preferred: Map<Reading, Double>,
 ) {
     private val ranked: List<CatalogUnit> =
-        (preferred.mapNotNull { reading -> units.all.find { UnitReading(it) == reading } } + units.all).distinct()
+        units.all.sortedByDescending { preferred[UnitReading(it)] ?: 0.0 }
 
     /** What an open unit can be, the best one first. */
     val readings: List<UnitReading> = ranked.map { UnitReading(it) }

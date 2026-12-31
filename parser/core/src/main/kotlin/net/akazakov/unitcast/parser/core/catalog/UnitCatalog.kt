@@ -46,17 +46,39 @@ public class UnitCatalog(
      * Of spellings that are equally exact, those with a [preference] go first, the smallest number before the others,
      * and then those of the [region]. But a full name keeps its meaning, because the parsed line consists of full
      * names.
+     *
+     * The spellings are those of the [languages], all of the first one before those of the next.
      */
     internal fun find(
         phrase: String,
         region: String?,
         preference: Map<Reading, Int> = emptyMap(),
+        languages: List<String> = emptyList(),
     ): List<UnitSpelling> {
-        val (exact, others) = spellingsByKey[foldedKey(phrase)].orEmpty().partition { it.key == phrase }
-        val likely = others.filter { it.spelling.standing != Standing.Rare }
-        val guessed = likely.ifEmpty { if (exact.isEmpty()) others else emptyList() }.filter { it.mayChangeCase }
+        val all = spellingsByKey[foldedKey(phrase)].orEmpty()
+        val isGuess = all.none { it.key == phrase || it.spelling.standing != Standing.Rare }
+        return (listOf(null) + languages)
+            .map { language ->
+                val known = all.filter { it.spelling.language == language }
+                known.filter { it.key == phrase || isGuess || it.spelling.standing != Standing.Rare }
+            }
+            .filter { it.isNotEmpty() }
+            .flatMapIndexed { index, known ->
+                ranked(known, phrase, region, preference).map { if (index > 0) it.asLater() else it }
+            }
+            .distinctBy { it.reading to it.writtenBefore }
+    }
+
+    /** The [known] spellings of one language by priority. */
+    private fun ranked(
+        known: List<Entry>,
+        phrase: String,
+        region: String?,
+        preference: Map<Reading, Int>,
+    ): List<UnitSpelling> {
+        val (exact, others) = known.partition { it.key == phrase }
+        val guessed = others.filter { it.mayChangeCase }
         return (exact.sortedBy { it.spelling.standing } + guessed.sortedBy { it.isSymbol })
-            .sortedBy { it.spelling.isLater }
             .groupBy { tierOf(it, exact) }.toSortedMap().values
             .flatMap { tier ->
                 val ordered = tier.sortedBy { it.spelling.distanceFrom(region) }
@@ -70,22 +92,26 @@ public class UnitCatalog(
                 )
             }
             .map { it.spelling }
-            .distinctBy { it.reading to it.writtenBefore }
     }
 
-    /**
-     * How sure the meaning of this [entry] is, 0 for the usual one, if [exact] are those with the same case. A word of
-     * a less important language is no surer than the same letters of another one.
-     */
-    private fun tierOf(entry: Entry, exact: List<Entry>): Int {
-        val spelling = entry.spelling
-        return when {
-            entry !in exact -> 2
-            spelling.isLater -> exact.filterNot { it.spelling.isLater }.maxOfOrNull { tierOf(it, exact) } ?: 2
-            spelling.standing == Standing.Second -> 1
-            else -> 0
+    /** How sure the meaning of this [entry] is, 0 for the usual one, if [exact] are those with the same case. */
+    private fun tierOf(entry: Entry, exact: List<Entry>): Int = when {
+        entry !in exact -> 2
+        entry.spelling.standing == Standing.Second -> 1
+        else -> 0
+    }
+
+    /** What the [text] means without a change of the case of its letters. */
+    public fun readingsOf(text: String): Set<Reading> {
+        val key = phraseKey(text)
+        return spellingsByKey[foldedKey(key)].orEmpty().filter { it.key == key }.mapTo(HashSet()) {
+            it.spelling.reading
         }
     }
+
+    /** The codes of the languages that have this folded [key] for a unit. */
+    internal fun languagesOf(key: String): Set<String> =
+        spellingsByKey[key].orEmpty().mapNotNullTo(HashSet()) { it.spelling.language }
 
     /** Whether some unit with the folded name [key] may stand after its number. */
     internal fun isAfterNumber(key: String): Boolean = spellingsByKey[key].orEmpty().any { it.spelling.writtenAfter }

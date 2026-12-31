@@ -6,6 +6,7 @@ import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.WordReading
 import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.language.ZoneNames
@@ -27,8 +28,10 @@ internal class UnitText(private val words: UnitWords, private val places: ZoneNa
     fun name(unit: UnitExpression, place: UnitPlace = UnitPlace.After(null)): String =
         written(unit, place, words::nameOf)
 
-    /** The full name of a [reading]. */
+    /** The full name of a [reading], unless it only has a meaning in its query. */
     fun name(reading: Reading): String = when (reading) {
+        is WordReading -> reading.id
+
         is ZoneReading -> places.textOf(reading.name)
 
         is UnitReading -> {

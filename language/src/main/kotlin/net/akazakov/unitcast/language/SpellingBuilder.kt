@@ -12,7 +12,12 @@ import net.akazakov.unitcast.units.UnitData
 import java.text.Normalizer
 
 /** Collects all spellings of the units in one language, those with the highest priority first. */
-internal class SpellingBuilder(private val lines: UnitLines, private val words: UnitWords) {
+internal class SpellingBuilder(
+    /** The code of the language. */
+    private val language: String,
+    private val lines: UnitLines,
+    private val words: UnitWords,
+) {
     /** The first line of a prefix counts, as for the units. */
     private val prefixes = lines.prefixes.asReversed().associateBy { it.id }
     private val taken = HashSet<String>()
@@ -63,6 +68,7 @@ internal class SpellingBuilder(private val lines: UnitLines, private val words: 
                 form.writtenAfter,
                 form.standing,
                 form.isPart,
+                language = language,
             )
         }
     }
@@ -112,6 +118,7 @@ internal class SpellingBuilder(private val lines: UnitLines, private val words: 
                 form.caseSensitive,
                 form.writtenBefore,
                 writtenAfter = form.writtenAfter,
+                language = language,
             )
         }
     }
@@ -147,7 +154,14 @@ internal class SpellingBuilder(private val lines: UnitLines, private val words: 
         isName: Boolean = false,
     ) {
         taken += plain(text)
-        spellings += UnitSpelling(text, readingOf(id), caseSensitive, standing = standing, isName = isName)
+        spellings += UnitSpelling(
+            text,
+            readingOf(id),
+            caseSensitive,
+            standing = standing,
+            isName = isName,
+            language = language,
+        )
     }
 
     private fun readingOf(id: String) = UnitReading(UnitData.unit(id))

@@ -13,13 +13,14 @@ import net.akazakov.unitcast.units.UnitData
  */
 internal object LanguageVocabulary : Vocabulary {
     private val english = LanguageSet(listOf("en"), shown = "en")
+    private val calendar = english.languages.single().calendar
     private val length = UnitData.unit("meter").dimension
     private val places = curatedZones.filter { '/' in it.zone }
 
     override val names: Set<String> =
         english.spellings.filterNot { it.caseSensitive }.map { it.text }.toSet() +
             UnitData.definitionOf(UnitData.unit("meter")).prefixes.map { it.id } +
-            english.calendar.months.keys + english.calendar.weekdays.keys + places.flatMap { it.names }
+            calendar.months.keys + calendar.weekdays.keys + places.flatMap { it.names }
 
     /** People also write powers of a length without a sign, as in `m2`. */
     override val symbols: Set<String> =

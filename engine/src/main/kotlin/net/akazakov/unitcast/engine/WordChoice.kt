@@ -12,5 +12,8 @@ public class WordChoice(
     public val options: List<NamedReading>,
 )
 
-/** One [reading] with its full [name], such as `US fluid ounces`, `miles/hour` or that of a town with its country. */
+/**
+ * One [reading] with its full [name], such as `US fluid ounces`, `miles/hour` or that of a town with its country. If
+ * the readings of a word make different calculations, it is the whole formula.
+ */
 public data class NamedReading(public val reading: Reading, public val name: String)

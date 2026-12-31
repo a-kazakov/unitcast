@@ -46,7 +46,7 @@
 
     <string name="settings">সেটিংস</string>
     <string name="languages">ভাষা</string>
-    <string name="languages_explained">এই ভাষাগুলোতে লেখা হিসাব বোঝা যায়। কোনো শব্দের একাধিক ভাষায় অর্থ থাকলে উপরের ভাষাটি ধরা হয়।</string>
+    <string name="languages_explained">এই ভাষাগুলোতে লেখা হিসাব বোঝা যায়। এগুলোর ক্রম শুধু তখনই গুরুত্বপূর্ণ, যখন লেখা বা ইতিহাস থেকে কোনো শব্দের অর্থ বোঝা যায় না।</string>
     <string name="add_language">ভাষা যোগ করুন</string>
     <string name="search_language">খুঁজুন</string>
     <string name="no_such_language">এমন কোনো ভাষা নেই</string>

@@ -47,8 +47,10 @@ internal object RealWorld {
 
     private val evaluator = Evaluator(corpusRates, english.zones.nameOf(corpusZone))
 
-    fun parse(text: String, zone: ZoneId = corpusZone, preferred: List<Reading> = emptyList()): ParseResult =
-        parser.parse(Query(text, enUs, corpusNow, zone, preferred = preferred))
+    fun parse(text: String, zone: ZoneId = corpusZone, preferred: List<Reading> = emptyList()): ParseResult {
+        val scores = preferred.reversed().withIndex().associate { (index, reading) -> reading to index + 1.0 }
+        return parser.parse(Query(text, enUs, corpusNow, zone, preferred = scores))
+    }
 
     fun evaluate(tree: Node): Evaluation = evaluator.evaluate(tree)
 

@@ -46,7 +46,7 @@
 
     <string name="settings">સેટિંગ</string>
     <string name="languages">ભાષાઓ</string>
-    <string name="languages_explained">ઇનપુટ આ ભાષાઓમાં સમજાય છે. જો કોઈ શબ્દનો અર્થ એકથી વધુ ભાષામાં હોય, તો ઉપરની ભાષા પ્રમાણે ગણાય છે.</string>
+    <string name="languages_explained">ઇનપુટ આ ભાષાઓમાં સમજાય છે. તેમનો ક્રમ ત્યારે જ મહત્ત્વનો છે જ્યારે ઇનપુટ કે ઇતિહાસ પરથી શબ્દનો અર્થ ખબર ન પડે.</string>
     <string name="add_language">ભાષા ઉમેરો</string>
     <string name="search_language">શોધો</string>
     <string name="no_such_language">આવી કોઈ ભાષા નથી</string>

@@ -1,13 +1,13 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 ৫ মাইল কত কিলোমিটার | 5 miles → kilometers
-১০০ ডলার কত টাকা | 100 USD → BDT
-৫০০০ টাকা ডলারে | 5000 BDT → USD
+১০০ ডলার কত টাকা | 100 USD → টাকা (BDT)
+৫০০০ টাকা ডলারে | 5000 BDT → ডলার (USD)
 20 ডলারকে ইউরোতে | 20 USD → EUR
 ১ ইঞ্চি সমান কত সেন্টিমিটার | 1 inch → centimeters
 ৫ ফুট ৭ ইঞ্চি সেমিতে | 5 feet + 7 inches → centimeters
 ৭০ কেজি কত পাউন্ড | 70 kilograms → pounds
 আড়াই কেজি গ্রামে | 2.5 kilograms → grams
-পাঁচ হাজার টাকা কত ডলার | 5000 BDT → USD
+পাঁচ হাজার টাকা কত ডলার | 5000 BDT → ডলার (USD)
 ১০ লাখ টাকা ইউরোতে | 1,000,000 BDT → EUR
 ১০২ ডিগ্রি ফারেনহাইট সেলসিয়াসে | 102 degrees Fahrenheit → degrees Celsius
 ৩৮°C ফারেনহাইটে | 38 degrees Celsius → degrees Fahrenheit

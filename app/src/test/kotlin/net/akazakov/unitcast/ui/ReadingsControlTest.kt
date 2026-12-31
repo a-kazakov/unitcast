@@ -100,7 +100,7 @@ class ReadingsControlTest {
     fun `neighbours do not overlap, and each tap opens the nearest one`() {
         screen.show(result(SPEED), 260)
         val places = words().map { it.boundsInRoot }
-        assertEquals(6, places.size)
+        assertEquals(4, places.size)
         places.forEachIndexed { index, place ->
             places.drop(index + 1).forEach { assertFalse("$place covers $it", place.overlaps(it)) }
             tapAt(place.bottomRight - Offset(2f, 2f))

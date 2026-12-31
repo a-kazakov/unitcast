@@ -5,6 +5,12 @@ import java.math.BigDecimal
 /** One meaning of an ambiguous word. */
 public sealed interface Reading
 
+/**
+ * What a word that is no unit means in one language: a number, an operation, or roles in the grammar. A word with the
+ * same meaning in two languages has one reading. The [id] can be stored.
+ */
+public data class WordReading(val id: String) : Reading
+
 /** The place whose full [name] the parsed line shows, for a name that several places have. */
 public data class ZoneReading(val name: String) : Reading
 
@@ -51,11 +57,13 @@ public class UnitSpelling(
     public val isPart: Boolean = false,
     /** `true` if the parsed line writes the unit like this. */
     public val isName: Boolean = false,
-    /** `true` if a more important language has the same letters for a unit or a large number, whatever their case. */
-    public val isLater: Boolean = false,
+    /** The code of the language that has this spelling, or `null` if every language has it. */
+    public val language: String? = null,
+    /** `true` if a language that goes first has the same letters for a unit or a large number, whatever their case. */
+    internal val isLater: Boolean = false,
 ) {
-    /** The same spelling behind those of a more important language. */
-    public fun asLater(): UnitSpelling = UnitSpelling(
+    /** The same spelling behind those of a language that goes first. */
+    internal fun asLater(): UnitSpelling = UnitSpelling(
         text,
         reading,
         caseSensitive,
@@ -65,6 +73,7 @@ public class UnitSpelling(
         standing,
         isPart,
         isName,
+        language,
         isLater = true,
     )
 

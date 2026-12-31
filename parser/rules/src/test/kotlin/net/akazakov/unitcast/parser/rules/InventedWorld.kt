@@ -20,6 +20,7 @@ internal object InventedWorld {
     private val parser = QueryParser(inventedCatalog, InventedLanguage, contextRules)
     private val printer = ParsedLinePrinter(InventedLanguage)
 
+    /** The first of the [preferred] readings has the highest score. */
     fun parse(
         text: String,
         locale: LocaleData = InventedWorld.locale,
@@ -27,7 +28,8 @@ internal object InventedWorld {
         preferred: List<Reading> = emptyList(),
     ): ParseResult {
         val now = Instant.parse("2026-12-30T05:36:00Z")
-        return parser.parse(Query(text, locale, now, InventedZones.home, choices, preferred))
+        val scores = preferred.reversed().withIndex().associate { (index, reading) -> reading to index + 1.0 }
+        return parser.parse(Query(text, locale, now, InventedZones.home, choices, scores))
     }
 
     fun treeOf(text: String, locale: LocaleData = InventedWorld.locale): Node =

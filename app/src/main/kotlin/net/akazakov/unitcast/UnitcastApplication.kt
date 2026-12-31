@@ -56,6 +56,7 @@ class Services(application: Application) {
         rates::current,
         is24Hour = { DateFormat.is24HourFormat(application) },
         favourites = { userData.favourites.first() },
+        languageScores = { userData.languageScores.first() },
     )
 
     init {

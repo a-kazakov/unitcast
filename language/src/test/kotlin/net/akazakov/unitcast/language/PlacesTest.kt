@@ -46,7 +46,7 @@ class PlacesTest {
 
     @Test
     fun `no place has the name of a word of the language`() {
-        val words = with(LanguageSet(listOf("en"), shown = "en")) {
+        val words = with(LanguageSet(listOf("en"), shown = "en").languages.single()) {
             roles.map { it.phrase } + operators.map { it.phrase } + functions.map { it.phrase } +
                 numberWords.map { it.text } + calendar.months.keys + calendar.weekdays.keys
         }

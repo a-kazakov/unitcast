@@ -46,7 +46,7 @@
 
     <string name="settings">Configurações</string>
     <string name="languages">Idiomas</string>
-    <string name="languages_explained">As consultas são entendidas nestes idiomas. Se uma palavra tiver significado em mais de um, vale o que estiver mais acima.</string>
+    <string name="languages_explained">As consultas são entendidas nestes idiomas. A ordem só importa se nem a consulta nem o histórico mostrarem o que uma palavra significa.</string>
     <string name="add_language">Adicionar idioma</string>
     <string name="search_language">Pesquisar</string>
     <string name="no_such_language">Nenhum idioma com esse nome</string>

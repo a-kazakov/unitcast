@@ -12,6 +12,7 @@ import net.akazakov.unitcast.parser.core.rule.PostfixPart
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.SignPart
 import net.akazakov.unitcast.parser.core.rule.TargetPart
+import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
 import net.akazakov.unitcast.parser.core.rule.UnitListPart
 import net.akazakov.unitcast.parser.core.tree.Operator
@@ -29,6 +30,11 @@ internal class RuleParts(rules: List<ContextRule>) {
     val conversions: List<ConversionPart> = parts.filterIsInstance<ConversionPart>()
     val hasAdjacentTargets: Boolean = AdjacentTargetPart in parts
     val targets: List<TargetPart> = parts.filterIsInstance<TargetPart>()
+
+    /** The roles of the words that join two values or convert one. */
+    val relations: Set<WordRole> =
+        (parts.filter { it is InfixPart && it.trigger is Trigger.Word } + conversions)
+            .flatMap { it.roles }.toSet()
 
     /** Every role that a rule listens to. */
     val roles: Set<WordRole> = parts.flatMap { it.roles }.toSet()

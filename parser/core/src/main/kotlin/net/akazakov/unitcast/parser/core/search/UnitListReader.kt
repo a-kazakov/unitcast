@@ -6,6 +6,7 @@ import net.akazakov.unitcast.parser.core.rule.UnitListPart
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.tree.Target
+import net.akazakov.unitcast.parser.core.tree.UnitExpression
 
 /** Reads several units as the form of one answer, as in `bloops + blips`. */
 internal class UnitListReader(
@@ -31,11 +32,18 @@ internal class UnitListReader(
     /** Whether a sign or a word at [index] says that one more unit follows. */
     fun goesOnAt(index: Int): Boolean = nextAt(index) > index
 
-    /** A unit that is there twice counts once. */
     private fun targetOf(list: List<WrittenUnit>): Target? {
-        val targets = list.map { it.toTarget() ?: return null }
-            .distinctBy { target -> target.expression.factors.map { it.unit to it.exponent } }
-        return targets.singleOrNull() ?: Target.Units(targets.map { it.expression })
+        val units = list.map { it.toTarget()?.expression ?: return null }
+            .groupBy { unit -> unit.factors.map { it.unit to it.exponent } }.values.map(::onceOf)
+        return units.singleOrNull()?.let { Target.Unit(it) } ?: Target.Units(units)
+    }
+
+    /** A unit that is there several times counts once, and comes from all these words. */
+    private fun onceOf(same: List<UnitExpression>): UnitExpression {
+        val factors = same.first().factors.mapIndexed { index, factor ->
+            factor.copy(span = factor.span.union(same.last().factors[index].span))
+        }
+        return UnitExpression(factors)
     }
 
     private fun listsAt(start: Int): List<ScopeMatch<List<WrittenUnit>>> {

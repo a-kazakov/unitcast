@@ -21,7 +21,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.engine.WordChoice
-import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.print.ParsedLine
 
 private const val WORD_JOINER = '\u2060'
@@ -73,8 +72,10 @@ internal class FormulaText(line: ParsedLine, ambiguous: List<WordChoice>) {
     init {
         val shown = ShownText(line.text)
         val places = ambiguous
-            .mapNotNull { word -> line.segmentOf(word.span)?.let { word to shown.placeOf(it) } }
+            .mapNotNull { word -> line.placeOf(word.span)?.let { word to shown.placeOf(it) } }
             .sortedBy { (_, place) -> place.start }
+            // Two words can share a place if the formula shows neither.
+            .distinctBy { (_, place) -> place }
         val words = mutableMapOf<String, Word>()
         text = buildAnnotatedString {
             var end = 0
@@ -92,9 +93,3 @@ internal class FormulaText(line: ParsedLine, ambiguous: List<WordChoice>) {
         this.words = words
     }
 }
-
-/** Where the line shows the [word] of the query: the smallest segment that comes from it. */
-private fun ParsedLine.segmentOf(word: Span): Span? = segments
-    .filter { it.source.start <= word.start && word.end <= it.source.end && it.printed.start < it.printed.end }
-    .minByOrNull { it.source.end - it.source.start }
-    ?.printed

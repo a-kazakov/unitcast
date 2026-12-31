@@ -46,7 +46,7 @@
 
     <string name="settings">Impostazioni</string>
     <string name="languages">Lingue</string>
-    <string name="languages_explained">Le richieste vengono capite in queste lingue. Se una parola ha un significato in più lingue, decide quella più in alto.</string>
+    <string name="languages_explained">Le richieste vengono capite in queste lingue. L\'ordine conta solo se né la richiesta né la cronologia mostrano che cosa significa una parola.</string>
     <string name="add_language">Aggiungi lingua</string>
     <string name="search_language">Cerca</string>
     <string name="no_such_language">Nessuna lingua con questo nome</string>

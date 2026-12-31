@@ -46,7 +46,7 @@
 
     <string name="settings">Einstellungen</string>
     <string name="languages">Sprachen</string>
-    <string name="languages_explained">Eingaben werden in diesen Sprachen verstanden. Bedeutet ein Wort in mehreren etwas, entscheidet die obere Sprache.</string>
+    <string name="languages_explained">Eingaben werden in diesen Sprachen verstanden. Ihre Reihenfolge zählt nur, wenn weder die Eingabe noch dein Verlauf zeigt, was ein Wort bedeutet.</string>
     <string name="add_language">Sprache hinzufügen</string>
     <string name="search_language">Suchen</string>
     <string name="no_such_language">Keine solche Sprache</string>

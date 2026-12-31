@@ -42,6 +42,8 @@ class EngineCalculator(
     private val rates: () -> ExchangeRates,
     private val is24Hour: () -> Boolean,
     private val favourites: suspend () -> Map<String, Double>,
+    /** How much the user writes in each language. */
+    private val languageScores: suspend () -> Map<String, Double>,
 ) : Calculator {
     private var reader: Reader? = null
 
@@ -54,6 +56,7 @@ class EngineCalculator(
             val current = rates()
             val locale = Locale.getDefault(Locale.Category.FORMAT)
             val liked = favourites()
+            val spoken = languageScores()
             val now = Instant.now()
             val zone = ZoneId.systemDefault()
             val request = Request(
@@ -62,13 +65,13 @@ class EngineCalculator(
                 now = now,
                 zone = zone,
                 rates = current,
-                options = optionsOf(MOST_ANSWERS, picks, liked),
+                options = optionsOf(MOST_ANSWERS, picks, liked, spoken),
             )
             val reader = currentReader()
             val engine = reader.engine.await()
             val response = engine.answer(request)
             val ranked = liked.keys.toList()
-            val words = reader.wordsFor(locale, ranked)
+            val words = reader.wordsFor(locale, ranked + spoken.keys)
             val units = engine.unitsAfter(request, response, ranked, startingUnits(locale.country)) { key ->
                 words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()
             }
@@ -91,12 +94,12 @@ class EngineCalculator(
         private var words = Words(Locale.ROOT, emptyList())
 
         fun wordsFor(locale: Locale, liked: List<String>): MutableMap<String, Optional<UnitWord>> {
-            val known = words.takeIf { it.locale == locale && it.favourites == liked }
+            val known = words.takeIf { it.locale == locale && it.preferences == liked }
             return (known ?: Words(locale, liked).also { words = it }).byUnit
         }
     }
 
-    private class Words(val locale: Locale, val favourites: List<String>) {
+    private class Words(val locale: Locale, val preferences: List<String>) {
         val byUnit = ConcurrentHashMap<String, Optional<UnitWord>>()
     }
 }

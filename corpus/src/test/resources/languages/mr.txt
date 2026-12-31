@@ -1,14 +1,14 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 ५ मैल म्हणजे किती किलोमीटर | 5 miles → kilometers
-100 डॉलर म्हणजे किती रुपये | 100 USD → INR
-100 डॉलरचे किती रुपये | 100 USD → INR
-५००० रुपये डॉलरमध्ये | 5000 INR → USD
+100 डॉलर म्हणजे किती रुपये | 100 USD → रुपये (INR)
+100 डॉलरचे किती रुपये | 100 USD → रुपये (INR)
+५००० रुपये डॉलरमध्ये | 5000 INR → डॉलर (USD)
 1 इंच म्हणजे किती सेमी | 1 inch → centimeters
 5 फूट 7 इंच सेंटीमीटरमध्ये | 5 feet + 7 inches → centimeters
 ७० किलो किती पाउंड | 70 kilograms → pounds
 अडीच किलो ग्रॅममध्ये | 2.5 kilograms → grams
 पाच हजार रुपये युरोमध्ये | 5000 INR → EUR
-10 लाख रुपयांचे डॉलर | 1,000,000 INR → USD
+10 लाख रुपयांचे डॉलर | 1,000,000 INR → डॉलर (USD)
 102 डिग्री फॅरनहाइट सेल्सिअसमध्ये | 102 degrees Fahrenheit → degrees Celsius
 38°C फॅरनहाइटमध्ये | 38 degrees Celsius → degrees Fahrenheit
 1200 चौरस फूट चौरस मीटरमध्ये | 1200 feet^2 → meters^2

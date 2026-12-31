@@ -14,7 +14,7 @@ vor 3 Tagen | December 30, 2026 − 3 days
 100 plus 19% | 100 + 19% × 100
 anderthalb Stunden in Minuten | 1,5 hours → minutes
 zweihundertfünfzig Gramm in Unzen | 250 grams → ounces
-1.234,56 € in Dollar | 1234,56 EUR → USD
+1.234,56 € in Dollar | 1234,56 EUR → Dollar (USD)
 100 PS in kW | 100 metric horsepower → kilowatts
 6 Liter auf 100 km in mpg | 6 liters/100 kilometers → miles/US gallon
 120 km/h in m/s | 120 kilometers/hour → meters/second
@@ -25,7 +25,7 @@ zweihundertfünfzig Gramm in Unzen | 250 grams → ounces
 Uhrzeit in Tokio | December 30, 2026, 19:00 Berlin → Tokyo
 nächsten Montag | January 4, 2027
 15 Uhr New York | December 30, 2026, 15:00 New York
-zweitausendfünfhundert Euro in Dollar | 2500 EUR → USD
+zweitausendfünfhundert Euro in Dollar | 2500 EUR → Dollar (USD)
 5 Pfund in Kilo | 5 pounds → kilograms
 wie spät ist es in Tokio | December 30, 2026, 19:00 Berlin → Tokyo
 50 Euro durch 4 | 50 EUR ÷ 4
@@ -34,7 +34,7 @@ um drei Uhr | December 30, 2026, 3:00 Berlin
 2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2
 Wurzel aus 16 | sqrt(16)
 Sinus von 30 Grad | sin(30 degrees)
-30 ct in Dollar | 30 euro cents → USD
+30 ct in Dollar | 30 euro cents → Dollar (USD)
 500 J in kcal | 500 joules → kilocalories
 morgen um halb neun | December 31, 2026, 8:30 Berlin
 15.30 Uhr in Tokio | December 30, 2026, 15:30 Berlin → Tokyo
@@ -42,8 +42,8 @@ morgen um halb neun | December 31, 2026, 8:30 Berlin
 3 mal 200 € | 3 × 200 EUR
 80 € mit 20% Rabatt | 80 EUR − 20% × 80 EUR
 wie viele Tage bis 24. Dezember | December 24, 2027 − December 30, 2026 → days
-15 Uhr in Seattle wie spät in London | December 30, 2026, 15:00 Seattle → London, United Kingdom
-15 Uhr in Seattle ist wie viel Uhr in London | December 30, 2026, 15:00 Seattle → London, United Kingdom
+15 Uhr in Seattle wie spät in London | December 30, 2026, 15:00 Seattle → London (December 30, 2026, 23:00 London, United Kingdom)
+15 Uhr in Seattle ist wie viel Uhr in London | December 30, 2026, 15:00 Seattle → London (December 30, 2026, 23:00 London, United Kingdom)
 mit 60 km/h für 240 km | 240 kilometers ÷ 60 kilometers/hour
 2 einhalb Millionen Euro | 2.500.000 EUR
 zweieinhalb Millionen Euro | 2.500.000 EUR

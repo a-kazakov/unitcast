@@ -1,14 +1,14 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 5 માઇલ એટલે કેટલા કિલોમીટર | 5 miles → kilometers
-૧૦૦ ડોલરના કેટલા રૂપિયા | 100 USD → INR
-100 ડૉલર બરાબર કેટલા રૂપિયા | 100 USD → INR
-5000 રૂપિયા ડોલરમાં | 5000 INR → USD
+૧૦૦ ડોલરના કેટલા રૂપિયા | 100 USD → રૂપિયા (INR)
+100 ડૉલર બરાબર કેટલા રૂપિયા | 100 USD → રૂપિયા (INR)
+5000 રૂપિયા ડોલરમાં | 5000 INR → ડોલર (USD)
 1 ઇંચમાં કેટલા સેમી | 1 inch → centimeters
 5 ફૂટ 7 ઇંચ સેન્ટિમીટરમાં | 5 feet + 7 inches → centimeters
 70 કિલો એટલે કેટલા પાઉન્ડ | 70 kilograms → pounds
 અઢી કિલો ગ્રામમાં | 2.5 kilograms → grams
 પાંચ હજાર રૂપિયા યુરોમાં | 5000 INR → EUR
-10 લાખ રૂપિયાના કેટલા ડોલર | 1,000,000 INR → USD
+10 લાખ રૂપિયાના કેટલા ડોલર | 1,000,000 INR → ડોલર (USD)
 102 ડિગ્રી ફેરનહીટ સેલ્સિયસમાં | 102 degrees Fahrenheit → degrees Celsius
 38°C ફેરનહીટમાં | 38 degrees Celsius → degrees Fahrenheit
 1200 ચોરસ ફૂટ ચોરસ મીટરમાં | 1200 feet^2 → meters^2

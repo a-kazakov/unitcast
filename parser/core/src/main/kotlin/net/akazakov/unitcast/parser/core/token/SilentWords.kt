@@ -26,11 +26,12 @@ internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: Sil
         val end = if (which == SilentWords.InPhrases) {
             words.roleAt(index, silent)?.end ?: (index + 1)
         } else {
-            words.endAt(index)
+            words.endAt(index, tokens)
         }
         val uses = words.phrases[index].find { it.end == end }?.uses.orEmpty()
         val isSilent = uses.any { it is WordUse.Role && it.role == silent }
-        val hasMeaning = uses.any { it !is WordUse.Role || it.role != silent } || words.unitsAt(index, end).isNotEmpty()
+        val hasMeaning = uses.any { it !is WordUse.Role || it.role != silent } ||
+            words.meanings.unitsAt(index, end).isNotEmpty()
         if (isSilent && (which != SilentWords.OnlySilent || !hasMeaning)) {
             isAfterSilent = true
         } else {
@@ -43,8 +44,8 @@ internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: Sil
 }
 
 /** The end of the longest phrase or name of a place at [index]. */
-private fun QueryWords.endAt(index: Int): Int =
-    maxOf(index + 1, zoneAt(index)?.end ?: 0, ends(index).firstOrNull { isKnown(index, it) } ?: 0)
+private fun QueryWords.endAt(index: Int, tokens: TokenList): Int =
+    maxOf(index + 1, zoneAt(index)?.end ?: 0, tokens.ends(index).firstOrNull { isKnown(index, it) } ?: 0)
 
 /** The same token, but separated from the one before it. */
 private fun Token.withSpace(): Token = when (this) {

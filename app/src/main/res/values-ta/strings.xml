@@ -46,7 +46,7 @@
 
     <string name="settings">அமைப்புகள்</string>
     <string name="languages">மொழிகள்</string>
-    <string name="languages_explained">உள்ளீடு இந்த மொழிகளில் புரிந்துகொள்ளப்படும். ஒரு சொல்லுக்கு ஒன்றுக்கு மேற்பட்ட மொழிகளில் பொருள் இருந்தால், மேலே உள்ள மொழிக்கு முன்னுரிமை.</string>
+    <string name="languages_explained">உள்ளீடு இந்த மொழிகளில் புரிந்துகொள்ளப்படும். உள்ளீடும் வரலாறும் ஒரு சொல்லின் பொருளைக் காட்டாதபோது மட்டுமே அவற்றின் வரிசை முக்கியம்.</string>
     <string name="add_language">மொழியைச் சேர்</string>
     <string name="search_language">தேடு</string>
     <string name="no_such_language">அத்தகைய மொழி இல்லை</string>

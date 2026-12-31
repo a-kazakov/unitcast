@@ -8,13 +8,13 @@ quantos ml tem 2 xícaras | 2 US cups → milliliters
 180 libras em quilos | 180 pounds → kilograms
 meio quilo em gramas | (1 ÷ 2) kilograms → grams
 100 dólares em reais | 100 USD → BRL
-R$ 1.500,00 em dólares | 1500,00 BRL → USD
+R$ 1.500,00 em dólares | 1500,00 BRL → dólares (USD)
 2 mil reais em euros | 2000 BRL → EUR
-5 milhões de reais em dólares | 5.000.000 BRL → USD
-R$ 5 mi em dólares | 5.000.000 BRL → USD
-um milhão e meio de reais em dólares | 1.500.000 BRL → USD
+5 milhões de reais em dólares | 5.000.000 BRL → dólares (USD)
+R$ 5 mi em dólares | 5.000.000 BRL → dólares (USD)
+um milhão e meio de reais em dólares | 1.500.000 BRL → dólares (USD)
 mil e quinhentos euros em reais | 1500 EUR → BRL
-50 centavos em dólares | 50 Brazilian centavos → USD
+50 centavos em dólares | 50 Brazilian centavos → dólares (USD)
 20 libras em euros | 20 GBP → EUR
 350 graus fahrenheit em celsius | 350 degrees Fahrenheit → degrees Celsius
 37 graus em fahrenheit | 37 degrees Celsius → degrees Fahrenheit
@@ -51,7 +51,7 @@ há 3 dias | December 30, 2026 − 3 days
 3 dias atrás | December 30, 2026 − 3 days
 das 9h às 17h30 | 17:30 − 9:00
 cento e vinte e cinco quilômetros em milhas | 125 kilometers → miles
-dezasseis euros em dólares | 16 EUR → USD
+dezasseis euros em dólares | 16 EUR → dólares (USD)
 dez vezes três mais dois | 10 × 3 + 2
 100 dividido por 4 | 100 ÷ 4
 raiz quadrada de 16 | sqrt(16)
@@ -69,6 +69,6 @@ a 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
 15h em Seattle são que horas em Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
 2 milhões e meio de reais | 2.500.000 BRL
 2 horas e meia | 2 hours + 0,5 hours
-2 mil e quinhentos reais em dólares | 2500 BRL → USD
-2 mil e cem reais em dólares | 2100 BRL → USD
-dois mil e cem reais em dólares | 2100 BRL → USD
+2 mil e quinhentos reais em dólares | 2500 BRL → dólares (USD)
+2 mil e cem reais em dólares | 2100 BRL → dólares (USD)
+dois mil e cem reais em dólares | 2100 BRL → dólares (USD)

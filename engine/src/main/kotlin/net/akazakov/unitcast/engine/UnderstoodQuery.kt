@@ -7,18 +7,27 @@ import net.akazakov.unitcast.evaluator.Evaluator
 import net.akazakov.unitcast.evaluator.Result
 import net.akazakov.unitcast.evaluator.withAverages
 import net.akazakov.unitcast.language.LanguageSet
+import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.ReadingChoice
+import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.Reading
+import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.WordReading
 import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.parser.core.print.ParsedLine
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.Convert
+import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
+import net.akazakov.unitcast.parser.core.tree.exchanged
+import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.key
 import java.time.temporal.ChronoUnit
+import kotlin.math.abs
 
 /** The text of a [request] with one meaning, and what it is worth. */
 internal class UnderstoodQuery(
@@ -27,46 +36,169 @@ internal class UnderstoodQuery(
     private val printer: ParsedLinePrinter,
     private val language: LanguageSet,
     private val unitText: UnitText,
+    private val catalog: UnitCatalog,
     /** The units of a query if this user types it, or `null` if it has no meaning. */
     private val unitsIn: (String) -> List<UnitExpression>?,
 ) {
     private val here = language.zones.nameOf(request.zone)
     private val evaluator = Evaluator(request.rates, here)
-    private val places = parsed.ambiguousWords.filter { it.selected is ZoneReading }
+    private val target = (parsed.tree as? Convert)?.target
+
+    /** The ambiguous words of the target, whose readings are answers, and all others, whose readings are choices. */
+    private val targetWords: List<AmbiguousWord>
+    private val sourceWords: List<AmbiguousWord>
+
+    init {
+        val source = (parsed.tree as? Convert)?.value?.span
+        // A target can take a unit from the source: MB each inch.
+        val spans = target?.spans().orEmpty().filterNot { source != null && it.overlaps(source) }
+        val (inTarget, others) = parsed.ambiguousWords.partition { word -> spans.any(word.span::overlaps) }
+        targetWords = inTarget
+        sourceWords = others
+    }
+
+    /** What the query is worth with each meaning of its target, if there are several, the best one first. */
+    private val targets: List<PossibleTarget> by lazy {
+        val all = if (targetWords.isEmpty()) emptyList() else targetWords.map(::choicesOf).combined()
+        val possible = mutableListOf<PossibleTarget>()
+        all.forEach { readings ->
+            val meaning = readings.map { it.reading }
+            val tree = treeWith(readings)
+            if (tree == null || possible.any { it.isSameAs(meaning, tree) }) return@forEach
+            val result = evaluator.evaluate(tree) as? Evaluation.Success ?: return@forEach
+            possible += PossibleTarget(meaning, tree, result.result)
+        }
+        if (possible.size < 2) emptyList() else possible
+    }
+
+    /** The words of the target that differ between its meanings. */
+    private val openWords: List<AmbiguousWord> by lazy {
+        targetWords.filterIndexed { index, _ -> targets.distinctBy { it.readings[index] }.size > 1 }
+    }
+
+    /** Whether the target has several meanings, each of which has its own answer. */
+    val hasManyTargets: Boolean get() = targets.isNotEmpty()
+
+    /** What the query says with these [readings] of the words in its target. */
+    private fun treeWith(readings: List<ReadingChoice>): Node? {
+        val tree = parsed.tree as Convert
+        val target = readings.zip(targetWords).fold(tree.target as Target?) { target, (choice, word) ->
+            if (choice.reading == word.selected) target else target?.exchanged(word.span, word.selected, choice.reading)
+        }
+        // Another place needs to be read again, but most readings are units, and there can be many of them.
+        if (target != null) return tree.copy(target = target)
+        val source = sourceWords.map { ReadingChoice(it.span, it.selected) }
+        val other = parsed.treeWith(source + readings) as? Convert
+        return other?.takeIf { it.value.hasSameMeaningAs(tree.value) }
+    }
+
+    /**
+     * The meanings that a [word] of the target has as an answer, the one that the query has now first. Those in another
+     * case than that of the word are none of them, unless there are no others: `ms` are milliseconds.
+     */
+    private fun choicesOf(word: AmbiguousWord): List<ReadingChoice> {
+        val written = catalog.readingsOf(textOf(word))
+        val likely = word.options.filter { it !is UnitReading || it in written || written.isEmpty() }
+        return (listOf(word.selected) + likely).distinct().map { ReadingChoice(word.span, it) }
+    }
+
+    private fun textOf(word: AmbiguousWord): String = request.text.substring(word.span.start, word.span.end)
 
     val evaluation: Evaluation = evaluator.evaluate(parsed.tree)
 
-    val line: ParsedLine get() = printer.print(evaluator.withAverages(parsed.tree), request.locale)
+    val line: ParsedLine get() = lineOf(parsed.tree)
 
-    /** The units that the user has written or picked, and not those that the line only assumes. */
-    val units: List<UnitExpression> = run {
-        val picked = request.options.choices.map { it.span }.toSet()
-        parsed.tree.units().filter { unit -> unit.factors.none { it.isOpen && it.span !in picked } }
-    }
-
-    /** The keys of the [units], and of the set of units that the query asks for. */
-    val keys: List<String>
-        get() {
-            val target = (parsed.tree as? Convert)?.target as? Target.Units
-            return (units.map { it.key() } + target?.let { keysOf(it.expressions) }.orEmpty()).distinct()
+    /** The words before the target with several readings that have a value. */
+    val choices: List<WordChoice>
+        get() = sourceWords.mapNotNull { word ->
+            val isUnit = word.options.none { it is WordReading }
+            val names = if (isUnit) word.options.map { NamedReading(it, unitText.name(it)) } else formulasOf(word)
+            if (names.size < 2) null else WordChoice(word.span, word.selected, names)
         }
 
-    /** The places that the user has picked. One that a name only means first does not count as used. */
-    val pickedPlaces: List<Reading>
-        get() = places.filter { word ->
-            request.options.choices.any { it.span == word.span && it.reading == word.selected }
-        }.map { it.selected }.distinct()
+    /** The line for this [tree]. A word of the target that has several meanings stays what it is. */
+    private fun lineOf(tree: Node): ParsedLine {
+        val line = printer.print(evaluator.withAverages(tree), request.locale)
+        return openWords.fold(line) { all, word -> all.renamed(word.span, plainNameOf(word), powerOf(word)) }
+    }
 
-    /** The other places that the names could mean, best first. */
-    val otherPlaces: List<ReadingChoice>
-        get() = places.flatMap { word -> (word.options - word.selected).map { ReadingChoice(word.span, it) } }
+    /** The power of the [word] in the target: 2 for `ft²`, whatever power of another unit a foot is. */
+    private fun powerOf(word: AmbiguousWord): Int {
+        val factor = (target as? Target.Unit)?.expression?.factors?.find { it.span == word.span }
+        val own = (word.selected as? UnitReading)?.factors?.first()
+        return if (factor == null || own == null) 1 else abs(factor.exponent / own.exponent)
+    }
+
+    /** What the names of the places have in common, or else the [word] as it is in the query. */
+    private fun plainNameOf(word: AmbiguousWord): String {
+        val names = word.options.map { if (it is ZoneReading) unitText.name(it) else "" }
+        val common = names.reduce { all, name -> all.commonPrefixWith(name) }.trimEnd { !it.isLetterOrDigit() }
+        val isName = common.isNotEmpty() && names.none { it.getOrNull(common.length)?.isLetterOrDigit() == true }
+        return if (isName) common else textOf(word)
+    }
+
+    /**
+     * The readings of a [word] that is no unit in one of them, those with a value. The name is what the line shows for
+     * the word, or, if this does not tell them all apart, the whole line.
+     */
+    private fun formulasOf(word: AmbiguousWord): List<NamedReading> {
+        val others = request.options.choices.filter { it.span != word.span }
+        val lines = word.options.mapNotNull { reading ->
+            val isNow = reading == word.selected
+            val tree = if (isNow) parsed.tree else parsed.treeWith(others + ReadingChoice(word.span, reading))
+            val hasValue = isNow || tree?.let(evaluator::evaluate) is Evaluation.Success
+            if (tree != null && hasValue) reading to lineOf(tree) else null
+        }
+        val pieces = lines.map { (reading, line) ->
+            val shown = line.segmentOf(word.span)?.printed
+            if (reading is WordReading) shown?.let { line.text.substring(it.start, it.end) } else unitText.name(reading)
+        }
+        val isClear = null !in pieces && pieces.distinct().size == pieces.size
+        return lines.zip(pieces) { (reading, line), piece ->
+            NamedReading(reading, piece.takeIf { isClear } ?: line.text)
+        }
+    }
+
+    /**
+     * The units that the user has written or picked, and not those that the line only assumes, or those of a target
+     * that could mean others.
+     */
+    val units: List<UnitExpression> = run {
+        val picked = request.options.choices.map { it.span }.toSet()
+        val clear = if (targets.isEmpty()) parsed.tree else (parsed.tree as Convert).value
+        clear.units().filter { unit -> unit.factors.none { it.isOpen && it.span !in picked } }
+    }
+
+    /**
+     * The keys of the [units], of the set of units that the query asks for, of the readings of other words, and of the
+     * places that the user has picked. One that a name only means first does not count as used.
+     */
+    val used: List<String>
+        get() {
+            val set = (target as? Target.Units)?.takeIf { targets.isEmpty() }?.let { keysOf(it.expressions) }.orEmpty()
+            val words = sourceWords.filter { word ->
+                val picked = request.options.choices.find { it.span == word.span }?.reading
+                word.selected !is ZoneReading || word.selected == picked
+            }
+            return (units.map { it.key() } + set + words.mapNotNull { signedKeyOf(it.selected) }).distinct()
+        }
 
     /** Whether the query is this distance from now, so that the [answer] would only repeat it. */
     private fun isQuery(answer: ShownAnswer): Boolean =
         answer.kind == ShownAnswer.Kind.FromNow && answer.text.equals(request.text.trim(), ignoreCase = true)
 
-    /** The answers for this [result] of the [evaluation]. The first one says for which places it is. */
-    fun answersTo(result: Result): List<ShownAnswer> {
+    /** The answers for this [result] of the [evaluation], or one for each meaning of the target. */
+    fun answersTo(result: Result): List<ShownAnswer> =
+        if (targets.isEmpty()) formsOf(result).take(request.options.answers) else targets.map(::answerFor)
+
+    private fun answerFor(target: PossibleTarget): ShownAnswer {
+        val answer = formsOf(target.result).first()
+        val open = target.readings.zip(targetWords).filter { (_, word) -> word in openWords }.map { it.first }
+        val unnamed = open.map(unitText::name).distinct().filter { it !in answer.text }
+        return answer.of(unnamed.joinToString("; "), answer.units + target.readings.mapNotNull(::signedKeyOf))
+    }
+
+    private fun formsOf(result: Result): List<ShownAnswer> {
         val options = request.options
         val sets = UnitData.sets.map { it.key }
         val favourites = options.favourites.filterKeys { it in sets || unitOf(it) != null }
@@ -74,9 +206,26 @@ internal class UnderstoodQuery(
         // One more, because one of them may be left out.
         val wanted = AnswerRequest(options.answers + 1, favourites, units, now, here, request.locale.region)
         val text = AnswerText(request.locale, printer, language.answers, unitText, request.rates, unitsIn)
-        val answers = Converter(request.rates).answersTo(result, wanted).map(text::show).filterNot(::isQuery)
-        val main = answers.first()
-        val unnamed = places.mapNotNull { (it.selected as? ZoneReading)?.name }.distinct().filter { it !in main.text }
-        return listOf(main.at(unnamed.joinToString("; "))) + answers.drop(1)
+        return Converter(request.rates).answersTo(result, wanted).map(text::show).filterNot(::isQuery)
     }
 }
+
+/** What a query is worth with these [readings] of the words in its target, which make it this [tree]. */
+private class PossibleTarget(val readings: List<Reading>, private val tree: Node, val result: Result) {
+    /** Whether other [readings] make the query this [tree] too. Two places can have the same time. */
+    fun isSameAs(readings: List<Reading>, tree: Node): Boolean = tree.hasSameMeaningAs(this.tree) &&
+        readings.filterIsInstance<ZoneReading>() == this.readings.filterIsInstance<ZoneReading>()
+}
+
+private fun Target.spans(): List<Span> = when (this) {
+    is Target.Unit -> expression.factors.map { it.span }
+    is Target.Units -> expressions.flatMap { it.factors }.map { it.span }
+    is Target.Zone -> listOfNotNull(zone.word?.span)
+    is Target.NumberBase, Target.Percent, Target.Timestamp -> emptyList()
+}
+
+private fun Span.overlaps(other: Span): Boolean = start < other.end && other.start < end
+
+/** Every way to take one element of each list, the first of each one first. */
+private fun <T> List<List<T>>.combined(): List<List<T>> =
+    fold(listOf(emptyList())) { all, next -> all.flatMap { one -> next.map { one + it } } }

@@ -90,6 +90,32 @@ class ScreenshotTest {
         openReadings()
     }
 
+    /** A target that means several places has an answer for each, and no menu. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun target_places() = capture("target_places") { show(result("now in Portland"), 340) }
+
+    /** A target that means many currencies: the list scrolls. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun target_many() = capture("target_many") { show(result("100 eur in dollars"), 340) }
+
+    /** `mil` is a million in English and a thousand in Spanish. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun languages_number_menu() = captureWindows("languages_number_menu") {
+        show(result("5 mil USD", languages = listOf("en", "es")), 340)
+        openReadings()
+    }
+
+    /** `w` is a week in English and "in" in Polish. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun week_or_polish_in_menu() = captureWindows("week_or_polish_in_menu") {
+        show(result("1w2d", languages = listOf("en", "pl")), 340)
+        openReadings()
+    }
+
     /** Many ambiguous words, also in denominators and with an exponent. */
     @Test
     fun readings_many() = capture("readings_many") { show(result(MANY_WORDS), 260) }

@@ -2,7 +2,7 @@
 5マイルをキロに | 5 miles → kilometers
 5マイルは何キロ | 5 miles → kilometers
 20ドルをユーロに | 20 USD → EUR
-100円をドルで | 100 JPY → USD
+100円をドルで | 100 JPY → ドル (USD)
 明日の15時 | December 31, 2026, 15:00 Berlin
 東京の時間 | December 30, 2026, 19:00 Berlin → Tokyo
 午後3時30分 東京 | December 31, 2026, 15:30 Tokyo
@@ -14,8 +14,8 @@
 時速60キロを秒速に | 60 kilometers/hour → meters/second
 摂氏20度を華氏に | 20 degrees Celsius → degrees Fahrenheit
 5キロは何ポンド | 5 kilograms → pounds
-三万五千円をドルに | 35,000 JPY → USD
-5万円をドルに | 50,000 JPY → USD
+三万五千円をドルに | 35,000 JPY → ドル (USD)
+5万円をドルに | 50,000 JPY → ドル (USD)
 180センチは何フィート | 180 centimeters → feet
 500グラムをオンスに | 500 grams → ounces
 1時間30分は何分 | 1 hour + 30 minutes → minutes

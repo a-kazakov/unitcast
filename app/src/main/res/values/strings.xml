@@ -20,7 +20,7 @@
 
     <string name="settings">Settings</string>
     <string name="languages">Languages</string>
-    <string name="languages_explained">Queries are understood in these languages. If a word has a meaning in more than one, the upper language decides.</string>
+    <string name="languages_explained">Queries are understood in these languages. Their order matters only if neither the query nor your history shows what a word means.</string>
     <string name="add_language">Add language</string>
     <string name="search_language">Search</string>
     <string name="no_such_language">No such language</string>

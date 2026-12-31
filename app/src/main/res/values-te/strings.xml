@@ -46,7 +46,7 @@
 
     <string name="settings">సెట్టింగ్‌లు</string>
     <string name="languages">భాషలు</string>
-    <string name="languages_explained">ఇన్‌పుట్ ఈ భాషల్లో అర్థం చేసుకోబడుతుంది. ఒక పదానికి ఒకటి కంటే ఎక్కువ భాషల్లో అర్థం ఉంటే, పైన ఉన్న భాషకు ప్రాధాన్యం ఉంటుంది.</string>
+    <string name="languages_explained">ఇన్‌పుట్ ఈ భాషల్లో అర్థం చేసుకోబడుతుంది. ఇన్‌పుట్ గానీ చరిత్ర గానీ ఒక పదం అర్థాన్ని చూపనప్పుడు మాత్రమే వాటి క్రమం ముఖ్యం.</string>
     <string name="add_language">భాషను జోడించు</string>
     <string name="search_language">వెతుకు</string>
     <string name="no_such_language">అలాంటి భాష లేదు</string>

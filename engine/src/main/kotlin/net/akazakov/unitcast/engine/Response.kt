@@ -2,6 +2,7 @@ package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.evaluator.EvaluationError
 import net.akazakov.unitcast.parser.core.ParseError
+import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.print.ParsedLine
 import net.akazakov.unitcast.units.dimension
@@ -12,20 +13,30 @@ public sealed interface Response {
     public class Answered(
         /** The query as a formula. */
         public val parsed: ParsedLine,
-        /** Words of the query with other readings. */
+        /** Words with other readings. Those of the target are none of them, because each one has its own answer. */
         public val alternatives: List<WordChoice>,
         /**
-         * One or more answers. The first is the main one. If the query has the name of several places, the next ones
-         * are for the other places. The rest say the same as the main one in other units.
+         * One or more answers. The first is the main one. The others say the same in other units, or, if the target of
+         * the query could mean several units or places, they are for the others, however many there are.
          */
         public val answers: List<ShownAnswer>,
         /** Whether the exchange rates matter, so that the interface should show their date. */
         public val usesRates: Boolean,
         /**
-         * Keys of the units in the query as it was understood, the target included, of the set of units that it asks
-         * for, and of the places that the user has picked, without repetitions.
+         * Keys of the units in the query as it was understood, the target included unless it could mean others, of the
+         * set of units that it asks for, of the places that the user has picked, and of the words with other meanings
+         * in other languages, without repetitions.
          */
         public val units: List<String>,
+        /** The codes of the languages in which the query is written, as far as its words leave no doubt. */
+        public val languages: Set<String>,
+        /**
+         * What every ambiguous word means now, also those of the target, whose first meaning has the main answer. With
+         * these [Options.readings] the query keeps its meaning.
+         */
+        public val readings: List<ReadingChoice>,
+        /** Whether the target could mean several units or places, so that no answer can take the place of another. */
+        public val hasManyTargets: Boolean,
         /** The dimension of the units that may follow the query as its target; `null` if there is no place for one. */
         private val open: Dimension?,
     ) : Response {
@@ -58,19 +69,20 @@ public class ShownAnswer(
     public val key: String? = null,
     /** The keys of all units in it, of their set, and of the place if the query has another one first. */
     public val units: List<String> = listOfNotNull(key),
-    /** The places that the answer is for, if the query leaves this open and the answer does not name them itself. */
-    private val place: String = "",
+    /** The meaning of the target that the answer is for, if there are others and it does not name this one itself. */
+    private val target: String = "",
 ) {
-    /** The whole answer, as a tap copies it. A sign follows the number without a space, unlike `°C`. */
-    public val text: String = amountText(number, unit) + if (place.isEmpty()) "" else " ($place)"
+    /** The answer as a tap copies it, so that it can be typed again. A sign follows the number without a space. */
+    public val text: String = amountText(number, unit)
 
-    /** The same answer for a [place], which it does not name itself. */
-    internal fun at(place: String): ShownAnswer = ShownAnswer(kind, number, unit, key, units, place)
+    /** The answer as it is shown, with the meaning of the target in parentheses if the [text] does not name it. */
+    public val label: String = if (target.isEmpty()) text else "$text ($target)"
 
-    /** The same answer, a copy of which is a use of these [units]. */
-    internal fun usedAs(units: List<String>): ShownAnswer = ShownAnswer(kind, number, unit, key, units, place)
+    /** The same answer for a [target], a copy of which is a use of these [units]. */
+    internal fun of(target: String, units: List<String>): ShownAnswer =
+        ShownAnswer(kind, number, unit, key, units, target)
 
-    override fun toString(): String = text
+    override fun toString(): String = label
 
     public enum class Kind {
         Quantity,

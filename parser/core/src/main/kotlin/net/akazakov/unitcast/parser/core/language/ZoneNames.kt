@@ -10,9 +10,13 @@ public interface ZoneNames {
 
     /**
      * The zones of the places that a [phrase] in any case names, the best known first. Each has a name that means this
-     * place alone and is the same in every language.
+     * place alone and is the same in every language. The names in the [languages], which are codes, go before others,
+     * those of the first one first.
      */
-    public fun meaningsOf(phrase: String): List<NamedZone>
+    public fun meaningsOf(phrase: String, languages: List<String>): List<NamedZone>
+
+    /** The codes of the languages in which this [phrase] is a name for a place that others do not know. */
+    public fun languagesOf(phrase: String): Set<String> = emptySet()
 
     /** The [zone], which may be a fixed offset, with its name. */
     public fun nameOf(zone: ZoneId): NamedZone
