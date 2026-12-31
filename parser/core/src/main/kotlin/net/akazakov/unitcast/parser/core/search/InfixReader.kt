@@ -48,12 +48,16 @@ internal class InfixReader(
         return withLateFallbacks(table.toList())
     }
 
-    /** All these candidates read one text. A fallback goes behind every other meaning with the same end. */
+    /**
+     * All these candidates read one text. A fallback goes behind every other meaning with the same end, unless that
+     * one needs a reading of a word that is far less likely.
+     */
     private fun withLateFallbacks(candidates: List<Candidate>): List<Candidate> {
-        val ends = candidates.filter { it.value?.isFallback == false }.mapTo(HashSet()) { it.end }
+        val others = candidates.filter { it.value?.isFallback == false }
         return candidates.map {
             val value = it.value
-            val isLate = value != null && value.isFallback && it.end in ends && !it.evidence.isLastResort
+            val isLate = value != null && value.isFallback && !it.evidence.isLastResort &&
+                others.any { other -> other.end == it.end && !other.evidence.isFarBehind(it.evidence) }
             if (isLate) good(it.end, value, it.evidence + Evidence.lastResort()) else it
         }
     }

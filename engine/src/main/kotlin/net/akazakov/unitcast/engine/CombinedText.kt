@@ -2,6 +2,7 @@ package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.converter.Answer
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.language.UnitNames
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.key
 import net.akazakov.unitcast.units.unitSetOf
@@ -13,18 +14,23 @@ internal class WrittenSum(val text: String, val numbers: List<Span>)
 internal class CombinedText(
     private val numbers: NumberText,
     private val names: UnitText,
+    /** Full names that mean the same units to this user. */
+    private val clearNames: UnitNames,
     /** Whether a text that this user types has exactly these units. */
     private val hasUnits: (String, List<UnitExpression>) -> Boolean,
 ) {
     /**
      * In the way of its set, or else with the usual symbols, if they mean the same units to this user, and otherwise
-     * with full names, like the parsed line.
+     * with full names, like the parsed line, or with others for those that mean something else to this user.
      */
     fun write(answer: Answer.Combined): WrittenSum {
         val units = answer.parts.map { it.unit }
-        return sequenceOf(asInSet(answer), withSymbols(answer)).filterNotNull().find { hasUnits(it.text, units) }
-            ?: sum(answer, " + ") { number, unit -> amountText(number.text, names.name(unit, number.place)) }
+        return sequenceOf(asInSet(answer), withSymbols(answer), withNames(answer)).filterNotNull()
+            .find { hasUnits(it.text, units) } ?: withNames(answer, clearNames)
     }
+
+    private fun withNames(answer: Answer.Combined, these: UnitNames? = null): WrittenSum =
+        sum(answer, " + ") { number, unit -> amountText(number.text, names.name(unit, number.place, these)) }
 
     private fun asInSet(answer: Answer.Combined): WrittenSum? {
         val set = unitSetOf(answer.parts.map { it.unit }) ?: return null

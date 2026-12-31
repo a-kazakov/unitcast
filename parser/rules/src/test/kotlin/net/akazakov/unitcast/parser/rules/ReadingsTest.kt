@@ -123,7 +123,11 @@ class ReadingsTest {
         assertEquals("8 wet daxes", InventedWorld.print(read("8 dax", unrelated, wet).tree))
         assertEquals("8 wet daxes", InventedWorld.print(read("8 dax", wet, heavy).tree))
         assertEquals("8 heavy daxes", InventedWorld.print(read("8 dax", heavy, wet).tree))
-        assertEquals("8 wet daxes", InventedWorld.print(read("8 dax", wet, heavy, wet).tree), "the first place counts")
+        assertEquals(
+            "8 wet daxes",
+            InventedWorld.print(read("8 dax", wet, heavy, wet).tree),
+            "the most used reading counts",
+        )
         assertEquals("8 heavy daxes → glims", InventedWorld.print(read("8 dax in glims", wet).tree))
         assertEquals("8 wet daxes → dollops", InventedWorld.print(read("8 dax in dollops", heavy).tree))
         assertEquals(listOf("dax: wet-dax of wet-dax, heavy-dax"), describe(read("8 dax", wet), "8 dax"))
@@ -181,9 +185,8 @@ class ReadingsTest {
     fun `the region puts its spelling first`() {
         val elsewhere = LocaleData("WW", decimalSeparator = '.', groupSeparator = ',', DateOrder.MonthFirst)
 
-        assertEquals("8 heavy daxes", InventedWorld.read("8 daxy"))
-        assertEquals("8 wet daxes", InventedWorld.read("8 daxy", elsewhere))
-        assertEquals("8 heavy daxes → glims", InventedWorld.read("8 daxy in glims", elsewhere))
+        assertEquals("8 zorks", InventedWorld.read("8 lap"))
+        assertEquals("8 zorklets", InventedWorld.read("8 lap", elsewhere))
     }
 
     @Test

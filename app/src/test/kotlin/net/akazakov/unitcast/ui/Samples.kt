@@ -3,6 +3,7 @@ package net.akazakov.unitcast.ui
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.calculation.PickedReading
+import net.akazakov.unitcast.calculation.localUnits
 import net.akazakov.unitcast.calculation.localeDataOf
 import net.akazakov.unitcast.calculation.optionsOf
 import net.akazakov.unitcast.calculation.unitsAfter
@@ -131,7 +132,7 @@ internal fun calculated(
         now = Instant.parse("2026-12-30T05:36:00Z"),
         zone = ZoneId.of("America/Los_Angeles"),
         rates = ratesOfTheDay,
-        options = optionsOf(answers = 24, picks, liked, spoken),
+        options = optionsOf(answers = 24, picks, liked, spoken, home?.let { localUnits(it, ratesOfTheDay) }.orEmpty()),
     )
     val response = engine.answer(request)
     val starting = startingUnits(Locale.US.country)

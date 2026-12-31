@@ -139,39 +139,34 @@ class TwoLanguagesTest {
     }
 
     @Test
-    fun `then the score of the meaning decides, and then that of the language`() {
+    fun `otherwise the uses of the meaning and of the language decide`() {
         val (zork, zorklet) = listOf("zork", "zorklet").map(::readingOf)
+        fun gad(parser: QueryParser, uses: Map<Reading, Double>, languages: Map<String, Double> = emptyMap()) =
+            parser.read("5 gad", preferred = uses, languages = languages).line
 
-        assertEquals("5 zorklets", northFirst.read("5 gad", preferred = mapOf(zorklet to 1.0)).line)
-        assertEquals("5 zorklets", northFirst.read("5 gad", preferred = mapOf(zork to 1.0, zorklet to 2.0)).line)
-        assertEquals("5 zorklets", northFirst.read("5 gad", languages = mapOf("south" to 1.0)).line)
-        assertEquals("5 zorklets", northFirst.read("5 gad", languages = mapOf("south" to 2.0, "north" to 1.0)).line)
-        assertEquals(
-            "5 zorks",
-            northFirst.read("5 gad", listOf(), mapOf(zork to 1.0), languages = mapOf("south" to 1.0)).line,
-        )
-        assertEquals("5 zorks", southFirst.read("5 gad", languages = mapOf("north" to 1.0)).line)
-        assertEquals("5,000,000 glims", northFirst.read("5 mul glims", languages = mapOf("south" to 1.0)).line)
-        // What the user has picked for one word says something about this word only.
-        val million = southFirst.read("5 mul glims").words.single().selected
-        assertEquals(
-            "5,000,000 glims",
-            northFirst.read("7 mul glims", preferred = mapOf(million to 1.0)).line.replace('7', '5'),
-        )
-        assertEquals("5 zorks", northFirst.read("5 gad", preferred = mapOf(million to 1.0)).line)
+        // The second language counts half: (3 + uses) / 2 against 3.
+        assertEquals("5 zorks", gad(northFirst, mapOf(zorklet to 2.9)))
+        assertEquals("5 zorklets", gad(northFirst, mapOf(zorklet to 3.1)))
+        assertEquals("5 zorks", gad(northFirst, mapOf(zork to 1.0, zorklet to 4.9)))
+        assertEquals("5 zorklets", gad(northFirst, mapOf(zork to 1.0, zorklet to 5.1)))
+        // Without a use of the meaning it goes after the language: 1.5 + uses against 3.
+        assertEquals("5 zorks", gad(northFirst, emptyMap(), mapOf("south" to 1.4)))
+        assertEquals("5 zorklets", gad(northFirst, emptyMap(), mapOf("south" to 1.6)))
+        assertEquals("5 zorks", gad(southFirst, emptyMap(), mapOf("north" to 1.6)))
+        assertEquals("5 zorks", gad(northFirst, mapOf(zork to 1.0), mapOf("south" to 2.4)))
+        assertEquals("5 zorklets", gad(northFirst, mapOf(zork to 1.0), mapOf("south" to 2.6)))
     }
 
     @Test
-    fun `equal scores leave the word to the next rule`() {
-        val gads: Map<Reading, Double> = listOf("zork", "zorklet").associate { readingOf(it) to 1.0 }
-        val both = mapOf("north" to 1.0, "south" to 1.0)
-        listOf(both, mapOf("south" to 1.0, "north" to 1.0)).forEach { languages ->
-            assertEquals("5 zorks", northFirst.read("5 gad", languages = languages).line)
-            assertEquals("5 zorklets", southFirst.read("5 gad", languages = languages).line)
-        }
-        assertEquals("5 zorks", northFirst.read("5 gad", preferred = gads).line)
-        assertEquals("5 zorklets", southFirst.read("5 gad", preferred = gads).line)
-        assertEquals("5 zorklets", northFirst.read("5 gad", preferred = gads, languages = mapOf("south" to 1.0)).line)
+    fun `a number and a unit need the same uses to win`() {
+        val million = southFirst.read("5 mul glims").words.single().selected
+        fun mul(uses: Double) = northFirst.read("5 mul glims", preferred = mapOf(million to uses)).line
+        fun gad(uses: Double) = northFirst.read("5 gad", preferred = mapOf(readingOf("zorklet") to uses)).line
+
+        assertEquals("5000 glims" to "5 zorks", mul(2.9) to gad(2.9))
+        assertEquals("5,000,000 glims" to "5 zorklets", mul(3.1) to gad(3.1))
+        // What the user has picked for one word says something about this word only.
+        assertEquals("5 zorks", northFirst.read("5 gad", preferred = mapOf(million to 9.0)).line)
     }
 
     /** `lim` is also a unit in both languages, but before another unit it only fits as a number. */
@@ -181,12 +176,16 @@ class TwoLanguagesTest {
         val (own, other) = listOf(thousand.selected) + (thousand.options - thousand.selected)
         val unit = readingOf("zork")
 
-        assertEquals("5000 glims", northFirst.read("5 lim glims", preferred = mapOf(unit to 2.0)).line)
-        assertEquals(
-            "5,000,000 glims",
-            northFirst.read("5 lim glims", preferred = mapOf(unit to 2.0, other to 1.0)).line,
-        )
-        assertEquals("5000 glims", southFirst.read("5 lim glims", preferred = mapOf(unit to 2.0, own to 1.0)).line)
+        assertEquals("5000 glims", northFirst.read("5 lim glims", preferred = mapOf(unit to 20.0)).line)
+        assertEquals("5,000,000 glims", southFirst.read("5 lim glims", preferred = mapOf(unit to 20.0)).line)
+        listOf(0.0, 2.0, 20.0).forEach { uses ->
+            val scores = mapOf(unit to uses, other to 3.1)
+            assertEquals("5,000,000 glims", northFirst.read("5 lim glims", preferred = scores).line)
+            assertEquals(
+                "5000 glims",
+                southFirst.read("5 lim glims", preferred = mapOf(unit to uses, own to 3.1)).line,
+            )
+        }
     }
 
     @Test
@@ -243,7 +242,7 @@ class TwoLanguagesTest {
     @Test
     fun `the words without a doubt and the choices tell the languages of the query`() {
         assertEquals(setOf("north"), northFirst.read("5 nord").languages)
-        assertEquals(setOf("north", "south"), northFirst.read("5 tik").languages)
+        assertEquals(emptySet<String>(), northFirst.read("5 tik").languages, "both know it")
         assertEquals(emptySet<String>(), northFirst.read("5 gad").languages)
         assertEquals(setOf("south"), northFirst.read("5 gad 3 sud").languages)
         val word = northFirst.read("5 gad").words.single()

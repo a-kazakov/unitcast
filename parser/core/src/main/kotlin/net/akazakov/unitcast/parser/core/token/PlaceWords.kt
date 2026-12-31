@@ -2,15 +2,15 @@ package net.akazakov.unitcast.parser.core.token
 
 import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.ReadingChoice
-import net.akazakov.unitcast.parser.core.catalog.Reading
+import net.akazakov.unitcast.parser.core.Score
 import net.akazakov.unitcast.parser.core.catalog.ZoneReading
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 
-/** The zones and places that the words of one query name. The smallest number in [preference] goes first. */
+/** The zones and places that the words of one query name. */
 internal class PlaceWords(
     private val tokens: TokenList,
     private val lexicon: Lexicon,
-    private val preference: Map<Reading, Int>,
+    private val priorities: Priorities,
     private val choices: List<ReadingChoice>,
     private val languages: WordLanguages,
 ) {
@@ -20,7 +20,7 @@ internal class PlaceWords(
     fun zoneOf(start: Int, end: Int): NamedZone? {
         val places = known.getOrPut(start to end) { placesAt(start, end) }
         if (places.size < 2) return places.firstOrNull()
-        val ranked = places.sortedBy { preference[ZoneReading(it.name)] ?: preference.size }
+        val ranked = Score.ranked(places) { priorities.usesOf(ZoneReading(it.name)) }
         val span = tokens.span(start, end)
         val picked = choices.find { it.span == span }?.reading
         val place = ranked.find { ZoneReading(it.name) == picked } ?: ranked.first()
@@ -30,6 +30,6 @@ internal class PlaceWords(
     private fun placesAt(start: Int, end: Int): List<NamedZone> {
         val key = tokens.key(start, end)
         val places = lexicon.zonesOf(key)
-        return if (places.size < 2) places else lexicon.zonesOf(key, languages.around(start, end))
+        return if (places.size < 2) places else lexicon.zonesOf(key, languages.weightsAt(start, end).keys)
     }
 }

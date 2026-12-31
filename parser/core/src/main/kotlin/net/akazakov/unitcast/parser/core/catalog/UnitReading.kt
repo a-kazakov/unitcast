@@ -52,35 +52,28 @@ public class UnitSpelling(
      * two numbers. To allow that, add one spelling for each side.
      */
     public val writtenAfter: Boolean = true,
-    public val standing: Standing = Standing.Usual,
+    /** `true` if this is rarely meant. */
+    public val isUnlikely: Boolean = false,
     /** `true` if the word only has this meaning in a sum with a quantity of the same dimension, or as its target. */
     public val isPart: Boolean = false,
     /** `true` if the parsed line writes the unit like this. */
     public val isName: Boolean = false,
     /** The code of the language that has this spelling, or `null` if every language has it. */
     public val language: String? = null,
-    /** `true` if a language that goes first has the same letters for a unit or a large number, whatever their case. */
-    internal val isLater: Boolean = false,
     public val singular: Singular? = null,
 ) {
     /** The same spelling with another [reading], of which it is not the one name. */
-    public fun meaning(reading: UnitReading): UnitSpelling = copy(reading, isName = false, isLater)
-
-    /** The same spelling behind those of a language that goes first. */
-    internal fun asLater(): UnitSpelling = copy(reading, isName, isLater = true)
-
-    private fun copy(reading: UnitReading, isName: Boolean, isLater: Boolean) = UnitSpelling(
+    public fun meaning(reading: UnitReading): UnitSpelling = UnitSpelling(
         text,
         reading,
         caseSensitive,
         writtenBefore,
         regions,
         writtenAfter,
-        standing,
+        isUnlikely,
         isPart,
-        isName,
+        isName = false,
         language,
-        isLater,
         singular,
     )
 
@@ -91,16 +84,5 @@ public class UnitSpelling(
 
         /** What stands before it is counted, whatever its form is: how many are in one of it. */
         Whole,
-    }
-
-    /** How much a spelling counts against other meanings of the same letters. */
-    public enum class Standing {
-        Usual,
-
-        /** Goes behind the usual spellings in exactly the same case, whatever the user prefers. */
-        Second,
-
-        /** Nobody expects this meaning behind a word in another case, unless it has no other. */
-        Rare,
     }
 }

@@ -14,37 +14,13 @@ import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
 
 /** Finds the meaning of a query with these [picked] readings, and the words that could mean something else. */
 internal class QueryReader(private val picked: List<ReadingChoice>, private val attempts: Attempts) {
-    fun read(): ParseResult = preferring().result()
-
-    /** The reader for the same query that knows which of the readings that the user prefers fit it. */
-    private fun preferring(): QueryReader {
-        val disputed = attempts.languages.disputed().ifEmpty { return this }
-        val choices = workingChoices()
-        val usable = disputed.mapValues { (span, meanings) -> usableAt(span, meanings, choices) }
-        val preferred = attempts.with(usable)
-        val isSame = disputed.values.map(::orderOf) == preferred.languages.disputed().values.map(::orderOf)
-        return if (isSame) this else QueryReader(picked, preferred)
-    }
-
-    private fun orderOf(meanings: List<Meaning>) = meanings.map { it.language }
-
-    /** What the word at [span] can be in this query, whichever of the languages goes first. */
-    private fun usableAt(span: Span, meanings: List<Meaning>, choices: List<ReadingChoice>): Set<Reading> {
-        val words = meanings.map { it.word }.distinct().takeIf { it.size > 1 }.orEmpty().filterNotNull()
-        val others = choices.filter { it.span != span }
-        return words.mapNotNullTo(HashSet<Reading>()) { word ->
-            val attempt = attempts.read(others + ReadingChoice(span, word))
-            attempt.units(span).firstOrNull() ?: word.takeIf { attempt.tree != null }
-        } + attempts.read(choices).possibleUnits(span)
-    }
-
     /** The choices of the user, and what else the text needs to have a meaning. */
     private fun workingChoices(): List<ReadingChoice> {
         val first = attempts.read(picked)
         return if (first.tree == null) picked + listOfNotNull(correctionOf(first)) else picked
     }
 
-    private fun result(): ParseResult {
+    fun read(): ParseResult {
         val choices = workingChoices()
         val attempt = attempts.read(choices)
         val result = attempt.result as? ParseResult.Success ?: return attempt.result

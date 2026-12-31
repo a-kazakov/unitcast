@@ -1,7 +1,9 @@
 package net.akazakov.unitcast.parser.core.search
 
 import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.parser.core.Score
 import java.util.BitSet
+import kotlin.math.log2
 
 /**
  * Which readings of ambiguous words a candidate uses. Each reading of each word has a number.
@@ -24,6 +26,9 @@ internal class Evidence private constructor(
     /** Whether this is better than the [other] cost for more reasons than the order of the readings of a word. */
     fun isLikelierThan(other: Int): Boolean = other - cost >= Likelihood.PartialConversion.cost
 
+    /** Whether this needs a reading that is far less likely than those of the [other] one. */
+    fun isFarBehind(other: Evidence): Boolean = cost - other.cost >= FAR_BEHIND
+
     /** The evidence of a candidate that needs both parts. */
     operator fun plus(other: Evidence): Evidence = when {
         this === None -> other
@@ -40,6 +45,13 @@ internal class Evidence private constructor(
     companion object {
         val None: Evidence = Evidence(0, BitSet(), BitSet())
 
+        /**
+         * What a reading costs whose score is this [distance] times smaller than the usual one of the word. One that is
+         * far behind needs a better sentence: the same more for each half.
+         */
+        fun costOfDistance(distance: Double): Int =
+            if (distance < Score.FAR) 0 else (HALF_SCORE * log2(distance)).toInt()
+
         fun of(reading: Int, cost: Int): Evidence {
             val readings = BitSet().apply { set(reading) }
             return Evidence(cost, readings, readings)
@@ -53,6 +65,12 @@ internal class Evidence private constructor(
 
         /** More than all demotions of a query together. */
         private const val LAST_RESORT = 100_000
+
+        /** What a reading costs for each time that the best one of its word has twice its score. */
+        private const val HALF_SCORE = 4000
+
+        /** Sixteen times: an unlikely reading, for letters in another case, that is not even the first of them. */
+        private const val FAR_BEHIND = 4 * HALF_SCORE
 
         private operator fun BitSet.plus(other: BitSet): BitSet =
             if (this === other) this else (clone() as BitSet).also { it.or(other) }

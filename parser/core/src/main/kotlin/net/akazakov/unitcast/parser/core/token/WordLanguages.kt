@@ -1,23 +1,28 @@
 package net.akazakov.unitcast.parser.core.token
 
 import net.akazakov.unitcast.parser.core.ReadingChoice
-import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.Score
 import net.akazakov.unitcast.parser.core.catalog.Reading
+import net.akazakov.unitcast.parser.core.catalog.Scored
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.catalog.WordReading
 import net.akazakov.unitcast.parser.core.language.NumberSuffix
 import net.akazakov.unitcast.parser.core.language.WordRole
+import kotlin.math.pow
 
 /** What a phrase of a query can stand for in one [language]. */
 internal class Meaning(
     val language: String,
-    key: String,
+    private val key: String,
     val uses: List<WordUse>,
     /** What it multiplies the number before it by. */
     val suffix: NumberSuffix?,
-    /** The most likely one first. */
-    val units: List<UnitReading>,
+    private val scoredUnits: List<Scored<UnitSpelling>>,
 ) {
+    /** The most likely one first. */
+    val units: List<UnitReading> = scoredUnits.map { it.value.reading }.distinct()
+
     private val ids: Set<String> =
         (uses.map { it.id } + listOfNotNull(suffix?.factor?.toPlainString())).toSortedSet()
 
@@ -28,48 +33,67 @@ internal class Meaning(
     /** All its readings, the most likely one first. */
     val readings: List<Reading> get() = listOfNotNull(word) + units
 
+    val isNothing: Boolean get() = ids.isEmpty() && units.isEmpty()
+
     /** What it rather means. Languages that agree about this leave no doubt. */
     val usual: Pair<WordReading?, UnitReading?> get() = word to units.firstOrNull()
+
+    /** How likely it is: the word, or, if it is none, the best unit. */
+    fun score(priorities: Priorities): Double =
+        if (ids.isEmpty()) scoredUnits.first().score else Score.of(0, word?.let(priorities::usesOf) ?: 0.0)
+
+    /**
+     * The word and the units as meanings of their own. Each of them has its own score, so that a unit that does not
+     * fit the query says nothing about the word.
+     */
+    fun parts(): List<Meaning> = if (ids.isEmpty() || units.isEmpty()) {
+        listOf(this)
+    } else {
+        listOf(
+            Meaning(language, key, uses, suffix, emptyList()),
+            Meaning(language, key, emptyList(), null, scoredUnits),
+        )
+    }
 
     val roles: Set<WordRole> get() = uses.mapNotNullTo(HashSet()) { (it as? WordUse.Role)?.role }
 }
 
-/** What decides between the meanings of a word besides the text. */
+/** What the user has done and where the user is: everything besides the text that a [Score] depends on. */
 internal class Priorities(
-    /** All languages, the best one first. */
-    val languages: List<String>,
-    val seen: List<ReadingChoice> = emptyList(),
-    preferred: Map<Reading, Double> = emptyMap(),
+    /** All languages in the order of the user. */
+    codes: List<String>,
+    val region: String,
+    /** How often the user has used each reading. */
+    val habits: Map<Reading, Double> = emptyMap(),
+    seen: List<ReadingChoice> = emptyList(),
+    spoken: Map<String, Double> = emptyMap(),
+    /** What is meant first in the country of the user. */
+    val local: Set<Reading> = emptySet(),
 ) {
-    /** The smallest number goes first. Readings with equal scores have the same one. */
-    val ranks: Map<Reading, Int> = run {
-        val earlier = seen.map { it.reading }.distinct()
-        val scores = (preferred - earlier).values.distinct().sortedDescending()
-        (preferred - earlier).mapValues { (_, score) -> earlier.size + scores.indexOf(score) } +
-            earlier.withIndex().associate { (rank, reading) -> reading to rank }
+    private val uses: Map<Reading, Double> = habits + seen.associate { it.reading to Score.SEEN }
+
+    /** The languages with their weights, 1 for the best one, which goes first. */
+    val languages: Map<String, Double> = run {
+        val scores = codes.withIndex().map { (index, code) -> code to Score.of(index, spoken[code] ?: 0.0) }
+        val best = scores.maxOfOrNull { it.second } ?: 1.0
+        scores.sortedByDescending { it.second }.associate { (code, score) -> code to score / best }
     }
+
+    fun usesOf(reading: Reading): Double = uses[reading] ?: 0.0
 }
 
-internal fun Priorities.isSameAs(other: Priorities): Boolean =
-    seen.isEmpty() == other.seen.isEmpty() && ranks == other.ranks && languages == other.languages
-
 /**
- * Finds out for each phrase of one query which languages know it, and which of them goes first: the one with the
- * reading that the text had earlier, then the one that knows most of the other words, then the one whose meaning the
- * user prefers, and then the one that the user prefers.
- *
- * Only the readings that are [usable] in this query count for the third step. Phrases that are not there have none that
- * the user prefers, or nobody knows yet what fits.
+ * Finds out for each phrase of one query which languages know it, and how much each of them counts there: as much as
+ * the user writes in it, and far more with each other word of the query that it knows and others do not.
  */
 internal class WordLanguages(
     private val tokens: TokenList,
     private val lexicon: Lexicon,
-    private val region: String,
     private val priorities: Priorities,
-    private val usable: Map<Span, Set<Reading>> = emptyMap(),
 ) {
     private val known = HashMap<Pair<Int, Int>, List<Meaning>>()
     private val ordered = HashMap<Pair<Int, Int>, List<Meaning>>()
+    private val parts = HashMap<Pair<Int, Int>, List<Meaning>>()
 
     /** For each token the languages that know a phrase with it. */
     private val languagesByToken: List<Set<String>> by lazy {
@@ -90,21 +114,37 @@ internal class WordLanguages(
         languages
     }
 
+    /** How many words of the query each set of languages knows. */
+    private val wordsByLanguages: Map<Set<String>, Int> by lazy {
+        languagesByToken.filterIndexed { index, _ -> tokens[index] is Token.Word }.groupingBy { it }.eachCount()
+    }
+
     /** The meanings of a phrase in all languages that know it, the best language first. */
     fun meaningsAt(start: Int, end: Int): List<Meaning> = ordered.getOrPut(start to end) {
         val known = knownAt(start, end)
         if (known.size < 2) known else sorted(start, end, known)
     }
 
-    /** All languages for the name of a place, those that know most of the other words first. */
-    fun around(start: Int, end: Int): List<String> {
-        val evidence = evidenceFor(start, end, priorities.languages.toSet())
-        return priorities.languages.sortedBy { language -> -evidence.count { language in it } }
+    /** The words and the units of all languages that know a phrase, each by itself, the most likely one first. */
+    fun partsAt(start: Int, end: Int): List<Meaning> =
+        parts.getOrPut(start to end) { sorted(start, end, meaningsAt(start, end).flatMap { it.parts() }) }
+
+    /** How much each of the [languages] counts for a phrase, the best one first. */
+    fun weightsAt(
+        start: Int,
+        end: Int,
+        languages: Collection<String> = priorities.languages.keys,
+    ): Map<String, Double> {
+        val known = priorities.languages.filterKeys { it in languages }
+        if (known.size < 2) return known
+        val evidence = evidenceFor(start, end, known.keys)
+        return known.map { (code, weight) -> code to weight * Score.SAID.pow(evidence[code] ?: 0) }
+            .sortedByDescending { it.second }.toMap()
     }
 
     /**
      * The languages of the words that mean the same in all of them, and those in which a word has the reading that the
-     * user has [picked].
+     * user has [picked]. A word that several languages know, and all of them, says nothing about the language.
      */
     fun used(picked: (start: Int, end: Int) -> Reading?): Set<String> {
         val used = HashSet<String>()
@@ -120,7 +160,8 @@ internal class WordLanguages(
                     }
 
                 meanings.distinctBy { it.usual }.size < 2 ->
-                    used += languagesByToken.subList(start, end).reduce { all, others -> all.intersect(others) }
+                    languagesByToken.subList(start, end).reduce { all, others -> all.intersect(others) }
+                        .takeIf { it.size == 1 || it.size < priorities.languages.size }?.let(used::addAll)
             }
             start = end
         }
@@ -128,53 +169,24 @@ internal class WordLanguages(
     }
 
     private fun sorted(start: Int, end: Int, known: List<Meaning>): List<Meaning> {
-        val span = tokens.span(start, end)
-        val seen = priorities.seen.filter { it.span == span }.map { it.reading }
-        val evidence = evidenceFor(start, end, known.map { it.language }.toSet())
-        return known.sortedWith(
-            compareBy(
-                { meaning -> seen.none { it in meaning.readings } },
-                { meaning -> -evidence.count { meaning.language in it } },
-                { rankOf(it, start, end, usable[span].orEmpty()) },
-                { priorities.languages.indexOf(it.language) },
-            ),
-        )
+        val weights = weightsAt(start, end, known.mapTo(LinkedHashSet()) { it.language })
+        return known.sortedByDescending { it.score(priorities) * weights.getValue(it.language) }
     }
 
     /**
-     * For each other word that some of the [languages] know and others do not, those that know it. Digits and signs say
-     * nothing: a language may only have a name for a whole that the others put together.
+     * How many other words each of the [languages] knows that not all of them know. Digits and signs say nothing: a
+     * language may only have a name for a whole that the others put together.
      */
-    private fun evidenceFor(start: Int, end: Int, languages: Set<String>): List<Set<String>> =
-        languagesByToken.filterIndexed { index, _ -> index !in start..<end && tokens[index] is Token.Word }
-            .map { it.intersect(languages) }
-            .filter { it.isNotEmpty() && it.size < languages.size }
-
-    /** How much the user prefers what a word would rather mean in this language, of the readings that [fit]. */
-    private fun rankOf(meaning: Meaning, start: Int, end: Int, fit: Set<Reading>): Int {
-        val ranks = priorities.ranks
-        if (fit.isEmpty()) return ranks.size
-        val units = lexicon.unitsOf(tokens.key(start, end), region, ranks, listOf(meaning.language)).map { it.reading }
-        val reading = (listOfNotNull(meaning.word) + units).find { it in fit }
-        return ranks[reading] ?: ranks.size
-    }
-
-    /** The meanings of the phrases that differ between languages, if the user prefers one of their readings. */
-    fun disputed(): Map<Span, List<Meaning>> {
-        val disputed = LinkedHashMap<Span, List<Meaning>>()
-        if (priorities.ranks.isEmpty()) return disputed
-        for (start in 0..<tokens.size) {
-            for (end in tokens.ends(start)) {
-                val meanings = meaningsAt(start, end)
-                val isOpen = meanings.size > 1 && meanings.any { it.readings.any(priorities.ranks::containsKey) }
-                if (isOpen) disputed[tokens.span(start, end)] = meanings
-            }
-        }
-        return disputed
+    private fun evidenceFor(start: Int, end: Int, languages: Set<String>): Map<String, Int> {
+        val own = (start..<end).filter { tokens[it] is Token.Word }.groupingBy { languagesByToken[it] }.eachCount()
+        return wordsByLanguages.map { (codes, count) -> codes.intersect(languages) to count - (own[codes] ?: 0) }
+            .filter { (codes, _) -> codes.size < languages.size }
+            .flatMap { (codes, count) -> codes.map { it to count } }
+            .groupBy({ it.first }, { it.second }).mapValues { (_, counts) -> counts.sum() }
     }
 
     private fun knownAt(start: Int, end: Int): List<Meaning> = known.getOrPut(start to end) {
         val isAfterNumber = start > 0 && end == start + 1 && tokens[start - 1] is Token.Number
-        lexicon.meaningsOf(tokens.key(start, end), region, isAfterNumber)
+        lexicon.meaningsOf(tokens.key(start, end), priorities, isAfterNumber)
     }
 }

@@ -8,6 +8,7 @@ import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.WordReading
 import net.akazakov.unitcast.parser.core.catalog.ZoneReading
+import net.akazakov.unitcast.parser.core.language.UnitNames
 import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.language.ZoneNames
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
@@ -26,9 +27,9 @@ internal class UnitText(private val words: UnitWords, private val places: ZoneNa
     fun symbol(unit: UnitExpression, place: UnitPlace = UnitPlace.After(null)): String =
         words.shownAs(unit.usual().key()) ?: written(unit, place, words::symbolOf)
 
-    /** The full name of a [unit], such as `kilometers/hour`. */
-    fun name(unit: UnitExpression, place: UnitPlace = UnitPlace.After(null)): String =
-        written(unit, place, words::nameOf)
+    /** The full name of a [unit], such as `kilometers/hour`, made of these [names] if they are not the usual ones. */
+    fun name(unit: UnitExpression, place: UnitPlace = UnitPlace.After(null), names: UnitNames? = null): String =
+        written(unit, place, (names ?: words)::nameOf)
 
     /** The full name of a [reading], or its length if it is not fixed, unless it only has a meaning in its query. */
     fun name(reading: Reading): String = when (reading) {

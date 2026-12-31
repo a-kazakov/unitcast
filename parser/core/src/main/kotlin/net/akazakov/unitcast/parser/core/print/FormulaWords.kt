@@ -3,7 +3,6 @@ package net.akazakov.unitcast.parser.core.print
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.language.FunctionName
 import net.akazakov.unitcast.parser.core.language.LanguagePack
-import net.akazakov.unitcast.parser.core.language.UnitNames
 import net.akazakov.unitcast.parser.core.language.ZoneNames
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
 import net.akazakov.unitcast.parser.core.tree.DateValue
@@ -25,7 +24,6 @@ internal class FormulaWords(private val language: LanguagePack) {
     private val constants = language.constants.reversed().associate { it.constant to it.phrase }
     private val words = language.printed
 
-    val units: UnitNames get() = language.units
     val percent: String get() = words.percent
     val timestamp: String get() = words.timestamp
     val numberBase: String get() = words.numberBase

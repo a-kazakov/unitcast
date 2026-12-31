@@ -188,7 +188,7 @@ ounce-inch|one=ounce-inch;ounce-inches|ozf·in|oz-in
 kilogram-force-centimeter|one=kilogram-force-centimeter;kilogram-force-centimeters|kgf·cm|kgf-cm
 joule|one=joule;joules|J|~J,!j
 watt-hour|one=watt-hour;watt-hours|Wh|~Wh
-calorie|one=calorie;calories|cal|cal
+calorie|one=calorie;calories|cal|cal,small calories,small calorie
 kilocalorie|one=kilocalorie;kilocalories|kcal|kcal,!Cal,!Calorie,!Calories
 electronvolt|one=electronvolt;electronvolts|eV|electron volt,electron volts,~eV
 btu|one=British thermal unit;British thermal units|BTU|btu,btus
@@ -325,7 +325,7 @@ gwei|gwei||
 >microgram|mcg
 >1000 USD|grand
 >megabyte|!mb
->millibar|!mb,mbar
+>millibar|!mb
 >megabar|!Mb
 >kilobyte|!KB
 >kilobit|!Kb

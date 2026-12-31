@@ -103,14 +103,11 @@ internal class UnitNameReader(
         return spellings.distinctBy { it.reading }.withIndex()
             .filter { (_, spelling) -> choice == null || (choice.span == span && choice.reading == spelling.reading) }
             .map { (rank, spelling) ->
-                val isSecond = rank > 0 && (spelling.standing == UnitSpelling.Standing.Second || spelling.isLater)
-                val likelihood = if (isSecond) Likelihood.SecondReading.cost else 0
-                // In a more important language, letters after digits multiply the number, or stand between values.
-                val isSuffix = suffixes.isSuffix(start) && isAfterNumber(start)
-                val isUnlikely = spelling.isLater && (isSuffix || words.meanings.isRelation(start, end))
-                val cost = if (choice == null) costOf(rank, isLater) + likelihood else 0
+                val distance = words.meanings.distanceOf(start, end, spelling.reading)
+                val cost = if (choice != null) 0 else costOf(rank, isLater) + Evidence.costOfDistance(distance)
+                val isWord = choice == null && words.meanings.isWord(start, end)
                 val evidence = Evidence.of(readings.numberOf(span, rank, spelling.reading), cost) +
-                    if (isUnlikely) Evidence.lastResort() + Evidence.of(Likelihood.SecondReading) else Evidence.None
+                    if (isWord) Evidence.lastResort() else Evidence.None
                 UnitName(end, spelling, evidence, span, isPhrase = end - start > 1)
             }
     }

@@ -41,10 +41,10 @@ class LocalCurrencyTest {
     }
 
     @Test
-    fun `a use of long ago is worth less`() {
-        val fourWeeksAgo = mapOf("USD" to 0.0625)
-        assertEquals("100 CAD → EUR", answered("\$100 in EUR", Locale.CANADA, fourWeeksAgo).parsed.text)
-        assertEquals("100 USD → EUR", answered("\$100 in EUR", Locale.CANADA, usesOf("USD")).parsed.text)
+    fun `two uses of the currency that everybody means first are worth more than the country`() {
+        fun lineAfter(uses: Double) = answered("\$100 in EUR", Locale.CANADA, mapOf("USD" to uses)).parsed.text
+        assertEquals("100 CAD → EUR", lineAfter(uses = 1.0))
+        assertEquals("100 USD → EUR", lineAfter(uses = 2.0))
     }
 
     @Test

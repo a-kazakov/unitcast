@@ -103,10 +103,10 @@ class PlacesTest {
     }
 
     @Test
-    fun `a picked place is a use that puts it first the next time`() {
+    fun `a place that the user has picked twice goes first the next time`() {
         val word = answer("9 am Portland").alternatives.single()
         val picked = answer("9 am Portland", choices = listOf(ReadingChoice(word.span, word.options[1].reading)))
-        val again = answer("9 am Portland", favourites = picked.units.associateWith { 1.0 })
+        val again = answer("9 am Portland", favourites = picked.units.associateWith { 2.0 })
 
         assertEquals(emptyList<String>(), answer("9 am Portland").units)
         assertEquals(1, picked.units.size)
@@ -116,7 +116,7 @@ class PlacesTest {
         assertEquals(picked.units, answer("now in Portland").answers[1].units, "a copy is a use, too")
         assertEquals(
             listOf("December 30, 2026, 12:36 am Portland, Maine", "December 29, 2026, 9:36 pm Portland, Oregon"),
-            answer("now in Portland", favourites = picked.units.associateWith { 1.0 }).answers.map { it.text },
+            answer("now in Portland", favourites = picked.units.associateWith { 2.0 }).answers.map { it.text },
         )
     }
 

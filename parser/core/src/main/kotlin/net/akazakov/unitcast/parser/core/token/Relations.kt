@@ -29,8 +29,4 @@ internal class Relations(private val roles: Set<WordRole>) {
             else -> RankedUse(use)
         }
     }
-
-    /** Whether a word with this [meaning] is one of them, and no unit. */
-    fun hold(meaning: Meaning): Boolean = meaning.units.isEmpty() &&
-        meaning.uses.any { it is WordUse.Operator || (it is WordUse.Role && it.role in roles) }
 }

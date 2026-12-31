@@ -291,7 +291,7 @@ class QueryParserTest {
 
         fun lineOf(text: String, choices: List<ReadingChoice> = emptyList(), vararg preferred: UnitReading): String {
             val scores: Map<Reading, Double> =
-                preferred.reversed().withIndex().associate { (index, reading) -> reading to index + 1.0 }
+                preferred.reversed().withIndex().associate { (index, reading) -> reading to 2.0 * (index + 1) }
             val query = Query(text, TinyWorld.locale, Instant.EPOCH, ZoneOffset.UTC, choices, scores)
             val result = TinyWorld.parserWith(emptyList()).parse(query) as ParseResult.Success
             val words = result.ambiguousWords.joinToString {

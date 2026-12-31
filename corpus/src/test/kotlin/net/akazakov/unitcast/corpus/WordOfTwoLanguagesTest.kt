@@ -69,7 +69,7 @@ class WordOfTwoLanguagesTest {
             pl, en | 1w2d | 1 × 2 days | [1 × 2 days] / 1 week + 2 days
             """,
         ) { languages, query -> describe(answer(languages, query)) }
-        assertEquals("1 week + 2 days", answer("pl, en", "1w2d", written = mapOf("en" to 1.0)).parsed.text)
+        assertEquals("1 week + 2 days", answer("pl, en", "1w2d", written = mapOf("en" to 2.0)).parsed.text)
     }
 
     @Test
@@ -83,19 +83,30 @@ class WordOfTwoLanguagesTest {
     ) { languages, query -> describe(answer(languages, query)) }
 
     @Test
+    fun `години are years in Bulgarian and hours in Ukrainian, and each length of a year is a meaning`() = check(
+        """
+        bg, uk | 5 години | 5 × 365 days | [365 days] / 366 days / 365.25 days, Julian year / 365.2425 days, average / hours
+        uk, bg | 5 години | 5 hours | [hours] / 365 days / 366 days / 365.25 days, Julian year / 365.2425 days, average
+        bg, uk | 5 години 30 хвилин | 5 hours + 30 minutes | [hours] / 365 days / 366 days / 365.25 days, Julian year / 365.2425 days, average
+        """,
+    ) { languages, query -> describe(answer(languages, query)) }
+
+    @Test
     fun `history changes what the order of the languages says, and not what the query says`() {
         fun linesOf(languages: String, query: String, units: Map<String, Double>, written: Map<String, Double>) =
             answer(languages, query, units, written).parsed.text
         listOf("de, es", "es, de").forEach { languages ->
-            val cents = mapOf("EUR-cent" to 1.0)
+            val cents = mapOf("EUR-cent" to 4.0)
             assertEquals("5 euro cents", linesOf(languages, "5 ct", cents, emptyMap()))
-            assertEquals("5 carats", linesOf(languages, "5 ct", mapOf("carat" to 2.0) + cents, emptyMap()))
-            assertEquals("5 euro cents", linesOf(languages, "5 ct", emptyMap(), mapOf("de" to 1.0)))
-            assertEquals("5 carats", linesOf(languages, "5 ct", emptyMap(), mapOf("es" to 2.0, "de" to 1.0)))
-            assertEquals("5 euro cents", linesOf(languages, "5 ct", cents, mapOf("es" to 9.0)), "the unit goes first")
+            assertEquals("5 carats", linesOf(languages, "5 ct", mapOf("carat" to 12.0) + cents, emptyMap()))
+            assertEquals("5 euro cents", linesOf(languages, "5 ct", emptyMap(), mapOf("de" to 2.0)))
+            assertEquals("5 carats", linesOf(languages, "5 ct", emptyMap(), mapOf("es" to 3.0, "de" to 1.0)))
+            // The score of the unit times that of the language.
+            assertEquals("5 euro cents", linesOf(languages, "5 ct", mapOf("EUR-cent" to 9.0), mapOf("es" to 1.0)))
+            assertEquals("5 carats", linesOf(languages, "5 ct", cents, mapOf("es" to 9.0)))
             assertEquals("5 carats + 30 grams", linesOf(languages, "5 ct + 30 g", cents, mapOf("de" to 9.0)))
         }
-        assertEquals("5000 USD", linesOf("en, es", "5 mil USD", emptyMap(), mapOf("es" to 1.0)))
+        assertEquals("5000 USD", linesOf("en, es", "5 mil USD", emptyMap(), mapOf("es" to 2.0)))
     }
 
     @Test
@@ -113,7 +124,7 @@ class WordOfTwoLanguagesTest {
         val word = answer("en, id", "5m IDR").alternatives.single()
         val picked = answer("en, id", "5m IDR", choices = listOf(ReadingChoice(word.span, word.options[1].reading)))
         assertEquals("5,000,000,000 IDR", picked.parsed.text)
-        val history = picked.units.associateWith { 1.0 } + ("meter" to 2.0)
+        val history = picked.units.associateWith { 4.0 } + ("meter" to 2.0)
         assertEquals("7,000,000,000 IDR", answer("en, id", "7m IDR", history).parsed.text)
         assertEquals("7 meters", answer("en, id", "7m", history).parsed.text)
     }
@@ -133,11 +144,17 @@ class WordOfTwoLanguagesTest {
         val picked = answer("en, es", "5 mil USD", choices = listOf(ReadingChoice(word.span, word.options[1].reading)))
         assertEquals("5000 USD | 5,000,000 / [5000]", describe(picked))
 
-        val used = picked.units.associateWith { 1.0 }
+        // Without the language, which counts half, it takes more than three: (3 + 4) / 2.
+        val used = picked.units.associateWith { 4.0 }
         assertEquals("7000 EUR", answer("en, es", "7 mil EUR", used).parsed.text)
+        // (3 + 1) × 2.5 / 3.
+        val once = picked.units.associateWith { 1.0 }
+        assertEquals(setOf("es"), picked.languages)
+        assertEquals("7000 EUR", answer("en, es", "7 mil EUR", once, mapOf("es" to 1.0)).parsed.text)
 
         val coins = answer("es, de", "5 ct").alternatives.single()
-        val chosen = answer("es, de", "5 ct", choices = listOf(ReadingChoice(coins.span, coins.options[1].reading)))
+        val cent = coins.options.single { it.name == "euro cents" }.reading
+        val chosen = answer("es, de", "5 ct", choices = listOf(ReadingChoice(coins.span, cent)))
         assertEquals(listOf("EUR-cent") to setOf("de"), chosen.units to chosen.languages)
         assertEquals(emptySet<String>(), answer("es, de", "5 ct").languages)
         assertEquals(setOf("es"), answer("de, es", "5 ct + 3 gramos").languages)

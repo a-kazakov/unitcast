@@ -1,11 +1,13 @@
 package net.akazakov.unitcast.parser.core.rule
 
 import net.akazakov.unitcast.parser.core.ReadingChoice
+import net.akazakov.unitcast.parser.core.Score
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.AngleUnits
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
+import net.akazakov.unitcast.parser.core.token.Priorities
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Call
 import net.akazakov.unitcast.parser.core.tree.Constant
@@ -39,10 +41,10 @@ internal class OpenAngles(
     private val circular: Set<Constant>,
     private val choices: List<ReadingChoice>,
     private val seen: List<ReadingChoice>,
-    preferred: Map<Reading, Double>,
+    priorities: Priorities,
 ) {
     private val ranked: List<CatalogUnit> =
-        units.all.sortedByDescending { preferred[UnitReading(it)] ?: 0.0 }
+        Score.ranked(units.all) { priorities.habits[UnitReading(it)] ?: 0.0 }
 
     /** What an open unit can be, the best one first. */
     val readings: List<UnitReading> = ranked.map { UnitReading(it) }

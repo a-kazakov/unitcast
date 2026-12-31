@@ -47,6 +47,7 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
     private val parser = QueryParser(catalog, language, contextRules)
     private val printer = ParsedLinePrinter(language)
     private val unitText = UnitText(language.units, language.zones)
+    private val clearNames = ClearNames(language)
     private val typedText = UnitText(language.typedUnits, language.zones)
 
     /** Nothing in the [request] is more exact than a second. */
@@ -92,7 +93,12 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
         val options = if (choices) {
             preferences
         } else {
-            Options(answers = 1, favourites = preferences.favourites, languages = preferences.languages)
+            Options(
+                answers = 1,
+                favourites = preferences.favourites,
+                languages = preferences.languages,
+                local = preferences.local,
+            )
         }
         return (parse(text, request, options) as? ParseResult.Success)?.tree
     }
@@ -110,13 +116,14 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
                 preferred,
                 options.readings,
                 options.languages,
+                localReadings(options.local),
             ),
         )
     }
 
     private fun understood(parsed: ParseResult.Success, request: Request) =
-        UnderstoodQuery(parsed, request, printer, language, unitText, catalog) {
-            treeOf(it, request, choices = false)?.units()
+        UnderstoodQuery(parsed, request, printer, language, unitText, catalog, clearNames) {
+            treeOf(it, request, choices = false)
         }
 
     private fun calculate(parsed: ParseResult.Success, request: Request): Response {
@@ -178,5 +185,9 @@ private fun readingsOf(key: String): List<Reading> {
     val lengths = (reading as? UnitReading)?.factors.orEmpty().flatMap { UnitLengths.followersOf(it.unit) }
     return (listOfNotNull(reading) + lengths.map { UnitReading(listOf(TemplateFactor(it, exponent = 1))) }).distinct()
 }
+
+/** The units with these [keys], and those that are parts of one of them. */
+private fun localReadings(keys: Set<String>): Set<Reading> = keys.mapNotNullTo(HashSet<Reading>()) { readingOf(it) } +
+    UnitData.definitions.filter { it.scale.currency in keys }.map { UnitReading(it.unit) }
 
 private fun UnitExpression.toReading() = UnitReading(factors.map { TemplateFactor(it.unit, it.exponent) })

@@ -1,7 +1,6 @@
 package net.akazakov.unitcast.units
 
 import net.akazakov.unitcast.parser.core.Fraction
-import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
 import java.math.BigDecimal
 import java.math.BigInteger
 
@@ -10,13 +9,13 @@ public data class Prefix(
     public val id: String,
     public val factor: Fraction,
     /** `pa` is no petaampere, and `cc` no centicoulomb. */
-    public val standing: Standing = Standing.Usual,
+    public val isUnlikely: Boolean = false,
 )
 
 private fun decimal(id: String, power: Int) = Prefix(id, Fraction.of(BigDecimal.ONE.scaleByPowerOfTen(power)))
 
 private fun rare(id: String, power: Int) =
-    Prefix(id, Fraction.of(BigDecimal.ONE.scaleByPowerOfTen(power)), Standing.Rare)
+    Prefix(id, Fraction.of(BigDecimal.ONE.scaleByPowerOfTen(power)), isUnlikely = true)
 
 private fun binary(id: String, bits: Int) = Prefix(id, Fraction.of(BigInteger.ONE.shiftLeft(bits), BigInteger.ONE))
 
@@ -67,7 +66,7 @@ internal fun prefixesFor(traits: Set<String>): List<Prefix> = traits.flatMap { t
         "si" -> bigPrefixes + smallPrefixes
 
         // Of data, there are petabytes too.
-        "big" -> bigPrefixes.map { it.copy(standing = Standing.Usual) }
+        "big" -> bigPrefixes.map { it.copy(isUnlikely = false) }
 
         "bin" -> binaryPrefixes
 

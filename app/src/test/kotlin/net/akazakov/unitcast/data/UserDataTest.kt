@@ -140,7 +140,7 @@ class UserDataTest {
         }
     }
 
-    private var now = Instant.parse("2026-12-30T05:36:00Z")
+    private var now = Instant.parse("2026-12-30T05:00:00Z")
 
     private fun pass(days: Long) {
         now += Duration.ofDays(days)

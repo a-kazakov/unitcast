@@ -235,14 +235,13 @@ class UnitcastViewModelTest {
         model.onTextChange("8 oz")
         model.onDone()
         val entry = model.state.value.history.single()
-        data.count(setOf("fluid-ounce"))
-        data.count(setOf("fluid-ounce"))
+        repeat(3) { data.count(setOf("fluid-ounce")) }
         model.onTextChange("")
         model.onTextChange("8 oz")
         assertEquals("8 US fluid ounces", model.parsed())
         model.onOpen(entry)
         model.onTextChange("8 oz")
-        assertEquals("8 ounces", model.parsed())
+        assertEquals("8 oz avdp", model.parsed())
     }
 
     @Test

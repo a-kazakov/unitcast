@@ -54,7 +54,7 @@ internal class Attempts(
     private val catalog: UnitCatalog,
     private val pack: LanguagePack,
     private val parts: RuleParts,
-    val languages: WordLanguages = WordLanguages(tokens, lexicon, query.locale.region, priorities),
+    val languages: WordLanguages = WordLanguages(tokens, lexicon, priorities),
 ) {
     private val attempts = HashMap<List<Pair<Span, Reading>>, Attempt>()
     private val circular = pack.constants.filter { it.isCircular }.map { it.constant }.toSet()
@@ -71,7 +71,7 @@ internal class Attempts(
     }
 
     fun wordsOf(choices: List<ReadingChoice>, precedence: Precedence): QueryWords =
-        QueryWords(tokens, lexicon, query.locale.region, priorities, choices, precedence, languages)
+        QueryWords(tokens, lexicon, priorities, choices, precedence, languages)
 
     private fun read(choices: List<ReadingChoice>, words: QueryWords): Attempt {
         val suffixes = NumberSuffixes(tokens, words)
@@ -81,7 +81,7 @@ internal class Attempts(
 
     private fun search(choices: List<ReadingChoice>, words: QueryWords, suffixes: NumberSuffixes): Attempt {
         val readings = ReadingIndex()
-        val angles = OpenAngles(catalog.angles, circular, choices, query.seen, query.preferred)
+        val angles = OpenAngles(catalog.angles, circular, choices, query.seen, priorities)
         val context = contextOf(angles)
         // The meaning of a word that is no unit only decides which language goes first.
         val units = choices.filter { it.reading !is WordReading }
@@ -120,11 +120,5 @@ internal class Attempts(
         val moments = MomentAlgebra(now, here, catalog.clock)
         val algebra = Algebra(moments, angles)
         return RuleContext(now, here, algebra, moments, FunctionCalls(algebra, angles), pack, catalog)
-    }
-
-    /** Attempts with the same query, for which only the readings [usable] in it count among the preferred ones. */
-    fun with(usable: Map<Span, Set<Reading>>): Attempts {
-        val languages = WordLanguages(tokens, lexicon, query.locale.region, priorities, usable)
-        return Attempts(query, tokens, priorities, lexicon, catalog, pack, parts, languages)
     }
 }

@@ -15,22 +15,22 @@ public class Query(
     /** Readings that the user has picked. A choice that does not fit the text is ignored. */
     public val choices: List<ReadingChoice> = emptyList(),
     /**
-     * How much the user prefers some readings. Of the readings of an ambiguous word that fit the query, these go before
-     * the others, the highest score first, and equal ones keep the order of the catalog. A spelling in the exact case
-     * still goes before one in another case, one of the region before those of others, and the full name of a unit
-     * always means it. Of two languages with different meanings for a word, the one with the higher score goes first.
+     * How often the user has lately used some readings. Of the readings of an ambiguous word that fit the query, that
+     * with the highest [Score] goes first.
      */
     public val preferred: Map<Reading, Double> = emptyMap(),
     /**
-     * Readings that this text had earlier. A word prefers them to those of [preferred]. The unit of an angle that the
+     * Readings that this text had earlier. They go before all others that fit. The unit of an angle that the
      * text leaves open stays the one of its place.
      */
     public val seen: List<ReadingChoice> = emptyList(),
     /**
-     * How much the user writes in some languages. This decides about a word with different meanings in two languages if
-     * neither the other words of the text nor [preferred] do. Languages with equal scores keep their usual order.
+     * How often the user has lately written in some languages. A meaning counts as much as its language, compared with
+     * the best one, and far more if other words of the text are only known to this language.
      */
     public val languages: Map<String, Double> = emptyMap(),
+    /** What is meant first where the user lives: it takes the place of the first reading that measures the same. */
+    public val local: Set<Reading> = emptySet(),
 )
 
 /** Forces the word at [span] to have the meaning [reading]. */

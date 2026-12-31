@@ -5,7 +5,6 @@ HBAR = HBAR, hbar = hectobar
 Kc = CZK, kC = kilocoulomb
 Ks = MMK, ks = kilosecond
 LE = EGP, Le = SLE
-Mbar = megabar, mbar = millibar
 Mbps = megabit*second^-1, mbps = megabit*second^-1, MBps = megabyte*second^-1
 TL = TRY, Tl = teraliter
 TN = teranewton, tn = short-ton
@@ -25,5 +24,6 @@ kbps = kilobit*second^-1, kBps = kilobyte*second^-1, KBps = kilobyte*second^-1
 kgs = kilogram, KGS = KGS
 kn = knot, kN = kilonewton
 link = link, LINK = LINK
+mbar = millibar, Mbar = megabar
 p = penny, P = PHP, P = BWP
 zl = PLN, ZL = PLN, Zl = zettaliter, zL = zeptoliter

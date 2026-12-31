@@ -38,6 +38,7 @@
 # The usual readings of abbreviations that mean something rarer in exactly this case, or in another one.
 *celsius|!c
 *gallon|gal
+*millibar|mbar
 &degree,arcminute:′,arcsecond:″
 +foot|',′,’
 +inch|",″,”,''
@@ -47,6 +48,11 @@
 +arcminute|',′,’
 +arcsecond|",″,”,''
 +US-cent|$¢
+# The parsed line writes these where the usual names mean something else to the user.
++ounce|oz avdp
++pound|lbm
++degree|arcdeg
++kip|klbf
 # People write the euro sign after the number, so there it can stand between two numbers: `80 € 20% off`.
 +EUR|€
 =USD|$,US$|

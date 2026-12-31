@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.token
 
 import net.akazakov.unitcast.parser.core.catalog.Reading
+import net.akazakov.unitcast.parser.core.catalog.Scored
 import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.language.FunctionName
@@ -44,17 +45,18 @@ internal class Lexicon(
     }
 
     /** What the phrase [key] can stand for in each language that knows it. */
-    fun meaningsOf(key: String, region: String, isAfterNumber: Boolean): List<Meaning> {
+    fun meaningsOf(key: String, priorities: Priorities, isAfterNumber: Boolean): List<Meaning> {
         val folded = foldedKey(key)
         val letters = if (isAfterNumber) suffixes[key.lowercase()].orEmpty() else emptyList()
         val inUnits = catalog.languagesOf(folded)
         if (folded !in uses && letters.isEmpty() && inUnits.isEmpty()) return emptyList()
         val words = usesOf(key).groupBy({ it.language }, { it.use })
         val known = inUnits + words.keys + letters.map { it.first }
-        return codes.filter { it in known }.map { language ->
-            val units = catalog.find(key, region, languages = listOf(language)).map { it.reading }.distinct()
+        return codes.filter { it in known }.mapNotNull { language ->
+            val units = catalog.find(key, priorities, mapOf(language to 1.0))
             val suffix = letters.find { it.first == language }?.second
-            Meaning(language, folded, words[language].orEmpty(), suffix, units)
+            // A language may only know it in another letter case.
+            Meaning(language, folded, words[language].orEmpty(), suffix, units).takeUnless { it.isNothing }
         }
     }
 
@@ -74,16 +76,13 @@ internal class Lexicon(
         return isUnit || isPhrase(key) || folded in words || (key.length > 1 && zonesOf(key).isNotEmpty())
     }
 
-    /** The units of the [languages], the first of them first. The smallest number in [preference] goes first. */
-    fun unitsOf(
-        key: String,
-        region: String,
-        preference: Map<Reading, Int>,
-        languages: List<String>,
-    ): List<UnitSpelling> = catalog.find(key, region, preference, languages)
+    /** The units of the languages with [weights], the best one first. */
+    fun unitsOf(key: String, priorities: Priorities, weights: Map<String, Double>): List<Scored<UnitSpelling>> =
+        catalog.find(key, priorities, weights)
 
     /** The places that [key] can mean, the best one first. Its names in the first of the [languages] go first. */
-    fun zonesOf(key: String, languages: List<String> = codes): List<NamedZone> = pack.zones.meaningsOf(key, languages)
+    fun zonesOf(key: String, languages: Collection<String> = codes): List<NamedZone> =
+        pack.zones.meaningsOf(key, languages.toList())
 
     fun functionOf(key: String): FunctionName? = usesOf(key).firstNotNullOfOrNull { it.use as? WordUse.Function }?.name
 
