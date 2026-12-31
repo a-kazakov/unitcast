@@ -77,25 +77,21 @@ internal class LineHeights(
 )
 
 /**
- * The most comfortable heights with room for some more answers, or else the smallest ones, which always fit. The poster
- * size of the main answer is not worth it if it leaves fewer than [ROWS_BELOW_POSTER] others. If the window is too
- * short
- * for the query and the row of units, the query gets all of it.
+ * The comfortable heights if they leave room for another answer, or else the smallest ones, which always fit. If the
+ * window is too short for the query and the row of units, the query gets all of it.
  */
 internal fun heightsFor(lines: LineHeights, height: Dp, arrangement: Arrangement): Heights {
     val isAnswerBeside = arrangement == Arrangement.SideBySide
     val field = maxOf(56.dp, lines.field + 16.dp)
-    val poster = QueryHeights(field, RulerHeight, lines.parsed * PARSED_LINES, lines.answer)
-    val levels = listOf(poster to ROWS_BELOW_POSTER, poster.copy(answer = lines.answer * MEDIUM_SHARE) to 1)
+    val comfortable = QueryHeights(field, RulerHeight, lines.parsed * PARSED_LINES, lines.answer * ANSWER_LINES)
     val smallest =
         QueryHeights(maxOf(48.dp, lines.field + 4.dp), ThinRulerHeight, lines.parsed, maxOf(48.dp, lines.row))
     // The row has some space around its buttons, so it needs no gap.
     val aboveKeys = height - lines.keys
     val hasKeys = aboveKeys >= smallest.sum(isAnswerBeside) * SMALLEST_SHARE
     val columns = if (hasKeys) aboveKeys else height
-    val query = levels.firstOrNull { (query, rows) -> query.sumWithRows(lines.row * rows, arrangement) <= columns }
-        ?.first
-    return Heights(query ?: smallest.scaledTo(columns, isAnswerBeside), columns, hasKeys)
+    val hasRoom = comfortable.sumWithRows(lines.row, arrangement) <= columns
+    return Heights(if (hasRoom) comfortable else smallest.scaledTo(columns, isAnswerBeside), columns, hasKeys)
 }
 
 /**
@@ -148,7 +144,7 @@ private fun lineHeights(arrangement: Arrangement): LineHeights {
         LineHeights(
             field = fieldStyle(arrangement).lineHeight.toDp(),
             parsed = type.titleMedium.lineHeight.toDp(),
-            answer = type.displayLargeEmphasized.lineHeight.toDp(),
+            answer = type.displaySmallEmphasized.lineHeight.toDp(),
             row = rowHeight(),
             keys = keysHeight(),
         )
@@ -176,19 +172,20 @@ private fun TextStyle.fitting(height: Dp): TextStyle {
 /** A full touch target. */
 internal val SmallestRow = 48.dp
 
-/** The height of one alternative answer: a full touch target, more with a large font. */
+/** The height of one alternative answer. */
 @Composable
-internal fun rowHeight(): Dp =
-    with(LocalDensity.current) { maxOf(SmallestRow, MaterialTheme.typography.headlineSmall.lineHeight.toDp() + 16.dp) }
+internal fun rowHeight(): Dp = rowHeight(MaterialTheme.typography.headlineSmall)
 
-/** With the main answer at full size, there have to be this many others. */
-private const val ROWS_BELOW_POSTER = 3
+/** The height of a row with a line in this [style]: a full touch target, more with a large font. */
+@Composable
+internal fun rowHeight(style: TextStyle): Dp =
+    with(LocalDensity.current) { maxOf(SmallestRow, style.lineHeight.toDp() + 16.dp) }
 
 /** A short formula has some space around it. A long one takes two lines and shrinks a little. */
 private const val PARSED_LINES = 1.5f
 
-/** A main answer that leaves room for others is this fraction of its full height. */
-private const val MEDIUM_SHARE = 0.6f
+/** The same for the main answer: in two lines, it is about as large as the other answers. */
+private const val ANSWER_LINES = 1.4f
 
 /** Texts that shrink to this fraction of their height can still be read. */
 private const val SMALLEST_SHARE = 0.6f

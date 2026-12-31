@@ -7,6 +7,10 @@
     <string name="clear">Стерти</string>
     <string name="copy">Копіювати</string>
     <string name="copied">Скопійовано</string>
+    <string name="copy_ways">Способи копіювання</string>
+    <string name="copy_number">Лише число</string>
+    <string name="copy_with_units">Число з одиницями</string>
+    <string name="copy_formatted">З форматуванням</string>
     <string name="history">Історія</string>
     <string name="no_history">Тут зʼявляться ваші запити</string>
     <string name="back">Назад</string>

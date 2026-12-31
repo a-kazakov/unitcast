@@ -37,9 +37,14 @@ class ShownTextTest {
             "−5 كم" to "<−5> >كم",
             "180 GBP ÷ 2 كم" to "180 >GBP >÷ >2 >كم",
             "(1.5e21 + 3^2) م" to "(<1.5e21> >+ ><3^2>) >م",
+            "-5 كم" to "<-5> >كم",
+            // A name of several words stays together, but the parts of a formula do not.
+            "11:00 م London, Ontario" to "11:00_>م >London, Ontario",
+            "8 fl oz (US ounces) م" to "8 >fl oz >(US ounces) >م",
             "−5 km" to "−5 km",
         ).forEach { (line, shown) ->
-            assertEquals(shown, ShownText(line).text.replace('\u200e', '<').replace('\u200f', '>'))
+            val marked = ShownText(line).text.replace('\u200e', '<').replace('\u200f', '>').replace('\u00a0', '_')
+            assertEquals(shown, marked)
         }
     }
 

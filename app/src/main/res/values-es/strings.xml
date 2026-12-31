@@ -7,6 +7,10 @@
     <string name="clear">Borrar</string>
     <string name="copy">Copiar</string>
     <string name="copied">Copiado</string>
+    <string name="copy_ways">Formas de copiar</string>
+    <string name="copy_number">Solo el número</string>
+    <string name="copy_with_units">Número con unidades</string>
+    <string name="copy_formatted">Con formato</string>
     <string name="history">Historial</string>
     <string name="no_history">Aquí aparecerán tus consultas</string>
     <string name="back">Atrás</string>

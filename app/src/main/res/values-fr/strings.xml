@@ -7,6 +7,10 @@
     <string name="clear">Effacer</string>
     <string name="copy">Copier</string>
     <string name="copied">Copié</string>
+    <string name="copy_ways">Façons de copier</string>
+    <string name="copy_number">Nombre seul</string>
+    <string name="copy_with_units">Nombre avec unités</string>
+    <string name="copy_formatted">Mis en forme</string>
     <string name="history">Historique</string>
     <string name="no_history">Vos requêtes apparaîtront ici</string>
     <string name="back">Retour</string>

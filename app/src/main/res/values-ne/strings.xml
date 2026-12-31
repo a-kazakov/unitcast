@@ -7,6 +7,10 @@
     <string name="clear">मेटाउनुहोस्</string>
     <string name="copy">कपी गर्नुहोस्</string>
     <string name="copied">कपी भयो</string>
+    <string name="copy_ways">कपी गर्ने तरिकाहरू</string>
+    <string name="copy_number">सङ्ख्या मात्र</string>
+    <string name="copy_with_units">एकाइसहित सङ्ख्या</string>
+    <string name="copy_formatted">ढाँचाबद्ध</string>
     <string name="history">इतिहास</string>
     <string name="no_history">तपाईंका हिसाबहरू यहाँ देखिनेछन्</string>
     <string name="back">पछाडि</string>

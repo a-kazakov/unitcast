@@ -7,6 +7,10 @@
     <string name="clear">Wissen</string>
     <string name="copy">Kopiëren</string>
     <string name="copied">Gekopieerd</string>
+    <string name="copy_ways">Manieren om te kopiëren</string>
+    <string name="copy_number">Alleen het getal</string>
+    <string name="copy_with_units">Getal met eenheden</string>
+    <string name="copy_formatted">Opgemaakt</string>
     <string name="history">Geschiedenis</string>
     <string name="no_history">Hier komt te staan wat je hebt ingevoerd</string>
     <string name="back">Terug</string>

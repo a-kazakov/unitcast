@@ -49,20 +49,28 @@ internal class AnswerText(
     fun show(answer: Answer): ShownAnswer = when (answer) {
         is Answer.Quantity -> quantity(answer)
         is Answer.Combined -> combined(answer)
-        is Answer.Number -> ShownAnswer(Kind.Number, numbers.format(answer.value, Precision.Plain))
+        is Answer.Number -> single(Kind.Number, numbers.write(answer.value, Precision.Plain))
         is Answer.Unusual -> unusual(answer)
         is Answer.Polar -> ShownAnswer(Kind.Number, polar(answer))
-        is Answer.Percent -> ShownAnswer(Kind.Percent, numbers.format(answer.hundredths, Precision.Plain), unit = "%")
-        is Answer.Digits -> ShownAnswer(Kind.Digits, numbers.digits(answer.value, answer.radix))
+        is Answer.Percent -> single(Kind.Percent, numbers.write(answer.hundredths, Precision.Plain), unit = "%")
+        is Answer.Digits -> ungrouped(Kind.Digits, numbers.digits(answer.value, answer.radix))
         is Answer.LocalTime -> ShownAnswer(Kind.LocalTime, time(answer))
         is Answer.FromNow -> fromNow(answer)
-        is Answer.Unix -> ShownAnswer(Kind.Unix, numbers.ungrouped(answer.seconds))
+        is Answer.Unix -> ungrouped(Kind.Unix, numbers.ungrouped(answer.seconds))
     }
+
+    /** An answer that is one [number], maybe with a [unit]. */
+    private fun single(kind: Kind, number: WrittenNumber, unit: String = "", key: String? = null) =
+        ShownAnswer(kind, number.text, unit, key, plain = PlainAnswer.of(number.plain, unit))
+
+    /** A [number] without groups. */
+    private fun ungrouped(kind: Kind, number: String) =
+        ShownAnswer(kind, number, plain = PlainAnswer.of(number.withPlainMinus()))
 
     private fun quantity(answer: Answer.Quantity): ShownAnswer {
         val precision = if (answer.unit.isCircular) Precision.Plain else precisionOf(answer.unit)
         val number = numbers.write(answer.amount, precision, answer.step)
-        return ShownAnswer(Kind.Quantity, number.text, units.symbol(answer.unit, number.place), answer.unit.key())
+        return single(Kind.Quantity, number, units.symbol(answer.unit, number.place), answer.unit.key())
     }
 
     private fun unusual(answer: Answer.Unusual): ShownAnswer {
@@ -80,7 +88,7 @@ internal class AnswerText(
     private fun combined(answer: Answer.Combined): ShownAnswer {
         val sum = combinedText.write(answer)
         val units = keysOf(answer.parts.map { it.unit })
-        return ShownAnswer(Kind.Combined, sum.text, units = units, numbers = sum.numbers)
+        return ShownAnswer(Kind.Combined, sum.text, units = units, numbers = sum.numbers, plain = sum.plain)
     }
 
     private fun fromNow(answer: Answer.FromNow): ShownAnswer {

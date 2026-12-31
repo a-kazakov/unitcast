@@ -7,6 +7,10 @@
     <string name="clear">Notīrīt</string>
     <string name="copy">Kopēt</string>
     <string name="copied">Nokopēts</string>
+    <string name="copy_ways">Kopēšanas veidi</string>
+    <string name="copy_number">Tikai skaitlis</string>
+    <string name="copy_with_units">Skaitlis ar mērvienībām</string>
+    <string name="copy_formatted">Formatēts</string>
     <string name="history">Vēsture</string>
     <string name="no_history">Šeit būs redzami jūsu vaicājumi</string>
     <string name="back">Atpakaļ</string>

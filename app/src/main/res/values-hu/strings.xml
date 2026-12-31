@@ -7,6 +7,10 @@
     <string name="clear">Törlés</string>
     <string name="copy">Másolás</string>
     <string name="copied">Másolva</string>
+    <string name="copy_ways">Másolási módok</string>
+    <string name="copy_number">Csak a szám</string>
+    <string name="copy_with_units">Szám mértékegységgel</string>
+    <string name="copy_formatted">Formázva</string>
     <string name="history">Előzmények</string>
     <string name="no_history">Itt jelennek meg a beírt kifejezések</string>
     <string name="back">Vissza</string>

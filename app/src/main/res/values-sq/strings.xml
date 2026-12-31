@@ -7,6 +7,10 @@
     <string name="clear">Pastro</string>
     <string name="copy">Kopjo</string>
     <string name="copied">U kopjua</string>
+    <string name="copy_ways">Mënyrat e kopjimit</string>
+    <string name="copy_number">Vetëm numri</string>
+    <string name="copy_with_units">Numri me njësi</string>
+    <string name="copy_formatted">I formatuar</string>
     <string name="history">Historiku</string>
     <string name="no_history">Kërkesat tuaja do të shfaqen këtu</string>
     <string name="back">Prapa</string>

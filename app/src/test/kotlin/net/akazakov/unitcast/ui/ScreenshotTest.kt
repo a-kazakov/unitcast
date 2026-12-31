@@ -2,8 +2,10 @@ package net.akazakov.unitcast.ui
 
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -121,6 +123,21 @@ class ScreenshotTest {
     fun lengths_menu() = captureWindows("lengths_menu") {
         show(result("20 EUR/mo in EUR/day"), 340)
         openReadings()
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun copy_menu() = captureWindows("copy_menu") {
+        show(result("1234567.891 m in km"), 340)
+        longPress(rule.onNodeWithTag(Tags.ANSWER))
+    }
+
+    /** The menu of an answer in the list, from right to left. */
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_copy_menu() = captureWindows("arabic_copy_menu") {
+        showIn("ar", "-5 كم")
+        longPress(rule.onAllNodesWithTag(Tags.OPTION).onFirst())
     }
 
     /** Each length of the unit in a target is an answer. */

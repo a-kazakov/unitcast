@@ -21,11 +21,13 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
@@ -82,6 +84,12 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
     /** Taps the first ambiguous word of the formula. */
     fun openReadings() {
         rule.onAllNodesWithTag(Tags.WORD).onFirst().performClick()
+        rule.waitForIdle()
+    }
+
+    /** Opens the menu of an [answer]. */
+    fun longPress(answer: SemanticsNodeInteraction) {
+        answer.performTouchInput { longClick() }
         rule.waitForIdle()
     }
 

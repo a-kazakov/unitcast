@@ -7,6 +7,10 @@
     <string name="clear">消去</string>
     <string name="copy">コピー</string>
     <string name="copied">コピーしました</string>
+    <string name="copy_ways">コピーの方法</string>
+    <string name="copy_number">数値のみ</string>
+    <string name="copy_with_units">単位付きの数値</string>
+    <string name="copy_formatted">書式付き</string>
     <string name="history">履歴</string>
     <string name="no_history">入力した計算がここに表示されます</string>
     <string name="back">戻る</string>

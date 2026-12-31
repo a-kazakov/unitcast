@@ -7,6 +7,10 @@
     <string name="clear">지우기</string>
     <string name="copy">복사</string>
     <string name="copied">복사됨</string>
+    <string name="copy_ways">복사 방법</string>
+    <string name="copy_number">숫자만</string>
+    <string name="copy_with_units">단위 포함 숫자</string>
+    <string name="copy_formatted">서식 적용</string>
     <string name="history">기록</string>
     <string name="no_history">입력한 계산이 여기에 표시됩니다</string>
     <string name="back">뒤로</string>

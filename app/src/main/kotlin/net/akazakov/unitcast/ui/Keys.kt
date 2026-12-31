@@ -58,7 +58,8 @@ private fun Key(label: String, onClick: () -> Unit) {
         modifier = Modifier.testTag(Tags.UNIT).defaultMinSize(minWidth = 48.dp),
         contentPadding = PaddingValues(horizontal = 12.dp),
     ) {
-        Text(label.inPosterFont(), maxLines = 1, softWrap = false, style = MaterialTheme.typography.titleSmall)
+        val style = MaterialTheme.typography.titleSmall.directedAs(label)
+        Text(label.inPosterFont(), maxLines = 1, softWrap = false, style = style)
     }
 }
 

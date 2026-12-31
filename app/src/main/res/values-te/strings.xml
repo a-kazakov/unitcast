@@ -7,6 +7,10 @@
     <string name="clear">తొలగించు</string>
     <string name="copy">కాపీ చేయి</string>
     <string name="copied">కాపీ అయింది</string>
+    <string name="copy_ways">కాపీ చేసే మార్గాలు</string>
+    <string name="copy_number">సంఖ్య మాత్రమే</string>
+    <string name="copy_with_units">యూనిట్‌తో సంఖ్య</string>
+    <string name="copy_formatted">ఫార్మాట్ చేసినది</string>
     <string name="history">చరిత్ర</string>
     <string name="no_history">మీ లెక్కలు ఇక్కడ కనిపిస్తాయి</string>
     <string name="back">వెనుకకు</string>

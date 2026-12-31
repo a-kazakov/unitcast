@@ -7,6 +7,10 @@
     <string name="clear">හිස් කරන්න</string>
     <string name="copy">පිටපත් කරන්න</string>
     <string name="copied">පිටපත් කළා</string>
+    <string name="copy_ways">පිටපත් කරන ක්‍රම</string>
+    <string name="copy_number">අංකය පමණක්</string>
+    <string name="copy_with_units">ඒකක සමඟ අංකය</string>
+    <string name="copy_formatted">හැඩතල ගැන්වූ</string>
     <string name="history">ඉතිහාසය</string>
     <string name="no_history">ඔබේ ගණනය කිරීම් මෙහි පෙන්වයි</string>
     <string name="back">ආපසු</string>

@@ -13,24 +13,18 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -57,24 +51,18 @@ private val MarkGap = 12.dp
 @Composable
 internal fun MainAnswer(result: Result?, isStale: Boolean, copy: CopyState, modifier: Modifier = Modifier) {
     val answer = result?.answers?.firstOrNull() ?: return
-    val label = answer.label
-    Surface(
-        onClick = { copy.copy(answer, answer.text) },
-        modifier = modifier
-            .testTag(Tags.ANSWER)
-            .alpha(if (isStale) STALE_ALPHA else 1f)
-            .semantics { liveRegion = LiveRegionMode.Polite }
-            .copyable(copy.isCopied(answer)),
-        enabled = !isStale,
-        shape = MaterialTheme.shapes.small,
+    AnswerButton(
+        answer,
+        isStale,
+        copy,
+        modifier.testTag(Tags.ANSWER).semantics { liveRegion = LiveRegionMode.Polite },
     ) {
         BoxWithConstraints(propagateMinConstraints = true) {
             val space = maxHeight
             Row(Modifier.padding(horizontal = SidePadding), spacedBy(MarkGap), Alignment.CenterVertically) {
-                val text = AnnotatedString(ShownText(label).text)
-                val style = MaterialTheme.typography.displayLargeEmphasized
+                val style = MaterialTheme.typography.displaySmallEmphasized
                     .copy(MaterialTheme.colorScheme.onPrimaryContainer)
-                FittingText(text, style, Modifier.weight(1f), maxLines = 2, space = space)
+                FittingText(mainText(answer), style, Modifier.weight(1f), maxLines = 2, space = space)
                 if (result.oldRatesDate != null) RatesDate(result.oldRatesDate, space)
                 CopyMark(copy.isCopied(answer), MaterialTheme.colorScheme.primary)
             }
@@ -111,17 +99,7 @@ internal fun AnswerRow(
     copy: CopyState,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        onClick = { copy.copy(answer, answer.text) },
-        modifier = modifier
-            .testTag(Tags.OPTION)
-            .fillMaxWidth()
-            .height(rowHeight())
-            .alpha(if (isStale) STALE_ALPHA else 1f)
-            .copyable(copy.isCopied(answer)),
-        enabled = !isStale,
-        shape = MaterialTheme.shapes.small,
-    ) {
+    AnswerButton(answer, isStale, copy, modifier.testTag(Tags.OPTION).fillMaxWidth().height(rowHeight())) {
         Row(Modifier.padding(horizontal = SidePadding), spacedBy(MarkGap), Alignment.CenterVertically) {
             FittingText(
                 line.text,
@@ -163,17 +141,6 @@ private fun CopyMark(isCopied: Boolean, color: Color) {
         Modifier.size(MarkSize),
         tint = color,
     )
-}
-
-@Composable
-private fun Modifier.copyable(isCopied: Boolean): Modifier {
-    val label = stringResource(R.string.copy)
-    val copied = stringResource(R.string.copied)
-    return semantics {
-        role = Role.Button
-        onClick(label, null)
-        if (isCopied) stateDescription = copied
-    }
 }
 
 /** The locale of dates in the [language] of the texts: the one of the system, if it has this language. */

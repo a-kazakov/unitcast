@@ -7,6 +7,10 @@
     <string name="clear">ತೆರವುಗೊಳಿಸಿ</string>
     <string name="copy">ನಕಲಿಸಿ</string>
     <string name="copied">ನಕಲಿಸಲಾಗಿದೆ</string>
+    <string name="copy_ways">ನಕಲಿಸುವ ವಿಧಾನಗಳು</string>
+    <string name="copy_number">ಸಂಖ್ಯೆ ಮಾತ್ರ</string>
+    <string name="copy_with_units">ಏಕಮಾನದೊಂದಿಗೆ ಸಂಖ್ಯೆ</string>
+    <string name="copy_formatted">ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿದ್ದು</string>
     <string name="history">ಇತಿಹಾಸ</string>
     <string name="no_history">ನಿಮ್ಮ ಲೆಕ್ಕಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ</string>
     <string name="back">ಹಿಂದೆ</string>

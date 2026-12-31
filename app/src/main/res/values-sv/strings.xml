@@ -7,6 +7,10 @@
     <string name="clear">Rensa</string>
     <string name="copy">Kopiera</string>
     <string name="copied">Kopierat</string>
+    <string name="copy_ways">Sätt att kopiera</string>
+    <string name="copy_number">Bara talet</string>
+    <string name="copy_with_units">Tal med enheter</string>
+    <string name="copy_formatted">Formaterat</string>
     <string name="history">Historik</string>
     <string name="no_history">Här visas det du har räknat ut</string>
     <string name="back">Tillbaka</string>

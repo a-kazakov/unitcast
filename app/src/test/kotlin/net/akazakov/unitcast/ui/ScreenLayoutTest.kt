@@ -43,7 +43,7 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = SMALL_PHONE)
-    fun `small phone, keyboard closed`() = check(options = 6, keyboard = 0)
+    fun `small phone, keyboard closed`() = check(options = 7, keyboard = 0)
 
     @Test
     @Config(qualifiers = SMALL_PHONE, fontScale = 2f)
@@ -55,11 +55,11 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = PHONE)
-    fun `phone, keyboard open`() = check(options = 6, keyboard = 310)
+    fun `phone, keyboard open`() = check(options = 7, keyboard = 310)
 
     @Test
     @Config(qualifiers = PHONE, fontScale = 2f)
-    fun `phone, keyboard open, large font`() = check(options = 4, keyboard = 310)
+    fun `phone, keyboard open, large font`() = check(options = 5, keyboard = 310)
 
     @Test
     @Config(qualifiers = LANDSCAPE)
@@ -67,7 +67,7 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = LANDSCAPE)
-    fun `landscape, keyboard closed`() = check(options = 3, keyboard = 0)
+    fun `landscape, keyboard closed`() = check(options = 4, keyboard = 0)
 
     @Test
     @Config(qualifiers = LANDSCAPE, fontScale = 2f)
@@ -150,7 +150,7 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = TABLET_PORTRAIT)
-    fun `tablet in portrait, keyboard open`() = check(options = 12, keyboard = 380)
+    fun `tablet in portrait, keyboard open`() = check(options = 13, keyboard = 380)
 
     @Test
     @Config(qualifiers = TABLET_HALF)
@@ -198,7 +198,7 @@ class ScreenLayoutTest {
             screen.assertNothingIsClipped()
             screen.options.size
         }
-        assertEquals(listOf(12, 8, 6, 3, 6, 12), counts)
+        assertEquals(listOf(12, 9, 7, 4, 7, 12), counts)
     }
 
     @Test
@@ -207,7 +207,7 @@ class ScreenLayoutTest {
         val tags = listOf(Tags.PARSED, Tags.ANSWER)
         screen.show(long)
         val widths = tags.map(screen::lineWidthOf)
-        screen.keyboard = 380
+        screen.keyboard = 460
         rule.waitForIdle()
         tags.zip(widths).forEach { (tag, width) -> assertTrue(tag, screen.lineWidthOf(tag) < width) }
         screen.keyboard = 0

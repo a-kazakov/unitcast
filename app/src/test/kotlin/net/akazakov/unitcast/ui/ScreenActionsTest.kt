@@ -2,6 +2,7 @@ package net.akazakov.unitcast.ui
 
 import android.content.ClipboardManager
 import android.content.Context
+import android.os.SystemClock
 import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedDispatcher
@@ -17,6 +18,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotFocused
@@ -79,12 +81,78 @@ class ScreenActionsTest {
     )
 
     @Test
-    fun `a tap copies the answer and confirms it`() {
+    fun `a tap copies the number and announces it`() {
         screen.show(ounces, 310, actions = actions)
-        rule.onNodeWithText("0.5 lb").performClick()
-        val clipboard = rule.activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        assertEquals("0.5 lb", clipboard.primaryClip?.getItemAt(0)?.text)
+        val pound = rule.onNodeWithText("0.5 lb")
+        pound.performClick()
+        assertEquals("0.5", copied())
+        pound.assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Copied"))
         assertEquals(listOf("copy pound"), events)
+    }
+
+    @Test
+    fun `a long press offers all ways to copy, and each is a use of the unit`() {
+        screen.show(result("1234567.891 m in km"), 310, actions = actions)
+        val ways = listOf("Number only" to "1234.57", "Number with units" to "1234.57 km", "Formatted" to "1,234.57 km")
+        ways.forEachIndexed { index, (name, text) ->
+            screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
+            rule.onAllNodesWithTag(Tags.COPY).assertCountEquals(ways.size)
+            rule.onAllNodesWithTag(Tags.COPY)[index].assertTextEquals(text, name).performClick()
+            assertEquals(text, copied())
+            rule.onNodeWithTag(Tags.COPY).assertDoesNotExist()
+        }
+        assertEquals(List(ways.size) { "copy kilometer" }, events)
+        rule.onNodeWithTag(Tags.FIELD).assertIsFocused()
+    }
+
+    @Test
+    fun `every answer of the list has a menu of its own, and back closes it`() {
+        screen.show(ounces, 310, actions = actions)
+        screen.longPress(rule.onNodeWithText("0.5 lb"))
+        rule.onAllNodesWithTag(Tags.COPY).assertCountEquals(2)
+        rule.onNodeWithText("0.5").assertExists()
+        back()
+        rule.onNodeWithTag(Tags.COPY).assertDoesNotExist()
+        assertEquals(emptyList<String>(), events)
+    }
+
+    @Test
+    fun `without a choice, a long press copies like a tap`() {
+        val time = result("3 pm Seattle in London")
+        screen.show(time, 310, actions = actions)
+        screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
+        rule.onNodeWithTag(Tags.COPY).assertDoesNotExist()
+        assertEquals(time.answers.first().text, copied())
+        assertEquals(1, events.size)
+    }
+
+    @Test
+    fun `TalkBack says what a tap and a long press do`() {
+        screen.show(ounces, 310, actions = actions)
+        listOf(Tags.ANSWER, Tags.OPTION).forEach { tag ->
+            val actions = rule.onAllNodesWithTag(tag).onFirst().fetchSemanticsNode().config
+            assertEquals("Copy", actions[SemanticsActions.OnClick].label)
+            assertEquals("Ways to copy", actions[SemanticsActions.OnLongClick].label)
+        }
+    }
+
+    @Test
+    fun `the touch that closes a menu is not a click, and the next one is`() {
+        val menu = MenuState()
+        menu.open()
+        menu.touch(SystemClock.uptimeMillis())
+        menu.dismiss()
+        assertFalse(menu.isOpen)
+        assertTrue(menu.isClosedByClick())
+        // From TalkBack, without a touch.
+        assertFalse(menu.isClosedByClick())
+        menu.touch(SystemClock.uptimeMillis() + 1)
+        assertFalse(menu.isClosedByClick())
+    }
+
+    private fun copied(): String {
+        val clipboard = rule.activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        return clipboard.primaryClip?.getItemAt(0)?.text.toString()
     }
 
     @Test

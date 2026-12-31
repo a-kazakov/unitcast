@@ -7,6 +7,10 @@
     <string name="clear">Xóa</string>
     <string name="copy">Sao chép</string>
     <string name="copied">Đã sao chép</string>
+    <string name="copy_ways">Cách sao chép</string>
+    <string name="copy_number">Chỉ số</string>
+    <string name="copy_with_units">Số kèm đơn vị</string>
+    <string name="copy_formatted">Có định dạng</string>
     <string name="history">Lịch sử</string>
     <string name="no_history">Các truy vấn của bạn sẽ xuất hiện ở đây</string>
     <string name="back">Quay lại</string>

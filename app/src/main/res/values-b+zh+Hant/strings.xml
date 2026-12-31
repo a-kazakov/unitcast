@@ -7,6 +7,10 @@
     <string name="clear">清除</string>
     <string name="copy">複製</string>
     <string name="copied">已複製</string>
+    <string name="copy_ways">複製方式</string>
+    <string name="copy_number">僅數字</string>
+    <string name="copy_with_units">數字與單位</string>
+    <string name="copy_formatted">含格式</string>
     <string name="history">歷史記錄</string>
     <string name="no_history">您的查詢會顯示在這裡</string>
     <string name="back">返回</string>

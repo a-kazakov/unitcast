@@ -7,6 +7,10 @@
     <string name="clear">Počisti</string>
     <string name="copy">Kopiraj</string>
     <string name="copied">Kopirano</string>
+    <string name="copy_ways">Načini kopiranja</string>
+    <string name="copy_number">Samo število</string>
+    <string name="copy_with_units">Število z enotami</string>
+    <string name="copy_formatted">Oblikovano</string>
     <string name="history">Zgodovina</string>
     <string name="no_history">Tu bodo prikazani vaši vnosi</string>
     <string name="back">Nazaj</string>

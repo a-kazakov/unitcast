@@ -7,6 +7,10 @@
     <string name="clear">മായ്ക്കുക</string>
     <string name="copy">പകർത്തുക</string>
     <string name="copied">പകർത്തി</string>
+    <string name="copy_ways">പകർത്താനുള്ള രീതികൾ</string>
+    <string name="copy_number">സംഖ്യ മാത്രം</string>
+    <string name="copy_with_units">യൂണിറ്റോടുകൂടിയ സംഖ്യ</string>
+    <string name="copy_formatted">ഫോർമാറ്റ് ചെയ്തത്</string>
     <string name="history">ചരിത്രം</string>
     <string name="no_history">നിങ്ങളുടെ കണക്കുകൾ ഇവിടെ കാണാം</string>
     <string name="back">മടങ്ങുക</string>

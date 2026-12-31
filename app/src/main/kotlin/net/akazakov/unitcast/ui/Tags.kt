@@ -8,6 +8,7 @@ internal object Tags {
     const val OPTION = "option"
     const val OPTIONS = "options"
     const val READING = "reading"
+    const val COPY = "copy"
     const val HISTORY = "history"
     const val HISTORY_SCREEN = "history screen"
     const val SETTINGS_SCREEN = "settings screen"

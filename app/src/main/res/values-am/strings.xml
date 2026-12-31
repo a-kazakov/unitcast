@@ -7,6 +7,10 @@
     <string name="clear">አጽዳ</string>
     <string name="copy">ቅዳ</string>
     <string name="copied">ተቀድቷል</string>
+    <string name="copy_ways">የመቅዳት መንገዶች</string>
+    <string name="copy_number">ቁጥር ብቻ</string>
+    <string name="copy_with_units">ቁጥር ከመለኪያ ጋር</string>
+    <string name="copy_formatted">የተቀረጸ</string>
     <string name="history">ታሪክ</string>
     <string name="no_history">ጥያቄዎችዎ እዚህ ይታያሉ</string>
     <string name="back">ተመለስ</string>

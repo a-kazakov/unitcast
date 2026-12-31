@@ -7,6 +7,10 @@
     <string name="clear">Ryd</string>
     <string name="copy">Kopiér</string>
     <string name="copied">Kopieret</string>
+    <string name="copy_ways">Måder at kopiere på</string>
+    <string name="copy_number">Kun tallet</string>
+    <string name="copy_with_units">Tal med enheder</string>
+    <string name="copy_formatted">Formateret</string>
     <string name="history">Historik</string>
     <string name="no_history">Her vises det, du har indtastet</string>
     <string name="back">Tilbage</string>

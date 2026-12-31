@@ -7,6 +7,10 @@
     <string name="clear">মুছুন</string>
     <string name="copy">কপি করুন</string>
     <string name="copied">কপি করা হয়েছে</string>
+    <string name="copy_ways">কপি করার উপায়</string>
+    <string name="copy_number">শুধু সংখ্যা</string>
+    <string name="copy_with_units">এককসহ সংখ্যা</string>
+    <string name="copy_formatted">ফরম্যাট করা</string>
     <string name="history">ইতিহাস</string>
     <string name="no_history">আপনার হিসাবগুলো এখানে থাকবে</string>
     <string name="back">ফিরে যান</string>
