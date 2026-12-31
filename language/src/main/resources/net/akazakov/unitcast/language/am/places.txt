@@ -1,0 +1,1178 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Luanda|ሉአንዳ|ሏንዳ
+Ouagadougou|ኡጋዱጉ|ዋጋዱጉ
+Bujumbura|ቡጁምብራ|ቡጁምቡራ
+Porto-Novo|ፖርቶ - ኖቮ|ፖርቶ ኖቮ
+Gaborone|ጋቦሮን
+Kinshasa|ኪንሻሳ
+Lubumbashi|ሉቡምባሺ
+Bangui|ባንጉኢ|ባንጊ
+Brazzaville|ብራዛቪል
+Abidjan|አቢጃን
+Douala|ዱአላ|ዱዋላ
+Djibouti|ጅቡቲ|ጂቡቲ
+Algiers|አልጀርስ
+Cairo|ካይሮ|ግብጽ
+Laayoune|Laayoune|ኤል አዩአን
+Addis Ababa|አዲስ አበባ|Ādīs Ābeba
+Libreville|ሊበርቪል|ሊብረቪል
+Accra|አክራ
+Banjul|ባንጁል
+Conakry|ኮናክሬ
+Malabo|ማላቡ|ማላቦ
+Bissau, Guinea-Bissau|ቢሳኦ|ቢሳው
+Nairobi|ናይሮቢ|ኬንያ
+Monrovia|ሞንሮቪያ
+Maseru|ማሴሩ|መሴሩ
+Tripoli, Libya|ትሪፖሊ
+Casablanca|ካዛብላንካ|ካሳብላንካ
+Bamako|ባማኮ
+Nouakchott|ኑአክቾት|ኑዋክሾት
+Blantyre|ብላንታየር
+Maputo|ማፑቱ|ማፑቶ
+Windhoek|ዊንድሆክ|ዊንድሁክ
+Niamey|ኒያሜይ|ኒያሜ
+Lagos, Nigeria|ሌጎስ
+Kigali|ኪጋሊ
+Khartoum|ካርቱም
+Freetown|ፍሪታውን
+Dakar|ዳካር
+Mogadishu|ሞቃዲሹ|ሞቃዲሾ
+Juba|ጁባ
+São Tomé|ሳኦ ቶሜ|ሳን ቶሜ
+Mbabane|ምባባኔ
+N'Djamena|ንጃሜና
+Lomé|ሎሜ
+Tunis|ቱኒዝ|ቱኒስ
+Dar es Salaam|ዳሬ ሰላም|ዳር ኢስ ሳላም
+Kampala|ካምፓላ
+Johannesburg|ጆሃንስበርግ|ደቡብ አፍሪካ
+Lusaka|ሉሳካ
+Harare|ሃራሬ|ሀራሬ
+Antigua|አንቲጓ
+Anguilla|አንጉይላ
+San Juan, Puerto Rico|ሳን ጁአን
+Ushuaia|ኡሹአኢ
+La Rioja|ላ ሪኦጃ|ላ ሪዮሃ
+San Luis, Argentina|ሳን ሊውስ|ሳን ሉዊስ
+Salta|ሳልታ
+San Miguel de Tucumán|ሳን ሚጌል ዴ ቱኩማን|ቱኩማን
+Mendoza|ሜንዶዛ|መንዶዛ
+Catamarca|ካታማርካ
+Córdoba, Argentina|ኮርዶባ
+Buenos Aires|ቦነስ አይረስ|ብዌኖስ አይሬስ|አርጀንቲና
+Aruba|አሩባ
+Barbados|ባርቤዶስ
+Saint Barthelemy|ቅድስት ቤርተሎሜ|ሴንት ባርቴሌሚ
+La Paz, Bolivia|ላ ፓዝ|ላፓዝ
+Kralendijk|ክራለንዲይክ
+Rio Branco|ሪዮ ብራንኮ
+Porto Velho|ፔትሮ ቬልሆ|ፖርቶ ቬልህዮ
+Boa Vista|ቦአ ቪስታ|ቦዓ ቪስታ
+Manaus|ማናኡስ|ማናውስ
+Cuiabá|ኩየአባ|ኩያባ
+Santarém, Brazil|ሳንታሬም
+Campo Grande, Mato Grosso do Sul|ካምፖ ግራንዴ
+Belém|ቤለም|ቤሌም
+Araguaína|አራጉየና
+Sao Paulo|ሳኦ ፖሎ|ሳው ፓውሉ
+Bahia|ባሂአ
+Fortaleza|ፎርታሌዛ
+Maceió|ሜሲኦ|ማሴዮ
+Recife|ረሲፍ|ሬሲፌ
+Nassau|ናሳው|ናሶ
+Belize|ቤሊዝ|በሊዝ
+Whitehorse|ኋይትሆርስ
+Vancouver, British Columbia|ቫንኮቨር|ቫንኩቨር
+Edmonton|ኤድመንተን|ኤድሞንተን
+Regina|ረጂና|ሬጂና
+Winnipeg|ዊኒፔግ
+Toronto|ቶሮንቶ
+Iqaluit|ኢኳሊውት
+Halifax, Nova Scotia|ሃሊፋክስ
+St. John's, Canada|ቅዱስ ዮሐንስ|ሴንት ጆንስ
+Punta Arenas|ፑንታ አሬናስ
+Santiago|ሳንቲያጎ|ቺሊ
+Bogota|ቦጎታ|ኮሎምቢያ
+Costa Rica|ኮስታሪካ
+Havana|ሃቫና|ሀኖይ
+Curacao|ኩራሳዎ
+Dominica|ዶሜኒካ|ዶሚኒካ
+Santo Domingo|ሳንቶ ዶሚንጎ
+Guayaquil|ጉያኩይል
+Grenada|ግሬናዳ
+Cayenne|ካይንኤ
+Guadeloupe|ጕዳሉፕ|ጉዋደሉፕ
+Guatemala|ጓቲማላ|ጉዋቲማላ
+Guyana|ጉያና
+Tegucigalpa|ቴጉሲጋልፓ
+Port-au-Prince|ፖርት ኦ ፕሪንስ|ፖርቶፕሪንስ
+Jamaica|ጃማይካ
+Saint Lucia|ቅድስት ሉሲያ|ሴንት ሉቺያ
+Marigot|ማርጎት
+Martinique|ማርቲኒክ
+Montserrat|ሞንትሴራት
+Tijuana|ቲጁአና
+Hermosillo|ኸርሞዚሎ|ሄርሞሲሎ
+Ciudad Juárez|ሳዮዳድ ሁዋሬዝ
+Mazatlán|ማዛትላን
+Chihuahua|ቺሁዋውአ|ቺዋዋ
+Monterrey|ሞንተርሬይ|ሞንቴሬ
+Mexico City|ሜክሲኮ ከተማ|ሜክሲኮ
+Heroica Matamoros|Heroica Matamoros|ማታሞሮስ
+Mérida, Mexico|ሜሪዳ|መሪዳ
+Cancún|ካንኩን
+Managua|ማናጉአ|ማናጓ
+Panama|ፓናማ
+Lima|ሊማ|ፔሩ
+Puerto Rico|ፖርቶሪኮ|ፑዌርቶ ሪኮ
+Asunción|አሱንሲዮን
+Paramaribo|ፓራማሪቦ
+El Salvador|ኤልሳልቫዶር|ኤል ሳልቫዶር
+Port of Spain|የእስፔን ወደብ|ፖርት ኦፍ ስፔን
+Anchorage|አንኮራጅ
+Juneau|ጁኒዩ
+Los Angeles|ሎስ አንጀለስ|ሎስ አንጄሌስ
+Boise|ቦይዝ|ቦይሴ
+Phoenix|ፊኒክስ|ፊኒክስ፥ አሪዞና
+Denver|ዴንቨር|ደንቨር
+Chicago|ቺካጎ|ሺካጎ
+Indianapolis|ኢንዲያናፖሊስ
+Louisville|ሊውስቪል
+Detroit|ዲትሮይት
+New York|ኒውዮርክ
+Montevideo|ሞንቴቪድዮ|ሞንቴቪዴዎ
+Caracas|ካራካስ
+Dubai|ዱባይ|የተባበሩት ዓረብ ኤምሬትስ|ዱቤ
+Kabul|ካቡል
+Yerevan|ይሬቫን|ዬሬቫን
+Baku|ባኩ
+Dhaka|ዳካ|ባንግላዲሽ
+Bahrain|ባህሬን
+Bandar Seri Begawan|ባንዳር ሰሪ ቤጋዋን|ብሩናይ|ብሩኒ
+Thimphu|ቲምፉ|ጢምጱ
+Ürümqi|ኡሩምኪ|ኡሩምቺ
+Shanghai|ሻንጋይ|ሻንግሃይ
+Nicosia|ኒኮሲአ|ሌፍኮዚያ
+Tbilisi|ትብሊሲ
+Hong Kong|ሆንግ ኮንግ
+Jakarta|ጃካርታ|ኢንዶኔዢያ
+Pontianak|ፖንቲአናክ
+Makassar|ማካሳር
+Jayapura|ጃያፑራ
+Jerusalem|እየሩሳሌም|እስራኤል
+Kolkata|ኮልካታ
+Baghdad|ባግዳድ
+Tehran|ቴህራን
+Amman|አማን
+Tokyo|ቶኪዮ|ጃፓን
+Bishkek|ቢሽኬክ
+Phnom Penh|ፍኖም ፔንህ|ፕኖም ፔን
+Pyongyang|ፕዮንግያንግ
+Seoul|ሴኦል|ሶል|ደቡብ ኮሪያ
+Kuwait|ኩዌት
+Aktau|አክታው|አኩታኡ
+Oral|ኦራል
+Atyrau|አትይራኡ|አትራው
+Aktobe|Aktobe|አኩቶቤ
+Kostanay|ኮስታናይ
+Qyzylorda|ኩይዚሎርዳ|ክዝይሎርዳ
+Almaty|አልማትይ|አልማቲ
+Vientiane|ቬንቲአን|ቭየንትዬን
+Beirut|ቤሩት|ቤይሩት
+Colombo, Sri Lanka|ኮሎምቦ
+Yangon|ያንጎን
+Ulaanbaatar|ኡላአንባአታር|ኡላዓን ባዓታር|ሞንጎሊያ
+Macau|ማካኡ
+Kuala Lumpur|ኩዋላ ላምፑር|ኩዋላ ሉምፑር|ማሌዢያ
+Kuching|ኩቺንግ
+Muscat|ሙስካት|መስከት
+Manila|ማኒላ|ፊሊፒንስ
+Karachi|ካራቺ|ከራቺ|ፓኪስታን
+Gaza|ጋዛ
+Hebron|ኬብሮን
+Qatar|ኳታር
+Yekaterinburg|የካተሪንበርግ|ኢካተሪንቡርግ
+Omsk|ኦምስክ
+Novosibirsk|ኖቮሲቢሪስክ|ኖቮሲቢርስክ
+Barnaul|ባርናኡል|ባርናውል
+Tomsk|ቶምስክ
+Novokuznetsk|ኖቮኩትዝኔክ
+Krasnoyarsk|ክራስኖያርስክ
+Irkutsk|ኢርኩትስክ
+Chita, Russia|ቺታ
+Yakutsk|ያኩትስክ
+Vladivostok|ቭላዲቮስቶክ|vladimir ვოსტოค
+Magadan|ማጋዳን
+Kamchatka|ካምቻትካ
+Anadyr|አናድይር
+Riyadh|ሪያድ|ሳውድአረቢያ
+Singapore|ሲንጋፖር
+Damascus|ደማስቆ
+Bangkok|ባንኮክ|ታይላንድ
+Dushanbe|ደሻንቤ|ዱሻንቤ
+Dili|ዲሊ
+Ashgabat|አሽጋባት
+Taipei|ታይፓይ|ታይፔ|ታይዋን
+Samarkand|ሳማርካንድ
+Tashkent|ታሽኬንት|ኡዝቤኪስታን
+Ho Chi Minh City|Ho Chi Minh City|ሆ ቺ ሚንህ ከተማ
+Aden|ኤደን|አደን
+Bermuda|ቤርሙዳ
+Cabo Verde|Cabo Verde|ኬፕ ቬርደ|ኬፕቨርዴ
+Stanley, Falkland Islands|ስታንሌይ
+Reykjavik|ሬይክጃቪክ|ሬይኪያቪክ
+Azores|አዞረስ
+Madeira|ማዴራ
+Saint Helena|ቅድስት ሄለና
+Perth|ፐርዝ|ፐርత
+Darwin|ዳርዊን
+Adelaide|አዴሌእድ|አዴሌድ
+Melbourne|ሜልቦርን|መልበርን
+Hobart|ሆባርት
+Sydney|ሲድኒ
+Brisbane|ብሪስቤን|ብርዝበን
+Andorra|አንዶራ
+Tirana|ቲራና|ቴራን
+Vienna|ቪየና|ኦስትሪያ
+Mariehamn|ሜሪሃምን
+Sarajevo|ሳሪየቮ|ሳራዬቮ
+Brussels|ብራሰልስ|ቤልጄም
+Sofia|ሶፊያ
+Minsk|ሚንስክ
+Zurich|ዙሪክ|ስዊዘርላንድ
+Prague|ፕራግ|ቼቺያ
+Berlin|በርሊን|ጀርመን
+Copenhagen|ኮፐንሃገን|ኮፕንሀግ|ዴንማርክ
+Tallinn|ታሊን
+Madrid|ማድሪድ|ስፔን
+Helsinki|ሄልሲንኪ|ፊንላንድ
+Paris|ፓሪስ|ፈረንሳይ
+London, United Kingdom|ለንደን
+Guernsey|ጉርነሲ
+Gibraltar|ጂብራልታር|ጂብራልተር
+Athens, Greece|አቴንስ
+Zagreb|ዛግሬብ
+Budapest|ቡዳፔስት|ሀንጋሪ
+Dublin, Ireland|ደብሊን
+Isle of Man|አይስል ኦፍ ማን|አይል ኦፍ ማን
+Rome|ሮም|ሮማ|ጣሊያን
+Jersey|ጀርሲ|ጀርዚ
+Vaduz|ቫዱዝ|ፋዱጽ
+Vilnius|ቪሊነስ|ቪልኒውስ
+Luxembourg|ሉክሰምበርግ
+Riga|ሪጋ
+Monaco|ሞናኮ
+Chisinau|ቺስናኡ|ኪሺንው
+Podgorica|ፖድጎሪካ|ፖድጎሪጻ
+Skopje|ስኮፕየ|ስኮፕዬ
+Malta|ማልታ
+Amsterdam|አምስተርዳም|ኔዘርላንድ
+Oslo|ኦስሎ|ኖርዌይ
+Warsaw|ዋርሶው|ፖላንድ
+Lisbon|ሊዝበን|ሊዝቦን|ፖርቱጋል
+Bucharest|ቡካሬስት|ቡካረስት|ሮሜኒያ
+Belgrade|ቤልግሬድ|በልግራድ
+Kaliningrad|ካሊኒንግራድ
+Moscow|ሞስኮ|ሩስያ
+Volgograd|ቮልጎራድ
+Saratov|ሳራቶቭ
+Astrakhan|አስትራክሃን|አስትራካን
+Ulyanovsk|ኡልያኖቭስክ
+Kirov, Kirov Oblast|ኪሮቭ
+Samara, Russia|ሳማራ
+Stockholm|ስቶክሆልም|ስቶኮልም|ስዊድን
+Ljubljana|ልጁብልጃና|ልዩብልያና
+Bratislava|ብራቲስላቫ
+San Marino|ሳን ማሪኖ
+Istanbul|ኢስታንቡል
+Kyiv|ኪየቭ|ዩክሬን
+Simferopol|ሲምፈሮፖል
+Vatican|ቫቲካን
+Antananarivo|አንታናናሪቮ
+Mauritius|ሞሪሽየስ|ሞሪሸስ
+Maldives|ማልዲቨ|ማልዲቭስ
+Reunion|ሬዩኒየን|ሪዩኒየን
+Mayotte|ማዮቴ|ሜይኦቴ
+Honolulu|ሆኖሉሉ
+Pago Pago|ፓጎ ፓጎ
+Rarotonga|ራሮቶንጋ
+Galapagos|ጋላፓጎስ
+Fiji|ፊጂ
+Guam|ጉአም|ጉዋም
+Tarawa|ታራዋ
+Majuro|ማጁሩ
+Saipan|ሴይፓን
+Noumea|ናኦሚአ
+Norfolk, Virginia|ኖርፎልክ
+Nauru|ናውሩ|ናኡሩ
+Niue|ኒዌ
+Auckland|ኦክላንድ
+Tahiti|ታሂቲ
+Port Moresby|ፖርት ሞሬስባይ|ፖርት ሞርስቢ|ፓፑዋ ኒው ጊኒ
+Pitcairn|ፒትከይርን|ፒትካኢርን ደሴቶች
+Palau|ፓላው
+Funafuti|ፈናፉቲ
+Apia|አፒአ|አፒያ
+Afghanistan|አፍጋኒስታን
+Albania|አልባኒያ
+Armenia|አርሜኒያ
+Angola|አንጐላ
+American Samoa|የአሜሪካ ሳሞአ
+Canberra|ካንበራ|አውስትራልያ
+Aland Islands|የአላንድ ደሴቶች
+Azerbaijan|አዘርባጃን
+Burkina Faso|ቡርኪና ፋሶ
+Bulgaria|ቡልጋሪያ
+Burundi|ብሩንዲ
+Benin|ቤኒን
+Bolivia|ቦሊቪያ
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |የካሪቢያን ኔዘርላንድስ
+Brasilia|ብራዚሊያ|ብራዚል
+Bahamas|ባሃማስ
+Bhutan|ቡህታን
+Botswana|ቦትስዋና
+Belarus|ቤላሩስ
+Ottawa|ኦታዋ|ካናዳ
+Central African Republic|ማዕከላዊ አፍሪካ ሪፑብሊክ
+Ivory Coast|Ivory Coast|ኮትዲቯር
+Cook Islands|ኩክ ደሴቶች
+Cameroon|ካሜሩን
+Beijing|ቤዪጂንግ|ቻይና
+Cuba|ኩባ
+Christmas Island|ክሪስማስ ደሴት
+Cyprus|ሳይፕረስ
+Dominican Republic|ዶመኒካን ሪፑብሊክ
+Algeria|አልጄሪያ
+Quito|ኪቶ|ኢኳዶር
+Estonia|ኤስቶኒያ
+Western Sahara|ምዕራባዊ ሳህራ
+Eritrea|ኤርትራ
+Ethiopia|ኢትዮጵያ
+Falkland Islands|የፎክላንድ ደሴቶች
+Palikir|ፓሊኪር|ማይክሮኔዢያ
+Faroe Islands|የፋሮ ደሴቶች
+Gabon|ጋቦን
+London|London|ዩናይትድ ኪንግደም|ዩኬ
+Tbilisi, Georgia|ትብሊሲ|ጆርጂያ
+French Guiana|የፈረንሳይ ጉዊአና
+Ghana|ጋና
+Greenland|ግሪንላንድ
+Gambia|ጋምቢያ
+Guinea|ጊኒ
+Equatorial Guinea|ኢኳቶሪያል ጊኒ
+Athens|Athens|ግሪክ
+Guinea-Bissau|ጊኒ-ቢሳው
+Honduras|ሆንዱራስ
+Croatia|ክሮኤሽያ
+Haiti|ሀይቲ
+Canary Islands|የካናሪ ደሴቶች
+Dublin|Dublin|አየርላንድ
+India|ህንድ|ኒው ዴሊ
+Iraq|ኢራቅ
+Iran|ኢራን
+Iceland|አይስላንድ
+Jordan|ጆርዳን
+Kyrgyzstan|ኪርጊስታን
+Cambodia|ካምቦዲያ
+Kiribati|ኪሪባቲ
+Comoros|ኮሞሮስ
+North Korea|ሰሜን ኮሪያ
+Cayman Islands|ካይማን ደሴቶች
+Kazakhstan|ካዛኪስታን
+Laos|ላኦስ
+Lebanon|ሊባኖስ
+Liechtenstein|ሊችተንስታይን
+Sri Lanka|ሲሪላንካ
+Liberia|ላይቤሪያ
+Lesotho|ሌሶቶ
+Lithuania|ሊቱዌኒያ
+Latvia|ላትቪያ
+Libya|ሊቢያ
+Morocco|ሞሮኮ
+Moldova|ሞልዶቫ
+Montenegro|ሞንተኔግሮ
+Saint Martin|ሴንት ማርቲን
+Madagascar|ማዳጋስካር
+Marshall Islands|ማርሻል ደሴቶች
+North Macedonia|ሰሜን መቄዶንያ
+Mali|ማሊ
+Nay Pyi Taw|Nay Pyi Taw|ማይናማር(በርማ)
+Macao|ማካኦ
+Northern Mariana Islands|የሰሜናዊ ማሪያና ደሴቶች
+Mauritania|ሞሪቴኒያ
+Malawi|ማላዊ
+Mozambique|ሞዛምቢክ
+Namibia|ናሚቢያ
+New Caledonia|ኒው ካሌዶኒያ
+Niger|ኒጀር
+Norfolk Island|ኖርፎልክ ደሴት
+Lagos|Lagos|ናይጄሪያ
+Nicaragua|ኒካራጓ
+Kathmandu|ካትማንዱ|ኔፓል
+Wellington|Wellington|ኒው ዚላንድ
+Oman|ኦማን
+French Polynesia|የፈረንሳይ ፖሊኔዢያ
+Palestinian Territory|Palestinian Territory|የፍልስጤም ግዛት|ፍልስጥኤም
+Paraguay|ፓራጓይ
+Serbia|ሰርብያ
+Rwanda|ሩዋንዳ
+Solomon Islands|ሰለሞን ደሴቶች
+Seychelles|ሲሼልስ
+Sudan|ሱዳን
+Slovenia|ስሎቬኒያ
+Slovakia|ስሎቫኪያ
+Sierra Leone|ሴራሊዮን
+Senegal|ሴኔጋል
+Somalia|ሶማሊያ
+Suriname|ሱሪናም
+South Sudan|ደቡብ ሱዳን
+Sint Maarten|ሲንት ማርተን
+Syria|ሶሪያ
+Eswatini|ኤስዋቲኒ
+Chad|ቻድ
+Togo|ቶጐ
+Tajikistan|ታጃኪስታን
+Timor Leste|ቲሞር ሌስቴ
+Turkmenistan|ቱርክሜኒስታን
+Tunisia|ቱኒዚያ
+Tonga|ቶንጋ
+Turkey|Turkey|ቱርክ
+Tuvalu|ቱቫሉ
+Tanzania|ታንዛኒያ
+Uganda|ዩጋንዳ
+Washington D.C.|Washington D.C.|ዩናይትድ ስቴትስ
+Uruguay|ኡራጓይ
+Vatican City|ቫቲካን ከተማ
+Venezuela|ቬንዙዌላ
+British Virgin Islands|የእንግሊዝ ቨርጂን ደሴቶች
+U.S. Virgin Islands|የአሜሪካ ቨርጂን ደሴቶች
+Ho Chi Minh|Ho Chi Minh|ቬትናም
+Vanuatu|ቫኑአቱ
+Samoa|ሳሞአ
+Kosovo|ኮሶቮ
+Yemen|የመን
+Zambia|ዛምቢያ
+Zimbabwe|ዚምቧቤ
+Chongqing|ቾንግቺንግ
+Chengdu|ቼንግዱ
+Guangzhou|ጓንግዞው
+Tianjin|ትያንጂን
+Wuhan|ዉሃን
+Lahore|ላሆር
+Xi'an|ስያን
+Hangzhou|ሃንግዞው
+Harbin|ሃርቢን
+Hefei|ሄፌይ
+Nanjing|ናንጂንግ
+Shenyang|ሼንያንግ
+Jinan|ጂናን
+Rio de Janeiro|ሪዮ ዴ ጃኔይሮ
+Zhengzhou|ዠንግዞው
+Ahmedabad|አሕምድባድ
+Nanning|ናንኒንግ
+Kunming|ኩንሚንግ
+Shijiazhuang|ሺጂያዋንግ
+Changchun|ቻንግቹን
+St. Petersburg, Russia|ሴንት ፒተርስበርግ
+Taiyuan|ታይዋን
+Alexandria|እስክንድርያ
+Kano|ካኖ
+Cape Town|ኬፕ ታውን
+Peshawar|ፔሻዋር
+Guiyang|ጋይያንግ
+Lanzhou|ላንዞው
+Fuzhou|ፉዞው
+Chittagong|ቻትሞግራም
+Ibadan|ኢባዳን
+Ankara|አንካራ
+Hohhot|ሆህሆት
+Durban|ደርባን
+Busan|ቡሳን
+Bursa|ቡርሳ
+Changsha|ቻንግሻ
+Incheon|ኢንቸዖን
+Haikou|ሃይኮ
+İzmir|ኢዝሚር
+Yinchuan|ይንቹዋን
+Kaohsiung City|ካኦሂስዩንግ
+Belo Horizonte|ቤሎ ሆሪዞንቴ
+Salvador|ሳልቫዶር
+Abuja|አቡጃ
+Gazipur|ጋዚፑር
+Haiphong|ሃይፎንግ
+Xining|ስኒንግ
+Cali|Cali|ካሊ
+Daegu|ዳይጉ
+Nanchang|ናንቻንግ
+Houston|ሂውስተን
+Gaziantep|ጋዚያንቴፕ
+Port Harcourt|ፖርት ሃርኮርት
+Pretoria|ፕሪቶሪያ
+Mbuji-Mayi|ምቡጂ-ማይ
+Aleppo|አሌፖ
+Medellín|ሜዴሊን
+Hamburg|ሃምበርግ
+Curitiba|ኩሪቺባ
+Sanaa|ሳና
+Kaduna|ካዱና
+Davao City|ዳቫዎ
+Diyarbakır|ዲያርባክር
+Santa Cruz de la Sierra|ሳንታ ክሩዝ ደ ላ ሲየራ
+Adana|አዳና
+Abu Dhabi|Abu Dhabi|አቡ ዳቢ
+Sharjah city|ሻርጃ
+Benin City|በንዝ ሲቲ
+Maracaibo|ማራካይቦ
+Puebla|Puebla|ፑዌብላ
+Barcelona, Spain|ባርሴሎና
+Rabat|ራባት
+Kisangani|ኪሳንጋኒ
+Santiago de Querétaro|Santiago de Querétaro|ሳንቲያጎ ዴ ከሪታሮ
+Mecca|መካ
+Philadelphia|ፊላዴልፊያ
+Quetta|ኩዌታ
+Goiânia|ጎያኒያ
+Cần Thơ|ካን ቶ
+Munich|ሚዩኒክ
+Khulna|ኁልና
+Porto Alegre|ፖርቶ አለግሬ
+Kayseri|ካይሰሪ
+Kaifeng|ካይፈንግ
+Daejeon|ዳይጆን
+San Diego|ሳንዲየጎ
+Gwangju|ጓንጁ
+Guadalajara, Mexico|ጓዳላሃራ
+Huế|ሁዌ
+Antalya|አንታልያ
+Dallas|ዳላስ
+Madinah|Madinah|መዲና
+Yaoundé|ያዉንዴ
+Da Nang|ዳ ናንግ
+Biên Hòa|ብየን ሆዋ
+Kananga|ካናንጋ
+Nizhny Novgorod|ኒዝህኒ ኖቭጎሮድ
+Dammam|ዳማም
+Kazan|ካዛን
+Barquisimeto|ባርኪሲሜቶ
+Suwon|Suwon|ሱዎን
+Callao|ካላዎ
+Mandalay|ማንዳሌ
+Barranquilla|ባራንኪላ
+Chelyabinsk|ቼልያቢንስክ
+Santiago de los Caballeros|ሳንቲያጎ ዴ ሎስ ካባሌሮስ
+Shymkent|ሽምክንት
+Matola|ማቶላ
+Arequipa|አረኩይፓ
+Fes|ፌስ
+Birmingham, United Kingdom|በርሚንግሃም
+Rostov-on-Don|ሮስቶቭ-ና-ዶኑ
+Lilongwe|ሊሎንጔ
+Maiduguri|ማይዱጉሪ
+Mwanza|ምዋንዛ
+Ulsan|ኡልሳን
+Ilorin|ኢሎሪን
+Trujillo, Peru|ትሩሂዮ
+Gqeberha|Gqeberha|ፖርት ኤልሳቤጥ
+Sokoto|ሶኮቶ
+Jos|ጆስ
+Tangier|ታንጄር
+Mexicali|ሜክሲካሊ
+Pointe-Noire|ፖይንተ-ኖገር
+Rangpur|Rangpur|ራንግፑር
+Changwon|ቻንግዎን
+Cologne|ኮልን
+Marrakesh|ማራኬሽ
+Perm|ፔርም
+Austin|ኦስቲን፣ ቴክሳስ
+Rosario, Argentina|ሮሳሪዮ
+Eskişehir|ስኪሸሂር
+São Luís|ሳኦ ሉኢስ
+Cartagena, Colombia|ካርታሄና
+Columbus, Ohio|ኮሎምበስ
+Bobo-Dioulasso|ቦቦ-ዲውላሶ
+Krasnodar|ክራስኖዳር
+Natal|ናታል
+Marseille|ማርሴ
+Teresina|ቴሬሲና
+Lhasa|ላሳ
+Johor Bahru|ጆሆር ባህሩ
+Thanh Hóa|ታን ሆዋ
+Cochabamba|ኮቻባምባ
+Pietermaritzburg|ፒተርማሪትስበርግ
+João Pessoa|ጆአኦ ፔሶዋ
+Krakow|ክራኮው
+Culiacán|ኩሊያካን
+Oran|ኦራን
+Vinh|ቪንህ
+Seattle|ስያትል
+Cúcuta|ኩኩታ
+Homs|ሆምስ
+Tyumen|ቲዩመን
+Erzurum|ኢርዙሩም
+Dodoma|ዶዶማ
+Ipoh|ኢፖህ
+Andijon|Andijon|አንዲጃን
+Morelia|ሞሬሊያ
+Abeokuta|አቤዖኩታ
+San Luis Potosí|San Luis Potosí|ሳን ሉዊስ ፖቶሲ
+Aguascalientes|አጓስካሊዬንቴስ
+Namangan|ናማንጋን
+Zanzibar|ዛንዚባር
+Saltillo|ሳልቲሎ
+Latakia|ላታቂያ
+Agadir|አጋዲር
+Nashville|ናሽቪል
+Beira|ቤራ
+Oklahoma City|ኦክላሆማ ሲቲ
+Wroclaw|ብሮትስላቭ
+Tabuk, Saudi Arabia|ታቡክ
+Bulawayo|ቡላዋዮ
+Aracaju|አራካጁ
+Boston|ቦስቶን
+Izhevsk|ይዠቭስክ
+Maturín|ማቱሪን
+Las Vegas|ላስ ቬጋስ
+Lodz|ሎዝ
+Jeonju|ጆንጁ
+Piura|ፒውራ
+Glasgow|ግላዝጎ
+Düsseldorf|ዲውስልዶርፍ
+Khabarovsk|ኃባሮቭስክ
+Arusha|አሩሻ
+Stuttgart|ስቱትጋርት
+Chiclayo|ቺክላዮ
+Gothenburg|Gothenburg|ዬተቦርይ
+Tuxtla|Tuxtla|ቱክስትላ
+Islamabad|ኢስላማባድ
+Pokhara|ፖክሓራ
+Makhachkala|ማካችካላ
+Huambo|ሁዋምቦ
+Mar del Plata|ማር ዴል ፕላታ
+Bucaramanga|ቡካራማንጋ
+Nha Trang|ንሃ ትራንግ
+Herat|ሄራት
+Manchester, United Kingdom|ማንችስተር
+Dresden|ድሬስደን
+Orenburg|ኦሬንበርግ
+Asmara|አስመራ
+Kemerovo|ከሜሮቮ
+Bloemfontein|ብሉምፎንቴይን
+Santiago de Cuba|ሳንቲያጎ ደ ኩባ
+Bremen|ብሬመን
+Oujda|ውጃዳ
+Ryazan|ሪያዛን
+Poznan|ፖዝናን
+Raqqa|አር ራቃህ
+Québec|ኵቤክ
+San Salvador|ሳን ሳልቫዶር
+Van|ቫን
+Sacramento|ሳክራመንቶ
+Penza|ፔንዛ
+Kandahar|ቃንዳሃር
+Lyon|ልዮን
+Hanover|ሃኖቨር
+Macapá|ማካፓ
+Toulouse|ቱሉዝ
+Atlanta|አትላንታ
+Lipetsk|ሊፐትስክ
+Florianópolis|ፍሎሪያኖፖሊስ
+Leipzig|ላይፕጽግ
+Duisburg|ዱይስቡርግ፣ ጀርመን
+Homyel|ጎሜል
+Liverpool|ሊቨርፑል፣ እንግሊዝ
+Cheboksary|ጨቦክሳሪ
+Port Sudan|ፖርት ሱዳን
+Toluca|ቶሉካ
+Gdansk|გდანስክ
+Miami|ማያሚ
+Jijiga|ጅጅጋ
+Tula|ቱላ
+Raleigh|ራሌ
+Kenitra|ኬኒትራ
+Gonder|ጎንደር ከተማ
+Maracay|ማራካይ
+Hamah|Hamah|ሃማ
+Rạch Giá|ራች ጂያ
+Tartus|ታርቱስ
+Mek'ele|መቀሌ
+Huancayo|ሁዋንካዮ
+Batman|ባትማን
+Sanliurfa|Ուռհա
+Kursk|ኩርስክ
+Elazığ|ኢላዚግ
+Mawlamyine|ማውላምይን
+Manizales|ማኒዛለስ
+Tel Aviv|ቴል አቪቭ
+Cusco|ኩስኮ
+Bryansk|ብርያንስክ
+Matadi|ማታዲ
+Al-Hasakah|አል ሃሳካህ
+Awasa|ሀዋሳ
+Christchurch|ክራይስትቹርች
+Alor Setar|Alor Setar|አሎር ሴታር
+Ciudad Bolívar, Venezuela|ሲዋዳድ ቦሊቫር
+Panama City, Panama|ፓናማ ከተማ
+Ivanovo|ኢቫኖቮ
+Cumaná|ኩማና
+Brno|ብርኖ
+Kassala|ካሳላ
+Antofagasta|ኣንቶፋጋስታ
+Antakya|አንታኪያ
+Barinas|ባሪና
+Szczecin|ስቼቺን
+Samsun|ሳምሱን
+Kahramanmaraş|ካህራማንማራስ
+Wellington, New Zealand|ዌሊንግተን
+Iași|ያሺ
+Iquitos|ኢኪቶስ
+Utrecht|ዩትሬክት
+Seremban|ሰረምባን
+Uşak|ኡሳክ
+Gedaref|አል ቃዳሪፍ
+Hrodna|ግሮድኖ
+Malmö|ማልሞ
+Ulan-Ude|ኡላን-ዑዴ
+Vitebsk|ቪቴብስክ
+Taraz|ታራዝ
+Tete|ተተ
+Villahermosa|ቪላሄርሞሳ
+Mogilev|ሞግილev
+Bahir Dar|ባሕር-ዳር
+Quelimane|ኩዊሊማኔ
+Brest, Belarus|ብረስት
+Corrientes|ኮሪየንተስ
+Belgorod|ቤልጎሮድ
+Toamasina|ቶአማሲና
+Doha|ዶሃ
+Dire Dawa|ድሬዳዋ
+Annaba|አናባ
+Kaluga|ካሉጋ
+Cuernavaca|ኩዌርናቫካ
+Lublin|ሉብሊን
+Tepic|ቴፒክ
+Nukus|ኑኩስ
+Ciudad Victoria|ሲውዳድ ቪክቶሪያ
+Blida|ብልዳ
+Ganja|ጋንጃ
+Bydgoszcz|ብድጎሽች
+Smolensk|ስሞሌንስክ
+Plovdiv|ፕሎቭዲቭ
+Pavlodar|ፓቭሎዳር
+Aksaray|አክሳራይ
+Chongjin|ቾንግጂን
+Pucallpa|ፑካልፓ
+Osh|ኦሽ
+Saransk|ሳራንስክ
+Varna|ቫርና
+Constanţa|ኮንስታንታ
+Denizli|ዴኒዝሊ
+Vitória|ቪቶሪያ
+Kurgan|ኩርጋን
+Mannheim|ማንሃይም
+Posadas|ፖሳዳስ
+Oryol|ኦሬል
+Graz|ግራዝ
+Saint Paul, Minnesota|ሴንት ፖል
+Ciudad del Este|ሲውዳድ ዴል ኢስተ
+Fergana|ፈርጋና
+Bahía Blanca|ባሂያ ብላንካ
+Grozny|ግሮዝኒ
+Białystok|Białystok|ቢያሊስቶክ
+Murmansk|ሙርማንስክ
+Lincoln, Nebraska|ሊንከን
+Bergen, Norway|በርገን
+Tambov|ታምቦቭ
+Semey|ሴሜ
+Adıyaman|አዲያማን
+Resistencia|ሬሲስቴንሲያ
+San Cristóbal, Venezuela|ሳን ክርስቶባል
+Batna|Batna|ባትና
+Kaunas|ካውናስ
+Machala|ማቻላ
+Wiesbaden|ዊስባደን
+Katowice|ካቶቪጸ
+Adapazarı|አዳፓዛሪ
+Cluj-Napoca|ክሉዝ-ናፖካ
+Tacna|ታክና
+Chuncheon|ቹንቾን
+Valparaíso, Chile|ቫልፓራይሶ
+Ica|ኢካ
+Ostrava|ኦስትራቫ
+Sfax|ስፋክስ
+Madison, Wisconsin|ማዲሰን
+Bukhara|ቡኻራ
+Wollongong|ወሎሎንጋንግ
+Petrozavodsk|ፔትሮዛቮድስክ
+Qarshi|ቃርሺ
+Kostroma|ኮስትሮማ
+Yamoussoukro|ያሙሱክሮ
+Strasbourg|ስትራዝቡርግ
+Baguio|Baguio|ባጊዮ
+Polokwane|ፖሎክዋኔ
+Deir ez-Zor|ዲር እዝ-ዞር
+Derby, United Kingdom|ደርቢ
+Dessie|ደሴ
+Çorum|ቾሩም
+Bordeaux|ቦርዶ
+Riobamba|ሪዮባምባ
+Sivas|ሲቫስ
+Quilmes|ኪልሜስ
+Mahajanga|ማሃጃንጋ
+San Salvador de Jujuy|ሳን ሳልቫዶር ዴ ሁሁይ
+Pachuca de Soto|Pachuca de Soto|ፓቹካ ደ ሶቶ
+Oaxaca|Oaxaca|ወሓካ ዴ ዋሬዝ
+Braşov|ብራሾቭ
+Porto|ፖርቶ
+Kiel|ኪል
+Santiago del Estero|ሳንቲያጎ ዴል ኤስቴሮ
+Sétif|ሴቲፍ
+Afyonkarahisar|አፍዮንቃራሂሳር
+Jimma|ጅማ
+Timişoara|ቲሚሽዋራ
+Coro|ኮሮ
+Puerto Montt|Puerto Montt|ፑዋርቶ ሞንት
+Syktyvkar|ሲክቲቭካር
+Groningen|ግሮኒንገን
+Magdeburg|ማግደበርግ
+Trabzon|ትራብዞን
+Arica|አሪካ
+Balıkesir|ባሊክሴር
+Temuco|ተሙኮ
+Sylhet|ሲልሄት
+Georgetown, Guyana|ጆርጅታውን
+Craiova|ክራዮቫ
+Granada, Spain|ግራናዳ
+Kigoma|ኪጎማ
+Neuquén|ኔውኬን
+Turkmenabat|ቱርክሜናባት
+Baton Rouge|ባቶን ሩዝ
+Richmond, Virginia|ሪችሞንድ
+Blagoveshchensk, Amur Oblast|ብላጎቬሽቼንስክ
+Košice|ኮሺቸ
+Concepción, Chile|ኮንሴፕሲዮን
+Mainz|ማይንጽ
+Velikiy Novgorod|Velikiy Novgorod|ቬሊኪ ኖቭጎሮድ
+Formosa, Argentina|ፎርሞሳ
+Sousse|ሱሳ
+Banja Luka|ባንያ ሉካ
+Erfurt|ኤርፉርት
+Galaţi|ጋላቲ
+Salt Lake City|ሳልት ሌክ ሲቲ
+Linz|ሊንዝ
+Des Moines, Iowa|ዴስ ሞይንስ
+Târgu Mureş|ታርጉ ሙረስ
+Rancagua|ራንካጓ
+Abha|አብሃ
+Burgas|ቡርጋስ
+Pskov|ፕስኮቭ
+Beni Mellal|ቤኒ ሜላል
+Sidi Bel Abbes|ሲዲ ቤል ዓባስ
+Shashamane|ሻሸመኔ
+Turku|ቱርኩ
+Latacunga|ላታኩንጋ
+Las Tunas|ላስ ቱናስ
+Bandundu Province|ባንዱንዱ ክልል
+Little Rock|ሊትል ሮክ
+Al Khums|ኣል ኩምስ
+Geneva|ጄኔቫ
+Tallahassee|ታላሃሴ
+Cajamarca|ካጃማርካ
+Daşoguz|ዳሶጉዝ
+Arba Minch|አርባ ምንጭ
+Petropavl|ፔትሮፓቪል
+Iquique|ኢኪኬ
+Yuzhno-Sakhalinsk|ደቡብ-ሳካሊንስክ
+Rzeszów|ርዘሾው
+Talca|ታልካ
+Huánuco|ሁዋኑኮ
+Durrës|ደረስ
+La Plata, Argentina|ላ ፕላታ
+Montgomery, Alabama|ሞንትጎመሪ
+Braga|ብራጋ
+Kielce|ኪየልጤ
+Providence|ፕሮቪደንስ
+Pilsen|ፒልሰን
+Kırıkkale|ኪሪካለ
+Cienfuegos|ሲየንፉኤጎስ
+Beersheba|ቤርሳቤ
+Potsdam|ፖትስዳም
+Bolu|ቦሉ
+Abakan|አባካን
+Oradea|ኦራዲያ
+Saarbrücken|ሳርብሩከን
+Petropavlovsk-Kamchatskiy|ፔትሮፓቬሎቭስክ-ካምቻትስኪ
+Ploieşti|ፕሎይስቲ
+Edirne|ኤድርነ
+Jizzax|Jizzax|ጂዛክ
+Basel|ባዝል
+Nijmegen|ኔመሕን
+Uppsala|አፕሳላ
+Karaman|ካራማን
+Tlemcen|ትለምሴን
+Isparta|ኢስፓርታ
+Klaipėda|ክላይፔዳ
+Prizren|ፕሪዝሬን
+Jaffna|ጃፍና
+Chetumal|ቼቱማል
+Angers|አንዤ
+Mary|ማሪ
+Linköping|ሊንኮፒንግ
+Béchar|በቻር
+Zenica|ዜኒካ
+Sidon|ሲዶን
+Aydın|አይድን
+Haarlem|ሃርለም
+Arnhem|አርንሄም
+Kunduz|ኩንዱዝ
+Tarija|ታሪጃ
+George Town, Malaysia|ጆርጅ ታውን
+Salzburg|ሳልዝቡርግ
+Río Cuarto|ሪዮ ኩዋርቶ
+Tiraspol|ቲራስፖል
+Örebro|ኦሬብሮ
+Port Louis|ፖርት ሉዊስ
+Brăila|ብራይላ
+La Serena|ላ ሴሬና
+Xai-Xai|ክሳይ-ክሳይ
+Limassol|ሊማሶል
+Jackson, Mississippi|ጃክሰን
+Souk Ahras|ሶክ አህራስ
+Stavanger|ስታቫንገር
+Erzincan|ኢርዚንጃን
+Kırşehir|ክርሸሂር
+Kokshetau|ኮክሸታው
+Agadez|አጋዴዝ
+Manama|ማናማ
+Debre Birhan|Debre Birhan|ደብረ ብርሃን
+Navoiy|ናቮይ
+Çanakkale|ቻናቃሌ
+Aalborg|አልቦርግ
+Ghardaïa|ጋርዳያ
+Tuzla|ቱዝላ
+Kimberley|ኪምበርሊ
+Maykop|ማይኮፕ
+Tobruk|ቶብሩክ
+Piteşti|ፒቴስቲ
+Potosí|ፖቶሲ
+Coimbra|ኮይምብራ
+Ayacucho, Peru|አያኩቾ
+Siem Reap|ሲም ሪፑ
+Lausanne|ሎዛን
+Kairouan|ካይሮዋን
+Bizerte|ቢዛርት
+Praia|ፕራያ
+Bhisho|ቢሾ
+Sibiu|ሲቢው
+Valdivia|ቫልዲቪያ
+Dunedin, New Zealand|ዱንედን
+Innsbruck|ኢንስብሩክ
+Kombolcha|ኮምቦልቻ
+Surat Thani|ሱራት ታኒ
+Ajdabiya|ኣጅዳቢያ
+Lào Cai|ላዋ ካይ
+Udon Thani|ኡዶን ታኒ
+Umeå|ኡሜዖ
+Zwolle|ዞወል
+Tokat|Tokat|ቶካት
+Copiapó|ኮፒያፖ
+Zacatecas|Zacatecas|ዛካቴካስ
+Idlib|ኢድሊብ
+Puno|ፑኖ
+Västerås|ቬስተራስ
+Opole|ኦፖሌ
+Wau|ዋው
+Chiang Mai|ቺያንግ ማይ
+Nakhon Ratchasima|ናኆን ራጫሲማ
+Topeka|ቶፔካ
+Puerto Ayacucho|ፑዌርቶ አያኩቾ
+Giresun|ግሬሱን
+Kastamonu|ካስታሞኑ
+Karabük|ካራቡክ
+Ağrı|አግሪ
+Leeuwarden|ሊውወርደን
+Metz|መትዝ
+Manas|ጃላል-አባድ
+Cherkessk|ቸርከስክ
+Maastricht|ማስትሪክት
+Tekirdağ|ተኪርዳግ
+Bern|Bern|ቤርን
+Stara Zagora|ስታራ ዛጎራ
+Ruse|Ruse|ሩሰ
+Hartford|ሃርትፎርድ
+Guelma|ጉዓልማ
+Rize|ሪዝ
+Battambang|ባትታምባንግ
+Fujairah|ፉጃይራ
+Huaraz|ሁዋራዝ
+Zielona Góra|ዚእሎና ጎራ
+Setúbal|ሴቱባል
+Kristiansand|ክርስቲያንሳንድ
+Kyzyl|ኪዚል
+Cadiz, Spain|ካዲዝ
+Taldykorgan|ታልዲኮርጋን
+Rouen|ሩዋን
+Vlorë|ቫሎሬ
+Amasya|አማስያ
+Balkh|ባልክ
+Gyumri|գյուმրի
+Gorzów Wielkopolski|ጎርዞው ቪይልኮፖልስኪ
+Springfield, Missouri|ስፕሪንግፊልድ
+Jönköping|ጆንኮፒንግ
+Lansing, Michigan|ላንሲንግ
+Satu Mare|ሳቱ ማሬ
+Kandy|ካንዲ
+Kilis|ኪሊስ
+Namur|ናሙር
+Caen|ካየን
+Bender|Bender|በንደር
+Mbombela|ኔልስፕሩዊት
+Gabès|ጋቤስ
+Trincomalee|ትሪንኮማሌ
+Elista|ኤሊስታ
+Sirte|ስርተ
+Drammen|ድራመን
+Funchal|ፉንቻል
+Mostar|ሞስታር
+Buzău|ቡዛዉ
+Francistown|ፍራንሲስታውን
+Bendigo|ቤንዲጎ
+Liberec|ሊበረክ
+Zonguldak|ዞንጉልዳክ
+Iğdır|ኢግዲር
+Khanty-Mansiysk|ካንቲ-ማንሲስክ
+Albany, New York|አልባኒ
+Klagenfurt am Wörthersee|Klagenfurt am Wörthersee|ክላገንፉርት ኤም ወርተርሴ
+Trier|ትሪር
+Bridgetown|ብርጅታውን
+Suva|ሱቫ
+Moroni|ሞሮኒ
+Honiara|ሆኒያራ
+Port Vila|ፖርት ቪላ
+Kingstown|ኪንግስታውን
+Nuku‘alofa|Nuku‘alofa|ኑኩአሎፋ
+Andorra la Vella|አንዶራ ላ ቬላ
+Castries|ካስትሪስ
+Roseau|ሮዞ
+Belmopan|ቤልሞፓን
+Basseterre|ባስቴር
+Valletta|ቫሌታ
+Yaren|Yaren|ያሬን
+Pacific|ሎስ አንጀለስ
+Mountain|ዴንቨር
+US Central|ቺካጎ
+Eastern|ኒውዮርክ
+Ceuta|ሲኡታ
+Rio Gallegos|ሪዮ ጋሌጎስ
+Jujuy|ጁጁይ
+Eirunepe|ኢሩኔፕ
+Noronha|ኖሮኛ
+Dawson|ዳውሰን
+Inuvik|ኢኑቪክ
+Fort Nelson|ፎርት ኔልሰን
+Dawson Creek|ዳውሰን ክሬክ
+Creston|ክረስተን
+Swift Current|የሐዋላ ገንዘብ
+Cambridge Bay|ካምብሪጅ ቤይ
+Resolute|ሪዞሊዩት
+Rankin Inlet|ራንኪን ኢንሌት
+Coral Harbour|አቲኮካን
+Moncton|ሞንክቶን
+Goose Bay|ጉዝ ቤይ
+Glace Bay|ግሌስ ቤይ
+Blanc-Sablon|ብላንክ- ሳብሎን
+Thule|ቱሌ
+Godthab|ጋድታብ
+Scoresbysund|ስኮርስባይሰንድ
+Danmarkshavn|ዳንማርክሻቭን
+St Kitts|ቅዱስ ኪትስ
+Cayman|ካይማን
+Bahia Banderas|ባሂያ ባንደራስ
+Ojinaga|ኦዪናጋ
+Miquelon|ሚኮውሎን
+Lower Princes|የታችኛው ልዑል ሩብ
+Grand Turk|ግራንድ ተርክ
+Adak|አዳክ
+Nome|ኖሜ
+Yakutat|ያኩታት
+Sitka|ሲትካ
+Metlakatla|መትላካትላ
+Menominee|ሜኖሚኒ
+St Vincent|ቅዱስ ቪንሰንት
+Tortola|ቶርቶላ
+St Thomas|ቅዱስ ቶማስ
+Famagusta|ፋማጉስታ
+Hovd|ሆቭድ
+Khandyga|ካንዲጋ
+Sakhalin|ሳክሃሊን
+Ust-Nera|ኡስት-ኔራ
+Srednekolymsk|ስሬድኔስኮልምስክ
+Canary|ካናሪ
+Faeroe|ፋሮእ
+South Georgia|ደቡብ ጆርጂያ
+Eucla|ኡክላ
+Broken Hill|ብሮክን ሂል
+Lindeman|ሊንድማን
+Lord Howe|ሎርድ ሆዊ
+Busingen|ቡሲንገን
+Cocos|ኮኮስ|ኮኮስ(ኬሊንግ) ደሴቶች
+Christmas|ገና
+Chagos|ቻጎስ
+Comoro|ኮሞሮ
+Mahe|ማሄ
+Kerguelen|ኬርጉለን
+Easter|ፋሲካ
+Truk|ቹክ
+Ponape|ፖህንፔ
+Kosrae|ኮስሬ
+Enderbury|ካንቶን
+Kiritimati|ኪሪቲማቲ
+Kwajalein|ክዋጃሊን
+Chatham|ቻታም
+Marquesas|ማርክዌሳስ
+Gambier|ጋምቢየር
+Bougainville|ቦጌይንቪል
+Guadalcanal|ጉዋዳልካናል
+Fakaofo|ፋካኦፎ
+Tongatapu|ቶንጋታፑ
+Midway|ሚድወይ
+Wake|ዋኬ
+Efate|ኢፋቴ
+Wallis|ዋሊስ
+Ascension Island|አሴንሽን ደሴት
+Antigua & Barbuda|አንቲጓ እና ባርቡዳ
+Antarctica|አንታርክቲካ
+Bosnia & Herzegovina|ቦስኒያ እና ሄርዞጎቪኒያ
+Bouvet Island|ቡቬት ደሴት
+Congo - Kinshasa|ኮንጎ-ኪንሻሳ
+Congo - Brazzaville|ኮንጎ ብራዛቪል
+Clipperton Island|ክሊፐርቶን ደሴት
+Sark|ሳርክ
+Diego Garcia|ዲዬጎ ጋርሲያ
+Ceuta & Melilla|ሴኡታና ሜሊላ
+European Union|የአውሮፓ ህብረት
+Eurozone|የዩሮ ዞን
+South Georgia & South Sandwich Islands|ደቡብ ጆርጂያ እና የደቡብ ሳንድዊች ደሴቶች
+Hong Kong SAR China|ሆንግ ኮንግ ልዩ የአስተዳደር ክልል ቻይና
+Heard Island & McDonald Islands|ኽርድ ኣና ማክዶናልድ ደሴቶች
+British Indian Ocean Territory|የብሪታኒያ ህንድ ውቂያኖስ ግዛት
+St. Kitts & Nevis|ቅዱስ ኪትስ እና ኔቪስ
+Macao SAR China|ማካኦ ልዩ የአስተዳደር ክልል ቻይና
+St. Pierre & Miquelon|ሴንት ፒዬር እና ሚኩኤሎን
+Outlying Oceania|የኦሺያንያ ዳርቻ
+St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|ሴንት ሄለና
+Svalbard & Jan Mayen|ስቫልባርድ እና ጃን ማየን
+São Tomé & Príncipe|ሳኦ ቶሜ እና ፕሪንሲፔ
+Tristan da Cunha|ትሪስታን ዳ ኩንሃ
+Turks & Caicos Islands|የቱርኮችና የካኢኮስ ደሴቶች
+French Southern and Antarctic Lands|የፈረንሳይ ደቡባዊ ግዛቶች
+Tokelau|ቶክላው
+Trinidad & Tobago|ትሪናዳድ እና ቶቤጎ
+U.S. Outlying Islands|የዩ ኤስ ጠረፍ ላይ ያሉ ደሴቶች
+United Nations|የተባበሩት መንግስታት
+UN|የተመ
+St. Vincent & Grenadines|ሴንት ቪንሴንት እና ግሬናዲንስ
+Wallis & Futuna|ዋሊስ እና ፉቱና ደሴቶች
+Pseudo-Accents|የሀሰት ትእምርት
+Pseudo-Bidi|የሀሰት ባለሁለት አቅጣጫ
+Unknown Region|ያልታወቀ ክልል

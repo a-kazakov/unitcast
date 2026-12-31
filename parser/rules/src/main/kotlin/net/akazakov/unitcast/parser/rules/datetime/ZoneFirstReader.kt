@@ -47,7 +47,7 @@ internal class ZoneFirstReader(private val scope: LiteralScope) {
 
     private fun readTimeIn(zone: NamedZone, index: Int): LiteralMatch? =
         clocks.read(scope.roleAt(index, DateTimeRule.zoneAfter)?.end ?: index)?.let { clock ->
-            val node = clock.time?.let { TimeOfDay(it, zone, scope.span(0, clock.end)) }
+            val node = clock.time?.let { TimeOfDay(it, zone, scope.span(0, clock.end), clock.isShifted) }
             val outcome = node?.let { Outcome.Accepted(Operand(it, ValueType.TimeOfDay)) }
             LiteralMatch(clock.end, outcome ?: Outcome.Rejected(Reason.InvalidNumber))
         }

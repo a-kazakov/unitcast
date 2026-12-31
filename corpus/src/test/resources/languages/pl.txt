@@ -119,3 +119,12 @@ z prędkością 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
 100 km w 2 godziny | 100 kilometers ÷ 2 hours
 5 km w 30 minut w km/h | 5 kilometers ÷ 30 minutes → kilometers/hour
 ile godzin do północy | December 31, 2026, 0:00 Berlin − December 30, 2026, 19:00 Berlin → hours
+ile gramów ma funt | 1 pound → grams
+ile cm ma cal | 1 inch → centimeters
+ile gramów w funcie | 1 pound → grams
+tydzień w godzinach | 1 week → hours
+ile to jest godzina w minutach | 1 hour → minutes
+ile jest dolar w złotych | 1 USD → PLN
+ile jest minut w godzinie | 1 hour → minutes
+ile euro w dolarze | 1 USD → EUR
+ile jest metr sześcienny w litrach | 1 meter^3 → liters

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">el</string>
+
+    <string name="query">Ερώτημα</string>
+    <string name="query_hint">Μετατροπή ή υπολογισμός</string>
+    <string name="clear">Διαγραφή</string>
+    <string name="copy">Αντιγραφή</string>
+    <string name="copied">Αντιγράφηκε</string>
+    <string name="history">Ιστορικό</string>
+    <string name="no_history">Εδώ θα εμφανίζονται τα ερωτήματά σας</string>
+    <string name="back">Πίσω</string>
+    <string name="clear_history">Διαγραφή</string>
+    <string name="history_cleared">Το ιστορικό διαγράφηκε</string>
+    <string name="undo">Αναίρεση</string>
+    <string name="use_again">Χρήση ξανά</string>
+    <string name="rates_of">Ισοτιμίες της\n%1$s</string>
+    <string name="unix_time">Ώρα Unix</string>
+
+    <string name="how_it_works">Γράψτε μια μετατροπή ή έναν υπολογισμό με απλά λόγια.</string>
+    <string name="try_this">Για παράδειγμα:</string>
+    <string-array name="examples">
+        <item>20 δολάρια σε ευρώ</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>20% έκπτωση σε 80</item>
+        <item>(20 ευρώ + 10 δολάρια) / 3</item>
+        <item>180 °C σε °F</item>
+        <item>sin(30 μοίρες)</item>
+        <item>15:00 ώρα Τόκιο</item>
+        <item>pi * (5 cm)^2</item>
+        <item>10 €/ώρα * 90 λεπτά</item>
+        <item>πόσα χλμ είναι 5 μίλια</item>
+    </string-array>
+
+    <string name="unfinished">Το ερώτημα δεν έχει ολοκληρωθεί</string>
+    <string name="unknown_word">Άγνωστη λέξη</string>
+    <string name="invalid_number">Μη έγκυρος αριθμός ή ημερομηνία</string>
+    <string name="missing_operator">Εδώ λείπει ένα σύμβολο πράξης</string>
+    <string name="syntax">Αυτό δεν ταιριάζει εδώ</string>
+    <string name="incompatible_units">Αυτές οι μονάδες δεν ταιριάζουν μεταξύ τους</string>
+    <string name="too_complex">Το ερώτημα είναι πολύ μεγάλο</string>
+    <string name="undefined">Δεν ορίζεται</string>
+    <string name="out_of_domain">Δεν υπάρχει αποτέλεσμα για αυτήν την τιμή</string>
+    <string name="too_large">Ο αριθμός είναι πολύ μεγάλος</string>
+    <string name="missing_rate">Δεν υπάρχει ισοτιμία για αυτό το νόμισμα</string>
+
+    <string name="settings">Ρυθμίσεις</string>
+    <string name="languages">Γλώσσες</string>
+    <string name="languages_explained">Τα ερωτήματα γίνονται κατανοητά σε αυτές τις γλώσσες. Η σειρά τους έχει σημασία μόνο αν ούτε το ερώτημα ούτε το ιστορικό δείχνουν τι σημαίνει μια λέξη.</string>
+    <string name="add_language">Προσθήκη γλώσσας</string>
+    <string name="search_language">Αναζήτηση</string>
+    <string name="no_such_language">Δεν υπάρχει τέτοια γλώσσα</string>
+    <string name="remove_language">Κατάργηση: %1$s</string>
+    <string name="move_up">Μετακίνηση προς τα πάνω</string>
+    <string name="move_down">Μετακίνηση προς τα κάτω</string>
+    <string name="exchange_rates">Συναλλαγματικές ισοτιμίες</string>
+    <string name="update_rates">Ενημέρωση συναλλαγματικών ισοτιμιών</string>
+    <string name="rates_updated">Οι συναλλαγματικές ισοτιμίες ενημερώθηκαν</string>
+    <string name="rates_unchanged">Οι συναλλαγματικές ισοτιμίες δεν έχουν αλλάξει</string>
+    <string name="rates_not_updated">Δεν ήταν δυνατή η ενημέρωση των συναλλαγματικών ισοτιμιών</string>
+    <string name="version">Έκδοση</string>
+
+    <string name="about">Σχετικά με την εφαρμογή</string>
+    <string name="source_code">Πηγαίος κώδικας</string>
+    <string name="privacy_policy">Πολιτική απορρήτου</string>
+    <string name="licences">Άδειες</string>
+    <string name="data_and_libraries">Δεδομένα και βιβλιοθήκες</string>
+    <string name="places">Τοποθεσίες</string>
+    <string name="names_of_units">Ονόματα μονάδων και ημερομηνιών</string>
+    <string name="libraries">Βιβλιοθήκες</string>
+</resources>

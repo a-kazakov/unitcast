@@ -4,6 +4,7 @@ silent: ఎన్ని, ఎంత, ఎంతా, అవుతుంది, అ�
 # --- words of rules
 per: ప్రతి, ఒక, ఒక్కో
 per-after: -
+how-many: ఎన్ని, ఎన్ని అవుతాయి
 for: చొప్పున, వేగంతో, వేగంలో
 for-after: -
 over: -
@@ -25,6 +26,7 @@ article: -
 each: ఒక్కొక్క, ప్రతి
 percent: శాతం, పర్సెంట్, పర్సంట్
 percent-before: -
+percent-of: -
 of-reversed: లో, _లో, _్లో, ‌లో, యొక్క, _పై, పై, మీద, _కు, _కి, కు, కి
 more-than: -
 less-than: -
@@ -32,6 +34,7 @@ modulo: శేషం
 after: -
 before: -
 from: -
+from-after: నుండి, నుంచి, తర్వాత
 ago: క్రితం, కిందట, క్రిందట, ముందు
 ago-before: -
 ahead-before: ఇంకా
@@ -39,6 +42,7 @@ ahead-after: తర్వాత, తరువాత, తరవాత, _్లో
 between: -
 and: మరియు
 until: నుండి, నుంచి
+until-after: వరకు
 base: ఆధారం
 radix 16: హెక్సాడెసిమల్
 radix 2: ద్విసంఖ్యా, బైనరీ

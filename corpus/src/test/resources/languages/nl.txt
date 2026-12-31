@@ -104,3 +104,7 @@ twee en een half miljoen euro | ((2 + 1 ÷ 2) × 1.000.000) EUR
 morgen om 15:00 in Seattle hoe laat is het in Londen | December 31, 2026, 15:00 Seattle → London, United Kingdom
 twee miljoen en een half euro in dollars | (2.000.000 + 1.000.000 ÷ 2) EUR → USD
 2 miljoen honderdduizend euro in dollars | 2.100.000 EUR → USD
+hoeveel gram in een pond | 1 pound → grams
+hoeveel cm is een inch | 1 inch → centimeters
+hoeveel gram is het kilo | 1 kilogram → grams
+hoeveel is dollar in euro | 1 USD → EUR

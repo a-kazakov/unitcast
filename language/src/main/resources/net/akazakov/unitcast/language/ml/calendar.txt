@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IN . , day 12 pairs
+latin: yes
+plural one: n = 1
+month 1: ജനുവരി, ജനു
+month 2: ഫെബ്രുവരി, ഫെബ്രു
+month 3: മാർച്ച്, മാർ
+month 4: ഏപ്രിൽ, ഏപ്രി
+month 5: മേയ്
+month 6: ജൂൺ
+month 7: ജൂലൈ
+month 8: ഓഗസ്റ്റ്, ഓഗ
+month 9: സെപ്റ്റംബർ, സെപ്റ്റം
+month 10: ഒക്‌ടോബർ, ഒക്ടോ
+month 11: നവംബർ, നവം
+month 12: ഡിസംബർ, ഡിസം
+weekday 1: തിങ്കളാഴ്‌ച, തിങ്കൾ, തിങ്കളാഴ്ച
+last-weekday 1: കഴിഞ്ഞ തിങ്കളാഴ്ച
+this-weekday 1: ഈ തിങ്കളാഴ്ച
+next-weekday 1: അടുത്ത തിങ്കളാഴ്ച
+weekday 2: ചൊവ്വാഴ്‌ച, ചൊവ്വാഴ്ച, ചൊവ്വ
+last-weekday 2: കഴിഞ്ഞ ചൊവ്വാഴ്ച
+this-weekday 2: ഈ ചൊവ്വാഴ്ച
+next-weekday 2: അടുത്ത ചൊവ്വാഴ്ച
+weekday 3: ബുധനാഴ്‌ച, ബുധൻ, ബുധനാഴ്ച
+last-weekday 3: കഴിഞ്ഞ ബുധനാഴ്ച
+this-weekday 3: ഈ ബുധനാഴ്ച
+next-weekday 3: അടുത്ത ബുധനാഴ്ച
+weekday 4: വ്യാഴാഴ്‌ച, വ്യാഴം, വ്യാഴാഴ്ച
+last-weekday 4: കഴിഞ്ഞ വ്യാഴാഴ്ച
+this-weekday 4: ഈ വ്യാഴാഴ്ച
+next-weekday 4: അടുത്ത വ്യാഴാഴ്ച
+weekday 5: വെള്ളിയാഴ്‌ച, വെള്ളി, വെള്ളിയാഴ്ച
+last-weekday 5: കഴിഞ്ഞ വെള്ളിയാഴ്ച
+this-weekday 5: ഈ വെള്ളിയാഴ്ച
+next-weekday 5: അടുത്ത വെള്ളിയാഴ്ച
+weekday 6: ശനിയാഴ്‌ച, ശനി, ശനിയാഴ്ച
+last-weekday 6: കഴിഞ്ഞ ശനിയാഴ്ച
+this-weekday 6: ഈ ശനിയാഴ്ച
+next-weekday 6: അടുത്ത ശനിയാഴ്ച
+weekday 7: ഞായറാഴ്‌ച, ഞായർ, ഞായറാഴ്ച
+last-weekday 7: കഴിഞ്ഞ ഞായറാഴ്ച
+this-weekday 7: ഈ ഞായറാഴ്ച
+next-weekday 7: അടുത്ത ഞായറാഴ്ച
+from-today 0: ഇന്ന്
+from-today 1: നാളെ
+from-today 2: മറ്റന്നാൾ
+from-today -1: ഇന്നലെ
+from-today -2: മിനിഞ്ഞാന്ന്
+before-noon: AM
+after-noon: PM
+date: {year} {month} {day}
+time: {time} {half}
+ahead year: {0} വർഷത്തിൽ
+ahead day: {0} ദിവസത്തിൽ
+ahead hour: {0} മണിക്കൂറിൽ
+ahead minute: {0} മിനിറ്റിൽ
+ahead second: {0} സെക്കൻഡിൽ
+passed year: {0} വർഷം മുമ്പ്
+passed day: {0} ദിവസം മുമ്പ്
+passed hour: {0} മണിക്കൂർ മുമ്പ്
+passed minute: {0} മിനിറ്റ് മുമ്പ്
+passed second: {0} സെക്കൻഡ് മുമ്പ്
+number 0: പൂജ്യം
+number 1: ഒന്ന്, ഒരു
+number 2: രണ്ട്
+number 3: മൂന്ന്
+number 4: നാല്
+number 5: അഞ്ച്
+number 6: ആറ്
+number 7: ഏഴ്
+number 8: എട്ട്
+number 9: ഒൻപത്
+number 10: പത്ത്
+number 11: പതിനൊന്ന്
+number 12: പന്ത്രണ്ട്
+number 13: പതിമൂന്ന്
+number 14: പതിനാല്
+number 15: പതിനഞ്ച്
+number 16: പതിനാറ്
+number 17: പതിനേഴ്
+number 18: പതിനെട്ട്
+number 19: പത്തൊൻപത്
+number 20: ഇരുപത്
+number 21: ഇരുപത്തിയൊന്ന്
+number 22: ഇരുപത്തിരണ്ട്
+number 23: ഇരുപത്തിമൂന്ന്
+number 24: ഇരുപത്തിനാല്
+number 25: ഇരുപത്തിയഞ്ച്
+number 26: ഇരുപത്തിയാറ്
+number 27: ഇരുപത്തിയേഴ്
+number 28: ഇരുപത്തിയെട്ട്
+number 29: ഇരുപത്തിയൊൻപത്
+number 30: മുപ്പത്
+number 31: മുപ്പത്തിയൊന്ന്
+number 32: മുപ്പത്തിരണ്ട്
+number 33: മുപ്പത്തിമൂന്ന്
+number 34: മുപ്പത്തിനാല്
+number 35: മുപ്പത്തിയഞ്ച്
+number 36: മുപ്പത്തിയാറ്
+number 37: മുപ്പത്തിയേഴ്
+number 38: മുപ്പത്തിയെട്ട്
+number 39: മുപ്പത്തിയൊൻപത്
+number 40: നാൽപ്പത്
+number 41: നാൽപ്പത്തിയൊന്ന്
+number 42: നാൽപ്പത്തിരണ്ട്
+number 43: നാൽപ്പത്തിമൂന്ന്
+number 44: നാൽപ്പത്തിനാല്
+number 45: നാൽപ്പത്തിയഞ്ച്
+number 46: നാൽപ്പത്തിയാറ്
+number 47: നാൽപ്പത്തിയേഴ്
+number 48: നാൽപ്പത്തിയെട്ട്
+number 49: നാൽപ്പത്തിയൊൻപത്
+number 50: അൻപത്
+number 51: അൻപത്തിയൊന്ന്
+number 52: അൻപത്തിരണ്ട്
+number 53: അൻപത്തിമൂന്ന്
+number 54: അൻപത്തിനാല്
+number 55: അൻപത്തിയഞ്ച്
+number 56: അൻപത്തിയാറ്
+number 57: അൻപത്തിയേഴ്
+number 58: അൻപത്തിയെട്ട്
+number 59: അൻപത്തിയൊൻപത്
+number 60: അറുപത്
+number 61: അറുപത്തിയൊന്ന്
+number 62: അറുപത്തിരണ്ട്
+number 63: അറുപത്തിമൂന്ന്
+number 64: അറുപത്തിനാല്
+number 65: അറുപത്തിയഞ്ച്
+number 66: അറുപത്തിയാറ്
+number 67: അറുപത്തിയേഴ്
+number 68: അറുപത്തിയെട്ട്
+number 69: അറുപത്തിയൊൻപത്
+number 70: എഴുപത്
+number 71: എഴുപത്തിയൊന്ന്
+number 72: എഴുപത്തിരണ്ട്
+number 73: എഴുപത്തിമൂന്ന്
+number 74: എഴുപത്തിനാല്
+number 75: എഴുപത്തിയഞ്ച്
+number 76: എഴുപത്തിയാറ്
+number 77: എഴുപത്തിയേഴ്
+number 78: എഴുപത്തിയെട്ട്
+number 79: എഴുപത്തിയൊൻപത്
+number 80: എൺപത്
+number 81: എൺപത്തിയൊന്ന്
+number 82: എൺപത്തിരണ്ട്
+number 83: എൺപത്തിമൂന്ന്
+number 84: എൺപത്തിനാല്
+number 85: എൺപത്തിയഞ്ച്
+number 86: എൺപത്തിയാറ്
+number 87: എൺപത്തിയേഴ്
+number 88: എൺപത്തിയെട്ട്
+number 89: എൺപത്തിയൊൻപത്
+number 90: തൊണ്ണൂറ്
+number 91: തൊണ്ണൂറ്റിയൊന്ന്
+number 92: തൊണ്ണൂറ്റിരണ്ട്
+number 93: തൊണ്ണൂറ്റിമൂന്ന്
+number 94: തൊണ്ണൂറ്റിനാല്
+number 95: തൊണ്ണൂറ്റിയഞ്ച്
+number 96: തൊണ്ണൂറ്റിയാറ്
+number 97: തൊണ്ണൂറ്റിയേഴ്
+number 98: തൊണ്ണൂറ്റിയെട്ട്
+number 99: തൊണ്ണൂറ്റിയൊൻപത്
+number 100: നൂറ്
+number 200: ഇരുനൂറ്
+number 300: മുന്നൂറ്
+number 400: നാന്നൂറ്
+number 500: അഞ്ഞൂറ്
+number 600: അറുന്നൂറ്
+number 700: എഴുന്നൂറ്
+number 800: എണ്ണൂറ്
+number 900: തൊള്ളായിരം

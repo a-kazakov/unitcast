@@ -1,0 +1,683 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Luanda|လူဝမ်ဒါ
+Ouagadougou|ဝါဂါဒူးဂူ
+Bujumbura|ဘူဂျွန်ဘူးရာ
+Porto-Novo|ပိုတို-နိုဗို
+Gaborone|ဂါဘာရွန်းနီ
+Kinshasa|ကင်ရှာစာ|ကင်ရှာဆာမြို့
+Lubumbashi|လူဘွန်းဘာရှီ
+Bangui|ဘာန်ဂီး
+Brazzaville|ဘရားဇာဗီးလ်
+Abidjan|အာဘီဂျန်
+Douala|ဒိုအူအာလာ
+Djibouti|ဂျီဘူတီ
+Algiers|အယ်လ်ဂျီးရီးယား|အယ်လဂျီးယားမြို့
+Cairo|ကိုင်ရို|အီဂျစ်
+Laayoune|Laayoune|အယ်လ်အာယွန်း
+Addis Ababa|အားဒစ် အဘာဘာ
+Libreville|လီဗရာဗီးလ်
+Accra|အက်ကရာ|အက်ခရာမြို့
+Banjul|ဘန်ဂျုးလ်
+Conakry|ကိုနာကရီး
+Malabo|မာလာဘို
+Bissau, Guinea-Bissau|ဘီစာအို
+Nairobi|နိုင်ရိုဘီ|နိုင်ရိုဘီမြို့|ကင်ညာ
+Monrovia|မွန်ရိုးဗီးယား
+Maseru|မာဆူရူး
+Tripoli, Libya|ထရီပိုလီ
+Casablanca|ကာဆာဘလန်ကာ|ကာဆာဘလန်ကာမြို့
+Bamako|ဘာမာကို
+Nouakchott|နိုအာ့ခ်ရှော့တ်
+Blantyre|ဘလန်တိုင်းရဲလ်
+Maputo|မာပူးတို
+Windhoek|ဗင်းဟူးခ်
+Niamey|ညာမဲယ်
+Lagos, Nigeria|လာဂိုစ်|လေးဂို့စ်မြို့
+Kigali|ကီဂါးလီ
+Khartoum|ခါတိုအန်
+Freetown|ဖရီးတောင်းန်
+Dakar|ဒကျကား
+Mogadishu|မော်ဂါဒီးသျုး
+Juba|ဂျုဘာ
+São Tomé|ဆောင်တူမေး
+Mbabane|ဘားဘာန်း
+N'Djamena|အင်ဂျာမီနာ
+Lomé|လိုမီ
+Tunis|တူနီစ်
+Dar es Salaam|ဒါရက်စ်ဆာလမ်|ဒါအက်စ် ဆယ်လန်းမြို့
+Kampala|ကမ်ပါလာ
+Johannesburg|ဂျိုဟန်းနက်စဘတ်|ဂျိုဟန္နက်စဗတ်မြို့|တောင်အာဖရိက
+Lusaka|လူစာကာ
+Harare|ဟာရားရဲယ်
+Antigua|အန်တီဂွါ
+Anguilla|အန်ဂီလာ
+San Juan, Puerto Rico|ဆန် ဂွမ်
+Ushuaia|ဥဆွာအီအာ
+La Rioja|လာ ရီယိုဟာ
+San Luis, Argentina|ဆန် လူဝီစ်
+Salta|ဆာလ်တာ
+San Miguel de Tucumán|San Miguel de Tucumán|တူကူမန်
+Mendoza|မန်ဒိုဇာ
+Catamarca|ကာတာမာရကာ
+Córdoba, Argentina|ကိုဒိုဘာ
+Buenos Aires|ဗျူနိုအေးရိစ်|ဗျူနိုအေးရိစ်မြို့|အာဂျင်တီးနား
+Aruba|အာရူးဗာ|အာရူးဗား
+Barbados|ဘာဘေးဒိုးစ်
+Saint Barthelemy|စိန့်ဘာသယ်လမီ|စိန့်ဘာသယ်လ်မီ
+La Paz, Bolivia|လာပါဇ်
+Kralendijk|ခရာလဲန်းဒစ်ချ်
+Rio Branco|ရီယို ဘရန်ကို
+Porto Velho|ပို့တ်တို ဗဲလီယို
+Boa Vista|ဘိုအာဗီစ်တာ
+Manaus|မာနောက်စ်
+Cuiabá|ကွီရာဘာ
+Santarém, Brazil|ဆန်တာရမ်
+Campo Grande, Mato Grosso do Sul|ကိမ်ပို ဂရန်ဒီ
+Belém|ဘီလင်မ်
+Araguaína|အာရာဂွါအီနာ
+Sao Paulo|ဆော်ပိုလို|ဆောပိုလိုမြို့
+Bahia|ဘာဟီအာ
+Fortaleza|ဖို့တ်တာလီဇာ
+Maceió|မာဆဲသွာ
+Recife|ဟေစီဖီလ်
+Nassau|နာ့ဆော်
+Belize|ဘလိဇ်
+Whitehorse|ဝိုက်(တ်)ဟိုစ်
+Vancouver, British Columbia|ဗန်ကူးဗား|ဗန်ကူးဗားမြို့
+Edmonton|အက်ဒ်မွန်တန်
+Regina|ရယ်ဂျီနာ
+Winnipeg|ဝီနီဗက်ဂ်|ဝင်နီပက်မြို့
+Toronto|တိုရန်တို|တိုရွန်တိုမြို့
+Iqaluit|အီကာလူအီတ်
+Halifax, Nova Scotia|ဟလီဖက်စ်
+St. John's, Canada|စိန့်ဂျွန်း
+Punta Arenas|ပွန်တာ အရီနာစ်
+Santiago|ဆန်တီအာဂို|ချီလီ
+Bogota|ဘိုဂိုတာ|ဘိုဂိုတာမြို့|ကိုလံဘီယာ
+Costa Rica|ကို့စတာရီကာ|ကို့စ်တာရီကာ
+Havana|ဟာဗာနာ|ဟာဗားနားမြို့
+Curacao|ကျူရေးကိုး|ကျူရေးကိုးစ်
+Dominica|ဒိုမီနီကာ
+Santo Domingo|ဆန်တို ဒိုမင်းဂို
+Guayaquil|ဂွါရာကွီးလ်
+Grenada|ဂရီနေဒါ
+Cayenne|ကေညင်န်
+Guadeloupe|ဂွါဒီလုပ်|ဂွါဒီလု
+Guatemala|ဂွါတီမာလာ
+Guyana|ဂိုင်ယာနာ
+Tegucigalpa|တီဂူစီဂလ်ပါ
+Port-au-Prince|ပို့တ်-အို-ပရင့်စ်
+Jamaica|ဂျမေကာ
+Saint Lucia|စိန့်လူစီယာ
+Marigot|မာရီဂေါ့
+Martinique|မာတီနီဂ်|မာတီနိခ်
+Montserrat|မွန့်(တ်)ဆေးရတ်|မောင့်စဲရက်
+Tijuana|တီဂွါနာ
+Hermosillo|ဟာမိုစ်စီလို
+Ciudad Juárez|စီယူဒတ်စ် ဟွာရက်စ်
+Mazatlán|မာဇတ်လန်
+Chihuahua|ချီဟူအာဟူအာ
+Monterrey|မွန်တဲရေး
+Mexico City|မက္ကဆီကို စီးတီး|မက္ကဆီကို
+Heroica Matamoros|Heroica Matamoros|မာတာမိုရိုစ်
+Mérida, Mexico|မီရီဒါ
+Cancún|ကန်ခန်|ကင်န်ကွန်မြို့
+Managua|မာနာဂွါ
+Panama|ပနားမား
+Lima|လီမာ|ပီရူး
+Puerto Rico|ပေါ်တိုရီကို
+Asunción|အာဆူစီအွန်း
+Paramaribo|ပါရာမာရီဘို
+El Salvador|အယ်လ်ဆာဗေဒို|အယ်လ်ဆာဗေးဒိုး
+Port of Spain|ပို့တ် အော့ဖ် စပိန်
+Anchorage|အန်ကာရေ့
+Juneau|ဂျုနိုအော
+Los Angeles|လော့စ်အိန်ဂျယ်လိစ်|လော့စ်အိန်ဂျယ်လိစ်မြို့
+Boise|ဗွိုက်စီ
+Phoenix|ဖီးနစ်
+Denver|ဒင်န်ဗာ
+Chicago|ချီကာကို|ရှီကာဂိုမြို့
+Indianapolis|အင်ဒီယားနား ပိုလိစ်
+Louisville|လူဝီဗီးလ်
+Detroit|ဒက်ထရွိုက်
+New York|နယူးယောက်
+Montevideo|မွန်တီဗီဒီအို|မွန်တီဗစ်ဒီအိုမြို့
+Caracas|ကာရာကာစ်|ကရာကက်စ်မြို့
+Dubai|ဒူဘိုင်း|ယူအေအီး
+Kabul|ကာဘူးလ်
+Yerevan|ရဲယ်ရေဗန်း
+Baku|ဘာကူ
+Dhaka|ဒက္ကား|ဒါကာမြို့|ဘင်္ဂလားဒေ့ရှ်
+Bahrain|ဘာရိန်း
+Bandar Seri Begawan|ဘန်ဒါဆရီဘဂါဝမ်မြို့|ဘရူနိုင်း
+Thimphu|တင်ဖူး
+Ürümqi|အူရုမ်ချီ
+Shanghai|ရှန်ဟိုင်း
+Nicosia|နီကိုရှား
+Tbilisi|တဘီးလီစီ
+Hong Kong|ဟောင်ကောင်
+Jakarta|ဂျကာတာ|ဂျကာတာမြို့|အင်ဒိုနီးရှား
+Pontianak|ပွန်တီအားနာ့ခ်
+Makassar|မခက်စ်ဆာ
+Jayapura|ဂျာရာပူရာ
+Jerusalem|ဂျေရုဆလင်|ဂျေရုဆလင်မြို့|အစ္စရေး
+Kolkata|ကာလကတ္တားမြို့|ကိုလ်ကတ္တား
+Baghdad|ဘဂ္ဂဒက်
+Tehran|တီဟီရန်
+Amman|အာမာန်း
+Tokyo|တိုကျို|ဂျပန်
+Bishkek|ဘီရှ်ခက်
+Phnom Penh|ဖနွမ်ပင်|ဖနွမ်းပင်မြို့
+Pyongyang|ပြုံယမ်း
+Seoul|ဆိုးလ်|ဆိုးလ်မြို့|တောင်ကိုရီးယား
+Kuwait|ကူဝိတ်
+Aktau|Aktau|အက်တာဥု
+Oral|အော်ရဲလ်
+Atyrau|အာတီရအူ
+Aktobe|Aktobe|အာချတူးဘီ
+Kostanay|Kostanay|ကော့စ်တနေ
+Qyzylorda|ကီဇလော်ဒါ
+Almaty|အော်မာတီ
+Vientiane|ဗီယင်ကျန်း|ဗီယင်ကျန်းမြို့
+Beirut|ဘေရွတ်|ဘေရွတ်မြို့
+Colombo, Sri Lanka|ကိုလံဘို|ကိုလံဘိုမြို့
+Yangon|ရန်ကုန်မြို့|ရန်ကုန်
+Ulaanbaatar|ဥလန်ဘာတော|မွန်ဂိုးလီးယား
+Macau|မကာအို
+Kuala Lumpur|ကွာလာလမ်ပူ|ကွာလာလမ်ပူမြို့|မလေးရှား
+Kuching|ကူချင်
+Muscat|မတ်စ်ကက်တ်
+Manila|မနီလာ|မနီလာမြို့|ဖိလစ်ပိုင်
+Karachi|ကရာချိ|ကရာချိမြို့|ပါကစ္စတန်
+Gaza|ဂါဇာ
+Hebron|ဟီဘရွန်
+Qatar|ကာတာ
+Yekaterinburg|ရယ်ခါးတီရင်ဘားခ်
+Omsk|အွမ်းစ်ခ်
+Novosibirsk|နိုဗိုစဲဘီအဲယ်စ်
+Barnaul|ဘရ်နာအူ
+Tomsk|တွန်မ်စ်ခ်
+Novokuznetsk|နိုဗိုခူဇ်နက်စ်
+Krasnoyarsk|ခရာ့စ်နိုရာစ်
+Irkutsk|အီရူခူတ်
+Chita, Russia|ချီတာ
+Yakutsk|ယူခူးတ်စ်
+Vladivostok|ဗလာဒီဗော့စတော့ခ်
+Magadan|မာဂါဒန်း
+Kamchatka|ကမ်ချတ်ကာ
+Anadyr|အန်အာဒီအာ
+Riyadh|ရီယားဒ်|ဆော်ဒီအာရေးဘီးယား
+Singapore|စင်္ကာပူ|စင်ကာပူနိုင်ငံ
+Damascus|ဒမားစကပ်|ဒမားစကပ်မြို့
+Bangkok|ဘန်ကောက်|ဘန်ကောက်မြို့|ထိုင်း
+Dushanbe|ဒူရှန်းဘဲ
+Dili|ဒစ်လီ|ဒီလီမြို့
+Ashgabat|အာရှ်ဂါဘာဒ်
+Taipei|တိုင်ပေ|ထိုင်ဝမ်
+Samarkand|ဆမ်းမာခန်းဒ်
+Tashkent|တာရှ်ကဲန့်|ဥဇဘက်ကစ္စတန်
+Ho Chi Minh City|Ho Chi Minh City|ဟိုချီမင်းစီးတီး
+Aden|အာဒင်|အေဒင်မြို့
+Bermuda|ဘာမြူဒါ
+Cabo Verde|Cabo Verde|ကိတ်ပ် ဗာဒီ|ကိတ်ဗာဒီ
+Stanley, Falkland Islands|စတန်လေ
+Reykjavik|ရေးကီဗစ်ခ်
+Azores|အေဇိုးရီးစ်
+Madeira|မဒီးရာ
+Saint Helena|စိန့်ဟယ်လယ်နာ
+Perth|ပါးသ်|ပါ့သ်မြို့
+Darwin|ဒါဝင်|ဒါဝင်မြို့
+Adelaide|အန္ဒီလိတ်ဒ်|အက်ဒလိတ်မြို့
+Melbourne|မဲလ်ဘုန်း
+Hobart|ဟိုးဘားတ်
+Sydney|ဆစ်ဒနီ|ဆစ်ဒနီမြို့
+Brisbane|ဘရစ္စဘိန်း|ဘရစ်စဘိန်းမြို့
+Andorra|အန်ဒိုရာ
+Tirana|Tirana|တီရာနီ
+Vienna|ဗီယင်နာ|ဩစတြီးယား
+Mariehamn|မရီအာ ဟားမန်
+Sarajevo|ဆာရာယေဗို
+Brussels|ဘရပ်ဆဲလ်|ဘယ်လ်ဂျီယမ်
+Sofia|ဆိုဖီအာ
+Minsk|မင်းစခ်
+Zurich|ဇူးရစ်ချ်|ဇူးရစ်ချ်မြို့|ဆွစ်ဇာလန်
+Prague|ပရက်ဂ်|ချက်ကီယား
+Berlin|ဘာလင်|ဂျာမနီ
+Copenhagen|ကိုပင်ဟေဂင်|ဒိန်းမတ်
+Tallinn|ထားလင်
+Madrid|မဒရစ်|မဒရစ်မြို့|စပိန်
+Helsinki|ဟဲလ်စင်ကီ|ဟယ်လ်ဆင်ကီမြို့|ဖင်လန်
+Paris|ပဲရစ်|ပါရီမြို့|ပြင်သစ်
+London, United Kingdom|လန်ဒန်|လန်ဒန်မြို့
+Guernsey|ဂွန်းဇီ
+Gibraltar|ဂျီဘရော်လ်တာ
+Athens, Greece|အေသင်
+Zagreb|ဇာဂ်ဂရက်ဘ်
+Budapest|ဘူဒါပက်စ်|ဗူးဒပက်မြို့|ဟန်ဂေရီ
+Dublin, Ireland|ဒတ်ဘလင်|ဒပ်ဗလင်မြို့
+Isle of Man|မန်းကျွန်း|မန်ကျွန်း
+Rome|ရောမ|အီတလီ
+Jersey|ဂျာစီ
+Vaduz|ဗာဒူးစ်
+Vilnius|ဗီးလ်နီအိုးစ်
+Luxembourg|လူဇင်ဘတ်
+Riga|ရီဂါ
+Monaco|မိုနာကို
+Chisinau|ချီရှီနားအူ
+Podgorica|ပေါ့ဂိုရီကာ
+Skopje|စကော့ပ်ရာ
+Malta|မော်လ်တာ|မောလ်တာ
+Amsterdam|အမ်စတာဒမ်|အမ်စတာဒမ်မြို့|နယ်သာလန်
+Oslo|အော်စလို|အော့စလိုမြို့|နော်ဝေ
+Warsaw|ဝါဆော|ပိုလန်
+Lisbon|လစ္စဘွန်း|ပေါ်တူဂီ
+Bucharest|ဘူခါရက်စ်|ရိုမေးနီးယား
+Belgrade|ဘဲလ်ဂရိတ်
+Kaliningrad|ခါလီနင်ဂရက်
+Moscow|မော်စကို|ရုရှား
+Volgograd|ဗိုလ်ဂိုဂရက်|စတာလင်ဂရက်မြို့
+Saratov|ဆာရာတို့ဖ်
+Astrakhan|အားစ်တရခန်း|အက်စထရာကန်မြို့
+Ulyanovsk|အူလီယာနိုစကစ်ဖ်
+Kirov, Kirov Oblast|ခီရိုဗ်
+Samara, Russia|ဆာမားရာ
+Stockholm|စတော့ဟုမ်း|စတော့ဟုမ်းမြို့|ဆွီဒင်
+Ljubljana|လူဘလီအားနား
+Bratislava|ဘရာတီးစ်လားဗာ
+San Marino|ဆန်မရီးနို|ဆန်မာရီနို
+Istanbul|အစ္စတန်ဘူလ်
+Kyiv|ကီးယက်မြို့|ခီးအက်ဖ်|ယူကရိန်း
+Simferopol|စင်ဖာရိုးဖို
+Vatican|ဗာတီကန်
+Antananarivo|အန်တာနာနာရီးဘို
+Mauritius|မောရစ်ရှ
+Maldives|မော်လဒိုက်|မော်လ်ဒိုက်
+Reunion|ရီယူနီယန်
+Mayotte|မာယိုတဲ|မေယော့
+Honolulu|ဟိုနိုလူလူ|ဟိုနိုလူလူမြို့
+Pago Pago|ပါဂိုပါဂို
+Rarotonga|ရာရိုတွန်းဂါ
+Galapagos|ဂါလာပါကပ်စ်
+Fiji|ဖီဂျီ
+Guam|ဂူအမ်
+Tarawa|တာရာဝါ
+Majuro|မာဂျူးရို
+Saipan|ဆိုင်ပန်
+Noumea|နူမယ်အာ
+Norfolk, Virginia|နော်ဖော့ခ်
+Nauru|နာဥူရူ|နော်ရူး
+Niue|နီဦးအေ|နီဥူအေ
+Auckland|အော့ကလန်|အော့ကလန်မြို့
+Tahiti|တဟီတီ
+Port Moresby|ဖို့တ် မိုရက်စ်ဘီ|ပါပူအာ နယူးဂီနီ
+Pitcairn|ပါတ်ကယ်ရင်|ပစ်တ်ကိန်းကျွန်းစု
+Palau|ပလာအို
+Funafuti|ဖူနာဖူတီ
+Apia|အားပီအား
+Afghanistan|အာဖဂန်နစ္စတန်
+Albania|အယ်လ်ဘေးနီးယား
+Armenia|အာမေးနီးယား
+Angola|အန်ဂိုလာ
+American Samoa|အမေရိကန် ဆမိုးအား
+Canberra|Canberra|ဩစတြေးလျ
+Aland Islands|အာလန်ကျွန်း
+Azerbaijan|အဇာဘိုင်ဂျန်
+Burkina Faso|ဘာကီးနား ဖားဆို
+Bulgaria|ဘူလ်ဂေးရီးယား
+Burundi|ဘူရွန်ဒီ
+Benin|ဘီနင်
+Bolivia|ဘိုလီးဗီးယား
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |ကာရစ်ဘီယံ နယ်သာလန်
+Brasilia|ဘရာစေးလေးယားမြို့|ဘရာဇီး
+Bahamas|ဘဟားမား
+Bhutan|ဘူတန်
+Botswana|ဘော့ဆွာနာ
+Belarus|ဘီလာရုစ်
+Ottawa|အော့တဝမြို့|ကနေဒါ
+Central African Republic|ဗဟို အာဖရိက ပြည်ထောင်စု
+Ivory Coast|Ivory Coast|ကို့တ် ဒီဗွာ
+Cook Islands|ကွတ် ကျွန်းစု
+Cameroon|ကင်မရွန်း
+Beijing|ပေကျင်းမြို့|တရုတ်
+Cuba|ကျူးဘား
+Christmas Island|ခရစ်စမတ် ကျွန်း
+Cyprus|ဆိုက်ပရပ်စ်
+Dominican Republic|ဒိုမီနီကန်
+Algeria|အယ်လ်ဂျီးရီးယား
+Quito|Quito|အီကွေဒေါ
+Estonia|အက်စတိုးနီးယား
+Western Sahara|အနောက် ဆာဟာရ
+Eritrea|အီရီထရီးယား
+Ethiopia|အီသီယိုးပီးယား
+Falkland Islands|ဖော့ကလန် ကျွန်းစု
+Palikir|Palikir|မိုင်ခရိုနီရှား
+Faroe Islands|ဖာရိုး ကျွန်းစုများ
+Gabon|ဂါဘွန်
+London|London|ယူနိုက်တက်ကင်းဒမ်း|ယူကေ
+Tbilisi, Georgia|တဘီးလီစီ|ဂျော်ဂျီယာ
+French Guiana|ပြင်သစ် ဂီယာနာ
+Ghana|ဂါနာ
+Greenland|ဂရင်းလန်း
+Gambia|ဂမ်ဘီရာ
+Guinea|ဂီနီ
+Equatorial Guinea|အီကွေတာ ဂီနီ
+Athens|Athens|ဂရိ
+Guinea-Bissau|ဂီနီ-ဘီစော
+Honduras|ဟွန်ဒူးရပ်စ်
+Croatia|ခရိုအေးရှား
+Haiti|ဟေတီ
+Canary Islands|ကနေရီ ကျွန်းစု
+Dublin|Dublin|အိုင်ယာလန်
+India|အိန္ဒိယ|မွမ်ဘိုင်းမြို့
+Iraq|အီရတ်
+Iran|အီရန်
+Iceland|အိုက်စလန်
+Jordan|ဂျော်ဒန်
+Kyrgyzstan|ကာဂျစ္စတန်
+Cambodia|ကမ္ဘောဒီးယား
+Kiribati|ခီရီဘာတီ
+Comoros|ကိုမိုရိုစ်
+North Korea|မြောက်ကိုရီးယား
+Cayman Islands|ကေမန် ကျွန်းစု
+Kazakhstan|ကာဇက်စတန်
+Laos|လာအို
+Lebanon|လက်ဘနွန်
+Liechtenstein|လစ်တန်စတိန်း
+Sri Lanka|သီရိလင်္ကာ
+Liberia|လိုက်ဘေးရီးယား
+Lesotho|လီဆိုသို
+Lithuania|လစ်သူဝေးနီးယား
+Latvia|လတ်ဗီးယား
+Libya|လစ်ဗျား
+Morocco|မော်ရိုကို
+Moldova|မောလ်ဒိုဗာ
+Montenegro|မွန်တီနိဂရိုး
+Saint Martin|စိန့်မာတင်
+Madagascar|မဒါဂတ်စကား
+Marshall Islands|မာရှယ် ကျွန်းစု
+North Macedonia|မြောက် မက်ဆီဒိုးနီးယား
+Mali|မာလီ
+Nay Pyi Taw|Naypyidaw|မြန်မာ
+Macao|မကာအို
+Northern Mariana Islands|မြောက်ပိုင်းမာရီအာနာကျွန်းစု
+Mauritania|မော်ရီတေးနီးယား
+Malawi|မာလာဝီ
+Mozambique|မိုဇမ်ဘစ်
+Namibia|နမီးဘီးယား
+New Caledonia|နယူး ကယ်လီဒိုနီးယား
+Niger|နိုင်ဂျာ
+Norfolk Island|နောဖုတ်ကျွန်း
+Lagos|Lagos|နိုင်ဂျီးရီးယား
+Nicaragua|နီကာရာဂွါ
+Kathmandu|Kathmandu|နီပေါ
+Wellington|Wellington|နယူးဇီလန်
+Oman|အိုမန်
+French Polynesia|ပြင်သစ် ပေါ်လီနီးရှား
+Palestinian Territory|Palestinian Territory|ပါလက်စတိုင်း ပိုင်နက်|ပါလက်စတိုင်း
+Paraguay|ပါရာဂွေး
+Serbia|ဆားဘီးယား
+Rwanda|ရဝန်ဒါ
+Solomon Islands|ဆော်လမွန်ကျွန်းစု
+Seychelles|ဆေးရှဲ
+Sudan|ဆူဒန်
+Slovenia|ဆလိုဗေးနီးယား
+Slovakia|ဆလိုဗက်ကီးယား
+Sierra Leone|ဆီယာရာ လီယွန်း
+Senegal|ဆီနီဂေါ
+Somalia|ဆိုမာလီယာ
+Suriname|ဆူရာနမ်
+South Sudan|တောင် ဆူဒန်
+Sint Maarten|စင့်မာတင်
+Syria|ဆီးရီးယား
+Eswatini|ဆွာဇီလန်
+Chad|ချဒ်
+Togo|တိုဂို
+Tajikistan|တာဂျီကစ္စတန်
+Timor Leste|အရှေ့တီမော
+Turkmenistan|တာ့ခ်မင်နစ္စတန်
+Tunisia|တူနီးရှား
+Tonga|တွန်ဂါ
+Turkey|Turkey|တူရကီ
+Tuvalu|တူဗားလူ
+Tanzania|တန်ဇန်းနီးယား
+Uganda|ယူဂန်းဒါး
+Washington D.C.|Washington D.C.|အမေရိကန် ပြည်ထောင်စု|ယူအက်စ်
+Uruguay|ဥရုဂွေး
+Vatican City|ဗာတီကန်စီးတီး
+Venezuela|ဗင်နီဇွဲလား
+British Virgin Islands|ဗြိတိသျှ ဗာဂျင်း ကျွန်းစု
+U.S. Virgin Islands|ယူအက်စ် ဗာဂျင်း ကျွန်းစု
+Ho Chi Minh|Ho Chi Minh|ဗီယက်နမ်
+Vanuatu|ဗနွားတူ
+Samoa|ဆမိုးအား
+Kosovo|ကိုဆိုဗို
+Yemen|ယီမင်
+Zambia|ဇမ်ဘီယာ
+Zimbabwe|ဇင်ဘာဘွေ
+Chengdu|ချင်းဒူမြို့
+Guangzhou|ကွမ်ကျိုးမြို့
+Tianjin|ထျန်းကျင်းမြို့
+Wuhan|ဝူဟန့်မြို့
+Harbin|ဟာရ်ပင်းမြို့
+Nanjing|နန်ကျင်းမြို့
+Bengaluru|ဘန်ဂလိုမြို့
+Jinan|ကျီနန်မြို့
+Hanoi|ဟနွိုင်းမြို့
+Qingdao|ချင်းတောင်မြို့
+Rio de Janeiro|ရီယို ဒီ ဂျီးနေးရိုးမြို့
+Zhengzhou|ကျင့်ကျိုးမြို့
+Ahmedabad|အမယ်ဒါဘတ်မြို့
+Kunming|ကူမင်းမြို့
+Changchun|ချောင်ချွန်းမြို့
+Alexandria|အလက်ဇန္ဒရီးယားမြို့
+Cape Town|ကိပ်တောင်းမြို့
+Chennai|ချန်နိုင်းမြို့
+Guiyang|ကွေ့ယန်မြို့
+Fuzhou|ဖူကျိုးမြို့
+Chittagong|စစ်တကောင်းမြို့
+Durban|ဒါဘန်မြို့
+Changsha|ချန်ဆားမြို့
+Haikou|ဟိုင်းခိုမြို့
+Abuja|အဘူဂျာမြို့
+Bandung|ဘန်ဒေါင်းမြို့
+Nanchang|နန်ချောင့်မြို့
+Houston|ဟူစတန်မြို့
+Coimbatore|ကိုအင်ဘတောမြို့
+Abu Dhabi|Abu Dhabi|အဘူဒါဘီမြို့
+Barcelona, Spain|ဘာစီလိုနာမြို့
+Philadelphia|ဖီလာဒဲလ်ဖီးယားမြို့
+Munich|မြူးနစ်ချ်မြို့
+Kyoto|ကျိုတိုမြို့
+Kharkiv|ခါရ်ကီဗ်
+Dallas|ဒါးလတ်စ်မြို့
+Calgary|ကယ်လ်ဂရီမြို့
+Mandalay|မန္တလေးမြို့
+Lviv|လွှမ်းယွန်း
+Dnipro|ဒနီပရို
+Odesa|အိုဒက်ဆာမြို့
+Donetsk, Ukraine|ဒိုနက်စ်
+Marseille|မာဆေးမြို့
+Rotterdam|ရော်တာဒမ်မြို့
+Johor Bahru|ဂျဟိုးဘာရူးမြို့
+San Francisco|ဆန်ဖရန်စစ္စကိုမြို့
+Krakow|ကရားကော့မြို့
+Ipoh|အီပိုးမြို့
+Shah Alam|ရှားအလမ်မြို့
+Hlaingthaya|လှိုင်သာယာ မြို့နယ်
+Boston|ဘော့စတွန်မြို့
+Las Vegas|လပ်ဗီးဂပ်စ်မြို့
+Glasgow|ဂလပ်စဂိုးမြို့
+Düsseldorf|ဒပ်ဆဲလ်ဒေါ့ဖ်မြို့
+Baltimore|ဘော်လ်တီမိုးမြို့
+Sevastopol|ဆီပတ်စတိုပိုမြို့
+Bremen|ဘရီမန်မြို့
+Antwerp|အန့်တွပ်မြို့
+Lyon|လီယွန်းမြို့
+Edinburgh|အက်ဒင်ဗာရာမြို့
+Atlanta|အတ္တလန္တာမြို့
+Leipzig|လိုက်ပဆစ်မြို့
+Miami|မိုင်ယာမီမြို့
+Mawlamyine|မော်လမြိုင်
+Christchurch|ခရစ်ချပ်ချ်မြို့
+Luhansk|လူဂန်စ်က်
+Wellington, New Zealand|ဝယ်လင်တန်မြို့
+Utrecht|ယူးထရက်မြို့
+Cardiff|ကားဒစ်မြို့
+Kalemyo|Kalaymyo
+Belfast|ဗဲလဖတ်မြို့
+Doha|ဒိုဟာမြို့
+Chernihiv|ချာနီဟီယက်ဗ်
+Valparaíso, Chile|ဗလၲပရမိစော
+Poltava|ပိုလ်တာဗာ
+Cherkasy|ချာကာစီ
+Southampton|ဆောက်သမ္ပတန်မြို့
+Gent|Gent|ဂင့်မြို့
+Sumy|ဆူမီ
+Bago|ပဲခူးမြို့
+Amarapura|အမရပူရမြို့
+Pathein|ပုသိမ်မြို့
+Kremenchuk|ကရမ်မာချူ
+Turku|တားကူးမြို့
+Aberdeen, United Kingdom|အဘာဒင်းမြို့
+Liège|လိဂျမြို့
+Edirne|အီဒါးနီမြို့
+Myeik|မြိတ်မြို့
+Oxford, United Kingdom|အောက်စဖို့မြို့
+George Town, Malaysia|ပီနန်မြို့
+Cairns|ကိန်းမြို့
+Cambridge, United Kingdom|ကိန်းဘရစ်ချ်မြို့
+Myingyan|မြင်းခြံမြို့
+Hinthada|ဟင်္သာတမြို့
+Lashio|လားရှိုးမြို့
+Orléans, France|အော်လီယန်းမြို့
+Udine|အူဒီနေး
+Pacific|လော့စ်အိန်ဂျယ်လိစ်
+Mountain|ဒင်န်ဗာ
+US Central|ချီကာကို
+Eastern|နယူးယောက်
+Asmera|အားစ်မားရာ
+Ceuta|ဆီရူးတာ
+Rio Gallegos|ရီယို ဂါလီဂိုစ်
+Jujuy|ဂျုဂျေ
+Eirunepe|အီရူနီပီ
+Noronha|နိုရိုညာ
+Dawson|ဒေါ်ဆန်
+Inuvik|အီနုဗီခ်
+Fort Nelson|ဖို့တ် နယ်လ်ဆင်
+Dawson Creek|ဒေါ်ဆန် ခရိခ်
+Creston|ကရစ်စတွန်
+Swift Current|စွတ်ဖ်တ် ကားရင့်
+Cambridge Bay|ကိန်းဘရစ်ချ် ဘေး
+Resolute|ရီဆိုလုပ်(တ်)
+Rankin Inlet|ရန်ကင် အင်းလက်
+Coral Harbour|အာတီကိုကန်
+Moncton|မွန်ခ်တွန်
+Goose Bay|ဂူးစ်ဘေး
+Glace Bay|ဂလဲစ်ဘေး
+Blanc-Sablon|ဘလွန်ခ်-စာဘလွန်
+Coyhaique|ကွိုင်းဟိုင်ခ်
+Thule|သုလီ
+Godthab|နုခ်
+Scoresbysund|အစ်တာကာ တိုးမိရက်တ်
+Danmarkshavn|ဒန်မတ်ရှ်ဗာန်
+St Kitts|စိန့်ကိစ်
+Cayman|ကေမန်
+Bahia Banderas|ဘာဟီအာ ဘန်ဒရက်စ်
+Ojinaga|အိုခီနဂါ
+Miquelon|မီကွီလွန်
+Lower Princes|လိုအာပရင့်စ် ကွာတာ
+Grand Turk|ဂရန်ဒ် တခ်
+Adak|အာဒတ်
+Nome|နိုမီ
+Yakutat|ရာကုတတ်
+Sitka|စစ်ကာ
+Metlakatla|မက်တ်လာကက်လာ
+Beulah|ဗြူလာ၊ မြောက်ဒါကိုတာ
+New Salem|နယူးဆေးလမ်၊ မြောက်ဒါကိုတာ
+Center|စင်တာ၊ မြောက်ဒါကိုတာ
+Menominee|မီနိုမီနီး
+Vincennes|ဗင်ဆင့်စ်၊ အင်ဒီယားနား
+Petersburg|ပီတာစ်ဘတ်ခ်၊ အင်ဒီယားနား
+Tell City|တဲလ်စီးတီး၊ အင်ဒီယားနား
+Knox|နောက်ခ်စ်၊ အင်ဒီယားနား
+Winamac|ဝီနာမက်ခ်၊ အင်ဒီယားနား
+Marengo|မာရန်ဂို၊ အင်ဒီယားနား
+Vevay|ဗီဗဲ၊ အင်ဒီယားနား
+Monticello|မွန်တီချယ်လို၊ ကင်တပ်ကီ
+St Vincent|စိန့်ဗင်းဆင့်
+Tortola|တောတိုလာ
+St Thomas|စိန့်သောမတ်စ်
+Famagusta|ဖာမာဂူစတာ
+Hovd|ဟိုးဗျ
+Katmandu|ခတ္တမန်ဒူ
+Khandyga|ခန်ဒိုင်ဂါ
+Sakhalin|ဆာခါလင်
+Ust-Nera|အူးစ် နီရား
+Srednekolymsk|ဆရစ်နစ်ကာလင်မ်စ်
+Canary|ကနေရီ
+Faeroe|ဖါရို
+South Georgia|တောင်ဂျော်ဂျီယာ
+Eucla|ယူးခလာ
+Broken Hill|ဘရိုကင်ဟီးလ်
+Lindeman|လင်းဒီမန်း
+Lord Howe|လော့ဒ် ဟောင်
+Busingen|ဘူရှင်ဂျင်
+Cocos|ကိုကိုးစ်|ကိုကိုးကျွန်း
+Christmas|ခရစ်စမတ်
+Chagos|ချာဂိုစ်
+Comoro|ကိုမိုရို
+Mahe|မာဟီ
+Kerguelen|ခါဂါလန်
+Easter|အီစတာ
+Truk|ချုခ်
+Ponape|ဖိုနာဖဲအ်
+Kosrae|ခိုစ်ရိုင်
+Enderbury|ကန်တွန်
+Kiritimati|ခရိဒီမတီ
+Kwajalein|ခွာဂျာလိန်
+Chatham|ချားသမ်
+Marquesas|မာခေးအပ်စ်
+Gambier|ဂမ်ဘီယာ
+Bougainville|ဘူဂန်ဗီးလီးယား
+Guadalcanal|ဂွါဒါကနဲလ်
+Fakaofo|ဖာခါအိုဖို
+Tongatapu|တွန်ဂါတာပု
+Midway|မစ်ဒ်ဝေး
+Wake|ဝိတ်ခ်
+Efate|အီဖာတီ
+Wallis|ဝေါလီစ်
+Ascension Island|အဆန်းရှင်းကျွန်း
+Antigua & Barbuda|အန်တီဂွါနှင့် ဘာဘူဒါ
+Antarctica|အန္တာတိက
+Bosnia & Herzegovina|ဘော့စနီးယားနှင့် ဟာဇီဂိုဗီနား
+Bouvet Island|ဘူဗက်ကျွန်း
+Congo - Kinshasa|ကွန်ဂို
+Congo - Brazzaville|ကွန်ဂို-ဘရာဇာဗီးလ်
+Clipperton Island|ကလစ်ပါတန်ကျွန်း
+Sark|ဆာ့က်
+Diego Garcia|ဒီအဲဂိုဂါစီရာ
+Ceuta & Melilla|ဆယ်ဥတာနှင့်မယ်လီလ်လာ
+European Union|ဥရောပသမဂ္ဂ
+Eurozone|ဥရောပဒေသ
+South Georgia & South Sandwich Islands|တောင် ဂျော်ဂျီယာနှင့် တောင် ဆင်းဒဝစ်ဂျ် ကျွန်းစုများ
+Hong Kong SAR China|ဟောင်ကောင် (တရုတ်ပြည်)
+Heard Island & McDonald Islands|ဟတ်ကျွန်းနှင့်မက်ဒေါနယ်ကျွန်းစု
+British Indian Ocean Territory|ဗြိတိသျှပိုင် အိန္ဒိယသမုဒ္ဒရာကျွန်းများ
+St. Kitts & Nevis|စိန့်ကစ်နှင့်နီဗီစ်
+Macao SAR China|မကာအို (တရုတ်ပြည်)
+St. Pierre & Miquelon|စိန့်ပီအဲရ်နှင့် မီကွီလွန်
+Outlying Oceania|သမုဒ္ဒရာ အပြင်ဘက်ရှိ ကျွန်းနိုင်ငံများ
+Svalbard & Jan Mayen|စဗိုလ်ဘတ်နှင့်ဂျန်မေရန်
+São Tomé & Príncipe|ဆောင်တူမေးနှင့် ပရင်စီပီ
+Tristan da Cunha|ထရစ္စတန် ဒါ ကွန်ဟာ
+Turks & Caicos Islands|တခ်စ်နှင့်ကာအီကိုစ်ကျွန်းစု
+French Southern and Antarctic Lands|ပြင်သစ် တောင်ပိုင်း ပိုင်နက်များ
+Tokelau|တိုကလောင်
+Trinidad & Tobago|ထရီနီဒတ်နှင့် တိုဘက်ဂို
+U.S. Outlying Islands|ယူနိုက်တက်စတိတ် ကျွန်းနိုင်ငံများ
+United Nations|ကုလသမဂ္ဂ
+St. Vincent & Grenadines|စိန့်ဗင်းဆင့်နှင့် ဂရိနေဒိုင်
+Wallis & Futuna|ဝေါလစ်နှင့် ဖူကျူးနား
+Pseudo-Accents|နိုင်ငံခြားသံ
+Pseudo-Bidi|စာပြောင်းပြန်
+Unknown Region|မသိ (သို့) မရှိသော ဒေသ

@@ -108,7 +108,8 @@ public object AtRule : ContextRule {
         return if (day == null || time == null) {
             null
         } else {
-            val moment = Moment(day.date.atTime(time.time), time.zone ?: context.here, day.span.union(time.span))
+            val span = day.span.union(time.span)
+            val moment = Moment(day.date.atTime(time.time), time.zone ?: context.here, span, time.isShifted)
             Outcome.Accepted(Operand(moment, ValueType.Moment, chain = listOf(left, right)))
         }
     }

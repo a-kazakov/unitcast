@@ -3,6 +3,7 @@ silent: we, rabatu, zniżki, zniżka, rabat, ile to jest, ile to, ile jest, ile 
 # --- words of rules
 per: na, za, w, od
 per-after: -
+how-many: ile, ile to jest, ile to, ile jest, ile wynosi
 for: przez, za, na, w ciągu
 for-after: -
 over: na
@@ -24,6 +25,7 @@ article: -
 each: każdy, każda, każde, każdą
 percent: procent, procenta, procentów, procentach, proc., proc
 percent-before: -
+percent-of: -
 of-reversed: -
 more-than: więcej niż, więcej od
 less-than: mniej niż, mniej od
@@ -31,6 +33,7 @@ modulo: modulo
 after: po
 before: przed, do
 from: od, z, ze
+from-after: -
 ago: temu
 ago-before: -
 ahead-before: za
@@ -38,6 +41,7 @@ ahead-after: później
 between: między, pomiędzy
 and: i, a, oraz
 until: do
+until-after: -
 base: podstawa, o podstawie, przy podstawie, w systemie
 radix 16: szesnastkowo, szesnastkowy, szesnastkowym, szesnastkowego, heksadecymalnie
 radix 2: dwójkowo, dwójkowy, dwójkowym, dwójkowego, binarnie, binarny, binarnym

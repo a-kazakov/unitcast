@@ -30,8 +30,8 @@ import net.akazakov.unitcast.parser.core.tree.isBelowOne
 import java.math.BigDecimal
 
 /**
- * Percentages, roles `percent`, `percent-before`, `of`, `of-after`, `of-reversed`, `off`, `percent-off`, `off-after`,
- * `off-before` and `on`.
+ * Percentages, roles `percent`, `percent-before`, `percent-of`, `of`, `of-after`, `of-reversed`, `off`,
+ * `percent-off`, `off-after`, `off-before` and `on`.
  *
  * | Text | Result |
  * |---|---|
@@ -39,6 +39,7 @@ import java.math.BigDecimal
  * | a conversion to `%` | a percentage; only for values without a dimension |
  * | `p % of x`, `n of x` | p % × x, n × x; nothing else can stand before `of` |
  * | `p % x of-after` | p % × x |
+ * | `x p percent-of` | p % × x |
  * | `x of-reversed p %` | p % × x; nothing else can stand after `of-reversed` |
  * | `x of-reversed -p %` | x − p % × x |
  * | `p % off x` | x − p % × x |
@@ -59,6 +60,7 @@ public object PercentRule : ContextRule {
     private val ofReversed = WordRole("of-reversed")
     private val of = WordRole("of")
     private val ofAfter = WordRole("of-after")
+    private val percentOf = WordRole("percent-of")
     private val off = WordRole("off")
     private val percentOff = WordRole("percent-off")
     private val offAfter = WordRole("off-after")
@@ -90,6 +92,10 @@ public object PercentRule : ContextRule {
             },
             InfixPart(Trigger.Postposed(ofAfter), Level.Phrase, right = Level.Neighbour) { context, left, right ->
                 if (left.type.isPlain) partOf(context, left, right) else null
+            },
+            InfixPart(Trigger.Postposed(percentOf), Level.Phrase, right = Level.Neighbour) { context, left, part ->
+                val percentage = Operand(Percent(part.node, part.node.span), ValueType.Percent)
+                if (part.node is NumberLiteral) partOf(context, percentage, left) else null
             },
             phrase(off) { context, left, right -> takeOff(context, left, right) },
             phrase(percentOff) { context, left, right ->

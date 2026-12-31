@@ -31,15 +31,16 @@ internal class WordSplitter(private val lexicon: Lexicon) {
             val pieces = if (known[index] || token !is Token.Word) {
                 null
             } else {
-                piecesOf(token, hasPrevious = index > 0, tokens[index + 1], tokens[index + 2])
+                piecesOf(token, hasPrevious = index > 0, (index + 1..index + MAX_FOLLOWING).map(tokens::get))
             }
             pieces ?: listOf(token)
         }
         return TokenList(all + tokens[tokens.size], tokens.invalidNumber)
     }
 
-    /** The pieces of the [word] with the tokens [next] and [second] after it. */
-    private fun piecesOf(word: Token.Word, hasPrevious: Boolean, next: Token, second: Token): List<Token>? {
+    /** The pieces of the [word] with the tokens [after] it. */
+    private fun piecesOf(word: Token.Word, hasPrevious: Boolean, after: List<Token>): List<Token>? {
+        val next = after.first()
         val lengths = if (word.text.any { it.isDense() }) {
             shortestSplit(word.text, { isCut(word.text, it) }) { piece, other ->
                 lexicon.isWord(piece, if (other == null) next is Token.Number else lexicon.isNumber(other))
@@ -54,7 +55,8 @@ internal class WordSplitter(private val lexicon: Lexicon) {
             val pieces = if (isPrefix) {
                 listOf(word.text + GLUE to Span(0, word.text.length))
             } else {
-                val following = listOf(next, second).takeWhile { it is Token.Word }.map { (it as Token.Word).text }
+                val following = after.takeWhile { it is Token.Word || it.text == APOSTROPHE }
+                    .map { if (it.spaceBefore) " " + it.text else it.text }
                 gluedPieces(word.text, isGlued = hasPrevious && !word.spaceBefore, following)
             }
             pieces?.let { tokensOf(word, it) }
@@ -113,8 +115,8 @@ internal class WordSplitter(private val lexicon: Lexicon) {
         .filter { lexicon.isPhrase(text.substring(0, it) + GLUE) }
         .find { start ->
             following.indices.any { last ->
-                val words = listOf(text.substring(start)) + following.take(last + 1)
-                lexicon.zonesOf(phraseKey(words.joinToString(" "))).isNotEmpty()
+                val name = text.substring(start) + following.take(last + 1).joinToString("")
+                lexicon.zonesOf(phraseKey(name)).isNotEmpty()
             }
         }?.let { Span(it, text.length) }
 
@@ -136,6 +138,10 @@ internal class WordSplitter(private val lexicon: Lexicon) {
 
     private companion object {
         const val MAX_PIECE = 16
+
+        /** A name of a place can have two more words and an apostrophe after the first one. */
+        const val MAX_FOLLOWING = 4
+        const val APOSTROPHE = "'"
         const val FIRST_DENSE = '\u0e00'
     }
 }

@@ -1,0 +1,337 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|exa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekto|
+^deca|deka|
+^deci|deci|
+^centi|centi|
+^milli|milli|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|yocto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|exbi|
+meter|méter||+métert,+méterrel,+méterig,+méterré
+mile|mérföld|mf|mf
+yard|yard||
+foot|láb|láb|
+inch|hüvelyk|hüvelyk|
+furlong|furlong|fur|fur
+fathom|öl|öl|
+nautical-mile|tengeri mérföld||
+light-year|fényév|fényév|
+astronomical-unit|csillagászati egység|CsE|CsE
+parsec|parszek||
+chain|chain|chain|
+rod|rod|rod|
+gram|gramm||+grammot,+grammal,+grammig,+grammá,+gram
+ounce|uncia||
+pound|font||
+stone|stone|st|st
+tonne|metrikus tonna||metrikus tonnát,metrikus tonnával,metrikus tonnáig,metrikus tonnává
+short-ton|amerikai tonna|tn|tn
+troy-ounce|troy uncia|oz t|oz t
+carat|karát|Kt|karátot,karáttal,karátig,karáttá,Kt
+grain|grain|grain|
+slug|slug|slug|
+solar-mass|Nap-tömeg||
+liter|liter|l|+litert,+literrel,+literig,+literré,l
+cup|csésze|cs.|cs.
+gallon|gallon||
+imperial-gallon|birodalmi gallon|bir. gal|bir. gal
+fluid-ounce|folyadékuncia||
+pint|pint||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|quart||
+tablespoon|evőkanál|ek.|ek.
+teaspoon|kávéskanál|kk.|kk.
+bushel|véka|véka|
+oil-barrel|hordó|hordó|
+acre-foot|hold-láb|ac ft|ac ft
+acre|hold|kh|kh
+hectare|hektár||hektárt,hektárral,hektárig,hektárrá
+dunam|dunam|dunam|
+second|másodperc|mp|+másodpercet,+másodperccel,+másodpercig,+másodperccé,mp
+minute|perc|p|percet,perccel,percig,perccé,p
+hour|óra|ó|órát,órával,óráig,órává,ó
+day|nap|nap|napot,nappal,napig,nappá
+week|hét|hét|hetet,héttel,hétig,hétté
+fortnight|alone=fortnight;fw|fw|
+month|hónap|hónap|hónapot,hónappal,hónapig,hónappá
+year|év|év|évet,évvel,évig,évvé
+decade|évtized|dek|évtizedet,évtizeddel,évtizedig,évtizeddé,dek
+century|évszázad|sz.|+évszázadot,+évszázaddal,+évszázadig,+évszázaddá,sz.
+celsius|Celsius-fok||Celsius-fokot,Celsius-fokkal,Celsius-fokig,Celsius-fokká
+fahrenheit|Fahrenheit-fok||
+kelvin|kelvin||+kelvint,+kelvinnel,+kelvinig,+kelvinné
+rankine|°R||
+knot|csomó|kn|kn
+light-speed|one=fény;alone=fény;light|light|
+standard-gravity|g gyorsulás|G|g gyorsulást,g gyorsulással,g gyorsulásig,g gyorsulássá,G
+newton|newton||+newtont,+newtonnal,+newtonig,+newtonná
+pound-force|fonterő||
+kilogram-force|kilogramm-erő||
+poundal|pdl||
+dyne|dyn||
+newton-meter|newtonméter|Nm|newtonmétert,newtonméterrel,newtonméterig,newtonméterré,Nm
+pound-foot|fontláb|lbf⋅ft|lbf⋅ft
+joule|joule||+joule-t,+joule-lal,+joule-ig,+joule-lá
+calorie|kalória||kalóriát,kalóriával,kalóriáig,kalóriává
+kilocalorie|kilokalória||kilokalóriát,kilokalóriával,kilokalóriáig,kilokalóriává
+electronvolt|elektronvolt||
+btu|brit hőegység|Btu|Btu
+therm|amerikai therm|USA therm|USA therm
+watt|watt||+wattot,+wattal,+wattig,+wattá
+horsepower|lóerő|LE|LE
+pascal|pascal||+pascalt,+pascallal,+pascalig,+pascallá
+bar|bar||+bart,+barral,+barig,+barrá
+atmosphere|atmoszféra||atmoszférát,atmoszférával,atmoszféráig,atmoszférává
+millimeter-mercury|higanymilliméter|Hgmm|higanymillimétert,higanymilliméterrel,higanymilliméterig,higanymilliméterré,Hgmm
+inch-mercury|higanyhüvelyk||
+byte|bájt|bájt|bájtot,bájttal,bájtig,bájttá
+bit|bit||bitet,bittel,bitig,bitté
+hertz|hertz||+hertzet,+hertzcel,+hertzig,+hertzcé
+revolution|fordulat|ford.|fordulatot,fordulattal,fordulatig,fordulattá,ford.
+radian|radián||+radiánt,+radiánnal,+radiánig,+radiánná
+degree|fok|fok|fokot,fokkal,fokig,fokká
+arcminute|ívperc|′|ívpercet,ívperccel,ívpercig,ívperccé,′
+arcsecond|ívmásodperc|″|+ívmásodpercet,+ívmásodperccel,+ívmásodpercig,+ívmásodperccé,″
+ampere|amper||+ampert,+amperrel,+amperig,+amperré
+volt|volt||+voltot,+volttal,+voltig,+volttá
+ohm|ohm||+ohmot,+ohmmal,+ohmig,+ohmmá
+farad|farad||
+coulomb|coulomb||
+sievert|sievert||
+gray|gray||
+becquerel|becquerel||
+lumen|lumen||+lument,+lumennel,+lumenig,+lumenné
+candela|kandela||+kandelát,+kandelával,+kandeláig,+kandelává
+lux|lux||+luxot,+luxszal,+luxig,+luxszá
+liter-per-100-km|liter/100 km|one=l/100 km;l/100km|liter/100 km-t,liter/100 km-rel,liter/100 km-ig,liter/100 km-ré,l/100 km,l/100km
+kilowatt-hour-per-100-km|kWh/100 km||kWh/100 km-t,kWh/100 km-rel,kWh/100 km-ig,kWh/100 km-ré
+item|item|item|itemet,itemmel,itemig,itemmé
+millisecond|ezredmásodperc|ms|ezredmásodpercet,ezredmásodperccel,ezredmásodpercig,ezredmásodperccé,ms
+microsecond|mikroszekundum|μs|mikroszekundumot,mikroszekundummal,mikroszekundumig,mikroszekundummá,μs
+nanosecond|nanoszekundum|ns|nanoszekundumot,nanoszekundummal,nanoszekundumig,nanoszekundummá,ns
+kilowatt-hour|kilowattóra|kWh|kilowattórát,kilowattórával,kilowattóráig,kilowattórává,kWh
+>kilometer^2|négyzetkilométer,négyzetkilométert,négyzetkilométerrel,négyzetkilométerig,négyzetkilométerré,km²
+>meter^2|négyzetméter,négyzetmétert,négyzetméterrel,négyzetméterig,négyzetméterré,m²
+>centimeter^2|négyzetcentiméter,négyzetcentimétert,négyzetcentiméterrel,négyzetcentiméterig,négyzetcentiméterré,cm²
+>mile^2|négyzetmérföld,mi²
+>yard^2|négyzetyard,yd²
+>foot^2|négyzetláb,ft²
+>inch^2|négyzethüvelyk,in²
+>kilometer^3|köbkilométer,köbkilométert,köbkilométerrel,köbkilométerig,köbkilométerré,km³
+>meter^3|köbméter,köbmétert,köbméterrel,köbméterig,köbméterré,m³
+>centimeter^3|köbcentiméter,köbcentimétert,köbcentiméterrel,köbcentiméterig,köbcentiméterré,cm³
+>mile^3|köbmérföld,mi³
+>yard^3|köbyard,yd³
+>foot^3|köbláb,ft³
+>inch^3|köbhüvelyk,in³
+>kilometer/hour|kilométer per óra,kilométer per órát,kilométer per órával,kilométer per óráig,kilométer per órává,=km/h
+>meter/second|méter per másodperc,méter per másodpercet,méter per másodperccel,méter per másodpercig,méter per másodperccé,=m/s
+>mile/hour|mérföld per óra,=mph
+>meter/second^2|méter per másodpercnégyzet,méter per másodpercnégyzetet,méter per másodpercnégyzettel,méter per másodpercnégyzetig,méter per másodpercnégyzetté,=m/s²
+>mile/gallon|mérföld per gallon,=mpg
+>mile/imperial-gallon|mérföld/birodalmi gallon,=mpg bir.,mérföld/bir. gallon
+>liter/kilometer|liter per kilométer,liter per kilométert,liter per kilométerrel,liter per kilométerig,liter per kilométerré,l/km
+>pound-force/inch^2|font per négyzethüvelyk,=psi
+=USD||USA-dollár,dollár
+=EUR||euró
+=JPY||japán jen,jen
+=GBP||angol font,font
+=CNY||kínai jüan,jüan
+=CHF||svájci frank,frank
+=AUD||ausztrál dollár,dollár
+=CAD||kanadai dollár,dollár
+=HKD||hongkongi dollár,dollár
+=SGD||szingapúri dollár,dollár
+=INR||indiai rúpia,rúpia
+=KRW||dél-koreai won,won
+=SEK||svéd korona,korona
+=NZD||új-zélandi dollár,dollár
+=MXN||mexikói peso,peso
+=NOK||norvég korona,korona
+=TWD||tajvani új dollár,dollár
+=BRL||brazil real,real
+=ZAR||dél-afrikai rand,rand
+=PLN||lengyel zloty,zloty
+=DKK||dán korona,korona
+=IDR||indonéz rúpia,rúpia
+=TRY||török líra,líra
+=THB||thai baht,baht
+=ILS||izraeli új sékel,sékel
+=HUF||magyar forint,forint
+=CZK||cseh korona,korona
+=CLP||chilei peso,peso
+=PHP||fülöp-szigeteki peso,peso
+=COP||kolumbiai peso,peso
+=MYR||malajziai ringgit,ringgit
+=AED||EAE-dirham,dirham
+=SAR||szaúdi riál,riál
+=RON||román lej,lej
+=PEN||perui sol,sol
+=BGN||bolgár új leva,leva
+=RUB||orosz rubel,rubel
+=ARS||argentin peso,peso
+=BHD||bahreini dinár,dinár
+=PKR||pakisztáni rúpia,rúpia
+=NGN||nigériai naira,naira
+=BDT||bangladesi taka,taka
+=XOF||CFA frank BCEAO,BCEAO
+=ETB||etiópiai birr,birr
+=CDF||kongói frank,frank
+=EGP||egyiptomi font,font
+=VND||vietnámi dong,dong
+=IRR||iráni riál,riál
+=TZS||tanzániai shilling,shilling
+=XAF||CFA frank BEAC,BEAC
+=KES||kenyai shilling,shilling
+=MMK||mianmari kyat,kyat
+=SDG||szudáni font,font
+=UGX||ugandai shilling,shilling
+=DZD||algériai dínár,dínár
+=IQD||iraki dínár,dínár
+=AFN||afgán afghani,afghani
+=MAD||marokkói dirham,dirham
+=AOA||angolai kwanza,kwanza
+=UZS||üzbegisztáni szom,szom
+=UAH||ukrán hrivnya,hrivnya
+=GHS||ghánai cedi,cedi
+=MZN||mozambiki metikális,metikális
+=YER||jemeni riál,riál
+=VES||venezuelai bolivar,bolivar
+=NPR||nepáli rúpia,rúpia
+=MGA||madagaszkári ariary,ariary
+=KPW||észak-koreai won,won
+=SYP||szíriai font,font
+=LKR||Srí Lanka-i rúpia,rúpia
+=MWK||malawi kwacha,kwacha
+=ZMW||zambiai kwacha,kwacha
+=KZT||kazahsztáni tenge,tenge
+=GTQ||guatemalai quetzal,quetzal
+=ZWG||zimbabwei arany
+=KHR||kambodzsai riel,riel
+=JOD||jordániai dínár,dínár
+=GNF||guineai frank,frank
+=RWF||ruandai frank,frank
+=BIF||burundi frank,frank
+=SOS||szomáli shilling,shilling
+=SSP||dél-szudáni font,font
+=BOB||bolíviai boliviano,boliviano
+=TND||tunéziai dínár,dínár
+=HTG||haiti gourde,gourde
+=CUP||kubai peso,peso
+=DOP||dominikai peso,peso
+=AZN||azerbajdzsáni manat,manat
+=TJS||tádzsikisztáni somoni,somoni
+=PGK||pápua új-guineai kina,kina
+=HNL||hondurasi lempira,lempira
+=BYN||belarusz rubel,rubel
+=SLE||Sierra Leone-i leone,leone
+=LAK||laoszi kip,kip
+=PYG||paraguayi guarani,guarani
+=LYD||líbiai dínár,dínár
+=NIO||nicaraguai córdoba,córdoba
+=RSD||szerb dinár,dinár
+=ERN||eritreai nakfa,nakfa
+=KGS||kirgizisztáni szom,szom
+=TMT||türkmenisztáni manat,manat
+=LRD||libériai dollár,dollár
+=LBP||libanoni font,font
+=CRC||Costa Rica-i colón,colón
+=GEL||grúz lari,lari
+=PAB||panamai balboa,balboa
+=MRU||mauritániai ouguiya,ouguiya
+=OMR||ománi riál,riál
+=BAM||bosznia-hercegovinai konvertibilis márka,márka
+=MDL||moldován lei,lei
+=UYU||uruguayi peso,peso
+=MNT||mongóliai tugrik,tugrik
+=KWD||kuvaiti dínár,dínár
+=ALL||albán lek,lek
+=AMD||örmény dram,dram
+=JMD||jamaicai dollár,dollár
+=NAD||namíbiai dollár,dollár
+=QAR||katari riál,riál
+=GMD||gambiai dalasi,dalasi
+=BWP||botswanai pula,pula
+=LSL||lesothoi loti,loti
+=MKD||macedón dénár,dénár
+=TTD||Trinidad és Tobago-i dollár,dollár
+=MUR||mauritiusi rúpia,rúpia
+=SZL||szvázi lilangeni,lilangeni
+=DJF||dzsibuti frank,frank
+=FJD||fidzsi dollár,dollár
+=KMF||comorei frank,frank
+=BTN||bhutáni ngultrum,ngultrum
+=GYD||guyanai dollár,dollár
+=SBD||salamon-szigeteki dollár,dollár
+=SRD||suriname-i dollár,dollár
+=MOP||makaói pataca,pataca
+=XCD||kelet-karibi dollár,dollár
+=XPF||csendes-óceáni valutaközösségi frank,frank
+=CVE||Zöld-foki escudo,escudo
+=BND||brunei dollár,dollár
+=BZD||belize-i dollár,dollár
+=BSD||bahamai dollár,dollár
+=MVR||maldív-szigeteki rufiyaa,rufiyaa
+=ISK||izlandi korona,korona
+=VUV||vanuatui vatu,vatu
+=BBD||barbadosi dollár,dollár
+=STN||São Tomé és Príncipe-i dobra,dobra
+=WST||nyugat-szamoai tala,tala
+=XCG||karibi forint,forint
+=AWG||arubai florin,florin
+=TOP||tongai paanga,paanga
+=SCR||seychelle-szigeteki rúpia,rúpia
+=BMD||bermudai dollár,dollár
+=KYD||kajmán-szigeteki dollár,dollár
+=GIP||gibraltári font,font
+=SHP||Szent Ilona-i font,font
+=FKP||falkland-szigeteki font,font
+=ANG||holland antilláki forint,forint
+=ATS||Osztrák schilling,schilling
+=BEF||Belga frank,frank
+=CUC||kubai konvertibilis peso,peso
+=CYP||Ciprusi font,font
+=DEM||Német márka,márka
+=EEK||Észt korona,észt korona,korona
+=ESP||Spanyol peseta,spanyol peseta,peseta
+=FIM||Finn markka,markka
+=FRF||Francia frank,frank
+=GRD||Görög drachma,görög drachma,drachma
+=HRK||horvát kuna,kuna
+=IEP||Ír font,font
+=ITL||Olasz líra,olasz líra,líra
+=LTL||litvániai litas,litas
+=LUF||Luxemburgi frank,frank
+=LVL||lett lats,lats
+=MGF||Madagaszkári frank,frank
+=MTL||Máltai líra,máltai líra,líra
+=MZM||Mozambik metical,metical
+=NLG||Holland forint,forint
+=PTE||Portugál escudo,portugál escudo,escudo
+=SIT||Szlovén tolar,szlovén tolár,tolar,tolár
+=SKK||Szlovák korona,szlovák korona,korona
+=SRG||Suriname-i gulden,gulden
+=SVC||Salvadori colón,salvadori colón,colón
+=XAG||Ezüst
+=XAU||Arany
+=XDR||Special Drawing Rights,Rights
+=XPD||palládium,Palládium
+=XPT||platina,Platina

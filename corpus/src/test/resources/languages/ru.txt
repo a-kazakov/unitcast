@@ -49,6 +49,21 @@ sin(30 градусов) | sin(30 degrees)
 в 3 часа | December 30, 2026, 3:00 Berlin
 100 разделить на 4 | 100 ÷ 4
 4 на 5 м | 4 meters × 5 meters
+100 рублей в час за полчаса | 100 RUB/hour × 0,5 hours
+100 рублей в день за неделю | 100 RUB/day × 1 week
+100 руб за кг в долларах | 100 RUB/kilogram → USD/kilogram
+1000 рублей на 5 человек | 1000 RUB ÷ 5 people
+350 ккал на 100 г | 350 kilocalories ÷ 100 grams
+2 кг * 10 м/с^2 | 2 kilograms × 10 meters/second^2
+время в Грузии | December 30, 2026, 19:00 Berlin → Tbilisi
+100 руб за 100 г в руб/кг | 100 RUB ÷ 100 grams → RUB/kilogram
+1000 рублей на 5 человек в долларах | 1000 RUB ÷ 5 people → USD/person
+100 руб в час в руб/мин | 100 RUB/hour → RUB/minute
+100 рублей в день за неделю в евро | 100 RUB/day × 1 week → EUR
+3 кг в день в граммах в час | 3 kilograms/day → grams/hour
+5 дней по 8 часов в день | 5 days × 8 hours/day
+8 часов в день за 5 дней в часах | 8 hours/day × 5 days → hours
+12 км в ч в мин/км | 12 kilometers/hour → minutes/kilometer
 10 квадратных метров в кв футах | 10 meters^2 → feet^2
 sin(30 град) | sin(30 degrees)
 500 Р в долларах | 500 RUB → USD
@@ -64,4 +79,22 @@ sin(30 град) | sin(30 degrees)
 2 с половиной миллиона рублей | ((2 + 1 ÷ 2) × 1 000 000) RUB
 полтора миллиона рублей | 1 500 000 RUB
 1 гектар в сотках | 1 hectare → square decameters
+с 9 до 17 часов | 17:00 − 9:00
+с 9 до 17:30 | 17:30 − 9:00
+с 9 до 17 ч | 17:00 − 9:00
+с 9 до 17 ч. | 17:00 − 9:00
+сколько граммов в фунте | 1 pound → grams
+сколько см в дюйме | 1 inch → centimeters
+9:00-17:30 | 17:30 − 9:00
+неделя в часах | 1 week → hours
+сколько будет час в минутах | 1 hour → minutes
+сколько будет доллар в рублях | 1 USD → RUB
+сколько евро в рублях | 1 EUR → RUB
+сколько рублей в евро | 1 EUR → рублей (RUB)
+сколько евро в долларе | 1 USD → EUR
+сколько евро в рублях | 1 EUR → RUB
+сколько грамм в килограмме | 1 kilogram → grams
+сколько ватт в киловатте | 1 kilowatt → watts
+сколько будет квадратный метр в гектарах | 1 meter^2 → hectares
+сколько стоит доллар в рублях | 1 USD → RUB
 5kk рублей | 5 000 000 RUB

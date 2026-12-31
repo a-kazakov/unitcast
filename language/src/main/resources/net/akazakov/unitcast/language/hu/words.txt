@@ -1,0 +1,145 @@
+# The Hungarian words. The header of ../common/words.txt explains the lines.
+silent: a, az, _ból, _ből, -ból, -ből, hány, hányat, mennyi, mennyit, mennyi az, mennyibe kerül, mennyit ér, mennyi lesz, hány darab, van, az hány, az mennyi, váltsd át, válts át, váltsa át, átváltás, átváltva, átszámítás, átszámítva, átszámolva, számold ki, számítsd ki, számolja ki, kérlek, kérem, legyen szíves, vannak, _t, _at, _et, _ot, _öt, -t, -at, -et, -ot, -öt, _ban, _ben, -ban, -ben, _ba, _be, -ba, -be, _ra, _re, -ra, -re, _on, _en, _ön, _n, -on, -en, -ön, -n, _i, -i, -s, -es, -os, -ös, _nak, _nek, -nak, -nek, _ig, -ig, -a, -e, -ja, -je, _val, _vel, -val, -vel, -gyel, -mal, -mel, -tal, -tel, -cal, -cel, -rel, -ral, -zal, -zel, -szal, -lal, -lel, -nal, -nel, _mal, _tel, _tal, _cal, _cel, _zel, _gyel, _szal
+# --- words of rules
+per: per, egy, minden
+per-after: -
+how-many: hány, hány darab
+for: alatt, át, keresztül, időre
+for-after: alatt, át, keresztül
+over: alatt
+in: egyenlő, az, annyi, az annyi, egyenlő ennyivel
+to: -
+into: -
+of: -
+of-after: -
+on: -
+off: kedvezmény, engedmény, leárazás, árengedmény
+percent-off: -
+off-after: kedvezmény, kedvezménnyel, kedvezményes, engedmény, engedménnyel, engedménye, árengedmény, árengedménnyel, leárazás, leárazással, akció, akcióval, kedvezménye
+off-before: -
+by: x, szer
+choose: alatt a
+at: sebességgel, áron, órakor, ekkor
+at-after: sebességgel, áron, -val, -vel, -os sebességgel, -ás sebességgel
+article: egy
+each: minden, minden egyes
+percent: százalék, százaléka, százalékot, százalékos, százalékkal, %-a, %-át, %-os, %-kal, százalékát
+percent-before: -
+percent-of: %-a, %-át, százaléka, százalékát, %-áért
+of-reversed: -nak, -nek, _nak, _nek, -nak a, -nek a, _nak a, _nek a, -ból, -ből, _ból, _ből, -ra, -re, _ra, _re, -on, -en, -ön
+more-than: több mint
+less-than: kevesebb mint
+modulo: modulo, modulusz
+after: -
+before: -
+from: -
+from-after: -tól, -től, _tól, _től
+ago: ezelőtt, ezelőttre, _ja, _e
+ago-before: -
+ahead-before: -
+ahead-after: múlva, később, múlva lesz
+between: -
+and: és, meg
+until: órától, -tól, -től, _tól, _től
+until-after: -ig, _ig
+base: számrendszer
+radix 16: tizenhatos számrendszerben, tizenhatos, hexadecimális, hexadecimálisan, hexában
+radix 2: kettes számrendszerben, kettes, bináris, binárisan
+radix 8: nyolcas számrendszerben, nyolcas, oktális
+radix 10: tízes számrendszerben, tízes, decimális, decimálisan
+decimal-mark: egész, vessző
+# --- dates and times
+ordinal: -án, -én, -jén, -e, -ei, -i, .
+era: ., évi
+now: most, hány óra van, hány óra, mennyi az idő, mennyi az idő most, mennyi most az idő, mennyi a pontos idő, hány óra van most, hány óra van éppen, pontos idő, idő, helyi idő, jelenlegi idő, jelenleg
+noon: dél, délben
+midnight: éjfél, éjfélkor
+before-noon: reggel, délelőtt, hajnalban, hajnali
+after-noon: délután
+night: éjjel, este
+oclock: óra, óráig, órakor, -kor, _kor, ó
+oclock-before: -
+and-half: -
+past-oclock: perc, perckor, p
+half-past 12: fél egy, fél egykor, fél 1, fél 1-kor
+half-past 1: fél kettő, fél kettőkor, fél 2, fél 2-kor
+half-past 2: fél három, fél háromkor, fél 3, fél 3-kor
+half-past 3: fél négy, fél négykor, fél 4, fél 4-kor
+half-past 4: fél öt, fél ötkor, fél 5, fél 5-kor
+half-past 5: fél hat, fél hatkor, fél 6, fél 6-kor
+half-past 6: fél hét, fél hétkor, fél 7, fél 7-kor
+half-past 7: fél nyolc, fél nyolckor, fél 8, fél 8-kor
+half-past 8: fél kilenc, fél kilenckor, fél 9, fél 9-kor
+half-past 9: fél tíz, fél tízkor, fél 10, fél 10-kor
+half-past 10: fél tizenegy, fél tizenegykor, fél 11, fél 11-kor
+half-past 11: fél tizenkettő, fél tizenkettőkor, fél 12, fél 12-kor
+zone-before: -
+zone-after: idő szerint, idő, időben, szerint, idő szerinti, helyi idő szerint
+this: ez a, ez, ezen a, ezen, ebben a, most
+next: jövő, következő, jövő heti, a jövő, a következő
+last: múlt, elmúlt, múlt heti, előző, a múlt, az elmúlt
+place-ending: óban>o, óba>o, ói>o, éban>e, ében>e, éi>e, ban>, ben>, on>, en>, ön>, n>, i>, ba>, be>, ra>, re>, nak>, nek>
+place Washington D.C.: Washington
+place Budapest: magyar, magyarországi, közép-európai, Pest
+place Pecs: Pécs, Pécsett
+place Gyor: Győr, Győrött
+place New York: New York
+place Los Angeles: Los Angeles
+place San Francisco: San Francisco
+place Rio de Janeiro: Rio de Janeiro
+place Las Vegas: Las Vegas
+place Kuala Lumpur: Kuala Lumpur
+place Abu Dhabi: Abu Dzabi, Abu Dhabi
+place Tel Aviv: Tel Aviv
+# --- arithmetic
+plus: plusz, meg
+minus: mínusz, minusz
+times: szorozva, szor, szer, -szor, -szer, -ször, _szor, _szer, _ször
+divided-by: osztva, osztás
+to-the-power-of: ad, hatványkitevő
+exponent-after 2: a négyzeten, négyzeten, négyzet, négyzete
+exponent-after 3: a köbön, köbön, köb, köbe
+exponent-before 2: négyzet, négyzet_
+exponent-before 3: köb, köb_
+dozen: tucat
+part 2: fél, fele, felét
+part 3: harmad, harmada, harmadát
+part 4: negyed, negyede, negyedét
+letters-alone 3: k
+letters 6: M, mó
+letters 9: Mrd, md
+letters 12: -
+number 0.75: háromnegyed
+number 1.5: másfél
+number 2: két
+number 4: néggyel
+number 12: tizenkét
+number 22: huszonkét
+number 32: harminckét
+number 42: negyvenkét
+number 52: ötvenkét
+number 62: hatvankét
+number 72: hetvenkét
+number 82: nyolcvankét
+number 92: kilencvenkét
+number 1000: ezer
+number 1000000: millió, mill, mill.
+number 1000000000: milliárd, mrd, mrd.
+number 1000000000000: billió
+# --- functions; the international names are always known
+function sqrt: négyzetgyök, négyzetgyök alatt, gyök, gyök alatt
+function cbrt: köbgyök, köbgyök alatt
+function sin: szinusz
+function cos: koszinusz
+function tan: tangens
+function ln: természetes logaritmus
+function log: logaritmus, tízes alapú logaritmus
+function abs: abszolút érték, abszolútérték
+function average: átlag
+function sum: összeg
+function min: minimum
+function max: maximum
+function factorial: faktoriális
+function-after sqrt: négyzetgyöke, gyöke, négyzetgyökét
+function-after cbrt: köbgyöke
+function-after factorial: faktoriálisa, faktoriális

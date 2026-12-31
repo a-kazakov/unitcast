@@ -67,3 +67,6 @@ kecepatan 60 km/jam 240 km | 240 kilometers ÷ 60 kilometers/hour
 240 km dengan kecepatan 60 km/jam | 240 kilometers ÷ 60 kilometers/hour
 2,5 juta rupiah | 2.500.000 IDR
 dua setengah juta rupiah | 2.500.000 IDR
+berapa gram dalam satu pon | 1 pound → grams
+dari jam 9 sampai jam 17 | 17:00 − 9:00
+dari jam 9 sampai 17 | 17:00 − 9:00

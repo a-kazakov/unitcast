@@ -72,3 +72,7 @@ a 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
 2 mil e quinhentos reais em dólares | 2500 BRL → dólares (USD)
 2 mil e cem reais em dólares | 2100 BRL → dólares (USD)
 dois mil e cem reais em dólares | 2100 BRL → dólares (USD)
+quantos gramas tem uma libra | 1 pound → grams
+quantos cm em uma polegada | 1 inch → centimeters
+das 9 às 17h | 17:00 − 9:00
+3 kg a 12 reais | 3 kilograms × 12 BRL/kilogram

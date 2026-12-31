@@ -79,7 +79,7 @@ pood|one=pud;few=pudy;many=pudów;alone=pudy;puda||
 +hour|h,g.
 +minute|min.
 +second|sek
-+day|doba,doby,dób,dobę,dobach,dzień,dni
++day|doba,doby,dób,dobę,dobach,dzień,dni,dobie
 +week|tydz,tyg
 +month|mies,m-c,m-cy
 +foot|stopy,stopach
@@ -88,8 +88,8 @@ pood|one=pud;few=pudy;many=pudów;alone=pudy;puda||
 +degree|st,stopniach
 +oil-barrel|baryłkę,baryłkach,baryłka ropy,baryłki ropy,baryłek ropy
 +hectare|hektarów
-+megabyte|mega,megabajtach
-+gigabyte|giga,gigabajtach
++megabyte|mega,megabajtach,megabajcie
++gigabyte|giga,gigabajtach,gigabajcie
 >kilometer/hour|km na godzinę,km na godz,km na godz.,km na h,kmh,km/godz
 >mile/hour|mph
 =USD||dolarach,dolarem,dolce,dolców,dolcach
@@ -106,4 +106,20 @@ pood|one=pud;few=pudy;many=pudów;alone=pudy;puda||
 =UAH||hrywnach,hrywien
 =BTC||bitcoin,bitcoiny,bitcoinów,bitcoina,bitcoinach
 +liter-per-100-km|l na 100 km,litrów na 100 km,litry na 100 km,litra na 100 km,litr na 100 km,l na 100,litrów na 100
-+PLN|zł
++PLN|zł,złotówce,złotym
+# One of a unit: these are not counted after the word for "how many", which also asks "how much".
+?|sekunda,minuta,godzina,dzień,tydzień,miesiąc,rok,metr,kilometr,centymetr,milimetr,mila,jard,stopa,cal,gram,kilogram,tona,uncja,funt,litr,mililitr,galon,kwarta,szklanka,hektar,akr,bajt,kilobajt,megabajt,gigabajt,terabajt,kaloria,kilokaloria,dżul,wat,kilowat,dolar,euro,złoty,złotówka,korona,frank,hrywna,rubel,jen,juan
+?|in|sekundzie,minucie,godzinie,dniu,dobie,tygodniu,miesiącu,roku,metrze,kilometrze,centymetrze,milimetrze,mili,jardzie,stopie,calu,gramie,kilogramie,tonie,uncji,funcie,litrze,mililitrze,galonie,kwarcie,szklance,hektarze,akrze,arze,bajcie,kilobajcie,megabajcie,gigabajcie,terabajcie,kalorii,kilokalorii,dżulu,wacie,kilowacie,dolarze,złotym,złotówce,koronie,franku,hrywnie,rublu,jenie,juanie
++USD|dolarze
++CHF|franku
++UAH|hrywnie
++RUB|rublu
++JPY|jenie
++CNY|juanie
++CZK|koronie
++byte|bajcie
++kilobyte|kilobajcie
++terabyte|terabajcie
++joule|dżulu
++watt|wacie
++kilowatt|kilowacie

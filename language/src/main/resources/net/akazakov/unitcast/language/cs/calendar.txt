@@ -1,0 +1,102 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: CZ , _ day 24
+latin: yes
+plural one: i = 1 and v = 0
+plural few: i = 2..4 and v = 0
+plural many: v != 0
+month 1: ledna, leden, led
+month 2: února, únor, úno
+month 3: března, březen, bře
+month 4: dubna, duben, dub
+month 5: května, květen, kvě
+month 6: června, červen, čvn
+month 7: července, červenec, čvc
+month 8: srpna, srpen, srp
+month 9: září, zář
+month 10: října, říjen, říj
+month 11: listopadu, listopad, lis
+month 12: prosince, prosinec, pro
+weekday 1: pondělí, po
+last-weekday 1: minulé pondělí
+this-weekday 1: toto pondělí
+next-weekday 1: příští pondělí
+weekday 2: úterý, út
+last-weekday 2: minulé úterý
+this-weekday 2: toto úterý
+next-weekday 2: příští úterý
+weekday 3: středa, st, středu
+last-weekday 3: minulou středu
+this-weekday 3: tuto středu
+next-weekday 3: příští středu
+weekday 4: čtvrtek, čt
+last-weekday 4: minulý čtvrtek
+this-weekday 4: tento čtvrtek
+next-weekday 4: příští čtvrtek
+weekday 5: pátek, pá
+last-weekday 5: minulý pátek
+this-weekday 5: tento pátek
+next-weekday 5: příští pátek
+weekday 6: sobota, so, sobotu
+last-weekday 6: minulou sobotu
+this-weekday 6: tuto sobotu
+next-weekday 6: příští sobotu
+weekday 7: neděle, ne, neděli
+last-weekday 7: minulou neděli
+this-weekday 7: tuto neděli
+next-weekday 7: příští neděli
+from-today 0: dnes
+from-today 1: zítra
+from-today 2: pozítří
+from-today -1: včera
+from-today -2: předevčírem
+before-noon: dop., dop, AM
+after-noon: odp., odp, PM
+date: {day}. {month} {year}
+time: {time} {half}
+ahead year: one=za {0} rok;few=za {0} roky;many=za {0} roku;za {0} let
+ahead day: one=za {0} den;few=za {0} dny;many=za {0} dne;za {0} dní
+ahead hour: one=za {0} hodinu;few=za {0} hodiny;many=za {0} hodiny;za {0} hodin
+ahead minute: one=za {0} minutu;few=za {0} minuty;many=za {0} minuty;za {0} minut
+ahead second: one=za {0} sekundu;few=za {0} sekundy;many=za {0} sekundy;za {0} sekund
+passed year: one=před {0} rokem;many=před {0} roku;před {0} lety
+passed day: one=před {0} dnem;many=před {0} dne;před {0} dny
+passed hour: one=před {0} hodinou;many=před {0} hodiny;před {0} hodinami
+passed minute: one=před {0} minutou;many=před {0} minuty;před {0} minutami
+passed second: one=před {0} sekundou;many=před {0} sekundy;před {0} sekundami
+number 0: nula, žádný, žádné, žádná, žádného, žádnému, žádnou, žádném, žádným
+number 1: jedna, jeden, jedno, jednoho, jedné, jednomu, jednu, jednom, jedním, jednou
+number 2: dva, dvě, dvou, dvěma
+number 3: tři, tří, třem, třech, třemi
+number 4: čtyři, čtyř, čtyřem, čtyřech, čtyřmi
+number 5: pět, pěti
+number 6: šest, šesti
+number 7: sedm, sedmi
+number 8: osm, osmi
+number 9: devět, devíti
+number 10: deset, deseti
+number 11: jedenáct, jedenácti
+number 12: dvanáct, dvanácti
+number 13: třináct, třinácti
+number 14: čtrnáct, čtrnácti
+number 15: patnáct, patnácti
+number 16: šestnáct, šestnácti
+number 17: sedmnáct, sedmnácti
+number 18: osmnáct, osmnácti
+number 19: devatenáct, devatenácti
+number 20: dvacet, dvaceti
+number 30: třicet, třiceti
+number 40: čtyřicet, čtyřiceti
+number 50: padesát, padesáti
+number 60: šedesát, šedesáti
+number 70: sedmdesát, sedmdesáti
+number 80: osmdesát, osmdesáti
+number 90: devadesát, devadesáti
+number 100: sto, sta, stu, stem
+number 200: dvě stě, dvou set, dvěma stům, dvou stech, dvěma sty
+number 300: tří set, třem stům, třech stech, třemi sty
+number 400: čtyř set, čtyřem stům, čtyřech stech, čtyřmi sty
+number 500: pět set, pěti set, pěti stům, pěti stech, pěti sty
+number 600: šest set, šesti set, šesti stům, šesti stech, šesti sty
+number 700: sedm set, sedmi set, sedmi stům, sedmi stech, sedmi sty
+number 800: osm set, osmi set, osmi stům, osmi stech, osmi sty
+number 900: devět set, devíti set, devíti stům, devíti stech, devíti sty

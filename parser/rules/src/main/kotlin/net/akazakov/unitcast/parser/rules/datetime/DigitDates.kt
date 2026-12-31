@@ -31,6 +31,16 @@ internal fun LiteralScope.digitDateAt(index: Int): DateMatch? {
     }
 }
 
+/** How many tokens a day and a month with a dot after each of them are. */
+internal const val DOTTED_DAY = 4
+
+/** The numbers of a day and a month with a dot after each of them. */
+internal fun LiteralScope.dottedDayAt(index: Int): Pair<Int, Int>? {
+    val areDots = dateOrder == DateOrder.DayFirst && isTight(index + 1, ".") && isTight(index + DOTTED_DAY - 1, ".")
+    val day = numberAt(index, shortNumber)?.takeIf { areDots }
+    return day?.let { numberAt(index + 2, shortNumber)?.let { month -> day to month } }
+}
+
 private fun LiteralScope.orderOf(first: Int, lengths: List<Int>, sign: String?): DateOrder = when {
     sign == "/" -> dateOrder
     lengths[0] == YEAR_DIGITS -> DateOrder.YearFirst

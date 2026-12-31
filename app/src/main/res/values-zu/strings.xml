@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">zu</string>
+
+    <string name="query">Umbuzo</string>
+    <string name="query_hint">Guqula noma ubale</string>
+    <string name="clear">Sula</string>
+    <string name="copy">Kopisha</string>
+    <string name="copied">Kukopishiwe</string>
+    <string name="history">Umlando</string>
+    <string name="no_history">Imibuzo yakho izovela lapha</string>
+    <string name="back">Emuva</string>
+    <string name="clear_history">Sula</string>
+    <string name="history_cleared">Umlando usuliwe</string>
+    <string name="undo">Hlehlisa</string>
+    <string name="use_again">Sebenzisa futhi</string>
+    <string name="rates_of">Amazinga angomhla\n%1$s</string>
+    <string name="unix_time">Isikhathi se-Unix</string>
+
+    <string name="how_it_works">Bhala ukuguqulwa noma isibalo ngamagama avamile.</string>
+    <string name="try_this">Zama lokhu:</string>
+    <string-array name="examples">
+        <item>$20 ngamarandi</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>R80 ngesaphulelo sika-20%</item>
+        <item>(20 euro + 10 dola) / 3</item>
+        <item>37 °C ku-°F</item>
+        <item>sin(30°)</item>
+        <item>ngo-3 ntambama isikhathi saseTokyo</item>
+        <item>pi * (5 cm)^2</item>
+        <item>R150 ngehora x imizuzu engu-90</item>
+        <item>amakhilomitha angu-5 ngamamayela</item>
+    </string-array>
+
+    <string name="unfinished">Umbuzo awuphelele</string>
+    <string name="unknown_word">Igama elingaziwa</string>
+    <string name="invalid_number">Akuyona inombolo noma usuku oluvumelekile</string>
+    <string name="missing_operator">Kushoda uphawu lwesibalo lapha</string>
+    <string name="syntax">Lokhu akungeni lapha</string>
+    <string name="incompatible_units">Lezi zilinganiso azihambisani</string>
+    <string name="too_complex">Umbuzo mude kakhulu</string>
+    <string name="undefined">Akuchaziwe</string>
+    <string name="out_of_domain">Awukho umphumela waleli nani</string>
+    <string name="too_large">Inombolo inkulu kakhulu</string>
+    <string name="missing_rate">Alikho izinga lokushintshana lale mali</string>
+
+    <string name="settings">Amasethingi</string>
+    <string name="languages">Izilimi</string>
+    <string name="languages_explained">Imibuzo iqondwa ngalezi zilimi. Ukulandelana kwazo kubalulekile kuphela uma umbuzo nomlando wakho kungabonisi ukuthi igama lisho ukuthini.</string>
+    <string name="add_language">Engeza ulimi</string>
+    <string name="search_language">Sesha</string>
+    <string name="no_such_language">Alukho lolo limi</string>
+    <string name="remove_language">Susa %1$s</string>
+    <string name="move_up">Yisa phezulu</string>
+    <string name="move_down">Yisa phansi</string>
+    <string name="exchange_rates">Amazinga okushintshana</string>
+    <string name="update_rates">Buyekeza amazinga okushintshana</string>
+    <string name="rates_updated">Amazinga okushintshana abuyekeziwe</string>
+    <string name="rates_unchanged">Amazinga okushintshana awashintshile</string>
+    <string name="rates_not_updated">Amazinga okushintshana awakwazanga ukubuyekezwa</string>
+    <string name="version">Inguqulo</string>
+
+    <string name="about">Mayelana nohlelo</string>
+    <string name="source_code">Ikhodi yomthombo</string>
+    <string name="privacy_policy">Inqubomgomo yobumfihlo</string>
+    <string name="licences">Amalayisense</string>
+    <string name="data_and_libraries">Idatha nemitapo yolwazi</string>
+    <string name="places">Izindawo</string>
+    <string name="names_of_units">Amagama ezilinganiso nezinsuku</string>
+    <string name="libraries">Imitapo yolwazi</string>
+</resources>

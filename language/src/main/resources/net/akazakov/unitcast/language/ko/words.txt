@@ -3,6 +3,7 @@ silent: 몇, 동안, _동안, 일하면, 얼마, 얼마나, 얼마야, 얼마예
 # --- words of rules
 per: 매
 per-after: 당, _당, _에
+how-many: -
 for: _로, _으로, 씩, _씩
 for-after: 동안
 over: -
@@ -24,6 +25,7 @@ article: -
 each: 매, 각
 percent: 퍼센트, 프로, 퍼
 percent-before: -
+percent-of: -
 of-reversed: _의, 의, 중, _중, _에서
 more-than: -
 less-than: -
@@ -31,6 +33,7 @@ modulo: 나머지
 after: -
 before: -
 from: -
+from-after: 부터, _부터
 ago: 전, _전
 ago-before: -
 ahead-before: 앞으로
@@ -38,6 +41,7 @@ ahead-after: 후, _후, 뒤, _뒤, 후에, 뒤에, 이후
 between: -
 and: 와, 과, 하고, _와, _과, _하고
 until: 부터, 에서, _부터, _에서
+until-after: 까지, _까지
 base: 진법, 밑
 radix 16: 16진수, 십육진수, 16진법
 radix 2: 2진수, 이진수, 2진법
@@ -63,6 +67,7 @@ this: 이번 주, 이번주, 이번
 next: 다음 주, 다음주, 다음, 내주
 last: 지난 주, 지난주, 지난, 저번 주, 저번주, 저번
 place-ending: -
+place Washington D.C.: 워싱턴
 place London: 런던
 place Seoul: 한국
 place Los Angeles: 엘에이, LA

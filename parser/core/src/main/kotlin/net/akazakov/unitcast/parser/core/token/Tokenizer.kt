@@ -139,6 +139,8 @@ internal class Tokenizer(
             for ((index, part) in date.split(DOT).withIndex()) {
                 val digits = part.trimStart()
                 if (index > 0) tokens += Token.Symbol(Span(position - 1, position), DOT, spaceBefore = false)
+                // Nothing follows the last dot of two numbers.
+                if (digits.isEmpty()) break
                 position += part.length - digits.length
                 val span = Span(position, position + digits.length)
                 tokens += Token.Number(span, digits, index == 0 && spaceBefore, digits.toBigDecimal(), digits, true)
@@ -213,8 +215,11 @@ internal class Tokenizer(
     private companion object {
         const val DOT = "."
 
-        /** Day, month and year, or the other way round. */
-        val dateFormat = Regex("""(?:\d{1,2}\. ?\d{1,2}\. ?\d{4}|\d{4}\. ?\d{1,2}\. ?\d{1,2})(?![\d.]*\d)""")
+        /** Day, month and year, or the other way round, or only a day and a month with a dot after each of them. */
+        val dateFormat = Regex(
+            """(?:\d{1,2}\. ?\d{1,2}\. ?\d{4}|\d{4}\. ?\d{1,2}\. ?\d{1,2})(?![\d.]*\d)""" +
+                """|\d{1,2}\. ?\d{1,2}\.(?! ?[\d.])""",
+        )
         const val ASCII_ARROW = "->"
         const val DOUBLE_ASTERISK = "**"
         const val POWER = "^"

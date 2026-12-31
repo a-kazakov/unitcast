@@ -1,8 +1,9 @@
 # The Turkish words. The header of ../common/words.txt explains the lines.
-silent: kaç, kaçtır, ne kadar, ne kadar eder, eder, yapar, kaç eder, kaç yapar, çevir, dönüştür, kaçta, 'e, 'a, 'ye, 'ya, 'i, 'ı, 'u, 'ü, 'yi, 'yı, 'yu, 'yü, 'de, 'da, 'te, 'ta, 'den, 'dan, 'ten, 'tan, 'si, 'sı, 'su, 'sü, 'in, 'ın, 'un, 'ün, 'nin, 'nın, 'nun, 'nün, _e, _a, _ye, _ya, _i, _ı, _u, _ü, _yi, _yı, _yu, _yü, _de, _da, _te, _ta, _den, _dan, _ten, _tan, _si, _sı, _su, _sü, _in, _ın, _un, _ün, _nin, _nın, _nun, _nün, _dir, _dır, _dur, _dür, _tir, _tır, _tur, _tür, _lık, _lik, _luk, _lük
+silent: kadar, 'a kadar, 'e kadar, 'ya kadar, 'ye kadar, kaç, kaçtır, ne kadar, ne kadar eder, eder, yapar, kaç eder, kaç yapar, çevir, dönüştür, kaçta, 'e, 'a, 'ye, 'ya, 'i, 'ı, 'u, 'ü, 'yi, 'yı, 'yu, 'yü, 'de, 'da, 'te, 'ta, 'den, 'dan, 'ten, 'tan, 'si, 'sı, 'su, 'sü, 'in, 'ın, 'un, 'ün, 'nin, 'nın, 'nun, 'nün, _e, _a, _ye, _ya, _i, _ı, _u, _ü, _yi, _yı, _yu, _yü, _de, _da, _te, _ta, _den, _dan, _ten, _tan, _si, _sı, _su, _sü, _in, _ın, _un, _ün, _nin, _nın, _nun, _nün, _dir, _dır, _dur, _dür, _tir, _tır, _tur, _tür, _lık, _lik, _luk, _lük, _a kadar, _e kadar, _ya kadar, _ye kadar, kaldı, arası, arasında, arasındaki, fark
 # --- words of rules
 per: başına, bölü, her
 per-after: için
+how-many: kaç, kaç eder, kaç yapar
 for: -
 for-after: için, boyunca
 over: -
@@ -24,6 +25,7 @@ article: -
 each: her, her bir, tanesi
 percent: yüzde
 percent-before: %, yüzde
+percent-of: -
 of-reversed: 'den, 'dan, 'ten, 'tan, 'ye, 'ya, 'e, 'a, _den, _dan, _ten, _tan, _ye, _ya, _e, _a, 'in, 'ın, 'un, 'ün, 'nin, 'nın, 'nun, 'nün, _in, _ın, _un, _ün, _nin, _nın, _nun, _nün
 more-than: -
 less-than: -
@@ -31,13 +33,15 @@ modulo: mod
 after: -
 before: -
 from: -
+from-after: 'dan, 'den, 'tan, 'ten, _dan, _den, _tan, _ten
 ago: önce, evvel
 ago-before: -
 ahead-before: -
 ahead-after: sonra, içinde
 between: -
 and: ve
-until: ile, -
+until: ile, 'dan, 'den, 'tan, 'ten, _dan, _den, _tan, _ten
+until-after: 'a kadar, 'e kadar, 'ye kadar, 'ya kadar, kadar, _a kadar, _e kadar, _ya kadar, _ye kadar, 'a, 'e, 'ya, 'ye, _a, _e, _ya, _ye
 base: taban
 radix 16: onaltılık, on altılık
 radix 2: ikilik
@@ -63,6 +67,7 @@ this: bu, bu hafta
 next: gelecek, gelecek hafta, önümüzdeki, haftaya
 last: geçen, geçen hafta
 place-ending: -
+place Washington D.C.: Washington
 place London: Londra
 # --- arithmetic
 plus: artı

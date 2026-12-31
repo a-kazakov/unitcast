@@ -1,8 +1,9 @@
 # The French words. The header of ../common/words.txt explains the lines.
-silent: combien de, combien, combien font, combien fait, c'est, convertir, le, les, la, avec une, avec un, avec
+silent: combien de, combien, combien font, combien fait, c'est, convertir, le, les, la, avec une, avec un, avec, combien d'
 # --- words of rules
 per: par, au, à la, à l', le, la, l'
 per-after: -
+how-many: combien de, combien d'
 for: pour, pendant
 for-after: -
 over: sur
@@ -24,6 +25,7 @@ article: un, une
 each: chaque, chacun, chacune
 percent: pour cent, pourcent, pourcents
 percent-before: -
+percent-of: -
 of-reversed: -
 more-than: plus que, plus que les
 less-than: moins que
@@ -31,6 +33,7 @@ modulo: modulo
 after: après
 before: avant
 from: de, du, à partir de, depuis
+from-after: -
 ago: plus tôt
 ago-before: il y a
 ahead-before: dans, d'ici
@@ -38,6 +41,7 @@ ahead-after: plus tard, après
 between: entre
 and: et, et le
 until: à, au, jusqu'à, jusqu'au
+until-after: -
 base: base, en base
 radix 16: hexadécimal
 radix 2: binaire

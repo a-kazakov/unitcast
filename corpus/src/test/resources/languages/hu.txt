@@ -1,0 +1,156 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 mérföld km-ben | 5 miles → kilometers
+5 mérföld kilométerben | 5 miles → kilometers
+5 mérföld hány km | 5 miles → kilometers
+hány kilométer az 5 mérföld | 5 miles → kilometers
+1,80 m lábban | 1,80 meters → feet
+5 láb 3 hüvelyk cm-ben | 5 feet + 3 inches → centimeters
+80 m2 négyzetlábban | 80 meters^2 → feet^2
+80 négyzetméter négyzetlábban | 80 meters^2 → feet^2
+5 köbméter literben | 5 meters^3 → liters
+2 hektár négyzetméterben | 2 hectares → meters^2
+180 font kg-ban | 180 pounds → kilograms
+180 font kilóban | 180 pounds → kilograms
+fél kiló grammban | (1 ÷ 2) kilograms → grams
+másfél kiló grammban | 1,5 kilograms → grams
+20 deka grammban | 20 decagrams → grams
+2 tonna kg-ban | 2 metric tons → kilograms
+5 mázsa kg-ban | 5 quintals → kilograms
+250 gramm unciában | 250 grams → ounces
+kétszázötven gramm unciában | 250 grams → ounces
+2 deci ml-ben | 2 deciliters → milliliters
+3 evőkanál ml-ben | 3 US tablespoons → milliliters
+egy csésze ml-ben | 1 US cup → milliliters
+100 euró forintban | 100 EUR → forint (HUF)
+100 euró hány forint | 100 EUR → forint (HUF)
+mennyi 100 euró forintban | 100 EUR → forint (HUF)
+100 eurót forintra | 100 EUR → forint (HUF)
+válts át 100 dollárt euróra | 100 USD → EUR
+100 dollár euróban | 100 USD → EUR
+100 USD HUF | 100 USD → HUF
+10 000 Ft euróban | 10 000 HUF → EUR
+10000 forint hány euró | 10 000 HUF → EUR
+10 ezer forint euróban | 10 000 HUF → EUR
+ötezer forint euróban | 5000 HUF → EUR
+2 millió forint euróban | 2 000 000 HUF → EUR
+2 M Ft euróban | 2 000 000 HUF → EUR
+kétmillió forint euróban | 2 000 000 HUF → EUR
+másfél millió forint euróban | 1 500 000 HUF → EUR
+2,5 millió Ft dollárban | 2 500 000 HUF → dollár (USD)
+1 234,56 € forintban | 1234,56 EUR → forint (HUF)
+500 e Ft euróban | 500 000 HUF → EUR
+50 cent forintban | 50 euro cents → forint (HUF)
+20 angol font forintban | 20 GBP → forint (HUF)
+37 fok fahrenheitben | 37 degrees Celsius → degrees Fahrenheit
+350 Fahrenheit Celsiusban | 350 degrees Fahrenheit → degrees Celsius
+180 °C °F-ben | 180 degrees Celsius → degrees Fahrenheit
+100 °F Celsiusban | 100 degrees Fahrenheit → degrees Celsius
+500-nak a 20%-a | 20% × 500
+500 Ft-nak a 20%-a | 20% × 500 HUF
+500-nak a 20 százaléka | 20% × 500
+8000 Ft-ból 20% kedvezmény | 8000 HUF − 20% × 8000 HUF
+8000 Ft-ra 20% kedvezmény | 8000 HUF − 20% × 8000 HUF
+20% kedvezmény 8000 forintból | 8000 HUF − 20% × 8000 HUF
+8000 Ft - 20% | 8000 HUF − 20% × 8000 HUF
+8000 Ft mínusz 20% | 8000 HUF − 20% × 8000 HUF
+1000 Ft + 27% | 1000 HUF + 27% × 1000 HUF
+100 km/h m/s-ban | 100 kilometers/hour → meters/second
+120 km/h mph-ban | 120 kilometers/hour → miles/hour
+1200 Ft/kg * 30 dkg | 1200 HUF/kilogram × 30 decagrams
+3000 Ft/óra * 8 óra | 3000 HUF/hour × 8 hours
+3000 Ft óránként | 3000 HUF/hour
+óránként 3000 Ft | 3000 HUF/hour
+óránként 3000 forint * 8 óra | 3000 HUF/hour × 8 hours
+3000 Ft óránként * 8 óra | 3000 HUF/hour × 8 hours
+kilónként 1200 Ft | 1200 HUF/kilogram
+1200 forint kilónként | 1200 HUF/kilogram
+240 km / 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+6 liter/100 km mpg-ben | 6 liters/100 kilometers → miles/US gallon
+100 lóerő kW-ban | 100 metric horsepower → kilowatts
+100 LE kW-ban | 100 metric horsepower → kilowatts
+10 000 Ft / 5 fő | 10 000 HUF ÷ 5 people
+2,5 óra percben | 2,5 hours → minutes
+két és fél óra percben | (2 + 1 ÷ 2) hours → minutes
+másfél óra percben | 1,5 hours → minutes
+fél óra percben | (1 ÷ 2) hours → minutes
+negyed óra percben | (1 ÷ 4) hours → minutes
+háromnegyed óra percben | 0,75 hours → minutes
+1 óra 20 perc másodpercben | 1 hour + 20 minutes → seconds
+2 nap órában | 2 days → hours
+15:00 tokiói idő szerint | December 31, 2026, 15:00 Tokyo
+15:00 tokiói idő | December 31, 2026, 15:00 Tokyo
+15:00 magyar idő szerint New Yorkban | December 30, 2026, 15:00 Budapest → New York
+15:00 Londonban | December 30, 2026, 15:00 London, United Kingdom
+hány óra van Tokióban | December 30, 2026, 19:00 Berlin → Tokyo
+hány óra van most New Yorkban | December 30, 2026, 19:00 Berlin → New York
+mennyi az idő Londonban | December 30, 2026, 19:00 Berlin → London, United Kingdom
+mennyi az idő Moszkvában | December 30, 2026, 19:00 Berlin → Moscow
+pontos idő Budapesten | December 30, 2026, 19:00 Berlin → Budapest
+idő Párizsban | December 30, 2026, 19:00 Berlin → Paris
+délután 3 órakor Londonban | December 30, 2026, 15:00 London, United Kingdom
+délután 3-kor | December 30, 2026, 15:00 Berlin
+reggel 9-kor Londonban | December 30, 2026, 9:00 London, United Kingdom
+este 8 Bécsben | December 30, 2026, 20:00 Vienna
+15 órakor | December 30, 2026, 15:00 Berlin
+holnap 15:00 | December 31, 2026, 15:00 Berlin
+holnap 15:00-kor | December 31, 2026, 15:00 Berlin
+holnap délután 3-kor | December 31, 2026, 15:00 Berlin
+pénteken 20:00-kor | January 1, 2027, 20:00 Berlin
+jövő hétfő | January 4, 2027
+jövő hétfőn | January 4, 2027
+2026. január 15. | January 15, 2026
+január 15. | January 15, 2027
+május 1-jén | May 1, 2027
+3 nap múlva | December 30, 2026 + 3 days
+3 nappal ezelőtt | December 30, 2026 − 3 days
+egy hét múlva | December 30, 2026 + 1 week
+két héttel ezelőtt | December 30, 2026 − 2 weeks
+2 óra múlva | December 30, 2026, 19:00 Berlin + 2 hours
+3 napja | December 30, 2026 − 3 days
+9:00-tól 17:30-ig | 17:30 − 9:00
+január 1-től március 15-ig | March 15, 2027 − January 1, 2027
+háromszor öt | 3 × 5
+tízszer három plusz kettő | 10 × 3 + 2
+3 szorozva 4-gyel | 3 × 4
+100 osztva 4-gyel | 100 ÷ 4
+5 a négyzeten | 5^2
+négyzetgyök 16 | sqrt(16)
+gyök 16 | sqrt(16)
+16 négyzetgyöke | sqrt(16)
+27 köbgyöke | cbrt(27)
+köbgyök 27 | cbrt(27)
+szinusz 30 fok | sin(30 degrees)
+5 A | 5 amperes
+5 faktoriális | factorial(5)
+255 kettes számrendszerben | 255 → base 2
+4 x 5 méter | 4 meters × 5 meters
+hány perc az 2 óra | 2 hours → minutes
+hány óra van Szegeden | December 30, 2026, 19:00 Berlin → Szeged
+hány óra van Bukarestben | December 30, 2026, 19:00 Berlin → Bucharest
+hány óra van Los Angelesben | December 30, 2026, 19:00 Berlin → Los Angeles
+hány óra van San Franciscóban | December 30, 2026, 19:00 Berlin → San Francisco
+hány óra van Pécsett | December 30, 2026, 19:00 Berlin → Pécs
+18:00 New York-i idő szerint | December 30, 2026, 18:00 New York
+18:00 pekingi idő Budapesten | December 31, 2026, 18:00 Beijing → Budapest
+délután háromkor | December 30, 2026, 15:00 Berlin
+hány dollár az 5000 forint | 5000 HUF → dollár (USD)
+50 nm négyzetlábban | 50 meters^2 → feet^2
+havi 500 000 Ft euróban | 500 000 HUF/30,436875 days → EUR/month (30,436875 days)
+sin(30 fok) | sin(30 degrees)
+háromszáznegyvenöt forint | 345 HUF
+harmincöt fok fahrenheitben | 35 degrees Celsius → degrees Fahrenheit
+20% kedvezmény 8000 Ft-ra | 8000 HUF − 20% × 8000 HUF
+napi 8 óra * 5 nap | 8 hours/day × 5 days
+5 mérföldet kilométerre | 5 miles → kilometers
+12 col cm-ben | 12 inches → centimeters
+hány gramm egy font | 1 pound → grams
+hány cm egy hüvelyk | 1 inch → centimeters
+hány gramm van egy fontban | 1 pound → grams
+9-től 17 óráig | 17:00 − 9:00
+9 órától 17 óráig | 17:00 − 9:00
+5000 Ft 20%-a | 20% × 5000 HUF
+hány cm 5 láb | 5 feet → centimeters
+12 négyzete | 12^2
+január 1-től 3 nap múlva | January 1, 2027 + 3 days
+1-től délután 5-ig | 17:00 − 13:00
+hány gramm a kiló | 1 kilogram → grams

@@ -103,10 +103,22 @@ public data class DateValue(val date: LocalDate, override val span: Span) : Node
  * In a finished tree it only appears in the difference of two of them, and its [zone] is `null`. Everywhere
  * else the parser has replaced it by a [Moment].
  */
-public data class TimeOfDay(val time: LocalTime, val zone: NamedZone?, override val span: Span) : Node()
+public data class TimeOfDay(
+    val time: LocalTime,
+    val zone: NamedZone?,
+    override val span: Span,
+    /** Whether its word is of a clock that starts to count at another hour, which shows each number twice a day. */
+    val isShifted: Boolean = false,
+) : Node()
 
 /** The moment when the clocks of a [zone] show [dateTime]. A gap or an overlap of the clocks is not resolved here. */
-public data class Moment(val dateTime: LocalDateTime, val zone: NamedZone, override val span: Span) : Node()
+public data class Moment(
+    val dateTime: LocalDateTime,
+    val zone: NamedZone,
+    override val span: Span,
+    /** That of the time of day in the text. */
+    val isShifted: Boolean = false,
+) : Node()
 
 /** The moment that is a number of [seconds] after the Unix epoch. */
 public data class Timestamp(val seconds: Node, override val span: Span) : Node(listOf(seconds))

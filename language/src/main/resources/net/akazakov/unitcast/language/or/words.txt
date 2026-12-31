@@ -1,0 +1,306 @@
+# The Odia words. The header of ../common/words.txt explains the lines.
+# Endings follow a word directly or after a zero-width non-joiner.
+silent: କେତେ, କେତେ ହେବ, କେତେ ହୁଏ, କେତେ ହୋଇଥାଏ, କେତେ ଅଟେ, କେତୋଟି, କେତେଟି, କେତେଟା, ହେବ, ହୁଏ, ହୋଇଥାଏ, ଅଛି, ଅଟେ, ହେଉଛି, ହେଲା, କଣ, କ'ଣ, କ’ଣ, ବଦଳାନ୍ତୁ, ବଦଳାଅ, ପରିବର୍ତ୍ତନ କରନ୍ତୁ, ପରିବର୍ତ୍ତନ କର, ରୂପାନ୍ତର, ରୂପାନ୍ତର କରନ୍ତୁ, ରୂପାନ୍ତର କର, ରୂପାନ୍ତରଣ, କନଭର୍ଟ, କନଭର୍ଟ କରନ୍ତୁ, କନଭର୍ଟ କର, କରନ୍ତୁ, କୁହନ୍ତୁ, କୁହ, ଦୟାକରି, ହିସାବ କରନ୍ତୁ, ପ୍ରାୟ, ପାଖାପାଖି, ମୋଟ, ଦାମ୍, ଦାମ, ମୂଲ୍ୟ, ଏବେ, ବର୍ତ୍ତମାନ, ପର୍ଯ୍ୟନ୍ତ, ଯାଏଁ, ଯାଏ, ‌, ‍, _ରେ, _କୁ, _ର, _ଟି, _ଗୁଡ଼ିକ, ରେ, କୁ, ର, ଟି, ଭିତରେ, _ ଭିତରେ
+# --- words of rules
+per: ପ୍ରତି, ପର୍, ପର
+per-after: ପାଇଁ
+how-many: କେତେ, କେତେ ହେବ, କେତେ ହୁଏ, କେତେ ହୋଇଥାଏ, କେତେ ଅଟେ
+for: ବେଗରେ, _ର ବେଗରେ, ସ୍ପିଡରେ, ସ୍ପିଡ଼ରେ, ଗତିରେ
+for-after: ପାଇଁ
+over: -
+in: କେତେ, ମାନେ, ଅର୍ଥାତ୍, ସମାନ
+to: _ରୁ, ରୁ, ଠାରୁ, _ଠାରୁ, ଠୁ, _ଠୁ, ଟୁ
+into: -
+of: -
+of-after: -
+on: -
+off: -
+percent-off: -
+off-after: ରିହାତି, ଛାଡ଼, ଛାଡ, ଡିସକାଉଣ୍ଟ, ଡିସ୍କାଉଣ୍ଟ, ଡିସକାଉଣ୍ଟ୍, କମ୍, କମ, ଅଫ୍, ଅଫ
+off-before: -
+by: ବାଇ, x
+choose: -
+at: ଦରରେ, _ ଦରରେ, ହିସାବରେ, _ ହିସାବରେ, ହାରରେ
+at-after: ବେଗରେ, ବେଗ
+article: ଏକ, ଗୋଟିଏ, ଗୋଟେ
+each: ପ୍ରତି, ପ୍ରତ୍ୟେକ
+percent: ପ୍ରତିଶତ, ପରସେଣ୍ଟ, ପର୍ସେଣ୍ଟ, ପରସେଣ୍ଟ୍, ଶତାଂଶ, ଶତକଡ଼ା
+percent-before: ଶତକଡ଼ା, ଶତକଡା
+percent-of: -
+of-reversed: _ର, ର, ଉପରେ, _ ଉପରେ, _ର ଉପରେ, ର ଉପରେ, _ରେ, ରେ, _କୁ, କୁ, _ରୁ, ରୁ
+more-than: -
+less-than: -
+modulo: ମଡ୍ୟୁଲୋ, ମଡ୍
+after: -
+before: -
+from: -
+from-after: _ରୁ, ରୁ, ଠାରୁ, _ଠାରୁ, ଠୁ, _ଠୁ
+ago: ପୂର୍ବେ, ପୂର୍ବରୁ, ଆଗରୁ, ଆଗେ, ତଳେ, _ ତଳେ, _ର ପୂର୍ବେ
+ago-before: -
+ahead-before: ଆଉ, ଆସନ୍ତା, ଆଗାମୀ
+ahead-after: ପରେ, _ ପରେ, _ର ପରେ, ବାଦ୍, ବାଦ, ଭିତରେ, _ରେ, ରେ
+between: -
+and: ଏବଂ, ଓ, ଆଉ, ଆଣ୍ଡ
+until: _ରୁ, ରୁ, ଠାରୁ, _ଠାରୁ, ଠୁ, _ଠୁ, ପର୍ଯ୍ୟନ୍ତ, ଯାଏଁ, ଯାଏ
+until-after: ପର୍ଯ୍ୟନ୍ତ, ଯାଏଁ, ଯାଏ
+base: ଆଧାର
+radix 16: ହେକ୍ସାଡେସିମାଲ୍, ହେକ୍ସାଡେସିମାଲ, ହେକ୍ସ
+radix 2: ବାଇନାରୀ, ଦ୍ୱିଆଧାରୀ
+radix 8: ଅକ୍ଟାଲ୍, ଅକ୍ଟାଲ
+radix 10: ଡେସିମାଲ୍, ଡେସିମାଲ
+decimal-mark: ଦଶମିକ, ପଏଣ୍ଟ, ପଏଣ୍ଟ୍
+# --- dates and times
+ordinal: ତାରିଖ, ତାରିଖରେ
+era: -
+now: ଏବେ, ସମୟ, ବର୍ତ୍ତମାନ, ବର୍ତ୍ତମାନ ସମୟ, ବର୍ତ୍ତମାନର ସମୟ, ଏବେ ସମୟ, ସମୟ କେତେ, ଏବେ ସମୟ କେତେ, ବର୍ତ୍ତମାନ ସମୟ କେତେ, ସମୟ କେତେ ହେଲା, ଏବେ ସମୟ କେତେ ହେଲା, କେତେଟା ବାଜିଛି, ଏବେ କେତେଟା ବାଜିଛି, କେତେ ଟା ବାଜିଛି, କେତେଟା ବାଜିଲା, କେତେଟା ବାଜୁଛି, କେତେ ବାଜିଛି, ଏବେ କେତେ ବାଜିଛି, କେତେ ସମୟ, କେତେ ସମୟ ହେଲା, ଟାଇମ୍, ଟାଇମ, ଟାଇମ୍ କେତେ, ଟାଇମ କେତେ
+from-today 1: କାଲି, ଆସନ୍ତା କାଲି, କାଲିକୁ
+from-today 2: ପଅରଦିନ, ପଅରିଦିନ
+from-today -1: ଗତ କାଲି
+noon: ଦିନ 12ଟା, ଦିନ 12 ଟା, ମଧ୍ୟାହ୍ନ 12ଟା, ମଧ୍ୟାହ୍ନ 12 ଟା
+midnight: ମଧ୍ୟରାତ୍ରି, ମଧ୍ୟରାତ୍ରିରେ, ଅଧରାତି, ଅଧରାତିରେ
+before-noon: ସକାଳ, ସକାଳେ, ସକାଳୁ, ଭୋର, ଭୋରରେ, ପୂର୍ବାହ୍ନ, ଏଏମ୍
+after-noon: ସନ୍ଧ୍ୟା, ସନ୍ଧ୍ୟାରେ, ଅପରାହ୍ନ, ଅପରାହ୍ଣ, ଉପରବେଳା, ଉପରଓଳି, ଖରାବେଳେ, ମଧ୍ୟାହ୍ନ, ପିଏମ୍, ସଞ୍ଜ, ଦ୍ୱିପ୍ରହର, ଦିପହର
+night: ରାତି, ରାତିରେ
+oclock: ଟା, _ଟା, ଟାରେ, _ଟାରେ, ଟାବେଳେ, _ଟାବେଳେ, ଟା ବେଳେ, _ଟା ବେଳେ, ଟାର, _ଟାର, ଘଟିକା, ଘଟିକାରେ
+oclock-before: -
+and-half: -
+past-oclock: ମିନିଟ୍, ମିନିଟ, ମିନିଟରେ
+zone-before: -
+zone-after: ସମୟ, _ ସମୟ, _ର ସମୟ, ସମୟରେ, ସମୟ ଅନୁସାରେ, _ ସମୟ ଅନୁସାରେ, ଟାଇମ୍, ଟାଇମ
+month 1: ଜାନୁୟାରୀ, ଜାନୁଆରି
+month 2: ଫେବ୍ରୁଆରୀ, ଫେବୃୟାରୀ
+month 3: ମାର୍ଚ
+month 4: ଏପ୍ରିଲ, ଅପ୍ରେଲ୍, ଏପ୍ରିଲ୍
+month 5: ମେ
+month 6: ଜୁନ୍
+month 8: ଅଗଷ୍ଟ୍
+month 9: ସେପ୍ଟେମ୍ବର୍
+month 10: ଅକ୍ଟୋବର୍
+month 11: ନଭେମ୍ବର୍
+month 12: ଡିସେମ୍ବର୍
+this: ଏହି, ଏଇ, ଚଳିତ
+next: ଆସନ୍ତା, ଆଗାମୀ, ଆସୁଥିବା, ପରବର୍ତ୍ତୀ
+last: ଗତ, ବିଗତ, ଗଲା
+place-ending: -
+place Washington D.C.: ୱାଶିଂଟନ
+place Delhi: ଦିଲ୍ଲୀ, ନୂଆଦିଲ୍ଲୀ, ନୂଆ ଦିଲ୍ଲୀ
+place Mumbai: ମୁମ୍ବାଇ, ବମ୍ବେ
+place Bhubaneswar: ଭୁବନେଶ୍ୱର, ଭୁବନେଶ୍ବର, ଭୁବନେଶ୍ଵର
+place Cuttack: କଟକ
+place Rourkela: ରାଉରକେଲା
+place Puri: ପୁରୀ
+place Brahmapur: ବ୍ରହ୍ମପୁର, ବରହମପୁର
+place Sambalpur: ସମ୍ବଲପୁର
+place Kolkata: କଲିକତା, କୋଲକାତା
+place Bengaluru: ବେଙ୍ଗାଳୁରୁ, ବାଙ୍ଗାଲୋର, ବେଙ୍ଗଲୁରୁ
+place Hyderabad: ହାଇଦ୍ରାବାଦ
+place Chennai: ଚେନ୍ନାଇ
+place London: ଲଣ୍ଡନ, ଲଣ୍ଡନ୍
+place New York: ନ୍ୟୁୟର୍କ, ନ୍ୟୁୟର୍କ୍, ନ୍ୟୁ ୟର୍କ, ନ୍ୟୁ ୟୋର୍କ, ନ୍ୟୁୟୋର୍କ
+place Tokyo: ଟୋକିଓ, ଟୋକିୟୋ
+place Dubai: ଦୁବାଇ, ଡୁବାଇ
+place Paris: ପ୍ୟାରିସ, ପ୍ୟାରିସ୍, ପେରିସ
+place Sydney: ସିଡନୀ, ସିଡ୍‌ନୀ, ସିଡନି
+place Singapore: ସିଙ୍ଗାପୁର
+place Jaipur: ଜୟପୁର
+place Beijing: ବେଜିଂ, ଚୀନ, ଚୀନ୍
+place Bangkok: ବ୍ୟାଙ୍କକ
+place Seattle: ସିଆଟଲ
+place Doha: ଦୋହା, କାତାର
+place San Francisco: ସାନଫ୍ରାନ୍ସିସ୍କୋ, ସାନ ଫ୍ରାନ୍ସିସ୍କୋ
+place Los Angeles: ଲସଏଞ୍ଜେଲ୍ସ, ଲସ ଏଞ୍ଜେଲ୍ସ
+place Pune: ପୁଣେ
+place Surat: ସୁରଟ
+place Visakhapatnam: ବିଶାଖାପାଟଣା
+place Moscow: ମସ୍କୋ, ମସ୍କୋଉ
+place Washington: ୱାଶିଂଟନ, ୱାସିଂଟନ
+place United States: ଆମେରିକା
+place United Kingdom: ଇଂଲଣ୍ଡ, ବ୍ରିଟେନ
+# Names of places without the zero-width characters that the generated names have.
+place Kinshasa: କିନସାସ୍
+place Laayoune: ଏଲ୍ ଏୟନ୍
+place Addis Ababa: ଆଦିସ୍ ଆବାବା
+place Blantyre: ବ୍ଲାଣ୍ଟାୟାର୍
+place Lagos, Nigeria: ଲାଗୋସ୍
+place Khartoum: ଖରଟୌମ୍
+place Freetown: ଫ୍ରିଟାଉନ୍
+place Mbabane: ବାବେନ୍
+place Tunis: ଟୁନିସ୍
+place Dar es Salaam: ଡର୍ ଇସ୍ ସାଲାମ
+place Rio Gallegos: ରିଓ ଗାଲ୍ଲେଗସ୍
+place San Juan, Puerto Rico: ସାନ୍ ଜୁଆନ
+place San Luis, Argentina: ସାନ୍ ଲୁଇସ୍
+place San Miguel de Tucumán: ଟୁକୁମାନ୍
+place Buenos Aires: ବୁଏନସ୍ ଏରିସ୍
+place La Paz, Bolivia: ଲା ପାଜ୍
+place Manaus: ମାନାଉସ୍
+place Santarém, Brazil: ସାଣ୍ଟାରେମ୍
+place Dawson: ଡସନ୍
+place Punta Arenas: ପୁଣ୍ଟା ଏରିନାସ୍
+place Asunción: ଆସନସିଅନ୍
+place Pontianak: ପୋଣ୍ଟିଆନାକ୍
+place Makassar: ମାକାସାର୍
+place Baghdad: ବାଗଦାଦ୍
+place Bishkek: ବିଶକେକ୍
+place Phnom Penh: ଫନୋମ୍ ପେନହ
+place Oral: ଓରାଲ୍
+place Aktobe: ଆକଟୋବ୍
+place Vientiane: ଭିଏଣ୍ଟିଏନ୍
+place Yangon: ୟାଙ୍ଗୁନ୍
+place Hovd: ହୋଭଡ୍
+place Ulaanbaatar: ଉଲାନ୍ବାଟର୍
+place Hebron: ହେବ୍ରନ୍
+place Ashgabat: ଆଶ୍ଗାବୋଟ୍
+place Ho Chi Minh City: ହୋ ଚି ମିନ୍ ସିଟି
+place Aden: ଏଡେନ୍
+place Perth: ପର୍ଥ୍
+place Darwin: ଡାରୱିନ୍
+place Adelaide: ଆଡିଲେଡ୍
+place Broken Hill: ବ୍ରୋକେନ୍ ହିଲ୍
+place Lindeman: ଲିଣ୍ଡେମ୍ୟାନ୍
+place Brisbane: ବ୍ରିସବେନ୍
+place Isle of Man: ଆଇଲ୍ ଅଫ୍ ମ୍ୟାନ୍
+place Belgrade: ବେଲଗ୍ରେଡ୍
+place Stockholm: ଷ୍ଟକହୋମ୍, ସ୍ୱିଡେନ୍
+place Cocos: କୋକୋସ୍
+place Chagos: ଚାଗୋସ୍
+place Maldives: ମାଲଦିଭସ୍
+place Easter: ଇଷ୍ଟର୍
+place Truk: ଚୂକ୍
+place Norfolk, Virginia: ନରଫୋକ୍
+place Chatham: ଚାଥାମ୍
+place Marquesas: ମାର୍କ୍ୱେସାସ୍
+place Gambier: ଗାମ୍ବିୟର୍
+place Port Moresby: ପୋର୍ଟ୍ ମୋରେସବି
+place Bougainville: ବୌଗେନ୍ଭିଲ୍ଲେ
+place Pitcairn: ପିଟକାରିନ୍, ପିଟକାଇରିନ୍ ଦ୍ୱୀପପୁଞ୍ଜ
+place Midway: ମିଡ୍ୱେ
+place Efate: ଇଫେଟ୍
+place Wallis: ୱାଲିସ୍
+place Ascension Island: ଆସେନସିଅନ୍ ଦ୍ୱୀପ
+place Bouvet Island: ବୌଭେଟ୍ ଦ୍ୱୀପ
+place Cook Islands: କୁକ୍ ଦ୍ୱୀପପୁଞ୍ଜ
+place Clipperton Island: କ୍ଲିପରଟନ୍ ଦ୍ୱୀପ
+place Sark: ସର୍କ୍
+place Cuba: କ୍ୟୁବା
+place Dominican Republic: ଡୋମିନିକାନ୍ ସାଧାରଣତନ୍ତ୍ର
+place Quito: ଇକ୍ୱେଡର୍
+place Falkland Islands: ଫକ୍ଲ୍ୟାଣ୍ଡ ଦ୍ଵୀପପୁଞ୍ଜ
+place Hong Kong SAR China: ହଂ କଂ ଏସଏଆର୍ ଚାଇନା
+place Heard Island & McDonald Islands: ହାର୍ଡ୍ ଏବଂ ମ୍ୟାକଡୋନାଲ୍ଡ ଦ୍ୱୀପପୁଞ୍ଜ
+place Honduras: ହୋଣ୍ଡୁରାସ୍
+place British Indian Ocean Territory: ବ୍ରିଟିଶ୍ ଭାରତୀୟ ମହାସାଗର କ୍ଷେତ୍ର
+place St. Kitts & Nevis: ସେଣ୍ଟ କିଟସ୍ ଏବଂ ନେଭିସ୍
+place Cayman Islands: କେମ୍ୟାନ୍ ଦ୍ୱୀପପୁଞ୍ଜ
+place Kazakhstan: କାଜାଖସ୍ତାନ୍
+place Liechtenstein: ଲିକ୍ଟନ୍ଷ୍ଟାଇନ୍
+place Macao SAR China: ମାକାଉ ଏସଏଆର୍ ଚାଇନା
+place Mozambique: ମୋଜାମ୍ବିକ୍
+place St. Pierre & Miquelon: ସେଣ୍ଟ ପିଏରେ ଏବଂ ମିକ୍ୱେଲନ୍
+place Solomon Islands: ସୋଲୋମନ୍ ଦ୍ୱୀପପୁଞ୍ଜ
+place Svalbard & Jan Mayen: ସାଲବାର୍ଡ ଏବଂ ଜାନ୍ ମାୟେନ୍
+place Tristan da Cunha: ଟ୍ରାଇଷ୍ଟନ୍ ଦା କୁନ୍ଚା
+place Turks & Caicos Islands: ତୁର୍କସ୍ ଏବଂ କାଇକୋସ୍ ଦ୍ୱୀପପୁଞ୍ଜ
+place U.S. Outlying Islands: ଯୁକ୍ତରାଷ୍ଟ୍ର ଆଉଟ୍ଲାଇଙ୍ଗ ଦ୍ଵୀପପୁଞ୍ଜ
+place British Virgin Islands: ବ୍ରିଟିଶ୍ ଭର୍ଜିନ୍ ଦ୍ୱୀପପୁଞ୍ଜ
+place Alwar: ଅଲ୍ୱର୍
+# --- arithmetic
+plus: ଯୋଗ, ମିଶାଣ, ଯୁକ୍ତ, ପ୍ଲସ୍, ପ୍ଲସ, ମିଶାଅ
+minus: ବିୟୋଗ, ଫେଡ଼ାଣ, ଫେଡାଣ, ବିଯୁକ୍ତ, ମାଇନସ୍, ମାଇନସ
+times: ଗୁଣନ, ଗୁଣ, ଗୁଣା, ଗୁଣିତ, ଇଣ୍ଟୁ
+divided-by: ଭାଗ, ହରଣ, ଭାଗ କର
+to-the-power-of: ର ଘାତ, _ର ଘାତ, ଘାତ, ପାୱାର
+exponent-after 2: ର ବର୍ଗ, _ର ବର୍ଗ, ସ୍କୋୟାର
+exponent-after 3: ର ଘନ, _ର ଘନ
+exponent-before 2: ବର୍ଗ, ସ୍କୋୟାର, ସ୍କୋୟାର୍
+exponent-before 3: ଘନ, କ୍ୟୁବିକ୍, କ୍ୟୁବିକ
+dozen: ଡଜନ, ଡଜନ୍
+part 2: ଅଧା, ଅଧ, ଅର୍ଦ୍ଧ, ଅର୍ଧ, ଅଧେ
+part 3: ତୃତୀୟାଂଶ, ଏକ ତୃତୀୟାଂଶ
+part 4: ଚତୁର୍ଥାଂଶ, ଏକ ଚତୁର୍ଥାଂଶ, ପାଆ, ପାଏ
+letters-alone 3: k
+letters 6: -
+letters 9: -
+letters 12: -
+number 0.75: ପଉଣେ, ପୌଣେ
+number 1: ଗୋଟିଏ, ଗୋଟେ, ଗୋଟେକ
+number 1.25: ସୱା, ସବା
+number 1.5: ଦେଢ଼, ଦେଢ
+number 1.75: ପଉଣେ ଦୁଇ, ପୌଣେ ଦୁଇ, ପୌନେ ଦୁଇ, ପଉଣେ 2, ପୌଣେ 2, ପୌନେ 2
+number 2.5: ଅଢ଼େଇ, ଅଢେଇ, ଅଢ଼ାଇ
+number 2.75: ପଉଣେ ତିନି, ପୌଣେ ତିନି, ପୌନେ ତିନି, ପଉଣେ 3, ପୌଣେ 3, ପୌନେ 3
+number 3.5: ସାଢ଼େ ତିନି, ସାଢ଼େ 3, ସାଢେ ତିନି, ସାଢେ 3
+number 4.5: ସାଢ଼େ ଚାରି, ସାଢ଼େ 4, ସାଢେ ଚାରି, ସାଢେ 4
+number 5.5: ସାଢ଼େ ପାଞ୍ଚ, ସାଢ଼େ 5, ସାଢେ ପାଞ୍ଚ, ସାଢେ 5
+number 6.5: ସାଢ଼େ ଛଅ, ସାଢ଼େ 6, ସାଢେ ଛଅ, ସାଢେ 6
+number 7.5: ସାଢ଼େ ସାତ, ସାଢ଼େ 7, ସାଢେ ସାତ, ସାଢେ 7
+number 8.5: ସାଢ଼େ ଆଠ, ସାଢ଼େ 8, ସାଢେ ଆଠ, ସାଢେ 8
+number 9.5: ସାଢ଼େ ନଅ, ସାଢ଼େ 9, ସାଢେ ନଅ, ସାଢେ 9
+number 10.5: ସାଢ଼େ ଦଶ, ସାଢ଼େ 10, ସାଢେ ଦଶ, ସାଢେ 10
+number 11.5: ସାଢ଼େ ଏଗାର, ସାଢ଼େ 11, ସାଢେ ଏଗାର, ସାଢେ 11
+number 12.5: ସାଢ଼େ ବାର, ସାଢ଼େ 12, ସାଢେ ବାର, ସାଢେ 12
+number 6: ଛ
+number 12: ବାର
+number 20: କୋଡିଏ
+number 60: ଷାଠିଏ, ଷାଠେ
+number 80: ଅଶି
+number 90: ନବ୍ବେ
+number 99: ଅନେଶ୍ୱତ
+number 100: ଶହ, ଏକ ଶହ, ଏକଶହ, ଏକ ଶହେ
+number 150: ଦେଢ଼ ଶହ, ଦେଢ଼ଶହ
+number 200: ଦୁଇଶହ
+number 250: ଅଢ଼େଇ ଶହ, ଅଢ଼େଇଶହ
+number 300: ତିନିଶହ
+number 400: ଚାରିଶହ
+number 500: ପାଞ୍ଚଶହ
+number 600: ଛଅଶହ
+number 700: ସାତଶହ
+number 800: ଆଠଶହ
+number 900: ନଅଶହ
+number 1000: ହଜାର, ହଜାରେ
+number 100000: ଲକ୍ଷ, ଲକ୍ଷେ, ଲାଖ
+number 1000000: ମିଲିୟନ, ମିଲିୟନ୍, ନିୟୁତ
+number 10000000: କୋଟି, କୋଟିଏ
+number 1000000000: ବିଲିୟନ, ବିଲିୟନ୍, ଅର୍ବୁଦ
+number 1000000000000: ଟ୍ରିଲିୟନ, ଟ୍ରିଲିୟନ୍
+# --- functions; the international names are always known
+function sqrt: ବର୍ଗମୂଳ, ବର୍ଗ ମୂଳ, ସ୍କୋୟାର ରୁଟ
+function cbrt: ଘନମୂଳ, ଘନ ମୂଳ
+function sin: ସାଇନ୍, ସାଇନ
+function cos: କୋସାଇନ୍, କୋସାଇନ
+function tan: ଟାଞ୍ଜେଣ୍ଟ
+function ln: ପ୍ରାକୃତିକ ଲଗାରିଦମ
+function log: ଲଗାରିଦମ, ଲଗ୍
+function abs: ପରମ ମାନ
+function average: ହାରାହାରି
+function sum: ସମଷ୍ଟି, ଯୋଗଫଳ
+function min: ସର୍ବନିମ୍ନ
+function max: ସର୍ବାଧିକ, ସର୍ବୋଚ୍ଚ
+function factorial: ଫ୍ୟାକ୍ଟୋରିଆଲ୍, ଫ୍ୟାକ୍ଟୋରିଆଲ
+function-after sqrt: ର ବର୍ଗମୂଳ, _ର ବର୍ଗମୂଳ, ର ବର୍ଗ ମୂଳ, _ର ବର୍ଗ ମୂଳ, ବର୍ଗମୂଳ
+function-after cbrt: ର ଘନମୂଳ, _ର ଘନମୂଳ, ଘନମୂଳ
+function-after factorial: ର ଫ୍ୟାକ୍ଟୋରିଆଲ, _ର ଫ୍ୟାକ୍ଟୋରିଆଲ, ଫ୍ୟାକ୍ଟୋରିଆଲ, ର ଫ୍ୟାକ୍ଟୋରିଆଲ୍, _ର ଫ୍ୟାକ୍ଟୋରିଆଲ୍, ଫ୍ୟାକ୍ଟୋରିଆଲ୍
+number 2.25: ସୱା ଦୁଇ, ସବା ଦୁଇ, ସୱା 2, ସବା 2
+number 3.25: ସୱା ତିନି, ସବା ତିନି, ସୱା 3, ସବା 3
+number 4.25: ସୱା ଚାରି, ସବା ଚାରି, ସୱା 4, ସବା 4
+number 3.75: ପଉଣେ ଚାରି, ପୌଣେ ଚାରି, ପୌନେ ଚାରି, ପଉଣେ 4, ପୌଣେ 4, ପୌନେ 4
+number 5.25: ସୱା ପାଞ୍ଚ, ସବା ପାଞ୍ଚ, ସୱା 5, ସବା 5
+number 4.75: ପଉଣେ ପାଞ୍ଚ, ପୌଣେ ପାଞ୍ଚ, ପୌନେ ପାଞ୍ଚ, ପଉଣେ 5, ପୌଣେ 5, ପୌନେ 5
+number 6.25: ସୱା ଛଅ, ସବା ଛଅ, ସୱା ଛ, ସବା ଛ, ସୱା 6, ସବା 6
+number 5.75: ପଉଣେ ଛଅ, ପୌଣେ ଛଅ, ପୌନେ ଛଅ, ପଉଣେ ଛ, ପୌଣେ ଛ, ପୌନେ ଛ, ପଉଣେ 6, ପୌଣେ 6, ପୌନେ 6
+number 7.25: ସୱା ସାତ, ସବା ସାତ, ସୱା 7, ସବା 7
+number 6.75: ପଉଣେ ସାତ, ପୌଣେ ସାତ, ପୌନେ ସାତ, ପଉଣେ 7, ପୌଣେ 7, ପୌନେ 7
+number 8.25: ସୱା ଆଠ, ସବା ଆଠ, ସୱା 8, ସବା 8
+number 7.75: ପଉଣେ ଆଠ, ପୌଣେ ଆଠ, ପୌନେ ଆଠ, ପଉଣେ 8, ପୌଣେ 8, ପୌନେ 8
+number 9.25: ସୱା ନଅ, ସବା ନଅ, ସୱା 9, ସବା 9
+number 8.75: ପଉଣେ ନଅ, ପୌଣେ ନଅ, ପୌନେ ନଅ, ପଉଣେ 9, ପୌଣେ 9, ପୌନେ 9
+number 10.25: ସୱା ଦଶ, ସବା ଦଶ, ସୱା 10, ସବା 10
+number 9.75: ପଉଣେ ଦଶ, ପୌଣେ ଦଶ, ପୌନେ ଦଶ, ପଉଣେ 10, ପୌଣେ 10, ପୌନେ 10
+number 11.25: ସୱା ଏଗାର, ସବା ଏଗାର, ସୱା 11, ସବା 11
+number 10.75: ପଉଣେ ଏଗାର, ପୌଣେ ଏଗାର, ପୌନେ ଏଗାର, ପଉଣେ 11, ପୌଣେ 11, ପୌନେ 11
+number 12.25: ସୱା ବାର, ସବା ବାର, ସୱା 12, ସବା 12
+number 11.75: ପଉଣେ ବାର, ପୌଣେ ବାର, ପୌନେ ବାର, ପଉଣେ 12, ପୌଣେ 12, ପୌନେ 12
+number 35: ପଇଁତିରିଶ
+number 45: ପଇଁଚାଳିଶ
+number 75: ପଞ୍ଚସ୍ତରୀ, ପଞ୍ଚସ୍ତରି
+number 85: ପଞ୍ଚାଅଶୀ

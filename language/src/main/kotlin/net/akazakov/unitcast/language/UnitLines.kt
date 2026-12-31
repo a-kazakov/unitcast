@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.language
 
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Singular
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
 import net.akazakov.unitcast.units.factorsOf
 import java.math.BigDecimal
@@ -36,6 +37,17 @@ internal class UnitLines(lines: List<String>, private val fallback: Fallback? = 
     }
     val currencies: List<CurrencyLine> = linesWith('=').map(::CurrencyLine)
 
+    private val singulars: Map<String, Singular> = linesWith('?').flatMap { line ->
+        val kind = if (line.startsWith("|in|")) Singular.Whole else Singular.Asked
+        splitList(line.substringAfterLast('|')).map { it to kind }
+    }.toMap()
+
+    /** What a question means by the [text], one word of which may be an adjective, such as "cubic". */
+    fun singularOf(text: String): Singular? {
+        val words = text.lowercase().split(' ')
+        return singulars[words.first()] ?: words.last().takeIf { words.size == 2 }?.let { singulars[it] }
+    }
+
     private fun withFallback(own: UnitNameLine?, english: UnitNameLine, fallback: Fallback): UnitNameLine {
         val latin = fallback.latin.ownNames[english.id]
         val isNeeded = latin != null && (own?.symbol == null || fallback.usesLatin)
@@ -49,7 +61,7 @@ internal class UnitLines(lines: List<String>, private val fallback: Fallback? = 
     private fun linesWith(mark: Char?): List<String> = byMark[mark].orEmpty()
 
     private companion object {
-        const val MARKS = "+*>&^="
+        const val MARKS = "+*>&^=?"
     }
 }
 

@@ -69,6 +69,7 @@ internal class SpellingBuilder(
                 form.standing,
                 form.isPart,
                 language = language,
+                singular = lines.singularOf(text),
             )
         }
     }
@@ -119,6 +120,7 @@ internal class SpellingBuilder(
                 form.writtenBefore,
                 writtenAfter = form.writtenAfter,
                 language = language,
+                singular = lines.singularOf(form.text),
             )
         }
     }
@@ -161,6 +163,7 @@ internal class SpellingBuilder(
             standing = standing,
             isName = isName,
             language = language,
+            singular = lines.singularOf(text),
         )
     }
 

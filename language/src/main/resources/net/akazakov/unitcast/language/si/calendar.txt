@@ -1,0 +1,63 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: LK . , year 24
+latin: yes
+plural one: n = 0,1 or i = 0 and f = 1
+month 1: ජනවාරි, ජන
+month 2: පෙබරවාරි, පෙබ
+month 3: මාර්තු, මාර්
+month 4: අප්‍රේල්, අප්‍රේ
+month 5: මැයි
+month 6: ජූනි
+month 7: ජූලි
+month 8: අගෝස්තු, අගෝ
+month 9: සැප්තැම්බර්, සැප්
+month 10: ඔක්තෝබර්, ඔක්
+month 11: නොවැම්බර්, නොවැ
+month 12: දෙසැම්බර්, දෙසැ
+weekday 1: සඳුදා
+last-weekday 1: පසුගිය සඳුදා
+this-weekday 1: මේ සඳුදා
+next-weekday 1: ඊළඟ සඳුදා
+weekday 2: අඟහරුවාදා, අඟහ
+last-weekday 2: පසුගිය අඟහරුවාදා
+this-weekday 2: මේ අඟහරුවාදා
+next-weekday 2: ඊළඟ අඟහරුවාදා
+weekday 3: බදාදා
+last-weekday 3: පසුගිය බදාදා
+this-weekday 3: මේ බදාදා
+next-weekday 3: ඊළඟ බදාදා
+weekday 4: බ්‍රහස්පතින්දා, බ්‍රහස්
+last-weekday 4: පසුගිය බ්‍රහස්පතින්දා
+this-weekday 4: මේ බ්‍රහස්පතින්දා
+next-weekday 4: ඊළඟ බ්‍රහස්පතින්දා
+weekday 5: සිකුරාදා, සිකු
+last-weekday 5: පසුගිය සිකුරාදා
+this-weekday 5: මේ සිකුරාදා
+next-weekday 5: ඊළඟ සිකුරාදා
+weekday 6: සෙනසුරාදා, සෙන
+last-weekday 6: පසුගිය සෙනසුරාදා
+this-weekday 6: මේ සෙනසුරාදා
+next-weekday 6: ඊළඟ සෙනසුරාදා
+weekday 7: ඉරිදා
+last-weekday 7: පසුගිය ඉරිදා
+this-weekday 7: මේ ඉරිදා
+next-weekday 7: ඊළඟ ඉරිදා
+from-today 0: අද
+from-today 1: හෙට
+from-today 2: අනිද්දා
+from-today -1: ඊයේ
+from-today -2: පෙරේදා
+before-noon: පෙ.ව., පෙ.ව, AM
+after-noon: ප.ව., ප.ව, PM
+date: {year} {month} {day}
+time: {half} {time}
+ahead year: වසර {0}කින්
+ahead day: දින {0}න්
+ahead hour: පැය {0}කින්
+ahead minute: මිනිත්තු {0}කින්
+ahead second: තත්පර {0}කින්
+passed year: වසර {0}කට පෙර
+passed day: දින {0}කට පෙර
+passed hour: පැය {0}කට පෙර
+passed minute: මිනිත්තු {0}කට පෙර
+passed second: තත්පර {0}කට පෙර

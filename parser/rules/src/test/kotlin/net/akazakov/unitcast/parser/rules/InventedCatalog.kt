@@ -84,6 +84,8 @@ private val units =
  * - the FRB and the frobling have one standard, the dreck has another one, and `smidge` is a part of either;
  * - `dax` is heavy first and wet second, `daxy` the other way round in the region `WW`;
  * - `zz` is a glim first and a zork second;
+ * - `sunzorko` and `zorkosune` are a zork, or the word for the hour of another clock;
+ * - `unubloop` names one bloop, which nobody counts, and `enbloop` one that holds what is counted;
  * - `¤` is written before a number, and a gribble is a thousand of them;
  * - a warble is written as a quotient of units, a hum only implies one, a guzzle has one in its name;
  * - the whirl has no dimension;
@@ -102,6 +104,11 @@ internal fun catalogWith(vararg words: LanguageUnit): UnitCatalog = UnitCatalog(
             UnitSpelling("glim in", UnitReading(listOf(TemplateFactor(glim, 1), TemplateFactor(blip, 1)))),
             UnitSpelling("zz", UnitReading(glim)),
             UnitSpelling("zz", UnitReading(zork)),
+            UnitSpelling("sunzorko", UnitReading(zork), writtenBefore = true),
+            UnitSpelling("zorkosune", UnitReading(zork)),
+            UnitSpelling("unubloop", UnitReading(bloop), singular = UnitSpelling.Singular.Asked),
+            UnitSpelling("enbloop", UnitReading(bloop), singular = UnitSpelling.Singular.Whole),
+            UnitSpelling("unublip", UnitReading(blip), singular = UnitSpelling.Singular.Asked),
             UnitSpelling("smidge", UnitReading(frobling)),
             UnitSpelling("smidge", UnitReading(dreckling)),
             UnitSpelling("dax", UnitReading(heavyDax)),

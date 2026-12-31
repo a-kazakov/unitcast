@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ne</string>
+
+    <string name="query">इनपुट</string>
+    <string name="query_hint">रूपान्तरण वा हिसाब गर्नुहोस्</string>
+    <string name="clear">मेटाउनुहोस्</string>
+    <string name="copy">कपी गर्नुहोस्</string>
+    <string name="copied">कपी भयो</string>
+    <string name="history">इतिहास</string>
+    <string name="no_history">तपाईंका हिसाबहरू यहाँ देखिनेछन्</string>
+    <string name="back">पछाडि</string>
+    <string name="clear_history">मेटाउनुहोस्</string>
+    <string name="history_cleared">इतिहास मेटाइयो</string>
+    <string name="undo">अन्डू गर्नुहोस्</string>
+    <string name="use_again">फेरि प्रयोग गर्नुहोस्</string>
+    <string name="rates_of">%1$s को\nविनिमय दर</string>
+    <string name="unix_time">युनिक्स समय</string>
+
+    <string name="how_it_works">गर्नुपर्ने रूपान्तरण वा हिसाब साधारण शब्दमा लेख्नुहोस्।</string>
+    <string name="try_this">यस्तो लेखी हेर्नुहोस्:</string>
+    <string-array name="examples">
+        <item>100 डलर रुपैयाँमा</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>1500 मा 20% छुट</item>
+        <item>(20 युरो + 10 डलर) / 3</item>
+        <item>5 फिट 6 इन्च सेमिमा</item>
+        <item>sin(30 डिग्री)</item>
+        <item>दिउँसो 3 बजे टोकियो</item>
+        <item>pi * (5 सेमि)^2</item>
+        <item>500 रुपैयाँ/घण्टा * 90 मिनेट</item>
+        <item>5 माइलमा कति किलोमिटर</item>
+    </string-array>
+
+    <string name="unfinished">इनपुट अधुरो छ</string>
+    <string name="unknown_word">नचिनिएको शब्द</string>
+    <string name="invalid_number">यो सही सङ्ख्या वा मिति होइन</string>
+    <string name="missing_operator">यहाँ जोड वा घटाउ जस्तो चिन्ह छुटेको छ</string>
+    <string name="syntax">यो यहाँ मिल्दैन</string>
+    <string name="incompatible_units">यी एकाइहरू सँगै प्रयोग गर्न मिल्दैन</string>
+    <string name="too_complex">इनपुट धेरै लामो छ</string>
+    <string name="undefined">अपरिभाषित</string>
+    <string name="out_of_domain">यो मानको कुनै नतिजा छैन</string>
+    <string name="too_large">सङ्ख्या धेरै ठूलो छ</string>
+    <string name="missing_rate">यो मुद्राको विनिमय दर उपलब्ध छैन</string>
+
+    <string name="settings">सेटिङ</string>
+    <string name="languages">भाषाहरू</string>
+    <string name="languages_explained">इनपुट यी भाषाहरूमा बुझिन्छ। इनपुट वा तपाईंको इतिहासबाट शब्दको अर्थ थाहा नभएमा मात्र तिनको क्रमले फरक पार्छ।</string>
+    <string name="add_language">भाषा थप्नुहोस्</string>
+    <string name="search_language">खोज्नुहोस्</string>
+    <string name="no_such_language">यस्तो कुनै भाषा छैन</string>
+    <string name="remove_language">%1$s हटाउनुहोस्</string>
+    <string name="move_up">माथि सार्नुहोस्</string>
+    <string name="move_down">तल सार्नुहोस्</string>
+    <string name="exchange_rates">विनिमय दर</string>
+    <string name="update_rates">विनिमय दर अद्यावधिक गर्नुहोस्</string>
+    <string name="rates_updated">विनिमय दर अद्यावधिक भयो</string>
+    <string name="rates_unchanged">विनिमय दर बदलिएको छैन</string>
+    <string name="rates_not_updated">विनिमय दर अद्यावधिक गर्न सकिएन</string>
+    <string name="version">संस्करण</string>
+
+    <string name="about">एपका बारेमा</string>
+    <string name="source_code">स्रोत कोड</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="licences">इजाजतपत्रहरू</string>
+    <string name="data_and_libraries">डेटा र लाइब्रेरीहरू</string>
+    <string name="places">ठाउँहरू</string>
+    <string name="names_of_units">एकाइ र मितिका नामहरू</string>
+    <string name="libraries">लाइब्रेरीहरू</string>
+</resources>

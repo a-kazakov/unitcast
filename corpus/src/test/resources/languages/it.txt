@@ -73,3 +73,6 @@ sconto del 20% su 80 euro | 80 EUR − 20% × 80 EUR
 a 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
 2 milioni e mezzo di euro | 2.500.000 EUR
 2 ore e mezza | 2 hours + 0,5 hours
+quanti grammi in una libbra | 1 pound → grams
+quanti cm sono un pollice | 1 inch → centimeters
+3 kg a 2 euro | 3 kilograms × 2 EUR/kilogram

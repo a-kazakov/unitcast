@@ -61,6 +61,7 @@ public class UnitSpelling(
     public val language: String? = null,
     /** `true` if a language that goes first has the same letters for a unit or a large number, whatever their case. */
     internal val isLater: Boolean = false,
+    public val singular: Singular? = null,
 ) {
     /** The same spelling behind those of a language that goes first. */
     internal fun asLater(): UnitSpelling = UnitSpelling(
@@ -75,7 +76,17 @@ public class UnitSpelling(
         isName,
         language,
         isLater = true,
+        singular,
     )
+
+    /** A form for one of the unit, in languages in which one word asks how many and how much. */
+    public enum class Singular {
+        /** Nobody counts it: how much is one of it. */
+        Asked,
+
+        /** What stands before it is counted, whatever its form is: how many are in one of it. */
+        Whole,
+    }
 
     /** How much a spelling counts against other meanings of the same letters. */
     public enum class Standing {

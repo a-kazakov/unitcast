@@ -3,6 +3,7 @@ silent: چند, ساعت, چنده, چقدر, چقدره, چه قدر, چقدر 
 # --- words of rules
 per: بر, در, هر, به ازای هر, به ازای, برای هر, در هر
 per-after: -
+how-many: چند, چند است, چند میشه
 for: برای, به مدت, بابت, در ازای, به ازای
 for-after: -
 over: طی, در طول, در طی, در مدت
@@ -24,6 +25,7 @@ article: -
 each: هر, هر یک
 percent: درصد, صدم, در صد
 percent-before: -
+percent-of: -
 of-reversed: با, از
 more-than: بیشتر از, بیش از
 less-than: کمتر از
@@ -31,6 +33,7 @@ modulo: باقیمانده تقسیم بر, باقی‌مانده تقسیم ب�
 after: بعد از, پس از
 before: قبل از, پیش از
 from: از
+from-after: -
 ago: پیش, قبل
 ago-before: -
 ahead-before: -
@@ -38,6 +41,7 @@ ahead-after: بعد, دیگر, دیگه, آینده
 between: بین, میان
 and: و
 until: تا
+until-after: -
 base: مبنای, در مبنای, پایه
 radix 16: شانزده‌شانزدهی, مبنای شانزده, هگزادسیمال, هگز
 radix 2: دودویی, باینری
@@ -69,6 +73,7 @@ this: این, این هفته
 next: آینده, هفته بعد, هفته آینده, هفته دیگه, هفته دیگر, بعد, بعدی, دیگر, دیگه
 last: گذشته, هفته قبل, هفته گذشته, هفته پیش, قبل, پیش, قبلی
 place-ending: -
+place Washington D.C.: واشنگتن
 place London: لندن
 place Miami: میامی
 place New York: نیو یورک

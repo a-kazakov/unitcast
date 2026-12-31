@@ -1,0 +1,51 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 ਮੀਲ ਕਿੰਨੇ ਕਿਲੋਮੀਟਰ | 5 miles → kilometers
+5 ਮੀਲ ਵਿੱਚ ਕਿੰਨੇ ਕਿਲੋਮੀਟਰ ਹੁੰਦੇ ਹਨ | 5 miles → kilometers
+੫ ਮੀਲ ਨੂੰ ਕਿਲੋਮੀਟਰ ਵਿੱਚ ਬਦਲੋ | 5 miles → kilometers
+5 ਫੁੱਟ 8 ਇੰਚ ਸੈਂਟੀਮੀਟਰ ਵਿੱਚ | 5 feet + 8 inches → centimeters
+150 ਪੌਂਡ ਕਿੰਨੇ ਕਿਲੋ | 150 pounds → kilograms
+70 ਕਿਲੋ ਨੂੰ ਪੌਂਡਾਂ ਵਿੱਚ | 70 kilograms → pounds
+ਢਾਈ ਕਿਲੋ ਗ੍ਰਾਮ ਵਿੱਚ | 2.5 kilograms → grams
+100 ਡਾਲਰ ਕਿੰਨੇ ਰੁਪਏ | 100 USD → ਰੁਪਏ (INR)
+100 ਕੈਨੇਡੀਅਨ ਡਾਲਰ ਦੇ ਕਿੰਨੇ ਰੁਪਏ | 100 CAD → ਰੁਪਏ (INR)
+50 ਡਾਲਰ 'ਚ ਕਿੰਨੇ ਰੁਪਏ | 50 USD → ਰੁਪਏ (INR)
+੫੦੦੦ ਰੁਪਏ ਡਾਲਰਾਂ ਵਿੱਚ | 5000 INR → USD
+ਪੰਜ ਲੱਖ ਰੁਪਏ ਪੌਂਡ ਵਿਚ | 500,000 INR → ਪੌਂਡ (GBP)
+ਦੋ ਕਰੋੜ ਰੁਪਏ ਕੈਨੇਡੀਅਨ ਡਾਲਰ ਵਿੱਚ | 20,000,000 INR → CAD
+200 ਦਿਰਹਮ ਕਿੰਨੇ ਰੁਪਏ | 200 AED → ਰੁਪਏ (INR)
+100 ਡਿਗਰੀ ਫਾਰਨਹੀਟ ਨੂੰ ਸੈਲਸੀਅਸ ਵਿੱਚ | 100 degrees Fahrenheit → degrees Celsius
+38°C ਫਾਰਨਹੀਟ ਵਿੱਚ | 38 degrees Celsius → degrees Fahrenheit
+40 ਸੈਲਸੀਅਸ ਕਿੰਨੇ ਫਾਰਨਹੀਟ | 40 degrees Celsius → degrees Fahrenheit
+2 ਲੀਟਰ ਕਿੰਨੇ ਮਿਲੀਲੀਟਰ | 2 liters → milliliters
+3 ਚਮਚੇ ਮਿਲੀ ਵਿੱਚ | 3 US teaspoons → milliliters
+1200 ਵਰਗ ਫੁੱਟ ਨੂੰ ਵਰਗ ਮੀਟਰ ਵਿੱਚ | 1200 feet^2 → meters^2
+5 ਮਰਲੇ ਵਰਗ ਫੁੱਟ ਵਿੱਚ | 5 marlas → feet^2
+3 ਕਿੱਲੇ ਕਿੰਨੇ ਵਰਗ ਫੁੱਟ | 3 acres → feet^2
+500 ਦਾ 20% | 20% × 500
+2000 ਦਾ 15 ਫ਼ੀਸਦੀ | 15% × 2000
+800 ਰੁਪਏ 'ਤੇ 20% ਛੋਟ | 800 INR − 20% × 800 INR
+60 ਮੀਲ ਪ੍ਰਤੀ ਘੰਟਾ ਕਿਲੋਮੀਟਰ ਵਿੱਚ | 60 miles/hour → kilometers/hour
+60 ਕਿਲੋਮੀਟਰ ਪ੍ਰਤੀ ਘੰਟਾ * 2.5 ਘੰਟੇ | 60 kilometers/hour × 2.5 hours
+80 ਰੁਪਏ ਪ੍ਰਤੀ ਕਿਲੋ * 3 ਕਿਲੋ | 80 INR/kilogram × 3 kilograms
+18 ਡਾਲਰ/ਘੰਟਾ * 8 ਘੰਟੇ | 18 USD/hour × 8 hours
+ਸ਼ਾਮ 5 ਵਜੇ ਟੋਕੀਓ | December 31, 2026, 5:00 pm Tokyo
+ਟੋਰਾਂਟੋ ਵਿੱਚ ਕਿੰਨੇ ਵਜੇ ਹਨ | December 30, 2026, 7:00 pm Berlin → Toronto
+ਵੈਨਕੂਵਰ ਵਿੱਚ ਕੀ ਟਾਈਮ ਹੈ | December 30, 2026, 7:00 pm Berlin → Vancouver, British Columbia
+ਲੰਡਨ ਦਾ ਸਮਾਂ | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
+ਬਠਿੰਡੇ ਵਿੱਚ ਕਿੰਨੇ ਵਜੇ ਹਨ | December 30, 2026, 7:00 pm Berlin → Bathinda
+ਕੱਲ੍ਹ ਸਵੇਰੇ 9 ਵਜੇ | December 31, 2026, 9:00 am Berlin
+15 ਅਗਸਤ 2027 | August 15, 2027
+3 ਦਿਨਾਂ ਬਾਅਦ | December 30, 2026 + 3 days
+3 ਦਿਨ ਪਹਿਲਾਂ | December 30, 2026 − 3 days
+ਅਗਲੇ ਸੋਮਵਾਰ ਨੂੰ | January 4, 2027
+1 ਜਨਵਰੀ ਤੋਂ 15 ਮਾਰਚ | March 15, 2027 − January 1, 2027
+144 ਦਾ ਵਰਗਮੂਲ | sqrt(144)
+25 ਗੁਣਾ 4 | 25 × 4
+100 ਘਟਾਓ 35 | 100 − 35
+ਅੱਧਾ ਘੰਟਾ ਕਿੰਨੇ ਮਿੰਟ | (1 ÷ 2) hours → minutes
+ਸਾਢੇ ਤਿੰਨ ਕਿਲੋ | 3.5 kilograms
+1 ਤੋਲਾ ਕਿੰਨੇ ਗ੍ਰਾਮ | 1 tola → grams
+5 ਟਨ ਕਿਲੋ ਵਿੱਚ | 5 metric tons → kilograms
+ਸਵੇਰੇ 9 ਵਜੇ ਤੋਂ ਸ਼ਾਮ 5 ਵਜੇ ਤੱਕ | 5:00 pm − 9:00 am
+1 ਜਨਵਰੀ ਦੇ 3 ਦਿਨ ਬਾਅਦ | January 1, 2027 + 3 days
+1 ਤੋਂ ਸ਼ਾਮ 5 ਵਜੇ ਤੱਕ | 5:00 pm − 1:00 pm

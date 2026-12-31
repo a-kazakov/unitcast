@@ -1,0 +1,191 @@
+# The Zulu words. The header of ../common/words.txt explains the lines.
+silent: emi-, emingu-, eli-, olu-, angu-, angu, ayi-, ayisi-, angama-, engu-, eyi-, engama-, ezingu-, eziyi-, eziyisi-, ezingama-, ezi-, a-, u-, i-, ama-, malini, zimalini, yimalini, kangaki, mangaki, amangaki, zingaki, ezingaki, bangaki, guqula, guqulela, shintsha, shintshela, bala, ngicela, cishe, inani, intengo, iholo, isaphulelo, isaphulelo sika-, isaphulelo esingu-, usuku lwango-, lingu-, luyi-, elingu-, olu-1
+# --- words of rules
+per: nge_, ngo_, ngalinye
+per-after: -
+how-many: -
+for: okwa_, okwe_, isikhathi esingu-, isikhathi esingama-, ngesikhathi esingu-, ngesikhathi esingama-
+for-after: -
+over: -
+in: nga_, anga_, nge_, ngo_, nga-, ngama-, e_, e-, ku_, ku-, ziyi_, yi_, ku, kulingana no_, kulingana ne_, kulingana na_, ingu-, bangu-
+to: ku_, ku-, kuma-, ku, kwi_, kwi-, kube yi_, kube nga_, abe nga_, ibe yi_, ibe nga_, ziye ku_, ziye ku-, nge-
+into: -
+of: ka-, ka_, kwa-, kwa_, kwe_, kwe-, we-, wa-, wama-, we_, wa_, se_, sa_, le_, lo_, ye_, yo_
+of-after: -
+on: -
+off: isaphulelo ku-, isaphulelo ku_
+percent-off: ku-, ku_
+off-after: isaphulelo
+off-before: -
+by: ka-, x, phinda
+choose: -
+at: ngo-, ngo_, ngo, ngesivinini esingu-, ngesivinini esingama-, ngenani elingu-, ngomhla ka-, mhla ka-
+at-after: -
+article: -
+each: ngalinye, ngalunye, ngamunye, ngayinye, njalo nge_
+percent: amaphesenti, iphesenti, amaphesente, iphesente
+percent-before: amaphesenti, iphesenti, amaphesente, iphesente, amaphesenti angu-, amaphesenti angama-, amaphesenti ayi-
+percent-of: -
+of-reversed: -
+more-than: ngaphezu kuka-, ngaphezulu kuka-
+less-than: ngaphansi kuka-, ngezansi kuka-
+modulo: okusele uma kuhlukaniswa ngo-, mod
+after: emva kuka-, ngemuva kuka-, emva kwe_, emva kwa_, ngemuva kwe_, ngemuva kwa_, emva komhla ka-, emva kwango-, emva kuka, ngemuva kuka
+before: ngaphambi kuka-, ngaphambi kwe_, ngaphambi kwa_, ngaphambi komhla ka-, ngaphambi kuka
+from: kusukela ku_, kusukela ku-, kusukela, kusukela ngo-, kusuka ku-, kusuka ku_, kusuka, kusukela ngomhla ka-, ukusuka ku-
+from-after: -
+ago: ezedlule, ezedlule., ezidlule, adlule, edlule, odlule, oludlule, eledlule, elidlule
+ago-before: -
+ahead-before: emva kwe_, emva kwa_, ngemuva kwe_, ngemuva kwa_, emva ko_, ngemuva ko_
+ahead-after: ezizayo, ezayo, azayo, ozayo, oluzayo, elizayo, ukusuka manje, kusukela manje
+between: phakathi kuka-, phakathi kwe_, phakathi kwa_, phakathi kuka
+and: no-, ne-, na-, na_, ne_, no_, nama-, kanye no-, kanye ne_, kanye na_, futhi
+until: kuya ku_, kuya ku-, kuze kube ngu-, kuze kube, kuya, kuze kube ngo-, kuya ngo-, kuze kube ngomhla ka-
+until-after: -
+base: isisekelo, kwisisekelo
+radix 16: i-hexadecimal, hexadecimal
+radix 2: i-binary, binary
+radix 8: i-octal, octal
+radix 10: i-decimal, decimal
+decimal-mark: ikhefu, iphoyinti
+# --- dates and times
+ordinal: -
+era: -
+now: manje, isikhathi manje, isikhathi, sithini isikhathi, ubani isikhathi, isikhathi sithini, yisikhathi sini, yisikhathi sini manje, sithini isikhathi manje, ubani isikhathi manje, isikhathi samanje
+noon: emini bebade, phakathi nemini
+midnight: phakathi kwamabili, phakathi nobusuku
+before-noon: ekuseni, entathakusa
+after-noon: ntambama, kusihlwa, emini, santambama
+night: ebusuku
+oclock: -
+oclock-before: ngo-, ngo_, ngo
+and-half: nohhafu, nengxenye
+past-oclock: -
+zone-before: sase_, sase-, isikhathi sase_, isikhathi sase-, ngesikhathi sase_, ngesikhathi sase-, isikhathi sa_, ngesikhathi sa_
+zone-after: -
+weekday 1: Msombuluko, ngoMsombuluko
+weekday 2: Lwesibili, ngoLwesibili
+weekday 3: Lwesithathu, ngoLwesithathu
+weekday 4: Lwesine, ngoLwesine
+weekday 5: Lwesihlanu, ngoLwesihlanu
+weekday 6: Mgqibelo, ngoMgqibelo
+weekday 7: Sonto, ngeSonto
+month 1: uJanuwari, Januari, january, jan
+month 2: uFebhuwari, Febhuwari, february, feb
+month 3: uMashi, Mashi, march, mar
+month 4: Ephreli, uEphreli, Apreli, april, apr
+month 6: uJuni, june, jun
+month 7: uJulayi, july, jul
+month 8: uAgasti, august, aug
+month 9: uSepthemba, september, sep, sept
+month 10: uOkthoba, october, oct
+month 11: uNovemba, november, nov
+month 12: uDisemba, december, dec
+this: leli, lolu, le, lo, kuleli, kulolu, kule, kulo
+next: elizayo, oluzayo, ezayo, ozayo, izayo
+last: eledlule, elidlule, oludlule, edlule, odlule, esedlule
+place-ending: -
+place Washington D.C.: Washington
+place Johannesburg: Goli, iGoli, Jozi, iJozi, iNingizimu Afrika, Ningizimu Afrika
+place Cape Town: Kapa, iKapa
+place Durban: Thekwini, iTheku
+place Pretoria: Pitoli, iPitoli, Tshwane
+place London, United Kingdom: London, Ngilandi, iNgilandi
+place New York: Melika, iMelika
+place Tokyo: Japani, iJapani
+# --- arithmetic
+plus: hlanganisa no-, hlanganisa ne-, hlanganisa na-, hlanganisa, engeza, wengeze, kuhlanganiswe no-, plas
+minus: susa, khipha, phuca, kususwe, ngesaphulelo sika-, nesaphulelo sika-, unesaphulelo sika-, minasi
+times: phinda ka-, phindaphinda ka-, phindaphinda nge-, phindaphinda ngo-, phindaphinda, kuphindwe ka-, ziphindwe ka-
+divided-by: hlukanisa nge-, hlukanisa ngo-, hlukanisa, kuhlukaniswe ngo-, kuhlukaniswe nge-, yahlukanisa ngo-, divayda nge-, divayda ngo-
+to-the-power-of: emandleni ka-, emandleni e-, emandleni
+exponent-after 2: skwele, sikwele, isikwele, ayisikwele, -skwele, -sikwele, eziyisikwele, square
+exponent-after 3: khyubhikhi, khyubhu, ayikhyubhu, -khyubhikhi, cubic
+exponent-before 2: -
+exponent-before 3: -
+dozen: idazini, amadazini
+part 2: uhhafu, isigamu, ihhafu, ingxenye yesibili, uhhafu we_, uhhafu wa_, isigamu se_, isigamu sa_
+part 3: ingxenye yesithathu, okukodwa kokuthathu
+part 4: ikota, ingxenye yesine, ikwata, ikota le_, okukodwa kokune, ikota ye_, ikwata ye_
+letters-alone 3: k
+letters 6: m
+letters 9: b
+letters 12: t
+number 0: iqanda, uziro
+number 1: kunye, eyodwa, elilodwa, olulodwa, owodwa, nanye, munye, linye, esisodwa
+number 2: kubili, amabili, ezimbili, izimbili, nambili, ababili, emibili
+number 3: kuthathu, amathathu, ezintathu, nantathu, abathathu, emithathu
+number 4: kune, amane, ezine, nane, abane, emine
+number 5: kuhlanu, amahlanu, ezinhlanu, nanhlanu, abahlanu, emihlanu
+number 6: isithupha, ayisithupha, eziyisithupha, nesithupha, eyisithupha
+number 7: isikhombisa, ayisikhombisa, eziyisikhombisa, nesikhombisa, eyisikhombisa
+number 8: isishiyagalombili, ayisishiyagalombili, eziyisishiyagalombili, nesishiyagalombili, eyisishiyagalombili
+number 9: isishiyagalolunye, ayisishiyagalolunye, eziyisishiyagalolunye, nesishiyagalolunye, eyisishiyagalolunye
+number 10: ishumi, ayishumi, eziyishumi, neshumi, eyishumi, elishumi
+number 11: ishumi nanye, ayishumi nanye, eziyishumi nanye, eyishumi nanye
+number 12: ishumi nambili, ayishumi nambili, eziyishumi nambili, eyishumi nambili
+number 13: ishumi nantathu, ayishumi nantathu, eziyishumi nantathu, eyishumi nantathu
+number 14: ishumi nane, ayishumi nane, eziyishumi nane, eyishumi nane
+number 15: ishumi nanhlanu, ayishumi nanhlanu, eziyishumi nanhlanu, eyishumi nanhlanu
+number 16: ishumi nesithupha, ayishumi nesithupha, eziyishumi nesithupha, eyishumi nesithupha
+number 17: ishumi nesikhombisa, ayishumi nesikhombisa, eziyishumi nesikhombisa, eyishumi nesikhombisa
+number 18: ishumi nesishiyagalombili, ayishumi nesishiyagalombili, eziyishumi nesishiyagalombili, eyishumi nesishiyagalombili
+number 19: ishumi nesishiyagalolunye, ayishumi nesishiyagalolunye, eziyishumi nesishiyagalolunye, eyishumi nesishiyagalolunye
+number 20: amashumi amabili, angamashumi amabili, ezingamashumi amabili, namashumi amabili, engamashumi amabili
+number 30: amashumi amathathu, angamashumi amathathu, ezingamashumi amathathu, namashumi amathathu, engamashumi amathathu
+number 40: amashumi amane, angamashumi amane, ezingamashumi amane, namashumi amane, engamashumi amane
+number 50: amashumi amahlanu, angamashumi amahlanu, ezingamashumi amahlanu, namashumi amahlanu, engamashumi amahlanu
+number 60: amashumi ayisithupha, angamashumi ayisithupha, ezingamashumi ayisithupha, namashumi ayisithupha, engamashumi ayisithupha
+number 70: amashumi ayisikhombisa, angamashumi ayisikhombisa, ezingamashumi ayisikhombisa, namashumi ayisikhombisa, engamashumi ayisikhombisa
+number 80: amashumi ayisishiyagalombili, angamashumi ayisishiyagalombili, ezingamashumi ayisishiyagalombili, namashumi ayisishiyagalombili, engamashumi ayisishiyagalombili
+number 90: amashumi ayisishiyagalolunye, angamashumi ayisishiyagalolunye, ezingamashumi ayisishiyagalolunye, namashumi ayisishiyagalolunye, engamashumi ayisishiyagalolunye
+number 100: ikhulu, ayikhulu, eziyikhulu, nekhulu, eyikhulu
+number 200: amakhulu amabili, angamakhulu amabili, ezingamakhulu amabili, engamakhulu amabili
+number 300: amakhulu amathathu, angamakhulu amathathu, ezingamakhulu amathathu, engamakhulu amathathu
+number 400: amakhulu amane, angamakhulu amane, ezingamakhulu amane, engamakhulu amane
+number 500: amakhulu amahlanu, angamakhulu amahlanu, ezingamakhulu amahlanu, engamakhulu amahlanu
+number 600: amakhulu ayisithupha, angamakhulu ayisithupha, ezingamakhulu ayisithupha, engamakhulu ayisithupha
+number 700: amakhulu ayisikhombisa, angamakhulu ayisikhombisa, ezingamakhulu ayisikhombisa, engamakhulu ayisikhombisa
+number 800: amakhulu ayisishiyagalombili, angamakhulu ayisishiyagalombili, ezingamakhulu ayisishiyagalombili, engamakhulu ayisishiyagalombili
+number 900: amakhulu ayisishiyagalolunye, angamakhulu ayisishiyagalolunye, ezingamakhulu ayisishiyagalolunye, engamakhulu ayisishiyagalolunye
+number 1000: inkulungwane, eyinkulungwane, ayinkulungwane, izinkulungwane, thousand
+number 2000: izinkulungwane ezimbili, ayizinkulungwane ezimbili, izinkulungwane ezi-2
+number 3000: izinkulungwane ezintathu, ayizinkulungwane ezintathu, izinkulungwane ezi-3
+number 4000: izinkulungwane ezine, ayizinkulungwane ezine, izinkulungwane ezi-4
+number 5000: izinkulungwane ezinhlanu, ayizinkulungwane ezinhlanu, izinkulungwane ezi-5
+number 10000: izinkulungwane eziyishumi, ayizinkulungwane eziyishumi, izinkulungwane eziyi-10
+number 1000000: isigidi, million, imiliyoni, amamiliyoni, ayisigidi, izigidi
+number 2000000: izigidi ezimbili, ayizigidi ezimbili, izigidi ezi-2
+number 5000000: izigidi ezinhlanu, ayizigidi ezinhlanu, izigidi ezi-5
+number 1000000000: ibhiliyoni, billion, amabhiliyoni
+number 1000000000000: ithriliyoni, amathriliyoni
+# --- functions; the international names are always known
+function sqrt: impande yesikwele ka-, impande yesikwele, impande kaskwele ka-, impande yesibili ka-, impande yesibili, impande ka-, impande
+function cbrt: impande yesithathu ka-, impande yesithathu, impande yekhyubhu ka-, impande yekhyubhu
+function sin: isayini
+function cos: ikhosayini
+function tan: ithanjenti
+function ln: ilogarithm yemvelo
+function log: ilogarithm
+function abs: inani eliphelele
+function average: isilinganiso sika-, isilinganiso, i-avareji ka-, i-avareji
+function sum: isamba sika-, isamba
+function min: okuncane kunakho konke
+function max: okukhulu kunakho konke
+function factorial: ifektheli
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: ifektheli
+from-today 0: namuhla
+from-today 2: ngomhlomunye
+from-today -2: kuthangi
+month 5: may
+number 1500: inkulungwane nohhafu, eyinkulungwane nohhafu, ayinkulungwane nohhafu, izinkulungwane nohhafu
+number 2500: izinkulungwane ezimbili nohhafu, ayizinkulungwane ezimbili nohhafu, izinkulungwane ezi-2 nohhafu
+number 3500: izinkulungwane ezintathu nohhafu, ayizinkulungwane ezintathu nohhafu, izinkulungwane ezi-3 nohhafu
+number 4500: izinkulungwane ezine nohhafu, ayizinkulungwane ezine nohhafu, izinkulungwane ezi-4 nohhafu
+number 5500: izinkulungwane ezinhlanu nohhafu, ayizinkulungwane ezinhlanu nohhafu, izinkulungwane ezi-5 nohhafu
+number 10500: izinkulungwane eziyishumi nohhafu, ayizinkulungwane eziyishumi nohhafu, izinkulungwane eziyi-10 nohhafu
+number 1500000: isigidi nohhafu, ayisigidi nohhafu, izigidi nohhafu
+number 2500000: izigidi ezimbili nohhafu, ayizigidi ezimbili nohhafu, izigidi ezi-2 nohhafu
+number 5500000: izigidi ezinhlanu nohhafu, ayizigidi ezinhlanu nohhafu, izigidi ezi-5 nohhafu

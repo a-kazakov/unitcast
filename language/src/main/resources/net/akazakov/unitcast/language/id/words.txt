@@ -3,6 +3,7 @@ silent: berapa, berapakah, itu, adalah, ada, itu berapa, sama dengan berapa, set
 # --- words of rules
 per: per, tiap, setiap, se_, untuk
 per-after: -
+how-many: berapa
 for: selama, untuk, buat
 for-after: -
 over: -
@@ -24,20 +25,23 @@ article: se_
 each: setiap, tiap, masing-masing
 percent: persen, prosen
 percent-before: -
+percent-of: -
 of-reversed: -
 more-than: lebih dari
 less-than: kurang dari
 modulo: mod, modulo, sisa bagi
 after: setelah, sesudah
 before: sebelum
-from: dari, sejak, mulai, mulai dari, dari jam, dari pukul, mulai jam, mulai pukul
+from: dari, sejak, mulai, mulai dari
+from-after: -
 ago: yang lalu, lalu, yg lalu, silam, yang silam
 ago-before: -
 ahead-before: dalam
 ahead-after: lagi, kemudian, ke depan, mendatang
 between: antara
 and: dan, lebih, lewat
-until: sampai, hingga, sampai dengan, s/d, sd, s.d., sampai jam, sampai pukul, hingga jam, hingga pukul
+until: sampai, hingga, sampai dengan, s/d, sd, s.d., lagi hingga, lagi sampai, lagi menuju, sebelum, menuju
+until-after: -
 base: basis
 radix 16: heksadesimal, heksa
 radix 2: biner

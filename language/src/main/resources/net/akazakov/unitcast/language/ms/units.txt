@@ -1,0 +1,312 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|eksa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekto|
+^deca|deka|
+^deci|desi|
+^centi|senti|
+^milli|mili|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|ato|
+^zepto|zepto|
+^yocto|yokto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|eksbi|
+meter|meter||
+mile|batu|bt|bt
+yard|ela|ela|
+foot|kaki|ka|ka
+inch|inci||
+furlong|furlong|fur|fur
+fathom|fathom|fth|fth
+nautical-mile|batu nautika|btn|btn
+light-year|tahun cahaya|thn cahaya|thn cahaya
+astronomical-unit|unit astronomi|au|au
+parsec|parsek||
+chain|chain|chain|
+rod|rod|rod|
+gram|gram||
+ounce|auns||
+pound|paun||
+stone|stone|st|st
+tonne|tan metrik||
+short-ton|tan|tn|tn
+troy-ounce|auns troy|oz t|oz t,oz troy
+carat|karat|CD|CD
+grain|grain|grain|
+slug|slug|slug|
+solar-mass|jisim suria||
+liter|liter|l|l
+cup|cawan|c|c
+gallon|gelen||
+imperial-gallon|alone=Imp. gal;gal Imp.|gal Imp.|
+fluid-ounce|auns cecair||
+pint|pain||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|kuart||
+tablespoon|sudu besar|sudu besar|
+teaspoon|sudu teh|sudu teh|
+bushel|busyel||
+oil-barrel|tong||
+acre-foot|ekar-kaki|ekar ka|ekar ka
+acre|ekar|ekar|
+hectare|hektar||
+dunam|dunam|dunam|
+second|saat|saat|
+minute|minit||
+hour|jam|j|j
+day|hari|hari|
+week|minggu|mgu|mgu
+fortnight|alone=fortnight;fw|fw|
+month|bulan|bln|bln
+year|tahun|thn|thn
+decade|dekad|dkd|dkd
+century|abad|abad|
+celsius|darjah Celsius||darjah C
+fahrenheit|darjah Fahrenheit||darjah F
+kelvin|kelvin||
+rankine|°R||
+knot|knot|kn|kn
+light-speed|cahaya|cahaya|
+standard-gravity|daya g|G|G
+newton|newton||
+pound-force|paun daya||
+kilogram-force|alone=kilogram-daya;kilograms-force||
+poundal|pdl||
+dyne|dyn||
+newton-meter|newton meter|Nm|Nm
+pound-foot|kaki paun|lbf⋅ft|lbf⋅ft
+joule|joule||
+calorie|kalori|kal|kal
+kilocalorie|kilokalori|kkal|kkal
+electronvolt|elektronvolt||
+btu|unit terma British|utB|utB
+therm|terma US|terma US|
+watt|watt||
+horsepower|kuasa kuda||
+pascal|Pascal||
+bar|bar||
+atmosphere|atmosfera||
+millimeter-mercury|milimeter raksa|mm Hg|mm Hg
+inch-mercury|inci raksa||
+byte|bait|bait|
+bit|bit||
+hertz|hertz||
+revolution|revolusi||
+radian|radian||
+degree|darjah|darjah|
+arcminute|minit arka|min arka|min arka
+arcsecond|saat arka|saat arka|
+ampere|ampere||+amp
+volt|volt||
+ohm|ohm||
+farad|farad||
+coulomb|coulomb||
+sievert|sievert||
+gray|gray||
+becquerel|becquerel||
+lumen|lumen||
+candela|kandela||
+lux|lux||
+liter-per-100-km|liter setiap 100 kilometer|L/100km|L/100km
+kilowatt-hour-per-100-km|kilowatt jam setiap 100 kilometer|kWj/100km|kWj/100km
+item|item|item|
+kilowatt-hour|kilowatt jam|kWh|kWh
+hectopascal|hektopascal|hPa|hPa
+kilopascal|kilopaskal|kPa|kPa
+megapascal|megapaskal|MPa|MPa
+>kilometer^2|kilometer persegi,km²
+>meter^2|meter persegi,m²
+>centimeter^2|sentimeter persegi,cm²
+>mile^2|batu persegi,bt²
+>yard^2|ela persegi,ela²
+>foot^2|kaki persegi,ka²,ka persegi
+>inch^2|inci persegi,in²,inci²
+>kilometer^3|kilometer padu,km³
+>meter^3|meter padu,m³
+>centimeter^3|sentimeter padu,cm³
+>mile^3|batu padu,bt³
+>yard^3|ela padu,yd³
+>foot^3|kaki padu,ka³
+>inch^3|inci padu,in³
+>kilometer/hour|kilometer sejam,=kmj,km/jam
+>meter/second|meter sesaat,=m/s,meter/saat
+>mile/hour|batu sejam,=bsj,batu/jam
+>meter/second^2|meter sesaat ganda dua,=m/s²,meter/s²
+>mile/gallon|batu segelen,=bpg,batu/gal
+>mile/imperial-gallon|batu setiap gelen Imp.,=mpg Imp.
+>liter/kilometer|liter sekilometer,=L/km,liter/km
+>pound-force/inch^2|paun seinci persegi,=psi
+=USD||Dolar AS,Dolar
+=EUR||Euro
+=JPY||Yen Jepun,Yen
+=GBP||Paun British,Paun
+=CNY||Yuan Cina,Yuan
+=CHF||Franc Switzerland,Franc
+=AUD||Dolar Australia,Dolar
+=CAD||Dolar Kanada,Dolar
+=HKD||Dolar Hong Kong,Dolar
+=SGD||Dolar Singapura,Dolar
+=INR||Rupee India,Rupee
+=KRW||Won Korea Selatan,Won
+=SEK||Krona Sweden,Krona
+=NZD||Dolar New Zealand,Dolar
+=MXN||Peso Mexico,Peso
+=NOK||Krone Norway,Krone
+=TWD||Dolar Taiwan Baru,Dolar
+=BRL||Real Brazil,Real
+=ZAR||Rand Afrika Selatan,Rand
+=PLN||Zloty Poland,Zloty
+=DKK||Krone Denmark,Krone
+=IDR||Rupiah Indonesia,Rupiah
+=TRY||Lira Turki,Lira
+=THB||Baht Thai,Baht
+=ILS||Syekel Baharu Israel,Syekel baharu Israel,Syekel
+=HUF||Forint Hungary,Forint
+=CZK||Koruna Republik Czech,Koruna
+=CLP||Peso Chile,Peso
+=PHP||Peso Filipina,Peso
+=COP||Peso Colombia,Peso
+=MYR||Ringgit Malaysia,Ringgit
+=AED||Dirham Emiriah Arab Bersatu,Dirham UAE,Dirham
+=SAR||Riyal Saudi,Riyal
+=RON||Leu Romania,Leu
+=PEN||Sol Peru,Sol
+=BGN||Lev Bulgaria,Lev
+=RUB||Rubel Rusia,Rubel
+=ARS||Peso Argentina,Peso
+=BHD||Dinar Bahrain,Dinar
+=PKR||Rupee Pakistan,Rupee
+=NGN||Naira Nigeria,Naira
+=BDT||Taka Bangladesh,Taka
+=XOF||Franc CFA BCEAO,Franc
+=ETB||Birr Ethiopia,Birr
+=CDF||Franc Congo,Franc
+=EGP||Paun Mesir,Paun
+=VND||Dong Vietnam,Dong
+=IRR||Rial Iran,Rial
+=TZS||Syiling Tanzania,Syiling
+=XAF||Franc CFA BEAC,Franc
+=KES||Syiling Kenya,Syiling
+=MMK||Kyat Myanmar,Kyat
+=SDG||Paun Sudan,Paun
+=UGX||Syiling Uganda,Syiling
+=DZD||Dinar Algeria,Dinar
+=IQD||Dinar Iraq,Dinar
+=AFN||Afghani Afghanistan,Afghani
+=MAD||Dirham Maghribi,Dirham
+=AOA||Kwanza Angola,Kwanza
+=UZS||Som Uzbekistan,Som
+=UAH||Hryvnia Ukraine,Hryvnia
+=GHS||Cedi Ghana,Cedi
+=MZN||Metikal Mozambique,Metikal
+=YER||Rial Yaman,Rial
+=VES||Bolivar Venezuela,Bolivar
+=NPR||Rupee Nepal,Rupee
+=MGA||Ariary Malagasy,Ariary
+=KPW||Won Korea Utara,Won
+=SYP||Paun Syria,Paun
+=LKR||Rupee Sri Lanka,Rupee
+=MWK||Kwacha Malawi,Kwacha
+=ZMW||Kwacha Zambia,Kwacha
+=KZT||Tenge Kazakhstan,Tenge
+=GTQ||Quetzal Guatemala,Quetzal
+=ZWG||Emas Zimbabwe
+=KHR||Riel Kemboja,Riel
+=JOD||Dinar Jordan,Dinar
+=GNF||Franc Guinea,Franc
+=RWF||Franc Rwanda,Franc
+=BIF||Franc Burundi,Franc
+=SOS||Syiling Somali,Syiling
+=SSP||Paun Sudan selatan,Paun
+=BOB||Boliviano Bolivia,Boliviano
+=TND||Dinar Tunisia,Dinar
+=HTG||Gourde Haiti,Gourde
+=CUP||Peso Cuba,Peso
+=DOP||Peso Dominican,Peso
+=AZN||Manat Azerbaijan,Manat
+=TJS||Somoni Tajikistan,Somoni
+=PGK||Kina Papua New Guinea,Kina
+=HNL||Lempira Honduras,Lempira
+=BYN||Rubel Belarus baharu,Rubel Belarus,Rubel
+=SLE||Leone Sierra Leone,Leone
+=LAK||Kip Laos,Kip
+=PYG||Guarani Paraguay,Guarani
+=LYD||Dinar Libya,Dinar
+=NIO||Cordoba Nicaragua,Cordoba
+=RSD||Dinar Serbia,Dinar
+=ERN||Nakfa Eritrea,Nakfa
+=KGS||Som Kyrgystani,Som
+=TMT||Manat Turkmenistan,Manat
+=LRD||Dolar Liberia,Dolar
+=LBP||Paun Lubnan,Paun
+=CRC||Colon Costa Rica,Colon
+=GEL||Lari Georgia,Lari
+=PAB||Balboa Panama,Balboa
+=MRU||Ouguiya Mauritania,Ouguiya
+=OMR||Rial Oman,Rial
+=BAM||Mark Boleh Tukar Bosnia-Herzegovina,Mark
+=MDL||Leu Moldova,Leu
+=UYU||Peso Uruguay,Peso
+=MNT||Tugrik Mongolia,Tugrik
+=KWD||Dinar Kuwait,Dinar
+=ALL||Lek Albania,Lek
+=AMD||Dram Armenia,Dram
+=JMD||Dolar Jamaica,Dolar
+=NAD||Dolar Namibia,Dolar
+=QAR||Rial Qatar,Rial
+=GMD||Dalasi Gambia,Dalasi
+=BWP||Pula Botswana,Pula
+=LSL||Loti Lesotho,Loti
+=MKD||Denar Macedonia,Denar
+=TTD||Dolar Trinidad dan Tobago,Dolar
+=MUR||Rupee Mauritius,Rupee
+=SZL||Lilangeni Swazi,Lilangeni
+=DJF||Franc Djibouti,Franc
+=FJD||Dolar Fiji,Dolar
+=KMF||Franc Comoria,Franc
+=BTN||Ngultrum Bhutan,Ngultrum
+=GYD||Dolar Guyana,Dolar
+=SBD||Dolar Kepulauan Solomon,Dolar
+=SRD||Dolar Surinam,Dolar
+=MOP||Pataca Macau,Pataca
+=XCD||Dolar Caribbean Timur,Dolar
+=XPF||Franc CFP,Franc
+=CVE||Escudo Tanjung Verde,Escudo
+=BND||Dolar Brunei,Dolar
+=BZD||Dolar Belize,Dolar
+=BSD||Dolar Bahamas,Dolar
+=MVR||Rufiyaa Maldives,Rufiyaa
+=ISK||Krona Iceland,Krona
+=VUV||Vatu Vanuatu,Vatu
+=BBD||Dolar Barbados,Dolar
+=STN||Dobra Sao Tome dan Principe,Dobra
+=WST||Tala Samoa,Tala
+=XCG||Guilder Caribbean,Guilder
+=AWG||Florin Aruba,Florin
+=TOP||Pa’anga Tonga,Pa’anga
+=SCR||Rupee Seychelles,Rupee
+=BMD||Dolar Bermuda,Dolar
+=KYD||Dolar Kepulauan Cayman,Dolar
+=GIP||Paun Gibraltar,Paun
+=SHP||Paun Saint Helena,Paun
+=FKP||Paun Kepulauan Falkland,Paun
+=ANG||Guilder Antillen Belanda,Guilder
+=CUC||Peso Boleh Tukar Cuba,Peso
+=HRK||Kuna Croatia,Kuna
+=LTL||Litas Lithuania,Litas
+=LVL||Lats Latvia,Lats
+=MGF||Franc Malagasy,Franc

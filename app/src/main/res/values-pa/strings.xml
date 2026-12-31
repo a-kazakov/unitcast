@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">pa</string>
+
+    <string name="query">ਇਨਪੁੱਟ</string>
+    <string name="query_hint">ਬਦਲੋ ਜਾਂ ਹਿਸਾਬ ਕਰੋ</string>
+    <string name="clear">ਸਾਫ਼ ਕਰੋ</string>
+    <string name="copy">ਕਾਪੀ ਕਰੋ</string>
+    <string name="copied">ਕਾਪੀ ਹੋ ਗਿਆ</string>
+    <string name="history">ਇਤਿਹਾਸ</string>
+    <string name="no_history">ਤੁਹਾਡੇ ਹਿਸਾਬ ਇੱਥੇ ਦਿਸਣਗੇ</string>
+    <string name="back">ਪਿੱਛੇ</string>
+    <string name="clear_history">ਸਾਫ਼ ਕਰੋ</string>
+    <string name="history_cleared">ਇਤਿਹਾਸ ਸਾਫ਼ ਕੀਤਾ ਗਿਆ</string>
+    <string name="undo">ਅਣਕੀਤਾ ਕਰੋ</string>
+    <string name="use_again">ਦੁਬਾਰਾ ਵਰਤੋ</string>
+    <string name="rates_of">ਦਰਾਂ\n%1$s</string>
+    <string name="unix_time">ਯੂਨਿਕਸ ਸਮਾਂ</string>
+
+    <string name="how_it_works">ਜੋ ਬਦਲਣਾ ਜਾਂ ਹਿਸਾਬ ਕਰਨਾ ਹੈ, ਉਸ ਨੂੰ ਆਮ ਸ਼ਬਦਾਂ ਵਿੱਚ ਲਿਖੋ।</string>
+    <string name="try_this">ਜਿਵੇਂ:</string>
+    <string-array name="examples">
+        <item>100 ਡਾਲਰ ਕਿੰਨੇ ਰੁਪਏ</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>800 ਰੁਪਏ \'ਤੇ 20% ਛੋਟ</item>
+        <item>(20 ਯੂਰੋ + 10 ਡਾਲਰ) / 3</item>
+        <item>5 ਫੁੱਟ 8 ਇੰਚ ਸੈਂਟੀਮੀਟਰ ਵਿੱਚ</item>
+        <item>sin(30 ਡਿਗਰੀ)</item>
+        <item>ਸ਼ਾਮ 5 ਵਜੇ ਟੋਕੀਓ</item>
+        <item>pi * (5 ਸੈਮੀ)^2</item>
+        <item>80 ਰੁਪਏ ਪ੍ਰਤੀ ਕਿਲੋ * 3 ਕਿਲੋ</item>
+        <item>150 ਪੌਂਡ ਕਿੰਨੇ ਕਿਲੋ</item>
+    </string-array>
+
+    <string name="unfinished">ਇਨਪੁੱਟ ਅਧੂਰਾ ਹੈ</string>
+    <string name="unknown_word">ਅਣਜਾਣ ਸ਼ਬਦ</string>
+    <string name="invalid_number">ਇਹ ਸਹੀ ਸੰਖਿਆ ਜਾਂ ਤਾਰੀਖ ਨਹੀਂ ਹੈ</string>
+    <string name="missing_operator">ਇੱਥੇ ਜੋੜ, ਘਟਾਓ ਵਰਗਾ ਚਿੰਨ੍ਹ ਚਾਹੀਦਾ ਹੈ</string>
+    <string name="syntax">ਇਹ ਇੱਥੇ ਠੀਕ ਨਹੀਂ ਬੈਠਦਾ</string>
+    <string name="incompatible_units">ਇਹ ਇਕਾਈਆਂ ਇਕੱਠੀਆਂ ਨਹੀਂ ਆ ਸਕਦੀਆਂ</string>
+    <string name="too_complex">ਇਨਪੁੱਟ ਬਹੁਤ ਲੰਮਾ ਹੈ</string>
+    <string name="undefined">ਪਰਿਭਾਸ਼ਿਤ ਨਹੀਂ</string>
+    <string name="out_of_domain">ਇਸ ਮੁੱਲ ਲਈ ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ ਹੈ</string>
+    <string name="too_large">ਸੰਖਿਆ ਬਹੁਤ ਵੱਡੀ ਹੈ</string>
+    <string name="missing_rate">ਇਸ ਮੁਦਰਾ ਦੀ ਵਟਾਂਦਰਾ ਦਰ ਨਹੀਂ ਹੈ</string>
+
+    <string name="settings">ਸੈਟਿੰਗਾਂ</string>
+    <string name="languages">ਭਾਸ਼ਾਵਾਂ</string>
+    <string name="languages_explained">ਇਨਪੁੱਟ ਇਹਨਾਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਸਮਝਿਆ ਜਾਂਦਾ ਹੈ। ਉਨ੍ਹਾਂ ਦਾ ਕ੍ਰਮ ਸਿਰਫ਼ ਤਾਂ ਮਾਇਨੇ ਰੱਖਦਾ ਹੈ ਜੇ ਨਾ ਇਨਪੁੱਟ ਤੋਂ ਅਤੇ ਨਾ ਹੀ ਤੁਹਾਡੇ ਇਤਿਹਾਸ ਤੋਂ ਪਤਾ ਲੱਗੇ ਕਿ ਸ਼ਬਦ ਦਾ ਕੀ ਅਰਥ ਹੈ।</string>
+    <string name="add_language">ਭਾਸ਼ਾ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="search_language">ਖੋਜੋ</string>
+    <string name="no_such_language">ਅਜਿਹੀ ਕੋਈ ਭਾਸ਼ਾ ਨਹੀਂ ਹੈ</string>
+    <string name="remove_language">%1$s ਹਟਾਓ</string>
+    <string name="move_up">ਉੱਪਰ ਲਿਜਾਓ</string>
+    <string name="move_down">ਹੇਠਾਂ ਲਿਜਾਓ</string>
+    <string name="exchange_rates">ਵਟਾਂਦਰਾ ਦਰਾਂ</string>
+    <string name="update_rates">ਵਟਾਂਦਰਾ ਦਰਾਂ ਅੱਪਡੇਟ ਕਰੋ</string>
+    <string name="rates_updated">ਵਟਾਂਦਰਾ ਦਰਾਂ ਅੱਪਡੇਟ ਹੋ ਗਈਆਂ</string>
+    <string name="rates_unchanged">ਵਟਾਂਦਰਾ ਦਰਾਂ ਨਹੀਂ ਬਦਲੀਆਂ</string>
+    <string name="rates_not_updated">ਵਟਾਂਦਰਾ ਦਰਾਂ ਅੱਪਡੇਟ ਨਹੀਂ ਹੋ ਸਕੀਆਂ</string>
+    <string name="version">ਵਰਜਨ</string>
+
+    <string name="about">ਐਪ ਬਾਰੇ</string>
+    <string name="source_code">ਸੋਰਸ ਕੋਡ</string>
+    <string name="privacy_policy">ਪਰਦੇਦਾਰੀ ਨੀਤੀ</string>
+    <string name="licences">ਲਾਇਸੰਸ</string>
+    <string name="data_and_libraries">ਡਾਟਾ ਅਤੇ ਲਾਇਬ੍ਰੇਰੀਆਂ</string>
+    <string name="places">ਥਾਵਾਂ</string>
+    <string name="names_of_units">ਇਕਾਈਆਂ ਅਤੇ ਤਾਰੀਖਾਂ ਦੇ ਨਾਮ</string>
+    <string name="libraries">ਲਾਇਬ੍ਰੇਰੀਆਂ</string>
+</resources>

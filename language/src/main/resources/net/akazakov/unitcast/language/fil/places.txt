@@ -1,0 +1,174 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Laayoune|Laayoune|El Aaiún
+São Tomé|São Tomé|San Tomas
+N'Djamena|N’Djamena
+San Miguel de Tucumán|San Miguel de Tucumán|Tucumán
+Córdoba, Argentina|Córdoba
+Saint Barthelemy|St. Barthélemy
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+St. John's, Canada|St. John’s
+Bogota|Bogotá
+Curacao|Curaçao
+Saint Lucia|St. Lucia
+Ciudad Juárez|Lungsod ng Juárez|Lungsod Juárez
+Mexico City|Lungsod ng Mexico|México
+Port of Spain|Puwerto ng Espanya
+Ho Chi Minh City|Ho Chi Minh City|Lungsod ng Ho Chi Minh
+Saint Helena|St. Helena
+Chisinau|Chișinău
+Reunion|Réunion
+Galapagos|Galápagos
+Noumea|Nouméa
+Western Sahara|Kanlurang Sahara
+North Korea|Hilagang Korea
+Seoul|Seoul|Timog Korea
+Nay Pyi Taw|Nay Pyi Taw|Myanmar (Burma)
+Macao|Macau|Makaw
+Manila|Manila|Pilipinas
+South Sudan|Timog Sudan
+Eswatini|Swaziland
+Washington D.C.|Washington D.C.|Estados Unidos|U.S.
+Kinshasa|Kinsasa
+London, United Kingdom|Londres
+New York|New York|Lungsod ng New York
+Jakarta|Yakarta
+Lima|Lungsod ng Lima
+St. Petersburg, Russia|San Petersburgo
+Alexandria|Alehandriya
+Pyongyang|Pionyang
+Quezon City|Lungsod Quezon
+Buenos Aires|Lungsod ng Buenos Aires
+Kaohsiung City|Kaohsiung
+Chicago|Tsikago
+Algiers|Arhel
+Rome|Roma
+Tashkent|Taskent
+Davao City|Lungsod ng Dabaw
+Montreal|Lungsod ng Montréal
+Caloocan|Caloocan|Kalookan
+Puebla|Puebla|Lungsod ng Puebla
+Barcelona, Spain|Lungsod ng Barcelona
+Damascus|Damasko
+Isfahan|Esfahān
+Kobe|Lungsod ng Kobe
+Stockholm|Estokolmo
+Kyoto|Lungsod ng Kyoto
+Milan|Milano
+Yaoundé|Jaunde
+Amman|Aman
+Ashgabat|Ashabat
+Zamboanga|Zamboanga|Lungsod ng Zamboanga
+Bishkek|Biskek
+Indianapolis|Indiyanapolis
+Turin|Lungsod ng Turino
+Valencia, Spain|València
+Muscat|Maskate
+Cagayan de Oro|Lungsod ng Cagayan de Oro
+Denver|Denber
+General Santos|Heneral Santos
+Ta'if|Taif
+Oklahoma City|Lungsod ng Oklahoma
+Athens, Greece|Athína
+Zagreb|Lungsod ng Zagreb
+Helsinki|Lungsod ng Helsinki
+Djibouti|Lungsod ng Djibouti
+Dresden|Dresde
+Québec|Lungsod ng Québec
+Antwerp|Amberes
+Imus|Lungsod ng Imus
+Kansas City, Missouri|Lungsod ng Kansas
+Kaliningrad|Kaliningrado
+Marikina City|Marikina
+Bacolod City|Lungsod ng Bacolod
+Zurich|Zürich
+Minneapolis|Minyapolis
+Tarlac City|Tarlac
+Cardiff|Kardip
+Florence, Italy|Lungsod ng Florencia
+New Orleans|Bagong Orleans
+San Jose del Monte|Lungsod ng San Jose del Monte
+Bacoor|Lungsod ng Bacoor
+Belfast|Belpas
+Cabanatuan City|Cabanatuan
+Iligan|Lungsod ng Iligan
+Ciudad Victoria|Lungsod ng Victoria
+Mandaue City|Lungsod ng Mandaue
+Thessaloníki|Tesalonica
+Butuan|Butuan|Lungsod ng Butuan
+Saint Paul, Minnesota|San Pablo
+Valladolid, Spain|Lungsod ng Valladolid
+Biñan|Binyang
+Haifa|Ḥeyfa
+Valparaíso, Chile|Valparaiso
+St Louis, Missouri|Saint Louis
+Strasbourg|Lungsod ng Strasbourg
+Baguio|Baguio|Lungsod ng Baguio
+Ljubljana|Liubliana
+Malolos|Lungsod ng Malolos
+Bordeaux|Burdeos
+Aachen|Lungsod ng Aachen
+Gent|Gent|Gante
+Tacloban|Tacloban|Lungsod ng Tacloban
+Buffalo|Bupalo
+Oaxaca|Oaxaca|Lungsod ng Oaxaca
+San Fernando, Philippines|San Fernando, Philippines|San Fernando
+Navotas|Lungsod ng Navotas
+Ormoc|Ormoc|Lungsod ng Ormoc
+Granada, Spain|Lungsod ng Granada
+Lucena, Philippines|Lucena, Philippines|Lungsod ng Lucena
+Netanya|Ntanya
+Puerto Princesa|Puerto Princesa|Lungsod ng Puerto Princesa
+Olongapo|Olongapo|Lungsod ng Olongapo
+Salt Lake City|Lungsod ng Salt Lake
+Lipa City|Lipa
+Toledo, Philippines|Toledo, Philippines|Toledo
+Pagadian|Lungsod ng Pagad
+Bago City|Bago
+Beersheba|B’er Sheva‘
+Corona, California|Korona
+Cagliari|Lungsod ng Cagliari
+Nakhon Ratchasima|Lungsod ng Nakhon Ratchasima
+Bern|Bern|Berna
+Siracusa|Lungsod ng Siracusa
+Reykjavik|Reikiavik
+Thimphu|Timbu
+Luxembourg|Lungsod ng Luksemburgo
+Valletta|La Valeta
+Mountain|Denber
+US Central|Tsikago
+Asmera|Asmara
+Rio Gallegos|Río Gallegos
+Eirunepe|Eirunepé
+Noronha|Fernando de Noronha
+Rankin Inlet|Makipot na Look ng Rankin
+Coral Harbour|Atikokan
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+St Kitts|St. Kitts
+Miquelon|Saint-Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|St. Vincent
+St Thomas|St. Thomas
+Hovd|Khovd
+Katmandu|Kathmandu
+Canary|Canarias
+Faeroe|Faroe
+Busingen|Büsingen
+Chagos|Chagos Archipelago
+Comoro|Comores
+Mahe|Mahé
+Kerguelen|Kerguelen Islands
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Canton Island
+Wallis|Wallis & Futuna
+Ascension Island|Acsencion island
+Bosnia & Herzegovina|Bosnia and Herzegovina
+Cocos|Cocos (Keeling) Islands
+Heard Island & McDonald Islands|Heard & McDonald Islands
+Macao SAR China|Macau SAR China
+Tristan da Cunha|Tristan de Cunha
+French Southern and Antarctic Lands|French Southern Territories
+Pseudo-Accents|Mga Pseudo-Accent
+Unknown Region|Hindi Kilalang Rehiyon

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">fil</string>
+
+    <string name="query">Input</string>
+    <string name="query_hint">Mag-convert o magkuwenta</string>
+    <string name="clear">I-clear</string>
+    <string name="copy">Kopyahin</string>
+    <string name="copied">Nakopya na</string>
+    <string name="history">History</string>
+    <string name="no_history">Dito lalabas ang mga kinuwenta mo</string>
+    <string name="back">Bumalik</string>
+    <string name="clear_history">I-clear</string>
+    <string name="history_cleared">Na-clear na ang history</string>
+    <string name="undo">I-undo</string>
+    <string name="use_again">Gamitin ulit</string>
+    <string name="rates_of">Mga palitan noong\n%1$s</string>
+    <string name="unix_time">Unix time</string>
+
+    <string name="how_it_works">Mag-type ng conversion o kuwenta gamit ang karaniwang salita.</string>
+    <string name="try_this">Subukan ito:</string>
+    <string-array name="examples">
+        <item>100 dolyar sa piso</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>20% off sa 1500</item>
+        <item>(20 euro + 10 dolyar) / 3</item>
+        <item>37 celsius sa fahrenheit</item>
+        <item>sin(30 digri)</item>
+        <item>3 pm oras sa Tokyo</item>
+        <item>pi * (5 cm)^2</item>
+        <item>75 piso/oras * 90 minuto</item>
+        <item>240 km sa bilis na 60 kph</item>
+    </string-array>
+
+    <string name="unfinished">Hindi pa tapos ang input</string>
+    <string name="unknown_word">Hindi kilalang salita</string>
+    <string name="invalid_number">Hindi ito wastong numero o petsa</string>
+    <string name="missing_operator">May kulang na operator dito</string>
+    <string name="syntax">Hindi ito tugma rito</string>
+    <string name="incompatible_units">Hindi puwedeng pagsamahin ang mga unit na ito</string>
+    <string name="too_complex">Masyadong mahaba ang input</string>
+    <string name="undefined">Hindi natutukoy</string>
+    <string name="out_of_domain">Walang resulta para sa value na ito</string>
+    <string name="too_large">Masyadong malaki ang numero</string>
+    <string name="missing_rate">Walang palitan para sa currency na ito</string>
+
+    <string name="settings">Mga Setting</string>
+    <string name="languages">Mga Wika</string>
+    <string name="languages_explained">Naiintindihan ang input sa mga wikang ito. Mahalaga lang ang pagkakasunod-sunod ng mga ito kung hindi malinaw sa input o sa history mo ang kahulugan ng isang salita.</string>
+    <string name="add_language">Magdagdag ng wika</string>
+    <string name="search_language">Maghanap</string>
+    <string name="no_such_language">Walang ganyang wika</string>
+    <string name="remove_language">Alisin ang %1$s</string>
+    <string name="move_up">Ilipat pataas</string>
+    <string name="move_down">Ilipat pababa</string>
+    <string name="exchange_rates">Palitan ng pera</string>
+    <string name="update_rates">I-update ang palitan ng pera</string>
+    <string name="rates_updated">Na-update ang palitan ng pera</string>
+    <string name="rates_unchanged">Hindi nagbago ang palitan ng pera</string>
+    <string name="rates_not_updated">Hindi na-update ang palitan ng pera</string>
+    <string name="version">Bersyon</string>
+
+    <string name="about">Tungkol sa app</string>
+    <string name="source_code">Source code</string>
+    <string name="privacy_policy">Patakaran sa privacy</string>
+    <string name="licences">Mga lisensya</string>
+    <string name="data_and_libraries">Data at mga library</string>
+    <string name="places">Mga lugar</string>
+    <string name="names_of_units">Mga pangalan ng yunit at petsa</string>
+    <string name="libraries">Mga library</string>
+</resources>

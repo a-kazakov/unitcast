@@ -1,0 +1,238 @@
+# The Czech words. The header of ../common/words.txt explains the lines.
+silent: kolik je, kolik to je, kolik jsou, kolik je to, kolik činí, kolik stojí, kolik, převeď, převést, převod, přepočítat, přepočti, přepočet, přepočítej, spočítej, vypočítej, vypočítat, prosím, to
+# --- words of rules
+per: za, na, v, ve, per, za každý, za každou, má, je
+per-after: -
+how-many: kolik, kolik je, kolik to je, kolik jsou, kolik je to, kolik činí
+for: za, na, po dobu, během, přes, pro
+for-after: -
+over: za, během
+in: je v, je ve, v, ve, je, jsou, to je, to jsou, má, mají, se rovná, rovná se, činí, vyjádřeno v
+to: na, do
+into: -
+of: z, ze, od
+of-after: -
+on: -
+off: sleva z, slevy z, slevu z, sleva na, slevy na, slevu na, sleva ze, slevy ze, sleva od, sleva u, zlevnění z
+percent-off: -
+off-after: sleva, slevy, slevou, se slevou
+off-before: sleva, slevy, slevu
+by: krát, na, x
+choose: nad
+at: v, ve, při, po, o, rychlostí, při rychlosti, průměrnou rychlostí, u
+at-after: -
+article: -
+each: každý, každá, každé, každou, jeden, jednu
+percent: procent, procenta, procento, procentech, procentu, proc.
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: více než, víc než, o víc než
+less-than: méně než, míň než
+modulo: modulo
+after: po
+before: před
+from: od, z, ze
+from-after: -
+ago: zpátky, zpět, nazpět
+ago-before: před
+ahead-before: za
+ahead-after: později
+between: mezi
+and: a, i, a také
+until: do, až do, zbývá do, zbývá ještě do, ještě zbývá do, je do, je ještě do, chybí do
+until-after: -
+base: základ, o základu, v soustavě
+radix 16: šestnáctkově, šestnáctkový, šestnáctkové, šestnáctkové soustavě, hexadecimálně, hexadecimální
+radix 2: dvojkově, dvojkový, dvojkové, dvojkové soustavě, binárně, binární
+radix 8: osmičkově, osmičkový, osmičkové, osmičkové soustavě
+radix 10: desítkově, desítkový, desítkové, desítkové soustavě
+decimal-mark: celá, čárka
+# --- dates and times
+ordinal: .
+era: r., r, roku, rok
+now: teď, nyní, kolik je hodin, kolik je teď hodin, kolik je nyní hodin, kolik je hodin teď, kolik hodin je, aktuální čas, přesný čas, místní čas, čas, hodiny
+noon: poledne, v poledne
+midnight: půlnoc, o půlnoci, půlnoci
+before-noon: ráno, dopoledne, nad ránem, hodin ráno, hodiny ráno, hodin dopoledne
+after-noon: odpoledne, večer, hodin odpoledne, hodiny odpoledne, hodin večer
+night: v noci
+oclock: h, hod, hod., hodin
+oclock-before: v, ve
+and-half: -
+past-oclock: min, min., minut, minuty
+half-past 12: půl jedné, v půl jedné, půl 1
+half-past 1: půl druhé, v půl druhé, půl 2
+half-past 2: půl třetí, v půl třetí, půl 3
+half-past 3: půl čtvrté, v půl čtvrté, půl 4
+half-past 4: půl páté, v půl páté, půl 5
+half-past 5: půl šesté, v půl šesté, půl 6
+half-past 6: půl sedmé, v půl sedmé, půl 7
+half-past 7: půl osmé, v půl osmé, půl 8
+half-past 8: půl deváté, v půl deváté, půl 9
+half-past 9: půl desáté, v půl desáté, půl 10
+half-past 10: půl jedenácté, v půl jedenácté, půl 11
+half-past 11: půl dvanácté, v půl dvanácté, půl 12
+zone-before: -
+zone-after: času, čas, místního času
+this: tento, tato, toto, tuto, tenhle, tahle, tuhle, tohle
+next: příští, další, následující
+last: minulý, minulá, minulé, minulou, minulého
+place-ending: ze>ha, ze>ga, ze>cha, ce>ka, ře>ra, ě>o, ě>a, ě>, e>a, e>o, e>, y>a, a>, a>o, u>o, u>, i>, ni>eň, i>ň, i>ť, zni>zeň, ci>ec, ích>e, ách>y, ech>y, ých>é, ých>y, ém>ý, ém>é, ém>o, é>á, ou>a
+place Prague: Praha, pražského, českého, středoevropského, SEČ, Česku
+place Brno: Brno, Brně
+place London, United Kingdom: londýnského, britského
+place New York: New York, newyorského, newyorkského
+place Tokyo: tokijského, japonského
+place Moscow: moskevského, ruského
+place Paris: pařížského
+place Berlin: berlínského, německého
+place Kyiv: Kyjev, kyjevského, ukrajinského
+place Beijing: pekingského, čínského
+place Los Angeles: Los Angeles, L.A.
+place San Francisco: San Francisco
+place Chicago: Chicago
+place Toronto: Toronto
+place Barcelona, Spain: Barcelona
+place Ostrava: Ostrava
+place Liberec: Liberec
+place Bratislava: Bratislava, slovenského
+place Kosice: Košice
+place Karlovy Vary: Karlovy Vary
+place Istanbul: Istanbul
+place Athens, Greece: Atény
+place Washington D.C.: Washington
+place Miami: Miami
+place Boston: Boston
+place Riga: Riga, Rize
+place Zadar: Zadar
+place Split: Split
+place Manila: Manila
+place Melbourne: Melbourne
+place Canberra: Austrálie
+place Krakow: Krakov
+place Rio de Janeiro: Rio de Janeiro
+# --- arithmetic
+plus: plus
+minus: mínus, minus, se slevou, po slevě, bez
+times: krát, násobeno, vynásobeno
+divided-by: děleno, dělené, vyděleno, lomeno, děleno číslem
+to-the-power-of: umocněno na, na mocninu
+exponent-after 2: na druhou, čtvereční, čtverečních, čtverečního, čtverečním, čtver.
+exponent-after 3: na třetí, krychlový, krychlové, krychlových, krychlového, krychlovém, kubický, kubické, kubických, kubického
+exponent-before 2: čtvereční, čtverečních, čtverečního, čtverečním
+exponent-before 3: krychlový, krychlové, krychlových, krychlového, kubický, kubické, kubických, kubického
+dozen: tucet, tucty, tuctů, tuctu
+part 2: půl, polovina, polovinu, poloviny, půlka, půlku, půle
+part 3: třetina, třetinu, třetiny, třetin
+part 4: čtvrtina, čtvrt, čtvrtě, čtvrtinu, čtvrtiny, čtvrtin
+letters-alone 3: k
+letters 6: M, mil., mio
+letters 9: mld, mld.
+letters 12: bil.
+number 1.5: jeden a půl, jedna a půl, jedenapůl, půldruhého, půldruhé
+number 1000: tisíc, tisíce, tisíci, tisících, tis, tis.
+number 1000000: milion, miliony, milionů, milionu, milión, milióny, miliónů, miliónu, mil.
+number 1000000000: miliarda, miliardy, miliard, miliardu, mld, mld.
+number 1000000000000: bilion, biliony, bilionů, bilionu
+number 21: jednadvacet, jedenadvacet, jednadvaceti
+number 22: dvaadvacet, dvaadvaceti
+number 23: třiadvacet, třiadvaceti
+number 24: čtyřiadvacet, čtyřiadvaceti
+number 25: pětadvacet, pětadvaceti
+number 26: šestadvacet, šestadvaceti
+number 27: sedmadvacet, sedmadvaceti
+number 28: osmadvacet, osmadvaceti
+number 29: devětadvacet, devětadvaceti
+number 31: jednatřicet, jedenatřicet, jednatřiceti
+number 32: dvaatřicet, dvaatřiceti
+number 33: třiatřicet, třiatřiceti
+number 34: čtyřiatřicet, čtyřiatřiceti
+number 35: pětatřicet, pětatřiceti
+number 36: šestatřicet, šestatřiceti
+number 37: sedmatřicet, sedmatřiceti
+number 38: osmatřicet, osmatřiceti
+number 39: devětatřicet, devětatřiceti
+number 41: jednačtyřicet, jedenačtyřicet, jednačtyřiceti
+number 42: dvaačtyřicet, dvaačtyřiceti
+number 43: třiačtyřicet, třiačtyřiceti
+number 44: čtyřiačtyřicet, čtyřiačtyřiceti
+number 45: pětačtyřicet, pětačtyřiceti
+number 46: šestačtyřicet, šestačtyřiceti
+number 47: sedmačtyřicet, sedmačtyřiceti
+number 48: osmačtyřicet, osmačtyřiceti
+number 49: devětačtyřicet, devětačtyřiceti
+number 51: jednapadesát, jedenapadesát, jednapadesáti
+number 52: dvaapadesát, dvaapadesáti
+number 53: třiapadesát, třiapadesáti
+number 54: čtyřiapadesát, čtyřiapadesáti
+number 55: pětapadesát, pětapadesáti
+number 56: šestapadesát, šestapadesáti
+number 57: sedmapadesát, sedmapadesáti
+number 58: osmapadesát, osmapadesáti
+number 59: devětapadesát, devětapadesáti
+number 61: jednašedesát, jedenašedesát, jednašedesáti
+number 62: dvaašedesát, dvaašedesáti
+number 63: třiašedesát, třiašedesáti
+number 64: čtyřiašedesát, čtyřiašedesáti
+number 65: pětašedesát, pětašedesáti
+number 66: šestašedesát, šestašedesáti
+number 67: sedmašedesát, sedmašedesáti
+number 68: osmašedesát, osmašedesáti
+number 69: devětašedesát, devětašedesáti
+number 71: jednasedmdesát, jedenasedmdesát, jednasedmdesáti
+number 72: dvaasedmdesát, dvaasedmdesáti
+number 73: třiasedmdesát, třiasedmdesáti
+number 74: čtyřiasedmdesát, čtyřiasedmdesáti
+number 75: pětasedmdesát, pětasedmdesáti
+number 76: šestasedmdesát, šestasedmdesáti
+number 77: sedmasedmdesát, sedmasedmdesáti
+number 78: osmasedmdesát, osmasedmdesáti
+number 79: devětasedmdesát, devětasedmdesáti
+number 81: jednaosmdesát, jedenaosmdesát, jednaosmdesáti
+number 82: dvaaosmdesát, dvaaosmdesáti
+number 83: třiaosmdesát, třiaosmdesáti
+number 84: čtyřiaosmdesát, čtyřiaosmdesáti
+number 85: pětaosmdesát, pětaosmdesáti
+number 86: šestaosmdesát, šestaosmdesáti
+number 87: sedmaosmdesát, sedmaosmdesáti
+number 88: osmaosmdesát, osmaosmdesáti
+number 89: devětaosmdesát, devětaosmdesáti
+number 91: jednadevadesát, jedenadevadesát, jednadevadesáti
+number 92: dvaadevadesát, dvaadevadesáti
+number 93: třiadevadesát, třiadevadesáti
+number 94: čtyřiadevadesát, čtyřiadevadesáti
+number 95: pětadevadesát, pětadevadesáti
+number 96: šestadevadesát, šestadevadesáti
+number 97: sedmadevadesát, sedmadevadesáti
+number 98: osmadevadesát, osmadevadesáti
+number 99: devětadevadesát, devětadevadesáti
+# --- functions; the international names are always known
+function sqrt: odmocnina z, odmocnina ze, druhá odmocnina z, druhá odmocnina ze, odmocnina
+function cbrt: třetí odmocnina z, třetí odmocnina ze, třetí odmocnina
+function sin: sinus
+function cos: kosinus, cosinus
+function tan: tangens
+function ln: přirozený logaritmus z, přirozený logaritmus
+function log: logaritmus z, dekadický logaritmus z, logaritmus
+function abs: absolutní hodnota z, absolutní hodnota
+function average: průměr z, průměr
+function sum: součet
+function min: minimum z, minimum
+function max: maximum z, maximum
+function factorial: faktoriál z, faktoriál čísla
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: faktoriál
+month 1: lednem
+month 2: únorem
+month 3: březnem
+month 4: dubnem
+month 5: květnem
+month 6: červnem
+month 7: červencem
+month 8: srpnem
+month 9: zářím
+month 10: říjnem
+month 11: listopadem
+month 12: prosincem

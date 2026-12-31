@@ -1,21 +1,36 @@
 en
+am
 ar
 bn
+cs
 de
+el
 es
 fa
+fil tl
 fr
 gu
 hi
+hu
 id in
 it
 ja
+kn
 ko
+ml
 mr
+ms
+my
+ne
 nl
+or
+pa
 pl
 pt
+ro mo
 ru
+si
+sw
 ta
 te
 th
@@ -24,3 +39,4 @@ uk
 ur
 vi
 zh yue
+zu

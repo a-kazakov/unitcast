@@ -1,0 +1,61 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+၅ မိုင် ဘယ်နှစ်ကီလိုမီတာလဲ | 5 miles → kilometers
+၅ မိုင်ကို ကီလိုမီတာပြောင်း | 5 miles → kilometers
+၅ မိုင်မှာ ဘယ်နှစ်ကီလိုမီတာရှိလဲ | 5 miles → kilometers
+5 မိုင်ကို ကီလိုမီတာသို့ | 5 miles → kilometers
+၅ ပေ ၆ လက်မ ဘယ်နှစ်စင်တီမီတာလဲ | 5 feet + 6 inches → centimeters
+၁၈၀ စင်တီမီတာကို ပေပြောင်းပါ | 180 centimeters → feet
+ဒေါ်လာ ၁၀၀ ကို ကျပ်ပြောင်း | 100 USD → MMK
+၁၀၀ ဒေါ်လာ ဘယ်နှစ်ကျပ်လဲ | 100 USD → MMK
+၅၀၀၀၀ ကျပ်ကို ဒေါ်လာပြောင်း | 50,000 MMK → USD
+ဘတ် ၁၀၀၀ ကျပ်နဲ့ ဘယ်လောက်လဲ | 1000 THB → MMK
+၅ သိန်းကျပ်ကို ဒေါ်လာပြောင်း | 500,000 MMK → USD
+သိန်း ၅၀ ဒေါ်လာ ဘယ်လောက်လဲ | 5,000,000 MMK → USD
+ငါးသောင်းကျပ် ဘတ်ပြောင်း | 50,000 MMK → THB
+၇၀ ကီလို ဘယ်နှစ်ပေါင်လဲ | 70 kilograms → pounds
+၁၅၀ ပေါင်ကို ကီလိုပြောင်း | 150 pounds → kilograms
+၁ ပိဿာ ဘယ်နှစ်ကီလိုလဲ | 1.63293 kilograms → kilograms
+၁ ကျပ်သား ဘယ်နှစ်ဂရမ်လဲ | 16.3293 grams → grams
+၃၇ ဒီဂရီစင်တီဂရိတ်ကို ဖာရင်ဟိုက်ပြောင်း | 37 degrees Celsius → degrees Fahrenheit
+၁၀၀ ဖာရင်ဟိုက် စင်တီဂရိတ် | 100 degrees Fahrenheit → degrees Celsius
+98.6°F ကို စင်တီဂရိတ်ပြောင်း | 98.6 degrees Fahrenheit → degrees Celsius
+၅၀၀ ရဲ့ ၂၀% | 20% × 500
+၅၀၀၏ ၂၀ ရာခိုင်နှုန်း | 20% × 500
+၁၅၀၀၀ ကျပ်ကို ၂၀% လျှော့ | 15,000 MMK − 20% × 15,000 MMK
+တစ်နာရီကို ၆၀ ကီလိုမီတာ | 60 kilometers/hour
+တစ်နာရီကို ၅၀၀၀ ကျပ် * ၈ နာရီ | 5000 MMK/hour × 8 hours
+တစ်ကီလိုကို ၃၀၀၀ ကျပ် * ၅ ကီလို | 3000 MMK/kilogram × 5 kilograms
+၆၀ ကီလိုမီတာ/နာရီကို မီတာ/စက္ကန့်ပြောင်း | 60 kilometers/hour → meters/second
+တိုကျိုမှာ ဘယ်အချိန်လဲ | December 30, 2026, 19:00 Berlin → Tokyo
+နယူးယောက်မှာ အခု ဘယ်နှစ်နာရီလဲ | December 30, 2026, 19:00 Berlin → New York
+လန်ဒန်အချိန် | December 30, 2026, 19:00 Berlin → London, United Kingdom
+ညနေ ၃ နာရီ တိုကျို | December 31, 2026, 15:00 Tokyo
+တိုကျို ညနေ ၃ နာရီ | December 31, 2026, 15:00 Tokyo
+ညနေ ၅ နာရီခွဲ | December 30, 2026, 17:30 Berlin
+မနက်ဖြန် မနက် ၉ နာရီ | December 31, 2026, 9:00 Berlin
+၃ ရက်အကြာ | December 30, 2026 + 3 days
+နောက် ၃ ရက် | December 30, 2026 + 3 days
+လွန်ခဲ့တဲ့ ၃ ရက် | December 30, 2026 − 3 days
+လွန်ခဲ့သော ၂ ပတ်က | December 30, 2026 − 2 weeks
+လာမယ့် တနင်္လာနေ့ | January 4, 2027
+ပြီးခဲ့တဲ့ သောကြာနေ့ | December 25, 2026
+၂၀၂၆ ခုနှစ် ဇန်နဝါရီ ၁၅ ရက် | January 15, 2026
+၂၀၂၆ ခုနှစ် ဇန်နဝါရီလ ၁၅ ရက် | January 15, 2026
+၁၅ ဇန်နဝါရီ ၂၀၂၆ | January 15, 2026
+နာရီဝက် ဘယ်နှစ်မိနစ်လဲ | 0.5 hours → minutes
+၂ နာရီခွဲ မိနစ်ပြောင်း | 2 hours + 0.5 hours → minutes
+၁၆ ရဲ့ နှစ်ထပ်ကိန်းရင်း | sqrt(16)
+၂၇ ရဲ့ သုံးထပ်ကိန်းရင်း | cbrt(27)
+၁၀၀ အပေါင်း ၅၀ | 100 + 50
+၁၀၀ နုတ် ၃၀ | 100 − 30
+၁၂ မြှောက် ၃ | 12 × 3
+၁၀၀ စား ၄ | 100 ÷ 4
+၁ ဧက ဘယ်နှစ်စတုရန်းပေလဲ | 1 acre → feet^2
+စတုရန်းပေ ၁၀၀၀ ကို စတုရန်းမီတာပြောင်း | 1000 feet^2 → meters^2
+ပေ ၄၀ x ပေ ၆၀ | 40 feet × 60 feet
+၅ တန် ဘယ်နှစ်ကီလိုလဲ | 5 metric tons → kilograms
+မြင်းကောင်ရေ ၁၀၀ ကီလိုဝပ် | 100 horsepower → kilowatts
+၁.၅ လီတာ မီလီလီတာ | 1.5 liters → milliliters
+နှစ်ဆယ့်ငါး ကီလို ပေါင်ပြောင်း | 25 kilograms → pounds
+9 နာရီမှ 17 နာရီအထိ | 17:00 − 9:00
+ဇန်နဝါရီ 1 မှ 3 ရက်အကြာ | January 1, 2027 + 3 days

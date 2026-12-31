@@ -1,12 +1,13 @@
 # The German words. The header of ../common/words.txt explains the lines.
-silent: ist, sind, wie viel, wie viele, wieviel, was ist, was sind, das, der, die, den, dem, des, in Worten, umrechnen, bitte
+silent: ist, sind, wie viel, wie viele, wieviel, was ist, was sind, das, der, die, den, dem, des, in Worten, umrechnen, bitte, wieviele
 # --- words of rules
 per: pro, je, die, der, das
 per-after: -
+how-many: wie viele, wieviele, wieviel, wie viel
 for: für
 for-after: -
 over: über
-in: in, sind, ist, entspricht, entsprechen
+in: in, hat, sind, ist, entspricht, entsprechen
 to: nach, zu
 into: -
 of: von, vom
@@ -24,6 +25,7 @@ article: ein, eine, einen, einem, einer
 each: am, jede, jeden, jedes, jeder
 percent: Prozent, vH
 percent-before: -
+percent-of: -
 of-reversed: -
 more-than: mehr als
 less-than: weniger als
@@ -31,6 +33,7 @@ modulo: modulo
 after: nach
 before: vor
 from: von, ab, vom
+from-after: -
 ago: her
 ago-before: vor
 ahead-before: in
@@ -38,6 +41,7 @@ ahead-after: später
 between: zwischen
 and: und
 until: bis, bis zum
+until-after: -
 base: Basis, zur Basis
 radix 16: hexadezimal
 radix 2: binär

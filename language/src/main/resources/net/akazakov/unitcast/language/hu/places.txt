@@ -1,0 +1,567 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Djibouti|Dzsibuti
+Algiers|Algír
+Cairo|Kairó|Egyiptom
+Laayoune|Laayoune|El-Ajún
+Addis Ababa|Addisz-Abeba
+Malabo|Malabó
+Khartoum|Kartúm
+N'Djamena|N’Djamena
+Tunis|Tunisz
+Dar es Salaam|Dar es-Salaam
+San Miguel de Tucumán|San Miguel de Tucumán|Tucumán
+Córdoba, Argentina|Córdoba
+Saint Barthelemy|Saint-Barthélemy
+Rio Branco|Río Branco
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+St. John's, Canada|St. John’s
+Bogota|Bogotá|Kolumbia
+Havana|Havanna
+Curacao|Curaçao
+Dominica|Dominika
+Saint Lucia|St. Lucia
+Mexico City|Mexikóváros|Mexikó
+Mérida, Mexico|Mérida
+El Salvador|Salvador
+Dubai|Dubaj|Egyesült Arab Emírségek
+Yerevan|Jereván
+Dhaka|Dakka|Banglades
+Bahrain|Bahrein
+Thimphu|Timpu
+Ürümqi|Ürümcsi
+Shanghai|Sanghaj
+Tbilisi|Tbiliszi
+Hong Kong|Hongkong
+Makassar|Makasar
+Jerusalem|Jeruzsálem|Izrael
+Kolkata|Kalkutta
+Baghdad|Bagdad
+Tehran|Teherán
+Amman|Ammán
+Tokyo|Tokió|Japán
+Bishkek|Biskek
+Pyongyang|Phenjan
+Seoul|Szöul|Dél-Korea
+Kuwait|Kuvait
+Atyrau|Atirau
+Kostanay|Kostanay|Kosztanaj
+Qyzylorda|Kizilorda
+Almaty|Alma-Ata|Almati
+Vientiane|Vientián
+Beirut|Bejrút
+Yangon|Jangon
+Ulaanbaatar|Ulánbátor|Mongólia
+Macau|Makaó
+Kuching|Kucseng
+Muscat|Maszkat
+Karachi|Karacsi|Pakisztán
+Gaza|Gáza
+Qatar|Katar
+Yekaterinburg|Jekatyerinburg
+Omsk|Omszk
+Novosibirsk|Novoszibirszk
+Tomsk|Tomszk
+Novokuznetsk|Novokuznyeck
+Krasnoyarsk|Krasznojarszk
+Irkutsk|Irkutszk
+Chita, Russia|Csita
+Yakutsk|Jakutszk
+Vladivostok|Vlagyivosztok
+Magadan|Magadán
+Kamchatka|Kamcsatka
+Anadyr|Anadir
+Riyadh|Rijád|Szaúd-Arábia
+Singapore|Szingapúr
+Damascus|Damaszkusz
+Dushanbe|Dusanbe
+Ashgabat|Asgabat|Aşgabat
+Taipei|Tajpej|Tajvan
+Samarkand|Szamarkand
+Tashkent|Taskent|Üzbegisztán
+Ho Chi Minh City|Ho Si Minh-város
+Aden|Áden
+Cabo Verde|Cabo Verde|Zöld-foki szigetek|Zöld-foki Köztársaság
+Reykjavik|Reykjavík
+Azores|Azori-szigetek
+Saint Helena|Szent Ilona
+Vienna|Bécs|Ausztria
+Sarajevo|Szarajevó
+Brussels|Brüsszel
+Sofia|Szófia
+Minsk|Minszk
+Zurich|Zürich|Svájc
+Prague|Prága|Csehország
+Copenhagen|Koppenhága|Dánia
+Tallinn|Tallin
+Paris|Párizs|Franciaország
+Gibraltar|Gibraltár
+Athens, Greece|Athén
+Zagreb|Zágráb
+Isle of Man|Man-sziget
+Rome|Róma|Olaszország
+Luxembourg|Luxemburg
+Chisinau|Chișinău|Kisinyov
+Skopje|Szkopje
+Malta|Málta
+Amsterdam|Amszterdam|Hollandia
+Warsaw|Varsó|Lengyelország
+Lisbon|Lisszabon|Portugália
+Bucharest|Bukarest|Románia
+Belgrade|Belgrád
+Kaliningrad|Kalinyingrád
+Moscow|Moszkva|Oroszország
+Volgograd|Volgográd
+Saratov|Szaratov
+Astrakhan|Asztrahán
+Ulyanovsk|Uljanovszk
+Samara, Russia|Szamara
+Bratislava|Pozsony
+Istanbul|Isztanbul|Isztambul
+Kyiv|Kijev|Ukrajna
+Simferopol|Szimferopol
+Vatican|Vatikán
+Maldives|Maldív-szigetek
+Reunion|Réunion
+Galapagos|Galapagos-szigetek
+Fiji|Fidzsi
+Majuro|Majuro-zátony
+Noumea|Nouméa
+Pitcairn|Pitcairn-szigetek
+Afghanistan|Afganisztán
+Albania|Albánia
+Armenia|Örményország
+Buenos Aires|Buenos Aires|Argentína
+American Samoa|Amerikai Szamoa
+Canberra|Canberra|Ausztrália
+Aland Islands|Åland-szigetek
+Azerbaijan|Azerbajdzsán
+Bulgaria|Bulgária
+Bolivia|Bolívia
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Holland Karib-térség
+Brasilia|Brazíliaváros|Brazília
+Bahamas|Bahama-szigetek
+Bhutan|Bhután
+Belarus|Belarusz
+Ottawa|Ottawa|Kanada
+Central African Republic|Közép-afrikai Köztársaság
+Ivory Coast|Ivory Coast|Elefántcsontpart
+Cook Islands|Cook-szigetek
+Cameroon|Kamerun
+Beijing|Peking|Kína
+Cuba|Kuba
+Christmas Island|Karácsony-sziget
+Cyprus|Ciprus
+Berlin|Berlin|Németország
+Dominican Republic|Dominikai Köztársaság
+Algeria|Algéria
+Estonia|Észtország
+Western Sahara|Nyugat-Szahara
+Madrid|Madrid|Spanyolország
+Ethiopia|Etiópia
+Helsinki|Helsinki|Finnország
+Falkland Islands|Falkland-szigetek
+Palikir|Palikir|Mikronézia
+Faroe Islands|Feröer szigetek
+London|London|Egyesült Királyság
+Tbilisi, Georgia|Tbiliszi|Grúzia
+French Guiana|Francia Guyana
+Ghana|Ghána
+Greenland|Grönland
+Equatorial Guinea|Egyenlítői-Guinea
+Athens|Athens|Görögország
+Guinea-Bissau|Bissau-Guinea
+Croatia|Horvátország
+Budapest|Budapest|Magyarország
+Canary Islands|Kanári-szigetek
+Jakarta|Jakarta|Indonézia
+Dublin|Dublin|Írország
+Iraq|Irak
+Iran|Irán
+Iceland|Izland
+Jordan|Jordánia
+Kyrgyzstan|Kirgizisztán
+Cambodia|Kambodzsa
+Comoros|Comore-szigetek
+North Korea|Észak-Korea
+Cayman Islands|Kajmán-szigetek
+Kazakhstan|Kazahsztán
+Laos|Laosz
+Lebanon|Libanon
+Sri Lanka|Srí Lanka
+Liberia|Libéria
+Lithuania|Litvánia
+Latvia|Lettország
+Libya|Líbia
+Morocco|Marokkó
+Montenegro|Montenegró
+Madagascar|Madagaszkár
+Marshall Islands|Marshall-szigetek
+North Macedonia|Észak-Macedónia
+Nay Pyi Taw|Nay Pyi Taw|Mianmar
+Macao|Makaó
+Northern Mariana Islands|Északi Mariana-szigetek
+Mauritania|Mauritánia
+Kuala Lumpur|Kuala Lumpur|Malajzia
+Mozambique|Mozambik
+Namibia|Namíbia
+New Caledonia|Új-Kaledónia
+Norfolk Island|Norfolk-sziget
+Lagos|Lagos|Nigéria
+Oslo|Oslo|Norvégia
+Kathmandu|Kathmandu|Nepál
+Wellington|Wellington|Új-Zéland
+Oman|Omán
+French Polynesia|Francia Polinézia
+Port Moresby|Port Moresby|Pápua Új-Guinea
+Manila|Manila|Fülöp-szigetek
+Palestinian Territory|Palestinian Territory|Palesztin Autonómia|Palesztina
+Serbia|Szerbia
+Rwanda|Ruanda
+Solomon Islands|Salamon-szigetek
+Seychelles|Seychelle-szigetek
+Sudan|Szudán
+Stockholm|Stockholm|Svédország
+Slovenia|Szlovénia
+Slovakia|Szlovákia
+Senegal|Szenegál
+Somalia|Szomália
+South Sudan|Dél-Szudán
+Syria|Szíria
+Eswatini|Szváziföld
+Chad|Csád
+Bangkok|Bangkok|Thaiföld
+Tajikistan|Tádzsikisztán
+Timor Leste|Kelet-Timor
+Turkmenistan|Türkmenisztán
+Tunisia|Tunézia
+Turkey|Turkey|Törökország
+Tanzania|Tanzánia
+Washington D.C.|Washington D.C.|Egyesült Államok|USA
+Vatican City|Vatikán
+British Virgin Islands|Brit Virgin-szigetek
+U.S. Virgin Islands|Amerikai Virgin-szigetek
+Ho Chi Minh|Ho Chi Minh|Vietnám
+Samoa|Szamoa
+Kosovo|Koszovó
+Yemen|Jemen
+Johannesburg|Johannesburg|Dél-afrikai Köztársaság
+Chongqing|Csungking
+Chengdu|Csengtu
+Guangzhou|Kanton
+Shenzhen|Sencsen
+Tianjin|Tiencsin
+Wuhan|Vuhan
+Lahore|Lahor
+Hangzhou|Hangcsou
+Dongguan|Tungkuan
+Hefei|Hofej
+Shenyang|Senjang
+Jinan|Csinan
+Qingdao|Csingtao
+Suzhou|Szucsou
+Zhengzhou|Csengcsou
+Ahmedabad|Ahmadábád
+Shijiazhuang|Sicsiacsuang
+Changchun|Csangcsun
+St. Petersburg, Russia|Szentpétervár
+Taiyuan|Tajjüan
+Santiago|Santiago de Chile
+Cape Town|Fokváros
+Peshawar|Pesavar
+Jeddah|Dzsidda
+Chennai|Csennai
+Xiamen|Hsziamen
+Wuxi|Vuhszi
+Lanzhou|Lancsou
+Fuzhou|Fucsou
+Chittagong|Csittagong
+Shantou|Santou
+Yokohama|Jokohama
+Rawalpindi|Ravalpindi
+Changzhou|Csangcsou
+Pune|Púne
+Changsha|Csangsa
+Jaipur|Dzsaipur
+Incheon|Incshon
+Haikou|Hajkou
+Baotou|Paotou
+Osaka|Oszaka
+Salvador|Salvador da Bahia
+Wenzhou|Vencsou
+Xining|Hszining
+Nagpur|Nágpur
+Nanchang|Nancsang
+Baku|Bakı
+Coimbatore|Kojambuttúr
+Aleppo|Aleppó
+Zunyi|Cunji
+Sapporo|Szapporo
+Jilin City|Csilin
+Tainan|Tajnan
+Omdurman|Omdurmán
+Abu Dhabi|Abu Dhabi|Abu-Dzabi
+Sharjah city|Sardzsa
+Bhopal|Bhopál
+Pimpri-Chinchwad|Pimpri-Csincsvád
+Mosul|Moszul
+Phnom Penh|Phnompen
+Quetta|Kvetta
+Isfahan|Iszfahán
+Astana|Asztana
+Kawasaki|Kawasaki|Kavaszaki
+Kobe|Kóbe
+Munich|München
+Nashik|Nászik
+Madurai|Maduráj
+Kyoto|Kiotó
+Karaj|Karadzs
+Gwangju|Kvangdzsu
+Fushun|Fusun
+Luoyang|Lojang
+Milan|Milánó
+Jamshedpur|Dzsamsedpur
+Madinah|Madinah|Medina
+Xiangyang|Hsziangjang
+Nizhny Novgorod|Nyizsnyij Novgorod
+Shiraz|Siráz
+Kazan|Kazán
+Jining|Csining
+Meerut|Mirát
+Mandalay|Mandalaj
+Srinagar|Szrinagar
+Chelyabinsk|Cseljabinszk
+Amritsar|Amritszár
+Vijayawada|Vidzsajavádá
+Rostov-on-Don|Rosztov-na-Donu
+Ranchi|Ráncsí
+Jabalpur|Dzsabalpur
+Visakhapatnam|Visákhapatnam
+Jodhpur|Dzsódhpur
+Xianyang|Hszienjang
+Raipur, India|Rájpur
+Changwon|Cshangvon
+Cologne|Köln
+Tiruchirappalli|Tiruccsirápalli
+San Jose, California|San José
+Marrakesh|Marrákes
+Dnipro|Dnyipro
+Mysuru|Májszúr
+Naples, Italy|Nápoly
+Odesa|Odessza
+Donetsk, Ukraine|Doneck
+Qom|Kom
+Gurugram|Gurgáon
+Jalandhar|Dzsálandhár
+Lhasa|Lhásza
+Turin|Torino
+Ahvaz|Ahváz
+Krakow|Krakkó
+Oran|Orán
+Cúcuta|San José de Cúcuta
+Homs|Homsz
+Tyumen|Tyumeny
+Benghazi|Bengázi
+Zanzibar|Zanzibár
+Suez|Szuez
+Wroclaw|Wrocław
+Guntur|Guntúr
+Frankfurt am Main|Frankfurt
+Izhevsk|Izsevszk
+Lodz|Łódź
+Khabarovsk|Habarovszk
+Yaroslavl|Jaroszlavl
+Gothenburg|Gothenburg|Göteborg
+Kryvyy Rih|Kryvyy Rih|Krivij Rih
+Islamabad|Iszlámábád
+Jamnagar|Dzsámnagar
+Genoa|Genova
+Dresden|Drezda
+Asmara|Aszmara
+Sevastopol|Szevasztopol
+Bremen|Bréma
+Raqqa|Rakka
+Nuremberg|Nürnberg
+Ujjain|Uddzsaín
+Hanover|Hannover
+Lipetsk|Lipeck
+Kashgar|Kasgar
+Leipzig|Lipcse
+Homyel|Homel
+Mangaluru|Mangalor
+Cheboksary|Csebokszári
+Port Sudan|Port Szudán
+Najaf|Nedzsef
+The Hague|Hága
+Sanliurfa|Edessza
+Tel Aviv|Tel-Aviv
+Cusco|Cuzco
+Kassala|Kaszala
+Antakya|Antiochia
+Luhansk|Luhanszk
+Aswan|Asszuán
+Iași|Jászvásár
+Florence, Italy|Firenze
+Vitebsk|Vicebszk
+Mogilev|Mahiljov
+Bandar Abbas|Bandar-Abbász
+Brest, Belarus|Breszt
+Annaba|Annába
+Nice|Nizza
+Smolensk|Szmolenszk
+Chongjin|Cshongdzsin
+Alwar|Alvar
+Osh|Os
+Saransk|Szaranszk
+Varna|Várna
+Constanţa|Konstanca
+Graz|Grác
+Grozny|Groznij
+Murmansk|Murmanszk
+Thanjavur|Tandzsávúr
+Cluj-Napoca|Kolozsvár
+Chernihiv|Csernyihiv
+Sfax|Szfaksz
+Bukhara|Buhara
+St Louis, Missouri|Saint Louis
+Petrozavodsk|Petrozavodszk
+Kostroma|Kosztroma
+Deir ez-Zor|Dajr ez-Zaur
+Cherkasy|Cserkaszi
+Porto-Novo|Porto Novo
+Chernivtsi|Csernyivci
+Zhytomyr|Zsitomir
+Sumy|Szumi
+Braşov|Brassó
+Timişoara|Temesvár
+Syktyvkar|Sziktivkar
+Sylhet|Szilhet
+Granada, Spain|Grenada
+Abadan|Ábádán
+Bnei Brak|Bein Berak
+Ashdod|Asdód
+Netanya|Netánja
+Blagoveshchensk, Amur Oblast|Blagovescsenszk
+Košice|Kassa
+Kremenchuk|Kremencsuk
+Sucre, Bolivia|Sucre történelmi óvárosa
+Ramadi|Ramádi
+Kanchipuram|Káncsipuram
+Sousse|Szúsza
+Galaţi|Galac
+Novi Sad|Újvidék
+Târgu Mureş|Marosvásárhely
+Burgas|Burgasz
+Pskov|Pszkov
+Trieste|Trieszt
+Bandundu Province|Bandundu tartomány
+Geneva|Genf
+Yuzhno-Sakhalinsk|Juzsno-Szahalinszk
+Torun|Toruń
+Bago City|Bago
+Pilsen|Plzeň
+Beersheba|Beér-Seva
+Bilbeis|Bilbeisz
+Oradea|Nagyvárad
+Petropavlovsk-Kamchatskiy|Petropavlovszk-Kamcsatszkij
+Edirne|Drinápoly
+Basel|Bázel
+Shimla|Simlá
+Piraeus|Pireusz
+Sidon|Szidón
+Uzhhorod|Ungvár
+Hassan|Hasszan
+Brăila|Brajla
+Souk Ahras|Szúk Ahrász
+Kerch|Kercs
+Ciudad Delicias|Delicias
+Manama|Manáma
+Piteşti|Pitești
+Korolyov, Russia|Koroljov
+Siem Reap|Sziemreap
+Sibiu|Nagyszeben
+Olmaliq|Olmalik
+Surat Thani|Szuratthani
+Ajdabiya|Adzsdábija
+Udon Thani|Udonthani
+Bat Yam|Bat Jam
+Nakhon Ratchasima|Nakhon Ratcsaszima
+Manas|Dzsalalabad
+Tekirdağ|Rodostó
+Ruse|Ruse|Rusze
+Cadiz, Spain|Cádiz
+Chittorgarh|Csitorgarh
+Mendoza|Capital megye
+Gyumri|Gjumri
+Satu Mare|Szatmárnémeti
+Sutton Coldfield|Royal Sutton Coldfield
+Elista|Eliszta
+Sirte|Szurt
+Jena|Jéna
+Buzău|Bodzavásár
+Khanty-Mansiysk|Hanti-Manszijszk
+Rio Gallegos|Río Gallegos
+Eirunepe|Eirunepé
+Noronha|Fernando de Noronha
+Coral Harbour|Atikokan
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+St Kitts|St. Kitts
+Miquelon|Saint-Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|St. Vincent
+St Thomas|St. Thomas
+Hovd|Khovd
+Khandyga|Handiga
+Sakhalin|Szahalin
+Ust-Nera|Uszty-Nyera
+Srednekolymsk|Szrednekolimszk
+Faeroe|Feröer
+South Georgia|Déli-Georgia
+Busingen|Büsingen
+Cocos|Kókusz-sziget|Kókusz (Keeling)-szigetek
+Comoro|Komoró
+Mahe|Mahé
+Easter|Húsvét-szigetek
+Ponape|Ponape-szigetek
+Kosrae|Kosrae-szigetek
+Enderbury|Canton-sziget
+Kiritimati|Kiritimati-sziget
+Kwajalein|Kwajalein-zátony
+Chatham|Chatham-szigetek
+Marquesas|Marquesas-szigetek
+Gambier|Gambier-szigetek
+Midway|Midway-szigetek
+Wake|Wake-sziget
+Wallis|Wallis & Futuna
+Ascension Island|Ascension-sziget
+Antigua & Barbuda|Antigua és Barbuda
+Antarctica|Antarktisz
+Bosnia & Herzegovina|Bosznia-Hercegovina
+Bouvet Island|Bouvet-sziget
+Congo - Kinshasa|Kongó – Kinshasa
+Congo - Brazzaville|Kongó – Brazzaville
+Clipperton Island|Clipperton-sziget
+Ceuta & Melilla|Ceuta és Melilla
+European Union|Európai Unió
+Eurozone|Eurózóna
+Hong Kong SAR China|Hongkong KKT
+Heard Island & McDonald Islands|Heard-sziget és McDonald-szigetek
+British Indian Ocean Territory|Brit Indiai-óceáni Terület
+St. Kitts & Nevis|Saint Kitts és Nevis
+Macao SAR China|Makaó KKT
+St. Pierre & Miquelon|Saint-Pierre és Miquelon
+Outlying Oceania|Külső-Óceánia
+Svalbard & Jan Mayen|Svalbard és Jan Mayen
+São Tomé & Príncipe|São Tomé és Príncipe
+Turks & Caicos Islands|Turks- és Caicos-szigetek
+French Southern and Antarctic Lands|Francia Déli Területek
+Trinidad & Tobago|Trinidad és Tobago
+U.S. Outlying Islands|Az USA lakatlan külbirtokai
+United Nations|Egyesült Nemzetek Szervezete
+UN|ENSZ
+St. Vincent & Grenadines|Saint Vincent és a Grenadine-szigetek
+Wallis & Futuna|Wallis és Futuna
+Pseudo-Accents|Pszeudo-nyelvjárások
+Pseudo-Bidi|Pszeudo-kétirányú
+Unknown Region|Ismeretlen körzet

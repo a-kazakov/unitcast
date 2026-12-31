@@ -1,0 +1,347 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|exa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekta|
+^deca|deka|de
+^deci|desi|
+^centi|senti|
+^milli|mili|
+^micro|mikro|
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|yokto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|eksibi|
+meter|mita|mita|
+mile|maili|maili|
+yard|yadi|yadi|
+foot|futi|futi|
+inch|inchi|inchi|
+furlong|furlong|fur|fur
+fathom|fathom|fth|fth
+nautical-mile|maili za kibaharia|one=maili ya kibaharia;maili za kibaharia|
+light-year|miaka ya mwanga||
+astronomical-unit|vipimo vya astronomia|au|au
+parsec|kila sekunde||
+chain|chain|chain|
+rod|rod|rod|
+gram|gramu|gramu|
+ounce|aunsi|aunsi|
+pound|ratili|ratili|
+stone|one=jiwe;mawe|st|st
+tonne|tani mita|tani mita|
+short-ton|tani fupi|tani fupi|
+troy-ounce|tola aunsi|tola aunsi|
+carat|karati|karati|
+grain|nafaka|nafaka|
+slug|slug|slug|
+solar-mass|uzito wa jua||
+liter|lita|lita|
+cup|one=kikombe;vikombe|one=kikombe;vikombe|
+gallon|galoni|galoni|
+imperial-gallon|alone=Imp. gal;gal Imp.|gal Imp.|
+fluid-ounce|aunsi za ujazo||
+pint|painti|painti|
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|kwati|kwati|
+tablespoon|vijiko vikubwa||
+teaspoon|vijiko vidogo||
+bushel|busheli||
+oil-barrel|one=pipa;mapipa|one=pipa;mapipa|
+acre-foot|ekari futi|ekari futi|
+acre|ekari|ekari|
+hectare|hekta|hekta|
+dunam|dunamu|dunamu|
+second|sekunde|sekunde|
+minute|dakika|dakika|
+hour|saa|saa|
+day|siku|siku|
+week|wiki|wiki|
+fortnight|alone=fortnight;fw|fw|
+month|one=mwezi;miezi|one=mwezi;miezi|
+year|one=mwaka;miaka|one=mwaka;miaka|
+decade|one=mwongo;miongo|one=mwongo;miongo|
+century|karne|karne|
+celsius|nyuzi||
+fahrenheit|nyuzi za farenheiti||
+kelvin|kelvini||
+rankine|°R||
+knot|noti|noti|
+light-speed|one=mwanga;alone=mwanga;mianga|one=mwanga;mianga|
+standard-gravity|mvuto wa graviti|G|G
+newton|newtoni||
+pound-force|pauni za kani||paunikani
+kilogram-force|kilogramu za kani||
+poundal|pdl||
+dyne|dyn||
+newton-meter|newtonimita|N⋅m|N⋅m
+pound-foot|paunifuti|lbf⋅ft|lbf⋅ft
+joule|jouli|jouli|
+calorie|kalori|kalori|
+kilocalorie|kilokalori|kilokalori|
+electronvolt|elektrovolti||
+btu|vipimo vya joto vya Uingereza|Btu|Btu
+watt|wati|wati|
+horsepower|kipimo cha hospawa||
+pascal|paskali||
+bar|bari|bari|
+atmosphere|alone=kanieneo ya hewa;kanieneo||
+millimeter-mercury|milimita za zebaki||
+inch-mercury|inchi za zebaki||
+byte|baiti|baiti|
+bit|biti|biti|
+hertz|hezi|hezi|
+revolution|one=mzunguko;alone=mzunguko;mizunguko|raundi|raundi
+radian|radiani|radiani|
+degree|digrii|digrii|
+ampere|ampea|ampea|
+volt|volti|volti|
+ohm|alone=ohm;Ω||
+farad|farad||
+coulomb|coulomb||
+sievert|sievert||
+gray|grei||
+becquerel|bekereli||
+lumen|lumeni||
+candela|kandela||
+lux|lux||
+liter-per-100-km|lita kwa kilomita 100|lita /km 100|
+kilowatt-hour-per-100-km|kilowati saa kwa kilomita 100|kWh /km 100|kWh/km 100
+item|one=kipengee;alone=kipengee;vipengee|one=kipengee;vipengee|
+kilometer|kilomita|km|km
+decimeter|desimita|desimita|
+centimeter|sentimita|sentimita|
+millimeter|milimita|milimita|
+micrometer|mikromita|mikromita|
+nanometer|nanomita|nanomita|
+picometer|pikomita|pikomita|
+kilogram|kilogramu|kg|kg
+milligram|miligramu|mg|mg
+microgram|mikrogramu|mikrogramu|
+megaliter|megalita|megalita|
+hectoliter|hektolita|hektolita|
+deciliter|desilita|desilita|
+centiliter|sentilita|sentilita|
+milliliter|mililita|mililita|
+millisecond|millisekunde|ms|ms
+microsecond|mikrosekunde|mikrosekunde|
+nanosecond|nanosekunde|nanosekunde|
+kilobyte|kilobaiti|kilobaiti|
+megabyte|megabaiti|MB|MB
+gigabyte|gigabaiti|GB|GB
+terabyte|terabaiti|terabaiti|
+petabyte|petabaiti|PB|PB
+kilobit|kilobiti|kilobiti|
+megabit|megabiti|megabiti|Mb
+gigabit|gigabiti|gigabiti|
+terabit|terabiti|terabiti|
+kilojoule|kilojuli|kilojuli|
+kilowatt-hour|kilowati kwa saa|kWh|kWh
+kilowatt|kilowati|kilowati|
+megawatt|megawati|megawati|
+gigawatt|gigawati|gigawati|
+milliwatt|miliwati|miliwati|
+milliampere|miliampea|mA|mA
+kilohertz|kilohezi|kilohezi|
+megahertz|megahezi|megahezi|
+gigahertz|gigahezi|gigahezi|
+millibar|kipimo cha milibari|mbar|mbar
+hectopascal|hektopaskali|hPa|hPa
+kilopascal|kilopaskali|kPa|kPa
+megapascal|megapaskali|MPa|MPa
+>kilometer^2|kilomita za mraba,km²
+>meter^2|mita za mraba,m²
+>centimeter^2|sentimita za mraba,cm²
+>mile^2|maili za mraba,sq mi
+>yard^2|yadi za mraba,yd²
+>foot^2|futi za mraba,ft²
+>inch^2|inchi za mraba,in²
+>kilometer^3|kilomita za ujazo,km³
+>meter^3|mita za ujazo,m³
+>centimeter^3|sentimita za ujazo,cm³
+>mile^3|maili za ujazo,mi³
+>yard^3|yadi za ujazo,yd³
+>foot^3|futi za ujazo,ft³
+>inch^3|inchi za ujazo,in³
+>kilometer/hour|kilomita kwa saa
+>meter/second|mita kwa kila sekunde,=m/s
+>mile/hour|maili kwa kila saa,=mph
+>meter/second^2|mita kwa kila sekunde mraba
+>mile/gallon|maili kwa kila galoni,=mpg
+>mile/imperial-gallon|maili kwa kila galoni la Uingereza,=mpg Imp.
+>liter/kilometer|lita kwa kila kilomita
+>pound-force/inch^2|pauni kwa kila inchi mraba,=psi
+=USD||Dola ya Marekani,dola ya Marekani,dola za Marekani,Dola,dola
+=EUR||Yuro,yuro
+=JPY||Yen ya Japani,yen ya Japani,yen za Japani,Yen,yen
+=GBP||Pauni ya Uingereza,pauni ya Uingereza,pauni za Uingereza,Pauni,pauni
+=CNY||Yuan ya Uchina,yuan ya Uchina,yuan za Uchina,Yuan,yuan
+=CHF||Faranga ya Uswisi,faranga ya Uswisi,faranga za Uswisi,Faranga,faranga
+=AUD||Dola ya Australia,dola ya Australia,dola za Australia,Dola,dola
+=CAD||Dola ya Canada,dola ya Canada,dola za Canada,Dola,dola
+=HKD||Dola ya Hong Kong,dola ya Hong Kong,dola za Hong Kong,Dola,dola
+=SGD||Dola ya Singapore,dola ya Singapore,dola za Singapore,Dola,dola
+=INR||Rupia ya India,rupia ya India,rupia za India,Rupia,rupia
+=KRW||Won ya Korea Kusini,won ya Korea Kusini,won za Korea Kusini,Won,won
+=SEK||Krona ya Uswidi,krona ya Uswidi,krona za Uswidi,Krona,krona
+=NZD||Dola ya Nyuzilandi,dola ya Nyuzilandi,dola za Nyuzilandi,Dola,dola
+=MXN||Peso ya Meksiko,peso ya Meksiko,peso za Meksiko,Peso,peso
+=NOK||Krone ya Norwe,krone ya Norwe,krone za Norwe,Krone,krone
+=TWD||Dola ya Taiwan,dola ya Taiwan,dola za Taiwan,Dola,dola
+=BRL||Real ya Brazil,Real za Brazil,Real
+=ZAR||Randi ya Afrika Kusini,randi ya Afrika Kusini,randi za Afrika Kusini,Randi,randi
+=PLN||Zloty ya Poland,zloty ya Poland,zloty za Poland,Zloty,zloty
+=DKK||Krone ya Denmark,krone ya Denmark,krone za Denmark,Krone,krone
+=IDR||Rupiah ya Indonesia,rupiah ya Indonesia,rupiah za Indonesia,Rupiah,rupiah
+=TRY||Lira ya Uturuki,lira ya Uturuki,lira za Uturuki,Lira,lira
+=THB||Baht ya Tailandi,baht ya Tailandi,baht za Tailandi,Baht,baht
+=ILS||Shekeli Mpya ya Israel,shekeli mpya ya Israel,shekeli mpya za Israel,Shekeli,shekeli
+=HUF||Forint ya Hungaria,forint ya Hungaria,forint za Hungaria,Forint,forint
+=CZK||Koruna ya Jamhuri ya Czech,koruna ya Jamhuri ya Czech,koruna za Jamhuri ya Czech,Koruna,koruna
+=CLP||Peso ya Chile,Peso za Chile,Peso
+=PHP||Peso ya Ufilipino,peso ya Ufilipino,peso za Ufilipino,Peso,peso
+=COP||Peso ya Kolombia,peso ya Kolombia,peso za Kolombia,Peso,peso
+=MYR||Ringgit ya Malaysia,ringgit ya Malaysia,ringgit za Malaysia,Ringgit,ringgit
+=AED||Dirham ya Falme za Kiarabu,dirham ya Falme za Kiarabu,dirham za Falme za Kiarabu,Dirham,dirham
+=SAR||Riyal ya Saudia,riyal ya Saudia,riyal za Saudia,Riyal,riyal
+=RON||Leu ya Romania,leu ya Romania,leu za Romania,Leu,leu
+=PEN||Sol ya Peru,sol ya Peru,sol za Peru,Sol,sol
+=BGN||Lev ya Bulgaria,lev ya Bulgaria,lev za Bulgaria,Lev,lev
+=RUB||Ruble ya Urusi,ruble ya Urusi,ruble za Urusi,Ruble,ruble
+=ARS||Peso ya Ajentina,peso ya Ajentina,peso za Ajentina,Peso,peso
+=BHD||Dinari ya Bahareni,dinari ya Bahareni,dinari za Bahareni,Dinari,dinari
+=PKR||Rupia ya Pakistan,rupia ya Pakistan,rupia za Pakistan,Rupia,rupia
+=NGN||Naira ya Nigeria,naira ya Nigeria,naira za Nigeria,Naira,naira
+=BDT||Taka ya Bangladesh,taka ya Bangladesh,taka za Bangladesh,Taka,taka
+=XOF||Faranga ya Afrika Magharibi CFA,faranga ya Afrika Magharibi CFA,faranga za Afrika Magharibi CFA,Faranga,faranga
+=ETB||Birr ya Uhabeshi,birr ya Uhabeshi,birr za Uhabeshi,Birr,birr
+=CDF||Faranga ya Kongo,faranga ya Kongo,faranga za Kongo,Faranga,faranga
+=EGP||Pauni ya Misri,pauni ya Misri,pauni za Misri,Pauni,pauni
+=VND||Dong ya Vietnam,dong ya Vietnam,dong za Vietnam,Dong,dong
+=IRR||Rial ya Iran,rial ya Iran,rial za Iran,Rial,rial
+=TZS||Shilingi ya Tanzania,shilingi ya Tanzania,shilingi za Tanzania,Shilingi,shilingi
+=XAF||Faranga ya Afrika ya Kati CFA,faranga ya Afrika ya Kati CFA,faranga za Afrika ya Kati CFA,Faranga,faranga
+=KES||Shilingi ya Kenya,shilingi ya Kenya,shilingi za Kenya,Shilingi,shilingi
+=MMK||Kyat ya Myanmar,kyat ya Myanmar,kyat za Myanmar,Kyat,kyat
+=SDG||Pauni ya Sudan,pauni ya Sudan,pauni za Sudan,Pauni,pauni
+=UGX||Shilingi ya Uganda,shilingi ya Uganda,shilingi za Uganda,Shilingi,shilingi
+=DZD||Dinar ya Aljeria,dinar ya Aljeria,dinar za Aljeria,Dinar,dinar
+=IQD||Dinari ya Iraki,dinari ya Iraki,dinari za Iraki,Dinari,dinari
+=AFN||Afghani ya Afghanistan,afghani ya Afghanistan,afghani za Afghanistan,Afghani,afghani
+=MAD||Dirham ya Moroko,dirham ya Moroko,dirham za Moroko,Dirham,dirham
+=AOA||Kwanza ya Angola,kwanza ya Angola,kwanza za Angola,Kwanza,kwanza
+=UZS||Som ya Uzbekistan,som ya Uzbekistan,som za Uzbekistan,Som,som
+=UAH||Hryvnia ya Ukraine,hryvnia ya Ukraine,hryvnia za Ukraine,Hryvnia,hryvnia
+=GHS||Cedi ya Ghana,cedi ya Ghana,cedi za Ghana,Cedi,cedi
+=MZN||Metikali ya Msumbiji,metikali ya Msumbiji,metikali za Msumbiji,Metikali,metikali
+=YER||Rial ya Yemen,rial ya Yemen,rial za Yemen,Rial,rial
+=VES||Bolivar ya Venezuela,bolivar ya Venezuela,bolivar za Venezuela,Bolivar,bolivar
+=NPR||Rupia ya Nepal,rupia ya Nepal,rupia za Nepal,Rupia,rupia
+=MGA||Ariari ya Madagaska,ariari ya Madagaska,ariari za Madagaska,Ariari,ariari
+=KPW||Won ya Korea Kaskazini,won ya Korea Kaskazini,won za Korea Kaskazini,Won,won
+=SYP||Pauni ya Syria,pauni ya Syria,pauni za Syria,Pauni,pauni
+=LKR||Rupia ya Sri Lanka,rupia ya Sri Lanka,rupia za Sri Lanka,Rupia,rupia
+=MWK||Kwacha ya Malawi,kwacha ya Malawi,kwacha za Malawi,Kwacha,kwacha
+=ZMW||Kwacha ya Zambia,kwacha ya Zambia,kwacha za Zambia,Kwacha,kwacha
+=KZT||Tenge ya Kazakhstan,tenge ya Kazakhstan,tenge za Kazakhstan,Tenge,tenge
+=GTQ||Quetzal ya Guatemala,quetzal ya Guatemala,quetzal za Guatemala,Quetzal,quetzal
+=ZWG||Dhahabu ya Zimbabwe
+=KHR||Riel ya Kambodia,riel ya Kambodia,riel za Kambodia,Riel,riel
+=JOD||Dinari ya Jordan,dinari ya Jordan,dinari za Jordan,Dinari,dinari
+=GNF||Faranga ya Guinea,faranga ya Guinea,faranga za Guinea,Faranga,faranga
+=RWF||Faranga ya Rwanda,faranga ya Rwanda,faranga za Rwanda,Faranga,faranga
+=BIF||Faranga ya Burundi,faranga ya Burundi,faranga za Burundi,Faranga,faranga
+=SOS||Shilingi ya Somalia,shilingi ya Somalia,shilingi za Somalia,Shilingi,shilingi
+=SSP||Pauni ya Sudan Kusini,pauni ya Sudan Kusini,pauni za Sudan Kusini,Pauni,pauni
+=BOB||Boliviano ya Bolivia,Boliviano za Bolivia,Boliviano
+=TND||Dinari ya Tunisia,dinari ya Tunisia,dinari za Tunisia,Dinari,dinari
+=HTG||Gourde ya Haiti,gourde ya Haiti,gourde za Haiti,Gourde,gourde
+=CUP||Peso ya Kuba,peso ya Kuba,peso za Kuba,Peso,peso
+=DOP||Peso ya Dominika,peso ya Dominika,peso za Dominika,Peso,peso
+=AZN||Manat ya Azerbaijan,manat ya Azerbaijan,manat za Azerbaijan,Manat,manat
+=TJS||Somoni ya Tajikistan,somoni ya Tajikistan,somoni za Tajikistan,Somoni,somoni
+=PGK||Kina ya Papua New Guinea,kina ya Papua New Guinea,kina za Papua New Guinea,Kina,kina
+=HNL||Lempira ya Hondurasi,lempira ya Hondurasi,lempira za Hondurasi,Lempira,lempira
+=BYN||Ruble ya Belarus,ruble ya Belarus,ruble za Belarus,Ruble,ruble
+=SLE||Leone ya Siera Leoni,leone ya Siera Leoni,leone za Siera Leoni,Leone,leone
+=LAK||Kip ya Laosi,kip ya Laosi,kip za Laosi,Kip,kip
+=PYG||Guarani ya Paragwai,guarani ya Paragwai,guarani za Paragwai,Guarani,guarani
+=LYD||Dinari ya Libya,dinari ya Libya,dinari za Libya,Dinari,dinari
+=NIO||Cordoba ya Nikaragwa,cordoba ya Nikaragwa,cordoba za Nikaragwa,Cordoba,cordoba
+=RSD||Dinar ya Serbia,dinar ya Serbia,dinar za Serbia,Dinar,dinar
+=ERN||Nakfa ya Eritrea,nakfa ya Eritrea,nakfa za Eritrea,Nakfa,nakfa
+=KGS||Som ya Kyrgystan,som ya Kyrgystan,som za Kyrgystan,Som,som
+=TMT||Manat ya Turkmenistan,manat ya Turkmenistan,manat za Turkmenistan,Manat,manat
+=LRD||Dola ya Liberia,dola ya Liberia,dola za Liberia,Dola,dola
+=LBP||Pauni ya Lebanon,pauni ya Lebanon,pauni za Lebanon,Pauni,pauni
+=CRC||Colon ya Kostarika,colon ya Kostarika,colon za Kostarika,Colon,colon
+=GEL||Lari ya Jojia,lari ya Jojia,lari za Jojia,Lari,lari
+=PAB||Balboa ya Panama,balboa ya Panama,Balboa,balboa
+=MRU||Ouguiya ya Moritania,ouguiya ya Moritania,ouguiya za Moritania,Ouguiya,ouguiya
+=OMR||Rial ya Omani,rial ya Omani,rial za Omani,Rial,rial
+=BAM||Convertible Mark ya Bosnia na Hezegovina,convertible mark ya Bosnia na Hezegovina,convertible mark za Bosnia na Hezegovina,Convertible,convertible
+=MDL||Leu ya Moldova,leu ya Moldova,leu za Moldova,Leu,leu
+=UYU||Peso ya Urugwai,peso ya Urugwai,peso za Urugwai,Peso,peso
+=MNT||Tugrik ya Mongolia,tugrik ya Mongolia,tugrik za Mongolia,Tugrik,tugrik
+=KWD||Dinari ya Kuwait,dinari ya Kuwait,dinari za Kuwait,Dinari,dinari
+=ALL||Lek ya Albania,lek ya Albania,lek za Albania,Lek,lek
+=AMD||Dram ya Armenia,dram ya Armenia,dram za Armenia,Dram,dram
+=JMD||Dola ya Jamaika,dola ya Jamaika,dola za Jamaika,Dola,dola
+=NAD||Dola ya Namibia,dola ya Namibia,dola za Namibia,Dola,dola
+=QAR||Rial ya Qatar,rial ya Qatar,Rial,rial
+=GMD||Dalasi ya Gambia,dalasi ya Gambia,dalasi za Gambia,Dalasi,dalasi
+=BWP||Pula ya Botswana,pula ya Botswana,pula za Botswana,Pula,pula
+=LSL||Loti ya Lesoto,Loti za Lesoto,Loti
+=MKD||Denar ya Masedonia,denar ya Masedonia,denar za Masedonia,Denar,denar
+=TTD||Dola ya Trinidad na Tobago,Dola za Trinidad na Tobago,Dola
+=MUR||Rupia ya Morisi,rupia ya Morisi,rupia za Morisi,Rupia,rupia
+=SZL||Lilangeni ya Uswazi,lilangeni ya Uswazi,emalangeni za Uswazi,Lilangeni,lilangeni,emalangeni
+=DJF||Faranga ya Jibuti,faranga ya Jibuti,faranga za Jibuti,Faranga,faranga
+=FJD||Dola ya Fiji,dola ya Fiji,dola za Fiji,Dola,dola
+=KMF||Faranga ya Komoro,faranga ya Komoro,faranga za Komoro,Faranga,faranga
+=BTN||Ngultrum ya Bhutan,ngultrum ya Bhutan,ngultrum za Bhutan,Ngultrum,ngultrum
+=GYD||Dola ya Guyana,dola ya Guyana,dola za Guyana,Dola,dola
+=SBD||Dola ya Visiwa vya Solomon,dola ya Visiwa vya Solomon,dola za Visiwa vya Solomon,Dola,dola
+=SRD||Dola ya Suriname,dola ya Suriname,dola za Suriname,Dola,dola
+=MOP||Pataca ya Macau,pataca ya Macau,pataca za Macau,Pataca,pataca
+=XCD||Dola ya Karibi Mashariki,dola ya Karibi Mashariki,dola za Karibi Mashariki,Dola,dola
+=XPF||Faranga ya CFP,faranga ya CFP,faranga za CFP,Faranga,faranga
+=CVE||Eskudo ya Cape Verde,eskudo ya Cape Verde,eskudo za Cape Verde,Eskudo,eskudo
+=BND||Dola ya Brunei,dola ya Brunei,dola za Brunei,Dola,dola
+=BZD||Dola ya Belize,dola ya Belize,dola za Belize,Dola,dola
+=BSD||Dola ya Bahamas,dola ya Bahamas,dola za Bahamas,Dola,dola
+=MVR||Rufiyaa ya Maldives,rufiyaa ya Maldives,rufiyaa za Maldives,Rufiyaa,rufiyaa
+=ISK||Krona ya Aisilandi,krona ya Aisilandi,krona za Aisilandi,Krona,krona
+=VUV||Vatu ya Vanuatu,vatu ya Vanuatu,vatu za Vanuatu,Vatu,vatu
+=BBD||Dola ya Barbados,dola ya Barbados,dola za Barbados,Dola,dola
+=STN||Dobra ya Sao Tome na Principe,dobra ya Sao Tome na Principe,dobra za Sao Tome na Principe,Dobra,dobra
+=WST||Tala ya Samoa,tala ya Samoa,tala za Samoa,Tala,tala
+=XCG||Guilder ya Karibe,Guilder
+=AWG||Florin ya Aruba,florin ya Aruba,florin za Aruba,Florin,florin
+=TOP||Paʻanga ya Tonga,paʻanga ya Tonga,paʻanga za Tonga,Paʻanga,paʻanga
+=SCR||Rupia ya Ushelisheli,rupia ya Ushelisheli,rupia za Ushelisheli,Rupia,rupia
+=BMD||Dola ya Bermuda,dola ya Bermuda,dola za Bermuda,Dola,dola
+=KYD||Dola ya Visiwa vya Cayman,dola ya Visiwa vya Cayman,dola za Visiwa vya Cayman,Dola,dola
+=GIP||Pauni ya Gibraltar,pauni ya Gibraltar,pauni za Gibraltar,Pauni,pauni
+=SHP||Pauni ya St. Helena,pauni ya St. Helena,pauni za St. Helena,Pauni,pauni
+=FKP||Pauni ya Visiwa vya Falkland,Pauni za Visiwa vya Falkland,Pauni
+=ANG||Guilder ya Antili za Kiholanzi,guilder ya Antili za Kiholanzi,guilder za Antili za Kiholanzi,Guilder,guilder
+=CUC||Peso ya Kuba Inayoweza Kubadilishwa,peso ya Kuba inayoweza kubadilishwa,peso za Kuba zinazoweza kubadilishwa,Peso,peso
+=GHC||Sedi ya Ghana,Sedi
+=HRK||Kuna ya Korasia,kuna ya Korasia,kuna za Korasia,Kuna,kuna
+=LTL||Litas ya Lithuania,Litas za Lithuania,Litas
+=LVL||Lats ya Lativia,Lats za Lativia,Lats
+=ZWD||Dola ya Zimbabwe,Dola

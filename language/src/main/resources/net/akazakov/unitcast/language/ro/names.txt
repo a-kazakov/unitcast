@@ -1,0 +1,119 @@
+# Romanian names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+RON-cent|one=ban;few=bani;bani||
+*gram|gr
+*second|sec,sec.
+*EUR-cent|cent,cenți,de cenți
+*pound|livră,livre,de livre
+*GBP|liră,lire,de lire
+*IRR|rial,riali,de riali
+# The article at the end of a word means that a price is for one of them: 12 lei kilogramul.
+>RON/kilogram|lei kilogramul,lei kilul,lei kilu,lei kila,lei kg,de lei kilogramul,de lei kilul,de lei kilu,de lei kila,de lei kg
+>RON/hour|lei ora,de lei ora
+>RON/day|lei ziua,de lei ziua
+>RON/month|lei luna,de lei luna
+>RON/liter|lei litrul,de lei litrul
+>RON/meter|lei metrul,de lei metrul
+>RON/piece|lei bucata,de lei bucata
+>EUR/kilogram|euro kilogramul,euro kilul,euro kilu,euro kila,euro kg,de euro kilogramul,de euro kilul,de euro kilu,de euro kila,de euro kg
+>EUR/hour|euro ora,de euro ora
+>EUR/day|euro ziua,de euro ziua
+>EUR/month|euro luna,de euro luna
+>EUR/liter|euro litrul,de euro litrul
+>EUR/meter|euro metrul,de euro metrul
+>EUR/piece|euro bucata,de euro bucata
+quintal|one=chintal;chintale||de chintale
+square-decameter|one=ar;ari||de ari
+>meter^2|mp,mp.,metri patrați
+>meter^3|mc,metri cubici,metru cubic
+>kilometer^2|kmp
+>centimeter^3|cc,cmc
+>centimeter^2|cmp
+>revolution/minute|=rpm,rot/min,rotații pe minut,de rotații pe minut,turații pe minut
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>mile/hour|=mph
+>kilometer/hour|kmh,km pe oră,km la oră,kilometri la oră,de kilometri la oră,km/oră
+&week:săpt.,day:z,hour:h,minute:min,second:s
+nautical-mile|one=milă marină;few=mile marine;alone=mile marine;de mile marine|NM|milă nautică,mile nautice,de mile nautice,!NM
+tonne|one=tonă;few=tone;alone=tone;de tone|t|tonă metrică,tone metrice,de tone metrice,tona
+cup|one=cană americană;few=căni americane;alone=căni americane;de căni americane|cup|cană,căni,de căni,ceașcă,cești,de cești,cup,cups
+grain|one=grain;few=grains;alone=grains;de grains||
+light-speed|one=viteza luminii;few=viteze ale luminii;alone=viteza luminii;de viteze ale luminii|c|
+standard-gravity|one=accelerație gravitațională;few=accelerații gravitaționale;alone=accelerații gravitaționale;de accelerații gravitaționale|G|forță g,forțe g
+fortnight|one=chenzină;few=chenzine;alone=chenzine;de chenzine||
+imperial-pint|one=pintă imperială;few=pinte imperiale;alone=pinte imperiale;de pinte imperiale|imp pt|imp pt
+kilowatt-hour|one=kilowatt-oră;few=kilowați-oră;alone=kilowați-oră;de kilowați-oră|kWh|kWh,kilowatt oră,kilowați oră,kilowattoră,kilowattore,de kilowattore
+kilowatt-hour-per-100-km|one=kilowatt-oră la 100 km;few=kilowați-oră la 100 km;alone=kilowați-oră la 100 km;de kilowați-oră la 100 km|kWh/100 km|kWh/100km,kWh/100 km,kWh la 100 km
+metric-horsepower|one=cal-putere;few=cai-putere;alone=cai-putere;de cai-putere|CP|!CP,cp,cal,cai,de cai
+horsepower|one=cal-putere britanic;few=cai-putere britanici;alone=cai-putere britanici;de cai-putere britanici|hp|hp
+revolution|one=rotație;few=rotații;alone=rotații;de rotații|rot|rot,rot.,revoluție,revoluții,turație,turații,ture
+turn|one=tură completă;few=ture complete;alone=ture complete;de ture complete||spiră,spire
+beat|one=bătaie;few=bătăi;alone=bătăi;de bătăi||
+watt-hour|one=watt-oră;few=wați-oră;alone=wați-oră;de wați-oră|Wh|+watt-oră,+wați-oră
+ampere-hour|one=amper-oră;few=amperi-oră;alone=amperi-oră;de amperi-oră|Ah|+amper-oră,+amperi-oră
+person|one=persoană;few=persoane;alone=persoane;de persoane|pers.|pers.,pers,om,oameni,de oameni
+user|one=utilizator;few=utilizatori;alone=utilizatori;de utilizatori||
+piece|one=bucată;few=bucăți;alone=bucăți;de bucăți|buc.|buc.,buc
+item|one=articol;few=articole;alone=articole;de articole||produs,produse,de produse
+token|one=token;few=tokenuri;alone=tokenuri;de tokenuri||tokeni,de tokeni
+decibel|one=decibel;few=decibeli;alone=decibeli;de decibeli|dB|
+EUR-cent|one=eurocent;few=eurocenți;alone=eurocenți;de eurocenți||cent,cenți
+US-cent|one=cent american;few=cenți americani;alone=cenți americani;de cenți americani|¢|cent,cenți,de cenți
+penny|one=penny;few=pence;alone=pence;de pence||
+kopeck|one=copeică;few=copeici;alone=copeici;de copeici||
+funt|one=funt rusesc;few=funți rusești;alone=funți rusești;de funți rusești||funt,funți
+decade|one=deceniu;few=decenii;alone=decenii;de decenii||
+century|one=secol;few=secole;alone=secole;de secole||veac,veacuri
+millennium|one=mileniu;few=milenii;alone=milenii;de milenii||
+angstrom|one=angstrom;few=angstromi;alone=angstromi;de angstromi|Å|
+long-ton|one=tonă lungă;few=tone lungi;alone=tone lungi;de tone lungi||tonă engleză,tone engleze
+league|one=leghe;few=leghe;alone=leghe;de leghe||
+cubit|one=cot;few=coți;alone=coți;de coți||
+span|one=palmă;few=palme;alone=palme;de palme||
+hand|one=lățime de palmă;few=lățimi de palmă;alone=lățimi de palmă;de lățimi de palmă||
+torr|one=torr;few=torri;alone=torri;de torri|Torr|
+gradian|one=grad centezimal;few=grade centezimale;alone=grade centezimale;de grade centezimale|gon|gon,goni
+curie|one=curie;few=curie;alone=curie;de curie|Ci|
+roentgen|one=röntgen;few=röntgeni;alone=röntgeni;de röntgeni|R|
+ton-of-tnt|one=tonă de TNT;few=tone de TNT;alone=tone de TNT;de tone de TNT|t TNT|tone TNT,tonă TNT,tone de trotil
+ton-of-oil|one=tonă echivalent petrol;few=tone echivalent petrol;alone=tone echivalent petrol;de tone echivalent petrol|tep|tep
+diopter|one=dioptrie;few=dioptrii;alone=dioptrii;de dioptrii|dpt|
++meter|metrul
++kilometer|kilometrul
++centimeter|centimetrul
++foot|picior,picioare,de picioare
++inch|inci,de inci,țol,țoli,de țoli,inciul
++kilogram|kil,kile,de kile,kilogramul,kilul,kilu,kilo
++gram|gramul,de gr
++tonne|tona
++liter|litrul,L
++gallon|galon,galoane
++tablespoon|lingură,linguri,de linguri,linguri de supă
++teaspoon|linguriță,lingurițe,de lingurițe,linguri de ceai
++hour|ora,h,oră,ore,de oră
++minute|minutul,min
++second|sec,sec.,secunda
++day|ziua,zi,zile
++week|săptămâna,săpt
++month|luna,lună,luni
++year|anul,an,ani
++hectare|hectarul,ha
++celsius|Celsius,grad C,grade C,de grade C,grad,grade,de grade
++fahrenheit|Fahrenheit,grad F,grade F,de grade F,grad,grade,de grade
++oil-barrel|butoi,butoaie,de butoaie,baril de petrol,barili de petrol
++megabyte|mega,megaocteți
++gigabyte|giga,gigi
+=USD||de dolari,dolari US,dolari SUA,de dolari americani
+=EUR||de euro,euroi,de euroi
+=GBP||de lire sterline,lire sterline
+=CHF||de franci,de franci elvețieni
+=HUF||de forinți
+=RON||de lei,lei noi,ron,roni,de roni
+=RUB||de ruble
+=UAH||hrivne,hrivnă,de grivne,de hrivne
+=MDL||de lei moldovenești
+=BTC||bitcoin,bitcoini,de bitcoini
++liter-per-100-km|l la 100 km,litri la 100 km,litri la 100,l la sută,litri la sută,l la suta de km,litri la suta de km,l la 100

@@ -38,6 +38,7 @@ internal class DateTimeReader(private val scope: LiteralScope) {
         /** `null` if there is no such time or zone. */
         val time: LocalTime?,
         val zone: NamedZone?,
+        val isShifted: Boolean,
         val isLastResort: Boolean,
     )
 
@@ -55,9 +56,9 @@ internal class DateTimeReader(private val scope: LiteralScope) {
             time?.time == null -> Outcome.Accepted(Operand(DateValue(date.date, span), ValueType.Day))
 
             else -> {
-                val node = Moment(date.date.atTime(time.time), time.zone ?: scope.context.here, span)
+                val node = Moment(date.date.atTime(time.time), time.zone ?: scope.context.here, span, time.isShifted)
                 val day = Operand(DateValue(date.date, span), ValueType.Day)
-                val timeOfDay = Operand(TimeOfDay(time.time, time.zone, span), ValueType.TimeOfDay)
+                val timeOfDay = Operand(TimeOfDay(time.time, time.zone, span, time.isShifted), ValueType.TimeOfDay)
                 Outcome.Accepted(Operand(node, ValueType.Moment, chain = listOf(day, timeOfDay)))
             }
         }
@@ -75,7 +76,10 @@ internal class DateTimeReader(private val scope: LiteralScope) {
     /** A time, and the date after it, if there is one. */
     private fun readTime(): LiteralMatch? {
         val time = readTimeAt(scope.start, zones::read) ?: readTimeAt(firstIndex(), zones::read)
-        return time?.let { match -> dates.read(match.end)?.let { join(it, match, it.end) } ?: readTimeOfDay(match) }
+        return time?.let { match ->
+            val moment = dates.read(match.end)?.let { join(it, match, it.end) }
+            moment?.let { LiteralMatch(it.end, it.outcome, match.isLastResort) } ?: readTimeOfDay(match)
+        }
     }
 
     /** A word such as "at" says nothing at the beginning of the query. */
@@ -87,7 +91,7 @@ internal class DateTimeReader(private val scope: LiteralScope) {
         val outcome = if (time == null) {
             Outcome.Rejected(Reason.InvalidNumber)
         } else {
-            val node = TimeOfDay(time, match.zone, scope.span(scope.start, match.end))
+            val node = TimeOfDay(time, match.zone, scope.span(scope.start, match.end), match.isShifted)
             Outcome.Accepted(Operand(node, ValueType.TimeOfDay))
         }
         return LiteralMatch(match.end, outcome, match.isLastResort)
@@ -100,11 +104,12 @@ internal class DateTimeReader(private val scope: LiteralScope) {
             val zone = readZone(it.end)
             val isZonePossible = zone == null || zone.value != null
             // The name of a place can be a small word that goes on after an amount.
-            val isWord = listOf(DateTimeRule.per, DateTimeRule.lasting).any { role ->
+            val isWord = listOf(DateTimeRule.per, DateTimeRule.lasting, DateTimeRule.at).any { role ->
                 scope.roleAt(it.end, role) != null
             }
             val isLastResort = (zone == null || isWord) && digits?.isLastResort == true
-            TimeMatch(zone?.end ?: it.end, it.value.takeIf { isZonePossible }, zone?.value, isLastResort)
+            val time = it.value.takeIf { isZonePossible }
+            TimeMatch(zone?.end ?: it.end, time, zone?.value, digits?.isShifted == true, isLastResort)
         }
     }
 

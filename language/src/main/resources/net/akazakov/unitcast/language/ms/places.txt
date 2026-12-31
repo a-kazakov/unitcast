@@ -1,0 +1,229 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Cairo|Kaherah|Mesir
+Laayoune|Laayoune|El Aaiún
+N'Djamena|N’Djamena
+San Miguel de Tucumán|San Miguel de Tucuman|Tucumán
+Córdoba, Argentina|Córdoba|Cordoba
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+St. John's, Canada|St. John’s
+Bogota|Bogotá
+Curacao|Curaçao
+Saint Lucia|St. Lucia
+Mexico City|Ciudad de México
+Asunción|Asunción|Gunung Berapi Asuncion
+Jerusalem|Baitulmuqaddis
+Singapore|Singapura
+Damascus|Damsyik
+Ho Chi Minh City|Ho Chi Minh City|Ho Chi Minh
+Saint Helena|St. Helena
+Chisinau|Chișinău
+Reunion|Réunion
+Galapagos|Galápagos
+Noumea|Nouméa
+Dubai|Dubai|Emiriah Arab Bersatu
+American Samoa|Samoa Amerika
+Aland Islands|Kepulauan Aland
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Belanda Caribbean
+Ottawa|Ottawa|Kanada
+Central African Republic|Republik Afrika Tengah
+Ivory Coast|Ivory Coast|Cote d’Ivoire
+Cook Islands|Kepulauan Cook
+Christmas Island|Pulau Krismas
+Berlin|Berlin|Jerman
+Dominican Republic|Republik Dominica
+Western Sahara|Sahara Barat
+Madrid|Madrid|Sepanyol
+Falkland Islands|Kepulauan Falkland
+Faroe Islands|Kepulauan Faroe
+Paris|Paris|Perancis
+French Guiana|Guiana Perancis
+Equatorial Guinea|Guinea Khatulistiwa
+Guinea-Bissau|Guinea Bissau
+Canary Islands|Kepulauan Canary
+Rome|Rom|Itali
+Tokyo|Tokyo|Jepun
+Cambodia|Kemboja
+North Korea|Korea Utara
+Seoul|Seoul|Korea Selatan
+Cayman Islands|Kepulauan Cayman
+Lebanon|Lubnan
+Morocco|Maghribi
+Madagascar|Madagaskar
+Marshall Islands|Kepulauan Marshall
+North Macedonia|Macedonia Utara
+Nay Pyi Taw|Nay Pyi Taw|Myanmar (Burma)
+Macao|Macau
+Northern Mariana Islands|Kepulauan Mariana Utara
+Norfolk Island|Pulau Norfolk
+Amsterdam|Amsterdam|Belanda
+French Polynesia|Polinesia Perancis
+Manila|Manila|Filipina
+Pitcairn|Pitcairn|Kepulauan Pitcairn
+Palestinian Territory|Palestinian Territory|Wilayah Palestin|Palestin
+Moscow|Moscow|Rusia
+Riyadh|Riyadh|Arab Saudi
+Solomon Islands|Kepulauan Solomon
+Suriname|Surinam
+South Sudan|Sudan Selatan
+Turkey|Turkey|Turkiye
+Washington D.C.|Washington D.C.|Amerika Syarikat|A.S
+Vatican City|Kota Vatican
+British Virgin Islands|Kepulauan Virgin British
+U.S. Virgin Islands|Kepulauan Virgin A.S.
+Yemen|Yaman
+Johannesburg|Johannesburg|Afrika Selatan
+New York|New York|Bandar Raya New York
+Alexandria|Iskandariah
+Chittagong|Chattogram
+Surabaya|Kota Surabaya
+Medellín|Medellin
+Tangerang|Kota Tangerang
+Davao City|Davao
+Sharjah city|Sharjah
+Pimpri-Chinchwad|Pimpri Chinchwad
+Semarang|Kota Semarang
+Mecca|Makkah al-Mukarramah
+Huế|Hue
+Madinah|Madinah|Madinah al-Munawwarah
+Batam|Kota Batam
+Nizhny Novgorod|Nizhniy Novgorod
+Mérida, Mexico|Merida
+Rostov-on-Don|Rostov-na-Donu
+Gurugram|Gurgaon
+Thanh Hóa|Thanh Hoa
+Culiacán|Culiacan
+Cúcuta|Cucuta
+Ta'if|Taif
+Frankfurt am Main|Frankfurt
+Maturín|Maturin
+Gothenburg|Gothenburg|Göteborg
+Malacca|Melaka
+Iskandar Puteri|Nusajaya
+Pristina|Priština
+Oujda|Ujda
+Raqqa|Ar Raqqah
+Québec|Bandaraya Quebec
+Hanover|Hannover
+Toulouse|Lapangan Terbang Blagnac
+Homyel|Gomel
+Kuala Terengganu|Bandar Kuala Terengganu
+Al-Hasakah|Al Hasakah
+Ciudad Bolívar, Venezuela|Ciudad Bolivar
+Cumaná|Cumana
+Kahramanmaraş|Kahramanmaras
+Uşak|Usak
+Gedaref|Al Qadarif
+Hrodna|Grodno
+Qyzylorda|Kyzylorda
+Constanţa|Konstanta
+Oryol|Orel
+Ciudad del Este|Bandar del Este
+Rosetta|Rasyid
+Bahía Blanca|Bahia Blanca
+San Cristóbal, Venezuela|San Cristobal
+Valparaíso, Chile|Balparaiso
+Ica|Ika
+Sétif|Setif
+Timişoara|Timisoara
+Częstochowa|Czestochowa
+Granada, Spain|Grenada
+Neuquén|Neuquen
+Košice|Kosice
+Concepción, Chile|Konsepsi
+Kanchipuram|Kancheepuram
+Bandar Seri Alam|Bandar Seri Alam|Seri Alam
+Taiping, Malaysia|Bandar Taiping
+Târgu Mureş|Targu Mures
+Bandundu Province|Wilayah Bandundu
+Daşoguz|Dasoguz
+Rzeszów|Rzeszow
+Huánuco|Huanuco
+Durrës|Durres
+Bago City|Bago
+Ashaiman|Ashiaman
+Raebareli|Rae Bareli
+Petropavlovsk-Kamchatskiy|Petropavlovsk-Kamchatsky
+Ploieşti|Ploiesti
+Béchar|Bechar
+George Town, Malaysia|Georgetown
+Río Cuarto|Rio Cuarto
+Kırşehir|Kirsehir
+Ciudad Delicias|Delicias
+Navoiy|Navoi
+Ghardaïa|Ghardaia
+Piteşti|Pitesti
+Haldwani|Haldwani-cum-Kathgodam
+Koidu|Koidutown-Sefadu
+Ağrı|Agri
+Manas|Jalal-Abad
+Siracusa|Syracuse
+Zielona Góra|Zielona Gora
+Setúbal|Setubal
+Chittorgarh|Chittaurgarh
+Vlorë|Vlore
+Balkh|Daerah Balkh
+Gorzów Wielkopolski|Gorzow Wielkopolski
+Lower Hutt|Hutt Bawah
+Gabès|Gabes
+Kufa|Kufah
+Buzău|Buzau
+Iğdır|Igdir
+Luxembourg|Bandar Luxembourg
+Asmera|Asmara
+Rio Gallegos|Río Gallegos
+Eirunepe|Eirunepé
+Noronha|Fernando de Noronha
+Cambridge Bay|Teluk Cambridge
+Coral Harbour|Atikokan
+Goose Bay|Teluk Goose
+Glace Bay|Teluk Glace
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+St Kitts|St. Kitts
+Miquelon|Saint-Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|St. Vincent
+St Thomas|St. Thomas
+Hovd|Khovd
+Katmandu|Kathmandu
+Canary|Canarias
+Faeroe|Faroe
+Busingen|Büsingen
+Comoro|Comores
+Mahe|Mahé
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Pulau Canton
+Wallis|Wallis & Futuna
+Ascension Island|Pulau Ascension
+Antigua & Barbuda|Antigua dan Barbuda
+Antarctica|Antartika
+Bosnia & Herzegovina|Bosnia dan Herzegovina
+Bouvet Island|Pulau Bouvet
+Cocos|Kepulauan Cocos (Keeling)
+Clipperton Island|Pulau Clipperton
+Ceuta & Melilla|Ceuta dan Melilla
+European Union|Kesatuan Eropah
+Eurozone|Zon Euro
+South Georgia & South Sandwich Islands|Kepulauan Georgia Selatan & Sandwich Selatan
+Heard Island & McDonald Islands|Kepulauan Heard & McDonald
+British Indian Ocean Territory|Wilayah Lautan Hindi British
+St. Kitts & Nevis|Saint Kitts dan Nevis
+Macao SAR China|Macau SAR China
+St. Pierre & Miquelon|Saint Pierre dan Miquelon
+Outlying Oceania|Oceania Terpencil
+St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|Saint Helena
+Svalbard & Jan Mayen|Svalbard dan Jan Mayen
+São Tomé & Príncipe|Sao Tome dan Principe
+Turks & Caicos Islands|Kepulauan Turks dan Caicos
+French Southern and Antarctic Lands|Wilayah Selatan Perancis
+Trinidad & Tobago|Trinidad dan Tobago
+U.S. Outlying Islands|Kepulauan Terpencil A.S.
+United Nations|Bangsa-bangsa Bersatu
+UN|PBB
+St. Vincent & Grenadines|Saint Vincent dan Grenadines
+Wallis & Futuna|Wallis dan Futuna
+Pseudo-Accents|Aksen Pseudo
+Pseudo-Bidi|Bidi Pseudo
+Unknown Region|Wilayah Tidak Diketahui

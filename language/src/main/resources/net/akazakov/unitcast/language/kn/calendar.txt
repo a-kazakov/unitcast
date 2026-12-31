@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IN . , day 12
+latin: yes
+plural one: i = 0 or n = 1
+month 1: ಜನವರಿ, ಜನ
+month 2: ಫೆಬ್ರವರಿ, ಫೆಬ್ರ
+month 3: ಮಾರ್ಚ್
+month 4: ಏಪ್ರಿಲ್, ಏಪ್ರಿ
+month 5: ಮೇ
+month 6: ಜೂನ್
+month 7: ಜುಲೈ
+month 8: ಆಗಸ್ಟ್, ಆಗ
+month 9: ಸೆಪ್ಟೆಂಬರ್, ಸೆಪ್ಟೆಂ
+month 10: ಅಕ್ಟೋಬರ್, ಅಕ್ಟೋ
+month 11: ನವೆಂಬರ್, ನವೆಂ
+month 12: ಡಿಸೆಂಬರ್, ಡಿಸೆಂ
+weekday 1: ಸೋಮವಾರ, ಸೋಮ
+last-weekday 1: ಕಳೆದ ಸೋಮವಾರ
+this-weekday 1: ಈ ಸೋಮವಾರ
+next-weekday 1: ಮುಂದಿನ ಸೋಮವಾರ
+weekday 2: ಮಂಗಳವಾರ, ಮಂಗಳ
+last-weekday 2: ಕಳೆದ ಮಂಗಳವಾರ
+this-weekday 2: ಈ ಮಂಗಳವಾರ
+next-weekday 2: ಮುಂದಿನ ಮಂಗಳವಾರ
+weekday 3: ಬುಧವಾರ, ಬುಧ
+last-weekday 3: ಕಳೆದ ಬುಧವಾರ
+this-weekday 3: ಈ ಬುಧವಾರ
+next-weekday 3: ಮುಂದಿನ ಬುಧವಾರ
+weekday 4: ಗುರುವಾರ, ಗುರು
+last-weekday 4: ಕಳೆದ ಗುರುವಾರ
+this-weekday 4: ಈ ಗುರುವಾರ
+next-weekday 4: ಮುಂದಿನ ಗುರುವಾರ
+weekday 5: ಶುಕ್ರವಾರ, ಶುಕ್ರ
+last-weekday 5: ಕಳೆದ ಶುಕ್ರವಾರ
+this-weekday 5: ಈ ಶುಕ್ರವಾರ
+next-weekday 5: ಮುಂದಿನ ಶುಕ್ರವಾರ
+weekday 6: ಶನಿವಾರ, ಶನಿ
+last-weekday 6: ಕಳೆದ ಶನಿವಾರ
+this-weekday 6: ಈ ಶನಿವಾರ
+next-weekday 6: ಮುಂದಿನ ಶನಿವಾರ
+weekday 7: ಭಾನುವಾರ, ಭಾನು
+last-weekday 7: ಕಳೆದ ಭಾನುವಾರ
+this-weekday 7: ಈ ಭಾನುವಾರ
+next-weekday 7: ಮುಂದಿನ ಭಾನುವಾರ
+from-today 0: ಇಂದು
+from-today 1: ನಾಳೆ
+from-today 2: ನಾಡಿದ್ದು
+from-today -1: ನಿನ್ನೆ
+from-today -2: ಮೊನ್ನೆ
+before-noon: AM
+after-noon: PM
+date: {month} {day}, {year}
+time: {time} {half}
+ahead year: one={0} ವರ್ಷದಲ್ಲಿ;{0} ವರ್ಷಗಳಲ್ಲಿ
+ahead day: one={0} ದಿನದಲ್ಲಿ;{0} ದಿನಗಳಲ್ಲಿ
+ahead hour: one={0} ಗಂಟೆಯಲ್ಲಿ;{0} ಗಂಟೆಗಳಲ್ಲಿ
+ahead minute: one={0} ನಿಮಿಷದಲ್ಲಿ;{0} ನಿಮಿಷಗಳಲ್ಲಿ
+ahead second: one={0} ಸೆಕೆಂಡ್‌ನಲ್ಲಿ;{0} ಸೆಕೆಂಡ್‌ಗಳಲ್ಲಿ
+passed year: one={0} ವರ್ಷದ ಹಿಂದೆ;{0} ವರ್ಷಗಳ ಹಿಂದೆ
+passed day: one={0} ದಿನದ ಹಿಂದೆ;{0} ದಿನಗಳ ಹಿಂದೆ
+passed hour: one={0} ಗಂಟೆ ಹಿಂದೆ;{0} ಗಂಟೆಗಳ ಹಿಂದೆ
+passed minute: one={0} ನಿಮಿಷದ ಹಿಂದೆ;{0} ನಿಮಿಷಗಳ ಹಿಂದೆ
+passed second: one={0} ಸೆಕೆಂಡ್ ಹಿಂದೆ;{0} ಸೆಕೆಂಡುಗಳ ಹಿಂದೆ
+number 0: ಸೊನ್ನೆ
+number 1: ಒಂದು
+number 2: ಎರಡು
+number 3: ಮೂರು
+number 4: ನಾಲ್ಕು
+number 5: ಐದು
+number 6: ಆರು
+number 7: ಏಳು
+number 8: ಎಂಟು
+number 9: ಒಂಬತ್ತು
+number 10: ಹತ್ತು
+number 11: ಹನ್ನೊಂದು
+number 12: ಹನ್ನೆರಡು
+number 13: ಹದಿಮೂರು
+number 14: ಹದಿನಾಲ್ಕು
+number 15: ಹದಿನೈದು
+number 16: ಹದಿನಾರು
+number 17: ಹದಿನೇಳು
+number 18: ಹದಿನೆಂಟು
+number 19: ಹತ್ತೊಂಬತ್ತು
+number 20: ಇಪ್ಪತ್ತು
+number 21: ಇಪ್ಪತ್ತೊಂದು
+number 22: ಇಪ್ಪತ್ತೆರಡು
+number 23: ಇಪ್ಪತ್ತಮೂರು
+number 24: ಇಪ್ಪತ್ತನಾಲ್ಕು
+number 25: ಇಪ್ಪತ್ತೈದು
+number 26: ಇಪ್ಪತ್ತಾರು
+number 27: ಇಪ್ಪತ್ತೇಳು
+number 28: ಇಪ್ಪತ್ತೆಂಟು
+number 29: ಇಪ್ಪತ್ತೊಂಬತ್ತು
+number 30: ಮೂವತ್ತು
+number 31: ಮೂವತ್ತೊಂದು
+number 32: ಮೂವತ್ತೆರಡು
+number 33: ಮೂವತ್ತಮೂರು
+number 34: ಮೂವತ್ತನಾಲ್ಕು
+number 35: ಮೂವತ್ತೈದು
+number 36: ಮೂವತ್ತಾರು
+number 37: ಮೂವತ್ತೇಳು
+number 38: ಮೂವತ್ತೆಂಟು
+number 39: ಮೂವತ್ತೊಂಬತ್ತು
+number 40: ನಲವತ್ತು
+number 41: ನಲವತ್ತೊಂದು
+number 42: ನಲವತ್ತೆರಡು
+number 43: ನಲವತ್ತಮೂರು
+number 44: ನಲವತ್ತನಾಲ್ಕು
+number 45: ನಲವತ್ತೈದು
+number 46: ನಲವತ್ತಾರು
+number 47: ನಲವತ್ತೇಳು
+number 48: ನಲವತ್ತೆಂಟು
+number 49: ನಲವತ್ತೊಂಬತ್ತು
+number 50: ಐವತ್ತು
+number 51: ಐವತ್ತೊಂದು
+number 52: ಐವತ್ತೆರಡು
+number 53: ಐವತ್ತಮೂರು
+number 54: ಐವತ್ತನಾಲ್ಕು
+number 55: ಐವತ್ತೈದು
+number 56: ಐವತ್ತಾರು
+number 57: ಐವತ್ತೇಳು
+number 58: ಐವತ್ತೆಂಟು
+number 59: ಐವತ್ತೊಂಬತ್ತು
+number 60: ಅರವತ್ತು
+number 61: ಅರವತ್ತೊಂದು
+number 62: ಅರವತ್ತೆರಡು
+number 63: ಅರವತ್ತಮೂರು
+number 64: ಅರವತ್ತನಾಲ್ಕು
+number 65: ಅರವತ್ತೈದು
+number 66: ಅರವತ್ತಾರು
+number 67: ಅರವತ್ತೇಳು
+number 68: ಅರವತ್ತೆಂಟು
+number 69: ಅರವತ್ತೊಂಬತ್ತು
+number 70: ಎಪ್ಪತ್ತು
+number 71: ಎಪ್ಪತ್ತೊಂದು
+number 72: ಎಪ್ಪತ್ತೆರಡು
+number 73: ಎಪ್ಪತ್ತಮೂರು
+number 74: ಎಪ್ಪತ್ತನಾಲ್ಕು
+number 75: ಎಪ್ಪತ್ತೈದು
+number 76: ಎಪ್ಪತ್ತಾರು
+number 77: ಎಪ್ಪತ್ತೇಳು
+number 78: ಎಪ್ಪತ್ತೆಂಟು
+number 79: ಎಪ್ಪತ್ತೊಂಬತ್ತು
+number 80: ಎಂಬತ್ತು
+number 81: ಎಂಬತ್ತೊಂದು
+number 82: ಎಂಬತ್ತೆರಡು
+number 83: ಎಂಬತ್ತಮೂರು
+number 84: ಎಂಬತ್ತನಾಲ್ಕು
+number 85: ಎಂಬತ್ತೈದು
+number 86: ಎಂಬತ್ತಾರು
+number 87: ಎಂಬತ್ತೇಳು
+number 88: ಎಂಬತ್ತೆಂಟು
+number 89: ಎಂಬತ್ತೊಂಬತ್ತು
+number 90: ತೊಂಬತ್ತು
+number 91: ತೊಂಬತ್ತೊಂದು
+number 92: ತೊಂಬತ್ತೆರಡು
+number 93: ತೊಂಬತ್ತಮೂರು
+number 94: ತೊಂಬತ್ತನಾಲ್ಕು
+number 95: ತೊಂಬತ್ತೈದು
+number 96: ತೊಂಬತ್ತಾರು
+number 97: ತೊಂಬತ್ತೇಳು
+number 98: ತೊಂಬತ್ತೆಂಟು
+number 99: ತೊಂಬತ್ತೊಂಬತ್ತು
+number 100: ನೂರು
+number 200: ಇನ್ನೂರು
+number 300: ಮುನ್ನೂರು
+number 400: ನಾನೂರು
+number 500: ಐನೂರು
+number 600: ಆರುನೂರು
+number 700: ಏಳುನೂರು
+number 800: ಎಂಟುನೂರು
+number 900: ಒಂಬೈನೂರು

@@ -1,0 +1,213 @@
+# Swahili names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The unit stands before its amount: `kilomita 5`. The mark `$` says so; the amount may also stand first.
+&week:wk,day:siku,hour:saa,minute:dk,second:sek
+^deca|deka|
+meter|mita||$mita,$mta
+mile|maili||$maili
+yard|yadi||$yadi
+foot|futi||$futi,$fut
+inch|inchi||$inchi,$inch,$nchi
+nautical-mile|one=maili ya baharini;maili za baharini|nmi|$maili ya baharini,$maili za baharini,$maili za kibaharia,$maili ya kibaharia
+light-year|one=mwaka wa nuru;miaka ya nuru|ly|$mwaka wa nuru,$miaka ya nuru,$miaka ya mwanga
+astronomical-unit|vipimo vya astronomia|AU|
+parsec|parseki||
+gram|gramu||$gramu,$gm
+ounce|aunsi||$aunsi,$wakia
+pound|paundi||$paundi,$ratili,$pauni
+stone|one=jiwe;mawe|st|$jiwe,$mawe
+tonne|tani||$tani,$tani metriki,$tani za metriki
+short-ton|tani fupi|tn|$tani fupi,tani ya Marekani,tani za Marekani
+long-ton|tani ndefu||$tani ndefu,tani ya Uingereza,tani za Uingereza
+troy-ounce|aunsi ya dhahabu|troy oz|$aunsi ya dhahabu,$aunsi za dhahabu
+carat|karati|ct|$karati
+grain|grain||
+solar-mass|uzito wa jua||
+liter|lita||$lita,$lta
+cup|one=kikombe;vikombe||$kikombe,$vikombe
+gallon|galoni||$galoni
+imperial-gallon|galoni za Uingereza|gal ya Uingereza|
+fluid-ounce|aunsi za ujazo||$aunsi za ujazo
+pint|painti||$painti
+imperial-pint|painti za Uingereza|pt ya Uingereza|
+quart|kwati||$kwati
+tablespoon|one=kijiko kikubwa;vijiko vikubwa||$kijiko kikubwa,$vijiko vikubwa,$vijiko vya chakula,$kijiko cha chakula,$vijiko vya mezani,$kijiko cha mezani,$vijiko,$kijiko,vikubwa,kikubwa,vya chakula,cha chakula,vya mezani
+teaspoon|one=kijiko kidogo;vijiko vidogo||$kijiko kidogo,$vijiko vidogo,$vijiko vya chai,$kijiko cha chai,$vijiko,$kijiko,vidogo,kidogo,vya chai,cha chai
+bushel|busheli||$busheli
+oil-barrel|one=pipa;mapipa||$pipa,$mapipa
+acre-foot|ekari futi||
+acre|ekari|ekari|$ekari,$eka,ac
+hectare|hekta||$hekta,$hektari
+second|sekunde|sek|!s,sec,$sekunde,$sek
+minute|dakika|dk|min,mins,$dakika,$dk,$dak
+hour|alone=masaa;saa|saa|!h,$masaa,$saa,$masaa,hr,hrs
+day|siku|siku|$siku,$masiku
+week|wiki|wiki|$wiki,$juma,$majuma
+fortnight|wiki mbili|fw|
+month|one=mwezi;miezi|one=mwezi;miezi|$mwezi,$miezi
+year|one=mwaka;miaka|one=mwaka;miaka|$mwaka,$miaka
+decade|one=mwongo;miongo|one=mwongo;miongo|$mwongo,$miongo
+century|karne|karne|$karne
+millennium|milenia||$milenia
+celsius|nyuzi za selsiasi||$nyuzi za selsiasi,$nyuzi selsiasi,$nyuzi joto,$nyuzijoto,$nyuzi,$digrii,$digrii selsiasi,$digrii za selsiasi,$selsiasi,$sentigredi,$nyuzi za sentigredi,$nyuzi sentigredi,$celsius,digrii za celsius,nyuzi za celsius
+fahrenheit|nyuzi za farenheiti||$nyuzi za farenheiti,$nyuzi farenheiti,$nyuzi joto,$nyuzi,$nyuzijoto,$digrii,$digrii za farenheiti,$digrii farenheiti,$farenheiti,$farenhaiti,$fahrenheit,digrii za fahrenheit,nyuzi za fahrenheit
+kelvin|kelvini||$kelvini
+degree|digrii za pembe|°|$digrii za pembe,$digrii,$nyuzi
+arcminute|dakika za tao|′|&dakika
+arcsecond|sekunde za tao|″|&sekunde
+gradian|gradi|gon|
+radian|radiani||$radiani
+revolution|one=mzunguko;mizunguko|rev|$mzunguko,$mizunguko,$raundi
+turn|one=mzingo;mizingo||
+beat|one=pigo;mapigo||$pigo,$mapigo
+knot|noti||$noti,$fundo
+light-speed|kasi ya mwanga|c|kasi ya nuru
+standard-gravity|mvuto wa dunia|G|G
+newton|newtoni||$newtoni
+pound-force|paundi za kani|lbf|
+kilogram-force|kilogramu za kani|kgf|
+poundal|poundal|pdl|
+dyne|dyne|dyn|
+newton-meter|newtonimita|N·m|
+pound-foot|paundi-futi|lbf·ft|
+joule|jouli||$jouli
+kilojoule|kilojouli|kJ|$kilojouli
+calorie|kalori||$kalori
+kilocalorie|kilokalori|kcal|$kilokalori
+electronvolt|elektrovolti||
+btu|BTU|BTU|
+watt-hour|wati-saa|Wh|+wati-saa,+wati saa
+kilowatt-hour|kilowati-saa|kWh|$kilowati-saa,$kWh,$kilowati saa,kilowati kwa saa,$uniti,$yuniti
+ampere-hour|ampea-saa|Ah|+ampea-saa,+ampea saa
+watt|wati||$wati
+kilowatt|kilowati|kW|$kilowati
+megawatt|megawati|MW|$megawati
+gigawatt|gigawati|GW|$gigawati
+milliwatt|miliwati|mW|$miliwati
+metric-horsepower|nguvu za farasi za metriki|PS|
+horsepower|hospawa|hp|$hospawa,$hp,$nguvu za farasi,$nguvu za farasi za Uingereza
+pascal|paskali||$paskali
+bar|bari||$bari
+atmosphere|kanieneo ya hewa||
+millimeter-mercury|milimita za zebaki||$milimita za zebaki
+inch-mercury|inchi za zebaki||
+torr|torr|Torr|
+byte|baiti||$baiti
+bit|biti||$biti
+kilobyte|kilobaiti|kB|$kilobaiti
+megabyte|megabaiti|MB|$megabaiti,$MB
+gigabyte|gigabaiti|GB|$gigabaiti,$GB
+terabyte|terabaiti|TB|$terabaiti,$TB
+petabyte|petabaiti|PB|
+kilobit|kilobiti|kbit|
+megabit|megabiti|Mbit|Mb
+gigabit|gigabiti|Gbit|Gb
+terabit|terabiti|Tbit|
+hertz|hezi||$hezi
+kilohertz|kilohezi|kHz|$kilohezi
+megahertz|megahezi|MHz|$megahezi
+gigahertz|gigahezi|GHz|$gigahezi
+ampere|ampea||$ampea
+milliampere|miliampea|mA|
+volt|volti||$volti
+ohm|ohm||
+gray|grei||
+candela|kandela||
+curie|kyuri|Ci|
+roentgen|roentgen|R|
+diopter|diopta|dpt|
+decibel|desibeli|dB|$desibeli
+liter-per-100-km|lita kwa kilomita 100|L/100 km|lita kwa km 100,lita kwa 100 km
+kilowatt-hour-per-100-km|kilowati-saa kwa kilomita 100|kWh/100 km|
+kilometer|kilomita|km|$kilomita,$km,$kilometa,$kilomita
+decimeter|desimita|dm|$desimita
+centimeter|sentimita|cm|$sentimita,$cm,$sentimeta,$senti
+millimeter|milimita|mm|$milimita,$mm
+micrometer|mikromita|µm|
+nanometer|nanomita|nm|
+picometer|pikomita|pm|
+kilogram|kilogramu|kg|$kilogramu,$kg,$kilo
+milligram|miligramu|mg|$miligramu,$mg
+microgram|mikrogramu|µg|
+megaliter|megalita|ML|
+hectoliter|hektolita|hL|
+deciliter|desilita|dL|
+centiliter|sentilita|cL|
+milliliter|mililita|mL|$mililita,$ml
+millisecond|milisekunde|ms|$milisekunde
+microsecond|mikrosekunde|µs|
+nanosecond|nanosekunde|ns|
+person|one=mtu;watu||$mtu,$watu
+user|one=mtumiaji;watumiaji||$mtumiaji,$watumiaji
+piece|one=kipande;vipande||$kipande,$vipande,pcs,$tembe
+item|one=kitu;vitu||$kitu,$vitu,$bidhaa,$vipengee,$kipengee
+token|tokeni||
+US-cent|senti za Marekani|¢|$senti za Marekani,$senti ya Marekani,$senti
+EUR-cent|senti za yuro||$senti za yuro
+penny|peni||$peni
+kopeck|kopeki||
+angstrom|angstrom|Å|
+league|ligi||
+cubit|one=dhiraa;dhiraa||$dhiraa
+hand|hand||
+ton-of-tnt|tani za TNT|t TNT|
+ton-of-oil|tani sawa na mafuta|toe|
+>meter^2|$mita za mraba,$mita mraba,$mita ya mraba
+>kilometer^2|$kilomita za mraba,$kilomita mraba,$km za mraba,$km mraba
+>centimeter^2|$sentimita za mraba,$sentimita mraba
+>foot^2|$futi za mraba,$futi mraba,$skwea futi
+>mile^2|$maili za mraba,$maili mraba
+>yard^2|$yadi za mraba,$yadi mraba
+>inch^2|$inchi za mraba,$inchi mraba
+>meter^3|$mita za ujazo,$mita ujazo,$kyubiki mita
+>centimeter^3|$sentimita za ujazo,cc
+>foot^3|$futi za ujazo,$futi ujazo
+>kilometer/hour|km/saa,km/h
+>0.25 liter|$glasi
+*CDF|$faranga
+>1000 TZS|$shilingi elfu,$sh elfu,$tsh elfu,$shilingi za Tanzania elfu
+>100000 TZS|$shilingi laki,$sh laki,$tsh laki,$shilingi za Tanzania laki
+>1000000 TZS|$shilingi milioni,$sh milioni,$tsh milioni,$shilingi za Tanzania milioni
+>1000000000 TZS|$shilingi bilioni,$sh bilioni,$tsh bilioni,$shilingi za Tanzania bilioni
+>1000 KES|$ksh elfu,$shilingi za Kenya elfu
+>100000 KES|$ksh laki,$shilingi za Kenya laki
+>1000000 KES|$ksh milioni,$shilingi za Kenya milioni
+>1000000000 KES|$ksh bilioni,$shilingi za Kenya bilioni
+>1000 UGX|$ush elfu,$shilingi za Uganda elfu
+>100000 UGX|$ush laki,$shilingi za Uganda laki
+>1000000 UGX|$ush milioni,$shilingi za Uganda milioni
+>1000000000 UGX|$ush bilioni,$shilingi za Uganda bilioni
+>1000 USD|$dola elfu
+>100000 USD|$dola laki
+>1000000 USD|$dola milioni
+>1000000000 USD|$dola bilioni
+>1000 EUR|$yuro elfu,$euro elfu
+>100000 EUR|$yuro laki,$euro laki
+>1000000 EUR|$yuro milioni,$euro milioni
+>1000000000 EUR|$yuro bilioni,$euro bilioni
+>1000 CDF|$faranga elfu
+>100000 CDF|$faranga laki
+>1000000 CDF|$faranga milioni
+>1000000000 CDF|$faranga bilioni
+*USD|$dola
+*TZS|$shilingi,$sh,$sh.,$shs,sh,Sh,sh.,Sh.
+*KES|$shilingi@KE,$sh@KE
+*GBP|$pauni
+=USD|$|$dola,$dola ya Marekani,$dola za Marekani,za Marekani,ya Marekani,$dolla,$dolar
+=EUR||$yuro,$euro
+=JPY||$yen
+=GBP||$pauni,$pauni ya Uingereza,$pauni za Uingereza,za Uingereza,ya Uingereza
+=CNY||$yuan
+=CHF||$faranga ya Uswisi,$faranga za Uswisi
+=INR||$rupia,$rupia ya India,$rupia za India
+=ZAR||$randi,$randi ya Afrika Kusini,$randi za Afrika Kusini
+=AED||$dirham,$dirhamu
+=SAR||$riyali,$riali,$riyali ya Saudia,$riyali za Saudia
+=CDF|FC|$faranga ya Kongo,$faranga za Kongo,$faranga,za Kongo,ya Kongo
+=TZS|TSh,Tsh,Tshs,TSh.|$shilingi ya Tanzania,$shilingi za Tanzania,$shilingi,za Tanzania,ya Tanzania
+=KES|KSh,Ksh,Kshs,KSh.|$shilingi ya Kenya,$shilingi za Kenya,$shilingi,za Kenya,ya Kenya,$bob
+=UGX|USh,Ush|$shilingi ya Uganda,$shilingi za Uganda,$shilingi,za Uganda,ya Uganda
+=RWF|FRw|$faranga ya Rwanda,$faranga za Rwanda,$faranga,za Rwanda,ya Rwanda
+=BIF|FBu|$faranga ya Burundi,$faranga za Burundi,$faranga,za Burundi,ya Burundi
+=BTC||$bitcoin,$bitikoini
++kilogram|kilo
++GBP|paundi

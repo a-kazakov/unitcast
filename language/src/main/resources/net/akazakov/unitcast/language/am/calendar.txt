@@ -1,0 +1,92 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: ET . , day 12
+latin: yes
+plural one: i = 0 or n = 1
+month 1: ጃንዋሪ, ጃን
+month 2: ፌብሩዋሪ, ፌብ
+month 3: ማርች
+month 4: ኤፕሪል, ኤፕሪ
+month 5: ሜይ
+month 6: ጁን
+month 7: ጁላይ
+month 8: ኦገስት, ኦገስ
+month 9: ሴፕቴምበር, ሴፕቴ
+month 10: ኦክቶበር, ኦክቶ
+month 11: ኖቬምበር, ኖቬም
+month 12: ዲሴምበር, ዲሴም
+weekday 1: ሰኞ
+last-weekday 1: ያለፈው ሰኞ
+this-weekday 1: የአሁኑ ሰኞ
+next-weekday 1: የሚቀጥለው ሰኞ
+weekday 2: ማክሰኞ, ማክሰ
+last-weekday 2: ያለፈው ማክሰኞ
+this-weekday 2: የአሁኑ ማክሰኞ
+next-weekday 2: የሚቀጥለው ማክሰኞ
+weekday 3: ረቡዕ
+last-weekday 3: ያለፈው ረቡዕ
+this-weekday 3: የአሁኑ ረቡዕ
+next-weekday 3: የሚቀጥለው ረቡዕ
+weekday 4: ሐሙስ
+last-weekday 4: ያለፈው ሐሙስ
+this-weekday 4: የአሁኑ ሐሙስ
+next-weekday 4: የሚቀጥለው ሐሙስ
+weekday 5: ዓርብ
+last-weekday 5: ያለፈው ዓርብ
+this-weekday 5: የአሁኑ ዓርብ
+next-weekday 5: የሚቀጥለው ዓርብ
+weekday 6: ቅዳሜ
+last-weekday 6: ያለፈው ቅዳሜ
+this-weekday 6: የአሁኑ ቅዳሜ
+next-weekday 6: የሚቀጥለው ቅዳሜ
+weekday 7: እሑድ
+last-weekday 7: ያለፈው እሑድ
+this-weekday 7: የአሁኑ እሑድ
+next-weekday 7: የሚቀጥለው እሑድ
+from-today 0: ዛሬ
+from-today 1: ነገ
+from-today 2: ከነገ ወዲያ
+from-today -1: ትናንት
+from-today -2: ከትናንት ወዲያ
+before-noon: ጥዋት, AM
+after-noon: ከሰዓት, PM
+date: {day} {month} {year}
+time: {half} {time}
+ahead year: በ{0} ዓመታት ውስጥ
+ahead day: one=በ{0} ቀን ውስጥ;በ{0} ቀናት ውስጥ
+ahead hour: one=በ{0} ሰዓት ውስጥ;በ{0} ሰዓቶች ውስጥ
+ahead minute: one=በ{0} ደቂቃ ውስጥ;በ{0} ደቂቃዎች ውስጥ
+ahead second: one=በ{0} ሰከንድ ውስጥ;በ{0} ሰከንዶች ውስጥ
+passed year: one=ከ{0} ዓመት በፊት;ከ{0} ዓመታት በፊት
+passed day: one=ከ{0} ቀን በፊት;ከ{0} ቀናት በፊት
+passed hour: one=ከ{0} ሰዓት በፊት;ከ{0} ሰዓቶች በፊት
+passed minute: one=ከ{0} ደቂቃ በፊት;ከ{0} ደቂቃዎች በፊት
+passed second: one=ከ{0} ሰከንድ በፊት;ከ{0} ሰከንዶች በፊት
+number 0: ባዶ
+number 1: አንድ
+number 2: ሁለት
+number 3: ሦስት
+number 4: አራት
+number 5: አምስት
+number 6: ስድስት
+number 7: ሰባት
+number 8: ስምንት
+number 9: ዘጠኝ
+number 10: አስር
+number 11: አስር አንድ
+number 12: አስር ሁለት
+number 13: አስር ሦስት
+number 14: አስር አራት
+number 15: አስር አምስት
+number 16: አስር ስድስት
+number 17: አስር ሰባት
+number 18: አስር ስምንት
+number 19: አስር ዘጠኝ
+number 20: ሁለት አስር
+number 30: ሦስት አስር
+number 40: አራት አስር
+number 50: አምስት አስር
+number 60: ስድስት አስር
+number 70: ሰባት አስር
+number 80: ስምንት አስር
+number 90: ዘጠኝ አስር
+number 100: መቶ

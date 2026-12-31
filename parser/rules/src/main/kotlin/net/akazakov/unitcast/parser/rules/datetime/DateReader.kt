@@ -1,6 +1,5 @@
 package net.akazakov.unitcast.parser.rules.datetime
 
-import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.WordMatch
 import net.akazakov.unitcast.parser.core.token.Token
@@ -44,6 +43,7 @@ internal class DateReader(private val scope: LiteralScope) {
     }
 
     private fun dayAndMonthAt(index: Int): WordMatch<MonthDay>? {
+        scope.dottedDayAt(index)?.let { (day, month) -> return WordMatch(index + DOTTED_DAY, MonthDay(month, day)) }
         val day = dayAt(index)
         val month = day?.let { scope.monthAt(scope.roleAt(it.end, DateTimeRule.of)?.end ?: it.end) }
         return month?.let { WordMatch(it.end, MonthDay(it.value, day.value)) }

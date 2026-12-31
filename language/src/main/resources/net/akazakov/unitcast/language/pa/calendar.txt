@@ -1,0 +1,170 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IN . , day 12 pairs
+latin: yes
+plural one: n = 0..1
+month 1: ਜਨਵਰੀ, ਜਨ
+month 2: ਫ਼ਰਵਰੀ, ਫ਼ਰ
+month 3: ਮਾਰਚ
+month 4: ਅਪ੍ਰੈਲ, ਅਪ੍ਰੈ
+month 5: ਮਈ
+month 6: ਜੂਨ
+month 7: ਜੁਲਾਈ, ਜੁਲਾ
+month 8: ਅਗਸਤ, ਅਗ
+month 9: ਸਤੰਬਰ, ਸਤੰ
+month 10: ਅਕਤੂਬਰ, ਅਕਤੂ
+month 11: ਨਵੰਬਰ, ਨਵੰ
+month 12: ਦਸੰਬਰ, ਦਸੰ
+weekday 1: ਸੋਮਵਾਰ, ਸੋਮ
+last-weekday 1: ਪਿਛਲਾ ਸੋਮਵਾਰ
+this-weekday 1: ਇਸ ਸੋਮਵਾਰ
+next-weekday 1: ਅਗਲਾ ਸੋਮਵਾਰ
+weekday 2: ਮੰਗਲਵਾਰ, ਮੰਗਲ
+last-weekday 2: ਪਿਛਲਾ ਮੰਗਲਵਾਰ
+this-weekday 2: ਇਹ ਮੰਗਲਵਾਰ
+next-weekday 2: ਅਗਲਾ ਮੰਗਲਵਾਰ
+weekday 3: ਬੁੱਧਵਾਰ, ਬੁੱਧ
+last-weekday 3: ਪਿਛਲਾ ਬੁੱਧਵਾਰ
+this-weekday 3: ਇਹ ਬੁੱਧਵਾਰ
+next-weekday 3: ਅਗਲਾ ਬੁੱਧਵਾਰ
+weekday 4: ਵੀਰਵਾਰ, ਵੀਰ
+last-weekday 4: ਪਿਛਲਾ ਵੀਰਵਾਰ
+this-weekday 4: ਇਹ ਵੀਰਵਾਰ
+next-weekday 4: ਅਗਲਾ ਵੀਰਵਾਰ
+weekday 5: ਸ਼ੁੱਕਰਵਾਰ, ਸ਼ੁੱਕਰ
+last-weekday 5: ਪਿਛਲਾ ਸ਼ੁੱਕਰਵਾਰ
+this-weekday 5: ਇਹ ਸ਼ੁੱਕਰਵਾਰ
+next-weekday 5: ਅਗਲਾ ਸ਼ੁੱਕਰਵਾਰ
+weekday 6: ਸ਼ਨੀਵਾਰ, ਸ਼ਨੀ
+last-weekday 6: ਪਿਛਲੇ ਸ਼ਨੀਵਾਰ
+this-weekday 6: ਇਹ ਸ਼ਨੀਵਾਰ
+next-weekday 6: ਅਗਲੇ ਸ਼ਨੀਵਾਰ
+weekday 7: ਐਤਵਾਰ, ਐਤ
+last-weekday 7: ਪਿਛਲਾ ਐਤਵਾਰ
+this-weekday 7: ਇਸ ਐਤਵਾਰ
+next-weekday 7: ਅਗਲਾ ਐਤਵਾਰ
+from-today 0: ਅੱਜ
+from-today 1: ਭਲਕੇ
+from-today -1: ਬੀਤਿਆ ਕੱਲ੍ਹ
+before-noon: AM
+after-noon: PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: one={0} ਸਾਲ ਵਿੱਚ;{0} ਸਾਲਾਂ ਵਿੱਚ
+ahead day: one={0} ਦਿਨ ਵਿੱਚ;{0} ਦਿਨਾਂ ਵਿੱਚ
+ahead hour: one={0} ਘੰਟੇ ਵਿੱਚ;{0} ਘੰਟਿਆਂ ਵਿੱਚ
+ahead minute: one={0} ਮਿੰਟ ਵਿੱਚ;{0} ਮਿੰਟਾਂ ਵਿੱਚ
+ahead second: one={0} ਸਕਿੰਟ ਵਿੱਚ;{0} ਸਕਿੰਟਾਂ ਵਿੱਚ
+passed year: {0} ਸਾਲ ਪਹਿਲਾਂ
+passed day: {0} ਦਿਨ ਪਹਿਲਾਂ
+passed hour: one={0} ਘੰਟਾ ਪਹਿਲਾਂ;{0} ਘੰਟੇ ਪਹਿਲਾਂ
+passed minute: {0} ਮਿੰਟ ਪਹਿਲਾਂ
+passed second: {0} ਸਕਿੰਟ ਪਹਿਲਾਂ
+number 0: ਸਿਫ਼ਰ
+number 1: ਇੱਕ
+number 2: ਦੋ
+number 3: ਤਿੰਨ
+number 4: ਚਾਰ
+number 5: ਪੰਜ
+number 6: ਛੇ
+number 7: ਸੱਤ
+number 8: ਅੱਠ
+number 9: ਨੌਂ
+number 10: ਦਸ
+number 11: ਗਿਆਰਾਂ
+number 12: ਬਾਰਾਂ
+number 13: ਤੇਰਾਂ
+number 14: ਚੌਦਾਂ
+number 15: ਪੰਦਰਾਂ
+number 16: ਸੋਲਾਂ
+number 17: ਸਤਾਰਾਂ
+number 18: ਅਠਾਰਾਂ
+number 19: ਉੱਨੀ
+number 20: ਵੀਹ
+number 21: ਇੱਕੀ
+number 22: ਬਾਈ
+number 23: ਤੇਈ
+number 24: ਚੌਵੀ
+number 25: ਪੱਚੀ
+number 26: ਛੱਬੀ
+number 27: ਸਤਾਈ
+number 28: ਅਠਾਈ
+number 29: ਉਣੱਤੀ
+number 30: ਤੀਹ
+number 31: ਇਕੱਤੀ
+number 32: ਬੱਤੀ
+number 33: ਤੇਤੀ
+number 34: ਚੌਂਤੀ
+number 35: ਪੈਂਤੀ
+number 36: ਛੱਤੀ
+number 37: ਸੈਂਤੀ
+number 38: ਅਠੱਤੀ
+number 39: ਉਣਤਾਲੀ
+number 40: ਚਾਲੀ
+number 41: ਇਕਤਾਲੀ
+number 42: ਬਿਆਲੀ
+number 43: ਤਰਤਾਲੀ
+number 44: ਚੁਤਾਲੀ
+number 45: ਪੰਤਾਲੀ
+number 46: ਛਿਆਲੀ
+number 47: ਸੰਤਾਲੀ
+number 48: ਅਠਤਾਲੀ
+number 49: ਉਣੰਜਾ
+number 50: ਪੰਜਾਹ
+number 51: ਇਕਵੰਜਾ
+number 52: ਬਵੰਜਾ
+number 53: ਤਿਰਵੰਜਾ
+number 54: ਚੁਰੰਜਾ
+number 55: ਪਚਵੰਜਾ
+number 56: ਛਪੰਜਾ
+number 57: ਸਤਵੰਜਾ
+number 58: ਅਠਵੰਜਾ
+number 59: ਉਣਾਹਠ
+number 60: ਸੱਠ
+number 61: ਇਕਾਹਠ
+number 62: ਬਾਹਠ
+number 63: ਤਰੇਹਠ
+number 64: ਚੌਹਠ
+number 65: ਪੈਂਹਠ
+number 66: ਛਿਆਹਠ
+number 67: ਸਤਾਹਠ
+number 68: ਅਠਾਹਠ
+number 69: ਉਣ੍ਹੱਤਰ
+number 70: ਸੱਤਰ
+number 71: ਇਕ੍ਹੱਤਰ
+number 72: ਬਹੱਤਰ
+number 73: ਤਿਹੱਤਰ
+number 74: ਚੁਹੱਤਰ
+number 75: ਪੰਝੱਤਰ
+number 76: ਛਿਹੱਤਰ
+number 77: ਸਤੱਤਰ੍ਹ
+number 78: ਅਠੱਤਰ
+number 79: ਉਣਾਸੀ
+number 80: ਅੱਸੀ
+number 81: ਇਕਾਸੀ
+number 82: ਬਿਆਸੀ
+number 83: ਤਿਰਾਸੀ
+number 84: ਚੁਰਾਸੀ
+number 85: ਪਚਾਸੀ
+number 86: ਛਿਆਸੀ
+number 87: ਸਤਾਸੀ
+number 88: ਅਠਾਸੀ
+number 89: ਉਣਾਨ੍ਹਵੇ
+number 90: ਨੱਬੇ
+number 91: ਇਕਾਨਵੇ
+number 92: ਬਾਨਵੇ
+number 93: ਤਰਾਨਵੇ
+number 94: ਚੁਰਾਨਵੇ
+number 95: ਪੰਚਾਨਵੇ
+number 96: ਛਿਆਨਵੇ
+number 97: ਸਤਾਨਵੇ
+number 98: ਅਠਾਨਵੇ
+number 99: ਨੜ੍ਹਿੰਨਵੇ
+number 100: ਇੱਕ ਸੌ
+number 200: ਦੋ ਸੌ
+number 300: ਤਿੰਨ ਸੌ
+number 400: ਚਾਰ ਸੌ
+number 500: ਪੰਜ ਸੌ
+number 600: ਛੇ ਸੌ
+number 700: ਸੱਤ ਸੌ
+number 800: ਅੱਠ ਸੌ
+number 900: ਨੌਂ ਸੌ

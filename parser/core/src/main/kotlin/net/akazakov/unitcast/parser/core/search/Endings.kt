@@ -1,7 +1,10 @@
 package net.akazakov.unitcast.parser.core.search
 
 import net.akazakov.unitcast.parser.core.rule.Trigger
+import net.akazakov.unitcast.parser.core.tree.Binary
+import net.akazakov.unitcast.parser.core.tree.Moment
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
+import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import net.akazakov.unitcast.parser.core.tree.lastOperand
 
 /** Tells whether the text may go on where a value ends, so that the value is only a part of what is written. */
@@ -27,8 +30,12 @@ internal class Endings(private val state: SearchState, private val units: UnitRe
 
     /** Whether a unit after this value would be the unit of its last number, as in `6 zorks / 2 blips`. */
     fun endsWithNumber(candidate: Candidate): Boolean {
-        val last = candidate.value?.node?.lastOperand()
-        return last is NumberLiteral && last.span.end == tokens[candidate.end - 1].span.end
+        val node = candidate.value?.node ?: return false
+        val number = tokens[candidate.end - 1].span
+        val last = node.lastOperand()
+        // The time from one time of day to another is a difference that begins with the last one.
+        val isHour = node is Binary && node.left.let { (it is TimeOfDay || it is Moment) && it.span == number }
+        return isHour || (last is NumberLiteral && last.span.end == number.end)
     }
 
     /**

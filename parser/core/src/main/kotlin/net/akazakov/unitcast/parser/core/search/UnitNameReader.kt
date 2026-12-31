@@ -36,7 +36,7 @@ internal class UnitName(
             }
             UnitFactor(it.unit, it.exponent * exponent, span)
         }
-        return WrittenUnit(UnitExpression(factors), spelling.reading.count, spelling.isPart)
+        return WrittenUnit(UnitExpression(factors), spelling.reading.count, spelling.isPart, spelling.singular)
     }
 }
 

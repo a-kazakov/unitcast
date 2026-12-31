@@ -1,0 +1,167 @@
+# Zulu names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The unit stands before its amount: `amakhilomitha angu-5`. The mark `$` says so; the amount may also stand first.
+# The forms without a vowel or without a prefix follow the joined words: `ngamakhilomitha`, `ngekhilomitha`.
+ZAR-cent|one=isenti;amasenti||masenti,senti
+&week:iviki,day:usuku,hour:h,minute:min,second:s
+^pico|i-pico|p
+^yocto|i-yocto|y
+picometer|picometer|pm|
+meter|one=imitha;amamitha||$amamitha,$imitha,$mamitha,$mitha
+mile|one=imayela;amamayela||$amamayela,$imayela,$mamayela,$mayela
+yard|one=iyadi;amayadi||$amayadi,$iyadi,$mayadi,$yadi
+foot|one=unyawo;izinyawo||$izinyawo,$unyawo,$zinyawo,$nyawo,$amafithi,$mafithi,$ifithi,$fithi
+inch|one=iyintshi;amayintshi||$amayintshi,$iyintshi,$mayintshi,$yintshi,$ama-intshi,$i-intshi,$intshi
+nautical-mile|ama-nautical mile|nmi|
+light-year|iminyaka yokukhanya|ly|
+gram|one=igremu;amagremu||$amagremu,$igremu,$magremu,$gremu,$amagramu,$magramu,$igramu,$gramu
+ounce|one=i-ounce;ama-ounce||$ama-ounce,$i-ounce,$ma-ounce,$ounce,$ama-awunsi,$awunsi,$ounces
+pound|one=iphawundi;amaphawundi||$amaphawundi,$iphawundi,$maphawundi,$phawundi,$phondo
+stone|one=i-stone;ama-stone||$ama-stone,$i-stone,$ma-stone,$stone
+tonne|one=ithani;amathani||$amathani,$ithani,$mathani,$thani
+short-ton|amathani aseMelika|tn|
+long-ton|amathani aseNgilandi||
+troy-ounce|ama-ounce egolide|troy oz|
+carat|amakharathi|ct|
+grain|ama-grain||
+liter|one=ilitha;amalitha||$amalitha,$ilitha,$malitha,$litha
+cup|one=inkomishi;izinkomishi||$izinkomishi,$inkomishi,$zinkomishi,$nkomishi,$cup,$cups
+gallon|one=igaloni;amagaloni||$amagaloni,$igaloni,$magaloni,$galoni
+imperial-gallon|amagaloni aseNgilandi|imp gal|
+imperial-pint|ama-pint aseNgilandi|imp pt|
+pint|one=i-pint;ama-pint||$ama-pint,$i-pint,$ma-pint,$pint
+tablespoon|one=isipuni;izipuni||$izipuni,$isipuni,$zipuni,$sipuni,$spuni,$amathebulaspuni,$thebulaspuni
+teaspoon|one=ithisipuni;amathisipuni||$amathisipuni,$ithisipuni,$mathisipuni,$thisipuni,izipuni zetiye
+oil-barrel|one=umphongolo;imiphongolo||$imiphongolo,$umphongolo,$miphongolo,$mphongolo
+acre|one=i-eka;ama-eka||$ama-eka,$i-eka,$ma-eka,$eka,$acre
+hectare|one=ihektha;amahektha||$amahektha,$ihektha,$mahektha,$hektha,$hectare
+square-decameter|one=i-are;ama-are||
+kilometer|one=ikhilomitha;amakhilomitha|km|$amakhilomitha,$ikhilomitha,$makhilomitha,$khilomitha,$kilomitha,$amakilomitha,$makilomitha
+centimeter|one=isentimitha;amasentimitha|cm|$amasentimitha,$isentimitha,$masentimitha,$sentimitha
+millimeter|one=imilimitha;amamilimitha|mm|$amamilimitha,$imilimitha,$mamilimitha,$milimitha
+kilogram|one=ikhilogremu;amakhilogremu|kg|$amakhilogremu,$ikhilogremu,$makhilogremu,$khilogremu,$amakhilogramu,$makhilogramu,$khilogramu,$amakhilo,$makhilo,$ikhilo,$khilo,$kilo
+milligram|one=imiligremu;amamiligremu|mg|$amamiligremu,$imiligremu,$mamiligremu,$miligremu,$amamiligramu,$mamiligramu
+milliliter|one=imililitha;amamililitha|mL|$amamililitha,$imililitha,$mamililitha,$mililitha
+second|one=isekhondi;amasekhondi||$amasekhondi,$isekhondi,$masekhondi,$sekhondi
+minute|one=umzuzu;imizuzu||$imizuzu,$umzuzu,$mizuzu,$mzuzu,$iminithi,$amaminithi,$maminithi,$minithi,$emizuzu,$emizuzwini
+hour|one=ihora;amahora||$amahora,$ihora,$mahora,$hora,$emahora,$emahoreni
+day|one=usuku;izinsuku||$izinsuku,$usuku,$zinsuku,$suku,$nsuku,$ezinsuku,$olusuku,$ezinsukwini
+week|one=iviki;amaviki||$amaviki,$iviki,$maviki,$viki,$amasonto,$masonto,$emaviki
+fortnight|fortnight|fw|
+month|one=inyanga;izinyanga||$izinyanga,$inyanga,$zinyanga,$nyanga,$ezinyanga
+year|one=unyaka;iminyaka||$iminyaka,$unyaka,$minyaka,$nyaka,$eminyaka,$eminyakeni
+decade|amashumi eminyaka||
+century|amakhulu eminyaka||
+celsius|amadigri Celsius||$amadigri,$idigri,digri,madigri,Celsius,Selsiyasi,degrees Celsius,madigri Celsius
+fahrenheit|amadigri Fahrenheit||$amadigri,$idigri,digri,madigri,Fahrenheit,Farenheyithi,degrees Fahrenheit,madigri Fahrenheit
+kelvin|kelvin||
+degree|amadigri e-engela|°|$amadigri,$idigri,digri
+arcminute|arcminute|′|
+arcsecond|arcsecond|″|
+gradian|gradian|gon|
+radian|radian||radians
+revolution|ukuzungeza|rev|
+turn|izijikelezo||
+beat|ukushaya||
+knot|amafindo|kn|
+light-speed|ijubane lokukhanya|c|
+standard-gravity|amandla adonsela phansi|G|G
+farad|farad||
+kilowatt|kilowatt|kW|kilowatts
+megawatt|megawatt|MW|megawatts
+gigawatt|gigawatt|GW|gigawatts
+milliwatt|milliwatt|mW|
+kilojoule|kilojoule|kJ|
+kilohertz|kilohertz|kHz|
+megahertz|megahertz|MHz|
+gigahertz|gigahertz|GHz|
+kilopascal|kilopascal|kPa|
+milliampere|milliamp|mA|
+millisecond|millisecond|ms|
+millivolt|millivolt|mV|
+kilobyte|kilobyte|kB|
+megabyte|megabyte|MB|MB
+gigabyte|gigabyte|GB|GB
+terabyte|terabyte|TB|TB
+newton|newton||
+joule|joule||joules
+calorie|amakhalori||khalori,makhalori
+kilocalorie|amakhilokhalori||
+watt|watt||watts
+watt-hour|watt-hour|Wh|+watt-hour,+watt hour
+kilowatt-hour|kilowatt-hour|kWh|kWh,amayunithi,mayunithi,iyunithi,yunithi
+ampere-hour|amp-hour|Ah|
+ampere|amp||amps
+volt|volt||volts
+pascal|pascal||
+bar|bar||
+hertz|hertz||
+lumen|lumen||
+lux|lux||
+byte|byte||bytes
+bit|bit||bits
+metric-horsepower|amandla ehhashi e-metric|PS|
+horsepower|amandla ehhashi|hp|hp
+decibel|decibel|dB|
+person|one=umuntu;abantu||
+user|one=umsebenzisi;abasebenzisi||
+piece|one=ucezu;izingcezu||pcs
+item|one=into;izinto||
+token|amathokheni||
+US-cent|amasenti aseMelika|¢|
+EUR-cent|amasenti e-euro||
+penny|amapeni||
+kopeck|amakopeki||
+millennium|izinkulungwane zeminyaka||
+angstrom|angstrom|Å|
+league|league||
+cubit|izingalo||
+hand|hand||
+torr|torr|Torr|
+curie|curie|Ci|
+roentgen|roentgen|R|
+diopter|diopter|dpt|
+ton-of-tnt|amathani e-TNT|t TNT|
+ton-of-oil|amathani kawoyela|toe|
++hour|hr,hrs
++mile|mile,miles
++foot|feet,foot
++inch|inch,inches
++kilogram|kilos,kilograms
++second|seconds
++minute|minutes
++hour|hour,hours
++day|day,days
++week|week,weeks
++month|month,months
++year|year,years
++pound|pound,pounds
++liter|litre,litres,liters
++meter|metre,metres,meters
++kilometer|kilometre,kilometres,kilometers
++gallon|gallon,gallons
+>meter^2|$amamitha skwele,$amamitha-skwele,$amamitha ayisikwele
+>kilometer/hour|amakhilomitha ngehora,makhilomitha ngehora,kph,kmh,km ngehora
+>mile/hour|mph,amamayela ngehora,mamayela ngehora
+>mile/gallon|mpg
+>1000 ZAR|$amarandi ayizinkulungwane
+>1000000 ZAR|$amarandi ayizigidi
+=USD|$|$amadola,$idola,$madola,$dola,amadola aseMelika,madola aseMelika,dollar
+=EUR||$ama-euro,i-euro,ma-euro,euro,ama-yuro,yuro,$amayuro,mayuro
+=JPY||ama-yen,yen
+=GBP||$amaphawundi,$maphawundi,iphawundi,phawundi,amaphawundi aseNgilandi,maphawundi aseNgilandi
+=CNY||ama-yuan,yuan
+=CHF||ama-franc aseSwitzerland,franc
+=INR||ama-rupee,rupee
+=ZAR|<R|$amarandi,$irandi,$marandi,randi,rand,rands
+=RUB||ama-ruble,ruble
+=MZN||amameticali,meticali,metical
+=BWP||ama-pula,amapula,mapula,pula
+=LSL||amaloti,maloti,loti
+=SZL||amalangeni,malangeni,lilangeni
+=BTC||i-bitcoin,bitcoin,ama-bitcoin
++USD|dollars
++GBP|pounds,pound
++EUR|euros,euro
++gram|grams
++ZAR-cent|c,cents,cent
+*USD|dollars,dollar

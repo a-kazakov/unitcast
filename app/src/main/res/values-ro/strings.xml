@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ro</string>
+
+    <string name="query">Expresie</string>
+    <string name="query_hint">Convertiți sau calculați</string>
+    <string name="clear">Ștergeți</string>
+    <string name="copy">Copiați</string>
+    <string name="copied">S-a copiat</string>
+    <string name="history">Istoric</string>
+    <string name="no_history">Aici vor apărea expresiile dvs.</string>
+    <string name="back">Înapoi</string>
+    <string name="clear_history">Ștergeți</string>
+    <string name="history_cleared">Istoricul a fost șters</string>
+    <string name="undo">Anulați</string>
+    <string name="use_again">Folosiți din nou</string>
+    <string name="rates_of">Cursuri din\n%1$s</string>
+    <string name="unix_time">Timp Unix</string>
+
+    <string name="how_it_works">Scrieți o conversie sau un calcul în cuvinte simple.</string>
+    <string name="try_this">De exemplu:</string>
+    <string-array name="examples">
+        <item>100 de euro în lei</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>20% reducere la 80</item>
+        <item>(20 de euro + 10 dolari) / 3</item>
+        <item>180 °C în °F</item>
+        <item>sin(30 de grade)</item>
+        <item>15:00 ora Tokyo</item>
+        <item>pi * (5 cm)^2</item>
+        <item>35 lei/h * 90 min</item>
+        <item>câți km sunt 5 mile</item>
+    </string-array>
+
+    <string name="unfinished">Expresia nu este completă</string>
+    <string name="unknown_word">Cuvânt necunoscut</string>
+    <string name="invalid_number">Nu este un număr sau o dată validă</string>
+    <string name="missing_operator">Aici lipsește un operator</string>
+    <string name="syntax">Acest element nu se potrivește aici</string>
+    <string name="incompatible_units">Aceste unități nu sunt compatibile</string>
+    <string name="too_complex">Expresia este prea lungă</string>
+    <string name="undefined">Nedefinit</string>
+    <string name="out_of_domain">Nu există un rezultat pentru această valoare</string>
+    <string name="too_large">Numărul este prea mare</string>
+    <string name="missing_rate">Nu există curs de schimb pentru această monedă</string>
+
+    <string name="settings">Setări</string>
+    <string name="languages">Limbi</string>
+    <string name="languages_explained">Expresiile sunt înțelese în aceste limbi. Ordinea lor contează doar dacă nici expresia, nici istoricul nu arată ce înseamnă un cuvânt.</string>
+    <string name="add_language">Adăugați o limbă</string>
+    <string name="search_language">Căutați</string>
+    <string name="no_such_language">Nu există o astfel de limbă</string>
+    <string name="remove_language">Eliminați %1$s</string>
+    <string name="move_up">Mutați în sus</string>
+    <string name="move_down">Mutați în jos</string>
+    <string name="exchange_rates">Cursuri de schimb</string>
+    <string name="update_rates">Actualizați cursurile de schimb</string>
+    <string name="rates_updated">Cursurile de schimb au fost actualizate</string>
+    <string name="rates_unchanged">Cursurile de schimb nu s-au modificat</string>
+    <string name="rates_not_updated">Cursurile de schimb nu au putut fi actualizate</string>
+    <string name="version">Versiune</string>
+
+    <string name="about">Despre aplicație</string>
+    <string name="source_code">Cod sursă</string>
+    <string name="privacy_policy">Politica de confidențialitate</string>
+    <string name="licences">Licențe</string>
+    <string name="data_and_libraries">Date și biblioteci</string>
+    <string name="places">Locuri</string>
+    <string name="names_of_units">Numele unităților și ale datelor</string>
+    <string name="libraries">Biblioteci</string>
+</resources>

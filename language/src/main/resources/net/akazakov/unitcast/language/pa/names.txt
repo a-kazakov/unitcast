@@ -1,0 +1,126 @@
+# Punjabi names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*tonne|ਟਨ
+*pound|ਪੌਂਡ,ਪਾਊਂਡ,ਪੌਂਡਾਂ
+*celsius|ਸੈਲਸੀਅਸ
+light-speed|ਪ੍ਰਕਾਸ਼ ਦੀ ਗਤੀ||ਪ੍ਰਕਾਸ਼ ਗਤੀ
+short-ton|ਅਮਰੀਕੀ ਟਨ||ਟਨ
+long-ton|ਬਰਤਾਨਵੀ ਟਨ||ਟਨ
+pound-foot|ਪੌਂਡ-ਫੁੱਟ|lbf⋅ft|lbf⋅ft
+therm|ਥਰਮ||
+kilowatt-hour|one=ਕਿਲੋਵਾਟ ਘੰਟਾ;ਕਿਲੋਵਾਟ ਘੰਟੇ|kWh|ਕਿ.ਵਾ.ਘੰ.,ਕਿਲੋਵਾਟ-ਘੰਟਾ,ਕਿਲੋਵਾਟ-ਘੰਟੇ
+metric-horsepower|ਮੀਟਰਿਕ ਹਾਰਸਪਾਵਰ|PS|
+horsepower|ਹਾਰਸਪਾਵਰ|hp|ਹਾਰਸ ਪਾਵਰ,ਹੌਰਸਪਾਵਰ,ਐੱਚਪੀ,ਐਚਪੀ
+arcminute|ਚਾਪ-ਮਿੰਟ||&ਮਿੰਟ
+arcsecond|ਚਾਪ-ਸਕਿੰਟ||&ਸਕਿੰਟ
+watt-hour|one=ਵਾਟ-ਘੰਟਾ;ਵਾਟ-ਘੰਟੇ|Wh|+ਵਾਟ-ਘੰਟਾ,+ਵਾਟ-ਘੰਟੇ
+ampere-hour|one=ਐਂਪੀਅਰ-ਘੰਟਾ;ਐਂਪੀਅਰ-ਘੰਟੇ|Ah|+ਐਂਪੀਅਰ-ਘੰਟਾ,+ਐਂਪੀਅਰ-ਘੰਟੇ
+person|one=ਵਿਅਕਤੀ;alone=ਵਿਅਕਤੀ;ਵਿਅਕਤੀ||ਲੋਕ,ਬੰਦਾ,ਬੰਦੇ,ਬੰਦਿਆਂ,ਜਣੇ,ਜਣਾ,ਜਣਿਆਂ,ਆਦਮੀ
+user|ਵਰਤੋਂਕਾਰ||ਯੂਜ਼ਰ
+piece|ਨਗ||ਪੀਸ
+token|ਟੋਕਨ||
+decibel|ਡੈਸੀਬਲ|dB|
+paisa|one=ਪੈਸਾ;ਪੈਸੇ||ਪੈਸਿਆਂ
+US-cent|ਅਮਰੀਕੀ ਸੈਂਟ|¢|ਸੈਂਟ
+EUR-cent|ਯੂਰੋ ਸੈਂਟ||ਸੈਂਟ
+penny|ਪੈਨੀ||ਪੈਂਸ
+kopeck|ਕੋਪੇਕ||
+turn|one=ਗੇੜਾ;ਗੇੜੇ||
+beat|ਧੜਕਣ||
+fortnight|one=ਪੰਦਰਵਾੜਾ;ਪੰਦਰਵਾੜੇ||
+millennium|ਹਜ਼ਾਰ-ਸਾਲਾ||
+angstrom|ਐਂਗਸਟ੍ਰੌਮ|Å|
+league|ਲੀਗ||
+cubit|ਹੱਥ||
+hand|ਮੁੱਠੀ||
+span|ਗਿੱਠ||
+torr|ਟੌਰ|Torr|
+rankine|ਡਿਗਰੀ ਰੈਂਕਿਨ||
+gradian|ਗ੍ਰੇਡੀਅਨ|gon|
+curie|ਕਿਊਰੀ|Ci|
+roentgen|ਰੌਂਟਜਨ|R|
+erg|ਅਰਗ|erg|
+dyne|ਡਾਈਨ|dyn|
+ton-of-tnt|ਟਨ ਟੀਐਨਟੀ|t TNT|
+ton-of-oil|ਟਨ ਤੇਲ ਬਰਾਬਰ|toe|
+diopter|ਡਾਇਓਪਟਰ|dpt|
+tola|one=ਤੋਲਾ;ਤੋਲੇ||ਤੋਲਿਆਂ
+milligram|ਮਿਲੀਗ੍ਰਾਮ|mg|ਮਿਗ੍ਰਾ,ਮਿ.ਗ੍ਰਾ.
++meter|ਮੀ
++kilometer|ਕਿਮੀ,ਕਿ.ਮੀ.,ਕਿ.ਮੀ,ਕਿਲੋਮੀਟਰ,ਕਿਲੋ ਮੀਟਰ,ਕਿੱਲੋਮੀਟਰ
++centimeter|ਸੈਮੀ,ਸੈ.ਮੀ.,ਸੈ.ਮੀ,ਸੈਂਮੀ,ਸੈਂਟੀਮੀਟਰ,ਸੈਂਟੀ ਮੀਟਰ,ਸੈਂਟੀ,ਸੇਮੀ,ਸੈਂਟੀਮੀਟਰਾਂ
++millimeter|ਮਿਮੀ,ਮਿ.ਮੀ.,ਮਿ.ਮੀ
++mile|ਮੀਲ,ਮੀਲਾਂ
++foot|ਫੁੱਟ,ਫੁਟ,ਫ਼ੁੱਟ,ਫੁੱਟਾਂ,ਫੀਟ,ਫ਼ੀਟ
++inch|ਇੰਚ,ਇੰਚਾਂ
++yard|ਗਜ,ਗਜ਼
++gram|+ਗਰਾਮ,ਗ੍ਰਾਮਾਂ
++kilogram|ਕਿਲੋ,ਕਿੱਲੋ,ਕਿਲੋਗ੍ਰਾਮ,ਕਿਲੋਗਰਾਮ,ਕਿਗ੍ਰਾ,ਕਿ.ਗ੍ਰਾ.,ਕਿ.ਗ੍ਰਾ
++ounce|ਔਂਸ,ਆਉਂਸ
++tonne|ਟਨ,ਟਨਾਂ,ਮੀਟ੍ਰਿਕ ਟਨ
++liter|+ਲੀਟਰ,+ਲਿਟਰ,ਲੀਟਰਾਂ,ਲਿਟਰਾਂ,ਲੀ
++milliliter|ਮਿਲੀ,ਮਿਲੀਲੀਟਰ,ਮਿ.ਲੀ.,ਮਿ.ਲੀ,ਐੱਮਐੱਲ,ਐਮਐਲ
++gallon|ਗੈਲਨ,ਗੈਲਨਾਂ
++cup|ਕੱਪ,ਕੱਪਾਂ
++tablespoon|ਵੱਡਾ ਚਮਚਾ,ਵੱਡੇ ਚਮਚੇ
++teaspoon|ਚਮਚਾ,ਚਮਚੇ,ਛੋਟਾ ਚਮਚਾ,ਛੋਟੇ ਚਮਚੇ,ਚਮਚ
++second|ਸਕਿੰਟ,ਸੈਕਿੰਡ,ਸਕਿੰਡ,ਸੈਕੰਡ
++minute|ਮਿੰਟ,ਮਿਨਟ
++hour|ਘੰਟਾ,ਘੰਟੇ,ਘੰਟਿਆਂ
++day|ਦਿਨ,ਦਿਨਾਂ,ਦਿਹਾੜੇ
++week|ਹਫ਼ਤਾ,ਹਫ਼ਤੇ,ਹਫ਼ਤਿਆਂ,ਹਫਤਾ,ਹਫਤੇ,ਹਫਤਿਆਂ
++month|ਮਹੀਨਾ,ਮਹੀਨੇ,ਮਹੀਨਿਆਂ,ਮਾਹ
++year|ਸਾਲ,ਸਾਲਾਂ,ਵਰ੍ਹਾ,ਵਰ੍ਹੇ,ਵਰ੍ਹਿਆਂ
++degree|ਡਿਗਰੀ
++celsius|ਸੈਲਸੀਅਸ,ਸੈਲਸਿਅਸ,ਡਿਗਰੀ ਸੈਲਸਿਅਸ,ਸੈਂਟੀਗ੍ਰੇਡ,ਡਿਗਰੀ ਸੈਂਟੀਗ੍ਰੇਡ,ਡਿਗਰੀ
++fahrenheit|ਫਾਰਨਹੀਟ,ਡਿਗਰੀ ਫਾਰਨਹੀਟ,ਫ਼ਾਰਨਹੀਟ,ਡਿਗਰੀ ਫ਼ਾਰਨਹੀਟ,ਫਾਰੇਨਹਾਈਟ,ਫ਼ਾਰਨਹਾਈਟ,ਫਾਰਨਹਾਈਟ,ਡਿਗਰੀ ਫਾਰਨਹਾਈਟ,ਡਿਗਰੀ
++acre|ਏਕੜ,ਏਕੜਾਂ,ਕਿੱਲਾ,ਕਿੱਲੇ
++hectare|ਹੈਕਟੇਅਰ,ਹੈਕਟਰ
++calorie|ਕੈਲੋਰੀ,ਕੈਲੋਰੀਆਂ
++watt|+ਵਾਟ,+ਵਾਟਸ
++kilobyte|ਕੇਬੀ
++megabyte|ਐੱਮਬੀ,ਐਮਬੀ
++gigabyte|ਜੀਬੀ
++terabyte|ਟੀਬੀ
+kanal|one=ਕਨਾਲ;ਕਨਾਲਾਂ||
+marla|one=ਮਰਲਾ;ਮਰਲੇ||ਮਰਲਿਆਂ
+quintal|ਕੁਇੰਟਲ||
+>kilometer/hour|ਕਿਮੀ/ਘੰਟਾ,ਕਿਮੀ ਪ੍ਰਤੀ ਘੰਟਾ,ਕਿਲੋਮੀਟਰ ਪ੍ਰਤੀ ਘੰਟਾ,ਕਿਲੋਮੀਟਰ/ਘੰਟਾ
+>foot^2|ਵਰਗ ਫੁੱਟ,ਵਰਗ ਫੁਟ,ਸਕੁਏਅਰ ਫੁੱਟ
+>meter^2|ਵਰਗ ਮੀਟਰ
+=USD||ਡਾਲਰ,ਡਾਲਰਾਂ,ਅਮਰੀਕੀ ਡਾਲਰ,ਅਮਰੀਕਨ ਡਾਲਰ,ਯੂਐਸ ਡਾਲਰ
+=EUR||ਯੂਰੋ
+=GBP||ਪੌਂਡ,ਪਾਊਂਡ,ਪੌਂਡਾਂ,ਬ੍ਰਿਟਿਸ਼ ਪੌਂਡ,ਬਰਤਾਨਵੀ ਪੌਂਡ
+=AUD||ਆਸਟ੍ਰੇਲੀਅਨ ਡਾਲਰ,ਆਸਟਰੇਲੀਅਨ ਡਾਲਰ
+=CAD||ਕੈਨੇਡੀਅਨ ਡਾਲਰ,ਕਨੇਡੀਅਨ ਡਾਲਰ,ਕੈਨੇਡਾ ਡਾਲਰ,ਕੈਨੇਡਾ ਦੇ ਡਾਲਰ
+=INR|ਰੁ,ਰੁ.|ਰੁਪਏ,ਰੁਪਇਆ,ਰੁਪਿਆ,ਰੁਪੱਈਆ,ਰੁਪਈਆ,ਰੁਪਿਆਂ,ਰੁਪਈਏ,ਰੁਪਏਆਂ,ਭਾਰਤੀ ਰੁਪਏ,ਰੁਪਯੇ
+=AED||ਦਿਰਹਮ,ਦਿਰਹਾਮ,ਦਰਾਮ
+=PKR||ਪਾਕਿਸਤਾਨੀ ਰੁਪਏ,ਪਾਕਿਸਤਾਨੀ ਰੁਪਿਆ
+=BTC||ਬਿਟਕੋਇਨ,ਬਿਟਕੌਇਨ
+=XAU||ਸੋਨਾ,ਸੋਨੇ
+# The international symbols that people type among the words of the language.
++kilometer|km
++meter|!m
++centimeter|cm
++millimeter|mm
++kilogram|kg
++gram|!g
++milligram|mg
++liter|!l,!L
++milliliter|ml
++foot|ft
++inch|in
++mile|mi
++yard|yd
++pound|lb,lbs
++hour|!h,hr
++minute|min
+*celsius|!c
++celsius|°C,!C
++fahrenheit|°F,!F
++watt|!W
+>kilometer/hour|km/h,kmh,kmph
+>mile/hour|mph
+>250 gram|ਪਾਅ,ਪਾਈਆ
+>37.3242 kilogram|ਮਣ
+>0.933105 kilogram|ਸੇਰ

@@ -3,6 +3,7 @@ silent: aanstaande, komende, aankomende, korting, hoeveel is, hoeveel zijn, hoev
 # --- words of rules
 per: per, de, het, een, elke, elk, iedere, ieder, 't
 per-after: -
+how-many: hoeveel, hoeveel zijn
 for: voor, gedurende, over
 for-after: -
 over: over, onder, door
@@ -24,6 +25,7 @@ article: een, 'n
 each: elk, elke, ieder, iedere
 percent: procent, pct
 percent-before: -
+percent-of: -
 of-reversed: -
 more-than: meer dan
 less-than: minder dan
@@ -31,6 +33,7 @@ modulo: modulo
 after: na
 before: voor
 from: van, vanaf, sinds
+from-after: -
 ago: geleden
 ago-before: -
 ahead-before: over
@@ -38,6 +41,7 @@ ahead-after: later, verder
 between: tussen
 and: en
 until: tot, tot en met, t/m, tot aan
+until-after: -
 base: basis, grondtal
 radix 16: hexadecimaal, hexadecimale
 radix 2: binair, binaire
@@ -75,6 +79,7 @@ this: deze, dit
 next: volgende
 last: vorige, afgelopen, laatste
 place-ending: -
+place Washington D.C.: Washington
 place Amsterdam: Nederlandse
 place Brussels: Belgische
 # --- arithmetic

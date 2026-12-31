@@ -1,0 +1,282 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Laayoune|Laayoune|El Aaiún
+N'Djamena|N’Djamena
+San Miguel de Tucumán|San Miguel de Tucuman|Tucumán
+Córdoba, Argentina|Córdoba|Cordoba
+Saint Barthelemy|St. Barthélemy
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+St. John's, Canada|St. John’s
+Bogota|Bogotá|Kolombia
+Curacao|Curaçao
+Saint Lucia|St. Lucia
+Mexico City|Jiji la Mexico|Mexico|Meksiko
+Ho Chi Minh City|Ho Chi Minh City|Ho Chi Minh
+Saint Helena|St. Helena
+Chisinau|Chișinău
+Reunion|Réunion
+Galapagos|Galápagos
+Noumea|Nouméa
+Dubai|Dubai|Falme za Kiarabu
+Buenos Aires|Buenos Aires|Ajentina
+American Samoa|Samoa ya Marekani
+Aland Islands|Visiwa vya Aland
+Azerbaijan|Azerbaijani
+Barbados|Babadosi
+Dhaka|Dhaka|Bangladeshi
+Brussels|Brussels|Ubelgiji
+Burkina Faso|Bukinafaso
+Bahrain|Bahareni
+Benin|Benini
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Uholanzi ya Karibiani
+Brasilia|Brasilia|Brazili
+Bahamas|Bahama
+Belarus|Belarusi
+Ottawa|Ottawa|Kanada
+Central African Republic|Jamhuri ya Afrika ya Kati
+Zurich|Zurich|Uswisi
+Ivory Coast|Ivory Coast|Cote d’Ivoire
+Cook Islands|Visiwa vya Cook
+Cameroon|Kameruni
+Beijing|Beijing|Uchina
+Costa Rica|Kostarika
+Cuba|Kuba
+Christmas Island|Kisiwa cha Krismasi
+Cyprus|Saiprasi
+Prague|Prague|Chechia
+Berlin|Berlin|Ujerumani
+Djibouti|Jibuti
+Copenhagen|Kopenhagen|Denmaki
+Dominica|Dominika
+Dominican Republic|Jamhuri ya Dominika
+Algeria|Aljeria
+Quito|Quito|Ekwado
+Cairo|Kairo|Misri
+Western Sahara|Sahara Magharibi
+Madrid|Madrid|Uhispania
+Helsinki|Helsinki|Ufini
+Falkland Islands|Visiwa vya Falkland
+Palikir|Palikir|Mikronesia
+Faroe Islands|Visiwa vya Faroe
+Paris|Paris|Ufaransa
+Gabon|Goboni
+London|London|Ufalme wa Muungano
+Tbilisi, Georgia|Tbilisi, Georgia|Jojia
+French Guiana|Guiana ya Ufaransa
+Guinea|Gine
+Equatorial Guinea|Guinea ya Ikweta
+Athens|Athens|Ugiriki
+Guinea-Bissau|Ginebisau
+Budapest|Budapest|Hungaria
+Canary Islands|Visiwa vya Kanari
+Dublin|Dublin|Ayalandi
+Jerusalem|Yerusalemu|Israeli
+Isle of Man|Kisiwa cha Man
+Iraq|Iraki
+Iceland|Aisilandi
+Rome|Mji wa Roma|Italia
+Jamaica|Jamaika
+Tokyo|Tokyo|Japani
+Kyrgyzstan|Kirigizistani
+Cambodia|Kambodia
+Comoros|Komoro
+North Korea|Korea Kaskazini
+Seoul|Seoul|Korea Kusini
+Cayman Islands|Visiwa vya Cayman
+Kazakhstan|Kazakistani
+Lesotho|Lesoto
+Luxembourg|Lasembagi
+Morocco|Moroko
+Monaco|Monako
+Madagascar|Madagaska
+Marshall Islands|Visiwa vya Marshall
+North Macedonia|Masedonia ya Kaskazini
+Nay Pyi Taw|Nay Pyi Taw|Myanmar (Burma)
+Macao|Makau
+Northern Mariana Islands|Visiwa vya Mariana vya Kaskazini
+Mauritania|Moritania
+Mauritius|Morisi
+Maldives|Maldivi
+Kuala Lumpur|Kuala Lumpur|Malesia
+Mozambique|Msumbiji
+Norfolk Island|Kisiwa cha Norfolk
+Nicaragua|Nikaragwa
+Amsterdam|Amsterdam|Uholanzi
+Wellington|Wellington|Nyuzilandi
+Oman|Omani
+French Polynesia|Polynesia ya Ufaransa
+Manila|Manila|Ufilipino
+Karachi|Karachi|Pakistani
+Warsaw|Warsaw|Polandi
+Pitcairn|Pitcairn|Visiwa vya Pitcairn
+Palestinian Territory|Palestinian Territory|Maeneo ya Palestina|Palestina
+Lisbon|Lisbon|Ureno
+Paraguay|Paragwai
+Qatar|Katari
+Moscow|Moscow|Urusi
+Riyadh|Riyadh|Saudia
+Solomon Islands|Visiwa vya Solomon
+Seychelles|Ushelisheli
+Sudan|Sudani
+Stockholm|Stockholm|Uswidi
+Sierra Leone|Siera Leoni
+Senegal|Senegali
+South Sudan|Sudan Kusini
+Syria|Siria
+Chad|Chadi
+Bangkok|Bangkok|Tailandi
+Tajikistan|Tajikistani
+Turkey|Turkey|Uturuki
+Washington D.C.|Washington D.C.|Marekani
+Uruguay|Urugwai
+Tashkent|Tashkent|Uzibekistani
+Vatican City|Mji wa Vatican
+Ho Chi Minh|Ho Chi Minh|Vietnamu
+Yemen|Yemeni
+Johannesburg|Johannesburg|Afrika Kusini
+Alexandria|Aleksandria
+Chittagong|Chattogram
+Kaohsiung City|Kaohsiung
+Ouagadougou|Wagadugu
+Medellín|Medellin
+Davao City|Davao
+Sharjah city|Sharjah
+Mecca|Makka
+Damascus|Dameski
+Goiânia|Goiania
+Huế|Hue
+Madinah|Madinah|Madina
+Yaoundé|Yaunde
+Nizhny Novgorod|Nizhniy Novgorod
+Mérida, Mexico|Merida
+Rostov-on-Don|Rostov-na-Donu
+Aden|Adeni
+São Luís|Sao Luis
+Thanh Hóa|Thanh Hoa
+João Pessoa|Joao Pessoa
+Culiacán|Culiacan
+Muscat|Muskat
+Cúcuta|Cucuta
+Sarajevo|Sarayevo
+Maturín|Maturin
+Gothenburg|Gothenburg|Göteborg
+Oujda|Ujda
+Raqqa|Ar Raqqah
+Québec|Jiji la Quebec
+Hanover|Hannover
+Macapá|Makapa
+Florianópolis|Florianopolis
+Homyel|Gomel
+Morogoro|Mkoa wa Morogoro
+Bissau, Guinea-Bissau|Bisau
+Al-Hasakah|Al Hasakah
+Ciudad Bolívar, Venezuela|Ciudad Bolivar
+Cumaná|Cumana
+Kahramanmaraş|Kahramanmaras
+Iași|Iasi
+Uşak|Usak
+Gedaref|Al Qadarif
+Hrodna|Grodno
+Qyzylorda|Kyzylorda
+Tarsus|Tarso
+Annaba|Hippo
+Constanţa|Konstanta
+Vitória|Vitoria
+Oryol|Orel
+Bahía Blanca|Bahia Blanca
+San Cristóbal, Venezuela|San Cristobal
+Valparaíso, Chile|Valparaiso
+Ljubljana|Lyublyana
+Dessie|Dese
+Porto-Novo|Porto Novo
+Sétif|Setif
+Timişoara|Timisoara
+Kigoma|Kigoma-Ujiji
+Neuquén|Neuquen
+Košice|Kosice
+Concepción, Chile|Concepcion
+Târgu Mureş|Targu Mures
+Bandundu Province|Mkoa wa Bandundu
+Daşoguz|Dasoguz
+Nicosia|Nikosia
+Rzeszów|Rzeszow
+Huánuco|Huanuco
+Durrës|Durres
+Bago City|Bago
+Petropavlovsk-Kamchatskiy|Petropavlovsk-Kamchatsky
+Ploieşti|Ploiesti
+Tlemcen|Wilaya ya Tlemcen
+Klaipėda|Klaipeda
+Béchar|Bechar
+Sidon|Sidoni
+Río Cuarto|Rio Cuarto
+Kırşehir|Kirsehir
+Navoiy|Navoi
+Ghardaïa|Jimbo ya Ghardaïa
+Piteşti|Pitesti
+Potosí|Potosi
+Copiapó|Copiapo
+Ağrı|Agri
+Manas|Jalal-Abad
+Zielona Góra|Zielona Gora
+Setúbal|Setubal
+Vlorë|Vlore
+Gorzów Wielkopolski|Gorzow Wielkopolski
+Gabès|Gabes
+Buzău|Buzau
+Iğdır|Igdir
+Asmera|Asmara
+Rio Gallegos|Río Gallegos
+Eirunepe|Eirunepé
+Noronha|Fernando de Noronha
+Coral Harbour|Atikokan
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+St Kitts|St. Kitts
+Miquelon|Saint-Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|St. Vincent
+St Thomas|St. Thomas
+Hovd|Khovd
+Katmandu|Kathmandu
+Canary|Canarias
+Faeroe|Faroe
+South Georgia|Georgia Kusini
+Busingen|Büsingen
+Comoro|Comores
+Mahe|Mahé
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Canton
+Wallis|Wallis & Futuna
+Ascension Island|Kisiwa cha Ascension
+Antigua & Barbuda|Antigua na Barbuda
+Antarctica|Antaktiki
+Bosnia & Herzegovina|Bosnia na Hezegovina
+Bouvet Island|Kisiwa cha Bouvet
+Cocos|Visiwa vya Cocos (Keeling)
+Congo - Kinshasa|Kongo - Kinshasa
+Congo - Brazzaville|Kongo - Brazzaville
+Clipperton Island|Kisiwa cha Clipperton
+Ceuta & Melilla|Ceuta na Melilla
+European Union|Umoja wa Ulaya
+Eurozone|Jumuiya ya Ulaya
+South Georgia & South Sandwich Islands|Visiwa vya Georgia Kusini na Sandwich Kusini
+Heard Island & McDonald Islands|Kisiwa cha Heard na Visiwa vya McDonald
+British Indian Ocean Territory|Eneo la Uingereza katika Bahari Hindi
+St. Kitts & Nevis|St. Kitts na Nevis
+Macao SAR China|Makau SAR China
+St. Pierre & Miquelon|Santapierre na Miquelon
+Outlying Oceania|Oceania ya Nje
+Svalbard & Jan Mayen|Svalbard na Jan Mayen
+São Tomé & Príncipe|Sao Tome na Principe
+Turks & Caicos Islands|Visiwa vya Turks na Caicos
+French Southern and Antarctic Lands|Himaya za Kusini za Kifaranza
+Trinidad & Tobago|Trinidad na Tobago
+U.S. Outlying Islands|Visiwa Vidogo vya Nje vya Marekani
+United Nations|Umoja wa Mataifa
+St. Vincent & Grenadines|St. Vincent na Grenadines
+Wallis & Futuna|Wallis na Futuna
+Pseudo-Accents|Lafudhi Bandia
+Pseudo-Bidi|Lafudhi Bidi
+Unknown Region|Eneo lisilojulikana

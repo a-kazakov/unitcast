@@ -127,7 +127,11 @@ public class UnitCatalog(
         /** Whether the case of the letters has a meaning. */
         val isSymbol: Boolean = spelling.caseSensitive
 
-        /** One letter and a sign could be the beginning of something else, such as a unit and a slash. */
-        val mayChangeCase: Boolean = !isSymbol || key.length == 1 || key.count(Char::isLetter) > 1
+        /**
+         * One letter and a sign could be the beginning of something else, such as a unit and a slash, and two symbols
+         * could be two units.
+         */
+        val mayChangeCase: Boolean =
+            !isSymbol || key.length == 1 || (' ' !in key && key.count(Char::isLetter) > 1)
     }
 }

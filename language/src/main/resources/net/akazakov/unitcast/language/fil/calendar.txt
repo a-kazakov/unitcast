@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: PH . , month 12
+latin: yes
+plural one: v = 0 and i = 1,2,3 or v = 0 and i % 10 != 4,6,9 or v != 0 and f % 10 != 4,6,9
+month 1: Enero, Ene
+month 2: Pebrero, Peb
+month 3: Marso, Mar
+month 4: Abril, Abr
+month 5: Mayo, May
+month 6: Hunyo, Hun
+month 7: Hulyo, Hul
+month 8: Agosto, Ago
+month 9: Setyembre, Set
+month 10: Oktubre, Okt
+month 11: Nobyembre, Nob
+month 12: Disyembre, Dis
+weekday 1: Lunes, Lun
+last-weekday 1: nakaraang Lunes
+this-weekday 1: ngayong Lunes
+next-weekday 1: susunod na Lunes
+weekday 2: Martes, Mar
+last-weekday 2: nakaraang Martes
+this-weekday 2: ngayong Martes
+next-weekday 2: susunod na Martes
+weekday 3: Miyerkules, Miy
+last-weekday 3: nakaraang Miyerkules
+this-weekday 3: ngayong Miyerkules
+next-weekday 3: susunod na Miyerkules
+weekday 4: Huwebes, Huw
+last-weekday 4: nakaraang Huwebes
+this-weekday 4: ngayong Huwebes
+next-weekday 4: susunod na Huwebes
+weekday 5: Biyernes, Biy
+last-weekday 5: nakaraang Biyernes
+this-weekday 5: ngayong Biyernes
+next-weekday 5: susunod na Biyernes
+weekday 6: Sabado, Sab
+last-weekday 6: nakaraang Sabado
+this-weekday 6: ngayong Sabado
+next-weekday 6: susunod na Sabado
+weekday 7: Linggo, Lin
+last-weekday 7: nakaraang linggo
+this-weekday 7: sa Linggo
+next-weekday 7: susunod na Linggo
+from-today 0: ngayong araw
+from-today 1: bukas
+from-today 2: Samakalawa
+from-today -1: kahapon
+from-today -2: Araw bago ang kahapon
+before-noon: AM
+after-noon: PM
+date: {month} {day}, {year}
+time: {time} {half}
+ahead year: sa {0} taon
+ahead day: sa {0} araw
+ahead hour: sa {0} oras
+ahead minute: sa {0} minuto
+ahead second: sa {0} segundo
+passed year: {0} taon ang nakalipas
+passed day: {0} araw ang nakalipas
+passed hour: {0} oras ang nakalipas
+passed minute: {0} minuto ang nakalipas
+passed second: {0} segundo ang nakalipas
+number 0: walâ
+number 1: isá
+number 2: dalawá
+number 3: tatló
+number 4: ápat
+number 5: limá
+number 6: anim
+number 7: pitó
+number 8: waló
+number 9: siyám
+number 10: sampû
+number 11: labíng-isá
+number 12: labíng-dalawá
+number 13: labíng-tatló
+number 14: labíng-ápat
+number 15: labíng-limá
+number 16: labíng-anim
+number 17: labíng-pitó
+number 18: labíng-waló
+number 19: labíng-siyám
+number 20: dalawáng pû
+number 21: dalawáng pû’t isá
+number 22: dalawáng pû’t dalawá
+number 23: dalawáng pû’t tatló
+number 24: dalawáng pû’t ápat
+number 25: dalawáng pû’t limá
+number 26: dalawáng pû’t anim
+number 27: dalawáng pû’t pitó
+number 28: dalawáng pû’t waló
+number 29: dalawáng pû’t siyám
+number 30: tatlóng pû
+number 31: tatlóng pû’t isá
+number 32: tatlóng pû’t dalawá
+number 33: tatlóng pû’t tatló
+number 34: tatlóng pû’t ápat
+number 35: tatlóng pû’t limá
+number 36: tatlóng pû’t anim
+number 37: tatlóng pû’t pitó
+number 38: tatlóng pû’t waló
+number 39: tatlóng pû’t siyám
+number 40: ápat na pû
+number 41: ápat na pû’t isá
+number 42: ápat na pû’t dalawá
+number 43: ápat na pû’t tatló
+number 44: ápat na pû’t ápat
+number 45: ápat na pû’t limá
+number 46: ápat na pû’t anim
+number 47: ápat na pû’t pitó
+number 48: ápat na pû’t waló
+number 49: ápat na pû’t siyám
+number 50: limáng pû
+number 51: limáng pû’t isá
+number 52: limáng pû’t dalawá
+number 53: limáng pû’t tatló
+number 54: limáng pû’t ápat
+number 55: limáng pû’t limá
+number 56: limáng pû’t anim
+number 57: limáng pû’t pitó
+number 58: limáng pû’t waló
+number 59: limáng pû’t siyám
+number 60: anim na pû
+number 61: anim na pû’t isá
+number 62: anim na pû’t dalawá
+number 63: anim na pû’t tatló
+number 64: anim na pû’t ápat
+number 65: anim na pû’t limá
+number 66: anim na pû’t anim
+number 67: anim na pû’t pitó
+number 68: anim na pû’t waló
+number 69: anim na pû’t siyám
+number 70: pitóng pû
+number 71: pitóng pû’t isá
+number 72: pitóng pû’t dalawá
+number 73: pitóng pû’t tatló
+number 74: pitóng pû’t ápat
+number 75: pitóng pû’t limá
+number 76: pitóng pû’t anim
+number 77: pitóng pû’t pitó
+number 78: pitóng pû’t waló
+number 79: pitóng pû’t siyám
+number 80: walóng pû
+number 81: walóng pû’t isá
+number 82: walóng pû’t dalawá
+number 83: walóng pû’t tatló
+number 84: walóng pû’t ápat
+number 85: walóng pû’t limá
+number 86: walóng pû’t anim
+number 87: walóng pû’t pitó
+number 88: walóng pû’t waló
+number 89: walóng pû’t siyám
+number 90: siyám na pû
+number 91: siyám na pû’t isá
+number 92: siyám na pû’t dalawá
+number 93: siyám na pû’t tatló
+number 94: siyám na pû’t ápat
+number 95: siyám na pû’t limá
+number 96: siyám na pû’t anim
+number 97: siyám na pû’t pitó
+number 98: siyám na pû’t waló
+number 99: siyám na pû’t siyám
+number 100: isáng daán
+number 200: dalawáng daán
+number 300: tatlóng daán
+number 400: ápat na daán
+number 500: limáng daán
+number 600: anim na daán
+number 700: pitóng daán
+number 800: walóng daán
+number 900: siyám na daán

@@ -1,0 +1,61 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 ኪሎ ሜትር ወደ ማይል | 5 kilometers → miles
+5 ማይል ስንት ኪሎ ሜትር ነው | 5 miles → kilometers
+5 ማይል በኪሎሜትር | 5 miles → kilometers
+5 ጫማ ከ7 ኢንች ወደ ሴንቲ ሜትር | 5 feet + 7 inches → centimeters
+75 ኪሎ ወደ ፓውንድ | 75 kilograms → pounds
+150 ፓውንድ ስንት ኪሎ ነው | 150 pounds → kilograms
+2 ኩንታል ስንት ኪሎ ነው | 2 quintals → kilograms
+100 ዶላር ወደ ብር | 100 USD → ETB
+100 ዶላር ስንት ብር ነው | 100 USD → ETB
+20 ዶላር በብር | 20 USD → ETB
+1000 ብር ወደ ዩሮ | 1000 ETB → EUR
+አምስት ሺህ ብር በዶላር | 5000 ETB → ዶላር (USD)
+37 ዲግሪ ሴንቲግሬድ ወደ ፋራናይት | 37 degrees Celsius → degrees Fahrenheit
+100 °F ወደ ሴልሺየስ | 100 degrees Fahrenheit → degrees Celsius
+20 ሊትር ወደ ጋሎን | 20 liters → US gallons
+3 ኩባያ ስንት ሚሊ ሊትር ነው | 3 US cups → milliliters
+2 የሾርባ ማንኪያ ወደ ሚሊ ሊትር | 2 US tablespoons → milliliters
+200 ካሬ ሜትር ወደ ካሬ ጫማ | 200 meters^2 → feet^2
+3 ሄክታር ስንት ካሬ ሜትር ነው | 3 hectares → meters^2
+20% ከ500 | 20% × 500
+20 በመቶ ከ500 | 20% × 500
+80 ብር ላይ 20% ቅናሽ | 80 ETB − 20% × 80 ETB
+80 ብር በ20% ቅናሽ | 80 ETB × (100 − 20)%
+50 ሳንቲም በብር | 0.5 ETB → ETB
+ለንደን ውስጥ ስንት ሰዓት ነው | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
+በ3 ቀን ውስጥ | December 30, 2026 + 3 days
+20% ቅናሽ ከ80 ብር | 80 ETB − 20% × 80 ETB
+60 ኪሎ ሜትር በሰዓት | 60 kilometers/hour
+100 ኪሜ በሰዓት ወደ ማይል በሰዓት | 100 kilometers/hour → miles/hour
+500 ብር በኪሎ | 500 ETB/kilogram
+500 ብር በኪሎ x 3 ኪሎ | 500 ETB/kilogram × 3 kilograms
+200 ብር በሰዓት ለ8 ሰዓት | 200 ETB/hour × 8 hours
+15:00 በቶኪዮ ሰዓት | December 31, 2026, 3:00 pm Tokyo
+3 PM ቶኪዮ | December 31, 2026, 3:00 pm Tokyo
+ለንደን ስንት ሰዓት ነው | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
+አሁን ኒው ዮርክ ስንት ሰዓት ነው | December 30, 2026, 7:00 pm Berlin → New York
+ስንት ሰዓት ነው በዱባይ | December 30, 2026, 7:00 pm Berlin → Dubai
+ከ3 ቀን በኋላ | December 30, 2026 + 3 days
+ከ3 ቀን በፊት | December 30, 2026 − 3 days
+ከሁለት ሳምንት በፊት | December 30, 2026 − 2 weeks
+የሚቀጥለው ሰኞ | January 4, 2027
+15 ጃንዋሪ 2026 | January 15, 2026
+15/1/2026 | January 15, 2026
+ዛሬ ሲደመር 90 ቀን | December 30, 2026 + 90 days
+2 ሰዓት ከ30 ደቂቃ በደቂቃ | 2 hours + 30 minutes → minutes
+ሁለት ሰዓት ተኩል በደቂቃ | 2 hours + 0.5 hours → minutes
+ግማሽ ሰዓት በደቂቃ | (1 ÷ 2) hours → minutes
+ሃያ አምስት ኪሎ ሜትር ወደ ማይል | 25 kilometers → miles
+መቶ ሃምሳ ብር ወደ ዶላር | 150 ETB → ዶላር (USD)
+የ144 ካሬ ሥር | sqrt(144)
+ኩብ ሥር 27 | cbrt(27)
+25 ሲባዛ በ4 | 25 × 4
+100 ሲካፈል ለ4 | 100 ÷ 4
+15 ሲደመር 20 | 15 + 20
+100 ሲቀነስ 35 | 100 − 35
+ከጠዋቱ 3 ሰዓት | December 30, 2026, 9:00 am Berlin
+ነገ ከቀኑ 9 ሰዓት | December 31, 2026, 3:00 pm Berlin
+3 ሰዓት | 3 hours
+1:30 ወደ ሰዓት | 1 hour + 30 minutes → hours
+1:30 ሰዓት - 1 ሰዓት | 1.5 hours − 1 hour
