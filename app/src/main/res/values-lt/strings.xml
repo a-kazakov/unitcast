@@ -7,6 +7,10 @@
     <string name="clear">Išvalyti</string>
     <string name="copy">Kopijuoti</string>
     <string name="copied">Nukopijuota</string>
+    <string name="copy_ways">Kopijavimo būdai</string>
+    <string name="copy_number">Tik skaičius</string>
+    <string name="copy_with_units">Skaičius su vienetais</string>
+    <string name="copy_formatted">Suformatuota</string>
     <string name="history">Istorija</string>
     <string name="no_history">Čia bus rodomos jūsų užklausos</string>
     <string name="back">Atgal</string>

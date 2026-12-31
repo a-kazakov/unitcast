@@ -32,15 +32,14 @@ private val PosterFont = FontFamily(
  */
 internal val PosterTypography = with(Typography()) {
     copy(
-        // The main answer. Its first and last line keep the blank edges of the font, so in its box a single line is at
-        // most 82 sp. Two lines are close to each other.
-        displayLargeEmphasized = displayLargeEmphasized.poster(98, 98, FontWeight.ExtraBold, spacing = (-0.01).em),
+        // The main answer: a little larger than the others, and heavier.
+        displaySmallEmphasized = displaySmallEmphasized.poster(36, 42, FontWeight.ExtraBold),
         // The query.
         headlineLarge = headlineLarge.poster(33, 40, FontWeight.Medium),
-        // The other answers and the examples, and, emphasized, their numbers and the titles of the pages.
+        // The other answers, and, emphasized, their numbers and the titles of the pages.
         headlineSmall = headlineSmall.poster(27, 32, FontWeight.SemiBold),
         headlineSmallEmphasized = headlineSmallEmphasized.poster(27, 32, FontWeight.Bold),
-        // The query in a low window, the history, and the sentence about the app.
+        // The query in a low window, the history, and the sentence about the app with its examples.
         titleLarge = titleLarge.poster(22, 28, FontWeight.Medium),
         // The parsed line and the menus of its words, and, emphasized, the titles within a page.
         titleMedium = titleMedium.poster(20, 28, FontWeight.Medium),

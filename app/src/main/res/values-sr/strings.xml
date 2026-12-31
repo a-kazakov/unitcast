@@ -7,6 +7,10 @@
     <string name="clear">Обриши</string>
     <string name="copy">Копирај</string>
     <string name="copied">Копирано</string>
+    <string name="copy_ways">Начини копирања</string>
+    <string name="copy_number">Само број</string>
+    <string name="copy_with_units">Број са јединицама</string>
+    <string name="copy_formatted">Форматирано</string>
     <string name="history">Историја</string>
     <string name="no_history">Овде ће се приказивати ваши упити</string>
     <string name="back">Назад</string>

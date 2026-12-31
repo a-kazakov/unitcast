@@ -7,6 +7,10 @@
     <string name="clear">مسح</string>
     <string name="copy">نسخ</string>
     <string name="copied">تم النسخ</string>
+    <string name="copy_ways">طرق النسخ</string>
+    <string name="copy_number">الرقم فقط</string>
+    <string name="copy_with_units">الرقم مع الوحدات</string>
+    <string name="copy_formatted">بالتنسيق</string>
     <string name="history">السجل</string>
     <string name="no_history">ستظهر عملياتك هنا</string>
     <string name="back">رجوع</string>

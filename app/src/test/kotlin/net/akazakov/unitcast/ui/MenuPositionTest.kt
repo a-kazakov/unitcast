@@ -1,0 +1,41 @@
+package net.akazakov.unitcast.ui
+
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntRect
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/** A window of 400 × 900 whose lower 300 are the keyboard. */
+class MenuPositionTest {
+    private val visible = IntSize(400, 600)
+
+    private fun place(top: Int, menu: IntSize, direction: LayoutDirection = LayoutDirection.Ltr): IntOffset =
+        MenuPosition(height = 900, start = 12, margin = 8)
+            .calculatePosition(IntRect(12, top, 388, top + 100), visible, direction, menu)
+
+    @Test
+    fun `a menu is below its answer, or above it if the keyboard is in the way`() {
+        assertEquals(IntOffset(24, 300), place(top = 200, IntSize(150, 292)))
+        assertEquals(IntOffset(24, 108), place(top = 400, IntSize(150, 292)))
+    }
+
+    @Test
+    fun `a menu does not cover its answer, but the keyboard`() {
+        assertEquals(IntOffset(24, 300), place(top = 200, IntSize(150, 293)))
+    }
+
+    @Test
+    fun `a menu stays in the window`() {
+        assertEquals(IntOffset(24, 192), place(top = 200, IntSize(150, 700)))
+        assertEquals(IntOffset(24, 0), place(top = 200, IntSize(150, 900)))
+        assertEquals(IntOffset(12, 300), place(top = 200, IntSize(380, 100)))
+        assertEquals(10, place(top = 200, IntSize(382, 100)).x)
+    }
+
+    @Test
+    fun `from right to left it begins at the other end`() {
+        assertEquals(IntOffset(226, 300), place(top = 200, IntSize(150, 100), LayoutDirection.Rtl))
+    }
+}

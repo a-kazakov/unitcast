@@ -7,6 +7,10 @@
     <string name="clear">صاف کریں</string>
     <string name="copy">کاپی کریں</string>
     <string name="copied">کاپی ہو گیا</string>
+    <string name="copy_ways">کاپی کرنے کے طریقے</string>
+    <string name="copy_number">صرف عدد</string>
+    <string name="copy_with_units">اکائی کے ساتھ عدد</string>
+    <string name="copy_formatted">فارمیٹ شدہ</string>
     <string name="history">سرگزشت</string>
     <string name="no_history">آپ کے حساب یہاں نظر آئیں گے</string>
     <string name="back">واپس</string>

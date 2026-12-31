@@ -78,16 +78,21 @@ public class ShownAnswer(
     public val numbers: List<Span> = if (unit.isEmpty()) emptyList() else listOf(Span(0, number.length)),
     /** The meaning of the target that the answer is for, if there are others and it does not name this one itself. */
     private val target: String = "",
+    /** The same for other programs, or `null` if the answer is no number and has none before a unit. */
+    private val plain: PlainAnswer? = null,
 ) {
-    /** The answer as a tap copies it, so that it can be typed again. A sign follows the number without a space. */
+    /** The answer in a form that can be typed again. A sign follows the number without a space. */
     public val text: String = amountText(number, unit)
 
     /** The answer as it is shown, with the meaning of the target in parentheses if the [text] does not name it. */
     public val label: String = if (target.isEmpty()) text else "$text ($target)"
 
+    /** All ways to copy the answer whose texts differ, at least one. A tap uses the first. */
+    public val copies: List<AnswerCopy> = copiesOf(text, plain)
+
     /** The same answer for a [target], a copy of which is a use of these [units]. */
     internal fun of(target: String, units: List<String>): ShownAnswer =
-        ShownAnswer(kind, number, unit, key, units, numbers, target)
+        ShownAnswer(kind, number, unit, key, units, numbers, target, plain)
 
     override fun toString(): String = label
 

@@ -63,8 +63,9 @@ internal fun Examples(queries: List<String>, onClick: (String) -> Unit, modifier
                 type.titleSmall.copy(MaterialTheme.colorScheme.onSurfaceVariant),
         )
         val explanation = paragraphs.map { (text, style) -> heightOf(text, style, maxWidth) }.reduce(Dp::plus)
-        val isExplained = maxHeight - explanation >= rowHeight() * FEWEST_QUERIES
-        val rows = ((if (isExplained) maxHeight - explanation else maxHeight) / rowHeight()).toInt()
+        val row = rowHeight(type.titleLarge)
+        val isExplained = maxHeight - explanation >= row * FEWEST_QUERIES
+        val rows = wholeRows(if (isExplained) maxHeight - explanation else maxHeight, row)
         Column {
             if (isExplained) {
                 paragraphs.forEach { (text, style) ->
@@ -75,7 +76,7 @@ internal fun Examples(queries: List<String>, onClick: (String) -> Unit, modifier
                     )
                 }
             }
-            queries.take(rows).forEach { query -> ExampleRow(query) { onClick(query) } }
+            queries.take(rows).forEach { query -> ExampleRow(query, row) { onClick(query) } }
         }
     }
 }
@@ -89,17 +90,18 @@ private fun heightOf(paragraph: AnnotatedString, style: TextStyle, width: Dp): D
 }
 
 @Composable
-private fun ExampleRow(query: String, onClick: () -> Unit) {
+private fun ExampleRow(query: String, height: Dp, onClick: () -> Unit) {
     Box(
         Modifier
             .testTag(Tags.EXAMPLE)
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick)
-            .height(rowHeight())
+            .height(height)
             .padding(horizontal = SidePadding),
         Alignment.CenterStart,
     ) {
         // With a large font, the row is high enough for two lines.
-        FittingText(AnnotatedString(query), answerStyle(), maxLines = if (rowHeight() > SmallestRow) 2 else 1)
+        val style = MaterialTheme.typography.titleLarge.copy(MaterialTheme.colorScheme.primary)
+        FittingText(AnnotatedString(query), style, maxLines = if (height > SmallestRow) 2 else 1)
     }
 }

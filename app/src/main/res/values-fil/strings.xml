@@ -7,6 +7,10 @@
     <string name="clear">I-clear</string>
     <string name="copy">Kopyahin</string>
     <string name="copied">Nakopya na</string>
+    <string name="copy_ways">Mga paraan ng pagkopya</string>
+    <string name="copy_number">Numero lang</string>
+    <string name="copy_with_units">Numero na may yunit</string>
+    <string name="copy_formatted">Naka-format</string>
     <string name="history">History</string>
     <string name="no_history">Dito lalabas ang mga kinuwenta mo</string>
     <string name="back">Bumalik</string>

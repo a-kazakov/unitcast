@@ -7,6 +7,10 @@
     <string name="clear">ଖାଲି କରନ୍ତୁ</string>
     <string name="copy">କପି କରନ୍ତୁ</string>
     <string name="copied">କପି ହୋଇଗଲା</string>
+    <string name="copy_ways">କପି କରିବାର ଉପାୟ</string>
+    <string name="copy_number">କେବଳ ସଂଖ୍ୟା</string>
+    <string name="copy_with_units">ଏକକ ସହ ସଂଖ୍ୟା</string>
+    <string name="copy_formatted">ଫର୍ମାଟ୍ କରାଯାଇଥିବା</string>
     <string name="history">ଇତିହାସ</string>
     <string name="no_history">ଆପଣଙ୍କ ହିସାବ ଏଠାରେ ଦେଖାଯିବ</string>
     <string name="back">ପଛକୁ</string>

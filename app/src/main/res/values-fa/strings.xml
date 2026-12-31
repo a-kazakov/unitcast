@@ -7,6 +7,10 @@
     <string name="clear">پاک کردن</string>
     <string name="copy">کپی</string>
     <string name="copied">کپی شد</string>
+    <string name="copy_ways">روش‌های کپی</string>
+    <string name="copy_number">فقط عدد</string>
+    <string name="copy_with_units">عدد با واحد</string>
+    <string name="copy_formatted">قالب‌بندی‌شده</string>
     <string name="history">سابقه</string>
     <string name="no_history">محاسبه‌های شما اینجا نمایش داده می‌شود</string>
     <string name="back">بازگشت</string>

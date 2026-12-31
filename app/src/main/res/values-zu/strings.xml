@@ -7,6 +7,10 @@
     <string name="clear">Sula</string>
     <string name="copy">Kopisha</string>
     <string name="copied">Kukopishiwe</string>
+    <string name="copy_ways">Izindlela zokukopisha</string>
+    <string name="copy_number">Inombolo kuphela</string>
+    <string name="copy_with_units">Inombolo namayunithi</string>
+    <string name="copy_formatted">Okufomethiwe</string>
     <string name="history">Umlando</string>
     <string name="no_history">Imibuzo yakho izovela lapha</string>
     <string name="back">Emuva</string>

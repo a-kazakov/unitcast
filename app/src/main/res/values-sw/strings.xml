@@ -7,6 +7,10 @@
     <string name="clear">Futa</string>
     <string name="copy">Nakili</string>
     <string name="copied">Imenakiliwa</string>
+    <string name="copy_ways">Njia za kunakili</string>
+    <string name="copy_number">Nambari pekee</string>
+    <string name="copy_with_units">Nambari pamoja na vipimo</string>
+    <string name="copy_formatted">Iliyoumbizwa</string>
     <string name="history">Historia</string>
     <string name="no_history">Maswali yako yataonekana hapa</string>
     <string name="back">Rudi nyuma</string>

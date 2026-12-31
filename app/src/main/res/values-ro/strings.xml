@@ -7,6 +7,10 @@
     <string name="clear">Ștergeți</string>
     <string name="copy">Copiați</string>
     <string name="copied">S-a copiat</string>
+    <string name="copy_ways">Moduri de copiere</string>
+    <string name="copy_number">Doar numărul</string>
+    <string name="copy_with_units">Număr cu unități</string>
+    <string name="copy_formatted">Formatat</string>
     <string name="history">Istoric</string>
     <string name="no_history">Aici vor apărea expresiile dvs.</string>
     <string name="back">Înapoi</string>

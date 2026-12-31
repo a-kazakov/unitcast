@@ -7,6 +7,10 @@
     <string name="clear">Vymazat</string>
     <string name="copy">Kopírovat</string>
     <string name="copied">Zkopírováno</string>
+    <string name="copy_ways">Způsoby kopírování</string>
+    <string name="copy_number">Jen číslo</string>
+    <string name="copy_with_units">Číslo s jednotkami</string>
+    <string name="copy_formatted">Formátovaně</string>
     <string name="history">Historie</string>
     <string name="no_history">Tady se objeví zadané výrazy</string>
     <string name="back">Zpět</string>

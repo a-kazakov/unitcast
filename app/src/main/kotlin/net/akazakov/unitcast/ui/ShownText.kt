@@ -16,13 +16,13 @@ private const val WORD = """[\p{L}\p{M}]+\.?"""
 private val dates = Regex("""$WORD \d{1,2}, \d{4}|\d{1,2}\.? (?:$WORD ){1,3}\d{4}(?: \p{L}\.)?|:\d\d $WORD""")
 
 /** Numbers whose signs would change places between words that are written from right to left. */
-private val signedNumbers = Regex("""−[\d.,]+(?:[e^][-−]?\d+)?|[\d.,]+[e^][-−]?\d+""")
+private val signedNumbers = Regex("""[−-][\d.,]+(?:[e^][-−]?\d+)?|[\d.,]+[e^][-−]?\d+""")
 
 /**
- * A [line] as the screen shows it, not as a tap copies it. No line ends in the middle of a date or a time.
+ * A [line] as the screen shows it, not as it is copied. No line ends in the middle of a date or a time.
  *
- * If the line goes from right to left, so do all its words, also those in Latin letters, and a number with signs keeps
- * its direction.
+ * If the line goes from right to left, so do its words, also those in Latin letters. A name of several such words and
+ * a number with signs keep their direction.
  */
 internal class ShownText private constructor(
     line: String,
@@ -60,11 +60,22 @@ internal class ShownText private constructor(
         }
 
         private fun marksOf(line: String): List<Pair<Int, Char>> {
-            val words = line.indices.filter { line[it] == ' ' }.map { it + 1 to RIGHT_TO_LEFT }
+            val words = line.indices.filter { line[it] == ' ' && !isInsideName(line, it) }
+                .map { it + 1 to RIGHT_TO_LEFT }
             val numbers = signedNumbers.findAll(line)
                 .flatMap { listOf(it.range.first to LEFT_TO_RIGHT, it.range.last + 1 to RIGHT_TO_LEFT) }
             return (words + numbers).sortedBy { it.first }
         }
+
+        /** Whether the [space] is between two words of one name, such as `London, Ontario`, which stay together. */
+        private fun isInsideName(line: String, space: Int): Boolean {
+            val before = line.substring(0, space).substringAfterLast(' ')
+            val after = line.substring(space + 1).substringBefore(' ')
+            return before.isForeign() && after.isForeign() && !before.endsWith(')') && !after.startsWith('(')
+        }
+
+        /** Whether this is a word whose letters go from left to right. */
+        private fun String.isForeign(): Boolean = any { it.isLetter() } && !isRightToLeft() && none { it.isDigit() }
     }
 }
 
@@ -90,8 +101,9 @@ internal fun CharSequence.isRightToLeft(): Boolean = any {
 }
 
 /**
- * The style for a query or an answer [text]. Its direction is the one of its words and not of the screen: without words
- * it is a formula, which goes from left to right everywhere. It starts at the edge where the screen starts.
+ * The style for a [text] of queries and answers, also for the name of a unit on a button. Its direction is the one of
+ * its words and not of the screen: without words it is a formula, which goes from left to right everywhere, and °C
+ * begins with its sign. It starts at the edge where the screen starts.
  */
 @Composable
 internal fun TextStyle.directedAs(text: CharSequence): TextStyle {

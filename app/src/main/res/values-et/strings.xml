@@ -7,6 +7,10 @@
     <string name="clear">Tühjenda</string>
     <string name="copy">Kopeeri</string>
     <string name="copied">Kopeeritud</string>
+    <string name="copy_ways">Kopeerimise viisid</string>
+    <string name="copy_number">Ainult arv</string>
+    <string name="copy_with_units">Arv koos ühikutega</string>
+    <string name="copy_formatted">Vormindatud</string>
     <string name="history">Ajalugu</string>
     <string name="no_history">Siia ilmuvad teie päringud</string>
     <string name="back">Tagasi</string>

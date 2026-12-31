@@ -40,8 +40,11 @@ private val twoPlacesFrom = BigDecimal("0.1")
 private val exponentFrom = BigDecimal("1e21")
 private val exponentBelow = BigDecimal("1e-7")
 
-/** A number as [text], and the [value] of its digits without the sign, which decides about the form of its unit. */
-internal class WrittenNumber(val text: String, val value: BigDecimal) {
+/**
+ * A number as [text], the same without groups and with an ordinary minus as [plain] text, and the [value] of its digits
+ * without the sign, which decides about the form of its unit.
+ */
+internal class WrittenNumber(val text: String, val plain: String, val value: BigDecimal) {
     val place: UnitPlace get() = UnitPlace.After(value)
 }
 
@@ -53,26 +56,22 @@ internal class NumberText(private val locale: LocaleData) {
 
     /** Like [format], with the number that the reader sees. */
     fun write(value: Fraction, precision: Precision, step: Fraction? = null): WrittenNumber {
-        if (value.sign == 0) return WrittenNumber("0", BigDecimal.ZERO)
+        if (value.sign == 0) return WrittenNumber("0", "0", BigDecimal.ZERO)
         val number = value.absolute().toDecimal(WORKING_DIGITS)
         val written = when {
             number >= exponentFrom || number < exponentBelow -> withExponent(number, precision.exponentDigits)
 
-            value.denominator == BigInteger.ONE && precision == Precision.Plain -> WrittenNumber(
-                grouped(number),
-                number,
-            )
+            value.denominator == BigInteger.ONE && precision == Precision.Plain -> written(number)
 
             else -> {
                 val rounded = rounded(number, precision)
                 val places = step?.takeIf { precision == Precision.Quantity }?.let(::placesOf) ?: 0
                 val isEnough = rounded.scale() >= places
-                val shown =
-                    if (isEnough) rounded else number.setScale(places, RoundingMode.HALF_UP).stripTrailingZeros()
-                WrittenNumber(grouped(shown), shown)
+                written(if (isEnough) rounded else number.setScale(places, RoundingMode.HALF_UP).stripTrailingZeros())
             }
         }
-        return WrittenNumber(signOf(value) + written.text, written.value)
+        val sign = signOf(value)
+        return WrittenNumber(sign + written.text, sign.withPlainMinus() + written.plain, written.value)
     }
 
     /** The digits in base [radix], cut after some places if they do not end. */
@@ -121,15 +120,17 @@ internal class NumberText(private val locale: LocaleData) {
     private fun withExponent(number: BigDecimal, digits: Int): WrittenNumber {
         val rounded = number.round(MathContext(digits)).stripTrailingZeros()
         val exponent = rounded.precision() - rounded.scale() - 1
-        return WrittenNumber(grouped(rounded.movePointLeft(exponent)) + "e" + exponent, rounded)
+        return written(rounded.movePointLeft(exponent), "e$exponent", rounded)
     }
 
-    private fun grouped(number: BigDecimal): String {
-        val parts = number.toPlainString().split(".")
+    /** The [digits] and what [follows] them, which together are the [value]. */
+    private fun written(digits: BigDecimal, follows: String = "", value: BigDecimal = digits): WrittenNumber {
+        val parts = digits.toPlainString().split(".")
         val whole = parts[0]
         val groups = locale.groupSeparator?.let { separator ->
             whole.reversed().chunked(3).joinToString(separator.toString()).reversed()
         }
-        return (groups ?: whole) + (parts.getOrNull(1)?.let { locale.decimalSeparator + it } ?: "")
+        val end = (parts.getOrNull(1)?.let { locale.decimalSeparator + it } ?: "") + follows
+        return WrittenNumber((groups ?: whole) + end, whole + end, value)
     }
 }

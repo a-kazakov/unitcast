@@ -7,8 +7,8 @@ import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.key
 import net.akazakov.unitcast.units.unitSetOf
 
-/** An amount in several units as [text], and where its [numbers] are. */
-internal class WrittenSum(val text: String, val numbers: List<Span>)
+/** An amount in several units as [text], where its [numbers] are, and the same for other programs. */
+internal class WrittenSum(val text: String, val numbers: List<Span>, val plain: PlainAnswer)
 
 /** Writes an amount in several units, such as `5 ft 3 in`, so that it can be typed. */
 internal class CombinedText(
@@ -59,6 +59,7 @@ internal class CombinedText(
     ): WrittenSum {
         val isInParentheses = answer.isNegative && '+' in separator && answer.parts.size > 1
         val places = mutableListOf<Span>()
+        val plainNumbers = mutableListOf<String>()
         val text = buildString {
             if (isInParentheses) append(MINUS).append('(')
             answer.parts.forEachIndexed { index, part ->
@@ -66,12 +67,17 @@ internal class CombinedText(
                 val number = numbers.write(part.number, Precision.Quantity)
                 val start = length
                 // This sign belongs to the first number.
-                if (index == 0 && answer.isNegative && !isInParentheses) append(MINUS)
+                val sign = if (index == 0 && answer.isNegative && !isInParentheses) "$MINUS" else ""
+                append(sign)
+                plainNumbers += sign.withPlainMinus() + number.plain
                 places += Span(start, length + number.text.length)
                 append(write(number, part.unit))
             }
             if (isInParentheses) append(')')
         }
-        return WrittenSum(text, places)
+        val plainText = places.zip(plainNumbers).foldRight(text) { (place, number), rest ->
+            rest.replaceRange(place.start, place.end, number)
+        }
+        return WrittenSum(text, places, PlainAnswer(plainNumbers.singleOrNull(), plainText.withPlainMinus()))
     }
 }

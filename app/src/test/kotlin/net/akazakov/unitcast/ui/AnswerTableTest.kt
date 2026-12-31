@@ -67,6 +67,9 @@ class AnswerTableTest {
         }
     }
 
+    /** After its first number, more than one half of the line, but less than what a short column leaves of it. */
+    private val wide = quantity("5", "footlongs + 9.29 inchlongs, or so")
+
     private fun assertAligned(rows: List<Row>) =
         assertEquals("${rows.map { it.text to it.end }}", 0f, rows.maxOf { it.end } - rows.minOf { it.end }, 1.5f)
 
@@ -99,6 +102,19 @@ class AnswerTableTest {
         assertTrue(rows.take(2).all { it.end < EDGE + 30 && it.size == 27f })
         assertEquals(EDGE, rows.last().start, 2f)
         assertTrue("${rows.last().right}", rows.last().right < WIDTH - EDGE - 20)
+    }
+
+    @Test
+    fun `an amount belongs to the table if it fits with its number in the column`() {
+        val rows = rows(listOf(quantity("1,234", "a"), wide))
+        assertAligned(rows)
+        assertTrue("${rows.last().right}", rows.last().right - rows.last().end > (WIDTH - 2 * EDGE) / 2)
+    }
+
+    @Test
+    fun `an amount that does not fit with its number in the column starts at the edge`() {
+        val rows = rows(listOf(quantity("123,456,789,012", "a"), wide))
+        assertEquals(EDGE, rows.last().start, 2f)
     }
 
     @Test

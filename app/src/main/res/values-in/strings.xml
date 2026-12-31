@@ -7,6 +7,10 @@
     <string name="clear">Hapus</string>
     <string name="copy">Salin</string>
     <string name="copied">Disalin</string>
+    <string name="copy_ways">Cara menyalin</string>
+    <string name="copy_number">Angka saja</string>
+    <string name="copy_with_units">Angka dengan satuan</string>
+    <string name="copy_formatted">Terformat</string>
     <string name="history">Riwayat</string>
     <string name="no_history">Kueri Anda akan muncul di sini</string>
     <string name="back">Kembali</string>

@@ -7,6 +7,10 @@
     <string name="clear">Tøm</string>
     <string name="copy">Kopier</string>
     <string name="copied">Kopiert</string>
+    <string name="copy_ways">Måter å kopiere på</string>
+    <string name="copy_number">Bare tallet</string>
+    <string name="copy_with_units">Tall med enheter</string>
+    <string name="copy_formatted">Formatert</string>
     <string name="history">Historikk</string>
     <string name="no_history">Her vises det du har skrevet inn</string>
     <string name="back">Tilbake</string>

@@ -1,11 +1,8 @@
 package net.akazakov.unitcast.ui
 
-import android.os.SystemClock
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
@@ -23,15 +19,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -49,10 +41,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
-import androidx.compose.ui.window.PopupProperties
-import androidx.navigationevent.NavigationEventInfo
-import androidx.navigationevent.compose.NavigationBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.engine.WordChoice
@@ -102,11 +90,8 @@ private fun ReadingsControl(
     enabled: Boolean,
     onPick: (PickedReading) -> Unit,
 ) {
-    var isTapped by remember(word) { mutableStateOf(false) }
-    // The start of the last touch, and the moment when a touch anywhere has closed the menu.
-    var touchedAt by remember(word) { mutableLongStateOf(Long.MAX_VALUE) }
-    var dismissedAt by remember(word) { mutableLongStateOf(0) }
-    val isOpen = isTapped && enabled
+    val menu = remember(word) { MenuState() }
+    val isOpen = menu.isOpen && enabled
     // The arrow is at the end of the name, also if the formula and the screen have different directions.
     val direction = if (style.textDirection == TextDirection.Rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
@@ -121,22 +106,28 @@ private fun ReadingsControl(
                 .fillMaxSize()
                 .clip(RoundedCornerShape(em * CORNER))
                 .background(MaterialTheme.colorScheme.secondaryContainer)
-                .pointerInput(word) {
-                    awaitEachGesture { touchedAt = awaitFirstDown(requireUnconsumed = false).uptimeMillis }
-                }
+                .closes(menu)
                 .clickable(enabled, role = Role.DropdownList) {
-                    // The menu closes on any touch, so the one on its control must not open it again.
-                    isTapped = !isOpen && dismissedAt < touchedAt
-                    touchedAt = Long.MAX_VALUE
+                    val isClosed = menu.isClosedByClick()
+                    if (isOpen) {
+                        menu.close()
+                    } else if (!isClosed) {
+                        menu.open()
+                    }
                 }
                 .semantics {
-                    val toggle = {
-                        isTapped = !isOpen
-                        true
-                    }
                     // TalkBack says whether the menu is open.
-                    if (isOpen) collapse(action = toggle)
-                    if (enabled && !isOpen) expand(action = toggle)
+                    if (isOpen) {
+                        collapse {
+                            menu.close()
+                            true
+                        }
+                    } else if (enabled) {
+                        expand {
+                            menu.open()
+                            true
+                        }
+                    }
                 }
                 .padding(start = em * START, end = em * END),
         )
@@ -145,13 +136,10 @@ private fun ReadingsControl(
         Readings(
             word,
             onClick = {
-                isTapped = false
+                menu.close()
                 onPick(it)
             },
-            onDismiss = {
-                isTapped = false
-                dismissedAt = SystemClock.uptimeMillis()
-            },
+            onDismiss = menu::dismiss,
         )
     }
 }
@@ -170,7 +158,7 @@ private fun NameAndArrow(name: String, style: TextStyle, em: Dp, isOpen: Boolean
             fontSize = with(LocalDensity.current) { em.toSp() },
             softWrap = false,
             maxLines = 1,
-            style = style,
+            style = style.directedAs(name),
         )
         Icon(
             painterResource(R.drawable.ic_drop_down),
@@ -184,20 +172,15 @@ private fun NameAndArrow(name: String, style: TextStyle, em: Dp, isOpen: Boolean
 /** The meanings that [word] can have in this query, in a menu at the control around it. */
 @Composable
 private fun Readings(word: WordChoice, onClick: (PickedReading) -> Unit, onDismiss: () -> Unit) {
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), onBackCompleted = onDismiss)
-    // A menu that takes the focus would close the keyboard. This one lies above it and closes on any other tap.
-    DropdownMenu(
-        expanded = true,
-        onDismiss,
-        properties = PopupProperties(focusable = false),
-        shape = MaterialTheme.shapes.large,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-    ) {
+    OpenMenu(onDismiss) {
         word.options.forEachIndexed { index, option ->
             SelectableDropdownMenuItem(
                 selected = option.reading == word.selected,
                 onClick = { onClick(PickedReading.of(word.span, option.reading)) },
-                text = { Text(option.name.inPosterFont(), style = MaterialTheme.typography.titleMedium) },
+                text = {
+                    val style = MaterialTheme.typography.titleMedium.directedAs(option.name)
+                    Text(option.name.inPosterFont(), style = style)
+                },
                 shapes = MenuDefaults.itemShape(index, word.options.size),
                 modifier = Modifier.testTag(Tags.READING),
                 selectedLeadingIcon = { Icon(painterResource(R.drawable.ic_check), contentDescription = null) },
