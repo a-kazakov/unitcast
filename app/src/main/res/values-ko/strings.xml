@@ -54,6 +54,10 @@
     <string name="move_up">위로 이동</string>
     <string name="move_down">아래로 이동</string>
     <string name="exchange_rates">환율</string>
+    <string name="update_rates">환율 업데이트</string>
+    <string name="rates_updated">환율을 업데이트했습니다</string>
+    <string name="rates_unchanged">환율이 바뀌지 않았습니다</string>
+    <string name="rates_not_updated">환율을 업데이트하지 못했습니다</string>
     <string name="version">버전</string>
 
     <string name="about">앱 정보</string>

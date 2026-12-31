@@ -54,6 +54,10 @@
     <string name="move_up">Przenieś w górę</string>
     <string name="move_down">Przenieś w dół</string>
     <string name="exchange_rates">Kursy walut</string>
+    <string name="update_rates">Zaktualizuj kursy walut</string>
+    <string name="rates_updated">Kursy walut zaktualizowane</string>
+    <string name="rates_unchanged">Kursy walut się nie zmieniły</string>
+    <string name="rates_not_updated">Nie udało się zaktualizować kursów walut</string>
     <string name="version">Wersja</string>
 
     <string name="about">O aplikacji</string>

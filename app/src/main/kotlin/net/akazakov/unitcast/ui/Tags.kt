@@ -3,6 +3,7 @@ package net.akazakov.unitcast.ui
 internal object Tags {
     const val FIELD = "field"
     const val PARSED = "parsed"
+    const val WORD = "word"
     const val ANSWER = "answer"
     const val OPTION = "option"
     const val READING = "reading"

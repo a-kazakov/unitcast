@@ -3,6 +3,9 @@ package net.akazakov.unitcast.ui
 import androidx.activity.ComponentActivity
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.MonotonicFrameClock
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
@@ -23,6 +26,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
+import net.akazakov.unitcast.rates.RefreshResult
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -31,6 +35,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowToast
 import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
@@ -112,6 +117,40 @@ class SettingsTest {
         assertEquals("https://github.com/a-kazakov/unitcast/blob/main/PRIVACY.md", opened.dataString)
         back()
         rule.onNodeWithTag(Tags.SETTINGS_SCREEN).assertExists()
+    }
+
+    @Test
+    fun `the button by the exchange rates asks for an update`() {
+        var taps = 0
+        screen.show(null, actions = ScreenActions(onUpdateRates = { taps++ }))
+        rule.onNodeWithContentDescription("Settings").performClick()
+        rule.onNodeWithContentDescription("Update exchange rates").performClick()
+        assertEquals(1, taps)
+    }
+
+    @Test
+    fun `a message says what the rates update has done`() {
+        var update by mutableStateOf<RefreshResult?>(null)
+        rule.setContent { UpdateMessage(update) { update = null } }
+        mapOf(
+            RefreshResult.Updated to "Exchange rates updated",
+            RefreshResult.Fresh to "The exchange rates have not changed",
+            RefreshResult.Offline to "The exchange rates could not be updated",
+        ).forEach { (result, message) ->
+            update = result
+            rule.waitForIdle()
+            assertEquals(message, ShadowToast.getTextOfLatestToast())
+            assertEquals(null, update)
+        }
+    }
+
+    @Test
+    fun `without a browser, a link does nothing`() {
+        shadowOf(rule.activity.application).checkActivities(true)
+        open("en")
+        rule.onNodeWithText("About").performClick()
+        rule.onNodeWithText("Privacy policy").performClick()
+        rule.onNodeWithTag(Tags.ABOUT_SCREEN).assertExists()
     }
 
     @Test

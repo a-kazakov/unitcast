@@ -47,7 +47,7 @@ class Services(application: Application) {
         scope,
     )
     val rates: Rates = StoredRates(RatesStore(application.noBackupFilesDir.resolve("rates.json")))
-    val languages = Languages(userData, scope, ::languageOf, { keyboardTags(application) }, ::systemTags)
+    val languages = Languages(userData, ::languageOf, { keyboardTags(application) }, ::systemTags)
 
     val calculator: Calculator = EngineCalculator(
         scope,
@@ -60,6 +60,6 @@ class Services(application: Application) {
 
     init {
         // The engine waits for the languages.
-        languages.followDevice()
+        languages.setUp()
     }
 }

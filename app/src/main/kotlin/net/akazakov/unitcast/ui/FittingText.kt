@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.ui
 
+import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
 import androidx.compose.material3.Text
@@ -15,25 +16,32 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
-/** Text that shrinks until all of it is visible in the space that it gets. Colour and alignment are in [style]. */
+/**
+ * Text that shrinks until all of it is visible in the space that it gets. Colour and alignment are in [style]. The
+ * sizes of the [controls] between its characters are in em, so they shrink with it.
+ */
 @Composable
 internal fun FittingText(
     text: AnnotatedString,
     style: TextStyle,
     modifier: Modifier = Modifier,
     maxLines: Int = Int.MAX_VALUE,
+    controls: Map<String, InlineTextContent> = emptyMap(),
     onTextLayout: (TextLayoutResult) -> Unit = {},
 ) {
     // The limit is in dp: with a large font scale, sp would stop the text from shrinking far enough.
-    val smallest = with(LocalDensity.current) { 6.dp.toSp() }
+    // Controls need some space between the lines.
+    val (smallest, lineHeight) = if (controls.isEmpty()) 6.dp to 1.2.em else 5.dp to 1.4.em
+    val widest = controls.values.maxOfOrNull { it.placeholder.width.value } ?: 0f
     Text(
         text = text,
         modifier = modifier,
-        autoSize = LargestFit(smallest, style.fontSize),
+        autoSize = LargestFit(with(LocalDensity.current) { smallest.toSp() }, style.fontSize, widest),
         maxLines = maxLines,
+        inlineContent = controls,
         onTextLayout = onTextLayout,
         // In em, because a line height in sp does not shrink with the font.
-        style = style.copy(lineHeight = 1.2.em).directedAs(text),
+        style = style.copy(lineHeight = lineHeight).directedAs(text),
     )
 }
 
@@ -41,9 +49,15 @@ internal fun FittingText(
  * The [largest] size, or else one below it at which the whole text has been seen to fit. `TextAutoSize.StepBased`
  * rounds the size that it has tried, and lines may break differently at the rounded one: then the end was cut off.
  */
-private data class LargestFit(private val smallest: TextUnit, private val largest: TextUnit) : TextAutoSize {
+private data class LargestFit(
+    private val smallest: TextUnit,
+    private val largest: TextUnit,
+    /** The width of the widest control in em. It cannot be broken, and the text does not notice if it is too wide. */
+    private val widest: Float,
+) : TextAutoSize {
     override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
-        fun fits(size: TextUnit) = !performLayout(constraints, text, size).hasVisualOverflow
+        fun fits(size: TextUnit) =
+            size.toPx() * widest <= constraints.maxWidth && !performLayout(constraints, text, size).hasVisualOverflow
         if (largest <= smallest || fits(largest)) return largest
         var fitting = smallest.value
         var tooLarge = largest.value

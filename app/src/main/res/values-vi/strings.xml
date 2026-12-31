@@ -54,6 +54,10 @@
     <string name="move_up">Di chuyển lên</string>
     <string name="move_down">Di chuyển xuống</string>
     <string name="exchange_rates">Tỷ giá</string>
+    <string name="update_rates">Cập nhật tỷ giá</string>
+    <string name="rates_updated">Đã cập nhật tỷ giá</string>
+    <string name="rates_unchanged">Tỷ giá không thay đổi</string>
+    <string name="rates_not_updated">Không thể cập nhật tỷ giá</string>
     <string name="version">Phiên bản</string>
 
     <string name="about">Giới thiệu</string>

@@ -54,6 +54,10 @@
     <string name="move_up">تحريك لأعلى</string>
     <string name="move_down">تحريك لأسفل</string>
     <string name="exchange_rates">أسعار الصرف</string>
+    <string name="update_rates">تحديث أسعار الصرف</string>
+    <string name="rates_updated">تم تحديث أسعار الصرف</string>
+    <string name="rates_unchanged">لم تتغير أسعار الصرف</string>
+    <string name="rates_not_updated">تعذر تحديث أسعار الصرف</string>
     <string name="version">الإصدار</string>
 
     <string name="about">حول التطبيق</string>

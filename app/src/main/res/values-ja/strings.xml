@@ -54,6 +54,10 @@
     <string name="move_up">上へ移動</string>
     <string name="move_down">下へ移動</string>
     <string name="exchange_rates">為替レート</string>
+    <string name="update_rates">為替レートを更新</string>
+    <string name="rates_updated">為替レートを更新しました</string>
+    <string name="rates_unchanged">為替レートに変更はありません</string>
+    <string name="rates_not_updated">為替レートを更新できませんでした</string>
     <string name="version">バージョン</string>
 
     <string name="about">このアプリについて</string>

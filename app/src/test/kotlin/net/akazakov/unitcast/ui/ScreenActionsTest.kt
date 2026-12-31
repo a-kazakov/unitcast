@@ -25,6 +25,7 @@ import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
@@ -107,7 +108,7 @@ class ScreenActionsTest {
     fun `an ambiguous word offers its readings`() {
         screen.show(ounces, 310, actions = actions)
         screen.openReadings()
-        rule.onNodeWithText("ounces").assertIsSelected()
+        rule.onNode(hasTestTag(Tags.READING).and(hasText("ounces"))).assertIsSelected()
         rule.onNodeWithText("US fluid ounces").performClick()
         assertEquals(listOf("pick 2:4:1*fluid-ounce^1"), events)
         rule.onNodeWithTag(Tags.READING).assertDoesNotExist()
@@ -120,7 +121,7 @@ class ScreenActionsTest {
         rule.onNodeWithTag(Tags.ANSWER).assertTextContains("Birmingham, United Kingdom", substring = true)
         rule.onNodeWithTag(Tags.OPTION).assertTextContains("Birmingham, Alabama", substring = true)
         screen.openReadings()
-        rule.onNodeWithText("Birmingham, United Kingdom").assertIsSelected()
+        rule.onNode(hasTestTag(Tags.READING).and(hasText("Birmingham, United Kingdom"))).assertIsSelected()
         rule.onNodeWithText("Birmingham, Alabama").performClick()
         assertEquals(listOf("pick 7:17:@Birmingham, Alabama"), events)
     }

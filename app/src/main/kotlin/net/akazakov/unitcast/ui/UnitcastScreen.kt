@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.ui
 
+import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.rememberTransition
@@ -21,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -28,14 +30,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
+import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.rates.RefreshResult
 
 private const val FADE_OUT_MILLIS = 90
 private const val FADE_IN_MILLIS = 210
@@ -66,8 +71,11 @@ fun UnitcastScreen(viewModel: UnitcastViewModel, settingsViewModel: SettingsView
             { viewModel.onOpen(HistoryEntry(it, answer = ""), isExample = true) },
             viewModel::onClearHistory,
             settingsViewModel::onLanguagesChange,
+            settingsViewModel::onUpdateRates,
         )
     }
+    val updated by settingsViewModel.updated.collectAsStateWithLifecycle()
+    UpdateMessage(updated, settingsViewModel::onUpdateShown)
     UnitcastContent(
         state,
         field,
@@ -76,6 +84,23 @@ fun UnitcastScreen(viewModel: UnitcastViewModel, settingsViewModel: SettingsView
         // Read only while a page needs them.
         settings = { settingsViewModel.state.collectAsStateWithLifecycle().value },
     )
+}
+
+/** Says what an [update] of the rates has done, even if the user has left the settings since. */
+@Composable
+internal fun UpdateMessage(update: RefreshResult?, onShow: () -> Unit) {
+    val context = LocalContext.current
+    val currentOnShow by rememberUpdatedState(onShow)
+    LaunchedEffect(update) {
+        val message = when (update) {
+            RefreshResult.Updated -> R.string.rates_updated
+            RefreshResult.Fresh -> R.string.rates_unchanged
+            RefreshResult.Offline -> R.string.rates_not_updated
+            null -> return@LaunchedEffect
+        }
+        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+        currentOnShow()
+    }
 }
 
 internal class ScreenActions(
@@ -89,6 +114,7 @@ internal class ScreenActions(
     /** Returns what undoes it. */
     val onClearHistory: () -> () -> Unit = { {} },
     val onLanguagesChange: (List<String>) -> Unit = {},
+    val onUpdateRates: () -> Unit = {},
 )
 
 /** The app without its view models: the main screen, and the other pages on top of it. */
@@ -137,6 +163,7 @@ internal fun UnitcastContent(
             Page.Settings -> SettingsScreen(
                 settings(),
                 actions.onLanguagesChange,
+                actions.onUpdateRates,
                 onAddLanguage = { page = Page.AddLanguage },
                 onAbout = { page = Page.About },
                 onBack = { page = Page.Main },

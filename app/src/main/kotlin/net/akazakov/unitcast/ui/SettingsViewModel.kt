@@ -7,14 +7,17 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.engine.supportedLanguages
+import net.akazakov.unitcast.rates.RefreshResult
 import java.time.LocalDate
 
 /** What the settings show. */
@@ -28,16 +31,37 @@ data class SettingsState(
     val ratesDate: LocalDate,
     /** The version of the app. */
     val version: String,
+    /** The rates are being downloaded because the user has asked for it. */
+    val isUpdatingRates: Boolean = false,
 )
 
-class SettingsViewModel(private val languages: Languages, rates: Rates, version: String) : ViewModel() {
+class SettingsViewModel(private val languages: Languages, private val rates: Rates, version: String) : ViewModel() {
+    private val isUpdatingRates = MutableStateFlow(false)
+
+    /** What the last update of the rates did, until the user has been told. */
+    val updated: StateFlow<RefreshResult?>
+        field = MutableStateFlow(null)
+
     /** `null` until it is read from the disk. */
     val state: StateFlow<SettingsState?> =
-        combine(languages.active, rates.downloaded) { active, _ ->
-            SettingsState(active, supportedLanguages(), rates.current().date, version)
+        combine(languages.active, rates.downloaded, isUpdatingRates) { active, _, isUpdating ->
+            SettingsState(active, supportedLanguages(), rates.current().date, version, isUpdating)
         }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     fun onLanguagesChange(new: List<String>) = languages.choose(new)
+
+    /** Does nothing while an update is running. */
+    fun onUpdateRates() {
+        if (!isUpdatingRates.compareAndSet(expect = false, update = true)) return
+        viewModelScope.launch {
+            updated.value = rates.update()
+            isUpdatingRates.value = false
+        }
+    }
+
+    fun onUpdateShown() {
+        updated.value = null
+    }
 
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
