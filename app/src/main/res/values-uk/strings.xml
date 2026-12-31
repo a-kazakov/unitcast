@@ -54,6 +54,10 @@
     <string name="move_up">Перемістити вгору</string>
     <string name="move_down">Перемістити вниз</string>
     <string name="exchange_rates">Курси валют</string>
+    <string name="update_rates">Оновити курси валют</string>
+    <string name="rates_updated">Курси валют оновлено</string>
+    <string name="rates_unchanged">Курси валют не змінилися</string>
+    <string name="rates_not_updated">Не вдалося оновити курси валют</string>
     <string name="version">Версія</string>
 
     <string name="about">Про застосунок</string>

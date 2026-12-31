@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -62,13 +63,22 @@ internal fun AboutScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
+/** Opens the page at the [address]. Without a browser, nothing happens. */
+private fun UriHandler.open(address: String) {
+    try {
+        openUri(address)
+    } catch (_: IllegalArgumentException) {
+        // The device has no app for it.
+    }
+}
+
 @Composable
 private fun Links(links: List<Link>, modifier: Modifier = Modifier) {
     val browser = LocalUriHandler.current
     Column(modifier, spacedBy(ListItemDefaults.SegmentedGap)) {
         links.forEachIndexed { index, link ->
             SegmentedListItem(
-                { browser.openUri(link.address) },
+                { browser.open(link.address) },
                 ListItemDefaults.segmentedShapes(index, links.size),
                 trailingContent = { Icon(painterResource(R.drawable.ic_open), contentDescription = null) },
                 supportingContent = link.details?.let { { Text(stringResource(it)) } },

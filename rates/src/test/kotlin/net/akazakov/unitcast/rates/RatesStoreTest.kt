@@ -62,6 +62,24 @@ class RatesStoreTest {
     }
 
     @Test
+    fun `the user can ask for the rates of today again, whose values may have changed`() {
+        serve("/first", ratesFile("$snapshotDate", euros = "0.5"))
+        val store = store()
+
+        assertEquals(RefreshResult.Updated, store.update())
+        assertEquals(BigDecimal("0.5"), store.current().perDollar("EUR"))
+        assertEquals(BigDecimal("0.5"), store().current().perDollar("EUR"))
+        assertEquals(RefreshResult.Fresh, store.update())
+        assertEquals(listOf("/first", "/first"), requests)
+
+        server.removeContext("/first")
+        assertEquals(RefreshResult.Offline, store.update())
+        serve("/first", ratesFile("2020-01-01"))
+        assertEquals(RefreshResult.Fresh, store.update())
+        assertEquals(snapshotDate, store.current().date)
+    }
+
+    @Test
     fun `there is no request while the rates are from today`() {
         serve("/first", ratesFile("$tomorrow"))
 

@@ -14,6 +14,8 @@ internal fun download(source: URI, timeout: Int): String? = try {
     val connection = source.toURL().openConnection() as HttpURLConnection
     connection.connectTimeout = timeout
     connection.readTimeout = timeout
+    // Past the caches on the way, which may have an older file.
+    connection.setRequestProperty("Cache-Control", "no-cache")
     try {
         if (connection.responseCode == HttpURLConnection.HTTP_OK) connection.inputStream.use(::readText) else null
     } finally {

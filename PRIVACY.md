@@ -10,12 +10,12 @@ your device, except in a backup that you have turned on in Android.
 - **History**: your last 1,000 queries with their answers. "Clear" on the history page deletes all of them.
 - **Units**: which units you have lately used, how often and when, for up to 50 units. The units that you use most come
   first. Clearing the history does not change this.
-- **Settings**: the languages of your queries, if you have changed them.
+- **Settings**: the languages of your queries.
 - **Exchange rates**: the last ones that were downloaded.
 
-To choose the languages of your queries, the app asks Android which keyboards and languages are turned on. It does not
-store or send this. Uninstalling the app, or clearing its storage in the settings of Android, deletes everything on the
-device.
+At its first start, the app asks Android which keyboards and languages are turned on, to choose the languages of your
+queries. It stores only these, asks no more after that, and sends nothing of it. Uninstalling the app, or clearing its
+storage in the settings of Android, deletes everything on the device.
 
 ## Backup
 
@@ -25,10 +25,11 @@ usually Google; the developer has no access to it.
 
 ## Network
 
-The app goes online only to download the exchange rates of the day: when you open it, and every few hours while it is
-closed, but not if it has them already. It asks `latest.currency-api.pages.dev` (Cloudflare), and `cdn.jsdelivr.net`
-(jsDelivr) if the first one does not answer. Every phone downloads the same file. As with any download, these servers see
-your IP address, the time, and the version of Android and the model of your device, which Android adds to the request.
+The app goes online only to download the exchange rates of the day: when you open it and every few hours while it is
+closed, unless it has them already, and whenever you tap the update button in the settings. It asks
+`latest.currency-api.pages.dev` (Cloudflare), and `cdn.jsdelivr.net` (jsDelivr) if the first one does not answer. Every
+phone downloads the same file. As with any download, these servers see your IP address, the time, and the version of
+Android and the model of your device, which Android adds to the request.
 The request contains no query and no identifier of you. See the privacy policies of
 [Cloudflare](https://www.cloudflare.com/privacypolicy/) and [jsDelivr](https://www.jsdelivr.com/terms/privacy-policy).
 

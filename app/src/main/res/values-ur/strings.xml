@@ -54,6 +54,10 @@
     <string name="move_up">اوپر لے جائیں</string>
     <string name="move_down">نیچے لے جائیں</string>
     <string name="exchange_rates">شرح تبادلہ</string>
+    <string name="update_rates">شرح تبادلہ اپ ڈیٹ کریں</string>
+    <string name="rates_updated">شرح تبادلہ اپ ڈیٹ ہو گئی</string>
+    <string name="rates_unchanged">شرح تبادلہ تبدیل نہیں ہوئی</string>
+    <string name="rates_not_updated">شرح تبادلہ اپ ڈیٹ نہیں ہو سکی</string>
     <string name="version">ورژن</string>
 
     <string name="about">ایپ کے بارے میں</string>

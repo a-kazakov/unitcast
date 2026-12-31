@@ -54,6 +54,10 @@
     <string name="move_up">Yukarı taşı</string>
     <string name="move_down">Aşağı taşı</string>
     <string name="exchange_rates">Döviz kurları</string>
+    <string name="update_rates">Döviz kurlarını güncelle</string>
+    <string name="rates_updated">Döviz kurları güncellendi</string>
+    <string name="rates_unchanged">Döviz kurları değişmedi</string>
+    <string name="rates_not_updated">Döviz kurları güncellenemedi</string>
     <string name="version">Sürüm</string>
 
     <string name="about">Uygulama hakkında</string>

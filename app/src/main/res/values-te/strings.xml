@@ -54,6 +54,10 @@
     <string name="move_up">పైకి జరుపు</string>
     <string name="move_down">కిందికి జరుపు</string>
     <string name="exchange_rates">మారకపు రేట్లు</string>
+    <string name="update_rates">మారకపు రేట్లను అప్‌డేట్ చేయండి</string>
+    <string name="rates_updated">మారకపు రేట్లు అప్‌డేట్ అయ్యాయి</string>
+    <string name="rates_unchanged">మారకపు రేట్లు మారలేదు</string>
+    <string name="rates_not_updated">మారకపు రేట్లను అప్‌డేట్ చేయడం సాధ్యం కాలేదు</string>
     <string name="version">వెర్షన్</string>
 
     <string name="about">యాప్ గురించి</string>

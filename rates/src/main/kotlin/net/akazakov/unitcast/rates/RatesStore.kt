@@ -47,19 +47,30 @@ public class RatesStore internal constructor(
     public fun refresh(today: LocalDate): RefreshResult {
         val known = current().date
         if (known >= today) return RefreshResult.Fresh
-        val (text, rates) = sources.firstNotNullOfOrNull(::fetch) ?: (null to null)
+        val (text, rates) = fetch() ?: (null to null)
         return when {
             text == null || rates == null || rates.date < known -> RefreshResult.Offline
-
             rates.date == known -> RefreshResult.Fresh
-
-            else -> {
-                newest = rates
-                save(text)
-                RefreshResult.Updated
-            }
+            else -> replace(text, rates)
         }
     }
+
+    /** Downloads the rates even if those of today are here, because their values may have changed. */
+    @Synchronized
+    public fun update(): RefreshResult {
+        val known = current()
+        val (text, rates) = fetch() ?: return RefreshResult.Offline
+        return if (rates.date < known.date || rates.isSameAs(known)) RefreshResult.Fresh else replace(text, rates)
+    }
+
+    private fun replace(text: String, rates: ExchangeRates): RefreshResult {
+        newest = rates
+        save(text)
+        return RefreshResult.Updated
+    }
+
+    /** From the first source that has usable rates. */
+    private fun fetch(): Pair<String, ExchangeRates>? = sources.firstNotNullOfOrNull(::fetch)
 
     private fun fetch(source: URI): Pair<String, ExchangeRates>? {
         val text = download(source, timeout)

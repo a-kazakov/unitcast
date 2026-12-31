@@ -64,7 +64,7 @@ internal class LanguageOrder(languages: List<String>, private val onChange: (Lis
 
     private fun change(new: List<String>) {
         languages = new
-        // A row that returns to its place changes nothing, and the list goes on following the keyboards.
+        // A row that returns to its place changes nothing.
         if (new != stored) {
             stored = new
             onChange(new)

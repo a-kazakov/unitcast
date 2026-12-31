@@ -54,6 +54,10 @@
     <string name="move_up">மேலே நகர்த்து</string>
     <string name="move_down">கீழே நகர்த்து</string>
     <string name="exchange_rates">நாணய மாற்று விகிதங்கள்</string>
+    <string name="update_rates">நாணய மாற்று விகிதங்களைப் புதுப்பி</string>
+    <string name="rates_updated">நாணய மாற்று விகிதங்கள் புதுப்பிக்கப்பட்டன</string>
+    <string name="rates_unchanged">நாணய மாற்று விகிதங்கள் மாறவில்லை</string>
+    <string name="rates_not_updated">நாணய மாற்று விகிதங்களைப் புதுப்பிக்க முடியவில்லை</string>
     <string name="version">பதிப்பு</string>
 
     <string name="about">செயலி பற்றி</string>

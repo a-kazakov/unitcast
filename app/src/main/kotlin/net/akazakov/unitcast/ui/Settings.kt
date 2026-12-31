@@ -1,5 +1,11 @@
 package net.akazakov.unitcast.ui
 
+import androidx.annotation.StringRes
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -41,11 +47,14 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
+private const val TURN_MILLIS = 1_000
+
 /** The active languages, which the user can change, facts about the app, and the way to the page about it. */
 @Composable
 internal fun SettingsScreen(
     state: SettingsState?,
     onLanguagesChange: (List<String>) -> Unit,
+    onUpdateRates: () -> Unit,
     onAddLanguage: () -> Unit,
     onAbout: () -> Unit,
     onBack: () -> Unit,
@@ -78,7 +87,7 @@ internal fun SettingsScreen(
                 )
             }
             if (canAdd) item { AddRow(Position(rows - 1, rows), onAddLanguage) }
-            item { Facts(state, onAbout, Modifier.padding(vertical = 24.dp)) }
+            item { Facts(state, onUpdateRates, onAbout, Modifier.padding(vertical = 24.dp)) }
         }
     }
 }
@@ -175,31 +184,66 @@ private fun AddRow(position: Position, onClick: () -> Unit) {
     }
 }
 
-/** What the user can only read, and the way to the page about the app. */
+/** Facts, of which only the exchange rates can be updated, and the way to the page about the app. */
 @Composable
-private fun Facts(state: SettingsState, onAbout: () -> Unit, modifier: Modifier = Modifier) {
-    val facts = listOf(
-        R.string.exchange_rates to longDate(state.ratesDate, stringResource(R.string.language)),
-        R.string.version to state.version,
-    )
+private fun Facts(
+    state: SettingsState,
+    onUpdateRates: () -> Unit,
+    onAbout: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Column(modifier, spacedBy(ListItemDefaults.SegmentedGap)) {
-        facts.forEachIndexed { index, (name, value) ->
-            SegmentedListItem(
-                ListItemDefaults.segmentedShapes(index, facts.size + 1),
-                Modifier.semantics(mergeDescendants = true) {},
-                supportingContent = { Text(value) },
-                colors = rowColors(),
-            ) {
-                Text(stringResource(name))
-            }
-        }
+        Fact(
+            R.string.exchange_rates,
+            longDate(state.ratesDate, stringResource(R.string.language)),
+            Position(0, 3),
+            trailingContent = { UpdateButton(state.isUpdatingRates, onUpdateRates) },
+        )
+        Fact(R.string.version, state.version, Position(1, 3))
         SegmentedListItem(
             onAbout,
-            ListItemDefaults.segmentedShapes(facts.size, facts.size + 1),
+            ListItemDefaults.segmentedShapes(2, 3),
             colors = rowColors(),
         ) {
             Text(stringResource(R.string.about))
         }
+    }
+}
+
+@Composable
+private fun Fact(
+    @StringRes name: Int,
+    value: String,
+    position: Position,
+    modifier: Modifier = Modifier,
+    trailingContent: (@Composable () -> Unit)? = null,
+) {
+    SegmentedListItem(
+        ListItemDefaults.segmentedShapes(position.index, position.count),
+        modifier.semantics(mergeDescendants = true) {},
+        trailingContent = trailingContent,
+        supportingContent = { Text(value) },
+        colors = rowColors(),
+    ) {
+        Text(stringResource(name))
+    }
+}
+
+/** Its icon turns while the rates are downloaded. */
+@Composable
+private fun UpdateButton(isUpdating: Boolean, onClick: () -> Unit) {
+    val turn = if (isUpdating) {
+        val endless = rememberInfiniteTransition()
+        endless.animateFloat(0f, 360f, infiniteRepeatable(tween(TURN_MILLIS, easing = LinearEasing)))
+    } else {
+        null
+    }
+    IconButton(onClick) {
+        Icon(
+            painterResource(R.drawable.ic_refresh),
+            stringResource(R.string.update_rates),
+            Modifier.graphicsLayer { rotationZ = turn?.value ?: 0f },
+        )
     }
 }
 

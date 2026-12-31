@@ -54,6 +54,10 @@
     <string name="move_up">Sposta su</string>
     <string name="move_down">Sposta giù</string>
     <string name="exchange_rates">Tassi di cambio</string>
+    <string name="update_rates">Aggiorna i tassi di cambio</string>
+    <string name="rates_updated">Tassi di cambio aggiornati</string>
+    <string name="rates_unchanged">I tassi di cambio non sono cambiati</string>
+    <string name="rates_not_updated">Impossibile aggiornare i tassi di cambio</string>
     <string name="version">Versione</string>
 
     <string name="about">Informazioni sull\'app</string>

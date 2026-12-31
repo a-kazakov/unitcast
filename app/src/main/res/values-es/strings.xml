@@ -54,6 +54,10 @@
     <string name="move_up">Subir</string>
     <string name="move_down">Bajar</string>
     <string name="exchange_rates">Tipos de cambio</string>
+    <string name="update_rates">Actualizar los tipos de cambio</string>
+    <string name="rates_updated">Tipos de cambio actualizados</string>
+    <string name="rates_unchanged">Los tipos de cambio no han cambiado</string>
+    <string name="rates_not_updated">No se han podido actualizar los tipos de cambio</string>
     <string name="version">Versión</string>
 
     <string name="about">Acerca de la aplicación</string>

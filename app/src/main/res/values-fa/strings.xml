@@ -54,6 +54,10 @@
     <string name="move_up">انتقال به بالا</string>
     <string name="move_down">انتقال به پایین</string>
     <string name="exchange_rates">نرخ ارز</string>
+    <string name="update_rates">به‌روزرسانی نرخ ارز</string>
+    <string name="rates_updated">نرخ ارز به‌روزرسانی شد</string>
+    <string name="rates_unchanged">نرخ ارز تغییری نکرده است</string>
+    <string name="rates_not_updated">نرخ ارز به‌روزرسانی نشد</string>
     <string name="version">نسخه</string>
 
     <string name="about">درباره برنامه</string>

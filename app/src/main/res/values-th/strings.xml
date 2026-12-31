@@ -54,6 +54,10 @@
     <string name="move_up">เลื่อนขึ้น</string>
     <string name="move_down">เลื่อนลง</string>
     <string name="exchange_rates">อัตราแลกเปลี่ยน</string>
+    <string name="update_rates">อัปเดตอัตราแลกเปลี่ยน</string>
+    <string name="rates_updated">อัปเดตอัตราแลกเปลี่ยนแล้ว</string>
+    <string name="rates_unchanged">อัตราแลกเปลี่ยนไม่เปลี่ยนแปลง</string>
+    <string name="rates_not_updated">อัปเดตอัตราแลกเปลี่ยนไม่ได้</string>
     <string name="version">เวอร์ชัน</string>
 
     <string name="about">เกี่ยวกับแอป</string>

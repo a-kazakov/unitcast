@@ -58,7 +58,7 @@ class UserData(
         store.data.map { UnitScores.decoded(it[UNITS]).ranked() }.distinctUntilChanged()
             .shareIn(scope, SharingStarted.Eagerly, replay = 1)
 
-    /** The choice of the user, or `null` before the first one. The first value waits for the disk. */
+    /** The languages of the queries, or `null` before the first start. The first value waits for the disk. */
     val languages: Flow<List<String>?> =
         store.data.map { it[LANGUAGES]?.lines() }.distinctUntilChanged()
             .shareIn(scope, SharingStarted.Eagerly, replay = 1)
@@ -84,6 +84,11 @@ class UserData(
     }
 
     fun chooseLanguages(languages: List<String>) = change { it[LANGUAGES] = languages.joinToString("\n") }
+
+    /** Stores the [first] list, unless there is one. */
+    fun setUpLanguages(first: () -> List<String>) = change {
+        if (LANGUAGES !in it) it[LANGUAGES] = first().joinToString("\n")
+    }
 
     private fun change(edit: (MutablePreferences) -> Unit) {
         scope.launch { store.edit(edit) }

@@ -54,6 +54,10 @@
     <string name="move_up">Monter</string>
     <string name="move_down">Descendre</string>
     <string name="exchange_rates">Taux de change</string>
+    <string name="update_rates">Actualiser les taux de change</string>
+    <string name="rates_updated">Taux de change actualisés</string>
+    <string name="rates_unchanged">Les taux de change n\'ont pas changé</string>
+    <string name="rates_not_updated">Impossible d\'actualiser les taux de change</string>
     <string name="version">Version</string>
 
     <string name="about">À propos</string>

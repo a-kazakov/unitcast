@@ -17,6 +17,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+private const val MANY_WORDS = "(4 m * 5 m + 3 m * 2.5 m) at €14/m²/month"
+
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h640dp-mdpi")
 class ScreenshotTest {
@@ -87,6 +89,17 @@ class ScreenshotTest {
         show(birmingham, 340)
         openReadings()
     }
+
+    /** Many ambiguous words, also in denominators and with an exponent. */
+    @Test
+    fun readings_many() = capture("readings_many") { show(result(MANY_WORDS), 260) }
+
+    @Test
+    fun readings_many_dark() = capture("readings_many_dark") { show(result(MANY_WORDS), 260, dark = true) }
+
+    @Test
+    @Config(fontScale = 2f)
+    fun places_font_200() = capture("places_font_200") { show(result("3 pm Portland in UTC"), 260) }
 
     @Test fun history() = capture("history") {
         show(ounces, 0)
@@ -240,6 +253,10 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "hi-rIN-w411dp-h915dp-mdpi")
     fun hindi_vowel_signs() = capture("hindi_vowel_signs") { showIn("hi", "5 फुट 3 इंच सेमी में") }
+
+    @Test
+    @Config(qualifiers = "es-rES-w411dp-h915dp-mdpi")
+    fun spanish_readings() = capture("spanish_readings") { showIn("es", "sin(30)") }
 
     /** Long words on a narrow screen. */
     @Test

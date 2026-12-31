@@ -16,7 +16,6 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performFirstLinkClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.core.graphics.Insets
@@ -79,14 +78,14 @@ class MainActivityTest {
 
     @Test
     @Config(qualifiers = "de-rDE")
-    fun `the app speaks the language of the system, also after a change`() {
+    fun `the app speaks the language of the system, also after a change, but the queries keep theirs`() {
         rule.onNodeWithTag(Tags.FIELD).performTextInput("20 Meilen in km")
         rule.waitUntilAtLeastOneExists(hasText("20 Meilen → Kilometer"), TIMEOUT_MILLIS)
 
         RuntimeEnvironment.setQualifiers("+ar-rEG-ldrtl")
         rule.activityRule.scenario.recreate()
-        rule.onNodeWithTag(Tags.FIELD).performTextReplacement("20 ميل بالكيلومتر")
-        rule.waitUntilAtLeastOneExists(hasText(ShownText("20 ميلاً ← كيلومتر").text), TIMEOUT_MILLIS)
+        rule.onNodeWithTag(Tags.FIELD).performTextReplacement("30 Meilen in km")
+        rule.waitUntilAtLeastOneExists(hasText(ShownText("30 ميلاً ← كيلومتر").text), TIMEOUT_MILLIS)
     }
 
     @Test
@@ -225,7 +224,7 @@ class MainActivityTest {
         rule.onNodeWithTag(Tags.FIELD).performTextInput("8 oz")
         rule.waitUntilAtLeastOneExists(hasText("8 ounces"), TIMEOUT_MILLIS)
 
-        rule.onNodeWithTag(Tags.PARSED).performFirstLinkClick()
+        rule.onAllNodesWithTag(Tags.WORD).onFirst().performClick()
         val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         assertTrue("the menu closes the keyboard", shadowOf(keyboard).isSoftInputVisible)
         rule.onNodeWithText("US fluid ounces").performClick()

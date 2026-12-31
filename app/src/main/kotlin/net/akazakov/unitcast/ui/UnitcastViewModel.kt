@@ -128,10 +128,9 @@ class UnitcastViewModel(
         return { userData.restoreHistory(cleared) }
     }
 
-    /** The screen is visible again: the time, the time zone, the rates and the keyboards may have changed. */
+    /** The screen is visible again: the time, the time zone and the rates may have changed. */
     fun onStart() {
         change(Input::again)
-        languages.followDevice()
         viewModelScope.launch { rates.refresh(LocalDate.now(ZoneOffset.UTC)) }
     }
 

@@ -54,6 +54,10 @@
     <string name="move_up">वर हलवा</string>
     <string name="move_down">खाली हलवा</string>
     <string name="exchange_rates">विनिमय दर</string>
+    <string name="update_rates">विनिमय दर अपडेट करा</string>
+    <string name="rates_updated">विनिमय दर अपडेट झाले</string>
+    <string name="rates_unchanged">विनिमय दर बदललेले नाहीत</string>
+    <string name="rates_not_updated">विनिमय दर अपडेट करता आले नाहीत</string>
     <string name="version">आवृत्ती</string>
 
     <string name="about">अ‍ॅपविषयी</string>

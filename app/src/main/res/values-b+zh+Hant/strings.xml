@@ -54,6 +54,10 @@
     <string name="move_up">上移</string>
     <string name="move_down">下移</string>
     <string name="exchange_rates">匯率</string>
+    <string name="update_rates">更新匯率</string>
+    <string name="rates_updated">匯率已更新</string>
+    <string name="rates_unchanged">匯率沒有變化</string>
+    <string name="rates_not_updated">無法更新匯率</string>
     <string name="version">版本</string>
 
     <string name="about">關於</string>

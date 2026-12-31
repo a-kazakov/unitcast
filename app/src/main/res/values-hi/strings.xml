@@ -54,6 +54,10 @@
     <string name="move_up">ऊपर ले जाएँ</string>
     <string name="move_down">नीचे ले जाएँ</string>
     <string name="exchange_rates">विनिमय दरें</string>
+    <string name="update_rates">विनिमय दरें अपडेट करें</string>
+    <string name="rates_updated">विनिमय दरें अपडेट हो गईं</string>
+    <string name="rates_unchanged">विनिमय दरें नहीं बदली हैं</string>
+    <string name="rates_not_updated">विनिमय दरें अपडेट नहीं हो सकीं</string>
     <string name="version">वर्शन</string>
 
     <string name="about">ऐप्लिकेशन के बारे में</string>
