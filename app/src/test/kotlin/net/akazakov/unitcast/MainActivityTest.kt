@@ -120,12 +120,22 @@ class MainActivityTest {
 
     @Test
     fun `a tap on an example answers it, and the keyboard stays open`() {
-        rule.waitUntilAtLeastOneExists(hasText("sqrt(3^2 + 4^2)"), TIMEOUT_MILLIS)
-        rule.onNodeWithText("sqrt(3^2 + 4^2)").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.ANSWER).and(hasText("5")), TIMEOUT_MILLIS)
-        rule.onNodeWithTag(Tags.FIELD).assertTextContains("sqrt(3^2 + 4^2)").assertIsFocused()
+        rule.waitUntilAtLeastOneExists(hasText("2 m in ft"), TIMEOUT_MILLIS)
+        rule.onNodeWithText("2 m in ft").performClick()
+        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.ANSWER).and(hasText("6.56 ft")), TIMEOUT_MILLIS)
+        rule.onNodeWithTag(Tags.FIELD).assertTextContains("2 m in ft").assertIsFocused()
         val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         assertTrue(shadowOf(keyboard).isSoftInputVisible)
+    }
+
+    @Test
+    @Config(qualifiers = "en-rCA")
+    fun `the currency of the country of the phone is the first answer`() {
+        rule.onNodeWithTag(Tags.FIELD).performTextInput("100 eur")
+        rule.waitUntilAtLeastOneExists(
+            hasTestTag(Tags.ANSWER).and(hasText("CAD", substring = true)),
+            TIMEOUT_MILLIS,
+        )
     }
 
     @Test

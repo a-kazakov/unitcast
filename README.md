@@ -8,19 +8,20 @@ see how your question was understood.
 
 | You type | You get |
 |---|---|
-| `5 miles in km` | 8.04672 km |
-| `100 usd in eur` | today's rate |
-| `240 miles at 60 mph` | 4 h |
+| `€100` | today's rate, your country's currency first |
+| `2 m in ft` | 6.56 ft |
+| `30 °C` | 86 °F |
+| `176 cm` | 5.77 ft, 5 ft 9.29 in, 1.76 m and more |
+| `90 mi at 60 mph` | 1.5 h |
 | `$30/h for 90 min` | 45.00 USD |
-| `176 cm to ft+in` | 5 ft 9.29 in |
-| `3 pm Seattle in London` | 11:00 pm in London, United Kingdom, and 6:00 pm in London, Ontario |
+| `3 pm London` | the time where you are |
 | `20% off 80` | 64 |
-| `sqrt(3^2 + 4^2)` | 5 |
+| `sqrt(16)` | 4 |
 
-You can mix all of this in one calculation: `(20 eur + 10 usd)/mo over 3 months`.
+You can mix all of this in one calculation: `($20 + €10)/mo for 3 mo`.
 
 If a word in what you convert has several meanings, like the ounces in `8 oz`, it has a menu above the answer, where you
-pick the right one. If the word for what you want to get has several meanings, as in `100 eur in dollars`, there is no
+pick the right one. If the word for what you want to get has several meanings, as in `€10 in dollars`, there is no
 menu: you get a list with an answer for each of them.
 
 ## Install

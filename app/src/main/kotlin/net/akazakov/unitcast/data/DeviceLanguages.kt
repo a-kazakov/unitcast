@@ -4,6 +4,8 @@ import android.content.Context
 import android.os.LocaleList
 import android.view.inputmethod.InputMethodManager
 import android.view.inputmethod.InputMethodSubtype
+import androidx.core.app.LocaleManagerCompat
+import java.util.Locale
 
 /** The BCP 47 tags of the enabled keyboards, the current one first. */
 internal fun keyboardTags(context: Context): List<String> {
@@ -14,6 +16,10 @@ internal fun keyboardTags(context: Context): List<String> {
 
 /** The BCP 47 tags of the languages of the system, the preferred one first. */
 internal fun systemTags(): List<String> = LocaleList.getDefault().toLanguageTags().split(',')
+
+/** The first locale of the system. The language that the user has chosen for the app does not change it. */
+internal fun systemLocale(context: Context): Locale =
+    LocaleManagerCompat.getSystemLocales(context)[0] ?: Locale.getDefault()
 
 /** Voice input is not a keyboard. Some keyboards have no tag but only a locale, such as `en_US`. */
 @Suppress("DEPRECATION")

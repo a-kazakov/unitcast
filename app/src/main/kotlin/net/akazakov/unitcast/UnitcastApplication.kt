@@ -17,6 +17,7 @@ import net.akazakov.unitcast.data.RatesWorker
 import net.akazakov.unitcast.data.StoredRates
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.keyboardTags
+import net.akazakov.unitcast.data.systemLocale
 import net.akazakov.unitcast.data.systemTags
 import net.akazakov.unitcast.engine.languageOf
 import net.akazakov.unitcast.rates.RatesStore
@@ -53,6 +54,7 @@ class Services(application: Application) {
         scope,
         activeLanguages = languages.active,
         shownLanguage = { application.getString(R.string.language) },
+        home = { systemLocale(application) },
         rates::current,
         is24Hour = { DateFormat.is24HourFormat(application) },
         favourites = { userData.favourites.first() },

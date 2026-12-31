@@ -20,16 +20,13 @@
     <string name="how_it_works">یک تبدیل یا محاسبه را با کلمات معمولی بنویسید.</string>
     <string name="try_this">امتحان کنید:</string>
     <string-array name="examples">
-        <item>۲۰ دلار به یورو</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>۲۰٪ تخفیف روی ۸۰</item>
-        <item>(۲۰ یورو + ۱۰ دلار) / ۳</item>
-        <item>۳۷ درجه سانتی‌گراد به فارنهایت</item>
-        <item>sin(۳۰ درجه)</item>
-        <item>۱۵:۰۰ به وقت توکیو</item>
-        <item>pi * (5 سانت)^2</item>
-        <item>ساعتی ۱۵ دلار برای ۹۰ دقیقه</item>
-        <item>۵ مایل چند کیلومتر است</item>
+        <item>۱۰۰ دلار</item>
+        <item>۶ فوت به سانت</item>
+        <item>۹۵ °F</item>
+        <item>۸۰ با ۲۰٪ تخفیف</item>
+        <item>۲۰ دلار + ۱۰ یورو</item>
+        <item>sqrt(۱۶)</item>
+        <item>۱۵:۰۰ دبی</item>
     </string-array>
 
     <string name="unfinished">عبارت کامل نیست</string>

@@ -44,7 +44,7 @@ class ExamplesTest {
     fun `phone, keyboard open`() = check(rows = 6, keyboard = 340)
 
     @Test
-    fun `phone, keyboard closed`() = check(rows = 10, keyboard = 0)
+    fun `phone, keyboard closed`() = check(rows = 7, keyboard = 0)
 
     @Test
     @Config(fontScale = 2f)
@@ -111,10 +111,10 @@ class ExamplesTest {
     fun `the examples are in the language of the app if it is active, and otherwise in the first active one`() {
         screen.show(null, 340)
         screen.state = screen.state.copy(languages = listOf("ja", "en"))
-        rule.onNodeWithText("20 usd in eur").assertExists()
+        rule.onNodeWithText("€100").assertExists()
         screen.state = screen.state.copy(languages = listOf("ja", "de"))
-        rule.onNodeWithText("20 usd in eur").assertDoesNotExist()
-        rule.onNodeWithText("20ドルをユーロに").assertExists()
+        rule.onNodeWithText("€100").assertDoesNotExist()
+        rule.onNodeWithText("\$100").assertExists()
     }
 
     @Test

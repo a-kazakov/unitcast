@@ -20,16 +20,13 @@
     <string name="how_it_works">Écrivez une conversion ou un calcul avec des mots simples.</string>
     <string name="try_this">Par exemple :</string>
     <string-array name="examples">
-        <item>20 dollars en euros</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>20 % de réduction sur 80</item>
-        <item>(20 euros + 10 dollars) / 3</item>
-        <item>180 °C en °F</item>
-        <item>sin(30 degrés)</item>
-        <item>15:00 à Tokyo</item>
-        <item>pi * (5 cm)^2</item>
-        <item>15 €/h * 90 min</item>
-        <item>combien de km dans 5 miles</item>
+        <item>100 $</item>
+        <item>6 ft en cm</item>
+        <item>95 °F</item>
+        <item>20 % de remise sur 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15 h New York</item>
     </string-array>
 
     <string name="unfinished">La requête n\'est pas terminée</string>

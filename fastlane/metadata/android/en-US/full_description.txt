@@ -1,13 +1,13 @@
-A unit and currency converter with one text field. You type what you want to convert, you get the answer:
+A unit and currency converter with one text field. Type it, get the answer:
 
-5 miles in km
-100 usd in eur
-176 cm to ft+in
-3 pm Seattle in London
+€100
+2 m in ft
+30 °C
+3 pm London
 
-There are no categories to browse and no From and To boxes: you use your normal keyboard. If you type just 176 cm, you see it in all the common units at once.
+There are no categories to browse and no From and To boxes: you use your normal keyboard. If you leave out the target, you see all the common units at once.
 
-It can also calculate, with the units in place: (20 eur + 10 usd) / 3, 240 miles at 60 mph, 20% off 80, and the functions of a scientific calculator.
+It can also calculate, with or without units: $20 + €10, 20% off 80, sqrt(16).
 
 You can type in your own language, or in several at once.
 

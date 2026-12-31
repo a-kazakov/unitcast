@@ -20,16 +20,13 @@
     <string name="how_it_works">換算や計算をふだんの言葉で入力してください。</string>
     <string name="try_this">例：</string>
     <string-array name="examples">
-        <item>20ドルをユーロに</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>5000円の30%引き</item>
-        <item>(20ユーロ + 10ドル) / 3</item>
-        <item>華氏350度を摂氏に</item>
-        <item>sin(30度)</item>
-        <item>午後3時 東京</item>
-        <item>pi * (5cm)^2</item>
-        <item>1200円/時間 * 90分</item>
-        <item>5マイルは何キロ</item>
+        <item>$100</item>
+        <item>6ftをcmに</item>
+        <item>95°F</item>
+        <item>80の20%引き</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>ロンドン15時</item>
     </string-array>
 
     <string name="unfinished">入力が途中です</string>

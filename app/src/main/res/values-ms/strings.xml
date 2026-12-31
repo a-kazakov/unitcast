@@ -20,16 +20,13 @@
     <string name="how_it_works">Taip penukaran atau pengiraan dengan perkataan biasa.</string>
     <string name="try_this">Cuba ini:</string>
     <string-array name="examples">
-        <item>20 dolar ke ringgit</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>RM80 tolak 20%</item>
-        <item>(20 euro + 10 dolar) / 3</item>
-        <item>38 darjah celsius ke fahrenheit</item>
-        <item>sin(30 darjah)</item>
-        <item>pukul 3 petang waktu Tokyo</item>
-        <item>pi * (5 cm)^2</item>
-        <item>RM15 sejam x 90 minit</item>
-        <item>5 kaki 7 inci berapa cm</item>
+        <item>$100</item>
+        <item>6 kaki ke cm</item>
+        <item>95 °F</item>
+        <item>80 tolak 20%</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>3 petang London</item>
     </string-array>
 
     <string name="unfinished">Pertanyaan belum lengkap</string>

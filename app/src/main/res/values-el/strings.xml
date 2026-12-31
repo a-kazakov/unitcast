@@ -20,16 +20,13 @@
     <string name="how_it_works">Γράψτε μια μετατροπή ή έναν υπολογισμό με απλά λόγια.</string>
     <string name="try_this">Για παράδειγμα:</string>
     <string-array name="examples">
-        <item>20 δολάρια σε ευρώ</item>
-        <item>sqrt(3^2 + 4^2)</item>
+        <item>100 $</item>
+        <item>6 πόδια σε cm</item>
+        <item>95 °F</item>
         <item>20% έκπτωση σε 80</item>
-        <item>(20 ευρώ + 10 δολάρια) / 3</item>
-        <item>180 °C σε °F</item>
-        <item>sin(30 μοίρες)</item>
-        <item>15:00 ώρα Τόκιο</item>
-        <item>pi * (5 cm)^2</item>
-        <item>10 €/ώρα * 90 λεπτά</item>
-        <item>πόσα χλμ είναι 5 μίλια</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Λονδίνο</item>
     </string-array>
 
     <string name="unfinished">Το ερώτημα δεν έχει ολοκληρωθεί</string>

@@ -39,6 +39,8 @@ class EngineCalculator(
     private val scope: CoroutineScope,
     private val activeLanguages: Flow<List<String>>,
     private val shownLanguage: () -> String,
+    /** The locale of the system, whatever language the user has chosen for the app. */
+    private val home: () -> Locale,
     private val rates: () -> ExchangeRates,
     private val is24Hour: () -> Boolean,
     private val favourites: suspend () -> Map<String, Double>,
@@ -55,7 +57,7 @@ class EngineCalculator(
         withContext(Dispatchers.Default) {
             val current = rates()
             val locale = Locale.getDefault(Locale.Category.FORMAT)
-            val liked = favourites()
+            val liked = favourites().withLocalCurrency(home(), current)
             val spoken = languageScores()
             val now = Instant.now()
             val zone = ZoneId.systemDefault()

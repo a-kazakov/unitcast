@@ -20,16 +20,13 @@
     <string name="how_it_works">변환하거나 계산할 내용을 평소 쓰는 말로 입력하세요.</string>
     <string name="try_this">예:</string>
     <string-array name="examples">
-        <item>20달러를 원으로</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>8만원에서 20% 할인</item>
-        <item>(20유로 + 10달러) / 3</item>
-        <item>화씨 95도를 섭씨로</item>
-        <item>sin(30도)</item>
-        <item>오후 3시 도쿄</item>
-        <item>pi * (5cm)^2</item>
-        <item>시급 12000원 * 90분</item>
-        <item>30평은 몇 제곱미터</item>
+        <item>$100</item>
+        <item>6피트를 cm로</item>
+        <item>95°F</item>
+        <item>8만원 20% 할인</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>뉴욕 오후 3시</item>
     </string-array>
 
     <string name="unfinished">입력이 끝나지 않았습니다</string>

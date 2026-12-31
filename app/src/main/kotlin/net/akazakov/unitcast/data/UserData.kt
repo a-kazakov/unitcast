@@ -53,15 +53,15 @@ class UserData(
         store.data.map { it[HISTORY] }.distinctUntilChanged().map(::readHistory)
             .stateIn(scope, SharingStarted.Eagerly, emptyList())
 
-    /** The scores of the units that the user has recently used, the highest first. The first map waits for the disk. */
-    val favourites: Flow<Map<String, Double>> =
-        store.data.map { Scores.decoded(it[UNITS]).ranked() }.distinctUntilChanged()
-            .shareIn(scope, SharingStarted.Eagerly, replay = 1)
+    /**
+     * The scores of the units that the user has recently used, the highest first. The first map waits for the disk.
+     * Every
+     * collector gets the scores of the moment when it starts, because they fade even without a new use.
+     */
+    val favourites: Flow<Map<String, Double>> = scoresIn(UNITS)
 
     /** The same for the languages in which the user has recently written. */
-    val languageScores: Flow<Map<String, Double>> =
-        store.data.map { Scores.decoded(it[LANGUAGE_SCORES]).ranked() }.distinctUntilChanged()
-            .shareIn(scope, SharingStarted.Eagerly, replay = 1)
+    val languageScores: Flow<Map<String, Double>> = scoresIn(LANGUAGE_SCORES)
 
     /** The languages of the queries, or `null` before the first launch. The first value waits for the disk. */
     val languages: Flow<List<String>?> =
@@ -95,6 +95,11 @@ class UserData(
     fun setUpLanguages(first: () -> List<String>) = change {
         if (LANGUAGES !in it) it[LANGUAGES] = first().joinToString("\n")
     }
+
+    private fun scoresIn(list: Preferences.Key<String>): Flow<Map<String, Double>> =
+        store.data.map { it[list] }.distinctUntilChanged().map(Scores::decoded)
+            .shareIn(scope, SharingStarted.Eagerly, replay = 1)
+            .map { it.ranked(clock.instant()) }
 
     private fun count(list: Preferences.Key<String>, added: Set<String>, removed: Set<String>) = change { data ->
         data[list] = Scores.decoded(data[list]).after(added, removed, clock.instant()).encoded()

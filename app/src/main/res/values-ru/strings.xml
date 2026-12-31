@@ -20,16 +20,13 @@
     <string name="how_it_works">Напишите обычными словами, что перевести или посчитать.</string>
     <string name="try_this">Например:</string>
     <string-array name="examples">
-        <item>20 долларов в евро</item>
-        <item>sqrt(3^2 + 4^2)</item>
+        <item>100 $</item>
+        <item>6 футов в см</item>
+        <item>95 °F</item>
         <item>скидка 20% на 80</item>
-        <item>(20 евро + 10 долларов) / 3</item>
-        <item>180 фунтов в кг</item>
-        <item>sin(30 градусов)</item>
-        <item>15:00 по Токио</item>
-        <item>pi * (5 см)^2</item>
-        <item>500 рублей/час * 90 мин</item>
-        <item>сколько км в 5 милях</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Лондон</item>
     </string-array>
 
     <string name="unfinished">Запрос не закончен</string>

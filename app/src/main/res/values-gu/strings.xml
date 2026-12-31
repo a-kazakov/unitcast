@@ -20,16 +20,13 @@
     <string name="how_it_works">જે રૂપાંતર કે ગણતરી કરવી હોય તે સાદા શબ્દોમાં લખો.</string>
     <string name="try_this">જેમ કે:</string>
     <string-array name="examples">
-        <item>100 ડોલર એટલે કેટલા રૂપિયા</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>1000 રૂપિયા પર 20% છૂટ</item>
-        <item>(20 યુરો + 10 ડોલર) / 3</item>
-        <item>5 ફૂટ 7 ઇંચ સેમીમાં</item>
-        <item>sin(30 અંશ)</item>
-        <item>સાંજે 5 વાગ્યે ટોક્યો</item>
-        <item>pi * (5 સેમી)^2</item>
-        <item>500 રૂપિયા/કલાક * 90 મિનિટ</item>
-        <item>5 માઇલ એટલે કેટલા કિલોમીટર</item>
+        <item>$100</item>
+        <item>6 ફૂટ સેમીમાં</item>
+        <item>95 °F</item>
+        <item>80 પર 20% છૂટ</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>સાંજે 5 વાગ્યે લંડન</item>
     </string-array>
 
     <string name="unfinished">ઇનપુટ અધૂરું છે</string>

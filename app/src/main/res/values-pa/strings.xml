@@ -20,16 +20,13 @@
     <string name="how_it_works">ਜੋ ਬਦਲਣਾ ਜਾਂ ਹਿਸਾਬ ਕਰਨਾ ਹੈ, ਉਸ ਨੂੰ ਆਮ ਸ਼ਬਦਾਂ ਵਿੱਚ ਲਿਖੋ।</string>
     <string name="try_this">ਜਿਵੇਂ:</string>
     <string-array name="examples">
-        <item>100 ਡਾਲਰ ਕਿੰਨੇ ਰੁਪਏ</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>800 ਰੁਪਏ \'ਤੇ 20% ਛੋਟ</item>
-        <item>(20 ਯੂਰੋ + 10 ਡਾਲਰ) / 3</item>
-        <item>5 ਫੁੱਟ 8 ਇੰਚ ਸੈਂਟੀਮੀਟਰ ਵਿੱਚ</item>
-        <item>sin(30 ਡਿਗਰੀ)</item>
-        <item>ਸ਼ਾਮ 5 ਵਜੇ ਟੋਕੀਓ</item>
-        <item>pi * (5 ਸੈਮੀ)^2</item>
-        <item>80 ਰੁਪਏ ਪ੍ਰਤੀ ਕਿਲੋ * 3 ਕਿਲੋ</item>
-        <item>150 ਪੌਂਡ ਕਿੰਨੇ ਕਿਲੋ</item>
+        <item>$100</item>
+        <item>6 ਫੁੱਟ ਮੀਟਰ ਵਿੱਚ</item>
+        <item>95 °F</item>
+        <item>80 \'ਤੇ 20% ਛੋਟ</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>ਸ਼ਾਮ 5 ਵਜੇ ਟੋਰਾਂਟੋ</item>
     </string-array>
 
     <string name="unfinished">ਇਨਪੁੱਟ ਅਧੂਰਾ ਹੈ</string>

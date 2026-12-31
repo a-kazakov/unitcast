@@ -20,16 +20,13 @@
     <string name="how_it_works">Írjon be egy átváltást vagy számítást egyszerű szavakkal.</string>
     <string name="try_this">Például:</string>
     <string-array name="examples">
-        <item>100 euró forintban</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>8000 Ft-ból 20% kedvezmény</item>
-        <item>(20 euró + 10 dollár) / 3</item>
-        <item>180 °C °F-ben</item>
-        <item>sin(30 fok)</item>
-        <item>15:00 tokiói idő szerint</item>
-        <item>pi * (5 cm)^2</item>
-        <item>3000 Ft/óra * 90 perc</item>
-        <item>5 mérföld hány km</item>
+        <item>100 €</item>
+        <item>6 láb cm-ben</item>
+        <item>95 °F</item>
+        <item>80-ból 20% kedvezmény</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 London</item>
     </string-array>
 
     <string name="unfinished">A kifejezés nincs befejezve</string>

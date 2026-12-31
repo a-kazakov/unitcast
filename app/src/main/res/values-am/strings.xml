@@ -20,16 +20,13 @@
     <string name="how_it_works">ልወጣ ወይም ስሌት በተራ ቃላት ይጻፉ።</string>
     <string name="try_this">ይህን ይሞክሩ፦</string>
     <string-array name="examples">
-        <item>20 ዶላር በብር</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>20% ቅናሽ ከ80 ብር</item>
-        <item>(20 ዩሮ + 10 ዶላር) / 3</item>
-        <item>37 ዲግሪ ሴልሺየስ ወደ ፋራናይት</item>
-        <item>sin(30°)</item>
-        <item>3 PM በቶኪዮ</item>
-        <item>pi * (5 ሴሜ)^2</item>
-        <item>200 ብር በሰዓት ለ90 ደቂቃ</item>
-        <item>5 ማይል ስንት ኪሎ ሜትር ነው</item>
+        <item>$100</item>
+        <item>6 ጫማ በሜትር</item>
+        <item>95 °F</item>
+        <item>20% ቅናሽ ከ80</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>3 PM ዱባይ</item>
     </string-array>
 
     <string name="unfinished">ጥያቄው አልተጠናቀቀም</string>

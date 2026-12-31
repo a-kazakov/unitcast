@@ -20,16 +20,13 @@
     <string name="how_it_works">用平常的话输入换算或算式。</string>
     <string name="try_this">例如：</string>
     <string-array name="examples">
-        <item>20美元兑欧元</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>500的20%</item>
-        <item>(20欧元 + 10美元) / 3</item>
-        <item>37摄氏度是多少华氏度</item>
-        <item>sin(30度)</item>
-        <item>东京时间下午3点</item>
-        <item>pi * (5厘米)^2</item>
-        <item>30元/小时 * 90分钟</item>
-        <item>5英里等于多少公里</item>
+        <item>$100</item>
+        <item>6英尺换厘米</item>
+        <item>95°F</item>
+        <item>80的20%</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>伦敦15点</item>
     </string-array>
 
     <string name="unfinished">输入还没有完成</string>

@@ -20,16 +20,13 @@
     <string name="how_it_works">ပြောင်းလိုသည် သို့မဟုတ် တွက်လိုသည်ကို ရိုးရိုးစကားဖြင့် ရိုက်ထည့်ပါ။</string>
     <string name="try_this">စမ်းကြည့်ရန်-</string>
     <string-array name="examples">
-        <item>ဒေါ်လာ ၁၀၀ ကို ကျပ်ပြောင်း</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>၁၅၀၀၀ ကျပ်ကို ၂၀% လျှော့</item>
-        <item>(ယူရို ၂၀ + ဒေါ်လာ ၁၀) / 3</item>
-        <item>၅ ပေ ၆ လက်မ ဘယ်နှစ်စင်တီမီတာလဲ</item>
-        <item>sin(၃၀ ဒီဂရီ)</item>
-        <item>ညနေ ၃ နာရီ တိုကျို</item>
-        <item>pi * (၅ စင်တီမီတာ)^2</item>
-        <item>၅၀၀၀ ကျပ်/နာရီ * ၉၀ မိနစ်</item>
-        <item>၅ မိုင် ဘယ်နှစ်ကီလိုမီတာလဲ</item>
+        <item>$၁၀၀</item>
+        <item>၆ ပေ ဘယ်နှစ်မီတာလဲ</item>
+        <item>၉၅ °F</item>
+        <item>၈၀ ကို ၂၀% လျှော့</item>
+        <item>$၂၀ + €၁၀</item>
+        <item>sqrt(၁၆)</item>
+        <item>ညနေ ၃ နာရီ ဘန်ကောက်</item>
     </string-array>
 
     <string name="unfinished">ထည့်သွင်းချက် မပြည့်စုံသေးပါ</string>
