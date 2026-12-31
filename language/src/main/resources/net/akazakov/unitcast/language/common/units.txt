@@ -33,6 +33,9 @@
 #
 # Left out, because people write other things that way: Ft (feet), KM (kilometers), MT (metric tons), dB (decibels), UM
 # (micrometers), DA (deciamperes), FC (foot-candles), FG (femtograms), Cg (centigrams), B/. (bytes), G and E.
+# The usual readings of abbreviations that mean something rarer in exactly this case, or in another one.
+*celsius|!c
+*gallon|gal
 &degree,arcminute:′,arcsecond:″
 +foot|',′,’
 +inch|",″,”,''
