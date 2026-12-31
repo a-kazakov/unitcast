@@ -20,16 +20,13 @@
     <string name="how_it_works">ಪರಿವರ್ತನೆ ಅಥವಾ ಲೆಕ್ಕವನ್ನು ಸರಳ ಪದಗಳಲ್ಲಿ ಬರೆಯಿರಿ.</string>
     <string name="try_this">ಉದಾಹರಣೆಗೆ:</string>
     <string-array name="examples">
-        <item>100 ಡಾಲರ್ ಎಷ್ಟು ರೂಪಾಯಿ</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>800 ರೂಪಾಯಿ ಮೇಲೆ 20% ರಿಯಾಯಿತಿ</item>
-        <item>(20 ಯೂರೋ + 10 ಡಾಲರ್) / 3</item>
-        <item>5 ಅಡಿ 6 ಇಂಚು ಎಷ್ಟು ಸೆಂ.ಮೀ</item>
-        <item>sin(30 ಡಿಗ್ರಿ)</item>
-        <item>ಸಂಜೆ 5 ಗಂಟೆ ಟೋಕಿಯೋ</item>
-        <item>pi * (5 ಸೆಂ.ಮೀ)^2</item>
-        <item>ಗಂಟೆಗೆ 500 ರೂಪಾಯಿ * 90 ನಿಮಿಷ</item>
-        <item>70 ಕೆಜಿ ಎಷ್ಟು ಪೌಂಡ್</item>
+        <item>$100</item>
+        <item>6 ಅಡಿ ಎಷ್ಟು ಸೆಂ.ಮೀ</item>
+        <item>95 °F</item>
+        <item>80 ಮೇಲೆ 20% ರಿಯಾಯಿತಿ</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>ಸಂಜೆ 5 ಗಂಟೆ ನ್ಯೂಯಾರ್ಕ್</item>
     </string-array>
 
     <string name="unfinished">ಇನ್‌ಪುಟ್ ಅಪೂರ್ಣವಾಗಿದೆ</string>

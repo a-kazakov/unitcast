@@ -3,8 +3,10 @@ package net.akazakov.unitcast.ui
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.calculation.PickedReading
+import net.akazakov.unitcast.calculation.localeDataOf
 import net.akazakov.unitcast.calculation.optionsOf
 import net.akazakov.unitcast.calculation.unitsAfter
+import net.akazakov.unitcast.calculation.withLocalCurrency
 import net.akazakov.unitcast.converter.startingUnits
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.Engine
@@ -52,6 +54,7 @@ private val ratesOfTheDay = ExchangeRates(
         "CNY" to "7.3001",
         "CZK" to "23.007",
         "DKK" to "7.0082",
+        "EGP" to "57.47",
         "ETB" to "161.38",
         "EUR" to "0.93757",
         "GBP" to "0.79754",
@@ -61,6 +64,7 @@ private val ratesOfTheDay = ExchangeRates(
         "IDR" to "18483",
         "ILS" to "3.3214",
         "INR" to "89.87",
+        "IRR" to "2167767",
         "ISK" to "127.14",
         "JMD" to "158.66",
         "JPY" to "155.73",
@@ -104,7 +108,8 @@ internal fun usesOf(vararg units: String): Map<String, Double> =
 
 /**
  * What the real engine says about [text] on December 29, 2026, 9:36 pm Pacific, to a user with [favourites] who speaks
- * [language], or with [languages] in this order, and has lately [spoken] some of them more often.
+ * [language], or with [languages] in this order, and has lately [spoken] some of them more often. The phone has
+ * the locale [home], if there is one.
  */
 internal fun calculated(
     text: String,
@@ -115,19 +120,21 @@ internal fun calculated(
     language: String = "en",
     languages: List<String> = listOf(language),
     spoken: Map<String, Double> = emptyMap(),
+    home: Locale? = null,
 ): Calculation {
+    val liked = home?.let { favourites.withLocalCurrency(it, ratesOfTheDay) } ?: favourites
     val engine = engines.getOrPut(languages) { Engine(languages, shown = language) }
     val request = Request(
         text = text,
-        locale = localeOf(language, is24Hour),
+        locale = home?.let { localeDataOf(it, is24Hour) } ?: localeOf(language, is24Hour),
         now = Instant.parse("2026-12-30T05:36:00Z"),
         zone = ZoneId.of("America/Los_Angeles"),
         rates = ratesOfTheDay,
-        options = optionsOf(answers = 24, picks, favourites, spoken),
+        options = optionsOf(answers = 24, picks, liked, spoken),
     )
     val response = engine.answer(request)
     val starting = startingUnits(Locale.US.country)
-    val units = engine.unitsAfter(request, response, favourites.keys, starting) { engine.wordFor(it, request) }
+    val units = engine.unitsAfter(request, response, liked.keys, starting) { engine.wordFor(it, request) }
     return Calculation(response, ratesDate, today, units)
 }
 

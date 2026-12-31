@@ -20,16 +20,13 @@
     <string name="how_it_works">जो बदलना या हिसाब करना है, उसे आम शब्दों में लिखें।</string>
     <string name="try_this">जैसे:</string>
     <string-array name="examples">
-        <item>20 डॉलर को रुपये में</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>500 पर 20% छूट</item>
-        <item>(20 यूरो + 10 डॉलर) / 3</item>
-        <item>5 फुट 3 इंच सेमी में</item>
-        <item>sin(30 डिग्री)</item>
-        <item>शाम 5 बजे टोक्यो</item>
-        <item>pi * (5 सेमी)^2</item>
-        <item>500 रुपये/घंटा * 90 मिनट</item>
-        <item>5 मील में कितने किलोमीटर</item>
+        <item>$100</item>
+        <item>6 फुट सेमी में</item>
+        <item>95 °F</item>
+        <item>80 पर 20% छूट</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>शाम 5 बजे दुबई</item>
     </string-array>
 
     <string name="unfinished">इनपुट अधूरा है</string>

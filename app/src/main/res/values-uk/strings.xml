@@ -20,16 +20,13 @@
     <string name="how_it_works">Напишіть звичайними словами, що перевести або порахувати.</string>
     <string name="try_this">Наприклад:</string>
     <string-array name="examples">
-        <item>20 доларів у гривнях</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>знижка 20% на 800 грн</item>
-        <item>(20 євро + 10 доларів) / 3</item>
-        <item>180 фунтів у кг</item>
-        <item>sin(30 градусів)</item>
-        <item>15:00 за Токіо</item>
-        <item>pi * (5 см)^2</item>
-        <item>200 грн на годину * 90 хв</item>
-        <item>скільки км у 5 милях</item>
+        <item>100 $</item>
+        <item>6 футів у см</item>
+        <item>95 °F</item>
+        <item>знижка 20% на 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Варшава</item>
     </string-array>
 
     <string name="unfinished">Запит не закінчено</string>

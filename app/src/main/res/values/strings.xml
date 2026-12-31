@@ -60,16 +60,13 @@
     <string name="try_this">Try this:</string>
     <!-- The most useful first. A test calculates every query, so a translation has to be a query in its language. -->
     <string-array name="examples">
-        <item>20 usd in eur</item>
-        <item>sqrt(3^2 + 4^2)</item>
+        <item>€100</item>
+        <item>2 m in ft</item>
+        <item>30 °C</item>
         <item>20% off 80</item>
-        <item>(20 eur + 10 usd) / 3</item>
-        <item>95 f in c</item>
-        <item>sin(30 deg)</item>
-        <item>3 pm Tokyo</item>
-        <item>pi * (5 cm)^2</item>
-        <item>$30/h for 90 min</item>
-        <item>240 miles at 60 mph</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>3 pm London</item>
     </string-array>
 
     <string name="unfinished">The query is not finished</string>

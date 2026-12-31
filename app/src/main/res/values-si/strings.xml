@@ -20,16 +20,13 @@
     <string name="how_it_works">පරිවර්තනය හෝ ගණනය සාමාන්‍ය වචනවලින් ලියන්න.</string>
     <string name="try_this">මෙය උත්සාහ කරන්න:</string>
     <string-array name="examples">
-        <item>ඩොලර් 100 රුපියල් වලින්</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>රුපියල් 2000ට 20% වට්ටමක්</item>
-        <item>(යුරෝ 20 + ඩොලර් 10) / 3</item>
-        <item>අඩි 5 අඟල් 6 සෙන්ටිමීටර් වලින්</item>
-        <item>sin(30 අංශක)</item>
-        <item>පස්වරු 3 ටෝකියෝ</item>
-        <item>pi * (සෙමී 5)^2</item>
-        <item>පැයට රුපියල් 500 * විනාඩි 90</item>
-        <item>සැතපුම් 5ක් කිලෝමීටර් කීයද</item>
+        <item>$100</item>
+        <item>අඩි 6 මීටර් වලින්</item>
+        <item>95 °F</item>
+        <item>80ට 20% වට්ටමක්</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>පස්වරු 3 ඩුබායි</item>
     </string-array>
 
     <string name="unfinished">ආදානය සම්පූර්ණ නැත</string>

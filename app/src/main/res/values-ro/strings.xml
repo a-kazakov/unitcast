@@ -20,16 +20,13 @@
     <string name="how_it_works">Scrieți o conversie sau un calcul în cuvinte simple.</string>
     <string name="try_this">De exemplu:</string>
     <string-array name="examples">
-        <item>100 de euro în lei</item>
-        <item>sqrt(3^2 + 4^2)</item>
+        <item>100 €</item>
+        <item>6 ft în cm</item>
+        <item>95 °F</item>
         <item>20% reducere la 80</item>
-        <item>(20 de euro + 10 dolari) / 3</item>
-        <item>180 °C în °F</item>
-        <item>sin(30 de grade)</item>
-        <item>15:00 ora Tokyo</item>
-        <item>pi * (5 cm)^2</item>
-        <item>35 lei/h * 90 min</item>
-        <item>câți km sunt 5 mile</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Londra</item>
     </string-array>
 
     <string name="unfinished">Expresia nu este completă</string>

@@ -22,6 +22,9 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneOffset
 
 /** What the choices of the user and the finished queries do to the next ones, with the real engine. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -40,7 +43,7 @@ class ReadingsOfUserTest {
         val store = PreferenceDataStoreFactory.create(scope = backgroundScope) {
             folder.root.resolve("user.preferences_pb")
         }
-        return UserData(store, backgroundScope)
+        return UserData(store, backgroundScope, Clock.fixed(Instant.EPOCH, ZoneOffset.UTC))
     }
 
     private fun TestScope.realModel(data: UserData, vararg languages: String = arrayOf("en")) = UnitcastViewModel(

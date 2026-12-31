@@ -131,6 +131,15 @@ class UserDataTest {
         }
     }
 
+    @Test
+    fun `the scores fade also without another use`() = runTest {
+        process { data ->
+            data.count(setOf("mile"))
+            pass(days = 28)
+            assertEquals(mapOf("mile" to 0.0625), data.favourites.first())
+        }
+    }
+
     private var now = Instant.parse("2026-12-30T05:36:00Z")
 
     private fun pass(days: Long) {

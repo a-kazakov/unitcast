@@ -20,16 +20,13 @@
     <string name="how_it_works">മാറ്റേണ്ട അളവോ കണക്കോ ലളിതമായ വാക്കുകളിൽ എഴുതുക.</string>
     <string name="try_this">ഉദാഹരണത്തിന്:</string>
     <string-array name="examples">
-        <item>500 ദിർഹം എത്ര രൂപ</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>800 രൂപയ്ക്ക് 20% കിഴിവ്</item>
-        <item>(20 യൂറോ + 10 ഡോളർ) / 3</item>
-        <item>5 അടി 6 ഇഞ്ച് എത്ര സെ.മീ</item>
-        <item>sin(30 ഡിഗ്രി)</item>
-        <item>വൈകിട്ട് 5 മണി ടോക്കിയോ</item>
-        <item>pi * (5 സെ.മീ)^2</item>
-        <item>മണിക്കൂറിന് 500 രൂപ * 90 മിനിറ്റ്</item>
-        <item>70 കിലോ എത്ര പൗണ്ട്</item>
+        <item>$100</item>
+        <item>6 അടി എത്ര സെ.മീ</item>
+        <item>95 °F</item>
+        <item>80ന് 20% കിഴിവ്</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>വൈകിട്ട് 5 മണി ദുബായ്</item>
     </string-array>
 
     <string name="unfinished">ഇൻപുട്ട് പൂർണ്ണമല്ല</string>

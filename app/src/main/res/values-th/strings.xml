@@ -20,16 +20,13 @@
     <string name="how_it_works">พิมพ์สิ่งที่ต้องการแปลงหรือคำนวณด้วยคำธรรมดา</string>
     <string name="try_this">ลองพิมพ์:</string>
     <string-array name="examples">
-        <item>20 ดอลลาร์กี่บาท</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>800 บาทลด 20%</item>
-        <item>(20 ยูโร + 10 ดอลลาร์) / 3</item>
-        <item>3 ไร่กี่ตารางเมตร</item>
-        <item>sin(30 องศา)</item>
-        <item>บ่าย 3 โมงเวลาโตเกียว</item>
-        <item>pi * (5 ซม.)^2</item>
-        <item>ชั่วโมงละ 100 บาท x 90 นาที</item>
-        <item>170 ซม. เป็นฟุต</item>
+        <item>$100</item>
+        <item>6 ฟุตเป็นซม.</item>
+        <item>95 °F</item>
+        <item>80 ลด 20%</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>15:00 โตเกียว</item>
     </string-array>
 
     <string name="unfinished">คำค้นยังไม่สมบูรณ์</string>

@@ -20,16 +20,13 @@
     <string name="how_it_works">जे रूपांतर किंवा हिशोब करायचा आहे तो साध्या शब्दांत लिहा.</string>
     <string name="try_this">उदाहरणार्थ:</string>
     <string-array name="examples">
-        <item>100 डॉलर म्हणजे किती रुपये</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>1000 रुपयांवर 20% सूट</item>
-        <item>(20 युरो + 10 डॉलर) / 3</item>
-        <item>5 फूट 7 इंच सेमीमध्ये</item>
-        <item>sin(30 अंश)</item>
-        <item>संध्याकाळी 5 वाजता टोकियो</item>
-        <item>pi * (5 सेमी)^2</item>
-        <item>500 रुपये/तास * 90 मिनिटे</item>
-        <item>5 मैल म्हणजे किती किलोमीटर</item>
+        <item>$100</item>
+        <item>6 फूट सेमीमध्ये</item>
+        <item>95 °F</item>
+        <item>80वर 20% सूट</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>संध्याकाळी 5 ला दुबई</item>
     </string-array>
 
     <string name="unfinished">इनपुट अपूर्ण आहे</string>

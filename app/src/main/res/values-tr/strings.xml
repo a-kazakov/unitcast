@@ -20,16 +20,13 @@
     <string name="how_it_works">Çevirmek veya hesaplamak istediğini günlük kelimelerle yaz.</string>
     <string name="try_this">Örneğin:</string>
     <string-array name="examples">
-        <item>20 dolar kaç euro</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>80 TL\'den %20 indirim</item>
-        <item>(20 euro + 10 dolar) / 3</item>
-        <item>180 derece kaç fahrenheit</item>
-        <item>sin(30 derece)</item>
-        <item>Tokyo saatiyle 15:00</item>
-        <item>pi * (5 cm)^2</item>
-        <item>200 TL/saat * 90 dakika</item>
-        <item>5 mili km\'ye çevir</item>
+        <item>100 $</item>
+        <item>6 ft kaç cm</item>
+        <item>95 °F</item>
+        <item>80\'den %20 indirim</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Berlin</item>
     </string-array>
 
     <string name="unfinished">Sorgu tamamlanmadı</string>

@@ -1,6 +1,7 @@
 package net.akazakov.unitcast
 
 import android.content.res.XmlResourceParser
+import android.icu.util.ULocale
 import net.akazakov.unitcast.engine.supportedLanguages
 import net.akazakov.unitcast.ui.Outcome
 import net.akazakov.unitcast.ui.calculated
@@ -12,7 +13,11 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Currency
 import java.util.Locale
+
+/** They have to fit on a phone. */
+private const val MOST_EXAMPLES = 7
 
 /** Lint finds missing texts. This finds missing languages, and examples that are no queries in their language. */
 @RunWith(RobolectricTestRunner::class)
@@ -24,7 +29,7 @@ class TranslationsTest {
         supportedLanguages().forEach { language ->
             RuntimeEnvironment.setQualifiers(language)
             assertEquals(language, resources.getString(R.string.language))
-            assertExamplesHaveAnswers(language)
+            assertExamplesFit(ULocale.addLikelySubtags(ULocale(language)))
         }
     }
 
@@ -33,7 +38,7 @@ class TranslationsTest {
     fun `Chinese has texts in both scripts`() {
         assertEquals("zh", resources.getString(R.string.language))
         assertEquals("歷史記錄", resources.getString(R.string.history))
-        assertExamplesHaveAnswers("zh")
+        assertExamplesFit(ULocale("zh_Hant_TW"))
     }
 
     @Test
@@ -50,9 +55,21 @@ class TranslationsTest {
         assertEquals(supportedLanguages().map(Locale::forLanguageTag), offered.map(Locale::forLanguageTag))
     }
 
-    private fun assertExamplesHaveAnswers(language: String) =
-        resources.getStringArray(R.array.examples).forEach { query ->
-            val outcome = outcomeOf(query, calculated(query, language = language))
-            assertTrue("$language: $query", outcome is Outcome.Success)
+    /**
+     * Every example has an answer where people speak the language, in the country of [place]. The first one is money
+     * from abroad, and the main answer what it is worth there.
+     */
+    private fun assertExamplesFit(place: ULocale) {
+        val home = Locale.Builder().setLanguage(place.language).setRegion(place.country).build()
+        val language = resources.getString(R.string.language)
+        val examples = resources.getStringArray(R.array.examples).toList()
+        assertTrue("$home has ${examples.size} examples", examples.size <= MOST_EXAMPLES)
+        val results = examples.map { query ->
+            val outcome = outcomeOf(query, calculated(query, language = language, home = home))
+            assertTrue("$home: $query", outcome is Outcome.Success)
+            (outcome as Outcome.Success).result
         }
+        val local = Currency.getInstance(home).currencyCode
+        assertEquals("$home: ${examples.first()}", local, results.first().answers.first().key)
+    }
 }

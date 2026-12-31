@@ -20,16 +20,13 @@
     <string name="how_it_works">Nhập yêu cầu quy đổi hoặc phép tính bằng lời thông thường.</string>
     <string name="try_this">Hãy thử:</string>
     <string-array name="examples">
-        <item>20 đô sang tiền Việt</item>
-        <item>sqrt(3^2 + 4^2)</item>
-        <item>800k giảm 20%</item>
-        <item>(20 euro + 10 đô) / 3</item>
-        <item>5 cân bằng bao nhiêu pound</item>
-        <item>sin(30 độ)</item>
-        <item>3 giờ chiều giờ Tokyo</item>
-        <item>pi * (5 cm)^2</item>
-        <item>200.000đ một giờ x 90 phút</item>
-        <item>5 feet 7 inch sang cm</item>
+        <item>$100</item>
+        <item>6 ft sang cm</item>
+        <item>95 °F</item>
+        <item>80k giảm 20%</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>15h Tokyo</item>
     </string-array>
 
     <string name="unfinished">Truy vấn chưa hoàn chỉnh</string>
