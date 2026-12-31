@@ -1,0 +1,135 @@
+# Czech names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*gram|gr
+*tonne|t
+*piece|ks
+*EUR-cent|cent,centy,centů,centu,centech
+*pound|libra,libry,liber,libru,librách,libře
+*CZK|koruna,koruny,korun,korunu,korunách,korunami,Kč,Kc,Kč.
+*IRR|rijál,rijály,rijálů
+*DEM|marka,marky,marek,markách
+>1000000 CZK|mil Kč,mil. Kč,mil korun,mil. korun
+>1000000 EUR|mil eur,mil. eur,mil €,mil. €
+>1000000 USD|mil dolarů,mil. dolarů
+>CZK/kilogram|Kč kilo,korun kilo,korun kg,Kč kg
+>CZK/hour|Kč hodina,Kč hodinu,korun hodina,korun hodinu
+>CZK/piece|Kč kus,korun kus,Kč ks
+>CZK/liter|Kč litr,korun litr
+>CZK/month|Kč měsíčně,korun měsíčně
+>CZK/year|Kč ročně,korun ročně
+>CZK/day|Kč denně,korun denně
+>0.01 CZK|haléř,haléře,haléřů
+quintal|one=metrák;few=metráky;metráků||metráku,metrácích
+square-decameter|one=ar;few=ary;arů||aru,arech
+>0.25 liter|hrnek,hrnky,hrnků,hrnku,hrncích,sklenice,sklenic
+>0.5 hour|půlhodina,půlhodinu,půlhodiny,půlhodin
+>0.25 hour|čtvrthodina,čtvrthodinu,čtvrthodiny,čtvrthodin
+>meter^2|m čtvereční,m čtverečních,metrů čtver.,metráž
+>meter^3|kubík,kubíky,kubíků,kubíku,metry kubické,kubický metr
+>centimeter^3|cc,ccm
+>revolution/minute|=rpm,ot/min,ot./min,otáček za minutu,otáčky za minutu
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|kmh,km za hodinu,km za hod,km/hod,km/hodinu,kilometrů v hodině
+>mile/hour|=mph,mil za hodinu
+&week:týd.,day:d,hour:h,minute:min,second:s
+inch|one=palec;few=palce;many=palce;alone=palce;palců||palcích,palci,coul,couly,coulů,coulu,coulech
+arcminute|one=úhlová minuta;few=úhlové minuty;many=úhlové minuty;alone=úhlové minuty;úhlových minut|arcmin|úhlových minutách
+arcsecond|one=úhlová vteřina;few=úhlové vteřiny;many=úhlové vteřiny;alone=úhlové vteřiny;úhlových vteřin|arcsec|úhlových vteřinách
+metric-horsepower|one=koňská síla;few=koňské síly;many=koňské síly;alone=koňské síly;koňských sil||kůň,koně,koní,koňských silách
+horsepower|one=britská koňská síla;few=britské koňské síly;many=britské koňské síly;alone=britské koňské síly;britských koňských sil|hp|hp
+grain|one=grain;few=grainy;many=grainu;alone=grainy;grainů||
+cup|one=americký šálek;few=americké šálky;many=amerického šálku;alone=americké šálky;amerických šálků|cup|šálek,šálky,šálků,šálku,šálcích,cup,cups
+carat|one=karát;few=karáty;many=karátu;alone=karáty;karátů|ct|ct,karátem
+imperial-pint|one=britská pinta;few=britské pinty;many=britské pinty;alone=britské pinty;britských pint|imp pt|imp pt
+fortnight|one=čtrnáctidenní období;few=čtrnáctidenní období;many=čtrnáctidenního období;alone=čtrnáctidenní období;čtrnáctidenních období||
+decade|one=desetiletí;few=desetiletí;many=desetiletí;alone=desetiletí;desetiletí||dekáda,dekády,dekád
+century|one=století;few=století;many=století;alone=století;století||
+millennium|one=tisíciletí;few=tisíciletí;many=tisíciletí;alone=tisíciletí;tisíciletí||
+light-speed|one=rychlost světla;few=rychlosti světla;many=rychlosti světla;alone=rychlosti světla;rychlostí světla|c|
+standard-gravity|one=tíhové zrychlení;few=tíhová zrychlení;many=tíhového zrychlení;alone=tíhová zrychlení;tíhových zrychlení|G|přetížení
+sievert|one=sievert;few=sieverty;many=sievertu;alone=sieverty;sievertů||
+kilosecond|one=kilosekunda;few=kilosekundy;many=kilosekundy;alone=kilosekundy;kilosekund|ks|!ks
+watt-hour|one=watthodina;few=watthodiny;many=watthodiny;alone=watthodiny;watthodin|Wh|+watthodinách
+ampere-hour|one=ampérhodina;few=ampérhodiny;many=ampérhodiny;alone=ampérhodiny;ampérhodin|Ah|+ampérhodinách
+person|one=osoba;few=osoby;many=osoby;alone=osoby;osob||os.,os,osobu,osobách,člověk,člověka,lidé,lidi,lidí
+user|one=uživatel;few=uživatelé;many=uživatele;alone=uživatelé;uživatelů||
+piece|one=kus;few=kusy;many=kusu;alone=kusy;kusů|ks|ks,ks.,kusech
+item|one=položka;few=položky;many=položky;alone=položky;položek||
+token|one=token;few=tokeny;many=tokenu;alone=tokeny;tokenů||tokenech
+decibel|one=decibel;few=decibely;many=decibelu;alone=decibely;decibelů|dB|decibelech
+EUR-cent|one=eurocent;few=eurocenty;many=eurocentu;alone=eurocenty;eurocentů||eurocentech
+US-cent|one=americký cent;few=americké centy;many=amerického centu;alone=americké centy;amerických centů|¢|cent,centy,centů,centu,centech
+penny|one=penny;few=pence;many=pence;alone=pence;pencí||
+kopeck|one=kopejka;few=kopejky;many=kopejky;alone=kopejky;kopejek||kopejkách
+turn|one=celá otáčka;few=celé otáčky;many=celé otáčky;alone=celé otáčky;celých otáček||závit,závity,závitů
+beat|one=úder;few=údery;many=úderu;alone=údery;úderů||tep,tepy,tepů
+angstrom|one=angström;few=angströmy;many=angströmu;alone=angströmy;angströmů|Å|
+long-ton|one=britská tuna;few=britské tuny;many=britské tuny;alone=britské tuny;britských tun||
+league|one=legua;few=leguy;many=leguy;alone=leguy;leguí||
+cubit|one=loket;few=lokty;many=loktu;alone=lokty;loktů||
+span|one=píď;few=pídě;many=pídě;alone=pídě;pídí||
+hand|one=dlaň;few=dlaně;many=dlaně;alone=dlaně;dlaní||
+torr|one=torr;few=torry;many=torru;alone=torry;torrů|Torr|
+gradian|one=gon;few=gony;many=gonu;alone=gony;gonů|gon|grad,grady,gradů
+curie|one=curie;few=curie;many=curie;alone=curie;curie|Ci|
+roentgen|one=rentgen;few=rentgeny;many=rentgenu;alone=rentgeny;rentgenů|R|
+ton-of-tnt|one=tuna TNT;few=tuny TNT;many=tuny TNT;alone=tuny TNT;tun TNT|t TNT|
+ton-of-oil|one=tuna ropného ekvivalentu;few=tuny ropného ekvivalentu;many=tuny ropného ekvivalentu;alone=tuny ropného ekvivalentu;tun ropného ekvivalentu|toe|
+diopter|one=dioptrie;few=dioptrie;many=dioptrie;alone=dioptrie;dioptrií|dpt|
+funt|one=ruská libra;few=ruské libry;many=ruské libry;alone=ruské libry;ruských liber||
++kilogram|kilo,kila,kil,kilech,kila
++decagram|deka,dek,dkg,dag
++gram|gr.
++tonne|tunu
++liter|litřík
++deciliter|deci,dcl
++foot|stopu,stopě,stopách,stopami
++mile|míli,mílích,mílemi
++yard|yardech
++ounce|unci,uncích
++gallon|galonech
++pint|pintu,pintách
++tablespoon|lžíci,lžících,polévková lžíce,polévkové lžíce,polévkových lžic,PL
++teaspoon|lžičku,lžičkách,čajová lžička,čajové lžičky,čajových lžiček,ČL
++nautical-mile|námořní míli,námořních mílích
++carat|karátech
++oil-barrel|barelech,barel ropy,barely ropy,barelů ropy
++hour|hod,hod.
++minute|min.
++second|sek,sek.,vteřina,vteřinu,vteřiny,vteřin,vteřinách
++day|dní,dnech
++week|týdny
++month|měs
++year|roků,letech,rocích
++celsius|Celsia,Celsius,Celsiu,Celsiech,stupňů C,stupně C,stupeň C,stupeň,stupně,stupňů,stupních,celsia
++fahrenheit|Fahrenheita,Fahrenheit,Fahrenheitu,Fahrenheitech,stupňů F,stupně F,stupeň F,stupeň,stupně,stupňů,stupních,fahrenheity,fahrenheitů
++megabyte|mega,mega dat,megabajtech
++gigabyte|giga,giga dat,gigabajtech
+=USD||dolarech,dolarům,dolaru
+=EUR||eurech,euru,eurům
+=JPY||jenech
+=GBP||librách,librám,libru
+=CNY||jüanech,juan,juany,juanů,juanech
+=CHF||francích,švýcarských francích
+=PLN||zlotých,zlotech,zloty,zlote,zlotých
+=TRY||lirách,liru
+=HUF||forintech
+=CZK||Kč,Kc,kaček,kačky,kačka,Kčs
+=RUB||rublech
+=UAH||hřivnách,hřivnu
+=BTC||bitcoin,bitcoiny,bitcoinů,bitcoinu,bitcoinech
++liter-per-100-km|l na 100 km,litrů na 100 km,litry na 100 km,litru na 100 km,litr na 100 km,l na 100,litrů na 100,l/100
+# One of a unit: these are not counted after the word for "how many", which also asks "how much".
+?|sekunda,minuta,hodina,den,týden,měsíc,rok,metr,kilometr,centimetr,milimetr,míle,yard,stopa,palec,gram,kilogram,dekagram,deka,tuna,unce,libra,litr,mililitr,galon,šálek,hektar,akr,bajt,kilobajt,megabajt,gigabajt,terabajt,kalorie,kilokalorie,joule,watt,kilowatt,dolar,euro,koruna,zlotý,frank,rubl,jen,jüan,hřivna,forint
+?|in|sekundě,minutě,hodině,dni,dnu,týdnu,měsíci,roce,metru,kilometru,centimetru,milimetru,míli,yardu,stopě,palci,gramu,kilogramu,dekagramu,tuně,unci,libře,litru,mililitru,galonu,šálku,hektaru,akru,aru,bajtu,kilobajtu,megabajtu,gigabajtu,terabajtu,kalorii,kilokalorii,joulu,wattu,kilowattu,dolaru,koruně,zlotém,franku,rublu,jenu,jüanu,hřivně,forintu
++USD|dolaru
++CZK|koruně
++PLN|zlotém
++CHF|franku
++RUB|rublu
++JPY|jenu
++UAH|hřivně
++HUF|forintu

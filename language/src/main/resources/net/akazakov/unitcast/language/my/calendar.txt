@@ -1,0 +1,171 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: MM . , day 24
+latin: yes
+month 1: ဇန်နဝါရီ, ဇန်
+month 2: ဖေဖော်ဝါရီ, ဖေ
+month 3: မတ်
+month 4: ဧပြီ, ဧ
+month 5: မေ
+month 6: ဇွန်
+month 7: ဇူလိုင်, ဇူ
+month 8: ဩဂုတ်, ဩ
+month 9: စက်တင်ဘာ, စက်
+month 10: အောက်တိုဘာ, အောက်
+month 11: နိုဝင်ဘာ, နို
+month 12: ဒီဇင်ဘာ, ဒီ
+weekday 1: တနင်္လာ, တနင်္လာနေ့
+last-weekday 1: ပြီးခဲ့သည့် တနင်္လာနေ့
+this-weekday 1: ဤတနင်္လာနေ့
+next-weekday 1: လာမည့် တနင်္လာနေ့
+weekday 2: အင်္ဂါ, အင်္ဂါနေ့
+last-weekday 2: ပြီးခဲ့သည့် အင်္ဂါနေ့
+this-weekday 2: ဤအင်္ဂါနေ့
+next-weekday 2: လာမည့် အင်္ဂါနေ့
+weekday 3: ဗုဒ္ဓဟူး, ဗုဒ္ဓဟူးနေ့
+last-weekday 3: ပြီးခဲ့သည့် ဗုဒ္ဓဟူးနေ့
+this-weekday 3: ဤဗုဒ္ဓဟူးနေ့
+next-weekday 3: လာမည့် ဗုဒ္ဓဟူးနေ့
+weekday 4: ကြာသပတေး, ကြာသပတေးနေ့
+last-weekday 4: ပြီးခဲ့သည့် ကြာသပတေးနေ့
+this-weekday 4: ဤကြာသပတေးနေ့
+next-weekday 4: လာမည့် ကြာသပတေးနေ့
+weekday 5: သောကြာ, သောကြာနေ့
+last-weekday 5: ပြီးခဲ့သည့် သောကြာနေ့
+this-weekday 5: ဤသောကြာနေ့
+next-weekday 5: လာမည့် သောကြာနေ့
+weekday 6: စနေ, စနေနေ့
+last-weekday 6: ပြီးခဲ့သည့် စနေနေ့
+this-weekday 6: ဤစနေနေ့
+next-weekday 6: လာမည့် စနေနေ့
+weekday 7: တနင်္ဂနွေ, တနင်္ဂနွေနေ့
+last-weekday 7: ပြီးခဲ့သည့် တနင်္ဂနွေနေ့
+this-weekday 7: ဤတနင်္ဂနွေနေ့
+next-weekday 7: လာမည့် တနင်္ဂနွေနေ့
+from-today 0: ယနေ့
+from-today 1: မနက်ဖြန်
+from-today 2: သန်ဘက်ခါ
+from-today -1: မနေ့က
+from-today -2: တစ်နေ့က
+before-noon: နံနက်, AM
+after-noon: ညနေ, PM
+date: {year} {month} {day}
+time: {half} {time}
+ahead year: {0} နှစ်အတွင်း
+ahead day: {0} ရက်အတွင်း
+ahead hour: {0} နာရီအတွင်း
+ahead minute: {0} မိနစ်အတွင်း
+ahead second: {0} စက္ကန့်အတွင်း
+passed year: ပြီးခဲ့သည့် {0} နှစ်
+passed day: ပြီးခဲ့သည့် {0} ရက်
+passed hour: ပြီးခဲ့သည့် {0} နာရီ
+passed minute: ပြီးခဲ့သည့် {0} မိနစ်
+passed second: ပြီးခဲ့သည့် {0} စက္ကန့်
+number 0: သုည
+number 1: တစ်
+number 2: နှစ်
+number 3: သုံး
+number 4: လေး
+number 5: ငါး
+number 6: ခြောက်
+number 7: ခုနှစ်
+number 8: ရှစ်
+number 9: ကိုး
+number 10: ဆယ်
+number 11: ဆယ့်တစ်
+number 12: ဆယ့်နှစ်
+number 13: ဆယ့်သုံး
+number 14: ဆယ့်လေး
+number 15: ဆယ့်ငါး
+number 16: ဆယ့်ခြောက်
+number 17: ဆယ့်ခုနှစ်
+number 18: ဆယ့်ရှစ်
+number 19: ဆယ့်ကိုး
+number 20: နှစ်ဆယ်
+number 21: နှစ်ဆယ်တစ်
+number 22: နှစ်ဆယ်နှစ်
+number 23: နှစ်ဆယ်သုံး
+number 24: နှစ်ဆယ်လေး
+number 25: နှစ်ဆယ်ငါး
+number 26: နှစ်ဆယ်ခြောက်
+number 27: နှစ်ဆယ်ခုနှစ်
+number 28: နှစ်ဆယ်ရှစ်
+number 29: နှစ်ဆယ်ကိုး
+number 30: သုံးဆယ်
+number 31: သုံးဆယ်တစ်
+number 32: သုံးဆယ်နှစ်
+number 33: သုံးဆယ်သုံး
+number 34: သုံးဆယ်လေး
+number 35: သုံးဆယ်ငါး
+number 36: သုံးဆယ်ခြောက်
+number 37: သုံးဆယ်ခုနှစ်
+number 38: သုံးဆယ်ရှစ်
+number 39: သုံးဆယ်ကိုး
+number 40: လေးဆယ်
+number 41: လေးဆယ်တစ်
+number 42: လေးဆယ်နှစ်
+number 43: လေးဆယ်သုံး
+number 44: လေးဆယ်လေး
+number 45: လေးဆယ်ငါး
+number 46: လေးဆယ်ခြောက်
+number 47: လေးဆယ်ခုနှစ်
+number 48: လေးဆယ်ရှစ်
+number 49: လေးဆယ်ကိုး
+number 50: ငါးဆယ်
+number 51: ငါးဆယ်တစ်
+number 52: ငါးဆယ်နှစ်
+number 53: ငါးဆယ်သုံး
+number 54: ငါးဆယ်လေး
+number 55: ငါးဆယ်ငါး
+number 56: ငါးဆယ်ခြောက်
+number 57: ငါးဆယ်ခုနှစ်
+number 58: ငါးဆယ်ရှစ်
+number 59: ငါးဆယ်ကိုး
+number 60: ခြောက်ဆယ်
+number 61: ခြောက်ဆယ်တစ်
+number 62: ခြောက်ဆယ်နှစ်
+number 63: ခြောက်ဆယ်သုံး
+number 64: ခြောက်ဆယ်လေး
+number 65: ခြောက်ဆယ်ငါး
+number 66: ခြောက်ဆယ်ခြောက်
+number 67: ခြောက်ဆယ်ခုနှစ်
+number 68: ခြောက်ဆယ်ရှစ်
+number 69: ခြောက်ဆယ်ကိုး
+number 70: ခုနှစ်ဆယ်
+number 71: ခုနှစ်ဆယ်တစ်
+number 72: ခုနှစ်ဆယ်နှစ်
+number 73: ခုနှစ်ဆယ်သုံး
+number 74: ခုနှစ်ဆယ်လေး
+number 75: ခုနှစ်ဆယ်ငါး
+number 76: ခုနှစ်ဆယ်ခြောက်
+number 77: ခုနှစ်ဆယ်ခုနှစ်
+number 78: ခုနှစ်ဆယ်ရှစ်
+number 79: ခုနှစ်ဆယ်ကိုး
+number 80: ရှစ်ဆယ်
+number 81: ရှစ်ဆယ်တစ်
+number 82: ရှစ်ဆယ်နှစ်
+number 83: ရှစ်ဆယ်သုံး
+number 84: ရှစ်ဆယ်လေး
+number 85: ရှစ်ဆယ်ငါး
+number 86: ရှစ်ဆယ်ခြောက်
+number 87: ရှစ်ဆယ်ခုနှစ်
+number 88: ရှစ်ဆယ်ရှစ်
+number 89: ရှစ်ဆယ်ကိုး
+number 90: ကိုးဆယ်
+number 91: ကိုးဆယ်တစ်
+number 92: ကိုးဆယ်နှစ်
+number 93: ကိုးဆယ်သုံး
+number 94: ကိုးဆယ်လေး
+number 95: ကိုးဆယ်ငါး
+number 96: ကိုးဆယ်ခြောက်
+number 97: ကိုးဆယ်ခုနှစ်
+number 98: ကိုးဆယ်ရှစ်
+number 99: ကိုးဆယ်ကိုး
+number 100: တစ်ရာ
+number 200: နှစ်ရာ့
+number 300: သုံးရာ့
+number 400: လေးရာ့
+number 500: ငါးရာ့
+number 600: ခြောက်ရာ့
+number 700: ခုနှစ်ရာ့
+number 800: ရှစ်ရာ့
+number 900: ကိုးရာ့

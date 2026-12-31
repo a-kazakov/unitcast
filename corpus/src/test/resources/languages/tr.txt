@@ -35,6 +35,20 @@ yarın saat 15 | December 31, 2026, 15:00 Luxembourg
 500 lira %20 indirim | 500 TRY − 20% × 500 TRY
 Seattle'da 15:00 Londra'da saat kaç | December 30, 2026, 15:00 Seattle → London, United Kingdom
 2 buçuk milyon lira | 2.500.000 TRY
+bir pound kaç gram | 1 pound → grams
+9'dan 17:30'a kadar | 17:30 − 9:00
+9:00'dan 17:30'a kadar | 17:30 − 9:00
+9:00 - 17:30 | 17:30 − 9:00
+9:00'dan 17:30 | 17:30 − 9:00
+9:00'dan 17:30 kadar | 17:30 − 9:00
+17:30'a kadar | December 31, 2026, 17:30 Luxembourg − December 30, 2026, 19:00 Luxembourg
+9:00 ile 17:30 | 17:30 − 9:00
+saat 9'dan 17'ye kadar | 17:00 − 9:00
+1 ocak'a kadar kaç gün | January 1, 2027 − December 30, 2026 → days
+1 ocaktan 3 gün sonra | January 1, 2027 + 3 days
+1 ocak'tan 3 gün önce | January 1, 2027 − 3 days
+1 ocak'a kaç gün var | January 1, 2027 − December 30, 2026 → days
+1 ocak ile 5 mart arasında kaç gün var | March 5, 2027 − January 1, 2027 → days
 10 TL | 10 TRY
 10 metrekare kaç ft² | 10 meters^2 → feet^2
 1 hektar kaç dönüm | 1 hectare → dunams

@@ -1,0 +1,372 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|exa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hecto|
+^deca|deca|
+^deci|deci|
+^centi|centi|
+^milli|mili|
+^micro|micro|μ
+^nano|nano|
+^pico|pico|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|yocto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|exbi|
+meter|one=metru;few=metri;alone=metri;de metri||+unui metru
+mile|one=milă;few=mile;alone=mile;de mile||
+yard|one=iard;few=iarzi;alone=iarzi;de iarzi||
+foot|one=picior;few=picioare;alone=picioare;de picioare||
+inch|one=inch;few=inchi;alone=inchi;de inchi||
+furlong|one=furlong;few=furlongi;alone=furlongi;de furlongi|fur|fur
+fathom|one=fathom;few=fathomi;alone=fathomi;de fathomi|fth|fth
+nautical-mile|one=milă nautică;few=mile nautice;alone=mile nautice;de mile nautice|mn|mn
+light-year|one=an lumină;few=ani lumină;alone=ani lumină;de ani lumină|a.l.|a.l.
+astronomical-unit|one=unitate astronomică;few=unități astronomice;alone=unități astronomice;de unități astronomice|ua|ua
+parsec|one=parsec;few=parseci;alone=parseci;de parseci||
+chain|chain|chain|
+rod|rod|rod|
+gram|one=gram;few=grame;alone=grame;de grame||+unui gram
+ounce|one=uncie;few=uncii;alone=uncii;de uncii||
+pound|one=livră;few=livre;alone=livre;de livre||
+stone|one=stone;few=stone;alone=stone;de stone|st|st
+tonne|one=tonă metrică;few=tone metrice;alone=tone metrice;de tone metrice||unei tone metrice
+short-ton|one=tonă scurtă;few=tone scurte;alone=tone scurte;de tone scurte|t.s.|t.s.
+troy-ounce|one=uncie monetară;few=uncii monetare;alone=uncii monetare;de uncii monetare|oz t|oz t
+carat|one=carat;few=carate;alone=carate;de carate||unui carat
+grain|one=boabă;few=boabe;alone=boabă;de boabe|one=boabă;boabe|
+slug|slug|slug|
+solar-mass|one=masă solară;few=mase solare;alone=mase solare;de mase solare||
+liter|one=litru;few=litri;alone=litri;de litri|l|+unui litru,l
+cup|one=cană;few=căni;alone=căni;de căni|c|c
+gallon|one=galon;few=galoane;alone=galoane;de galoane||
+imperial-gallon|one=galon imperial;few=galoane imperiale;alone=galoane imperiale;de galoane imperiale|gal imp.|gal imp.
+fluid-ounce|one=uncie lichidă;few=uncii lichide;alone=uncii lichide;de uncii lichide||
+pint|one=pintă;few=pinte;alone=pinte;de pinte||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|one=quart;few=quarte;alone=quarte;de quarte||
+tablespoon|one=lingură;few=linguri;alone=linguri;de linguri||
+teaspoon|one=linguriță;few=lingurițe;alone=lingurițe;de lingurițe||
+bushel|one=baniță;few=banițe;alone=banițe;de banițe||
+oil-barrel|one=baril;few=barili;alone=barili;de barili||
+acre-foot|one=acru-picior;few=acru-picioare;alone=acru-picioare;de acru-picioare|ac ft|ac ft
+acre|one=acru;few=acri;alone=acri;de acri|ac.|ac.
+hectare|one=hectar;few=hectare;alone=hectare;de hectare||unui hectar
+dunam|one=dunam;few=dunami;alone=dunami;de dunami|one=dunam;dunami|
+second|one=secundă;few=secunde;alone=secunde;de secunde||+unei secunde
+minute|one=minut;few=minute;alone=minute;de minute|min.|unui minut,min.
+hour|one=oră;few=ore;alone=ore;de ore|one=oră;ore|unei ore
+day|one=zi;few=zile;alone=zile;de zile|one=zi;zile|unei zile
+week|one=săptămână;few=săptămâni;alone=săptămâni;de săptămâni|săpt.|unei săptămâni,săpt.
+fortnight|alone=fortnight;fw|fw|
+month|one=lună;few=luni;alone=luni;de luni|one=lună;luni|unei luni
+year|one=an;few=ani;alone=ani;de ani|one=an;ani|unui an
+decade|one=deceniu;few=decenii;alone=decenii;de decenii|dec.|unui deceniu,dec.
+century|one=secol;few=secole;alone=secole;de secole|sec.|+unui secol,sec.
+celsius|one=grad Celsius;few=grade Celsius;alone=grade Celsius;de grade Celsius||unui grad Celsius
+fahrenheit|one=grad Fahrenheit;few=grade Fahrenheit;alone=grade Fahrenheit;de grade Fahrenheit||
+kelvin|one=kelvin;few=kelvini;alone=kelvini;de kelvini||+unui kelvin
+rankine|°R||
+knot|one=nod;few=noduri;alone=nod;de noduri|kn|kn
+light-speed|lumină|lumină|
+standard-gravity|one=forță g;few=forțe g;alone=forță g;de forțe g|G|unei forțe g,G
+newton|one=newton;few=newtoni;alone=newtoni;de newtoni||+unui newton
+pound-force|one=livră-forță;few=livre-forță;alone=livre-forță;de livre-forță||
+kilogram-force|one=kilogram-forță;few=kilograme-forță;alone=kilograme-forță;de kilograme-forță||
+poundal|pdl||
+dyne|dyn||
+newton-meter|one=newton metru;few=newton metri;alone=newton-metri;de newton metri|N⋅m|unui newton metru,N⋅m
+pound-foot|one=livră-forță picior;few=livră-forță picioare;alone=livră-forță picioare;de livră-forță picioare|lbf⋅ft|lbf⋅ft
+joule|one=joule;few=jouli;alone=jouli;de jouli||+unui joule
+calorie|one=calorie;few=calorii;alone=calorii;de calorii||unei calorii
+kilocalorie|one=kilocalorie;few=kilocalorii;alone=kilocalorii;de kilocalorii||unei kilocalorii
+electronvolt|one=electronvolt;few=electronvolți;alone=electronvolți;de electronvolți||
+btu|one=unitate termică britanică;few=unități termice britanice;alone=unități termice britanice;de unități termice britanice||
+watt|one=watt;few=wați;alone=wați;de wați||+unui watt
+horsepower|one=cal putere;few=cai putere;alone=cai putere;de cai putere|CP|CP
+pascal|one=pascal;few=pascali;alone=pascali;de pascali||+unui pascal
+bar|one=bar;few=bari;alone=bari;de bari||+unui bar
+atmosphere|one=atmosferă;few=atmosfere;alone=atmosfere;de atmosfere||unei atmosfere
+millimeter-mercury|one=milimetru coloană de mercur;few=milimetri coloană de mercur;alone=milimetri coloană de mercur;de milimetri coloană de mercur|mm Hg|unui milimetru coloană de mercur,mm Hg
+inch-mercury|one=inch coloană de mercur;few=inchi coloană de mercur;alone=inchi coloană de mercur;de inchi coloană de mercur|in Hg|in Hg
+byte|one=byte;few=byți;alone=byți;de byți||unui byte
+bit|one=bit;few=biți;alone=biți;de biți|b|unui bit,b
+hertz|one=hertz;few=hertzi;alone=hertz;de hertzi||+unui hertz
+revolution|one=revoluție;few=revoluții;alone=revoluție;de revoluții|rev.|unei revoluții,rev.
+radian|one=radian;few=radiani;alone=radiani;de radiani||+unui radian
+degree|one=grad;few=grade;alone=grade;de grade||unui grad
+arcminute|one=minut de arc;few=minute de arc;alone=minute de arc;de minute de arc||unui minut de arc
+arcsecond|one=secundă de arc;few=secunde de arc;alone=secunde de arc;de secunde de arc||+unei secunde de arc
+ampere|one=amper;few=amperi;alone=amperi;de amperi||+unui amper
+volt|one=volt;few=volți;alone=volți;de volți||+unui volt
+ohm|one=ohm;few=ohmi;alone=ohmi;de ohmi||+unui ohm
+farad|one=farad;few=farazi;alone=farazi;de farazi||
+coulomb|one=coulomb;few=coulombi;alone=coulombi;de coulombi||
+sievert|one=sievert;few=sieverți;alone=sievert;de sieverți||
+gray|one=gray;few=gray;alone=gray;de gray||
+becquerel|one=becquerel;few=becquereli;alone=becquereli;de becquereli||
+lumen|one=lumen;few=lumeni;alone=lumen;de lumeni||+unui lumen
+candela|one=candelă;few=candele;alone=candelă;de candele||+unei candele
+lux|one=lux;few=lucși;alone=lucși;de lucși||+unui lux
+liter-per-100-km|one=litru la suta de kilometri;few=litri la suta de kilometri;alone=litri la suta de kilometri;de litri la suta de kilometri|l/100 km|unui litru la suta de kilometri,l/100 km
+kilowatt-hour-per-100-km|one=kilowatt-oră per 100 kilometri;alone=kilowatt-oră per 100 kilometri;kilowați-oră per 100 kilometri||de kilowați-oră per 100 kilometri
+item|few=itemi;alone=item;de itemi|few=itemi;de itemi|unui item
+kilometer|one=kilometru;few=kilometri;alone=kilometri;de kilometri|km|unui kilometru,km
+decimeter|one=decimetru;few=decimetri;alone=decimetri;de decimetri|dm|unui decimetru,dm
+centimeter|one=centimetru;few=centimetri;alone=centimetri;de centimetri|cm|unui centimetru,cm
+millimeter|one=milimetru;few=milimetri;alone=milimetri;de milimetri|mm|unui milimetru,mm
+micrometer|one=micrometru;few=micrometri;alone=micrometri;de micrometri|μm|unui micrometru,μm
+nanometer|one=nanometru;few=nanometri;alone=nanometri;de nanometri|nm|unui nanometru,nm
+picometer|one=picometru;few=picometri;alone=picometri;de picometri|pm|unui picometru,pm
+kilogram|one=kilogram;few=kilograme;alone=kilograme;de kilograme|kg|unui kilogram,kg
+milligram|one=miligram;few=miligrame;alone=miligrame;de miligrame|mg|unui miligram,mg
+microgram|one=microgram;few=micrograme;alone=micrograme;de micrograme|μg|unui microgram,μg
+megaliter|one=megalitru;few=megalitri;alone=megalitri;de megalitri|Ml|unui megalitru,Ml
+hectoliter|one=hectolitru;few=hectolitri;alone=hectolitri;de hectolitri|hl|unui hectolitru,hl
+deciliter|one=decilitru;few=decilitri;alone=decilitri;de decilitri|dl|unui decilitru,dl
+centiliter|one=centilitru;few=centilitri;alone=centilitri;de centilitri|cl|unui centilitru,cl
+milliliter|one=mililitru;few=mililitri;alone=mililitri;de mililitri|ml|unui mililitru,ml
+millisecond|one=milisecundă;few=milisecunde;alone=milisecunde;de milisecunde|ms|unei milisecunde,ms
+microsecond|one=microsecundă;few=microsecunde;alone=microsecunde;de microsecunde|μs|unei microsecunde,μs
+nanosecond|one=nanosecundă;few=nanosecunde;alone=nanosecunde;de nanosecunde|ns|unei nanosecunde,ns
+kilobyte|one=kilobyte;few=kilobyți;alone=kilobyți;de kilobyți|kB|unui kilobyte,kB
+megabyte|one=megabyte;few=megabyți;alone=megabyți;de megabyți|MB|unui megabyte,MB
+gigabyte|one=gigabyte;few=gigabyți;alone=gigabyți;de gigabyți|GB|unui gigabyte,GB
+terabyte|one=terabyte;few=terabyți;alone=terabyți;de terabyți|TB|unui terabyte,TB
+petabyte|one=petabyte;few=petabyți;alone=petabyți;de petabyți|PB|unui petabyte,PB
+kilobit|one=kilobit;few=kilobiți;alone=kilobiți;de kilobiți|kb|unui kilobit,kb
+megabit|one=megabit;few=megabiți;alone=megabiți;de megabiți|Mb|unui megabit,Mb
+gigabit|one=gigabit;few=gigabiți;alone=gigabiți;de gigabiți|Gb|unui gigabit,Gb
+terabit|one=terabit;few=terabiți;alone=terabiți;de terabiți|Tb|unui terabit,Tb
+kilojoule|one=kilojoule;few=kilojouli;alone=kilojouli;de kilojouli|kJ|unui kilojoule,kJ
+kilowatt-hour|few=kilowați-oră;alone=kilowați-oră;de kilowați-oră|kWh|kilowatt-oră,unui kilowatt-oră,kWh
+kilowatt|one=kilowatt;few=kilowați;alone=kilowați;de kilowați|kW|unui kilowatt,kW
+megawatt|one=megawatt;few=megawați;alone=megawați;de megawați|MW|unui megawatt,MW
+gigawatt|one=gigawatt;few=gigawați;alone=gigawați;de gigawați|GW|unui gigawatt,GW
+milliwatt|one=miliwatt;few=miliwați;alone=miliwați;de miliwați|mW|unui miliwatt,mW
+milliampere|one=miliamper;few=miliamperi;alone=miliamperi;de miliamperi|mA|unui miliamper,mA
+kilohertz|one=kilohertz;few=kilohertzi;alone=kilohertz;de kilohertzi|kHz|unui kilohertz,kHz
+megahertz|one=megahertz;few=megahertzi;alone=megahertz;de megahertzi|MHz|unui megahertz,MHz
+gigahertz|one=gigahertz;few=gigahertzi;alone=gigahertz;de gigahertzi|GHz|unui gigahertz,GHz
+millibar|one=milibar;few=milibari;alone=milibari;de milibari|mbar|unui milibar,mbar
+hectopascal|one=hectopascal;few=hectopascali;alone=hectopascali;de hectopascali|hPa|unui hectopascal,hPa
+kilopascal|one=kilopascal;few=kilopascali;alone=kilopascali;de kilopascali|kPa|unui kilopascal,kPa
+megapascal|one=megapascal;few=megapascali;alone=megapascali;de megapascali|MPa|unui megapascal,MPa
+>kilometer^2|kilometru pătrat,kilometri pătrați,de kilometri pătrați,unui kilometru pătrat,km²
+>meter^2|metru pătrat,metri pătrați,de metri pătrați,unui metru pătrat,m²
+>centimeter^2|centimetru pătrat,centimetri pătrați,de centimetri pătrați,unui centimetru pătrat,cm²
+>mile^2|milă pătrată,mile pătrate,de mile pătrate,mi²
+>yard^2|iard pătrat,iarzi pătrați,de iarzi pătrați,yd²
+>foot^2|picior pătrat,picioare pătrate,de picioare pătrate,ft²
+>inch^2|inch pătrat,inchi pătrați,de inchi pătrați,in²
+>kilometer^3|kilometru cub,kilometri cubi,de kilometri cubi,unui kilometru cub,km³
+>meter^3|metru cub,metri cubi,de metri cubi,unui metru cub,m³
+>centimeter^3|centimetru cub,centimetri cubi,de centimetri cubi,unui centimetru cub,cm³
+>mile^3|milă cubică,mile cubice,de mile cubice,mi³
+>yard^3|iard cubic,iarzi cubici,de iarzi cubici,yd³
+>foot^3|picior cubic,picioare cubice,de picioare cubice,ft³
+>inch^3|inch cubic,inchi cubici,de inchi cubici,in³
+>kilometer/hour|kilometru pe oră,kilometri pe oră,de kilometri pe oră,unui kilometru pe oră,=km/h
+>meter/second|metru pe secundă,metri pe secundă,de metri pe secundă,unui metru pe secundă,m/s
+>mile/hour|milă pe oră,mile pe oră,de mile pe oră,=mi/h
+>meter/second^2|metru pe secundă la pătrat,metri pe secundă la pătrat,de metri pe secundă la pătrat,unui metru pe secundă la pătrat,=m/s²
+>mile/gallon|milă pe galon,mile pe galon,de mile pe galon,milă/gal.,=mile/gal.
+>mile/imperial-gallon|milă pe galon imperial,mile pe galon imperial,de mile pe galon imperial,mi/gal imp.
+>liter/kilometer|litru pe kilometru,litri pe kilometru,de litri pe kilometru,unui litru pe kilometru,l/km
+>pound-force/inch^2|livră pe inch pătrat,livre pe inch pătrat,de livre pe inch pătrat,=psi
+=USD||dolar american,dolari americani,dolar,dolari
+=EUR||euro
+=JPY||yen japonez,yeni japonezi,yen,yeni
+=GBP||liră sterlină,lire sterline,liră,lire
+=CNY||yuan chinezesc,yuani chinezești,yuan,yuani
+=CHF||franc elvețian,franci elvețieni,franc,franci
+=AUD||dolar australian,dolari australieni,dolar,dolari
+=CAD||dolar canadian,dolari canadieni,dolar,dolari
+=HKD||dolar din Hong Kong,dolari din Hong Kong,dolar,dolari
+=SGD||dolar singaporez,dolari singaporezi,dolar,dolari
+=INR||rupie indiană,rupii indiene,rupie,rupii
+=KRW||won sud-coreean,woni sud-coreeni,won,woni
+=SEK||coroană suedeză,coroane suedeze,coroană,coroane
+=NZD||dolar neozeelandez,dolari neozeelandezi,dolar,dolari
+=MXN||peso mexican,pesos mexicani,peso,pesos
+=NOK||coroană norvegiană,coroane norvegiene,coroană,coroane
+=TWD||dolar nou din Taiwan,dolari noi din Taiwan,dolari noi Taiwan,dolar,dolari
+=BRL||real,reali
+=ZAR||rand sud-african,ranzi sud-africani,rand,ranzi
+=PLN||zlot,zloți
+=DKK||coroană daneză,coroane daneze,coroană,coroane
+=IDR||rupie indoneziană,rupii indoneziene,rupie,rupii
+=TRY||liră turcească,lire turcești,liră,lire
+=THB||baht thailandez,bahți thailandezi,baht,bahți
+=ILS||shekel israelian nou,shekeli israelieni noi,shekel,shekeli
+=HUF||forint,forinți
+=CZK||coroană cehă,coroane cehe,coroană,coroane
+=CLP||peso chilian,pesos chilieni,peso,pesos
+=PHP||peso filipinez,pesos filipinezi,peso,pesos
+=COP||peso columbian,pesos columbieni,peso,pesos
+=MYR||ringgit malaiezian,ringgit malaiezieni,ringgit
+=AED||dirham din Emiratele Arabe Unite,dirhami din Emiratele Arabe Unite,dirham,dirhami
+=SAR||rial saudit,riali saudiți,rial,riali
+=RON||leu românesc,lei românești,leu,lei
+=PEN||sol,soli
+=BGN||leva,leve
+=RUB||rublă rusească,ruble rusești,rublă,ruble
+=ARS||peso argentinian,pesos argentinieni,peso,pesos
+=BHD||dinar din Bahrain,dinari din Bahrain,dinar,dinari
+=PKR||rupie pakistaneză,rupii pakistaneze,rupie,rupii
+=NGN||naira nigeriană,naire nigeriene,naira,naire
+=BDT||taka din Bangladesh,taka
+=XOF||franc CFA BCEAO,franci CFA BCEAO,franc,franci
+=ETB||birr etiopian,birri etiopieni,birr,birri
+=CDF||franc congolez,franci congolezi,franc,franci
+=EGP||liră egipteană,lire egiptene,liră,lire
+=VND||dong vietnamez,dongi vietnamezi,dong,dongi
+=IRR||rial iranian,riali iranieni,rial,riali
+=TZS||șiling tanzanian,șilingi tanzanieni,șiling,șilingi
+=XAF||franc CFA BEAC,franci CFA BEAC,franci CFA central-africani,franc,franci
+=KES||șiling kenyan,șilingi kenyeni,șiling,șilingi
+=MMK||kyat din Myanmar,kyați din Myanmar,kyat,kyați
+=SDG||liră sudaneză,lire sudaneze,liră,lire
+=UGX||șiling ugandez,șilingi ugandezi,șiling,șilingi
+=DZD||dinar algerian,dinari algerieni,dinar,dinari
+=IQD||dinar irakian,dinari irakieni,dinar,dinari
+=AFN||afgani afgan,afgani afgani,afgani
+=MAD||dirham marocan,dirhami marocani,dirham,dirhami
+=AOA||kwanza angoleză,kwanze angoleze,kwanza,kwanze
+=UZS||sum Uzbekistan,sum
+=UAH||grivnă,grivne
+=GHS||cedi ghanez,cedi ghanezi,cedi
+=MZN||metical mozambican,meticali mozambicani,metical,meticali
+=YER||rial yemenit,riali yemeniți,rial,riali
+=VES||bolívar soberano,bolívari soberano,bolívar,bolívari
+=NPR||rupie nepaleză,rupii nepaleze,rupie,rupii
+=MGA||ariary malgaș,ariary malgași,ariary
+=KPW||won nord-coreean,woni nord-coreeni,won,woni
+=SYP||liră siriană,lire siriene,liră,lire
+=LKR||rupie srilankeză,rupii srilankeze,rupie,rupii
+=MWK||kwacha malawiană,kwache malawiene,kwacha,kwache
+=ZMW||kwacha zambian,kwache zambiene,kwacha,kwache
+=KZT||tenge kazahă,tenge kazahe,tenge
+=GTQ||quetzal guatemalez,quetzali guatemalezi,quetzal,quetzali
+=ZWG||Zimbabwe Gold
+=KHR||riel cambodgian,rieli cambodgieni,riel,rieli
+=JOD||dinar iordanian,dinari iordanieni,dinar,dinari
+=GNF||franc guineean,franci guineeni,franc,franci
+=RWF||franc rwandez,franci rwandezi,franc,franci
+=BIF||franc burundez,franci burundezi,franc,franci
+=SOS||șiling somalez,șilingi somalezi,șiling,șilingi
+=SSP||liră din Sudanul de Sud,lire din Sudanul de Sud,liră,lire
+=BOB||boliviano
+=TND||dinar tunisian,dinari tunisieni,dinar,dinari
+=HTG||gourde din Haiti,gourde
+=CUP||peso cubanez,pesos cubanezi,peso,pesos
+=DOP||peso dominican,pesos dominicani,peso,pesos
+=AZN||manat azer,manați azeri,manat,manați
+=TJS||somoni tadjic,somoni tajdic,somoni tadjici,somoni
+=PGK||kina din Papua-Noua Guinee,kina
+=HNL||lempira honduriană,lempiră honduriană,lempire honduriene,lempira,lempiră,lempire
+=BYN||rublă belarusă,ruble belaruse,rublă,ruble
+=SLE||leone din Sierra Leone,leoni din Sierra Leone,leone,leoni
+=LAK||kip laoțian,kipi laoțieni,kip,kipi
+=PYG||guarani
+=LYD||dinar libian,dinari libieni,dinar,dinari
+=NIO||córdoba oro,córdobe oro,córdoba,córdobe
+=RSD||dinar sârbesc,dinari sârbești,dinar,dinari
+=ERN||nakfa eritreeană,nakfa eritreene,nakfa
+=KGS||som kârgâz,somi kârgâzi,som,somi
+=TMT||manat turkmen,manat turkmeni,manat
+=LRD||dolar liberian,dolari liberieni,dolar,dolari
+=LBP||liră libaneză,lire libaneze,liră,lire
+=CRC||colón costarican,colóni costaricani,colón,colóni
+=GEL||lari georgian,lari georgieni,lari
+=PAB||balboa panameză,balboa panameze,balboa
+=MRU||ouguiya mauritană,ouguiya mauritane,ouguiya
+=OMR||rial omanez,riali omanezi,rial,riali
+=BAM||marcă convertibilă,mărci convertibile,marcă,mărci
+=MDL||leu moldovenesc,lei moldovenești,leu,lei
+=UYU||peso uruguayan,pesos uruguayeni,peso,pesos
+=MNT||tugrik mongol,tugrici mongoli,tugrik,tugrici
+=KWD||dinar kuweitian,dinari kuweitieni,dinar,dinari
+=ALL||lek
+=AMD||dram armenesc,drami armenești,dram,drami
+=JMD||dolar jamaican,dolari jamaicani,dolar,dolari
+=NAD||dolar namibian,dolari namibieni,dolar,dolari
+=QAR||rial qatarian,riali qatarieni,rial,riali
+=GMD||dalasi din Gambia,dalasi
+=BWP||pula Botswana,pula
+=LSL||loti lesothian,maloti lesothieni,loti,maloti
+=MKD||denar,denari
+=TTD||dolar din Trinidad și Tobago,dolari din Trinidad și Tobago,dolar,dolari
+=MUR||rupie mauritiană,rupii mauritiene,rupie,rupii
+=SZL||lilangeni din Swaziland,emalangeni din Swaziland,lilangeni,emalangeni
+=DJF||franc djiboutian,franci djiboutieni,franc,franci
+=FJD||dolar fijian,dolari fijieni,dolar,dolari
+=KMF||franc comorian,franci comorieni,franc,franci
+=BTN||ngultrum din Bhutan,ngultrum
+=GYD||dolar guyanez,dolari guyanezi,dolar,dolari
+=SBD||dolar din Insulele Solomon,dolari din Insulele Solomon,dolar,dolari
+=SRD||dolar surinamez,dolari surinamezi,dolar,dolari
+=MOP||pataca din Macao,pataca
+=XCD||dolar est-caraib,dolari est-caraibi,dolar,dolari
+=XPF||franc CFP,franci CFP,franc,franci
+=CVE||escudo caboverdian,escudo caboverdieni,escudo
+=BND||dolar din Brunei,dolari din Brunei,dolari Brunei,dolar,dolari
+=BZD||dolar din Belize,dolari din Belize,dolar,dolari
+=BSD||dolar din Bahamas,dolari din Bahamas,dolar,dolari
+=MVR||rufiyaa maldiviană,rufiyaa maldiviene,rufiyaa
+=ISK||coroană islandeză,coroane islandeze,coroană,coroane
+=VUV||vatu din Vanuatu,vatu
+=BBD||dolar din Barbados,dolari din Barbados,dolar,dolari
+=STN||dobra din São Tomé și Príncipe,dobre din São Tomé și Príncipe,dobra,dobre
+=WST||tala samoană,tala samoane,tala
+=XCG||gulden caraib,guldeni caraibi,gulden,guldeni
+=AWG||florin aruban,florini arubani,florin,florini
+=TOP||pa’anga tongană,pa’anga tongane,pa’anga
+=SCR||rupie seychelleză,rupii seychelleze,rupie,rupii
+=BMD||dolar din Bermuda,dolari din Bermuda,dolar,dolari
+=KYD||dolar din Insulele Cayman,dolari din Insulele Cayman,dolar,dolari
+=GIP||liră din Gibraltar,lire din Gibraltar,lire Gibraltar,liră,lire
+=FKP||liră din Insulele Falkland,lire din Insulele Falkland,liră,lire
+=ANG||gulden neerlandez antilez,guldeni neerlandezi antilezi,gulden,guldeni
+=ATS||șiling austriac,șilingi austrieci,șiling,șilingi
+=BEF||franc belgian,franci belgieni,franc,franci
+=CUC||peso cubanez convertibil,pesos cubanezi convertibili,peso,pesos
+=CYP||liră cipriotă,lire cipriote,liră,lire
+=DEM||marcă germană,mărci germane,marcă,mărci
+=EEK||coroană estoniană,coroane estoniene,coroană,coroane
+=ESP||pesetă spaniolă,pesete spaniole,pesetă,pesete
+=FIM||marcă finlandeză,mărci finlandeze,marcă,mărci
+=FRF||franc francez,franci francezi,franc,franci
+=GRD||drahmă grecească,drahme grecești,drahmă,drahme
+=HRK||kuna
+=IEP||liră irlandeză,lire irlandeze,liră,lire
+=ITL||liră italiană,lire italiene,liră,lire
+=LTL||litu lituanian,lite lituaniene,litu,lite
+=LUF||franc luxemburghez,franci luxemburghezi,franc,franci
+=LVL||lats letonian,lats letonieni,lats
+=MGF||franc Madagascar,franci Madagascar,franc,franci
+=MTL||liră malteză,lire malteze,liră,lire
+=MZM||metical Mozambic vechi,metical
+=NLG||gulden olandez,guldeni olandezi,gulden,guldeni
+=SDD||dinar sudanez,dinari sudanezi,dinar,dinari
+=SIT||tolar sloven,tolari sloveni,tolar,tolari
+=SKK||coroană slovacă,coroane slovace,coroană,coroane
+=SRG||gulden Surinam,guldeni Surinam,gulden,guldeni
+=SVC||colon El Salvador,coloni El Salvador,colon,coloni
+=XAG||argint
+=XAU||aur
+=XDR||drepturi speciale de tragere,drepturi
+=XPD||paladiu
+=XPT||platină

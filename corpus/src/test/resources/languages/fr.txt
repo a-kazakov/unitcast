@@ -42,6 +42,9 @@ racine carrée de 2 | sqrt(2)
 15h à Seattle quelle heure est-il à Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
 2 millions et demi d'euros | 2 500 000 EUR
 5 kilos et demi | 5 kilograms + 0,5 kilograms
+de 9h à 17h | 17:00 − 9:00
+combien de grammes dans une once | 1 ounce → grams
+combien de cm dans un pouce | 1 inch → centimeters
 15 balles en dollars | 15 EUR → dollars (USD)
 8 ares en mètres carrés | 8 square decameters → meters^2
 10 CA$ | 10 CAD

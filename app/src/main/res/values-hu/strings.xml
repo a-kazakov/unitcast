@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">hu</string>
+
+    <string name="query">Kifejezés</string>
+    <string name="query_hint">Átváltás vagy számítás</string>
+    <string name="clear">Törlés</string>
+    <string name="copy">Másolás</string>
+    <string name="copied">Másolva</string>
+    <string name="history">Előzmények</string>
+    <string name="no_history">Itt jelennek meg a beírt kifejezések</string>
+    <string name="back">Vissza</string>
+    <string name="clear_history">Törlés</string>
+    <string name="history_cleared">Előzmények törölve</string>
+    <string name="undo">Visszavonás</string>
+    <string name="use_again">Használat újra</string>
+    <string name="rates_of">Árfolyamok:\n%1$s</string>
+    <string name="unix_time">Unix-idő</string>
+
+    <string name="how_it_works">Írjon be egy átváltást vagy számítást egyszerű szavakkal.</string>
+    <string name="try_this">Például:</string>
+    <string-array name="examples">
+        <item>100 euró forintban</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>8000 Ft-ból 20% kedvezmény</item>
+        <item>(20 euró + 10 dollár) / 3</item>
+        <item>180 °C °F-ben</item>
+        <item>sin(30 fok)</item>
+        <item>15:00 tokiói idő szerint</item>
+        <item>pi * (5 cm)^2</item>
+        <item>3000 Ft/óra * 90 perc</item>
+        <item>5 mérföld hány km</item>
+    </string-array>
+
+    <string name="unfinished">A kifejezés nincs befejezve</string>
+    <string name="unknown_word">Ismeretlen szó</string>
+    <string name="invalid_number">Érvénytelen szám vagy dátum</string>
+    <string name="missing_operator">Itt hiányzik egy műveleti jel</string>
+    <string name="syntax">Ez ide nem illik</string>
+    <string name="incompatible_units">Ezek a mértékegységek nem illenek össze</string>
+    <string name="too_complex">A kifejezés túl hosszú</string>
+    <string name="undefined">Nem értelmezhető</string>
+    <string name="out_of_domain">Ehhez az értékhez nincs eredmény</string>
+    <string name="too_large">A szám túl nagy</string>
+    <string name="missing_rate">Ehhez a pénznemhez nincs árfolyam</string>
+
+    <string name="settings">Beállítások</string>
+    <string name="languages">Nyelvek</string>
+    <string name="languages_explained">A kifejezéseket ezeken a nyelveken lehet beírni. A sorrendjük csak akkor számít, ha sem a kifejezésből, sem az előzményekből nem derül ki, mit jelent egy szó.</string>
+    <string name="add_language">Nyelv hozzáadása</string>
+    <string name="search_language">Keresés</string>
+    <string name="no_such_language">Nincs ilyen nyelv</string>
+    <string name="remove_language">%1$s eltávolítása</string>
+    <string name="move_up">Mozgatás felfelé</string>
+    <string name="move_down">Mozgatás lefelé</string>
+    <string name="exchange_rates">Árfolyamok</string>
+    <string name="update_rates">Árfolyamok frissítése</string>
+    <string name="rates_updated">Az árfolyamok frissültek</string>
+    <string name="rates_unchanged">Az árfolyamok nem változtak</string>
+    <string name="rates_not_updated">Az árfolyamokat nem sikerült frissíteni</string>
+    <string name="version">Verzió</string>
+
+    <string name="about">Az alkalmazásról</string>
+    <string name="source_code">Forráskód</string>
+    <string name="privacy_policy">Adatvédelmi irányelvek</string>
+    <string name="licences">Licencek</string>
+    <string name="data_and_libraries">Adatok és könyvtárak</string>
+    <string name="places">Helyek</string>
+    <string name="names_of_units">Mértékegységek és dátumok nevei</string>
+    <string name="libraries">Könyvtárak</string>
+</resources>

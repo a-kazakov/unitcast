@@ -85,4 +85,11 @@ wpół do trzeciej | December 30, 2026, 2:30 Luxembourg
 5 zł 50 gr | 5 PLN + 50 groszy
 jutro o 15 | December 31, 2026, 15:00 Luxembourg
 2 i pół miliona złotych | ((2 + 1 ÷ 2) × 1 000 000) PLN
+ile gramów ma funt | 1 pound → grams
+ile cm ma cal | 1 inch → centimeters
+ile gramów w funcie | 1 pound → grams
+tydzień w godzinach | 1 week → hours
+ile to jest godzina w minutach | 1 hour → minutes
+ile jest minut w godzinie | 1 hour → minutes
+ile jest metr sześcienny w litrach | 1 meter^3 → liters
 10 dolców w złotych | 10 USD → PLN

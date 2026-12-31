@@ -1,0 +1,353 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|exa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hecto|
+^deca|deka|
+^deci|deci|
+^centi|centi|
+^milli|milli|
+^micro|micro|μ
+^nano|nano|
+^pico|pico|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|yocto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|exbi|
+meter|one=metro;alone=metro;na metro||
+mile|one=milya;alone=milya;na milya||
+yard|one=yarda;alone=yarda;na yarda|one=yd;na yd|na yd
+foot|one=talampakan;alone=talampakan;na talampakan||
+inch|one=pulgada;alone=pulgada;na pulgada||
+furlong|one=furlong;alone=furlongs;na furlong|fur|fur
+fathom|one=fathom;alone=fathoms;na fathom|fth|fth
+nautical-mile|one=nautical mile;nautical miles|one=nmi;na nmi|na nmi
+light-year|one=light year;alone=light year;na light year|one=ly;na ly|na ly,+light yrs
+astronomical-unit|one=astronomical unit;alone=astronomical units;na astronomical units|au|au
+parsec|one=parsec;parsecs|one=pc;na pc|na pc
+chain|chain|chain|
+rod|rod|rod|
+gram|one=gramo;alone=gramo;na gramo||
+ounce|one=onsa;alone=onsa;na onsa||
+pound|one=libra;alone=libra;na libra|one=lb;lbs|lbs
+stone|one=stone;stones|st|st
+tonne|alone=mga metriko tonelada;metriko tonelada||
+short-ton|tonelada|tn|tn
+troy-ounce|one=troy na onsa;alone=troy na onsa;na troy na onsa|oz t|oz t,oz troy
+carat|karat|KD|KD
+grain|butil|butil|
+slug|slug|slug|
+solar-mass|solar mass||
+liter|one=litro;alone=litro;na litro||
+cup|one=tasa;alone=tasa;na tasa|c|c
+gallon|one=galon;alone=galon;na galon|one=gal;na gal|na gal
+imperial-gallon|alone=Imp. gal;gal Imp.|gal Imp.|
+fluid-ounce|one=fluid ounce;alone=fluid ounces;na fluid ounce||
+pint|one=pint;pints||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|one=quart;alone=quarts;na quart||qts
+tablespoon|kutsara||
+teaspoon|kutsarita||
+bushel|one=bushel;mga bushel||
+oil-barrel|bariles||
+acre-foot|one=acre-foot;acre-feet|ac ft|ac ft,acre ft
+acre|one=acre;acres|ac|ac
+hectare|one=hektarya;alone=ektarya;na hektarya||
+dunam|dunam|dunam|
+second|one=segundo;alone=mga segundo;na segundo|seg.|seg.
+minute|one=minuto;alone=mga minuto;na minuto|min.|min.
+hour|one=oras;alone=mga oras;na oras|one=oras;na oras|
+day|one=araw;alone=araw;na araw|araw|
+week|one=linggo;alone=mga linggo;na linggo|one=linggo;na linggo|
+fortnight|alone=fortnight;fw|fw|
+month|alone=mga buwan;buwan|buwan|
+year|one=taon;alone=mga taon;na taon|taon|
+decade|dekada|dec|dec
+century|alone=mga siglo;siglo|siglo|
+celsius|one=degree Celsius;degrees Celsius||deg. C
+fahrenheit|one=degree Fahrenheit;degrees Fahrenheit||deg. F
+kelvin|one=degree kelvin;degrees kelvin|°K|°K,+deg. K
+rankine|°R||
+knot|one=knot;alone=knot;na knot|kn|kn
+light-speed|light|light|
+standard-gravity|g-force|G|G
+newton|newton||
+pound-force|pound of force||pound-force
+kilogram-force|one=kilogram-force;kilograms-force||
+poundal|pdl||
+dyne|dyn||
+newton-meter|newton-meter|N⋅m|N⋅m
+pound-foot|one=pound-force-foot;alone=pound-force-feet;na pound-force-foot|lbf⋅ft|lbf⋅ft
+joule|one=joule;alone=joules;na joules||
+calorie|one=calorie;alone=calories;na calories||
+kilocalorie|one=kilocalorie;alone=kilocalories;na kilocalorie||
+electronvolt|electronvolt||
+btu|British thermal unit|Btu|Btu
+therm|US therm|US therm|
+watt|one=watt;alone=watts;na watt||
+horsepower|horsepower||
+pascal|one=pascal;alone=pascal;pascals||
+bar|bar||
+atmosphere|one=atmosphere;atmospheres||
+millimeter-mercury|one=milimetro ng asoge;alone=milimetro ng asoge;na milimetro ng asoge|mm Hg|mm Hg
+inch-mercury|one=pulgada ng asoge;alone=pulgada ng asoge;na pulgada ng asoge||in Hg
+byte|one=byte;alone=bytes;na byte|byte|
+bit|one=bit;alone=bits;na bit||
+hertz|one=hertz;alone=hertz;na hertz||
+revolution|one=pag-ikot;alone=pag-ikot;na pag-ikot|one=rev;na rev|na rev
+radian|one=radian;alone=radians;na radian||
+degree|one=degree;alone=degrees;na degree|one=deg;na deg|deg,na deg
+arcminute|one=arcminute;alone=arcminutes;na arcminute|one=arcmin;na arcmin|na arcmin,arcmins
+arcsecond|one=arcsecond;alone=arcseconds;na arcsecond|one=arcsec;na arcsec|na arcsec,+arcsecs
+ampere|one=ampere;alone=amperes;na ampere||+amps
+volt|one=volt;alone=volts;na volt||
+ohm|one=ohm;alone=ohms;na ohm||
+farad|one=farad;farads||
+coulomb|one=coulomb;coulombs||
+sievert|one=sievert;sieverts||
+gray|one=gray;grays||
+becquerel|one=becquerel;becquerels||
+lumen|lumen||
+candela|candela||
+lux|one=lux;alone=lux;na lux||
+liter-per-100-km|one=litro kada 100 kilometro;alone=litro kada 100 kilometro;na litro kada 100 kilometer|na L/100km|na L/100km,L/100km
+kilowatt-hour-per-100-km|one=kilowatt-hour bawat 100 kilometro;alone=kilowatt-hour bawat 100 kilometro;kilowatt-hours bawat 100 kilometro|kWh/100km|kWh/100km
+item|one=item;alone=mga item;na item|item|
+kilometer|one=kilometro;alone=kilometro;na kilometro|km|km
+decimeter|one=decimetro;alone=decimetro;na decimetro|dm|dm
+centimeter|sentimetro|cm|cm
+millimeter|one=milimetro;alone=milimetro;na milimetro|mm|mm
+micrometer|micrometro|μm|μm,μmetro
+nanometer|nanometro|nm|nm
+picometer|picometer|one=pm;na pm|pm,na pm
+kilogram|kilo|kg|kg
+milligram|one=milligram;milligrams|mg|mg
+microgram|one=microgram;micrograms|μg|μg
+megaliter|megalitro|ML|ML
+hectoliter|hektolitro|hL|hL
+deciliter|one=decilitro;alone=decilitro;na decilitro|dL|dL
+centiliter|sentilitro|cL|cL
+milliliter|mililitro|mL|mL
+millisecond|milisegundo|ms|ms,miliseg
+microsecond|mikrosegundo|μs|μs,μseg
+nanosecond|nanosegundo|ns|ns,nanoseg
+kilobyte|one=kilobyte;alone=kilobytes;na kilobyte|kB|kB,kByte
+megabyte|one=megabyte;alone=megabytes;na megabyte|MB|MB,MByte
+gigabyte|one=gigabyte;alone=gigabytes;na gigabyte|GB|GB,GByte
+terabyte|one=terabyte;alone=terabytes;na terabyte|TB|TB,TByte
+petabyte|one=petabyte;petabytes|PB|PB,PByte
+kilobit|one=kilobit;alone=kilobits;na kilobit|kb|kb,kbit
+megabit|one=megabit;alone=megabits;na megabit|Mb|Mb,Mbit
+gigabit|one=gigabit;alone=gigabits;na gigabit|Gb|Gb,Gbit
+terabit|one=terabit;alone=terabits;na terabit|Tb|Tb,Tbit
+kilojoule|one=kilojoule;alone=kilojoules;na kilojoule|kJ|kJ
+kilowatt-hour|one=kilowatt hour;alone=kilowatt-hours;na kilowatt-hour|kWh|kWh,kW-hour
+kilowatt|one=kilowatt;kilowatts|kW|kW
+megawatt|one=megawatt;alone=megawatts;na megawatt|MW|MW
+gigawatt|one=gigawatt;alone=gigawatts;na gigawatt|GW|GW
+milliwatt|one=milliwatt;alone=milliwatts;na milliwatt|mW|mW
+milliampere|one=milliampere;alone=milliamperes;na milliampere|mA|mA,milliamps
+kilohertz|one=kilohertz;alone=kilohertz;na kilohertz|kHz|kHz
+megahertz|one=na megahertz;megahertz|MHz|MHz
+gigahertz|one=gigahertz;alone=gigahertz;na gigahertz|GHz|GHz
+millibar|one=millibar;alone=millibar;na millibar|mb|mb,mbar
+hectopascal|one=hectopascal;alone=hectopascals;na hectopascal|hPa|hPa
+kilopascal|kilopascal|kPa|kPa
+megapascal|megapascal|MPa|MPa
+>kilometer^2|kilometro kwadrado,na kilometro kwadrado,km²
+>meter^2|metro kwadrado,na metro kwadrado,m²,metro²
+>centimeter^2|sentimetro kwadrado,na sentimetro kwadrado,cm²
+>mile^2|milya kwadrado,na milya kwadrado,sq mi,sq mile
+>yard^2|yardang parisukat,na yardang parisukat,yd²,yarda²
+>foot^2|talampakan parisukat,na talampakan parisukat,sq ft,sq feet
+>inch^2|pulgada kwadrado,na pulgada kwadrado,in²,pulgada²
+>kilometer^3|kubiko kilometro,km³
+>meter^3|kubiko metro,na metro kubiko,m³
+>centimeter^3|kubiko sentimetro,na sentimetro kubiko,cm³
+>mile^3|kubiko milya,mi³
+>yard^3|kubiko yarda,yd³,yarda³
+>foot^3|kubiko talampakan,ft³,talampakan³
+>inch^3|kubiko pulgada,in³,pulgada³
+>kilometer/hour|kilometro kada oras,na kilometro kada oras,=kph,km/hr
+>meter/second|metro kada segundo,=m/s,metro/seg
+>mile/hour|milya kada oras,=mph,milya/oras
+>meter/second^2|metro kada segundo kwadrado,na metro kada segundo kwadrado,=m/s²,metro/segundo²
+>mile/gallon|milya kada galon,na milya kada galon,mpg,=na mpg,milya/gal
+>mile/imperial-gallon|milya kada Imp.galon,milya kada Imp. galon,milya kada Imp.gallon,=mpg Imp.,milya/gal Imp.
+>liter/kilometer|litro kada kilometro,L/km,litro/km
+>pound-force/inch^2|libra kada pulgadang parisukat,na libra kada pulgadang parisukat,pounds-force bawat square inch,=psi
+=USD||Dolyar ng US,dolyar ng US,dolyares ng US,Dolyar,dolyar,dolyares
+=EUR||Euro,euro,euros
+=JPY||Japanese Yen,Japanese yen,Yen,yen
+=GBP||British Pound,British pound,British pounds,Pound,pound,pounds
+=CNY||Chinese Yuan,Chinese yuan,Yuan,yuan
+=CHF||Swiss Franc,Swiss franc,Swiss francs,Franc,franc,francs
+=AUD||Dolyar ng Australya,dolyar ng Australya,dolyares ng Australya,Dolyar,dolyar,dolyares
+=CAD||Dolyar ng Canada,dolyar ng Canada,Dolyares ng Canada,Dolyar,dolyar,Dolyares
+=HKD||Dolyar ng Hong Kong,dolyar ng Hong Kong,dolyares ng Hong Kong,Dolyar,dolyar,dolyares
+=SGD||Dolyar ng Singapore,dolyar ng Singapore,dolyares ng Singapore,Dolyar,dolyar,dolyares
+=INR||Indian Rupee,Indian rupee,Indian rupees,Rupee,rupee,rupees
+=KRW||Won ng Timog Korea,won ng Timog Korea,Won,won
+=SEK||Swedish Krona,Swedish krona,Swedish kronor,Krona,krona,kronor
+=NZD||Dolyar ng New Zealand,dolyares ng New Zealand,Dolyar,dolyares
+=MXN||Piso ng Mexico,piso ng Mexico,Piso,piso
+=NOK||Norwegian Krone,Norwegian krone,Norwegian kroner,Krone,krone,kroner
+=TWD||Dolyar ng New Taiwan,dolyar ng New Taiwan,dolyares ng New Taiwan,Dolyar,dolyar,dolyares
+=BRL||Real ng Barzil,real ng Brazil,reals ng Brazil,Real,real,reals
+=ZAR||Rand ng Timog Africa,rand ng Timog Africa,Rand,rand
+=PLN||Zloty ng Poland,zloty ng Poland,zlotys ng Poland,Zloty,zloty,zlotys
+=DKK||Danish Krone,Danish krone,Danish kroner,Krone,krone,kroner
+=IDR||Indonesian Rupiah,Indonesian rupiah,Indonesian rupiahs,Rupiah,rupiah,rupiahs
+=TRY||Turkish Lira,Turkish lira,Lira,lira
+=THB||Thai Baht,Thai baht,Baht,baht
+=ILS||New Shekel ng Israel,new shekel ng Israel,new shekels ng Israel,Shekel,shekel,shekels
+=HUF||Forint ng Hungary,forint ng Hungary,forints ng Hungary,Forint,forint,forints
+=CZK||Koruna ng Czech Republic,koruna ng Czech Republic,korunas ng Czech Republic,Koruna,koruna,korunas
+=CLP||Piso ng Chile,piso ng Chile,Piso,piso
+=PHP||Piso ng Pilipinas,piso ng Pilipinas,Piso,piso
+=COP||Piso ng Colombia,piso ng Colombia,Piso,piso
+=MYR||Malaysian Ringgit,Malaysian ringgit,Malaysian ringgits,Ringgit,ringgit,ringgits
+=AED||United Arab Emirates Dirham,dirham ng UAE,UAE dirhams,Dirham
+=SAR||Saudi Riyal,Saudi riyal,Saudi riyals,Riyal,riyal,riyals
+=RON||Leu ng Romania,leu ng Romania,lei ng Romania,Leu,leu,lei
+=PEN||Peruvian Sol,Peruvian sol,Peruvian soles,Sol,sol,soles
+=BGN||Bulgarian Lev,Bulgarian lev,Bulgarian leva,Lev,lev,leva
+=RUB||Ruble ng Russia,ruble ng Russia,Russian rubles,Ruble,ruble
+=ARS||Piso ng Argentina,piso ng Argentina,Piso,piso
+=BHD||Bahraini Dinar,Bahraini dinar,Bahraini dinars,Dinar,dinar,dinars
+=PKR||Pakistani Rupee,Pakistani rupee,Pakistani rupees,Rupee,rupee,rupees
+=NGN||Nigerian Naira,Nigerian naira,Nigerian nairas,Naira,naira,nairas
+=BDT||Bangladeshi Taka,Bangladeshi taka,Bangladeshi takas,Taka,taka,takas
+=XOF||CFA Franc ng Kanlurang Africa,CFA franc ng Kanlurang Africa,CFA francs ng Kanlurang Africa,Franc,franc,francs
+=ETB||Ethiopian Birr,Ethiopian birr,Ethiopian birrs,Birr,birr,birrs
+=CDF||Congolese Franc,Congolese franc,Congolese francs,Franc,franc,francs
+=EGP||Pound ng Egypt,pound ng Egypt,Egyptian pounds,Pound,pound
+=VND||Vietnamese Dong,Vietnamese dong,Dong,dong
+=IRR||Iranian Rial,Iranian rial,Iranian rials,Rial,rial,rials
+=TZS||Tanzanian Shilling,Tanzanian shilling,Tanzanian shillings,Shilling,shilling,shillings
+=XAF||CFA Franc BEAC,CFA franc BEAC,CFA francs BEAC,BEAC
+=KES||Kenyan Shilling,Kenyan shilling,Kenyan shillings,Shilling,shilling,shillings
+=MMK||Myanmar Kyat,Myanmar kyat,Myanmar kyats,Kyat,kyat,kyats
+=SDG||Pound ng Sudan,pound ng Sudan,pounds ng Sudan,Pound,pound,pounds
+=UGX||Ugandan Shilling,Ugandan shilling,Ugandan shillings,Shilling,shilling,shillings
+=DZD||Algerian Dinar,dinar ng Algeria,Algerian dinars,Dinar,dinars
+=IQD||Iraqi Dinar,Iraqi dinar,Iraqi dinars,Dinar,dinar,dinars
+=AFN||Afghan Afghani,Afghan Afghanis,Afghani,Afghanis
+=MAD||Moroccan Dirham,Moroccan dirham,Moroccan dirhams,Dirham,dirham,dirhams
+=AOA||Angolan Kwanza,Angolan kwanza,Angolan kwanzas,Kwanza,kwanza,kwanzas
+=UZS||Uzbekistan Som,Uzbekistan som,Som,som
+=UAH||Hryvnia ng Ukraine,hryvnia ng Ukraine,hryvnias ng Ukraine,Hryvnia,hryvnia,hryvnias
+=GHS||Ghanaian Cedi,Ghanaian cedi,Ghanian cedis,Cedi,cedi,cedis
+=MZN||Mozambican Metical,Mozambican metical,Mozambican meticals,Metical,metical,meticals
+=YER||Yemeni Rial,Yemeni rial,Yemeni rials,Rial,rial,rials
+=VES||Bolívar ng Venezuela,bolívar ng Venezuela,bolívars ng Venezuela,Bolívar,bolívar,bolívars
+=NPR||Nepalese Rupee,Nepalese rupee,Nepalese rupees,Rupee,rupee,rupees
+=MGA||Malagasy Ariary,Malagasy Ariaries,Ariary,Ariaries
+=KPW||Won ng Hilagang Korea,won ng Hilagang Korea,Won,won
+=SYP||Syrian Pound,Syrian pound,Syrian pounds,Pound,pound,pounds
+=LKR||Sri Lankan Rupee,Sri Lankan rupee,Sri Lankan rupees,Rupee,rupee,rupees
+=MWK||Malawian Kwacha,Malawian Kwachas,Kwacha,Kwachas
+=ZMW||Zambian Kwacha,Zambian kwacha,Zambian kwachas,Kwacha,kwacha,kwachas
+=KZT||Kazakhstani Tenge,Kazakhstani tenge,Kazakhstani tenges,Tenge,tenge,tenges
+=GTQ||Quetzal ng Guatemala,quetzal ng Guatemala,quetzals ng Guatemala,Quetzal,quetzal,quetzals
+=ZWG||Zimbabwean Gold,Zimbabwean gold
+=KHR||Cambodian Riel,Cambodian riel,Cambodian riels,Riel,riel,riels
+=JOD||Jordanian Dinar,Jordanian dinar,Jordanian dinars,Dinar,dinar,dinars
+=GNF||Guinean Franc,Guinean franc,Guinean francs,Franc,franc,francs
+=RWF||Rwandan Franc,Rwandan franc,Rwandan francs,Franc,franc,francs
+=BIF||Burundian Franc,Burundian franc,Burundian francs,Franc,franc,francs
+=SOS||Somali Shilling,Somali shilling,Somali shillings,Shilling,shilling,shillings
+=SSP||Pound ng Timog Sudan,pounds ng Timog Sudan,Pound,pounds
+=BOB||Boliviano ng Bolivia,boliviano ng Bolivia,bolivianos ng Bolivia,Boliviano,boliviano,bolivianos
+=TND||Tunisian Dinar,Tunisian dinar,Tunisian dinars,Dinar,dinar,dinars
+=HTG||Gourde ng Haiti,gourde ng Haiti,gourdes ng Haiti,Gourde,gourde,gourdes
+=CUP||Piso ng Cuba,piso ng Cuba,Piso,piso
+=DOP||Piso ng Dominican,piso ng Dominican,Piso,piso
+=AZN||Azerbaijani Manat,Azerbaijani manat,Azerbaijani manats,Manat,manat,manats
+=TJS||Tajikistani Somoni,Tajikistani somoni,Tajikistani somonis,Somoni,somoni,somonis
+=PGK||Papua New Guinean Kina,Papua New Guinean kina,Kina,kina
+=HNL||Lempira ng Honduras,lempira ng Honduras,lempiras ng Honduras,Lempira,lempira,lempiras
+=BYN||Ruble ng Belarus,Belarusian ruble,na Belarusian ruble,Ruble
+=SLE||Sierra Leonean Leone,Sierra Leonean leone,Sierra Leonean leones,Leone,leone,leones
+=LAK||Laotian Kip,Laotian kip,Laotian kips,Kip,kip,kips
+=PYG||Paraguayan Guarani,Paraguayan guarani,Paraguayan guaranis,Guarani,guarani,guaranis
+=LYD||Dinar ng Libya,dinar ng Libya,mga dinar ng Libya,Dinar,dinar
+=NIO||Córdoba ng Nicaragua,córdoba ng Nicaragua,Córdoba,córdoba
+=RSD||Dinar ng Serbia,dinar ng Serbia,Serbian dinars,Dinar,dinar
+=ERN||Eritrean Nakfa,Eritrean nakfa,Eritrean nakfas,Nakfa,nakfa,nakfas
+=KGS||Kyrgystani Som,Kyrgystani som,Kyrgystani soms,Som,som,soms
+=TMT||Turkmenistani Manat,Turkmenistani manat,Manat,manat
+=LRD||Dolyar ng Liberia,dolyar ng Liberia,dolyares ng Liberia,Dolyar,dolyar,dolyares
+=LBP||Pound ng Lebanon,pound ng Lebanon,pounds ng Lebanon,Pound,pound,pounds
+=CRC||Colón ng Costa Rica,colón ng Costa Rica,colóns ng Costa Rica,Colón,colón,colóns
+=GEL||Georgian Lari,Georgian lari,Georgian laris,Lari,lari,laris
+=PAB||Balboa ng Panama,balboa ng Panama,Balboas ng Panama,Balboa,balboa,Balboas
+=MRU||Ouguiya ng Mauritania,Mauritanian ouguiya,Mauritanian ouguiyas,Ouguiya
+=OMR||Omani Rial,Omani rial,Omani rials,Rial,rial,rials
+=BAM||Bosnia-Herzegovina Convertible Mark,Bosnia-Herzegovina convertible mark,Bosnia-Herzegovina convertible marks,Mark,mark,marks
+=MDL||Leu ng Moldova,leu ng Moldova,lei ng Moldova,Leu,leu,lei
+=UYU||Piso ng Uruguay,piso ng Uruguay,Piso,piso
+=MNT||Mongolian Tugrik,Mongolian tugrik,Mongolian tugriks,Tugrik,tugrik,tugriks
+=KWD||Kuwaiti Dinar,Kuwaiti dinar,Kuwaiti dinars,Dinar,dinar,dinars
+=ALL||Lek ng Albania,lek ng Albania,leke ng Albania,Lek,lek,leke
+=AMD||Armenian Dram,Armenian dram,Armenian drams,Dram,dram,drams
+=JMD||Dolyar ng Jamaica,dolyar ng Jamaica,dolyares ng Jamaica,Dolyar,dolyar,dolyares
+=NAD||Dolyar ng Namibia,dolyar ng Namibia,dolyares ng Namibia,Dolyar,dolyar,dolyares
+=QAR||Qatari Rial,Qatari rial,Qatari rials,Rial,rial,rials
+=GMD||Gambian Dalasi,Gambian dalasi,Gambian dalasis,Dalasi,dalasi,dalasis
+=BWP||Botswanan Pula,Botswanan pula,Botswanan pulas,Pula,pula,pulas
+=LSL||Lesotho Loti,Lesotho loti,Lesotho lotis,Loti,loti,lotis
+=MKD||Macedonian Denar,denar ng North Macedonia,denari ng North Macedonia,Denar
+=TTD||Dolyar ng Trinidad and Tobago,dolyar ng Trinidad and Tobago,dolyares ng Trinidad and Tobago,Dolyar,dolyar,dolyares
+=MUR||Mauritian Rupee,Mauritian rupee,Mauritian rupees,Rupee,rupee,rupees
+=SZL||Swazi Lilangeni,Swazi lilangeni,Swazi emalangeni,Lilangeni,lilangeni,emalangeni
+=DJF||Djiboutian Franc,Djiboutian franc,Djiboutian francs,Franc,franc,francs
+=FJD||Dolyar ng Fiji,dolyar ng Fiji,dolyares ng Fiji,Dolyar,dolyar,dolyares
+=KMF||Comorian Franc,Comorian franc,Comorian francs,Franc,franc,francs
+=BTN||Bhutanese Ngultrum,Bhutanese ngultrum,Bhutanese ngultrums,Ngultrum,ngultrum,ngultrums
+=GYD||Dolyar ng Guyanese,dolyar ng Guyanese,dolyares ng Guyanese,Dolyar,dolyar,dolyares
+=SBD||Dolyar ng Solomon Islands,dolyar ng Solomon Islands,Dolyar,dolyar
+=SRD||Dolyar ng Suriname,dolyar ng Suriname,dolyares ng Suriname,Dolyar,dolyar,dolyares
+=MOP||Macanese Pataca,Macanese pataca,Macanese patacas,Pataca,pataca,patacas
+=XCD||Dolyar ng Silangang Caribbean,dolyar ng Silangang Caribbean,dolyares ng Silangang Caribbean,Dolyar,dolyar,dolyares
+=XPF||CFP Franc,CFP franc,CFP francs,Franc,franc,francs
+=CVE||Cape Verdean Escudo,Cape Verdean escudo,Cape Verdean escudos,Escudo,escudo,escudos
+=BND||Dolyar ng Brunei,dolyar ng Brunei,Dolyar,dolyar
+=BZD||Dolyar ng Belize,dolyar ng Belize,dolyares ng Belize,Dolyar,dolyar,dolyares
+=BSD||Dolyar ng Bahamas,dolyar ng Bahamas,dolyares ng Bahamas,Dolyar,dolyar,dolyares
+=MVR||Maldivian Rufiyaa,Maldivian rufiyaa,Maldivian rufiyaas,Rufiyaa,rufiyaa,rufiyaas
+=ISK||Icelandic Króna,Icelandic króna,Icelandic krónur,Króna,króna,krónur
+=VUV||Vanuatu Vatu,Vanuatu vatu,Vanuatu vatus,Vatu,vatu,vatus
+=BBD||Dolyar ng Barbados,dolyar ng Barbados,dolyares ng Barbados,Dolyar,dolyar,dolyares
+=STN||São Tomé & Príncipe Dobra,São Tomé & Príncipe dobra,São Tomé & Príncipe dobras,Dobra,dobra,dobras
+=WST||Samoan Tala,Samoan tala,Tala,tala
+=XCG||Caribbean guilder,Caribbean guilders,guilder,guilders
+=AWG||Florin ng Aruba,florin ng Aruba,Florin,florin
+=TOP||Tongan Paʻanga,Tongan paʻanga,Paʻanga,paʻanga
+=SCR||Seychellois Rupee,Seychellois rupee,Seychellois rupees,Rupee,rupee,rupees
+=BMD||Dolyar ng Bermuda,dolyar ng Bermuda,dolyares ng Bermuda,Dolyar,dolyar,dolyares
+=KYD||Dolyar ng Cayman Islands,dolyar ng Cayman Islands,dolyares ng Cayman Islands,Dolyar,dolyar,dolyares
+=GIP||Pound ng Gibraltar,pound ng Gibraltar,pounds ng Gilbraltar,Pound,pound,pounds
+=SHP||Saint Helena Pound,Saint Helena pound,Saint Helena pounds,Pound,pound,pounds
+=FKP||Pound ng Falkland Islands,Falkland Islands pound,pounds ng Falkland Islands,Pound,pounds
+=ANG||Antillean Guilder ng Netherlands,Antillean guilder ng Netherlands,Antillean guilders ng Netherlands,Guilder,guilder,guilders
+=CUC||Convertible na Piso ng Cuba,Convertible na piso ng Cuba,Piso,piso
+=DEM||Deutsche Marks,Marks
+=EEK||Estonian Kroon,Kroon
+=FRF||French Franc,Franc
+=HRK||Kuna ng Croatia,kuna ng Croatia,kunas ng Croatia,Kuna,kuna,kunas
+=LTL||Lithuanian Litas,Lithuanian litas,Lithuanian litai,Litas,litas,litai
+=LVL||Latvian Lats,Latvian lats,Latvian lati,Lats,lats,lati
+=SIT||Slovenian Tolar,Tolar
+=SKK||Slovak Koruna,Koruna

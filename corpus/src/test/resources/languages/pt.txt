@@ -56,6 +56,9 @@ amanhã às 15 | December 31, 2026, 15:00 Luxembourg
 2 mil e quinhentos reais em dólares | 2500 BRL → dólares (USD)
 2 mil e cem reais em dólares | 2100 BRL → dólares (USD)
 dois mil e cem reais em dólares | 2100 BRL → dólares (USD)
+quantos gramas tem uma libra | 1 pound → grams
+quantos cm em uma polegada | 1 inch → centimeters
+das 9 às 17h | 17:00 − 9:00
 20 contos em dólares | 20 BRL → dólares (USD)
 4 ares em metros quadrados | 4 square decameters → meters^2
 10 R$ | 10 BRL

@@ -2,6 +2,7 @@ package net.akazakov.unitcast.parser.rules.numberword
 
 import net.akazakov.unitcast.parser.core.language.NumberWord
 import net.akazakov.unitcast.parser.core.language.NumberWordKind
+import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.LiteralMatch
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
@@ -35,7 +36,9 @@ internal class NumberPhraseReader(private val scope: LiteralScope, private val l
         var last = first
         var value = last.value
         while (last.multiple != null) {
-            val next = scope.multipliedAt(last.end)?.takeIf { it.value < last.smallest } ?: break
+            // Digits before a percent sign begin a percentage of the number.
+            val next = scope.multipliedAt(last.end)
+                ?.takeIf { it.value < last.smallest && scope.roleAt(it.end, percent) == null } ?: break
             value += next.value * last.unitAfter(next)
             last = next
         }
@@ -84,7 +87,9 @@ internal class NumberPhraseReader(private val scope: LiteralScope, private val l
             next = wordAfter(end, cardinal)
         }
         val value = cardinal.value + decimals
+        // Three and a word that means both a half and "and a half" are most likely three and a half.
         val part = next?.takeIf { it.value.kind == NumberWordKind.Fraction && cardinal.last in countable }
+            ?.takeIf { scope.roleAt(end, NumberWordRule.andHalf) == null }
         return when {
             part != null -> multiplied(part.end, partOf(cardinal.value, part.value, start, part.end))
             else -> readDecimals(value, end) ?: readSum(value, end, one)
@@ -159,6 +164,7 @@ internal class NumberPhraseReader(private val scope: LiteralScope, private val l
 
     private companion object {
         val oneHalf = BigDecimal("0.5")
+        val percent = WordRole("percent")
 
         /** Words after which a connecting word can come. */
         val connectable =
@@ -177,7 +183,7 @@ private fun NumberWord.partsOf(decimals: Int): BigDecimal = when {
     // Three hundred in one word are still hundreds.
     kind == NumberWordKind.Hundreds && decimals > 0 -> hundred
 
-    kind in scales || decimals > 0 -> value
+    kind in scales || kind == NumberWordKind.Dozen || decimals > 0 -> value
 
     else -> BigDecimal.ONE
 }

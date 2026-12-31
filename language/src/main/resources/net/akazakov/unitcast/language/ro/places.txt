@@ -1,0 +1,346 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Algiers|Alger
+Laayoune|Laayoune|El Aaiún
+Addis Ababa|Addis Abeba
+Mogadishu|Mogadiscio
+São Tomé|Sao Tomé
+N'Djamena|N’Djamena
+San Miguel de Tucumán|Tucumán
+Córdoba, Argentina|Córdoba
+Saint Barthelemy|Saint Barthélemy
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+St. John's, Canada|St. John’s
+Bogota|Bogotá|Columbia
+Curacao|Curaçao
+Guadeloupe|Guadelupa
+Saint Lucia|St. Lucia|Sfânta Lucia
+Martinique|Martinica
+Mexico City|Ciudad de Mexico|Mexico|Mexic
+Yerevan|Erevan
+Dhaka|Dacca
+Jerusalem|Ierusalim
+Baghdad|Bagdad
+Tehran|Teheran
+Bishkek|Bișkek
+Pyongyang|Phenian
+Seoul|Seul|Сеул|Coreea de Sud
+Kuwait|Kuweit
+Oral|Uralsk
+Atyrau|Atîrau
+Kostanay|Kostanai
+Qyzylorda|Kyzylorda|Kîzîlorda
+Almaty|Almatî
+Ulaanbaatar|Ulan Bator
+Macau|Macao
+Yekaterinburg|Ekaterinburg
+Novokuznetsk|Novokuznețk
+Krasnoyarsk|Krasnoiarsk
+Irkutsk|Irkuțk
+Chita, Russia|Cita
+Yakutsk|Iakuțk
+Kamchatka|Kamciatka
+Anadyr|Anadir
+Riyadh|Riad|Arabia Saudită
+Damascus|Damasc
+Dushanbe|Dușanbe
+Ashgabat|Așgabat
+Tashkent|Tașkent
+Ho Chi Minh City|Ho Chi Minh City|Ho Și Min
+Cabo Verde|Cabo Verde|Capul Verde
+Azores|Azore
+Saint Helena|Sf. Elena
+Vienna|Viena
+Brussels|Bruxelles|Belgia
+Zurich|Zürich|Elveția
+Prague|Praga|Cehia
+Copenhagen|Copenhaga|Danemarca
+London, United Kingdom|Londra
+Athens, Greece|Atena
+Budapest|Budapesta|Ungaria
+Isle of Man|Insula Man
+Rome|Roma|Italia
+Luxembourg|Luxemburg
+Chisinau|Chișinău
+Podgorica|Podgorița
+Warsaw|Varșovia|Polonia
+Lisbon|Lisabona|Portugalia
+Bucharest|București|România
+Belgrade|Belgrad
+Moscow|Moscova|Rusia
+Astrakhan|Astrahan
+Ulyanovsk|Ulianovsk
+Maldives|Maldive
+Reunion|Réunion
+Galapagos|Galápagos
+Noumea|Nouméa
+Pitcairn|Insula Pitcairn|Insulele Pitcairn
+Dubai|Dubai|Emiratele Arabe Unite
+Afghanistan|Afganistan
+American Samoa|Samoa Americană
+Aland Islands|Insulele Åland
+Azerbaijan|Azerbaidjan
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Insulele Caraibe Olandeze
+Brasilia|Brasilia|Brazilia
+Central African Republic|Republica Centrafricană
+Cook Islands|Insulele Cook
+Cameroon|Camerun
+Christmas Island|Insula Christmas
+Cyprus|Cipru
+Berlin|Berlin|Germania
+Dominican Republic|Republica Dominicană
+Cairo|Cairo|Egipt
+Western Sahara|Sahara Occidentală
+Eritrea|Eritreea
+Madrid|Madrid|Spania
+Ethiopia|Etiopia
+Helsinki|Helsinki|Finlanda
+Falkland Islands|Insulele Falkland
+Palikir|Palikir|Micronezia
+Faroe Islands|Insulele Feroe
+Paris|Paris|Franța
+London|London|Regatul Unit
+French Guiana|Guyana Franceză
+Greenland|Groenlanda
+Guinea|Guineea
+Equatorial Guinea|Guineea Ecuatorială
+Athens|Athens|Grecia
+Guinea-Bissau|Guineea-Bissau
+Croatia|Croația
+Canary Islands|Insulele Canare
+Jakarta|Jakarta|Indonezia
+Dublin|Dublin|Irlanda
+Iraq|Irak
+Iceland|Islanda
+Jordan|Iordania
+Tokyo|Tokio|Japonia
+Kyrgyzstan|Kârgâzstan
+Cambodia|Cambodgia
+Comoros|Comore
+North Korea|Coreea de Nord
+Cayman Islands|Insulele Cayman
+Kazakhstan|Kazahstan
+Lebanon|Liban
+Lithuania|Lituania
+Latvia|Letonia
+Libya|Libia
+Morocco|Maroc
+Moldova|Republica Moldova
+Montenegro|Muntenegru
+Saint Martin|Sfântul Martin
+Marshall Islands|Insulele Marshall
+North Macedonia|Macedonia de Nord
+Nay Pyi Taw|Nay Pyi Taw|Myanmar (Birmania)
+Northern Mariana Islands|Insulele Mariane de Nord
+Mozambique|Mozambic
+New Caledonia|Noua Caledonie
+Norfolk Island|Insula Norfolk
+Amsterdam|Amsterdam|Țările de Jos
+Oslo|Oslo|Norvegia
+Wellington|Wellington|Noua Zeelandă
+French Polynesia|Polinezia Franceză
+Port Moresby|Port Moresby|Papua-Noua Guinee
+Manila|Manila|Filipine
+Palestinian Territory|Palestinian Territory|Teritoriile Palestiniene|Palestina
+Solomon Islands|Insulele Solomon
+Stockholm|Stockholm|Suedia
+Slovakia|Slovacia
+South Sudan|Sudanul de Sud
+Sint Maarten|Sint-Maarten
+Syria|Siria
+Chad|Ciad
+Bangkok|Bangkok|Thailanda
+Tajikistan|Tadjikistan
+Turkey|Turkey|Turcia
+Kyiv|Киев|Ucraina
+Washington D.C.|Washington D.C.|Statele Unite ale Americii|S.U.A.
+Vatican City|Statul Cetății Vaticanului
+British Virgin Islands|Insulele Virgine Britanice
+U.S. Virgin Islands|Insulele Virgine Americane
+Johannesburg|Johannesburg|Africa de Sud
+Xi'an|Xī'ān
+India|India|Mumbay|Нев Дели
+Ahmedabad|Ахмедабад
+St. Petersburg, Russia|Санкт-Петербург
+Santiago|Santiago de Chile
+Jeddah|Djedda
+Kolkata|Calcutta
+Kabul|Кабул
+Los Angeles|Los Angeles|Лос Анӂелес
+Mashhad|Mașhad
+Sharjah city|Sharjah
+Puebla|Puebla|Puebla de los Ángeles
+Munich|München
+Kharkiv|Harkov
+Milan|Milano
+Tbilisi|Тбилиси
+Chelyabinsk|Celiabinsc
+Hiroshima|Hiroșima
+Shymkent|Șîmkent
+Chhatrapati Sambhajinagar|Aurangabad
+Rostov-on-Don|Rostov-pe-Don
+Prayagraj|Allahabad
+Visakhapatnam|Vishakhapatnam
+Howrah|Haora
+Cologne|Köln
+San Jose, California|Сан Хосе
+Marrakesh|Marrakech
+Mysuru|Mysore
+Cartagena, Colombia|Cartagena de Indias
+Naples, Italy|Napoli
+Bobo-Dioulasso|Bobo Dioulasso
+Donetsk, Ukraine|Donețk
+Gurugram|Gurgaon
+Marseille|Marsilia
+Turin|Torino
+Krakow|Cracovia
+Tyumen|Tiumen
+Riga|Рига
+Tolyatti|Toliatti
+Seville|Seville|Sevilia
+Wroclaw|Wrocław
+Portland, Oregon|Портланд
+Frankfurt am Main|Frankfurt
+Izhevsk|Ijevsk
+Lodz|Łódź
+Khabarovsk|Habarovsk
+Yaroslavl|Iaroslavl
+Kryvyy Rih|Kryvyy Rih|Krîvîi Rih
+Genoa|Genova
+Dresden|Dresda
+Pristina|Priștina
+Sevastopol|Севастопол
+Vilnius|Вильнюс
+Antwerp|Anvers
+Nuremberg|Nürnberg
+Hanover|Hanovra
+Lipetsk|Lipețk
+Leipzig|Lipsca
+Mangaluru|Mangalore
+Cheboksary|Ceboksarî
+Gdansk|Gdańsk
+Kaliningrad|Калининград
+The Hague|Haga
+Bryansk|Breansk
+Kassala|Statul Kassala
+Tallinn|Талин
+Uşak|Usak
+Florence, Italy|Florența
+Nice|Nisa
+Simferopol|Симферопол
+Thessaloníki|Salonic
+Newcastle upon Tyne|Newcastle-upon-Tyne
+Grozny|Groznîi
+Białystok|Białystok|Белосток
+Semey|Semei
+Chernihiv|Cernigău
+Bukhara|Buhara
+St Louis, Missouri|Saint Louis
+Qarshi|Karși
+Cherkasy|Cerkasî
+Porto-Novo|Porto Novo
+Chernivtsi|Cernăuți
+Zhytomyr|Jîtomîr
+Sumy|Sumî
+Braşov|Brașov
+Sétif|Setif
+A Coruña|La Coruña
+Syktyvkar|Sîktîvkar
+Dzerzhinsk|Dzerjinsk
+Ashdod|Așdod
+Netanya|Netania
+Blagoveshchensk, Amur Oblast|Blagoveșcensk
+Košice|Kosice
+Kremenchuk|Kremenciuk
+Ramadi|Ar Ramadi
+Velikiy Novgorod|Velikiy Novgorod|Veliki Novgorod
+Galaţi|Galați
+Târgu Mureş|Târgu Mureș
+Las Tunas|Victoria de Las Tunas
+Debrecen|Debrețin
+Daşoguz|Dașoguz
+Yuzhno-Sakhalinsk|Iujno-Sahalinsk
+Torun|Toruń
+Beersheba|Beer Șeva
+Petropavlovsk-Kamchatskiy|Petropavlovsk Kamciațki
+Ploieşti|Ploiești
+Edirne|Adrianopol
+Klaipėda|Клайпеда
+Béchar|Bechar
+Piraeus|Pireu
+Chirchiq|Circik
+Kunduz|Kundus
+Uzhhorod|Ujhorod
+Kokshetau|Kokșetau
+Kerch|Kerci
+Ghardaïa|Ghardaia
+Piteşti|Pitești
+Korolyov, Russia|Koroliov
+Bern|Bern|Berna
+Siracusa|Siracuza
+Achinsk|Acinsk
+Kyzyl|Kîzîl
+Cadiz, Spain|Cádiz
+Taldykorgan|Taldîkorgan
+Balkh|Balch
+Gyumri|Ghiumri
+Sutton Coldfield|Royal Sutton Coldfield
+Bolzano|Болцано
+Khanty-Mansiysk|Hantî-Mansiisk
+Kuwait City|Kuweit
+Tarawa|South Tarawa
+San Marino|Orașul San Marino
+Asmera|Asmara
+Rio Gallegos|Río Gallegos
+Eirunepe|Eirunepé
+Noronha|Fernando de Noronha
+Coral Harbour|Atikokan
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+St Kitts|St. Kitts
+Miquelon|Saint-Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|St. Vincent
+St Thomas|St. Thomas
+Hovd|Khovd
+Katmandu|Kathmandu
+Sakhalin|Sahalin
+Srednekolymsk|Srednekolimsk
+Canary|Canare
+Faeroe|Feroe
+South Georgia|Georgia de Sud
+Busingen|Büsingen
+Mahe|Mahé
+Easter|Insula Paștelui
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Insula Canton
+Marquesas|Marchize
+Wake|Insula Wake
+Wallis|Wallis & Futuna
+Ascension Island|Insula Ascension
+Antigua & Barbuda|Antigua și Barbuda
+Bosnia & Herzegovina|Bosnia și Herțegovina
+Bouvet Island|Insula Bouvet
+Cocos|Insulele Cocos (Keeling)
+Clipperton Island|Insula Clipperton
+Ceuta & Melilla|Ceuta și Melilla
+European Union|Uniunea Europeană
+Eurozone|Zona euro
+Heard Island & McDonald Islands|Insula Heard și Insulele McDonald
+British Indian Ocean Territory|Teritoriul Britanic din Oceanul Indian
+St. Kitts & Nevis|Saint Kitts și Nevis
+St. Pierre & Miquelon|Saint-Pierre și Miquelon
+Outlying Oceania|Oceania Periferică
+St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|Sfânta Elena
+Svalbard & Jan Mayen|Svalbard și Jan Mayen
+São Tomé & Príncipe|São Tomé și Príncipe
+Turks & Caicos Islands|Insulele Turks și Caicos
+French Southern and Antarctic Lands|Teritoriile Australe și Antarctice Franceze
+Trinidad & Tobago|Trinidad și Tobago
+United Nations|Națiunile Unite
+UN|ONU
+St. Vincent & Grenadines|Saint Vincent și Grenadinele
+Wallis & Futuna|Wallis și Futuna
+Pseudo-Accents|Pseudo-accente
+Unknown Region|Regiune necunoscută

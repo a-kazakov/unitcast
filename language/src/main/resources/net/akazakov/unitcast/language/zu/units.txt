@@ -1,0 +1,336 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|exa|
+^peta|peta|
+^tera|tera|
+^giga|G|
+^mega|M|
+^kilo|k|
+^hecto|hecto|
+^deca|deka|
+^deci|deci|
+^centi|centi|
+^milli|m|
+^micro|micro|μ
+^nano|nano|
+^pico|i-pico|i-p
+^femto|femto|
+^atto|atto|
+^zepto|i-zepto|
+^yocto|i-yocto|i-y
+^kibi|Ki|
+^mebi|Mi|
+^gibi|Gi|
+^tebi|Ti|
+^pebi|Pi|
+^exbi|Ei|
+meter|m||
+mile|mi||
+yard|yd||
+foot|ft||
+inch|in||
+furlong|fur|fur|
+fathom|alone=fm;fth|fth|
+nautical-mile|nmi||
+light-year|ly||
+astronomical-unit|au|au|
+parsec|pc||
+chain|chain|chain|
+rod|rod|rod|
+gram|g||
+ounce|oz||
+pound|lb||
+stone|st|st|
+tonne|t||
+short-ton|tn|tn|
+troy-ounce|oz t|oz t|
+carat|CD|CD|
+grain|grain|grain|
+slug|slug|slug|
+solar-mass|M☉||
+liter|l|l|
+cup|cup|c|c
+gallon|gal||
+imperial-gallon|alone=Imp. gal;gal Imp.|gal Imp.|
+fluid-ounce|fl oz||
+pint|pt||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|qt||
+tablespoon|tbsp||
+teaspoon|tsp||
+bushel|bu||
+oil-barrel|bbl||
+acre-foot|ac ft|ac ft|
+acre|alone=acre;ac|ac|
+hectare|alone=hectare;ha||
+dunam|alone=dunams;dunam|dunam|
+second|one=isekhondi;amasekhondi|sec|sec
+minute|one=iminithi;amaminithi|iminithi|
+hour|one=ihora;amahora|one=hora;hr|hora,hr
+day|one=usuku;izinsuku|one=usuku;izinsuku|
+week|one=iviki;amaviki|one=viki;amaviki|viki
+fortnight|alone=fortnight;fw|fw|
+month|one=inyanga;izinyanga|one=nyanga;izinyanga|nyanga
+year|yr|y|y
+decade|one=dec;alone=dec;decades|dec|
+century|c|c|
+celsius|°C||
+fahrenheit|°F||
+kelvin|K||
+rankine|°R||
+knot|alone=knot;amafindo|kn|kn
+light-speed|light|light|
+standard-gravity|g-force|G|G
+newton|N||
+pound-force|lbf||
+kilogram-force|kgf||
+poundal|pdl||
+dyne|dyn||
+newton-meter|N⋅m|N⋅m|
+pound-foot|lbf⋅ft|lbf⋅ft|
+joule|joule||+joules
+calorie|cal||
+kilocalorie|kcal||
+electronvolt|eV||
+btu|Btu|Btu|
+therm|US therm|US therm|
+watt|watt||
+horsepower|hp||
+pascal|Pa||
+bar|bar||
+atmosphere|atm||
+millimeter-mercury|mm Hg|mm Hg|
+inch-mercury|inHg||
+byte|one=i-byte;alone=bytes;ama-bytes|byte|byte
+bit|alone=bits;bit||
+hertz|Hz||
+revolution|one=revolution;alone=rev;revolutions||
+radian|radians||
+degree|°||
+arcminute|one=arcminute;arcminutes|one=arcmin;arcmins|arcmins
+arcsecond|one=arcsecond;arcseconds|one=arcsec;arcsecs|arcsecs
+ampere|amp||
+volt|volt||
+ohm|alone=ohm;Ω||
+farad|F||
+sievert|Sv||
+gray|Gy||
+becquerel|Bq||
+lumen|one=i-lumen;lm||
+lux|alone=lux;i-lux||
+liter-per-100-km|L/100km|L/100km|
+kilowatt-hour-per-100-km|kWh/100km|kWh/100km|
+item|item|item|
+decimeter|dm|dm|
+centimeter|cm|cm|
+micrometer|μm|μm|
+nanometer|nm|nm|
+picometer|pm|pm|
+microgram|μg|μg|
+megaliter|ML|ML|
+hectoliter|hL|hL|
+deciliter|dL|dL|
+centiliter|cL|cL|
+millisecond|ms|ms|
+microsecond|one=microsecond;microseconds|μs|μs,μsecs
+nanosecond|ns|ns|
+kilobyte|kB|kB|
+megabyte|MB|MB|
+gigabyte|GB|GB|
+terabyte|TB|TB|
+petabyte|PB|PB|
+kilobit|one=i-kilobit;alone=kilobits;ama-kilobits|kb|kb,kbit
+megabit|one=i-megabit;megabits|Mb|Mb,Mbit
+gigabit|one=i-gigabit;alone=gigabits;ama-gigabits|Gb|Gb,Gbit
+terabit|one=i-terabit;alone=terabits;ama-terabits|Tb|Tb,Tbit
+kilojoule|kJ|kJ|
+kilowatt-hour|kWh|kWh|
+kilowatt|kW|kW|
+megawatt|MW|MW|
+gigawatt|GW|GW|
+milliampere|mA|mA|
+megahertz|MHz|MHz|
+gigahertz|GHz|GHz|
+hectopascal|hPa|hPa|
+megapascal|MPa|MPa|
+>kilometer^2|km²
+>meter^2|m²
+>centimeter^2|cm²
+>mile^2|mi²
+>yard^2|yd²
+>foot^2|ft²
+>inch^2|in²
+>kilometer^3|km³
+>meter^3|m³
+>centimeter^3|cm³
+>mile^3|mi³
+>yard^3|yd³
+>foot^3|ft³
+>inch^3|in³
+>kilometer/hour|=km/h
+>meter/second|=m/s
+>mile/hour|=mi/h
+>meter/second^2|=m/s²
+>mile/gallon|=mpg,miles/gal
+>mile/imperial-gallon|=mpg Imp.
+>liter/kilometer|=L/km
+>pound-force/inch^2|=psi
+=USD||i-US Dollar,Dollar
+=EUR||i-Euro,Euro
+=JPY||i-Japanese Yen,Yen
+=GBP||i-British Pound,Pound
+=CNY||i-Chinese Yuan,Yuan
+=CHF||i-Swiss Franc,Franc
+=AUD||i-Austrilian Dollar,Dollar
+=CAD||i-Candian Dollar,Dollar
+=HKD||i-Hong Kong Dollar,Dollar
+=SGD||i-Singapore Dollar,Dollar
+=INR||i-Indian Rupee,Rupee
+=KRW||i-South Korean Won,Won
+=SEK||i-Swedish Krona,Krona
+=NZD||i-New Zealand Dollar,Dollar
+=MXN||i-Mexican Peso,Peso
+=NOK||i-Norwegian Krone,Krone
+=TWD||i-New Taiwan Dollar,Dollar
+=BRL||i-Brazilian Real,Real
+=ZAR||i-South African Rand,Rand
+=PLN|Zł|i-Polish Zloty,Zloty
+=DKK||i-Danish Krone,Krone
+=IDR||i-Indonesian Rupiah,Rupiah
+=TRY||i-Turkish Lira,Lira
+=THB||i-Thai Baht,Baht
+=ILS||i-Israeli New Sheqel,Sheqel
+=HUF||i-Hungarian Forint,Forint
+=CZK||i-Czech Republic Koruna,Koruna
+=CLP||i-Chilean Peso,Peso
+=PHP||i-Philippine Peso,Peso
+=COP||i-Colombian Peso,Peso
+=MYR||i-Malaysian Ringgit,Ringgit
+=SAR||i-Saudi Riyal,Riyal
+=RON||i-Romanian Leu,i-Romanian leu,i-Romanian lei,Leu,leu,lei
+=PEN||i-Peruvian Nuevo Sol,Sol
+=BGN||i-Bulgarian Lev,Lev
+=RUB||i-Russian Ruble,Ruble
+=ARS||i-Argentina Peso,Peso
+=BHD||i-Bahraini Dinar,Dinar
+=PKR||i-Pakistani Rupee,Rupee
+=NGN||i-Nigerian Naira,Naira
+=BDT||i-Bangladeshi Taka,Taka
+=XOF||i-West African CFA Franc,i-West African CFA francs,Franc,francs
+=ETB||i-Ethopian Birr,Birr
+=CDF||i-Congolese Franc,Franc
+=EGP||i-Egyptian Pound,Pound
+=VND||i-Vietnamese Dong,Dong
+=IRR||i-Iranian Rial,Rial
+=TZS||i-Tanzanian Shilling,Shilling
+=XAF||i-Central African CFA Franc,i-CFA Franc BCEA,Franc
+=KES||i-Kenyan Shilling,Shilling
+=MMK||i-Myanma Kyat,Kyat
+=SDG||i-Sudanese Pound,Pound
+=UGX||i-Ugandan Shilling,Shilling
+=DZD||i-Algerian Dinar,Dinar
+=IQD||i-Iraqi Dinar,Dinar
+=AFN||i-Afghan Afghani,Afghani
+=MAD||i-Moroccan Dirham,Dirham
+=AOA||i-Angolan Kwanza,Kwanza
+=UZS||i-Uzbekistan Som,Som
+=UAH||i-Ukrainian Hryvnia,Hryvnia
+=GHS||i-Ghanaian Cedi,i-Ghanaian cedis,Cedi,cedis
+=MZN||i-Mozambican Metical,Metical
+=YER||i-Yemeni Rial,Rial
+=VES||i-Venezuelan Bolívar,Bolívar
+=NPR||i-Nepalese Rupee,Rupee
+=MGA||i-Malagasy Ariary,Ariary
+=KPW||i-North Korean Won,Won
+=SYP||i-Syrian Pound,Pound
+=LKR||i-Sri Lankan Rupee,Rupee
+=MWK||i-Malawian Kwacha,Kwacha
+=ZMW||i-Zambian Kwacha,Kwacha
+=KZT||i-Kazakhstani Tenge,Tenge
+=GTQ||i-Guatemalan Quetzal,Quetzal
+=ZWG||igolide laseZimbabwe
+=KHR||i-Cambodian Riel,Riel
+=JOD||i-Jordanian Dinar,Dinar
+=GNF||i-Gunean Franc,i-Guinean francs,Franc,francs
+=RWF||i-Rwandan Franc,Franc
+=BIF||i-Burundian Franc,Franc
+=SOS||i-Somali Shilling,Shilling
+=SSP||i-South Sudanese Pound,Pound
+=BOB||i-Bolivian Boliviano,Boliviano
+=TND||i-Tunisian Dinar,Dinar
+=HTG||i-Haitian Gourde,Gourde
+=CUP||i-Cuban Peso,i-Cuban pesos,Peso,pesos
+=DOP||i-Dominican Peso,Peso
+=AZN||i-Azerbaijani Manat,Manat
+=TJS||i-Tajikistani Somoni,Somoni
+=PGK||i-Papua New Guinean Kina,Kina
+=HNL||i-Honduran Lempira,i-Honduran lempiras,Lempira,lempiras
+=BYN||i-Belarusian Ruble,Ruble
+=SLE||i-Sierra Leonean Leone,Leone
+=LAK||i-Laotian Kip,Kip
+=PYG||i-Paraguayan Guarani,Guarani
+=LYD||i-Libyan Dinar,Dinar
+=NIO||i-Nicaraguan Córdoba,Córdoba
+=RSD||i-Serbian Dinar,Dinar
+=ERN||i-Eritrean Nakfa,Nakfa
+=KGS||i-Kyrgystani Som,Som
+=TMT||i-Turkmenistani Manat,Manat
+=LRD||i-Liberian Dollar,Dollar
+=LBP||i-Lebanese Pound,Pound
+=CRC||i-Costa Rican Colón,Colón
+=GEL||i-Georgian Lari,Lari
+=PAB||i-Panamanian Balboa,Balboa
+=MRU||i-Mauritanian Ouguiya,Ouguiya
+=OMR||i-Omani Rial,Rial
+=BAM||i-Bosnia-Herzegovina Convertible Mark,Mark
+=MDL||i-Moldovan Leu,Leu
+=UYU||i-Uruguayan Peso,Peso
+=MNT||i-Mongolian Tugrik,Tugrik
+=KWD||i-Kuwaiti Dinar,Dinar
+=ALL||i-Albanian Lek,Lek
+=AMD||i-Armenian Dram,Dram
+=JMD||i-Jamaican Dollar,Dollar
+=NAD||i-Namibian Dollar,Dollar
+=QAR||i-Qatari Rial,Rial
+=GMD||i-Gambian Dalasi,i-Gambian dalasis,Dalasi,dalasis
+=BWP||i-Botswana Pula,Pula
+=LSL||i-Lesotho Loti,Loti
+=MKD||i-Macedonian Denar,Denar
+=TTD||i-Trinidad and Tobago Dollar,i-Trinidad & Tobago dollar,i-Trinidad & Tobago dollars,Dollar,dollar,dollars
+=MUR||i-Mauritian Rupee,Rupee
+=SZL||i-Swazi Lilangeni,Lilangeni
+=DJF||i-Djiboutian Franc,Franc
+=FJD||i-Fijian Dollar,Dollar
+=KMF||i-Comorian Franc,Franc
+=BTN||i-Bhutanese Ngultrum,Ngultrum
+=GYD||i-Guyanaese Dollar,Dollar
+=SBD||i-Solomon Islands Dollar,Dollar
+=SRD||i-Surinamese Dollar,Dollar
+=MOP||i-Macanese Pataca,Pataca
+=XCD||i-East Caribbean Dollar,Dollar
+=XPF||i-CFP Franc,Franc
+=CVE||i-Cape Verdean Escudo,i-Cape Verdean escudos,Escudo,escudos
+=BND||i-Brunei Dollar,Dollar
+=BZD||i-Belize Dollar,Dollar
+=BSD||i-Bahamian Dollar,Dollar
+=MVR||i-Maldivian Rufiyana,Rufiyana
+=ISK||i-Icelandic Króna,Króna
+=VUV||i-Vanuatu Vatu,Vatu
+=BBD||i-Barbadian Dollar,Dollar
+=WST||i-Samoan Tala,Tala
+=XCG||i-Caribbean guilder,I-Caribbean guilder,ama-Caribbean guilders,guilder,guilders
+=AWG||i-Aruban Florin,Florin
+=TOP||i-Tongan Paʻanga,Paʻanga
+=SCR||i-Seychellois Rupee,Rupee
+=BMD||i-Bermudan Dollar,Dollar
+=KYD||i-Cayman Islands Dollar,Dollar
+=GIP||i-Gibraltar Pound,Pound
+=SHP||i-Saint Helena Pound,Pound
+=FKP||i-Falkland Islands Pound,Pound
+=ANG||i-Netherlands Antillean Guilder,Guilder
+=CNH||i-CNH,CNH
+=CUC||i-Cuban Convertable Peso,Peso
+=HRK||i-Croatian Kuna,Kuna
+=LTL||i-Lithuanian Litas,Litas
+=LVL||i-Latvian Lats,Lats

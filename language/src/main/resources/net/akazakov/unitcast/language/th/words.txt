@@ -3,6 +3,7 @@ silent: กี่, เท่าไหร่, เท่าไร, เท่าก
 # --- words of rules
 per: ต่อ, ละ, ทุก
 per-after: -
+how-many: กี่
 for: เป็นเวลา, สำหรับ, นาน
 for-after: -
 over: ใน
@@ -24,6 +25,7 @@ article: -
 each: ละ, ต่อ
 percent: เปอร์เซ็นต์, เปอร์เซนต์, เปอร์เซ็น, เปอร์เซน
 percent-before: ร้อยละ
+percent-of: -
 of-reversed: -
 more-than: มากกว่า
 less-than: น้อยกว่า
@@ -31,6 +33,7 @@ modulo: มอดุโล, มอด
 after: หลังจาก, หลัง, นับจาก
 before: ก่อน
 from: ตั้งแต่, จาก
+from-after: -
 ago: ก่อน, ที่แล้ว, ที่ผ่านมา, มาแล้ว
 ago-before: -
 ahead-before: อีก, ในอีก
@@ -38,6 +41,7 @@ ahead-after: ข้างหน้า, จากนี้, หลังจาก
 between: ระหว่าง
 and: และ, กับ
 until: ถึง, จนถึง
+until-after: -
 base: ฐาน, เลขฐาน
 radix 16: ฐานสิบหก, เลขฐานสิบหก, ฐาน 16
 radix 2: ฐานสอง, เลขฐานสอง, ฐาน 2

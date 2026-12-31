@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ml</string>
+
+    <string name="query">ഇൻപുട്ട്</string>
+    <string name="query_hint">മാറ്റുക അല്ലെങ്കിൽ കണക്കുകൂട്ടുക</string>
+    <string name="clear">മായ്ക്കുക</string>
+    <string name="copy">പകർത്തുക</string>
+    <string name="copied">പകർത്തി</string>
+    <string name="history">ചരിത്രം</string>
+    <string name="no_history">നിങ്ങളുടെ കണക്കുകൾ ഇവിടെ കാണാം</string>
+    <string name="back">മടങ്ങുക</string>
+    <string name="clear_history">മായ്ക്കുക</string>
+    <string name="history_cleared">ചരിത്രം മായ്ച്ചു</string>
+    <string name="undo">പഴയപടിയാക്കുക</string>
+    <string name="use_again">വീണ്ടും ഉപയോഗിക്കുക</string>
+    <string name="rates_of">നിരക്കുകൾ\n%1$s</string>
+    <string name="unix_time">യുണിക്സ് സമയം</string>
+
+    <string name="how_it_works">മാറ്റേണ്ട അളവോ കണക്കോ ലളിതമായ വാക്കുകളിൽ എഴുതുക.</string>
+    <string name="try_this">ഉദാഹരണത്തിന്:</string>
+    <string-array name="examples">
+        <item>500 ദിർഹം എത്ര രൂപ</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>800 രൂപയ്ക്ക് 20% കിഴിവ്</item>
+        <item>(20 യൂറോ + 10 ഡോളർ) / 3</item>
+        <item>5 അടി 6 ഇഞ്ച് എത്ര സെ.മീ</item>
+        <item>sin(30 ഡിഗ്രി)</item>
+        <item>വൈകിട്ട് 5 മണി ടോക്കിയോ</item>
+        <item>pi * (5 സെ.മീ)^2</item>
+        <item>മണിക്കൂറിന് 500 രൂപ * 90 മിനിറ്റ്</item>
+        <item>70 കിലോ എത്ര പൗണ്ട്</item>
+    </string-array>
+
+    <string name="unfinished">ഇൻപുട്ട് പൂർണ്ണമല്ല</string>
+    <string name="unknown_word">അറിയാത്ത വാക്ക്</string>
+    <string name="invalid_number">ഇത് ശരിയായ സംഖ്യയോ തീയതിയോ അല്ല</string>
+    <string name="missing_operator">ഇവിടെ കൂട്ടൽ, കിഴിക്കൽ പോലുള്ള ഒരു ചിഹ്നം വേണം</string>
+    <string name="syntax">ഇത് ഇവിടെ ചേരുന്നില്ല</string>
+    <string name="incompatible_units">ഈ അളവുകൾ തമ്മിൽ ചേരില്ല</string>
+    <string name="too_complex">ഇൻപുട്ടിന് നീളം കൂടുതലാണ്</string>
+    <string name="undefined">നിർവചിച്ചിട്ടില്ല</string>
+    <string name="out_of_domain">ഈ മൂല്യത്തിന് ഫലമില്ല</string>
+    <string name="too_large">സംഖ്യ വളരെ വലുതാണ്</string>
+    <string name="missing_rate">ഈ കറൻസിക്ക് വിനിമയ നിരക്ക് ലഭ്യമല്ല</string>
+
+    <string name="settings">ക്രമീകരണം</string>
+    <string name="languages">ഭാഷകൾ</string>
+    <string name="languages_explained">ഇൻപുട്ട് ഈ ഭാഷകളിൽ മനസ്സിലാക്കും. ഒരു വാക്കിന്റെ അർത്ഥം ഇൻപുട്ടിൽ നിന്നോ ചരിത്രത്തിൽ നിന്നോ വ്യക്തമല്ലെങ്കിൽ മാത്രമേ അവയുടെ ക്രമത്തിന് പ്രാധാന്യമുള്ളൂ.</string>
+    <string name="add_language">ഭാഷ ചേർക്കുക</string>
+    <string name="search_language">തിരയുക</string>
+    <string name="no_such_language">അങ്ങനെയൊരു ഭാഷയില്ല</string>
+    <string name="remove_language">%1$s നീക്കം ചെയ്യുക</string>
+    <string name="move_up">മുകളിലേക്ക് നീക്കുക</string>
+    <string name="move_down">താഴേക്ക് നീക്കുക</string>
+    <string name="exchange_rates">വിനിമയ നിരക്കുകൾ</string>
+    <string name="update_rates">വിനിമയ നിരക്കുകൾ പുതുക്കുക</string>
+    <string name="rates_updated">വിനിമയ നിരക്കുകൾ പുതുക്കി</string>
+    <string name="rates_unchanged">വിനിമയ നിരക്കുകൾ മാറിയിട്ടില്ല</string>
+    <string name="rates_not_updated">വിനിമയ നിരക്കുകൾ പുതുക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="version">പതിപ്പ്</string>
+
+    <string name="about">ആപ്പിനെക്കുറിച്ച്</string>
+    <string name="source_code">സോഴ്സ് കോഡ്</string>
+    <string name="privacy_policy">സ്വകാര്യതാ നയം</string>
+    <string name="licences">ലൈസൻസുകൾ</string>
+    <string name="data_and_libraries">ഡാറ്റയും ലൈബ്രറികളും</string>
+    <string name="places">സ്ഥലങ്ങൾ</string>
+    <string name="names_of_units">യൂണിറ്റുകളുടെയും തീയതികളുടെയും പേരുകൾ</string>
+    <string name="libraries">ലൈബ്രറികൾ</string>
+</resources>

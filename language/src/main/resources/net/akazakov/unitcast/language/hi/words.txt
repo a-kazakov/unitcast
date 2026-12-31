@@ -1,8 +1,9 @@
 # The Hindi words. The header of ../common/words.txt explains the lines.
-silent: को, में, का, के, की, कितना, कितने, कितनी, कितना होता है, कितने होते हैं, होता है, होते हैं, है, हैं, बदलें, बदलो, क्या, बराबर, पर, मे
+silent: तक, को, में, का, के, की, कितना, कितने, कितनी, कितना होता है, कितने होते हैं, होता है, होते हैं, है, हैं, बदलें, बदलो, क्या, बराबर, पर, मे
 # --- words of rules
 per: प्रति, हर, फी
 per-after: के लिए, के लिये
+how-many: कितने, कितनी, कितने होते हैं
 for: -
 for-after: के लिए, तक, के लिये
 over: -
@@ -24,6 +25,7 @@ article: एक
 each: प्रत्येक, हर
 percent: प्रतिशत, फीसदी, फ़ीसदी, परसेंट
 percent-before: -
+percent-of: -
 of-reversed: पर, का, के, की, से, में से, में
 more-than: -
 less-than: -
@@ -31,6 +33,7 @@ modulo: मॉड्यूलो
 after: -
 before: -
 from: -
+from-after: से, के, का, की
 ago: पहले, पूर्व
 ago-before: -
 ahead-before: अगले
@@ -38,6 +41,7 @@ ahead-after: बाद, के बाद, में, बाद में
 between: -
 and: और, व
 until: से, तक
+until-after: तक
 base: आधार
 radix 16: हेक्साडेसिमल, षोडश आधारी
 radix 2: बाइनरी, द्विआधारी
@@ -63,6 +67,7 @@ this: इस
 next: अगले
 last: पिछले
 place-ending: -
+place Washington D.C.: वॉशिंगटन, वाशिंगटन
 place Delhi: नई दिल्ली, दिल्ली
 place Seattle: सिएटल
 # --- arithmetic
@@ -108,3 +113,25 @@ function factorial: क्रमगुणित, फैक्टोरियल
 function-after sqrt: का वर्गमूल, का स्क्वायर रूट, वर्गमूल
 function-after cbrt: का घनमूल, का क्यूब रूट, घनमूल
 function-after factorial: का क्रमगुणित, का फैक्टोरियल, क्रमगुणित, फैक्टोरियल
+number 2.25: सवा दो, सवा 2
+number 1.75: पौने दो, पौने 2
+number 3.25: सवा तीन, सवा 3
+number 2.75: पौने तीन, पौने 3
+number 4.25: सवा चार, सवा 4
+number 3.75: पौने चार, पौने 4
+number 5.25: सवा पाँच, सवा 5
+number 4.75: पौने पाँच, पौने 5
+number 6.25: सवा छह, सवा 6
+number 5.75: पौने छह, पौने 6
+number 7.25: सवा सात, सवा 7
+number 6.75: पौने सात, पौने 7
+number 8.25: सवा आठ, सवा 8
+number 7.75: पौने आठ, पौने 8
+number 9.25: सवा नौ, सवा 9
+number 8.75: पौने नौ, पौने 9
+number 10.25: सवा दस, सवा 10
+number 9.75: पौने दस, पौने 10
+number 11.25: सवा ग्यारह, सवा 11
+number 10.75: पौने ग्यारह, पौने 11
+number 12.25: सवा बारह, सवा 12
+number 11.75: पौने बारह, पौने 12

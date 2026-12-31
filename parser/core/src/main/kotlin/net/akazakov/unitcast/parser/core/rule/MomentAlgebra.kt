@@ -59,7 +59,8 @@ public class MomentAlgebra internal constructor(
 
     /**
      * The time from [start] to [end], which have to be moments, days or times of day. If both are times of day
-     * without a zone and the end is before the start, the end is on the next day.
+     * without a zone and the end is before the start, the end is on the next day. There is no answer if one of them
+     * is on a clock that shows each number twice a day.
      */
     public fun interval(start: Operand, end: Operand): Outcome {
         val first = start.undatedTime()
@@ -67,10 +68,12 @@ public class MomentAlgebra internal constructor(
         return when {
             !start.type.isMoment || !end.type.isMoment -> incompatible
 
+            isShifted(start) || isShifted(end) -> incompatible
+
             first != null && last != null && last.time < first.time ->
                 difference(anchor(last, daysLater = 1), anchor(start))
 
-            else -> subtract(end, start)
+            else -> difference(end, start)
         }
     }
 
@@ -83,8 +86,8 @@ public class MomentAlgebra internal constructor(
     internal fun subtract(left: Operand, right: Operand): Outcome = when {
         left.type.isMoment && isDuration(right) -> shifted(anchor(left), right, Operator.Subtract)
         !left.type.isMoment || !right.type.isMoment -> incompatible
-        left.undatedTime() != null && right.undatedTime() != null -> difference(left, right)
-        else -> difference(anchor(left), anchor(right))
+        isShifted(left) || isShifted(right) -> incompatible
+        else -> difference(left, right)
     }
 
     /**
@@ -102,13 +105,16 @@ public class MomentAlgebra internal constructor(
         }
     }
 
-    private fun difference(end: Operand, start: Operand): Outcome =
-        Outcome.Accepted(Operand(binary(Operator.Subtract, end, start), ValueType.quantity(duration)))
+    private fun difference(end: Operand, start: Operand): Outcome {
+        val (last, first) = listOf(end, start).let { all -> if (all.all(::isBareTime)) all else all.map(::anchor) }
+        return Outcome.Accepted(Operand(binary(Operator.Subtract, last, first), ValueType.quantity(duration)))
+    }
 
     private fun anchor(time: TimeOfDay, daysLater: Long): Operand {
         val zone = time.zone ?: here
         val today: LocalDate = now.withZoneSameInstant(zone.id).toLocalDate()
-        return Operand(Moment(today.plusDays(daysLater).atTime(time.time), zone, time.span), ValueType.Moment)
+        val moment = Moment(today.plusDays(daysLater).atTime(time.time), zone, time.span, time.isShifted)
+        return Operand(moment, ValueType.Moment)
     }
 }
 
@@ -139,5 +145,8 @@ private fun Operand.placedIn(zone: NamedZone): Operand? {
         else -> Operand(time.copy(zone = zone), ValueType.TimeOfDay)
     }
 }
+
+private fun isShifted(time: Operand): Boolean =
+    (time.node as? TimeOfDay)?.isShifted == true || (time.node as? Moment)?.isShifted == true
 
 private fun Operand.undatedTime(): TimeOfDay? = (node as? TimeOfDay)?.takeIf { it.zone == null }

@@ -16,6 +16,41 @@ class WordOrderTest {
     }
 
     @Test
+    fun `how many of one unit are in another one`() {
+        assertMeanings(
+            "kiom blips in bloop" to "1 bloop → blips",
+            "kiom blips per bloop" to "1 bloop → blips",
+            "kiom blips bloop" to "1 bloop → blips",
+            "blips in bloop" to "1 blip → bloops",
+            "kiom blips 5 bloops" to "5 bloops → blips",
+            "kiom blips wo bloop" to "1 bloop → blips",
+            "kiom unubloop in blips" to "1 bloop → blips",
+            "kiom unublip in enbloop" to "1 bloop → blips",
+            "kiom blips in la bloop" to "1 bloop → blips",
+            "kiom blips la bloop" to "1 bloop → blips",
+        )
+    }
+
+    @Test
+    fun `a unit before the time from one moment to another`() {
+        assertMeanings(
+            "zorks from 9:00 to 17:30" to "5:30 late − 9:00 early → zorks",
+            "kiom zorkages between Primo 5 and Primo 9" to "Primo 9, 2027 − Primo 5, 2027 → zorkages",
+        )
+    }
+
+    @Test
+    fun `the word for the start or the end follows it`() {
+        assertMeanings(
+            "Primo 5 poi 3 zorkages" to "Primo 5, 2027 + 3 zorkages",
+            "Primo 5 poi 3 zorkages ago" to "Primo 5, 2027 − 3 zorkages",
+            "from Primo 5 3 zorkages" to "Primo 5, 2027 + 3 zorkages",
+            "Primo 5 gise" to "Primo 5, 2027 − Dudeka 29, 2026",
+            "until Primo 5" to "Primo 5, 2027 − Dudeka 29, 2026",
+        )
+    }
+
+    @Test
     fun `one word that divides and converts`() {
         assertMeanings(
             "100 FRB wo 5 zorks" to "100 FRB ÷ 5 zorks",
@@ -79,6 +114,7 @@ class WordOrderTest {
             "50 blips ies -20%" to "50 blips − 20% × 50 blips",
             "50 blips ies 20% rabato" to "50 blips − 20% × 50 blips",
             "20% 50 blips iesante" to "20% × 50 blips",
+            "50 blips 20 percenta" to "20% × 50 blips",
         )
     }
 
@@ -148,7 +184,9 @@ class WordOrderTest {
             "tomorrow horo 15.30" to "Dudeka 30, 2026, 3:30 late home",
             "horo 15 far away" to "Dudeka 30, 2026, 3:00 late far away",
             "sunhoro 3 early" to "Dudeka 29, 2026, 9:00 early home",
-            "sunhoro 7" to "Dudeka 29, 2026, 1:00 early home",
+            "sunhoro 9 late" to "Dudeka 29, 2026, 3:00 late home",
+            "sunhoro 7" to "Dudeka 29, 2026, 1:00 late home",
+            "sunhoro 09:00" to "Dudeka 29, 2026, 9:00 early home",
             "2 vespere" to "Dudeka 29, 2026, 8:00 late home",
             "duontria" to "Dudeka 29, 2026, 2:30 early home",
             "duontria late" to "Dudeka 29, 2026, 2:30 late home",

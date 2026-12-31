@@ -1,0 +1,54 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 km ngamamayela | 5 kilometers → miles
+amakhilomitha angu-5 ngamamayela | 5 kilometers → miles
+amamayela ayi-10 angamakhilomitha amangaki | 10 miles → kilometers
+amasentimitha angu-180 ngezinyawo | 180 centimeters → feet
+izinyawo ezi-5 nama-intshi angu-7 ngamasentimitha | 5 feet + 7 inches → centimeters
+amakhilogremu angu-75 ngamaphawundi | 75 kilograms → pounds
+amakhilo angu-50 ngamaphawundi | 50 kilograms → pounds
+R100 ngamadola | 100 ZAR → USD
+$20 ngamarandi | 20 USD → ZAR
+100 USD ku-ZAR | 100 USD → ZAR
+amadola amahlanu ngamarandi | 5 USD → ZAR
+amaphawundi angu-20 ngamarandi | 20 GBP → ZAR
+R25 ngekhilo | 25 ZAR/kilogram
+R150 ngehora | 150 ZAR/hour
+amadigri angu-37 ku-Fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+amalitha angu-20 ngamagaloni | 20 liters → US gallons
+izinkomishi ezi-3 ngamamililitha | 3 US cups → milliliters
+izipuni ezi-2 ku-ml | 2 US tablespoons → milliliters
+100 m² ku-ft² | 100 meters^2 → feet^2
+ama-eka angu-3 ngamahektha | 3 acres → hectares
+amathani amabili ngamakhilogremu | 2 metric tons → kilograms
+20% ka-500 | 20% × 500
+amaphesenti angu-20 ka-500 | 20% × 500
+R80 ngesaphulelo sika-20% | 80 ZAR − 20% × 80 ZAR
+isaphulelo sika-20% ku-R80 | 80 ZAR − 20% × 80 ZAR
+60 km ngehora | 60 kilometers/hour
+ngo-3 ntambama isikhathi saseTokyo | December 31, 2026, 15:00 Tokyo
+15:00 isikhathi saseGoli | December 30, 2026, 15:00 Johannesburg
+sithini isikhathi eDubai | December 30, 2026, 19:00 Luxembourg → Dubai
+kusasa ngo-9 ekuseni | December 31, 2026, 9:00 Luxembourg
+emva kwezinsuku ezi-3 | December 30, 2026 + 3 days
+izinsuku ezintathu ezizayo | December 30, 2026 + 3 days
+izinsuku ezi-3 ezedlule | December 30, 2026 − 3 days
+amaviki amabili edlule | December 30, 2026 − 2 weeks
+uMsombuluko ozayo | January 4, 2027
+9 Agasti 1956 | August 9, 1956
+2026-08-09 | August 9, 2026
+amahora amabili nemizuzu engu-30 ngemizuzu | 2 hours + 30 minutes → minutes
+imizuzu engu-90 ngamahora | 90 minutes → hours
+uhhafu wehora ngemizuzu | (1 ÷ 2) hours → minutes
+amakhilomitha angamashumi amabili nanhlanu ngamamayela | 25 kilometers → miles
+iminyaka emi-5 ngezinsuku | 1826.2125 days → days
+R5 million ngamadola | 5,000,000 ZAR → USD
+impande yesikwele ka-144 | sqrt(144)
+impande yesithathu ka-27 | cbrt(27)
+25 phinda ka-4 | 25 × 4
+100 hlukanisa ngo-4 | 100 ÷ 4
+15 hlanganisa no-20 | 15 + 20
+100 susa 35 | 100 − 35
+2 emandleni ka-10 | 2^10
+namuhla | December 30, 2026
+100 dollars ku-rand | 100 USD → ZAR
+izigidi ezimbili nohhafu | 2,500,000

@@ -38,6 +38,8 @@ const FIXED = {
   // CLDR has the names of the lunar months.
   si: Object.fromEntries(['ජනවාරි, ජන', 'පෙබරවාරි, පෙබ', 'මාර්තු, මාර්', 'අප්‍රේල්, අප්‍රේ', 'මැයි', 'ජූනි', 'ජූලි', 'අගෝස්තු, අගෝ', 'සැප්තැම්බර්, සැප්',
     'ඔක්තෝබර්, ඔක්', 'නොවැම්බර්, නොවැ', 'දෙසැම්බර්, දෙසැ'].map((it, index) => [`month ${index + 1}`, it])),
+  // The short form of March is a small angle.
+  zu: { 'month 3': 'Mashi' },
   // The same word means yesterday and tomorrow, and a query is more often about the future.
   ur: { 'from-today 1': 'کل, آئندہ کل', 'from-today -1': 'گزشتہ کل, کل' },
 };
@@ -132,7 +134,9 @@ function calendarLines(code, languages) {
     const last = relative.flat().map((it) => it.split(' ').at(-1)).filter((it) => it.slice(0, 3) === usual[0].slice(0, 3));
     lines.push(`weekday ${index + 1}: ${spoken([...usual, ...last]).join(', ')}`);
     ['last', 'this', 'next'].forEach((week, position) => {
-      const phrases = spoken(relative[position]).filter((it) => !usual.includes(it));
+      // The same phrase for this week and the next one is only a word such as "on" before the day.
+      const other = { this: relative[2], next: relative[1] }[week] ?? [];
+      const phrases = spoken(relative[position]).filter((it) => !usual.includes(it) && !other.includes(it));
       if (phrases.length > 0) lines.push(`${week}-weekday ${index + 1}: ${phrases.join(', ')}`);
     });
   });

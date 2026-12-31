@@ -3,10 +3,11 @@ silent: cuánto es, cuánto son, cuánto, cuánta, cuántos, cuántas, convertir
 # --- words of rules
 per: por, al, a la, por cada
 per-after: -
+how-many: cuántos, cuántas
 for: por, para, durante
 for-after: -
 over: en
-in: en, son, es, equivale a, equivalen a
+in: en, hay en, tiene, tienen, son, es, equivale a, equivalen a
 to: a
 into: -
 of: en, sobre, de, del
@@ -24,6 +25,7 @@ article: un, una
 each: al, a la, cada, cada una, cada uno
 percent: por ciento, porciento
 percent-before: -
+percent-of: -
 of-reversed: -
 more-than: más que
 less-than: menos que
@@ -31,13 +33,15 @@ modulo: módulo
 after: después de, después del
 before: antes de, antes del
 from: desde, de, del, desde las, desde el, de las
+from-after: -
 ago: atrás, antes
 ago-before: hace
 ahead-before: en, dentro de
 ahead-after: después, más tarde
 between: entre, entre las, entre el
 and: y, con, e, y el, y las
-until: hasta, a, hasta las, hasta el, a las
+until: hasta, a, hasta las, hasta el, a las, al
+until-after: -
 base: base, en base
 radix 16: hexadecimal
 radix 2: binario

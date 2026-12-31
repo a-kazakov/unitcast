@@ -1,0 +1,59 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 batu ke km | 5 miles → kilometers
+berapa km dalam 5 batu | 5 miles → kilometers
+5 kaki 7 inci berapa cm | 5 feet + 7 inches → centimeters
+50 dolar berapa ringgit | 50 USD → MYR
+500 ribu rupiah ke ringgit | 500,000 IDR → MYR
+seratus ringgit ke baht | 100 MYR → THB
+20 paun ke RM | 20 GBP → MYR
+180 paun ke kg | 180 pounds → kilograms
+75 kilo berapa paun | 75 kilograms → pounds
+RM15 sekilo | 15 MYR/kilogram
+38 darjah | 38 degrees Celsius
+36.6 °C ke fahrenheit | 36.6 degrees Celsius → degrees Fahrenheit
+3 cawan ke ml | 3 US cups → milliliters
+2 sudu besar ke ml | 2 US tablespoons → milliliters
+1200 kaki persegi ke meter persegi | 1200 feet^2 → meters^2
+2 ekar berapa hektar | 2 acres → hectares
+2 meter padu berapa liter | 2 meters^3 → liters
+2 tan ke kg | 2 metric tons → kilograms
+20% daripada 500 | 20% × 500
+20 peratus daripada RM150 | 20% × 150 MYR
+RM80 dengan diskaun 20% | 80 MYR − 20% × 80 MYR
+diskaun 20% untuk RM80 | 80 MYR − 20% × 80 MYR
+60 km/j ke m/s | 60 kilometers/hour → meters/second
+gaji RM3000 sebulan | 3000 MYR/30.436875 days
+8 jam sehari | 8 hours/day
+pukul 3 petang waktu Tokyo | December 31, 2026, 3:00 pm Tokyo
+pukul berapa di London | December 30, 2026, 7:00 pm Luxembourg → London (December 30, 2026, 6:00 pm London, United Kingdom)
+esok pukul 9 pagi | December 31, 2026, 9:00 am Luxembourg
+3 hari lagi | December 30, 2026 + 3 days
+3 hari lepas | December 30, 2026 − 3 days
+2 minggu yang lalu | December 30, 2026 − 2 weeks
+Isnin depan | January 4, 2027
+Jumaat pukul 3 petang | January 1, 2027, 3:00 pm Luxembourg
+31 Ogos 1957 | August 31, 1957
+31hb Ogos 2026 | August 31, 2026
+31/8/2026 | August 31, 2026
+dari pukul 9 pagi hingga 5 petang | 5:00 pm − 9:00 am
+100 hari selepas 1 Januari 2026 | January 1, 2026 + 100 days
+2 jam 30 minit ke minit | 2 hours + 30 minutes → minutes
+dua setengah jam ke minit | 2.5 hours → minutes
+satu suku jam | (1 ÷ 4) hours
+tiga suku jam ke minit | (3 ÷ 4) hours → minutes
+seratus dua puluh lima kilometer ke batu | 125 kilometers → miles
+punca kuasa dua 144 | sqrt(144)
+punca kuasa tiga 27 | cbrt(27)
+3 kuasa dua tambah 4 kuasa dua | 3^2 + 4^2
+25 darab 4 tambah 10 | 25 × 4 + 10
+100 bahagi 4 | 100 ÷ 4
+100 tolak 35 | 100 − 35
+100 kuasa kuda ke kW | 100 metric horsepower → kilowatts
+8 liter per 100 km | 8 liters/100 kilometers
+RM1.5 juta ke dolar | 1,500,000 MYR → USD
+berapa gram dalam satu paun | 1 pound → grams
+dari 9 pagi hingga 5 petang | 5:00 pm − 9:00 am
+5.30 petang | December 30, 2026, 5:30 pm Luxembourg
+6% atas RM200 | 6% × 200 MYR
+12 tengah malam | December 30, 2026, 12:00 am Luxembourg
+berapa hari lagi hingga 31 ogos | August 31, 2027 − December 30, 2026 → days

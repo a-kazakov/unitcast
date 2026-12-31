@@ -3,6 +3,7 @@ silent: bao nhiêu, là bao nhiêu, bằng bao nhiêu, thì bằng bao nhiêu, m
 # --- words of rules
 per: mỗi, trên, cho
 per-after: -
+how-many: bao nhiêu, mấy
 for: trong, cho, trong vòng, suốt
 for-after: -
 over: trong
@@ -24,6 +25,7 @@ article: một
 each: mỗi, từng
 percent: phần trăm
 percent-before: -
+percent-of: -
 of-reversed: -
 more-than: nhiều hơn, lớn hơn, hơn
 less-than: ít hơn, nhỏ hơn, kém
@@ -31,6 +33,7 @@ modulo: mod, chia lấy dư, chia dư
 after: sau, kể từ, sau ngày
 before: trước, trước ngày
 from: từ, kể từ, từ ngày
+from-after: -
 ago: trước, trước đây
 ago-before: cách đây
 ahead-before: sau, trong
@@ -38,6 +41,7 @@ ahead-after: nữa, sau, tới
 between: giữa
 and: và, linh, lẻ
 until: đến, tới, cho đến, đến ngày, tới ngày
+until-after: -
 base: cơ số, hệ
 radix 16: thập lục phân
 radix 2: nhị phân
@@ -66,6 +70,7 @@ this: này, tuần này
 next: tuần sau, tuần tới, sau, tới
 last: tuần trước, tuần rồi, trước, vừa rồi
 place-ending: -
+place Washington D.C.: Washington
 place Tokyo: Nhật
 place London: Anh
 place Seoul: Hàn Quốc, Hàn

@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: HU , _ year 24
+latin: yes
+plural one: n = 1
+month 1: január, jan., jan
+month 2: február, febr., febr
+month 3: március, márc., márc
+month 4: április, ápr., ápr
+month 5: május, máj., máj
+month 6: június, jún., jún
+month 7: július, júl., júl
+month 8: augusztus, aug., aug
+month 9: szeptember, szept., szept
+month 10: október, okt., okt
+month 11: november, nov., nov
+month 12: december, dec., dec
+weekday 1: hétfő, H
+last-weekday 1: előző hétfő
+this-weekday 1: ez a hétfő
+next-weekday 1: következő hétfő
+weekday 2: kedd, K
+last-weekday 2: előző kedd
+this-weekday 2: ez a kedd
+next-weekday 2: következő kedd
+weekday 3: szerda, Sze
+last-weekday 3: előző szerda
+this-weekday 3: ez a szerda
+next-weekday 3: következő szerda
+weekday 4: csütörtök, Cs
+last-weekday 4: előző csütörtök
+this-weekday 4: ez a csütörtök
+next-weekday 4: következő csütörtök
+weekday 5: péntek, P
+last-weekday 5: előző péntek
+this-weekday 5: ez a péntek
+next-weekday 5: következő péntek
+weekday 6: szombat, Szo
+last-weekday 6: előző szombat
+this-weekday 6: ez a szombat
+next-weekday 6: következő szombat
+weekday 7: vasárnap, V
+last-weekday 7: előző vasárnap
+this-weekday 7: ez a vasárnap
+next-weekday 7: következő vasárnap
+from-today 0: ma
+from-today 1: holnap
+from-today 2: holnapután
+from-today -1: tegnap
+from-today -2: tegnapelőtt
+before-noon: de., de, AM
+after-noon: du., du, PM
+date: {year}. {month} {day}.
+time: {half} {time}
+ahead year: {0} év múlva
+ahead day: {0} nap múlva
+ahead hour: {0} óra múlva
+ahead minute: {0} perc múlva
+ahead second: {0} másodperc múlva
+passed year: {0} évvel ezelőtt
+passed day: {0} nappal ezelőtt
+passed hour: {0} órával ezelőtt
+passed minute: {0} perccel ezelőtt
+passed second: {0} másodperccel ezelőtt
+number 0: nulla
+number 1: egy
+number 2: kettő
+number 3: három
+number 4: négy
+number 5: öt
+number 6: hat
+number 7: hét
+number 8: nyolc
+number 9: kilenc
+number 10: tíz
+number 11: tizenegy
+number 12: tizenkettő
+number 13: tizenhárom
+number 14: tizennégy
+number 15: tizenöt
+number 16: tizenhat
+number 17: tizenhét
+number 18: tizennyolc
+number 19: tizenkilenc
+number 20: húsz
+number 21: huszonegy
+number 22: huszonkettő
+number 23: huszonhárom
+number 24: huszonnégy
+number 25: huszonöt
+number 26: huszonhat
+number 27: huszonhét
+number 28: huszonnyolc
+number 29: huszonkilenc
+number 30: harminc
+number 31: harmincegy
+number 32: harminckettő
+number 33: harminchárom
+number 34: harmincnégy
+number 35: harmincöt
+number 36: harminchat
+number 37: harminchét
+number 38: harmincnyolc
+number 39: harminckilenc
+number 40: negyven
+number 41: negyvenegy
+number 42: negyvenkettő
+number 43: negyvenhárom
+number 44: negyvennégy
+number 45: negyvenöt
+number 46: negyvenhat
+number 47: negyvenhét
+number 48: negyvennyolc
+number 49: negyvenkilenc
+number 50: ötven
+number 51: ötvenegy
+number 52: ötvenkettő
+number 53: ötvenhárom
+number 54: ötvennégy
+number 55: ötvenöt
+number 56: ötvenhat
+number 57: ötvenhét
+number 58: ötvennyolc
+number 59: ötvenkilenc
+number 60: hatvan
+number 61: hatvanegy
+number 62: hatvankettő
+number 63: hatvanhárom
+number 64: hatvannégy
+number 65: hatvanöt
+number 66: hatvanhat
+number 67: hatvanhét
+number 68: hatvannyolc
+number 69: hatvankilenc
+number 70: hetven
+number 71: hetvenegy
+number 72: hetvenkettő
+number 73: hetvenhárom
+number 74: hetvennégy
+number 75: hetvenöt
+number 76: hetvenhat
+number 77: hetvenhét
+number 78: hetvennyolc
+number 79: hetvenkilenc
+number 80: nyolcvan
+number 81: nyolcvanegy
+number 82: nyolcvankettő
+number 83: nyolcvanhárom
+number 84: nyolcvannégy
+number 85: nyolcvanöt
+number 86: nyolcvanhat
+number 87: nyolcvanhét
+number 88: nyolcvannyolc
+number 89: nyolcvankilenc
+number 90: kilencven
+number 91: kilencvenegy
+number 92: kilencvenkettő
+number 93: kilencvenhárom
+number 94: kilencvennégy
+number 95: kilencvenöt
+number 96: kilencvenhat
+number 97: kilencvenhét
+number 98: kilencvennyolc
+number 99: kilencvenkilenc
+number 100: száz, egyszáz
+number 200: kétszáz, kettőszáz
+number 300: háromszáz
+number 400: négyszáz
+number 500: ötszáz
+number 600: hatszáz
+number 700: hétszáz
+number 800: nyolcszáz
+number 900: kilencszáz

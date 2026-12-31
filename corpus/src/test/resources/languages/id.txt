@@ -14,6 +14,7 @@ berapa km dalam 5 mil | 5 miles → kilometers
 3 kuintal ke kg | 3 quintals → kilograms
 3 gelas ke ml | 0,75 liters → milliliters
 2 sdm ke ml | 2 US tablespoons → milliliters
+1 hektar berapa meter persegi | 1 hectare → meters^2
 100 m2 ke kaki persegi | 100 meters^2 → feet^2
 2 kubik berapa liter | 2 meters^3 → liters
 20% dari 500 | 20% × 500
@@ -56,3 +57,4 @@ jam setengah 3 | December 30, 2026, 2:30 Luxembourg
 besok jam 8 malam | December 31, 2026, 20:00 Luxembourg
 2,5 juta rupiah | 2.500.000 IDR
 dua setengah juta rupiah | 2.500.000 IDR
+berapa gram dalam satu pon | 1 pound → grams

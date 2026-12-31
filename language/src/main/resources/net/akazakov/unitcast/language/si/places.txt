@@ -1,0 +1,711 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Luanda|ලුවන්ඩා
+Ouagadougou|ඔආගඩොගො
+Bujumbura|බුජුම්බුරා
+Porto-Novo|පොර්තෝ-නොවෝ
+Gaborone|ගැබරෝන්
+Kinshasa|කින්ශාසා
+Lubumbashi|ලුබුම්බාශි
+Bangui|බන්ගුයි
+Brazzaville|බ්‍රසාවිල්
+Abidjan|අබිජාන්
+Douala|දෞඅලා
+Djibouti|ජිබුටි
+Algiers|ඇල්ජියර්ස්
+Cairo|කයිරෝ|ඊජිප්තුව
+Laayoune|Laayoune|එල් ආයුන්
+Addis Ababa|අඩිස් අබාබා
+Libreville|ලිබ්රවිල්
+Accra|අක්රා
+Banjul|බන්ජුල්
+Conakry|කොනක්‍රි
+Malabo|මලබෝ
+Bissau, Guinea-Bissau|බිසෝ
+Nairobi|නයිරෝබි|කෙන්යාව
+Monrovia|මොන්රොවියා
+Maseru|මසේරු
+Tripoli, Libya|ට්‍රිපොලි
+Casablanca|කැසබ්ලන්කා
+Bamako|බමකො
+Nouakchott|නුආක්චොට්
+Blantyre|බ්ලන්ටයර්
+Maputo|මපුටෝ
+Windhoek|වින්ඩ්හොඑක්
+Niamey|නියාමේ
+Lagos, Nigeria|ලාගෝස්
+Kigali|කිගාලි
+Khartoum|කාර්ටොම්
+Freetown|ෆ්‍රීටවුන්
+Dakar|ඩකර්
+Mogadishu|මොගඩිෂු
+Juba|ජුබා
+São Tomé|සාඕ තෝම්
+Mbabane|ම්බබානේ
+N'Djamena|ද්ජමෙනා
+Lomé|ලෝම්
+Tunis|ටියුනිස්
+Dar es Salaam|දාර් එස් සලාම්
+Kampala|කම්පාලා
+Johannesburg|ජොහන්නස්බර්ග්|දකුණු අප්‍රිකාව
+Lusaka|ලුසාකා
+Harare|හරාරේ
+Antigua|ඇන්ටිගුවා
+Anguilla|ඇන්ගුයිලාව
+San Juan, Puerto Rico|සැන් ජුවාන්
+Ushuaia|උෂුඅයියා
+La Rioja|ලා රිජෝලා
+San Luis, Argentina|සැන් ලුවිස්
+Salta|සොල්ටා
+San Miguel de Tucumán|San Miguel de Tucumán|ටුකුමන්
+Mendoza|මෙන්ඩෝසා
+Catamarca|කටමර්කා
+Córdoba, Argentina|කොර්දොබා
+Buenos Aires|බුවනෝස් අයර්ස්|ආර්ජෙන්ටිනාව
+Aruba|අරූබා
+Barbados|බාබඩෝස්
+Saint Barthelemy|ශාන්ත බර්තලෙමි
+La Paz, Bolivia|ලා පස්
+Kralendijk|ක්‍රලෙන්දිජ්ක්
+Rio Branco|රියෝ බ්‍රන්කෝ
+Porto Velho|පොර්තෝ වෙල්හෝ
+Boa Vista|බොආ විස්ටා
+Manaus|මැනෝස්
+Cuiabá|කුයිඅබා
+Santarém, Brazil|සන්ටරේම්
+Campo Grande, Mato Grosso do Sul|කම්පෝ ග්‍රෑන්ඩ්
+Belém|බෙලෙම්
+Araguaína|ඇරගුඅයිනා
+Sao Paulo|සාවෝ පෝලො
+Bahia|බහියා
+Fortaleza|ෆොර්ටලේසා
+Maceió|මසේයියෝ
+Recife|රෙසිෆ්
+Nassau|නස්සෝ
+Belize|බෙලීස්
+Whitehorse|වයිට්හෝර්ස්
+Vancouver, British Columbia|වැන්කුවර්
+Edmonton|එඩ්මන්ටන්
+Regina|රෙජිනා
+Winnipeg|විනිපෙග්
+Toronto|ටොරන්ටෝ
+Iqaluit|ඉකාලුයිට්
+Halifax, Nova Scotia|හලිෆැක්ස්
+St. John's, Canada|ශාන්ත ජෝන්ගේ
+Punta Arenas|පුන්ටා ඇරිනාස්
+Santiago|සන්තියාගෝ|චිලී
+Bogota|බොගොටා|කොළොම්බියාව
+Costa Rica|කොස්ටරිකා|කොස්ටරිකාව
+Havana|හවානා
+Curacao|කුරකාවෝ
+Dominica|ඩොමිනිකා|ඩොමිනිකාව
+Santo Domingo|සැන්ටෝ ඩොමින්ගෝ
+Guayaquil|ගුඅයාකුයිල්
+Grenada|ග්‍රැනඩා|ග්‍රැනඩාව
+Cayenne|කේයෙන්
+Guadeloupe|ග්වාඩ්ලෝප්|ග්වෝඩලෝප්
+Guatemala|ගෝතමාලාව
+Guyana|ගයනාව
+Tegucigalpa|ටෙගුසිගල්පා
+Port-au-Prince|පොර්ට්-ඕ-ප්‍රින්ස්
+Jamaica|ජැමෙයිකා|ජැමෙයිකාව
+Saint Lucia|ශාන්ත ලුසියා
+Marigot|මැරිගොට්
+Martinique|මාටිනික්|මර්ටිනික්
+Montserrat|මොන්ට්සේරාට්|මොන්සෙරාට්
+Tijuana|ටිජුආනා
+Hermosillo|හෙමොසිලෝ
+Ciudad Juárez|සියුඩාඩ් ජුවාරෙස්
+Mazatlán|මසට්ලාන්
+Chihuahua|චිහුආහුආ
+Monterrey|මොන්ටෙරේ
+Mexico City|මෙක්සිකෝ නගරය|මෙක්සිකෝව
+Heroica Matamoros|Heroica Matamoros|මටමොරොස්
+Mérida, Mexico|මෙරිඩා
+Cancún|කැන්කුන්
+Managua|මනගුආ
+Panama|පැනමා|පැනමාව
+Lima|ලීමා|පේරු
+Puerto Rico|පුවටොරිකෝව|පුවර්ටෝ රිකෝ
+Asunción|අසුන්සියොන්
+Paramaribo|පැරාමරිබෝ
+El Salvador|එල්සැල්වදෝර්|එල් සැල්වදෝරය
+Port of Spain|පොර්ට් ඔෆ් ස්පෙයින්
+Anchorage|ඇනකොරාජ්
+Juneau|ජූනෝ
+Los Angeles|ලොස් ඇන්ජලීස්
+Boise|බොයිසි
+Phoenix|ෆීනික්ස්
+Denver|ඩෙන්වර්
+Chicago|චිකාගෝ
+Indianapolis|ඉන්ඩියානපොලිස්
+Louisville|ලුවිස්විල්
+Detroit|ඩෙත්රුවා
+New York|නිව්යෝක්
+Montevideo|මොන්ටෙවිඩියෝ
+Caracas|කරකස්
+Dubai|ඩුබායි|එක්සත් අරාබි එමිර් රාජ්‍යය
+Kabul|කාබුල්
+Yerevan|යෙරෙවන්
+Baku|බාකු
+Dhaka|ඩකා|බංග්ලාදේශය
+Bahrain|බහරේන්
+Bandar Seri Begawan|Bandar Seri Begawan|බෲනායි
+Thimphu|තිම්පු
+Ürümqi|උරුම්කි
+Shanghai|ෂැන්හයි
+Nicosia|නිකෝසියා
+Tbilisi|ට්බිලිසි
+Hong Kong|හොංකොං
+Jakarta|ජකර්තා|ඉන්දුනීසියාව
+Pontianak|පොන්ටියනක්
+Makassar|මක්ස්සාර්
+Jayapura|ජයපුර
+Jerusalem|ජෙරුසලම|ඊශ්‍රායලය
+Kolkata|Kolkata|කල්කටා
+Baghdad|බැග්ඩෑඩ්
+Tehran|ටෙහෙරාන්
+Amman|අම්මාන්
+Tokyo|ටෝකියෝ|ජපානය
+Bishkek|බිශ්කෙක්
+Phnom Penh|නොම් පෙන්
+Pyongyang|ප්යෝන්ග්යැන්ග්
+Seoul|සෝල්|දකුණු කොරියාව
+Kuwait|කුවේට්|කුවේටය
+Aktau|Aktau|අක්ටෝ
+Oral|ඔරාල්
+Atyrau|ඇටිරවු
+Aktobe|Aktobe|අක්ටෝබ්
+Kostanay|Kostanay|කොස්තානේ
+Qyzylorda|ක්යිසිලෝර්ඩා
+Almaty|අල්මටි
+Vientiane|වියැන්ටියන්
+Beirut|බීරුට්
+Colombo, Sri Lanka|කොළඹ|ෙකාළඹ
+Yangon|Yangon|රැංගුන්
+Ulaanbaatar|උලාන්බාටර්|මොන්ගෝලියාව
+Macau|මැකාවු
+Kuala Lumpur|ක්වාලාලම්පූර්|මැලේසියාව
+Kuching|කුචිං
+Muscat|මස්කට්
+Manila|මැනිලා|පිලිපීනය
+Karachi|කරච්චිචි|පාකිස්තානය
+Gaza|ගාසා
+Hebron|හෙබ්රෝන්
+Qatar|කටාර්
+Yekaterinburg|යෙකටරින්බර්ග්
+Omsk|ඔම්ස්ක්
+Novosibirsk|නොවොසිබර්ස්ක්
+Barnaul|බර්නෞල්
+Tomsk|ටොම්ස්ක්
+Novokuznetsk|නොවොකුස්නේට්ස්ක්
+Krasnoyarsk|ක්‍රස්නෝයාර්ස්ක්
+Irkutsk|ඉරකුට්ස්ක්
+Chita, Russia|චිටා
+Yakutsk|යකුට්ස්ක්
+Vladivostok|ව්ලඩිවොස්ටොක්
+Magadan|මගඩන්
+Kamchatka|කම්චට්කා
+Anadyr|ඇනාදිය්ර්
+Riyadh|රියාද්|සෞදි අරාබිය
+Singapore|සිංගප්පූරුව
+Damascus|ඩැමස්කස්
+Bangkok|බැංකොක්|තායිලන්තය
+Dushanbe|ඩුශන්බේ
+Dili|ඩිලි|දිලි
+Ashgabat|අශ්ගබැට්
+Taipei|තායිපෙ|තායිවානය
+Samarkand|සාමාර්කන්ඩ්
+Tashkent|ටෂ්කෙන්ට්|උස්බෙකිස්ථානය
+Ho Chi Minh City|Ho Chi Minh City|හෝචි මිං නගරය
+Aden|ඒඩ්න්
+Bermuda|බර්මියුඩා
+Cabo Verde|Cabo Verde|කේප් වර්ඩ්
+Stanley, Falkland Islands|ස්ටැන්ලි
+Reykjavik|රෙයික්ජාවික්
+Azores|ඇසොරේ
+Madeira|මඩෙයිරා
+Saint Helena|ශා. හෙලේනා
+Perth|පර්ත්
+Darwin|ඩාවින්
+Adelaide|ඇඩිලේඩ්
+Melbourne|මෙල්බෝර්න්
+Hobart|හෝබාර්ට්
+Sydney|සිඩ්නි
+Brisbane|බ්‍රිස්බේන්
+Andorra|ඇන්ඩෝරාව
+Tirana|Tirana|ටිරානේ
+Vienna|වියනා|ඔස්ට්‍රියාව
+Mariehamn|මරියෙහම්න්
+Sarajevo|සරාජෙවෝ
+Brussels|බ්‍රසල්ස්|බෙල්ජියම
+Sofia|සොෆියා
+Minsk|මින්ස්ක්
+Zurich|සූරිච්|ස්විස්ටර්ලන්තය
+Prague|ප්‍රෙග්|චෙචියාව
+Berlin|බර්ලින්|ජර්මනිය
+Copenhagen|කෝපන්හේගන්|ඩෙන්මාර්කය
+Tallinn|ටලින්
+Madrid|මැඩ්රිඩ්|ස්පාඤ්ඤය
+Helsinki|හෙල්සින්කි|ෆින්ලන්තය
+Paris|පැරිස්|ප්‍රංශය
+London, United Kingdom|ලන්ඩන්
+Guernsey|ගුවන්සේ|ගර්න්සිය
+Gibraltar|ජිබ්රෝල්ටා|ජිබ්‍රෝල්ටාව
+Athens, Greece|ඇතැන්ස්
+Zagreb|සග්රෙබ්
+Budapest|බුඩාපෙස්ට්|හන්ගේරියාව
+Dublin, Ireland|ඩබ්ලින්
+Isle of Man|අයිල් ඔෆ් මෑන්
+Rome|රෝමය|ඉතාලිය
+Jersey|ජර්සි
+Vaduz|වඩුස්
+Vilnius|විල්නියුස්
+Luxembourg|ලක්සැම්බර්ග්|ලක්ශම්බර්ග්
+Riga|රිගා
+Monaco|මොනැකෝ|මොනාකෝව
+Chisinau|චිසිනෝ
+Podgorica|පොඩ්ගොරිකා
+Skopje|ස්කොප්ජේ
+Malta|මෝල්ටා|මෝල්ටාව
+Amsterdam|ඇම්ස්ටර්ඩෑම්|ඈම්ස්ටර්ඩෑම්|නෙදර්ලන්තය
+Oslo|ඔස්ලෝ|නෝර්වේ
+Warsaw|වර්සෝ|පෝලන්තය
+Lisbon|ලිස්බන්|පෘතුගාලය
+Bucharest|බුකාරෙස්ට්|රුමේනියාව
+Belgrade|බෙල්ග්‍රේඩ්ඩ්
+Kaliningrad|කලිනින්ග්‍රෑඩ්
+Moscow|මොස්කව්|රුසියාව
+Volgograd|වොල්ගොග්‍රෑඩ්|වොල්ගාග්‍රාද්
+Saratov|සරටොව්
+Astrakhan|අස්ට්‍රඛාන්
+Ulyanovsk|උල්යනොව්ස්ක්
+Kirov, Kirov Oblast|කිරොව්
+Samara, Russia|සමරා
+Stockholm|ස්ටොක්හෝම්|ස්වීඩනය
+Ljubljana|ල්ජුබුල්ජනා
+Bratislava|බ්‍රටිස්ලවා
+San Marino|සැන් මැරිනෝ
+Istanbul|ඉස්තාන්බුල්
+Kyiv|Kyiv|කිව්|යුක්රේනය
+Simferopol|සිම්ෆෙරෝපොල්
+Vatican|වතිකානුව
+Antananarivo|ඇන්ටනානරිවෝ
+Mauritius|මුරුසිය
+Maldives|මාල දිවයින
+Reunion|රියුනියන්|රීයුනියන්
+Mayotte|මයෝටි|මයෝට්
+Honolulu|හොනොලුලු
+Pago Pago|පගෝ පගෝ
+Rarotonga|රරෝටෝන්ගා
+Galapagos|ගලපගෝස්
+Fiji|ෆීජි|ෆීජී
+Guam|ගුවාම්
+Tarawa|ටරාවා
+Majuro|මජුරෝ
+Saipan|සයිපාන්
+Noumea|නෝමියා
+Norfolk, Virginia|නෝෆෝක්
+Nauru|නවුරු|නාවුරු
+Niue|නියු|නියූ
+Auckland|ඕක්ලන්ඩ්
+Tahiti|ටහිති
+Port Moresby|පොර්ට් මොරෙස්බි|පැපුවා නිව් ගිනියාව
+Pitcairn|පිට්කෙයාන්|පිට්කෙය්න් දූපත්
+Palau|පලාවු
+Funafuti|ෆුනෆුටි
+Apia|ඇපියා
+Afghanistan|ඇෆ්ගනිස්ථානය
+Albania|ඇල්බේනියාව
+Armenia|ආර්මේනියාව
+Angola|ඇන්ගෝලාව
+American Samoa|ඇමරිකානු සැමෝවා
+Canberra|කැන්බරා|ඕස්ට්‍රේලියාව
+Aland Islands|ඕලන්ඩ් දූපත්
+Azerbaijan|අසර්බයිජානය
+Burkina Faso|බර්කිනා ෆාසෝ
+Bulgaria|බල්ගේරියාව
+Burundi|බුරුන්දි
+Benin|බෙනින්
+Bolivia|බොලීවියාව
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |කැරිබියානු නෙදර්ලන්තය
+Brasilia|Brasilia|බ්‍රසීලය
+Bahamas|බහමාස්
+Bhutan|භූතානය
+Botswana|බොට්ස්වානා
+Belarus|බෙලරුස්
+Ottawa|Ottawa|කැනඩාව
+Central African Republic|මධ්‍යම අප්‍රිකානු ජනරජය
+Ivory Coast|Ivory Coast|කෝට් දි අයිවරි
+Cook Islands|කුක් දූපත්
+Cameroon|කැමරූන්
+Beijing|බෙයිජිං|චීනය
+Cuba|කියුබාව
+Christmas Island|ක්‍රිස්මස් දූපත
+Cyprus|සයිප්‍රසය
+Dominican Republic|ඩොමිනිකා ජනරජය
+Algeria|ඇල්ජීරියාව
+Quito|Quito|ඉක්වදෝරය
+Estonia|එස්තෝනියාව
+Western Sahara|බටහිර සහරාව
+Eritrea|එරිත්‍රියාව
+Ethiopia|ඉතියෝපියාව
+Falkland Islands|ෆෝක්ලන්ත දූපත්
+Palikir|Palikir|මයික්‍රොනීසියාව
+Faroe Islands|ෆැරෝ දූපත්
+Gabon|ගැබොන්
+London|London|එක්සත් රාජධානිය|එ.රා
+Tbilisi, Georgia|ට්බිලිසි|ජෝර්ජියාව
+French Guiana|ප්‍රංශ ගයනාව
+Ghana|ඝානාව
+Greenland|ග්‍රීන්ලන්තය
+Gambia|ගැම්බියාව
+Guinea|ගිණියාව
+Equatorial Guinea|සමක ගිනියාව
+Athens|Athens|ග්‍රීසිය
+Guinea-Bissau|ගිනි බිසව්
+Honduras|හොන්ඩුරාස්
+Croatia|ක්‍රොඒෂියාව
+Haiti|හයිටි
+Canary Islands|කැනරි සූපත්
+Dublin|Dublin|අයර්ලන්තය
+India|ඉන්දියාව
+Iraq|ඉරාකය
+Iran|ඉරානය
+Iceland|අයිස්ලන්තය
+Jordan|ජෝර්දානය
+Kyrgyzstan|කිර්ගිස්තානය
+Cambodia|කාම්බෝජය
+Kiribati|කිරිබති
+Comoros|කොමොරෝස්
+North Korea|උතුරු කොරියාව
+Cayman Islands|කේමන් දූපත්
+Kazakhstan|කසකස්තානය
+Laos|ලාඕසය
+Lebanon|ලෙබනනය
+Liechtenstein|ලික්ටන්ස්ටයින්
+Sri Lanka|ශ්‍රී ලංකාව
+Liberia|ලයිබීරියාව
+Lesotho|ලෙසතෝ
+Lithuania|ලිතුවේනියාව
+Latvia|ලැට්වියාව
+Libya|ලිබියාව
+Morocco|මොරොක්කෝව
+Moldova|මොල්ඩෝවාව
+Montenegro|මොන්ටෙනීග්‍රෝ
+Saint Martin|ශාන්ත මාර්ටින්
+Madagascar|මැඩගස්කරය
+Marshall Islands|මාෂල් දූපත්
+North Macedonia|උතුරු මැසිඩෝනියාව
+Mali|මාලි
+Nay Pyi Taw|Nay Pyi Taw|මියන්මාරය (බුරුමය)
+Macao|මකාවු
+Northern Mariana Islands|උතුරු මරියානා දූපත්
+Mauritania|මොරිටේනියාව
+Malawi|මලාවි
+Mozambique|මොසැම්බික්
+Namibia|නැමීබියාව
+New Caledonia|නව කැලිඩෝනියාව
+Niger|නයිජර්
+Norfolk Island|නෝෆෝක් දූපත
+Lagos|Lagos|නයිජීරියාව
+Nicaragua|නිකරගුවාව
+Kathmandu|කත්මන්ඩු|නේපාලය
+Wellington|Wellington|නවසීලන්තය
+Oman|ඕමානය
+French Polynesia|ප්‍රංශ පොලිනීසියාව
+Palestinian Territory|Palestinian Territory|පලස්තීන රාජ්‍යය|පලස්තීනය
+Paraguay|පැරගුවේ
+Serbia|සර්බියාව
+Rwanda|රුවන්ඩාව
+Solomon Islands|සොලමන් දූපත්
+Seychelles|සීශෙල්ස්
+Sudan|සූඩානය
+Slovenia|ස්ලෝවේනියාව
+Slovakia|ස්ලෝවැකියාව
+Sierra Leone|සියරාලියෝන්
+Senegal|සෙනගාලය
+Somalia|සෝමාලියාව
+Suriname|සුරිනාමය
+South Sudan|දකුණු සුඩානය
+Sint Maarten|ශාන්ත මාර්ටෙන්
+Syria|සිරියාව
+Eswatini|එස්වාටිනි
+Chad|චැච්
+Togo|ටොගෝ
+Tajikistan|ටජිකිස්තානය
+Timor Leste|ටිමෝර් - ලෙස්ත්
+Turkmenistan|ටර්ක්මෙනිස්ථානය
+Tunisia|ටියුනීසියාව
+Tonga|ටොංගා
+Turkey|Turkey|තුර්කිය
+Tuvalu|ටුවාලූ
+Tanzania|ටැන්සානියාව
+Uganda|උගන්ඩාව
+Washington D.C.|Washington D.C.|එක්සත් ජනපදය|එ.ජ
+Uruguay|උරුගුවේ
+Vatican City|වතිකානු නගරය
+Venezuela|වෙනිසියුලාව
+British Virgin Islands|බ්‍රිතාන්‍ය වර්ජින් දූපත්
+U.S. Virgin Islands|ඇමරිකානු වර්ජින් දූපත්
+Ho Chi Minh|Ho Chi Minh|වියට්නාමය
+Vanuatu|වනුවාටු
+Samoa|සැමෝවා
+Kosovo|කොසෝවෝ
+Yemen|යේමනය
+Zambia|සැම්බියාව
+Zimbabwe|සිම්බාබ්වේ
+Bengaluru|බැංගලෝර්
+Hanoi|හැනෝයි
+Ahmedabad|අහ්මදාබාද්
+Chennai|චෙන්නායි
+Pune|පූන්
+Huizhou|Hujdžov
+Pretoria|ප්‍රිටෝරියා
+Vadodara|වඩොඩරා
+Abu Dhabi|Abu Dhabi|අබුඩාබි
+Soweto|සොවෙටෝ
+Quetta|ක්වේටා‍
+Kyoto|ක්යෝතෝ
+Jamshedpur|ජම්ශෙඩ්පුර්
+Amritsar|අම්රිට්සාර්
+Mysuru|මයිසූර්
+Gurugram|ගර්ජෝන්
+Jalandhar|ජලන්ධර්
+San Francisco|සැන් ෆ්‍රැන්සිස්කෝ
+Shah Alam|ශා ඇලම්
+Ta'if|ටායිෆ්
+Guntur|ගන්ටර්
+Likasi|ලිකසි
+Jamnagar|ජම්නගර්
+Ulhasnagar|උල්හාස්නගර්
+Ujjain|උජ්ජයින්
+Kikwit|කික්විට්
+Mandaluyong|මණ්ඩලුයෝන්ග්
+Lobito|ලොබිටෝ
+Bhawana|භාවානා
+Bharatpur, Nepal|භාරත්පුර්
+Mingora|මින්ගෝරා
+Muzaffarpur|මුසෆර්පුර්
+Randburg|රැන්ඩ්බර්ග්
+Chanda|Chanda|චන්ද්‍රපුර්
+Roodepoort|රූඩේපූර්ට්
+Alwar|අල්වාර්
+San Pablo, Philippines|සැන් පැබ්ලෝ
+Boma|බොමා
+Darbhanga|දර්භංගා
+Rufisque|රුෆිස්ක්
+Thanjavur|තැන්ජවුර්
+Valparaíso, Chile|වල්පරයිසෝ
+Purnia|පුමියා
+Petah Tikva|පෙටා ටික්වා
+Dessie|දෙස්සී
+Durg|ඩර්ග්
+Chandler|චන්ද්ලර්
+Begusarai|බෙගුසරයි
+Jimma|ජිම්මා
+Garland|ගාලන්ඩ්
+Irving|අර්වින්ග්
+Magugpo Poblacion|Magugpo Poblacion|ටගුම්
+Fremont, California|ෆ්‍රිමන්ට්
+Netanya|නෙටන්යා
+Puerto Vallarta|පුවර්ටෝ වල්ලර්ටා
+Dehiwala-Mount Lavinia|දෙහිවල-ගල්කිස්ස
+Eluru|එලුරු
+Gojra|ගොජ්රා
+Bukit Mertajam|බුකිට් මෙර්ටජාම්
+Panabo|පැනබෝ
+Oxnard|ඔක්ස්නර්ඩ්
+Moreno Valley|මොරේනෝ වැලි
+Cabo San Lucas|කබෝ සැන් ලුකස්
+Little Rock|ලිට්ල් රොක්
+Bulandshahr|බුලන්ඩ්ශාර්
+Bago City|බැගෝ
+Peoria, Arizona|පියෝරියා
+Ashaiman|අසහියාමන්
+Breda|බ්‍රෙදා
+Sacaba|සකබා
+Berazategui|බෙරසටෙගුයි
+Myeik|ම්යෙක්
+Quillacollo|ක්විලාකොල්ලෝ
+Jaffna|යාපනය
+Hasilpur|හැසිල්පුර් ටෙහ්සිල්
+Udupi|උඩුපි
+Corona, California|කොරෝනා
+Hayward|හේවර්ඩ්
+Tema|ටෙමා
+Bumba|බම්බා
+Pomona|පොමෝනා
+Cairns|කෙයාන්ස්
+Escondido|එස්කොන්ඩිඩෝ
+Jaranwala|ජරන්වලා
+Playa del Carmen|ප්ලයා දෙල් කර්මෙන්
+Ciudad Delicias|ඩෙලිසියාස්
+Debre Birhan|Debre Birhan|දෙබ්රේ බර්හාන්
+Torrance|ටොරන්ස්
+Myingyan|මින්යැන්
+Haldwani|හල්ඩ්වානි
+Srikakulam|ශ්‍රීකකුලම්
+Negombo|මීගමුව
+Hinthada|හින්තාදා
+Warren, Michigan|වොරන්
+Milagro|මිලාග්රෝ
+Kombolcha|කොම්බෝල්චා
+Isidro Casanova|ඉසිද්‍රෝ කැසනොවා
+Lashio|ලශියෝ
+New Haven, Connecticut|නිව් හේවන්
+Nankana Sahib|නන්කනා සාහිබ්
+Koidu|කොඉඩු ටවුන් සෙෆාදු
+Bayawan|බයාවන්
+Maxixe|මැක්සික්සේ
+Victorville|වික්ටර්විල්
+Berkeley|බර්කර්ලි
+Malindi|මලින්ඩි
+Independence, Missouri|ඉන්ඩිපෙන්ඩන්ස්
+El Monte, California|එල් මොන්ටේ
+Round Rock|රවුන්ඩ්රොක්
+Ar Rifa|Ar Rifa|රිෆා
+Downey|ඩවුනි
+Lower Hutt|ලෝවර් හට්
+Dumaguete|ඩුමගුටේ
+Elgin, Illinois|එල්ගිජ්
+Ballarat|බැලරට්
+Bagalkot|බගල්කොට්
+Kandy|මහනුවර
+Inglewood|ඉංග්ල්වුඩ්
+Lowell|ලෝවෙල්
+Antioch|ඇන්ටිඔක්
+Richmond, Virginia|රිච්මන්ඩ්
+Talisay|ටලිසේ
+Trincomalee|ත්‍රිකුණාමලය
+An Nuhud|An Nuhud|එන් නාහුඩ්
+Castelar|කැස්ටෙලා
+Pompano Beach|පැම්පානෝ බීච්
+Norwalk, California|නොර්වොක්
+Lakeland|ලේක්ලන්ඩ්
+Roorkee|රූර්කි
+El Cajon|එල් කැජොන්
+Brandon, Florida|බ්‍රැන්ඩන්
+Malappuram|මලප්පුරම්
+Dartmouth|ඩාට්මවුත්
+Vista|විස්ටා
+Red Deer|රෙඩ් දියර
+Renala Khurd|රෙනාලා කුර්ඩ්
+Pacific|ලොස් ඇන්ජලීස්
+Mountain|ඩෙන්වර්
+US Central|චිකාගෝ
+Eastern|නිව්යෝක්
+Asmera|අස්මාරා
+Ceuta|සෙයුටා
+Rio Gallegos|රියෝ ගලෙගොස්
+Jujuy|ජුජුයි
+Eirunepe|එයිරුනේප්
+Noronha|නොරොන්හා
+Dawson|ඩෝසන්
+Inuvik|ඉනුවික්
+Fort Nelson|ෆෝට් නෙල්සන්
+Dawson Creek|ඩෝසන් ක්‍රීක්
+Creston|ක්‍රෙස්ටන්
+Swift Current|ස්විෆ්ට් කරන්ට්
+Cambridge Bay|කේම්බ්‍රිජ් බොක්ක
+Resolute|රෙසොලුට්
+Rankin Inlet|රැන්කින් පිවිසුම
+Coral Harbour|ඇටිකොකන්
+Moncton|මොන්ක්ටන්
+Goose Bay|ගූස් බොක්ක
+Glace Bay|ග්ලේස් බොක්ක
+Blanc-Sablon|බ්ලැන්ක්-සැබ්ලන්
+Coyhaique|කොයිහයික්
+Thule|තුලේ
+Godthab|නූක්
+Scoresbysund|ඉටොකොර්ටෝමිට්
+Danmarkshavn|ඩෙන්මාර්ක්ශව්න්
+St Kitts|ශාන්ත කිට්ස්
+Cayman|කේමන්
+Bahia Banderas|බහියා බන්දෙරාස්
+Ojinaga|ඔජිනගා
+Miquelon|මිකියුලන්
+Lower Princes|ලෝවර් ප්‍රින්සස් ක්වාටර්
+Grand Turk|ග්රෑන්ඩ් ටර්ක්
+Adak|ඇඩක්
+Nome|නෝම්
+Yakutat|යකුටට්
+Sitka|සිට්කා
+Metlakatla|මෙට්ලකට්ලා
+Menominee|මෙනොමිනී
+St Vincent|ශාන්ත වින්ට්සන්
+Tortola|ටොර්ටෝලා
+St Thomas|ශාන්ත තෝමස්
+Famagusta|ෆැමගුස්ටා
+Hovd|හොව්ඩ්
+Khandyga|ඛන්ඩිගා
+Sakhalin|සක්හලින්
+Ust-Nera|උස්ට්-නෙරා
+Srednekolymsk|ශ්‍රෙඩ්නෙකෝලිම්සක්
+Canary|කැනරි
+Faeroe|ෆාරෝ
+South Georgia|දකුණු ජෝර්ජියාව
+Eucla|ඉයුක්ලා
+Broken Hill|බ්‍රෝකන් හිල්
+Lindeman|ලින්ඩේමන්
+Lord Howe|ලෝර්ඩ් හෝව්
+Busingen|බුසින්ජෙන්
+Cocos|කොකොස්|කොකෝස් දූපත්
+Christmas|ක්‍රිස්මස්
+Chagos|චාගොස්
+Comoro|කොමොරෝ
+Mahe|මාහේ
+Kerguelen|කෙර්ගුඑලෙන්
+Easter|ඊස්ටර්
+Truk|චූක්
+Ponape|පොන්පෙයි
+Kosrae|කොස්රේ
+Enderbury|කැන්ටන්
+Kiritimati|කිරිමටි
+Kwajalein|ක්වාජලෙයින්
+Chatham|චැතම්
+Marquesas|මාකුවෙසාස්
+Gambier|ගම්බියෙර්
+Bougainville|බෝගන්විලා
+Guadalcanal|ගුවාඩල්කැනල්
+Fakaofo|ෆාකාඕෆෝ
+Tongatapu|ටොන්ගටාපු
+Midway|මිඩ්වේ
+Wake|වේක්
+Efate|එෆාත්
+Wallis|වැලිස්
+Ascension Island|ඇසෙන්ෂන් දිවයින
+Antigua & Barbuda|ඇන්ටිගුවා සහ බාබියුඩාව
+Antarctica|ඇන්ටාක්ටිකාව
+Bosnia & Herzegovina|බොස්නියාව සහ හර්සගොවීනාව
+Bouvet Island|බුවට් දුපත්
+Congo - Kinshasa|කොංගෝව (ඩීආර්සී)
+Congo - Brazzaville|කොංගො - බ්‍රසාවිල්
+Clipperton Island|ක්ලීපර්ටන් දූපත
+Sark|සාර්ක්
+Diego Garcia|දියාගෝ ගාර්සියා
+Ceuta & Melilla|සෙයුටා සහ මෙලිල්ලා
+European Union|යුරෝපා සංගමය
+Eurozone|යුරෝ කලාපය
+South Georgia & South Sandwich Islands|දකුණු ජෝර්ජියාව සහ දකුණු සැන්ඩ්විච් දූපත්
+Hong Kong SAR China|හොංකොං විශේෂ පරිපාලන කලාපය චීනය
+Heard Island & McDonald Islands|හර්ඩ් දූපත සහ මැක්ඩොනල්ඩ් දූපත්
+British Indian Ocean Territory|බ්‍රිතාන්‍ය ඉන්දීය සාගර බල ප්‍රදේශය
+St. Kitts & Nevis|ශාන්ත කිට්ස් සහ නේවිස්
+Macao SAR China|මැකාවු විශේෂ පරිපාලන කලාපය චීනය
+St. Pierre & Miquelon|ශාන්ත පියරේ සහ මැකෝලන්
+Outlying Oceania|ඈත ඕෂනියාව
+St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|ශාන්ත හෙලේනා
+Svalbard & Jan Mayen|ස්වෙල්බර්ඩ් සහ ජේන් මයේන්
+São Tomé & Príncipe|සාඕ තෝම් සහ ප්‍රින්සිප්
+Tristan da Cunha|ට්‍රිස්ටන් ද කුන්හා
+Turks & Caicos Islands|ටර්ක්ස් සහ කයිකොස් දූපත්
+French Southern and Antarctic Lands|දකුණු ප්‍රංශ දූපත් සමූහය
+Tokelau|ටොකලාවු
+Trinidad & Tobago|ට්‍රිනිඩෑඩ් සහ ටොබැගෝ
+U.S. Outlying Islands|එක්සත් ජනපද ඈත දූපත්
+United Nations|එක්සත් ජාතීන්
+St. Vincent & Grenadines|ශාන්ත වින්සන්ට් සහ ග්‍රෙනඩින්ස්
+Wallis & Futuna|වැලිස් සහ ෆුටුනා
+Pseudo-Accents|ව්‍යාජ-උච්චාරණ
+Pseudo-Bidi|ව්‍යාජ-බිඩි
+Unknown Region|හඳුනා නොගත් කළාපය

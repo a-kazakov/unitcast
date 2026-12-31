@@ -2,6 +2,7 @@ package net.akazakov.unitcast.parser.core.rule
 
 import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Target
@@ -56,6 +57,7 @@ public class WrittenUnit internal constructor(
     internal val count: BigDecimal,
     /** Whether the word only means this unit next to a quantity of the same dimension. */
     internal val isPart: Boolean = false,
+    public val singular: UnitSpelling.Singular? = null,
 ) {
     /** The type of a quantity of this unit. */
     public val type: ValueType = expression.valueType().let { if (isPart) it.asPart() else it }

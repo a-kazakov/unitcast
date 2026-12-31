@@ -1,9 +1,10 @@
 # The Japanese words. The header of ../common/words.txt explains the lines.
 moment: {date} {time}
-silent: 杯, 杯は, を, は, に, へ, で, が, の, と, も, 何, いくら, いくつ, どのくらい, どれくらい, なん, ですか, でしょうか, です, だと, なら, 換算, 変換, 換算すると, に変換, に換算, にすると, って, とは, 約, 走って, 走ると
+silent: まで, 杯, 杯は, を, は, に, へ, で, が, の, と, も, 何, いくら, いくつ, どのくらい, どれくらい, なん, ですか, でしょうか, です, だと, なら, 換算, 変換, 換算すると, に変換, に換算, にすると, って, とは, 約, 走って, 走ると
 # --- words of rules
 per: 毎
 per-after: 当たり, あたり, につき, 当り
+how-many: -
 for: で
 for-after: の間, 間
 over: -
@@ -25,6 +26,7 @@ article: -
 each: 各
 percent: パーセント, ％
 percent-before: -
+percent-of: -
 of-reversed: の
 more-than: -
 less-than: -
@@ -32,6 +34,7 @@ modulo: 割った余り
 after: -
 before: -
 from: -
+from-after: から, の
 ago: 前, まえ
 ago-before: -
 ahead-before: あと
@@ -39,6 +42,7 @@ ahead-after: 後, あと, 後に
 between: -
 and: と
 until: から, 〜, ～
+until-after: まで
 base: 基数
 radix 16: 16進数, 十六進数, 16進
 radix 2: 2進数, 二進数, 2進
@@ -64,6 +68,7 @@ this: 今週の, 今週, 今度の, この
 next: 来週の, 来週, 次の
 last: 先週の, 先週, 前の
 place-ending: -
+place Washington D.C.: ワシントン
 place London: ロンドン
 # --- arithmetic
 plus: 足す, たす, プラス

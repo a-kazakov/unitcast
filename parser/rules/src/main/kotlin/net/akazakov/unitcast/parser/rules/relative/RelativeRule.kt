@@ -17,17 +17,22 @@ import net.akazakov.unitcast.parser.core.rule.RuleContext
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
+import net.akazakov.unitcast.parser.core.rule.fromNow
+import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Operator
 import java.math.BigDecimal
 
 /**
- * Durations that are counted from a moment, roles `after`, `before`, `from`, `ago`, `ahead-before` and their
- * counterparts on the other side of the duration, `ago-before` and `ahead-after`.
+ * Durations that are counted from a moment, roles `after`, `before`, `from`, `from-after`, `ago`, `ahead-before` and
+ * their counterparts on the other side of the duration, `ago-before` and `ahead-after`.
  *
  * | Text | Result |
  * |---|---|
  * | `d after m`, `d from m` | m + d |
  * | `d before m` | m − d |
+ * | `m from-after d`, `from m d`, both also with `ahead-after` at the end | m + d |
+ * | the same with `ago` at the end | m − d |
  * | `d ago`, `ago-before d` | now − d |
  * | `ahead-before d` at the beginning, `d ahead-after` | now + d |
  *
@@ -40,16 +45,22 @@ import java.math.BigDecimal
 public object RelativeRule : ContextRule {
     private val incompatible = Outcome.Rejected(Reason.IncompatibleUnits)
     private val conversion = WordRole("in")
+    private val from = WordRole("from")
+    private val fromAfter = WordRole("from-after")
 
     override val id: String = "relative"
 
     override val parts: List<RulePart> =
         listOf(
             phrase("after", Operator.Add),
-            phrase("from", Operator.Add),
+            phrase(from.id, Operator.Add),
             phrase("before", Operator.Subtract),
+            InfixPart(Trigger.Word(fromAfter), Level.Conversion, right = Level.Sum) { context, left, right ->
+                if (left.type.isMoment) shiftFrom(context, left, right) else null
+            },
             postfix("ago", Operator.Subtract),
             postfix("ahead-after", Operator.Add),
+            LiteralPart(setOf(from), ::readFrom),
             prefix(WordRole("ahead-before"), Operator.Add),
             prefix(WordRole("ago-before"), Operator.Subtract),
             LiteralPart(emptySet()) { scope ->
@@ -102,6 +113,31 @@ public object RelativeRule : ContextRule {
         InfixPart(Trigger.Word(WordRole(role)), Level.Sum, right = Level.Product) { context, left, right ->
             shift(context, left, right, operator)
         }
+
+    /** The word, a moment and a duration. */
+    private fun readFrom(scope: LiteralScope): List<LiteralMatch> {
+        val word = scope.roleAt(scope.start, from)?.takeIf { scope.start == 0 } ?: return emptyList()
+        return scope.expressionsAt(word.end).filter { scope.token(it.end) is Token.Number }.flatMap { moment ->
+            scope.expressionsAt(moment.end).mapNotNull { distance ->
+                moment.toLiteral(distance) { start, value ->
+                    if (start.type.isMoment) shiftFrom(scope.context, start, value) else null
+                }
+            }
+        }.filter { it.outcome is Outcome.Accepted }
+    }
+
+    /** The [distance] is a duration, or one that the word after it counts from now. */
+    private fun shiftFrom(context: RuleContext, moment: Operand, distance: Operand): Outcome? {
+        val fromNow = distance.fromNow(context.moments)
+        return when {
+            fromNow != null -> shift(context, fromNow.duration, moment, fromNow.operator)
+
+            // After an hour, another number of hours is more likely the end of the time.
+            distance.node is Binary || context.moments.isBareTime(moment) -> null
+
+            else -> shift(context, distance, moment, Operator.Add)
+        }
+    }
 
     private fun shift(context: RuleContext, duration: Operand, moment: Operand, operator: Operator): Outcome = when {
         !context.moments.isDuration(duration) || !moment.type.isMoment -> incompatible

@@ -4,6 +4,7 @@ silent: کو, میں, کا, کے, کی, کتنا, کتنے, کتنی, کتنا �
 # --- words of rules
 per: فی, ہر, پر
 per-after: کے لیے, کے لئے, کیلئے, کیلیے
+how-many: کتنے, کتنی, کتنے ہوتے ہیں, کتنے ہیں, کتنے بنتے ہیں, کتنے کا
 for: -
 for-after: کے لیے, کے لئے, کیلئے, کیلیے
 over: -
@@ -25,6 +26,7 @@ article: ایک
 each: ہر, فی, ہر ایک
 percent: فیصد, فی صد, پرسنٹ, پرسینٹ
 percent-before: -
+percent-of: -
 of-reversed: کا, کے, کی, پر, میں سے, میں, کے اوپر
 more-than: -
 less-than: -
@@ -32,6 +34,7 @@ modulo: ماڈیولو, موڈ
 after: -
 before: -
 from: -
+from-after: سے, کے, کا, کی
 ago: پہلے, قبل
 ago-before: -
 ahead-before: اگلے, آئندہ, اگلا
@@ -39,6 +42,7 @@ ahead-after: بعد, کے بعد, میں, بعد میں, کے اندر
 between: -
 and: اور, و
 until: سے, تک
+until-after: تک
 base: اساس
 radix 16: ہیکساڈیسیمل, ہیکس, سولہ اساسی
 radix 2: بائنری, ثنائی
@@ -68,6 +72,7 @@ this: اس, یہ, رواں
 next: اگلے, آئندہ, اگلا, اگلی, آنے والے
 last: گزشتہ, پچھلے, پچھلا, پچھلی, گذشتہ
 place-ending: -
+place Washington D.C.: واشنگٹن
 place Lahore: لاہور
 place London: لندن
 place New York: نیویارک, نیو یارک
@@ -114,7 +119,7 @@ letters 12: -
 number 0.75: پون, پونا
 number 1.25: سوا
 number 1.5: ڈیڑھ
-number 1.75: پونے دو
+number 1.75: پونے دو, پونے 2
 number 2.5: ڈھائی, اڑھائی
 number 3.5: ساڑھے تین, ساڑھے 3
 number 4.5: ساڑھے چار, ساڑھے 4
@@ -154,3 +159,24 @@ function factorial: فیکٹوریل
 function-after sqrt: کا جذر, کا مربع جذر, کا جذر المربع, کا سکوائر روٹ
 function-after cbrt: کا مکعب جذر, کا جذر المکعب, کا کیوب روٹ
 function-after factorial: کا فیکٹوریل, فیکٹوریل
+number 2.25: سوا دو, سوا 2
+number 3.25: سوا تین, سوا 3
+number 2.75: پونے تین, پونے 3
+number 4.25: سوا چار, سوا 4
+number 3.75: پونے چار, پونے 4
+number 5.25: سوا پانچ, سوا 5
+number 4.75: پونے پانچ, پونے 5
+number 6.25: سوا چھ, سوا چھے, سوا چھہ, سوا 6
+number 5.75: پونے چھ, پونے چھے, پونے چھہ, پونے 6
+number 7.25: سوا سات, سوا 7
+number 6.75: پونے سات, پونے 7
+number 8.25: سوا آٹھ, سوا 8
+number 7.75: پونے آٹھ, پونے 8
+number 9.25: سوا نو, سوا 9
+number 8.75: پونے نو, پونے 9
+number 10.25: سوا دس, سوا 10
+number 9.75: پونے دس, پونے 10
+number 11.25: سوا گیارہ, سوا 11
+number 10.75: پونے گیارہ, پونے 11
+number 12.25: سوا بارہ, سوا 12
+number 11.75: پونے بارہ, پونے 12

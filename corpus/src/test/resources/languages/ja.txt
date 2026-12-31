@@ -39,7 +39,12 @@
 シアトル午後3時はロンドン何時 | December 30, 2026, 15:00 Seattle → London, United Kingdom
 東京の午後3時はロンドンで何時 | December 31, 2026, 15:00 Tokyo → London, United Kingdom
 2万5千円 | 25,000 JPY
+9時から17時まで | 17:00 − 9:00
+9:00から17:30まで | 17:30 − 9:00
+1月1日の3日後 | January 1, 2027 + 3 days
 20弗は何円 | 20 USD → JPY
+2斤は何グラム | 2 kin → grams
+8帖は何平米 | 8 tatami → meters^2
 10 円 | 10 JPY
 10平方メートルは何ft² | 10 meters^2 → feet^2
 8畳は何平米 | 8 tatami → meters^2

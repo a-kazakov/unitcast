@@ -36,6 +36,10 @@ a las 12 de la noche | December 30, 2026, 0:00 Luxembourg
 3 pm en Seattle qué hora en Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
 2 millones y medio de pesos | 2.500.000 MXN
 5 kilos y medio | 5 kilograms + 0,5 kilograms
+de 9 a 17 h | 17:00 − 9:00
+cuántos gramos hay en una libra | 1 pound → grams
+cuántos cm tiene una pulgada | 1 inch → centimeters
+cuántos gramos tiene el kilo | 1 kilogram → grams
 20 pavos en USD | 20 EUR → USD
 6 áreas en metros cuadrados | 6 square decameters → meters^2
 10 MX$ | 10 MXN

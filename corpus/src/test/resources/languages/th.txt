@@ -16,6 +16,7 @@
 60 กก. เป็นปอนด์ | 60 kilograms → pounds
 120 ปอนด์กี่กิโล | 120 pounds → kilograms
 2 ขีดกี่กรัม | 2 hectograms → grams
+1 กิโลกี่ขีด | 1 kilogram → hectograms
 37 องศาเซลเซียสเป็นฟาเรนไฮต์ | 37 degrees Celsius → degrees Fahrenheit
 38 องศา | 38 degrees Celsius
 2 ถ้วยตวงกี่มิลลิลิตร | 2 US cups → milliliters

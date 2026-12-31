@@ -1,0 +1,191 @@
+# Nepali names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+NPR-cent|पैसा||
+*tonne|टन
+*pound|पाउन्ड,पाउण्ड,पौण्ड
+*NPR|रुपैयाँ,रुपैया,रूपैयाँ,रू,रु,रु.,रू.,Rs,Rs.
+*AED|दिर्हाम,दिराम,यूएई दिराम,युएई दिराम,दुबई दिराम
+*SAR|रियाल,रियल
+*KWD|दिनार
+*INR|भारु
+# CLDR names that mean something else.
+acre|एकड||एकर
+acre-foot|एकड-फुट|ac ft|ac ft
+gray|ग्रे||
+bar|बार||
+solar-mass|सौर्य द्रव्यमान||
+short-ton|सर्ट टन||टन
+parsec|पार्सेक||
+light-speed|प्रकाशको गति||
+standard-gravity|गुरुत्व त्वरण|G|G
+cup|कप||
+quart|क्वार्ट||
+furlong|फर्लङ|fur|
+fathom|फ्यादम||
+stone|स्टोन|st|
+grain|ग्रेन||
+carat|क्यारेट|ct|ct,क्यारेट
+dunam|डुनाम||
+ohm|ओम|Ω|
+knot|नट|kn|kn
+atmosphere|वायुमण्डलीय चाप|atm|वायुमण्डल
+long-ton|लङ टन||टन
+troy-ounce|ट्रोय आउन्स|oz t|oz t
+celsius|डिग्री सेल्सियस|°C|°से,सेल्सियस्
+fahrenheit|डिग्री फरेनहाइट|°F|°फ
+rankine|डिग्री र्‍यान्किन|°R|
+degree|डिग्री|°|
+nautical-mile|समुद्री माइल||नटिकल माइल
+millimeter-mercury|मिलिमिटर पारो|mmHg|mm Hg
+meter|मिटर|मि.|मि.,मि
+second|सेकेन्ड|से.|से.,से
+minute|मिनेट|मिनेट|
+liter-per-100-km|लिटर प्रति 100 किलोमिटर|लि/100 किमि|लि/100 किमि
+item|वस्तु||आइटम,थान
+horsepower|हर्सपावर|hp|हर्स पावर,अश्वशक्ति,एचपी
+metric-horsepower|मेट्रिक हर्सपावर|PS|
+arcminute|आर्क मिनेट||&मिनेट
+arcsecond|आर्क सेकेन्ड||&सेकेन्ड
+watt|वाट|वाट|+वाट
+watt-hour|वाट-घण्टा|Wh|+वाट-घण्टा
+ampere-hour|एम्पियर-घण्टा|Ah|+एम्पियर-घण्टा
+person|व्यक्ति||जना,मान्छे,मानिस
+user|प्रयोगकर्ता||
+piece|वटा||ओटा,वटी,पिस,गोटा
+token|टोकन||
+decibel|डेसिबल|dB|
+paisa|भारतीय पैसा||
+US-cent|अमेरिकी सेन्ट|¢|सेन्ट
+EUR-cent|युरो सेन्ट||सेन्ट
+penny|पेनी||पेन्स
+kopeck|कोपेक||
+turn|फन्को||
+beat|धड्कन||
+millennium|सहस्राब्दी||
+fortnight|पखवाडा||
+angstrom|एङ्स्ट्रम|Å|
+chain|चेन||
+rod|रड||
+slug|स्लग||
+league|लिग||
+cubit|हात||
+hand|मुठी||
+torr|टर|Torr|
+gradian|ग्रेडियन|gon|
+curie|क्युरी|Ci|
+roentgen|रोन्टजेन|R|
+erg|अर्ग|erg|
+dyne|डाइन|dyn|
+poundal|पाउन्डल|pdl|
+imperial-gallon|इम्पेरियल ग्यालोन|imp gal|
+imperial-pint|इम्पेरियल पिन्ट|imp pt|
+ton-of-tnt|टन टीएनटी|t TNT|
+ton-of-oil|टन तेल बराबर|toe|
+diopter|डायोप्टर|dpt|
+tola|तोला||
++meter|मीटर,मी,मि
++kilometer|किमि,कि.मि.,कि.मी.,किमी,किलोमिटर,किलोमीटर,कि मि
++centimeter|सेमि,सेमी,से.मी.,सेन्टिमिटर,सेन्टीमिटर,सेन्टिमीटर,से मि,सेन्टि
++millimeter|मिमि,मिमी,मि.मी.,मिलिमीटर
++foot|फुट,फिट,फीट
++inch|इन्च,इन्ची,इञ्च,इञ्ची
++mile|माइल
++yard|गज,यार्ड
++gram|ग्राम,ग्रा.,ग्रा
++kilogram|किलो,केजी,के.जी.,किलोग्राम,किग्रा,कि.ग्रा.
++milligram|मिग्रा,मि.ग्रा.,मिलिग्राम
++pound|पाउण्ड,पौण्ड
++ounce|औंस,आउन्स
++tonne|मेट्रिक टन
++liter|लिटर,लीटर,लि,लि.
++milliliter|मिलि,मिलिलिटर,मि.लि.,मिली,एमएल
++gallon|ग्यालन,गेलन
++cup|कप
++tablespoon|ठूलो चम्चा,टेबुल चम्चा
++teaspoon|सानो चम्चा,चिया चम्चा,चम्चा
++hour|घण्टा,घन्टा
++minute|मिनेट,मिनट,मि.
++second|सेकेन्ड,सेकेण्ड,सेकन्ड
++day|दिन
++week|हप्ता,साता,सप्ताह
++month|महिना,महीना,मैना
++year|वर्ष,बर्ष,साल
++degree|डिग्रि
++celsius|सेल्सियस,डिग्री सेल्सियस,डिग्री सेन्टिग्रेड,सेन्टिग्रेड,डिग्री,डिग्री सि
++fahrenheit|फरेनहाइट,फरेनहाइट,फारेनहाइट,डिग्री फारेनहाइट,डिग्री
++hectare|हेक्टेयर
++calorie|क्यालोरी
++kilocalorie|किलोक्यालोरी
++oil-barrel|ब्यारेल
++megabyte|एमबी
++gigabyte|जीबी,जिबी
++terabyte|टीबी
++byte|+बाइट
++bit|+बिट
++pascal|+पास्कल
++revolution|चक्कर
+>5476 foot^2|रोपनी
+>342.25 foot^2|आना
+>72900 foot^2|बिघा,बिगाहा
+>3645 foot^2|कट्ठा,कठ्ठा
+>182.25 foot^2|धुर
+quintal|क्विन्टल||
+>0.2 kilogram|पाउ
+>0.568 liter|माना
+>4.544 liter|पाथी
+>0.5 hour|आधाघण्टा
+>foot^2|वर्गफिट,वर्गफुट,स्क्वायर फिट,वर्ग फीट
+>meter^2|वर्गमिटर
+>kilometer^2|वर्ग किमि,वर्ग कि.मि.
+>kilometer/hour|किमि/घण्टा,कि.मि./घण्टा,किमि प्रतिघण्टा,किलोमिटर प्रतिघण्टा
+>/hour|<घण्टाको,<एक घण्टाको,<प्रतिघण्टा,<प्रति घण्टा
+>/day|<दिनको,<एक दिनको,<प्रतिदिन,<दैनिक
+>/month|<महिनाको,<मासिक
+>/kilogram|<किलोको,<प्रति किलो,<प्रतिकिलो
+>/liter|<लिटरको,<प्रति लिटर
+=USD||डलर,अमेरिकी डलर,डलरको,यूएस डलर
+=EUR||युरो,यूरो
+=JPY||येन,जापानी येन
+=GBP||पाउन्ड स्टर्लिङ,ब्रिटिस पाउन्ड,बेलायती पाउन्ड,पाउन्ड,पाउण्ड
+=CNY||युआन,चिनियाँ युआन
+=CHF||स्विस फ्र्याङ्क,फ्र्याङ्क
+=AUD||अस्ट्रेलियन डलर
+=CAD||क्यानेडियन डलर
+=INR||भारतीय रुपैयाँ,भारु,भा.रु.,भारतीय रुपैया
+=KRW||कोरियन वन,वन
+=MYR||रिङ्गिट,रिङ्गेट,मलेसियन रिङ्गिट
+=AED||दिर्हाम,दिरहाम,युएई दिर्हाम
+=SAR||साउदी रियाल,रियाल
+=NPR||रुपैयाँ,रुपैया,रूपैयाँ,रुपियाँ,रुपिया,नेपाली रुपैयाँ,नेरु,ने.रु.
+=KWD||कुवेती दिनार,दिनार
+=QAR||कतारी रियाल,रियाल
+=BTC||बिटकोइन
+# The international symbols that people type among the words of the language.
++kilometer|km
++meter|!m
++centimeter|cm
++millimeter|mm
++kilogram|kg
++gram|!g
++milligram|mg
++liter|!l,!L
++milliliter|ml
++foot|ft
++inch|in
++mile|mi
++yard|yd
++pound|lb,lbs
++hour|!h,hr
++minute|min
+*celsius|!c
++celsius|°C,!C
++fahrenheit|°F,!F
++watt|!W
+>kilometer/hour|km/h,kmh,kmph
+>mile/hour|mph
++MYR|रिंगेट,रिंगित,मलेसियन रिंगेट
++QAR|कतार रियाल,कतारी रियाल
++OMR|ओमानी रियाल,ओमान रियाल
++BHD|बहराइन दिनार,बहराइनी दिनार
++SGD|सिंगापुर डलर
++KWD|कुवेती दिनार,कुवेत दिनार

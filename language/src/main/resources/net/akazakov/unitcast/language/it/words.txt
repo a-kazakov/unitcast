@@ -1,8 +1,9 @@
 # The Italian words. The header of ../common/words.txt explains the lines.
 silent: di sconto, quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le
 # --- words of rules
-per: per, all', al, alla, allo, a, il, lo, la, l', per ogni
+per: per, all', al, alla, allo, il, lo, la, l', per ogni
 per-after: -
+how-many: quanti, quante, quanti sono, quante sono
 for: per, durante, in
 for-after: -
 over: in
@@ -20,10 +21,11 @@ by: per, x
 choose: su
 at: a, alle, all', alle ore, le ore, alla, al, il, le, l', ai, alla velocità di
 at-after: -
-article: un, uno, una, un'
+article: un, uno, una, un', a
 each: ogni, ciascuno, ciascuna, cadauno, cad.
 percent: per cento, percento
 percent-before: -
+percent-of: -
 of-reversed: -
 more-than: più di, in più di, in più rispetto a
 less-than: meno di, in meno di, in meno rispetto a
@@ -31,6 +33,7 @@ modulo: modulo
 after: dopo, dopo il, dopo le
 before: prima di, prima del, prima delle, prima della
 from: da, dal, dallo, dalla, dall', dai, dalle, di, del, a partire da
+from-after: -
 ago: fa
 ago-before: -
 ahead-before: tra, fra, in, entro
@@ -38,6 +41,7 @@ ahead-after: dopo, più tardi
 between: tra, fra, tra il, fra il, tra le, fra le, tra l', fra l'
 and: e, ed, e il, e le, e l'
 until: a, al, alla, alle, all', fino a, fino al, fino alla, fino alle, fino all', sino a
+until-after: -
 base: base, in base
 radix 16: esadecimale
 radix 2: binario

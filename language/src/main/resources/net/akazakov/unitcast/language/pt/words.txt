@@ -1,8 +1,9 @@
 # The Portuguese words, of Portugal and of Brazil. The header of ../common/words.txt explains the lines.
-silent: no, na, desconto de, de desconto, desconto, quanto é, quanto e, quanto são, quantos são, quanto dá, quanto da, quanto custa, quanto custam, quanto vale, quanto valem, quanto, quanta, quantos, quantas, qual é, converter, converta, converte, conversão de, passar, transformar, calcular, por favor, o, os, as, equivale, equivalem
+silent: no, na, desconto de, de desconto, desconto, quanto é, quanto e, quanto são, quantos são, quanto dá, quanto da, quanto custa, quanto custam, quanto vale, quanto valem, quanto, quanta, quantos, quantas, qual é, converter, converta, converte, conversão de, passar, transformar, calcular, por favor, o, os, as, equivale, equivalem, a
 # --- words of rules
-per: por, a, à, ao, o, por cada, a cada
+per: por, à, ao, o, por cada
 per-after: -
+how-many: quantos, quantas, quantos são
 for: por, para, durante, em
 for-after: -
 over: em
@@ -20,10 +21,11 @@ by: por, x
 choose: -
 at: a, às, as, à, ao, a uma velocidade de
 at-after: -
-article: um, uma
+article: um, uma, a, a cada
 each: cada, cada um, cada uma
 percent: por cento, porcento
 percent-before: -
+percent-of: -
 of-reversed: -
 more-than: mais que, mais do que, a mais que, a mais do que
 less-than: menos que, menos do que, a menos que, a menos do que
@@ -31,6 +33,7 @@ modulo: módulo
 after: depois de, depois do, depois da, após
 before: antes de, antes do, antes da
 from: de, desde, do, da, das, a partir de, desde as, desde o
+from-after: -
 ago: atrás
 ago-before: há, faz
 ahead-before: em, daqui a, dentro de, daqui
@@ -38,6 +41,7 @@ ahead-after: depois, mais tarde
 between: entre, entre as, entre o, entre a
 and: e, e o, e a, e as
 until: até, a, às, as, ao, até às, até as, até o, até a, até ao
+until-after: -
 base: base, na base, em base
 radix 16: hexadecimal
 radix 2: binário

@@ -1,0 +1,173 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: RO , . day 24
+latin: yes
+plural one: i = 1 and v = 0
+plural few: v != 0 or n = 0 or n != 1 and n % 100 = 1..19
+month 1: ianuarie, ian., ian
+month 2: februarie, feb., feb
+month 3: martie, mar., mar
+month 4: aprilie, apr., apr
+month 5: mai
+month 6: iunie, iun., iun
+month 7: iulie, iul., iul
+month 8: august, aug., aug
+month 9: septembrie, sept., sept
+month 10: octombrie, oct., oct
+month 11: noiembrie, nov., nov
+month 12: decembrie, dec., dec
+weekday 1: luni, lun., lun
+last-weekday 1: lunea trecută
+this-weekday 1: lunea aceasta
+next-weekday 1: lunea viitoare
+weekday 2: marți, mar., mar
+last-weekday 2: marțea trecută
+this-weekday 2: marțea aceasta
+next-weekday 2: marțea viitoare
+weekday 3: miercuri, mie., mie
+last-weekday 3: miercurea trecută
+this-weekday 3: miercurea aceasta
+next-weekday 3: miercurea viitoare
+weekday 4: joi
+last-weekday 4: joia trecută
+this-weekday 4: joia aceasta
+next-weekday 4: joia viitoare
+weekday 5: vineri, vin., vin
+last-weekday 5: vinerea trecută
+this-weekday 5: vinerea aceasta
+next-weekday 5: vinerea viitoare
+weekday 6: sâmbătă, sâm., sâm
+last-weekday 6: sâmbăta trecută
+this-weekday 6: sâmbăta aceasta
+next-weekday 6: sâmbăta viitoare
+weekday 7: duminică, dum., dum
+last-weekday 7: duminica trecută
+this-weekday 7: duminica aceasta
+next-weekday 7: duminica viitoare
+from-today 0: azi
+from-today 1: mâine
+from-today 2: poimâine
+from-today -1: ieri
+from-today -2: alaltăieri
+before-noon: a.m., a.m, AM
+after-noon: p.m., p.m, PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: one=peste {0} an;few=peste {0} ani;peste {0} de ani
+ahead day: one=peste {0} zi;few=peste {0} zile;peste {0} de zile
+ahead hour: one=peste {0} oră;few=peste {0} ore;peste {0} de ore
+ahead minute: one=peste {0} minut;few=peste {0} minute;peste {0} de minute
+ahead second: one=peste {0} secundă;few=peste {0} secunde;peste {0} de secunde
+passed year: one=acum {0} an;few=acum {0} ani;acum {0} de ani
+passed day: one=acum {0} zi;few=acum {0} zile;acum {0} de zile
+passed hour: one=acum {0} oră;few=acum {0} ore;acum {0} de ore
+passed minute: one=acum {0} minut;few=acum {0} minute;acum {0} de minute
+passed second: one=acum {0} secundă;few=acum {0} secunde;acum {0} de secunde
+number 0: zero
+number 1: unu, una, un
+number 2: doi, două
+number 3: trei
+number 4: patru
+number 5: cinci
+number 6: șase
+number 7: șapte
+number 8: opt
+number 9: nouă
+number 10: zece
+number 11: unsprezece
+number 12: doisprezece, douăsprezece
+number 13: treisprezece
+number 14: paisprezece
+number 15: cincisprezece
+number 16: șaisprezece
+number 17: șaptesprezece
+number 18: optsprezece
+number 19: nouăsprezece
+number 20: douăzeci
+number 21: douăzeci și unu
+number 22: douăzeci și doi
+number 23: douăzeci și trei
+number 24: douăzeci și patru
+number 25: douăzeci și cinci
+number 26: douăzeci și șase
+number 27: douăzeci și șapte
+number 28: douăzeci și opt
+number 29: douăzeci și nouă
+number 30: treizeci
+number 31: treizeci și unu
+number 32: treizeci și doi
+number 33: treizeci și trei
+number 34: treizeci și patru
+number 35: treizeci și cinci
+number 36: treizeci și șase
+number 37: treizeci și șapte
+number 38: treizeci și opt
+number 39: treizeci și nouă
+number 40: patruzeci
+number 41: patruzeci și unu
+number 42: patruzeci și doi
+number 43: patruzeci și trei
+number 44: patruzeci și patru
+number 45: patruzeci și cinci
+number 46: patruzeci și șase
+number 47: patruzeci și șapte
+number 48: patruzeci și opt
+number 49: patruzeci și nouă
+number 50: cincizeci
+number 51: cincizeci și unu
+number 52: cincizeci și doi
+number 53: cincizeci și trei
+number 54: cincizeci și patru
+number 55: cincizeci și cinci
+number 56: cincizeci și șase
+number 57: cincizeci și șapte
+number 58: cincizeci și opt
+number 59: cincizeci și nouă
+number 60: șasezeci
+number 61: șasezeci și unu
+number 62: șasezeci și doi
+number 63: șasezeci și trei
+number 64: șasezeci și patru
+number 65: șasezeci și cinci
+number 66: șasezeci și șase
+number 67: șasezeci și șapte
+number 68: șasezeci și opt
+number 69: șasezeci și nouă
+number 70: șaptezeci
+number 71: șaptezeci și unu
+number 72: șaptezeci și doi
+number 73: șaptezeci și trei
+number 74: șaptezeci și patru
+number 75: șaptezeci și cinci
+number 76: șaptezeci și șase
+number 77: șaptezeci și șapte
+number 78: șaptezeci și opt
+number 79: șaptezeci și nouă
+number 80: optzeci
+number 81: optzeci și unu
+number 82: optzeci și doi
+number 83: optzeci și trei
+number 84: optzeci și patru
+number 85: optzeci și cinci
+number 86: optzeci și șase
+number 87: optzeci și șapte
+number 88: optzeci și opt
+number 89: optzeci și nouă
+number 90: nouăzeci
+number 91: nouăzeci și unu
+number 92: nouăzeci și doi
+number 93: nouăzeci și trei
+number 94: nouăzeci și patru
+number 95: nouăzeci și cinci
+number 96: nouăzeci și șase
+number 97: nouăzeci și șapte
+number 98: nouăzeci și opt
+number 99: nouăzeci și nouă
+number 100: o sută, una sută
+number 200: două sute
+number 300: trei sute
+number 400: patru sute
+number 500: cinci sute
+number 600: șase sute
+number 700: șapte sute
+number 800: opt sute
+number 900: nouă sute

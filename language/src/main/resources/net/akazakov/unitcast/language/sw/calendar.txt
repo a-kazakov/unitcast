@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: TZ . , day 24
+latin: yes
+plural one: i = 1 and v = 0
+month 1: Januari, Jan
+month 2: Februari, Feb
+month 3: Machi, Mac
+month 4: Aprili, Apr
+month 5: Mei
+month 6: Juni, Jun
+month 7: Julai, Jul
+month 8: Agosti, Ago
+month 9: Septemba, Sep
+month 10: Oktoba, Okt
+month 11: Novemba, Nov
+month 12: Desemba, Des
+weekday 1: Jumatatu
+last-weekday 1: Jumatatu iliyopita
+this-weekday 1: Jumatatu hii
+next-weekday 1: Jumatatu ijayo
+weekday 2: Jumanne
+last-weekday 2: Jumanne iliyopita
+this-weekday 2: Jumanne hii
+next-weekday 2: Jumanne ijayo
+weekday 3: Jumatano
+last-weekday 3: Jumatano iliyopita
+this-weekday 3: Jumatano hii
+next-weekday 3: Jumatano ijayo
+weekday 4: Alhamisi
+last-weekday 4: Alhamisi iliyopita
+this-weekday 4: Alhamisi hii
+next-weekday 4: Alhamisi ijayo
+weekday 5: Ijumaa
+last-weekday 5: Ijumaa iliyopita
+this-weekday 5: Ijumaa hii
+next-weekday 5: Ijumaa ijayo
+weekday 6: Jumamosi
+last-weekday 6: Jumamosi iliyopita
+this-weekday 6: Jumamosi hii
+next-weekday 6: Jumamosi ijayo
+weekday 7: Jumapili
+last-weekday 7: Jumapili iliyopita
+this-weekday 7: Jumapili hii
+next-weekday 7: Jumapili ijayo
+from-today 0: leo
+from-today 1: kesho
+from-today 2: kesho kutwa
+from-today -1: jana
+from-today -2: juzi
+before-noon: AM
+after-noon: PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: one=baada ya mwaka {0};baada ya miaka {0}
+ahead day: baada ya siku {0}
+ahead hour: baada ya saa {0}
+ahead minute: baada ya dakika {0}
+ahead second: baada ya sekunde {0}
+passed year: one=mwaka {0} uliopita;miaka {0} iliyopita
+passed day: one=siku {0} iliyopita;siku {0} zilizopita
+passed hour: one=saa {0} iliyopita;saa {0} zilizopita
+passed minute: one=dakika {0} iliyopita;dakika {0} zilizopita
+passed second: one=Sekunde {0} iliyopita;Sekunde {0} zilizopita
+number 0: sifuri
+number 1: moja
+number 2: mbili
+number 3: tatu
+number 4: nne
+number 5: tano
+number 6: sita
+number 7: saba
+number 8: nane
+number 9: tisa
+number 10: kumi
+number 11: kumi na moja
+number 12: kumi na mbili
+number 13: kumi na tatu
+number 14: kumi na nne
+number 15: kumi na tano
+number 16: kumi na sita
+number 17: kumi na saba
+number 18: kumi na nane
+number 19: kumi na tisa
+number 20: ishirini
+number 21: ishirini na moja
+number 22: ishirini na mbili
+number 23: ishirini na tatu
+number 24: ishirini na nne
+number 25: ishirini na tano
+number 26: ishirini na sita
+number 27: ishirini na saba
+number 28: ishirini na nane
+number 29: ishirini na tisa
+number 30: thelathini
+number 31: thelathini na moja
+number 32: thelathini na mbili
+number 33: thelathini na tatu
+number 34: thelathini na nne
+number 35: thelathini na tano
+number 36: thelathini na sita
+number 37: thelathini na saba
+number 38: thelathini na nane
+number 39: thelathini na tisa
+number 40: arobaini
+number 41: arobaini na moja
+number 42: arobaini na mbili
+number 43: arobaini na tatu
+number 44: arobaini na nne
+number 45: arobaini na tano
+number 46: arobaini na sita
+number 47: arobaini na saba
+number 48: arobaini na nane
+number 49: arobaini na tisa
+number 50: hamsini
+number 51: hamsini na moja
+number 52: hamsini na mbili
+number 53: hamsini na tatu
+number 54: hamsini na nne
+number 55: hamsini na tano
+number 56: hamsini na sita
+number 57: hamsini na saba
+number 58: hamsini na nane
+number 59: hamsini na tisa
+number 60: sitini
+number 61: sitini na moja
+number 62: sitini na mbili
+number 63: sitini na tatu
+number 64: sitini na nne
+number 65: sitini na tano
+number 66: sitini na sita
+number 67: sitini na saba
+number 68: sitini na nane
+number 69: sitini na tisa
+number 70: sabini
+number 71: sabini na moja
+number 72: sabini na mbili
+number 73: sabini na tatu
+number 74: sabini na nne
+number 75: sabini na tano
+number 76: sabini na sita
+number 77: sabini na saba
+number 78: sabini na nane
+number 79: sabini na tisa
+number 80: themanini
+number 81: themanini na moja
+number 82: themanini na mbili
+number 83: themanini na tatu
+number 84: themanini na nne
+number 85: themanini na tano
+number 86: themanini na sita
+number 87: themanini na saba
+number 88: themanini na nane
+number 89: themanini na tisa
+number 90: tisini
+number 91: tisini na moja
+number 92: tisini na mbili
+number 93: tisini na tatu
+number 94: tisini na nne
+number 95: tisini na tano
+number 96: tisini na sita
+number 97: tisini na saba
+number 98: tisini na nane
+number 99: tisini na tisa
+number 100: mia moja
+number 200: mia mbili
+number 300: mia tatu
+number 400: mia nne
+number 500: mia tano
+number 600: mia sita
+number 700: mia saba
+number 800: mia nane
+number 900: mia tisa

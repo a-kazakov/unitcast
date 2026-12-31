@@ -41,6 +41,11 @@
 غدا الساعة 3 | December 31, 2026, 3:00 am Luxembourg
 الساعة 3 مساء في سياتل كم الساعة في لندن | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
 2 مليون ونصف دولار | 2,500,000 USD
+كم غرام في الرطل | 1 pound → grams
+كم سم في البوصة | 1 inch → centimeters
+من 9 صباحا إلى 5 مساء | 5:00 pm − 9:00 am
+كم غرام في الكيلو | 1 kilogram → grams
+كم يساوي كيلومتر بالمتر | 1 kilometer → meters
 100 جنية مصري بالدولار | 100 EGP → USD
 3 دونمات إلى متر مربع | 3 dunams → meters^2
 10 ر.س | 10 SAR

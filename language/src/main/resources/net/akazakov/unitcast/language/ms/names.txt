@@ -1,0 +1,104 @@
+# Malay names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+MYR-cent|sen||
+square-decameter|are||
+>meter^3|kubik,m padu
+>centimeter^3|cm padu,cc
+>decimeter^3|dm padu,desimeter padu
+>meter^2|m persegi
+&week:mgu,day:hr,hour:j,minute:min,second:s
+tonne|tan|t|tan metrik,tan metric
+short-ton|tan Amerika|tn AS|tn AS,tan AS
+long-ton|tan British||tan Inggeris
+*metric-horsepower|kuasa kuda
+metric-horsepower|kuasa kuda metrik|PS|!PS,kk
+picogram|pikogram|pikogram|
+horsepower|kuasa kuda British|hp|hp,kuasa kuda
+celsius|darjah Celsius||darjah Celcius,Celsius,Celcius,Selsius,darjah C,darjah selsius,darjah
+fahrenheit|darjah Fahrenheit||Fahrenheit,Farenheit,darjah Farenheit,darjah F,darjah
+degree|darjah sudut|°|darjah
+arcminute|minit arka|min arka|min arka,&minit
+arcsecond|saat arka|saat arka|&saat
+hectopascal|hektopaskal|hPa|hPa,hektopascal
+pascal|paskal|Pa|pascal
+watt-hour|watt jam|Wh|+watt jam,+watt-jam
+kilowatt-hour|kilowatt jam|kWh|kWh,kWj,unit elektrik
+ampere-hour|ampere jam|Ah|+ampere jam,+ampere-jam
+light-speed|kelajuan cahaya|c|laju cahaya
+standard-gravity|graviti piawai|G|G,daya g
+person|orang||
+user|pengguna||user
+piece|keping||biji,buah,ketul,batang,helai,pcs,pc,unit
+item|item||barang
+token|token||
+decibel|desibel|dB|
+US-cent|sen AS|¢|
+EUR-cent|sen euro||
+penny|peni||penny,pence
+kopeck|kopek||
+turn|pusingan||
+revolution|putaran|rev|rev,revolusi
+beat|denyutan||denyut,degupan
+millennium|alaf||milenium
+fortnight|dua minggu||
+angstrom|angstrom|Å|
+league|league||
+cubit|hasta||
+hand|hand||
+cup|cawan||cwn
+tablespoon|sudu besar||sudu makan,camca besar,sb,sudu
+teaspoon|sudu teh||sudu kecil,camca teh,camca,st
+stone|stone||
+imperial-gallon|gelen British|gal British|
+imperial-pint|pain British|pt British|
+kilogram-force|kilogram daya|kgf|
+poundal|poundal|pdl|
+dyne|dyne|dyn|
+gradian|gradian|gon|
+carat|karat|ct|
+torr|torr|Torr|
+curie|curie|Ci|
+roentgen|roentgen|R|
+diopter|diopter|dpt|
+ton-of-tnt|tan TNT|t TNT|
+ton-of-oil|tan setara minyak|toe|
++gram|gr,gm
++kilogram|kilo
++meter|mtr,metre
++kilometer|kilometre
++centimeter|sentimetre,senti
++foot|ft
++inch|inchi,inc
++pound|lbs,paun berat
++hectare|hektare
++cup|mug
++acre|ekar
++liter|litre,ltr
++hour|jm
++minute|min,mnt
++second|s
++day|hr
++week|mggu
++month|bln
++year|thn,th
+>0.25 liter|gelas
+>kilometer/hour|kmj,km/j,kmsj,kilometer per jam,kilometer setiap jam
+>10 year|dasawarsa
+>0.60478982 kilogram|kati
+>0.03779936375 kilogram|tahil
+=USD||dolar,dollar,dolar AS,dolar US,dolar Amerika,USD
+=EUR||euro
+=JPY||yen
+=GBP||paun,pound,pound sterling,paun sterling
+=CNY||yuan
+=AUD||dolar Aussie
+=SGD||dolar Singapura,dolar Sing,dolar Spore
+=INR||rupee,rupi
+=KRW||won
+=IDR|Rp,Rp.|rupiah
+=THB||baht
+=MYR|RM|ringgit
+=SAR||riyal,rial
+=BND|B$|dolar Brunei
+=BTC||bitcoin
++liter-per-100-km|liter per 100 km,l per 100 km

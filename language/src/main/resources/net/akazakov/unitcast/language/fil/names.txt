@@ -1,0 +1,154 @@
+# Filipino names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+PHP-cent|one=sentimo;sentimo||sentimos,centavo,centavos,na sentimo
+*degree|degree,degrees,digri
+*tonne|tonelada,toneladang,na tonelada,ton,tons
+*pound|pound,pounds,libra
+*ounce|ounce,ounces,oz,onsa
+*USD|dolyar,dolyares,dolar,dollar,dollars,na dolyar
+*PHP|piso,pisong,peso,pesos,na piso
+*INR|rupee,rupees
+*CHF|franc,francs
+*AED|dirham,dirhams
+*KWD|dinar,dinars
+*SAR|riyal,riyals,rial
+*SEK|krona,kronor
+*RUB|ruble,rubles
+*piece|pc
+*celsius|c
+*KES|shilling,shillings
+&week:linggo,day:araw,hour:oras,minute:min,second:seg
+tonne|one=metrikong tonelada;alone=metrikong tonelada;na metrikong tonelada|t|metriko tonelada,na metriko tonelada,metric ton,metric tons
+short-ton|one=short ton;short tons|tn|tn,tonelada
+long-ton|one=long ton;long tons||
+troy-ounce|troy ounce|oz t|oz t,oz troy,troy ounces,troy na onsa,na troy na onsa
+carat|one=karat;alone=karat;na karat|ct|ct
+hectare|one=ektarya;alone=ektarya;na ektarya|ha|ha,hektarya,hectare,hectares
+fortnight|one=fortnight;fortnights||
+decade|one=dekada;alone=dekada;na dekada||
+century|one=siglo;alone=siglo;na siglo||
+millennium|one=milenyo;alone=milenyo;na milenyo||
+light-speed|bilis ng liwanag|c|!c
+light-year|one=light-year;alone=light-years;na light-year|ly|ly,light year,light years
+cup|one=tasa;alone=tasa;na tasa||
+kelvin|kelvin|K|K
+rankine|degree Rankine|°R|°R
+pound-force|pound-force|lbf|lbf
+poundal|poundal|pdl|
+dyne|dyne|dyn|dyn
+solar-mass|one=solar mass;solar masses||
+therm|one=therm;therms||
+celsius|one=degree Celsius;degrees Celsius|°C|degree celsius,degrees celsius,celsius,centigrade,digri celsius,digring celsius,grado celsius,deg c,degree,degrees,digri
+fahrenheit|one=degree Fahrenheit;degrees Fahrenheit|°F|degree fahrenheit,degrees fahrenheit,fahrenheit,farenheit,digri fahrenheit,digring fahrenheit,grado fahrenheit,deg f,degree,degrees,digri
+degree|one=degree;degrees|°|deg,degs,digri,na degree,grado
+watt-hour|one=watt-hour;watt-hours|Wh|~Wh
+ampere-hour|one=ampere-hour;ampere-hours|Ah|~Ah,+amp hour,+amp hours
+metric-horsepower|metric horsepower|PS|!PS
+person|one=tao;alone=tao;na tao||katao,person,persons,people,pax
+user|one=user;users||
+piece|one=piraso;alone=piraso;na piraso|pc|pc,pcs,pirasong,piece,pieces,pc.,pcs.
+item|one=item;alone=item;na item||items,aytem
+token|one=token;tokens||
+decibel|one=decibel;decibels|dB|!dB,db
+US-cent|one=sentimo ng US;alone=sentimo ng US;na sentimo ng US|¢|cent,cents,US cent,US cents
+EUR-cent|one=sentimo ng euro;alone=sentimo ng euro;na sentimo ng euro||cent,cents,euro cent,euro cents
+penny|one=penny;pence||pennies
+kopeck|one=kopeck;kopecks||
+turn|one=ikot;alone=ikot;na ikot||
+beat|one=tibok;alone=tibok;na tibok||beat,beats
+angstrom|one=angstrom;angstroms|Å|!Å
+league|one=liga;alone=liga;na liga||league,leagues
+cubit|one=siko;alone=siko;na siko||cubit,cubits
+hand|one=hand;hands||
+torr|torr|Torr|
+gradian|one=gradian;gradians|gon|gon
+arcminute|one=arcminute;arcminutes|arcmin|arcmin,arcmins,&minuto
+arcsecond|one=arcsecond;arcseconds|arcsec|arcsec,arcsecs,&segundo
+curie|one=curie;curies|Ci|~Ci
+roentgen|one=roentgen;roentgens|R|
+erg|one=erg;ergs|erg|
+diopter|one=diopter;diopters|dpt|
+ton-of-tnt|one=tonelada ng TNT;alone=tonelada ng TNT;na tonelada ng TNT|t TNT|
+ton-of-oil|tonelada ng katumbas na langis|toe|toe
++meter|metrong,meter,meters,mtr,mtrs
++kilometer|kilometer,kilometers,kilometrong,kms,kilometro
++centimeter|sentimetrong,sentimetros,centimeter,centimeters,sentimeter,sentimiter,na sentimetro
++millimeter|millimeter,millimeters,milimeter
++foot|foot,feet,piye,ft.
++inch|inch,inches,pulgadang,in.
++mile|mile,miles,milyang
++yard|yard,yards,yardang,yd
++fathom|dipa,dipang
++gram|gram,grams,gramong,gr,gm
++kilogram|kilong,na kilo,kilos,kilogram,kilograms,kilogramo,kls
++milligram|miligramo,na milligram
++pound|pound,pounds,librang,na libra,lbs,lb
++ounce|onsang,ounce,ounces
++liter|litrong,liter,liters,litre,litres,ltr
++milliliter|milliliter,milliliters,mililitrong,mililiter,na mililitro
++gallon|gallon,gallons,galong
++cup|cup,cups,tasang
++tablespoon|tbsp,tablespoon,tablespoons,kutsarang,na kutsara,tbsps
++teaspoon|tsp,teaspoon,teaspoons,kutsaritang,na kutsarita
++hour|hour,hours,hr,hrs,h,oras na
++minute|minute,minutes,mins,minutong,min,minutos,minuto
++second|second,seconds,sec,secs,segundong,segundos,segundo
++day|day,days,araw na
++week|week,weeks,wk,wks,linggong
++month|month,months,buwang,na buwan
++year|year,years,yr,yrs,taong
++hectare|has
++acre|na acre
++horsepower|hp,na horsepower
++calorie|kalorya,na kalorya
++kilocalorie|kilokalorya,kcal
++byte|bytes
++oil-barrel|barrel,barrels,na bariles
++megabyte|megs
++gigabyte|gig,gigs
+>50 kilogram|kaban,kabang,na kaban,sako,sakong
+>100 gram|guhit
+>10000 JPY|lapad
+>foot^2|sqft,sq.ft.,talampakang parisukat,talampakang kuwadrado
+>meter^2|sqm,sq.m.,metrong parisukat,sqms
+>kilometer^2|sqkm
+>meter^3|cum,cubic,kubiko
+>centimeter^3|cc
+>kilometer/hour|kph,kmph,kilometro bawat oras,na kilometro bawat oras
+>meter/second|metro bawat segundo
+>mile/hour|milya bawat oras
+>revolution/minute|rpm
+>beat/minute|bpm
+>megabit/second|!=Mbps,mbps
+>gigabit/second|!=Gbps,gbps
+>kilobit/second|=kbps
+=USD||dolyar,na dolyar,dollar,dollars,dolar,US dollar,US dollars,bucks,dolyar ng Amerika
+=EUR||euro,euros,yuro,na euro
+=JPY||yen,na yen,Japanese yen
+=GBP||British pound,British pounds,pound sterling,pounds sterling,pound,pounds
+=CNY||yuan,yuans,renminbi,Chinese yuan
+=CHF||Swiss franc,Swiss francs,franc,francs
+=AUD||Australian dollar,Australian dollars,Aussie dollar
+=CAD||Canadian dollar,Canadian dollars
+=HKD||Hong Kong dollar,Hong Kong dollars,HK dollar,HK dollars
+=SGD||Singapore dollar,Singapore dollars,Sing dollar
+=INR||rupee,rupees,rupi,Indian rupee
+=KRW||won,Korean won
+=NZD||New Zealand dollar,New Zealand dollars
+=TWD||Taiwan dollar,Taiwan dollars,NT dollar
+=IDR||rupiah,rupiahs
+=TRY||lira
+=THB||baht,Thai baht
+=PHP|₱,<Php,<P|piso,pisong,na piso,peso,pesos,piso ng Pilipinas,Philippine peso,Philippine pesos
+=MYR||ringgit,ringgits
+=AED||dirham,dirhams
+=SAR||riyal,riyals,Saudi riyal
+=RUB||ruble,rubles
+=BHD||Bahraini dinar,dinar
+=VND||dong
+=OMR||Omani rial,rial
+=KWD||dinar,dinars,Kuwaiti dinar
+=QAR||Qatar riyal,Qatari riyal,riyal
+=BTC||bitcoin,bitcoins
++celsius|grado,digri
++fahrenheit|grado,digri

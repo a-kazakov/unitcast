@@ -91,6 +91,8 @@ class NumberWordRuleTest {
             "a milion and a duono blips" to "(1,000,000 + 1,000,000 ÷ 2) blips",
             "2 milion kajduono blips" to "2,500,000 blips",
             "2 kajduono milion blips" to "2,500,000 blips",
+            "tri duonajo blips" to "3.5 blips",
+            "duonajo blip" to "(1 ÷ 2) blips",
             "2 milion 5 blips" to "2,500,000 blips",
             "2 milion 25" to "2,250,000",
             "2 milion 05" to "2,050,000",

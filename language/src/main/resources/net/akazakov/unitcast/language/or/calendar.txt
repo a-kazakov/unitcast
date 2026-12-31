@@ -1,0 +1,170 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IN . , month 12 pairs
+latin: yes
+plural one: n = 1
+month 1: ଜାନୁଆରୀ
+month 2: ଫେବୃଆରୀ
+month 3: ମାର୍ଚ୍ଚ
+month 4: ଅପ୍ରେଲ
+month 5: ମଇ
+month 6: ଜୁନ
+month 7: ଜୁଲାଇ
+month 8: ଅଗଷ୍ଟ
+month 9: ସେପ୍ଟେମ୍ବର
+month 10: ଅକ୍ଟୋବର
+month 11: ନଭେମ୍ବର
+month 12: ଡିସେମ୍ବର
+weekday 1: ସୋମବାର, ସୋମ
+last-weekday 1: ଗତ ସୋମବାର
+this-weekday 1: ଏହି ସୋମବାର
+next-weekday 1: ଆସନ୍ତା ସୋମବାର
+weekday 2: ମଙ୍ଗଳବାର, ମଙ୍ଗଳ
+last-weekday 2: ଗତ ମଙ୍ଗଳବାର
+this-weekday 2: ଏହି ମଙ୍ଗଳବାର
+next-weekday 2: ଆଗାମୀ ମଙ୍ଗଳବାର
+weekday 3: ବୁଧବାର, ବୁଧ
+last-weekday 3: ଗତ ବୁଧବାର
+this-weekday 3: ଏହି ବୁଧବାର
+next-weekday 3: ଆସନ୍ତା ବୁଧବାର
+weekday 4: ଗୁରୁବାର, ଗୁରୁ
+last-weekday 4: ଗତ ଗୁରୁବାର
+this-weekday 4: ଏହି ଗୁରୁବାର
+next-weekday 4: ଆଗାମୀ ଗୁରୁବାର
+weekday 5: ଶୁକ୍ରବାର, ଶୁକ୍ର
+last-weekday 5: ଗତ ଶୁକ୍ରବାର
+this-weekday 5: ଏହି ଶୁକ୍ରବାର
+next-weekday 5: ଆଗାମୀ ଶୁକ୍ରବାର
+weekday 6: ଶନିବାର, ଶନି
+last-weekday 6: ଗତ ଶନିବାର
+this-weekday 6: ଏହି ଶନିବାର
+next-weekday 6: ଆଗାମୀ ଶନିବାର
+weekday 7: ରବିବାର, ରବି
+last-weekday 7: ଗତ ରବିବାର
+this-weekday 7: ଏହି ରବିବାର
+next-weekday 7: ଆଗାମୀ ରବିବାର
+from-today 0: ଆଜି
+from-today 1: ଆସନ୍ତାକାଲି
+from-today -1: ଗତକାଲି
+before-noon: AM
+after-noon: PM
+date: {month} {day}, {year}
+time: {time} {half}
+ahead year: {0} ବର୍ଷରେ
+ahead day: {0} ଦିନରେ
+ahead hour: {0} ଘଣ୍ଟାରେ
+ahead minute: {0} ମିନିଟ୍‌‌ରେ
+ahead second: {0} ସେକେଣ୍ଡରେ
+passed year: {0} ବର୍ଷ ପୂର୍ବେ
+passed day: {0} ଦିନ ପୂର୍ବେ
+passed hour: {0} ଘଣ୍ଟା ପୂର୍ବେ
+passed minute: {0} ମିନିଟ୍ ପୂର୍ବେ
+passed second: {0} ସେକେଣ୍ଡ ପୂର୍ବେ
+number 0: ଶୂନ୍ୟ
+number 1: ଏକ
+number 2: ଦୁଇ
+number 3: ତିନି
+number 4: ଚାରି
+number 5: ପାଞ୍ଚ
+number 6: ଛଅ
+number 7: ସାତ
+number 8: ଆଠ
+number 9: ନଅ
+number 10: ଦଶ
+number 11: ଏଗାର
+number 12: ବାର
+number 13: ତେର
+number 14: ଚଉଦ
+number 15: ପନ୍ଦର
+number 16: ଷୋଳ
+number 17: ସତର
+number 18: ଅଠର
+number 19: ଊଣେଇଶ
+number 20: କୋଡ଼ିଏ
+number 21: ଏକୋଇଶ
+number 22: ବାଇଶ
+number 23: ତେଇଶ
+number 24: ଚଉବିଶ
+number 25: ପଚିଶ
+number 26: ଛବିଶ
+number 27: ସତାଇଶ
+number 28: ଅଠାଇଶ
+number 29: ଊଣାତିରିଶ
+number 30: ତିରିଶ
+number 31: ଏକତିରିଶ
+number 32: ବତିଶ
+number 33: ତେତିଶ
+number 34: ଚଉତିରିଶ
+number 35: ପଞ୍ଚତିରିଶ
+number 36: ଛତିଶ
+number 37: ସତତିରିଶ
+number 38: ଅଠତିରିଶ
+number 39: ଊଣଚାଳିଶ
+number 40: ଚାଳିଶ
+number 41: ଏକଚାଳିଶ
+number 42: ବୟାଳିଶ
+number 43: ତେତାଳିଶ
+number 44: ଚଉରାଳିଶ
+number 45: ପଞ୍ଚଚାଳିଶ
+number 46: ଛେଚାଳିଶ
+number 47: ସତଚାଳିଶ
+number 48: ଅଠଚାଳିଶ
+number 49: ଊଣପଚାଶ
+number 50: ପଚାଶ
+number 51: ଏକାବନ
+number 52: ବାବନ
+number 53: ତେପନ
+number 54: ଚଉବନ
+number 55: ପଞ୍ଚାବନ
+number 56: ଛପନ
+number 57: ସତାବନ
+number 58: ଅଠାବନ
+number 59: ଊଣଷାଠିଏ
+number 60: ଷାଠିଏ
+number 61: ଏକଷଠି
+number 62: ବାଷଠି
+number 63: ତେଷଠି
+number 64: ଚଉଷଠି
+number 65: ପଞ୍ଚଷଠି
+number 66: ଛଅଷଠି
+number 67: ସତଷଠି
+number 68: ଅଠଷଠି
+number 69: ଊଣସତୁରୀ
+number 70: ସତୁରୀ
+number 71: ଏକସତୁରୀ
+number 72: ବାସତୁରୀ
+number 73: ତେସତୁରୀ
+number 74: ଚଉସତୁରୀ
+number 75: ପଞ୍ଚସତୁରୀ
+number 76: ଛଅସତୁରୀ
+number 77: ସତସତୁରୀ
+number 78: ଅଠସତୁରୀ
+number 79: ଊଣାଶୀ
+number 80: ଅଶୀ
+number 81: ଏକାଶୀ
+number 82: ବୟାଶୀ
+number 83: ତେରାଶୀ
+number 84: ଚଉରାଶୀ
+number 85: ପଞ୍ଚାଶୀ
+number 86: ଛିଆଶୀ
+number 87: ସତାଶୀ
+number 88: ଅଠାଶୀ
+number 89: ଊଣାନବେ
+number 90: ନବେ
+number 91: ଏକାନବେ
+number 92: ବୟାନବେ
+number 93: ତେରାନବେ
+number 94: ଚଉରାନବେ
+number 95: ପଞ୍ଚାନବେ
+number 96: ଛିଆନବେ
+number 97: ସତାନବେ
+number 98: ଅଠାନବେ
+number 99: ନିଆଁନବେ
+number 100: ଶହେ
+number 200: ଦୁଇ ଶହ
+number 300: ତିନି ଶହ
+number 400: ଚାରି ଶହ
+number 500: ପାଞ୍ଚ ଶହ
+number 600: ଛଅ ଶହ
+number 700: ସାତ ଶହ
+number 800: ଆଠ ଶହ
+number 900: ନଅ ଶହ

@@ -1,0 +1,333 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|exa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekto|
+^deca|deka|
+^deci|deci|
+^centi|centi|
+^milli|mili|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|yokto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|exbi|
+meter|one=metr;few=metry;many=metru;alone=metry;metrů||+metrem,+metrům,+metrech
+mile|one=míle;few=míle;many=míle;alone=míle;mil||
+yard|one=yard;few=yardy;many=yardu;alone=yardy;yardů||
+foot|one=stopa;few=stopy;many=stopy;alone=stopy;stop||
+inch|one=palec;few=palce;many=palce;alone=palce;palců||
+furlong|one=furlong;few=furlongy;many=furlongu;alone=furlongy;furlongů|fur|fur
+fathom|one=sáh;few=sáhy;many=sáhu;alone=sáhy;sáhů|fth|fth,fm
+nautical-mile|one=námořní míle;few=námořní míle;many=námořní míle;alone=námořní míle;námořních mil||
+light-year|one=světelný rok;few=světelné roky;many=světelného roku;alone=světelné roky;světelných let||
+astronomical-unit|one=astronomická jednotka;few=astronomické jednotky;many=astronomické jednotky;alone=astronomické jednotky;astronomických jednotek|au|au
+parsec|one=parsek;few=parseky;many=parseku;alone=parseky;parseků||
+chain|chain|chain|
+rod|rod|rod|
+gram|one=gram;few=gramy;many=gramu;alone=gramy;gramů||+gramem,+gramům,+gramech
+ounce|one=unce;few=unce;many=unce;alone=unce;uncí||
+pound|one=libra;few=libry;many=libry;alone=libry;liber||
+stone|one=kámen;few=kameny;many=kamene;alone=kameny;kamenů|st|st
+tonne|one=tuna;few=tuny;many=tuny;alone=tuny;tun||tunu,tuně,tunou,tunám,tunami,tunách
+short-ton|one=americká tuna;few=americké tuny;many=americké tuny;alone=americké tuny;amerických tun|sht|sht
+troy-ounce|one=trojská unce;few=trojské unce;many=trojské unce;alone=trojské unce;trojských uncí|oz t|oz t
+carat|one=karát;few=karáty;many=karátu;alone=karáty;karátů|CD|karátem,karátům,karátech,CD
+grain|one=grain;few=grainy;many=grainu;alone=grainy;grainů|gr|gr
+slug|slug|slug|
+solar-mass|one=hmotnost Slunce;few=hmotnosti Slunce;many=hmotnosti Slunce;alone=hmotnosti Slunce;hmotností Slunce||
+liter|one=litr;few=litry;many=litru;alone=litry;litrů|l|+litrem,+litrům,+litrech,l
+cup|one=šálek;few=šálky;many=šálku;alone=šálky;šálků|c|c
+gallon|one=galon;few=galony;many=galonu;alone=galony;galonů||
+imperial-gallon|one=britský galon;few=britské galony;many=britského galonu;alone=britské galony;britských galonů|gal Imp.|gal Imp.
+fluid-ounce|one=dutá unce;few=duté unce;many=duté unce;alone=duté unce;dutých uncí||
+pint|one=pinta;few=pinty;many=pinty;alone=pinty;pint||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|one=kvart;few=kvarty;many=kvartu;alone=kvarty;kvartů||
+tablespoon|one=lžíce;few=lžíce;many=lžíce;alone=lžíce;lžic||
+teaspoon|one=lžička;few=lžičky;many=lžičky;alone=lžičky;lžiček||
+bushel|one=bušl;few=bušly;many=bušlu;alone=bušly;bušlů||
+oil-barrel|one=barel;few=barely;many=barelu;alone=barely;barelů||
+acre-foot|one=akro-stopa;few=akro-stopy;many=akro-stopy;alone=akro-stopy;akro-stop|ac ft|ac ft
+acre|one=akr;few=akry;many=akru;alone=akry;akrů|ac|ac
+hectare|one=hektar;few=hektary;many=hektaru;alone=hektary;hektarů||hektarem,hektarům,hektarech
+dunam|one=dunam;few=dunamy;many=dunamu;alone=dunamy;dunamů|dun.|dun.
+second|one=sekunda;few=sekundy;many=sekundy;alone=sekundy;sekund||+sekundu,+sekundě,+sekundou,+sekundám,+sekundami,+sekundách
+minute|one=minuta;few=minuty;many=minuty;alone=minuty;minut||minutu,minutě,minutou,minutám,minutami,minutách
+hour|one=hodina;few=hodiny;many=hodiny;alone=hodiny;hodin||hodinu,hodině,hodinou,hodinám,hodinami,hodinách
+day|one=den;few=dny;many=dne;alone=dny;dnů|one=den;few=dny;many=dne;dnů|dni,dnem,dnu,dnům,dnech
+week|one=týden;few=týdny;many=týdne;alone=týdny;týdnů|týd.|týdnu,týdnem,týdnům,týdnech,týd.
+fortnight|alone=fortnight;fw|fw|
+month|one=měsíc;few=měsíce;many=měsíce;alone=měsíce;měsíců|měs.|měsíci,měsícem,měsícům,měsících,měs.
+year|one=rok;few=roky;many=roku;alone=roky;let|one=rok;few=roky;many=roku;let|rokem,roce,letům,lety,letech
+decade|desetiletí|desetil.|desetiletím,desetiletími,desetiletích,desetil.
+century|století|stol.|+stoletím,+stoletími,+stoletích,stol.
+celsius|one=stupeň Celsia;few=stupně Celsia;many=stupně Celsia;alone=stupně Celsia;stupňů Celsia||stupni Celsia,stupněm Celsia,stupňům Celsia,stupních Celsia
+fahrenheit|one=stupeň Fahrenheita;few=stupně Fahrenheita;many=stupně Fahrenheita;alone=stupně Fahrenheita;stupňů Fahrenheita||
+kelvin|one=kelvin;few=kelviny;many=kelvinu;alone=kelviny;kelvinů||+kelvinem,+kelvinům,+kelvinech
+rankine|°R||
+knot|one=uzel;few=uzly;many=uzlu;alone=uzly;uzlů|kn|kn
+light-speed|one=světlo;few=světla;many=světla;alone=světlo;světel|one=světlo;few=světla;many=světla;světel|světlu,světlem,světle,světlům,světly,světlech
+standard-gravity|one=gravitační síla;few=gravitační síly;many=gravitační síly;alone=gravitační síla;gravitačních sil|G|gravitační sílu,gravitační síle,gravitační silou,gravitačním silám,gravitačními silami,gravitačních silách,G
+newton|one=newton;few=newtony;many=newtonu;alone=newtony;newtonů||+newtonem,+newtonům,+newtonech
+pound-force|one=libra síly;few=libry síly;many=libry síly;alone=libry síly;liber síly||
+kilogram-force|one=kilogram síly;few=kilogramy síly;many=kilogramu síly;alone=kilogramy síly;kilogramů síly||
+poundal|pdl||
+dyne|dyn||
+newton-meter|one=newtonmetr;few=newtonmetry;many=newtonmetru;alone=newtonmetry;newtonmetrů|Nm|newtonmetrem,newtonmetrům,newtonmetrech,Nm
+pound-foot|one=librostopa;few=librostopy;many=librostopy;alone=librostopy;librostop|lbf⋅ft|lbf⋅ft
+joule|one=joule;few=jouly;many=joulu;alone=jouly;joulů||+joulem,+joulům,+joulech
+calorie|one=kalorie;few=kalorie;many=kalorie;alone=kalorie;kalorií||kalorii,kaloriím,kaloriemi,kaloriích
+kilocalorie|one=kilokalorie;few=kilokalorie;many=kilokalorie;alone=kilokalorie;kilokalorií||kilokalorii,kilokaloriím,kilokaloriemi,kilokaloriích
+electronvolt|one=elektronvolt;few=elektronvolty;many=elektronvoltu;alone=elektronvolty;elektronvoltů||
+btu|one=britská tepelná jednotka;few=britské tepelné jednotky;many=britské tepelné jednotky;alone=britské tepelné jednotky;britských tepelných jednotek||
+therm|one=therm;few=thermy;many=thermu;alone=thermy;thermů|therm|
+watt|one=watt;few=watty;many=wattu;alone=watty;wattů||+wattem,+wattům,+wattech
+horsepower|one=koňská síla;few=koňské síly;many=koňské síly;alone=koňská síla;koňských sil||
+pascal|one=pascal;few=pascaly;many=pascalu;alone=pascaly;pascalů||+pascalem,+pascalům,+pascalech
+bar|one=bar;few=bary;many=baru;alone=bary;barů||+barem,+barům,+barech
+atmosphere|one=atmosféra;few=atmosféry;many=atmosféry;alone=atmosféry;atmosfér||atmosféru,atmosféře,atmosférou,atmosférám,atmosférami,atmosférách
+millimeter-mercury|one=milimetr rtuťového sloupce;few=milimetry rtuťového sloupce;many=milimetru rtuťového sloupce;alone=milimetry rtuťového sloupce;milimetrů rtuťového sloupce|mm Hg|milimetrem rtuťového sloupce,milimetrům rtuťového sloupce,milimetrech rtuťového sloupce,mm Hg
+inch-mercury|one=palec rtuťového sloupce;few=palce rtuťového sloupce;many=palce rtuťového sloupce;alone=palce rtuťového sloupce;palců rtuťového sloupce||
+byte|one=bajt;few=bajty;many=bajtu;alone=bajty;bajtů||bajtem,bajtům,bajtech
+bit|one=bit;few=bity;many=bitu;alone=bity;bitů|b|bitem,bitům,bitech,b
+hertz|one=hertz;few=hertzy;many=hertzu;alone=hertzy;hertzů||+hertzem,+hertzům,+hertzech
+revolution|one=otáčka;few=otáčky;many=otáčky;alone=otáčky;otáček|ot.|otáčku,otáčce,otáčkou,otáčkám,otáčkami,otáčkách,ot.
+radian|one=radián;few=radiány;many=radiánu;alone=radiány;radiánů||+radiánem,+radiánům,+radiánech
+degree|one=stupeň;few=stupně;many=stupně;alone=stupně;stupňů||stupni,stupněm,stupňům,stupních
+arcsecond|one=vteřina;few=vteřiny;many=vteřiny;alone=vteřiny;vteřin|″|+vteřinu,+vteřině,+vteřinou,+vteřinám,+vteřinami,+vteřinách,″
+ampere|one=ampér;few=ampéry;many=ampéru;alone=ampéry;ampérů||+ampérem,+ampérům,+ampérech
+volt|one=volt;few=volty;many=voltu;alone=volty;voltů||+voltem,+voltům,+voltech
+ohm|one=ohm;few=ohmy;many=ohmu;alone=ohmy;ohmů||+ohmem,+ohmům,+ohmech
+farad|one=farad;few=farady;many=faradu;alone=farady;faradů||
+coulomb|one=coulomb;few=coulomby;many=coulombu;alone=coulomby;coulombů||
+sievert|one=sievert;few=sievert;many=sieverty;alone=sieverty;sievertu||sievertů
+gray|one=gray;few=graye;many=graye;alone=graye;grayů||
+becquerel|one=becquerel;few=becquerely;many=becquerelu;alone=becquerely;becquerelů||
+lumen|one=lumen;few=lumeny;many=lumenu;alone=lumeny;lumenů||+lumenem,+lumenům,+lumenech
+candela|one=kandela;few=kandely;many=kandely;alone=kandely;kandel||+kandelu,+kandele,+kandelou,+kandelám,+kandelami,+kandelách
+lux|one=lux;few=luxy;many=luxu;alone=luxy;luxů||+luxem,+luxům,+luxech
+liter-per-100-km|one=litr na sto kilometrů;few=litry na sto kilometrů;many=litru na sto kilometrů;alone=litry na sto kilometrů;litrů na sto kilometrů|l/100 km|litrem na sto kilometrů,litrům na sto kilometrů,litrech na sto kilometrů,l/100 km
+kilowatt-hour-per-100-km|one=kilowatthodina na sto kilometrů;few=kilowatthodiny na sto kilometrů;many=kilowatthodiny na sto kilometrů;alone=kilowatthodiny na sto kilometrů;kilowatthodin na sto kilometrů|kWh/100km|kilowatthodinu na sto kilometrů,kilowatthodině na sto kilometrů,kilowatthodinou na sto kilometrů,kilowatthodinám na sto kilometrů,kilowatthodinami na sto kilometrů,kilowatthodinách na sto kilometrů,kWh/100km
+item|one=položka;few=položky;many=položky;alone=položky;položek|one=položka;few=položky;many=položky;položek|položku,položce,položkou,položkám,položkami,položkách
+kilowatt-hour|one=kilowatthodina;few=kilowatthodiny;many=kilowatthodiny;alone=kilowatthodiny;kilowatthodin|kWh|kilowatthodinu,kilowatthodině,kilowatthodinou,kilowatthodinám,kilowatthodinami,kilowatthodinách,kWh
+>kilometer^2|kilometr čtvereční,kilometry čtvereční,kilometru čtverečního,kilometrů čtverečních,kilometru čtverečnímu,kilometrem čtverečním,kilometru čtverečním,kilometrům čtverečním,kilometry čtverečními,kilometrech čtverečních,km²
+>meter^2|metr čtvereční,metry čtvereční,metru čtverečního,metrů čtverečních,metru čtverečnímu,metrem čtverečním,metru čtverečním,metrům čtverečním,metry čtverečními,metrech čtverečních,m²
+>centimeter^2|centimetr čtvereční,centimetry čtvereční,centimetru čtverečního,centimetrů čtverečních,centimetru čtverečnímu,centimetrem čtverečním,centimetru čtverečním,centimetrům čtverečním,centimetry čtverečními,centimetrech čtverečních,cm²
+>mile^2|míle čtvereční,mil čtverečních,mi²
+>yard^2|yard čtvereční,yardy čtvereční,yardu čtverečního,yardů čtverečních,yd²
+>foot^2|stopa čtvereční,stopy čtvereční,stop čtverečních,ft²
+>inch^2|palec čtvereční,palce čtvereční,palce čtverečního,palců čtverečních,in²
+>kilometer^3|kilometr krychlový,kilometry krychlové,kilometru krychlového,kilometrů krychlových,kilometru krychlovému,kilometrem krychlovým,kilometru krychlovém,kilometrům krychlovým,kilometry krychlovými,kilometrech krychlových,km³
+>meter^3|metr krychlový,metry krychlové,metru krychlového,metrů krychlových,metru krychlovému,metrem krychlovým,metru krychlovém,metrům krychlovým,metry krychlovými,metrech krychlových,m³
+>centimeter^3|centimetr krychlový,centimetry krychlové,centimetru krychlového,centimetrů krychlových,centimetru krychlovému,centimetrem krychlovým,centimetru krychlovém,centimetrům krychlovým,centimetry krychlovými,centimetrech krychlových,cm³
+>mile^3|míle krychlová,míle krychlové,mil krychlových,mi³
+>yard^3|yard krychlový,yardy krychlové,yardu krychlového,yardů krychlových,yd³
+>foot^3|stopa krychlová,stopy krychlové,stop krychlových,ft³
+>inch^3|palec krychlový,palce krychlové,palce krychlového,palců krychlových,in³
+>kilometer/hour|kilometr za hodinu,kilometry za hodinu,kilometru za hodinu,kilometrů za hodinu,kilometrem za hodinu,kilometrům za hodinu,kilometrech za hodinu,km/h
+>meter/second|metr za sekundu,metry za sekundu,metru za sekundu,metrů za sekundu,metrem za sekundu,metrům za sekundu,metrech za sekundu,m/s
+>mile/hour|míle za hodinu,mil za hodinu,mi/h
+>meter/second^2|metr za sekundu na druhou,metry za sekundu na druhou,metru za sekundu na druhou,metrů za sekundu na druhou,metrem za sekundu na druhou,metrům za sekundu na druhou,metrech za sekundu na druhou,=m/s²
+>mile/gallon|míle na galon,mil na galon,=mpg
+>mile/imperial-gallon|míle na britský galon,mil na britský galon,=mpg Imp.
+>liter/kilometer|litr na kilometr,litry na kilometr,litru na kilometr,litrů na kilometr,litrem na kilometr,litrům na kilometr,litrech na kilometr,l/km
+>pound-force/inch^2|libra na čtvereční palec,libry na čtvereční palec,liber na čtvereční palec,=psi
+=USD||americký dolar,americké dolary,amerického dolaru,amerických dolarů,dolar,dolary,dolaru,dolarů
+=EUR||euro,eura,eur
+=JPY||japonský jen,japonské jeny,japonského jenu,japonských jenů,jen,jeny,jenu,jenů
+=GBP||britská libra,britské libry,britských liber,libra,libry,liber
+=CNY||čínský jüan,čínské jüany,čínského jüanu,čínských jüanů,jüan,jüany,jüanu,jüanů
+=CHF||švýcarský frank,švýcarské franky,švýcarského franku,švýcarských franků,frank,franky,franku,franků
+=AUD||australský dolar,australské dolary,australského dolaru,australských dolarů,dolar,dolary,dolaru,dolarů
+=CAD||kanadský dolar,kanadské dolary,kanadského dolaru,kanadských dolarů,dolar,dolary,dolaru,dolarů
+=HKD||hongkongský dolar,hongkongské dolary,hongkongského dolaru,hongkongských dolarů,dolar,dolary,dolaru,dolarů
+=SGD||singapurský dolar,singapurské dolary,singapurského dolaru,singapurských dolarů,dolar,dolary,dolaru,dolarů
+=INR||indická rupie,indické rupie,indických rupií,rupie,rupií
+=KRW||jihokorejský won,jihokorejské wony,jihokorejského wonu,jihokorejských wonů,won,wony,wonu,wonů
+=SEK||švédská koruna,švédské koruny,švédských korun,koruna,koruny,korun
+=NZD||novozélandský dolar,novozélandské dolary,novozélandského dolaru,novozélandských dolarů,dolar,dolary,dolaru,dolarů
+=MXN||mexické peso,mexická pesa,mexického pesa,mexických pes,peso,pesa,pes
+=NOK||norská koruna,norské koruny,norských korun,koruna,koruny,korun
+=TWD||tchajwanský dolar,tchajwanské dolary,tchajwanského dolaru,tchajwanských dolarů,dolar,dolary,dolaru,dolarů
+=BRL||brazilský real,brazilské realy,brazilského realu,brazilských realů,real,realy,realu,realů
+=ZAR||jihoafrický rand,jihoafrické randy,jihoafrického randu,jihoafrických randů,rand,randy,randu,randů
+=PLN||polský zlotý,polské zloté,polského zlotého,polských zlotých,zlotý,zloté,zlotého,zlotých
+=DKK||dánská koruna,dánské koruny,dánských korun,koruna,koruny,korun
+=IDR||indonéská rupie,indonéské rupie,indonéských rupií,rupie,rupií
+=TRY||turecká lira,turecké liry,tureckých lir,lira,liry,lir
+=THB||thajský baht,thajské bahty,thajského bahtu,thajských bahtů,baht,bahty,bahtu,bahtů
+=ILS||izraelský nový šekel,izraelské nové šekely,izraelského nového šekelu,izraelských nových šekelů,šekel,šekely,šekelu,šekelů
+=HUF||maďarský forint,maďarské forinty,maďarského forintu,maďarských forintů,forint,forinty,forintu,forintů
+=CZK||česká koruna,české koruny,českých korun,koruna,koruny,korun
+=CLP||chilské peso,chilská pesa,chilského pesa,chilských pes,peso,pesa,pes
+=PHP||filipínské peso,filipínská pesa,filipínského pesa,filipínských pes,peso,pesa,pes
+=COP||kolumbijské peso,kolumbijská pesa,kolumbijského pesa,kolumbijských pes,peso,pesa,pes
+=MYR||malajsijský ringgit,malajsijské ringgity,malajsijského ringgitu,malajsijských ringgitů,ringgit,ringgity,ringgitu,ringgitů
+=AED||SAE dirham,SAE dirhamy,SAE dirhamu,SAE dirhamů,dirham,dirhamy,dirhamu,dirhamů
+=SAR||saúdský rijál,saúdské rijály,saúdského rijálu,saúdských rijálů,rijál,rijály,rijálu,rijálů
+=RON||rumunský leu,rumunské lei,rumunského leu,rumunských lei,leu,lei
+=PEN||peruánský sol,peruánské soly,peruánského solu,peruánských solů,sol,soly,solu,solů
+=BGN||bulharský leva,bulharské leva,bulharského leva,bulharských leva,leva
+=RUB||ruský rubl,ruské rubly,ruského rublu,ruských rublů,rubl,rubly,rublu,rublů
+=ARS||argentinské peso,argentinská pesa,argentinského pesa,argentinských pes,peso,pesa,pes
+=BHD||bahrajnský dinár,bahrajnské dináry,bahrajnského dináru,bahrajnských dinárů,dinár,dináry,dináru,dinárů
+=PKR||pákistánská rupie,pákistánské rupie,pákistánských rupií,rupie,rupií
+=NGN||nigerijská naira,nigerijské nairy,nigerijských nair,naira,nairy,nair
+=BDT||bangladéšská taka,bangladéšské taky,bangladéšských tak,taka,taky,tak
+=XOF||CFA/BCEAO frank,CFA/BCEAO franky,CFA/BCEAO franku,CFA/BCEAO franků,frank,franky,franku,franků
+=ETB||etiopský birr,etiopské birry,etiopského birru,etiopských birrů,birr,birry,birru,birrů
+=CDF||konžský frank,konžské franky,konžského franku,konžských franků,frank,franky,franku,franků
+=EGP||egyptská libra,egyptské libry,egyptských liber,libra,libry,liber
+=VND||vietnamský dong,vietnamské dongy,vietnamského dongu,vietnamských dongů,dong,dongy,dongu,dongů
+=IRR||íránský rijál,íránské rijály,íránského rijálu,íránských rijálů,rijál,rijály,rijálu,rijálů
+=TZS||tanzanský šilink,tanzanské šilinky,tanzanského šilinku,tanzanských šilinků,šilink,šilinky,šilinku,šilinků
+=XAF||CFA/BEAC frank,CFA/BEAC franky,CFA/BEAC franku,CFA/BEAC franků,frank,franky,franku,franků
+=KES||keňský šilink,keňské šilinky,keňského šilinku,keňských šilinků,šilink,šilinky,šilinku,šilinků
+=MMK||myanmarský kyat,myanmarské kyaty,myanmarského kyatu,myanmarských kyatů,kyat,kyaty,kyatu,kyatů
+=SDG||súdánská libra,súdánské libry,súdánských liber,libra,libry,liber
+=UGX||ugandský šilink,ugandské šilinky,ugandského šilinku,ugandských šilinků,šilink,šilinky,šilinku,šilinků
+=DZD||alžírský dinár,alžírské dináry,alžírského dináru,alžírských dinárů,dinár,dináry,dináru,dinárů
+=IQD||irácký dinár,irácké dináry,iráckého dináru,iráckých dinárů,dinár,dináry,dináru,dinárů
+=AFN||afghánský afghán,afghánské afghány,afghánského afghánu,afghánských afghánů,afghán,afghány,afghánu,afghánů
+=MAD||marocký dinár,marocké dináry,marockého dináru,marockých dinárů,dinár,dináry,dináru,dinárů
+=AOA||angolská kwanza,angolské kwanzy,angolských kwanz,kwanza,kwanzy,kwanz
+=UZS||uzbecký sum,uzbecké sumy,uzbeckého sumu,uzbeckých sumů,sum,sumy,sumu,sumů
+=UAH||ukrajinská hřivna,ukrajinské hřivny,ukrajinských hřiven,hřivna,hřivny,hřiven
+=GHS||ghanský cedi,ghanské cedi,ghanského cedi,ghanských cedi,cedi
+=MZN||mozambický metical,mozambické meticaly,mozambického meticalu,mozambických meticalů,metical,meticaly,meticalu,meticalů
+=YER||jemenský rijál,jemenské rijály,jemenského rijálu,jemenských rijálů,rijál,rijály,rijálu,rijálů
+=VES||venezuelský bolívar,venezuelské bolívary,venezuelského bolívaru,venezuelských bolívarů,bolívar,bolívary,bolívaru,bolívarů
+=NPR||nepálská rupie,nepálské rupie,nepálských rupií,rupie,rupií
+=MGA||madagaskarský ariary,madagaskarské ariary,madagaskarského ariary,madagaskarských ariary,ariary
+=KPW||severokorejský won,severokorejské wony,severokorejského wonu,severokorejských wonů,won,wony,wonu,wonů
+=SYP||syrská libra,syrské libry,syrských liber,libra,libry,liber
+=LKR||srílanská rupie,srílanské rupie,srílanských rupií,rupie,rupií
+=MWK||malawijská kwacha,malawijské kwachy,malawijských kwach,kwacha,kwachy,kwach
+=ZMW||zambijská kwacha,zambijské kwachy,zambijských kwach,kwacha,kwachy,kwach
+=KZT||kazašské tenge,kazašského tenge,kazašských tenge,tenge
+=GTQ||guatemalský quetzal,guatemalské quetzaly,guatemalského quetzalu,guatemalských quetzalů,quetzal,quetzaly,quetzalu,quetzalů
+=ZWG||zimbabwský zlatý,zimbabwské zlaté,zimbabwského zlatého,zimbabwských zlatých
+=KHR||kambodžský riel,kambodžské riely,kambodžského rielu,kambodžských rielů,riel,riely,rielu,rielů
+=JOD||jordánský dinár,jordánské dináry,jordánského dináru,jordánských dinárů,dinár,dináry,dináru,dinárů
+=GNF||guinejský frank,guinejské franky,guinejského franku,guinejských franků,frank,franky,franku,franků
+=RWF||rwandský frank,rwandské franky,rwandského franku,rwandských franků,frank,franky,franku,franků
+=BIF||burundský frank,burundské franky,burundského franku,burundských franků,frank,franky,franku,franků
+=SOS||somálský šilink,somálské šilinky,somálského šilinku,somálských šilinků,šilink,šilinky,šilinku,šilinků
+=SSP||jihosúdánská libra,jihosúdánské libry,jihosúdánských liber,libra,libry,liber
+=BOB||bolivijský boliviano,bolivijské bolivianos,bolivijského boliviana,bolivijských bolivianos,boliviano,bolivianos,boliviana
+=TND||tuniský dinár,tuniské dináry,tuniského dináru,tuniských dinárů,dinár,dináry,dináru,dinárů
+=HTG||haitský gourde,haitské gourde,haitského gourde,haitských gourde,gourde
+=CUP||kubánské peso,kubánská pesa,kubánského pesa,kubánských pes,peso,pesa,pes
+=DOP||dominikánské peso,dominikánská pesa,dominikánského pesa,dominikánských pes,peso,pesa,pes
+=AZN||ázerbájdžánský manat,ázerbájdžánské manaty,ázerbájdžánského manatu,ázerbájdžánských manatů,manat,manaty,manatu,manatů
+=TJS||tádžické somoni,tádžická somoni,tádžického somoni,tádžických somoni,somoni
+=PGK||papuánská nová kina,papuánské nové kiny,papuánských nových kin,kina,kiny,kin
+=HNL||honduraská lempira,honduraské lempiry,honduraských lempir,lempira,lempiry,lempir
+=BYN||běloruský rubl,běloruské rubly,běloruského rublu,běloruských rublů,rubl,rubly,rublu,rublů
+=SLE||sierraleonský leone,sierraleonské leone,sierraleonského leone,sierraleonských leone,leone
+=LAK||laoský kip,laoské kipy,laoského kipu,laoských kipů,kip,kipy,kipu,kipů
+=PYG||paraguajské guarani,paraguajská guarani,paraguajského guarani,paraguajských guarani,guarani
+=LYD||libyjský dinár,libyjské dináry,libyjského dináru,libyjských dinárů,dinár,dináry,dináru,dinárů
+=NIO||nikaragujská córdoba,nikaragujské córdoby,nikaragujských córdob,córdoba,córdoby,córdob
+=RSD||srbský dinár,srbské dináry,srbského dináru,srbských dinárů,dinár,dináry,dináru,dinárů
+=ERN||eritrejská nakfa,eritrejské nakfy,eritrejských nakf,nakfa,nakfy,nakf
+=KGS||kyrgyzský som,kyrgyzské somy,kyrgyzského somu,kyrgyzských somů,som,somy,somu,somů
+=TMT||turkmenský manat,turkmenské manaty,turkmenského manatu,turkmenských manatů,manat,manaty,manatu,manatů
+=LRD||liberijský dolar,liberijské dolary,liberijského dolaru,liberijských dolarů,dolar,dolary,dolaru,dolarů
+=LBP||libanonská libra,libanonské libry,libanonských liber,libra,libry,liber
+=CRC||kostarický colón,kostarické colóny,kostarického colónu,kostarických colónů,colón,colóny,colónu,colónů
+=GEL||gruzínské lari,gruzínského lari,gruzínských lari,lari
+=PAB||panamská balboa,panamské balboy,panamských balboí,balboa,balboy,balboí
+=MRU||mauritánská ouguiya,mauritánské ouguiye,mauritánských ouguiyí,ouguiya,ouguiye,ouguiyí
+=OMR||ománský rijál,ománské rijály,ománského rijálu,ománských rijálů,rijál,rijály,rijálu,rijálů
+=BAM||bosenská konvertibilní marka,bosenské konvertibilní marky,bosenských konvertibilních marek,marka,marky,marek
+=MDL||moldavský leu,moldavské lei,moldavského leu,moldavských lei,leu,lei
+=UYU||uruguayské peso,uruguayská pesa,uruguayského pesa,uruguayských pes,peso,pesa,pes
+=MNT||mongolský tugrik,mongolské tugriky,mongolského tugriku,mongolských tugriků,tugrik,tugriky,tugriku,tugriků
+=KWD||kuvajtský dinár,kuvajtské dináry,kuvajtského dináru,kuvajtských dinárů,dinár,dináry,dináru,dinárů
+=ALL||albánský lek,albánské leky,albánského leku,albánských leků,lek,leky,leku,leků
+=AMD||arménský dram,arménské dramy,arménského dramu,arménských dramů,dram,dramy,dramu,dramů
+=JMD||jamajský dolar,jamajské dolary,jamajského dolaru,jamajských dolarů,dolar,dolary,dolaru,dolarů
+=NAD||namibijský dolar,namibijské dolary,namibijského dolaru,namibijských dolarů,dolar,dolary,dolaru,dolarů
+=QAR||katarský rijál,katarské rijály,katarského rijálu,katarských rijálů,rijál,rijály,rijálu,rijálů
+=GMD||gambijský dalasi,gambijské dalasi,gambijského dalasi,gambijských dalasi,dalasi
+=BWP||botswanská pula,botswanské puly,botswanských pul,pula,puly,pul
+=LSL||lesothský loti,lesothské maloti,lesothského loti,lesothských maloti,loti,maloti
+=MKD||makedonský denár,makedonské denáry,makedonského denáru,makedonských denárů,denár,denáry,denáru,denárů
+=TTD||trinidadský dolar,trinidadské dolary,trinidadského dolaru,trinidadských dolarů,dolar,dolary,dolaru,dolarů
+=MUR||mauricijská rupie,mauricijské rupie,mauricijských rupií,rupie,rupií
+=SZL||svazijský lilangeni,svazijské emalangeni,svazijského lilangeni,svazijských emalangeni,lilangeni,emalangeni
+=DJF||džibutský frank,džibutské franky,džibutského franku,džibutských franků,frank,franky,franku,franků
+=FJD||fidžijský dolar,fidžijské dolary,fidžijského dolaru,fidžijských dolarů,dolar,dolary,dolaru,dolarů
+=KMF||komorský frank,komorské franky,komorského franku,komorských franků,frank,franky,franku,franků
+=BTN||bhútánský ngultrum,bhútánské ngultrumy,bhútánského ngultrumu,bhútánských ngultrumů,ngultrum,ngultrumy,ngultrumu,ngultrumů
+=GYD||guyanský dolar,guyanské dolary,guyanského dolaru,guyanských dolarů,dolar,dolary,dolaru,dolarů
+=SBD||šalamounský dolar,šalamounské dolary,šalamounského dolaru,šalamounských dolarů,dolar,dolary,dolaru,dolarů
+=SRD||surinamský dolar,surinamské dolary,surinamského dolaru,surinamských dolarů,dolar,dolary,dolaru,dolarů
+=MOP||macajská pataca,macajské patacy,macajských patac,pataca,patacy,patac
+=XCD||východokaribský dolar,východokaribské dolary,východokaribského dolaru,východokaribských dolarů,dolar,dolary,dolaru,dolarů
+=XPF||CFP frank,CFP franky,CFP franku,CFP franků,frank,franky,franku,franků
+=CVE||kapverdské escudo,kapverdská escuda,kapverdského escuda,kapverdských escud,escudo,escuda,escud
+=BND||brunejský dolar,brunejské dolary,brunejského dolaru,brunejských dolarů,dolar,dolary,dolaru,dolarů
+=BZD||belizský dolar,belizské dolary,belizského dolaru,belizských dolarů,dolar,dolary,dolaru,dolarů
+=BSD||bahamský dolar,bahamské dolary,bahamského dolaru,bahamských dolarů,dolar,dolary,dolaru,dolarů
+=MVR||maledivská rupie,maledivské rupie,maledivských rupií,rupie,rupií
+=ISK||islandská koruna,islandské koruny,islandských korun,koruna,koruny,korun
+=VUV||vanuatský vatu,vanuatské vatu,vanuatského vatu,vanuatských vatu,vatu
+=BBD||barbadoský dolar,barbadoské dolary,barbadoského dolaru,barbadoských dolarů,dolar,dolary,dolaru,dolarů
+=STN||svatotomášská dobra,svatotomášské dobry,svatotomášských dober,dobra,dobry,dober
+=WST||samojská tala,samojské taly,samojských tal,tala,taly,tal
+=XCG||karibský gulden,karibské guldeny,karibského guldenu,karibských guldenů,gulden,guldeny,guldenu,guldenů
+=AWG||arubský zlatý,arubské zlaté,arubského zlatého,arubských zlatých,zlatý,zlaté,zlatého,zlatých
+=TOP||tonžská paanga,tonžské paangy,tonžských paang,paanga,paangy,paang
+=SCR||seychelská rupie,seychelské rupie,seychelských rupií,rupie,rupií
+=BMD||bermudský dolar,bermudské dolary,bermudského dolaru,bermudských dolarů,dolar,dolary,dolaru,dolarů
+=KYD||kajmanský dolar,kajmanské dolary,kajmanského dolaru,kajmanských dolarů,dolar,dolary,dolaru,dolarů
+=GIP||gibraltarská libra,gibraltarské libry,gibraltarských liber,libra,libry,liber
+=SHP||svatohelenská libra,svatohelenské libry,svatohelenských liber,libra,libry,liber
+=FKP||falklandská libra,falklandské libry,falklandských liber,libra,libry,liber
+=ANG||nizozemskoantilský gulden,nizozemskoantilské guldeny,nizozemskoantilského guldenu,nizozemskoantilských guldenů,gulden,guldeny,guldenu,guldenů
+=ATS||rakouský šilink,rakouské šilinky,rakouského šilinku,rakouských šilinků,šilink,šilinky,šilinku,šilinků
+=BEF||belgický frank,belgické franky,belgického franku,belgických franků,frank,franky,franku,franků
+=CUC||kubánské konvertibilní peso,kubánská konvertibilní pesa,kubánského konvertibilního pesa,kubánských konvertibilních pes,peso,pesa,pes
+=CYP||kyperská libra,kyperské libry,kyperských liber,libra,libry,liber
+=DEM||německá marka,německé marky,německých marek,marka,marky,marek
+=EEK||estonská koruna,estonské koruny,estonských korun,koruna,koruny,korun
+=ESP||španělská peseta,španělské pesety,španělských peset,peseta,pesety,peset
+=FIM||finská marka,finské marky,finských marek,marka,marky,marek
+=FRF||francouzský frank,francouzské franky,francouzského franku,francouzských franků,frank,franky,franku,franků
+=GRD||řecká drachma,řecké drachmy,řeckých drachem,drachma,drachmy,drachem
+=HRK||chorvatská kuna,chorvatské kuny,chorvatských kun,kuna,kuny,kun
+=IEP||irská libra,irské libry,irských liber,libra,libry,liber
+=ITL||italská lira,italské liry,italských lir,lira,liry,lir
+=LTL||litevský litas,litevské lity,litevského litu,litevských litů,litas,lity,litu,litů
+=LUF||lucemburský frank,lucemburské franky,lucemburského franku,lucemburských franků,frank,franky,franku,franků
+=LVL||lotyšský lat,lotyšské laty,lotyšského latu,lotyšských latů,lat,laty,latu,latů
+=MGF||madagaskarský frank,madagaskarské franky,madagaskarského franku,madagaskarských franků,frank,franky,franku,franků
+=MTL||maltská lira,maltské liry,maltských lir,lira,liry,lir
+=MXV||mexická investiční jednotka,mexické investiční jednotky,mexických investičních jednotek,jednotka,jednotky,jednotek
+=NLG||nizozemský gulden,nizozemské guldeny,nizozemského guldenu,nizozemských guldenů,gulden,guldeny,guldenu,guldenů
+=PTE||portugalské escudo,portugalská escuda,portugalského escuda,portugalských escud,escudo,escuda,escud
+=SIT||slovinský tolar,slovinské tolary,slovinského tolaru,slovinských tolarů,tolar,tolary,tolaru,tolarů
+=SKK||slovenská koruna,slovenské koruny,slovenských korun,koruna,koruny,korun
+=SRG||surinamský zlatý,surinamské zlaté,surinamského zlatého,surinamských zlatých,zlatý,zlaté,zlatého,zlatých
+=SVC||salvadorský colón,salvadorské colóny,salvadorského colónu,salvadorských colónů,colón,colóny,colónu,colónů
+=XAG||stříbro,trojská unce stříbra,trojské unce stříbra,trojských uncí stříbra
+=XAU||zlato,trojská unce zlata,trojské unce zlata,trojských uncí zlata
+=XDR||SDR
+=XPD||palladium,trojská unce palladia,trojské unce palladia,trojských uncí palladia
+=XPT||platina,trojská unce platiny,trojské unce platiny,trojských uncí platiny

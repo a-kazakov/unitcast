@@ -34,6 +34,7 @@
 100萬日圓等於多少台幣 | 1,000,000 JPY → TWD
 下午三点半 | December 30, 2026, 15:30 Luxembourg
 300平方呎是幾平方米 | 300 feet^2 → meters^2
+1公里等于几米 | 1 kilometer → meters
 5元每公斤 | 5 CNY/kilogram
 100公里每小时等于多少米每秒 | 100 kilometers/hour → meters/second
 16的平方根 | sqrt(16)
@@ -56,6 +57,8 @@
 1万2千 | 12,000
 三百五人民币 | 350 CNY
 两百零五 | 205
+9点到17点 | 17:00 − 9:00
+1月1日后3天 | January 1, 2027 + 3 days
 20美刀换人民币 | 20 USD → CNY
 10 元 | 10 CNY
 10平方米是多少ft² | 10 meters^2 → feet^2

@@ -1,0 +1,126 @@
+# Hungarian names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*HUF|Ft,Ft.,ft
+*EUR-cent|cent,ct
+*pound|font
+*IRR|riál
+*tonne|t
+*gram|gr
+quintal|mázsa||
+>0.01 HUF|fillér
+>meter^2|m négyzet
+>meter^3|köbméter,m köb,köbös
+>centimeter^3|cc
+>revolution/minute|=rpm,fordulat/perc,fordulat per perc,ford/perc
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|kmh,kilométer/óra,km/ó,km/óra
+# A word for "per hour" that comes after the price.
+>HUF/hour|Ft óránként,forint óránként
+>HUF/day|Ft naponta,forint naponta
+>HUF/week|Ft hetente,forint hetente
+>HUF/month|Ft havonta,forint havonta
+>HUF/year|Ft évente,forint évente
+>HUF/kilogram|Ft kilónként,Ft kilogrammonként,forint kilónként,forint kilogrammonként
+>HUF/liter|Ft literenként,forint literenként
+>HUF/person|Ft fejenként,Ft személyenként,forint fejenként,forint személyenként
+>HUF/piece|Ft darabonként,forint darabonként
+>EUR/hour|euró óránként,€ óránként
+>EUR/day|euró naponta,€ naponta
+>EUR/week|euró hetente,€ hetente
+>EUR/month|euró havonta,€ havonta
+>EUR/year|euró évente,€ évente
+>EUR/kilogram|euró kilónként,euró kilogrammonként,€ kilónként,€ kilogrammonként
+>EUR/liter|euró literenként,€ literenként
+>EUR/person|euró fejenként,euró személyenként,€ fejenként,€ személyenként
+>EUR/piece|euró darabonként,€ darabonként
+>1000 HUF|e Ft,eFt,ezer Ft,ezer forint
+>1000000 HUF|!M Ft,MFt,millió Ft
+>1000000000 HUF|Mrd Ft,milliárd Ft
+>meter^2|nm
+>/hour|<óránként
+>/day|<naponta,<napi
+>/week|<hetente,<heti
+>/month|<havonta,<havi
+>/year|<évente,<évi
+>/kilogram|<kilónként,<kilogrammonként
+>/liter|<literenként
+>/person|<fejenként,<személyenként
+>/piece|<darabonként
+&week:hét,day:n,hour:ó,minute:p,second:mp
+tonne|tonna|t|metrikus tonna
+cup|amerikai csésze|cup|csésze,bögre,cup,cups
+fortnight|kéthetes időszak||
+light-speed|fénysebesség|c|
+standard-gravity|nehézségi gyorsulás|G|
+kilowatt-hour-per-100-km|kilowattóra/100 kilométer|kWh/100 km|kWh/100km,kWh/100 km,kWh 100 km-en
+imperial-pint|angol pint|imp pt|imp pt
+arcminute|ívperc||
+arcsecond|ívmásodperc||
+metric-horsepower|lóerő|LE|!LE,ló
+horsepower|angol lóerő|hp|hp
+watt-hour|wattóra|Wh|+wattóra
+ampere-hour|amperóra|Ah|+amperóra
+person|ember|fő|fő,személy,emberek
+user|felhasználó||
+piece|darab|db|db,db.
+item|tétel||termék
+token|token||
+decibel|decibel|dB|
+EUR-cent|eurócent||
+US-cent|amerikai cent|¢|cent
+penny|penny||
+kopeck|kopejka||
+turn|teljes fordulat||
+beat|ütés||
+millennium|évezred||
+byte|bájt||bájtot,bájttal,bájtig,bájttá,byte
+decade|évtized||
+century|évszázad||század
+angstrom|angström|Å|
+long-ton|angol tonna||
+league|leuga||
+cubit|könyök||
+span|arasz||
+hand|marok||
+torr|torr|Torr|
+gradian|újfok|gon|
+curie|curie|Ci|
+roentgen|röntgen|R|
+ton-of-tnt|tonna TNT|t TNT|
+ton-of-oil|tonna olajegyenérték|toe|
+diopter|dioptria|dpt|
+funt|orosz font||
++kilogram|kiló,kg
++decagram|deka,deka,dkg,dag
++deciliter|deci
++centiliter|centi
++meter|m
++foot|lábat
++inch|coll,col
++hour|óra
++minute|perc,percet
++second|szekundum,mp.,sec
++week|hét,hetek
++day|nap,napok
++month|hó,hónapok
++year|év,évek
++celsius|Celsius,Celsius fok,fok,C fok,fok celsius
++fahrenheit|Fahrenheit,Fahrenheit fok,fok,F fok
++tablespoon|ek
++teaspoon|teáskanál,kk,mokkáskanál
++oil-barrel|hordó
++megabyte|mega
++gigabyte|giga,gb
+=USD||amerikai dollár,dolcsi
+=EUR||euro,ojró
+=GBP||angol font,font sterling
+=HUF||forint,Ft
+=RON||román lej
+=UAH||hrivnya
+=RSD||dinár
+=BTC||bitcoin
++liter-per-100-km|liter 100 km-en,l 100 km-en,l/100,liter 100 kilométeren,liter/100 kilométer
+>5754.64 meter^2|hold,kat. hold,katasztrális hold,kataszteri hold,kh

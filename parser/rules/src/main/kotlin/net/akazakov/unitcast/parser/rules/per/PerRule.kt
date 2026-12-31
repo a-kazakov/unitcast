@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.rules.per
 
 import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Singular
 import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.ContextRule
 import net.akazakov.unitcast.parser.core.rule.InfixPart
@@ -17,6 +18,8 @@ import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.rule.cancelOrDivide
 import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.token.howMany
+import net.akazakov.unitcast.parser.core.token.silent
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import java.math.BigDecimal
@@ -25,6 +28,9 @@ import java.math.BigDecimal
  * The words `per`, role `per`, and `per-after`, which comes after the unit or the amount in the denominator and before
  * the
  * value above it. A slash means the same between two units at the beginning of the query.
+ *
+ * With the role `how-many` at the beginning, two units ask the same with `per`, `in`, `to` or no word between them, and
+ * the second one can be an amount.
  *
  * | Left | Right | Result |
  * |---|---|---|
@@ -39,6 +45,7 @@ import java.math.BigDecimal
 public object PerRule : ContextRule {
     private val per = WordRole("per")
     private val perAfter = WordRole("per-after")
+    private val converting = listOf(WordRole("in"), WordRole("to"))
 
     override val id: String = "per"
 
@@ -53,6 +60,7 @@ public object PerRule : ContextRule {
             },
             LiteralPart(setOf(per), ::readFactor),
             LiteralPart(setOf(perAfter), ::readUnitFirst),
+            LiteralPart(setOf(howMany), ::readQuestion),
         )
 
     /** A unit without a number, the word, and the value for one of the unit. */
@@ -79,10 +87,45 @@ public object PerRule : ContextRule {
     private fun readFactor(scope: LiteralScope, shown: ScopeMatch<WrittenUnit>): List<LiteralMatch> {
         val slash = (shown.end + 1)
             .takeIf { scope.start == 0 && (scope.token(shown.end) as? Token.Symbol)?.text == "/" }
-        val index = scope.roleAt(shown.end, per)?.end ?: slash
-        return index?.let(scope::unitsAt).orEmpty().mapNotNull { counted ->
-            val span = scope.span(scope.start, counted.end)
-            shown.toLiteral(counted) { target, unit -> convertOne(scope, unit, target, span) }
+        // A word that also converts does so with one of the first unit.
+        val word = scope.roleAt(shown.end, per)?.takeIf { converting.none { scope.roleAt(shown.end, it) != null } }
+        return readCounted(scope, shown, listOfNotNull(word?.end ?: slash))
+    }
+
+    /** In some languages the word also asks how much something is. It does so before a form for one of a unit. */
+    private fun readQuestion(scope: LiteralScope): List<LiteralMatch> {
+        val word = scope.roleAt(scope.start, howMany)?.takeIf { scope.start == 0 } ?: return emptyList()
+        return scope.unitsAt(word.end).flatMap { shown ->
+            val words = (converting + per).mapNotNull { scope.roleAt(shown.end, it)?.end } + shown.end
+            // An article can have other meanings, so the core keeps it.
+            val starts = (words + words.mapNotNull { scope.roleAt(it, silent)?.end }).distinct()
+            readCounted(scope, shown, starts, isQuestion = true) + starts.flatMap { readAmount(scope, shown, it) }
+        }
+    }
+
+    /** How many of the unit [shown] an amount of the same dimension has. */
+    private fun readAmount(scope: LiteralScope, shown: ScopeMatch<WrittenUnit>, start: Int): List<LiteralMatch> =
+        scope.expressionsAt(start).mapNotNull { amount ->
+            shown.toLiteral(amount) { unit, value ->
+                val target = unit.toTarget()?.takeIf { value.type.dimension == unit.type.dimension }
+                target?.let { scope.context.algebra.convert(value, it, scope.span(scope.start, amount.end)) }
+            }
+        }.filter { it.outcome is Outcome.Accepted }
+
+    /**
+     * How many of the unit [shown] are in the one starting at one of the [starts]. If this [isQuestion], a form for
+     * one of the unit is not counted, unless the other one is clearly the whole.
+     */
+    private fun readCounted(
+        scope: LiteralScope,
+        shown: ScopeMatch<WrittenUnit>,
+        starts: List<Int>,
+        isQuestion: Boolean = false,
+    ): List<LiteralMatch> = starts.distinct().flatMap(scope::unitsAt).mapNotNull { counted ->
+        val span = scope.span(scope.start, counted.end)
+        shown.toLiteral(counted) { target, unit ->
+            val isWhole = !isQuestion || target.singular != Singular.Asked || unit.singular == Singular.Whole
+            if (isWhole) convertOne(scope, unit, target, span) else null
         }
     }
 

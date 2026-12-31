@@ -3,6 +3,7 @@ silent: -
 # --- words of rules
 per: per
 per-after: -
+how-many: -
 for: for
 for-after: -
 over: over
@@ -24,6 +25,7 @@ article: a, an
 each: each, every
 percent: percent, per cent
 percent-before: -
+percent-of: -
 of-reversed: -
 more-than: more than
 less-than: less than
@@ -31,6 +33,7 @@ modulo: mod
 after: after
 before: before
 from: from
+from-after: -
 ago: ago
 ago-before: -
 ahead-before: in
@@ -38,6 +41,7 @@ ahead-after: -
 between: between
 and: and
 until: until, till
+until-after: -
 base: base
 radix 16: hex, hexadecimal
 radix 2: binary

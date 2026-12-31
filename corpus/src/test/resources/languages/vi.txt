@@ -109,3 +109,5 @@ từ ngày 1/1/2026 đến ngày 30/4/2026 | April 30, 2026 − January 1, 2026
 hai trăm rưỡi đô sang đồng | 250 USD → VND
 2 trăm rưỡi đô sang đồng | 250 USD → VND
 1 triệu hai trăm rưỡi nghìn đồng sang đô | 1.250.000 VND → USD
+bao nhiêu gam trong một pound | 1 pound → grams
+từ 9 giờ đến 17 giờ | 17:00 − 9:00

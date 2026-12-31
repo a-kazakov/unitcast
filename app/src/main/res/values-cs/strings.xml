@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">cs</string>
+
+    <string name="query">Výraz</string>
+    <string name="query_hint">Převést nebo vypočítat</string>
+    <string name="clear">Vymazat</string>
+    <string name="copy">Kopírovat</string>
+    <string name="copied">Zkopírováno</string>
+    <string name="history">Historie</string>
+    <string name="no_history">Tady se objeví zadané výrazy</string>
+    <string name="back">Zpět</string>
+    <string name="clear_history">Vymazat</string>
+    <string name="history_cleared">Historie byla vymazána</string>
+    <string name="undo">Vrátit zpět</string>
+    <string name="use_again">Použít znovu</string>
+    <string name="rates_of">Kurzy ze dne\n%1$s</string>
+    <string name="unix_time">Unixový čas</string>
+
+    <string name="how_it_works">Napište převod nebo výpočet jednoduchými slovy.</string>
+    <string name="try_this">Například:</string>
+    <string-array name="examples">
+        <item>100 eur v korunách</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>20% sleva z 800 Kč</item>
+        <item>(20 eur + 10 dolarů) / 3</item>
+        <item>180 °C na °F</item>
+        <item>sin(30 stupňů)</item>
+        <item>15:00 tokijského času</item>
+        <item>pi * (5 cm)^2</item>
+        <item>200 Kč/h * 90 min</item>
+        <item>kolik km je 5 mil</item>
+    </string-array>
+
+    <string name="unfinished">Výraz není dokončený</string>
+    <string name="unknown_word">Neznámé slovo</string>
+    <string name="invalid_number">Neplatné číslo nebo datum</string>
+    <string name="missing_operator">Tady chybí znaménko operace</string>
+    <string name="syntax">Tohle sem nepatří</string>
+    <string name="incompatible_units">Tyto jednotky k sobě nepatří</string>
+    <string name="too_complex">Výraz je příliš dlouhý</string>
+    <string name="undefined">Není definováno</string>
+    <string name="out_of_domain">Pro tuto hodnotu neexistuje výsledek</string>
+    <string name="too_large">Číslo je příliš velké</string>
+    <string name="missing_rate">Pro tuto měnu není k dispozici kurz</string>
+
+    <string name="settings">Nastavení</string>
+    <string name="languages">Jazyky</string>
+    <string name="languages_explained">Výrazy můžete psát v těchto jazycích. Na jejich pořadí záleží jen tehdy, když ani výraz, ani historie neukazují, co slovo znamená.</string>
+    <string name="add_language">Přidat jazyk</string>
+    <string name="search_language">Hledat</string>
+    <string name="no_such_language">Žádný takový jazyk</string>
+    <string name="remove_language">Odebrat: %1$s</string>
+    <string name="move_up">Posunout nahoru</string>
+    <string name="move_down">Posunout dolů</string>
+    <string name="exchange_rates">Směnné kurzy</string>
+    <string name="update_rates">Aktualizovat směnné kurzy</string>
+    <string name="rates_updated">Směnné kurzy byly aktualizovány</string>
+    <string name="rates_unchanged">Směnné kurzy se nezměnily</string>
+    <string name="rates_not_updated">Směnné kurzy se nepodařilo aktualizovat</string>
+    <string name="version">Verze</string>
+
+    <string name="about">O aplikaci</string>
+    <string name="source_code">Zdrojový kód</string>
+    <string name="privacy_policy">Zásady ochrany soukromí</string>
+    <string name="licences">Licence</string>
+    <string name="data_and_libraries">Data a knihovny</string>
+    <string name="places">Místa</string>
+    <string name="names_of_units">Názvy jednotek a dat</string>
+    <string name="libraries">Knihovny</string>
+</resources>

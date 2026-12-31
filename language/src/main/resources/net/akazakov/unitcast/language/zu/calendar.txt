@@ -1,0 +1,63 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: ZA . , year 24
+latin: yes
+plural one: i = 0 or n = 1
+month 1: Januwari, Jan
+month 2: Februwari, Feb
+month 3: Mashi
+month 4: Ephreli, Eph
+month 5: Meyi, Mey
+month 6: Juni, Jun
+month 7: Julayi, Jul
+month 8: Agasti, Aga
+month 9: Septhemba, Sep
+month 10: Okthoba, Okt
+month 11: Novemba, Nov
+month 12: Disemba, Dis
+weekday 1: UMsombuluko, Mso
+last-weekday 1: uMsombuluko odlule
+this-weekday 1: kulo Msombuluko
+next-weekday 1: uMsombuluko ozayo
+weekday 2: ULwesibili, Bil
+last-weekday 2: uLwesibili oludlule
+this-weekday 2: kulo Lwesibili
+next-weekday 2: uLwesibili oluzayo
+weekday 3: ULwesithathu, Tha
+last-weekday 3: uLwesithathu oludlule
+this-weekday 3: kulo Lwesithathu
+next-weekday 3: uLwesithathu oluzayo
+weekday 4: ULwesine, Sin
+last-weekday 4: uLwesine oludlule
+this-weekday 4: kulo Lwesine
+next-weekday 4: uLwesine oluzayo
+weekday 5: ULwesihlanu, Hla
+last-weekday 5: uLwesihlanu oludlule
+this-weekday 5: kulo Lwesihlanu
+next-weekday 5: uLwesihlanu oluzayo
+weekday 6: UMgqibelo, Mgq
+last-weekday 6: uMgqibelo odlule
+this-weekday 6: kulo Mgqibelo
+next-weekday 6: uMgqibelo ozayo
+weekday 7: ISonto, Son
+last-weekday 7: iSonto eledlule
+this-weekday 7: kuleli Sonto
+next-weekday 7: iSonto elizayo
+from-today 0: namhlanje
+from-today 1: kusasa
+from-today 2: usuku olulandela olwakusasa
+from-today -1: izolo
+from-today -2: usuku olwandulela olwayizolo
+before-noon: AM
+after-noon: PM
+date: {month} {day}, {year}
+time: {time} {half}
+ahead year: eminyakeni engu-{0} ezayo
+ahead day: ezinsukwini ezingu-{0} ezizayo
+ahead hour: emahoreni angu-{0} ezayo
+ahead minute: kumaminithi angu-{0} ezayo
+ahead second: kumasekhondi angu-{0} ezayo
+passed year: {0} iminyaka edlule
+passed day: ezinsukwini ezingu-{0} ezedlule.
+passed hour: emahoreni angu-{0} edlule
+passed minute: {0} amaminithi edlule
+passed second: {0} amasekhondi edlule

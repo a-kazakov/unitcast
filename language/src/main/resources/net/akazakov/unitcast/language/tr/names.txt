@@ -50,12 +50,12 @@ diopter|diyoptri|dpt|
 +gallon|galon
 +cup|kupa,fincan
 >0.2 liter|bardak
-+hour|saat,sa
-+minute|dakika,dk
++hour|saat,sa,saat var
++minute|dakika,dk,dakika var
 +second|saniye,sn
-+day|gün
-+week|hafta
-+month|ay
++day|gün,gün var
++week|hafta,hafta var
++month|ay,ay var
 +year|yıl,sene
 +celsius|santigrat,santigrat derece,derece,selsiyus,celsius,celcius,selsius,derece celsius
 +fahrenheit|fahrenhayt,fahrenheit,fahrenheit derece,derece

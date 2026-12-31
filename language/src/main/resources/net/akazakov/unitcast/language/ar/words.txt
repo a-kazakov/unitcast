@@ -4,6 +4,7 @@ silent: واحد, واحدة, خصم, تخفيض, هو, هي, كم, كم يسا�
 # --- words of rules
 per: لكل, في, كل, بال_, لل_
 per-after: -
+how-many: كم
 for: لمدة, ل_, لـ, مقابل, من أجل
 for-after: -
 over: على مدى, خلال
@@ -25,6 +26,7 @@ article: ب_, بـ
 each: كل, لكل
 percent: بالمئة, بالمائة, في المئة, في المائة, بالمية
 percent-before: -
+percent-of: -
 of-reversed: -
 more-than: أكثر من
 less-than: أقل من
@@ -32,6 +34,7 @@ modulo: باقي قسمة
 after: بعد
 before: قبل
 from: من, منذ
+from-after: -
 ago: مضت
 ago-before: قبل, منذ
 ahead-before: بعد, خلال, في غضون
@@ -39,6 +42,7 @@ ahead-after: من الآن, لاحقا
 between: بين
 and: و, و_
 until: إلى, حتى, الى, لل_
+until-after: -
 base: الأساس, أساس, للأساس
 radix 16: سداسي عشري, ست عشري
 radix 2: ثنائي
@@ -64,6 +68,7 @@ this: هذا, هذه
 next: القادم, المقبل
 last: الماضي, السابق
 place-ending: -
+place Washington D.C.: واشنطن
 place Cairo: القاهره
 # --- arithmetic
 plus: زائد, جمع

@@ -1,0 +1,52 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 माइललाई किलोमिटरमा | 5 miles → kilometers
+5 माइलमा कति किलोमिटर हुन्छ | 5 miles → kilometers
+५ माइल किलोमिटरमा | 5 miles → kilometers
+5 फिट 6 इन्च सेन्टिमिटरमा | 5 feet + 6 inches → centimeters
+180 सेन्टिमिटर भनेको कति फिट | 180 centimeters → feet
+100 डलरको कति रुपैयाँ | 100 USD → NPR
+एक हजार रुपैयाँ डलरमा | 1000 NPR → डलर (USD)
+5 लाख रुपैयाँ डलरमा | 500,000 NPR → डलर (USD)
+दुई करोड रुपैयाँ युरोमा | 20,000,000 NPR → EUR
+1000 भारु नेपाली रुपैयाँमा | 1000 INR → NPR
+500 रियाल रुपैयाँमा | 500 SAR → NPR
+पच्चीस किलो पाउन्डमा | 25 kilograms → pounds
+150 पाउन्डलाई किलोमा | 150 pounds → kilograms
+1 तोला ग्राममा | 1 tola → grams
+37 डिग्री सेल्सियस फरेनहाइटमा | 37 degrees Celsius → degrees Fahrenheit
+500 को 20% | 20% × 500
+500 को 20 प्रतिशत | 20% × 500
+1500 मा 20% छुट | 1500 − 20% × 1500
+60 किलोमिटर प्रति घण्टा मिटर प्रति सेकेन्डमा | 60 kilometers/hour → meters/second
+टोकियोमा कति बज्यो | December 30, 2026, 19:00 Luxembourg → Tokyo
+दिउँसो 3 बजे टोकियो | December 31, 2026, 15:00 Tokyo
+भोलि बिहान 9 बजे | December 31, 2026, 9:00 Luxembourg
+3 दिन पछि | December 30, 2026 + 3 days
+3 दिन पहिले | December 30, 2026 − 3 days
+२ हप्ता अघि | December 30, 2026 − 2 weeks
+अर्को सोमबार | January 4, 2027
+गत शुक्रबार | December 25, 2026
+15 जनवरी 2026 | January 15, 2026
+जनवरी 15, 2026 | January 15, 2026
+डेढ लिटर मिलिलिटरमा | 1.5 liters → milliliters
+आधा घण्टा मिनेटमा | (1 ÷ 2) hours → minutes
+साढे तीन घण्टा मिनेटमा | 3.5 hours → minutes
+200 घटाउ 50 | 200 − 50
+100 गुणा 3 | 100 × 3
+100 भाग 4 | 100 ÷ 4
+16 को वर्गमूल | sqrt(16)
+27 को घनमूल | cbrt(27)
+1 रोपनी वर्ग फिटमा | 5476 feet^2 → feet^2
+80 वर्ग मिटर वर्ग फिटमा | 80 meters^2 → feet^2
+5 टन किलोमा | 5 metric tons → kilograms
+2 हेक्टर वर्ग मिटरमा | 2 hectares → meters^2
+1 घण्टा 30 मिनेट कति मिनेट | 1 hour + 30 minutes → minutes
+100 हर्सपावर किलोवाटमा | 100 horsepower → kilowatts
+10 क्विन्टल किलोमा | 10 quintals → kilograms
+२५० ग्राम तोलामा | 250 grams → tolas
+जनवरी 1 देखि मार्च 15 सम्म | March 15, 2027 − January 1, 2027
+बेलुका 5 बजेर 30 मिनेट | December 30, 2026, 17:30 Luxembourg
+किलोको 120 रुपैयाँ | 120 NPR/kilogram
+sin(30 डिग्री) | sin(30 degrees)
+बिहान 9 बजेदेखि साँझ 5 बजेसम्म | 17:00 − 9:00
+1 जनवरी देखि 3 दिन पछि | January 1, 2027 + 3 days

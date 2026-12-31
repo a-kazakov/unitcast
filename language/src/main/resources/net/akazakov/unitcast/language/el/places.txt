@@ -1,0 +1,1294 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Luanda|Λουάντα
+Ouagadougou|Ουαγκαντούγκου
+Bujumbura|Μπουζουμπούρα
+Porto-Novo|Πόρτο-Νόβο|Πόρτο Νόβο
+Gaborone|Γκαμπορόνε
+Kinshasa|Κινσάσα
+Lubumbashi|Λουμπουμπάσι
+Bangui|Μπανγκί|Μπανγκουί
+Brazzaville|Μπραζαβίλ
+Abidjan|Αμπιτζάν
+Douala|Ντουάλα
+Djibouti|Τζιμπουτί
+Algiers|Αλγέρι
+Cairo|Κάιρο|Αίγυπτος
+Laayoune|Laayoune|Ελ Αγιούν
+Addis Ababa|Αντίς Αμπέμπα
+Libreville|Λιμπρεβίλ
+Accra|Άκρα|΄Aκκρα
+Banjul|Μπανζούλ
+Conakry|Κόνακρι
+Malabo|Μαλάμπο
+Bissau, Guinea-Bissau|Μπισάου|Μπισσάου
+Nairobi|Ναϊρόμπι|Κένυα
+Monrovia|Μονρόβια
+Maseru|Μασέρου|Μασερού
+Tripoli, Libya|Τρίπολη
+Casablanca|Καζαμπλάνκα
+Bamako|Μπαμάκο
+Nouakchott|Νουακσότ|Νουαξότ
+Blantyre|Μπλαντάιρ
+Maputo|Μαπούτο
+Windhoek|Βίντχουκ|Γουίντχουκ
+Niamey|Νιαμέι
+Lagos, Nigeria|Λάγκος|Λάγος
+Kigali|Κιγκάλι
+Khartoum|Χαρτούμ
+Freetown|Φρίταουν
+Dakar|Ντακάρ
+Mogadishu|Μογκαντίσου|Μουκντίσο
+Juba|Τζούμπα
+São Tomé|Σάο Τομέ
+Mbabane|Μπαμπάνε
+N'Djamena|Ντζαμένα|Τζαμένα
+Lomé|Λομέ
+Tunis|Τύνιδα
+Dar es Salaam|Νταρ ες Σαλάμ|Ντοντόμα
+Kampala|Καμπάλα
+Johannesburg|Γιοχάνεσμπουργκ|Νότια Αφρική
+Lusaka|Λουζάκα|Λουσάκα
+Harare|Χαράρε
+Antigua|Αντίγκουα
+Anguilla|Ανγκουίλα
+San Juan, Puerto Rico|Σαν Χουάν
+Ushuaia|Ουσουάια
+La Rioja|Λα Ριόχα
+San Luis, Argentina|Σαν Λούις
+Salta|Σάλτα
+San Miguel de Tucumán|Σαν Μιγκέλ ντε Τουκουμάν|Τουκουμάν
+Mendoza|Μεντόζα|Μεντόσα
+Catamarca|Καταμάρκα
+Córdoba, Argentina|Κόρδοβα
+Buenos Aires|Μπουένος Άιρες|Μπουένος ΄Aιρες|Αργεντινή
+Aruba|Αρούμπα
+Barbados|Μπαρμπέιντος
+Saint Barthelemy|Άγιος Βαρθολομαίος
+La Paz, Bolivia|Λα Παζ|Σούκρε/Λα Παζ
+Kralendijk|Κράλεντικ
+Rio Branco|Ρίο Μπράνκο
+Porto Velho|Πόρτο Βέλιο
+Boa Vista|Μπόα Βίστα
+Manaus|Μανάους
+Cuiabá|Κουιαμπά
+Santarém, Brazil|Σανταρέμ
+Campo Grande, Mato Grosso do Sul|Κάμπο Γκράντε
+Belém|Μπελέμ
+Araguaína|Αραγκουάινα
+Sao Paulo|Σάο Πάολο
+Bahia|Μπαΐα
+Fortaleza|Φορταλέζα
+Maceió|Μασεϊό
+Recife|Ρεσίφε
+Nassau|Νασάου|Νασσάου
+Belize|Μπελίζ
+Whitehorse|Γουάιτχορς
+Vancouver, British Columbia|Βανκούβερ
+Edmonton|Έντμοντον
+Regina|Ρετζάινα|Ρεγγίνα
+Winnipeg|Γουίνιπεγκ
+Toronto|Τορόντο
+Iqaluit|Ικαλούιτ
+Halifax, Nova Scotia|Χάλιφαξ
+St. John's, Canada|Σεν Τζονς|Άγιος Ιωάννης Νέας Γης
+Punta Arenas|Πούντα Αρένας
+Santiago|Σαντιάγκο|Σαντιάγο|Χιλή
+Bogota|Μπογκοτά|Κολομβία
+Costa Rica|Κόστα Ρίκα
+Havana|Αβάνα
+Curacao|Κουρασάο
+Dominica|Ντομίνικα
+Santo Domingo|Άγιος Δομίνικος|Σάντο Ντομίνγκο
+Guayaquil|Γκουαγιακίλ|Γουαγιακίλ
+Grenada|Γρενάδα
+Cayenne|Καγιέν
+Guadeloupe|Γουαδελούπη
+Guatemala|Γουατεμάλα
+Guyana|Γουιάνα
+Tegucigalpa|Τεγκουσιγκάλπα
+Port-au-Prince|Πορτ-ο-Πρενς
+Jamaica|Τζαμάικα
+Saint Lucia|Αγία Λουκία
+Marigot|Μαριγκό
+Martinique|Μαρτινίκα
+Montserrat|Μονσεράτ
+Tijuana|Τιχουάνα
+Hermosillo|Ερμοσίγιο
+Ciudad Juárez|Σιουδάδ Χουάρες
+Mazatlán|Μαζατλάν
+Chihuahua|Τσιουάουα
+Monterrey|Μοντερέι|Μοντερρέι
+Mexico City|Πόλη του Μεξικού|Μεξικό
+Heroica Matamoros|Heroica Matamoros|Ματαμόρος
+Mérida, Mexico|Μέριδα
+Cancún|Κανκούν
+Managua|Μανάγκουα
+Panama|Παναμάς
+Lima|Λίμα|Περού
+Puerto Rico|Πουέρτο Ρίκο
+Asunción|Ασουνσιόν|Ασουνθιόν
+Paramaribo|Παραμαρίμπο
+El Salvador|Ελ Σαλβαδόρ
+Port of Spain|Πορτ οφ Σπέιν
+Anchorage|Άνκορατζ|Ανκορέιτζ
+Juneau|Τζούνο
+Los Angeles|Λος Άντζελες
+Boise|Μπόιζι
+Phoenix|Φοίνιξ
+Denver|Ντένβερ
+Chicago|Σικάγο
+Indianapolis|Ιντιανάπολις|Ινδιανάπολη
+Louisville|Λούιβιλ|Λούισβιλ
+Detroit|Ντιτρόιτ
+New York|Νέα Υόρκη
+Montevideo|Μοντεβιδέο
+Caracas|Καράκας
+Dubai|Ντουμπάι|Ηνωμένα Αραβικά Εμιράτα
+Kabul|Καμπούλ
+Yerevan|Ερεβάν
+Baku|Μπακού
+Dhaka|Ντάκα|Ντάκκα|Μπανγκλαντές
+Bahrain|Μπαχρέιν
+Bandar Seri Begawan|Μπαντάρ Σερί Μπεγκαβάν|Μπρουνέι
+Thimphu|Θίμφου|Τιμπού (θερινή) Πουνάκα (χειμερινή)
+Ürümqi|Ουρούμτσι
+Shanghai|Σανγκάη
+Nicosia|Λευκωσία
+Tbilisi|Τιφλίδα
+Hong Kong|Χονγκ Κονγκ
+Jakarta|Τζακάρτα|Ινδονησία
+Pontianak|Πόντιανακ
+Makassar|Μακασάρ
+Jayapura|Τζαγιαπούρα
+Jerusalem|Ιερουσαλήμ|Ισραήλ
+Kolkata|Καλκούτα
+Baghdad|Βαγδάτη
+Tehran|Τεχεράνη
+Amman|Αμμάν
+Tokyo|Τόκιο|Ιαπωνία
+Bishkek|Μπισκέκ
+Phnom Penh|Πνομ Πενχ
+Pyongyang|Πιονγκγιάνγκ
+Seoul|Σεούλ|Νότια Κορέα
+Kuwait|Κουβέιτ
+Aktau|Aktau|Ακτάου
+Oral|Οράλ
+Atyrau|Ατιράου
+Aktobe|Aktobe|Ακτόμπε
+Kostanay|Κοστανάι
+Qyzylorda|Κιζιλορντά
+Almaty|Αλμάτι
+Vientiane|Βιεντιάν
+Beirut|Βυρητός|Βηρυτός
+Colombo, Sri Lanka|Κολόμπο
+Yangon|Γιανγκόν|Ρανγκούν
+Ulaanbaatar|Ουλάν Μπατόρ|Μογγολία
+Macau|Μακάο
+Kuala Lumpur|Κουάλα Λουμπούρ|Μαλαισία
+Kuching|Κουτσίνγκ
+Muscat|Μασκάτ|Μουσκάτ
+Manila|Μανίλα|Φιλιππίνες
+Karachi|Καράτσι|Πακιστάν
+Gaza|Γάζα
+Hebron|Χεβρώνα
+Qatar|Κατάρ
+Yekaterinburg|Αικατερινούπολη
+Omsk|Ομσκ
+Novosibirsk|Νοβοσιμπίρσκ
+Barnaul|Μπαρναούλ
+Tomsk|Τομσκ
+Novokuznetsk|Νοβοκουζνέτσκ
+Krasnoyarsk|Κρασνογιάρσκ
+Irkutsk|Ιρκούτσκ
+Chita, Russia|Τσιτά
+Yakutsk|Γιακούτσκ
+Vladivostok|Βλαδιβοστόκ
+Magadan|Μαγκαντάν
+Kamchatka|Καμτσάτκα
+Anadyr|Αναντίρ
+Riyadh|Ριάντ|Σαουδική Αραβία
+Singapore|Σιγκαπούρη
+Damascus|Δαμασκός
+Bangkok|Μπανγκόκ|Ταϊλάνδη
+Dushanbe|Ντουσάνμπε
+Dili|Ντίλι
+Ashgabat|Ασχαμπάτ|Ασγκαμπάτ
+Taipei|Ταϊπέι|Ταϊβάν
+Samarkand|Σαμαρκάνδη
+Tashkent|Τασκένδη|Ουζμπεκιστάν
+Ho Chi Minh City|Ho Chi Minh City|Πόλη Χο Τσι Μινχ
+Aden|Άντεν
+Bermuda|Βερμούδες
+Cabo Verde|Cabo Verde|Πράσινο Ακρωτήριο
+Stanley, Falkland Islands|Στάνλεϊ
+Reykjavik|Ρέυκιαβικ|Ρέικιαβικ
+Azores|Αζόρες
+Madeira|Μαδέρα
+Saint Helena|Αγ. Ελένη
+Perth|Περθ
+Darwin|Ντάργουιν
+Adelaide|Αδελαΐδα
+Melbourne|Μελβούρνη
+Hobart|Χόμπαρτ
+Sydney|Σίδνεϊ|Σίδνεϋ
+Brisbane|Μπρισμπέιν|Μπρίσμπεϊν
+Andorra|Ανδόρα
+Tirana|Τίρανα
+Vienna|Βιέννη|Αυστρία
+Mariehamn|Μάριεχαμν
+Sarajevo|Σαράγεβο
+Brussels|Βρυξέλλες|Βέλγιο
+Sofia|Σόφια
+Minsk|Μινσκ
+Zurich|Ζυρίχη|Ελβετία
+Prague|Πράγα|Τσεχία
+Berlin|Βερολίνο|Γερμανία
+Copenhagen|Κοπεγχάγη|Δανία
+Tallinn|Ταλίν
+Madrid|Μαδρίτη|Ισπανία
+Helsinki|Ελσίνκι|Φινλανδία
+Paris|Παρίσι|Γαλλία
+London, United Kingdom|Λονδίνο
+Guernsey|Γκέρνζι
+Gibraltar|Γιβραλτάρ
+Athens, Greece|Αθήνα
+Zagreb|Ζάγκρεμπ
+Budapest|Βουδαπέστη|Ουγγαρία
+Dublin, Ireland|Δουβλίνο
+Isle of Man|Νήσος του Μαν
+Rome|Ρώμη|Ιταλία
+Jersey|Τζέρσεϊ|Τζέρζι
+Vaduz|Βαντούζ
+Vilnius|Βίλνιους
+Luxembourg|Λουξεμβούργο
+Riga|Ρίγα
+Monaco|Μονακό
+Chisinau|Κισινάου
+Podgorica|Ποντγκόριτσα
+Skopje|Σκόπια
+Malta|Μάλτα
+Amsterdam|Άμστερνταμ|Κάτω Χώρες
+Oslo|Όσλο|Νορβηγία
+Warsaw|Βαρσοβία|Πολωνία
+Lisbon|Λισαβόνα|Λισαβώνα|Πορτογαλία
+Bucharest|Βουκουρέστι|Ρουμανία
+Belgrade|Βελιγράδι
+Kaliningrad|Καλίνινγκραντ
+Moscow|Μόσχα|Ρωσία
+Volgograd|Βόλγκοκραντ|Βόλγκογκραντ
+Saratov|Σαράτοφ
+Astrakhan|Αστραχάν|Άστραχαν
+Ulyanovsk|Ουλιάνοφσκ
+Kirov, Kirov Oblast|Κίροφ
+Samara, Russia|Σαμάρα
+Stockholm|Στοκχόλμη|Σουηδία
+Ljubljana|Λιουμπλιάνα
+Bratislava|Μπρατισλάβα
+San Marino|Άγιος Μαρίνος
+Istanbul|Κωνσταντινούπολη|Ισταμπούλ
+Kyiv|Κίεβο|Ουκρανία
+Simferopol|Συμφερόπολη
+Vatican|Βατικανό
+Antananarivo|Ανταναναρίβο|Ταναναρίβη
+Mauritius|Μαυρίκιος
+Maldives|Μαλδίβες
+Reunion|Ρεϊνιόν
+Mayotte|Μαγιότ
+Honolulu|Χονολουλού
+Pago Pago|Πάγκο Πάγκο
+Rarotonga|Ραροτόνγκα
+Galapagos|Γκαλάπαγκος
+Fiji|Φίτζι
+Guam|Γκουάμ
+Tarawa|Ταράουα
+Majuro|Ματζούρο|Μαζούρο
+Saipan|Σαϊπάν
+Noumea|Νουμέα
+Norfolk, Virginia|Νόρφολκ
+Nauru|Ναούρου|Ναουρού
+Niue|Νιούε
+Auckland|Όκλαντ|Ώκλαντ
+Tahiti|Ταϊτή
+Port Moresby|Πορτ Μόρεσμπι|Παπούα Νέα Γουινέα
+Pitcairn|Πίτκερν|Νήσοι Πίτκερν
+Palau|Παλάου
+Funafuti|Φουναφούτι
+Apia|Απία|΄Aπια
+Afghanistan|Αφγανιστάν
+Albania|Αλβανία
+Armenia|Αρμενία
+Angola|Αγκόλα
+American Samoa|Αμερικανική Σαμόα
+Canberra|Καμπέρα|Αυστραλία
+Aland Islands|Νήσοι Όλαντ
+Azerbaijan|Αζερμπαϊτζάν
+Burkina Faso|Μπουρκίνα Φάσο
+Bulgaria|Βουλγαρία
+Burundi|Μπουρούντι
+Benin|Μπενίν
+Bolivia|Βολιβία
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Ολλανδία Καραϊβικής
+Brasilia|Μπραζίλια|Βραζιλία
+Bahamas|Μπαχάμες
+Bhutan|Μπουτάν
+Botswana|Μποτσουάνα
+Belarus|Λευκορωσία
+Ottawa|Οττάβα|Καναδάς
+Central African Republic|Κεντροαφρικανική Δημοκρατία
+Ivory Coast|Ivory Coast|Ακτή Ελεφαντοστού
+Cook Islands|Νήσοι Κουκ
+Cameroon|Καμερούν
+Beijing|Πεκίνο|Κίνα
+Cuba|Κούβα
+Christmas Island|Νήσος των Χριστουγέννων
+Cyprus|Κύπρος
+Dominican Republic|Δομινικανή Δημοκρατία
+Algeria|Αλγερία
+Quito|Κίτο|Ισημερινός
+Estonia|Εσθονία
+Western Sahara|Δυτική Σαχάρα
+Eritrea|Ερυθραία
+Ethiopia|Αιθιοπία
+Falkland Islands|Νήσοι Φόκλαντ
+Palikir|Παλιρίκ|Μικρονησία
+Faroe Islands|Νήσοι Φερόες
+Gabon|Γκαμπόν
+London|London|Ηνωμένο Βασίλειο|ΗΒ
+Tbilisi, Georgia|Τιφλίδα|Γεωργία
+French Guiana|Γαλλική Γουιάνα
+Ghana|Γκάνα
+Greenland|Γροιλανδία
+Gambia|Γκάμπια
+Guinea|Γουινέα
+Equatorial Guinea|Ισημερινή Γουινέα
+Athens|Athens|Ελλάδα
+Guinea-Bissau|Γουινέα Μπισάου
+Honduras|Ονδούρα
+Croatia|Κροατία
+Haiti|Αϊτή
+Canary Islands|Κανάριοι Νήσοι
+Dublin|Dublin|Ιρλανδία
+India|Ινδία|Βομβάη|Δελχί|Νέο Δελχί
+Iraq|Ιράκ
+Iran|Ιράν
+Iceland|Ισλανδία
+Jordan|Ιορδανία
+Kyrgyzstan|Κιργιστάν
+Cambodia|Καμπότζη
+Kiribati|Κιριμπάτι
+Comoros|Κομόρες
+North Korea|Βόρεια Κορέα
+Cayman Islands|Νήσοι Κέιμαν
+Kazakhstan|Καζακστάν
+Laos|Λάος
+Lebanon|Λίβανος
+Liechtenstein|Λιχτενστάιν
+Sri Lanka|Σρι Λάνκα
+Liberia|Λιβερία
+Lesotho|Λεσότο
+Lithuania|Λιθουανία
+Latvia|Λετονία
+Libya|Λιβύη
+Morocco|Μαρόκο
+Moldova|Μολδαβία
+Montenegro|Μαυροβούνιο
+Saint Martin|Άγιος Μαρτίνος (Γαλλικό τμήμα)
+Madagascar|Μαδαγασκάρη
+Marshall Islands|Νήσοι Μάρσαλ
+North Macedonia|Βόρεια Μακεδονία
+Mali|Μάλι
+Nay Pyi Taw|Nay Pyi Taw|Μιανμάρ (Βιρμανία)
+Macao|Μακάο
+Northern Mariana Islands|Νήσοι Βόρειες Μαριάνες
+Mauritania|Μαυριτανία
+Malawi|Μαλάουι
+Mozambique|Μοζαμβίκη
+Namibia|Ναμίμπια
+New Caledonia|Νέα Καληδονία
+Niger|Νίγηρας
+Norfolk Island|Νήσος Νόρφολκ
+Lagos|Lagos|Νιγηρία
+Nicaragua|Νικαράγουα
+Kathmandu|Κατμαντού|Νεπάλ
+Wellington|Wellington|Νέα Ζηλανδία
+Oman|Ομάν
+French Polynesia|Γαλλική Πολυνησία
+Palestinian Territory|Palestinian Territory|Παλαιστινιακά Εδάφη|Παλαιστίνη
+Paraguay|Παραγουάη
+Serbia|Σερβία
+Rwanda|Ρουάντα
+Solomon Islands|Νήσοι Σολομώντος
+Seychelles|Σεϋχέλλες
+Sudan|Σουδάν
+Slovenia|Σλοβενία
+Slovakia|Σλοβακία
+Sierra Leone|Σιέρα Λεόνε
+Senegal|Σενεγάλη
+Somalia|Σομαλία
+Suriname|Σουρινάμ
+South Sudan|Νότιο Σουδάν
+Sint Maarten|Άγιος Μαρτίνος (Ολλανδικό τμήμα)
+Syria|Συρία
+Eswatini|Εσουατίνι
+Chad|Τσαντ
+Togo|Τόγκο
+Tajikistan|Τατζικιστάν
+Timor Leste|Τιμόρ-Λέστε
+Turkmenistan|Τουρκμενιστάν
+Tunisia|Τυνησία
+Tonga|Τόνγκα
+Turkey|Turkey|Τουρκία
+Tuvalu|Τουβαλού
+Tanzania|Τανζανία
+Uganda|Ουγκάντα
+Washington D.C.|Ουάσιγκτον|Ηνωμένες Πολιτείες|ΗΠΑ
+Uruguay|Ουρουγουάη
+Vatican City|Βατικανό
+Venezuela|Βενεζουέλα
+British Virgin Islands|Βρετανικές Παρθένες Νήσοι
+U.S. Virgin Islands|Αμερικανικές Παρθένες Νήσοι
+Ho Chi Minh|Ho Chi Minh|Βιετνάμ
+Vanuatu|Βανουάτου
+Samoa|Σαμόα
+Kosovo|Κοσσυφοπέδιο
+Yemen|Υεμένη
+Zambia|Ζάμπια
+Zimbabwe|Ζιμπάμπουε
+Chengdu|Τσενγκντού
+Guangzhou|Κουανγκτσόου
+Tianjin|Τιαντζίν
+Wuhan|Γουχάν
+Lahore|Λαχόρη
+Hangzhou|Χανγκτσόου
+Harbin|Χαρμπίν
+Dongguan|Ντογκουάν
+Hefei|Χεφέι
+Nanjing|Ναντσίνγκ
+Shenyang|Σενγιάνγκ
+Foshan|Φοσάν
+Bengaluru|Μπανγκαλόρ
+Jinan|Τζινάν
+Hanoi|Ανόι
+Dalian|Νταλιάν
+Qingdao|Τσινγκτάο
+Rio de Janeiro|Ρίο ντε Τζανέιρο
+Suzhou|Σουτσόου
+Zhengzhou|Τσεντσόου
+Ahmedabad|Αχμενταμπάντ
+Kunming|Κουνμίγκ
+Shijiazhuang|Σιτζιαζουάγκ
+St. Petersburg, Russia|Αγία Πετρούπολη
+Taiyuan|Ταϊγιουάν
+Alexandria|Αλεξάνδρεια
+Cape Town|Κέιπ Τάουν
+Peshawar|Πεσαβάρ
+Jeddah|Τζέντα
+Chennai|Τσεννάι
+Xiamen|Σιαμέν
+Lanzhou|Λαντσόου
+Fuzhou|Φουτσόου
+New Taipei City|Νέα Ταϊπέι
+Chittagong|Τσιταγκόνγκ
+Ibadan|Ιμπαντάν
+Ankara|Άγκυρα (Ankyra)
+Tangshan|Τανγκσάν
+Rawalpindi|Ραβαλπίντι
+Durban|Ντέρμπαν
+Busan|Μπούσαν
+Pune|Πούνε
+Bursa|Προύσα
+Changsha|Τσανγκσά
+Jaipur|Τζαϊπούρ
+Surabaya|Σουραμπάγια
+Incheon|Ίντσον
+İzmir|Σμύρνη
+Kanpur|Κανπούρ
+Belo Horizonte|Μπέλο Οριζόντε
+Salvador|Σαλβαδόρ
+Abuja|Αμπούζα
+Bekasi|Μπεκάσι
+Bandung|Μπαντούνγκ
+Medan|Μεντάν
+Lucknow|Λάκναου
+Nagpur|Ναγκπούρ
+Daegu|Ντέγκου
+Houston|Χιούστον
+Mashhad|Μασάντ
+Gaziantep|Γκαζιαντέπ
+Multan|Μουλτάν
+Pretoria|Πρετόρια/Πόλη του Ακρωτηρίου
+Mbuji-Mayi|Μπούτζι-Μάγι
+Aleppo|Χαλέπι
+Medellín|Μεδεγίν
+Hamburg|Αμβούργο
+Sapporo|Σαππόρο
+Curitiba|Κουριτίμπα
+Sanaa|Σάνα
+Thane|Τάνε
+Diyarbakır|Ντιγιαρμπακίρ
+Vadodara|Βαντόνταρα
+Adana|Άδανα
+Abu Dhabi|Abu Dhabi|Αμπού Ντάμπι
+Palembang|Παλεμπάνγκ
+Bhopal|Μποπάλ
+Montreal|Μόντρεαλ
+Maracaibo|Μαρακάιμπο
+Soweto|Σοβέτο
+Semarang|Σεμαράνγκ
+Puebla|Puebla|Πουέμπλα
+Barcelona, Spain|Βαρκελώνη
+Patna|Πάτνα
+Mosul|Μοσούλη
+Rabat|Ραμπάτ
+Erbil|Ερμπίλ
+Kisangani|Κισανγκάνι
+Santiago de Querétaro|Santiago de Querétaro|Σαντιάγο ντε Κερέταρο
+Mecca|Μέκκα
+Philadelphia|Φιλαδέλφεια
+Isfahan|Ισφαχάν
+Astana|Aστάνα
+Kawasaki|Kawasaki|Καβασάκι
+San Antonio|Σαν Αντόνιο
+Kobe|Κόμπε
+Munich|Μόναχο
+Porto Alegre|Πόρτο Αλέγκρε
+Zapopan|Σαπόπαν
+Kyoto|Κιότο
+Kayseri|Καισάρεια
+Karaj|Καράτζ
+Konya|Ικόνιο
+Tabriz|Ταμπρίζ
+San Diego|Σαν Ντιέγκο
+Luoyang|Λουογιάνγκ
+Guadalajara, Mexico|Γουαδαλαχάρα
+Huế|Χουέ
+Jamshedpur|Τζάμσεντπουρ
+Antalya|Αττάλεια
+Basra|Βασόρα
+Dallas|Ντάλας
+Calgary|Κάλγκαρι
+Madinah|Madinah|Μεδίνα
+Yaoundé|Γιαουντέ
+Dammam|Νταμάμ
+Shiraz|Σιράζ
+Kazan|Καζάν
+Suwon|Suwon|Σούουον
+Karbala|Καρμπάλα
+Mombasa|Μομπάσα
+Srinagar|Σριναγκάρ
+Barranquilla|Μπαρρανκίγια
+Chelyabinsk|Τσελιάμπινσκ
+Hiroshima|Χιροσίμα
+Santiago de los Caballeros|Σαντιάγο δε λος Καμπαγιέρος
+Shymkent|Σιμκέντ
+Arequipa|Αρεκίπα
+Amritsar|Αμριτσάρ
+Birmingham, United Kingdom|Μπέρμιγχαμ
+Rostov-on-Don|Ροστόφ επί του Ντον
+Lilongwe|Λιλόνγκουε
+Jodhpur|Τζοντχπούρ
+Gwalior|Γκβαλιόρ
+Gqeberha|Gqeberha|Πορτ Ελίζαμπεθ
+Mexicali|Μεξικάλι
+Kirkuk|Κιρκούκ
+Cologne|Κολωνία
+Jacksonville, Florida|Τζάκσονβιλ
+Fort Worth|Φορτ Γουόρθ
+Kota, India|Κότα
+San Jose, California|Σαν Χοσέ
+Guatemala City|Πόλη της Γουατεμάλας
+Lviv|Λβιβ
+Perm|Περμ
+Dnipro|Ντνίπρο
+Austin|Ώστιν
+Rosario, Argentina|Ροσάριο
+Kingston, Jamaica|Κίνγκστον
+Eskişehir|Εσκισεχίρ
+São Luís|Σάο Λουίς
+Columbus, Ohio|Κολόμπους
+Charlotte|Σάρλοτ
+Naples, Italy|Νάπολη
+Odesa|Οδησσός
+Donetsk, Ukraine|Ντονέτσκ
+Gurugram|Γκούργκαον
+Marseille|Μασσαλία
+Jalandhar|Τζαλαντάρ
+Rotterdam|Ρότερνταμ
+Lhasa|Λάσα
+Turin|Τορίνο
+San Francisco|Σαν Φρανσίσκο
+Valencia, Spain|Βαλένθια
+João Pessoa|Ζοάο Πεσόα
+Krakow|Κρακοβία
+Oran|Οράν
+Seattle|Σιάτλ
+Homs|Χομς
+Erzurum|Ερζερούμ
+Dodoma|Ντοντόμα
+Benghazi|Βεγγάζη
+Shah Alam|Σα Αλάμ
+San Luis Potosí|San Luis Potosí|Σαν Λουίς Ποτοσί
+Zanzibar|Πόλη της Ζανζιβάρης
+Latakia|Λαττάκεια
+Tolyatti|Τολιάττι
+Suez|Σουέζ
+Agadir|Αγκαντίρ
+Nashville|Νάσβιλ
+Ta'if|Ταΐφ
+Beira|Μπέιρα
+Zaragoza, Spain|Σαραγόσα
+Seville|Seville|Σεβίλλη
+Oklahoma City|Οκλαχόμα Σίτι
+Cotonou|Κοτονού
+Gorakhpur|Γκορακπούρ
+Wroclaw|Βρότσλαβ
+Guntur|Γκουντούρ
+Acapulco de Juárez|Ακαπούλκο
+Portland, Oregon|Πόρτλαντ
+Frankfurt am Main|Φρανκφούρτη
+Izhevsk|Ιζέβσκ
+Las Vegas|Λας Βέγκας
+Lodz|Λοτζ
+Likasi|Λικάσι
+Memphis|Μέμφις
+Glasgow|Γλασκώβη
+Düsseldorf|Ντίσελντορφ
+Khabarovsk|Χαμπάροφσκ
+Stuttgart|Στουτγκάρδη
+Yaroslavl|Γιαροσλάβλ
+Gothenburg|Gothenburg|Γκέτεμποργκ
+Tuxtla|Tuxtla|Τούξτλα Γκουτιέρρες
+Islamabad|Ισλαμαμπάντ
+Jamnagar|Τζαμναγκάρ
+Pokhara|Ποκάρα
+Mar del Plata|Μαρ ντελ Πλάτα
+Essen|Έσσεν
+Málaga|Μάλαγα
+Dortmund|Ντόρτμουντ
+Baltimore|Βαλτιμόρη
+Manchester, United Kingdom|Μάντσεστερ
+Dresden|Δρέσδη
+Albuquerque|Albuquerque|Αλμπουκέρκη
+Asmara|Ασμάρα
+Milwaukee|Μιλγουόκι
+Bloemfontein|Μπλουμφοντέιν
+Sheffield|Σέφιλντ
+Santiago de Cuba|Σαντιάγο ντε Κούβα
+Pristina|Πρίστινα
+Sevastopol|Σεβαστούπολη
+Bremen|Βρέμη
+Tucson|Τουσόν
+Fresno|Φρέσνο
+Leeds|Ληντς
+Poznan|Πόζναν
+Raqqa|Ράκκα
+Québec|Κεμπέκ
+Antwerp|Αμβέρσα
+San Salvador|Σαν Σαλβαδόρ
+Van|Βαν
+Sacramento|Σακραμέντο
+Penza|Πένζα
+Lyon|Λυών
+Ulhasnagar|Ουλασναγκάρ
+Nuremberg|Νυρεμβέργη
+Ujjain|Ουτζέν
+Hanover|Αννόβερο
+Edinburgh|Εδιμβούργο
+Toulouse|Τουλούζη
+Atlanta|Ατλάντα
+Kikwit|Κικγουίτ
+Leipzig|Λειψία
+Duisburg|Ντούισμπουργκ
+Homyel|Γόμελ
+Liverpool|Λίβερπουλ
+Toluca|Τολούκα
+Gdansk|Γκντανσκ
+Miami|Μαϊάμι
+Tula|Τούλα
+Najaf|Νατζάφ
+Raleigh|Ράλεϊ
+Bristol, United Kingdom|Μπρίστολ
+Kansas City, Missouri|Κάνσας Σίτυ
+The Hague|Χάγη
+Long Beach|Λονγκ Μπιτς
+Mandaluyong|Μανταλουγιόνκ
+Maracay|Μαρακάι
+Hamah|Hamah|Χάμα
+Tartus|Ταρτούς
+Batman|Μπατμάν
+Sanliurfa|Αντιόχεια
+Tel Aviv|Τελ Αβίβ
+Cusco|Κούσκο
+Al-Hasakah|Αλ-Χάσακα
+Luxor|Λούξορ
+Oakland|Όουκλαντ
+Christchurch|Κράισττσερτς
+Santos|Σάντος
+Minneapolis|Μινεάπολη
+Panama City, Panama|Πόλη του Παναμά
+Brno|Μπρνο
+Antofagasta|Αντοφαγάστα
+Agartala|Αγκαρτάλα
+Antakya|Αντιόχεια
+Luhansk|Λουχάνσκ
+Barinas|Μπαρίνας
+Szczecin|Στσέτσιν
+Samsun|Σαμψούντα
+Lobito|Λομπίτο
+Bochum|Μπόχουμ
+Kahramanmaraş|Καχραμανμαράς
+Wellington, New Zealand|Ουέλλιγκτον
+Aswan|Ασσουάν
+Iași|Ιάσιο
+Utrecht|Ουτρέχτη
+Bhawana|Μπχαβάνα
+Cardiff|Κάρντιφ
+Uşak|Ουσάκ
+Bharatpur, Nepal|Μπχαρατπούρ
+Leicester|Λέστερ
+Florence, Italy|Φλωρεντία
+Cleveland, Ohio|Κλίβελαντ
+New Orleans|Νέα Ορλεάνη
+Mingora|Μινγκάορα
+Wuppertal|Βούπερταλ
+Ulan-Ude|Ουλάν Ουντέ
+Vitebsk|Βιτσέμπσκ
+Taraz|Ταράζ
+Tete|Τέτε
+Muzaffarpur|Μουζαφαρπούρ
+Bandar Abbas|Μπαντάρ Αμπάς
+Tarsus|Ταρσός
+Quelimane|Κελιμάνε
+Alicante|Αλικάντε
+Belfast|Μπέλφαστ
+Belgorod|Μπέλγκοροντ
+Toamasina|Τοαμασίνα
+Doha|Ντόχα
+Nice|Νίκαια
+Randburg|Ράντμπουργκ
+Lublin|Λούμπλιν
+Orlando|Ορλάντο
+Ganja|Γκαντζά
+Bydgoszcz|Μπιντγκός
+Smolensk|Σμολένσκ
+Plovdiv|Φιλιππούπολη
+Pavlodar|Παβλοντάρ
+Chanda|Chanda|Τσαντραπούρ
+Aksaray|Ακσαράι
+Roodepoort|Ρούντερπορτ
+Nantes|Νάντη
+Alwar|Αλβάρ
+Varna|Βάρνα
+Constanţa|Κωνστάντζα
+Thessaloníki|Θεσσαλονίκη
+Bari, Italy|Μπάρι
+Denizli|Ντενιζλί
+Cincinnati|Σινσινάτι
+Münster, Germany|Μύνστερ
+Mannheim|Μάνχαϊμ
+Vladikavkaz|Βλαντικαβκάζ
+Pittsburgh|Πίτσμπεργκ
+Graz|Γκρατς
+Saint Paul, Minnesota|Σαιντ Πωλ
+Rosetta|Ροζέτα
+Augsburg|Άουγκσμπουργκ
+Valladolid, Spain|Βαγιαδολίδ
+San Pablo, Philippines|Σαν Πάμπλο
+Newcastle upon Tyne|Νιούκασλ
+Fergana|Φεργκάνα
+Grozny|Γκρόζνυ
+Boma|Μπόμα
+Darbhanga|Νταρμπχάνγκα
+Białystok|Białystok|Μπιάλιστοκ
+Rufisque|Ρουφίσκ
+Murmansk|Μούρμανσκ
+Lincoln, Nebraska|Λίνκολν
+Bergen, Norway|Μπέργκεν
+Vigo|Βίγο
+Semey|Σεμέι
+Thanjavur|Τάντζαβουρ
+Adıyaman|Αντιγιαμάν
+Kaunas|Κάουνας
+Wiesbaden|Βιζμπάντεν
+Katowice|Κατοβίτσε
+Adapazarı|Ανταπαζαρί
+Cluj-Napoca|Κλουζ-Ναπόκα
+Haifa|Χάιφα
+Brighton, United Kingdom|Μπράιτον
+Karlsruhe|Καρλσρούη
+Valparaíso, Chile|Βαλπαραΐσο
+Purnia|Πούρνια
+Newark, New Jersey|Νιούαρκ
+Ostrava|Οστράβα
+Sfax|Σφαξ
+Madison, Wisconsin|Μάντισον
+Bukhara|Μπουχάρα
+St Louis, Missouri|Σαιντ Λούις
+Poltava|Πολτάβα
+Petrozavodsk|Πετροζαβόντσκ
+Taganrog|Ταγκανρόγκ
+Yamoussoukro|Γιαμουσσούκρο
+Strasbourg|Στρασβούργο
+Polokwane|Πολοκουάνε
+Deir ez-Zor|Ντέιρ αλ-Ζορ
+Derby, United Kingdom|Ντέρμπι
+Petah Tikva|Πετάχ Τίκβα
+Dessie|Ντέσιε
+Gelsenkirchen|Γκελζενκίρχεν
+Southampton|Σαουθάμπτον
+Çorum|Τσορούμ
+Durg|Ντάργκ
+Bordeaux|Μπορντό
+Aachen|Άαχεν
+Gent|Gent|Γάνδη
+Sivas|Σεβάστεια
+Chandler|Τσάντλερ
+Tampere|Τάμπερε
+Mahajanga|Μαχατζάνγκα
+Plymouth, United Kingdom|Πλίμουθ
+Buffalo|Μπάφαλο
+Gdynia|Γκντίνια
+Oaxaca|Oaxaca|Οαχάκα ντε Χουάρες
+Porto|Πόρτο
+Kiel|Κίελο
+Begusarai|Μπεκουσαράι
+Afyonkarahisar|Αφιόν Καραχισάρ
+Jimma|Τζίμα
+Montpellier|Μονπελιέ
+Częstochowa|Τσενστοχόβα
+Chemnitz|Κέμνιτς
+Puerto Montt|Puerto Montt|Πουέρτο Μοντ
+Groningen|Χρόνινγκεν
+Braunschweig|Μπράουνσβαϊχ
+Magdeburg|Μαγδεβούργο
+Trabzon|Τραπεζούντα
+Arica|Αρίκα
+Lille|Λιλ
+Balıkesir|Μπαλικεσίρ
+Temuco|Τεμούκο
+Garland|Γκάρλαντ
+Irving|Ίρβινγκ
+Eindhoven|Αϊντχόφεν
+Batumi|Μπατούμι
+Georgetown, Guyana|Τζορτζτάουν
+Craiova|Κραϊόβα
+Granada, Spain|Γρανάδα
+Magugpo Poblacion|Magugpo Poblacion|Τάγκουμ
+Fremont, California|Φρέμοντ
+Abadan|Αμπαντάν
+Bnei Brak|Μπνέι Μπρακ
+Ashdod|Ασντόντ
+Netanya|Νετάνια
+Rennes|Ρεν
+Baton Rouge|Μπατόν Ρουζ
+Richmond, Virginia|Ρίτσμοντ
+Košice|Κόσιτσε
+Sucre, Bolivia|Σούκρε
+Puerto Vallarta|Πουέρτο Βαλάρτα
+Cork|Κορκ
+Concepción, Chile|Κονσεπσιόν
+Ramadi|Ραμάντι
+Mainz|Μάιντς
+Velikiy Novgorod|Velikiy Novgorod|Νόβγκοροντ
+Banja Luka|Μπάνια Λούκα
+Erfurt|Ερφούρτη
+Eluru|Ελούρου
+Galaţi|Γκαλάτσι
+Trondheim|Τρόντχαιμ
+Oulu|Όουλου
+Salt Lake City|Σολτ Λέικ Σίτι
+Novi Sad|Νόβι Σαντ
+Linz|Λιντς
+Des Moines, Iowa|Ντε Μόιν
+Gojra|Γκότζρα
+Rancagua|Ρανκάγουα
+Bukit Mertajam|Μπουκίτ Μερτατζάμ
+Lübeck|Λίμπεκ
+Santa Cruz de Tenerife|Σάντα Κρουθ ντε Τενερίφε
+Panabo|Πανάμπο
+Burgas|Μπούργκας
+Portsmouth, United Kingdom|Πόρτσμουθ
+Oxnard|Όξναρντ
+Turku|Τούρκου
+Trieste|Τεργέστη
+Moreno Valley|Μορένο Βάλεϊ
+Cabo San Lucas|Κάβο Σαν Λούκας
+Little Rock|Λιτλ Ροκ
+Debrecen|Ντέμπρετσεν
+Geneva|Γενέβη
+Tallahassee|Ταλαχάσι
+Petropavl|Πετροπάβλ
+Charleroi|Σαρλερουά
+Iquique|Ικίκε
+Bulandshahr|Μπουλαντσάχρ
+Aberdeen, United Kingdom|Αμπερντήν
+Rzeszów|Ζέσουφ
+Rostock|Ρόστοκ
+Talca|Τάλκα
+Kassel|Κάσσελ
+Torun|Τόρουν
+Almería|Αλμερία
+Durrës|Δυρράχιο
+La Plata, Argentina|Λα Πλάτα
+Montgomery, Alabama|Μοντγκόμερι
+Liège|Λιέγη
+Braga|Μπράγκα
+Bago City|Μπάγκο
+Peoria, Arizona|Πεόρια
+Ashaiman|Ασχαϊμάν
+Providence|Πρόβιντενς
+Pilsen|Πίλσεν
+Kırıkkale|Κιρίκαλε
+Beersheba|Μπερ Σεβά
+Raebareli|Ραμπερέλι
+Le Havre|Χάβρη
+Bilbeis|Μπιμπάις
+Potsdam|Πότσδαμ
+Bolu|Μπολού
+Abakan|Αμπακάν
+Breda|Μπρέντα
+Oradea|Οράντεα
+Saarbrücken|Σααρμπρύκεν
+Petropavlovsk-Kamchatskiy|Πετροπάβλοφσκ Καμτσάτσκι
+Odense|Όντενσε
+Sacaba|Σακάμπα
+Berazategui|Μπεραζατεκούι
+Edirne|Αδριανούπολη
+Basel|Βασιλεία
+Nijmegen|Ναϊμέχεν
+Uppsala|Ουψάλα
+Saint-Étienne|Σαιντ-Ετιέν
+Karaman|Καραμάν
+San Miguel de Allende|Σαν Μιγκέλ ντε Αγιέντε
+Myeik|Μγέικ
+Quillacollo|Κουίλακολο
+Isparta|Ισπάρτα
+Klaipėda|Κλαϊπέντα
+Prizren|Πρίζρεν
+Toulon|Τουλόν
+Angers|Ανζέ
+Hasilpur|Χάσιλμπουρ
+Linköping|Λινκόπινγκ
+Tonk|Τονκ
+Udupi|Ουντούπι
+Corona, California|Κορόνα
+Piraeus|Πειραιάς
+Sidon|Σιδώνα
+Aydın|Αϊδίνιο
+Haarlem|Χάαρλεμ
+Arnhem|Άρνεμ
+Oxford, United Kingdom|Οξφόρδη
+Dijon|Ντιζόν
+Grenoble|Γκρενόμπλ
+Hayward|Χέιγουαρντ
+Salzburg|Σάλτσμπουργκ
+York, United Kingdom|Γιορκ
+Örebro|Έρεμπρο
+Vidisha|Βιντίσα
+Tema|Τέμα
+Port Louis|Πορ Λουί
+Bumba|Μπούμπα
+Xai-Xai|Σάι-Σάι
+Limassol|Lemesós
+Jackson, Mississippi|Τζάκσον
+Pomona|Πομόνα
+Cairns|Κενζ
+Regensburg|Ρέγκενσμπουργκ
+Logroño|Λογρόνιο
+Escondido|Εσκοντίντο
+Kırşehir|Κιρσεχίρ
+Jaranwala|Τζαράνγουαλα
+Playa del Carmen|Πλάγια ντελ Κάρμεν
+Split|Σπλιτ
+Agadez|Αγκαντέζ
+Cagliari|Κάλιαρι
+Kerch|Κερτς
+Nîmes|Νιμ
+Dundee, United Kingdom|Νταντί
+Ciudad Delicias|Ντελίσιας
+Clermont-Ferrand|Κλερμόν-Φεράν
+Manama|Μανάμα
+Debre Birhan|Debre Birhan|Ντέμπρε Μπέρχαν
+Aix-en-Provence|Αιξ-αν-Προβάνς
+Cambridge, United Kingdom|Κέμπριτζ
+Pécs|Πετς
+Çanakkale|Τσανάκκαλε
+Torrance|Τόρανς
+Heidelberg, Germany|Χαϊδελβέργη
+Amiens|Αμιάν
+Aalborg|Άλμποργκ
+Columbia, South Carolina|Κολούμπια
+Myingyan|Μγινγκγιάν
+Tours|Τουρ
+Tobruk|Τομπρούκ
+Potosí|Ποτοσί
+Limoges|Λιμόζ
+Coimbra|Κόιμπρα
+Haldwani|Χαλντβάνι
+Lausanne|Λωζάνη
+Kairouan|Καϊρουάν
+Bizerte|Μπιζέρτα
+Srikakulam|Σρικακουλάμ
+Praia|Πράγια
+Hinthada|Χινθάντα
+Sibiu|Σιμπίου
+Warren, Michigan|Γουόρεν
+Würzburg|Βίρτσμπουργκ
+Milagro|Μιλάγκρο
+Valdivia|Βαλδίβια
+Olmaliq|Αλμαλίκ
+High Wycombe|Χάι Ουίκαμ
+Innsbruck|Ίνσμπρουκ
+Kombolcha|Κομπόλτσα
+Isidro Casanova|Ισίδρο Καζανόβα
+Lashio|Λάσιο
+New Haven, Connecticut|Νιου Χέιβεν
+Colchester, United Kingdom|Κόλτσεστερ
+Umeå|Ούμεο
+Nankana Sahib|Νανκάνα Σαχίμπ
+Tokat|Tokat|Τοκάτ
+Bat Yam|Μπατ Γιαμ
+Copiapó|Κοπιαπό
+Idlib|Ιντλίμπ
+Puno|Πούνο
+Besançon|Μπεζανσόν
+Koidu|Κόιντου
+Västerås|Βεστερός
+Bayawan|Μπαγιαβάν
+Maxixe|Μαξίξε
+Topeka|Τοπίκα
+Puerto Ayacucho|Πουέρτο Αγιακούτσο
+Giresun|Κερασούντα
+Kastamonu|Κασταμονή
+Karabük|Καραμπούκ
+Willemstad|Βίλλεμσταντ
+Metz|Μετς
+Manas|Μανάς
+Maastricht|Μάαστριχτ
+Tekirdağ|Ραιδεστός
+Victorville|Βίκτορβιλ
+Göttingen|Γκέτινγκεν
+Bern|Bern|Βέρνη
+Lahti|Λάχτι
+Siracusa|Συρακούσες
+Stara Zagora|Στάρα Ζαγόρα
+Ruse|Ruse|Ρούσε
+Hartford|Χάρτφορντ
+Berkeley|Μπέρκλι
+Trento, Italy|Τρέντο
+Ulm|Ουλμ
+Malindi|Μαλίντι
+Rize|Ριζούντα
+Leiden|Λέιντεν
+Battambang|Μπατταμπάνγκ
+Cheltenham|Τσέλτεναμ
+Brugge|Brugge|Μπρυζ
+Zielona Góra|Ζιελόνα Γκόρα
+Setúbal|Σετούμπαλ
+Independence, Missouri|Ιντιπέντενς
+Kyzyl|Κιζίλ
+Cadiz, Spain|Κάντιθ
+El Monte, California|Ελ Μόντε
+Chittorgarh|Τσιτόργκαρθ
+Orléans, France|Ορλεάνη
+Rouen|Ρουέν
+Round Rock|Ράουντ Ροκ
+Ar Rifa|Ar Rifa|Ριφά
+Vlorë|Avlonya
+Amasya|Αμάσεια
+Balkh|Μπαλχ
+Springfield, Missouri|Σπρίνγκφιλντ
+Downey|Ντάουνι
+Lower Hutt|Λόουερ Χατ
+Dumaguete|Ντουμαγκουέτε
+Lansing, Michigan|Λάνσινγκ
+Satu Mare|Σάτου Μάρε
+Elgin, Illinois|Έλτζιν
+Ballarat|Μπαλαράτ
+Bagalkot|Μπάγκαλκοτ
+Inglewood|Ίνγκλγουντ
+Kilis|Κιλίς
+Mulhouse|Μυλούζη
+Namur|Ναμύρ
+Perpignan|Περπινιάν
+Lowell|Λόουελ
+Caen|Καέν
+Gabès|Γκαμπές
+Kufa|Κούφα
+Talisay|Ταλισέι
+An Nuhud|An Nuhud|Εν Ναχούντ
+Castelar|Καστελάρ
+Pompano Beach|Πομπάνο Μπιτς
+Basingstoke|Μπέιζινγκστοουκ
+Bolzano|Μπολτζάνο
+Norwalk, California|Νόργουοκ
+Elista|Ελίστα
+Sirte|Σύρτη
+Drammen|Ντράμεν
+Funchal|Φουντσάλ
+Jena|Ιένα
+Mostar|Μόσταρ
+Lakeland|Λέικλαντ
+Helsingborg|Χέλσινγκμποργκ
+Roorkee|Ρούρκι
+Male|Μαλέ
+El Cajon|Ελ Καγιόν
+Brandon, Florida|Μπράντον
+Buzău|Μπουζάου
+Francistown|Φράνσισταουν
+West Bromwich|Γουέστ Μπρόμιτς
+Bendigo|Μπέντιγκο
+Liberec|Λίμπερετς
+Zonguldak|Ζονγκουλντάκ
+Bath|Μπαθ
+Malappuram|Μαλαπουράμ
+Dartmouth|Ντάρτμουθ
+Albany, New York|Όλμπανι
+Vista|Βίστα
+Red Deer|Ρεντ Ντιρ
+Udine|Ούντινε
+Trier|Τρηρ
+Renala Khurd|Ρενάλα Κούρντ
+Suva|Σούβα
+Moroni|Μορονί
+Kuwait City|Πόλη του Κουβέιτ
+Honiara|Ονιάρα
+Mamoudzou|Mamoutzou
+Port Vila|Βίλα
+Kingstown|Κινγκστάουν
+Nuku‘alofa|Nuku‘alofa|Νουκουαλόφα
+Andorra la Vella|Ανδόρρα
+Castries|Κάστρις
+Charlotte Amalie|Σαρλότ Αμαλί
+Roseau|Ροζό
+Nuuk|Nuuk (Godthåb)
+Belmopan|Μπελμοπάν
+Basseterre|Μπαστέρ
+Valletta|Βαλέττα
+Gustavia|Γουσταβία
+Cockburn Town|Κόκμπερν Τάουν
+The Valley|Δε Βάλεϊ
+Ciudad de la Paz|Θιουδάδ ντε λα Παθ
+Philipsburg|Φίλιπσμπουργκ
+Mata-Utu|Μάτα-Ούτου
+Yaren|Yaren|Γιαρέν
+Hagåtña|Αγκάνα
+Pacific|Λος Άντζελες
+Mountain|Ντένβερ
+US Central|Σικάγο
+Eastern|Νέα Υόρκη
+Ceuta|Θέουτα
+Rio Gallegos|Ρίο Γκαγιέγκος
+Jujuy|Χουχούι
+Eirunepe|Εϊρουνεπέ
+Noronha|Νορόνια
+Dawson|Ντόσον
+Inuvik|Ινούβικ
+Fort Nelson|Φορτ Νέλσον
+Dawson Creek|Ντόσον Κρικ
+Creston|Κρέστον
+Swift Current|Σουίφτ Κάρεντ
+Cambridge Bay|Κέμπριτζ Μπέι
+Resolute|Ρέζολουτ
+Rankin Inlet|Ράνκιν Ίνλετ
+Coral Harbour|Ατικόκαν
+Moncton|Μόνκτον
+Goose Bay|Γκους Μπέι
+Glace Bay|Γκλέις Μπέι
+Blanc-Sablon|Μπλαν Σαμπλόν
+Coyhaique|Κοϊάικε
+Thule|Θούλη
+Godthab|Νουούκ
+Scoresbysund|Σκορεσμπίσουντ
+Danmarkshavn|Ντανμαρκσάβν
+St Kitts|Σεν Κιτς
+Cayman|Κέιμαν
+Bahia Banderas|Μπαΐα ντε Μπαντέρας
+Ojinaga|Οχινάγκα
+Miquelon|Μικελόν
+Lower Princes|Lower Prince’s Quarter
+Grand Turk|Γκραντ Τουρκ
+Adak|Άντακ
+Nome|Νόμε
+Yakutat|Γιάκουτατ
+Sitka|Σίτκα
+Metlakatla|Μετλακάτλα
+Menominee|Μενομίνε
+St Vincent|Άγιος Βικέντιος
+Tortola|Τορτόλα
+St Thomas|Άγιος Θωμάς
+Famagusta|Αμμόχωστος
+Hovd|Χοβντ
+Khandyga|Χαντίγκα
+Sakhalin|Σαχαλίνη
+Ust-Nera|Ουστ-Νερά
+Srednekolymsk|Σρεντνεκολίμσκ
+Canary|Κανάρια
+Faeroe|Φερόες
+South Georgia|Νότια Γεωργία
+Eucla|Γιούκλα
+Broken Hill|Μπρόκεν Χιλ
+Lindeman|Λίντεμαν
+Lord Howe|Λορντ Χάου
+Busingen|Μπίσινγκεν
+Cocos|Κόκος|Νήσοι Κόκος (Κίλινγκ)
+Christmas|Νήσος Χριστουγέννων
+Chagos|Τσάγκος
+Comoro|Κομόρο
+Mahe|Μάχε
+Kerguelen|Κεργκελέν
+Easter|Νήσος Πάσχα
+Truk|Τσουκ
+Ponape|Πονάπε
+Kosrae|Κόσραϊ
+Enderbury|Καντών
+Kiritimati|Κιριτιμάτι
+Kwajalein|Κουατζαλέιν
+Chatham|Τσάταμ
+Marquesas|Μαρκέζας
+Gambier|Γκάμπιερ
+Bougainville|Μπουγκενβίλ
+Guadalcanal|Γκουανταλκανάλ
+Fakaofo|Φακαόφο
+Tongatapu|Τονγκατάπου
+Midway|Μίντγουεϊ
+Wake|Γουέικ
+Efate|Εφάτε
+Wallis|Γουάλις
+Ascension Island|Νήσος Ασενσιόν
+Antigua & Barbuda|Αντίγκουα και Μπαρμπούντα
+Antarctica|Ανταρκτική
+Bosnia & Herzegovina|Βοσνία - Ερζεγοβίνη
+Bouvet Island|Νήσος Μπουβέ
+Congo - Kinshasa|Κονγκό - Κινσάσα
+Congo - Brazzaville|Κονγκό - Μπραζαβίλ
+Clipperton Island|Νήσος Κλίπερτον
+Sark|Σαρκ
+Diego Garcia|Ντιέγκο Γκαρσία
+Ceuta & Melilla|Θέουτα και Μελίγια
+European Union|Ευρωπαϊκή Ένωση
+Eurozone|Ευρωζώνη
+South Georgia & South Sandwich Islands|Νήσοι Νότια Γεωργία και Νότιες Σάντουιτς
+Hong Kong SAR China|Χονγκ Κονγκ ΕΔΠ Κίνας
+Heard Island & McDonald Islands|Νήσοι Χερντ και Μακντόναλντ
+British Indian Ocean Territory|Βρετανικά Εδάφη Ινδικού Ωκεανού
+St. Kitts & Nevis|Σεν Κιτς και Νέβις
+Macao SAR China|Μακάο ΕΔΠ Κίνας
+St. Pierre & Miquelon|Σεν Πιερ και Μικελόν
+Outlying Oceania|Περιφερειακή Ωκεανία
+St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|Αγία Ελένη
+Svalbard & Jan Mayen|Σβάλμπαρντ και Γιαν Μαγιέν
+São Tomé & Príncipe|Σάο Τομέ και Πρίνσιπε
+Tristan da Cunha|Τριστάν ντα Κούνια
+Turks & Caicos Islands|Νήσοι Τερκς και Κάικος
+French Southern and Antarctic Lands|Γαλλικά Νότια Εδάφη
+Tokelau|Τοκελάου
+Trinidad & Tobago|Τρινιντάντ και Τομπάγκο
+U.S. Outlying Islands|Απομακρυσμένες Νησίδες ΗΠΑ
+United Nations|Ηνωμένα Έθνη
+UN|ΟΗΕ
+St. Vincent & Grenadines|Άγιος Βικέντιος και Γρεναδίνες
+Wallis & Futuna|Γουάλις και Φουτούνα
+Pseudo-Accents|Ψευδο-προφορές
+Pseudo-Bidi|Ψευδο-αμφικατευθυντικό
+Unknown Region|Άγνωστη περιοχή

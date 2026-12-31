@@ -52,6 +52,8 @@ l'altro ieri | December 28, 2026
 domani alle 15.30 | December 31, 2026, 15:30 Luxembourg
 2 milioni e mezzo di euro | 2.500.000 EUR
 2 ore e mezza | 2 hours + 0,5 hours
+quanti grammi in una libbra | 1 pound → grams
+quanti cm sono un pollice | 1 inch → centimeters
 15 euri in USD | 15 EUR → USD
 6 are in metri quadri | 6 square decameters → meters^2
 10 UK£ | 10 GBP

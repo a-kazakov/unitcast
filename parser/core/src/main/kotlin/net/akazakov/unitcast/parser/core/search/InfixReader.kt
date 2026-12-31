@@ -26,12 +26,15 @@ internal class InfixReader(
     private val tokens = state.tokens
     private val context = state.context
     private val endings = Endings(state, units, parts)
+    private val ranges = HourRanges(units, context.moments.clock)
 
     /** A way to continue a value: what may follow, and what the two mean together. */
     private class Continuation(
         val rights: List<Candidate>,
         val isWhole: Boolean = false,
         val evidence: Evidence = Evidence.None,
+        /** The values to the left of a minus sign, and nothing for anything else. */
+        val lefts: (start: Int) -> List<Candidate> = { emptyList() },
         val combine: (Operand, Operand) -> Outcome?,
     )
 
@@ -84,7 +87,9 @@ internal class InfixReader(
         isUsed: (Candidate) -> Boolean = { true },
     ): List<Candidate> {
         val first = left.with(next.evidence)
-        return next.rights.filter(isUsed).mapNotNull { right ->
+        val lefts = next.lefts(start)
+        val isRange = { right: Candidate -> lefts.isNotEmpty() && ranges.isRange(left, right, lefts, next.rights) }
+        return next.rights.filter(isUsed).filterNot(isRange).mapNotNull { right ->
             state.budget.step()
             state.combine(start, first, right, next.combine)
         }
@@ -108,7 +113,12 @@ internal class InfixReader(
     private fun continuations(level: Level, index: Int): List<Continuation> {
         val signs = signsOf(level).mapNotNull { operator ->
             state.operatorEnd(index, operator)?.let { end ->
-                Continuation(source.expressions(level.tighter, end)) { left, right -> apply(operator, left, right) }
+                val lefts = { start: Int ->
+                    if (tokens.isSymbol(index, "-")) source.expressions(level.tighter, start) else emptyList()
+                }
+                Continuation(source.expressions(level.tighter, end), lefts = lefts) { left, right ->
+                    apply(operator, left, right)
+                }
             }
         }
         return signs + parts.infix[level].orEmpty().mapNotNull { part ->

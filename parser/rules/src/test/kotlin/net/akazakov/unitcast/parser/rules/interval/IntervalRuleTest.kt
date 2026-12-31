@@ -19,6 +19,23 @@ class IntervalRuleTest {
     }
 
     @Test
+    fun `a whole number before a time of day is an hour`() {
+        assertMeanings(
+            "9 to 17:30" to "5:30 late − 9:00 early",
+            "from 9 until 17 horloge" to "5:00 late − 9:00 early",
+            "9 to 5 late" to "5:00 late − 9:00 early",
+            "1 to 5 late" to "5:00 late − 1:00 late",
+            "from 12 to 5 late" to "5:00 late − 12:00 late",
+            "1 to late 5" to "5:00 late − 1:00 late",
+            "1 to late 5 horloge" to "5:00 late − 1:00 late",
+            "9:00 to 0" to "Dudeka 30, 2026, 12:00 early home − Dudeka 29, 2026, 9:00 early home",
+            "9 - 17:30" to "5:30 late − 9:00 early",
+            "9:00 to 5" to "5:00 late − 9:00 early",
+            "from 9:00 to 11" to "11:00 early − 9:00 early",
+        )
+    }
+
+    @Test
     fun `a time before the start is on the next day`() {
         assertMeanings(
             "22:00 to 6:00" to "Dudeka 30, 2026, 6:00 early home − Dudeka 29, 2026, 10:00 late home",

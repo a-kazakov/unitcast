@@ -1,0 +1,141 @@
+# Amharic names that CLDR does not have, or has wrong. The header of ../common/units.txt explains the lines.
+&week:ሳምንት,day:ቀን,hour:ሰዓ,minute:ደቂ,second:ሰከ
+fathom|ፋቶም|ፋቶም|
+nautical-mile|የባህር ማይል|nmi|ኖቲካል ማይል
+ounce|አውንስ|አውንስ|ኦንስ,ወቄት
+pound|ፓውንድ|ፓውንድ|ፓዉንድ
+tonne|ቶን|ቶን|ሜትሪክ ቶን,ቶኖች,ቶ
+short-ton|የአሜሪካ ቶን|የአሜሪካ ቶን|
+long-ton|የእንግሊዝ ቶን|የእንግሊዝ ቶን|
+grain|ግሬን|ግሬን|
+carat|ካራት|ct|
+troy-ounce|ትሮይ አውንስ|oz t|
+gallon|ጋሎን|ጋሎን|ጋሎኖች
+imperial-gallon|የእንግሊዝ ጋሎን|የእንግሊዝ ጋሎን|
+pint|ፓይንት|pt|
+fluid-ounce|ፈሳሽ አውንስ|fl oz|
+cup|ኩባያ|ኩባያ|ኩባያዎች,ሲኒ,ስኒ
+tablespoon|የሾርባ ማንኪያ|የሾርባ ማንኪያ|ሾርባ ማንኪያ,ማንኪያ
+teaspoon|የሻይ ማንኪያ|የሻይ ማንኪያ|ሻይ ማንኪያ
+bushel|ቡሼል|ቡሼል|
+dunam|ዱናም|ዱናም|
+acre|ኤከር|ኤከር|ኤክር
+hectare|ሄክታር|ሄክታር|ሔክታር,ha
+second|one=ሰከንድ;ሰከንዶች|ሰከ|~ሰከ,ሰኮንድ,ሴኮንድ,ሰከንዱ
+minute|one=ደቂቃ;ደቂቃዎች|ደቂ|ደቂቃ,ደቂቃዎች,ደቂቃው
+hour|one=ሰዓት;ሰዓቶች|ሰዓ|ሰዓታት,ሰአት,ሰአታት,ሰአቶች,ሰአ
+day|one=ቀን;ቀናት|one=ቀን;ቀናት|ቀኖች
+week|one=ሳምንት;ሳምንታት|one=ሳምንት;ሳምንታት|ሳምንቶች
+month|one=ወር;ወራት|one=ወር;ወራት|ወሮች
+year|one=ዓመት;ዓመታት|one=ዓመት;ዓመታት|አመት,አመታት,አመቶች,ዓመቶች
+decade|one=አስርት ዓመት;አስርት ዓመታት|አስርት ዓመት|
+century|ምዕተ ዓመት|ምዕተ ዓመት|ክፍለ ዘመን,ምእተ አመት
+millennium|ሚሊኒየም|ሚሊኒየም|ሺህ ዓመት
+celsius|ዲግሪ ሴልሺየስ|°ሴ|°ሴ,ዲግሪ ሴንቲግሬድ,ዲግሪ ሴልሲየስ,ዲግሪ ሴሊሺየስ,ሴንቲግሬድ,ሴልሺየስ,ሴልሲየስ,ዲግሪ,ዲግሪ ሴ,°C,C
+fahrenheit|ዲግሪ ፋራንሃይት|°ፋ|°ፋ,ዲግሪ ፋራናይት,ዲግሪ ፋረንሃይት,ፋራንሃይት,ፋራናይት,ፋረንሃይት,ፋረናይት,ዲግሪ,ዲግሪ ፋ,°F,F
+kelvin|ኬልቪን|ኬ|
+degree|የማዕዘን ዲግሪ|°|ዲግሪ
+arcminute|የቅስት ደቂቃ|′|&ደቂቃ
+arcsecond|የቅስት ሰከንድ|″|&ሰከንድ
+gradian|ግራዲያን|gon|
+radian|ራዲያን|ራዲ|
+revolution|one=ዙር;ዙሮች|ዙር|ኡደት
+turn|one=ሙሉ ዙር;ሙሉ ዙሮች|ሙሉ ዙር|
+beat|one=ምት;ምቶች|ምት|
+light-speed|የብርሃን ፍጥነት|c|
+standard-gravity|የመሬት ስበት|ጂ|ጂ,G
+knot|ኖት|ኖት|
+newton|ኒውተን|ኒ|
+joule|ጁል|ጁል|ጁልስ
+kilojoule|ኪሎ ጁል|ኪጁ|ኪሎጁል
+kilocalorie|ኪሎ ካሎሪ|ኪሎ ካሎሪ|ኪሎካሎሪ
+electronvolt|ኤሌክትሮን ቮልት|eV|
+watt-hour|ዋት ሰዓት|ዋሰ|
+kilowatt-hour|ኪሎዋት ሰዓት|ኪዋሰ|kWh,ኪሎ ዋት ሰዓት,ኪሎዋት-ሰዓት,ኪሎዋት ሰአት
+ampere-hour|አምፒር ሰዓት|Ah|
+kilowatt|ኪሎዋት|ኪዋ|kW,ኪሎ ዋት
+watt|ዋት|ዋ|~ዋ
+metric-horsepower|ሜትሪክ የፈረስ ጉልበት|PS|
+horsepower|የፈረስ ጉልበት|የፈጉ|የፈረስ ኃይል,የፈረስ ሀይል,ፈረስ ጉልበት,hp
+bar|ባር|ባር|
+atmosphere|ከባቢ አየር|atm|
+torr|ቶር|Torr|
+lumen|ሉመን|lm|
+lux|ሉክስ|lx|
+byte|ባይት|ባይት|
+bit|ቢት|ቢት|
+kilobyte|ኪሎባይት|ኪባ|ኪሎ ባይት,KB
+megabyte|ሜጋባይት|ሜባ|ሜጋ ባይት,ሜጋ,MB
+gigabyte|ጊጋባይት|ጊባ|ጊጋ ባይት,ጊጋ,GB
+terabyte|ቴራባይት|ቴባ|ቴራ ባይት,TB
+kilobit|ኪሎቢት|ኪቢ|
+megabit|ሜጋቢት|ሜቢ|ሜጋ ቢት
+gigabit|ጊጋቢት|ጊቢ|ጊጋ ቢት
+terabit|ቴራቢት|ቴቢ|
+meter|ሜትር|ሜ|~ሜ,ሜትሮች
+kilometer|ኪሎ ሜትር|ኪሜ|ኪሜ,ኪ.ሜ,ኪ.ሜ.,ኪሎሜትር,ኪሎሜትሮች,ኪሎ ሜትሮች,ኪሎ ሜትር,km
+centimeter|ሴንቲ ሜትር|ሴሜ|ሴሜ,ሴ.ሜ,ሴ.ሜ.,ሴንቲሜትር,ሳንቲ ሜትር,ሳንቲሜትር,ሳንቲ,cm
+millimeter|ሚሊ ሜትር|ሚሜ|ሚሜ,ሚ.ሜ,ሚ.ሜ.,ሚሊሜትር,mm
+gram|ግራም|ግ|~ግ,ግራሞች
+kilogram|ኪሎ ግራም|ኪግ|ኪግ,ኪ.ግ,ኪ.ግ.,ኪሎግራም,ኪሎ,ኪሎዎች,kg
+milligram|ሚሊ ግራም|ሚግ|ሚሊግራም,mg
+milliliter|ሚሊ ሊትር|ሚሊ|ሚሊ,ሚሊሊትር,ሚ.ሊ,ml
+liter|ሊትር|ሊ|~ሊ,ሊትሮች
+person|one=ሰው;ሰዎች|ሰው|
+user|one=ተጠቃሚ;ተጠቃሚዎች|ተጠቃሚ|
+piece|one=ፍሬ;ፍሬዎች|ፍሬ|ቁራጭ
+item|one=ዕቃ;ዕቃዎች|ዕቃ|እቃ,እቃዎች,ንጥል
+token|one=ቶከን;ቶከኖች|ቶከን|
+decibel|ዴሲቤል|dB|
+US-cent|የአሜሪካ ሳንቲም|¢|ሴንት
+EUR-cent|የዩሮ ሳንቲም|የዩሮ ሳንቲም|
+penny|ፔኒ|ፔኒ|
+kopeck|ኮፔክ|ኮፔክ|
+angstrom|አንግስትሮም|Å|
+league|ሊግ|ሊግ|
+cubit|ክንድ|ክንድ|
+hand|እጅ|እጅ|
+curie|ኩሪ|Ci|
+roentgen|ሮንትገን|R|
+diopter|ዳዮፕተር|dpt|
+ton-of-tnt|ቶን ቲኤንቲ|t TNT|
+ton-of-oil|ቶን የነዳጅ አቻ|toe|
+liter-per-100-km|ሊትር በ100 ኪሎ ሜትር|ሊ/100ኪሜ|ሊ/100ኪሜ,ሊትር በ100 ኪሎሜትር,ሊትር ለ100 ኪሎሜትር
++meter|m
++foot|ጫማዎች,ft
++centimeter|ሳንቲም
++inch|ኢንቾች
++mile|ማይሎች,ማየል
++yard|ያርዶች
++gram|g
++liter|L
++hour|h
++minute|min
+quintal|ኩንታል||ኩንታሎች
+>40 hectare|ጋሻ,ጋሻዎች
+>0.25 liter|ብርጭቆ
+>kilometer/hour|ኪሜ/ሰዓት,ኪሜ/ሰዓ,km/h
+>meter^2|ስኩዌር ሜትር,ሜትር ካሬ,ካሬ
+>foot^2|ስኩዌር ጫማ
+>meter^3|ሜትር ኩብ,ኪዩቢክ ሜትር,ኩቢክ ሜትር
+>centimeter^2|ካሬ ሴንቲ ሜትር
+>centimeter^3|ሲሲ
+>0.01 ETB|ሳንቲም
+=USD||ዶላር,የአሜሪካ ዶላር,የአሜሪካን ዶላር,ዶላሮች
+=EUR||ዩሮ,ኢሮ
+=JPY||የጃፓን የን,የን
+=GBP||ፓውንድ,ፓዉንድ,ፓውንድ ስተርሊንግ,የእንግሊዝ ፓውንድ,ስተርሊንግ
+=CNY||የቻይና ዩዋን,ዩዋን
+=CHF||የስዊስ ፍራንክ,ፍራንክ
+=AED||ድርሃም,ዲርሃም,ድርሃምስ
+=SAR||ሪያል,የሳዑዲ ሪያል
+=ETB|ብር|የኢትዮጵያ ብር,ብሮች
+=KES||ሽልንግ,የኬንያ ሽልንግ
+=ERN||ናቅፋ
+=DJF||የጅቡቲ ፍራንክ
+=BTC||ቢትኮይን
++ETB|ኢትዮጵያ ብር,የኢትዮጵያ ብር
++USD|አሜሪካ ዶላር,የአሜሪካ ዶላር
++CAD|ካናዳ ዶላር,የካናዳ ዶላር
++SAR|ሳውዲ ሪያል,የሳውዲ ሪያል
++AED|ዱባይ ድርሃም

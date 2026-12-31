@@ -1,0 +1,54 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 ಮೈಲಿ ಎಷ್ಟು ಕಿಲೋಮೀಟರ್ | 5 miles → kilometers
+5 ಮೈಲಿ ಅಂದರೆ ಎಷ್ಟು ಕಿಮೀ | 5 miles → kilometers
+5 ಮೈಲಿಯನ್ನು ಕಿಲೋಮೀಟರ್‌ಗೆ ಬದಲಿಸಿ | 5 miles → kilometers
+5 ಅಡಿ 6 ಇಂಚು ಎಷ್ಟು ಸೆಂಟಿಮೀಟರ್ | 5 feet + 6 inches → centimeters
+5 ಅಡಿ 6 ಇಂಚು ಸೆಂ.ಮೀ ನಲ್ಲಿ | 5 feet + 6 inches → centimeters
+150 ಪೌಂಡ್ ಎಷ್ಟು ಕೆಜಿ | 150 pounds → kilograms
+70 ಕೆಜಿ ಪೌಂಡ್‌ಗಳಲ್ಲಿ | 70 kilograms → pounds
+ಇಪ್ಪತ್ತೈದು ಕೆಜಿ ಎಷ್ಟು ಪೌಂಡ್ | 25 kilograms → pounds
+100 ಡಾಲರ್ ಎಷ್ಟು ರೂಪಾಯಿ | 100 USD → INR
+5000 ರೂಪಾಯಿ ಡಾಲರಿನಲ್ಲಿ | 5000 INR → USD
+ರೂ. 5000 ಡಾಲರ್‌ಗಳಲ್ಲಿ | 5000 INR → ಡಾಲರ್‌ (USD)
+5 ಲಕ್ಷ ರೂಪಾಯಿ ಡಾಲರ್‌ನಲ್ಲಿ | 500,000 INR → ಡಾಲರ್‌ (USD)
+ಎರಡು ಕೋಟಿ ರೂಪಾಯಿ ಯೂರೋದಲ್ಲಿ | 20,000,000 INR → EUR
+ಒಂದು ಲಕ್ಷದ ಇಪ್ಪತ್ತು ಸಾವಿರ ರೂಪಾಯಿ ಡಾಲರ್‌ನಲ್ಲಿ | 120,000 INR → ಡಾಲರ್‌ (USD)
+200 ದಿರ್ಹಮ್ ಎಷ್ಟು ರೂಪಾಯಿ | 200 AED → INR
+38°C ಫ್ಯಾರನ್‌ಹೀಟ್‌ಗೆ | 38 degrees Celsius → degrees Fahrenheit
+37 ಸೆಲ್ಸಿಯಸ್ ಎಷ್ಟು ಫ್ಯಾರನ್‌ಹೀಟ್ | 37 degrees Celsius → degrees Fahrenheit
+2 ಲೀಟರ್ ಎಷ್ಟು ಮಿಲಿ | 2 liters → milliliters
+2 ಚಮಚ ಎಷ್ಟು ಮಿಲಿ | 2 US teaspoons → milliliters
+1200 ಚದರ ಅಡಿ ಎಷ್ಟು ಚದರ ಮೀಟರ್ | 1200 feet^2 → meters^2
+10 ಗುಂಟೆ ಎಷ್ಟು ಚದರ ಅಡಿ | 10 guntas → feet^2
+2 ಎಕರೆ ಎಷ್ಟು ಚದರ ಅಡಿ | 2 acres → feet^2
+500ರ 20% | 20% × 500
+500ರ ಶೇ. 20 | 20% × 500
+800 ರೂಪಾಯಿ ಮೇಲೆ 20% ರಿಯಾಯಿತಿ | 800 INR − 20% × 800 INR
+800 ರೂಪಾಯಿಗೆ 20% ರಿಯಾಯಿತಿ | 800 INR − 20% × 800 INR
+1000ಕ್ಕೆ ಶೇ 18 | 18% × 1000
+ಗಂಟೆಗೆ 60 ಕಿಮೀ | 60 kilometers/hour
+ಸಂಜೆ 5 ಗಂಟೆ ಟೋಕಿಯೋ | December 31, 2026, 5:00 pm Tokyo
+ಟೋಕಿಯೋದಲ್ಲಿ ಈಗ ಸಮಯ ಎಷ್ಟು | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+ನಾಳೆ ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಗೆ | December 31, 2026, 9:00 am Luxembourg
+15 ಆಗಸ್ಟ್ 2027 | August 15, 2027
+3 ದಿನಗಳ ನಂತರ | December 30, 2026 + 3 days
+3 ದಿನದ ಹಿಂದೆ | December 30, 2026 − 3 days
+2 ಗಂಟೆಯ ನಂತರ | December 30, 2026, 7:00 pm Luxembourg + 2 hours
+ಮುಂದಿನ ಸೋಮವಾರ | January 4, 2027
+ಜನವರಿ 1ರಿಂದ ಮಾರ್ಚ್ 15ರವರೆಗೆ | March 15, 2027 − January 1, 2027
+144ರ ವರ್ಗಮೂಲ | sqrt(144)
+25 ಗುಣಿಸು 4 | 25 × 4
+100 ಮೈನಸ್ 35 | 100 − 35
+ಅರ್ಧ ಗಂಟೆ ಎಷ್ಟು ನಿಮಿಷ | (1 ÷ 2) hours → minutes
+3 ದಿನ ಎಷ್ಟು ಗಂಟೆ | 3 days → hours
+90 ನಿಮಿಷ ಗಂಟೆಯಲ್ಲಿ | 90 minutes → hours
+ಮುಕ್ಕಾಲು ಕೆಜಿ | 0.75 kilograms
+1 ತೊಲ ಎಷ್ಟು ಗ್ರಾಂ | 1 tola → grams
+5 ಟನ್ ಕೆಜಿಯಲ್ಲಿ | 5 metric tons → kilograms
+100 ಅಶ್ವಶಕ್ತಿ ಕಿಲೋವ್ಯಾಟ್‌ನಲ್ಲಿ | 100 horsepower → kilowatts
+40 ಡಿಗ್ರಿ ಎಷ್ಟು ಫ್ಯಾರನ್‌ಹೀಟ್ | 40 degrees Celsius → degrees Fahrenheit
+ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ಸಂಜೆ 5 ರವರೆಗೆ | 5:00 pm − 9:00 am
+9:00 ರಿಂದ 17:30 ರವರೆಗೆ | 5:30 pm − 9:00 am
+ಜನವರಿ 1 ರಿಂದ 3 ದಿನಗಳ ನಂತರ | January 1, 2027 + 3 days
+1 ರಿಂದ ಸಂಜೆ 5 ರವರೆಗೆ | 5:00 pm − 1:00 pm
+9 ರಿಂದ ಸಂಜೆ 5 ರವರೆಗೆ | 5:00 pm − 9:00 am

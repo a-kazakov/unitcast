@@ -44,8 +44,10 @@ class WordOfTwoRolesTest {
 
     /** The queries of one language in which the word [per] divides units and the word [into] converts. */
     private class Templates(private val reader: Reader, private val per: String, private val into: String) {
+        private val hasTwoRoles = per == into
+
         /** A word that has both roles is tried with all the others. */
-        private val tried = if (per == into) Int.MAX_VALUE else 1
+        private val tried = if (hasTwoRoles) Int.MAX_VALUE else 1
         private val overs = (reader.phrases("for", "over") - per - into).take(tried)
         private val lasting = (reader.phrases("for") - into).take(tried)
 
@@ -54,8 +56,15 @@ class WordOfTwoRolesTest {
             if (per == into) reader.phrases("in") else emptySet()
         private val ats = (reader.phrases("at") - other - into - reader.unitNames).take(tried)
 
+        /** A word with one role is not ambiguous before any unit, so two of the [rates] are enough. */
+        fun all(): List<Pair> = if (hasTwoRoles) {
+            rates.flatMap { (above, below) -> ofRates(above, below) } + ofShares(time) + ofInverses()
+        } else {
+            rates.take(2).flatMap { (above, below) -> ofRates(above, below) }
+        }
+
         /** Rates of the units [above] for each of the units [below]. */
-        fun ofRates(above: List<String>, below: List<String>): List<Pair> = above.flatMap { a ->
+        private fun ofRates(above: List<String>, below: List<String>): List<Pair> = above.flatMap { a ->
             below.flatMap { b ->
                 val rate = rate(a, b)
                 val conversions = targets(above, below) + above.flatMap { c -> below.map { converted(it, c) } }
@@ -68,12 +77,12 @@ class WordOfTwoRolesTest {
         }
 
         /** Units of which one is the inverse of the other. */
-        fun ofInverses(): List<Pair> = listOf("second", "millisecond").flatMap {
+        private fun ofInverses(): List<Pair> = listOf("second", "millisecond").flatMap {
             listOf(convertedFrom(it, "hertz"), convertedFrom("hertz", it))
         }
 
         /** Hours of a day and the like. Without a target they are converted: eight hours are a third of a day. */
-        fun ofShares(units: List<String>): List<Pair> = units.flatMap { a ->
+        private fun ofShares(units: List<String>): List<Pair> = units.flatMap { a ->
             (units - a).flatMap { b ->
                 val rate = rate(a, b)
                 val products = overs.map { rate + times(it, amount(5, b)) } + ats.map { times(it, amount(5, b), rate) }
@@ -156,11 +165,7 @@ class WordOfTwoRolesTest {
             val templates = reader.phrases("per").map { per ->
                 Templates(reader, per, into = if (per in converting) per else converting.first())
             }
-            val pairs = templates.flatMap { words ->
-                rates.flatMap { (above, below) -> words.ofRates(above, below) } + words.ofShares(time) +
-                    words.ofInverses()
-            }
-            reader.differences(pairs)
+            reader.differences(templates.flatMap(Templates::all))
         }.toList().flatten()
         assertEquals("", problems.joinToString("\n"))
     }

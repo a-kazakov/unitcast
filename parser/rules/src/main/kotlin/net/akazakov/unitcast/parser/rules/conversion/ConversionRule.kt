@@ -54,9 +54,8 @@ public object ConversionRule : ContextRule {
 
     private fun readUnit(scope: LiteralScope): List<LiteralMatch> {
         if (scope.start > 0) return emptyList()
-        return scope.unitsAt(scope.start).flatMap { unit ->
-            readAmount(scope, unit).ifEmpty { listOfNotNull(readOne(scope, unit)) }
-        }
+        val units = scope.unitsAt(scope.start)
+        return units.flatMap { readAmount(scope, it) }.ifEmpty { units.mapNotNull { readOne(scope, it) } }
     }
 
     /** An amount after the word `in`, which is to be shown in the [unit] before it. */
