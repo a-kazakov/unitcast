@@ -93,16 +93,44 @@ class ScreenActionsTest {
     @Test
     fun `a long press offers all ways to copy, and each is a use of the unit`() {
         screen.show(result("1234567.891 m in km"), 310, actions = actions)
-        val ways = listOf("Number only" to "1234.57", "Number with units" to "1234.57 km", "Formatted" to "1,234.57 km")
+        val ways = listOf(
+            "Number only" to "1234.57",
+            "Number with units" to "1234.57 km",
+            "Formatted" to "1,234.57 km",
+            "High precision, digits: 10" to "1234.567891",
+        )
         ways.forEachIndexed { index, (name, text) ->
             screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
-            rule.onAllNodesWithTag(Tags.COPY).assertCountEquals(ways.size)
+            screen.waitForWays(ways.size)
             rule.onAllNodesWithTag(Tags.COPY)[index].assertTextEquals(text, name).performClick()
             assertEquals(text, copied())
             rule.onNodeWithTag(Tags.COPY).assertDoesNotExist()
         }
         assertEquals(List(ways.size) { "copy kilometer" }, events)
         rule.onNodeWithTag(Tags.FIELD).assertIsFocused()
+    }
+
+    @Test
+    fun `the menu shows only the beginning of a long number, and copies all of it`() {
+        val root = result("sqrt(2)")
+        screen.show(root, 310, actions = actions)
+        // Nothing but its digits tells this answer from its number, so the menu waits for them.
+        screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
+        screen.waitForWays(2)
+        rule.onAllNodesWithTag(Tags.COPY)[1]
+            .assertTextEquals("1.414213562373095…", "High precision, digits: 100").performClick()
+        assertEquals(root.answers.first().preciseCopy()?.text, copied())
+        assertEquals(101, copied().length)
+        assertEquals(1, events.size)
+    }
+
+    @Test
+    fun `if no more digits can be had, a long press copies like a tap`() {
+        screen.show(result("2 + 2"), 310, actions = actions)
+        screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
+        rule.waitUntil { events.isNotEmpty() }
+        rule.onNodeWithTag(Tags.COPY).assertDoesNotExist()
+        assertEquals("4", copied())
     }
 
     @Test

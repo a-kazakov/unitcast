@@ -7,8 +7,10 @@ import net.akazakov.unitcast.parser.core.tree.UnitExpression
 public fun UnitExpression.turning(): Turning? =
     factors.mapNotNull { UnitData.definitionOf(it.unit).traits.turning }.distinct().singleOrNull()
 
-/** The sizes of units on a day with these [rates]. */
-public class Conversion(private val rates: ExchangeRates) {
+/** The sizes of units on a day with these [rates], calculated with this [pi]. */
+public class Conversion(private val rates: ExchangeRates, private val pi: Fraction = Pi) {
+    private val fullTurn = pi * Fraction.of(2)
+
     /** How many base units one [expression] is, or `null` if a currency has no rate. */
     public fun factorOf(expression: UnitExpression): Fraction? =
         expression.factors.fold<_, Fraction?>(Fraction.One) { product, factor ->
@@ -23,7 +25,7 @@ public class Conversion(private val rates: ExchangeRates) {
     public fun zeroOf(expression: UnitExpression): Fraction {
         val scale = expression.factors.singleOrNull()?.takeIf { it.exponent == 1 }
             ?.let { UnitData.definitionOf(it.unit).scale }
-        return if (scale == null) Fraction.Zero else scale.shift * scale.factor
+        return if (scale == null) Fraction.Zero else scale.shift * scale.factorWith(pi)
     }
 
     /** What a value in [from] has to be multiplied by for [to], because one counts turns and the other angles. */
@@ -42,11 +44,7 @@ public class Conversion(private val rates: ExchangeRates) {
         factors.filter { UnitData.definitionOf(it.unit).traits.turning != null }.sumOf { it.exponent }
 
     private fun sizeOf(scale: Scale): Fraction? = when (val currency = scale.currency) {
-        null -> scale.factor
-        else -> rates.perDollar(currency)?.let { scale.factor / Fraction.of(it) }
-    }
-
-    private companion object {
-        val fullTurn = Pi * Fraction.of(2)
+        null -> scale.factorWith(pi)
+        else -> rates.perDollar(currency)?.let { scale.factorWith(pi) / Fraction.of(it) }
     }
 }

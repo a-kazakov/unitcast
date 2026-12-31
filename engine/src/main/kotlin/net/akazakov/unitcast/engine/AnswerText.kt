@@ -38,7 +38,10 @@ internal class AnswerText(
     rates: ExchangeRates,
     /** The units of a query if this user types it, or `null` if it has no meaning. */
     private val unitsIn: (String) -> List<UnitExpression>?,
+    /** The numbers of the same answers with many digits. */
+    longNumbers: LongNumbers,
 ) {
+    private val longCopies = LongCopies(longNumbers, locale.decimalSeparator)
     private val numbers = NumberText(locale)
     private val complex = ScalarText(numbers)
     private val conversion = Conversion(rates)
@@ -49,19 +52,26 @@ internal class AnswerText(
     fun show(answer: Answer): ShownAnswer = when (answer) {
         is Answer.Quantity -> quantity(answer)
         is Answer.Combined -> combined(answer)
-        is Answer.Number -> single(Kind.Number, numbers.write(answer.value, Precision.Plain))
+        is Answer.Number -> single(answer, Kind.Number, numbers.write(answer.value, Precision.Plain))
         is Answer.Unusual -> unusual(answer)
         is Answer.Polar -> ShownAnswer(Kind.Number, polar(answer))
-        is Answer.Percent -> single(Kind.Percent, numbers.write(answer.hundredths, Precision.Plain), unit = "%")
+        is Answer.Percent -> single(answer, Kind.Percent, numbers.write(answer.hundredths, Precision.Plain), "%")
         is Answer.Digits -> ungrouped(Kind.Digits, numbers.digits(answer.value, answer.radix))
         is Answer.LocalTime -> ShownAnswer(Kind.LocalTime, time(answer))
         is Answer.FromNow -> fromNow(answer)
         is Answer.Unix -> ungrouped(Kind.Unix, numbers.ungrouped(answer.seconds))
     }
 
-    /** An answer that is one [number], maybe with a [unit]. */
-    private fun single(kind: Kind, number: WrittenNumber, unit: String = "", key: String? = null) =
-        ShownAnswer(kind, number.text, unit, key, plain = PlainAnswer.of(number.plain, unit))
+    /** An [answer] that is one [number], maybe with a [unit]. */
+    private fun single(answer: Answer, kind: Kind, number: WrittenNumber, unit: String = "", key: String? = null) =
+        ShownAnswer(
+            kind,
+            number.text,
+            unit,
+            key,
+            plain = PlainAnswer.of(number.plain, unit),
+            long = { longCopies.of(answer, number.value) },
+        )
 
     /** A [number] without groups. */
     private fun ungrouped(kind: Kind, number: String) =
@@ -70,7 +80,7 @@ internal class AnswerText(
     private fun quantity(answer: Answer.Quantity): ShownAnswer {
         val precision = if (answer.unit.isCircular) Precision.Plain else precisionOf(answer.unit)
         val number = numbers.write(answer.amount, precision, answer.step)
-        return single(Kind.Quantity, number, units.symbol(answer.unit, number.place), answer.unit.key())
+        return single(answer, Kind.Quantity, number, units.symbol(answer.unit, number.place), answer.unit.key())
     }
 
     private fun unusual(answer: Answer.Unusual): ShownAnswer {
@@ -88,7 +98,15 @@ internal class AnswerText(
     private fun combined(answer: Answer.Combined): ShownAnswer {
         val sum = combinedText.write(answer)
         val units = keysOf(answer.parts.map { it.unit })
-        return ShownAnswer(Kind.Combined, sum.text, units = units, numbers = sum.numbers, plain = sum.plain)
+        val only = answer.parts.singleOrNull()?.let { numbers.write(it.number, Precision.Quantity).value }
+        return ShownAnswer(
+            Kind.Combined,
+            sum.text,
+            units = units,
+            numbers = sum.numbers,
+            plain = sum.plain,
+            long = only?.let { { longCopies.of(answer, it) } },
+        )
     }
 
     private fun fromNow(answer: Answer.FromNow): ShownAnswer {

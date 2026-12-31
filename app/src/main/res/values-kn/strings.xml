@@ -11,6 +11,7 @@
     <string name="copy_number">ಸಂಖ್ಯೆ ಮಾತ್ರ</string>
     <string name="copy_with_units">ಏಕಮಾನದೊಂದಿಗೆ ಸಂಖ್ಯೆ</string>
     <string name="copy_formatted">ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿದ್ದು</string>
+    <string name="copy_precise">ಹೆಚ್ಚಿನ ನಿಖರತೆ, ಅಂಕಿಗಳು: %1$s</string>
     <string name="history">ಇತಿಹಾಸ</string>
     <string name="no_history">ನಿಮ್ಮ ಲೆಕ್ಕಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ</string>
     <string name="back">ಹಿಂದೆ</string>

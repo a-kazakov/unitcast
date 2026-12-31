@@ -11,6 +11,7 @@
     <string name="copy_number">Samo število</string>
     <string name="copy_with_units">Število z enotami</string>
     <string name="copy_formatted">Oblikovano</string>
+    <string name="copy_precise">Visoka natančnost, števk: %1$s</string>
     <string name="history">Zgodovina</string>
     <string name="no_history">Tu bodo prikazani vaši vnosi</string>
     <string name="back">Nazaj</string>

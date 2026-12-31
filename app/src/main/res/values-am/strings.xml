@@ -11,6 +11,7 @@
     <string name="copy_number">ቁጥር ብቻ</string>
     <string name="copy_with_units">ቁጥር ከመለኪያ ጋር</string>
     <string name="copy_formatted">የተቀረጸ</string>
+    <string name="copy_precise">ከፍተኛ ትክክለኛነት፣ አሃዞች፦ %1$s</string>
     <string name="history">ታሪክ</string>
     <string name="no_history">ጥያቄዎችዎ እዚህ ይታያሉ</string>
     <string name="back">ተመለስ</string>

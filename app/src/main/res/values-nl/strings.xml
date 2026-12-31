@@ -11,6 +11,7 @@
     <string name="copy_number">Alleen het getal</string>
     <string name="copy_with_units">Getal met eenheden</string>
     <string name="copy_formatted">Opgemaakt</string>
+    <string name="copy_precise">Hoge precisie, cijfers: %1$s</string>
     <string name="history">Geschiedenis</string>
     <string name="no_history">Hier komt te staan wat je hebt ingevoerd</string>
     <string name="back">Terug</string>

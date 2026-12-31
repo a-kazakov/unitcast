@@ -11,6 +11,7 @@
     <string name="copy_number">సంఖ్య మాత్రమే</string>
     <string name="copy_with_units">యూనిట్‌తో సంఖ్య</string>
     <string name="copy_formatted">ఫార్మాట్ చేసినది</string>
+    <string name="copy_precise">అధిక ఖచ్చితత్వం, అంకెలు: %1$s</string>
     <string name="history">చరిత్ర</string>
     <string name="no_history">మీ లెక్కలు ఇక్కడ కనిపిస్తాయి</string>
     <string name="back">వెనుకకు</string>

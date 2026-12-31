@@ -1,40 +1,48 @@
 package net.akazakov.unitcast.evaluator
 
 import net.akazakov.unitcast.evaluator.EvaluationError.Reason
+import net.akazakov.unitcast.evaluator.RealFunction.Cosine
+import net.akazakov.unitcast.evaluator.RealFunction.HyperbolicCosine
+import net.akazakov.unitcast.evaluator.RealFunction.HyperbolicSine
+import net.akazakov.unitcast.evaluator.RealFunction.Sine
 import net.akazakov.unitcast.evaluator.Scalar.Finite
-import kotlin.math.cos
-import kotlin.math.cosh
-import kotlin.math.sin
-import kotlin.math.sinh
 
 /** The sine of an angle in radians. */
+context(math: RealMath)
 internal fun sine(angle: Scalar): Scalar {
     val (turn, growth) = partsOf(angle)
-    if (growth == 0.0) return Finite(fromDoubleNearZero(sin(turn)))
-    return Finite(fromDoubleNearZero(sin(turn) * cosh(growth)), fromDoubleNearZero(cos(turn) * sinh(growth)))
+    if (growth == null) return Finite(Sine(turn).roundedNearZero())
+    val imaginary = Cosine(turn) * HyperbolicSine(growth)
+    return Finite((Sine(turn) * HyperbolicCosine(growth)).roundedNearZero(), imaginary.roundedNearZero())
 }
 
+context(math: RealMath)
 internal fun cosine(angle: Scalar): Scalar {
     val (turn, growth) = partsOf(angle)
-    if (growth == 0.0) return Finite(fromDoubleNearZero(cos(turn)))
-    return Finite(fromDoubleNearZero(cos(turn) * cosh(growth)), fromDoubleNearZero(-sin(turn) * sinh(growth)))
+    if (growth == null) return Finite(Cosine(turn).roundedNearZero())
+    val imaginary = -Sine(turn) * HyperbolicSine(growth)
+    return Finite((Cosine(turn) * HyperbolicCosine(growth)).roundedNearZero(), imaginary.roundedNearZero())
 }
 
-/** The division happens before anything is rounded, so the tangent of 45° is exactly 1. */
+/** The quotient is rounded, not its parts, so the tangent of 45° is exactly 1. */
+context(math: RealMath)
 internal fun tangent(angle: Scalar): Scalar {
     val (turn, growth) = partsOf(angle)
     val divisor = cosine(angle)
-    val isOrdinary = growth == 0.0 && !divisor.isZero
-    return if (isOrdinary) Finite(fromDoubleNearZero(sin(turn) / cos(turn))) else sine(angle) / divisor
+    val isOrdinary = growth == null && !divisor.isZero
+    return if (isOrdinary) Finite((Sine(turn) / Cosine(turn)).roundedNearZero()) else sine(angle) / divisor
 }
 
-/** The parts of an angle as doubles. An infinite one has no direction. */
-private fun partsOf(angle: Scalar): Pair<Double, Double> = if (angle is Finite) {
-    withinOneTurn(angle.real).toDouble() to angle.imaginary.toDouble()
+/** The parts of an angle, the imaginary one only if there is one. An infinite angle has no direction. */
+context(math: RealMath)
+private fun partsOf(angle: Scalar): Pair<Real, Real?> = if (angle is Finite) {
+    math.of(withinOneTurn(angle.real)) to angle.imaginary.takeIf { it.sign != 0 }?.let(math::of)
 } else {
     fail(Reason.Undefined)
 }
 
+context(_: RealMath)
 internal fun hyperbolicSine(value: Scalar): Scalar = -Scalar.ImaginaryUnit * sine(Scalar.ImaginaryUnit * value)
 
+context(_: RealMath)
 internal fun hyperbolicCosine(value: Scalar): Scalar = cosine(Scalar.ImaginaryUnit * value)

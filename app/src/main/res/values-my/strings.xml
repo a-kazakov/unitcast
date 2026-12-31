@@ -11,6 +11,7 @@
     <string name="copy_number">ဂဏန်းသာ</string>
     <string name="copy_with_units">ယူနစ်ပါသော ဂဏန်း</string>
     <string name="copy_formatted">ပုံစံချထားသော</string>
+    <string name="copy_precise">တိကျမှုမြင့်၊ ဂဏန်းလုံးရေ- %1$s</string>
     <string name="history">မှတ်တမ်း</string>
     <string name="no_history">သင်တွက်ထားသမျှ ဤနေရာတွင် ပေါ်ပါမည်</string>
     <string name="back">နောက်သို့</string>

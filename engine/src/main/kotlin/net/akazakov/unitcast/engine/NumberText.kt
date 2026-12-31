@@ -37,8 +37,8 @@ private const val DIGITS_AFTER_POINT = 12
 internal const val MINUS = '\u2212'
 
 private val twoPlacesFrom = BigDecimal("0.1")
-private val exponentFrom = BigDecimal("1e21")
-private val exponentBelow = BigDecimal("1e-7")
+internal val exponentFrom = BigDecimal("1e21")
+internal val exponentBelow = BigDecimal("1e-7")
 
 /**
  * A number as [text], the same without groups and with an ordinary minus as [plain] text, and the [value] of its digits

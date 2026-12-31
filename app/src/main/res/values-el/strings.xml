@@ -11,6 +11,7 @@
     <string name="copy_number">Μόνο ο αριθμός</string>
     <string name="copy_with_units">Αριθμός με μονάδες</string>
     <string name="copy_formatted">Με μορφοποίηση</string>
+    <string name="copy_precise">Υψηλή ακρίβεια, ψηφία: %1$s</string>
     <string name="history">Ιστορικό</string>
     <string name="no_history">Εδώ θα εμφανίζονται τα ερωτήματά σας</string>
     <string name="back">Πίσω</string>

@@ -195,31 +195,37 @@ internal class UnderstoodQuery(
         answer.kind == ShownAnswer.Kind.FromNow && answer.text.equals(request.text.trim(), ignoreCase = true)
 
     /** The answers for this [result] of the [evaluation], or one for each meaning of the target. */
-    fun answersTo(result: Result): List<ShownAnswer> =
-        if (targets.isEmpty()) formsOf(result).take(request.options.answers) else targets.map(::answerFor)
+    fun answersTo(result: Result): List<ShownAnswer> = if (targets.isEmpty()) {
+        formsOf(result, parsed.tree).take(request.options.answers)
+    } else {
+        targets.map(::answerFor)
+    }
 
     private fun answerFor(target: PossibleTarget): ShownAnswer {
-        val answer = formsOf(target.result).first()
+        val answer = formsOf(target.result, target.tree).first()
         val open = target.readings.zip(targetWords).filter { (_, word) -> word in openWords }.map { it.first }
         val unnamed = open.map(names::nameOf).distinct().filter { it !in answer.text }
         return answer.of(unnamed.joinToString("; "), answer.units + target.readings.mapNotNull(::signedKeyOf))
     }
 
-    private fun formsOf(result: Result): List<ShownAnswer> {
+    /** All forms of the [result] of this [tree]. */
+    private fun formsOf(result: Result, tree: Node): List<ShownAnswer> {
         val options = request.options
         val sets = UnitData.sets.map { it.key }
         val favourites = options.favourites.filterKeys { it in sets || unitOf(it) != null }
         val now = request.now.truncatedTo(ChronoUnit.SECONDS)
         // One more, because one of them may be left out.
         val wanted = AnswerRequest(options.answers + 1, favourites, units, now, here, request.locale.region)
-        val text = AnswerText(request.locale, printer, language.answers, unitText, clearNames, request.rates, unitsIn)
+        val long = LongNumbers(tree, request.rates, here)
+        val text =
+            AnswerText(request.locale, printer, language.answers, unitText, clearNames, request.rates, unitsIn, long)
         return Converter(request.rates).answersTo(result, wanted).map { names.withLengths(text.show(it), unitsOf(it)) }
             .filterNot(::isQuery)
     }
 }
 
 /** What a query is worth with these [readings] of the words in its target, which make it this [tree]. */
-private class PossibleTarget(val readings: List<Reading>, private val tree: Node, val result: Result) {
+private class PossibleTarget(val readings: List<Reading>, val tree: Node, val result: Result) {
     /** Whether other [readings] make the query this [tree] too. Two places can have the same time. */
     fun isSameAs(readings: List<Reading>, tree: Node): Boolean = tree.hasSameMeaningAs(this.tree) &&
         readings.filterIsInstance<ZoneReading>() == this.readings.filterIsInstance<ZoneReading>()

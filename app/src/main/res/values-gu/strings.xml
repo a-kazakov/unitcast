@@ -11,6 +11,7 @@
     <string name="copy_number">ફક્ત સંખ્યા</string>
     <string name="copy_with_units">એકમ સાથે સંખ્યા</string>
     <string name="copy_formatted">ફૉર્મેટ કરેલું</string>
+    <string name="copy_precise">ઉચ્ચ ચોકસાઈ, અંકો: %1$s</string>
     <string name="history">ઇતિહાસ</string>
     <string name="no_history">તમારી ગણતરીઓ અહીં દેખાશે</string>
     <string name="back">પાછળ</string>

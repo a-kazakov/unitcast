@@ -43,6 +43,7 @@ import org.robolectric.RuntimeEnvironment
 
 internal const val STATUS_BAR = 24
 internal const val NAVIGATION_BAR = 24
+private const val WAIT_MILLIS = 10_000L
 
 /** Shows the screen in the window of the test device (use `mdpi`, so 1 px is 1 dp) above a keyboard. */
 internal class ScreenRobot(private val rule: ComposeContentTestRule) {
@@ -91,6 +92,11 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
     fun longPress(answer: SemanticsNodeInteraction) {
         answer.performTouchInput { longClick() }
         rule.waitForIdle()
+    }
+
+    /** The number with many digits appears in the open menu once it is calculated. */
+    fun waitForWays(count: Int) {
+        rule.waitUntil(WAIT_MILLIS) { rule.onAllNodesWithTag(Tags.COPY).fetchSemanticsNodes().size == count }
     }
 
     private fun insets() = WindowInsetsCompat.Builder()

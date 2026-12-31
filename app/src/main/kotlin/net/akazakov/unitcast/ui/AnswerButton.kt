@@ -39,7 +39,7 @@ internal fun AnswerButton(
     content: @Composable () -> Unit,
 ) {
     val copied = stringResource(R.string.copied)
-    val hasChoice = answer.copies.size > 1
+    val hasChoice = answer.copies.size > 1 || answer.mayBePrecise
     Box(
         modifier
             .minimumInteractiveComponentSize()
@@ -58,32 +58,34 @@ internal fun AnswerButton(
         propagateMinConstraints = true,
     ) {
         content()
-        if (copy.isOffered(answer) && !isStale) CopyMenu(answer, copy)
+        if (copy.isOffered(answer) && !isStale) CopyMenu(copy.ways, copy.menu::dismiss) { copy.copy(answer, it) }
     }
 }
 
-/** The ways to copy the [answer], each with the text that it copies. */
+/** The [ways] to copy an answer, each with the text that it copies, or with the beginning of a long number. */
 @Composable
-private fun CopyMenu(answer: ShownAnswer, copy: CopyState) {
-    OpenMenu(onDismiss = copy.menu::dismiss, MenuStart) {
-        answer.copies.forEachIndexed { index, way ->
+private fun CopyMenu(ways: List<AnswerCopy>, onDismiss: () -> Unit, onCopy: (AnswerCopy) -> Unit) {
+    OpenMenu(onDismiss, MenuStart) {
+        ways.forEachIndexed { index, way ->
             DropdownMenuItem(
-                onClick = { copy.copy(answer, way) },
+                onClick = { onCopy(way) },
                 text = {
-                    val style = MaterialTheme.typography.titleMedium.directedAs(way.text)
-                    Text(ShownText(way.text).text.inPosterFont(), style = style)
+                    val style = MaterialTheme.typography.titleMedium.directedAs(way.shown)
+                    Text(ShownText(way.shown).text.inPosterFont(), style = style)
                 },
-                shape = MenuDefaults.itemShape(index, answer.copies.size).shape,
+                shape = MenuDefaults.itemShape(index, ways.size).shape,
                 modifier = Modifier.testTag(Tags.COPY),
-                supportingText = { Text(stringResource(way.way.label())) },
+                supportingText = { Text(way.label()) },
                 contentPadding = WayPadding,
             )
         }
     }
 }
 
-private fun AnswerCopy.Way.label(): Int = when (this) {
-    AnswerCopy.Way.Number -> R.string.copy_number
-    AnswerCopy.Way.WithUnits -> R.string.copy_with_units
-    AnswerCopy.Way.Formatted -> R.string.copy_formatted
+@Composable
+private fun AnswerCopy.label(): String = when (way) {
+    AnswerCopy.Way.Number -> stringResource(R.string.copy_number)
+    AnswerCopy.Way.WithUnits -> stringResource(R.string.copy_with_units)
+    AnswerCopy.Way.Formatted -> stringResource(R.string.copy_formatted)
+    AnswerCopy.Way.Precise -> stringResource(R.string.copy_precise, digits.toString())
 }

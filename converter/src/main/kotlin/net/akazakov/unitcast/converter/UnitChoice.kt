@@ -160,7 +160,7 @@ private fun woven(columns: List<List<Candidate>>): List<Candidate> =
     (0 until columns.maxOf { it.size }).flatMap { row -> columns.mapNotNull { it.getOrNull(row) } }
 
 /** The unit that the evaluator suggests. If it is a product with a short name, such as A·h, only the name is a unit. */
-private fun sourceOf(amount: Amount): Candidate? = candidateOf(amount.source)?.let { unit ->
+internal fun sourceOf(amount: Amount): Candidate? = candidateOf(amount.source)?.let { unit ->
     Families.of(unit, amount.dimension)?.namedLike(unit) ?: unit
 }
 

@@ -128,8 +128,9 @@ class ScreenshotTest {
     @Test
     @Config(qualifiers = "w411dp-h915dp-mdpi")
     fun copy_menu() = captureWindows("copy_menu") {
-        show(result("1234567.891 m in km"), 340)
+        show(result("12345678 m in miles"), 340)
         longPress(rule.onNodeWithTag(Tags.ANSWER))
+        waitForWays(4)
     }
 
     /** The menu of an answer in the list, from right to left. */
@@ -138,6 +139,7 @@ class ScreenshotTest {
     fun arabic_copy_menu() = captureWindows("arabic_copy_menu") {
         showIn("ar", "-5 كم")
         longPress(rule.onAllNodesWithTag(Tags.OPTION).onFirst())
+        waitForWays(4)
     }
 
     /** Each length of the unit in a target is an answer. */

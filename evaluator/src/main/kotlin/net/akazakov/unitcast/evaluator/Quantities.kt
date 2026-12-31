@@ -16,6 +16,7 @@ internal class Quantities(private val conversion: Conversion) {
     /** How many base units a [unit] is. */
     fun factorOf(unit: UnitExpression): Fraction = conversion.factorOf(unit) ?: fail(Reason.MissingRate)
 
+    context(_: RealMath)
     fun quantity(magnitude: Scalar, unit: UnitExpression): Measure {
         val zero = conversion.zeroOf(unit)
         val value = magnitude * factorOf(unit) + zero
@@ -29,6 +30,7 @@ internal class Quantities(private val conversion: Conversion) {
      * The same amount in another form. A value of the inverse dimension becomes its reciprocal. Of several units, a
      * formula continues with the first one.
      */
+    context(_: RealMath)
     fun convert(value: Measure, target: Target): Measure {
         val units = when (target) {
             is Target.Unit -> listOf(target.expression)

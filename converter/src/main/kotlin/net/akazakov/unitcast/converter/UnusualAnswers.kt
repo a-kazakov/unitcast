@@ -2,9 +2,8 @@ package net.akazakov.unitcast.converter
 
 import net.akazakov.unitcast.evaluator.Amount
 import net.akazakov.unitcast.evaluator.Scalar
-import net.akazakov.unitcast.evaluator.direction
-import net.akazakov.unitcast.evaluator.modulus
 import net.akazakov.unitcast.evaluator.numberOf
+import net.akazakov.unitcast.evaluator.polarForm
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.Conversion
@@ -38,5 +37,6 @@ private fun polarForm(value: Scalar.Finite, favourites: Map<String, Double>, con
     val family = checkNotNull(Families.of(angles.first(), angles.first().dimension)) { "no family has angles" }
     val liked = angles.filter { it.key in favourites }.maxByOrNull { favourites.getValue(it.key) }
     val unit = (liked ?: family.members.first()).unit
-    return Answer.Polar(value.modulus(), value.direction() / checkNotNull(conversion.factorOf(unit)), unit)
+    val form = value.polarForm()
+    return Answer.Polar(form.size, form.direction / checkNotNull(conversion.factorOf(unit)), unit)
 }

@@ -82,6 +82,8 @@ public class ShownAnswer(
     private val target: String = "",
     /** The same for other programs, or `null` if the answer is not a number and has none before a unit. */
     private val plain: PlainAnswer? = null,
+    /** Calculates the number with many digits, or `null` if the answer is not one number. */
+    private val long: (() -> AnswerCopy?)? = null,
 ) {
     /** The answer in a form that can be typed again. A sign follows the number without a space. */
     public val text: String = amountText(number, unit)
@@ -94,7 +96,16 @@ public class ShownAnswer(
 
     /** The same answer for a [target], a copy of which is a use of these [units]. */
     internal fun of(target: String, units: List<String>): ShownAnswer =
-        ShownAnswer(kind, number, unit, key, units, numbers, target, plain)
+        ShownAnswer(kind, number, unit, key, units, numbers, target, plain, long)
+
+    /** Whether there can be a [preciseCopy]. */
+    public val mayBePrecise: Boolean get() = long != null
+
+    /**
+     * One more way to copy the answer: its number with many digits, or `null` if there are no more than the other ways
+     * have. It calculates the query again, so it must not run where somebody waits for the interface.
+     */
+    public fun preciseCopy(): AnswerCopy? = long?.invoke()
 
     override fun toString(): String = label
 

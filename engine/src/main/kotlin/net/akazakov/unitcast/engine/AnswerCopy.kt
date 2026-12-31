@@ -1,7 +1,14 @@
 package net.akazakov.unitcast.engine
 
 /** One [way] to copy an answer, and the [text] that it copies. */
-public class AnswerCopy(public val way: Way, public val text: String) {
+public class AnswerCopy(
+    public val way: Way,
+    public val text: String,
+    /** The text for a menu: of a number that nobody reads to the end, only the first digits. */
+    public val shown: String = text,
+    /** How many digits a [long number][Way.Precise] has, or 0. */
+    public val digits: Int = 0,
+) {
     public enum class Way {
         /** Only the number, in a form that spreadsheets and other calculators read. */
         Number,
@@ -11,6 +18,9 @@ public class AnswerCopy(public val way: Way, public val text: String) {
 
         /** As on the screen. */
         Formatted,
+
+        /** Only the number, but with a hundred digits, or with all of them if it ends. */
+        Precise,
     }
 }
 

@@ -11,6 +11,7 @@
     <string name="copy_number">எண் மட்டும்</string>
     <string name="copy_with_units">அலகுடன் எண்</string>
     <string name="copy_formatted">வடிவமைக்கப்பட்டது</string>
+    <string name="copy_precise">உயர் துல்லியம், இலக்கங்கள்: %1$s</string>
     <string name="history">வரலாறு</string>
     <string name="no_history">உங்கள் கணக்குகள் இங்கே தோன்றும்</string>
     <string name="back">பின்செல்</string>

@@ -11,6 +11,7 @@
     <string name="copy_number">صرف عدد</string>
     <string name="copy_with_units">اکائی کے ساتھ عدد</string>
     <string name="copy_formatted">فارمیٹ شدہ</string>
+    <string name="copy_precise">زیادہ درستگی، ہندسے: %1$s</string>
     <string name="history">سرگزشت</string>
     <string name="no_history">آپ کے حساب یہاں نظر آئیں گے</string>
     <string name="back">واپس</string>

@@ -11,6 +11,7 @@
     <string name="copy_number">Vain luku</string>
     <string name="copy_with_units">Luku yksikköineen</string>
     <string name="copy_formatted">Muotoiltuna</string>
+    <string name="copy_precise">Suuri tarkkuus, numeroita: %1$s</string>
     <string name="history">Historia</string>
     <string name="no_history">Tekemäsi laskut näkyvät täällä</string>
     <string name="back">Takaisin</string>

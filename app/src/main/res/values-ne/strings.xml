@@ -11,6 +11,7 @@
     <string name="copy_number">सङ्ख्या मात्र</string>
     <string name="copy_with_units">एकाइसहित सङ्ख्या</string>
     <string name="copy_formatted">ढाँचाबद्ध</string>
+    <string name="copy_precise">उच्च शुद्धता, अङ्कहरू: %1$s</string>
     <string name="history">इतिहास</string>
     <string name="no_history">तपाईंका हिसाबहरू यहाँ देखिनेछन्</string>
     <string name="back">पछाडि</string>
