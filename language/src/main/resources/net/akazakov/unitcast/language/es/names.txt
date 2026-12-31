@@ -20,6 +20,7 @@ decibel|one=decibelio;decibelios|dB|decibel,decibeles
 EUR-cent|one=céntimo de euro;céntimos de euro||céntimo,céntimos,cent,cents,centavo,centavos
 US-cent|one=centavo de dólar;centavos de dólar|¢|centavo,centavos,céntimo,céntimos,cent,cents
 penny|one=penique;peniques||
+kopeck|one=kopek;kopeks||
 turn|one=vuelta;vueltas||
 revolution|one=revolución;revoluciones|rev|rev
 beat|one=latido;latidos||pulsación,pulsaciones
@@ -36,6 +37,7 @@ roentgen|one=roentgen;roentgens|R|
 ton-of-tnt|one=tonelada de TNT;toneladas de TNT|t TNT|
 ton-of-oil|one=tonelada equivalente de petróleo;toneladas equivalentes de petróleo|tep|tep
 diopter|one=dioptría;dioptrías|dpt|
+square-decameter|one=área;áreas||
 +kilogram|kilo,kilos,kgs
 +gram|gr,grs
 +tonne|tonelada,toneladas,ton
@@ -61,3 +63,4 @@ diopter|one=dioptría;dioptrías|dpt|
 =GBP||libra,libras
 =BTC||bitcoin,bitcoins
 +liter-per-100-km|l a los 100 km,litros a los 100 km,litros por cada 100 km,litros cada 100 km,l por 100 km,litros por 100 km
+quintal|one=quintal;quintales||

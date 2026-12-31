@@ -36,5 +36,9 @@
 5 أطنان بالكيلو | 5 metric tons → kilograms
 100 ريال للكيلو | 100 SAR/kilogram
 100 كيلو في الساعة | 100 kilometers/hour
+غدا الساعة 3 | December 31, 2026, 3:00 am Luxembourg
 100 جنية مصري بالدولار | 100 EGP → USD
+3 دونمات إلى متر مربع | 3 dunams → meters^2
 10 ر.س | 10 SAR
+10 متر مربع إلى ft² | 10 meters^2 → feet^2
+6 دونمات في م² | 6 dunams → meters^2

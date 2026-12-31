@@ -19,6 +19,7 @@ import net.akazakov.unitcast.parser.core.search.SearchState
 import net.akazakov.unitcast.parser.core.search.TooComplexException
 import net.akazakov.unitcast.parser.core.search.UnitNameReader
 import net.akazakov.unitcast.parser.core.search.Verdict
+import net.akazakov.unitcast.parser.core.token.AfterDigits
 import net.akazakov.unitcast.parser.core.token.LexicalCheck
 import net.akazakov.unitcast.parser.core.token.Lexicon
 import net.akazakov.unitcast.parser.core.token.NumberSuffixes
@@ -91,14 +92,25 @@ public class QueryParser(
             .distinctBy { it.size }
     }
 
-    private fun wordsOf(tokens: TokenList, query: Query, preferred: List<Reading>) =
-        QueryWords(tokens, lexicon, query.locale.region, preferred, query.choices)
+    private fun wordsOf(
+        tokens: TokenList,
+        query: Query,
+        preferred: List<Reading>,
+        after: AfterDigits = AfterDigits.EveryWord,
+    ) = QueryWords(tokens, lexicon, query.locale.region, preferred, query.choices, after)
 
     private fun suffixesOf(tokens: TokenList, words: QueryWords) =
         NumberSuffixes(language.numberSuffixes, tokens, words)
 
+    /** The words that give way to units after digits only apply if the query has no meaning without them. */
     private fun parse(query: Query, tokens: TokenList, preferred: List<Reading>): ParseResult {
-        val words = wordsOf(tokens, query, preferred)
+        val result = parse(query, tokens, wordsOf(tokens, query, preferred, AfterDigits.UnitsFirst))
+        val words = if (result is ParseResult.Success) null else wordsOf(tokens, query, preferred)
+        val other = words?.takeIf { it.hasWordsBehindUnits }?.let { parse(query, tokens, it) }
+        return other as? ParseResult.Success ?: result
+    }
+
+    private fun parse(query: Query, tokens: TokenList, words: QueryWords): ParseResult {
         val suffixes = suffixesOf(tokens, words)
         val error = LexicalCheck(lexicon, tokens, words, suffixes).error()
         return if (error != null) ParseResult.Failure(error) else search(query, tokens, words, suffixes)
@@ -138,14 +150,6 @@ public class QueryParser(
         val here = language.zones.nameOf(query.zone)
         val moments = MomentAlgebra(now, here, catalog.clock)
         val algebra = Algebra(moments, angles)
-        return RuleContext(
-            now,
-            here,
-            algebra,
-            moments,
-            FunctionCalls(algebra, angles),
-            language,
-            catalog.usualDenominators,
-        )
+        return RuleContext(now, here, algebra, moments, FunctionCalls(algebra, angles), language, catalog)
     }
 }

@@ -1,0 +1,1013 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Luanda|லுவான்டா|லுவாண்டா
+Ouagadougou|அவுகடவ்கு|வாகடூகு
+Bujumbura|புஜும்புரா|புசும்புரா
+Porto-Novo|போர்ட்டோ-நோவோ
+Gaborone|கபோரோன்|காபரோனி
+Kinshasa|கின்ஷசா|கின்ஷாசா
+Lubumbashi|லுபும்பாஷி
+Bangui|பாங்குயீ
+Brazzaville|பிராஸாவில்லி
+Abidjan|அபிட்ஜான்
+Douala|தவுலா
+Djibouti|ஜிபௌட்டி|சீபூத்தீ
+Algiers|அல்ஜியர்ஸ்
+Cairo|கெய்ரோ|எகிப்து
+Laayoune|Laayoune|எல் ஆயுன்
+Addis Ababa|அடிஸ் அபாபா
+Libreville|லிப்ரேவில்லே|லிப்ரவில்
+Accra|அக்ரா
+Banjul|பஞ்சுல்
+Conakry|கோனக்ரே
+Malabo|மாலபோ|மலாபோ
+Bissau, Guinea-Bissau|பிஸாவ்|பிசாவு
+Nairobi|நைரோபி|கென்யா
+Monrovia|மான்ரோவியா|மொன்றோவியா
+Maseru|மசேரு
+Tripoli, Libya|த்ரிபோலி|திரிப்பொலி
+Casablanca|காஸாபிளான்கா|காசாபிளாங்கா
+Bamako|பமாகோ
+Nouakchott|நோவாக்சோட்|நுவாக்சூத்
+Blantyre|பிளான்டையர்
+Maputo|மபுடோ|மபூட்டோ
+Windhoek|வைண்ட்ஹோக்|விந்தோக்
+Niamey|நியாமே|நியாமி
+Lagos, Nigeria|லாகோஸ்
+Kigali|கிகலி|கிகாலி
+Khartoum|கார்டோம்|கார்த்தௌம்
+Freetown|ஃப்ரீடவுன்|பிரீடவுன்
+Dakar|டாகர்|டக்கார்
+Mogadishu|மொகாதிஷு|மொகடிசு
+Juba|ஜுபா
+São Tomé|சாவோ டோமே|சாவோ தொமே
+Mbabane|பபான்|இம்பபான்
+N'Djamena|ஜமேனா
+Lomé|லோம்|லோமே
+Tunis|டுனிஸ்|தூனிஸ்
+Dar es Salaam|தார் எஸ் சலாம்|தாருஸ்ஸலாம்
+Kampala|கம்பாலா
+Johannesburg|ஜோஹன்னஸ்பெர்க்|ஜோகானஸ்பேர்க்|தென் ஆப்பிரிக்கா
+Lusaka|லுசாகா|லுசாக்கா
+Harare|ஹராரே
+Antigua|ஆன்டிகுவா
+Anguilla|அங்குயுலா|அங்கியுலா
+San Juan, Puerto Rico|சான் ஜுவான்|சான் வான்
+Ushuaia|உஷுவாயா
+La Rioja|லா ரியோஜா
+San Luis, Argentina|சான் லூயிஸ்
+Salta|சால்டா
+San Miguel de Tucumán|San Miguel de Tucumán|டுகுமன்
+Mendoza|மென்டோஸா
+Catamarca|கடமார்கா
+Córdoba, Argentina|கார்டோபா
+Buenos Aires|ப்யூனோஸ் ஏர்ஸ்|புவெனஸ் ஐரிஸ்|அர்ஜென்டினா
+Aruba|அரூபா
+Barbados|பார்படாஸ்
+Saint Barthelemy|செயின்ட் பார்தேலெமி
+La Paz, Bolivia|லா பாஸ்
+Kralendijk|கிரெலன்டிஜ்
+Rio Branco|ரியோ பிரான்கோ
+Porto Velho|போர்ட்டோ வெல்ஹோ
+Boa Vista|போவா விஸ்டா
+Manaus|மனாஸ்
+Cuiabá|குயாபே
+Santarém, Brazil|சான்டரெம்
+Campo Grande, Mato Grosso do Sul|கேம்போ கிராண்டே
+Belém|பெலெம்
+Araguaína|அரகுவாய்னா
+Sao Paulo|சாவோ பவுலோ|சாவோ பாவுலோ
+Bahia|பாஹியா
+Fortaleza|ஃபோர்டாலெசா
+Maceió|மேசியோ
+Recife|ரெஸிஃபி|ரெசிஃபி
+Nassau|நசவ்|நேசோ
+Belize|பெலிஸ்
+Whitehorse|வொயிட்ஹார்ஸ்
+Vancouver, British Columbia|வான்கூவர்
+Edmonton|எட்மான்டான்|எட்மன்டன்
+Regina|ரெஜினா|ரெஜைனா
+Winnipeg|வின்னிபெக்|வினிப்பெக்
+Toronto|டொரொன்டோ|ரொறன்ரோ
+Iqaluit|இகாலூயித்
+Halifax, Nova Scotia|ஹலிஃபேக்ஸ்
+St. John's, Canada|செயின்ட் ஜான்ஸ்
+Punta Arenas|புன்டா அரீனாஸ்
+Santiago|சாண்டியாகோ|சிலி
+Bogota|போகோடா|பொகோட்டா|கொலம்பியா
+Costa Rica|கோஸ்டா ரிகா|கோஸ்டாரிகா
+Havana|ஹவானா|அவானா
+Curacao|க்யூராகோ|குராகவ்
+Dominica|டொமினிகா
+Santo Domingo|சாண்டோ டோமிங்கோ
+Guayaquil|குவாயகில்
+Grenada|கிரனடா|கிரனெடா
+Cayenne|கெய்ன்|கயேன்
+Guadeloupe|கவுடேலூப்|க்வாதேலோப்
+Guatemala|கவுதமாலா
+Guyana|கயானா
+Tegucigalpa|தெகுசிகல்பா|டெகுசிகல்பா
+Port-au-Prince|போர்ட்-அவ்-பிரின்ஸ்|போர்ட்-ஓ-பிரின்ஸ்
+Jamaica|ஜமைக்கா
+Saint Lucia|செயின்ட் லூசியா
+Marigot|மாரிகாட்|மரிகாட்
+Martinique|மார்ட்டினிக்|மார்டினிக்
+Montserrat|மான்செரேட்|மாண்ட்செராட்
+Tijuana|டிஜுவானா
+Hermosillo|ஹெர்மோசிலோ
+Ciudad Juárez|சியுடாட் வாரஸ்
+Mazatlán|மஸட்லன்
+Chihuahua|சுவாவா
+Monterrey|மான்டெர்ரே
+Mexico City|மெக்ஸிகோ நகரம்|மெக்சிகோ
+Heroica Matamoros|Heroica Matamoros|மடமோராஸ்
+Mérida, Mexico|மெரிடா
+Cancún|கன்குன்
+Managua|மானாகுவா|மனாகுவா
+Panama|பனாமா
+Lima|லிமா|பெரு
+Puerto Rico|பியூர்டோ ரிகோ
+Asunción|அஸன்சியன்|அசுன்சியோன்
+Paramaribo|பரமரிபோ|பரமாரிபோ
+El Salvador|எல் சால்வடோர்|எல் சால்வடார்
+Port of Spain|போர்ட் ஆஃப் ஸ்பெயின்|போர்ட் ஆஃப் ஸ்பெய்ன்
+Anchorage|அங்கோரேஜ்|ஏங்கரெஜ்
+Juneau|ஜுனியூ
+Los Angeles|லாஸ் ஏஞ்சல்ஸ்|லாஸ் ஏஞ்சலஸ்
+Boise|போய்ஸ்|பொய்சி
+Phoenix|ஃபீனிக்ஸ்|பீனிக்ஸ்
+Denver|டென்வர்
+Chicago|சிகாகோ
+Indianapolis|இண்டியானாபொலிஸ்
+Louisville|லூயிஸ்வில்லே|லூயிவில்
+Detroit|டெட்ராய்ட்|டிட்ராயிட்
+New York|நியூயார்க்|நியூயார்க் நகரம்
+Montevideo|மான்டேவீடியோ|மொண்டேவீடியோ
+Caracas|கரகாஸ்|கரகஸ்
+Dubai|துபாய்|ஐக்கிய அரபு அமீரகம்|துபை
+Kabul|காபூல்
+Yerevan|ஏரேவன்|யெரெவான்
+Baku|பாக்கூ|பாக்கு
+Dhaka|டாக்கா|பங்களாதேஷ்
+Bahrain|பஹ்ரைன்
+Bandar Seri Begawan|பண்டர் செரி பெகாவான்|புருனே
+Thimphu|திம்பு
+Ürümqi|உருமுச்சி
+Shanghai|ஷாங்காய்|சாங்காய்
+Nicosia|நிகோசியா|நிக்கோசியா
+Tbilisi|த்பிலிசி|திபிலீசி
+Hong Kong|ஹாங்காங்|ஆங்காங்
+Jakarta|ஜகார்த்தா|இந்தோனேசியா
+Pontianak|போன்டியானாக்
+Makassar|மக்கஸர்
+Jayapura|ஜெயபூரா
+Jerusalem|ஜெருசலேம்|எருசலேம்|இஸ்ரேல்
+Kolkata|கொல்கத்தா
+Baghdad|பாக்தாத்|பக்தாத்
+Tehran|டெஹ்ரான்|தெஹ்ரான்
+Amman|அம்மான்
+Tokyo|டோக்கியோ|ஜப்பான்
+Bishkek|பிஷ்கெக்|பிசுக்கெக்
+Phnom Penh|ஃப்னோம் பென்|புனோம் பென்
+Pyongyang|பியாங்யாங்|பியொங்யாங்
+Seoul|சியோல்|தென் கொரியா
+Kuwait|குவைத்
+Aktau|Aktau|அக்தவ்
+Oral|ஓரல்
+Atyrau|அடிரா
+Aktobe|Aktobe|அக்டோப்
+Kostanay|Kostanay|கோஸ்டானே
+Qyzylorda|கிஸிலோர்டா
+Almaty|அல்மாதி
+Vientiane|வியன்டியன்|வியஞ்சான்
+Beirut|பெய்ரூட்|பெய்ரூத்
+Colombo, Sri Lanka|கொழும்பு
+Yangon|யங்கோன்|ரங்கூன்
+Ulaanbaatar|உலான்பாட்டர்|மங்கோலியா
+Macau|மகாவு
+Kuala Lumpur|கோலாலம்பூர்|மலேசியா
+Kuching|குசிங்
+Muscat|மஸ்கட்|மஸ்கத்
+Manila|மணிலா|பிலிப்பைன்ஸ்
+Karachi|கராச்சி|பாகிஸ்தான்
+Gaza|காஸா|காசா
+Hebron|ஹெப்ரான்|எபிரோன்
+Qatar|கத்தார்
+Yekaterinburg|யெகாடிரின்பர்க்
+Omsk|ஓம்ஸ்க்
+Novosibirsk|நோவோசீபிர்ஸ்க்
+Barnaul|பார்னால்
+Tomsk|டாம்ஸ்க்
+Novokuznetsk|நோவோகுஸ்நெட்ஸ்க்
+Krasnoyarsk|கிராஸ்னோயார்க்ஸ்
+Irkutsk|இர்குட்ஸ்க்
+Chita, Russia|சிடா
+Yakutsk|யகுட்ஸ்க்
+Vladivostok|விளாடிவொஸ்தோக்|விலாடிவொஸ்டொக்
+Magadan|மகதன்
+Kamchatka|காம்சட்கா
+Anadyr|அனடீர்
+Riyadh|ரியாத்|சவுதி அரேபியா
+Singapore|சிங்கப்பூர்
+Damascus|டமாஸ்கஸ்|திமிஷ்கு
+Bangkok|பாங்காக்|பேங்காக்|தாய்லாந்து
+Dushanbe|துஷன்பே
+Dili|டிலி
+Ashgabat|அஷ்காபாத்|அசுகாபாத்
+Taipei|தாய்பே|தைவான்
+Samarkand|சமார்கண்ட்
+Tashkent|தாஷ்கண்ட்|தாஷ்கந்து|உஸ்பெகிஸ்தான்
+Ho Chi Minh City|Ho Chi Minh City|ஹோ சி மின் சிட்டி
+Aden|ஏடன்
+Bermuda|பெர்முடா
+Cabo Verde|Cabo Verde|கேப் வெர்டே
+Stanley, Falkland Islands|ஸ்டேன்லி|இசுடான்லி
+Reykjavik|ரேக்ஜாவிக்|ரெய்க்யவிக்
+Azores|அசோரஸ்
+Madeira|மடிரா
+Saint Helena|செயின்ட் ஹெலெனா
+Perth|பெர்த்|பேர்த்
+Darwin|டார்வின்
+Adelaide|அடிலெய்ட்|அடிலெயிட்
+Melbourne|மெல்போர்ன்
+Hobart|ஹோபர்ட்|ஹோபார்ட்
+Sydney|சிட்னி
+Brisbane|பிரிஸ்பேன்
+Andorra|அண்டோரா|அன்டோரா
+Tirana|டிரானா|திரானே
+Vienna|வியன்னா|ஆஸ்திரியா
+Mariehamn|மரிஹம்
+Sarajevo|சரயேவோ|சாரயேவோ
+Brussels|புரூசல்ஸ்|பெல்ஜியம்
+Sofia|சோஃபியா|சோஃவியா
+Minsk|மின்ஸ்க்
+Zurich|ஜூரிச்|சூரிக்கு|ஸ்விட்சர்லாந்து
+Prague|ப்ராக்|செசியா
+Berlin|பெர்லின்|ஜெர்மனி
+Copenhagen|கோபன்ஹேகன்|டென்மார்க்
+Tallinn|டலின்|தாலின்
+Madrid|மேட்ரிட்|மத்ரித்|ஸ்பெயின்
+Helsinki|ஹெல்சிங்கி|எல்சிங்கி|பின்லாந்து
+Paris|பாரீஸ்|பாரிஸ்|பிரான்ஸ்
+London, United Kingdom|லண்டன்|இலண்டன்
+Guernsey|கர்னஸே|கெர்ன்சி
+Gibraltar|ஜிப்ரால்டர்
+Athens, Greece|ஏதன்ஸ்|ஏதென்ஸ்
+Zagreb|ஸக்ரெப்|சாகிரேப்
+Budapest|புடாபெஸ்ட்|ஹங்கேரி
+Dublin, Ireland|டப்ளின்|டப்லின்
+Isle of Man|ஐல் ஆஃப் மேன்
+Rome|ரோம்|இத்தாலி
+Jersey|ஜெர்சி
+Vaduz|வதுஸ்
+Vilnius|வில்னியஸ்
+Luxembourg|லக்சம்பர்க்|லக்ஸ்சம்பர்க்
+Riga|ரிகா|ரீகா
+Monaco|மொனாக்கோ
+Chisinau|சிசினவ்
+Podgorica|போட்கோரிகா|பொட்கொரிக்கா
+Skopje|ஸ்கோப்ஜே
+Malta|மால்டா
+Amsterdam|ஆம்ஸ்ட்ரடாம்|ஆம்ஸ்டர்டம்|நெதர்லாந்து
+Oslo|ஓஸ்லோ|ஒஸ்லோ|நார்வே
+Warsaw|வார்ஸா|போலந்து
+Lisbon|லிஸ்பன்|போர்ச்சுக்கல்
+Bucharest|புசாரெஸ்ட்|ருமேனியா
+Belgrade|பெல்கிரேட்|பெல்கிறேட்
+Kaliningrad|கலினின்கிராட்
+Moscow|மாஸ்கோ|ரஷ்யா
+Volgograd|வோல்கோகிராட்
+Saratov|சரடோவ்
+Astrakhan|அஸ்ட்ராகான்
+Ulyanovsk|உல்யானோஸ்க்
+Kirov, Kirov Oblast|கிரோவ்
+Samara, Russia|சமாரா
+Stockholm|ஸ்டாக்ஹோம்|ஸ்வீடன்
+Ljubljana|ஜுப்லானா|லியுப்லியானா
+Bratislava|பிரடிஸ்லாவா|பிராத்திஸ்லாவா
+San Marino|சான் மரினோ|செயின்ட் மரினோ நகரம்
+Istanbul|இஸ்தான்புல்
+Kyiv|கீவ்|உக்ரைன்
+Simferopol|சிம்ஃபெரோபோல்|சிம்ஃபெரோப்போல்
+Vatican|வாடிகன்
+Antananarivo|ஆண்டனநரிவோ|அண்டனானரீவோ
+Mauritius|மொரிஷியஸ்|மொரிசியஸ்
+Maldives|மாலத்தீவுகள்|மாலத்தீவு
+Reunion|ரீயூனியன்
+Mayotte|மயோட்டி|மயோட்
+Honolulu|ஹோனோலூலூ|ஹொனலுலு
+Pago Pago|பேகோ பேகோ|பாகோ பாகோ
+Rarotonga|ரரோடோங்கா
+Galapagos|கலபகோஸ்
+Fiji|ஃபிஜி
+Guam|குவாம்
+Tarawa|தராவா
+Majuro|மஜுரோ
+Saipan|சைபன்
+Noumea|நோவுமியா|நூமியா
+Norfolk, Virginia|நார்ஃபோக்
+Nauru|நவ்ரூ|நௌரு
+Niue|நியு|நியுவே
+Auckland|ஆக்லாந்து|ஆக்லன்ட்
+Tahiti|தஹிதி
+Port Moresby|போர்ட் மோர்ஸ்பை|பப்புவா நியூ கினியா
+Pitcairn|பிட்கெய்ர்ன்|பிட்கெய்ர்ன் தீவுகள்
+Palau|பாலவ்|பாலோ
+Funafuti|ஃபுனாஃபுடி
+Apia|அபியா|ஆப்பியா
+Afghanistan|ஆஃப்கானிஸ்தான்
+Albania|அல்பேனியா
+Armenia|அர்மேனியா
+Angola|அங்கோலா
+American Samoa|அமெரிக்க சமோவா
+Canberra|கான்பரா|ஆஸ்திரேலியா
+Aland Islands|ஆலந்து தீவுகள்
+Azerbaijan|அசர்பைஜான்
+Burkina Faso|புர்கினா ஃபாஸோ
+Bulgaria|பல்கேரியா
+Burundi|புருண்டி
+Benin|பெனின்
+Bolivia|பொலிவியா
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |கரீபியன் நெதர்லாந்து
+Brasilia|பிரசிலியா|பிரேசில்
+Bahamas|பஹாமாஸ்
+Bhutan|பூடான்
+Botswana|போட்ஸ்வானா
+Belarus|பெலாரஸ்
+Ottawa|ஒட்டாவா|கனடா
+Central African Republic|மத்திய ஆப்ரிக்கக் குடியரசு
+Ivory Coast|Ivory Coast|கோட் தி’வாயர்
+Cook Islands|குக் தீவுகள்
+Cameroon|கேமரூன்
+Beijing|பெய்ஜிங்|சீனா
+Cuba|கியூபா
+Christmas Island|கிறிஸ்துமஸ் தீவு
+Cyprus|சைப்ரஸ்
+Dominican Republic|டொமினிகன் குடியரசு
+Algeria|அல்ஜீரியா
+Quito|கித்தோ|ஈக்வடார்
+Estonia|எஸ்டோனியா
+Western Sahara|மேற்கு சஹாரா
+Eritrea|எரிட்ரியா
+Ethiopia|எத்தியோப்பியா
+Falkland Islands|ஃபாக்லாந்து தீவுகள்
+Palikir|Palikir|மைக்ரோனேஷியா
+Faroe Islands|ஃபாரோ தீவுகள்
+Gabon|கேபான்
+London|London|யுனைடெட் கிங்டம்|யூகே
+Tbilisi, Georgia|த்பிலிசி|திபிலீசி|ஜார்ஜியா
+French Guiana|பிரெஞ்சு கயானா
+Ghana|கானா
+Greenland|கிரீன்லாந்து
+Gambia|காம்பியா
+Guinea|கினியா
+Equatorial Guinea|ஈக்வடோரியல் கினியா
+Athens|Athens|கிரீஸ்
+Guinea-Bissau|கினியா-பிஸ்ஸாவ்
+Honduras|ஹோண்டூராஸ்
+Croatia|குரோஷியா
+Haiti|ஹைட்டி
+Canary Islands|கேனரி தீவுகள்
+Dublin|Dublin|அயர்லாந்து
+India|இந்தியா|மும்பை|தில்லி|புது தில்லி
+Iraq|ஈராக்
+Iran|ஈரான்
+Iceland|ஐஸ்லாந்து
+Jordan|ஜோர்டான்
+Kyrgyzstan|கிர்கிஸ்தான்
+Cambodia|கம்போடியா
+Kiribati|கிரிபாட்டி
+Comoros|கோமரோஸ்
+North Korea|வட கொரியா
+Cayman Islands|கெய்மென் தீவுகள்
+Kazakhstan|கஸகஸ்தான்
+Laos|லாவோஸ்
+Lebanon|லெபனான்
+Liechtenstein|லிச்செண்ஸ்டெய்ன்
+Sri Lanka|இலங்கை
+Liberia|லைபீரியா
+Lesotho|லெசோதோ
+Lithuania|லிதுவேனியா
+Latvia|லாட்வியா
+Libya|லிபியா
+Morocco|மொராக்கோ
+Moldova|மால்டோவா
+Montenegro|மான்டேனெக்ரோ
+Saint Martin|செயின்ட் மார்ட்டீன்
+Madagascar|மடகாஸ்கர்
+Marshall Islands|மார்ஷல் தீவுகள்
+North Macedonia|வடக்கு மாசிடோனியா
+Mali|மாலி
+Nay Pyi Taw|Nay Pyi Taw|மியான்மர் (பர்மா)
+Macao|மகாவ்|மக்காவு
+Northern Mariana Islands|வடக்கு மரியானா தீவுகள்
+Mauritania|மௌரிடானியா
+Malawi|மலாவி
+Mozambique|மொசாம்பிக்
+Namibia|நமீபியா
+New Caledonia|நியூ கேலிடோனியா
+Niger|நைஜர்
+Norfolk Island|நார்ஃபோக் தீவு
+Lagos|Lagos|நைஜீரியா
+Nicaragua|நிகரகுவா
+Kathmandu|காட்மாண்டு|நேபாளம்
+Wellington|Wellington|நியூசிலாந்து
+Oman|ஓமன்
+French Polynesia|பிரெஞ்சு பாலினேஷியா
+Palestinian Territory|Palestinian Territory|பாலஸ்தீனிய பிரதேசங்கள்|பாலஸ்தீனம்
+Paraguay|பராகுவே
+Serbia|செர்பியா
+Rwanda|ருவாண்டா
+Solomon Islands|சாலமன் தீவுகள்
+Seychelles|சீஷெல்ஸ்
+Sudan|சூடான்
+Slovenia|ஸ்லோவேனியா
+Slovakia|ஸ்லோவாகியா
+Sierra Leone|சியாரா லியோன்
+Senegal|செனெகல்
+Somalia|சோமாலியா
+Suriname|சுரினாம்
+South Sudan|தெற்கு சூடான்
+Sint Maarten|சின்ட் மார்டென்
+Syria|சிரியா
+Eswatini|எஸ்வாட்டீனி
+Chad|சாட்
+Togo|டோகோ
+Tajikistan|தஜிகிஸ்தான்
+Timor Leste|திமோர்-லெஸ்தே
+Turkmenistan|துர்க்மெனிஸ்தான்
+Tunisia|டுனிசியா
+Tonga|டோங்கா
+Turkey|Turkey|துருக்கியே
+Tuvalu|துவாலு
+Tanzania|தான்சானியா
+Uganda|உகாண்டா
+Washington D.C.|Washington D.C.|அமெரிக்கா|யூஎஸ்
+Uruguay|உருகுவே
+Vatican City|வாடிகன் நகரம்
+Venezuela|வெனிசுலா
+British Virgin Islands|பிரிட்டீஷ் கன்னித் தீவுகள்
+U.S. Virgin Islands|யூ.எஸ். கன்னித் தீவுகள்
+Ho Chi Minh|Ho Chi Minh|வியட்நாம்
+Vanuatu|வனுவாட்டு
+Samoa|சமோவா
+Kosovo|கொசோவோ
+Yemen|ஏமன்
+Zambia|ஜாம்பியா
+Zimbabwe|ஜிம்பாப்வே
+Chongqing|சோங்கிங்
+Chengdu|செங்டூ
+Guangzhou|குவாங்சோ
+Shenzhen|சென்ச்சென்
+Tianjin|தியான்ஜின்
+Wuhan|வுகான்
+Lahore|லாகூர்
+Hangzhou|காங்சூ
+Dongguan|டொங்குவான்
+Nanjing|நாஞ்சிங்
+Shenyang|சென்யாங்
+Foshan|பொசன்
+Bengaluru|பெங்களூர்
+Hanoi|ஹனோய்
+Qingdao|குயிங்தவோ
+Hyderabad, India|ஹைதராபாத்
+Rio de Janeiro|இரியோ டி செனீரோ
+Suzhou|சுசோ
+Zhengzhou|செங்சவு
+Ahmedabad|அகமதாபாத்
+Alexandria|அலெக்சாந்திரியா
+Kano|கனோ
+Cape Town|கேப் டவுன்
+Peshawar|பெசாவர்
+Jeddah|ஜித்தா
+Surat|சூரத்
+Chittagong|சிட்டகொங்
+Ankara|அங்காரா
+Rawalpindi|இராவல்பிண்டி
+Durban|டர்பன்
+Pune|புணே
+Jaipur|செய்ப்பூர்
+Incheon|இங்கியோன்
+Kanpur|கான்பூர்
+Belo Horizonte|பெலோ அரிசாஞ்ச்
+Abuja|அபுஜா
+Bandung|பண்டுங்
+Medan|மேடான்
+Lucknow|இலக்னோ
+Nagpur|நாக்பூர்
+Houston|ஹியூஸ்டன்
+Mashhad|மசுகாத்
+Coimbatore|கோயம்புத்தூர்
+Pretoria|பிரிட்டோரியா
+Aleppo|அலெப்போ
+Medellín|மெதெயின்
+Indore|இந்தோர்
+Sapporo|சப்போரோ
+Curitiba|குரிடிபே
+Vadodara|வடோதரா
+Abu Dhabi|Abu Dhabi|அபுதாபி
+Sharjah city|சார்ஜா
+Bhopal|போபால்
+Pimpri-Chinchwad|பிம்பிரி-சிஞ்ச்வடு
+Soweto|சோயிட்டோ
+Semarang|செமாராங்
+Barcelona, Spain|பார்செலோனா
+Patna|பாட்னா
+Mosul|மோசுல்
+Rabat|ரபாத்
+Ludhiana|லூதியானா
+Philadelphia|பிலடெல்பியா
+Quetta|குவெட்டா
+Isfahan|இசுபகான்
+San Antonio|சான் அந்தோனியோ
+Kobe|கோபே
+Munich|மியூனிக்
+Khulna|குல்னா
+Nashik|நாசிக்
+Madurai|மதுரை
+Kyoto|கியோத்தோ
+Karaj|கராஜ்
+Tirunelveli|திருநெல்வேலி
+Agra|ஆக்ரா
+San Diego|சான் டியேகோ
+Rajkot|ராஜ்கோட்
+Milan|மிலன்
+Najafgarh|நஜாப்கர்
+Jamshedpur|ஜம்சேத்பூர்
+Dallas|டாலஸ்
+Calgary|கால்கரி
+Madinah|Madinah|மதீனா
+Yaoundé|யாவுண்டே
+Pimpri|பிம்பிரி
+Dombivali|டோம்பிவலி
+Meerut|மீரட்
+Karbala|கர்பலா
+Mandalay|மண்டலை
+Srinagar|சிறிநகர்
+Ghaziabad|காசியாபாத்
+Arequipa|அரேக்கிப்பா
+Varanasi|வாரணாசி
+Amritsar|அமிர்தசரஸ்
+Birmingham, United Kingdom|பர்மிங்காம்
+Vijayawada|விசயவாடா
+Ranchi|ராஞ்சி
+Lilongwe|லிலொங்வே
+Jabalpur|ஜபல்பூர்
+Prayagraj|அலகாபாத்
+Visakhapatnam|விசாகப்பட்டினம்
+Jodhpur|சோத்பூர்
+Raipur, India|ராய்ப்பூர்
+Cologne|கோல்ன்
+Tiruchirappalli|திருச்சிராப்பள்ளி
+Jacksonville, Florida|ஜாக்சன்வில்
+Fort Worth|வொர்த் கோட்டை
+Kota, India|கோட்டா
+San Jose, California|சான் ஹொசே
+Lviv|லிவீவ்
+Austin|ஆஸ்டின்
+Mysuru|மைசூர்
+São Luís|சாவோ லூயிசு
+Columbus, Ohio|கொலம்பஸ்
+Charlotte|சார்லட்
+Naples, Italy|நாபொலி
+Donetsk, Ukraine|தோனெத்ஸ்க்
+Qom|குவோம்
+Gurugram|குர்காவுன்
+Marseille|மர்சேய்
+Jalandhar|ஜலந்தர்
+Rotterdam|ராட்டர்டேம்
+Lhasa|லாசா
+Johor Bahru|ஜொகூர் பாரு
+Turin|துரின்
+Ahvaz|ஆக்வாசு
+San Francisco|சான் பிரான்சிஸ்கோ
+Valencia, Spain|வாலேன்சியா
+Seattle|சியாட்டில்
+Dodoma|டொடோமா
+Ipoh|ஈப்போ
+Benghazi|பங்காசி
+Shah Alam|ஷா ஆலாம்
+Nashville|நாஷ்வில்
+Ta'if|டைப்
+Seville|Seville|செவீயா
+Oklahoma City|ஓக்லஹோமா நகரம்
+Cotonou|கொட்டொனௌ
+Gorakhpur|கோரக்பூர்
+Wroclaw|விராத்ஸ்சாஃப்
+Guntur|குண்டூர்
+Boston|பாஸ்டன்
+Portland, Oregon|போர்ட்லன்ட்
+Las Vegas|லாஸ் வேகஸ்
+Likasi|லிகாசி
+Memphis|மெம்ஃபிஸ்
+Glasgow|கிளாஸ்கோ
+Düsseldorf|தியூசல்டோர்ஃபு
+Stuttgart|இசுடுட்கார்ட்
+Islamabad|இஸ்லாமாபாத்
+Jamnagar|ஜாம்நகர்
+Pokhara|பொக்காரா
+Essen|எசன்
+Málaga|மாலாகா
+Baltimore|பால்ட்டிமோர்
+Manchester, United Kingdom|மான்செஸ்டர்
+Albuquerque|Albuquerque|ஆல்புகெர்க்கி
+Asmara|அஸ்மாரா
+Milwaukee|மில்வாக்கி
+Pristina|பிரிஸ்டினா
+Poznan|போசுனான்
+Québec|கியூபெக் நகரம்
+Antwerp|ஆண்ட்வெர்ப்
+San Salvador|சான் சல்வடோர்
+Van|வான்
+Sacramento|சேக்ரமெண்டோ
+Lyon|லியோன்
+Ulhasnagar|உல்ஹசநகர்
+Nuremberg|நியூரம்பெர்க்
+Ujjain|உஜ்ஜைன்
+Edinburgh|எடின்பரோ
+Toulouse|துலூஸ்
+Atlanta|அட்லான்டா
+Kikwit|கிகிவிட்
+Leipzig|லைப்சிக்
+Homyel|கோமெல்
+Mangaluru|மங்களூர்
+Liverpool|லிவர்பூல்
+Gdansk|கதான்ஸ்க்
+Miami|மயாமி
+Najaf|நஜாப்
+Raleigh|ராலீ
+Kansas City, Missouri|கேன்சஸ் நகரம்
+Mandaluyong|மண்டலுயோங்
+Kurnool|கர்னூல்
+Tel Aviv|டெல் அவீவ்
+Cusco|குசுக்கோ
+Luxor|அல்-உக்சுர்
+Tver|திவெர்
+Oakland|ஓக்லண்ட்
+Christchurch|கிறைஸ்ட்சேர்ச்
+Alor Setar|Alor Setar|அலோர் ஸ்டார்
+Minneapolis|மினியாப்பொலிஸ்
+Agartala|அகர்தலா
+Lobito|லோபிடு
+Khamis Mushait|கமீசு முசைத்
+Wellington, New Zealand|வெலிங்டன்
+Bhawana|பாவாணா
+Seremban|சிரம்பான்
+Cardiff|கார்டிஃப்
+Bharatpur, Nepal|பாரெட்புற்
+Cleveland, Ohio|கிளீவ்லன்ட்
+New Orleans|நியூ ஓர்லென்ஸ்
+Mingora|மிங்கோரா
+Muzaffarpur|முசாபர்பூர்
+Belfast|பெல்பாஸ்ட்
+Doha|தோகா
+Nice|நீஸ்
+Randburg|ரேண்ட்பர்க்
+Orlando|ஒர்லாண்டோ
+Chanda|Chanda|சந்திரப்பூர்
+Roodepoort|ரூடிபூர்ட்
+Córdoba, Spain|Córdoba, Spain|குர்துபா
+Alwar|அல்வார்
+Cincinnati|சின்சினாட்டி
+Pittsburgh|பிட்ஸ்பர்க்
+Saint Paul, Minnesota|செயின்ட் பால்
+Augsburg|ஔசுபூர்கு
+San Pablo, Philippines|சான்  பப்லோ
+Boma|போமா
+Darbhanga|தர்பங்கா
+Rufisque|ருபிஸ்க்யு
+Lincoln, Nebraska|லிங்கன்
+Bergen, Norway|பேர்கன்
+Thanjavur|தஞ்சாவூர்
+Haifa|கைஃபா
+Valparaíso, Chile|வல்பெய்ரசோவ்
+Purnia|பூர்ணியா
+Newark, New Jersey|நுவார்க்
+Madison, Wisconsin|மேடிசன்
+Bukhara|புகாரா
+St Louis, Missouri|செயின்ட் லூயிஸ்
+Poltava|போல்தாவா
+Bedok New Town|Piṭōk
+Yamoussoukro|யாமூசூக்ரோ
+Strasbourg|ஸ்திராஸ்பூர்க்
+Baguio|Baguio|பாகியோ
+Gijón|கிகோன்
+Petah Tikva|பெடஹ் டிக்வா
+Dessie|டெஸ்ஸி
+Durg|துர்க்
+Sengkang|செங்காங்
+Bordeaux|பொர்தோ
+Aachen|ஆஃகன்
+Jurong Town|ஜூரோங்
+Chandler|சண்ட்லெர்
+Buffalo|பஃபலோ
+Begusarai|பேகூசராய்
+Jimma|ஜீம்மா
+Klang|கிள்ளான்
+Lille|லீல்
+Sylhet|சில்ஹெட்
+Garland|கார்லண்ட்
+Irving|இர்விங்
+Georgetown, Guyana|ஜோர்ஜ்டவுண்
+Karur|கரூர்
+Granada, Spain|கிரனாதா
+Magugpo Poblacion|Magugpo Poblacion|டாகும்
+Fremont, California|பிரேமாண்ட்
+Yishun New Town|யீசூன் புதிய நகரம்
+Ashdod|அஸ்தோது
+Netanya|நத்தானியா
+Rennes|ரேன்
+Baton Rouge|பாடன் ரூஜ்
+Richmond, Virginia|ரிச்மண்ட்
+Puerto Vallarta|புயெர்டோ வல்லார்ட்ட
+Concepción, Chile|கன்செப்சியான்
+Kanchipuram|காஞ்சிபுரம்
+Oviedo, Spain|ஒவியேதோ
+Dehiwala-Mount Lavinia|தெகிவளை-கல்கிசை
+Eluru|ஏலூரு
+Salt Lake City|சால்ட் லேக் நகரம்
+Des Moines, Iowa|டி மொயின்
+Gojra|குஜ்ரா
+Bukit Mertajam|புக்கிட் மெர்தாஜாம்
+Panabo|பனோபா
+Anand|ஆனந்த்
+Ongole|ஓங்கோல்
+Oxnard|ஆக்ஸ்நார்ட்
+Moreno Valley|மோரெனோ வாலி
+Punggol|பொங்கோல்
+Cabo San Lucas|கோபோ சான் லூகாஸ்
+Little Rock|லிட்டில் ராக்
+Tallahassee|டலஹாசி
+Bulandshahr|புலந்தசகர்
+Almería|அல்மேரீயா
+Montgomery, Alabama|மான்ட்கமரி
+Bago City|பாகோ
+Peoria, Arizona|பேயோரிய
+Ashaiman|அஷியாமண்
+Providence|பிராவிடென்ஸ்
+Beersheba|பீர்சேபா
+Raebareli|ரேபரேலி
+Le Havre|லே ஆவர்
+Breda|பிரெடா
+Oradea|ஒராதேயா
+Sacaba|சாக் ஆபா
+Chandannagar|சந்தன்நகர்
+Berazategui|பெராஸ்ட்டேகுய்
+Basel|பேசெல்
+Uppsala|உப்சாலா
+Pathankot|பட்டான்கோட்
+Santander|சான்தான்தேர்
+Shimla|சிம்லா
+Myeik|மேய்க்க
+Quillacollo|குல்லாக் ஒல்லோ
+Jaffna|யாழ்ப்பாணம்
+Toulon|துலோன்
+Hasilpur|ஹாசில்ப்பூர் டேஹஸில்
+Tonk|டாங்க்
+Udupi|உடுப்பி
+Corona, California|கோரோனோ
+Oxford, United Kingdom|ஆக்சுபோர்டு
+Kunduz|கண்டசு
+Grenoble|கிரனோபிள்
+George Town, Malaysia|ஜார்ஜ் டவுன்
+Hayward|ஹேய்வார்டு
+Saharsa|சகார்சா
+York, United Kingdom|யார்க்
+Vidisha|விதிஷா
+Tema|தேமா
+Port Louis|போர்ட் லூயிஸ்
+Hassan|ஹாசன்
+Bumba|பூம்பா
+Jackson, Mississippi|ஜாக்சன்
+Pomona|பொமோனா
+Cairns|கேய்ர்ன்ஸ்
+Escondido|எஸ்கோண்டிடோ
+Anantnag|அனந்தநாக்
+Jaranwala|சரண்வாளா
+Raigarh|ராய்கர்
+Playa del Carmen|பிளாயா டெல் கார்மென்
+Cagliari|கலியாரி
+Bhuj|புஜ்
+Ciudad Delicias|டெலிசியாஸ்
+Manama|மனாமா
+Debre Birhan|Debre Birhan|டெப்ரே பெர்ஹான்
+Kaithal|கைத்தல்
+Godhra|கோதரா
+Torrance|டாரன்ஸ்
+Shahrisabz|சகரிசப்சு
+Chhatarpur|சத்தர்பூர்
+Myingyan|மையிங்கியான்
+Tobruk|துப்ருக்
+Haldwani|ஹால்டவாணி
+Siem Reap|சியெம் ரீப்
+Srikakulam|ஸ்ரீகாகுளம்
+Mandya|மாண்டியா
+Negombo|நீர்கொழும்பு
+Hinthada|ஹிந்த்தாடா
+Warren, Michigan|வாரன்
+Milagro|மிளகிறோ
+Palakkad|பாலக்காடு
+Bettiah|பேட்டிஆஹ்
+Kombolcha|கொம்போல்ச்சா
+Isidro Casanova|இஸிட்ரா காஸநோவா
+Lashio|லாஷியோ
+New Haven, Connecticut|நியூ ஹேவன்
+Colchester, United Kingdom|வில்லிங்டோன்
+Nankana Sahib|நான்கானா சாகிப்
+Koidu|கொய்டுடௌன்-செபாடு
+Bayawan|பாயாவான்
+Lalitpur|லலித்பூர்
+Maxixe|மாக்ஸி மொசாம்பிக்
+Topeka|டொபீகா
+Willemstad|வில்லெம்ஸ்டாடு
+Metz|மெட்சு
+Maastricht|மாஸ்ட்ரிக்ட்
+Victorville|விக்டோர்வில்லீ
+Bern|Bern|பேர்ன்
+Hartford|ஹார்ட்பர்ட்
+Berkeley|பெர்க்லி
+Malindi|மாலிண்டி
+Leiden|லைடன்
+Battambang|பட்டாம்பாங்
+Cheltenham|செல்டென்ஹாம்
+Independence, Missouri|இண்டிபெண்டென்ஸ்
+El Monte, California|எல் மான்டே
+Chittorgarh|சித்தோர்கார்
+Round Rock|ரவுண்டு ராக்
+Ar Rifa|Ar Rifa|ரிஃபா
+Springfield, Missouri|இசுப்பிரிங்ஃபீல்ட்
+Downey|டௌனி
+Lower Hutt|லோயர் ஹட்
+Dumaguete|டுமாகுஎடே
+Lansing, Michigan|லான்சிங்
+Achalpur|அச்சல்பூர்
+Elgin, Illinois|எல்கின்
+Ballarat|பல்லரட்
+Bagalkot|பாகல்கோட்
+Kandy|கண்டி
+Inglewood|இஞ்லிவுட்
+Lowell|லோவல்
+Caen|கன்
+Antioch|ஆன்டியோச்
+Sutton Coldfield|சுட்டோன் கோல்டுபிஎல்ட்
+Talisay|தாலிசெ
+Trincomalee|திருக்கோணமலை
+An Nuhud|An Nuhud|என் நஹுட்
+Castelar|காஸ்டெல்லர்
+Pompano Beach|போம்பனோ பீச்
+Basingstoke|பசிங்ஸ்டாக்
+Norwalk, California|நோர்வேல்க்
+Lakeland|லேக்லேண்ட்
+Roorkee|ரூர்க்கி
+Male|மாலே
+El Cajon|எல் கஜோன்
+Brandon, Florida|பிராண்டன்
+Kashipur|காஷிபூர்
+West Bromwich|வெஸ்ட் ப்ரோம்விச்
+Malappuram|மலப்புறம்
+Dartmouth|டார்ட்மோவூத்
+Albany, New York|ஆல்பெனி
+Vista|விஸ்டா
+Red Deer|ரெட் டீர்
+Renala Khurd|ரெனலா குர்த்
+Fort-de-France|பிரான்சுக் கோட்டை
+Suva|சுவா
+Moroni|மூறூனீ
+Oranjestad|ஒரானியெசுத்தாடு
+Kingstown|கிங்சுடவுன்
+Castries|காஸ்ட்ரீஸ்
+Roseau|உறொசோ
+Nuuk|நூக்
+Belmopan|பெல்மோப்பான்
+Avarua|அவாருவா
+Basseterre|பாசெட்டெரே
+Basse-Terre|பாஸ்தெர்
+Road Town|ரோடு டவுன்
+Valletta|வல்லெட்டா
+Gustavia|குசுதாவியா
+Cockburn Town|காக்பேர்ண் நகரம்
+Longyearbyen|லாங்யியர்பியன்
+The Valley|தி வேல்லி
+Philipsburg|பிலிப்சுபர்கு
+Flying Fish Cove|பிளையிங் பிஷ் கோவ்
+Mata-Utu|மாதா-உது
+Yaren|Yaren|யாரென் மாவட்டம்
+Hagåtña|அகாத்ன
+Adamstown|ஆடம்ஸ்டவுன்
+Pacific|லாஸ் ஏஞ்சல்ஸ்
+Mountain|டென்வர்
+US Central|சிகாகோ
+Eastern|நியூயார்க்
+Ceuta|சியூட்டா
+Rio Gallegos|ரியோ கேலெகோஸ்
+Jujuy|ஜூஜுய்
+Eirunepe|ஈருனெபே
+Noronha|நோரன்ஹா
+Dawson|டாவ்சன்
+Inuvik|இனுவிக்
+Fort Nelson|ஃபோர்ட் நெல்சன்
+Dawson Creek|டாவ்சன் கிரீக்
+Creston|க்ரெஸ்டான்
+Swift Current|ஸ்விஃப்ட் கரண்ட்
+Cambridge Bay|கேம்பிரிட்ஜ் வளைகுடா
+Resolute|ரெசலூட்
+Rankin Inlet|ரான்கின் இன்லெட்
+Coral Harbour|அடிகோகன்
+Moncton|மாங்டான்
+Goose Bay|கூஸ் பே
+Glace Bay|கிலேஸ் வளைகுடா
+Blanc-Sablon|ப்லாங்க்-சப்லான்
+Coyhaique|கொயாய்கே
+Thule|துலே
+Scoresbysund|இடோகோர்டோர்மிட்
+Danmarkshavn|டென்மார்க்ஷாவ்ன்
+St Kitts|செயின்ட் கீட்ஸ்
+Cayman|கேமன்
+Bahia Banderas|பஹியா பந்தேராஸ்
+Ojinaga|ஒஜினகா
+Miquelon|செயின்ட் பியரி
+Lower Princes|லோயர் பிரின்ஸஸ் குவார்ட்டர்
+Grand Turk|கிராண்ட் டர்க்
+Adak|அடக்
+Nome|நோம்
+Yakutat|யகுடட்
+Sitka|சிட்கா
+Metlakatla|மெட்லகட்லா
+Menominee|மெனோமினி
+St Vincent|செயின்ட் வின்சென்ட்
+Tortola|டோர்டோலா
+St Thomas|செயின்ட் தாமஸ்
+Famagusta|ஃபாமகுஸ்டா
+Hovd|ஹோவ்த்
+Katmandu|காத்மாண்டு
+Khandyga|கான்டிகா
+Sakhalin|சகலின்
+Ust-Nera|உஸ்ட்-நேரா
+Srednekolymsk|ஸ்ரெட்நிகோலிம்ஸ்க்
+Canary|கேனரி
+Faeroe|ஃபரோ
+South Georgia|தெற்கு ஜார்ஜியா
+Eucla|யூக்லா
+Broken Hill|புரோக்கன் ஹில்
+Lindeman|லின்டெமன்
+Lord Howe|லார்ட் ஹோவே
+Busingen|பசிங்ஜென்
+Cocos|கோகோஸ்|கோகோஸ் (கீலிங்) தீவுகள்
+Christmas|கிறிஸ்துமஸ்
+Chagos|சாகோஸ்
+Comoro|கொமரோ
+Mahe|மாஹே
+Kerguelen|கெர்யூலென்
+Easter|ஈஸ்டர்
+Truk|சுக்
+Ponape|ஃபோன்பெய்
+Kosrae|கோஸ்ரே
+Enderbury|கேன்டன் தீவு
+Kiritimati|கிரிடிமாட்டி
+Kwajalein|க்வாஜாலீயன்
+Chatham|சத்தாம்
+Marquesas|மார்கியூசாஸ்
+Gambier|கேம்பியர்
+Bougainville|போகெய்ன்வில்லே
+Guadalcanal|க்வாடால்கேனல்
+Fakaofo|ஃபகாஃபோ
+Tongatapu|டோன்கடப்பு
+Midway|மிட்வே
+Wake|வேக்
+Efate|ஈஃபேட்
+Wallis|வாலிஸ்
+Ascension Island|அஷன்ஷியன் தீவு
+Antigua & Barbuda|ஆண்டிகுவா மற்றும் பார்புடா
+Antarctica|அண்டார்டிகா
+Bosnia & Herzegovina|போஸ்னியா & ஹெர்ஸகோவினா
+Bouvet Island|பொவேட் தீவு
+Congo - Kinshasa|காங்கோ - கின்ஷாசா
+Congo - Brazzaville|காங்கோ - ப்ராஸாவில்லே
+Clipperton Island|கிலிப்பர்டன் தீவு
+Sark|சார்க்
+Diego Garcia|டியகோ கார்ஷியா
+Ceuta & Melilla|சியூடா & மெலில்லா
+European Union|ஐரோப்பிய யூனியன்
+Eurozone|யூரோஜோன்
+South Georgia & South Sandwich Islands|தெற்கு ஜார்ஜியா மற்றும் தெற்கு சாண்ட்விச் தீவுகள்
+Hong Kong SAR China|ஹாங்காங் எஸ்ஏஆர் சீனா
+Heard Island & McDonald Islands|ஹேர்ட் மற்றும் மெக்டொனால்டு தீவுகள்
+British Indian Ocean Territory|பிரிட்டிஷ் இந்தியப் பெருங்கடல் பிரதேசம்
+St. Kitts & Nevis|செயின்ட் கிட்ஸ் & நெவிஸ்
+Macao SAR China|மகாவ் எஸ்ஏஆர் சீனா
+St. Pierre & Miquelon|செயின்ட் பியர் & மிக்வேலான்
+Outlying Oceania|வெளிப்புற ஓஷியானியா
+Svalbard & Jan Mayen|ஸ்வல்பார்டு & ஜான் மேயன்
+São Tomé & Príncipe|சாவ் தோம் & ப்ரின்சிபி
+Tristan da Cunha|டிரிஸ்டன் டா குன்ஹா
+Turks & Caicos Islands|டர்க்ஸ் & கைகோஸ் தீவுகள்
+French Southern and Antarctic Lands|பிரெஞ்சு தெற்கு பிரதேசங்கள்
+Tokelau|டோகேலோ
+Trinidad & Tobago|டிரினிடாட் & டொபாகோ
+U.S. Outlying Islands|யூ.எஸ். வெளிப்புறத் தீவுகள்
+United Nations|ஐக்கிய நாடுகள்
+UN|ஐநா
+St. Vincent & Grenadines|செயின்ட் வின்சென்ட் & கிரெனடைன்ஸ்
+Wallis & Futuna|வாலிஸ் மற்றும் ஃபுடுனா
+Pseudo-Accents|போலி உச்சரிப்புகள்
+Pseudo-Bidi|போலி பீடி
+Unknown Region|அறியப்படாத பிரதேசம்

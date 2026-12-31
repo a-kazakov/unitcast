@@ -136,8 +136,10 @@ internal class Tokenizer(
         /** Numbers and the dots between them, which are not decimal separators in any language. */
         private fun readDate(date: String, start: Int, spaceBefore: Boolean) {
             var position = start
-            for ((index, digits) in date.split(DOT).withIndex()) {
+            for ((index, part) in date.split(DOT).withIndex()) {
+                val digits = part.trimStart()
                 if (index > 0) tokens += Token.Symbol(Span(position - 1, position), DOT, spaceBefore = false)
+                position += part.length - digits.length
                 val span = Span(position, position + digits.length)
                 tokens += Token.Number(span, digits, index == 0 && spaceBefore, digits.toBigDecimal(), digits, true)
                 position = span.end + 1
@@ -212,7 +214,7 @@ internal class Tokenizer(
         const val DOT = "."
 
         /** Day, month and year, or the other way round. */
-        val dateFormat = Regex("""(?:\d{1,2}\.\d{1,2}\.\d{4}|\d{4}\.\d{1,2}\.\d{1,2})(?![\d.]*\d)""")
+        val dateFormat = Regex("""(?:\d{1,2}\. ?\d{1,2}\. ?\d{4}|\d{4}\. ?\d{1,2}\. ?\d{1,2})(?![\d.]*\d)""")
         const val ASCII_ARROW = "->"
         const val DOUBLE_ASTERISK = "**"
         const val POWER = "^"
@@ -233,7 +235,7 @@ internal class Tokenizer(
             CharCategory.ENCLOSING_MARK,
         )
 
-        fun Int.isMark(): Boolean = CharCategory.valueOf(Character.getType(this)) in MARKS
+        fun Int.isMark(): Boolean = isJoiner(this) || CharCategory.valueOf(Character.getType(this)) in MARKS
 
         fun String.nextCodePoint(index: Int): Int = index + Character.charCount(codePointAt(index))
 

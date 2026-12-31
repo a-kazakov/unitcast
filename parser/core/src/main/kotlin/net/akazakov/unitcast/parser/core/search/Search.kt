@@ -57,8 +57,11 @@ internal class Search(
         val negative = state.operatorEnd(start, Operator.Subtract)
         val positive = (start + 1).takeIf { tokens.isSymbol(start, "+") }
         return when {
-            negative != null ->
-                state.budget.nested { expressions(Level.Unary, negative) }.map { state.negated(start, it) }
+            negative != null -> {
+                // A word for the sign can have another meaning at the beginning of a phrase.
+                val phrases = if (tokens[start] is Token.Word) expressions(Level.Neighbour, start) else emptyList()
+                phrases + state.budget.nested { expressions(Level.Unary, negative) }.map { state.negated(start, it) }
+            }
 
             positive != null -> state.budget.nested { expressions(Level.Unary, positive) }
 

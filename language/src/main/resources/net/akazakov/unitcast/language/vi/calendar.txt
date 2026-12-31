@@ -1,0 +1,124 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: VN , . day 24
+latin: yes
+plural one: i = 0 or n = 1
+month 1: tháng 1, Tháng 1, thg 1
+month 2: tháng 2, Tháng 2, thg 2
+month 3: tháng 3, Tháng 3, thg 3
+month 4: tháng 4, Tháng 4, thg 4
+month 5: tháng 5, Tháng 5, thg 5
+month 6: tháng 6, Tháng 6, thg 6
+month 7: tháng 7, Tháng 7, thg 7
+month 8: tháng 8, Tháng 8, thg 8
+month 9: tháng 9, Tháng 9, thg 9
+month 10: tháng 10, Tháng 10, thg 10
+month 11: tháng 11, Tháng 11, thg 11
+month 12: tháng 12, Tháng 12, thg 12
+weekday 1: Thứ Hai, Thứ 2
+last-weekday 1: Thứ Hai tuần trước
+this-weekday 1: Thứ Hai tuần này
+next-weekday 1: Thứ Hai tuần sau
+weekday 2: Thứ Ba, Thứ 3
+last-weekday 2: Thứ Ba tuần trước
+this-weekday 2: Thứ Ba tuần này
+next-weekday 2: Thứ Ba tuần sau
+weekday 3: Thứ Tư, Thứ 4
+last-weekday 3: Thứ Tư tuần trước
+this-weekday 3: Thứ Tư tuần này
+next-weekday 3: Thứ Tư tuần sau
+weekday 4: Thứ Năm, Thứ 5
+last-weekday 4: Thứ Năm tuần trước
+this-weekday 4: Thứ Năm tuần này
+next-weekday 4: Thứ Năm tuần sau
+weekday 5: Thứ Sáu, Thứ 6
+last-weekday 5: Thứ Sáu tuần trước
+this-weekday 5: Thứ Sáu tuần này
+next-weekday 5: Thứ Sáu tuần sau
+weekday 6: Thứ Bảy, Thứ 7
+last-weekday 6: Thứ Bảy tuần trước
+this-weekday 6: Thứ Bảy tuần này
+next-weekday 6: Thứ Bảy tuần sau
+weekday 7: Chủ Nhật, CN
+last-weekday 7: Chủ Nhật tuần trước
+this-weekday 7: Chủ Nhật tuần này
+next-weekday 7: Chủ Nhật tuần sau
+from-today 0: hôm nay
+from-today 1: ngày mai
+from-today 2: ngày kia
+from-today -1: hôm qua
+from-today -2: hôm kia
+before-noon: SA, AM
+after-noon: CH, PM
+date: {day} {month}, {year}
+time: {time} {half}
+ahead year: sau {0} năm nữa
+ahead day: sau {0} ngày nữa
+ahead hour: sau {0} giờ nữa
+ahead minute: sau {0} phút nữa
+ahead second: sau {0} giây nữa
+passed year: {0} năm trước
+passed day: {0} ngày trước
+passed hour: {0} giờ trước
+passed minute: {0} phút trước
+passed second: {0} giây trước
+number 0: không
+number 1: một
+number 2: hai
+number 3: ba
+number 4: bốn
+number 5: năm
+number 6: sáu
+number 7: bảy
+number 8: tám
+number 9: chín
+number 10: mười
+number 11: mười một
+number 12: mười hai
+number 13: mười ba
+number 14: mười bốn
+number 15: mười lăm
+number 16: mười sáu
+number 17: mười bảy
+number 18: mười tám
+number 19: mười chín
+number 20: hai mươi
+number 21: hai mươi mốt
+number 24: hai mươi tư
+number 25: hai mươi lăm
+number 30: ba mươi
+number 31: ba mươi mốt
+number 34: ba mươi tư
+number 35: ba mươi lăm
+number 40: bốn mươi
+number 41: bốn mươi mốt
+number 44: bốn mươi tư
+number 45: bốn mươi lăm
+number 50: năm mươi
+number 51: năm mươi mốt
+number 54: năm mươi tư
+number 55: năm mươi lăm
+number 60: sáu mươi
+number 61: sáu mươi mốt
+number 64: sáu mươi tư
+number 65: sáu mươi lăm
+number 70: bảy mươi
+number 71: bảy mươi mốt
+number 74: bảy mươi tư
+number 75: bảy mươi lăm
+number 80: tám mươi
+number 81: tám mươi mốt
+number 84: tám mươi tư
+number 85: tám mươi lăm
+number 90: chín mươi
+number 91: chín mươi mốt
+number 94: chín mươi tư
+number 95: chín mươi lăm
+number 100: một trăm
+number 200: hai trăm
+number 300: ba trăm
+number 400: bốn trăm
+number 500: năm trăm
+number 600: sáu trăm
+number 700: bảy trăm
+number 800: tám trăm
+number 900: chín trăm

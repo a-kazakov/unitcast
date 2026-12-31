@@ -23,6 +23,8 @@ class PercentRuleTest {
             "3 blips off 2 bloops" to "2 bloops − 3 blips",
             "10% off 20% off 80" to "80 − 20% × 80 − 10% × (80 − 20% × 80)",
             "5% off 20%" to "20% − 5%",
+            "80 blips 20% off" to "80 blips − 20% × 80 blips",
+            "80 blips + 20 blips - 20% off" to "80 blips + 20 blips − 20% × (80 blips + 20 blips)",
         )
     }
 

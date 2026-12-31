@@ -1,0 +1,335 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Laayoune|Laayoune|El Aaiún
+N'Djamena|N’Djamena
+San Miguel de Tucumán|San Miguel de Tucumán|Tucumán
+Córdoba, Argentina|Córdoba
+Saint Barthelemy|St. Barthélemy
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+St. John's, Canada|St. John’s
+Bogota|Bogotá
+Curacao|Curaçao
+Saint Lucia|St. Lucia
+Mexico City|Ciudad de México|Ciudad de Mexico
+Shanghai|Thượng Hải
+Hong Kong|Hồng Kông
+Pyongyang|Bình Nhưỡng
+Vientiane|Viêng Chăn
+Ulaanbaatar|Ulan Bator|Mông Cổ
+Macau|Ma Cao
+Taipei|Đài Bắc|Đài Loan
+Ho Chi Minh City|Thành phố Hồ Chí Minh|TP Hồ Chí Minh
+Saint Helena|St. Helena
+Prague|Praha|Séc
+Isle of Man|Đảo Man
+Chisinau|Chișinău
+Moscow|Mát-xcơ-va|Nga
+Reunion|Réunion
+Galapagos|Galápagos
+Noumea|Nouméa
+American Samoa|Samoa thuộc Mỹ
+Vienna|Viên|Áo
+Canberra|Canberra|Úc
+Aland Islands|Quần đảo Åland
+Brussels|Brussels|Bỉ
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Ca-ri-bê Hà Lan
+Central African Republic|Cộng hòa Trung Phi
+Zurich|Zürich|Thụy Sĩ
+Cook Islands|Quần đảo Cook
+Beijing|Bắc Kinh|Trung Quốc
+Christmas Island|Đảo Giáng Sinh
+Cyprus|Síp
+Berlin|Berlin|Đức
+Copenhagen|Copenhagen|Đan Mạch
+Dominican Republic|Cộng hòa Dominica
+Cairo|Cairo|Ai Cập
+Western Sahara|Tây Sahara
+Madrid|Madrid|Tây Ban Nha
+Helsinki|Helsinki|Phần Lan
+Falkland Islands|Quần đảo Falkland
+Faroe Islands|Quần đảo Faroe
+Paris|Paris|Pháp
+London|London|Vương quốc Anh
+French Guiana|Guiana thuộc Pháp
+Equatorial Guinea|Guinea Xích Đạo
+Athens|Athens|Hy Lạp
+Canary Islands|Quần đảo Canary
+India|Ấn Độ
+Tokyo|Tokyo|Nhật Bản
+Cambodia|Campuchia
+North Korea|Triều Tiên
+Seoul|Seoul|Hàn Quốc
+Cayman Islands|Quần đảo Cayman
+Laos|Lào
+Lebanon|Li-băng
+Lithuania|Litva
+Morocco|Ma-rốc
+Marshall Islands|Quần đảo Marshall
+North Macedonia|Bắc Macedonia
+Nay Pyi Taw|Nay Pyi Taw|Myanmar (Miến Điện)
+Northern Mariana Islands|Quần đảo Bắc Mariana
+Norfolk Island|Đảo Norfolk
+Amsterdam|Amsterdam|Hà Lan
+Oslo|Oslo|Na Uy
+French Polynesia|Polynesia thuộc Pháp
+Warsaw|Warszawa|Ba Lan
+Pitcairn|Pitcairn|Quần đảo Pitcairn
+Palestinian Territory|Palestinian Territory|Lãnh thổ Palestine
+Lisbon|Lisboa|Bồ Đào Nha
+Riyadh|Riyadh|Ả Rập Xê-út
+Solomon Islands|Quần đảo Solomon
+Stockholm|Stockholm|Thụy Điển
+South Sudan|Nam Sudan
+Bangkok|Bangkok|Thái Lan
+Turkey|Turkey|Thổ Nhĩ Kỳ
+Kyiv|Kiev|Ukraina
+Washington D.C.|Washington D.C.|Hoa Kỳ|Mỹ
+Vatican City|Thành Vatican
+British Virgin Islands|Quần đảo Virgin thuộc Anh
+U.S. Virgin Islands|Quần đảo Virgin thuộc Hoa Kỳ
+Ho Chi Minh|Ho Chi Minh|Việt Nam
+Johannesburg|Johannesburg|Nam Phi
+Chongqing|Trùng Khánh
+Chengdu|Thành Đô
+Guangzhou|Quảng Châu
+Shenzhen|Thâm Quyến
+Tianjin|Thiên Tân
+Wuhan|Vũ Hán
+Xi'an|Tây An
+Hangzhou|Hàng Châu
+Harbin|Cáp Nhĩ Tân
+Dongguan|Đông Hoản
+Hefei|Hợp Phì
+Weifang|Duy Phường
+Nanjing|Nam Kinh
+Shenyang|Thẩm Dương
+Foshan|Phật Sơn
+London, United Kingdom|Luân Đôn
+New York|New York|Thành phố New York
+Jinan|Tế Nam
+Hanoi|Hà Nội
+Qingdao|Thanh Đảo
+Yantai|Yên Đài
+Suzhou|Tô Châu
+Zhengzhou|Trịnh Châu
+Nanning|Nam Ninh
+Kunming|Côn Minh
+Shijiazhuang|Thạch Gia Trang
+Changchun|Trường Xuân
+Pudong|Phố Đông
+St. Petersburg, Russia|Sankt-Peterburg
+Taiyuan|Thái Nguyên
+Zibo|Truy Bác
+Xiamen|Hạ Môn
+Yangzhou|Dương Châu
+Guiyang|Quý Dương
+Wuxi|Vô Tích
+Lanzhou|Lan Châu
+Fuzhou|Phúc Châu|Phủ Châu
+Zaozhuang|Tảo Trang
+Zhongshan|Trung Sơn
+Shantou|Sán Đầu
+Ningbo|Ninh Ba
+Shiyan|Thập Yển
+Tangshan|Đường Sơn
+Anshan|An Sơn
+Changzhou|Thường Châu
+Datong|Đại Đồng
+Changsha|Trường Sa
+Incheon|Nhân Xuyên
+Haikou|Hải Khẩu
+Huizhou|Huệ Châu
+Yinchuan|Thành phố Ngân Xuyên
+Taichung|Đài Trung
+Baotou|Bao Đầu
+Linyi|Lâm Nghi
+Baoding|Bảo Định
+Kaohsiung City|Cao Hùng
+Wenzhou|Ôn Châu
+Haiphong|Hải Phòng
+Yunfu|Vân Phù
+Xining|Tây Ninh
+Daegu|Đại Khâu
+Nanchang|Nam Xương
+Rome|Roma
+Shaoxing|Thiệu Hưng
+Nantong|Nam Thông
+Zhuhai|Châu Hải
+Havana|La Habana
+Kunshan|Côn Sơn
+Zunyi|Tuân Nghĩa
+Puning|Phổ Ninh
+Ganzhou|Cám Châu
+Jieyang|Yết Dương
+Jilin City|Cát Lâm
+Nanchong|Nam Sung
+Tainan|Đài Nam
+Nanyang|Nam Dương
+Jiangmen|Giang Môn
+Benin City|Thành phố Benin
+Fuyang|Phụ Dương
+Montreal|Montréal
+Chaozhou|Triều Châu
+Qingyuan|Thanh Viễn
+Pimpri-Chinchwad|Pimpri Chinchwad
+Yancheng|Diêm Thành
+Taizhou|Thái Châu|Thai Châu
+Daqing|Đại Khánh
+Wuhu|Vu Hồ
+Dazhou|Đạt Châu
+Phnom Penh|Phnôm Pênh
+Guilin|Quế Lâm
+Zhaoqing|Triệu Khánh
+Mianyang|Miên Dương
+Putian|Phủ Điền
+Jinzhou|Cẩm Châu
+Munich|München
+Quanzhou|Tuyền Châu
+Jinhua|Kim Hoa
+Kyoto|Kyōto
+Changde|Thường Đức
+Kaifeng|Khai Phong
+Liuzhou|Liễu Châu
+Jinjiang|Tấn Giang
+Bozhou|Bạc Châu
+Qujing|Khúc Tĩnh
+Zhanjiang|Trạm Giang
+Fushun|Phủ Thuận
+Luoyang|Lạc Dương
+Handan|Hàm Đan
+Yichang|Nghi Xương
+Heze|Hà Trạch
+Liupanshui|Lục Bàn Thủy
+Maoming|Mậu Danh
+Yaoundé|Jaunde
+Qinzhou|Khâm Châu
+Luohe|Tháp Hà
+Xiangyang|Tương Dương
+Yangjiang|Dương Giang
+Zigong|Tự Cống
+Neijiang|Nội Giang
+Jining|Tế Ninh
+Liaocheng|Liêu Thành
+Changzhi|Trường Trị
+Weinan|Vị Nam
+Jiaxing|Gia Hưng
+Zhongwei|Trung Vệ
+Jiujiang|Cửu Giang
+Anyang|An Dương
+Bijie|Tất Tiết
+Rostov-on-Don|Rostov trên sông Đông
+Zhuzhou|Chu Châu
+Zoucheng|Trâu Thành
+Shangrao|Thượng Nhiêu
+Huaibei|Hoài Bắc
+Meishan|Mi Sơn
+Guigang|Quý Cảng
+Hengyang|Hành Dương
+Yulin|Ngọc Lâm
+Jingzhou|Kinh Châu
+Yichun|Nghi Xuân
+Xianyang|Hàm Dương
+Sanya|Tam Á
+Shaoguan|Thiều Quan
+Longyan|Long Nham
+Cologne|Köln
+Tiruchirappalli|Tiruchirapalli
+Hanzhong|Hán Trung
+Hezhou|Hạ Châu
+Naples, Italy|Napoli
+Odesa|Odessa
+Gurugram|Gurgaon
+Turin|Torino
+Krakow|Kraków
+Macao|Ma Cao
+Genoa|Genova
+Pristina|Priština
+Québec|Thành phố Québec
+Qui Nhon|Quy Nhơn
+Nuremberg|Nürnberg
+Hanover|Hannover
+The Hague|Den Haag
+Thái Nguyên|Thành Phố Thái Nguyên
+Bandar Abbas|Bandar-Abbas
+Long Bien|Long Biên
+Ciudad Victoria|Victoria
+Ganja|Ganca
+Newcastle upon Tyne|Newcastle trên sông Tyne
+Koh Trol|Phú Quốc
+Quảng Ngãi|Thành phố Quảng Ngãi
+Hạ Long|Thành Phố Hạ Long
+Hải Dương|Thành Phố Hải Dương
+Granada, Spain|Grenada
+Ba Dinh|Ba Đình
+Kanchipuram|Kancheepuram
+Salt Lake City|Thành phố Salt Lake
+Sa Dec|Sa Đéc
+Las Tunas|Victoria de Las Tunas
+Lạng Sơn|Thành Phố Lạng Sơn
+Bago City|Bago
+Ashaiman|Ashiaman
+Raebareli|Rae Bareli
+Myeik|Mergui
+Béchar|Bechar
+George Town, Malaysia|Penang
+Ciudad Delicias|Delicias
+Ghardaïa|Ghardaia
+Haldwani|Haldwani-cum-Kathgodam
+Siem Reap|Xiêm Riệp
+Koidu|Koidutown-Sefadu
+Chittorgarh|Chittaurgarh
+Balkh|Quận Balkh
+Lower Hutt|Hạ Hutt
+San Marino|Thành phố San Marino
+Asmera|Asmara
+Rio Gallegos|Río Gallegos
+Eirunepe|Eirunepé
+Noronha|Fernando de Noronha
+Coral Harbour|Atikokan
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+St Kitts|St. Kitts
+Miquelon|Saint-Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|St. Vincent
+St Thomas|St. Thomas
+Hovd|Khovd
+Katmandu|Kathmandu
+Canary|Canarias
+Faeroe|Faroe
+South Georgia|Nam Georgia
+Busingen|Büsingen
+Comoro|Comores
+Mahe|Mahé
+Easter|Đảo Phục Sinh
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Đảo Canton
+Wallis|Wallis & Futuna
+Ascension Island|Đảo Ascension
+Antigua & Barbuda|Antigua và Barbuda
+Antarctica|Nam Cực
+Bosnia & Herzegovina|Bosnia và Herzegovina
+Bouvet Island|Đảo Bouvet
+Cocos|Quần đảo Cocos (Keeling)
+Clipperton Island|Đảo Clipperton
+Ceuta & Melilla|Ceuta và Melilla
+European Union|Liên Minh Châu Âu
+Eurozone|Khu vực đồng Euro
+South Georgia & South Sandwich Islands|Nam Georgia & Quần đảo Nam Sandwich
+Heard Island & McDonald Islands|Quần đảo Heard và McDonald
+British Indian Ocean Territory|Lãnh thổ Ấn Độ Dương thuộc Anh
+St. Kitts & Nevis|St. Kitts và Nevis
+St. Pierre & Miquelon|Saint Pierre và Miquelon
+Outlying Oceania|Vùng xa xôi thuộc Châu Đại Dương
+Svalbard & Jan Mayen|Svalbard và Jan Mayen
+São Tomé & Príncipe|São Tomé và Príncipe
+Turks & Caicos Islands|Quần đảo Turks và Caicos
+French Southern and Antarctic Lands|Lãnh thổ phía Nam Thuộc Pháp
+Trinidad & Tobago|Trinidad và Tobago
+U.S. Outlying Islands|Các tiểu đảo xa của Hoa Kỳ
+United Nations|Liên hợp quốc
+UN|LHQ
+St. Vincent & Grenadines|St. Vincent và Grenadines
+Wallis & Futuna|Wallis và Futuna
+Unknown Region|Vùng không xác định

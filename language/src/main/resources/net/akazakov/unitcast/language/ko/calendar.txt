@@ -1,0 +1,171 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: KR . , year 12
+latin: yes
+month 1: 1월
+month 2: 2월
+month 3: 3월
+month 4: 4월
+month 5: 5월
+month 6: 6월
+month 7: 7월
+month 8: 8월
+month 9: 9월
+month 10: 10월
+month 11: 11월
+month 12: 12월
+weekday 1: 월요일, 월
+last-weekday 1: 지난 월요일
+this-weekday 1: 이번 월요일
+next-weekday 1: 다음 월요일
+weekday 2: 화요일, 화
+last-weekday 2: 지난 화요일
+this-weekday 2: 이번 화요일
+next-weekday 2: 다음 화요일
+weekday 3: 수요일, 수
+last-weekday 3: 지난 수요일
+this-weekday 3: 이번 수요일
+next-weekday 3: 다음 수요일
+weekday 4: 목요일, 목
+last-weekday 4: 지난 목요일
+this-weekday 4: 이번 목요일
+next-weekday 4: 다음 목요일
+weekday 5: 금요일, 금
+last-weekday 5: 지난 금요일
+this-weekday 5: 이번 금요일
+next-weekday 5: 다음 금요일
+weekday 6: 토요일, 토
+last-weekday 6: 지난 토요일
+this-weekday 6: 이번 토요일
+next-weekday 6: 다음 토요일
+weekday 7: 일요일, 일
+last-weekday 7: 지난 일요일
+this-weekday 7: 이번 일요일
+next-weekday 7: 다음 일요일
+from-today 0: 오늘
+from-today 1: 내일
+from-today 2: 모레
+from-today -1: 어제
+from-today -2: 그저께
+before-noon: 오전, AM
+after-noon: 오후, PM
+date: {year}년 {month} {day}일
+time: {half} {time}
+ahead year: {0}년 후
+ahead day: {0}일 후
+ahead hour: {0}시간 후
+ahead minute: {0}분 후
+ahead second: {0}초 후
+passed year: {0}년 전
+passed day: {0}일 전
+passed hour: {0}시간 전
+passed minute: {0}분 전
+passed second: {0}초 전
+number 0: 공, 영
+number 1: 일, 한, 하나
+number 2: 이, 두, 둘
+number 3: 삼, 세, 셋
+number 4: 사, 네, 넷
+number 5: 오, 다섯
+number 6: 육, 여섯
+number 7: 칠, 일곱
+number 8: 팔, 여덟
+number 9: 구, 아홉
+number 10: 십, 열
+number 11: 십일, 열한, 열 하나
+number 12: 십이, 열두, 열 둘
+number 13: 십삼, 열세, 열 셋
+number 14: 십사, 열네, 열 넷
+number 15: 십오, 열다섯, 열 다섯
+number 16: 십육, 열여섯, 열 여섯
+number 17: 십칠, 열일곱, 열 일곱
+number 18: 십팔, 열여덟, 열 여덟
+number 19: 십구, 열아홉, 열 아홉
+number 20: 이십, 스무, 스물
+number 21: 이십일
+number 22: 이십이
+number 23: 이십삼
+number 24: 이십사
+number 25: 이십오
+number 26: 이십육
+number 27: 이십칠
+number 28: 이십팔
+number 29: 이십구
+number 30: 삼십, 서른
+number 31: 삼십일
+number 32: 삼십이
+number 33: 삼십삼
+number 34: 삼십사
+number 35: 삼십오
+number 36: 삼십육
+number 37: 삼십칠
+number 38: 삼십팔
+number 39: 삼십구
+number 40: 사십, 마흔
+number 41: 사십일
+number 42: 사십이
+number 43: 사십삼
+number 44: 사십사
+number 45: 사십오
+number 46: 사십육
+number 47: 사십칠
+number 48: 사십팔
+number 49: 사십구
+number 50: 오십, 쉰
+number 51: 오십일
+number 52: 오십이
+number 53: 오십삼
+number 54: 오십사
+number 55: 오십오
+number 56: 오십육
+number 57: 오십칠
+number 58: 오십팔
+number 59: 오십구
+number 60: 육십, 예순
+number 61: 육십일
+number 62: 육십이
+number 63: 육십삼
+number 64: 육십사
+number 65: 육십오
+number 66: 육십육
+number 67: 육십칠
+number 68: 육십팔
+number 69: 육십구
+number 70: 칠십, 일흔
+number 71: 칠십일
+number 72: 칠십이
+number 73: 칠십삼
+number 74: 칠십사
+number 75: 칠십오
+number 76: 칠십육
+number 77: 칠십칠
+number 78: 칠십팔
+number 79: 칠십구
+number 80: 팔십, 여든
+number 81: 팔십일
+number 82: 팔십이
+number 83: 팔십삼
+number 84: 팔십사
+number 85: 팔십오
+number 86: 팔십육
+number 87: 팔십칠
+number 88: 팔십팔
+number 89: 팔십구
+number 90: 구십, 아흔
+number 91: 구십일
+number 92: 구십이
+number 93: 구십삼
+number 94: 구십사
+number 95: 구십오
+number 96: 구십육
+number 97: 구십칠
+number 98: 구십팔
+number 99: 구십구
+number 100: 백
+number 200: 이백
+number 300: 삼백
+number 400: 사백
+number 500: 오백
+number 600: 육백
+number 700: 칠백
+number 800: 팔백
+number 900: 구백

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">id</string>
+
+    <string name="query">Kueri</string>
+    <string name="query_hint">Hitung atau konversi</string>
+    <string name="clear">Hapus</string>
+    <string name="copy">Salin</string>
+    <string name="copied">Disalin</string>
+    <string name="history">Riwayat</string>
+    <string name="no_history">Kueri Anda akan muncul di sini</string>
+    <string name="back">Kembali</string>
+    <string name="clear_history">Hapus riwayat</string>
+    <string name="history_cleared">Riwayat dihapus</string>
+    <string name="undo">Urungkan</string>
+    <string name="use_again">Gunakan lagi</string>
+    <string name="rates_of">Kurs per\n%1$s</string>
+    <string name="unix_time">Waktu Unix</string>
+
+    <string name="how_it_works">Ketik hitungan atau konversi dengan kata-kata biasa.</string>
+    <string name="try_this">Coba ini:</string>
+    <string-array name="examples">
+        <item>20 dolar ke rupiah</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>80 ribu diskon 20%</item>
+        <item>(20 euro + 10 dolar) / 3</item>
+        <item>2 ons ke gram</item>
+        <item>sin(30 derajat)</item>
+        <item>jam 3 sore waktu Tokyo</item>
+        <item>pi * (5 cm)^2</item>
+        <item>Rp50.000 per jam x 90 menit</item>
+        <item>5 kaki 7 inci berapa cm</item>
+    </string-array>
+
+    <string name="unfinished">Kueri belum selesai</string>
+    <string name="unknown_word">Kata tidak dikenal</string>
+    <string name="invalid_number">Bukan angka atau tanggal yang valid</string>
+    <string name="missing_operator">Ada operator yang kurang di sini</string>
+    <string name="syntax">Ini tidak cocok di sini</string>
+    <string name="incompatible_units">Satuan-satuan ini tidak dapat digabungkan</string>
+    <string name="too_complex">Kueri terlalu panjang</string>
+    <string name="undefined">Tidak terdefinisi</string>
+    <string name="out_of_domain">Tidak ada hasil untuk nilai ini</string>
+    <string name="too_large">Angkanya terlalu besar</string>
+    <string name="missing_rate">Tidak ada kurs untuk mata uang ini</string>
+
+    <string name="settings">Setelan</string>
+    <string name="languages">Bahasa</string>
+    <string name="languages_explained">Kueri dipahami dalam bahasa-bahasa ini. Jika sebuah kata memiliki arti di lebih dari satu bahasa, bahasa teratas yang menentukan.</string>
+    <string name="add_language">Tambahkan bahasa</string>
+    <string name="search_language">Telusuri</string>
+    <string name="no_such_language">Bahasa tidak ditemukan</string>
+    <string name="remove_language">Hapus %1$s</string>
+    <string name="move_up">Pindahkan ke atas</string>
+    <string name="move_down">Pindahkan ke bawah</string>
+    <string name="exchange_rates">Kurs mata uang</string>
+    <string name="version">Versi</string>
+
+    <string name="about">Tentang aplikasi</string>
+    <string name="source_code">Kode sumber</string>
+    <string name="privacy_policy">Kebijakan privasi</string>
+    <string name="licences">Lisensi</string>
+    <string name="data_and_libraries">Data dan pustaka</string>
+    <string name="places">Tempat</string>
+    <string name="names_of_units">Nama satuan dan tanggal</string>
+    <string name="libraries">Pustaka</string>
+</resources>

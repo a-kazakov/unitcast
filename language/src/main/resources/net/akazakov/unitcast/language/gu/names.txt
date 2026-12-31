@@ -1,0 +1,138 @@
+# Gujarati names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*tonne|ટન
+*pound|પાઉન્ડ,પાઉંડ
+*INR|રૂપિયા,રૂપિયો
+short-ton|શોર્ટ ટન||ટન
+long-ton|લોંગ ટન||ટન
+solar-mass|સૌર દળ||
+radian|રેડિયન||સમત્રિજ્યાકોણ
+light-speed|પ્રકાશનો વેગ||
+picometer|પિકોમીટર||
+kilogram|કિલોગ્રામ|કિગ્રા|કિગ્રા,કિ.ગ્રા.
+year|વર્ષ|વર્ષ|
+megameter|મેગામીટર||
+megagram|મેગાગ્રામ||
+decade|one=દાયકો;દાયકા||
+stone|સ્ટોન|સ્ટોન|
+volt|વૉલ્ટ||
+minute|મિનિટ|મિનિટ|
+arcminute|ચાપ મિનિટ||&મિનિટ,ચાપમિનિટ
+arcsecond|ચાપ સેકન્ડ||&સેકન્ડ,&સેકંડ,ચાપસેકન્ડ
+millimeter-mercury|મિલિમીટર પારો|mm Hg|mm Hg,પારાનું મિલિમીટર
+inch-mercury|ઇંચ પારો||પારાના ઇંચ
+kilowatt-hour|કિલોવૉટ-કલાક|kWh|kWh
+farad|ફેરાડ||
+coulomb|કુલંબ||
+becquerel|બેકરલ||
+gray|ગ્રે||
+sievert|સિવર્ટ||
+metric-horsepower|મેટ્રિક હોર્સપાવર|PS|
+horsepower|હોર્સપાવર|hp|હૉર્સપાવર,હોર્સ પાવર,અશ્વશક્તિ,એચપી
+watt-hour|વૉટ-કલાક|Wh|+વોટ-કલાક
+ampere-hour|એમ્પીયર-કલાક|Ah|+એમ્પિયર-કલાક
+person|વ્યક્તિ||જણ,લોકો,માણસ,માણસો,જણા
+user|વપરાશકર્તા||યુઝર
+piece|નંગ||પીસ
+token|ટોકન||
+decibel|ડેસિબલ|dB|
+paisa|one=પૈસો;પૈસા||
+US-cent|અમેરિકન સેન્ટ|¢|સેન્ટ
+EUR-cent|યુરો સેન્ટ||સેન્ટ
+penny|પેની||પેન્સ
+kopeck|કોપેક||
+turn|one=આંટો;આંટા||
+beat|one=ધબકારો;ધબકારા||
+millennium|સહસ્રાબ્દી||
+angstrom|ઍંગસ્ટ્રોમ|Å|
+league|લીગ||
+cubit|હાથ||
+hand|મુઠ્ઠી||
+torr|ટૉર|Torr|
+gradian|ગ્રેડિયન|gon|
+curie|ક્યુરી|Ci|
+roentgen|રોન્ટજન|R|
+erg|અર્ગ|erg|
+ton-of-tnt|ટન ટીએનટી|t TNT|
+ton-of-oil|ટન તેલ સમકક્ષ|toe|
+diopter|ડાયોપ્ટર|dpt|
+tola|one=તોલો;તોલા||
++meter|મીટર,મી,મી.,મિટર
++kilometer|કિમી,કિ.મી.,કિલોમીટર,કિમીમાં,કિલોમિટર
++centimeter|સેમી,સે.મી.,સેન્ટિમીટર,સેન્ટીમીટર,સેમીમાં
++millimeter|મિમી,મિ.મી.,મિલિમીટર,મિલીમીટર,મિમીમાં
++foot|ફૂટ,ફુટ,ફીટ
++inch|ઇંચ,ઈંચ,ઇન્ચ
++mile|માઇલ,માઈલ
++yard|વાર,યાર્ડ
++gram|ગ્રામ
++kilogram|કિલો,કિલોગ્રામ,કિલોમાં
++milligram|મિગ્રા,મિલિગ્રામ,મિલીગ્રામ
++ounce|ઔંસ,ઓંસ
++tonne|ટન,મેટ્રિક ટન
++liter|લિટર,લીટર
++milliliter|મિલી,એમએલ,મિલિલિટર,મિલીલીટર,મિલીમાં
++gallon|ગેલન,ગૅલન
++cup|કપ
++tablespoon|ટેબલ સ્પૂન,મોટી ચમચી
++teaspoon|ટી સ્પૂન,ચમચી,નાની ચમચી
++hour|કલાક,કલાકો,કલાકે
++minute|મિનિટ,મિનીટ,મિનિટો
++second|સેકંડ,સેકન્ડ
++day|દિવસ,દિવસો,દિવસે,દહાડા
++week|અઠવાડિયું,અઠવાડિયા,અઠવાડિયાં,અઠવાડિયે,સપ્તાહ
++month|મહિનો,મહિના,મહિને,માસ
++year|વર્ષ,વર્ષે,વરસ,વર્ષો
++degree|ડિગ્રી,અંશ
++celsius|સેલ્સિયસ,સેલ્સિઅસ,સેન્ટિગ્રેડ,ડિગ્રી સેન્ટિગ્રેડ,ડિગ્રી સેલ્સિઅસ,ડિગ્રી
++fahrenheit|ફેરનહીટ,ફેરનહિટ,ફેરનહાઇટ,ફેરનહાઈટ,ડિગ્રી ફેરનહાઇટ,ડિગ્રી ફેરનહાઈટ,ડિગ્રી
++acre|એકર
++hectare|હેક્ટર
++watt|+વોટ
++kilowatt|કિલોવોટ
++volt|+વોલ્ટ
++calorie|કૅલરી
++kilocalorie|કિલોકૅલરી
++megabyte|એમબી,એમબીમાં
++gigabyte|જીબી,ગિગાબાઇટ,જીબીમાં
++terabyte|ટીબી
++kilobyte|કેબી
+gunta|ગુંઠા||ગુંઠો
+>20 kilogram|મણ
+quintal|ક્વિન્ટલ||
+>kilometer/hour|કિમી પ્રતિ કલાક,કિલોમીટર/કલાક
+>foot^2|ચોરસ ફુટ,ચો.ફૂટ,ચો. ફૂટ,સ્ક્વેર ફૂટ,સ્ક્વેર ફીટ
+>meter^2|ચો.મી.,ચો. મીટર
+>yard^2|ચો. વાર
+=USD||ડૉલર,ડોલર,અમેરિકન ડૉલર,અમેરિકન ડોલર,યુએસ ડોલર
+=EUR||યુરો
+=GBP||પાઉન્ડ,પાઉંડ,બ્રિટિશ પાઉન્ડ
+=AUD||ઓસ્ટ્રેલિયન ડોલર
+=CAD||કેનેડિયન ડોલર
+=INR|રૂ,રૂ.,રુ,રુ.|રૂપિયા,રૂપિયો,રુપિયા,ભારતીય રૂપિયા
+=AED||દિરહામ,દિરહમ
+=SAR||રિયાલ
+=BTC||બિટકોઇન
+# The international symbols that people type among the words of the language.
++kilometer|km
++meter|!m
++centimeter|cm
++millimeter|mm
++kilogram|kg
++gram|!g
++milligram|mg
++liter|!l,!L
++milliliter|ml
++foot|ft
++inch|in
++mile|mi
++yard|yd
++pound|lb,lbs
++hour|!h,hr
++minute|min
+*celsius|!c
++celsius|°C,!C
++fahrenheit|°F,!F
++watt|!W
+>kilometer/hour|km/h,kmh,kmph
+>mile/hour|mph

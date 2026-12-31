@@ -1,0 +1,30 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 માઇલ એટલે કેટલા કિલોમીટર | 5 miles → kilometers
+૧૦૦ ડોલરના કેટલા રૂપિયા | 100 USD → INR
+1 ઇંચમાં કેટલા સેમી | 1 inch → centimeters
+5 ફૂટ 7 ઇંચ સેન્ટિમીટરમાં | 5 feet + 7 inches → centimeters
+70 કિલો એટલે કેટલા પાઉન્ડ | 70 kilograms → pounds
+10 લાખ રૂપિયાના કેટલા ડોલર | 1,000,000 INR → USD
+38°C ફેરનહીટમાં | 38 degrees Celsius → degrees Fahrenheit
+1200 ચોરસ ફૂટ ચોરસ મીટરમાં | 1200 feet^2 → meters^2
+2 એકર કેટલા ચોરસ ફૂટ થાય | 2 acres → feet^2
+2 લિટર મિલીમાં | 2 liters → milliliters
+500 ના 20% | 20% × 500
+800 રૂપિયાના 15 ટકા | 15% × 800 INR
+1000 રૂપિયા પર 20% છૂટ | 1000 INR − 20% × 1000 INR
+60 કિમી પ્રતિ કલાક | 60 kilometers/hour
+100 રૂપિયા પ્રતિ કિલો * 3 કિલો | 100 INR/kilogram × 3 kilograms
+સાંજે 5 વાગ્યે ટોક્યો | December 31, 2026, 5:00 pm Tokyo
+ન્યૂયોર્કમાં અત્યારે કેટલા વાગ્યા છે | December 30, 2026, 7:00 pm Luxembourg → New York
+આવતીકાલે સવારે 9 વાગ્યે | December 31, 2026, 9:00 am Luxembourg
+26 જાન્યુઆરી 2027 | January 26, 2027
+3 દિવસ પછી | December 30, 2026 + 3 days
+3 દિવસ પહેલાં | December 30, 2026 − 3 days
+આવતા સોમવારે | January 4, 2027
+144 નું વર્ગમૂળ | sqrt(144)
+25 ગુણ્યા 4 | 25 × 4
+અડધો કલાક એટલે કેટલી મિનિટ | (1 ÷ 2) hours → minutes
+સાડા ત્રણ કલાક મિનિટમાં | 3.5 hours → minutes
+1 જાન્યુઆરીથી 1 માર્ચ સુધી | March 1, 2027 − January 1, 2027
+રાત્રે 11 વાગ્યે | December 30, 2026, 11:00 pm Luxembourg
+60 કિમી/કલાકની ઝડપે 240 કિમી | 240 kilometers ÷ 60 kilometers/hour

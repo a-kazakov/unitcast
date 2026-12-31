@@ -1,0 +1,171 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: TH . , day 24
+latin: yes
+month 1: มกราคม, ม.ค., ม.ค
+month 2: กุมภาพันธ์, ก.พ., ก.พ
+month 3: มีนาคม, มี.ค., มี.ค
+month 4: เมษายน, เม.ย., เม.ย
+month 5: พฤษภาคม, พ.ค., พ.ค
+month 6: มิถุนายน, มิ.ย., มิ.ย
+month 7: กรกฎาคม, ก.ค., ก.ค
+month 8: สิงหาคม, ส.ค., ส.ค
+month 9: กันยายน, ก.ย., ก.ย
+month 10: ตุลาคม, ต.ค., ต.ค
+month 11: พฤศจิกายน, พ.ย., พ.ย
+month 12: ธันวาคม, ธ.ค., ธ.ค
+weekday 1: วันจันทร์, จันทร์
+last-weekday 1: จันทร์ที่แล้ว
+this-weekday 1: จันทร์นี้
+next-weekday 1: จันทร์หน้า
+weekday 2: วันอังคาร, อังคาร
+last-weekday 2: อังคารที่แล้ว
+this-weekday 2: อังคารนี้
+next-weekday 2: อังคารหน้า
+weekday 3: วันพุธ, พุธ
+last-weekday 3: พุธที่แล้ว
+this-weekday 3: พุธนี้
+next-weekday 3: พุธหน้า
+weekday 4: วันพฤหัสบดี, พฤหัส
+last-weekday 4: พฤหัสที่แล้ว
+this-weekday 4: พฤหัสนี้
+next-weekday 4: พฤหัสหน้า
+weekday 5: วันศุกร์, ศุกร์
+last-weekday 5: ศุกร์ที่แล้ว
+this-weekday 5: ศุกร์นี้
+next-weekday 5: ศุกร์หน้า
+weekday 6: วันเสาร์, เสาร์
+last-weekday 6: เสาร์ที่แล้ว
+this-weekday 6: เสาร์นี้
+next-weekday 6: เสาร์หน้า
+weekday 7: วันอาทิตย์, อาทิตย์, วันอาทิตย์ที่แล้ว, วันอาทิตย์นี้, วันอาทิตย์หน้า
+last-weekday 7: วันอาทิตย์ที่แล้ว
+this-weekday 7: วันอาทิตย์นี้
+next-weekday 7: วันอาทิตย์หน้า
+from-today 0: วันนี้
+from-today 1: พรุ่งนี้
+from-today 2: มะรืนนี้
+from-today -1: เมื่อวาน
+from-today -2: เมื่อวานซืน
+before-noon: AM, ก่อนเที่ยง
+after-noon: PM, หลังเที่ยง
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: ในอีก {0} ปี
+ahead day: ในอีก {0} วัน
+ahead hour: ในอีก {0} ชั่วโมง
+ahead minute: ในอีก {0} นาที
+ahead second: ในอีก {0} วินาที
+passed year: {0} ปีที่แล้ว
+passed day: {0} วันที่ผ่านมา
+passed hour: {0} ชั่วโมงที่ผ่านมา
+passed minute: {0} นาทีที่ผ่านมา
+passed second: {0} วินาทีที่ผ่านมา
+number 0: ศูนย์
+number 1: หนึ่ง
+number 2: สอง
+number 3: สาม
+number 4: สี่
+number 5: ห้า
+number 6: หก
+number 7: เจ็ด
+number 8: แปด
+number 9: เก้า
+number 10: สิบ
+number 11: สิบเอ็ด
+number 12: สิบสอง
+number 13: สิบสาม
+number 14: สิบสี่
+number 15: สิบห้า
+number 16: สิบหก
+number 17: สิบเจ็ด
+number 18: สิบแปด
+number 19: สิบเก้า
+number 20: ยี่สิบ
+number 21: ยี่สิบเอ็ด
+number 22: ยี่สิบสอง
+number 23: ยี่สิบสาม
+number 24: ยี่สิบสี่
+number 25: ยี่สิบห้า
+number 26: ยี่สิบหก
+number 27: ยี่สิบเจ็ด
+number 28: ยี่สิบแปด
+number 29: ยี่สิบเก้า
+number 30: สามสิบ
+number 31: สามสิบเอ็ด
+number 32: สามสิบสอง
+number 33: สามสิบสาม
+number 34: สามสิบสี่
+number 35: สามสิบห้า
+number 36: สามสิบหก
+number 37: สามสิบเจ็ด
+number 38: สามสิบแปด
+number 39: สามสิบเก้า
+number 40: สี่สิบ
+number 41: สี่สิบเอ็ด
+number 42: สี่สิบสอง
+number 43: สี่สิบสาม
+number 44: สี่สิบสี่
+number 45: สี่สิบห้า
+number 46: สี่สิบหก
+number 47: สี่สิบเจ็ด
+number 48: สี่สิบแปด
+number 49: สี่สิบเก้า
+number 50: ห้าสิบ
+number 51: ห้าสิบเอ็ด
+number 52: ห้าสิบสอง
+number 53: ห้าสิบสาม
+number 54: ห้าสิบสี่
+number 55: ห้าสิบห้า
+number 56: ห้าสิบหก
+number 57: ห้าสิบเจ็ด
+number 58: ห้าสิบแปด
+number 59: ห้าสิบเก้า
+number 60: หกสิบ
+number 61: หกสิบเอ็ด
+number 62: หกสิบสอง
+number 63: หกสิบสาม
+number 64: หกสิบสี่
+number 65: หกสิบห้า
+number 66: หกสิบหก
+number 67: หกสิบเจ็ด
+number 68: หกสิบแปด
+number 69: หกสิบเก้า
+number 70: เจ็ดสิบ
+number 71: เจ็ดสิบเอ็ด
+number 72: เจ็ดสิบสอง
+number 73: เจ็ดสิบสาม
+number 74: เจ็ดสิบสี่
+number 75: เจ็ดสิบห้า
+number 76: เจ็ดสิบหก
+number 77: เจ็ดสิบเจ็ด
+number 78: เจ็ดสิบแปด
+number 79: เจ็ดสิบเก้า
+number 80: แปดสิบ
+number 81: แปดสิบเอ็ด
+number 82: แปดสิบสอง
+number 83: แปดสิบสาม
+number 84: แปดสิบสี่
+number 85: แปดสิบห้า
+number 86: แปดสิบหก
+number 87: แปดสิบเจ็ด
+number 88: แปดสิบแปด
+number 89: แปดสิบเก้า
+number 90: เก้าสิบ
+number 91: เก้าสิบเอ็ด
+number 92: เก้าสิบสอง
+number 93: เก้าสิบสาม
+number 94: เก้าสิบสี่
+number 95: เก้าสิบห้า
+number 96: เก้าสิบหก
+number 97: เก้าสิบเจ็ด
+number 98: เก้าสิบแปด
+number 99: เก้าสิบเก้า
+number 100: หนึ่งร้อย
+number 200: สองร้อย
+number 300: สามร้อย
+number 400: สี่ร้อย
+number 500: ห้าร้อย
+number 600: หกร้อย
+number 700: เจ็ดร้อย
+number 800: แปดร้อย
+number 900: เก้าร้อย

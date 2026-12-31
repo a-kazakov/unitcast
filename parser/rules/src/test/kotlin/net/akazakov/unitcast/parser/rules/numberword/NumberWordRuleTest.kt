@@ -42,6 +42,23 @@ class NumberWordRuleTest {
     }
 
     @Test
+    fun `digits, a multiple and the rest in words`() {
+        assertMeanings(
+            "2 mylo kvin sento" to "2500",
+            "2 mylo and dudek blips" to "2020 blips",
+            "2 mylo and kvin sento" to "2500",
+            "2 mylo and sento" to "2100",
+            "2 milion sento mylo" to "2,100,000",
+            "du milion and tri mylo" to "2,003,000",
+            "du mylo and dusento" to "2200",
+            "2 milion 300 mylo kvin sento" to "2,300,500",
+            "3 sento and kvin" to "305",
+            "2 miriado kvin mylo" to "25,000",
+            "2 milion kvin" to "2,500,000",
+        )
+    }
+
+    @Test
     fun `decimals`() {
         assertMeanings(
             "tri punkto unu kvar" to "3.14",
@@ -65,6 +82,23 @@ class NumberWordRuleTest {
         assertMeanings(
             "du and a duono blips" to "(2 + 1 ÷ 2) blips",
             "du and duono" to "2 + 1 ÷ 2",
+        )
+    }
+
+    @Test
+    fun `a multiple and a part of it`() {
+        assertMeanings(
+            "a milion and a duono blips" to "(1,000,000 + 1,000,000 ÷ 2) blips",
+            "2 milion kajduono blips" to "2,500,000 blips",
+            "2 kajduono milion blips" to "2,500,000 blips",
+            "2 milion 5 blips" to "2,500,000 blips",
+            "2 milion 25" to "2,250,000",
+            "2 milion 05" to "2,050,000",
+            "2 milion 250" to "2,000,250",
+            "2 milion 5 mylo" to "2,005,000",
+            "du milion kvin" to "2,500,000",
+            "du milion and kvin" to "2,000,005",
+            "2 mylo 5" to "2005",
         )
     }
 
@@ -112,7 +146,7 @@ class NumberWordRuleTest {
     fun `a part after digits`() {
         assertMeanings(
             "2 and a duono blips" to "(2 + 1 ÷ 2) blips",
-            "3 mylo and a duono" to "3000 + 1 ÷ 2",
+            "3 mylo and a duono" to "3000 + 1000 ÷ 2",
         )
     }
 }

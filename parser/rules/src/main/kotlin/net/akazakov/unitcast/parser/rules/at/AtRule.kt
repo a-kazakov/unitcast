@@ -6,6 +6,9 @@ import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.ContextRule
 import net.akazakov.unitcast.parser.core.rule.InfixPart
 import net.akazakov.unitcast.parser.core.rule.Level
+import net.akazakov.unitcast.parser.core.rule.LiteralMatch
+import net.akazakov.unitcast.parser.core.rule.LiteralPart
+import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.RateSide
@@ -13,16 +16,19 @@ import net.akazakov.unitcast.parser.core.rule.RuleContext
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.rule.isRateFor
+import net.akazakov.unitcast.parser.core.rule.isRateOf
 import net.akazakov.unitcast.parser.core.rule.isWholeRateFor
 import net.akazakov.unitcast.parser.core.rule.perUnitOf
 import net.akazakov.unitcast.parser.core.rule.sideOf
+import net.akazakov.unitcast.parser.core.rule.spread
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 
 /**
- * The word `at` and its sign, role `at`.
+ * The word `at` and its sign, role `at`. In some languages a word follows the rate instead, role `at-after`.
  *
  * Between a day and a time of day it joins them into one moment. The zone is that of the time, or else the
  * zone of the user.
@@ -42,11 +48,15 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
  * does not match is for one of the unit on the left, or for one if there is no unit; a reading that matches goes
  * first. A right side without a unit is incompatible.
  *
+ * The rate may come first: `5 bloops/zork at 3 zorks`, as in the languages where the word follows the rate. At the
+ * beginning of the query the word may come before it: `at 5 bloops/zork 3 zorks`, `at 5 bloops/zork for 3 zorks`.
+ *
  * The rate may be for an amount: `at 5 bloops / 3 blips`. The word takes the factor on its left, or the whole sum if
  * only that has the right dimension.
  */
 public object AtRule : ContextRule {
     private val at = WordRole("at")
+    private val lasting = WordRole("for")
 
     override val id: String = "at"
 
@@ -59,15 +69,37 @@ public object AtRule : ContextRule {
             wholeRate(Level.Conversion),
             rate(Level.Product, Level.Phrase),
             rate(Level.Conversion, Level.Sum),
+            rate(Level.Product, Level.Phrase, Trigger.Postposed(WordRole("at-after"))),
+            LiteralPart(setOf(at), ::readRateFirst),
         )
+
+    private fun readRateFirst(scope: LiteralScope): List<LiteralMatch> {
+        val word = scope.roleAt(0, at)?.takeIf { scope.start == 0 } ?: return emptyList()
+        return scope.expressionsAt(word.end).flatMap { rate ->
+            val start = scope.roleAt(rate.end, lasting)?.end ?: rate.end
+            scope.expressionsAt(start).mapNotNull { amount ->
+                rate.toLiteral(amount) { one, other -> applyRateFirst(scope.context, one, other) }
+            }
+        }.filter { it.outcome is Outcome.Accepted }
+    }
 
     private fun wholeRate(level: Level): RulePart =
         InfixPart(Trigger.Word(at), level, right = Level.Product, isWhole = true, combine = ::applyWholeRate)
 
-    private fun rate(level: Level, right: Level): RulePart =
-        InfixPart(Trigger.Word(at), level, right) { context, left, amount ->
-            val outcome = applyRate(context, left, amount)
-            if (amount.isRate) outcome else outcome.asFallback()
+    private fun rate(level: Level, right: Level, trigger: Trigger = Trigger.Word(at)): RulePart =
+        InfixPart(trigger, level, right) { context, left, amount ->
+            applyRateFirst(context, left, amount) ?: run {
+                val outcome = applyRate(context, left, amount)
+                if (amount.isRate) outcome else outcome.asFallback()
+            }
+        }
+
+    /** A rate before the amount it applies to. */
+    private fun applyRateFirst(context: RuleContext, rate: Operand, amount: Operand): Outcome? =
+        if (!amount.isRate && (rate.isRateFor(amount) || rate.isRateOf(amount))) {
+            context.algebra.spread(rate, amount)
+        } else {
+            null
         }
 
     private fun joinDayAndTime(context: RuleContext, left: Operand, right: Operand): Outcome? {
@@ -77,7 +109,7 @@ public object AtRule : ContextRule {
             null
         } else {
             val moment = Moment(day.date.atTime(time.time), time.zone ?: context.here, day.span.union(time.span))
-            Outcome.Accepted(Operand(moment, ValueType.Moment))
+            Outcome.Accepted(Operand(moment, ValueType.Moment, chain = listOf(left, right)))
         }
     }
 
@@ -110,34 +142,33 @@ public object AtRule : ContextRule {
             }
         }
     }
-
-    /** The sides of the [rate] with the dimension of [left] or a factor of it, first a factor if [left] is a rate. */
-    private fun matchingSides(left: Operand, rate: Operand): List<RateSide> {
-        val above = rate.type.rateNumerators()
-        val below = rate.type.rateDenominators()
-        val whole = sidesOf(above, below) { left.type.dimension.isOneOf(it) }
-        val factors = sidesOf(above, below) { left.type.numerators.any(it::contains) }
-        return if (left.type.denominators.isEmpty()) whole.ifEmpty { factors } else factors.ifEmpty { whole }
-    }
-
-    private fun sidesOf(
-        above: List<Dimension>,
-        below: List<Dimension>,
-        isMatch: (List<Dimension>) -> Boolean,
-    ): List<RateSide> =
-        listOfNotNull(RateSide.Above.takeIf { isMatch(above) }, RateSide.Below.takeIf { isMatch(below) })
-
-    private val Operand.isRate: Boolean get() = type.denominators.isNotEmpty() || type.impliedRate != null
-
-    /** An amount that is not a rate applies to one. */
-    private fun ValueType.rateDenominators(): List<Dimension> =
-        denominators.ifEmpty { listOf(impliedRate?.denominator ?: Dimension.None) }
-
-    private fun ValueType.rateNumerators(): List<Dimension> = when {
-        denominators.isNotEmpty() -> numerators
-        else -> listOf(impliedRate?.numerator ?: dimension)
-    }
-
-    private fun Dimension.isOneOf(parts: List<Dimension>): Boolean =
-        parts.isNotEmpty() && (this in parts || this == parts.reduce(Dimension::times))
 }
+
+/** The sides of the [rate] with the dimension of [left] or a factor of it, first a factor if [left] is a rate. */
+private fun matchingSides(left: Operand, rate: Operand): List<RateSide> {
+    val above = rate.type.rateNumerators()
+    val below = rate.type.rateDenominators()
+    val whole = sidesOf(above, below) { left.type.dimension.isOneOf(it) }
+    val factors = sidesOf(above, below) { left.type.numerators.any(it::contains) }
+    return if (left.type.denominators.isEmpty()) whole.ifEmpty { factors } else factors.ifEmpty { whole }
+}
+
+private fun sidesOf(
+    above: List<Dimension>,
+    below: List<Dimension>,
+    isMatch: (List<Dimension>) -> Boolean,
+): List<RateSide> = listOfNotNull(RateSide.Above.takeIf { isMatch(above) }, RateSide.Below.takeIf { isMatch(below) })
+
+private val Operand.isRate: Boolean get() = type.denominators.isNotEmpty() || type.impliedRate != null
+
+/** An amount that is not a rate applies to one. */
+private fun ValueType.rateDenominators(): List<Dimension> =
+    denominators.ifEmpty { listOf(impliedRate?.denominator ?: Dimension.None) }
+
+private fun ValueType.rateNumerators(): List<Dimension> = when {
+    denominators.isNotEmpty() -> numerators
+    else -> listOf(impliedRate?.numerator ?: dimension)
+}
+
+private fun Dimension.isOneOf(parts: List<Dimension>): Boolean =
+    parts.isNotEmpty() && (this in parts || this == parts.reduce(Dimension::times))

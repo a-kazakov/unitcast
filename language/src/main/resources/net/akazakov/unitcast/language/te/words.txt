@@ -1,0 +1,130 @@
+# The Telugu words. The header of ../common/words.txt explains the lines.
+# Endings follow the form of a plural in names.txt; `‌లో` is one after a half-space.
+silent: ఎన్ని, ఎంత, ఎంతా, అవుతుంది, అవుతాయి, ఎంత అవుతుంది, ఎన్ని అవుతాయి, మార్చు, మార్చండి, మార్చాలి, మార్చితే, లెక్కించు, లెక్కించండి, దయచేసి, అంటే, సుమారు, విలువ, ధర, సమానం, కు, కి, లో, లోకి, ను, ని, వరకు, దాకా, గంటలకు, గంటలు, గంటల, _లో, _్లో, _లోకి, _్లోకి, _లోనికి, _కు, _కి, _ను, _ని, _గా, _తో, _లు, ‌లు, ‌ల, ‌లో, ‌లోకి, ‌కు, ‌కి, ‌ను, ‌ని, ‌గా, ‌లలో, ‌ల్లో, ‌లకు, ‌లను, _లలో, _ల్లో, _లకు, _లను
+# --- words of rules
+per: ప్రతి, ఒక, ఒక్కో
+per-after: -
+for: చొప్పున, వేగంతో, వేగంలో
+for-after: -
+over: -
+in: సమానం, ఈక్వల్స్
+to: లోకి, నుండి, నుంచి, _నుండి, _నుంచి
+into: -
+of: -
+of-after: -
+on: -
+off: -
+percent-off: -
+off-after: తగ్గింపు, డిస్కౌంట్, రాయితీ, తగ్గింపుతో, ఆఫ్
+off-before: -
+by: ఇంటూ, x
+choose: -
+at: -
+at-after: వేగంతో
+article: -
+each: ఒక్కొక్క, ప్రతి
+percent: శాతం, పర్సెంట్, పర్సంట్
+percent-before: -
+of-reversed: లో, _లో, _్లో, ‌లో, యొక్క, _పై, పై, మీద, _కు, _కి, కు, కి
+more-than: -
+less-than: -
+modulo: శేషం
+after: -
+before: -
+from: -
+ago: క్రితం, కిందట, క్రిందట, ముందు
+ago-before: -
+ahead-before: ఇంకా
+ahead-after: తర్వాత, తరువాత, తరవాత, _్లో, పిదప
+between: -
+and: మరియు
+until: నుండి, నుంచి
+base: ఆధారం
+radix 16: హెక్సాడెసిమల్
+radix 2: ద్విసంఖ్యా, బైనరీ
+radix 8: ఆక్టల్
+radix 10: దశాంశ, డెసిమల్
+decimal-mark: పాయింట్, దశాంశం
+# --- dates and times
+ordinal: వ, _వ, వ తేదీ, _వ తేదీ, తేదీ
+era: -
+now: సమయం, ఇప్పుడు, ఇప్పుడు సమయం, సమయం ఎంత, ఇప్పుడు సమయం ఎంత, ఇప్పుడు టైం ఎంత, ఇప్పుడు టైమ్ ఎంత, టైం, టైమ్, టైం ఎంత, టైమ్ ఎంత, ఇప్పుడు ఎన్ని గంటలు, ప్రస్తుత సమయం, ప్రస్తుతం
+noon: మిట్టమధ్యాహ్నం
+midnight: అర్ధరాత్రి, అర్థరాత్రి
+before-noon: ఉదయం, తెల్లవారుజామున, తెల్లవారుజాము, పొద్దున, పొద్దున్న
+after-noon: సాయంత్రం, మధ్యాహ్నం
+night: రాత్రి
+oclock: గంటలు, గంటలకు, గంటల, గంటకు
+oclock-before: -
+and-half: -
+past-oclock: నిమిషాలు, నిమిషాలకు, నిమిషాల
+zone-before: -
+zone-after: సమయం, సమయం ప్రకారం, కాలమానం, కాలమానం ప్రకారం, టైం, టైమ్
+this: ఈ, ఈ వారం
+next: వచ్చే, తదుపరి, వచ్చే వారం
+last: గత, పోయిన, గత వారం
+place-ending: లో>, లోని>, ‌లో>
+place London: లండన్
+place India: న్యూఢిల్లీ, న్యూ ఢిల్లీ, ఇండియా
+place Hyderabad, India: హైదరాబాద్
+place Vijayawada: విజయవాడ, బెజవాడ
+place Visakhapatnam: విశాఖపట్నం, విశాఖ, వైజాగ్
+place Tirupati: తిరుపతి
+place Seattle: సియాటిల్
+place Madurai: మదురై
+place Doha: దోహా
+place Abu Dhabi: అబుదాబి, అబూదాబి
+place Jeddah: జెడ్డా
+place Kochi: కొచ్చి
+place Washington D.C.: అమెరికా, వాషింగ్టన్
+# --- arithmetic
+plus: ప్లస్, కూడిక
+minus: మైనస్, తీసివేత
+times: ఇంటూ, గుణకారం, గుణించు
+divided-by: భాగాహారం, భాగించు, బై
+to-the-power-of: ఘాతం
+exponent-after 2: వర్గం, యొక్క వర్గం, స్క్వేర్
+exponent-after 3: ఘనం, యొక్క ఘనం, క్యూబ్
+exponent-before 2: చదరపు, చ.
+exponent-before 3: ఘనపు, క్యూబిక్
+dozen: డజను, డజన్, డజన్లు
+part 2: అర, అర_, సగం
+part 3: -
+part 4: పావు, పావు_
+letters-alone 3: k
+letters 6: -
+letters 9: -
+letters 12: -
+number 0.75: ముప్పావు, ముప్పావు_
+number 1: ఒక, ఒక్క
+number 1.5: ఒకటిన్నర, ఒకటిన్నర_
+number 2.5: రెండున్నర, రెండున్నర_
+number 3.5: మూడున్నర
+number 4.5: నాలుగున్నర
+number 5.5: ఐదున్నర
+number 6.5: ఆరున్నర
+number 7.5: ఏడున్నర
+number 100: నూరు, నూట, వందలు, వందల
+number 1000: వెయ్యి, వేలు, వేల, వేయి, వెయ్యిన్ని
+number 100000: లక్ష, లక్షలు, లక్షల, లక్షా
+number 1000000: మిలియన్, మిలియన్లు, మిలియన్ల
+number 10000000: కోటి, కోట్లు, కోట్ల
+number 1000000000: బిలియన్, బిలియన్లు, బిలియన్ల
+number 1000000000000: ట్రిలియన్, ట్రిలియన్లు, ట్రిలియన్ల
+# --- functions; the international names are always known
+function sqrt: వర్గమూలం, వర్గ మూలం, స్క్వేర్ రూట్
+function cbrt: ఘనమూలం, ఘన మూలం, క్యూబ్ రూట్
+function sin: సైన్
+function cos: కొసైన్
+function tan: టాంజెంట్
+function ln: సహజ సంవర్గమానం
+function log: సంవర్గమానం
+function abs: పరమ మూల్యం
+function average: సగటు
+function sum: మొత్తం
+function min: కనిష్ఠం, కనిష్టం
+function max: గరిష్ఠం, గరిష్టం
+function factorial: ఫ్యాక్టోరియల్, క్రమగుణితం
+function-after sqrt: యొక్క వర్గమూలం, యొక్క వర్గ మూలం, వర్గమూలం, వర్గ మూలం
+function-after cbrt: యొక్క ఘనమూలం, యొక్క ఘన మూలం, ఘనమూలం, ఘన మూలం
+function-after factorial: యొక్క ఫ్యాక్టోరియల్, ఫ్యాక్టోరియల్, క్రమగుణితం

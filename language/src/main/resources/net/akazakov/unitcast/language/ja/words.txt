@@ -1,21 +1,26 @@
 # The Japanese words. The header of ../common/words.txt explains the lines.
 moment: {date} {time}
-silent: 杯, 杯は, を, は, に, へ, で, が, の, と, も, 何, いくら, いくつ, どのくらい, どれくらい, なん, ですか, でしょうか, です, だと, なら, 換算, 変換, 換算すると, に変換, に換算, にすると, って, とは, 約
+silent: 杯, 杯は, を, は, に, へ, で, が, の, と, も, 何, いくら, いくつ, どのくらい, どれくらい, なん, ですか, でしょうか, です, だと, なら, 換算, 変換, 換算すると, に変換, に換算, にすると, って, とは, 約, 走って, 走ると
 # --- words of rules
-per: 毎, 当たり, あたり, につき, 当り
-for: -
+per: 毎
+per-after: 当たり, あたり, につき, 当り
+for: で
+for-after: の間, 間
 over: -
 in: イコール
 to: から
 into: -
 of: -
+of-after: -
 on: -
 off: 引き, オフ, 割引
 percent-off: -
 off-after: 引き, オフ, 割引, 引
+off-before: -
 by: かける
 choose: -
 at: -
+at-after: の速さで, の速度で
 article: -
 each: 各
 percent: パーセント, ％
@@ -47,8 +52,10 @@ now: 今, いま, 現在, 現在時刻, 時刻, 今何時, 何時, 現地時間,
 noon: 正午, 昼の12時
 midnight: 真夜中, 深夜0時
 before-noon: 朝, 朝の, 午前の
-after-noon: 夕方, 夜, 夜の, 午後の, 夕方の
+after-noon: 夕方, 午後の, 夕方の
+night: 夜, 夜の, 深夜
 oclock: 時
+oclock-before: -
 and-half: 半
 past-oclock: 分
 zone-before: -

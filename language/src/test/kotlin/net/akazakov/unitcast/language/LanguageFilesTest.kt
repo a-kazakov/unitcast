@@ -6,7 +6,11 @@ import org.junit.jupiter.api.Test
 /** Every language has words for the same things, or says that it has none. */
 class LanguageFilesTest {
     /** These lines appear as often as the language needs them. */
-    private val optional = setOf("number", "myriad", "letters", "place", "moment", "from-today")
+    private val optional = setOf("number", "myriad", "letters", "place", "moment", "from-today", "half-past") +
+        setOf("month", "weekday", "decimals-after")
+
+    /** Not every language has a clock that starts to count at another hour. */
+    private val laterClock = Regex("""^oclock(-before)? """)
 
     @Test
     fun `the words of all languages have the same keys`() {
@@ -34,7 +38,7 @@ class LanguageFilesTest {
     }
 
     private fun keysOf(code: String): Set<String> = linesOf(code, "words.txt").map { it.substringBefore(':') }
-        .filter { it.substringBefore(' ') !in optional }.toSet()
+        .filter { it.substringBefore(' ') !in optional && !laterClock.containsMatchIn(it) }.toSet()
 
     private fun linesOf(code: String, name: String): List<String> = LanguageFiles(code).lines(name)
 

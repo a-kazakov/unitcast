@@ -1,0 +1,60 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5마일을 km로 | 5 miles → kilometers
+5마일은 몇 킬로미터 | 5 miles → kilometers
+5마일은 몇 킬로 | 5 miles → kilometers
+10인치 몇 cm | 10 inches → centimeters
+180cm를 피트로 | 180 centimeters → feet
+5피트 9인치 cm로 | 5 feet + 9 inches → centimeters
+150파운드는 몇 킬로 | 150 pounds → kilograms
+70킬로를 파운드로 변환 | 70 kilograms → pounds
+두 근은 몇 그램 | 2 kin → grams
+한 돈은 몇 그램 | 1 don → grams
+20달러는 몇 유로 | 20 USD → EUR
+100달러는 얼마 | 100 USD
+3만 5천원 달러로 | 35,000 KRW → USD
+1억 2천만원을 달러로 | 120,000,000 KRW → USD
+만엔은 몇 원 | 10,000 JPY → KRW
+백만 원 유로로 | 1,000,000 KRW → EUR
+섭씨 37도를 화씨로 | 37 degrees Celsius → degrees Fahrenheit
+30평은 몇 제곱미터 | 30 pyeong → meters^2
+84제곱미터는 몇 평 | 84 meters^2 → pyeong
+500ml는 몇 온스 | 500 milliliters → US fluid ounces
+1.5리터는 몇 ml | 1.5 liters → milliliters
+500의 20% | 20% × 500
+500의 20퍼센트는 얼마 | 20% × 500
+80000원의 20% 할인 | 80,000 KRW − 20% × 80,000 KRW
+시속 60km | 60 kilometers/hour
+시간당 60km | 60 kilometers/hour
+시속 60km로 5시간 | 60 kilometers/hour × 5 hours
+한 시간에 15000원 | 15,000 KRW/hour
+kg당 5000원 | 5000 KRW/kilogram
+5000원/kg | 5000 KRW/kilogram
+오후 3시 도쿄 | December 31, 2026, 3:00 pm Tokyo
+도쿄 시간 오후 3시 | December 31, 2026, 3:00 pm Tokyo
+오후 3시 반 뉴욕 | December 30, 2026, 3:30 pm New York
+뉴욕 지금 몇 시 | December 30, 2026, 7:00 pm Luxembourg → New York
+내일 오전 9시 | December 31, 2026, 9:00 am Luxembourg
+2026년 1월 15일 | January 15, 2026
+3일 후 | December 30, 2026 + 3 days
+3일 전 | December 30, 2026 − 3 days
+2주 뒤 | December 30, 2026 + 2 weeks
+다음 주 월요일 | January 4, 2027
+한 시간 반은 몇 분 | 1 hour + 0.5 hours → minutes
+두 시간은 몇 초 | 2 hours → seconds
+1시간 30분은 몇 분 | 1 hour + 30 minutes → minutes
+100 곱하기 3 | 100 × 3
+200 빼기 50 | 200 − 50
+100 나누기 4 | 100 ÷ 4
+16의 제곱근 | sqrt(16)
+루트 16 | sqrt(16)
+100마력을 kW로 | 100 metric horsepower → kilowatts
+25 킬로는 몇 파운드 | 25 kilograms → pounds
+영하 5도를 화씨로 | −5 degrees Celsius → degrees Fahrenheit
+오늘부터 12월 25일까지 며칠 | December 25, 2027 − December 30, 2026 → days
+평당 3000만원 | 30,000,000 KRW/pyeong
+80000원 20% 할인 | 80,000 KRW − 20% × 80,000 KRW
+시간당 15000원 | 15,000 KRW/hour
+밤 11시 | December 30, 2026, 11:00 pm Luxembourg
+3pm 도쿄 | December 31, 2026, 3:00 pm Tokyo
+20불은 몇 원 | 20 USD → KRW
+10 원 | 10 KRW

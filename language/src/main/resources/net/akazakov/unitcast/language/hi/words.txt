@@ -2,24 +2,29 @@
 silent: को, में, का, के, की, कितना, कितने, कितनी, कितना होता है, कितने होते हैं, होता है, होते हैं, है, हैं, बदलें, बदलो, क्या, बराबर, पर, मे
 # --- words of rules
 per: प्रति, हर, फी
-for: के लिए
+per-after: के लिए, के लिये
+for: -
+for-after: के लिए, तक, के लिये
 over: -
 in: बराबर
 to: से
 into: -
 of: -
+of-after: -
 on: -
 off: -
 percent-off: -
 off-after: छूट, की छूट, डिस्काउंट, कम
+off-before: -
 by: गुणा, x
 choose: -
-at: की दर से, पर, को, की रफ़्तार से
+at: की दर से, पर, को, की रफ़्तार से, की रफ्तार से, की स्पीड से, की गति से
+at-after: -
 article: एक
 each: प्रत्येक, हर
 percent: प्रतिशत, फीसदी, फ़ीसदी, परसेंट
 percent-before: -
-of-reversed: पर, का, के, की
+of-reversed: पर, का, के, की, से, में से, में
 more-than: -
 less-than: -
 modulo: मॉड्यूलो
@@ -46,8 +51,10 @@ now: अभी, अब, समय, अभी का समय, वर्तम�
 noon: दोपहर 12 बजे
 midnight: आधी रात, मध्यरात्रि
 before-noon: सुबह, सुबह के, पूर्वाह्न, सवेरे
-after-noon: शाम, शाम के, दोपहर, दोपहर के, रात, रात के, अपराह्न
+after-noon: शाम, शाम के, दोपहर, दोपहर के, अपराह्न
+night: रात, रात के, रात को
 oclock: बजे, बजकर
+oclock-before: -
 and-half: -
 past-oclock: मिनट
 zone-before: -

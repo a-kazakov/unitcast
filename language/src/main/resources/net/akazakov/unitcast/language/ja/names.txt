@@ -24,6 +24,7 @@ decibel|デシベル|dB|
 US-cent|米セント|¢|セント
 EUR-cent|ユーロセント||セント
 penny|ペニー||ペンス
+kopeck|コペイカ||
 turn|巻き||
 beat|拍||
 millennium|千年紀||

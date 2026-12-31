@@ -22,12 +22,16 @@ yarım saat kaç dakika | (1 ÷ 2) hours → minutes
 100 bölü 4 | 100 ÷ 4
 250 gram kaç ons | 250 grams → ounces
 gelecek pazartesi | January 4, 2027
-80 TL'den %20 indirim | (100 − 20)% × 80 TRY
+80 TL'den %20 indirim | 80 TRY − 20% × 80 TRY
 10 km/s^2 | 10 kilometers/hour^2
 16'nın karekökü | sqrt(16)
 sinüs 30 derece | sin(30 degrees)
 20 celsius fahrenheit | 20 degrees Celsius → degrees Fahrenheit
 3 kare | 3^2
 3 küp | 3^3
+yarın saat 15 | December 31, 2026, 15:00 Luxembourg
+500 lira %20 indirim | 500 TRY − 20% × 500 TRY
 10 TL | 10 TRY
 10 metrekare kaç ft² | 10 meters^2 → feet^2
+1 hektar kaç dönüm | 1 hectare → dunams
+6 dönüm kaç metrekare | 6 dunams → meters^2

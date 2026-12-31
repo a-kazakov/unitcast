@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">th</string>
+
+    <string name="query">คำค้น</string>
+    <string name="query_hint">คำนวณหรือแปลงหน่วย</string>
+    <string name="clear">ล้าง</string>
+    <string name="copy">คัดลอก</string>
+    <string name="copied">คัดลอกแล้ว</string>
+    <string name="history">ประวัติ</string>
+    <string name="no_history">คำค้นของคุณจะแสดงที่นี่</string>
+    <string name="back">กลับ</string>
+    <string name="clear_history">ล้างประวัติ</string>
+    <string name="history_cleared">ล้างประวัติแล้ว</string>
+    <string name="undo">เลิกทำ</string>
+    <string name="use_again">ใช้อีกครั้ง</string>
+    <string name="rates_of">อัตราแลกเปลี่ยน ณ\n%1$s</string>
+    <string name="unix_time">เวลา Unix</string>
+
+    <string name="how_it_works">พิมพ์สิ่งที่ต้องการคำนวณหรือแปลงด้วยคำธรรมดา</string>
+    <string name="try_this">ลองพิมพ์:</string>
+    <string-array name="examples">
+        <item>20 ดอลลาร์กี่บาท</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>800 บาทลด 20%</item>
+        <item>(20 ยูโร + 10 ดอลลาร์) / 3</item>
+        <item>3 ไร่กี่ตารางเมตร</item>
+        <item>sin(30 องศา)</item>
+        <item>บ่าย 3 โมงเวลาโตเกียว</item>
+        <item>pi * (5 ซม.)^2</item>
+        <item>ชั่วโมงละ 100 บาท x 90 นาที</item>
+        <item>170 ซม. เป็นฟุต</item>
+    </string-array>
+
+    <string name="unfinished">คำค้นยังไม่สมบูรณ์</string>
+    <string name="unknown_word">ไม่รู้จักคำนี้</string>
+    <string name="invalid_number">ไม่ใช่ตัวเลขหรือวันที่ที่ถูกต้อง</string>
+    <string name="missing_operator">ขาดเครื่องหมายคำนวณตรงนี้</string>
+    <string name="syntax">ส่วนนี้ใช้ตรงนี้ไม่ได้</string>
+    <string name="incompatible_units">หน่วยเหล่านี้ใช้ร่วมกันไม่ได้</string>
+    <string name="too_complex">คำค้นยาวเกินไป</string>
+    <string name="undefined">หาค่าไม่ได้</string>
+    <string name="out_of_domain">ไม่มีผลลัพธ์สำหรับค่านี้</string>
+    <string name="too_large">ตัวเลขใหญ่เกินไป</string>
+    <string name="missing_rate">ไม่มีอัตราแลกเปลี่ยนสำหรับสกุลเงินนี้</string>
+
+    <string name="settings">การตั้งค่า</string>
+    <string name="languages">ภาษา</string>
+    <string name="languages_explained">ระบบเข้าใจคำค้นในภาษาเหล่านี้ หากคำใดมีความหมายในหลายภาษา จะใช้ภาษาที่อยู่ด้านบน</string>
+    <string name="add_language">เพิ่มภาษา</string>
+    <string name="search_language">ค้นหา</string>
+    <string name="no_such_language">ไม่พบภาษานี้</string>
+    <string name="remove_language">นำ %1$s ออก</string>
+    <string name="move_up">เลื่อนขึ้น</string>
+    <string name="move_down">เลื่อนลง</string>
+    <string name="exchange_rates">อัตราแลกเปลี่ยน</string>
+    <string name="version">เวอร์ชัน</string>
+
+    <string name="about">เกี่ยวกับแอป</string>
+    <string name="source_code">ซอร์สโค้ด</string>
+    <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="licences">สัญญาอนุญาต</string>
+    <string name="data_and_libraries">ข้อมูลและไลบรารี</string>
+    <string name="places">สถานที่</string>
+    <string name="names_of_units">ชื่อหน่วยและวันที่</string>
+    <string name="libraries">ไลบรารี</string>
+</resources>

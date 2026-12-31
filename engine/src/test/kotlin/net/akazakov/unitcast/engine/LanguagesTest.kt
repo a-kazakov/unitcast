@@ -18,6 +18,11 @@ class LanguagesTest {
     }
 
     @Test
+    fun `Android has older codes for some languages`() {
+        assertEquals(listOf("id", "zh"), listOf("in-ID", "yue-Hant-HK").map(::languageOf))
+    }
+
+    @Test
     fun `an unknown language is ignored, and without a known one there is English`() {
         assertEquals(listOf("en"), knownLanguages(listOf("tlh", "en")))
         assertEquals(listOf("en"), knownLanguages(emptyList()))

@@ -55,9 +55,16 @@ public class RoleWord(
     public val value: Int? = null,
     /** `true` if the phrase has the role only in this mix of upper and lower case. */
     public val caseSensitive: Boolean = false,
+    /** `false` if a phrase after digits is more likely to be a unit, and always one without a space between them. */
+    public val followsDigits: Boolean = true,
 )
 
-public class OperatorWord(public val phrase: String, public val operator: Operator)
+public class OperatorWord(
+    public val phrase: String,
+    public val operator: Operator,
+    /** The same as for a [RoleWord]. */
+    public val followsDigits: Boolean = true,
+)
 
 public class PowerWord(public val phrase: String, public val exponent: Int)
 
@@ -85,6 +92,8 @@ public class NumberWord(
     /** The number itself; for a [NumberWordKind.Fraction] its denominator. */
     public val value: BigDecimal,
     public val kind: NumberWordKind,
+    /** `false` if a different reading is more likely after digits. */
+    public val followsDigits: Boolean = true,
 )
 
 /** How a number word combines with its neighbours. */

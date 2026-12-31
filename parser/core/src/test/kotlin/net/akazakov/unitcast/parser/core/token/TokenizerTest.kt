@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.token
 
+import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ParseError
 import net.akazakov.unitcast.parser.core.Reason
@@ -81,6 +82,40 @@ class TokenizerTest {
     fun `the locale chooses the separators`() {
         assertEquals("number(1234.5)", tokensOf("1.234,5", TinyWorld.commaLocale))
         assertEquals("number(1.5) sign(;) number(2)", tokensOf("1,5; 2", TinyWorld.commaLocale))
+    }
+
+    @Test
+    fun `where commas separate decimals, other signs are clear too`() {
+        val spaces = LocaleData("ZZ", decimalSeparator = ',', groupSeparator = '\u00a0', DateOrder.DayFirst)
+
+        assertEquals("number(1234.5)", tokensOf("1 234,5", TinyWorld.commaLocale))
+        assertEquals("number(1.5)", tokensOf("1.5", TinyWorld.commaLocale))
+        assertEquals("number(1500)", tokensOf("1.500", TinyWorld.commaLocale))
+        assertEquals("number(1234.5) number(1234567)", tokensOf("1.234,5 1.234.567", spaces))
+        assertEquals("number(1.25)", tokensOf("1.25", spaces))
+    }
+
+    @Test
+    fun `digits are grouped in pairs where the locale does so`() {
+        val pairs = LocaleData("ZZ", '.', ',', DateOrder.DayFirst, hasPairs = true)
+
+        assertEquals("number(1234567.5) number(100000)", tokensOf("12,34,567.5 100,000", pairs))
+        assertEquals(Span(0, 8), invalidNumberIn("1,00,000"))
+    }
+
+    @Test
+    fun `dates have dots, even with spaces`() {
+        assertEquals("number(5) sign(.) number(1) sign(.) number(2027)", tokensOf("5. 1. 2027"))
+        assertEquals("number(2027) sign(.) number(1) sign(.) number(5) sign(.)", tokensOf("2027. 1. 5."))
+    }
+
+    @Test
+    fun `joiners belong to a word but make no difference`() {
+        val joined = "q${Char(8205)}v${Char(8204)}"
+        val key = foldedKey(phraseKey(joined))
+
+        assertEquals("word($joined)", tokensOf(joined))
+        assertEquals("qv", key)
     }
 
     @Test

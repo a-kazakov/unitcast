@@ -61,6 +61,11 @@ class LanguagesTest {
         assertEquals("5 miles → kilometers", Reader("en", "en", "es").parsed("5 millas en km"))
         assertEquals("5 miles → kilometers", Reader("en", "en", "ar").parsed("5 أميال كم كيلومتر"))
         assertEquals("5 miles → kilometers", Reader("en", "en", "ja").parsed("5マイルは何キロ"))
+        assertEquals("5,000,000 USD → EUR", Reader("en", "en", "es").parsed("5 mil USD in EUR"))
+        assertEquals("5000 USD → EUR", Reader("es", "en", "en").parsed("5 mil USD in EUR"))
+        assertEquals("5000 EUR → USD", Reader("es", "en", "en").parsed("€ 5 mil en dólares"))
+        assertEquals("10 grams", Reader("en", "en", "de").parsed("10 G"))
+        assertEquals("10 standard gravities", Reader("de", "en", "en").parsed("10 G"))
     }
 
     @Test
@@ -68,6 +73,10 @@ class LanguagesTest {
         assertEquals("1 kilometer/second → meters/second", Reader("en", "en", "tr").parsed("1 km/s in m/s"))
         assertEquals("1 kilometer/hour → meters/second", Reader("tr", "en", "en").parsed("1 km/s in m/s"))
     }
+
+    @Test
+    fun `mil is the plural of miles in Polish, not a thousand`() =
+        assertEquals("5 miles → kilometers", Reader("pl", "en", "en").parsed("5 mil km"))
 
     /** Kanji, both kinds of kana, wide, narrow and square signs, and Latin letters. */
     @Test

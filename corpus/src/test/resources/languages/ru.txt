@@ -23,19 +23,30 @@
 1 000 000 м в км | 1 000 000 meters → kilometers
 скидка 20% на 100 $ | 100 USD − 20% × 100 USD
 15 часов 30 минут по Лондону | December 30, 2026, 15:30 London, United Kingdom
+3 стакана в мл | 0,75 liters → milliliters
 100 км в 2 часа | 100 kilometers ÷ 2 hours
 sin(30 градусов) | sin(30 degrees)
 через неделю | December 30, 2026 + 1 week
 через час | December 30, 2026, 19:00 Luxembourg + 1 hour
 час назад | December 30, 2026, 19:00 Luxembourg − 1 hour
+полчаса в минутах | 0,5 hours → minutes
 двести пятьдесят грамм в унциях | 250 grams → ounces
+2 миллиона 500 тысяч рублей в долларах | 2 500 000 RUB → USD
 сколько будет 15% от 2400 | 15% × 2400
 120 фунтов в кг | 120 pounds → kilograms
 5'11" в см | 5 feet + 11 inches → centimeters
+в три часа дня | December 30, 2026, 15:00 Luxembourg
+3 часа дня | December 30, 2026, 15:00 Luxembourg
+в 3 часа | December 30, 2026, 3:00 Luxembourg
 100 разделить на 4 | 100 ÷ 4
+4 на 5 м | 4 meters × 5 meters
 10 квадратных метров в кв футах | 10 meters^2 → feet^2
 sin(30 град) | sin(30 degrees)
 500 Р в долларах | 500 RUB → USD
 корень из 16 | sqrt(16)
 синус 30 градусов | sin(30 degrees)
+половина третьего | December 30, 2026, 2:30 Luxembourg
+завтра в 15.30 | December 31, 2026, 15:30 Luxembourg
+11 ночи | December 30, 2026, 23:00 Luxembourg
+сколько дней до 10 августа | August 10, 2027 − December 30, 2026 → days
 10 руб | 10 RUB

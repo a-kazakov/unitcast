@@ -1,0 +1,85 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 mil w km | 5 miles → kilometers
+5 mil na km | 5 miles → kilometers
+zamień 5 mil na kilometry | 5 miles → kilometers
+ile km to 5 mil | 5 miles → kilometers
+ile to 5 mil w km | 5 miles → kilometers
+ile kilometrów ma 5 mil | 5 miles → kilometers
+ile ml ma szklanka | 0,25 liters → milliliters
+1,80 m w stopach | 1,80 meters → feet
+5 stóp 3 cale w cm | 5 feet + 3 inches → centimeters
+5 stóp i 3 cale w centymetrach | 5 feet + 3 inches → centimeters
+80 m kw. w stopach kwadratowych | 80 meters^2 → feet^2
+80 metrów kwadratowych w stopach kwadratowych | 80 meters^2 → feet^2
+5 metrów sześciennych w litrach | 5 meters^3 → liters
+12 arów w m2 | 12 square decameters → meters^2
+180 funtów w kg | 180 pounds → kilograms
+20 deko w gramach | 20 decagrams → grams
+2 tony w kg | 2 metric tons → kilograms
+5 kwintali w kg | 5 quintals → kilograms
+100 dolarów w złotych | 100 USD → PLN
+50 zł w euro | 50 PLN → EUR
+20 funtów w złotych | 20 GBP → PLN
+50 groszy w euro | 50 groszy → EUR
+500 gr w kg | 500 grams → kilograms
+2 tysiące złotych w euro | 2000 PLN → EUR
+1500 zł w dolarach | 1500 PLN → USD
+2 mln zł w euro | 2 000 000 PLN → EUR
+dwa miliony złotych w euro | 2 000 000 PLN → EUR
+półtora miliona euro w dolarach | 1 500 000 EUR → USD
+sto dwadzieścia pięć kilometrów w milach | 125 kilometers → miles
+dwadzieścia euro w złotych | 20 EUR → PLN
+1 234,56 zł w euro | 1234,56 PLN → EUR
+37 stopni w fahrenheitach | 37 degrees Celsius → degrees Fahrenheit
+180 °C w °F | 180 degrees Celsius → degrees Fahrenheit
+20% z 500 | 20% × 500
+20% od 500 | 20% × 500
+20 procent z 500 | 20% × 500
+20% zniżki na 80 zł | 80 PLN − 20% × 80 PLN
+zniżka 20% na 80 zł | 80 PLN − 20% × 80 PLN
+100 km na godzinę w m/s | 100 kilometers/hour → meters/second
+5 zł za kilo | 5 PLN/kilogram
+240 km z prędkością 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+100 podzielone przez 4 | 100 ÷ 4
+100 KM w kW | 100 metric horsepower → kilowatts
+100 koni w kW | 100 metric horsepower → kilowatts
+2,5 godziny w minutach | 2,5 hours → minutes
+dwie i pół godziny w minutach | (2 + 1 ÷ 2) hours → minutes
+półtorej godziny w minutach | 1,5 hours → minutes
+pół godziny w sekundach | (1 ÷ 2) hours → seconds
+kwadrans w minutach | 0,25 hours → minutes
+1 godz. 30 min w minutach | 1 hour + 30 minutes → minutes
+15:00 czasu polskiego w Nowym Jorku | December 30, 2026, 15:00 Warsaw → New York
+15:00 czasu tokijskiego | December 31, 2026, 15:00 Tokyo
+3 po południu | December 30, 2026, 15:00 Luxembourg
+o trzeciej po południu | December 30, 2026, 15:00 Luxembourg
+jutro o 15:00 | December 31, 2026, 15:00 Luxembourg
+w piątek o 20:00 | January 1, 2027, 20:00 Luxembourg
+w przyszły poniedziałek | January 4, 2027
+w najbliższy piątek | January 1, 2027
+15 stycznia 2026 | January 15, 2026
+15 stycznia 2026 r. | January 15, 2026
+15.01.2026 | January 15, 2026
+za 3 dni | December 30, 2026 + 3 days
+3 dni temu | December 30, 2026 − 3 days
+za godzinę | December 30, 2026, 19:00 Luxembourg + 1 hour
+za tydzień | December 30, 2026 + 1 week
+dwa tygodnie temu | December 30, 2026 − 2 weeks
+od 9:00 do 17:30 | 17:30 − 9:00
+od 1 stycznia do 15 marca | March 15, 2027 − January 1, 2027
+dziesięć razy trzy plus dwa | 10 × 3 + 2
+2 do potęgi 10 | 2^10
+5 do kwadratu | 5^2
+pierwiastek z 16 | sqrt(16)
+pierwiastek sześcienny z 27 | cbrt(27)
+sinus 30 stopni | sin(30 degrees)
+3 łyżki w ml | 3 US tablespoons → milliliters
+4 na 5 metrów | 4 meters × 5 meters
+100 dolarów w złotówkach | 100 USD → PLN
+100 franków w złotych | 100 CHF → PLN
+we wtorek o 20:00 | January 5, 2027, 20:00 Luxembourg
+dziś o 18:00 | December 30, 2026, 18:00 Luxembourg
+wpół do trzeciej | December 30, 2026, 2:30 Luxembourg
+5 zł 50 gr | 5 PLN + 50 groszy
+jutro o 15 | December 31, 2026, 15:00 Luxembourg
+10 dolców w złotych | 10 USD → PLN

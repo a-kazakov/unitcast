@@ -1,0 +1,109 @@
+# Polish names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+PLN-cent|one=grosz;few=grosze;many=groszy;alone=grosze;grosza|gr|gr,groszach
+*gram|gr
+*EUR-cent|cent,centy,centów,centa,centach
+*pound|funt,funty,funtów,funta,funtach
+*DEM|marka,marki,marek,markach
+*IRR|rial,riale,riali,riala
+>0.25 liter|szklanka,szklanki,szklanek,szklankę,szklance,szklankach,szkl.
+quintal|one=kwintal;few=kwintale;kwintali||kwintala,kwintalach
+square-decameter|one=ar;few=ary;arów||ara,arach
+>0.25 hour|kwadrans,kwadranse,kwadransów,kwadransa,kwadransach
+>meter^2|mkw,m kw,m kw.,metry kw,metrów kw
+>foot^2|stóp kw,stopy kw
+>kilometer^2|km kw,km kw.
+>meter^3|kubik,kubiki,kubików,kubika,m sześc.,m sześc
+>centimeter^3|cc
+>revolution/minute|=rpm,obr./min,obr/min,obrotów na minutę
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+&week:tyg.,day:d,hour:h,minute:min,second:s
+kilometer|one=kilometr;few=kilometry;many=kilometrów;alone=kilometry;kilometra|km|km
+metric-horsepower|one=koń mechaniczny;few=konie mechaniczne;many=koni mechanicznych;alone=konie mechaniczne;konia mechanicznego|KM|!!KM,koni,konie,koń,konia
+horsepower|one=brytyjski koń mechaniczny;few=brytyjskie konie mechaniczne;many=brytyjskich koni mechanicznych;alone=brytyjskie konie mechaniczne;brytyjskiego konia mechanicznego|hp|hp
+carat|one=karat;few=karaty;many=karatów;alone=karaty;karata|ct|ct
+grain|one=gran;few=grany;many=granów;alone=grany;grana|one=gran;few=grany;many=granów;grana|granach
+cup|one=amerykańska szklanka;few=amerykańskie szklanki;many=amerykańskich szklanek;alone=amerykańskie szklanki;amerykańskiej szklanki|cup|cup,cups,filiżanka,filiżanki,filiżanek,filiżankę,filiżankach
+pint|one=pinta amerykańska;few=pinty amerykańskie;many=pint amerykańskich;alone=pinty amerykańskie;pinty amerykańskiej|pt|pinta,pinty,pint,pintę,pintach
+imperial-pint|one=pinta angielska;few=pinty angielskie;many=pint angielskich;alone=pinty angielskie;pinty angielskiej|imp pt|imp pt
+century|one=wiek;few=wieki;many=wieków;alone=wieki;wieku|one=wiek;few=wieki;many=wieków;wieku|wiekach
+fortnight|one=okres dwóch tygodni;few=okresy dwóch tygodni;many=okresów dwóch tygodni;alone=okresy dwóch tygodni;okresu dwóch tygodni||
+nautical-mile|one=mila morska;few=mile morskie;many=mil morskich;alone=mile morskie;mili morskiej|NM|!NM,milach morskich
+knot|one=węzeł;few=węzły;many=węzłów;alone=węzły;węzła|kn|kn,węzłach
+light-speed|one=prędkość światła;few=prędkości światła;alone=prędkość światła;prędkości światła|c|
+watt|one=wat;few=waty;many=watów;alone=waty;wata|W|+watach
+arcminute|one=minuta kątowa;few=minuty kątowe;many=minut kątowych;alone=minuty kątowe;minuty kątowej|arcmin|minutach kątowych
+arcsecond|one=sekunda kątowa;few=sekundy kątowe;many=sekund kątowych;alone=sekundy kątowe;sekundy kątowej|arcsec|sekundach kątowych
+revolution|one=obrót;few=obroty;many=obrotów;alone=obroty;obrotu|obr.|obr.,obr,obrotach
+turn|one=zwój;few=zwoje;many=zwojów;alone=zwoje;zwoju||
+beat|one=uderzenie;few=uderzenia;many=uderzeń;alone=uderzenia;uderzenia||
+watt-hour|one=watogodzina;many=watogodzin;watogodziny|Wh|+watogodzinach,+watogodzinę
+ampere-hour|one=amperogodzina;many=amperogodzin;amperogodziny|Ah|+amperogodzinach
+person|one=osoba;many=osób;osoby|os.|os.,os,osobę,osobach,ludzi,ludzie,człowiek,człowieka
+user|one=użytkownik;few=użytkownicy;many=użytkowników;alone=użytkownicy;użytkownika||
+piece|one=sztuka;many=sztuk;sztuki|szt.|szt.,szt,sztukę,sztukach
+item|one=przedmiot;few=przedmioty;many=przedmiotów;alone=przedmioty;przedmiotu||
+token|one=token;few=tokeny;many=tokenów;alone=tokeny;tokena||tokenach
+decibel|one=decybel;few=decybele;many=decybeli;alone=decybele;decybela|dB|decybelach
+EUR-cent|one=eurocent;few=eurocenty;many=eurocentów;alone=eurocenty;eurocenta||eurocentach
+US-cent|one=cent amerykański;few=centy amerykańskie;many=centów amerykańskich;alone=centy amerykańskie;centa amerykańskiego|¢|cent,centy,centów,centa,centach
+penny|one=pens;few=pensy;many=pensów;alone=pensy;pensa||pensach
+kopeck|one=kopiejka;many=kopiejek;kopiejki||kopiejkach
+millennium|one=tysiąclecie;few=tysiąclecia;many=tysiącleci;alone=tysiąclecia;tysiąclecia||
+angstrom|one=angstrem;few=angstremy;many=angstremów;alone=angstremy;angstrema|Å|
+long-ton|one=długa tona;few=długie tony;many=długich ton;alone=długie tony;długiej tony||tona angielska,tony angielskie,ton angielskich
+funt|one=funt rosyjski;few=funty rosyjskie;many=funtów rosyjskich;alone=funty rosyjskie;funta rosyjskiego||
+league|one=liga;few=ligi;many=lig;alone=ligi;ligi||
+cubit|one=łokieć;few=łokcie;many=łokci;alone=łokcie;łokcia||
+span|one=piędź;few=piędzie;many=piędzi;alone=piędzie;piędzi||
+hand|one=dłoń;few=dłonie;many=dłoni;alone=dłonie;dłoni||
+torr|one=tor;few=tory;many=torów;alone=tory;tora|Torr|
+gradian|one=grad;few=grady;many=gradów;alone=grady;grada|gon|gon
+curie|one=kiur;few=kiury;many=kiurów;alone=kiury;kiura|Ci|
+roentgen|one=rentgen;few=rentgeny;many=rentgenów;alone=rentgeny;rentgena|R|
+ton-of-tnt|one=tona TNT;many=ton TNT;tony TNT|t TNT|tona trotylu,ton trotylu,tony trotylu
+ton-of-oil|one=tona oleju ekwiwalentnego;many=ton oleju ekwiwalentnego;tony oleju ekwiwalentnego|toe|
+diopter|one=dioptria;few=dioptrie;alone=dioptrie;dioptrii|dpt|
++kilogram|kilo
++decagram|deko,deka,dag,dkg
++gram|gr.
++tonne|tonach,tonę,tonie
++gallon|galon,galony,galonów,galona,galonach
++quart|kwarta,kwarty,kwart,kwartę,kwartach
++fluid-ounce|uncja płynu,uncje płynu,uncji płynu,uncjach płynu
++tablespoon|łyżka,łyżki,łyżek,łyżkę,łyżkach
+pood|one=pud;few=pudy;many=pudów;alone=pudy;puda||
++hour|h,g.
++minute|min.
++second|sek
++day|doba,doby,dób,dobę,dobach,dzień,dni
++week|tydz,tyg
++month|mies,m-c,m-cy
++foot|stopy,stopach
++celsius|Celsjusza,Celsjusz,Celsjuszach,Celsjusze,Celsjuszy,stopni C,stopnie C,stopień C,stopnia C,stopniach C,stopni,stopnie,stopień,stopnia,stopniach,st.
++fahrenheit|Fahrenheita,Fahrenheit,Fahrenheitach,Fahrenheity,Fahrenheitów,stopni F,stopnie F,stopień F,stopnia F,stopniach F,stopni,stopnie,stopień,stopnia,stopniach
++degree|st,stopniach
++oil-barrel|baryłkę,baryłkach,baryłka ropy,baryłki ropy,baryłek ropy
++hectare|hektarów
++megabyte|mega,megabajtach
++gigabyte|giga,gigabajtach
+>kilometer/hour|km na godzinę,km na godz,km na godz.,km na h,kmh,km/godz
+>mile/hour|mph
+=USD||dolarach,dolarem,dolce,dolców,dolcach
+=EUR||eurasy
+=JPY||jen,jeny,jenów,jena,jenach
+=GBP||funtach
+=CNY||juan,juany,juanów,juana,juanach
+=CHF||frankach
+=SEK||koronach
+=PLN||złotych,złotówka,złotówki,złotówek,złotówkę,złotówkach,zloty,zlotych,zlote
+=TRY||lira,liry,lir,lirach
+=HUF||forint,forinty,forintów,forinta,forintach
+=RUB||rublach
+=UAH||hrywnach,hrywien
+=BTC||bitcoin,bitcoiny,bitcoinów,bitcoina,bitcoinach
++liter-per-100-km|l na 100 km,litrów na 100 km,litry na 100 km,litra na 100 km,litr na 100 km,l na 100,litrów na 100
++PLN|zł

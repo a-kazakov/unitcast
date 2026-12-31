@@ -29,9 +29,29 @@ const CREDIT = `# From Unicode CLDR ${VERSION}, written by tools/languages/gener
 const VARIANTS = { zh: ['zh', 'zh-Hant'], sr: ['sr', 'sr-Latn'] };
 /** Languages with their own symbols in CLDR where people write the international ones as well. */
 const LATIN = new Set(['zh']);
+/** Languages in which people do not write km for kilometers, although the letters of all others know it. */
+const NO_LATIN = new Set(['be', 'en', 'kk', 'ky', 'mn', 'ru', 'uk']);
+/** Lines that CLDR has wrong or in an unusual form. */
+const FIXED = {
+  // July is also written like the joule.
+  bn: { 'month 7': 'জুলাই' },
+  // CLDR has the names of the lunar months.
+  si: Object.fromEntries(['ජනවාරි, ජන', 'පෙබරවාරි, පෙබ', 'මාර්තු, මාර්', 'අප්‍රේල්, අප්‍රේ', 'මැයි', 'ජූනි', 'ජූලි', 'අගෝස්තු, අගෝ', 'සැප්තැම්බර්, සැප්',
+    'ඔක්තෝබර්, ඔක්', 'නොවැම්බර්, නොවැ', 'දෙසැම්බර්, දෙසැ'].map((it, index) => [`month ${index + 1}`, it])),
+  // The same word means yesterday and tomorrow, and a query is more often about the future.
+  ur: { 'from-today 1': 'کل, آئندہ کل', 'from-today -1': 'گزشتہ کل, کل' },
+};
 /** Where the noun of the name of a currency stands, or what the adjectives before it end in. */
 const NOUNS = {
-  ar: 'first', de: 'last', es: 'first', fr: 'first', hi: 'last', ja: 'last', ru: /(ий|ый|ой|ая|яя|ое|ее)$/, tr: 'last',
+  af: 'last', am: 'last', ar: 'first', as: 'last', az: 'last', be: /(і|ы|ая|яя|ае|яе)$/, bg: 'last', bn: 'last',
+  bs: 'last', ca: 'first', cs: 'last', da: 'last', de: 'last', el: /(ικό|ική|ιανό|ιανή|ιακό|ιακή|ινό|ινή|έζικο)$/,
+  es: 'first', et: 'last', eu: 'first', fa: 'first', fi: 'last', fil: (words) => words.indexOf('ng') - 1, fr: 'first',
+  gl: 'first', gu: 'last', he: 'first', hi: 'last', hr: 'last', hu: 'last', hy: 'last', id: 'first', is: 'last',
+  it: 'first', ja: 'last', ka: 'last', kk: 'last', kn: 'last', ko: 'last', ky: 'last', lt: 'last', lv: 'last',
+  mk: 'last', ml: 'last', mn: 'last', mr: 'last', ms: 'first', nb: 'last', ne: 'last', nl: 'last', or: 'last',
+  pa: 'last', pl: 'first', pt: 'first', rm: 'first', ro: 'first', ru: /(ий|ый|ой|ая|яя|ое|ее)$/, si: 'last', sk: 'last',
+  sl: 'last', sq: 'first', sr: 'last', sv: 'last', sw: 'first', ta: 'last', te: 'last', tr: 'last',
+  uk: /(ий|ій|а|я|е|є)$/, ur: 'last', uz: 'last', zu: 'last',
 };
 const DAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 
@@ -59,11 +79,15 @@ const asciiDigit = (digit) => {
   while (/\p{Nd}/u.test(String.fromCodePoint(zero - 1)) && digit.codePointAt(0) - zero < 9) zero--;
   return String(digit.codePointAt(0) - zero);
 };
-const clean = (text) => text.replace(/\p{Nd}/gu, asciiDigit).replace(/[\u200e\u200f\u061c\u202a-\u202e]/g, '').replace(/[\u00a0\u202f\u2009]/g, ' ').trim();
+/** Some names have a Latin letter that looks like the Cyrillic one. */
+const LOOKALIKES = Object.fromEntries([...'aceikopxyjABCEHKMOPTXIJ'].map((it, index) => [it, [...'асеікорхујАВСЕНКМОРТХІЈ'][index]]));
+const cyrillic = (word) => (/\p{Script=Cyrillic}/u.test(word) ?
+  word.replace(/\p{Script=Latin}/gu, (it) => LOOKALIKES[it] ?? it) : word);
+const clean = (text) => text.replace(/[\p{Script=Cyrillic}\p{Script=Latin}]+/gu, cyrillic).replace(/\p{Nd}/gu, asciiDigit).replace(/[\u200e\u200f\u061c\u202a-\u202e\u200b]/g, '').replace(/[\u00a0\u202f\u2009]/g, ' ').trim();
 /** Commas separate phrases, and the parser joins no more than seven words and signs to one. */
 const isPhrase = (text) => text && !/[,;|{}]/.test(text) && text.split(/\s+|(?=[-.'’])|(?<=[-.'’])/).length <= 7;
 const withoutDots = (text) => text.replace(/\.(?=\s|$)/g, '');
-const spoken = (list) => unique(list.flatMap((it) => [it, withoutDots(it)])).filter(isPhrase);
+const spoken = (list) => unique(list.map(clean).flatMap((it) => [it, withoutDots(it)])).filter(isPhrase);
 
 /** `one=a;b`: the forms by plural category, those that differ from the last one, `other`, or are not a number. */
 function forms(byCategory) {
@@ -88,8 +112,9 @@ function calendarLines(code, languages) {
   const time = dates[0].timeFormats.short;
   const clock = /[ahB]/.test(time._value ?? time) ? 12 : 24;
   const group = numbers.group.replace(/\s/, '_');
-  const lines = [`locale: ${region} ${numbers.decimal} ${group} ${order} ${clock}`];
-  if (LATIN.has(code) || writesLatin(main('units', language, 'units').units)) lines.push('latin: yes');
+  const pairs = main('numbers', language, 'numbers').numbers['decimalFormats-numberSystem-latn'].standard.includes('#,##,##0') ? ' pairs' : '';
+  const lines = [`locale: ${region} ${numbers.decimal} ${group} ${order} ${clock}${pairs}`];
+  if (!NO_LATIN.has(code)) lines.push('latin: yes');
 
   const plurals = json('cldr-core', 'supplemental', 'plurals.json').supplemental['plurals-type-cardinal'][code];
   for (const [name, rule] of Object.entries(plurals)) {
@@ -113,17 +138,21 @@ function calendarLines(code, languages) {
   });
   // Hindi has one word for tomorrow and yesterday. A query is more often about the future.
   for (const day of [0, 1, 2, -1, -2]) {
-    const phrases = spoken(fields.map((it) => it.day[`relative-type-${day}`] ?? ''));
+    // Lao says the same for a distance: the day before yesterday is "days ago".
+    const passed = Object.values(fields[0].day['relativeTime-type-past']).map((it) => clean(it.replace('{0}', '')));
+    const phrases = spoken(fields.map((it) => it.day[`relative-type-${day}`] ?? '')).filter((it) => !passed.includes(it));
     if (phrases.length > 0) lines.push(`from-today ${day}: ${phrases.join(', ')}`);
   }
   for (const half of ['am', 'pm']) {
-    const words = dates.flatMap((it) => ['abbreviated', 'wide'].map((width) => it.dayPeriods.format[width][half]));
-    lines.push(`${half === 'am' ? 'before' : 'after'}-noon: ${spoken(words.map(clean)).join(', ')}`);
+    const words = dates.flatMap((it) => ['abbreviated', 'wide'].map((width) => it.dayPeriods.format[width][half])).map(clean);
+    // Everybody understands `3 pm`, and nobody means picometers.
+    const international = words.some((it) => it.toLowerCase() === half) ? [] : [half.toUpperCase()];
+    lines.push(`${half === 'am' ? 'before' : 'after'}-noon: ${spoken([...words, ...international]).join(', ')}`);
   }
 
   const long = dates[0].dateFormats.long;
-  lines.push(`date: ${clean(long._value ?? long).replace(/'([^']*)'|d+|M+|L+|y+/g, (part, literal) => literal ??
-    (part[0] === 'd' ? '{day}' : part[0] === 'y' ? '{year}' : part.length > 2 ? '{month}' : '{number}'))}`);
+  lines.push(`date: ${clean(long._value ?? long).replace(/G+ /, '').replace(/'([^']*)'|d+|M+|L+|y+/g, (part, literal) => literal ??
+    (part[0] === 'd' ? '{day}' : part[0] === 'y' ? '{year}' : part.length > 2 ? '{month}' : '{number}')).replace(/(^\{year\}[^,{]*), /, '$1 ')}`);
   const half = dates[0].dateTimeFormats.availableFormats.hm;
   lines.push(`time: ${clean(half).replace(/[hK]+[^a-zA-Z]mm/, '{time}').replace(/[aB]+/, '{half}')}`);
   for (const [key, type] of [['ahead', 'future'], ['passed', 'past']]) {
@@ -133,7 +162,8 @@ function calendarLines(code, languages) {
       lines.push(`${key} ${unit}: ${text}`);
     }
   }
-  return [...lines, ...languages.flatMap((it) => numberLines(folder, it))];
+  const fixed = lines.map((it) => it.split(':')[0]).map((key, index) => (FIXED[code]?.[key] ? `${key}: ${FIXED[code][key]}` : lines[index]));
+  return [...fixed, ...languages.flatMap((it) => numberLines(folder, it).map(clean))];
 }
 
 // --- units.txt
@@ -189,7 +219,7 @@ function nounsOf(code, currency, names) {
   const rule = currency === 'ZWG' ? undefined : NOUNS[code];
   const words = names.map((it) => it.split(/ |(?<=\p{L})-(?=\p{L})/u));
   if (rule === undefined || words.length === 0 || words[0].length < 2) return [];
-  const index = rule === 'first' ? 0 : rule === 'last' ? -1 : words[0].findIndex((it) => !rule.test(it));
+  const index = typeof rule === 'function' ? Math.max(rule(words[0]), -1) : rule === 'first' ? 0 : rule === 'last' ? -1 : words[0].findIndex((it) => !rule.test(it));
   return unique(words.filter((it) => it.length === words[0].length).map((it) => it.at(index))).filter((it) => it.length > (ownLetters.test(it) ? 1 : 2));
 }
 
@@ -285,7 +315,7 @@ function unitFile(code, languages) {
     .filter((it) => it.startsWith('=')).flatMap((it) => it.split('|')[1].split(',').map((sign) => sign.replace(/^[!<$]+|@.*/g, ''))));
   for (const currency of inUse) {
     const names = unique(money.flatMap((it) => Object.entries(it[currency] ?? {})
-      .filter(([name]) => name.startsWith('displayName')).map(([, text]) => clean(text)))).filter((it) => isPhrase(it) && !/[()\d]/.test(it));
+      .filter(([name]) => name.startsWith('displayName')).map(([, text]) => clean(text.replace(/[[\]]/g, ''))))).filter((it) => isPhrase(it) && !/[()\d]/.test(it));
     names.push(...nounsOf(code, currency, names).filter((it) => !names.includes(it)));
     const signs = unique(money.flatMap((it) => [it[currency]?.symbol, it[currency]?.['symbol-alt-narrow']]).map((it) => clean(it ?? '')))
       .filter((it) => it !== currency && isPhrase(it) && !ownSigns.has(it) && /[^\x00-\x7f]/.test(it) && /\p{L}/u.test(it));
@@ -366,7 +396,9 @@ function placeLines(code, languages) {
   for (const [zone, city] of [['Pacific', 'Los Angeles'], ['Mountain', 'Denver'], ['US Central', 'Chicago'], ['Eastern', 'New York']]) {
     if (names.has(city)) names.set(zone, { own: names.get(city).own.slice(0, 1), others: [] });
   }
-  const taken = new Map();
+  const taken = new Map(own(`${DATA.pathname}${code}/words.txt`.replace(ROOT.pathname, ''))
+    .map((it) => /^place ([^:]+): (.*)/.exec(it)).filter((it) => it && clockOf(it[1]))
+    .flatMap(([, english, forms]) => forms.split(', ').map((it) => [it.toLowerCase(), clockOf(english)])));
   // Zones whose city the parser does not know go last.
   const [found, others] = [true, false].map((isKnown) => [...names].filter(([english]) => !!clockOf(english) === isKnown));
   return [...found, ...others].map(([english, { own, others }]) => {

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">bn</string>
+
+    <string name="query">ইনপুট</string>
+    <string name="query_hint">হিসাব বা রূপান্তর করুন</string>
+    <string name="clear">মুছুন</string>
+    <string name="copy">কপি করুন</string>
+    <string name="copied">কপি করা হয়েছে</string>
+    <string name="history">ইতিহাস</string>
+    <string name="no_history">আপনার হিসাবগুলো এখানে থাকবে</string>
+    <string name="back">ফিরে যান</string>
+    <string name="clear_history">মুছুন</string>
+    <string name="history_cleared">ইতিহাস মুছে ফেলা হয়েছে</string>
+    <string name="undo">ফিরিয়ে আনুন</string>
+    <string name="use_again">আবার ব্যবহার করুন</string>
+    <string name="rates_of">বিনিময় হার\n%1$s</string>
+    <string name="unix_time">ইউনিক্স সময়</string>
+
+    <string name="how_it_works">যা হিসাব বা রূপান্তর করতে চান, সাধারণ ভাষায় লিখুন।</string>
+    <string name="try_this">যেমন:</string>
+    <string-array name="examples">
+        <item>১০০ ডলার কত টাকা</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>৮০০ টাকার উপর ২০% ছাড়</item>
+        <item>(২০ ইউরো + ১০ ডলার) / ৩</item>
+        <item>৫ ফুট ৭ ইঞ্চি সেমিতে</item>
+        <item>sin(৩০ ডিগ্রি)</item>
+        <item>বিকেল ৫টা টোকিও</item>
+        <item>pi * (৫ সেমি)^২</item>
+        <item>৫০০ টাকা/ঘণ্টা * ৯০ মিনিট</item>
+        <item>৭০ কেজি কত পাউন্ড</item>
+    </string-array>
+
+    <string name="unfinished">লেখাটি অসম্পূর্ণ</string>
+    <string name="unknown_word">অজানা শব্দ</string>
+    <string name="invalid_number">সংখ্যা বা তারিখটি সঠিক নয়</string>
+    <string name="missing_operator">এখানে যোগ বা বিয়োগের মতো চিহ্ন দরকার</string>
+    <string name="syntax">এটি এখানে খাটে না</string>
+    <string name="incompatible_units">এই এককগুলো একসঙ্গে চলে না</string>
+    <string name="too_complex">লেখাটি বেশি লম্বা</string>
+    <string name="undefined">অসংজ্ঞায়িত</string>
+    <string name="out_of_domain">এই মানের কোনো ফলাফল নেই</string>
+    <string name="too_large">সংখ্যাটি খুব বড়</string>
+    <string name="missing_rate">এই মুদ্রার বিনিময় হার নেই</string>
+
+    <string name="settings">সেটিংস</string>
+    <string name="languages">ভাষা</string>
+    <string name="languages_explained">এই ভাষাগুলোতে লেখা হিসাব বোঝা যায়। কোনো শব্দের একাধিক ভাষায় অর্থ থাকলে উপরের ভাষাটি ধরা হয়।</string>
+    <string name="add_language">ভাষা যোগ করুন</string>
+    <string name="search_language">খুঁজুন</string>
+    <string name="no_such_language">এমন কোনো ভাষা নেই</string>
+    <string name="remove_language">%1$s সরান</string>
+    <string name="move_up">উপরে সরান</string>
+    <string name="move_down">নিচে সরান</string>
+    <string name="exchange_rates">বিনিময় হার</string>
+    <string name="version">ভার্সন</string>
+
+    <string name="about">অ্যাপ সম্পর্কে</string>
+    <string name="source_code">সোর্স কোড</string>
+    <string name="privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="licences">লাইসেন্স</string>
+    <string name="data_and_libraries">ডেটা ও লাইব্রেরি</string>
+    <string name="places">স্থান</string>
+    <string name="names_of_units">একক ও তারিখের নাম</string>
+    <string name="libraries">লাইব্রেরি</string>
+</resources>

@@ -1,0 +1,62 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 миль у км | 5 miles → kilometers
+20 доларів у євро | 20 USD → EUR
+скільки км у 5 милях | 5 miles → kilometers
+180 фунтів у кг | 180 pounds → kilograms
+5 футів 11 дюймів у см | 5 feet + 11 inches → centimeters
+36,6 градусів у фаренгейтах | 36,6 degrees Celsius → degrees Fahrenheit
+3 склянки в мл | 0,75 liters → milliliters
+20 соток у квадратних метрах | 20 square decameters → meters^2
+2 га в сотках | 2 hectares → square decameters
+20% від 500 | 20% × 500
+15 відсотків від 2400 грн | 15% × 2400 UAH
+знижка 20% на 800 грн | 800 UAH − 20% × 800 UAH
+500 мінус 20% | 500 − 20% × 500
+60 км/год у м/с | 60 kilometers/hour → meters/second
+60 км на годину | 60 kilometers/hour
+15:00 за Токіо | December 31, 2026, 15:00 Tokyo
+завтра о 15:00 за Києвом | December 31, 2026, 15:00 Kyiv
+18:00 за київським часом у Лондоні | December 30, 2026, 18:00 Kyiv → London, United Kingdom
+через 3 дні | December 30, 2026 + 3 days
+3 дні тому | December 30, 2026 − 3 days
+через тиждень | December 30, 2026 + 1 week
+годину тому | December 30, 2026, 19:00 Luxembourg − 1 hour
+наступного понеділка | January 4, 2027
+наступної п'ятниці | January 8, 2027
+минулої середи | December 23, 2026
+15 січня 2026 р. | January 15, 2026
+з 9:00 до 18:30 | 18:30 − 9:00
+о 8 вечора | December 30, 2026, 20:00 Luxembourg
+о 3 годині дня | December 30, 2026, 15:00 Luxembourg
+о третій годині дня | December 30, 2026, 15:00 Luxembourg
+дві з половиною години в хвилинах | (2 + 1 ÷ 2) hours → minutes
+півтора мільйона гривень у доларах | 1 500 000 UAH → USD
+сто двадцять п'ять кілометрів у милях | 125 kilometers → miles
+пів години в секундах | (1 ÷ 2) hours → seconds
+півгодини в секундах | 0,5 hours → seconds
+корінь з 16 | sqrt(16)
+квадратний корінь із 144 | sqrt(144)
+кубічний корінь з 27 | cbrt(27)
+100 поділити на 4 | 100 ÷ 4
+120 к.с. у кВт | 120 metric horsepower → kilowatts
+8 л на 100 км | 8 liters/100 kilometers
+синус 30 градусів | sin(30 degrees)
+сьогодні плюс 45 днів | December 30, 2026 + 45 days
+4 на 5 м | 4 meters × 5 meters
+60 кв м у кв футах | 60 meters^2 → feet^2
+50 тис грн в євро | 50 000 UAH → EUR
+100 злотих у гривнях | 100 PLN → UAH
+10:00 за часом Варшави | December 30, 2026, 10:00 Warsaw
+9:00 за нью-йоркським часом у Києві | December 30, 2026, 9:00 New York → Kyiv
+три тисячі п'ятсот гривень у злотих | 3500 UAH → PLN
+півлітра в мл | 0,5 liters → milliliters
+45 грн/л | 45 UAH/liter
+38 °C у фаренгейтах | 38 degrees Celsius → degrees Fahrenheit
+сьома вечора | December 30, 2026, 19:00 Luxembourg
+опівдні за Києвом | December 30, 2026, 12:00 Kyiv
+2 в степені 10 | 2^10
+середнє (4, 8, 12) | average(4; 8; 12)
+о пів на третю | December 30, 2026, 2:30 Luxembourg
+скільки днів до 24 серпня | August 24, 2027 − December 30, 2026 → days
+5 гривень 50 копійок | 5 UAH + 50 kopiykas
+10 грн | 10 UAH

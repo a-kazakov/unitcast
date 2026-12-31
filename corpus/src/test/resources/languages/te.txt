@@ -1,0 +1,52 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 మైళ్ళు ఎన్ని కిలోమీటర్లు | 5 miles → kilometers
+5 మైళ్లు కిలోమీటర్లలో | 5 miles → kilometers
+5 మైళ్లను కి.మీ లోకి మార్చు | 5 miles → kilometers
+10 అంగుళాలు ఎన్ని సెం.మీ | 10 inches → centimeters
+5 అడుగుల 6 అంగుళాలు సెంటీమీటర్లలో | 5 feet + 6 inches → centimeters
+150 పౌండ్లు ఎన్ని కిలోలు | 150 pounds → kilograms
+70 కిలోలు పౌండ్లలో | 70 kilograms → pounds
+ఇరవై ఐదు కిలోలు ఎన్ని పౌండ్లు | 25 kilograms → pounds
+2 తులాలు ఎన్ని గ్రాములు | 2 tolas → grams
+100 డాలర్లు ఎన్ని రూపాయలు | 100 USD → INR
+5 లక్షల రూపాయలు డాలర్లలో | 500,000 INR → USD
+రెండు కోట్ల రూపాయలు యూరోల్లో | 20,000,000 INR → EUR
+పది వేల రూపాయలు దిర్హమ్‌లలో | 10,000 INR → AED
+37 డిగ్రీల సెల్సియస్ ఫారెన్‌హీట్‌లో | 37 degrees Celsius → degrees Fahrenheit
+1200 చదరపు అడుగులు ఎన్ని చదరపు గజాలు | 1200 feet^2 → yards^2
+200 గజాలు | 200 yards
+2 ఎకరాలు ఎన్ని చదరపు గజాలు | 2 acres → yards^2
+3 కప్పులు ఎన్ని మి.లీ | 3 US cups → milliliters
+ఒకటిన్నర లీటర్లు ఎన్ని మిల్లీలీటర్లు | 1.5 liters → milliliters
+500 లో 20% | 20% × 500
+500లో 20 శాతం | 20% × 500
+500 రూపాయల్లో 20% | 20% × 500 INR
+800 రూపాయలపై 20% తగ్గింపు | 800 INR − 20% × 800 INR
+గంటకు 60 కి.మీ | 60 kilometers/hour
+కిలోకు 80 రూపాయలు | 80 INR/kilogram
+మధ్యాహ్నం 3 గంటలకు టోక్యో | December 31, 2026, 3:00 pm Tokyo
+టోక్యో సమయం మధ్యాహ్నం 3 గంటలు | December 31, 2026, 3:00 pm Tokyo
+టోక్యోలో ఇప్పుడు సమయం ఎంత | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+రేపు ఉదయం 9 గంటలకు | December 31, 2026, 9:00 am Luxembourg
+15 జనవరి 2026 | January 15, 2026
+జనవరి 15, 2026 | January 15, 2026
+3 రోజుల క్రితం | December 30, 2026 − 3 days
+3 రోజుల తర్వాత | December 30, 2026 + 3 days
+2 వారాల తరువాత | December 30, 2026 + 2 weeks
+వచ్చే సోమవారం | January 4, 2027
+వచ్చే శుక్రవారం | January 8, 2027
+అరగంట ఎన్ని నిమిషాలు | (1 ÷ 2) hours → minutes
+1 గంట 30 నిమిషాలు ఎన్ని నిమిషాలు | 1 hour + 30 minutes → minutes
+200 మైనస్ 50 | 200 − 50
+12 ఇంటూ 5 | 12 × 5
+16 యొక్క వర్గమూలం | sqrt(16)
+వర్గమూలం 16 | sqrt(16)
+5 టన్నులు ఎన్ని కిలోలు | 5 metric tons → kilograms
+100 హార్స్‌పవర్ కిలోవాట్లలో | 100 metric horsepower → kilowatts
+ఒక లక్షా ఇరవై వేల రూపాయలు డాలర్లలో | 120,000 INR → USD
+3 రోజుల్లో | December 30, 2026 + 3 days
+గజానికి 25000 రూపాయలు | 25,000 INR/yard^2
+200 గజాలు ఎన్ని చదరపు అడుగులు | 200 yards^2 → feet^2
+రేపు రాత్రి 9 గంటలకు | December 31, 2026, 9:00 pm Luxembourg
+రాత్రి 11 గంటలు | December 30, 2026, 11:00 pm Luxembourg
+గంటకు 60 కిమీ వేగంతో 240 కిమీ | 240 kilometers ÷ 60 kilometers/hour

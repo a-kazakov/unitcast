@@ -2,6 +2,7 @@ package net.akazakov.unitcast.language
 
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.language.FunctionName
 import net.akazakov.unitcast.parser.core.language.NumberSuffix
 import net.akazakov.unitcast.parser.core.language.NumberWord
@@ -12,6 +13,10 @@ import net.akazakov.unitcast.parser.core.language.RoleWord
 import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.tree.Operator
 import java.math.BigDecimal
+
+/** The lines of `words.txt` with words between two values. */
+internal val relationKeys: Set<String> =
+    setOf("per", "for", "over", "in", "to", "into", "of", "on", "off", "by", "at")
 
 private val common = LanguageFiles("common")
 
@@ -35,9 +40,27 @@ internal class Language(val code: String) {
 
     val roles: List<RoleWord> = (words.keys - otherKeys).flatMap { key ->
         words.map(key) { phrase, entry ->
-            RoleWord(phrase, WordRole(key), entry.number, caseSensitive = key in caseSensitiveRoles)
+            val exact = phrase.removePrefix(EXACT)
+            RoleWord(exact, WordRole(key), entry.number, caseSensitive = exact != phrase || key in caseSensitiveRoles)
         }
     }
+
+    /** The roles between two values that each phrase has. */
+    val relations: Map<String, Set<String>> by lazy {
+        val words = roles.filter { it.role.id in relationKeys }
+        words.groupBy({ it.phrase }, { it.role.id }).mapValues { it.value.toSet() }
+    }
+    val ruleWords: Set<String> by lazy { roles.mapTo(HashSet()) { it.phrase } }
+    val spellings: List<UnitSpelling> by lazy { SpellingBuilder(unitLines, unitWords).spellings }
+
+    /** What stands for a unit, in lower case. */
+    val unitTexts: Set<String> by lazy { spellings.mapTo(HashSet()) { it.text.lowercase() } }
+
+    /** Whether [text], perhaps without its accents, stands for a unit. */
+    fun hasUnit(text: String): Boolean = keyOf(text) in unitTexts
+
+    /** The words for units without the names of currencies. */
+    val unitForms: Set<String> by lazy { unitLines.names.flatMap { it.forms }.mapTo(HashSet()) { it.text } }
     val operators: List<OperatorWord> =
         operatorKeys.flatMap { (key, operator) -> words.map(key) { phrase, _ -> OperatorWord(phrase, operator) } }
     val functions: List<FunctionName> = functionsOf("function", isAfter = false) +
@@ -60,6 +83,9 @@ internal class Language(val code: String) {
     } + words.map("letters-alone") { phrase, entry ->
         NumberSuffix(phrase, BigDecimal.ONE.movePointRight(checkNotNull(entry.number)), standsAlone = true)
     }
+
+    fun isSuffix(text: String): Boolean = numberSuffixes.any { it.text == text }
+
     val months: Map<String, Int> = numbersOf("month")
     val weekdays: Map<String, Int> = numbersOf("weekday")
 
@@ -76,6 +102,7 @@ internal class Language(val code: String) {
                 else -> DateOrder.YearFirst
             },
             is24Hour = fields[4] == "24",
+            hasPairs = fields.last() == "pairs",
         )
     }
 
@@ -93,6 +120,7 @@ internal class Language(val code: String) {
         words.map(key) { phrase, entry -> phrase.lowercase() to checkNotNull(entry.number) }.toMap()
 
     private companion object {
+        const val EXACT = "!"
         const val SPACE_SIGN = '_'
         val dozen = BigDecimal(12)
         val hundred = BigDecimal(100)

@@ -20,6 +20,7 @@ paisa|one=पैसा;पैसे||
 US-cent|अमेरिकी सेंट|¢|सेंट
 EUR-cent|यूरो सेंट||सेंट
 penny|पेनी||पेंस
+kopeck|कोपेक||
 turn|one=चक्कर;चक्कर||
 beat|धड़कन||
 millennium|सहस्राब्दी||

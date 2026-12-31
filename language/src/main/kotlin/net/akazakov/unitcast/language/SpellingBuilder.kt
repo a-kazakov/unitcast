@@ -13,7 +13,8 @@ import java.text.Normalizer
 
 /** Collects all spellings of the units in one language, those with the highest priority first. */
 internal class SpellingBuilder(private val lines: UnitLines, private val words: UnitWords) {
-    private val prefixes = lines.prefixes.associateBy { it.id }
+    /** The first line of a prefix counts, as for the units. */
+    private val prefixes = lines.prefixes.asReversed().associateBy { it.id }
     private val taken = HashSet<String>()
 
     val spellings: MutableList<UnitSpelling> = mutableListOf()
@@ -60,7 +61,8 @@ internal class SpellingBuilder(private val lines: UnitLines, private val words: 
                 form.writtenBefore,
                 setOfNotNull(form.region),
                 form.writtenAfter,
-                isPart = form.isPart,
+                form.standing,
+                form.isPart,
             )
         }
     }

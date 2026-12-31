@@ -54,6 +54,7 @@ class WordOrderTest {
         assertMeanings(
             "5 bloopsn in blips" to "5 bloops → blips",
             "5 bloops kurblips" to "5 bloops → blips",
+            "noon kurfar away" to "Dudeka 29, 2026, 12:00 late home → far away",
         )
         assertFailures(Reason.UnknownWord, "5 bloopsx in blips" to "bloopsx")
     }
@@ -75,7 +76,57 @@ class WordOrderTest {
             "cente dudek of 50 blips" to "20% × 50 blips",
             "50 blips ies 20%" to "20% × 50 blips",
             "20% rabate 50 blips" to "50 blips − 20% × 50 blips",
-            "50 blips ies 20% rabato" to "(100 − 20)% × 50 blips",
+            "50 blips ies -20%" to "50 blips − 20% × 50 blips",
+            "50 blips ies 20% rabato" to "50 blips − 20% × 50 blips",
+            "20% 50 blips iesante" to "20% × 50 blips",
+        )
+    }
+
+    @Test
+    fun `a discount on either side of the percentage`() {
+        assertMeanings(
+            "50 blips 20% rabato" to "50 blips − 20% × 50 blips",
+            "50 blips - 20% rabato" to "50 blips − 20% × 50 blips",
+            "50 blips rabatante 20%" to "50 blips − 20% × 50 blips",
+            "rabatante 20% of 50 blips" to "50 blips − 20% × 50 blips",
+            "rabatante 20% rabate 50 blips" to "50 blips − 20% × 50 blips",
+            "20% rabato" to "(100 − 20)%",
+        )
+    }
+
+    @Test
+    fun `a word after the unit or the amount in the denominator`() {
+        assertMeanings(
+            "zork pere 20 blips" to "20 blips/zork",
+            "3 zorks pere 20 blips" to "20 blips ÷ 3 zorks",
+            "20 blips 5 zorks daure" to "20 blips ÷ 5 zorks",
+            "20 blips/zork 5 zorks daure" to "20 blips/zork × 5 zorks",
+            "20 blips 5 blips/zork rapide" to "20 blips ÷ 5 blips/zork",
+        )
+    }
+
+    @Test
+    fun `a rate before the amount`() {
+        assertMeanings(
+            "5 blips/zork for 20 blips" to "20 blips ÷ 5 blips/zork",
+            "5 blips/zork at 20 blips" to "20 blips ÷ 5 blips/zork",
+            "5 blips/zork at 3 zorks" to "5 blips/zork × 3 zorks",
+            "at 5 blips/zork 20 blips" to "20 blips ÷ 5 blips/zork",
+            "at 5 blips/zork for 3 zorks" to "5 blips/zork × 3 zorks",
+            "at 8 zorks/zorkage 40 zorks" to "40 zorks ÷ 8 zorks/zorkage",
+            "8 zorks/zorkage for 40 zorks" to "40 zorks ÷ 8 zorks/zorkage",
+        )
+    }
+
+    @Test
+    fun `a question about the time in a zone`() {
+        assertMeanings(
+            "3:00 late far away home now" to "Dudeka 30, 2026, 3:00 late far away → home",
+            "3:00 late far away now in home" to "Dudeka 30, 2026, 3:00 late far away → home",
+            "3:00 late far away in home now" to "Dudeka 30, 2026, 3:00 late far away → home",
+            "tomorrow at 3:00 late in far away in middle" to "Dudeka 30, 2026, 3:00 late far away → middle",
+            "Primo 5 3:00 late to far away to middle" to "Primo 5, 2027, 3:00 late far away → middle",
+            "now in far away in middle" to "Dudeka 29, 2026, 9:36 late home → far away → middle",
         )
     }
 
@@ -87,6 +138,41 @@ class WordOrderTest {
             "late 3 horloge 20 poe" to "Dudeka 29, 2026, 3:20 late home",
             "3 horloge kajduono late" to "Dudeka 29, 2026, 3:30 late home",
             "tomorrow 3 horloge" to "Dudeka 30, 2026, 3:00 early home",
+        )
+    }
+
+    @Test
+    fun `an hour with a word before it`() {
+        assertMeanings(
+            "horo 15" to "Dudeka 29, 2026, 3:00 late home",
+            "tomorrow horo 15.30" to "Dudeka 30, 2026, 3:30 late home",
+            "horo 15 far away" to "Dudeka 30, 2026, 3:00 late far away",
+            "sunhoro 3 early" to "Dudeka 29, 2026, 9:00 early home",
+            "sunhoro 7" to "Dudeka 29, 2026, 1:00 early home",
+            "2 vespere" to "Dudeka 29, 2026, 8:00 late home",
+            "duontria" to "Dudeka 29, 2026, 2:30 early home",
+            "duontria late" to "Dudeka 29, 2026, 2:30 late home",
+        )
+    }
+
+    @Test
+    fun `the night has hours of two days`() {
+        assertMeanings(
+            "3 nokte" to "Dudeka 29, 2026, 3:00 early home",
+            "11 nokte" to "Dudeka 29, 2026, 11:00 late home",
+            "12 nokte" to "Dudeka 29, 2026, 12:00 early home",
+        )
+    }
+
+    @Test
+    fun `the time until a moment`() {
+        assertMeanings(
+            "zorkages until Primo 5 2027" to "Primo 5, 2027 − Dudeka 29, 2026 → zorkages",
+            "zorks until 11:00 late" to
+                "Dudeka 29, 2026, 11:00 late home − Dudeka 29, 2026, 9:36 late home → zorks",
+            "zorks until 9:00 early" to
+                "Dudeka 30, 2026, 9:00 early home − Dudeka 29, 2026, 9:36 late home → zorks",
+            "kiom zorkages until Primo 5 2027" to "Primo 5, 2027 − Dudeka 29, 2026 → zorkages",
         )
     }
 
@@ -106,6 +192,10 @@ class WordOrderTest {
             "2027 jaro Primo 5" to "Primo 5, 2027",
             "5.1.2027" to "Primo 5, 2027",
             "2027.1.5" to "Primo 5, 2027",
+            "2027. 1. 5." to "Primo 5, 2027",
+            "5. 1. 2027" to "Primo 5, 2027",
+            "5.1.2027." to "Primo 5, 2027",
+            "2027 jaro 5 Primo" to "Primo 5, 2027",
         )
     }
 

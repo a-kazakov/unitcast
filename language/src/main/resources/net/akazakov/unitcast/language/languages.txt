@@ -1,1 +1,26 @@
-en ar de es fr hi ja ru tr zh
+en
+ar
+bn
+de
+es
+fa
+fr
+gu
+hi
+id in
+it
+ja
+ko
+mr
+nl
+pl
+pt
+ru
+ta
+te
+th
+tr
+uk
+ur
+vi
+zh yue

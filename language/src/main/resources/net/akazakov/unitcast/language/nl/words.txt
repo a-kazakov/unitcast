@@ -1,0 +1,122 @@
+# The Dutch words. The header of ../common/words.txt explains the lines.
+silent: aanstaande, komende, aankomende, korting, hoeveel is, hoeveel zijn, hoeveel, wat is, wat zijn, wat kost, hoe veel, reken om, omrekenen, omgerekend, omzetten, zet om, converteer, converteren, bereken, alstublieft, alsjeblieft, aub, de, het
+# --- words of rules
+per: per, de, het, een, elke, elk, iedere, ieder, 't
+per-after: -
+for: voor, gedurende, over
+for-after: -
+over: over, onder, door
+in: in, is, zijn, zit er in, zitten er in, zit in, zitten in, gaan er in, gaat er in, gaan in, is gelijk aan, staat gelijk aan
+to: naar, tot
+into: -
+of: van, van de, van het, van een
+of-after: -
+on: -
+off: korting op, korting van, korting over, korting op de, korting op het, afslag op
+percent-off: -
+off-after: korting
+off-before: korting van
+by: bij, op, x
+choose: uit
+at: om, à, a, op, met, tegen, bij, met een snelheid van, bij een snelheid van
+at-after: -
+article: een, 'n
+each: elk, elke, ieder, iedere
+percent: procent, pct
+percent-before: -
+of-reversed: -
+more-than: meer dan
+less-than: minder dan
+modulo: modulo
+after: na
+before: voor
+from: van, vanaf, sinds
+ago: geleden
+ago-before: -
+ahead-before: over
+ahead-after: later, verder
+between: tussen
+and: en
+until: tot, tot en met, t/m, tot aan
+base: basis, grondtal
+radix 16: hexadecimaal, hexadecimale
+radix 2: binair, binaire
+radix 8: octaal, octale
+radix 10: decimaal, decimale
+decimal-mark: komma
+# --- dates and times
+ordinal: e, ste, de
+era: -
+now: nu, tijd, de tijd, huidige tijd, hoe laat is het, hoe laat is het nu, hoe laat
+noon: 12 uur 's middags, middaguur
+midnight: middernacht
+before-noon: 's ochtends, 's morgens, ’s ochtends, ’s morgens, uur 's ochtends, uur 's morgens
+after-noon: 's middags, 's avonds, uur 's middags, uur 's avonds
+night: 's nachts, ’s nachts, uur 's nachts
+oclock: uur, u, u.
+oclock-before: om
+and-half: -
+past-oclock: min, minuten
+half-past 12: half een, half 1
+half-past 1: half twee, half 2
+half-past 2: half drie, half 3
+half-past 3: half vier, half 4
+half-past 4: half vijf, half 5
+half-past 5: half zes, half 6
+half-past 6: half zeven, half 7
+half-past 7: half acht, half 8
+half-past 8: half negen, half 9
+half-past 9: half tien, half 10
+half-past 10: half elf, half 11
+half-past 11: half twaalf, half 12
+zone-before: -
+zone-after: tijd, lokale tijd, plaatselijke tijd
+this: deze, dit
+next: volgende
+last: vorige, afgelopen, laatste
+place-ending: -
+place Amsterdam: Nederlandse
+place Brussels: Belgische
+# --- arithmetic
+plus: plus
+minus: min, minus, met
+times: keer, maal, vermenigvuldigd met
+divided-by: gedeeld door, delen door, door
+to-the-power-of: tot de macht, tot de, macht
+exponent-after 2: in het kwadraat, kwadraat, in kwadraat
+exponent-after 3: tot de derde macht, tot de derde
+exponent-before 2: vierkante, vierkant
+exponent-before 3: kubieke
+dozen: dozijn, dozijnen
+part 2: half, halve, helft, een halve
+part 3: derde
+part 4: kwart, vierde
+letters-alone 3: k
+letters 6: M, mln, mio
+letters 9: mld, mrd
+letters 12: bln
+number 1.5: anderhalf, anderhalve
+number 2.5: tweeënhalf, tweeënhalve, tweeëneenhalf, tweeëneenhalve
+number 3.5: drieënhalf, drieënhalve, drieëneenhalf, drieëneenhalve
+number 4.5: vierenhalf, vierenhalve, viereneenhalf, viereneenhalve
+number 1000: duizend, dzd
+number 1000000: miljoen, miljoenen
+number 1000000000: miljard, miljarden
+number 1000000000000: biljoen, biljoenen
+# --- functions; the international names are always known
+function sqrt: wortel van, vierkantswortel van, wortel uit, vierkantswortel uit, vierkantswortel, wortel
+function cbrt: derdemachtswortel van, derdemachtswortel uit, derdemachtswortel
+function sin: sinus van, sinus
+function cos: cosinus van, cosinus
+function tan: tangens van, tangens
+function ln: natuurlijke logaritme van, natuurlijke logaritme
+function log: logaritme van, logaritme
+function abs: absolute waarde van, absolute waarde
+function average: gemiddelde van, gemiddelde
+function sum: som van, som
+function min: minimum van
+function max: maximum van
+function factorial: faculteit van
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: faculteit

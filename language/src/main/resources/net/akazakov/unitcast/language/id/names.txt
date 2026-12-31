@@ -1,0 +1,84 @@
+# Indonesian names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+hectogram|ons|ons|
+quintal|kuintal||kwintal
+square-decameter|are||
+>meter^3|kubik,m kubik
+>centimeter^3|cm kubik
+>decimeter^3|desimeter kubik,dm kubik
+>meter^2|m persegi
+&week:mgg,day:hr,hour:j,minute:mnt,second:dtk
+tonne|ton|t|ton metrik,metrik ton
+short-ton|ton Amerika|tn AS|tn AS,ton AS
+long-ton|ton Inggris||
+metric-horsepower|daya kuda|PS|!PS,tenaga kuda,dk,tk
+horsepower|daya kuda Inggris|hp|hp
+celsius|derajat Celsius||derajat Celcius,Celsius,Celcius,Selsius,derajat C,derajat
+fahrenheit|derajat Fahrenheit||Fahrenheit,Farenheit,derajat Farenheit,derajat F,derajat
+degree|derajat sudut|°|derajat
+arcminute|menit busur|mnt busur|mnt busur,&menit
+arcsecond|detik busur|dtk busur|dtk busur,&detik
+watt-hour|watt-jam|Wh|+watt-jam,+watt jam
+ampere-hour|ampere-jam|Ah|+ampere-jam,+ampere jam
+person|orang||
+user|pengguna||user
+piece|buah||biji,butir,pcs,pc,lembar,potong,bh,unit
+item|item||barang
+token|token||
+decibel|desibel|dB|
+US-cent|sen AS|¢|sen
+EUR-cent|sen euro||sen
+penny|penny||pence
+kopeck|kopek||
+turn|lilitan||
+revolution|putaran|rev|rev,revolusi
+beat|detak||denyut,ketukan
+millennium|milenium||
+fortnight|dua minggu||
+angstrom|angstrom|Å|
+league|league||
+cubit|hasta||
+hand|hand||
+light-speed|kecepatan cahaya|c|
+standard-gravity|gravitasi standar|G|G
+gradian|gradian|gon|
+curie|curie|Ci|
+roentgen|roentgen|R|
+diopter|dioptri|dpt|
+ton-of-tnt|ton TNT|t TNT|
+ton-of-oil|ton setara minyak|toe|
++gram|gr
++kilogram|kilo
++meter|mtr
++foot|feet
++inch|inchi,inc
++pound|pon,lbs
++hectare|hektar
++cup|cangkir
++acre|acre
++liter|lt,ltr
+>0.25 liter|gelas
+>milliliter|cc
++oil-barrel|barel
++hour|jm
++minute|mnt,min
++second|dtk,det
++day|hr
++week|pekan,mgg
++month|bln
++year|thn,th
+>kilometer/hour|kpj,km/j
+>10 year|dasawarsa
+=USD||dolar,dollar,dolar AS,dolar Amerika
+=EUR||euro
+=JPY||yen
+=GBP||poundsterling,pound sterling
+=CNY||yuan
+=AUD||dolar Aussie
+=SGD||dolar Singapura,dolar Sing
+=KRW||won
+=IDR|Rp,Rp.|rupiah,perak
+=MYR|RM|ringgit
+=SAR||riyal,real
+=BTC||bitcoin
++liter-per-100-km|liter per 100 km,l per 100 km

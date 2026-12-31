@@ -21,6 +21,12 @@ public class UnitCatalog(
     private val spellingsByKey: Map<String, List<Entry>> =
         spellings.map { Entry(phraseKey(it.text), it) }.groupBy { foldedKey(it.key) }
 
+    /** What single units measure. */
+    internal val dimensions: Set<Dimension> by lazy {
+        spellings.mapNotNullTo(HashSet()) { it.reading.factors.singleOrNull() }.filter { it.exponent == 1 }
+            .mapTo(HashSet()) { it.unit.dimension }
+    }
+
     /** The dimension of the quantities that can be added to a moment. */
     public val duration: Dimension get() = clock.dimension
 
@@ -48,10 +54,11 @@ public class UnitCatalog(
         preference: Map<Reading, Int> = emptyMap(),
     ): List<UnitSpelling> {
         val (exact, others) = spellingsByKey[foldedKey(phrase)].orEmpty().partition { it.key == phrase }
-        val (second, usual) = exact.partition { it.spelling.standing == Standing.Second }
         val likely = others.filter { it.spelling.standing != Standing.Rare }
-        val guessed = likely.ifEmpty { if (exact.isEmpty()) others else emptyList() }
-        return listOf(usual, second, guessed.filter { it.mayChangeCase }.sortedBy { it.isSymbol })
+        val guessed = likely.ifEmpty { if (exact.isEmpty()) others else emptyList() }.filter { it.mayChangeCase }
+        return (exact.sortedBy { it.spelling.standing } + guessed.sortedBy { it.isSymbol })
+            .sortedBy { it.spelling.isLater }
+            .groupBy { tierOf(it, exact) }.toSortedMap().values
             .flatMap { tier ->
                 val ordered = tier.sortedBy { it.spelling.distanceFrom(region) }
                 val name = ordered.firstOrNull()?.takeIf { it.spelling.isName }
@@ -65,6 +72,20 @@ public class UnitCatalog(
             }
             .map { it.spelling }
             .distinctBy { it.reading to it.writtenBefore }
+    }
+
+    /**
+     * How sure the meaning of this [entry] is, 0 for the usual one, if [exact] are those with the same case. A word of
+     * a less important language is no surer than the same letters of another one.
+     */
+    private fun tierOf(entry: Entry, exact: List<Entry>): Int {
+        val spelling = entry.spelling
+        return when {
+            entry !in exact -> 2
+            spelling.isLater -> exact.filterNot { it.spelling.isLater }.maxOfOrNull { tierOf(it, exact) } ?: 2
+            spelling.standing == Standing.Second -> 1
+            else -> 0
+        }
     }
 
     /** Whether some unit with the folded name [key] may come after its number. */

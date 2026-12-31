@@ -1,5 +1,6 @@
 # Chinese names in both scripts that CLDR does not have. The header of ../common/units.txt explains the lines.
 # The usual meaning of words that are also the names of rarer units.
+jiao|角||毛
 *metric-horsepower|马力,馬力,匹
 degree|度角||度,角度
 &week:周,day:天,hour:小时,minute:分,second:秒|joined
@@ -26,6 +27,7 @@ decibel|分贝|dB|分貝
 US-cent|美分|¢|
 EUR-cent|欧分||歐分
 penny|便士||
+kopeck|戈比||
 turn|圈||
 revolution|转|r|轉
 beat|拍||

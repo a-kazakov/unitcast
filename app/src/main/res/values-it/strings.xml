@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">it</string>
+
+    <string name="query">Richiesta</string>
+    <string name="query_hint">Calcola o converti</string>
+    <string name="clear">Cancella</string>
+    <string name="copy">Copia</string>
+    <string name="copied">Copiato</string>
+    <string name="history">Cronologia</string>
+    <string name="no_history">Qui compariranno le tue richieste</string>
+    <string name="back">Indietro</string>
+    <string name="clear_history">Cancella</string>
+    <string name="history_cleared">Cronologia cancellata</string>
+    <string name="undo">Annulla</string>
+    <string name="use_again">Usa di nuovo</string>
+    <string name="rates_of">Cambi del\n%1$s</string>
+    <string name="unix_time">Ora Unix</string>
+
+    <string name="how_it_works">Scrivi un calcolo o una conversione con parole semplici.</string>
+    <string name="try_this">Prova così:</string>
+    <string-array name="examples">
+        <item>20 dollari in euro</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>20% di sconto su 80</item>
+        <item>(20 euro + 10 dollari) / 3</item>
+        <item>180 °C in °F</item>
+        <item>sin(30 gradi)</item>
+        <item>15:00 ora di Tokyo</item>
+        <item>pi * (5 cm)^2</item>
+        <item>15 €/h per 90 min</item>
+        <item>quanti km sono 5 miglia</item>
+    </string-array>
+
+    <string name="unfinished">La richiesta non è completa</string>
+    <string name="unknown_word">Parola sconosciuta</string>
+    <string name="invalid_number">Non è un numero o una data valida</string>
+    <string name="missing_operator">Qui manca un operatore</string>
+    <string name="syntax">Questo non va bene qui</string>
+    <string name="incompatible_units">Queste unità non sono compatibili</string>
+    <string name="too_complex">La richiesta è troppo lunga</string>
+    <string name="undefined">Non definito</string>
+    <string name="out_of_domain">Non c\'è un risultato per questo valore</string>
+    <string name="too_large">Il numero è troppo grande</string>
+    <string name="missing_rate">Non c\'è un tasso di cambio per questa valuta</string>
+
+    <string name="settings">Impostazioni</string>
+    <string name="languages">Lingue</string>
+    <string name="languages_explained">Le richieste vengono capite in queste lingue. Se una parola ha un significato in più lingue, decide quella più in alto.</string>
+    <string name="add_language">Aggiungi lingua</string>
+    <string name="search_language">Cerca</string>
+    <string name="no_such_language">Nessuna lingua con questo nome</string>
+    <string name="remove_language">Rimuovi %1$s</string>
+    <string name="move_up">Sposta su</string>
+    <string name="move_down">Sposta giù</string>
+    <string name="exchange_rates">Tassi di cambio</string>
+    <string name="version">Versione</string>
+
+    <string name="about">Informazioni sull\'app</string>
+    <string name="source_code">Codice sorgente</string>
+    <string name="privacy_policy">Norme sulla privacy</string>
+    <string name="licences">Licenze</string>
+    <string name="data_and_libraries">Dati e librerie</string>
+    <string name="places">Luoghi</string>
+    <string name="names_of_units">Nomi di unità e date</string>
+    <string name="libraries">Librerie</string>
+</resources>

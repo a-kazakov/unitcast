@@ -3,14 +3,17 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** Rule sets by name: for each the rules { base, text } from the smallest base to the largest. */
+/** Rule sets by name: for each the rules { base, text } from the smallest base to the largest. `%%` marks private ones. */
 function ruleSets(path) {
   const sets = {};
   let rules;
   for (const line of readFileSync(path, 'utf8').split('\n')) {
     const name = line.match(/^(%%?[\w-]+):/);
     const rule = line.match(/^(\d+)(?:\/(\d+))?(>*): ?(.*);$/);
-    if (name) rules = sets[name[1].replace(/^%+/, '')] = [];
+    if (name) {
+      rules = sets[name[1].replace(/^%+/, '')] = [];
+      rules.isPrivate = name[1].startsWith('%%');
+    }
     else if (rule) {
       const base = Number(rule[1]);
       const radix = Number(rule[2] ?? 10);
@@ -40,17 +43,20 @@ function spell(sets, name, number, depth = 0) {
     .replace(/<(%%?[\w-]+)?</g, (_, set) => part(set, quotient))
     .replace(/>(%%?[\w-]+)?>>?/g, (_, set) => part(set, rest))
     .replace(/=(%%?[\w-]+)=/g, (_, set) => part(set, number));
-  return failed || /[<>=$#]/.test(text) ? null : text.replace(/\u00ad/g, '');
+  return failed || /[<>=$#]/.test(text) ? null : text.replace(/[\u00ad\u200b]/g, '');
 }
 
 /** Lines `number n: words` up to 900. Numbers that are only a ten and a one next to each other are left out. */
 export function numberLines(folder, language) {
-  const path = join(folder, 'cldr-rbnf', 'rbnf', `${language}-SpelloutRules.txt`);
+  // CLDR has the rules for Bokmål under the code of both Norwegian languages.
+  const path = join(folder, 'cldr-rbnf', 'rbnf', `${language === 'nb' ? 'no' : language}-SpelloutRules.txt`);
   if (!existsSync(path)) return [];
   const sets = ruleSets(path);
-  const cardinals = Object.keys(sets).filter((it) => it.startsWith('spellout-cardinal') && !/financial/.test(it));
+  const cardinals = Object.keys(sets).filter((it) => it.startsWith('spellout-cardinal') && !sets[it].isPrivate && !/financial/.test(it));
   const usual = ['spellout-numbering', ...cardinals].filter((it) => sets[it]);
-  const wordsFor = (number, names) => [...new Set(names.map((it) => spell(sets, it, number)).filter(Boolean))];
+  // Some rules for Lao are still those for Thai.
+  const isOwn = (words) => language === 'th' || !/\p{Script=Thai}/u.test(words);
+  const wordsFor = (number, names) => [...new Set(names.map((it) => spell(sets, it, number)).filter(Boolean))].filter(isOwn);
   const known = new Map();
   const lines = [];
   const add = (number, words) => {

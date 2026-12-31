@@ -27,6 +27,9 @@ import net.akazakov.unitcast.parser.core.tree.Timestamp
  * | `this-weekday`, `next-weekday`, `last-weekday` | the same in one phrase; the word has the number of the day |
  * | `noon`, `midnight` | a time of day |
  * | `before-noon`, `after-noon` | next to a number from 1 to 12 with or without minutes: a half of the day |
+ * | `night` | the same; from six, the evening; before it, the morning |
+ * | `oclock-before` | before a number, which it turns into a time |
+ * | `half-past` | a one-phrase time: the full hour with the number of the word, and a half |
  * | `oclock` | after a number, making it a time; minutes may follow; if it is also a unit, that takes priority |
  * | `and-half`, `past-oclock` | after `oclock`: thirty minutes; after the number of minutes |
  * | `zone-before`, `zone-after` | between a time and a zone; after the name of a zone |
@@ -38,10 +41,13 @@ import net.akazakov.unitcast.parser.core.tree.Timestamp
  * | `per` | after digits with a colon: they are a pace |
  * | `unix` | after a number, or as a target: seconds since the start of 1970 |
  *
+ * The number of `oclock` and `oclock-before` says when their clock starts to count, which is at six in East Africa.
+ *
  * Further forms: a month with a day, in either order, and possibly a year, numbers in the order of the locale, and a
  * day of the week. A date without a year and a day of the week alone mean the next one, today included. A date and a
  * time, in either order, are one moment. The name of a zone may follow a time, and it is a target. It may also stand
- * before a time or `now`, and with `zone-after` alone it is the current time there.
+ * before a time or `now`, next to which it may also be a target, because a question repeats the word: `what time
+ * there`. With `zone-after` alone it is the current time there.
  *
  * Digits with a colon before a unit of duration are a quantity: `1:30` of it is one and a half.
  *
@@ -61,6 +67,7 @@ public object DateTimeRule : ContextRule {
     internal val midnight = WordRole("midnight")
     internal val beforeNoon = WordRole("before-noon")
     internal val afterNoon = WordRole("after-noon")
+    internal val night = WordRole("night")
     internal val isoSeparator = WordRole("iso-separator")
     internal val isoUtc = WordRole("iso-utc")
     internal val of = WordRole("of")
@@ -69,6 +76,8 @@ public object DateTimeRule : ContextRule {
     internal val lasting = WordRole("for")
     internal val at = WordRole("at")
     internal val oclock = WordRole("oclock")
+    internal val oclockBefore = WordRole("oclock-before")
+    internal val halfHour = WordRole("half-past")
     internal val halfPast = WordRole("and-half")
     internal val pastHour = WordRole("past-oclock")
     internal val era = WordRole("era")
@@ -85,13 +94,15 @@ public object DateTimeRule : ContextRule {
         Week(-1, last, WordRole("last-weekday")),
     )
     private val unix = WordRole("unix")
+    private val converting = listOf(WordRole("in"), WordRole("to"), at)
 
     override val id: String = "date-time"
 
     override val parts: List<RulePart> =
         listOf(
             LiteralPart(
-                setOf(now, fromToday, noon, midnight, beforeNoon, afterNoon, oclock, halfPast, pastHour) +
+                setOf(now, fromToday, noon, midnight, beforeNoon, afterNoon, night) +
+                    setOf(oclock, oclockBefore, halfHour, halfPast, pastHour) +
                     setOf(at, isoSeparator, isoUtc, of, ordinal, per, era, zoneBefore, zoneAfter, ofReversed) +
                     weeks.flatMap { listOf(it.word, it.weekday) },
             ) { scope -> DateTimeReader(scope).read() },
@@ -99,15 +110,18 @@ public object DateTimeRule : ContextRule {
                 val node = Timestamp(operand.node, operand.node.span.union(word))
                 Outcome.Accepted(Operand(node, ValueType.Moment))
             },
-            TargetPart(setOf(unix), read = ::readTargets),
+            TargetPart(setOf(unix, now), read = ::readTargets),
         )
 
     private fun readTargets(scope: LiteralScope): List<TargetMatch> {
-        val zone = ZoneReader(scope).read(scope.start)
+        val asked = scope.roleAt(scope.start, now)?.end
+        val start = asked?.let { end -> converting.firstNotNullOfOrNull { scope.roleAt(end, it) }?.end ?: end }
+        val zone = ZoneReader(scope).read(start ?: scope.start)
         val timestamp = scope.roleAt(scope.start, unix)
         return listOfNotNull(
             zone?.let { match ->
-                match.value?.let { TargetMatch.Found(match.end, Target.Zone(it)) }
+                val end = scope.roleAt(match.end, now)?.end ?: match.end
+                match.value?.let { TargetMatch.Found(end, Target.Zone(it)) }
                     ?: TargetMatch.Rejected(match.end, Reason.InvalidNumber)
             },
             timestamp?.let { TargetMatch.Found(it.end, Target.Timestamp) },

@@ -51,7 +51,23 @@ public class UnitSpelling(
     public val isPart: Boolean = false,
     /** `true` if the parsed line writes the unit like this. */
     public val isName: Boolean = false,
+    /** `true` if a more important language has the same letters for a unit or a large number, whatever their case. */
+    public val isLater: Boolean = false,
 ) {
+    /** The same spelling behind those of a more important language. */
+    public fun asLater(): UnitSpelling = UnitSpelling(
+        text,
+        reading,
+        caseSensitive,
+        writtenBefore,
+        regions,
+        writtenAfter,
+        standing,
+        isPart,
+        isName,
+        isLater = true,
+    )
+
     /** How much a spelling counts against other meanings of the same letters. */
     public enum class Standing {
         Usual,

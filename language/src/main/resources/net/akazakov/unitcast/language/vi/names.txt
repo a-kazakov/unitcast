@@ -1,0 +1,109 @@
+# Vietnamese names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+hectogram|lạng|lạng|
+quintal|tạ||
+>10 kilogram|yến
+>meter^3|khối,m khối
+>decimeter^3|dm khối,đề-xi-mét khối
+>centimeter^3|cm khối
+>meter^2|m vuông,mét vuông
+>kilometer^2|km vuông
+>centimeter^2|cm vuông
+&week:tuần,day:ngày,hour:giờ,minute:phút,second:giây
+tonne|tấn|t|
+short-ton|tấn Mỹ|tn|tn,tấn thiếu
+long-ton|tấn Anh||tấn dư
+acre|mẫu Anh|ac|ac,acre
+celsius|độ C||độ Celsius,Celsius,độ xê,độ
+fahrenheit|độ F||độ Fahrenheit,Fahrenheit,độ ép,độ
+degree|độ góc|°|độ
+arcminute|phút góc|arcmin|&phút
+arcsecond|giây góc|arcsec|&giây
+metric-horsepower|mã lực|PS|!PS,ngựa,sức ngựa
+horsepower|mã lực Anh|hp|hp
+ounce|ounce||aoxơ,ao-xơ
+troy-ounce|ounce troy|ozt|ozt,aoxơ troy
+fluid-ounce|ounce chất lỏng||aoxơ chất lỏng
+foot|feet||foot,bộ,bộ Anh
+pint|pint||panh
+light-year|năm ánh sáng|năm ánh sáng|
+ngan|ngan Thái|ngan Thái|
+ton-of-refrigeration|tấn lạnh|tấn lạnh|
+phot|phot|phot|
+light-speed|tốc độ ánh sáng|c|
+standard-gravity|gia tốc trọng trường|G|G
+solar-mass|khối lượng Mặt Trời||
+hour|giờ|giờ|tiếng,giờ đồng hồ,tiếng đồng hồ
+watt-hour|oát giờ|Wh|+oát giờ,+watt giờ
+ampere-hour|ampe giờ|Ah|+ampe giờ
+person|người||
+user|người dùng||
+piece|chiếc||cái
+item|món||mục
+token|token||
+decibel|đêxiben|dB|đề-xi-ben,decibel
+US-cent|xu Mỹ|¢|xu,cent
+EUR-cent|xu euro||xu,cent
+penny|penny||pence
+kopeck|kopeck||cô-pếch
+turn|vòng xoắn||
+revolution|vòng|vòng|vòng quay
+beat|nhịp||
+millennium|thiên niên kỷ||
+fortnight|hai tuần||
+angstrom|angstrom|Å|
+furlong|furlong|fur|fur
+league|league||
+cubit|cubit||
+hand|gang tay||
+gradian|grad|gon|
+curie|curie|Ci|
+roentgen|roentgen|R|
+diopter|đi-ốp|dpt|điốp
+ton-of-tnt|tấn TNT|t TNT|
+ton-of-oil|tấn dầu tương đương|toe|
++kilogram|ký,kí,ký lô,kí lô,cân,kilogam,ki-lô-gam,kg
++gram|gr,gam,gram
++kilometer|cây số,cây,kilomet,ki-lô-mét,kí lô mét,km
++centimeter|phân,centimet,xăng-ti-mét,xen-ti-mét
++millimeter|li,milimet,mi-li-mét
++meter|met,mét
++mile|dặm Anh,mile
++decimeter|tấc,đề-xi-mét
++inch|in-sơ
++pound|pound,cân Anh,lbs
++gallon|galông,ga-lông
++liter|lit
++milliliter|mililit,mi-li-lít,ml
++hectare|hecta,hec-ta,mẫu Tây
++cup|cup
+>0.25 liter|cốc,ly
++tablespoon|thìa canh,muỗng ăn
++teaspoon|thìa cà phê,muỗng cafe,thìa cafe
++oil-barrel|thùng dầu
++minute|ph,p
++second|giây
++month|th
++nautical-mile|hải lí
++knot|knot
++kilocalorie|kcal,ca-lo lớn
++atmosphere|atmotphe
+>kilometer/hour|km/giờ,km một giờ,cây số giờ
+>meter/second|m/giây
+=USD||đô la,đô,đô Mỹ,đôla,đô-la,dollar,đô la Mỹ,do la
+=EUR||euro,ơ-rô
+=JPY||yên,yên Nhật,yen
+=GBP||bảng,bảng Anh
+=CNY||tệ,nhân dân tệ,đồng nhân dân tệ,yuan
+=CHF||franc,franc Thụy Sĩ,phơ-răng
+=AUD||đô Úc,đô la Úc
+=CAD||đô Canada
+=HKD||đô Hồng Kông,đô Hong Kong
+=SGD||đô Sing,đô Singapore
+=KRW||won,won Hàn
+=TWD||đài tệ,đô Đài Loan
+=THB||baht,bạt,bạt Thái
+=RUB||rúp
+=VND|₫|đồng,đ,tiền Việt,tiền Việt Nam,Việt Nam đồng,vnđ,vnd,dong
+=BTC||bitcoin
++liter-per-100-km|lít trên 100 km,lít cho 100 km,lít/100 km,lít/100km

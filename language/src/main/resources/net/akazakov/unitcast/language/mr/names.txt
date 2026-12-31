@@ -1,0 +1,145 @@
+# Marathi names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*tonne|टन,टनां
+*pound|पाउंड,पाऊंड,पौंड
+# Without CLDR's case forms, which hide the endings of words.txt.
+meter|मीटर|मी|~मी
+gram|ग्रॅम|ग्रॅ|~ग्रॅ
+liter|लीटर|ली|~ली
+second|सेकंद|से|~से
+minute|one=मिनिट;मिनिटे|मि.|मि.
+day|दिवस|दिवस|
+month|one=महिना;महिने|one=महिना;महिने|
+year|one=वर्ष;वर्षे|one=वर्ष;वर्षे|
+watt|वॉट|वॉ|~वॉ
+joule|ज्यूल||
+calorie|one=कॅलरी;alone=कॅलरी;कॅलरीज||कॅल
+kilocalorie|किलोकॅलरी|किकॅ|किकॅ
+byte|बाइट|बाइट|
+milliliter|मिलीलीटर|मिली|मिली
+kilobyte|किलोबाइट|kB|kB,kByte
+megabyte|मेगाबाइट|MB|MB,MByte
+gigabyte|गिगाबाइट|GB|GB,GByte
+hectare|हेक्टर|हेक्टर|
+degree|अंश|अंश|
+item|आयटम|आयटम|
+carat|one=कॅरेट;कॅरेट्स|CD|CD
+short-ton|शॉर्ट टन||टन
+long-ton|लाँग टन||टन
+grain|ग्रेन|gr|
+light-speed|प्रकाशवेग||
+light-year|प्रकाशवर्ष||प्रकाश वर्ष,प्रकाश वर्षे,प्रकाशवर्षे
+atmosphere|ॲटमॉस्फिअर|atm|अ‍ॅटमॉस्फिअर,वातावरण
+cup|कप||
+celsius|अंश सेल्सिअस|°से|°से,अंश सेल्सियस
+fahrenheit|अंश फॅरनहाइट|°फॅ|°फॅ,अंश फॅरनहाईट
+hour|तास|तास|ता
+week|one=आठवडा;आठवडे||
+decade|one=दशक;दशके||
+century|one=शतक;शतके||
+millimeter-mercury|मिलिमीटर पारा|mm Hg|mm Hg,मर्क्यूरी मिलिमीटर
+inch-mercury|इंच पारा||in Hg,मर्क्यूरी इंच
+centimeter|सेंटीमीटर|सेंमी|सेंमी,सेमी,सें.मी.,से.मी.,सेमीत,सेमीमध्ये,सेंमीमध्ये,सेंमीत,सेंटिमीटर
+metric-horsepower|मेट्रिक हॉर्सपॉवर|PS|
+horsepower|हॉर्सपॉवर|hp|हॉर्स पॉवर,अश्वशक्ती,एचपी
+arcminute|आर्क मिनिट||&मिनिट,&मिनिटे,आर्कमिनिट,आर्कमिनिटे
+arcsecond|आर्क सेकंद||&सेकंद,आर्कसेकंद
+watt-hour|वॉट-तास|Wh|+वॉट-तास
+ampere-hour|अँपिअर-तास|Ah|+अँपिअर-तास,+अँपियर-तास
+person|one=व्यक्ती;व्यक्ती||जण,लोक,माणसे,माणसं,माणूस,जणां,लोकां
+user|one=वापरकर्ता;वापरकर्ते||युजर,यूजर्स
+piece|नग||पीस
+token|टोकन||टोकन्स
+decibel|डेसिबल|dB|
+paisa|one=पैसा;पैसे||पैशां
+US-cent|अमेरिकी सेंट|¢|सेंट
+EUR-cent|युरो सेंट||सेंट
+penny|पेनी||पेन्स
+kopeck|कोपेक||
+turn|one=फेरा;फेरे||
+beat|one=ठोका;ठोके||
+millennium|one=सहस्रक;सहस्रके||
+angstrom|अँगस्ट्रॉम|Å|
+league|लीग||
+cubit|हात||
+hand|मूठ||
+torr|टॉर|Torr|
+gradian|ग्रेडियन|gon|
+curie|क्युरी|Ci|
+roentgen|रोंटजेन|R|
+erg|अर्ग|erg|
+ton-of-tnt|टन टीएनटी|t TNT|
+ton-of-oil|टन तेल समतुल्य|toe|
+diopter|डायॉप्टर|dpt|
+tola|one=तोळा;तोळे||तोळ्यां,तोळं
++meter|मीटर,मी,मी.
++kilometer|किमी,कि.मी.,किलोमीटर,किमीत,किमीमध्ये
++millimeter|मिमी,मि.मी.,मिलिमीटर,मिमीत,मिमीमध्ये
++foot|फूट,फुट,फुटां,फुटा
++inch|इंच,इंचां,इंचा
++mile|मैल,मैलां,मैला
++yard|यार्ड,वार
++gram|ग्रॅम,ग्राम,ग्रॅ.
++kilogram|किलो,किलोग्रॅम,किग्रॅ,कि.ग्रॅ.,किलोत,किलोमध्ये
++milligram|मिग्रॅ,मिलिग्रॅम
++ounce|औंस
++tonne|टन,मेट्रिक टन
++liter|लिटर,लीटर,ली
++milliliter|मिली,मिलि,मिलिलिटर,एमएल,मिलीत,मिलीमध्ये
++gallon|गॅलन
++cup|कप
++tablespoon|मोठा चमचा,मोठे चमचे
++teaspoon|चमचा,चमचे,छोटा चमचा
++hour|तास,तासां,तासा
++minute|मिनिट,मिनिटे,मिनिटां,मिनिटा,मिनिटं,मिनट
++second|सेकंद,सेकंदां,सेकंदा
++day|दिवस,दिवसां,दिवसा
++week|आठवडा,आठवडे,आठवड्यां,आठवड्या
++month|महिना,महिने,महिन्यां,महिन्या
++year|वर्ष,वर्षे,वर्षं,वर्षां,वर्षा
++degree|डिग्री,अंश,अंशां
++celsius|सेल्सिअस,सेल्सियस,डिग्री सेल्सिअस,डिग्री सेल्सियस,सेंटीग्रेड,डिग्री सेंटीग्रेड,डिग्री,अंश
++fahrenheit|फॅरनहाइट,फॅरेनहाइट,फॅरनहाईट,डिग्री फॅरनहाइट,डिग्री फॅरेनहाइट,डिग्री फॅरनहाईट,डिग्री,अंश
++acre|एकर,एकरां
++calorie|कॅलरी,कॅलरीज
++megabyte|एमबी,एमबीमध्ये
++gigabyte|जीबी,जीबीमध्ये
++terabyte|टीबी
++kilobyte|केबी
++carat|कॅरेट
+gunta|one=गुंठा;गुंठे||गुंठ्यां
+quintal|क्विंटल||
+>100 foot^3|ब्रास
+>kilometer/hour|किमी/तास,किमी प्रति तास,किलोमीटर/तास
+>foot^2|चौ. फूट,चौ.फूट,चौरस फुट,चौरस फुटां,स्क्वेअर फूट,स्क्वेअर फीट
+>meter^2|चौ. मीटर,चौ.मी.,चौ. मी.
+=USD||डॉलर,अमेरिकन डॉलर,यूएस डॉलर,डॉलरां
+=EUR||युरो,युरोत
+=GBP||पाउंड,पाउंड्स,पौंड,पाऊंड,ब्रिटिश पाउंड
+=INR|रु,रु.,रू|रुपये,रुपया,रुपयां,रूपये,भारतीय रुपये,रुपयात
+=AED||दिरहॅम,दिरहम
+=SAR||रियाल
+=BTC||बिटकॉइन
+# The international symbols that people type among the words of the language.
++kilometer|km
++meter|!m
++centimeter|cm
++millimeter|mm
++kilogram|kg
++gram|!g
++milligram|mg
++liter|!l,!L
++milliliter|ml
++foot|ft
++inch|in
++mile|mi
++yard|yd
++pound|lb,lbs
++hour|!h,hr
++minute|min
+*celsius|!c
++celsius|°C,!C
++fahrenheit|°F,!F
++watt|!W
+>kilometer/hour|km/h,kmh,kmph
+>mile/hour|mph

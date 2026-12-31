@@ -4,6 +4,7 @@ import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.WordMatch
+import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 import java.math.BigDecimal
 import java.time.ZoneId
@@ -16,8 +17,10 @@ internal class ZoneReader(private val scope: LiteralScope) {
      * is no such offset.
      */
     fun read(index: Int): WordMatch<NamedZone?>? {
-        val start = scope.roleAt(index, DateTimeRule.zoneBefore)?.end ?: index
-        val named = scope.zoneAt(start)?.let { zone ->
+        val word = scope.roleAt(index, DateTimeRule.zoneBefore)
+        // An abbreviation of a place can have the letters of the word.
+        val abbreviated = scope.zoneAt(index)?.takeIf { word == null || scope.token(index).isUpperCase() }
+        val named = (word?.let { scope.zoneAt(it.end) } ?: abbreviated)?.let { zone ->
             WordMatch(scope.roleAt(zone.end, DateTimeRule.zoneAfter)?.end ?: zone.end, zone.value)
         }
         val offset = named?.takeIf { it.value.id.rules == universalTime.rules }?.let { readOffset(it.end) }
@@ -48,6 +51,8 @@ internal class ZoneReader(private val scope: LiteralScope) {
             ?: readOffset(index)
             ?: read(index)
     }
+
+    private fun Token.isUpperCase(): Boolean = this is Token.Word && text.all(Char::isUpperCase)
 
     private fun LiteralScope.isDurationAt(index: Int): Boolean = unitsAt(index).any { unit ->
         unit.toLiteral { written ->

@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.language
 
+import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Standing
 import net.akazakov.unitcast.units.factorsOf
 import java.math.BigDecimal
 
@@ -40,7 +41,9 @@ internal class UnitLines(lines: List<String>, private val fallback: Fallback? = 
         val isNeeded = latin != null && (own?.symbol == null || fallback.usesLatin)
         val name = own?.name ?: english.name
         val forms = own?.forms.orEmpty() + if (isNeeded) latin.forms.map { it.copy(isLatin = true) } else emptyList()
-        return UnitNameLine(english.id, name, own?.symbol ?: latin?.symbol, forms, hasLatinSymbol = own?.symbol == null)
+        // People also write the international symbol of a unit in `names.txt`.
+        val hasLatinSymbol = own?.symbol == null || own.symbol.all == latin?.symbol?.all
+        return UnitNameLine(english.id, name, own?.symbol ?: latin?.symbol, forms, hasLatinSymbol)
     }
 
     private fun linesWith(mark: Char?): List<String> = byMark[mark].orEmpty()
@@ -78,6 +81,7 @@ internal data class UnitForm(
     private val placed = mark.trimStart('&', '!', '~', '%', '+')
     val text: String = placed.removePrefix("$").removePrefix("<").substringBefore('@')
     val caseSensitive: Boolean = mark.trimStart('&').first() in "!~%"
+    val standing: Standing = if (mark.startsWith("!!")) Standing.Rare else Standing.Usual
     val writtenBefore: Boolean = placed.first() in "$<"
     val writtenAfter: Boolean = !placed.startsWith("<")
 
@@ -157,5 +161,6 @@ internal class CurrencyLine(line: String) {
         forms = splitList(fields[1]).map { UnitForm(onBothSides(it)) } + (names + fullNames).map(::UnitForm)
     }
 
-    private fun onBothSides(mark: String): String = if ('<' in mark) mark else "$$mark"
+    private fun onBothSides(mark: String): String =
+        if ('<' in mark) mark else mark.takeWhile { it == '!' } + "$" + mark.trimStart('!')
 }

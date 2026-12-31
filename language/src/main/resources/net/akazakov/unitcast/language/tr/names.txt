@@ -1,5 +1,6 @@
 # Turkish names that CLDR does not have. The header of ../common/units.txt explains the lines.
 # The usual meaning of words that are also the names of rarer units.
+TRY-cent|kuruş|kr|kr,kurus,krş
 *piece|tane
 kilowatt-hour-per-100-km|kilowatt-saat/100 kilometre|kWh/100 km|kWh/100km,kWh/100 km
 &week:hf,day:g,hour:sa,minute:dk,second:sn|joined
@@ -19,6 +20,7 @@ decibel|desibel|dB|
 US-cent|ABD senti|¢|sent
 EUR-cent|euro sent||sent
 penny|peni||
+kopeck|kapik||
 turn|tur||
 beat|vuruş||
 millennium|binyıl||bin yıl

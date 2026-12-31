@@ -12,6 +12,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 /** Lint finds missing texts. This finds missing languages, and examples that are not queries in their language. */
 @RunWith(RobolectricTestRunner::class)
@@ -45,7 +46,8 @@ class TranslationsTest {
                 }
             }
         }
-        assertEquals(supportedLanguages(), offered)
+        // Android has older codes for some languages.
+        assertEquals(supportedLanguages().map(Locale::forLanguageTag), offered.map(Locale::forLanguageTag))
     }
 
     private fun assertExamplesHaveAnswers(language: String) =

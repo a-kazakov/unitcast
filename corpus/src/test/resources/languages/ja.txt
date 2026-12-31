@@ -24,12 +24,17 @@
 来週の月曜日 | January 4, 2027
 6畳は何平米 | 6 tatami → meters^2
 100かける3 | 100 × 3
-100円の20%オフ | (100 − 20)% × 100 JPY
+100円の20%オフ | 100 JPY − 20% × 100 JPY
 1.5リットルは何ミリリットル | 1.5 liters → milliliters
 16の平方根 | sqrt(16)
 ルート2 | sqrt(2)
 100馬力をkWに | 100 metric horsepower → kilowatts
+明日15時 | December 31, 2026, 15:00 Luxembourg
+100gあたり250円 | 250 JPY ÷ 100 grams
+夜12時 | December 30, 2026, 0:00 Luxembourg
+2万5千円 | 25,000 JPY
 20弗は何円 | 20 USD → JPY
 10 円 | 10 JPY
 10平方メートルは何ft² | 10 meters^2 → feet^2
 8畳は何平米 | 8 tatami → meters^2
+6 坪をm²に | 6 tsubo → meters^2

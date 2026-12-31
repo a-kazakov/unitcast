@@ -1,0 +1,99 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: ID , . day 24
+latin: yes
+month 1: Januari, Jan
+month 2: Februari, Feb
+month 3: Maret, Mar
+month 4: April, Apr
+month 5: Mei
+month 6: Juni, Jun
+month 7: Juli, Jul
+month 8: Agustus, Agu
+month 9: September, Sep
+month 10: Oktober, Okt
+month 11: November, Nov
+month 12: Desember, Des
+weekday 1: Senin, Sen
+last-weekday 1: Senin lalu
+this-weekday 1: Senin ini
+next-weekday 1: Senin berikutnya
+weekday 2: Selasa, Sel
+last-weekday 2: Selasa lalu
+this-weekday 2: Selasa ini
+next-weekday 2: Selasa berikutnya
+weekday 3: Rabu, Rab
+last-weekday 3: Rabu lalu
+this-weekday 3: Rabu ini
+next-weekday 3: Rabu berikutnya
+weekday 4: Kamis, Kam
+last-weekday 4: Kamis lalu
+this-weekday 4: Kamis ini
+next-weekday 4: Kamis berikutnya
+weekday 5: Jumat, Jum
+last-weekday 5: Jumat lalu
+this-weekday 5: Jumat ini
+next-weekday 5: Jumat berikutnya
+weekday 6: Sabtu, Sab
+last-weekday 6: Sabtu lalu
+this-weekday 6: Sabtu ini
+next-weekday 6: Sabtu berikutnya
+weekday 7: Minggu, Min
+last-weekday 7: hari Minggu lalu
+this-weekday 7: hari Minggu ini
+next-weekday 7: hari Minggu berikutnya
+from-today 0: hari ini
+from-today 1: besok
+from-today 2: lusa
+from-today -1: kemarin
+from-today -2: kemarin dulu
+before-noon: AM
+after-noon: PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: dalam {0} tahun
+ahead day: dalam {0} hari
+ahead hour: dalam {0} jam
+ahead minute: dalam {0} menit
+ahead second: dalam {0} detik
+passed year: {0} tahun yang lalu
+passed day: {0} hari yang lalu
+passed hour: {0} jam yang lalu
+passed minute: {0} menit yang lalu
+passed second: {0} detik yang lalu
+number 0: nol
+number 1: satu
+number 2: dua
+number 3: tiga
+number 4: empat
+number 5: lima
+number 6: enam
+number 7: tujuh
+number 8: delapan
+number 9: sembilan
+number 10: sepuluh
+number 11: sebelas
+number 12: dua belas
+number 13: tiga belas
+number 14: empat belas
+number 15: lima belas
+number 16: enam belas
+number 17: tujuh belas
+number 18: delapan belas
+number 19: sembilan belas
+number 20: dua puluh
+number 30: tiga puluh
+number 40: empat puluh
+number 50: lima puluh
+number 60: enam puluh
+number 70: tujuh puluh
+number 80: delapan puluh
+number 90: sembilan puluh
+number 100: seratus
+number 200: dua ratus
+number 300: tiga ratus
+number 400: empat ratus
+number 500: lima ratus
+number 600: enam ratus
+number 700: tujuh ratus
+number 800: delapan ratus
+number 900: sembilan ratus

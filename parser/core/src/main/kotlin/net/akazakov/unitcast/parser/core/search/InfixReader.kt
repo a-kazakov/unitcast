@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.search
 
+import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.Algebra
 import net.akazakov.unitcast.parser.core.rule.InfixPart
 import net.akazakov.unitcast.parser.core.rule.Level
@@ -8,6 +9,7 @@ import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.PostfixLevel
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.token.QueryWords
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.tree.Convert
 import net.akazakov.unitcast.parser.core.tree.Operator
@@ -112,7 +114,8 @@ internal class InfixReader(
         return signs + parts.infix[level].orEmpty().mapNotNull { part ->
             rightsOf(part, index)?.let { rights ->
                 val complete = if (part.isWhole) rights.filter { it.error == null } else rights
-                Continuation(complete, part.isWhole, part.evidence) { left, right ->
+                val evidence = part.evidence + endings.evidenceOf(part.trigger, index)
+                Continuation(complete, part.isWhole, evidence) { left, right ->
                     part.combine(
                         context,
                         left,
@@ -128,6 +131,12 @@ internal class InfixReader(
         val rights = when (val trigger = part.trigger) {
             is Trigger.Word -> state.words.roleAt(index, trigger.role)?.let { source.expressions(part.right, it.end) }
 
+            is Trigger.Postposed ->
+                trigger.sign.let { if (it == null) index else state.operatorEnd(index, it) }
+                    ?.takeIf { state.words.hasRole(trigger.role) && startsNumber(it) }
+                    ?.let { source.expressions(part.right, it) }
+                    ?.mapNotNull { it.before(trigger.role, state.words) }
+
             // Two values without a word between them are only joined if both are complete.
             Trigger.Adjacent ->
                 if (startsNumber(index)) source.expressions(part.right, index).filter { it.error == null } else null
@@ -142,6 +151,7 @@ internal class InfixReader(
 
     private fun startsNumber(index: Int): Boolean = when (tokens[index]) {
         is Token.Number, is Token.VulgarFraction -> true
+        is Token.Symbol -> tokens.isSymbol(index, "%") || units.unitsBeforeNumber(index).isNotEmpty()
         else -> state.words.numberWordAt(index) != null || units.unitsBeforeNumber(index).isNotEmpty()
     }
 
@@ -167,6 +177,10 @@ internal class InfixReader(
             }
         }
 }
+
+/** This value with a word for the [role] after it, or `null` if there is no such word. */
+private fun Candidate.before(role: WordRole, words: QueryWords): Candidate? =
+    words.roleAt(end, role)?.let { Candidate(it.end, value, error, evidence) }
 
 /** This value on the left of something that needs the evidence of a [word]. */
 private fun Candidate.with(word: Evidence): Candidate {

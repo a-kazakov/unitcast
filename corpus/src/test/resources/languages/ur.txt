@@ -1,0 +1,33 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 میل میں کتنے کلومیٹر ہوتے ہیں | 5 miles → kilometers
+100 ڈالر کتنے روپے | 100 USD → PKR
+1 انچ میں کتنے سینٹی میٹر | 1 inch → centimeters
+5 فٹ 7 انچ سینٹی میٹر میں | 5 feet + 7 inches → centimeters
+70 کلو کو پاؤنڈ میں | 70 kilograms → pounds
+10 لاکھ روپے کتنے ڈالر | 1,000,000 PKR → USD
+38°C فارن ہائیٹ میں | 38 degrees Celsius → degrees Fahrenheit
+5 مرلہ مربع فٹ میں | 5 marlas → feet^2
+2 ایکڑ میں کتنے مربع فٹ | 2 acres → feet^2
+2 لیٹر ملی لیٹر میں | 2 liters → milliliters
+500 کا 20% | 20% × 500
+800 روپے کا 15 فیصد | 15% × 800 PKR
+1000 روپے پر 20% رعایت | 1000 PKR − 20% × 1000 PKR
+60 کلومیٹر فی گھنٹہ | 60 kilometers/hour
+150 روپے فی کلو * 3 کلو | 150 PKR/kilogram × 3 kilograms
+شام 5 بجے ٹوکیو | December 31, 2026, 5:00 pm Tokyo
+لندن میں کیا وقت ہے | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
+جمعہ کو صبح 9 بجے | January 1, 2027, 9:00 am Luxembourg
+14 اگست 2027 | August 14, 2027
+۲۳ مارچ ۲۰۲۷ | March 23, 2027
+3 دن بعد | December 30, 2026 + 3 days
+3 دن پہلے | December 30, 2026 − 3 days
+اگلے پیر | January 4, 2027
+144 کا جذر | sqrt(144)
+25 ضرب 4 | 25 × 4
+آدھا گھنٹہ کتنے منٹ | (1 ÷ 2) hours → minutes
+ساڑھے تین گھنٹے منٹوں میں | 3.5 hours → minutes
+آدھا کلو | (1 ÷ 2) kilograms
+2 گھنٹے میں کتنے منٹ | 2 hours → minutes
+27 کا مکعب جذر | cbrt(27)
+رات 11 بجے | December 30, 2026, 11:00 pm Luxembourg
+8 گھنٹے کے لیے 1000 روپے | 1000 PKR ÷ 8 hours

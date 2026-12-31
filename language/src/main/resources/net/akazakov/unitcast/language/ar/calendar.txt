@@ -1,5 +1,6 @@
 # From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
 locale: EG . , day 12
+latin: yes
 plural zero: n = 0
 plural one: n = 1
 plural two: n = 2
@@ -50,8 +51,8 @@ from-today 1: غدًا
 from-today 2: بعد الغد
 from-today -1: أمس
 from-today -2: أول أمس
-before-noon: ص
-after-noon: م
+before-noon: ص, AM
+after-noon: م, PM
 date: {day} {month} {year}
 time: {time} {half}
 ahead year: one=خلال سنة واحدة;two=خلال سنتين;few=خلال {0} سنوات;خلال {0} سنة

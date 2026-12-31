@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: PK . , day 12
+latin: yes
+plural one: i = 1 and v = 0
+month 1: جنوری
+month 2: فروری
+month 3: مارچ
+month 4: اپریل
+month 5: مئی
+month 6: جون
+month 7: جولائی
+month 8: اگست
+month 9: ستمبر
+month 10: اکتوبر
+month 11: نومبر
+month 12: دسمبر
+weekday 1: پیر
+last-weekday 1: گزشتہ پیر
+this-weekday 1: اس پیر
+next-weekday 1: اگلے پیر
+weekday 2: منگل
+last-weekday 2: گزشتہ منگل
+this-weekday 2: اس منگل
+next-weekday 2: اگلے منگل
+weekday 3: بدھ
+last-weekday 3: گزشتہ بدھ
+this-weekday 3: اس بدھ
+next-weekday 3: اگلے بدھ
+weekday 4: جمعرات
+last-weekday 4: گزشتہ جمعرات
+this-weekday 4: اس جمعرات
+next-weekday 4: اگلے جمعرات
+weekday 5: جمعہ
+last-weekday 5: گزشتہ جمعہ
+this-weekday 5: اس جمعہ
+next-weekday 5: اگلے جمعہ
+weekday 6: ہفتہ
+last-weekday 6: گزشتہ سنیچر
+this-weekday 6: اس سنیچر
+next-weekday 6: اگلے سنیچر
+weekday 7: اتوار
+last-weekday 7: گزشتہ اتوار
+this-weekday 7: اس اتوار
+next-weekday 7: اگلے اتوار
+from-today 0: آج
+from-today 1: کل, آئندہ کل
+from-today 2: آنے والا پرسوں
+from-today -1: گزشتہ کل, کل
+from-today -2: گزشتہ پرسوں
+before-noon: AM
+after-noon: PM
+date: {day} {month}، {year}
+time: {time} {half}
+ahead year: {0} سال میں
+ahead day: one={0} دن میں;{0} دنوں میں
+ahead hour: {0} گھنٹے میں
+ahead minute: {0} منٹ میں
+ahead second: {0} سیکنڈ میں
+passed year: {0} سال پہلے
+passed day: one={0} دن پہلے;{0} دنوں پہلے
+passed hour: one={0} گھنٹہ پہلے;{0} گھنٹے پہلے
+passed minute: {0} منٹ پہلے
+passed second: {0} سیکنڈ پہلے
+number 0: صفر
+number 1: ایک
+number 2: دو
+number 3: تین
+number 4: چار
+number 5: پانچ
+number 6: چھ
+number 7: سات
+number 8: آٹھ
+number 9: نو
+number 10: دس
+number 11: گیارہ
+number 12: بارہ
+number 13: تیرہ
+number 14: چودہ
+number 15: پندرہ
+number 16: سولہ
+number 17: سترہ
+number 18: اٹھارہ
+number 19: انیس
+number 20: بیس
+number 21: اکیس
+number 22: بائیس
+number 23: تئیس
+number 24: چوبیس
+number 25: پچیس
+number 26: چھبیس
+number 27: ستائیس
+number 28: اٹھائیس
+number 29: انتیس
+number 30: تیس
+number 31: اکتیس
+number 32: بتیس
+number 33: تینتیس
+number 34: چونتیس
+number 35: پینتیس
+number 36: چھتیس
+number 37: سینتیس
+number 38: اڑتیس
+number 39: انتالیس
+number 40: چالیس
+number 41: اکتالیس
+number 42: بیالیس
+number 43: تینتالیس
+number 44: چوالیس
+number 45: پینتالیس
+number 46: چھیالیس
+number 47: سینتالیس
+number 48: اڑتالیس
+number 49: انچاس
+number 50: پچاس
+number 51: اکیاون
+number 52: باون
+number 53: تریپن
+number 54: چون
+number 55: پچپن
+number 56: چھپن
+number 57: ستاون
+number 58: اٹھاون
+number 59: انسٹھ
+number 60: ساٹھ
+number 61: اکسٹھ
+number 62: باسٹھ
+number 63: تریسٹھ
+number 64: چونسٹھ
+number 65: پینسٹھ
+number 66: چھیاسٹھ
+number 67: سڑسٹھ
+number 68: اڑسٹھ
+number 69: انہتر
+number 70: ستر
+number 71: اکہتر
+number 72: بہتر
+number 73: تہتر
+number 74: چوہتر
+number 75: پچہتر
+number 76: چھہتر
+number 77: ستہتر
+number 78: اٹھہتر
+number 79: انیاسی
+number 80: اسی
+number 81: اکیاسی
+number 82: بیاسی
+number 83: تراسی
+number 84: چوراسی
+number 85: پچاسی
+number 86: چھیاسی
+number 87: ستاسی
+number 88: اٹھاسی
+number 89: نواسی
+number 90: نوے
+number 91: اکیانوے
+number 92: بانوے
+number 93: ترانوے
+number 94: چورانوے
+number 95: پچانوے
+number 96: چھیانوے
+number 97: ستانوے
+number 98: اٹھانوے
+number 99: ننانوے
+number 100: ایک سو
+number 200: دو سو
+number 300: تین سو
+number 400: چار سو
+number 500: پانچ سو
+number 600: چھ سو
+number 700: سات سو
+number 800: آٹھ سو
+number 900: نو سو

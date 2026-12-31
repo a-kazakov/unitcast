@@ -27,6 +27,13 @@ a las tres de la tarde | December 30, 2026, 15:00 Luxembourg
 raíz de 16 | sqrt(16)
 raíz cúbica de 27 | cbrt(27)
 500 gr en kg | 500 grams → kilograms
+mañana a las 15 | December 31, 2026, 15:00 Luxembourg
+a las 12 de la noche | December 30, 2026, 0:00 Luxembourg
+80 € con un 20% de descuento | 80 EUR − 20% × 80 EUR
+5 kilos y medio | 5 kilograms + 0,5 kilograms
 20 pavos en USD | 20 EUR → USD
+6 áreas en metros cuadrados | 6 square decameters → meters^2
 10 MX$ | 10 MXN
 10 metros cuadrados en ft² | 10 meters^2 → feet^2
+1 hectárea en áreas | 1 hectare → square decameters
+6 áreas en m² | 6 square decameters → meters^2

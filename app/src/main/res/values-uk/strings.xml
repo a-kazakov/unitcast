@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">uk</string>
+
+    <string name="query">Запит</string>
+    <string name="query_hint">Порахувати або перевести</string>
+    <string name="clear">Стерти</string>
+    <string name="copy">Копіювати</string>
+    <string name="copied">Скопійовано</string>
+    <string name="history">Історія</string>
+    <string name="no_history">Тут зʼявляться ваші запити</string>
+    <string name="back">Назад</string>
+    <string name="clear_history">Очистити</string>
+    <string name="history_cleared">Історію очищено</string>
+    <string name="undo">Скасувати</string>
+    <string name="use_again">Використати знову</string>
+    <string name="rates_of">Курси на\n%1$s</string>
+    <string name="unix_time">Час Unix</string>
+
+    <string name="how_it_works">Напишіть звичайними словами, що порахувати або перевести.</string>
+    <string name="try_this">Наприклад:</string>
+    <string-array name="examples">
+        <item>20 доларів у гривнях</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>знижка 20% на 800 грн</item>
+        <item>(20 євро + 10 доларів) / 3</item>
+        <item>180 фунтів у кг</item>
+        <item>sin(30 градусів)</item>
+        <item>15:00 за Токіо</item>
+        <item>pi * (5 см)^2</item>
+        <item>200 грн на годину * 90 хв</item>
+        <item>скільки км у 5 милях</item>
+    </string-array>
+
+    <string name="unfinished">Запит не закінчено</string>
+    <string name="unknown_word">Невідоме слово</string>
+    <string name="invalid_number">Це не число і не дата</string>
+    <string name="missing_operator">Тут бракує знака дії</string>
+    <string name="syntax">Це сюди не підходить</string>
+    <string name="incompatible_units">Ці одиниці не поєднуються</string>
+    <string name="too_complex">Запит задовгий</string>
+    <string name="undefined">Не визначено</string>
+    <string name="out_of_domain">Для цього значення немає результату</string>
+    <string name="too_large">Число завелике</string>
+    <string name="missing_rate">Немає курсу для цієї валюти</string>
+
+    <string name="settings">Налаштування</string>
+    <string name="languages">Мови</string>
+    <string name="languages_explained">Запити можна писати цими мовами. Якщо слово щось означає в кількох мовах, вирішує та, що вище.</string>
+    <string name="add_language">Додати мову</string>
+    <string name="search_language">Пошук</string>
+    <string name="no_such_language">Такої мови немає</string>
+    <string name="remove_language">Вилучити: %1$s</string>
+    <string name="move_up">Перемістити вгору</string>
+    <string name="move_down">Перемістити вниз</string>
+    <string name="exchange_rates">Курси валют</string>
+    <string name="version">Версія</string>
+
+    <string name="about">Про застосунок</string>
+    <string name="source_code">Вихідний код</string>
+    <string name="privacy_policy">Політика конфіденційності</string>
+    <string name="licences">Ліцензії</string>
+    <string name="data_and_libraries">Дані та бібліотеки</string>
+    <string name="places">Міста й країни</string>
+    <string name="names_of_units">Назви одиниць і дат</string>
+    <string name="libraries">Бібліотеки</string>
+</resources>

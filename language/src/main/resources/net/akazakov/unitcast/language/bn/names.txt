@@ -1,0 +1,150 @@
+# Bengali names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+BDT-cent|পয়সা||
+*tonne|টন
+*BDT|টাকা,টাকায়
+*INR|টাকা@IN,টাকায়@IN
+kilometer|each=কিলোমিটারে;কিলোমিটার|কিমি|কিমি
+mile|each=মাইলে;মাইল||
+joule|জ্যুল||+জুল,+জুলে
+tonne|মেট্রিক টন|টন|
+short-ton|শর্ট টন||টন
+long-ton|লং টন||টন
+cup|কাপ||
+celsius|ডিগ্রি সেলসিয়াস||ডিগ্রী সেলসিয়াস
+fahrenheit|ডিগ্রি ফারেনহাইট||ডিগ্রী ফারেনহাইট
+degree|ডিগ্রি||ডিগ্রী
+century|শতাব্দী||
+oil-barrel|ব্যারেল||
+dunam|দুনাম||
+newton-meter|নিউটন-মিটার|N⋅m|N⋅m
+pound-foot|পাউন্ড-ফুট|lbf⋅ft|lbf⋅ft
+therm|থার্ম||
+radian|রেডিয়ান||
+revolution|ঘূর্ণন||আবর্তন
+standard-gravity|জি-বল|G|G
+light-speed|আলোর বেগ||
+atmosphere|অ্যাটমোস্ফিয়ার|atm|বায়ুমণ্ডলীয় চাপ
+liter-per-100-km|লিটার প্রতি 100 কিলোমিটার|লি/100 কিমি|লি/100 কিমি
+kilowatt-hour|কিলোওয়াট-ঘণ্টা|kWh|kWh,কিলোওয়াট ঘন্টা
+stone|স্টোন|st|
+metric-horsepower|মেট্রিক হর্সপাওয়ার|PS|
+arcminute|আর্ক-মিনিট||&মিনিট
+arcsecond|আর্ক-সেকেন্ড||&সেকেন্ড
+watt-hour|ওয়াট-ঘণ্টা|Wh|+ওয়াট-ঘন্টা
+ampere-hour|অ্যাম্পিয়ার-ঘণ্টা|Ah|+অ্যাম্পিয়ার-ঘন্টা
+person|জন||মানুষ,ব্যক্তি,লোক,জনের
+user|ব্যবহারকারী||
+piece|পিস||খানা
+item|আইটেম||
+token|টোকেন||
+decibel|ডেসিবেল|dB|
+paisa|ভারতীয় পয়সা||
+US-cent|মার্কিন সেন্ট|¢|সেন্ট
+EUR-cent|ইউরো সেন্ট||সেন্ট
+penny|পেনি||পেন্স
+kopeck|কোপেক||
+turn|পাক||
+beat|স্পন্দন||বিট
+millennium|সহস্রাব্দ||
+angstrom|অ্যাংস্ট্রম|Å|
+league|লিগ||
+cubit|হাত||
+hand|মুষ্টি||
+torr|টর|Torr|
+gradian|গ্রেডিয়ান|gon|
+curie|কুরি|Ci|
+roentgen|রন্টজেন|R|
+erg|আর্গ|erg|
+ton-of-tnt|টন টিএনটি|t TNT|
+ton-of-oil|টন তেল সমতুল্য|toe|
+diopter|ডায়োপ্টার|dpt|
+tola|তোলা||ভরি,ভরিতে
++meter|মিটার,মি,মি.
++kilometer|কিলোমিটার,কিমি,কি.মি.,কি মি,কিমিতে
++centimeter|সেন্টিমিটার,সেমি,সে.মি.,সেন্টি,সেমিতে
++millimeter|মিলিমিটার,মিমি,মি.মি.,মিমিতে
++foot|ফুট,ফিট
++inch|ইঞ্চি,ইঞ্চ
++mile|মাইল
++yard|গজ,গজে
++gram|গ্রাম,গ্রা
++kilogram|কেজি,কেজিতে,কিলো,কিলোয়,কে.জি.,কিলোগ্রাম
++milligram|মিগ্রা,মিলিগ্রাম
++pound|পাউন্ড
++ounce|আউন্স
++tonne|টন,মেট্রিক টন
++liter|লিটার,লি
++milliliter|মিলি,মিলিতে,এমএল,মিলিলিটার
++gallon|গ্যালন
++cup|কাপ
++tablespoon|টেবিল চামচ,টেবিলচামচ
++teaspoon|চা চামচ,চাচামচ
++hour|ঘণ্টা,ঘন্টা,ঘণ্টায়,ঘন্টায়
++minute|মিনিট,মিনিটে
++second|সেকেন্ড,সেকেণ্ড,সেকেন্ডে
++day|দিন
++week|সপ্তাহ,হপ্তা
++month|মাস
++year|বছর,বৎসর
++celsius|সেলসিয়াস,সেলসিয়াসে,সেন্টিগ্রেড,ডিগ্রি সেন্টিগ্রেড,ডিগ্রি সেলসিয়াসে,ডিগ্রি
++fahrenheit|ফারেনহাইট,ফারেনহাইটে,ডিগ্রি
++acre|একর
++hectare|হেক্টর
++watt|+ওয়াটে
++horsepower|এইচপি,হর্স পাওয়ার,হর্সপাওয়ারে,অশ্বশক্তি
++calorie|ক্যালরি
++kilocalorie|কিলোক্যালোরি
++megabyte|এমবি,এমবিতে
++gigabyte|জিবি,জিবিতে
++terabyte|টিবি
++kilobyte|কেবি
++carat|ক্যারট
+>0.5 hour|আধঘণ্টা,আধঘন্টা
+>1.5 hour|দেড়ঘণ্টা,দেড়ঘন্টা
+acre-cent|শতক||শতাংশ জমি,ডেসিমেল জমি
+bengali-katha|কাঠা||কাঠায়
+bengali-bigha|বিঘা||বিঘায়
+>40 kilogram|মণ,মণে
+quintal|কুইন্টাল||
+>kilometer/hour|কিমি/ঘণ্টা,কিমি/ঘন্টা,কিলোমিটার প্রতি ঘন্টা,কিমি প্রতি ঘণ্টা,কিমি প্রতি ঘন্টা
+>foot^2|বর্গফুট,স্কয়ার ফিট,বর্গ ফিট
+>meter^2|বর্গমিটার
+=USD||ডলার,মার্কিন ডলার,আমেরিকান ডলার,ইউএস ডলার
+=EUR||ইউরো,ইউরোয়
+=JPY||ইয়েন,ইয়েনে
+=GBP||পাউন্ড,ব্রিটিশ পাউন্ড,পাউন্ড স্টার্লিং
+=CNY||ইউয়ান,ইউয়ানে
+=INR||রুপি,ভারতীয় রুপি,ভারতীয় টাকা,রুপিতে
+=MYR||রিঙ্গিত,রিংগিত
+=AED||দিরহাম,আমিরাতি দিরহাম
+=SAR||রিয়াল,রিয়ালে,সৌদি রিয়াল
+=PKR||পাকিস্তানি রুপি
+=BDT||টাকা,বাংলাদেশি টাকা,টাকায়
+=BTC||বিটকয়েন
+# The international symbols that people type among the words of the language.
++kilometer|km
++meter|!m
++centimeter|cm
++millimeter|mm
++kilogram|kg
++gram|!g
++milligram|mg
++liter|!l,!L
++milliliter|ml
++foot|ft
++inch|in
++mile|mi
++yard|yd
++pound|lb,lbs
++hour|!h,hr
++minute|min
+*celsius|!c
++celsius|°C,!C
++fahrenheit|°F,!F
++watt|!W
+>kilometer/hour|km/h,kmh,kmph
+>mile/hour|mph
+>/hour|<ঘণ্টায়,<ঘন্টায়
+>/kilogram|<কেজিতে,<কেজি প্রতি
+>/liter|<লিটারে

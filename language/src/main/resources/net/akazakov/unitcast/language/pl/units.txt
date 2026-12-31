@@ -1,0 +1,340 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|jotta|
+^zetta|zetta|
+^exa|eksa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekto|
+^deca|deka|
+^deci|decy|
+^centi|centy|
+^milli|mili|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|jokto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|eksbi|
+meter|one=metr;few=metry;many=metrów;alone=metry;metra||+metrowi,+metrem,+metrze,+metrom,+metrami,+metrach
+mile|one=mila;few=mile;many=mil;alone=mile;mili|one=mila;few=mile;many=mil;mili|milę,milą,milo,milom,milami,milach
+yard|one=jard;few=jardy;many=jardów;alone=jardy;jarda||jardowi,jardu,jardem,jardzie,jardom,jardami,jardach
+foot|one=stopa;many=stóp;stopy||stopę,stopie,stopą,stopo,stopom,stopami,stopach
+inch|one=cal;few=cale;many=cali;alone=cale;cala|one=cal;few=cale;many=cali;cala|calowi,calem,calu,calom,calami,calach
+furlong|one=furlong;few=furlongi;many=furlongów;alone=furlongi;furlonga|fur|fur
+fathom|one=sążeń;few=sążnie;many=sążni;alone=sążnie;sążnia|fm|fm
+nautical-mile|one=mila morska;few=mile morskie;many=mil morskich;alone=mile morskie;mili morskiej|Mm|Mm
+light-year|one=rok świetlny;few=lata świetlne;many=lat świetlnych;alone=lata świetlne;roku świetlnego||
+astronomical-unit|one=jednostka astronomiczna;few=jednostki astronomiczne;many=jednostek astronomicznych;alone=jednostki astronomiczne;jednostki astronomicznej|j.a.|j.a.
+parsec|one=parsek;few=parseki;many=parseków;alone=parseki;parseka||+parsekowi,+parsekiem,+parseku,+parsekom,+parsekami,+parsekach
+chain|chain|chain|
+rod|rod|rod|
+gram|one=gram;few=gramy;many=gramów;alone=gramy;grama||+gramowi,+gramem,+gramie,+gramom,+gramami,+gramach
+ounce|one=uncja;few=uncje;alone=uncje;uncji||uncję,uncją,uncjo,uncjom,uncjami,uncjach
+pound|one=funt;few=funty;many=funtów;alone=funty;funta|one=funt;few=funty;many=funtów;funta|funtowi,funtem,funcie,funtom,funtami,funtach
+stone|one=kamień;few=kamienie;many=kamieni;alone=kamień;kamienia|st|st
+tonne|one=tona;many=ton;tony||tonę
+short-ton|one=krótka tona;few=krótkie tony;many=krótkich ton;alone=krótkie tony;krótkiej tony|one=krótka tona;few=krótkie tony;many=krótkich ton;krótkiej tony|
+troy-ounce|one=uncja trojańska;few=uncje trojańskie;many=uncji trojańskich;alone=uncja trojańska;uncji trojańskiej|oz t|oz t
+carat|one=karat;few=karaty;many=karatów;alone=karaty;karata|kt|kt
+grain|one=gran;few=grany;many=granów;alone=grany;grana|gr|granowi,granem,granie,granom,granami,granach,gr
+slug|slug|slug|
+solar-mass|one=masa Słońca;many=mas Słońca;masy Słońca||masę Słońca,masie Słońca,masą Słońca,maso Słońca,masom Słońca,masami Słońca,masach Słońca
+liter|one=litr;few=litry;many=litrów;alone=litry;litra|l|+litrowi,+litrem,+litrze,+litrom,+litrami,+litrach,l
+cup|one=ćwierćkwarta amerykańska;few=ćwierćkwarty amerykańskie;many=ćwierćkwart amerykańskich;alone=ćwierćkwarty amerykańske;ćwierćkwarty amerykańskiej|one=ćwierćkwarta am.;many=ćwierćkwart am.;ćwierćkwarty am.|ćwierćkwartę amerykańską,ćwierćkwarcie amerykańskiej,ćwierćkwartą amerykańską,ćwierćkwarto amerykańska,ćwierćkwartom amerykańskim,ćwierćkwartami amerykańskimi,ćwierćkwartach amerykańskich,ćwierćkwarta am.,ćwierćkwarty am.,ćwierćkwart am.
+gallon|one=galon amerykański;few=galony amerykańskie;many=galonów amerykańskich;alone=galony amerykańskie;galona amerykańskiego|gal am.|galonowi amerykańskiemu,galonem amerykańskim,galonie amerykańskim,galonie amerykański,galonom amerykańskim,galonami amerykańskimi,galonach amerykańskich,gal am.
+imperial-gallon|one=galon angielski;few=galony angielskie;many=galonów angielskich;alone=galony angielskie;galona angielskiego|gal ang.|galonowi angielskiemu,galonu angielskiego,galonem angielskim,galonie angielskim,galonie angielski,galonom angielskim,galonami angielskimi,galonach angielskich,gal ang.
+fluid-ounce|one=uncja płynu amerykańska;few=uncje płynu amerykańskie;many=uncji płynu amerykańskich;alone=uncje płynu amerykańskie;uncji płynu amerykańskiej|fl oz am.|uncję płynu amerykańską,uncją płynu amerykańską,uncjo płynu amerykańska,uncjom płynu amerykańskim,uncjami płynu amerykańskimi,uncjach płynu amerykańskich,fl oz am.
+pint|one=półkwarta amerykańska;few=półkwarty amerykańskie;many=półkwart amerykańskich;alone=półkwarty amerykańskie;półkwarty amerykańskiej|one=półkwarta am.;many=półkwart am.;półkwarty am.|półkwartę amerykańską,półkwarcie amerykańskiej,półkwartą amerykańską,półkwarto amerykańska,półkwartom amerykańskim,półkwartami amerykańskimi,półkwartach amerykańskich,półkwarta am.,półkwarty am.,półkwart am.
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|one=kwarta amerykańska;few=kwarty amerykańskie;many=kwart amerykańskich;alone=kwarty amerykańskie;kwarty amerykańskiej|one=kwarta am.;many=kwart am.;kwarty am.|kwartę amerykańską,kwarcie amerykańskiej,kwartą amerykańską,kwarto amerykańska,kwartom amerykańskim,kwartami amerykańskimi,kwartach amerykańskich,kwarta am.,kwarty am.,kwart am.
+tablespoon|one=łyżka stołowa;few=łyżki stołowe;many=łyżek stołowych;alone=łyżki stołowe;łyżki stołowej|ł. stoł.|łyżkę stołową,łyżce stołowej,łyżką stołową,łyżko stołowa,łyżkom stołowym,łyżkami stołowymi,łyżkach stołowych,ł. stoł.
+teaspoon|one=łyżeczka;many=łyżeczek;łyżeczki|one=łyżeczka;many=łyżeczek;łyżeczki|łyżeczkę,łyżeczce,łyżeczką,łyżeczko,łyżeczkom,lyżeczek,łyżeczkami,łyżeczkach
+bushel|one=buszel;few=buszle;many=buszli;alone=buszle;buszla||
+oil-barrel|one=baryłka;many=baryłek;baryłki||
+acre-foot|one=akrostopa;many=akrostóp;akrostopy|one=akrostopa;many=akrostóp;akrostopy|
+acre|one=akr;few=akry;many=akrów;alone=akry;akra|one=akr;few=akry;many=akrów;akra|akrowi,akrem,akrze,akrom,akrami,akrach
+hectare|one=hektar;few=hektary;many=hektarów;alone=hektary;hektara||hektarowi,hektarem,hektarze,hektarom,hektarami,hektarach
+dunam|one=dunam;few=dunamy;many=dunamów;alone=dunamy;dunama|one=dunam;few=dunamy;many=dunamów;dunama|
+second|one=sekunda;many=sekund;sekundy|sek.|+sekundę,+sekundzie,+sekundą,+sekundo,+sekundom,+sekundami,+sekundach,sek.
+minute|one=minuta;many=minut;minuty||minutę,minucie,minutą,minuto,minutom,minutami,minutach
+hour|one=godzina;many=godzin;godziny|godz.|godzinę,godzinie,godziną,godzino,godzinom,godzinami,godzinach,godz.
+day|one=dzień;few=dni;many=dni;alone=dzień;dnia|one=dzień;few=dni;many=dni;dnia|dniowi,dniem,dniu,dniom,dniami,dniach
+week|one=tydzień;few=tygodnie;many=tygodni;alone=tygodnie;tygodnia|one=tydz.;tyg.|tygodniowi,tygodniem,tygodniu,tygodniom,tygodniami,tygodniach,tydz.,tyg.
+fortnight|alone=fortnight;fw|fw|
+month|one=miesiąc;few=miesiące;many=miesięcy;alone=miesiące;miesiąca|mies.|miesiącowi,miesiącem,miesiącu,miesiącom,miesiącami,miesiącach,mies.
+year|one=rok;few=lata;many=lat;alone=lata;roku|one=rok;few=lata;many=lat;roku|rokowi,rokiem,latom,latami,latach
+decade|one=dekada;many=dekad;dekady|dek|dekadę,dek
+century|one=wiek;few=wieki;many=wieków;alone=wieki;wieku|w.|w.
+celsius|one=stopień Celsjusza;few=stopnie Celsjusza;many=stopni Celsjusza;alone=stopnie Celsjusza;stopnia Celsjusza|st. C|stopniowi Celsjusza,stopniem Celsjusza,stopniu Celsjusza,stopniom Celsjusza,stopniami Celsjusza,stopniach Celsjusza,st. C
+fahrenheit|one=stopień Fahrenheita;few=stopnie Fahrenheita;many=stopni Fahrenheita;alone=stopnie Fahrenheita;stopnia Fahrenheita||stopniowi Fahrenheita,stopniem Fahrenheita,stopniu Fahrenheita,stopniom Fahrenheita,stopniami Fahrenheita,stopniach Fahrenheita
+kelvin|one=kelwin;few=kelwiny;many=kelwinów;alone=kelwiny;kelwina||+kelwinowi,+kelwinem,+kelwinie,+kelwinom,+kelwinami,+kelwinach
+rankine|°R||
+knot|one=węzeł;few=węzły;many=węzłów;alone=węzeł;węzła|w.|w.
+light-speed|one=światło;many=świateł;alone=światło;światła|św.|św.
+standard-gravity|few=przyspieszenia ziemskie;many=przyspieszeń ziemskich;alone=przyspieszenie ziemskie;przyspieszenia ziemskiego|G|przyspieszeniu ziemskiemu,przyspieszeniem ziemskim,przyspieszeniu ziemskim,przyspieszeniom ziemskim,przyspieszeniami ziemskimi,przyspieszeniach ziemskich,G
+newton|one=niuton;few=niutony;many=niutonów;alone=niutony;niutona||
+pound-force|one=funt-siła;few=funty-siły;many=funtów-siły;alone=funt-siła;funta-siły||
+kilogram-force|one=kilogram-siła;few=kilogramy-siła;many=kilogramów-siła;alone=kilogramy-siła;kilograma-siła||
+poundal|pdl||
+dyne|dyn||
+newton-meter|one=niutonometr;few=niutonometry;many=niutonometrów;alone=niutonometry;niutonometra|N⋅m|N⋅m
+pound-foot|one=stopofunt;few=stopofunty;many=stopofuntów;alone=stopofunty;stopofunta|lbf⋅ft|lbf⋅ft
+joule|one=dżul;few=dżule;many=dżuli;alone=dżule;dżula||
+calorie|one=kaloria;few=kalorie;alone=kalorie;kalorii||kalorię
+kilocalorie|one=kilokaloria;few=kilokalorie;alone=kilokalorie;kilokalorii||kilokalorię,kilokalorią,kilokalorio,kilokaloriom,kilokaloriami,kilokaloriach
+electronvolt|one=elektronowolt;few=elektronowolty;many=elektronowoltów;alone=elektronowolty;elektronowolta||
+btu|one=brytyjska jednostka ciepła;few=brytyjskie jednostki ciepła;many=brytyjskich jednostek ciepła;alone=brytyjska jednostka ciepła;brytyjskiej jednostki ciepła|Btu|Btu
+therm|one=therm amerykański;few=thermy amerykańskie;many=thermów amerykańskich;alone=thermy amerykańskie;therma amerykańskiego|one=therm amer.;few=thermy amer.;many=thermów amer.;therma amer.|therm amer.,thermy amer.,thermów amer.,therma amer.
+watt|one=wat;few=waty;many=watów;alone=W;wata||
+horsepower|one=koń mechaniczny;few=konie mechaniczne;many=koni mechanicznych;alone=konie mechaniczne;konia mechanicznego|KM|KM
+pascal|one=paskal;few=paskale;many=paskali;alone=paskale;paskala||
+bar|one=bar;few=bary;many=barów;alone=bary;bara||
+atmosphere|one=atmosfera;many=atmosfer;atmosfery||atmosferę
+millimeter-mercury|one=milimetr słupa rtęci;few=milimetry słupa rtęci;many=milimetrów słupa rtęci;alone=milimetry słupa rtęci;milimetra słupa rtęci||
+inch-mercury|one=cal słupa rtęci;few=cale słupa rtęci;many=cali słupa rtęci;alone=cale słupa rtęci;cala słupa rtęci||
+byte|one=bajt;few=bajty;many=bajtów;alone=bajty;bajta||
+bit|one=bit;few=bity;many=bitów;alone=bity;bita|b|bitu,b
+hertz|one=herc;few=herce;many=herców;alone=herce;herca||
+revolution|one=obrót;few=obroty;many=obrotów;alone=obrót;obrotu|obr.|obr.
+radian|one=radian;few=radiany;many=radianów;alone=radiany;radiana||
+degree|one=stopień;few=stopnie;many=stopni;alone=stopnie;stopnia||
+arcminute|one=minuta kątowa;few=minuty kątowe;many=minut kątowych;alone=minuty kątowe;minuty kątowej|′|minutę kątową,minut kątkowych,′,minuty
+arcsecond|one=sekunda kątowa;few=sekundy kątowe;many=sekund kątowych;alone=sekundy kątowe;sekundy kątowej|″|+sekundę kątową,+sekund kątkowych,″,+sekundy
+ampere|one=amper;few=ampery;many=amperów;alone=ampery;ampera||
+volt|one=wolt;few=wolty;many=woltów;alone=wolty;wolta||
+ohm|one=om;few=omy;many=omów;alone=omy;oma||
+farad|one=farad;few=farady;many=faradów;alone=farady;farada||
+coulomb|one=kulomb;few=kulomby;many=kulombów;alone=kulomby;kulomba||
+sievert|one=siwert;few=siwerty;many=siwertów;alone=siwerty;siwerta||
+gray|one=grej;few=greje;many=grejów;alone=greje;greja||
+becquerel|one=bekerel;few=bekerele;many=bekereli;alone=bekerele;bekerela||
+lumen|one=lumen;few=lumeny;many=lumenów;alone=lumen;lumena||
+candela|one=kandela;few=kandele;alone=kandela;kandeli||+kandelę
+lux|one=luks;few=luksy;many=luksów;alone=luksy;luksu||
+liter-per-100-km|one=litr na 100 kilometrów;few=litry na 100 kilometrów;many=litrów na 100 kilometrów;alone=litry na 100 kilometrów;litra na 100 kilometrów|l/100 km|litrowi na 100 kilometrów,litrem na 100 kilometrów,litrze na 100 kilometrów,litrom na 100 kilometrów,litrami na 100 kilometrów,litrach na 100 kilometrów,l/100 km
+kilowatt-hour-per-100-km|one=kilowatogodzina na 100 km;many=kilowatogodzin na 100 km;kilowatogodziny na 100 km|kWh/100km|kilowatogodzinę na 100 km,kWh/100km
+item|one=sztuka;many=sztuk;sztuki|szt.|sztukę,szt.
+kilowatt-hour|one=kilowatogodzina;many=kilowatogodzin;kilowatogodziny|kWh|kilowatogodzinę,kWh
+kilowatt|one=kilowat;few=kilowaty;many=kilowatów;alone=kilowaty;kilowata|kW|kW
+megawatt|one=megawat;few=megawaty;many=megawatów;alone=megawaty;megawata|MW|MW
+gigawatt|one=gigawat;few=gigawaty;many=gigawatów;alone=gigawaty;gigawata|GW|GW
+milliwatt|one=miliwat;few=miliwaty;many=miliwatów;alone=miliwaty;miliwata|mW|mW
+>kilometer^2|kilometr kwadratowy,kilometry kwadratowe,kilometrów kwadratowych,kilometra kwadratowego,kilometrowi kwadratowemu,kilometrem kwadratowym,kilometrze kwadratowym,kilometrze kwadratowy,kilometrom kwadratowym,kilometrami kwadratowymi,kilometrach kwadratowych,km²
+>meter^2|metr kwadratowy,metry kwadratowe,metrów kwadratowych,metra kwadratowego,m²
+>centimeter^2|centymetr kwadratowy,centymetry kwadratowe,centymetrów kwadratowych,centymetra kwadratowego,centymetrowi kwadratowemu,centymetrem kwadratowym,centymetrze kwadratowym,centymetrze kwadratowy,centymetrom kwadratowym,centymetrami kwadratowymi,centymetrach kwadratowych,cm²
+>mile^2|mila kwadratowa,mile kwadratowe,mil kwadratowych,mili kwadratowej,milę kwadratową,milą kwadratową,milo kwadratowa,milom kwadratowym,milami kwadratowymi,milach kwadratowych,mila kw.,mile kw.,mil kw.,mili kw.
+>yard^2|jard kwadratowy,jardy kwadratowe,jardów kwadratowych,jarda kwadratowego,jard kw.,jardy kw.,jardów kw.,jarda kw.
+>foot^2|stopa kwadratowa,stopy kwadratowe,stóp kwadratowych,stopy kwadratowej,stopę kwadratową,stopie kwadratowej,stopą kwadratową,stopo kwadratowa,stopom kwadratowym,stopami kwadratowymi,stopach kwadratowych,stopa kw.,stopy kw.,stóp kw.
+>inch^2|cal kwadratowy,cale kwadratowe,cali kwadratowych,cala kwadratowego,cal kw.,cale kw.,cali kw.,cala kw.
+>kilometer^3|kilometr sześcienny,kilometry sześcienne,kilometrów sześciennych,kilometra sześciennego,km³
+>meter^3|metr sześcienny,metry sześcienne,metrów sześciennych,metra sześciennego,m³
+>centimeter^3|centymetr sześcienny,centymetry sześcienne,centymetrów sześciennych,centymetra sześciennego,centymetrowi sześciennemu,centymetrem sześciennym,centymetrze sześciennym,centymetrze sześcienny,centymetrom sześciennym,centymetrami sześciennymi,centymetrach sześciennych,cm³
+>mile^3|mila sześcienna,mile sześcienne,mil sześciennych,mili sześciennej,milę sześcienną,milą sześcienną,milo sześcienna,milom sześciennym,milami sześciennymi,milach sześciennych,mila sześc.,mile sześc.,mil sześc.,mili sześc.
+>yard^3|jard sześcienny,jardy sześcienne,jardów sześciennych,jarda sześciennego,jard sześc.,jardy sześc.,jardów sześc.,jarda sześc.
+>foot^3|stopa sześcienna,stopy sześcienne,stóp sześciennych,stopy sześciennej,stopę sześcienną,stopie sześciennej,stopą sześcienną,stopo sześcienna,stopom sześciennym,stopami sześciennymi,stopach sześciennych,stopa sześc.,stopy sześc.,stóp sześc.
+>inch^3|cal sześcienny,cale sześcienne,cali sześciennych,cala sześciennego,cal sześc.,cale sześc.,cali sześc.,cala sześc.
+>kilometer/hour|kilometr na godzinę,kilometry na godzinę,kilometrów na godzinę,kilometra na godzinę,kilometrowi na godzinę,kilometrem na godzinę,kilometrze na godzinę,kilometrom na godzinę,kilometrami na godzinę,kilometrach na godzinę,km/godz.
+>meter/second|metr na sekundę,metry na sekundę,metrów na sekundę,metra na sekundę,metrowi na sekundę,metrem na sekundę,metrze na sekundę,metrom na sekundę,metrami na sekundę,metrach na sekundę,=m/s
+>mile/hour|mila na godzinę,mile na godzinę,mil na godzinę,mili na godzinę,milę na godzinę,milą na godzinę,milo na godzinę,milom na godzinę,milami na godzinę,milach na godzinę,mila/h,mile/h,mil/h,=mili/h
+>meter/second^2|metr na sekundę do kwadratu,metry na sekundę do kwadratu,metrów na sekundę do kwadratu,metra na sekundę do kwadratu,metrowi na sekundę do kwadratu,metrem na sekundę do kwadratu,metrze na sekundę do kwadratu,metrom na sekundę do kwadratu,metrami na sekundę do kwadratu,metrach na sekundę do kwadratu,=m/s²
+>mile/gallon|mila na galon,mile na galon,mil na galon,mili na galon,milę na galon,milą na galon,milo na galon,milom na galon,milami na galon,milach na galon,=mpg
+>mile/imperial-gallon|mila na galon angielski,mile na galon angielski,mil na galon angielski,mili na galon angielski,milę na galon angielski,milą na galon angielski,milo na galon angielski,milom na galon angielski,milami na galon angielski,milach na galon angielski,=mi/gal ang.,mile/gal ang.
+>liter/kilometer|litr na kilometr,litry na kilometr,litrów na kilometr,litra na kilometr,l/km
+>pound-force/inch^2|funt na cal kwadratowy,funty na cal kwadratowy,funtów na cal kwadratowy,funta na cal kwadratowy,=psi
+=USD||dolar amerykański,dolary amerykańskie,dolarów amerykańskich,dolara amerykańskiego,dolar,dolary,dolarów,dolara
+=EUR||euro
+=JPY||jen japoński,jeny japońskie,jenów japońskich,jena japońskiego,jen,jeny,jenów,jena
+=GBP||funt szterling,funty szterlingi,funtów szterlingów,funta szterlinga,funt,funty,funtów,funta
+=CNY||juan chiński,juany chińskie,juanów chińskich,juana chińskiego,juan,juany,juanów,juana
+=CHF||frank szwajcarski,franki szwajcarskie,franków szwajcarskich,franka szwajcarskiego,frank,franki,franków,franka
+=AUD||dolar australijski,dolary australijskie,dolarów australijskich,dolara australijskiego,dolar,dolary,dolarów,dolara
+=CAD||dolar kanadyjski,dolary kanadyjskie,dolarów kanadyjskich,dolara kanadyjskiego,dolar,dolary,dolarów,dolara
+=HKD||dolar hongkoński,dolary hongkońskie,dolarów hongkońskich,dolara hongkońskiego,dolar,dolary,dolarów,dolara
+=SGD||dolar singapurski,dolary singapurskie,dolarów singapurskich,dolara singapurskiego,dolar,dolary,dolarów,dolara
+=INR||rupia indyjska,rupie indyjskie,rupii indyjskich,rupii indyjskiej,rupia,rupie,rupii
+=KRW||won południowokoreański,wony południowokoreańskie,wonów południowokoreańskich,wona południowokoreańskiego,won,wony,wonów,wona
+=SEK||korona szwedzka,korony szwedzkie,koron szwedzkich,korony szwedzkiej,korona,korony,koron
+=NZD||dolar nowozelandzki,dolary nowozelandzkie,dolarów nowozelandzkich,dolara nowozelandzkiego,dolar,dolary,dolarów,dolara
+=MXN||peso meksykańskie,pesos meksykańskie,pesos meksykańskich,peso meksykańskiego,peso,pesos
+=NOK||korona norweska,korony norweskie,koron norweskich,korony norweskiej,korona,korony,koron
+=TWD||nowy dolar tajwański,nowe dolary tajwańskie,nowych dolarów tajwańskich,nowego dolara tajwańskiego,nowy,nowe,nowych,nowego
+=BRL||real brazylijski,reale brazylijskie,reali brazylijskich,reala brazylijskiego,real,reale,reali,reala
+=ZAR||rand południowoafrykański,randy południowoafrykańskie,randów południowoafrykańskich,randa południowoafrykańskiego,rand,randy,randów,randa
+=PLN||złoty polski,złote polskie,złotych polskich,złotego polskiego,złoty,złote,złotych,złotego
+=DKK||korona duńska,korony duńskie,koron duńskich,korony duńskiej,korona,korony,koron
+=IDR||rupia indonezyjska,rupie indonezyjskie,rupii indonezyjskich,rupii indonezyjskiej,rupia,rupie,rupii
+=TRY||lira turecka,liry tureckie,lir tureckich,liry tureckiej,lira,liry,lir
+=THB||baht tajski,bahty tajskie,bahtów tajskich,bahta tajskiego,baht,bahty,bahtów,bahta
+=ILS||nowy szekel izraelski,nowe szekle izraelskie,nowych szekli izraelskich,nowego szekla izraelskiego,nowy,nowe,nowych,nowego
+=HUF||forint węgierski,forinty węgierskie,forintów węgierskich,forinta węgierskiego,forint,forinty,forintów,forinta
+=CZK||korona czeska,korony czeskie,koron czeskich,korony czeskiej,korona,korony,koron
+=CLP||peso chilijskie,pesos chilijskie,pesos chilijskich,peso chilijskiego,peso,pesos
+=PHP||peso filipińskie,pesos filipińskie,pesos filipińskich,peso filipińskiego,peso,pesos
+=COP||peso kolumbijskie,pesos kolumbijskie,pesos kolumbijskich,peso kolumbijskiego,peso,pesos
+=MYR||ringgit malezyjski,ringgity malezyjskie,ringgitów malezyjskich,ringgita malezyjskiego,ringgit,ringgity,ringgitów,ringgita
+=AED||dirham ZEA,dirhamy ZEA,dirhamów ZEA,dirhama ZEA,dirham,dirhamy,dirhamów,dirhama
+=SAR||rial saudyjski,riale saudyjskie,riali saudyjskich,riala saudyjskiego,rial,riale,riali,riala
+=RON||lej rumuński,leje rumuńskie,lejów rumuńskich,leja rumuńskiego,lej,leje,lejów,leja
+=PEN||sol peruwiański,sole peruwiańskie,soli peruwiańskich,sola peruwiańskiego,sol,sole,soli,sola
+=BGN||lew bułgarski,lewy bułgarskie,lewów bułgarskich,lewa bułgarskiego,lew,lewy,lewów,lewa
+=RUB||rubel rosyjski,ruble rosyjskie,rubli rosyjskich,rubla rosyjskiego,rubel,ruble,rubli,rubla
+=ARS||peso argentyńskie,pesos argentyńskie,pesos argentyńskich,peso argentyńskiego,peso,pesos
+=BHD||dinar bahrański,dinary bahrańskie,dinarów bahrańskich,dinara bahrańskiego,dinar,dinary,dinarów,dinara
+=PKR||rupia pakistańska,rupie pakistańskie,rupii pakistańskich,rupii pakistańskiej,rupia,rupie,rupii
+=NGN||naira nigeryjska,nairy nigeryjskie,nair nigeryjskich,nairy nigeryjskiej,naira,nairy,nair
+=BDT||taka bengalska,taka bengalskie,taka bengalskich,taka bengalskiej,taka
+=XOF||frank CFA,franki CFA,franków CFA,franka CFA,frank,franki,franków,franka
+=ETB||birr etiopski,birry etiopskie,birrów etiopskich,birra etiopskiego,birr,birry,birrów,birra
+=CDF||frank kongijski,franki kongijskie,franków kongijskich,franka kongijskiego,frank,franki,franków,franka
+=EGP||funt egipski,funty egipskie,funtów egipskich,funta egipskiego,funt,funty,funtów,funta
+=VND||dong wietnamski,dongi wietnamskie,dongów wietnamskich,donga wietnamskiego,dong,dongi,dongów,donga
+=IRR||rial irański,riale irańskie,riali irańskich,riala irańskiego,rial,riale,riali,riala
+=TZS||szyling tanzański,szylingi tanzańskie,szylingów tanzańskich,szylinga tanzańskiego,szyling,szylingi,szylingów,szylinga
+=XAF||frank CFA BEAC,franki CFA BEAC,franków CFA BEAC,franka CFA BEAC,frank,franki,franków,franka
+=KES||szyling kenijski,szylingi kenijskie,szylingów kenijskich,szylinga kenijskiego,szyling,szylingi,szylingów,szylinga
+=MMK||kiat birmański,kiaty birmańskie,kiatów birmańskich,kiata birmańskiego,kiat,kiaty,kiatów,kiata
+=SDG||funt sudański,funty sudańskie,funtów sudańskich,funta sudańskiego,funt,funty,funtów,funta
+=UGX||szyling ugandyjski,szylingi ugandyjskie,szylingów ugandyjskich,szylinga ugandyjskiego,szyling,szylingi,szylingów,szylinga
+=DZD||dinar algierski,dinary algierskie,dinarów algierskich,dinara algierskiego,dinar,dinary,dinarów,dinara
+=IQD||dinar iracki,dinary irackie,dinarów irackich,dinara irackiego,dinar,dinary,dinarów,dinara
+=AFN||afgani afgańskie,afgani afgańskich,afgani afgańskiego,afgani
+=MAD||dirham marokański,dirhamy marokańskie,dirhamów marokańskich,dirhama marokańskiego,dirham,dirhamy,dirhamów,dirhama
+=AOA||kwanza angolska,kwanzy angolskie,kwanz angolskich,kwanzy angolskiej,kwanza,kwanzy,kwanz
+=UZS||som uzbecki,somy uzbeckie,somów uzbeckich,soma uzbeckiego,som,somy,somów,soma
+=UAH||hrywna ukraińska,hrywny ukraińskie,hrywien ukraińskich,hrywny ukraińskiej,hrywna,hrywny,hrywien
+=GHS||cedi ghańskie,cedi ghańskich,cedi ghańskiego,cedi
+=MZN||metical mozambicki,meticale mozambickie,meticali mozambickich,meticala mozambickiego,metical,meticale,meticali,meticala
+=YER||rial jemeński,riale jemeńskie,riali jemeńskich,riala jemeńskiego,rial,riale,riali,riala
+=VES||boliwar wenezuelski,boliwary wenezuelskie,boliwarów wenezuelskich,boliwara wenezuelskiego,boliwar,boliwary,boliwarów,boliwara
+=NPR||rupia nepalska,rupie nepalskie,rupii nepalskich,rupii nepalskiej,rupia,rupie,rupii
+=MGA||ariary malgaski,ariary malgaskie,ariary malgaskich,ariary malgaskiego,ariary
+=KPW||won północnokoreański,wony północnokoreańskie,wonów północnokoreańskich,wona północnokoreańskiego,won,wony,wonów,wona
+=SYP||funt syryjski,funty syryjskie,funtów syryjskich,funta syryjskiego,funt,funty,funtów,funta
+=LKR||rupia lankijska,rupie lankijskie,rupii lankijskich,rupii lankijskiej,rupia,rupie,rupii
+=MWK||kwacha malawijska,kwachy malawijskie,kwach malawijskich,kwachy malawijskiej,kwacha,kwachy,kwach
+=ZMW||kwacha zambijska,kwachy zambijskie,kwach zambijskich,kwachy zambijskiej,kwacha,kwachy,kwach
+=KZT||tenge kazachskie,tenge kazachskich,tenge kazachskiego,tenge
+=GTQ||quetzal gwatemalski,quetzale gwatemalskie,quetzali gwatemalskich,quetzala gwatemalskiego,quetzal,quetzale,quetzali,quetzala
+=ZWG||złoto Zimbabwe,złota Zimbabwe,złot Zimbabwe
+=KHR||riel kambodżański,riele kambodżańskie,rieli kambodżańskich,riela kambodżańskiego,riel,riele,rieli,riela
+=JOD||dinar jordański,dinary jordańskie,dinarów jordańskich,dinara jordańskiego,dinar,dinary,dinarów,dinara
+=GNF||frank gwinejski,franki gwinejskie,franków gwinejskich,franka gwinejskiego,frank,franki,franków,franka
+=RWF||frank ruandyjski,franki ruandyjskie,franków ruandyjskich,franka ruandyjskiego,frank,franki,franków,franka
+=BIF||frank burundyjski,franki burundyjskie,franków burundyjskich,franka burundyjskiego,frank,franki,franków,franka
+=SOS||szyling somalijski,szylingi somalijskie,szylingów somalijskich,szylinga somalijskiego,szyling,szylingi,szylingów,szylinga
+=SSP||funt południowosudański,funty południowosudańskie,funtów południowosudańskich,funta południowosudańskiego,funt,funty,funtów,funta
+=BOB||boliviano boliwijskie,boliviano boliwijskich,boliviano boliwijskiego,boliviano
+=TND||dinar tunezyjski,dinary tunezyjskie,dinarów tunezyjskich,dinara tunezyjskiego,dinar,dinary,dinarów,dinara
+=HTG||gourde haitański,gourde haitańskie,gourde haitańskich,gourde haitańskiego,gourde
+=CUP||peso kubańskie,pesos kubańskie,pesos kubańskich,peso kubańskiego,peso,pesos
+=DOP||peso dominikańskie,pesos dominikańskie,pesos dominikańskich,peso dominikańskiego,peso,pesos
+=AZN||manat azerski,manaty azerskie,manatów azerskich,manata azerskiego,manat,manaty,manatów,manata
+=TJS||somoni tadżyckie,somoni tadżyckich,somoni tadżyckiego,somoni
+=PGK||kina papuańska,kina papuaska,kina papuaskie,kina papuaskich,kina papuaskiej,kina
+=HNL||lempira honduraska,lempiry honduraskie,lempir honduraskich,lempiry honduraskiej,lempira,lempiry,lempir
+=BYN||rubel białoruski,ruble białoruskie,rubli białoruskich,rubla białoruskiego,rubel,ruble,rubli,rubla
+=SLE||leone sierraleoński,leone sierraleońskie,leone sierraleońskich,leone sierraleońskiego,leone
+=LAK||kip laotański,kipy laotańskie,kipów laotańskich,kipa laotańskiego,kip,kipy,kipów,kipa
+=PYG||guarani paragwajskie,guarani paragwajskich,guarani paragwajskiego,guarani
+=LYD||dinar libijski,dinary libijskie,dinarów libijskich,dinara libijskiego,dinar,dinary,dinarów,dinara
+=NIO||cordoba nikaraguańska,cordoby nikaraguańskie,cordob nikaraguańskich,cordoby nikaraguańskiej,cordoba,cordoby,cordob
+=RSD||dinar serbski,dinary serbskie,dinarów serbskich,dinara serbskiego,dinar,dinary,dinarów,dinara
+=ERN||nakfa erytrejska,nakfy erytrejskie,nakf erytrejskich,nakfy erytrejskiej,nakfa,nakfy,nakf
+=KGS||som kirgiski,somy kirgiskie,somów kirgiskich,soma kirgiskiego,som,somy,somów,soma
+=TMT||manat turkmeński,manaty turkmeńskie,manatów turkmeńskich,manata turkmeńskiego,manat,manaty,manatów,manata
+=LRD||dolar liberyjski,dolary liberyjskie,dolarów liberyjskich,dolara liberyjskiego,dolar,dolary,dolarów,dolara
+=LBP||funt libański,funty libańskie,funtów libańskich,funta libańskiego,funt,funty,funtów,funta
+=CRC||colon kostarykański,colony kostarykańskie,colonów kostarykańskich,colona kostarykańskiego,colon,colony,colonów,colona
+=GEL||lari gruzińskie,lari gruzińskich,lari gruzińskiego,lari
+=PAB||balboa panamski,balboa panamskie,balboa panamskich,balboa panamskiego,balboa
+=MRU||ugija mauretańska,ugija mauretańskie,ugija mauretańskich,ugija mauretańskiej,ugija
+=OMR||rial omański,riale omańskie,riali omańskich,riala omańskiego,rial,riale,riali,riala
+=BAM||marka zamienna Bośni i Hercegowiny,marki zamienne Bośni i Hercegowiny,marek zamiennych Bośni i Hercegowiny,marki zamiennej Bośni i Hercegowiny,marka,marki,marek
+=MDL||lej mołdawski,leje mołdawskie,lejów mołdawskich,leja mołdawskiego,lej,leje,lejów,leja
+=UYU||peso urugwajskie,pesos urugwajskie,pesos urugwajskich,peso urugwajskiego,peso,pesos
+=MNT||tugrik mongolski,tugriki mongolskie,tugrików mongolskich,tugrika mongolskiego,tugrik,tugriki,tugrików,tugrika
+=KWD||dinar kuwejcki,dinary kuwejckie,dinarów kuwejckich,dinara kuwejckiego,dinar,dinary,dinarów,dinara
+=ALL||lek albański,leki albańskie,leków albańskich,leka albańskiego,lek,leki,leków,leka
+=AMD||dram armeński,dramy armeńskie,dramów armeńskich,drama armeńskiego,dram,dramy,dramów,drama
+=JMD||dolar jamajski,dolary jamajskie,dolarów jamajskich,dolara jamajskiego,dolar,dolary,dolarów,dolara
+=NAD||dolar namibijski,dolary namibijskie,dolarów namibijskich,dolara namibijskiego,dolar,dolary,dolarów,dolara
+=QAR||rial katarski,riale katarskie,riali katarskich,riala katarskiego,rial,riale,riali,riala
+=GMD||dalasi gambijskie,dalasi gambijskich,dalasi gambijskiego,dalasi
+=BWP||pula botswańska,pule botswańskie,pul botswańskich,puli botswańskiej,pula,pule,pul,puli
+=LSL||loti sotyjskie,loti sotyjskich,loti sotyjskiego,loti
+=MKD||denar macedoński,denary macedońskie,denarów macedońskich,denara macedońskiego,denar,denary,denarów,denara
+=TTD||dolar trynidadzki,dolary trynidadzkie,dolarów trynidadzkich,dolara trynidadzkiego,dolar,dolary,dolarów,dolara
+=MUR||rupia maurytyjska,rupie maurytyjskie,rupii maurytyjskich,rupii maurytyjskiej,rupia,rupie,rupii
+=SZL||lilangeni Suazi,emalangeni Suazi,lilangeni,emalangeni
+=DJF||frank dżibutyjski,franki dżibutyjskie,franków dżibutyjskich,franka dżibutyjskiego,frank,franki,franków,franka
+=FJD||dolar fidżyjski,dolary fidżyjskie,dolarów fidżyjskich,dolara fidżyjskiego,dolar,dolary,dolarów,dolara
+=KMF||frank komoryjski,franki komoryjskie,franków komoryjskich,franka komoryjskiego,frank,franki,franków,franka
+=BTN||ngultrum bhutański,ngultrum bhutańskie,ngultrum bhutańskich,ngultrum bhutańskiego,ngultrum
+=GYD||dolar gujański,dolary gujańskie,dolarów gujańskich,dolara gujańskiego,dolar,dolary,dolarów,dolara
+=SBD||dolar Wysp Salomona,dolary Wysp Salomona,dolarów Wysp Salomona,dolara Wysp Salomona,dolar,dolary,dolarów,dolara
+=SRD||dolar surinamski,dolary surinamskie,dolarów surinamskich,dolara surinamskiego,dolar,dolary,dolarów,dolara
+=MOP||pataca Makau,pataca
+=XCD||dolar wschodniokaraibski,dolary wschodniokaraibskie,dolarów wschodniokaraibskich,dolara wschodniokaraibskiego,dolar,dolary,dolarów,dolara
+=XPF||frank CFP,franki CFP,franków CFP,franka CFP,frank,franki,franków,franka
+=CVE||escudo zielonoprzylądkowe,escudo zielonoprzylądkowych,escudo zielonoprzylądkowego,escudo
+=BND||dolar brunejski,dolary brunejskie,dolarów brunejskich,dolara brunejskiego,dolar,dolary,dolarów,dolara
+=BZD||dolar belizeński,dolary belizeńskie,dolarów belizeńskich,dolara belizeńskiego,dolar,dolary,dolarów,dolara
+=BSD||dolar bahamski,dolary bahamskie,dolarów bahamskich,dolara bahamskiego,dolar,dolary,dolarów,dolara
+=MVR||rupia malediwska,rupie malediwskie,rupii malediwskich,rupii malediwskiej,rupia,rupie,rupii
+=ISK||korona islandzka,korony islandzkie,koron islandzkich,korony islandzkiej,korona,korony,koron
+=VUV||vatu wanuackie,vatu wanuackich,vatu wanuackiego,vatu
+=BBD||dolar barbadoski,dolary barbadoskie,dolarów barbadoskich,dolara barbadoskiego,dolar,dolary,dolarów,dolara
+=STN||dobra Wysp Świętego Tomasza i Książęcej,dobry Wysp Świętego Tomasza i Książęcej,dobr Wysp Świętego Tomasza i Książęcej,dobra,dobry,dobr
+=WST||tala samoańskie,tala samoańskich,tala samoańskiego,tala
+=XCG||gulden karaibski,guldeny karaibskie,guldenów karaibskich,guldena karaibskiego,gulden,guldeny,guldenów,guldena
+=AWG||florin arubański,floriny arubańskie,florinów arubańskich,florina arubańskiego,florin,floriny,florinów,florina
+=TOP||pa’anga tongijska,pa’anga tongijskie,pa’anga tongijskich,pa’anga tongijskiej,pa’anga
+=SCR||rupia seszelska,rupie seszelskie,rupii seszelskich,rupii seszelskiej,rupia,rupie,rupii
+=BMD||dolar bermudzki,dolary bermudzkie,dolarów bermudzkich,dolara bermudzkiego,dolar,dolary,dolarów,dolara
+=KYD||dolar kajmański,dolary kajmańskie,dolarów kajmańskich,dolara kajmańskiego,dolar,dolary,dolarów,dolara
+=GIP||funt gibraltarski,funty gibraltarskie,funtów gibraltarskich,funta gibraltarskiego,funt,funty,funtów,funta
+=SHP||funt Świętej Heleny,funty Świętej Heleny,funtów Świętej Heleny,funta Świętej Heleny,funt,funty,funtów,funta
+=FKP||funt falklandzki,funty falklandzkie,funtów falklandzkich,funta falklandzkiego,funt,funty,funtów,funta
+=ANG||gulden antylski,guldeny antylskie,guldenów antylskich,guldena antylskiego,gulden,guldeny,guldenów,guldena
+=ATS||szyling austriacki,szyling
+=AZM||manat azerbejdżański,manat
+=BEF||frank belgijski,frank
+=CUC||peso kubańskie wymienialne,pesos kubańskie wymienialne,pesos kubańskich wymienialnych,peso kubańskiego wymienialnego,peso,pesos
+=CYP||funt cypryjski,funt
+=DEM||marka niemiecka,marki niemieckie,marek niemieckich,marka,marki,marek
+=EEK||korona estońska,korony estońskie,koron estońskich,korona,korony,koron
+=ESP||peseta hiszpańska,peseta
+=FIM||marka fińska,marka
+=FRF||frank francuski,franki francuskie,franków francuskich,frank,franki,franków
+=GRD||drachma grecka,drachma
+=HRK||kuna chorwacka,kuny chorwackie,kun chorwackich,kuny chorwackiej,kuna,kuny,kun
+=IEP||funt irlandzki,funt
+=ITL||lir włoski,lir
+=LTL||lit litewski,lity litewskie,litów litewskich,lita litewskiego,lit,lity,litów,lita
+=LUF||frank luksemburski,frank
+=LVL||łat łotewski,łaty łotewskie,łatów łotewskich,łata łotewskiego,łat,łaty,łatów,łata
+=MGF||frank malgaski,frank
+=MTL||lira maltańska,lira
+=MZM||metical Mozambik,metical
+=NLG||gulden holenderski,gulden
+=PTE||escudo portugalskie,escudo
+=SDD||dinar sudański,dinar
+=SIT||tolar słoweński,tolary słoweńskie,tolarów słoweńskich,tolar,tolary,tolarów
+=SKK||korona słowacka,korony słowackie,koron słowackich,korona,korony,koron
+=SRG||gulden surinamski,gulden
+=SVC||colon salwadorski,colon
+=XAG||srebro
+=XAU||złoto
+=XDR||specjalne prawa ciągnienia,specjalne
+=XPD||pallad
+=XPT||platyna

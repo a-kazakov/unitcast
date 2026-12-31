@@ -1,0 +1,55 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+۵ مایل به کیلومتر | 5 miles → kilometers
+5 مایل چند کیلومتر است | 5 miles → kilometers
+۵ مایل چند کیلومتره؟ | 5 miles → kilometers
+۱۰ اینچ چند سانته | 10 inches → centimeters
+۱۰ اینچ به سانتی‌متر | 10 inches → centimeters
+۱۰ اینچ به سانتی متر | 10 inches → centimeters
+۱۰ اینچ به سانتیمتر | 10 inches → centimeters
+۱۸۰ سانت به فوت | 180 centimeters → feet
+۱۵۰ پوند چند کیلوئه | 150 pounds → kilograms
+۷۰ کیلو به پوند | 70 kilograms → pounds
+۲ مثقال چند گرم | 9.216 grams → grams
+۵۰۰ هزار تومان به دلار | 500,000 tomans → USD
+پنج میلیون تومان چند دلار می‌شود | 5,000,000 tomans → USD
+۲۰ دلار به یورو | 20 USD → EUR
+۳۷ درجه سانتیگراد به فارنهایت | 37 degrees Celsius → degrees Fahrenheit
+۲۵ درجه به فارنهایت | 25 degrees Celsius → degrees Fahrenheit
+۸۰ متر مربع به فوت مربع | 80 meters^2 → feet^2
+۳ لیوان چند میلی لیتر | 0.6 liters → milliliters
+۱.۵ لیتر به سی‌سی | 1.5 liters → milliliters
+۲۰٪ از ۵۰۰ | 20% × 500
+۲۰٪ تخفیف روی ۸۰ دلار | 80 USD − 20% × 80 USD
+۸۰ دلار با ۲۰ درصد تخفیف | 80 USD − 20% × 80 USD
+۶۰ کیلومتر در ساعت | 60 kilometers/hour
+۱۰۰ کیلومتر بر ساعت به متر بر ثانیه | 100 kilometers/hour → meters/second
+کیلویی ۵ دلار | 5 USD/kilogram
+۵ دلار هر کیلو | 5 USD/kilogram
+۱۵:۰۰ به وقت لندن | December 30, 2026, 15:00 London, United Kingdom
+ساعت در نیویورک | December 30, 2026, 19:00 Luxembourg → New York
+فردا ساعت ۹ صبح | December 31, 2026, 9:00 Luxembourg
+۱۵ ژانویه ۲۰۲۶ | January 15, 2026
+۳ روز دیگر | December 30, 2026 + 3 days
+۳ روز پیش | December 30, 2026 − 3 days
+دو هفته قبل | December 30, 2026 − 2 weeks
+دوشنبه آینده | January 4, 2027
+دوشنبه هفته بعد | January 4, 2027
+نیم ساعت چند دقیقه است | (1 ÷ 2) hours → minutes
+یک ساعت و نیم به دقیقه | 1 hour + 0.5 hours → minutes
+۱ ساعت و ۳۰ دقیقه به ثانیه | 1 hour + 30 minutes → seconds
+بیست و پنج کیلو به پوند | 25 kilograms → pounds
+جذر ۱۶ | sqrt(16)
+ریشه دوم ۱۶ | sqrt(16)
+۱۰۰ تقسیم بر ۴ | 100 ÷ 4
+۱۲ ضربدر ۵ | 12 × 5
+۲۰۰ منهای ۵۰ | 200 − 50
+۵ به توان ۲ | 5^2
+۵ تن به کیلو | 5 metric tons → kilograms
+۱۰۰ اسب بخار به کیلووات | 100 metric horsepower → kilowatts
+۵ فوت و ۹ اینچ به سانت | 5 feet + 9 inches → centimeters
+یک و نیم لیتر به میلی‌لیتر | 1.5 liters → milliliters
+از امروز تا ۱ مارس | March 1, 2027 − December 30, 2026
+منفی ۵ درجه به فارنهایت | −5 degrees Celsius → degrees Fahrenheit
+متری ۵۰ میلیون تومان | 50,000,000 tomans/meter^2
+فردا ساعت ۹ | December 31, 2026, 9:00 Luxembourg
+۲ میلیون و نیم تومان | 2,500,000 tomans

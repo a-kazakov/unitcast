@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IR . , year 24
+latin: yes
+plural one: i = 0 or n = 1
+month 1: ژانویه
+month 2: فوریه
+month 3: مارس
+month 4: آوریل
+month 5: مه
+month 6: ژوئن
+month 7: ژوئیه
+month 8: اوت
+month 9: سپتامبر
+month 10: اکتبر
+month 11: نوامبر
+month 12: دسامبر
+weekday 1: دوشنبه
+last-weekday 1: دوشنبهٔ گذشته
+this-weekday 1: این دوشنبه
+next-weekday 1: دوشنبهٔ آینده
+weekday 2: سه‌شنبه
+last-weekday 2: سه‌شنبهٔ گذشته
+this-weekday 2: این سه‌شنبه
+next-weekday 2: سه‌شنبهٔ آینده
+weekday 3: چهارشنبه
+last-weekday 3: چهارشنبهٔ گذشته
+this-weekday 3: این چهارشنبه
+next-weekday 3: چهارشنبهٔ آینده
+weekday 4: پنجشنبه
+last-weekday 4: پنجشنبهٔ گذشته
+this-weekday 4: این پنجشنبه
+next-weekday 4: پنجشنبهٔ آینده
+weekday 5: جمعه
+last-weekday 5: جمعهٔ گذشته
+this-weekday 5: این جمعه
+next-weekday 5: جمعهٔ آینده
+weekday 6: شنبه
+last-weekday 6: شنبهٔ گذشته
+this-weekday 6: این شنبه
+next-weekday 6: شنبهٔ آینده
+weekday 7: یکشنبه
+last-weekday 7: یکشنبهٔ گذشته
+this-weekday 7: این یکشنبه
+next-weekday 7: یکشنبهٔ آینده
+from-today 0: امروز
+from-today 1: فردا
+from-today 2: پس‌فردا
+from-today -1: دیروز
+from-today -2: پریروز
+before-noon: ق.ظ., ق.ظ, قبل‌ازظهر, AM
+after-noon: ب.ظ., ب.ظ, بعدازظهر, PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: {0} سال بعد
+ahead day: {0} روز دیگر
+ahead hour: {0} ساعت بعد
+ahead minute: {0} دقیقه بعد
+ahead second: {0} ثانیه بعد
+passed year: {0} سال پیش
+passed day: {0} روز پیش
+passed hour: {0} ساعت پیش
+passed minute: {0} دقیقه پیش
+passed second: {0} ثانیه پیش
+number 0: صفر
+number 1: یک
+number 2: دو
+number 3: سه
+number 4: چهار
+number 5: پنج
+number 6: شش
+number 7: هفت
+number 8: هشت
+number 9: نه
+number 10: ده
+number 11: یازده
+number 12: دوازده
+number 13: سیزده
+number 14: چهارده
+number 15: پانزده
+number 16: شانزده
+number 17: هفده
+number 18: هجده
+number 19: نوزده
+number 20: بیست
+number 21: بیست و یک
+number 22: بیست و دو
+number 23: بیست و سه
+number 24: بیست و چهار
+number 25: بیست و پنج
+number 26: بیست و شش
+number 27: بیست و هفت
+number 28: بیست و هشت
+number 29: بیست و نه
+number 30: سی
+number 31: سی و یک
+number 32: سی و دو
+number 33: سی و سه
+number 34: سی و چهار
+number 35: سی و پنج
+number 36: سی و شش
+number 37: سی و هفت
+number 38: سی و هشت
+number 39: سی و نه
+number 40: چهل
+number 41: چهل و یک
+number 42: چهل و دو
+number 43: چهل و سه
+number 44: چهل و چهار
+number 45: چهل و پنج
+number 46: چهل و شش
+number 47: چهل و هفت
+number 48: چهل و هشت
+number 49: چهل و نه
+number 50: پنجاه
+number 51: پنجاه و یک
+number 52: پنجاه و دو
+number 53: پنجاه و سه
+number 54: پنجاه و چهار
+number 55: پنجاه و پنج
+number 56: پنجاه و شش
+number 57: پنجاه و هفت
+number 58: پنجاه و هشت
+number 59: پنجاه و نه
+number 60: شصت
+number 61: شصت و یک
+number 62: شصت و دو
+number 63: شصت و سه
+number 64: شصت و چهار
+number 65: شصت و پنج
+number 66: شصت و شش
+number 67: شصت و هفت
+number 68: شصت و هشت
+number 69: شصت و نه
+number 70: هفتاد
+number 71: هفتاد و یک
+number 72: هفتاد و دو
+number 73: هفتاد و سه
+number 74: هفتاد و چهار
+number 75: هفتاد و پنج
+number 76: هفتاد و شش
+number 77: هفتاد و هفت
+number 78: هفتاد و هشت
+number 79: هفتاد و نه
+number 80: هشتاد
+number 81: هشتاد و یک
+number 82: هشتاد و دو
+number 83: هشتاد و سه
+number 84: هشتاد و چهار
+number 85: هشتاد و پنج
+number 86: هشتاد و شش
+number 87: هشتاد و هفت
+number 88: هشتاد و هشت
+number 89: هشتاد و نه
+number 90: نود
+number 91: نود و یک
+number 92: نود و دو
+number 93: نود و سه
+number 94: نود و چهار
+number 95: نود و پنج
+number 96: نود و شش
+number 97: نود و هفت
+number 98: نود و هشت
+number 99: نود و نه
+number 100: صد
+number 200: دویست
+number 300: سیصد
+number 400: چهارصد
+number 500: پانصد
+number 600: ششصد
+number 700: هفتصد
+number 800: هشتصد
+number 900: نهصد

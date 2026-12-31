@@ -79,7 +79,11 @@ internal class NumberScanner(
         val whole = mantissa.substringBefore(locale.decimalSeparator)
         val decimals = mantissa.substringAfter(locale.decimalSeparator, "")
         val groups = if (group == null) listOf(whole) else whole.split(group)
-        val isGrouped = groups.first().length in 1..GROUP_SIZE && groups.drop(1).all { it.length == GROUP_SIZE }
+        val lengths = groups.map { it.length }
+        val isGrouped = lengths.last() == GROUP_SIZE && lengths.drop(1).dropLast(1).distinct().let { inner ->
+            (lengths.first() in 1..GROUP_SIZE && inner.all { it == GROUP_SIZE }) ||
+                (locale.hasPairs && lengths.first() in 1..PAIR_SIZE && inner == listOf(PAIR_SIZE))
+        }
         return (groups.size == 1 || isGrouped) && decimals.all { it.isAsciiDigit() }
     }
 
@@ -102,6 +106,7 @@ internal class NumberScanner(
 
     private companion object {
         const val GROUP_SIZE = 3
+        const val PAIR_SIZE = 2
         const val LAST_ASCII = '\u007f'
 
         fun Char.isAscii(): Boolean = this <= LAST_ASCII

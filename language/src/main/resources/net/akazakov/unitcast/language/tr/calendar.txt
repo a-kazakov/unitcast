@@ -47,8 +47,8 @@ from-today 1: yarın
 from-today 2: öbür gün
 from-today -1: dün
 from-today -2: evvelsi gün
-before-noon: ÖÖ
-after-noon: ÖS
+before-noon: ÖÖ, AM
+after-noon: ÖS, PM
 date: {day} {month} {year}
 time: {half} {time}
 ahead year: {0} yıl sonra

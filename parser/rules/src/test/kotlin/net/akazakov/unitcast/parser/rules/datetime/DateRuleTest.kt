@@ -130,6 +130,9 @@ class DateRuleTest {
             "5 Primo" to "Primo 5, 2027",
             "5 Primo 2028" to "Primo 5, 2028",
             "5ono of Primo" to "Primo 5, 2027",
+            "5. Primo" to "Primo 5, 2027",
+            "Primo 5." to "Primo 5, 2027",
+            "5. Primo 2028." to "Primo 5, 2028",
             "Primo 5ono, 2028" to "Primo 5, 2028",
         )
     }

@@ -2164,6 +2164,7 @@
 {"id": "68-20", "domain": "historical units", "query": "5 wa in meters", "expect": "ok", "parsed": "5 wa → meters", "value": "10", "unit": "m", "note": "wa is a length, square wa an area"}
 {"id": "68-21", "domain": "historical units", "query": "4 don in grams", "expect": "ok", "parsed": "4 don → grams", "value": "15", "unit": "g", "note": "Korean gold weight"}
 {"id": "68-22", "domain": "historical units", "query": "1 ken in shaku", "expect": "ok", "parsed": "1 ken → shaku", "value": "6", "unit": "shaku", "note": "exactly 6; ken is not a person"}
+{"id": "68-23", "domain": "historical units", "query": "3 poods in funts", "expect": "ok", "parsed": "3 poods → funts", "value": "120", "unit": "funt", "note": "40 funts in a pood, whatever the funt weighs"}
 {"id": "68-24", "domain": "historical units", "query": "8 spans in cubits", "expect": "ok", "parsed": "8 spans → cubits", "value": "4", "unit": "cubit", "note": "two spans in a cubit"}
 {"id": "68-25", "domain": "historical units", "query": "1 ell in inches", "expect": "ok", "parsed": "1 ell → inches", "value": "45", "unit": "in", "note": "the English ell is 45 inches"}
 {"id": "68-26", "domain": "historical units", "query": "3 roods in acres", "expect": "ok", "parsed": "3 roods → acres", "value": "0.75", "unit": "acre", "note": "four roods in an acre"}
@@ -2186,20 +2187,24 @@
 {"id": "69-06", "domain": "national units", "query": "2 jin in grams", "expect": "ok", "parsed": "2 jin → grams", "value": "1000", "unit": "g", "note": "mainland China jin, 500 g; no plural ending"}
 {"id": "69-07", "domain": "national units", "query": "1 jin in lb", "expect": "ok", "parsed": "1 jin → pounds", "value": "1.1023113109243879036", "unit": "lb", "note": "the 'Chinese pound' is more than a pound"}
 {"id": "69-08", "domain": "national units", "query": "8 liang in jin", "expect": "ok", "parsed": "8 liang → jin", "value": "0.8", "unit": "jin", "note": "the proverb says half a jin is eight liang; today ten make one jin"}
+{"id": "69-09", "domain": "national units", "query": "5 versts in km", "expect": "ok", "parsed": "5 versts → kilometers", "value": "5.334", "unit": "km", "note": "one verst is 3500 feet"}
 {"id": "69-10", "domain": "national units", "query": "5 mu in hectares", "expect": "ok", "parsed": "5 mu → hectares", "value": "0.33333333333333333333", "unit": "ha", "note": "exactly one third; mu is not the micro sign"}
 {"id": "69-11", "domain": "national units", "query": "1 chi in inches", "expect": "ok", "parsed": "1 chi → inches", "value": "13.123359580052493438", "unit": "in", "note": "Chinese foot, a third of a meter"}
 {"id": "69-12", "domain": "national units", "query": "10 cun in chi", "expect": "ok", "parsed": "10 cun → chi", "value": "1", "unit": "chi", "note": "exactly 1"}
 {"id": "69-13", "domain": "national units", "query": "2 zhang in meters", "expect": "ok", "parsed": "2 zhang → meters", "value": "6.6666666666666666667", "unit": "m", "note": "zhang = 10 chi"}
 {"id": "69-14", "domain": "national units", "query": "6 shaku in cm", "expect": "ok", "parsed": "6 shaku → centimeters", "value": "181.81818181818181818", "unit": "cm", "note": "shaku = 10/33 m"}
+{"id": "69-15", "domain": "national units", "query": "16 vershoks in arshins", "expect": "ok", "parsed": "16 vershoks → arshins", "value": "1", "unit": "arshin", "note": "exactly 1"}
 {"id": "69-16", "domain": "national units", "query": "10 sun in cm", "expect": "ok", "parsed": "10 sun → centimeters", "value": "30.30303030303030303", "unit": "cm", "note": "sun is a length here, neither Sunday nor a star"}
 {"id": "69-17", "domain": "national units", "query": "1 sho in liters", "expect": "ok", "parsed": "1 sho → liters", "value": "1.8039068369646882044", "unit": "L", "note": "a big sake bottle, 2401/1331 L"}
 {"id": "69-18", "domain": "national units", "query": "1 koku in sho", "expect": "ok", "parsed": "1 koku → sho", "value": "100", "unit": "sho", "note": "rice for one person for a year, 100 sho"}
 {"id": "69-19", "domain": "national units", "query": "100 momme in grams", "expect": "ok", "parsed": "100 momme → grams", "value": "375", "unit": "g", "note": "pearls; momme = 3.75 g"}
 {"id": "69-20", "domain": "national units", "query": "2 kan in kg", "expect": "ok", "parsed": "2 kan → kilograms", "value": "7.5", "unit": "kg", "note": "Japanese kan = 1000 momme"}
 {"id": "69-21", "domain": "national units", "query": "1 kin in grams", "expect": "ok", "parsed": "1 kin → grams", "value": "600", "unit": "g", "note": "Japanese kin, 600 g, not the Chinese jin"}
+{"id": "69-22", "domain": "national units", "query": "3 sazhens in feet", "expect": "ok", "parsed": "3 sazhens → feet", "value": "21", "unit": "ft", "note": "exactly 21"}
 {"id": "69-23", "domain": "national units", "query": "10 tolas in grams", "expect": "ok", "parsed": "10 tolas → grams", "value": "116.638038", "unit": "g", "note": "Indian gold bar; tola = 180 grains"}
 {"id": "69-24", "domain": "national units", "query": "10 rai in hectares", "expect": "ok", "parsed": "10 rai → hectares", "value": "1.6", "unit": "ha", "note": "Thai land, 1600 m²"}
 {"id": "69-25", "domain": "national units", "query": "3 ngan in square wa", "expect": "ok", "parsed": "3 ngan → square wa", "value": "300", "unit": "wa²", "note": "100 square wa in a ngan"}
+{"id": "69-26", "domain": "national units", "query": "10 arshins in m", "expect": "ok", "parsed": "10 arshins → meters", "value": "7.112", "unit": "m", "note": "arshin = 28 inches"}
 {"id": "69-27", "domain": "national units", "query": "4 dunams in acres", "expect": "ok", "parsed": "4 dunams → acres", "value": "0.98842152586866136899", "unit": "acre", "note": "metric dunam, 1000 m²"}
 {"id": "69-28", "domain": "national units", "query": "7 stremmata in m2", "expect": "ok", "parsed": "7 stremmata → square meters", "value": "7000", "unit": "m²", "note": "Greek plural"}
 {"id": "69-29", "domain": "national units", "query": "34 pyeong at 2000 USD/pyeong", "expect": "ok", "parsed": "34 pyeong × 2000 USD/pyeong", "value": "68000", "unit": "USD", "note": "'at' multiplies"}
@@ -3715,3 +3720,6 @@
 {"id": "102-09", "domain": "distances from now", "query": "1.5 days ago", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific − 1.5 days", "value": "2026-12-28T09:36:00-08:00", "unit": "America/Los_Angeles", "note": "a part of a day needs a time of day"}
 {"id": "103-01", "domain": "over a rate", "query": "1 hour over 100 Mbps in GB", "expect": "ok", "parsed": "1 hour × 100 megabits/second → gigabytes", "value": "45", "unit": "GB", "note": "a rate after over"}
 {"id": "103-02", "domain": "over a rate", "query": "8 hours over $20/h", "expect": "ok", "parsed": "8 hours × 20 USD/hour", "value": "160", "unit": "USD", "note": "a rate after over"}
+{"id": "104-01", "domain": "discounts and dates", "query": "80 € 20% off", "expect": "ok", "parsed": "80 EUR − 20% × 80 EUR", "value": "64", "unit": "EUR", "note": "the price before the discount"}
+{"id": "104-02", "domain": "discounts and dates", "query": "3 x 20 usd", "expect": "ok", "parsed": "3 × 20 USD", "value": "60", "unit": "USD", "note": "a price is not a side of an area"}
+{"id": "104-03", "domain": "discounts and dates", "query": "days until dec 31", "expect": "ok", "parsed": "December 31, 2026 − December 29, 2026 → days", "value": "2", "unit": "day", "note": "a whole number of days from today"}

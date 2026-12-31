@@ -82,11 +82,12 @@ internal class UnitListReader(
     /** Whether the word at [index], which also names a unit up to the token [end], converts into what follows it. */
     private fun isConversion(index: Int, end: Int): Boolean = end < tokens.size && endings.converts(index)
 
-    /** Where the next unit begins if a list goes on at [index]. */
+    /** Where the next unit begins if a list goes on at [index]. Prefer a conversion if both readings fit. */
     private fun nextAt(index: Int): Int {
         val sign = tokens[index] as? Token.Symbol
         val next = if (parts.any { sign?.text in it.signs }) index + 1 else index
-        return parts.firstNotNullOfOrNull { state.words.roleAt(next, it.role)?.end } ?: next
+        val word = parts.firstNotNullOfOrNull { state.words.roleAt(next, it.role) }?.takeIf { !endings.converts(next) }
+        return word?.end ?: next
     }
 
     private fun WrittenUnit.fits(other: WrittenUnit): Boolean =

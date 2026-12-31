@@ -1,0 +1,106 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 dặm sang km | 5 miles → kilometers
+5 dặm bằng bao nhiêu km | 5 miles → kilometers
+20 đô sang euro | 20 USD → EUR
+500k + 250k | 500.000 + 250.000
+1,5 tỷ đồng ra đô | 1.500.000.000 VND → USD
+500.000đ sang yên | 500.000 VND → JPY
+5 feet 7 inch bằng bao nhiêu cm | 5 feet + 7 inches → centimeters
+37 độ C sang độ F | 37 degrees Celsius → degrees Fahrenheit
+37,5 độ | 37,5 degrees Celsius
+3 lạng sang gam | 3 hectograms → grams
+5 cân bằng bao nhiêu pao | 5 kilograms → pounds
+2 tạ sang kg | 2 quintals → kilograms
+1 tấn bằng bao nhiêu tạ | 1 metric ton → quintals
+70 ký sang pound | 70 kilograms → pounds
+10 cây số | 10 kilometers
+2 cốc sang ml | 0,5 liters → milliliters
+2 thìa canh sang ml | 2 US tablespoons → milliliters
+1 hecta bằng bao nhiêu mét vuông | 1 hectare → meters^2
+80 m2 sang feet vuông | 80 meters^2 → feet^2
+5 khối bằng bao nhiêu lít | 5 meters^3 → liters
+20% của 500 | 20% × 500
+20 phần trăm của 1 triệu | 20% × 1.000.000
+800k giảm 20% | 800.000 − 20% × 800.000
+60 km/h sang m/s | 60 kilometers/hour → meters/second
+60 cây số một giờ | 60 kilometers/hour
+60 km/giờ | 60 kilometers/hour
+35.000đ/kg | 35.000 VND/kilogram
+mấy giờ ở Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
+8 giờ sáng giờ Việt Nam ở Paris | December 31, 2026, 8:00 Ho Chi Minh → Paris
+8h30 sáng | December 30, 2026, 8:30 Luxembourg
+17h30 giờ Hà Nội | December 31, 2026, 17:30 Hanoi
+ngày mai lúc 9 giờ sáng | December 31, 2026, 9:00 Luxembourg
+9 giờ sáng mai | December 31, 2026, 9:00 Luxembourg
+3 ngày nữa | December 30, 2026 + 3 days
+3 ngày trước | December 30, 2026 − 3 days
+sau 2 tuần | December 30, 2026 + 2 weeks
+thứ hai tuần sau | January 4, 2027
+thứ 6 tới | January 8, 2027
+chủ nhật tuần trước | December 27, 2026
+ngày 2 tháng 9 năm 1945 | September 2, 1945
+2/9/1945 | September 2, 1945
+từ 8 giờ sáng đến 5 giờ chiều | 17:00 − 8:00
+từ 8h đến 17h30 | 17:30 − 8:00
+100 ngày sau 1/1/2026 | January 1, 2026 + 100 days
+2 tiếng rưỡi sang phút | 2 hours + 0,5 hours → minutes
+3 giờ rưỡi chiều | December 30, 2026, 15:30 Luxembourg
+hai triệu rưỡi | 2.500.000
+nửa tiếng sang giây | (1 ÷ 2) hours → seconds
+nửa cân | (1 ÷ 2) kilograms
+ba phần tư giờ | (3 ÷ 4) hours
+một trăm hai mươi lăm km sang dặm | 125 kilometers → miles
+một trăm linh năm | 105
+căn bậc hai của 144 | sqrt(144)
+căn bậc ba của 27 | cbrt(27)
+căn 16 | sqrt(16)
+2 mũ 10 | 2^10
+100 chia 4 | 100 ÷ 4
+sin 30 độ | sin(30 degrees)
+100 mã lực sang kW | 100 metric horsepower → kilowatts
+8 lít cho 100 km | 8 liters/100 kilometers
+bao nhiêu km trong 5 dặm | 5 miles → kilometers
+5 năm | 1826,2125 days
+2 tiếng sang phút | 2 hours → minutes
+2 giờ 30 phút bằng bao nhiêu phút | 2 hours + 30 minutes → minutes
+2 giờ 30 phút | 2 hours + 30 minutes
+5 khối bằng bao nhiêu lít | 5 meters^3 → liters
+1 tấn bằng bao nhiêu tạ | 1 metric ton → quintals
+3 yến sang kg | 30 kilograms → kilograms
+9 giờ sáng mai | December 31, 2026, 9:00 Luxembourg
+hai triệu rưỡi | 2.500.000
+một triệu rưỡi đồng sang đô | 1.500.000 VND → USD
+1 tỷ rưỡi | 1.500.000.000
+trăm rưỡi nghìn | 150.000
+5 năm | 1826,2125 days
+20% của 500 nghìn | 20% × 500.000
+800k giảm giá 20% | 800.000 − 20% × 800.000
+12 giờ trưa | December 30, 2026, 12:00 Luxembourg
+100 tệ bằng bao nhiêu tiền Việt | 100 CNY → VND
+cách đây 3 ngày | December 30, 2026 − 3 days
+3 giờ 15 chiều | December 30, 2026, 15:15 Luxembourg
+3 giờ 15 phút chiều | December 30, 2026, 15:15 Luxembourg
+3 ngày sau | December 30, 2026 + 3 days
+từ 1/1/2026 đến 30/4/2026 | April 30, 2026 − January 1, 2026
+5 phút nữa | December 30, 2026, 19:00 Luxembourg + 5 minutes
+180 độ sang radian | 180 degrees → radians
+2 mét vuông | 2 meters^2
+6 giờ tối hôm nay | December 30, 2026, 18:00 Luxembourg
+từ ngày 1/1/2026 đến ngày 30/4/2026 | April 30, 2026 − January 1, 2026
+1m75 | 1 meter + 75 centimeters
+12 giờ đêm | December 30, 2026, 0:00 Luxembourg
+2 giờ sang phút | 2 hours → minutes
+2 triệu rưỡi | 2.500.000
+2 triệu rưỡi đồng | 2.500.000 VND
+1 triệu 2 | 1.200.000
+1 triệu 250 | 1.250.000
+1tr5 | 1.500.000
+2tr | 2.000.000
+1tr250 | 1.250.000
+1tr050 đồng sang đô | 1.050.000 VND → USD
+10 triệu rưỡi đồng sang đô | 10.500.000 VND → USD
+5 trăm rưỡi | 550
+1 trăm năm là bao nhiêu tháng | 36.524,25 days → months (30,436875 days)
+hai trăm rưỡi đô sang đồng | 250 USD → VND
+2 trăm rưỡi đô sang đồng | 250 USD → VND
+1 triệu hai trăm rưỡi nghìn đồng sang đô | 1.250.000 VND → USD

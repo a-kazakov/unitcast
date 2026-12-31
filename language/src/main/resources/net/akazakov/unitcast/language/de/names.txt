@@ -18,6 +18,7 @@ decibel|one=Dezibel;Dezibel|dB|
 EUR-cent|Eurocent|ct|ct,Cent,Cents
 US-cent|one=US-Cent;US-Cent|¢|Cent,Cents
 penny|one=Penny;Pence||
+kopeck|one=Kopeke;Kopeken||
 turn|one=Windung;Windungen||
 beat|one=Schlag;Schläge||
 millennium|one=Jahrtausend;Jahrtausende||
@@ -63,3 +64,6 @@ diopter|one=Dioptrie;Dioptrien|dpt|
 =CHF|SFr.|Schweizer Franken,Fränkli
 =BTC||Bitcoin,Bitcoins
 +liter-per-100-km|l auf 100 km,Liter auf 100 km,Liter pro 100 km,l pro 100 km,Liter auf 100 Kilometer
+square-decameter|Ar||
+quintal|Doppelzentner||
+>50 kilogram|Zentner,Zentnern
