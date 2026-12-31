@@ -46,3 +46,4 @@ makalawa | January 1, 2027
 12 nn | December 30, 2026, 12:00 pm Luxembourg
 diskwento 20% sa 80 | 80 − 20% × 80
 20% diskwento sa 80 | 80 − 20% × 80
+2 oras at kalahati ilang minuto | 2 hours + 0.5 hours → minutes

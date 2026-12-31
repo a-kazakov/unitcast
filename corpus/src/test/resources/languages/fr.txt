@@ -53,6 +53,8 @@ remise de 20 % sur 80 | 80 − 20% × 80
 réduction 20% sur 80 | 80 − 20% × 80
 80 avec 20 % de remise | 80 − 20% × 80
 80 avec remise de 20 % | 80 − 20% × 80
+5 francs 50 centimes | 5 CHF + 50 Swiss centimes
+5 euros 50 centimes | 5 EUR + 50 euro cents
 15 balles en dollars | 15 EUR → dollars (USD)
 8 ares en mètres carrés | 8 square decameters → meters^2
 10 CA$ | 10 CAD
@@ -60,3 +62,7 @@ réduction 20% sur 80 | 80 − 20% × 80
 1 hectare en ares | 1 hectare → square decameters
 6 ares en m² | 6 square decameters → meters^2
 150 balles en dollars | 150 EUR → dollars (USD)
+5 M€ | 5 000 000 EUR
+3 m par 4 m | 3 meters × 4 meters
+4 heures à 30 euros par heure | 4 hours × 30 EUR/hour
+racine cubique de 27 | cbrt(27)

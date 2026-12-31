@@ -33,6 +33,8 @@ const LATIN = new Set(['zh']);
 const NO_LATIN = new Set(['be', 'en', 'kk', 'ky', 'mn', 'ru', 'uk']);
 /** Lines that CLDR has wrong or in an unusual form. */
 const FIXED = {
+  // A nanometre.
+  af: { 'after-noon': 'nm., PM' },
   // July is also written like the joule.
   bn: { 'month 7': 'জুলাই' },
   // People write 24-hour times.
@@ -42,6 +44,8 @@ const FIXED = {
     'ඔක්තෝබර්, ඔක්', 'නොවැම්බර්, නොවැ', 'දෙසැම්බර්, දෙසැ'].map((it, index) => [`month ${index + 1}`, it])),
   // The short form of Friday is the number.
   sk: { 'weekday 5': 'piatok' },
+  // Without the short form for the time before noon, which is "to" in English.
+  uz: { 'before-noon': 'AM' },
   // The short form of March is a small angle.
   zu: { 'month 3': 'Mashi' },
   // The short forms are single letters, which are units: 30 L, 5 N.

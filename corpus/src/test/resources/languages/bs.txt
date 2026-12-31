@@ -46,6 +46,7 @@ pola sata u sekundama | (1 ÷ 2) hours → seconds
 sat i po u minutama | 1 hour + 0,5 hours → minutes
 dva i po sata u minutama | 2,5 hours → minutes
 koliko je sati u Tokiju | December 30, 2026, 19:00 Luxembourg → Tokyo
+vrijeme u Sarajevu | December 30, 2026, 19:00 Luxembourg → Sarajevo
 u 3 popodne | December 30, 2026, 15:00 Luxembourg
 sutra u 15:00 | December 31, 2026, 15:00 Luxembourg
 u petak u 20h | January 1, 2027, 20:00 Luxembourg
@@ -83,3 +84,6 @@ popust 20% na 80 | 80 − 20% × 80
 popust od 20% na 80 | 80 − 20% × 80
 80 sa 20% popusta | 80 − 20% × 80
 5 KM i 50 feninga | 5 BAM + 50 fenings
+koliko je sati u Novom Sadu | December 30, 2026, 19:00 Luxembourg → Novi Sad
+koliko grama ima u karatu | 1 carat → grams
+koliko litara ima u barelu | 1 oil barrel → liters

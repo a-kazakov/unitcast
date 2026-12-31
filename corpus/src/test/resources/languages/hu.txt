@@ -69,6 +69,7 @@ háromnegyed óra percben | 0,75 hours → minutes
 15:00 tokiói idő szerint | December 31, 2026, 15:00 Tokyo
 15:00 magyar idő szerint New Yorkban | December 30, 2026, 15:00 Budapest → New York
 15:00 Londonban | December 30, 2026, 15:00 London, United Kingdom
+hány óra van most New Yorkban | December 30, 2026, 19:00 Luxembourg → New York
 délután 3 órakor Londonban | December 30, 2026, 15:00 London, United Kingdom
 délután 3-kor | December 30, 2026, 15:00 Luxembourg
 reggel 9-kor Londonban | December 30, 2026, 9:00 London, United Kingdom
@@ -136,3 +137,5 @@ hány gramm a kiló | 1 kilogram → grams
 1:30 percben | 1 hour + 30 minutes → minutes
 8:15 - 16:45 órában | 16:45 − 8:15 → hours
 9:00-17 órában | 17:00 − 9:00 → hours
+9-től 17-ig | 17:00 − 9:00
+2 óra és fél percben | 2 hours + (1 ÷ 2) hours → minutes

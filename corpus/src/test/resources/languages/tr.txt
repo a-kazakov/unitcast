@@ -58,6 +58,8 @@ saat 9'dan 17'ye kadar | 17:00 − 9:00
 1:30 kaç dakika | 1 hour + 30 minutes → minutes
 1:30 dakikaya | 1 hour + 30 minutes → minutes
 saat 9-17 kaç saat | 17:00 − 9:00 → hours
+25 aralığa kaç gün kaldı | December 25, 2027 − December 30, 2026
+1 ocakta | January 1, 2027
 10 TL | 10 TRY
 10 metrekare kaç ft² | 10 meters^2 → feet^2
 1 hektar kaç dönüm | 1 hectare → dunams

@@ -42,6 +42,17 @@ class ByRuleTest {
     }
 
     @Test
+    fun `a word that also divides multiplies only sides`() {
+        assertMeanings(
+            "3 blips pote 4 bloops" to "3 blips × 4 bloops",
+            "3 pote 4" to "3 × 4",
+            "3 glims pote 4 glims" to "3 glims ÷ 4 glims",
+            "3 glims pote 4 glims pote 2" to "3 glims ÷ (4 glims × 2)",
+            "3 glims by 4 glims" to "3 glims × 4 glims",
+        )
+    }
+
+    @Test
     fun `a moment has no sides`() {
         assertFailures(
             Reason.IncompatibleUnits,

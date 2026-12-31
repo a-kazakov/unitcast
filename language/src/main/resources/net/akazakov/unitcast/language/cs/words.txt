@@ -1,5 +1,5 @@
 # The Czech words. The header of ../common/words.txt explains the lines.
-silent: kolik je, kolik to je, kolik jsou, kolik je to, kolik činí, kolik stojí, kolik, převeď, převést, převod, přepočítat, přepočti, přepočet, přepočítej, spočítej, vypočítej, vypočítat, prosím, to
+silent: kolik je, kolik to je, kolik jsou, kolik je to, kolik činí, kolik stojí, kolik, převeď, převést, převod, přepočítat, přepočti, přepočet, přepočítej, spočítej, vypočítej, vypočítat, prosím, to, je, jsou, činí
 # --- words of rules
 per: za, na, v, ve, per, za každý, za každou, má, je
 per-after: -

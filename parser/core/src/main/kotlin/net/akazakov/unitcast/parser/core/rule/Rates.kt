@@ -20,13 +20,14 @@ public fun Algebra.cancels(value: Operand, divisor: Operand): Boolean =
  * What the rate on one side amounts to over the other side, or else [value] divided by [duration]. A reading in
  * which the value is the rate comes before the others: `5/blip` for `3 z` are three blips if `z` can mean blips. If the
  * other side is in the unit in the numerator, it is what the rate counts: `8 z/blip` for `40 z` are five blips.
+ * With [isPriceUnlikely] every other meaning of the text comes before a division by a price.
  */
-public fun Algebra.spread(value: Operand, duration: Operand): Outcome = when {
+public fun Algebra.spread(value: Operand, duration: Operand, isPriceUnlikely: Boolean = false): Outcome = when {
     value.isRateOf(duration) && duration.sideOf(value) == RateSide.Above -> divide(duration, value)
     value.isRateFor(duration) -> multiply(value, duration)
     duration.isRateFor(value) -> multiply(value, duration).asFallback()
     value.isRateOf(duration) -> divide(duration, value).asFallback()
-    else -> divide(value, duration).asFallback()
+    else -> divide(value, duration).asFallback(isUnlikely = isPriceUnlikely && duration.isPrice)
 }
 
 /** Whether a denominator of this rate, written or implied by its unit, is the [amount] or a factor of it. */
@@ -47,8 +48,12 @@ public fun Operand.isRateOf(amount: Operand): Boolean {
 public fun Algebra.cancelOrDivide(value: Operand, divisor: Operand): Outcome = when {
     value.type.isMoment || divisor.type.kind != ValueType.Kind.Quantity -> incompatible
     cancels(value, divisor) -> multiply(value, divisor)
-    else -> divide(value, divisor).asFallback()
+    else -> divide(value, divisor).asFallback(isUnlikely = divisor.isPrice)
 }
+
+/** Nobody divides by a price, so a word that also has another meaning before one more likely has that one. */
+private val Operand.isPrice: Boolean
+    get() = node.unitFactors().singleOrNull()?.unit?.standard != null
 
 /**
  * Whether this is a rate that the [amount] uses as a whole: `5/blip`, `5 zorks / 3 blips` or `5 zorks / 12`. A word

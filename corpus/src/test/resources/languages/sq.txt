@@ -50,6 +50,7 @@ dy mijë euro në franga zvicerane | 2000 EUR → CHF
 ora 15:00 në Tiranë | December 30, 2026, 3:00 pm Luxembourg → Tirana
 15:00 me kohën e Tokios | December 31, 2026, 3:00 pm Tokyo
 ora 15:00 e Tiranës në Nju Jork | December 30, 2026, 3:00 pm Tirana → New York
+sa eshte ora ne new york | December 30, 2026, 7:00 pm Luxembourg → New York
 ora 3 pasdite | December 30, 2026, 3:00 pm Luxembourg
 ora 8 e mëngjesit | December 30, 2026, 8:00 am Luxembourg
 8 e mbrëmjes | December 30, 2026, 8:00 pm Luxembourg

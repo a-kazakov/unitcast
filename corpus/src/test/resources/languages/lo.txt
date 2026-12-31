@@ -1,0 +1,75 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 ໄມເປັນກິໂລແມັດ | 5 miles → kilometers
+5 ໄມເທົ່າກັບຈັກກິໂລແມັດ | 5 miles → kilometers
+100 ໂດລາເທົ່າກັບຈັກກີບ | 100 USD → LAK
+100 ໂດລ່າເປັນກີບ | 100 USD → LAK
+1.000.000 ກີບເປັນບາດ | 1.000.000 LAK → THB
+500 ບາດເທົ່າກັບຈັກກີບ | 500 THB → LAK
+ໜຶ່ງແສນກີບເປັນໂດລາ | 100.000 LAK → USD
+ຫ້າໝື່ນກີບໄດ້ຈັກບາດ | 50.000 LAK → THB
+2 ລ້ານກີບເປັນໂດລາ | 2.000.000 LAK → USD
+1,5 ລ້ານກີບເປັນໂດລາ | 1.500.000 LAK → USD
+ຫ້າສິບພັນກີບ | 50.000 LAK
+20 ໂດລາເປັນເອີໂຣ | 20 USD → EUR
+100 ຢວນເປັນກີບ | 100 CNY → LAK
+5 ຟຸດ 7 ນິ້ວເປັນຊັງຕີແມັດ | 5 feet + 7 inches → centimeters
+170 ຊມ ເປັນຟຸດ | 170 centimeters → feet
+60 ກິໂລເປັນປອນ | 60 kilograms → pounds
+120 ປອນເທົ່າກັບຈັກກິໂລ | 120 pounds → kilograms
+3 ຂີດເທົ່າກັບຈັກກຣາມ | 3 hectograms → grams
+1 ໂຕນເທົ່າກັບຈັກກິໂລ | 1 metric ton → kilograms
+37 ອົງສາເຊເປັນຟາເຣນຮາຍ | 37 degrees Celsius → degrees Fahrenheit
+38 ອົງສາ | 38 degrees Celsius
+20°C ເປັນຟາເຣນຮາຍ | 20 degrees Celsius → degrees Fahrenheit
+2 ລິດເທົ່າກັບຈັກມິນລີລິດ | 2 liters → milliliters
+3 ບ່ວງແກງເປັນ ml | 3 US tablespoons → milliliters
+3 ໄຮ່ເທົ່າກັບຈັກຕາແມັດ | 3 rai → meters^2
+2 ເຮັກຕາເປັນຕາແມັດ | 2 hectares → meters^2
+800 ຕາແມັດເປັນໄຮ່ | 800 meters^2 → rai
+20% ຂອງ 500 | 20% × 500
+20 ເປີເຊັນຂອງ 80.000 ກີບ | 20% × 80.000 LAK
+ຮ້ອຍລະ 20 ຂອງ 500 | 20% × 500
+80.000 ກີບຫຼຸດ 20% | 80.000 LAK − 20% × 80.000 LAK
+80 ໂດລາສ່ວນຫຼຸດ 20% | 80 USD − 20% × 80 USD
+60 ກິໂລແມັດຕໍ່ຊົ່ວໂມງ | 60 kilometers/hour
+100 ກມ/ຊມ ເປັນແມັດຕໍ່ວິນາທີ | 100 kilometers/hour → meters/second
+ກິໂລລະ 20.000 ກີບ | 20.000 LAK/kilogram
+100 ກິໂລແມັດໃນ 2 ຊົ່ວໂມງ | 100 kilometers ÷ 2 hours
+3 ໂມງແລງເວລາໂຕກຽວ | December 31, 2026, 15:00 Tokyo
+ບ່າຍ 3 ໂມງເວລາໂຕກຽວ | December 31, 2026, 15:00 Tokyo
+9 ໂມງເຊົ້າຢູ່ນິວຢອກ | December 30, 2026, 9:00 New York
+6 ໂມງແລງ | December 30, 2026, 18:00 Luxembourg
+8 ໂມງຄ່ຳ | December 30, 2026, 20:00 Luxembourg
+10 ໂມງກາງຄືນ | December 30, 2026, 22:00 Luxembourg
+9 ໂມງເຄິ່ງຕອນເຊົ້າ | December 30, 2026, 9:30 Luxembourg
+ຢູ່ປາຣີຈັກໂມງແລ້ວ | December 30, 2026, 19:00 Luxembourg → Paris
+ເວລາລອນດອນ | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
+ອີກ 3 ມື້ | December 30, 2026 + 3 days
+3 ມື້ທີ່ແລ້ວ | December 30, 2026 − 3 days
+ອີກ 2 ອາທິດ | December 30, 2026 + 2 weeks
+ວັນຈັນໜ້າ | January 4, 2027
+ວັນສຸກອາທິດໜ້າ | January 8, 2027
+ວັນສຸກແລ້ວ | December 25, 2026
+ວັນສຸກທີ່ຜ່ານມາ | December 25, 2026
+ມື້ອື່ນ 9 ໂມງເຊົ້າ | December 31, 2026, 9:00 Luxembourg
+15 ມັງກອນ 2026 | January 15, 2026
+ວັນທີ 15 ມັງກອນ 2026 | January 15, 2026
+ວັນທີ 15 ເດືອນມັງກອນ ປີ 2026 | January 15, 2026
+15/1/2026 | January 15, 2026
+9 ໂມງເຊົ້າຫາ 5 ໂມງແລງ | 17:00 − 9:00
+ຮາກຂັ້ນສອງຂອງ 16 | sqrt(16)
+ຮາກຂັ້ນສາມຂອງ 27 | cbrt(27)
+2 ກຳລັງ 10 | 2^10
+100 ຫານ 4 | 100 ÷ 4
+12 ຄູນ 15 | 12 × 15
+ສິບສອງຄູນສິບຫ້າ | 12 × 15
+5 ບວກ 7 ລົບ 2 | 5 + 7 − 2
+2 ຊົ່ວໂມງເຄິ່ງເປັນນາທີ | 2 hours + 0,5 hours → minutes
+ເຄິ່ງຊົ່ວໂມງ | (1 ÷ 2) hours
+ໜຶ່ງຮ້ອຍຊາວຫ້າກິໂລແມັດເປັນໄມ | 125 kilometers → miles
+໒໕ ກິໂລແມັດເປັນໄມ | 25 kilometers → miles
+100 ແຮງມ້າເປັນກິໂລວັດ | 100 metric horsepower → kilowatts
+ຊິນ 30 ອົງສາ | sin(30 degrees)
+2 ທຸ່ມ | December 30, 2026, 20:00 Luxembourg
+ຫຼຸດ 20% ຈາກ 80 | 80 − 20% × 80
+80 ຫຼຸດ 20% | 80 − 20% × 80

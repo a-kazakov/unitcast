@@ -35,6 +35,7 @@
 16の平方根 | sqrt(16)
 ルート2 | sqrt(2)
 100馬力をkWに | 100 metric horsepower → kilowatts
+トゥルクの時間 | December 30, 2026, 19:00 Luxembourg → Turku
 明日15時 | December 31, 2026, 15:00 Luxembourg
 100gあたり250円 | 250 JPY ÷ 100 grams
 夜12時 | December 30, 2026, 0:00 Luxembourg
@@ -54,6 +55,8 @@
 1:30は何分 | 1 hour + 30 minutes → minutes
 9時から17時まで何時間 | 17:00 − 9:00 → hours
 9時-17時 時間で | 17:00 − 9:00 → hours
+9から17まで | 17:00 − 9:00
+12月25日まであと何日 | December 25, 2027 − December 30, 2026 → days
 20弗は何円 | 20 USD → JPY
 2斤は何グラム | 2 kin → grams
 8帖は何平米 | 8 tatami → meters^2
@@ -61,3 +64,4 @@
 10平方メートルは何ft² | 10 meters^2 → feet^2
 8畳は何平米 | 8 tatami → meters^2
 6 坪をm²に | 6 tsubo → meters^2
+3メートルかける4メートル | 3 meters × 4 meters

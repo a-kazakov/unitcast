@@ -1,0 +1,60 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 milles en km | 5 miles → kilometers
+5 milles a quilòmetres | 5 miles → kilometers
+quants km són 5 milles | 5 miles → kilometers
+quants ml té una tassa | 1 US cup → milliliters
+1,80 m en peus | 1,80 meters → feet
+5 peus i 3 polzades en cm | 5 feet + 3 inches → centimeters
+80 metres quadrats en peus quadrats | 80 meters^2 → feet^2
+180 lliures en quilos | 180 pounds → kilograms
+2 tones en kg | 2 metric tons → kilograms
+2 tasses en ml | 2 US cups → milliliters
+20 dòlars en euros | 20 USD → EUR
+20 lliures en euros | 20 GBP → EUR
+50 cèntims en dòlars | 50 euro cents → dòlars (USD)
+1000 pessetes en euros | 1000 ESP → EUR
+1.234,56 € en dòlars | 1234,56 EUR → dòlars (USD)
+mil cinc-cents euros en dòlars | 1500 EUR → dòlars (USD)
+dos milions d'euros en dòlars | 2.000.000 EUR → dòlars (USD)
+cent vint-i-cinc quilòmetres en milles | 125 kilometers → miles
+37 graus en fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+20% de 500 | 20% × 500
+20 per cent de 500 | 20% × 500
+20% de descompte sobre 80 € | 80 EUR − 20% × 80 EUR
+80 € amb un 20% de descompte | 80 EUR − 20% × 80 EUR
+80 euros més 21% | 80 EUR + 21% × 80 EUR
+60 km per hora | 60 kilometers/hour
+12 euros el quilo | 12 EUR/kilogram
+240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+100 cavalls en kW | 100 metric horsepower → kilowatts
+2 hores i mitja en minuts | 2 hours + 0,5 hours → minutes
+mitja hora en segons | (1 ÷ 2) hours → seconds
+tres quarts d'hora en minuts | (3 ÷ 4) hours → minutes
+15:00 hora de Tòquio | December 31, 2026, 15:00 Tokyo
+les 9 del matí a Londres | December 30, 2026, 9:00 Luxembourg → London, United Kingdom
+a les tres de la tarda | December 30, 2026, 15:00 Luxembourg
+demà a les 15:00 | December 31, 2026, 15:00 Luxembourg
+15 de gener de 2026 | January 15, 2026
+1 d'abril de 2026 | April 1, 2026
+1 d'octubre del 2026 | October 1, 2026
+15/01/2026 | January 15, 2026
+d'aquí a 3 dies | December 30, 2026 + 3 days
+fa 3 dies | December 30, 2026 − 3 days
+dilluns que ve | January 4, 2027
+dilluns vinent | January 4, 2027
+el pròxim dilluns | January 4, 2027
+de 9:00 a 17:30 | 17:30 − 9:00
+deu per tres més dos | 10 × 3 + 2
+100 dividit per 4 | 100 ÷ 4
+arrel quadrada de 16 | sqrt(16)
+arrel cúbica de 27 | cbrt(27)
+sinus de 30 graus | sin(30 degrees)
+quants grams té una lliura | 1 pound → grams
+quants cm té una polzada | 1 inch → centimeters
+quants grams té el quilo | 1 kilogram → grams
+descompte 20% sobre 80 | 80 − 20% × 80
+descompte del 20% en 80 | 80 − 20% × 80
+80 amb 20% de descompte | 80 − 20% × 80
+deu per tres | 10 × 3
+2 hores i mitja quants minuts són | 2 hours + 0,5 hours → minutes
+4 àrees en metres quadrats | 4 square decameters → meters^2

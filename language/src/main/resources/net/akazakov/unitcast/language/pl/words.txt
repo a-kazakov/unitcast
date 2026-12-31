@@ -1,5 +1,5 @@
 # The Polish words. The header of ../common/words.txt explains the lines.
-silent: we, ile to jest, ile to, ile jest, ile kosztuje, ile wynosi, ile, przelicz, zamień, konwertuj, oblicz, policz, proszę, najbliższy, najbliższa, najbliższą, najbliższe
+silent: we, ile to jest, ile to, ile jest, ile kosztuje, ile wynosi, ile, przelicz, zamień, konwertuj, oblicz, policz, proszę, najbliższy, najbliższa, najbliższą, najbliższe, jest
 # --- words of rules
 per: na, za, w, od
 per-after: -

@@ -1,0 +1,62 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: MN . , year 24
+plural one: n = 1
+month 1: нэгдүгээр сар, Нэгдүгээр сар, 1-р сар
+month 2: хоёрдугаар сар, Хоёрдугаар сар, 2-р сар
+month 3: гуравдугаар сар, Гуравдугаар сар, 3-р сар
+month 4: дөрөвдүгээр сар, Дөрөвдүгээр сар, 4-р сар
+month 5: тавдугаар сар, Тавдугаар сар, 5-р сар
+month 6: зургаадугаар сар, Зургаадугаар сар, 6-р сар
+month 7: долоодугаар сар, Долоодугаар сар, 7-р сар
+month 8: наймдугаар сар, Наймдугаар сар, 8-р сар
+month 9: есдүгээр сар, Есдүгээр сар, 9-р сар
+month 10: аравдугаар сар, Аравдугаар сар, 10-р сар
+month 11: арван нэгдүгээр сар, Арван нэгдүгээр сар, 11-р сар
+month 12: арван хоёрдугаар сар, Арван хоёрдугаар сар, 12-р сар
+weekday 1: Даваа, даваа, Да
+last-weekday 1: өнгөрсөн даваа гараг
+this-weekday 1: энэ даваа гараг
+next-weekday 1: ирэх даваа гараг
+weekday 2: Мягмар, мягмар, Мя
+last-weekday 2: өнгөрсөн мягмар гараг
+this-weekday 2: энэ мягмар гараг
+next-weekday 2: ирэх мягмар гараг
+weekday 3: Лхагва, лхагва, Лх
+last-weekday 3: өнгөрсөн лхагва гараг
+this-weekday 3: энэ лхагва гараг
+next-weekday 3: ирэх лхагва гараг
+weekday 4: Пүрэв, пүрэв, Пү
+last-weekday 4: өнгөрсөн пүрэв гараг
+this-weekday 4: энэ пүрэв гараг
+next-weekday 4: ирэх пүрэв гараг
+weekday 5: Баасан, баасан, Ба
+last-weekday 5: өнгөрсөн баасан гараг
+this-weekday 5: энэ баасан гараг
+next-weekday 5: ирэх баасан гараг
+weekday 6: Бямба, бямба, Бя
+last-weekday 6: өнгөрсөн бямба гараг
+this-weekday 6: энэ бямба гараг
+next-weekday 6: ирэх бямба гараг
+weekday 7: Ням, ням, Ня
+last-weekday 7: өнгөрсөн ням гараг
+this-weekday 7: энэ ням гараг
+next-weekday 7: ирэх ням гараг
+from-today 0: өнөөдөр
+from-today 1: маргааш
+from-today 2: нөгөөдөр
+from-today -1: өчигдөр
+from-today -2: уржигдар
+before-noon: ү.ө., ү.ө, AM
+after-noon: ү.х., ү.х, PM
+date: {year} оны {month}ын {day}
+time: {time} {half}
+ahead year: {0} жилийн дараа
+ahead day: {0} өдрийн дараа
+ahead hour: {0} цагийн дараа
+ahead minute: {0} минутын дараа
+ahead second: {0} секундын дараа
+passed year: {0} жилийн өмнө
+passed day: {0} өдрийн өмнө
+passed hour: {0} цагийн өмнө
+passed minute: {0} минутын өмнө
+passed second: {0} секундын өмнө

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">af</string>
+
+    <string name="query">Navraag</string>
+    <string name="query_hint">Skakel om of bereken</string>
+    <string name="clear">Vee uit</string>
+    <string name="copy">Kopieer</string>
+    <string name="copied">Gekopieer</string>
+    <string name="copy_ways">Maniere om te kopieer</string>
+    <string name="copy_number">Net die getal</string>
+    <string name="copy_with_units">Getal met eenhede</string>
+    <string name="copy_formatted">Geformateer</string>
+    <string name="copy_precise">Hoë presisie, syfers: %1$s</string>
+    <string name="history">Geskiedenis</string>
+    <string name="no_history">Jou navrae sal hier wees</string>
+    <string name="back">Terug</string>
+    <string name="clear_history">Vee uit</string>
+    <string name="history_cleared">Geskiedenis is uitgevee</string>
+    <string name="undo">Ontdoen</string>
+    <string name="use_again">Gebruik weer</string>
+    <string name="rates_of">Koerse van\n%1$s</string>
+    <string name="unix_time">Unix-tyd</string>
+
+    <string name="how_it_works">Tik ’n omskakeling of ’n berekening in gewone woorde.</string>
+    <string name="try_this">Probeer dit:</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>6 vt in cm</item>
+        <item>95 °F</item>
+        <item>20% afslag op 80</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Londen</item>
+    </string-array>
+
+    <string name="unfinished">Die navraag is nie klaar nie</string>
+    <string name="unknown_word">Onbekende woord</string>
+    <string name="invalid_number">Nie ’n geldige getal of datum nie</string>
+    <string name="missing_operator">’n Bewerkingsteken ontbreek hier</string>
+    <string name="syntax">Dit pas nie hier nie</string>
+    <string name="incompatible_units">Hierdie eenhede pas nie bymekaar nie</string>
+    <string name="too_complex">Die navraag is te lank</string>
+    <string name="undefined">Ongedefinieer</string>
+    <string name="out_of_domain">Daar is geen resultaat vir hierdie waarde nie</string>
+    <string name="too_large">Die getal is te groot</string>
+    <string name="missing_rate">Daar is geen wisselkoers vir hierdie geldeenheid nie</string>
+
+    <string name="settings">Instellings</string>
+    <string name="languages">Tale</string>
+    <string name="languages_explained">Navrae word in hierdie tale verstaan. Hul volgorde maak net saak as nóg die navraag nóg jou geskiedenis wys wat \'n woord beteken.</string>
+    <string name="add_language">Voeg taal by</string>
+    <string name="search_language">Soek</string>
+    <string name="no_such_language">Geen so ’n taal nie</string>
+    <string name="remove_language">Verwyder %1$s</string>
+    <string name="move_up">Skuif op</string>
+    <string name="move_down">Skuif af</string>
+    <string name="exchange_rates">Wisselkoerse</string>
+    <string name="update_rates">Werk wisselkoerse by</string>
+    <string name="rates_updated">Wisselkoerse is bygewerk</string>
+    <string name="rates_unchanged">Die wisselkoerse het nie verander nie</string>
+    <string name="rates_not_updated">Die wisselkoerse kon nie bygewerk word nie</string>
+    <string name="version">Weergawe</string>
+
+    <string name="about">Oor die app</string>
+    <string name="source_code">Bronkode</string>
+    <string name="privacy_policy">Privaatheidsbeleid</string>
+    <string name="licences">Lisensies</string>
+    <string name="data_and_libraries">Data en biblioteke</string>
+    <string name="places">Plekke</string>
+    <string name="names_of_units">Name van eenhede en datums</string>
+    <string name="libraries">Biblioteke</string>
+</resources>

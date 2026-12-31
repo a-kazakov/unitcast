@@ -29,6 +29,7 @@
 500 ብር በኪሎ | 500 ETB/kilogram
 15:00 በቶኪዮ ሰዓት | December 31, 2026, 3:00 pm Tokyo
 3 PM ቶኪዮ | December 31, 2026, 3:00 pm Tokyo
+ስንት ሰዓት ነው በዱባይ | December 30, 2026, 7:00 pm Luxembourg → Dubai
 ከ3 ቀን በኋላ | December 30, 2026 + 3 days
 ከ3 ቀን በፊት | December 30, 2026 − 3 days
 ከሁለት ሳምንት በፊት | December 30, 2026 − 2 weeks

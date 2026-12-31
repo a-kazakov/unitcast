@@ -1,12 +1,12 @@
 # The Dutch words. The header of ../common/words.txt explains the lines.
-silent: aanstaande, komende, aankomende, hoeveel is, hoeveel zijn, hoeveel, wat is, wat zijn, wat kost, hoe veel, reken om, omrekenen, omgerekend, omzetten, zet om, converteer, converteren, bereken, alstublieft, alsjeblieft, aub, de, het
+silent: aanstaande, komende, aankomende, hoeveel is, hoeveel zijn, hoeveel, wat is, wat zijn, wat kost, hoe veel, reken om, omrekenen, omgerekend, omzetten, zet om, converteer, converteren, bereken, alstublieft, alsjeblieft, aub, de, het, zijn, is
 # --- words of rules
 per: per, de, het, een, elke, elk, iedere, ieder, 't
 per-after: -
 how-many: hoeveel, hoeveel zijn
 for: voor, gedurende, over
 for-after: -
-over: over, onder, door
+over: onder, door
 in: in, is, zijn, zit er in, zitten er in, zit in, zitten in, gaan er in, gaat er in, gaan in, is gelijk aan, staat gelijk aan
 to: naar, tot
 into: -

@@ -1,5 +1,5 @@
 # The Bosnian words. The header of ../common/words.txt explains the lines. The Cyrillic words follow the Latin ones.
-silent: popustom, koliko je, koliko su, koliko ima, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvoriti, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko, попустом, колико је, колико су, колико има, колико износи, колико кошта, колико, износи, претвори, претворити, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око
+silent: popustom, koliko je, koliko su, koliko ima, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvoriti, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko, попустом, колико је, колико су, колико има, колико износи, колико кошта, колико, износи, претвори, претворити, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, su, je, су, је
 # --- words of rules
 per: na, u, za, svaki, svaka, svaku, на, у, за, сваки, свака, сваку
 per-after: -

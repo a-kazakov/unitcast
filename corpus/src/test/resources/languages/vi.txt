@@ -32,6 +32,7 @@
 35.000đ/kg | 35.000 VND/kilogram
 3 giờ chiều giờ Tokyo | December 31, 2026, 15:00 Tokyo
 mấy giờ ở Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
+giờ ở Mỹ | December 30, 2026, 19:00 Luxembourg → Washington D.C.
 8 giờ sáng giờ Việt Nam ở Paris | December 31, 2026, 8:00 Ho Chi Minh → Paris
 8h30 sáng | December 30, 2026, 8:30 Luxembourg
 17h30 giờ Hà Nội | December 31, 2026, 17:30 Hanoi

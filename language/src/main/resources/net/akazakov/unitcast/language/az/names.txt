@@ -1,0 +1,145 @@
+# Azerbaijani names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*piece|dənə,dene,ədəd
+*AZN|manat
+*tonne|ton
+*celsius|dərəcə Selsi
+&week:hft,day:g,hour:saat,minute:dəq,second:san
+gram|qram|q|~q,qr
+parsec|parsek|pc|
+nautical-mile|dəniz mili|nmi|deniz mili
+carat|karat|ct|
+grain|qran|gr|
+stone|stoun||
+fathom|dəniz sajını|fth|fth
+tonne|ton|t|metrik ton
+short-ton|qısa ton|tn|ABŞ tonu
+long-ton|uzun ton||ingilis tonu,İngiltərə tonu
+troy-ounce|troya unsiyası|oz t|oz t,troy unsiyası
+celsius|dərəcə Selsi|°C|Selsi,Selsi dərəcəsi,Selsi dərəcə,Selsiy,Selsius,derece Selsi,Selsiyə
+fahrenheit|dərəcə Farenheyt|°F|Farenheyt,Farenheyt dərəcəsi,Farenheyt dərəcə,dərəcə Farengeyt,Farengeyt,Farengeyt dərəcəsi,derece Farenheyt,Fahrenheyt
+kelvin|kelvin|K|dərəcə Kelvin
+oil-barrel|barrel|bbl|barel,neft barreli
+imperial-gallon|ingilis qallonu|imp. qal|İmp. qallon,imp. qallon,İmp. qal
+imperial-pint|ingilis pintası|pt Imp.|
+pint|pint|pt|pinta
+fortnight|on dörd gün||iki həftəlik
+decade|onillik||dekada,dek
+century|əsr|əsr|yüzillik
+millennium|minillik||
+knot|uzel|kn|düyün
+light-speed|işıq sürəti|c|
+standard-gravity|sərbəstdüşmə təcili|g₀|g qüvvəsi
+pound-force|funt-qüvvə|lbf|güc funtu
+kilogram-force|kiloqram-qüvvə|kqq|kqq
+joule|coul|J|
+kilojoule|kilocoul|kJ|
+coulomb|kulon|C|kulomb
+watt|vatt|W|~Vt
+kilowatt|kilovatt|kW|kVt
+watt-hour|vatt-saat|Wh|~Vt·saat,~Vt⋅saat,~Vts
+kilowatt-hour|kilovatt-saat|kVt·saat|kWh,kVt⋅saat,kVts,kVt saat,kVt-saat,kvt/saat
+ampere-hour|amper-saat|Ah|
+hertz|hers|Hz|~Hs
+ohm|om|Ω|
+kilowatt-hour-per-100-km|kilovatt-saat/100 kilometr|kWh/100 km|kWh/100km,kWh/100 km,kVt·saat/100 km,kVtst/100km
+btu|Britaniya istilik vahidi|BTU|Britaniya termal vahidi
+therm|term||ABŞ termal vahidi
+metric-horsepower|at gücü|a.g.|a.g.,a.g,a.q.,a.q,at qüvvəsi
+horsepower|mexaniki at gücü|hp|
+arcminute|qövs dəqiqəsi|arcmin|&dəqiqə,&dəq
+arcsecond|qövs saniyəsi|arcsec|&saniyə,&san
+degree|dərəcə|°|dər,derece
+person|nəfər|nəf.|nəf.,nəf,adam,şəxs,nefer
+user|istifadəçi||
+item|element||
+piece|ədəd|əd.|əd.,əd,dənə,parça,tikə,eded
+token|token||
+decibel|desibel|dB|
+US-cent|ABŞ senti|¢|sent
+EUR-cent|avrosent||avro senti,sent
+penny|pens||penni
+kopeck|Rusiya qəpiyi||
+revolution|dövrə|döv.|döv
+turn|tam dövr||
+beat|vurğu||zərbə
+angstrom|anqstrem|Å|
+league|liqa||lye
+cubit|dirsək||
+hand|ovuc||
+torr|torr|Torr|
+gradian|qrad|gon|qon
+curie|küri|Ci|
+roentgen|rentgen|R|
+rem|rem|rem|
+erg|erq|erg|
+diopter|dioptriya|dpt|
+ton-of-tnt|ton trotil|t TNT|ton TNT
+ton-of-oil|ton neft ekvivalenti|tne|tne
+funt|girvənkə||rus funtu
+pood|pud||
+arshin|arşın||
+sazhen|sajın||
+vershok|verşok||
+verst|verst||
+square-decameter|sot||
+>0.5 hour|yarım saat
+>kilometer/hour|km/s,km/saat,km saat
+>meter^2|m kvadrat,kv metr,kv. metr,kv. m,kvm,m kv,metr kvadrat
+>meter^3|m kub,kub. metr,kub m,m kub,metr kub,kub,kubmetr
+>kilometer^2|kv. km
++meter|m.
++centimeter|sm,sm.,santi
++kilometer|km.
++foot|ayaq
++kilogram|kilo,kiloqramm,kq.
++liter|l.
++cup|fincan
++tablespoon|yemək qaşığı
++hour|sa
++minute|deqiqe
++second|saniye,sek
++week|hefte
++celsius|dərəcə,derece,dərəcə C,selsidə
++fahrenheit|dərəcə
++ounce|uns
+=USD||dollar,ABŞ dolları,Amerika dolları,dolar
+=EUR||avro,yevro,euro
+=JPY||yen,iyena,yapon yeni
+=GBP||funt sterlinq,funt sterlinqi,ingilis funtu,sterlinq,funt
+=CNY||yuan,Çin yuanı
+=CHF||frank,İsveçrə frankı
+=INR||rupi,Hindistan rupisi
+=TRY||lirə,lira,türk lirəsi,türk lirası,Türkiyə lirəsi
+=AED||dirhəm,dirhem
+=SAR||Səudiyyə rialı
+=RUB||rubl,Rusiya rublu,rus rublu,ruble
+=IRR||rial,İran rialı
+=UZS||özbək somu
+=UAH||qrivna,qrivnya
+=KZT||tenge,təngə,qazax tengesi
+=AZN|man,man.|manat,Azərbaycan manatı
+=TMT||manat,Türkmənistan manatı
+=GEL||lari,gürcü larisi
+=AMD||dram
+=BTC||bitkoin,bitkoyn,bitcoin
+liter-per-100-km|litr/100 km|l/100 km|l/100km,l/100 km,100 km-ə litr
+koku|yapon kokusu||
+>centimeter^2|sm kvadrat,santimetr kvadrat,kv. sm,kv sm
+>centimeter^3|sm kub,santimetr kub,kub sm,kub. sm
+>kilometer^2|km kvadrat,kilometr kvadrat
+AZN-cent|qəpik|qəp.|qepik,qəp
+*megabyte|mb
+*gigabyte|gb
+*terabyte|tb
+>/kilogram|<kilosu,<kiloqramı
+>/liter|<litri
+>/piece|<dənəsi,<ədədi
+>mile/hour|=mph
+>mile/gallon|=mpg
++second|saniyəyə
++minute|dəqiqəyə
++hour|saata
+%average|orta
+%julian|Yuli ili
+%twelfth|365 günün on ikidə biri

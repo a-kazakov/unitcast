@@ -44,6 +44,7 @@ een half uur in seconden | (1 ÷ 2) hours → seconds
 drie kwartier in minuten | 45 minutes → minutes
 15:00 Tokio | December 31, 2026, 15:00 Tokyo
 15:00 Nederlandse tijd in New York | December 30, 2026, 15:00 Amsterdam → New York
+hoe laat is het in Tokio | December 30, 2026, 19:00 Luxembourg → Tokyo
 3 uur 's middags | December 30, 2026, 15:00 Luxembourg
 morgen om 15:00 | December 31, 2026, 15:00 Luxembourg
 morgen om 3 uur | December 31, 2026, 3:00 Luxembourg

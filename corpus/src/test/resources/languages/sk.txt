@@ -45,6 +45,7 @@ zľava 20 % na 80 eur | 80 EUR − 20% × 80 EUR
 jeden a pol hodiny v minútach | 1,5 hours → minutes
 pol hodiny v sekundách | (1 ÷ 2) hours → seconds
 koľko je hodín v Tokiu | December 30, 2026, 19:00 Luxembourg → Tokyo
+čas v Košiciach | December 30, 2026, 19:00 Luxembourg → Košice
 o tretej popoludní | December 30, 2026, 15:00 Luxembourg
 zajtra o 15:00 | December 31, 2026, 15:00 Luxembourg
 v piatok o 20:00 | January 1, 2027, 20:00 Luxembourg
@@ -83,3 +84,5 @@ zľava 20% z 80 | 80 − 20% × 80
 zľava 20% na 80 | 80 − 20% × 80
 80 so zľavou 20% | 80 − 20% × 80
 od 22 do 6 | December 31, 2026, 6:00 Luxembourg − December 30, 2026, 22:00 Luxembourg
+koľko gramov je v karáte | 1 carat → grams
+koľko litrov je v bareli | 1 oil barrel → liters

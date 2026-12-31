@@ -1,5 +1,5 @@
 # The Finnish words. The header of ../common/words.txt explains the lines.
-silent: :een, :iin, :hin, asti, saakka, _sta, _stä, paljonko on, paljonko, paljon on, paljonko maksaa, kuinka paljon on, kuinka paljon, kuinka monta, kuinka pitkä on, kuinka painava on, montako, monta, mitä on, mikä on, mitä, laske, muunna, muuta, muunnos, muunnettuna, vaihda, vaihdettuna, kiitos, noin, n., :sta, :stä, :n, :tä, :ta, luvun, maanantaina, _han, _hän, _ko, _kö, välillä, välissä, välinen
+silent: :een, :iin, :hin, asti, saakka, _sta, _stä, paljonko on, paljonko, paljon on, paljonko maksaa, kuinka paljon on, kuinka paljon, kuinka monta, kuinka pitkä on, kuinka painava on, montako, monta, mitä on, mikä on, mitä, laske, muunna, muuta, muunnos, muunnettuna, vaihda, vaihdettuna, kiitos, noin, n., :sta, :stä, :n, :tä, :ta, luvun, maanantaina, _han, _hän, _ko, _kö, välillä, välissä, välinen, on, ovat
 # --- words of rules
 per: per, joka, jokaista
 per-after: -

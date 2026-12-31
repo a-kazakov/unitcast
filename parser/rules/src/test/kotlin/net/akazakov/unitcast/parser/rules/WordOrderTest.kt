@@ -12,6 +12,18 @@ class WordOrderTest {
         assertMeanings(
             "5 bloops kiom blips" to "5 bloops → blips",
             "kiom blips in 5 bloops" to "5 bloops → blips",
+            "5 bloops kiom blips postea" to "5 bloops → blips",
+        )
+    }
+
+    @Test
+    fun `a half belongs to the unit before it if the next one is the target`() {
+        assertMeanings(
+            "5 zorks kajduono kiom zorklets" to "5 zorks + 0.5 zorks → zorklets",
+            "5 zorks duonajo kiom zorklets" to "5 zorks + 0.5 zorks → zorklets",
+            "5 zorks duonajo zorkletone" to "5 zorks + 0.5 zorks → zorklets",
+            "5 zorks and duono zorkletone" to "5 zorks + (1 ÷ 2) zorks → zorklets",
+            "5 zorks duonajo zorklets" to "5 zorks + (1 ÷ 2) zorklets",
         )
     }
 
@@ -150,6 +162,7 @@ class WordOrderTest {
         assertMeanings(
             "zork pere 20 blips" to "20 blips/zork",
             "3 zorks pere 20 blips" to "20 blips ÷ 3 zorks",
+            "gribble pere 20 blips" to "20 blips ÷ 1000 FRB",
             "20 blips 5 zorks daure" to "20 blips ÷ 5 zorks",
             "20 blips/zork 5 zorks daure" to "20 blips/zork × 5 zorks",
             "20 blips 5 blips/zork rapide" to "20 blips ÷ 5 blips/zork",
@@ -209,6 +222,7 @@ class WordOrderTest {
             "horo 15" to "Dudeka 29, 2026, 3:00 late home",
             "5 late" to "Dudeka 29, 2026, 5:00 late home",
             "5 late gribble" to "5 FRB",
+            "5 dua gribble" to "5 FRB",
             "tomorrow horo 15.30" to "Dudeka 30, 2026, 3:30 late home",
             "horo 15 far away" to "Dudeka 30, 2026, 3:00 late far away",
             "sunhoro 3 early" to "Dudeka 29, 2026, 9:00 early home",

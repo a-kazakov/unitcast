@@ -20,6 +20,7 @@
 15:00 за Токіо | December 31, 2026, 15:00 Tokyo
 завтра о 15:00 за Києвом | December 31, 2026, 15:00 Kyiv
 18:00 за київським часом у Лондоні | December 30, 2026, 18:00 Kyiv → London, United Kingdom
+котра зараз година у Варшаві | December 30, 2026, 19:00 Luxembourg → Warsaw
 через 3 дні | December 30, 2026 + 3 days
 3 дні тому | December 30, 2026 − 3 days
 через тиждень | December 30, 2026 + 1 week
@@ -79,4 +80,10 @@
 знижка 20% на 80 | 80 − 20% × 80
 знижка 20% від 80 | 80 − 20% × 80
 80 зі знижкою 20% | 80 × (100 − 20)%
+5kk грн | 5 000 000 UAH
 10 грн | 10 UAH
+3 м на 4 м | 3 meters × 4 meters
+4 години по 200 гривень за годину | 4 hours × 200 UAH/hour
+котра година у Новому Орлеані | December 30, 2026, 19:00 Luxembourg → New Orleans
+скільки грамів у караті | 1 carat → grams
+скільки літрів у барелі | 1 oil barrel → liters

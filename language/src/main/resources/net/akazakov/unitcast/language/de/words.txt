@@ -79,6 +79,7 @@ this: dieser, diesen, dieses, diesem, diese
 next: nächster, nächsten, nächstes, nächste, kommenden, kommender
 last: letzter, letzten, letztes, letzte, vergangenen
 place-ending: er>
+place New York: NYC
 place Vienna: Wiener
 # --- arithmetic
 plus: plus

@@ -34,6 +34,7 @@ två miljoner kronor i dollar | 2 000 000 SEK → dollar (USD)
 240 km i 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 kl 15:00 i Tokyo | December 30, 2026, 15:00 Luxembourg → Tokyo
 klockan 9:00 svensk tid i New York | December 30, 2026, 9:00 Stockholm → New York
+hur mycket är klockan i New York | December 30, 2026, 19:00 Luxembourg → New York
 i morgon kl 15:00 | December 31, 2026, 15:00 Luxembourg
 på lördag kl 20:00 | January 2, 2027, 20:00 Luxembourg
 15 januari 2026 | January 15, 2026

@@ -66,6 +66,7 @@
 15:00 ώρα Ελλάδος στη Νέα Υόρκη | December 30, 2026, 3:00 pm Athens, Greece → New York
 15:00 ώρα Λονδίνου | December 30, 2026, 3:00 pm London, United Kingdom
 15:00 στο Τόκιο | December 30, 2026, 3:00 pm Luxembourg → Tokyo
+τι ώρα έχει στο Λονδίνο | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
 3 μμ | December 30, 2026, 3:00 pm Luxembourg
 3 το απόγευμα | December 30, 2026, 3:00 pm Luxembourg
 στις 3 το μεσημέρι | December 30, 2026, 3:00 pm Luxembourg
@@ -132,3 +133,4 @@ sin(30 μοίρες) | sin(30 degrees)
 έκπτωση 20% σε 80 | 80 − 20% × 80
 έκπτωση 20% στα 80 | 80 − 20% × 80
 80 με έκπτωση 20% | 80 − 20% × 80
+2 ώρες και μισή πόσα λεπτά είναι | 2 hours + 0,5 hours → minutes

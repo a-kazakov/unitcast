@@ -1,5 +1,5 @@
 # The Croatian words. The header of ../common/words.txt explains the lines.
-silent: koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvorba, preračunaj, izračunaj, konvertiraj, molim, to je, oko
+silent: koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvorba, preračunaj, izračunaj, konvertiraj, molim, to je, oko, su, je
 # --- words of rules
 per: na, u, za, svaki, svaka, ima, ima u
 per-after: -
@@ -173,7 +173,7 @@ number 81: osamdeset i jedna, osamdeset i jedno
 number 82: osamdeset i dvije
 number 91: devedeset i jedna, devedeset i jedno
 number 92: devedeset i dvije
-number 1000: tisuća, tisuće, tisuću, tisućama, tis., tis, hiljada, hiljade
+number 1000: tisuća, tisuće, tisuću, tisućama, tis., tis, somova, hiljada, hiljade
 number 1000000: milijun, milijuna, milijuni, mil., milijon, milijona, milion, miliona
 number 1500000: milijun i pol, milijun ipo
 number 1500000000: milijardu i pol, milijarda i pol

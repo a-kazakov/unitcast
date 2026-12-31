@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import net.akazakov.unitcast.R
+import java.lang.Character.UnicodeScript
 
 /** Sofia Sans Extra Condensed: one file, whose weight can vary. */
 @OptIn(ExperimentalTextApi::class)
@@ -79,7 +80,7 @@ internal val SystemWords = SpanStyle(fontFamily = FontFamily.Default, fontSize =
 
 /**
  * The words of this text, from start to end, that need the font of the system. No word is in two fonts, and neither are
- * two words in Latin letters: if the poster font lacks an accent of one of them, all words are in the other font.
+ * two words in Latin, Greek or Cyrillic: if the poster font lacks a letter of one, all words are in the other font.
  */
 internal fun CharSequence.systemWords(): List<IntRange> {
     val words = buildList {
@@ -92,11 +93,13 @@ internal fun CharSequence.systemWords(): List<IntRange> {
         }
     }
     val missing = words.filter { word -> word.any { !isInPosterFont(this[it]) } }
-    val lacksAccents = missing.any { word -> word.any { !isInPosterFont(this[it]) && this[it].isLatin() } }
-    return if (lacksAccents) words else missing
+    val lacksLetters = missing.any { word -> word.any { !isInPosterFont(this[it]) && this[it].isOfPosterScript() } }
+    return if (lacksLetters) words else missing
 }
 
-private fun Char.isLatin(): Boolean = Character.UnicodeScript.of(code) == Character.UnicodeScript.LATIN
+private val posterScripts = setOf(UnicodeScript.LATIN, UnicodeScript.GREEK, UnicodeScript.CYRILLIC)
+
+private fun Char.isOfPosterScript(): Boolean = UnicodeScript.of(code) in posterScripts
 
 /** This text for a style of the poster font. */
 internal fun CharSequence.inPosterFont(): AnnotatedString {

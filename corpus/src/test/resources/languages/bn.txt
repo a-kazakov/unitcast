@@ -31,6 +31,7 @@
 ১ ভরি কত গ্রাম | 1 tola → grams
 সাড়ে তিন ঘণ্টা মিনিটে | 3.5 hours → minutes
 ৫০০-র ২০% | 20% × 500
+এখন মুম্বইতে কটা বাজে | December 30, 2026, 7:00 pm Luxembourg → India
 রাত ১২টা | December 30, 2026, 12:00 am Luxembourg
 ঘণ্টায় ৬০ কিমি | 60 kilometers/hour
 কেজিতে ১০০ টাকা | 100 BDT/kilogram
@@ -42,3 +43,12 @@
 ৮০তে ২০% ছাড় | 80 − 20% × 80
 ৮০ টাকায় ২০% ছাড় | 80 BDT − 20% × 80 BDT
 ২০% ছাড় ৮০ | 80 − 20% × 80
+ঘণ্টা প্রতি ৬০ কিমি | 60 kilometers/hour
+প্রতি ঘণ্টায় ৬০ কিমি | 60 kilometers/hour
+প্রতি কেজি ১২০ টাকা | 120 BDT/kilogram
+মাসে ২০০০০ টাকা | 20,000 BDT/30 days
+৫ সপ্তাহে কত দিন | 5 weeks → days
+২ বছরে কত মাস | 2 × 365 days → months (30 days) (mo)
+মাসে কত দিন | 30 days → days
+9 থেকে 17 পর্যন্ত | 5:00 pm − 9:00 am
+২৫ ডিসেম্বর পর্যন্ত কত দিন বাকি | December 25, 2027 − December 30, 2026 → days

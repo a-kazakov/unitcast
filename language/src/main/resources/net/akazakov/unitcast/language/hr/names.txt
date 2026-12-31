@@ -177,7 +177,7 @@ quintal|one=kvintal;few=kvintala;kvintala||
 >0.25 kilogram|četvrt kile
 # One of a unit: these are not counted after the word for "how many", which also asks "how much".
 ?|sat,dan,tjedan,mjesec,metar,kilometar,centimetar,milimetar,jard,palac,inč,gram,kilogram,galon,mililitar,decilitar,hektar,bajt,kilobajt,megabajt,gigabajt,terabajt,džul,vat,kilovat,dolar,euro,franak,dinar,forint,rubalj,jen,juan
-?|in|sekundi,minuti,satu,danu,tjednu,mjesecu,godini,metru,kilometru,centimetru,milimetru,milji,jardu,stopi,palcu,inču,gramu,kilogramu,toni,unci,funti,litri,mililitru,decilitru,galonu,hektaru,bajtu,kilobajtu,megabajtu,gigabajtu,terabajtu,kaloriji,kilokaloriji,vatu,kilovatu,dolaru,euru,franku,dinaru,forinti,rublju,jenu,juanu,kruni,kuni
+?|in|sekundi,minuti,satu,danu,tjednu,mjesecu,godini,metru,kilometru,centimetru,milimetru,milji,jardu,stopi,palcu,inču,gramu,kilogramu,toni,unci,funti,litri,mililitru,decilitru,galonu,hektaru,bajtu,kilobajtu,megabajtu,gigabajtu,terabajtu,kaloriji,kilokaloriji,vatu,kilovatu,dolaru,euru,franku,dinaru,forinti,rublju,jenu,juanu,kruni,kuni,karatu,pinti,kvarti,barelu,atmosferi,baru,kvintalu
 +centimeter|centimetru
 +millimeter|milimetru
 +acre|akru
@@ -191,3 +191,10 @@ quintal|one=kvintal;few=kvintala;kvintala||
 %average|prosjek
 %julian|julijanska godina
 %twelfth|dvanaestina od 365 dana
++carat|karatu
++pint|pinti
++quart|kvarti
++oil-barrel|barelu
++atmosphere|atmosferi
++bar|baru
++quintal|kvintalu

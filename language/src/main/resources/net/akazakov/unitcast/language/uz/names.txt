@@ -1,0 +1,449 @@
+# Uzbek names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*gram|gr
+*tonne|t,tonna
+*piece|dona,ta
+*UZS|so'm,som,sum,сўм,сум
+*GBP|sterling
+square-decameter|sotix||sotih,sotiq
+quintal|sentner||
+&week:hafta,day:kun,hour:soat,minute:daq,second:son
+^kilo|kilo|
+gram|gramm|g|~g,gram,gr,gr.
+inch|dyuym|dyuym|duym,dy
+light-year|yorug‘lik yili|ly|
+astronomical-unit|astronomik birlik|AU|a.b.
+parsec|parsek|pc|pk
+nautical-mile|dengiz mili|nmi|den. mili
+tonne|tonna|t|
+short-ton|amerika tonnasi|tn|amer. t
+long-ton|ingliz tonnasi||
+stone|stoun|st|
+carat|karat|ct|kar
+troy-ounce|troya unsiyasi|oz t|oz t
+centimeter|santimetr|sm|cm,santi
+imperial-gallon|ingliz galloni|imp gal|imp. gallon,imp. gal.
+imperial-pint|ingliz pintasi|imp pt|
+acre-foot|akr-fut|ac ft|akrofut
+second|soniya|son.|son,sekund,sek,sek.
+minute|daqiqa|daq.|daq,minut,min.
+decade|dekada||o‘n yillik,o‘nyillik
+millennium|mingyillik||ming yillik
+fortnight|fortnayt||
+celsius|Selsiy darajasi|°C|daraja Selsiy,gradus Selsiy,Selsiy,Selsiy gradus,Selsiy bo'yicha,gradus Selsiy bo'yicha,Tselsiy,daraja,gradus,grad
+fahrenheit|Farengeyt darajasi|°F|daraja Farengeyt,gradus Farengeyt,Farengeyt,Farengeyt bo'yicha,Fahrenheit,Farangeyt,daraja,gradus
+degree|burchak gradusi|°|gradus,daraja,grad
+arcminute|yoy daqiqasi|arcmin|&daqiqa,&daq,&minut
+arcsecond|yoy soniyasi|arcsec|&soniya,&son,&sekund
+light-speed|yorug‘lik tezligi|c|!c
+standard-gravity|erkin tushish tezlanishi|g₀|
+kilogram-force|kilogramm-kuch|kgk|kgk
+btu|Britaniya issiqlik birligi|BTU|
+therm|term||AQSH termi
+watt|vatt|Vt|~Vt
+watt-hour|vatt-soat|Wh|~Vt-soat,~Vt·soat
+kilowatt-hour|kilovatt-soat|kVt-soat|kWh,kVt·soat,kVt soat,kvt/soat
+ampere-hour|amper-soat|Ah|~A-soat
+metric-horsepower|ot kuchi|o.k.|o.k,ok
+horsepower|ingliz ot kuchi|hp|hp
+revolution|aylanish|ayl.|ayl,marta aylanish
+turn|aylanma||
+beat|zarba||urish
+person|kishi|kishi|odam,nafar
+user|foydalanuvchi||
+item|element|element|mahsulot
+piece|dona|dona|ta,parcha,bo'lak
+token|token||
+decibel|detsibel|dB|
+US-cent|AQSH senti|¢|sent
+EUR-cent|yevrosent||sent
+penny|pens||penni
+kopeck|kopeyka||kopek
+angstrom|angstrem|Å|
+league|liga||lye
+cubit|tirsak||
+arshin|arshin||
+hand|kaft||
+gradian|gon|gon|
+torr|torr|Torr|
+curie|kyuri|Ci|
+roentgen|rentgen|R|
+diopter|dioptriya|dpt|
+erg|erg|erg|
+rem|rem|rem|
+ton-of-tnt|tonna trotil|t TNT|
+ton-of-oil|tonna neft ekvivalenti|toe|
+span|qarich|qarich|
+funt|rus funti||
+pood|pud||
+verst|chaqirim||
+cup|piyola|piyola|finjon,chashka
+tablespoon|osh qoshiq|osh q.|oshqoshiq
+teaspoon|choy qoshiq|choy q.|choyqoshiq
+>0.25 liter|stakan,стакан
+>0.5 hour|yarim soat,ярим соат
+>kilometer/hour|km/s,km soatiga,km/h,km/ch,км соатига,км/соат,км/с
+>meter^2|kv metr,kv. metr,kv.m,kv. m,kvm,metr kvadrat,m kvadrat,m kv,m2
+>meter^3|kub,kub m,m kub,metr kub,kubometr,kubmetr,m3
+>kilometer^2|kv km,kv. km
+>foot^2|kv fut,kvadrat fut
++meter|metr,m.,метр,м
++kilometer|km.,км
++centimeter|sm,sm.,santi,сантиметр,санти,см
++millimeter|mm.,мм
++kilogram|kilo,kilogram,kg.,кило,килограм,кг
++pound|qadoq,фунт,қадоқ
++liter|l.,litr,литр,л
++milliliter|ml.,мл
++mile|milya,мил,миля
++hectare|gek,гектар,гек,га
++hour|soat,s.,соат
++day|kun,sutka,кун,сутка
++oil-barrel|barrel neft,bochka,баррел,баррел нефт,бочка
+=USD||dollar,AQSH dollari,Amerika dollari,dollor,dolar
+=USD||доллари,доллар,Америка доллари,доллор,долар
+=EUR||yevro,evro
+=EUR||Евро,евро,эвро
+=JPY||iyena,yen,yapon iyenasi
+=JPY||Япония иенаси,иенаси,иена,ен,япон иенаси
+=GBP||funt sterling,sterling,ingliz funti,funt
+=GBP||Англия фунт стерлинги,стерлинги,фунт стерлинг,стерлинг,инглиз фунти,фунт
+=CNY||yuan,xitoy yuani
+=CNY||Хитой юани,юани,юан,хитой юани
+=CHF||frank,shveytsariya franki
+=CHF||Швейтсария франки,франки,франк,швейтсария франки
+=AUD||Австралия доллари,доллари
+=CAD||Канада доллари,доллари
+=HKD||Гонконг доллари,доллари
+=SGD||Сингапур доллари,доллари
+=INR||rupiya,hind rupiyasi
+=INR||Ҳиндистон рупияси,рупияси,рупия,ҳинд рупияси
+=KRW||von,koreys voni,vona
+=KRW||Жанубий Корея вони,вони,вон,корейс вони,вона
+=SEK||Шветсия кронаси,кронаси
+=NZD||Янги Зеландия доллари,доллари
+liter-per-100-km|litr/100 km|l/100 km|L/100km,l/100km,100 km ga litr
+UZS-cent|tiyin||
+>100 meter^2|sotka
++ounce|untsiya,унсия,унтсия
+>/kilogram|<kilosi,<kilogrammi,<килоси,<килограмми
+>/liter|<litri,<литри
+>/piece|<donasi,<донаси
+>mile/hour|=mph
+>mile/gallon|=mpg
+>pound-force/inch^2|=psi
++yard|ярд
++foot|фут
++inch|дуйм,дюйм
++furlong|фарлонг
++fathom|фатом
++nautical-mile|денгиз мили,ден. мили
++light-year|ёруғлик йили
++astronomical-unit|астрономик бирлик
++parsec|парсек
++chain|чаин
++rod|род
++gram|грамм,грам,г,гр
++stone|тош,стоун
++tonne|тонна,т
++short-ton|америка тоннаси,амер. т
++troy-ounce|троя унсияси
++carat|карат,кар
++grain|гран
++slug|слуг
++solar-mass|қуёш массаси
++cup|пиёла,финжон,чашка
++gallon|галлон
++imperial-gallon|имп. галлон,имп. гал.,инглиз галлони
++fluid-ounce|суюқ унсия
++pint|пинт
++imperial-pint|пинт Имп.,пт Имп.,инглиз пинтаси
++quart|кварт
++tablespoon|ош қошиқ,ошқошиқ
++teaspoon|чой қошиқ,чойқошиқ
++bushel|бушел
++acre-foot|акрофут,акр-фут
++acre|акр
++dunam|дунам
++second|сония,сон.,сон,секунд,сек,сек.
++minute|дақиқа,дақ.,дақ,минут,мин.,мин
++week|ҳафта
++fortnight|фортнигҳт,фортнайт
++year|йил
++decade|декада,ўн йиллик,ўнйиллик
++century|аср
++celsius|Селсий даражаси,даража Селсий,градус Селсий,Селсий,Селсий градус,Селсий бўйича,градус Селсий бўйича,Тселсий,даража,градус,град
++fahrenheit|Фаренгейт даражаси,даража Фаренгейт,градус Фаренгейт,Фаренгейт,Фаренгейт бўйича,Фаҳренҳеит,Фарангейт,даража,градус
++kelvin|келвин
++knot|узел
++light-speed|ёруғлик,ёруғлик тезлиги
++standard-gravity|гравитатсия кучи,грав. кучи,эркин тушиш тезланиши
++newton|нютон
++pound-force|фунт-куч
++kilogram-force|килограмм-куч,кгк
++poundal|пдл
++dyne|дйн
++newton-meter|нютон-метр
++pound-foot|фунт-куч-фут
++joule|жоул
++calorie|калория,кал
++kilocalorie|килокалория,ккал
++electronvolt|электронволт
++btu|Британия иссиқлик бирлиги
++watt|ватт,Вт
++horsepower|от кучи,инглиз от кучи
++pascal|паскал
++bar|бар
++atmosphere|атмосфера
++millimeter-mercury|мм симоб устуни
++inch-mercury|дуйм симоб устуни
++byte|байт
++bit|бит
++hertz|герс
++revolution|айланиш,марта айланиш,марта айл.,айл
++radian|радиан
++degree|градус,град,бурчак градуси,даража
++arcminute|ёй дақиқаси,ёй дақ.,&дақиқа,&дақ,&минут
++arcsecond|ёй сонияси,ёй сон.,&сония,&сон,&секунд
++ampere|ампер
++volt|волт,В
++farad|фарад
++coulomb|кулон
++sievert|зиверт
++gray|грей
++becquerel|беккерел
++lumen|лумен
++candela|кандела
++lux|люкс
++item|элемент,элементлар,та элемент,маҳсулот
++kilowatt-hour|киловатт-соат,кВт-соат,кWҳ,кВт·соат,кВт соат
+>kilometer^2|квадрат километр
+>meter^2|квадрат метр,кв метр,кв. метр,квм,метр квадрат,м квадрат
+>centimeter^2|квадрат сантиметр
+>mile^2|квадрат мил,кв. мил
+>yard^2|квадрат ярд
+>foot^2|квадрат фут,кв. фут,кв фут
+>inch^2|квадрат дюм,квадрат дуйм,кв. дуйм
+>kilometer^3|куб километр
+>meter^3|куб метр,куб,куб м,м куб,метр куб,кубометр,кубметр
+>centimeter^3|куб сантиметр
+>mile^3|куб мил
+>yard^3|куб ярд
+>foot^3|куб фут
+>inch^3|куб дуйм
+=MXN||Мексика песоси,песоси
+=NOK||Норвегия кронаси,кронаси
+=TWD||Янги Тайван доллари,доллари
+=BRL||Бразилия реали,реали
+=ZAR||Жанубий Африка ренди,ренди
+=PLN||Полша злотийи,злотийи
+=DKK||Дания кронаси,кронаси
+=IDR||Индонезия рупияси,рупияси
+=TRY||lira,turk lirasi
+=TRY||Турк лираси,лираси,лира,турк лираси
+=THB||Таиланд бати,бати
+=ILS||Исроил янги шекели,шекели
+=HUF||Венгрия форинти,форинти
+=CZK||Чехия кронаси,кронаси
+=CLP||Чили песоси,песоси
+=PHP||Филиппин песоси,песоси
+=COP||Колумбия песоси,песоси
+=MYR||Малайзия ринггити,ринггити
+=AED||dirham,dirxam
+=AED||Бирлашган Араб Амирликлари дирҳами,дирҳами,дирҳам,дирхам
+=SAR||riyol,rial,saudiya riyoli
+=SAR||Саудия Арабистони риёли,риёли,риёл,риал,саудия риёли
+=RON||Руминия лейи,лейи
+=PEN||Перу соли,соли
+=BGN||Болгария леви,леви
+=RUB||rubl,Rossiya rubli,rus rubli
+=RUB||Россия рубли,рубли,рубл,рус рубли
+=ARS||Аргентина песоси,песоси
+=BHD||Баҳрайн динори,динори
+=PKR||Покистон рупияси,рупияси
+=NGN||Нигерия найраси,найраси
+=BDT||Бангладеш такаси,такаси
+=XOF||франки
+=ETB||Эфиопия бири,бири
+=CDF||Конго франки,франки
+=EGP||Миср фунти,фунти
+=VND||Ветнам донги,донги
+=IRR||Эрон риёли,риёли
+=TZS||Танзания шиллинги,шиллинги
+=XAF||франки
+=KES||Кения шиллинги,шиллинги
+=MMK||Мянма кяти,кяти
+=SDG||Судан фунти,фунти
+=UGX||Уганда шиллинги,шиллинги
+=DZD||Жазоир динори,динори
+=IQD||Ироқ динори,динори
+=AFN||afg'oniy,afgoni
+=AFN||Афғонистон афғонийси,афғонийси,афғоний,афгони
+=MAD||Марокаш дирҳами,дирҳами
+=AOA||Ангола кванзаси,кванзаси
+=UZS||so'm,so'mga,so'mni,so'mini,som,sum,o'zbek so'mi
+=UZS||Ўзбекистон сўми,сўмга,сўмни,сўмини,сом,сум,ўзбек сўми
+=UAH||grivna
+=UAH||Украина гривнаси,гривнаси,гривна
+=GHS||Гана седиси,седиси
+=MZN||Мозамбик метикали,метикали
+=YER||Яман риёли,риёли
+=VES||Венесуела боливари,боливари
+=NPR||Непал рупияси,рупияси
+=MGA||Малагаси ариариси,ариариси
+=KPW||Шимолий Корея вони,вони
+=SYP||Сурия фунти,фунти
+=LKR||Шри-Ланка рупияси,рупияси
+=MWK||Малави квачаси,квачаси
+=ZMW||Замбия квачаси,квачаси
+=KZT||tenge,qozoq tengesi
+=KZT||Қозоғистон тенгеси,тенгеси,тенге,қозоқ тенгеси
+=GTQ||Гватемала кетсали,кетсали
+=ZWG||Зимбабве олтини
+=KHR||Камбоджа риели,риели
+=JOD||Иордания динори,Ёрдания динори,динори
+=GNF||Гвинея франки,франки
+=RWF||Руанда франки,франки
+=BIF||Бурунди франки,франки
+=SOS||Сомали шиллинги,шиллинги
+=SSP||Жанубий Судан фунти,фунти
+=BOB||Боливия боливианоси,боливианоси
+=TND||Тунис динори,динори
+=HTG||Гаити гурди,гурди
+=CUP||Куба песоси,песоси
+=DOP||Доминикана песоси,песоси
+=AZN||manat,ozarbayjon manati
+=AZN||Озарбайжон манати,манати,манат,озарбайжон манати
+=TJS||somoniy,somoni
+=TJS||Тожикистон сомонийси,сомонийси,сомоний,сомони
+=PGK||Папуа – Янги Гвинея кинаси,кинаси
+=HNL||Гондурас лемпираси,лемпираси
+=BYN||Беларус рубли,рубли
+=SLE||Серра-Леоне леонеси,леонеси
+=LAK||Лаос кипи,кипи
+=PYG||Парагвай гуараниси,гуараниси
+=LYD||Ливия динори,динори
+=NIO||Никарагуа кордобаси,кордобаси
+=RSD||Сербия динори,динори
+=ERN||Эритрея накфаси,накфаси
+=KGS||qirg'iz somi,som
+=KGS||Қирғизистон соми,соми,қирғиз соми,сом
+=TMT||turkman manati,manat
+=TMT||Туркманистон манати,манати,туркман манати,манат
+=LRD||Либерия доллари,доллари
+=LBP||Ливан фунти,фунти
+=CRC||Коста-Рика колони,колони
+=GEL||Грузия лариси,лариси
+=PAB||Панама балбоаси,балбоаси
+=MRU||Мавритания уқияси,уқияси
+=OMR||Уммон риёли,риёли
+=BAM||Босния ва Гертсеговина айирбошлаш маркаси,маркаси
+=MDL||Молдова лейи,лейи
+=UYU||Уругвай песоси,песоси
+=MNT||Монголия тугрики,тугрики
+=KWD||dinor
+=KWD||Кувайт динори,динори,динор
+=ALL||Албания леки,леки
+=AMD||Арманистон драми,драми
+=JMD||Ямайка доллари,доллари
+=NAD||Намибия доллари,доллари
+=QAR||Қатар риёли,риёли
+=GMD||Гамбия даласиси,даласиси
+=BWP||Ботсвана пуласи,пуласи
+=LSL||Лесото лотиси,лотиси
+=MKD||Македония динори,динори
+=TTD||Тринидад ва Тобаго доллари,доллари
+=MUR||Мавритания рупияси,рупияси
+=SZL||Свазиленд лилангениси,лилангениси
+=DJF||Жибути франки,франки
+=FJD||Фижи доллари,доллари
+=KMF||Комор ороллари франки,франки
+=BTN||Бутан нгултруми,нгултруми
+=GYD||Гаяна доллари,доллари
+=SBD||Соломон ороллари доллари,доллари
+=SRD||Суринам доллари,доллари
+=MOP||Макао патакаси,патакаси
+=XCD||Шарқий Кариб доллари,доллари
+=XPF||Франсуз Полинезияси франки,франки
+=CVE||Кабо-Верде эскудоси,эскудоси
+=BND||Бруней доллари,доллари
+=BZD||Белиз доллари,доллари
+=BSD||Багама доллари,доллари
+=MVR||Малдив рупияси,рупияси
+=ISK||Исландия кронаси,кронаси
+=VUV||Вануату ватуси,ватуси
+=BBD||Барбадос доллари,доллари
+=STN||Сан-Томе ва Принсипи добраси,добраси
+=WST||Самоа таласи,таласи
+=XCG||Кариб гулдени,гулдени
+=AWG||Аруба флорини,флорини
+=TOP||Тонга паангаси,паангаси
+=SCR||Сейшел рупияси,рупияси
+=BMD||Бермуда доллари,доллари
+=KYD||Кайман ороллари доллари,доллари
+=GIP||Гибралтар фунти,фунти
+=SHP||Муқаддас Елена ороли фунти,фунти
+=FKP||Фолкленд ороллари фунти,фунти
+=ANG||Нидерландия антил гулдени,гулдени
+=BTC||bitkoin,bitkoyn,bitcoin
+=BTC||биткоин,биткойн,битcоин
+=CUC||Куба айирбошлаш песоси,песоси
+=HRK||Хорватия кунаси,кунаси
+=LTL||Литва лити,лити
++piece|дона,парча,бўлак
++UZS|сом,сум
++GBP|стерлинг
++square-decameter|сотих,сотиҳ,сотиқ
++quintal|сентнер
++long-ton|инглиз тоннаси
++millennium|мингйиллик,минг йиллик
++therm|терм
++watt-hour|ватт-соат,~Вт-соат,~Вт·соат
++ampere-hour|ампер-соат,~А-соат
++metric-horsepower|от кучи
++turn|айланма
++beat|зарба,уриш
++person|киши,одам,нафар
++user|фойдаланувчи
++token|токен
++decibel|детсибел
++US-cent|сент
++EUR-cent|евросент,сент
++penny|пенс,пенни
++kopeck|копейка,копек
++angstrom|ангстрем
++league|лига,ле
++cubit|тирсак
++span|қарич
++hand|кафт
++gradian|гон
++torr|торр
++curie|кюри
++roentgen|рентген
++diopter|диоптрия
++erg|эрг
++rem|рем
++ton-of-tnt|тонна тротил
++ton-of-oil|тонна нефт эквиваленти
++verst|чақирим
++pood|пуд
++funt|рус фунти
++arshin|аршин
+=LVL||Латвия лати,лати
++liter-per-100-km|100 км га литр
++UZS-cent|тийин
+>100 meter^2|сотка
++kilowatt|кВт,киловатт
++megabyte|МБ,мегабайт
++gigabyte|ГБ,гигабайт
++terabyte|ТБ,терабайт
++kilobyte|КБ,килобайт
++milligram|миллиграмм,мг
++megabit|мегабит
+>meter/second|м/с
++second|sekundga,sekundlarda
++minute|minutga,minutlarda,daqiqaga,daqiqalarda
++hour|soatga,soatlarda
+%average|o‘rtacha
+%julian|Yulian yili
+%twelfth|365 kunning o‘n ikidan biri

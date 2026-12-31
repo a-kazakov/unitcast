@@ -1,0 +1,65 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 miglias en km | 5 miles → kilometers
+quants kilometers èn 5 miglias | 5 miles → kilometers
+quants cm èn 5 pes e 7 poleschs | 5 feet + 7 inches → centimeters
+1,80 m en pes | 1,80 meters → feet
+60 kilos en glivras | 60 kilograms → pounds
+2 tonnas en kg | 2 metric tons → kilograms
+500 grams en unzas | 500 grams → ounces
+3 deci en ml | 3 deciliters → milliliters
+2 liters en ml | 2 liters → milliliters
+3 tschaduns gronds en ml | 3 US tablespoons → milliliters
+80 meters quadrats en pes quadrats | 80 meters^2 → feet^2
+5 meters cubics en liters | 5 meters^3 → liters
+2 hectaras en m2 | 2 hectares → meters^2
+37 grads en fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+20 °C en °F | 20 degrees Celsius → degrees Fahrenheit
+100 francs en euros | 100 CHF → EUR
+100 fr. en euros | 100 CHF → EUR
+quants francs èn 50 euros | 50 EUR → francs (CHF)
+20 dollars en francs | 20 USD → francs (CHF)
+tschintgtschient francs en dollars | 500 CHF → dollars (USD)
+dus milliuns francs en euros | 2 000 000 CHF → EUR
+milli duatschient francs | 1200 CHF
+tschientventgatschintg kilometers en miglias | 125 kilometers → miles
+20% da 500 | 20% × 500
+20 pertschient da 80 francs | 20% × 80 CHF
+20% rabat sin 80 francs | 80 CHF − 20% × 80 CHF
+80 francs cun 20% rabat | 80 CHF − 20% × 80 CHF
+rabat da 20% sin 80 francs | 80 CHF − 20% × 80 CHF
+100 fr. + 8,1% | 100 CHF + 8,1% × 100 CHF
+120 km per ura en m/s | 120 kilometers/hour → meters/second
+240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+6 liters per 100 km | 6 liters/100 kilometers
+100 PS en kW | 100 metric horsepower → kilowatts
+duas uras e mesa en minutas | 2 hours + 0,5 hours → minutes
+mes'ura en minutas | (1 ÷ 2) hours → minutes
+in'ura e 20 minutas | 1 hour + 20 minutes
+las 15:00 a Tokio | December 31, 2026, 15:00 Tokyo
+15:00 ura da Tokio | December 31, 2026, 15:00 Tokyo
+ura actuala a New York | December 30, 2026, 19:00 Luxembourg → New York
+las 9 da la damaun a Londra | December 30, 2026, 9:00 London, United Kingdom
+las 5 da la saira | December 30, 2026, 17:00 Luxembourg
+las 3 e mesa | December 30, 2026, 3:30 Luxembourg
+damaun a las 15:30 | December 31, 2026, 15:30 Luxembourg
+proxim glindesdi | January 4, 2027
+l'ultim venderdi | December 25, 2026
+ils 15 da schaner 2026 | January 15, 2026
+1. da matg | May 1, 2027
+15.1.2026 | January 15, 2026
+en 3 dis | December 30, 2026 + 3 days
+avant 3 dis | December 30, 2026 − 3 days
+en duas emnas | December 30, 2026 + 2 weeks
+da las 9:00 fin las 17:30 | 17:30 − 9:00
+diesch giadas trais plus dus | 10 × 3 + 2
+100 dividì tras 4 | 100 ÷ 4
+2 a la potenza 10 | 2^10
+ragisch quadrata da 16 | sqrt(16)
+ragisch cubica da 27 | cbrt(27)
+sinus da 30 grads | sin(30 degrees)
+quants grams ha in kilo | 1 kilogram → grams
+quants meters ha ina miglia | 1 mile → meters
+rabat 20% sin 80 | 80 − 20% × 80
+rabat da 20% sin 80 | 80 − 20% × 80
+80 cun 20% rabat | 80 − 20% × 80
+5 francs 50 raps | 5 CHF + 50 Swiss centimes

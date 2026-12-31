@@ -169,10 +169,16 @@ ton-of-oil|one=тона еквивалентне нафте;few=тоне екв�
 >meter^2|квадрату,kvadratu
 # One of a unit: these are not counted after the word for "how many", which also asks "how much".
 ?|сат,дан,месец,минут,метар,километар,центиметар,сантиметар,милиметар,јард,инч,грам,килограм,литар,милилитар,галон,хектар,акер,бајт,килобајт,мегабајт,гигабајт,терабајт,џул,ват,киловат,долар,евро,франак,динар,форинт,јен,јуан,sat,dan,mesec,minut,metar,kilometar,centimetar,santimetar,milimetar,jard,inč,gram,kilogram,litar,mililitar,galon,hektar,aker,bajt,kilobajt,megabajt,gigabajt,terabajt,džul,vat,kilovat,dolar,evro,franak,dinar,forint,jen,juan
-?|in|sekundi,minuti,minutu,satu,času,danu,nedelji,sedmici,mesecu,godini,metru,kilometru,centimetru,santimetru,milimetru,milji,jardu,stopi,palcu,inču,gramu,kilogramu,toni,unci,funti,litru,mililitru,decilitru,galonu,hektaru,bajtu,kilobajtu,megabajtu,gigabajtu,terabajtu,kaloriji,kilokaloriji,vatu,kilovatu,dolaru,euru,franku,dinaru,forintu,rublju,jenu,juanu,kruni,kuni,секунди,минути,минуту,сату,часу,дану,недељи,седмици,месецу,години,метру,километру,центиметру,сантиметру,милиметру,миљи,јарду,стопи,палцу,инчу,граму,килограму,тони,унци,фунти,литру,милилитру,децилитру,галону,хектару,бајту,килобајту,мегабајту,гигабајту,терабајту,калорији,килокалорији,вату,киловату,долару,еуру,франку,динару,форинту,рубљу,јену,јуану,круни,куни
+?|in|sekundi,minuti,minutu,satu,času,danu,nedelji,sedmici,mesecu,godini,metru,kilometru,centimetru,santimetru,milimetru,milji,jardu,stopi,palcu,inču,gramu,kilogramu,toni,unci,funti,litru,mililitru,decilitru,galonu,hektaru,bajtu,kilobajtu,megabajtu,gigabajtu,terabajtu,kaloriji,kilokaloriji,vatu,kilovatu,dolaru,euru,franku,dinaru,forintu,rublju,jenu,juanu,kruni,kuni,секунди,минути,минуту,сату,часу,дану,недељи,седмици,месецу,години,метру,километру,центиметру,сантиметру,милиметру,миљи,јарду,стопи,палцу,инчу,граму,килограму,тони,унци,фунти,литру,милилитру,децилитру,галону,хектару,бајту,килобајту,мегабајту,гигабајту,терабајту,калорији,килокалорији,вату,киловату,долару,еуру,франку,динару,форинту,рубљу,јену,јуану,круни,куни,karatu,карату,pinti,пинти,kvartu,кварту,barelu,барелу,atmosferi,атмосфери,baru,бару
 +tonne|toni,тони
 +calorie|kaloriji,калорији
 +CHF|franku,франку
 %average|просек
 %julian|јулијанска година
 %twelfth|дванаестина од 365 дана
++carat|karatu,карату
++pint|pinti,пинти
++quart|kvartu,кварту
++oil-barrel|barelu,барелу
++atmosphere|atmosferi,атмосфери
++bar|baru,бару

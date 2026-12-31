@@ -261,6 +261,7 @@ EUR-cent|S|1/100*EUR|-
 penny|S|1/100*GBP|-
 jiao|S|1/10*CNY|-
 CNY-cent|S|1/100*CNY|-
+CHF-cent|S|1/100*CHF|-
 AUD-cent|S|1/100*AUD|-
 CAD-cent|S|1/100*CAD|-
 HKD-cent|S|1/100*HKD|-
@@ -285,8 +286,14 @@ kopeck|S|1/100*RUB|-
 PKR-cent|S|1/100*PKR|-
 BDT-cent|S|1/100*BDT|-
 toman|S|10*IRR|-
+UZS-cent|S|1/100*UZS|-
 UAH-cent|S|1/100*UAH|-
 NPR-cent|S|1/100*NPR|-
+KZT-cent|S|1/100*KZT|-
+AZN-cent|S|1/100*AZN|-
+BYN-cent|S|1/100*BYN|-
+KGS-cent|S|1/100*KGS|-
+GEL-cent|S|1/100*GEL|-
 BAM-cent|S|1/100*BAM|-
 satoshi|S|1e-8*BTC|-
 gwei|S|1e-9*ETH|-

@@ -10,6 +10,7 @@ import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.rule.incompatible
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.WordUse
+import net.akazakov.unitcast.parser.core.token.inUnit
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Call
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
@@ -20,6 +21,7 @@ import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.foldedOrNull
+import net.akazakov.unitcast.parser.core.tree.isBelowOne
 
 /** Reads the tightest level: a primary with its exponent, its unit and the words that belong to it. */
 internal class PowerReader(
@@ -71,12 +73,18 @@ internal class PowerReader(
 
     private val Node.lastFactor: Node get() = if (this is Binary && operator == Operator.Multiply) right else this
 
-    /** The number with the unit after it, or divided by the unit after a slash. */
+    /**
+     * The number with the unit after it, or divided by the unit after a slash. A half more likely takes the unit before
+     * it if
+     * the form of the next one says that something is converted to it.
+     */
     private fun quantities(start: Int, base: Candidate, number: Operand): List<Candidate> {
         val divisors = if (tokens.isSymbol(base.end, "/")) units.divisorsAt(base.end + 1) else emptyList()
+        val isTarget = state.words.roleAt(base.end, inUnit) != null && number.node.isBelowOne()
+        val form = if (isTarget) Evidence.of(Likelihood.SecondReading) else Evidence.None
         return (units.unitsAt(base.end) + divisors).map { unit ->
             val value = unit.value
-            val evidence = base.evidence + unit.evidence
+            val evidence = base.evidence + unit.evidence + form
             if (value == null) {
                 broken(unit.end, checkNotNull(unit.error), evidence)
             } else {

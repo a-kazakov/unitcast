@@ -1,0 +1,63 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IN . , day 12 pairs
+latin: yes
+plural one: i = 0 or n = 1
+month 1: জানুৱাৰী, জানু
+month 2: ফেব্ৰুৱাৰী, ফেব্ৰু
+month 3: মাৰ্চ
+month 4: এপ্ৰিল
+month 5: মে’
+month 6: জুন
+month 7: জুলাই
+month 8: আগষ্ট, আগ
+month 9: ছেপ্তেম্বৰ, ছেপ্তে
+month 10: অক্টোবৰ, অক্টো
+month 11: নৱেম্বৰ, নৱে
+month 12: ডিচেম্বৰ, ডিচে
+weekday 1: সোমবাৰ, সোম
+last-weekday 1: যোৱা সোমবাৰ
+this-weekday 1: এই সোমবাৰ
+next-weekday 1: অহা সোমবাৰ
+weekday 2: মঙ্গলবাৰ, মঙ্গল
+last-weekday 2: যোৱা মঙ্গলবাৰ
+this-weekday 2: এই মঙ্গলবাৰ
+next-weekday 2: অহা মঙ্গলবাৰ
+weekday 3: বুধবাৰ, বুধ
+last-weekday 3: যোৱা বুধবাৰ
+this-weekday 3: এই বুধবাৰ
+next-weekday 3: অহা বুধবাৰ
+weekday 4: বৃহস্পতিবাৰ, বৃহ
+last-weekday 4: যোৱা বৃহস্পতিবাৰ
+this-weekday 4: এই বৃহস্পতিবাৰ
+next-weekday 4: অহা বৃহস্পতিবাৰ
+weekday 5: শুক্ৰবাৰ, শুক্ৰ
+last-weekday 5: যোৱা শুক্ৰবাৰ
+this-weekday 5: এই শুক্ৰবাৰ
+next-weekday 5: অহা শুক্ৰবাৰ
+weekday 6: শনিবাৰ, শনি
+last-weekday 6: যোৱা শনিবাৰ
+this-weekday 6: এই শনিবাৰ
+next-weekday 6: অহা শনিবাৰ
+weekday 7: দেওবাৰ, দেও
+last-weekday 7: যোৱা দেওবাৰ
+this-weekday 7: এই দেওবাৰ
+next-weekday 7: অহা দেওবাৰ
+from-today 0: আজি
+from-today 1: কাইলৈ
+from-today 2: পৰহিলৈ
+from-today -1: কালি
+from-today -2: পৰহি
+before-noon: পূৰ্বাহ্ন, AM
+after-noon: অপৰাহ্ন, PM
+date: {day} {month}, {year}
+time: {half} {time}
+ahead year: {0} বছৰত
+ahead day: {0} দিনত
+ahead hour: {0} ঘণ্টাত
+ahead minute: {0} মিনিটত
+ahead second: {0} ছেকেণ্ডত
+passed year: {0} বছৰৰ পূৰ্বে
+passed day: {0} দিন পূৰ্বে
+passed hour: {0} ঘণ্টা পূৰ্বে
+passed minute: {0} মিনিট পূৰ্বে
+passed second: {0} ছেকেণ্ড পূৰ্বে

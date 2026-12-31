@@ -109,7 +109,7 @@ funt|one=ruská libra;few=ruské libry;many=ruské libry;alone=ruské libry;rusk
 +megabyte|mega,mega dat,megabajtech
 +gigabyte|giga,giga dat,gigabajtech
 =USD||dolarech,dolarům,dolaru
-=EUR||eurech,euru,eurům
+=EUR||eurech,euru,eurům,ojro,éčko,éček
 =JPY||jenech
 =GBP||librách,librám,libru
 =CNY||jüanech,juan,juany,juanů,juanech
@@ -124,7 +124,7 @@ funt|one=ruská libra;few=ruské libry;many=ruské libry;alone=ruské libry;rusk
 +liter-per-100-km|l na 100 km,litrů na 100 km,litry na 100 km,litru na 100 km,litr na 100 km,l na 100,litrů na 100,l/100
 # One of a unit: these are not counted after the word for "how many", which also asks "how much".
 ?|sekunda,minuta,hodina,den,týden,měsíc,rok,metr,kilometr,centimetr,milimetr,míle,yard,stopa,palec,gram,kilogram,dekagram,deka,tuna,unce,libra,litr,mililitr,galon,šálek,hektar,akr,bajt,kilobajt,megabajt,gigabajt,terabajt,kalorie,kilokalorie,joule,watt,kilowatt,dolar,euro,koruna,zlotý,frank,rubl,jen,jüan,hřivna,forint
-?|in|sekundě,minutě,hodině,dni,dnu,týdnu,měsíci,roce,metru,kilometru,centimetru,milimetru,míli,yardu,stopě,palci,gramu,kilogramu,dekagramu,tuně,unci,libře,litru,mililitru,galonu,šálku,hektaru,akru,aru,bajtu,kilobajtu,megabajtu,gigabajtu,terabajtu,kalorii,kilokalorii,joulu,wattu,kilowattu,dolaru,koruně,zlotém,franku,rublu,jenu,jüanu,hřivně,forintu
+?|in|sekundě,minutě,hodině,dni,dnu,týdnu,měsíci,roce,metru,kilometru,centimetru,milimetru,míli,yardu,stopě,palci,gramu,kilogramu,dekagramu,tuně,unci,libře,litru,mililitru,galonu,šálku,hektaru,akru,aru,bajtu,kilobajtu,megabajtu,gigabajtu,terabajtu,kalorii,kilokalorii,joulu,wattu,kilowattu,dolaru,koruně,zlotém,franku,rublu,jenu,jüanu,hřivně,forintu,karátu,pintě,kvartu,barelu,atmosféře,baru,metráku
 +USD|dolaru
 +CZK|koruně
 +PLN|zlotém
@@ -136,3 +136,10 @@ funt|one=ruská libra;few=ruské libry;many=ruské libry;alone=ruské libry;rusk
 %average|průměr
 %julian|juliánský rok
 %twelfth|dvanáctina z 365 dnů
++carat|karátu
++pint|pintě
++quart|kvartu
++oil-barrel|barelu
++atmosphere|atmosféře
++bar|baru
++quintal|metráku

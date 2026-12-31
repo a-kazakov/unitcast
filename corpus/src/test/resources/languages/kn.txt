@@ -30,6 +30,7 @@
 ಗಂಟೆಗೆ 60 ಕಿಮೀ | 60 kilometers/hour
 ಸಂಜೆ 5 ಗಂಟೆ ಟೋಕಿಯೋ | December 31, 2026, 5:00 pm Tokyo
 ಟೋಕಿಯೋದಲ್ಲಿ ಈಗ ಸಮಯ ಎಷ್ಟು | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+ಬೆಂಗಳೂರಿನಲ್ಲಿ ಸಮಯ | December 30, 2026, 7:00 pm Luxembourg → Bengaluru
 ನಾಳೆ ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಗೆ | December 31, 2026, 9:00 am Luxembourg
 15 ಆಗಸ್ಟ್ 2027 | August 15, 2027
 3 ದಿನಗಳ ನಂತರ | December 30, 2026 + 3 days

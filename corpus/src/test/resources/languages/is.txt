@@ -1,0 +1,52 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 mílur í km | 5 miles → kilometers
+hvað eru 5 mílur margir kílómetrar | 5 miles → kilometers
+hversu margir kílómetrar eru í 5 mílum | 5 miles → kilometers
+55 tommur í sentimetrum | 55 inches → centimeters
+180 pund í kíló | 180 pounds → kilograms
+70 kg í pundum | 70 kilograms → pounds
+hvað er 1 únsa mörg grömm | 1 ounce → grams
+2,5 lítrar í ml | 2,5 liters → milliliters
+3 bollar í ml | 3 US cups → milliliters
+30 fermetrar í ferfet | 30 meters^2 → feet^2
+3 rúmmetrar í lítrum | 3 meters^3 → liters
+-10 gráður í fahrenheit | −10 degrees Celsius → degrees Fahrenheit
+36,6 °C í °F | 36,6 degrees Celsius → degrees Fahrenheit
+20 dollarar í krónum | 20 USD → ISK
+100 evrur í íslenskum krónum | 100 EUR → ISK
+5.000 kr. í dollurum | 5000 ISK → USD
+fimm þúsund krónur í evrum | 5000 ISK → EUR
+hundrað og fimmtíu dollarar í krónum | 150 USD → ISK
+500 kall í evrum | 500 ISK → EUR
+500 danskar krónur í íslenskar | 500 DKK → ISK
+45 m.kr. í evrum | 45.000.000 ISK → EUR
+20 prósent af 5000 krónum | 20% × 5000 ISK
+20% afsláttur af 8000 kr | 8000 ISK − 20% × 8000 ISK
+8000 kr með 20% afslætti | 8000 ISK − 20% × 8000 ISK
+5000 kr + 24% | 5000 ISK + 24% × 5000 ISK
+60 kílómetrar á klukkustund | 60 kilometers/hour
+500 kr kílóið | 500 ISK/kilogram
+240 km á 60 km hraða | 240 kilometers ÷ 60 kilometers/hour
+8 lítrar á 100 km | 8 liters/100 kilometers
+150 hestöfl í kW | 150 metric horsepower → kilowatts
+hvað er klukkan í New York | December 30, 2026, 19:00 Luxembourg → New York
+15:00 að íslenskum tíma | December 30, 2026, 15:00 Reykjavik
+klukkan 7 um kvöldið | December 30, 2026, 19:00 Luxembourg
+klukkan hálf þrjú | December 30, 2026, 2:30 Luxembourg
+á morgun kl. 9 | December 31, 2026, 9:00 Luxembourg
+á föstudaginn kl. 18:00 | January 1, 2027, 18:00 Luxembourg
+15. janúar 2026 | January 15, 2026
+hversu margir dagar eru til 1. maí | May 1, 2027 − December 30, 2026 → days
+eftir 3 daga | December 30, 2026 + 3 days
+fyrir 3 dögum | December 30, 2026 − 3 days
+næsta mánudag | January 4, 2027
+einn og hálfur tími í mínútum | 1,5 hours → minutes
+100 deilt með 4 | 100 ÷ 4
+12 sinnum 5 | 12 × 5
+kvaðratrótin af 16 | sqrt(16)
+sínus af 30 gráðum | sin(30 degrees)
+5 í öðru veldi | 5^2
+hvað eru mörg grömm í pundi | 1 pound → grams
+afsláttur 20% af 80 | 80 − 20% × 80
+80 með 20% afslætti | 80 − 20% × 80
+1200 kr á kg | 1200 ISK/kilogram

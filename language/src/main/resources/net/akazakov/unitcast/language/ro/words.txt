@@ -1,10 +1,10 @@
 # The Romanian words. The header of ../common/words.txt explains the lines.
-silent: de, ora, cât face, cât fac, cât costă, cât înseamnă, cât este, cât e, cât, câți, câte, câtă, convertește, convertire, convertiți, conversie, transformă, transformați, transformare, schimbă, calculează, te rog, vă rog, iată, cati, cate
+silent: de, ora, cât face, cât fac, cât costă, cât înseamnă, cât este, cât e, cât, câți, câte, câtă, convertește, convertire, convertiți, conversie, transformă, transformați, transformare, schimbă, calculează, te rog, vă rog, iată, cati, cate, sunt, este, fac, face
 # --- words of rules
 per: pe, la, pentru, pentru fiecare, de fiecare
 per-after: -
 how-many: câți, câte, cati, cate
-for: pentru, timp de, vreme de, în, la, pe
+for: pentru, timp de, vreme de, în, pe
 for-after: -
 over: în, pe
 in: în, in, sunt, este, e, are, au, înseamnă, fac, face, egal, este egal cu, sunt în, are un, are o, intră în

@@ -1,0 +1,63 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: ES , . year 24
+latin: yes
+plural one: n = 1
+month 1: urtarrila, urt., urt
+month 2: otsaila, ots., ots
+month 3: martxoa, mar., mar
+month 4: apirila, api., api
+month 5: maiatza, mai., mai
+month 6: ekaina, eka., eka
+month 7: uztaila, uzt., uzt
+month 8: abuztua, abu., abu
+month 9: iraila, ira., ira
+month 10: urria, urr., urr
+month 11: azaroa, aza., aza
+month 12: abendua, abe., abe
+weekday 1: astelehena, al., al, astelehenean
+last-weekday 1: aurreko astelehenean
+this-weekday 1: astelehen honetan
+next-weekday 1: hurrengo astelehenean
+weekday 2: asteartea, ar., ar, asteartean
+last-weekday 2: aurreko asteartean
+this-weekday 2: astearte honetan
+next-weekday 2: hurrengo asteartean
+weekday 3: asteazkena, az., az, asteazkenean
+last-weekday 3: aurreko asteazkenean
+this-weekday 3: asteazken honetan
+next-weekday 3: hurrengo asteazkenean
+weekday 4: osteguna, og., og, ostegunean
+last-weekday 4: aurreko ostegunean
+this-weekday 4: ostegun honetan
+next-weekday 4: hurrengo ostegunean
+weekday 5: ostirala, or., or, ostiralean
+last-weekday 5: aurreko ostiralean
+this-weekday 5: ostiral honetan
+next-weekday 5: hurrengo ostiralean
+weekday 6: larunbata, lr., lr, larunbatean
+last-weekday 6: aurreko larunbatean
+this-weekday 6: larunbat honetan
+next-weekday 6: hurrengo larunbatean
+weekday 7: igandea, ig., ig, igandean
+last-weekday 7: aurreko igandean
+this-weekday 7: igande honetan
+next-weekday 7: hurrengo igandean
+from-today 0: gaur
+from-today 1: bihar
+from-today 2: etzi
+from-today -1: atzo
+from-today -2: herenegun
+before-noon: AM
+after-noon: PM
+date: {year}(e)ko {month}ren {day}(a)
+time: {time} {half}
+ahead year: {0} urte barru
+ahead day: {0} egun barru
+ahead hour: {0} ordu barru
+ahead minute: {0} minutu barru
+ahead second: {0} segundo barru
+passed year: duela {0} urte
+passed day: duela {0} egun
+passed hour: duela {0} ordu
+passed minute: duela {0} minutu
+passed second: duela {0} segundo

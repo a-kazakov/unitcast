@@ -269,6 +269,7 @@ EUR-cent|one=euro cent;euro cents||cent,cents,eurocent,eurocents
 penny|one=penny;pence|p|pennies,!p
 jiao|jiao||
 CNY-cent|fen||
+CHF-cent|one=Swiss centime;Swiss centimes||rappen
 AUD-cent|one=Australian cent;Australian cents||cent,cents
 CAD-cent|one=Canadian cent;Canadian cents||cent,cents
 HKD-cent|one=Hong Kong cent;Hong Kong cents||cent,cents
@@ -293,8 +294,14 @@ kopeck|one=kopeck;kopecks||kopek,kopeks
 PKR-cent|one=Pakistani paisa;Pakistani paise||
 BDT-cent|one=poisha;poisha||
 toman|one=toman;tomans||
+UZS-cent|tiyin||
 UAH-cent|one=kopiyka;kopiykas||
 NPR-cent|one=Nepalese paisa;Nepalese paise||
+KZT-cent|tiyn||
+AZN-cent|one=qepik;qepiks||
+BYN-cent|one=Belarusian kopeck;Belarusian kopecks||
+KGS-cent|tyiyn||
+GEL-cent|tetri||
 BAM-cent|one=fening;fenings||
 satoshi|one=satoshi;satoshis||
 gwei|gwei||

@@ -43,6 +43,7 @@
 100马力等于多少千瓦 | 100 metric horsepower → kilowatts
 每小时六十公里 | 60 kilometers/hour
 每人100元 | 100 CNY/person
+西雅图现在几点 | December 30, 2026, 19:00 Luxembourg → Seattle
 晚上8点 | December 30, 2026, 20:00 Luxembourg
 3块5毛 | 3 CNY + 5 jiao
 晚上12点 | December 30, 2026, 0:00 Luxembourg
@@ -72,6 +73,7 @@
 1:30等于多少分钟 | 1 hour + 30 minutes → minutes
 1:30换分钟 | 1 hour + 30 minutes → minutes
 9点到17点等于多少分钟 | 17:00 − 9:00 → minutes
+距离12月25日还有多少天 | December 25, 2027 − December 30, 2026 → days
 20美刀换人民币 | 20 USD → CNY
 10 元 | 10 CNY
 10平方米是多少ft² | 10 meters^2 → feet^2

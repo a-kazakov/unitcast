@@ -109,7 +109,7 @@ pood|one=pud;few=pudy;many=pudów;alone=pudy;puda||
 +PLN|zł,złotówce,złotym
 # One of a unit: these are not counted after the word for "how many", which also asks "how much".
 ?|sekunda,minuta,godzina,dzień,tydzień,miesiąc,rok,metr,kilometr,centymetr,milimetr,mila,jard,stopa,cal,gram,kilogram,tona,uncja,funt,litr,mililitr,galon,kwarta,szklanka,hektar,akr,bajt,kilobajt,megabajt,gigabajt,terabajt,kaloria,kilokaloria,dżul,wat,kilowat,dolar,euro,złoty,złotówka,korona,frank,hrywna,rubel,jen,juan
-?|in|sekundzie,minucie,godzinie,dniu,dobie,tygodniu,miesiącu,roku,metrze,kilometrze,centymetrze,milimetrze,mili,jardzie,stopie,calu,gramie,kilogramie,tonie,uncji,funcie,litrze,mililitrze,galonie,kwarcie,szklance,hektarze,akrze,arze,bajcie,kilobajcie,megabajcie,gigabajcie,terabajcie,kalorii,kilokalorii,dżulu,wacie,kilowacie,dolarze,złotym,złotówce,koronie,franku,hrywnie,rublu,jenie,juanie
+?|in|sekundzie,minucie,godzinie,dniu,dobie,tygodniu,miesiącu,roku,metrze,kilometrze,centymetrze,milimetrze,mili,jardzie,stopie,calu,gramie,kilogramie,tonie,uncji,funcie,litrze,mililitrze,galonie,kwarcie,szklance,hektarze,akrze,arze,bajcie,kilobajcie,megabajcie,gigabajcie,terabajcie,kalorii,kilokalorii,dżulu,wacie,kilowacie,dolarze,złotym,złotówce,koronie,franku,hrywnie,rublu,jenie,juanie,karacie,pincie,baryłce,atmosferze,barze,kwintalu
 +USD|dolarze
 +CHF|franku
 +UAH|hrywnie
@@ -126,3 +126,10 @@ pood|one=pud;few=pudy;many=pudów;alone=pudy;puda||
 %average|średnia
 %julian|rok juliański
 %twelfth|jedna dwunasta z 365 dni
++carat|karacie
++pint|pincie
++quart|kwarcie
++oil-barrel|baryłce
++atmosphere|atmosferze
++bar|barze
++quintal|kwintalu

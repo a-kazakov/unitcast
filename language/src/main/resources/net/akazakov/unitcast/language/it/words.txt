@@ -1,5 +1,5 @@
 # The Italian words. The header of ../common/words.txt explains the lines.
-silent: quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le
+silent: quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le, sono, è, fanno, fa
 # --- words of rules
 per: per, all', al, alla, allo, il, lo, la, l', per ogni
 per-after: -
@@ -68,6 +68,7 @@ this: questo, questa
 next: prossimo, prossima, il prossimo, la prossima
 last: scorso, scorsa, passato, passata, ultimo, ultima, lo scorso, la scorsa, l'ultimo, l'ultima
 place-ending: -
+place New York: NYC
 place Rome: italiana
 place Cairo: Cairo
 place The Hague: Aia

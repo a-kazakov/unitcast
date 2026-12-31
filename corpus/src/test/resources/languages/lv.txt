@@ -43,6 +43,7 @@ divi tūkstoši eiro zlotos | 2000 EUR → PLN
 6 litri uz 100 km | 6 liters/100 kilometers
 15:00 pēc Rīgas laika Ņujorkā | December 30, 2026, 15:00 Riga → New York
 15:00 pēc Tokijas laika | December 31, 2026, 15:00 Tokyo
+laiks Stokholmā | December 30, 2026, 19:00 Luxembourg → Stockholm
 plkst. 18:30 Rīgā | December 30, 2026, 18:30 Riga
 3 pēcpusdienā Londonā | December 30, 2026, 15:00 London, United Kingdom
 8 no rīta Rīgā Ņujorkā | December 30, 2026, 8:00 Riga → New York
@@ -106,3 +107,5 @@ atlaide 20% 80 eiro | 80 EUR − 20% × 80 EUR
 8:15 - 16:45 stundās | 16:45 − 8:15 → hours
 plkst. 9-17 stundās | 17:00 − 9:00 → hours
 no plkst. 9 līdz 17 stundās | 17:00 − 9:00 → hours
+cik gramu ir karātā | 1 carat → grams
+cik litru ir barelā | 1 oil barrel → liters

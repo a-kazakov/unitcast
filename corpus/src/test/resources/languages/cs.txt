@@ -70,6 +70,7 @@ tři čtvrtě hodiny v minutách | (3 ÷ 4) hours → minutes
 2 dny v hodinách | 2 days → hours
 15:00 tokijského času | December 31, 2026, 15:00 Tokyo
 15:00 pražského času v New Yorku | December 30, 2026, 15:00 Prague → New York
+kolik je teď hodin v New Yorku | December 30, 2026, 19:00 Luxembourg → New York
 3 odpoledne | December 30, 2026, 15:00 Luxembourg
 ve 3 odpoledne | December 30, 2026, 15:00 Luxembourg
 ve tři odpoledne | December 30, 2026, 15:00 Luxembourg
@@ -138,4 +139,11 @@ sleva 20% z 80 | 80 − 20% × 80
 sleva 20% na 80 | 80 − 20% × 80
 80 se slevou 20% | 80 − 20% × 80
 5 Kč 50 haléřů | 5 CZK + 50 halers
+5 éček v Kč | 5 EUR → CZK
 1 kW ve wattech | 1 kilowatt → watts
+5 mil. Kč | 5 000 000 CZK
+3 m na 4 m | 3 meters × 4 meters
+4 hodiny za 100 Kč za hodinu | 4 hours × 100 CZK/hour
+kolik je teď hodin v Karlových Varech | December 30, 2026, 19:00 Luxembourg → Karlovy Vary
+kolik gramů je v karátu | 1 carat → grams
+kolik litrů je v barelu | 1 oil barrel → liters

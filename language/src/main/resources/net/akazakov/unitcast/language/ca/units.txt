@@ -1,0 +1,346 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|exa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|quilo|
+^hecto|hecto|
+^deca|deca|
+^deci|deci|
+^centi|centi|
+^milli|mil·li|
+^micro|micro|μ
+^nano|nano|
+^pico|pico|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|yocto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|exbi|
+meter|one=metre;metres||
+mile|one=milla;milles||
+yard|one=iarda;iardes||
+foot|one=peu;peus||
+inch|one=polzada;polzades||
+furlong|one=estadi;estadis|fur|fur
+fathom|one=braça;braces|fth|fth
+nautical-mile|one=milla nàutica;milles nàutiques|NM|NM
+light-year|one=any llum;anys llum|one=any ll.;anys ll.|any ll.,anys ll.
+astronomical-unit|one=unitat astronòmica;unitats astronòmiques|ua|ua
+parsec|one=parsec;parsecs||
+chain|chain|chain|
+rod|rod|rod|
+gram|one=gram;grams||
+ounce|one=unça;unces||
+pound|one=lliura;lliures||
+stone|one=pedra;pedres|st|st
+tonne|one=tona mètrica;tones mètriques|one=t m;t mètr.|t m,t mètr.
+short-ton|one=tona;tones|t|t
+troy-ounce|one=unça troy;unces troy|ozt|ozt
+carat|one=quirat;quirats||
+grain|one=gra;grans|gr|gr
+slug|slug|slug|
+solar-mass|one=massa solar;masses solars||
+liter|one=litre;litres|l|l
+cup|one=tassa;tasses|one=tassa;tasses|
+gallon|one=galó;galons||
+imperial-gallon|one=galó imperial;galons imperials|gal imp.|gal imp.
+fluid-ounce|one=unça líquida;unces líquides||
+pint|one=pinta;pintes||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|one=quart;quarts||
+tablespoon|one=cullerada;cullerades|cull.|cull.
+teaspoon|one=culleradeta;culleradetes|cdta.|cdta.
+bushel|one=bushel;bushels||
+oil-barrel|one=barril;barrils||
+acre-foot|one=acre-peu;acres-peus|ac ft|ac ft
+acre|one=acre;acres|ac|ac
+hectare|one=hectàrea;hectàrees||
+dunam|one=dunam;dunams|one=dunam;dunams|
+second|one=segon;segons||
+minute|one=minut;minuts||
+hour|one=hora;hores||
+day|one=dia;dies|one=dia;dies|
+week|one=setmana;setmanes|setm.|setm.
+fortnight|alone=fortnight;fw|fw|
+month|one=mes;mesos|one=mes;m|m
+year|one=any;anys|one=any;anys|
+decade|one=dècada;dècades|dèc.|dèc.
+century|one=segle;segles|one=segle;segles|
+celsius|one=grau Celsius;graus Celsius||
+fahrenheit|one=grau Fahrenheit;graus Fahrenheit||
+kelvin|Kelvin||
+rankine|°R||
+knot|one=nus;nusos|kn|kn
+light-speed|alone=llum;llums|llums|
+standard-gravity|força G|G|G
+newton|one=newton;newtons||
+pound-force|one=lliura de força;lliures de força||lliures-força
+kilogram-force|one=quilogram força;quilograms força||
+poundal|pdl||
+dyne|dyn||
+newton-meter|one=newton-metre;newtons-metre|N⋅m|N⋅m
+pound-foot|one=lliura-peu;lliures-peu|lbf⋅ft|lbf⋅ft
+joule|one=joule;joules||
+calorie|one=caloria;calories||
+kilocalorie|one=quilocaloria;quilocalories||
+electronvolt|one=electró-volt;electrons-volt||
+btu|one=unitat tèrmica britànica;unitats tèrmiques britàniques|Btu|Btu
+therm|one=unitat tèrmica americana;unitats tèrmiques americanes|thm|thm
+watt|one=watt;watts||
+horsepower|one=cavall de vapor;cavalls de vapor|CV|CV
+pascal|one=pascal;pascals||
+bar|one=bar;bars|one=bar;bars|
+atmosphere|one=atmosfera;atmosferes||
+millimeter-mercury|one=mil·límetre de mercuri;mil·límetres de mercuri||
+inch-mercury|one=polzada de mercuri;polzades de mercuri||
+byte|one=byte;bytes||
+bit|one=bit;bits|one=bit;bits|
+hertz|one=hertz;hertzs||
+revolution|one=revolució;revolucions|r|r
+radian|one=radiant;radiants||
+degree|one=grau;graus||
+arcminute|one=minut d’arc;minuts d’arc||
+arcsecond|one=segon d’arc;segons d’arc||
+ampere|one=ampere;amperes||
+volt|one=volt;volts||
+ohm|one=ohm;ohms||
+farad|one=farad;farads||
+coulomb|one=coulomb;coulombs||
+sievert|one=sievert;sieverts||
+gray|one=gray;grays||
+becquerel|one=becquerel;becquerels||
+lumen|one=lumen;lúmens||
+candela|one=candela;candeles||
+lux|one=lux;luxs||
+liter-per-100-km|one=litre per 100 quilòmetres;litres per 100 quilòmetres|l/100 km|l/100 km
+kilowatt-hour-per-100-km|one=kilowatt hora per 100 quilòmetres;kilowatts hora per 100 quilòmetres||
+item|one=ítem;ítems|one=ítem;ítems|
+kilometer|one=quilòmetre;quilòmetres|km|km
+decimeter|one=decímetre;decímetres|dm|dm
+centimeter|one=centímetre;centímetres|cm|cm
+millimeter|one=mil·límetre;mil·límetres|mm|mm
+micrometer|one=micròmetre;micròmetres|μm|μm
+nanometer|one=nanòmetre;alone=nanòmetre;nanòmetres|nm|nm
+picometer|one=picòmetre;picòmetres|pm|pm
+kilobyte|one=kilobyte;kilobytes|kB|kB
+kilobit|one=kilobit;kilobits|kb|kb
+kilowatt-hour|one=quilowatt hora;quilowatts hora|kWh|kWh
+>kilometer^2|quilòmetre quadrat,quilòmetres quadrats,km²
+>meter^2|metre quadrat,metres quadrats,m²
+>centimeter^2|centímetre quadrat,centímetres quadrats,cm²
+>mile^2|milla quadrada,milles quadrades,mi²
+>yard^2|iarda quadrada,iardes quadrades,yd²
+>foot^2|peu quadrat,peus quadrats,ft²
+>inch^2|polzada quadrada,polzades quadrades,in²
+>kilometer^3|quilòmetre cúbic,quilòmetres cúbics,km³
+>meter^3|metre cúbic,metres cúbics,m³
+>centimeter^3|centímetre cúbic,centímetres cúbics,cm³
+>mile^3|milla cúbica,milles cúbiques,mi³
+>yard^3|iarda cúbica,iardes cúbiques,yd³
+>foot^3|peu cúbic,peus cúbics,ft³
+>inch^3|polzada cúbica,polzades cúbiques,in³
+>kilometer/hour|quilòmetre per hora,quilòmetres per hora,km/h
+>meter/second|metre per segon,metres per segon,m/s
+>mile/hour|milla per hora,milles per hora,mi/h
+>meter/second^2|metre per segon al quadrat,metres per segon al quadrat,=m/s²
+>mile/gallon|milla per galó,milles per galó,mi/gal
+>mile/imperial-gallon|milla per galó imperial,milles per galó imperial,mi/gal imp.
+>liter/kilometer|litre per quilòmetre,litres per quilòmetre,l/km
+>pound-force/inch^2|lliura per polzada quadrada,lliures per polzada quadrada,=psi
+=USD||dòlar dels Estats Units,dòlars dels Estats Units,dòlar,dòlars
+=EUR||euro,euros
+=JPY||ien,iens
+=GBP||lliura esterlina,lliures esterlines,lliura,lliures
+=CNY||iuan,iuans
+=CHF||franc suís,francs suïssos,franc,francs
+=AUD||dòlar australià,dòlars australians,dòlar,dòlars
+=CAD||dòlar canadenc,dòlars canadencs,dòlar,dòlars
+=HKD||dòlar de Hong Kong,dòlars de Hong Kong,dòlar,dòlars
+=SGD||dòlar de Singapur,dòlars de Singapur,dòlar,dòlars
+=INR||rupia índia,rupies índies,rupia,rupies
+=KRW||won sud-coreà,wons sud-coreans,won,wons
+=SEK||corona sueca,corones sueques,corona,corones
+=NZD||dòlar neozelandès,dòlars neozelandesos,dòlar,dòlars
+=MXN||peso mexicà,pesos mexicans,peso,pesos
+=NOK||corona noruega,corones noruegues,corona,corones
+=TWD||nou dòlar de Taiwan,nous dòlars de Taiwan
+=BRL||real brasiler,reals brasilers,real,reals
+=ZAR||rand sud-africà,rands sud-africans,rand,rands
+=PLN||zloty,zlote
+=DKK||corona danesa,corones daneses,corona,corones
+=IDR||rupia indonèsia,rupies indonèsies,rupia,rupies
+=TRY||lira turca,lires turques,lira,lires
+=THB||baht,bahts
+=ILS||nou xéquel israelià,nous xéquels israelians
+=HUF||fòrint,fòrints
+=CZK||corona txeca,corones txeques,corona,corones
+=CLP||peso xilè,pesos xilens,peso,pesos
+=PHP||peso filipí,pesos filipins,peso,pesos
+=COP||peso colombià,pesos colombians,peso,pesos
+=MYR||ringgit,ringgits
+=AED||dírham dels Emirats Àrabs Units,dírhams dels Emirats Àrabs Units,dírham,dírhams
+=SAR||rial saudita,rials saudites,rial,rials
+=RON||leu romanès,lei romanesos,leu,lei
+=PEN||sol,sols
+=BGN||lev,leva
+=RUB||ruble,rubles
+=ARS||peso argentí,pesos argentins,peso,pesos
+=BHD||dinar de Bahrain,dinars de Bahrain,dinar,dinars
+=PKR||rupia pakistanesa,rupies pakistaneses,rupia,rupies
+=NGN||naira nigerià,naires nigerians,naira,naires
+=BDT||taka
+=XOF||franc CFA BCEAO,francs CFA BCEAO,franc,francs
+=ETB||birr etíop,birrs etíops,birr,birrs
+=CDF||franc congolès,francs congolesos,franc,francs
+=EGP||lliura egípcia,lliures egípcies,lliura,lliures
+=VND||dong vietnamita,dongs vietnamites,dong,dongs
+=IRR||rial iranià,rials iranians,rial,rials
+=TZS||xíling tanzà,xílings tanzans,xíling,xílings
+=XAF||franc CFA BEAC,francs CFA BEAC,franc,francs
+=KES||xíling kenyà,xílings kenyans,xíling,xílings
+=MMK||kyat de Myanmar,kyats de Myanmar,kyat,kyats
+=SDG||lliura sudanesa,lliures sudaneses,lliura,lliures
+=UGX||xíling ugandès,xílings ugandesos,xíling,xílings
+=DZD||dinar algerià,dinars algerians,dinar,dinars
+=IQD||dinar iraquià,dinars iraquians,dinar,dinars
+=AFN||afgani afganès,afganis afganesos,afgani,afganis
+=MAD||dírham marroquí,dírhams marroquins,dírham,dírhams
+=AOA||kwanza angolès,kwanzas angolesos,kwanza,kwanzas
+=UZS||som uzbek,soms uzbeks,som,soms
+=UAH||hrívnia,hrívnies
+=GHS||cedi ghanès,cedis ghanesos,cedi,cedis
+=MZN||metical moçambiquès,meticals moçambiquesos,metical,meticals
+=YER||rial iemenita,rials iemenites,rial,rials
+=VES||bolívar veneçolà,bolívars veneçolans,bolívar,bolívars
+=NPR||rupia nepalesa,rupies nepaleses,rupia,rupies
+=MGA||ariary malgaix,ariarys malgaixos,ariary,ariarys
+=KPW||won nord-coreà,wons nord-coreans,won,wons
+=SYP||lliura siriana,lliures sirianes,lliura,lliures
+=LKR||rupia de Sri Lanka,rupies de Sri Lanka,rupia,rupies
+=MWK||kwacha malawià,kwacha malawians,kwacha
+=ZMW||kwacha zambià,kwacha zambians,kwacha
+=KZT||tenge,tenges
+=GTQ||quetzal,quetzals
+=ZWG||or de Zimbàbue
+=KHR||riel cambodjà,riels cambodjans,riel,riels
+=JOD||dinar jordà,dinars jordans,dinar,dinars
+=GNF||franc guineà,francs guineans,franc,francs
+=RWF||franc de Ruanda,francs de Ruanda,franc,francs
+=BIF||franc de Burundi,francs de Burundi,franc,francs
+=SOS||xíling somali,xílings somalis,xíling,xílings
+=SSP||lliura del Sudan del Sud,lliures del Sudan del Sud,lliura,lliures
+=BOB||bolivià,bolivians
+=TND||dinar tunisià,dinars tunisians,dinar,dinars
+=HTG||gourde,gourdes
+=CUP||peso cubà,pesos cubans,peso,pesos
+=DOP||peso dominicà,pesos dominicans,peso,pesos
+=AZN||manat azerbaidjanès,manats azerbaidjanesos,manat,manats
+=TJS||somoni tadjik,somonis tadjiks,somoni,somonis
+=PGK||kina,kines
+=HNL||lempira,lempires
+=BYN||ruble belarús,rubles belarussos,ruble,rubles
+=SLE||leone de Sierra Leone,leones de Sierra Leone,leone,leones
+=LAK||kip laosià,kips laosians,kip,kips
+=PYG||guaraní,guaranís
+=LYD||dinar libi,dinars libis,dinar,dinars
+=NIO||córdoba nicaragüenc,córdobas nicaragüencs,córdoba,córdobas
+=RSD||dinar serbi,dinars serbis,dinar,dinars
+=ERN||nakfa eritreu,nakfes eritreus,nakfa,nakfes
+=KGS||som kirguís,soms kirguisos,som,soms
+=TMT||manat turcman,manats turcmans,manat,manats
+=LRD||dòlar liberià,dòlars liberians,dòlar,dòlars
+=LBP||lliura libanesa,lliures libaneses,lliura,lliures
+=CRC||colon costa-riqueny,colons costa-riquenys,colon,colons
+=GEL||lari,laris
+=PAB||balboa,balboes
+=MRU||ouguiya maurità,ouguiyas mauritans,ouguiya,ouguiyas
+=OMR||rial omanita,rials omanites,rial,rials
+=BAM||marc convertible de Bòsnia i Hercegovina,marcs convertibles de Bòsnia i Hercegovina,marc,marcs
+=MDL||leu moldau,lei moldaus,leu,lei
+=UYU||peso uruguaià,pesos uruguaians,peso,pesos
+=MNT||tögrög mongol,tögrögs mongols,tögrög,tögrögs
+=KWD||dinar kuwaitià,dinars kuwaitians,dinar,dinars
+=ALL||lek,lekë
+=AMD||dram,drams
+=JMD||dòlar jamaicà,dòlars jamaicans,dòlar,dòlars
+=NAD||dòlar namibià,dòlars namibians,dòlar,dòlars
+=QAR||rial de Qatar,rials de Qatar,rial,rials
+=GMD||dalasi gambià,dalasis gambians,dalasi,dalasis
+=BWP||pula de Botswana,pules de Botswana,pula,pules
+=LSL||loti,lotis
+=MKD||dinar macedoni,dinars macedonis,dinar,dinars
+=TTD||dòlar de Trinitat i Tobago,dòlars de Trinitat i Tobago,dòlar,dòlars
+=MUR||rupia mauriciana,rupies mauricianes,rupia,rupies
+=SZL||lilangeni swazi,emalangeni swazis,lilangeni,emalangeni
+=DJF||franc de Djibouti,francs de Djibouti,franc,francs
+=FJD||dòlar fijià,dòlars fijians,dòlar,dòlars
+=KMF||franc de les Comores,francs de les Comores,franc,francs
+=BTN||ngultrum de Bhutan,ngultrums de Bhutan,ngultrum,ngultrums
+=GYD||dòlar de Guyana,dòlars de Guyana,dòlar,dòlars
+=SBD||dòlar de les illes Salomó,dòlars de les illes Salomó,dòlar,dòlars
+=SRD||dòlar de Surinam,dòlars de Surinam,dòlar,dòlars
+=MOP||pataca de Macau,pataques de Macau,pataca,pataques
+=XCD||dòlar del Carib Oriental,dòlars del Carib Oriental,dòlar,dòlars
+=XPF||franc CFP,francs CFP,franc,francs
+=CVE||escut de Cap Verd,escuts de Cap Verd,escut,escuts
+=BND||dòlar de Brunei,dòlars de Brunei,dòlar,dòlars
+=BZD||dòlar de Belize,dòlars de Belize,dòlar,dòlars
+=BSD||dòlar de les Bahames,dòlars de les Bahames,dòlar,dòlars
+=MVR||rupia de les Maldives,rupies de les Maldives,rupia,rupies
+=ISK||corona islandesa,corones islandeses,corona,corones
+=VUV||vatu de Vanuatu,vatus de Vanuatu,vatu,vatus
+=BBD||dòlar de Barbados,dòlars de Barbados,dòlar,dòlars
+=STN||dobra de São Tomé i Príncipe,dobras de São Tomé i Príncipe,dobra,dobras
+=WST||tala samoà,tales samoans,tala,tales
+=XCG||florí de les Antilles,florins de les Antilles,florí,florins
+=AWG||florí d’Aruba,florins d’Aruba,florí,florins
+=TOP||pa‘anga tongà,pa‘angas tongans,pa‘anga,pa‘angas
+=SCR||rupia de les Seychelles,rupies de les Seychelles,rupia,rupies
+=BMD||dòlar de les Bermudes,dòlars de les Bermudes,dòlar,dòlars
+=KYD||dòlar de les illes Caiman,dòlars de les illes Caiman,dòlar,dòlars
+=GIP||lliura de Gibraltar,lliures de Gibraltar,lliura,lliures
+=SHP||lliura de Santa Helena,lliures de Santa Helena,lliura,lliures
+=FKP||lliura de les illes Malvines,lliures de les illes Malvines,lliura,lliures
+=ANG||florí de les Antilles Neerlandeses,florins de les Antilles Neerlandeses,florí,florins
+=ATS||xíling austríac,xílings austríacs,xíling,xílings
+=BEF||franc belga,francs belgues,franc,francs
+=CNH||iuan xinès extracontinental,iuans xinesos extracontinentals,iuan,iuans
+=CUC||peso convertible cubà,pesos convertibles cubans,peso,pesos
+=CYP||lliura xipriota,lliures xipriotes,lliura,lliures
+=DEM||marc alemany,marcs alemanys,marc,marcs
+=EEK||corona estoniana,corones estonianes,corona,corones
+=ESP||pesseta espanyola,pessetes espanyoles,pesseta,pessetes
+=FIM||marc finlandès,marcs finlandesos,marc,marcs
+=FRF||franc francès,francs francesos,franc,francs
+=GRD||dracma grega,dracmes gregues,dracma,dracmes
+=HRK||kuna,kunes
+=IEP||lliura irlandesa,lliures irlandeses,lliura,lliures
+=ITL||lira italiana,lires italianes,lira,lires
+=LTL||litas lituà,litai lituans,litas,litai
+=LUF||franc luxemburguès,francs luxemburguesos,franc,francs
+=LVL||lats letó,lati letons,lats,lati
+=MGF||franc malgaix,francs malgaixos,franc,francs
+=MTL||lira maltesa,lires malteses,lira,lires
+=MZM||antic metical moçambiquès,antics meticals moçambiquesos,antic,antics
+=NLG||florí neerlandès,florins neerlandesos,florí,florins
+=PTE||escut portuguès,escuts portuguesos,escut,escuts
+=ROL||antic leu romanès,antics lei romanesos,antic,antics
+=SDD||dinar sudanès,dinars sudanesos,dinar,dinars
+=SIT||tolar eslovè,tolars eslovens,tolar,tolars
+=SKK||corona eslovaca,corones eslovaques,corona,corones
+=SRG||florí de Surinam,florins de Surinam,florí,florins
+=SVC||colon salvadorenc,colón salvadorenc,colones salvadorencs,colon,colón,colones
+=XAG||plata
+=XAU||or
+=XDR||drets especials de gir,drets
+=XPD||pal·ladi
+=XPT||platí

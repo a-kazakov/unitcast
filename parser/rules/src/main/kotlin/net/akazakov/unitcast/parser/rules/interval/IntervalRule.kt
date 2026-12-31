@@ -27,6 +27,7 @@ import net.akazakov.unitcast.parser.core.token.untilAfter
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
+import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
@@ -41,7 +42,7 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
  * | `between a and b`, `a and b` | b − a |
  * | a unit and then `from a to b` or `between a and b`, at the beginning | the same in this unit |
  * | `9 to b`, `from 9 to b`, `9 - b`, `a to 5`, a and b times of day | the same: the number is an hour, or `9.30` |
- * | `from 9 to 17` | the same; from an hour after 12, both are 24-hour times |
+ * | `from 9 to 17`, `9 until 17 until-after` | the same; from an hour after 12, both are 24-hour times |
  * | `until b` and a unit before it, at the beginning | b − now, in this unit; a time of day is the next one |
  * | `until b` at the beginning, `b until-after` | b − now; a time of day is the next one |
  * | `a - b`, two times of day without a zone, a before b | b − a |
@@ -76,6 +77,7 @@ public object IntervalRule : ContextRule {
             LiteralPart(setOf(from, to, until)) { scope ->
                 PlainHours.read(scope, scope.roleAt(scope.start, from)?.end ?: scope.start, listOf(to, until))
             },
+            LiteralPart(setOf(until, untilAfter), ::readMarkedHours),
             LiteralPart(setOf(between, and)) { scope -> readPhrase(scope, between, listOf(and)) },
             LiteralPart(setOf(until), ::readFromNow),
             LiteralPart(setOf(until), ::readUntil),
@@ -114,7 +116,7 @@ public object IntervalRule : ContextRule {
     /** A unit, perhaps after "how many", and then a phrase for the time from one moment to another. */
     private fun readInUnit(scope: LiteralScope): List<LiteralMatch> {
         val first = scope.roleAt(0, howMany)?.end ?: 0
-        val units = if (scope.start > 0 || scope.isAnotherClockAt(first)) emptyList() else scope.unitsAt(first)
+        val units = if (scope.start > 0 || scope.isHourAt(first)) emptyList() else scope.unitsAt(first)
         return units.flatMap { unit ->
             // A word for the hour after a time belongs to it, even if it is also a unit.
             val times = scope.expressionsAt(unit.end).filter { scope.roleAt(it.end, PlainHours.oclock) == null }
@@ -149,6 +151,25 @@ public object IntervalRule : ContextRule {
         }
     }
 
+    /** Two numbers, each followed by its word. */
+    private fun readMarkedHours(scope: LiteralScope): List<LiteralMatch> {
+        val middle = scope.roleAt(scope.start + 1, until)?.end
+        val end = middle?.let { scope.roleAt(it + 1, untilAfter)?.end } ?: return emptyList()
+        val (first, last) = listOf(scope.start, middle).map(scope::token)
+        val time = if (first is Token.Number && last is Token.Number) {
+            betweenHours(scope.context.moments, first.toOperand(), last.toOperand())
+        } else {
+            null
+        }
+        return listOfNotNull(time?.let { LiteralMatch(end, it) })
+    }
+
+    /** The time between two hours. An hour that no other clock has is a 24-hour time, and so is the other one. */
+    private fun betweenHours(moments: MomentAlgebra, first: Operand, last: Operand): Outcome? {
+        val start = if (last.type.isPlain) PlainHours.of(first) else null
+        return start?.let { interval(moments, it, PlainHours.endAfter(first, last) ?: last) }
+    }
+
     /** A phrase that [opens] with one word and has one of the [middles] between its two moments. */
     private fun readPhrase(scope: LiteralScope, opens: WordRole, middles: List<WordRole>): List<LiteralMatch> {
         val first = scope.roleAt(scope.start, opens) ?: return emptyList()
@@ -160,15 +181,17 @@ public object IntervalRule : ContextRule {
                     .flatMap { scope.expressionsAt(it.end) }
                     .mapNotNull { end ->
                         start.toLiteral(end) { first, last ->
-                            val hour = if (opens == from && last.type.isPlain) PlainHours.of(first) else null
-                            val end = if (hour == null) null else PlainHours.endAfter(first, last)
-                            interval(scope.context.moments, hour ?: first, end ?: last)
+                            val moments = scope.context.moments
+                            val hours = if (opens == from) betweenHours(moments, first, last) else null
+                            hours ?: interval(moments, first, last)
                         }
                     }
             }
         }
     }
 }
+
+private fun Token.Number.toOperand() = Operand(NumberLiteral(value, digits, span), ValueType.Number)
 
 /** The time from now, or from today before a day, to the next [end], for the word at [span]. */
 private fun RuleContext.untilNext(end: Operand, span: Span): Outcome {
@@ -181,11 +204,10 @@ private fun RuleContext.untilNext(end: Operand, span: Span): Outcome {
     return moments.interval(start, moments.next(end))
 }
 
-/** Whether a time begins at [index] with the word for a clock that does not start counting at midnight. */
-private fun LiteralScope.isAnotherClockAt(index: Int): Boolean {
-    val word = roleAt(index, oclockBefore)?.takeIf { it.value in 1..<HALF_DAY }
+/** Whether a time begins at [index] with a word for the hour, which can also be a unit. */
+private fun LiteralScope.isHourAt(index: Int): Boolean {
+    val word = roleAt(index, oclockBefore)
     return word != null && (token(word.end) is Token.Number || numberWordAt(word.end) != null)
 }
 
 private val oclockBefore = WordRole("oclock-before")
-private const val HALF_DAY = 12

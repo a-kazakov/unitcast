@@ -30,6 +30,7 @@ import java.time.Instant
  * | `tik` | zorkling | zorkling |
  * | `nord` | zorkling | |
  * | `sud` | | zorkling |
+ * | `grik` | zorklet or whirl | |
  */
 class TwoLanguagesTest {
     private class Words(
@@ -63,6 +64,8 @@ class TwoLanguagesTest {
         LanguageUnit("south", "tik", "zorkling"),
         LanguageUnit("north", "nord", "zorkling"),
         LanguageUnit("south", "sud", "zorkling"),
+        LanguageUnit("north", "grik", "zorklet"),
+        LanguageUnit("north", "grik", "whirl"),
     )
     private val northFirst = QueryParser(catalog, Pack(listOf(north, south)), contextRules)
     private val southFirst = QueryParser(catalog, Pack(listOf(south, north)), contextRules)
@@ -94,6 +97,11 @@ class TwoLanguagesTest {
         val lines = (listOf(word.selected) + (word.options - word.selected))
             .map { read(text, listOf(ReadingChoice(word.span, it))).line }
         text.substring(word.span.start, word.span.end) + ": " + lines.joinToString(" / ")
+    }
+
+    @Test
+    fun `a unit after in is the target although it also means a thousand`() {
+        assertEquals("1 zorklet → zorks", northFirst.read("grik in lim").line)
     }
 
     @Test

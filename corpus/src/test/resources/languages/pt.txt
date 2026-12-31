@@ -31,6 +31,7 @@ mil e quinhentos euros em reais | 1500 EUR → BRL
 15h horário de Tóquio | December 31, 2026, 15:00 Tokyo
 10h de Brasília em Lisboa | December 30, 2026, 10:00 Brasilia → Lisbon
 que horas são em Tóquio | December 30, 2026, 19:00 Luxembourg → Tokyo
+9 da manhã em Londres | December 30, 2026, 9:00 Luxembourg → London, United Kingdom
 às três da tarde | December 30, 2026, 15:00 Luxembourg
 amanhã às 15h | December 31, 2026, 15:00 Luxembourg
 próxima segunda-feira | January 4, 2027
@@ -66,8 +67,12 @@ desconto 20% em 80 | 80 − 20% × 80
 desconto de 20% em 80 | 80 − 20% × 80
 desconto de 20% sobre 80 | 80 − 20% × 80
 80 com 20% de desconto | 80 − 20% × 80
+2 horas e meia quantos minutos são | 2 hours + 0,5 hours → minutes
 20 contos em dólares | 20 BRL → dólares (USD)
 4 ares em metros quadrados | 4 square decameters → meters^2
 10 R$ | 10 BRL
 1 hectare em ares | 1 hectare → square decameters
 6 ares em m² | 6 square decameters → meters^2
+5 mi reais | 5.000.000 BRL
+3 m por 4 m | 3 meters × 4 meters
+4 horas a 50 reais por hora | 4 hours × 50 BRL/hour

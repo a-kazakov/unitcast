@@ -123,7 +123,7 @@ funt|one=ruská libra;few=ruské libry;many=ruskej libry;alone=ruské libry;rusk
 >1.5 hour|hodinu a pol
 # One of a unit: these are not counted after the word for "how many", which also asks "how much".
 ?|sekunda,minúta,hodina,deň,týždeň,mesiac,rok,meter,kilometer,centimeter,milimeter,míľa,yard,stopa,palec,gram,kilogram,tona,unca,libra,liter,mililiter,galón,hrnček,hektár,aker,bajt,kilobajt,megabajt,gigabajt,terabajt,kalória,kilokalória,joule,watt,kilowatt,dolár,euro,koruna,zlotý,frank,rubeľ,jen,jüan,hrivna,forint
-?|in|sekunde,minúte,hodine,dni,týždni,mesiaci,roku,metri,kilometri,centimetri,milimetri,míli,yarde,stope,palci,grame,kilograme,tone,unci,libre,litri,mililitri,galóne,hektári,akri,bajte,kilobajte,megabajte,gigabajte,terabajte,kalórii,kilokalórii,joule,watte,kilowatte,dolári,korune,zlotom,franku,rubli,jene,hrivne,forinte
+?|in|sekunde,minúte,hodine,dni,týždni,mesiaci,roku,metri,kilometri,centimetri,milimetri,míli,yarde,stope,palci,grame,kilograme,tone,unci,libre,litri,mililitri,galóne,hektári,akri,bajte,kilobajte,megabajte,gigabajte,terabajte,kalórii,kilokalórii,joule,watte,kilowatte,dolári,korune,zlotom,franku,rubli,jene,hrivne,forinte,karáte,pinte,quarte,bareli,atmosfére,bare,metráku
 +meter|+metri,metri
 +liter|+litri,litri
 +pound|libre
@@ -149,3 +149,10 @@ funt|one=ruská libra;few=ruské libry;many=ruskej libry;alone=ruské libry;rusk
 %average|priemer
 %julian|juliánsky rok
 %twelfth|dvanástina z 365 dní
++carat|karáte
++pint|pinte
++quart|quarte
++oil-barrel|bareli
++atmosphere|atmosfére
++bar|bare
++quintal|metráku

@@ -1,0 +1,64 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: ES , . day 24
+latin: yes
+plural one: i = 1 and v = 0
+plural many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
+month 1: xaneiro, xan., xan
+month 2: febreiro, feb., feb
+month 3: marzo, mar., mar
+month 4: abril, abr., abr
+month 5: maio
+month 6: xuño
+month 7: xullo, xul., xul
+month 8: agosto, ago., ago
+month 9: setembro, set., set
+month 10: outubro, out., out
+month 11: novembro, nov., nov
+month 12: decembro, dec., dec
+weekday 1: luns
+last-weekday 1: o luns pasado
+this-weekday 1: este luns
+next-weekday 1: o próximo luns
+weekday 2: martes, mar., mar
+last-weekday 2: o martes pasado
+this-weekday 2: este martes
+next-weekday 2: o próximo martes
+weekday 3: mércores, mér., mér
+last-weekday 3: o mércores pasado
+this-weekday 3: este mércores
+next-weekday 3: o próximo mércores
+weekday 4: xoves, xov., xov
+last-weekday 4: o xoves pasado
+this-weekday 4: este xoves
+next-weekday 4: o próximo xoves
+weekday 5: venres, ven., ven
+last-weekday 5: o venres pasado
+this-weekday 5: este venres
+next-weekday 5: o próximo venres
+weekday 6: sábado, sáb., sáb
+last-weekday 6: o sábado pasado
+this-weekday 6: este sábado
+next-weekday 6: o próximo sábado
+weekday 7: domingo, dom., dom
+last-weekday 7: o domingo pasado
+this-weekday 7: este domingo
+next-weekday 7: o próximo domingo
+from-today 0: hoxe
+from-today 1: mañá
+from-today 2: pasadomañá
+from-today -1: onte
+from-today -2: antonte
+before-noon: a.m., a.m, AM
+after-noon: p.m., p.m, PM
+date: {day} de {month} de {year}
+time: {time} {half}
+ahead year: one=en {0} ano;en {0} anos
+ahead day: one=en {0} día;en {0} días
+ahead hour: one=en {0} hora;en {0} horas
+ahead minute: one=en {0} minuto;en {0} minutos
+ahead second: one=en {0} segundo;en {0} segundos
+passed year: one=hai {0} ano;hai {0} anos
+passed day: one=hai {0} día;hai {0} días
+passed hour: one=hai {0} hora;hai {0} horas
+passed minute: one=hai {0} minuto;hai {0} minutos
+passed second: one=hai {0} segundo;hai {0} segundos

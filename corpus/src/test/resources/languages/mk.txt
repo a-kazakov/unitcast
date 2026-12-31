@@ -45,6 +45,7 @@
 6 литри на 100 км | 6 liters/100 kilometers
 15:00 по токиско време | December 31, 2026, 15:00 Tokyo
 15:00 скопско време во Њујорк | December 30, 2026, 15:00 Skopje → New York
+колку е часот сега во Сиднеј | December 30, 2026, 19:00 Luxembourg → Sydney
 3 попладне | December 30, 2026, 15:00 Luxembourg
 во 8 часот наутро | December 30, 2026, 8:00 Luxembourg
 8 навечер | December 30, 2026, 20:00 Luxembourg

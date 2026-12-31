@@ -44,6 +44,7 @@ kaks tuhat eurot rootsi kroonides | 2000 EUR → SEK
 6 liitrit 100 km kohta | 6 liters/100 kilometers
 15:00 Tallinna aja järgi New Yorgis | December 30, 2026, 15:00 Tallinn → New York
 15:00 Tokyo aja järgi | December 31, 2026, 15:00 Tokyo
+mis kell on praegu Oslos | December 30, 2026, 19:00 Luxembourg → Oslo
 kell 18:30 Riias | December 30, 2026, 18:30 Riga
 8 hommikul Tallinnas New Yorgis | December 30, 2026, 8:00 Tallinn → New York
 3 pärastlõunal | December 30, 2026, 15:00 Luxembourg

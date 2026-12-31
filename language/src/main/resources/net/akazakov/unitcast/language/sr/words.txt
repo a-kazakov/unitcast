@@ -1,5 +1,5 @@
 # The Serbian words, in Cyrillic and in Latin letters. The header of ../common/words.txt explains the lines.
-silent: колико је, колико су, колико износи, колико кошта, колико, износи, претвори, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko
+silent: колико је, колико су, колико износи, колико кошта, колико, износи, претвори, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko, су, је, su, je
 # --- words of rules
 per: на, у, за, сваки, свака, има, има у, na, u, za, svaki, svaka, ima, ima u
 per-after: -
@@ -272,7 +272,7 @@ number 600: шестсто, шесто, шест стотина, и шестст
 number 700: седамсто, седам стотина, и седамсто, sedamsto, sedam stotina, i sedamsto
 number 800: осамсто, осам стотина, и осамсто, osamsto, osam stotina, i osamsto
 number 900: деветсто, девет стотина, и деветсто, devetsto, devet stotina, i devetsto
-number 1000: хиљада, хиљаде, хиљаду, хиљадама, хиљ., хиљ, тисућа, тисуће, тисућу, hiljada, hiljade, hiljadu, hiljadama, hilj., hilj, tisuća, tisuće, tisuću
+number 1000: хиљада, хиљаде, хиљаду, хиљадама, хиљ., хиљ, тисућа, тисуће, тисућу, сомова, hiljada, hiljade, hiljadu, hiljadama, hilj., hilj, tisuća, tisuće, tisuću, somova
 number 1000000: милион, милиона, милиони, мил., милијун, милијуна, milion, miliona, milioni, mil., milijun, milijuna
 number 1000000000: милијарда, милијарде, милијарди, милијарду, млрд., млрд, milijarda, milijarde, milijardi, milijardu, mlrd., mlrd
 number 1000000000000: билион, билиона, билиони, bilion, biliona, bilioni

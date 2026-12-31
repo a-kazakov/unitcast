@@ -68,6 +68,7 @@ this: هذا, هذه
 next: القادم, المقبل
 last: الماضي, السابق
 place-ending: -
+place New York: نيويورك, نيو يورك
 place Washington D.C.: واشنطن
 place Cairo: القاهره
 # --- arithmetic

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">is</string>
+
+    <string name="query">Fyrirspurn</string>
+    <string name="query_hint">Umreikna eða reikna</string>
+    <string name="clear">Hreinsa</string>
+    <string name="copy">Afrita</string>
+    <string name="copied">Afritað</string>
+    <string name="copy_ways">Leiðir til að afrita</string>
+    <string name="copy_number">Aðeins talan</string>
+    <string name="copy_with_units">Tala með einingum</string>
+    <string name="copy_formatted">Með sniði</string>
+    <string name="copy_precise">Mikil nákvæmni, tölustafir: %1$s</string>
+    <string name="history">Ferill</string>
+    <string name="no_history">Fyrirspurnirnar þínar birtast hér</string>
+    <string name="back">Til baka</string>
+    <string name="clear_history">Hreinsa</string>
+    <string name="history_cleared">Ferill hreinsaður</string>
+    <string name="undo">Afturkalla</string>
+    <string name="use_again">Nota aftur</string>
+    <string name="rates_of">Gengi frá\n%1$s</string>
+    <string name="unix_time">Unix-tími</string>
+
+    <string name="how_it_works">Skrifaðu umreikning eða útreikning með venjulegum orðum.</string>
+    <string name="try_this">Prófaðu þetta:</string>
+    <string-array name="examples">
+        <item>100 €</item>
+        <item>6 fet í cm</item>
+        <item>95 °F</item>
+        <item>20% afsláttur af 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 New York</item>
+    </string-array>
+
+    <string name="unfinished">Fyrirspurninni er ekki lokið</string>
+    <string name="unknown_word">Óþekkt orð</string>
+    <string name="invalid_number">Ekki gild tala eða dagsetning</string>
+    <string name="missing_operator">Hér vantar reiknimerki</string>
+    <string name="syntax">Þetta á ekki við hér</string>
+    <string name="incompatible_units">Þessar einingar passa ekki saman</string>
+    <string name="too_complex">Fyrirspurnin er of löng</string>
+    <string name="undefined">Óskilgreint</string>
+    <string name="out_of_domain">Engin niðurstaða er til fyrir þetta gildi</string>
+    <string name="too_large">Talan er of stór</string>
+    <string name="missing_rate">Ekkert gengi er til fyrir þennan gjaldmiðil</string>
+
+    <string name="settings">Stillingar</string>
+    <string name="languages">Tungumál</string>
+    <string name="languages_explained">Fyrirspurnir skiljast á þessum tungumálum. Röð þeirra skiptir aðeins máli ef hvorki fyrirspurnin né ferill þinn sýnir hvað orð merkir.</string>
+    <string name="add_language">Bæta við tungumáli</string>
+    <string name="search_language">Leita</string>
+    <string name="no_such_language">Ekkert slíkt tungumál</string>
+    <string name="remove_language">Fjarlægja: %1$s</string>
+    <string name="move_up">Færa upp</string>
+    <string name="move_down">Færa niður</string>
+    <string name="exchange_rates">Gengi gjaldmiðla</string>
+    <string name="update_rates">Uppfæra gengi gjaldmiðla</string>
+    <string name="rates_updated">Gengi gjaldmiðla var uppfært</string>
+    <string name="rates_unchanged">Gengi gjaldmiðla hefur ekki breyst</string>
+    <string name="rates_not_updated">Ekki tókst að uppfæra gengi gjaldmiðla</string>
+    <string name="version">Útgáfa</string>
+
+    <string name="about">Um forritið</string>
+    <string name="source_code">Frumkóði</string>
+    <string name="privacy_policy">Persónuverndarstefna</string>
+    <string name="licences">Leyfi</string>
+    <string name="data_and_libraries">Gögn og söfn</string>
+    <string name="places">Staðir</string>
+    <string name="names_of_units">Heiti eininga og dagsetninga</string>
+    <string name="libraries">Söfn</string>
+</resources>

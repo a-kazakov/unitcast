@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: AM , _ day 24
+latin: yes
+plural one: i = 0,1
+month 1: հունվարի, հունվար, հնվ
+month 2: փետրվարի, փետրվար, փտվ
+month 3: մարտի, մարտ, մրտ
+month 4: ապրիլի, ապրիլ, ապր
+month 5: մայիսի, մայիս, մյս
+month 6: հունիսի, հունիս, հնս
+month 7: հուլիսի, հուլիս, հլս
+month 8: օգոստոսի, օգոստոս, օգս
+month 9: սեպտեմբերի, սեպտեմբեր, սեպ
+month 10: հոկտեմբերի, հոկտեմբեր, հոկ
+month 11: նոյեմբերի, նոյեմբեր, նոյ
+month 12: դեկտեմբերի, դեկտեմբեր, դեկ
+weekday 1: երկուշաբթի, երկ
+last-weekday 1: նախորդ երկուշաբթի
+this-weekday 1: այս երկուշաբթի
+next-weekday 1: հաջորդ երկուշաբթի
+weekday 2: երեքշաբթի, երք
+last-weekday 2: նախորդ երեքշաբթի
+this-weekday 2: այս երեքշաբթի
+next-weekday 2: հաջորդ երեքշաբթի
+weekday 3: չորեքշաբթի, չրք
+last-weekday 3: նախորդ չորեքշաբթի
+this-weekday 3: այս չորեքշաբթի
+next-weekday 3: հաջորդ չորեքշաբթի
+weekday 4: հինգշաբթի, հնգ
+last-weekday 4: նախորդ հինգշաբթի
+this-weekday 4: այս հինգշաբթի
+next-weekday 4: հաջորդ հինգշաբթի
+weekday 5: ուրբաթ, ուր
+last-weekday 5: նախորդ ուրբաթ
+this-weekday 5: այս ուրբաթ
+next-weekday 5: հաջորդ ուրբաթ
+weekday 6: շաբաթ, շբթ
+last-weekday 6: նախորդ շաբաթ օրը
+this-weekday 6: այս շաբաթ օրը
+next-weekday 6: հաջորդ շաբաթ օրը
+weekday 7: կիրակի, կիր
+last-weekday 7: նախորդ կիրակի
+this-weekday 7: այս կիրակի
+next-weekday 7: հաջորդ կիրակի
+from-today 0: այսօր
+from-today 1: վաղը
+from-today 2: վաղը չէ մյուս օրը
+from-today -1: երեկ
+from-today -2: նախանցյալ օրը
+before-noon: AM
+after-noon: PM
+date: {year} թ. {month} {day}
+time: {time} {half}
+ahead year: {0} տարուց
+ahead day: {0} օրից
+ahead hour: {0} ժամից
+ahead minute: {0} րոպեից
+ahead second: {0} վայրկյանից
+passed year: {0} տարի առաջ
+passed day: {0} օր առաջ
+passed hour: {0} ժամ առաջ
+passed minute: {0} րոպե առաջ
+passed second: {0} վայրկյան առաջ
+number 0: զրո
+number 1: մեկ
+number 2: երկու
+number 3: երեք
+number 4: չորս
+number 5: հինգ
+number 6: վեց
+number 7: յոթ
+number 8: ութ
+number 9: ինը
+number 10: տասն
+number 11: տասնմեկ
+number 12: տասներկու
+number 13: տասներեք
+number 14: տասնչորս
+number 15: տասնհինգ
+number 16: տասնվեց
+number 17: տասնյոթ
+number 18: տասնութ
+number 19: տասնինը
+number 20: քսան
+number 21: քսանմեկ
+number 22: քսաներկու
+number 23: քսաներեք
+number 24: քսանչորս
+number 25: քսանհինգ
+number 26: քսանվեց
+number 27: քսանյոթ
+number 28: քսանութ
+number 29: քսանինը
+number 30: երեսուն
+number 31: երեսունմեկ
+number 32: երեսուներկու
+number 33: երեսուներեք
+number 34: երեսունչորս
+number 35: երեսունհինգ
+number 36: երեսունվեց
+number 37: երեսունյոթ
+number 38: երեսունութ
+number 39: երեսունինը
+number 40: քառասուն
+number 41: քառասունմեկ
+number 42: քառասուներկու
+number 43: քառասուներեք
+number 44: քառասունչորս
+number 45: քառասունհինգ
+number 46: քառասունվեց
+number 47: քառասունյոթ
+number 48: քառասունութ
+number 49: քառասունինը
+number 50: հիսուն
+number 51: հիսունմեկ
+number 52: հիսուներկու
+number 53: հիսուներեք
+number 54: հիսունչորս
+number 55: հիսունհինգ
+number 56: հիսունվեց
+number 57: հիսունյոթ
+number 58: հիսունութ
+number 59: հիսունինը
+number 60: վաթսուն
+number 61: վաթսունմեկ
+number 62: վաթսուներկու
+number 63: վաթսուներեք
+number 64: վաթսունչորս
+number 65: վաթսունհինգ
+number 66: վաթսունվեց
+number 67: վաթսունյոթ
+number 68: վաթսունութ
+number 69: վաթսունինը
+number 70: յոթանասուն
+number 71: յոթանասունմեկ
+number 72: յոթանասուներկու
+number 73: յոթանասուներեք
+number 74: յոթանասունչորս
+number 75: յոթանասունհինգ
+number 76: յոթանասունվեց
+number 77: յոթանասունյոթ
+number 78: յոթանասունութ
+number 79: յոթանասունինը
+number 80: ութսուն
+number 81: ութսունմեկ
+number 82: ութսուներկու
+number 83: ութսուներեք
+number 84: ութսունչորս
+number 85: ութսունհինգ
+number 86: ութսունվեց
+number 87: ութսունյոթ
+number 88: ութսունութ
+number 89: ութսունինը
+number 90: իննասուն
+number 91: իննասունմեկ
+number 92: իննասուներկու
+number 93: իննասուներեք
+number 94: իննասունչորս
+number 95: իննասունհինգ
+number 96: իննասունվեց
+number 97: իննասունյոթ
+number 98: իննասունութ
+number 99: իննասունինը
+number 100: մեկհարյուր
+number 200: երկուհարյուր
+number 300: երեքհարյուր
+number 400: չորսհարյուր
+number 500: հինգհարյուր
+number 600: վեցհարյուր
+number 700: յոթհարյուր
+number 800: ութհարյուր
+number 900: ինըհարյուր

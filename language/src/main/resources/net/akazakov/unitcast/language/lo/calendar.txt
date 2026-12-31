@@ -1,0 +1,160 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: LA , . day 24
+latin: yes
+month 1: ມັງກອນ, ມ.ກ., ມ.ກ
+month 2: ກຸມພາ, ກ.ພ., ກ.ພ
+month 3: ມີນາ, ມ.ນ., ມ.ນ
+month 4: ເມສາ, ມ.ສ., ມ.ສ
+month 5: ພຶດສະພາ, ພ.ພ., ພ.ພ
+month 6: ມິຖຸນາ, ມິ.ຖ., ມິ.ຖ
+month 7: ກໍລະກົດ, ກ.ລ., ກ.ລ
+month 8: ສິງຫາ, ສ.ຫ., ສ.ຫ
+month 9: ກັນຍາ, ກ.ຍ., ກ.ຍ
+month 10: ຕຸລາ, ຕ.ລ., ຕ.ລ
+month 11: ພະຈິກ, ພ.ຈ., ພ.ຈ
+month 12: ທັນວາ, ທ.ວ., ທ.ວ
+weekday 1: ວັນຈັນ, ຈັນ, ວັນຈັນແລ້ວ, ວັນຈັນນີ້, ວັນຈັນໜ້າ
+last-weekday 1: ວັນຈັນແລ້ວ
+this-weekday 1: ວັນຈັນນີ້
+next-weekday 1: ວັນຈັນໜ້າ
+weekday 2: ວັນອັງຄານ, ອັງຄານ, ວັນອັງຄານແລ້ວ, ວັນອັງຄານນີ້, ວັນອັງຄານໜ້າ
+last-weekday 2: ວັນອັງຄານແລ້ວ
+this-weekday 2: ວັນອັງຄານນີ້
+next-weekday 2: ວັນອັງຄານໜ້າ
+weekday 3: ວັນພຸດ, ພຸດ, ວັນພຸດແລ້ວ, ວັນພຸດນີ້, ວັນພຸດໜ້າ
+last-weekday 3: ວັນພຸດແລ້ວ
+this-weekday 3: ວັນພຸດນີ້
+next-weekday 3: ວັນພຸດໜ້າ
+weekday 4: ວັນພະຫັດ, ພະຫັດ, ວັນພະຫັດແລ້ວ, ວັນພະຫັດນີ້, ວັນພະຫັດໜ້າ
+last-weekday 4: ວັນພະຫັດແລ້ວ
+this-weekday 4: ວັນພະຫັດນີ້
+next-weekday 4: ວັນພະຫັດໜ້າ
+weekday 5: ວັນສຸກ, ສຸກ, ວັນສຸກແລ້ວ, ວັນສຸກນີ້, ວັນສຸກໜ້າ
+last-weekday 5: ວັນສຸກແລ້ວ
+this-weekday 5: ວັນສຸກນີ້
+next-weekday 5: ວັນສຸກໜ້າ
+weekday 6: ວັນເສົາ, ເສົາ, ວັນເສົາແລ້ວ, ວັນເສົານີ້, ວັນເສົາໜ້າ
+last-weekday 6: ວັນເສົາແລ້ວ
+this-weekday 6: ວັນເສົານີ້
+next-weekday 6: ວັນເສົາໜ້າ
+weekday 7: ວັນອາທິດ, ອາທິດ, ວັນອາທິດແລ້ວ, ວັນອາທິດນີ້, ວັນອາທິດໜ້າ
+last-weekday 7: ວັນອາທິດແລ້ວ
+this-weekday 7: ວັນອາທິດນີ້
+next-weekday 7: ວັນອາທິດໜ້າ
+from-today 0: ມື້ນີ້
+from-today 1: ມື້ອື່ນ
+from-today 2: ມື້ຮື
+from-today -1: ມື້ວານ
+before-noon: ກ່ອນທ່ຽງ, AM
+after-noon: ຫຼັງທ່ຽງ, PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: ໃນອີກ {0} ປີ
+ahead day: ໃນອີກ {0} ມື້
+ahead hour: ໃນອີກ {0} ຊົ່ວໂມງ
+ahead minute: ໃນອີກ {0} ນາທີ
+ahead second: ໃນອີກ {0} ວິນາທີ
+passed year: {0} ປີກ່ອນ
+passed day: {0} ມື້ກ່ອນ
+passed hour: {0} ຊົ່ວໂມງກ່ອນ
+passed minute: {0} ນາທີກ່ອນ
+passed second: {0} ວິນາທີກ່ອນ
+number 1: ໜຶ່ງ
+number 2: ສອງ
+number 3: ສາມ
+number 4: ສີ່
+number 5: ຫ້າ
+number 6: ຫົກ
+number 7: ເຈັດ
+number 8: ແປດ
+number 9: ເກົ້າ
+number 10: ສິບ
+number 11: ສິບເອັດ
+number 12: ສິບສອງ
+number 13: ສິບສາມ
+number 14: ສິບສີ່
+number 15: ສິບຫ້າ
+number 16: ສິບຫົກ
+number 17: ສິບເຈັດ
+number 18: ສິບແປດ
+number 19: ສິບເກົ້າ
+number 20: ຊາວ
+number 21: ຊາວເອັດ
+number 22: ຊາວສອງ
+number 23: ຊາວສາມ
+number 24: ຊາວສີ່
+number 25: ຊາວຫ້າ
+number 26: ຊາວຫົກ
+number 27: ຊາວເຈັດ
+number 28: ຊາວແປດ
+number 29: ຊາວເກົ້າ
+number 30: ສາມສິບ
+number 31: ສາມສິບເອັດ
+number 32: ສາມສິບສອງ
+number 33: ສາມສິບສາມ
+number 34: ສາມສິບສີ່
+number 35: ສາມສິບຫ້າ
+number 36: ສາມສິບຫົກ
+number 37: ສາມສິບເຈັດ
+number 38: ສາມສິບແປດ
+number 39: ສາມສິບເກົ້າ
+number 40: ສີ່ສິບ
+number 41: ສີ່ສິບເອັດ
+number 42: ສີ່ສິບສອງ
+number 43: ສີ່ສິບສາມ
+number 44: ສີ່ສິບສີ່
+number 45: ສີ່ສິບຫ້າ
+number 46: ສີ່ສິບຫົກ
+number 47: ສີ່ສິບເຈັດ
+number 48: ສີ່ສິບແປດ
+number 49: ສີ່ສິບເກົ້າ
+number 50: ຫ້າສິບ
+number 51: ຫ້າສິບເອັດ
+number 52: ຫ້າສິບສອງ
+number 53: ຫ້າສິບສາມ
+number 54: ຫ້າສິບສີ່
+number 55: ຫ້າສິບຫ້າ
+number 56: ຫ້າສິບຫົກ
+number 57: ຫ້າສິບເຈັດ
+number 58: ຫ້າສິບແປດ
+number 59: ຫ້າສິບເກົ້າ
+number 60: ຫົກສິບ
+number 61: ຫົກສິບເອັດ
+number 62: ຫົກສິບສອງ
+number 63: ຫົກສິບສາມ
+number 64: ຫົກສິບສີ່
+number 65: ຫົກສິບຫ້າ
+number 66: ຫົກສິບຫົກ
+number 67: ຫົກສິບເຈັດ
+number 68: ຫົກສິບແປດ
+number 69: ຫົກສິບເກົ້າ
+number 70: ເຈັດສິບ
+number 71: ເຈັດສິບເອັດ
+number 72: ເຈັດສິບສອງ
+number 73: ເຈັດສິບສາມ
+number 74: ເຈັດສິບສີ່
+number 75: ເຈັດສິບຫ້າ
+number 76: ເຈັດສິບຫົກ
+number 77: ເຈັດສິບເຈັດ
+number 78: ເຈັດສິບແປດ
+number 79: ເຈັດສິບເກົ້າ
+number 80: ແປດສິບ
+number 81: ແປດສິບເອັດ
+number 82: ແປດສິບສອງ
+number 83: ແປດສິບສາມ
+number 84: ແປດສິບສີ່
+number 85: ແປດສິບຫ້າ
+number 86: ແປດສິບຫົກ
+number 87: ແປດສິບເຈັດ
+number 88: ແປດສິບແປດ
+number 89: ແປດສິບເກົ້າ
+number 90: ເກົ້າສິບ
+number 91: ເກົ້າສິບເອັດ
+number 92: ເກົ້າສິບສອງ
+number 93: ເກົ້າສິບສາມ
+number 94: ເກົ້າສິບສີ່
+number 95: ເກົ້າສິບຫ້າ
+number 96: ເກົ້າສິບຫົກ
+number 97: ເກົ້າສິບເຈັດ
+number 98: ເກົ້າສິບແປດ
+number 99: ເກົ້າສິບເກົ້າ

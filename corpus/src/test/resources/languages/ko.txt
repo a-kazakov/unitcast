@@ -71,8 +71,10 @@ kg당 5000원 | 5000 KRW/kilogram
 1:30 분으로 | 1 hour + 30 minutes → minutes
 1:30은 몇 분 | 1 hour + 30 minutes → minutes
 9시-17시 시간으로 | 5:00 pm − 9:00 am → hours
+9부터 17까지 | 5:00 pm − 9:00 am
 20불은 몇 원 | 20 USD → KRW
 2근은 몇 그램 | 2 kin → grams
 10 원 | 10 KRW
 10불은 몇 원 | 10 USD → KRW
 6평은 몇 제곱미터 | 6 pyeong → meters^2
+3미터 곱하기 4미터 | 3 meters × 4 meters

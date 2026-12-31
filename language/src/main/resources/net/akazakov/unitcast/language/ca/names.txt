@@ -1,0 +1,88 @@
+# Catalan names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*gram|gr
+*tonne|t,tona,tones
+*EUR-cent|cent,cents,cèntim,cèntims
+*IRR|rial,rials
+*metric-horsepower|cavall de vapor,cavalls de vapor
+>5 ESP|duro,duros
+>15 minute|quart d’hora,quarts d’hora
+>0.75 hour|tres quarts d’hora
+quintal|one=quintar mètric;quintars mètrics||
+>kilometer/hour|kph,kmh,km per hora,km/hora
+>centimeter^3|cc
+>revolution/minute|=rpm
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+&week:setm,day:d,hour:h,minute:min,second:s|joined
+tonne|one=tona;tones|t|t,t m,tona mètrica,tones mètriques
+short-ton|one=tona curta;tones curtes|tn|tn,tona americana,tones americanes
+long-ton|one=tona llarga;tones llargues||tona britànica,tones britàniques
+imperial-pint|one=pinta imperial;pintes imperials|imp pt|imp pt
+quart|one=quart de galó;quarts de galó|qt|qt
+fortnight|one=quinzena;quinzenes||
+month|one=mes;mesos|one=mes;mesos|
+light-speed|one=velocitat de la llum;velocitats de la llum|c|
+dyne|one=dina;dines|dyn|
+poundal|one=poundal;poundals|pdl|
+metric-horsepower|one=cavall de vapor;cavalls de vapor|CV|!CV,cv,cavall,cavalls
+horsepower|one=cavall de força;cavalls de força|hp|hp
+watt-hour|one=watt hora;watts hora|Wh|+watt-hora,+watts-hora
+ampere-hour|one=ampere hora;amperes hora|Ah|+ampere-hora,+amperes-hora
+person|one=persona;persones||pers.
+user|one=usuari;usuaris||
+piece|one=peça;peces||unitat,unitats,u.
+token|one=token;tokens||
+decibel|one=decibel;decibels|dB|
+EUR-cent|one=cèntim d’euro;cèntims d’euro||cèntim,cèntims,cent,cents
+US-cent|one=centau de dòlar;centaus de dòlar|¢|centau,centaus,cèntim de dòlar,cèntims de dòlar,cent,cents
+penny|one=penic;penics||
+kopeck|one=copec;copecs||
+turn|one=volta;voltes||
+beat|one=batec;batecs||pulsació,pulsacions
+millennium|one=mil·lenni;mil·lennis||
+angstrom|one=àngstrom;àngstroms|Å|
+league|one=llegua;llegües||
+cubit|one=colze;colzes||
+span|one=pam;pams||
+hand|one=mà;mans||
+torr|one=torr;torrs|Torr|
+gradian|one=grau centesimal;graus centesimals|gon|
+curie|one=curie;curies|Ci|
+roentgen|one=roentgen;roentgens|R|
+ton-of-tnt|one=tona de TNT;tones de TNT|t TNT|
+ton-of-oil|one=tona equivalent de petroli;tones equivalents de petroli|tep|tep
+diopter|one=diòptria;diòptries|dpt|
+square-decameter|one=àrea;àrees||
++kilogram|quilo,quilos,kilo,kilos,kgs
++kilometer|kilòmetre,kilòmetres
++gram|gr,grs
++meter|mt,mts
++cup|tassa,tasses
++fluid-ounce|unça fluida,unces fluides
++nautical-mile|milla marina,milles marines
++hour|hs,hrs
++minute|mins
++second|seg,segs
++week|setm
++celsius|grau centígrad,graus centígrads,centígrad,centígrads,Celsius,graus C,grau C,grau,graus
++fahrenheit|Fahrenheit,graus F,grau F,grau,graus
++oil-barrel|barril de petroli,barrils de petroli
++tablespoon|cullerada sopera,cullerades soperes
++teaspoon|cullereta,culleretes,culleradeta de cafè
++megabyte|mega,megues
++gigabyte|giga,gigues
+=USD||dòlar americà,dòlars americans,dòlar nord-americà,dòlars nord-americans
+=GBP||lliura britànica,lliures britàniques
+*DEM|marc,marcs
+=ILS||xéquel,xéquels,shekel,shekels
+=BTC||bitcoin,bitcoins
+=ESP||pela,peles
++liter-per-100-km|l als 100 km,litres als 100 km,litres als 100,l als 100,litres cada 100 km,l cada 100 km,l per 100 km,litres per 100 km
+>mile/hour|=mph
+>mile/gallon|=mpg
+%average|mitjana
+%julian|any julià
+%twelfth|una dotzena part de 365 dies

@@ -25,6 +25,7 @@ asilimia 20 ya 500 | 20% × 500
 kilomita 60 kwa saa | 60 kilometers/hour
 15:00 saa za Tokyo | December 31, 2026, 15:00 Tokyo
 saa 9 mchana Tokyo | December 31, 2026, 15:00 Tokyo
+ni saa ngapi huko Dubai | December 30, 2026, 19:00 Luxembourg → Dubai
 saa sita mchana Nairobi | December 30, 2026, 12:00 Nairobi
 punguzo la 20% kwa dola 80 | 80 USD − 20% × 80 USD
 shilingi milioni 1.5 kwa dola | 1,500,000 TZS → dola (USD)

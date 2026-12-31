@@ -42,7 +42,7 @@ ahead-after: 後, あと, 後に
 between: -
 and: と
 until: から, 〜, ～
-until-after: まで
+until-after: まで, まであと, まで残り
 base: 基数
 radix 16: 16進数, 十六進数, 16進
 radix 2: 2進数, 二進数, 2進
@@ -69,6 +69,7 @@ this: 今週の, 今週, 今度の, この
 next: 来週の, 来週, 次の
 last: 先週の, 先週, 前の
 place-ending: -
+place Los Angeles: ロス, ロサンゼルス
 place Washington D.C.: ワシントン
 place London: ロンドン
 # --- arithmetic

@@ -107,5 +107,9 @@ class ThemeTest {
         assertEquals(listOf("Quy", "đổi", "hoặc", "tính"), wordsOf("Quy đổi hoặc tính 5"))
 
     @Test
+    fun `a Kazakh word with a letter that the font does not have is all in the other font`() =
+        assertEquals(listOf("сағат", "минут"), wordsOf("5 сағат 3 минут"))
+
+    @Test
     fun `Hindi vowel signs stay with their letters`() = assertEquals(listOf("फुट", "इंच"), wordsOf("5 फुट 3 इंच"))
 }

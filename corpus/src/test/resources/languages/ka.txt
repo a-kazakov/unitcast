@@ -1,0 +1,66 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 მილი რამდენი კილომეტრია | 5 miles → kilometers
+5 მილი კილომეტრებში | 5 miles → kilometers
+5 მილი კილომეტრში | 5 miles → kilometers
+180 ფუნტი რამდენი კილოა | 180 pounds → kilograms
+5 ფუტი და 11 დუიმი სანტიმეტრში | 5 feet + 11 inches → centimeters
+100 დოლარი რამდენი ლარია | 100 USD → GEL
+100 დოლარი ლარში | 100 USD → GEL
+20 ევრო ლარებში | 20 EUR → GEL
+ათასი დოლარი ლარში | 1000 USD → GEL
+ორი ათას ხუთასი ლარი დოლარში | 2500 GEL → USD
+2 მლნ ლარი ევროში | 2 000 000 GEL → EUR
+38 გრადუსი ფარენჰეიტში | 38 degrees Celsius → degrees Fahrenheit
+2 ჭიქა მლ-ში | 2 US cups → milliliters
+60 კვადრატული მეტრი კვადრატულ ფუტში | 60 meters^2 → feet^2
+2 ჰექტარი კვ.მ-ში | 2 hectares → meters^2
+5 კუბური მეტრი ლიტრში | 5 meters^3 → liters
+500-ის 20% | 20% × 500
+500 ლარის 15 პროცენტი | 15% × 500 GEL
+80 ლარი 20% ფასდაკლებით | 80 GEL − 20% × 80 GEL
+20% ფასდაკლება 80 ლარზე | 80 GEL − 20% × 80 GEL
+60 კმ/სთ მ/წმ-ში | 60 kilometers/hour → meters/second
+60 კმ საათში | 60 kilometers/hour
+60 კილომეტრი საათში | 60 kilometers/hour
+კილო 5 ლარი | 5 GEL/kilogram
+5 ლარი კილოზე | 5 GEL/kilogram
+240 კმ 80 კმ/სთ სიჩქარით | 240 kilometers ÷ 80 kilometers/hour
+8 ლ/100 კმ | 8 liters/100 kilometers
+120 ცხენის ძალა კილოვატში | 120 metric horsepower → kilowatts
+15:00 ტოკიოს დროით | December 31, 2026, 15:00 Tokyo
+თბილისის დროით 18:00 ლონდონში | December 30, 2026, 18:00 Tbilisi → London, United Kingdom
+თბილისში რომელი საათია | December 30, 2026, 19:00 Luxembourg → Tbilisi
+2026 წლის 15 იანვარი | January 15, 2026
+15 იანვარი 2026 | January 15, 2026
+3 დღის შემდეგ | December 30, 2026 + 3 days
+3 დღეში | December 30, 2026 + 3 days
+3 დღის წინ | December 30, 2026 − 3 days
+2 კვირის შემდეგ | December 30, 2026 + 2 weeks
+მომავალ ორშაბათს | January 4, 2027
+გასულ პარასკევს | December 25, 2026
+საღამოს 8 საათზე | December 30, 2026, 20:00 Luxembourg
+დილის 9 საათი | December 30, 2026, 9:00 Luxembourg
+დღის 3 საათზე | December 30, 2026, 15:00 Luxembourg
+ხვალ 15:00-ზე | December 31, 2026, 15:00 Luxembourg
+სამის ნახევარზე | December 30, 2026, 2:30 Luxembourg
+9:00-დან 18:30-მდე | 18:30 − 9:00
+1 მაისიდან 9 მაისამდე | May 9, 2027 − May 1, 2027
+დღეს პლუს 45 დღე | December 30, 2026 + 45 days
+ორნახევარი საათი წუთებში | 2,5 hours → minutes
+ნახევარი საათი წამებში | (1 ÷ 2) hours → seconds
+12 გამრავლებული 8-ზე | 12 × 8
+100 გაყოფილი 4-ზე | 100 ÷ 4
+კვადრატული ფესვი 16-დან | sqrt(16)
+16-ის კვადრატული ფესვი | sqrt(16)
+27-ის კუბური ფესვი | cbrt(27)
+სინუსი 30 გრადუსი | sin(30 degrees)
+ას ოცდახუთი კილომეტრი მილებში | 125 kilometers → miles
+9:00-დან 17:30-მდე | 17:30 − 9:00
+50 თეთრი | 50 tetri
+1:30 წუთებში | 1 hour + 30 minutes → minutes
+8:30 საათებში | 8 hours + 30 minutes → hours
+80-ზე 20% ფასდაკლება | 80 − 20% × 80
+ფასდაკლება 20% 80-ზე | 80 − 20% × 80
+9-დან 17-მდე | 17:00 − 9:00
+2 საათი და ნახევარი წუთებში | 2 hours + 0,5 hours → minutes
+25 დეკემბრამდე რამდენი დღეა | December 25, 2027 − December 30, 2026 → days

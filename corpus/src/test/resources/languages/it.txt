@@ -36,6 +36,7 @@ il 15% su 200 | 15% × 200
 mezz'ora in minuti | 0,5 hours → minutes
 15:00 ora di Tokyo | December 31, 2026, 15:00 Tokyo
 15:00 ora italiana a New York | December 30, 2026, 15:00 Rome → New York
+alle 9 di mattina a Londra | December 30, 2026, 9:00 Luxembourg → London, United Kingdom
 domani alle 15:30 | December 31, 2026, 15:30 Luxembourg
 lunedì prossimo | January 4, 2027
 15 gennaio 2026 | January 15, 2026
@@ -62,8 +63,15 @@ sconto 20% su 80 | 80 − 20% × 80
 sconto del 20% su 80 | 80 − 20% × 80
 80 con sconto del 20% | 80 − 20% × 80
 80 con 20% di sconto | 80 − 20% × 80
+5 franchi 50 centesimi | 5 CHF + 50 Swiss centimes
+5 euro 50 centesimi | 5 EUR + 50 euro cents
+5 miglia quanti chilometri sono | 5 miles → kilometers
+2 ore e mezza quanti minuti sono | 2 hours + 0,5 hours → minutes
 15 euri in USD | 15 EUR → USD
 6 are in metri quadri | 6 square decameters → meters^2
 10 UK£ | 10 GBP
 1 ettaro in are | 1 hectare → square decameters
 6 are in m² | 6 square decameters → meters^2
+5 mln euro | 5.000.000 EUR
+3 m per 4 m | 3 meters × 4 meters
+4 ore a 20 euro all'ora | 4 hours × 20 EUR/hour

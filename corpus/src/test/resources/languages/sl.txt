@@ -45,6 +45,7 @@ sto petindvajset evrov v funtih | 125 EUR → GBP
 pol ure v sekundah | (1 ÷ 2) hours → seconds
 uro in pol v minutah | 1,5 hours → minutes
 koliko je ura v Tokiu | December 30, 2026, 19:00 Luxembourg → Tokyo
+čas v Zagrebu | December 30, 2026, 19:00 Luxembourg → Zagreb
 ob 3 popoldne | December 30, 2026, 15:00 Luxembourg
 jutri ob 15:00 | December 31, 2026, 15:00 Luxembourg
 v petek ob 20h | January 1, 2027, 20:00 Luxembourg
@@ -81,3 +82,5 @@ koliko je evro v dolarjih | 1 EUR → USD
 popust 20% na 80 | 80 − 20% × 80
 80 z 20% popusta | 80 × (100 − 20)%
 80 s popustom 20% | 80 − 20% × 80
+koliko gramov je v karatu | 1 carat → grams
+koliko litrov je v sodčku | 1 oil barrel → liters

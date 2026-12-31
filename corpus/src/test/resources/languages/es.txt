@@ -30,6 +30,7 @@ a las tres de la tarde | December 30, 2026, 15:00 Luxembourg
 raíz de 16 | sqrt(16)
 raíz cúbica de 27 | cbrt(27)
 500 gr en kg | 500 grams → kilograms
+15:00 en Sevilla | December 30, 2026, 15:00 Luxembourg → Seville
 mañana a las 15 | December 31, 2026, 15:00 Luxembourg
 a las 12 de la noche | December 30, 2026, 0:00 Luxembourg
 80 € con un 20% de descuento | 80 EUR − 20% × 80 EUR
@@ -47,6 +48,9 @@ descuento 20% en 80 | 80 − 20% × 80
 descuento del 20% sobre 80 | 80 − 20% × 80
 descuento 20% de 80 | 80 − 20% × 80
 80 con 20% de descuento | 80 − 20% × 80
+10 por 3 | 10 × 3
+5 millas cuántos kilómetros son | 5 miles → kilometers
+2 horas y media cuántos minutos son | 2 hours + 0,5 hours → minutes
 20 pavos en USD | 20 EUR → USD
 6 áreas en metros cuadrados | 6 square decameters → meters^2
 10 MX$ | 10 MXN
@@ -54,3 +58,6 @@ descuento 20% de 80 | 80 − 20% × 80
 1 hectárea en áreas | 1 hectare → square decameters
 6 áreas en m² | 6 square decameters → meters^2
 150 pavos en dólares | 150 EUR → dólares (USD)
+5 M€ | 5.000.000 EUR
+3 m por 4 m | 3 meters × 4 meters
+4 horas a 20 euros por hora | 4 hours × 20 EUR/hour

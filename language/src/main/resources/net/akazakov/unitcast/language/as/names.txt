@@ -1,0 +1,170 @@
+# Assamese names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*tonne|টন
+*INR|টকা
+&week:সপ্তাহ,day:দিন,hour:ঘণ্টা,minute:মিনিট,second:ছেকেণ্ড
+meter|মিটাৰ|মিটাৰ|~মিঃ,মি.
+stone|ষ্ট’ন|st|st
+tonne|মেট্ৰিক টন|টন|ট
+short-ton|আমেৰিকান টন|tn|শ্বৰ্ট টন
+long-ton|ব্ৰিটিছ টন||লং টন
+kilogram|কিলোগ্ৰাম|কেজি|কিগ্ৰা,কিঃ গ্ৰাঃ
+kilometer|কিলোমিটাৰ|কিমি|কিঃ মিঃ,কি.মি.
+centimeter|ছেণ্টিমিটাৰ|ছেমি|ছেঃ মিঃ,ছে.মি.
+millimeter|মিলিমিটাৰ|মিমি|মিঃ মিঃ,মি.মি.
+kilowatt-hour|কিলোৱাট-ঘণ্টা|kWh|কিলোৱাট ঘণ্টা,কিঃ ৱাঃ-ঘঃ
+bushel|বুশ্বেল||
+second|ছেকেণ্ড|ছে.|চেকেণ্ড
+celsius|ডিগ্ৰী চেলচিয়াছ|°C|চেলচিয়াছ,ডিগ্ৰী ছেলছিয়াছ,ছেলছিয়াছ,চেলছিয়াছ,ডিগ্ৰী চেণ্টিগ্ৰেড,চেণ্টিগ্ৰেড,°চেঃ,ডিগ্ৰীঃ চেঃ,ডিগ্ৰী C,ডিগ্ৰী,ডিগ্ৰি
+fahrenheit|ডিগ্ৰী ফাৰেনহাইট|°F|ফাৰেনহাইট,ফাৰেণহাইট,ডিগ্ৰী F,°ফা.,ডিগ্ৰী,ডিগ্ৰি
+kelvin|কেলভিন|K|কে.
+degree|কোণৰ ডিগ্ৰী|°|ডিগ্ৰী,ডিগ্ৰি
+century|শতিকা|শতিকা|শতাব্দী
+decade|দশক|দশক|
+light-speed|পোহৰৰ বেগ|c|
+standard-gravity|জি-বল|G|G,জি
+kilogram-force|কিলোগ্ৰাম-বল|kgf|
+pound-foot|পাউণ্ড-ফুট|lbf⋅ft|lbf⋅ft
+newton-meter|নিউটন-মিটাৰ|N⋅m|N⋅m
+radian|ৰেডিয়ান|rad|ৰেডিয়েন
+farad|ফাৰাড|F|
+coulomb|কুলম্ব|C|
+sievert|চিয়েভাৰ্ট|Sv|
+becquerel|বেকাৰেল|Bq|
+kilopascal|কিলোপাস্কেল|kPa|
+megapascal|মেগাপাস্কেল|MPa|
+megagram|মেগাগ্ৰাম|Mg|
+megaampere|মেগাএম্পিয়াৰ|MA|
+megavolt|মেগাভল্ট|MV|
+megacandela|মেগাকেণ্ডেলা|Mcd|
+therm|থাৰ্ম||
+metric-horsepower|মেট্ৰিক অশ্বক্ষমতা|PS|!PS
+horsepower|অশ্বক্ষমতা|hp|hp,হৰ্ছপাৱাৰ,হৰ্চপাৱাৰ,অশ্বশক্তি
+watt-hour|ৱাট-ঘণ্টা|Wh|+ৱাট-ঘণ্টা
+ampere-hour|এম্পিয়াৰ-ঘণ্টা|Ah|+এম্পিয়াৰ-ঘণ্টা
+arcminute|আৰ্কমিনিট|আৰ্কমিনিট|&মিনিট
+arcsecond|আৰ্কছেকেণ্ড|আৰ্কছেকেণ্ড|&ছেকেণ্ড
+person|জন|জন|মানুহ,ব্যক্তি,লোক,জনী
+user|ব্যৱহাৰকাৰী||
+piece|পিচ||টুকুৰা,টা
+item|আইটেম||বস্তু
+token|টোকেন||
+decibel|ডেচিবেল|dB|
+paisa|পইচা||পয়চা
+US-cent|আমেৰিকান চেণ্ট|¢|চেণ্ট
+EUR-cent|ইউৰো চেণ্ট||চেণ্ট
+penny|পেনি||
+kopeck|কোপেক||
+turn|পাক||
+beat|স্পন্দন||
+millennium|সহস্ৰাব্দ||
+fortnight|পষেক|পষেক|
+angstrom|এংষ্ট্ৰম|Å|
+league|লীগ||
+cubit|হাত||
+hand|মুঠি||
+span|বেগেত||
+torr|টৰ|Torr|
+gradian|গ্ৰেডিয়ান|gon|
+curie|কিউৰি|Ci|
+roentgen|ৰঞ্জেন|R|
+diopter|ডায়প্টাৰ|dpt|
+erg|আৰ্গ|erg|
+ton-of-tnt|টন টিএনটি|t TNT|
+ton-of-oil|টন তেল সমতুল্য|toe|
+tola|তোলা||ভৰি
+bengali-bigha|বিঘা||
+>2880 foot^2|কঠা
+>144 foot^2|লেচা,লোচা
+>57600 foot^2|পুৰা
+>40 kilogram|মোন
+quintal|কুইণ্টল||কুইন্টল
+>0.5 hour|আধাঘণ্টা,আধাঘণ্টাত
+>1.5 hour|ডেৰঘণ্টা
+liter-per-100-km|লিটাৰ প্ৰতি 100 কিলোমিটাৰ|L/100 কিমি|L/100km,লিটাৰ/100 কিমি
+kilowatt-hour-per-100-km|কিলোৱাট-ঘণ্টা প্ৰতি 100 কিলোমিটাৰ|kWh/100 কিমি|kWh/100km
+>kilometer/hour|=কিমি/ঘণ্টা,কিলোমিটাৰ প্ৰতি ঘণ্টা,কিমি প্ৰতি ঘণ্টা,কিঃ মিঃ/ঘঃ
+>meter/second|=মিটাৰ/ছেকেণ্ড
+>mile/hour|=মাইল/ঘণ্টা,mph
+>meter^2|বৰ্গমিটাৰ
+>foot^2|বৰ্গফুট,স্কোৱাৰ ফুট
+>kilometer^2|বৰ্গকিলোমিটাৰ
+>/day|<দিনে,<প্ৰতিদিনে,<প্ৰতি দিনে
+>/month|<মাহে,<প্ৰতি মাহে
++kilometer|কি.মি,কিমিঃ,কি মি
++meter|মিঃ
++centimeter|ছেমিঃ,চেমি,চেণ্টিমিটাৰ,ছেণ্টি,সেন্টিমিটাৰ,চেন্টিমিটাৰ,ছেন্টিমিটাৰ,চে.মি.,চেমি.
++foot|ফুট,ফিট
++inch|ইঞ্চি,ইঞ্চ
++gram|গ্ৰাম,গ্ৰা
++kilogram|কেজি,কিলো,কে.জি.,কে জি,কিলোগ্রাম
++milligram|মিলিগ্ৰাম,মিগ্ৰা
++tonne|মেট্রিক টন,টন
++liter|লিটাৰ,লি
++milliliter|মিলি,মি.লি.,এম এল
++gallon|গেলন
++tablespoon|টেবুল চামুচ,ডাঙৰ চামুচ,টেবুলচামুচ
++teaspoon|চাহ চামুচ,সৰু চামুচ
++hour|ঘণ্টা,ঘন্টা,ঘঃ
++minute|মিনিট,মিঃ
++month|মাহ
++year|বছৰ
++acre|একৰ
++hectare|হেক্টৰ
+=USD||ডলাৰ,আমেৰিকান ডলাৰ,মাৰ্কিন ডলাৰ,ইউ এছ ডলাৰ
+=EUR||ইউৰো,ইউৰ'
+=JPY||য়েন,ইয়েন,জাপানী ইয়েন
+=GBP||পাউণ্ড,ব্ৰিটিছ পাউণ্ড,পাউণ্ড ষ্টাৰ্লিং
+=CNY||ইউৱান,চীনা ইউৱান
+=INR|₹|টকা,ভাৰতীয় টকা,ৰূপী,ৰুপী,ভাৰতীয় ৰূপী
+=THB||বাট,বাত
+=AED||ডিৰহাম,দিৰহাম
+=SAR||ৰিয়াল,চৌদি ৰিয়াল
+=RUB||ৰুবল
+=BDT||টকা,বাংলাদেশী টকা,টাকা
+=BTC||বিটকইন
+# The international symbols that people type among the words of the language.
+>kilometer/hour|km/h,kmh,kmph
+>1 hour|এঘণ্টা
+>2 hour|দুঘণ্টা
+>3 hour|তিনিঘণ্টা
+>1 minute|এমিনিট
+>2 minute|দুমিনিট
+>3 minute|তিনিমিনিট
+>1 day|এদিন
+>2 day|দুদিন
+>3 day|তিনিদিন
+>1 week|এসপ্তাহ
+>2 week|দুসপ্তাহ
+>3 week|তিনিসপ্তাহ
+>1 month|এমাহ
+>2 month|দুমাহ
+>3 month|তিনিমাহ
+>1 year|এবছৰ
+>2 year|দুবছৰ
+>3 year|তিনিবছৰ
+>1 mile|এমাইল
+>2 mile|দুমাইল
+>3 mile|তিনিমাইল
+>1 foot|এফুট
+>2 foot|দুফুট
+>3 foot|তিনিফুট
+>1 meter|এমিটাৰ
+>2 meter|দুমিটাৰ
+>3 meter|তিনিমিটাৰ
+>1 liter|এলিটাৰ
+>2 liter|দুলিটাৰ
+>3 liter|তিনিলিটাৰ
+>1 kilogram|একেজি
+>2 kilogram|দুকেজি
+>3 kilogram|তিনিকেজি
++day|দিনৰ
++celsius|ডিগ্ৰী চেলছিয়াছ,চেলছিয়াছ
+>0.25 kilogram|পোৱা,এপোৱা,এক পোৱা
+>0.5 kilogram|আধা কিলো
+>/hour|<প্ৰতি ঘণ্টা,<প্ৰতি ঘণ্টাত,<ঘণ্টা প্ৰতি,<ঘণ্টাপ্ৰতি
+>/kilogram|<প্ৰতি কেজি,<প্ৰতি কেজিত,<প্ৰতি কিলো,<প্ৰতি কিলোগ্ৰাম,<কেজি প্ৰতি,<কিলো প্ৰতি
+>/liter|<প্ৰতি লিটাৰ,<প্ৰতি লিটাৰত,<লিটাৰ প্ৰতি
+%average|গড়
+%julian|জুলিয়ান বছৰ
+%twelfth|৩৬৫ দিনৰ বাৰ ভাগৰ এভাগ

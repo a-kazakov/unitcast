@@ -1,0 +1,102 @@
+# Romansh names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*gram|gr
+*CHF|franc,francs,fr
+*USD|dollar,dollars
+*EUR-cent|cent,cents
+*INR|rupia,rupias
+*GBP|glivra sterlina
+quintal|quintal||quintals
+&week:emn,day:d,hour:h,minute:min,second:s|joined
+hour|one=ura;uras|h|in'ura
+month|one=mais;mais|mais|mais.
+pound|one=glivra;glivras|lb|lb
+celsius|one=grad celsius;grads celsius|°C|grad,grads,celsius,grad C,grads C,centigrad,centigrads
+fahrenheit|one=grad fahrenheit;grads fahrenheit|°F|fahrenheit,grad F,grads F,grad,grads
+metric-horsepower|one=forza-chaval;forzas-chaval|PS|!PS,ps,forza chaval,forzas chaval,PC
+horsepower|one=forza-chaval britannica;forzas-chaval britannicas|hp|hp
+light-speed|one=sveltezza da la glisch;sveltezza da la glisch|c|
+short-ton|one=tonna curta;tonnas curtas|tn|tn
+long-ton|one=tonna lunga;tonnas lungas||
+furlong|one=furlong;furlongs|fur|fur
+fathom|one=fathom;fathoms|fth|fth
+stone|one=stone;stones|st|st
+kelvin|kelvin|K|kelvins
+cup|one=cuppa;cuppas|one=cuppa;cuppas|cup,cups,cuppin,cuppins
+carat|one=carat;carats|ct|ct
+minute|one=minuta;minutas|min|min.
+degree|one=grad d’angul;grads d’angul|°|grad,grads,grad d'angul
+arcminute|one=minuta d’artg;minutas d’artg|arcmin|arcmins,minuta d'artg,minutas d'artg
+arcsecond|one=secunda d’artg;secundas d’artg|arcsec|arcsecs,secunda d'artg,secundas d'artg
+imperial-pint|one=pinta imperiala;pintas imperialas|imp pt|
+decade|one=decenni;decennis||
+century|one=tschientaner;tschientaners|tsch.|
+millennium|one=millenni;millennis||
+fortnight|one=quindescha;quindeschas|fw|
+newton|one=newton;newtons||
+newton-meter|one=newton-meter;newton-meters|N·m|N⋅m
+pound-force|one=glivra-forza;glivras-forza||
+watt-hour|one=watt-ura;watt-uras|Wh|+watt-ura,+watt-uras
+kilowatt-hour|one=kilowatt-ura;kilowatt-uras|kWh|ura kilowatt,uras kilowatt,kilowatturas
+ampere-hour|one=ampere-ura;ampere-uras|Ah|+ampere-ura,+ampere-uras
+person|one=persuna;persunas||pers.,glieud
+user|one=utilisader;utilisaders||utilisadra,utilisadras
+piece|one=toc;tocs|toc|tocca,toccas,pezza,pezzas
+item|one=element;elements|elem.|artitgel,artitgels
+token|one=token;tokens||
+decibel|decibel|dB|decibels
+EUR-cent|one=eurocent;eurocents||cent,cents
+US-cent|one=cent american;cents americans|¢|cent,cents
+penny|one=penny;pence||
+kopeck|one=copec;copecs||
+revolution|one=rotaziun;rotaziuns|rot|rot
+turn|one=gir;girs||
+beat|one=battida;battidas||
+angstrom|angström|Å|
+league|one=leuga;leugas||
+cubit|one=bratsch;bratscha||
+hand|one=maun;mauns||
+torr|torr|Torr|
+gradian|one=gon;gons|gon|
+curie|curie|Ci|
+roentgen|röntgen|R|
+diopter|one=dioptria;dioptrias|dpt|
+standard-gravity|one=forza g;forzas g|G|G
+btu|one=unitad da chalur britannica;unitads da chalur britannicas|Btu|Btu
+ton-of-tnt|one=tonna TNT;tonnas TNT|t TNT|
+ton-of-oil|one=tonna d’ieli;tonnas d’ieli|toe|
++kilogram|kilo,kilos
++gram|gram,grams
++deciliter|deci,decis
++meter|m.
++hour|h.
++day|di,dis
++month|mais
++year|onn,onns,ons
++week|emna,emnas,jamna,jamnas
++second|sec.
++tonne|ton
++mile|miglia terrestra,miglias terrestras
++foot|pè,pès
++hectare|ectara,ectaras
++oil-barrel|barrel,barrels,vaschè,vaschès
++tablespoon|tschadun,tschaduns
++teaspoon|tschadunin,tschadunins,tschadun da té
+>0.5 hour|mes'ura,mez'ura,mesura
+>15 minute|quart d'ura,quarts d'ura
+>meter^2|m2,meter quadrat,meters quadrats
+>kilometer/hour|km a l'ura,kilometers a l'ura,kilometer a l'ura,km l'ura,km/ura
+CHF-cent|one=rap;raps|rp.|rp
+=USD||dollar american,dollars americans,dollar US,dollars US
+=EUR||euro,euros
+=GBP||glivra,glivras,pund,punds
+=CHF||fr.,francs svizzers,franc svizzer
+=TWD||dollar da Taiwan,dollars da Taiwan
+=ILS||shekel,shekels
+=BTC||bitcoin,bitcoins
+liter-per-100-km|one=liter per 100 kilometers;liters per 100 kilometers|l/100 km|liter per 100 km,liters per 100 km,l per 100 km,liters sin 100 km,l sin 100 km,l/100km
+>100 meter^2|ara,aras
+>pound-force/inch^2|=psi
+%average|media
+%julian|onn julian
+%twelfth|ina dudeschavla part da 365 dis

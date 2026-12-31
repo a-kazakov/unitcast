@@ -1,0 +1,308 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|eksa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|gekto|
+^deca|deka|
+^deci|detsi|
+^centi|santi|s
+^milli|milli|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|yokto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|eksbi|
+meter|metr||
+mile|mil|mil|
+yard|yard|yard|
+foot|fut|fut|
+inch|duym|dy|dy
+furlong|farlong|farlong|
+fathom|fatom|fatom|
+nautical-mile|dengiz mili|den. mili|den. mili
+light-year|yorug‘lik yili|y.y.|y.y.
+astronomical-unit|astronomik birlik|a.b.|a.b.
+parsec|parsek|pk|pk
+chain|chain|chain|
+rod|rod|rod|
+gram|gramm||
+ounce|unsiya|unsiya|
+pound|funt|funt|
+stone|tosh|tosh|
+tonne|tonna||
+short-ton|amerika tonnasi|amer. t|amer. t
+troy-ounce|troya unsiyasi|troya unsiyasi|
+carat|karat|kar|kar
+grain|gran|gran|
+slug|slug|slug|
+solar-mass|quyosh massasi||
+liter|litr||
+cup|piyola|piyola|
+gallon|gallon||
+imperial-gallon|imp. gallon|imp. gal.|imp. gal.
+fluid-ounce|suyuq unsiya|suyuq unsiya|
+pint|pint|pint|
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|kvart|kvart|
+tablespoon|osh qoshiq|osh qoshiq|
+teaspoon|choy qoshiq|choy qoshiq|
+bushel|bushel|bushel|
+oil-barrel|barrel|barrel|
+acre-foot|akrofut|akrofut|
+acre|akr|akr|
+hectare|gektar|ga|ga
+dunam|dunam|dunam|
+second|soniya|son.|son.
+minute|daqiqa|daq.|daq.
+hour|soat|soat|
+day|kun|kun|
+week|hafta|hafta|
+fortnight|alone=fortnight;fw|fw|
+month|oy|oy|
+year|yil|yil|
+decade|dekada|dekada|
+century|asr|asr|
+celsius|Selsiy darajasi||
+fahrenheit|Farengeyt darajasi||
+kelvin|kelvin||
+rankine|°R||
+knot|uzel|uzel|
+light-speed|alone=yorug‘lik;yorug‘lik tezligi|yorug‘lik|
+standard-gravity|alone=gravitatsiya kuchi;grav. kuchi|G|G
+newton|nyuton||
+pound-force|funt-kuch|funt-kuch|
+kilogram-force|kilogramm-kuch||
+poundal|pdl||
+dyne|dyn||
+newton-meter|nyuton-metr|N⋅m|N⋅m
+pound-foot|funt-kuch-fut|funt-kuch-fut|
+joule|joul||
+calorie|kaloriya|kal|kal
+kilocalorie|kilokaloriya|kkal|kkal
+electronvolt|elektronvolt||
+btu|Britaniya issiqlik birligi||
+therm|AQSH termi|AQSH termi|
+watt|vatt|Vt|Vt
+horsepower|ot kuchi|o.k.|o.k.
+pascal|paskal||
+bar|bar||
+atmosphere|atmosfera||
+millimeter-mercury|mm simob ustuni||mm Hg
+inch-mercury|duym simob ustuni||
+byte|bayt|bayt|
+bit|bit||
+hertz|gers|Gs|Gs
+revolution|alone=aylanish;marta aylanish|marta ayl.|marta ayl.
+radian|radian||
+degree|gradus|grad|grad
+arcminute|yoy daqiqasi|yoy daq.|yoy daq.
+arcsecond|yoy soniyasi|yoy son.|yoy son.
+ampere|amper||
+volt|volt||
+ohm|om||
+farad|farad||
+coulomb|kulon||
+sievert|zivert||
+gray|grey|Gr|Gr
+becquerel|bekkerel||
+lumen|lumen||
+candela|kandela|kandela|
+lux|lyuks|lk|lk
+liter-per-100-km|litr/100 km||
+kilowatt-hour-per-100-km|kWh/100km|kWh/100km|
+item|one=element;alone=elementlar;ta element|one=element;ta element|
+kilowatt-hour|kilovatt-soat|kVt-soat|kVt-soat
+>kilometer^2|kvadrat kilometr,km²
+>meter^2|kvadrat metr,m²
+>centimeter^2|kvadrat santimetr,sm²
+>mile^2|kvadrat mil,kv. mil
+>yard^2|kvadrat yard,yard²
+>foot^2|kvadrat fut,kv. fut
+>inch^2|kvadrat dyum,kvadrat duym,kv. duym
+>kilometer^3|kub kilometr,km³
+>meter^3|kub metr,m³
+>centimeter^3|kub santimetr,sm³
+>mile^3|kub mil
+>yard^3|kub yard,yard³
+>foot^3|kub fut
+>inch^3|kub duym
+>kilometer/hour|km/soat
+>meter/second|metr/soniya,=m/s
+>mile/hour|mil/soat
+>meter/second^2|metr/soniya kvadrat,=m/s²,metr/soniya²
+>mile/gallon|mil/gallon,mil/gal
+>mile/imperial-gallon|mil/imp. gallon,=mil/imp.gal
+>liter/kilometer|litr/kilometr,L/km,litr/km
+>pound-force/inch^2|funt/duym kvadrat,=funt/dy.kv
+=USD||AQSH dollari,dollari
+=EUR||Yevro,yevro
+=JPY||Yaponiya iyenasi,iyenasi
+=GBP||Angliya funt sterlingi,sterlingi
+=CNY||Xitoy yuani,yuani
+=CHF||Shveytsariya franki,franki
+=AUD||Avstraliya dollari,dollari
+=CAD||Kanada dollari,dollari
+=HKD||Gonkong dollari,dollari
+=SGD||Singapur dollari,dollari
+=INR||Hindiston rupiyasi,rupiyasi
+=KRW||Janubiy Koreya voni,voni
+=SEK||Shvetsiya kronasi,kronasi
+=NZD||Yangi Zelandiya dollari,dollari
+=MXN||Meksika pesosi,pesosi
+=NOK||Norvegiya kronasi,kronasi
+=TWD||Yangi Tayvan dollari,dollari
+=BRL||Braziliya reali,reali
+=ZAR||Janubiy Afrika rendi,rendi
+=PLN||Polsha zlotiyi,zlotiyi
+=DKK||Daniya kronasi,kronasi
+=IDR||Indoneziya rupiyasi,rupiyasi
+=TRY||Turk lirasi,lirasi
+=THB||Tailand bati,bati
+=ILS||Isroil yangi shekeli,shekeli
+=HUF||Vengriya forinti,forinti
+=CZK||Chexiya kronasi,kronasi
+=CLP||Chili pesosi,pesosi
+=PHP||Filippin pesosi,pesosi
+=COP||Kolumbiya pesosi,pesosi
+=MYR||Malayziya ringgiti,ringgiti
+=AED||Birlashgan Arab Amirliklari dirhami,BAA dirhami,dirhami
+=SAR||Saudiya Arabistoni riyoli,riyoli
+=RON||Ruminiya leyi,leyi
+=PEN||Peru soli,soli
+=BGN||Bolgariya levi,levi
+=RUB||Rossiya rubli,rubli
+=ARS||Argentina pesosi,pesosi
+=BHD||Bahrayn dinori,dinori
+=PKR||Pokiston rupiyasi,rupiyasi
+=NGN||Nigeriya nayrasi,nayrasi
+=BDT||Bangladesh takasi,takasi
+=XOF||G‘arbiy Afrika CFA franki,franki
+=ETB||Efiopiya biri,biri
+=CDF||Kongo franki,franki
+=EGP||Misr funti,funti
+=VND||Vyetnam dongi,dongi
+=IRR||Eron riyoli,riyoli
+=TZS||Tanzaniya shillingi,shillingi
+=XAF||Markaziy Afrika CFA franki,franki
+=KES||Keniya shillingi,shillingi
+=MMK||Myanma kyati,kyati
+=SDG||Sudan funti,funti
+=UGX||Uganda shillingi,shillingi
+=DZD||Jazoir dinori,dinori
+=IQD||Iroq dinori,dinori
+=AFN||Afg‘oniston afg‘oniysi,afg‘oniysi
+=MAD||Marokash dirhami,dirhami
+=AOA||Angola kvanzasi,kvanzasi
+=UZS||O‘zbekiston so‘mi,so‘mi
+=UAH||Ukraina grivnasi,grivnasi
+=GHS||Gana sedisi,sedisi
+=MZN||Mozambik metikali,metikali
+=YER||Yaman riyoli,riyoli
+=VES||Venesuela bolivari,bolivari
+=NPR||Nepal rupiyasi,rupiyasi
+=MGA||Malagasi ariarisi,ariarisi
+=KPW||Shimoliy Koreya voni,voni
+=SYP||Suriya funti,funti
+=LKR||Shri-Lanka rupiyasi,rupiyasi
+=MWK||Malavi kvachasi,kvachasi
+=ZMW||Zambiya kvachasi,kvachasi
+=KZT||Qozog‘iston tengesi,tengesi
+=GTQ||Gvatemala ketsali,ketsali
+=ZWG||Zimbabve oltini
+=KHR||Kambodja rieli,rieli
+=JOD||Iordaniya dinori,Yordaniya dinori,dinori
+=GNF||Gvineya franki,franki
+=RWF||Ruanda franki,franki
+=BIF||Burundi franki,franki
+=SOS||Somali shillingi,shillingi
+=SSP||Janubiy Sudan funti,funti
+=BOB||Boliviya bolivianosi,bolivianosi
+=TND||Tunis dinori,dinori
+=HTG||Gaiti gurdi,gurdi
+=CUP||Kuba pesosi,pesosi
+=DOP||Dominikana pesosi,pesosi
+=AZN||Ozarbayjon manati,manati
+=TJS||Tojikiston somoniysi,somoniysi
+=PGK||Papua – Yangi Gvineya kinasi,kinasi
+=HNL||Gonduras lempirasi,lempirasi
+=BYN||Belarus rubli,rubli
+=SLE||Syerra-Leone leonesi,leonesi
+=LAK||Laos kipi,kipi
+=PYG||Paragvay guaranisi,guaranisi
+=LYD||Liviya dinori,dinori
+=NIO||Nikaragua kordobasi,kordobasi
+=RSD||Serbiya dinori,dinori
+=ERN||Eritreya nakfasi,nakfasi
+=KGS||Qirg‘iziston somi,somi
+=TMT||Turkmaniston manati,manati
+=LRD||Liberiya dollari,dollari
+=LBP||Livan funti,funti
+=CRC||Kosta-Rika koloni,koloni
+=GEL||Gruziya larisi,larisi
+=PAB||Panama balboasi,balboasi
+=MRU||Mavritaniya uqiyasi,uqiyasi
+=OMR||Ummon riyoli,riyoli
+=BAM||Bosniya va Gertsegovina ayirboshlash markasi,markasi
+=MDL||Moldova leyi,leyi
+=UYU||Urugvay pesosi,pesosi
+=MNT||Mongoliya tugriki,tugriki
+=KWD||Kuvayt dinori,dinori
+=ALL||Albaniya leki,leki
+=AMD||Armaniston drami,drami
+=JMD||Yamayka dollari,dollari
+=NAD||Namibiya dollari,dollari
+=QAR||Qatar riyoli,riyoli
+=GMD||Gambiya dalasisi,dalasisi
+=BWP||Botsvana pulasi,pulasi
+=LSL||Lesoto lotisi,lotisi
+=MKD||Makedoniya dinori,dinori
+=TTD||Trinidad va Tobago dollari,dollari
+=MUR||Mavritaniya rupiyasi,rupiyasi
+=SZL||Svazilend lilangenisi,lilangenisi
+=DJF||Jibuti franki,franki
+=FJD||Fiji dollari,dollari
+=KMF||Komor orollari franki,franki
+=BTN||Butan ngultrumi,ngultrumi
+=GYD||Gayana dollari,dollari
+=SBD||Solomon orollari dollari,dollari
+=SRD||Surinam dollari,dollari
+=MOP||Makao patakasi,patakasi
+=XCD||Sharqiy Karib dollari,dollari
+=XPF||Fransuz Polineziyasi franki,franki
+=CVE||Kabo-Verde eskudosi,eskudosi
+=BND||Bruney dollari,dollari
+=BZD||Beliz dollari,dollari
+=BSD||Bagama dollari,dollari
+=MVR||Maldiv rupiyasi,rupiyasi
+=ISK||Islandiya kronasi,kronasi
+=VUV||Vanuatu vatusi,vatusi
+=BBD||Barbados dollari,dollari
+=STN||San-Tome va Prinsipi dobrasi,dobrasi
+=WST||Samoa talasi,talasi
+=XCG||Karib guldeni,guldeni
+=AWG||Aruba florini,florini
+=TOP||Tonga paangasi,paangasi
+=SCR||Seyshel rupiyasi,rupiyasi
+=BMD||Bermuda dollari,dollari
+=KYD||Kayman orollari dollari,dollari
+=GIP||Gibraltar funti,funti
+=SHP||Muqaddas Yelena oroli funti,funti
+=FKP||Folklend orollari funti,funti
+=ANG||Niderlandiya antil guldeni,guldeni
+=CUC||Kuba ayirboshlash pesosi,pesosi
+=HRK||Xorvatiya kunasi,kunasi
+=LTL||Litva liti,liti
+=LVL||Latviya lati,lati

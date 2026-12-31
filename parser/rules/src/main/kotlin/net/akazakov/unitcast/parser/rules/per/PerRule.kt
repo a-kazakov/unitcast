@@ -3,6 +3,7 @@ package net.akazakov.unitcast.parser.rules.per
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling.Singular
 import net.akazakov.unitcast.parser.core.language.WordRole
+import net.akazakov.unitcast.parser.core.rule.Algebra
 import net.akazakov.unitcast.parser.core.rule.ContextRule
 import net.akazakov.unitcast.parser.core.rule.InfixPart
 import net.akazakov.unitcast.parser.core.rule.Level
@@ -69,8 +70,12 @@ public object PerRule : ContextRule {
             val word = scope.roleAt(unit.end, perAfter)
             word?.let { scope.expressionsAt(it.end) }.orEmpty().mapNotNull { value ->
                 unit.toLiteral(value) { below, above ->
-                    val isAmount = above.node is Quantity || above.type.isPlain
-                    if (isAmount) scope.context.algebra.perUnit(above, below.expression.inverse()) else null
+                    val algebra = scope.context.algebra
+                    when {
+                        above.node !is Quantity && !above.type.isPlain -> null
+                        below.hasOwnCount -> algebra.one(below).then { algebra.cancelOrDivide(above, it) }
+                        else -> algebra.perUnit(above, below.expression.inverse())
+                    }
                 }
             }
         }
@@ -131,9 +136,11 @@ public object PerRule : ContextRule {
 
     private fun convertOne(scope: LiteralScope, unit: WrittenUnit, target: WrittenUnit, span: Span): Outcome? {
         val algebra = scope.context.algebra
-        val one = Operand.number(BigDecimal.ONE, unit.expression.factors.first().span)
         return target.toTarget()?.takeIf { unit.type.dimension == target.type.dimension }?.let { shown ->
-            algebra.quantity(one, unit).then { algebra.convert(it, shown, span) }
+            algebra.one(unit).then { algebra.convert(it, shown, span) }
         }
     }
+
+    private fun Algebra.one(unit: WrittenUnit): Outcome =
+        quantity(Operand.number(BigDecimal.ONE, unit.expression.factors.first().span), unit)
 }

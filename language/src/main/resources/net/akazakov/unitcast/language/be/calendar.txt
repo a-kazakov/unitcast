@@ -1,0 +1,101 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: BY , _ day 24
+plural one: n % 10 = 1 and n % 100 != 11
+plural few: n % 10 = 2..4 and n % 100 != 12..14
+plural many: n % 10 = 0 or n % 10 = 5..9 or n % 100 = 11..14
+month 1: студзеня, студзень, сту
+month 2: лютага, люты, лют
+month 3: сакавіка, сакавік, сак
+month 4: красавіка, красавік, кра
+month 5: мая, май
+month 6: чэрвеня, чэрвень, чэр
+month 7: ліпеня, ліпень, ліп
+month 8: жніўня, жнівень, жні
+month 9: верасня, верасень, вер
+month 10: кастрычніка, кастрычнік, кас
+month 11: лістапада, лістапад, ліс
+month 12: снежня, снежань, сне
+weekday 1: панядзелак, пн
+last-weekday 1: у мінулы панядзелак
+this-weekday 1: у гэты панядзелак
+next-weekday 1: у наступны панядзелак
+weekday 2: аўторак, аў
+last-weekday 2: у мінулы аўторак
+this-weekday 2: у гэты аўторак
+next-weekday 2: у наступны аўторак
+weekday 3: серада, ср, сераду
+last-weekday 3: у мінулую сераду
+this-weekday 3: у гэту сераду
+next-weekday 3: у наступную сераду
+weekday 4: чацвер, чц
+last-weekday 4: у мінулы чацвер
+this-weekday 4: у гэты чацвер
+next-weekday 4: у наступны чацвер
+weekday 5: пятніца, пт, пятніцу
+last-weekday 5: у мінулую пятніцу
+this-weekday 5: у гэту пятніцу
+next-weekday 5: у наступную пятніцу
+weekday 6: субота, сб, суботу
+last-weekday 6: у мінулую суботу
+this-weekday 6: у гэту суботу
+next-weekday 6: у наступную суботу
+weekday 7: нядзеля, нд, нядзелю
+last-weekday 7: у мінулую нядзелю
+this-weekday 7: у гэту нядзелю
+next-weekday 7: у наступную нядзелю
+from-today 0: сёння
+from-today 1: заўтра
+from-today 2: паслязаўтра
+from-today -1: учора
+from-today -2: пазаўчора
+before-noon: AM
+after-noon: PM
+date: {day} {month} {year} г.
+time: {time} {half}
+ahead year: one=праз {0} год;few=праз {0} гады;many=праз {0} гадоў;праз {0} года
+ahead day: one=праз {0} дзень;few=праз {0} дні;many=праз {0} дзён;праз {0} дня
+ahead hour: one=праз {0} гадзіну;many=праз {0} гадзін;праз {0} гадзіны
+ahead minute: one=праз {0} хвіліну;many=праз {0} хвілін;праз {0} хвіліны
+ahead second: one=праз {0} секунду;many=праз {0} секунд;праз {0} секунды
+passed year: one={0} год таму;few={0} гады таму;many={0} гадоў таму;{0} года таму
+passed day: one={0} дзень таму;few={0} дні таму;many={0} дзён таму;{0} дня таму
+passed hour: one={0} гадзіну таму;many={0} гадзін таму;{0} гадзіны таму
+passed minute: one={0} хвіліну таму;many={0} хвілін таму;{0} хвіліны таму
+passed second: one={0} секунду таму;many={0} секунд таму;{0} секунды таму
+number 0: нуль
+number 1: адзін, адно, адна
+number 2: два, дзве
+number 3: тры
+number 4: чатыры
+number 5: пяць
+number 6: шэсць
+number 7: сем
+number 8: восем
+number 9: дзевяць
+number 10: дзесяць
+number 11: адзінаццаць
+number 12: дванаццаць
+number 13: трынаццаць
+number 14: чатырнаццаць
+number 15: пятнаццаць
+number 16: шаснаццаць
+number 17: сямнаццаць
+number 18: васямнаццаць
+number 19: дзевятнаццаць
+number 20: дваццаць
+number 30: трыццаць
+number 40: сорак
+number 50: пяцьдзесят, пяцьдзясят
+number 60: шэсцьдзесят
+number 70: семдзесят
+number 80: восемдзесят
+number 90: дзевяноста
+number 100: сто
+number 200: дзвесце
+number 300: трыста
+number 400: чатырыста
+number 500: пяцьсот
+number 600: шэсцьсот
+number 700: семсот, сямсот
+number 800: восемсот, васямсот
+number 900: дзевяцьсот

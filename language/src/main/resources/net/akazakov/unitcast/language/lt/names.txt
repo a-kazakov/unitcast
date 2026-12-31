@@ -142,7 +142,7 @@ funt|one=rusų svaras;few=rusų svarai;many=rusų svaro;alone=rusų svarai;rusų
 +GBP|britiškų svarų,anglijos svarų,anglų svarų
 # One of a unit: these are not counted after the word for "how many", which also asks "how much".
 ?|sekundė,minutė,valanda,diena,savaitė,mėnuo,metras,kilometras,centimetras,milimetras,mylia,jardas,pėda,colis,gramas,kilogramas,tona,uncija,svaras,litras,mililitras,galonas,puodelis,stiklinė,hektaras,akras,baitas,kilobaitas,megabaitas,gigabaitas,terabaitas,kalorija,kilokalorija,džaulis,vatas,kilovatas,doleris,euras,frankas,zlotas,rublis,jena,juanis,krona,grivina
-?|in|sekundėje,minutėje,valandoje,dienoje,paroje,savaitėje,mėnesyje,metuose,metre,kilometre,centimetre,milimetre,mylioje,jarde,pėdoje,colyje,grame,kilograme,tonoje,uncijoje,svare,litre,mililitre,galone,puodelyje,stiklinėje,hektare,akre,are,baite,kilobaite,megabaite,gigabaite,terabaite,kalorijoje,kilokalorijoje,vate,kilovate,doleryje,eure,franke,zlote,rublyje,kronoje
+?|in|sekundėje,minutėje,valandoje,dienoje,paroje,savaitėje,mėnesyje,metuose,metre,kilometre,centimetre,milimetre,mylioje,jarde,pėdoje,colyje,grame,kilograme,tonoje,uncijoje,svare,litre,mililitre,galone,puodelyje,stiklinėje,hektare,akre,are,baite,kilobaite,megabaite,gigabaite,terabaite,kalorijoje,kilokalorijoje,vate,kilovate,doleryje,eure,franke,zlote,rublyje,kronoje,karate,pintoje,kvortoje,barelyje,atmosferoje,bare,centneryje
 +meter|metre
 +kilometer|kilometre
 +centimeter|centimetre
@@ -163,3 +163,10 @@ funt|one=rusų svaras;few=rusų svarai;many=rusų svaro;alone=rusų svarai;rusų
 %average|vidurkis
 %julian|Julijaus metai
 %twelfth|dvyliktoji 365 dienų dalis
++carat|karate
++pint|pintoje
++quart|kvortoje
++oil-barrel|barelyje
++atmosphere|atmosferoje
++bar|bare
++quintal|centneryje

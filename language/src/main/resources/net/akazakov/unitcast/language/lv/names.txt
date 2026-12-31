@@ -172,7 +172,7 @@ pood|zero=pudu;one=puds;pudi||
 +metric-horsepower|zirgspēkos
 # One of a unit: these are not counted after the word for "how many", which also asks "how much".
 ?|sekunde,minūte,stunda,diena,nedēļa,mēnesis,gads,metrs,kilometrs,centimetrs,milimetrs,jūdze,jards,pēda,colla,grams,kilograms,tonna,unce,mārciņa,litrs,mililitrs,galons,krūze,glāze,hektārs,akrs,baits,kilobaits,megabaits,gigabaits,terabaits,kalorija,kilokalorija,džouls,vats,kilovats,dolārs,eiro,franks,zlots,rublis,jena,juaņa,krona,grivna
-?|in|sekundē,minūtē,stundā,dienā,diennaktī,nedēļā,mēnesī,gadā,metrā,kilometrā,centimetrā,milimetrā,jūdzē,jardā,pēdā,collā,gramā,kilogramā,tonnā,uncē,mārciņā,litrā,mililitrā,galonā,krūzē,glāzē,hektārā,akrā,ārā,baitā,kilobaitā,megabaitā,gigabaitā,terabaitā,kalorijā,kilokalorijā,vatā,kilovatā,dolārā,frankā,zlotā,rublī,jenā,kronā
+?|in|sekundē,minūtē,stundā,dienā,diennaktī,nedēļā,mēnesī,gadā,metrā,kilometrā,centimetrā,milimetrā,jūdzē,jardā,pēdā,collā,gramā,kilogramā,tonnā,uncē,mārciņā,litrā,mililitrā,galonā,krūzē,glāzē,hektārā,akrā,ārā,baitā,kilobaitā,megabaitā,gigabaitā,terabaitā,kalorijā,kilokalorijā,vatā,kilovatā,dolārā,frankā,zlotā,rublī,jenā,kronā,karātā,pintē,kvartā,barelā,atmosfērā,bārā,centnerā
 +hour|stundā
 +week|nedēļā
 +month|mēnesī
@@ -193,3 +193,10 @@ pood|zero=pudu;one=puds;pudi||
 %average|vidēji
 %julian|Jūlija gads
 %twelfth|divpadsmitā daļa no 365 dienām
++carat|karātā
++pint|pintē
++quart|kvartā
++oil-barrel|barelā
++atmosphere|atmosfērā
++bar|bārā
++quintal|centnerā

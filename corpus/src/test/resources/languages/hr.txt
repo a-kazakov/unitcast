@@ -41,6 +41,7 @@ popust 20% na 80 eura | 80 EUR − 20% × 80 EUR
 150 KS u kW | 150 metric horsepower → kilowatts
 100 konja u kilovatima | 100 metric horsepower → kilowatts
 15:00 po tokijskom vremenu | December 31, 2026, 15:00 Tokyo
+koliko je sati u Zagrebu | December 30, 2026, 19:00 Luxembourg → Zagreb
 3 popodne | December 30, 2026, 15:00 Luxembourg
 u 8 navečer | December 30, 2026, 20:00 Luxembourg
 sutra u 15:00 | December 31, 2026, 15:00 Luxembourg
@@ -92,3 +93,7 @@ popust od 20% na 80 | 80 − 20% × 80
 80 s popustom 20% | 80 − 20% × 80
 80 s 20% popusta | 80 seconds − 20% × 80 seconds
 od 18.00 do 06.00 | December 31, 2026, 6:00 Luxembourg − December 30, 2026, 18:00 Luxembourg
+5 milja koliko kilometara je | 5 miles → kilometers
+koliko je sati u Novom Sadu | December 30, 2026, 19:00 Luxembourg → Novi Sad
+koliko grama ima u karatu | 1 carat → grams
+koliko litara ima u barelu | 1 oil barrel → liters

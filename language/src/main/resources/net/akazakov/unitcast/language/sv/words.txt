@@ -1,12 +1,12 @@
 # The Swedish words. The header of ../common/words.txt explains the lines.
-silent: rabatten, vad är, vad blir, vad kostar, hur mycket är, hur mycket blir, hur mycket, hur många, hur långt är, hur tungt är, det är, är det, blir det, går det, det går, finns det, räkna ut, räkna om, omräkna, omräknat, omvandla, konvertera, konverterat, växla, tack, snälla, den, det, de, på, för, ca, cirka, antal, hur länge, hur lång tid
+silent: rabatten, vad är, vad blir, vad kostar, hur mycket är, hur mycket blir, hur mycket, hur många, hur långt är, hur tungt är, det är, är det, blir det, går det, det går, finns det, räkna ut, räkna om, omräkna, omräknat, omvandla, konvertera, konverterat, växla, tack, snälla, den, det, de, på, för, ca, cirka, antal, hur länge, hur lång tid, är
 # --- words of rules
 per: per, i, om, på, varje, pr, pr.
 per-after: -
 how-many: hur många
 for: för, i, under
 for-after: -
-over: på, över, under, mellan
+over: på, under, mellan
 in: i, är, finns det i, är det i, går det på, går det i, ryms i, till, blir, är lika med, lika med, motsvarar, uttryckt i, omräknat till, omvandlat till, är det på, finns det på
 to: till
 into: -

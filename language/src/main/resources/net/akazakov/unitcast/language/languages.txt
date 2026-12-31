@@ -1,33 +1,48 @@
 en
+af
 am
 ar
+as
+az
+be
 bg
 bn
 bs
+ca
 cs
 da
 de
 el
 es
 et
+eu
 fa
 fi
 fil tl
 fr
+gl
 gu
 he iw
 hi
 hr
 hu
+hy
 id in
+is
 it
 ja
+ka
+kk
+km
 kn
 ko
+ky
+lo
 lt
 lv
 mk
 ml
+mn
 mr
 ms
 my
@@ -38,6 +53,7 @@ or
 pa
 pl
 pt
+rm
 ro mo
 ru
 si
@@ -53,6 +69,7 @@ th
 tr
 uk
 ur
+uz
 vi
 zh yue
 zu

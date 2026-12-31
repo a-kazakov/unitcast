@@ -57,6 +57,7 @@ jumătate de oră în minute | (1 ÷ 2) hours → minutes
 un sfert de oră în minute | (1 ÷ 4) hours → minutes
 15:00 ora Tokyo | December 31, 2026, 15:00 Tokyo
 15:00 ora României în New York | December 30, 2026, 15:00 Bucharest → New York
+cât este ceasul în New York | December 30, 2026, 19:00 Luxembourg → New York
 9 dimineața la Londra | December 30, 2026, 9:00 London, United Kingdom
 3 după-amiaza | December 30, 2026, 15:00 Luxembourg
 ora 3 după-amiaza | December 30, 2026, 15:00 Luxembourg
@@ -106,4 +107,5 @@ reducere 20% la 80 | 80 − 20% × 80
 reducere de 20% din 80 | 80 − 20% × 80
 80 cu 20% reducere | 80 − 20% × 80
 80 cu reducere de 20% | 80 − 20% × 80
+5 mile câți kilometri sunt | 5 miles → kilometers
 10 euroi în lei | 10 EUR → lei (RON)
