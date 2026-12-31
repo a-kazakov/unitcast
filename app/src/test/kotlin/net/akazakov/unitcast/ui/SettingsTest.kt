@@ -10,6 +10,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -110,7 +111,7 @@ class SettingsTest {
     fun `the page about the app names its sources and opens their pages`() {
         open("en")
         rule.onNodeWithText("About").performClick()
-        rule.onNodeWithText("One-Line Calculator").assertExists()
+        rule.onNodeWithText("One-Line Unit Converter").assertExists()
         rule.onNodeWithText("GeoNames, CC BY 4.0").assertExists()
         rule.onNodeWithText("Privacy policy").performClick()
         val opened = shadowOf(rule.activity).nextStartedActivity
@@ -126,6 +127,8 @@ class SettingsTest {
         rule.onNodeWithContentDescription("Settings").performClick()
         rule.onNodeWithContentDescription("Update exchange rates").performClick()
         assertEquals(1, taps)
+        screen.settings = screen.settings.copy(isUpdatingRates = true)
+        rule.onNodeWithContentDescription("Update exchange rates").assertIsNotEnabled()
     }
 
     @Test

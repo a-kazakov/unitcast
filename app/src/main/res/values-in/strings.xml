@@ -3,7 +3,7 @@
     <string name="language">id</string>
 
     <string name="query">Kueri</string>
-    <string name="query_hint">Hitung atau konversi</string>
+    <string name="query_hint">Konversi atau hitung</string>
     <string name="clear">Hapus</string>
     <string name="copy">Salin</string>
     <string name="copied">Disalin</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">Kurs per\n%1$s</string>
     <string name="unix_time">Waktu Unix</string>
 
-    <string name="how_it_works">Ketik hitungan atau konversi dengan kata-kata biasa.</string>
+    <string name="how_it_works">Ketik konversi atau hitungan dengan kata-kata biasa.</string>
     <string name="try_this">Coba ini:</string>
     <string-array name="examples">
         <item>20 dolar ke rupiah</item>

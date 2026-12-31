@@ -3,7 +3,7 @@
     <string name="language">th</string>
 
     <string name="query">คำค้น</string>
-    <string name="query_hint">คำนวณหรือแปลงหน่วย</string>
+    <string name="query_hint">แปลงหน่วยหรือคำนวณ</string>
     <string name="clear">ล้าง</string>
     <string name="copy">คัดลอก</string>
     <string name="copied">คัดลอกแล้ว</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">อัตราแลกเปลี่ยน ณ\n%1$s</string>
     <string name="unix_time">เวลา Unix</string>
 
-    <string name="how_it_works">พิมพ์สิ่งที่ต้องการคำนวณหรือแปลงด้วยคำธรรมดา</string>
+    <string name="how_it_works">พิมพ์สิ่งที่ต้องการแปลงหรือคำนวณด้วยคำธรรมดา</string>
     <string name="try_this">ลองพิมพ์:</string>
     <string-array name="examples">
         <item>20 ดอลลาร์กี่บาท</item>

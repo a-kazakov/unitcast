@@ -3,7 +3,7 @@
     <string name="language">zh</string>
 
     <string name="query">輸入</string>
-    <string name="query_hint">計算或換算</string>
+    <string name="query_hint">換算或計算</string>
     <string name="clear">清除</string>
     <string name="copy">複製</string>
     <string name="copied">已複製</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">匯率日期\n%1$s</string>
     <string name="unix_time">Unix 時間</string>
 
-    <string name="how_it_works">用平常的話輸入算式或換算。</string>
+    <string name="how_it_works">用平常的話輸入換算或算式。</string>
     <string name="try_this">例如：</string>
     <string-array name="examples">
         <item>20美元兌歐元</item>

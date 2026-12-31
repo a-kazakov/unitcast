@@ -48,7 +48,7 @@ class ExamplesTest {
 
     @Test
     @Config(fontScale = 2f)
-    fun `phone, keyboard open, large font`() = check(rows = 5, keyboard = 340)
+    fun `phone, keyboard open, large font`() = check(rows = 4, keyboard = 340)
 
     @Test
     @Config(qualifiers = SMALL_PHONE)

@@ -3,7 +3,7 @@
     <string name="language">mr</string>
 
     <string name="query">इनपुट</string>
-    <string name="query_hint">हिशोब करा किंवा रूपांतर करा</string>
+    <string name="query_hint">रूपांतर करा किंवा हिशोब करा</string>
     <string name="clear">साफ करा</string>
     <string name="copy">कॉपी करा</string>
     <string name="copied">कॉपी केले</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">विनिमय दर\n%1$s</string>
     <string name="unix_time">युनिक्स वेळ</string>
 
-    <string name="how_it_works">जो हिशोब किंवा रूपांतर करायचे आहे ते साध्या शब्दांत लिहा.</string>
+    <string name="how_it_works">जे रूपांतर किंवा हिशोब करायचा आहे तो साध्या शब्दांत लिहा.</string>
     <string name="try_this">उदाहरणार्थ:</string>
     <string-array name="examples">
         <item>100 डॉलर म्हणजे किती रुपये</item>

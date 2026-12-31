@@ -74,6 +74,9 @@ class RatesStoreTest {
 
         server.removeContext("/first")
         assertEquals(RefreshResult.Offline, store.update())
+        serve("/first", ratesFile("$snapshotDate", euros = "0.50"))
+        assertEquals(RefreshResult.Fresh, store.update())
+        server.removeContext("/first")
         serve("/first", ratesFile("2020-01-01"))
         assertEquals(RefreshResult.Fresh, store.update())
         assertEquals(snapshotDate, store.current().date)

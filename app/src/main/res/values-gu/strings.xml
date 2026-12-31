@@ -3,7 +3,7 @@
     <string name="language">gu</string>
 
     <string name="query">ઇનપુટ</string>
-    <string name="query_hint">ગણતરી કરો અથવા રૂપાંતર કરો</string>
+    <string name="query_hint">રૂપાંતર કરો અથવા ગણતરી કરો</string>
     <string name="clear">સાફ કરો</string>
     <string name="copy">કૉપિ કરો</string>
     <string name="copied">કૉપિ કર્યું</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">વિનિમય દર\n%1$s</string>
     <string name="unix_time">યુનિક્સ સમય</string>
 
-    <string name="how_it_works">જે ગણતરી કે રૂપાંતર કરવું હોય તે સાદા શબ્દોમાં લખો.</string>
+    <string name="how_it_works">જે રૂપાંતર કે ગણતરી કરવી હોય તે સાદા શબ્દોમાં લખો.</string>
     <string name="try_this">જેમ કે:</string>
     <string-array name="examples">
         <item>100 ડોલર એટલે કેટલા રૂપિયા</item>

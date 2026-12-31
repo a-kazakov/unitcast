@@ -3,7 +3,7 @@
     <string name="language">ar</string>
 
     <string name="query">العملية</string>
-    <string name="query_hint">احسب أو حوّل</string>
+    <string name="query_hint">حوّل أو احسب</string>
     <string name="clear">مسح</string>
     <string name="copy">نسخ</string>
     <string name="copied">تم النسخ</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">أسعار\n%1$s</string>
     <string name="unix_time">توقيت يونكس</string>
 
-    <string name="how_it_works">اكتب عملية حسابية أو تحويلا بكلمات عادية.</string>
+    <string name="how_it_works">اكتب تحويلا أو عملية حسابية بكلمات عادية.</string>
     <string name="try_this">جرّب:</string>
     <string-array name="examples">
         <item>20 دولار باليورو</item>

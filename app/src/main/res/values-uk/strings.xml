@@ -3,7 +3,7 @@
     <string name="language">uk</string>
 
     <string name="query">Запит</string>
-    <string name="query_hint">Порахувати або перевести</string>
+    <string name="query_hint">Перевести або порахувати</string>
     <string name="clear">Стерти</string>
     <string name="copy">Копіювати</string>
     <string name="copied">Скопійовано</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">Курси на\n%1$s</string>
     <string name="unix_time">Час Unix</string>
 
-    <string name="how_it_works">Напишіть звичайними словами, що порахувати або перевести.</string>
+    <string name="how_it_works">Напишіть звичайними словами, що перевести або порахувати.</string>
     <string name="try_this">Наприклад:</string>
     <string-array name="examples">
         <item>20 доларів у гривнях</item>

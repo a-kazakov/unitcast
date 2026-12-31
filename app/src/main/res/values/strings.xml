@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Neither name is translated. The second one is short enough for the place under the icon. -->
-    <string name="app_name" translatable="false">One-Line Calculator</string>
+    <string name="app_name" translatable="false">One-Line Unit Converter</string>
     <string name="launcher_name" translatable="false">One-Line</string>
     <!-- The code of the language of this file, for the parsed line and the answers. -->
     <string name="language">en</string>
     <string name="query">Query</string>
-    <string name="query_hint">Calculate or convert</string>
+    <string name="query_hint">Convert or calculate</string>
     <string name="clear">Clear</string>
     <string name="copy">Copy</string>
     <string name="copied">Copied</string>
@@ -56,7 +56,7 @@
     <string name="unix_time">Unix time</string>
 
     <!-- What an empty field shows: this sentence and, below the second text, the queries. -->
-    <string name="how_it_works">Type a calculation or a conversion in plain words.</string>
+    <string name="how_it_works">Type a conversion or calculation in plain words.</string>
     <string name="try_this">Try this:</string>
     <!-- The most useful first. A test calculates every query, so a translation has to be a query in its language. -->
     <string-array name="examples">

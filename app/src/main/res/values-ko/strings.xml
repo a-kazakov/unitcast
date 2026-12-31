@@ -3,7 +3,7 @@
     <string name="language">ko</string>
 
     <string name="query">입력</string>
-    <string name="query_hint">계산 또는 변환</string>
+    <string name="query_hint">변환 또는 계산</string>
     <string name="clear">지우기</string>
     <string name="copy">복사</string>
     <string name="copied">복사됨</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">환율\n%1$s</string>
     <string name="unix_time">유닉스 시간</string>
 
-    <string name="how_it_works">계산이나 변환할 내용을 평소 쓰는 말로 입력하세요.</string>
+    <string name="how_it_works">변환하거나 계산할 내용을 평소 쓰는 말로 입력하세요.</string>
     <string name="try_this">예:</string>
     <string-array name="examples">
         <item>20달러를 원으로</item>

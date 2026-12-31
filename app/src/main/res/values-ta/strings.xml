@@ -3,7 +3,7 @@
     <string name="language">ta</string>
 
     <string name="query">உள்ளீடு</string>
-    <string name="query_hint">கணக்கிடவும் அல்லது மாற்றவும்</string>
+    <string name="query_hint">மாற்றவும் அல்லது கணக்கிடவும்</string>
     <string name="clear">அழி</string>
     <string name="copy">நகலெடு</string>
     <string name="copied">நகலெடுக்கப்பட்டது</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">விகிதங்கள்\n%1$s</string>
     <string name="unix_time">யூனிக்ஸ் நேரம்</string>
 
-    <string name="how_it_works">கணக்கையோ மாற்ற வேண்டியதையோ சாதாரண சொற்களில் எழுதவும்.</string>
+    <string name="how_it_works">மாற்ற வேண்டியதையோ கணக்கையோ சாதாரண சொற்களில் எழுதவும்.</string>
     <string name="try_this">முயன்று பார்க்கவும்:</string>
     <string-array name="examples">
         <item>20 டாலர் எத்தனை ரூபாய்</item>

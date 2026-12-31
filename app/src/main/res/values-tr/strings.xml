@@ -3,7 +3,7 @@
     <string name="language">tr</string>
 
     <string name="query">Sorgu</string>
-    <string name="query_hint">Hesapla veya çevir</string>
+    <string name="query_hint">Çevir veya hesapla</string>
     <string name="clear">Sil</string>
     <string name="copy">Kopyala</string>
     <string name="copied">Kopyalandı</string>
@@ -17,7 +17,7 @@
     <string name="rates_of">Kur tarihi\n%1$s</string>
     <string name="unix_time">Unix zamanı</string>
 
-    <string name="how_it_works">Hesaplamak veya çevirmek istediğini günlük kelimelerle yaz.</string>
+    <string name="how_it_works">Çevirmek veya hesaplamak istediğini günlük kelimelerle yaz.</string>
     <string name="try_this">Örneğin:</string>
     <string-array name="examples">
         <item>20 dolar kaç euro</item>
