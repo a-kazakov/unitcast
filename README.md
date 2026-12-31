@@ -13,11 +13,15 @@ see how your question was understood.
 | `240 miles at 60 mph` | 4 h |
 | `$30/h for 90 min` | 45.00 USD |
 | `176 cm to ft+in` | 5 ft 9.29 in |
-| `3 pm Seattle in London` | December 30, 2026, 11:00 pm |
+| `3 pm Seattle in London` | 11:00 pm in London, United Kingdom, and 6:00 pm in London, Ontario |
 | `20% off 80` | 64 |
 | `sqrt(3^2 + 4^2)` | 5 |
 
 You can mix all of this in one calculation: `(20 eur + 10 usd)/mo over 3 months`.
+
+If a word in what you convert has several meanings, like the ounces in `8 oz`, it has a menu above the answer, where you
+pick the right one. If the word for what you want to get has several meanings, as in `100 eur in dollars`, there is no
+menu: you get a list with an answer for each of them.
 
 ## Install
 
@@ -28,7 +32,9 @@ tablet with Android 8 or later.
 
 You can write queries in Arabic, Bengali, Chinese, Dutch, English, French, German, Gujarati, Hindi, Indonesian, Italian,
 Japanese, Korean, Marathi, Persian, Polish, Portuguese, Russian, Spanish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu
-and Vietnamese, even in several of them at once. The app itself uses the language of your system.
+and Vietnamese, even in several of them at once. If a word belongs to several of your languages, the rest of the query
+decides which one is meant, then your history, and only then the order of the languages in the settings. The app itself
+uses the language of your system.
 
 ## Privacy
 
