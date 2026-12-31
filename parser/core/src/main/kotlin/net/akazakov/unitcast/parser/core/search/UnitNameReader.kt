@@ -104,19 +104,13 @@ internal class UnitNameReader(
             .filter { (_, spelling) -> choice == null || (choice.span == span && choice.reading == spelling.reading) }
             .map { (rank, spelling) ->
                 val distance = words.meanings.distanceOf(start, end, spelling.reading)
-                val cost = if (choice != null) 0 else costOf(rank, isLater) + Evidence.costOfDistance(distance)
+                val later = if (isLater) LATER else 0
+                val cost = if (choice != null) 0 else later + rank + Evidence.costOf(distance)
                 val isWord = choice == null && words.meanings.isWord(start, end)
                 val evidence = Evidence.of(readings.numberOf(span, rank, spelling.reading), cost) +
                     if (isWord) Evidence.lastResort() else Evidence.None
                 UnitName(end, spelling, evidence, span, isPhrase = end - start > 1)
             }
-    }
-
-    /** One demotion costs more than any sum of ranks that can decide between equal numbers of demotions. */
-    private fun costOf(rank: Int, isShorter: Boolean): Int = when {
-        isShorter -> DEMOTION + SHORTER + rank
-        rank > 0 -> DEMOTION + rank
-        else -> 0
     }
 
     /** Whether the first word multiplies the number before it, or a longer phrase begins with a word of a rule. */
@@ -146,7 +140,7 @@ internal class UnitNameReader(
     private fun Span.overlaps(other: Span): Boolean = start < other.end && other.start < end
 
     private companion object {
-        const val DEMOTION = 100
-        const val SHORTER = 50
+        /** What a name costs whose words also have another use: its score is between a half and a third. */
+        const val LATER = 150
     }
 }

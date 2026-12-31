@@ -40,6 +40,17 @@ class UnitDataTest {
         assertEquals(listOf("slug"), wrong.map { it.id })
     }
 
+    /** No mark says which of them a query without a unit can mean, so a new one cannot be forgotten. */
+    @Test
+    fun `every unit of angles without a prefix is one that an open angle can have`() {
+        val open = UnitData.angles.all.map { it.id }
+        val others = definitions.filter { it.traits.turning == Turning.Angle }.map { it.unit.id } - open.toSet()
+
+        assertEquals(listOf("radian", "degree"), open.take(2))
+        assertEquals("radian", UnitData.angles.circular.id)
+        assertEquals(emptyList<String>(), others.filter { id -> open.none { id.endsWith(it) } })
+    }
+
     @Test
     fun `an implied rate has the dimension of its unit`() {
         val wrong = definitions.map { it.unit }.filter { unit ->

@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
 import net.akazakov.unitcast.parser.core.QueryParser
+import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
@@ -53,9 +54,10 @@ internal object RealWorld {
         zone: ZoneId = corpusZone,
         preferred: List<Reading> = emptyList(),
         times: Double = 1.0,
+        choices: List<ReadingChoice> = emptyList(),
     ): ParseResult {
         val scores = preferred.associateWith { times }
-        return parser.parse(Query(text, enUs, corpusNow, zone, preferred = scores))
+        return parser.parse(Query(text, enUs, corpusNow, zone, choices, scores))
     }
 
     fun evaluate(tree: Node): Evaluation = evaluator.evaluate(tree)

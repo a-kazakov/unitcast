@@ -68,6 +68,25 @@ class OneScoreTest {
         assertTrue(ambiguous.size > 100) { "${ambiguous.size}" }
     }
 
+    /** Of two meanings of a word, the one whose result needs fewer units counts more, but it does not decide alone. */
+    @Test
+    fun `a simple result is a hint`() {
+        val expected = mapOf(
+            "8 oz / 2 cups" to "8 US fluid ounces ÷ 2 US cups",
+            "1 cup / 8 oz" to "1 US cup ÷ 8 US fluid ounces",
+            "10 lb / 8 oz" to "10 pounds ÷ 8 ounces",
+            "6 m / 2 s" to "6 meters ÷ 2 seconds",
+            "60 miles / 30 m" to "60 miles ÷ 30 meters",
+            "100 km / 50 m" to "100 kilometers ÷ 50 meters",
+            "10 m * 5 ft" to "10 meters × 5 feet",
+            "$100 / 5 pounds" to "100 USD ÷ 5 pounds",
+            "5 pounds / 2 usd" to "5 pounds ÷ 2 USD",
+        )
+        assertEquals(expected, expected.mapValues { (query) -> lineOf(query) })
+    }
+
+    private fun lineOf(query: String) = RealWorld.print((RealWorld.parse(query) as ParseResult.Success).tree)
+
     /** The start and the hints of each unit called [text], from nothing but the order and the marks of the data. */
     private fun scoresOf(text: String): Map<Reading, Pair<Double, Double>> {
         val known = english.spellings.filter { plain(it.text) == plain(text) && it.canBe(text) }

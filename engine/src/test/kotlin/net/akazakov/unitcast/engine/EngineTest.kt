@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.units.ExchangeRates
+import net.akazakov.unitcast.units.UnitData
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -288,6 +289,60 @@ class EngineTest {
     }
 
     @Test
+    fun `an angle without a unit can be in every unit of angles`() {
+        val names = listOf("radians", "degrees", "gradians", "arcminutes", "arcseconds", "turns", "revolutions")
+
+        listOf("100 to deg", "sin(30)", "45 deg + 1", "round(atan(1))").forEach { query ->
+            val menu = answered(query).alternatives.last()
+            assertEquals(names, menu.options.map { it.name }, query)
+        }
+        val menu = answered("100 to deg").alternatives.single()
+        assertEquals(names, menu.options.map { it.name })
+        val picked = menu.options.map { option ->
+            val options = Options(1, choices = listOf(ReadingChoice(menu.span, option.reading)))
+            answered("100 to deg", options).answers.single().text
+        }
+        assertEquals(listOf("5,729.58°", "100°", "90°", "1.67°", "0.0278°", "36,000°", "36,000°"), picked)
+    }
+
+    @Test
+    fun `every unit of angles can become the usual one of a user`() {
+        UnitData.angles.all.forEach { unit ->
+            val word = answered("sin(30)", Options(5, favourites = mapOf(unit.id to 3.0))).alternatives.single()
+            assertEquals(unit, (word.selected as UnitReading).factors.single().unit)
+        }
+        assertEquals("3 turns + 1 turn", answered("3 turns + 1").parsed.text)
+    }
+
+    @Test
+    fun `the unit that an angle leaves open is none that has the same number as the target`() {
+        val turns = Options(5, favourites = mapOf("turn" to 3.0))
+        assertEquals("100 radians → turns", answered("100 to turns", turns).parsed.text)
+        assertEquals("100 radians → revolutions", answered("100 to revolutions", turns).parsed.text)
+        val word = answered("100 to revolutions", turns).alternatives.single()
+        val turn = word.options.single { it.name == "turns" }
+        val picked = Options(5, choices = listOf(ReadingChoice(word.span, turn.reading)))
+        assertEquals("100 rev", answered("100 to revolutions", picked).answers.first().text)
+    }
+
+    @Test
+    fun `the whole line that is typed again has the same answer`() {
+        val query = "8 oz / 2 cups"
+        val ounces = answered(query).alternatives.first()
+        val picked = answered(
+            query,
+            Options(5, choices = listOf(ReadingChoice(ounces.span, UnitReading(UnitData.unit("ounce"))))),
+        )
+        assertEquals("8 oz avdp ÷ 2 US cups", picked.parsed.text)
+        assertEquals(picked.answers.first().text, answered(picked.parsed.text).answers.first().text)
+
+        val money = Options(5, favourites = mapOf("GBP" to 1.0))
+        val price = answered("\$100 / 5 lb", money)
+        assertEquals("100 USD ÷ 5 lb", price.parsed.text)
+        assertEquals(price.answers.first().text, answered(price.parsed.text, money).answers.first().text)
+    }
+
+    @Test
     fun `a query from the history keeps the unit of each open angle`() {
         fun again(text: String, before: Options, after: Options): List<String> {
             val first = answered(text, before)
@@ -328,9 +383,9 @@ class EngineTest {
         val degrees = Options(5, favourites = usesOf("degree"))
         val sum = answered("atan(1) + 30 min + 1", degrees)
 
-        assertEquals("atan(1) + 30 arcminutes + 1 degree", sum.parsed.text)
+        assertEquals("atan(1) + 30 arcminutes + 1 arcminute", sum.parsed.text)
         assertEquals(sum.answers.first().text, answered(sum.parsed.text, degrees).answers.first().text)
-        assertTrue(sum.answers.any { it.text == "46.5°" }) { "${sum.answers}" }
+        assertTrue(sum.answers.any { it.text == "45.52°" }) { "${sum.answers}" }
         assertEquals("1.392699082", texts("atan(1) * (0.5 in %) + 1").first())
     }
 
@@ -425,6 +480,8 @@ class EngineTest {
         ).forEach { (key, name) -> assertEquals(name, word(key)) }
         assertEquals("nm", word("nanometer"))
         assertEquals("nanometers", word("nanometer", "nautical-mile", "nanometer"))
+        val volumes = Options(1, favourites = mapOf("fluid-ounce" to 5.0, "ounce" to 2.0))
+        assertEquals("oz avdp", engine.wordFor("ounce", request("", volumes))?.text)
         assertEquals(null, word("no-such-unit"))
     }
 

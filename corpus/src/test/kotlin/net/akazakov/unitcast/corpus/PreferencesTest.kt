@@ -6,6 +6,7 @@ import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.engine.usualKeyOf
 import net.akazakov.unitcast.parser.core.ParseResult
+import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
@@ -108,6 +109,47 @@ class PreferencesTest {
         assertEquals(emptyList<String>(), failures)
     }
 
+    @Test
+    fun `a parsed line that is typed again means the same after one use of a unit that a name in it can mean`() {
+        var habits = 0
+        val failures = answered.map { it.first }.distinct().flatMap { query ->
+            val line = answer(query)?.parsed?.text.orEmpty()
+            val words = (RealWorld.parse(line) as? ParseResult.Success)?.ambiguousWords.orEmpty()
+            words.flatMap { it.options }.distinct().mapNotNull { reading ->
+                val key = keyOf(reading) ?: return@mapNotNull null
+                habits++
+                differenceOf(query, Options(1, favourites = mapOf(key to 1.0)), listOf(reading))
+            }
+        }
+        assertEquals(emptyList<String>(), failures)
+        assertTrue(habits > 100, "$habits")
+    }
+
+    @Test
+    fun `a parsed line that is typed again keeps every meaning that the user has picked`() {
+        var picks = 0
+        val failures = answered.map { it.first }.distinct().flatMap { query ->
+            answer(query)?.alternatives.orEmpty().flatMap { word ->
+                word.options.mapNotNull { option ->
+                    picks++
+                    differenceOf(query, Options(1, choices = listOf(ReadingChoice(word.span, option.reading))))
+                }
+            }
+        }
+        assertEquals(emptyList<String>(), failures)
+        assertTrue(picks > 100, "$picks")
+    }
+
+    /** What is wrong with the parsed line of the [query] if the same user, who prefers [preferred], types it again. */
+    private fun differenceOf(query: String, options: Options, preferred: List<Reading> = emptyList()): String? {
+        val line = answer(query, options)?.parsed?.text ?: return null
+        val tree = treeOf(query, preferred, choices = options.choices)
+        val again = treeOf(line, preferred)
+        val isSame = tree != null && again != null && RealWorld.areSame(tree, again)
+        val habits = options.choices.map { it.reading } + preferred
+        return if (isSame) null else "`$query` prints `$line`, which is ${again?.let(RealWorld::print)} with $habits"
+    }
+
     private fun answer(query: String, options: Options) =
         engine.answer(Request(query, enUs, corpusNow, corpusZone, corpusRates, options)) as? Response.Answered
 
@@ -158,8 +200,13 @@ class PreferencesTest {
     /** The parsed line of a [query] for a user who has used the [preferred] reading [once], or [often]. */
     private data class Case(val query: String, val preferred: Reading, val once: String, val often: String)
 
-    private fun treeOf(text: String, preferred: List<Reading>, times: Double = 1.0): Node? =
-        (RealWorld.parse(text, preferred = preferred, times = times) as? ParseResult.Success)?.tree
+    private fun treeOf(
+        text: String,
+        preferred: List<Reading>,
+        times: Double = 1.0,
+        choices: List<ReadingChoice> = emptyList(),
+    ): Node? =
+        (RealWorld.parse(text, preferred = preferred, times = times, choices = choices) as? ParseResult.Success)?.tree
 
     private val engine = Engine()
 

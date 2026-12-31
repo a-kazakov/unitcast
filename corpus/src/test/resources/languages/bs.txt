@@ -48,7 +48,7 @@ sto dvadeset pet eura u markama | 125 EUR → BAM
 15 €/h puta 90 minuta | 15 EUR/hour × 90 minutes
 5 kg po 3 marke | 5 kilograms × 3 BAM/kilogram
 240 km brzinom 80 km/h | 240 kilometers ÷ 80 kilometers/hour
-100 KM za 3 sata | 100 BAM ÷ 3 hours
+100 KM za 3 sata | 100 kilometers ÷ 3 hours
 100 podijeljeno sa 4 | 100 ÷ 4
 100 konja u kW | 100 metric horsepower → kilowatts
 2,5 sata u minutama | 2,5 hours → minutes

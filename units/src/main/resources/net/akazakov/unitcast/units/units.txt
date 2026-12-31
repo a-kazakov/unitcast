@@ -12,8 +12,8 @@
 # traits: joined by `+`, `-` = none. Prefixes: `si`, `bin` (binary), `big` (kilo and above). Turns: `angle` and
 #        `cycle`, see `Turning`. Length in the calendar: `days:n`, `months:n`; prefixed units do not have it.
 #        `part:id` = the unit that a number after it has, as in `5 ft 11` or `1h30`.
-#        `open` = an angle without a written unit, as in a sine, can be in it; the first line with this mark is the usual
-#        one. `pi` = the one of them that pi counts.
+#        An angle without a written unit, as in a sine, can be in every unit with `angle`, usually in the first one.
+#        Pi counts the one of size 1.
 #        `log` = a logarithmic scale, whose amounts cannot be added.
 #
 # `%id|days,...`: the other lengths of a unit whose length is a matter of agreement; its own line has the usual one. Each
@@ -210,13 +210,13 @@ bit|B|1|big+bin
 # --- frequency, flow, angle and other dimensionless
 hertz|T^-1|1|si+cycle
 sverdrup|L^3 T^-1;L^3/T|1000000|-
-revolution|1|2*pi|angle
-turn|1|2*pi|angle
-radian|1|1|si+angle+open+pi
-degree|1|pi/180|angle+open
-gradian|1|pi/200|angle+open
+radian|1|1|si+angle
+degree|1|pi/180|angle
+gradian|1|pi/200|angle
 arcminute|1|pi/10800|angle
 arcsecond|1|pi/648000|si+angle
+turn|1|2*pi|angle
+revolution|1|2*pi|angle
 beat|1|1|cycle
 # --- electricity
 ampere|A;A T/T|1|si

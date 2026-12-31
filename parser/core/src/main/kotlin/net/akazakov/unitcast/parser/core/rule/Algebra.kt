@@ -179,7 +179,7 @@ private fun OpenAngles.combined(
 private fun OpenAngles.convert(value: Operand, units: List<UnitExpression>, span: Span): Outcome {
     val first = units.first()
     val isAngle = value.type.isPlain && first.valueType().isAngular
-    val amount = if (isAngle) angle(value, without = first.factors.first().unit) else value
+    val amount = if (isAngle) angle(value, without = units.flatMap { it.factors }.map { it.unit }.toSet()) else value
     val shown = units.map { it.over(amount) }
     val types = shown.map { it.valueType() }
     val type = types.first()

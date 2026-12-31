@@ -42,6 +42,7 @@ internal class UnderstoodQuery(
 ) {
     private val unitsIn = { text: String -> meaningOf(text)?.units() }
     private val clearNames = clear.of(unitsIn)
+    private val otherNames = clear.others(clearNames)
     private val here = language.zones.nameOf(request.zone)
     private val evaluator = Evaluator(request.rates, here)
     private val target = (parsed.tree as? Convert)?.target
@@ -124,20 +125,26 @@ internal class UnderstoodQuery(
         }
 
     /**
-     * The line for this [tree], which means the same if this user types it. A word of the target that means several
-     * units or places stays what it is. If only the length of the unit is open, it is that of the main answer.
+     * The line for this [tree], which means the same if this user types it: the first one that does, with the full
+     * names, with those that mean the units to this user, or with other spellings, see [ClearNames.others]. A word of
+     * the target that means several units or places stays what it is. If only the length of the unit is open, it is
+     * that of the main answer.
      */
     private fun lineOf(tree: Node): ParsedLine {
         val shown = evaluator.withLengths(tree)
         val plain = printer.print(shown, request.locale)
         val clear = printer.print(shown, request.locale, clearNames)
-        val isClear = clear.text == plain.text ||
-            meaningOf(plain.text)?.let(evaluator::withLengths)?.hasSameMeaningAs(shown) == true
+        val others = otherNames.map { printer.print(shown, request.locale, it) }
+        // If no name has a second meaning, all lines are the same, and none has to be read.
+        val lines = (listOf(plain, clear) + others).distinctBy { it.text }
+        val line = lines.singleOrNull()
+            ?: lines.find { meaningOf(it.text)?.let(evaluator::withLengths)?.hasSameMeaningAs(shown) == true }
+            ?: clear
         val words = openWords.filter { word ->
             val index = targetWords.indexOf(word)
             targets.distinctBy { it.readings[index].usual() }.size > 1
         }
-        return words.fold(if (isClear) plain else clear, targetNames::write)
+        return words.fold(line, targetNames::write)
     }
 
     /**
