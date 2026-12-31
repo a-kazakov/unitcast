@@ -1,5 +1,5 @@
 # The Hungarian words. The header of ../common/words.txt explains the lines.
-silent: a, az, _ból, _ből, -ból, -ből, hány, hányat, mennyi, mennyit, mennyi az, mennyibe kerül, mennyit ér, mennyi lesz, hány darab, van, az hány, az mennyi, váltsd át, válts át, váltsa át, átváltás, átváltva, átszámítás, átszámítva, átszámolva, számold ki, számítsd ki, számolja ki, kérlek, kérem, legyen szíves, vannak, _t, _at, _et, _ot, _öt, -t, -at, -et, -ot, -öt, _ban, _ben, -ban, -ben, _ba, _be, -ba, -be, _ra, _re, -ra, -re, _on, _en, _ön, _n, -on, -en, -ön, -n, _i, -i, -s, -es, -os, -ös, _nak, _nek, -nak, -nek, _ig, -ig, -a, -e, -ja, -je, _val, _vel, -val, -vel, -gyel, -mal, -mel, -tal, -tel, -cal, -cel, -rel, -ral, -zal, -zel, -szal, -lal, -lel, -nal, -nel, _mal, _tel, _tal, _cal, _cel, _zel, _gyel, _szal
+silent: a, az, _ból, _ből, -ból, -ből, hány, hányat, mennyi, mennyit, mennyi az, mennyibe kerül, mennyit ér, mennyi lesz, hány darab, van, az hány, az mennyi, váltsd át, válts át, váltsa át, átváltás, átváltva, átszámítás, átszámítva, átszámolva, számold ki, számítsd ki, számolja ki, kérlek, kérem, legyen szíves, vannak, _t, _at, _et, _ot, _öt, -t, -at, -et, -ot, -öt, _ban, _ben, -ban, -ben, _ba, _be, -ba, -be, _ra, _re, -ra, -re, _on, _en, _ön, _n, -on, -en, -ön, -n, _i, -i, -s, -es, -os, -ös, _nak, _nek, -nak, -nek, _ig, -ig, -a, -e, -ja, -je, _val, _vel, -val, -vel, -gyel, -mal, -mel, -tal, -tel, -cal, -cel, -rel, -ral, -zal, -zel, -szal, -lal, -lel, -nal, -nel, _mal, _tel, _tal, _cal, _cel, _zel, _gyel, _szal, között, közt
 # --- words of rules
 per: per, egy, minden
 per-after: -
@@ -17,7 +17,7 @@ off: kedvezmény, engedmény, leárazás, árengedmény
 percent-off: -
 off-after: kedvezmény, kedvezménnyel, kedvezményes, engedmény, engedménnyel, engedménye, árengedmény, árengedménnyel, leárazás, leárazással, akció, akcióval, kedvezménye
 off-before: -
-by: x, szer
+by: szer
 choose: alatt a
 at: sebességgel, áron, órakor, ekkor
 at-after: sebességgel, áron, -val, -vel, -os sebességgel, -ás sebességgel
@@ -58,6 +58,7 @@ before-noon: reggel, délelőtt, hajnalban, hajnali
 after-noon: délután
 night: éjjel, este
 oclock: óra, óráig, órakor, -kor, _kor, ó
+in-unit: másodpercben, másodpercre, percben, percre, órában, órára
 oclock-before: -
 and-half: -
 past-oclock: perc, perckor, p

@@ -1,0 +1,188 @@
+# The Slovak words. The header of ../common/words.txt explains the lines.
+silent: vo, koľko je, koľko to je, koľko sú, koľko je to, koľko činí, koľko stojí, koľko bude, koľko, preveď, previesť, prevod, prepočítať, prepočítaj, prepočet, premeň, premeniť, spočítaj, vypočítaj, vypočítať, prosím, prosím ťa, to, kolko
+# --- words of rules
+per: za, na, v, per, za každý, za každú
+per-after: -
+how-many: koľko, kolko, koľko je, koľko to je, koľko sú, koľko je to, koľko činí, koľko bude
+for: za, na, počas, cez, pre
+for-after: -
+over: za, počas, na
+in: je v, je ve, v, vo, je, sú, to je, to sú, má, majú, sa rovná, rovná sa, činí, vyjadrené v, je vo
+to: na, do
+into: -
+of: z, zo, od
+of-after: -
+on: -
+off: zľava z, zľavy z, zľavu z, zľava zo, zľavy zo, zľava na, zľavy na, zľavu na, zľava od, zľava pri
+percent-off: na
+off-after: zľava, zľavy, zľavou
+off-before: zľava, zľavy, zľavu
+by: krát, na
+choose: nad
+at: o, v, pri, po, rýchlosťou, pri rýchlosti, priemernou rýchlosťou
+at-after: -
+article: -
+each: každý, každá, každé, každú, jeden, jednu
+percent: percent, percentá, percenta, percento, percentách, percentu, perc.
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: viac ako, viac než, o viac ako
+less-than: menej ako, menej než
+modulo: modulo
+after: po
+before: pred
+from: od, z, zo
+from-after: -
+ago: dozadu, späť, naspäť
+ago-before: pred
+ahead-before: o
+ahead-after: neskôr
+between: medzi
+and: a, i, aj, a tiež
+until: do, až do, zostáva do, zostava do, ostáva do, je do
+until-after: -
+base: základ, so základom, v sústave
+radix 16: šestnástkovo, šestnástkový, šestnástkové, šestnástkovej sústave, hexadecimálne, hexadecimálny
+radix 2: dvojkovo, dvojkový, dvojkové, dvojkovej sústave, binárne, binárny
+radix 8: osmičkovo, osmičkový, osmičkové, osmičkovej sústave
+radix 10: desiatkovo, desiatkový, desiatkové, desiatkovej sústave
+decimal-mark: celá, celých, celé, čiarka
+# --- dates and times
+ordinal: .
+era: r., r, roku, rok
+now: teraz, koľko je hodín, koľko je teraz hodín, koľko je hodín teraz, koľko hodín je, aktuálny čas, presný čas, miestny čas, aký je čas, čas, hodiny
+from-today 0: dnes, dneška, dnešku
+from-today 1: zajtra, zajtrajška
+noon: poludnie, na poludnie, napoludnie
+midnight: polnoc, o polnoci, polnoci
+before-noon: ráno, dopoludnia, predpoludním, doobeda, nadránom, hodín ráno, hodiny ráno, hodín dopoludnia, dnes ráno
+after-noon: popoludní, poobede, večer, hodín popoludní, hodiny popoludní, hodín poobede, hodiny poobede, hodín večer, dnes večer
+night: v noci
+oclock: h, hod, hod., hodín, hodine, hodina, hodinu, . hodine, . hodina, . hodinu
+oclock-before: o
+and-half: -
+past-oclock: min, min., minút, minúty
+half-past 12: pol jednej, o pol jednej, pol 1, o pol 1
+half-past 1: pol druhej, o pol druhej, pol 2, o pol 2
+half-past 2: pol tretej, o pol tretej, pol 3, o pol 3
+half-past 3: pol štvrtej, o pol štvrtej, pol 4, o pol 4
+half-past 4: pol piatej, o pol piatej, pol 5, o pol 5
+half-past 5: pol šiestej, o pol šiestej, pol 6, o pol 6
+half-past 6: pol siedmej, o pol siedmej, pol 7, o pol 7
+half-past 7: pol ôsmej, o pol ôsmej, pol 8, o pol 8
+half-past 8: pol deviatej, o pol deviatej, pol 9, o pol 9
+half-past 9: pol desiatej, o pol desiatej, pol 10, o pol 10
+half-past 10: pol jedenástej, o pol jedenástej, pol 11, o pol 11
+half-past 11: pol dvanástej, o pol dvanástej, pol 12, o pol 12
+zone-before: -
+zone-after: času, čas, miestneho času
+month 1: januári, januárom
+month 2: februári, februárom
+month 3: marci, marcom
+month 4: apríli, aprílom
+month 5: máji, májom
+month 6: júni, júnom
+month 7: júli, júlom
+month 8: auguste, augustom
+month 9: septembri, septembrom
+month 10: októbri, októbrom
+month 11: novembri, novembrom
+month 12: decembri, decembrom
+weekday 1: pondelka, pondelku, pondelkom
+weekday 2: utorka, utorku, utorkom
+weekday 3: stredy, strede, stredou
+weekday 4: štvrtka, štvrtku, štvrtkom
+weekday 5: piatka, piatku, piatkom
+weekday 6: soboty, sobote, sobotou
+weekday 7: nedele, nedeli, nedeľou
+this: tento, táto, toto, túto, tohto
+next: budúci, budúca, budúcu, budúce, ďalší, ďalšiu, ďalšie, najbližší, najbližšiu, nasledujúci, nasledujúcu
+last: minulý, minulá, minulé, minulú, minulého
+place-ending: ze>ha, ciach>ce, ach>y, iach>e, ách>y, och>e, och>y, e>a, e>o, e>, y>a, a>, a>o, u>o, u>, i>, i>ť, i>a, ni>eň, ne>eň, i>ň, ci>ec, ca>ec, ej>á, ej>a, om>ý, ého>ý, om>o, om>e
+place Washington D.C.: Washington
+place Bratislava: Bratislava, Blava, Slovensko, bratislavského, slovenského, stredoeurópskeho, SEČ, Slovensku
+place Kosice: Košice, Košiciach, Košíc
+place Prague: pražského, českého, Česku
+place London, United Kingdom: londýnskeho, britského
+place New York: New York, newyorského
+place Tokyo: tokijského, japonského
+place Moscow: moskovského, ruského
+place Paris: parížskeho
+place Berlin: berlínskeho, nemeckého
+place Vienna: viedenského
+place Kyiv: Kyjev, kyjevského, ukrajinského
+place Beijing: pekinského, čínskeho
+place Los Angeles: Los Angeles, L.A.
+place San Francisco: San Francisco
+place Brno: Brno
+place Istanbul: Istanbul
+place Toronto: Toronto
+place Chicago: Chicago
+place Tel Aviv: Tel Aviv, Tel Avive
+place Barcelona: Barcelona
+place Miami: Miami
+place Boston: Boston
+# --- arithmetic
+plus: plus
+minus: mínus, minus, so zľavou, po zľave, s, so
+times: krát, násobené, vynásobené
+divided-by: delené, vydelené, lomeno, deleno, delené číslom
+to-the-power-of: umocnené na
+exponent-after 2: na druhú, štvorcový, štvorcové, štvorcových, štvorcového, štvorcovom, štvorcová, štvor.
+exponent-after 3: na tretiu, kubický, kubické, kubických, kubického, kubickom, kub.
+exponent-before 2: štvorcový, štvorcové, štvorcových, štvorcového, štvorcovom, štvorcová, štvorcovej
+exponent-before 3: kubický, kubické, kubických, kubického, kubickom, kubická, kubickej
+dozen: tucet, tucty, tuctov, tuctu
+part 2: pol, polovica, polovicu, polovice, polka, polku
+part 3: tretina, tretinu, tretiny, tretín
+part 4: štvrtina, štvrť, štvrte, štvrtinu, štvrtiny, štvrtín
+letters-alone 3: k
+letters 6: M, mil, mil., mio
+letters 9: mld, mld.
+letters 12: bil.
+number 1.5: jeden a pol, jedna a pol, jedenapol, poldruha
+number 2: druhej
+number 3: tretej
+number 4: štvrtej
+number 5: piatej
+number 6: šiestej
+number 7: siedmej
+number 8: ôsmej
+number 9: deviatej
+number 10: desiatej
+number 11: jedenástej
+number 12: dvanástej
+number 1000: tisíc, tisíce, tisíci, tisícich, tisícov, tis, tis.
+number 2000: dvetisíc
+number 3000: tritisíc
+number 4000: štyritisíc
+number 5000: päťtisíc
+number 6000: šesťtisíc
+number 7000: sedemtisíc
+number 8000: osemtisíc
+number 9000: deväťtisíc
+number 10000: desaťtisíc
+number 20000: dvadsaťtisíc
+number 50000: päťdesiattisíc
+number 100000: stotisíc
+number 1000000: milión, milióny, miliónov, milióna, mil.
+number 1000000000: miliarda, miliardy, miliárd, miliardu, mld, mld.
+number 1000000000000: bilión, bilióny, biliónov, bilióna
+# --- functions; the international names are always known
+function sqrt: odmocnina z, odmocnina zo, druhá odmocnina z, druhá odmocnina zo, odmocnina
+function cbrt: tretia odmocnina z, tretia odmocnina zo, tretia odmocnina
+function sin: sínus
+function cos: kosínus
+function tan: tangens
+function ln: prirodzený logaritmus z, prirodzený logaritmus
+function log: logaritmus z, dekadický logaritmus z, logaritmus
+function abs: absolútna hodnota z, absolútna hodnota
+function average: priemer z, priemer
+function sum: súčet
+function min: minimum z, minimum
+function max: maximum z, maximum
+function factorial: faktoriál z, faktoriál čísla
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: faktoriál

@@ -1,5 +1,5 @@
 # The Polish words. The header of ../common/words.txt explains the lines.
-silent: we, rabatu, zniżki, zniżka, rabat, ile to jest, ile to, ile jest, ile kosztuje, ile wynosi, ile, przelicz, zamień, konwertuj, oblicz, policz, proszę, najbliższy, najbliższa, najbliższą, najbliższe
+silent: we, ile to jest, ile to, ile jest, ile kosztuje, ile wynosi, ile, przelicz, zamień, konwertuj, oblicz, policz, proszę, najbliższy, najbliższa, najbliższą, najbliższe
 # --- words of rules
 per: na, za, w, od
 per-after: -
@@ -7,7 +7,7 @@ how-many: ile, ile to jest, ile to, ile jest, ile wynosi
 for: przez, za, na, w ciągu
 for-after: -
 over: na
-in: w, we, to, jest, ma, są, równa się, wynosi, ile to jest, ile to
+in: w, we, to, jest, ma, są, równa się, wynosi, ile to jest, ile to, jest w, jest we
 to: na, do
 into: -
 of: z, ze, od
@@ -16,8 +16,8 @@ on: -
 off: zniżki na, zniżki od, zniżki z, rabatu na, rabatu od, rabatu z, zniżki przy, taniej niż
 percent-off: na
 off-after: zniżki, rabatu, taniej, zniżka, rabat
-off-before: -
-by: na, x
+off-before: zniżka, rabat, zniżką, rabatem
+by: na
 choose: po
 at: o, o godzinie, o godz., o godz, w, po, przy, przy prędkości, z prędkością
 at-after: -
@@ -56,7 +56,7 @@ from-today 0: dziś, dzis
 noon: południe, w południe
 midnight: północ, o północy, północy
 before-noon: rano, nad ranem, przed południem
-after-noon: po południu, popołudniu, wieczorem, wieczór
+after-noon: po południu, popołudniu, wieczorem, wieczór, dziś wieczorem, dzisiaj wieczorem
 night: w nocy
 oclock: h, godz., godz
 oclock-before: o, o godzinie, o godz., o godz

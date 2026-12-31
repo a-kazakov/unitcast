@@ -77,6 +77,6 @@ public class QueryParser(private val catalog: UnitCatalog, private val pack: Lan
         val pieces = splitter.split(tokens, known)
         val piecesInQuery = if (pieces === tokens) words else wordsOf(pieces)
         return SilentWords.entries.map { withoutSilentWords(pieces, piecesInQuery, it) }
-            .distinctBy { it.size }
+            .distinctBy { list -> (0..<list.size).map { list[it].span } }
     }
 }

@@ -64,7 +64,7 @@ zniżka 20% na 80 zł | 80 PLN − 20% × 80 PLN
 dwie i pół godziny w minutach | (2 + 1 ÷ 2) hours → minutes
 półtorej godziny w minutach | 1,5 hours → minutes
 pół godziny w sekundach | (1 ÷ 2) hours → seconds
-kwadrans w minutach | 0,25 hours → minutes
+kwadrans w minutach | 15 minutes → minutes
 1 godz. 30 min w minutach | 1 hour + 30 minutes → minutes
 15:00 czasu polskiego w Nowym Jorku | December 30, 2026, 15:00 Warsaw → New York
 15:00 czasu tokijskiego | December 31, 2026, 15:00 Tokyo
@@ -128,3 +128,9 @@ ile jest dolar w złotych | 1 USD → PLN
 ile jest minut w godzinie | 1 hour → minutes
 ile euro w dolarze | 1 USD → EUR
 ile jest metr sześcienny w litrach | 1 meter^3 → liters
+ile minut jest w godzinie | 1 hour → minutes
+ile metrów ma kilometr | 1 kilometer → meters
+zniżka 20% na 80 | 80 − 20% × 80
+rabat 20% od 80 | 80 − 20% × 80
+zniżka 20% z 80 | 80 − 20% × 80
+80 ze zniżką 20% | 80 × (100 − 20)%

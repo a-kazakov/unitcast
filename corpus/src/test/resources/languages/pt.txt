@@ -76,3 +76,7 @@ quantos gramas tem uma libra | 1 pound → grams
 quantos cm em uma polegada | 1 inch → centimeters
 das 9 às 17h | 17:00 − 9:00
 3 kg a 12 reais | 3 kilograms × 12 BRL/kilogram
+desconto 20% em 80 | 80 − 20% × 80
+desconto de 20% em 80 | 80 − 20% × 80
+desconto de 20% sobre 80 | 80 − 20% × 80
+80 com 20% de desconto | 80 − 20% × 80

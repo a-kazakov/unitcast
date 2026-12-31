@@ -1,5 +1,5 @@
 # The Zulu words. The header of ../common/words.txt explains the lines.
-silent: emi-, emingu-, eli-, olu-, angu-, angu, ayi-, ayisi-, angama-, engu-, eyi-, engama-, ezingu-, eziyi-, eziyisi-, ezingama-, ezi-, a-, u-, i-, ama-, malini, zimalini, yimalini, kangaki, mangaki, amangaki, zingaki, ezingaki, bangaki, guqula, guqulela, shintsha, shintshela, bala, ngicela, cishe, inani, intengo, iholo, isaphulelo, isaphulelo sika-, isaphulelo esingu-, usuku lwango-, lingu-, luyi-, elingu-, olu-1
+silent: emi-, emingu-, eli-, olu-, angu-, angu, ayi-, ayisi-, angama-, engu-, eyi-, engama-, ezingu-, eziyi-, eziyisi-, ezingama-, ezi-, a-, u-, i-, ama-, malini, zimalini, yimalini, kangaki, mangaki, amangaki, zingaki, ezingaki, bangaki, guqula, guqulela, shintsha, shintshela, bala, ngicela, cishe, inani, intengo, iholo, isaphulelo sika-, isaphulelo esingu-, usuku lwango-, lingu-, luyi-, elingu-, olu-1
 # --- words of rules
 per: nge_, ngo_, ngalinye
 per-after: -
@@ -17,7 +17,7 @@ off: isaphulelo ku-, isaphulelo ku_
 percent-off: ku-, ku_
 off-after: isaphulelo
 off-before: -
-by: ka-, x, phinda
+by: ka-, phinda
 choose: -
 at: ngo-, ngo_, ngo, ngesivinini esingu-, ngesivinini esingama-, ngenani elingu-, ngomhla ka-, mhla ka-
 at-after: -
@@ -88,8 +88,8 @@ place-ending: -
 place Washington D.C.: Washington
 place Johannesburg: Goli, iGoli, Jozi, iJozi, iNingizimu Afrika, Ningizimu Afrika
 place Cape Town: Kapa, iKapa
-place Durban: Thekwini, iTheku
-place Pretoria: Pitoli, iPitoli, Tshwane
+place Durban: Durban, Thekwini, iTheku
+place Pretoria: Pretoria, Pitoli, iPitoli, Tshwane
 place London, United Kingdom: London, Ngilandi, iNgilandi
 place New York: Melika, iMelika
 place Tokyo: Japani, iJapani

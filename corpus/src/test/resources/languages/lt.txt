@@ -1,0 +1,105 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 mylios kilometrais | 5 miles → kilometers
+5 mylias į km | 5 miles → kilometers
+5 mylios į kilometrus | 5 miles → kilometers
+kiek kilometrų yra 5 mylios | 5 miles → kilometers
+kiek yra 5 mylios kilometrais | 5 miles → kilometers
+paversk 5 mylias į kilometrus | 5 miles → kilometers
+1,80 m pėdomis | 1,80 meters → feet
+5 pėdos 3 coliai į cm | 5 feet + 3 inches → centimeters
+27 coliai centimetrais | 27 inches → centimeters
+180 svarų į kg | 180 pounds → kilograms
+pusė kilogramo gramais | (1 ÷ 2) kilograms → grams
+pusantro kilogramo gramais | 1,5 kilograms → grams
+20 dag į g | 20 decagrams → grams
+2 tonos kilogramais | 2 metric tons → kilograms
+3 šaukštai ml | 3 US tablespoons → milliliters
+5 kubai litrais | 5 meters^3 → liters
+80 kvadratinių metrų į kvadratines pėdas | 80 meters^2 → feet^2
+80 kv. m į kv. pėdas | 80 meters^2 → feet^2
+12 arų į m2 | 12 square decameters → meters^2
+3 hektarai į m2 | 3 hectares → meters^2
+350 laipsnių Farenheito į Celsijų | 350 degrees Fahrenheit → degrees Celsius
+350 F į C | 350 degrees Fahrenheit → degrees Celsius
+37 laipsniai Farenheitais | 37 degrees Celsius → degrees Fahrenheit
+180 °C į °F | 180 degrees Celsius → degrees Fahrenheit
+100 dolerių į eurus | 100 USD → EUR
+100 dolerių eurais | 100 USD → EUR
+50 eurų doleriais | 50 EUR → USD
+20 svarų sterlingų eurais | 20 GBP → EUR
+100 zlotų į eurus | 100 PLN → EUR
+100 litų eurais | 100 LTL → EUR
+50 ct į dolerius | 50 euro cents → USD
+2 tūkstančiai eurų doleriais | 2000 EUR → USD
+du milijonai eurų doleriais | 2 000 000 EUR → USD
+šimtas dvidešimt eurų svarais | 120 EUR → GBP
+1 234,56 € į USD | 1234,56 EUR → USD
+20 % nuo 500 | 20% × 500
+20 procentų nuo 500 | 20% × 500
+20 % iš 500 | 20% × 500
+20 % nuolaida nuo 80 € | 80 EUR − 20% × 80 EUR
+80 € su 20 % nuolaida | 80 EUR − 20% × 80 EUR
+80 € minus 20 % | 80 EUR − 20% × 80 EUR
+120 km per valandą į m/s | 120 kilometers/hour → meters/second
+100 km/h į mph | 100 kilometers/hour → miles/hour
+3 eurai už kilogramą | 3 EUR/kilogram
+5 eurai už kg * 300 g | 5 EUR/kilogram × 300 grams
+8 eurai per valandą * 40 valandų | 8 EUR/hour × 40 hours
+15 €/val. kart 90 min. | 15 EUR/hour × 90 minutes
+5 kg po 3 eurus | 5 kilograms × 3 EUR/kilogram
+240 km važiuojant 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+100 eurų per 3 valandas | 100 EUR ÷ 3 hours
+100 padalinti iš 4 | 100 ÷ 4
+100 arklio galių kilovatais | 100 metric horsepower → kilowatts
+2,5 valandos minutėmis | 2,5 hours → minutes
+pusantros valandos minutėmis | 1,5 hours → minutes
+pusvalandis sekundėmis | 0,5 hours → seconds
+kiek dabar valandų Tokijuje | December 30, 2026, 19:00 Berlin → Tokyo
+kiek valandų Niujorke | December 30, 2026, 19:00 Berlin → New York
+kiek dabar valandų Londone | December 30, 2026, 19:00 Berlin → London, United Kingdom
+laikas Vilniuje | December 30, 2026, 19:00 Berlin → Vilnius
+15:00 Tokijo laiku | December 31, 2026, 15:00 Tokyo
+9 valanda ryto Paryžiuje | December 30, 2026, 9:00 Paris
+3 valanda dienos | December 30, 2026, 15:00 Berlin
+rytoj 15:00 | December 31, 2026, 15:00 Berlin
+penktadienį 20 val. | January 1, 2027, 20:00 Berlin
+kitą pirmadienį | January 4, 2027
+2026 m. sausio 15 d. | January 15, 2026
+2026-01-15 | January 15, 2026
+sausio 15-oji | January 15, 2027
+sausio 15 d. | January 15, 2027
+po 3 dienų | December 30, 2026 + 3 days
+prieš 3 dienas | December 30, 2026 − 3 days
+prieš dvi savaites | December 30, 2026 − 2 weeks
+nuo 9:00 iki 17:30 | 17:30 − 9:00
+dešimt kart trys plius du | 10 × 3 + 2
+5 kvadratu | 5^2
+šaknis iš 16 | sqrt(16)
+kvadratinė šaknis iš 16 | sqrt(16)
+kubinė šaknis iš 27 | cbrt(27)
+sinusas 30 laipsnių | sin(30 degrees)
+pusė iš 50 | 1 ÷ 2 × 50
+7 l 100 km | 7 liters/100 kilometers
+kiek gramų svare | 1 pound → grams
+kiek cm yra colyje | 1 inch → centimeters
+1000 švediškų kronų eurais | 1000 SEK → EUR
+100 švedų kronų eurais | 100 SEK → EUR
+100 norvegų kronų eurais | 100 NOK → EUR
+100 lenkiškų zlotų eurais | 100 PLN → EUR
+kiek dienų liko iki gegužės 1 | May 1, 2027 − December 30, 2026 → days
+nuo 9 iki 17 | 17:00 − 9:00
+nuo 8.15 iki 16.45 | 16:45 − 8:15
+pustrečios valandos minutėmis | 2,5 hours → minutes
+100 amerikietiškų dolerių eurais | 100 USD → EUR
+100 britiškų svarų eurais | 100 GBP → EUR
+5 pakelta kvadratu | 5^2
+kiek yra valanda minutėmis | 1 hour → minutes
+kiek minučių yra valandoje | 1 hour → minutes
+kiek gramų yra kilograme | 1 kilogram → grams
+kiek yra doleris eurais | 1 USD → EUR
+nuolaida 20% nuo 80 | 80 − 20% × 80
+80 su 20% nuolaida | 80 − 20% × 80
+1:30 minutėmis | 1 hour + 30 minutes → minutes
+8:15 - 16:45 valandomis | 16:45 − 8:15 → hours
+3 vnt po 5 € | 3 pieces × 5 EUR/piece
+nuo 9 iki 17 valandomis | 17:00 − 9:00 → hours

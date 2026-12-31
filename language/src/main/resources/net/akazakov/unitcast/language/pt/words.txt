@@ -1,5 +1,5 @@
 # The Portuguese words, of Portugal and of Brazil. The header of ../common/words.txt explains the lines.
-silent: no, na, desconto de, de desconto, desconto, quanto é, quanto e, quanto são, quantos são, quanto dá, quanto da, quanto custa, quanto custam, quanto vale, quanto valem, quanto, quanta, quantos, quantas, qual é, converter, converta, converte, conversão de, passar, transformar, calcular, por favor, o, os, as, equivale, equivalem, a
+silent: no, na, quanto é, quanto e, quanto são, quantos são, quanto dá, quanto da, quanto custa, quanto custam, quanto vale, quanto valem, quanto, quanta, quantos, quantas, qual é, converter, converta, converte, conversão de, passar, transformar, calcular, por favor, o, os, as, equivale, equivalem, a
 # --- words of rules
 per: por, à, ao, o, por cada
 per-after: -
@@ -16,8 +16,8 @@ on: -
 off: de desconto em, de desconto sobre, de desconto de, de desconto no, de desconto na, de desconto nos, de desconto nas, desconto em, desconto sobre, off em, off
 percent-off: em, no, na, nos, nas
 off-after: de desconto, desconto
-off-before: -
-by: por, x
+off-before: desconto, desconto de
+by: por
 choose: -
 at: a, às, as, à, ao, a uma velocidade de
 at-after: -

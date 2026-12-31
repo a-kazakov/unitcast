@@ -1,26 +1,37 @@
 en
 am
 ar
+bg
 bn
+bs
 cs
+da
 de
 el
 es
+et
 fa
+fi
 fil tl
 fr
 gu
+he iw
 hi
+hr
 hu
 id in
 it
 ja
 kn
 ko
+lt
+lv
+mk
 ml
 mr
 ms
 my
+nb no nn
 ne
 nl
 or
@@ -30,6 +41,11 @@ pt
 ro mo
 ru
 si
+sk
+sl
+sq
+sr sh
+sv
 sw
 ta
 te

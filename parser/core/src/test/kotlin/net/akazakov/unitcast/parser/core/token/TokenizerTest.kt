@@ -58,6 +58,7 @@ class TokenizerTest {
     @Test
     fun `numbers have groups, decimals, exponents and other bases`() {
         assertEquals("number(1234567.5)", tokensOf("1,234,567.5"))
+        assertEquals("number(1234567.5) number(1500)", tokensOf("1'234'567.5 1’500"))
         assertEquals("number(.5)", tokensOf(".5"))
         assertEquals("number(3e-4)", tokensOf("3e-4"))
         assertEquals("number(3) word(e)", tokensOf("3e"))

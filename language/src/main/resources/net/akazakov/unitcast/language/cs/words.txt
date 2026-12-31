@@ -17,7 +17,7 @@ off: sleva z, slevy z, slevu z, sleva na, slevy na, slevu na, sleva ze, slevy ze
 percent-off: -
 off-after: sleva, slevy, slevou, se slevou
 off-before: sleva, slevy, slevu
-by: krát, na, x
+by: krát, na
 choose: nad
 at: v, ve, při, po, o, rychlostí, při rychlosti, průměrnou rychlostí, u
 at-after: -
@@ -55,7 +55,7 @@ now: teď, nyní, kolik je hodin, kolik je teď hodin, kolik je nyní hodin, kol
 noon: poledne, v poledne
 midnight: půlnoc, o půlnoci, půlnoci
 before-noon: ráno, dopoledne, nad ránem, hodin ráno, hodiny ráno, hodin dopoledne
-after-noon: odpoledne, večer, hodin odpoledne, hodiny odpoledne, hodin večer
+after-noon: odpoledne, večer, hodin odpoledne, hodiny odpoledne, hodin večer, dnes večer
 night: v noci
 oclock: h, hod, hod., hodin
 oclock-before: v, ve

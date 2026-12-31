@@ -11,6 +11,9 @@ private const val ASCII_END = '\u0080'
 private const val SPACES = " \u00a0\u2009\u202f"
 private val spacedNumber = Regex("""(?<![\d.,])\d{1,3}(?:[$SPACES]\d{3})+(?![\d$SPACES]*\d)""")
 
+/** Groups with an apostrophe. Between three digits it has no other meaning. */
+private val apostrophes = Regex("""(?<![\d.,])\d{1,3}(?:['’]\d{3})+(?!\d)""")
+
 /** Points can only separate groups of digits if there are two of them or decimals follow. */
 private val dottedNumber = Regex("""(?<![\d.,])\d{1,3}(?:(?:\.\d{3})+(?=,\d)|(?:\.\d{3}){2,}(?![\d.]))""")
 private val pointInNumber = Regex("""(?<![\d.])(\d+)\.(?=\d+(?![\d.]))""")
@@ -27,11 +30,8 @@ internal fun plainText(text: String, locale: LocaleData): String {
     val group = locale.groupSeparator
     // Where a point separates groups, a space is also usual.
     val hasSpaces = group != null && (Character.isSpaceChar(group) || group == '.')
-    val grouped = if (hasSpaces) {
-        listOf(spacedNumber, dottedNumber).fold(plain) { all, form -> form.replace(all) { it.value.withGroups(group) } }
-    } else {
-        plain
-    }
+    val forms = if (hasSpaces) listOf(apostrophes, spacedNumber, dottedNumber) else listOf(apostrophes)
+    val grouped = forms.fold(plain) { all, form -> form.replace(all) { it.value.withGroups(group ?: '\'') } }
     // Where the point has no other meaning in a number, it is also used for decimals.
     val point = when {
         locale.decimalSeparator == '.' -> null

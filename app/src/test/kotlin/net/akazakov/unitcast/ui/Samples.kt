@@ -47,6 +47,7 @@ private val ratesOfTheDay = ExchangeRates(
         "BAM" to "1.8337",
         "BBD" to "2",
         "BDT" to "125.53",
+        "BGN" to "1.8337",
         "BRL" to "5.6782",
         "BYN" to "3.0067",
         "CAD" to "1.4366",

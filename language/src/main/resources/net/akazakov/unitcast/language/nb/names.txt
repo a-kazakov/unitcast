@@ -1,0 +1,125 @@
+# Norwegian names that CLDR does not have, also those of Nynorsk. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*scandinavian-mile|mil,milen
+*NOK|$kr,$kr.,krone,kroner
+*USD|dollar
+*pound|pund
+*GBP|pund
+*CHF|franc
+*DEM|mark
+*SAR|riyal,riyaler
+*IRR|rial,rialer
+*piece|stk,stk.
+*EUR-cent|cent
+*hour|t
+*celsius|!c,!C
+*tonne|tonn
+>meter^2|kvm,kvm.
+>meter^3|kbm,kubikk
+>centimeter^3|cc
+>15 minute|kvarter,kvarteret
+>0.5 hour|halvtime,halvtimer,halvtimen,halvtimar
+NOK-cent|øre||ører
+>1000 NOK|tkr,tusenlapp,tusenlapper,TNOK
+>1000000 NOK|mill. kr,mill kr,mill. kroner,mill kroner,MNOK
+>1000000000 NOK|mrd. kr,mrd kr,mrd. kroner,mrd kroner,MRDNOK
+>NOK/kilogram|kr kiloen,kroner kiloen,kr kiloet
+>NOK/hour|kr timen,kroner timen
+>NOK/liter|kr literen,kroner literen
+>NOK/meter|kr meteren,kroner meteren
+>NOK/piece|kr stykket,kroner stykket,kr stykk,kr stk
+>revolution/minute|=rpm,omdreininger per minutt,omdr./min,o/min
+>beat/minute|=bpm,slag i minuttet,slag per minutt
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|=km/t,km i timen,kmt,kmh,km/time
+>mile/hour|mph,miles i timen,miles per time
+&week:u,day:d,hour:t,minute:min,second:s
+metric-horsepower|one=hestekraft;hestekrefter|hk|hk,hester,hestekraftar
+horsepower|one=britisk hestekraft;britiske hestekrefter|hp|hp
+day|one=dag;dager|d|dags,dagers,dagen,døgn,døgnet,dagar
+cup|one=kopp;kopper|one=kopp;kopper|cup,cups,koppar
+fathom|one=favn;favner|one=favn;favner|
+nautical-mile|one=nautisk mil;nautiske mil|NM|!NM,sjømil
+imperial-pint|one=britisk pint;britiske pint|br. pt|br. pt
+fortnight|one=fjortendagersperiode;fjortendagersperioder||
+light-speed|lysets hastighet||lyshastighet,lyshastigheten,lysfarten,lysfart
+standard-gravity|g-kraft|G|g-krefter
+pound-force|pundkraft|lbf|
+pound-foot|pundfot|lbf·ft|
+btu|one=British thermal unit;British thermal units|Btu|Btu
+kilowatt-hour-per-100-km|one=kilowattime per 100 kilometer;kilowattimer per 100 kilometer|kWh/100 km|kWh/100km
+watt-hour|one=wattime;wattimer|Wh|+wattime,+wattimer,+wattimar
+ampere-hour|one=amperetime;amperetimer|Ah|+amperetime,+amperetimer
+long-ton|one=britisk tonn;britiske tonn||
+short-ton|one=amerikansk tonn;amerikanske tonn|short ton|short ton
+item|one=gjenstand;gjenstander||enhet,enheter
+person|one=person;personer|pers.|pers.,pers,personar,mennesker,menneske
+user|one=bruker;brukere||
+piece|one=stykke;stykker|stk.|stk.,stk
+token|one=token;tokener||tokens
+decibel|decibel|dB|
+EUR-cent|eurocent||
+US-cent|amerikansk cent|¢|cent,amerikanske cent
+penny|one=penny;pence||
+kopeck|one=kopek;kopek||
+turn|one=vinding;vindinger||
+beat|slag||hjerteslag
+millennium|one=årtusen;årtusener||årtusenet
+angstrom|ångstrøm|Å|
+league|one=league;leagues||
+cubit|one=kubit;kubiter||
+scandinavian-mile|one=mil;mil||
+hand|one=håndsbredde;håndsbredder||
+torr|torr|Torr|
+gradian|one=nygrad;nygrader|gon|
+curie|curie|Ci|
+roentgen|røntgen|R|
+ton-of-tnt|tonn TNT|t TNT|
+ton-of-oil|tonn oljeekvivalenter|toe|tonn oljeekvivalent
+diopter|one=dioptri;dioptrier|dpt|
++kilogram|kilo,kiloet,kiloen
++gram|gr
++hectogram|hekto
++mile|engelsk mil,engelske mil,miles
++ounce|ounce,unsa
++inch|tom.,tommar
++meter|meteren
++liter|literen
++deciliter|deci
++centimeter|centi
++tablespoon|spiseskei,spiseskeier
++teaspoon|teskei,teskeier
++second|sekundet,sek.,sekund
++minute|minuttet,min.,minutt
++hour|t.,tim.,timen,timar
++week|uka,uken,veke,veker,veka
++month|måneden,mnd,mnd.,månad,månader,månaden
++year|året
++celsius|Celsius,grader,grad,grader C,grad C,plussgrader
++fahrenheit|Fahrenheit,grader,grad,grader F,grad F
++oil-barrel|oljefat
++byte|bytes
++megabyte|mega
++gigabyte|giga
++kilocalorie|kalori,kalorier
+=USD||dollars,US-dollar,amerikanske dollars
+=EUR||euros,euroen
+=GBP||engelske pund,engelsk pund,pund sterling
+=CHF||sveitserfranc,sveitsiske francs,francs
+=SEK||svenske kr
+=NOK||norske kr,kronen,krona
+=DKK||danske kr
+=CZK||tsjekkiske kroner,tsjekkisk krone
+=RUB||rubler
+=BTC||bitcoin,bitcoins
++liter-per-100-km|l på 100 km,liter på 100 km,liter per 100 km,l per 100 km
++decare|mål,dekar,dekarer
++SEK|svenske
++DKK|danske
++NOK|norske
++NOK|kr
+%average|gjennomsnitt
+%julian|juliansk år
+%twelfth|en tolvdel av 365 dager

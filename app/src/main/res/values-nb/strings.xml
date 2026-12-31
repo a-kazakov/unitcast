@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">nb</string>
+
+    <string name="query">Inntasting</string>
+    <string name="query_hint">Regn om eller regn ut</string>
+    <string name="clear">Tøm</string>
+    <string name="copy">Kopier</string>
+    <string name="copied">Kopiert</string>
+    <string name="history">Historikk</string>
+    <string name="no_history">Her vises det du har skrevet inn</string>
+    <string name="back">Tilbake</string>
+    <string name="clear_history">Tøm</string>
+    <string name="history_cleared">Historikken er tømt</string>
+    <string name="undo">Angre</string>
+    <string name="use_again">Bruk på nytt</string>
+    <string name="rates_of">Kurser fra\n%1$s</string>
+    <string name="unix_time">Unix-tid</string>
+
+    <string name="how_it_works">Skriv en omregning eller en utregning med vanlige ord.</string>
+    <string name="try_this">Prøv for eksempel:</string>
+    <string-array name="examples">
+        <item>100 €</item>
+        <item>6 fot i cm</item>
+        <item>95 °F</item>
+        <item>20% rabatt på 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 New York</item>
+    </string-array>
+
+    <string name="unfinished">Uttrykket er ikke fullført</string>
+    <string name="unknown_word">Ukjent ord</string>
+    <string name="invalid_number">Ikke et gyldig tall eller en gyldig dato</string>
+    <string name="missing_operator">Her mangler et regnetegn</string>
+    <string name="syntax">Dette passer ikke her</string>
+    <string name="incompatible_units">Disse enhetene passer ikke sammen</string>
+    <string name="too_complex">Uttrykket er for langt</string>
+    <string name="undefined">Ikke definert</string>
+    <string name="out_of_domain">Det finnes ikke noe resultat for denne verdien</string>
+    <string name="too_large">Tallet er for stort</string>
+    <string name="missing_rate">Det finnes ingen valutakurs for denne valutaen</string>
+
+    <string name="settings">Innstillinger</string>
+    <string name="languages">Språk</string>
+    <string name="languages_explained">Det du skriver, blir forstått på disse språkene. Rekkefølgen betyr bare noe hvis verken det du skriver, eller historikken din viser hva et ord betyr.</string>
+    <string name="add_language">Legg til språk</string>
+    <string name="search_language">Søk</string>
+    <string name="no_such_language">Ingen språk med dette navnet</string>
+    <string name="remove_language">Fjern %1$s</string>
+    <string name="move_up">Flytt opp</string>
+    <string name="move_down">Flytt ned</string>
+    <string name="exchange_rates">Valutakurser</string>
+    <string name="update_rates">Oppdater valutakursene</string>
+    <string name="rates_updated">Valutakursene er oppdatert</string>
+    <string name="rates_unchanged">Valutakursene har ikke endret seg</string>
+    <string name="rates_not_updated">Valutakursene kunne ikke oppdateres</string>
+    <string name="version">Versjon</string>
+
+    <string name="about">Om appen</string>
+    <string name="source_code">Kildekode</string>
+    <string name="privacy_policy">Personvernregler</string>
+    <string name="licences">Lisenser</string>
+    <string name="data_and_libraries">Data og biblioteker</string>
+    <string name="places">Steder</string>
+    <string name="names_of_units">Navn på enheter og datoer</string>
+    <string name="libraries">Biblioteker</string>
+</resources>

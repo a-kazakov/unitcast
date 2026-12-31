@@ -67,7 +67,7 @@ private fun isIgnored(char: Char): Boolean = char == ARABIC_STRETCH ||
     (char.category == CharCategory.NON_SPACING_MARK && UnicodeScript.of(char.code) in scriptsWithOptionalMarks)
 
 /** Letters that are often written for each other, the dotless i among them, and apostrophes. */
-private const val LETTER_VARIANTS = "ıأإآٱىةیک’‘ʼʻ"
-private const val LETTERS = "iاااايهيك''''"
+private const val LETTER_VARIANTS = "ıأإآٱىةیک’‘ʼʻ`"
+private const val LETTERS = "iاااايهيك'''''"
 
 private val whitespace = Regex("""\s+""")

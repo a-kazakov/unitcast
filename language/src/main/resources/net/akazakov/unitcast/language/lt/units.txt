@@ -1,0 +1,336 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|jota|
+^zetta|zeta|
+^exa|eksa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hekto|
+^deca|deka|
+^deci|deci|
+^centi|centi|
+^milli|mili|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|ato|
+^zepto|zepto|
+^yocto|jokto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|exbi|
+meter|one=metras;few=metrai;many=metro;alone=metrai;metrų||+metrą,+metrui,+metru,+metre,+metrus,+metrams,+metrais,+metruose
+mile|one=mylia;few=mylios;many=mylios;alone=mylios;mylių||
+yard|one=jardas;few=jardai;many=jardo;alone=jardai;jardų||
+foot|one=pėda;few=pėdos;many=pėdos;alone=pėdos;pėdų||
+inch|one=colis;few=coliai;many=colio;alone=coliai;colių||
+furlong|one=furlongas;few=furlongai;many=furlongo;alone=furlongai;furlongų|fur|fur
+fathom|one=fadomas;few=fadomai;many=fadomo;alone=fadomai;fth|fth|
+nautical-mile|one=jūrmylė;few=jūrmylės;many=jūrmylės;alone=jūrmylės;jūrmylių|M|M
+light-year|one=šviesmetis;few=šviesmečiai;many=šviesmečio;alone=šviesmečiai;šviesmečių|šviesm.|šviesm.
+astronomical-unit|one=astronominis vienetas;few=astronominiai vienetai;many=astronominio vieneto;alone=astronominiai vienetai;astronominių vienetų|AV|AV
+parsec|one=parsekas;few=parsekai;many=parseko;alone=parsekas;parsekų||
+chain|chain|chain|
+rod|rod|rod|
+gram|one=gramas;few=gramai;many=gramo;alone=gramai;gramų||+gramą,+gramui,+gramu,+grame,+gramus,+gramams,+gramais,+gramuose
+ounce|one=uncija;few=uncijos;many=uncijos;alone=uncijos;uncijų||
+pound|one=svaras;few=svarai;many=svaro;alone=svarai;svarų||
+stone|one=stonas;few=stonai;many=stono;alone=stonai;stonų|st|st
+tonne|one=metrinė tona;few=metrinės tonos;many=metrinės tonos;alone=metrinės tonos;metrinių tonų|mt|metrinę toną,metrinei tonai,metrine tona,metrinėje tonoje,metrines tonas,metrinėms tonoms,metrinėmis tonomis,metrinėse tonose,mt
+short-ton|one=tona;few=tonos;many=tonos;alone=tonos;tonų|t|t
+troy-ounce|one=Trojos uncija;few=Trojos uncijos;many=Trojos uncijos;alone=Trojos uncijos;Trojos uncijų|ozt|ozt
+carat|one=karatas;few=karatai;many=karato;alone=karatai;karatų||karatą,karatui,karatu,karate,karatus,karatams,karatais,karatuose
+grain|one=grūdas;few=grūdai;many=grūdo;alone=grūdas;grūdų|one=grūdas;few=grūdai;many=grūdo;grūdų|
+slug|slug|slug|
+solar-mass|alone=saulės masė;M☉||
+liter|one=litras;few=litrai;many=litro;alone=litrai;litrų|l|+litrą,+litrui,+litru,+litre,+litrus,+litrams,+litrais,+litruose,l
+cup|one=stiklinė;few=stiklinės;many=stiklinės;alone=stiklinės;stiklinių|stikl.|stikl.
+gallon|one=galonas;few=galonai;many=galono;alone=galonai;galonų||
+imperial-gallon|one=imperinis galonas;few=imperiniai galonai;many=imperinio galono;alone=imperinis galonas;imperinių galonų|one=imp. galonas;few=imp. galonai;many=imp. galono;imp. galonų|imp. galonas,imp. galonai,imp. galono,imp. galonų
+fluid-ounce|one=skysčio uncija;few=skysčio uncijos;many=skysčio uncijos;alone=skysčio uncijos;skysčio uncijų|skysčio oz|skysčio oz
+pint|one=pinta;few=pintos;many=pintos;alone=pintos;pintų||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|one=kvorta;few=kvortos;many=kvortos;alone=kvortos;kvortų|one=kvorta;few=kvortos;many=kvortos;kvortų|
+tablespoon|one=valgomasis šaukštas;few=valgomieji šaukštai;many=valgomojo šaukšto;alone=valgomieji šaukštai;valgomųjų šaukštų|v. š.|v. š.
+teaspoon|one=arbatinis šaukštelis;few=arbatiniai šaukšteliai;many=arbatinio šaukštelio;alone=arbatiniai šaukšteliai;arbatinių šaukštelių|a. š.|a. š.
+bushel|one=bušelis;few=bušeliai;many=bušelio;alone=bušeliai;bušelių||
+oil-barrel|one=barelis;few=bareliai;many=barelio;alone=bareliai;barelių||
+acre-foot|one=pėda akre;few=pėdos akre;many=pėdos akre;alone=pėdos akre;pėdų akre|ft akre|ft akre
+acre|one=akras;few=akrai;many=akro;alone=akrai;akrų|akr.|akr.
+hectare|one=hektaras;few=hektarai;many=hektaro;alone=hektarai;hektarų||hektarą,hektarui,hektaru,hektare,hektarus,hektarams,hektarais,hektaruose
+dunam|one=dunamas;few=dunamai;many=dunamo;alone=dunamai;dunamų|one=dunamas;few=dunamai;many=dunamo;dunamų|
+second|one=sekundė;few=sekundės;many=sekundės;alone=sekundės;sekundžių|sek.|+sekundę,+sekundei,+sekunde,+sekundėje,+sekundes,+sekundėms,+sekundėmis,+sekundėse,sek.
+minute|one=minutė;few=minutės;many=minutės;alone=minutės;minučių|min.|minutę,minutei,minute,minutėje,minutes,minutėms,minutėse,min.
+hour|one=valanda;few=valandos;many=valandos;alone=valandos;valandų|val.|valandą,valandai,valandoje,valandas,valandoms,valandomis,valandose,val.
+day|one=diena;few=dienos;many=dienos;alone=dienos;dienų|d.|dieną,dienai,dienoje,dienas,dienoms,dienomis,dienose,d.
+week|one=savaitė;few=savaitės;many=savaitės;alone=savaitės;savaičių|sav.|savaitę,savaitei,savaite,savaitėje,savaites,savaitėms,savaitėmis,savaitėse,sav.
+fortnight|alone=fortnight;fw|fw|
+month|one=mėnuo;few=mėnesiai;many=mėnesio;alone=mėnesiai;mėnesių|mėn.|mėnesį,mėnesiui,mėnesiu,mėnesyje,mėnesius,mėnesiams,mėnesiais,mėnesiuose,mėn.
+year|one=metai;few=metai;alone=metai;metų|m.|metus,metams,metais,metuose,m.
+decade|one=dekada;few=dekados;many=dekados;alone=dekados;dekadų|dek.|dekadą,dekadai,dekadoje,dekadas,dekadoms,dekadomis,dekadose,dek.
+century|one=amžius;few=amžiai;many=amžiaus;alone=amžiai;amžių|a.|+amžiui,+amžiumi,+amžiuje,+amžiams,+amžiais,+amžiuose,a.
+celsius|one=Celsijaus laipsnis;few=Celsijaus laipsniai;many=Celsijaus laipsnio;alone=Celsijaus laipsniai;Celsijaus laipsnių||Celsijaus laipsnį,Celsijaus laipsniui,Celsijaus laipsniu,Celsijaus laipsnyje,Celsijaus laipsnius,Celsijaus laipsniams,Celsijaus laipsniais,Celsijaus laipsniuose
+fahrenheit|one=Farenheito laipsnis;few=Farenheito laipsniai;many=Farenheito laipsnio;alone=Farenheito laipsniai;Farenheito laipsnių||
+kelvin|one=kelvinas;few=kelvinai;many=kelvino;alone=kelvinai;kelvinų||+kelviną,+kelvinui,+kelvinu,+kelvine,+kelvinus,+kelvinams,+kelvinais,+kelvinuose
+rankine|°R||
+knot|one=mazgas;few=mazgai;many=mazgo;alone=mazgas;mazgų|KN|KN
+light-speed|alone=šviesos greitis;šm|šm|
+standard-gravity|one=laisvojo kritimo pagreitis;few=laisvojo kritimo pagreičiai;many=laisvojo kritimo pagreičio;alone=laisvojo kritimo pagreičiai;laisvojo kritimo pagreičių|G|laisvojo kritimo pagreitį,laisvojo kritimo pagreičiui,laisvojo kritimo pagreičiu,laisvojo kritimo pagreityje,laisvojo kritimo pagreičius,laisvojo kritimo pagreičiams,laisvojo kritimo pagreičiais,laisvojo kritimo pagreičiuose,G
+newton|one=niutonas;few=niutonai;many=niutono;alone=niutonai;niutonų||+niutoną,+niutonui,+niutonu,+niutone,+niutonus,+niutonams,+niutonais,+niutonuose
+pound-force|one=jėgos svaras;few=jėgos svarai;many=jėgos svaro;alone=jėgos svarai;jėgos svarų||
+kilogram-force|one=kilogramo jėga;few=kilogramo jėgos;many=kilogramo jėgos;alone=kilogramo jėga;kilogramo jėgų||
+poundal|pdl||
+dyne|dyn||
+newton-meter|one=niutonmetras;few=niutonmetrai;many=niutonmetro;alone=niutonmetrai;niutonmetrų|N-m|niutonmetrą,niutonmetrui,niutonmetru,niutonmetre,niutonmetrus,niutonmetrams,niutonmetrais,niutonmetruose,N-m
+pound-foot|alone=svarų pėdos;lbf⋅ft|lbf⋅ft|
+joule|one=džaulis;few=džauliai;many=džaulio;alone=džauliai;džaulių||+džaulį,+džauliui,+džauliu,+džaulyje,+džaulius,+džauliams,+džauliais,+džauliuose
+calorie|one=kalorija;few=kalorijos;many=kalorijos;alone=kalorijos;kalorijų||kaloriją,kalorijai,kalorijoje,kalorijas,kalorijoms,kalorijomis,kalorijose
+kilocalorie|one=kilokalorija;few=kilokalorijos;many=kilokalorijos;alone=kilokalorijos;kilokalorijų||kilokaloriją,kilokalorijai,kilokalorijoje,kilokalorijas,kilokalorijoms,kilokalorijomis,kilokalorijose
+electronvolt|one=elektronvoltas;few=elektronvoltai;many=elektronvolto;alone=elektronvoltai;elektronvoltų||
+btu|alone=britiškieji šilumos vienetai;Btu|Btu|
+therm|one=JAV terma;few=JAV termos;many=JAV termos;alone=JAV termos;JAV termų|one=JAV terma;few=JAV termos;many=JAV termos;JAV termų|
+watt|one=vatas;few=vatai;many=vato;alone=vatai;vatų||+vatą,+vatui,+vatu,+vate,+vatus,+vatams,+vatais,+vatuose
+horsepower|one=arklio galia;few=arklio galios;many=arklio galios;alone=arklio galios;arklio galių|AG|AG
+pascal|one=paskalis;few=paskaliai;many=paskalio;alone=paskaliai;paskalių||+paskalį,+paskaliui,+paskaliu,+paskalyje,+paskalius,+paskaliams,+paskaliais,+paskaliuose
+bar|one=baras;few=barai;many=baro;alone=baras;barų|ba|+barą,+barui,+baru,+bare,+barus,+barams,+barais,+baruose,ba
+atmosphere|one=atmosfera;few=atmosferos;many=atmosferos;alone=atmosferos;atmosferų||atmosferą,atmosferai,atmosferoje,atmosferas,atmosferoms,atmosferomis,atmosferose
+millimeter-mercury|one=gysidabrio stulpelio milimetras;few=gysidabrio stulpelio milimetrai;many=gysidabrio stulpelio milimetro;alone=gysidabrio stulpelio milimetrai;gysidabrio stulpelio milimetrų|mm Hg|gysidabrio stulpelio milimetrą,gysidabrio stulpelio milimetrui,gysidabrio stulpelio milimetru,gysidabrio stulpelio milimetre,gysidabrio stulpelio milimetrus,gysidabrio stulpelio milimetrams,gysidabrio stulpelio milimetrais,gysidabrio stulpelio milimetruose,mm Hg
+inch-mercury|one=gyvsidabrio stulpelio colis;few=gyvsidabrio stulpelio coliai;many=gyvsidabrio stulpelio colio;alone=gyvsidabrio stulpelio coliai;gyvsidabrio stulpelio colių||
+byte|one=baitas;few=baitai;many=baito;alone=baitai;baitų||baitą,baitui,baitu,baite,baitus,baitams,baitais,baituose
+bit|one=bitas;few=bitai;many=bito;alone=bitai;bitų|b|bitą,bitui,bitu,bite,bitus,bitams,bitais,bituose,b
+hertz|one=hercas;few=hercai;many=herco;alone=hercai;hercų||+hercą,+hercui,+hercu,+herce,+hercus,+hercams,+hercais,+hercuose
+revolution|one=pilnas apsisukimas;few=pilni apsisukimai;many=pilno apsisukimo;alone=pilnas apsisukimas;pilnų apsisukimų|apsisuk.|pilną apsisukimą,pilnam apsisukimui,pilnu apsisukimu,pilname apsisukime,pilnus apsisukimus,pilniems apsisukimams,pilnais apsisukimais,pilnuose apsisukimuose,apsisuk.
+radian|one=radianas;few=radianai;many=radiano;alone=radianai;radianų||+radianą,+radianui,+radianu,+radiane,+radianus,+radianams,+radianais,+radianuose
+degree|one=laipsnis;few=laipsniai;many=laipsnio;alone=laipsniai;laipsnių||laipsnį,laipsniui,laipsniu,laipsnyje,laipsnius,laipsniams,laipsniais,laipsniuose
+arcminute|one=kampo minutė;few=kampo minutės;many=kampo minutės;alone=kampo minutės;kampo minučių|′|kampo minutę,kampo minutei,kampo minute,kampo minutėje,kampo minutes,kampo minutėms,kampo minutėmis,kampo minutėse,′
+arcsecond|one=kampo sekundė;few=kampo sekundės;many=kampo sekundės;alone=kampo sekundės;kampo sekundžių|″|+kampo sekundę,+kampo sekundei,+kampo sekunde,+kampo sekundėje,+kampo sekundes,+kampo sekundėms,+kampo sekundėmis,+kampo sekundėse,″
+ampere|one=amperas;few=amperai;many=ampero;alone=amperai;amperų||+amperą,+amperui,+amperu,+ampere,+amperus,+amperams,+amperais,+amperuose
+volt|one=voltas;few=voltai;many=volto;alone=voltai;voltų||+voltą,+voltui,+voltu,+volte,+voltus,+voltams,+voltais,+voltuose
+ohm|one=omas;few=omai;many=omo;alone=omai;omų||+omą,+omui,+omu,+ome,+omus,+omams,+omais,+omuose
+farad|one=faradas;few=faradai;many=farado;alone=faradai;faradų||
+coulomb|one=kulonas;few=kulonai;many=kulono;alone=kulonai;kulonų||
+sievert|one=sivertas;few=sivertai;many=siverto;alone=sivertai;sivertų||
+gray|one=grėjus;few=grėjai;many=grėjaus;alone=grėjai;grėjų||
+becquerel|one=< NBTSP>bekerelis;few=bekereliai;many=bekerelio;alone=bekereliai;bekerelių||
+lumen|one=liumenas;few=lm;many=lm;alone=liumenas;liumenų||+liumeną,+liumenui,+liumeno,+liumenu,+liumene,+liumenus,+liumenams,+liumenais,+liumenuose
+candela|one=kandela;few=kandelos;many=cd;alone=kandela;kandelų||+kandelą,+kandelai,+kandeloje,+kandelas,+kandeloms,+kandelomis,+kandelose
+lux|one=liuksas;few=liuksai;many=liukso;alone=liuksai;liuksų||+liuksą,+liuksui,+liuksu,+liukse,+liuksus,+liuksams,+liuksais,+liuksuose
+liter-per-100-km|one=litras 100 kilometrų;few=litrai 100 kilometrų;many=litro 100 kilometrų;alone=litrai 100 kilometrų;litrų 100 kilometrų|l/100 km|litrą 100 kilometrų,litrui 100 kilometrų,litru 100 kilometrų,litre 100 kilometrų,litrus 100 kilometrų,litrams 100 kilometrų,litrais 100 kilometrų,litruose 100 kilometrų,l/100 km
+kilowatt-hour-per-100-km|one=kilovatvalandė šimtui kilometrų;few=kilovatvalandės šimtui kilometrų;many=kilovatvalandės šimtui kilometrų;alone=kilovatvalandės šimtui kilometrų;kilovatvalandžių šimtui kilometrų|kWh/100km|kilovatvalandę šimtui kilometrų,kilovatvalandei šimtui kilometrų,kilovatvalande šimtui kilometrų,kilovatvalandėje šimtui kilometrų,kilovatvalandes šimtui kilometrų,kilovatvalandėms šimtui kilometrų,kilovatvalandėmis šimtui kilometrų,kilovatvalandėse šimtui kilometrų,kWh/100km
+item|one=elementas;few=elementai;many=elemento;alone=elementas;elementų|elem.|elementą,elementui,elementu,elemente,elementus,elementams,elementais,elementuose,elem.
+petabyte|one=pentabaitas;few=PB;many=PB;alone=pentabaitai;pentabaitų|PB|pentabaitą,pentabaitui,pentabaito,pentabaitu,pentabaite,pentabaitus,pentabaitams,pentabaitais,pentabaituose,Petabaitas
+kilowatt-hour|one=kilovatvalandė;few=kilovatvalandės;many=kilovatvalandės;alone=kilovatvalandės;kilovatvalandžių|kWh|kilovatvalandę,kilovatvalandei,kilovatvalande,kilovatvalandėje,kilovatvalandes,kilovatvalandėms,kilovatvalandėmis,kilovatvalandėse,kWh
+millibar|one=milibaras;few=milibarai;many=milibaro;alone=milibarai;milibarų|mbar|milibarą,milibarui,milibarais,milibaruose,milibarus,milibarams,mbar
+>kilometer^2|kvadratinis kilometras,kvadratiniai kilometrai,kvadratinio kilometro,kvadratinių kilometrų,kvadratinį kilometrą,kvadratiniam kilometrui,kvadratiniu kilometru,kvadratinius kilometrus,kvadratiniams kilometrams,kvadratiniais kilometrais,kvadratiniuose kilometruose,kv. km
+>meter^2|kvadratinis metras,kvadratiniai metrai,kvadratinio metro,kvadratinių metrų,kvadratinį metrą,kvadratiniam metrui,kvadratiniu metru,kvadratiniame metre,kvadratinius metrus,kvadratiniams metrams,kvadratiniais metrais,kvadratiniuose metruose,kv. m
+>centimeter^2|kvadratinis centimetras,kvadratiniai centimetrai,kvadratinio centimetro,kvadratinių centimetrų,kvadratinį centimetrą,kvadratiniam centimetrui,kvadratiniame centimetre,kvadratinius centimetrus,kvadratiniams centimetrams,kvadratiniais centimetrais,kvadratiniuose centimetruose,cm²
+>mile^2|kvadratinė mylia,kvadratinės mylios,kvadratinių mylių,kv. my,kv. mylios
+>yard^2|kvadratinis jardas,kvadratiniai jardai,kvadratinio jardo,yd²
+>foot^2|kvadratinė pėda,kvadratinės pėdos,kvadratinių pėdų,kv. pėda,kv. pėdos,kv. pėdų
+>inch^2|kvadratinis colis,kvadratiniai coliai,kvadratinio colio,kvadratinių colių,in²
+>kilometer^3|kubinis kilometras,kubiniai kilimetrai,kubinio kilometro,kubinių kilometrų,kubiniai kilometrai,kubinį kilometrą,kubiniam kilometrui,kubiniu kilometru,kubiniame kilometre,kubinius kilometrus,kubiniams kilometrams,kubiniais kilometrais,kubiniuose kilometruose,km³
+>meter^3|kubinis metras,kubiniai metrai,kubinio metro,kubinių metrų,kubinį metrą,kubiniam metrui,kubiniu metru,kubiniame metre,kubinius metrus,kubiniams metrams,kubiniais metrais,kubiniuose metruose,m³
+>centimeter^3|kubinis centimetras,kubiniai centimetrai,kubinio centimetro,kubinių centimetrų,kubinį centimetrą,kubiniam centimetrui,kubiniu centimetru,kubiniame centimetre,kubinius centimetrus,kubiniams centimetrams,kubiniais centimetrais,kubiniuose centimetruose,cm³
+>mile^3|kubinė mylia,kubinės mylios,kubinių mylių,mi³
+>yard^3|kubinis jardas,kubiniai jardai,kubinio jardo,kubinių jardų,yd³
+>foot^3|kubinė pėda,kubinės pėdos,kubinių pėdų,ft³
+>inch^3|kubinis colis,kubiniai coliai,kubinio colio,kubinių colių,in³
+>kilometer/hour|kilometras per valandą,kilometrai per valandą,kilometro per valandą,kilometrų per valandą,kilometrą per valandą,kilometrui per valandą,kilometru per valandą,kilometre per valandą,kilometrus per valandą,kilometrams per valandą,kilometrais per valandą,kilometruose per valandą,km/val.
+>meter/second|metras per sekundę,metrai per sekundę,metro per sekundę,metrų per sekundę,metrą per sekundę,metrui per sekundę,metru per sekundę,metre per sekundę,metrus per sekundę,metrams per sekundę,metrais per sekundę,metruose per sekundę,m/sek.
+>mile/hour|mylia per valandą,mylios per valandą,mylių per valandą,=mi/h
+>meter/second^2|metras per kvadratinę sekundę,=m/s²,metrų per kvadratinę sekundę,metrai per kvadratinę sekundę,metrą per kvadratinę sekundę,metrui per kvadratinę sekundę,metro per kvadratinę sekundę,metru per kvadratinę sekundę,metre per kvadratinę sekundę,metrus per kvadratinę sekundę,metrams per kvadratinę sekundę,metrais per kvadratinę sekundę,metruose per kvadratinę sekundę
+>mile/gallon|mylia už galoną,mylios už galoną,mylių už galoną,=my/gal
+>mile/imperial-gallon|mylia už imperinį galoną,mylios už imperinį galoną,mylių už imperinį galoną,=my/imp. g
+>liter/kilometer|litras kilometrui,litrai kilometrui,litro kilometrui,litrų kilometrui,litrą kilometrui,litrui kilometrui,litru kilometrui,litre kilometrui,litrus kilometrui,litrams kilometrui,litrais kilometrui,litruose kilometrui,l/km
+>pound-force/inch^2|svaras kv. colyje,svarai kv. colyje,svaro kv. colyje,svarų kv. colyje,=lb in²
+=USD||JAV doleris,JAV doleriai,JAV dolerio,JAV dolerių,doleris,doleriai,dolerio,dolerių
+=EUR||Euras,euras,eurai,euro,eurų
+=JPY||Japonijos jena,Japonijos jenos,Japonijos jenų,jena,jenos,jenų
+=GBP||Didžiosios Britanijos svaras,Didžiosios Britanijos svarai,Didžiosios Britanijos svaro,Didžiosios Britanijos svarų,svaras,svarai,svaro,svarų
+=CNY||Kinijos ženminbi juanis,Kinijos ženminbi juaniai,Kinijos ženminbi juanio,Kinijos ženminbi juanių,juanis,juaniai,juanio,juanių
+=CHF||Šveicarijos frankas,Šveicarijos frankai,Šveicarijos franko,Šveicarijos frankų,frankas,frankai,franko,frankų
+=AUD||Australijos doleris,Australijos doleriai,Australijos dolerio,Australijos dolerių,doleris,doleriai,dolerio,dolerių
+=CAD||Kanados doleris,Kanados doleriai,Kanados dolerio,Kanados dolerių,doleris,doleriai,dolerio,dolerių
+=HKD||Honkongo doleris,Honkongo doleriai,Honkongo dolerio,Honkongo dolerių,doleris,doleriai,dolerio,dolerių
+=SGD||Singapūro doleris,Singapūro doleriai,Singapūro dolerio,Singapūro dolerių,doleris,doleriai,dolerio,dolerių
+=INR||Indijos rupija,Indijos rupijos,Indijos rupijų,rupija,rupijos,rupijų
+=KRW||Pietų Korėjos vonas,Pietų Korėjos vonai,Pietų Korėjos vono,Pietų Korėjos vonų,vonas,vonai,vono,vonų
+=SEK||Švedijos krona,Švedijos kronos,Švedijos kronų,krona,kronos,kronų
+=NZD||Naujosios Zelandijos doleris,Naujosios Zelandijos doleriai,Naujosios Zelandijos dolerio,Naujosios Zelandijos dolerių,doleris,doleriai,dolerio,dolerių
+=MXN||Meksikos pesas,Meksikos pesai,Meksikos peso,Meksikos pesų,pesas,pesai,peso,pesų
+=NOK||Norvegijos krona,Norvegijos kronos,Norvegijos kronų,krona,kronos,kronų
+=TWD||Taivano naujasis doleris,Taivano naujieji doleriai,Taivano naujojo dolerio,Taivano naujųjų dolerių,doleris,doleriai,dolerio,dolerių
+=BRL||Brazilijos realas,Brazilijos realai,Brazilijos realo,Brazilijos realų,realas,realai,realo,realų
+=ZAR||Pietų Afrikos Respublikos randas,Pietų Afrikos Respublikos randai,Pietų Afrikos Respublikos rando,Pietų Afrikos Respublikos randų,randas,randai,rando,randų
+=PLN||Lenkijos zlotas,Lenkijos zlotai,Lenkijos zloto,Lenkijos zlotų,zlotas,zlotai,zloto,zlotų
+=DKK||Danijos krona,Danijos kronos,Danijos kronų,krona,kronos,kronų
+=IDR||Indonezijos rupija,Indonezijos rupijos,Indonezijos rupijų,rupija,rupijos,rupijų
+=TRY||Turkijos lira,Turkijos liros,Turkijos lirų,lira,liros,lirų
+=THB||Tailando batas,Tailando batai,Tailando bato,Tailando batų,batas,batai,bato,batų
+=ILS||Izraelio naujasis šekelis,Izraelio naujieji šekeliai,Izraelio naujojo šekelio,Izraelio naujųjų šekelių,šekelis,šekeliai,šekelio,šekelių
+=HUF||Vengrijos forintas,Vengrijos forintai,Vengrijos forinto,Vengrijos forintų,forintas,forintai,forinto,forintų
+=CZK||Čekijos krona,Čekijos kronos,Čekijos kronų,krona,kronos,kronų
+=CLP||Čilės pesas,Čilės pesai,Čilės peso,Čilės pesų,pesas,pesai,peso,pesų
+=PHP||Filipinų pesas,Filipinų pesai,Filipinų peso,Filipinų pesų,pesas,pesai,peso,pesų
+=COP||Kolumbijos pesas,Kolumbijos pesai,Kolumbijos peso,Kolumbijos pesų,pesas,pesai,peso,pesų
+=MYR||Malaizijos ringitas,Malaizijos ringitai,Malaizijos ringito,Malaizijos ringitų,ringitas,ringitai,ringito,ringitų
+=AED||Jungtinių Arabų Emyratų dirhamas,JAE dirhamas,JAE dirhamai,JAE dirhamo,JAE dirhamų,dirhamas
+=SAR||Saudo Arabijos rijalas,Saudo Arabijos rijalai,Saudo Arabijos rijalo,Saudo Arabijos rijalų,rijalas,rijalai,rijalo,rijalų
+=RON||Rumunijos lėja,Rumunijos lėjos,Rumunijos lėjų,lėja,lėjos,lėjų
+=PEN||Peru solis,Peru soliai,Peru solio,Peru solių,solis,soliai,solio,solių
+=BGN||Bulgarijos levas,Bulgarijos levai,Bulgarijos levo,Bulgarijos levų,levas,levai,levo,levų
+=RUB||Rusijos rublis,Rusijos rubliai,Rusijos rublio,Rusijos rublių,rublis,rubliai,rublio,rublių
+=ARS||Argentinos pesas,Argentinos pesai,Argentinos peso,Argentinos pesų,pesas,pesai,peso,pesų
+=BHD||Bahreino dinaras,Bahreino dinarai,Bahreino dinaro,Bahreino dinarų,dinaras,dinarai,dinaro,dinarų
+=PKR||Pakistano rupija,Pakistano rupijos,Pakistano rupijų,rupija,rupijos,rupijų
+=NGN||Nigerijos naira,Nigerijos nairos,Nigerijos nairų,naira,nairos,nairų
+=BDT||Bangladešo taka,Bangladešo takos,Bangladešo takų,taka,takos,takų
+=XOF||CFA BCEAO frankas,CFA BCEAO frankai,CFA BCEAO franko,CFA BCEAO frankų,frankas,frankai,franko,frankų
+=ETB||Etiopijos biras,Etiopijos birai,Etiopijos biro,Etiopijos birų,biras,birai,biro,birų
+=CDF||Kongo frankas,Kongo frankai,Kongo franko,Kongo frankų,frankas,frankai,franko,frankų
+=EGP||Egipto svaras,Egipto svarai,Egipto svaro,Egipto svarų,svaras,svarai,svaro,svarų
+=VND||Vietnamo dongas,Vietnamo dongai,Vietnamo dongo,Vietnamo dongų,dongas,dongai,dongo,dongų
+=IRR||Irano rialas,Irano rialai,Irano rialo,Irano rialų,rialas,rialai,rialo,rialų
+=TZS||Tanzanijos šilingas,Tanzanijos šilingai,Tanzanijos šilingo,Tanzanijos šilingų,šilingas,šilingai,šilingo,šilingų
+=XAF||CFA BEAC frankas,CFA BEAC frankai,CFA BEAC franko,CFA BEAC frankų,frankas,frankai,franko,frankų
+=KES||Kenijos šilingas,Kenijos šilingai,Kenijos šilingo,Kenijos šilingų,šilingas,šilingai,šilingo,šilingų
+=MMK||Mianmaro kijatas,Mianmaro kijatai,Mianmaro kijato,Mianmaro kijatų,kijatas,kijatai,kijato,kijatų
+=SDG||Sudano svaras,Sudano svarai,Sudano svaro,Sudano svarų,svaras,svarai,svaro,svarų
+=UGX||Ugandos šilingas,Ugandos šilingai,Ugandos šilingo,Ugandos šilingų,šilingas,šilingai,šilingo,šilingų
+=DZD||Alžyro dinaras,Alžyro dinarai,Alžyro dinaro,Alžyro dinarų,dinaras,dinarai,dinaro,dinarų
+=IQD||Irako dinaras,Irako dinarai,Irako dinaro,Irako dinarų,dinaras,dinarai,dinaro,dinarų
+=AFN||Afganistano afganis,Afganistano afganiai,Afganistano afganio,Afganistano afganių,afganis,afganiai,afganio,afganių
+=MAD||Maroko dirhamas,Maroko dirhamai,Maroko dirhamo,Maroko dirhamų,dirhamas,dirhamai,dirhamo,dirhamų
+=AOA||Angolos kvanza,Angolos kvanzos,Angolos kvanzų,kvanza,kvanzos,kvanzų
+=UZS||Uzbekistano sumas,Uzbekistano sumai,Uzbekistano sumo,Uzbekistano sumų,sumas,sumai,sumo,sumų
+=UAH||Ukrainos grivina,Ukrainos grivinos,Ukrainos grivinų,grivina,grivinos,grivinų
+=GHS||Ganos sedis,Ganos sedžiai,Ganos sedžio,Ganos sedžių,sedis,sedžiai,sedžio,sedžių
+=MZN||Mozambiko metikalis,Mozambiko metikaliai,Mozambiko metikalio,Mozambiko metikalių,metikalis,metikaliai,metikalio,metikalių
+=YER||Jemeno rialas,Jemeno rialai,Jemeno rialo,Jemeno rialų,rialas,rialai,rialo,rialų
+=VES||Venesuelos bolivaras,Venesuelos bolivarai,Venesuelos bolivaro,Venesuelos bolivarų,bolivaras,bolivarai,bolivaro,bolivarų
+=NPR||Nepalo rupija,Nepalo rupijos,Nepalo rupijų,rupija,rupijos,rupijų
+=MGA||Madagaskaro ariaris,Madagaskaro ariariai,Madagaskaro ariario,Madagaskaro ariarių,ariaris,ariariai,ariario,ariarių
+=KPW||Šiaurės Korėjos vonas,Šiaurės Korėjos vonai,Šiaurės Korėjos vono,Šiaurės Korėjos vonų,vonas,vonai,vono,vonų
+=SYP||Sirijos svaras,Sirijos svarai,Sirijos svaro,Sirijos svarų,svaras,svarai,svaro,svarų
+=LKR||Šri Lankos rupija,Šri Lankos rupijos,Šri Lankos rupijų,rupija,rupijos,rupijų
+=MWK||Malavio kvača,Malavio kvačos,Malavio kvačų,kvača,kvačos,kvačų
+=ZMW||Zambijos kvača,Zambijos kvačos,Zambijos kvačų,kvača,kvačos,kvačų
+=KZT||Kazachstano tengė,Kazachstano tengės,Kazachstano tengių,tengė,tengės,tengių
+=GTQ||Gvatemalos ketcalis,Gvatemalos ketcaliai,Gvatemalos ketcalio,Gvatemalos ketcalių,ketcalis,ketcaliai,ketcalio,ketcalių
+=ZWG||Zimbabvės auksas
+=KHR||Kambodžos rielis,Kambodžos rieliai,Kambodžos rielio,Kambodžos rielių,rielis,rieliai,rielio,rielių
+=JOD||Jordanijos dinaras,Jordanijos dinarai,Jordanijos dinaro,Jordanijos dinarų,dinaras,dinarai,dinaro,dinarų
+=GNF||Gvinėjos frankas,Gvinėjos frankai,Gvinėjos franko,Gvinėjos frankų,frankas,frankai,franko,frankų
+=RWF||Ruandos frankas,Ruandos frankai,Ruandos franko,Ruandos frankų,frankas,frankai,franko,frankų
+=BIF||Burundžio frankas,Burundžio frankai,Burundžio franko,Burundžio frankų,frankas,frankai,franko,frankų
+=SOS||Somalio šilingas,Somalio šilingai,Somalio šilingo,Somalio šilingų,šilingas,šilingai,šilingo,šilingų
+=SSP||Pietų Sudano svaras,Pietų Sudano svarai,Pietų Sudano svaro,Pietų Sudano svarų,svaras,svarai,svaro,svarų
+=BOB||Bolivijos bolivijanas,Bolivijos bolivijanai,Bolivijos bolivijano,Bolivijos bolivijanų,bolivijanas,bolivijanai,bolivijano,bolivijanų
+=TND||Tuniso dinaras,Tuniso dinarai,Tuniso dinaro,Tuniso dinarų,dinaras,dinarai,dinaro,dinarų
+=HTG||Haičio gurdas,Haičio gurdai,Haičio gurdo,Haičio gurdų,gurdas,gurdai,gurdo,gurdų
+=CUP||Kubos pesas,Kubos pesai,Kubos peso,Kubos pesų,pesas,pesai,peso,pesų
+=DOP||Dominikos pesas,Dominikos pesai,Dominikos peso,Dominikos pesų,pesas,pesai,peso,pesų
+=AZN||Azerbaidžano manatas,Azerbaidžano manatai,Azerbaidžano manato,Azerbaidžano manatų,manatas,manatai,manato,manatų
+=TJS||Tadžikistano somonis,Tadžikistano somoniai,Tadžikistano somonio,Tadžikistano somonių,somonis,somoniai,somonio,somonių
+=PGK||Papua Naujosios Gvinėjos kina,Papua Naujosios Gvinėjos kinos,Papua Naujosios Gvinėjos kinų,kina,kinos,kinų
+=HNL||Hondūro lempira,Hondūro lempiros,Hondūro lempirų,lempira,lempiros,lempirų
+=BYN||Baltarusijos rublis,Baltarusijos rubliai,Baltarusijos rublio,Baltarusijos rublių,rublis,rubliai,rublio,rublių
+=SLE||Siera Leonės leonė,Siera Leonės leonės,Siera Leonės leonių,leonė,leonės,leonių
+=LAK||Laoso kipas,Laoso kipai,Laoso kipo,Laoso kipų,kipas,kipai,kipo,kipų
+=PYG||Paragvajaus guaranis,Paragvajaus guaraniai,Paragvajaus guaranio,Paragvajaus guaranių,guaranis,guaraniai,guaranio,guaranių
+=LYD||Libijos dinaras,Libijos dinarai,Libijos dinaro,Libijos dinarų,dinaras,dinarai,dinaro,dinarų
+=NIO||Nikaragvos kordoba,Nikaragvos kordobos,Nikaragvos kordobų,kordoba,kordobos,kordobų
+=RSD||Serbijos dinaras,Serbijos dinarai,Serbijos dinaro,Serbijos dinarų,dinaras,dinarai,dinaro,dinarų
+=ERN||Eritrėjos nakfa,Eritrėjos nakfos,Eritrėjos nakfų,nakfa,nakfos,nakfų
+=KGS||Kirgizijos somas,Kirgizijos somai,Kirgizijos somo,Kirgizijos somų,somas,somai,somo,somų
+=TMT||Turkmėnistano manatas,Turkmėnistano manatai,Turkmėnistano manato,Turkmėnistano manatų,manatas,manatai,manato,manatų
+=LRD||Liberijos doleris,Liberijos doleriai,Liberijos dolerio,Liberijos dolerių,doleris,doleriai,dolerio,dolerių
+=LBP||Libano svaras,Libano svarai,Libano svaro,Libano svarų,svaras,svarai,svaro,svarų
+=CRC||Kosta Rikos kolonas,Kosta Rikos kolonai,Kosta Rikos kolono,Kosta Rikos kolonų,kolonas,kolonai,kolono,kolonų
+=GEL||Gruzijos laris,Gruzijos lariai,Gruzijos lario,Gruzijos larių,laris,lariai,lario,larių
+=PAB||Panamos balboja,Panamos balbojos,Panamos balbojų,balboja,balbojos,balbojų
+=MRU||Mauritanijos ugija,Mauritanijos ugijos,Mauritanijos ugijų,ugija,ugijos,ugijų
+=OMR||Omano rialas,Omano rialai,Omano rialo,Omano rialų,rialas,rialai,rialo,rialų
+=BAM||Bosnijos ir Hercegovinos konvertuojamoji markė,Bosnijos ir Hercegovinos konvertuojamosios markės,Bosnijos ir Hercegovinos konvertuojamųjų markių,markė,markės,markių
+=MDL||Moldovos lėja,Moldovos lėjos,Moldovos lėjų,lėja,lėjos,lėjų
+=UYU||Urugvajaus pesas,Urugvajaus pesai,Urugvajaus peso,Urugvajaus pesų,pesas,pesai,peso,pesų
+=MNT||Mongolijos tugrikas,Mongolijos tugrikai,Mongolijos tugriko,Mongolijos tugrikų,tugrikas,tugrikai,tugriko,tugrikų
+=KWD||Kuveito dinaras,Kuveito dinarai,Kuveito dinaro,Kuveito dinarų,dinaras,dinarai,dinaro,dinarų
+=ALL||Albanijos lekas,Albanijos lekai,Albanijos leko,Albanijos lekų,lekas,lekai,leko,lekų
+=AMD||Armėnijos dramas,Armėnijos dramai,Armėnijos dramo,Armėnijos dramų,dramas,dramai,dramo,dramų
+=JMD||Jamaikos doleris,Jamaikos doleriai,Jamaikos dolerio,Jamaikos dolerių,doleris,doleriai,dolerio,dolerių
+=NAD||Namibijos doleris,Namibijos doleriai,Namibijos dolerio,Namibijos dolerių,doleris,doleriai,dolerio,dolerių
+=QAR||Kataro rialas,Kataro rialai,Kataro rialo,Kataro rialų,rialas,rialai,rialo,rialų
+=GMD||Gambijos dalasis,Gambijos dalasiai,Gambijos dalasio,Gambijos dalasių,dalasis,dalasiai,dalasio,dalasių
+=BWP||Botsvanos pula,Botsvanos pulos,Botsvanos pulų,pula,pulos,pulų
+=LSL||Lesoto lotis,lotis
+=MKD||Makedonijos denaras,Makedonijos denarai,Makedonijos denaro,Makedonijos denarų,denaras,denarai,denaro,denarų
+=TTD||Trinidado ir Tobago doleris,Trinidado ir Tobago doleriai,Trinidado ir Tobago dolerio,Trinidado ir Tobago dolerių,doleris,doleriai,dolerio,dolerių
+=MUR||Mauricijaus rupija,Mauricijaus rupijos,Mauricijaus rupijų,rupija,rupijos,rupijų
+=SZL||Svazilando lilangenis,Svazilando lilangeniai,Svazilendo lilangenio,Svazilendo lilangenių,lilangenis,lilangeniai,lilangenio,lilangenių
+=DJF||Džibučio frankas,Džibučio frankai,Džibučio franko,Džibučio frankų,frankas,frankai,franko,frankų
+=FJD||Fidžio doleris,Fidžio doleriai,Fidžio dolerio,Fidžio dolerių,doleris,doleriai,dolerio,dolerių
+=KMF||Komoro frankas,Komoro frankai,Komoro franko,Komoro frankų,frankas,frankai,franko,frankų
+=BTN||Butano ngultrumas,Butano ngultrumai,Butano ngultrumo,Butano ngultrumų,ngultrumas,ngultrumai,ngultrumo,ngultrumų
+=GYD||Gajanos doleris,Gajanos doleriai,Gajanos dolerio,Gajanos dolerių,doleris,doleriai,dolerio,dolerių
+=SBD||Saliamono salų doleris,Saliamono salų doleriai,Saliamono salų dolerio,Saliamono salų dolerių,doleris,doleriai,dolerio,dolerių
+=SRD||Surimano doleris,Surimano doleriai,Surimano dolerio,Surimano dolerių,doleris,doleriai,dolerio,dolerių
+=MOP||Makao pataka,Makao patakos,Makao patakų,pataka,patakos,patakų
+=XCD||Rytų Karibų doleris,Rytų Karibų doleriai,Rytų Karibų dolerio,Rytų Karibų dolerių,doleris,doleriai,dolerio,dolerių
+=XPF||CFP frankas,CFP frankai,CFP franko,CFP frankų,frankas,frankai,franko,frankų
+=CVE||Žaliojo Kyšulio eskudas,Žaliojo Kyšulio eskudai,Žaliojo Kyšulio eskudo,Žaliojo Kyšulio eskudų,eskudas,eskudai,eskudo,eskudų
+=BND||Brunėjaus doleris,Brunėjaus doleriai,Brunėjaus dolerio,Brunėjaus dolerių,doleris,doleriai,dolerio,dolerių
+=BZD||Belizo doleris,Belizo doleriai,Belizo dolerio,Belizo dolerių,doleris,doleriai,dolerio,dolerių
+=BSD||Bahamų doleris,Bahamų doleriai,Bahamų dolerio,Bahamų dolerių,doleris,doleriai,dolerio,dolerių
+=MVR||Maldyvų rufija,Maldyvų rufijos,Maldyvų rufijų,rufija,rufijos,rufijų
+=ISK||Islandijos krona,Islandijos kronos,Islandijos kronų,krona,kronos,kronų
+=VUV||Vanuatu vatas,Vanuatu vatai,Vanuatu vato,Vanuatu vatų,vatas,vatai,vato,vatų
+=BBD||Barbadoso doleris,Barbadoso doleriai,Barbadoso dolerio,Barbadoso dolerių,doleris,doleriai,dolerio,dolerių
+=STN||San Tomės ir Principės dobra,San Tomės ir Principės dobros,Sao Tomės ir Principės dobrų,dobra,dobros,dobrų
+=WST||Samoa tala,Samoa talos,Samoa talų,tala,talos,talų
+=XCG||Karibų guldenas,Karibų guldenai,Karibų guldeno,Karibų guldenų,guldenas,guldenai,guldeno,guldenų
+=AWG||Arubos guldenas,Arubos guldenai,Arubos guldeno,Arubos guldenų,guldenas,guldenai,guldeno,guldenų
+=TOP||Tongo paanga,Tongo paangos,Tongo paangų,paanga,paangos,paangų
+=SCR||Seišelių rupija,Seišelių rupijos,Seišelių rupijų,rupija,rupijos,rupijų
+=BMD||Bermudos doleris,Bermudos doleriai,Bermudos dolerio,Bermudos dolerių,doleris,doleriai,dolerio,dolerių
+=KYD||Kaimanų salų doleris,Kaimanų salų doleriai,Kaimanų salų dolerio,Kaimanų salų dolerių,doleris,doleriai,dolerio,dolerių
+=GIP||Gibraltaro svaras,Gibraltaro svarai,Gibraltaro svaro,Gibraltaro svarų,svaras,svarai,svaro,svarų
+=SHP||Šv. Elenos salų svaras,Šv. Elenos salų svarai,Šv. Elenos salų svaro,Šv. Elenos salų svarų,svaras,svarai,svaro,svarų
+=FKP||Falklando salų svaras,Falklando salų svarai,Falklando salų svaro,Falklando salų svarų,svaras,svarai,svaro,svarų
+=ANG||Olandijos Antilų guldenas,Olandijos Antilų guldenai,Olandijos Antilų guldeno,Olandijos Antilų guldenų,guldenas,guldenai,guldeno,guldenų
+=ATS||Austrijos šilingas,Austrijos šilingai,Austrijos šilingo,Austrijos šilingų,šilingas,šilingai,šilingo,šilingų
+=BEF||Belgijos frankas,Belgijos frankai,Belgijos franko,Belgijos frankų,frankas,frankai,franko,frankų
+=CNH||Kinijos Užsienio juanis,Kinijos Užsienio juaniai,Kinijos Užsienio juanio,Kinijos Užsienio juanių,juanis,juaniai,juanio,juanių
+=CUC||Kubos konvertuojamasis pesas,Kubos konvertuojamieji pesai,Kubos konvertuojamojo peso,Kubos konvertuojamųjų pesų,pesas,pesai,peso,pesų
+=CYP||Kipro svaras,Kipro svarai,Kipro svaro,Kipro svarų,svaras,svarai,svaro,svarų
+=DEM||Vokietijos markė,Vokietijos markės,markė,markės
+=EEK||Estijos krona,Estijos kronos,Estijos kronų,krona,kronos,kronų
+=ESP||Ispanijos peseta,Ispanų pesetas,Ispanų pesetai,peseta,pesetas,pesetai
+=FIM||Suomijos markė,Suomijos markės,markė,markės
+=FRF||Prancūzijos frankas,Prancūzijos frankai,Prancūzijos franko,Prancūzijos frankų,frankas,frankai,franko,frankų
+=GRD||Graikijos drachma,Graikijos drachmos,drachma,drachmos
+=HRK||Kroatijos kuna,Kroatijos kunos,Kroatijos kunų,kuna,kunos,kunų
+=IEP||Airijos svaras,Airijos svarai,Airijos svaro,Airijos svarų,svaras,svarai,svaro,svarų
+=ITL||Italijos lira,Italijos liros,Italijos lirų,lira,liros,lirų
+=LTL||Lietuvos litas,Lietuvos litai,Lietuvos lito,Lietuvos litų,litas,litai,lito,litų
+=LUF||Liuksemburgo frankas,Liuksemburgo frankai,Liuksemburgo franko,Liuksemburgo frankų,frankas,frankai,franko,frankų
+=LVL||Latvijos latas,Latvijos latai,Latvijos lato,Latvijos latų,latas,latai,lato,latų
+=MGF||Madagaskaro frankas,Madagaskaro frankai,Madagaskaro franko,Madagaskaro frankų,frankas,frankai,franko,frankų
+=MTL||Maltos lira,lira
+=NLG||Nyderlandų guldenas,Nyderlandų guldenai,Nyderlandų guldeno,Nyderlandų guldenų,guldenas,guldenai,guldeno,guldenų
+=PTE||Portugalijos eskudas,Portugalijos eskudai,Portugalijos eskudo,Portugalijos eskudų,eskudas,eskudai,eskudo,eskudų
+=SIT||Slovėnijos tolaras,Slovėnijos tolars,Slovėnijos tolar,tolaras,tolars,tolar
+=SKK||Slovakijos krona,Slovakijos kronos,Slovakijos kronų,krona,kronos,kronų
+=SRG||Surimano guldenas,Surimano guldenai,Surimano guldeno,Surimano guldenų,guldenas,guldenai,guldeno,guldenų
+=SVC||Salvadoro kolonas,Salvadoro kolonai,kolonas,kolonai
+=XAG||Sidabras
+=XAU||Auksas
+=XDR||SDR tarptautinis valiutos fondas,fondas
+=XPD||Paladis
+=XPT||Platina

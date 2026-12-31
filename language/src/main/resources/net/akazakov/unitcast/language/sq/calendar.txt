@@ -1,0 +1,170 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: AL , _ day 12
+latin: yes
+plural one: n = 1
+month 1: janar, jan
+month 2: shkurt, shk
+month 3: mars, mar
+month 4: prill, pri
+month 5: maj
+month 6: qershor, qer
+month 7: korrik, korr
+month 8: gusht, gush
+month 9: shtator, sht
+month 10: tetor, tet
+month 11: nëntor, nën
+month 12: dhjetor, dhj
+weekday 1: e hënë, hën
+last-weekday 1: të hënën e kaluar
+this-weekday 1: këtë të hënë
+next-weekday 1: të hënën e ardhshme
+weekday 2: e martë, mar
+last-weekday 2: të martën e kaluar
+this-weekday 2: këtë të martë
+next-weekday 2: të martën e ardhshme
+weekday 3: e mërkurë, mër
+last-weekday 3: të mërkurën e kaluar
+this-weekday 3: këtë të mërkurë
+next-weekday 3: të mërkurën e ardhshme
+weekday 4: e enjte, enj
+last-weekday 4: të enjten e kaluar
+this-weekday 4: këtë të enjte
+next-weekday 4: të enjten e ardhshme
+weekday 5: e premte, pre
+last-weekday 5: të premten e kaluar
+this-weekday 5: këtë të premte
+next-weekday 5: të premten e ardhshme
+weekday 6: e shtunë, sht
+last-weekday 6: të shtunën e kaluar
+this-weekday 6: këtë të shtunë
+next-weekday 6: të shtunën e ardhshme
+weekday 7: e diel, die
+last-weekday 7: të dielën e kaluar
+this-weekday 7: këtë të diel
+next-weekday 7: të dielën e ardhshme
+from-today 0: sot
+from-today 1: nesër
+from-today -1: dje
+before-noon: p.d., p.d, e paradites, AM
+after-noon: m.d., m.d, e pasdites, PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: one=pas {0} viti;pas {0} vjetësh
+ahead day: one=pas {0} dite;pas {0} ditësh
+ahead hour: one=pas {0} ore;pas {0} orësh
+ahead minute: one=pas {0} minute;pas {0} minutash
+ahead second: one=pas {0} sekonde;pas {0} sekondash
+passed year: one={0} vit më parë;{0} vjet më parë
+passed day: {0} ditë më parë
+passed hour: {0} orë më parë
+passed minute: one={0} minutë më parë;{0} minuta më parë
+passed second: one={0} sekondë më parë;{0} sekonda më parë
+number 0: zero
+number 1: një
+number 2: dy
+number 3: tre, tri
+number 4: katër
+number 5: pesë
+number 6: gjashtë
+number 7: shtatë
+number 8: tetë
+number 9: nëntë
+number 10: dhjetë
+number 11: njëmbëdhjetë
+number 12: dymbëdhjetë
+number 13: trembëdhjetë
+number 14: katërmbëdhjetë
+number 15: pesëmbëdhjetë
+number 16: gjashtëmbëdhjetë
+number 17: shtatëmbëdhjetë
+number 18: tetëmbëdhjetë
+number 19: nëntëmbëdhjetë
+number 20: njëzet
+number 21: njëzet e një
+number 22: njëzet e dy
+number 23: njëzet e tre
+number 24: njëzet e katër
+number 25: njëzet e pesë
+number 26: njëzet e gjashtë
+number 27: njëzet e shtatë
+number 28: njëzet e tetë
+number 29: njëzet e nëntë
+number 30: tridhjetë
+number 31: tridhjetë e një
+number 32: tridhjetë e dy
+number 33: tridhjetë e tre
+number 34: tridhjetë e katër
+number 35: tridhjetë e pesë
+number 36: tridhjetë e gjashtë
+number 37: tridhjetë e shtatë
+number 38: tridhjetë e tetë
+number 39: tridhjetë e nëntë
+number 40: dyzet
+number 41: dyzet e një
+number 42: dyzet e dy
+number 43: dyzet e tre
+number 44: dyzet e katër
+number 45: dyzet e pesë
+number 46: dyzet e gjashtë
+number 47: dyzet e shtatë
+number 48: dyzet e tetë
+number 49: dyzet e nëntë
+number 50: pesëdhjetë
+number 51: pesëdhjetë e një
+number 52: pesëdhjetë e dy
+number 53: pesëdhjetë e tre
+number 54: pesëdhjetë e katër
+number 55: pesëdhjetë e pesë
+number 56: pesëdhjetë e gjashtë
+number 57: pesëdhjetë e shtatë
+number 58: pesëdhjetë e tetë
+number 59: pesëdhjetë e nëntë
+number 60: gjashtëdhjetë
+number 61: gjashtëdhjetë e një
+number 62: gjashtëdhjetë e dy
+number 63: gjashtëdhjetë e tre
+number 64: gjashtëdhjetë e katër
+number 65: gjashtëdhjetë e pesë
+number 66: gjashtëdhjetë e gjashtë
+number 67: gjashtëdhjetë e shtatë
+number 68: gjashtëdhjetë e tetë
+number 69: gjashtëdhjetë e nëntë
+number 70: shtatëdhjetë
+number 71: shtatëdhjetë e një
+number 72: shtatëdhjetë e dy
+number 73: shtatëdhjetë e tre
+number 74: shtatëdhjetë e katër
+number 75: shtatëdhjetë e pesë
+number 76: shtatëdhjetë e gjashtë
+number 77: shtatëdhjetë e shtatë
+number 78: shtatëdhjetë e tetë
+number 79: shtatëdhjetë e nëntë
+number 80: tetëdhjetë
+number 81: tetëdhjetë e një
+number 82: tetëdhjetë e dy
+number 83: tetëdhjetë e tre
+number 84: tetëdhjetë e katër
+number 85: tetëdhjetë e pesë
+number 86: tetëdhjetë e gjashtë
+number 87: tetëdhjetë e shtatë
+number 88: tetëdhjetë e tetë
+number 89: tetëdhjetë e nëntë
+number 90: nëntëdhjetë
+number 91: nëntëdhjetë e një
+number 92: nëntëdhjetë e dy
+number 93: nëntëdhjetë e tre
+number 94: nëntëdhjetë e katër
+number 95: nëntëdhjetë e pesë
+number 96: nëntëdhjetë e gjashtë
+number 97: nëntëdhjetë e shtatë
+number 98: nëntëdhjetë e tetë
+number 99: nëntëdhjetë e nëntë
+number 100: njëqind
+number 200: dyqind
+number 300: treqind
+number 400: katërqind
+number 500: pesëqind
+number 600: gjashtëqind
+number 700: shtatëqind
+number 800: tetëqind
+number 900: nëntëqind

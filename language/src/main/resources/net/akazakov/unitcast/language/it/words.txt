@@ -1,5 +1,5 @@
 # The Italian words. The header of ../common/words.txt explains the lines.
-silent: di sconto, quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le
+silent: quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le
 # --- words of rules
 per: per, all', al, alla, allo, il, lo, la, l', per ogni
 per-after: -
@@ -17,7 +17,7 @@ off: di sconto su, di sconto sul, di sconto sulla, di sconto sui, di sconto sull
 percent-off: -
 off-after: di sconto, sconto, scontato
 off-before: sconto del, sconto di, sconto, uno sconto del, lo sconto del
-by: per, x
+by: per
 choose: su
 at: a, alle, all', alle ore, le ore, alla, al, il, le, l', ai, alla velocità di
 at-after: -

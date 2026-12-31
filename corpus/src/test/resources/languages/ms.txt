@@ -68,3 +68,6 @@ dari 9 pagi hingga 5 petang | 5:00 pm − 9:00 am
 6% atas RM200 | 6% × 200 MYR
 12 tengah malam | December 30, 2026, 12:00 am Berlin
 berapa hari lagi hingga 31 ogos | August 31, 2027 − December 30, 2026 → days
+diskaun 20% untuk 80 | 80 − 20% × 80
+diskaun 20% daripada 80 | 80 − 20% × 80
+80 diskaun 20% | 80 − 20% × 80

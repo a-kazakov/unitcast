@@ -1,0 +1,448 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Kinshasa|Kinšasa
+Lubumbashi|Lubumbaši
+Abidjan|Abidžan
+Djibouti|Džibuti
+Algiers|Alžir
+Cairo|Kairo|Egipt
+Laayoune|Laayoune|El Aaiún
+Addis Ababa|Adis Abeba
+Accra|Akra
+Khartoum|Kartum
+Mogadishu|Mogadišu|Mogadiš
+N'Djamena|N’Djamena
+Anguilla|Angvila
+San Miguel de Tucumán|San Miguel de Tucumán|Tucumán
+Córdoba, Argentina|Córdoba
+Saint Barthelemy|Sv. Bartolomej|Sveti Bartolomej
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+St. John's, Canada|St. John’s
+Bogota|Bogotá|Kolumbija
+Costa Rica|Kostarika
+Curacao|Curaçao
+Dominica|Dominika
+Guatemala|Gvatemala
+Guyana|Gvajana
+Jamaica|Jamajka
+Saint Lucia|Sv. Lucija|Sveta Lucija
+Martinique|Martinik
+Mexico City|Ciudad de Mexico|Ciudad de México|Mehika
+Puerto Rico|Portoriko
+El Salvador|Salvador
+Dubai|Dubaj|Združeni arabski emirati
+Yerevan|Erevan
+Dhaka|Daka|Bangladeš
+Bahrain|Bahrajn
+Bandar Seri Begawan|Bandar Seri Begawan|Brunej
+Thimphu|Timpu
+Ürümqi|Urumči
+Shanghai|Šanghaj
+Nicosia|Nikozija
+Hong Kong|Hongkong
+Jakarta|Džakarta|Indonezija
+Makassar|Makasar
+Jerusalem|Jeruzalem|Izrael
+Kolkata|Kolkata|Kalkuta
+Baghdad|Bagdad
+Tehran|Teheran
+Amman|Aman
+Tokyo|Tokio|Japonska
+Bishkek|Biškek
+Pyongyang|Pjongjang
+Seoul|Seul|Južna Koreja
+Kuwait|Kuvajt
+Oral|Uralsk
+Kostanay|Kostanay|Kostanaj
+Qyzylorda|Kizlorda
+Almaty|Almati
+Beirut|Bejrut
+Colombo, Sri Lanka|Kolombo
+Yangon|Jangon|Rangun
+Ulaanbaatar|Ulan Bator|Mongolija
+Macau|Macao
+Muscat|Muškat
+Karachi|Karači
+Qatar|Katar
+Yekaterinburg|Jekaterinburg
+Krasnoyarsk|Krasnojarsk
+Chita, Russia|Čita
+Yakutsk|Jakutsk
+Kamchatka|Kamčatka
+Anadyr|Anadir
+Riyadh|Rijad|Saudova Arabija
+Singapore|Singapur
+Damascus|Damask
+Dushanbe|Dušanbe
+Ashgabat|Ašhabad
+Taipei|Tajpej|Tajvan
+Tashkent|Taškent
+Ho Chi Minh City|Hošiminh
+Bermuda|Bermudi
+Cabo Verde|Cabo Verde|Zelenortski otoki
+Azores|Azori
+Saint Helena|Sv. Helena
+Andorra|Andora
+Vienna|Dunaj|Avstrija
+Brussels|Bruselj|Belgija
+Sofia|Sofija
+Zurich|Zürich|Švica
+Prague|Praga|Češka
+Copenhagen|Köbenhavn|Kobenhaven|Danska
+Tallinn|Talin
+Paris|Pariz|Francija
+Athens, Greece|Atene
+Budapest|Budimpešta|Madžarska
+Isle of Man|Otok Man
+Rome|Rim|Italija
+Vilnius|Vilna
+Luxembourg|Luksemburg
+Monaco|Monako
+Chisinau|Kišinjev
+Warsaw|Varšava|Poljska
+Lisbon|Lizbona|Portugalska
+Bucharest|Bukarešta|Romunija
+Belgrade|Beograd
+Moscow|Moskva|Rusija
+Astrakhan|Astrahan
+Ulyanovsk|Uljanovsk
+Kyiv|Kijev|Ukrajina
+Vatican|Vatikan
+Maldives|Maldivi
+Reunion|Réunion
+Galapagos|Galápagos
+Fiji|Fidži
+Noumea|Nouméa
+Afghanistan|Afganistan
+Albania|Albanija
+Armenia|Armenija
+American Samoa|Ameriška Samoa
+Canberra|Canberra|Avstralija
+Aland Islands|Alandski otoki
+Azerbaijan|Azerbajdžan
+Bulgaria|Bolgarija
+Bolivia|Bolivija
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Nizozemski Karibi
+Brasilia|Brasilia|Brazilija
+Bahamas|Bahami
+Bhutan|Butan
+Botswana|Bocvana
+Belarus|Belorusija
+Ottawa|Ottawa|Kanada
+Central African Republic|Srednjeafriška republika
+Ivory Coast|Ivory Coast|Slonokoščena obala
+Cook Islands|Cookovi otoki
+Santiago|Santiago|Čile
+Cameroon|Kamerun
+Beijing|Peking|Kitajska
+Cuba|Kuba
+Christmas Island|Božični otok
+Cyprus|Ciper
+Berlin|Berlin|Nemčija
+Dominican Republic|Dominikanska republika
+Algeria|Alžirija
+Quito|Quito|Ekvador
+Estonia|Estonija
+Western Sahara|Zahodna Sahara
+Eritrea|Eritreja
+Madrid|Madrid|Španija
+Ethiopia|Etiopija
+Helsinki|Helsinki|Finska
+Falkland Islands|Falklandski otoki
+Palikir|Palikir|Mikronezija
+Faroe Islands|Ferski otoki
+London|London|Združeno kraljestvo|ZK
+Tbilisi, Georgia|Tbilisi, Georgia|Gruzija
+French Guiana|Francoska Gvajana
+Ghana|Gana
+Greenland|Grenlandija
+Gambia|Gambija
+Guinea|Gvineja
+Guadeloupe|Gvadelup
+Equatorial Guinea|Ekvatorialna Gvineja
+Athens|Athens|Grčija
+Guam|Gvam
+Guinea-Bissau|Gvineja Bissau
+Croatia|Hrvaška
+Canary Islands|Kanarski otoki
+Dublin|Dublin|Irska
+India|Indija|Mumbaj
+Iraq|Irak
+Iceland|Islandija
+Jordan|Jordanija
+Nairobi|Nairobi|Kenija
+Kyrgyzstan|Kirgizistan
+Cambodia|Kambodža
+Comoros|Komori
+North Korea|Severna Koreja
+Cayman Islands|Kajmanji otoki
+Kazakhstan|Kazahstan
+Lebanon|Libanon
+Liechtenstein|Lihtenštajn
+Sri Lanka|Šrilanka
+Liberia|Liberija
+Lesotho|Lesoto
+Lithuania|Litva
+Latvia|Latvija
+Libya|Libija
+Morocco|Maroko
+Moldova|Moldavija
+Montenegro|Črna gora
+Saint Martin|Francoski Sveti Martin
+Madagascar|Madagaskar
+Marshall Islands|Marshallovi otoki
+North Macedonia|Severna Makedonija
+Nay Pyi Taw|Nepjido|Mjanmar (Burma)
+Macao|Makav
+Northern Mariana Islands|Severni Marianski otoki
+Mauritania|Mavretanija
+Mauritius|Mavricij
+Malawi|Malavi
+Kuala Lumpur|Kuala Lumpur|Malezija
+Mozambique|Mozambik
+Namibia|Namibija
+New Caledonia|Nova Kaledonija
+Norfolk Island|Norfolški otok
+Lagos|Lagos|Nigerija
+Nicaragua|Nikaragva
+Amsterdam|Amsterdam|Nizozemska
+Oslo|Oslo|Norveška
+Wellington|Wellington|Nova Zelandija
+French Polynesia|Francoska Polinezija
+Port Moresby|Port Moresby|Papua Nova Gvineja
+Manila|Manila|Filipini
+Palestinian Territory|Palestinian Territory|Palestinsko ozemlje|Palestina
+Palau|Palav
+Paraguay|Paragvaj
+Serbia|Srbija
+Rwanda|Ruanda
+Solomon Islands|Salomonovi otoki
+Seychelles|Sejšeli
+Stockholm|Stockholm|Švedska
+Slovenia|Slovenija
+Slovakia|Slovaška
+Somalia|Somalija
+Suriname|Surinam
+South Sudan|Južni Sudan
+Sint Maarten|Nizozemski Sveti Martin
+Syria|Sirija
+Eswatini|Esvatini
+Chad|Čad
+Bangkok|Bangkok|Tajska
+Tajikistan|Tadžikistan
+Tunisia|Tunizija
+Turkey|Turkey|Turčija
+Tanzania|Tanzanija
+Washington D.C.|Washington D.C.|Združene države Amerike|ZDA
+Uruguay|Urugvaj
+Vatican City|Vatikan
+British Virgin Islands|Britanski Deviški otoki
+U.S. Virgin Islands|Ameriški Deviški otoki
+Yemen|Jemen
+Johannesburg|Johannesburg|Južnoafriška republika
+Zambia|Zambija
+Zimbabwe|Zimbabve
+Chongqing|Čongčing
+Guangzhou|Guangdžov
+Shenzhen|Šenžen
+Istanbul|Carigrad
+Tianjin|Tjandžin
+Wuhan|Vuhan
+Xi'an|Šjan
+Hefei|Hefej
+Weifang|Vejfang
+Nanjing|Nandžing
+Jinan|Džinan
+Hanoi|Hanoj
+Qingdao|Čingdao
+Yantai|Jantaj
+Hyderabad, India|Hajderabad
+Zhengzhou|Žengžou
+Shijiazhuang|Šidžjadžuang
+Changchun|Čangčun
+St. Petersburg, Russia|Sankt-Peterburg
+Taiyuan|Taijuan
+Alexandria|Aleksandrija
+Peshawar|Pešavar
+Chennai|Čenaj
+Xiamen|Šjamen
+Yangzhou|Jangdžov
+Guiyang|Guijang
+Wuxi|Vuši
+Lanzhou|Landžov
+Fuzhou|Fužov
+New Taipei City|Novi Tajpej
+Zhongshan|Žongšan
+Shantou|Šantov
+Faisalabad|Fajsalabad
+Yokohama|Jokohama
+Tangshan|Tangšan
+Rawalpindi|Ravalpindi
+Changzhou|Čangdžov
+Busan|Pusan
+Jaipur|Džaipur
+Surabaya|Surabaja
+Incheon|Inčon
+Yinchuan|Jinčuan
+Gujranwala|Gudžranvala
+Xining|Šining
+Nanchang|Nančang
+Nagoya|Nagoya|Nagoja
+Mashhad|Mašhad
+Pretoria|Pretorija
+Aleppo|Alep
+Kunshan|Kunšan
+Zunyi|Zunji
+Ganzhou|Gandžov
+Sapporo|Saporo
+Sanaa|Sana
+Jilin City|Džilin
+Tainan|Tajnan
+Davao City|Davao
+Thane|Tane
+Abu Dhabi|Abu Dhabi|Abu Dabi
+Sharjah city|Šardža
+Pimpri-Chinchwad|Pimpri-Činčvad
+Ludhiana|Ludijana
+Daqing|Dačing
+Wuhu|Vuhu
+Mecca|Meka
+Philadelphia|Filadelfija
+Monrovia|Monrovija
+Munich|München
+Kyoto|Kjoto
+Milan|Milano
+Madinah|Madinah|Medina
+Xiangyang|Šjangjang
+Shiraz|Širaz
+Jining|Džining
+Mandalay|Mandalaj
+Chelyabinsk|Čeljabinsk
+Rostov-on-Don|Rostov na Donu
+Zhuzhou|Džudžov
+Voronezh|Voronež
+Cologne|Köln
+Guatemala City|Ciudad Guatemala
+Lviv|Lvov
+Naples, Italy|Neapelj
+Turin|Torino
+Valencia, Spain|Valencija
+Krakow|Kraków
+Latakia|Latakija
+Ta'if|Taif
+Seville|Seville|Sevilja
+Wroclaw|Vroclav
+Frankfurt am Main|Frankfurt na Majni
+Lodz|Lodž
+Yaroslavl|Jaroslavelj
+Genoa|Genova
+Pristina|Prishtina
+Poznan|Poznanj
+Raqqa|Raka
+Québec|Quebec City
+Antwerp|Antwerpen
+Nuremberg|Nürnberg
+Hanover|Hannover
+Edinburgh|Edinburg
+Lipetsk|Lipeck
+The Hague|Haag
+Al-Hasakah|Hasaka
+Luxor|Luksor
+Kassala|Kasala
+Florence, Italy|Firence
+Gedaref|Al Kadarif
+Nice|Nica
+Ganja|Gandža
+Osh|Oš
+Graz|Gradec
+Grozny|Grozni
+Semey|Semipalatinsk
+Thanjavur|Thandžavur
+Katowice|Katovice
+Bukhara|Buhara
+Deir ez-Zor|Dajr az-Zaur
+Częstochowa|Čenstohova
+Granada, Spain|Grenada
+Banja Luka|Banjaluka
+Trieste|Trst
+Torun|Torunj
+Almería|Almeria
+Durrës|Drač
+Petropavlovsk-Kamchatskiy|Petropavlovsk-Kamčatski
+Chandannagar|Čandanagar
+Edirne|Odrín
+Kerch|Kerč
+Shahrisabz|Šahrisabz
+Chhatarpur|Čatarpur
+Potosí|Potosi
+Olmaliq|Olmalik
+Siracusa|Sirakuze
+Fujairah|Fudžajra
+Gorzów Wielkopolski|Gorzow Wielkopolski
+Gabès|Gabes
+Sutton Coldfield|Royal Sutton Coldfield
+Khanty-Mansiysk|Hanti-Mansijsk
+Klagenfurt am Wörthersee|Klagenfurt am Wörthersee|Celovec na Vrbskem jezeru
+Udine|Videm
+Ciudad de la Paz|Ciudad de le Paz
+Asmera|Asmara
+Rio Gallegos|Río Gallegos
+Eirunepe|Eirunepé
+Noronha|Fernando de Noronha
+Coral Harbour|Atikokan
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+St Kitts|Sv. Krištof
+Cayman|Kajman
+Bahia Banderas|Bahia de Banderas
+Miquelon|Saint-Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|Sv. Vincencij
+St Thomas|Sv. Tomaž
+Hovd|Khovd
+Khandyga|Handiga
+Sakhalin|Sahalin
+Srednekolymsk|Srednekolimsk
+South Georgia|Južna Georgia
+Busingen|Büsingen
+Cocos|Kokosovi otoki
+Mahe|Mahé
+Easter|Velikonočni otok
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Kanton
+Wallis|Wallis & Futuna
+Ascension Island|Otok Ascension
+Antigua & Barbuda|Antigva in Barbuda
+Antarctica|Antarktika
+Bosnia & Herzegovina|Bosna in Hercegovina
+Bouvet Island|Bouvetov otok
+Congo - Kinshasa|Demokratična republika Kongo
+Congo - Brazzaville|Kongo - Brazzaville
+Clipperton Island|Otok Clipperton
+Ceuta & Melilla|Ceuta in Melilla
+European Union|Evropska unija
+Eurozone|evroobmočje
+South Georgia & South Sandwich Islands|Južna Georgia in Južni Sandwichevi otoki
+Hong Kong SAR China|Posebno upravno območje Ljudske republike Kitajske Hongkong
+Heard Island & McDonald Islands|Heardov otok in McDonaldovi otoki
+British Indian Ocean Territory|Britansko ozemlje v Indijskem oceanu
+St. Kitts & Nevis|Sveti Krištof in Nevis
+Macao SAR China|Posebno upravno območje Kitajske Makav
+St. Pierre & Miquelon|Sveta Peter in Mihael
+Outlying Oceania|Ostala oceanija
+St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|Sveta Helena
+Svalbard & Jan Mayen|Svalbard in Jan Mayen
+São Tomé & Príncipe|Sveti Tomaž in Princ
+Turks & Caicos Islands|Otoki Turks in Caicos
+French Southern and Antarctic Lands|Francosko južno ozemlje
+Tokelau|Tokelav
+Trinidad & Tobago|Trinidad in Tobago
+U.S. Outlying Islands|Stranski zunanji otoki Združenih držav
+United Nations|Združeni narodi
+UN|ZN
+St. Vincent & Grenadines|Sveti Vincencij in Grenadine
+Wallis & Futuna|Wallis in Futuna
+Pseudo-Accents|psevdonaglasi
+Pseudo-Bidi|psevdobidi
+Unknown Region|Neznano ali neveljavno območje

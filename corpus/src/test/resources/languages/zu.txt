@@ -59,3 +59,5 @@ impande yesithathu ka-27 | cbrt(27)
 namuhla | December 30, 2026
 100 dollars ku-rand | 100 USD → ZAR
 izigidi ezimbili nohhafu | 2,500,000
+isaphulelo esingu-20% ku-80 | 80 − 20% × 80
+isaphulelo sika-20% ku-80 | 80 − 20% × 80

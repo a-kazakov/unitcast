@@ -76,3 +76,7 @@ a 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
 quanti grammi in una libbra | 1 pound → grams
 quanti cm sono un pollice | 1 inch → centimeters
 3 kg a 2 euro | 3 kilograms × 2 EUR/kilogram
+sconto 20% su 80 | 80 − 20% × 80
+sconto del 20% su 80 | 80 − 20% × 80
+80 con sconto del 20% | 80 − 20% × 80
+80 con 20% di sconto | 80 − 20% × 80

@@ -58,3 +58,8 @@ wie viele Gramm in einer Unze | 1 ounce → grams
 tage bis 24.12. | December 24, 2027 − December 30, 2026 → days
 wie viele gramm hat das kilo | 1 kilogram → grams
 wie viele minuten hat die stunde | 1 hour → minutes
+1'500 Franken in Euro | 1500 CHF → EUR
+Rabatt 20% auf 80 | 80 − 20% × 80
+20% Rabatt auf 80 | 80 − 20% × 80
+Rabatt von 20% auf 80 | 80 − 20% × 80
+80 mit 20% Rabatt | 80 − 20% × 80

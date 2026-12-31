@@ -56,3 +56,12 @@ saat 9'dan 17'ye kadar | 17:00 − 9:00
 1 ocak'tan 3 gün önce | January 1, 2027 − 3 days
 1 ocak'a kaç gün var | January 1, 2027 − December 30, 2026 → days
 1 ocak ile 5 mart arasında kaç gün var | March 5, 2027 − January 1, 2027 → days
+250'nin yarısı | 1 ÷ 2 × 250
+60'ın 3/4'ü | 3 ÷ 4 × 60
+80 üzerinden %20 indirim | 80 − 20% × 80
+80'den %20 indirim | 80 − 20% × 80
+%20 indirim 80 | 80 − 20% × 80
+80 lirada %20 indirim | 80 TRY − 20% × 80 TRY
+1:30 kaç dakika | 1 hour + 30 minutes → minutes
+1:30 dakikaya | 1 hour + 30 minutes → minutes
+saat 9-17 kaç saat | 17:00 − 9:00 → hours

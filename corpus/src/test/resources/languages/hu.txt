@@ -123,7 +123,7 @@ szinusz 30 fok | sin(30 degrees)
 5 A | 5 amperes
 5 faktoriális | factorial(5)
 255 kettes számrendszerben | 255 → base 2
-4 x 5 méter | 4 meters × 5 meters
+4 x 5 méter | 4 × 5 meters
 hány perc az 2 óra | 2 hours → minutes
 hány óra van Szegeden | December 30, 2026, 19:00 Berlin → Szeged
 hány óra van Bukarestben | December 30, 2026, 19:00 Berlin → Bucharest
@@ -154,3 +154,10 @@ hány cm 5 láb | 5 feet → centimeters
 január 1-től 3 nap múlva | January 1, 2027 + 3 days
 1-től délután 5-ig | 17:00 − 13:00
 hány gramm a kiló | 1 kilogram → grams
+80-ra 20% kedvezmény | 80 − 20% × 80
+20% kedvezmény 80-ra | 80 − 20% × 80
+20% kedvezmény a 80-ból | 80 − 20% × 80
+80 20% kedvezménnyel | 80 − 20% × 80
+1:30 percben | 1 hour + 30 minutes → minutes
+8:15 - 16:45 órában | 16:45 − 8:15 → hours
+9:00-17 órában | 17:00 − 9:00 → hours

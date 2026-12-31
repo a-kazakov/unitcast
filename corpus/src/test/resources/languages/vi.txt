@@ -129,3 +129,7 @@ hai trăm rưỡi đô sang đồng | 250 USD → VND
 1 triệu hai trăm rưỡi nghìn đồng sang đô | 1.250.000 VND → USD
 bao nhiêu gam trong một pound | 1 pound → grams
 từ 9 giờ đến 17 giờ | 17:00 − 9:00
+giảm 20% cho 80 | 80 − 20% × 80
+giảm giá 20% của 80 | 80 − 20% × 80
+giảm giá 20% trên 80 | 80 − 20% × 80
+80 giảm 20% | 80 − 20% × 80

@@ -70,3 +70,6 @@ dua setengah juta rupiah | 2.500.000 IDR
 berapa gram dalam satu pon | 1 pound → grams
 dari jam 9 sampai jam 17 | 17:00 − 9:00
 dari jam 9 sampai 17 | 17:00 − 9:00
+diskon 20% dari 80 | 80 − 20% × 80
+diskon 20% untuk 80 | 80 − 20% × 80
+80 diskon 20% | 80 − 20% × 80

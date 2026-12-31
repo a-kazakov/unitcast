@@ -1,0 +1,102 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: LT , _ year 24
+latin: yes
+plural one: n % 10 = 1 and n % 100 != 11..19
+plural few: n % 10 = 2..9 and n % 100 != 11..19
+plural many: f != 0
+month 1: sausio, sausis, saus., saus
+month 2: vasario, vasaris, vas., vas
+month 3: kovo, kovas, kov., kov
+month 4: balandžio, balandis, bal., bal
+month 5: gegužės, gegužė, geg., geg
+month 6: birželio, birželis, birž., birž
+month 7: liepos, liepa, liep., liep
+month 8: rugpjūčio, rugpjūtis, rugp., rugp
+month 9: rugsėjo, rugsėjis, rugs., rugs
+month 10: spalio, spalis, spal., spal
+month 11: lapkričio, lapkritis, lapkr., lapkr
+month 12: gruodžio, gruodis, gruod., gruod
+weekday 1: pirmadienis, pr, pirmadienį
+last-weekday 1: praėjusį pirmadienį
+this-weekday 1: šį pirmadienį
+next-weekday 1: kitą pirmadienį
+weekday 2: antradienis, an, antradienį
+last-weekday 2: praėjusį antradienį
+this-weekday 2: šį antradienį
+next-weekday 2: kitą antradienį
+weekday 3: trečiadienis, tr, trečiadienį
+last-weekday 3: praėjusį trečiadienį
+this-weekday 3: šį trečiadienį
+next-weekday 3: kitą trečiadienį
+weekday 4: ketvirtadienis, kt, ketvirtadienį
+last-weekday 4: praėjusį ketvirtadienį
+this-weekday 4: šį ketvirtadienį
+next-weekday 4: kitą ketvirtadienį
+weekday 5: penktadienis, pn, penktadienį
+last-weekday 5: praėjusį penktadienį
+this-weekday 5: šį penktadienį
+next-weekday 5: kitą penktadienį
+weekday 6: šeštadienis, št, šeštadienį
+last-weekday 6: praėjusį šeštadienį
+this-weekday 6: šį šeštadienį
+next-weekday 6: kitą šeštadienį
+weekday 7: sekmadienis, sk, sekmadienį
+last-weekday 7: praėjusį sekmadienį
+this-weekday 7: šį sekmadienį
+next-weekday 7: kitą sekmadienį
+from-today 0: šiandien
+from-today 1: rytoj
+from-today 2: poryt
+from-today -1: vakar
+from-today -2: užvakar
+before-noon: priešpiet, AM
+after-noon: popiet, PM
+date: {year} m. {month} {day} d.
+time: {time} {half}
+ahead year: po {0} metų
+ahead day: one=po {0} dienos;many=po {0} dienos;po {0} dienų
+ahead hour: one=po {0} valandos;many=po {0} valandos;po {0} valandų
+ahead minute: one=po {0} minutės;many=po {0} minutės;po {0} minučių
+ahead second: one=po {0} sekundės;many=po {0} sekundės;po {0} sekundžių
+passed year: one=prieš {0} metus;few=prieš {0} metus;prieš {0} metų
+passed day: one=prieš {0} dieną;few=prieš {0} dienas;many=prieš {0} dienos;prieš {0} dienų
+passed hour: one=prieš {0} valandą;few=prieš {0} valandas;many=prieš {0} valandos;prieš {0} valandų
+passed minute: one=prieš {0} minutę;few=prieš {0} minutes;many=prieš {0} minutės;prieš {0} minučių
+passed second: one=prieš {0} sekundę;few=prieš {0} sekundes;many=prieš {0} sekundės;prieš {0} sekundžių
+number 0: nulis
+number 1: vienas, viena, vieno, vienos, vienam, vienai, vieną, vienu, viename, vienoje
+number 2: du, dvi, dviejų, dviem, dviejuose, dviejose
+number 3: trys, trijų, trims, tris, trimis, trijuose, trijose
+number 4: keturi, keturios, keturių, keturiems, keturioms, keturis, keturias, keturiais, keturiomis, keturiuose, keturiose
+number 5: penki, penkios, penkių, penkiems, penkioms, penkis, penkias, penkiais, penkiomis, penkiuose, penkiose
+number 6: šeši, šešios, šešių, šešiems, šešioms, šešis, šešias, šešiais, šešiomis, šešiuose, šešiose
+number 7: septyni, septynios, septynių, septyniems, septynioms, septynis, septynias, septyniais, septyniomis, septyniuose, septyniose
+number 8: aštuoni, aštuonios, aštuonių, aštuoniems, aštuonioms, aštuonis, aštuonias, aštuoniais, aštuoniomis, aštuoniuose, aštuoniose
+number 9: devyni, devynios, devynių, devyniems, devynioms, devynis, devynias, devyniais, devyniomis, devyniuose, devyniose
+number 10: dešimt
+number 11: vienuolika, vienuolikos, vienuolikai, vienuoliką, vienuolikoje
+number 12: dvylika, dvylikos, dvylikai, dvyliką, dvylikoje
+number 13: trylika, trylikos, trylikai, tryliką, trylikoje
+number 14: keturiolika, keturiolikos, keturiolikai, keturioliką, keturiolikoje
+number 15: penkiolika, penkiolikos, penkiolikai, penkioliką, penkiolikoje
+number 16: šešiolika, šešiolikos, šešiolikai, šešioliką, šešiolikoje
+number 17: septyniolika, septyniolikos, septyniolikai, septynioliką, septyniolikoje
+number 18: aštuoniolika, aštuoniolikos, aštuoniolikai, aštuonioliką, aštuoniolikoje
+number 19: devyniolika, devyniolikos, devyniolikai, devynioliką, devyniolikoje
+number 20: dvidešimt
+number 30: trisdešimt
+number 40: keturiasdešimt
+number 50: penkiasdešimt
+number 60: šešiasdešimt
+number 70: septyniasdešimt
+number 80: aštuoniasdešimt
+number 90: devyniasdešimt
+number 100: šimtas
+number 200: du šimtai
+number 300: trys šimtai
+number 400: keturi šimtai
+number 500: penki šimtai
+number 600: šeši šimtai
+number 700: septyni šimtai
+number 800: aštuoni šimtai
+number 900: devyni šimtai

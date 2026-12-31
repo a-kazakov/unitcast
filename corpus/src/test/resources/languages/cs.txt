@@ -126,7 +126,7 @@ sinus 30 stupňů | sin(30 degrees)
 polovina z 50 | 1 ÷ 2 × 50
 třetina z 90 | 1 ÷ 3 × 90
 5 faktoriál | factorial(5)
-4 x 5 metrů | 4 meters × 5 meters
+4 x 5 metrů | 4 × 5 meters
 255 binárně | 255 → base 2
 26,2 mil v km | 26,2 miles → kilometers
 2 mil Kč v eurech | 2 000 000 CZK → EUR
@@ -190,3 +190,8 @@ kolik je metr krychlový v litrech | 1 meter^3 → liters
 kolik je kilometr čtvereční v hektarech | 1 kilometer^2 → hectares
 kolik je metrů čtverečních v hektaru | 1 hectare → meters^2
 kolik je euro v dolaru | 1 USD → EUR
+kolik minut je v hodině | 1 hour → minutes
+sleva 20% z 80 | 80 − 20% × 80
+sleva 20% na 80 | 80 − 20% × 80
+80 se slevou 20% | 80 − 20% × 80
+5 Kč 50 haléřů | 5 CZK + 50 halers

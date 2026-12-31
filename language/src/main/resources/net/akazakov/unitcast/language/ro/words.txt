@@ -1,5 +1,5 @@
 # The Romanian words. The header of ../common/words.txt explains the lines.
-silent: de, ora, cât face, cât fac, cât costă, cât înseamnă, cât este, cât e, cât, câți, câte, câtă, convertește, convertire, convertiți, conversie, transformă, transformați, transformare, schimbă, calculează, te rog, vă rog, iată, reducere, reducere de, discount, discount de, cati, cate
+silent: de, ora, cât face, cât fac, cât costă, cât înseamnă, cât este, cât e, cât, câți, câte, câtă, convertește, convertire, convertiți, conversie, transformă, transformați, transformare, schimbă, calculează, te rog, vă rog, iată, cati, cate
 # --- words of rules
 per: pe, la, pentru, pentru fiecare, de fiecare
 per-after: -
@@ -17,7 +17,7 @@ off: reducere la, reducere din, reducere de la, reducere pentru, discount la, di
 percent-off: la
 off-after: reducere, discount
 off-before: reducere de, reducere, discount de, discount
-by: pe, x, ori
+by: pe, ori
 choose: luate câte, luate cate
 at: la, la ora, cu, cu viteza de, la viteza de, la o viteză de, cu o viteză de, pe data de, în data de, a
 at-after: -
@@ -55,7 +55,7 @@ now: acum, ora, ora actuală, ora exactă, ora locală, cât e ceasul, cât este
 noon: prânz, la prânz, amiază, la amiază
 midnight: miezul nopții, la miezul nopții
 before-noon: dimineața, dimineață, a dimineții
-after-noon: după-amiaza, după-amiază, după amiaza, după amiază, seara, după masa, după-masa
+after-noon: după-amiaza, după-amiază, după amiaza, după amiază, seara, după masa, după-masa, diseară, deseară
 night: noaptea
 oclock: h, ore, fix
 oclock-before: la ora, ora, la orele, orele, la

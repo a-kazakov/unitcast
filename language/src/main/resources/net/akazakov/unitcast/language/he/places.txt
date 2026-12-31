@@ -1,0 +1,1408 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Luanda|לואנדה
+Ouagadougou|וואגאדוגו|ואגאדוגו
+Bujumbura|בוג׳ומבורה|בוגומבורה
+Porto-Novo|פורטו נובו
+Gaborone|גבורונה|גאבורון
+Kinshasa|קינשסה|קינשאסה
+Lubumbashi|לובומבאשי
+Bangui|בנגואי
+Brazzaville|ברזוויל
+Abidjan|אביג׳אן|אבידגאן
+Douala|דואלה
+Djibouti|ג׳יבוטי|גיבוטי
+Algiers|אלג׳יר|אלגיר
+Cairo|קהיר|מצרים
+Laayoune|Laayoune|אל עיון
+Addis Ababa|אדיס אבבה
+Libreville|ליברוויל
+Accra|אקרה
+Banjul|בנג׳ול|בנגול
+Conakry|קונאקרי
+Malabo|מלבו|מלאבו
+Bissau, Guinea-Bissau|ביסאו
+Nairobi|ניירובי|קניה
+Monrovia|מונרוביה
+Maseru|מסרו
+Tripoli, Libya|טריפולי
+Casablanca|קזבלנקה
+Bamako|במאקו|במקו
+Nouakchott|נואקצ׳וט|נואקשוט
+Blantyre|בלנטיר|בלנטייר
+Maputo|מאפוטו|מפוטו
+Windhoek|וינדהוק
+Niamey|ניאמיי
+Lagos, Nigeria|לאגוס
+Kigali|קיגלי|קיגאלי
+Khartoum|חרטום
+Freetown|פריטאון
+Dakar|דקאר|דקר
+Mogadishu|מוגדישו
+Juba|ג׳ובה|ג'ובה
+São Tomé|סאו טומה
+Mbabane|מבבנה
+N'Djamena|נג׳מנה|נג'מנה
+Lomé|לומה
+Tunis|תוניס
+Dar es Salaam|דאר א-סלאם
+Kampala|קמפאלה|קמפלה
+Johannesburg|יוהנסבורג|דרום אפריקה
+Lusaka|לוסקה
+Harare|הרארה|הארארה
+Antigua|אנטיגואה
+Anguilla|אנגווילה
+San Juan, Puerto Rico|סן חואן
+Ushuaia|אושוואיה
+La Rioja|לה ריוחה
+San Luis, Argentina|סן לואיס
+Salta|סלטה
+San Miguel de Tucumán|טוקומאן|טוקומן
+Mendoza|מנדוזה|מנדוסה
+Catamarca|קטמרקה
+Córdoba, Argentina|קורדובה
+Buenos Aires|בואנוס איירס|ארגנטינה
+Aruba|ארובה
+Barbados|ברבדוס
+Saint Barthelemy|סנט ברתלמי|סנט ברתולומיאו
+La Paz, Bolivia|לה פאס
+Kralendijk|קרלנדייק
+Rio Branco|ריו ברנקו
+Porto Velho|פורטו וליו|פורטו ולאהו
+Boa Vista|בואה ויסטה
+Manaus|מנאוס
+Cuiabá|קויאבה
+Santarém, Brazil|סנטרם
+Campo Grande, Mato Grosso do Sul|קמפו גרנדה|קמפו גראנדה
+Belém|בלם
+Araguaína|אראגואינה
+Sao Paulo|סאו פאולו
+Bahia|באהיה
+Fortaleza|פורטאלזה|פורטלזה
+Maceió|מסייאו
+Recife|רסיפה
+Nassau|נסאו
+Belize|בליז
+Whitehorse|ווייטהורס
+Vancouver, British Columbia|ונקובר
+Edmonton|אדמונטון
+Regina|רג׳ינה|רגיינה
+Winnipeg|וויניפג|ויניפג
+Toronto|טורונטו
+Iqaluit|איקלואיט
+Halifax, Nova Scotia|הליפקס
+St. John's, Canada|סנט ג׳ונס|סנט ג'ונס
+Punta Arenas|פונטה ארנס
+Santiago|סנטיאגו|סנטיאגו דה צ'ילה|צ׳ילה
+Bogota|בוגוטה|קולומביה
+Costa Rica|קוסטה ריקה
+Havana|הוואנה
+Curacao|קוראסאו
+Dominica|דומיניקה
+Santo Domingo|סנטו דומינגו
+Guayaquil|גואיאקיל
+Grenada|גרנדה
+Cayenne|קאיין
+Guadeloupe|גואדלופ|גוואדלופ
+Guatemala|גואטמלה
+Guyana|גיאנה
+Tegucigalpa|טגוסיגלפה
+Port-au-Prince|פורט או פראנס|פורט או פרינס
+Jamaica|ג׳מייקה
+Saint Lucia|סנט לוסיה
+Marigot|מריגו
+Martinique|מרטיניק
+Montserrat|מונסראט
+Tijuana|טיחואנה
+Hermosillo|הרמוסיו|ארמוסיו
+Ciudad Juárez|סיודד חוארס|סיודאד חוארס
+Mazatlán|מזטלן
+Chihuahua|צ׳יוואווה|ציוואווה
+Monterrey|מונטריי
+Mexico City|מקסיקו סיטי|מקסיקו
+Heroica Matamoros|Heroica Matamoros|מטמורוס
+Mérida, Mexico|מרידה
+Cancún|קנקון
+Managua|מנגואה
+Panama|פנמה
+Lima|לימה|פרו
+Puerto Rico|פוארטו ריקו
+Asunción|אסונסיון
+Paramaribo|פרמריבו
+El Salvador|אל סלבדור
+Port of Spain|פורט אוף ספיין
+Anchorage|אנקורג׳|אנקורג
+Juneau|ג׳ונו
+Los Angeles|לוס אנג׳לס|לוס אנגלס
+Boise|בויסי
+Phoenix|פיניקס|פניקס
+Denver|דנוור
+Chicago|שיקגו
+Indianapolis|אינדיאנפוליס
+Louisville|לואיוויל
+Detroit|דטרויט
+New York|ניו יורק
+Montevideo|מונטווידאו
+Caracas|קראקס
+Dubai|דובאי|איחוד האמירויות הערביות
+Kabul|קאבול
+Yerevan|ירוואן
+Baku|באקו
+Dhaka|דאקה|בנגלדש
+Bahrain|בחריין
+Bandar Seri Begawan|בנדר סרי בגוואן|ברוניי
+Thimphu|טהימפהו
+Ürümqi|אורומקי|אורומצי
+Shanghai|שנחאי|שאנגחאי
+Nicosia|ניקוסיה
+Tbilisi|טביליסי
+Hong Kong|הונג קונג
+Jakarta|ג׳קרטה|ג'קרטה|אינדונזיה
+Pontianak|פונטיאנק
+Makassar|מאקאסאר
+Jayapura|ג׳איאפורה
+Jerusalem|ירושלים|ישראל
+Kolkata|כלכותה|קולקטה
+Baghdad|בגדד|בגדאד
+Tehran|טהרן
+Amman|עמאן
+Tokyo|טוקיו|יפן
+Bishkek|בישקק
+Phnom Penh|פנום פן
+Pyongyang|פיונגיאנג
+Seoul|סיאול|סאול|קוריאה הדרומית
+Kuwait|כווית
+Aktau|Aktau|אקטאו
+Oral|אורל|אוראל
+Atyrau|אטיראו
+Aktobe|Aktobe|אקטובה
+Kostanay|Kostanay|קוסטנאי
+Qyzylorda|קיזילורדה
+Almaty|אלמאטי|אלמטי
+Vientiane|ויינטיאן
+Beirut|ביירות
+Colombo, Sri Lanka|קולומבו
+Yangon|יאנגון|רנגון
+Ulaanbaatar|אולאן באטור|אולן בטור|מונגוליה
+Macau|מקאו
+Kuala Lumpur|קואלה לומפור|מלזיה
+Kuching|קוצ׳ינג|קוצינג
+Muscat|מוסקט|מסקט
+Manila|מנילה|הפיליפינים
+Karachi|קראצ׳י|קראצי|פקיסטן
+Gaza|עזה
+Hebron|חברון
+Qatar|קטאר
+Yekaterinburg|יקטרינבורג
+Omsk|אומסק
+Novosibirsk|נובוסיבירסק
+Barnaul|ברנאול
+Tomsk|טומסק
+Novokuznetsk|נובוקוזנטסק
+Krasnoyarsk|קרסנויארסק
+Irkutsk|אירקוטסק|אירקוצק
+Chita, Russia|צ׳יטה
+Yakutsk|יקוטסק
+Vladivostok|ולדיווסטוק
+Magadan|מגדן
+Kamchatka|קמצ׳טקה
+Anadyr|אנדיר
+Riyadh|ריאד|ערב הסעודית
+Singapore|סינגפור
+Damascus|דמשק
+Bangkok|בנגקוק|תאילנד
+Dushanbe|דושנבה
+Dili|דילי
+Ashgabat|אשגבט|אשגבאט
+Taipei|טאיפיי|טאיפי|טייוואן
+Samarkand|סמרקנד
+Tashkent|טשקנט|אוזבקיסטן
+Ho Chi Minh City|הו צ'י מין סיטי|הו צ׳י מין סיטי
+Aden|עדן
+Bermuda|ברמודה
+Cabo Verde|Cabo Verde|כף ורדה
+Stanley, Falkland Islands|סטנלי
+Reykjavik|רייקיאוויק
+Azores|האיים האזוריים
+Madeira|מדיירה
+Saint Helena|סנט הלנה
+Perth|פרת׳|פרת'
+Darwin|דרווין
+Adelaide|אדלייד
+Melbourne|מלבורן
+Hobart|הוברט|הובארט
+Sydney|סידני
+Brisbane|בריסביין|בריזביין
+Andorra|אנדורה
+Tirana|טירנה
+Vienna|וינה|אוסטריה
+Mariehamn|מרייהאמן
+Sarajevo|סרייבו
+Brussels|בריסל|בלגיה
+Sofia|סופיה
+Minsk|מינסק
+Zurich|ציריך|שווייץ
+Prague|פראג|צ׳כיה
+Berlin|ברלין|גרמניה
+Copenhagen|קופנהגן|קופנהאגן|דנמרק
+Tallinn|טאלין
+Madrid|מדריד|ספרד
+Helsinki|הלסינקי|פינלנד
+Paris|פריז|צרפת
+London, United Kingdom|לונדון
+Guernsey|גרנזי
+Gibraltar|גיברלטר
+Athens, Greece|אתונה
+Zagreb|זאגרב
+Budapest|בודפשט|הונגריה
+Dublin, Ireland|דבלין
+Isle of Man|האי מאן
+Rome|רומא|איטליה
+Jersey|ג׳רזי
+Vaduz|ואדוץ|פאדוץ
+Vilnius|וילנה
+Luxembourg|לוקסמבורג
+Riga|ריגה
+Monaco|מונקו
+Chisinau|קישינב|קישינאו
+Podgorica|פודגוריצה
+Skopje|סקופיה
+Malta|מלטה
+Amsterdam|אמסטרדם|הולנד
+Oslo|אוסלו|נורווגיה
+Warsaw|ורשה|פולין
+Lisbon|ליסבון|פורטוגל
+Bucharest|בוקרשט|רומניה
+Belgrade|בלגרד
+Kaliningrad|קלינינגרד
+Moscow|מוסקבה|רוסיה
+Volgograd|וולגוגרד
+Saratov|סראטוב
+Astrakhan|אסטרחן
+Ulyanovsk|אוליאנובסק
+Kirov, Kirov Oblast|קירוב
+Samara, Russia|סמרה
+Stockholm|שטוקהולם|סטוקהולם|שוודיה
+Ljubljana|לובליאנה|ליובליאנה
+Bratislava|ברטיסלבה|ברטיסלאבה
+San Marino|סן מרינו
+Istanbul|איסטנבול|ביזנטיון
+Kyiv|קייב|אוקראינה
+Simferopol|סימפרופול
+Vatican|הוותיקן
+Antananarivo|אנטננריבו
+Mauritius|מאוריציוס
+Maldives|האיים המלדיביים
+Reunion|ראוניון
+Mayotte|מאיוט
+Honolulu|הונולולו
+Pago Pago|פאגו פאגו
+Rarotonga|רארוטונגה
+Galapagos|גלפאגוס
+Fiji|פיג׳י
+Guam|גואם
+Tarawa|טאראווה|דרום טאראווה
+Majuro|מאג׳ורו
+Saipan|סאיפאן
+Noumea|נומאה
+Norfolk, Virginia|נורפוק
+Nauru|נאורו
+Niue|ניואה|ניווה
+Auckland|אוקלנד
+Tahiti|טהיטי
+Port Moresby|פורט מורסבי|פפואה גינאה החדשה
+Pitcairn|פיטקרן|איי פיטקרן
+Palau|פלאו
+Funafuti|פונפוטי
+Apia|אפיה
+Afghanistan|אפגניסטן
+Albania|אלבניה
+Armenia|ארמניה
+Angola|אנגולה
+American Samoa|סמואה האמריקנית
+Canberra|קנברה|אוסטרליה
+Aland Islands|איי אולנד
+Azerbaijan|אזרבייג׳ן
+Burkina Faso|בורקינה פאסו
+Bulgaria|בולגריה
+Burundi|בורונדי
+Benin|בנין
+Bolivia|בוליביה
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |האיים הקריביים ההולנדיים
+Brasilia|ברזיליה|ברזיל
+Bahamas|איי בהאמה
+Bhutan|בהוטן
+Botswana|בוטסואנה
+Belarus|בלארוס
+Ottawa|אוטווה|קנדה
+Central African Republic|הרפובליקה המרכז-אפריקאית
+Ivory Coast|Ivory Coast|חוף השנהב
+Cook Islands|איי קוק
+Cameroon|קמרון
+Beijing|בייג'ינג|סין
+Cuba|קובה
+Christmas Island|אי חג המולד
+Cyprus|קפריסין
+Dominican Republic|הרפובליקה הדומיניקנית
+Algeria|אלג׳יריה
+Quito|קיטו|אקוודור
+Estonia|אסטוניה
+Western Sahara|סהרה המערבית
+Eritrea|אריתריאה
+Ethiopia|אתיופיה
+Falkland Islands|איי פוקלנד
+Palikir|פליקיר|מיקרונזיה
+Faroe Islands|איי פארו
+Gabon|גבון
+London|London|בריטניה
+Tbilisi, Georgia|טביליסי|גאורגיה
+French Guiana|גיאנה הצרפתית
+Ghana|גאנה
+Greenland|גרינלנד
+Gambia|גמביה
+Guinea|גינאה
+Equatorial Guinea|גינאה המשוונית
+Athens|Athens|יוון
+Guinea-Bissau|גינאה-ביסאו
+Honduras|הונדורס
+Croatia|קרואטיה
+Haiti|האיטי
+Canary Islands|האיים הקנריים
+Dublin|Dublin|אירלנד
+India|הודו|מומבאי|דלהי|ניו דלהי
+Iraq|עיראק
+Iran|איראן
+Iceland|איסלנד
+Jordan|ירדן
+Kyrgyzstan|קירגיזסטן
+Cambodia|קמבודיה
+Kiribati|קיריבאטי
+Comoros|קומורו
+North Korea|קוריאה הצפונית
+Cayman Islands|איי קיימן
+Kazakhstan|קזחסטן
+Laos|לאוס
+Lebanon|לבנון
+Liechtenstein|ליכטנשטיין
+Sri Lanka|סרי לנקה
+Liberia|ליבריה
+Lesotho|לסוטו
+Lithuania|ליטא
+Latvia|לטביה
+Libya|לוב
+Morocco|מרוקו
+Moldova|מולדובה
+Montenegro|מונטנגרו
+Saint Martin|סן מרטן
+Madagascar|מדגסקר
+Marshall Islands|איי מרשל
+North Macedonia|מקדוניה הצפונית
+Mali|מאלי
+Nay Pyi Taw|Nay Pyi Taw|מיאנמר (בורמה)
+Macao|מקאו
+Northern Mariana Islands|איי מריאנה הצפוניים
+Mauritania|מאוריטניה
+Malawi|מלאווי
+Mozambique|מוזמביק
+Namibia|נמיביה
+New Caledonia|קלדוניה החדשה
+Niger|ניז׳ר
+Norfolk Island|האי נורפוק
+Lagos|Lagos|ניגריה
+Nicaragua|ניקרגואה
+Kathmandu|קטמנדו|נפאל
+Wellington|Wellington|ניו זילנד
+Oman|עומאן
+French Polynesia|פולינזיה הצרפתית
+Palestinian Territory|Palestinian Territory|השטחים הפלסטיניים|פלסטין
+Paraguay|פרגוואי
+Serbia|סרביה
+Rwanda|רואנדה
+Solomon Islands|איי שלמה
+Seychelles|איי סיישל
+Sudan|סודן
+Slovenia|סלובניה
+Slovakia|סלובקיה
+Sierra Leone|סיירה לאון
+Senegal|סנגל
+Somalia|סומליה
+Suriname|סורינאם
+South Sudan|דרום סודן
+Sint Maarten|סנט מארטן
+Syria|סוריה
+Eswatini|אסוואטיני
+Chad|צ׳אד
+Togo|טוגו
+Tajikistan|טג׳יקיסטן
+Timor Leste|טימור-לסטה
+Turkmenistan|טורקמניסטן
+Tunisia|תוניסיה
+Tonga|טונגה
+Turkey|Turkey|טורקיה
+Tuvalu|טובאלו
+Tanzania|טנזניה
+Uganda|אוגנדה
+Washington D.C.|Washington D.C.|ארצות הברית|ארה״ב
+Uruguay|אורוגוואי
+Vatican City|הוותיקן
+Venezuela|ונצואלה
+British Virgin Islands|איי הבתולה הבריטיים
+U.S. Virgin Islands|איי הבתולה של ארצות הברית
+Ho Chi Minh|Ho Chi Minh|וייטנאם
+Vanuatu|ונואטו
+Samoa|סמואה
+Kosovo|קוסובו
+Yemen|תימן
+Zambia|זמביה
+Zimbabwe|זימבבואה
+Chongqing|צ'ונגצ'ינג
+Chengdu|צנגדו
+Guangzhou|גואנגגואו
+Shenzhen|שנג'ן
+Tianjin|טיינג'ין
+Wuhan|ווהאן
+Lahore|לאהור
+Hangzhou|האנגגואו
+Harbin|חרבין
+Dongguan|דונגגוואן
+Nanjing|נאנגינג
+Shenyang|שן-יאנג
+Bengaluru|בנגלור
+Jinan|גינאן
+Hanoi|האנוי
+Dalian|דאליין
+Qingdao|צינגדאו
+Yantai|ינטאי
+Rio de Janeiro|ריו דה זניירו
+Suzhou|סוגואו
+Ahmedabad|אחמדאבאד
+Kunming|קונמינג
+Shijiazhuang|שה-גיאגוואנג
+Changchun|צאנגצון
+St. Petersburg, Russia|סנקט פטרבורג
+Taiyuan|טאי-יואן
+Alexandria|אלכסנדריה
+Kano|קנו
+Cape Town|קייפטאון
+Peshawar|פשאוור
+Jeddah|גדה
+Chennai|צנאי
+Xiamen|שיאמן
+Yangzhou|יאנגצו
+Wuxi|וושי
+Fuzhou|פוג'ואו
+Chittagong|ציטגונג
+Shantou|שנטאו
+Faisalabad|פייסלאבאד
+Yokohama|יוקוהמה
+Ibadan|איבדאן
+Ankara|אנקרה
+Hohhot|חוחחוט
+Tangshan|טאנגשאן
+Rawalpindi|רוואלפינדי
+Durban|דרבן
+Anshan|אנשאן
+Busan|פוסאן
+Pune|פונה
+Datong|דאטונג
+Bursa|בורסה
+Jaipur|גאיפור
+Surabaya|סורביה
+Incheon|אינצ'ון
+İzmir|איזמיר
+Kanpur|קאנפור
+Baotou|באוטואו
+Osaka|אוסקה
+Baoding|באודינג
+Brooklyn|ברוקלין
+Belo Horizonte|בלו הוריזונטה
+Salvador|סלבדור
+Abuja|אבוגה
+Bekasi|בקאסי
+Bandung|באנדונג
+Gujranwala|גוג'ראנוואלה
+Lucknow|לאקנאו
+Xining|שינינג
+Nagpur|נאגפור
+Cali|Cali|סנטיאגו דה קאלי
+Daegu|טגו
+Nanchang|נאנצאנג
+Nagoya|Nagoya|נגויה
+Houston|יוסטון
+Mashhad|משהד
+Gaziantep|גזיאנטפ
+Zhuhai|ג'והאי
+Multan|מולטאן
+Depok|דפוק
+Port Harcourt|פורט הרקורט
+Pretoria|פרטוריה
+Mbuji-Mayi|מבוג'י-מאיי
+Aleppo|חאלב
+Medellín|מדיין
+Ganzhou|גאנגואו
+Hamburg|המבורג
+Sapporo|סאפורו
+Curitiba|קוריטיבה
+Sanaa|צנעא
+Tangerang|טאנגראנג
+Jilin City|גילין
+Tainan|טאינאן
+Kaduna|קדונה
+Omdurman|אומדורמאן
+Davao City|דבאו סיטי
+Thane|טאנה
+Diyarbakır|דיארבקיר
+Santa Cruz de la Sierra|סנטה קרוס דה לה סיירה
+Vadodara|ואדודארה
+Adana|אדנה
+Abu Dhabi|Abu Dhabi|אבו דאבי
+Palembang|פלמבאנג
+Sharjah city|שארגה
+Bhopal|בופאל
+Benin City|בנין סיטי
+Montreal|מונטריאול
+Maracaibo|מרקאיבו
+Caloocan|Caloocan|קלואוקן
+Soweto|סווטו
+Semarang|סמראנג
+Puebla|Puebla|פואבלה
+Barcelona, Spain|ברצלונה
+Patna|פטנה
+Mosul|מוסול
+Rabat|רבאט
+Ludhiana|לודהיאנה
+Erbil|ארביל
+Fukuoka|פוקואוקה
+Wuhu|ווחו
+Santiago de Querétaro|Santiago de Querétaro|קרטרו
+Mecca|מכה
+Philadelphia|פילדלפיה
+Zhaoqing|גאוצינג
+Isfahan|אספהאן
+Kawasaki|Kawasaki|קווסאקי
+Goiânia|גואיאניה
+San Antonio|סן אנטוניו
+Munich|מינכן
+Porto Alegre|פורטו אלגרה
+Manhattan|מנהטן
+Kyoto|קיוטו
+Kayseri|קייסרי
+Kaifeng|קאיפנג
+Karaj|כאראג
+Liuzhou|ליוג'ואו
+Konya|קוניה
+Agra|אגרה
+Tabriz|תבריז
+Kharkiv|חרקוב
+Faridabad|פרידאבאד
+San Diego|סן דייגו
+Gwangju|קוואנגגו
+Fushun|פושון
+Luoyang|לוו-יאנג
+Guadalajara, Mexico|גוודלחרה
+Huế|הואה
+Milan|מילאנו
+Handan|האנדאן
+Jamshedpur|ג'אמשדפור
+Antalya|אנטליה
+Basra|בצרה
+Dallas|דאלאס
+Calgary|קלגרי
+Madinah|Madinah|אל-מדינה
+Yaoundé|יאונדה
+Xiangyang|שיאנג-יאנג
+Kananga|קנאנגה
+Dammam|דמאם
+Shiraz|שיראז
+Kazan|קאזאן
+Jining|גינינג
+Barquisimeto|ברקיסימטו
+Meerut|מיראט
+Karbala|כרבלא
+Mombasa|מומבסה
+Srinagar|סרינגאר
+Barranquilla|ברנקייה
+Chelyabinsk|צליאבינסק
+Hiroshima|הירושימה
+Santiago de los Caballeros|סנטיאגו דה לוס קביירוס
+Shymkent|שימקנט
+Ghaziabad|גאזיאבאד
+Arequipa|ארקיפה
+Aba|אבה
+Amritsar|אמריטסר
+Birmingham, United Kingdom|ברמינגהאם
+Vijayawada|ויגיאוואדה
+Rostov-on-Don|רוסטוב על הדון
+Ufa|אופה
+Ranchi|ראנצי
+Lilongwe|לילונגווה
+Maiduguri|מידוגורי
+Ilorin|אילורין
+Trujillo, Peru|טרוחיו
+Jodhpur|גודפור
+Gwalior|גוואליור
+Gqeberha|Gqeberha|פורט אליזבת
+Mexicali|מקסיקלי
+Campinas|קמפינאס
+Kirkuk|כירכוכ
+Shaoguan|שאוגואן
+Changwon|צנגוון
+Cologne|קלן
+Jacksonville, Florida|גקסונוויל
+Fort Worth|פורט וורת
+Kota, India|קוטה
+San Jose, California|סן חוזה
+Guatemala City|גואטמלה סיטי
+Lviv|לבוב
+Perm|פרם
+Dnipro|דניפרופטרובסק
+Austin|אוסטין
+Rosario, Argentina|רוסאריו
+Eskişehir|אסקישהיר
+São Luís|סאו לואיס
+Cartagena, Colombia|קרטחנה
+Columbus, Ohio|קולומבוס
+Charlotte|שארלוט
+Naples, Italy|נאפולי
+Odesa|אודסה
+Donetsk, Ukraine|דונצק
+Qom|קום
+Krasnodar|קרסנודר
+Natal|נאטאל
+Gurugram|גורגאון
+Marseille|מרסיי
+Teresina|תרזינה
+Jalandhar|ג'לאנדהאר
+Rotterdam|רוטרדם
+Lhasa|להסה
+Johor Bahru|גוהור באהרו
+Turin|טורינו
+Cochabamba|קוצבמבה
+Ahvaz|אהוואז
+San Francisco|סן פרנסיסקו
+Valencia, Spain|ולנסיה
+João Pessoa|ז'ואאו פזואה
+Krakow|קרקוב
+Oran|אוראן
+Vinh|וין
+Seattle|סיאטל
+Homs|חומס
+Tyumen|טיומן
+Erzurum|ארזורום
+Dodoma|דודומה
+Ipoh|איפוה
+Benghazi|בנגאזי
+Morelia|מורליה
+Shah Alam|שה אלם
+Abeokuta|אבאוקוטה
+San Luis Potosí|San Luis Potosí|סן לואיס פוטוסי
+Aguascalientes|אגואסקליינטס
+Zanzibar|זנזיבר סיטי
+Saltillo|סלטיו
+Latakia|לטקיה
+Suez|סואץ
+Agadir|אגאדיר
+Nashville|נאשוויל
+Ta'if|טאיף
+Zaragoza, Spain|סרגוסה
+Seville|Seville|סביליה
+Oklahoma City|אוקלהומה סיטי
+Cotonou|קוטונו
+Gorakhpur|גוראקפור
+Wroclaw|ורוצלב
+Tabuk, Saudi Arabia|תבוכ
+Aracaju|אראקזו
+Acapulco de Juárez|אקפולקו
+Boston|בוסטון
+Portland, Oregon|פורטלנד
+Frankfurt am Main|פרנקפורט
+Palermo, Italy|פלרמו
+Izhevsk|איזבסק
+Las Vegas|לאס וגאס
+Lodz|לודז
+Likasi|ליקאסי
+Memphis|ממפיס
+Piura|פיורה
+Glasgow|גלאזגו
+Düsseldorf|דיסלדורף
+Khabarovsk|חברובסק
+Stuttgart|שטוטגרט
+Chiclayo|ציקלאיו
+Yaroslavl|ירוסלבל
+Gothenburg|Gothenburg|גטבורג
+Benoni|באנוני
+Tuxtla|Tuxtla|טוסטלה גוטיירס
+Kryvyy Rih|Kryvyy Rih|קריבי ריה
+Islamabad|איסלמבאד
+Jamnagar|ג'מנגאר
+Pokhara|פוקארה
+Makhachkala|מחצקלה
+Huambo|הואמבו
+Mar del Plata|מאר דל פלאטה
+Essen|אסן
+Málaga|מלאגה
+Dortmund|דורטמונד
+Baltimore|בולטימור
+Genoa|גנואה
+Manchester, United Kingdom|מנצ'סטר
+Dresden|דרזדן
+Orenburg|אורנבורג
+Albuquerque|Albuquerque|אלבקרקי
+Asmara|אסמרה
+Milwaukee|מילווקי
+Kemerovo|קמרובו
+Bloemfontein|בלומפונטיין
+Sheffield|שפילד
+Santiago de Cuba|סנטיאגו דה קובה
+Pristina|פרישטינה
+Sevastopol|סבסטופול
+Bremen|ברמן
+Tucson|טוסון
+Fresno|פרזנו
+Oujda|וגדה
+Leeds|לידס
+Poznan|פוזנן
+Raqqa|א-רקה
+Québec|קוויבק סיטי
+Antwerp|אנטוורפן
+San Salvador|סן סלוודור
+Van|ואן
+Sacramento|סקרמנטו
+Penza|פנזה
+Kandahar|קנדהאר
+Lyon|ליון
+Nuremberg|נירנברג
+Ujjain|אוג'יין
+Hanover|הנובר
+Edinburgh|אדינבורו
+Macapá|מקאפה
+Toulouse|טולוז
+Atlanta|אטלנטה
+Kikwit|קיקביט
+Florianópolis|פלוריאנופוליס
+Kashgar|קאשגאר
+Leipzig|לייפציג
+Duisburg|דיסבורג
+Homyel|הומל
+Liverpool|ליברפול
+Cheboksary|צבוקסרי
+Port Sudan|פורט סודאן
+Gdansk|גדנסק
+Miami|מיאמי
+Tula|טולה
+Najaf|נגף
+Raleigh|ראלי
+Bristol, United Kingdom|בריסטול
+Kansas City, Missouri|קנזס סיטי
+The Hague|האג
+Long Beach|לונג ביץ
+Kenitra|אל-קניטרה
+Hamah|Hamah|חמה
+Tartus|טרטוס
+Batman|בטמן
+Tel Aviv|תל אביב-יפו
+Cusco|קוסקו
+Matadi|מאטדי
+Al-Hasakah|אל-חסכה
+Luxor|לוקסור
+Tver|טבר
+Christchurch|קרייסטצרץ
+Santos|סנטוס
+Minneapolis|מיניאפוליס
+Panama City, Panama|פנמה סיטי
+Ivanovo|איוואנובו
+Brno|ברנו
+Antofagasta|אנטופגסטה
+Antakya|אנטיוכיה
+Luhansk|לוהנסק
+Szczecin|שצ'צ'ין
+Bologna|בולוניה
+Samsun|סמסון
+Lobito|לוביטו
+Khamis Mushait|ח'מיס מושייט
+Bochum|בוכום
+Kahramanmaraş|קהרמאנמרש
+Wellington, New Zealand|ולינגטון
+Aswan|אסואן
+Iași|יאשי
+Iquitos|איקיטוס
+Utrecht|אוטרכט
+Cardiff|קארדיף
+Bharatpur, Nepal|בהרטפור
+Leicester|לסטר
+Florence, Italy|פירנצה
+Cleveland, Ohio|קליבלנד
+Gedaref|אל-קדריף
+Hrodna|הורדנה
+New Orleans|ניו אורלינס
+Malmö|מאלמה
+Mingora|מינגורה
+Wuppertal|וופרטל
+Ulan-Ude|אולן-אודה
+Vitebsk|ויטבסק
+Taraz|טאראז
+Villahermosa|וייארמוסה
+Mogilev|מוהילב
+Bandar Abbas|בנדר עבאס
+Tarsus|טרסוס
+Alicante|אליקנטה
+Belfast|בלפאסט
+Brest, Belarus|ברסט
+Corrientes|קוריינטס
+Belgorod|בלגורוד
+Toamasina|טומאסינה
+Doha|דוחא
+Nice|ניס
+Kaluga|קלוגה
+Lublin|לובלין
+Orlando|אורלנדו
+Tepic|טפיק
+Nukus|נוקוס
+Ciudad Victoria|סיודד ויקטוריה
+Ganja|גנגה
+Bydgoszcz|בידגושץ
+Smolensk|סמולנסק
+Plovdiv|פלובדיב
+Pavlodar|פבלודר
+Roodepoort|רודפורט
+Nantes|נאנט
+Osh|אוש
+Saransk|סרנסק
+Varna|וארנה
+Constanţa|קונסטנצה
+Thessaloníki|סלוניקה
+Bari, Italy|בארי
+Vitória|ויטוריה
+Cincinnati|סינסינטי
+Münster, Germany|מינסטר
+Mannheim|מנהיים
+Vladikavkaz|ולדיקווקז
+Posadas|פוסאדאס
+Pittsburgh|פיטסבורג
+Graz|גראץ
+Saint Paul, Minnesota|סיינט פול
+Ciudad del Este|סיודד דל אסטה
+Rosetta|רשיד
+Augsburg|אאוגסבורג
+Valladolid, Spain|ואיאדוליד
+Newcastle upon Tyne|ניוקאסל
+Fergana|פרגנה
+Bahía Blanca|באיה בלנקה
+Grozny|גרוזני
+Boma|בומה
+Białystok|Białystok|ביאליסטוק
+Rufisque|רופיסקה
+Murmansk|מורמנסק
+Lincoln, Nebraska|לינקולן
+Bergen, Norway|ברגן
+Tambov|טמבוב
+Vigo|ויגו
+Semey|סמיי
+Thanjavur|תנג'אבור
+Adıyaman|אדיאמן
+Resistencia|רסיסטנסיה
+Kaunas|קובנה
+Machala|מצאלה
+Wiesbaden|ויסבאדן
+Katowice|קטוביץ
+Cluj-Napoca|קלוז-נאפוקה
+Tacna|טאקנה
+Haifa|חיפה
+Brighton, United Kingdom|ברייטון
+Karlsruhe|קרלסרוהה
+Chernihiv|צ'רניהיב
+Valparaíso, Chile|ולפראיסו
+Purnia|פורניה
+Newark, New Jersey|ניוארק
+Ostrava|אוסטרבה
+Sfax|ספקס
+Madison, Wisconsin|מדיסון
+Bukhara|בוכרה
+Wollongong|וולונגונג
+St Louis, Missouri|סנט לואיס
+Poltava|פולטבה
+Petrozavodsk|פטרוזבודסק
+Qarshi|קרשי
+Kostroma|קוסטרומה
+Yamoussoukro|יאמוסוקרו
+Strasbourg|שטרסבורג
+Polokwane|פולוקוואנה
+Deir ez-Zor|דיר א-זור
+Gijón|חיחון
+Derby, United Kingdom|דרבי
+Petah Tikva|פתח תקווה
+Dessie|דסה
+Gelsenkirchen|גלזנקירכן
+Cherkasy|צרקאסי
+Southampton|סאות'המפטון
+Bordeaux|בורדו
+Aachen|אאכן
+Gent|Gent|גנט
+Chernivtsi|צרנוביץ
+Riobamba|ריובמבה
+Sivas|סיווס
+Quilmes|קילמס
+Zhytomyr|ז'יטומיר
+Chandler|צ'נדלר
+Tampere|טמפרה
+Mahajanga|מאהאזאנגה
+Plymouth, United Kingdom|פלימות'
+Rishon LeZiyyon|ראשון לציון
+Buffalo|באפלו
+San Salvador de Jujuy|סן סלבדור דה חוחוי
+Gdynia|גדיניה
+Sumy|סומי
+Oaxaca|Oaxaca|אואחאקה
+Braşov|ברשוב
+Porto|פורטו
+Kiel|קיל
+Santiago del Estero|סנטיאגו דל אסטרו
+Sétif|סטיף
+Jimma|ג'ימה
+Timişoara|טימישוארה
+A Coruña|א קורוניה
+Montpellier|מונפלייה
+Częstochowa|צנסטוחובה
+Chemnitz|קמניץ
+Coro|קורו
+Puerto Montt|Puerto Montt|פוארטו מונט
+Syktyvkar|סיקטיבקר
+Groningen|חרונינגן
+Braunschweig|בראונשווייג
+Magdeburg|מגדבורג
+Trabzon|טרבזון
+Arica|אריקה
+Klang|קלנג
+Lille|ליל
+Garland|גרלנד
+Irving|אירווין
+Eindhoven|איינדהובן
+Batumi|בטומי
+Georgetown, Guyana|גורגטאון
+Craiova|קראיובה
+Kigoma|קיגומה
+Fremont, California|פרמונט
+Abadan|אבאדאן
+Neuquén|נאוקן
+Bnei Brak|בני ברק
+Ashdod|אשדוד
+Netanya|נתניה
+Rennes|רן
+Baton Rouge|באטון רוז
+Richmond, Virginia|ריצמונד|ריצ'מונד
+Blagoveshchensk, Amur Oblast|בלאגובשצנסק
+Košice|קושיצה
+Kremenchuk|קרמנצוג
+Sucre, Bolivia|סוקרה
+Puerto Vallarta|פוארטו ואיארטה
+Cork|קורק
+Concepción, Chile|קונספסיון
+Ramadi|רמאדי
+Mainz|מיינץ
+Velikiy Novgorod|Velikiy Novgorod|נובגורוד
+Formosa, Argentina|פורמוסה
+Kanchipuram|קנצ'יפוראם
+Sousse|סוסה
+Banja Luka|באניה לוקה
+Oviedo, Spain|אוביידו
+Erfurt|ארפורט
+Eluru|אלורו
+Galaţi|גאלץ
+Trondheim|טרונדהיים
+Oulu|אואולו
+Salt Lake City|סולט לייק סיטי
+Novi Sad|נובי סאד
+Linz|לינץ
+Des Moines, Iowa|דה מוין
+Târgu Mureş|טרגו מורש
+Lübeck|ליבק
+Santa Cruz de Tenerife|סנטה קרוס דה טנריפה
+Burgas|בורגס
+Pskov|פסקוב
+Beni Mellal|בני מלל
+Sidi Bel Abbes|סידי בל-עבאס
+Portsmouth, United Kingdom|פורטסמות'
+Oxnard|אוקסנארד
+Turku|טורקו
+Trieste|טריאסטה
+Moreno Valley|מורנו ואלי
+Las Tunas|ויקטוריה דה לאס טונאס
+Bandundu Province|באנדונדו
+Cabo San Lucas|קאבו סן לוקאס
+Little Rock|ליטל רוק
+Debrecen|דברצן
+Al Khums|אל-חומס
+Geneva|זנבה
+Tallahassee|טאלאהאסי
+Charleroi|שרלרואה
+Iquique|איקיקה
+Yuzhno-Sakhalinsk|יוזנו-סחלינסק
+Aberdeen, United Kingdom|אברדין
+Rzeszów|זשוב
+Rostock|רוסטוק
+Kassel|קאסל
+Torun|טורון
+Almería|אלמריה
+Durrës|דורס
+La Plata, Argentina|לה פלאטה
+Montgomery, Alabama|מונטגומרי
+Liège|לייז
+Kielce|קיילצה
+Providence|פרובידנס
+Pilsen|פילזן
+Cienfuegos|סיינפואגוס
+Beersheba|באר שבע
+Le Havre|לה הבר
+Bilbeis|בילביס
+Potsdam|פוטסדם
+Breda|ברדה
+Oradea|אוראדיה
+Saarbrücken|זארבריקן
+Petropavlovsk-Kamchatskiy|פטרופבלובסק-קמצטסקי
+Odense|אודנזה
+Ploieşti|פלוישטי
+Edirne|אדירנה
+Jizzax|Jizzax|דזיזק
+Basel|בזל
+Nijmegen|ניימכן
+Uppsala|אופסלה
+Saint-Étienne|סנט אטיין
+Karaman|קאראמאן
+San Miguel de Allende|סן מיגל דה איינדה
+Santander|סנטנדר
+Tlemcen|תלמסאן
+Shimla|שימלה
+Isparta|אספרטה
+Klaipėda|קליפדה
+Chetumal|צטומל
+Toulon|טולון
+Angers|אנזה
+Tonk|טונק
+Zenica|זניצה
+Corona, California|קורונה
+Piraeus|פיראוס
+Sidon|צידון
+Haarlem|הארלם
+Arnhem|ארנהם
+Oxford, United Kingdom|אוקספורד
+Uzhhorod|אוז'הורוד
+Dijon|דיזון
+Oldenburg|אולדנבורג
+Grenoble|גרנובל
+George Town, Malaysia|גורג טאון
+Hayward|הייוורד
+Salzburg|זלצבורג
+Río Cuarto|ריו קוארטו
+Tiraspol|טירספול
+York, United Kingdom|יורק
+Örebro|ארברו
+Vidisha|וידישה
+Tema|טמה
+Port Louis|פור לואי
+Saint-Denis, Reunion|סנט דניס
+Brăila|בראילה
+La Serena|לה סרנה
+Miskolc|מישקולץ
+Limassol|לימסול
+Jackson, Mississippi|גקסון
+Pomona|פומונה
+Cairns|קיירנס
+Regensburg|רגנסבורג
+Logroño|לוגרוניו
+Escondido|אסקונדידו
+Playa del Carmen|פלאיה דל כרמן
+Split|ספליט
+Agadez|אגדז
+Cagliari|קליארי
+Kerch|קרץ
+Nîmes|נים
+Dundee, United Kingdom|דנדי
+Ciudad Delicias|דליסיאס
+Clermont-Ferrand|קלרמון-פראן
+Manama|מנאמה
+Aix-en-Provence|אקס-אן-פרובאנס
+Cambridge, United Kingdom|קיימברידג'
+Pécs|פץ
+Le Mans|לה מאן
+Çanakkale|צנקלה
+Torrance|טורנס
+Heidelberg, Germany|היידלברג
+Amiens|אמיין
+Aalborg|אולבורג
+Shahrisabz|שאחריסאבז
+Kimberley|קימברלי
+Maykop|מייקופ
+Tours|טור
+Tobruk|טוברוק
+Piteşti|פיטשט
+Potosí|פוטוסי
+Limoges|לימוז
+Korolyov, Russia|קורוליוב
+Lausanne|לוזאן
+Kairouan|קירואן
+Bizerte|ביזרטה
+Praia|פראיה
+Negombo|נגומבו
+Sibiu|סיביו
+Warren, Michigan|וורן
+Würzburg|וירצבורג
+Valdivia|ואלדיביה
+Olmaliq|אלמליק
+High Wycombe|היי וייקומב
+Innsbruck|אינסברוק
+Kombolcha|כומבולצ'ה
+Sterling Heights|סטרלינג הייטס
+Surat Thani|סוראט טהאני
+Isidro Casanova|איסידרו קסנובה
+Ajdabiya|אגדאביא
+Udon Thani|אודון תאני
+New Haven, Connecticut|ניו הייבן
+Roseville, California|רוזוויל
+Colchester, United Kingdom|קולצ'סטר
+Umeå|אומאו
+Tokat|Tokat|טוקט
+Bat Yam|בת ים
+Zacatecas|Zacatecas|סקטקס
+Idlib|אדלב
+Besançon|בזאנסון
+Koidu|קואדו
+Västerås|וסטרוס
+Opole|אופולה
+Wau|ואו
+Chiang Mai|צ'אנג מאי
+Kent, Washington|קנט
+East Los Angeles|מזרח לוס אנג'לס
+Topeka|טופיקה
+Willemstad|וילמסטאד
+Metz|מץ
+Cherkessk|צרקסק
+Maastricht|מאסטריכט
+Tekirdağ|טקירדא
+Victorville|ויקטורוויל
+Göttingen|גטינגן
+Bern|Bern|ברן
+Lahti|לאהטי
+Siracusa|סירקוזה
+Stara Zagora|סטארה זאגורה
+Ruse|Ruse|רוסה
+Hartford|הרטפורד
+Berkeley|ברקלי
+Trento, Italy|טרנטו
+Ulm|אולם
+Leiden|ליידן
+Fujairah|פוג'יירה
+Cheltenham|צ'לטנהאם
+Huaraz|ואראס
+Brugge|Brugge|ברוז
+Setúbal|סטובל
+Independence, Missouri|אינדפנדנס
+Kristiansand|כריסטיאנסנד
+Kyzyl|קיזיל
+Cadiz, Spain|קדיס
+El Monte, California|אל מונטה
+Chittorgarh|צ'יטורגר
+Orléans, France|אורליאן
+Rouen|רואן
+Westminster, Colorado|וסטמינסטר
+Round Rock|ראונד רוק
+Ar Rifa|Ar Rifa|רפאע
+Arvada|ארבאדה
+Vlorë|ולורה
+Amasya|אמסיה
+Balkh|בלך
+Gorzów Wielkopolski|גוזוב ויילקופולסקי
+Springfield, Missouri|ספרינגפילד
+Downey|דאוניי
+Dumaguete|דומגטה
+Lansing, Michigan|לאנסינג
+Satu Mare|סטו מארה
+Elgin, Illinois|אלגין
+Ballarat|בלאראט
+Kandy|קאנדי
+Inglewood|אינגלווד
+Namur|נאמור
+Perpignan|פרפיניאן
+Lowell|לוול
+Caen|קן
+Gresham|גרשם
+Antioch|אנטיוק
+Bender|Bender|טיגינה
+Mbombela|נלספרייט
+Kufa|כופה
+Pisa|פיזה
+Sutton Coldfield|סאטון קולדפילד
+Castelar|קסטלאר
+Pompano Beach|פומפנו ביץ'
+Basingstoke|בייסינגסטוק
+Bolzano|בולצנו
+Norwalk, California|נורווק
+Elista|אליסטה
+Sirte|סירת
+Drammen|דראמן
+Funchal|פונשל
+Jena|יינה
+Mostar|מוסטר
+Lakeland|לייקלנד
+Helsingborg|הלסינגבורג
+Clovis, California|קלוביס
+Roorkee|רורקי
+Male|מאלה
+Brandon, Florida|ברנדון
+Buzău|בוזאו
+Francistown|פרנסיסטאון
+West Bromwich|וסט ברומיץ'
+Bendigo|בנדיגו
+Liberec|ליברץ
+Bath|באת
+Khanty-Mansiysk|חנטי-מנסיסק
+Dartmouth|דארטמות
+Albany, New York|אולבני
+Vista|ויסטה
+Red Deer|רד דיר
+Klagenfurt am Wörthersee|Klagenfurt am Wörthersee|קלגנפורט
+Udine|אודינה
+Trier|טריר
+Bridgetown|ברידג'טאון
+Fort-de-France|פור-דה-פראנס
+Suva|סובה
+Moroni|מורוני
+Kuwait City|כווית סיטי
+Honiara|הוניארה
+Port Vila|פורט וילה
+Oranjestad|אורנייסטאד
+Kingstown|קינגסטאון
+Nuku‘alofa|Nuku‘alofa|נוקואלופה
+Andorra la Vella|אנדורה לה וולה
+Castries|קסטריז
+Charlotte Amalie|שרלוט אמאלי
+Roseau|רוזו
+Saint Peter Port|סנט פיטר פורט
+Nuuk|נואוק
+Belmopan|בלמופן
+Avarua|אוורואה
+Tórshavn|טורסהאבן
+Basseterre|באסטר
+Basse-Terre|באס טר
+Road Town|רואוד טאון
+Valletta|ולטה
+Cockburn Town|קוקבורן טאון
+Longyearbyen|לונגיירבין
+The Valley|הוואלי
+Ciudad de la Paz|סיודאד דה לה פאס
+Philipsburg|פיליפסבורג
+Yaren|Yaren|יארן
+Adamstown|אדמסטאון
+Grytviken|גריטוויקן
+Pacific|לוס אנג׳לס
+Mountain|דנוור
+US Central|שיקגו
+Eastern|ניו יורק
+Ceuta|סאוטה
+Rio Gallegos|ריו גאייגוס
+Jujuy|חוחוי
+Eirunepe|אירונפי
+Noronha|נורוניה
+Dawson|דוסון
+Inuvik|אינוויק
+Fort Nelson|פורט נלסון
+Dawson Creek|דוסון קריק
+Creston|קרסטון
+Swift Current|סוויפט קרנט
+Cambridge Bay|קיימברידג׳ ביי
+Resolute|רזולוט
+Rankin Inlet|רנקין אינלט
+Coral Harbour|אטיקוקן
+Moncton|מונקטון
+Goose Bay|גוס ביי
+Glace Bay|גלייס ביי
+Blanc-Sablon|בלאן-סבלון
+Coyhaique|קויאיקה
+Thule|תולה
+Scoresbysund|סקורסביסונד
+Danmarkshavn|דנמרקסהוון
+St Kitts|סנט קיטס
+Cayman|קיימן
+Bahia Banderas|באהיה דה בנדרס
+Ojinaga|אוג׳ינאגה
+Miquelon|מיקלון
+Lower Princes|לואוור פרינסס קוורטר
+Grand Turk|גרנד טורק
+Adak|אדאק
+Nome|נום
+Yakutat|יקוטאט
+Sitka|סיטקה
+Metlakatla|מטלקטלה
+Menominee|מנומיני
+St Vincent|סנט וינסנט
+Tortola|טורטולה
+St Thomas|סנט תומאס
+Famagusta|פמגוסטה
+Hovd|חובד
+Khandyga|חנדיגה
+Sakhalin|סחלין
+Ust-Nera|אוסט-נרה
+Srednekolymsk|סרדנייקולימסק
+Faeroe|פארו
+South Georgia|דרום ג׳ורג׳יה
+Eucla|יוקלה
+Broken Hill|ברוקן היל
+Lindeman|לינדמן
+Lord Howe|אי הלורד האו
+Busingen|ביזינגן
+Cocos|קוקוס|איי קוקוס (קילינג)
+Christmas|האי כריסטמס
+Chagos|צ׳אגוס
+Mahe|מהא
+Kerguelen|קרגוולן
+Easter|אי הפסחא
+Truk|צ׳וק
+Ponape|פונפיי
+Kosrae|קוסרה
+Enderbury|קנטון
+Kiritimati|קיריטימאטי
+Kwajalein|קוואג׳ליין
+Chatham|צ׳אטהאם
+Marquesas|איי מרקיז
+Gambier|איי גמבייה
+Bougainville|בוגנוויל
+Guadalcanal|גוודלקנאל
+Fakaofo|פקאופו
+Tongatapu|טונגטאפו
+Midway|מידוויי
+Wake|וייק
+Efate|אפטה
+Wallis|ווליס
+Ascension Island|האי אסנשן
+Antigua & Barbuda|אנטיגואה וברבודה
+Antarctica|אנטארקטיקה
+Bosnia & Herzegovina|בוסניה והרצגובינה
+Bouvet Island|האי בובה
+Congo - Kinshasa|קונגו - קינשאסה
+Congo - Brazzaville|קונגו - ברזאויל
+Clipperton Island|האי קליפרטון
+Sark|סרק
+Diego Garcia|דייגו גרסיה
+Ceuta & Melilla|סאוטה ומלייה
+European Union|האיחוד האירופי
+Eurozone|גוש האירו
+South Georgia & South Sandwich Islands|ג׳ורג׳יה הדרומית ואיי סנדוויץ׳ הדרומיים
+Hong Kong SAR China|הונג קונג (אזור מנהלי מיוחד של סין)
+Heard Island & McDonald Islands|איי הרד ומקדונלד
+British Indian Ocean Territory|הטריטוריה הבריטית באוקיינוס ההודי
+St. Kitts & Nevis|סנט קיטס ונוויס
+Macao SAR China|מקאו (אזור מנהלי מיוחד של סין)
+St. Pierre & Miquelon|סנט פייר ומיקלון
+Outlying Oceania|טריטוריות באוקיאניה
+Svalbard & Jan Mayen|סבאלברד ויאן מאיין
+São Tomé & Príncipe|סאו טומה ופרינסיפה
+Tristan da Cunha|טריסטן דה קונה
+Turks & Caicos Islands|איי טרקס וקייקוס
+French Southern and Antarctic Lands|הטריטוריות הדרומיות של צרפת
+Tokelau|טוקלאו
+Trinidad & Tobago|טרינידד וטובגו
+U.S. Outlying Islands|האיים המרוחקים הקטנים של ארה״ב
+United Nations|האומות המאוחדות
+St. Vincent & Grenadines|סנט וינסנט והגרנדינים
+Wallis & Futuna|איי ווליס ופוטונה
+Pseudo-Accents|מבטאים חלקיים
+Pseudo-Bidi|דו-כיווני חלקי
+Unknown Region|אזור לא ידוע

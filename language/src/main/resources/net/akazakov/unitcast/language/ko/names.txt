@@ -139,6 +139,9 @@ diopter|디옵터|dpt|
 =KGS||솜
 =KWD||디나르
 =BTC||비트코인
++second|초로,몇 초
++minute|분으로,몇 분
++hour|시간으로,몇 시간
 %average|평균
 %julian|율리우스년
 %twelfth|365일의 12분의 1

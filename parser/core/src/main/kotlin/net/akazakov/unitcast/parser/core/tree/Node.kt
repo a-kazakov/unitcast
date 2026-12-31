@@ -116,6 +116,8 @@ public data class TimeOfDay(
     override val span: Span,
     /** Whether its word is of a clock that starts to count at another hour, which shows each number twice a day. */
     val isShifted: Boolean = false,
+    /** Whether the text shows an hour that only a clock of the whole day has: zero, or one after twelve. */
+    val isOfWholeDay: Boolean = false,
 ) : Node()
 
 /** The moment when the clocks of a [zone] show [dateTime]. A gap or an overlap of the clocks is not resolved here. */

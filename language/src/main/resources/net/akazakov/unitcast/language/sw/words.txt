@@ -1,5 +1,5 @@
 # The Swahili words. The header of ../common/words.txt explains the lines.
-silent: ngapi, ni ngapi, ni kiasi gani, kiasi gani, bei gani, je, badilisha, badili, geuza, kokotoa, hesabu, tafadhali, ni sawa na ngapi, tarehe, mshahara, mshahara wa, takriban, karibu, kama, zote, punguzo, punguzo la, kiwango cha, thamani ya, bei ya
+silent: ngapi, ni ngapi, ni kiasi gani, kiasi gani, bei gani, je, badilisha, badili, geuza, kokotoa, hesabu, tafadhali, ni sawa na ngapi, tarehe, mshahara, mshahara wa, takriban, karibu, kama, zote, kiwango cha, thamani ya, bei ya
 # --- words of rules
 per: kwa, kwa kila, kila, kwa kila mmoja
 per-after: -
@@ -17,7 +17,7 @@ off: punguzo kwa, punguzo kwenye, punguzo la bei ya
 percent-off: kwa, kwa bei ya
 off-after: punguzo
 off-before: punguzo la, punguzo
-by: kwa, mara, x
+by: kwa, mara
 choose: -
 at: saa ya, kwa, kwa bei ya, kwa kasi ya, kwa mwendo wa, kwa mwendokasi wa, tarehe, siku ya, mnamo, majira ya
 at-after: -
@@ -70,9 +70,9 @@ last: iliyopita, uliopita, lililopita
 place-ending: -
 place Washington D.C.: Washington
 place London: Uingereza
-place Dar es Salaam: Dar
+place Dar es Salaam: Dar es Salaam, Dar
 place Mecca: Maka, Makka
-place New York: Marekani
+place New York: New York, Marekani
 # --- arithmetic
 plus: jumlisha, kujumlisha, ongeza, ukijumlisha, jumlisha na
 minus: toa, kutoa, ukitoa, ondoa, punguza, pungufu, hasi, kwa punguzo la, lenye punguzo la, toa punguzo la

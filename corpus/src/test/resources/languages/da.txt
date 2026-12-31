@@ -1,0 +1,102 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 miles i km | 5 miles → kilometers
+hvor mange km er 5 miles | 5 miles → kilometers
+hvor mange km er der på 5 engelske mil | 5 miles → kilometers
+1,80 m i fod | 1,80 meters → feet
+6 fod 2 tommer i cm | 6 feet + 2 inches → centimeters
+150 pund i kg | 150 pounds → kilograms
+2,5 kilo i pund | 2,5 kilograms → pounds
+3 dl i ml | 3 deciliters → milliliters
+2 spsk i ml | 2 US tablespoons → milliliters
+85 kvm i kvadratfod | 85 meters^2 → feet^2
+85 kvadratmeter i kvadratfod | 85 meters^2 → feet^2
+3 hektar i m2 | 3 hectares → meters^2
+2 kubikmeter i liter | 2 meters^3 → liters
+37 grader i fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+350 grader fahrenheit i celsius | 350 degrees Fahrenheit → degrees Celsius
+200 °C i °F | 200 degrees Celsius → degrees Fahrenheit
+500 kr i euro | 500 DKK → EUR
+100 dollar i kroner | 100 USD → kroner (DKK)
+20 pund i kroner | 20 GBP → kroner (DKK)
+200 svenske kroner i danske kroner | 200 SEK → DKK
+500 norske kr i danske kr | 500 NOK → DKK
+1.250,50 kr. i euro | 1250,50 DKK → EUR
+femten hundrede kroner i euro | 1500 DKK → EUR
+to millioner kroner i dollar | 2.000.000 DKK → dollar (USD)
+3,5 mio. kr. i euro | 3.500.000 DKK → EUR
+halvanden million kroner i euro | 1.500.000 DKK → EUR
+20% af 500 | 20% × 500
+25 pct. af 240 kr. | 25% × 240 DKK
+20% rabat på 800 kr | 800 DKK − 20% × 800 DKK
+800 kr med 20% rabat | 800 DKK − 20% × 800 DKK
+800 kr plus 25% | 800 DKK + 25% × 800 DKK
+90 km i timen i m/s | 90 kilometers/hour → meters/second
+120 km/t i mph | 120 kilometers/hour → miles/hour
+150 kr. i timen * 8 timer | 150 DKK/hour × 8 hours
+150 kr/t i 8 timer | 150 DKK/hour × 8 hours
+150 kr pr. time i 8 timer | 150 DKK/hour × 8 hours
+39 kr kiloet | 39 DKK/kilogram
+39,95 kr/kg for 300 g | 39,95 DKK/kilogram × 300 grams
+35.000 kr om måneden i euro | 35.000 DKK/30 days → EUR/30 days
+240 km ved 80 km/t | 240 kilometers ÷ 80 kilometers/hour
+1200 kr delt på 4 personer | 1200 DKK ÷ 4 people
+kl. 15:00 i Tokyo | December 30, 2026, 15:00 Berlin → Tokyo
+15:00 Tokyo tid | December 31, 2026, 15:00 Tokyo
+klokken 9:00 dansk tid i New York | December 30, 2026, 9:00 Copenhagen → New York
+hvad er klokken i Tokyo | December 30, 2026, 19:00 Berlin → Tokyo
+hvad er klokken i New York | December 30, 2026, 19:00 Berlin → New York
+tid i London | December 30, 2026, 19:00 Berlin → London (December 30, 2026, 18:00 London, United Kingdom)
+i morgen kl. 15:00 | December 31, 2026, 15:00 Berlin
+lørdag kl. 20:00 | January 2, 2027, 20:00 Berlin
+15. januar 2026 | January 15, 2026
+15/1/2026 | January 15, 2026
+d. 1. maj 2027 | May 1, 2027
+om 3 dage | December 30, 2026 + 3 days
+for 3 dage siden | December 30, 2026 − 3 days
+to uger siden | December 30, 2026 − 2 weeks
+om en time | December 30, 2026, 19:00 Berlin + 1 hour
+næste mandag | January 4, 2027
+fra 9:00 til 17:30 | 17:30 − 9:00
+femogtyve gange fire | 25 × 4
+hundrede divideret med fire | 100 ÷ 4
+2 opløftet til 10 | 2^10
+5 i anden | 5^2
+kvadratroden af 81 | sqrt(81)
+kubikroden af 27 | cbrt(27)
+sinus af 30 grader | sin(30 degrees)
+halvanden time i minutter | 1,5 hours → minutes
+to en halv time i minutter | 2,5 hours → minutes
+et kvarter i sekunder | 15 minutes → seconds
+tre kvarter i minutter | 45 minutes → minutes
+halvdelen af 50 | 1 ÷ 2 × 50
+en tredjedel af 90 | 1 ÷ 3 × 90
+4 gange 5 meter | 4 × 5 meters
+150 hk i kW | 150 metric horsepower → kilowatts
+5 liter på 100 km i mpg | 5 liters/100 kilometers → miles/US gallon
+2 t 45 min i minutter | 2 hours + 45 minutes → minutes
+200 W i 3 timer i kWh | 200 watts × 3 hours → kilowatt-hours
+3 stk. à 25 kr | 3 pieces × 25 DKK/piece
+3 gange 200 kr | 3 × 200 DKK
+hvor mange gram er et pund | 1 pound → grams
+hvor mange cm er en tomme | 1 inch → centimeters
+på mandag | January 4, 2027
+kr. 100 i euro | 100 DKK → EUR
+kr 100 | 100 DKK
+10% på 200 kr | 10% × 200 DKK
+syv en halv time i minutter | 7,5 hours → minutes
+en time og et kvarter | 1 hour + 15 minutes
+i aften kl. 8 | December 30, 2026, 20:00 Berlin
+fra 8.15 til 16.45 | 16:45 − 8:15
+dage tilbage til 1. juni | June 1, 2027 − December 30, 2026 → days
+antal dage til 5. maj | May 5, 2027 − December 30, 2026 → days
+300 svenske kroner i danske | 300 SEK → DKK
+hvor mange minutter er der på en time | 1 hour → minutes
+rabat 20% på 80 | 80 − 20% × 80
+80 med 20% rabat | 80 − 20% × 80
+fra 18.00 til 06.00 | December 31, 2026, 6:00 Berlin − December 30, 2026, 18:00 Berlin
+fra 17.00 til 08.00 | December 31, 2026, 8:00 Berlin − December 30, 2026, 17:00 Berlin
+5 kr 50 øre | 5 DKK + 50 Danish øre
+1,5 kr i øre | 1,5 DKK → Danish øre
+fra kl. 18 til 6 | December 31, 2026, 6:00 Berlin − December 30, 2026, 18:00 Berlin
+fra kl. 17.00 til 8.00 | December 31, 2026, 8:00 Berlin − December 30, 2026, 17:00 Berlin
+fra 18:00 til 6 | December 31, 2026, 6:00 Berlin − December 30, 2026, 18:00 Berlin

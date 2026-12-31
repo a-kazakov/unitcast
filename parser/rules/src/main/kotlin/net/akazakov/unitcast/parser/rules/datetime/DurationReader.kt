@@ -7,8 +7,10 @@ import net.akazakov.unitcast.parser.core.rule.LiteralMatch
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
+import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.token.inUnit
 import java.math.BigDecimal
 
 /** Reads durations that are written with colons. */
@@ -20,30 +22,35 @@ internal class DurationReader(private val scope: LiteralScope) {
 
     /** Digits with a colon where a time of day has no meaning. Before a divisor, as in a pace, they are short. */
     private fun readAlone(clock: ClockMatch): LiteralMatch? {
-        val span = scope.span(scope.start, clock.end)
+        val span = scope.span(scope.start, clock.digitsEnd)
         val algebra = scope.context.algebra
-        return clock.duration(scope.context.moments.clock, isShort = isDivisorAt(clock.end))?.let { numbers ->
+        return clock.duration(scope.context.moments.clock, isShort = isDivisorAt(clock.digitsEnd))?.let { numbers ->
             val sum = numbers.filter { (number) -> number.signum() > 0 }.ifEmpty { numbers.take(1) }
                 .map { (number, unit) -> algebra.quantity(Operand.number(number, span), unit) }
                 .reduce { sum, next -> sum.then { left -> next.then { right -> algebra.add(left, right) } } }
-            LiteralMatch(clock.end, sum, isLastResort = true)
+            LiteralMatch(clock.digitsEnd, sum, isLastResort = true)
         }
     }
 
     private fun isDivisorAt(index: Int): Boolean {
         val slash = (index + 1).takeIf { (scope.token(index) as? Token.Symbol)?.text == "/" }
         val divisor = scope.roleAt(index, DateTimeRule.per)?.end ?: slash
-        return divisor != null && scope.unitsAt(divisor).isNotEmpty()
+        return divisor != null && scope.unitsAt(divisor).firstOrNull()?.isDuration() == false
     }
 
-    /** Digits with a colon before a unit of duration are a number of it and its sixtieths. */
+    /**
+     * Digits with a colon before a unit of duration are a number of it and its sixtieths, if its form does not say that
+     * they are to be converted.
+     */
     private fun readWithUnit(clock: ClockMatch): List<LiteralMatch> {
-        val span = scope.span(scope.start, clock.end)
-        return scope.unitsAt(clock.end).mapNotNull { unit ->
+        val span = scope.span(scope.start, clock.digitsEnd)
+        val isTarget = scope.roleAt(clock.digitsEnd, inUnit) != null
+        val units = if (isTarget) emptyList() else scope.unitsAt(clock.digitsEnd)
+        return units.mapNotNull { unit ->
             unit.toLiteral { written ->
                 val sixtieths = clock.sixtieths
                 when {
-                    !startsWithDuration(written) -> null
+                    !written.startsWithDuration() -> null
                     sixtieths == null -> Outcome.Rejected(Reason.InvalidNumber)
                     else -> numberOf(sixtieths, span).then { scope.context.algebra.quantity(it, written) }
                 }
@@ -51,8 +58,11 @@ internal class DurationReader(private val scope: LiteralScope) {
         }
     }
 
-    private fun startsWithDuration(unit: WrittenUnit): Boolean {
-        val first = unit.expression.factors.first()
+    private fun ScopeMatch<WrittenUnit>.isDuration(): Boolean =
+        toLiteral { if (it.startsWithDuration()) Outcome.Rejected(Reason.Syntax) else null } != null
+
+    private fun WrittenUnit.startsWithDuration(): Boolean {
+        val first = expression.factors.first()
         return first.exponent == 1 && first.unit.dimension == scope.context.moments.duration
     }
 

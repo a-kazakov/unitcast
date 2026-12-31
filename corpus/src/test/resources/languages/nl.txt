@@ -49,7 +49,7 @@ anderhalf miljoen euro in dollars | 1.500.000 EUR → USD
 tweeënhalf uur in minuten | 2,5 hours → minutes
 1 uur 30 min in minuten | 1 hour + 30 minutes → minutes
 een half uur in seconden | (1 ÷ 2) hours → seconds
-drie kwartier in minuten | 0,75 hours → minutes
+drie kwartier in minuten | 45 minutes → minutes
 15:00 Tokio | December 31, 2026, 15:00 Tokyo
 15 uur in Tokio | December 30, 2026, 15:00 Berlin → Tokyo
 15:00 Tokio tijd | December 31, 2026, 15:00 Tokyo
@@ -108,3 +108,6 @@ hoeveel gram in een pond | 1 pound → grams
 hoeveel cm is een inch | 1 inch → centimeters
 hoeveel gram is het kilo | 1 kilogram → grams
 hoeveel is dollar in euro | 1 USD → EUR
+korting 20% op 80 | 80 − 20% × 80
+korting van 20% op 80 | 80 − 20% × 80
+80 met 20% korting | 80 − 20% × 80

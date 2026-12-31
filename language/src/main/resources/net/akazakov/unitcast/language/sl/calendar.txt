@@ -1,0 +1,174 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: SI , . day 24
+latin: yes
+plural one: v = 0 and i % 100 = 1
+plural two: v = 0 and i % 100 = 2
+plural few: v = 0 and i % 100 = 3..4 or v != 0
+month 1: januar, jan., jan
+month 2: februar, feb., feb
+month 3: marec, mar., mar
+month 4: april, apr., apr
+month 5: maj
+month 6: junij, jun., jun
+month 7: julij, jul., jul
+month 8: avgust, avg., avg
+month 9: september, sep., sep
+month 10: oktober, okt., okt
+month 11: november, nov., nov
+month 12: december, dec., dec
+weekday 1: ponedeljek, pon., pon
+last-weekday 1: prejšnji ponedeljek
+this-weekday 1: ta ponedeljek
+next-weekday 1: naslednji ponedeljek
+weekday 2: torek, tor., tor
+last-weekday 2: prejšnji torek
+this-weekday 2: ta torek
+next-weekday 2: naslednji torek
+weekday 3: sreda, sre., sre, sredo
+last-weekday 3: prejšnjo sredo
+this-weekday 3: to sredo
+next-weekday 3: naslednjo sredo
+weekday 4: četrtek, čet., čet
+last-weekday 4: prejšnji četrtek
+this-weekday 4: ta četrtek
+next-weekday 4: naslednji četrtek
+weekday 5: petek, pet.
+last-weekday 5: prejšnji petek
+this-weekday 5: ta petek
+next-weekday 5: naslednji petek
+weekday 6: sobota, sob., sob, soboto
+last-weekday 6: prejšnjo soboto
+this-weekday 6: to soboto
+next-weekday 6: naslednjo soboto
+weekday 7: nedelja, ned., ned, nedeljo
+last-weekday 7: prejšnjo nedeljo
+this-weekday 7: to nedeljo
+next-weekday 7: naslednjo nedeljo
+from-today 0: danes
+from-today 1: jutri
+from-today 2: pojutrišnjem
+from-today -1: včeraj
+from-today -2: predvčerajšnjim
+before-noon: dop., dop, AM
+after-noon: pop., pop, PM
+date: {day}. {month} {year}
+time: {time} {half}
+ahead year: one=čez {0} leto;two=čez {0} leti;few=čez {0} leta;čez {0} let
+ahead day: one=čez {0} dan;two=čez {0} dneva;čez {0} dni
+ahead hour: one=čez {0} uro;two=čez {0} uri;few=čez {0} ure;čez {0} ur
+ahead minute: one=čez {0} minuto;two=čez {0} minuti;few=čez {0} minute;čez {0} minut
+ahead second: one=čez {0} sekundo;two=čez {0} sekundi;few=čez {0} sekunde;čez {0} sekund
+passed year: one=pred {0} letom;two=pred {0} letoma;pred {0} leti
+passed day: one=pred {0} dnevom;two=pred {0} dnevoma;pred {0} dnevi
+passed hour: one=pred {0} uro;two=pred {0} urama;pred {0} urami
+passed minute: one=pred {0} minuto;two=pred {0} minutama;pred {0} minutami
+passed second: one=pred {0} sekundo;two=pred {0} sekundama;pred {0} sekundami
+number 0: nič, ničemu, ničim
+number 1: eno, en, ena, enega, ene, enemu, eni, enim, enem
+number 2: dve, dva, dveh, dvema
+number 3: tri, trije, treh, trem, tremi
+number 4: štiri, štirje, štirih, štirim, štirimi
+number 5: pet, petih, petim, petimi
+number 6: šest, šestih, šestim, šestimi
+number 7: sedem, sedmih, sedmim, sedmimi
+number 8: osem, osmih, osmim, osmimi
+number 9: devet, devetih, devetim, devetimi
+number 10: deset, desetih, desetim, desetimi
+number 11: enajst, enajstih, enajstim, enajstimi
+number 12: dvanajst, dvanajstih, dvanajstim, dvanajstimi
+number 13: trinajst, trinajstih, trinajstim, trinajstimi
+number 14: štirinajst, štirinajstih, štirinajstim, štirinajstimi
+number 15: petnajst, petnajstih, petnajstim, petnajstimi
+number 16: šestnajst, šestnajstih, šestnajstim, šestnajstimi
+number 17: sedemnajst, sedemnajstih, sedemnajstim, sedemnajstimi
+number 18: osemnajst, osemnajstih, osemnajstim, osemnajstimi
+number 19: devetnajst, devetnajstih, devetnajstim, devetnajstimi
+number 20: dvajset, dvajsetih, dvajsetim, dvajsetimi
+number 21: enegaindvajset
+number 22: dvaindvajset
+number 23: triindvajset
+number 24: štiriindvajset
+number 25: petindvajset
+number 26: šestindvajset
+number 27: sedemindvajset
+number 28: osemindvajset
+number 29: devetindvajset
+number 30: trideset, tridesetih, tridesetim, tridesetimi
+number 31: enegaintrideset
+number 32: dvaintrideset
+number 33: triintrideset
+number 34: štiriintrideset
+number 35: petintrideset
+number 36: šestintrideset
+number 37: sedemintrideset
+number 38: osemintrideset
+number 39: devetintrideset
+number 40: štirideset, štiridesetih, štiridesetim, štiridesetimi
+number 41: enegainštirideset
+number 42: dvainštirideset
+number 43: triinštirideset
+number 44: štiriinštirideset
+number 45: petinštirideset
+number 46: šestinštirideset
+number 47: sedeminštirideset
+number 48: oseminštirideset
+number 49: devetinštirideset
+number 50: petdeset, petdesetih, petdesetim, petdesetimi
+number 51: enegainpetdeset
+number 52: dvainpetdeset
+number 53: triinpetdeset
+number 54: štiriinpetdeset
+number 55: petinpetdeset
+number 56: šestinpetdeset
+number 57: sedeminpetdeset
+number 58: oseminpetdeset
+number 59: devetinpetdeset
+number 60: šestdeset, šestdesetih, šestdesetim, šestdesetimi
+number 61: enegainšestdeset
+number 62: dvainšestdeset
+number 63: triinšestdeset
+number 64: štiriinšestdeset
+number 65: petinšestdeset
+number 66: šestinšestdeset
+number 67: sedeminšestdeset
+number 68: oseminšestdeset
+number 69: devetinšestdeset
+number 70: sedemdeset, sedemdesetih, sedemdesetim, sedemdesetimi
+number 71: enegainsedemdeset
+number 72: dvainsedemdeset
+number 73: triinsedemdeset
+number 74: štiriinsedemdeset
+number 75: petinsedemdeset
+number 76: šestinsedemdeset
+number 77: sedeminsedemdeset
+number 78: oseminsedemdeset
+number 79: devetinsedemdeset
+number 80: osemdeset, osemdesetih, osemdesetim, osemdesetimi
+number 81: enegainosemdeset
+number 82: dvainosemdeset
+number 83: triinosemdeset
+number 84: štiriinosemdeset
+number 85: petinosemdeset
+number 86: šestinosemdeset
+number 87: sedeminosemdeset
+number 88: oseminosemdeset
+number 89: devetinosemdeset
+number 90: devetdeset, devetdesetih, devetdesetim, devetdesetimi
+number 91: enegaindevetdeset
+number 92: dvaindevetdeset
+number 93: triindevetdeset
+number 94: štiriindevetdeset
+number 95: petindevetdeset
+number 96: šestindevetdeset
+number 97: sedemindevetdeset
+number 98: osemindevetdeset
+number 99: devetindevetdeset
+number 100: sto, stotih, stotim, stotimi
+number 200: dvesto, dvestotih, dvestotim
+number 300: tristo, tristotih, tristotim
+number 400: štiristo, štiristotih, štiristotim
+number 500: petsto, petstotih, petstotim
+number 600: šeststo, šeststotih, šeststotim
+number 700: sedemsto, sedemstotih, sedemstotim
+number 800: osemsto, osemstotih, osemstotim
+number 900: devetsto, devetstotih, devetstotim

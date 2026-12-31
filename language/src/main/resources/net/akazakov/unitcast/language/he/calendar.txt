@@ -1,0 +1,167 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IL . , day 24
+latin: yes
+plural one: i = 1 and v = 0 or i = 0 and v != 0
+plural two: i = 2 and v = 0
+month 1: ינואר, ינו׳
+month 2: פברואר, פבר׳
+month 3: מרץ
+month 4: אפריל, אפר׳
+month 5: מאי
+month 6: יוני
+month 7: יולי
+month 8: אוגוסט, אוג׳
+month 9: ספטמבר, ספט׳
+month 10: אוקטובר, אוק׳
+month 11: נובמבר, נוב׳
+month 12: דצמבר, דצמ׳
+weekday 1: יום שני, יום ב׳
+last-weekday 1: יום שני שעבר
+next-weekday 1: יום שני הבא
+weekday 2: יום שלישי, יום ג׳
+last-weekday 2: יום שלישי שעבר
+next-weekday 2: יום שלישי הבא
+weekday 3: יום רביעי, יום ד׳
+last-weekday 3: יום רביעי שעבר
+next-weekday 3: יום רביעי הבא
+weekday 4: יום חמישי, יום ה׳
+last-weekday 4: יום חמישי שעבר
+next-weekday 4: יום חמישי הבא
+weekday 5: יום שישי, יום ו׳
+last-weekday 5: יום שישי שעבר
+next-weekday 5: יום שישי הבא
+weekday 6: יום שבת, שבת
+last-weekday 6: יום שבת שעבר
+next-weekday 6: יום שבת הבא
+weekday 7: יום ראשון, יום א׳
+last-weekday 7: ביום ראשון שעבר
+this-weekday 7: ביום ראשון הזה
+next-weekday 7: ביום ראשון הבא
+from-today 0: היום
+from-today 1: מחר
+from-today 2: מחרתיים
+from-today -1: אתמול
+from-today -2: שלשום
+before-noon: AM
+after-noon: PM
+date: {day} ב{month} {year}
+time: {time} {half}
+ahead year: one=בעוד שנה;two=בעוד שנתיים;בעוד {0} שנים
+ahead day: one=בעוד יום;two=בעוד יומיים;בעוד {0} ימים
+ahead hour: one=בעוד שעה;two=בעוד שעתיים;בעוד {0} שעות
+ahead minute: one=בעוד דקה;בעוד {0} דקות
+ahead second: one=בעוד שנייה;two=בעוד שתי שניות;בעוד {0} שניות
+passed year: one=לפני שנה;two=לפני שנתיים;לפני {0} שנים
+passed day: one=לפני יום אחד;two=לפני יומיים;לפני {0} ימים
+passed hour: one=לפני שעה;two=לפני שעתיים;לפני {0} שעות
+passed minute: one=לפני דקה;לפני {0} דקות
+passed second: one=לפני שנייה;two=לפני שתי שניות;לפני {0} שניות
+number 0: אפס
+number 1: אחת, אחד
+number 2: שתיים, שני, שתי, שניים
+number 3: שלוש, שלושה
+number 4: ארבע, ארבעה
+number 5: חמש, חמישה
+number 6: שש, שישה
+number 7: שבע, שבעה
+number 8: שמונה
+number 9: תשע, תשעה
+number 10: עשר, עשרה
+number 11: אחת עשרה, אחד עשר
+number 12: שתים עשרה, שניים עשר
+number 13: שלוש עשרה, שלושה עשר
+number 14: ארבע עשרה, ארבעה עשר
+number 15: חמש עשרה, חמישה עשר
+number 16: שש עשרה, שישה עשר
+number 17: שבע עשרה, שבעה עשר
+number 18: שמונה עשרה, שמונה עשר
+number 19: תשע עשרה, תשעה עשר
+number 20: עשרים
+number 21: עשרים ואחת
+number 22: עשרים ושתיים
+number 23: עשרים ושלוש
+number 24: עשרים וארבע
+number 25: עשרים וחמש
+number 26: עשרים ושש
+number 27: עשרים ושבע
+number 28: עשרים ושמונה
+number 29: עשרים ותשע
+number 30: שלושים
+number 31: שלושים ואחת
+number 32: שלושים ושתיים
+number 33: שלושים ושלוש
+number 34: שלושים וארבע
+number 35: שלושים וחמש
+number 36: שלושים ושש
+number 37: שלושים ושבע
+number 38: שלושים ושמונה
+number 39: שלושים ותשע
+number 40: ארבעים
+number 41: ארבעים ואחת
+number 42: ארבעים ושתיים
+number 43: ארבעים ושלוש
+number 44: ארבעים וארבע
+number 45: ארבעים וחמש
+number 46: ארבעים ושש
+number 47: ארבעים ושבע
+number 48: ארבעים ושמונה
+number 49: ארבעים ותשע
+number 50: חמישים
+number 51: חמישים ואחת
+number 52: חמישים ושתיים
+number 53: חמישים ושלוש
+number 54: חמישים וארבע
+number 55: חמישים וחמש
+number 56: חמישים ושש
+number 57: חמישים ושבע
+number 58: חמישים ושמונה
+number 59: חמישים ותשע
+number 60: שישים
+number 61: שישים ואחת
+number 62: שישים ושתיים
+number 63: שישים ושלוש
+number 64: שישים וארבע
+number 65: שישים וחמש
+number 66: שישים ושש
+number 67: שישים ושבע
+number 68: שישים ושמונה
+number 69: שישים ותשע
+number 70: שבעים
+number 71: שבעים ואחת
+number 72: שבעים ושתיים
+number 73: שבעים ושלוש
+number 74: שבעים וארבע
+number 75: שבעים וחמש
+number 76: שבעים ושש
+number 77: שבעים ושבע
+number 78: שבעים ושמונה
+number 79: שבעים ותשע
+number 80: שמונים
+number 81: שמונים ואחת
+number 82: שמונים ושתיים
+number 83: שמונים ושלוש
+number 84: שמונים וארבע
+number 85: שמונים וחמש
+number 86: שמונים ושש
+number 87: שמונים ושבע
+number 88: שמונים ושמונה
+number 89: שמונים ותשע
+number 90: תשעים
+number 91: תשעים ואחת
+number 92: תשעים ושתיים
+number 93: תשעים ושלוש
+number 94: תשעים וארבע
+number 95: תשעים וחמש
+number 96: תשעים ושש
+number 97: תשעים ושבע
+number 98: תשעים ושמונה
+number 99: תשעים ותשע
+number 100: מאה
+number 200: מאתיים
+number 300: שלוש מאות
+number 400: ארבע מאות
+number 500: חמש מאות
+number 600: שש מאות
+number 700: שבע מאות
+number 800: שמונה מאות
+number 900: תשע מאות

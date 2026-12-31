@@ -9,7 +9,7 @@ PLN-cent|one=grosz;few=grosze;many=groszy;alone=grosze;grosza|gr|gr,groszach
 >0.25 liter|szklanka,szklanki,szklanek,szklankę,szklance,szklankach,szkl.
 quintal|one=kwintal;few=kwintale;kwintali||kwintala,kwintalach
 square-decameter|one=ar;few=ary;arów||ara,arach
->0.25 hour|kwadrans,kwadranse,kwadransów,kwadransa,kwadransach
+>15 minute|kwadrans,kwadranse,kwadransów,kwadransa,kwadransach
 >meter^2|mkw,m kw,m kw.,metry kw,metrów kw
 >foot^2|stóp kw,stopy kw
 >kilometer^2|km kw,km kw.

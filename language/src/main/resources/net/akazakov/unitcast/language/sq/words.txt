@@ -1,0 +1,154 @@
+# The Albanian words. The header of ../common/words.txt explains the lines.
+silent: sa është, sa eshte, sa janë, sa bën, sa bëjnë, sa bëhen, sa bëhet, sa kushton, sa kushtojnë, sa, kthe, ktheje, konverto, konvertim, konvertimi, shndërro, llogarit, llogaritje, ju lutem, të lutem, i, sa kohë, sa kohe
+# --- words of rules
+per: për, në, ne, çdo, për çdo
+per-after: -
+how-many: sa, sa janë, sa bëjnë, sa bëhen, sa bëhet
+for: për, per, gjatë
+for-after: -
+over: për, gjatë
+in: në, ne, është, janë, baras, baras me, është baras me, bën, bëjnë, bëhen, ka, kanë, ka në, ka ne
+to: në, ne
+into: -
+of: e, të, te, i, nga, prej, së
+of-after: -
+on: -
+off: ulje nga, ulje në, ulje për, zbritje nga, zbritje në, zbritje për, ulje, zbritje, zbritje e, ulje e
+percent-off: -
+off-after: zbritje, ulje
+off-before: zbritje, ulje
+by: me
+choose: -
+at: në, ne, ora, orën, në orën, ne oren, më, me shpejtësi, me shpejtësinë, me shpejtësi prej, nga, me
+at-after: -
+article: -
+each: çdo, secili, secila, copa, copën
+percent: përqind, për qind, përqindje
+percent-before: -
+percent-of: -
+of-reversed: me
+more-than: më shumë se, më tepër se
+less-than: më pak se
+modulo: modulo
+after: pas, mbas
+before: para, përpara
+from: nga, prej, nga ora
+from-after: -
+ago: më parë, me pare, më përpara
+ago-before: para
+ahead-before: pas, mbas, për
+ahead-after: më vonë, me vone
+between: midis, ndërmjet
+and: e, dhe
+until: deri në, deri ne, deri më, deri, gjer në, deri në orën, deri ne oren, kanë mbetur deri më, kane mbetur deri me, mbeten deri më, mbeten deri me, ka deri më
+until-after: -
+base: baza, bazën, në bazën, sistemin
+radix 16: heksadecimal, në heksadecimal
+radix 2: binar, në binar
+radix 8: oktal, në oktal
+radix 10: decimal, në decimal, dhjetore
+decimal-mark: presje, pikë
+# --- dates and times
+ordinal: -
+era: -
+now: tani, sa është ora, sa eshte ora, ora tani, sa është ora tani, ora, koha, ora aktuale, koha aktuale, ora lokale, ora e saktë
+noon: mesditë, mesdita, në mesditë, ne mesdite, dreka, 12 e drekës
+midnight: mesnatë, mesnata, në mesnatë, ne mesnate
+before-noon: paradite, e mëngjesit, në mëngjes, ne mengjes, mëngjes, para dreke, të mëngjesit
+after-noon: pasdite, mbasdite, e mbrëmjes, në mbrëmje, ne mbremje, mbrëmje, e darkës, pas dreke, të mbrëmjes, të pasdites, sonte, e drekës, e mbasdites
+night: e natës
+oclock: -
+oclock-before: në orën, ne oren, ora, orën, në
+and-half: e gjysmë, e gjysëm
+past-oclock: minuta, minutë, min
+zone-before: me kohën e, me kohën në, me orën e, sipas kohës së, sipas orës së, koha e, ora e, koha në, ora në, e, të
+zone-after: -
+weekday 1: të hënën, të hënë, hënë, hëna, e hëna, hënën
+weekday 2: të martën, të martë, e marta, marta, martën
+weekday 3: të mërkurën, të mërkurë, e mërkura, mërkurë, mërkura, mërkurën
+weekday 4: të enjten, të enjte, e enjtja, enjte, enjten
+weekday 5: të premten, të premte, e premtja, premte, premten
+weekday 6: të shtunën, të shtunë, e shtuna, shtunë, shtuna, shtunën
+weekday 7: të dielën, të diel, e diela, diel, diela, dielën
+month 1: janari, janarit
+month 2: shkurti, shkurtit
+month 3: marsi, marsit
+month 4: prilli, prillit
+month 5: maji, majit
+month 6: qershori, qershorit
+month 7: korriku, korrikut
+month 8: gushti, gushtit
+month 9: shtatori, shtatorit
+month 10: tetori, tetorit
+month 11: nëntori, nëntorit
+month 12: dhjetori, dhjetorit
+this: këtë, kete, kjo, ky
+next: tjetër, e ardhshme, i ardhshëm, e ardhshëm, tjetrën
+last: e kaluar, i kaluar, e shkuar, i shkuar, e fundit
+place-ending: >i, >u, ës>ë, ën>ë, s>, as>a, it>i, it>, in>, ut>u, ut>, un>, n>, së>, ës>ër, ës>a, ën>a
+place Washington D.C.: Uashington
+place New York: Nju Jork, Nju Jorku, New York, Nju-Jork
+place San Francisco: San Francisko, San Francisco
+place Toronto: Toronto
+place Boston: Boston
+place Miami: Majami, Miami
+place Las Vegas: Las Vegas, Las Vegasi
+place Barcelona, Spain: Barcelonë, Barcelona
+place Milan: Milano, Milanon
+place Venice: Venecia, Venecie
+place Geneva: Gjenevë, Gjeneva
+place Tel Aviv: Tel Aviv
+place St. Petersburg, Russia: Shën Petersburg, Shën Petërburg
+place Ohrid: Ohër, Ohri
+place Vilnius: Vilnius
+place Ankara: Ankara, Ankaraja
+place Delhi: Delhi, Delhin
+place Munich: Mynih, München
+place Pristina: Prishtinë, Prishtina, Kosovë, Kosova
+place Tirana: Tiranë, Tirana, Shqipëri, Shqipëria
+place Vlorë: Vlorë, Vlora
+place Durrës: Durrës, Durrësi
+place Prizren: Prizren, Prizreni
+# --- arithmetic
+plus: plus, shto
+minus: minus, me zbritje, me ulje, me zbritje prej, me ulje prej, zbrit
+times: herë, shumëzuar me, shumëzo me, shumezo me, i shumëzuar me, e shumëzuar me
+divided-by: pjesëtuar me, pjesëto me, ndarë me, ndaj, ndarë për, i ndarë me, e ndarë me, i pjesëtuar me, e pjesëtuar me
+to-the-power-of: në fuqi, në fuqinë, ngritur në
+exponent-after 2: në katror, ne katror, katror, katrorë, katrore
+exponent-after 3: në kub, ne kub, kub, kubikë, kubik
+exponent-before 2: -
+exponent-before 3: -
+dozen: duzinë, duzina
+part 2: gjysmë, gjysmën, gjysma, gjysëm, gjysmat
+part 3: e treta, një e tretë, të treta, të tretat, treta
+part 4: çerek, çereku, çerekun, çerekë, e katërta, një e katërt
+letters-alone 3: k
+letters 6: M, mln, mln., mil
+letters 9: mld, mld., mlrd
+letters 12: -
+number 1.5: një e gjysmë, një e gjysëm
+number 100: qind, njëqind, një qind
+number 1000: mijë, njëmijë, një mijë, mij
+number 1000000: milion, milionë, një milion, mln, mln., milioni
+number 1000000000: miliard, miliardë, një miliard, mld, mld.
+number 1000000000000: trilion, trilionë, bilion, bilionë
+# --- functions; the international names are always known
+function sqrt: rrënja katrore e, rrënja katrore, rrënjë katrore, rrënja e, rrënja, rrënjë katrore e, rrënja katrore nga
+function cbrt: rrënja kubike e, rrënja kubike, rrënjë kubike
+function sin: sinusi, sinus, sinusi i
+function cos: kosinusi, kosinus, kosinusi i
+function tan: tangjenti, tangjent, tangjenti i
+function ln: logaritmi natyror, logaritmi natyror i
+function log: logaritmi, logaritëm, logaritmi i
+function abs: vlera absolute, vlera absolute e
+function average: mesatarja, mesatarja e
+function sum: shuma, shuma e
+function min: minimumi, minimumi i
+function max: maksimumi, maksimumi i
+function factorial: faktoriali, faktoriali i
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: faktorial
+from-today 2: pasnesër, pasneser, pas nesër
+from-today -2: pardje

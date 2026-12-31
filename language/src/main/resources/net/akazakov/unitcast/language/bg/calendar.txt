@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: BG , _ day 24
+latin: yes
+plural one: n = 1
+month 1: януари, яну
+month 2: февруари, фев
+month 3: март
+month 4: април, апр
+month 5: май
+month 6: юни
+month 7: юли
+month 8: август, авг
+month 9: септември, сеп
+month 10: октомври, окт
+month 11: ноември, ное
+month 12: декември, дек
+weekday 1: понеделник, пн
+last-weekday 1: предходният понеделник
+this-weekday 1: този понеделник
+next-weekday 1: следващият понеделник
+weekday 2: вторник, вт
+last-weekday 2: предходният вторник
+this-weekday 2: този вторник
+next-weekday 2: следващият вторник
+weekday 3: сряда, ср
+last-weekday 3: предходната сряда
+this-weekday 3: тази сряда
+next-weekday 3: следващата сряда
+weekday 4: четвъртък, чт
+last-weekday 4: предходният четвъртък
+this-weekday 4: този четвъртък
+next-weekday 4: следващият четвъртък
+weekday 5: петък, пт
+last-weekday 5: предходният петък
+this-weekday 5: този петък
+next-weekday 5: следващият петък
+weekday 6: събота, сб
+last-weekday 6: предходната събота
+this-weekday 6: тази събота
+next-weekday 6: следващата събота
+weekday 7: неделя, нд
+last-weekday 7: предходната неделя
+this-weekday 7: тази неделя
+next-weekday 7: следващата неделя
+from-today 0: днес
+from-today 1: утре
+from-today 2: вдругиден
+from-today -1: вчера
+from-today -2: онзи ден
+before-noon: am
+after-noon: pm
+date: {day} {month} {year} г.
+time: {time} 'ч'. {half}
+ahead year: one=след {0} година;след {0} години
+ahead day: one=след {0} ден;след {0} дни
+ahead hour: one=след {0} час;след {0} часа
+ahead minute: one=след {0} минута;след {0} минути
+ahead second: one=след {0} секунда;след {0} секунди
+passed year: one=преди {0} година;преди {0} години
+passed day: one=преди {0} ден;преди {0} дни
+passed hour: one=преди {0} час;преди {0} часа
+passed minute: one=преди {0} минута;преди {0} минути
+passed second: one=преди {0} секунда;преди {0} секунди
+number 0: нула
+number 1: едно, един, една
+number 2: две, два, двама
+number 3: три, трима
+number 4: четири, четирима
+number 5: пет, петима
+number 6: шест, шестима
+number 7: седем
+number 8: осем
+number 9: девет
+number 10: десет
+number 11: единайсет
+number 12: дванайсет
+number 13: тринайсет
+number 14: четиринайсет
+number 15: петнайсет
+number 16: шестнайсет
+number 17: седемнайсет
+number 18: осемнайсет
+number 19: деветнайсет
+number 20: двайсет
+number 21: двайсет и едно
+number 22: двайсет и две
+number 23: двайсет и три
+number 24: двайсет и четири
+number 25: двайсет и пет
+number 26: двайсет и шест
+number 27: двайсет и седем
+number 28: двайсет и осем
+number 29: двайсет и девет
+number 30: трийсет
+number 31: трийсет и едно
+number 32: трийсет и две
+number 33: трийсет и три
+number 34: трийсет и четири
+number 35: трийсет и пет
+number 36: трийсет и шест
+number 37: трийсет и седем
+number 38: трийсет и осем
+number 39: трийсет и девет
+number 40: четиресет
+number 41: четиресет и едно
+number 42: четиресет и две
+number 43: четиресет и три
+number 44: четиресет и четири
+number 45: четиресет и пет
+number 46: четиресет и шест
+number 47: четиресет и седем
+number 48: четиресет и осем
+number 49: четиресет и девет
+number 50: петдесет
+number 51: петдесет и едно
+number 52: петдесет и две
+number 53: петдесет и три
+number 54: петдесет и четири
+number 55: петдесет и пет
+number 56: петдесет и шест
+number 57: петдесет и седем
+number 58: петдесет и осем
+number 59: петдесет и девет
+number 60: шейсет
+number 61: шейсет и едно
+number 62: шейсет и две
+number 63: шейсет и три
+number 64: шейсет и четири
+number 65: шейсет и пет
+number 66: шейсет и шест
+number 67: шейсет и седем
+number 68: шейсет и осем
+number 69: шейсет и девет
+number 70: седемдесет
+number 71: седемдесет и едно
+number 72: седемдесет и две
+number 73: седемдесет и три
+number 74: седемдесет и четири
+number 75: седемдесет и пет
+number 76: седемдесет и шест
+number 77: седемдесет и седем
+number 78: седемдесет и осем
+number 79: седемдесет и девет
+number 80: осемдесет
+number 81: осемдесет и едно
+number 82: осемдесет и две
+number 83: осемдесет и три
+number 84: осемдесет и четири
+number 85: осемдесет и пет
+number 86: осемдесет и шест
+number 87: осемдесет и седем
+number 88: осемдесет и осем
+number 89: осемдесет и девет
+number 90: деветдесет
+number 91: деветдесет и едно
+number 92: деветдесет и две
+number 93: деветдесет и три
+number 94: деветдесет и четири
+number 95: деветдесет и пет
+number 96: деветдесет и шест
+number 97: деветдесет и седем
+number 98: деветдесет и осем
+number 99: деветдесет и девет
+number 100: сто
+number 200: двеста
+number 300: триста
+number 400: четиристотин
+number 500: петстотин
+number 600: шестстотин
+number 700: седемстотин
+number 800: осемстотин
+number 900: деветстотин

@@ -1,0 +1,333 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|jotta|
+^zetta|tsetta|
+^exa|eksa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilo|
+^hecto|hehto|
+^deca|deka|
+^deci|desi|
+^centi|sentti|
+^milli|milli|
+^micro|mikro|μ
+^nano|nano|
+^pico|piko|
+^femto|femto|
+^atto|atto|
+^zepto|tsepto|
+^yocto|jokto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|eksbi|
+meter|one=metri;alone=metrit;metriä||+metristä,+metrin,+metriin
+mile|one=maili;alone=mailit;mailia||
+yard|one=jaardi;alone=jaardit;jaardia||
+foot|one=jalka;alone=jalat;jalkaa||
+inch|one=tuuma;alone=tuumat;tuumaa||
+furlong|one=furlong;alone=furlongit;furlongia|fur|fur
+fathom|one=syli;alone=sylet;syltä|one=fm;fth|fm,fth
+nautical-mile|one=meripeninkulma;alone=meripeninkulmat;meripeninkulmaa|mpk|mpk
+light-year|one=valovuosi;alone=valovuodet;valovuotta|vv|vv
+astronomical-unit|one=astronominen yksikkö;alone=astronomiset yksiköt;astronomista yksikköä|au|au
+parsec|one=parsek;alone=parsekit;parsekia||
+chain|chain|chain|
+rod|rod|rod|
+gram|one=gramma;alone=grammat;grammaa||+grammasta,+gramman,+grammaan
+ounce|one=unssi;alone=unssit;unssia||
+pound|one=pauna;alone=paunat;paunaa||
+stone|one=stone;alone=stonet;stonea|st|st
+tonne|one=tonni;alone=tonnit;tonnia||tonnista,tonnin,tonniin
+short-ton|one=am. tonni;alone=am. tonnit;am. tonnia|am. tn|am. tn
+troy-ounce|one=troy-unssi;alone=troy-unssit;troy-unssia|oz t|oz t
+carat|one=karaatti;alone=karaatit;karaattia|ka|karaatista,karaatin,karaattiin,ka
+grain|one=graani;alone=graanit;graania|one=graani;graania|
+slug|slug|slug|
+solar-mass|one=auringon massa;alone=auringon massat;auringon massaa||
+liter|one=litra;alone=litrat;litraa|l|+litrasta,+litran,+litraan,l
+cup|one=kuppi;alone=kupit;kuppia|one=kuppi;kuppia|akp
+gallon|one=am. gallona;alone=am. gallonat;am. gallonaa|am. gal|am. gal
+imperial-gallon|one=br. gallona;alone=br. gallonat;br. gallonaa|br. gal|br. gal
+fluid-ounce|one=nesteunssi;alone=nesteunssit;nesteunssia||
+pint|one=pint;alone=pintit;pinttiä||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|one=neljännesgallona;alone=neljännesgallonat;neljännesgallonaa||
+tablespoon|one=ruokalusikka;alone=ruokalusikat;ruokalusikkaa|rkl|rkl
+teaspoon|one=teelusikka;alone=teelusikat;teelusikkaa|tl|tl
+bushel|one=busheli;alone=bushelit;bushelia||
+oil-barrel|one=barreli;alone=barrelit;barrelia||
+acre-foot|one=eekkerijalka;alone=eekkerijalat;eekkerijalkaa|ac ft|ac ft
+acre|one=eekkeri;alone=eekkerit;eekkeriä|ac|ac
+hectare|one=hehtaari;alone=hehtaarit;hehtaaria||hehtaarista,hehtaarin,hehtaariin
+dunam|one=dunam;alone=dunamit;dunamia|one=dunam;dunamia|
+second|one=sekunti;alone=sekunnit;sekuntia||+sekunnista,+sekunnin,+sekuntiin,+sek
+minute|one=minuutti;alone=minuutit;minuuttia||minuutista,minuutin,minuuttiin
+hour|one=tunti;alone=tunnit;tuntia|t|tunnista,tunnin,tuntiin,t
+day|one=päivä;alone=päivät;päivää|pv|päivästä,päivän,päivään,pv
+week|one=viikko;alone=viikot;viikkoa|vk|viikosta,viikon,viikkoon,vk
+fortnight|alone=fortnight;fw|fw|
+month|one=kuukausi;alone=kuukaudet;kuukautta|kk|kuukaudesta,kuukauden,kuukauteen,kk
+year|one=vuosi;alone=vuodet;vuotta|v|vuodesta,vuoden,vuoteen,v
+decade|one=vuosikymmen;alone=vuosikymmenet;vuosikymmentä|dec|vuosikymmenestä,vuosikymmenen,vuosikymmeneen,dec
+century|one=vuosisata;alone=vuosisadat;vuosisataa|vs|+vuosisadasta,+vuosisadan,+vuosisataan,vs
+celsius|one=celsiusaste;alone=celsiusasteet;celsiusastetta||celsiusasteesta,celsiusasteen,celsiusasteeseen
+fahrenheit|one=fahrenheitaste;alone=fahrenheitasteet;fahrenheitastetta||
+kelvin|one=kelvin;alone=kelvinit;kelviniä||+kelvinistä,+kelvinin,+kelviniin
+rankine|°R||
+knot|one=solmu;alone=solmut;solmua|kn|kn
+light-speed|valon nopeus|valon nopeus|
+standard-gravity|one=G-voima;alone=G-voimat;G-voimaa|G|G-voimasta,G-voiman,G-voimaan,G
+newton|one=newton;alone=newtonit;newtonia||+newtonista,+newtonin,+newtoniin
+pound-force|one=pauna-voima;alone=pauna-voimat;pauna-voimaa||
+kilogram-force|one=kilopondi;alone=kilopondit;kilopondia|kp|kp
+poundal|pdl||
+dyne|dyn||
+newton-meter|one=newtonmetri;alone=newtonmetrit;newtonmetriä|Nm|newtonmetristä,newtonmetrin,newtonmetriin,Nm
+pound-foot|one=pauna-jalka;alone=pauna-jalat;pauna-jalkaa|lbf⋅ft|lbf⋅ft
+joule|one=joule;alone=joulet;joulea||+joulesta,+joulen,+jouleen
+calorie|one=kalori;alone=kalorit;kaloria||kalorista,kalorin,kaloriin
+kilocalorie|one=kilokalori;alone=kilokalorit;kilokaloria||kilokalorista,kilokalorin,kilokaloriin
+electronvolt|one=elektronivoltti;alone=elektronivoltit;elektronivolttia||
+btu|one=brittiläinen terminen yksikkö;alone=brittiläiset termiset yksiköt;brittiläistä termistä yksikköä|Btu|Btu
+therm|US therm|US therm|
+watt|one=watti;alone=watit;wattia||+watista,+watin,+wattiin
+horsepower|one=hevosvoima;alone=hevosvoimat;hevosvoimaa|hv|hv
+pascal|one=pascal;alone=pascalit;pascalia||+pascalista,+pascalin,+pascaliin
+bar|one=baari;alone=baarit;baaria||+baarista,+baarin,+baariin
+atmosphere|one=normaali-ilmakehä;alone=normaali-ilmakehät;normaali-ilmakehää||normaali-ilmakehästä,normaali-ilmakehän,normaali-ilmakehään
+millimeter-mercury|one=elohopeamillimetri;alone=elohopeamillimetrit;elohopeamillimetriä||elohopeamillimetristä,elohopeamillimetrin,elohopeamillimetriin
+inch-mercury|one=elohopeatuuma;alone=elohopeatuumat;elohopeatuumaa||
+byte|one=tavu;alone=tavut;tavua|t|tavusta,tavun,tavuun,t
+bit|one=bitti;alone=bitit;bittiä|b|bitistä,bitin,bittiin,b
+hertz|one=hertsi;alone=hertsit;hertsiä||+hertsistä,+hertsin,+hertsiin
+revolution|one=kierros;alone=kierros;kierrosta||kierroksesta,kierroksen,kierrokseen
+radian|one=radiaani;alone=radiaanit;radiaania||+radiaanista,+radiaanin,+radiaaniin
+degree|one=aste;alone=asteet;astetta||asteesta,asteen,asteeseen
+arcminute|one=kulmaminuutti;alone=kulmaminuutit;kulmaminuuttia|′|kulmaminuutista,kulmaninuutin,kulmaminuuttiin,kulmaminuutin,′
+arcsecond|one=kulmasekunti;alone=kulmasekunnit;kulmasekuntia|″|+kulmasekunnista,+kulmasekunnin,+kulmasekuntiin,″
+ampere|one=ampeeri;alone=ampeerit;ampeeria||+ampeerista,+ampeerin,+ampeeriin
+volt|one=voltti;alone=voltit;volttia||+voltista,+voltin,+volttiin
+ohm|one=ohmi;alone=ohmit;ohmia||+ohmista,+ohmin,+ohmiin
+farad|one=faradi;alone=faradit;faradia||
+coulomb|one=coulombi;alone=coulombit;coulombia||
+sievert|one=sievertti;alone=sievertit;sieverttiä||
+gray|one=gray;alone=grayt;grayta||
+becquerel|one=becquerel;alone=becquerelit;becquereliä||
+lumen|one=luumen;alone=luumenit;luumenia||+luumenista,+luumenin,+luumeniin
+candela|one=kandela;alone=kandelat;kandelaa||+kandelasta,+kandelan,+kandelaan
+lux|one=luksi;alone=luksit;luksia||+luksista,+luksin,+luksiin
+liter-per-100-km|one=litra / 100 km;alone=litrat / 100 kilometriä;litraa / 100 km|l/100 km|litrasta / 100 km,litran / 100 km,litraan / 100 km,l/100 km
+kilowatt-hour-per-100-km|one=kilowattitunti 100 kilometrillä;alone=kilowattitunnit / 100 kilometriä;kilowattituntia 100 kilometrillä||kilowattitunnista / 100 km,kilowattitunnin / 100 km,kilowattituntiin / 100 km,kilowattituntia / 100 km
+item|one=kohde;alone=kohteet;kohdetta|kohde|kohteesta,kohteen,kohteeseen
+kilowatt-hour|one=kilowattitunti;alone=kilowattitunnit;kilowattituntia|kWh|kilowattitunnista,kilowattitunnin,kilowattituntiin,kWh
+>kilometer^2|neliökilometri,neliökilometriä,neliökilometrit,neliökilometristä,neliökilometrin,neliökilometriin,km²
+>meter^2|neliömetri,neliömetriä,neliömetrit,neliömetristä,neliömetrin,neliömetriin,m²
+>centimeter^2|neliösenttimetri,neliösenttimetriä,neliösenttimetrit,neliösenttimetristä,neliösenttimetrin,neliösenttimetriin,cm²
+>mile^2|neliömaili,neliömailia,neliömailit,mi²
+>yard^2|neliöjaardi,neliöjaardia,neliöjaardit,yd²
+>foot^2|neliöjalka,neliöjalkaa,neliöjalat,ft²
+>inch^2|neliötuuma,neliötuumaa,neliötuumat,in²
+>kilometer^3|kuutiokilometri,kuutiokilometriä,kuutiokilometrit,kuutiokilometristä,kuutiokilometrin,kuutiokilometriin,km³
+>meter^3|kuutiometri,kuutiometriä,kuutiometrit,kuutiometristä,kuutiometrin,kuutiometriin,m³
+>centimeter^3|kuutiosenttimetri,kuutiosenttimetriä,kuutiosenttimetrit,kuutiosenttimetristä,kuutiosenttimetrin,kuutiosenttimetriin,cm³
+>mile^3|kuutiomaili,kuutiomailia,kuutiomailit,mi³
+>yard^3|kuutiojaardi,kuutiojaardia,kuutiojaardit,yd³
+>foot^3|kuutiojalka,kuutiojalkaa,kuutiojalat,ft³
+>inch^3|kuutiotuuma,kuutiotuumaa,kuutiotuumat,in³
+>kilometer/hour|kilometri tunnissa,kilometriä tunnissa,kilometrit tunnissa,kilometristä tunnissa,kilometrin tunnissa,kilometriin tunnissa,=km/h
+>meter/second|metri sekunnissa,metriä sekunnissa,metrit sekunnissa,metristä sekunnissa,metrin sekunnissa,metriin sekunnissa,m/s
+>mile/hour|maili tunnissa,mailia tunnissa,mailit tunnissa,=mi/h
+>meter/second^2|metri per sekunti toiseen,metriä per sekunti toiseen,metrit per sekunti toiseen,metristä per sekunti toiseen,metrin per sekunti toiseen,metriin per sekunti toiseen,=m/s²
+>mile/gallon|maili / am. gallona,mailia / am. gallona,mailit / am. gallona,=mpg-am
+>mile/imperial-gallon|maili / br. gallona,mailia / br. gallona,mailit / br. gallona,=mpg-br
+>liter/kilometer|litra / kilometri,litraa / kilometri,litrat / kilometri,litrasta / kilometri,litran / kilometri,litraan / kilometri,l/km
+>pound-force/inch^2|pauna / neliötuuma,paunaa / neliötuuma,paunat / neliötuuma,=psi
+=USD||Yhdysvaltain dollari,Yhdysvaltain dollaria,dollari,dollaria
+=EUR||euro,euroa
+=JPY||Japanin jeni,Japanin jeniä,jeni,jeniä
+=GBP||Englannin punta,Englannin puntaa,punta,puntaa
+=CNY||Kiinan juan,Kiinan juania,juan,juania
+=CHF||Sveitsin frangi,Sveitsin frangia,frangi,frangia
+=AUD||Australian dollari,Australian dollaria,dollari,dollaria
+=CAD||Kanadan dollari,Kanadan dollaria,dollari,dollaria
+=HKD||Hongkongin dollari,Hongkongin dollaria,dollari,dollaria
+=SGD||Singaporen dollari,Singaporen dollaria,dollari,dollaria
+=INR||Intian rupia,Intian rupiaa,rupia,rupiaa
+=KRW||Etelä-Korean won,Etelä-Korean wonia,won,wonia
+=SEK||Ruotsin kruunu,Ruotsin kruunua,kruunu,kruunua
+=NZD||Uuden-Seelannin dollari,Uuden-Seelannin dollaria,dollari,dollaria
+=MXN||Meksikon peso,Meksikon pesoa,peso,pesoa
+=NOK||Norjan kruunu,Norjan kruunua,kruunu,kruunua
+=TWD||Taiwanin uusi dollari,Taiwanin uutta dollaria,dollari,dollaria
+=BRL||Brasilian real,Brasilian realia,real,realia
+=ZAR||Etelä-Afrikan randi,Etelä-Afrikan randia,randi,randia
+=PLN||Puolan złoty,Puolan złotya,złoty,złotya
+=DKK||Tanskan kruunu,Tanskan kruunua,kruunu,kruunua
+=IDR||Indonesian rupia,Indonesian rupiaa,rupia,rupiaa
+=TRY||Turkin liira,Turkin liiraa,liira,liiraa
+=THB||Thaimaan baht,Thaimaan bahtia,baht,bahtia
+=ILS||Israelin uusi sekeli,Israelin uutta sekeliä,sekeli,sekeliä
+=HUF||Unkarin forintti,Unkarin forinttia,forintti,forinttia
+=CZK||Tšekin koruna,Tšekin korunaa,koruna,korunaa
+=CLP||Chilen peso,Chilen pesoa,peso,pesoa
+=PHP||Filippiinien peso,Filippiinien pesoa,peso,pesoa
+=COP||Kolumbian peso,Kolumbian pesoa,peso,pesoa
+=MYR||Malesian ringgit,Malesian ringgitiä,ringgit,ringgitiä
+=AED||Arabiemiirikuntien dirhami,Arabiemiirikuntien dirhamia,dirhami,dirhamia
+=SAR||Saudi-Arabian rial,Saudi-Arabian rialia,rial,rialia
+=RON||Romanian leu,Romanian leuta,leu,leuta
+=PEN||Perun sol,Perun solia,sol,solia
+=BGN||Bulgarian lev,Bulgarian leviä,lev,leviä
+=RUB||Venäjän rupla,Venäjän ruplaa,rupla,ruplaa
+=ARS||Argentiinan peso,Argentiinan pesoa,peso,pesoa
+=BHD||Bahrainin dinaari,Bahrainin dinaaria,dinaari,dinaaria
+=PKR||Pakistanin rupia,Pakistanin rupiaa,rupia,rupiaa
+=NGN||Nigerian naira,Nigerian nairaa,naira,nairaa
+=BDT||Bangladeshin taka,Bangladeshin takaa,taka,takaa
+=XOF||CFA-frangi BCEAO,CFA-frangia BCEAO,BCEAO
+=ETB||Etiopian birr,Etiopian birriä,birr,birriä
+=CDF||Kongon frangi,Kongon frangia,frangi,frangia
+=EGP||Egyptin punta,Egyptin puntaa,punta,puntaa
+=VND||Vietnamin dong,Vietnamin dongia,dong,dongia
+=IRR||Iranin rial,Iranin rialia,rial,rialia
+=TZS||Tansanian šillinki,Tansanian šillinkiä,šillinki,šillinkiä
+=XAF||CFA-frangi BEAC,CFA-frangia BEAC,BEAC
+=KES||Kenian šillinki,Kenian šillinkiä,šillinki,šillinkiä
+=MMK||Myanmarin kyat,Myanmarin kyatia,kyat,kyatia
+=SDG||Sudanin punta,Sudanin puntaa,punta,puntaa
+=UGX||Ugandan šillinki,Ugandan šillinkiä,šillinki,šillinkiä
+=DZD||Algerian dinaari,Algerian dinaaria,dinaari,dinaaria
+=IQD||Irakin dinaari,Irakin dinaaria,dinaari,dinaaria
+=AFN||Afganistanin afgaani,Afganistanin afgaania,afgaani,afgaania
+=MAD||Marokon dirhami,Marokon dirhamia,dirhami,dirhamia
+=AOA||Angolan kwanza,Angolan kwanzaa,kwanza,kwanzaa
+=UZS||Uzbekistanin som,Uzbekistanin somia,som,somia
+=UAH||Ukrainan hryvnia,Ukrainan hryvniaa,hryvnia,hryvniaa
+=GHS||Ghanan cedi,Ghanan cediä,cedi,cediä
+=MZN||Mosambikin metical,Mosambikin meticalia,metical,meticalia
+=YER||Jemenin rial,Jemenin rialia,rial,rialia
+=VES||Venezuelan suvereeni bolívar,Venezuelan suvereenia bolívaria,bolívar,bolívaria
+=NPR||Nepalin rupia,Nepalin rupiaa,rupia,rupiaa
+=MGA||Madagaskarin ariary,Madagaskarin ariarya,ariary,ariarya
+=KPW||Pohjois-Korean won,Pohjois-Korean wonia,won,wonia
+=SYP||Syyrian punta,Syyrian puntaa,punta,puntaa
+=LKR||Sri Lankan rupia,Sri Lankan rupiaa,rupia,rupiaa
+=MWK||Malawin kwacha,Malawin kwachaa,kwacha,kwachaa
+=ZMW||Sambian kwacha,Sambian kwachaa,kwacha,kwachaa
+=KZT||Kazakstanin tenge,Kazakstanin tengeä,tenge,tengeä
+=GTQ||Guatemalan quetzal,Guatemalan quetzalia,quetzal,quetzalia
+=ZWG||Zimbabwen kulta,Zimbabwen kultaa
+=KHR||Kambodžan riel,Kambodžan rieliä,riel,rieliä
+=JOD||Jordanian dinaari,Jordanian dinaaria,dinaari,dinaaria
+=GNF||Guinean frangi,Guinean frangia,frangi,frangia
+=RWF||Ruandan frangi,Ruandan frangia,frangi,frangia
+=BIF||Burundin frangi,Burundin frangia,frangi,frangia
+=SOS||Somalian šillinki,Somalian šillinkiä,šillinki,šillinkiä
+=SSP||Etelä-Sudanin punta,Etelä-Sudanin puntaa,punta,puntaa
+=BOB||Bolivian boliviano,Bolivian bolivianoa,boliviano,bolivianoa
+=TND||Tunisian dinaari,Tunisian dinaaria,dinaari,dinaaria
+=HTG||Haitin gourde,Haitin gourdea,gourde,gourdea
+=CUP||Kuuban peso,Kuuban pesoa,peso,pesoa
+=DOP||Dominikaanisen tasavallan peso,Dominikaanisen tasavallan pesoa,peso,pesoa
+=AZN||Azerbaidžanin manat,Azerbaidžanin manatia,manat,manatia
+=TJS||Tadžikistanin somoni,Tadžikistanin somonia,somoni,somonia
+=PGK||Papua-Uuden-Guinean kina,Papua-Uuden-Guinean kinaa,kina,kinaa
+=HNL||Hondurasin lempira,Hondurasin lempiraa,lempira,lempiraa
+=BYN||Valko-Venäjän rupla,Valko-Venäjän ruplaa,rupla,ruplaa
+=SLE||Sierra Leonen leone,Sierra Leonen leonea,leone,leonea
+=LAK||Laosin kip,Laosin kipiä,kip,kipiä
+=PYG||Paraguayn guarani,Paraguayn guarania,guarani,guarania
+=LYD||Libyan dinaari,Libyan dinaaria,dinaari,dinaaria
+=NIO||Nicaraguan córdoba,Nicaraguan córdobaa,córdoba,córdobaa
+=RSD||Serbian dinaari,Serbian dinaaria,dinaari,dinaaria
+=ERN||Eritrean nakfa,Eritrean nakfaa,nakfa,nakfaa
+=KGS||Kirgisian som,Kirgisian somia,som,somia
+=TMT||Turkmenistanin manat,Turkmenistanin manatia,manat,manatia
+=LRD||Liberian dollari,Liberian dollaria,dollari,dollaria
+=LBP||Libanonin punta,Libanonin puntaa,punta,puntaa
+=CRC||Costa Rican colón,Costa Rican colónia,colón,colónia
+=GEL||Georgian lari,Georgian laria,lari,laria
+=PAB||Panaman balboa,Panaman balboaa,balboa,balboaa
+=MRU||Mauritanian ouguiya,Mauritanian ouguiyaa,ouguiya,ouguiyaa
+=OMR||Omanin rial,Omanin rialia,rial,rialia
+=BAM||Bosnia-Hertsegovinan vaihdettava markka,Bosnia-Hertsegovinan vaihdettavaa markkaa,markka,markkaa
+=MDL||Moldovan leu,Moldovan leuta,leu,leuta
+=UYU||Uruguayn peso,Uruguayn pesoa,peso,pesoa
+=MNT||Mongolian tugrik,Mongolian tugrikia,tugrik,tugrikia
+=KWD||Kuwaitin dinaari,Kuwaitin dinaaria,dinaari,dinaaria
+=ALL||Albanian lek,Albanian lekiä,lek,lekiä
+=AMD||Armenian dram,Armenian dramia,dram,dramia
+=JMD||Jamaikan dollari,Jamaikan dollaria,dollari,dollaria
+=NAD||Namibian dollari,Namibian dollaria,dollari,dollaria
+=QAR||Qatarin rial,Qatarin rialia,rial,rialia
+=GMD||Gambian dalasi,Gambian dalasia,dalasi,dalasia
+=BWP||Botswanan pula,Botswanan pulaa,pula,pulaa
+=LSL||Lesothon loti,Lesothon lotia,loti,lotia
+=MKD||Makedonian denaari,Makedonian denaaria,denaari,denaaria
+=TTD||Trinidadin ja Tobagon dollari,Trinidadin ja Tobagon dollaria,dollari,dollaria
+=MUR||Mauritiuksen rupia,Mauritiuksen rupiaa,rupia,rupiaa
+=SZL||Swazimaan lilangeni,Swazimaan lilangenia,lilangeni,lilangenia
+=DJF||Djiboutin frangi,Djiboutin frangia,frangi,frangia
+=FJD||Fidžin dollari,Fidžin dollaria,dollari,dollaria
+=KMF||Komorien frangi,Komorien frangia,frangi,frangia
+=BTN||Bhutanin ngultrum,Bhutanin ngultrumia,ngultrum,ngultrumia
+=GYD||Guyanan dollari,Guyanan dollaria,dollari,dollaria
+=SBD||Salomonsaarten dollari,Salomonsaarten dollaria,dollari,dollaria
+=SRD||Surinamen dollari,Surinamen dollaria,dollari,dollaria
+=MOP||Macaon pataca,Macaon patacaa,pataca,patacaa
+=XCD||Itä-Karibian dollari,Itä-Karibian dollaria,dollari,dollaria
+=XPF||CFP-frangi,CFP-frangia,frangi,frangia
+=CVE||Kap Verden escudo,Kap Verden escudoa,escudo,escudoa
+=BND||Brunein dollari,Brunein dollaria,dollari,dollaria
+=BZD||Belizen dollari,Belizen dollaria,dollari,dollaria
+=BSD||Bahaman dollari,Bahaman dollaria,dollari,dollaria
+=MVR||Malediivien rufiyaa,Malediivien rufiyaata,rufiyaa,rufiyaata
+=ISK||Islannin kruunu,Islannin kruunua,kruunu,kruunua
+=VUV||Vanuatun vatu,Vanuatun vatua,vatu,vatua
+=BBD||Barbadosin dollari,Barbadosin dollaria,dollari,dollaria
+=STN||São Tomén ja Príncipen dobra,São Tomén ja Príncipen dobraa,dobra,dobraa
+=WST||Samoan tala,Samoan talaa,tala,talaa
+=XCG||Karibian guldeni,Karibian guldenia,guldeni,guldenia
+=AWG||Aruban floriini,Aruban floriinia,floriini,floriinia
+=TOP||Tongan pa’anga,Tongan pa’angaa,pa’anga,pa’angaa
+=SCR||Seychellien rupia,Seychellien rupiaa,rupia,rupiaa
+=BMD||Bermudan dollari,Bermudan dollaria,dollari,dollaria
+=KYD||Caymansaarten dollari,Caymansaarten dollaria,dollari,dollaria
+=GIP||Gibraltarin punta,Gibraltarin puntaa,punta,puntaa
+=SHP||Saint Helenan punta,Saint Helenan puntaa,punta,puntaa
+=FKP||Falklandinsaarten punta,Falklandinsaarten puntaa,punta,puntaa
+=ANG||Alankomaiden Antillien guldeni,Alankomaiden Antillien guldenia,guldeni,guldenia
+=ATS||Itävallan šillinki,Itävallan šillinkiä,šillinki,šillinkiä
+=BEF||Belgian frangi,Belgian frangia,frangi,frangia
+=CUC||Kuuban vaihdettava peso,Kuuban vaihdettavaa pesoa,peso,pesoa
+=CYP||Kyproksen punta,Kyproksen puntaa,punta,puntaa
+=DEM||Saksan markka,Saksan markkaa,markka,markkaa
+=EEK||Viron kruunu,Viron kruunua,kruunu,kruunua
+=ESP||Espanjan peseta,Espanjan pesetaa,peseta,pesetaa
+=FIM||Suomen markka,Suomen markkaa,markka,markkaa
+=FRF||Ranskan frangi,Ranskan frangia,frangi,frangia
+=GRD||Kreikan drakma,Kreikan drakmaa,drakma,drakmaa
+=HRK||Kroatian kuna,Kroatian kunaa,kuna,kunaa
+=IEP||Irlannin punta,Irlannin puntaa,punta,puntaa
+=ITL||Italian liira,Italian liiraa,liira,liiraa
+=LTL||Liettuan liti,Liettuan litiä,liti,litiä
+=LUF||Luxemburgin frangi,Luxemburgin frangia,frangi,frangia
+=LVL||Latvian lati,Latvian latia,lati,latia
+=MGF||Madagaskarin frangi,Madagaskarin frangia,frangi,frangia
+=MTL||Maltan liira,Maltan liiraa,liira,liiraa
+=MXV||Meksikon UDI,Meksikon UDI’ta,UDI,UDI’ta
+=NLG||Alankomaiden guldeni,Alankomaiden guldenia,guldeni,guldenia
+=PTE||Portugalin escudo,Portugalin escudoa,escudo,escudoa
+=SIT||Slovenian tolar,Slovenian tolaria,tolar,tolaria
+=SKK||Slovakian koruna,Slovakian korunaa,koruna,korunaa
+=SRG||Surinamen guldeni,guldeni
+=SVC||El Salvadorin colón,El Salvadorin colónia,colón,colónia
+=XAG||hopea,troy-unssi hopeaa,troy-unssia hopeaa
+=XAU||kulta,troy-unssi kultaa,troy-unssia kultaa
+=XPD||palladium,troy-unssi palladiumia,troy-unssia palladiumia
+=XPT||platina,troy-unssi platinaa,troy-unssia platinaa

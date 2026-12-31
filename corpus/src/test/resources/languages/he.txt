@@ -1,0 +1,110 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 מייל בק״מ | 5 miles → kilometers
+5 מייל בק"מ | 5 miles → kilometers
+5 מיילים לקילומטרים | 5 miles → kilometers
+כמה קילומטרים זה 5 מייל | 5 miles → kilometers
+כמה זה 180 פאונד בקילו | 180 pounds → kilograms
+כמה ס״מ יש ב-10 אינץ׳ | 10 inches → centimeters
+5 רגל ו-3 אינץ' בס"מ | 5 feet + 3 inches → centimeters
+20 דולר בשקלים | 20 USD → ILS
+100 שקל לדולר | 100 ILS → דולר (USD)
+100 ש"ח באירו | 100 ILS → EUR
+100 שח ביורו | 100 ILS → EUR
+מאתיים חמישים שקל בדולרים | 250 ILS → USD
+מאה עשרים וחמישה שקלים ביורו | 125 ILS → EUR
+שלושת אלפים דולר בשקלים | 3000 USD → ILS
+חצי מיליון שקל בדולר | (1 ÷ 2 × 1,000,000) ILS → דולר (USD)
+50 פאונד בשקל | 50 GBP → ILS
+37 מעלות בפרנהייט | 37 degrees Celsius → degrees Fahrenheit
+350 פרנהייט בצלזיוס | 350 degrees Fahrenheit → degrees Celsius
+180°C בפרנהייט | 180 degrees Celsius → degrees Fahrenheit
+3 כוסות במ״ל | 3 US cups → milliliters
+2 כפות במ"ל | 2 US tablespoons → milliliters
+80 מ״ר ברגל רבוע | 80 meters^2 → feet^2
+80 מטר רבוע ברגל מרובע | 80 meters^2 → feet^2
+5 דונם במ״ר | 5 dunams → meters^2
+10 קוב בליטרים | 10 meters^3 → liters
+20% מ-500 | 20% × 500
+20% מתוך 500 | 20% × 500
+15 אחוז מ-2400 ש״ח | 15% × 2400 ILS
+20% הנחה על 80 ש״ח | 80 ILS − 20% × 80 ILS
+הנחה של 20% על 80 שקל | 80 ILS − 20% × 80 ILS
+80 שקל פחות 20% | 80 ILS − 20% × 80 ILS
+100 קמ״ש במייל לשעה | 100 kilometers/hour → miles/hour
+60 קילומטר בשעה | 60 kilometers/hour
+240 ק״מ ב-60 קמ״ש | 240 kilometers ÷ 60 kilometers/hour
+30 שקל לקילו | 30 ILS/kilogram
+50 שקל לשעה כפול 8 שעות | 50 ILS/hour × 8 hours
+50 שקל לשעה במשך 90 דקות | 50 ILS/hour × 90 minutes
+7 ליטר ל-100 ק״מ | 7 liters/100 kilometers
+100 כוחות סוס בקילוואט | 100 metric horsepower → kilowatts
+15:00 שעון טוקיו | December 31, 2026, 15:00 Tokyo
+5 אחר הצהריים שעון ניו יורק | December 30, 2026, 17:00 New York
+מה השעה בלונדון | December 30, 2026, 19:00 Berlin → London, United Kingdom
+מה השעה בטוקיו | December 30, 2026, 19:00 Berlin → Tokyo
+השעה במוסקבה | December 30, 2026, 19:00 Berlin → Moscow
+מחר בשעה 15:00 | December 31, 2026, 15:00 Berlin
+מחר ב-15:00 | December 31, 2026, 15:00 Berlin
+15 בינואר 2026 | January 15, 2026
+15.1.2026 | January 15, 2026
+בעוד 3 ימים | December 30, 2026 + 3 days
+עוד שבועיים | December 30, 2026 + 2 weeks
+לפני 3 ימים | December 30, 2026 − 3 days
+לפני 3 שעות | December 30, 2026, 19:00 Berlin − 3 hours
+יום שני הבא | January 4, 2027
+ביום שישי ב-20:00 | January 1, 2027, 20:00 Berlin
+מ-9:00 עד 17:30 | 17:30 − 9:00
+שעתיים וחצי בדקות | 2 hours + 0.5 hours → minutes
+חצי שעה בשניות | (1 ÷ 2) hours → seconds
+רבע שעה בדקות | (1 ÷ 4) hours → minutes
+עשר כפול שלוש ועוד שתיים | 10 × 3 + 2
+100 חלקי 4 | 100 ÷ 4
+2 בחזקת 10 | 2^10
+5 בריבוע | 5^2
+שורש 16 | sqrt(16)
+שורש ריבועי של 144 | sqrt(144)
+שורש שלישי של 27 | cbrt(27)
+סינוס 30 מעלות | sin(30 degrees)
+100 שקל לחלק ל-4 | 100 ILS ÷ 4
+15 אלף שקל בדולרים | 15,000 ILS → USD
+90 דקות בשעות | 90 minutes → hours
+3 שנים בימים | 3 × 365 days → days
+500 גרם במחיר 30 שקל לקילו | 500 grams × 30 ILS/kilogram
+240 ק״מ ב-3 שעות | 240 kilometers ÷ 3 hours
+אלפיים וחמש מאות שקל בדולר | 2500 ILS → דולר (USD)
+שעה וחצי בדקות | 1 hour + 0.5 hours → minutes
+80 שקל אחרי 20% הנחה | 80 ILS − 20% × 80 ILS
+100 דולר לשקל | 100 USD → ILS
+כמה דקות יש בשעה | 1 hour → minutes
+בין 1 בינואר ל-15 במרץ | March 15, 2027 − January 1, 2027
+מה השעה בניו יורק | December 30, 2026, 19:00 Berlin → New York
+100 שקל הקילו | 100 ILS/kilogram
+מיליון וחצי שקל בדולר | 1,500,000 ILS → דולר (USD)
+כמה גרם יש בפאונד | 1 pound → grams
+כמה ס"מ באינץ' | 1 inch → centimeters
+שעה ו-20 דקות | 1 hour + 20 minutes
+שעה ועשר דקות | 1 hour + 10 minutes
+דולר אחד בשקלים | 1 USD → ILS
+קילו אחד בפאונד | 1 kilogram → pounds
+שעה אחת בדקות | 1 hour → minutes
+12 ש"ח לק"ג | 12 ILS/kilogram
+150 פאונד לק"ג | 150 pounds → kilograms
+10 מייל לק"מ | 10 miles → kilometers
+15% מ 200 | 15% × 200
+20 לחלק ל 4 | 20 ÷ 4
+שעתיים ו 20 דקות | 2 hours + 20 minutes
+שלושת רבעי שעה בדקות | 0.75 hours → minutes
+קילו ורבע בגרם | 1 kilogram + (1 ÷ 4) kilograms → grams
+קילו ו-200 גרם | 1 kilogram + 200 grams
+כמה זמן בין 8:15 ל-16:45 | 16:45 − 8:15
+כמה זמן מ-9:00 עד 17:30 | 17:30 − 9:00
+כמה ימים נשארו עד 1 במאי | May 1, 2027 − December 30, 2026 → days
+מ-9 עד 17 | 17:00 − 9:00
+הערב ב-8 | December 30, 2026, 20:00 Berlin
+הנחה 20% על 80 | 80 − 20% × 80
+הנחה של 20% על 80 | 80 − 20% × 80
+הנחה 20% מ-80 | 80 − 20% × 80
+80 עם 20% הנחה | 80 − 20% × 80
+80 עם הנחה של 20% | 80 − 20% × 80
+5 ק"ג ב-10 ש"ח לק"ג | 5 kilograms × 10 ILS/kilogram
+100 ק"מ ב-2 שעות | 100 kilometers ÷ 2 hours

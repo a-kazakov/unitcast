@@ -26,15 +26,15 @@ internal class InfixReader(
     private val tokens = state.tokens
     private val context = state.context
     private val endings = Endings(state, units, parts)
-    private val ranges = HourRanges(units, context.moments.clock)
+    private val ranges = HourRanges(state.words, units, context.moments.clock)
 
     /** A way to continue a value: what may follow, and what the two mean together. */
     private class Continuation(
         val rights: List<Candidate>,
         val isWhole: Boolean = false,
         val evidence: Evidence = Evidence.None,
-        /** The values to the left of a minus sign, and nothing for anything else. */
-        val lefts: (start: Int) -> List<Candidate> = { emptyList() },
+        /** The token after a minus sign, and nothing for anything else. */
+        val afterMinus: Int? = null,
         val combine: (Operand, Operand) -> Outcome?,
     )
 
@@ -45,15 +45,15 @@ internal class InfixReader(
             val longer = lefts.filter { it.end < tokens.size }.flatMap { extend(level, start, it) }
             withLateFallbacks(longer).forEach(table::add)
         }
-        return table.toList()
+        return withLateFallbacks(table.toList())
     }
 
-    /** All these candidates continue one text. A fallback goes behind every other meaning with the same end. */
+    /** All these candidates read one text. A fallback goes behind every other meaning with the same end. */
     private fun withLateFallbacks(candidates: List<Candidate>): List<Candidate> {
         val ends = candidates.filter { it.value?.isFallback == false }.mapTo(HashSet()) { it.end }
         return candidates.map {
             val value = it.value
-            val isLate = value != null && value.isFallback && it.end in ends
+            val isLate = value != null && value.isFallback && it.end in ends && !it.evidence.isLastResort
             if (isLate) good(it.end, value, it.evidence + Evidence.lastResort()) else it
         }
     }
@@ -87,9 +87,12 @@ internal class InfixReader(
         isUsed: (Candidate) -> Boolean = { true },
     ): List<Candidate> {
         val first = left.with(next.evidence)
-        val lefts = next.lefts(start)
-        val isRange = { right: Candidate -> lefts.isNotEmpty() && ranges.isRange(left, right, lefts, next.rights) }
-        return next.rights.filter(isUsed).filterNot(isRange).mapNotNull { right ->
+        val rights = if (next.afterMinus == null) {
+            next.rights
+        } else {
+            ranges.withoutDurations(left, source.expressions(Level.Product, start), next.afterMinus, next.rights)
+        }
+        return rights.filter(isUsed).mapNotNull { right ->
             state.budget.step()
             state.combine(start, first, right, next.combine)
         }
@@ -113,10 +116,8 @@ internal class InfixReader(
     private fun continuations(level: Level, index: Int): List<Continuation> {
         val signs = signsOf(level).mapNotNull { operator ->
             state.operatorEnd(index, operator)?.let { end ->
-                val lefts = { start: Int ->
-                    if (tokens.isSymbol(index, "-")) source.expressions(level.tighter, start) else emptyList()
-                }
-                Continuation(source.expressions(level.tighter, end), lefts = lefts) { left, right ->
+                val minus = end.takeIf { tokens.isSymbol(index, "-") }
+                Continuation(source.expressions(level.tighter, end), afterMinus = minus) { left, right ->
                     apply(operator, left, right)
                 }
             }

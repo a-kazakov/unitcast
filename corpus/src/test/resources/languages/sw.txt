@@ -67,3 +67,6 @@ saa kutoka 10:00 hadi adhuhuri | 12:00 − 10:00 → hours
 saa kutoka adhuhuri hadi 12:30 | 12:30 − 12:00 → hours
 10:00 kwenda saa za Tokyo | December 30, 2026, 10:00 Berlin → Tokyo
 1:30 kwenda saa | 1 hour + 30 minutes → hours
+punguzo la 20% kwa 80 | 80 − 20% × 80
+punguzo 20% kwa 80 | 80 − 20% × 80
+80 kwa punguzo la 20% | 80 − 20% × 80

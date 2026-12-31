@@ -1,0 +1,370 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Algiers|Alger
+Cairo|Kairo|Egypti
+Laayoune|Laayoune|El Aaiún
+Addis Ababa|Addis Abeba
+Khartoum|Khartum
+N'Djamena|N’Djamena
+San Miguel de Tucumán|San Miguel de Tucumán|Tucumán
+Córdoba, Argentina|Córdoba
+Saint Barthelemy|Saint-Barthélemy
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+St. John's, Canada|St. John’s
+Santiago|Santiago de Chile
+Bogota|Bogotá|Kolumbia
+Havana|Havanna
+Curacao|Curaçao
+Jamaica|Jamaika
+Mexico City|Ciudad de México|México|Meksiko
+Mérida, Mexico|Mérida
+Yerevan|Jerevan
+Nicosia|Nikosia
+Hong Kong|Hongkong
+Kolkata|Kalkutta
+Baghdad|Bagdad
+Tehran|Teheran
+Tokyo|Tokio|Japani
+Bishkek|Biškek
+Pyongyang|Pjongjang
+Seoul|Soul|Etelä-Korea
+Aktau|Aqtaw
+Oral|Uralsk
+Atyrau|Atıraw
+Aktobe|Aktobe|Aqtöbe
+Kostanay|Qostanay|Kostanai
+Qyzylorda|Qızılorda
+Yangon|Yangôn
+Ulaanbaatar|Ulan Bator
+Macau|Macao
+Muscat|Masqat
+Yekaterinburg|Jekaterinburg|Ekaterinburg
+Krasnoyarsk|Krasnojarsk
+Chita, Russia|Tšita
+Yakutsk|Jakutsk
+Kamchatka|Kamtšatka
+Riyadh|Riad|Saudi-Arabia
+Damascus|Damaskos
+Dushanbe|Dušanbe
+Ashgabat|Ašgabat
+Tashkent|Taškent
+Ho Chi Minh City|Hồ Chí Minhin kaupunki
+Cabo Verde|Cabo Verde|Kap Verde
+Reykjavik|Reykjavík
+Azores|Azorit
+Vienna|Wien|Itävalta
+Mariehamn|Maarianhamina
+Brussels|Bryssel|Belgia
+Zurich|Zürich|Sveitsi
+Prague|Praha|Tšekki
+Berlin|Berliini|Saksa
+Copenhagen|Kööpenhamina|Tanska
+Tallinn|Tallinna
+Paris|Pariisi|Ranska
+London, United Kingdom|Lontoo
+Athens, Greece|Ateena
+Isle of Man|Mansaari
+Rome|Rooma|Italia
+Vilnius|Vilna
+Luxembourg|Luxemburg
+Riga|Riika
+Chisinau|Chişinău
+Warsaw|Varsova|Puola
+Lisbon|Lissabon|Portugali
+Bucharest|Bukarest
+Belgrade|Belgrad
+Moscow|Moskova|Venäjä
+Astrakhan|Astrahan
+Ulyanovsk|Uljanovsk
+Stockholm|Tukholma|Ruotsi
+Kyiv|Kiova|Ukraina
+Vatican|Vatikaani
+Maldives|Malediivit
+Reunion|Réunion
+Galapagos|Galápagos
+Fiji|Fidži
+Noumea|Nouméa
+Dubai|Dubai|Arabiemiirikunnat
+Afghanistan|Afganistan
+Buenos Aires|Buenos Aires|Argentiina
+American Samoa|Amerikan Samoa
+Aland Islands|Ahvenanmaa
+Azerbaijan|Azerbaidžan
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Karibian Alankomaat
+Bahamas|Bahama
+Belarus|Valko-Venäjä
+Ottawa|Ottawa|Kanada
+Central African Republic|Keski-Afrikan tasavalta
+Ivory Coast|Ivory Coast|Norsunluurannikko
+Cook Islands|Cookinsaaret
+Cameroon|Kamerun
+Beijing|Peking|Kiina
+Cuba|Kuuba
+Christmas Island|Joulusaari
+Cyprus|Kypros
+Dominican Republic|Dominikaaninen tasavalta
+Estonia|Viro
+Western Sahara|Länsi-Sahara
+Madrid|Madrid|Espanja
+Ethiopia|Etiopia
+Helsinki|Helsinki|Suomi
+Falkland Islands|Falklandinsaaret
+Palikir|Palikir|Mikronesia
+Faroe Islands|Färsaaret
+London|London|Iso-Britannia|Britannia
+French Guiana|Ranskan Guayana
+Greenland|Grönlanti
+Equatorial Guinea|Päiväntasaajan Guinea
+Athens|Athens|Kreikka
+Croatia|Kroatia
+Budapest|Budapest|Unkari
+Canary Islands|Kanariansaaret
+Dublin|Dublin|Irlanti
+India|Intia
+Iraq|Irak
+Iceland|Islanti
+Jordan|Jordania
+Nairobi|Nairobi|Kenia
+Kyrgyzstan|Kirgisia
+Cambodia|Kambodža
+Comoros|Komorit
+North Korea|Pohjois-Korea
+Cayman Islands|Caymansaaret
+Kazakhstan|Kazakstan
+Lebanon|Libanon
+Lithuania|Liettua
+Morocco|Marokko
+Saint Martin|Saint-Martin
+Madagascar|Madagaskar
+Marshall Islands|Marshallinsaaret
+North Macedonia|Pohjois-Makedonia
+Nay Pyi Taw|Nay Pyi Taw|Myanmar (Burma)
+Northern Mariana Islands|Pohjois-Mariaanit
+Kuala Lumpur|Kuala Lumpur|Malesia
+Mozambique|Mosambik
+New Caledonia|Uusi-Kaledonia
+Norfolk Island|Norfolkinsaari
+Amsterdam|Amsterdam|Alankomaat
+Oslo|Oslo|Norja
+Wellington|Wellington|Uusi-Seelanti
+French Polynesia|Ranskan Polynesia
+Port Moresby|Port Moresby|Papua-Uusi-Guinea
+Manila|Manila|Filippiinit
+Palestinian Territory|Palestinian Territory|Palestiinalaisalue|Palestiina
+Rwanda|Ruanda
+Solomon Islands|Salomonsaaret
+Seychelles|Seychellit
+South Sudan|Etelä-Sudan
+Syria|Syyria
+Chad|Tšad
+Bangkok|Bangkok|Thaimaa
+Tajikistan|Tadžikistan
+Timor Leste|Itä-Timor
+Turkey|Turkey|Turkki
+Tanzania|Tansania
+Washington D.C.|Washington|Yhdysvallat|USA
+Vatican City|Vatikaani
+British Virgin Islands|Brittiläiset Neitsytsaaret
+U.S. Virgin Islands|Yhdysvaltain Neitsytsaaret
+Yemen|Jemen
+Johannesburg|Johannesburg|Etelä-Afrikka
+Zambia|Sambia
+Guangzhou|Kanton
+St. Petersburg, Russia|Pietari
+Alexandria|Aleksandria
+Cape Town|Kapkaupunki
+Jeddah|Jedda
+Yokohama|Jokohama
+Mashhad|Mašhad
+Hamburg|Hampuri
+Santa Cruz de la Sierra|Santa Cruz
+Sharjah city|Sharja
+Caloocan|Caloocan|Lungsod ng Caloocan
+Puebla|Puebla|Puebla de Zaragoza
+Mecca|Mekka
+Isfahan|Esfahan
+Kobe|Kōbe
+Munich|München
+Kyoto|Kioto
+Kharkiv|Harkova
+Huế|Hue
+Milan|Milano
+Madinah|Madinah|Medina
+Nizhny Novgorod|Nižni Novgorod
+Shiraz|Šīrāz
+Chelyabinsk|Tšeljabinsk
+Shymkent|Šymkent
+Rostov-on-Don|Rostov-na-Donu
+Prayagraj|Allahabad
+Voronezh|Voronež
+Tangier|Tanger
+Cologne|Köln
+Tiruchirappalli|Tiruchirapalli
+San Jose, California|San José
+Marrakesh|Marrakech
+Guatemala City|Guatemala
+Naples, Italy|Napoli
+Odesa|Odessa
+Bobo-Dioulasso|Bobo Dioulasso
+Gurugram|Gurgaon
+Turin|Torino
+Krakow|Krakova
+Tyumen|Tjumen
+Benghazi|Bengasi
+Andijon|Andijon|Andižan
+Latakia|Lattakia
+Tolyatti|Toljatti
+Ta'if|Taif
+Acapulco de Juárez|Acapulco
+Izhevsk|Iževsk
+Lodz|Łódź
+Khabarovsk|Habarovsk
+Gothenburg|Gothenburg|Göteborg
+Makhachkala|Mahatškala
+Genoa|Genova
+Ryazan|Rjazan
+Québec|Quebec
+Antwerp|Antwerpen
+Nuremberg|Nürnberg
+Hanover|Hannover
+Kashgar|Kašgar
+Homyel|Homel
+Cheboksary|Tšeboksary
+Gdansk|Gdańsk
+The Hague|Haag
+Bryansk|Brjansk
+Panama City, Panama|Panamá
+Antakya|Antiokia
+Khamis Mushait|Khamis Mushayt
+Aswan|Assuan
+Florence, Italy|Firenze
+Ulan-Ude|Ulan Ude
+Vitebsk|Vitsebsk
+Mogilev|Mahiljou
+Nice|Nizza
+Ganja|Gäncä
+Chongjin|Chŏngjin
+Osh|Oš
+Oryol|Orjol
+Grozny|Groznyi
+Murmansk|Muurmanski
+Chernihiv|Tšernihiv
+Bukhara|Buhara
+St Louis, Missouri|Saint Louis
+Poltava|Pultava
+Petrozavodsk|Petroskoi
+Qarshi|Qarši
+Deir ez-Zor|Deir ez Zor
+Cherkasy|Tšerkasy
+Chernivtsi|Tšernivtsi
+Zhytomyr|Žitomir
+Dzerzhinsk|Dzeržinsk
+Blagoveshchensk, Amur Oblast|Blagoveštšensk
+Kremenchuk|Krementšuk
+Velikiy Novgorod|Velikiy Novgorod|Novgorod
+Galaţi|Galați
+Lübeck|Lyypekki
+Pskov|Pihkova
+Bandundu Province|Bandundu
+Geneva|Geneve
+Daşoguz|Dašhowuz
+Yuzhno-Sakhalinsk|Južno-Sahalinsk
+Torun|Toruń
+Liège|Liege
+Bago City|Bago
+Ashaiman|Ashiaman
+Pilsen|Plzeň
+Beersheba|Beerseba
+Bilbeis|Bilbays
+Petropavlovsk-Kamchatskiy|Petropavlovsk-Kamtšatski
+Nijmegen|Nĳmegen
+Klaipėda|Klaipeda
+Piraeus|Pireus
+Kunduz|Qunduz
+Kokshetau|Kökşetaw
+Kerch|Kertš
+Ciudad Delicias|Akitakata
+Navoiy|Navoi
+Maykop|Maikop
+Korolyov, Russia|Koroljov
+Siem Reap|Siĕm Réab
+Bizerte|Biserta
+Umeå|Uumaja
+Manas|Žalal-Abad
+Cherkessk|Tšerkessk
+Siracusa|Syrakusa
+Battambang|Băt Dâmbâng
+Achinsk|Atšinsk
+Cadiz, Spain|Cádiz
+Ar Rifa|Ar Rifa|Al-Riffa
+Gyumri|Gjumri
+Satu Mare|Satu-Mare
+Sutton Coldfield|Royal Sutton Coldfield
+Khanty-Mansiysk|Hanty-Mansijsk
+Kuwait City|Kuwait
+Tarawa|South Tarawa
+Nuuk|Nuuk (Godthåb)
+Stanley, Falkland Islands|Port Stanley
+Asmera|Asmara
+Rio Gallegos|Río Gallegos
+Eirunepe|Eirunepé
+Noronha|Fernando de Noronha
+Coral Harbour|Atikokan
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+St Kitts|Saint Kitts
+Bahia Banderas|Bahía de Banderas
+Miquelon|Saint-Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|Saint Vincent
+St Thomas|Saint Thomas
+Hovd|Khovd
+Katmandu|Kathmandu
+Khandyga|Handyga
+Sakhalin|Sahalin
+South Georgia|Etelä-Georgia
+Busingen|Büsingen
+Cocos|Kookossaaret|Kookossaaret (Keelingsaaret)
+Mahe|Mahé
+Kerguelen|Kerguelensaaret
+Easter|Pääsiäissaari
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Abariringa
+Chatham|Chathamsaaret
+Marquesas|Marquesassaaret
+Gambier|Gambiersaaret
+Midway|Midwaysaaret
+Wallis|Wallis & Futuna
+Ascension Island|Ascension-saari
+Antigua & Barbuda|Antigua ja Barbuda
+Antarctica|Antarktis
+Bosnia & Herzegovina|Bosnia ja Hertsegovina
+Bouvet Island|Bouvet’nsaari
+Congo - Kinshasa|Kongon demokraattinen tasavalta
+Congo - Brazzaville|Kongon tasavalta
+Clipperton Island|Clippertoninsaari
+Ceuta & Melilla|Ceuta ja Melilla
+European Union|Euroopan unioni
+Eurozone|euroalue
+South Georgia & South Sandwich Islands|Etelä-Georgia ja Eteläiset Sandwichinsaaret
+Hong Kong SAR China|Hongkong – Kiinan erityishallintoalue
+Heard Island & McDonald Islands|Heard ja McDonaldinsaaret
+British Indian Ocean Territory|Brittiläinen Intian valtameren alue
+St. Kitts & Nevis|Saint Kitts ja Nevis
+Macao SAR China|Macao – Kiinan erityishallintoalue
+St. Pierre & Miquelon|Saint-Pierre ja Miquelon
+Outlying Oceania|Oseanian erillissaaret
+Svalbard & Jan Mayen|Huippuvuoret ja Jan Mayen
+São Tomé & Príncipe|São Tomé ja Príncipe
+Turks & Caicos Islands|Turks- ja Caicossaaret
+French Southern and Antarctic Lands|Ranskan eteläiset ja antarktiset alueet
+Trinidad & Tobago|Trinidad ja Tobago
+U.S. Outlying Islands|Yhdysvaltain erillissaaret
+United Nations|Yhdistyneet kansakunnat
+UN|YK
+St. Vincent & Grenadines|Saint Vincent ja Grenadiinit
+Wallis & Futuna|Wallis ja Futuna
+Pseudo-Accents|pseudoaksentit
+Pseudo-Bidi|kaksisuuntainen pseudo
+Unknown Region|tuntematon alue

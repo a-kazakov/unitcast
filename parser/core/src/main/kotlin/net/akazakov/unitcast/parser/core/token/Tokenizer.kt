@@ -183,6 +183,7 @@ internal class Tokenizer(
             val pair = listOf(ASCII_ARROW, DOUBLE_ASTERISK).find { text.startsWith(it, start) }
             val span = Span(start, if (pair == null) text.nextCodePoint(start) else start + pair.length)
             val sign = when (val written = text.substring(span.start, span.end)) {
+                COLON if spaceBefore && divisor.matchesAt(text, span.end) -> SLASH
                 ASCII_ARROW -> ARROW
                 DOUBLE_ASTERISK -> POWER
                 else -> normalized(written)
@@ -220,6 +221,11 @@ internal class Tokenizer(
             """(?:\d{1,2}\. ?\d{1,2}\. ?\d{4}|\d{4}\. ?\d{1,2}\. ?\d{1,2})(?![\d.]*\d)""" +
                 """|\d{1,2}\. ?\d{1,2}\.(?! ?[\d.])""",
         )
+
+        /** What makes a colon with spaces around it a division, as it is written in much of Europe. */
+        val divisor = Regex("""\s+[\d(]""")
+        const val COLON = ":"
+        const val SLASH = "/"
         const val ASCII_ARROW = "->"
         const val DOUBLE_ASTERISK = "**"
         const val POWER = "^"

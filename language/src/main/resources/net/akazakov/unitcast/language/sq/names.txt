@@ -1,0 +1,167 @@
+# Albanian names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*tonne|t,ton,tonë,tona,tonelata,tonelatë
+*gram|gr,gr.
+*pound|paund,paundë,paundi,paundësh,paundët,pound,funt,funte
+*EUR-cent|cent,centë,ct
+*GBP|paund,paundë,sterlina,sterlinë,stërlina,stërlinë,pound
+*IRR|rial,rialë,riali
+*DEM|marka,markë,marka gjermane
+*RSD|dinar,dinarë,dinari
+quintal|one=kuintal;kuintalë||kv
+square-decameter|one=ar;arë||ari
+>0.1 ALL|lekë të vjetra,lek të vjetër,leke te vjetra
+>0.5 hour|gjysmë ore,gjysëm ore,gjysmë orë,gjysmëore
+funt|one=funt rus;funtë rusë||
+>15 minute|çerek ore,çerek orë
+>0.2 liter|gotë,gota,gotash
+>meter^2|m katror,metra katror
+>centimeter^3|cc
+>meter^3|m kub
+>mile/hour|=mph
+>revolution/minute|=rpm,rrot/min,rrotullime në minutë
+>beat/minute|=bpm,rrahje në minutë
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|kmh
+&week:javë,day:d,hour:h,minute:min,second:s
+tonne|one=ton;tonë|t|ton metrik,tonë metrikë
+short-ton|one=ton amerikan;tonë amerikanë|sh tn|
+long-ton|one=ton anglez;tonë anglezë||
+carat|one=karat;karatë|ct|
+cup|one=kupë;kupa||filxhan,filxhanë
+quart|one=kuart;kuartë||
+second|one=sekondë;sekonda|s|sek,sek.
+minute|one=minutë;minuta|min|min.
+light-speed|shpejtësi drite|c|shpejtësia e dritës
+decade|one=dekadë;dekada||dhjetëvjeçar
+century|one=shekull;shekuj||shek,shek.,shekulli
+millennium|one=mijëvjeçar;mijëvjeçarë||
+fortnight|one=dyjavor;dyjavorë||
+imperial-pint|one=pintë britanike;pinta britanike||
+horsepower|one=kalë-fuqi britanik;kuaj-fuqi britanikë|hp|
+metric-horsepower|one=kalë-fuqi;kuaj-fuqi|KF|KF,kf,kuaj fuqi,kalë fuqi,kuaj,k.f.,kuajfuqi
+stone|one=ston;stonë|st|
+chain|one=zinxhir;zinxhirë||
+knot|one=nyjë;nyja|kn|milje nautike në orë,milje detare në orë
+nautical-mile|milje detare||milje nautike
+kelvin|one=kelvin;kelvinë||
+byte|one=bajt;bajtë||
+arcminute|one=minutë harkore;minuta harkore||hark-minutë,hark-minuta
+arcsecond|one=sekondë harkore;sekonda harkore||hark-sekondë,hark-sekonda
+watt-hour|vat-orë|Wh|+vat-orë,+vatorë
+ampere-hour|amper-orë|Ah|+amper-orë,+amperorë
+person|one=person;persona||personi,personash,veta,vetë,njerëz,njeri
+user|one=përdorues;përdorues||
+piece|copë||copa,copësh,cope
+item|one=artikull;artikuj||njësi
+token|one=token;tokenë||
+decibel|one=decibel;decibelë|dB|
+EUR-cent|one=eurocent;eurocentë||
+US-cent|one=cent amerikan;centë amerikanë|¢|cent,centë
+penny|one=peni;peni||
+kopeck|one=kopekë;kopeka||
+turn|one=rrotullim i plotë;rrotullime të plota||
+beat|one=rrahje;rrahje||
+angstrom|one=angstrom;angstromë|Å|
+torr|one=torr;torrë|Torr|
+gradian|one=gon;gonë|gon|
+curie|kyri|Ci|
+roentgen|one=rëntgen;rëntgenë|R|
+ton-of-tnt|one=ton TNT;tonë TNT|t TNT|
+ton-of-oil|one=ton naftë ekuivalente;tonë naftë ekuivalente|toe|
+diopter|dioptri|dpt|
+league|one=legë;lega||
+cubit|kut||
+span|pëllëmbë||
+hand|dorë||
++kilogram|kile,kilesh,kilo,kilogramë
++celsius|gradë,grada,gradësh,celsius,celcius,gradë celsius,gradë C,gradë celcius
++fahrenheit|gradë,grada,gradësh,fahrenheit,fahrenhait,farenhait,farenheit,gradë fahrenheit,gradë farenheit,gradë fahrenhait,gradë F
++tablespoon|lugë supe,lugë gjelle,lugë,lugë të mëdha
++teaspoon|lugë çaji,lugë kafeje,lugë kafe,lugë të vogla
++fluid-ounce|ons të lëngshëm
++megabyte|mega
++gigabyte|giga,xhiga
++gigabyte|xhigabajt
++liter-per-100-km|l për 100 km,litra për 100 km,litër për 100 km,l në 100 km,litra në 100 km
+=USD||dollar amerikane,usd
+=USD||dollarin amerikan,dollarësh amerikanë,dollarit,dollarin,dollarësh,dollarëve,dollarët
+=EUR||eurosh,euros
++meter|+metri,+metrit,+metrin,+metrash,+metrave,+metrat
++mile|milja,miljes,miljen,miljesh,miljeve,miljet
++yard|jardi,jardit,jardin,jardësh,jardëve,jardët
++foot|këmba,këmbës,këmbën,këmbësh,këmbëve,këmbët
++inch|inçë,inçi,inçit,inçin,inçësh,inçëve,inçët,inch
++nautical-mile|milje detare,milja detare,milje detares,milje detaren,milje detaresh,milje detareve,milje detaret
++gram|+grami,+gramit,+gramin,+gramësh,+gramëve,+gramët
++ounce|onsi,onsit,onsin,onsësh,onsëve,onsët
++pound|paundë,paundi,paundit,paundin,paundësh,paundëve,paundët,funtë,funta,funtës,funtën,funtash,funtave,funtat,paund
++liter|+litri,+litrit,+litrin,+litrash,+litrave,+litrat
++cup|kupës,kupën,kupash,kupave,kupat,filxhan,filxhanë,filxhani,filxhanit,filxhanin,filxhanësh,filxhanëve,filxhanët
++gallon|galloni,gallonit,gallonin,gallonësh,gallonëve,gallonët,galon,galonë,galoni,galonit,galonin,galonësh,galonëve,galonët
++pint|pintës,pintën,pintash,pintave,pintat
++oil-barrel|fuçia,fuçis,fuçin,fuçish,fuçive,fuçit,barel,barelë,bareli,barelit,barelin,barelësh,barelëve,barelët
++acre|akri,akrit,akrin,akrash,akrave,akrat
++hectare|hektari,hektarit,hektarin,hektarësh,hektarëve,hektarët
++dunam|dynymi,dynymit,dynymin,dynymësh,dynymëve,dynymët,dynim,dynimë,dynimi,dynimit,dynimin,dynimësh,dynimëve,dynimët
++second|+sekondës,+sekondën,+sekondash,+sekondave,+sekondat
++minute|minutës,minutën,minutash,minutave,minutat
++hour|ora,orës,orën,orësh,orëve,orët
++day|dita,ditës,ditën,ditësh,ditëve,ditët
++week|java,javës,javën,javësh,javëve,javët
++month|muaji,muajit,muajin,muajsh,muajve,muajt
++year|vite,viti,vitit,vitin,vitesh,viteve,vitet,vjetsh,vjetve
++kilowatt-hour|kilovat-ora,kilovat-orës,kilovat-orën,kilovat-orësh,kilovat-orëve,kilovat-orët,kilovatorë,kilovatora,kilovatorës,kilovatorën,kilovatorësh,kilovatorëve,kilovatorët
++watt|+vatë,+vati,+vatit,+vatin,+vatësh,+vatëve,+vatët
++joule|+xhaul,+xhaulë,+xhauli,+xhaulit,+xhaulin,+xhaulësh,+xhaulëve,+xhaulët,+zhulë,+zhuli,+zhulit,+zhulin,+zhulësh,+zhulëve,+zhulët
++bar|+bari,+barit,+barin,+barësh,+barëve,+barët
++pascal|+paskalë,+paskali,+paskalit,+paskalin,+paskalësh,+paskalëve,+paskalët
++calorie|kaloria,kaloris,kalorin,kalorish,kalorive,kalorit
++kilocalorie|kilokaloria,kilokaloris,kilokalorin,kilokalorish,kilokalorive,kilokalorit
++byte|+bajtë,+bajti,+bajtit,+bajtin,+bajtësh,+bajtëve,+bajtët
++bit|+bitë,+biti,+bitit,+bitin,+bitësh,+bitëve,+bitët
++degree|grada,gradës,gradën,gradësh,gradëve,gradët
++radian|radian,radiani,radianit,radianin,radianësh,radianëve,radianët
++carat|karati,karatit,karatin,karatësh,karatëve,karatët
++hertz|+hercë,+herci,+hercit,+hercin,+hercësh,+hercëve,+hercët
++volt|+voltë,+volti,+voltit,+voltin,+voltësh,+voltëve,+voltët
++ampere|+amperë,+amperi,+amperit,+amperin,+amperësh,+amperëve,+amperët
+=EUR||euros,euron,eurosh,eurove,eurot
+=JPY||jenit,jenin,jenësh,jenëve,jenët
+=GBP||sterlinës,sterlinën,sterlinash,sterlinave,sterlinat,paund,paundë,paundi,paundit,paundin,paundësh,paundëve,paundët
+=CNY||juanit,juanin,juanësh,juanëve,juanët
+=CHF||frangan zvicerane,frangash zvicerane,frangës,frangën,frangash,frangave,frangat,frang zviceran,frangu zviceran,frangun zviceran,frang,frangu,frangut,frangun
+=AUD||dollarin australian,dollarësh australianë,dollarit,dollarin,dollarësh,dollarëve,dollarët
+=CAD||dollarin kanadez,dollarësh kanadezë,dollarit,dollarin,dollarësh,dollarëve,dollarët
+=SEK||koronan suedeze,koronash suedeze,koronës,koronën,koronash,koronave,koronat
+=NOK||koronan norvegjeze,koronash norvegjeze,koronës,koronën,koronash,koronave,koronat
+=PLN||zllotës,zllotën,zllotash,zllotave,zllotat
+=DKK||koronan daneze,koronash daneze,koronës,koronën,koronash,koronave,koronat
+=TRY||liran turke,lirash turke,lirës,lirën,lirash,lirave,lirat
+=RUB||rublan ruse,rublash ruse,rubëls,rubëln,rublash,rublave,rublat
+=RSD||dinarin serb,dinarësh serbë,dinarit,dinarin,dinarësh,dinarëve,dinarët
+=ALL||lekë të reja,lekë
+=ALL||lekut,lekun,lekësh,lekëve,lekët
+=MKD||denarin maqedonas,denarësh maqedonas,denarit,denarin,denarësh,denarëve,denarët
+=BTC||bitkoin,bitkoinë,bitkoini,bitkoinit,bitkoinin,bitkoinësh,bitkoinëve,bitkoinët
+# The article at the end of a word means that a price is for one of them: 3 euro kilogrami.
+>EUR/kilogram|euro kilogrami,euro kilogramin,euro kilogram,euro kilja,euro kile,euro kg,€ kilogrami,€ kilogramin,€ kilogram,€ kilja,€ kile,€ kg
+>EUR/hour|euro ora,euro orën,€ ora,€ orën
+>EUR/day|euro dita,euro ditën,€ dita,€ ditën
+>EUR/month|euro muaji,euro muajin,€ muaji,€ muajin
+>EUR/liter|euro litri,euro litrin,€ litri,€ litrin
+>EUR/piece|euro copa,euro copën,euro copë,€ copa,€ copën,€ copë
+>EUR/meter^2|euro metri katror,€ metri katror
+>ALL/kilogram|lekë kilogrami,lekë kilogramin,lekë kilogram,lekë kilja,lekë kile,lekë kg,lek kilogrami,lek kilogramin,lek kilogram,lek kilja,lek kile,lek kg
+>ALL/hour|lekë ora,lekë orën,lek ora,lek orën
+>ALL/day|lekë dita,lekë ditën,lek dita,lek ditën
+>ALL/month|lekë muaji,lekë muajin,lek muaji,lek muajin
+>ALL/liter|lekë litri,lekë litrin,lek litri,lek litrin
+>ALL/piece|lekë copa,lekë copën,lekë copë,lek copa,lek copën,lek copë
+>ALL/meter^2|lekë metri katror,lek metri katror
+>1000 meter^2|dylym,dylymë
+%average|mesatarisht
+%julian|vit julian
+%twelfth|një e dymbëdhjeta e 365 ditëve

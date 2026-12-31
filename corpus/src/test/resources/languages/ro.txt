@@ -134,3 +134,7 @@ de la 9 la 17 | 17:00 − 9:00
 350 fara 20% | 350 − 20% × 350
 cate zile mai sunt pana la 1 iunie | June 1, 2027 − December 30, 2026 → days
 câte grame are kilogramul | 1 kilogram → grams
+reducere 20% la 80 | 80 − 20% × 80
+reducere de 20% din 80 | 80 − 20% × 80
+80 cu 20% reducere | 80 − 20% × 80
+80 cu reducere de 20% | 80 − 20% × 80

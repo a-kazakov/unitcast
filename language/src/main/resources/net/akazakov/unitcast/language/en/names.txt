@@ -274,22 +274,28 @@ CAD-cent|one=Canadian cent;Canadian cents||cent@CA,cents@CA
 HKD-cent|one=Hong Kong cent;Hong Kong cents||cent@HK,cents@HK
 SGD-cent|one=Singapore cent;Singapore cents||cent@SG,cents@SG
 paisa|one=paisa;paise||
+SEK-cent|Swedish öre||
 NZD-cent|one=New Zealand cent;New Zealand cents||cent@NZ,cents@NZ
+NOK-cent|Norwegian øre||
 BRL-cent|one=Brazilian centavo;Brazilian centavos||
 ZAR-cent|one=South African cent;South African cents||
 PLN-cent|one=grosz;groszy||grosze
+DKK-cent|Danish øre||
 TRY-cent|kurus||kuruş
 THB-cent|satang||
 ILS-cent|one=agora;agorot||
+CZK-cent|one=haler;halers||
 PHP-cent|one=Philippine centavo;Philippine centavos||sentimo,sentimos
 MYR-cent|Malaysian sen||
 RON-cent|one=Romanian ban;Romanian bani||
+BGN-cent|one=stotinka;stotinki||
 kopeck|one=kopeck;kopecks||kopek,kopeks
 PKR-cent|one=Pakistani paisa;Pakistani paise||
 BDT-cent|one=poisha;poisha||
 toman|one=toman;tomans||
 UAH-cent|one=kopiyka;kopiykas||
 NPR-cent|one=Nepalese paisa;Nepalese paise||
+BAM-cent|one=fening;fenings||
 satoshi|one=satoshi;satoshis||
 gwei|gwei||
 # --- compound spellings: `>` count and written factors | forms
@@ -522,6 +528,7 @@ gwei|gwei||
 =DEM||deutsche mark,deutsche marks|
 =DOGE||dogecoin|
 =ETH||ethereum|
+>15 minute|quarter hour,quarter of an hour,quarter-hour
 %average|average
 %julian|Julian year
 %twelfth|a twelfth of 365 days

@@ -1,0 +1,174 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: SK , _ day 24
+latin: yes
+plural one: i = 1 and v = 0
+plural few: i = 2..4 and v = 0
+plural many: v != 0
+month 1: januára, január, jan
+month 2: februára, február, feb
+month 3: marca, marec, mar
+month 4: apríla, apríl, apr
+month 5: mája, máj
+month 6: júna, jún
+month 7: júla, júl
+month 8: augusta, august, aug
+month 9: septembra, september, sep
+month 10: októbra, október, okt
+month 11: novembra, november, nov
+month 12: decembra, december, dec
+weekday 1: pondelok, po
+last-weekday 1: minulý pondelok
+this-weekday 1: tento pondelok
+next-weekday 1: budúci pondelok
+weekday 2: utorok, ut
+last-weekday 2: minulý utorok
+this-weekday 2: tento utorok
+next-weekday 2: budúci utorok
+weekday 3: streda, st, stredu
+last-weekday 3: minulú stredu
+this-weekday 3: túto stredu
+next-weekday 3: budúcu stredu
+weekday 4: štvrtok, št
+last-weekday 4: minulý štvrtok
+this-weekday 4: tento štvrtok
+next-weekday 4: budúci štvrtok
+weekday 5: piatok
+last-weekday 5: minulý piatok
+this-weekday 5: tento piatok
+next-weekday 5: budúci piatok
+weekday 6: sobota, so, sobotu
+last-weekday 6: minulú sobotu
+this-weekday 6: túto sobotu
+next-weekday 6: budúcu sobotu
+weekday 7: nedeľa, ne, nedeľu
+last-weekday 7: minulú nedeľu
+this-weekday 7: túto nedeľu
+next-weekday 7: budúcu nedeľu
+from-today 0: dnes
+from-today 1: zajtra
+from-today 2: pozajtra
+from-today -1: včera
+from-today -2: predvčerom
+before-noon: AM
+after-noon: PM
+date: {day}. {month} {year}
+time: {time} {half}
+ahead year: one=o {0} rok;few=o {0} roky;many=o {0} roka;o {0} rokov
+ahead day: one=o {0} deň;few=o {0} dni;many=o {0} dňa;o {0} dní
+ahead hour: one=o {0} hodinu;few=o {0} hodiny;many=o {0} hodiny;o {0} hodín
+ahead minute: one=o {0} minútu;few=o {0} minúty;many=o {0} minúty;o {0} minút
+ahead second: one=o {0} sekundu;few=o {0} sekundy;many=o {0} sekundy;o {0} sekúnd
+passed year: one=pred {0} rokom;many=pred {0} roka;pred {0} rokmi
+passed day: one=pred {0} dňom;many=pred {0} dňa;pred {0} dňami
+passed hour: one=pred {0} hodinou;many=pred {0} hodinou;pred {0} hodinami
+passed minute: one=pred {0} minútou;many=pred {0} minúty;pred {0} minútami
+passed second: one=pred {0} sekundou;many=pred {0} sekundy;pred {0} sekundami
+number 0: nula, nuly, nule, nulu, nulou
+number 1: jeden, jedno, jedna, jedného, jednej, jednému, jednu, jednom, jedným, jednou
+number 2: dva, dve, dvoch, dvom, dvoma
+number 3: tri, troch, trom, troma
+number 4: štyri, štyroch, štyrom, štyrmi
+number 5: päť, piatich, piatim, piatimi
+number 6: šesť, šiestich, šiestim, šiestimi
+number 7: sedem, siedmich, siedmim, siedmimi
+number 8: osem, ôsmich, ôsmim, ôsmimi
+number 9: deväť, deviatich, deviatim, deviatimi
+number 10: desať, desiatich, desiatim, desiatimi
+number 11: jedenásť, jedenástich, jedenástim, jedenástimi
+number 12: dvanásť, dvanástich, dvanástim, dvanástimi
+number 13: trinásť, trinástich, trinástim, trinástimi
+number 14: štrnásť, štrnástich, štrnástim, štrnástimi
+number 15: pätnásť, pätnástich, pätnástim, pätnástimi
+number 16: šestnásť, šestnástich, šestnástim, šestnástimi
+number 17: sedemnásť, sedemnástich, sedemnástim, sedemnástimi
+number 18: osemnásť, osemnástich, osemnástim, osemnástimi
+number 19: devätnásť, devätnástich, devätnástim, devätnástimi
+number 20: dvadsať, dvadsiatich, dvadsiatim, dvadsiatimi
+number 21: dvadsaťjeden
+number 22: dvadsaťdva
+number 23: dvadsaťtri
+number 24: dvadsaťštyri
+number 25: dvadsaťpäť
+number 26: dvadsaťšesť
+number 27: dvadsaťsedem
+number 28: dvadsaťosem
+number 29: dvadsaťdeväť
+number 30: tridsať, tridsiatich, tridsiatim, tridsiatimi
+number 31: tridsaťjeden
+number 32: tridsaťdva
+number 33: tridsaťtri
+number 34: tridsaťštyri
+number 35: tridsaťpäť
+number 36: tridsaťšesť
+number 37: tridsaťsedem
+number 38: tridsaťosem
+number 39: tridsaťdeväť
+number 40: štyridsať, štyridsiatich, štyridsiatim, štyridsiatimi
+number 41: štyridsaťjeden
+number 42: štyridsaťdva
+number 43: štyridsaťtri
+number 44: štyridsaťštyri
+number 45: štyridsaťpäť
+number 46: štyridsaťšesť
+number 47: štyridsaťsedem
+number 48: štyridsaťosem
+number 49: štyridsaťdeväť
+number 50: päťdesiat, päťdesiatich, päťdesiatim, päťdesiatimi
+number 51: päťdesiatjeden
+number 52: päťdesiatdva
+number 53: päťdesiattri
+number 54: päťdesiatštyri
+number 55: päťdesiatpäť
+number 56: päťdesiatšesť
+number 57: päťdesiatsedem
+number 58: päťdesiatosem
+number 59: päťdesiatdeväť
+number 60: šesťdesiat, šesťdesiatich, šesťdesiatim, šesťdesiatimi
+number 61: šesťdesiatjeden
+number 62: šesťdesiatdva
+number 63: šesťdesiattri
+number 64: šesťdesiatštyri
+number 65: šesťdesiatpäť
+number 66: šesťdesiatšesť
+number 67: šesťdesiatsedem
+number 68: šesťdesiatosem
+number 69: šesťdesiatdeväť
+number 70: sedemdesiat, sedemdesiatich, sedemdesiatim, sedemdesiatimi
+number 71: sedemdesiatjeden
+number 72: sedemdesiatdva
+number 73: sedemdesiattri
+number 74: sedemdesiatštyri
+number 75: sedemdesiatpäť
+number 76: sedemdesiatšesť
+number 77: sedemdesiatsedem
+number 78: sedemdesiatosem
+number 79: sedemdesiatdeväť
+number 80: osemdesiat, osemdesiatich, osemdesiatim, osemdesiatimi
+number 81: osemdesiatjeden
+number 82: osemdesiatdva
+number 83: osemdesiattri
+number 84: osemdesiatštyri
+number 85: osemdesiatpäť
+number 86: osemdesiatšesť
+number 87: osemdesiatsedem
+number 88: osemdesiatosem
+number 89: osemdesiatdeväť
+number 90: deväťdesiat, deväťdesiatich, deväťdesiatim, deväťdesiatimi
+number 91: deväťdesiatjeden
+number 92: deväťdesiatdva
+number 93: deväťdesiattri
+number 94: deväťdesiatštyri
+number 95: deväťdesiatpäť
+number 96: deväťdesiatšesť
+number 97: deväťdesiatsedem
+number 98: deväťdesiatosem
+number 99: deväťdesiatdeväť
+number 100: sto
+number 200: dvesto
+number 300: tristo
+number 400: štyristo
+number 500: päťsto
+number 600: šesťsto
+number 700: sedemsto
+number 800: osemsto
+number 900: deväťsto

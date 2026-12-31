@@ -1,0 +1,211 @@
+# Finnish names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*SEK|kruunu,kruunua,kr
+*USD|dollari,dollaria
+*pound|pauna,paunaa
+*GBP|punta,puntaa
+*FIM|markka,markkaa,mk
+*CHF|frangi,frangia
+*TRY|liira,liiraa
+*IRR|rial,rialia
+*EUR-cent|sentti,senttiä,snt
+*tonne|t
+*hour|h
+*celsius|!c,!C
+>centimeter^3|cc
+>15 minute|vartti,varttia,varttitunti
+>0.5 hour|puolituntinen,puoli tuntia
+>revolution/minute|=rpm,kierrosta minuutissa,r/min,kierrosta/min
+>beat/minute|=bpm,lyöntiä minuutissa,lyöntiä/min
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|km tunnissa,kilometreinä tunnissa,kilometreiksi tunnissa,kmh,km/tunti
+>meter/second|metreinä sekunnissa,metreiksi sekunnissa,m sekunnissa,metriä/sekunti
+>mile/hour|=mph,maileina tunnissa,maileiksi tunnissa,mailia/h
+>liter/minute|litraa minuutissa,l minuutissa,litroina minuutissa
+>liter/hour|litraa tunnissa,l tunnissa
+>megabit/second|megabittiä sekunnissa
+>mile/gallon|=mpg,mailia gallonalla
+&week:vk,day:pv,hour:h,minute:min,second:s
+metric-horsepower|one=hevosvoima;alone=hevosvoimat;hevosvoimaa|hv|hv,heppaa
+horsepower|one=brittiläinen hevosvoima;alone=brittiläiset hevosvoimat;brittiläistä hevosvoimaa|hp|hp
+hour|one=tunti;alone=tunnit;tuntia|h|t
+byte|one=tavu;alone=tavut;tavua||
+fathom|one=syli;alone=sylet;syltä|one=syli;syltä|
+cup|one=kuppi;alone=kupit;kuppia|one=kuppi;kuppia|akp,cup,cups
+short-ton|one=amerikkalainen tonni;alone=amerikkalaiset tonnit;amerikkalaista tonnia|short ton|short ton,am. tn
+long-ton|one=brittiläinen tonni;alone=brittiläiset tonnit;brittiläistä tonnia||
+imperial-pint|one=brittiläinen pint;alone=brittiläiset pintit;brittiläistä pinttiä|br. pt|br. pt
+fortnight|one=kahden viikon jakso;alone=kahden viikon jaksot;kahden viikon jaksoa||
+decade|one=vuosikymmen;alone=vuosikymmenet;vuosikymmentä||vuosikymmeninä
+light-speed|one=valonnopeus;alone=valonnopeudet;valonnopeutta||valon nopeus,valon nopeutta
+btu|one=BTU;BTU:ta|Btu|Btu
+kilogram-force|one=kilopondi;alone=kilopondit;kilopondia|kp|kp
+liter-per-100-km|one=litra / 100 km;alone=litrat / 100 km;litraa / 100 km|l/100 km|l/100km,litraa sadalla,l sadalla,litraa satasella,litraa sadalla kilometrillä,litraa 100 kilometrillä,litraa 100 km:llä,l/100 km,litraa/100 km
+kilowatt-hour-per-100-km|one=kilowattitunti / 100 km;alone=kilowattitunnit / 100 km;kilowattituntia / 100 km|kWh/100 km|kWh/100km,kWh sadalla,kilowattituntia sadalla
+watt-hour|one=wattitunti;alone=wattitunnit;wattituntia|Wh|+wattitunti,+wattituntia
+ampere-hour|one=ampeeritunti;alone=ampeeritunnit;ampeerituntia|Ah|+ampeeritunti,+ampeerituntia
+person|one=henkilö;alone=henkilöt;henkilöä|hlö|hlö,hlöä,ihminen,ihmistä,ihmiset,henki,henkeä,henkilölle,hengelle,ihmiselle,henkilön,hengen
+user|one=käyttäjä;alone=käyttäjät;käyttäjää||
+piece|one=kappale;alone=kappaleet;kappaletta|kpl|kpl,kappaleen,kappaleelle
+token|one=token;alone=tokenit;tokenia||
+decibel|one=desibeli;alone=desibelit;desibeliä|dB|
+EUR-cent|one=eurosentti;alone=eurosentit;eurosenttiä|snt|snt,sentti,senttiä
+US-cent|one=Yhdysvaltain sentti;alone=Yhdysvaltain sentit;Yhdysvaltain senttiä|¢|sentti,senttiä
+penny|one=penny;alone=pennyt;pennyä||
+kopeck|one=kopeekka;alone=kopeekat;kopeekkaa||
+turn|one=käämikierros;alone=käämikierrokset;käämikierrosta||
+beat|one=lyönti;alone=lyönnit;lyöntiä||sydämenlyöntiä
+millennium|one=vuosituhat;alone=vuosituhannet;vuosituhatta||
+angstrom|one=ångström;alone=ångströmit;ångströmiä|Å|
+league|one=league;alone=leaguet;leaguea||
+cubit|one=kyynärä;alone=kyynärät;kyynärää||
+hand|one=kämmen;alone=kämmenet;kämmentä||
+torr|one=torri;alone=torrit;torria|Torr|
+gradian|one=gooni;alone=goonit;goonia|gon|
+curie|one=curie;alone=curiet;curieta|Ci|
+roentgen|one=röntgen;alone=röntgenit;röntgeniä|R|
+ton-of-tnt|one=TNT-tonni;alone=TNT-tonnit;TNT-tonnia|t TNT|
+ton-of-oil|one=öljyekvivalenttitonni;alone=öljyekvivalenttitonnit;öljyekvivalenttitonnia|toe|
+diopter|one=dioptria;alone=dioptriat;dioptriaa|dpt|
++kilogram|kilo,kiloa,kilot
++gram|gr
++deciliter|desi,desiä,desin,desinä
++centimeter|sentti,senttiä,sentit
++centiliter|sentti,senttiä
++liter|litrat
++gallon|gallona,gallonaa
++quart|quart,quarttia
++teaspoon|tl:aa
++acre|acre
++celsius|celsius,celsiusta,astetta celsiusta,aste,astetta,asteet,astetta C,C-astetta,lämpöastetta,plusastetta
++fahrenheit|fahrenheit,fahrenheitia,astetta fahrenheitia,fahrenheitiä,aste,astetta,asteet,astetta F,F-astetta
++hour|tuntien,tunnille
++minute|minsa,minsaa,min.
++second|sek.,sekka,sekkaa
++day|vuorokausi,vuorokautta,vrk,vuorokauden,pvä,pvää
++month|kuu,kuuta,kuun,kk
++foot|jalan
++kilocalorie|kalori,kaloria
++oil-barrel|barreli,barrelia
++megabyte|mega,megaa,mt
++gigabyte|giga,gigaa,gt
+>meter^2|neliö,neliötä,neliöt,nelio,m2:nä
+>meter^3|kuutio,kuutiota,kuutiot
+=USD||taala,taalaa,taaloina,taalat,USA:n dollari,USA:n dollaria,Amerikan dollari,Amerikan dollaria,dollarit
+=USD||dollarin,dollarissa,dollariksi,dollarina,dollariin,dollareiksi,dollareina,dollareissa,dollareista,dollareita,dollareihin|Yhdysvaltain,Amerikan,USA:n
+=EUR||eurot,eur,egee
+=EUR||euron,eurossa,euroksi,eurona,euroon,euroiksi,euroina,euroissa,euroista,euroja,euroihin
+=JPY||jenin,jenissä,jeniksi,jeninä,jeniin,jeneiksi,jeneinä,jeneissä,jeneistä,jenejä,jeneihin|Japanin
+=GBP||Ison-Britannian punta,Ison-Britannian puntaa,punnat
+=GBP||punnan,punnasta,punnassa,punnaksi,puntana,puntaan,punniksi,puntina,punnissa,punnista,puntia,puntiin|Englannin,Britannian,Ison-Britannian
+=CNY||yuan,yuania
++meter|+metrin,+metristä,+metrissä,+metriksi,+metrinä,+metriin,+metreiksi,+metreinä,+metreissä,+metreistä,+metrejä,+metreihin
++mile|mailin,mailista,mailissa,mailiksi,mailina,mailiin,maileiksi,maileina,maileissa,maileista,maileja,maileihin
++yard|jaardin,jaardista,jaardissa,jaardiksi,jaardina,jaardiin,jaardeiksi,jaardeina,jaardeissa,jaardeista,jaardeja,jaardeihin
++foot|jalan,jalasta,jalassa,jalaksi,jalkana,jalkaan,jaloiksi,jalkoina,jaloissa,jaloista,jalkoja,jalkoihin
++inch|tuuman,tuumasta,tuumassa,tuumaksi,tuumana,tuumaan,tuumiksi,tuumina,tuumissa,tuumista,tuumia,tuumiin
++nautical-mile|meripeninkulman,meripeninkulmasta,meripeninkulmassa,meripeninkulmaksi,meripeninkulmana,meripeninkulmaan,meripeninkulmiksi,meripeninkulmina,meripeninkulmissa,meripeninkulmista,meripeninkulmia,meripeninkulmiin
++light-year|valovuoden,valovuodesta,valovuodessa,valovuodeksi,valovuotena,valovuoteen,valovuosiksi,valovuosina,valovuosissa,valovuosista,valovuosia,valovuosiin
++gram|+gramman,+grammasta,+grammassa,+grammaksi,+grammana,+grammaan,+grammoiksi,+grammoina,+grammoissa,+grammoista,+grammoja,+grammoihin
++kilogram|kilon,kilosta,kilossa,kiloksi,kilona,kiloon,kiloiksi,kiloina,kiloissa,kiloista,kiloja,kiloihin
++ounce|unssin,unssista,unssissa,unssiksi,unssina,unssiin,unsseiksi,unsseina,unsseissa,unsseista,unsseja,unsseihin
++pound|paunan,paunasta,paunassa,paunaksi,paunana,paunaan,paunoiksi,paunoina,paunoissa,paunoista,paunoja,paunoihin
++tonne|tonnin,tonnista,tonnissa,tonniksi,tonnina,tonniin,tonneiksi,tonneina,tonneissa,tonneista,tonneja,tonneihin
++carat|karaatin,karaatista,karaatissa,karaatiksi,karaattina,karaattiin,karaateiksi,karaatteina,karaateissa,karaateista,karaatteja,karaatteihin
++liter|+litran,+litrasta,+litrassa,+litraksi,+litrana,+litraan,+litroiksi,+litroina,+litroissa,+litroista,+litroja,+litroihin
++cup|kupin,kupista,kupissa,kupiksi,kuppina,kuppiin,kupeiksi,kuppeina,kupeissa,kupeista,kuppeja,kuppeihin
++gallon|gallonan,gallonasta,gallonassa,gallonaksi,gallonana,gallonaan,gallonoiksi,gallonoina,gallonoissa,gallonoista,gallonoja,gallonoihin
++pint|pintin,pintistä,pintissä,pintiksi,pinttinä,pinttiin,pinteiksi,pintteinä,pinteissä,pinteistä,pinttejä,pintteihin
++tablespoon|ruokalusikan,ruokalusikasta,ruokalusikassa,ruokalusikaksi,ruokalusikkana,ruokalusikkaan,ruokalusikoiksi,ruokalusikoina,ruokalusikoissa,ruokalusikoista,ruokalusikoita,ruokalusikoihin
++teaspoon|teelusikan,teelusikasta,teelusikassa,teelusikaksi,teelusikkana,teelusikkaan,teelusikoiksi,teelusikoina,teelusikoissa,teelusikoista,teelusikoita,teelusikoihin
++oil-barrel|barrelin,barrelista,barrelissa,barreliksi,barrelina,barreliin,barreleiksi,barreleina,barreleissa,barreleista,barreleja,barreleihin
++hectare|hehtaarin,hehtaarista,hehtaarissa,hehtaariksi,hehtaarina,hehtaariin,hehtaareiksi,hehtaareina,hehtaareissa,hehtaareista,hehtaareja,hehtaareihin
++acre|eekkerin,eekkeristä,eekkerissä,eekkeriksi,eekkerinä,eekkeriin,eekkereiksi,eekkereinä,eekkereissä,eekkereistä,eekkereitä,eekkereihin
++second|+sekunnin,+sekunnista,+sekunnissa,+sekunniksi,+sekuntina,+sekuntiin,+sekunneiksi,+sekunteina,+sekunneissa,+sekunneista,+sekunteja,+sekunteihin
++minute|minuutin,minuutista,minuutissa,minuutiksi,minuuttina,minuuttiin,minuuteiksi,minuutteina,minuuteissa,minuuteista,minuutteja,minuutteihin
++hour|tunnin,tunnista,tunnissa,tunniksi,tuntina,tuntiin,tunneiksi,tunteina,tunneissa,tunneista,tunteja,tunteihin
++day|päivän,päivästä,päivässä,päiväksi,päivänä,päivään,päiviksi,päivinä,päivissä,päivistä,päiviä,päiviin
++week|viikon,viikosta,viikossa,viikoksi,viikkona,viikkoon,viikoiksi,viikkoina,viikoissa,viikoista,viikkoja,viikkoihin,vkoa,vko
++month|kuukauden,kuukaudesta,kuukaudessa,kuukaudeksi,kuukautena,kuukauteen,kuukausiksi,kuukausina,kuukausissa,kuukausista,kuukausia,kuukausiin
++year|vuoden,vuodesta,vuodessa,vuodeksi,vuotena,vuoteen,vuosiksi,vuosina,vuosissa,vuosista,vuosia,vuosiin
++century|vuosisadan,vuosisadasta,vuosisadassa,vuosisadaksi,vuosisatana,vuosisataan,vuosisadoiksi,vuosisatoina,vuosisadoissa,vuosisadoista,vuosisatoja,vuosisatoihin
++celsius|celsiusasteen,celsiusasteesta,celsiusasteessa,celsiusasteeksi,celsiusasteena,celsiusasteeseen,celsiusasteiksi,celsiusasteina,celsiusasteissa,celsiusasteista,celsiusasteita,celsiusasteisiin,celsiuksen,celsiuksesta,celsiuksessa,celsiukseksi,celsiuksena,celsiukseen,celsiuksiksi,celsiuksina,celsiuksissa,celsiuksista,celsiuksia,celsiuksiin,asteen,asteesta,asteessa,asteeksi,asteena,asteeseen,asteiksi,asteina,asteissa,asteista,asteita,asteisiin
++fahrenheit|fahrenheitasteen,fahrenheitasteesta,fahrenheitasteessa,fahrenheitasteeksi,fahrenheitasteena,fahrenheitasteeseen,fahrenheitasteiksi,fahrenheitasteina,fahrenheitasteissa,fahrenheitasteista,fahrenheitasteita,fahrenheitasteisiin,fahrenheitin,fahrenheitista,fahrenheitissa,fahrenheitiksi,fahrenheitina,fahrenheitiin,fahrenheiteiksi,fahrenheiteina,fahrenheiteissa,fahrenheiteista,fahrenheiteja,fahrenheiteihin,asteen,asteesta,asteessa,asteeksi,asteena,asteeseen,asteiksi,asteina,asteissa,asteista,asteita,asteisiin
++kelvin|kelvinin,kelvinistä,kelvinissä,kelviniksi,kelvininä,kelviniin,kelvineiksi,kelvineinä,kelvineissä,kelvineistä,kelvinejä,kelvineihin
++degree|asteen,asteesta,asteessa,asteeksi,asteena,asteeseen,asteiksi,asteina,asteissa,asteista,asteita,asteisiin
++radian|radiaanin,radiaanista,radiaanissa,radiaaniksi,radiaanina,radiaaniin,radiaaneiksi,radiaaneina,radiaaneissa,radiaaneista,radiaaneja,radiaaneihin
++knot|solmun,solmusta,solmussa,solmuksi,solmuna,solmuun,solmuiksi,solmuina,solmuissa,solmuista,solmuja,solmuihin
++newton|+newtonin,+newtonista,+newtonissa,+newtoniksi,+newtonina,+newtoniin,+newtoneiksi,+newtoneina,+newtoneissa,+newtoneista,+newtoneja,+newtoneihin
++joule|+joulen,+joulesta,+joulessa,+jouleksi,+joulena,+jouleen,+jouleiksi,+jouleina,+jouleissa,+jouleista,+jouleja,+jouleihin
++calorie|kalorin,kalorista,kalorissa,kaloriksi,kalorina,kaloriin,kaloreiksi,kaloreina,kaloreissa,kaloreista,kaloreita,kaloreihin
++kilocalorie|kilokalorin,kilokalorista,kilokalorissa,kilokaloriksi,kilokalorina,kilokaloriin,kilokaloreiksi,kilokaloreina,kilokaloreissa,kilokaloreista,kilokaloreita,kilokaloreihin
++watt|+watin,+watista,+watissa,+watiksi,+wattina,+wattiin,+wateiksi,+watteina,+wateissa,+wateista,+watteja,+watteihin
++kilowatt-hour|kilowattitunnin,kilowattitunnista,kilowattitunnissa,kilowattitunniksi,kilowattituntina,kilowattituntiin,kilowattitunneiksi,kilowattitunteina,kilowattitunneissa,kilowattitunneista,kilowattitunteja,kilowattitunteihin
++metric-horsepower|hevosvoiman,hevosvoimasta,hevosvoimassa,hevosvoimaksi,hevosvoimana,hevosvoimaan,hevosvoimiksi,hevosvoimina,hevosvoimissa,hevosvoimista,hevosvoimia,hevosvoimiin
++pascal|+pascalin,+pascalista,+pascalissa,+pascaliksi,+pascalina,+pascaliin,+pascaleiksi,+pascaleina,+pascaleissa,+pascaleista,+pascaleja,+pascaleihin
++bar|baarin,baarista,baarissa,baariksi,baarina,baariin,baareiksi,baareina,baareissa,baareista,baareja,baareihin
++byte|+tavun,+tavusta,+tavussa,+tavuksi,+tavuna,+tavuun,+tavuiksi,+tavuina,+tavuissa,+tavuista,+tavuja,+tavuihin
++bit|+bitin,+bitistä,+bitissä,+bitiksi,+bittinä,+bittiin,+biteiksi,+bitteinä,+biteissä,+biteistä,+bittejä,+bitteihin
+>meter^2|neliömetrin,neliömetristä,neliömetrissä,neliömetriksi,neliömetrinä,neliömetriin,neliömetreiksi,neliömetreinä,neliömetreissä,neliömetreistä,neliömetrejä,neliömetreihin,neliön,neliöstä,neliössä,neliöksi,neliönä,neliöön,neliöiksi,neliöinä,neliöissä,neliöistä,neliöitä,neliöihin
+>kilometer^2|neliökilometrin,neliökilometristä,neliökilometrissä,neliökilometriksi,neliökilometrinä,neliökilometriin,neliökilometreiksi,neliökilometreinä,neliökilometreissä,neliökilometreistä,neliökilometrejä,neliökilometreihin
+>foot^2|neliöjalan,neliöjalasta,neliöjalassa,neliöjalaksi,neliöjalkana,neliöjalkaan,neliöjaloiksi,neliöjalkoina,neliöjaloissa,neliöjaloista,neliöjalkoja,neliöjalkoihin
+>mile^2|neliömailin,neliömailista,neliömailissa,neliömailiksi,neliömailina,neliömailiin,neliömaileiksi,neliömaileina,neliömaileissa,neliömaileista,neliömaileja,neliömaileihin
+>meter^3|kuutiometrin,kuutiometristä,kuutiometrissä,kuutiometriksi,kuutiometrinä,kuutiometriin,kuutiometreiksi,kuutiometreinä,kuutiometreissä,kuutiometreistä,kuutiometrejä,kuutiometreihin,kuution,kuutiosta,kuutiossa,kuutioksi,kuutiona,kuutioon,kuutioiksi,kuutioina,kuutioissa,kuutioista,kuutioita,kuutioihin
++EUR-cent|sentin,sentistä,sentissä,sentiksi,senttinä,senttiin,senteiksi,sentteinä,senteissä,senteistä,senttejä,sentteihin
++centimeter|sentin,sentistä,sentissä,sentiksi,senttinä,senttiin,senteiksi,sentteinä,senteissä,senteistä,senttejä,sentteihin
+=CNY||juanin,juanissa,juaniksi,juanina,juaniin,juaneiksi,juaneina,juaneissa,juaneista,juaneja,juaneihin|Kiinan
+=CHF||frangin,frangissa,frangiksi,frangina,frangiin,frangeiksi,frangeina,frangeissa,frangeista,frangeja,frangeihin|Sveitsin
+=AUD||dollarin,dollarissa,dollariksi,dollarina,dollariin,dollareiksi,dollareina,dollareissa,dollareista,dollareita,dollareihin|Australian
+=CAD||dollarin,dollarissa,dollariksi,dollarina,dollariin,dollareiksi,dollareina,dollareissa,dollareista,dollareita,dollareihin|Kanadan
+=INR||rupian,rupiassa,rupiaksi,rupiana,rupiaan,rupioiksi,rupioina,rupioissa,rupioista,rupioita,rupioihin|Intian
+=SEK||kruunut
+=SEK||kruunun,kruunussa,kruunuksi,kruununa,kruunuun,kruunuiksi,kruunuina,kruunuissa,kruunuista,kruunuja,kruunuihin|Ruotsin
+=NOK||kruunun,kruunussa,kruunuksi,kruununa,kruunuun,kruunuiksi,kruunuina,kruunuissa,kruunuista,kruunuja,kruunuihin|Norjan
+=PLN||zloty,zlotya
+=PLN||zlotyn,zlotyssa,zlotyksi,zlotyna,zlotyyn,zlotyiksi,zlotyina,zlotyissa,zlotyista,zlotyja,zlotyihin|Puolan
+=DKK||kruunun,kruunussa,kruunuksi,kruununa,kruunuun,kruunuiksi,kruunuina,kruunuissa,kruunuista,kruunuja,kruunuihin|Tanskan
+=TRY||Turkin liirat
+=TRY||liiran,liirassa,liiraksi,liirana,liiraan,liiroiksi,liiroina,liiroissa,liiroista,liiroja,liiroihin|Turkin
+=THB||bahtin,bahtissa,bahtiksi,bahtina,bahtiin,bahteiksi,bahteina,bahteissa,bahteista,bahteja,bahteihin|Thaimaan
+=HUF||forintin,forintista,forintissa,forintiksi,forinttina,forinttiin,forinteiksi,forintteina,forinteissa,forinteista,forintteja,forintteihin|Unkarin
+=CZK||korunan,korunassa,korunaksi,korunana,korunaan,korunoiksi,korunoina,korunoissa,korunoista,korunoja,korunoihin|Tšekin,Tsekin
+=RUB||ruplan,ruplassa,ruplaksi,ruplana,ruplaan,rupliksi,ruplina,ruplissa,ruplista,ruplia,rupliin|Venäjän
+=ISK||kruunun,kruunussa,kruunuksi,kruununa,kruunuun,kruunuiksi,kruunuina,kruunuissa,kruunuista,kruunuja,kruunuihin|Islannin
+=BTC||bitcoin,bitcoinia,bitcoinit
+=BTC||bitcoinin,bitcoinissa,bitcoiniksi,bitcoinina,bitcoiniin,bitcoineiksi,bitcoineina,bitcoineissa,bitcoineista,bitcoineja,bitcoineihin
+=EEK||kruunun,kruunussa,kruunuksi,kruununa,kruunuun,kruunuiksi,kruunuina,kruunuissa,kruunuista,kruunuja,kruunuihin|Viron
+=FIM||markan,markasta,markassa,markaksi,markkana,markkaan,markoiksi,markkoina,markoissa,markoista,markkoja,markkoihin|Suomen
+>EUR/hour|euroa tunnissa,euroa tunnilta,euroa tunti,euro tunnissa,euro tunnilta,euro tunti,€ tunnissa,€ tunnilta,€ tunti,e tunnissa,e tunnilta,e tunti
+>EUR/day|euroa päivässä,euroa päivältä,euroa päivä,euro päivässä,euro päivältä,euro päivä,€ päivässä,€ päivältä,€ päivä,e päivässä,e päivältä,e päivä
+>EUR/week|euroa viikossa,euroa viikolta,euroa viikko,euro viikossa,euro viikolta,euro viikko,€ viikossa,€ viikolta,€ viikko,e viikossa,e viikolta,e viikko
+>EUR/month|euroa kuukaudessa,euroa kuussa,euroa kuukausi,euro kuukaudessa,euro kuussa,euro kuukausi,€ kuukaudessa,€ kuussa,€ kuukausi,e kuukaudessa,e kuussa,e kuukausi
+>EUR/year|euroa vuodessa,euroa vuosi,euro vuodessa,euro vuosi,€ vuodessa,€ vuosi,e vuodessa,e vuosi
+>EUR/minute|euroa minuutissa,euroa minuutilta,euro minuutissa,euro minuutilta,€ minuutissa,€ minuutilta,e minuutissa,e minuutilta
+>EUR/second|euroa sekunnissa,euro sekunnissa,€ sekunnissa,e sekunnissa
+>EUR/kilogram|euroa kilolta,euroa kilo,euro kilolta,euro kilo,€ kilolta,€ kilo,e kilolta,e kilo
+>EUR/liter|euroa litralta,euroa litra,euro litralta,euro litra,€ litralta,€ litra,e litralta,e litra
+>EUR/meter|euroa metriltä,euroa metri,euro metriltä,euro metri,€ metriltä,€ metri,e metriltä,e metri
+>EUR/meter^2|euroa neliöltä,euroa neliömetriltä,euroa neliö,euro neliöltä,euro neliömetriltä,euro neliö,€ neliöltä,€ neliömetriltä,€ neliö,e neliöltä,e neliömetriltä,e neliö
+>EUR/person|euroa hengeltä,euroa henkilöltä,euroa henki,euroa henkilö,euro hengeltä,euro henkilöltä,euro henki,euro henkilö,€ hengeltä,€ henkilöltä,€ henki,€ henkilö,e hengeltä,e henkilöltä,e henki,e henkilö
+>EUR/piece|euroa kappaleelta,euroa kappale,euroa kpl,euro kappaleelta,euro kappale,euro kpl,€ kappaleelta,€ kappale,€ kpl,e kappaleelta,e kappale,e kpl
+>EUR/kilowatt-hour|euroa kilowattitunnilta,euroa kilowattitunti,euro kilowattitunnilta,euro kilowattitunti,€ kilowattitunnilta,€ kilowattitunti,e kilowattitunnilta,e kilowattitunti
+>USD/hour|dollaria tunnissa
+>SEK/hour|kruunua tunnissa
+>USD/day|dollaria päivässä
+>SEK/day|kruunua päivässä
+>USD/month|dollaria kuukaudessa
+>SEK/month|kruunua kuukaudessa
+>USD/year|dollaria vuodessa
+>SEK/year|kruunua vuodessa
+>EUR/hour|euroina tunnissa,euroiksi tunnissa
+>EUR/day|euroina päivässä,euroiksi päivässä
+>EUR/week|euroina viikossa,euroiksi viikossa
+>EUR/month|euroina kuukaudessa,euroiksi kuukaudessa
+>EUR/year|euroina vuodessa,euroiksi vuodessa
+*EUR|e
++terabyte|tt
+%average|keskiarvo
+%julian|juliaaninen vuosi
+%twelfth|kahdestoistaosa 365 päivästä

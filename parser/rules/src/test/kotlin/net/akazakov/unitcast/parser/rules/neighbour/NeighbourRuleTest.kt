@@ -70,6 +70,15 @@ class NeighbourRuleTest {
     }
 
     @Test
+    fun `the first unit needs no number before the word`() {
+        assertMeanings(
+            "bloop and 3 blips" to "1 bloop + 3 blips",
+            "bloop and a duono in blips" to "1 bloop + (1 ÷ 2) bloops → blips",
+            "bloop kajduono" to "1 bloop + 0.5 bloops",
+        )
+    }
+
+    @Test
     fun `the word joins nothing else`() {
         assertFailures(
             Reason.Syntax,

@@ -26,12 +26,11 @@ import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.Percent
 import net.akazakov.unitcast.parser.core.tree.Target
-import net.akazakov.unitcast.parser.core.tree.isBelowOne
 import java.math.BigDecimal
 
 /**
  * Percentages, roles `percent`, `percent-before`, `percent-of`, `of`, `of-after`, `of-reversed`, `off`,
- * `percent-off`, `off-after`, `off-before` and `on`.
+ * `percent-off`, `off-after`, `off-before`, `tenths-left` and `on`.
  *
  * | Text | Result |
  * |---|---|
@@ -40,15 +39,20 @@ import java.math.BigDecimal
  * | `p % of x`, `n of x` | p % × x, n × x; nothing else can stand before `of` |
  * | `p % x of-after` | p % × x |
  * | `x p percent-of` | p % × x |
- * | `x of-reversed p %` | p % × x; nothing else can stand after `of-reversed` |
+ * | `x of-reversed p %` | p % × x; nothing else but a number below one can stand after `of-reversed` |
+ * | `x of-reversed n` for a number n below one | n × x |
  * | `x of-reversed -p %` | x − p % × x |
  * | `p % off x` | x − p % × x |
  * | `p % percent-off x` | the same, but nothing else can stand before this word |
  * | `p % off-after`, `off-before p %` | the percentage that is left, 100 % − p % |
  * | `x p % off-after`, `x p % off`, `x off-before p %` | x − p % × x |
+ * | `p % off-after x`, `off-before p % x`, also with `in`, `to`, `at`, `for`, `from` or `per` between | x − p % × x |
+ * | `x p % off-after`, also with `for-after`, `from-after` or `per-after` between | x − p % × x |
+ * | `n tenths-left` | the percentage that is left: 80 % for `8`, 75 % for `7.5` and `75` |
+ * | `x off p %` | x − p % × x |
  * | `y off x` for equal dimensions | x − y |
  * | `n off x` for a number n below one | x − n × x |
- * | `p % on x` | x + p % × x; nothing but a percentage can stand before `on` |
+ * | `p % on x` | x + p % × x; nothing but a percentage can stand before `on`, and a discount is taken off |
  * | `x + p %`, `x - p %` | x ± p % × x, unless x is a percentage itself or a moment |
  * | `x - p % off-after`, `x - p % off` | x − p % × x |
  *
@@ -65,7 +69,12 @@ public object PercentRule : ContextRule {
     private val percentOff = WordRole("percent-off")
     private val offAfter = WordRole("off-after")
     private val offBefore = WordRole("off-before")
+    private val tenthsLeft = WordRole("tenths-left")
     private val on = WordRole("on")
+
+    /** Words with other meanings that also stand between a discount and what it is taken off. */
+    private val between =
+        listOf("in", "to", "at", "for", "for-after", "from", "from-after", "per", "per-after").map(::WordRole)
 
     override val id: String = "percent"
 
@@ -82,6 +91,7 @@ public object PercentRule : ContextRule {
             InfixPart(Trigger.Word(ofReversed), Level.Phrase, right = Level.Phrase) { context, left, right ->
                 val minus = (right.node as? Negate)?.let { Operand(it.operand, right.type) }
                 when {
+                    right.isPart() -> context.algebra.multiply(right, left)
                     !right.isPercent() -> null
                     minus != null -> takeOff(context, minus, left)
                     else -> partOf(context, right, left)
@@ -97,7 +107,10 @@ public object PercentRule : ContextRule {
                 val percentage = Operand(Percent(part.node, part.node.span), ValueType.Percent)
                 if (part.node is NumberLiteral) partOf(context, percentage, left) else null
             },
-            phrase(off) { context, left, right -> takeOff(context, left, right) },
+            phrase(off) { context, left, right ->
+                val isPriceFirst = right.isPercent() && !left.isPercent() && !left.isPart()
+                if (isPriceFirst) takeOff(context, right, left) else takeOff(context, left, right)
+            },
             phrase(percentOff) { context, left, right ->
                 if (left.isPercent()) takeOff(context, left, right) else null
             },
@@ -107,17 +120,21 @@ public object PercentRule : ContextRule {
                 context.rest(operand, word)
             },
             LiteralPart(setOf(offBefore), ::readLeft),
-            InfixPart(Trigger.Adjacent, Level.Phrase, right = Level.Neighbour) { context, left, right ->
-                if (right.discount() != null && !left.isPercent()) takeOff(context, right, left) else null
+            PostfixPart(tenthsLeft, PostfixLevel.Number) { context, operand, word ->
+                percentLeft(operand)?.let { context.rest(it, word) }
             },
+            discounted(Trigger.Adjacent),
             behind(Trigger.Word(offBefore), Level.Phrase),
             phrase(on) { context, left, right ->
-                val isPart = left.isPercent() && !right.isPercent()
-                if (isPart) context.algebra.change(right, left, Operator.Add) else incompatible
+                when {
+                    !left.isPercent() || right.isPercent() -> incompatible
+                    left.discount() != null -> takeOff(context, left, right)
+                    else -> context.algebra.change(right, left, Operator.Add)
+                }
             },
             sign(Operator.Add),
             sign(Operator.Subtract),
-        )
+        ) + between.map { discounted(Trigger.Word(it)) }
 
     private fun readBefore(scope: LiteralScope): List<LiteralMatch> {
         val word = scope.roleAt(scope.start, percentBefore) ?: return emptyList()
@@ -146,6 +163,14 @@ public object PercentRule : ContextRule {
             .then { Outcome.Accepted(Operand(Percent(it.node, percent.span.union(word), percent), ValueType.Percent)) }
     }
 
+    /** What a discount to this [number] of tenths takes away. From ten on, its two digits are hundredths. */
+    private fun percentLeft(number: Operand): Operand? {
+        val value = (number.node as? NumberLiteral)?.value?.takeIf { it.signum() > 0 && it < hundred } ?: return null
+        val left = if (value < BigDecimal.TEN) value.movePointRight(1) else value
+        val span = number.node.span
+        return Operand(Percent(Operand.number(hundred - left, span).node, span), ValueType.Percent)
+    }
+
     private val incompatible = Outcome.Rejected(Reason.IncompatibleUnits)
     private val hundred = BigDecimal(100)
 
@@ -154,13 +179,23 @@ public object PercentRule : ContextRule {
 
     /** A number below one is a part of the base: a half off eight. */
     private fun takeOff(context: RuleContext, amount: Operand, base: Operand): Outcome {
-        val isPart = amount.type.kind == ValueType.Kind.Number && amount.node.isBelowOne()
-        val part = if (isPart) context.algebra.multiply(amount, base) else Outcome.Accepted(amount.discount() ?: amount)
+        val percentage = amount.discount() ?: amount
+        val part = if (amount.isPart()) context.algebra.multiply(amount, base) else Outcome.Accepted(percentage)
         return part.then { context.algebra.change(base, it, Operator.Subtract) }
     }
 
     private fun phrase(role: WordRole, combine: (RuleContext, Operand, Operand) -> Outcome?): RulePart =
         InfixPart(Trigger.Word(role), Level.Phrase, right = Level.Phrase, combine = combine)
+
+    /** A discount and the price, in any order. */
+    private fun discounted(trigger: Trigger): RulePart =
+        InfixPart(trigger, Level.Phrase, right = Level.Neighbour) { context, left, right ->
+            when {
+                left.discount() != null && !right.isPercent() -> takeOff(context, left, right)
+                right.discount() != null && !left.isPercent() -> takeOff(context, right, left)
+                else -> null
+            }
+        }
 
     /** A discount behind the price. */
     private fun behind(trigger: Trigger, level: Level): RulePart =
@@ -180,9 +215,4 @@ public object PercentRule : ContextRule {
             else -> context.algebra.change(left, right, operator)
         }
     }
-
-    /** The percentage without which this one is the [rest], or `null`. */
-    private fun Operand.discount(): Operand? = (node as? Percent)?.discount?.let { Operand(it, ValueType.Percent) }
-
-    private fun Operand.isPercent(): Boolean = type.kind == ValueType.Kind.Percent
 }

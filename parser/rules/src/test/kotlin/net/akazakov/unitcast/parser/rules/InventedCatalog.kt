@@ -86,6 +86,8 @@ private val units =
  * - `zz` is a glim first and a zork second;
  * - `sunzorko` and `zorkosune` are a zork, or the word for the hour of another clock;
  * - `unubloop` names one bloop, which nobody counts, and `enbloop` one that holds what is counted;
+ * - `zorkone` and `zorkletone` are forms for "in zorks" and "in zorklets";
+ * - `zorko` is a zork, and in the language also the word after an hour of the clock;
  * - `¤` is written before a number, and a gribble is a thousand of them;
  * - a warble is written as a quotient of units, a hum only implies one, a guzzle has one in its name;
  * - the whirl has no dimension;
@@ -109,6 +111,9 @@ internal fun catalogWith(vararg words: LanguageUnit): UnitCatalog = UnitCatalog(
             UnitSpelling("unubloop", UnitReading(bloop), singular = UnitSpelling.Singular.Asked),
             UnitSpelling("enbloop", UnitReading(bloop), singular = UnitSpelling.Singular.Whole),
             UnitSpelling("unublip", UnitReading(blip), singular = UnitSpelling.Singular.Asked),
+            UnitSpelling("zorko", UnitReading(zork)),
+            UnitSpelling("zorkone", UnitReading(zork)),
+            UnitSpelling("zorkletone", UnitReading(zorklet)),
             UnitSpelling("smidge", UnitReading(frobling)),
             UnitSpelling("smidge", UnitReading(dreckling)),
             UnitSpelling("dax", UnitReading(heavyDax)),
@@ -117,6 +122,7 @@ internal fun catalogWith(vararg words: LanguageUnit): UnitCatalog = UnitCatalog(
             UnitSpelling("daxy", UnitReading(wetDax), regions = setOf("WW")),
             UnitSpelling("¤", UnitReading(frob), writtenBefore = true),
             UnitSpelling("gribble", UnitReading(listOf(TemplateFactor(frob, 1)), count = BigDecimal(1000))),
+            UnitSpelling("late gribble", UnitReading(frob)),
             UnitSpelling("swig", UnitReading(swelter)),
             UnitSpelling("swig", UnitReading(fizzle)),
             UnitSpelling("warble", UnitReading(listOf(TemplateFactor(blip, 1), TemplateFactor(zork, -1)))),

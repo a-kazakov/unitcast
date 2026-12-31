@@ -1,0 +1,231 @@
+# The Norwegian words, also those of Nynorsk. The header of ../common/words.txt explains the lines.
+silent: rabatten, hva er, hva blir, hva koster, hvor mye er, hvor mye blir, hvor mye, hvor mange, hvor langt er, hvor tungt er, det er, er det, blir det, går det, det går, regn ut, regn om, omregn, omregne, omregnet, gjør om, konverter, konvertere, konvertert, veksle, takk, vennligst, den, det, de, på, for, ca., ca, cirka, kva er, kva blir, kva kostar, kor mykje er, kor mykje blir, kor mykje, kor mange, kor langt er, rekn ut, rekn om, antall, hvor lenge, hvor lang tid
+# --- words of rules
+per: per, pr., pr, i, om, på, hver, hvert, kvar
+per-after: -
+how-many: hvor mange
+for: for, i, på, under
+for-after: -
+over: på, over, under, mellom, fordelt på
+in: i, er det i, er det på, går det i, går det på, er, blir, er lik, er lik med, lik, tilsvarer, omregnet til, uttrykt i, svarar til
+to: til
+into: -
+of: av, av en, av et, av ein, av eit, på
+of-after: -
+on: -
+off: rabatt på, rabatt av, rabatt fra, avslag på, rabatt frå
+percent-off: -
+off-after: rabatt, avslag
+off-before: rabatt på, rabatt
+by: -
+choose: -
+at: kl., kl, klokken, klokka, ved, à, á, a, med en hastighet på, i en hastighet på, med en fart på, med ein fart på
+at-after: -
+article: -
+each: hver, hvert, kvar, kvart
+percent: prosent, pst., pst
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: mer enn, større enn, meir enn
+less-than: mindre enn
+modulo: modulo
+after: etter
+before: før, innen, innan
+from: fra, fra og med, f.o.m., frå, frå og med, siden, sidan
+from-after: -
+ago: siden, sidan
+ago-before: -
+ahead-before: om
+ahead-after: senere, fram, frem, seinare
+between: mellom
+and: og
+until: til, til og med, t.o.m., inntil, fram til, frem til, igjen til, er det til
+until-after: -
+base: base, i base, grunntall
+radix 16: heksadesimalt, heksadesimal, heksadesimale
+radix 2: binært, binær, binære
+radix 8: oktalt, oktal, oktale
+radix 10: desimalt, desimal, desimale
+decimal-mark: komma
+# --- dates and times
+ordinal: .
+era: -
+now: nå, no, tid, tiden, klokken, klokka, hva er klokken, hva er klokka, hva er klokken nå, hva er klokka nå, hvor mye er klokken, hvor mye er klokka, hvor mye er klokken nå, hvor mye er klokka nå, akkurat nå, nåværende tid, lokal tid, kva er klokka, kva er klokka no, kor mykje er klokka, kor mykje er klokka no
+from-today 0: idag
+from-today 1: imorgen, imorgon, i morgon
+from-today 2: overmorgen, iovermorgen, overmorgon, i overmorgon
+from-today -1: igår
+from-today -2: forgårs, iforgårs
+noon: kl. 12 på dagen, midt på dagen
+midnight: midnatt
+before-noon: om morgenen, om formiddagen, på morgenen, på formiddagen, om morgonen, formiddag, i morges, i formiddag
+after-noon: om ettermiddagen, om kvelden, på ettermiddagen, på kvelden, ettermiddag, i kveld, i ettermiddag
+night: om natten, om natta, på natten, på natta, i natt
+oclock: -
+oclock-before: kl., kl, klokken, klokka
+and-half: -
+past-oclock: -
+half-past 12: halv ett, halv 1
+half-past 1: halv to, halv 2
+half-past 2: halv tre, halv 3
+half-past 3: halv fire, halv 4
+half-past 4: halv fem, halv 5
+half-past 5: halv seks, halv 6
+half-past 6: halv sju, halv syv, halv 7
+half-past 7: halv åtte, halv 8
+half-past 8: halv ni, halv 9
+half-past 9: halv ti, halv 10
+half-past 10: halv elleve, halv 11
+half-past 11: halv tolv, halv 12
+zone-before: -
+zone-after: tid, lokal tid, lokaltid, _tid
+weekday 1: mandagen, måndag
+weekday 2: tirsdagen, tysdag, tirs
+weekday 3: onsdagen
+weekday 4: torsdagen, tors
+weekday 5: fredagen
+weekday 6: lørdagen, laurdag
+weekday 7: søndagen, sundag
+this: denne, dette, denne her, førstkommende
+next: neste, kommende, komande
+last: forrige, siste, sist, førre
+place-ending: s>
+place Washington D.C.: Washington
+place Oslo: norsk, norske, Norge, Noreg
+place New York: New York
+place Chicago: Chicago
+place Sydney: Sydney
+place Toronto: Toronto
+place Singapore: Singapore
+place Istanbul: Istanbul
+place Delhi: Delhi
+place Dubai: Dubai
+# --- arithmetic
+plus: pluss, plus, lagt til
+minus: minus, med, fratrukket
+times: ganger, gange, gange med, ganget med, multiplisert med, gonger, gonga med
+divided-by: delt på, delt med, delt i, dividert på, dividert med, dele på, del på
+to-the-power-of: opphøyd i, opphøyet i, opphøgd i, i potensen
+exponent-after 2: i andre, i annen, i andre potens, kvadrat
+exponent-after 3: i tredje, i tredje potens, kubikk
+exponent-before 2: kvadrat, kvadrat_, kv.
+exponent-before 3: kubikk, kubikk_
+dozen: dusin
+part 2: halv, halvt, halve, halvparten, en halv, et halvt, ein halv, eit halvt, ei halv
+part 3: tredjedel, tredjedeler, en tredjedel, tredel, tredeler, en tredel, tredjedelar, ein tredjedel, ein tredel, tredelar
+part 4: fjerdedel, fjerdedeler, en fjerdedel, firedel, firedeler, en firedel, kvart, en kvart, fjerdedelar, ein fjerdedel, ein firedel
+letters-alone 3: k
+letters 6: M, mill, mill., mio
+letters 9: mrd, mrd., milliarder
+letters 12: bill
+number 1: en, ein, eit, et, én, ett, ei
+number 1.5: halvannen, halvannet, halvanna, en og en halv, ett og et halvt, et og et halvt, ein og ein halv, eit og eit halvt, ei og ei halv
+number 7: syv, sju
+number 20: tyve
+number 30: tredve
+number 100: hundre, hundrede, ett hundre, et hundre, eit hundre, hundreog
+number 1000: tusen, ett tusen, et tusen, ettusen, eit tusen
+number 1000000: million, millioner, mill., mill, millionar
+number 1000000000: milliard, milliarder, mrd., mrd, milliardar
+number 1000000000000: billion, billioner
+# --- functions; the international names are always known
+function sqrt: kvadratroten av, kvadratrota av, kvadratrot av, kvadratroten, kvadratrot, roten av, rota av, rot av, rot
+function cbrt: kubikkroten av, kubikkrota av, kubikkrot av, kubikkroten, kubikkrot, tredjeroten av, tredjerota av
+function sin: sinus av, sinus til, sinus
+function cos: cosinus av, cosinus til, cosinus, kosinus
+function tan: tangens av, tangens til, tangens
+function ln: den naturlige logaritmen av, den naturlige logaritmen til, naturlig logaritme av, naturlig logaritme
+function log: logaritmen av, logaritmen til, logaritme av, logaritme
+function abs: absoluttverdien av, absoluttverdien til, absoluttverdi, tallverdien av
+function average: gjennomsnittet av, gjennomsnitt av, gjennomsnitt, middelverdien av, snittet av
+function sum: summen av, sum av
+function min: minimum av
+function max: maksimum av
+function factorial: fakultetet av, fakultetet til
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: fakultet
+number 2.5: to en halv
+number 3.5: tre en halv
+number 4.5: fire en halv
+number 5.5: fem en halv
+number 6.5: seks en halv
+number 7.5: syv en halv, sju en halv
+number 8.5: åtte en halv
+number 9.5: ni en halv
+number 10.5: ti en halv
+number 11.5: elleve en halv
+number 12.5: tolv en halv
+number 21: enogtyve
+number 22: toogtyve
+number 23: treogtyve
+number 24: fireogtyve
+number 25: femogtyve
+number 26: seksogtyve
+number 27: syvogtyve
+number 28: åtteogtyve
+number 29: niogtyve
+number 31: enogtredve
+number 32: toogtredve
+number 33: treogtredve
+number 34: fireogtredve
+number 35: femogtredve
+number 36: seksogtredve
+number 37: syvogtredve
+number 38: åtteogtredve
+number 39: niogtredve
+number 41: enogførti
+number 42: toogførti
+number 43: treogførti
+number 44: fireogførti
+number 45: femogførti
+number 46: seksogførti
+number 47: syvogførti
+number 48: åtteogførti
+number 49: niogførti
+number 51: enogfemti
+number 52: toogfemti
+number 53: treogfemti
+number 54: fireogfemti
+number 55: femogfemti
+number 56: seksogfemti
+number 57: syvogfemti
+number 58: åtteogfemti
+number 59: niogfemti
+number 61: enogseksti
+number 62: toogseksti
+number 63: treogseksti
+number 64: fireogseksti
+number 65: femogseksti
+number 66: seksogseksti
+number 67: syvogseksti
+number 68: åtteogseksti
+number 69: niogseksti
+number 71: enogsytti
+number 72: toogsytti
+number 73: treogsytti
+number 74: fireogsytti
+number 75: femogsytti
+number 76: seksogsytti
+number 77: syvogsytti
+number 78: åtteogsytti
+number 79: niogsytti
+number 81: enogåtti
+number 82: toogåtti
+number 83: treogåtti
+number 84: fireogåtti
+number 85: femogåtti
+number 86: seksogåtti
+number 87: syvogåtti
+number 88: åtteogåtti
+number 89: niogåtti
+number 91: enognitti
+number 92: toognitti
+number 93: treognitti
+number 94: fireognitti
+number 95: femognitti
+number 96: seksognitti
+number 97: syvognitti
+number 98: åtteognitti
+number 99: niognitti

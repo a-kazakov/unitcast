@@ -1,0 +1,108 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 milja u km | 5 miles → kilometers
+5 milja u kilometrima | 5 miles → kilometers
+koliko je 5 milja u kilometrima | 5 miles → kilometers
+koliko km je 5 milja | 5 miles → kilometers
+koliko cm ima 10 inča | 10 inches → centimeters
+180 funti u kg | 180 pounds → kilograms
+5 stopa i 11 inča u cm | 5 feet + 11 inches → centimeters
+20 dolara u eurima | 20 USD → EUR
+20 dolara u eure | 20 USD → EUR
+100 eura u dolarima | 100 EUR → USD
+500 kuna u eurima | 500 HRK → EUR
+100 kn u eure | 100 HRK → EUR
+50 funti u eurima | 50 GBP → EUR
+1.234,56 eura u dolarima | 1234,56 EUR → USD
+sto dvadeset pet kilometara u miljama | 125 kilometers → miles
+dvjesto pedeset eura u dolarima | 250 EUR → USD
+dvije tisuće eura u dolarima | 2000 EUR → USD
+pola milijuna kuna u eurima | (1 ÷ 2 × 1.000.000) HRK → EUR
+37 stupnjeva u fahrenheitima | 37 degrees Celsius → degrees Fahrenheit
+350 fahrenheita u celzijuse | 350 degrees Fahrenheit → degrees Celsius
+180°C u Fahrenheit | 180 degrees Celsius → degrees Fahrenheit
+3 šalice u ml | 3 US cups → milliliters
+2 žlice u ml | 2 US tablespoons → milliliters
+20 deka u gramima | 20 decagrams → grams
+80 m2 u kvadratnim stopama | 80 meters^2 → feet^2
+80 kvadrata u kvadratnim stopama | 80 meters^2 → feet^2
+2 hektara u četvornim metrima | 2 hectares → meters^2
+10 kubika u litrama | 10 meters^3 → liters
+20% od 500 | 20% × 500
+15 posto od 2400 € | 15% × 2400 EUR
+20% popusta na 80 € | 80 EUR − 20% × 80 EUR
+popust 20% na 80 eura | 80 EUR − 20% × 80 EUR
+80 eura s popustom od 20% | 80 EUR − 20% × 80 EUR
+80 € minus 20% | 80 EUR − 20% × 80 EUR
+100 km/h u m/s | 100 kilometers/hour → meters/second
+100 kilometara na sat | 100 kilometers/hour
+240 km pri 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+5 eura za kilu | 5 EUR/kilogram
+5 eura po kilogramu | 5 EUR/kilogram
+12 € po kg * 300 g | 12 EUR/kilogram × 300 grams
+15 eura na sat * 8 sati | 15 EUR/hour × 8 hours
+15 €/h za 90 min | 15 EUR/hour × 90 minutes
+7 litara na 100 km | 7 liters/100 kilometers
+150 KS u kW | 150 metric horsepower → kilowatts
+100 konja u kilovatima | 100 metric horsepower → kilowatts
+15:00 po tokijskom vremenu | December 31, 2026, 15:00 Tokyo
+koliko je sati u New Yorku | December 30, 2026, 19:00 Berlin → New York
+koliko je sati u Tokiju | December 30, 2026, 19:00 Berlin → Tokyo
+koliko je sati u Zagrebu | December 30, 2026, 19:00 Berlin → Zagreb
+vrijeme u Londonu | December 30, 2026, 19:00 Berlin → London, United Kingdom
+3 popodne | December 30, 2026, 15:00 Berlin
+u 8 navečer | December 30, 2026, 20:00 Berlin
+sutra u 15:00 | December 31, 2026, 15:00 Berlin
+sutra u 15 sati | December 31, 2026, 15:00 Berlin
+15. siječnja 2026. | January 15, 2026
+15.1.2026 | January 15, 2026
+za 3 dana | December 30, 2026 + 3 days
+prije 3 dana | December 30, 2026 − 3 days
+za sat vremena | December 30, 2026, 19:00 Berlin + 1 hour
+prije dva tjedna | December 30, 2026 − 2 weeks
+sljedeći ponedjeljak | January 4, 2027
+idući petak | January 8, 2027
+prošli petak | December 25, 2026
+u petak u 20:00 | January 1, 2027, 20:00 Berlin
+od 9:00 do 17:30 | 17:30 − 9:00
+dva i pol sata u minutama | 2,5 hours → minutes
+sat i pol u minutama | 1 hour + 0,5 hours → minutes
+pola sata u sekundama | (1 ÷ 2) hours → seconds
+deset puta tri plus dva | 10 × 3 + 2
+100 podijeljeno s 4 | 100 ÷ 4
+2 na kvadrat | 2^2
+korijen iz 16 | sqrt(16)
+kvadratni korijen iz 144 | sqrt(144)
+treći korijen iz 27 | cbrt(27)
+sinus 30 stupnjeva | sin(30 degrees)
+4 puta 5 m | 4 meters × 5 meters
+100 eura na 5 osoba | 100 EUR ÷ 5 people
+100 Mbps u MB/s | 100 megabits/second → MB/second (MB/s)
+milijun i pol eura u dolarima | 1.500.000 EUR → USD
+koliko minuta ima u satu | 1 hour → minutes
+prije godinu dana | December 30, 2026 − 1 year
+koliko grama ima funta | 1 pound → grams
+koliko cm ima inč | 1 inch → centimeters
+10 milja u kilometre | 10 miles → kilometers
+90 minuta u sate | 90 minutes → hours
+3 kg po 2 eura | 3 kilograms × 2 EUR/kilogram
+500 gb u mb | 500 gigabytes → megabytes
+2 deci u ml | 2 deciliters → milliliters
+144 : 12 | 144 ÷ 12
+100 eura : 4 | 100 EUR ÷ 4
+od 9.00 do 17.30 | 17:30 − 9:00
+2500 eura po kvadratu za 50 kvadrata | 2500 EUR/meter^2 × 50 meters^2
+200 uvećano za 15% | 200 + 15% × 200
+200 manje 15% | 200 − 15% × 200
+2 na treću potenciju | 2^3
+pet popodne | December 30, 2026, 17:00 Berlin
+100 bosanskih maraka u eurima | 100 BAM → EUR
+koliko je sat u minutama | 1 hour → minutes
+koliko je minuta u satu | 1 hour → minutes
+koliko minuta je u satu | 1 hour → minutes
+koliko je dolar u eurima | 1 USD → EUR
+popust 20% na 80 | 80 − 20% × 80
+popust od 20% na 80 | 80 − 20% × 80
+80 s popustom 20% | 80 − 20% × 80
+80 s 20% popusta | 80 seconds − 20% × 80 seconds
+od 18.00 do 06.00 | December 31, 2026, 6:00 Berlin − December 30, 2026, 18:00 Berlin
+5 kg po 10 € | 5 kilograms × 10 EUR/kilogram

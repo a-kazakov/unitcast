@@ -1,0 +1,156 @@
+# The Danish words. The header of ../common/words.txt explains the lines.
+silent: på, rabatten, hvad er, hvad bliver, hvad koster, hvor meget er, hvor meget bliver, hvor meget, hvor mange, hvor langt er, hvor tungt er, hvor mange er der, det er, er det, er der, går der, der går, udregn, beregn, omregn, omregn til, omregnet, konverter, konvertér, konverteret, veksle, tak, venligst, den, det, de, d., for, ca., ca, cirka, antal, hvor lang tid, hvor længe
+# --- words of rules
+per: pr., pr, per, i, om, på, hver, hvert
+per-after: -
+how-many: hvor mange, hvor mange er der
+for: for, i, på, under
+for-after: -
+over: på, over, under, mellem, fordelt på
+in: i, er, er der i, er der på, går der på, går der i, til, bliver, er lig med, lig med, svarer til, omregnet til, udtrykt i
+to: til
+into: -
+of: af, af en, af et, af de, på
+of-after: -
+on: -
+off: rabat på, rabat af, rabat fra, afslag på, nedslag på
+percent-off: -
+off-after: rabat, afslag
+off-before: rabat på, rabat
+by: -
+choose: -
+at: kl., kl, klokken, ved, à, á, a, med en hastighed på, med en hastighed af, med en fart på, med hastigheden
+at-after: -
+article: -
+each: hver, hvert, stk.
+percent: procent, pct., pct
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: mere end, større end
+less-than: mindre end
+modulo: modulo
+after: efter
+before: før, inden
+from: fra, fra og med, siden
+from-after: -
+ago: siden
+ago-before: -
+ahead-before: om
+ahead-after: senere, frem
+between: mellem, imellem
+and: og
+until: til, til og med, t.o.m., indtil, frem til, tilbage til, er der til
+until-after: -
+base: grundtal, i grundtal, base
+radix 16: hexadecimalt, hexadecimal, hexadecimale, heksadecimal, heksadecimalt
+radix 2: binært, binær, binære
+radix 8: oktalt, oktal, oktale
+radix 10: decimalt, decimal, decimale
+decimal-mark: komma
+# --- dates and times
+ordinal: .
+era: -
+now: nu, tid, tiden, klokken, hvad er klokken, hvad er klokken nu, hvor meget er klokken, hvad er tiden, lige nu, aktuel tid, lokal tid
+from-today 0: idag
+from-today 1: imorgen
+from-today 2: overmorgen, iovermorgen
+from-today -1: igår
+from-today -2: forgårs, iforgårs
+noon: kl. 12 middag, middag
+midnight: midnat
+before-noon: om morgenen, om formiddagen, formiddag, i morges, i formiddag
+after-noon: om eftermiddagen, om aftenen, eftermiddag, i aften, i eftermiddag
+night: om natten, i nat
+oclock: -
+oclock-before: kl., kl, klokken
+and-half: -
+past-oclock: -
+half-past 12: halv et, halv 1
+half-past 1: halv to, halv 2
+half-past 2: halv tre, halv 3
+half-past 3: halv fire, halv 4
+half-past 4: halv fem, halv 5
+half-past 5: halv seks, halv 6
+half-past 6: halv syv, halv 7
+half-past 7: halv otte, halv 8
+half-past 8: halv ni, halv 9
+half-past 9: halv ti, halv 10
+half-past 10: halv elleve, halv 11
+half-past 11: halv tolv, halv 12
+zone-before: -
+zone-after: tid, lokal tid, lokaltid, _tid
+weekday 1: mandagen
+weekday 2: tirsdagen, tir
+weekday 3: onsdagen
+weekday 4: torsdagen, tor
+weekday 5: fredagen
+weekday 6: lørdagen
+weekday 7: søndagen
+month 9: sept
+this: denne, dette, denne her, førstkommende
+next: næste, kommende, næstkommende
+last: sidste, forrige, seneste
+place-ending: s>
+place Washington D.C.: Washington
+place Copenhagen: dansk, danske, Danmark
+place New York: New York
+place Chicago: Chicago
+place Sydney: Sydney
+place Toronto: Toronto
+place Singapore: Singapore
+place Istanbul: Istanbul
+place Delhi: Delhi
+place Dubai: Dubai
+# --- arithmetic
+plus: plus, lagt til
+minus: minus, med, fratrukket
+times: gange, gange med, ganget med, multipliceret med
+divided-by: divideret med, delt med, delt i, delt på, dividér med, divider med
+to-the-power-of: opløftet til, opløftet i, i potensen
+exponent-after 2: i anden, i anden potens, kvadrat
+exponent-after 3: i tredje, i tredje potens, kubik
+exponent-before 2: kvadrat, kvadrat_, kv.
+exponent-before 3: kubik, kubik_
+dozen: dusin
+part 2: halv, halvt, halve, halvdelen, en halv, et halvt
+part 3: tredjedel, tredjedele, en tredjedel
+part 4: fjerdedel, fjerdedele, en fjerdedel, kvart, en kvart
+letters-alone 3: k
+letters 6: M, mio, mio., mill
+letters 9: mia, mia., mia, mrd
+letters 12: bio
+number 1.5: halvanden, halvandet, en og en halv, et og et halvt
+number 2.5: to en halv, to et halvt
+number 3.5: tre en halv, tre et halvt
+number 4.5: fire en halv, fire et halvt
+number 100: hundrede, hundred, et hundrede, hundredeog, hundredog
+number 1000: tusind, tusinde, et tusind, et tusinde, ettusind, ettusinde
+number 1000000: million, millioner, mio., mio
+number 1000000000: milliard, milliarder, mia., mia
+number 1000000000000: billion, billioner
+# --- functions; the international names are always known
+function sqrt: kvadratroden af, kvadratrod af, kvadratroden, kvadratrod, roden af, rod af, rod
+function cbrt: kubikroden af, kubikrod af, kubikroden, kubikrod, tredjeroden af
+function sin: sinus af, sinus til, sinus
+function cos: cosinus af, cosinus til, cosinus
+function tan: tangens af, tangens til, tangens
+function ln: den naturlige logaritme af, naturlig logaritme af, naturlig logaritme
+function log: logaritmen af, logaritmen til, logaritme af, logaritme
+function abs: numerisk værdi af, den numeriske værdi af, numerisk værdi, absolut værdi af
+function average: gennemsnittet af, gennemsnit af, gennemsnit, middelværdien af
+function sum: summen af, sum af
+function min: minimum af
+function max: maksimum af, maximum af
+function factorial: fakultet af, fakultetet af
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: fakultet
+number 5.5: fem en halv
+number 6.5: seks en halv
+number 7.5: syv en halv
+number 8.5: otte en halv
+number 9.5: ni en halv
+number 10.5: ti en halv
+number 11.5: elleve en halv
+number 12.5: tolv en halv

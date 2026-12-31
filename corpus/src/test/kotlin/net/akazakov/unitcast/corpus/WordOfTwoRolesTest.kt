@@ -51,9 +51,12 @@ class WordOfTwoRolesTest {
         private val overs = (reader.phrases("for", "over") - per - into).take(tried)
         private val lasting = (reader.phrases("for") - into).take(tried)
 
-        /** Not the word for an hour, as in `at the hour 3`, and not `во`, which is only a form of `в`. */
+        /**
+         * Not the word for an hour, as in `at the hour 3`, nor one for "and", as in `5 hours and 12 minutes`, and not
+         * `во`, which is only a form of `в`.
+         */
         private val ats =
-            (reader.phrases("at") - reader.phrases("per") - into - reader.unitNames - "во").take(tried)
+            (reader.phrases("at") - reader.phrases("per", "and") - into - reader.unitNames - "во").take(tried)
 
         /** A word with one role is not ambiguous before any unit, so that two of the [rates] are enough. */
         fun all(): List<Pair> = if (hasTwoRoles) {
@@ -71,9 +74,18 @@ class WordOfTwoRolesTest {
                 val quotients = if (a in time) targets(above - a, below) + converted(a) else conversions
                 val rates = listOf(rate) + conversions.map { rate + it } + productsOf(rate, above - a, below)
                 rates + amountsFor(b, rate) + wages(a, b, above) +
-                    (overs + lasting).flatMap { word -> (quotients - converted(a)).map { quotient(word, a, b) + it } }
+                    (overs + lasting).flatMap { word ->
+                        (quotients - converted(a)).filterNot { isSpeed(b, it) }.map { quotient(word, a, b) + it }
+                    }
             }
         }
+
+        /**
+         * Whether an amount of the [unit] before this [conversion] is rather a speed: in Albanian "5 kilometers in
+         * hours" is also "5 kilometers an hour".
+         */
+        private fun isSpeed(unit: String, conversion: Pair): Boolean = hasTwoRoles && unit in length &&
+            time.any { each(it) == alone(it) && conversion.query.startsWith(joined(per, each(it))) }
 
         /** Units of which one is the inverse of the other. */
         private fun ofInverses(): List<Pair> = listOf("second", "millisecond").flatMap {
@@ -98,7 +110,9 @@ class WordOfTwoRolesTest {
             val products = below.flatMap { m ->
                 overs.map { rate + times(it, amount(5, m)) } + ats.map { times(it, amount(5, m), rate) }
             }
-            return products + products.flatMap { product -> above.map { product + converted(it) } }
+            return products + products.flatMap { product ->
+                above.map { converted(it) }.filterNot { below.any { m -> isSpeed(m, it) } }.map { product + it }
+            }
         }
 
         /** An amount for an amount of something else. Before its own unit again it is one of [amountsFor]. */
@@ -161,8 +175,10 @@ class WordOfTwoRolesTest {
     fun `a chain of words for quotients and conversions means the same as with signs`() {
         val problems = languageCodes.parallelStream().map(::Reader).map { reader ->
             val converting = reader.phrases("in", "to")
+            // "12 minutes for 5 kilometers in an hour" is about a speed where one word stands for both.
+            val into = converting.firstOrNull { it !in reader.phrases("per") } ?: converting.first()
             val templates = reader.phrases("per").map { per ->
-                Templates(reader, per, into = if (per in converting) per else converting.first())
+                Templates(reader, per, into = if (per in converting) per else into)
             }
             reader.differences(templates.flatMap(Templates::all))
         }.toList().flatten()

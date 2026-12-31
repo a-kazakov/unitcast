@@ -1,5 +1,5 @@
 # The Malay words. The header of ../common/words.txt explains the lines.
-silent: berapa, berapakah, itu, ialah, adalah, ada, sama dengan berapa, bersamaan, bersamaan dengan, bersamaan berapa, setara dengan, tukar, tukarkan, tukaran, penukaran, kira, kirakan, tolong, sila, kadar, kadar tukaran, harga, iaitu, ya, diskaun, potongan, lebih kurang, kira-kira, tarikh, gaji, upah, jam, hari, nak, suhu
+silent: berapa, berapakah, itu, ialah, adalah, ada, sama dengan berapa, bersamaan, bersamaan dengan, bersamaan berapa, setara dengan, tukar, tukarkan, tukaran, penukaran, kira, kirakan, tolong, sila, kadar, kadar tukaran, harga, iaitu, ya, lebih kurang, kira-kira, tarikh, gaji, upah, jam, hari, nak, suhu
 # --- words of rules
 per: setiap, tiap, tiap-tiap, per, se_, untuk, bagi
 per-after: -
@@ -17,7 +17,7 @@ off: diskaun daripada, diskaun untuk, diskaun atas, diskaun dari, potongan darip
 percent-off: untuk, ke atas, diskaun
 off-after: diskaun, potongan
 off-before: diskaun, potongan, diskaun sebanyak
-by: kali, x, darab
+by: kali, darab
 choose: -
 at: pukul, pada, pada pukul, pada jam, pkl, di, dengan, dengan harga, dengan kelajuan, pada kelajuan, kelajuan, pada hari
 at-after: -
@@ -69,10 +69,10 @@ last: lalu, yang lalu, lepas, yang lepas, minggu lepas, minggu lalu
 place-ending: -
 place Washington D.C.: Washington
 place Mecca: Makkah, Mekah
-place Kuala Lumpur: KL, Malaysia
-place Kota Kinabalu: KK
-place Johor Bahru: JB
-place London: England
+place Kuala Lumpur: Kuala Lumpur, KL, Malaysia
+place Kota Kinabalu: Kota Kinabalu, KK
+place Johor Bahru: Johor Bahru, JB
+place London: London, England
 place Seoul: Korea
 # --- arithmetic
 plus: tambah, campur, ditambah, dicampur, ditambah dengan

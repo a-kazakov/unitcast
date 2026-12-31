@@ -17,7 +17,7 @@ off: de réduction sur, de remise sur, de rabais sur, de moins sur
 percent-off: -
 off-after: de remise, de réduction, de rabais, remise, réduction
 off-before: remise de, réduction de, rabais de, remise, réduction
-by: sur, par, x
+by: sur, par
 choose: parmi
 at: à, au, le
 at-after: -

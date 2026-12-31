@@ -18,12 +18,12 @@
 >CZK/month|Kč měsíčně,korun měsíčně
 >CZK/year|Kč ročně,korun ročně
 >CZK/day|Kč denně,korun denně
->0.01 CZK|haléř,haléře,haléřů
+CZK-cent|one=haléř;few=haléře;many=haléře;alone=haléře;haléřů|hal.|hal
 quintal|one=metrák;few=metráky;metráků||metráku,metrácích
 square-decameter|one=ar;few=ary;arů||aru,arech
 >0.25 liter|hrnek,hrnky,hrnků,hrnku,hrncích,sklenice,sklenic
 >0.5 hour|půlhodina,půlhodinu,půlhodiny,půlhodin
->0.25 hour|čtvrthodina,čtvrthodinu,čtvrthodiny,čtvrthodin
+>15 minute|čtvrthodina,čtvrthodinu,čtvrthodiny,čtvrthodin
 >meter^2|m čtvereční,m čtverečních,metrů čtver.,metráž
 >meter^3|kubík,kubíky,kubíků,kubíku,metry kubické,kubický metr
 >centimeter^3|cc,ccm

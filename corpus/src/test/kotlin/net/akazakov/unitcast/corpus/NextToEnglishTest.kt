@@ -34,6 +34,9 @@ class NextToEnglishTest {
         val others = listOf(
             "5 km to miles",
             "5 ft 3 in in cm",
+            "6 ft 2 in to meters",
+            "10 miles at 3 m/km",
+            "1:30 in minutes",
             "100 km in 2 hours",
             "60 mph for 90 min in km",
             "$5 per 2 lb",

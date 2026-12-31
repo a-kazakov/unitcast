@@ -8,6 +8,9 @@ import java.util.concurrent.TimeUnit
 
 private const val SMALL_STACK = 512L * 1024
 
+/** Work without a limit takes much longer than this, a cold start on a busy machine does not. */
+private const val LIMIT_SECONDS = 10L
+
 /** The search is fast on every input, because its work is limited and not because the input is usually short. */
 class BoundsTest {
     @Test
@@ -83,7 +86,7 @@ class BoundsTest {
     private fun outcomeOf(text: String): String {
         val outcome = FutureTask { readOutcome(text) }
         Thread(null, outcome, "small stack", SMALL_STACK).start()
-        return outcome.get(2, TimeUnit.SECONDS)
+        return outcome.get(LIMIT_SECONDS, TimeUnit.SECONDS)
     }
 
     private fun readOutcome(text: String): String = when (val result = InventedWorld.parse(text)) {

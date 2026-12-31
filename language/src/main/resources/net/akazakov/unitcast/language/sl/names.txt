@@ -1,0 +1,168 @@
+# Slovene names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*gram|gr
+*tonne|t,tona,toni,tone,ton,tono,tonah
+*liter|l
+*meter|m
+*EUR-cent|cent,centa,centi,centov,cente,centih
+*pound|funt,funta,funti,funtov,funte,funtih
+*RSD|dinar,dinarja,dinarji,dinarjev,dinarje,dinarjih
+*BAM|marka,marki,marke,mark,markah
+*IRR|rial,riala,riali,rialov
+>1000 EUR|jurij,jurja,jurji,jurjev,jurje
+>1000000 EUR|mio evrov,mio. evrov,mio eur,mio €
+>1000000 USD|mio dolarjev,mio. dolarjev
+>EUR/month|evrov mesečno,eur mesečno,€ mesečno
+>EUR/year|evrov letno,eur letno,€ letno
+>EUR/day|evrov dnevno,eur dnevno,€ dnevno
+>0.01 SIT|stotin,stotinov
+quintal|one=kvintal;kvintalov||kvintala,kvintali
+square-decameter|one=ar;ari||ara,arov,arih
+>0.25 liter|kozarec,kozarca,kozarci,kozarcev,kozarce,kozarcih
+>0.5 hour|pol ure
+>15 minute|četrt ure
+>0.25 kilogram|četrt kile
+>meter^2|kvadrat,kvadrata,kvadrati,kvadratov,kvadrate,kvadratih,m kvadratnih,m2
+>meter^3|kubik,kubika,kubiki,kubikov,kubike,kubikih,m kubičnih
+>centimeter^3|cc,ccm
+>revolution/minute|=rpm,vrt/min,vrt./min,obr/min,vrtljajev na minuto,obratov na minuto
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|kmh,km na uro,km na h,km/uro
+>mile/hour|=mph
+&week:ted.,day:d,hour:h,minute:min,second:s
+hour|one=ura;two=uri;few=ure;alone=ure;each=uro;ur||uro,urama,urah,uram,urami
+week|one=teden;two=tedna;few=tedni;alone=tedni;tednov|ted.|tednu,tednom,tednoma,tednih,tedne,ted.,ted
+month|one=mesec;two=meseca;few=meseci;alone=meseci;mesecev|mes.|mesecu,mesecem,mesecema,mesecih,mesece,mes.,mes
+year|one=leto;two=leti;alone=leta;let||letu,letom,letoma,letih
+tonne|one=tona;two=toni;few=tone;alone=tone;ton|t|+tono,+tonama,+tonah,metrična tona,metrični toni,metrične tone,metričnih ton
+short-ton|one=ameriška tona;two=ameriški toni;few=ameriške tone;alone=ameriške tone;ameriških ton|sh tn|sh tn,ameriških tonah
+long-ton|one=britanska tona;two=britanski toni;few=britanske tone;alone=britanske tone;britanskih ton||angleška tona,angleške tone,angleških ton
+inch|one=palec;two=palca;few=palci;alone=palci;palcev||palce,palcih,inč,inča,inči,inčev,inče,inčih,cola,coli,cole,col,colah
+carat|one=karat;two=karata;few=karati;alone=karati;karatov|ct|ct,karate,karatih
+grain|one=gran;two=grana;few=grani;alone=grani;granov|one=gran;two=grana;few=grani;granov|grane,granih
+quart|one=kvart;two=kvarta;few=kvarti;alone=kvarti;kvartov||
+cup|one=ameriška skodelica;two=ameriški skodelici;few=ameriške skodelice;alone=ameriške skodelice;ameriških skodelic|cup|skodelica,skodelici,skodelice,skodelic,skodelico,skodelicah,cup,cups
+imperial-pint|one=britanska pinta;two=britanski pinti;few=britanske pinte;alone=britanske pinte;britanskih pint|imp pt|imp pt
+milliliter|one=mililiter;two=mililitra;few=mililitri;alone=mililitri;mililitrov|ml|mililitru,mililitrih,mililitre,ml
+millisecond|one=milisekunda;two=milisekundi;few=milisekunde;alone=milisekunde;milisekund|ms|milisekundo,milisekundah,ms
+milliampere|one=miliamper;two=miliampera;few=miliamperi;alone=miliamperi;miliamperov|mA|miliamperu,miliamperih,miliampere,mA
+fahrenheit|one=stopinja Fahrenheita;two=stopinji Fahrenheita;few=stopinje Fahrenheita;alone=stopinje Fahrenheita;stopinj Fahrenheita||stopinjah Fahrenheita,stopinja Farenheita,stopinji Farenheita,stopinje Farenheita,stopinj Farenheita,stopinj F,stopinje F,stopinja F
+metric-horsepower|one=konjska moč;two=konjski moči;few=konjske moči;alone=konjske moči;konjskih moči|KM|!!KM,konj,konja,konji,konjev,konje,konjih,konjskih močeh
+horsepower|one=britanska konjska moč;two=britanski konjski moči;few=britanske konjske moči;alone=britanske konjske moči;britanskih konjskih moči|hp|hp
+fortnight|one=štirinajstdnevje;two=štirinajstdnevji;few=štirinajstdnevja;alone=štirinajstdnevja;štirinajstdnevij||
+light-speed|one=hitrost svetlobe;two=hitrosti svetlobe;few=hitrosti svetlobe;alone=hitrost svetlobe;hitrosti svetlobe|c|
+standard-gravity|one=težni pospešek;two=težna pospeška;few=težni pospeški;alone=težni pospeški;težnih pospeškov|g₀|
+therm|one=term;two=terma;few=termi;alone=termi;termov|thm|thm
+byte|one=bajt;two=bajta;few=bajti;alone=bajti;bajtov|B|+bajtih,+bajte
+bit|one=bit;two=bita;few=biti;alone=biti;bitov|b|+bitih,+bite
+arcminute|one=kotna minuta;two=kotni minuti;few=kotne minute;alone=kotne minute;kotnih minut|arcmin|kotnih minutah
+arcsecond|one=kotna sekunda;two=kotni sekundi;few=kotne sekunde;alone=kotne sekunde;kotnih sekund|arcsec|kotnih sekundah
+item|one=element;two=elementa;few=elementi;alone=elementi;elementov||predmet,predmeta,predmeti,predmetov
+piece|one=kos;two=kosa;few=kosi;alone=kosi;kosov|kos.|kos.,kose,kosih,komad,komada,komadi,komadov
+person|one=oseba;two=osebi;few=osebe;alone=osebe;oseb|os.|os.,os,osebo,osebah,ljudi,ljudje,človek,človeka
+user|one=uporabnik;two=uporabnika;few=uporabniki;alone=uporabniki;uporabnikov||uporabnike
+token|one=žeton;two=žetona;few=žetoni;alone=žetoni;žetonov||token,tokena,tokeni,tokenov
+turn|one=polni obrat;two=polna obrata;few=polni obrati;alone=polni obrati;polnih obratov||
+revolution|one=vrtljaj;two=vrtljaja;few=vrtljaji;alone=vrtljaji;vrtljajev|vrt.|vrt.,vrt,vrtljaje,vrtljajih,obrat,obrata,obrati,obratov,obr.
+beat|one=utrip;two=utripa;few=utripi;alone=utripi;utripov||udarec,udarca,udarci,udarcev
+watt-hour|one=vatna ura;two=vatni uri;few=vatne ure;alone=vatne ure;vatnih ur|Wh|vatnih urah,vatno uro
+kilowatt-hour|one=kilovatna ura;two=kilovatni uri;few=kilovatne ure;alone=kilovatne ure;kilovatnih ur|kWh|kilovatno uro,kilovatnih urah,kWh,kilovatur,kilovature,kilovatura,kilovaturo,kilovaturi
+ampere-hour|one=amperska ura;two=amperski uri;few=amperske ure;alone=amperske ure;amperskih ur|Ah|amperskih urah,ampersko uro
+decibel|one=decibel;two=decibela;few=decibeli;alone=decibeli;decibelov|dB|decibelih,decibele
+EUR-cent|one=evrski cent;two=evrska centa;few=evrski centi;alone=evrski centi;evrskih centov||evrocent,evrocenta,evrocenti,evrocentov
+US-cent|one=ameriški cent;two=ameriška centa;few=ameriški centi;alone=ameriški centi;ameriških centov|¢|cent,centa,centi,centov,centih
+penny|one=peni;two=penija;few=peniji;alone=peniji;penijev||
+kopeck|one=kopejka;two=kopejki;few=kopejke;alone=kopejke;kopejk||kopejkah
+millennium|one=tisočletje;two=tisočletji;few=tisočletja;alone=tisočletja;tisočletij||
+angstrom|one=angstrem;two=angstrema;few=angstremi;alone=angstremi;angstremov|Å|
+league|one=liga;two=ligi;few=lige;alone=lige;lig||
+cubit|one=komolec;two=komolca;few=komolci;alone=komolci;komolcev||
+span|one=ped;two=pedi;few=pedi;alone=pedi;pedi||
+hand|one=dlan;two=dlani;few=dlani;alone=dlani;dlani||
+torr|one=tor;two=tora;few=tori;alone=tori;torov|Torr|torr
+gradian|one=gon;two=gona;few=goni;alone=goni;gonov|gon|grad,grada,gradi,gradov
+curie|one=curie;two=curieja;few=curieji;alone=curieji;curiejev|Ci|
+roentgen|one=rentgen;two=rentgena;few=rentgeni;alone=rentgeni;rentgenov|R|
+ton-of-tnt|one=tona TNT;two=toni TNT;few=tone TNT;alone=tone TNT;ton TNT|t TNT|
+ton-of-oil|one=tona ekvivalenta nafte;two=toni ekvivalenta nafte;few=tone ekvivalenta nafte;alone=tone ekvivalenta nafte;ton ekvivalenta nafte|toe|
+diopter|one=dioptrija;two=dioptriji;few=dioptrije;alone=dioptrije;dioptrij|dpt|
+funt|one=ruski funt;two=ruska funta;few=ruski funti;alone=ruski funti;ruskih funtov||
++kilogram|kila,kile,kil,kilo,kili,kilah,kilogramu
++decagram|deka,deke,dek,dag,dkg
++gram|gr.,gramu
++deciliter|deci,del
++mile|miljo,miljah,miljama,milji
++foot|čevlje,čevljih,čevljema,čevlju
++yard|jarde,jardih,jardu
++ounce|unčo,unčah,unči
++pound|funte,funtih,libra,libre,liber,funtu
++gallon|galono,galonah,galoni
++pint|pinto,pintah
++acre|akre,akrih,akru
++hectare|hektarje,hektarja,hektarji,hektarju
++tablespoon|žlico,žlicah,jedilnih žlicah,velike žlice,velikih žlic
++teaspoon|žličko,žličkah,čajnih žličkah
++nautical-mile|navtičnih miljah,morska milja,morske milje,morskih milj
++knot|vozle,vozlih
++oil-barrel|sodčkih,barel,barela,bareli,barelov,sod nafte,sodov nafte
++minute|min.,minuti
++second|sek,sekundi
++celsius|stopinj Celsius,stopinje Celsius,stopinj Celsiusa,Celzija,Celzij,Celziju,Celzije,Celzijih,Celsius,Celsiusa,Celsiusu,stopinjah Celzija,stopinj C,stopinje C,stopinja C,stopinja,stopinji,stopinje,stopinj,stopinjah,st.
++fahrenheit|Fahrenheit,Fahrenheita,Fahrenheitu,Fahrenheitih,Fahrenheite,Farenheit,Farenheita,Farenheitih,stopinja,stopinji,stopinje,stopinj,stopinjah
++megabyte|mega,megabajtih,megabajtu
++gigabyte|giga,giga podatkov,gigabajtih,gigabajtu
+=USD||dolarje,dolarjih,dolarju
+=EUR||evro,evre,evrih,evru,eurov,eura,eure,eurih,evroma
+=JPY||jene,jenih
+=GBP||funte,funtih,britanskih funtih,britanske funte
+=CNY||juan,juana,juani,juanov,juane,juanih
+=CHF||franke,frankih,švicarskih frankih,švicarske franke
+=SEK||kronah
+=PLN||zlote,zlotih,zloty
+=TRY||lirah,liro
+=HUF||forinte,forintih
+=CZK||čeških kronah,kronah
+=RUB||rublje,rubljih
+=UAH||grivnah,hrivna,hrivne,hrivn
+=RSD||dinarjih,dinarje
+=BTC||bitcoin,bitcoina,bitcoini,bitcoinov,bitcoine,bitcoinih
+=HRK||kunah
+=SIT||tolar,tolarja,tolarji,tolarjev,tolarje,tolarjih
++liter-per-100-km|l na 100 km,litrov na 100 km,litri na 100 km,litra na 100 km,liter na 100 km,l na 100,litrov na 100,l/100
+*gigabyte|gb
+*terabyte|tb
++day|dnevih,dnevu
++year|letih,leto dni,letom dni,letu
++week|teden dni,tednom dni,tednu
++month|mesec dni,mesecem dni,mesecu
++piece|kom,kom.
+*megabyte|mb
+>1.5 hour|uro in pol
+# One of a unit: these are not counted after the word for "how many", which also asks "how much".
+?|sekunda,minuta,ura,dan,teden,mesec,leto,meter,kilometer,centimeter,milimeter,milja,jard,čevelj,palec,gram,kilogram,tona,unča,funt,liter,mililiter,galona,skodelica,hektar,aker,bajt,kilobajt,megabajt,gigabajt,terabajt,kalorija,kilokalorija,vat,kilovat,dolar,evro,frank,rubelj,jen,juan,forint,kuna
+?|in|sekundi,minuti,uri,dnevu,tednu,mesecu,letu,metru,kilometru,centimetru,milimetru,milji,jardu,čevlju,palcu,gramu,kilogramu,toni,unči,funtu,litru,mililitru,galoni,skodelici,hektarju,akru,bajtu,kilobajtu,megabajtu,gigabajtu,terabajtu,kaloriji,kilokaloriji,vatu,kilovatu,dolarju,franku,rublju,jenu,juanu,forintu,kuni
++hour|uri
++meter|metru
++kilometer|kilometru
++centimeter|centimetru
++millimeter|milimetru
++inch|palcu
++tonne|toni
++liter|litru
++milliliter|mililitru
++byte|bajtu
++kilobyte|kilobajtu
++terabyte|terabajtu
++calorie|kaloriji
++kilocalorie|kilokaloriji
++watt|vatu
++kilowatt|kilovatu
++USD|dolarju
++CHF|franku
++HUF|forintu
+%average|povprečje
+%julian|julijansko leto
+%twelfth|dvanajstina 365 dni

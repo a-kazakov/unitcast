@@ -5,6 +5,9 @@ import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.ContextRule
 import net.akazakov.unitcast.parser.core.rule.InfixPart
 import net.akazakov.unitcast.parser.core.rule.Level
+import net.akazakov.unitcast.parser.core.rule.LiteralMatch
+import net.akazakov.unitcast.parser.core.rule.LiteralPart
+import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.PostfixLevel
@@ -28,6 +31,8 @@ import java.math.BigDecimal
  * The word `and`, role `and`, may stand between them. After it a number below one is a part of the unit before it:
  * `5 bloops and a half`.
  *
+ * At the beginning, one of the first unit needs no number before the words: `bloop and 3 blips`.
+ *
  * The word `and-half` after a unit is half of one: `5 bloops and-half`.
  *
  * The rule does not apply to anything else or
@@ -35,6 +40,8 @@ import java.math.BigDecimal
  */
 public object NeighbourRule : ContextRule {
     private val and = WordRole("and")
+    private val andHalf = WordRole("and-half")
+    private val from = WordRole("from")
 
     override val id: String = "neighbour"
 
@@ -43,12 +50,24 @@ public object NeighbourRule : ContextRule {
             InfixPart(Trigger.Adjacent, Level.Neighbour, right = Level.Join) { context, left, right ->
                 joinSmaller(context, left, right) ?: joinNumber(context, left, right)
             },
+            LiteralPart(setOf(and, andHalf), ::readOne),
             joinedByWord(isRate = false),
             joinedByWord(isRate = true),
-            PostfixPart(WordRole("and-half"), PostfixLevel.Neighbour) { context, operand, word ->
+            PostfixPart(andHalf, PostfixLevel.Neighbour) { context, operand, word ->
                 joinPart(context, operand, Operand.number(BigDecimal("0.5"), word))
             },
         )
+
+    /** The first unit of the query, without a number and before one of the words, is one of it. */
+    private fun readOne(scope: LiteralScope): List<LiteralMatch> {
+        val units = if (scope.start == 0) scope.unitsAt(0) else emptyList()
+        // Before a word that also starts a range, the unit is rather the one of the answer.
+        val joined = units.filter { unit -> listOf(and, andHalf).any { scope.roleAt(unit.end, it) != null } }
+        return joined.filter { scope.roleAt(it.end, from) == null }.mapNotNull {
+            val one = Operand.number(BigDecimal.ONE, scope.span(0, 1))
+            it.toLiteral { unit -> scope.context.algebra.quantity(one, unit) }
+        }
+    }
 
     /** A rate after the word rather belongs to another meaning of the word, if it has one. */
     private fun joinedByWord(isRate: Boolean): RulePart =

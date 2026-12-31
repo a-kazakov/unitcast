@@ -19,7 +19,7 @@ off: off sa, bawas sa, diskwento sa, diskuwento sa, discount sa, less sa, tawad 
 percent-off: -
 off-after: na diskwento, diskwento, diskuwento, na diskuwento, discount, na discount, off, na off, na bawas, bawas, less, tawad, na tawad
 off-before: diskwento na, diskwento
-by: x, by
+by: by
 choose: -
 at: sa, alas, alas-, ala, ala-, nang, ng, sa ganap na, sa halagang, sa bilis na, sa takbong, sa presyong, tuwing, at
 at-after: -
@@ -77,9 +77,9 @@ place-ending: -
 place Washington D.C.: Washington
 place Manila: Pilipinas, Maynila, Metro Manila, Kamaynilaan
 place New York: Bagong York
-place Tokyo: Hapon, Hapones
-place Singapore: Singapura, Singapur
-place Riyadh: Saudi
+place Tokyo: Tokyo, Hapon, Hapones
+place Singapore: Singapore, Singapura, Singapur
+place Riyadh: Riyadh, Saudi
 place United States: Amerika, Estados Unidos
 place China: Tsina
 place Mexico City: Mexico

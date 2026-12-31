@@ -1,0 +1,331 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|јота,jota|
+^zetta|зета,zeta|
+^exa|екса,eksa|
+^peta|пета,peta|
+^tera|тера,tera|
+^giga|гига,giga|
+^mega|мега,mega|
+^kilo|кило,kilo|
+^hecto|хекто,hekto|
+^deca|дека,deka|
+^deci|деци,deci|
+^centi|центи,centi|
+^milli|мили,mili|
+^micro|микро,mikro|μ
+^nano|нано,nano|
+^pico|пико,piko|
+^femto|фемто,femto|
+^atto|ато,ato|
+^zepto|зепто,zepto|
+^yocto|јокто,jokto|
+^kibi|киби,kibi|
+^mebi|меби,mebi|
+^gibi|гиби,gibi|
+^tebi|теби,tebi|
+^pebi|пеби,pebi|
+^exbi|ексби,eksbi|
+meter|one=метар;few=метра;alone=метри;метара||+метром,+metar,+metra,+metrom,+metara,+metri
+mile|few=миље;alone=миље;миља||milja,milje
+yard|one=јард;few=јарда;јарди|јрд|јрд,jard,jarda,jardi,jrd
+foot|few=стопе;alone=стопе;стопа||stopa,stope
+inch|one=инч;alone=инчи;инча|one=инч;инча|inč,inča,inči
+furlong|one=фурлонг;alone=фурлонзи;фурлонга|fur|fur,furlong,furlonga,furlonzi
+fathom|one=хват;few=хвата;хвати|fth|fth,хв,hvat,hvata,hvati,hv
+nautical-mile|one=наутичка миља;few=наутичке миље;alone=наутичке миље;наутичких миља||nautička milja,nautičke milje,nautičkih milja
+light-year|one=светлосна година;few=светлосне године;alone=светлосне године;светлосних година|сг|сг,+светлосне год.,+svetlosna godina,+svetlosne godine,+svetlosnih godina,+sg,+svetlosne god.
+astronomical-unit|one=астрономска јединица;few=астрономске јединице;alone=астрономске јединице;астрономских јединица|ај|ај,astronomska jedinica,astronomske jedinice,astronomskih jedinica,aj
+parsec|one=парсек;alone=парсеци;парсека||+parsek,+parseka,+parseci
+gram|one=грам;alone=грами;грама||+грамом,+gram,+grama,+gramom,+grami
+ounce|one=унца;few=унце;alone=унце;унци||unca,unce,unci
+pound|one=фунта;few=фунте;alone=фунте;фунти||funta,funte,funti
+stone|one=америчка тона;few=америчке тоне;alone=америчке тоне;америчких тона|st|st,američka tona,američke tone,američkih tona
+tonne|one=метричка тона;few=метричке тоне;alone=метричке тоне;метричких тона||метричку тону,метричком тоном,metrička tona,metričku tonu,metričke tone,metričkom tonom,metričkih tona
+short-ton|few=тоне;alone=тоне;тона|tn|tn,tona,tone
+troy-ounce|one=фина унца;few=фине унце;alone=фине унце;финих унци|oz t|oz t,fina unca,fine unce,finih unci
+carat|one=карат;alone=карати;карата|CD|каратом,CD,karat,karata,karatom,karati
+grain|one=грејн;alone=грејн;грејна|grain|grain,grejn,grejna
+solar-mass|few=масе сунца;alone=масе сунца;маса сунца||masa sunca,mase sunca
+liter|one=литар;few=литра;alone=литри;литара|l|+литром,l,+litar,+litra,+litrom,+litara,+litri
+cup|few=шоље;alone=шоље;шоља|ш.|ш.,šolja,šolje,š.
+gallon|one=галон;alone=галони;галона||galon,galona,galoni
+imperial-gallon|one=имп. галон;alone=империјални галон;имп. галона|gal Imp.|gal Imp.,Imp. gal,imp. galon,imp. galona,imperijalni galon
+fluid-ounce|one=унца течности;few=унце течности;alone=унце течности;унци течности||unca tečnosti,unce tečnosti,unci tečnosti
+pint|one=пинта;few=пинте;alone=пинте;пинти||pinta,pinte,pinti
+quart|one=кварат;few=кварта;alone=кварти;кварата||kvarat,kvarta,kvarata,kvarti
+tablespoon|few=кашике;alone=кашике;кашика|каш.|каш.,kašika,kašike,kaš.
+teaspoon|few=кашичице;alone=кашичице;кашичица|кашич.|кашич.,kašičica,kašičice,kašič.
+bushel|one=бушел;alone=бушели;бушела||bušel,bušela,bušeli
+oil-barrel|one=барел;alone=барели;барела||barel,barela,bareli
+acre-foot|few=акер стопе;alone=акер стопе;акер стопа|ac ft|ac ft,aker stopa,aker stope
+acre|one=акер;alone=акери;акера|ac|ac,aker,akera,akeri
+hectare|one=хектар;alone=хектари;хектара||хектаром,hektar,hektara,hektarom,hektari
+dunam|one=дунам;alone=дунами;дунама|one=дунам;дунама|dunam,dunama,dunami
+second|one=секунда;few=секунде;alone=секунде;секунди|сек|+секунду,+секундом,сек,+sekunda,+sekundu,+sekunde,+sekundom,+sekundi,+sek
+minute|one=минут;alone=минути;минута|мин|минутом,мин,minut,minuta,minutom,minuti
+hour|one=сат;few=сата;сати|one=сат;few=сата;сати|сатом,sat,sata,satom,sati
+day|one=дан;alone=дани;дана|one=дан;дана|даном,д.,dan,dana,danom,dani,d.
+week|few=недеље;alone=недеље;недеља|нед.|недељу,недељом,нед.,nedelja,nedelju,nedelje,nedeljom,ned.
+month|one=месец;few=месеца;месеци|мес.|месецом,мес.,mesec,meseca,mesecom,meseci,mes.
+year|few=године;alone=године;година|one=год;год.|годину,годином,год,год.,godina,godinu,godine,godinom,god,god.
+decade|few=деценије;alone=деценије;деценија|дец.|деценију,деценијом,дец.,decenija,deceniju,decenije,decenijom,dec.
+century|one=век;few=века;alone=векови;векова|в|+веком,в,+в.,+vek,+veka,+vekom,+vekova,+v,+vekovi,+v.
+celsius|one=степен Целзијуса;few=степена Целзијуса;степени Целзијуса||степеном Целзијуса,stepen Celzijusa,stepena Celzijusa,stepenom Celzijusa,stepeni Celzijusa
+fahrenheit|one=степен Фаренхајта;few=степена Фаренхајта;степени Фаренхајта||stepen Farenhajta,stepena Farenhajta,stepeni Farenhajta
+kelvin|one=келвин;alone=келвин;келвина||+келвином,+kelvin,+kelvina,+kelvinom
+knot|one=чвор;few=чвора;alone=чвор;чворова|kn|kn,čvor,čvora,čvorova
+light-speed|one=светло;few=светла;alone=светло;светала|one=светло;few=светла;светала|светлом,svetlo,svetla,svetlom,svetala
+standard-gravity|ге сила|G|ге силу,ге силе,ге силом,G,ge sila,ge silu,ge sile,ge silom
+newton|one=њутн;alone=њутни;њутна||+њутном,+njutn,+njutna,+njutnom,+njutni
+pound-force|one=фунта силе;few=фунте силе;фунти силе||funta sile,funte sile,funti sile
+kilogram-force|one=килопонд;alone=килопонд;килопонда||kilopond,kiloponda
+newton-meter|one=њутн-метар;few=њутн-метра;alone=њутн-метри;њутн-метара|N⋅m|њутн-метром,N⋅m,njutn-metar,njutn-metra,njutn-metrom,njutn-metara,njutn-metri
+pound-foot|one=фунта силе стопе;few=фунте силе стопе;alone=фунта-стопе;фунти силе стопе|lbf⋅ft|lbf⋅ft,funta sile stope,funte sile stope,funti sile stope,funta-stope
+joule|one=џул;alone=џули;џула||+џулом,+džul,+džula,+džulom,+džuli
+calorie|few=калорије;alone=калорије;калорија||калорију,калоријом,kalorija,kaloriju,kalorije,kalorijom
+kilocalorie|few=килокалорије;alone=килокалорије;килокалорија||килокалорију,килокалоријом,kilokalorija,kilokaloriju,kilokalorije,kilokalorijom
+electronvolt|one=електронволт;few=електронволта;електронволти||+elektronvolt,+elektronvolta,+elektronvolti
+watt|one=ват;few=вата;вати||+ватом,+vat,+vata,+vatom,+vati
+horsepower|one=коњска снага;few=коњске снаге;alone=коњске снаге;коњских снага||konjska snaga,konjske snage,konjskih snaga
+pascal|one=паскал;alone=паскали;паскала||+паскалом,+paskal,+paskala,+paskalom,+paskali
+bar|one=бар;alone=бари;бара||+баром,+bara,+barom,+bari
+atmosphere|few=атмосфере;alone=атмосфере;атмосфера||атмосферу,атмосфером,atmosfera,atmosferu,atmosfere,atmosferom
+millimeter-mercury|one=милиметар живиног стуба;few=милиметра живиног стуба;alone=милиметри живиног стуба;милиметара живиног стуба|mm Hg|милиметром живиног стуба,mm Hg,milimetar živinog stuba,milimetra živinog stuba,milimetrom živinog stuba,milimetara živinog stuba,milimetri živinog stuba
+inch-mercury|one=инч живиног стуба;alone=инчи живиног стуба;инча живиног стуба||inč živinog stuba,inča živinog stuba,inči živinog stuba
+byte|one=бајт;few=бајта;alone=бајтови;бајтова||бајтом,bajt,bajta,bajtom,bajtova,bajtovi
+bit|one=бит;few=бита;alone=битови;битова|b|битом,b,bita,bitom,bitova,bitovi
+hertz|one=херц;alone=херци;херца||+херцом,+herc,+herca,+hercom,+herci
+revolution|one=обртај;alone=обртај;обртаја||обртајем,obrtaj,obrtaja,obrtajem
+radian|one=радијан;alone=радијани;радијана||+радијаном,+radijan,+radijana,+radijanom,+radijani
+degree|one=степен;few=степена;степени||степеном,stepen,stepena,stepenom,stepeni
+arcminute|one=лучни минут;few=лучна минута;alone=лучни минути;лучних минута|′|лучног минута,лучним минутом,′,лучни мин,lučni minut,lučnog minuta,lučnim minutom,lučna minuta,lučnih minuta,lučni minuti,lučni min
+arcsecond|one=лучна секунда;few=лучне секунде;alone=лучне секунде;лучних секунди|″|+лучну секунду,+лучном секундом,″,+лучне сек,+lučna sekunda,+lučnu sekundu,+lučne sekunde,+lučnom sekundom,+lučnih sekundi,+lučne sek
+ampere|one=ампер;alone=ампери;ампера||+ампером,+amper,+ampera,+amperom,+amperi
+volt|one=волт;few=волта;волти||+волтом,+volt,+volta,+voltom,+volti
+ohm|one=ом;alone=оми;ома||+омом,+om,+oma,+omom,+omi
+farad|one=фарад;alone=фаради;фарада||+farad,+farada,+faradi
+coulomb|one=кулон;alone=кулони;кулона||+kulon,+kulona,+kuloni
+sievert|one=сиверт;alone=сиверти;сиверта||+sivert,+siverta,+siverti
+gray|one=греј;few=греја;alone=греји;грејева||+grej,+greja,+grejeva,+greji
+becquerel|one=бекерел;alone=бекерели;бекерела||+bekerel,+bekerela,+bekereli
+lumen|one=лумен;alone=лумен;лумена||+луменом,+lumen,+lumena,+lumenom
+candela|few=канделе;кандела||+канделу,+канделом,+kandela,+kandelu,+kandele,+kandelom
+lux|one=лукс;alone=лукс;лукса||+луксом,+luks,+luksa,+luksom
+liter-per-100-km|one=литар на 100 километара;few=литра на 100 километара;alone=литри на 100 километара;литара на 100 километара||литром на 100 километара,litar na 100 kilometara,litra na 100 kilometara,litrom na 100 kilometara,litara na 100 kilometara,litri na 100 kilometara
+kilowatt-hour-per-100-km|one=киловат-сат на 100 километара;few=киловат-сата на 100 километара;киловат-сати на 100 километара|kWh/100km|киловат-сатом на 100 километара,kWh/100km,kilovat-sat na 100 kilometara,kilovat-sata na 100 kilometara,kilovat-satom na 100 kilometara,kilovat-sati na 100 kilometara
+item|one=ставка;few=ставке;alone=ставке;ставки|one=ставка;few=ставке;ставки|ставку,ставком,stavka,stavku,stavke,stavkom,stavki
+kilobyte|one=килобајт;few=килобајта;alone=килобајти;килобајтова|kB|килобајтом,kB,kilobajt,kilobajta,kilobajtom,kilobajtova,kilobajti
+megabyte|one=мегабајт;few=мегабајта;alone=мегабајти;мегабајтова|MB|мегабајтом,MB,megabajt,megabajta,megabajtom,megabajtova,megabajti
+gigabyte|one=гигабајт;few=гигабајта;alone=гигабајти;гигабајтова|GB|гигабајтом,GB,gigabajt,gigabajta,gigabajtom,gigabajtova,gigabajti
+terabyte|one=терабајт;alone=терабајти;терабајта|TB|терабајтом,терабајтова,TB,terabajt,terabajta,terabajtom,terabajtova,terabajti
+petabyte|one=петабајт;few=петабајта;alone=петабајти;петабајтова|PB|петабајтом,PB,petabajt,petabajta,petabajtom,petabajtova,petabajti
+kilowatt-hour|one=киловат-сат;few=киловат-сата;киловат-сати|kWh|киловат-сатом,kWh,kilovat-sat,kilovat-sata,kilovat-satom,kilovat-sati
+>kilometer^2|квадратни километар,квадратна километра,квадратних километара,квадратни километри,квадратним километром,km²,kvadratni kilometar,kvadratna kilometra,kvadratnim kilometrom,kvadratnih kilometara,kvadratni kilometri
+>meter^2|квадратни метар,квадратна метра,квадратних метара,квадратни метри,квадратним метром,m²,kvadratni metar,kvadratna metra,kvadratnim metrom,kvadratnih metara,kvadratni metri
+>centimeter^2|квадратни центиметар,квадратна центиметра,квадратних центиметара,квадратни центиметри,квадратног центиметра,квадратним центиметром,cm²,kvadratni centimetar,kvadratnog centimetra,kvadratnim centimetrom,kvadratna centimetra,kvadratnih centimetara,kvadratni centimetri
+>mile^2|квадратна миља,квадратне миље,квадратних миља,mi²,kvadratna milja,kvadratne milje,kvadratnih milja
+>yard^2|квадратни јард,квадратна јарда,квадратних јарди,квадратни јарди,yd²,kvadratni jard,kvadratna jarda,kvadratnih jardi,kvadratni jardi
+>foot^2|квадратна стопа,квадратне стопе,квадратних стопа,ft²,kvadratna stopa,kvadratne stope,kvadratnih stopa
+>inch^2|квадратни инч,квадратна инча,квадратних инча,квадратни инчи,in²,kvadratni inč,kvadratna inča,kvadratnih inča,kvadratni inči
+>kilometer^3|кубни километар,кубна километра,кубних километара,кубни километри,кубног километра,кубним километром,km³,kubni kilometar,kubnog kilometra,kubnim kilometrom,kubna kilometra,kubnih kilometara,kubni kilometri
+>meter^3|кубни метар,кубна метра,кубних метара,кубни метри,кубног метра,кубним метром,m³,kubni metar,kubnog metra,kubnim metrom,kubna metra,kubnih metara,kubni metri
+>centimeter^3|кубни центиметар,кубна центиметра,кубних центиметара,кубни центиметри,кубног центиметра,кубним центиметром,cm³,kubni centimetar,kubnog centimetra,kubnim centimetrom,kubna centimetra,kubnih centimetara,kubni centimetri
+>mile^3|кубна миља,кубне миље,кубних миља,mi³,kubna milja,kubne milje,kubnih milja
+>yard^3|кубни јард,кубна јарда,кубних јарди,кубни јарди,yd³,kubni jard,kubna jarda,kubnih jardi,kubni jardi
+>foot^3|кубна стопа,кубне стопе,кубних стопа,ft³,kubna stopa,kubne stope,kubnih stopa
+>inch^3|кубни инч,кубна инча,кубних инча,кубни инчи,in³,kubni inč,kubna inča,kubnih inča,kubni inči
+>kilometer/hour|километар на сат,километра на сат,километара на сат,километри на сат,километром на сат,=km/h,kilometar na sat,kilometra na sat,kilometrom na sat,kilometara na sat,kilometri na sat
+>meter/second|метар у секунди,метра у секунди,метара у секунди,метри у секунди,метром у секунди,=m/s,metar u sekundi,metra u sekundi,metrom u sekundi,metara u sekundi,metri u sekundi
+>mile/hour|миља на сат,миље на сат,=mi/h,milja na sat,milje na sat
+>meter/second^2|метар у секунди на квадрат,метра у секунди на квадрат,метара у секунди на квадрат,метри у секунди на квадрат,метром у секунди на квадрат,=m/s²,metar u sekundi na kvadrat,metra u sekundi na kvadrat,metrom u sekundi na kvadrat,metara u sekundi na kvadrat,metri u sekundi na kvadrat
+>mile/gallon|миља по галону,миље по галону,=mpg,milja po galonu,milje po galonu
+>mile/imperial-gallon|миља по империјалном галону,миље по империјалном галону,=mpg Imp.,milja po imperijalnom galonu,milje po imperijalnom galonu
+>liter/kilometer|литар по километру,литра по километру,литара по километру,литри по километру,литром по километру,=L/km,litar po kilometru,litra po kilometru,litrom po kilometru,litara po kilometru,litri po kilometru
+>pound-force/inch^2|фунта по квадратном инчу,фунте по квадратном инчу,фунти по квадратном инчу,=psi,funta po kvadratnom inču,funte po kvadratnom inču,funti po kvadratnom inču
+=USD||амерички долар,америчка долара,америчких долара,američki dolar,američka dolara,američkih dolara,долар,долара,dolar,dolara
+=EUR||евро,евра,evro,evra
+=JPY||јапански јен,јапанска јена,јапанских јена,japanski jen,japanska jena,japanskih jena,јен,јена,jen,jena
+=GBP||британска фунта,британске фунте,британских фунти,britanska funta,britanske funte,britanskih funti,фунта,фунте,фунти,funta,funte,funti
+=CNY||кинески јуан,кинеска јуана,кинеских јуана,kineski juan,kineska juana,kineskih juana,јуан,јуана,juan,juana
+=CHF||швајцарски франак,швајцарска франка,швајцарских франака,švajcarski franak,švajcarska franka,švajcarskih franaka,франак,франка,франака,franak,franka,franaka
+=AUD||аустралијски долар,аустралијска долара,аустралијских долара,australijski dolar,australijska dolara,australijskih dolara,долар,долара,dolar,dolara
+=CAD||канадски долар,канадска долара,канадских долара,kanadski dolar,kanadska dolara,kanadskih dolara,долар,долара,dolar,dolara
+=HKD||хонгконшки долар,хонгконшка долара,хонгконшких долара,hongkonški dolar,hongkonška dolara,hongkonških dolara,долар,долара,dolar,dolara
+=SGD||сингапурски долар,сингапурска долара,сингапурских долара,singapurski dolar,singapurska dolara,singapurskih dolara,долар,долара,dolar,dolara
+=INR||индијска рупија,индијске рупије,индијских рупија,indijska rupija,indijske rupije,indijskih rupija,рупија,рупије,rupija,rupije
+=KRW||јужнокорејски вон,јужнокорејска вона,јужнокорејских вона,južnokorejski von,južnokorejska vona,južnokorejskih vona,вон,вона,von,vona
+=SEK||шведска круна,шведске круне,шведских круна,švedska kruna,švedske krune,švedskih kruna,круна,круне,kruna,krune
+=NZD||новозеландски долар,новозеландска долара,новозеландских долара,novozelandski dolar,novozelandska dolara,novozelandskih dolara,долар,долара,dolar,dolara
+=MXN||мексички пезос,мексичка пезоса,мексичких пезоса,meksički pezos,meksička pezosa,meksičkih pezosa,пезос,пезоса,pezos,pezosa
+=NOK||норвешка круна,норвешке круне,норвешких круна,norveška kruna,norveške krune,norveških kruna,круна,круне,kruna,krune
+=TWD||нови тајвански долар,нова тајванска долара,нових тајванских долара,novi tajvanski dolar,nova tajvanska dolara,novih tajvanskih dolara,долар,долара,dolar,dolara
+=BRL||бразилски реал,бразилска реала,бразилских реала,brazilski real,brazilska reala,brazilskih reala,реал,реала,real,reala
+=ZAR||јужноафрички ранд,јужноафричка ранда,јужноафричких ранда,južnoafrički rand,južnoafrička randa,južnoafričkih randa,ранд,ранда,rand,randa
+=PLN||пољски злот,пољска злота,пољских злота,poljski zlot,poljska zlota,poljskih zlota,злот,злота,zlot,zlota
+=DKK||данска круна,данске круне,данских круна,danska kruna,danske krune,danskih kruna,круна,круне,kruna,krune
+=IDR||индонежанска рупија,индонежанске рупије,индонежанских рупија,indonežanska rupija,indonežanske rupije,indonežanskih rupija,рупија,рупије,rupija,rupije
+=TRY||турска лира,турске лире,турских лира,turska lira,turske lire,turskih lira,лира,лире,lira,lire
+=THB||тајландски бат,тајландска бата,тајландских бата,tajlandski bat,tajlandska bata,tajlandskih bata,бат,бата,bat,bata
+=ILS||израелски нови шекел,израелска нова шекела,израелских нових шекела,izraelski novi šekel,izraelska nova šekela,izraelskih novih šekela,шекел,шекела,šekel,šekela
+=HUF||мађарска форинта,мађарске форинте,мађарских форинти,mađarska forinta,mađarske forinte,mađarskih forinti,форинта,форинте,форинти,forinta,forinte,forinti
+=CZK||чешка круна,чешке круне,чешких круна,češka kruna,češke krune,čeških kruna,круна,круне,kruna,krune
+=CLP||чилеански пезос,чилеанска пезоса,чилеанских пезоса,čileanski pezos,čileanska pezosa,čileanskih pezosa,пезос,пезоса,pezos,pezosa
+=PHP||филипински пезос,филипинска пезоса,филипинских пезоса,filipinski pezos,filipinska pezosa,filipinskih pezosa,пезос,пезоса,pezos,pezosa
+=COP||колумбијски пезос,колумбијска пезоса,колумбијских пезоса,kolumbijski pezos,kolumbijska pezosa,kolumbijskih pezosa,пезос,пезоса,pezos,pezosa
+=MYR||малезијски рингит,малезијска рингита,малезијских рингита,malezijski ringit,malezijska ringita,malezijskih ringita,рингит,рингита,ringit,ringita
+=AED||дирхам УАЕ,дирхама УАЕ,dirham UAE,dirhama UAE,УАЕ,UAE
+=SAR||саудијски ријал,саудијска ријала,саудијских ријала,saudijski rijal,saudijska rijala,saudijskih rijala,ријал,ријала,rijal,rijala
+=RON||румунски леј,румунска леја,румунских леја,rumunski lej,rumunska leja,rumunskih leja,леј,леја,lej,leja
+=PEN||перуански сол,перуанска сола,перуанских сола,peruanski sol,peruanska sola,peruanskih sola,сол,сола,sol,sola
+=BGN||бугарски лев,бугарска лева,бугарских лева,bugarski lev,bugarska leva,bugarskih leva,лев,лева,lev,leva
+=RUB||руска рубља,руске рубље,руских рубљи,ruska rublja,ruske rublje,ruskih rublji,рубља,рубље,рубљи,rublja,rublje,rublji
+=ARS||аргентински пезос,аргентинска пезоса,аргентинских пезоса,argentinski pezos,argentinska pezosa,argentinskih pezosa,пезос,пезоса,pezos,pezosa
+=BHD||бахреински динар,бахреинска динара,бахреинских динара,bahreinski dinar,bahreinska dinara,bahreinskih dinara,динар,динара,dinar,dinara
+=PKR||пакистанска рупија,пакистанске рупије,пакистанских рупија,pakistanska rupija,pakistanske rupije,pakistanskih rupija,рупија,рупије,rupija,rupije
+=NGN||нигеријска наира,нигеријске наире,нигеријских наира,nigerijska naira,nigerijske naire,nigerijskih naira,наира,наире,naira,naire
+=BDT||бангладешка така,бангладешке таке,бангладешких така,bangladeška taka,bangladeške take,bangladeških taka,така,таке,taka,take
+=XOF||западноафрички франак,западноафричка франка,западноафричких франака,zapadnoafrički franak,zapadnoafrička franka,zapadnoafričkih franaka,франак,франка,франака,franak,franka,franaka
+=ETB||етиопијски бир,етиопски бир,етиопска бира,етиопских бира,etiopijski bir,etiopski bir,etiopska bira,etiopskih bira,бир,бира,bir,bira
+=CDF||конгоански франак,конгоанска франка,конгоанских франака,kongoanski franak,kongoanska franka,kongoanskih franaka,франак,франка,франака,franak,franka,franaka
+=EGP||египатска фунта,египатске фунте,египатских фунти,egipatska funta,egipatske funte,egipatskih funti,фунта,фунте,фунти,funta,funte,funti
+=VND||вијетнамски донг,вијетнамска донга,вијетнамских донга,vijetnamski dong,vijetnamska donga,vijetnamskih donga,донг,донга,dong,donga
+=IRR||ирански ријал,иранска ријала,иранских ријала,iranski rijal,iranska rijala,iranskih rijala,ријал,ријала,rijal,rijala
+=TZS||танзанијски шилинг,танзанијска шилинга,танзанијских шилинга,tanzanijski šiling,tanzanijska šilinga,tanzanijskih šilinga,шилинг,шилинга,šiling,šilinga
+=XAF||централноафрички франак,централноафричка франка,централноафричких франака,centralnoafrički franak,centralnoafrička franka,centralnoafričkih franaka,франак,франка,франака,franak,franka,franaka
+=KES||кенијски шилинг,кенијска шилинга,кенијских шилинга,kenijski šiling,kenijska šilinga,kenijskih šilinga,шилинг,шилинга,šiling,šilinga
+=MMK||мјанмарски кјат,мјанмарска кјата,мјанмарских кјата,mjanmarski kjat,mjanmarska kjata,mjanmarskih kjata,кјат,кјата,kjat,kjata
+=SDG||суданска фунта,суданске фунте,суданских фунти,sudanska funta,sudanske funte,sudanskih funti,фунта,фунте,фунти,funta,funte,funti
+=UGX||угандски шилинг,угандска шилинга,угандских шилинга,ugandski šiling,ugandska šilinga,ugandskih šilinga,шилинг,шилинга,šiling,šilinga
+=DZD||алжирски динар,алжирска динара,алжирских динара,alžirski dinar,alžirska dinara,alžirskih dinara,динар,динара,dinar,dinara
+=IQD||ирачки динар,ирачка динара,ирачких динара,irački dinar,iračka dinara,iračkih dinara,динар,динара,dinar,dinara
+=AFN||авганистански авгани,авганистанска авгана,авганистанских авгана,avganistanski avgani,avganistanska avgana,avganistanskih avgana,авгани,авгана,avgani,avgana
+=MAD||марокански дирхам,мароканска дирхама,мароканских дирхама,marokanski dirham,marokanska dirhama,marokanskih dirhama,дирхам,дирхама,dirham,dirhama
+=AOA||анголска кванза,анголске кванзе,анголских кванзи,angolska kvanza,angolske kvanze,angolskih kvanzi,кванза,кванзе,кванзи,kvanza,kvanze,kvanzi
+=UZS||узбекистански сом,узбекистанска сома,узбекистанских сома,uzbekistanski som,uzbekistanska soma,uzbekistanskih soma,сом,сома,som,soma
+=UAH||украјинска гривна,украјинске гривне,украјинских хривњи,ukrajinska grivna,ukrajinske grivne,ukrajinskih hrivnji,гривна,гривне,хривњи,grivna,grivne,hrivnji
+=GHS||гански седи,ганска седија,ганских седија,ganski sedi,ganska sedija,ganskih sedija,седи,седија,sedi,sedija
+=MZN||мозамбички метикал,мозамбичка метикала,мозамбичких метикала,mozambički metikal,mozambička metikala,mozambičkih metikala,метикал,метикала,metikal,metikala
+=YER||јеменски ријал,јеменска ријала,јеменских ријала,jemenski rijal,jemenska rijala,jemenskih rijala,ријал,ријала,rijal,rijala
+=VES||венецуелански боливар,венецуеланска боливара,венецуеланских боливара,venecuelanski bolivar,venecuelanska bolivara,venecuelanskih bolivara,боливар,боливара,bolivar,bolivara
+=NPR||непалска рупија,непалске рупије,непалских рупија,nepalska rupija,nepalske rupije,nepalskih rupija,рупија,рупије,rupija,rupije
+=MGA||малгашки аријари,малгашка аријарија,малгашких аријарија,malgaški arijari,malgaška arijarija,malgaških arijarija,аријари,аријарија,arijari,arijarija
+=KPW||севернокорејски вон,севернокорејска вона,севернокорејских вона,severnokorejski von,severnokorejska vona,severnokorejskih vona,вон,вона,von,vona
+=SYP||сиријска фунта,сиријске фунте,сиријских фунти,sirijska funta,sirijske funte,sirijskih funti,фунта,фунте,фунти,funta,funte,funti
+=LKR||шриланчанска рупија,шриланчанске рупије,шриланчанских рупија,šrilančanska rupija,šrilančanske rupije,šrilančanskih rupija,рупија,рупије,rupija,rupije
+=MWK||малавијска квача,малавијске кваче,малавијских квача,malavijska kvača,malavijske kvače,malavijskih kvača,квача,кваче,kvača,kvače
+=ZMW||замбијска квача,замбијске кваче,замбијских квача,zambijska kvača,zambijske kvače,zambijskih kvača,квача,кваче,kvača,kvače
+=KZT||казахстански тенге,казахстанска тенгеа,казахстанских тенгеа,kazahstanski tenge,kazahstanska tengea,kazahstanskih tengea,тенге,тенгеа,tenge,tengea
+=GTQ||гватемалски кецал,гватемалска кецала,гватемалских кецала,gvatemalski kecal,gvatemalska kecala,gvatemalskih kecala,кецал,кецала,kecal,kecala
+=ZWG||зимбабвеанско злато,zimbabveansko zlato
+=KHR||камбоџански ријел,камбоџанска ријела,камбоџанских ријела,kambodžanski rijel,kambodžanska rijela,kambodžanskih rijela,ријел,ријела,rijel,rijela
+=JOD||јордански динар,јорданска динара,јорданских динара,jordanski dinar,jordanska dinara,jordanskih dinara,динар,динара,dinar,dinara
+=GNF||гвинејски франак,гвинејска франка,гвинејских франака,gvinejski franak,gvinejska franka,gvinejskih franaka,франак,франка,франака,franak,franka,franaka
+=RWF||руандски франак,руандска франка,руандских франака,ruandski franak,ruandska franka,ruandskih franaka,франак,франка,франака,franak,franka,franaka
+=BIF||бурундски франак,бурундска франка,бурундских франака,burundski franak,burundska franka,burundskih franaka,франак,франка,франака,franak,franka,franaka
+=SOS||сомалијски шилинг,сомалијска шилинга,сомалијских шилинга,somalijski šiling,somalijska šilinga,somalijskih šilinga,шилинг,шилинга,šiling,šilinga
+=SSP||јужносуданска фунта,јужносуданске фунте,јужносуданских фунти,južnosudanska funta,južnosudanske funte,južnosudanskih funti,фунта,фунте,фунти,funta,funte,funti
+=BOB||боливијски боливијано,боливијска боливијана,боливијских боливијана,bolivijski bolivijano,bolivijska bolivijana,bolivijskih bolivijana,боливијано,боливијана,bolivijano,bolivijana
+=TND||туниски динар,туниска динара,туниских динара,tuniski dinar,tuniska dinara,tuniskih dinara,динар,динара,dinar,dinara
+=HTG||хаићански гурд,хаићанска гурда,хаићанских гурда,haićanski gurd,haićanska gurda,haićanskih gurda,гурд,гурда,gurd,gurda
+=CUP||кубански пезос,кубанска пезоса,кубанских пезоса,kubanski pezos,kubanska pezosa,kubanskih pezosa,пезос,пезоса,pezos,pezosa
+=DOP||доминикански пезос,доминиканска пезоса,доминиканских пезоса,dominikanski pezos,dominikanska pezosa,dominikanskih pezosa,пезос,пезоса,pezos,pezosa
+=AZN||азербејџански манат,азербејџанска маната,азербејџанских маната,azerbejdžanski manat,azerbejdžanska manata,azerbejdžanskih manata,манат,маната,manat,manata
+=TJS||таџикистански сомон,таџикистанска сомона,таџикистанских сомона,tadžikistanski somon,tadžikistanska somona,tadžikistanskih somona,сомон,сомона,somon,somona
+=PGK||папуанска кина,папуанске кине,папуанских кина,papuanska kina,papuanske kine,papuanskih kina,кина,кине,kina,kine
+=HNL||хондурашка лемпира,хондурашке лемпире,хондурашких лемпира,honduraška lempira,honduraške lempire,honduraških lempira,лемпира,лемпире,lempira,lempire
+=BYN||белоруска рубља,белоруске рубље,белоруских рубљи,beloruska rublja,beloruske rublje,beloruskih rublji,рубља,рубље,рубљи,rublja,rublje,rublji
+=SLE||сијералеонски леоне,сијералеонска леона,сијералеонских леона,sijeraleonski leone,sijeraleonska leona,sijeraleonskih leona,леоне,леона,leone,leona
+=LAK||лаоски кип,лаоска кипа,лаоских кипа,laoski kip,laoska kipa,laoskih kipa,кип,кипа,kip,kipa
+=PYG||парагвајски гварани,парагвајска гваранија,парагвајских гваранија,paragvajski gvarani,paragvajska gvaranija,paragvajskih gvaranija,гварани,гваранија,gvarani,gvaranija
+=LYD||либијски динар,либијска динара,либијских динара,libijski dinar,libijska dinara,libijskih dinara,динар,динара,dinar,dinara
+=NIO||никарагванска кордоба,никарагванске кордобе,никарагванских кордоба,nikaragvanska kordoba,nikaragvanske kordobe,nikaragvanskih kordoba,кордоба,кордобе,kordoba,kordobe
+=RSD||српски динар,српска динара,српских динара,srpski dinar,srpska dinara,srpskih dinara,динар,динара,dinar,dinara
+=ERN||еритрејска накфа,еритрејске накфе,еритрејских накфи,eritrejska nakfa,eritrejske nakfe,eritrejskih nakfi,накфа,накфе,накфи,nakfa,nakfe,nakfi
+=KGS||киргистански сом,киргистанска сома,киргистанских сома,kirgistanski som,kirgistanska soma,kirgistanskih soma,сом,сома,som,soma
+=TMT||туркменистански манат,туркменистанска маната,туркменистанских маната,turkmenistanski manat,turkmenistanska manata,turkmenistanskih manata,манат,маната,manat,manata
+=LRD||либеријски долар,либеријска долара,либеријских долара,liberijski dolar,liberijska dolara,liberijskih dolara,долар,долара,dolar,dolara
+=LBP||либанска фунта,либанске фунте,либанских фунти,libanska funta,libanske funte,libanskih funti,фунта,фунте,фунти,funta,funte,funti
+=CRC||костарикански колон,костариканска колона,костариканских колона,kostarikanski kolon,kostarikanska kolona,kostarikanskih kolona,колон,колона,kolon,kolona
+=GEL|ლ|грузијски лари,грузијска ларија,грузијских ларија,gruzijski lari,gruzijska larija,gruzijskih larija,лари,ларија,lari,larija
+=PAB||панамска балбоа,панамске балбое,панамских балбоа,panamska balboa,panamske balboe,panamskih balboa,балбоа,балбое,balboa,balboe
+=MRU||мауританска огија,мауританске огије,мауританских огија,mauritanska ogija,mauritanske ogije,mauritanskih ogija,огија,огије,ogija,ogije
+=OMR||омански ријал,оманска ријала,оманских ријала,omanski rijal,omanska rijala,omanskih rijala,ријал,ријала,rijal,rijala
+=BAM|КМ|босанскохерцеговачка конвертибилна марка,босанскохерцеговачке конвертибилне марке,босанскохерцеговачких конвертибилних марака,bosanskohercegovačka konvertibilna marka,bosanskohercegovačke konvertibilne marke,bosanskohercegovačkih konvertibilnih maraka,марка,марке,марака,marka,marke,maraka
+=MDL||молдавски леј,молдавска леја,молдавских леја,moldavski lej,moldavska leja,moldavskih leja,леј,леја,lej,leja
+=UYU||уругвајски пезос,уругвајска пезоса,уругвајских пезоса,urugvajski pezos,urugvajska pezosa,urugvajskih pezosa,пезос,пезоса,pezos,pezosa
+=MNT||монголски тугрик,монголска тугрика,монголских тугрика,mongolski tugrik,mongolska tugrika,mongolskih tugrika,тугрик,тугрика,tugrik,tugrika
+=KWD||кувајтски динар,кувајтска динара,кувајтских динара,kuvajtski dinar,kuvajtska dinara,kuvajtskih dinara,динар,динара,dinar,dinara
+=ALL||албански лек,албанска лека,албанских лека,albanski lek,albanska leka,albanskih leka,лек,лека,lek,leka
+=AMD||јерменски драм,јерменска драма,jermenski dram,jermenska drama,драм,драма,dram,drama
+=JMD||јамајчански долар,јамајчанска долара,јамајчанских долара,jamajčanski dolar,jamajčanska dolara,jamajčanskix dolara,долар,долара,dolar,dolara
+=NAD||намибијски долар,намибијска долара,намибијских долара,namibijski dolar,namibijska dolara,namibijskih dolara,долар,долара,dolar,dolara
+=QAR||катарски ријал,катарска ријала,катарских ријала,katarski rijal,katarska rijala,katarskih rijala,ријал,ријала,rijal,rijala
+=GMD||гамбијски даласи,гамбијских даласија,gambijski dalasi,gambijskih dalasija,даласи,даласија,dalasi,dalasija
+=BWP||боцванска пула,боцванске пуле,боцванских пула,bocvanska pula,bocvanske pule,bocvanskih pula,пула,пуле,pula,pule
+=LSL||лесотски лоти,лесотска лотија,лесотских лотија,lesotski loti,lesotska lotija,lesotskih lotija,лоти,лотија,loti,lotija
+=MKD||македонски денар,македонска денара,македонских денара,makedonski denar,makedonska denara,makedonskih denara,денар,денара,denar,denara
+=TTD||тринидадскотобашки долар,тринидадскотобашка долара,тринидадскотобашких долара,trinidadskotobaški dolar,trinidadskotobaška dolara,trinidadskotobaških dolara,долар,долара,dolar,dolara
+=MUR||маурицијска рупија,маурицијске рупије,маурицијских рупија,mauricijska rupija,mauricijske rupije,mauricijskih rupija,рупија,рупије,rupija,rupije
+=SZL||свазилендски лилангени,свазилендска лилангенија,свазилендских лилангенија,svazilendski lilangeni,svazilendska lilangenija,svazilendskih lilangenija,лилангени,лилангенија,lilangeni,lilangenija
+=DJF||џибутски франак,џибутска франка,џибутских франака,džibutski franak,džibutska franka,džibutskih franaka,франак,франка,франака,franak,franka,franaka
+=FJD||фиџијски долар,фиџијска долара,фиџијских долара,fidžijski dolar,fidžijska dolara,fidžijskih dolara,долар,долара,dolar,dolara
+=KMF||коморски франак,коморска франка,коморских франака,komorski franak,komorska franka,komorskih franaka,франак,франка,франака,franak,franka,franaka
+=BTN||бутански нгултрум,бутанска нгултрума,бутанских нгултрума,butanski ngultrum,butanska ngultruma,butanskih ngultruma,нгултрум,нгултрума,ngultrum,ngultruma
+=GYD||гвајански долар,гвајанска долара,гвајанских долара,gvajanski dolar,gvajanska dolara,gvajanskih dolara,долар,долара,dolar,dolara
+=SBD||соломонски долар,соломонска долара,соломонских долара,solomonski dolar,solomonska dolara,solomonskih dolara,долар,долара,dolar,dolara
+=SRD||суринамски долар,суринамска долара,суринамских долара,surinamski dolar,surinamska dolara,surinamskih dolara,долар,долара,dolar,dolara
+=MOP||макаоска патака,макаоске патаке,макаоских патака,makaoska pataka,makaoske patake,makaoskih pataka,патака,патаке,pataka,patake
+=XCD||источнокарипски долар,источнокарипска долара,источнокарипских долара,istočnokaripski dolar,istočnokaripska dolara,istočnokaripskix dolara,долар,долара,dolar,dolara
+=XPF||CFP франак,CFP франка,CFP франака,CFP franak,CFP franka,CFP franaka,франак,франка,франака,franak,franka,franaka
+=CVE||зеленортски ескудо,зеленортска ескуда,зеленортских ескуда,zelenortski eskudo,zelenortska eskuda,zelenortskih eskuda,ескудо,ескуда,eskudo,eskuda
+=BND||брунејски долар,брунејска долара,брунејских долара,brunejski dolar,brunejska dolara,brunejskih dolara,долар,долара,dolar,dolara
+=BZD||белиски долар,белиска долара,белиских долара,beliski dolar,beliska dolara,beliskih dolara,долар,долара,dolar,dolara
+=BSD||бахамски долар,бахамска долара,бахамских долара,bahamski dolar,bahamska dolara,bahamskih dolara,долар,долара,dolar,dolara
+=MVR||малдивска руфија,малдивске руфије,малдивских руфија,maldivska rufija,maldivske rufije,maldivskih rufija,руфија,руфије,rufija,rufije
+=ISK||исландска круна,исландске круне,исландских круна,islandska kruna,islandske krune,islandskih kruna,круна,круне,kruna,krune
+=VUV||вануатски вату,вануатска ватуа,вануатских ватуа,vanuatski vatu,vanuatska vatua,vanuatskih vatua,вату,ватуа,vatu,vatua
+=BBD||барбадошки долар,барбадошка долара,барбадошких долара,barbadoški dolar,barbadoška dolara,barbadoških dolara,долар,долара,dolar,dolara
+=STN||саотомска добра,саотомске добре,саотомских добри,saotomska dobra,saotomske dobre,saotomskih dobri,добра,добре,добри,dobra,dobre,dobri
+=WST||самоанска тала,самоанске тале,самоанских тала,samoanska tala,samoanske tale,samoanskih tala,тала,тале,tala,tale
+=XCG||карипски гулден,karipski gulden,гулден,gulden
+=AWG||арубански флорин,арубанска флорина,арубанских флорина,arubanski florin,arubanska florina,arubanskih florina,флорин,флорина,florin,florina
+=TOP||тонганска панга,тонганске панге,тонганских панги,tonganska panga,tonganske pange,tonganskih pangi,панга,панге,панги,panga,pange,pangi
+=SCR||сејшелска рупија,сејшелске рупије,сејшелских рупија,sejšelska rupija,sejšelske rupije,sejšelskih rupija,рупија,рупије,rupija,rupije
+=BMD||бермудски долар,бермудска долара,бермудских долара,bermudski dolar,bermudska dolara,bermudskih dolara,долар,долара,dolar,dolara
+=KYD||кајмански долар,кајманска долара,кајманских долара,kajmanski dolar,kajmanska dolara,kajmanskih dolara,долар,долара,dolar,dolara
+=GIP||гибралтарска фунта,гибралтарске фунте,гибралтарских фунти,gibraltarska funta,gibraltarske funte,gibraltarskih funti,фунта,фунте,фунти,funta,funte,funti
+=SHP||фунта Свете Јелене,фунте Свете Јелене,фунти Свете Јелене,funta Svete Jelene,funte Svete Jelene,funti Svete Jelene,Јелене,Jelene
+=FKP||фолкландска фунта,фокландска фунта,фокландске фунте,фокландских фунти,folklandska funta,foklandska funta,foklandske funte,foklandskih funti,фунта,фунте,фунти,funta,funte,funti
+=ANG||холандскоантилски гулден,холандскоантилска гулдена,холандскоантилских гулдена,holandskoantilski gulden,holandskoantilska guldena,holandskoantilskih guldena,гулден,гулдена,gulden,guldena
+=ATS||Аустријски шилинг,аустријски шилинг,аустријска шилинга,аустријских шилинга,Austrijski šiling,austrijski šiling,austrijska šilinga,austrijskih šilinga,шилинг,шилинга,šiling,šilinga
+=BEF||Белгијски франак,белгијски франак,белгијска франка,белгијских франака,Belgijski franak,belgijski franak,belgijska franka,belgijskih franaka,франак,франка,франака,franak,franka,franaka
+=CUC||кубански конвертибилни пезос,кубанска конвертибилна пезоса,кубанских конвертибилних пезоса,kubanski konvertibilni pezos,kubanska konvertibilna pezosa,kubanskih konvertibilnih pezosa,пезос,пезоса,pezos,pezosa
+=CYP||Кипарска фунта,кипарска фунта,кипарске фунте,кипарских фунти,Kiparska funta,kiparska funta,kiparske funte,kiparskih funti,фунта,фунте,фунти,funta,funte,funti
+=DEM||Немачка марка,немачка марка,немачке марке,немачких марака,Nemačka marka,nemačka marka,nemačke marke,nemačkih maraka,марка,марке,марака,marka,marke,maraka
+=EEK||Естонска кроон,естонска круна,естонске круне,естонских круна,Estonska kroon,estonska kruna,estonske krune,estonskih kruna,кроон,круна,круне,kroon,kruna,krune
+=ESP||Шпанска пезета,шпанска пезета,шпанске пезете,Španska pezeta,španska pezeta,španske pezete,пезета,пезете,pezeta,pezete
+=FIM||Финска марка,финска марка,финске марке,финских марака,Finska marka,finska marka,finske marke,finskih maraka,марка,марке,марака,marka,marke,maraka
+=FRF||Француски франак,француски франак,француска франка,француских франака,Francuski franak,francuski franak,francuska franka,francuskih franaka,франак,франка,франака,franak,franka,franaka
+=GRD||Грчка драхма,грчка драхма,грчке драхме,грчких драхми,Grčka drahma,grčka drahma,grčke drahme,grčkih drahmi,драхма,драхме,драхми,drahma,drahme,drahmi
+=HRK||хрватска куна,хрватске куне,хрватских куна,hrvatska kuna,hrvatske kune,hrvatskih kuna,куна,куне,kuna,kune
+=IEP||Ирска фунта,ирска фунта,ирске фунте,ирских фунти,Irska funta,irska funta,irske funte,irskih funti,фунта,фунте,фунти,funta,funte,funti
+=ITL||Италијанска лира,италијанска лира,италијанске лире,Italijanska lira,italijanska lira,italijanske lire,лира,лире,lira,lire
+=LTL||Литвански литас,литвански литас,литванска литаса,литванских литаса,Litvanski litas,litvanski litas,litvanska litasa,litvanskih litasa,литас,литаса,litas,litasa
+=LUF||Луксембуршки франак,луксембуршки франак,луксембуршка франка,луксембуршки франци,Luksemburški franak,luksemburški franak,luksemburška franka,luksemburški franci,франак,франка,франци,franak,franka,franci
+=LVL||Латвијски лати,латвијски лат,латвијска лата,латвијских лата,Latvijski lati,latvijski lat,latvijska lata,latvijskih lata,лати,лат,лата,lati,lat,lata
+=MGF||Малагасијски франак,малагашајски франак,малагашајска франка,малагашајски франци,Malagasijski franak,malagašajski franak,malagašajska franka,malagašajski franci,франак,франка,франци,franak,franka,franci
+=MTL||Малтешка лира,малтешка лира,малтешке лире,малтешких лира,Malteška lira,malteška lira,malteške lire,malteških lira,лира,лире,lira,lire
+=MXV||мексички унидадс де инверзион,мексичка унидадс де инверзиона,мексичких унидадс де инверзиона,meksički unidads de inverzion,meksička unidads de inverziona,meksičkih unidads de inverziona,инверзион,инверзиона,inverzion,inverziona
+=MZM||Стари мозамбијски метикал,стари мозамбијски метикал,стара мозамбијска метикала,старих мозамбијских метикала,Stari mozambijski metikal,stari mozambijski metikal,stara mozambijska metikala,starih mozambijskih metikala,метикал,метикала,metikal,metikala
+=NLG||Холандски гулден,холандски гулден,холандска гулдена,холандских гулдена,Holandski gulden,holandski gulden,holandska guldena,holandskih guldena,гулден,гулдена,gulden,guldena
+=PTE||Португалски ескудо,португалски ескудо,португалска ескуда,португалских ескуда,Portugalski eskudo,portugalski eskudo,portugalska eskuda,portugalskih eskuda,ескудо,ескуда,eskudo,eskuda
+=SDD||Стари судански динар,стари судански динар,стара суданска динара,старих суданских динара,Stari sudanski dinar,stari sudanski dinar,stara sudanska dinara,starih sudanskih dinara,динар,динара,dinar,dinara
+=SIT||Словеначки толар,словеначки толар,словеначка толара,словеначких толара,Slovenački tolar,slovenački tolar,slovenačka tolara,slovenačkih tolara,толар,толара,tolar,tolara
+=SKK||Словачка круна,словачка круна,словачке круне,словачких круна,Slovačka kruna,slovačka kruna,slovačke krune,slovačkih kruna,круна,круне,kruna,krune
+=SRG||Суринамски гилдер,суринамски гилдер,суринамска гилдера,суринамских гилдера,Surinamski gilder,surinamski gilder,surinamska gildera,surinamskih gildera,гилдер,гилдера,gilder,gildera
+=SVC||Салвадорски колон,салвадорски колон,салвадорска колона,салвадорских колона,Salvadorski kolon,salvadorski kolon,salvadorska kolona,salvadorskih kolona,колон,колона,kolon,kolona
+=XAG||Сребро,сребро,сребра,Srebro,srebro,srebra
+=XAU||Злато,злато,злата,Zlato,zlato,zlata
+=XDR||Посебна цртаћа права,посебно цртаће право,посебна цртаћа права,посебних цртаћих права,Posebna crtaća prava,posebno crtaće pravo,posebna crtaća prava,posebnih crtaćih prava,права,право,prava,pravo
+=XPD||Паладијум,паладијум,паладијума,Paladijum,paladijum,paladijuma
+=XPT||Платина,платина,платине,Platina,platina,platine

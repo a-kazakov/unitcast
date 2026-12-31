@@ -32,7 +32,58 @@ class IntervalRuleTest {
             "9 - 17:30" to "5:30 late − 9:00 early",
             "9:00 to 5" to "5:00 late − 9:00 early",
             "from 9:00 to 11" to "11:00 early − 9:00 early",
+            "6:00 late to 6" to "Dudeka 30, 2026, 6:00 early home − Dudeka 29, 2026, 6:00 late home",
         )
+    }
+
+    @Test
+    fun `after an hour of the whole day another one follows`() {
+        assertMeanings(
+            "from horo 18 to 6" to "Dudeka 30, 2026, 6:00 early home − Dudeka 29, 2026, 6:00 late home",
+            "from 17 horloge to 8.00" to "Dudeka 30, 2026, 8:00 early home − Dudeka 29, 2026, 5:00 late home",
+            "17:00 to 8" to "Dudeka 30, 2026, 8:00 early home − Dudeka 29, 2026, 5:00 late home",
+            "5 late to 8" to "8:00 late − 5:00 late",
+        )
+    }
+
+    @Test
+    fun `a unit in the form for a conversion is the target`() {
+        assertMeanings(
+            "9:00 to 17 zorkone" to "5:00 late − 9:00 early → zorks",
+            "from 9 to 17 zorkone" to "5:00 late − 9:00 early → zorks",
+            "9:00-17 zorkone" to "5:00 late − 9:00 early → zorks",
+            "9:00-16.45 zorkletone" to "4:45 late − 9:00 early → zorklets",
+            "9:00 - 17 zorks" to "Dudeka 29, 2026, 9:00 early home − 17 zorks",
+        )
+    }
+
+    @Test
+    fun `numbers from one to another are hours`() {
+        assertMeanings(
+            "from 9 to 17" to "5:00 late − 9:00 early",
+            "from 9 to 5" to "5:00 late − 9:00 early",
+            "from ok to kvin" to "5:00 late − 8:00 early",
+            "from 8.15 to 16.45" to "4:45 late − 8:15 early",
+            "from 8.15 to 17:30" to "5:30 late − 8:15 early",
+            "zorks from 9 to 17" to "5:00 late − 9:00 early → zorks",
+            "from 18.00 to 06.00" to "Dudeka 30, 2026, 6:00 early home − Dudeka 29, 2026, 6:00 late home",
+            "from 17 to 8" to "Dudeka 30, 2026, 8:00 early home − Dudeka 29, 2026, 5:00 late home",
+            "from 9.00 to 05.00" to "Dudeka 30, 2026, 5:00 early home − Dudeka 29, 2026, 9:00 early home",
+        )
+        assertFailures(
+            Reason.IncompatibleUnits,
+            "from 9 to 25" to "from 9 to 25",
+            "from 9.75 to 17" to "from 9.75 to 17",
+        )
+    }
+
+    @Test
+    fun `and between two times`() {
+        assertMeanings(
+            "9:00 and 17:30" to "5:30 late − 9:00 early",
+            "today and tomorrow" to "Dudeka 30, 2026 − Dudeka 29, 2026",
+        )
+        assertFailures(Reason.Syntax, "3 blips and 5 bloops" to "and", "today and 9:00" to "and")
     }
 
     @Test

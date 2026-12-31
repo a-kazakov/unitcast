@@ -48,3 +48,7 @@ de 9 a 17 h | 17:00 − 9:00
 cuántos gramos hay en una libra | 1 pound → grams
 cuántos cm tiene una pulgada | 1 inch → centimeters
 cuántos gramos tiene el kilo | 1 kilogram → grams
+descuento 20% en 80 | 80 − 20% × 80
+descuento del 20% sobre 80 | 80 − 20% × 80
+descuento 20% de 80 | 80 − 20% × 80
+80 con 20% de descuento | 80 − 20% × 80

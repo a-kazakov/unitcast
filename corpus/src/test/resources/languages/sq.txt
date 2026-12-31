@@ -1,0 +1,140 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 milje në kilometra | 5 miles → kilometers
+5 milje ne km | 5 miles → kilometers
+sa kilometra janë 5 milje | 5 miles → kilometers
+sa km janë 5 milje | 5 miles → kilometers
+kthe 5 milje në kilometra | 5 miles → kilometers
+180 paund në kilogramë | 180 pounds → kilograms
+6 këmbë 2 inç në cm | 6 feet + 2 inches → centimeters
+6 këmbë e 2 inç në centimetra | 6 feet + 2 inches → centimeters
+250 gramë në onsë | 250 grams → ounces
+gjysmë kilogrami në gramë | (1 ÷ 2) kilograms → grams
+një litër e gjysmë në ml | 1 liter + 0,5 liters → milliliters
+2 filxhanë në ml | 2 US cups → milliliters
+3 lugë gjelle në ml | 3 US tablespoons → milliliters
+80 metra katrorë në këmbë katrore | 80 meters^2 → feet^2
+80 m2 në këmbë katrore | 80 meters^2 → feet^2
+2 hektarë në metra katrorë | 2 hectares → meters^2
+5 metra kub në litra | 5 meters^3 → liters
+5 dynymë në metra katrorë | 5 dunams → meters^2
+37 gradë në fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+37 gradë celsius në fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+100 fahrenheit në celsius | 100 degrees Fahrenheit → degrees Celsius
+180 °C në °F | 180 degrees Celsius → degrees Fahrenheit
+100 dollarë në euro | 100 USD → EUR
+100 dollar ne euro | 100 USD → EUR
+sa është 100 dollarë në euro | 100 USD → EUR
+sa euro janë 100 dollarë | 100 USD → EUR
+sa bëjnë 100 euro në lekë | 100 EUR → ALL
+10 mijë lekë në euro | 10 000 ALL → EUR
+10000 lekë në euro | 10 000 ALL → EUR
+100 mijë lekë të vjetra në euro | 10 000 ALL → EUR
+50 euro lekë | 50 EUR → ALL
+njëqind euro në dollarë | 100 EUR → dollarë (USD)
+dy mijë euro në franga zvicerane | 2000 EUR → CHF
+2 milionë euro në dollarë | 2 000 000 EUR → dollarë (USD)
+50 cent në lekë | 50 euro cents → ALL
+100 sterlina në euro | 100 GBP → EUR
+20% e 500 | 20% × 500
+20% të 500 | 20% × 500
+20 përqind e 500 | 20% × 500
+20% nga 500 | 20% × 500
+20% ulje nga 80 euro | 80 EUR − 20% × 80 EUR
+20% zbritje në 80 euro | 80 EUR − 20% × 80 EUR
+80 euro me 20% zbritje | 80 EUR − 20% × 80 EUR
+80 euro minus 20% | 80 EUR − 20% × 80 EUR
+80 euro me zbritje 20% | 80 EUR − 20% × 80 EUR
+100 euro + 20% | 100 EUR + 20% × 100 EUR
+60 km në orë në m/s | 60 kilometers/hour → meters/second
+60 kilometra në orë në milje në orë | 60 kilometers/hour → miles/hour
+90 km/h në m/s | 90 kilometers/hour → meters/second
+3 euro për kilogram | 3 EUR/kilogram
+3 euro kilogrami | 3 EUR/kilogram
+3 €/kg * 400 g | 3 EUR/kilogram × 400 grams
+15 euro në orë * 8 orë | 15 EUR/hour × 8 hours
+15 euro në orë për 8 orë | 15 EUR/hour × 8 hours
+100 euro për 3 orë | 100 EUR ÷ 3 hours
+240 km me shpejtësi 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+6 litra për 100 km | 6 liters/100 kilometers
+ora 15:00 në Tiranë | December 30, 2026, 3:00 pm Berlin → Tirana
+15:00 me kohën e Tokios | December 31, 2026, 3:00 pm Tokyo
+ora 15:00 e Tiranës në Nju Jork | December 30, 2026, 3:00 pm Tirana → New York
+sa është ora në Tokio | December 30, 2026, 7:00 pm Berlin → Tokyo
+sa është ora në Londër | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
+sa eshte ora ne new york | December 30, 2026, 7:00 pm Berlin → New York
+ora në Moskë | December 30, 2026, 7:00 pm Berlin → Moscow
+ora tani në Berlin | December 30, 2026, 7:00 pm Berlin → Berlin
+ora në Stamboll | December 30, 2026, 7:00 pm Berlin → Istanbul
+3 pasdite në Paris | December 30, 2026, 3:00 pm Berlin → Paris
+ora 3 pasdite | December 30, 2026, 3:00 pm Berlin
+ora 8 e mëngjesit | December 30, 2026, 8:00 am Berlin
+8 e mbrëmjes | December 30, 2026, 8:00 pm Berlin
+15 janar 2026 | January 15, 2026
+15 janar | January 15, 2027
+15.01.2026 | January 15, 2026
+pas 3 ditësh | December 30, 2026 + 3 days
+3 ditë më parë | December 30, 2026 − 3 days
+para 3 ditësh | December 30, 2026 − 3 days
+pas dy javësh | December 30, 2026 + 2 weeks
+pas një jave | December 30, 2026 + 1 week
+pas një ore | December 30, 2026, 7:00 pm Berlin + 1 hour
+të hënën e ardhshme | January 4, 2027
+nesër në 15:00 | December 31, 2026, 3:00 pm Berlin
+nesër në orën 15:00 | December 31, 2026, 3:00 pm Berlin
+nga 9:00 deri në 17:30 | 5:30 pm − 9:00 am
+nga ora 9:00 deri në orën 17:30 | 5:30 pm − 9:00 am
+dy orë e gjysmë në minuta | 2 hours + 0,5 hours → minutes
+dy orë e 15 minuta në sekonda | 2 hours + 15 minutes → seconds
+gjysmë ore në minuta | (1 ÷ 2) hours → minutes
+çerek ore në minuta | (1 ÷ 4) hours → minutes
+dy plus tre herë katër | 2 + 3 × 4
+100 pjesëtuar me 4 | 100 ÷ 4
+dhjetë shumëzuar me tre | 10 × 3
+5 në katror | 5^2
+rrënja katrore e 16 | sqrt(16)
+rrënja kubike e 27 | cbrt(27)
+sin(30 gradë) | sin(30 degrees)
+gjysma e 50 | 1 ÷ 2 × 50
+100 kuaj fuqi në kW | 100 metric horsepower → kilowatts
+5 GB në MB | 5 gigabytes → MB (MB)
+2 kWh në xhaul | 2 kilowatt-hours → joules
+1000 euro për 5 persona | 1000 EUR ÷ 5 people
+4 x 5 metra | 4 × 5 meters
+njëzet e pesë kilometra në milje | 25 kilometers → miles
+2 bar në psi | 2 bars → pounds-force/inch^2
+sa bëjnë 2+2 | 2 + 2
+8 orë në ditë * 5 ditë | 8 hours/day × 5 days
+12:00 me kohën e Londrës | December 30, 2026, 12:00 pm London, United Kingdom
+ora në Shkup | December 30, 2026, 7:00 pm Berlin → Skopje
+sa gramë ka 1 paund | 1 pound → grams
+1 inç sa cm | 1 inch → centimeters
+sinusi i 30 gradëve | sin(30 degrees)
+40 000 lekë në muaj në euro | 40 000 ALL/30 days → EUR/30 days
+ora në Los Anxhelos | December 30, 2026, 7:00 pm Berlin → Los Angeles
+1 milion lekë të vjetra në euro | 100 000 ALL → EUR
+1.5 milion euro në lekë | 1 500 000 EUR → ALL
+ora në Durrës | December 30, 2026, 7:00 pm Berlin → Durrës
+sa gramë ka një paund | 1 pound → grams
+sa cm është një inç | 1 inch → centimeters
+sa minuta ka në 3 orë | 3 hours → minutes
+sa lekë ka në 1 euro | 1 EUR → ALL
+pasnesër | January 1, 2027
+pardje | December 28, 2026
+orë e gjysmë në minuta | 1 hour + 0,5 hours → minutes
+kile e gjysmë në gram | 1 kilogram + 0,5 kilograms → grams
+10 inch në cm | 10 inches → centimeters
+100 i ndarë me 4 | 100 ÷ 4
+1 milioni lekë në euro | 1 000 000 ALL → EUR
+sa kohë nga 9:00 deri në 17:30 | 5:30 pm − 9:00 am
+sa ditë kanë mbetur deri më 1 maj | May 1, 2027 − December 30, 2026 → days
+2 e drekës | December 30, 2026, 2:00 pm Berlin
+rrënjë katrore e 144 | sqrt(144)
+nga 9 deri në 17 | 5:00 pm − 9:00 am
+2 dylym në m2 | 2000 meters^2 → meters^2
+zbritje 20% nga 200 | 200 − 20% × 200
+sa është ora në minuta | 1 hour → minutes
+sa minuta ka një orë | 1 hour → minutes
+zbritje 20% nga 80 | 80 − 20% × 80
+ulje 20% në 80 | 80 − 20% × 80
+80 me 20% ulje | 80 − 20% × 80
+3 copë nga 5 € | 3 pieces × 5 EUR/piece
