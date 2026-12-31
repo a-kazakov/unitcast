@@ -62,7 +62,12 @@ internal val Node.isNumberPerUnit: Boolean get() = this is Quantity && unit.fact
 public data class PerUnit(val value: Node, val unit: UnitExpression, override val span: Span) : Node(listOf(value))
 
 /** A [magnitude] of hundredths. */
-public data class Percent(val magnitude: Node, override val span: Span) : Node(listOf(magnitude))
+public data class Percent(
+    val magnitude: Node,
+    override val span: Span,
+    /** The percentage that a discount takes away, if the magnitude is what it leaves. */
+    val discount: Percent? = null,
+) : Node(listOf(magnitude))
 
 public data class Negate(val operand: Node, override val span: Span) : Node(listOf(operand))
 

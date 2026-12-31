@@ -43,13 +43,22 @@ public object NeighbourRule : ContextRule {
             InfixPart(Trigger.Adjacent, Level.Neighbour, right = Level.Join) { context, left, right ->
                 joinSmaller(context, left, right) ?: joinNumber(context, left, right)
             },
-            InfixPart(Trigger.Word(and), Level.Neighbour, right = Level.Join) { context, left, right ->
-                joinSmaller(context, left, right) ?: joinPart(context, left, right)
-            },
+            joinedByWord(isRate = false),
+            joinedByWord(isRate = true),
             PostfixPart(WordRole("and-half"), PostfixLevel.Neighbour) { context, operand, word ->
                 joinPart(context, operand, Operand.number(BigDecimal("0.5"), word))
             },
         )
+
+    /** A rate after the word rather belongs to another meaning of the word, if it has one. */
+    private fun joinedByWord(isRate: Boolean): RulePart =
+        InfixPart(Trigger.Word(and), Level.Neighbour, right = Level.Join, isUnusual = isRate) { context, left, right ->
+            if (right.type.denominators.isNotEmpty() == isRate) {
+                joinSmaller(context, left, right) ?: joinPart(context, left, right)
+            } else {
+                null
+            }
+        }
 
     private fun joinSmaller(context: RuleContext, left: Operand, right: Operand): Outcome? {
         val previous = unitOf(left.chain.lastOrNull() ?: left)

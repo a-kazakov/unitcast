@@ -17,10 +17,13 @@ import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.rule.cancelOrDivide
 import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.tree.Quantity
+import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import java.math.BigDecimal
 
 /**
- * The word `per`, role `per`. A slash means the same between two units at the beginning of the query.
+ * The words `per`, role `per`, and `per-after`, which stands after the unit or the amount below the line and before the
+ * value above it. A slash means the same between two units at the beginning of the query.
  *
  * | Left | Right | Result |
  * |---|---|---|
@@ -34,6 +37,7 @@ import java.math.BigDecimal
  */
 public object PerRule : ContextRule {
     private val per = WordRole("per")
+    private val perAfter = WordRole("per-after")
 
     override val id: String = "per"
 
@@ -43,8 +47,26 @@ public object PerRule : ContextRule {
             InfixPart(Trigger.Word(per), Level.Product, right = Level.Phrase) { context, left, right ->
                 context.algebra.cancelOrDivide(left, right)
             },
+            InfixPart(Trigger.Word(perAfter), Level.Phrase, right = Level.Phrase) { context, left, right ->
+                context.algebra.cancelOrDivide(right, left)
+            },
             LiteralPart(setOf(per), ::readFactor),
+            LiteralPart(setOf(perAfter), ::readUnitFirst),
         )
+
+    /** A unit without a number, the word, and the value for one of the unit. */
+    private fun readUnitFirst(scope: LiteralScope): List<LiteralMatch> =
+        scope.unitNamesAt(scope.start).flatMap { unit ->
+            val word = scope.roleAt(unit.end, perAfter)
+            word?.let { scope.expressionsAt(it.end) }.orEmpty().mapNotNull { value ->
+                unit.toLiteral(value) { below, above ->
+                    val isAmount = above.node is Quantity || above.type.isPlain
+                    if (isAmount) scope.context.algebra.perUnit(above, below.expression.inverse()) else null
+                }
+            }
+        }
+
+    private fun UnitExpression.inverse() = UnitExpression(factors.map { it.copy(exponent = -it.exponent) })
 
     /** Two units of one dimension with nothing before them ask how many of the first are in the second. */
     private fun readFactor(scope: LiteralScope): List<LiteralMatch> {

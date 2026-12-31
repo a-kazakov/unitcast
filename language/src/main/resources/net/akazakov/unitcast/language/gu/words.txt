@@ -1,0 +1,167 @@
+# The Gujarati words. The header of ../common/words.txt explains the lines.
+silent: કેટલા, કેટલું, કેટલી, કેટલો, કેટલાં, કેટલા થાય, કેટલું થાય, કેટલા થયા, થાય, થાય છે, છે, શું, હોય, અત્યારે, હાલમાં, માં, માં કેટલા, ને, ના, ની, નું, નો, નાં, _માં, _ને, _ના, _ની, _નું, _નો, _નાં, _માંના, ફેરવો, બદલો, બદલી આપો, રૂપાંતર, રૂપાંતર કરો, રૂપાંતરિત કરો, કન્વર્ટ, કન્વર્ટ કરો, કરો, સુધી, _સુધી, લગભગ, આશરે, તારીખે, રોજ
+# --- words of rules
+per: પ્રતિ, દીઠ, દર, પર
+per-after: માટે, _માટે, ના માટે
+for: -
+for-after: માટે, _માટે, ના માટે
+over: -
+in: એટલે, બરાબર, ઇઝ ઇક્વલ ટુ
+to: થી, _થી, ટુ, માંથી, _માંથી
+into: -
+of: -
+of-after: -
+on: -
+off: -
+percent-off: -
+off-after: છૂટ, છુટ, વળતર, ડિસ્કાઉન્ટ, ડિસ્કાઉંટ, ઑફ, ઓફ, ઓછા, છૂટ પછી
+off-before: -
+by: બાય, x
+choose: -
+at: ના દરે, _ના દરે, ના ભાવે, _ના ભાવે, ની ઝડપે, _ની ઝડપે, ઝડપે, દરે, ભાવે
+at-after: -
+article: એક
+each: દરેક, પ્રત્યેક, દર, પ્રતિ
+percent: ટકા, ટકો, ટકાની, પર્સેન્ટ, પરસેન્ટ
+percent-before: -
+of-reversed: ના, ની, નું, નો, નાં, _ના, _ની, _નું, _નો, _નાં, પર, _પર, ઉપર, ના પર, _ના પર, ની ઉપર, _ની ઉપર, માંથી, _માંથી, માં, _માં
+more-than: -
+less-than: -
+modulo: મોડ્યુલો, મોડ
+after: -
+before: -
+from: -
+ago: પહેલાં, પહેલા, અગાઉ, પૂર્વે
+ago-before: -
+ahead-before: આવતા, આગામી, આવતો, આવતું
+ahead-after: પછી, બાદ, માં, _માં, પછીથી
+between: -
+and: અને, તથા
+until: થી, _થી, સુધી
+base: આધાર
+radix 16: હેક્સાડેસિમલ, હેક્સ, ષોડશાંકી
+radix 2: બાઇનરી, દ્વિઅંકી
+radix 8: ઑક્ટલ, અષ્ટાંકી
+radix 10: ડેસિમલ, દશાંકી
+decimal-mark: દશાંશ, પોઇન્ટ, પૉઇન્ટ
+# --- dates and times
+ordinal: તારીખ, મી, લી, જી
+era: ની સાલ, સાલ
+now: હમણાં, અત્યારે, સમય, અત્યારનો સમય, હાલનો સમય, સમય શું છે, કેટલા વાગ્યા, કેટલા વાગ્યા છે, કેટલા વાગ્યા હશે, અત્યારે કેટલા વાગ્યા, અત્યારે કેટલા વાગ્યા છે, હમણાં કેટલા વાગ્યા છે, હમણાં કેટલા વાગ્યા, ટાઇમ, ટાઈમ
+from-today 0: આજે, આજ
+from-today 1: આવતીકાલે, કાલે, આવતી કાલે, આવતીકાલ
+from-today 2: પરમદિવસે, પરમ દિવસે
+from-today -1: ગઈકાલે, ગઇકાલે, ગઈ કાલે, ગઈકાલ
+noon: મધ્યાહ્ન, મધ્યાહન
+midnight: મધરાત, મધરાતે, મધ્યરાત્રિ, મધ્યરાત્રિએ, અડધી રાતે
+before-noon: સવારે, સવાર, સવારના, સવારનાં, વહેલી સવારે, પરોઢિયે
+after-noon: સાંજે, બપોરે, સાંજ, સાંજના, બપોર, બપોરના
+night: રાત્રે, રાતે, રાત, રાત્રિ, રાતના, રાત્રિના
+oclock: વાગ્યે, વાગે, વાગ્યા, વાગ્યાના, વાગીને
+oclock-before: -
+and-half: -
+past-oclock: મિનિટે, મિનિટ, મિનીટ
+zone-before: -
+zone-after: સમય, સમય મુજબ, સમય પ્રમાણે, ટાઇમ, ટાઈમ
+month 8: ઓગસ્ટ, ઑગષ્ટ
+month 10: ઓક્ટોબર
+this: આ, ચાલુ
+next: આવતા, આવતો, આવતી, આવતું, આગામી, આવનારા
+last: ગયા, ગયો, ગઈ, ગયું, ગત, પાછલા
+place-ending: -
+place Mumbai: મુંબઈ, મુંબઇ, બોમ્બે
+place Delhi: દિલ્હી, નવી દિલ્હી
+place London: લંડન
+place Kolkata: કોલકાતા, કલકત્તા
+place Pune: પુણે, પૂણે
+place New York: ન્યૂયોર્ક, ન્યુયોર્ક, ન્યૂ યોર્ક, ન્યુ યોર્ક
+place Tokyo: ટોક્યો, ટોકિયો
+place Bengaluru: બેંગલુરુ, બેંગ્લોર
+place Seattle: સિએટલ
+place San Francisco: સાન ફ્રાન્સિસ્કો
+place Chicago: શિકાગો
+place Doha: દોહા
+place Rajkot: રાજકોટ
+place Vadodara: વડોદરા, બરોડા
+place United States: અમેરિકા
+place Canada: કેનેડા
+# --- arithmetic
+plus: વત્તા, પ્લસ, સરવાળો
+minus: ઓછા, માઇનસ, બાદ, બાદબાકી
+times: ગુણ્યા, ગુણાકાર, ગુણિયા, ઇન્ટુ
+divided-by: ભાગ્યા, ભાગાકાર, ભાગ્યાં
+to-the-power-of: ની ઘાત, _ની ઘાત, ઘાત
+exponent-after 2: નો વર્ગ, _નો વર્ગ, નો સ્ક્વેર
+exponent-after 3: નો ઘન, _નો ઘન, ક્યુબ
+exponent-before 2: ચોરસ, વર્ગ, ચો., સ્ક્વેર
+exponent-before 3: ઘન, ક્યુબિક
+dozen: ડઝન
+part 2: અડધો, અડધા, અડધી, અડધું, અડધાં, અર્ધો, અર્ધા, અર્ધી, અર્ધું
+part 3: ત્રીજો ભાગ, તૃતીયાંશ
+part 4: પા, ચોથો ભાગ, ચતુર્થાંશ, પાવ
+letters-alone 3: k
+letters 6: -
+letters 9: -
+letters 12: -
+number 0.75: પોણો, પોણા, પોણી, પોણું
+number 1.25: સવા
+number 1.5: દોઢ
+number 1.75: પોણા બે
+number 2.5: અઢી
+number 3.5: સાડા ત્રણ, સાડાત્રણ, સાડા 3
+number 4.5: સાડા ચાર, સાડાચાર, સાડા 4
+number 5.5: સાડા પાંચ, સાડાપાંચ, સાડા 5
+number 6.5: સાડા છ, સાડાછ, સાડા 6
+number 7.5: સાડા સાત, સાડાસાત, સાડા 7
+number 8.5: સાડા આઠ, સાડાઆઠ, સાડા 8
+number 9.5: સાડા નવ, સાડાનવ, સાડા 9
+number 10.5: સાડા દસ, સાડાદસ, સાડા 10
+number 11.5: સાડા અગિયાર, સાડા 11
+number 12.5: સાડા બાર, સાડા 12
+number 10: દશ
+number 28: અઠ્યાવીસ, અઠાવીસ
+number 41: એકતાળીસ
+number 42: બેતાળીસ
+number 45: પિસ્તાળીસ
+number 48: અડતાળીસ
+number 100: એકસો, સો
+number 150: દોઢસો
+number 200: બસો, બસ્સો
+number 250: અઢીસો
+number 300: ત્રણસો
+number 350: સાડા ત્રણસો
+number 400: ચારસો
+number 450: સાડા ચારસો
+number 500: પાંચસો
+number 550: સાડા પાંચસો
+number 600: છસો
+number 650: સાડા છસો
+number 700: સાતસો
+number 750: સાડા સાતસો
+number 800: આઠસો
+number 850: સાડા આઠસો
+number 900: નવસો
+number 950: સાડા નવસો
+number 1000: હજાર
+number 100000: લાખ
+number 1000000: મિલિયન, દસ લાખ
+number 10000000: કરોડ
+number 1000000000: અબજ, બિલિયન
+number 1000000000000: ટ્રિલિયન
+# --- functions; the international names are always known
+function sqrt: વર્ગમૂળ, સ્ક્વેર રૂટ
+function cbrt: ઘનમૂળ, ક્યુબ રૂટ
+function sin: સાઇન
+function cos: કોસાઇન
+function tan: ટેન્જન્ટ, ટેન
+function ln: પ્રાકૃતિક લઘુગણક
+function log: લઘુગણક, લૉગ, લોગ
+function abs: નિરપેક્ષ મૂલ્ય
+function average: સરેરાશ
+function sum: કુલ
+function min: ન્યૂનતમ, ન્યુનતમ
+function max: મહત્તમ
+function factorial: ક્રમગુણિત, ફેક્ટોરિયલ
+function-after sqrt: નું વર્ગમૂળ, _નું વર્ગમૂળ, વર્ગમૂળ, નો સ્ક્વેર રૂટ
+function-after cbrt: નું ઘનમૂળ, _નું ઘનમૂળ, ઘનમૂળ
+function-after factorial: નું ક્રમગુણિત, ક્રમગુણિત, નો ફેક્ટોરિયલ, ફેક્ટોરિયલ

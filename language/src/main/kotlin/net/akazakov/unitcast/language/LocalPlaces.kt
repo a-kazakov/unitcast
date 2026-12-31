@@ -1,6 +1,9 @@
 package net.akazakov.unitcast.language
 
-/** The names of places in one language, `places.txt`: each line has the English name and then those of the language. */
+/**
+ * The names of places in one language, `places.txt`: each line has the English name and then those of the language.
+ * English has no such file.
+ */
 internal class LocalPlaces(files: LanguageFiles, words: WordLines) {
     private val lines: List<List<String>> by lazy { files.lines("places.txt").map { it.split(SEPARATOR) } }
     private val others = words.map("place") { phrase, entry -> phrase to checkNotNull(entry.argument) }
@@ -30,7 +33,7 @@ internal class LocalPlaces(files: LanguageFiles, words: WordLines) {
         val name = englishNames[phrase.lowercase()] ?: englishNames[key]
         return name ?: beginningsOf(key.substringBeforeLast(' ', "")).firstNotNullOfOrNull { beginning ->
             usualFormsOf(last).firstNotNullOfOrNull { englishNames["$beginning $it".trim()] }
-        }
+        } ?: phrase.takeIf { lines.isEmpty() && WorldZones.meaningsOf(it).isNotEmpty() }
     }
 
     fun isBeginning(phrase: String): Boolean = beginningsOf(keyOf(phrase)).isNotEmpty()

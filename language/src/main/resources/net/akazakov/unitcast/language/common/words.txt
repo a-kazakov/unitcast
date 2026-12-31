@@ -11,8 +11,13 @@
 # number n: a word for the number. dozen: twelve of what follows. part n: one of n parts.
 # letters n: letters after digits that multiply them by ten to the power of n next to a unit; letters-alone n: anywhere.
 # myriad n: a power of ten thousand, which multiplies everything before it.
+# `!x`, for a role: only if it is written exactly so, with the same accents.
 # `_x` in a phrase: an ending that is written together with another word; `x_`: a beginning.
 # month n, weekday n: names, the first one as in a date. from-today n: the day that is n days from today.
+# In `words.txt` they are more forms: the case after a word for "at", for example.
+# oclock n, oclock-before n: words of a clock that starts to count at n o'clock, as at 6 in East Africa and at 18 in Thailand.
+# half-past n: a phrase for half an hour after n o'clock.
+# decimals-after n: number words after which up to n digits are decimals of them, as in `2万5` = 25,000.
 # ahead unit, passed unit: how answers tell the distance to a time, with {0} for the number, in the form of units.txt.
 # plural category: the rule from CLDR for the numbers of this category.
 # date: how a date is written, with {day}, {year} and {month}, the name of the month, or {number}. time: the same for a time
@@ -20,7 +25,8 @@
 # place name: more names of the place with this English name.
 # place-ending: `ой>а` = a place may have the first ending in a query instead of the second one, which its name has.
 # latin: the language writes units with the international symbols of latin.txt.
-# locale: region, decimal separator, group separator (_ = space), first part of a date in digits, hours of the clock.
+# locale: region, decimal separator, group separator (_ = space), first part of a date in digits, hours of the clock,
+#         and `pairs` if the digits before the last three are grouped in pairs.
 moment: {date}, {time}
 silent: ¿, ¡
 at: @

@@ -9,7 +9,7 @@
 #        usual one, the others are for the numbers of that plural category, for `each` = after a slash or for `alone` =
 #        without a number. Without a symbol, answers use the name. A prefixed unit gets the word or the symbol of the
 #        prefix in front, unless it has a line.
-# forms: comma separated. `!x` = case-sensitive; `$x` = before or after the number; `<x` = only before it;
+# forms: comma separated. `!x` = case-sensitive; `!!x` = nothing in another case, if that means something else; `$x` = before or after the number; `<x` = only before it;
 #        `+x` = also takes the prefix words; `~x` = case-sensitive symbol that takes the prefix symbols;
 #        `%x` = like `~x`, and the symbols of the decimal prefixes can also mean the binary ones;
 #        `x@GB` = goes first in region GB; `&x` = only next to a quantity of the same dimension, as in `40deg 21m`
@@ -39,6 +39,8 @@
 +arcminute|',′,’
 +arcsecond|",″,”,''
 +US-cent|$¢
+# People write the euro sign after the number, so there it can stand between two numbers: `80 € 20% off`.
++EUR|€
 =USD|$,US$|
 =EUR|€|
 =JPY|¥,JP¥,円|
@@ -145,7 +147,6 @@
 =QAR|QR,﷼|
 =GMD|!<D|
 =BWP|<P|
-=MKD|ден,ден.|
 =TTD|TT$|
 =MUR|Rs,Rs.|
 =DJF|Fdj|

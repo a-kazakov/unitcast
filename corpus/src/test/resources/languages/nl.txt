@@ -1,0 +1,106 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 mijl in km | 5 miles → kilometers
+hoeveel km is 5 mijl | 5 miles → kilometers
+hoeveel kilometer zijn 5 mijl | 5 miles → kilometers
+hoeveel ml zit er in een kop | 1 US cup → milliliters
+1,80 m in voet | 1,80 meters → feet
+5 voet 3 inch in cm | 5 feet + 3 inches → centimeters
+80 m2 in vierkante voet | 80 meters^2 → feet^2
+80 vierkante meter in vierkante voet | 80 meters^2 → feet^2
+5 kuub in liter | 5 meters^3 → liters
+180 pond in kg | 180 pounds → kilograms
+2 ons in gram | 200 grams → grams
+een half pond in gram | (1 ÷ 2) pounds → grams
+anderhalve kilo in gram | 1,5 kilograms → grams
+2 ton in kg | 2 metric tons → kilograms
+100 dollar in euro | 100 USD → EUR
+50 euro in dollars | 50 EUR → USD
+20 pond in euro | 20 GBP → EUR
+€ 1.500 in dollars | 1500 EUR → USD
+50 cent in dollars | 50 euro cents → USD
+5 euro en 50 cent in dollar | 5 EUR + 50 euro cents → USD
+100 gulden in euro | 100 NLG → EUR
+vijftienhonderd euro in dollars | 1500 EUR → USD
+honderdvijfentwintig kilometer in mijl | 125 kilometers → miles
+2 miljoen euro in dollars | 2.000.000 EUR → USD
+anderhalf miljoen euro in dollars | 1.500.000 EUR → USD
+2,5 miljoen euro in dollar | 2.500.000 EUR → USD
+5 mln euro in dollar | 5.000.000 EUR → USD
+37 graden in fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+350 graden fahrenheit in celsius | 350 degrees Fahrenheit → degrees Celsius
+180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
+20% van 500 | 20% × 500
+20% korting op 80 euro | 80 EUR − 20% × 80 EUR
+80 euro met 20% korting | 80 EUR − 20% × 80 EUR
+80 euro min 20% korting | 80 EUR − 20% × 80 EUR
+80 euro plus 21% | 80 EUR + 21% × 80 EUR
+100 km per uur in m/s | 100 kilometers/hour → meters/second
+120 km/u in mph | 120 kilometers/hour → miles/hour
+5 euro de kilo | 5 EUR/kilogram
+5 euro per kilo voor 300 gram | 5 EUR/kilogram × 300 grams
+15 euro per uur * 8 uur | 15 EUR/hour × 8 hours
+15 euro per uur voor 8 uur | 15 EUR/hour × 8 hours
+2500 euro per maand in euro per jaar | 2500 EUR/30,436875 days → EUR/year (365,2425 days)
+240 km met 80 km/u | 240 kilometers ÷ 80 kilometers/hour
+100 euro over 5 personen | 100 EUR ÷ 5 people
+100 gedeeld door 4 | 100 ÷ 4
+100 pk in kW | 100 metric horsepower → kilowatts
+2 en een half uur in minuten | (2 + 1 ÷ 2) hours → minutes
+tweeënhalf uur in minuten | 2,5 hours → minutes
+1 uur 30 min in minuten | 1 hour + 30 minutes → minutes
+een half uur in seconden | (1 ÷ 2) hours → seconds
+drie kwartier in minuten | 0,75 hours → minutes
+15:00 Tokio | December 31, 2026, 15:00 Tokyo
+15 uur in Tokio | December 30, 2026, 15:00 Berlin → Tokyo
+15:00 Tokio tijd | December 31, 2026, 15:00 Tokyo
+15:00 Nederlandse tijd in New York | December 30, 2026, 15:00 Amsterdam → New York
+hoe laat is het in Tokio | December 30, 2026, 19:00 Berlin → Tokyo
+hoe laat is het in New York | December 30, 2026, 19:00 Berlin → New York
+tijd in Londen | December 30, 2026, 19:00 Berlin → London, United Kingdom
+9 uur 's ochtends in Londen | December 30, 2026, 9:00 Berlin → London, United Kingdom
+3 uur 's middags | December 30, 2026, 15:00 Berlin
+morgen om 15:00 | December 31, 2026, 15:00 Berlin
+morgen om 3 uur | December 31, 2026, 3:00 Berlin
+zaterdag om 20 uur | January 2, 2027, 20:00 Berlin
+volgende maandag | January 4, 2027
+aanstaande maandag | January 4, 2027
+aanstaande vrijdag | January 1, 2027
+15 januari 2026 | January 15, 2026
+over 3 dagen | December 30, 2026 + 3 days
+3 dagen geleden | December 30, 2026 − 3 days
+over een uur | December 30, 2026, 19:00 Berlin + 1 hour
+twee weken geleden | December 30, 2026 − 2 weeks
+van 9:00 tot 17:30 | 17:30 − 9:00
+van 1 januari tot 15 maart | March 15, 2027 − January 1, 2027
+tien keer drie plus twee | 10 × 3 + 2
+2 tot de macht 10 | 2^10
+5 in het kwadraat | 5^2
+5 kwadraat | 5^2
+wortel van 16 | sqrt(16)
+derdemachtswortel van 27 | cbrt(27)
+sinus van 30 graden | sin(30 degrees)
+de helft van 50 | 1 ÷ 2 × 50
+een derde van 90 | 1 ÷ 3 × 90
+4 bij 5 meter | 4 meters × 5 meters
+3 eetlepels in ml | 3 US tablespoons → milliliters
+6 liter op 100 km in km/l | 6 liters/100 kilometers → kilometers/liter
+220 volt * 10 ampère | 220 volts × 10 amperes
+1 uur en 20 minuten | 1 hour + 20 minutes
+15.01.2026 | January 15, 2026
+15/01/2026 | January 15, 2026
+100 euro voor 3 uur | 100 EUR ÷ 3 hours
+half drie | December 30, 2026, 2:30 Berlin
+morgen om 15.30 | December 31, 2026, 15:30 Berlin
+3 x 20 euro | 3 × 20 EUR
+80 € met 20% korting | 80 EUR − 20% × 80 EUR
+15:00 in Seattle hoe laat is het in Londen | December 30, 2026, 15:00 Seattle → London, United Kingdom
+15 uur in Seattle hoe laat in Londen | December 30, 2026, 15:00 Seattle → London, United Kingdom
+met 60 km/u 240 km | 240 kilometers ÷ 60 kilometers/hour
+15-1-2026 | January 15, 2026
+1-5-2026 | May 1, 2026
+15-1-2026 + 30 dagen | January 15, 2026 + 30 days
+2,5 miljoen euro | 2.500.000 EUR
+twee en een half miljoen euro | ((2 + 1 ÷ 2) × 1.000.000) EUR
+morgen om 15:00 in Seattle hoe laat is het in Londen | December 31, 2026, 15:00 Seattle → London, United Kingdom
+twee miljoen en een half euro in dollars | (2.000.000 + 1.000.000 ÷ 2) EUR → USD
+2 miljoen honderdduizend euro in dollars | 2.100.000 EUR → USD

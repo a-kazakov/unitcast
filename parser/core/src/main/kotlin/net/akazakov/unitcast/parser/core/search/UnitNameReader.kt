@@ -83,8 +83,11 @@ internal class UnitNameReader(
         }
     }
 
-    private fun isAfterNumber(start: Int): Boolean =
-        start > 0 && (tokens[start - 1] is Token.Number || suffixes.suffixAt(start - 1) != null)
+    private fun isAfterNumber(start: Int): Boolean = start > 0 && (
+        tokens[start - 1] is Token.Number ||
+            suffixes.suffixAt(start - 1) != null ||
+            (0..<start).any { words.numberWordAt(it)?.end == start }
+        )
 
     /** The longest name at [start] that begins with a number, such as the length of a unit in a smaller one. */
     fun numberedNamesAt(start: Int): List<UnitName> = words.ends(start)
@@ -99,10 +102,13 @@ internal class UnitNameReader(
         return spellings.distinctBy { it.reading }.withIndex()
             .filter { (_, spelling) -> choice == null || (choice.span == span && choice.reading == spelling.reading) }
             .map { (rank, spelling) ->
-                val isSecond = rank > 0 && spelling.standing == UnitSpelling.Standing.Second
+                val isSecond = rank > 0 && (spelling.standing == UnitSpelling.Standing.Second || spelling.isLater)
                 val likelihood = if (isSecond) Likelihood.SecondReading.cost else 0
+                // Letters after digits rather multiply the number if they do so in a more important language.
+                val isUnlikely = spelling.isLater && suffixes.isSuffix(start) && isAfterNumber(start)
                 val cost = if (choice == null) costOf(rank, isLater) + likelihood else 0
-                val evidence = Evidence.of(readings.numberOf(span, rank, spelling.reading), cost)
+                val evidence = Evidence.of(readings.numberOf(span, rank, spelling.reading), cost) +
+                    if (isUnlikely) Evidence.lastResort() + Evidence.of(Likelihood.SecondReading) else Evidence.None
                 UnitName(end, spelling, evidence, span, isPhrase = end - start > 1)
             }
     }

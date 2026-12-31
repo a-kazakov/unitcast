@@ -1,0 +1,102 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: PL , _ day 24
+latin: yes
+plural one: i = 1 and v = 0
+plural few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14
+plural many: v = 0 and i != 1 and i % 10 = 0..1 or v = 0 and i % 10 = 5..9 or v = 0 and i % 100 = 12..14
+month 1: stycznia, styczeń, sty
+month 2: lutego, luty, lut
+month 3: marca, marzec, mar
+month 4: kwietnia, kwiecień, kwi
+month 5: maja, maj
+month 6: czerwca, czerwiec, cze
+month 7: lipca, lipiec, lip
+month 8: sierpnia, sierpień, sie
+month 9: września, wrzesień, wrz
+month 10: października, październik, paź
+month 11: listopada, listopad, lis
+month 12: grudnia, grudzień, gru
+weekday 1: poniedziałek, pon., pon
+last-weekday 1: w zeszły poniedziałek
+this-weekday 1: w ten poniedziałek
+next-weekday 1: w przyszły poniedziałek
+weekday 2: wtorek, wt., wt
+last-weekday 2: w zeszły wtorek
+this-weekday 2: w ten wtorek
+next-weekday 2: w przyszły wtorek
+weekday 3: środa, śr., śr, środę
+last-weekday 3: w zeszłą środę
+this-weekday 3: w tę środę
+next-weekday 3: w przyszłą środę
+weekday 4: czwartek, czw., czw
+last-weekday 4: w zeszły czwartek
+this-weekday 4: w ten czwartek
+next-weekday 4: w przyszły czwartek
+weekday 5: piątek, pt., pt
+last-weekday 5: w zeszły piątek
+this-weekday 5: w ten piątek
+next-weekday 5: w przyszły piątek
+weekday 6: sobota, sob., sob, sobotę
+last-weekday 6: w zeszłą sobotę
+this-weekday 6: w tę sobotę
+next-weekday 6: w przyszłą sobotę
+weekday 7: niedziela, niedz., niedz, niedzielę
+last-weekday 7: w zeszłą niedzielę
+this-weekday 7: w tę niedzielę
+next-weekday 7: w przyszłą niedzielę
+from-today 0: dzisiaj
+from-today 1: jutro
+from-today 2: pojutrze
+from-today -1: wczoraj
+from-today -2: przedwczoraj
+before-noon: AM
+after-noon: PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: one=za {0} rok;few=za {0} lata;many=za {0} lat;za {0} roku
+ahead day: one=za {0} dzień;few=za {0} dni;many=za {0} dni;za {0} dnia
+ahead hour: one=za {0} godzinę;many=za {0} godzin;za {0} godziny
+ahead minute: one=za {0} minutę;many=za {0} minut;za {0} minuty
+ahead second: one=za {0} sekundę;many=za {0} sekund;za {0} sekundy
+passed year: one={0} rok temu;few={0} lata temu;many={0} lat temu;{0} roku temu
+passed day: one={0} dzień temu;few={0} dni temu;many={0} dni temu;{0} dnia temu
+passed hour: one={0} godzinę temu;many={0} godzin temu;{0} godziny temu
+passed minute: one={0} minutę temu;many={0} minut temu;{0} minuty temu
+passed second: one={0} sekundę temu;many={0} sekund temu;{0} sekundy temu
+number 0: zero, zera, zeru, zerem, zerze
+number 1: jeden, jedna, jedno, jednego, jednej, jednemu, jedną, jednym
+number 2: dwa, dwaj, dwie, dwóch, dwóm, dwoma, dwiema
+number 3: trzy, trzej, trzech, trzem, trzema
+number 4: cztery, czterej, czterech, czterem, czterema
+number 5: pięć, pięciu, pięcioma
+number 6: sześć, sześciu, sześcioma
+number 7: siedem, siedmiu, siedmioma
+number 8: osiem, ośmiu, ośmioma
+number 9: dziewięć, dziewięciu, dziewięcioma
+number 10: dziesięć, dziesięciu, dziesięcioma
+number 11: jedenaście, jedenastu, jedenastoma
+number 12: dwanaście, dwunastu, dwunastoma
+number 13: trzynaście, trzynastu, trzynastoma
+number 14: czternaście, czternastu, czternastoma
+number 15: piętnaście, piętnastu, piętnastoma
+number 16: szesnaście, szesnastu, szesnastoma
+number 17: siedemnaście, siedemnastu, siedemnastoma
+number 18: osiemnaście, osiemnastu, osiemnastoma
+number 19: dziewiętnaście, dziewiętnastu, dziewiętnastoma
+number 20: dwadzieścia, dwudziestu, dwudziestoma
+number 30: trzydzieści, trzydziestu, trzydziestoma
+number 40: czterdzieści, czterdziestu, czterdziestoma
+number 50: pięćdziesiąt, pięćdziesięciu, pięćdziesięcioma
+number 60: sześćdziesiąt, sześćdziesięciu, sześćdziesięcioma
+number 70: siedemdziesiąt, siedemdziesięciu, siedemdziesięcioma
+number 80: osiemdziesiąt, osiemdziesięciu, osiemdziesięcioma
+number 90: dziewięćdziesiąt, dziewięćdziesięciu, dziewięćdziesięcioma
+number 100: sto, stu
+number 200: dwieście, dwustu
+number 300: trzysta, trzystu
+number 400: czterysta, czterystu
+number 500: pięćset, pięciuset
+number 600: sześćset, sześciuset
+number 700: siedemset, siedmiuset
+number 800: osiemset, ośmiuset
+number 900: dziewięćset, dziewięciuset

@@ -2,21 +2,26 @@
 silent: ist, sind, wie viel, wie viele, wieviel, was ist, was sind, das, der, die, den, dem, des, in Worten, umrechnen, bitte
 # --- words of rules
 per: pro, je, die, der, das
+per-after: -
 for: für
+for-after: -
 over: über
 in: in, sind, ist, entspricht, entsprechen
 to: nach, zu
 into: -
 of: von, vom
+of-after: -
 on: auf
 off: Rabatt auf, Nachlass auf
 percent-off: -
-off-after: -
+off-after: Rabatt, Nachlass, Skonto
+off-before: Rabatt von
 by: mal, x
 choose: über
 at: um, bei, zu, zu je, mit, am, à
+at-after: -
 article: ein, eine, einen, einem, einer
-each: jede, jeden, jedes, jeder
+each: am, jede, jeden, jedes, jeder
 percent: Prozent, vH
 percent-before: -
 of-reversed: -
@@ -42,14 +47,28 @@ decimal-mark: Komma
 # --- dates and times
 ordinal: .
 era: -
-now: jetzt, Uhrzeit, aktuelle Uhrzeit, wie spät ist es, Zeit
+now: jetzt, Uhrzeit, aktuelle Uhrzeit, wie spät ist es, Zeit, wie spät, wie viel Uhr, wieviel Uhr, wie viel Uhr ist es
 noon: Mittag, mittags
 midnight: Mitternacht
-before-noon: vormittags, morgens, Uhr morgens, Uhr vormittags, Uhr früh, nachts, Uhr nachts
+before-noon: vormittags, morgens, Uhr morgens, Uhr vormittags, Uhr früh
 after-noon: nachmittags, abends, Uhr nachmittags, Uhr abends
+night: nachts, Uhr nachts
 oclock: Uhr
-and-half: -
+oclock-before: um
+and-half: einhalb
 past-oclock: -
+half-past 12: halb eins, halb 1
+half-past 1: halb zwei, halb 2
+half-past 2: halb drei, halb 3
+half-past 3: halb vier, halb 4
+half-past 4: halb fünf, halb 5
+half-past 5: halb sechs, halb 6
+half-past 6: halb sieben, halb 7
+half-past 7: halb acht, halb 8
+half-past 8: halb neun, halb 9
+half-past 9: halb zehn, halb 10
+half-past 10: halb elf, halb 11
+half-past 11: halb zwölf, halb 12
 zone-before: -
 zone-after: Zeit, Ortszeit
 this: dieser, diesen, dieses, diesem, diese
@@ -59,7 +78,7 @@ place-ending: er>
 place Vienna: Wiener
 # --- arithmetic
 plus: plus
-minus: minus, abzüglich
+minus: minus, abzüglich, mit
 times: mal, multipliziert mit
 divided-by: durch, geteilt durch, dividiert durch
 to-the-power-of: hoch, zur Potenz

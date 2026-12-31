@@ -1,0 +1,334 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|요타|
+^zetta|제타|
+^exa|엑사|
+^peta|페타|
+^tera|테라|
+^giga|기가|
+^mega|메가|
+^kilo|킬로|
+^hecto|헥토|
+^deca|데카|
+^deci|데시|
+^centi|센티|
+^milli|밀리|
+^micro|마이크로|μ
+^nano|나노|
+^pico|피코|
+^femto|펨토|
+^atto|아토|
+^zepto|젭토|
+^yocto|욕토|
+^kibi|키비|
+^mebi|메비|
+^gibi|기비|
+^tebi|테비|
+^pebi|페비|
+^exbi|엑스비|
+meter|미터||
+mile|마일||
+yard|야드||
+foot|피트||
+inch|인치||
+furlong|펄롱|fur|fur
+fathom|패덤|fth|fth,fm
+nautical-mile|해리||
+light-year|광년||
+astronomical-unit|천문 단위|au|au
+parsec|파섹||
+gram|그램||
+ounce|온스||
+pound|파운드||
+stone|스톤|st|st
+tonne|메트릭 톤||
+short-ton|톤|tn|tn
+troy-ounce|트로이 온스|oz t|oz t
+carat|캐럿|CD|CD
+grain|그레인|grain|grain
+solar-mass|태양 질량||
+liter|리터||
+cup|컵|컵|
+gallon|갤런||
+imperial-gallon|영국식 갤런|gal Imp.|gal Imp.,Imp. gal
+fluid-ounce|액량 온스||
+pint|파인트||
+quart|쿼트||
+tablespoon|테이블스푼||
+teaspoon|티스푼||
+bushel|부셸||
+oil-barrel|배럴||
+acre-foot|에이커 피트|ac ft|ac ft
+acre|에이커|ac|ac
+hectare|헥타르||
+dunam|두남|두남|
+second|초|초|
+minute|분|분|
+hour|시간|시간|
+day|일|일|
+week|주|주|
+month|개월|개월|
+year|년|년|
+century|세기|C|C
+celsius|섭씨||
+fahrenheit|화씨||
+kelvin|켈빈||
+knot|노트|kn|kn
+light-speed|광속|light|light
+standard-gravity|중력가속도|G|G,g-force
+newton|뉴턴||
+pound-force|파운드포스||
+kilogram-force|킬로그램힘||
+newton-meter|뉴턴미터|N⋅m|N⋅m
+joule|줄|줄|
+calorie|칼로리||
+kilocalorie|킬로칼로리||
+electronvolt|전자볼트||
+btu|영국 열량 단위|Btu|Btu
+therm|alone=미국 섬;섬|섬|
+watt|와트||+w
+horsepower|마력||
+pascal|파스칼||
+bar|바||
+millimeter-mercury|수은주밀리미터||
+inch-mercury|수은주인치||
+byte|바이트|byte|byte
+bit|비트||
+hertz|헤르츠||
+revolution|회전||
+radian|라디안||
+degree|도||
+arcminute|분각|′|′
+arcsecond|각초|″|″
+ampere|암페어||+amp
+volt|볼트||
+ohm|옴||+ohm
+farad|패럿||
+coulomb|쿨롬||
+sievert|시버트||
+gray|그레이||
+becquerel|베크렐||
+lumen|루멘||
+candela|칸델라||
+lux|룩스||
+liter-per-100-km|100킬로미터당 리터|L/100km|L/100km
+kilowatt-hour-per-100-km|100킬로미터당 킬로와트시|kWh/100km|kWh/100km
+item|alone=항목;개 항목|개 항목|
+kilowatt-hour|킬로와트시|kWh|kWh
+>kilometer^2|제곱킬로미터,km²
+>meter^2|제곱미터,m²
+>centimeter^2|제곱센티미터,cm²
+>mile^2|제곱마일,mi²
+>yard^2|제곱야드,yd²
+>foot^2|제곱피트,ft²
+>inch^2|제곱인치,in²
+>kilometer^3|세제곱킬로미터,km³
+>meter^3|세제곱미터,m³
+>centimeter^3|세제곱센티미터,cm³
+>mile^3|세제곱마일,mi³
+>yard^3|세제곱야드,yd³
+>foot^3|세제곱피트,ft³
+>inch^3|세제곱인치,in³
+>kilometer/hour|시간당 킬로미터,=km/h
+>meter/second|미터 매 초,=m/s
+>mile/hour|시간당 마일,=mi/h
+>meter/second^2|미터 매 초 제곱,=m/s²
+>mile/gallon|갤런당 마일,=mpg
+>mile/imperial-gallon|영국식 갤런당 마일,=mpg Imp.
+>liter/kilometer|킬로미터당 리터,L/km
+>pound-force/inch^2|제곱인치당 파운드,=psi
+>/second|<초당
+>/minute|<분당
+>/hour|<시간당
+>/day|<일당
+>/week|<주당
+>/month|<월당
+>/year|<연당
+>/kilogram|<킬로그램당
+=USD||미국 달러,달러
+=EUR||유로
+=JPY||일본 엔화,엔화
+=GBP||영국 파운드,파운드
+=CNY||중국 위안화,위안화
+=CHF||스위스 프랑,프랑
+=AUD||호주 달러,달러
+=CAD||캐나다 달러,달러
+=HKD||홍콩 달러,달러
+=SGD||싱가포르 달러,달러
+=INR||인도 루피,루피
+=KRW||대한민국 원
+=SEK||스웨덴 크로나,크로나
+=NZD||뉴질랜드 달러,달러
+=MXN||멕시코 페소,페소
+=NOK||노르웨이 크로네,크로네
+=TWD||신 타이완 달러,달러
+=BRL||브라질 레알,레알
+=ZAR||남아프리카 랜드,랜드
+=PLN||폴란드 즈워티,즈워티
+=DKK||덴마크 크로네,크로네
+=IDR||인도네시아 루피아,루피아
+=TRY||튀르키예 리라,리라
+=THB||태국 바트,바트
+=ILS||이스라엘 신권 세켈,세켈
+=HUF||헝가리 포린트,포린트
+=CZK||체코 코루나,코루나
+=CLP||칠레 페소,페소
+=PHP||필리핀 페소,페소
+=COP||콜롬비아 페소,페소
+=MYR||말레이시아 링깃,링깃
+=AED||아랍에미리트 디르함,디르함
+=SAR||사우디아라비아 리얄,리얄
+=RON||루마니아 레우,레우
+=PEN||페루 솔
+=BGN||불가리아 레프,레프
+=RUB||러시아 루블,루블
+=ARS||아르헨티나 페소,페소
+=BHD||바레인 디나르,디나르
+=PKR||파키스탄 루피,루피
+=NGN||나이지리아 나이라,나이라
+=BDT||방글라데시 타카,타카
+=XOF||서아프리카 CFA 프랑,프랑
+=ETB||에티오피아 비르,비르
+=CDF||콩고 프랑,프랑
+=EGP||이집트 파운드,파운드
+=VND||베트남 동
+=IRR||이란 리얄,리얄
+=TZS||탄자니아 실링,실링
+=XAF||중앙아프리카 CFA 프랑,프랑
+=KES||케냐 실링,실링
+=MMK||미얀마 키얏,키얏
+=SDG||수단 파운드,파운드
+=UGX||우간다 실링,실링
+=DZD||알제리 디나르,디나르
+=IQD||이라크 디나르,디나르
+=AFN||아프가니스탄 아프가니,아프가니
+=MAD||모로코 디르함,디르함
+=AOA||앙골라 콴자,콴자
+=UZS||우즈베키스탄 숨
+=UAH||우크라이나 그리브나,그리브나
+=GHS||가나 세디,세디
+=MZN||모잠비크 메티칼,메티칼
+=YER||예멘 리알,리알
+=VES||베네수엘라 볼리바르,볼리바르
+=NPR||네팔 루피,루피
+=MGA||마다가스카르 아리아리,아리아리
+=KPW||조선 민주주의 인민 공화국 원
+=SYP||시리아 파운드,파운드
+=LKR||스리랑카 루피,루피
+=MWK||말라위 콰차,콰차
+=ZMW||잠비아 콰차,콰차
+=KZT||카자흐스탄 텡게,텡게
+=GTQ||과테말라 케트살,케트살
+=ZWG||짐바브웨 골드
+=KHR||캄보디아 리엘,리엘
+=JOD||요르단 디나르,디나르
+=GNF||기니 프랑,프랑
+=RWF||르완다 프랑,프랑
+=BIF||부룬디 프랑,프랑
+=SOS||소말리아 실링,실링
+=SSP||남수단 파운드,파운드
+=BOB||볼리비아 볼리비아노,볼리비아노
+=TND||튀니지 디나르,디나르
+=HTG||아이티 구르드,구르드
+=CUP||쿠바 페소,페소
+=DOP||도미니카 페소,페소
+=AZN||아제르바이잔 마나트,마나트
+=TJS||타지키스탄 소모니,소모니
+=PGK||파푸아뉴기니 키나,키나
+=HNL||온두라스 렘피라,렘피라
+=BYN||벨라루스 루블,루블
+=SLE||시에라리온 리온,리온
+=LAK||라오스 키프,키프
+=PYG||파라과이 과라니,과라니
+=LYD||리비아 디나르,디나르
+=NIO||니카라과 코르도바,코르도바
+=RSD||세르비아 디나르,디나르
+=ERN||에리트레아 낙파,낙파
+=KGS||키르기스스탄 솜
+=TMT||투르크메니스탄 마나트,마나트
+=LRD||라이베리아 달러,달러
+=LBP||레바논 파운드,파운드
+=CRC||코스타리카 콜론,콜론
+=GEL||조지아 라리,라리
+=PAB||파나마 발보아,발보아
+=MRU||모리타니 우기야,우기야
+=OMR||오만 리알,리알
+=BAM||보스니아-헤르체고비나 태환 마르크,마르크
+=MDL||몰도바 레이,레이
+=UYU||우루과이 페소,페소
+=MNT||몽골 투그릭,투그릭
+=KWD||쿠웨이트 디나르,디나르
+=ALL||알바니아 레크,레크
+=AMD||아르메니아 드람,드람
+=JMD||자메이카 달러,달러
+=NAD||나미비아 달러,달러
+=QAR||카타르 리얄,리얄
+=GMD||감비아 달라시,달라시
+=BWP||보츠와나 풀라,풀라
+=LSL||레소토 로티,로티
+=MKD||마케도니아 디나르,디나르
+=TTD||트리니다드 토바고 달러,달러
+=MUR||모리셔스 루피,루피
+=SZL||스와질란드 릴랑게니,릴랑게니
+=DJF||지부티 프랑,프랑
+=FJD||피지 달러,달러
+=KMF||코모르 프랑,프랑
+=BTN||부탄 눌투눔,눌투눔
+=GYD||가이아나 달러,달러
+=SBD||솔로몬 제도 달러,달러
+=SRD||수리남 달러,달러
+=MOP||마카오 파타카,파타카
+=XCD||동카리브 달러,달러
+=XPF||CFP 프랑,프랑
+=CVE||카보베르데 에스쿠도,에스쿠도
+=BND||부루나이 달러,달러
+=BZD||벨리즈 달러,달러
+=BSD||바하마 달러,달러
+=MVR||몰디브 제도 루피아,루피아
+=ISK||아이슬란드 크로나,크로나
+=VUV||바누아투 바투,바투
+=BBD||바베이도스 달러,달러
+=STN||상투메 프린시페 도브라,도브라
+=WST||서 사모아 탈라,탈라
+=XCG||카리브 길더,길더
+=AWG||아루바 플로린,플로린
+=TOP||통가 파앙가,파앙가
+=SCR||세이셸 루피,루피
+=BMD||버뮤다 달러,달러
+=KYD||케이맨 제도 달러,달러
+=GIP||지브롤터 파운드,파운드
+=SHP||세인트헬레나 파운드,파운드
+=FKP||포클랜드제도 파운드,파운드
+=ANG||네덜란드령 안틸레스 길더,길더
+=ATS||호주 실링,실링
+=BEF||벨기에 프랑,프랑
+=CUC||쿠바 태환 페소,페소
+=CYP||싸이프러스 파운드,파운드
+=DEM||독일 마르크,마르크
+=EEK||에스토니아 크룬,크룬
+=ESP||스페인 페세타,페세타
+=FIM||핀란드 마르카,마르카
+=FRF||프랑스 프랑,프랑
+=GRD||그리스 드라크마,드라크마
+=HRK||크로아티아 쿠나,쿠나
+=IEP||아일랜드 파운드,파운드
+=ITL||이탈리아 리라,리라
+=LTL||리투아니아 리타,리타
+=LUF||룩셈부르크 프랑,프랑
+=LVL||라트비아 라트,라트
+=MGF||마다가스카르 프랑,프랑
+=MTL||몰타 리라,리라
+=MZM||고 모잠비크 메티칼,메티칼
+=NLG||네델란드 길더,길더
+=PTE||포르투갈 에스쿠도,에스쿠도
+=ROL||루마니아 레이,레이
+=SDD||수단 디나르,디나르
+=SIT||슬로베니아 톨라르,톨라르
+=SKK||슬로바키아 코루나,코루나
+=SRG||수리남 길더,길더
+=SVC||엘살바도르 콜론,콜론
+=XAG||은화
+=XAU||금
+=XDR||특별인출권
+=XPD||팔라듐
+=XPT||백금
+=ZWD||짐바브웨 달러,달러

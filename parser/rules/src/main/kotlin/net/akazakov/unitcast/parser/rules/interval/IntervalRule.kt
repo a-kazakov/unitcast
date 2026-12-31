@@ -11,9 +11,14 @@ import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.RulePart
+import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.rule.SignPart
 import net.akazakov.unitcast.parser.core.rule.Trigger
+import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.tree.DateValue
+import net.akazakov.unitcast.parser.core.tree.Moment
 import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 
@@ -25,6 +30,7 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
  * | `a to b`, `a until b` | b − a |
  * | `from a to b`, `from a until b` | b − a |
  * | `between a and b` | b − a |
+ * | `until b` and a unit before it, at the beginning | b − now, in this unit; a time of day is the next one |
  * | `a - b`, two times of day without a zone, a before b | b − a |
  *
  * If both are times of day without a zone and b is before a, b is on the next day. Two equal times are no
@@ -49,6 +55,7 @@ public object IntervalRule : ContextRule {
             },
             LiteralPart(setOf(from, to, until)) { scope -> readPhrase(scope, from, listOf(to, until)) },
             LiteralPart(setOf(between, and)) { scope -> readPhrase(scope, between, listOf(and)) },
+            LiteralPart(setOf(until), ::readFromNow),
         )
 
     private fun infix(role: WordRole): RulePart =
@@ -57,6 +64,29 @@ public object IntervalRule : ContextRule {
         }
 
     private fun Operand.isBefore(other: Operand): Boolean = (node as TimeOfDay).time < (other.node as TimeOfDay).time
+
+    /** The time from now, or from today before a day, as in `zorks until b`. */
+    private fun readFromNow(scope: LiteralScope): List<LiteralMatch> =
+        if (scope.start > 0) emptyList() else scope.unitsAt(0).flatMap { unit -> readFromNow(scope, unit) }
+
+    private fun readFromNow(scope: LiteralScope, unit: ScopeMatch<WrittenUnit>): List<LiteralMatch> {
+        val word = scope.roleAt(unit.end, until) ?: return emptyList()
+        val here = scope.span(0, word.end)
+        val now = scope.context.now.toLocalDateTime()
+        val today = Operand(DateValue(now.toLocalDate(), here), ValueType.Day)
+        val moment = Operand(Moment(now, scope.context.here, here), ValueType.Moment)
+        return scope.expressionsAt(word.end).mapNotNull { end ->
+            unit.toLiteral(end) { shown, value ->
+                val start = if (value.node is DateValue) today else moment
+                val target = shown.toTarget()?.takeIf { value.type.isMoment }
+                target?.let {
+                    scope.context.moments.interval(start, scope.context.moments.next(value)).then { time ->
+                        scope.context.algebra.convert(time, it, scope.span(0, end.end))
+                    }
+                }
+            }
+        }
+    }
 
     /** A phrase that [opens] with one word and has one of the [middles] between its two moments. */
     private fun readPhrase(scope: LiteralScope, opens: WordRole, middles: List<WordRole>): List<LiteralMatch> {

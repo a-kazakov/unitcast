@@ -1,0 +1,346 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+^yotta|yotta|
+^zetta|zetta|
+^exa|exa|
+^peta|peta|
+^tera|tera|
+^giga|giga|
+^mega|mega|
+^kilo|kilô|
+^hecto|hecto|
+^deca|deka|
+^deci|đềxi|
+^centi|xenti|
+^milli|mili|
+^micro|micrô|μ
+^nano|nano|
+^pico|picô|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|yocto|
+^kibi|kibi|
+^mebi|mebi|
+^gibi|gibi|
+^tebi|tebi|
+^pebi|pebi|
+^exbi|exbi|
+meter|mét||
+mile|dặm|dặm|
+yard|yard||
+foot|feet||
+inch|inch|inch|
+furlong|fulông|fur|fur
+fathom|sải|fth|fth,fm
+nautical-mile|hải lý||
+light-year|năm ánh sáng||
+astronomical-unit|đơn vị thiên văn|au|au
+parsec|parsec||
+chain|chain|chain|
+rod|rod|rod|
+gram|gam||
+ounce|aoxơ||
+pound|pao||
+stone|st|st|
+tonne|tấn hệ mét||
+short-ton|tấn|tn|tn
+troy-ounce|troi aoxơ|ozt|ozt
+carat|carat|CT|CT,cara
+grain|gren|gren|
+slug|slug|slug|
+solar-mass|trọng lượng mặt trời||
+liter|lít||+l
+cup|tách|tách|
+gallon|gallon||
+imperial-gallon|gallon Anh|gal Anh|gal Anh
+fluid-ounce|aoxơ chất lỏng||
+pint|panh||
+imperial-pint|alone=pint Imp.;pt Imp.|pt Imp.|
+quart|quart||
+tablespoon|muỗng canh|muỗng canh|
+teaspoon|muỗng cà phê|muỗng cà phê|
+bushel|bu||
+oil-barrel|thùng|thùng|
+acre-foot|ac ft|ac ft|
+acre|mẫu|mẫu|
+hectare|héc-ta||
+dunam|dunam|dunam|
+second|giây|giây|
+minute|phút|phút|
+hour|tiếng|tiếng|
+day|ngày|ngày|
+week|tuần|tuần|
+fortnight|alone=fortnight;fw|fw|
+month|tháng|tháng|
+year|năm|năm|
+decade|thập kỷ|thập kỷ|
+century|thế kỷ|thế kỷ|
+celsius|độ C||
+fahrenheit|độ F||
+kelvin|độ K||
+rankine|°R||
+knot|hải lý/giờ|kn|kn
+light-speed|ánh sáng|ánh sáng|
+standard-gravity|lực g|G|G
+newton|newton||
+pound-force|pound lực||pound-lực
+kilogram-force|lực kilôgam||
+poundal|pdl||
+dyne|dyn||
+newton-meter|newton-mét|N⋅m|N⋅m
+pound-foot|pound-feet|lbf⋅ft|lbf⋅ft
+joule|jun||
+calorie|calo||
+kilocalorie|kilôcalo||
+electronvolt|electronvôn||
+btu|đơn vị nhiệt Anh|Btu|Btu
+therm|đơn vị nhiệt Mỹ|therm Mỹ|therm Mỹ
+watt|oát||
+horsepower|mã lực||
+pascal|Pa||
+bar|bar||
+atmosphere|átmốtphe||
+millimeter-mercury|milimét thủy ngân|mm Hg|mm Hg
+inch-mercury|inch thủy ngân||
+byte|byte|byte|
+bit|bit||
+hertz|Hz||
+revolution|vòng|vòng|
+radian|radian||
+degree|độ||
+ampere|ampe||
+volt|vôn||+v
+ohm|ôm||
+farad|fara||
+coulomb|coulomb||
+sievert|sievert||
+gray|gray||
+becquerel|becquerel||
+lumen|lumen||
+candela|candela||
+lux|lux||
+liter-per-100-km|alone=lít/100km;l/100km|l/100km|
+kilowatt-hour-per-100-km|kWh/100km|kWh/100km|
+item|mục|mục|
+hectoliter|hectôlít|hL|hL
+millisecond|mili giây|mili giây|
+microsecond|micrô giây|micrô giây|
+nanosecond|nano giây|nano giây|
+kilobyte|kilobyte|kB|kB
+kilobit|kilobit|kb|kb
+kilojoule|kilô jun|kJ|kJ
+kilowatt-hour|kilôoát giờ|kWh|kWh
+megawatt|Megaoát|MW|MW
+milliampere|mili ampe|mA|mA
+kilohertz|kHz|kHz|
+megahertz|MHz|MHz|
+gigahertz|GHz|GHz|
+millibar|millibar|mbar|mbar
+hectopascal|héctô pascal|hPa|hPa
+kilopascal|alone=kilô pascal;kPa|kPa|
+megapascal|mêga pascal|MPa|MPa
+>kilometer^2|kilômét vuông,km²
+>meter^2|mét vuông,m²
+>centimeter^2|xentimét vuông,cm²
+>mile^2|dặm vuông,mi²
+>yard^2|yard vuông,yd²
+>foot^2|feet vuông,ft²
+>inch^2|inch vuông,in²
+>kilometer^3|kilômét khối,km³
+>meter^3|mét khối,m³
+>centimeter^3|xentimét khối,cm³
+>mile^3|dặm khối,mi³
+>yard^3|yard khối,yd³
+>foot^3|foot khối,ft³
+>inch^3|inch khối,in³
+>kilometer/hour|kilômét/giờ,=km/h
+>meter/second|mét/giây,=m/s
+>mile/hour|dặm/giờ,=mph,mi/h
+>meter/second^2|mét/giây bình phương,=m/s²
+>mile/gallon|dặm/gallon,=mpg
+>mile/imperial-gallon|=mpg Imp.,dặm/galông Anh
+>liter/kilometer|lít/km,=l/km
+>pound-force/inch^2|pound/inch vuông,=psi
+=USD||Đô la Mỹ,đô la Mỹ
+=EUR||Euro,euro
+=JPY||Yên Nhật,yên Nhật
+=GBP||Bảng Anh,bảng Anh
+=CNY||Nhân dân tệ,nhân dân tệ
+=CHF||Franc Thụy sĩ,franc Thụy sĩ
+=AUD||Đô la Australia,đô la Australia
+=CAD||Đô la Canada,đô la Canada
+=HKD||Đô la Hồng Kông,đô la Hồng Kông
+=SGD||Đô la Singapore,đô la Singapore
+=INR||Rupee Ấn Độ,rupee Ấn Độ
+=KRW||Won Hàn Quốc,won Hàn Quốc
+=SEK||Krona Thụy Điển,krona Thụy Điển
+=NZD||Đô la New Zealand,đô la New Zealand
+=MXN||Peso Mexico,peso Mexico
+=NOK||Krone Na Uy,krone Na Uy
+=TWD||Đô la Đài Loan mới,đô la Đài Loan mới
+=BRL||Real Braxin,real Braxin
+=ZAR||Rand Nam Phi,rand Nam Phi
+=PLN||Zloty Ba Lan,zloty Ba Lan
+=DKK||Krone Đan Mạch,krone Đan Mạch
+=IDR||Rupiah Indonesia,rupiah Indonesia
+=TRY||Lia Thổ Nhĩ Kỳ
+=THB||Bạt Thái Lan,bạt Thái Lan
+=ILS||Sheqel Israel mới,sheqel Israel mới
+=HUF||Forint Hungary,forint Hungary
+=CZK||Koruna Cộng hòa Séc,koruna Cộng hòa Séc
+=CLP||Peso Chile,peso Chile
+=PHP||Peso Philipin,peso Philipin
+=COP||Peso Colombia,peso Colombia
+=MYR||Ringgit Malaysia,ringgit Malaysia
+=AED||Dirham UAE,dirham UAE
+=SAR||Riyal Ả Rập Xê-út,riyal Ả Rập Xê-út
+=RON||Leu Romania,leu Romania
+=PEN||Sol Peru,sol Peru
+=BGN||Lev Bulgaria,lev Bulgaria
+=RUB||Rúp Nga,rúp Nga
+=ARS||Peso Argentina,peso Argentina
+=BHD||Dinar Bahrain,dinar Bahrain
+=PKR||Rupee Pakistan,rupee Pakistan
+=NGN||Naira Nigeria,naira Nigeria
+=BDT||Taka Bangladesh,taka Bangladesh
+=XOF||Franc CFA Tây Phi,franc CFA Tây Phi
+=ETB||Birr Ethiopia,birr Ethiopia
+=CDF||Franc Congo,franc Congo
+=EGP||Bảng Ai Cập,bảng Ai Cập
+=VND||Đồng Việt Nam,đồng Việt Nam
+=IRR||Rial Iran,rial Iran
+=TZS||Shilling Tanzania,shilling Tanzania
+=XAF||Franc CFA Trung Phi,franc CFA Trung Phi
+=KES||Shilling Kenya,shilling Kenya
+=MMK||Kyat Myanma,kyat Myanma
+=SDG||Bảng Sudan,bảng Sudan
+=UGX||Shilling Uganda,shilling Uganda
+=DZD||Dinar Algeria,dinar Algeria
+=IQD||Dinar Iraq,dinar Iraq
+=AFN||Afghani Afghanistan
+=MAD||Dirham Ma-rốc,dirham Ma-rốc
+=AOA||Kwanza Angola,kwanza Angola
+=UZS||Som Uzbekistan,som Uzbekistan
+=UAH||Hryvnia Ukraina,hryvnia Ukraina
+=GHS||Cedi Ghana,cedi Ghana
+=MZN||Metical Mozambique,metical Mozambique
+=YER||Rial Yemen,rial Yemen
+=VES||Bolívar Venezuela,bolívar Venezuela
+=NPR||Rupee Nepal,rupee Nepal
+=MGA||Ariary Madagascar,ariary Madagascar
+=KPW||Won Triều Tiên,won Triều Tiên
+=SYP||Bảng Syria,bảng Syria
+=LKR||Rupee Sri Lanka,rupee Sri Lanka
+=MWK||Kwacha Malawi,kwacha Malawi
+=ZMW||Kwacha Zambia,kwacha Zambia
+=KZT||Tenge Kazakhstan,tenge Kazakhstan
+=GTQ||Quetzal Guatemala,quetzal Guatemala
+=ZWG||Zimbabwe Gold,Zimbabwe gold
+=KHR||Riel Campuchia,riel Campuchia
+=JOD||Dinar Jordan,dinar Jordan
+=GNF||Franc Guinea,franc Guinea
+=RWF||Franc Rwanda,franc Rwanda
+=BIF||Franc Burundi,franc Burundi
+=SOS||Shilling Somali,shilling Somali
+=SSP||Bảng Nam Sudan,bảng Nam Sudan
+=BOB||Boliviano Bolivia,boliviano Bolivia
+=TND||Dinar Tunisia,dinar Tunisia
+=HTG||Gourde Haiti,gourde Haiti
+=CUP||Peso Cuba,peso Cuba
+=DOP||Peso Dominica,peso Dominica
+=AZN||Manat Azerbaijan,manat Azerbaijan
+=TJS||Somoni Tajikistan,somoni Tajikistan
+=PGK||Kina Papua New Guinea,kina Papua New Guinea
+=HNL||Lempira Honduras,lempira Honduras
+=BYN||Rúp Belarus,rúp Belarus
+=SLE||Leone Sierra Leone,leone Sierra Leone
+=LAK||Kip Lào,kip Lào
+=PYG||Guarani Paraguay,guarani Paraguay
+=LYD||Dinar Libi,dinar Libi
+=NIO||Córdoba Nicaragua,córdoba Nicaragua
+=RSD||Dinar Serbia,dinar Serbia
+=ERN||Nakfa Eritrea,nakfa Eritrea
+=KGS||Som Kyrgyzstan,som Kyrgyzstan
+=TMT||Manat Turkmenistan,manat Turkmenistan
+=LRD||Đô la Liberia,đô la Liberia
+=LBP||Bảng Li-băng,bảng Li-băng
+=CRC||Colón Costa Rica,colón Costa Rica
+=GEL||Lari Georgia,lari Georgia
+=PAB||Balboa Panama,balboa Panama
+=MRU||Ouguiya Mauritania,ouguiya Mauritania
+=OMR||Rial Oman,rial Oman
+=MDL||Leu Moldova,leu Moldova
+=UYU||Peso Uruguay,peso Uruguay
+=MNT||Tugrik Mông Cổ,tugrik Mông Cổ
+=KWD||Dinar Kuwait,dinar Kuwait
+=ALL||Lek Albania,lek Albania
+=AMD||Dram Armenia,dram Armenia
+=JMD||Đô la Jamaica,đô la Jamaica
+=NAD||Đô la Namibia,đô la Namibia
+=QAR||Rial Qatar,rial Qatar
+=GMD||Dalasi Gambia,dalasi Gambia
+=BWP||Pula Botswana,pula Botswana
+=LSL||Loti Lesotho,loti Lesotho
+=MKD||Denar Macedonia,denar Macedonia
+=TTD||Đô la Trinidad và Tobago,đô la Trinidad và Tobago
+=MUR||Rupee Mauritius,rupee Mauritius
+=SZL||Lilangeni Swaziland,lilangeni Swaziland
+=DJF||Franc Djibouti,franc Djibouti
+=FJD||Đô la Fiji,đô la Fiji
+=KMF||Franc Comoros,franc Comoros
+=BTN||Ngultrum Bhutan,ngultrum Bhutan
+=GYD||Đô la Guyana,đô la Guyana
+=SBD||Đô la quần đảo Solomon,đô la Quần đảo Solomon
+=SRD||Đô la Suriname,đô la Suriname
+=MOP||Pataca Ma Cao,pataca Ma Cao
+=XCD||Đô la Đông Caribê,đô la Đông Caribê
+=XPF||Franc CFP,franc CFP
+=CVE||Escudo Cape Verde,escudo Cape Verde
+=BND||Đô la Brunei,đô la Brunei
+=BZD||Đô la Belize,đô la Belize
+=BSD||Đô la Bahamas,đô la Bahamas
+=MVR||Rufiyaa Maldives,rufiyaa Maldives
+=ISK||Króna Iceland,króna Iceland
+=VUV||Vatu Vanuatu,vatu Vanuatu
+=BBD||Đô la Barbados,đô la Barbados
+=STN||Dobra São Tomé và Príncipe,dobra São Tomé và Príncipe
+=WST||Tala Samoa,tala Samoa
+=XCG||Guilder Caribe,guilder Caribe
+=AWG||Florin Aruba,florin Aruba
+=TOP||Paʻanga Tonga,paʻanga Tonga
+=SCR||Rupee Seychelles,rupee Seychelles
+=BMD||Đô la Bermuda,đô la Bermuda
+=KYD||Đô la Quần đảo Cayman,đô la Quần đảo Cayman
+=GIP||Bảng Gibraltar,bảng Gibraltar
+=SHP||Bảng St. Helena,bảng St. Helena
+=FKP||Bảng Quần đảo Falkland,bảng Quần đảo Falkland
+=ANG||Guilder Antille Hà Lan,guilder Antille Hà Lan
+=ATS||Đồng Schiling Áo
+=BEF||Đồng Franc Bỉ
+=CUC||Peso Cuba có thể chuyển đổi,peso Cuba có thể chuyển đổi
+=CYP||Đồng Bảng Síp
+=DEM||Đồng Mark Đức
+=EEK||Crun Extônia
+=ESP||Đồng Peseta Tây Ban Nha
+=FIM||Đồng Markka Phần Lan
+=FRF||Franc Pháp
+=GRD||Drachma Hy Lạp
+=HRK||Kuna Croatia,kuna Croatia
+=IEP||Pao Ai-len
+=ITL||Lia Ý
+=LTL||Litas Lít-va,litas Lít-va
+=LUF||Đồng Franc Luxembourg
+=LVL||Lats Latvia,lats Latvia
+=MGF||Đồng Franc Magalasy
+=MTL||Lia xứ Man-tơ
+=NLG||Đồng Guilder Hà Lan
+=PTE||Đồng Escudo Bồ Đào Nha
+=SIT||Tôla Xlôvênia
+=SKK||Cuaron Xlôvác
+=SRG||Đồng Guilder Surinam
+=SVC||Colón El Salvador
+=XAG||Bạc
+=XAU||Vàng
+=XDR||Quyền Rút vốn Đặc biệt
+=XPD||Paladi
+=XPT||Bạch kim

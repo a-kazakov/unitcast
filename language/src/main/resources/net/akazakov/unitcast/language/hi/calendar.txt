@@ -1,5 +1,6 @@
 # From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
-locale: IN . , day 12
+locale: IN . , day 12 pairs
+latin: yes
 plural one: i = 0 or n = 1
 month 1: जनवरी, जन॰
 month 2: फ़रवरी, फ़र॰

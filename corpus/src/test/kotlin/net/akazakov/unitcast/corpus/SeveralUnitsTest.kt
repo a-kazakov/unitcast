@@ -18,7 +18,7 @@ import org.junit.jupiter.api.Test
 import java.math.BigDecimal
 import java.util.Random
 
-private const val PAIRS = 5_000
+private const val PAIRS = 10_000
 private val MAX_RATIO = Fraction.of(BigDecimal("1e12"))
 
 /** A target of several units works for the units of every kind. The data gives the pairs, the same ones in each run. */
@@ -81,6 +81,8 @@ class SeveralUnitsTest {
     fun `units of two dimensions are incompatible`() {
         val wrong = List(200) { pick(units).unit to pick(units).unit }
             .filter { (one, other) -> one.dimension != other.dimension }
+            // `degrees` alone go together with angles, and then a word is left over.
+            .filterNot { (_, other) -> RealWorld.nameOf(other).startsWith("degrees ") }
             .map { (one, other) ->
                 "5 ${RealWorld.nameOf(one)} in ${RealWorld.nameOf(one)} + ${RealWorld.nameOf(other)}"
             }

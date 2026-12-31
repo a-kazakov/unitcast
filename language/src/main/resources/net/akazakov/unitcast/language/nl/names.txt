@@ -1,0 +1,111 @@
+# Dutch names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*tonne|t,ton,tonnen
+*EUR-cent|cent,cents,centen
+*NLG|gulden,guldens
+*DEM|mark,marken
+*IRR|rial,rials
+*pound|pond,ponden
+*tablespoon|el
+>500 gram|pond,pondje
+>100 gram|ons,onsje
+>0.25 hour|kwartier,kwartiertje,kwartieren
+>0.5 hour|halfuur,half uur,halfuurtje,half uurtje
+>meter^3|kuub
+>centimeter^3|cc
+>revolution/minute|=rpm,tpm,toeren per minuut,omwentelingen per minuut
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+&week:wk,day:d,hour:u,minute:m,second:s|joined
+metric-horsepower|one=paardenkracht;paardenkrachten|pk|pk,pk's
+horsepower|one=Britse paardenkracht;Britse paardenkrachten|hp|hp
+decade|one=decennium;decennia||
+kilowatt-hour-per-100-km|kilowattuur per 100 kilometer|kWh/100 km|kWh/100km
+short-ton|Amerikaanse ton|one=Amerikaanse ton;Amerikaanse ton|short ton
+carat|karaat|ct|ct
+cup|one=kop;koppen|cup|cup,cups,kopje,kopjes
+imperial-gallon|Britse gallon|imp gal|imp gal
+imperial-pint|one=Britse pint;Britse pints|imp pt|imp pt
+fortnight|one=veertien dagen;alone=veertien dagen;periodes van veertien dagen||
+light-speed|one=lichtsnelheid;alone=lichtsnelheid;lichtsnelheden|c|
+pound-force|pondkracht|lbf|
+pound-foot|pound-foot|lb-ft|
+revolution|one=omwenteling;omwentelingen|omw|omw,toer,toeren
+turn|one=winding;windingen||
+degree|one=graad;graden|°|booggraad,booggraden
+arcminute|one=boogminuut;boogminuten|arcmin|
+arcsecond|one=boogseconde;boogseconden|arcsec|
+radian|one=radiaal;alone=radialen;radialen||
+hour|uur|uur|u,uren,u.
+watt-hour|wattuur|Wh|+wattuur
+ampere-hour|ampère-uur|Ah|+ampère-uur,+ampère-uren
+person|one=persoon;personen||mensen,mens,pers.
+user|one=gebruiker;gebruikers||
+piece|one=stuk;stuks|st.|st.,stuks,stukken
+item|one=artikel;artikelen||onderdeel,onderdelen
+token|one=token;tokens||
+decibel|one=decibel;decibel|dB|
+EUR-cent|one=eurocent;eurocent|ct|ct,eurocenten
+US-cent|one=Amerikaanse cent;Amerikaanse cent|¢|cent,cents
+penny|one=penny;pence||
+kopeck|one=kopeke;kopeken||
+beat|one=slag;slagen||
+millennium|one=millennium;millennia||
+angstrom|ångström|Å|
+long-ton|Britse ton||
+league|one=league;leagues||
+cubit|one=cubit;cubits||ellen
+hand|one=handbreedte;handbreedten||
+torr|torr|Torr|
+gradian|one=decimale graad;decimale graden|gon|
+curie|curie|Ci|
+roentgen|röntgen|R|
+ton-of-tnt|ton TNT|t TNT|
+ton-of-oil|ton olie-equivalent|toe|
+diopter|one=dioptrie;dioptrieën|dpt|
++kilogram|kilo,kilo's,kilos,kg's
++gram|gr,grammen
++tonne|ton,tonnen
++pound|pond,ponden,lb,lbs,pounds
++ounce|ounces
++mile|mijlen,mijltje
++foot|voeten
++inch|duim,inches
++meter|meters,mtr
++kilometer|kilometers
++centimeter|centimeters
++liter|liters
++pint|pints,pintje,pintjes
++gallon|gallons
++nautical-mile|nautische mijl,nautische mijlen,zeemijlen
++minute|minuutje
++second|sec,sec.,s
++day|dgn,etmaal,etmalen
++month|mnd,mnd.
++week|wk.
++year|jaren,jr.
++celsius|Celsius,graden C,graad C,graden,graad
++fahrenheit|Fahrenheit,graden F,graad F,graden,graad
++oil-barrel|vat,vaten
++tablespoon|eetl.
++teaspoon|theel.
++byte|bytes
++megabyte|mega,mb's
++gigabyte|gig,gigs
+>kilometer/hour|km/uur,kmh,kmu,km/h,kilometer/uur
+>mile/hour|mph,mijl/uur
+=USD||dollars,Amerikaanse dollars,US dollar
+=EUR||euro's,euros
+=GBP||ponden,Britse ponden,pond sterling,Engelse pond,Engelse ponden
+=CHF||franken,Zwitserse franken
+=AUD||Australische dollars
+=CAD||Canadese dollars
+=SEK||kronen
+=PLN||zloty's
+=TRY||Turkse lira's
+=RUB||roebels
+=BTC||bitcoin,bitcoins
++liter-per-100-km|l op 100 km,liter op 100 km,l per 100 km,liter per 100 km,liters per 100 km
+quintal|kwintaal||

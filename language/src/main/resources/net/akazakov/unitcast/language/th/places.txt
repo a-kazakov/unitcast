@@ -1,0 +1,1228 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Luanda|ลูอันดา
+Ouagadougou|วากาดูกู
+Bujumbura|บูจุมบูรา
+Porto-Novo|ปอร์โต-โนโว
+Gaborone|กาโบโรเน
+Kinshasa|กินชาซา
+Lubumbashi|ลูบัมบาชิ
+Bangui|บังกี
+Brazzaville|บราซซาวิล
+Abidjan|อาบีจาน
+Douala|ดูอาลา
+Djibouti|จิบูตี
+Algiers|แอลเจียร์
+Cairo|ไคโร|อียิปต์
+Laayoune|Laayoune|เอลไอย์อุง
+Addis Ababa|แอดดิสอาบาบา
+Libreville|ลีเบรอวิล
+Accra|อักกรา
+Banjul|บันจูล
+Conakry|โกนากรี
+Malabo|มาลาโบ
+Bissau, Guinea-Bissau|บิสเซา
+Nairobi|ไนโรเบีย|ไนโรบี|เคนยา
+Monrovia|มันโรเวีย
+Maseru|มาเซรู
+Tripoli, Libya|ตรีโปลี|ตริโปลี
+Casablanca|คาสซาบลางก้า|กาซาบล็องกา
+Bamako|บามาโก
+Nouakchott|นูแอกชอต
+Blantyre|แบลนไทร์
+Maputo|มาปูโต
+Windhoek|วินด์ฮุก
+Niamey|นีอาเมย์|นีอาเม
+Lagos, Nigeria|ลากอส|เลกอส
+Kigali|คิกาลี
+Khartoum|คาร์ทูม
+Freetown|ฟรีทาวน์
+Dakar|ดาการ์
+Mogadishu|โมกาดิชู
+Juba|จูบา
+São Tomé|เซาตูเม
+Mbabane|อัมบาบาเน
+N'Djamena|เอ็นจาเมนา
+Lomé|โลเม
+Tunis|ตูนิส
+Dar es Salaam|ดาร์เอสซาลาม|ดาร์-เอส-ซาลาม
+Kampala|คัมพาลา|กัมปาลา
+Johannesburg|โจฮันเนสเบอร์ก|โจฮันเนสเบิร์ก|แอฟริกาใต้
+Lusaka|ลูซากา
+Harare|ฮาราเร
+Antigua|แอนติกา
+Anguilla|แองกิลลา|แองกวิลลา
+San Juan, Puerto Rico|ซานฮวน
+Ushuaia|อูชูเอีย
+La Rioja|ลาริโอจา
+San Luis, Argentina|ซันลูอิส
+Salta|ซัลตา
+San Miguel de Tucumán|ซานมีเกลเดตูกูมัน|ทูคูแมน
+Mendoza|เมนดูซา|เมนโดซา
+Catamarca|กาตามาร์กา
+Córdoba, Argentina|คอร์โดบา|กอร์โดบา
+Buenos Aires|บัวโนสไอเรส|อาร์เจนตินา
+Aruba|อารูบา
+Barbados|บาร์เบโดส
+Saint Barthelemy|เซนต์บาร์เธเลมี
+La Paz, Bolivia|ลาปาซ
+Kralendijk|คราเลนดิจค์
+Rio Branco|รีโอบรังโก|รีอูบรังกู
+Porto Velho|ปอร์ตูเวลโย|โปร์ตูเวลยู
+Boa Vista|บัววีชตา
+Manaus|มาเนาส์
+Cuiabá|กุยาบา
+Santarém, Brazil|ซันตาเรม
+Campo Grande, Mato Grosso do Sul|กัมปูกรันดี|กังปูกรังจี
+Belém|เบเลง
+Araguaína|อารากัวนา
+Sao Paulo|เซาเปาลู
+Bahia|บาเยีย
+Fortaleza|ฟอร์ตาเลซา
+Maceió|มาเซโอ
+Recife|เรซีเฟ|เรซีฟี
+Nassau|แนสซอ
+Belize|เบลีซ
+Whitehorse|ไวต์ฮอร์ส
+Vancouver, British Columbia|แวนคูเวอร์
+Edmonton|เอดมันตัน
+Regina|ริไจนา
+Winnipeg|วินนิเพก
+Toronto|โทรอนโต
+Iqaluit|อีกวาลิต
+Halifax, Nova Scotia|แฮลิแฟกซ์
+St. John's, Canada|เซนต์จอนส์
+Punta Arenas|ปุนตาอาเรนัส
+Santiago|ซันติอาโก|ชิลี
+Bogota|โบโกตา|โคลอมเบีย
+Costa Rica|คอสตาริกา
+Havana|ฮาวานา
+Curacao|คูราเซา
+Dominica|โดมินิกา
+Santo Domingo|ซานโต โดมิงโก
+Guayaquil|กัวยากิล|กวายากิล
+Grenada|เกรนาดา|เกรเนดา
+Cayenne|กาแยน
+Guadeloupe|กวาเดอลูป
+Guatemala|กัวเตมาลา
+Guyana|กายอานา
+Tegucigalpa|เตกูซิกัลปา
+Port-au-Prince|ปอร์โตแปรงซ์
+Jamaica|จาเมกา
+Saint Lucia|เซนต์ลูเซีย
+Marigot|มาริโกต์|มารีโก
+Martinique|มาร์ตินีก
+Montserrat|มอนเซอร์รัต|มอนต์เซอร์รัต
+Tijuana|ทิฮัวนา|ตีฮัวนา
+Hermosillo|เอร์โมซีโย
+Ciudad Juárez|ซิวดัดฮัวเรซ
+Mazatlán|มาซาทลาน
+Chihuahua|ชีวาวา
+Monterrey|มอนเตร์เรย์|มอนเตรเรย์
+Mexico City|เม็กซิโกซิตี|เม็กซิโก
+Heroica Matamoros|Heroica Matamoros|มาตาโมรอส
+Mérida, Mexico|เมรีดา
+Cancún|แคนคุน|กังกุน
+Managua|มานากัว
+Panama|ปานามา
+Lima|ลิมา|เปรู
+Puerto Rico|เปอโตริโก|เปอร์โตริโก
+Asunción|อะซุนซิออง
+Paramaribo|ปารามาริโบ|ปารามารีโบ
+El Salvador|เอลซัลวาดอร์
+Port of Spain|พอร์ทออฟสเปน|พอร์ต-ออฟ-สเปน
+Anchorage|แองเคอเรจ
+Juneau|จูโน
+Los Angeles|ลอสแองเจลิส|ลอสแอนเจลิส
+Boise|บอยซี
+Phoenix|ฟินิกซ์|ฟีนิกซ์
+Denver|เดนเวอร์
+Chicago|ชิคาโก
+Indianapolis|อินเดียแนโพลิส
+Louisville|ลูส์วิลล์|ลุยส์วิลล์
+Detroit|ดีทรอยต์
+New York|นิวยอร์ก|นครนิวยอร์ก
+Montevideo|มอนเตวิเดโอ
+Caracas|คาราคัส|การากัส
+Dubai|ดูไบ|สหรัฐอาหรับเอมิเรตส์
+Kabul|คาบูล
+Yerevan|เยเรวาน
+Baku|บากู
+Dhaka|ดากา|ธากา|บังกลาเทศ
+Bahrain|บาห์เรน
+Bandar Seri Begawan|บันดาร์เสรีเบกาวัน|บรูไน
+Thimphu|ทิมพู
+Ürümqi|อุรุมชี
+Shanghai|เซี่ยงไฮ้
+Nicosia|นิโคเซีย
+Tbilisi|ทบิลิซิ
+Hong Kong|ฮ่องกง
+Jakarta|จาการ์ตา|อินโดนีเซีย
+Pontianak|พอนเทียนัก
+Makassar|มากัสซาร์
+Jayapura|จายาปุระ
+Jerusalem|เยรูซาเลม|อิสราเอล
+Kolkata|โกลกาตา
+Baghdad|แบกแดด
+Tehran|เตหะราน
+Amman|อัมมาน
+Tokyo|โตเกียว|ญี่ปุ่น
+Bishkek|บิชเคก
+Phnom Penh|พนมเปญ
+Pyongyang|เปียงยาง
+Seoul|โซล|เกาหลีใต้
+Kuwait|คูเวต
+Aktau|Aktau|อัคตาอู
+Oral|ออรัล
+Atyrau|อทีราว
+Aktobe|Aktobe|อัคโทบี
+Kostanay|กุสตาไน|คอสตาเนย์
+Qyzylorda|ไคซีลอร์ดา|คืยซิลออร์ดา
+Almaty|อัลมาตี
+Vientiane|เวียงจันทน์
+Beirut|เบรุต
+Colombo, Sri Lanka|โคลัมโบ
+Yangon|ย่างกุ้ง
+Ulaanbaatar|อูลานบาตอร์|มองโกเลีย
+Macau|มาเก๊า
+Kuala Lumpur|กัวลาลัมเปอร์|มาเลเซีย
+Kuching|กูชิง
+Muscat|มัสกัต
+Manila|มะนิลา|ฟิลิปปินส์
+Karachi|การาจี|ปากีสถาน
+Gaza|กาซา
+Hebron|เฮบรอน|ฮีบรอน
+Qatar|กาตาร์
+Yekaterinburg|ยีคาเตอรินเบิร์ก
+Omsk|โอมสก์|ออมสค์
+Novosibirsk|โนโวซิบิร์สก์|โนโวซีบีสค์
+Barnaul|บาร์เนาว์
+Tomsk|ตอมสค์
+Novokuznetsk|โนโวคุซเนตสค์
+Krasnoyarsk|ครัสโนยาร์สก์
+Irkutsk|อีร์คุตสค์
+Chita, Russia|ชิตา
+Yakutsk|ยาคุตสค์
+Vladivostok|วลาดิโวสต็อก|วลาดีวอสตอค
+Magadan|มากาดาน
+Kamchatka|คามชัตกา
+Anadyr|อานาดีร์
+Riyadh|ริยาร์ด|ริยาด|ซาอุดีอาระเบีย
+Singapore|สิงคโปร์|สิงค์โปร
+Damascus|ดามัสกัส
+Bangkok|กรุงเทพ|กรุงเทพมหานคร|ไทย
+Dushanbe|ดูชานเบ
+Dili|ดิลี
+Ashgabat|อาชกาบัต
+Taipei|ไทเป|ไต้หวัน
+Samarkand|ซามาร์กานด์
+Tashkent|ทาชเคนต์|อุซเบกิสถาน
+Ho Chi Minh City|Ho Chi Minh City|นครโฮจิมินห์
+Aden|เอเดน
+Bermuda|เบอร์มิวดา
+Cabo Verde|Cabo Verde|เคปเวิร์ด
+Stanley, Falkland Islands|สแตนลีย์
+Reykjavik|เรคยาวิก
+Azores|อะโซร์ส
+Madeira|มาเดรา
+Saint Helena|เซนต์เฮเลนา
+Perth|เพิร์ท
+Darwin|ดาร์วิน
+Adelaide|แอดิเลด
+Melbourne|เมลเบิร์น
+Hobart|โฮบาร์ต
+Sydney|ซิดนีย์
+Brisbane|บริสเบน
+Andorra|อันดอร์รา
+Tirana|ติรานา
+Vienna|เวียนนา|ออสเตรีย
+Mariehamn|มารีฮามน์
+Sarajevo|ซาราเยโว
+Brussels|บรัสเซลส์|เบลเยียม
+Sofia|โซเฟีย
+Minsk|มินสก์
+Zurich|ซูริค|ซูริก|สวิตเซอร์แลนด์
+Prague|ปราก|เช็ก
+Berlin|เบอร์ลิน|เยอรมนี
+Copenhagen|โคเปนเฮเกน|เดนมาร์ก
+Tallinn|ทาลลินน์
+Madrid|มาดริด|สเปน
+Helsinki|เฮลซิงกิ|ฟินแลนด์
+Paris|ปารีส|ฝรั่งเศส
+London, United Kingdom|ลอนดอน
+Guernsey|เกิร์นซีย์
+Gibraltar|ยิบรอลตาร์
+Athens, Greece|เอเธนส์
+Zagreb|ซาเกร็บ
+Budapest|บูดาเปส|บูดาเปสต์|ฮังการี
+Dublin, Ireland|ดับบลิน|ดับลิน
+Isle of Man|เกาะแมน
+Rome|โรม|อิตาลี
+Jersey|เจอร์ซีย์
+Vaduz|วาดุซ
+Vilnius|วิลนีอุส
+Luxembourg|ลักเซมเบิร์ก
+Riga|ริกา|รีกา
+Monaco|โมนาโก
+Chisinau|คีชีเนา
+Podgorica|พอดกอรีตซา
+Skopje|สโกเปีย
+Malta|มอลตา
+Amsterdam|อัมสเตอดัม|อัมสเตอร์ดัม|เนเธอร์แลนด์
+Oslo|ออสโล|นอร์เวย์
+Warsaw|วอร์ซอ|โปแลนด์
+Lisbon|ลิสบอน|โปรตุเกส
+Bucharest|บูคาเรส|โรมาเนีย
+Belgrade|เบลเกรด
+Kaliningrad|คาลินิงกราด
+Moscow|มอสโก|รัสเซีย
+Volgograd|วอลโกกราด
+Saratov|ซาราทอฟ
+Astrakhan|แอสตราคาน
+Ulyanovsk|อะลิยานอฟ
+Kirov, Kirov Oblast|คิรอฟ
+Samara, Russia|ซามารา
+Stockholm|สตอกโฮล์ม|สวีเดน
+Ljubljana|ลูบลิยานา
+Bratislava|บราติสลาวา
+San Marino|ซานมารีโน|ซานมาริโน
+Istanbul|อิสตันบูล
+Kyiv|เคียฟ|ยูเครน
+Simferopol|ซิมเฟอโรโปล
+Vatican|วาติกัน
+Antananarivo|อันตานานาริโว
+Mauritius|มอริเชียส
+Maldives|มัลดีฟส์
+Reunion|เรอูนียง
+Mayotte|มาโยเต|มายอต
+Honolulu|โฮโนลูลู
+Pago Pago|ปาโก ปาโก|ปาโกปาโก
+Rarotonga|ราโรตองกา
+Galapagos|กาลาปาโกส
+Fiji|ฟิจิ
+Guam|กวม
+Tarawa|ตาระวา
+Majuro|มาจูโร
+Saipan|ไซปัน
+Noumea|นูเมอา
+Norfolk, Virginia|นอร์ฟอล์ก
+Nauru|นาอูรู
+Niue|นีอูเอ
+Auckland|โอคแลนด์
+Tahiti|ตาฮีตี
+Port Moresby|พอร์ตมอร์สบี|ปาปัวนิวกินี
+Pitcairn|พิตแคร์น|หมู่เกาะพิตแคร์น
+Palau|ปาเลา
+Funafuti|ฟูนะฟูตี
+Apia|อาปีอา
+Afghanistan|อัฟกานิสถาน
+Albania|แอลเบเนีย
+Armenia|อาร์เมเนีย
+Angola|แองโกลา
+American Samoa|อเมริกันซามัว
+Canberra|แคนเบอร์รา|ออสเตรเลีย
+Aland Islands|หมู่เกาะโอลันด์
+Azerbaijan|อาเซอร์ไบจาน
+Burkina Faso|บูร์กินาฟาโซ
+Bulgaria|บัลแกเรีย
+Burundi|บุรุนดี
+Benin|เบนิน
+Bolivia|โบลิเวีย
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |เนเธอร์แลนด์แคริบเบียน
+Brasilia|บราซีเลีย|บราซิล
+Bahamas|บาฮามาส
+Bhutan|ภูฏาน
+Botswana|บอตสวานา
+Belarus|เบลารุส
+Ottawa|ออตตาวา|แคนาดา
+Central African Republic|สาธารณรัฐแอฟริกากลาง
+Ivory Coast|Ivory Coast|โกตดิวัวร์
+Cook Islands|หมู่เกาะคุก
+Cameroon|แคเมอรูน
+Beijing|ปักกิ่ง|จีน
+Cuba|คิวบา
+Christmas Island|เกาะคริสต์มาส
+Cyprus|ไซปรัส
+Dominican Republic|สาธารณรัฐโดมินิกัน
+Algeria|แอลจีเรีย
+Quito|กีโต|เอกวาดอร์
+Estonia|เอสโตเนีย
+Western Sahara|ซาฮาราตะวันตก
+Eritrea|เอริเทรีย
+Ethiopia|เอธิโอเปีย
+Falkland Islands|หมู่เกาะฟอล์กแลนด์
+Palikir|ปาลีกีร์|ไมโครนีเซีย
+Faroe Islands|หมู่เกาะแฟโร
+Gabon|กาบอง
+London|London|สหราชอาณาจักร
+Tbilisi, Georgia|ทบิลิซิ|จอร์เจีย
+French Guiana|เฟรนช์เกียนา
+Ghana|กานา
+Greenland|กรีนแลนด์
+Gambia|แกมเบีย
+Guinea|กินี
+Equatorial Guinea|อิเควทอเรียลกินี
+Athens|Athens|กรีซ
+Guinea-Bissau|กินี-บิสเซา
+Honduras|ฮอนดูรัส
+Croatia|โครเอเชีย
+Haiti|เฮติ
+Canary Islands|หมู่เกาะคานารี
+Dublin|Dublin|ไอร์แลนด์
+India|อินเดีย|มุมไบ|เดลี|นิวเดลี
+Iraq|อิรัก
+Iran|อิหร่าน
+Iceland|ไอซ์แลนด์
+Jordan|จอร์แดน
+Kyrgyzstan|คีร์กีซสถาน
+Cambodia|กัมพูชา
+Kiribati|คิริบาส
+Comoros|คอโมโรส
+North Korea|เกาหลีเหนือ
+Cayman Islands|หมู่เกาะเคย์แมน
+Kazakhstan|คาซัคสถาน
+Laos|ลาว
+Lebanon|เลบานอน
+Liechtenstein|ลิกเตนสไตน์
+Sri Lanka|ศรีลังกา
+Liberia|ไลบีเรีย
+Lesotho|เลโซโท
+Lithuania|ลิทัวเนีย
+Latvia|ลัตเวีย
+Libya|ลิเบีย
+Morocco|โมร็อกโก
+Moldova|มอลโดวา
+Montenegro|มอนเตเนโกร
+Saint Martin|เซนต์มาร์ติน
+Madagascar|มาดากัสการ์
+Marshall Islands|หมู่เกาะมาร์แชลล์
+North Macedonia|มาซิโดเนียเหนือ
+Mali|มาลี
+Nay Pyi Taw|Nay Pyi Taw|เมียนมา (พม่า)
+Macao|มาเก๊า|เขตบริหารพิเศษมาเก๊า
+Northern Mariana Islands|หมู่เกาะนอร์เทิร์นมาเรียนา
+Mauritania|มอริเตเนีย
+Malawi|มาลาวี
+Mozambique|โมซัมบิก
+Namibia|นามิเบีย
+New Caledonia|นิวแคลิโดเนีย
+Niger|ไนเจอร์
+Norfolk Island|เกาะนอร์ฟอล์ก
+Lagos|Lagos|ไนจีเรีย
+Nicaragua|นิการากัว
+Kathmandu|กาฐมาณฑุ|เนปาล
+Wellington|Wellington|นิวซีแลนด์
+Oman|โอมาน
+French Polynesia|เฟรนช์โปลินีเซีย
+Palestinian Territory|Palestinian Territory|ดินแดนปาเลสไตน์|ปาเลสไตน์
+Paraguay|ปารากวัย
+Serbia|เซอร์เบีย
+Rwanda|รวันดา
+Solomon Islands|หมู่เกาะโซโลมอน
+Seychelles|เซเชลส์
+Sudan|ซูดาน
+Slovenia|สโลวีเนีย
+Slovakia|สโลวะเกีย
+Sierra Leone|เซียร์ราลีโอน
+Senegal|เซเนกัล
+Somalia|โซมาเลีย
+Suriname|ซูรินาเม
+South Sudan|ซูดานใต้
+Sint Maarten|ซินต์มาร์เทน
+Syria|ซีเรีย
+Eswatini|เอสวาตีนี
+Chad|ชาด
+Togo|โตโก
+Tajikistan|ทาจิกิสถาน
+Timor Leste|ติมอร์-เลสเต
+Turkmenistan|เติร์กเมนิสถาน
+Tunisia|ตูนิเซีย
+Tonga|ตองกา
+Turkey|Turkey|ตุรกี
+Tuvalu|ตูวาลู
+Tanzania|แทนซาเนีย
+Uganda|ยูกันดา
+Washington D.C.|Washington D.C.|สหรัฐอเมริกา|สหรัฐฯ
+Uruguay|อุรุกวัย
+Vatican City|นครวาติกัน
+Venezuela|เวเนซุเอลา
+British Virgin Islands|หมู่เกาะบริติชเวอร์จิน
+U.S. Virgin Islands|หมู่เกาะเวอร์จินของสหรัฐอเมริกา
+Ho Chi Minh|Ho Chi Minh|เวียดนาม
+Vanuatu|วานูอาตู
+Samoa|ซามัว
+Kosovo|โคโซโว
+Yemen|เยเมน
+Zambia|แซมเบีย
+Zimbabwe|ซิมบับเว
+Chongqing|ฉงชิ่ง
+Chengdu|เฉิงตู
+Guangzhou|กว่างโจว
+Shenzhen|เซินเจิ้น
+Tianjin|เทียนจิน
+Wuhan|อู่ฮั่น
+Lahore|ลาฮอร์
+Xi'an|ซีอาน
+Hangzhou|หางโจว
+Harbin|ฮาร์บิน
+Hefei|เหอเฝย์
+Nanjing|หนานจิง
+Shenyang|เสิ่นหยาง
+Bengaluru|บังคาลอร์
+Jinan|จี่หนาน
+Hanoi|ฮานอย
+Dalian|ต้าเหลียน
+Qingdao|ชิงเต่า
+Rio de Janeiro|รีโอเดจาเนโร
+Suzhou|ซูโจว
+Zhengzhou|เจิ้งโจว
+Ahmedabad|อัห์มดาบาด
+Nanning|หนานหนิง
+Kunming|คุนหมิง
+Shijiazhuang|ฉือเจียจวง
+St. Petersburg, Russia|เซนต์ปีเตอร์สเบิร์ก
+Taiyuan|ไท่หยวน
+Alexandria|อะเล็กซานเดรีย
+Cape Town|เคปทาวน์
+Peshawar|เปศวาร์
+Jeddah|ญิดดะฮ์
+Chennai|เจนไน
+Xiamen|เซี่ยเหมิน
+Guiyang|กุ้ยหยาง
+Wuxi|อู๋ซี
+Lanzhou|หลานโจว
+Chittagong|จิตตะกอง
+Shantou|ซัวเถา
+Yokohama|โยะโกะฮะมะ
+Ningbo|หนิงปัว
+Ankara|อังการา
+Hohhot|ฮูฮอต
+Rawalpindi|ราวัลปินดี
+Durban|เดอร์บัน
+Busan|ปูซาน
+Pune|ปุเณ
+Bursa|บูร์ซา
+Changsha|ฉางชา
+Jaipur|ชัยปุระ
+Surabaya|สุราบายา
+Incheon|อินช็อน
+Osaka|โอซะกะ
+Baoding|เป่าติ้ง
+Brooklyn|บรุกลิน
+Belo Horizonte|เบโลโอรีซอนชี
+Salvador|ซัลวาดอร์
+Abuja|อาบูจา
+Haiphong|ไฮฟอง
+Bandung|บันดุง
+Medan|เมดาน
+Lucknow|ลัคเนา
+Cali|Cali|กาลี
+Daegu|แทกู
+Nagoya|Nagoya|นะโงะยะ
+Houston|ฮิวสตัน
+Mashhad|มัชฮัด
+Nantong|หนานทง
+Gaziantep|กาซีอันเตป
+Pretoria|พริทอเรีย
+Aleppo|อะเลปโป
+Medellín|เมเดยิน
+Hamburg|ฮัมบูร์ก
+Sapporo|ซัปโปะโระ
+Curitiba|กูรีตีบา
+Tainan|ไถหนัน
+Omdurman|ออมเดอร์มาน
+Vadodara|วโฑทรา
+Adana|อาดานา
+Abu Dhabi|Abu Dhabi|อาบูดาบี
+Palembang|ปาเล็มบัง
+Sharjah city|ชาร์จาห์
+Benin City|เบนินซิตี
+Maracaibo|มาราไกโบ
+Chaozhou|แต้จิ๋ว
+Soweto|โซเวโต
+Semarang|เซมารัง
+Barcelona, Spain|บาร์เซโลนา
+Patna|ปัฏนา
+Mosul|โมซูล
+Rabat|ราบัต
+Santiago de Querétaro|Santiago de Querétaro|เกเรตาโร
+Mecca|มักกะฮ์
+Philadelphia|ฟิลาเดลเฟีย
+Guilin|กุ้ยหลิน
+Quetta|เควตตา
+Isfahan|อิสฟาฮาน
+Kawasaki|Kawasaki|คะวะซะกิ
+Goiânia|โกยาเนีย
+San Antonio|แซนแอนโทนีโอ
+Kobe|โคเบะ
+Munich|มิวนิก
+Manhattan|แมนฮัตตัน
+Quanzhou|เฉวียนโจว
+Madurai|มทุไร
+Kyoto|เคียวโตะ
+Kayseri|ไกเซรี
+Kaifeng|ไคเฟิง
+Karaj|คาราจ
+Tabriz|ตาบริซ
+Qujing|ฉู่จิ้ง
+San Diego|แซนดีเอโก
+Gwangju|ควังจู
+Luoyang|ลกเอี๋ยง
+Guadalajara, Mexico|กวาดาลาฮารา
+Huế|เว้
+Milan|มิลาน
+Jamshedpur|ชัมเศทปุระ
+Dallas|แดลลัส
+Calgary|แคลกะรี
+Madinah|Madinah|มะดีนะฮ์
+Yaoundé|ยาอุนเด
+Batam|บาตัม
+Dammam|อัดดัมมาม
+Shiraz|ชีราซ
+Kazan|คาซาน
+Suwon|Suwon|ซูว็อน
+Mandalay|มัณฑะเลย์
+Srinagar|ศรีนคร
+Barranquilla|บาร์รังกียา
+Hiroshima|ฮิโรชิมา
+Arequipa|อาเรกีปา
+Varanasi|พาราณสี
+Amritsar|อมฤตสระ
+Birmingham, United Kingdom|เบอร์มิงแฮม
+Lilongwe|ลิลองเว
+Visakhapatnam|วิศาขาปัตตนัม
+Gqeberha|Gqeberha|พอร์ตเอลิซาเบท
+Xianyang|เสียนหยาง
+Mexicali|เมคีกาลี
+Sanya|ซานย่า
+Kirkuk|คีร์คูก
+Cologne|โคโลญ
+Jacksonville, Florida|แจ็กสันวิลล์
+Fort Worth|ฟอร์ตเวิร์ท
+San Jose, California|แซนโฮเซ
+Guatemala City|กัวเตมาลาซิตี
+Lviv|ลวีฟ
+Perm|เปียร์ม
+Dnipro|ดนีโปรเปตรอฟสค์
+Austin|ออสติน
+Rosario, Argentina|โรซารีโอ
+Columbus, Ohio|โคลัมบัส
+Charlotte|ชาร์ลอตต์
+Naples, Italy|เนเปิลส์
+Donetsk, Ukraine|โดเนตสค์
+Gurugram|คุรุคราม
+Marseille|มาร์เซ
+Teresina|เตเรซีนา
+Jalandhar|ชลันธระ
+Rotterdam|รอตเทอร์ดาม
+Lhasa|ลาซา
+Johor Bahru|ยะโฮร์บาห์รู
+Turin|ตูริน
+Cochabamba|โกชาบัมบา
+Pietermaritzburg|ปีเตอร์มาริตซ์เบิร์ก
+San Francisco|ซานฟรานซิสโก
+Valencia, Spain|บาเลนเซีย
+João Pessoa|โจเอาเปสโซอา
+Krakow|กรากุฟ
+Culiacán|กูเลียกัน
+Oran|ออราน
+Vinh|วิญ
+Seattle|ซีแอตเทิล
+Cúcuta|กูกูตา
+Homs|ฮอมส์
+Erzurum|เอร์ซูรุม
+Dodoma|โดโดมา
+Ipoh|อีโปห์
+Benghazi|เบนกาซี
+Morelia|มอเรเลีย
+Shah Alam|ชะฮ์อาลัม
+Aguascalientes|อากวัสกาเลียนเตส
+Namangan|นามางกาน
+Nashville|แนชวิลล์
+Ta'if|อัฏฏออิฟ
+Zaragoza, Spain|ซาราโกซา
+Seville|Seville|เซบียา
+Oklahoma City|โอคลาโฮมาซิตี
+Gorakhpur|โคราฆปุระ
+Wroclaw|วรอตสวัฟ
+Guntur|คุนตูร์
+Aracaju|อารากาจู
+Acapulco de Juárez|อากาปุลโก
+Boston|บอสตัน
+Portland, Oregon|พอร์ตแลนด์
+Frankfurt am Main|แฟรงค์เฟิร์ต
+Las Vegas|ลาสเวกัส
+Lodz|วูช
+Likasi|ลิคาชิ
+Memphis|เมมฟิส
+Piura|ปิวรา
+Glasgow|กลาสโกว์
+Düsseldorf|ดึสเซลดอร์ฟ
+Stuttgart|ชตุทท์การ์ท
+Yaroslavl|ยาโรสลาฟล์
+Gothenburg|Gothenburg|กอเทนเบิร์ก
+Tuxtla|Tuxtla|ตุซตลากูตีเอร์เรซ
+Kryvyy Rih|Kryvyy Rih|ครีวีริค
+Islamabad|อิสลามาบัด
+Jamnagar|ชัมนคร
+Pokhara|โปขรา
+Huambo|วัมบู
+Mar del Plata|มาร์เดลปลาตา
+Essen|เอสเซิน
+Málaga|มาลากา
+Dortmund|ดอร์ทมุนด์
+Baltimore|บอลทิมอร์
+Nha Trang|ญาจาง
+Manchester, United Kingdom|แมนเชสเตอร์
+Dresden|เดรสเดิน
+Orenburg|โอเรนบุร์ก
+Albuquerque|Albuquerque|แอลบูเคอร์คี
+Asmara|แอสมารา
+Milwaukee|มิลวอกี
+Bloemfontein|บลูมฟอนเทน
+Sheffield|เชฟฟีลด์
+Pristina|พริชตีนา
+Bremen|เบรเมิน
+Tucson|ทูซอน
+Fresno|เฟรสโน
+Leeds|ลีดส์
+Poznan|พอซนาน
+Québec|ควิเบก
+Antwerp|แอนต์เวิร์ป
+San Salvador|ซันซัลวาดอร์
+Van|วาน
+Sacramento|แซคราเมนโต
+Lyon|ลียง
+Ulhasnagar|อุลหัสสนาคา
+Nuremberg|นูเรมเบิร์ก
+Ujjain|อุชเชน
+Hanover|ฮันโนเวอร์
+Edinburgh|เอดินบะระ
+Macapá|มากาปา
+Toulouse|ตูลูซ
+Atlanta|แอตแลนตา
+Lipetsk|ลีเปตสค์
+Kikwit|คิควิท
+Florianópolis|โฟลเรียนอโปลิส
+Leipzig|ไลป์ซิก
+Duisburg|ดืสบูร์ก
+Homyel|กอเมล
+Mangaluru|มังคาลอร์
+Liverpool|ลิเวอร์พูล
+Port Sudan|พอร์ตซูดาน
+Toluca|โตลูกา
+Gdansk|กดัญสก์
+Miami|ไมแอมี
+Raleigh|ราลี
+Bristol, United Kingdom|บริสตอล
+Kansas City, Missouri|แคนซัสซิตี
+Long Beach|ลองบีช
+Mandaluyong|มันดาลูยอง
+Rạch Giá|สักซ้า
+Huancayo|อวงไกย์โอ
+Mawlamyine|เมาะลำเลิง
+Tel Aviv|เทลอาวีฟ
+Cusco|กุสโก
+Luxor|ลักซอร์
+Tver|ตเวียร์
+Christchurch|ไครสต์เชิร์ช
+Santos|ซังตูส
+Alor Setar|Alor Setar|อลอร์สตาร์
+Minneapolis|มินนีแอโพลิส
+Panama City, Panama|ปานามาซิตี
+Ivanovo|อีวาโนโว
+Cumaná|กูมานา
+Brno|เบอร์โน
+Antofagasta|อันโตฟากัสตา
+Samsun|ซัมซุน
+Lobito|โลบิโต
+Samut Prakan|Samut Prakan|สมุทรปราการ
+Bochum|โบคุม
+Wellington, New Zealand|เวลลิงตัน
+Iași|ยาช
+Iquitos|อีกีโตส
+Utrecht|ยูเทรกต์
+Bhawana|บาวานา
+Seremban|สเรมบัน
+Cardiff|คาร์ดิฟฟ์
+Bharatpur, Nepal|บารัตปุระ
+Leicester|เลสเตอร์
+Florence, Italy|ฟลอเรนซ์
+Cleveland, Ohio|คลีฟแลนด์
+Hrodna|กรอดโน
+New Orleans|นิวออร์ลีนส์
+Mingora|มินโกร่า
+Wuppertal|วุพเพอร์ทัล
+Vitebsk|วีเต็บสค์
+Muzaffarpur|มูซาฟฟาเพอ
+Bandar Abbas|บันดาร์อับบาส
+Alicante|อาลีกันเต
+Belfast|เบลฟัสต์
+Brest, Belarus|เบรสต์
+Doha|โดฮา
+Nice|นิส
+Randburg|ราเดบูร์ก
+Lublin|ลูบลิน
+Orlando|ออร์แลนโด
+Nukus|นูกุส
+Ciudad Victoria|ซิวดัดวิกโตเรีย
+Blida|บลีดา
+Smolensk|สโมเลนสค์
+Plovdiv|พลอฟดิฟ
+Pavlodar|ปัฟโลดาร์
+Chanda|Chanda|จันทราปุระ
+Chongjin|ช็องจิน
+Roodepoort|โรเดอโปร์ต
+Pucallpa|ปูไกปา
+Alwar|แอลวอร์
+Osh|ออช
+Saransk|ซารันสค์
+Varna|วาร์นา
+Constanţa|คอนสตันซา
+Denizli|เดนิซลี
+Cincinnati|ซินซินแนติ
+Mannheim|มันไฮม์
+Pittsburgh|พิตต์สเบิร์ก
+Graz|กราซ
+Saint Paul, Minnesota|เซนต์พอล
+Ciudad del Este|ซิวดัดเดลเอสเต
+Augsburg|เอาก์สบูร์ก
+Valladolid, Spain|บายาโดลิด
+San Pablo, Philippines|ซานปาโบล
+Newcastle upon Tyne|นิวคาสเซิลอะพอนไทน์
+Boma|โบมา
+Darbhanga|ทรภังคา
+Rufisque|รูฟิสคิว
+Lincoln, Nebraska|ลิงคอล์น
+Bergen, Norway|แบร์เกน
+Vigo|บีโก
+Thanjavur|ธานจาวูร์
+Resistencia|เรซิสเตนเซีย
+Kaunas|เคานัส
+Wiesbaden|วีสบาเดิน
+Katowice|คะโตวิตซ
+Cluj-Napoca|คลูช-นาโปกา
+Tacna|ตักนา
+Haifa|ไฮฟา
+Brighton, United Kingdom|ไบรตัน
+Valparaíso, Chile|บัลปาราอีโซ
+Purnia|ปุรนา
+Newark, New Jersey|นวร์ก
+Sfax|สฟักซ์
+St Louis, Missouri|เซนต์หลุยส์
+Poltava|ปอลตาวา
+Yamoussoukro|ยามุสซุโกร
+Strasbourg|สทราซบูร์
+Baguio|Baguio|บาเกียว
+Polokwane|โพโลเควน
+Gijón|คีคอน
+Derby, United Kingdom|ดาร์บี
+Petah Tikva|เปตะห์ติกวา
+Dessie|เดซี่
+Gelsenkirchen|เกลเซนเคียร์เคิน
+Southampton|เซาแทมป์ตัน
+Durg|ดูร์ค
+Bordeaux|บอร์โด
+Aachen|อาเคิน
+Gent|Gent|เกนต์
+Riobamba|รีโอบัมบา
+Chandler|แชนเดลอร์
+Tampere|ตัมเปเร
+Plymouth, United Kingdom|พลิมัท
+Buffalo|บัฟฟาโล
+Oaxaca|Oaxaca|วาฮากา
+Nonthaburi|เทศบาลนครนนทบุรี
+Kiel|คีล
+Santiago del Estero|ซานเตียโกเดลเอสเตโร
+Begusarai|เบกูซาไร
+Jimma|กิมเมลวาลด์
+A Coruña|อาโกรูญา
+Montpellier|มงเปอลีเย
+Częstochowa|เชนสโตโควา
+Chemnitz|เคมนิทซ์
+Syktyvkar|ซึคตึฟคาร์
+Magdeburg|มักเดบูร์ก
+Lille|ลีล
+Temuco|เตมูโก
+Garland|การ์แลนด์
+Irving|เอ วิง
+Eindhoven|ไอนด์โฮเวน
+Georgetown, Guyana|จอร์จทาวน์
+Granada, Spain|กรานาดา
+Magugpo Poblacion|Magugpo Poblacion|ทากัม
+Dzerzhinsk|ดเซียร์จินสค์
+Fremont, California|ฟรีมอนต์
+Netanya|นาตาเนีย
+Rennes|แรน
+Baton Rouge|แบตันรูช
+Blagoveshchensk, Amur Oblast|บลาโกเวชเชนสค์
+Kremenchuk|แกรแมนชุก
+Sucre, Bolivia|ซูเกร
+Puerto Vallarta|ปอร์ตู บาร์ยาตา
+Cork|คอร์ก
+Concepción, Chile|กอนเซปซีออน
+Mainz|ไมนซ์
+Kanchipuram|กันจิปุรัม
+Banja Luka|บันยาลูกา
+Oviedo, Spain|โอเบียโด
+Chon Buri|ชลบุรี
+Erfurt|แอร์ฟูร์ท
+Eluru|ออลเลอรุม
+Trondheim|ทรอนด์เฮม
+Oulu|โอวลุ
+Salt Lake City|ซอลต์เลกซิตี
+Novi Sad|นอวีซาด
+Linz|ลินซ์
+Des Moines, Iowa|ดิมอยน์
+Gojra|กอจรา
+Rancagua|รังกากวา
+Bukit Mertajam|บูกิต เมอร์ตาจาม
+Lübeck|ลือเบค
+Santa Cruz de Tenerife|ซานตากรุซเดเตเนรีเฟ
+Panabo|ปานาโบ
+Pskov|ปัสคอฟ
+Portsmouth, United Kingdom|พอร์ตสมัท
+Oxnard|ออกซ์นาร์ด
+Turku|ตุรกุ
+Trieste|ตรีเอสเต
+Moreno Valley|โมเรโน วัลเลย์
+Cabo San Lucas|กาโบซันลูกัส
+Tallahassee|แทลลาแฮสซี
+Cajamarca|กาฮามาร์กา
+Charleroi|ชาร์เลอรัว
+Bulandshahr|พุลันทศาห์ร
+Aberdeen, United Kingdom|แอเบอร์ดีน
+Rzeszów|เชชูฟ
+Rostock|รอสทอค
+Kassel|คัสเซิล
+Torun|ทอรูน
+Durrës|ดูร์เรส
+La Plata, Argentina|ลาปลาตา
+Montgomery, Alabama|มอนต์กอเมอรี
+Liège|ลีแยฌ
+Bago City|บาโก
+Peoria, Arizona|พีโอเรีย
+Ashaiman|เซียแมน
+Providence|พรอวิเดนซ์
+Pilsen|เปิลเซน
+Cienfuegos|เซียนฟวยโกส
+Beersheba|เบียร์ชีบา
+Raebareli|ไรบาเรลี
+Le Havre|เลออาฟวร์
+Breda|เบรดา
+Saarbrücken|ซาร์บรึคเคิน
+Petropavlovsk-Kamchatskiy|ปิตราปัฟลัฟสค์-คัมชัตสกี
+Odense|โอเดนเซ
+Sacaba|ซาคาบ้า
+Chandannagar|จันทนนคร
+Berazategui|เบรัสเตกี
+Edirne|เอดีร์เน
+Basel|บาเซิล
+Nijmegen|เนเมเกน
+Uppsala|อุปซอลา
+Saint-Étienne|แซ็งเตเตียน
+Tlemcen|ตเลมเซน
+Myeik|มะริด
+Quillacollo|คิวลาโคลโล
+Klaipėda|ไคลเพดา
+Chetumal|เชตูมัล
+Toulon|ตูลง
+Angers|อ็องเฌ
+Hasilpur|ฮาสิพอร์ ทัชซิล
+Mary|มารี
+Linköping|ลินเชอปิง
+Udupi|อุฑุปิ
+Zenica|เซนีตซา
+Corona, California|โคโรน่า
+Piraeus|ไพรีอัส
+Sidon|ไซดอน
+Oxford, United Kingdom|อ๊อกซฟอร์ด
+Dijon|ดีฌง
+Hayward|เฮย์เวิร์ด
+Salzburg|ซาลซ์บูร์ก
+Tiraspol|ตีรัสปอล
+York, United Kingdom|ยอร์ก
+Örebro|เออเรบรู
+Tema|เทมะ
+Port Louis|พอร์ตหลุยส์
+Bumba|บัมแบร์ก
+Limassol|ลีมาซอล
+Pomona|โปโมนา
+Cairns|แคนส์
+Logroño|โลโกรโญ
+Escondido|เอสคอนดิโด้
+Erzincan|เอร์ซินจาน
+Anantnag|อนันตนาค
+Jaranwala|จารันวาลา
+Playa del Carmen|ปลายาเดลการ์เมน
+Cagliari|กาลยารี
+Bhuj|ภุช
+Nîmes|นีม
+Dundee, United Kingdom|ดันดี
+Ciudad Delicias|เดลิเชียส
+Clermont-Ferrand|แกลร์มง-แฟร็อง
+Manama|มานามา
+Debre Birhan|Debre Birhan|เดบริ บาฮาน
+Cambridge, United Kingdom|เคมบริดจ์
+Çanakkale|ชานักกาเล
+Torrance|ทอรแรนซ
+Amiens|อาเมียง
+Aalborg|ออลบอร์
+Shahrisabz|ชาฮ์รือซัปส์
+Myingyan|มยี่นชาน
+Potosí|โปโตซี
+Siem Reap|เสียมราฐ
+Lausanne|โลซาน
+Srikakulam|ศรีขคุลาม
+Praia|ไปรอา
+Negombo|เนกอมโบ
+Hinthada|ฮีนตาดะ
+Sibiu|ซีบีอู
+Warren, Michigan|วอร์เรน
+Würzburg|เวือร์ซบูร์ก
+Milagro|มิลาโกร
+Valdivia|บัลดีเบีย
+High Wycombe|ไฮวิคัมบ์
+Innsbruck|อินส์บรุค
+Kombolcha|คมบอลซา
+Surat Thani|เทศบาลนครสุราษฎร์ธานี
+Isidro Casanova|อิสิโดร กาซาโนวา
+Lashio|ล่าเสี้ยว
+Lào Cai|หล่าวกาย
+Udon Thani|อุดรธานี
+New Haven, Connecticut|นิวเฮเวน
+Colchester, United Kingdom|โคลเชสเตอร์
+Umeå|อูเมโอ
+Nankana Sahib|นานคานา ซาฮิบ
+Zwolle|ซโวลเลอ
+Puno|ปูโน
+Besançon|เบอซ็องซง
+Koidu|คอยดุทาว เซฟาดู
+Västerås|เวสเตโรส
+Opole|ออปอเล
+Chiang Mai|เชียงใหม่
+Bayawan|บายาวัน
+Maxixe|มาซีเซ่
+Nakhon Ratchasima|นครราชสีมา
+Puerto Ayacucho|ปวยร์โตไออากูโช
+Willemstad|วิลเลมสตัด
+Leeuwarden|เลวาร์เดิน
+Metz|แม็ส
+Maastricht|มาสทริชท์
+Tekirdağ|เตกีร์ดาก
+Victorville|วิกเตอร์วิลล์
+Göttingen|เกิททิงเงิน
+Bern|Bern|เบิร์น
+Lahti|ลาห์ตี
+Siracusa|ซีรากูซา
+Ruse|Ruse|รูเซ
+Berkeley|เบิร์กลีย์
+Ulm|อุล์ม
+Malindi|มาลินดี
+Leiden|ไลเดิน
+Battambang|พระตะบอง
+Cheltenham|เชลต์นัม
+Brugge|Brugge|บรูช
+Zielona Góra|แชลอนากูรา
+Setúbal|ซือตูบัล
+Independence, Missouri|อินดิเพนเดนซ์
+Cadiz, Spain|กาดิซ
+El Monte, California|เฮลมอนด์
+Chittorgarh|จิตเตารครห์
+Orléans, France|ออร์เลอ็อง
+Rouen|รูอ็อง
+Round Rock|ราวน์ร็อค
+Ar Rifa|Ar Rifa|ริไฟนา
+Vlorë|วโลเรอ
+Gorzów Wielkopolski|กอร์ซูฟเวียลคอปอลสกี
+Springfield, Missouri|สปริงฟิลด์
+Downey|ดาวนีย์
+Lower Hutt|โลเวอร์ฮัท
+Dumaguete|ดูมาเกเต
+Jönköping|เยินเชอปิง
+Elgin, Illinois|เอลจิน
+Ballarat|บาลเลแรท
+Bagalkot|พาคลโกฏ
+Kandy|กัณฏิ
+Inglewood|อินเกิลวูด
+Namur|นามูร์
+Lowell|โลเวลล์
+Caen|ก็อง
+Antioch|แอนติออก
+Mbombela|เนลสไปรต์
+Gabès|กาแบ็ส
+Richmond, Virginia|ริชมอนด์
+Talisay|ทาลิเซย์
+An Nuhud|An Nuhud|เอ็น นาฮัด
+Castelar|แคสเตล่า
+Pompano Beach|ปอมปาโน บีช
+Norwalk, California|นอร์วอล์ค
+Drammen|ดรัมเมน
+Funchal|ฟุงชาล
+Lakeland|เลคแลนด์
+Helsingborg|เฮลซิงบอรย์
+Roorkee|รูร์คี
+Male|มาเล่
+El Cajon|เอลคาโฮน
+Brandon, Florida|แบรนดอน
+Francistown|แฟรนซิสทาวน์
+West Bromwich|เวสต์บรอมมิช
+Bath|บาธ
+Malappuram|มาเลปปูรัม
+Dartmouth|ดาร์ตมัธ
+Albany, New York|ออลบานี
+Vista|วิสตา
+Red Deer|เรดเดียร์
+Udine|อูดีเน
+Trier|เทรียร์
+Renala Khurd|เรนาลา เคิท์ด
+Fort-de-France|ฟอร์-เดอ-ฟร็องส์
+Suva|ซูวา
+Moroni|โมโรนี
+Kuwait City|คูเวตซิตี
+Honiara|โฮนีอารา
+Oranjestad|โอรันเยสตัด
+Papeete|ปาเปเอเต
+Kingstown|คิงส์ทาวน์
+Nuku‘alofa|Nuku‘alofa|นูกูอะโลฟา
+Castries|แคสตรีส์
+Charlotte Amalie|ชาร์ลอตต์อะมาลี
+Roseau|โรโซ
+Saint Peter Port|เซนต์ปีเตอร์พอร์ต
+Nuuk|นุก
+Belmopan|เบลโมแพน
+Avarua|อะวารัว
+Tórshavn|ทอร์สเฮาน์
+Basseterre|บาสแตร์
+Basse-Terre|บัส-แตร์
+Valletta|วัลเลตตา
+Gustavia|กุสตาวียา
+Cockburn Town|ค็อกเบิร์นทาวน์
+Longyearbyen|ลองเยียร์เบียน
+The Valley|เดอะแวลลีย์
+Philipsburg|ฟิลิปส์บืร์ค
+Flying Fish Cove|ฟลายอิงฟิชโคฟ
+Mata-Utu|มาตา-อูตู
+Yaren|Yaren|ยาเรน
+Hagåtña|ฮากาตญา
+Alofi|อาโลฟี
+Adamstown|แอดัมส์ทาวน์
+Port-aux-Français|ปอโรฟร็องแซ
+Grytviken|กริตวีเคน
+Pacific|ลอสแองเจลิส
+Mountain|เดนเวอร์
+US Central|ชิคาโก
+Eastern|นิวยอร์ก
+Ceuta|เซวตา
+Rio Gallegos|ริโอกาลเลกอส
+Jujuy|จูจิว
+Eirunepe|เอรูเนเป
+Noronha|โนรอนฮา
+Dawson|ดอว์สัน
+Inuvik|อินูวิก
+Fort Nelson|ฟอร์ตเนลสัน
+Dawson Creek|ดอว์สัน ครีก
+Creston|เครสตัน
+Swift Current|สวิฟต์เคอร์เรนต์
+Cambridge Bay|อ่าวแคมบริดจ์
+Resolute|เรโซลูท
+Rankin Inlet|แรงกินอินเล็ต
+Coral Harbour|คอรัลฮาร์เบอร์
+Moncton|มองตัน
+Goose Bay|กูสเบย์
+Glace Bay|เกลซเบย์
+Blanc-Sablon|บลังค์-ซาบลอน
+Coyhaique|โกไยเก
+Thule|ทูเล
+Godthab|กอดแธบ
+Scoresbysund|สกอเรสไบซันด์
+Danmarkshavn|ดานมาร์กสฮาวน์
+St Kitts|เซนต์คิตส์
+Cayman|เคย์แมน
+Bahia Banderas|บาเอียบันเดรัส
+Ojinaga|โอจินากา
+Miquelon|มีเกอลง
+Lower Princes|โลเวอร์พรินซ์ ควอเตอร์
+Grand Turk|แกรนด์เติร์ก
+Adak|เอดัก
+Nome|นอม
+Yakutat|ยากูทัต
+Sitka|ซิตกา
+Metlakatla|เมทลากาตละ
+Menominee|เมโนมินี
+St Vincent|เซนต์วินเซนต์
+Tortola|ตอร์โตลา
+St Thomas|เซนต์โธมัส
+Famagusta|แฟมากุสตา
+Hovd|ฮอฟด์
+Katmandu|กาตมันดุ
+Khandyga|ฮันดืยกา
+Sakhalin|ซาคาลิน
+Ust-Nera|อุสต์เนรา
+Srednekolymsk|ซเรดเนคโคลิมสก์
+Canary|คะเนรี
+Faeroe|แฟโร
+South Georgia|เซาท์ จอร์เจีย
+Eucla|ยูคลา
+Broken Hill|โบรกเคนฮิลล์
+Lindeman|ลินดีแมน
+Lord Howe|ลอร์ดโฮว์
+Busingen|บุสซิงเง็น
+Cocos|โคโคส|หมู่เกาะโคโคส (คีลิง)
+Christmas|คริสต์มาส
+Chagos|ชากัส
+Comoro|โคโมโร
+Mahe|มาเอ
+Kerguelen|แกร์เกอลอง
+Easter|อีสเตอร์
+Truk|ทรัก
+Ponape|โปนาเป
+Kosrae|คอสไร
+Enderbury|เกาะแคนทอน
+Kiritimati|คิริทิมาตี
+Kwajalein|ควาจาเลน
+Chatham|แชทัม
+Marquesas|มาร์เคซัส
+Gambier|แกมเบียร์
+Bougainville|บูเกนวิลล์
+Guadalcanal|กัวดัลคานัล
+Fakaofo|ฟาเคาโฟ
+Tongatapu|ตองกาตาปู
+Midway|มิดเวย์
+Wake|เวก
+Efate|เอฟาเต
+Wallis|วาลลิส
+Ascension Island|เกาะแอสเซนชัน
+Antigua & Barbuda|แอนติกาและบาร์บูดา
+Antarctica|แอนตาร์กติกา
+Bosnia & Herzegovina|บอสเนียและเฮอร์เซโกวีนา
+Bouvet Island|เกาะบูเว
+Congo - Kinshasa|คองโก - กินชาซา
+Congo - Brazzaville|คองโก - บราซซาวิล
+Clipperton Island|เกาะคลิปเปอร์ตัน
+Sark|ซาร์ก
+Diego Garcia|ดิเอโกการ์เซีย
+Ceuta & Melilla|เซวตาและเมลียา
+European Union|สหภาพยุโรป
+Eurozone|ยูโรโซน
+South Georgia & South Sandwich Islands|เกาะเซาท์จอร์เจียและหมู่เกาะเซาท์แซนด์วิช
+Hong Kong SAR China|เขตปกครองพิเศษฮ่องกงแห่งสาธารณรัฐประชาชนจีน
+Heard Island & McDonald Islands|เกาะเฮิร์ดและหมู่เกาะแมกดอนัลด์
+British Indian Ocean Territory|บริติชอินเดียนโอเชียนเทร์ริทอรี
+St. Kitts & Nevis|เซนต์คิตส์และเนวิส
+Macao SAR China|เขตปกครองพิเศษมาเก๊าแห่งสาธารณรัฐประชาชนจีน
+St. Pierre & Miquelon|แซงปีแยร์และมีเกอลง
+Outlying Oceania|เอาต์ไลอิงโอเชียเนีย
+Svalbard & Jan Mayen|สฟาลบาร์และยานไมเอน
+São Tomé & Príncipe|เซาตูเมและปรินซิปี
+Tristan da Cunha|ทริสตันดาคูนา
+Turks & Caicos Islands|หมู่เกาะเติกส์และหมู่เกาะเคคอส
+French Southern and Antarctic Lands|เฟรนช์เซาเทิร์นเทร์ริทอรีส์
+Tokelau|โตเกเลา
+Trinidad & Tobago|ตรินิแดดและโตเบโก
+U.S. Outlying Islands|หมู่เกาะรอบนอกของสหรัฐอเมริกา
+United Nations|สหประชาชาติ
+St. Vincent & Grenadines|เซนต์วินเซนต์และเกรนาดีนส์
+Wallis & Futuna|วาลลิสและฟุตูนา
+Pseudo-Accents|สำเนียงไม่จริง
+Pseudo-Bidi|Bidi ไม่จริง
+Unknown Region|ภูมิภาคที่ไม่รู้จัก

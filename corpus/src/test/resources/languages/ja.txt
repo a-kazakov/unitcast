@@ -30,11 +30,18 @@
 100かける3 | 100 × 3
 今何時 ニューヨーク | December 30, 2026, 19:00 Berlin → New York
 1ドルは何円 | 1 USD → JPY
-5000円の30%引き | (100 − 30)% × 5000 JPY
-100円の20%オフ | (100 − 20)% × 100 JPY
+5000円の30%引き | 5000 JPY − 30% × 5000 JPY
+100円の20%オフ | 100 JPY − 20% × 100 JPY
 1.5リットルは何ミリリットル | 1.5 liters → milliliters
 16の平方根 | sqrt(16)
 ルート2 | sqrt(2)
 100馬力をkWに | 100 metric horsepower → kilowatts
 シアトルの時間 | December 30, 2026, 19:00 Berlin → Seattle
 トゥルクの時間 | December 30, 2026, 19:00 Berlin → Turku
+明日15時 | December 31, 2026, 15:00 Berlin
+100gあたり250円 | 250 JPY ÷ 100 grams
+夜12時 | December 30, 2026, 0:00 Berlin
+シアトル午後3時はロンドン何時 | December 30, 2026, 15:00 Seattle → London, United Kingdom
+時速60マイルで240マイル | 240 miles ÷ 60 miles/hour
+東京の午後3時はロンドンで何時 | December 31, 2026, 15:00 Tokyo → London, United Kingdom
+2万5千円 | 25,000 JPY

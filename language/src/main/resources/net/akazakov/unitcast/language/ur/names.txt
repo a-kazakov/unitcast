@@ -1,0 +1,131 @@
+# Urdu names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+PKR-cent|one=پیسہ;پیسے||پیسوں
+*tonne|ٹن
+*pound|پاؤنڈ,پونڈ
+*PKR|روپے,روپیہ,روپوں,$Rs,$Rs.
+*INR|روپے@IN,روپیہ@IN,روپوں@IN,$Rs@IN
+short-ton|شارٹ ٹن||ٹن
+long-ton|لانگ ٹن||ٹن
+foot|فٹ|فٹ|فیٹ
+yard|گز|گز|یارڈ
+cup|کپ||
+pound|پاؤنڈ||پونڈ
+light-speed|روشنی کی رفتار||
+atmosphere|ایٹموسفیئر|atm|
+standard-gravity|جی فورس|G|G
+pound-foot|پاؤنڈ فٹ|lbf⋅ft|lbf⋅ft
+therm|تھرم||
+bushel|بشل||
+dunam|دونم||
+lumen|لیومن||
+megabyte|میگابائٹ|MB|MB,میگابائٹس
+lux|لکس||
+bar|بار||
+item|one=آئٹم;آئٹمز||
+stone|اسٹون|st|st
+kilowatt-hour|کلو واٹ آور|kWh|kWh,کلو واٹ گھنٹہ,کلو واٹ گھنٹے
+arcminute|آرک منٹ||&منٹ
+arcsecond|آرک سیکنڈ||&سیکنڈ
+metric-horsepower|میٹرک ہارس پاور|PS|
+horsepower|ہارس پاور|hp|ہارس پاورز,ایچ پی
+watt-hour|واٹ آور|Wh|+واٹ گھنٹہ,+واٹ گھنٹے
+ampere-hour|ایمپیئر آور|Ah|+ایمپیئر گھنٹہ,+ایمپیئر گھنٹے
+person|one=فرد;افراد||لوگ,لوگوں,آدمی,بندے,بندوں
+user|one=صارف;صارفین||
+piece|one=دانہ;دانے||پیس
+token|one=ٹوکن;ٹوکنز||
+decibel|ڈیسی بل|dB|
+paisa|one=بھارتی پیسہ;بھارتی پیسے||
+US-cent|امریکی سینٹ|¢|سینٹ
+EUR-cent|یورو سینٹ||سینٹ
+penny|پینی||پینس
+kopeck|کوپیک||
+turn|چکر||
+beat|دھڑکن||
+millennium|ہزاریہ||
+angstrom|اینگسٹروم|Å|
+league|لیگ||
+cubit|ہاتھ||
+hand|مٹھی||
+torr|ٹور|Torr|
+gradian|گریڈین|gon|
+curie|کیوری|Ci|
+roentgen|رونٹجن|R|
+erg|ارگ|erg|
+ton-of-tnt|ٹن ٹی این ٹی|t TNT|
+ton-of-oil|ٹن تیل کے مساوی|toe|
+diopter|ڈائیوپٹر|dpt|
+tola|one=تولہ;تولے||تولا
++meter|میٹر,میٹرز
++kilometer|کلومیٹر,کلو میٹر,کلومیٹرز,کلو میٹرز
++centimeter|سینٹی میٹر,سینٹی میٹرز,سنٹی میٹر,سینٹی,سینٹیمیٹر,سم
++millimeter|ملی میٹر,ملی میٹرز,ملیمیٹر
++foot|فٹ,فیٹ
++inch|انچ,انچز,انچوں
++mile|میل,میلوں
++gram|گرام,گرامز
++kilogram|کلو,کلوگرام,کلو گرام,کے جی,کلوگرامز
++milligram|ملی گرام,ملیگرام
++ounce|اونس,آونس
++tonne|ٹن,میٹرک ٹن
++liter|لیٹر,لٹر,لیٹرز
++milliliter|ملی لیٹر,ملی لٹر,ایم ایل,ملی
++gallon|گیلن,گیلنز
++tablespoon|کھانے کا چمچ,کھانے کے چمچ
++teaspoon|چائے کا چمچ,چائے کے چمچ,چمچ
++hour|گھنٹہ,گھنٹے,گھنٹوں,گھنٹا
++minute|منٹ,منٹس,منٹوں
++second|سیکنڈ,سیکنڈز,سیکنڈوں
++day|دن,دنوں,روز
++week|ہفتہ,ہفتے,ہفتوں
++month|مہینہ,مہینے,مہینوں,ماہ
++year|سال,سالوں,برس
++degree|ڈگری
++celsius|سیلسیس,سیلسیئس,سینٹی گریڈ,سنٹی گریڈ,ڈگری سینٹی گریڈ,ڈگری سنٹی گریڈ,ڈگری سیلسیئس,ڈگری
++fahrenheit|فارن ہائیٹ,فارنہائیٹ,فارن ہائٹ,فارنہائٹ,ڈگری فارنہائیٹ,ڈگری فارن ہائٹ,ڈگری
++acre|ایکڑ
++calorie|کیلوری,کیلوریز
++megabyte|ایم بی,میگا بائٹ
++gigabyte|جی بی,گیگا بائٹ
++terabyte|ٹی بی
++kilobyte|کے بی
++oil-barrel|بیرل
+marla|one=مرلہ;مرلے||مرلوں
+kanal|کنال||کنالوں
+>40 kilogram|من
+>kilometer/hour|کلومیٹر فی گھنٹہ,کلو میٹر فی گھنٹہ,کلومیٹر فی گھنٹا,کلومیٹر/گھنٹہ
+>foot^2|مربع فیٹ,اسکوائر فٹ,سکوائر فٹ,اسکوائر فیٹ
+=USD||ڈالر,امریکی ڈالر,ڈالرز,یو ایس ڈالر
+=EUR||یورو
+=GBP||پاؤنڈ,پونڈ,برطانوی پاؤنڈ,پاؤنڈ اسٹرلنگ
+=CNY||یوان
+=INR||بھارتی روپے,انڈین روپے,انڈین روپیہ
+=TRY||ترک لیرا
+=AED||درہم,اماراتی درہم
+=SAR||ریال,سعودی ریال
+=PKR||پاکستانی روپے,پاکستانی روپیہ,روپے,روپیہ,روپوں
+=BTC||بٹ کوائن
+# The international symbols that people type among the words of the language.
++kilometer|km
++meter|!m
++centimeter|cm
++millimeter|mm
++kilogram|kg
++gram|!g
++milligram|mg
++liter|!l,!L
++milliliter|ml
++foot|ft
++inch|in
++mile|mi
++yard|yd
++pound|lb,lbs
++hour|!h,hr
++minute|min
+*celsius|!c
++celsius|°C,!C
++fahrenheit|°F,!F
++watt|!W
+>kilometer/hour|km/h,kmh,kmph
+>mile/hour|mph

@@ -83,7 +83,7 @@ LYD|LD|dinar
 MAD|Dh|dirham
 MDL|lei|leu
 MGA|AR|ariary
-MKD|ден|denar
+MKD||denar
 MMK|Ks|kyat
 MNT|₮|tugrik
 MOP|MOP$|pataca

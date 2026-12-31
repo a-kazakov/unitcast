@@ -58,6 +58,16 @@ astronomical-unit|one=astronomical unit;astronomical units|AU|!AU,au
 parsec|one=parsec;parsecs|pc|~pc
 angstrom|one=angstrom;angstroms|Å|!Å,ångström
 cubit|one=cubit;cubits||
+scandinavian-mile|one=Scandinavian mile;Scandinavian miles||
+square-decameter|one=square decameter;square decameters||
+decare|one=decare;decares||
+acre-cent|one=acre cent;acre cents||
+marla|one=marla;marlas||
+kanal|one=kanal;kanals||
+gunta|one=gunta;guntas||
+bengali-bigha|one=Bengali bigha;Bengali bighas||
+bengali-katha|one=Bengali katha;Bengali kathas||
+quintal|one=quintal;quintals||
 league|one=league;leagues||
 chain|one=chain;chains||
 rod|one=rod;rods||
@@ -166,7 +176,7 @@ standard-gravity|one=standard gravity;standard gravities|g₀|gee,gees,!g,g0
 galileo|one=galileo;galileos|Gal|!Gal
 milligal|one=milligal;milligals|mGal|!mGal
 # --- force, torque, energy, power
-newton|one=newton;newtons|N|~N
+newton|one=newton;newtons|N|~N,!n
 pound-force|one=pound-force;pounds-force|lbf|lbf,pound,pounds,lb,lbs
 kilogram-force|one=kilogram-force;kilograms-force|kgf|kgf
 kip|one=kip;kips||kilopound-force,kilopounds-force
@@ -177,7 +187,7 @@ pound-foot|one=pound-foot;pound-feet|lbf·ft|lb-ft,lbf-ft
 inch-pound|one=inch-pound;inch-pounds|in·lbf|in-lb,in-lbs,in-lbf
 ounce-inch|one=ounce-inch;ounce-inches|ozf·in|oz-in
 kilogram-force-centimeter|one=kilogram-force-centimeter;kilogram-force-centimeters|kgf·cm|kgf-cm
-joule|one=joule;joules|J|~J
+joule|one=joule;joules|J|~J,!j
 watt-hour|one=watt-hour;watt-hours|Wh|~Wh
 calorie|one=calorie;calories|cal|cal
 kilocalorie|one=kilocalorie;kilocalories|kcal|kcal,!Cal,!Calorie,!Calories
@@ -218,8 +228,8 @@ arcsecond|one=arcsecond;arcseconds|arcsec|arcsec
 +milliarcsecond|mas
 beat|one=beat;beats||
 # --- electricity
-ampere|one=ampere;amperes|A|amp,amps,~A
-volt|one=volt;volts|V|~V
+ampere|one=ampere;amperes|A|amp,amps,~A,!a
+volt|one=volt;volts|V|~V,!v
 ohm|one=ohm;ohms|Ω|~Ω,~ohm
 farad|one=farad;farads|F|~F
 coulomb|one=coulomb;coulombs|C|~C
@@ -258,13 +268,29 @@ decibel|one=decibel;decibels|dB|!dB
 US-cent|one=US cent;US cents|¢|cent,cents
 EUR-cent|one=euro cent;euro cents||cent,cents,eurocent,eurocents
 penny|one=penny;pence|p|pennies,!p
+jiao|jiao||
+CNY-cent|fen||
 AUD-cent|one=Australian cent;Australian cents||cent@AU,cents@AU
 CAD-cent|one=Canadian cent;Canadian cents||cent@CA,cents@CA
 HKD-cent|one=Hong Kong cent;Hong Kong cents||cent@HK,cents@HK
 SGD-cent|one=Singapore cent;Singapore cents||cent@SG,cents@SG
 paisa|one=paisa;paise||
 NZD-cent|one=New Zealand cent;New Zealand cents||cent@NZ,cents@NZ
+BRL-cent|one=Brazilian centavo;Brazilian centavos||
+ZAR-cent|one=South African cent;South African cents||
+PLN-cent|one=grosz;groszy||grosze
+TRY-cent|kurus||kuruş
+THB-cent|satang||
+ILS-cent|one=agora;agorot||
+PHP-cent|one=Philippine centavo;Philippine centavos||sentimo,sentimos
+MYR-cent|Malaysian sen||
+RON-cent|one=Romanian ban;Romanian bani||
 kopeck|one=kopeck;kopecks||kopek,kopeks
+PKR-cent|one=Pakistani paisa;Pakistani paise||
+BDT-cent|one=poisha;poisha||
+toman|one=toman;tomans||
+UAH-cent|one=kopiyka;kopiykas||
+NPR-cent|one=Nepalese paisa;Nepalese paise||
 satoshi|one=satoshi;satoshis||
 gwei|gwei||
 # --- compound spellings: `>` count and written factors | forms

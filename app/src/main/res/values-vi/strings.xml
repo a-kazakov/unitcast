@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">vi</string>
+
+    <string name="query">Truy vấn</string>
+    <string name="query_hint">Tính toán hoặc quy đổi</string>
+    <string name="clear">Xóa</string>
+    <string name="copy">Sao chép</string>
+    <string name="copied">Đã sao chép</string>
+    <string name="history">Lịch sử</string>
+    <string name="no_history">Các truy vấn của bạn sẽ xuất hiện ở đây</string>
+    <string name="back">Quay lại</string>
+    <string name="clear_history">Xóa lịch sử</string>
+    <string name="history_cleared">Đã xóa lịch sử</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="use_again">Dùng lại</string>
+    <string name="rates_of">Tỷ giá ngày\n%1$s</string>
+    <string name="unix_time">Thời gian Unix</string>
+
+    <string name="how_it_works">Nhập phép tính hoặc yêu cầu quy đổi bằng lời thông thường.</string>
+    <string name="try_this">Hãy thử:</string>
+    <string-array name="examples">
+        <item>20 đô sang tiền Việt</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>800k giảm 20%</item>
+        <item>(20 euro + 10 đô) / 3</item>
+        <item>5 cân bằng bao nhiêu pound</item>
+        <item>sin(30 độ)</item>
+        <item>3 giờ chiều giờ Tokyo</item>
+        <item>pi * (5 cm)^2</item>
+        <item>200.000đ một giờ x 90 phút</item>
+        <item>5 feet 7 inch sang cm</item>
+    </string-array>
+
+    <string name="unfinished">Truy vấn chưa hoàn chỉnh</string>
+    <string name="unknown_word">Từ không xác định</string>
+    <string name="invalid_number">Không phải là số hoặc ngày hợp lệ</string>
+    <string name="missing_operator">Thiếu phép tính ở đây</string>
+    <string name="syntax">Phần này không phù hợp ở đây</string>
+    <string name="incompatible_units">Các đơn vị này không đi cùng nhau</string>
+    <string name="too_complex">Truy vấn quá dài</string>
+    <string name="undefined">Không xác định</string>
+    <string name="out_of_domain">Không có kết quả cho giá trị này</string>
+    <string name="too_large">Số quá lớn</string>
+    <string name="missing_rate">Không có tỷ giá cho loại tiền này</string>
+
+    <string name="settings">Cài đặt</string>
+    <string name="languages">Ngôn ngữ</string>
+    <string name="languages_explained">Ứng dụng hiểu truy vấn bằng các ngôn ngữ này. Nếu một từ có nghĩa trong nhiều ngôn ngữ, ngôn ngữ ở trên sẽ được ưu tiên.</string>
+    <string name="add_language">Thêm ngôn ngữ</string>
+    <string name="search_language">Tìm kiếm</string>
+    <string name="no_such_language">Không có ngôn ngữ này</string>
+    <string name="remove_language">Xóa %1$s</string>
+    <string name="move_up">Di chuyển lên</string>
+    <string name="move_down">Di chuyển xuống</string>
+    <string name="exchange_rates">Tỷ giá</string>
+    <string name="version">Phiên bản</string>
+
+    <string name="about">Giới thiệu</string>
+    <string name="source_code">Mã nguồn</string>
+    <string name="privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="licences">Giấy phép</string>
+    <string name="data_and_libraries">Dữ liệu và thư viện</string>
+    <string name="places">Địa điểm</string>
+    <string name="names_of_units">Tên đơn vị và ngày tháng</string>
+    <string name="libraries">Thư viện</string>
+</resources>

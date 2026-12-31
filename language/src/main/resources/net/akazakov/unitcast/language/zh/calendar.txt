@@ -46,8 +46,8 @@ from-today 1: 明天
 from-today 2: 后天, 後天
 from-today -1: 昨天
 from-today -2: 前天
-before-noon: 上午
-after-noon: 下午
+before-noon: 上午, AM
+after-noon: 下午, PM
 date: {year}年{number}月{day}日
 time: {half}{time}
 ahead year: {0}年后

@@ -34,8 +34,34 @@ sin(30 градусов) | sin(30 degrees)
 через неделю | December 30, 2026 + 1 week
 через час | December 30, 2026, 19:00 Berlin + 1 hour
 час назад | December 30, 2026, 19:00 Berlin − 1 hour
+полчаса в минутах | 0,5 hours → minutes
+двести пятьдесят грамм в унциях | 250 grams → ounces
+2 миллиона 500 тысяч рублей в долларах | 2 500 000 RUB → USD
+сколько будет 15% от 2400 | 15% × 2400
+120 фунтов в кг | 120 pounds → kilograms
+5'11" в см | 5 feet + 11 inches → centimeters
+100 км/ч в милях в час | 100 kilometers/hour → miles/hour
+6 соток в кв м | 6 square decameters → meters^2
+120 мм рт ст в кПа | 120 millimeters-mercury → kilopascals
+2 года и 3 месяца в днях | 730,485 days + 91,310625 days → days
+в три часа дня | December 30, 2026, 15:00 Berlin
+3 часа дня | December 30, 2026, 15:00 Berlin
+в 3 часа | December 30, 2026, 3:00 Berlin
+100 разделить на 4 | 100 ÷ 4
+4 на 5 м | 4 meters × 5 meters
 10 квадратных метров в кв футах | 10 meters^2 → feet^2
 sin(30 град) | sin(30 degrees)
 500 Р в долларах | 500 RUB → USD
 36,6 градусов в фаренгейтах | 36,6 degrees Celsius → degrees Fahrenheit
+половина третьего | December 30, 2026, 2:30 Berlin
+завтра в 15.30 | December 31, 2026, 15:30 Berlin
+11 ночи | December 30, 2026, 23:00 Berlin
+сколько дней до 24 августа | August 24, 2027 − December 30, 2026 → days
+80 € со скидкой 20% | 80 EUR − 20% × 80 EUR
+15:00 в Сиэтле сколько в Лондоне | December 30, 2026, 15:00 Seattle → London, United Kingdom
+3 часа дня в Сиэтле это сколько в Лондоне | December 30, 2026, 15:00 Seattle → London, United Kingdom
+3 pm по Токио | December 31, 2026, 15:00 Tokyo
+2 с половиной миллиона рублей | ((2 + 1 ÷ 2) × 1 000 000) RUB
+полтора миллиона рублей | 1 500 000 RUB
+1 гектар в сотках | 1 hectare → square decameters
 5kk рублей | 5 000 000 RUB

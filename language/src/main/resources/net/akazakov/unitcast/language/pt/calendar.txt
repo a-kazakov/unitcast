@@ -1,0 +1,173 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: BR , . day 24
+latin: yes
+plural one: i = 0..1
+plural many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
+month 1: janeiro, jan., jan
+month 2: fevereiro, fev., fev
+month 3: março, mar., mar
+month 4: abril, abr., abr
+month 5: maio, mai., mai
+month 6: junho, jun., jun
+month 7: julho, jul., jul
+month 8: agosto, ago., ago
+month 9: setembro, set., set
+month 10: outubro, out., out
+month 11: novembro, nov., nov
+month 12: dezembro, dez., dez
+weekday 1: segunda-feira, seg., seg
+last-weekday 1: segunda-feira passada
+this-weekday 1: esta segunda-feira
+next-weekday 1: próxima segunda-feira
+weekday 2: terça-feira, ter., ter
+last-weekday 2: terça-feira passada
+this-weekday 2: esta terça-feira
+next-weekday 2: próxima terça-feira
+weekday 3: quarta-feira, qua., qua
+last-weekday 3: quarta-feira passada
+this-weekday 3: esta quarta-feira
+next-weekday 3: próxima quarta-feira
+weekday 4: quinta-feira, qui., qui
+last-weekday 4: quinta-feira passada
+this-weekday 4: esta quinta-feira
+next-weekday 4: próxima quinta-feira
+weekday 5: sexta-feira, sex., sex
+last-weekday 5: sexta-feira passada
+this-weekday 5: esta sexta-feira
+next-weekday 5: próxima sexta-feira
+weekday 6: sábado, sáb., sáb
+last-weekday 6: sábado passado
+this-weekday 6: este sábado
+next-weekday 6: próximo sábado
+weekday 7: domingo, dom., dom
+last-weekday 7: domingo passado
+this-weekday 7: este domingo
+next-weekday 7: próximo domingo
+from-today 0: hoje
+from-today 1: amanhã
+from-today 2: depois de amanhã
+from-today -1: ontem
+from-today -2: anteontem
+before-noon: AM
+after-noon: PM
+date: {day} de {month} de {year}
+time: {time} {half}
+ahead year: one=em {0} ano;em {0} anos
+ahead day: one=em {0} dia;em {0} dias
+ahead hour: one=em {0} hora;em {0} horas
+ahead minute: one=em {0} minuto;em {0} minutos
+ahead second: one=em {0} segundo;em {0} segundos
+passed year: one=há {0} ano;há {0} anos
+passed day: one=há {0} dia;há {0} dias
+passed hour: one=há {0} hora;há {0} horas
+passed minute: one=há {0} minuto;há {0} minutos
+passed second: one=há {0} segundo;há {0} segundos
+number 0: zero
+number 1: um, uma
+number 2: dois, duas
+number 3: três
+number 4: quatro
+number 5: cinco
+number 6: seis
+number 7: sete
+number 8: oito
+number 9: nove
+number 10: dez
+number 11: onze
+number 12: doze
+number 13: treze
+number 14: catorze
+number 15: quinze
+number 16: dezesseis
+number 17: dezessete
+number 18: dezoito
+number 19: dezenove
+number 20: vinte
+number 21: vinte e um
+number 22: vinte e dois
+number 23: vinte e três
+number 24: vinte e quatro
+number 25: vinte e cinco
+number 26: vinte e seis
+number 27: vinte e sete
+number 28: vinte e oito
+number 29: vinte e nove
+number 30: trinta
+number 31: trinta e um
+number 32: trinta e dois
+number 33: trinta e três
+number 34: trinta e quatro
+number 35: trinta e cinco
+number 36: trinta e seis
+number 37: trinta e sete
+number 38: trinta e oito
+number 39: trinta e nove
+number 40: quarenta
+number 41: quarenta e um
+number 42: quarenta e dois
+number 43: quarenta e três
+number 44: quarenta e quatro
+number 45: quarenta e cinco
+number 46: quarenta e seis
+number 47: quarenta e sete
+number 48: quarenta e oito
+number 49: quarenta e nove
+number 50: cinquenta
+number 51: cinquenta e um
+number 52: cinquenta e dois
+number 53: cinquenta e três
+number 54: cinquenta e quatro
+number 55: cinquenta e cinco
+number 56: cinquenta e seis
+number 57: cinquenta e sete
+number 58: cinquenta e oito
+number 59: cinquenta e nove
+number 60: sessenta
+number 61: sessenta e um
+number 62: sessenta e dois
+number 63: sessenta e três
+number 64: sessenta e quatro
+number 65: sessenta e cinco
+number 66: sessenta e seis
+number 67: sessenta e sete
+number 68: sessenta e oito
+number 69: sessenta e nove
+number 70: setenta
+number 71: setenta e um
+number 72: setenta e dois
+number 73: setenta e três
+number 74: setenta e quatro
+number 75: setenta e cinco
+number 76: setenta e seis
+number 77: setenta e sete
+number 78: setenta e oito
+number 79: setenta e nove
+number 80: oitenta
+number 81: oitenta e um
+number 82: oitenta e dois
+number 83: oitenta e três
+number 84: oitenta e quatro
+number 85: oitenta e cinco
+number 86: oitenta e seis
+number 87: oitenta e sete
+number 88: oitenta e oito
+number 89: oitenta e nove
+number 90: noventa
+number 91: noventa e um
+number 92: noventa e dois
+number 93: noventa e três
+number 94: noventa e quatro
+number 95: noventa e cinco
+number 96: noventa e seis
+number 97: noventa e sete
+number 98: noventa e oito
+number 99: noventa e nove
+number 100: cem
+number 200: duzentos, duzentas
+number 300: trezentos, trezentas
+number 400: quatrocentos, quatrocentas
+number 500: quinhentos, quinhentas
+number 600: seiscentos, seiscentas
+number 700: setecentos, setecentas
+number 800: oitocentos, oitocentas
+number 900: novecentos, novecentas

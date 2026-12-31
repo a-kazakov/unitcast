@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ta</string>
+
+    <string name="query">உள்ளீடு</string>
+    <string name="query_hint">கணக்கிடவும் அல்லது மாற்றவும்</string>
+    <string name="clear">அழி</string>
+    <string name="copy">நகலெடு</string>
+    <string name="copied">நகலெடுக்கப்பட்டது</string>
+    <string name="history">வரலாறு</string>
+    <string name="no_history">உங்கள் கணக்குகள் இங்கே தோன்றும்</string>
+    <string name="back">பின்செல்</string>
+    <string name="clear_history">அழி</string>
+    <string name="history_cleared">வரலாறு அழிக்கப்பட்டது</string>
+    <string name="undo">செயல்தவிர்</string>
+    <string name="use_again">மீண்டும் பயன்படுத்து</string>
+    <string name="rates_of">விகிதங்கள்\n%1$s</string>
+    <string name="unix_time">யூனிக்ஸ் நேரம்</string>
+
+    <string name="how_it_works">கணக்கையோ மாற்ற வேண்டியதையோ சாதாரண சொற்களில் எழுதவும்.</string>
+    <string name="try_this">முயன்று பார்க்கவும்:</string>
+    <string-array name="examples">
+        <item>20 டாலர் எத்தனை ரூபாய்</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>800 ரூபாயில் 20% தள்ளுபடி</item>
+        <item>(20 யூரோ + 10 டாலர்) / 3</item>
+        <item>37 டிகிரி செல்சியஸ் ஃபாரன்ஹீட்டில்</item>
+        <item>sin(30 டிகிரி)</item>
+        <item>மாலை 3 மணி டோக்கியோ</item>
+        <item>pi * (5 செமீ)^2</item>
+        <item>மணிக்கு 500 ரூபாய் * 90 நிமிடம்</item>
+        <item>5 மைல் எத்தனை கிலோமீட்டர்</item>
+    </string-array>
+
+    <string name="unfinished">உள்ளீடு முழுமையாக இல்லை</string>
+    <string name="unknown_word">அறியப்படாத சொல்</string>
+    <string name="invalid_number">சரியான எண்ணோ தேதியோ அல்ல</string>
+    <string name="missing_operator">இங்கே ஒரு கணிதக் குறி தேவை</string>
+    <string name="syntax">இது இங்கே பொருந்தவில்லை</string>
+    <string name="incompatible_units">இந்த அலகுகள் ஒன்றோடொன்று பொருந்தாது</string>
+    <string name="too_complex">உள்ளீடு மிகவும் நீளமாக உள்ளது</string>
+    <string name="undefined">வரையறுக்கப்படாதது</string>
+    <string name="out_of_domain">இந்த மதிப்புக்கு முடிவு இல்லை</string>
+    <string name="too_large">எண் மிகவும் பெரியது</string>
+    <string name="missing_rate">இந்த நாணயத்திற்கு மாற்று விகிதம் இல்லை</string>
+
+    <string name="settings">அமைப்புகள்</string>
+    <string name="languages">மொழிகள்</string>
+    <string name="languages_explained">உள்ளீடு இந்த மொழிகளில் புரிந்துகொள்ளப்படும். ஒரு சொல்லுக்கு ஒன்றுக்கு மேற்பட்ட மொழிகளில் பொருள் இருந்தால், மேலே உள்ள மொழிக்கு முன்னுரிமை.</string>
+    <string name="add_language">மொழியைச் சேர்</string>
+    <string name="search_language">தேடு</string>
+    <string name="no_such_language">அத்தகைய மொழி இல்லை</string>
+    <string name="remove_language">%1$s-ஐ அகற்று</string>
+    <string name="move_up">மேலே நகர்த்து</string>
+    <string name="move_down">கீழே நகர்த்து</string>
+    <string name="exchange_rates">நாணய மாற்று விகிதங்கள்</string>
+    <string name="version">பதிப்பு</string>
+
+    <string name="about">செயலி பற்றி</string>
+    <string name="source_code">மூலக் குறியீடு</string>
+    <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
+    <string name="licences">உரிமங்கள்</string>
+    <string name="data_and_libraries">தரவும் நூலகங்களும்</string>
+    <string name="places">இடங்கள்</string>
+    <string name="names_of_units">அலகுகள் மற்றும் தேதிகளின் பெயர்கள்</string>
+    <string name="libraries">நூலகங்கள்</string>
+</resources>

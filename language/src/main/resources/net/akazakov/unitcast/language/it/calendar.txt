@@ -1,0 +1,173 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IT , . day 24
+latin: yes
+plural one: i = 1 and v = 0
+plural many: e = 0 and i != 0 and i % 1000000 = 0 and v = 0 or e != 0..5
+month 1: gennaio, gen
+month 2: febbraio, feb
+month 3: marzo, mar
+month 4: aprile, apr
+month 5: maggio, mag
+month 6: giugno, giu
+month 7: luglio, lug
+month 8: agosto, ago
+month 9: settembre, set
+month 10: ottobre, ott
+month 11: novembre, nov
+month 12: dicembre, dic
+weekday 1: lunedì, lun
+last-weekday 1: lunedì scorso
+this-weekday 1: questo lunedì
+next-weekday 1: lunedì prossimo
+weekday 2: martedì, mar
+last-weekday 2: martedì scorso
+this-weekday 2: questo martedì
+next-weekday 2: martedì prossimo
+weekday 3: mercoledì, mer
+last-weekday 3: mercoledì scorso
+this-weekday 3: questo mercoledì
+next-weekday 3: mercoledì prossimo
+weekday 4: giovedì, gio
+last-weekday 4: giovedì scorso
+this-weekday 4: questo giovedì
+next-weekday 4: giovedì prossimo
+weekday 5: venerdì, ven
+last-weekday 5: venerdì scorso
+this-weekday 5: questo venerdì
+next-weekday 5: venerdì prossimo
+weekday 6: sabato, sab
+last-weekday 6: sabato scorso
+this-weekday 6: questo sabato
+next-weekday 6: sabato prossimo
+weekday 7: domenica, dom
+last-weekday 7: domenica scorsa
+this-weekday 7: questa domenica
+next-weekday 7: domenica prossima
+from-today 0: oggi
+from-today 1: domani
+from-today 2: dopodomani
+from-today -1: ieri
+from-today -2: l’altro ieri
+before-noon: AM
+after-noon: PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: one=tra {0} anno;tra {0} anni
+ahead day: one=tra {0} giorno;tra {0} giorni
+ahead hour: one=tra {0} ora;tra {0} ore
+ahead minute: one=tra {0} minuto;tra {0} minuti
+ahead second: one=tra {0} secondo;tra {0} secondi
+passed year: one={0} anno fa;{0} anni fa
+passed day: one={0} giorno fa;{0} giorni fa
+passed hour: one={0} ora fa;{0} ore fa
+passed minute: one={0} minuto fa;{0} minuti fa
+passed second: one={0} secondo fa;{0} secondi fa
+number 0: zero
+number 1: uno, un, una
+number 2: due
+number 3: tre
+number 4: quattro
+number 5: cinque
+number 6: sei
+number 7: sette
+number 8: otto
+number 9: nove
+number 10: dieci
+number 11: undici
+number 12: dodici
+number 13: tredici
+number 14: quattordici
+number 15: quindici
+number 16: sedici
+number 17: diciassette
+number 18: diciotto
+number 19: diciannove
+number 20: venti
+number 21: ventuno
+number 22: ventidue
+number 23: ventitré
+number 24: ventiquattro
+number 25: venticinque
+number 26: ventisei
+number 27: ventisette
+number 28: ventotto
+number 29: ventinove
+number 30: trenta
+number 31: trentuno
+number 32: trentadue
+number 33: trentatré
+number 34: trentaquattro
+number 35: trentacinque
+number 36: trentasei
+number 37: trentasette
+number 38: trentotto
+number 39: trentanove
+number 40: quaranta
+number 41: quarantuno
+number 42: quarantadue
+number 43: quarantatré
+number 44: quarantaquattro
+number 45: quarantacinque
+number 46: quarantasei
+number 47: quarantasette
+number 48: quarantotto
+number 49: quarantanove
+number 50: cinquanta
+number 51: cinquantuno
+number 52: cinquantadue
+number 53: cinquantatré
+number 54: cinquantaquattro
+number 55: cinquantacinque
+number 56: cinquantasei
+number 57: cinquantasette
+number 58: cinquantotto
+number 59: cinquantanove
+number 60: sessanta
+number 61: sessantuno
+number 62: sessantadue
+number 63: sessantatré
+number 64: sessantaquattro
+number 65: sessantacinque
+number 66: sessantasei
+number 67: sessantasette
+number 68: sessantotto
+number 69: sessantanove
+number 70: settanta
+number 71: settantuno
+number 72: settantadue
+number 73: settantatré
+number 74: settantaquattro
+number 75: settantacinque
+number 76: settantasei
+number 77: settantasette
+number 78: settantotto
+number 79: settantanove
+number 80: ottanta
+number 81: ottantuno
+number 82: ottantadue
+number 83: ottantatré
+number 84: ottantaquattro
+number 85: ottantacinque
+number 86: ottantasei
+number 87: ottantasette
+number 88: ottantotto
+number 89: ottantanove
+number 90: novanta
+number 91: novantuno
+number 92: novantadue
+number 93: novantatré
+number 94: novantaquattro
+number 95: novantacinque
+number 96: novantasei
+number 97: novantasette
+number 98: novantotto
+number 99: novantanove
+number 100: cento
+number 200: duecento
+number 300: trecento
+number 400: quattrocento
+number 500: cinquecento
+number 600: seicento
+number 700: settecento
+number 800: ottocento
+number 900: novecento

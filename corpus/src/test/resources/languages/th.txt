@@ -1,0 +1,97 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 ไมล์เป็นกิโลเมตร | 5 miles → kilometers
+5 ไมล์เท่ากับกี่กิโลเมตร | 5 miles → kilometers
+100 ดอลลาร์เป็นบาท | 100 USD → THB
+100 ดอลเท่ากับกี่บาท | 100 USD → THB
+1,000 บาทเป็นเยน | 1000 THB → JPY
+50 เหรียญเป็นบาท | 50 USD → THB
+สองหมื่นห้าพันบาทเป็นดอลลาร์ | 25,000 THB → USD
+1.5 ล้านบาทเป็นดอลลาร์ | 1,500,000 THB → USD
+5 แสนบาทเป็นยูโร | 500,000 THB → EUR
+สองแสนล้านบาท | 200,000,000,000 THB
+1 ไร่กี่ตารางเมตร | 1 rai → meters^2
+3 ไร่ 2 งานเป็นตารางเมตร | 3 rai + 2 ngan → meters^2
+50 ตารางวาเป็นตารางเมตร | 200 meters^2 → meters^2
+5 ฟุต 7 นิ้ว เป็นเซนติเมตร | 5 feet + 7 inches → centimeters
+170 ซม. เป็นฟุต | 170 centimeters → feet
+60 กก. เป็นปอนด์ | 60 kilograms → pounds
+120 ปอนด์กี่กิโล | 120 pounds → kilograms
+2 ขีดกี่กรัม | 2 hectograms → grams
+1 กิโลกี่ขีด | 1 kilogram → hectograms
+37 องศาเซลเซียสเป็นฟาเรนไฮต์ | 37 degrees Celsius → degrees Fahrenheit
+100 องศาฟาเรนไฮต์เป็นเซลเซียส | 100 degrees Fahrenheit → degrees Celsius
+38 องศา | 38 degrees Celsius
+2 ถ้วยตวงกี่มิลลิลิตร | 2 US cups → milliliters
+3 ช้อนโต๊ะเป็นมล. | 3 US tablespoons → milliliters
+1 ตันกี่กิโลกรัม | 1 metric ton → kilograms
+20% ของ 500 | 20% × 500
+ร้อยละ 20 ของ 500 | 20% × 500
+20 เปอร์เซ็นต์ของ 1,500 บาท | 20% × 1500 THB
+800 บาทลด 20% | 800 THB − 20% × 800 THB
+60 กม./ชม. เป็นเมตรต่อวินาที | 60 kilometers/hour → meters/second
+60 กิโลเมตรต่อชั่วโมง | 60 kilometers/hour
+50 บาทต่อกิโลเป็นดอลลาร์ | 50 THB/kilogram → USD/kilogram
+กิโลละ 50 บาท | 50 THB/kilogram
+วันละ 300 บาท | 300 THB/day
+ชั่วโมงละ 100 บาท x 8 ชั่วโมง | 100 THB/hour × 8 hours
+บ่าย 3 โมงเวลาโตเกียว | December 31, 2026, 15:00 Tokyo
+บ่ายสามโมงเวลาโตเกียว | December 31, 2026, 15:00 Tokyo
+ตี 2 เวลาลอนดอน | December 30, 2026, 2:00 London, United Kingdom
+9 โมงเช้าเวลานิวยอร์ก | December 30, 2026, 9:00 New York
+6 โมงเย็น | December 30, 2026, 18:00 Berlin
+15:30 น. เวลาลอนดอน | December 30, 2026, 15:30 London, United Kingdom
+ตอนนี้กี่โมงที่โตเกียว | December 30, 2026, 19:00 Berlin → Tokyo
+ที่นิวยอร์กกี่โมงแล้ว | December 30, 2026, 19:00 Berlin → New York
+โตเกียวกี่โมง | December 30, 2026, 19:00 Berlin → Tokyo
+เวลาในปารีส | December 30, 2026, 19:00 Berlin → Paris
+เวลาลอนดอน | December 30, 2026, 19:00 Berlin → London, United Kingdom
+อีก 3 วัน | December 30, 2026 + 3 days
+3 วันก่อน | December 30, 2026 − 3 days
+3 วันที่แล้ว | December 30, 2026 − 3 days
+อีก 2 อาทิตย์ | December 30, 2026 + 2 weeks
+วันจันทร์หน้า | January 4, 2027
+วันศุกร์หน้า | January 8, 2027
+ศุกร์ที่แล้ว | December 25, 2026
+พรุ่งนี้ 9 โมงเช้า | December 31, 2026, 9:00 Berlin
+พรุ่งนี้บ่าย 2 โมง | December 31, 2026, 14:00 Berlin
+15 มกราคม 2026 | January 15, 2026
+วันที่ 15 มกราคม 2026 | January 15, 2026
+15/1/2026 | January 15, 2026
+9 โมงเช้าถึง 5 โมงเย็น | 17:00 − 9:00
+ตั้งแต่ 9:00 ถึง 17:30 | 17:30 − 9:00
+รากที่สองของ 16 | sqrt(16)
+รากที่สามของ 27 | cbrt(27)
+2 ยกกำลัง 10 | 2^10
+100 หาร 4 | 100 ÷ 4
+12 คูณ 15 | 12 × 15
+สิบสองคูณสิบห้า | 12 × 15
+2 ชั่วโมงครึ่งเป็นนาที | 2 hours + 0.5 hours → minutes
+ครึ่งชั่วโมง | (1 ÷ 2) hours
+2 ชั่วโมง 30 นาทีเป็นนาที | 2 hours + 30 minutes → minutes
+ครึ่งกิโล | (1 ÷ 2) kilograms
+หนึ่งร้อยยี่สิบห้ากิโลเมตรเป็นไมล์ | 125 kilometers → miles
+ร้อยยี่สิบห้า | 125
+๒๕ กิโลเมตรเป็นไมล์ | 25 kilometers → miles
+๑๐๐ ดอลลาร์กี่บาท | 100 USD → THB
+100 แรงม้าเป็นกิโลวัตต์ | 100 metric horsepower → kilowatts
+ไซน์ 30 องศา | sin(30 degrees)
+8 ลิตรต่อ 100 กม. | 8 liters/100 kilometers
+1000 บาทหาร 5 คน | 1000 THB ÷ 5 people
+100 กม. ใน 2 ชั่วโมง | 100 kilometers ÷ 2 hours
+500 กรัมเป็นออนซ์ | 500 grams → ounces
+2 ลิตรกี่แกลลอน | 2 liters → US gallons
+3 กิโล ราคากิโลละ 50 บาท | 3 kilograms × 50 THB/kilogram
+พันล้าน | 1,000,000,000
+3 แสน 5 หมื่นบาท | 350,000 THB
+ลิตรละ 35 บาทเป็นดอลลาร์ต่อแกลลอน | 35 THB/liter → USD/US gallon
+9 โมงเช้าเวลาไทยเป็นเวลาลอนดอน | December 31, 2026, 9:00 Bangkok → London, United Kingdom
+100 วันหลังจาก 1 มกราคม 2026 | January 1, 2026 + 100 days
+60 กม. ด้วยความเร็ว 80 กม./ชม. | 60 kilometers ÷ 80 kilometers/hour
+สามในสี่ชั่วโมง | (3 ÷ 4) hours
+20% จาก 800 | 20% × 800
+พรุ่งนี้ 2 ทุ่ม | December 31, 2026, 20:00 Berlin
+3 ทุ่มครึ่ง | December 30, 2026, 21:30 Berlin
+บ่าย 3 โมงที่ซีแอตเทิล ลอนดอนกี่โมง | December 30, 2026, 15:00 Seattle → London, United Kingdom
+ความเร็ว 60 กม./ชม. ระยะทาง 240 กม. | 240 kilometers ÷ 60 kilometers/hour
+2 ล้านครึ่ง | 2,500,000
+2 ล้านครึ่งบาท | 2,500,000 THB

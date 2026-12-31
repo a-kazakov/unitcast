@@ -1,0 +1,1624 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Luanda|لوانڈا|لواندا
+Ouagadougou|اؤگاڈؤگوو|واگادوگو
+Bujumbura|بجمبرا|بوجومبرا
+Porto-Novo|پورٹو نووو
+Gaborone|گبرون
+Kinshasa|کنشاسا
+Lubumbashi|لوبمباشی
+Bangui|بنگوئی
+Brazzaville|برازاویلے
+Abidjan|عابدجان|آبدجان
+Douala|ڈوآلا|دوالا
+Djibouti|جبوتی|جبوتی علاقہ
+Algiers|الجیئرس|الجزائر شہر
+Cairo|قاہرہ|مصر
+Laayoune|Laayoune|العیون
+Addis Ababa|عدیس ابابا
+Libreville|لبرے ویلے|لبریویل
+Accra|اکّرا|اکرا
+Banjul|بنجول|بانجول
+Conakry|کونکری
+Malabo|ملابو
+Bissau, Guinea-Bissau|بِساؤ|بساؤ
+Nairobi|نیروبی|کینیا
+Monrovia|مونروویا
+Maseru|مسیرو|ماسیرو
+Tripoli, Libya|ٹریپولی|طرابلس، لیبیا
+Casablanca|کیسا بلانکا|دار البیضاء
+Bamako|بماکو
+Nouakchott|نواکشوط
+Blantyre|بلینٹائر|بلانتیئر
+Maputo|مپوٹو|ماپوتو
+Windhoek|ونڈہوک|وینٹہوک
+Niamey|نیامی
+Lagos, Nigeria|لاگوس
+Kigali|کگالی|کیگالی
+Khartoum|خرطوم
+Freetown|فری ٹاؤن
+Dakar|ڈکار|ڈاکار
+Mogadishu|موگادیشو|موغادیشو
+Juba|جوبا
+São Tomé|ساؤ ٹوم|ساؤ ٹومے
+Mbabane|مبابین|امبابانی
+N'Djamena|اینجامینا|نجامینا
+Lomé|لوم|لومے
+Tunis|تیونس|تونس شہر
+Dar es Salaam|دار السلام|دارالسلام
+Kampala|کیمپالا|کمپالا
+Johannesburg|جوہانسبرگ|جنوبی افریقہ
+Lusaka|لیوساکا|لوساکا
+Harare|ہرارے
+Antigua|انٹیگوا
+Anguilla|انگویلا|انگوئیلا
+San Juan, Puerto Rico|سان جوآن|سان خوآن
+Ushuaia|اوشوآئیا
+La Rioja|لا ریئوجا|لا ریوجا، ارجنٹین
+San Luis, Argentina|سان لوئس|سان لوئیس، ارجنٹائن
+Salta|سالٹا|سالتا
+San Miguel de Tucumán|سان مگئل ڈی تکومان|ٹوکومین
+Mendoza|مینڈوزا|مندوسا، ارجنٹائن
+Catamarca|کیٹامارکا|سان فرناندو دل والے دے کاتامارکا
+Córdoba, Argentina|کورڈوبا|قرطبہ، ارجنٹائن
+Buenos Aires|بیونس آئرس|ارجنٹینا
+Aruba|اروبا
+Barbados|بارباڈوس
+Saint Barthelemy|سینٹ برتھیلمی|سینٹ برتھلیمی
+La Paz, Bolivia|لا پاز
+Kralendijk|کرالینڈیجک|کرالندیک
+Rio Branco|ریئو برینکو|ریو برانکو
+Porto Velho|پورٹو ویلہو
+Boa Vista|بوآ وسٹا|بوا وسٹا
+Manaus|مناؤس
+Cuiabá|کوئیابا|کویابا
+Santarém, Brazil|سنٹارین
+Campo Grande, Mato Grosso do Sul|کیمپو گرینڈ|کمپو گرینڈے
+Belém|بیلیم
+Araguaína|اراگویانا
+Sao Paulo|ساؤ پالو
+Bahia|باہیا
+Fortaleza|فورٹالیزا|فورتالیزا
+Maceió|میسیئو|مسیو
+Recife|ریسائف|ریسیف
+Nassau|نساؤ
+Belize|بیلائز
+Whitehorse|وہائٹ ہارس
+Vancouver, British Columbia|وینکوور
+Edmonton|ایڈمونٹن|ایڈمنٹن
+Regina|ریجینا|ریجینا، ساسکچیوان
+Winnipeg|ونّیپیگ|ونی پیگ
+Toronto|ٹورنٹو|ٹورانٹو
+Iqaluit|ایکالوئٹ
+Halifax, Nova Scotia|ہیلیفیکس
+St. John's, Canada|سینٹ جانز|سینٹ جانز، نیوفنلینڈ اور لیبراڈار
+Punta Arenas|پنٹا اریناس|پونتہ ارینس
+Santiago|سنٹیاگو|چلی
+Bogota|بگوٹا|بوگوتا|کولمبیا
+Costa Rica|کوسٹا ریکا
+Havana|ہوانا
+Curacao|کیوراکاؤ
+Dominica|ڈومنیکا
+Santo Domingo|سانتو ڈومنگو
+Guayaquil|گوآیاکوئل|گوایاکل
+Grenada|غرناطہ|گریناڈا
+Cayenne|کائین
+Guadeloupe|گواڈیلوپ
+Guatemala|گواٹے مالا
+Guyana|گیانا
+Tegucigalpa|ٹیگوسیگالپے|ٹیگوسیگلپا
+Port-au-Prince|پورٹ او پرنس
+Jamaica|جمائیکا
+Saint Lucia|سینٹ لوسیا
+Marigot|میریگوٹ|ماریگاٹ
+Martinique|مارٹینک
+Montserrat|مونٹسیراٹ
+Tijuana|تیجوآنا|تیخوانا
+Hermosillo|ہرموسیلو|ارموسیو
+Ciudad Juárez|سیوداد جیوریز|سیوداد خواریز
+Mazatlán|میزٹلان
+Chihuahua|چیہوآہوآ|چہواہوا
+Monterrey|مونٹیری|مونتےرئی
+Mexico City|میکسیکو سٹی|میکسیکو
+Heroica Matamoros|Heroica Matamoros|میٹاموروس
+Mérida, Mexico|میریڈا
+Cancún|کنکیون|کانکون
+Managua|مناگوآ|ماناگوا
+Panama|پنامہ|پانامہ
+Lima|لیما|پیرو
+Puerto Rico|پیورٹو ریکو
+Asunción|اسنسیئن|اسونسیون
+Paramaribo|پراماریبو|پاراماریبو
+El Salvador|ال سلواڈور
+Port of Spain|پورٹ آف اسپین
+Anchorage|اینکریج|اینکرایج، الاسکا
+Juneau|جونیئو
+Los Angeles|لاس اینجلس
+Boise|بوائس|بویز
+Phoenix|فینکس
+Denver|ڈینور
+Chicago|شکاگو
+Indianapolis|انڈیاناپولس|انڈیاناپولس، انڈیانا
+Louisville|لوئس ویلے|لوئیزویل، کینٹکی
+Detroit|ڈیٹرائٹ
+New York|نیو یارک|نیویارک شہر
+Montevideo|مونٹی ویڈیو|مونتیبیدیو
+Caracas|کراکاس|کاراکاس
+Dubai|دبئی|متحدہ عرب امارات
+Kabul|کابل
+Yerevan|یریوان
+Baku|باکو
+Dhaka|ڈھاکہ|بنگلہ دیش
+Bahrain|بحرین
+Bandar Seri Begawan|بندر سری بگاوان|برونئی|برونائی
+Thimphu|تھمپو
+Ürümqi|یورومکی|ارومچی
+Shanghai|شنگھائی
+Nicosia|نکوسیا|نیکوسیا
+Tbilisi|طبلیسی|طفلس
+Hong Kong|ہانگ کانگ
+Jakarta|جکارتہ|انڈونیشیا
+Pontianak|پونٹیانک
+Makassar|مکاسر
+Jayapura|جے پورہ
+Jerusalem|یروشلم|اسرائیل
+Kolkata|کولکاتہ|کولکاتا
+Baghdad|بغداد
+Tehran|تہران
+Amman|امّان|عمان
+Tokyo|ٹوکیو|جاپان
+Bishkek|بشکیک
+Phnom Penh|پنوم پن
+Pyongyang|پیونگ یانگ|پیانگ یانگ
+Seoul|سیئول|سیول|جنوبی کوریا
+Kuwait|کویت
+Aktau|اقتاؤ|اکتاؤ
+Oral|اورال|اورال، قازقستان
+Atyrau|آتیراؤ|اتیراؤ
+Aktobe|Aktobe|اکٹوب
+Kostanay|قوستانای|کوستانے
+Qyzylorda|کیزیلورڈا|قیزیلوردا
+Almaty|الماٹی|الماتی
+Vientiane|وینٹیانا|وینتیان
+Beirut|بیروت
+Colombo, Sri Lanka|کولمبو
+Yangon|یانگون|رنگون
+Ulaanbaatar|اولان باتار|منگولیا
+Macau|مکاؤ
+Kuala Lumpur|کوالا لمپور|کوالالمپور|ملائشیا
+Kuching|کیوچنگ|کوچینگ
+Muscat|مسقط
+Manila|منیلا|فلپائن
+Karachi|کراچی|پاکستان
+Gaza|غزہ
+Hebron|ہیبرون|الخلیل
+Qatar|قطر
+Yekaterinburg|یکاٹیرِنبرگ|یکاترنبرگ
+Omsk|اومسک
+Novosibirsk|نوووسِبِرسک|نووسیبیرسک
+Barnaul|برنال|بارناول
+Tomsk|ٹامسک|ٹومسک
+Novokuznetsk|نوووکیوزنیسک
+Krasnoyarsk|کریسنویارسک|کراسنویارسک
+Irkutsk|ارکتسک|ایرکتسک
+Chita, Russia|چیتا
+Yakutsk|یکوتسک
+Vladivostok|ولادی ووستک|ولادیوستوک
+Magadan|میگیدن
+Kamchatka|کیمچٹکا
+Anadyr|انیدر
+Riyadh|ریاض|سعودی عرب
+Singapore|سنگاپور
+Damascus|دمشق
+Bangkok|بنکاک|تھائی لینڈ
+Dushanbe|دوشانبے
+Dili|ڈلی|دیلی
+Ashgabat|اشغبت|اشک آباد
+Taipei|تائپے|تائیوان
+Samarkand|سمرقند
+Tashkent|تاشقند|ازبکستان
+Ho Chi Minh City|Ho Chi Minh City|ہو چی منہ سٹی
+Aden|عدن
+Bermuda|برمودا
+Cabo Verde|Cabo Verde|کیپ ورڈی
+Stanley, Falkland Islands|اسٹینلے|اسٹینلے، جزائر فاکلینڈ
+Reykjavik|ریکجاوک|ریکیاوک
+Azores|ازوریس
+Madeira|مڈیئرا
+Saint Helena|سینٹ ہیلینا
+Perth|پرتھ
+Darwin|ڈارون
+Adelaide|ایڈیلیڈ|ایڈلیڈ
+Melbourne|ملبورن|میلبرن
+Hobart|ہوبارٹ
+Sydney|سڈنی
+Brisbane|برسبین
+Andorra|انڈورا
+Tirana|تیرانا|ٹیرانی
+Vienna|ویانا|آسٹریا
+Mariehamn|میریہام
+Sarajevo|سراجیوو|سرائیوو
+Brussels|برسلز|بیلجیم
+Sofia|صوفیہ
+Minsk|مِنسک
+Zurich|زیورخ|سوئٹزر لینڈ
+Prague|پراگ|چیکیا
+Berlin|برلن|جرمنی
+Copenhagen|کوپن ہیگن|ڈنمارک
+Tallinn|ٹالن|تالین
+Madrid|میڈرڈ|میدرد|ہسپانیہ
+Helsinki|ہیلسنکی|ہلسنکی|فن لینڈ
+Paris|پیرس|فرانس
+London, United Kingdom|لندن
+Guernsey|گرنزی|گوئرنسی
+Gibraltar|جبل الطارق
+Athens, Greece|ایتھنز
+Zagreb|زیگریب|زغرب
+Budapest|بڈاپسٹ|بوداپست|ہنگری
+Dublin, Ireland|ڈبلن
+Isle of Man|آئل آف مین
+Rome|روم|اٹلی
+Jersey|جرسی
+Vaduz|ویڈوز
+Vilnius|وِلنیئس|ولنیس
+Luxembourg|لگژمبرگ|لکسمبرگ
+Riga|ریگا
+Monaco|موناکو
+Chisinau|چیسیناؤ
+Podgorica|پوڈگورسیا|پوڈگوریکا
+Skopje|اسکوپجے|اسکوپیہ
+Malta|مالٹا
+Amsterdam|ایمسٹرڈم|ایمسٹرڈیم|نیدر لینڈز
+Oslo|اوسلو|ناروے
+Warsaw|وارسا|پولینڈ
+Lisbon|لسبن|پرتگال
+Bucharest|بخارسٹ|رومانیہ
+Belgrade|بلغراد
+Kaliningrad|کالينينغراد|کیلننگراڈ
+Moscow|ماسکو|روس
+Volgograd|وولگوگراد|وولگو گراد
+Saratov|سیراٹو|ساراٹوف
+Astrakhan|استراخان
+Ulyanovsk|الیانوسک|اولیانووسک
+Kirov, Kirov Oblast|کیروف|کیروف، کیروف اوبلاست
+Samara, Russia|سمارا|سمارا، روس
+Stockholm|اسٹاک ہوم|سٹاکہوم|سویڈن
+Ljubljana|لیوبلیانا
+Bratislava|بریٹِسلاوا|براٹیسلاوا
+San Marino|سان ماریانو|سان مارینو|سان مارینو شہر
+Istanbul|استنبول
+Kyiv|کیف|کیو|یوکرین
+Simferopol|سمفروپول
+Vatican|واٹیکن
+Antananarivo|انٹاناناریوو|اینٹانانیریو
+Mauritius|ماریشس
+Maldives|مالدیپ
+Reunion|ری یونین
+Mayotte|مایوٹ
+Honolulu|ہونولولو|ہونولولو، ہوائی
+Pago Pago|پاگو پاگو
+Rarotonga|راروٹونگا
+Galapagos|گیلاپیگوس
+Fiji|فجی
+Guam|گوآم|گوام
+Tarawa|ٹراوا
+Majuro|مجورو
+Saipan|سائپین
+Noumea|نؤمیا|نومئا
+Norfolk, Virginia|نورفوک
+Nauru|ناؤرو|نؤرو
+Niue|نیئو
+Auckland|آکلینڈ
+Tahiti|تاہیتی
+Port Moresby|پورٹ موریسبی|پورٹ مورسبی|پاپوآ نیو گنی
+Pitcairn|پٹکائرن|پٹکائرن جزائر
+Palau|پلاؤ
+Funafuti|فیونافیوٹی
+Apia|اپیا|آپیا
+Afghanistan|افغانستان
+Albania|البانیہ
+Armenia|آرمینیا
+Angola|انگولا
+American Samoa|امریکی ساموآ
+Canberra|کینبرا|آسٹریلیا
+Aland Islands|آلینڈ آئلینڈز
+Azerbaijan|آذربائیجان
+Burkina Faso|برکینا فاسو
+Bulgaria|بلغاریہ
+Burundi|برونڈی
+Benin|بینن
+Bolivia|بولیویا
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |کریبیائی نیدرلینڈز
+Brasilia|براسیلیا|برازیل
+Bahamas|بہاماس
+Bhutan|بھوٹان
+Botswana|بوتسوانا
+Belarus|بیلاروس
+Ottawa|اوٹاوا|کینیڈا
+Central African Republic|وسط افریقی جمہوریہ
+Ivory Coast|Ivory Coast|کوٹ ڈی آئیوری
+Cook Islands|کک آئلینڈز
+Cameroon|کیمرون
+Beijing|بیجنگ|چین
+Cuba|کیوبا
+Christmas Island|جزیرہ کرسمس
+Cyprus|قبرص
+Dominican Republic|جمہوریہ ڈومينيکن
+Algeria|الجیریا
+Quito|کیٹو|ایکواڈور
+Estonia|اسٹونیا
+Western Sahara|مغربی صحارا
+Eritrea|اریٹیریا
+Ethiopia|ایتھوپیا
+Falkland Islands|فاکلینڈ جزائر
+Palikir|Palikir|مائکرونیشیا
+Faroe Islands|جزائر فارو
+Gabon|گیبون
+London|London|برطانیہ
+Tbilisi, Georgia|طبلیسی|طفلس|جارجیا
+French Guiana|فرینچ گیانا
+Ghana|گھانا
+Greenland|گرین لینڈ
+Gambia|گیمبیا
+Guinea|گنی
+Equatorial Guinea|استوائی گیانا
+Athens|Athens|یونان
+Guinea-Bissau|گنی بساؤ
+Honduras|ہونڈوراس
+Croatia|کروشیا
+Haiti|ہیٹی
+Canary Islands|کینری آئلینڈز
+Dublin|Dublin|آئرلینڈ
+India|بھارت|ممبئی|پرانی دہلی
+Iraq|عراق
+Iran|ایران
+Iceland|آئس لینڈ
+Jordan|اردن
+Kyrgyzstan|کرغزستان
+Cambodia|کمبوڈیا
+Kiribati|کریباتی
+Comoros|کوموروس
+North Korea|شمالی کوریا
+Cayman Islands|کیمین آئلینڈز
+Kazakhstan|قزاخستان
+Laos|لاؤس
+Lebanon|لبنان
+Liechtenstein|لیشٹنسٹائن
+Sri Lanka|سری لنکا
+Liberia|لائبیریا
+Lesotho|لیسوتھو
+Lithuania|لیتھونیا
+Latvia|لٹویا
+Libya|لیبیا
+Morocco|مراکش
+Moldova|مالدووا
+Montenegro|مونٹے نیگرو
+Saint Martin|سینٹ مارٹن
+Madagascar|مڈغاسکر
+Marshall Islands|مارشل آئلینڈز
+North Macedonia|شمالی مقدونیہ
+Mali|مالی
+Nay Pyi Taw|Nay Pyi Taw|میانمار (برما)
+Macao|مکاؤ
+Northern Mariana Islands|شمالی ماریانا آئلینڈز
+Mauritania|موریطانیہ
+Malawi|ملاوی
+Mozambique|موزمبیق
+Namibia|نامیبیا
+New Caledonia|نیو کلیڈونیا
+Niger|نائجر
+Norfolk Island|نارفوک آئلینڈ
+Lagos|Lagos|نائجیریا
+Nicaragua|نکاراگووا
+Kathmandu|کھٹمنڈو|نیپال
+Wellington|Wellington|نیوزی لینڈ
+French Polynesia|فرانسیسی پولینیشیا
+Palestinian Territory|Palestinian Territory|فلسطینی خطے|فلسطین
+Paraguay|پیراگوئے
+Serbia|سربیا
+Rwanda|روانڈا
+Solomon Islands|سولومن آئلینڈز
+Seychelles|سشلیز
+Sudan|سوڈان
+Slovenia|سلووینیا
+Slovakia|سلوواکیہ
+Sierra Leone|سیرالیون
+Senegal|سینیگل
+Somalia|صومالیہ
+Suriname|سورینام
+South Sudan|جنوبی سوڈان
+Sint Maarten|سنٹ مارٹن
+Syria|شام
+Eswatini|سواتنی
+Chad|چاڈ
+Togo|ٹوگو
+Tajikistan|تاجکستان
+Timor Leste|تیمور لیسٹ
+Turkmenistan|ترکمانستان
+Tunisia|تونس
+Tonga|ٹونگا
+Turkey|Turkey|ترکیہ
+Tuvalu|ٹووالو
+Tanzania|تنزانیہ
+Uganda|یوگنڈا
+Washington D.C.|Washington D.C.|ریاست ہائے متحدہ امریکہ|امریکا
+Uruguay|یوروگوئے
+Vatican City|ویٹیکن سٹی
+Venezuela|وینزوئیلا
+British Virgin Islands|برٹش ورجن آئلینڈز
+U.S. Virgin Islands|امریکی ورجن آئلینڈز
+Ho Chi Minh|Ho Chi Minh|ویتنام
+Vanuatu|وینوآٹو
+Samoa|ساموآ
+Kosovo|کوسووو
+Yemen|یمن
+Zambia|زامبیا
+Zimbabwe|زمبابوے
+Chongqing|چونگ کینگ
+Chengdu|چینگدو
+Guangzhou|گوانگژو
+Shenzhen|شینژین
+Tianjin|تیانجین
+Wuhan|ووہان
+Lahore|لاھور
+Xi'an|سیان
+Hangzhou|ہانگژو
+Harbin|ہاربن
+Dongguan|ڈونگوان
+Hefei|ہیفئی
+Weifang|ویفانگ
+Nanjing|نانجنگ
+Shenyang|شینیانگ
+Foshan|فوشان
+Bengaluru|بنگلور
+Jinan|جینان
+Hanoi|ہنوئی
+Qingdao|چنگڈاؤ
+Yantai|یانتائی
+Hyderabad, India|حیدر آباد دکن
+Rio de Janeiro|ریو دے جینیرو
+Suzhou|سوژوو
+Zhengzhou|ژینگژو
+Ahmedabad|احمد آباد
+Nanning|نانینگ
+Kunming|کونمینگ
+Shijiazhuang|شیجیاژوانگ
+Changchun|چانگچون
+St. Petersburg, Russia|سینٹ پیٹرز برگ
+Taiyuan|تاییوان
+Alexandria|اسکندریہ
+Kano|کانو
+Cape Town|کیپ ٹاؤن
+Peshawar|پشاور
+Zibo|زیبو
+Jeddah|جدہ
+Chennai|چینائی
+Xiamen|شیامین
+Yangzhou|یانگژو
+Guiyang|گوئیانگ
+Wuxi|ووشی
+Lanzhou|لانژو
+Fuzhou|فوژو|فوژو، جیانگشی
+Chittagong|چٹاگانگ
+Zaozhuang|زاوژوانگ
+Shantou|شانتو
+Faisalabad|فیصل آباد
+Ningbo|ننگبو
+Ibadan|ابادان
+Ankara|انقرہ
+Shiyan|شییان
+Hohhot|ہوہوٹ
+Rawalpindi|راولپنڈی
+Durban|ڈربن
+Anshan|انشان
+Changzhou|چانگژو
+Busan|بوسان
+Pune|پونے
+Bursa|بورصہ
+Changsha|چانگشا
+Jaipur|جے پور
+Incheon|انچیون
+Haikou|ہائکو
+İzmir|ازمیر
+Huizhou|ہوئیژوو
+Yinchuan|ینچوان
+Baotou|بائوتو
+Linyi|لنیی
+Baoding|باوڈنگ
+Kaohsiung City|کاوہسیونگ
+Belo Horizonte|بیلو ہورائزونٹے
+Salvador|سالوادور
+Abuja|ابوجا
+Gazipur|غازی پور
+Wenzhou|ونژو
+Haiphong|ہیفونگ
+Yunfu|یونفو
+Kumasi|کوماسی
+Bandung|بندونگ
+Gujranwala|گوجرانوالہ
+Lucknow|لکھنؤ
+Xining|شینینگ
+Nagpur|ناگپور
+Cali|Cali|کالی
+Daegu|ڈیگو
+Nanchang|نانچانگ
+Houston|ہیوسٹن
+Mashhad|مشہد
+Shaoxing|شاوشنگ
+Nantong|نانتونگ
+Gaziantep|غازی عینتاب
+Zhuhai|ژوہوئی
+Multan|مُلتان
+Coimbatore|کویمبٹور
+Port Harcourt|پورٹ ہارکورٹ
+Pretoria|پریٹوریا
+Mbuji-Mayi|مبوجی میی
+Aleppo|حلب
+Kunshan|کونشان
+Zunyi|زونئی
+Medellín|میڈیلن
+Puning|پونینگ
+Indore|اندور
+Ganzhou|گانژوو
+Hamburg|ہیمبرگ
+Sapporo|ساپورو
+Curitiba|كوريتيبا
+Jieyang|جیئیانگ
+Jilin City|جیلن شہر
+Nanchong|نانچونگ
+Tainan|تاینان
+Kaduna|کادونا
+Omdurman|ام درمان
+Davao City|داواؤ
+Thane|تھانے
+Diyarbakır|دیار بکر
+Santa Cruz de la Sierra|سانتا کروز دے لا سیئرا
+Vadodara|وادودارا
+Adana|آدانا
+Nanyang|نانیانگ، ہینان
+Abu Dhabi|Abu Dhabi|ابوظبی
+Palembang|پالمبانگ
+Sharjah city|شارجہ
+Bhopal|بھوپال
+Jiangmen|جیانگمین
+Benin City|بینن شہر
+Fuyang|فویانگ
+Maracaibo|ماراکائیبو
+Chaozhou|چاوژوو
+Qingyuan|چینگیوان
+Pimpri-Chinchwad|پمپری-چنچواڑ
+Soweto|سوویتو
+Puebla|Puebla|پوئبلا، پوئبلا
+Barcelona, Spain|برشلونہ
+Patna|پٹنہ
+Mosul|موصل
+Rabat|رباط
+Yancheng|ینچینگ
+Taizhou|تائیژو، جیانگسو
+Daqing|داچینگ
+Kisangani|کسنگانی
+Wuhu|ووہو
+Santiago de Querétaro|Santiago de Querétaro|کوارتارو، کوارتارو
+Dazhou|داژوو، سیچوان
+Mecca|مکہ
+Philadelphia|فلاڈیلفیا، پنسلوانیا
+Quetta|کوئٹہ
+Zhaoqing|ژاوچنگ
+Mianyang|میانیانگ
+Isfahan|اصفہان
+Putian|پوتیان
+Kawasaki|Kawasaki|کاواساکی، کاناگاوا
+Goiânia|گویانیا
+San Antonio|سان انٹونیو
+Kobe|کوبے
+Jinzhou|جنژوو
+Cần Thơ|کین تھو
+Munich|میونخ
+Khulna|کھلنا
+Porto Alegre|پورتو الیگرے
+Nashik|ناسک
+Quanzhou|چوانژو
+Madurai|مدورائی
+Jinhua|جنہوا
+Kyoto|کیوٹو
+Changde|چانگدا
+Kayseri|قیصری
+Kaifeng|کائفینگ
+Daejeon|ڈیجیون
+Tirunelveli|ترونلویلی
+Konya|قونیہ
+Agra|آگرہ
+Tabriz|تبریز
+Jinjiang|جنجیانگ، فوجیان
+Bozhou|بوژوو
+Qujing|چوجنگ
+San Diego|سان ڈیگو
+Gwangju|گوانگ جو
+Fushun|فوشون
+Luoyang|لوویانگ
+Guadalajara, Mexico|گواڈلہارا
+Huế|ہوائے
+Najafgarh|نجف گڑھ
+Handan|ہاندان
+Bannu|بنوں
+Yichang|یچنگ
+Heze|ہازا
+Jamshedpur|جمشیدپور
+Antalya|انطالیہ
+Dallas|ڈیلاس
+Liupanshui|لیوپانشوئی
+Maoming|ماومنگ
+Calgary|کیلگری
+Madinah|Madinah|مدینہ منورہ
+Yaoundé|یاؤندے
+Qinzhou|چنژوو
+Yangjiang|ینگجیانگ
+Pimpri|پمپری
+Da Nang|ڈا نانگ
+Biên Hòa|بین ہوا
+Kananga|کنانگا
+Zigong|زیگونگ
+Nizhny Novgorod|نزہنی نووگورڈ
+Dammam|دمام
+Neijiang|نائجیانگ
+Shiraz|شیراز
+Dombivali|دومبیولی
+Kazan|قازان
+Jining|جنینگ
+Barquisimeto|بارکیسیمتو
+Suwon|Suwon|سووون
+Liaocheng|لیاوچینگ
+Callao|کایاو
+Meerut|میرٹھ
+Karbala|کربلا
+Changzhi|چانگژی
+Mombasa|ممباسا
+Mandalay|ماندالے
+Srinagar|سری نگر
+Barranquilla|بارانکویلا
+Chelyabinsk|چیلیابنسک
+Santiago de los Caballeros|سانتیاغو دے لوس کابائیروس
+Shymkent|شیمکنت
+Weinan|وئینان
+Ghaziabad|غازی آباد، بھارت
+Matola|ماتولا
+Dhanbad|دھنباد
+Arequipa|اریکیپا
+Fes|فاس
+Jiaxing|جیاشنگ
+Chhatrapati Sambhajinagar|اورنگ آباد
+Zhongwei|ژونگوئی
+Varanasi|وارانسی
+Aba|آبا
+Amritsar|امرتسر
+Vijayawada|وجئے واڑہ
+Bijie|بیجئی
+Rostov-on-Don|روستوف-نا-دونو
+Zhuzhou|ژوژوو
+Ranchi|رانچی
+Shangrao|شانگراو
+Lilongwe|لیلونگوے
+Huaibei|ہوائیبوئی
+Maiduguri|مائیدوگری
+Meishan|میئشان
+Mwanza|موانزا
+Ulsan|الزان
+Guigang|گوئگانگ
+Jabalpur|جبل پور
+Ilorin|الورن
+Hengyang|ہینگیانگ
+Prayagraj|الہ آباد
+Trujillo, Peru|ٹروجیلو
+Visakhapatnam|وشاکھاپٹنم
+Yulin|یولن، گوانگشی
+Jodhpur|جودھ پور
+Jingzhou|جنگژوو
+Gqeberha|Gqeberha|پورٹ الزبتھ
+Yichun|ییشون، جیانگشی
+Sokoto|سوکوٹو
+Jos|جوس، نائجیریا
+Tangier|ٹنجیر
+Xianyang|شیانیانگ
+Mexicali|میکسیکالی
+Pointe-Noire|پوانٹ نوار
+Sanya|سانیا
+Rangpur|Rangpur|رنگپور شہر
+Kirkuk|کرکوک
+Shaoguan|شاوگوان
+Raipur, India|رائے پور
+Changwon|چانگوون
+Longyan|لونگیان
+Cologne|کولون
+Tiruchirappalli|تروچراپلی
+Jacksonville, Florida|جیکسن ویل
+Fort Worth|فورٹ ورتھ، ٹیکساس
+Hanzhong|ہانژونگ
+Hezhou|ہیژوو
+San Jose, California|سان ہوزے، کیلیفورنیا
+Marrakesh|مراکش
+Lviv|لیویو
+Perm|پیرم
+Sargodha|سرگودھا
+Austin|آسٹن، ٹیکساس
+Rosario, Argentina|روساریو، سانتا فے
+Eskişehir|اسکی شہر
+Mysuru|میسور
+São Luís|ساؤ لوئیس، مارانہاؤ
+Cartagena, Colombia|کارٹاجینا
+Columbus, Ohio|کولمبس، اوہائیو
+Sialkot|سیالکوٹ
+Charlotte|شارلوٹ، شمالی کیرولائنا
+Naples, Italy|ناپولی
+Odesa|اودیسا
+Bobo-Dioulasso|بوبو-دیؤلاسو
+Donetsk, Ukraine|دونیتسک
+Qom|قم
+Krasnodar|کراسنودار
+Natal|ناتال
+Gurugram|گڑگاؤں
+Marseille|مارسیلز
+Teresina|ٹریسینا
+Jalandhar|جالندھر
+Lhasa|لہاسا
+Johor Bahru|جوھر بھرو
+Thanh Hóa|تھان ہوا
+Cochabamba|کوچابامبا
+Ahvaz|اہواز
+Pietermaritzburg|پیٹرماریٹزبرگ
+San Francisco|سان فرانسسکو
+Valencia, Spain|ویلنسیا
+João Pessoa|جواو پیسوا
+Krakow|کراکو
+Culiacán|کولیاکن
+Oran|وهران
+Vinh|وینہ
+Seattle|سیئٹل
+Cúcuta|کوکوتا
+Homs|حمص
+Tyumen|تیومن
+Erzurum|ارض روم
+Dodoma|دودوما
+Ipoh|ایپو
+Benghazi|بنغازی
+Andijon|Andijon|انڈیجان
+Morelia|موریلیا
+Shah Alam|شاہ عالم
+Abeokuta|ابیوکوتا
+Muzaffarabad|مظفر آباد
+San Luis Potosí|San Luis Potosí|سان لوئیس پوتوسی سٹی
+Aguascalientes|آگوسکالینٹس
+Namangan|نمنگان
+Zanzibar|زنجبار شہر
+Saltillo|سالتیو
+Latakia|لاذقیہ
+Suez|سوئیز
+Agadir|اگادیر
+Nashville|نیشویل، ٹینیسی
+Ta'if|طائف
+Beira|بیئرا، موزمبیق
+Seville|Seville|اشبیلیہ
+Oklahoma City|اوکلاہوما شہر، اوکلاہوما
+Gorakhpur|گورکھپور
+Wroclaw|وروسلاف
+Guntur|گنٹور
+Tabuk, Saudi Arabia|تبوک، سعودی عرب
+Bulawayo|بلاویو
+Aracaju|اراکاجو
+Boston|بوسٹن
+Palermo, Italy|پالیرمو
+Izhevsk|اژیفسک
+Maturín|ماتورین
+Las Vegas|لاس ویگاس، نیواڈا
+Lodz|ووچ
+Jeonju|جئونجو
+Likasi|لیکاسی
+Chunian|چونیاں
+Memphis|میمفس، ٹینیسی
+Piura|پیورا
+Glasgow|گلاسگو
+Düsseldorf|ڈسلڈورف
+Khabarovsk|خابارووسک
+Arusha|اروشا
+Stuttgart|شٹوٹگارٹ
+Chiclayo|چیکلایو
+Yaroslavl|یاروسلاول
+Gothenburg|Gothenburg|گوتھن برگ
+Jhang Sadr|Jhang Sadr|جھنگ صدر
+Benoni|بینونی، گاؤٹینگ
+Tuxtla|Tuxtla|توستلا گیوتیرس
+Islamabad|اسلام آباد
+Jamnagar|جمنگر
+Pokhara|پوکھرا
+Makhachkala|ماخاچکالا
+Huambo|ہوامبو
+Mar del Plata|مار ڈیل پلاٹا
+Essen|ایسین
+Shekhupura|شیخوپورہ
+Baltimore|بالٹیمور، میری لینڈ
+Bucaramanga|بوکارامنگا
+Nha Trang|نھا ٹرانگ
+Herat|ہرات
+Gujrat|گجرات
+Dresden|ڈریسڈن
+Orenburg|اورنبرگ
+Albuquerque|Albuquerque|آلبوکرک، نیو میکسیکو
+Asmara|اسمارا
+Sukkur|سکھر
+Milwaukee|ملواکی
+Kemerovo|کیمیروو
+Bloemfontein|بلومفونٹین
+Santiago de Cuba|سانتیاگو ڈے کیوبا
+Pristina|پریشتینا
+Bremen|بریمن
+Tucson|ٹوسان، ایریزونا
+Fresno|فرنسو، کیلیفورنیا
+Oujda|وجدہ
+Ryazan|ریازان
+Sahiwal|ساہِيوال
+Leeds|لیڈز
+Poznan|پوزنان
+Québec|کیوبک شہر
+Antwerp|انتورب
+San Salvador|سان سلواڈور
+Van|وان، ترکی
+Sacramento|سکرامنٹو، کیلی فورنیا
+Penza|پینزا
+Kandahar|قندہار
+Lyon|لیون
+Rahim Yar Khan|رحیم یار خان
+Ulhasnagar|الہاس نگر
+Ujjain|اوجین
+Hanover|ہنوور
+Edinburgh|ایڈنبرا
+Macapá|ماکاپا
+Toulouse|تولوز
+Atlanta|اٹلانٹا، جارجیا
+Lipetsk|لیپٹسک
+Kikwit|کیکویت
+Florianópolis|فلورینوپولس
+Kashgar|کاشغر
+Leipzig|لائپزش
+Duisburg|ڈیسبورگ
+Homyel|گوميل
+Jalalpur Pirwala|جلالپور پیروالا
+Mangaluru|منگلور
+Dera Ghazi Khan|ڈیرہ غازی خان
+Pindi Bhattian|پنڈی بھٹیاں
+Cheboksary|چیبوکساری
+Port Sudan|پورٹ سوڈان
+Toluca|ٹولوکا
+Gdansk|گڈانسک
+Miami|میامی
+Tula|تولا، روس
+Najaf|نجف
+Raleigh|رالی، شمالی کیرولینا
+Kansas City, Missouri|کنساس شہر، مسوری
+Long Beach|لانگ بیچ، کیلیفورنیا
+Kenitra|کنیترہ
+Mandaluyong|ماندالویونگ
+Maracay|ماراکای
+Hamah|Hamah|حماة
+Kurnool|کرنول
+Rạch Giá|رچ گیآ
+Tartus|ترطوس
+Huancayo|وانکایو
+Batman|باتمان، ترکی
+Sanliurfa|شانلی اورفا
+Kursk|کورسک
+Elazığ|الازیغ
+Mawlamyine|ماولامیئن
+Manizales|مانزیلیس
+Tel Aviv|تل ابیب
+Cusco|کوزکو
+Bryansk|برینسک
+Tando Bago|ٹنڈو باگو
+Matadi|ماتادی
+Al-Hasakah|الحسكة
+Luxor|اقصر
+Oakland|اوکلینڈ، کیلیفورنیا
+Christchurch|کرائسٹ چرچ
+Santos|سانتوس، ساؤ پاؤلو
+Alor Setar|Alor Setar|الور سیتار
+Ciudad Bolívar, Venezuela|سیوڈاد بولیور
+Minneapolis|منیاپولس
+Ivanovo|اوانوو
+Cumaná|کومانا
+Brno|برنو
+Kassala|کسلا
+Antofagasta|انتوفاگاستا
+Agartala|اگرتلا
+Antakya|انطاکیہ
+Luhansk|لوہانسک
+Barinas|باریناس، باریناس
+Szczecin|شچیسین
+Samsun|سامسون
+Lobito|لوبیتو
+Khamis Mushait|خمیس مشیط
+Kahramanmaraş|قہرمان مرعش
+Wellington, New Zealand|ویلنگٹن
+Aswan|اسوان
+Iași|یاشی
+Iquitos|اکیتوس
+Utrecht|یوتریخت
+Bhawana|بھوانہ
+Seremban|سرمبان
+Uşak|عشاق
+Bharatpur, Nepal|بھرتپور، نیپال
+Florence, Italy|فلورنس
+Cleveland, Ohio|کلیولینڈ، اوہائیو
+Gedaref|القضارف
+Hrodna|گروڈنو
+Malmö|مالمو
+Mingora|مینگورہ
+Wuppertal|ووپاٹال
+Ulan-Ude|اولان اودہ
+Vitebsk|ویٹبسک
+Taraz|تاراز
+Tete|تیتے، موزمبیق
+Sinjhoro|سنجھورو
+Muzaffarpur|مظفر پور
+Villahermosa|بیائرموسا
+Mogilev|موگیلیف
+Bandar Abbas|بندر عباس
+Tarsus|طرسوس، مرسین
+Quelimane|کیلیمانی
+Alicante|الیکانتے
+Brest, Belarus|بریسٹ، بیلاروس
+Corrientes|کورینتس
+Belgorod|بلگورود
+Toamasina|تواماسینا
+Doha|دوحہ
+Annaba|عنابہ
+Nice|نیس
+Kaluga|کالوگا
+Cuernavaca|کویرناوکا
+Randburg|راندبورج
+Lublin|لوبلین
+Orlando|اورلینڈو، فلوریڈا
+Tepic|ٹیپِک
+Nukus|نوکاث
+Ciudad Victoria|سیوداد وکٹوریہ
+Blida|بلیدہ
+Ganja|گنجہ
+Bydgoszcz|بِدگاشچ
+Smolensk|سمولنسک
+Plovdiv|پلودیو
+Pavlodar|پاؤلودار
+Chanda|Chanda|چندرپور
+Aksaray|اکسرائے
+Chongjin|چونگجین
+Roodepoort|رودیپورت
+Pucallpa|پوکاایپا
+Córdoba, Spain|Córdoba, Spain|قرطبہ
+Alwar|الور
+Osh|اوش
+Saransk|سارانسک
+Varna|وارنا
+Chiniot|چنیوٹ
+Constanţa|قسطنطینہ
+Denizli|دنیزلی
+Vitória|ویٹوریا
+Cincinnati|سنسیناٹی
+Kurgan|کورگان، کورگان اوبلاست
+Vladikavkaz|ولادیقفقاز
+Posadas|پاساداس، میسیونس
+Pittsburgh|پٹسبرگ
+Oryol|اوریل
+Graz|گراز
+Saint Paul, Minnesota|سینٹ پال، مینیسوٹا
+Ciudad del Este|سیوداد دیل استے
+Rosetta|رشيد
+Mardan|مردان
+San Pablo, Philippines|سن پابلو
+Fergana|فرغانہ
+Bahía Blanca|باہیا بلانکا
+Grozny|گروزنی
+Boma|بوما
+Darbhanga|دربھنگہ
+Białystok|Białystok|بیالسٹاک
+Rufisque|روفیسقوی
+Murmansk|مورمانسک
+Lincoln, Nebraska|لنکن، نیبراسکا
+Bergen, Norway|برغن
+Tambov|تمبوف
+Vigo|ویگو
+Semey|سیمی
+Thanjavur|تھانجاور
+Adıyaman|آدیامان
+Resistencia|رزیستنسیا، چاکو
+San Cristóbal, Venezuela|سان کریستوبال، تاچیرا
+Batna|Batna|باتنہ، الجزائر
+Kaunas|کاونس
+Machala|ماچالا
+Wiesbaden|ویسبیڈن
+Katowice|کاتوویتس
+Adapazarı|ادا پزاری
+Cluj-Napoca|کلوژ ناپوکا
+Tacna|تاکنا
+Haifa|حیفا
+Chuncheon|چونچیون
+Brighton, United Kingdom|برائٹن
+Valparaíso, Chile|بآلپارایسو
+Ica|اکا، پیرو
+Purnia|پورنیہ
+Newark, New Jersey|نیوآرک، نیو جرسی
+Ostrava|اسٹراوا
+Sfax|صفاقس
+Madison, Wisconsin|میڈیسون، وسکونسن
+Bukhara|بخارا
+Wollongong|وولونگونگ
+St Louis, Missouri|سینٹ لوئس
+Poltava|پولتاوا
+Petrozavodsk|پیٹروزاودسک
+Qarshi|قرشی
+Kostroma|کوستروما
+Yamoussoukro|یاموسسوکرو
+Strasbourg|ستراسبورگ
+Baguio|Baguio|باگیؤ
+Polokwane|پولوکوانے
+Deir ez-Zor|دیر الزور
+Petah Tikva|فتح تکو
+Dessie|دیسیی
+Cherkasy|چیرکاسی
+Çorum|چوروم
+Durg|درگ
+Mirpur Khas|میر پور خاص
+Bordeaux|بورڈو
+Aachen|آچن
+Chernivtsi|چیرنیوتسی
+Riobamba|ریوبامبا
+Sivas|سیواس
+Quilmes|کویلمیس
+Chandler|چانڈلر، ایریزونا
+Tampere|ٹیمپیر
+Mahajanga|ماہاجنگا
+Skardu|سکردو
+Buffalo|بفیلو، نیو یارک
+San Salvador de Jujuy|سان سالوادور دل خوخوئی
+Pachuca de Soto|Pachuca de Soto|پاچوکا ڈے سوتو
+Sumy|سومی
+Oaxaca|Oaxaca|اوکساکا سٹی
+Muridke|مریدکے
+Braşov|براشوف
+Porto|پورٹو
+Kiel|کیل
+Santiago del Estero|سانتیاگو دل استرو
+Sétif|سطيف
+Begusarai|بیگوسرائے
+Afyonkarahisar|افیون قرہ حصار
+Jimma|جیمما
+Timişoara|ٹیمیشوارا
+Montpellier|مونپیلیے
+Coro|سانتا آنا دے کورو
+Puerto Montt|Puerto Montt|پویرٹو مونٹ
+Syktyvkar|سیکتیوکار
+Groningen|گرونِنگن
+Braunschweig|برانشویگ
+Magdeburg|میگدیبرگ
+Trabzon|طرابزون
+Bahawalpur|بہاولپور
+Arica|اریکا
+Klang|کلانگ
+Lille|لیل
+Balıkesir|بالیکسیر
+Temuco|ٹیمیوکو
+Sylhet|سلہٹ
+Garland|گارلینڈ، ٹیکساس
+Irving|ارونگ، ٹیکساس
+Eindhoven|اینتہوون
+Muzaffargarh|مظفر گڑھ
+Georgetown, Guyana|جارج ٹاؤن، گیانا
+Karur|کرور
+Craiova|کرایووا
+Magugpo Poblacion|Magugpo Poblacion|تاگوم
+Kigoma|کیگوما
+Fremont, California|فریمونٹ، کیلیفورنیا
+Abadan|آبادان
+Neuquén|نیوکوین
+Turkmenabat|ترکمن آباد
+Bnei Brak|بنئی برق
+Ashdod|اشدود
+Netanya|نتانیا
+Rennes|رین
+Baton Rouge|بیٹون روج، لوزیانا
+Richmond, Virginia|رچمنڈ، ورجینیا|رچمنڈ، کیلیفورنیا
+Blagoveshchensk, Amur Oblast|بلاگوویشچینسک
+Košice|کوشیسہ
+Sucre, Bolivia|سکرے
+Puerto Vallarta|پورتو ویئیارتا
+Cork|کورک
+Concepción, Chile|کونسیپسیون
+Ramadi|رمادی
+Mainz|مینز
+Velikiy Novgorod|Velikiy Novgorod|ویلیکیا نووگورڈ
+Formosa, Argentina|فورموسا، ارجنٹائن
+Kanchipuram|کانچی پورم
+Sousse|سوسہ
+Banja Luka|بانیا لوکا
+Jacobabad|جیکب آباد
+Erfurt|ایرفرٹ
+Khuzdar|خضدار
+Eluru|ایلورو
+Galaţi|گالاتی
+Gilgit|گلگت
+Oulu|اولُو
+Salt Lake City|سالٹ لیک سٹی، یوٹاہ
+Novi Sad|نووی ساد
+Linz|لنز
+Des Moines, Iowa|دی موین، آئیووا
+Gojra|گوجرہ
+Târgu Mureş|تارگو مورس
+Rancagua|رانکاگوا
+Bukit Mertajam|بوکیت میرتاجام
+Lübeck|لوبک
+Santa Cruz de Tenerife|سانتا کروز ٹینرائف
+Panabo|پانابو
+Abha|ابھا
+Burgas|بورگاس
+Pskov|پسکوف
+Beni Mellal|بنی ملال
+Sidi Bel Abbes|سيدي بلعباس
+Anand|آنند، گجرات
+Ongole|اونگول
+Oxnard|وزنارد
+Turku|ترکو
+Latacunga|لاتاکونگا
+Trieste|تریستے
+Moreno Valley|مورینو ویلی، کیلیفورنیا
+Las Tunas|لاس توناس
+Bandundu Province|باندوندو صوبہ
+Cabo San Lucas|کابو سن لوکس
+Little Rock|لٹل راک، آرکنساس
+Al Khums|خمس، لیبیا
+Geneva|جنیوا
+Tallahassee|تالاہاسی، فلوریڈا
+Cajamarca|کاخامارکا
+Daşoguz|داشوغوز
+Dadu|دادُو
+Petropavl|پیتروپاول
+Iquique|اکیکے
+Yuzhno-Sakhalinsk|یوژنو-سخالنسک
+Bulandshahr|بلند شہر
+Aberdeen, United Kingdom|ابرڈین
+Rzeszów|رزیشو
+Talca|تالکا
+Torun|تورینی
+Almería|المریہ
+Huánuco|وانوکو
+Durrës|دراج
+La Plata, Argentina|لا پلاتا
+Montgomery, Alabama|مونٹگمری، الاباما
+Braga|براگا
+Bago City|باگو، نیگروس غربی
+Kielce|کیئلتسہ
+Peoria, Arizona|پیوریا، ایریزونا
+Ashaiman|اشیامان
+Providence|پروویڈنس، روڈ آئلینڈ
+Pilsen|پلسن
+Kırıkkale|قیریق قلعہ
+Cienfuegos|سین فویگوس
+Beersheba|بئر السبع
+Raebareli|رائے بریلی
+Le Havre|لو آور
+Bilbeis|بلبیس
+Potsdam|پوٹسڈام
+Bolu|بولو
+Abakan|اباکان
+Breda|بریدا
+Oradea|اورادیا
+Saarbrücken|ساربرکن
+Petropavlovsk-Kamchatskiy|پٹروپاولوسک-کامچاٹسکی
+Odense|اودنسے
+Sacaba|ساکبہ
+Chandannagar|چندن نگر
+Ploieşti|پلویشتی
+Berazategui|بیرازاتیجوی
+Edirne|ادرنہ
+Jizzax|Jizzax|جیزخ
+Basel|بازل
+Uppsala|اوپسالا
+Saint-Étienne|سینٹ-ایٹیینے
+Karaman|کارامان
+Pathankot|پٹھان کوٹ
+Tlemcen|تلمسان
+Shimla|شملہ
+Myeik|میییک
+Quillacollo|قویلاکولو
+Isparta|اسپارتا
+Klaipėda|کلائپیڈا
+Prizren|پریزرن
+Jaffna|جافنا
+Chetumal|چتومال
+Toulon|تولون
+Angers|آنژہ
+Hasilpur|حاصل پور
+Mary|ماری، ترکمانستان
+Linköping|لنشوپنگ
+Tonk|ٹونک، بھارت
+Béchar|بیشار
+Udupi|اڈوپی
+Zenica|زینیتسا
+Corona, California|کورونا، کیلیفورنیا
+Sidon|صیدا
+Aydın|آیدین
+Chirchiq|چیرچیق
+Haarlem|ہارلم
+Arnhem|آرنہیم
+Kunduz|قندوز
+Dijon|دیجون
+Tarija|تاریخا
+Grenoble|گرونوبل
+George Town, Malaysia|جارج ٹاؤن، پینانگ
+Hayward|ہیورڈ
+Salzburg|سالزبرگ
+Río Cuarto|ریو کوارٹو
+Tiraspol|تیراسپول
+Saharsa|سہرسہ
+Örebro|اوریبرو
+Vidisha|ودیشا
+Tema|تیما
+Port Louis|پورٹ لوئس
+Hassan|ہاسن
+Brăila|براءیلا
+Bumba|بومبا
+La Serena|لا سیرینا، چلی
+Xai-Xai|شای-شای
+Limassol|لیماسول
+Jackson, Mississippi|جیکسن، مسیسپی
+Souk Ahras|سوق اہراس
+Pomona|پومونا، کیلیفورنیا
+Cairns|کیرنز
+Stavanger|سٹاونجر
+Logroño|لوگرونو
+Escondido|یسکوندیدو
+Erzincan|ارزنجان
+Kırşehir|قر شہر
+Kokshetau|کوکشیتاؤ
+Anantnag|اننت ناگ
+Jaranwala|جڑانوالہ
+Raigarh|رائے گڑھ
+Playa del Carmen|پلائیا دیل کارمین
+Split|سپلٹ، کروشیا
+Agadez|اگادیز
+Cagliari|کالیاری
+Bhuj|بھوجپور
+Nîmes|نیم
+Dundee, United Kingdom|ڈنڈی، سکاٹ لینڈ
+Ciudad Delicias|دیلیسیاس، چہواہوا
+Manama|منامہ
+Debre Birhan|Debre Birhan|دیبری بیرحان
+Kaithal|کیتھل
+Le Mans|لو مان
+Navoiy|نوائی
+Godhra|گودھرا
+Çanakkale|چناق قلعے
+Torrance|ٹورنس، کیلیفورنیا
+Amiens|امیان
+Aalborg|آلبو
+Ghardaïa|غردایہ
+Shahrisabz|شہر سبز
+Tuzla|تزلہ
+Columbia, South Carolina|کولمبیا، جنوبی کیرولائنا
+Chhatarpur|چھاتارپور
+Kimberley|کمبرلی، شمالی کیپ
+Maykop|مایکوپ
+Myingyan|میینجیان
+Tobruk|طبرق
+Piteşti|پیتیشتی
+Potosí|پوتوسی
+Limoges|لیموژ
+Coimbra|کوئمبرا
+Ayacucho, Peru|ایاکوچو
+Haldwani|ہلدوانی
+Siem Reap|سیئم ریئپ
+Lausanne|لوزان
+Kairouan|قیروان
+Bizerte|بنزرت
+Srikakulam|سریکاکولم
+Praia|پرائیا
+Mandya|مانڈیا
+Bhisho|بھیشو
+Negombo|نیگومبو
+Hinthada|حینتھادا
+Sibiu|سیبیو
+Warren, Michigan|وارن، مشی گن
+Milagro|میلاجرو
+Valdivia|والڈیویا
+Olmaliq|آلمالیق
+High Wycombe|ہائی ویکام
+Dunedin, New Zealand|ڈنیڈن
+Palakkad|پالگھاٹ
+Innsbruck|انسبروک
+Bettiah|بیتیاہ
+Kombolcha|کومبولچا
+Sterling Heights|سٹرلنگ ہائٹس، مشی گن
+Surat Thani|سورات تھانی
+Isidro Casanova|اسیڈرہ کیسونوا
+Ajdabiya|اجدابیا
+Lashio|لاشیو
+Lào Cai|لاو کائی
+Udon Thani|اودون تھانی
+New Haven, Connecticut|نیو ہیون، کنیکٹیکٹ
+Roseville, California|روزویل، کیلیفورنیا
+Colchester, United Kingdom|کولچسٹر
+Umeå|اومیو
+Nankana Sahib|ننکانہ صاحب
+Zwolle|زووله
+Tokat|Tokat|توقات
+Bat Yam|بات یام
+Copiapó|کوپیاپو
+Zacatecas|Zacatecas|زاکاٹیکاس
+Idlib|ادلب
+Puno|پونو
+Besançon|بیزانسون
+Koidu|کوئیدو ٹاؤن-سیفادو
+Västerås|ویستیروس
+Opole|اوپول
+Wau|واو، جنوبی سوڈان
+Chiang Mai|چیانگ مائی
+Kent, Washington|کینٹ، واشنگٹن
+Bayawan|بایاوان
+Lalitpur|للتپور، بھارت
+Maxixe|مازیزی ، موزامبیقوی
+Nakhon Ratchasima|ناکھون راتچاسیما
+Topeka|ٹوپیکا
+Puerto Ayacucho|پویرتو اجاکوچو
+Giresun|گریسون
+Kastamonu|کاستامونو
+Karabük|قرہ بوک
+Willemstad|ویلمسٹیڈ
+Ağrı|آغری
+Leeuwarden|لیوواردن
+Metz|میتز
+Manas|جلال-آباد
+Cherkessk|چرکیسک
+Maastricht|ماسٹرخت
+Tekirdağ|تکیرداغ
+Victorville|وکٹرویل، کیلیفورنیا
+Bern|Bern|برن
+Lahti|لاہتی
+Siracusa|سرقوسہ، صقلیہ
+Stara Zagora|ستارا زاگورا
+Ruse|Ruse|روسے، بلغاریہ
+Hartford|ہارٹفورڈ، کنیکٹیکٹ
+Berkeley|برکلے
+Guelma|قالمہ
+Malindi|مالیندی
+Rize|ریزہ
+Leiden|لائڈن
+Battambang|بتام بانگ
+Fujairah|فجیرہ
+Cheltenham|چیلٹین ہیم
+Huaraz|واراس
+Zielona Góra|ژیلونا گورا
+Setúbal|سیتوبال
+Achinsk|اچینسک
+Independence, Missouri|انڈیپینڈینس، مسوری
+Kristiansand|کریستیانسینڈ
+Kyzyl|کائزل
+El Monte, California|ال مونٹے
+Taldykorgan|تالدیقورغان
+Chittorgarh|چتور گڑھ
+Westminster, Colorado|ویسٹ منسٹر، کولوراڈو
+Round Rock|راؤنڈ راک، ٹیکساس
+Ar Rifa|Ar Rifa|رفاع
+Arvada|آرواڈا، کولوراڈو
+Vlorë|ولورہ
+Amasya|اماسیا
+Balkh|بلخ
+Gyumri|گیومری
+Gorzów Wielkopolski|گورژوو ویئلوپولسکی
+Springfield, Missouri|اسپرنگ فیلڈ، الینوائے
+Downey|ڈاونی، کیلیفورنیا
+Lower Hutt|لوور حوتت
+Dumaguete|دوماگویتی
+Jönköping|یونشوپنگ
+Lansing, Michigan|لانسنگ، مشی گن
+Satu Mare|ساتو مارے
+Achalpur|اچلپور
+Elgin, Illinois|الگن، الینوائے
+Ballarat|بالاراٹ
+Bagalkot|باگلکوٹ
+Kandy|کینڈی
+Inglewood|انگلووڈ، کیلیفورنیا
+Kilis|کیلیس
+Namur|نامور
+Perpignan|پرپینیا
+Lowell|لوویل، میساچوسٹس
+Gresham|گریشام، اوریگون
+Antioch|آنتیوچ، کیلیفورنیا
+Bender|Bender|بیندر، مالدووا
+Mbombela|نلسپرویت
+Gabès|قابس
+Kufa|کوفہ
+Sutton Coldfield|سٹن کولڈ فیلڈ
+Talisay|تالیسای
+Trincomalee|ترینکومالی
+An Nuhud|An Nuhud|النہود
+Castelar|کاستیلار
+Pompano Beach|پومپانو بیچ، فلوریڈا
+Basingstoke|بیزنگسٹوک
+Norwalk, California|نورواک، کیلیفورنیا
+Elista|الیستا
+Sirte|سرت
+Drammen|ڈرامن
+Funchal|فنچل
+Mostar|موسطار
+Lakeland|لیک لینڈ، فلورایڈا
+Clovis, California|کلوویس، کیلیفورنیا
+Roorkee|روڑکی
+El Cajon|ایل کاہون، کیلیفورنیا
+Brandon, Florida|برینڈن، فلوریڈا
+Buzău|بوزاو
+Francistown|فرانسس ٹاؤن
+Kashipur|کاشی پور، اتراکھنڈ
+West Bromwich|ویسٹ برامچ
+Bendigo|بینڈگو
+Liberec|لیبرتس
+Zonguldak|زانگولداک
+Iğdır|اگدیر
+Bath|باتھ، سومرسیٹ
+Khanty-Mansiysk|خانتی-مانسیسک
+Malappuram|ملاپورم
+Dartmouth|ڈارٹ ماؤتھ
+Albany, New York|البانی، نیو یارک
+Vista|وسٹا، کیلیفورنیا
+Red Deer|ریڈ ڈئیر، البرٹا
+Klagenfurt am Wörthersee|Klagenfurt am Wörthersee|کلاگنفرٹ ام ورتھرسی
+Renala Khurd|رینالہ خورد
+Fort-de-France|فورٹ ڈی فرانس
+Suva|سووا
+Moroni|مورونی
+Oranjestad|اورنجسٹیڈ، اروبا
+Papeete|پاپیٹی
+Kingstown|کنگز ٹاؤن
+Castries|کاستریس
+Charlotte Amalie|شارلٹ ایملی
+Roseau|روسو
+Saint Peter Port|سینٹ پیٹر پورٹ
+Nuuk|نوک
+Belmopan|بلموپان
+Avarua|آواریا
+Tórshavn|تورشھاون
+Basseterre|باسیتیر
+Basse-Terre|باس-تیر
+Road Town|روڈ ٹاون
+Valletta|والیٹا
+Gustavia|گوسٹاویا
+Cockburn Town|کاک برن ٹاؤن
+Longyearbyen|لانگایربین
+The Valley|دی ویلی
+Philipsburg|فلپسبرگ
+Flying Fish Cove|فلائینگ فش کوو
+Mata-Utu|ماتا-اتو
+Yaren|Yaren|یارن
+Hagåtña|هاگاتنا
+Alofi|الوفی
+Adamstown|ایڈمز ٹاؤن، جزائر پٹکیرن
+Pacific|لاس اینجلس
+Mountain|ڈینور
+US Central|شکاگو
+Eastern|نیو یارک
+Ceuta|سیوٹا
+Rio Gallegos|ریو گالیگوس
+Jujuy|جوجوئی
+Eirunepe|ایرونیپ
+Noronha|نورونہا
+Dawson|ڈاؤسن
+Inuvik|انووِک
+Fort Nelson|فورٹ نیلسن
+Dawson Creek|ڈاؤسن کریک
+Creston|کریسٹون
+Swift Current|سوِفٹ کرنٹ
+Cambridge Bay|کیمبرج کی کھاڑی
+Resolute|ریزولیوٹ
+Rankin Inlet|رینکن انلیٹ
+Coral Harbour|اٹیکوکن
+Moncton|مونکٹن
+Goose Bay|گوس کی کھاڑی
+Glace Bay|گلیس کی کھاڑی
+Blanc-Sablon|بلانک سبلون
+Coyhaique|کویائیکے
+Thule|تھولو
+Scoresbysund|اسکورز بائی سنڈ
+Danmarkshavn|ڈنمارک شاون
+St Kitts|سینٹ کٹس
+Cayman|کیمین
+Bahia Banderas|بہیا بندراز
+Ojinaga|اوجیناگا
+Miquelon|میکلیئون
+Lower Princes|لوور پرنسس کوارٹر
+Grand Turk|عظیم ترک
+Adak|اداک
+Nome|نوم
+Yakutat|یکوٹیٹ
+Sitka|سیٹکا
+Metlakatla|میٹلا کاٹلا
+Beulah|بیولاہ، شمالی ڈکوٹا
+New Salem|نیو سلیم، شمالی ڈکوٹا
+Center|وسط، شمالی ڈکوٹا
+Menominee|مینومینی
+Vincennes|ونسینیز، انڈیانا
+Petersburg|پیٹرزبرگ، انڈیانا
+Tell City|ٹیل سٹی، انڈیانا
+Knox|کنوکس، انڈیانا
+Winamac|وینامیک، انڈیانا
+Marengo|مرینگو، انڈیانا
+Vevay|ویوے، انڈیانا
+Monticello|مونٹیسیلو، کینٹوکی
+St Vincent|سینٹ ونسنٹ
+Tortola|ٹورٹولا
+St Thomas|سینٹ تھامس
+Famagusta|فاماگوسٹا
+Hovd|ہووارڈ
+Katmandu|کاٹھمنڈو
+Khandyga|خندیگا
+Sakhalin|سخالین
+Ust-Nera|اوست-نیرا
+Srednekolymsk|سرہدنیکولیمسک
+Canary|کینری
+Faeroe|فارو
+South Georgia|جنوبی جارجیا
+Eucla|ایوکلا
+Broken Hill|بروکن ہِل
+Lindeman|لِنڈمین
+Lord Howe|لارڈ ہووے
+Busingen|بزنجن
+Cocos|کوکوس|کوکوس (کیلنگ) جزائر
+Christmas|کرسمس
+Chagos|چاگوس
+Comoro|کومورو
+Mahe|ماہی
+Kerguelen|کرگیولین
+Easter|ایسٹر
+Truk|چیوک
+Ponape|پونپیئی
+Kosrae|کوسرائی
+Enderbury|کانٹن
+Kiritimati|کریتیماٹی
+Kwajalein|کواجیلین
+Chatham|چیتھم
+Marquesas|مارکیساس
+Gambier|گامبیئر
+Bougainville|بوگینولے
+Guadalcanal|گواڈل کینال
+Fakaofo|فکاؤفو
+Tongatapu|ٹونگاٹاپو
+Midway|مڈوے
+Wake|ویک
+Efate|ایفیٹ
+Wallis|ولّیس
+Ascension Island|اسینشن آئلینڈ
+Antigua & Barbuda|انٹیگوا اور باربودا
+Antarctica|انٹارکٹیکا
+Bosnia & Herzegovina|بوسنیا اور ہرزیگووینا
+Bouvet Island|بؤویٹ آئلینڈ
+Congo - Kinshasa|کانگو - کنشاسا
+Congo - Brazzaville|کانگو - برازاویلے
+Clipperton Island|کلپرٹن آئلینڈ
+Sark|سارک
+Diego Garcia|ڈائجو گارسیا
+Ceuta & Melilla|سیئوٹا اور میلیلا
+European Union|یوروپی یونین
+Eurozone|یوروزون
+South Georgia & South Sandwich Islands|جنوبی جارجیا اور جنوبی سینڈوچ جزائر
+Hong Kong SAR China|ہانگ کانگ SAR چین
+Heard Island & McDonald Islands|ہیرڈ جزیرہ و میکڈولینڈ جزائر
+British Indian Ocean Territory|برطانوی بحر ہند کا علاقہ
+St. Kitts & Nevis|سینٹ کٹس اور نیویس
+Macao SAR China|مکاؤ SAR چین
+St. Pierre & Miquelon|سینٹ پیئر اور میکلیئون
+Outlying Oceania|بیرونی اوشیانیا
+Svalbard & Jan Mayen|سوالبرڈ اور جان ماین
+São Tomé & Príncipe|ساؤ ٹومے اور پرنسپے
+Tristan da Cunha|ٹرسٹن ڈا کیونہا
+Turks & Caicos Islands|ٹرکس اور کیکوس جزائر
+French Southern and Antarctic Lands|فرانسیسی جنوبی خطے
+Tokelau|ٹوکیلاؤ
+Trinidad & Tobago|ترینیداد اور ٹوباگو
+U.S. Outlying Islands|امریکہ سے باہر کے چھوٹے جزائز
+United Nations|اقوام متحدہ
+St. Vincent & Grenadines|سینٹ ونسنٹ اور گرینیڈائنز
+Wallis & Futuna|ویلیز اور فیوٹیونا
+Pseudo-Accents|بناوٹی لہجے
+Pseudo-Bidi|بناوٹی دو سمتی
+Unknown Region|نامعلوم علاقہ

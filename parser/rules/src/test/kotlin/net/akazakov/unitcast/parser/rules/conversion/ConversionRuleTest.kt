@@ -69,6 +69,7 @@ class ConversionRuleTest {
     fun `a zone, a percentage and a number base are targets`() {
         assertMeanings(
             "noon in far away" to "Dudeka 29, 2026, 12:00 late home → far away",
+            "noon in far away in home" to "Dudeka 30, 2026, 12:00 late far away → home",
             "0.5 to %" to "0.5 → %",
             "255 in base 16" to "255 → base 16",
             "now in unix" to "Dudeka 29, 2026, 9:36 late home → unix",

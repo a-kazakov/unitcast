@@ -44,12 +44,15 @@ private fun fold(text: String): String {
             val index = LETTER_VARIANTS.indexOf(char)
             when {
                 index >= 0 -> append(LETTERS[index])
-                char == DOT_ABOVE || (!isShort && isIgnored(char)) -> Unit
+                char == DOT_ABOVE || isJoiner(char.code) || (!isShort && isIgnored(char)) -> Unit
                 else -> append(char)
             }
         }
     }
 }
+
+/** Whether the character only says how the letters next to it are joined. It is often left out. */
+internal fun isJoiner(code: Int): Boolean = code in 0x200c..0x200d
 
 private const val FIRST_VARIANT = '\u00c0'
 private const val DOT_ABOVE = '\u0307'

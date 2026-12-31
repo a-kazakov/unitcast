@@ -3720,3 +3720,6 @@
 {"id": "102-09", "domain": "distances from now", "query": "1.5 days ago", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific − 1.5 days", "value": "2026-12-28T09:36:00-08:00", "unit": "America/Los_Angeles", "note": "a part of a day needs a time of day"}
 {"id": "103-01", "domain": "over a rate", "query": "1 hour over 100 Mbps in GB", "expect": "ok", "parsed": "1 hour × 100 megabits/second → gigabytes", "value": "45", "unit": "GB", "note": "a rate after over"}
 {"id": "103-02", "domain": "over a rate", "query": "8 hours over $20/h", "expect": "ok", "parsed": "8 hours × 20 USD/hour", "value": "160", "unit": "USD", "note": "a rate after over"}
+{"id": "104-01", "domain": "discounts and dates", "query": "80 € 20% off", "expect": "ok", "parsed": "80 EUR − 20% × 80 EUR", "value": "64", "unit": "EUR", "note": "the price before the discount"}
+{"id": "104-02", "domain": "discounts and dates", "query": "3 x 20 usd", "expect": "ok", "parsed": "3 × 20 USD", "value": "60", "unit": "USD", "note": "a price is no side of an area"}
+{"id": "104-03", "domain": "discounts and dates", "query": "days until dec 31", "expect": "ok", "parsed": "December 31, 2026 − December 29, 2026 → days", "value": "2", "unit": "day", "note": "a whole number of days from today"}

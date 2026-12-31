@@ -1,0 +1,109 @@
+# The Italian words. The header of ../common/words.txt explains the lines.
+silent: di sconto, quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le
+# --- words of rules
+per: per, all', al, alla, allo, a, il, lo, la, l', per ogni
+per-after: -
+for: per, durante, in
+for-after: -
+over: in
+in: in, equivalgono, equivale, corrispondono, corrisponde, sono, è, fa, fanno, ha, hanno, nel, nello, nella, nei, nell', ci sono in, equivale a, equivalgono a, corrisponde a, corrispondono a, uguale a
+to: a, ad, verso
+into: -
+of: di, del, dello, della, dell', dei, degli, delle, d', su, sul, sullo, sulla, sui, sulle
+of-after: -
+on: -
+off: di sconto su, di sconto sul, di sconto sulla, di sconto sui, di sconto sulle, di sconto sugli, di sconto a, sconto su, in meno su
+percent-off: -
+off-after: di sconto, sconto, scontato
+off-before: sconto del, sconto di, sconto, uno sconto del, lo sconto del
+by: per, x
+choose: su
+at: a, alle, all', alle ore, le ore, alla, al, il, le, l', ai, alla velocità di
+at-after: -
+article: un, uno, una, un'
+each: ogni, ciascuno, ciascuna, cadauno, cad.
+percent: per cento, percento
+percent-before: -
+of-reversed: -
+more-than: più di, in più di, in più rispetto a
+less-than: meno di, in meno di, in meno rispetto a
+modulo: modulo
+after: dopo, dopo il, dopo le
+before: prima di, prima del, prima delle, prima della
+from: da, dal, dallo, dalla, dall', dai, dalle, di, del, a partire da
+ago: fa
+ago-before: -
+ahead-before: tra, fra, in, entro
+ahead-after: dopo, più tardi
+between: tra, fra, tra il, fra il, tra le, fra le, tra l', fra l'
+and: e, ed, e il, e le, e l'
+until: a, al, alla, alle, all', fino a, fino al, fino alla, fino alle, fino all', sino a
+base: base, in base
+radix 16: esadecimale
+radix 2: binario
+radix 8: ottale
+radix 10: decimale
+decimal-mark: virgola
+# --- dates and times
+ordinal: º, °, o
+era: -
+now: adesso, ora, ora attuale, che ore sono, che ora è, che ora e, l'ora, ore, orario
+from-today -2: altro ieri, altroieri, l'altroieri, avant'ieri, avantieri
+noon: mezzogiorno, a mezzogiorno
+midnight: mezzanotte, a mezzanotte
+before-noon: di mattina, del mattino, della mattina
+after-noon: del pomeriggio, di pomeriggio, di sera, della sera
+night: di notte, della notte
+oclock: h, ore, ora, in punto
+oclock-before: alle, all', alle ore, le ore, ore
+and-half: e mezza, e mezzo, e mezzo di, e mezza di
+past-oclock: min, minuti
+zone-before: ora di, ora del, ora della, ora, orario di, di
+zone-after: -
+this: questo, questa
+next: prossimo, prossima, il prossimo, la prossima
+last: scorso, scorsa, passato, passata, ultimo, ultima, lo scorso, la scorsa, l'ultimo, l'ultima
+place-ending: -
+place Rome: italiana
+place Cairo: Cairo
+place The Hague: Aia
+place Havana: Avana
+# --- arithmetic
+plus: più, piu
+minus: meno, con, con lo sconto del, con uno sconto del, con sconto del, scontato del, scontata del, scontati del, scontate del
+times: moltiplicato per, volte
+divided-by: diviso, diviso per, fratto
+to-the-power-of: elevato a, elevato alla, elevato al, alla
+exponent-after 2: al quadrato, quadrato, quadrati, quadrata, quadrate, quadro, quadri
+exponent-after 3: al cubo, cubo, cubi, cubico, cubici, cubica, cubiche
+exponent-before 2: -
+exponent-before 3: -
+dozen: dozzina, dozzine, dozzina di, dozzine di
+part 2: mezzo, mezza, metà, meta, mezzo di, mezza di
+part 3: terzo, terzi
+part 4: quarto, quarti
+letters-alone 3: k
+letters 6: M, mln, mio
+letters 9: mld, mrd
+letters 12: bln
+number 1000: mille, mila
+number 1000000: milione, milioni, milione di, milioni di, mln di
+number 1000000000: miliardo, miliardi, miliardo di, miliardi di, mld di
+number 1000000000000: bilione, bilioni, mille miliardi, mille miliardi di, bilione di, bilioni di
+# --- functions; the international names are always known
+function sqrt: radice quadrata di, radice di, radice quadrata, radice
+function cbrt: radice cubica di, radice cubica
+function sin: seno di, seno, sen
+function cos: coseno di, coseno
+function tan: tangente di, tangente
+function ln: logaritmo naturale di, logaritmo naturale
+function log: logaritmo di, logaritmo
+function abs: valore assoluto di, valore assoluto
+function average: media di, media
+function sum: somma di, somma
+function min: minimo di, minimo
+function max: massimo di, massimo
+function factorial: fattoriale di
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: fattoriale

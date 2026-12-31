@@ -43,6 +43,7 @@ astronomical-unit|L|149597870700|-
 parsec|L|648000/pi*astronomical-unit|si
 angstrom|L|1e-10|-
 cubit|L|1.5*foot|-
+scandinavian-mile|L|10000|-
 league|L|3*mile|-
 chain|L|66*foot|-
 rod|L|16.5*foot|-
@@ -90,6 +91,7 @@ liang|M|0.05|-
 momme|M|0.00375|-
 pood|M|40*funt|-
 tola|M|180*grain|-
+quintal|M|100|-
 # --- volume
 liter|L^3|0.001|si
 cup|L^3|1/16*gallon|-
@@ -113,6 +115,14 @@ sho|L^3|2401/1331000|-
 # --- area
 acre|L^2|4046.8564224|-
 hectare|L^2|10000|-
+square-decameter|L^2|100|-
+decare|L^2|1000|-
+acre-cent|L^2|1/100*acre|-
+marla|L^2|1089/4*foot*foot|-
+kanal|L^2|20*marla|-
+gunta|L^2|1089*foot*foot|-
+bengali-bigha|L^2|14400*foot*foot|-
+bengali-katha|L^2|720*foot*foot|-
 rood|L^2|1/4*acre|-
 barn|L^2|1e-28|si
 shed|L^2|1e-52|-
@@ -241,12 +251,28 @@ decibel|level|1|log
 US-cent|S|1/100*USD|-
 EUR-cent|S|1/100*EUR|-
 penny|S|1/100*GBP|-
+jiao|S|1/10*CNY|-
+CNY-cent|S|1/100*CNY|-
 AUD-cent|S|1/100*AUD|-
 CAD-cent|S|1/100*CAD|-
 HKD-cent|S|1/100*HKD|-
 SGD-cent|S|1/100*SGD|-
 paisa|S|1/100*INR|-
 NZD-cent|S|1/100*NZD|-
+BRL-cent|S|1/100*BRL|-
+ZAR-cent|S|1/100*ZAR|-
+PLN-cent|S|1/100*PLN|-
+TRY-cent|S|1/100*TRY|-
+THB-cent|S|1/100*THB|-
+ILS-cent|S|1/100*ILS|-
+PHP-cent|S|1/100*PHP|-
+MYR-cent|S|1/100*MYR|-
+RON-cent|S|1/100*RON|-
 kopeck|S|1/100*RUB|-
+PKR-cent|S|1/100*PKR|-
+BDT-cent|S|1/100*BDT|-
+toman|S|10*IRR|-
+UAH-cent|S|1/100*UAH|-
+NPR-cent|S|1/100*NPR|-
 satoshi|S|1e-8*BTC|-
 gwei|S|1e-9*ETH|-

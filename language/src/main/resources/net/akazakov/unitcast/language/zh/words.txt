@@ -3,19 +3,24 @@ moment: {date} {time}
 silent: 是, 等于, 等於, 多少, 几, 幾, 换算成, 換算成, 转换为, 轉換為, 转换成, 轉換成, 换成, 換成, 转成, 轉成, 换算, 換算, 兑换, 兌換, 兑, 兌, 的, 有, 有多少, 为, 為, 相当于, 相當於, 约, 約, 合, 请问, 請問, 是多少, 折合, 换, 換
 # --- words of rules
 per: 每, 每一
-for: 用
+per-after: -
+for: 用, 行驶, 行駛, 开, 開, 跑, 走, 行走
+for-after: -
 over: -
 in: 用
 to: 到, 至, 转, 轉, 成
 into: -
 of: -
+of-after: -
 on: -
 off: -
 percent-off: -
 off-after: 折扣, 优惠, 優惠
+off-before: -
 by: 乘
 choose: -
 at: 在, 以
+at-after: -
 article: -
 each: 每个, 每個
 percent: 百分点, 個百分點
@@ -40,6 +45,7 @@ radix 2: 二进制, 二進制, 2进制, 2進制
 radix 8: 八进制, 八進制, 8进制, 8進制
 radix 10: 十进制, 十進制, 10进制, 10進制
 decimal-mark: 点, 點
+decimals-after 1: 百, 一百, 二百, 两百, 兩百, 三百, 四百, 五百, 六百, 七百, 八百, 九百, 千, 万, 萬, 亿, 億
 # --- dates and times
 ordinal: 日, 号, 號
 era: 年
@@ -47,8 +53,10 @@ now: 现在, 現在, 时间, 時間, 当前时间, 目前時間, 现在时间, �
 noon: 中午, 正午
 midnight: 午夜, 半夜
 before-noon: 早上, 凌晨, 清晨, 早晨
-after-noon: 晚上, 傍晚, 中午
+after-noon: 傍晚, 中午
+night: 晚上, 夜里, 夜裡, 深夜
 oclock: 点, 點, 点钟, 點鐘, 时, 時
+oclock-before: -
 and-half: 半, 个半, 個半
 past-oclock: 分
 zone-before: -

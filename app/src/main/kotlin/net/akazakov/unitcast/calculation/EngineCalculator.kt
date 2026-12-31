@@ -1,7 +1,9 @@
 package net.akazakov.unitcast.calculation
 
 import android.icu.text.DateTimePatternGenerator
+import android.icu.text.DecimalFormat
 import android.icu.text.DecimalFormatSymbols
+import android.icu.text.NumberFormat
 import android.icu.util.ULocale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -108,5 +110,7 @@ internal fun localeDataOf(locale: Locale, is24Hour: Boolean): LocaleData {
         'd' -> DateOrder.DayFirst
         else -> DateOrder.MonthFirst
     }
-    return LocaleData(locale.country, symbols.decimalSeparator, symbols.groupingSeparator, order, is24Hour)
+    // ICU gives this pattern for every number system.
+    val hasPairs = (NumberFormat.getInstance(locale) as? DecimalFormat)?.secondaryGroupingSize == 2
+    return LocaleData(locale.country, symbols.decimalSeparator, symbols.groupingSeparator, order, is24Hour, hasPairs)
 }

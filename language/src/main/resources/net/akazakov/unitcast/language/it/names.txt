@@ -1,0 +1,96 @@
+# Italian names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*gram|gr
+*tonne|t,tonnellata,tonnellate,ton
+*EUR-cent|cent,cents,centesimo,centesimi
+*ITL|lira,lire
+*DEM|marco,marchi
+*IRR|rial
+*metric-horsepower|cavallo vapore,cavalli vapore
+quintal|one=quintale;quintali||q.li
+>meter^2|mq,metro quadro,metri quadri
+>kilometer^2|kmq,chilometro quadro,chilometri quadri
+>centimeter^2|cmq,centimetro quadro,centimetri quadri
+>meter^3|mc
+>centimeter^3|cc,cmc
+>revolution/minute|=rpm,giri al minuto,giri/min
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+&week:sett,day:g,hour:h,minute:min,second:s|joined
+^kilo|chilo,kilo|
+light-year|one=anno luce;anni luce|ly|
+short-ton|one=tonnellata corta;tonnellate corte|tn|tn,tonnellata americana,tonnellate americane
+carat|one=carato;carati|ct|ct
+cup|one=tazza;tazze|one=tazza;tazze|
+teaspoon|one=cucchiaino;cucchiaini||cucchiaino da tè,cucchiaini da tè,cucchiaino da caffè,cucchiaini da caffè,cucchiaio da tè,cucchiai da tè
+tablespoon|one=cucchiaio;cucchiai||cucchiaio da tavola,cucchiai da tavola
+quart|one=quarto di gallone;quarti di gallone|qt|
+acre-foot|one=acro-piede;acri-piede|ac ft|ac ft
+imperial-pint|one=pinta imperiale;pinte imperiali|imp pt|imp pt
+decade|one=decennio;decenni||
+century|one=secolo;secoli|one=secolo;secoli|
+fortnight|one=quindicina;quindicine||
+light-speed|one=velocità della luce;velocità della luce|c|
+kelvin|kelvin||
+metric-horsepower|one=cavallo vapore;cavalli vapore|CV|!CV,cv,cavallo,cavalli
+horsepower|one=cavallo vapore britannico;cavalli vapore britannici|hp|hp
+arcminute|one=primo d'arco;primi d'arco|arcmin|minuto d'arco,minuti d'arco
+arcsecond|one=secondo d'arco;secondi d'arco|arcsec|
+watt-hour|wattora|Wh|+wattora,+watt-ora
+ampere-hour|amperora|Ah|+amperora,+ampere-ora
+person|one=persona;persone||pers.
+user|one=utente;utenti||
+piece|one=pezzo;pezzi|pz|pz,pz.,unità
+item|one=elemento;elementi||articolo,articoli
+token|token||
+decibel|decibel|dB|
+EUR-cent|one=centesimo di euro;centesimi di euro||eurocent
+US-cent|one=centesimo di dollaro;centesimi di dollaro|¢|cent,cents,centesimo,centesimi
+penny|one=penny;pence||
+kopeck|one=copeco;copechi||
+turn|one=giro completo;giri completi||
+revolution|one=giro;giri|giri|rivoluzione,rivoluzioni
+beat|one=battito;battiti||
+millennium|one=millennio;millenni||
+angstrom|angstrom|Å|
+long-ton|one=tonnellata lunga;tonnellate lunghe||tonnellata inglese,tonnellate inglesi
+league|one=lega;leghe||
+cubit|one=cubito;cubiti||
+span|one=spanna;spanne||
+hand|one=mano;mani||
+torr|torr|Torr|
+gradian|one=grado centesimale;gradi centesimali|gon|
+curie|curie|Ci|
+roentgen|röntgen|R|
+ton-of-tnt|one=tonnellata di TNT;tonnellate di TNT|t TNT|tonnellata di tritolo,tonnellate di tritolo
+ton-of-oil|one=tonnellata equivalente di petrolio;tonnellate equivalenti di petrolio|tep|tep
+diopter|one=diottria;diottrie|dpt|
++kilogram|chilo,chili,kilo,kili,kgs
++hectogram|etto,etti,hg
++gram|grammi,grs
++tonne|tonnellata,tonnellate
++meter|mt,mt.
++hour|hr,hrs
++minute|min.,mins
++second|sec,sec.
++day|gg,gg.
++week|sett
++troy-ounce|oz t
++US-cent|centesimi americani
++celsius|grado centigrado,gradi centigradi,centigrado,centigradi,Celsius,gradi C,grado C,grado,gradi
++fahrenheit|Fahrenheit,gradi F,grado F,grado,gradi
++oil-barrel|barile di petrolio,barili di petrolio
++megabyte|mega
++gigabyte|giga
+>0.5 hour|mezz'ora,mezzora
+>mile/hour|=mph
+>kilometer/hour|kmh,kph,km orari,km all'ora,chilometri all'ora,chilometro all'ora,km/ora
+>meter/second|metri/secondo
+=USD||dollaro americano,dollari americani,dollaro USA,dollari USA
+=GBP||sterlina inglese,sterline inglesi
+=TRY||lira turca,lire turche
+=ILS||shekel,sheqel
+=BTC||bitcoin
++liter-per-100-km|l per 100 km,litri per 100 km,l ogni 100 km,litri ogni 100 km,l ai 100 km,litri ai 100 km,litri per 100 chilometri,L/100 km

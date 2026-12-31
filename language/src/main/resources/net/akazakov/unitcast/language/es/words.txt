@@ -1,22 +1,27 @@
 # The Spanish words. The header of ../common/words.txt explains the lines.
-silent: cuánto es, cuánto son, cuánto, cuánta, cuántos, cuántas, convertir, pasar, el, los, las, equivale, equivalen
+silent: cuánto es, cuánto son, cuánto, cuánta, cuántos, cuántas, convertir, pasar, el, los, las, equivale, equivalen, con un, con el, con una, con
 # --- words of rules
 per: por, al, a la, por cada
+per-after: -
 for: por, para, durante
+for-after: -
 over: en
 in: en, son, es, equivale a, equivalen a
 to: a
 into: -
-of: de, del
+of: en, sobre, de, del
+of-after: -
 on: sobre
 off: de descuento en, de descuento sobre, de descuento de, menos de
 percent-off: -
-off-after: -
+off-after: de descuento, descuento, de rebaja
+off-before: descuento del, descuento de, descuento
 by: por, x
 choose: sobre
 at: a, a las, a la, al, el
+at-after: -
 article: un, una
-each: cada, cada una, cada uno
+each: al, a la, cada, cada una, cada uno
 percent: por ciento, porciento
 percent-before: -
 of-reversed: -
@@ -42,13 +47,15 @@ decimal-mark: coma, punto
 # --- dates and times
 ordinal: º, o, ro
 era: -
-now: ahora, hora, hora actual, qué hora es, la hora
+now: ahora, hora, hora actual, qué hora es, la hora, qué hora, que hora es, que hora
 noon: mediodía, el mediodía, al mediodía
 midnight: medianoche, la medianoche
 before-noon: de la mañana, de la madrugada
-after-noon: de la tarde, de la noche
+after-noon: de la tarde
+night: de la noche
 oclock: h, horas, hora, en punto
-and-half: y media
+oclock-before: a las, a la, las
+and-half: y media, y media de, y medio, y medio de
 past-oclock: min, minutos
 zone-before: hora de
 zone-after: -
@@ -68,7 +75,7 @@ exponent-after 3: al cubo, cúbico, cúbicos, cúbicas
 exponent-before 2: -
 exponent-before 3: -
 dozen: docena, docenas, docena de, docenas de
-part 2: medio, media, mitad, mitad de
+part 2: medio, media, mitad, mitad de, medio de, media de
 part 3: tercio, tercios
 part 4: cuarto, cuartos
 letters-alone 3: k

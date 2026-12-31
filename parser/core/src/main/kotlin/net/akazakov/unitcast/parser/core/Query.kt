@@ -40,6 +40,8 @@ public class LocaleData(
     public val dateOrder: DateOrder,
     /** Whether the clock of the user counts to 24. It decides how times are printed, and never how they are read. */
     public val is24Hour: Boolean = false,
+    /** Whether the digits before the last group are also grouped in pairs, as in South Asia: `1,00,000`. */
+    public val hasPairs: Boolean = false,
 )
 
 /** The order of the numbers in a date such as `1/2/2027`. */

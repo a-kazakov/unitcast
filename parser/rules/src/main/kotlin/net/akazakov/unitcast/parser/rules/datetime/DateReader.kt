@@ -26,7 +26,10 @@ internal class DateReader(private val scope: LiteralScope) {
     /** The name of a month and a day in either order, and possibly a year on either side. */
     private fun readNamedMonth(index: Int): DateMatch? {
         val year = yearAt(index)
-        val date = monthAndDayAt(year?.end ?: index) ?: if (year == null) dayAndMonthAt(index) else null
+        val start = year?.end ?: index
+        // After a number that only may be a year the day needs the month before it.
+        val isYear = year == null || start > index + 1
+        val date = monthAndDayAt(start) ?: if (isYear) dayAndMonthAt(start) else null
         return when {
             date == null -> null
             year == null -> withYear(date.end, date.value)
@@ -49,12 +52,12 @@ internal class DateReader(private val scope: LiteralScope) {
     private class MonthDay(val monthValue: Int, val dayOfMonth: Int)
 
     /** A number of a day, possibly with the ending of an ordinal. */
-    private fun dayAt(index: Int): WordMatch<Int>? = scope.numberAt(index, 1..2)?.let { day ->
+    private fun dayAt(index: Int): WordMatch<Int>? = scope.dottedAt(index, 1..2)?.let { day ->
         val ending = scope.roleAt(index + 1, DateTimeRule.ordinal)?.takeIf { !scope.token(index + 1).spaceBefore }
         WordMatch(ending?.end ?: (index + 1), day)
     }
 
-    private fun yearAt(index: Int): WordMatch<Int>? = scope.numberAt(index, YEAR_DIGITS..YEAR_DIGITS)?.let { year ->
+    private fun yearAt(index: Int): WordMatch<Int>? = scope.dottedAt(index, YEAR_DIGITS..YEAR_DIGITS)?.let { year ->
         WordMatch(scope.roleAt(index + 1, DateTimeRule.era)?.end ?: (index + 1), year)
     }
 
@@ -103,6 +106,11 @@ internal class DateReader(private val scope: LiteralScope) {
 /** The whole number at [index] if it is written with that many digits. */
 internal fun LiteralScope.numberAt(index: Int, digits: IntRange): Int? =
     (token(index) as? Token.Number)?.takeIf { it.isPlainInteger && it.text.length in digits }?.text?.toIntOrNull()
+
+/** The same, also with the dot of an ordinal, which belongs to the number where a dot is the decimal separator. */
+private fun LiteralScope.dottedAt(index: Int, digits: IntRange): Int? = numberAt(index, digits)
+    ?: (token(index) as? Token.Number)?.text?.takeIf { it.endsWith(".") }?.dropLast(1)
+        ?.takeIf { it.length in digits }?.toIntOrNull()
 
 /** Whether this [sign] follows the previous token without a space. */
 internal fun LiteralScope.isTight(index: Int, sign: String): Boolean =

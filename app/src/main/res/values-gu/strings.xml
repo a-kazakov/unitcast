@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">gu</string>
+
+    <string name="query">ઇનપુટ</string>
+    <string name="query_hint">ગણતરી કરો અથવા રૂપાંતર કરો</string>
+    <string name="clear">સાફ કરો</string>
+    <string name="copy">કૉપિ કરો</string>
+    <string name="copied">કૉપિ કર્યું</string>
+    <string name="history">ઇતિહાસ</string>
+    <string name="no_history">તમારી ગણતરીઓ અહીં દેખાશે</string>
+    <string name="back">પાછળ</string>
+    <string name="clear_history">સાફ કરો</string>
+    <string name="history_cleared">ઇતિહાસ સાફ કર્યો</string>
+    <string name="undo">રદ કરો</string>
+    <string name="use_again">ફરી વાપરો</string>
+    <string name="rates_of">વિનિમય દર\n%1$s</string>
+    <string name="unix_time">યુનિક્સ સમય</string>
+
+    <string name="how_it_works">જે ગણતરી કે રૂપાંતર કરવું હોય તે સાદા શબ્દોમાં લખો.</string>
+    <string name="try_this">જેમ કે:</string>
+    <string-array name="examples">
+        <item>100 ડોલર એટલે કેટલા રૂપિયા</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>1000 રૂપિયા પર 20% છૂટ</item>
+        <item>(20 યુરો + 10 ડોલર) / 3</item>
+        <item>5 ફૂટ 7 ઇંચ સેમીમાં</item>
+        <item>sin(30 અંશ)</item>
+        <item>સાંજે 5 વાગ્યે ટોક્યો</item>
+        <item>pi * (5 સેમી)^2</item>
+        <item>500 રૂપિયા/કલાક * 90 મિનિટ</item>
+        <item>5 માઇલ એટલે કેટલા કિલોમીટર</item>
+    </string-array>
+
+    <string name="unfinished">ઇનપુટ અધૂરું છે</string>
+    <string name="unknown_word">અજાણ્યો શબ્દ</string>
+    <string name="invalid_number">આ સંખ્યા કે તારીખ માન્ય નથી</string>
+    <string name="missing_operator">અહીં વત્તા કે ઓછા જેવું ચિહ્ન જોઈએ</string>
+    <string name="syntax">આ અહીં બંધબેસતું નથી</string>
+    <string name="incompatible_units">આ એકમો એકસાથે વાપરી શકાતા નથી</string>
+    <string name="too_complex">ઇનપુટ ઘણું લાંબું છે</string>
+    <string name="undefined">અવ્યાખ્યાયિત</string>
+    <string name="out_of_domain">આ મૂલ્ય માટે કોઈ પરિણામ નથી</string>
+    <string name="too_large">સંખ્યા ઘણી મોટી છે</string>
+    <string name="missing_rate">આ ચલણનો વિનિમય દર ઉપલબ્ધ નથી</string>
+
+    <string name="settings">સેટિંગ</string>
+    <string name="languages">ભાષાઓ</string>
+    <string name="languages_explained">ઇનપુટ આ ભાષાઓમાં સમજાય છે. જો કોઈ શબ્દનો અર્થ એકથી વધુ ભાષામાં હોય, તો ઉપરની ભાષા પ્રમાણે ગણાય છે.</string>
+    <string name="add_language">ભાષા ઉમેરો</string>
+    <string name="search_language">શોધો</string>
+    <string name="no_such_language">આવી કોઈ ભાષા નથી</string>
+    <string name="remove_language">%1$s કાઢી નાખો</string>
+    <string name="move_up">ઉપર ખસેડો</string>
+    <string name="move_down">નીચે ખસેડો</string>
+    <string name="exchange_rates">વિનિમય દર</string>
+    <string name="version">વર્ઝન</string>
+
+    <string name="about">ઍપ વિશે</string>
+    <string name="source_code">સોર્સ કોડ</string>
+    <string name="privacy_policy">ગોપનીયતા નીતિ</string>
+    <string name="licences">લાઇસન્સ</string>
+    <string name="data_and_libraries">ડેટા અને લાઇબ્રેરી</string>
+    <string name="places">સ્થળો</string>
+    <string name="names_of_units">એકમો અને તારીખોનાં નામ</string>
+    <string name="libraries">લાઇબ્રેરી</string>
+</resources>

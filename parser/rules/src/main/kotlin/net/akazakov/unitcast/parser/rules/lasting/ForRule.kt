@@ -18,12 +18,13 @@ import net.akazakov.unitcast.parser.core.rule.spread
 import java.math.BigDecimal
 
 /**
- * The word `for`, role `for`: an amount or a rate for an amount.
+ * The word `for`, role `for`, or `for-after` behind the amount: an amount or a rate for an amount.
  *
  * | Left | Right | Result |
  * |---|---|---|
  * | a rate, one denominator of which is a factor of the right side | a quantity | multiplied |
  * | a quantity | a rate, one denominator of which is a factor of the left side | multiplied |
+ * | a rate | a quantity of what the rate counts | the quantity divided by the rate |
  * | any other quantity | any amount | divided |
  * | a number without a unit | anything | incompatible |
  *
@@ -42,6 +43,7 @@ public object ForRule : ContextRule {
             wholeRate(Level.Conversion),
             part(Level.Product, Level.Phrase),
             part(Level.Conversion, Level.Sum),
+            part(Level.Product, Level.Phrase, Trigger.Postposed(WordRole("for-after"))),
             LiteralPart(setOf(lasting), ::readOne),
         )
 
@@ -67,8 +69,8 @@ public object ForRule : ContextRule {
             if (isRate) context.algebra.multiply(left, rate) else null
         }
 
-    private fun part(level: Level, right: Level): RulePart =
-        InfixPart(Trigger.Word(lasting), level, right) { context, left, amount ->
+    private fun part(level: Level, right: Level, trigger: Trigger = Trigger.Word(lasting)): RulePart =
+        InfixPart(trigger, level, right) { context, left, amount ->
             val isNumber = left.type.isPlain && !left.isRateFor(amount)
             if (isNumber) Outcome.Rejected(Reason.IncompatibleUnits) else context.algebra.spread(left, amount)
         }

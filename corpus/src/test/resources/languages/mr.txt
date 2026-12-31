@@ -1,0 +1,45 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+५ मैल म्हणजे किती किलोमीटर | 5 miles → kilometers
+100 डॉलर म्हणजे किती रुपये | 100 USD → INR
+100 डॉलरचे किती रुपये | 100 USD → INR
+५००० रुपये डॉलरमध्ये | 5000 INR → USD
+1 इंच म्हणजे किती सेमी | 1 inch → centimeters
+5 फूट 7 इंच सेंटीमीटरमध्ये | 5 feet + 7 inches → centimeters
+७० किलो किती पाउंड | 70 kilograms → pounds
+अडीच किलो ग्रॅममध्ये | 2.5 kilograms → grams
+पाच हजार रुपये युरोमध्ये | 5000 INR → EUR
+10 लाख रुपयांचे डॉलर | 1,000,000 INR → USD
+102 डिग्री फॅरनहाइट सेल्सिअसमध्ये | 102 degrees Fahrenheit → degrees Celsius
+38°C फॅरनहाइटमध्ये | 38 degrees Celsius → degrees Fahrenheit
+1200 चौरस फूट चौरस मीटरमध्ये | 1200 feet^2 → meters^2
+२ एकर म्हणजे किती चौरस फूट | 2 acres → feet^2
+2 लिटर मिलीमध्ये | 2 liters → milliliters
+500 चे 20% | 20% × 500
+800 रुपयांचे 15 टक्के | 15% × 800 INR
+1000 रुपयांवर 20% सूट | 1000 INR − 20% × 1000 INR
+60 किमी प्रति तास | 60 kilometers/hour
+100 रुपये प्रति किलो * 3 किलो | 100 INR/kilogram × 3 kilograms
+संध्याकाळी 5 वाजता टोकियो | December 31, 2026, 5:00 pm Tokyo
+न्यूयॉर्कमध्ये आता किती वाजले आहेत | December 30, 2026, 7:00 pm Berlin → New York
+पुण्यात किती वाजले | December 30, 2026, 7:00 pm Berlin → Pune
+लंडनची वेळ | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
+उद्या सकाळी 9 वाजता | December 31, 2026, 9:00 am Berlin
+15 ऑगस्ट 2027 | August 15, 2027
+3 दिवसांनंतर | December 30, 2026 + 3 days
+3 दिवसांपूर्वी | December 30, 2026 − 3 days
+पुढच्या सोमवारी | January 4, 2027
+144 चे वर्गमूळ | sqrt(144)
+25 गुणिले 4 | 25 × 4
+अर्धा तास म्हणजे किती मिनिटे | (1 ÷ 2) hours → minutes
+1 तोळा म्हणजे किती ग्रॅम | 1 tola → grams
+साडेतीन तास मिनिटांमध्ये | 3.5 hours → minutes
+दोन लाख पन्नास हजार रुपये | 250,000 INR
+1 जानेवारी ते 1 मार्च | March 1, 2027 − January 1, 2027
+पाव किलो | (1 ÷ 4) kilograms
+2 तासांमध्ये किती मिनिटे | 2 hours → minutes
+3 दिवसांनी | December 30, 2026 + 3 days
+रात्री 9 वाजता | December 30, 2026, 9:00 pm Berlin
+उद्या सकाळी 8 वाजता | December 31, 2026, 8:00 am Berlin
+सिएटल दुपारी 3 वाजता लंडन किती वाजले | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+60 किमी/तास वेगाने 240 किमी | 240 kilometers ÷ 60 kilometers/hour
+अडीच लाख रुपये | 250,000 INR

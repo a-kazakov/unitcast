@@ -42,10 +42,13 @@ internal class PrimaryReader(
         val scope = scopeAt(start)
         return literals.flatMap { it.read(scope) }.map { match ->
             val cause = match.cause
+            val isUnlikely = (start + 1..<match.end).any(state::hasOtherMeaning)
+            val evidence = match.evidence +
+                if (isUnlikely) Evidence.lastResort() + Evidence.of(Likelihood.SecondReading) else Evidence.None
             if (cause == null) {
-                state.candidate(start, match.end, match.outcome, match.evidence)
+                state.candidate(start, match.end, match.outcome, evidence)
             } else {
-                broken(match.end, cause, match.evidence)
+                broken(match.end, cause, evidence)
             }
         }
     }
@@ -66,7 +69,8 @@ internal class PrimaryReader(
      * [canBeSame], the second one may be the same unit.
      */
     private fun isConversion(index: Int, canBeSame: Boolean): Boolean {
-        val sources = units.unitsAt(index).mapNotNull { it.value }.filterNot { it.isPart }
+        val likely = units.unitsAt(index).filterNot { it.evidence.isLastResort }
+        val sources = likely.mapNotNull { it.value }.filterNot { it.isPart }
         val targets = units.unitsAt(index + 1).mapNotNull { it.value }.filterNot { it.isPart }
         return sources.any { source ->
             targets.any { target ->
@@ -124,7 +128,10 @@ internal class PrimaryReader(
 
     private fun constantsAt(start: Int): List<Candidate> = listOfNotNull(state.words.constantAt(start)).map {
         val node = ConstantValue(it.value, tokens.span(start, it.end))
-        state.candidate(start, it.end, Outcome.Accepted(Operand(node, ValueType.Number)), Evidence.None)
+        // A letter can also be the first word of a phrase.
+        val isPart = state.words.phrases[start].any { phrase -> phrase.end > it.end }
+        val evidence = if (isPart) Evidence.of(Likelihood.PartialConversion) else Evidence.None
+        state.candidate(start, it.end, Outcome.Accepted(Operand(node, ValueType.Number)), evidence)
     }
 
     /** Anything in parentheses. */
@@ -142,6 +149,10 @@ internal class PrimaryReader(
         }
     }
 }
+
+/** Whether the word at [index] rather is no number, because there are digits before it. */
+private fun SearchState.hasOtherMeaning(index: Int): Boolean =
+    tokens[index - 1] is Token.Number && words.numberWordAt(index)?.value?.followsDigits == false
 
 private fun numberCandidate(end: Int, node: NumberLiteral, evidence: Evidence): Candidate =
     good(end, Operand(node, ValueType.Number), evidence)

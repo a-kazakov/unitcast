@@ -44,3 +44,7 @@
 100 ريال للكيلو | 100 SAR/kilogram
 100 كيلو في الساعة | 100 kilometers/hour
 500 غرام ب10 دولار للكيلو | 500 grams × 10 USD/kilogram
+غدا الساعة 3 | December 31, 2026, 3:00 am Berlin
+الساعة 3 مساء في سياتل كم الساعة في لندن | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+بسرعة 60 كم/س 240 كم | 240 kilometers ÷ 60 kilometers/hour
+2 مليون ونصف دولار | 2,500,000 USD

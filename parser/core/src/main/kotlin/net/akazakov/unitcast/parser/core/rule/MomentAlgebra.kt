@@ -50,6 +50,13 @@ public class MomentAlgebra internal constructor(
         else -> operand
     }
 
+    /** A time of day as its next moment from now on; other operands do not change. */
+    public fun next(operand: Operand): Operand {
+        val time = operand.node as? TimeOfDay ?: return operand
+        val isOver = time.time < now.withZoneSameInstant((time.zone ?: here).id).toLocalTime()
+        return anchor(time, daysLater = if (isOver) 1 else 0)
+    }
+
     /**
      * The time from [start] to [end], which have to be moments, days or times of day. If both are times of day
      * without a zone and the end is before the start, the end is on the next day.
@@ -68,27 +75,32 @@ public class MomentAlgebra internal constructor(
     }
 
     internal fun add(left: Operand, right: Operand): Outcome = when {
-        left.type.isMoment && isDuration(right) -> shifted(left, right, Operator.Add)
-        isDuration(left) && right.type.isMoment -> shifted(right, left, Operator.Add)
+        left.type.isMoment && isDuration(right) -> shifted(anchor(left), right, Operator.Add)
+        isDuration(left) && right.type.isMoment -> shifted(anchor(right), left, Operator.Add)
         else -> incompatible
     }
 
     internal fun subtract(left: Operand, right: Operand): Outcome = when {
-        left.type.isMoment && isDuration(right) -> shifted(left, right, Operator.Subtract)
+        left.type.isMoment && isDuration(right) -> shifted(anchor(left), right, Operator.Subtract)
         !left.type.isMoment || !right.type.isMoment -> incompatible
         left.undatedTime() != null && right.undatedTime() != null -> difference(left, right)
         else -> difference(anchor(left), anchor(right))
     }
 
-    /** Shows the moment [value] in the form [target]. */
-    internal fun convert(value: Operand, target: Target, span: Span): Outcome = if (value.type.isMoment) {
-        Outcome.Accepted(Operand(Convert(anchor(value).node, target, span), ValueType.Moment))
-    } else {
-        incompatible
+    /**
+     * Shows the moment [value] in the form [target]. Of two zones after a time without one, with or without a day, the
+     * first is that of the time: `noon in one place in another`.
+     */
+    internal fun convert(value: Operand, target: Target, span: Span): Outcome {
+        val zone = (target as? Target.Zone)?.zone
+        val moment = if (zone == null) value else value.chain.singleOrNull() ?: value
+        val chain = listOfNotNull(zone?.let { value.placedIn(it) })
+        return if (value.type.isMoment) {
+            Outcome.Accepted(Operand(Convert(anchor(moment).node, target, span), ValueType.Moment, chain))
+        } else {
+            incompatible
+        }
     }
-
-    private fun shifted(moment: Operand, duration: Operand, operator: Operator): Outcome =
-        Outcome.Accepted(Operand(binary(operator, anchor(moment), duration), ValueType.Moment))
 
     private fun difference(end: Operand, start: Operand): Outcome =
         Outcome.Accepted(Operand(binary(Operator.Subtract, end, start), ValueType.quantity(duration)))
@@ -115,5 +127,17 @@ private fun Node.isWholeAbove(unit: CatalogUnit): Boolean = when (this) {
 
 private fun binary(operator: Operator, left: Operand, right: Operand): Binary =
     Binary(operator, left.node, right.node, left.node.span.union(right.node.span))
+
+private fun shifted(moment: Operand, duration: Operand, operator: Operator): Outcome =
+    Outcome.Accepted(Operand(binary(operator, moment, duration), ValueType.Moment))
+
+/** This time in [zone], or `null` if the text gives it another one. The chain of a moment is its day and its time. */
+private fun Operand.placedIn(zone: NamedZone): Operand? {
+    val time = (chain.lastOrNull() ?: this).undatedTime() ?: return null
+    return when (val moment = node) {
+        is Moment -> Operand(moment.copy(zone = zone), ValueType.Moment)
+        else -> Operand(time.copy(zone = zone), ValueType.TimeOfDay)
+    }
+}
 
 private fun Operand.undatedTime(): TimeOfDay? = (node as? TimeOfDay)?.takeIf { it.zone == null }

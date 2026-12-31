@@ -1,0 +1,95 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 миль у км | 5 miles → kilometers
+20 доларів у євро | 20 USD → EUR
+1000 гривень у доларах | 1000 UAH → USD
+100 баксів у гривнях | 100 USD → UAH
+скільки гривень у 50 доларах | 50 USD → UAH
+скільки км у 5 милях | 5 miles → kilometers
+180 фунтів у кг | 180 pounds → kilograms
+5 футів 11 дюймів у см | 5 feet + 11 inches → centimeters
+36,6 градусів у фаренгейтах | 36,6 degrees Celsius → degrees Fahrenheit
+350°F в цельсіях | 350 degrees Fahrenheit → degrees Celsius
+100 за Фаренгейтом у Цельсіях | 100 degrees Fahrenheit → degrees Celsius
+3 склянки в мл | 0,75 liters → milliliters
+20 соток у квадратних метрах | 20 square decameters → meters^2
+2 га в сотках | 2 hectares → square decameters
+20% від 500 | 20% × 500
+15 відсотків від 2400 грн | 15% × 2400 UAH
+знижка 20% на 800 грн | 800 UAH − 20% × 800 UAH
+500 мінус 20% | 500 − 20% × 500
+60 км/год у м/с | 60 kilometers/hour → meters/second
+60 км на годину | 60 kilometers/hour
+90 км за годину в милях на годину | 90 kilometers/hour → miles/hour
+150 грн за кг в доларах | 150 UAH/kilogram → USD/kilogram
+200 грн на годину * 8 годин | 200 UAH/hour × 8 hours
+200 грн за годину за 90 хвилин | 200 UAH/hour × 90 minutes
+15:00 за Токіо | December 31, 2026, 15:00 Tokyo
+завтра о 15:00 за Києвом | December 31, 2026, 15:00 Kyiv
+18:00 за київським часом у Лондоні | December 30, 2026, 18:00 Kyiv → London, United Kingdom
+котра година в Нью-Йорку | December 30, 2026, 19:00 Berlin → New York
+котра година у Львові | December 30, 2026, 19:00 Berlin → Lviv
+котра зараз година у Варшаві | December 30, 2026, 19:00 Berlin → Warsaw
+час у Відні | December 30, 2026, 19:00 Berlin → Vienna
+час в Одесі | December 30, 2026, 19:00 Berlin → Odesa
+час в Афінах | December 30, 2026, 19:00 Berlin → Athens, Greece
+через 3 дні | December 30, 2026 + 3 days
+3 дні тому | December 30, 2026 − 3 days
+через тиждень | December 30, 2026 + 1 week
+годину тому | December 30, 2026, 19:00 Berlin − 1 hour
+наступного понеділка | January 4, 2027
+наступної п'ятниці | January 8, 2027
+минулої середи | December 23, 2026
+15 січня 2026 р. | January 15, 2026
+з 9:00 до 18:30 | 18:30 − 9:00
+о 8 вечора | December 30, 2026, 20:00 Berlin
+о 3 годині дня | December 30, 2026, 15:00 Berlin
+о третій годині дня | December 30, 2026, 15:00 Berlin
+дві з половиною години в хвилинах | (2 + 1 ÷ 2) hours → minutes
+півтора мільйона гривень у доларах | 1 500 000 UAH → USD
+сто двадцять п'ять кілометрів у милях | 125 kilometers → miles
+пів години в секундах | (1 ÷ 2) hours → seconds
+півгодини в секундах | 0,5 hours → seconds
+корінь з 16 | sqrt(16)
+квадратний корінь із 144 | sqrt(144)
+кубічний корінь з 27 | cbrt(27)
+100 поділити на 4 | 100 ÷ 4
+120 к.с. у кВт | 120 metric horsepower → kilowatts
+8 л на 100 км | 8 liters/100 kilometers
+синус 30 градусів | sin(30 degrees)
+сьогодні плюс 45 днів | December 30, 2026 + 45 days
+4 на 5 м | 4 meters × 5 meters
+60 кв м у кв футах | 60 meters^2 → feet^2
+50 тис грн в євро | 50 000 UAH → EUR
+100 злотих у гривнях | 100 PLN → UAH
+120 мм рт ст в кПа | 120 millimeters-mercury → kilopascals
+2 роки і 3 місяці в днях | 730,485 days + 91,310625 days → days
+1000 грн на 5 осіб | 1000 UAH ÷ 5 people
+5 кг по 100 грн за кг | 5 kilograms × 100 UAH/kilogram
+2 год при 80 км/год | 2 hours × 80 kilometers/hour
+час у Києві | December 30, 2026, 19:00 Berlin → Kyiv
+час у Харкові | December 30, 2026, 19:00 Berlin → Kharkiv
+час у Тернополі | December 30, 2026, 19:00 Berlin → Ternopil
+10:00 за часом Варшави | December 30, 2026, 10:00 Warsaw
+9:00 за нью-йоркським часом у Києві | December 30, 2026, 9:00 New York → Kyiv
+800 грн зі знижкою 20% | 800 UAH − 20% × 800 UAH
+три тисячі п'ятсот гривень у злотих | 3500 UAH → PLN
+півлітра в мл | 0,5 liters → milliliters
+100 Мбіт/с в МБ/с | 100 megabits/second → megabytes/second
+45 грн/л | 45 UAH/liter
+45 хвилин по 300 грн за годину | 45 minutes × 300 UAH/hour
+100 кВт·год по 4,32 грн | 100 kilowatt-hours × 4,32 UAH/kilowatt-hour
+25 тис. грн на місяць у доларах | 25 000 UAH/30,436875 days → USD/month (30,436875 days)
+38 °C у фаренгейтах | 38 degrees Celsius → degrees Fahrenheit
+сьома вечора | December 30, 2026, 19:00 Berlin
+опівдні за Києвом | December 30, 2026, 12:00 Kyiv
+2 в степені 10 | 2^10
+середнє (4, 8, 12) | average(4; 8; 12)
+о пів на третю | December 30, 2026, 2:30 Berlin
+скільки днів до 24 серпня | August 24, 2027 − December 30, 2026 → days
+5 гривень 50 копійок | 5 UAH + 50 kopiykas
+80 € зі знижкою 20% | 80 EUR − 20% × 80 EUR
+15:00 у Сіетлі котра година в Лондоні | December 30, 2026, 15:00 Seattle → London, United Kingdom
+зі швидкістю 60 км/год 240 км | 240 kilometers ÷ 60 kilometers/hour
+2 з половиною мільйони гривень | ((2 + 1 ÷ 2) × 1 000 000) UAH
+при 8 год/день 40 год | 40 hours ÷ 8 hours/day
+5kk грн | 5 000 000 UAH

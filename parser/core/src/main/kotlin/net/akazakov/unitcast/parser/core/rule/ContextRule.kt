@@ -2,6 +2,7 @@ package net.akazakov.unitcast.parser.core.rule
 
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.Dimension
+import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
 import net.akazakov.unitcast.parser.core.language.LanguagePack
 import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.tree.NamedZone
@@ -46,7 +47,11 @@ public class InfixPart(
     /** The meaning of the two sides together, or `null` if this part has nothing to say about them. */
     public val combine: (context: RuleContext, left: Operand, right: Operand) -> Outcome?,
 ) : RulePart {
-    override val roles: Set<WordRole> = setOfNotNull((trigger as? Trigger.Word)?.role)
+    override val roles: Set<WordRole> = when (trigger) {
+        is Trigger.Word -> setOf(trigger.role)
+        is Trigger.Postposed -> setOf(trigger.role)
+        Trigger.Adjacent -> emptySet()
+    }
 }
 
 /** Changes what an arithmetic sign means for some operands. */
@@ -110,6 +115,12 @@ public class TargetPart(
 public sealed interface Trigger {
     public class Word(public val role: WordRole) : Trigger
 
+    /**
+     * A word behind the right side, which then has to start with a number: `5 bloops 3 blips word`. The [sign], if
+     * there is one, stands before the right side.
+     */
+    public class Postposed(public val role: WordRole, public val sign: Operator? = null) : Trigger
+
     /** Nothing. The right side then has to start with a number. */
     public data object Adjacent : Trigger
 }
@@ -159,5 +170,10 @@ public class RuleContext internal constructor(
     public val moments: MomentAlgebra,
     public val functions: FunctionCalls,
     public val language: LanguagePack,
-    internal val usualDenominators: Set<Dimension>,
-)
+    private val catalog: UnitCatalog,
+) {
+    internal val usualDenominators: Set<Dimension> get() = catalog.usualDenominators
+
+    /** Whether two quantities of this [dimension] can be the sides of something that has a unit of its own. */
+    public fun isSide(dimension: Dimension): Boolean = dimension * dimension in catalog.dimensions
+}

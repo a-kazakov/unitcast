@@ -2,19 +2,24 @@
 silent: -
 # --- words of rules
 per: per
+per-after: -
 for: for
+for-after: -
 over: over
 in: in
 to: to
 into: into
 of: of
+of-after: -
 on: on
-off: off, off of
+off: off, off of, discount, discount on, discount of, discount from
 percent-off: -
 off-after: -
+off-before: -
 by: by
 choose: choose
 at: at
+at-after: -
 article: a, an
 each: each, every
 percent: percent, per cent
@@ -50,7 +55,9 @@ noon: noon
 midnight: midnight
 before-noon: am, a.m.
 after-noon: pm, p.m.
+night: at night
 oclock: o'clock
+oclock-before: -
 and-half: -
 past-oclock: -
 zone-before: -

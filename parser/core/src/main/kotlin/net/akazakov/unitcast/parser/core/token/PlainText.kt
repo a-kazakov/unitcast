@@ -10,7 +10,13 @@ private const val ASCII_END = '\u0080'
 
 private const val SPACES = " \u00a0\u2009\u202f"
 private val spacedNumber = Regex("""(?<![\d.,])\d{1,3}(?:[$SPACES]\d{3})+(?![\d$SPACES]*\d)""")
+
+/** Points can only separate groups of digits if there are two of them or decimals follow. */
+private val dottedNumber = Regex("""(?<![\d.,])\d{1,3}(?:(?:\.\d{3})+(?=,\d)|(?:\.\d{3}){2,}(?![\d.]))""")
 private val pointInNumber = Regex("""(?<![\d.])(\d+)\.(?=\d+(?![\d.]))""")
+
+/** A point that cannot separate groups of digits. */
+private val decimalPoint = Regex("""(?<![\d.,])(\d+)\.(?=\d{1,2}(?![\d.,]))""")
 
 /**
  * The [text] with the digits and the marks between them that the tokenizer knows, whatever the script is. Every
@@ -19,14 +25,23 @@ private val pointInNumber = Regex("""(?<![\d.])(\d+)\.(?=\d+(?![\d.]))""")
 internal fun plainText(text: String, locale: LocaleData): String {
     val plain = if (text.all { it < ASCII_END }) text else text.map { plainCharacter(it, locale) }.joinToString("")
     val group = locale.groupSeparator
-    val hasSpaces = group != null && Character.isSpaceChar(group)
-    val grouped = if (hasSpaces) spacedNumber.replace(plain) { it.value.withGroups(group) } else plain
+    // Where a point separates groups, a space is also usual.
+    val hasSpaces = group != null && (Character.isSpaceChar(group) || group == '.')
+    val grouped = if (hasSpaces) {
+        listOf(spacedNumber, dottedNumber).fold(plain) { all, form -> form.replace(all) { it.value.withGroups(group) } }
+    } else {
+        plain
+    }
     // Where the point has no other meaning in a number, it is also used for decimals.
-    val isPointFree = locale.decimalSeparator != '.' && group != '.'
-    return if (isPointFree) pointInNumber.replace(grouped) { it.groupValues[1] + locale.decimalSeparator } else grouped
+    val point = when {
+        locale.decimalSeparator == '.' -> null
+        group == '.' -> decimalPoint
+        else -> pointInNumber
+    }
+    return point?.replace(grouped) { it.groupValues[1] + locale.decimalSeparator } ?: grouped
 }
 
-private fun String.withGroups(separator: Char) = map { if (it in SPACES) separator else it }.joinToString("")
+private fun String.withGroups(separator: Char) = map { if (it.isDigit()) it else separator }.joinToString("")
 
 private fun plainCharacter(char: Char, locale: LocaleData): Char {
     val variant = VARIANTS.indexOf(char)

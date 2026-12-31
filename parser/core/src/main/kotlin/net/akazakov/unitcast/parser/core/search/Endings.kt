@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.search
 
+import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.lastOperand
 
@@ -9,6 +10,20 @@ internal class Endings(private val state: SearchState, private val units: UnitRe
 
     /** Whether the word at [index] converts what stands before it. */
     fun converts(index: Int): Boolean = parts.conversions.any { state.words.roleAt(index, it.role) != null }
+
+    /**
+     * A word for a number that also converts rather does that: `5 zorks to blips`, if `to` may be two as well. And one
+     * before a sign is rather a unit: `5 in + 3 zorks`.
+     */
+    fun evidenceOf(trigger: Trigger, index: Int): Evidence {
+        val isUnlikely = when (trigger) {
+            is Trigger.Word -> state.words.roleAt(index, trigger.role)?.end
+                .let { it != null && (tokens.isSymbol(it, "+") || tokens.isSymbol(it, "-")) }
+
+            else -> converts(index)
+        }
+        return if (isUnlikely) Evidence.of(Likelihood.SecondReading) else Evidence.None
+    }
 
     /** Whether a unit after this value would be the unit of its last number, as in `6 zorks / 2 blips`. */
     fun endsWithNumber(candidate: Candidate): Boolean {

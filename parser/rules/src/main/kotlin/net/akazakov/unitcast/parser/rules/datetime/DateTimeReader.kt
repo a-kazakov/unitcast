@@ -56,7 +56,9 @@ internal class DateTimeReader(private val scope: LiteralScope) {
 
             else -> {
                 val node = Moment(date.date.atTime(time.time), time.zone ?: scope.context.here, span)
-                Outcome.Accepted(Operand(node, ValueType.Moment))
+                val day = Operand(DateValue(date.date, span), ValueType.Day)
+                val timeOfDay = Operand(TimeOfDay(time.time, time.zone, span), ValueType.TimeOfDay)
+                Outcome.Accepted(Operand(node, ValueType.Moment, chain = listOf(day, timeOfDay)))
             }
         }
         return LiteralMatch(end, outcome)
@@ -71,8 +73,9 @@ internal class DateTimeReader(private val scope: LiteralScope) {
     }
 
     /** A time, and the date after it, if there is one. */
-    private fun readTime(): LiteralMatch? = readTimeAt(firstIndex(), zones::read)?.let { match ->
-        dates.read(match.end)?.let { join(it, match, it.end) } ?: readTimeOfDay(match)
+    private fun readTime(): LiteralMatch? {
+        val time = readTimeAt(scope.start, zones::read) ?: readTimeAt(firstIndex(), zones::read)
+        return time?.let { match -> dates.read(match.end)?.let { join(it, match, it.end) } ?: readTimeOfDay(match) }
     }
 
     /** A word such as "at" says nothing at the beginning of the query. */

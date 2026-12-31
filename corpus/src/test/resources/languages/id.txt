@@ -1,0 +1,69 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 mil ke km | 5 miles → kilometers
+20 dolar ke euro | 20 USD → EUR
+100 dolar berapa rupiah | 100 USD → IDR
+500 ribu rupiah ke ringgit | 500.000 IDR → MYR
+Rp500.000 ke USD | 500.000 IDR → USD
+2,5 juta x 12 | 2.500.000 × 12
+50rb + 25rb | 50.000 + 25.000
+5 kaki 7 inci berapa cm | 5 feet + 7 inches → centimeters
+berapa km dalam 5 mil | 5 miles → kilometers
+75 kg ke pon | 75 kilograms → pounds
+36,6 derajat celcius ke fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit
+100 °F ke celcius | 100 degrees Fahrenheit → degrees Celsius
+2 ons ke gram | 2 hectograms → grams
+1 kg berapa ons | 1 kilogram → hectograms
+3 kuintal ke kg | 3 quintals → kilograms
+3 gelas ke ml | 0,75 liters → milliliters
+2 sdm ke ml | 2 US tablespoons → milliliters
+1 hektar berapa meter persegi | 1 hectare → meters^2
+100 m2 ke kaki persegi | 100 meters^2 → feet^2
+2 kubik berapa liter | 2 meters^3 → liters
+20% dari 500 | 20% × 500
+20 persen dari 150 ribu | 20% × 150.000
+150 ribu diskon 20% | 150.000 − 20% × 150.000
+20% diskon dari 80 | 80 − 20% × 80
+60 km/jam ke m/s | 60 kilometers/hour → meters/second
+60 km per jam | 60 kilometers/hour
+Rp15.000 per kg ke dolar | 15.000 IDR/kilogram → USD/kilogram
+15 ribu rupiah sekilo | 15.000 IDR/kilogram
+Rp50.000 per jam x 8 jam | 50.000 IDR/hour × 8 hours
+50 ribu per jam selama 90 menit | 50.000/hour × 90 minutes
+gaji 5 juta rupiah sebulan | 5.000.000 IDR/30,436875 days
+8 jam sehari | 8 hours/day
+jam 3 sore waktu Tokyo | December 31, 2026, 15:00 Tokyo
+jam berapa di Tokyo | December 30, 2026, 19:00 Berlin → Tokyo
+jam berapa sekarang di New York | December 30, 2026, 19:00 Berlin → New York
+sekarang jam berapa di Arab Saudi | December 30, 2026, 19:00 Berlin → Riyadh
+19:00 WIB di Tokyo | December 31, 2026, 19:00 Jakarta → Tokyo
+besok jam 9 pagi | December 31, 2026, 9:00 Berlin
+3 hari lagi | December 30, 2026 + 3 days
+3 hari yang lalu | December 30, 2026 − 3 days
+seminggu lagi | December 30, 2026 + 1 week
+Senin depan | January 4, 2027
+hari Jumat jam 3 sore | January 1, 2027, 15:00 Berlin
+17 Agustus 1945 | August 17, 1945
+17/8/2026 | August 17, 2026
+dari jam 9 pagi sampai jam 5 sore | 17:00 − 9:00
+100 hari setelah 1 Januari 2026 | January 1, 2026 + 100 days
+2 jam 30 menit ke menit | 2 hours + 30 minutes → minutes
+dua setengah jam ke menit | 2,5 hours → minutes
+satu setengah juta rupiah ke dolar | 1.500.000 IDR → USD
+seratus dua puluh lima kilometer ke mil | 125 kilometers → miles
+akar 16 | sqrt(16)
+akar kuadrat dari 144 | sqrt(144)
+akar pangkat tiga dari 27 | cbrt(27)
+2 pangkat 10 | 2^10
+100 dibagi 4 | 100 ÷ 4
+100 PS ke kW | 100 metric horsepower → kilowatts
+1,4 miliar rupiah ke dolar | 1.400.000.000 IDR → USD
+8 liter per 100 km | 8 liters/100 kilometers
+2 jam dengan kecepatan 60 km/jam | 2 hours × 60 kilometers/hour
+38 derajat | 38 degrees Celsius
+tiga perempat jam | (3 ÷ 4) hours
+jam setengah 3 | December 30, 2026, 2:30 Berlin
+besok jam 8 malam | December 31, 2026, 20:00 Berlin
+kecepatan 60 km/jam 240 km | 240 kilometers ÷ 60 kilometers/hour
+240 km dengan kecepatan 60 km/jam | 240 kilometers ÷ 60 kilometers/hour
+2,5 juta rupiah | 2.500.000 IDR
+dua setengah juta rupiah | 2.500.000 IDR

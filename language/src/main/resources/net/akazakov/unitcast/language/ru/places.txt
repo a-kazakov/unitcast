@@ -1468,7 +1468,7 @@ Uzhhorod|Ужгород
 Dijon|Дижон
 Tarija|Тариха
 Oldenburg|Ольденбург
-Grenoble|Грeнобль
+Grenoble|Гренобль
 Hayward|Хейвард
 Salzburg|Зальцбург
 Río Cuarto|Рио-Куарто

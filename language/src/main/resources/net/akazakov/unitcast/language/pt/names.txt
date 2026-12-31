@@ -1,0 +1,106 @@
+# Portuguese names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+BRL-cent|one=centavo;centavos||centavo de real,centavos de real
+*gram|gr
+*IRR|rial,riales,riais
+*ARS|peso,pesos
+*PTE|escudo,escudos
+>15 kilogram|arroba,arrobas
+quintal|one=quintal;quintais||
+>200 milliliter|copo,copos
+&week:sem,day:d,hour:h,minute:min,second:s|joined
+^kilo|quilo,kilo|
+^deci|deci|
+^centi|centi|
+^milli|mili|
+^micro|micro|μ
+^nano|nano|
+^pico|pico|
+^femto|femto|
+^atto|atto|
+^zepto|zepto|
+^yocto|iocto|
+kilometer|one=quilômetro;quilômetros|km|km
+decimeter|one=decímetro;decímetros|dm|dm
+centimeter|one=centímetro;centímetros|cm|cm
+millimeter|one=milímetro;milímetros|mm|mm
+micrometer|one=micrômetro;micrômetros|μm|μm
+nanometer|one=nanômetro;nanômetros|nm|nm
+metric-horsepower|one=cavalo-vapor;cavalos-vapor|cv|!CV,cv,cavalo,cavalos
+horsepower|one=cavalo de força;cavalos de força|hp|hp
+light-speed|one=velocidade da luz;velocidades da luz|c|
+fortnight|one=quinzena;quinzenas||
+imperial-pint|one=pint imperial;pints imperiais|imp pt|imp pt
+quart|one=quarto de galão;quartos de galão|qt|qts,quarto,quartos
+watt-hour|one=watt-hora;watts-hora|Wh|+watt-hora,+watts-hora
+ampere-hour|one=ampere-hora;amperes-hora|Ah|+ampere-hora,+amperes-hora
+pound-force|one=libra-força;libras-força|lbf|libra de força,libras de força
+electronvolt|one=elétron-volt;elétrons-volt|eV|+eletrão-volt,+eletrões-volt,+elétron-volts
+person|one=pessoa;pessoas||
+user|one=usuário;usuários||utilizador,utilizadores
+piece|one=peça;peças||unidade,unidades,un,und,unid
+token|one=token;tokens||
+decibel|one=decibel;decibéis|dB|
+EUR-cent|one=cêntimo de euro;cêntimos de euro||cêntimo,cêntimos,centavo de euro,centavos de euro,cent,cents
+US-cent|one=centavo de dólar;centavos de dólar|¢|
+penny|one=penny;pence||
+kopeck|one=copeque;copeques||
+turn|one=volta;voltas||
+revolution|one=rotação;rotações|rev|rev,revolução,revoluções
+beat|one=batimento;batimentos||batida,batidas
+millennium|one=milênio;milênios||
+angstrom|one=angstrom;angstroms|Å|
+long-ton|one=tonelada longa;toneladas longas||tonelada inglesa,toneladas inglesas
+league|one=légua;léguas||
+cubit|one=côvado;côvados||
+span|one=palmo;palmos||
+hand|one=mão;mãos||
+torr|one=torr;torrs|Torr|
+gradian|one=grado;grados|gon|
+curie|one=curie;curies|Ci|
+roentgen|one=roentgen;roentgens|R|
+ton-of-tnt|one=tonelada de TNT;toneladas de TNT|t TNT|
+ton-of-oil|one=tonelada equivalente de petróleo;toneladas equivalentes de petróleo|tep|tep
+diopter|one=dioptria;dioptrias|dpt|
++kilogram|quilo,quilos,kilo,kilos,kgs
++US-cent|cêntimo de dólar,cêntimos de dólar,cent,cents,&centavo,&centavos
++gram|gr,grs
++tonne|tonelada,toneladas,ton,tons
++short-ton|tonelada curta,toneladas curtas
++cup|xícara de chá,xícaras de chá,chávena,chávenas,xíc
++pint|pinta,pintas
++fluid-ounce|onça líquida,onças líquidas
++nautical-mile|milha marítima,milhas marítimas
++hour|hs,hrs,hr
++minute|mins
++second|seg,segs
++week|sem
++meter|mt,mts
++inch|pol
++hectare|hectar
++celsius|grau centígrado,graus centígrados,centígrado,centígrados,Celsius,grau C,grau,graus
++fahrenheit|Fahrenheit,grau F,grau,graus
++oil-barrel|barris de petróleo,barril de petróleo
++tablespoon|colher (sopa),colheres (sopa),colher sopa,colheres sopa
++teaspoon|colher (chá),colheres (chá),colher chá,colheres chá
++megabyte|mega,megas
++gigabyte|giga,gigas
+>meter^2|metro quad,metros quad
+>centimeter^3|cc
+>revolution/minute|=rpm
+>beat/minute|=bpm
+>kilobit/second|=kbps
+>megabit/second|=Mbps
+>gigabit/second|=Gbps
+>kilometer/hour|kph,kmh,km/hora,quilômetro/hora,quilômetros/hora
+=USD||dólar dos EUA,dólares dos EUA
+=GBP||libra inglesa,libras inglesas
+=CAD||dólar canadiano,dólares canadianos
+=BRL||real,reais
+=PLN||zlóti,zlótis,zloti,zlotis
+=ILS||shekel,shekels
+=CZK||coroa checa,coroas checas
+=SAR||riais sauditas,rial saudita
+=UAH||grívnia,grívnias
+=BTC||bitcoin,bitcoins
++liter-per-100-km|l aos 100 km,litros aos 100 km,litro aos 100 km,l aos 100,litros aos 100,l por 100 km,l a cada 100 km,litros a cada 100 km

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ur</string>
+
+    <string name="query">ان پٹ</string>
+    <string name="query_hint">حساب کریں یا تبدیل کریں</string>
+    <string name="clear">صاف کریں</string>
+    <string name="copy">کاپی کریں</string>
+    <string name="copied">کاپی ہو گیا</string>
+    <string name="history">سرگزشت</string>
+    <string name="no_history">آپ کے حساب یہاں نظر آئیں گے</string>
+    <string name="back">واپس</string>
+    <string name="clear_history">صاف کریں</string>
+    <string name="history_cleared">سرگزشت صاف ہو گئی</string>
+    <string name="undo">کالعدم کریں</string>
+    <string name="use_again">دوبارہ استعمال کریں</string>
+    <string name="rates_of">شرح تبادلہ\n%1$s</string>
+    <string name="unix_time">یونکس وقت</string>
+
+    <string name="how_it_works">جو حساب یا تبدیلی کرنی ہو، اسے عام الفاظ میں لکھیں۔</string>
+    <string name="try_this">مثلاً:</string>
+    <string-array name="examples">
+        <item>100 ڈالر کتنے روپے</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>1000 روپے پر 20% رعایت</item>
+        <item>(20 یورو + 10 ڈالر) / 3</item>
+        <item>5 فٹ 7 انچ سینٹی میٹر میں</item>
+        <item>sin(30 ڈگری)</item>
+        <item>شام 5 بجے ٹوکیو</item>
+        <item>pi * (5 سینٹی میٹر)^2</item>
+        <item>500 روپے/گھنٹہ * 90 منٹ</item>
+        <item>5 میل میں کتنے کلومیٹر</item>
+    </string-array>
+
+    <string name="unfinished">ان پٹ نامکمل ہے</string>
+    <string name="unknown_word">نامعلوم لفظ</string>
+    <string name="invalid_number">یہ درست عدد یا تاریخ نہیں ہے</string>
+    <string name="missing_operator">یہاں جمع یا منفی جیسی علامت چاہیے</string>
+    <string name="syntax">یہ یہاں موزوں نہیں ہے</string>
+    <string name="incompatible_units">یہ اکائیاں ایک ساتھ نہیں آ سکتیں</string>
+    <string name="too_complex">ان پٹ بہت لمبا ہے</string>
+    <string name="undefined">غیر متعین</string>
+    <string name="out_of_domain">اس قدر کا کوئی نتیجہ نہیں ہے</string>
+    <string name="too_large">عدد بہت بڑا ہے</string>
+    <string name="missing_rate">اس کرنسی کی شرح تبادلہ دستیاب نہیں ہے</string>
+
+    <string name="settings">ترتیبات</string>
+    <string name="languages">زبانیں</string>
+    <string name="languages_explained">ان پٹ ان زبانوں میں سمجھا جاتا ہے۔ اگر کسی لفظ کا مطلب ایک سے زیادہ زبانوں میں ہو تو اوپر والی زبان کو ترجیح ملتی ہے۔</string>
+    <string name="add_language">زبان شامل کریں</string>
+    <string name="search_language">تلاش کریں</string>
+    <string name="no_such_language">ایسی کوئی زبان نہیں ہے</string>
+    <string name="remove_language">%1$s ہٹائیں</string>
+    <string name="move_up">اوپر لے جائیں</string>
+    <string name="move_down">نیچے لے جائیں</string>
+    <string name="exchange_rates">شرح تبادلہ</string>
+    <string name="version">ورژن</string>
+
+    <string name="about">ایپ کے بارے میں</string>
+    <string name="source_code">سورس کوڈ</string>
+    <string name="privacy_policy">رازداری کی پالیسی</string>
+    <string name="licences">لائسنس</string>
+    <string name="data_and_libraries">ڈیٹا اور لائبریریاں</string>
+    <string name="places">مقامات</string>
+    <string name="names_of_units">اکائیوں اور تاریخوں کے نام</string>
+    <string name="libraries">لائبریریاں</string>
+</resources>

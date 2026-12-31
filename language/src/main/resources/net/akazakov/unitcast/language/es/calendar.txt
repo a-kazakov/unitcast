@@ -48,8 +48,8 @@ from-today 1: mañana
 from-today 2: pasado mañana
 from-today -1: ayer
 from-today -2: anteayer
-before-noon: a. m., a m
-after-noon: p. m., p m
+before-noon: a. m., a m, AM
+after-noon: p. m., p m, PM
 date: {day} de {month} de {year}
 time: {time} {half}
 ahead year: one=dentro de {0} año;dentro de {0} años

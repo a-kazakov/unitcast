@@ -61,3 +61,4 @@ diopter|one=dioptrie;dioptries|dpt|
 =EUR||balles
 =BTC||bitcoin,bitcoins
 +liter-per-100-km|l aux 100 km,litres aux 100 km,litres aux 100,l aux 100,litres pour 100 km,l pour 100 km
+quintal|one=quintal;quintaux||

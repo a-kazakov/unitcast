@@ -18,11 +18,14 @@ public fun Algebra.cancels(value: Operand, divisor: Operand): Boolean =
 
 /**
  * What the rate on one side amounts to over the other side, or else [value] divided by [duration]. A reading in
- * which the value is the rate goes before the others: `5/blip` for `3 z` are three blips if `z` can mean blips.
+ * which the value is the rate goes before the others: `5/blip` for `3 z` are three blips if `z` can mean blips. If the
+ * other side is in the unit above the line, it is what the rate counts: `8 z/blip` for `40 z` are five blips.
  */
 public fun Algebra.spread(value: Operand, duration: Operand): Outcome = when {
+    value.isRateOf(duration) && duration.sideOf(value) == RateSide.Above -> divide(duration, value)
     value.isRateFor(duration) -> multiply(value, duration)
     duration.isRateFor(value) -> multiply(value, duration).asFallback()
+    value.isRateOf(duration) -> divide(duration, value).asFallback()
     else -> divide(value, duration).asFallback()
 }
 
@@ -32,6 +35,12 @@ public fun Operand.isRateFor(amount: Operand): Boolean {
     // Of two rates of one kind, one is so many times the other.
     val factors = if (amount.type.dimension == type.dimension) emptyList() else amount.type.numerators
     return amount.type.kind == ValueType.Kind.Quantity && (factors + amount.type.dimension).any { it in below }
+}
+
+/** Whether the [amount] is what this rate counts, so that both together say how many of its denominator there are. */
+public fun Operand.isRateOf(amount: Operand): Boolean {
+    val above = if (type.denominators.isEmpty()) listOf(type.impliedRate?.numerator) else type.numerators
+    return amount.type.kind == ValueType.Kind.Quantity && above.singleOrNull() == amount.type.dimension
 }
 
 /** Multiplies if a reading of [divisor] cancels a written denominator of [value], and divides otherwise. */

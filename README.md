@@ -25,8 +25,9 @@ tablet with Android 8 or later.
 
 ## Languages
 
-You can write queries in Arabic, Chinese, English, French, German, Hindi, Japanese, Russian, Spanish and Turkish, also
-in several of them at once. The app itself uses the language of your system.
+You can write queries in Arabic, Bengali, Chinese, Dutch, English, French, German, Gujarati, Hindi, Indonesian, Italian,
+Japanese, Korean, Marathi, Persian, Polish, Portuguese, Russian, Spanish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu
+and Vietnamese, also in several of them at once. The app itself uses the language of your system.
 
 ## Privacy
 

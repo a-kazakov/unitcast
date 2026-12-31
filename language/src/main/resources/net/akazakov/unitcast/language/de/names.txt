@@ -64,3 +64,6 @@ diopter|one=Dioptrie;Dioptrien|dpt|
 =CHF|SFr.|Schweizer Franken,Fränkli
 =BTC||Bitcoin,Bitcoins
 +liter-per-100-km|l auf 100 km,Liter auf 100 km,Liter pro 100 km,l pro 100 km,Liter auf 100 Kilometer
+square-decameter|Ar||
+quintal|Doppelzentner||
+>50 kilogram|Zentner,Zentnern

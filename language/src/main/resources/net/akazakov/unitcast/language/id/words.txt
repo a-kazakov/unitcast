@@ -1,0 +1,132 @@
+# The Indonesian words. The header of ../common/words.txt explains the lines.
+silent: berapa, berapakah, itu, adalah, ada, itu berapa, sama dengan berapa, setara dengan, setara, konversi, konversikan, ubah, hitung, tolong, mohon, tukar, kurs, harga, yaitu, ya, diskon, sekitar, kira-kira, tanggal, gaji, upah, hasil, jam, hari
+# --- words of rules
+per: per, tiap, setiap, se_, untuk
+per-after: -
+for: selama, untuk, buat
+for-after: -
+over: -
+in: dalam, di, sama dengan, ke
+to: ke, menjadi, jadi, dijadikan
+into: -
+of: dari, dr
+of-after: -
+on: -
+off: diskon dari, diskon untuk, potongan dari, potongan untuk
+percent-off: -
+off-after: diskon, potongan
+off-before: diskon, potongan
+by: kali, x
+choose: -
+at: pukul, pada, pada jam, pada pukul, di, dengan, seharga, dengan kecepatan, kecepatan, pada kecepatan, dengan harga, pada hari
+at-after: -
+article: se_
+each: setiap, tiap, masing-masing
+percent: persen, prosen
+percent-before: -
+of-reversed: -
+more-than: lebih dari
+less-than: kurang dari
+modulo: mod, modulo, sisa bagi
+after: setelah, sesudah
+before: sebelum
+from: dari, sejak, mulai, mulai dari, dari jam, dari pukul, mulai jam, mulai pukul
+ago: yang lalu, lalu, yg lalu, silam, yang silam
+ago-before: -
+ahead-before: dalam
+ahead-after: lagi, kemudian, ke depan, mendatang
+between: antara
+and: dan, lebih, lewat
+until: sampai, hingga, sampai dengan, s/d, sd, s.d., sampai jam, sampai pukul, hingga jam, hingga pukul
+base: basis
+radix 16: heksadesimal, heksa
+radix 2: biner
+radix 8: oktal
+radix 10: desimal
+decimal-mark: koma
+# --- dates and times
+ordinal: -
+era: -
+now: sekarang, saat ini, jam berapa, jam berapa sekarang, sekarang jam berapa, pukul berapa, pukul berapa sekarang, waktu, waktu sekarang, waktu saat ini, waktu setempat, jam
+noon: tengah hari
+midnight: tengah malam
+before-noon: pagi, subuh, dini hari
+after-noon: sore, siang, petang
+night: malam
+oclock: -
+oclock-before: pukul, jam, pada jam, pada pukul
+and-half: setengah
+past-oclock: -
+half-past 12: setengah satu, setengah 1
+half-past 1: setengah dua, setengah 2
+half-past 2: setengah tiga, setengah 3
+half-past 3: setengah empat, setengah 4
+half-past 4: setengah lima, setengah 5
+half-past 5: setengah enam, setengah 6
+half-past 6: setengah tujuh, setengah 7
+half-past 7: setengah delapan, setengah 8
+half-past 8: setengah sembilan, setengah 9
+half-past 9: setengah sepuluh, setengah 10
+half-past 10: setengah sebelas, setengah 11
+half-past 11: setengah dua belas, setengah 12
+zone-before: waktu
+zone-after: -
+this: ini, minggu ini
+next: depan, minggu depan, berikutnya, mendatang, yang akan datang
+last: lalu, yang lalu, minggu lalu, kemarin
+place-ending: -
+place Jakarta: WIB, Waktu Indonesia Barat
+place Makassar: WITA, Waktu Indonesia Tengah
+place Jayapura: WIT, Waktu Indonesia Timur
+place Mecca: Mekah, Makkah
+place Washington D.C.: Amerika
+place London: Inggris
+place Seoul: Korea
+# --- arithmetic
+plus: tambah, ditambah, ditambah dengan, plus
+minus: kurang, dikurangi, dikurang, minus, diskon, potongan, dipotong, setelah diskon
+times: kali, dikali, dikalikan, dikalikan dengan, dikali dengan
+divided-by: dibagi, bagi, dibagi dengan
+to-the-power-of: pangkat
+exponent-after 2: persegi, kuadrat, pangkat dua
+exponent-after 3: pangkat tiga
+exponent-before 2: -
+exponent-before 3: -
+dozen: lusin
+part 2: setengah, separuh, separo
+part 3: sepertiga, pertiga
+part 4: seperempat, perempat
+letters-alone 3: rb, k
+letters 6: jt, juta
+letters 9: M
+letters 12: T
+number 1.5: satu setengah
+number 2.5: dua setengah
+number 3.5: tiga setengah
+number 4.5: empat setengah
+number 5.5: lima setengah
+number 6.5: enam setengah
+number 7.5: tujuh setengah
+number 8.5: delapan setengah
+number 9.5: sembilan setengah
+number 1000: ribu, seribu, rb
+number 1000000: juta, sejuta, jt
+number 1000000000: miliar, semiliar, milyar, semilyar
+number 1000000000000: triliun, setriliun, trilyun
+# --- functions; the international names are always known
+function sqrt: akar, akar dari, akar kuadrat dari, akar kuadrat, akar pangkat dua dari, akar pangkat dua, akar pangkat 2 dari
+function cbrt: akar pangkat tiga dari, akar pangkat tiga, akar pangkat 3 dari, akar pangkat 3, akar kubik dari, akar kubik
+function sin: sinus
+function cos: kosinus, cosinus
+function tan: tangen
+function ln: logaritma natural, log natural
+function log: logaritma
+function abs: nilai mutlak dari, nilai mutlak
+function average: rata-rata dari, rata-rata, rata rata, rerata
+function sum: jumlah dari, jumlah, total
+function min: nilai terkecil dari, terkecil, minimum
+function max: nilai terbesar dari, terbesar, maksimum
+function factorial: faktorial dari, faktorial
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: faktorial

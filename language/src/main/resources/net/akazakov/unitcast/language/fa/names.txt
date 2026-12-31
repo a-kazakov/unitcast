@@ -1,0 +1,164 @@
+# Persian names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+toman|تومان||تومن
+*tonne|تن
+*kilogram|کیلو
+*metric-horsepower|اسب بخار,اسب
+*IRR|ریال
+*IQD|دینار
+*TRY|لیر,لیره
+tonne|تن|تن|تُن,تن متریک
+short-ton|تن آمریکایی|تن آمریکایی|تن
+long-ton|تن بریتانیایی||تن
+pound|پوند|پوند|lb,پاند
+stone|استون|استون|سنگ
+grain|گرین|گرین|
+acre|ایکر|ایکر|آکر,جریب
+light-speed|سرعت نور|c|
+standard-gravity|شتاب گرانش|G|جی
+century|قرن||سده
+electronvolt|الکترون‌ولت|eV|الکترون ولت
+candela|کاندلا|cd|شمع
+inch|اینچ|اینچ|
+celsius|درجهٔ سلسیوس|°C|سلسیوس,سانتی‌گراد,سانتی گراد,سانتیگراد,سلسیوس,درجه سانتی‌گراد,درجه سانتی گراد,درجه سانتیگراد,سانتگراد,درجه سلسیوس,درجه سیلسیوس
+fahrenheit|درجهٔ فارنهایت|°F|فارنهایت,درجه فارنهایت,فارنهیت,درجه فارنهیت
+kelvin|کلوین|K|!K,درجه کلوین
+liter-per-100-km|لیتر/100 کیلومتر|ل/100 ک.م.|لیتر در 100 کیلومتر,لیتر در صد کیلومتر
+kilowatt-hour-per-100-km|کیلووات‌ساعت/100 کیلومتر||
+metric-horsepower|اسب بخار|PS|!PS,اسب
+horsepower|اسب بخار بریتانیایی|hp|اسب بخار
+arcminute|دقیقهٔ قوسی|′|&دقیقه,دقیقه قوسی
+arcsecond|ثانیهٔ قوسی|″|&ثانیه,ثانیه قوسی
+watt-hour|وات‌ساعت|Wh|+وات‌ساعت,+وات ساعت,+وات-ساعت
+ampere-hour|آمپرساعت|Ah|+آمپرساعت,+آمپر ساعت,+آمپر-ساعت
+person|نفر||شخص
+user|کاربر||
+piece|عدد||تا,دانه,دونه,قطعه
+item|مورد||قلم
+token|توکن||
+decibel|دسی‌بل|dB|دسیبل,دسی بل
+US-cent|سنت آمریکا|¢|سنت
+EUR-cent|سنت یورو||سنت,یوروسنت
+penny|پنی||پنس
+kopeck|کوپک||
+paisa|پیسه||
+turn|چرخش||
+beat|ضربه||ضربان
+fortnight|دوهفته||
+millennium|هزاره||
+angstrom|آنگستروم|Å|
+light-day|روز نوری||
+light-hour|ساعت نوری||
+light-minute|دقیقهٔ نوری||
+light-second|ثانیهٔ نوری||
+chain|زنجیر||
+rod|راد||
+league|لیگ||
+cubit|ذراع||ارش
+hand|قبضه||
+span|وجب||
+slug|اسلاگ||
+imperial-pint|پاینت بریتانیایی|imp pt|
+hundredweight|هاندردویت|cwt|
+troy-pound|پوند تروا||
+torr|تور|Torr|
+gradian|گراد|gon|
+curie|کوری|Ci|
+roentgen|رونتگن|R|
+rem|رم|rem|
+erg|ارگ|erg|
+dyne|دین|dyn|
+ton-of-tnt|تن تی ان تی|t TNT|
+ton-of-oil|تن معادل نفت|toe|
+ton-of-refrigeration|تن تبرید|TR|
+diopter|دیوپتر|dpt|
++meter|متر
++kilometer|کیلومتر,کیلو متر,کیلو,کیلومتری,ک.م.,ک.م,کم
++centimeter|سانتی‌متر,سانتی متر,سانتیمتر,سانت,سانتی,س.م,سم
++millimeter|میلی متر,میلیمتر,میل,م.م,مم
++decimeter|دسی متر,دسیمتر
++foot|پا,فیت
++inch|اینج
++kilogram|کیلو,کیلوگرم,کیلو گرم,ک.گ
++gram|گرم
++milligram|میلی گرم,میلیگرم
++microgram|میکرو گرم
++ounce|انس
++troy-ounce|انس,اونس,انس طلا,اونس طلا
++fluid-ounce|اونس
++tonne|تن
++liter|لیتر,لیتری
++milliliter|میلی لیتر,میلیلیتر,سی‌سی,سی سی,سیسی,میل,cc
++deciliter|دسی لیتر,دسیلیتر
++centiliter|سانتی لیتر,سانتیلیتر
+>0.2 liter|لیوان
++cup|فنجان
++tablespoon|قاشق غذا خوری,قاشق غذاخوری,قاشق سوپ‌خوری,قاشق سوپ خوری,قاشق
++teaspoon|قاشق چایخوری,قاشق چای خوری,قاشق مرباخوری
++hour|ساعت
++minute|دقیقه
++second|ثانیه
++millisecond|میلی ثانیه,میلیثانیه
++day|روز
++week|هفته
++month|ماه
++year|سال
++celsius|درجه
++fahrenheit|درجه
++knot|گره دریایی
++kilocalorie|کیلو کالری,کالری
++kilowatt|کیلو وات
++kilowatt-hour|کیلووات ساعت,کیلو وات ساعت,کیلووات-ساعت
++milliampere|میلی آمپر
++milliampere-hour|میلی‌آمپرساعت,میلی آمپر ساعت,میلی‌آمپر ساعت
++millibar|میلی بار
++megabyte|مگ,مگ بایت
++gigabyte|گیگ,گیگ بایت
++terabyte|ترا
++arcminute|دقیقه قوس
+>4.608 gram|مثقال
+>75 gram|سیر
+>6 kilometer|فرسخ,فرسنگ
+>meter^2|مترمربع
+>meter^3|مترمکعب
+>kilometer^2|کیلومترمربع
+>centimeter^2|سانتی متر مربع,سانتیمتر مربع
+>centimeter^3|سانتی متر مکعب,سانتیمتر مکعب
+>/second|<هر ثانیه
+>/minute|<دقیقه‌ای,<دقیقه ای,<هر دقیقه
+>/hour|<ساعتی,<هر ساعت
+>/day|<روزی,<روزانه,<هر روز
+>/week|<هفته‌ای,<هفته ای,<هفتگی,<هر هفته
+>/month|<ماهی,<ماهانه,<ماهیانه,<هر ماه
+>/year|<سالی,<سالانه,<سالیانه,<هر سال
+>/kilogram|<کیلویی,<کیلوئی,<هر کیلو,<هر کیلوگرم
+>/gram|<گرمی,<هر گرم
+>/liter|<لیتری,<هر لیتر
+>/kilometer|<کیلومتری,<هر کیلومتر
+>/meter^2|<متری,<هر متر مربع,<هر متر
+>/person|<نفری,<هر نفر
+>/piece|<دانه‌ای,<دانه ای,<دونه‌ای,<دونه ای,<عددی,<هر عدد
+=USD||دلار آمریکا,دلار,دلار امریکا
+=EUR||یورو
+=JPY||ین
+=GBP||پوند انگلیس,پوند بریتانیا,پوند
+=CNY||یوان
+=INR||روپیه هند,روپیه
+=MXN||پزو
+=TRY||لیر ترکیه,لیره ترکیه
+=ILS||شکل
+=CZK||کرون چک,کورونا
+=AED||درهم امارات,درهم
+=RON||لئو
+=ARS||پزو آرژانتین
+=PKR||روپیه پاکستان,روپیه
+=NGN||نایرا
+=BDT||تاکا
+=IRR||ریال ایران,ریال
+=IQD||دینار عراق,دینار
+=AFN||افغانی
+=UAH||هریونیا,گریونا
+=KZT||تنگه
+=ISK||کرون ایسلند
+=BTC||بیت‌کوین,بیت کوین,بیتکوین
+=XAU||طلا

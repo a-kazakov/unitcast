@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: NL , . day 24
+latin: yes
+plural one: i = 1 and v = 0
+month 1: januari, jan
+month 2: februari, feb
+month 3: maart, mrt
+month 4: april, apr
+month 5: mei
+month 6: juni, jun
+month 7: juli, jul
+month 8: augustus, aug
+month 9: september, sep
+month 10: oktober, okt
+month 11: november, nov
+month 12: december, dec
+weekday 1: maandag, ma
+last-weekday 1: afgelopen maandag
+this-weekday 1: deze maandag
+next-weekday 1: volgende week maandag
+weekday 2: dinsdag, di
+last-weekday 2: afgelopen dinsdag
+this-weekday 2: deze dinsdag
+next-weekday 2: volgende week dinsdag
+weekday 3: woensdag, wo
+last-weekday 3: afgelopen woensdag
+this-weekday 3: deze woensdag
+next-weekday 3: volgende week woensdag
+weekday 4: donderdag, do
+last-weekday 4: afgelopen donderdag
+this-weekday 4: deze donderdag
+next-weekday 4: volgende week donderdag
+weekday 5: vrijdag, vr
+last-weekday 5: afgelopen vrijdag
+this-weekday 5: deze vrijdag
+next-weekday 5: volgende week vrijdag
+weekday 6: zaterdag, za
+last-weekday 6: afgelopen zaterdag
+this-weekday 6: deze zaterdag
+next-weekday 6: volgende week zaterdag
+weekday 7: zondag, zo
+last-weekday 7: afgelopen zondag
+this-weekday 7: deze zondag
+next-weekday 7: volgende week zondag
+from-today 0: vandaag
+from-today 1: morgen
+from-today 2: overmorgen
+from-today -1: gisteren
+from-today -2: eergisteren
+before-noon: a.m., a.m, AM
+after-noon: p.m., p.m, PM
+date: {day} {month} {year}
+time: {time} {half}
+ahead year: over {0} jaar
+ahead day: one=over {0} dag;over {0} dagen
+ahead hour: over {0} uur
+ahead minute: one=over {0} minuut;over {0} minuten
+ahead second: one=over {0} seconde;over {0} seconden
+passed year: {0} jaar geleden
+passed day: one={0} dag geleden;{0} dagen geleden
+passed hour: {0} uur geleden
+passed minute: one={0} minuut geleden;{0} minuten geleden
+passed second: one={0} seconde geleden;{0} seconden geleden
+number 0: nul
+number 1: een, één
+number 2: twee
+number 3: drie
+number 4: vier
+number 5: vijf
+number 6: zes
+number 7: zeven
+number 8: acht
+number 9: negen
+number 10: tien
+number 11: elf
+number 12: twaalf
+number 13: dertien
+number 14: veertien
+number 15: vijftien
+number 16: zestien
+number 17: zeventien
+number 18: achttien
+number 19: negentien
+number 20: twintig
+number 21: eenentwintig
+number 22: tweeëntwintig
+number 23: drieëntwintig
+number 24: vierentwintig
+number 25: vijfentwintig
+number 26: zesentwintig
+number 27: zevenentwintig
+number 28: achtentwintig
+number 29: negenentwintig
+number 30: dertig
+number 31: eenendertig
+number 32: tweeëndertig
+number 33: drieëndertig
+number 34: vierendertig
+number 35: vijfendertig
+number 36: zesendertig
+number 37: zevenendertig
+number 38: achtendertig
+number 39: negenendertig
+number 40: veertig
+number 41: eenenveertig
+number 42: tweeënveertig
+number 43: drieënveertig
+number 44: vierenveertig
+number 45: vijfenveertig
+number 46: zesenveertig
+number 47: zevenenveertig
+number 48: achtenveertig
+number 49: negenenveertig
+number 50: vijftig
+number 51: eenenvijftig
+number 52: tweeënvijftig
+number 53: drieënvijftig
+number 54: vierenvijftig
+number 55: vijfenvijftig
+number 56: zesenvijftig
+number 57: zevenenvijftig
+number 58: achtenvijftig
+number 59: negenenvijftig
+number 60: zestig
+number 61: eenenzestig
+number 62: tweeënzestig
+number 63: drieënzestig
+number 64: vierenzestig
+number 65: vijfenzestig
+number 66: zesenzestig
+number 67: zevenenzestig
+number 68: achtenzestig
+number 69: negenenzestig
+number 70: zeventig
+number 71: eenenzeventig
+number 72: tweeënzeventig
+number 73: drieënzeventig
+number 74: vierenzeventig
+number 75: vijfenzeventig
+number 76: zesenzeventig
+number 77: zevenenzeventig
+number 78: achtenzeventig
+number 79: negenenzeventig
+number 80: tachtig
+number 81: eenentachtig
+number 82: tweeëntachtig
+number 83: drieëntachtig
+number 84: vierentachtig
+number 85: vijfentachtig
+number 86: zesentachtig
+number 87: zevenentachtig
+number 88: achtentachtig
+number 89: negenentachtig
+number 90: negentig
+number 91: eenennegentig
+number 92: tweeënnegentig
+number 93: drieënnegentig
+number 94: vierennegentig
+number 95: vijfennegentig
+number 96: zesennegentig
+number 97: zevenennegentig
+number 98: achtennegentig
+number 99: negenennegentig
+number 100: honderd
+number 200: tweehonderd
+number 300: driehonderd
+number 400: vierhonderd
+number 500: vijfhonderd
+number 600: zeshonderd
+number 700: zevenhonderd
+number 800: achthonderd
+number 900: negenhonderd

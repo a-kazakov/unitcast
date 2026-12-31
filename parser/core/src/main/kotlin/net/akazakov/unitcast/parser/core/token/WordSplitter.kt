@@ -31,16 +31,15 @@ internal class WordSplitter(private val lexicon: Lexicon) {
             val pieces = if (known[index] || token !is Token.Word) {
                 null
             } else {
-                piecesOf(token, hasPrevious = index > 0, next = tokens[index + 1])
+                piecesOf(token, hasPrevious = index > 0, tokens[index + 1], tokens[index + 2])
             }
             pieces ?: listOf(token)
         }
         return TokenList(all + tokens[tokens.size], tokens.invalidNumber)
     }
 
-    private fun piecesOf(word: Token.Word, hasPrevious: Boolean, next: Token): List<Token>? {
-        // The text of a word with other characters than the query has no positions there.
-        if (word.text.length != word.span.end - word.span.start) return null
+    /** The pieces of the [word] with the tokens [next] and [second] after it. */
+    private fun piecesOf(word: Token.Word, hasPrevious: Boolean, next: Token, second: Token): List<Token>? {
         val lengths = if (word.text.any { it.isDense() }) {
             shortestSplit(word.text, { isCut(word.text, it) }) { piece, other ->
                 lexicon.isWord(piece, if (other == null) next is Token.Number else lexicon.isNumber(other))
@@ -55,7 +54,8 @@ internal class WordSplitter(private val lexicon: Lexicon) {
             val pieces = if (isPrefix) {
                 listOf(word.text + GLUE to Span(0, word.text.length))
             } else {
-                gluedPieces(word.text, isGlued = hasPrevious && !word.spaceBefore)
+                val following = listOf(next, second).takeWhile { it is Token.Word }.map { (it as Token.Word).text }
+                gluedPieces(word.text, isGlued = hasPrevious && !word.spaceBefore, following)
             }
             pieces?.let { tokensOf(word, it) }
         }
@@ -63,7 +63,9 @@ internal class WordSplitter(private val lexicon: Lexicon) {
 
     private fun tokensOf(word: Token.Word, pieces: List<Pair<String, Span>>): List<Token> =
         pieces.mapIndexed { index, (text, span) ->
-            val place = Span(word.span.start + span.start, word.span.start + span.end)
+            // A character of the query can be two of the text; then the positions are not exact.
+            val start = minOf(word.span.start + span.start, word.span.end - 1)
+            val place = Span(start, (word.span.start + span.end).coerceIn(start + 1, word.span.end))
             Token.Word(place, text, spaceBefore = index == 0 && word.spaceBefore)
         }
 
@@ -94,17 +96,27 @@ internal class WordSplitter(private val lexicon: Lexicon) {
         (!text[index].isMark() && (text[index].isDense() || text[index - 1].isDense()))
 
     /** Beginnings, one word, and endings. Directly after a number or a sign there may be nothing but an ending. */
-    private fun gluedPieces(text: String, isGlued: Boolean): List<Pair<String, Span>>? =
+    private fun gluedPieces(text: String, isGlued: Boolean, following: List<String>): List<Pair<String, Span>>? =
         if (isGlued && lexicon.isPhrase(GLUE + text)) {
             listOf(GLUE + text to Span(0, text.length))
         } else {
-            coreOf(text)?.let { core ->
+            (coreOf(text) ?: placeIn(text, following))?.let { core ->
                 val start = Span(0, core.start) to text.substring(0, core.start) + GLUE
                 val end = Span(core.end, text.length) to GLUE + text.substring(core.end)
                 val pieces = listOf(start, core to text.substring(core.start, core.end), end)
                 pieces.filter { (span, _) -> span.start < span.end }.map { (span, piece) -> piece to span }
             }
         }
+
+    /** The first word of a place with two or three, after a marked beginning. */
+    private fun placeIn(text: String, following: List<String>): Span? = (1..<minOf(text.length, MAX_PIECE))
+        .filter { lexicon.isPhrase(text.substring(0, it) + GLUE) }
+        .find { start ->
+            following.indices.any { last ->
+                val words = listOf(text.substring(start)) + following.take(last + 1)
+                lexicon.zonesOf(phraseKey(words.joinToString(" "))).isNotEmpty()
+            }
+        }?.let { Span(it, text.length) }
 
     /** The longest known word in the [text] with only a marked beginning and a marked ending around it. */
     private fun coreOf(text: String): Span? {

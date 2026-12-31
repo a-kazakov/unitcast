@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IN . , day 12 pairs
+latin: yes
+plural one: n = 1
+month 1: ஜனவரி, ஜன., ஜன
+month 2: பிப்ரவரி, பிப்., பிப்
+month 3: மார்ச், மார்., மார்
+month 4: ஏப்ரல், ஏப்., ஏப்
+month 5: மே
+month 6: ஜூன்
+month 7: ஜூலை
+month 8: ஆகஸ்ட், ஆக., ஆக
+month 9: செப்டம்பர், செப்., செப்
+month 10: அக்டோபர், அக்., அக்
+month 11: நவம்பர், நவ., நவ
+month 12: டிசம்பர், டிச., டிச
+weekday 1: திங்கள், திங்., திங்
+last-weekday 1: கடந்த திங்கள்
+this-weekday 1: இந்த திங்கள்
+next-weekday 1: அடுத்த திங்கள்
+weekday 2: செவ்வாய், செவ்., செவ்
+last-weekday 2: கடந்த செவ்வாய்
+this-weekday 2: இந்த செவ்வாய்
+next-weekday 2: அடுத்த செவ்வாய்
+weekday 3: புதன், புத., புத
+last-weekday 3: கடந்த புதன்
+this-weekday 3: இந்த புதன்
+next-weekday 3: அடுத்த புதன்
+weekday 4: வியாழன், வியா., வியா
+last-weekday 4: கடந்த வியாழன்
+this-weekday 4: இந்த வியாழன்
+next-weekday 4: அடுத்த வியாழன்
+weekday 5: வெள்ளி, வெள்., வெள்
+last-weekday 5: கடந்த வெள்ளி
+this-weekday 5: இந்த வெள்ளி
+next-weekday 5: அடுத்த வெள்ளி
+weekday 6: சனி
+last-weekday 6: கடந்த சனி
+this-weekday 6: இந்த சனி
+next-weekday 6: அடுத்த சனி
+weekday 7: ஞாயிறு, ஞாயி., ஞாயி
+last-weekday 7: கடந்த ஞாயிறு
+this-weekday 7: இந்த ஞாயிறு
+next-weekday 7: அடுத்த ஞாயிறு
+from-today 0: இன்று
+from-today 1: நாளை
+from-today 2: நாளை மறுநாள்
+from-today -1: நேற்று
+from-today -2: நேற்று முன்தினம்
+before-noon: AM
+after-noon: PM
+date: {day} {month}, {year}
+time: {time} {half}
+ahead year: one={0} ஆண்டில்;{0} ஆண்டுகளில்
+ahead day: one={0} நாளில்;{0} நாட்களில்
+ahead hour: {0} மணிநேரத்தில்
+ahead minute: one={0} நிமிடத்தில்;{0} நிமிடங்களில்
+ahead second: one={0} விநாடியில்;{0} விநாடிகளில்
+passed year: one={0} ஆண்டிற்கு முன்;{0} ஆண்டுகளுக்கு முன்
+passed day: one={0} நாளுக்கு முன்;{0} நாட்களுக்கு முன்
+passed hour: {0} மணிநேரம் முன்
+passed minute: one={0} நிமிடத்திற்கு முன்;{0} நிமிடங்களுக்கு முன்
+passed second: one={0} விநாடிக்கு முன்;{0} விநாடிகளுக்கு முன்
+number 0: பூஜ்யம்
+number 1: ஒன்று, ஒரு
+number 2: இரண்டு
+number 3: மூன்று
+number 4: நான்கு
+number 5: ஐந்து
+number 6: ஆறு
+number 7: ஏழு
+number 8: எட்டு
+number 9: ஒன்பது
+number 10: பத்து
+number 11: பதினொன்று, பதினொரு
+number 12: பன்னிரண்டு
+number 13: பதின்மூன்று
+number 14: பதினான்கு
+number 15: பதினைந்து
+number 16: பதினாறு
+number 17: பதினேழு
+number 18: பதினெட்டு
+number 19: பத்தொன்பது
+number 20: இருபது
+number 21: இருபத்து ஒன்று
+number 22: இருபத்து இரண்டு
+number 23: இருபத்து மூன்று
+number 24: இருபத்து நான்கு
+number 25: இருபத்து ஐந்து
+number 26: இருபத்து ஆறு
+number 27: இருபத்து ஏழு
+number 28: இருபத்து எட்டு
+number 29: இருபத்து ஒன்பது
+number 30: முப்பது
+number 31: முப்பத்து ஒன்று
+number 32: முப்பத்து இரண்டு
+number 33: முப்பத்து மூன்று
+number 34: முப்பத்து நான்கு
+number 35: முப்பத்து ஐந்து
+number 36: முப்பத்து ஆறு
+number 37: முப்பத்து ஏழு
+number 38: முப்பத்து எட்டு
+number 39: முப்பத்து ஒன்பது
+number 40: நாற்பது
+number 41: நாற்பத்து ஒன்று
+number 42: நாற்பத்து இரண்டு
+number 43: நாற்பத்து மூன்று
+number 44: நாற்பத்து நான்கு
+number 45: நாற்பத்து ஐந்து
+number 46: நாற்பத்து ஆறு
+number 47: நாற்பத்து ஏழு
+number 48: நாற்பத்து எட்டு
+number 49: நாற்பத்து ஒன்பது
+number 50: ஐம்பது
+number 51: ஐம்பத்து ஒன்று
+number 52: ஐம்பத்து இரண்டு
+number 53: ஐம்பத்து மூன்று
+number 54: ஐம்பத்து நான்கு
+number 55: ஐம்பத்து ஐந்து
+number 56: ஐம்பத்து ஆறு
+number 57: ஐம்பத்து ஏழு
+number 58: ஐம்பத்து எட்டு
+number 59: ஐம்பத்து ஒன்பது
+number 60: அறுபது
+number 61: அறுபத்து ஒன்று
+number 62: அறுபத்து இரண்டு
+number 63: அறுபத்து மூன்று
+number 64: அறுபத்து நான்கு
+number 65: அறுபத்து ஐந்து
+number 66: அறுபத்து ஆறு
+number 67: அறுபத்து ஏழு
+number 68: அறுபத்து எட்டு
+number 69: அறுபத்து ஒன்பது
+number 70: எழுபது
+number 71: எழுபத்து ஒன்று
+number 72: எழுபத்து இரண்டு
+number 73: எழுபத்து மூன்று
+number 74: எழுபத்து நான்கு
+number 75: எழுபத்து ஐந்து
+number 76: எழுபத்து ஆறு
+number 77: எழுபத்து ஏழு
+number 78: எழுபத்து எட்டு
+number 79: எழுபத்து ஒன்பது
+number 80: எண்பது
+number 81: எண்பத்து ஒன்று
+number 82: எண்பத்து இரண்டு
+number 83: எண்பத்து மூன்று
+number 84: எண்பத்து நான்கு
+number 85: எண்பத்து ஐந்து
+number 86: எண்பத்து ஆறு
+number 87: எண்பத்து ஏழு
+number 88: எண்பத்து எட்டு
+number 89: எண்பத்து ஒன்பது
+number 90: தொண்ணூறு
+number 91: தொண்ணூற்று ஒன்று
+number 92: தொண்ணூற்று இரண்டு
+number 93: தொண்ணூற்று மூன்று
+number 94: தொண்ணூற்று நான்கு
+number 95: தொண்ணூற்று ஐந்து
+number 96: தொண்ணூற்று ஆறு
+number 97: தொண்ணூற்று ஏழு
+number 98: தொண்ணூற்று எட்டு
+number 99: தொண்ணூற்று ஒன்பது
+number 100: நூறு
+number 200: இருநூறு
+number 300: முந்நூறு
+number 400: நானூறு
+number 500: ஐநூறு
+number 600: அறுநூறு
+number 700: எழுநூறு
+number 800: எண்நூறு
+number 900: தொள்ளாயிரம்

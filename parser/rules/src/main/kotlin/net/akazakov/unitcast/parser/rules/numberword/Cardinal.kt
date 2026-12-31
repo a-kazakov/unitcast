@@ -20,6 +20,24 @@ internal class Cardinal {
 
     val value: BigDecimal get() = myriads + finished + (group ?: BigDecimal.ZERO)
 
+    /** Starts with a number of digits and words, the last of which is the [multiple]. */
+    fun startWith(number: BigDecimal, multiple: NumberWord) {
+        when (multiple.kind) {
+            NumberWordKind.Scale -> {
+                finished = number
+                smallestScale = multiple.value
+            }
+
+            NumberWordKind.Myriad -> {
+                myriads = number
+                smallestMyriad = multiple.value
+            }
+
+            else -> group = number
+        }
+        last = multiple.kind
+    }
+
     /** Starts with a word such as an article that stands for one of the next word. */
     fun startWithOne() {
         group = BigDecimal.ONE

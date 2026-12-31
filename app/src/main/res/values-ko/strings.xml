@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ko</string>
+
+    <string name="query">입력</string>
+    <string name="query_hint">계산 또는 변환</string>
+    <string name="clear">지우기</string>
+    <string name="copy">복사</string>
+    <string name="copied">복사됨</string>
+    <string name="history">기록</string>
+    <string name="no_history">입력한 계산이 여기에 표시됩니다</string>
+    <string name="back">뒤로</string>
+    <string name="clear_history">지우기</string>
+    <string name="history_cleared">기록을 지웠습니다</string>
+    <string name="undo">실행취소</string>
+    <string name="use_again">다시 사용</string>
+    <string name="rates_of">환율\n%1$s</string>
+    <string name="unix_time">유닉스 시간</string>
+
+    <string name="how_it_works">계산이나 변환할 내용을 평소 쓰는 말로 입력하세요.</string>
+    <string name="try_this">예:</string>
+    <string-array name="examples">
+        <item>20달러를 원으로</item>
+        <item>sqrt(3^2 + 4^2)</item>
+        <item>8만원에서 20% 할인</item>
+        <item>(20유로 + 10달러) / 3</item>
+        <item>화씨 95도를 섭씨로</item>
+        <item>sin(30도)</item>
+        <item>오후 3시 도쿄</item>
+        <item>pi * (5cm)^2</item>
+        <item>시급 12000원 * 90분</item>
+        <item>30평은 몇 제곱미터</item>
+    </string-array>
+
+    <string name="unfinished">입력이 끝나지 않았습니다</string>
+    <string name="unknown_word">알 수 없는 단어입니다</string>
+    <string name="invalid_number">올바른 숫자나 날짜가 아닙니다</string>
+    <string name="missing_operator">여기에 연산 기호가 필요합니다</string>
+    <string name="syntax">여기에는 맞지 않습니다</string>
+    <string name="incompatible_units">함께 쓸 수 없는 단위입니다</string>
+    <string name="too_complex">입력이 너무 깁니다</string>
+    <string name="undefined">정의되지 않음</string>
+    <string name="out_of_domain">이 값에 대한 결과가 없습니다</string>
+    <string name="too_large">숫자가 너무 큽니다</string>
+    <string name="missing_rate">이 통화의 환율이 없습니다</string>
+
+    <string name="settings">설정</string>
+    <string name="languages">언어</string>
+    <string name="languages_explained">이 언어들로 입력할 수 있습니다. 여러 언어에서 뜻이 있는 단어는 위에 있는 언어를 따릅니다.</string>
+    <string name="add_language">언어 추가</string>
+    <string name="search_language">검색</string>
+    <string name="no_such_language">해당하는 언어가 없습니다</string>
+    <string name="remove_language">%1$s 삭제</string>
+    <string name="move_up">위로 이동</string>
+    <string name="move_down">아래로 이동</string>
+    <string name="exchange_rates">환율</string>
+    <string name="version">버전</string>
+
+    <string name="about">앱 정보</string>
+    <string name="source_code">소스 코드</string>
+    <string name="privacy_policy">개인정보처리방침</string>
+    <string name="licences">라이선스</string>
+    <string name="data_and_libraries">데이터 및 라이브러리</string>
+    <string name="places">지명</string>
+    <string name="names_of_units">단위 및 날짜 이름</string>
+    <string name="libraries">라이브러리</string>
+</resources>

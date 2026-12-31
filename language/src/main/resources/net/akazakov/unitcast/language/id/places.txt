@@ -1,0 +1,375 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+Algiers|Aljir
+Cairo|Kairo|Mesir
+Laayoune|Laayoune|El Aaiún
+N'Djamena|N’Djamena
+Anguilla|Anguila
+San Miguel de Tucumán|Tucumán
+Córdoba, Argentina|Córdoba|Cordoba
+Saint Barthelemy|St. Barthélemy
+Santarém, Brazil|Santarém
+Sao Paulo|São Paulo
+St. John's, Canada|St. John’s
+Bogota|Bogotá|Kolombia
+Costa Rica|Kosta Rika
+Curacao|Curaçao
+Dominica|Dominika
+Saint Lucia|St. Lucia
+Martinique|Martinik
+Mexico City|Ciudad de México|Meksiko
+Ürümqi|Urumchi
+Nicosia|Nikosia
+Jerusalem|Yerusalem
+Tehran|Teheran
+Aktau|Aqtau
+Colombo, Sri Lanka|Kolombo
+Macau|Makau
+Muscat|Muskat
+Singapore|Singapura
+Damascus|Damaskus
+Ho Chi Minh City|Kota Hồ Chí Minh|Ho Chi Minh
+Cabo Verde|Cabo Verde|Tanjung Verde
+Saint Helena|St. Helena
+Vienna|Wina
+Prague|Praha|Ceko
+Copenhagen|Kopenhagen
+Athens, Greece|Athena
+Isle of Man|Pulau Man
+Rome|Roma|Italia
+Luxembourg|Luksemburg
+Monaco|Monako
+Chisinau|Kishinev
+Warsaw|Warsawa|Polandia
+Belgrade|Beograd
+Moscow|Moskwa|Rusia
+Vatican|Vatikan
+Maldives|Maladewa
+Reunion|Réunion
+Galapagos|Galápagos
+Noumea|Nouméa
+Dubai|Dubai|Uni Emirat Arab
+Afghanistan|Afganistan
+American Samoa|Samoa Amerika
+Aland Islands|Kepulauan Aland
+Brussels|Brussels|Belgia|Brusel
+Bandar Seri Begawan|Bandar Seri Begawan|Brunei Darussalam
+Bonaire, Saint Eustatius and Saba |Bonaire, Saint Eustatius and Saba |Belanda Karibia
+Brasilia|Brasilia|Brasil
+Bahamas|Bahama
+Ottawa|Ottawa|Kanada
+Central African Republic|Republik Afrika Tengah
+Zurich|Zürich|Swiss
+Cook Islands|Kepulauan Cook
+Santiago|Santiago|Cile
+Cameroon|Kamerun
+Beijing|Beijing|Tiongkok
+Cuba|Kuba
+Christmas Island|Pulau Natal
+Cyprus|Siprus
+Berlin|Berlin|Jerman
+Djibouti|Jibuti
+Dominican Republic|Republik Dominika
+Algeria|Aljazair
+Quito|Quito|Ekuador
+Western Sahara|Sahara Barat
+Madrid|Madrid|Spanyol
+Ethiopia|Etiopia
+Helsinki|Helsinki|Finlandia
+Falkland Islands|Kepulauan Falkland
+Palikir|Palikir|Mikronesia
+Faroe Islands|Kepulauan Faroe
+Paris|Paris|Prancis
+London|London|Inggris Raya
+French Guiana|Guyana Prancis
+Equatorial Guinea|Guinea Ekuatorial
+Athens|Athens|Yunani
+Croatia|Kroasia
+Budapest|Budapest|Hungaria
+Canary Islands|Kepulauan Canaria
+Dublin|Dublin|Irlandia
+Iraq|Irak
+Iceland|Islandia
+Jamaica|Jamaika
+Jordan|Yordania
+Tokyo|Tokyo|Jepang
+Kyrgyzstan|Kirgizstan
+Cambodia|Kamboja
+Comoros|Komoro
+North Korea|Korea Utara
+Seoul|Seoul|Korea Selatan
+Cayman Islands|Kepulauan Cayman
+Lithuania|Lituania
+Morocco|Maroko
+Madagascar|Madagaskar
+Marshall Islands|Kepulauan Marshall
+North Macedonia|Makedonia Utara
+Nay Pyi Taw|Nay Pyi Taw|Myanmar (Burma)
+Macao|Makau
+Northern Mariana Islands|Kepulauan Mariana Utara
+Mozambique|Mozambik
+New Caledonia|Kaledonia Baru
+Norfolk Island|Kepulauan Norfolk
+Nicaragua|Nikaragua
+Amsterdam|Amsterdam|Belanda
+Oslo|Oslo|Norwegia
+Wellington|Wellington|Selandia Baru
+French Polynesia|Polinesia Prancis
+Port Moresby|Port Moresby|Papua Nugini
+Manila|Manila|Filipina
+Pitcairn|Pitcairn|Kepulauan Pitcairn
+Puerto Rico|Puerto Riko
+Palestinian Territory|Palestinian Territory|Wilayah Palestina|Palestina
+Bucharest|Bukarest|Rumania
+Riyadh|Riyadh|Arab Saudi
+Solomon Islands|Kepulauan Solomon
+Stockholm|Stockholm|Swedia
+South Sudan|Sudan Selatan
+Syria|Suriah
+Eswatini|eSwatini
+Turkey|Turkey|Turki
+Kyiv|Kiev|Ukraina
+Washington D.C.|Washington D.C.|Amerika Serikat|AS
+Vatican City|Vatikan
+British Virgin Islands|Kepulauan Virgin Britania Raya
+U.S. Virgin Islands|Kepulauan Virgin Amerika Serikat
+Yemen|Yaman
+Johannesburg|Johannesburg|Afrika Selatan
+Xi'an|Xian
+New York|New York|Kota New York
+Taipei|Kota Taipei
+Baghdad|Bagdad
+Dar es Salaam|Dar-es-Salaam
+St. Petersburg, Russia|St. Petersburg
+Alexandria|Iskandariyah
+Surabaya|Kota Surabaya
+Taichung|Kota Taichung
+Kaohsiung City|Kaohsiung
+Bekasi|Kota Bekasi
+Bandung|Kota Bandung
+Medan|Kota Medan
+Mashhad|Masyhad
+Depok|Kota Depok
+Medellín|Medellin
+Sanaa|Sanaá
+Tangerang|Kota Tangerang
+Jilin City|Kota Jilin
+Tainan|Kota Tainan
+Davao City|Davao
+Palembang|Kota Palembang
+Sharjah city|Sharjah
+Benin City|Kota Benin
+Semarang|Kota Semarang
+Mecca|Mekkah
+Isfahan|Kota Isfahan
+Munich|München
+Yekaterinburg|Ekaterinburg
+Makassar|Kota Makassar
+South Tangerang|Tangerang Selatan
+Huế|Hue
+Batam|Kota Batam
+Xiangyang|Xiangfan
+Nizhny Novgorod|Nizhniy Novgorod
+Fes|Fez
+Pekanbaru|Kota Pekanbaru
+Rostov-on-Don|Rostov na Donu
+Bandar Lampung|Bandarlampung
+Bogor|Kota Bogor
+Prayagraj|Allahabad
+Cologne|Köln
+Tiruchirappalli|Tiruchirapalli
+Padang|Kota Padang
+Cartagena, Colombia|Cartagena de Indias
+Naples, Italy|Napoli
+Odesa|Odessa
+Malang|Kabupaten Malang
+Gurugram|Gurgaon
+Samarinda|Kota Samarinda
+Thanh Hóa|Thanh Hoa
+Turin|Torino
+Ulaanbaatar|Ulan Bator
+Culiacán|Culiacan
+Cúcuta|Kukuta
+Tasikmalaya|Kota Tasikmalaya
+Serang|Kabupaten Serang
+Balikpapan|Kota Balikpapan
+Pontianak|Kota Pontianak
+Oklahoma City|Kota Oklahoma
+Denpasar|Kota Denpasar
+Acapulco de Juárez|Acapulco
+Frankfurt am Main|Frankfurt
+Maturín|Maturin
+Lodz|Łódź
+Jambi City|Jambi
+Gothenburg|Gothenburg|Göteborg
+Cimahi|Kota Cimahi
+Genoa|Genova
+Raqqa|Ar Raqqah
+Québec|Kota Quebec
+Antwerp|Antwerpen
+Surakarta|Kota Surakarta
+Lisbon|Lisboa
+Nuremberg|Nürnberg
+Hanover|Hannover
+Gdansk|Gdańsk
+Kansas City, Missouri|Kota Kansas
+Kupang|Kota Kupang
+The Hague|Den Haag
+Manado|Kota Manado
+Sanliurfa|Sanli Urfa
+Mataram|Kota Mataram
+Cusco|Cuzco
+Al-Hasakah|Al Hasakah
+Ciudad Bolívar, Venezuela|Ciudad Bolivar
+Jayapura|Kota Jayapura
+Cumaná|Cumana
+Palu|Kota Palu
+Kahramanmaraş|Kahramanmaras
+Iași|Iasi
+Yogyakarta|Yogyakarta|Daerah Istimewa Yogyakarta
+Uşak|Usak
+Sukabumi|Kota Sukabumi
+Gedaref|Al Qadarif
+Hrodna|Grodno
+Qyzylorda|Kyzylorda
+Kendari|Kota Kendari
+Dumai|Kota Dumai
+Ambon|Ambon|Kota Ambon
+Brest, Belarus|Brest-Litovsk
+Cirebon|Kota Cirebon
+Córdoba, Spain|Córdoba, Spain|Kordoba
+Pekalongan|Kota Pekalongan
+Palangkaraya|Kota Palangka Raya
+Constanţa|Constanta
+Oryol|Orel
+Ciudad del Este|Kota del Este
+Rosetta|Rasyid
+Kediri|Kota Kediri
+Bahía Blanca|Bahia Blanca
+Tegal|Kota Tegal
+Banjarbaru|Bandjarbaru
+Adıyaman|Adiyaman
+San Cristóbal, Venezuela|San Cristobal
+Batna|Batna|Batnah
+Valparaíso, Chile|Valparaiso
+Ica|Ika
+Binjai|Kota Binjai
+Baguio|Baguio|Kota Baguio
+Banda Aceh|Kota Banda Aceh
+Tarakan|Kota Tarakan
+Sétif|Sathif
+Probolinggo|Kota Probolinggo
+Toli-Toli|Tolitoli
+Lubuklinggau|Kota Lubuklinggau
+Purwokerto|Kota Purwokerto
+Tanjung Pinang|Kota Tanjungpinang
+Batu|Kota Batu
+Bitung|Kota Bitung
+Košice|Kosice
+Concepción, Chile|Konsepsi
+Sorong|Kota Sorong
+Salt Lake City|Kota Salt Lake
+Pasuruan|Kota Pasuruan
+Târgu Mureş|Targu Mures
+Sidi Bel Abbes|Sidi Bilabbas
+Bandundu Province|Provinsi Bandundu
+Madiun|Kota Madiun
+Geneva|Jenewa
+Daşoguz|Dasoguz
+Lhokseumawe|Kota Lhokseumawe
+Torun|Toruń
+Almería|Almeria
+Huánuco|Huanuco
+Durrës|Durres
+Bago City|Bago
+Ashaiman|Ashiaman
+Pilsen|Plzeň
+Beersheba|Bersyeba
+Petropavlovsk-Kamchatskiy|Petropavlovsk Kamchatsky
+Ploieşti|Ploiesti
+Myeik|Mergui
+Klaipėda|Klaipeda
+Béchar|Basyar
+George Town, Malaysia|Georgetown
+Río Cuarto|Rio Cuarto
+Kırşehir|Kirsehir
+Kokshetau|Koksetau
+Ciudad Delicias|Delicias
+Manama|Al-Manamah
+Navoiy|Navoi
+Aalborg|Ålborg
+Ghardaïa|Ghardaia
+Tobruk|Thubruq
+Piteşti|Pitesti
+Koidu|Koidutown-Sefadu
+Ağrı|Provinsi Ağrı
+Manas|Jalal-Abad
+Siracusa|Sirakusa
+Rize|Provinsi Rize
+Cadiz, Spain|Cádiz
+Vlorë|Vlore
+Satu Mare|Satu-Mare
+Gabès|Gabes
+Kufa|Kufah
+Bolzano|Bozen-Bolzano
+Buzău|Buzau
+Iğdır|Igdir
+Port of Spain|Port-of-Spain
+Tórshavn|Torshavn
+Asmera|Asmara
+Rio Gallegos|Río Gallegos
+Eirunepe|Eirunepé
+Noronha|Fernando de Noronha
+Coral Harbour|Atikokan
+Godthab|Nuuk
+Scoresbysund|Ittoqqortoormiit
+St Kitts|St. Kitts
+Miquelon|Saint-Pierre
+Lower Princes|Lower Prince’s Quarter
+St Vincent|St. Vincent
+St Thomas|St. Thomas
+Hovd|Khovd
+Katmandu|Kathmandu
+Canary|Canarias
+Faeroe|Faroe
+South Georgia|Georgia Selatan
+Busingen|Büsingen
+Mahe|Mahé
+Truk|Chuuk
+Ponape|Pohnpei
+Enderbury|Pulau Canton
+Guadalcanal|Guadalkanal
+Wake|Pulau Wake
+Wallis|Wallis & Futuna
+Ascension Island|Pulau Ascension
+Antigua & Barbuda|Antigua dan Barbuda
+Antarctica|Antarktika
+Bosnia & Herzegovina|Bosnia dan Herzegovina
+Bouvet Island|Pulau Bouvet
+Cocos|Kepulauan Cocos (Keeling)
+Congo - Kinshasa|Kongo - Kinshasa
+Congo - Brazzaville|Kongo - Brazzaville
+Clipperton Island|Pulau Clipperton
+Ceuta & Melilla|Ceuta dan Melilla
+European Union|Uni Eropa
+Eurozone|Zona Euro
+South Georgia & South Sandwich Islands|Georgia Selatan & Kep. Sandwich Selatan
+Hong Kong SAR China|Hong Kong DAK Tiongkok
+Heard Island & McDonald Islands|Pulau Heard dan Kepulauan McDonald
+British Indian Ocean Territory|Wilayah Inggris di Samudra Hindia
+St. Kitts & Nevis|Saint Kitts dan Nevis
+Macao SAR China|Makau DAK Tiongkok
+St. Pierre & Miquelon|Saint Pierre dan Miquelon
+Outlying Oceania|Oseania Luar
+St. Helena, Ascension & Tristan da Cunha|St. Helena, Ascension & Tristan da Cunha|Saint Helena
+Svalbard & Jan Mayen|Kepulauan Svalbard dan Jan Mayen
+São Tomé & Príncipe|Sao Tome dan Principe
+Turks & Caicos Islands|Kepulauan Turks dan Caicos
+French Southern and Antarctic Lands|Wilayah Selatan Prancis
+Trinidad & Tobago|Trinidad dan Tobago
+U.S. Outlying Islands|Kepulauan Terluar AS
+United Nations|Perserikatan Bangsa-Bangsa
+UN|PBB
+St. Vincent & Grenadines|Saint Vincent dan Grenadine
+Wallis & Futuna|Kepulauan Wallis dan Futuna
+Pseudo-Accents|Aksen Asing
+Unknown Region|Wilayah Tidak Dikenal

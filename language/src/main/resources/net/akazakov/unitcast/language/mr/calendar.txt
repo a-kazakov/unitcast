@@ -1,0 +1,170 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IN . , day 12 pairs
+latin: yes
+plural one: n = 1
+month 1: जानेवारी, जाने
+month 2: फेब्रुवारी, फेब्रु
+month 3: मार्च
+month 4: एप्रिल, एप्रि
+month 5: मे
+month 6: जून
+month 7: जुलै
+month 8: ऑगस्ट, ऑग
+month 9: सप्टेंबर, सप्टें
+month 10: ऑक्टोबर, ऑक्टो
+month 11: नोव्हेंबर, नोव्हें
+month 12: डिसेंबर, डिसें
+weekday 1: सोमवार, सोम
+last-weekday 1: मागील सोमवार
+this-weekday 1: हा सोमवार
+next-weekday 1: पुढील सोमवार
+weekday 2: मंगळवार, मंगळ
+last-weekday 2: मागील मंगळवार
+this-weekday 2: हा मंगळवार
+next-weekday 2: पुढील मंगळवार
+weekday 3: बुधवार, बुध
+last-weekday 3: मागील बुधवार
+this-weekday 3: हा बुधवार
+next-weekday 3: पुढील बुधवार
+weekday 4: गुरुवार, गुरु
+last-weekday 4: मागील गुरुवार
+this-weekday 4: हा गुरुवार
+next-weekday 4: पुढील गुरुवार
+weekday 5: शुक्रवार, शुक्र
+last-weekday 5: मागील शुक्रवार
+this-weekday 5: हा शुक्रवार
+next-weekday 5: पुढील शुक्रवार
+weekday 6: शनिवार, शनि
+last-weekday 6: मागील शनिवार
+this-weekday 6: हा शनिवार
+next-weekday 6: पुढील शनिवार
+weekday 7: रविवार, रवि
+last-weekday 7: मागील रविवार
+this-weekday 7: हा रविवार
+next-weekday 7: पुढील रविवार
+from-today 0: आज
+from-today 1: उद्या
+from-today -1: काल
+before-noon: AM
+after-noon: PM
+date: {day} {month}, {year}
+time: {time} {half}
+ahead year: one=येत्या {0} वर्षामध्ये;येत्या {0} वर्षांमध्ये
+ahead day: one=येत्या {0} दिवसामध्ये;येत्या {0} दिवसांमध्ये
+ahead hour: one={0} तासामध्ये;{0} तासांमध्ये
+ahead minute: one={0} मिनिटामध्ये;{0} मिनिटांमध्ये
+ahead second: one={0} सेकंदामध्ये;{0} सेकंदांमध्ये
+passed year: one={0} वर्षापूर्वी;{0} वर्षांपूर्वी
+passed day: one={0} दिवसापूर्वी;{0} दिवसांपूर्वी
+passed hour: one={0} तासापूर्वी;{0} तासांपूर्वी
+passed minute: one={0} मिनिटापूर्वी;{0} मिनिटांपूर्वी
+passed second: one={0} सेकंदापूर्वी;{0} सेकंदांपूर्वी
+number 0: शून्य
+number 1: एक
+number 2: दोन
+number 3: तीन
+number 4: चार
+number 5: पाच
+number 6: सहा
+number 7: सात
+number 8: आठ
+number 9: नऊ
+number 10: दहा
+number 11: अकरा
+number 12: बारा
+number 13: तेरा
+number 14: चौदा
+number 15: पंधरा
+number 16: सोळा
+number 17: सतरा
+number 18: अठरा
+number 19: एकोणीस
+number 20: वीस
+number 21: एकवीस
+number 22: बावीस
+number 23: तेवीस
+number 24: चोवीस
+number 25: पंचवीस
+number 26: सव्वीस
+number 27: सत्तावीस
+number 28: अठ्ठावीस
+number 29: एकोणतीस
+number 30: तीस
+number 31: एकतीस
+number 32: बत्तीस
+number 33: तेहतीस
+number 34: चौतीस
+number 35: पस्तीस
+number 36: छत्तीस
+number 37: सदतीस
+number 38: अडतीस
+number 39: एकोणचाळीस
+number 40: चाळीस
+number 41: एक्केचाळीस
+number 42: बेचाळीस
+number 43: त्रेचाळीस
+number 44: चव्वेचाळीस
+number 45: पंचेचाळीस
+number 46: सेहेचाळीस
+number 47: सत्तेचाळीस
+number 48: अठ्ठेचाळीस
+number 49: एकोणपन्नास
+number 50: पन्नास
+number 51: एक्कावन्न
+number 52: बावन्न
+number 53: त्रेपन्न
+number 54: चौपन्न
+number 55: पंचावन्न
+number 56: छप्पन्न
+number 57: सत्तावन्न
+number 58: अठ्ठावन्न
+number 59: एकोणसाठ
+number 60: साठ
+number 61: एकसष्ट
+number 62: बासष्ट
+number 63: त्रेसष्ट
+number 64: चौसष्ट
+number 65: पासष्ट
+number 66: सहासष्ट
+number 67: सदुसष्ट
+number 68: अडुसष्ट
+number 69: एकोणसत्तर
+number 70: सत्तर
+number 71: एकाहत्तर
+number 72: बाहत्तर
+number 73: त्र्याहत्तर
+number 74: चौर्‍याहत्तर
+number 75: पंच्याहत्तर
+number 76: शहात्तर
+number 77: सत्त्याहत्तर
+number 78: अठ्ठ्याहत्तर
+number 79: एकोणऐंशी
+number 80: ऐंशी
+number 81: एक्क्याऐंशी
+number 82: ब्याऐंशी
+number 83: त्र्याऐंशी
+number 84: चौर्‍याऐंशी
+number 85: पंच्याऐंशी
+number 86: शहाऐंशी
+number 87: सत्त्याऐंशी
+number 88: अठ्ठ्याऐंशी
+number 89: एकोणनव्वद
+number 90: नव्वद
+number 91: एक्याण्णव
+number 92: ब्याण्णव
+number 93: त्र्याण्णव
+number 94: चौर्‍याण्णव
+number 95: पंच्याण्णव
+number 96: शहाण्णव
+number 97: सत्त्याण्णव
+number 98: अठ्ठ्याण्णव
+number 99: नव्व्याण्णव
+number 100: शंभर
+number 200: दोनशे
+number 300: तीनशे
+number 400: चारशे
+number 500: पाचशे
+number 600: सहाशे
+number 700: सातशे
+number 800: आठशे
+number 900: नऊशे

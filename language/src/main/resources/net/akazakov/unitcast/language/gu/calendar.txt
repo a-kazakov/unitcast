@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IN . , day 12 pairs
+latin: yes
+plural one: i = 0 or n = 1
+month 1: જાન્યુઆરી, જાન્યુ
+month 2: ફેબ્રુઆરી, ફેબ્રુ
+month 3: માર્ચ
+month 4: એપ્રિલ
+month 5: મે
+month 6: જૂન
+month 7: જુલાઈ
+month 8: ઑગસ્ટ
+month 9: સપ્ટેમ્બર, સપ્ટે
+month 10: ઑક્ટોબર, ઑક્ટો
+month 11: નવેમ્બર, નવે
+month 12: ડિસેમ્બર, ડિસે
+weekday 1: સોમવાર, સોમ, સોમવારે
+last-weekday 1: ગયા સોમવારે
+this-weekday 1: આ સોમવારે
+next-weekday 1: આવતા સોમવારે
+weekday 2: મંગળવાર, મંગળ, મંગળવારે
+last-weekday 2: ગયા મંગળવારે
+this-weekday 2: આ મંગળવારે
+next-weekday 2: આવતા મંગળવારે
+weekday 3: બુધવાર, બુધ, બુધવારે
+last-weekday 3: ગયા બુધવારે
+this-weekday 3: આ બુધવારે
+next-weekday 3: આવતા બુધવારે
+weekday 4: ગુરુવાર, ગુરુ, ગુરુવારે
+last-weekday 4: ગયા ગુરુવારે
+this-weekday 4: આ ગુરુવારે
+next-weekday 4: આવતા ગુરુવારે
+weekday 5: શુક્રવાર, શુક્ર, શુક્રવારે
+last-weekday 5: ગયા શુક્રવારે
+this-weekday 5: આ શુક્રવારે
+next-weekday 5: આવતા શુક્રવારે
+weekday 6: શનિવાર, શનિ, શનિવારે
+last-weekday 6: ગયા શનિવારે
+this-weekday 6: આ શનિવારે
+next-weekday 6: આવતા શનિવારે
+weekday 7: રવિવાર, રવિ, રવિવારે
+last-weekday 7: ગયા રવિવારે
+this-weekday 7: આ રવિવારે
+next-weekday 7: આવતા રવિવારે
+from-today 0: આજે
+from-today 1: આવતીકાલે
+from-today 2: પરમદિવસે
+from-today -1: ગઈકાલે
+from-today -2: ગયા પરમદિવસે
+before-noon: AM
+after-noon: PM
+date: {day} {month}, {year}
+time: {time} {half}
+ahead year: {0} વર્ષમાં
+ahead day: {0} દિવસમાં
+ahead hour: {0} કલાકમાં
+ahead minute: {0} મિનિટમાં
+ahead second: {0} સેકંડમાં
+passed year: {0} વર્ષ પહેલાં
+passed day: {0} દિવસ પહેલાં
+passed hour: {0} કલાક પહેલાં
+passed minute: {0} મિનિટ પહેલાં
+passed second: {0} સેકંડ પહેલાં
+number 0: શૂન્ય
+number 1: એક
+number 2: બે
+number 3: ત્રણ
+number 4: ચાર
+number 5: પાંચ
+number 6: છ
+number 7: સાત
+number 8: આઠ
+number 9: નવ
+number 10: દસ
+number 11: અગિયાર
+number 12: બાર
+number 13: તેર
+number 14: ચૌદ
+number 15: પંદર
+number 16: સોળ
+number 17: સત્તર
+number 18: અઢાર
+number 19: ઓગણીસ
+number 20: વીસ
+number 21: એકવીસ
+number 22: બાવીસ
+number 23: તેવીસ
+number 24: ચોવીસ
+number 25: પચ્ચીસ
+number 26: છવીસ
+number 27: સત્તાવીસ
+number 28: અઠ્ઠાવીસ
+number 29: ઓગણત્રીસ
+number 30: ત્રીસ
+number 31: એકત્રીસ
+number 32: બત્રીસ
+number 33: તેત્રીસ
+number 34: ચોત્રીસ
+number 35: પાંત્રીસ
+number 36: છત્રીસ
+number 37: સાડત્રીસ
+number 38: આડત્રીસ
+number 39: ઓગણચાલીસ
+number 40: ચાલીસ
+number 41: એકતાલીસ
+number 42: બેતાલીસ
+number 43: તેતાલીસ
+number 44: ચુંમાલીસ
+number 45: પિસ્તાલીસ
+number 46: છેતાલીસ
+number 47: સુડતાલીસ
+number 48: અડતાલીસ
+number 49: ઓગણપચાસ
+number 50: પચાસ
+number 51: એકાવન
+number 52: બાવન
+number 53: ત્રેપન
+number 54: ચોપન
+number 55: પંચાવન
+number 56: છપ્પન
+number 57: સત્તાવન
+number 58: અઠ્ઠાવન
+number 59: ઓગણસાઠ
+number 60: સાઠ
+number 61: એકસઠ
+number 62: બાસઠ
+number 63: ત્રેસઠ
+number 64: ચોસઠ
+number 65: પાંસઠ
+number 66: છાસઠ
+number 67: સડસઠ
+number 68: અડસઠ
+number 69: ઓગણસિત્તેર
+number 70: સિત્તેર
+number 71: એકોતેર
+number 72: બોતેર
+number 73: તોતેર
+number 74: ચુમોતેર
+number 75: પંચોતેર
+number 76: છોતેર
+number 77: સિત્યોતેર
+number 78: અઠ્યોતેર
+number 79: ઓગણએંસી
+number 80: એંસી
+number 81: એક્યાસી
+number 82: બ્યાસી
+number 83: ત્યાસી
+number 84: ચોર્યાસી
+number 85: પંચાસી
+number 86: છ્યાસી
+number 87: સિત્યાસી
+number 88: અઠ્યાસી
+number 89: નેવ્યાસી
+number 90: નેવું
+number 91: એકાણું
+number 92: બાણું
+number 93: ત્રાણું
+number 94: ચોરાણું
+number 95: પંચાણું
+number 96: છન્નું
+number 97: સત્તાણું
+number 98: અઠ્ઠાણું
+number 99: નવાણું
+number 100: એક સો
+number 200: બે સો
+number 300: ત્રણ સો
+number 400: ચાર સો
+number 500: પાંચ સો
+number 600: છ સો
+number 700: સાત સો
+number 800: આઠ સો
+number 900: નવ સો

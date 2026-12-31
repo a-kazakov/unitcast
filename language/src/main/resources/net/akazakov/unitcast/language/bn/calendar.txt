@@ -1,0 +1,172 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: BD . , day 12 pairs
+latin: yes
+plural one: i = 0 or n = 1
+month 1: জানুয়ারি, জানু
+month 2: ফেব্রুয়ারি, ফেব
+month 3: মার্চ
+month 4: এপ্রিল, এপ্রি
+month 5: মে
+month 6: জুন
+month 7: জুলাই
+month 8: আগস্ট, আগ
+month 9: সেপ্টেম্বর, সেপ, সেপ্ট
+month 10: অক্টোবর, অক্টো
+month 11: নভেম্বর, নভে
+month 12: ডিসেম্বর, ডিসে
+weekday 1: সোমবার, সোম
+last-weekday 1: গত সোমবার
+this-weekday 1: এই সোমবার
+next-weekday 1: পরের সোমবার
+weekday 2: মঙ্গলবার, মঙ্গল
+last-weekday 2: গত মঙ্গলবার
+this-weekday 2: এই মঙ্গলবার
+next-weekday 2: পরের মঙ্গলবার
+weekday 3: বুধবার, বুধ
+last-weekday 3: গত বুধবার
+this-weekday 3: এই বুধবার
+next-weekday 3: পরের বুধবার
+weekday 4: বৃহস্পতিবার, বৃহস্পতি
+last-weekday 4: গত বৃহস্পতিবার
+this-weekday 4: এই বৃহস্পতিবার
+next-weekday 4: পরের বৃহস্পতিবার
+weekday 5: শুক্রবার, শুক্র
+last-weekday 5: গত শুক্রবার
+this-weekday 5: এই শুক্রবার
+next-weekday 5: পরের শুক্রবার
+weekday 6: শনিবার, শনি
+last-weekday 6: গত শনিবার
+this-weekday 6: এই শনিবার
+next-weekday 6: পরের শনিবার
+weekday 7: রবিবার, রবি
+last-weekday 7: গত রবিবার
+this-weekday 7: এই রবিবার
+next-weekday 7: পরের রবিবার
+from-today 0: আজ
+from-today 1: আগামীকাল
+from-today 2: আগামী পরশু
+from-today -1: গতকাল
+from-today -2: গত পরশু
+before-noon: AM
+after-noon: PM
+date: {day} {month}, {year}
+time: {time} {half}
+ahead year: {0} বছরে
+ahead day: {0} দিনের মধ্যে
+ahead hour: {0} ঘণ্টায়
+ahead minute: {0} মিনিটে
+ahead second: {0} সেকেন্ডে
+passed year: {0} বছর পূর্বে
+passed day: {0} দিন আগে
+passed hour: {0} ঘণ্টা আগে
+passed minute: {0} মিনিট আগে
+passed second: {0} সেকেন্ড আগে
+number 0: শূন্য
+number 1: এক
+number 2: দুই
+number 3: তিন
+number 4: চার
+number 5: পাঁচ
+number 6: ছয়
+number 7: সাত
+number 8: আট
+number 9: নয়
+number 10: দশ
+number 11: এগারো
+number 12: বারো
+number 13: তেরো
+number 14: চৌদ্দ
+number 15: পনেরো
+number 16: ষোলো
+number 17: সতেরো
+number 18: আঠারো
+number 19: উনিশ
+number 20: কুড়ি
+number 21: একুশ
+number 22: বাইশ
+number 23: তেইশ
+number 24: চব্বিশ
+number 25: পঁচিশ
+number 26: ছাব্বিশ
+number 27: সাতাশ
+number 28: আঠাশ
+number 29: উনত্রিশ
+number 30: ত্রিশ
+number 31: একত্রিশ
+number 32: বত্রিশ
+number 33: তেত্রিশ
+number 34: চৌত্রিশ
+number 35: পঁয়ত্রিশ
+number 36: ছত্রিশ
+number 37: সাঁইত্রিশ
+number 38: আটত্রিশ
+number 39: উনচল্লিশ
+number 40: চল্লিশ
+number 41: একচল্লিশ
+number 42: বিয়াল্লিশ
+number 43: তেতাল্লিশ
+number 44: চুয়াল্লিশ
+number 45: পঁয়তাল্লিশ
+number 46: ছেচল্লিশ
+number 47: সাতচল্লিশ
+number 48: আটচল্লিশ
+number 49: উনপঞ্চাশ
+number 50: পঞ্চাশ
+number 51: একান্ন
+number 52: বায়ান্ন
+number 53: তিপান্ন
+number 54: চুয়ান্ন
+number 55: পঞ্চান্ন
+number 56: ছাপান্ন
+number 57: সাতান্ন
+number 58: আটান্ন
+number 59: উনষাট
+number 60: ষাট
+number 61: একষট্টি
+number 62: বাষট্টি
+number 63: তেষট্টি
+number 64: চৌষট্টি
+number 65: পঁয়ষট্টি
+number 66: ছেষট্টি
+number 67: সাতষট্টি
+number 68: আটষট্টি
+number 69: উনসত্তর
+number 70: সত্তর
+number 71: একাত্তর
+number 72: বাহাত্তর
+number 73: তিয়াত্তর
+number 74: চুয়াত্তর
+number 75: পঁচাত্তর
+number 76: ছিয়াত্তর
+number 77: সাতাত্তর
+number 78: আটাত্তর
+number 79: উনআশি
+number 80: আশি
+number 81: একাশি
+number 82: বিরাশি
+number 83: তিরাশি
+number 84: চুরাশি
+number 85: পঁচাশি
+number 86: ছিয়াশি
+number 87: সাতাশি
+number 88: অষ্টআশি
+number 89: উননব্বই
+number 90: নব্বই
+number 91: একানব্বই
+number 92: বিরানব্বই
+number 93: তিরানব্বই
+number 94: চুরানব্বই
+number 95: পঁচানব্বই
+number 96: ছিয়ানব্বই
+number 97: সাতানব্বই
+number 98: আটানব্বই
+number 99: নিরানব্বই
+number 100: একশো
+number 200: দুইশো
+number 300: তিনশো
+number 400: চারশো
+number 500: পাঁচশো
+number 600: ছয়শো
+number 700: সাতশো
+number 800: আটশো
+number 900: নয়শো

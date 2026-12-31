@@ -1,0 +1,100 @@
+# From Unicode CLDR 49.1.0, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.
+locale: IN . , day 12 pairs
+latin: yes
+plural one: n = 1
+month 1: జనవరి, జన
+month 2: ఫిబ్రవరి, ఫిబ్ర
+month 3: మార్చి
+month 4: ఏప్రిల్, ఏప్రి
+month 5: మే
+month 6: జూన్
+month 7: జులై
+month 8: ఆగస్టు, ఆగ
+month 9: సెప్టెంబర్, సెప్టెం
+month 10: అక్టోబర్, అక్టో
+month 11: నవంబర్, నవం
+month 12: డిసెంబర్, డిసెం
+weekday 1: సోమవారం, సోమ
+last-weekday 1: గత సోమవారం
+this-weekday 1: ఈ సోమవారం
+next-weekday 1: తదుపరి సోమవారం
+weekday 2: మంగళవారం, మంగళ
+last-weekday 2: గత మంగళవారం
+this-weekday 2: ఈ మంగళవారం
+next-weekday 2: తదుపరి మంగళవారం
+weekday 3: బుధవారం, బుధ
+last-weekday 3: గత బుధవారం
+this-weekday 3: ఈ బుధవారం
+next-weekday 3: తదుపరి బుధవారం
+weekday 4: గురువారం, గురు
+last-weekday 4: గత గురువారం
+this-weekday 4: ఈ గురువారం
+next-weekday 4: తదుపరి గురువారం
+weekday 5: శుక్రవారం, శుక్ర
+last-weekday 5: గత శుక్రవారం
+this-weekday 5: ఈ శుక్రవారం
+next-weekday 5: తదుపరి శుక్రవారం
+weekday 6: శనివారం, శని
+last-weekday 6: గత శనివారం
+this-weekday 6: ఈ శనివారం
+next-weekday 6: తదుపరి శనివారం
+weekday 7: ఆదివారం, ఆది
+last-weekday 7: గత ఆదివారం
+this-weekday 7: ఈ ఆదివారం
+next-weekday 7: తదుపరి ఆదివారం
+from-today 0: ఈ రోజు
+from-today 1: రేపు
+from-today 2: ఎల్లుండి
+from-today -1: నిన్న
+from-today -2: మొన్న
+before-noon: AM
+after-noon: PM
+date: {day} {month}, {year}
+time: {time} {half}
+ahead year: one={0} సంవత్సరంలో;{0} సంవత్సరాల్లో
+ahead day: one={0} రోజులో;{0} రోజుల్లో
+ahead hour: one={0} గంటలో;{0} గంటల్లో
+ahead minute: one={0} నిమిషంలో;{0} నిమిషాల్లో
+ahead second: one={0} సెకనులో;{0} సెకన్లలో
+passed year: one={0} సంవత్సరం క్రితం;{0} సంవత్సరాల క్రితం
+passed day: one={0} రోజు క్రితం;{0} రోజుల క్రితం
+passed hour: one={0} గంట క్రితం;{0} గంటల క్రితం
+passed minute: one={0} నిమిషం క్రితం;{0} నిమిషాల క్రితం
+passed second: one={0} సెకను క్రితం;{0} సెకన్ల క్రితం
+number 0: సున్నా
+number 1: ఒకటి
+number 2: రెండు
+number 3: మూడు
+number 4: నాలుగు
+number 5: ఐదు
+number 6: ఆరు
+number 7: ఏడు
+number 8: ఎనిమిది
+number 9: తొమ్మిది
+number 10: పది
+number 11: పదకొండు
+number 12: పన్నెండు
+number 13: పదమూడు
+number 14: పద్నాలుగు
+number 15: పదిహేను
+number 16: పదహారు
+number 17: పదిహేడు
+number 18: పద్దెనిమిది
+number 19: పంతొమ్మిది
+number 20: ఇరవై
+number 30: ముప్పై
+number 40: నలభై
+number 50: యాభై
+number 60: అరవై
+number 70: డెబ్బై
+number 80: ఎనభై
+number 90: తొంభై
+number 100: వంద
+number 200: రెండు వందలు
+number 300: మూడు వందలు
+number 400: నాలుగు వందలు
+number 500: ఐదు వందలు
+number 600: ఆరు వందలు
+number 700: ఏడు వందలు
+number 800: ఎనిమిది వందలు
+number 900: తొమ్మిది వందలు

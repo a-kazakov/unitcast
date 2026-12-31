@@ -1,0 +1,45 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+৫ মাইল কত কিলোমিটার | 5 miles → kilometers
+১০০ ডলার কত টাকা | 100 USD → BDT
+৫০০০ টাকা ডলারে | 5000 BDT → USD
+20 ডলারকে ইউরোতে | 20 USD → EUR
+১ ইঞ্চি সমান কত সেন্টিমিটার | 1 inch → centimeters
+৫ ফুট ৭ ইঞ্চি সেমিতে | 5 feet + 7 inches → centimeters
+৭০ কেজি কত পাউন্ড | 70 kilograms → pounds
+আড়াই কেজি গ্রামে | 2.5 kilograms → grams
+পাঁচ হাজার টাকা কত ডলার | 5000 BDT → USD
+১০ লাখ টাকা ইউরোতে | 1,000,000 BDT → EUR
+১০২ ডিগ্রি ফারেনহাইট সেলসিয়াসে | 102 degrees Fahrenheit → degrees Celsius
+৩৮°C ফারেনহাইটে | 38 degrees Celsius → degrees Fahrenheit
+১২০০ বর্গফুট কত বর্গমিটার | 1200 feet^2 → meters^2
+৫ কাঠা বর্গফুটে | 5 Bengali kathas → feet^2
+২ লিটার মিলিতে | 2 liters → milliliters
+৫০০ টাকার ২০% | 20% × 500 BDT
+৮০০ এর ১৫ শতাংশ | 15% × 800
+৮০০ টাকার উপর ২০% ছাড় | 800 BDT − 20% × 800 BDT
+৬০ কিমি প্রতি ঘণ্টা | 60 kilometers/hour
+১২০ টাকা প্রতি কেজি * ৩ কেজি | 120 BDT/kilogram × 3 kilograms
+টোকিওতে বিকেল ৫টা | December 31, 2026, 5:00 pm Tokyo
+বিকেল ৫টা টোকিও | December 31, 2026, 5:00 pm Tokyo
+নিউইয়র্কে এখন কয়টা বাজে | December 30, 2026, 7:00 pm Berlin → New York
+লন্ডনে এখন সময় কত | December 30, 2026, 7:00 pm Berlin → London, United Kingdom
+টোকিওর সময় | December 30, 2026, 7:00 pm Berlin → Tokyo
+কাল সকাল ৯টায় | December 31, 2026, 9:00 am Berlin
+২১শে ফেব্রুয়ারি ২০২৭ | February 21, 2027
+৩ দিন পর | December 30, 2026 + 3 days
+৩ দিন আগে | December 30, 2026 − 3 days
+আগামী সোমবার | January 4, 2027
+১৪৪ এর বর্গমূল | sqrt(144)
+২৫ গুণ ৪ | 25 × 4
+আধা ঘণ্টা কত মিনিট | (1 ÷ 2) hours → minutes
+১ ভরি কত গ্রাম | 1 tola → grams
+সাড়ে তিন ঘণ্টা মিনিটে | 3.5 hours → minutes
+৫০০-র ২০% | 20% × 500
+এখন মুম্বইতে কটা বাজে | December 30, 2026, 7:00 pm Berlin → India
+রাত ১২টা | December 30, 2026, 12:00 am Berlin
+ঘণ্টায় ৬০ কিমি | 60 kilometers/hour
+কেজিতে ১০০ টাকা | 100 BDT/kilogram
+সিয়াটলে বিকাল ৩টা লন্ডনে কয়টা বাজে | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+ঘণ্টায় ৬০ কিমি বেগে ২৪০ কিমি | 240 kilometers ÷ 60 kilometers/hour
+আড়াই লাখ টাকা | 250,000 BDT
+১ বিঘা কত শতক | 1 Bengali bigha → acre cents

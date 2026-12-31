@@ -1,20 +1,25 @@
 # The French words. The header of ../common/words.txt explains the lines.
-silent: combien de, combien, combien font, combien fait, c'est, convertir, le, les, la
+silent: combien de, combien, combien font, combien fait, c'est, convertir, le, les, la, avec une, avec un, avec
 # --- words of rules
 per: par, au, à la, à l', le, la, l'
+per-after: -
 for: pour, pendant
+for-after: -
 over: sur
 in: en, dans, font, fait, vaut, valent, égale
 to: vers, à
 into: -
 of: de, du, des, d'
+of-after: -
 on: sur
 off: de réduction sur, de remise sur, de rabais sur, de moins sur
 percent-off: -
-off-after: -
+off-after: de remise, de réduction, de rabais, remise, réduction
+off-before: remise de, réduction de, rabais de, remise, réduction
 by: sur, par, x
 choose: parmi
 at: à, au, le
+at-after: -
 article: un, une
 each: chaque, chacun, chacune
 percent: pour cent, pourcent, pourcents
@@ -42,13 +47,15 @@ decimal-mark: virgule
 # --- dates and times
 ordinal: er, ère
 era: -
-now: maintenant, heure, l'heure, quelle heure est-il, heure actuelle
+now: maintenant, heure, l'heure, quelle heure est-il, heure actuelle, quelle heure, quelle heure est il
 noon: midi
 midnight: minuit
 before-noon: du matin, heures du matin, heure du matin
 after-noon: de l'après-midi, du soir, heures du soir, heures de l'après-midi
+night: de la nuit, heures de la nuit
 oclock: h, heures, heure
-and-half: et demie, et demi
+oclock-before: -
+and-half: et demie, et demi, et demi de, et demi d'
 past-oclock: min, minutes
 zone-before: heure de, heure d'
 zone-after: -
@@ -68,7 +75,7 @@ exponent-after 3: au cube, cube, cubes
 exponent-before 2: -
 exponent-before 3: -
 dozen: douzaine, douzaines, douzaine de, douzaines de
-part 2: demi, demie, moitié, moitié de
+part 2: demi, demie, moitié, moitié de, demi de, demi d', demie de, demie d'
 part 3: tiers
 part 4: quart, quarts
 letters-alone 3: k

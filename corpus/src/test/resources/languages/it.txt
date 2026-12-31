@@ -1,0 +1,75 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 miglia in km | 5 miles → kilometers
+quanti km sono 5 miglia | 5 miles → kilometers
+a quanti km equivalgono 5 miglia | 5 miles → kilometers
+1,80 m in piedi | 1,80 meters → feet
+5 piedi e 3 pollici in cm | 5 feet + 3 inches → centimeters
+80 mq in piedi quadrati | 80 meters^2 → feet^2
+80 metri quadri in piedi quadrati | 80 meters^2 → feet^2
+5 metri cubi in litri | 5 meters^3 → liters
+180 libbre in chili | 180 pounds → kilograms
+3 etti in grammi | 3 hectograms → grams
+mezzo chilo in grammi | (1 ÷ 2) kilograms → grams
+2 quintali in kg | 2 quintals → kilograms
+2 tonnellate in kg | 2 metric tons → kilograms
+2 cucchiai in ml | 2 US tablespoons → milliliters
+37 gradi in fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+350 gradi fahrenheit in celsius | 350 degrees Fahrenheit → degrees Celsius
+180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
+100 dollari in euro | 100 USD → EUR
+100 euro in sterline | 100 EUR → GBP
+1.500 € in dollari | 1500 EUR → USD
+5 euro e 50 centesimi in dollari | 5 EUR + 50 euro cents → USD
+10000 lire in euro | 10.000 ITL → EUR
+2 milioni di euro in dollari | 2.000.000 EUR → USD
+un milione e mezzo di euro in dollari | 1.500.000 EUR → USD
+millecinquecento euro in dollari | 1500 EUR → USD
+centoventi km in miglia | 120 kilometers → miles
+20% di 500 | 20% × 500
+il 15% su 200 | 15% × 200
+20% di sconto su 80 euro | 80 EUR − 20% × 80 EUR
+80 euro con il 20% di sconto | 80 EUR − 20% × 80 EUR
+80 euro scontato del 20% | 80 EUR − 20% × 80 EUR
+80 € + 22% | 80 EUR + 22% × 80 EUR
+130 km/h in mph | 130 kilometers/hour → miles/hour
+100 km all'ora in m/s | 100 kilometers/hour → meters/second
+15 euro al chilo per 300 g | 15 EUR/kilogram × 300 grams
+1,50 € l'etto in euro al kg | 1,50 EUR/hectogram → EUR/kilogram
+10 euro l'ora per 8 ore | 10 EUR/hour × 8 hours
+1500 euro al mese in euro all'anno | 1500 EUR/30,436875 days → EUR/year (365,2425 days)
+240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+6 litri ogni 100 km in km/l | 6 liters/100 kilometers → kilometers/liter
+100 euro in 5 persone | 100 EUR ÷ 5 people
+100 cavalli in kW | 100 metric horsepower → kilowatts
+2 ore e mezza in minuti | 2 hours + 0,5 hours → minutes
+mezz'ora in minuti | 0,5 hours → minutes
+15:00 ora di Tokyo | December 31, 2026, 15:00 Tokyo
+15:00 ora italiana a New York | December 30, 2026, 15:00 Rome → New York
+che ore sono a Tokyo | December 30, 2026, 19:00 Berlin → Tokyo
+che ora è a Londra | December 30, 2026, 19:00 Berlin → London, United Kingdom
+alle 9 di mattina a Londra | December 30, 2026, 9:00 Berlin → London, United Kingdom
+le 5 del pomeriggio a Madrid | December 30, 2026, 17:00 Berlin → Madrid
+domani alle 15:30 | December 31, 2026, 15:30 Berlin
+lunedì prossimo | January 4, 2027
+15 gennaio 2026 | January 15, 2026
+1° maggio | May 1, 2027
+tra 3 giorni | December 30, 2026 + 3 days
+3 giorni fa | December 30, 2026 − 3 days
+fra due settimane | December 30, 2026 + 2 weeks
+dalle 9:00 alle 17:30 | 17:30 − 9:00
+dieci per tre più due | 10 × 3 + 2
+100 diviso 4 | 100 ÷ 4
+2 alla 10 | 2^10
+radice quadrata di 16 | sqrt(16)
+radice cubica di 27 | cbrt(27)
+seno di 30 gradi | sin(30 degrees)
+metà di 50 | 1 ÷ 2 × 50
+100 euro per 3 ore | 100 EUR ÷ 3 hours
+l'altro ieri | December 28, 2026
+domani alle 15.30 | December 31, 2026, 15:30 Berlin
+sconto del 20% su 80 euro | 80 EUR − 20% × 80 EUR
+80 € con il 20% di sconto | 80 EUR − 20% × 80 EUR
+15:00 a Seattle che ora è a Londra | December 30, 2026, 15:00 Seattle → London, United Kingdom
+a 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
+2 milioni e mezzo di euro | 2.500.000 EUR
+2 ore e mezza | 2 hours + 0,5 hours
