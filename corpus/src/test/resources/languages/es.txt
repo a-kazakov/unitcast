@@ -3,6 +3,7 @@
 5 millas a kilómetros | 5 miles → kilometers
 cuántos km son 5 millas | 5 miles → kilometers
 20 dólares en euros | 20 USD → EUR
+100 pesos en dólares | 100 MXN → dólares (USD)
 mañana a las 15:00 | December 31, 2026, 15:00 Luxembourg
 15:00 hora de Tokio | December 31, 2026, 15:00 Tokyo
 dentro de 3 días | December 30, 2026 + 3 days

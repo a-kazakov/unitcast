@@ -7,6 +7,7 @@
 כמה ס״מ יש ב-10 אינץ׳ | 10 inches → centimeters
 5 רגל ו-3 אינץ' בס"מ | 5 feet + 3 inches → centimeters
 20 דולר בשקלים | 20 USD → ILS
+100 שקל לדולר | 100 ILS → דולר (USD)
 100 ש"ח באירו | 100 ILS → EUR
 100 שח ביורו | 100 ILS → EUR
 מאתיים חמישים שקל בדולרים | 250 ILS → USD
@@ -72,6 +73,7 @@
 כמה ס"מ באינץ' | 1 inch → centimeters
 שעה ו-20 דקות | 1 hour + 20 minutes
 שעה ועשר דקות | 1 hour + 10 minutes
+דולר אחד בשקלים | 1 USD → ILS
 קילו אחד בפאונד | 1 kilogram → pounds
 שעה אחת בדקות | 1 hour → minutes
 12 ש"ח לק"ג | 12 ILS/kilogram

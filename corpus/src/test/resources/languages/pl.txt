@@ -18,6 +18,7 @@ ile ml ma szklanka | 0,25 liters → milliliters
 2 tony w kg | 2 metric tons → kilograms
 5 kwintali w kg | 5 quintals → kilograms
 100 dolarów w złotych | 100 USD → PLN
+100 dolarów na złotówki | 100 USD → PLN
 100 dolarów ile to złotych | 100 USD → PLN
 100 euro w zł | 100 EUR → PLN
 50 zł w euro | 50 PLN → EUR
@@ -94,7 +95,9 @@ ile cm ma cal | 1 inch → centimeters
 ile gramów w funcie | 1 pound → grams
 tydzień w godzinach | 1 week → hours
 ile to jest godzina w minutach | 1 hour → minutes
+ile jest dolar w złotych | 1 USD → PLN
 ile jest minut w godzinie | 1 hour → minutes
+ile euro w dolarze | 1 USD → EUR
 ile jest metr sześcienny w litrach | 1 meter^3 → liters
 ile minut jest w godzinie | 1 hour → minutes
 ile metrów ma kilometr | 1 kilometer → meters

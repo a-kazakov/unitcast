@@ -7,6 +7,7 @@ izinyawo ezi-5 nama-intshi angu-7 ngamasentimitha | 5 feet + 7 inches → centim
 amakhilogremu angu-75 ngamaphawundi | 75 kilograms → pounds
 amakhilo angu-50 ngamaphawundi | 50 kilograms → pounds
 R100 ngamadola | 100 ZAR → USD
+amarandi angu-100 ngamadola | 100 ZAR → USD
 $20 ngamarandi | 20 USD → ZAR
 100 USD ku-ZAR | 100 USD → ZAR
 amadola amahlanu ngamarandi | 5 USD → ZAR

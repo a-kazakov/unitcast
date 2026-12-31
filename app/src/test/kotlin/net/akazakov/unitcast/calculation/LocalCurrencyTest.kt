@@ -63,13 +63,12 @@ class LocalCurrencyTest {
     }
 
     @Test
-    fun `without a country, a currency or a rate nothing changes`() {
+    fun `without a country, a currency or a rate nothing is local`() {
         val rates = ExchangeRates(LocalDate.EPOCH, mapOf("GBP" to BigDecimal.ONE))
-        val scores = usesOf("USD")
         // The second one is Latin America, and the third one Antarctica.
         listOf("en", "es-419", "en-AQ", "en-NZ").map(Locale::forLanguageTag).forEach {
-            assertEquals("$it", scores, scores.withLocalCurrency(it, rates))
+            assertEquals("$it", emptySet<String>(), localUnits(it, rates))
         }
-        assertEquals(listOf("USD", "GBP"), scores.withLocalCurrency(Locale.UK, rates).keys.toList())
+        assertEquals(setOf("GBP"), localUnits(Locale.UK, rates))
     }
 }

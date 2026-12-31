@@ -17,6 +17,7 @@ pusotrs litrs ml | 1,5 liters → milliliters
 37 grādi fārenheitos | 37 degrees Celsius → degrees Fahrenheit
 180 °C °F | 180 degrees Celsius → degrees Fahrenheit
 100 dolāri eiro | 100 USD → EUR
+100 dolārus eiro | 100 USD → EUR
 100 eiro dolāros | 100 EUR → dolāros (USD)
 cik eiro ir 100 dolāri | 100 USD → EUR
 50 baksi eiro | 50 USD → EUR
@@ -97,6 +98,7 @@ ceturtdaļstunda minūtēs | 15 minutes → minutes
 nākampiektdien | January 8, 2027
 cik ir stunda minūtēs | 1 hour → minutes
 cik minūtes ir stundā | 1 hour → minutes
+cik ir dolārs eiro | 1 USD → EUR
 atlaide 20% no 80 | 80 − 20% × 80
 atlaide 20% 80 eiro | 80 EUR − 20% × 80 EUR
 80 ar 20% atlaidi | 80 − 20% × 80

@@ -15,6 +15,7 @@ hur många km är 5 miles | 5 miles → kilometers
 37 grader i fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 225 °C i °F | 225 degrees Celsius → degrees Fahrenheit
 500 kr i euro | 500 SEK → EUR
+100 dollar i kronor | 100 USD → kronor (SEK)
 20 pund i kronor | 20 GBP → kronor (SEK)
 200 danska kronor i svenska kronor | 200 DKK → SEK
 200 norska kronor i kr | 200 NOK → kr (SEK)

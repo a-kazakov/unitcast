@@ -7,7 +7,10 @@ import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.catalog.Reading
+import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
+import net.akazakov.unitcast.parser.core.tree.Quantity
+import net.akazakov.unitcast.units.UnitData
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -85,7 +88,46 @@ class OneScoreTest {
         assertEquals(expected, expected.mapValues { (query) -> lineOf(query) })
     }
 
-    private fun lineOf(query: String) = RealWorld.print((RealWorld.parse(query) as ParseResult.Success).tree)
+    /** No spelling needs a mark for its country. */
+    @Test
+    fun `where a currency is the usual one, it is what its signs and names mean`() {
+        val money = english.spellings.filter { it.reading.isMoney && !it.isUnlikely }
+        val wrong = money.mapNotNull { spelling ->
+            val query = if (spelling.writtenAfter) "5 ${spelling.text}" else "${spelling.text} 5"
+            val usual = readingOf(query)
+            val here = readingOf(query, local = setOf(spelling.reading))
+            // Another kind of unit keeps its place, as in "5 pounds".
+            "$query is $here, not ${spelling.reading}"
+                .takeIf { usual is UnitReading && usual.isMoney && here != spelling.reading }
+        }
+        assertEquals("", wrong.joinToString("\n"))
+        assertTrue(money.size > 300) { "${money.size}" }
+    }
+
+    @Test
+    fun `a local currency does not come before a unit of another kind`() {
+        val expected = mapOf("5 pounds" to "GBP", "10 L" to "HNL", "5 cup" to "CUP", "3 ps" to "GBP")
+        assertEquals(
+            expected.keys.associateWith { lineOf(it) },
+            expected.mapValues { (query, code) -> lineOf(query, local = setOf(currency(code))) },
+        )
+    }
+
+    private val UnitReading.isMoney: Boolean
+        get() = count == BigDecimal.ONE &&
+            factors.singleOrNull()?.let { UnitData.definitionOf(it.unit).scale.currency } != null
+
+    private fun currency(code: String): Reading = UnitReading(UnitData.unit(code))
+
+    /** What the only unit of the [query] means. */
+    private fun readingOf(query: String, local: Set<Reading> = emptySet()): Reading? {
+        val result = RealWorld.parse(query, local = local) as? ParseResult.Success
+        val unit = (result?.tree as? Quantity)?.unit?.factors?.singleOrNull()?.unit
+        return result?.ambiguousWords?.singleOrNull()?.selected ?: unit?.let(::UnitReading)
+    }
+
+    private fun lineOf(query: String, local: Set<Reading> = emptySet()) =
+        RealWorld.print((RealWorld.parse(query, local = local) as ParseResult.Success).tree)
 
     /** The start and the hints of each unit called [text], from nothing but the order and the marks of the data. */
     private fun scoresOf(text: String): Map<Reading, Pair<Double, Double>> {

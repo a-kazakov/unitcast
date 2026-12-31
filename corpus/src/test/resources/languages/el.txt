@@ -21,6 +21,7 @@
 2 φλιτζάνια σε ml | 2 US cups → milliliters
 3 κουταλιές της σούπας σε ml | 3 US tablespoons → milliliters
 100 δολάρια σε ευρώ | 100 USD → EUR
+100 ευρώ σε δολάρια | 100 EUR → δολάρια (USD)
 100€ σε δολαρια | 100 EUR → δολαρια (USD)
 100 usd σε eur | 100 USD → EUR
 20 λίρες σε ευρώ | 20 GBP → EUR

@@ -19,6 +19,7 @@ një litër e gjysmë në ml | 1 liter + 0,5 liters → milliliters
 37 gradë në fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 180 °C në °F | 180 degrees Celsius → degrees Fahrenheit
 100 dollarë në euro | 100 USD → EUR
+100 dollar ne euro | 100 USD → EUR
 sa është 100 dollarë në euro | 100 USD → EUR
 sa euro janë 100 dollarë | 100 USD → EUR
 sa bëjnë 100 euro në lekë | 100 EUR → ALL
@@ -92,6 +93,7 @@ sinusi i 30 gradëve | sin(30 degrees)
 sa gramë ka një paund | 1 pound → grams
 sa cm është një inç | 1 inch → centimeters
 sa minuta ka në 3 orë | 3 hours → minutes
+sa lekë ka në 1 euro | 1 EUR → ALL
 pasnesër | January 1, 2027
 pardje | December 28, 2026
 orë e gjysmë në minuta | 1 hour + 0,5 hours → minutes

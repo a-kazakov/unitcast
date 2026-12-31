@@ -13,6 +13,7 @@
 ۵۰۰ هزار تومان به دلار | 500,000 tomans → دلار (USD)
 پنج میلیون تومان چند دلار می‌شود | 5,000,000 tomans → دلار (USD)
 ۲۰ دلار به یورو | 20 USD → EUR
+۱۰۰ درهم به ریال | 100 AED → ریال (IRR)
 صد دلار به افغانی | 100 USD → AFN
 ۳۷ درجه سانتیگراد به فارنهایت | 37 degrees Celsius → degrees Fahrenheit
 ۲۵ درجه به فارنهایت | 25 degrees Celsius → degrees Fahrenheit

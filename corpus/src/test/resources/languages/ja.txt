@@ -2,6 +2,7 @@
 5マイルをキロに | 5 miles → kilometers
 5マイルは何キロ | 5 miles → kilometers
 20ドルをユーロに | 20 USD → EUR
+100円をドルで | 100 JPY → ドル (USD)
 明日の15時 | December 31, 2026, 15:00 Luxembourg
 東京の時間 | December 30, 2026, 19:00 Luxembourg → Tokyo
 午後3時30分 東京 | December 31, 2026, 15:30 Tokyo
@@ -27,6 +28,7 @@
 30%引き 5000円 | 5000 JPY − 30% × 5000 JPY
 6畳は何平米 | 6 tatami → meters^2
 100かける3 | 100 × 3
+1ドルは何円 | 1 USD → JPY
 5000円の30%引き | 5000 JPY − 30% × 5000 JPY
 100円の20%オフ | 100 JPY − 20% × 100 JPY
 1.5リットルは何ミリリットル | 1.5 liters → milliliters

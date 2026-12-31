@@ -1,6 +1,7 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 5 mil ke km | 5 miles → kilometers
 20 dolar ke euro | 20 USD → EUR
+100 dolar berapa rupiah | 100 USD → IDR
 500 ribu rupiah ke ringgit | 500.000 IDR → MYR
 Rp500.000 ke USD | 500.000 IDR → USD
 2,5 juta x 12 | 2.500.000 × 12

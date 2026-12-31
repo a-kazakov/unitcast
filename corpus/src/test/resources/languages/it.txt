@@ -15,6 +15,7 @@ a quanti km equivalgono 5 miglia | 5 miles → kilometers
 37 gradi in fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
 100 dollari in euro | 100 USD → EUR
+100 euro in sterline | 100 EUR → sterline (GBP)
 1.500 € in dollari | 1500 EUR → dollari (USD)
 5 euro e 50 centesimi in dollari | 5 EUR + 50 euro cents → dollari (USD)
 10000 lire in euro | 10.000 ITL → EUR

@@ -1,6 +1,7 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 5 миль в км | 5 miles → kilometers
 20 долларов в евро | 20 USD → EUR
+100 рублей usd | 100 RUB → USD
 завтра в 15:00 по Токио | December 31, 2026, 15:00 Tokyo
 60 км в час | 60 kilometers/hour
 60 км/ч в м/с | 60 kilometers/hour → meters/second
@@ -66,6 +67,9 @@ sin(30 град) | sin(30 degrees)
 9:00-17:30 | 17:30 − 9:00
 неделя в часах | 1 week → hours
 сколько будет час в минутах | 1 hour → minutes
+сколько будет доллар в рублях | 1 USD → RUB
+сколько евро в рублях | 1 EUR → RUB
+сколько рублей в евро | 1 EUR → рублей (RUB)
 сколько грамм в килограмме | 1 kilogram → grams
 сколько ватт в киловатте | 1 kilowatt → watts
 сколько будет квадратный метр в гектарах | 1 meter^2 → hectares

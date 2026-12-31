@@ -48,16 +48,20 @@ internal object RealWorld {
 
     private val evaluator = Evaluator(corpusRates, english.zones.nameOf(corpusZone))
 
-    /** Each of the [preferred] readings has been used this number of [times]. */
+    /**
+     * Each of the [preferred] readings has been used this number of [times]; the [local] ones are common where the user
+     * is.
+     */
     fun parse(
         text: String,
         zone: ZoneId = corpusZone,
         preferred: List<Reading> = emptyList(),
         times: Double = 1.0,
         choices: List<ReadingChoice> = emptyList(),
+        local: Set<Reading> = emptySet(),
     ): ParseResult {
         val scores = preferred.associateWith { times }
-        return parser.parse(Query(text, enUs, corpusNow, zone, choices, scores))
+        return parser.parse(Query(text, enUs, corpusNow, zone, choices, scores, local = local))
     }
 
     fun evaluate(tree: Node): Evaluation = evaluator.evaluate(tree)

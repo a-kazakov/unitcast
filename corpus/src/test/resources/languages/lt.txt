@@ -20,6 +20,7 @@ paversk 5 mylias į kilometrus | 5 miles → kilometers
 37 laipsniai Farenheitais | 37 degrees Celsius → degrees Fahrenheit
 180 °C į °F | 180 degrees Celsius → degrees Fahrenheit
 100 dolerių į eurus | 100 USD → EUR
+100 dolerių eurais | 100 USD → EUR
 50 eurų doleriais | 50 EUR → USD
 20 svarų sterlingų eurais | 20 GBP → EUR
 100 zlotų į eurus | 100 PLN → EUR
@@ -80,6 +81,7 @@ pustrečios valandos minutėmis | 2,5 hours → minutes
 kiek yra valanda minutėmis | 1 hour → minutes
 kiek minučių yra valandoje | 1 hour → minutes
 kiek gramų yra kilograme | 1 kilogram → grams
+kiek yra doleris eurais | 1 USD → EUR
 nuolaida 20% nuo 80 | 80 − 20% × 80
 80 su 20% nuolaida | 80 − 20% × 80
 1:30 minutėmis | 1 hour + 30 minutes → minutes

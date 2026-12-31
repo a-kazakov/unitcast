@@ -15,6 +15,7 @@ il y a 3 jours | December 30, 2026 − 3 days
 37 degrés en fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 60 km par heure | 60 kilometers/hour
 2 heures et demie en minutes | 2 hours + 0,5 hours → minutes
+mille cinq cents euros en dollars | 1500 EUR → dollars (USD)
 quatre-vingt-dix km en miles | 90 kilometers → miles
 1 234,56 € en livres | 1234,56 EUR → livres (GBP)
 100 chevaux en kW | 100 metric horsepower → kilowatts

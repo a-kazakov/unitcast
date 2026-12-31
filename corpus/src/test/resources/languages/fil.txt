@@ -5,6 +5,7 @@ ilang kilometro ang 5 milya | 5 miles → kilometers
 5 talampakan at 3 pulgada sa sentimetro | 5 feet + 3 inches → centimeters
 150 pounds sa kilo | 150 pounds → kilograms
 magkano ang 100 dolyar sa piso | 100 USD → piso (PHP)
+ilang piso ang 20 euro | 20 EUR → piso (PHP)
 1000 pesos sa dollars | 1000 PHP → USD
 limandaang piso sa dolyar | 500 PHP → dolyar (USD)
 50k pesos sa usd | 50,000 PHP → USD

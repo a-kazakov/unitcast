@@ -190,7 +190,7 @@ ton-of-oil|tani sawa na mafuta|toe|
 >1000000000 CDF|$faranga bilioni
 *USD|$dola
 *TZS|$shilingi,$sh,$sh.,$shs,sh,Sh,sh.,Sh.
-*KES|$shilingi@KE,$sh@KE
+*KES|$shilingi,$sh
 *GBP|$pauni
 =USD|$|$dola,$dola ya Marekani,$dola za Marekani,za Marekani,ya Marekani,$dolla,$dolar
 =EUR||$yuro,$euro

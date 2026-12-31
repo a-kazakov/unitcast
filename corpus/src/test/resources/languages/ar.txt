@@ -3,6 +3,7 @@
 5 أميال كم كيلومتر | 5 miles → kilometers
 كم كيلومتر في 5 أميال | 5 miles → kilometers
 20 دولار باليورو | 20 USD → EUR
+100 ريال بالدولار | 100 SAR → USD
 غدا الساعة 3 مساء | December 31, 2026, 3:00 pm Luxembourg
 15:00 بتوقيت طوكيو | December 31, 2026, 3:00 pm Tokyo
 بعد 3 أيام | December 30, 2026 + 3 days

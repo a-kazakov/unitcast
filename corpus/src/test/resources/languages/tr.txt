@@ -2,6 +2,7 @@
 5 mil kaç km | 5 miles → kilometers
 5 mili km'ye çevir | 5 miles → kilometers
 20 dolar kaç euro | 20 USD → EUR
+100 TL kaç dolar | 100 TRY → USD
 100'ün %20'si | 20% × 100
 yarın saat 15:00 | December 31, 2026, 15:00 Luxembourg
 İstanbul'da saat kaç | December 30, 2026, 19:00 Luxembourg → Istanbul

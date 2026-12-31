@@ -1,6 +1,7 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 ५ मैल म्हणजे किती किलोमीटर | 5 miles → kilometers
 100 डॉलर म्हणजे किती रुपये | 100 USD → रुपये (INR)
+100 डॉलरचे किती रुपये | 100 USD → रुपये (INR)
 ५००० रुपये डॉलरमध्ये | 5000 INR → डॉलर (USD)
 1 इंच म्हणजे किती सेमी | 1 inch → centimeters
 5 फूट 7 इंच सेंटीमीटरमध्ये | 5 feet + 7 inches → centimeters

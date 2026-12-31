@@ -7,6 +7,7 @@ quantos ml tem 2 xícaras | 2 US cups → milliliters
 80 metros quadrados em pés quadrados | 80 meters^2 → feet^2
 180 libras em quilos | 180 pounds → kilograms
 100 dólares em reais | 100 USD → BRL
+R$ 1.500,00 em dólares | 1500,00 BRL → dólares (USD)
 2 mil reais em euros | 2000 BRL → EUR
 5 milhões de reais em dólares | 5.000.000 BRL → dólares (USD)
 R$ 5 mi em dólares | 5.000.000 BRL → dólares (USD)

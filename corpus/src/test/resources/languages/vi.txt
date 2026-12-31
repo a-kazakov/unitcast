@@ -2,6 +2,7 @@
 5 dặm sang km | 5 miles → kilometers
 5 dặm bằng bao nhiêu km | 5 miles → kilometers
 20 đô sang euro | 20 USD → EUR
+100 đô la bằng bao nhiêu tiền Việt | 100 USD → VND
 100 đô là bao nhiêu đồng | 100 USD → VND
 1 triệu đồng sang đô | 1.000.000 VND → USD
 500k + 250k | 500.000 + 250.000

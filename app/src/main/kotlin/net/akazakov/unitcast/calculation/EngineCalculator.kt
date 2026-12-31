@@ -57,7 +57,8 @@ class EngineCalculator(
         withContext(Dispatchers.Default) {
             val current = rates()
             val locale = Locale.getDefault(Locale.Category.FORMAT)
-            val liked = favourites().withLocalCurrency(home(), current)
+            val liked = favourites()
+            val local = localUnits(home(), current)
             val spoken = languageScores()
             val now = Instant.now()
             val zone = ZoneId.systemDefault()
@@ -67,14 +68,14 @@ class EngineCalculator(
                 now = now,
                 zone = zone,
                 rates = current,
-                options = optionsOf(MOST_ANSWERS, picks, liked, spoken, localUnits(home(), current)),
+                options = optionsOf(MOST_ANSWERS, picks, liked, spoken, local),
             )
             val reader = currentReader()
             val engine = reader.engine.await()
             val response = engine.answer(request)
             val ranked = liked.keys.toList()
-            val words = reader.wordsFor(Preferences(locale, liked, spoken, request.options.local))
-            val units = engine.unitsAfter(request, response, ranked, startingUnits(locale.country)) { key ->
+            val words = reader.wordsFor(Preferences(locale, liked, spoken, local))
+            val units = engine.unitsAfter(request, response, ranked, startingUnits(locale.country, local)) { key ->
                 words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()
             }
             Calculation(response, current.date, now.atZone(zone).toLocalDate(), units)

@@ -3,6 +3,7 @@
 berapa km dalam 5 batu | 5 miles → kilometers
 5 kaki 7 inci berapa cm | 5 feet + 7 inches → centimeters
 50 dolar berapa ringgit | 50 USD → MYR
+RM100 ke dolar Singapura | 100 MYR → SGD
 500 ribu rupiah ke ringgit | 500,000 IDR → MYR
 seratus ringgit ke baht | 100 MYR → THB
 20 paun ke RM | 20 GBP → MYR

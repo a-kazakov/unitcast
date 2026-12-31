@@ -26,6 +26,7 @@ dvě stě padesát gramů v uncích | 250 grams → ounces
 3 lžíce v ml | 3 US tablespoons → milliliters
 1 hrnek v ml | 0,25 liters → milliliters
 100 eur v korunách | 100 EUR → CZK
+100 euro v Kč | 100 EUR → CZK
 100 eur na koruny | 100 EUR → koruny (CZK)
 100 dolarů v korunách | 100 USD → CZK
 100 dolarů na Kč | 100 USD → CZK
@@ -129,6 +130,9 @@ kolik je gramů v kilogramu | 1 kilogram → grams
 kolik je 5 liber v kg | 5 pounds → kilograms
 kolik minut je hodina | 1 hour → minutes
 od 9:00 do 00 | December 31, 2026, 0:00 Luxembourg − December 30, 2026, 9:00 Luxembourg
+kolik je dolar v korunách | 1 USD → CZK
+kolik je euro v korunách | 1 EUR → CZK
+kolik je korun v dolaru | 1 USD → korun (CZK)
 kolik minut je v hodině | 1 hour → minutes
 sleva 20% z 80 | 80 − 20% × 80
 sleva 20% na 80 | 80 − 20% × 80

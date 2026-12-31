@@ -7,6 +7,7 @@ koliko cm ima 10 inča | 10 inches → centimeters
 180 funti u kg | 180 pounds → kilograms
 5 stopa i 11 inča u cm | 5 feet + 11 inches → centimeters
 20 dolara u eurima | 20 USD → EUR
+20 dolara u eure | 20 USD → EUR
 100 eura u dolarima | 100 EUR → USD
 500 kuna u eurima | 500 HRK → EUR
 100 kn u eure | 100 HRK → EUR
@@ -85,6 +86,7 @@ pet popodne | December 30, 2026, 17:00 Luxembourg
 koliko je sat u minutama | 1 hour → minutes
 koliko je minuta u satu | 1 hour → minutes
 koliko minuta je u satu | 1 hour → minutes
+koliko je dolar u eurima | 1 USD → EUR
 popust 20% na 80 | 80 − 20% × 80
 popust od 20% na 80 | 80 − 20% × 80
 80 s popustom 20% | 80 − 20% × 80

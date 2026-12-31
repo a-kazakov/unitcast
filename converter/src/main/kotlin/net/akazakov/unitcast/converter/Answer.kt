@@ -64,4 +64,6 @@ public class AnswerRequest(
     public val here: NamedZone,
     /** The country of the user, which picks between sets of units until the user does. */
     public val region: String = "",
+    /** Keys of the usual units there, each of which takes the place of the first unit that measures the same. */
+    public val local: Set<String> = emptySet(),
 )

@@ -21,6 +21,7 @@ transformă 5 mile în km | 5 miles → kilometers
 o cană în ml | 1 US cup → milliliters
 3 linguri în ml | 3 US tablespoons → milliliters
 150 de dolari în lei | 150 USD → lei (RON)
+100 de euro în lei | 100 EUR → lei (RON)
 50 lei în euro | 50 RON → EUR
 20 de lire sterline în lei | 20 GBP → lei (RON)
 20 de lire în lei | 20 GBP → lei (RON)
@@ -88,6 +89,7 @@ sinus de 30 de grade | sin(30 degrees)
 18:00 ora Atenei în Londra | December 30, 2026, 18:00 Athens, Greece → London, United Kingdom
 3 noaptea | December 30, 2026, 3:00 Luxembourg
 180 cm în picioare și inci | 180 centimeters → feet + inches
+1 USD în RON | 1 USD → RON
 400 lei metrul pătrat | 400 RON/meter^2
 ora 15:00 | December 30, 2026, 15:00 Luxembourg
 vineri ora 20:00 | January 1, 2027, 20:00 Luxembourg

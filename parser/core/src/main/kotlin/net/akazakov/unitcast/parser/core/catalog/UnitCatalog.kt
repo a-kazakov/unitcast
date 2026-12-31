@@ -54,7 +54,8 @@ public class UnitCatalog(
             .flatMap { language ->
                 val known = all.filter { it.spelling.language == language }
                     .sortedWith(compareBy({ it.key != phrase }, { it.spelling.isUnlikely }))
-                val readings = localFirst(known, priorities).map { it.spelling.reading }.distinct()
+                val readings = Score.localFirst(known, { it.spelling.isLocal(priorities) }, { it.measure })
+                    .map { it.spelling.reading }.distinct()
                 known.map { (key, spelling) ->
                     val hints = (weights[language] ?: 1.0) *
                         (if (key == phrase) 1.0 else Score.ANOTHER_CASE) *
@@ -82,14 +83,6 @@ public class UnitCatalog(
 
     /** Whether some unit with the folded name [key] may come after its number. */
     internal fun isAfterNumber(key: String): Boolean = spellingsByKey[key].orEmpty().any { it.spelling.writtenAfter }
-
-    /** The [known] entries in which each local one takes the spot of the first one that measures the same. */
-    private fun localFirst(known: List<Entry>, priorities: Priorities): List<Entry> =
-        known.filter { it.spelling.isLocal(priorities) }.asReversed().fold(known) { all, entry ->
-            val place = all.indexOfFirst { it.measure == entry.measure }
-            val others = all - entry
-            others.take(place) + entry + others.drop(place)
-        }
 
     private fun UnitSpelling.isLocal(priorities: Priorities) =
         reading in priorities.local || priorities.region in regions

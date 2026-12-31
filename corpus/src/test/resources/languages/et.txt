@@ -19,6 +19,7 @@ poolteist liitrit ml | 1,5 liters → milliliters
 37 kraadi fahrenheitides | 37 degrees Celsius → degrees Fahrenheit
 180 °C °F | 180 degrees Celsius → degrees Fahrenheit
 100 dollarit eurodes | 100 USD → EUR
+100 dollarit eurodesse | 100 USD → EUR
 kui palju on 100 dollarit eurodes | 100 USD → EUR
 100 eurot dollarites | 100 EUR → dollarites (USD)
 mitu eurot on 100 dollarit | 100 USD → EUR

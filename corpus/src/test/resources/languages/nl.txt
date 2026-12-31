@@ -13,6 +13,7 @@ hoeveel ml zit er in een kop | 1 US cup → milliliters
 een half pond in gram | (1 ÷ 2) pounds → grams
 2 ton in kg | 2 metric tons → kilograms
 100 dollar in euro | 100 USD → EUR
+50 euro in dollars | 50 EUR → USD
 20 pond in euro | 20 GBP → EUR
 € 1.500 in dollars | 1500 EUR → USD
 50 cent in dollars | 50 euro cents → USD
@@ -86,6 +87,7 @@ twee miljoen en een half euro in dollars | (2.000.000 + 1.000.000 ÷ 2) EUR → 
 hoeveel gram in een pond | 1 pound → grams
 hoeveel cm is een inch | 1 inch → centimeters
 hoeveel gram is het kilo | 1 kilogram → grams
+hoeveel is dollar in euro | 1 USD → EUR
 korting 20% op 80 | 80 − 20% × 80
 korting van 20% op 80 | 80 − 20% × 80
 80 met 20% korting | 80 − 20% × 80

@@ -3,6 +3,7 @@
 5英里是多少公里 | 5 miles → kilometers
 5公里換算成英里 | 5 kilometers → miles
 20美元兑欧元 | 20 USD → EUR
+100块换美元 | 100 CNY → USD
 100人民币等于多少美元 | 100 CNY → USD
 明天下午3点 | December 31, 2026, 15:00 Luxembourg
 東京時間 | December 30, 2026, 19:00 Luxembourg → Tokyo

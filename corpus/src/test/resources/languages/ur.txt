@@ -1,6 +1,7 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 5 میل میں کتنے کلومیٹر ہوتے ہیں | 5 miles → kilometers
 100 ڈالر کتنے روپے | 100 USD → روپے (PKR)
+۵۰۰۰ روپے ڈالر میں | 5000 PKR → ڈالر (USD)
 500 ریال کو پاکستانی روپے میں تبدیل کریں | 500 SAR → PKR
 1 انچ میں کتنے سینٹی میٹر | 1 inch → centimeters
 5 فٹ 7 انچ سینٹی میٹر میں | 5 feet + 7 inches → centimeters

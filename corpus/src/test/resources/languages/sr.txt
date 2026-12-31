@@ -6,6 +6,7 @@ koliko km ima 5 milja | 5 miles → kilometers
 180 funti u kg | 180 pounds → kilograms
 5 stopa i 11 inča u cm | 5 feet + 11 inches → centimeters
 100 evra u dinare | 100 EUR → RSD
+100 evra u dinarima | 100 EUR → RSD
 5000 dinara u evre | 5000 RSD → EUR
 5000 din u evrima | 5000 RSD → EUR
 20 dolara u evre | 20 USD → EUR
@@ -90,6 +91,7 @@ koliko cm ima inč | 1 inch → centimeters
 2 деци | 2 deciliters
 2 na treći stepen | 2^3
 500 ккал у кј | 500 kilocalories → kilojoules
+koliko je dolar u dinarima | 1 USD → RSD
 колико је сат у минутима | 1 hour → minutes
 колико минута је у сату | 1 hour → minutes
 koliko metara ima u kilometru | 1 kilometer → meters

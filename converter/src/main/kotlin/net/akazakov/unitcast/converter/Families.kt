@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.converter
 
 import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.Score
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.Dimension
@@ -67,8 +68,9 @@ internal class Family(
         members.find { it.isSingle && !unit.isSingle && it.isNamedAfter(unit) } ?: unit
 }
 
-/** The keys of the units that people in this [region] start with, best first. */
-public fun startingUnits(region: String): List<String> = Families.startersOf(region)
+/** The keys of the units that people in this [region] start with, best first, with those that are [local] there. */
+public fun startingUnits(region: String, local: Set<String> = emptySet()): List<String> =
+    Families.withLocal(Families.startersOf(region).map { Candidate(UnitData.expression(it)) }, local).map { it.key }
 
 /** The data files of this module, read once. */
 internal object Families {
@@ -135,6 +137,13 @@ internal object Families {
             right -> left
             else -> null
         }
+    }
+
+    /** The [listed] units and the [local] ones, each in the place of the first that measures the same. */
+    fun withLocal(listed: List<Candidate>, local: Set<String>): List<Candidate> {
+        val others = (local - listed.map { it.key }.toSet()).map { Candidate(UnitData.expression(it)) }
+            .filter { unit -> listed.any { it.dimension == unit.dimension } }
+        return Score.localFirst(listed + others, { it.key in local }, { it.dimension })
     }
 
     fun startersOf(region: String): List<String> =

@@ -16,6 +16,7 @@ hvor mange ml er det i en kopp | 1 US cup → milliliters
 37 grader i fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 180 °C i °F | 180 degrees Celsius → degrees Fahrenheit
 500 kr i euro | 500 NOK → EUR
+100 dollar i kroner | 100 USD → kroner (NOK)
 20 pund i kroner | 20 GBP → kroner (NOK)
 200 svenske kroner i norske kroner | 200 SEK → NOK
 500 danske kr i norske kr | 500 DKK → NOK

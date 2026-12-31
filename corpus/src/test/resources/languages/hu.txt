@@ -20,6 +20,7 @@ kétszázötven gramm unciában | 250 grams → ounces
 3 evőkanál ml-ben | 3 US tablespoons → milliliters
 egy csésze ml-ben | 1 US cup → milliliters
 100 euró forintban | 100 EUR → forint (HUF)
+100 euró hány forint | 100 EUR → forint (HUF)
 mennyi 100 euró forintban | 100 EUR → forint (HUF)
 100 eurót forintra | 100 EUR → forint (HUF)
 válts át 100 dollárt euróra | 100 USD → EUR

@@ -7,6 +7,7 @@
 150 ፓውንድ ስንት ኪሎ ነው | 150 pounds → kilograms
 2 ኩንታል ስንት ኪሎ ነው | 2 quintals → kilograms
 100 ዶላር ወደ ብር | 100 USD → ETB
+100 ዶላር ስንት ብር ነው | 100 USD → ETB
 20 ዶላር በብር | 20 USD → ETB
 1000 ብር ወደ ዩሮ | 1000 ETB → EUR
 አምስት ሺህ ብር በዶላር | 5000 ETB → ዶላር (USD)

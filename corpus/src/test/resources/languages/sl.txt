@@ -21,6 +21,7 @@ pretvori 5 milj v kilometre | 5 miles → kilometers
 37 stopinj v fahrenheitih | 37 degrees Celsius → degrees Fahrenheit
 180 °C v °F | 180 degrees Celsius → degrees Fahrenheit
 100 dolarjev v evrih | 100 USD → EUR
+100 dolarjev v evre | 100 USD → EUR
 50 evrov v dolarje | 50 EUR → USD
 20 britanskih funtov v evre | 20 GBP → EUR
 100 frankov v evre | 100 CHF → EUR
@@ -76,6 +77,7 @@ od 9 do 17 ure | 17:00 − 9:00
 dvainpol milijona evrov | 2.500.000 EUR
 koliko je ura v minutah | 1 hour → minutes
 koliko minut je v uri | 1 hour → minutes
+koliko je evro v dolarjih | 1 EUR → USD
 popust 20% na 80 | 80 − 20% × 80
 80 z 20% popusta | 80 × (100 − 20)%
 80 s popustom 20% | 80 − 20% × 80

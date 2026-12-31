@@ -1,6 +1,7 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 5 миль у км | 5 miles → kilometers
 20 доларів у євро | 20 USD → EUR
+1000 гривень у доларах | 1000 UAH → USD
 100 баксів у гривнях | 100 USD → UAH
 скільки гривень у 50 доларах | 50 USD → UAH
 скільки км у 5 милях | 5 miles → kilometers
@@ -69,7 +70,10 @@
 скільки см в дюймі | 1 inch → centimeters
 з 9 до 17 години | 17:00 − 9:00
 скільки буде година в хвилинах | 1 hour → minutes
+скільки буде долар у гривнях | 1 USD → UAH
+скільки євро в доларі | 1 USD → EUR
 скільки буде кубічний метр в літрах | 1 meter^3 → liters
+скільки коштує євро в гривнях | 1 EUR → UAH
 скільки хвилин є в годині | 1 hour → minutes
 скільки грамів у кілограмі | 1 kilogram → grams
 знижка 20% на 80 | 80 − 20% × 80

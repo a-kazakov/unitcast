@@ -5,6 +5,7 @@ kilo 75 kwa paundi | 75 kilograms → pounds
 futi 5 na inchi 7 kwa sentimita | 5 feet + 7 inches → centimeters
 kg 50 kwa ratili | 50 kilograms → pounds
 dola 20 kwa shilingi | 20 USD → shilingi (TZS)
+dola 100 ni shilingi ngapi za Kenya | 100 USD → KES
 KSh 5000 kwa dola | 5000 KES → dola (USD)
 shilingi elfu hamsini kwa dola | 50,000 TZS → dola (USD)
 yuro mia mbili kwa dola | 200 EUR → dola (USD)

@@ -19,6 +19,7 @@
 37 степени во фаренхајти | 37 degrees Celsius → degrees Fahrenheit
 180 °C во °F | 180 degrees Celsius → degrees Fahrenheit
 100 долари во евра | 100 USD → EUR
+100 евра во денари | 100 EUR → MKD
 колку денари се 100 евра | 100 EUR → MKD
 колку е 100 евра во денари | 100 EUR → MKD
 сто евра во денари | 100 EUR → MKD
@@ -94,6 +95,7 @@ sin(30 степени) | sin(30 degrees)
 500 ден. | 500 MKD
 1000 мкд во евра | 1000 MKD → EUR
 колку минути има во 3 часа | 3 hours → minutes
+колку денари има во 1 евро | 1 EUR → MKD
 20:30 часот | December 30, 2026, 20:30 Luxembourg
 8 часот | December 30, 2026, 8:00 Luxembourg
 утре во 20:30 часот | December 31, 2026, 20:30 Luxembourg

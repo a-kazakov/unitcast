@@ -3,6 +3,7 @@
 5 मील में कितने किलोमीटर | 5 miles → kilometers
 ५ मील किलोमीटर में | 5 miles → kilometers
 20 डॉलर को रुपये में | 20 USD → INR
+100 रुपये को डॉलर में बदलें | 100 INR → डॉलर (USD)
 कल सुबह 9 बजे | December 31, 2026, 9:00 am Luxembourg
 शाम 5 बजे टोक्यो | December 31, 2026, 5:00 pm Tokyo
 टोक्यो में समय | December 30, 2026, 7:00 pm Luxembourg → Tokyo

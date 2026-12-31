@@ -19,6 +19,7 @@ pretvori 5 milja u kilometre | 5 miles → kilometers
 37 stepeni u farenhajte | 37 degrees Celsius → degrees Fahrenheit
 180 °C u °F | 180 degrees Celsius → degrees Fahrenheit
 100 KM u eurima | 100 BAM → EUR
+100 maraka u eurima | 100 BAM → EUR
 100 eura u KM | 100 EUR → BAM
 100 dolara u markama | 100 USD → BAM
 50 eura u dolare | 50 EUR → USD

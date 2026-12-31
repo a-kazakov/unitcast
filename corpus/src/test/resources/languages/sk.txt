@@ -18,6 +18,7 @@ preveď 5 míľ na kilometre | 5 miles → kilometers
 3 hektáre v m2 | 3 hectares → meters^2
 180 °C v °F | 180 degrees Celsius → degrees Fahrenheit
 100 dolárov v eurách | 100 USD → EUR
+100 eur v českých korunách | 100 EUR → CZK
 1000 korún v eurách | 1000 CZK → EUR
 50 eur na doláre | 50 EUR → doláre (USD)
 20 libier v eurách | 20 GBP → EUR
@@ -74,8 +75,10 @@ od 8.15 do 16.45 | 16:45 − 8:15
 o hodinu a pol | December 30, 2026, 19:00 Luxembourg + 1,5 hours
 koľko dní zostáva do 1. mája | May 1, 2027 − December 30, 2026 → days
 koľko je hodina v minútach | 1 hour → minutes
+koľko je dolár v eurách | 1 USD → EUR
 koľko minút je v hodine | 1 hour → minutes
 koľko metrov má kilometer | 1 kilometer → meters
+koľko je euro v dolári | 1 USD → EUR
 zľava 20% z 80 | 80 − 20% × 80
 zľava 20% na 80 | 80 − 20% × 80
 80 so zľavou 20% | 80 − 20% × 80
