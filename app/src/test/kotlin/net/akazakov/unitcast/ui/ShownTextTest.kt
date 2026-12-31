@@ -20,6 +20,12 @@ class ShownTextTest {
     }
 
     @Test
+    fun `a Bulgarian date ends with the abbreviation of its year`() = assertEquals(
+        "30_декември_2026_г., 14:15_Берлин",
+        ShownText("30 декември 2026 г., 14:15 Берлин").text.replace('\u00a0', '_'),
+    )
+
+    @Test
     fun `the vowel signs of a Hindi month do not end its date`() = assertEquals(
         "30_दिसंबर_2026",
         ShownText("30 दिसंबर 2026").text.replace('\u00a0', '_'),
@@ -35,6 +41,20 @@ class ShownTextTest {
         ).forEach { (line, shown) ->
             assertEquals(shown, ShownText(line).text.replace('\u200e', '<').replace('\u200f', '>'))
         }
+    }
+
+    @Test
+    fun `in a mirrored table, numbers and foreign names keep their own direction`() {
+        fun mirrored(line: String, vararg numbers: String): String {
+            val places = numbers.map { Span(line.indexOf(it), line.indexOf(it) + it.length) }
+            return ShownText.mirrored(line, places).text.replace('\u200e', '<').replace('\u200f', '>')
+        }
+        assertEquals("><5<> ><ft<> ><9.29<> ><in<>", mirrored("5 ft 9.29 in", "5", "9.29"))
+        assertEquals("><−3<>><°C<>", mirrored("−3°C", "−3"))
+        assertEquals("><(1 + 2i)<> ><km<>", mirrored("(1 + 2i) km", "(1 + 2i)"))
+        assertEquals("><33.81<> ><fl oz<>", mirrored("33.81 fl oz", "33.81"))
+        assertEquals("><1.32<> ><gal (US gallons)<>", mirrored("1.32 gal (US gallons)", "1.32"))
+        assertEquals("180 >كم", mirrored("180 كم", "180"))
     }
 
     @Test

@@ -25,11 +25,12 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.engine.UnitWord
+import net.akazakov.unitcast.ui.theme.inPosterFont
 
 /** The height of the row of keys: a full touch target, more with a large font. */
 @Composable
 internal fun keysHeight(): Dp =
-    with(LocalDensity.current) { maxOf(48.dp, MaterialTheme.typography.labelLarge.lineHeight.toDp() + 16.dp) }
+    with(LocalDensity.current) { maxOf(48.dp, MaterialTheme.typography.titleSmall.lineHeight.toDp() + 16.dp) }
 
 /**
  * One row right above the keyboard and as wide as it: the [units] that may follow the text. It keeps its place if there
@@ -42,7 +43,7 @@ internal fun Keys(units: List<UnitWord>?, field: TextFieldState, modifier: Modif
     LaunchedEffect(units) { scroll.scrollTo(0) }
     Row(
         modifier.testTag(Tags.KEYS).height(keysHeight()).horizontalScroll(scroll).padding(horizontal = Margin),
-        spacedBy(4.dp),
+        spacedBy(6.dp),
         Alignment.CenterVertically,
     ) {
         units.orEmpty().forEach { unit -> Key(unit.text) { field.typeUnit(unit.text) } }
@@ -53,11 +54,11 @@ internal fun Keys(units: List<UnitWord>?, field: TextFieldState, modifier: Modif
 private fun Key(label: String, onClick: () -> Unit) {
     FilledTonalButton(
         onClick,
-        shapes = ButtonDefaults.shapes(),
+        shapes = ButtonDefaults.shapes(MaterialTheme.shapes.small, pressedShape = MaterialTheme.shapes.large),
         modifier = Modifier.testTag(Tags.UNIT).defaultMinSize(minWidth = 48.dp),
         contentPadding = PaddingValues(horizontal = 12.dp),
     ) {
-        Text(label, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge)
+        Text(label.inPosterFont(), maxLines = 1, softWrap = false, style = MaterialTheme.typography.titleSmall)
     }
 }
 

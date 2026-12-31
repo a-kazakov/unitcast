@@ -75,8 +75,11 @@ internal class AnswerText(
         return "$size ∠ ${ShownAnswer(Kind.Quantity, angle, units.symbol(answer.unit)).text}"
     }
 
-    private fun combined(answer: Answer.Combined): ShownAnswer =
-        ShownAnswer(Kind.Combined, combinedText.write(answer), units = keysOf(answer.parts.map { it.unit }))
+    private fun combined(answer: Answer.Combined): ShownAnswer {
+        val sum = combinedText.write(answer)
+        val units = keysOf(answer.parts.map { it.unit })
+        return ShownAnswer(Kind.Combined, sum.text, units = units, numbers = sum.numbers)
+    }
 
     private fun fromNow(answer: Answer.FromNow): ShownAnswer {
         val number = numbers.write(answer.amount.absolute(), Precision.Quantity)

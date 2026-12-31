@@ -97,8 +97,8 @@ class ScreenActionsTest {
             val place = answer.fetchSemanticsNode().boundsInRoot
             val inside = rule.onAllNodes(hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true).fetchSemanticsNodes()
             assertTrue(inside.none { SemanticsActions.OnClick in it.config })
-            // 20 dp of padding, the icon of 20 dp and 12 dp between them.
-            assertTrue(inside.all { it.boundsInRoot.right <= place.right - 52 })
+            // 12 dp of padding, the icon of 20 dp and 12 dp between them.
+            assertTrue(inside.all { it.boundsInRoot.right <= place.right - 44 })
         }
         screen.assertNothingIsClipped()
         rule.onNodeWithTag(Tags.ANSWER).performClick()

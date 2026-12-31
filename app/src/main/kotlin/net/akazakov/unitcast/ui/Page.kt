@@ -36,6 +36,7 @@ import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.ui.theme.inPosterFont
 
 /** What fills the window. Back leads to the [parent]. */
 internal enum class Page(val parent: Page?) {
@@ -82,9 +83,9 @@ internal fun PageLayout(
                 Row(Modifier.padding(horizontal = 4.dp), spacedBy(4.dp), Alignment.CenterVertically) {
                     IconButton(onBack) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
                     Text(
-                        title,
+                        title.inPosterFont(),
                         Modifier.weight(1f).semantics { heading() },
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.headlineSmallEmphasized,
                     )
                     action()
                 }

@@ -3,6 +3,7 @@ package net.akazakov.unitcast.engine
 import net.akazakov.unitcast.evaluator.EvaluationError
 import net.akazakov.unitcast.parser.core.ParseError
 import net.akazakov.unitcast.parser.core.ReadingChoice
+import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.print.ParsedLine
 import net.akazakov.unitcast.units.dimension
@@ -70,6 +71,11 @@ public class ShownAnswer(
     public val key: String? = null,
     /** The keys of all units in it, of their set, and of the place if the query has another one first. */
     public val units: List<String> = listOfNotNull(key),
+    /**
+     * Where the numbers of an amount are in the [text], each of them before its unit. Empty if the answer is no amount,
+     * but a plain number, a formula, a date or a phrase.
+     */
+    public val numbers: List<Span> = if (unit.isEmpty()) emptyList() else listOf(Span(0, number.length)),
     /** The meaning of the target that the answer is for, if there are others and it does not name this one itself. */
     private val target: String = "",
 ) {
@@ -81,7 +87,7 @@ public class ShownAnswer(
 
     /** The same answer for a [target], a copy of which is a use of these [units]. */
     internal fun of(target: String, units: List<String>): ShownAnswer =
-        ShownAnswer(kind, number, unit, key, units, target)
+        ShownAnswer(kind, number, unit, key, units, numbers, target)
 
     override fun toString(): String = label
 

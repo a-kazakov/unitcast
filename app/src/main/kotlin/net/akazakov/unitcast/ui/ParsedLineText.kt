@@ -1,6 +1,6 @@
 package net.akazakov.unitcast.ui
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.engine.WordChoice
@@ -28,24 +29,25 @@ private const val WORD_JOINER = '\u2060'
 /** The query as a formula, or what is wrong with it. */
 @Composable
 internal fun ParsedLineText(state: ScreenState, onPick: (PickedReading) -> Unit, modifier: Modifier = Modifier) {
-    Box(modifier.padding(horizontal = 20.dp), contentAlignment = Alignment.CenterStart) {
+    BoxWithConstraints(modifier.padding(horizontal = SidePadding), contentAlignment = Alignment.CenterStart) {
         if (state.problem != null) {
             FittingText(
                 AnnotatedString(stringResource(state.problem.kind.message())),
-                MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.error),
+                MaterialTheme.typography.titleMedium.copy(color = MaterialTheme.colorScheme.error),
                 Modifier.testTag(Tags.PARSED).semantics { liveRegion = LiveRegionMode.Polite },
+                space = maxHeight,
             )
         } else if (state.result != null) {
-            Formula(state.result, state.isStale, onPick)
+            Formula(state.result, state.isStale, maxHeight, onPick)
         }
     }
 }
 
 /** The formula of a [result]. An ambiguous word is a control that opens a menu of its readings. */
 @Composable
-private fun Formula(result: Result, isStale: Boolean, onPick: (PickedReading) -> Unit) {
+private fun Formula(result: Result, isStale: Boolean, space: Dp, onPick: (PickedReading) -> Unit) {
     val formula = remember(result) { FormulaText(result.parsed, result.words) }
-    val style = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val style = MaterialTheme.typography.titleMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
     val controls = mutableMapOf<String, InlineTextContent>()
     formula.words.forEach { (id, word) ->
         key(id) {
@@ -57,6 +59,7 @@ private fun Formula(result: Result, isStale: Boolean, onPick: (PickedReading) ->
         style,
         Modifier.testTag(Tags.PARSED).alpha(if (isStale) STALE_ALPHA else 1f),
         controls = controls,
+        space = space,
     )
 }
 

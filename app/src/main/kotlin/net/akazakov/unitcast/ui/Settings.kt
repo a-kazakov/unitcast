@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.ui.theme.inPosterFont
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -98,10 +99,10 @@ internal fun SettingsScreen(
 private fun LanguagesTitle() {
     Column(Modifier.padding(horizontal = 4.dp, vertical = 12.dp), spacedBy(4.dp)) {
         Text(
-            stringResource(R.string.languages),
+            stringResource(R.string.languages).inPosterFont(),
             Modifier.semantics { heading() },
             color = MaterialTheme.colorScheme.primary,
-            style = MaterialTheme.typography.titleSmallEmphasized,
+            style = MaterialTheme.typography.titleMediumEmphasized,
         )
         Text(
             stringResource(R.string.languages_explained),

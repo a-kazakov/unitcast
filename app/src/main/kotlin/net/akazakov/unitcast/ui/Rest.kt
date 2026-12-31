@@ -1,10 +1,8 @@
 package net.akazakov.unitcast.ui
 
-import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
@@ -20,15 +18,15 @@ internal fun Rest(state: ScreenState, copy: CopyState, modifier: Modifier = Modi
     BoxWithConstraints(modifier) {
         val others = result.answers.drop(1)
         val options = if (result.hasManyTargets) others else others.take(wholeRows(maxHeight, rowHeight()))
+        val lines = answerTable(options, maxWidth - RowMargins)
         // Another query starts at the top of its list.
         key(result.text) {
             LazyColumn(
                 Modifier.testTag(Tags.OPTIONS),
-                verticalArrangement = spacedBy(ListItemDefaults.SegmentedGap),
                 userScrollEnabled = result.hasManyTargets,
             ) {
                 itemsIndexed(options) { index, answer ->
-                    AnswerRow(answer, Position(index, options.size), state.isStale, copy)
+                    AnswerRow(answer, lines[index], state.isStale, copy)
                 }
             }
         }

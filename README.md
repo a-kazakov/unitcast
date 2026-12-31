@@ -58,5 +58,5 @@ You need JDK 21 and the Android SDK with `platforms;android-37.2` and `build-too
 
 ## Licence
 
-[LICENSE](LICENSE). The data and libraries of others are listed in [NOTICE](NOTICE), and the files in `.claude/skills` in
+[LICENSE](LICENSE). The data, the font and the libraries of others are listed in [NOTICE](NOTICE), and the files in `.claude/skills` in
 [SOURCES.md](.claude/skills/SOURCES.md).

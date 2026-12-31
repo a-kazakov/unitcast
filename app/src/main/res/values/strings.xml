@@ -49,6 +49,8 @@
     <string name="places_credit" translatable="false">GeoNames, CC BY 4.0</string>
     <string name="names_of_units_credit" translatable="false">Unicode CLDR, Unicode License v3</string>
     <string name="exchange_rates_credit" translatable="false">fawazahmed0/exchange-api, CC0 1.0</string>
+    <string name="font_name" translatable="false">Sofia Sans Extra Condensed</string>
+    <string name="font_credit" translatable="false">Lettersoup, SIL Open Font License 1.1</string>
     <string name="libraries_credit" translatable="false">AndroidX and Kotlin, Apache License 2.0</string>
 
     <!-- Two lines: the date has a line of its own. -->

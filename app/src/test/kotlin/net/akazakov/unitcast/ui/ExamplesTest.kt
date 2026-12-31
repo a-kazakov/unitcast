@@ -60,7 +60,7 @@ class ExamplesTest {
 
     @Test
     @Config(qualifiers = SMALL_PHONE, fontScale = 2f)
-    fun `small phone, keyboard open, large font`() = check(rows = 4, keyboard = 260, isExplained = false)
+    fun `small phone, keyboard open, large font`() = check(rows = 3, keyboard = 260, isExplained = false)
 
     @Test
     @Config(qualifiers = LANDSCAPE)
