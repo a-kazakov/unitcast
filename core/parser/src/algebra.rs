@@ -31,6 +31,7 @@ pub(crate) struct Value {
     pub shape: Shape,
     pub units: Vec<UnitFactor>,
     pub grouped: bool,
+    pub each: bool,
     pub height: usize,
     pub weight: usize,
     pub shifted: bool,
@@ -54,6 +55,7 @@ impl Value {
             shape,
             units: vec![],
             grouped: false,
+            each: false,
             height: 1,
             weight: 1,
             shifted: false,
@@ -624,13 +626,80 @@ impl Reader<'_> {
         let mut result = Value::new(Expr::Binary(operator, l.node, r.node), span, shape)
             .sized(l.height.max(r.height), l.weight.saturating_add(r.weight))?;
         result.units = units;
+        result.each = l.each || r.each;
         result.whole_day = add && l.whole_day && r.whole_day;
         Ok(result)
     }
+    /// A marked amount is for one of the other operand. A written
+    /// rate takes precedence when it already names that denominator.
+    pub fn each_action(&self, left: &Value, right: &Value, facts: &Facts) -> Option<Action> {
+        if !left.each && !right.each {
+            return None;
+        }
+        if left
+            .shape
+            .below
+            .iter()
+            .any(|d| right.shape.below.contains(d))
+        {
+            return Some(Action::Reject);
+        }
+        let is_price = |value: &Value| {
+            value.units.iter().any(|f| {
+                f.exponent > 0
+                    && self
+                        .parser
+                        .data
+                        .units
+                        .get(&f.id)
+                        .is_some_and(|unit| unit.standard.is_some())
+            })
+        };
+        if (right.each || left.each && is_price(right) && !facts.cancels)
+            && !facts.reverse_cancels
+            && !is_price(left)
+        {
+            Some(Action::UnitPrice)
+        } else if left.each && !facts.cancels && !is_price(right) {
+            Some(Action::ReversePrice)
+        } else {
+            None
+        }
+    }
+    fn total(&mut self, mut count: Value, mut amount: Value) -> Result<Value> {
+        count.each = false;
+        amount.each = false;
+        if count.plain() {
+            return self.binary(Operator::Multiply, count, amount);
+        }
+        let span = count.span().union(amount.span());
+        let mut below = Self::combined_factors([(&count.units, -1)])
+            .ok_or_else(|| error(Reason::TooComplex, span))?;
+        below.retain(|u| u.exponent < 0);
+        if below.is_empty() {
+            return Err(incompatible(span));
+        }
+        let original = amount.shape.clone();
+        let keep_amount = count.shape.below.is_empty() && amount.kind() != Kind::Angle;
+        amount = self.per_unit(amount, below)?;
+        let mut total = self.binary(Operator::Multiply, count, amount)?;
+        if keep_amount {
+            total.shape = original;
+        }
+        Ok(total)
+    }
+
     pub fn apply(&mut self, action: Action, mut left: Value, mut right: Value) -> Result<Value> {
         use Action::*;
         let span = left.span().union(right.span());
         let operator = match action {
+            Share | ReverseShare => {
+                if action == ReverseShare {
+                    std::mem::swap(&mut left, &mut right);
+                }
+                let ratio = self.binary(Operator::Divide, left, right)?;
+                return self.convert(ratio, Target::Percent, span);
+            }
             Skip => return Err(error(Reason::MissingOperator, right.span())),
             Reject => return Err(incompatible(span)),
             Add => Operator::Add,
@@ -655,24 +724,8 @@ impl Reader<'_> {
                     span,
                 );
             }
-            UnitPrice => {
-                let mut below = Vec::<UnitFactor>::new();
-                for u in &left.units {
-                    if let Some(prior) = below.iter_mut().find(|f| f.id == u.id) {
-                        prior.exponent = prior.exponent.saturating_add(u.exponent)
-                    } else {
-                        below.push(u.clone())
-                    }
-                }
-                for unit in &mut below {
-                    unit.exponent = unit.exponent.saturating_neg()
-                }
-                let hidden = right.shape.hidden.clone();
-                right = self.per_unit(right, below)?;
-                let mut product = self.binary(Operator::Multiply, left, right)?;
-                product.shape.hidden = hidden;
-                return Ok(product);
-            }
+            UnitPrice => return self.total(left, right),
+            ReversePrice => return self.total(right, left),
             Join => {
                 if left.kind() == Kind::Part && right.kind() == Kind::Part {
                     return Err(incompatible(span));

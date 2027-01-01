@@ -270,6 +270,8 @@ impl<'a> Reader<'a> {
                             RadixLiteral
                                 | RadixPrefix
                                 | RationalFormat
+                                | RomanFormat
+                                | WeekdayQuestion
                                 | Epoch
                                 | Percentage
                                 | ZoneFirst
@@ -327,6 +329,8 @@ impl<'a> Reader<'a> {
                             RadixPrefix
                                 | RadixLiteral
                                 | RationalFormat
+                                | RomanFormat
+                                | WeekdayQuestion
                                 | Epoch
                                 | TargetForm
                                 | ZoneFirst
@@ -347,6 +351,13 @@ impl<'a> Reader<'a> {
         } else if self.has(|r| matches!(r, Percentage)) {
             self.step();
             crate::Target::Percent
+        } else if self.has(|r| matches!(r, WeekdayQuestion)) {
+            self.step();
+            crate::Target::Day
+        } else if self.has(|r| matches!(r, RomanFormat)) {
+            let phrase = word.token.text.clone();
+            self.step();
+            crate::Target::Roman(phrase)
         } else if self.has(|r| matches!(r, RationalFormat)) {
             let phrase = word.token.text.clone();
             self.step();
@@ -549,14 +560,18 @@ impl<'a> Reader<'a> {
         span: Span,
     ) -> Result<Value> {
         let shape = match &mut target {
-            crate::Target::Zone(_) | crate::Target::Timestamp if value.moment() => {
+            crate::Target::Zone(_) | crate::Target::Timestamp | crate::Target::Day
+                if value.moment() =>
+            {
                 if value.kind() == Kind::Time {
                     value = self.resolve_time(value)?
                 }
                 Shape::of(Kind::Moment)
             }
             crate::Target::Percent if value.plain() => Shape::of(Kind::Percent),
-            crate::Target::NumberBase(_) | crate::Target::Rational(_) if value.plain() => {
+            crate::Target::NumberBase(_) | crate::Target::Rational(_) | crate::Target::Roman(_)
+                if value.plain() =>
+            {
                 Shape::default()
             }
             crate::Target::Unit(_) | crate::Target::Units(_)

@@ -1,0 +1,283 @@
+//! Questions with an introductory word or a calendar period. Restrict
+//! both forms to the phrase they govern, including any parentheses.
+use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
+use Production::*;
+use jiff::civil::Date;
+
+impl Reader<'_> {
+    fn at_start(&self) -> bool {
+        self.at == 0
+            || self
+                .at
+                .checked_sub(1)
+                .and_then(|i| self.words.get(i))
+                .is_some_and(|w| w.token.text == "(")
+    }
+
+    /// Find a separator without opening a nested group. A closing
+    /// parenthesis ends the current phrase.
+    fn separator(&self, test: fn(Production) -> bool) -> Option<usize> {
+        let mut depth = 0usize;
+        for (index, word) in self.words.iter().enumerate().skip(self.at) {
+            match word.token.text.as_str() {
+                "(" => depth = depth.saturating_add(1),
+                ")" => depth = depth.checked_sub(1)?,
+                _ if depth == 0 && word.alt.has(test) => return Some(index),
+                _ => {}
+            }
+        }
+        None
+    }
+
+    fn before_mark(&mut self, mark: usize) -> Result<Value> {
+        if mark <= self.at || mark >= self.words.len() {
+            return Err(self.failure(Reason::Syntax));
+        }
+        let rest = self.words.split_off(mark);
+        let first = self.expression(SUM);
+        self.words.extend(rest);
+        if self.at != mark {
+            return Err(self.failure(Reason::Syntax));
+        }
+        self.step();
+        first
+    }
+
+    pub fn requested(&mut self) -> Result<Option<Value>> {
+        let start = self.span();
+        if self.has(|p| matches!(p, ChangePercent | AskShare)) {
+            let change = self.has(|p| matches!(p, ChangePercent));
+            self.step();
+            if change && self.has(|p| matches!(p, ChangeStart)) {
+                self.step();
+            }
+            let mark = if change {
+                self.separator(|p| matches!(p, ChangeMiddle))
+            } else {
+                self.separator(|p| matches!(p, ShareJoin))
+            };
+            let first = self.before_mark(mark.ok_or_else(|| error(Reason::Syntax, start))?)?;
+            let second = self.expression(SUM)?;
+            let whole = self.from(start);
+            let answer = if change {
+                if first.weight.saturating_mul(2).saturating_add(second.weight) > 4096 {
+                    return Err(error(Reason::TooComplex, whole));
+                }
+                self.binary(Operator::Subtract, second, first.clone())
+                    .and_then(|delta| self.apply(Action::Share, delta, first))
+            } else {
+                self.apply(Action::Share, first, second)
+            };
+            return answer.map(Some).map_err(|mut e| {
+                e.span = whole;
+                e
+            });
+        }
+        if self.has(|p| matches!(p, WholeFirst)) {
+            self.step();
+            let whole = self.expression(JOIN)?;
+            let part = self.expression(SUM)?;
+            return self.apply(Action::Share, part, whole).map(Some);
+        }
+        if self.at == 0 {
+            let ask = self.has(|r| matches!(r, AskRate));
+            let offset = usize::from(ask);
+            let join = self
+                .get(offset)
+                .is_some_and(|w| w.alt.has(|p| matches!(p, RateJoin)));
+            let position = offset.saturating_add(usize::from(join));
+            let suffix = self
+                .get(position.saturating_add(1))
+                .filter(|w| w.alt.has(|p| matches!(p, AskRate)));
+            if ask || suffix.is_some() {
+                self.at = position;
+                let marked = self.unit().is_some_and(|unit|matches!(unit.reading.factors.as_slice(),[(id,1)] if self.parser.data.units.get(id).is_some_and(|u|u.standard.is_some())));
+                if !marked {
+                    return Err(error(
+                        Reason::Syntax,
+                        suffix.map_or(start, |w| w.token.span),
+                    ));
+                }
+                let mut value = self.implied_one()?;
+                let source = self.from(start);
+                if let Expr::Quantity(count, _) = &mut value.node.kind {
+                    count.span = source;
+                }
+                value.node.span = source;
+                if !ask {
+                    self.step();
+                }
+                return Ok(Some(value));
+            }
+        }
+        if self.at_start()
+            && self.default(|p| matches!(p, CalendarPeriod))
+            && let Some((unit, first, last, end)) = self.period_question()
+        {
+            let factors = self.spelled(
+                self.unit_after(unit)
+                    .ok_or_else(|| self.failure(Reason::Syntax))?,
+                self.get(unit).map_or(start, |w| w.token.span),
+                1,
+            );
+            self.at = self.at.saturating_add(end);
+            let all = self.from(start);
+            let day = |date| Value::new(Expr::Date(date), all, Shape::of(Kind::Date));
+            let elapsed = self.binary(Operator::Subtract, day(last), day(first))?;
+            self.penalty = self.penalty.saturating_sub(1000);
+            return self
+                .convert(elapsed, crate::Target::Unit(factors), all)
+                .map(Some);
+        }
+        Ok(None)
+    }
+
+    fn duration_at(&self, n: usize) -> bool {
+        self.unit_after(n)
+            .zip(self.parser.data.units.get(&self.parser.data.clock))
+            .is_some_and(|(u, clock)| {
+                self.parser.shape(&self.spelled(u, Span::default(), 1)).dim == clock.dimension
+            })
+    }
+
+    fn period_question(&self) -> Option<(usize, Date, Date, usize)> {
+        let asks = |n| {
+            self.get(n)
+                .is_some_and(|w| w.alt.has(|p| matches!(p, CountQuestion)))
+        };
+        let join = |n| {
+            self.get(n)
+                .is_some_and(|w| w.alt.has(|p| matches!(p, PeriodJoin)))
+        };
+        let finished = |n| self.get(n).is_none_or(|w| w.token.text == ")");
+        let unit = usize::from(asks(0));
+        if self.duration_at(unit) {
+            let mark = unit.saturating_add(1);
+            if (unit == 1 || join(mark))
+                && let Some((first, last, end)) =
+                    self.period_at(mark.saturating_add(usize::from(join(mark))))
+                && finished(end)
+            {
+                return Some((unit, first, last, end));
+            }
+        }
+        let (first, last, after) = self.period_at(usize::from(join(0)))?;
+        let unit = after.saturating_add(usize::from(asks(after)));
+        let end = unit.saturating_add(1);
+        (finished(end)
+            && (asks(after) || self.get(after)?.alt.has(|p| matches!(p, CountUnit)))
+            && self.duration_at(unit))
+        .then_some((unit, first, last, end))
+    }
+
+    fn period_at(&self, start: usize) -> Option<(Date, Date, usize)> {
+        let year_at = |n: usize| {
+            let token = self.get(n)?.token;
+            if !token.text.bytes().all(|d| d.is_ascii_digit()) || token.text.len() != 4 {
+                return None;
+            }
+            let year: i16 = self.whole_at(n)?.try_into().ok()?;
+            let next = n.saturating_add(1);
+            let era = self
+                .get(next)
+                .is_some_and(|w| w.alt.has(|p| matches!(p, YearMark)));
+            let years = if era
+                && self.get(next).is_some_and(|w| {
+                    self.parser
+                        .entries(&folded_key(&w.token.text))
+                        .next()
+                        .is_some()
+                }) {
+                1900..=2100
+            } else {
+                1000..=9999
+            };
+            years
+                .contains(&year)
+                .then_some((year, next.saturating_add(usize::from(era))))
+        };
+        let before = year_at(start).or_else(|| {
+            if self.duration_at(start) {
+                year_at(start.saturating_add(1))
+            } else {
+                None
+            }
+        });
+        let index = before.map_or(start, |(_, n)| n);
+        let month = self.get(index).and_then(|w| {
+            w.alt.uses.iter().find_map(|s| match s {
+                Sense::Month(m) => i8::try_from(*m).ok(),
+                _ => None,
+            })
+        });
+        if let Some(month) = month {
+            let next = index.saturating_add(1);
+            let after = next.saturating_add(usize::from(
+                self.get(next)
+                    .is_some_and(|w| w.alt.has(|p| matches!(p, ShareJoin))),
+            ));
+            let (year, end) = if let Some((year, _)) = before {
+                (year, next)
+            } else if let Some(pair) = year_at(after) {
+                pair
+            } else {
+                let current = self.now_at(&self.home()).ok()?;
+                (
+                    current
+                        .year()
+                        .checked_add(i16::from(month < current.month()))?,
+                    next,
+                )
+            };
+            let first = Date::new(year, month, 1).ok()?;
+            let last = if month == 12 {
+                Date::new(year.checked_add(1)?, 1, 1)
+            } else {
+                Date::new(year, month.checked_add(1)?, 1)
+            }
+            .ok()?;
+            Some((first, last, end))
+        } else {
+            let (year, end) = before?;
+            Some((
+                Date::new(year, 1, 1).ok()?,
+                Date::new(year.checked_add(1)?, 1, 1).ok()?,
+                end,
+            ))
+        }
+    }
+
+    /// A final percentage question asks for a ratio. Written fractions
+    /// keep their ordinary multiplicative interpretation.
+    pub fn share_end(&self, part: &Value) -> Option<usize> {
+        if part.kind() != Kind::Number {
+            return None;
+        }
+        let base = if let Expr::Negate(n) = &part.node.kind {
+            n
+        } else {
+            &part.node
+        };
+        if matches!(base.kind, Expr::Binary(Operator::Divide, ..))
+            && base
+                .span
+                .text(&self.query.text)
+                .is_some_and(|s| !s.chars().any(|c| c.is_ascii_digit()))
+        {
+            return None;
+        }
+        let last = self.separator(|p| matches!(p, AskShare | Production::Target))?;
+        let after = last.saturating_add(1);
+        let end = if self.words.get(last)?.alt.has(|r| matches!(r, AskShare)) {
+            after
+        } else if self.words.get(after)?.alt.has(|p| matches!(p, Percentage)) {
+            after.saturating_add(1)
+        } else {
+            return None;
+        };
+        self.words
+            .get(end)
+            .is_none_or(|w| w.token.text == ")")
+            .then_some(end)
+    }
+}

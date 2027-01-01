@@ -122,6 +122,13 @@ impl Reader<'_> {
         let division =
             separator.token.text == "/" || separator.alt.has(|p| matches!(p, UnitQuestion));
         let after = self.get(offset.saturating_add(2));
+        if asking
+            && separator.alt.unit.is_some()
+            && self.converts(separator.token)
+            && after.is_some_and(|w| w.alt.has(|p| matches!(p, ImpliedOne)))
+        {
+            return Err(self.failure(Reason::Syntax));
+        }
         if self.at == 0
             && !asking
             && division

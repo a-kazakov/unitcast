@@ -162,7 +162,7 @@ struct Scanner<'a> {
     locale: &'a LocaleData,
     start: usize,
     dates_until: usize,
-    groups: Vec<bool>,
+    groups: Vec<usize>,
     tokens: Vec<Token>,
 }
 impl Parser {
@@ -189,7 +189,7 @@ impl Parser {
             locale: &query.locale,
             start: 0,
             dates_until: 0,
-            groups: Vec::new(),
+            groups: vec![0],
             tokens: Vec::new(),
         };
         // Normalizing a supplementary decimal digit replaces a surrogate pair
@@ -337,9 +337,13 @@ impl Scanner<'_> {
             _ => (second, normalize(&first.to_string())),
         };
         match sign.as_str() {
-            "(" => self.groups.push(self.after_function()),
+            "(" => self
+                .groups
+                .push(if self.after_function() { usize::MAX } else { 0 }),
             ")" => {
-                self.groups.pop();
+                if self.groups.len() > 1 {
+                    self.groups.pop();
+                }
             }
             _ => {}
         }
@@ -348,6 +352,114 @@ impl Scanner<'_> {
             .and_then(|(a, b)| Some(TokenKind::Fraction(a.parse().ok()?, b.parse().ok()?)))
             .unwrap_or(TokenKind::Sign);
         (end, sign, Some(kind))
+    }
+    // Commas separate arguments until the end of the list at this
+    // parenthesis depth. A three-digit group beginning with zero makes
+    // the commas grouping separators throughout a bare list.
+    fn separated(&mut self, start: usize) -> bool {
+        if self.groups.last().is_some_and(|end| start < *end) {
+            return true;
+        }
+        let mut head = self.tokens.as_slice();
+        if let Some((last, rest)) = head.split_last()
+            && last.text == "-"
+        {
+            head = rest
+        }
+        if !head.last().is_some_and(|t| t.kind == TokenKind::Word) {
+            return false;
+        }
+        let Some((i, f)) = (1..=9).rev().find_map(|n| {
+            let i = head.len().checked_sub(n)?;
+            self.parser.function(&key(head.get(i..)?)).map(|f| (i, f))
+        }) else {
+            return false;
+        };
+        if f.function.arity().is_some()
+            || i.checked_sub(1)
+                .and_then(|j| head.get(j))
+                .is_some_and(|t| t.value().is_some() || matches!(t.kind, TokenKind::Fraction(..)))
+        {
+            return false;
+        }
+        let mut depth = 0usize;
+        let mut previous = ' ';
+        let mut stop = self.text.len();
+        for (i, &c) in self.text.iter().enumerate().skip(start) {
+            if c.is_whitespace() {
+                continue;
+            }
+            let signed = matches!(previous, ',' | ';');
+            if depth == 0
+                && (match c {
+                    ')' | '*' | '×' | '÷' => true,
+                    '/' => {
+                        self.ch(i.saturating_add(1)).is_whitespace()
+                            || i.checked_sub(1).is_some_and(|j| self.ch(j).is_whitespace())
+                    }
+                    '+' | '-' | '−' => {
+                        !signed
+                            && (self.ch(i.saturating_add(1)).is_whitespace()
+                                || previous.is_ascii_digit()
+                                || previous == ')')
+                    }
+                    _ => {
+                        c.is_alphabetic()
+                            && !signed
+                            && i.checked_sub(1)
+                                .is_some_and(|j| !self.ch(j).is_alphabetic())
+                            && self.operator_at(i)
+                    }
+                })
+            {
+                stop = i;
+                break;
+            }
+            if c == '(' {
+                depth = depth.saturating_add(1)
+            }
+            if c == ')' {
+                depth = depth.saturating_sub(1)
+            }
+            if c == ','
+                && previous.is_ascii_digit()
+                && self.ch(i.saturating_add(1)) == '0'
+                && self.ch(i.saturating_add(2)).is_ascii_digit()
+                && self.ch(i.saturating_add(3)).is_ascii_digit()
+                && !self.ch(i.saturating_add(4)).is_ascii_digit()
+            {
+                return false;
+            }
+            previous = c;
+        }
+        if let Some(end) = self.groups.last_mut() {
+            *end = stop
+        }
+        true
+    }
+
+    fn operator_at(&self, start: usize) -> bool {
+        let mut i = start;
+        for _ in 0..3 {
+            i = self.run(i, |c| c.is_alphabetic() || is_combining_mark(c));
+            let phrase = self.range(start, i).iter().collect::<String>();
+            if self
+                .parser
+                .words
+                .get(&folded_key(&phrase))
+                .is_some_and(|ws| {
+                    ws.iter()
+                        .any(|w| matches!(w.sense, crate::lexicon::Sense::Operator(_)))
+                })
+            {
+                return true;
+            }
+            if self.ch(i) != ' ' || !self.ch(i.saturating_add(1)).is_alphabetic() {
+                break;
+            }
+            i = i.saturating_add(1);
+        }
+        false
     }
     fn after_function(&self) -> bool {
         let name = |tokens: &[Token]| {
@@ -385,7 +497,7 @@ impl Scanner<'_> {
             _ => None,
         }
     }
-    fn number(&self, start: usize, index: bool) -> (usize, String, Option<TokenKind>) {
+    fn number(&mut self, start: usize, index: bool) -> (usize, String, Option<TokenKind>) {
         let syntax = &self.parser.data.number_syntax;
         let second = start.saturating_add(1);
         let convert = if index {
@@ -418,10 +530,11 @@ impl Scanner<'_> {
                 value,
             );
         }
+        let separated = self.locale.group_separator == Some(',') && self.separated(start);
         let group = self
             .locale
             .group_separator
-            .filter(|&g| g != ',' || !index && self.groups.last() != Some(&true));
+            .filter(|&g| g != ',' || !index && !separated);
         let decimal_mark = self.locale.decimal_separator;
         let mut end = self.digits(start);
         let mut digits: String = self.range(start, end).iter().collect();

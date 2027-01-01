@@ -553,6 +553,20 @@ impl Parser {
                 .last()
                 .is_some_and(|t: &Term| t.token.value().is_some());
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
+            if phrase.token.kind == TokenKind::Word
+                && phrase.token.text.len() > 1
+                && self
+                    .defaults
+                    .iter()
+                    .any(|p| matches!(p, Production::RomanLiteral))
+                && let Some(n) = unitcast_number::roman::decode(&phrase.token.text)
+            {
+                options.push(Alternative {
+                    uses: vec![Sense::Numeral(n)],
+                    cost: 200_000,
+                    ..Default::default()
+                });
+            }
             // A capitalized zone or an unfinished conversion can coincide
             // with weekday initials in another active language.
             if terms.last().is_some_and(|t| {
@@ -833,6 +847,14 @@ impl Parser {
                 continue;
             }
             let mut uses: Vec<_> = words.iter().map(|w| w.sense.clone()).collect();
+            if uses
+                .iter()
+                .any(|s| matches!(s, Sense::Role(Production::CountUnit, _)))
+            {
+                for (_, option) in out.iter_mut().take(unit_count) {
+                    option.uses.push(Sense::Role(Production::CountUnit, None));
+                }
+            }
             if unit_count > 0
                 && points >= prior
                 && uses

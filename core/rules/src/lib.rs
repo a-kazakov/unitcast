@@ -4,6 +4,7 @@ mod adjacent;
 mod article;
 mod at;
 mod by;
+mod change;
 mod choose;
 mod conversion;
 mod datetime;
@@ -13,14 +14,20 @@ mod lasting;
 mod mixed;
 mod modulo;
 mod neighbour;
+mod notation;
 mod numberword;
 mod numeralbase;
 mod over;
 mod per;
 mod percent;
+mod period;
+mod rate;
 mod relative;
+mod share;
 mod than;
 mod unitlist;
+mod whichday;
+mod zonedifference;
 
 pub fn rules() -> Vec<unitcast_parser::Rule> {
     vec![
@@ -28,6 +35,7 @@ pub fn rules() -> Vec<unitcast_parser::Rule> {
         article::rule(),
         at::rule(),
         by::rule(),
+        change::rule(),
         choose::rule(),
         conversion::rule(),
         datetime::rule(),
@@ -39,11 +47,17 @@ pub fn rules() -> Vec<unitcast_parser::Rule> {
         neighbour::rule(),
         numberword::rule(),
         numeralbase::rule(),
+        notation::rule(),
         over::rule(),
         per::rule(),
         percent::rule(),
+        period::rule(),
+        rate::rule(),
         relative::rule(),
+        share::rule(),
         than::rule(),
         unitlist::rule(),
+        whichday::rule(),
+        zonedifference::rule(),
     ]
 }
