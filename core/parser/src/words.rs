@@ -1396,6 +1396,18 @@ impl Parser {
         }
     }
 
+    fn measured_argument(&self, argument: &[Phrase], angle_only: bool) -> bool {
+        let [number, mark, ..] = argument else {
+            return false;
+        };
+        number.token.value().is_some()
+            && self.entries(&folded_key(&mark.token.text)).any(|(_, s)| {
+                let angle = matches!(s.reading.factors.as_slice(),
+                    [(id, 1)] if self.data.angles.contains(id));
+                s.written_after && !s.part && (!angle_only || angle)
+            })
+    }
+
     fn function_names(
         &self,
         phrase: &Phrase,
@@ -1419,8 +1431,7 @@ impl Parser {
                 [sign, tail @ ..] if matches!(sign.token.text.as_str(), "+" | "-") => (true, tail),
                 _ => (false, rest),
             };
-            let suffix = argument.get(1);
-            let adjustment = signed && suffix.is_some_and(|p| p.token.text == "%");
+            let adjustment = signed && argument.get(1).is_some_and(|p| p.token.text == "%");
             let operand = previous.is_none_or(|term| {
                 let role =
                     |accept: fn(Production) -> bool| term.options.iter().any(|a| a.has(accept));
@@ -1433,21 +1444,18 @@ impl Parser {
                 };
                 if term.token.text == "/"
                     || target
-                    || operator(|o| o == Operator::Divide)
                     || adjustment
                         && (term.token.text == "*" || operator(|o| o == Operator::Multiply))
                 {
                     return false;
                 }
                 // A word joining two units can also multiply a function
-                // whose argument carries a unit of its own.
-                if role(|p| matches!(p, Production::JoinUnits)) {
-                    return role(|p| matches!(p, Production::Sides))
-                        && argument.first().is_some_and(|p| p.token.value().is_some())
-                        && suffix.is_some_and(|p| {
-                            self.entries(&folded_key(&p.token.text))
-                                .any(|(_, s)| s.written_after)
-                        });
+                // with a measured argument. After written division, an
+                // explicit angle distinguishes a call from a rate adjustment.
+                let division = operator(|o| o == Operator::Divide);
+                if division || role(|p| matches!(p, Production::JoinUnits)) {
+                    return (division || role(|p| matches!(p, Production::Sides)))
+                        && self.measured_argument(argument, division);
                 }
                 matches!(term.token.text.as_str(), "(" | "+" | "-" | "*" | "^")
                     || operator(|_| true)

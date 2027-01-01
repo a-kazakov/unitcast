@@ -148,3 +148,48 @@ fn a_parenthesized_function_name_cannot_be_skipped_as_a_filler_word() {
         assert_eq!(pair.answers[0].text, "0.5", "{active:?}: {:?}", pair.parsed);
     }
 }
+
+#[test]
+fn written_division_accepts_a_function_of_a_stated_angle() {
+    for (language, division) in [
+        ("en", "divided by"),
+        ("es", "dividido por"),
+        ("de", "geteilt durch"),
+    ] {
+        let reader = engine(&[language], "en");
+        let settings = request("en");
+        for (left, argument, expected) in [
+            ("2", "60°", "1"),
+            ("100 m", "- 60°", "50 m"),
+            ("100 m", "+60°", "50 m"),
+        ] {
+            let text = format!("{left} {division} sec {argument}");
+            let reply = reader.answer(&text, &settings);
+            assert_eq!(
+                reply.answers.first().map(|a| a.text.as_str()),
+                Some(expected),
+                "{text}: {:?} {:?}",
+                reply.parsed,
+                reply.error
+            );
+        }
+    }
+}
+
+#[test]
+fn an_angle_component_alone_does_not_mark_a_function_argument() {
+    let reader = engine(&["en"], "en");
+    let settings = request("en");
+    let speed = reader.answer("100 m divided by sec - 10 m/s", &settings);
+    assert_eq!(speed.answers[0].text, "90 m/s");
+    for unit in ["s", "sec"] {
+        let text = format!("100 m divided by sec - 10 {unit}");
+        let reply = reader.answer(&text, &settings);
+        assert_eq!(
+            reply.error.map(|e| e.reason),
+            Some(unitcast::Reason::IncompatibleUnits),
+            "{text}: {:?}",
+            reply.parsed
+        );
+    }
+}
