@@ -224,7 +224,7 @@ impl Reader<'_> {
             }
             return Err(error(Reason::UnknownWord, start));
         }
-        if self.at == 0
+        if (self.at == 0 || self.grouped > 0)
             && let Some(value) = self.inflected_duration()?
         {
             return Ok(Some(value));
@@ -233,6 +233,11 @@ impl Reader<'_> {
             return Ok(Some(day));
         }
         self.clock_value(false)
+    }
+    /// A quotient of a grouped expression cannot have a moment as
+    /// numerator. Use this to resolve an otherwise ambiguous suffix.
+    pub(super) fn duration_group(&self) -> bool {
+        self.grouped > 0 && self.is(")") && self.get(1).is_some_and(|w| w.token.text == "/")
     }
     // An inflected time unit can serve as a denominator after a quantity,
     // or express an interval from now after a bare number.
@@ -293,6 +298,12 @@ impl Reader<'_> {
         let Some(after) = suffix.or_else(ending) else {
             return Ok(None);
         };
+        if self.at != 0
+            && !(self.get(2).is_some_and(|w| w.token.text == ")")
+                && self.get(3).is_some_and(|w| w.token.text == "/"))
+        {
+            return Ok(None);
+        }
         let amount = self.attach(
             Value::number(number.clone(), self.span()),
             self.spelled(entry, word.token.span, -1),
@@ -303,6 +314,9 @@ impl Reader<'_> {
         self.step();
         if suffix.is_some() {
             self.step();
+        }
+        if self.duration_group() {
+            return Ok(Some(amount));
         }
         self.relative(amount, self.previous(), after).map(Some)
     }

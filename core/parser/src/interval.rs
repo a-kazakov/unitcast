@@ -87,6 +87,7 @@ impl Reader<'_> {
     }
     pub fn temporal_relation(&mut self, left: Value) -> Result<Value> {
         let past = self.has(|p| matches!(p, RelativePrefix(false)));
+        let range = self.has(|p| matches!(p, RangeMiddle));
         self.step();
         let amount = self.expression(JOIN)?;
         if left.kind() == Kind::Date
@@ -116,7 +117,14 @@ impl Reader<'_> {
         }
         let before = past || self.has(|p| matches!(p, RelativeSuffix(false)));
         if self.has(|p| matches!(p, RelativeSuffix(_))) {
+            let end = self.span();
             self.step();
+            // If the result must be a duration, the relation can
+            // introduce an endpoint relative to the supplied present.
+            if range && self.duration_group() {
+                let right = self.relative(amount, end, !before)?;
+                return self.range(left, right);
+            }
         }
         self.binary(
             if before {

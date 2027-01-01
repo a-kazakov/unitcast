@@ -276,6 +276,9 @@ impl Reader<'_> {
                     .get(1)
                     .is_some_and(|w| w.alt.has(|r| matches!(r, Meridiem(_) | Night))))
         {
+            // The written fraction of the preceding hour takes priority
+            // over a city with the same name before a destination.
+            self.penalty = self.penalty.saturating_sub(1);
             self.step();
             return Some(30);
         }
@@ -491,7 +494,17 @@ impl Reader<'_> {
         let explicit_target = self.has(|r| matches!(r, Production::Target))
             && !self.has(|r| matches!(r, ZoneFirst))
             && self.get(1).is_some_and(|w| w.alt.zone.is_some());
-        let zone = self.clock_zone(iso || day_adjacent)?;
+        let timestamp = self.words.get(..saved).is_some_and(|prefix| match prefix {
+            [.., marker] if marker.alt.has(|p| matches!(p, TimeSeparator)) => true,
+            [.., year, first, _, second, _] => {
+                year.token.text.len() == 4
+                    && year.token.value().is_some()
+                    && first.token.text == "-"
+                    && second.token.text == "-"
+            }
+            _ => false,
+        });
+        let zone = self.clock_zone(timestamp)?;
         let span = self.from(start);
         let clock_span = if explicit_target { literal } else { span };
         if invalid_half_day {
@@ -609,7 +622,9 @@ impl Reader<'_> {
                 || start_duration);
         if open
             && let Some([middle @ .., ask, _, end]) = self.words.get(self.at..)
-            && middle.iter().all(|w| w.alt.has(|r| matches!(r, UnitFirst)))
+            && middle
+                .iter()
+                .all(|w| w.alt.has(|r| matches!(r, UnitFirst | RangeEndSuffix)))
             && ask.alt.has(|r| matches!(r, UnitQuestion))
             && end.alt.has(|r| matches!(r, RangeEndSuffix))
         {

@@ -43,6 +43,7 @@ impl Analysis<'_> {
         let first = parser.search(q, sentence, large);
         if first.is_err()
             && (sentence.terms.len() < split.len() || sentence.compound)
+            && !sentence.has_complete_time_phrase()
             && let Ok(short) = parser.prepare(q, split, true)
             && let Ok(mut parsed) = parser.search(q, &short, large)
         {
@@ -526,15 +527,18 @@ impl Diagnosis {
             };
         }
         let priority = match error.reason {
-            InvalidNumber if complete => 0,
-            IncompatibleUnits if complete => 1,
-            Incomplete if complete => 2,
-            MissingOperator => 3,
-            TooComplex if complete => 4,
-            TooComplex => 6,
-            _ => 5,
+            // The primary reading may still be unfinished. A weaker
+            // reading of a unit incurs at least 3,000 in lexical cost.
+            Incomplete if complete && cost < 3000 => 0,
+            InvalidNumber if complete => 1,
+            IncompatibleUnits if complete => 2,
+            Incomplete if complete => 3,
+            MissingOperator => 4,
+            TooComplex if complete => 5,
+            TooComplex => 7,
+            _ => 6,
         };
-        let remaining = if priority == 5 || priority == 3 {
+        let remaining = if priority == 6 || priority == 4 {
             end.saturating_sub(error.span.start)
         } else {
             0

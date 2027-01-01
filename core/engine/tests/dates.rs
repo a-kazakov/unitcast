@@ -135,7 +135,11 @@ fn corrected_connector_preserves_all_place_choices() {
     let r = request("en");
     let first = engine(&["en", "sl"], "en");
     let other = engine(&["sl", "en"], "en");
-    for text in ["3 pm Columbus in London", "3 pm in Portland"] {
+    for text in [
+        "3 pm Columbus in London",
+        "3 pm in Portland",
+        "3 pm Portland in Birmingham",
+    ] {
         let expected = first.answer(text, &r);
         let actual = other.answer(text, &r);
         assert!(actual.many_targets);
@@ -160,6 +164,11 @@ fn place_names_can_coincide_with_calendar_and_clock_words() {
     );
     r.zone = "Europe/Berlin".into();
     r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+    let e = engine(&["en", "ko"], "en");
+    assert_eq!(
+        e.answer("오후 3시 반 뉴욕", &r).parsed.unwrap().text,
+        "December 30, 2026, 3:30 pm New York",
+    );
     let e = engine(&["en", "ro"], "en");
     assert_eq!(
         e.answer("cât e ceasul la Tokyo", &r).parsed.unwrap().text,
@@ -506,6 +515,60 @@ fn an_impossible_calendar_date_is_not_a_weekday_with_a_missing_operator() {
 }
 
 #[test]
+fn division_requires_elapsed_time_for_ambiguous_temporal_suffixes() {
+    for (code, grouped) in [
+        ("ko", "(1월 1일부터 3일 후) / 2"),
+        ("kn", "(ಜನವರಿ 1 ರಿಂದ 3 ದಿನಗಳ ನಂತರ) / 2"),
+        ("ml", "(ജനുവരി 1 മുതൽ 3 ദിവസം കഴിഞ്ഞ്) / 2"),
+    ] {
+        let r = request(code);
+        let e = engine(&[code], "en");
+        let reply = e.answer(grouped, &r);
+        let parsed = reply.parsed.as_ref().map(|p| p.text.as_str());
+        assert_eq!(
+            parsed,
+            Some("(December 29, 2026 + 3 days − January 1, 2027) ÷ 2"),
+            "{grouped}: {:?}",
+            reply.error
+        );
+        assert!(!reply.answers.is_empty());
+    }
+    let e = engine(&["ka"], "en");
+    let r = request("ka");
+    assert_eq!(
+        e.answer("(3 დღეში) / 2", &r).parsed.unwrap().text,
+        "3 days ÷ 2"
+    );
+}
+
+#[test]
+fn words_not_shared_with_timestamps_cannot_introduce_an_offset() {
+    let e = engine(&["fi"], "en");
+    let r = request("fi");
+    let parsed = e
+        .answer("ensi maanantaina 9:00-17:30", &r)
+        .parsed
+        .unwrap()
+        .text;
+    assert!(parsed.contains(" − "), "{parsed}");
+}
+
+#[test]
+fn explicit_endings_cannot_be_dropped_to_form_a_product_or_rate() {
+    for (code, text) in [
+        ("az", "74661 + 9-dan 17-yə qədər"),
+        ("kk", "40971:30-ға дейін неше минут қалды"),
+    ] {
+        let reply = engine(&[code], code).answer(text, &request(code));
+        assert_eq!(
+            reply.error.unwrap().reason,
+            unitcast::Reason::IncompatibleUnits,
+            "{text}"
+        );
+    }
+}
+
+#[test]
 fn a_range_marker_can_also_belong_to_an_unfinished_expression() {
     for (language, text, last) in [
         ("es", "de 33406 a 17 h", "h"),
@@ -514,11 +577,27 @@ fn a_range_marker_can_also_belong_to_an_unfinished_expression() {
         ("ru", "с 23474 до 17 ч", "ч"),
         ("bn", "96122 থেকে 17 পর্যন্ত", "পর্যন্ত"),
         ("pa", "4453 ਤੋਂ ਸ਼ਾਮ 5 ਵਜੇ ਤੱਕ", "ਤੱਕ"),
+        ("hi", "52583 से शाम 5 बजे तक", "तक"),
     ] {
         let result = engine(&[language], language).answer(text, &request(language));
         let error = result.error.unwrap();
         assert_eq!(error.reason, unitcast::Reason::Incomplete, "{text}");
         assert_eq!(error.span.text(text), Some(last), "{text}");
+    }
+}
+
+#[test]
+fn an_explicit_clock_prefix_is_not_split_to_make_a_quotient() {
+    for (code, text) in [
+        ("es", "(mañana a las 15) / 20100"),
+        ("sq", "(nesër në orën 15:00) / 59830"),
+    ] {
+        let reply = engine(&[code], code).answer(text, &request(code));
+        assert_eq!(
+            reply.error.unwrap().reason,
+            unitcast::Reason::IncompatibleUnits,
+            "{text}"
+        );
     }
 }
 

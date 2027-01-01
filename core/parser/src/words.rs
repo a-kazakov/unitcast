@@ -35,6 +35,29 @@ pub(crate) struct Sentence {
     pub compound: bool,
     pub language_count: usize,
 }
+
+impl Sentence {
+    /// Splitting a recognized clock phrase into unrelated shorter words
+    /// must not reinterpret a failed date calculation into ordinary arithmetic.
+    pub fn has_complete_time_phrase(&self) -> bool {
+        let has =
+            |term: &Term, role: fn(Production) -> bool| term.options.iter().any(|a| a.has(role));
+        self.terms.last().is_some_and(|end| {
+            end.token.text.contains(' ')
+                && has(end, |p| matches!(p, Production::RangeEndSuffix))
+                && self
+                    .terms
+                    .iter()
+                    .any(|w| has(w, |p| matches!(p, Production::RangeStartSuffix)))
+        }) || self.terms.windows(3).any(|group| {
+            matches!(group, [day, marker, hour]
+                if marker.token.text.contains(' ')
+                    && has(day, |p| matches!(p, Production::RelativeDay))
+                    && has(marker, |p| matches!(p, Production::ClockPrefix))
+                    && hour.token.value().is_some())
+        })
+    }
+}
 struct Phrase {
     token: Token,
     languages: BTreeSet<String>,
@@ -1048,15 +1071,39 @@ impl Parser {
             && hour.token.value().is_some()
             && minute.token.value().is_some()
             && middle.iter().all(|t| {
-                t.options
-                    .iter()
-                    .any(|a| a.has(|r| matches!(r, Production::UnitFirst)))
+                t.options.iter().any(|a| {
+                    a.has(|r| matches!(r, Production::UnitFirst | Production::RangeEndSuffix))
+                })
             })
             && unit.options.iter().any(|o| o.unit.is_some())
             && ask.options.iter().any(question)
             && end.options.iter().any(suffix)
         {
             ask.options.retain(question);
+            end.options.retain(suffix);
+        }
+        // A pair of marked hours names a range. Dropping only the
+        // closing particle could make the opening a multiplication.
+        let start = |a: &Alternative| a.has(|p| matches!(p, Production::RangeStartSuffix));
+        if let Some((end, earlier)) = terms.split_last_mut()
+            && end.options.iter().any(suffix)
+            && let Some(index) = earlier
+                .iter()
+                .rposition(|term| term.options.iter().any(start))
+            && index
+                .checked_sub(1)
+                .and_then(|i| earlier.get(i))
+                .is_some_and(|t| t.token.value().is_some())
+            && let Some([marker, tail @ ..]) = earlier.get_mut(index..)
+            && tail.iter().any(|t| t.token.value().is_some())
+            && tail.iter().all(|t| {
+                t.token.value().is_some()
+                    || t.options.iter().any(|a| {
+                        a.has(|p| matches!(p, Production::Meridiem(_) | Production::ClockSuffix))
+                    })
+            })
+        {
+            marker.options.retain(start);
             end.options.retain(suffix);
         }
         disambiguate_connectors(&mut terms);
