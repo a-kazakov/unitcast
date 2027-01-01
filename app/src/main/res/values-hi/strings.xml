@@ -12,7 +12,6 @@
     <string name="copy_number">केवल संख्या</string>
     <string name="copy_exact">सटीक मान</string>
     <string name="copy_with_units">इकाई के साथ संख्या</string>
-    <string name="copy_with_names">इकाइयों के पूरे नाम के साथ</string>
     <string name="copy_formatted">फ़ॉर्मैट किया हुआ</string>
     <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 दशमलव स्थान</string>

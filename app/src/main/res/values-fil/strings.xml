@@ -12,7 +12,6 @@
     <string name="copy_number">Numero lang</string>
     <string name="copy_exact">Eksaktong halaga</string>
     <string name="copy_with_units">Numero na may yunit</string>
-    <string name="copy_with_names">May buong pangalan ng yunit</string>
     <string name="copy_formatted">Naka-format</string>
     <string name="copy_iso_utc">ISO 8601 sa UTC</string>
     <string name="copy_decimals">10 decimal place</string>

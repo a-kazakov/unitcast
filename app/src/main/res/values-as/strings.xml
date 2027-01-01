@@ -12,7 +12,6 @@
     <string name="copy_number">কেৱল সংখ্যা</string>
     <string name="copy_exact">সঠিক মান</string>
     <string name="copy_with_units">এককৰ সৈতে সংখ্যা</string>
-    <string name="copy_with_names">এককৰ সম্পূৰ্ণ নামৰ সৈতে</string>
     <string name="copy_formatted">সজোৱা ৰূপত</string>
     <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 দশমিক স্থান</string>

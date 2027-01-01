@@ -12,7 +12,6 @@
     <string name="copy_number">Faqat son</string>
     <string name="copy_exact">Aniq qiymat</string>
     <string name="copy_with_units">Birliklari bilan son</string>
-    <string name="copy_with_names">Birliklarning toʻliq nomlari bilan</string>
     <string name="copy_formatted">Formatlangan</string>
     <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">Verguldan keyin 10 ta raqam</string>
