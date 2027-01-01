@@ -305,6 +305,8 @@ impl Catalog {
                 }
             }
             let unit = CatalogUnit {
+                // Each kind of thing counted names its own base dimension.
+                counted: dimension == Dimension::base(&row.id),
                 id: row.id,
                 dimension,
                 size_rank: 0,
@@ -326,6 +328,7 @@ impl Catalog {
                 prefixed.id = format!("{}{}", prefix.id, unit.id);
                 prefixed.usual = unit.usual.as_ref().map(|id| format!("{}{id}", prefix.id));
                 prefixed.part = None;
+                prefixed.counted = false;
                 let mut length = length.clone();
                 if let Some(info) = &mut length {
                     info.days = (&info.days).mul(&prefix.factor);

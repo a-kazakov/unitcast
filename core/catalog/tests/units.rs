@@ -65,6 +65,18 @@ fn independent_definitions() {
 }
 
 #[test]
+fn counted_things_have_no_physical_measure() {
+    let catalog = Catalog::load().unwrap();
+    let counted: Vec<_> = catalog
+        .units
+        .iter()
+        .filter(|u| u.counted)
+        .map(|u| u.id.as_str())
+        .collect();
+    assert_eq!(counted, ["person", "user", "item", "token", "piece"]);
+}
+
+#[test]
 fn consistent_units() {
     let catalog = Catalog::load().unwrap();
     let unit = |id| catalog.unit(id).unwrap();

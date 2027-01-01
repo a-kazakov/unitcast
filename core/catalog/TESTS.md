@@ -13,6 +13,7 @@ Rust tests are in `tests/`. The English spelling checks use the original collisi
 | UnitDataTest · every unit has a positive size | `units::consistent_units` |
 | UnitDataTest · a factor that refers to other units has the dimension of the unit | `units::formulas_agree_with_dimensions` |
 | UnitDataTest · every unit of angles without a prefix is one that an open angle can have | `units::consistent_units` |
+| UnitDataTest · things that people count are no measures | `units::counted_things_have_no_physical_measure` |
 | UnitDataTest · an implied rate has the dimension of its unit | `units::consistent_units` |
 | UnitDataTest · units are ranked by size | `units::consistent_units` |
 | UnitDataTest · a prefix multiplies the size | `units::consistent_units` |
