@@ -90,6 +90,9 @@ gribble pere 20 blips	20 blips ÷ 1000 FRB
 20 blips 5 zorks daure	20 blips ÷ 5 zorks
 20 blips/zork 5 zorks daure	20 blips/zork × 5 zorks
 20 blips 5 blips/zork rapide	20 blips ÷ 5 blips/zork
+12 * 20 blips 5 blips/zork rapide	12 × 20 blips ÷ 5 blips/zork
+3 8000 blips rapide 20% rabato	Syntax: %
+zork pere 5 blips 8 blips rapide 20% rabato	(5 blips ÷ 8 blips)/zork − 20% × (5 blips ÷ 8 blips)/zork
 5 blips/zork for 20 blips	20 blips ÷ 5 blips/zork
 5 blips/zork at 20 blips	20 blips ÷ 5 blips/zork
 5 blips/zork at 3 zorks	5 blips/zork × 3 zorks

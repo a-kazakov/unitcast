@@ -24,7 +24,7 @@ pub(super) fn rule() -> Rule {
         .bind("of-reversed", ReverseScale)
         .bind("off", OptionalDecrease)
         .bind("of-reversed", Infix(PHRASE, PHRASE, |_| Action::Multiply))
-        .bind("of-after", SuffixRelation(|_| Action::Multiply))
+        .bind("of-after", SuffixRelation(PHRASE, |_| Action::Multiply))
         .bind(
             "off",
             Infix(PHRASE, PHRASE, |f| {

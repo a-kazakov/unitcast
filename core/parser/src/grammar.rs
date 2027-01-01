@@ -472,6 +472,13 @@ impl<'a> Reader<'a> {
         let start = self.at;
         let mut left = self.primary()?;
         let mut pending_sides = Vec::new();
+        let mut suffix_end = None;
+        // A leading divisor can take a ratio as its numerator.
+        let in_numerator = min == PHRASE
+            && start
+                .checked_sub(1)
+                .and_then(|i| self.words.get(i))
+                .is_some_and(|word| word.alt.has(|p| matches!(p, UnitFirst)));
         while let Some(w) = self.word() {
             if self.list_argument && min == UNARY && w.alt.has(|p| matches!(p, TargetList)) {
                 break;
@@ -486,7 +493,7 @@ impl<'a> Reader<'a> {
                         || next.alt.has(|p| {
                             matches!(
                                 p,
-                                JoinUnits | Infix(..) | Production::Target | SuffixRelation(_)
+                                JoinUnits | Infix(..) | Production::Target | SuffixRelation(..)
                             )
                         })
                 })
@@ -669,7 +676,7 @@ impl<'a> Reader<'a> {
             if min <= PHRASE
                 && !left.moment()
                 && w.alt
-                    .has(|p| matches!(p, SuffixRelation(_) | RangeStartSuffix))
+                    .has(|p| matches!(p, SuffixRelation(..) | RangeStartSuffix))
                 && self
                     .get(1)
                     .is_some_and(|v| v.token.value().is_some() || v.alt.number_word().is_some())
@@ -1296,6 +1303,23 @@ impl<'a> Reader<'a> {
                         && self.has(|p| matches!(p, OptionalDecrease))
                         && self.next_target()
                 {
+                    // An adjacent discount binds more tightly than a
+                    // postposed relation. It can follow only after the
+                    // ratio becomes the numerator of a new amount.
+                    if suffix_end == Some(saved) {
+                        let mark = self
+                            .words
+                            .get(saved.saturating_add(1))
+                            .filter(|w| w.alt.has(|p| matches!(p, Percentage)));
+                        if in_numerator && left.plain() {
+                            self.at = saved;
+                            break;
+                        }
+                        return Err(error(
+                            Reason::Syntax,
+                            mark.map_or(rhs.span(), |w| w.token.span),
+                        ));
+                    }
                     // A following discount adjusts a function's result.
                     if min == UNARY
                         && start
@@ -1321,8 +1345,8 @@ impl<'a> Reader<'a> {
                 let facts = self.facts(&left, &rhs);
                 let post = self.word().and_then(|w| {
                     w.alt.roles().find_map(|(p, _)| {
-                        if let SuffixRelation(f) = p {
-                            Some(f)
+                        if let SuffixRelation(level, f) = p {
+                            Some((level, f))
                         } else {
                             None
                         }
@@ -1344,8 +1368,10 @@ impl<'a> Reader<'a> {
                     self.at = saved;
                     return Err(self.failure(Reason::MissingOperator));
                 }
-                if min > CONVERSION && post.is_some_and(|apply| apply(&facts) == Action::Share) {
-                    // A postposed percentage question takes the entire sum.
+                if post.is_some_and(|(level, _)| {
+                    min > level && !(in_numerator && level == PRODUCT && facts.same)
+                }) {
+                    // A suffix applies at the same level as the corresponding infix.
                     self.at = saved;
                     break;
                 }
@@ -1355,9 +1381,10 @@ impl<'a> Reader<'a> {
                 {
                     self.penalty = self.penalty.saturating_sub(100);
                 }
-                let action = if let Some(f) = post {
+                let action = if let Some((_, f)) = post {
                     let makes_total = self.has(|r| matches!(r, MakesTotal));
                     self.step();
+                    suffix_end = Some(self.at);
                     if makes_total && (left.each || rhs.each) {
                         left = self.total_each(left, rhs)?;
                         continue;

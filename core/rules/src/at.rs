@@ -8,7 +8,7 @@ pub(super) fn rule() -> Rule {
         .bind("at", MakesTotal)
         .bind("at-after", MakesTotal)
         .bind("at", Infix(PRODUCT, PHRASE, apply))
-        .bind("at-after", SuffixRelation(apply))
+        .bind("at-after", SuffixRelation(PRODUCT, apply))
 }
 
 fn apply(f: &Facts) -> Action {

@@ -9,7 +9,7 @@ pub(super) fn rule() -> Rule {
         .bind("for", MakesTotal)
         .bind("for-after", MakesTotal)
         .bind("for", Infix(PRODUCT, PHRASE, apply))
-        .bind("for-after", SuffixRelation(apply))
+        .bind("for-after", SuffixRelation(PRODUCT, apply))
 }
 
 fn apply(f: &Facts) -> Action {

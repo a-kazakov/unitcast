@@ -57,7 +57,7 @@ pub enum Production {
     Infix(u8, u8, fn(&Facts) -> Action),
     /// A relation at product precedence can alternatively bind whole sums.
     WholeSums,
-    SuffixRelation(fn(&Facts) -> Action),
+    SuffixRelation(u8, fn(&Facts) -> Action),
     Adjacent(u8, fn(&Facts) -> Action),
     MixedNumeral,
     WrittenNumeral,

@@ -11,7 +11,7 @@ pub(super) fn rule() -> Rule {
             "share-after",
             Infix(CONVERSION, SUM, |_| Action::ReverseShare),
         )
-        .bind("share-after", SuffixRelation(|_| Action::Share))
+        .bind("share-after", SuffixRelation(CONVERSION, |_| Action::Share))
         .bind("out-of", Infix(PHRASE, PHRASE, |_| Action::Divide))
         .bind("of", ShareJoin)
 }
