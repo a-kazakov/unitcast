@@ -942,10 +942,11 @@ impl<'a> Reader<'a> {
                 {
                     rhs = rate;
                 }
+                let at_end = self.word().is_none() || self.is(")");
                 let facts = self.facts(&left, &rhs);
                 if w.alt.multiple
                     && facts.reverse_cancels
-                    && self.word().is_none()
+                    && at_end
                     && (!facts.left_rate || w.alt.has(|p| matches!(p, LeadingRate)))
                     && w.alt.has(|r| matches!(r, LeadingRate | Lasting))
                 {
@@ -970,7 +971,7 @@ impl<'a> Reader<'a> {
                     && (w.alt.has(|p| matches!(p, LeadingRate))
                         || !self.word().is_some_and(|t| t.alt.multiple))
                 {
-                    let single_rate = (self.word().is_none() || self.is(")")
+                    let single_rate = (at_end
                         || self.target_start(false) && self.get(1).is_none_or(|w| w.token.text == ")"))
                         && min == CONVERSION
                         && self
@@ -989,7 +990,7 @@ impl<'a> Reader<'a> {
                         && (w.alt.has(|r| matches!(r, Lasting | LeadingRate)))
                     {
                         weights::SINGLE_RATE
-                    } else if facts.reverse_cancels && facts.exact_below && self.word().is_none() {
+                    } else if facts.reverse_cancels && facts.exact_below && at_end {
                         weights::EXACT_DIVISOR
                     } else {
                         weights::CANCELLATION
@@ -1041,6 +1042,20 @@ impl<'a> Reader<'a> {
                     })
                 {
                     self.penalty = self.penalty.saturating_sub(weights::CURRENCY_RATE);
+                }
+                // A written denominator takes precedence over supplying
+                // the count's unit and starting a second prefixed amount.
+                if action == Action::UnitPrice
+                    && self.is("/")
+                    && let (Some(name), Some(amount)) = (self.get(1), self.get(2))
+                    && name.alt.unit.is_some()
+                    && self.prefix_amount(2)
+                    && self
+                        .parser
+                        .entries(&folded_key(&name.token.text))
+                        .any(|(_, unit)| unit.written_after && !unit.written_before)
+                {
+                    return Err(error(Reason::MissingOperator, amount.token.span));
                 }
                 if action == Action::UnitPrice
                     && w.alt.multiple
