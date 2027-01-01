@@ -353,6 +353,22 @@ fn all_languages_build_a_complete_lexicon() {
             .unwrap_or_else(|err| panic!("{code}: {err:?}"));
         assert!(data.spellings.len() > catalog.units.len(), "{code}");
         assert!(data.spellings.iter().all(|s| !s.text.is_empty()), "{code}");
+        for word in data
+            .languages
+            .iter()
+            .flat_map(|l| &l.roles)
+            .filter(|w| w.role == "how-many-unit")
+        {
+            let duration = &data.units[&data.clock].dimension;
+            assert!(
+                data.spellings.iter().any(|s| {
+                    s.text == word.phrase
+                        && catalog.dimension(&s.reading.factors).as_ref() == Some(duration)
+                }),
+                "{code}: {} must also name a duration",
+                word.phrase
+            );
+        }
         for word in data.languages.iter().flat_map(|l| &l.number_words) {
             if !word.value.is_integer() {
                 use unitcast_parser::NumberWordKind::{Fraction, Unit};
