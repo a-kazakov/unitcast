@@ -748,11 +748,12 @@ impl Parser {
         (!names.is_empty()).then_some(names)
     }
 
-    // Keep a localized spelling whole unless reading its two factors
-    // independently gives the same units. Only then can the conversion
-    // safely explore other meanings of those factors.
+    // Split only an unambiguous rate whose factors have the same
+    // preferred readings in isolation. Otherwise the language of the
+    // full spelling can decide between competing meanings.
     fn same_rate(&self, q: &Query, name: &str, numerator: &Token, denominator: &Token) -> bool {
-        let Some(rate) = self.spellings(name, q).first().copied() else {
+        let rates = self.spellings(name, q);
+        let [rate] = rates.as_slice() else {
             return false;
         };
         let same = |token: &Token, above: bool| {
@@ -1378,14 +1379,15 @@ impl Parser {
         if options.iter().any(|a| a.uses.iter().any(prefix)) {
             // Spaces on both sides of a sign separate two operands.
             // A target cannot take the following amount as an argument.
-            let separated_sign = next
-                .is_some_and(|p| p.token.space && matches!(p.token.text.as_str(), "+" | "-"))
-                && following.is_some_and(|p| p.token.space);
             let target = previous.is_some_and(|term| {
                 term.options
                     .iter()
                     .any(|a| a.has(|p| matches!(p, Production::Target)))
             });
+            let signed = next.is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"));
+            let separated_sign = signed
+                && next.is_some_and(|p| p.token.space)
+                && following.is_some_and(|p| p.token.space);
             let operand = previous.is_none_or(|term| {
                 let role =
                     |accept: fn(Production) -> bool| term.options.iter().any(|a| a.has(accept));
@@ -1428,7 +1430,7 @@ impl Parser {
             let prefix_unit = spellings.any(|s| s.written_before);
             if next.is_some_and(|p| p.token.text == "(") {
                 options.retain(|a| a.unit.is_none());
-            } else if shared && (!operand || prefix_unit) || separated_sign && (shared || target) {
+            } else if shared && (!operand || prefix_unit || separated_sign) || target && signed {
                 options.retain_mut(|a| {
                     let used = a.uses.is_empty();
                     a.uses.retain(|s| !prefix(s));

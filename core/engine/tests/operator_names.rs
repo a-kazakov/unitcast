@@ -34,8 +34,15 @@ fn a_conversion_target_cannot_call_a_function_on_the_following_sign() {
                     reply.parsed
                 );
             }
-            let reply = reader.answer(&format!("5 min {connector} sec + 10"), &settings);
-            assert!(reply.error.is_some(), "{active:?}: {:?}", reply.parsed);
+            for suffix in [" + 10", " +10", "+10"] {
+                let text = format!("5 min {connector} sec{suffix}");
+                let reply = reader.answer(&text, &settings);
+                assert!(
+                    reply.error.is_some(),
+                    "{active:?} {text}: {:?}",
+                    reply.parsed
+                );
+            }
         }
     }
 }
@@ -66,6 +73,8 @@ fn a_local_rate_spelling_keeps_its_dimension_alongside_english() {
         ("be", "120 км/г у міль/г", "74,56 mph"),
         ("da", "240 km ved 80 km/t", "3 h"),
         ("mk", "120 ден/кг по 2,5 кг", "300,00 MKD"),
+        ("tr", "120 km/s kaç mil/saat", "74,56 mph"),
+        ("tr", "60 km/s hızla 240 km", "4 h"),
     ] {
         for active in [[language, "en"], ["en", language]] {
             let reader = engine(&active, "en");
