@@ -1284,7 +1284,7 @@ impl Parser {
         }
         // A numeric divisor of a constant or the last count of a mixed
         // quantity can finish the value before the conversion word.
-        let quotient = matches!(terms, [.., numerator, op, _] if op.token.text == "/"
+        let quotient = matches!(terms, [.., numerator, operator, _] if operator.token.text == "/"
             && numerator.options.iter().any(|a| a.uses.iter().any(|s| matches!(s, Sense::Constant(_)))));
         if next.token.text == phrase.token.text {
             options.retain(|o| !weaker(o));
