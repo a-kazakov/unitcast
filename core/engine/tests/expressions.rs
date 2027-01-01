@@ -362,7 +362,7 @@ fn a_price_per_count_is_complete_before_the_next_multiplier() {
         (
             "en",
             "1000 tokens at $3 per million tokens * $20",
-            "0.12 USD²",
+            "0.06 USD²",
         ),
     ]);
 }
