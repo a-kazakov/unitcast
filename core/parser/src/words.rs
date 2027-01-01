@@ -135,7 +135,14 @@ impl Parser {
     // A longer expression for the current time or a place may span a
     // complete unit and the next connector, in either order. Keep the
     // connector when neighboring amounts already call for a quotient.
-    fn crosses_join(&self, rest: &[Token], n: usize, key: &str, phrases: &[Phrase]) -> bool {
+    fn crosses_join(
+        &self,
+        group: &[Token],
+        following: Option<&Token>,
+        key: &str,
+        phrases: &[Phrase],
+    ) -> bool {
+        use Production::*;
         let previous = phrases.last();
         let has = |word: &str, test: fn(Production) -> bool| self.role_in(&folded_key(word), test);
         // When a notation phrase already contains a conversion word,
@@ -158,10 +165,8 @@ impl Parser {
         {
             // A fractional suffix extends the preceding amount even
             // when the suffix and unit also have a collective name.
-            if self.words.get(article).is_some_and(|ws| {
-                ws.iter()
-                    .any(|w| matches!(w.sense, Sense::Role(Production::PartSuffix, _)))
-            }) && self.entries(part).next().is_some()
+            if self.role_in(article, |r| matches!(r, PartSuffix))
+                && self.entries(part).next().is_some()
                 && self
                     .entries(key)
                     .any(|(_, unit)| !unit.reading.count.is_integer())
@@ -169,34 +174,25 @@ impl Parser {
                 return true;
             }
             let fraction = |name: &str| {
-                self.words.get(name).is_some_and(|ws| {
-                    ws.iter().any(|w|
-                 matches!(&w.sense, Sense::Number(num) if num.kind==NumberWordKind::Fraction))
-                })
+                self.has_sense(
+                    name,
+                    |s| matches!(s,Sense::Number(num) if num.kind==NumberWordKind::Fraction),
+                )
             };
-            if fraction(key)
+            if self.role_in(article, |r| matches!(r, UnitQuestion))
+                && fraction(key)
                 && fraction(part)
-                && self.words.get(article).is_some_and(|ws| {
-                    ws.iter()
-                        .any(|w| matches!(w.sense, Sense::Role(Production::UnitQuestion, _)))
-                })
             {
                 return true;
             }
         }
-        if n != 2
-            || previous.is_none()
+        let [first, next] = group else { return false };
+        if previous.is_none()
             || self.joins_units(key)
-            || rest.get(n).is_some_and(|next| next.value().is_some())
+            || following.is_some_and(|t| t.value().is_some())
         {
             return false;
         }
-        let Some(first) = rest.first() else {
-            return false;
-        };
-        let Some(next) = rest.get(1) else {
-            return false;
-        };
         if !next.space {
             // A written power may follow a unit which also connects
             // two amounts. Keep the separate readings of that symbol.
@@ -213,7 +209,7 @@ impl Parser {
             && has(&next.text, |r| matches!(r, Production::RangeEndSuffix))
             // Only at the end of the input can the complete spelling
             // of the unit already include the closing word.
-            && (rest.get(n).is_some()
+            && (following.is_some()
                 || !matches!(phrases,[..,deadline,_] if has(&deadline.token.text, |r|matches!(r,Production::RangeEndSuffix)))
                     && !phrases.iter().any(|p| p.token.text == "-" || has(&p.token.text,|r|matches!(r,Production::RangeMiddle))))
             && self.entries(key).any(|(_, unit)| {
@@ -223,20 +219,11 @@ impl Parser {
         {
             return true;
         }
-        let role = self.words.get(key).is_some_and(|senses| {
-            senses.iter().any(|w| {
-                matches!(
-                    w.sense,
-                    Sense::Role(
-                        Production::CurrentMoment
-                            | Production::ClockPrefix
-                            | Production::ZoneFirst
-                            | Production::RelativeDay
-                            | Production::LeadingRate,
-                        _
-                    )
-                )
-            })
+        let role = self.role_in(key, |r| {
+            matches!(
+                r,
+                CurrentMoment | ClockPrefix | ZoneFirst | RelativeDay | LeadingRate
+            )
         });
         if !role
             && !self
@@ -255,7 +242,7 @@ impl Parser {
         }
         self.entries(&left).next().is_some()
             && self.joins_units(&right)
-            && rest.get(n).is_some_and(|after| {
+            && following.is_some_and(|after| {
                 let key = folded_key(&after.text);
                 self.entries(&key).next().is_some() || self.joins_units(&key)
             })
@@ -460,12 +447,7 @@ impl Parser {
             end: span.start,
         };
         let marker = prefix.text(text)?;
-        if !self
-            .words
-            .get(&folded_key(marker))?
-            .iter()
-            .any(|w| matches!(w.sense, Sense::Role(Production::JoinUnits, _)))
-        {
+        if !self.role_in(&folded_key(marker), |r| matches!(r, Production::JoinUnits)) {
             return None;
         }
         let mut first = token.clone();
@@ -850,19 +832,22 @@ impl Parser {
                         // A localized rate can have independently ambiguous
                         // factors. Search those together with the other units.
                         if languages.len() > 1
-                            && let [top, join, bottom, tail @ ..] = group
+                            && let [numerator, join, denominator, tail @ ..] = group
                             && join.text == "/"
                             && (tail.is_empty() || matches!(tail, [power,_] if power.text=="^"))
-                            && self.entries(&folded_key(&top.text)).next().is_some()
-                            && self.entries(&folded_key(&bottom.text)).next().is_some()
+                            && self.entries(&folded_key(&numerator.text)).next().is_some()
+                            && self
+                                .entries(&folded_key(&denominator.text))
+                                .next()
+                                .is_some()
                         {
-                            rate_end = bottom.span.end;
+                            rate_end = denominator.span.end;
                             ratio.get_or_insert_with(|| self.known_languages(&text, false));
                             continue;
                         }
                         if n > 1 {
                             let next = rest.get(n);
-                            if self.crosses_join(rest, n, &folded, &phrases)
+                            if self.crosses_join(group, next, &folded, &phrases)
                                 || self.separates_words(&phrases, group, next, &folded, numbered)
                             {
                                 continue;
@@ -1242,31 +1227,24 @@ impl Parser {
         if phrase.languages.len() > 1 {
             Self::contested_connector(options, phrase, terms.last(), next);
         }
-        if before && next.is_some() && options.iter().any(|o| o.unit.is_some()) {
-            let weaker =
-                |o: &Alternative| o.weaker_word && o.has(|r| matches!(r, Production::Target));
-            if options.iter().any(weaker) {
-                if next.is_some_and(|n| n.token.text == phrase.token.text) {
-                    // The repeated connector already has a position
-                    // after the quantity, so the first name measures it.
-                    options.retain(|o| !weaker(o));
-                } else if self.implied_part(terms, &phrase.token.text)
-                    && next
-                        .is_some_and(|n| self.entries(&folded_key(&n.token.text)).next().is_some())
-                {
-                    // An amount attached to the larger unit already
-                    // implies its smaller part. The shared symbol
-                    // before another unit introduces the target.
-                    for o in options.iter_mut().filter(|o| weaker(o)) {
-                        o.cost = o.cost.saturating_sub(100_000);
-                    }
-                } else if matches!(terms, [.., operator, _] if operator.token.text == "^") {
-                    // An exponent ends the value. A unit of the
-                    // preferred language can now start the target list.
-                    for o in options {
-                        o.list_member |= o.unit.is_some();
-                    }
-                }
+        let Some(next) = next else { return };
+        let weaker = |o: &Alternative| o.weaker_word && o.has(|r| matches!(r, Production::Target));
+        if !before || !options.iter().any(weaker) || !options.iter().any(|o| o.unit.is_some()) {
+            return;
+        }
+        // After a number prefer the unit. The connector still wins when
+        // that number is the implicit smaller part of a mixed quantity.
+        if next.token.text == phrase.token.text {
+            options.retain(|o| !weaker(o));
+        } else if self.implied_part(terms, &phrase.token.text)
+            && self.entries(&folded_key(&next.token.text)).next().is_some()
+        {
+            for option in options.iter_mut().filter(|o| weaker(o)) {
+                option.cost = option.cost.saturating_sub(100_000);
+            }
+        } else if matches!(terms,[..,operator,_] if operator.token.text=="^") {
+            for option in options {
+                option.list_member |= option.unit.is_some();
             }
         }
     }
