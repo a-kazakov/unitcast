@@ -1351,3 +1351,87 @@ fn a_prefix_that_can_also_mean_per_keeps_the_denominator_readings() {
     }
     assert!(e.answer("1 kg פאונד", &request("en")).readings.is_empty());
 }
+
+#[test]
+fn compatible_units_remain_selectable_beside_another_language() {
+    for (active, query, reading, wanted) in [
+        (
+            ["en", "az"],
+            "sec in min",
+            "1*arcsecond^1",
+            "1000 radians → arcseconds",
+        ),
+        (
+            ["az", "en"],
+            "sec in min",
+            "1*arcsecond^1",
+            "1000 radians → arcseconds",
+        ),
+        (
+            ["es", "en"],
+            "400 m at 4 min/km",
+            "1*minute^1",
+            "400 minutes",
+        ),
+        (
+            ["gl", "en"],
+            "400 m at 4 min/km",
+            "1*minute^1",
+            "400 minutes",
+        ),
+        (
+            ["en", "es"],
+            "400 m at 4 min/km",
+            "1*minute^1",
+            "400 minutes",
+        ),
+        (
+            ["en", "gl"],
+            "400 m at 4 min/km",
+            "1*minute^1",
+            "400 minutes",
+        ),
+        (
+            ["it", "en"],
+            "5 GB in 10 min in Mbps",
+            "1*gibibyte^1",
+            "5 gibibytes",
+        ),
+    ] {
+        let e = engine(&active, "en");
+        let mut r = request("en");
+        let response = e.answer(query, &r);
+        let pick = response
+            .menus
+            .iter()
+            .find(|m| m.options.iter().any(|o| o.reading == reading));
+        assert!(pick.is_some(), "{active:?} {query} missing {reading}");
+        let span = pick.unwrap().span;
+        r.picks.push(unitcast::Pick {
+            start: span.start,
+            end: span.end,
+            reading: reading.into(),
+            default: false,
+        });
+        let restored = e.answer(query, &r);
+        assert!(!restored.answers.is_empty(), "{active:?} {query}");
+        assert!(
+            restored.parsed.unwrap().text.contains(wanted),
+            "{active:?} {query}"
+        );
+    }
+}
+
+#[test]
+fn an_attached_unit_power_cannot_negate_a_quantity_after_a_connector() {
+    for languages in [["en", "sl"], ["sl", "en"]] {
+        let e = engine(&languages, "en");
+        let r = request("en");
+        let query = "10 TB in S3 at 0.023 USD/GB";
+        assert_eq!(
+            e.answer(query, &r).error.map(|e| e.reason),
+            Some(unitcast::Reason::IncompatibleUnits),
+            "{languages:?} {query}"
+        );
+    }
+}
