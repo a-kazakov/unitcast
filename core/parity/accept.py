@@ -1,3 +1,4 @@
+from rate_chains import rate_chain
 from spoons import correction as spoon_size
 from scale_phrase import scale_phrase
 from spoken_operands import spoken_operand
@@ -109,4 +110,6 @@ def classify(req, old, new, section=None):
         return "accepted", "recorded_choice"
     if label := presentation(req, old, new):
         return "accepted", label
+    if section == "soup" and rate_chain(req, old, new):
+        return "accepted", "rate_chain"
     return "open", ""
