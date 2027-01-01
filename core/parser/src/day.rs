@@ -57,6 +57,20 @@ impl Reader<'_> {
             if day.is_none() && (question || offset.is_some()) {
                 day = Some((self.span(), question, offset.unwrap_or_default()));
                 self.step();
+                // A full question for today can include a local hour.
+                // Project the resulting moment into any destination
+                // before selecting its civil date.
+                if question
+                    && place.is_none()
+                    && !timed
+                    && let Some(clock) = self.leading_clock(true)?
+                {
+                    let date = self.relative_day(start, 0, None)?;
+                    let moment = self.combine_moment(date, clock)?;
+                    return self
+                        .convert(moment, crate::Target::Day(None), self.from(start))
+                        .map(Some);
+                }
             } else if self.has(|r| matches!(r, CurrentMoment)) {
                 timed = true;
                 self.step();

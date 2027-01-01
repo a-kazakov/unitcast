@@ -781,6 +781,33 @@ fn a_day_of_month_followed_by_a_clock_is_not_a_leading_rate() {
 }
 
 #[test]
+fn a_question_for_today_includes_the_following_clock_before_selecting_the_weekday() {
+    let r = request("en");
+    for (code, query, day) in [
+        (
+            "ca",
+            "quin dia és avui les 9 del matí a Londres",
+            "Tuesday, December 29, 2026",
+        ),
+        (
+            "is",
+            "hvaða dagur er í dag klukkan hálf þrjú",
+            "Tuesday, December 29, 2026",
+        ),
+        (
+            "it",
+            "che giorno è oggi le 5 del pomeriggio a Madrid",
+            "Wednesday, December 30, 2026",
+        ),
+    ] {
+        let e = engine(&[code], "en");
+        let a = e.answer(query, &r);
+        assert_eq!(a.answers.len(), 1, "{query}: {:?}", a.error);
+        assert_eq!(a.answers[0].text, day);
+    }
+}
+
+#[test]
 fn weekday_questions_name_the_date_and_the_answer_can_be_read_back() {
     for (code, query, day) in [
         (
