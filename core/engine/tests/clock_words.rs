@@ -431,15 +431,15 @@ fn a_year_before_a_roman_target_is_a_real_number() {
 
 #[test]
 fn a_bare_clock_can_end_a_range_even_with_an_optional_article() {
-    let text = "(mañana a las 15:00) / 41123";
+    let text = "de las 9:00 a las 15:00";
     let e = engine(&["es"], "en");
     let answer = e.answer(text, &request("en"));
     let parsed = answer.parsed.unwrap();
-    assert_eq!(
-        parsed.text,
-        "(December 29, 2026, 3:00 pm Pacific − December 30, 2026) ÷ 41,123"
-    );
+    assert_eq!(parsed.text, "3:00 pm − 9:00 am");
     assert_eq!(parsed.segments[0].source.text(text), Some("15:00"));
+
+    let grouped = e.answer("(mañana a las 15:00) / 41123", &request("en"));
+    assert_eq!(grouped.error.unwrap().reason, Reason::IncompatibleUnits);
 }
 
 #[test]
