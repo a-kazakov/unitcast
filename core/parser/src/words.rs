@@ -628,24 +628,27 @@ impl Parser {
                                     matches!(w.sense, Sense::Role(Production::LeadingRate, _))
                                 })
                             })
-                            && (self.words.get(&folded_key(&first.text)).is_some_and(|ws| {
-                                ws.iter().any(|w| {
-                                    matches!(w.sense, Sense::Role(Production::CurrentMoment, _))
-                                })
-                            }) && group.get(1..).is_some_and(|tail| {
-                                self.words.get(&folded_key(&key(tail))).is_some_and(|ws| {
+                            && (phrases.is_empty()
+                                && self.words.get(&folded_key(&first.text)).is_some_and(|ws| {
                                     ws.iter().any(|w| {
-                                        matches!(w.sense, Sense::Role(Production::Target, _))
+                                        matches!(w.sense, Sense::Role(Production::CurrentMoment, _))
                                     })
                                 })
-                            }) || rest.get(n).is_some_and(|next| {
-                                !self.data.zones.is_beginning(&next.text)
-                                    && self
-                                        .data
-                                        .zones
-                                        .meanings_of(&next.text, languages)
-                                        .is_empty()
-                            }))
+                                && group.get(1..).is_some_and(|tail| {
+                                    self.words.get(&folded_key(&key(tail))).is_some_and(|ws| {
+                                        ws.iter().any(|w| {
+                                            matches!(w.sense, Sense::Role(Production::Target, _))
+                                        })
+                                    })
+                                })
+                                || rest.get(n).is_some_and(|next| {
+                                    !self.data.zones.is_beginning(&next.text)
+                                        && self
+                                            .data
+                                            .zones
+                                            .meanings_of(&next.text, languages)
+                                            .is_empty()
+                                }))
                         {
                             continue;
                         }
@@ -1391,11 +1394,20 @@ impl Parser {
         };
         if options.iter().any(scale) && options.iter().any(|a| a.unit.is_some()) {
             let clock = matches!(terms,[..,sep,_] if sep.token.text==":");
+            // A repeated name can cancel the denominator of a rate.
+            // Preserve the unit reading even when the language would
+            // otherwise use this spelling as a scale.
+            let denominator = terms.windows(2).any(|pair| {
+                matches!(pair,[join,unit] if unit.token.text==phrase.token.text
+                    && unit.options.iter().any(|a|a.unit.is_some())
+                    && (join.token.text=="/" || join.options.iter().any(|a|a.has(|p|matches!(p,Production::JoinUnits)))))
+            });
             let follows_number = before
                 || terms
                     .last()
                     .is_some_and(|t| t.options.iter().any(|a| a.number_word().is_some()));
             if clock
+                || denominator
                 || !follows_number
                     && !terms.is_empty()
                     && !terms

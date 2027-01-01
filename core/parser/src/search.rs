@@ -442,7 +442,7 @@ impl Parser {
                 break;
             }
         }
-        let (_, mut parsed) = best.ok_or_else(|| failure.map_or(large, |f| f.error))?;
+        let (_, mut parsed) = best.ok_or_else(|| failure.map_or(large, |f| f.unresolved(q, s)))?;
         // After the first target, a unit may have displaced the preferred
         // list conjunction. The competing connector made this list possible.
         if s.language_count > 1
@@ -525,6 +525,75 @@ struct Diagnosis {
 }
 
 impl Diagnosis {
+    /// If a second language offered a conversion and all readings
+    /// failed, an unbound word in the preferred grammar takes priority
+    /// over a value error from the attempted conversion.
+    fn unresolved(self, q: &Query, sentence: &Sentence) -> ParseError {
+        use Reason::*;
+        let error = self.error;
+        let [source @ .., marker, target] = sentence.terms.as_slice() else {
+            return error;
+        };
+        if sentence.language_count < 2
+            || !q.choices.is_empty()
+            || !matches!(error.reason, InvalidNumber | IncompatibleUnits)
+            || !marker
+                .options
+                .iter()
+                .any(|a| a.has(|p| matches!(p, Production::Target)))
+        {
+            return error;
+        }
+        let list = marker
+            .options
+            .first()
+            .is_some_and(|a| a.has(|p| matches!(p, Production::TargetList)))
+            && marker
+                .options
+                .iter()
+                .any(|a| a.correction && a.has(|p| matches!(p, Production::Target)));
+        let unit = marker.options.first().is_some_and(|a| a.unit.is_some());
+        if unit
+            && error.reason == InvalidNumber
+            && marker.options.iter().any(|a| a.weaker_word)
+            && source.iter().any(|t| {
+                t.options.iter().any(|a| {
+                    a.uses
+                        .iter()
+                        .any(|s| matches!(s, crate::lexicon::Sense::Month(_)))
+                })
+            })
+        {
+            return ParseError {
+                reason: Syntax,
+                span: marker.token.span,
+            };
+        }
+        // A scale word absorbed the preceding digits. There is
+        // no measured duration to which the destination can attach.
+        let scale = unit && error.span.end <= marker.token.span.end
+            && source.iter().any(|t|matches!(t.options.as_slice(),[a] if a.number_word().is_some_and(|w|w.kind==NumberWordKind::Scale)));
+        if list || scale {
+            if target.options.iter().any(|a| a.zone.is_some()) {
+                return ParseError {
+                    reason: UnknownWord,
+                    span: target.token.span,
+                };
+            }
+            if target
+                .options
+                .iter()
+                .any(|a| a.unit.is_some() || a.has(|p| matches!(p, Production::Epoch)))
+            {
+                return ParseError {
+                    reason: Syntax,
+                    span: target.token.span,
+                };
+            }
+        }
+        error
+    }
+
     fn at(reader: &Reader<'_>, mut error: ParseError, cost: i32) -> Self {
         use Reason::*;
         let end = reader.words.last().map_or(0, |w| w.token.span.end);

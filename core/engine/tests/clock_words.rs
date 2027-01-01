@@ -183,3 +183,44 @@ fn only_a_date_connector_can_join_a_day_to_a_month() {
         );
     }
 }
+
+#[test]
+fn a_failed_language_change_keeps_unbound_words_visible() {
+    for (first, text, reason, source) in [
+        (
+            "az",
+            "((17:00 - 9:00) - 45 min) * 5 in h",
+            Reason::Syntax,
+            "h",
+        ),
+        ("az", "in 90 min in Tokyo", Reason::UnknownWord, "Tokyo"),
+        ("sl", "2026-13-01T00:00:00Z in unix", Reason::Syntax, "unix"),
+        (
+            "sl",
+            "2026-12-30T25:00:00Z in Pacific",
+            Reason::UnknownWord,
+            "Pacific",
+        ),
+        ("sl", "5 kg in unix", Reason::Syntax, "unix"),
+        ("sl", "(9 am to 5 pm) in USD", Reason::Syntax, "USD"),
+        (
+            "zu",
+            "Feb 30, 2027 - Feb 1, 2027 in days",
+            Reason::Syntax,
+            "in",
+        ),
+    ] {
+        let e = engine(&[first, "en"], "en");
+        let error = e.answer(text, &request("en")).error.unwrap();
+        assert_eq!(error.reason, reason, "{first} {text}");
+        assert_eq!(error.span.text(text), Some(source), "{first} {text}");
+    }
+    let e = engine(&["en", "sl"], "en");
+    assert_eq!(
+        e.answer("2026-13-01T00:00:00Z in unix", &request("en"))
+            .error
+            .unwrap()
+            .reason,
+        Reason::InvalidNumber
+    );
+}
