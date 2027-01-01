@@ -129,3 +129,4 @@ pood|one=pud;few=pudy;many=pudów;alone=pudy;puda||
 +joule|dżulu
 +watt|wacie
 +kilowatt|kilowacie
++PLN|złotego,złotemu

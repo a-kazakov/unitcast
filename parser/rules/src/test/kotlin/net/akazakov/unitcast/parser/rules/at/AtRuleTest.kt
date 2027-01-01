@@ -188,4 +188,18 @@ class AtRuleTest {
             "tomorrow at" to "at",
         )
     }
+
+    @Test
+    fun `an amount for each and how many things there are make the total`() {
+        assertMeanings(
+            "5 gizmos at ¤3 each" to "5 gizmos × 3 FRB/gizmo",
+            "5 gizmos at ¤3/zork each" to "5 gizmos × 3 FRB/zork/gizmo",
+            "5 at ¤3 each" to "5 × 3 FRB",
+        )
+        assertFailures(
+            Reason.IncompatibleUnits,
+            "5 gizmos each at ¤3" to "5 gizmos each at ¤3",
+            "8 zorks each at ¤3/zork" to "8 zorks each at ¤3/zork",
+        )
+    }
 }

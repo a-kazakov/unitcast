@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.search
 
+import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
 import net.akazakov.unitcast.parser.core.rule.Level
 import net.akazakov.unitcast.parser.core.rule.LiteralPart
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
@@ -10,6 +11,7 @@ import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.constantAt
+import net.akazakov.unitcast.parser.core.token.isInsidePhrase
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
@@ -32,12 +34,14 @@ internal class PrimaryReader(
 
     private fun read(start: Int): List<Candidate> {
         val phrases = literalsAt(start)
-        // Digits with a colon are never a plain number, whatever they mean.
-        val isOnlyPhrase = phrases.any { !it.evidence.isLastResort } || tokens.isSymbol(start + 1, ":")
+        // Digits with a colon are never a plain number, whatever they mean. A phrase may end inside of a longer one.
+        val isOnlyPhrase = tokens.isSymbol(start + 1, ":") ||
+            phrases.any { !it.evidence.isLastResort && !state.words.isInsidePhrase(start + 1, it.end) }
         val numbers = if (phrases.isEmpty() || !isOnlyPhrase) numbersAt(start) else emptyList()
         val others = quantitiesAfterUnit(start) + constantsAt(start) + calls.callsAt(start) + groupsAt(start) +
             units.numbered.quotientsAt(start).mapNotNull { state.oneOf(it, start) }
-        return phrases + numbers + others + calls.rootsAt(start) { numbersAt(it) + constantsAt(it) }
+        return phrases + numbers + others + calls.rootsAt(start) { numbersAt(it) + constantsAt(it) } +
+            state.factorsAt(start, units)
     }
 
     private fun literalsAt(start: Int): List<Candidate> {
@@ -71,8 +75,11 @@ internal class PrimaryReader(
      * [canBeSame], the second one may be the same unit.
      */
     private fun isConversion(index: Int, canBeSame: Boolean): Boolean {
-        val likely = units.unitsAt(index).filterNot { it.evidence.isLastResort }
-        val sources = likely.mapNotNull { it.value }.filterNot { it.isPart }
+        val rare = state.words.meanings.unitsAt(index, index + 1).filter { it.isUnlikely }.map { it.reading.factors }
+        val likely = units.unitsAt(index).filterNot { it.evidence.isLastResort }.mapNotNull { it.value }
+        val sources = likely.filterNot { source ->
+            source.isPart || source.expression.factors.map { TemplateFactor(it.unit, it.exponent) } in rare
+        }
         val targets = units.unitsAt(index + 1).mapNotNull { it.value }.filterNot { it.isPart }
         return sources.any { source ->
             targets.any { target ->
@@ -152,10 +159,21 @@ internal class PrimaryReader(
     }
 }
 
-/** One of the [unit] whose name begins with a number. */
+/** One of the [unit], whose name can begin with the number. */
 private fun SearchState.oneOf(unit: ScopeMatch<WrittenUnit>, start: Int): Candidate? = unit.value?.let {
     val one = NumberLiteral(BigDecimal.ONE, written = null, tokens.span(start, unit.end))
     candidate(start, unit.end, context.algebra.quantity(Operand(one, ValueType.Number), it), unit.evidence)
+}
+
+/** One of a unit without a number next to a word or a sign that multiplies it, if the query has no other meaning. */
+private fun SearchState.factorsAt(start: Int, units: UnitReader): List<Candidate> {
+    val isSecond = start > 1 && (listOf(start - 1) + words.meanings.startsBefore(start)).distinct()
+        .any { it > 0 && operatorEnd(it, Operator.Multiply) == start }
+    if (!isSecond && start > 0) return emptyList()
+    return units.unitsAt(start)
+        .filter { isSecond || operatorEnd(it.end, Operator.Multiply) != null }
+        .mapNotNull { oneOf(it, start) }
+        .map { ScopeMatch(it.end, it.value, it.error, it.evidence + Evidence.lastResort()) }
 }
 
 private fun numberCandidate(end: Int, node: NumberLiteral, evidence: Evidence): Candidate =

@@ -15,9 +15,11 @@ import net.akazakov.unitcast.parser.core.token.Priorities
 import net.akazakov.unitcast.parser.core.token.QueryWords
 import net.akazakov.unitcast.parser.core.token.Relations
 import net.akazakov.unitcast.parser.core.token.SilentWords
+import net.akazakov.unitcast.parser.core.token.SpokenTokens
 import net.akazakov.unitcast.parser.core.token.TokenList
 import net.akazakov.unitcast.parser.core.token.Tokenizer
 import net.akazakov.unitcast.parser.core.token.WordSplitter
+import net.akazakov.unitcast.parser.core.token.isOperator
 import net.akazakov.unitcast.parser.core.token.silent
 import net.akazakov.unitcast.parser.core.token.withoutSilentWords
 
@@ -37,7 +39,13 @@ public class QueryParser(private val catalog: UnitCatalog, private val pack: Lan
     private val parts = RuleParts(rules)
     private val lexicon = Lexicon(catalog, pack, Relations(parts.relations))
     private val tokenizer =
-        Tokenizer(pack.numberSyntax, pack.ignoredEndings, lexicon::functionOf, lexicon::isAbbreviation)
+        Tokenizer(
+            pack.numberSyntax,
+            pack.ignoredEndings,
+            lexicon::functionOf,
+            lexicon::isAbbreviation,
+            lexicon::isOperator,
+        )
     private val splitter = WordSplitter(lexicon)
     private val languages = pack.languages.map { it.code }
 
@@ -66,22 +74,42 @@ public class QueryParser(private val catalog: UnitCatalog, private val pack: Lan
             )
             val hasHabits = query.preferred.isNotEmpty() || query.seen.isNotEmpty() || query.languages.isNotEmpty()
             val attempts = if (hasHabits) listOf(personal, usual) else listOf(usual)
-            val readers = spokenTokens(tokens, query, attempts.first()).asSequence().flatMap { list ->
-                attempts.map { QueryReader(query.choices, Attempts(query, list, it, lexicon, catalog, pack, parts)) }
+            val results = spokenTokens(tokens, query, attempts.first()).asSequence().flatMap { spoken ->
+                attempts.map { priorities ->
+                    val readings = Attempts(query, spoken, priorities, lexicon, catalog, pack, parts)
+                    QueryReader(query.choices, readings).read()
+                        .takeUnless { it is ParseResult.Success && !spoken.isAnswer(it.tree) }
+                }
             }
-            val results = readers.map { it.read() }
-            results.firstOrNull { it is ParseResult.Success } ?: results.first()
+            results.firstMeaning(whole)
         }
     }
 
     /** The [tokens] as words with a meaning. Each list lacks more of the silent ones. */
-    private fun spokenTokens(tokens: TokenList, query: Query, priorities: Priorities): List<TokenList> {
+    private fun spokenTokens(tokens: TokenList, query: Query, priorities: Priorities): List<SpokenTokens> {
         fun wordsOf(list: TokenList) = QueryWords(list, lexicon, priorities, query.choices, Precedence.EveryWord)
         val words = wordsOf(tokens)
-        val known = LexicalCheck(lexicon, tokens, words, NumberSuffixes(tokens, words)).known()
+        val known = LexicalCheck(lexicon, tokens, words, NumberSuffixes(tokens, words), parts::isWord).known()
         val pieces = splitter.split(tokens, known)
         val piecesInQuery = if (pieces === tokens) words else wordsOf(pieces)
         return SilentWords.entries.map { withoutSilentWords(pieces, piecesInQuery, it) }
-            .distinctBy { list -> (0..<list.size).map { list[it].span } }
+            .distinctBy { spoken -> (0..<spoken.tokens.size).map { spoken.tokens[it].span } }
+    }
+}
+
+/**
+ * The first one of the results that is a meaning, or else an error for the [whole] query. A `null` has a meaning that
+ * is no answer to the question in the query.
+ */
+private fun Sequence<ParseResult?>.firstMeaning(whole: Span): ParseResult {
+    val errors = mutableListOf<ParseResult?>()
+    for (result in this) {
+        if (result is ParseResult.Success) return result
+        errors += result
+    }
+    return if (null in errors) {
+        ParseResult.Failure(ParseError(Reason.IncompatibleUnits, whole))
+    } else {
+        checkNotNull(errors.first())
     }
 }

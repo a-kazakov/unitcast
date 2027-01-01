@@ -146,3 +146,9 @@ sin(30 степени) | sin(30 degrees)
 5 кг по 10 денари | 5 kilograms × 10 MKD/kilogram
 3 по 5 | 3 × 5
 5 м по 3 м | 5 meters × 3 meters
+колку проценти се 20 од 80 | 20 ÷ 80 → %
+кој ден е 4 јули 2027 | July 4, 2027 → day of the week
+кој ден е денес | December 30, 2026 → day of the week
+курс на доларот | 1 USD
+2026 со римски броеви | 2026 → Roman numerals
+колку дена има 2028 | January 1, 2029 − January 1, 2028 → days

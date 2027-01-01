@@ -30,6 +30,9 @@ public fun Algebra.spread(value: Operand, duration: Operand, isPriceUnlikely: Bo
     else -> divide(value, duration).asFallback(isUnlikely = isPriceUnlikely && duration.isPrice)
 }
 
+/** Whether this has something below the line, written or implied by its unit. */
+public val Operand.isRate: Boolean get() = type.denominators.isNotEmpty() || type.impliedRate != null
+
 /** Whether a denominator of this rate, written or implied by its unit, is the [amount] or a factor of it. */
 public fun Operand.isRateFor(amount: Operand): Boolean {
     val below = type.denominators + listOfNotNull(type.impliedRate?.denominator)
@@ -52,7 +55,7 @@ public fun Algebra.cancelOrDivide(value: Operand, divisor: Operand): Outcome = w
 }
 
 /** Nobody divides by a price, so that a word that also has another meaning before one rather has that one. */
-private val Operand.isPrice: Boolean
+public val Operand.isPrice: Boolean
     get() = node.unitFactors().singleOrNull()?.unit?.standard != null
 
 /**
@@ -104,11 +107,4 @@ public fun Operand.sideOf(rate: Operand): RateSide? {
         exponents.any { it > 0 } -> RateSide.Above
         else -> null
     }
-}
-
-/** An [amount] for one of the unit in which the text writes [value], or `null` if it writes none. */
-public fun Algebra.perUnitOf(value: Operand, amount: Operand): Outcome? {
-    val unit = value.node.unitFactors()
-    val divisors = UnitExpression(unit.map { it.copy(exponent = -it.exponent) })
-    return if (unit.isEmpty() || unit.any { it.exponent < 0 }) null else perUnit(amount, divisors)
 }

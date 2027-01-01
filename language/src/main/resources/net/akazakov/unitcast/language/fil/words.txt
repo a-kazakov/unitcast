@@ -1,7 +1,7 @@
 # The Filipino words. The header of ../common/words.txt explains the lines.
 # People mix Filipino, Spanish and English, so the everyday English words are here too. A word gets the linker -ng, na or 't
 # before the next one: `limang kilo`, `apat na oras`, `dalawa't kalahati`.
-silent: ang, alas-, ala-, ika-, alas, ala, kailan ang, kailan, ilan, ilang, ilan ang, magkano, magkano ang, ano, ano ang, anong, gaano, gaano karami, gaano karami ang, gaano kabigat ang, gaano kalayo ang, gaano kahaba ang, gaano kalaki ang, gaano katagal ang, gaano katagal, gaano karaming, gaano kabigat, gaano kalayo, gaano kahaba, gaano kalaki, na, ba, po, ho, nga, lang, naman, pala, i-convert, iconvert, convert, i-convert ang, palitan, gawing, gawin, kung, mayroon, mayroong, meron, merong, katumbas, katumbas ng, kung gawing, kalkulahin, kwentahin, kuwentahin, pakiconvert, paki-convert, pwede, please, presyo, presyo ng, halaga, halaga ng, sahod, temperatura, mga, nasa, tig, humigit-kumulang
+silent: ang, alas-, ala-, ika-, alas, ala, kailan ang, kailan, ilan, ilang, ilan ang, magkano, magkano ang, ano, ano ang, anong, gaano, gaano karami, gaano karami ang, gaano kabigat ang, gaano kalayo ang, gaano kahaba ang, gaano kalaki ang, gaano katagal ang, gaano katagal, gaano karaming, gaano kabigat, gaano kalayo, gaano kahaba, gaano kalaki, na, ba, po, ho, nga, lang, naman, pala, i-convert, iconvert, convert, i-convert ang, palitan, gawing, gawin, kung, mayroon, mayroong, meron, merong, katumbas, katumbas ng, kung gawing, kalkulahin, kwentahin, kuwentahin, pakiconvert, paki-convert, pwede, please, presyo, presyo ng, halaga, halaga ng, sahod, temperatura, mga, nasa, tig, humigit-kumulang, palitan ng, exchange rate, palitan ngayon
 # --- words of rules
 per: kada, bawat, per, sa bawat
 per-after: -
@@ -44,11 +44,19 @@ between: sa pagitan ng, pagitan ng
 and: at, 't, _'t, and
 until: hanggang, hanggang sa, papuntang, patungong, pa hanggang, pa bago ang, pa bago mag, bago ang, bago mag
 until-after: -
+out-of: -
+share: ilang porsyento ang, ilang porsiyento ang, ilang porsyento, ilang porsiyento, anong porsyento ang
+share-of: ilang porsyento ng, ilang porsiyento ng, anong porsyento ng
+share-after: -
+percent-change: porsyento ng pagbabago, pagbabago sa porsyento
+rate: palitan, palitan ng, exchange rate, palitan ngayon
 base: base
 radix 16: hexadecimal, hex
 radix 2: binary, binaryo
 radix 8: octal, oktal
 radix 10: decimal, desimal
+roman: Roman numerals, Romanong numero, Roman numeral, numerong Romano
+fraction: praksiyon, praksyon, hating-bilang, fraction
 decimal-mark: punto, point, tuldok
 # --- dates and times
 ordinal: -
@@ -74,6 +82,9 @@ this: ngayong, ngayon, itong
 next: susunod na, sa susunod na, sa darating na, darating na
 last: nakaraang, noong nakaraang, nagdaang, noong
 place-ending: -
+which-weekday: araw ng linggo, anong araw ng linggo ang, anong araw ang, anong araw, anong araw sa
+which-weekday-today: petsa ngayon, ang petsa ngayon, anong araw ngayon, anong petsa ngayon, anong araw na ngayon, ano ang petsa ngayon
+zone-difference: pagkakaiba ng oras sa pagitan ng, pagkakaiba ng oras ng, pagkakaiba ng oras, diperensya ng oras ng
 place Washington D.C.: Washington
 place Manila: Pilipinas, Maynila, Metro Manila, Kamaynilaan
 place New York: Bagong York
@@ -237,6 +248,8 @@ function sum: kabuuan ng, suma ng, total ng, kabuuan
 function min: pinakamababa sa, pinakamaliit sa, pinakamababa
 function max: pinakamataas sa, pinakamalaki sa, pinakamataas
 function factorial: factorial ng, factorial
+function lcm: pinakamaliit na karaniwang multiple ng
+function gcd: pinakamalaking karaniwang divisor ng
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorial

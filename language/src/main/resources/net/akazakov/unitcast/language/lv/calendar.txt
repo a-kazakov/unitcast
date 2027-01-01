@@ -51,6 +51,7 @@ from-today -2: aizvakar
 before-noon: priekšp., priekšp, priekšpusdienā, AM
 after-noon: pēcp., pēcp, pēcpusdienā, PM
 date: {year}. gada {day}. {month}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=pēc {0} gada;pēc {0} gadiem
 ahead day: one=pēc {0} dienas;pēc {0} dienām

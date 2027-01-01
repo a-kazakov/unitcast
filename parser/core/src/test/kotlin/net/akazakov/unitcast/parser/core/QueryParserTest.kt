@@ -55,9 +55,9 @@ class QueryParserTest {
             "1 blips" to "1 blip",
             "2^3 blips" to "(2^3) blips",
             "¤5" to "5 blips",
-            "¤5k" to "5000 blips",
+            "¤5z" to "5000 blips",
             "¤5M" to "5,000,000 blips",
-            "5k" to "5000",
+            "5z" to "5000",
             "2 heap of blips" to "40 blips",
         )
     }
@@ -71,11 +71,11 @@ class QueryParserTest {
             "5M¤" to "5,000,000 blips",
             "BLP 5M" to "5,000,000 blips",
             "5M zorks" to "Syntax: zorks",
-            "5M blips + 5k blips" to "5,000,000 blips + 5000 blips",
+            "5M blips + 5z blips" to "5,000,000 blips + 5000 blips",
             "5M / 2 blips" to "5 zorks ÷ 2 blips",
             "5M -> zorks" to "5 zorks → zorks",
-            "5k" to "5000",
-            "5 k" to "5000",
+            "5z" to "5000",
+            "5 z" to "5000",
         )
     }
 
@@ -83,7 +83,7 @@ class QueryParserTest {
     fun `some units also stand before their number, or only there`() {
         assertMeanings(
             "BLP 5" to "5 blips",
-            "blp5k" to "5000 blips",
+            "blp5z" to "5000 blips",
             "5blp" to "5 blips",
             "BLP 5/zork" to "5 blips/zork",
             "BLP10/BLP5" to "10 blips ÷ 5 blips",
@@ -178,6 +178,42 @@ class QueryParserTest {
             "biggest 4" to "Syntax: biggest",
             "root" to "Incomplete: root",
             "root 4 5" to "MissingOperator: 5",
+        )
+    }
+
+    @Test
+    fun `a function of any number of values takes a list without parentheses`() {
+        assertMeanings(
+            "biggest 4 7" to "biggest(4, 7)",
+            "biggest 4, 7, 5" to "biggest(4, 7, 5)",
+            "biggest 4,7,5" to "biggest(4, 7, 5)",
+            "biggest 50,100 150" to "biggest(50, 100, 150)",
+            "biggest 1,000 2,500" to "biggest(1000, 2500)",
+            "biggest 5 blips, 3 blips" to "biggest(5 blips, 3 blips)",
+            "biggest 4 7 + 1" to "biggest(4, 7) + 1",
+            "biggest 4 7 -1" to "biggest(4, 7) − 1",
+            "biggest 4, 7, -1" to "biggest(4, 7, −1)",
+            "biggest 4,7 /2,000" to "biggest(4, 7) ÷ 2000",
+            "biggest 4,7/(2,000)" to "biggest(4, 7) ÷ 2000",
+            "biggest 4,7!-2,000" to "biggest(4, 7!) − 2000",
+            "biggest 1e+2,200,300" to "biggest(1e+2, 200, 300)",
+            "biggest 2,1e-3,5" to "biggest(2, 1e-3, 5)",
+            "biggest 4,7z+2,000" to "biggest(4, 7000) + 2000",
+            "biggest 4,7z-2,000" to "biggest(4, 7000) − 2000",
+            "biggest 4,7 : 2,000" to "biggest(4, 7) ÷ 2000",
+            "biggest 4,7 – 2,000" to "biggest(4, 7) − 2000",
+            "biggest 4,7 · 2,000" to "biggest(4, 7) × 2000",
+            "biggest 4, 7 plus 5" to "biggest(4, 7) + 5",
+            "pick 5 2" to "Syntax: pick",
+        )
+    }
+
+    @Test
+    fun `a unit without a number stands for one next to a multiplication`() {
+        assertMeanings(
+            "5 * blip" to "5 × 1 blip",
+            "blip * 5" to "1 blip × 5",
+            "blip + 5 blips" to "Syntax: blip",
         )
     }
 

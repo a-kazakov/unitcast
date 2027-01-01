@@ -50,6 +50,7 @@ from-today -2: í fyrradag
 before-noon: f.h., f.h, AM
 after-noon: e.h., e.h, PM
 date: {day}. {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: eftir {0} ár
 ahead day: one=eftir {0} dag;eftir {0} daga

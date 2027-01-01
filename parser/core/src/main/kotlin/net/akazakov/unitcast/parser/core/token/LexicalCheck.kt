@@ -9,6 +9,8 @@ internal class LexicalCheck(
     private val tokens: TokenList,
     private val words: QueryWords,
     private val suffixes: NumberSuffixes,
+    /** Whether a rule knows a word by its look. */
+    private val isWordOfRule: (String) -> Boolean,
 ) {
     /** The leftmost word or number without a meaning. An unfinished last phrase only counts after them. */
     fun error(): ParseError? {
@@ -32,7 +34,10 @@ internal class LexicalCheck(
 
     /** For each token whether it belongs to something with a meaning. */
     fun known(): BooleanArray {
-        val known = BooleanArray(tokens.size) { tokens[it] !is Token.Word || suffixes.isSuffix(it) }
+        val known = BooleanArray(tokens.size) { index ->
+            val token = tokens[index]
+            token !is Token.Word || suffixes.isSuffix(index) || isWordOfRule(token.text)
+        }
         for (start in known.indices) {
             known.fill(true, start, words.knownEndAt(start))
         }

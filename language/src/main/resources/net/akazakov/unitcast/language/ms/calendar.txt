@@ -49,6 +49,7 @@ from-today -2: kelmarin
 before-noon: PG, AM
 after-noon: PTG, PM
 date: {day} {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: dalam {0} tahun
 ahead day: dalam {0} hari

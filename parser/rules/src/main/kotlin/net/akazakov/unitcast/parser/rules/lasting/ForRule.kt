@@ -71,7 +71,7 @@ public object ForRule : ContextRule {
         }
 
     private fun part(level: Level, right: Level, trigger: Trigger = Trigger.Word(lasting)): RulePart =
-        InfixPart(trigger, level, right) { context, left, amount ->
+        InfixPart(trigger, level, right, makesTotal = true) { context, left, amount ->
             val isNumber = left.type.isPlain && !left.isRateFor(amount)
             if (isNumber) Outcome.Rejected(Reason.IncompatibleUnits) else context.algebra.spread(left, amount)
         }

@@ -1,5 +1,5 @@
 # The Finnish words. The header of ../common/words.txt explains the lines.
-silent: :een, :iin, :hin, asti, saakka, _sta, _stä, paljonko on, paljonko, paljon on, paljonko maksaa, kuinka paljon on, kuinka paljon, kuinka monta, kuinka pitkä on, kuinka painava on, montako, monta, mitä on, mikä on, mitä, laske, muunna, muuta, muunnos, muunnettuna, vaihda, vaihdettuna, kiitos, noin, n., :sta, :stä, :n, :tä, :ta, luvun, maanantaina, _han, _hän, _ko, _kö, välillä, välissä, välinen, on, ovat
+silent: :een, :iin, :hin, asti, saakka, _sta, _stä, paljonko on, paljonko, paljon on, paljonko maksaa, kuinka paljon on, kuinka paljon, kuinka monta, kuinka pitkä on, kuinka painava on, montako, monta, mitä on, mikä on, mitä, laske, muunna, muuta, muunnos, muunnettuna, vaihda, vaihdettuna, kiitos, noin, n., :sta, :stä, :n, :tä, :ta, luvun, maanantaina, _han, _hän, _ko, _kö, välillä, välissä, välinen, on, ovat, kurssi, valuuttakurssi, vaihtokurssi, kurssi tänään
 # --- words of rules
 per: per, joka, jokaista
 per-after: -
@@ -42,11 +42,19 @@ between: -
 and: ja, sekä
 until: :sta, :stä, jäljellä
 until-after: asti, saakka
+out-of: -
+share: montako prosenttia on, kuinka monta prosenttia on, montako prosenttia, kuinka monta prosenttia
+share-of: on montako prosenttia, on kuinka monta prosenttia
+share-after: -
+percent-change: prosentuaalinen muutos, muutosprosentti, muutos prosentteina
+rate: kurssi, valuuttakurssi, vaihtokurssi, kurssi tänään
 base: kantaluku
 radix 16: heksadesimaalina, heksadesimaali, heksana, heksaksi, heksalukuna, heksadesimaalilukuna
 radix 2: binäärinä, binääri, binääriksi, binäärilukuna
 radix 8: oktaalina, oktaali, oktaaliksi, oktaalilukuna
 radix 10: desimaalina, desimaali, desimaaliksi, desimaalilukuna
+roman: roomalaiset numerot, roomalaisina numeroina, roomalaisilla numeroilla, roomalainen numero
+fraction: murtoluku, murtolukuna
 decimal-mark: pilkku
 # --- dates and times
 ordinal: ., :s, :nä, :na
@@ -88,6 +96,9 @@ this: tämä, tänä
 next: ensi, seuraava, seuraavana, tuleva, tulevana
 last: viime, edellinen, edellisenä, viimeisin
 place-ending: ngissa>nki, ngissä>nki, ngin>nki, issa>, issä>, ssa>, ssä>, in>, n>, lla>, llä>, eella>e, een>e, russa>rku, run>rku, dessa>si, den>si, nnissa>nti, nnin>nti
+which-weekday: viikonpäivä, mikä viikonpäivä on, mikä viikonpäivä, mikä päivä on, mikä viikonpäivä oli
+which-weekday-today: tämän päivän päivämäärä, mikä päivä tänään on, mikä viikonpäivä tänään on, monesko päivä tänään on, mikä päivä on tänään
+zone-difference: aikaero, aikaero välillä, kellonaikojen ero
 place Helsinki: Suomen, Suomessa, Suomi
 place New York: New York, New Yorkin, New Yorkissa, New Yorkista
 place Los Angeles: Los Angeles, Los Angelesin, Los Angelesissa
@@ -164,6 +175,8 @@ function sum: summa
 function min: minimi, pienin
 function max: maksimi, suurin
 function factorial: kertoma luvusta
+function lcm: pienin yhteinen jaettava, pyj
+function gcd: suurin yhteinen tekijä, syt
 function-after sqrt: neliöjuuri
 function-after cbrt: kuutiojuuri
 function-after factorial: kertoma

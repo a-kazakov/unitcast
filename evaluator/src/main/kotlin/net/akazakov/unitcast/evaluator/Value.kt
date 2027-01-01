@@ -27,7 +27,13 @@ internal class Measure(
 }
 
 /** A moment that the clock of a [zone] shows. */
-internal class PointValue(val at: ZonedDateTime, val zone: NamedZone, val isDay: Boolean) : Value
+internal class PointValue(val at: ZonedDateTime, val zone: NamedZone, val isDay: Boolean) : Value {
+    /** The day that it is in this [zone] then. A date is the same day everywhere. */
+    fun dayIn(zone: NamedZone): PointValue {
+        val there = if (isDay) at else at.withZoneSameInstant(zone.id)
+        return PointValue(there.toLocalDate().atStartOfDay(zone.id), zone, isDay = true)
+    }
+}
 
 /** A duration as people count it: months and days follow the calendar, seconds are elapsed time. */
 internal class CalendarSpan(val months: Fraction, val days: Fraction, val seconds: Fraction) {

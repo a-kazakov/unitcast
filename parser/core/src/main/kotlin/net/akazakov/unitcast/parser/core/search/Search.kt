@@ -35,10 +35,11 @@ internal class Search(
 ) {
     private val tokens = state.tokens
     private val units = UnitReader(state, names, parts.unitJoins, parts.conversions)
-    private val calls = CallReader(state, units, ::expressions)
+    private val calls = CallReader(state, units, ::expressions, parts.unitLists.map { it.role })
     private val primaries = PrimaryReader(state, units, calls, ::expressions, parts.literals, ::Scope)
     private val powers = PowerReader(state, units, primaries, calls, parts.postfix[PostfixLevel.Number].orEmpty())
-    private val chains = InfixReader(state, units, ConversionReader(state, units, parts, ::Scope), ::expressions, parts)
+    private val conversions = ConversionReader(state, units, parts, ::Scope)
+    private val chains = InfixReader(state, units, conversions, ::expressions, parts, ::Scope)
 
     /** All values at [start] that consist of constructs of this [level] or a tighter one. */
     fun expressions(level: Level, start: Int): List<Candidate> = state.findings.expressions(level).getOrPut(start) {

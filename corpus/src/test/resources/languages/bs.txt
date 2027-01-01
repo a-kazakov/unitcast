@@ -100,3 +100,9 @@ popust 20% na 80 | 80 − 20% × 80
 popust od 20% na 80 | 80 − 20% × 80
 80 sa 20% popusta | 80 − 20% × 80
 5 KM i 50 feninga | 5 BAM + 50 fenings
+koliko posto je 20 od 80 | 20 ÷ 80 → %
+koji je dan 4. juli 2027. | July 4, 2027 → day of the week
+koji je danas dan | December 30, 2026 → day of the week
+kurs dolara | 1 USD
+2026 rimskim brojevima | 2026 → Roman numerals
+koliko dana ima 2028. | January 1, 2029 − January 1, 2028 → days

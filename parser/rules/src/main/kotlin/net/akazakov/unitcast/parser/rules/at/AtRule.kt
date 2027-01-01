@@ -16,12 +16,13 @@ import net.akazakov.unitcast.parser.core.rule.RuleContext
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.rule.isRate
 import net.akazakov.unitcast.parser.core.rule.isRateFor
 import net.akazakov.unitcast.parser.core.rule.isRateOf
 import net.akazakov.unitcast.parser.core.rule.isWholeRateFor
-import net.akazakov.unitcast.parser.core.rule.perUnitOf
 import net.akazakov.unitcast.parser.core.rule.sideOf
 import net.akazakov.unitcast.parser.core.rule.spread
+import net.akazakov.unitcast.parser.core.rule.totalOf
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
 import net.akazakov.unitcast.parser.core.tree.Quantity
@@ -87,7 +88,7 @@ public object AtRule : ContextRule {
         InfixPart(Trigger.Word(at), level, right = Level.Product, isWhole = true, combine = ::applyWholeRate)
 
     private fun rate(level: Level, right: Level, trigger: Trigger = Trigger.Word(at)): RulePart =
-        InfixPart(trigger, level, right) { context, left, amount ->
+        InfixPart(trigger, level, right, makesTotal = true) { context, left, amount ->
             applyRateFirst(context, left, amount) ?: run {
                 val outcome = applyRate(context, left, amount)
                 if (amount.isRate) outcome else outcome.asFallback()
@@ -128,20 +129,8 @@ public object AtRule : ContextRule {
             side == RateSide.Above -> context.algebra.divide(left, right)
             side == RateSide.Below && right.isRate -> context.algebra.multiply(left, right)
             left.isRate || right.type.denominators.isNotEmpty() -> null
-            else -> applyAmount(context, left, right)?.asFallback()
+            else -> context.algebra.totalOf(left, right).asFallback()
         } ?: Outcome.Rejected(Reason.IncompatibleUnits)
-    }
-
-    /** An [amount] for each one on the left; the total is of the same type. */
-    private fun applyAmount(context: RuleContext, left: Operand, amount: Operand): Outcome? = with(context.algebra) {
-        if (left.type.isPlain) {
-            multiply(left, amount)
-        } else {
-            perUnitOf(left, amount)?.then { multiply(left, it) }?.then {
-                // An angle of a function for one unit is a quantity, as the line says.
-                Outcome.Accepted(if (amount.type.kind == ValueType.Kind.Angle) it else Operand(it.node, amount.type))
-            }
-        }
     }
 }
 
@@ -159,8 +148,6 @@ private fun sidesOf(
     below: List<Dimension>,
     isMatch: (List<Dimension>) -> Boolean,
 ): List<RateSide> = listOfNotNull(RateSide.Above.takeIf { isMatch(above) }, RateSide.Below.takeIf { isMatch(below) })
-
-private val Operand.isRate: Boolean get() = type.denominators.isNotEmpty() || type.impliedRate != null
 
 /** An amount that is not a rate is for one. */
 private fun ValueType.rateDenominators(): List<Dimension> =

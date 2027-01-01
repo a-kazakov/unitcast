@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.language.LanguageWords
 import net.akazakov.unitcast.parser.core.language.NumberSyntax
 import net.akazakov.unitcast.parser.core.language.PrintedWords
 import net.akazakov.unitcast.parser.core.language.ZoneNames
+import net.akazakov.unitcast.parser.core.tree.Notation
 import java.time.LocalDate
 import java.util.concurrent.ConcurrentHashMap
 
@@ -41,6 +42,13 @@ private fun WordLines.timeText(digits: String, isBeforeNoon: Boolean): String {
     val half = all(if (isBeforeNoon) "before-noon" else "after-noon").first().phrases.first()
     return text("time").replace("{time}", digits).replace("{half}", half)
 }
+
+/** The role of the words for it. */
+private val Notation.key: String
+    get() = when (this) {
+        Notation.Roman -> "roman"
+        Notation.Fraction -> "fraction"
+    }
 
 /**
  * The words of all [active] languages, the most important one first, and those of the language that is [shown] in the
@@ -82,6 +90,8 @@ public class LanguageSet(active: List<String>, shown: String) : LanguagePack {
             percent = words.all("percent").last().phrases.first(),
             timestamp = words.all("unix").first().phrases.first(),
             numberBase = words.all("base").first().phrases.first(),
+            day = words.all("which-weekday").first().phrases.first(),
+            notation = { notation -> words.all(notation.key).first().phrases.first() },
         )
     }
 }

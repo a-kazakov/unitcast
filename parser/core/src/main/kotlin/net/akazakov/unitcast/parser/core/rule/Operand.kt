@@ -20,12 +20,20 @@ public class Operand(
     public val chain: List<Operand> = emptyList(),
     /** Whether the operand stands in parentheses of its own. */
     public val isGrouped: Boolean = false,
+    /**
+     * Whether the text says that this is the amount for each one of something, as in `5 bloops each`. Nothing can be
+     * calculated from it but the total, see [totalOfEach]. Only its sign, a divisor and its unit can still change.
+     */
+    public val isForEach: Boolean = false,
     /** Readings of the same text with a smaller number go before this one. */
     internal val lateness: Int = 0,
 ) {
     internal val isFallback: Boolean get() = lateness > 0
 
-    internal fun grouped(): Operand = Operand(node, type, isGrouped = true)
+    /** The same as an amount for each one of something. */
+    public fun forEach(): Operand = Operand(node, type, chain, isGrouped, isForEach = true, lateness = lateness)
+
+    internal fun grouped(): Operand = Operand(node, type, isGrouped = true, isForEach = isForEach)
 
     public companion object {
         /** A plain number that the text says without digits, such as a number word. */
@@ -47,7 +55,7 @@ public sealed interface Outcome {
      * [isUnlikely] one goes behind other fallbacks too.
      */
     public fun asFallback(isUnlikely: Boolean = false): Outcome = then {
-        Accepted(Operand(it.node, it.type, it.chain, it.isGrouped, lateness = if (isUnlikely) 2 else 1))
+        Accepted(Operand(it.node, it.type, it.chain, it.isGrouped, it.isForEach, lateness = if (isUnlikely) 2 else 1))
     }
 
     public class Accepted(public val operand: Operand) : Outcome

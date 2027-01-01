@@ -37,7 +37,7 @@ public class FunctionCalls internal constructor(private val algebra: Algebra, pr
             is Signature.SameDimension, Signature.Square -> angles.alike(arguments)
             else -> arguments.map(angles::number)
         }
-        val type = if (operands.any { !it.type.isAmount }) null else resultType(signature, operands)
+        val type = if (arguments.any { !it.type.isAmount || it.isForEach }) null else resultType(signature, operands)
         val angle = if (signature == Signature.ToAngle) angles.unitAt(name) else null
         val call = Call(function, operands.map { it.node }, span, angle)
         return if (type == null) incompatible else Outcome.Accepted(Operand(call, type))

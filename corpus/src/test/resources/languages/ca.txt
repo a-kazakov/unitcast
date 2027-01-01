@@ -72,3 +72,9 @@ deu per tres | 10 × 3
 5 mg per 1 kg | 5 milligrams ÷ 1 kilogram
 10 grams per cent grams | 10 grams ÷ 100 grams
 5 mg per un kg | 5 milligrams ÷ 1 kilogram
+quin percentatge és 20 de 80 | 20 ÷ 80 → %
+quin dia de la setmana és el 4 de juliol de 2027 | July 4, 2027 → day of the week
+quin dia és avui | December 30, 2026 → day of the week
+tipus de canvi del dòlar | 1 USD
+2026 en números romans | 2026 → Roman numerals
+quants dies té 2028 | January 1, 2029 − January 1, 2028 → days

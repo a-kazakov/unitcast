@@ -36,6 +36,16 @@ internal object InventedLanguage : LanguagePack, LanguageWords {
         listOf("per", "at", "for", "over", "in", "to", "into", "percent", "of", "off", "on") +
             listOf("by", "choose", "modulo", "article", "each", "after", "before", "from", "ago", "until", "between") +
             listOf("and", "decimal-mark", "base", "unix", "now", "this", "next") +
+            listOf(
+                "share",
+                "share-of",
+                "share-after",
+                "out-of",
+                "percent-change",
+                "which-weekday",
+                "which-weekday-today",
+            ) +
+            listOf("rate", "roman", "fraction", "zone-difference") +
             listOf("last", "noon", "midnight")
 
     override val roles: List<RoleWord> =
@@ -67,6 +77,7 @@ internal object InventedLanguage : LanguagePack, LanguageWords {
                 RoleWord("nokte", WordRole("night")),
                 RoleWord("zorkone", WordRole("in-unit")),
                 RoleWord("zorkletone", WordRole("in-unit")),
+                RoleWord("kiomzorke", WordRole("how-many-unit")),
                 RoleWord("duontria", WordRole("half-past"), value = 2),
                 RoleWord("kajduono", WordRole("and-half")),
                 RoleWord("duonajo", WordRole("and-half")),
@@ -88,6 +99,7 @@ internal object InventedLanguage : LanguagePack, LanguageWords {
                 RoleWord("wo", WordRole("per")),
                 RoleWord("wo", WordRole("in")),
                 RoleWord("wo", WordRole("over")),
+                RoleWord("wo kota", WordRole("share")),
                 RoleWord("_n", silent),
                 RoleWord("kur_", WordRole("to")),
                 RoleWord("a", WordRole("article")),
@@ -96,6 +108,8 @@ internal object InventedLanguage : LanguagePack, LanguageWords {
                 RoleWord("tomorrow", WordRole("from-today"), value = 1),
                 RoleWord("punkto", WordRole("decimal-mark")),
                 RoleWord("more than", WordRole("more-than")),
+                // Its first word also looks like a beginning, a unit and an ending.
+                RoleWord("kurblips than", WordRole("more-than")),
                 RoleWord("less than", WordRole("less-than")),
                 RoleWord("dozenal", WordRole("radix"), value = 12),
                 RoleWord("ono", WordRole("ordinal")),
@@ -129,7 +143,7 @@ internal object InventedLanguage : LanguagePack, LanguageWords {
             )
     override val numberSuffixes: List<NumberSuffix> =
         listOf(
-            NumberSuffix("k", BigDecimal(1000), standsAlone = true),
+            NumberSuffix("z", BigDecimal(1000), standsAlone = true),
             NumberSuffix("M", BigDecimal(1_000_000)),
         )
     override val numberSyntax: NumberSyntax = NumberSyntax(listOf('e'), mapOf('x' to 16))
@@ -150,6 +164,8 @@ internal object InventedLanguage : LanguagePack, LanguageWords {
             timestamp = "unix",
             numberBase = "base",
             moment = { date, time -> "$date, $time" },
+            day = "which-weekday",
+            notation = { it.name.lowercase() },
         )
 }
 

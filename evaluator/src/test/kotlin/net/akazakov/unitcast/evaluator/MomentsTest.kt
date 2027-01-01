@@ -84,6 +84,17 @@ class MomentsTest {
     }
 
     @Test
+    fun `a day is the one in its zone, and a date is the same everywhere`() {
+        val noon = moment("2027-01-01T12:00")
+        val there = point(Convert(noon, Target.Day(tokyo), nowhere))
+
+        assertEquals("2027-01-02T00:00+09:00", there.at.toOffsetDateTime().toString())
+        assertEquals(listOf(true, "Tokyo"), listOf(there.isDay, there.zone.name))
+        assertEquals("2027-01-01T00:00", timeOf(Convert(noon, Target.Day(), nowhere)))
+        assertEquals("2027-01-01T00:00", timeOf(Convert(date("2027-01-01"), Target.Day(tokyo), nowhere)))
+    }
+
+    @Test
     fun `a zone changes the clock and unix changes nothing`() {
         val noon = moment("2027-01-01T12:00")
         val there = point(Convert(noon, Target.Zone(tokyo), nowhere))

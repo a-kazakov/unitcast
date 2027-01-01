@@ -83,16 +83,27 @@ public class ScopeMatch<out T : Any> internal constructor(
 ) {
     /** A phrase that ends with this match, unless [build] returns `null`. */
     public fun toLiteral(build: (T) -> Outcome?): LiteralMatch? {
-        val outcome = if (value != null) build(value) else rejection(error)
+        val outcome = when {
+            isForEach -> incompatible
+            value != null -> build(value)
+            else -> rejection(error)
+        }
         return outcome?.let { LiteralMatch(end, it, evidence, error) }
     }
 
     /** A phrase that contains this match and ends with the match [next], unless [build] returns `null`. */
     public fun <S : Any> toLiteral(next: ScopeMatch<S>, build: (T, S) -> Outcome?): LiteralMatch? {
         val worst = worstOf(this, next)
-        val outcome = if (value != null && next.value != null) build(value, next.value) else rejection(worst)
+        val outcome = when {
+            isForEach || next.isForEach -> incompatible
+            value != null && next.value != null -> build(value, next.value)
+            else -> rejection(worst)
+        }
         return outcome?.let { LiteralMatch(next.end, it, evidence + next.evidence, worst) }
     }
+
+    /** No phrase calculates with an amount for each one. */
+    private val isForEach: Boolean get() = (value as? Operand)?.isForEach == true
 }
 
 private fun rejection(error: ParseError?): Outcome = Outcome.Rejected(error?.reason ?: Reason.Syntax)
@@ -108,6 +119,9 @@ public class LiteralMatch internal constructor(
     /** A match that [isLastResort] only counts if there is no other way to read the query. */
     public constructor(end: Int, outcome: Outcome, isLastResort: Boolean = false) :
         this(end, outcome, if (isLastResort) Evidence.lastResort() else Evidence.None, cause = null)
+
+    /** The same with the words that follow, up to the token [end]. */
+    public fun upTo(end: Int): LiteralMatch = LiteralMatch(end, outcome, evidence, cause)
 }
 
 /** A target that a rule has read up to the token [end]. */

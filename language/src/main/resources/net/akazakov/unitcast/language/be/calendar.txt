@@ -51,6 +51,7 @@ from-today -2: пазаўчора
 before-noon: AM
 after-noon: PM
 date: {day} {month} {year} г.
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=праз {0} год;few=праз {0} гады;many=праз {0} гадоў;праз {0} года
 ahead day: one=праз {0} дзень;few=праз {0} дні;many=праз {0} дзён;праз {0} дня

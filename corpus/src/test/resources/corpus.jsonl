@@ -25,7 +25,7 @@
 {"id": "01-25", "domain": "length", "query": "3 meters + 2 s", "expect": "error", "error": "incompatible_units", "note": "a length and a duration in a sum; a bare m could be minutes"}
 {"id": "01-26", "domain": "length", "query": "6 giraffes in feet", "expect": "error", "error": "unknown_word", "note": "an object is not a unit"}
 {"id": "01-27", "domain": "length", "query": "6 feet tall in cm", "expect": "error", "error": "unknown_word", "note": "tall is an extra word"}
-{"id": "01-28", "domain": "length", "query": "please convert 5 km to miles", "expect": "error", "error": "unknown_word", "note": "politeness is an extra word"}
+{"id": "01-28", "domain": "length", "query": "please convert 5 km to miles", "expect": "ok", "parsed": "5 kilometers → miles", "value": "3.1068559611866698481", "unit": "mi", "note": "politeness says nothing"}
 {"id": "01-29", "domain": "length", "query": "5 km to", "expect": "error", "error": "incomplete", "note": "conversion without a target"}
 {"id": "01-30", "domain": "length", "query": "1.2.3 km in m", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
 {"id": "01-31", "domain": "length", "query": "2(3 m + 4 m)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
@@ -348,7 +348,7 @@
 {"id": "10-26", "domain": "power", "query": "5 kW in kWh", "expect": "error", "error": "incompatible_units", "note": "the classic mix-up of power and energy"}
 {"id": "10-27", "domain": "power", "query": "2 kW + 3 h", "expect": "error", "error": "incompatible_units", "note": "a sum of power and time"}
 {"id": "10-28", "domain": "power", "query": "50 horses in kW", "expect": "error", "error": "unknown_word", "note": "horse is an animal, not horsepower"}
-{"id": "10-29", "domain": "power", "query": "400 watts please", "expect": "error", "error": "unknown_word", "note": "an extra polite word is still an extra word"}
+{"id": "10-29", "domain": "power", "query": "400 watts please", "expect": "ok", "parsed": "400 watts", "value": "400", "unit": "W", "note": "a polite word at the end says nothing"}
 {"id": "10-30", "domain": "power", "query": "100 W *", "expect": "error", "error": "incomplete", "note": "the right operand is missing"}
 {"id": "10-31", "domain": "power", "query": "5 kW * / 2", "expect": "error", "error": "syntax", "note": "two operators in a row"}
 {"id": "10-32", "domain": "power", "query": "1,50 kW in hp", "expect": "error", "error": "invalid_number", "note": "in en-US a comma groups three digits; decimal comma is not accepted"}
@@ -424,7 +424,7 @@
 {"id": "12-30", "domain": "angles", "query": "cos(3 m)", "expect": "error", "error": "incompatible_units", "note": "cosine of a length"}
 {"id": "12-31", "domain": "angles", "query": "30 rad at 2 rad/rad", "expect": "ok", "parsed": "30 radians × 2 radians/radian", "value": "60", "unit": "rad", "note": "both sides of the rate fit: at multiplies"}
 {"id": "12-32", "domain": "angles", "query": "a slice of pizza in degrees", "expect": "error", "error": "unknown_word", "note": "pizza is not a unit"}
-{"id": "12-33", "domain": "angles", "query": "45 degrees left", "expect": "error", "error": "unknown_word", "note": "directions are extra words"}
+{"id": "12-33", "domain": "angles", "query": "45 degrees left", "expect": "ok", "parsed": "45 degrees", "value": "45", "unit": "deg", "note": "what is left over, as in \"how many days are left\", says nothing"}
 {"id": "12-34", "domain": "angles", "query": "45..5 deg in rad", "expect": "error", "error": "invalid_number", "note": "a doubled decimal point"}
 {"id": "12-35", "domain": "angles", "query": "360 deg / (90 deg - 90 deg)", "expect": "ok", "parsed": "360 degrees ÷ (90 degrees − 90 degrees)", "value": "inf", "unit": "", "note": "zero after evaluation"}
 {"id": "12-36", "domain": "angles", "query": "45 deg 30 arcmin in degrees", "expect": "ok", "parsed": "(45 degrees + 30 arcminutes) → degrees", "value": "45.5", "unit": "°", "note": "degrees and minutes of arc side by side"}
@@ -563,7 +563,7 @@
 {"id": "16-27", "domain": "currencies", "query": "100 polish zloty into hungarian forint", "expect": "ok", "parsed": "100 PLN → HUF", "value": "8238.7836183705540112", "unit": "HUF", "note": "into as the target word, cross rate"}
 {"id": "16-28", "domain": "currencies", "query": "100 usd in kg", "expect": "error", "error": "incompatible_units", "note": "money has no mass"}
 {"id": "16-29", "domain": "currencies", "query": "20 eur + 3 km", "expect": "error", "error": "incompatible_units", "note": "money plus distance"}
-{"id": "16-30", "domain": "currencies", "query": "how much is 100 eur in usd", "expect": "error", "error": "unknown_word", "note": "extra words are not skipped"}
+{"id": "16-30", "domain": "currencies", "query": "how much is 100 eur in usd", "expect": "ok", "parsed": "100 EUR → USD", "value": "106.65776316101868659", "unit": "USD", "note": "a question for the value"}
 {"id": "16-31", "domain": "currencies", "query": "100 galactic credits in usd", "expect": "error", "error": "unknown_word", "note": "wrong galaxy"}
 {"id": "16-32", "domain": "currencies", "query": "100 eur in", "expect": "error", "error": "incomplete", "note": "target is missing"}
 {"id": "16-33", "domain": "currencies", "query": "1.234,56 eur in usd", "expect": "error", "error": "invalid_number", "note": "European number format under en-US"}
@@ -918,7 +918,7 @@
 {"id": "27-23", "domain": "time zones", "query": "Jan 5, 2027 at 17:00 New York - Jan 5, 2027 at 9:00 Los Angeles in h", "expect": "ok", "parsed": "January 5, 2027, 5:00 pm New York − January 5, 2027, 9:00 am Los Angeles → hours", "value": "5", "unit": "h", "note": "coast to coast the working day shrinks to 5 h"}
 {"id": "27-24", "domain": "time zones", "query": "Jan 5, 2027 at 9:00 Paris - now", "expect": "ok", "parsed": "January 5, 2027, 9:00 am Paris − December 29, 2026, 9:36 pm Pacific", "value": "527040", "unit": "s", "note": "zones differ on the two sides"}
 {"id": "27-25", "domain": "time zones", "query": "now in Narnia", "expect": "error", "error": "unknown_word", "note": "no such zone"}
-{"id": "27-26", "domain": "time zones", "query": "now in Tokyo please", "expect": "error", "error": "unknown_word", "note": "politeness is an extra word"}
+{"id": "27-26", "domain": "time zones", "query": "now in Tokyo please", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo", "value": "2026-12-30T14:36:00+09:00", "unit": "Asia/Tokyo", "note": "a polite word after a zone"}
 {"id": "27-27", "domain": "time zones", "query": "now in kg", "expect": "error", "error": "incompatible_units", "note": "a moment is not a mass"}
 {"id": "27-28", "domain": "time zones", "query": "5 kg in Tokyo", "expect": "error", "error": "incompatible_units", "note": "a mass has no time zone"}
 {"id": "27-29", "domain": "time zones", "query": "3 h in Tokyo", "expect": "error", "error": "incompatible_units", "note": "a duration is not a moment"}
@@ -1498,7 +1498,7 @@
 {"id": "47-26", "domain": "media bitrate", "query": "9.6 MB / 0 min in kbps", "expect": "ok", "parsed": "9.6 megabytes ÷ 0 minutes → kilobits/second", "value": "inf", "unit": "kbps", "note": "a song of no length"}
 {"id": "47-27", "domain": "media bitrate", "query": "5 Mbps for", "expect": "error", "error": "incomplete", "note": "for how long?"}
 {"id": "47-28", "domain": "media bitrate", "query": "netflix for 2 h in GB", "expect": "error", "error": "unknown_word", "note": "needs outside knowledge of the service's bitrate"}
-{"id": "47-29", "domain": "media bitrate", "query": "5 Mbps for 2 h in GB please", "expect": "error", "error": "unknown_word", "note": "politeness is an extra word"}
+{"id": "47-29", "domain": "media bitrate", "query": "5 Mbps for 2 h in GB please", "expect": "ok", "parsed": "5 megabits/second × 2 hours → GB", "value": "4.5", "unit": "GB", "note": "a polite word after a target"}
 {"id": "47-30", "domain": "media bitrate", "query": "5 Mbps * * 2 h in GB", "expect": "error", "error": "syntax", "note": "two multiplication signs with a space between them"}
 {"id": "47-31", "domain": "media bitrate", "query": "4.5.1 Mbps in MB/s", "expect": "error", "error": "invalid_number", "note": "a codec version pasted into the bitrate"}
 {"id": "48-01", "domain": "cloud and token prices", "query": "$0.09/GB * 10 TB", "expect": "ok", "parsed": "0.09 USD/gigabyte × 10 terabytes", "value": "900", "unit": "USD", "note": "price per GB, amount in TB"}
@@ -1629,7 +1629,7 @@
 {"id": "51-30", "domain": "astronomy units", "query": "5 AU + 3 h", "expect": "error", "error": "incompatible_units", "note": "length plus time"}
 {"id": "51-31", "domain": "astronomy units", "query": "distance to the moon in km", "expect": "error", "error": "unknown_word", "note": "needs knowledge about objects"}
 {"id": "51-32", "domain": "astronomy units", "query": "3 jupiters in earths", "expect": "error", "error": "unknown_word", "note": "objects are not units"}
-{"id": "51-33", "domain": "astronomy units", "query": "how many AU in a parsec", "expect": "error", "error": "unknown_word", "note": "question words are extra words"}
+{"id": "51-33", "domain": "astronomy units", "query": "how many AU in a parsec", "expect": "ok", "parsed": "1 parsec → astronomical units", "value": "206264.80624709635516", "unit": "AU", "note": "the unit after \"how many\" is the target"}
 {"id": "51-34", "domain": "astronomy units", "query": "2(3 AU + 1 ly)", "expect": "error", "error": "missing_operator", "note": "number directly before a parenthesis"}
 {"id": "51-35", "domain": "astronomy units", "query": "1..5 AU in km", "expect": "error", "error": "invalid_number", "note": "two decimal points in a row"}
 {"id": "51-36", "domain": "astronomy units", "query": "4 ly in", "expect": "ok", "parsed": "4 light-years → inches", "value": "1489878814579653543.307086614173", "unit": "in", "note": "in ends the query and fits, so it is the unit"}
@@ -2252,7 +2252,7 @@
 {"id": "70-30", "domain": "joke units", "query": "1 smoot + 1 microfortnight", "expect": "error", "error": "incompatible_units", "note": "length plus time"}
 {"id": "70-31", "domain": "joke units", "query": "3 bananas in smoots", "expect": "error", "error": "unknown_word", "note": "fruit is not a unit"}
 {"id": "70-32", "domain": "joke units", "query": "364.4 smoots + 1 ear", "expect": "error", "error": "unknown_word", "note": "the ear on the bridge is not a unit"}
-{"id": "70-33", "domain": "joke units", "query": "how many smoots in a mile", "expect": "error", "error": "unknown_word", "note": "'how many' are extra words"}
+{"id": "70-33", "domain": "joke units", "query": "how many smoots in a mile", "expect": "ok", "parsed": "1 mile → smoots", "value": "945.67164179104477612", "unit": "smoot", "note": "the unit after \"how many\" is the target"}
 {"id": "70-34", "domain": "joke units", "query": "10 smoots / (5 smoots - 5 smoots)", "expect": "ok", "parsed": "10 smoots ÷ (5 smoots − 5 smoots)", "value": "inf", "unit": "", "note": "zero after evaluation"}
 {"id": "70-35", "domain": "joke units", "query": "7 smoots at 3 smoots/smoot", "expect": "ok", "parsed": "7 smoots × 3 smoots/smoot", "value": "21", "unit": "smoot", "note": "both sides of the rate fit: at multiplies"}
 {"id": "70-36", "domain": "joke units", "query": "2 smoots 1 barn", "expect": "error", "error": "missing_operator", "note": "two quantities without a sign"}
@@ -2555,12 +2555,12 @@
 {"id": "80-33", "domain": "edge_values", "query": "ln(0)", "expect": "ok", "parsed": "ln(0)", "value": "-inf", "unit": "", "note": "logarithm of zero"}
 {"id": "80-34", "domain": "edge_values", "query": "1.2.3 + 4", "expect": "error", "error": "invalid_number", "note": "two decimal points"}
 {"id": "80-35", "domain": "edge_values", "query": "1,23,4.5 + 1", "expect": "error", "error": "invalid_number", "note": "broken thousands grouping"}
-{"id": "81-01", "domain": "extra_words", "query": "please 5 km in miles", "expect": "error", "error": "unknown_word", "note": "politeness"}
-{"id": "81-02", "domain": "extra_words", "query": "5 km in miles please", "expect": "error", "error": "unknown_word", "note": "politeness at the end"}
-{"id": "81-03", "domain": "extra_words", "query": "what is 2 + 2", "expect": "error", "error": "unknown_word", "note": "a question instead of a formula"}
-{"id": "81-04", "domain": "extra_words", "query": "how many feet in a mile", "expect": "error", "error": "unknown_word", "note": "a natural question, still extra words"}
-{"id": "81-05", "domain": "extra_words", "query": "convert 5 km to miles", "expect": "error", "error": "unknown_word", "note": "a command word adds nothing to the formula"}
-{"id": "81-06", "domain": "extra_words", "query": "calculate 20% of 80", "expect": "error", "error": "unknown_word", "note": "a command word"}
+{"id": "81-01", "domain": "extra_words", "query": "please 5 km in miles", "expect": "ok", "parsed": "5 kilometers → miles", "value": "3.1068559611866698481", "unit": "mi", "note": "politeness at the beginning"}
+{"id": "81-02", "domain": "extra_words", "query": "5 km in miles please", "expect": "ok", "parsed": "5 kilometers → miles", "value": "3.1068559611866698481", "unit": "mi", "note": "politeness at the end"}
+{"id": "81-03", "domain": "extra_words", "query": "what is 2 + 2", "expect": "ok", "parsed": "2 + 2", "value": "4", "unit": "", "note": "a question instead of a formula"}
+{"id": "81-04", "domain": "extra_words", "query": "how many feet in a mile", "expect": "ok", "parsed": "1 mile → feet", "value": "5280", "unit": "ft", "note": "a natural question"}
+{"id": "81-05", "domain": "extra_words", "query": "convert 5 km to miles", "expect": "ok", "parsed": "5 kilometers → miles", "value": "3.1068559611866698481", "unit": "mi", "note": "a command word adds nothing to the formula"}
+{"id": "81-06", "domain": "extra_words", "query": "calculate 20% of 80", "expect": "ok", "parsed": "20% × 80", "value": "16", "unit": "", "note": "a command word"}
 {"id": "81-07", "domain": "extra_words", "query": "hey google 5 km in miles", "expect": "error", "error": "unknown_word", "note": "wrong assistant"}
 {"id": "81-08", "domain": "extra_words", "query": "5 km in miles thanks", "expect": "error", "error": "unknown_word", "note": "thanks"}
 {"id": "81-09", "domain": "extra_words", "query": "about 5 km in miles", "expect": "error", "error": "unknown_word", "note": "an approximation word"}
@@ -2580,7 +2580,7 @@
 {"id": "81-23", "domain": "extra_words", "query": "umm 5 feet in cm", "expect": "error", "error": "unknown_word", "note": "filler sound"}
 {"id": "81-24", "domain": "extra_words", "query": "10 miles in km lol", "expect": "error", "error": "unknown_word", "note": "chat slang"}
 {"id": "81-25", "domain": "extra_words", "query": "5 km in miles or feet", "expect": "error", "error": "unknown_word", "note": "two alternative targets"}
-{"id": "81-26", "domain": "extra_words", "query": "tell me 70 F in C", "expect": "error", "error": "unknown_word", "note": "a request in words"}
+{"id": "81-26", "domain": "extra_words", "query": "tell me 70 F in C", "expect": "ok", "parsed": "70 degrees Fahrenheit → degrees Celsius", "value": "21.111111111111111111", "unit": "°C", "note": "a request in words"}
 {"id": "81-27", "domain": "extra_words", "query": "70 F in C asap", "expect": "error", "error": "unknown_word", "note": "urgency"}
 {"id": "81-28", "domain": "extra_words", "query": "exactly 1 gallon in liters", "expect": "error", "error": "unknown_word", "note": "exactly changes nothing"}
 {"id": "81-29", "domain": "extra_words", "query": "5 kg flour in lb", "expect": "error", "error": "unknown_word", "note": "an ingredient after the unit"}
@@ -3739,3 +3739,163 @@
 {"id": "98-380", "domain": "functions", "query": "√2/2 * 100", "expect": "ok", "parsed": "sqrt(2) ÷ 2 × 100", "value": "70.7106781186547524400844", "unit": "", "note": "the sign of a root takes only the number directly after it"}
 {"id": "98-381", "domain": "functions", "query": "π√2/4", "expect": "ok", "parsed": "pi × sqrt(2) ÷ 4", "value": "1.1107207345395915", "unit": "", "note": "a root after a constant"}
 {"id": "98-382", "domain": "functions", "query": "2π²√2", "expect": "ok", "parsed": "2 × pi^2 × sqrt(2)", "value": "27.9154567985555181366302", "unit": "", "note": "a root after a constant with an exponent"}
+{"id": "98-383", "domain": "search habits", "query": "5k in miles", "expect": "ok", "parsed": "5 kilometers → miles", "value": "3.1068559611866698481", "unit": "mi", "note": "k is kilometers before a conversion into a length, and in is no inch"}
+{"id": "98-384", "domain": "search habits", "query": "5k miles", "expect": "ok", "parsed": "5000 miles", "value": "5000", "unit": "mi", "note": "k is a thousand before a unit"}
+{"id": "98-385", "domain": "search habits", "query": "20 out of 80", "expect": "ok", "parsed": "20 ÷ 80", "value": "0.25", "unit": "", "note": "a part of a whole"}
+{"id": "98-386", "domain": "search habits", "query": "20 out of 80 as a percentage", "expect": "ok", "parsed": "20 ÷ 80 → %", "value": "25", "unit": "%", "note": "the same as a percentage"}
+{"id": "98-387", "domain": "search habits", "query": "3 kg of 12 kg", "expect": "ok", "parsed": "3 kilograms ÷ 12 kilograms", "value": "0.25", "unit": "", "note": "a part of a quantity"}
+{"id": "98-388", "domain": "search habits", "query": "20 of 80 in percent", "expect": "ok", "parsed": "20 ÷ 80 → %", "value": "25", "unit": "%", "note": "the target makes it a part and not a product"}
+{"id": "98-389", "domain": "search habits", "query": "what percentage of 2 hours is 15 minutes", "expect": "ok", "parsed": "15 minutes ÷ 2 hours → %", "value": "12.5", "unit": "%", "note": "the whole first, in other units than the part"}
+{"id": "98-390", "domain": "search habits", "query": "what percent of 2 hours is 90 minutes", "expect": "ok", "parsed": "90 minutes ÷ 2 hours → %", "value": "75", "unit": "%", "note": "the whole first, in other units than the part"}
+{"id": "98-391", "domain": "search habits", "query": "percent change from 50 to 75", "expect": "ok", "parsed": "(75 − 50) ÷ 50 → %", "value": "50", "unit": "%", "note": "the change in relation to the first value"}
+{"id": "98-392", "domain": "search habits", "query": "percent increase from 40 to 50", "expect": "ok", "parsed": "(50 − 40) ÷ 40 → %", "value": "25", "unit": "%", "note": "another word for the change"}
+{"id": "98-393", "domain": "search habits", "query": "percentage decrease from 80 to 60", "expect": "ok", "parsed": "(60 − 80) ÷ 80 → %", "value": "-25", "unit": "%", "note": "a decrease keeps its sign"}
+{"id": "98-394", "domain": "search habits", "query": "1/3 as a decimal", "expect": "ok", "parsed": "1 ÷ 3 → base 10", "value": "0.33333333333333333333", "unit": "decimal", "note": "as before a target"}
+{"id": "98-395", "domain": "search habits", "query": "0.375 as a fraction", "expect": "ok", "parsed": "0.375 → fraction", "value": "0.375", "unit": "", "note": "3/8"}
+{"id": "98-396", "domain": "search habits", "query": "2.5 as a fraction", "expect": "ok", "parsed": "2.5 → fraction", "value": "2.5", "unit": "", "note": "5/2, not a mixed number"}
+{"id": "98-397", "domain": "search habits", "query": "pi as a fraction", "expect": "error", "error": "out_of_domain", "note": "no fraction with a divisor that anybody can read"}
+{"id": "98-398", "domain": "search habits", "query": "MMXXVI", "expect": "ok", "parsed": "2026", "value": "2026", "unit": "", "note": "a Roman numeral is a number"}
+{"id": "98-399", "domain": "search habits", "query": "MMXXVI in decimal", "expect": "ok", "parsed": "2026 → base 10", "value": "2026", "unit": "decimal", "note": "a Roman numeral as the input"}
+{"id": "98-400", "domain": "search habits", "query": "MCMXCIV + 6", "expect": "ok", "parsed": "1994 + 6", "value": "2000", "unit": "", "note": "a Roman numeral in a calculation"}
+{"id": "98-401", "domain": "search habits", "query": "XIV + VI", "expect": "ok", "parsed": "14 + 6", "value": "20", "unit": "", "note": "two Roman numerals"}
+{"id": "98-402", "domain": "search habits", "query": "XIV in binary", "expect": "ok", "parsed": "14 → base 2", "value": "14", "unit": "binary", "note": "from one notation to another one"}
+{"id": "98-403", "domain": "search habits", "query": "4000 in roman numerals", "expect": "error", "error": "out_of_domain", "note": "the largest one is 3999"}
+{"id": "98-404", "domain": "search habits", "query": "2.5 in roman numerals", "expect": "error", "error": "out_of_domain", "note": "only whole numbers"}
+{"id": "98-405", "domain": "search habits", "query": "5 km in roman numerals", "expect": "error", "error": "incompatible_units", "note": "only numbers without a unit"}
+{"id": "98-406", "domain": "search habits", "query": "time difference between London and New York", "expect": "ok", "parsed": "December 29, 2026, 12:00 pm New York − December 29, 2026, 12:00 pm London, United Kingdom", "value": "5", "unit": "h", "note": "from noon to noon"}
+{"id": "98-407", "domain": "search habits", "query": "time difference Tokyo Berlin", "expect": "ok", "parsed": "December 29, 2026, 12:00 pm Berlin − December 29, 2026, 12:00 pm Tokyo", "value": "8", "unit": "h", "note": "without the small words"}
+{"id": "98-408", "domain": "search habits", "query": "time difference between Tokyo and UTC", "expect": "ok", "parsed": "December 29, 2026, 12:00 pm UTC − December 29, 2026, 12:00 pm Tokyo", "value": "9", "unit": "h", "note": "a city and a zone"}
+{"id": "98-409", "domain": "search habits", "query": "number pi", "expect": "ok", "parsed": "pi", "value": "3.1415926535897932385", "unit": "", "note": "the word before a constant says nothing"}
+{"id": "98-410", "domain": "search habits", "query": "what is the number pi", "expect": "ok", "parsed": "pi", "value": "3.1415926535897932385", "unit": "", "note": "a question for a constant"}
+{"id": "98-411", "domain": "search habits", "query": "lcm of 4 and 6", "expect": "ok", "parsed": "lcm(4, 6)", "value": "12", "unit": "", "note": "a list with a word between the values"}
+{"id": "98-412", "domain": "search habits", "query": "gcd of 48, 36 and 60", "expect": "ok", "parsed": "gcd(48, 36, 60)", "value": "12", "unit": "", "note": "a list with a comma and a word"}
+{"id": "98-413", "domain": "search habits", "query": "max of 3 7 5", "expect": "ok", "parsed": "max(3, 7, 5)", "value": "7", "unit": "", "note": "a list with spaces"}
+{"id": "98-414", "domain": "search habits", "query": "average of 5 kg, 10 kg and 15 kg", "expect": "ok", "parsed": "average(5 kilograms, 10 kilograms, 15 kilograms)", "value": "10", "unit": "kg", "note": "a list of quantities"}
+{"id": "98-415", "domain": "search habits", "query": "sum of 1 2 3 4", "expect": "ok", "parsed": "sum(1, 2, 3, 4)", "value": "10", "unit": "", "note": "a list with spaces"}
+{"id": "98-416", "domain": "search habits", "query": "$3 each", "expect": "ok", "parsed": "3 USD", "value": "3", "unit": "USD", "note": "each at the end says nothing new"}
+{"id": "98-417", "domain": "search habits", "query": "20% * c", "expect": "ok", "parsed": "20% × 1 US cup", "value": "0.2", "unit": "cup", "note": "a unit without a number after a multiplication is one of it"}
+{"id": "98-418", "domain": "search habits", "query": "time left until 17:00", "expect": "ok", "parsed": "December 30, 2026, 5:00 pm Pacific − December 29, 2026, 9:36 pm Pacific", "value": "19.4", "unit": "h", "note": "a question for the time from now"}
+{"id": "98-419", "domain": "search habits", "query": "how long until 17:00", "expect": "ok", "parsed": "December 30, 2026, 5:00 pm Pacific − December 29, 2026, 9:36 pm Pacific", "value": "19.4", "unit": "h", "note": "a question for the time from now"}
+{"id": "98-420", "domain": "search habits", "query": "how many days until July 4", "expect": "ok", "parsed": "July 4, 2027 − December 29, 2026 → days", "value": "187", "unit": "day", "note": "a question for the unit of the time from now"}
+{"id": "98-421", "domain": "search habits", "query": "how many minutes until 17:00", "expect": "ok", "parsed": "December 30, 2026, 5:00 pm Pacific − December 29, 2026, 9:36 pm Pacific → minutes", "value": "1164", "unit": "min", "note": "the same for a time of day"}
+{"id": "98-422", "domain": "search habits", "query": "400 days to years+months", "expect": "ok", "parsed": "400 days → years (365 days) + months (30 days)", "value": "400", "unit": "day", "note": "two targets with several lengths"}
+{"id": "98-423", "domain": "search habits", "query": "usd rate", "expect": "ok", "parsed": "1 USD", "value": "1", "unit": "USD", "note": "one unit of the currency"}
+{"id": "98-424", "domain": "search habits", "query": "euro rate today", "expect": "ok", "parsed": "1 EUR", "value": "1", "unit": "EUR", "note": "one unit of the currency"}
+{"id": "98-425", "domain": "search habits", "query": "usd to eur rate", "expect": "ok", "parsed": "1 USD → EUR", "value": "0.93757826", "unit": "EUR", "note": "the word behind two currencies"}
+{"id": "98-426", "domain": "search habits", "query": "exchange rate usd to eur", "expect": "ok", "parsed": "1 USD → EUR", "value": "0.93757826", "unit": "EUR", "note": "the words before two currencies"}
+{"id": "98-427", "domain": "search habits", "query": "pound rate in dollars", "expect": "ok", "parsed": "1 GBP → dollars", "value": "1.2772899544887539026", "unit": "USD", "note": "a rate with a target"}
+{"id": "98-428", "domain": "search habits", "query": "what day is today", "expect": "ok", "parsed": "December 29, 2026 → day of the week", "value": "2026-12-29T00:00:00-08:00", "unit": "America/Los_Angeles", "note": "a question for the current day"}
+{"id": "98-429", "domain": "search habits", "query": "what's the date", "expect": "ok", "parsed": "December 29, 2026 → day of the week", "value": "2026-12-29T00:00:00-08:00", "unit": "America/Los_Angeles", "note": "a question for the current day"}
+{"id": "98-430", "domain": "search habits", "query": "day of the week of July 4 2027", "expect": "ok", "parsed": "July 4, 2027 → day of the week", "value": "2027-07-04T00:00:00-07:00", "unit": "America/Los_Angeles", "note": "a question for the day of a date"}
+{"id": "98-431", "domain": "search habits", "query": "what day is 90 days from today", "expect": "ok", "parsed": "December 29, 2026 + 90 days → day of the week", "value": "2027-03-29T00:00:00-07:00", "unit": "America/Los_Angeles", "note": "the day of a calculated date"}
+{"id": "98-432", "domain": "search habits", "query": "Sunday, July 4, 2027", "expect": "ok", "parsed": "July 4, 2027", "value": "2027-07-04T00:00:00-07:00", "unit": "America/Los_Angeles", "note": "a date with its day of the week"}
+{"id": "98-433", "domain": "search habits", "query": "July 4, 2027 Sunday", "expect": "ok", "parsed": "July 4, 2027", "value": "2027-07-04T00:00:00-07:00", "unit": "America/Los_Angeles", "note": "the day of the week behind the date"}
+{"id": "98-434", "domain": "search habits", "query": "Sunday, July 5, 2027", "expect": "error", "error": "invalid_number", "note": "this day is a Monday"}
+{"id": "98-435", "domain": "search habits", "query": "days in 2028", "expect": "ok", "parsed": "January 1, 2029 − January 1, 2028 → days", "value": "366", "unit": "day", "note": "a year of the calendar, not a number"}
+{"id": "98-436", "domain": "search habits", "query": "how many days in 2028", "expect": "ok", "parsed": "January 1, 2029 − January 1, 2028 → days", "value": "366", "unit": "day", "note": "the same with a question"}
+{"id": "98-437", "domain": "search habits", "query": "how many days in February 2028", "expect": "ok", "parsed": "March 1, 2028 − February 1, 2028 → days", "value": "29", "unit": "day", "note": "a month of the calendar"}
+{"id": "98-438", "domain": "search habits", "query": "days in March 2028", "expect": "ok", "parsed": "April 1, 2028 − March 1, 2028 → days", "value": "31", "unit": "day", "note": "a month of the calendar"}
+{"id": "98-439", "domain": "search habits", "query": "weeks in the year 2028", "expect": "ok", "parsed": "January 1, 2029 − January 1, 2028 → weeks", "value": "52.285714285714285714", "unit": "week", "note": "the word for the year before its number"}
+{"id": "98-440", "domain": "search habits", "query": "hours in March", "expect": "ok", "parsed": "April 1, 2027 − March 1, 2027 → hours", "value": "744", "unit": "h", "note": "the next March"}
+{"id": "98-441", "domain": "search habits", "query": "how many grams in a tablespoon", "expect": "error", "error": "incompatible_units", "note": "a mass in a volume is an error and not a density"}
+{"id": "98-442", "domain": "search habits", "query": "how many liters in a gallon", "expect": "ok", "parsed": "1 US gallon → liters", "value": "3.785411784", "unit": "L", "note": "the unit after the question is the target"}
+{"id": "98-443", "domain": "search habits", "query": "how many miles in 5 km", "expect": "ok", "parsed": "5 kilometers → miles", "value": "3.1068559611866698481", "unit": "mi", "note": "the unit after the question is the target"}
+{"id": "98-444", "domain": "search habits", "query": "how many cups are there in a quart", "expect": "ok", "parsed": "1 US quart → US cups", "value": "4", "unit": "cup", "note": "more silent words in the question"}
+{"id": "98-445", "domain": "search habits", "query": "how much is a dollar in yen", "expect": "ok", "parsed": "1 USD → JPY", "value": "162.75259151", "unit": "JPY", "note": "the article stands for one"}
+{"id": "98-446", "domain": "search habits", "query": "calculate 15% of 240 please", "expect": "ok", "parsed": "15% × 240", "value": "36", "unit": "", "note": "a command and politeness"}
+{"id": "98-447", "domain": "search habits", "query": "what's 5 usd in eur", "expect": "ok", "parsed": "5 USD → EUR", "value": "4.6878913", "unit": "EUR", "note": "a question with an apostrophe"}
+{"id": "98-448", "domain": "search habits", "query": "convert 72 f to c please", "expect": "ok", "parsed": "72 degrees Fahrenheit → degrees Celsius", "value": "22.222222222222222222", "unit": "°C", "note": "a command and politeness around a conversion"}
+{"id": "98-449", "domain": "search habits", "query": "show me 10 miles in km", "expect": "ok", "parsed": "10 miles → kilometers", "value": "16.09344", "unit": "km", "note": "a request in words"}
+{"id": "98-450", "domain": "search habits", "query": "what is the time in Tokyo", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo", "value": "2026-12-30T14:36:00+09:00", "unit": "Asia/Tokyo", "note": "a question for the time of a place"}
+{"id": "98-451", "domain": "search habits", "query": "local time in Berlin", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Berlin", "value": "2026-12-30T06:36:00+01:00", "unit": "Europe/Berlin", "note": "the same without a question"}
+{"id": "98-452", "domain": "search habits", "query": "current time in Sydney", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Sydney", "value": "2026-12-30T16:36:00+11:00", "unit": "Australia/Sydney", "note": "the same without a question"}
+{"id": "98-453", "domain": "search habits", "query": "time now in Paris", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Paris", "value": "2026-12-30T06:36:00+01:00", "unit": "Europe/Paris", "note": "the same without a question"}
+{"id": "98-454", "domain": "search habits", "query": "what time is it", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific", "value": "2026-12-29T21:36:00-08:00", "unit": "America/Los_Angeles", "note": "now"}
+{"id": "98-455", "domain": "search habits", "query": "5 pm Moscow time in London", "expect": "ok", "parsed": "December 30, 2026, 5:00 pm Moscow → London", "value": "2026-12-30T14:00:00+00:00", "unit": "Europe/London", "note": "the word for the time after a place"}
+{"id": "98-456", "domain": "search habits", "query": "what is 7 * 8", "expect": "ok", "parsed": "7 × 8", "value": "56", "unit": "", "note": "a question for a calculation"}
+{"id": "98-457", "domain": "search habits", "query": "20k of 80k as a percentage", "expect": "ok", "parsed": "20,000 ÷ 80,000 → %", "value": "25", "unit": "%", "note": "the part with a suffix"}
+{"id": "98-458", "domain": "search habits", "query": "-20 of 80 as a percentage", "expect": "ok", "parsed": "−20 ÷ 80 → %", "value": "-25", "unit": "%", "note": "the part with a sign"}
+{"id": "98-459", "domain": "search habits", "query": "twenty of eighty as a percentage", "expect": "ok", "parsed": "20 ÷ 80 → %", "value": "25", "unit": "%", "note": "the part in words"}
+{"id": "98-460", "domain": "search habits", "query": "half of 80 as a percentage", "expect": "ok", "parsed": "1 ÷ 2 × 80 → %", "value": "4000", "unit": "%", "note": "a part in words is a factor"}
+{"id": "98-461", "domain": "search habits", "query": "$3 each for 5 items", "expect": "ok", "parsed": "5 items × 3 USD/item", "value": "15", "unit": "USD", "note": "a price for one, and how many there are"}
+{"id": "98-462", "domain": "search habits", "query": "5 items for $3 each", "expect": "ok", "parsed": "5 items × 3 USD/item", "value": "15", "unit": "USD", "note": "the same in the other order"}
+{"id": "98-463", "domain": "search habits", "query": "$3 each * 5 items", "expect": "ok", "parsed": "5 items × 3 USD/item", "value": "15", "unit": "USD", "note": "the same with a sign"}
+{"id": "98-464", "domain": "search habits", "query": "$3 each for 5", "expect": "ok", "parsed": "5 × 3 USD", "value": "15", "unit": "USD", "note": "how many there are without a unit"}
+{"id": "98-465", "domain": "search habits", "query": "what day is it in Tokyo", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo → day of the week", "value": "2026-12-30T00:00:00+09:00", "unit": "Asia/Tokyo", "note": "the day there, which is already the next one"}
+{"id": "98-466", "domain": "search habits", "query": "today's date in Tokyo", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo → day of the week", "value": "2026-12-30T00:00:00+09:00", "unit": "Asia/Tokyo", "note": "the same with another question"}
+{"id": "98-467", "domain": "search habits", "query": "average of 50,100 and 150", "expect": "ok", "parsed": "average(50, 100, 150)", "value": "100", "unit": "", "note": "a comma separates the values of a list"}
+{"id": "98-468", "domain": "search habits", "query": "max 3,7,5", "expect": "ok", "parsed": "max(3, 7, 5)", "value": "7", "unit": "", "note": "the same without spaces"}
+{"id": "98-469", "domain": "search habits", "query": "average of 1,000 and 2,500", "expect": "ok", "parsed": "average(1000, 2500)", "value": "1750", "unit": "", "note": "a group that begins with a zero is no value of its own"}
+{"id": "98-470", "domain": "search habits", "query": "July 4 2027 Monday", "expect": "error", "error": "invalid_number", "note": "another day of the week behind the date"}
+{"id": "98-471", "domain": "search habits", "query": "Monday July 4 2027", "expect": "error", "error": "invalid_number", "note": "another day of the week in front of the date"}
+{"id": "98-472", "domain": "search habits", "query": "-20k of 80k as a percentage", "expect": "ok", "parsed": "−20,000 ÷ 80,000 → %", "value": "-25", "unit": "%", "note": "the part with a sign and a suffix"}
+{"id": "98-473", "domain": "search habits", "query": "(20 of 80 in %) * 2", "expect": "ok", "parsed": "(20 ÷ 80 → %) × 2", "value": "0.5", "unit": "", "note": "the question ends what stands in parentheses"}
+{"id": "98-474", "domain": "search habits", "query": "$30/month each for 3 people", "expect": "ok", "parsed": "3 people × 30 USD/30 days/person", "value": "90", "unit": "USD/mo", "note": "a rate for one, and how many there are"}
+{"id": "98-475", "domain": "search habits", "query": "3 people for $30/month each", "expect": "ok", "parsed": "3 people × 30 USD/30 days/person", "value": "90", "unit": "USD/mo", "note": "the same in the other order"}
+{"id": "98-476", "domain": "search habits", "query": "3 people at $30/month each", "expect": "ok", "parsed": "3 people × 30 USD/30 days/person", "value": "90", "unit": "USD/mo", "note": "the same with at"}
+{"id": "98-477", "domain": "search habits", "query": "5 items at $3 each", "expect": "ok", "parsed": "5 items × 3 USD/item", "value": "15", "unit": "USD", "note": "the plain form"}
+{"id": "98-478", "domain": "search habits", "query": "5 users at $3/month each", "expect": "ok", "parsed": "5 users × 3 USD/30 days/user", "value": "15", "unit": "USD/mo", "note": "the same for a price with a period"}
+{"id": "98-479", "domain": "search habits", "query": "what day is it right now in Tokyo", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo → day of the week", "value": "2026-12-30T00:00:00+09:00", "unit": "Asia/Tokyo", "note": "a word for now before the zone"}
+{"id": "98-480", "domain": "search habits", "query": "what day is it right now", "expect": "ok", "parsed": "December 29, 2026 → day of the week", "value": "2026-12-29T00:00:00-08:00", "unit": "America/Los_Angeles", "note": "a word for now says nothing new"}
+{"id": "98-481", "domain": "search habits", "query": "least common multiple of 50,100 and 150", "expect": "ok", "parsed": "lcm(50, 100, 150)", "value": "300", "unit": "", "note": "a long name of a function before values with commas"}
+{"id": "98-482", "domain": "search habits", "query": "(average of 50,100 and 150) + 1,000", "expect": "ok", "parsed": "average(50, 100, 150) + 1000", "value": "1100", "unit": "", "note": "the commas behind the list group digits"}
+{"id": "98-483", "domain": "search habits", "query": "average of 50,100 and 150 + 1,000", "expect": "ok", "parsed": "average(50, 100, 150) + 1000", "value": "1100", "unit": "", "note": "an operator ends the list"}
+{"id": "98-484", "domain": "search habits", "query": "(days in 2028) * 2", "expect": "ok", "parsed": "(January 1, 2029 − January 1, 2028 → days) × 2", "value": "732", "unit": "day", "note": "a period in parentheses"}
+{"id": "98-485", "domain": "search habits", "query": "-$3 each for 5 items", "expect": "ok", "parsed": "5 items × (−3 USD/item)", "value": "-15", "unit": "USD", "note": "a negative amount for one"}
+{"id": "98-486", "domain": "search habits", "query": "5 at $3 each", "expect": "ok", "parsed": "5 × 3 USD", "value": "15", "unit": "USD", "note": "things without a name"}
+{"id": "98-487", "domain": "search habits", "query": "8 hours each at $30/hour", "expect": "error", "error": "incompatible_units", "note": "a price for what each one has"}
+{"id": "98-488", "domain": "search habits", "query": "$30 each a month for 3 people", "expect": "ok", "parsed": "3 people × 30 USD/30 days/person", "value": "90", "unit": "USD/mo", "note": "a rate after the word for one"}
+{"id": "98-489", "domain": "search habits", "query": "10% off $3 each for 5 items", "expect": "error", "error": "syntax", "note": "off the price or off the total"}
+{"id": "98-490", "domain": "search habits", "query": "what day is it at the moment in Tokyo", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo → day of the week", "value": "2026-12-30T00:00:00+09:00", "unit": "Asia/Tokyo", "note": "another word for now"}
+{"id": "98-491", "domain": "search habits", "query": "today in Tokyo", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo → day of the week", "value": "2026-12-30T00:00:00+09:00", "unit": "Asia/Tokyo", "note": "the day there"}
+{"id": "98-492", "domain": "search habits", "query": "what day is tomorrow in Tokyo", "expect": "ok", "parsed": "December 30, 2026, 9:36 pm Pacific → Tokyo → day of the week", "value": "2026-12-31T00:00:00+09:00", "unit": "Asia/Tokyo", "note": "the day after the one there"}
+{"id": "98-493", "domain": "search habits", "query": "max 3,7 x 1,000", "expect": "ok", "parsed": "max(3, 7) × 1000", "value": "7000", "unit": "", "note": "a word for an operator ends the list"}
+{"id": "98-494", "domain": "search habits", "query": "max 3,7 plus 1,000", "expect": "ok", "parsed": "max(3, 7) + 1000", "value": "1007", "unit": "", "note": "the same with another word"}
+{"id": "98-495", "domain": "search habits", "query": "1/2 of 2 in %", "expect": "ok", "parsed": "1 ÷ 2 × 2 → %", "value": "100", "unit": "%", "note": "a fraction is a factor"}
+{"id": "98-496", "domain": "search habits", "query": "-0.5k of 2k in %", "expect": "ok", "parsed": "−500 ÷ 2000 → %", "value": "-25", "unit": "%", "note": "a part below one with a suffix"}
+{"id": "98-497", "domain": "search habits", "query": "$3 each for 5 kg", "expect": "error", "error": "incompatible_units", "note": "nothing that is counted"}
+{"id": "98-498", "domain": "search habits", "query": "3 people for 2 kg each in lb", "expect": "ok", "parsed": "3 people × 2 kilograms/person → pounds", "value": "13.227735731092655", "unit": "lb", "note": "each ends the amount before a conversion"}
+{"id": "98-499", "domain": "search habits", "query": "1 person every 10 m²", "expect": "ok", "parsed": "1 person ÷ 10 meters^2", "value": "0.1", "unit": "person/m^2", "note": "things that are counted, for so much of anything"}
+{"id": "98-500", "domain": "search habits", "query": "average of 1e+2,200,300", "expect": "ok", "parsed": "average(1e+2, 200, 300)", "value": "200", "unit": "", "note": "the sign of an exponent ends no list"}
+{"id": "98-501", "domain": "search habits", "query": "$2 each in² to USD/ft²", "expect": "ok", "parsed": "2 USD/inch^2 → USD/foot^2", "value": "288", "unit": "USD/ft^2", "note": "a unit before an exponent and before a conversion, no conversion itself"}
+{"id": "98-502", "domain": "search habits", "query": "$2 each in to USD/ft", "expect": "ok", "parsed": "2 USD/inch → USD/foot", "value": "24", "unit": "USD/ft", "note": "the same without an exponent"}
+{"id": "98-503", "domain": "search habits", "query": "3 kg every 100 g", "expect": "ok", "parsed": "3 kilograms ÷ 100 grams", "value": "30", "unit": "", "note": "so many times"}
+{"id": "98-504", "domain": "search habits", "query": "30 min every 2 h for 2 days", "expect": "ok", "parsed": "30 minutes ÷ 2 hours × 2 days", "value": "12", "unit": "h", "note": "a part of a duration"}
+{"id": "98-505", "domain": "search habits", "query": "1 g every 2 kg for 100 lb", "expect": "ok", "parsed": "1 gram ÷ 2 kilograms × 100 pounds", "value": "22.6796185", "unit": "g", "note": "an amount of the same kind, for so much"}
+{"id": "98-506", "domain": "search habits", "query": "1 min every 5 min for 30m", "expect": "ok", "parsed": "1 minute ÷ 5 minutes × 30 minutes", "value": "6", "unit": "min", "note": "the same with a unit that has two meanings"}
+{"id": "98-507", "domain": "search habits", "query": "12 items every 5 minutes", "expect": "ok", "parsed": "12 items ÷ 5 minutes", "value": "2.4", "unit": "items/min", "note": "a word for each before a time is no total"}
+{"id": "98-508", "domain": "search habits", "query": "(40-60) of 80 in %", "expect": "ok", "parsed": "(40 − 60) ÷ 80 → %", "value": "-25", "unit": "%", "note": "a calculated part"}
+{"id": "98-509", "domain": "search habits", "query": "(0.2+0.3) of 2 in %", "expect": "ok", "parsed": "(0.2 + 0.3) ÷ 2 → %", "value": "25", "unit": "%", "note": "a calculated part below one"}
+{"id": "98-510", "domain": "search habits", "query": "(2k+3k) of 10k+10k in %", "expect": "ok", "parsed": "(2000 + 3000) ÷ (10,000 + 10,000) → %", "value": "25", "unit": "%", "note": "a part with more than five signs"}
+{"id": "98-511", "domain": "search habits", "query": "((1+2)*(3+4)+5) of 50+50+4 in %", "expect": "ok", "parsed": "((1 + 2) × (3 + 4) + 5) ÷ (50 + 50 + 4) → %", "value": "25", "unit": "%", "note": "parentheses in parentheses"}
+{"id": "98-512", "domain": "search habits", "query": "Tokyo local time today", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo", "value": "2026-12-30T14:36:00+09:00", "unit": "Asia/Tokyo", "note": "a word for the time asks for the time"}
+{"id": "98-513", "domain": "search habits", "query": "what time is it today in Tokyo", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo", "value": "2026-12-30T14:36:00+09:00", "unit": "Asia/Tokyo", "note": "the same with the question first"}
+{"id": "98-514", "domain": "search habits", "query": "time in Tokyo today", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Tokyo", "value": "2026-12-30T14:36:00+09:00", "unit": "Asia/Tokyo", "note": "the same with the day last"}
+{"id": "98-515", "domain": "search habits", "query": "today in Birmingham", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific → Birmingham, United Kingdom → day of the week", "value": "2026-12-30T00:00:00Z", "unit": "Europe/London", "note": "a place that several cities have"}
+{"id": "98-516", "domain": "search habits", "query": "what day is 3 hours from now in Tokyo", "expect": "ok", "parsed": "December 29, 2026, 9:36 pm Pacific + 3 hours → Tokyo → day of the week", "value": "2026-12-30T00:00:00+09:00", "unit": "Asia/Tokyo", "note": "a moment that is calculated"}
+{"id": "98-517", "domain": "search habits", "query": "90 days from today in Tokyo", "expect": "ok", "parsed": "December 29, 2026 + 90 days → Tokyo", "value": "2027-03-29T16:00:00+09:00", "unit": "Asia/Tokyo", "note": "days from today here"}
+{"id": "98-518", "domain": "search habits", "query": "average of 50,100 and 150 /1,000", "expect": "ok", "parsed": "average(50, 100, 150) ÷ 1000", "value": "0.1", "unit": "", "note": "a slash behind a space divides the list"}
+{"id": "98-519", "domain": "search habits", "query": "max 3,7 – 1,000", "expect": "ok", "parsed": "max(3, 7) − 1000", "value": "-993", "unit": "", "note": "a dash ends the list"}
+{"id": "98-520", "domain": "search habits", "query": "max 3,7 · 1,000", "expect": "ok", "parsed": "max(3, 7) × 1000", "value": "7000", "unit": "", "note": "a dot for a product ends the list"}
+{"id": "98-528", "domain": "search habits", "query": "(-40 / 2) of 80 in %", "expect": "ok", "parsed": "−40 ÷ 2 ÷ 80 → %", "value": "-25", "unit": "%", "note": "a division is no fraction"}
+{"id": "98-529", "domain": "search habits", "query": "(20 / 40) of 80 in %", "expect": "ok", "parsed": "20 ÷ 40 ÷ 80 → %", "value": "0.625", "unit": "%", "note": "the same with a value below one"}
+{"id": "98-530", "domain": "search habits", "query": "-½ of 80 in %", "expect": "ok", "parsed": "−(1 ÷ 2) × 80 → %", "value": "-4000", "unit": "%", "note": "a sign for a fraction, and a minus"}
+{"id": "98-531", "domain": "search habits", "query": "average of 50,100 and 150/(1,000)", "expect": "ok", "parsed": "average(50, 100, 150) ÷ 1000", "value": "0.1", "unit": "", "note": "a slash before a parenthesis divides the list"}
+{"id": "98-532", "domain": "search habits", "query": "max 3,7²-1,000", "expect": "ok", "parsed": "max(3, 7^2) − 1000", "value": "-951", "unit": "", "note": "a minus behind a power ends the list"}
+{"id": "98-533", "domain": "search habits", "query": "percent change from -50 to 75", "expect": "ok", "parsed": "(75 − (−50)) ÷ abs(−50) → %", "value": "250", "unit": "%", "note": "a growth from a value below zero"}
+{"id": "98-534", "domain": "search habits", "query": "percent change from -$40 to -$60", "expect": "ok", "parsed": "(−60 USD − (−40 USD)) ÷ abs(−40 USD) → %", "value": "-50", "unit": "%", "note": "a loss that grows"}
+{"id": "98-535", "domain": "search habits", "query": "days in 2028 in hours", "expect": "ok", "parsed": "January 1, 2029 − January 1, 2028 → hours", "value": "8784", "unit": "h", "note": "the length of a year in another unit, no inches"}
+{"id": "98-536", "domain": "search habits", "query": "hours in February 2028 in days", "expect": "ok", "parsed": "March 1, 2028 − February 1, 2028 → days", "value": "29", "unit": "day", "note": "the same for a month"}
+{"id": "98-537", "domain": "search habits", "query": "$5 * 3/month", "expect": "ok", "parsed": "5 USD × (3/(30 days))", "value": "15", "unit": "USD/mo", "note": "the line keeps the tree: without parentheses, the days would divide the product"}
+{"id": "98-543", "domain": "search habits", "query": "(10k / 20k) of 2 in %", "expect": "ok", "parsed": "10000 ÷ 20000 ÷ 2 → %", "value": "25", "unit": "%", "note": "numbers with a suffix make no fraction"}
+{"id": "98-544", "domain": "search habits", "query": "max 3,7k+1,000", "expect": "ok", "parsed": "max(3, 7000) + 1000", "value": "8000", "unit": "", "note": "a plus behind a suffix ends the list"}
+{"id": "98-545", "domain": "search habits", "query": "1 acre each in square meters", "expect": "ok", "parsed": "1 acre → meters^2", "value": "4046.8564224", "unit": "m^2", "note": "the unit of a conversion begins with its exponent"}
+{"id": "98-546", "domain": "search habits", "query": "3 people for 2 m² each in square feet", "expect": "ok", "parsed": "3 people × 2 meters^2/person → feet^2", "value": "64.583462500583335", "unit": "ft^2", "note": "the same for a total"}
+{"id": "98-547", "domain": "search habits", "query": "120 is what % of 150", "expect": "ok", "parsed": "120 ÷ 150 → %", "value": "80", "unit": "%", "note": "the sign in place of the word"}
+{"id": "98-548", "domain": "search habits", "query": "30 is what % of 200", "expect": "ok", "parsed": "30 ÷ 200 → %", "value": "15", "unit": "%", "note": "the same"}
+{"id": "98-549", "domain": "search habits", "query": "what % of 150 is 120", "expect": "ok", "parsed": "120 ÷ 150 → %", "value": "80", "unit": "%", "note": "the whole first"}
+{"id": "98-550", "domain": "search habits", "query": "120 as % of 150", "expect": "ok", "parsed": "120 ÷ 150 → %", "value": "80", "unit": "%", "note": "a conversion to percent of a whole"}
+{"id": "98-551", "domain": "search habits", "query": "30 min as a percentage of 2 h", "expect": "ok", "parsed": "30 minutes ÷ 2 hours → %", "value": "25", "unit": "%", "note": "the same with the word, for quantities"}
+{"id": "98-552", "domain": "search habits", "query": "120 is what% of 150", "expect": "ok", "parsed": "120 ÷ 150 → %", "value": "80", "unit": "%", "note": "no space before the sign"}
+{"id": "98-553", "domain": "search habits", "query": "% change from 50 to 75", "expect": "ok", "parsed": "(75 − 50) ÷ 50 → %", "value": "50", "unit": "%", "note": "a change with the sign"}
+{"id": "98-554", "domain": "search habits", "query": "120 is % of 150", "expect": "error", "error": "incompatible_units", "note": "not 120% of 150"}

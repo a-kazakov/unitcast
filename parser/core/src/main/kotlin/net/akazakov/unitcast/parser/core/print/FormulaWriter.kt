@@ -22,6 +22,7 @@ import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import net.akazakov.unitcast.parser.core.tree.Timestamp
 import net.akazakov.unitcast.parser.core.tree.isLength
+import net.akazakov.unitcast.parser.core.tree.isNumberPerLength
 import net.akazakov.unitcast.parser.core.tree.isNumberPerUnit
 import net.akazakov.unitcast.parser.core.tree.namedZone
 
@@ -111,7 +112,8 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
         // A sign directly after another sign would be hard to read, and a unit after a slash would divide everything.
         val needsGroup = node.right.binding == Binding.Sign ||
             node.right is PerUnit ||
-            (node.operator == Operator.Divide && node.right.isNumberPerUnit)
+            (node.operator == Operator.Divide && node.right.isNumberPerUnit) ||
+            node.right.isNumberPerLength
         if (needsGroup) writeGroup(node.right) else writeAtLeast(tighter, node.right)
     }
 
@@ -148,7 +150,15 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
 
             Target.Percent -> text.append(words.percent)
 
+            is Target.Written -> text.append(words.nameOf(target.notation))
+
             Target.Timestamp -> text.append(words.timestamp)
+
+            is Target.Day -> {
+                target.zone?.let(text::append)
+                if (target.zone != null) text.append(" $ARROW ")
+                text.append(words.day)
+            }
         }
     }
 

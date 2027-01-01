@@ -50,6 +50,7 @@ from-today -2: i förrgår
 before-noon: fm, AM
 after-noon: em, PM
 date: {day} {month} {year}
+day: {weekday} {date}
 time: {time} {half}
 ahead year: om {0} år
 ahead day: one=om {0} dag;om {0} dagar

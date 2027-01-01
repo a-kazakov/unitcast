@@ -1,5 +1,5 @@
 # The Croatian words. The header of ../common/words.txt explains the lines.
-silent: koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvorba, preračunaj, izračunaj, konvertiraj, molim, to je, oko, su, je
+silent: koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvorba, preračunaj, izračunaj, konvertiraj, molim, to je, oko, su, je, tečaj, devizni tečaj, tečajna lista, kurs, valutni tečaj
 # --- words of rules
 per: na, u, za, svaki, svaka, ima, ima u
 per-after: -
@@ -8,7 +8,7 @@ for: za, na, tijekom, u trajanju od
 for-after: -
 over: tijekom
 in: u, je, jest, su, ima, imaju, iznosi, jednako, je jednako, ima u, je u
-to: u, na, do
+to: u, na, do, prema
 into: -
 of: od
 of-after: -
@@ -42,11 +42,19 @@ between: između
 and: i, a
 until: do
 until-after: -
+out-of: -
+share: koliko posto je, koliko posto iznosi, koliko posto, koji postotak je
+share-of: koliko posto od, koji postotak od
+share-after: -
+percent-change: postotna promjena, promjena u postocima, postotni rast, postotni pad
+rate: tečaj, devizni tečaj, tečajna lista, kurs, valutni tečaj
 base: baza, u bazi, po bazi
 radix 16: heksadecimalno, heksadecimalni, heksadecimalna
 radix 2: binarno, binarni, binarna
 radix 8: oktalno, oktalni, oktalna
 radix 10: dekadski, decimalno, decimalni, decimalna
+roman: rimski brojevi, rimskim brojevima, rimskim brojkama, rimske brojke, rimske brojeve, rimski broj
+fraction: razlomak, obični razlomak
 decimal-mark: zarez, cijelih, cijela, cijelo
 # --- dates and times
 ordinal: -og, -oga, -i, .
@@ -87,6 +95,9 @@ this: ovaj, ova, ovu, ovo
 next: sljedeći, sljedeća, sljedeću, sljedeće, sljedećeg, idući, iduća, iduću, iduće, idućeg, slijedeći, slijedeću
 last: prošli, prošla, prošlu, prošle, prošlog, prošloga, zadnji, zadnju, zadnja
 place-ending: u>, a>, om>, iju>io, ija>io, u>o, a>o, ju>, ja>, i>a, e>a, ci>ka, zi>ga, oj>a, e>, cu>ac, ca>ac, cima>ci, ima>e, dru>dar, dra>dar, u>a
+which-weekday: dan u tjednu, koji dan u tjednu je, koji je dan u tjednu, koji je dan, koji dan je, koji dan pada
+which-weekday-today: današnji datum, koji je danas dan, koji je danas datum, koji je dan danas, koji je datum danas, koji je datum
+zone-difference: vremenska razlika između, vremenska razlika, razlika u vremenu između, razlika u vremenu
 place New York: New York, New Yorku, newyorškom, njujorškom, Njujork, Njujorku
 place Tokyo: Tokio, Japan, Japanu, tokijskom, japanskom
 place London, United Kingdom: London, londonskom, Engleska, Engleskoj
@@ -193,6 +204,8 @@ function sum: zbroj od, zbroj, suma
 function min: minimum od, minimum, najmanji od
 function max: maksimum od, maksimum, najveći od
 function factorial: faktorijel od, faktorijela od
+function lcm: najmanji zajednički višekratnik, NZV
+function gcd: najveći zajednički djelitelj, NZD
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktorijel, faktorijela

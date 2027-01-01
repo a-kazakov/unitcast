@@ -1,6 +1,6 @@
 # The Basque words. The header of ../common/words.txt explains the lines.
 # Basque puts words after what they belong to and joins their endings, also to a number: the endings say nothing here.
-silent: zenbat, zenbat da, zenbat dira, zenbat dago, zenbat balio du, zenbat balio dute, zenbat kostatzen da, da, dira, daude, ditu, du, bihurtu, aldatu, pasatu, kalkulatu, mesedez, ak, en, a, arte, ak arte, an, _k, -k, _tan, _etan, _retan, _rretan, _ra, _era, _rera, _rrera, _tara, _etara, _retara, _rretara, _n, _en, _an, _ean, _ren, _rren, _aren, _ko, _eko, _go, _ako, _rako, _tako, _ri, _rri, _ari, _tik, _etik, _tatik, _etatik, _z, _ez, _a, _ak, _ek, _rak, _rrak, _rra, -tan, -etan, -retan, -rretan, -ra, -era, -rera, -rrera, -tara, -etara, -retara, -rretara, -n, -en, -an, -ean, -ren, -rren, -aren, -ko, -eko, -go, -ako, -rako, -tako, -ri, -rri, -ari, -tik, -etik, -tatik, -etatik, -z, -ez, -a, -ak, -ek, -rak, -rrak, -rra, artean, arteko, egunera, egunetara, falta dira, falta da, falta diren
+silent: zenbat, zenbat da, zenbat dira, zenbat dago, zenbat balio du, zenbat balio dute, zenbat kostatzen da, da, dira, daude, ditu, du, bihurtu, aldatu, pasatu, kalkulatu, mesedez, ak, en, a, arte, ak arte, an, _k, -k, _tan, _etan, _retan, _rretan, _ra, _era, _rera, _rrera, _tara, _etara, _retara, _rretara, _n, _en, _an, _ean, _ren, _rren, _aren, _ko, _eko, _go, _ako, _rako, _tako, _ri, _rri, _ari, _tik, _etik, _tatik, _etatik, _z, _ez, _a, _ak, _ek, _rak, _rrak, _rra, -tan, -etan, -retan, -rretan, -ra, -era, -rera, -rrera, -tara, -etara, -retara, -rretara, -n, -en, -an, -ean, -ren, -rren, -aren, -ko, -eko, -go, -ako, -rako, -tako, -ri, -rri, -ari, -tik, -etik, -tatik, -etatik, -z, -ez, -a, -ak, -ek, -rak, -rrak, -rra, artean, arteko, egunera, egunetara, falta dira, falta da, falta diren, kanbio-tasa, truke-tasa, kanbio tasa
 # --- words of rules
 per: -
 per-after: -
@@ -43,11 +43,19 @@ between: -
 and: eta
 until: _etatik, _tatik, _tik, _etik, -etatik, -tik
 until-after: arte, _etara, _tara, _ra, -etara, -ra
+out-of: -
+share: -
+share-of: -
+share-after: zer ehuneko da, zer ehuneko
+percent-change: ehuneko aldaketa, aldaketa ehunekotan
+rate: kanbio-tasa, truke-tasa, kanbio tasa, _raren kanbio tasa, _aren kanbio tasa, _raren kanbio-tasa, _aren kanbio-tasa
 base: oinarria
 radix 16: hamaseitar, hexadezimal
 radix 2: bitar
 radix 8: zortzitar
 radix 10: hamartar
+roman: zenbaki erromatarrak, zenbaki erromatarretan, zenbaki erromatar
+fraction: zatikia, zatiki, zatiki gisa
 decimal-mark: koma
 # --- dates and times
 ordinal: a, (a), _a, an, _an, en, _en, _ean, _an, _ko, _ra, _garren, .
@@ -88,6 +96,9 @@ this: hau, honetan, honetako
 next: hurrengo, datorren
 last: aurreko, joan den, pasa den, pasaden, azken
 place-ending: rren>r, ren>r, en>, n>, eko>, ko>, go>
+which-weekday: asteko eguna, zein egun, asteko zein egun, zer egun da, zer egun
+which-weekday-today: gaurko data, zer egun da gaur, gaur zer egun da, gaurko eguna
+zone-difference: ordu-aldea, ordu aldea, ordu-diferentzia
 place Washington D.C.: Washington
 place New York: York Berri
 place Bilbao: Bilbo
@@ -241,6 +252,8 @@ function sum: batura
 function min: minimoa, txikiena
 function max: maximoa, handiena
 function factorial: faktoriala
+function lcm: multiplo komun txikiena
+function gcd: zatitzaile komun handiena
 function-after sqrt: erro karratua, erroa, erro karratu
 function-after cbrt: erro kubikoa, erro kubiko
 function-after factorial: faktoriala, faktorial

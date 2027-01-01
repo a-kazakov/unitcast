@@ -10,6 +10,7 @@ passed hour: {0} h ago
 passed minute: {0} min ago
 passed second: {0} s ago
 date: {month} {day}, {year}
+day: {weekday}, {date}
 time: {time} {half}
 plural one: i = 1 and v = 0
 month 1: January, Jan

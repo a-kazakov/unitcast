@@ -1,5 +1,5 @@
 # The Malay words. The header of ../common/words.txt explains the lines.
-silent: berapa, berapakah, itu, ialah, adalah, ada, sama dengan berapa, bersamaan, bersamaan dengan, bersamaan berapa, setara dengan, tukar, tukarkan, tukaran, penukaran, kira, kirakan, tolong, sila, kadar, kadar tukaran, harga, iaitu, ya, lebih kurang, kira-kira, tarikh, gaji, upah, jam, hari, nak, suhu
+silent: berapa, berapakah, itu, ialah, adalah, ada, sama dengan berapa, bersamaan, bersamaan dengan, bersamaan berapa, setara dengan, tukar, tukarkan, tukaran, penukaran, kira, kirakan, tolong, sila, kadar, kadar tukaran, harga, iaitu, ya, lebih kurang, kira-kira, tarikh, gaji, upah, jam, hari, nak, suhu, kadar pertukaran, kadar hari ini
 # --- words of rules
 per: setiap, tiap, tiap-tiap, per, se_, untuk, bagi
 per-after: -
@@ -42,11 +42,19 @@ between: antara
 and: dan, lebih
 until: hingga, sehingga, sampai, ke, hingga pukul, sampai pukul, hingga jam, lagi hingga, lagi sehingga, lagi sampai, lagi sebelum, sebelum
 until-after: -
+out-of: -
+share: berapa peratus, berapa peratuskah
+share-of: berapa peratus daripada, berapa peratus dari
+share-after: -
+percent-change: perubahan peratusan, peratusan perubahan, peratus perubahan
+rate: kadar pertukaran, kadar tukaran, kadar, kadar hari ini
 base: asas
 radix 16: perenambelasan, heksadesimal, heksa
 radix 2: perduaan, binari
 radix 8: perlapanan, oktal
 radix 10: perpuluhan
+roman: angka Roman, nombor Roman, Roman
+fraction: pecahan, bentuk pecahan
 decimal-mark: perpuluhan
 # --- dates and times
 ordinal: hb, hb.
@@ -67,6 +75,9 @@ this: ini, minggu ini
 next: depan, minggu depan, hadapan, minggu hadapan, berikutnya, akan datang, yang akan datang
 last: lalu, yang lalu, lepas, yang lepas, minggu lepas, minggu lalu
 place-ending: -
+which-weekday: hari dalam minggu, hari apa, hari apakah, jatuh pada hari apa
+which-weekday-today: tarikh hari ini, hari ini hari apa, hari ini berapa hari bulan, hari apa hari ini, apakah tarikh hari ini
+zone-difference: perbezaan masa antara, perbezaan masa, perbezaan waktu antara
 place Washington D.C.: Washington
 place Mecca: Makkah, Mekah
 place Kuala Lumpur: Kuala Lumpur, KL, Malaysia
@@ -119,6 +130,8 @@ function sum: jumlah, jumlah bagi, hasil tambah
 function min: nilai terkecil, terkecil, minimum
 function max: nilai terbesar, terbesar, maksimum
 function factorial: faktorial bagi, faktorial
+function lcm: gandaan sepunya terkecil, GSTK
+function gcd: faktor sepunya terbesar, FSTB
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktorial

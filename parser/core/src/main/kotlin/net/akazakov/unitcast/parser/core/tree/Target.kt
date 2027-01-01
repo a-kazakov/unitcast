@@ -29,9 +29,18 @@ public sealed interface Target {
     /** As digits in the base [radix], from 2 to 36. */
     public data class NumberBase(val radix: Int) : Target
 
+    /** In a notation that is no number base. */
+    public data class Written(val notation: Notation) : Target
+
     /** As the number of seconds after the Unix epoch. */
     public data object Timestamp : Target
+
+    /** As the day on the calendar, with its name in the week: the one that it is in this [zone], if there is one. */
+    public data class Day(val zone: NamedZone? = null) : Target
 }
+
+/** A way to write a number that is not by its digits in some base. */
+public enum class Notation { Roman, Fraction }
 
 /**
  * The same target with the reading [new] instead of [old] for the word at [span], or `null` if this could change more
@@ -50,7 +59,9 @@ public fun Target.exchanged(span: Span, old: Reading, new: Reading): Target? {
             null
         }
 
-        is Target.Zone, is Target.NumberBase, Target.Percent, Target.Timestamp -> null
+        is Target.Zone, is Target.Day -> null
+
+        is Target.NumberBase, is Target.Written, Target.Percent, Target.Timestamp -> null
     }
 }
 
@@ -80,7 +91,16 @@ internal val Target.unit: UnitExpression?
     get() = when (this) {
         is Target.Unit -> expression
         is Target.Units -> expressions.first()
-        is Target.Zone, is Target.NumberBase, Target.Percent, Target.Timestamp -> null
+        is Target.Zone, is Target.Day -> null
+        is Target.NumberBase, is Target.Written, Target.Percent, Target.Timestamp -> null
+    }
+
+/** The place whose clocks or calendar the answer shows, or `null` if the query names none. */
+public val Target.place: NamedZone?
+    get() = when (this) {
+        is Target.Zone -> zone
+        is Target.Day -> zone
+        else -> null
     }
 
 /** A time zone and the name under which the parsed line shows it. */

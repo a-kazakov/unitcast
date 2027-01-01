@@ -67,3 +67,9 @@ Rabatt von 20% auf 80 | 80 − 20% × 80
 50 Rappen | 50 Swiss centimes
 5 Fr. 50 Rp. | 5 CHF + 50 Swiss centimes
 5 Fr. in Euro | 5 CHF → EUR
+wie viel Prozent sind 20 von 80 | 20 ÷ 80 → %
+welcher Wochentag ist der 4. Juli 2027 | July 4, 2027 → day of the week
+welcher Tag ist heute | December 30, 2026 → day of the week
+Wechselkurs Dollar | 1 USD
+2026 in römischen Zahlen | 2026 → Roman numerals
+wie viele Tage hat 2028 | January 1, 2029 − January 1, 2028 → days

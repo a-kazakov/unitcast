@@ -8,10 +8,19 @@ import net.akazakov.unitcast.parser.core.rule.LiteralMatch
 import net.akazakov.unitcast.parser.core.rule.LiteralPart
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
+import net.akazakov.unitcast.parser.core.rule.Outcome
+import net.akazakov.unitcast.parser.core.rule.PostfixLevel
+import net.akazakov.unitcast.parser.core.rule.PostfixPart
+import net.akazakov.unitcast.parser.core.rule.RuleContext
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
+import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.cancelOrDivide
+import net.akazakov.unitcast.parser.core.rule.cancels
+import net.akazakov.unitcast.parser.core.rule.isCounted
+import net.akazakov.unitcast.parser.core.rule.isPrice
+import net.akazakov.unitcast.parser.core.rule.isRate
 import java.math.BigDecimal
 
 /**
@@ -20,7 +29,10 @@ import java.math.BigDecimal
  * - `article` before a unit is the number one. A name that says how many units it means needs no number at all.
  * - Both between two units divide the first by the second, like a unit after `per`.
  * - `each` before a quantity multiplies if the quantity cancels a written denominator on the left, and
- *   divides otherwise. Moments and a right side without a unit are incompatible.
+ *   divides otherwise. Moments and a right side without a unit are incompatible. The rule does not apply if something
+ *   else may be meant, such as a total: to a price, a rate or things that are counted on the right.
+ * - `each` behind an amount marks it as the amount for one. The core makes the total of it, and by itself it is this
+ *   amount.
  */
 public object ArticleRule : ContextRule {
     private val article = WordRole("article")
@@ -32,11 +44,25 @@ public object ArticleRule : ContextRule {
         listOf(
             LiteralPart(setOf(article), ::readOne),
             UnitJoinPart(article),
-            UnitJoinPart(each),
-            InfixPart(Trigger.Word(each), Level.Product, right = Level.Phrase) { context, left, right ->
-                context.algebra.cancelOrDivide(left, right)
+            UnitJoinPart(each, canEnd = true),
+            InfixPart(
+                Trigger.Word(each),
+                Level.Product,
+                right = Level.Phrase,
+                isPossibleAt = { !it.isBeforeArticle() },
+            ) { context, left, right ->
+                if (context.divides(left, right)) context.algebra.cancelOrDivide(left, right) else null
+            },
+            PostfixPart(each, PostfixLevel.Neighbour) { _, amount, _ ->
+                if (amount.type.kind == ValueType.Kind.Quantity) Outcome.Accepted(amount.forEach()) else null
             },
         )
+
+    /** In `5 blips each a zork`, the article is the one that divides. */
+    private fun LiteralScope.isBeforeArticle(): Boolean = roleAt(start, each)?.let { roleAt(it.end, article) } != null
+
+    private fun RuleContext.divides(left: Operand, right: Operand): Boolean =
+        algebra.cancels(left, right) || !(right.isPrice || right.isRate || right.isCounted)
 
     private fun readOne(scope: LiteralScope): List<LiteralMatch> {
         val word = scope.roleAt(scope.start, article)

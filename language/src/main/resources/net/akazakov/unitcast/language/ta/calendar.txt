@@ -50,6 +50,7 @@ from-today -2: நேற்று முன்தினம்
 before-noon: AM
 after-noon: PM
 date: {day} {month}, {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one={0} ஆண்டில்;{0} ஆண்டுகளில்
 ahead day: one={0} நாளில்;{0} நாட்களில்

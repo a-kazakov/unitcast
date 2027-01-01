@@ -1,5 +1,5 @@
 # The Romanian words. The header of ../common/words.txt explains the lines.
-silent: de, ora, cât face, cât fac, cât costă, cât înseamnă, cât este, cât e, cât, câți, câte, câtă, convertește, convertire, convertiți, conversie, transformă, transformați, transformare, schimbă, calculează, te rog, vă rog, iată, cati, cate, sunt, este, fac, face
+silent: de, ora, cât face, cât fac, cât costă, cât înseamnă, cât este, cât e, cât, câți, câte, câtă, convertește, convertire, convertiți, conversie, transformă, transformați, transformare, schimbă, calculează, te rog, vă rog, iată, cati, cate, sunt, este, fac, face, curs valutar, curs, cursul, curs BNR, cursul valutar, curs de schimb
 # --- words of rules
 per: pe, la, pentru, pentru fiecare, de fiecare
 per-after: -
@@ -42,11 +42,19 @@ between: între
 and: și, si, şi
 until: până la, până pe, până în, la, până, sunt până la, mai sunt până la, au mai rămas până la, au rămas până la, rămân până la, mai sunt până în
 until-after: -
+out-of: -
+share: ce procent este, ce procent reprezintă, cât la sută este, cât la sută, ce procent
+share-of: ce procent din, cât la sută din
+share-after: -
+percent-change: variație procentuală, modificare procentuală, creștere procentuală, scădere procentuală
+rate: curs valutar, curs, cursul, curs BNR, cursul valutar, curs de schimb
 base: baza, în baza
 radix 16: hexazecimal, hexadecimal
 radix 2: binar
 radix 8: octal
 radix 10: zecimal
+roman: cifre romane, numere romane, cifră romană
+fraction: fracție, fracție ordinară, fractie, formă de fracție
 decimal-mark: virgulă
 # --- dates and times
 ordinal: -
@@ -67,6 +75,9 @@ this: acest, această, aceasta, acesta, asta, ăsta
 next: viitor, viitoare, următor, următoare, următorul, următoarea
 last: trecut, trecută, precedent, precedentă
 place-ending: ei>a
+which-weekday: ziua săptămânii, ce zi a săptămânii este, ce zi a săptămânii, ce zi este, ce zi e, ce zi a fost, ce zi pică, ce zi
+which-weekday-today: data de azi, data de astăzi, ce zi este azi, ce zi e azi, ce dată este azi, ce zi este astăzi, în ce dată suntem
+zone-difference: diferența de fus orar între, diferența de fus orar, diferența de ore între, diferență de fus orar între, diferență de fus orar, diferența orară între
 place Washington D.C.: Washington
 place New York: New York, New York-ul
 place Bucharest: României, Bucureștiului, Bucureștilor
@@ -110,6 +121,8 @@ function sum: suma, sumă
 function min: minimul dintre, minim
 function max: maximul dintre, maxim
 function factorial: factorial de, factorial din
+function lcm: cel mai mic multiplu comun, cmmmc
+function gcd: cel mai mare divizor comun, cmmdc
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorial

@@ -61,10 +61,12 @@ The app is called "One-Line Unit Converter", "One-Line" under its icon, and its 
 - Next to an angle, minutes and seconds are those of an angle: `40deg21m3s`.
 - A number directly before a constant or a function multiplies it: `2pi`, `3 sin(30 deg)`, `1/2pi` = 1 ÷ (2 × pi).
 - Functions have all their usual names (`asin` and `arcsin`, `sqrt` and `√`, `log2` and `lb`), and parentheses are not needed: `sqrt 16 + 9` = 13. `10!!` is the double factorial.
+- Words that only ask or order, such as "how much is", "what is", "convert" and "please", are left out, in every language: `what is 7 * 8`, `convert 72 f to c please`. "How many" keeps its meaning, the unit after it is the target: `how many ounces in a pound`.
+- What people are used to from a search engine works too: `time in Tokyo`, `today's date`, `what day of the week is July 4 2027`, `what percent of 80 is 20`, `dollar rate`, `2026 in roman numerals`, `average of 5 10 15`, `days in 2028`. At least 90% of the list `corpus/src/test/resources/parity.txt` has to have the right answer.
 - Complex numbers: `i` is the imaginary unit. `(3 + 4i) * (1 - 2i)` = 11 − 2i, `sqrt(-4)` = 2i, `e^(i*pi)` = −1. The second row has the polar form: `5 ∠ 53.13°`.
 - Infinity is an answer and no error: `1/0` and `tan(90 deg)` are ∞, `5 km / 0 h` is ∞ km/h. It can be typed: `inf`, `∞`. `0/0` and `inf - inf` stay without a value.
 - The locale decides about the format of dates and numbers. Its country decides about the first reading of `$` and of gallons: the local unit takes the place of the first one that measures the same. After that the score decides.
-- Superfluous words, different quantities in a sum and a missing operator, `6/2(1+2)`, are errors.
+- Other superfluous words, different quantities in a sum and a missing operator, `6/2(1+2)`, are errors.
 
 ## Examples (December 29, 2026, 9:36 pm Pacific, without a history and without a currency of the country)
 | Query | Parsed | Answer |
@@ -79,6 +81,8 @@ The app is called "One-Line Unit Converter", "One-Line" under its icon, and its 
 | `(20 EUR + 10 usd)/mo over 3 months` | (20 EUR + 10 USD)/30 days × (3 × 30 days) | 88.13 EUR |
 | `1000 days in months` | 1000 days → months (30 days) | 33.33 mo (30 days) · 32.26 mo (31 days) · … |
 | `5 miles km` | 5 miles → kilometers | 8.04672 km |
+| `20 out of 80 as a percentage` | 20 ÷ 80 → % | 25% |
+| `what day of the week is July 4 2027` | July 4, 2027 → day of the week | Sunday, July 4, 2027 |
 | `now in Birmingham` | December 29, 2026, 9:36 pm Pacific → Birmingham | December 30, 2026, 5:36 am Birmingham, United Kingdom · December 29, 2026, 11:36 pm Birmingham, Alabama |
 | `176 cm` | 176 centimeters | 5.77 ft · 5 ft 9.29 in · 69.29 in · … |
 | `176 cm to ft+in` | 176 centimeters → feet + inches | 5 ft 9.29 in |

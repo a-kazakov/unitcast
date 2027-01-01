@@ -13,6 +13,7 @@
 # myriad n: a power of ten thousand, which multiplies everything before it.
 # `!x`, for a role: only if it is written exactly so, with the same accents.
 # `_x` in a phrase: an ending that is written together with another word; `x_`: a beginning.
+# share, share-of, share-after, percent-change: a phrase with a word of `percent` is also read with the sign in its place.
 # month n, weekday n: names, the first one as in a date. from-today n: the day that is n days from today.
 # In `words.txt` they are more forms: the case after a word for "at", for example.
 # oclock n, oclock-before n: words of a clock that starts to count at n o'clock, as at 6 in East Africa and at 18 in Thailand.
@@ -22,6 +23,7 @@
 # plural category: the rule from CLDR for the numbers of this category.
 # date: how a date is written, with {day}, {year} and {month}, the name of the month, or {number}. time: the same for a time
 #        on a clock with twelve hours, with {time} and {half}, the half of the day. moment: the two together, with {date} and {time}.
+#        day: a date with its day of the week, with {date} and {weekday}.
 # place name: more names of the place with this English name.
 # place-ending: `ой>а` = a place may have the first ending in a query instead of the second one, which its name has.
 # latin: the language writes units with the international symbols of latin.txt.

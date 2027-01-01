@@ -49,6 +49,7 @@ from-today -2: တစ်နေ့က
 before-noon: နံနက်, AM
 after-noon: ညနေ, PM
 date: {year} {month} {day}
+day: {date} {weekday}
 time: {half} {time}
 ahead year: {0} နှစ်အတွင်း
 ahead day: {0} ရက်အတွင်း

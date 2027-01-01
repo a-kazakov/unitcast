@@ -49,6 +49,7 @@ from-today -2: уржигдар
 before-noon: ү.ө., ү.ө, AM
 after-noon: ү.х., ү.х, PM
 date: {year} оны {month}ын {day}
+day: {date}, {weekday}
 time: {time} {half}
 ahead year: {0} жилийн дараа
 ahead day: {0} өдрийн дараа

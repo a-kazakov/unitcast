@@ -50,6 +50,7 @@ from-today -2: eergister
 before-noon: vm., vm, AM
 after-noon: nm., PM
 date: {day} {month} {year}
+day: {weekday} {date}
 time: {time} {half}
 ahead year: oor {0} jaar
 ahead day: one=oor {0} dag;oor {0} dae

@@ -52,6 +52,7 @@ from-today -2: przedwczoraj
 before-noon: AM
 after-noon: PM
 date: {day} {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=za {0} rok;few=za {0} lata;many=za {0} lat;za {0} roku
 ahead day: one=za {0} dzień;few=za {0} dni;many=za {0} dni;za {0} dnia

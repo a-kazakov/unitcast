@@ -51,6 +51,7 @@ from-today -2: alaltăieri
 before-noon: a.m., a.m, AM
 after-noon: p.m., p.m, PM
 date: {day} {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=peste {0} an;few=peste {0} ani;peste {0} de ani
 ahead day: one=peste {0} zi;few=peste {0} zile;peste {0} de zile

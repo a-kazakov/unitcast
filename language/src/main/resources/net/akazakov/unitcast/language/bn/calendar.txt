@@ -50,6 +50,7 @@ from-today -2: গত পরশু
 before-noon: AM
 after-noon: PM
 date: {day} {month}, {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: {0} বছরে
 ahead day: {0} দিনের মধ্যে

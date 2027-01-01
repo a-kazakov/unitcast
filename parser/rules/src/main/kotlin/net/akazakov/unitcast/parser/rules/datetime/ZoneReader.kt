@@ -27,6 +27,10 @@ internal class ZoneReader(private val scope: LiteralScope) {
         return offset ?: named
     }
 
+    /** Whether a word for the time belongs to the zone that is read from [start] to [end]. */
+    fun hasWordForTime(start: Int, end: Int): Boolean = scope.roleAt(start, DateTimeRule.zoneBefore) != null ||
+        (start..<end).any { scope.roleAt(it, DateTimeRule.zoneAfter)?.end == end }
+
     /** An offset such as `+01:30` or `+1`, without a space before it. A duration is not an offset. */
     fun readOffset(index: Int): WordMatch<NamedZone?>? {
         val sign = signs.firstOrNull { scope.isTight(index, it.first) }?.second

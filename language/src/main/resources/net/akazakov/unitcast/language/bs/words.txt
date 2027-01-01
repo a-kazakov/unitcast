@@ -1,5 +1,5 @@
 # The Bosnian words. The header of ../common/words.txt explains the lines. The Cyrillic words follow the Latin ones.
-silent: popustom, koliko je, koliko su, koliko ima, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvoriti, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko, попустом, колико је, колико су, колико има, колико износи, колико кошта, колико, износи, претвори, претворити, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, su, je, су, је
+silent: popustom, koliko je, koliko su, koliko ima, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvoriti, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko, попустом, колико је, колико су, колико има, колико износи, колико кошта, колико, износи, претвори, претворити, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, su, je, су, је, kurs, devizni kurs, tečaj, kursna lista, курс, девизни курс
 # --- words of rules
 per: na, u, za, svaki, svaka, svaku, на, у, за, сваки, свака, сваку
 per-after: -
@@ -8,7 +8,7 @@ for: za, na, tokom, u trajanju od, за, на, током
 for-after: -
 over: tokom, током
 in: u, je, jeste, su, ima, imaju, iznosi, iznose, jednako, je jednako, ima u, у, је, јесте, су, има, имају, износи, износе, једнако, је једнако, има у, je u, је у
-to: u, na, do, у, на, до
+to: u, na, do, у, на, до, prema, према
 into: -
 of: od, од
 of-after: -
@@ -42,11 +42,19 @@ between: između, између
 and: i, a, и, а
 until: do, до
 until-after: -
+out-of: -
+share: koliko posto je, koliko posto iznosi, koliko posto, koji postotak je, колико посто је, колико посто
+share-of: koliko posto od, koji postotak od, колико посто од
+share-after: -
+percent-change: postotna promjena, procentualna promjena, promjena u postocima, процентуална промјена
+rate: kurs, devizni kurs, tečaj, kursna lista, курс, девизни курс
 base: baza, u bazi, po bazi, osnova, sa osnovom, база, по бази, основа, са основом
 radix 16: heksadecimalno, heksadecimalni, heksadecimalna, хексадецимално, хексадецимални, хексадецимална
 radix 2: binarno, binarni, binarna, бинарно, бинарни, бинарна
 radix 8: oktalno, oktalni, oktalna, октално, октални, октална
 radix 10: dekadno, dekadski, decimalno, decimalni, decimalna, декадно, декадски, децимално, децимални, децимална
+roman: rimski brojevi, rimskim brojevima, rimskim ciframa, rimske brojeve, rimski broj, римски бројеви, римским бројевима
+fraction: razlomak, obični razlomak, разломак
 decimal-mark: zarez, cijelih, cijela, cijelo, зарез, цијелих, цијела, цијело
 # --- dates and times
 ordinal: -og, -oga, -i, ., -ог, -ога, -и
@@ -100,6 +108,9 @@ this: ovaj, ova, ovu, ovo, ove, овај, ова, ову, ово, ове
 next: sljedeći, sljedeća, sljedeću, sljedeće, sljedećeg, sljedećoj, slijedeći, slijedeća, slijedeću, slijedeće, naredni, naredna, narednu, naredne, narednog, idući, iduća, iduću, iduće, сљедећи, сљедећа, сљедећу, сљедеће, сљедећег, сљедећој, слиједећи, слиједећа, слиједећу, слиједеће, наредни, наредна, наредну, наредне, наредног, идући, идућа, идућу, идуће
 last: prošli, prošla, prošlu, prošle, prošlog, prošloj, protekli, proteklu, zadnji, zadnju, zadnja, прошли, прошла, прошлу, прошле, прошлог, прошлој, протекли, протеклу, задњи, задњу, задња
 place-ending: u>, a>, om>, iju>io, ija>io, u>o, a>o, ju>, ja>, i>a, e>a, ci>ka, zi>ga, oj>a, e>, u>a, gu>g, у>, а>, ом>, ију>ио, ија>ио, у>о, а>о, ју>, ја>, и>а, е>а, ци>ка, зи>га, ој>а, е>, у>а, гу>г
+which-weekday: dan u sedmici, koji dan u sedmici je, koji je dan, koji dan je, koji dan, дан у седмици, који је дан
+which-weekday-today: današnji datum, koji je danas dan, koji je danas datum, koji je dan danas, koji je datum danas, данашњи датум, који је данас дан, који је данас датум
+zone-difference: vremenska razlika između, vremenska razlika, razlika u vremenu između, razlika u vremenu, временска разлика између, временска разлика
 place Washington D.C.: Vašington, Вашингтон
 place Sarajevo: Sarajevo, sarajevskom, bosanskom, Bosna, Bosni, Сарајево, сарајевском, босанском, Босна, Босни
 place Mostar: Mostar, Мостар
@@ -263,6 +274,8 @@ function sum: zbir, zbroj, suma, збир, зброј, сума
 function min: minimum, минимум
 function max: maksimum, максимум
 function factorial: faktorijel od, faktorijel broja, факторијел од, факторијел броја
+function lcm: najmanji zajednički sadržalac, NZS
+function gcd: najveći zajednički djelilac, NZD
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktorijel, факторијел

@@ -78,3 +78,9 @@
 1:30换分钟 | 1 hour + 30 minutes → minutes
 9点到17点等于多少分钟 | 17:00 − 9:00 → minutes
 距离12月25日还有多少天 | December 25, 2027 − December 30, 2026 → days
+20是80的百分之几 | 20 ÷ 80 → %
+2027年7月4日是星期几 | July 4, 2027 → day of the week
+今天星期几 | December 30, 2026 → day of the week
+美元汇率 | 1 USD
+2026 罗马数字 | 2026 → Roman numerals
+2028年有多少天 | January 1, 2029 − January 1, 2028 → days

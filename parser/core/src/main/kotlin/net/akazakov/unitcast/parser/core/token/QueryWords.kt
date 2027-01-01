@@ -122,6 +122,10 @@ internal class QueryWords(
         meanings.unitsAt(start, end).any { it.writtenAfter || tokens[end] is Token.Number || numberWordAt(end) != null }
 }
 
+/** Whether a phrase that begins at [start] or later goes on behind the token before [end]. */
+internal fun QueryWords.isInsidePhrase(start: Int, end: Int): Boolean =
+    (start..<end).any { index -> phrasesAt(index).any { it.end > end } }
+
 /** Whether a word for a number ends before the token [end]. */
 internal fun QueryWords.isNumberWordBefore(end: Int): Boolean =
     meanings.startsBefore(end).any { start -> numberWordAt(start)?.end == end }

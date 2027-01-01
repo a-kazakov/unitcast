@@ -1,5 +1,5 @@
 # The Indonesian words. The header of ../common/words.txt explains the lines.
-silent: berapa, berapakah, itu, adalah, ada, itu berapa, sama dengan berapa, setara dengan, setara, konversi, konversikan, ubah, hitung, tolong, mohon, tukar, kurs, harga, yaitu, ya, sekitar, kira-kira, tanggal, gaji, upah, hasil, jam, hari
+silent: berapa, berapakah, itu, adalah, ada, itu berapa, sama dengan berapa, setara dengan, setara, konversi, konversikan, ubah, hitung, tolong, mohon, tukar, kurs, harga, yaitu, ya, sekitar, kira-kira, tanggal, gaji, upah, hasil, jam, hari, nilai tukar, kurs hari ini
 # --- words of rules
 per: per, tiap, setiap, se_, untuk
 per-after: -
@@ -42,11 +42,19 @@ between: antara
 and: dan, lebih, lewat
 until: sampai, hingga, sampai dengan, s/d, sd, s.d., lagi hingga, lagi sampai, lagi menuju, sebelum, menuju
 until-after: -
+out-of: -
+share: berapa persen, berapa persenkah
+share-of: berapa persen dari
+share-after: -
+percent-change: perubahan persentase, persentase perubahan, persentase kenaikan, persentase penurunan
+rate: kurs, nilai tukar, kurs hari ini, harga
 base: basis
 radix 16: heksadesimal, heksa
 radix 2: biner
 radix 8: oktal
 radix 10: desimal
+roman: angka Romawi, bilangan Romawi, Romawi
+fraction: pecahan, bentuk pecahan, pecahan biasa
 decimal-mark: koma
 # --- dates and times
 ordinal: -
@@ -79,6 +87,9 @@ this: ini, minggu ini
 next: depan, minggu depan, berikutnya, mendatang, yang akan datang
 last: lalu, yang lalu, minggu lalu, kemarin
 place-ending: -
+which-weekday: hari dalam seminggu, hari apa, jatuh pada hari apa, hari apakah
+which-weekday-today: tanggal hari ini, hari ini hari apa, hari ini tanggal berapa, tanggal berapa hari ini, hari apa sekarang, hari apa hari ini, sekarang hari apa, sekarang tanggal berapa
+zone-difference: perbedaan waktu antara, perbedaan waktu, selisih waktu antara, selisih waktu, beda waktu antara, beda waktu
 place Jakarta: Jakarta, WIB, Waktu Indonesia Barat
 place Makassar: WITA, Waktu Indonesia Tengah
 place Jayapura: WIT, Waktu Indonesia Timur
@@ -131,6 +142,8 @@ function sum: jumlah dari, jumlah, total
 function min: nilai terkecil dari, terkecil, minimum
 function max: nilai terbesar dari, terbesar, maksimum
 function factorial: faktorial dari, faktorial
+function lcm: kelipatan persekutuan terkecil dari, kelipatan persekutuan terkecil, KPK dari, KPK
+function gcd: faktor persekutuan terbesar dari, faktor persekutuan terbesar, FPB dari, FPB
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktorial

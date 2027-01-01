@@ -52,6 +52,7 @@ from-today -2: předevčírem
 before-noon: dop., dop, AM
 after-noon: odp., odp, PM
 date: {day}. {month} {year}
+day: {weekday} {date}
 time: {time} {half}
 ahead year: one=za {0} rok;few=za {0} roky;many=za {0} roku;za {0} let
 ahead day: one=za {0} den;few=za {0} dny;many=za {0} dne;za {0} dní

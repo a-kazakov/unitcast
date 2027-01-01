@@ -60,14 +60,16 @@ internal class TokenList(
 }
 
 /**
- * Splits a text into tokens. It knows no word: [functionOf] tells it where commas separate arguments, and
- * [isAbbreviation] which words a dot belongs to, so that it does not begin the number after them.
+ * Splits a text into tokens. It knows no word: [functionOf] tells it where commas separate arguments, [isOperator]
+ * which words end a list of them, and [isAbbreviation] which words a dot belongs to, so that it does not begin the
+ * number after them.
  */
 internal class Tokenizer(
     private val syntax: NumberSyntax,
     private val ignoredEndings: Set<String>,
     private val functionOf: (String) -> FunctionName?,
     private val isAbbreviation: (String) -> Boolean,
+    private val isOperator: (String) -> Boolean,
 ) {
     fun tokenize(text: String, locale: LocaleData): TokenList = plainText(text, locale).let { plain ->
         Run(plain, NumberScanner(plain, locale, syntax)).readAll()
@@ -76,8 +78,7 @@ internal class Tokenizer(
     private inner class Run(private val text: String, private val numbers: NumberScanner) {
         private val tokens = mutableListOf<Token>()
 
-        /** For each open parenthesis, whether it follows the name of a function. */
-        private val parentheses = ArrayDeque<Boolean>()
+        private val arguments = ArgumentScopes(text, tokens, functionOf, isOperator)
         private var invalidNumber: ParseError? = null
         private var position = 0
 
@@ -126,7 +127,7 @@ internal class Tokenizer(
         }
 
         private fun readNumber(start: Int, spaceBefore: Boolean) {
-            val number = numbers.scan(start, grouping = parentheses.lastOrNull() != true)
+            val number = numbers.scan(start, grouping = !arguments.areSeparatedAt(start))
             val span = Span(start, number.end)
             if (number.value == null && invalidNumber == null) {
                 invalidNumber = ParseError(Reason.InvalidNumber, span)
@@ -199,26 +200,9 @@ internal class Tokenizer(
             }
             tokens += fractionOrNull(sign, span, spaceBefore) ?: Token.Symbol(span, sign, spaceBefore)
             when (sign) {
-                "(" -> parentheses.addLast(isAfterFunctionName())
-                ")" -> parentheses.removeLastOrNull()
+                "(" -> arguments.open()
+                ")" -> arguments.close()
             }
-        }
-
-        /** The name of a function is one or two words, maybe with a number. The parenthesis is already in the list. */
-        private fun isAfterFunctionName(): Boolean {
-            val list = TokenList(tokens, invalidNumber = null)
-            val end = tokens.lastIndex
-            fun nameBefore(index: Int) = (1..MAX_NAME_TOKENS).firstNotNullOfOrNull {
-                if (it > index) {
-                    null
-                } else {
-                    functionOf(
-                        list.key(index - it, index),
-                    )
-                }
-            }
-            return nameBefore(end) != null ||
-                (end > 0 && list.indexAt(end - 1) != null && nameBefore(end - 1)?.isIndexed == true)
         }
     }
 
@@ -238,7 +222,6 @@ internal class Tokenizer(
         const val ASCII_ARROW = "->"
         const val DOUBLE_ASTERISK = "**"
         const val POWER = "^"
-        const val MAX_NAME_TOKENS = 2
         const val SUBSCRIPT_MARK = '_'
         const val SUBSCRIPT_DIGITS = "\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089"
         const val SUPERSCRIPT_DIGITS = "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079"

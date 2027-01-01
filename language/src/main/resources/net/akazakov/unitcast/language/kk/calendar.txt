@@ -49,6 +49,7 @@ from-today -2: алдыңгүні
 before-noon: AM
 after-noon: PM
 date: {year} ж. {day} {month}
+day: {date}, {weekday}
 time: {time} {half}
 ahead year: {0} жылдан кейін
 ahead day: {0} күннен кейін

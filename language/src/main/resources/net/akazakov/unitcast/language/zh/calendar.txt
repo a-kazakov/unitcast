@@ -49,6 +49,7 @@ from-today -2: 前天
 before-noon: 上午, AM
 after-noon: 下午, PM
 date: {year}年{number}月{day}日
+day: {date}{weekday}
 time: {half}{time}
 ahead year: {0}年后
 ahead day: {0}天后

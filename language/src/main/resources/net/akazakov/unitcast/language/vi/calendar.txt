@@ -50,6 +50,7 @@ from-today -2: hôm kia
 before-noon: SA, AM
 after-noon: CH, PM
 date: {day} {month}, {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: sau {0} năm nữa
 ahead day: sau {0} ngày nữa
