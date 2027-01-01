@@ -301,3 +301,31 @@ fn a_contested_connector_teaches_the_language_only_when_it_corrects_a_failed_rea
     let plain = first.answer("1.500 km in m", &r);
     assert_eq!(plain.parsed.unwrap().text, "1.500 kilometers → meters");
 }
+
+#[test]
+fn history_counts_the_words_kept_in_the_expression() {
+    let r = request("en");
+    for (language, text) in [
+        ("de", "was ist 2+2"),
+        ("es", "cuánto es 2+2"),
+        ("ar", "كم يساوي 2+2"),
+    ] {
+        let e = engine(&[language], "en");
+        let result = e.answer(text, &r);
+        assert_eq!(result.error, None, "{text}");
+        assert!(result.languages.is_empty(), "{language} {text}");
+    }
+}
+
+#[test]
+fn a_case_sensitive_zone_marker_does_not_hide_the_language_of_a_preposition() {
+    let r = request("en");
+    for codes in [["cs", "en"], ["en", "cs"]] {
+        let e = engine(&codes, "en");
+        for text in ["20 % z 500", "20% z 500"] {
+            let result = e.answer(text, &r);
+            assert_eq!(result.answers[0].number, "100");
+            assert_eq!(result.languages, ["cs"], "{text}");
+        }
+    }
+}

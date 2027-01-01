@@ -49,7 +49,12 @@ impl Analysis<'_> {
             // The spelling still occurred, even when a shorter grouping
             // of the same tokens gives the only valid expression.
             for term in &sentence.terms {
-                if term.languages.len() == 1 && !q.choices.iter().any(|c| c.span == term.token.span)
+                if term.languages.len() == 1
+                    && term
+                        .options
+                        .iter()
+                        .any(|o| !o.has(|role| matches!(role, Production::Ignore)))
+                    && !q.choices.iter().any(|c| c.span == term.token.span)
                 {
                     parsed.languages.extend(term.languages.iter().cloned());
                 }
@@ -173,20 +178,19 @@ impl Parser {
                                 .options
                                 .get(chosen)
                                 .is_some_and(|o| o.reading == a.reading);
-                    languages.extend(a.languages.iter().cloned());
                 } else {
                     cost = cost.saturating_add(a.cost);
-                    if term.languages.len() == 1
-                        || term.languages.len() < s.language_count && term.options.len() == 1
-                    {
-                        languages.extend(term.languages.iter().cloned());
-                    } else if a.correction {
-                        languages.extend(a.languages.iter().cloned());
-                    }
                 }
                 if a.has(|role| matches!(role, Production::Ignore)) {
                     skipped = true;
                     continue;
+                }
+                if slot.pick.is_some() || a.correction {
+                    languages.extend(a.languages.iter().cloned());
+                } else if term.languages.len() == 1
+                    || term.languages.len() < s.language_count && term.options.len() == 1
+                {
+                    languages.extend(term.languages.iter().cloned());
                 }
                 if let Some(reading) = &a.reading
                     && term.options.len() > 1

@@ -163,7 +163,9 @@ impl Parser {
             .filter_map(|(_, s)| s.language.clone())
             .collect();
         for word in self.words.get(&folded).into_iter().flatten() {
-            if matches!(word.sense, Sense::Scale(_)) && !after_number {
+            if word.exact.as_deref().is_some_and(|s| s != text)
+                || matches!(word.sense, Sense::Scale(_)) && !after_number
+            {
                 continue;
             }
             if let Some(lang) = word.lang.and_then(|i| self.active_languages.get(i)) {
