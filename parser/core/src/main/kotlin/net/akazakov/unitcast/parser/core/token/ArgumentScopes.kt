@@ -105,13 +105,17 @@ private fun String.isSignAt(index: Int, before: Char): Boolean {
         '*' -> true
         '/' -> isSpaced || isAfterSpace || next == '(' || (next.isDigit() && !before.isDigit())
         ':' -> isSpaced && isAfterSpace
-        '+' -> before !in BEFORE_SIGNS
-        '-' -> before !in BEFORE_SIGNS && !isBetweenLetters(index)
+        '+', '-' -> before !in BEFORE_SIGNS && !isInExponent(index) && !isHyphen(index)
         else -> false
     }
 }
 
-private fun String.isBetweenLetters(index: Int): Boolean =
+/** Whether the sign at [index] is that of an exponent, as in `1e-3`. */
+private fun String.isInExponent(index: Int): Boolean = index >= 2 && exponentWithSign.matchesAt(this, index - 2)
+
+private val exponentWithSign = Regex("""\d[eE]\S\d""")
+
+private fun String.isHyphen(index: Int): Boolean = this[index] != '+' &&
     getOrNull(index - 1)?.isLetter() == true && getOrNull(index + 1)?.isLetter() == true
 
 /** What follows one of these is a value with its sign. */

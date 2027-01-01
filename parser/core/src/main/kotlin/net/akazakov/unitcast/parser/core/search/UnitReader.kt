@@ -10,6 +10,7 @@ import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.WordUse
 import net.akazakov.unitcast.parser.core.token.constantAt
+import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import java.math.BigDecimal
@@ -227,7 +228,7 @@ internal class UnitJoins(
 
     fun at(index: Int): Join? {
         val tokens = state.tokens
-        val word = parts.firstNotNullOfOrNull { state.words.roleAt(index, it.role) }.takeUnless { endsQueryAt(index) }
+        val word = parts.firstNotNullOfOrNull { state.words.roleAt(index, it.role) }.takeUnless { endsValueAt(index) }
         return when {
             tokens.isSymbol(index, "/") -> Join(index, index + 1, sign = -1, signBefore(index + 1))
 
@@ -243,9 +244,17 @@ internal class UnitJoins(
         }
     }
 
-    /** Whether a word at [index] that can end the query does so, also if its beginning is another word. */
-    private fun endsQueryAt(index: Int): Boolean =
-        parts.any { it.canEnd && state.words.roleAt(index, it.role)?.end == state.tokens.size }
+    /** Whether a word at [index] that can end a value does so, also if its beginning is another word. */
+    private fun endsValueAt(index: Int): Boolean = parts.filter { it.canEnd }.any { part ->
+        state.words.roleAt(index, part.role)?.let { it.end == state.tokens.size || convertsAt(it.end) } == true
+    }
+
+    /** Whether a word for a conversion stands at [index] and has a target. Before an operator it is rather a unit. */
+    private fun convertsAt(index: Int): Boolean =
+        conversions.mapNotNull { state.words.roleAt(index, it.role)?.end }.any { end ->
+            val isEnd = end >= state.tokens.size || state.tokens.isSymbol(end, ")")
+            !isEnd && Operator.entries.none { state.operatorEnd(end, it) != null }
+        }
 
     private fun signBefore(index: Int): Kind {
         val start = (index..<state.tokens.size).firstOrNull { !state.tokens.isSymbol(it, "(") }

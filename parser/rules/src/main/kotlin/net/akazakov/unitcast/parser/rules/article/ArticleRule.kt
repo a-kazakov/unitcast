@@ -30,8 +30,8 @@ import java.math.BigDecimal
  * - Both between two units divide the first by the second, like a unit after `per`.
  * - `each` before a quantity multiplies if the quantity cancels a written denominator on the left, and
  *   divides otherwise. Moments and a right side without a unit are incompatible. The rule does not apply if something
- *   else may be meant, such as a total: to a price, a rate or an amount of the same kind on the right, and to things
- *   that are counted on either side. A duration is always clear.
+ *   else may be meant, such as a total: to a price, a rate, things that are counted or an amount of the same kind on
+ *   the right. A duration is always clear.
  * - `each` behind an amount marks it as the amount for one. The core makes the total of it, and by itself it is this
  *   amount.
  */
@@ -65,7 +65,7 @@ public object ArticleRule : ContextRule {
     private fun RuleContext.divides(left: Operand, right: Operand): Boolean {
         val isSaid = algebra.cancels(left, right) || moments.isDuration(right)
         val isPrice = right.isPrice || right.isRate || right.type.dimension == left.type.dimension
-        return isSaid || !(isPrice || left.isCounted || right.isCounted)
+        return isSaid || !(isPrice || right.isCounted)
     }
 
     private fun readOne(scope: LiteralScope): List<LiteralMatch> {

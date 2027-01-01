@@ -102,7 +102,7 @@ public class LiteralPart(
 /** A word between two units without a number, which divides the first by the second. */
 public class UnitJoinPart(
     public val role: WordRole,
-    /** Whether the word is no join at the end of the query, where no unit can follow it. */
+    /** Whether the word is no join at the end of the query or before a conversion, where it belongs to the value. */
     public val canEnd: Boolean = false,
 ) : RulePart {
     override val roles: Set<WordRole> = setOf(role)
