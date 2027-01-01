@@ -9,10 +9,15 @@
     <string name="copied">คัดลอกแล้ว</string>
     <string name="copy_ways">วิธีคัดลอก</string>
     <string name="copy_number">เฉพาะตัวเลข</string>
+    <string name="copy_exact">ค่าที่แน่นอน</string>
     <string name="copy_with_units">ตัวเลขพร้อมหน่วย</string>
     <string name="copy_formatted">จัดรูปแบบแล้ว</string>
-    <string name="copy_precise">ความแม่นยำสูง จำนวนหลัก: %1$s</string>
+    <string name="copy_decimals">ทศนิยม 10 ตำแหน่ง</string>
+    <plurals name="copy_digits">
+        <item quantity="other">%1$s หลัก</item>
+    </plurals>
     <string name="exact_value">ค่าที่แน่นอน: %1$s</string>
+    <string name="approximately">ประมาณ %1$s</string>
     <string name="history">ประวัติ</string>
     <string name="no_history">คำค้นของคุณจะแสดงที่นี่</string>
     <string name="back">กลับ</string>
@@ -49,7 +54,7 @@
 
     <string name="settings">การตั้งค่า</string>
     <string name="languages">ภาษา</string>
-    <string name="languages_explained">ระบบเข้าใจคำค้นในภาษาเหล่านี้ ลำดับมีผลเฉพาะเมื่อทั้งคำค้นและประวัติไม่ได้บอกว่าคำหนึ่งหมายถึงอะไร</string>
+    <string name="languages_explained">ลำดับมีผลต่อหน่วยที่เลือกเป็นค่าเริ่มต้น</string>
     <string name="add_language">เพิ่มภาษา</string>
     <string name="search_language">ค้นหา</string>
     <string name="no_such_language">ไม่พบภาษานี้</string>

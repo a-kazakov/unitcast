@@ -9,10 +9,17 @@
     <string name="copied">Nokopēts</string>
     <string name="copy_ways">Kopēšanas veidi</string>
     <string name="copy_number">Tikai skaitlis</string>
+    <string name="copy_exact">Precīza vērtība</string>
     <string name="copy_with_units">Skaitlis ar mērvienībām</string>
     <string name="copy_formatted">Formatēts</string>
-    <string name="copy_precise">Augsta precizitāte, cipari: %1$s</string>
+    <string name="copy_decimals">10 cipari aiz komata</string>
+    <plurals name="copy_digits">
+        <item quantity="zero">%1$s ciparu</item>
+        <item quantity="one">%1$s cipars</item>
+        <item quantity="other">%1$s cipari</item>
+    </plurals>
     <string name="exact_value">Precīza vērtība: %1$s</string>
+    <string name="approximately">Aptuveni %1$s</string>
     <string name="history">Vēsture</string>
     <string name="no_history">Šeit būs redzami jūsu vaicājumi</string>
     <string name="back">Atpakaļ</string>
@@ -49,7 +56,7 @@
 
     <string name="settings">Iestatījumi</string>
     <string name="languages">Valodas</string>
-    <string name="languages_explained">Vaicājumi tiek saprasti šajās valodās. To secībai ir nozīme tikai tad, ja ne vaicājums, ne jūsu vēsture neparāda, ko vārds nozīmē.</string>
+    <string name="languages_explained">Secība ietekmē, kuras mērvienības tiek izvēlētas pēc noklusējuma.</string>
     <string name="add_language">Pievienot valodu</string>
     <string name="search_language">Meklēt</string>
     <string name="no_such_language">Tādas valodas nav</string>

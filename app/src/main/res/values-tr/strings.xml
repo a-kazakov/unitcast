@@ -9,10 +9,16 @@
     <string name="copied">Kopyalandı</string>
     <string name="copy_ways">Kopyalama yolları</string>
     <string name="copy_number">Yalnızca sayı</string>
+    <string name="copy_exact">Tam değer</string>
     <string name="copy_with_units">Birimleriyle sayı</string>
     <string name="copy_formatted">Biçimlendirilmiş</string>
-    <string name="copy_precise">Yüksek hassasiyet, basamak: %1$s</string>
+    <string name="copy_decimals">10 ondalık basamak</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s basamak</item>
+        <item quantity="other">%1$s basamak</item>
+    </plurals>
     <string name="exact_value">Tam değer: %1$s</string>
+    <string name="approximately">Yaklaşık %1$s</string>
     <string name="history">Geçmiş</string>
     <string name="no_history">Sorguların burada görünecek</string>
     <string name="back">Geri</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Ayarlar</string>
     <string name="languages">Diller</string>
-    <string name="languages_explained">Sorgular bu dillerde anlaşılır. Sıraları yalnızca ne sorgu ne de geçmiş bir kelimenin anlamını gösteriyorsa önemlidir.</string>
+    <string name="languages_explained">Sıra, varsayılan olarak hangi birimlerin seçileceğini etkiler.</string>
     <string name="add_language">Dil ekle</string>
     <string name="search_language">Ara</string>
     <string name="no_such_language">Böyle bir dil yok</string>

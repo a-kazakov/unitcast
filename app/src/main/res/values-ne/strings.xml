@@ -9,10 +9,16 @@
     <string name="copied">कपी भयो</string>
     <string name="copy_ways">कपी गर्ने तरिकाहरू</string>
     <string name="copy_number">सङ्ख्या मात्र</string>
+    <string name="copy_exact">ठ्याक्कै मान</string>
     <string name="copy_with_units">एकाइसहित सङ्ख्या</string>
     <string name="copy_formatted">ढाँचाबद्ध</string>
-    <string name="copy_precise">उच्च शुद्धता, अङ्कहरू: %1$s</string>
+    <string name="copy_decimals">10 दशमलव स्थान</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s अङ्क</item>
+        <item quantity="other">%1$s अङ्क</item>
+    </plurals>
     <string name="exact_value">ठ्याक्कै मान: %1$s</string>
+    <string name="approximately">लगभग %1$s</string>
     <string name="history">इतिहास</string>
     <string name="no_history">तपाईंका हिसाबहरू यहाँ देखिनेछन्</string>
     <string name="back">पछाडि</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">सेटिङ</string>
     <string name="languages">भाषाहरू</string>
-    <string name="languages_explained">इनपुट यी भाषाहरूमा बुझिन्छ। इनपुट वा तपाईंको इतिहासबाट शब्दको अर्थ थाहा नभएमा मात्र तिनको क्रमले फरक पार्छ।</string>
+    <string name="languages_explained">क्रमले पूर्वनिर्धारित रूपमा छानिने एकाइहरूलाई असर गर्छ।</string>
     <string name="add_language">भाषा थप्नुहोस्</string>
     <string name="search_language">खोज्नुहोस्</string>
     <string name="no_such_language">यस्तो कुनै भाषा छैन</string>

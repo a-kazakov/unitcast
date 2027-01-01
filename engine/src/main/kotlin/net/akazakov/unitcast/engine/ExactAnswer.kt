@@ -9,23 +9,21 @@ import net.akazakov.unitcast.parser.core.tree.Call
 import net.akazakov.unitcast.parser.core.tree.Constant
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
 import net.akazakov.unitcast.parser.core.tree.Convert
-import net.akazakov.unitcast.parser.core.tree.Factorial
-import net.akazakov.unitcast.parser.core.tree.MathFunction
 import net.akazakov.unitcast.parser.core.tree.Negate
 import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.tree.PerUnit
+import net.akazakov.unitcast.parser.core.tree.Percent
 import net.akazakov.unitcast.parser.core.tree.Quantity
+import net.akazakov.unitcast.parser.core.tree.Signature
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
-import net.akazakov.unitcast.units.Conversion
-import net.akazakov.unitcast.units.Turning
+import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import net.akazakov.unitcast.units.absolute
-import net.akazakov.unitcast.units.dimension
-import net.akazakov.unitcast.units.turning
 import java.math.BigDecimal
 import java.math.BigInteger
 
-/** An answer without rounding: a short [number] such as `√3/2`, and the name of its [unit] if it is an angle. */
+/** An answer without rounding: a short [number] such as `√3/2`, and the name of the [unit] as the answer has it. */
 public class ExactAnswer internal constructor(public val number: String, public val unit: String) {
     public val text: String = amountText(number, unit)
 
@@ -33,59 +31,80 @@ public class ExactAnswer internal constructor(public val number: String, public 
 }
 
 /** The exact forms of the answers to a query, whose meaning is this [tree]. */
-internal class ExactAnswers(private val tree: Node, conversion: Conversion) {
-    private val exact = ExactEvaluator(conversion)
-
+internal class ExactAnswers(private val tree: Node, private val exact: ExactEvaluator) {
     /**
-     * The exact number of an [answer] that is a pure number or an angle, if that helps: the query calculates it, the
-     * [shown] digits are rounded, and its form is short and says more than the query itself.
+     * The exact number of an [answer], if that helps: the [shown] digits are rounded, and its form is short and says
+     * more than the query itself. Neither the unit nor the way in which the query is written matters.
      */
     fun of(answer: Answer, shown: BigDecimal): ExactForm? {
-        val unit = (answer as? Answer.Quantity)?.unit
-        val canHaveForm = if (unit == null) answer is Answer.Number else unit.isAngle
-        val number = if (canHaveForm && tree.isCalculation) exact.numberOf(tree, unit) else null
+        val value = exact.numberOf(tree, answer.oneUnit)
+        val number = if (answer is Answer.Percent) value?.times(hundred) else value
         val isShown = number?.fraction?.absolute() == Fraction.of(shown)
-        return if (number == null || isShown) null else formOf(number, unit)
+        val form = if (number == null || isShown) null else ExactForm.of(number)
+        return form?.takeIf { it.symbols != tree.symbols(answer)?.let(ExactForm::inOrder) }
     }
-
-    private fun formOf(number: ExactNumber, unit: UnitExpression?): ExactForm? =
-        ExactForm.of(number)?.takeIf { it.symbols != writtenSymbols(unit) }
-
-    /** The symbols of a query that is written like an exact form already, such as `sqrt(3)/2`, or `null`. */
-    private fun writtenSymbols(unit: UnitExpression?): List<String>? = tree.symbols(unit)?.let(ExactForm::inOrder)
 }
 
-private val UnitExpression.isAngle: Boolean get() = dimension().isNone && turning() == Turning.Angle
+private val hundred = ExactNumber.of(Fraction.of(100))
 
-/** Whether there is anything to calculate, besides the number of another unit. */
-private val Node.isCalculation: Boolean
-    get() = this is Binary || this is Call || this is Factorial || parts.any { it.isCalculation }
-
-private fun Node.symbols(unit: UnitExpression?): List<String>? = when (this) {
+/**
+ * The symbols of a query that is written like an exact form of its [answer] already, such as `sqrt(3)/2`, or `null`.
+ * So its amounts are in the unit of the answer.
+ */
+private fun Node.symbols(answer: Answer): List<String>? = when (this) {
     is NumberLiteral -> Fraction.of(value).takeIf { it.denominator == BigInteger.ONE }?.let { listOf("$it") }
-    is ConstantValue -> if (constant == Constant.Pi) listOf(PI) else null
-    is Quantity -> if (this.unit.isSameAs(unit)) magnitude.symbols(unit) else null
-    is Convert, is Negate -> parts.single().symbols(unit)
-    is Binary -> if (operator == Operator.Power) powerOf(left, right, unit) else symbolsOf(parts, unit)
-    is Call -> rootOf(function)?.let { sign -> symbolsOf(parts, unit)?.plus(sign) }
+    is ConstantValue -> constantSigns[constant]?.let(::listOf)
+    is Quantity, is PerUnit, is Percent -> numberIn(answer)?.symbols(answer)
+    is Convert, is Negate -> symbolsOf(parts, answer)
+    is Binary if operator == Operator.Power -> powerOf(left, right, answer)
+    is Binary -> symbolsOf(parts, answer)
+    is Call -> degreeOf(this)?.let { rootSigns[it] }?.let { sign -> parts.first().symbols(answer)?.plus(sign) }
+    else -> null
+}
+
+private val constantSigns = mapOf(Constant.Pi to PI, Constant.E to EULER)
+
+/** The number of an amount that is in the unit of the [answer] already, such as `2/3 mi per hour`, or `null`. */
+private fun Node.numberIn(answer: Answer): Node? = when (this) {
+    is Quantity -> magnitude.takeIf { answer.isIn(unit.factors) }
+
+    is PerUnit -> {
+        val amount = value as? Quantity
+        (amount?.magnitude ?: value).takeIf { answer.isIn(amount?.unit?.factors.orEmpty() + unit.factors) }
+    }
+
+    is Percent -> magnitude.takeIf { answer is Answer.Percent }
+
     else -> null
 }
 
 /** A small whole power, such as the square of pi, is the same as a product. */
-private fun powerOf(base: Node, exponent: Node, unit: UnitExpression?): List<String>? {
+private fun powerOf(base: Node, exponent: Node, answer: Answer): List<String>? {
     val literal = (exponent as? NumberLiteral)?.value
     val count = (1..LARGEST_POWER).find { literal?.compareTo(it.toBigDecimal()) == 0 } ?: return null
-    return symbolsOf(List(count) { base }, unit)
+    return symbolsOf(List(count) { base }, answer)
 }
 
-private fun symbolsOf(parts: List<Node>, unit: UnitExpression?): List<String>? =
-    parts.map { it.symbols(unit) ?: return null }.flatten()
+private fun symbolsOf(parts: List<Node>, answer: Answer): List<String>? =
+    parts.map { it.symbols(answer) ?: return null }.flatten()
 
-private fun rootOf(function: MathFunction): String? = when (function) {
-    MathFunction.SquareRoot -> rootSigns[2]
-    MathFunction.CubeRoot -> rootSigns[3]
+/** Which root a [call] is, or `null` if it is none or calculates its degree. */
+private fun degreeOf(call: Call): Int? = when (val signature = call.function.signature) {
+    is Signature.Root -> signature.degree
+    Signature.AnyRoot -> rootSigns.keys.find { Fraction.of(it.toBigDecimal()) == call.degree }
     else -> null
 }
 
-private fun UnitExpression.isSameAs(other: UnitExpression?): Boolean =
-    factors.map { it.unit to it.exponent } == other?.factors?.map { it.unit to it.exponent }
+private val Call.degree: Fraction? get() = (parts.last() as? NumberLiteral)?.let { Fraction.of(it.value) }
+
+/** Whether the unit of this answer has the same [factors]. */
+private fun Answer.isIn(factors: List<UnitFactor>): Boolean =
+    factors.map { it.unit to it.exponent } == oneUnit?.factors?.map { it.unit to it.exponent }
+
+/** The unit of an answer that is one amount. An answer in several units can also have only one of them left. */
+private val Answer.oneUnit: UnitExpression?
+    get() = when (this) {
+        is Answer.Quantity -> unit
+        is Answer.Combined -> parts.singleOrNull()?.unit
+        else -> null
+    }

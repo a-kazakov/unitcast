@@ -9,10 +9,15 @@
     <string name="copied">ສຳເນົາແລ້ວ</string>
     <string name="copy_ways">ວິທີສຳເນົາ</string>
     <string name="copy_number">ສະເພາະຕົວເລກ</string>
+    <string name="copy_exact">ຄ່າທີ່ແນ່ນອນ</string>
     <string name="copy_with_units">ຕົວເລກພ້ອມຫົວໜ່ວຍ</string>
     <string name="copy_formatted">ຈັດຮູບແບບແລ້ວ</string>
-    <string name="copy_precise">ຄວາມລະອຽດສູງ, ຕົວເລກ: %1$s</string>
+    <string name="copy_decimals">10 ຕຳແໜ່ງທົດສະນິຍົມ</string>
+    <plurals name="copy_digits">
+        <item quantity="other">%1$s ຕົວເລກ</item>
+    </plurals>
     <string name="exact_value">ຄ່າທີ່ແນ່ນອນ: %1$s</string>
+    <string name="approximately">ປະມານ %1$s</string>
     <string name="history">ປະຫວັດ</string>
     <string name="no_history">ຄຳຖາມຂອງທ່ານຈະສະແດງຢູ່ນີ້</string>
     <string name="back">ກັບຄືນ</string>
@@ -49,7 +54,7 @@
 
     <string name="settings">ການຕັ້ງຄ່າ</string>
     <string name="languages">ພາສາ</string>
-    <string name="languages_explained">ແອັບເຂົ້າໃຈຄຳຖາມໃນພາສາເຫຼົ່ານີ້. ລຳດັບຂອງພວກມັນສຳຄັນສະເພາະເມື່ອທັງຄຳຖາມ ແລະ ປະຫວັດຂອງທ່ານບໍ່ໄດ້ບອກວ່າຄຳໜຶ່ງໝາຍຄວາມວ່າແນວໃດ.</string>
+    <string name="languages_explained">ລຳດັບມີຜົນຕໍ່ຫົວໜ່ວຍທີ່ເລືອກເປັນຄ່າເລີ່ມຕົ້ນ.</string>
     <string name="add_language">ເພີ່ມພາສາ</string>
     <string name="search_language">ຄົ້ນຫາ</string>
     <string name="no_such_language">ບໍ່ພົບພາສານີ້</string>

@@ -9,10 +9,15 @@
     <string name="copied">បានចម្លង</string>
     <string name="copy_ways">របៀបចម្លង</string>
     <string name="copy_number">តែលេខប៉ុណ្ណោះ</string>
+    <string name="copy_exact">តម្លៃពិតប្រាកដ</string>
     <string name="copy_with_units">លេខជាមួយឯកតា</string>
     <string name="copy_formatted">មានទម្រង់</string>
-    <string name="copy_precise">ភាពជាក់លាក់ខ្ពស់ ខ្ទង់៖ %1$s</string>
+    <string name="copy_decimals">10 ខ្ទង់ក្រោយក្បៀស</string>
+    <plurals name="copy_digits">
+        <item quantity="other">%1$s ខ្ទង់</item>
+    </plurals>
     <string name="exact_value">តម្លៃពិតប្រាកដ៖ %1$s</string>
+    <string name="approximately">ប្រហែល %1$s</string>
     <string name="history">ប្រវត្តិ</string>
     <string name="no_history">សំណួររបស់អ្នកនឹងបង្ហាញនៅទីនេះ</string>
     <string name="back">ថយក្រោយ</string>
@@ -49,7 +54,7 @@
 
     <string name="settings">ការកំណត់</string>
     <string name="languages">ភាសា</string>
-    <string name="languages_explained">កម្មវិធីយល់សំណួរជាភាសាទាំងនេះ។ លំដាប់របស់វាសំខាន់តែនៅពេលដែលទាំងសំណួរ ទាំងប្រវត្តិរបស់អ្នកមិនបង្ហាញថាពាក្យមួយមានន័យអ្វី។</string>
+    <string name="languages_explained">លំដាប់មានឥទ្ធិពលលើឯកតាដែលត្រូវជ្រើសតាមលំនាំដើម។</string>
     <string name="add_language">បន្ថែមភាសា</string>
     <string name="search_language">ស្វែងរក</string>
     <string name="no_such_language">រកមិនឃើញភាសានេះទេ</string>

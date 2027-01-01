@@ -5,7 +5,6 @@ import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.tree.Call
 import net.akazakov.unitcast.parser.core.tree.MathFunction
 import net.akazakov.unitcast.parser.core.tree.Node
-import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.absolute
 import net.akazakov.unitcast.units.compareTo
 import java.math.BigDecimal
@@ -47,9 +46,9 @@ internal class Jumps(
     private val again: (Node) -> Measure?,
 ) {
     /** Nobody knows how many [digits] are right, but if one half of them is wrong, nothing else is sure either. */
-    constructor(quantities: Quantities, conversion: Conversion, digits: Int?, again: (Node) -> Measure?) : this(
+    constructor(quantities: Quantities, exact: ExactEvaluator, digits: Int?, again: (Node) -> Measure?) : this(
         quantities,
-        ExactEvaluator(conversion),
+        exact,
         digits?.let { Fraction.of(BigDecimal.ONE.movePointLeft(it / 2)) },
         again,
     )
@@ -115,6 +114,7 @@ internal class Jumps(
     private fun exactly(node: Node, argument: Measure): Measure? {
         val unit = argument.unit
         val number = exact.numberOf(node, unit)?.fraction
-        return number?.let { argument.withValue((if (unit == null) it else it * quantities.factorOf(unit)).toScalar()) }
+        val value = if (unit == null) number else number?.let { it * quantities.factorOf(unit) + argument.zero }
+        return value?.let { argument.withValue(it.toScalar()) }
     }
 }

@@ -135,7 +135,7 @@ class ScreenshotTest {
     fun copy_menu() = captureWindows("copy_menu") {
         show(result("12345678 m in miles"), 340)
         longPress(rule.onNodeWithTag(Tags.ANSWER))
-        waitForWays(4)
+        waitForWays(5)
     }
 
     /** The menu of an answer in the list, from right to left. */
@@ -144,7 +144,7 @@ class ScreenshotTest {
     fun arabic_copy_menu() = captureWindows("arabic_copy_menu") {
         showIn("ar", "-5 كم")
         longPress(rule.onAllNodesWithTag(Tags.OPTION).onFirst())
-        waitForWays(4)
+        waitForWays(5)
     }
 
     /** Each length of the unit in a target is an answer. */

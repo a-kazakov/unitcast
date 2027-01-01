@@ -9,10 +9,16 @@
     <string name="copied">Kopiatu da</string>
     <string name="copy_ways">Kopiatzeko moduak</string>
     <string name="copy_number">Zenbakia bakarrik</string>
+    <string name="copy_exact">Balio zehatza</string>
     <string name="copy_with_units">Zenbakia unitateekin</string>
     <string name="copy_formatted">Formatuarekin</string>
-    <string name="copy_precise">Zehaztasun handia, zifrak: %1$s</string>
+    <string name="copy_decimals">10 dezimal</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s zifra</item>
+        <item quantity="other">%1$s zifra</item>
+    </plurals>
     <string name="exact_value">Balio zehatza: %1$s</string>
+    <string name="approximately">Gutxi gorabehera %1$s</string>
     <string name="history">Historia</string>
     <string name="no_history">Zure kontsultak hemen agertuko dira</string>
     <string name="back">Atzera</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Ezarpenak</string>
     <string name="languages">Hizkuntzak</string>
-    <string name="languages_explained">Kontsultak hizkuntza hauetan ulertzen dira. Haien ordenak hitz baten esanahia ez kontsultak ez zure historiak erakusten ez dutenean bakarrik du garrantzia.</string>
+    <string name="languages_explained">Ordenak lehenespenez aukeratzen diren unitateei eragiten die.</string>
     <string name="add_language">Gehitu hizkuntza</string>
     <string name="search_language">Bilatu</string>
     <string name="no_such_language">Ez dago horrelako hizkuntzarik</string>

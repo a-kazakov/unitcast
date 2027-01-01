@@ -67,7 +67,7 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         field = TextFieldState(result?.text.orEmpty())
         rule.setContent {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {
-                UnitcastTheme(darkTheme = dark) {
+                UnitcastTheme(state.languages.orEmpty(), darkTheme = dark) {
                     Box {
                         UnitcastContent(state, field, actions, settings = { settings })
                         // In screenshots, this hides what a real keyboard would hide.

@@ -14,10 +14,17 @@
          The parameter is a number. -->
     <string name="copy_ways">Ways to copy</string>
     <string name="copy_number">Number only</string>
+    <string name="copy_exact">Exact value</string>
     <string name="copy_with_units">Number with units</string>
     <string name="copy_formatted">Formatted</string>
-    <string name="copy_precise">High precision, digits: %1$s</string>
+    <string name="copy_decimals">10 decimal places</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s digit</item>
+        <item quantity="other">%1$s digits</item>
+    </plurals>
     <string name="exact_value">Exact value: %1$s</string>
+    <!-- For TalkBack: an answer with a rounded number. -->
+    <string name="approximately">Approximately %1$s</string>
     <string name="history">History</string>
     <string name="no_history">Your queries will be here</string>
     <string name="back">Back</string>
@@ -28,7 +35,7 @@
 
     <string name="settings">Settings</string>
     <string name="languages">Languages</string>
-    <string name="languages_explained">Queries are understood in these languages. Their order matters only if neither the query nor your history shows what a word means.</string>
+    <string name="languages_explained">The order affects which units are chosen by default.</string>
     <string name="add_language">Add language</string>
     <string name="search_language">Search</string>
     <string name="no_such_language">No such language</string>

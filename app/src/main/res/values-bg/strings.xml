@@ -9,10 +9,16 @@
     <string name="copied">Копирано</string>
     <string name="copy_ways">Начини на копиране</string>
     <string name="copy_number">Само числото</string>
+    <string name="copy_exact">Точна стойност</string>
     <string name="copy_with_units">Число с мерни единици</string>
     <string name="copy_formatted">Форматирано</string>
-    <string name="copy_precise">Висока точност, цифри: %1$s</string>
+    <string name="copy_decimals">10 знака след десетичната запетая</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s цифра</item>
+        <item quantity="other">%1$s цифри</item>
+    </plurals>
     <string name="exact_value">Точна стойност: %1$s</string>
+    <string name="approximately">Приблизително %1$s</string>
     <string name="history">История</string>
     <string name="no_history">Тук ще се показват заявките ви</string>
     <string name="back">Назад</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Настройки</string>
     <string name="languages">Езици</string>
-    <string name="languages_explained">Заявките се разбират на тези езици. Редът им има значение само ако нито заявката, нито историята ви показват какво означава дадена дума.</string>
+    <string name="languages_explained">Редът влияе на избора на мерни единици по подразбиране.</string>
     <string name="add_language">Добавяне на език</string>
     <string name="search_language">Търсене</string>
     <string name="no_such_language">Няма такъв език</string>

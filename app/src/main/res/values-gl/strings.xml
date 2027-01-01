@@ -9,10 +9,16 @@
     <string name="copied">Copiouse</string>
     <string name="copy_ways">Formas de copiar</string>
     <string name="copy_number">Só o número</string>
+    <string name="copy_exact">Valor exacto</string>
     <string name="copy_with_units">Número con unidades</string>
     <string name="copy_formatted">Con formato</string>
-    <string name="copy_precise">Alta precisión, cifras: %1$s</string>
+    <string name="copy_decimals">10 decimais</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s cifra</item>
+        <item quantity="other">%1$s cifras</item>
+    </plurals>
     <string name="exact_value">Valor exacto: %1$s</string>
+    <string name="approximately">Aproximadamente %1$s</string>
     <string name="history">Historial</string>
     <string name="no_history">Aquí aparecerán as túas consultas</string>
     <string name="back">Atrás</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Configuración</string>
     <string name="languages">Idiomas</string>
-    <string name="languages_explained">As consultas enténdense nestes idiomas. A súa orde só importa se nin a consulta nin o teu historial mostran que significa unha palabra.</string>
+    <string name="languages_explained">A orde inflúe nas unidades que se escollen por defecto.</string>
     <string name="add_language">Engadir idioma</string>
     <string name="search_language">Buscar</string>
     <string name="no_such_language">Non existe ese idioma</string>

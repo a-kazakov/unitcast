@@ -9,10 +9,16 @@
     <string name="copied">କପି ହୋଇଗଲା</string>
     <string name="copy_ways">କପି କରିବାର ଉପାୟ</string>
     <string name="copy_number">କେବଳ ସଂଖ୍ୟା</string>
+    <string name="copy_exact">ସଠିକ ମୂଲ୍ୟ</string>
     <string name="copy_with_units">ଏକକ ସହ ସଂଖ୍ୟା</string>
     <string name="copy_formatted">ଫର୍ମାଟ୍ କରାଯାଇଥିବା</string>
-    <string name="copy_precise">ଉଚ୍ଚ ସଠିକତା, ଅଙ୍କ: %1$s</string>
+    <string name="copy_decimals">10 ଦଶମିକ ସ୍ଥାନ</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ଅଙ୍କ</item>
+        <item quantity="other">%1$s ଅଙ୍କ</item>
+    </plurals>
     <string name="exact_value">ସଠିକ ମୂଲ୍ୟ: %1$s</string>
+    <string name="approximately">ପ୍ରାୟ %1$s</string>
     <string name="history">ଇତିହାସ</string>
     <string name="no_history">ଆପଣଙ୍କ ହିସାବ ଏଠାରେ ଦେଖାଯିବ</string>
     <string name="back">ପଛକୁ</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">ସେଟିଂସ୍</string>
     <string name="languages">ଭାଷା</string>
-    <string name="languages_explained">ଇନପୁଟ୍ ଏହି ଭାଷାଗୁଡ଼ିକରେ ବୁଝାଯାଏ। ଇନପୁଟ୍ କିମ୍ବା ଆପଣଙ୍କ ଇତିହାସରୁ ଶବ୍ଦର ଅର୍ଥ ଜଣା ନପଡ଼ିଲେ ହିଁ ସେଗୁଡ଼ିକର କ୍ରମ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ।</string>
+    <string name="languages_explained">କ୍ରମ ଡିଫଲ୍ଟ ଭାବେ ବଛାଯାଉଥିବା ଏକକକୁ ପ୍ରଭାବିତ କରେ।</string>
     <string name="add_language">ଭାଷା ଯୋଡ଼ନ୍ତୁ</string>
     <string name="search_language">ଖୋଜନ୍ତୁ</string>
     <string name="no_such_language">ଏପରି କୌଣସି ଭାଷା ନାହିଁ</string>

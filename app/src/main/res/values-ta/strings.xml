@@ -9,10 +9,16 @@
     <string name="copied">நகலெடுக்கப்பட்டது</string>
     <string name="copy_ways">நகலெடுக்கும் வழிகள்</string>
     <string name="copy_number">எண் மட்டும்</string>
+    <string name="copy_exact">துல்லியமான மதிப்பு</string>
     <string name="copy_with_units">அலகுடன் எண்</string>
     <string name="copy_formatted">வடிவமைக்கப்பட்டது</string>
-    <string name="copy_precise">உயர் துல்லியம், இலக்கங்கள்: %1$s</string>
+    <string name="copy_decimals">10 தசம இடங்கள்</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s இலக்கம்</item>
+        <item quantity="other">%1$s இலக்கங்கள்</item>
+    </plurals>
     <string name="exact_value">துல்லியமான மதிப்பு: %1$s</string>
+    <string name="approximately">தோராயமாக %1$s</string>
     <string name="history">வரலாறு</string>
     <string name="no_history">உங்கள் கணக்குகள் இங்கே தோன்றும்</string>
     <string name="back">பின்செல்</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">அமைப்புகள்</string>
     <string name="languages">மொழிகள்</string>
-    <string name="languages_explained">உள்ளீடு இந்த மொழிகளில் புரிந்துகொள்ளப்படும். உள்ளீடும் வரலாறும் ஒரு சொல்லின் பொருளைக் காட்டாதபோது மட்டுமே அவற்றின் வரிசை முக்கியம்.</string>
+    <string name="languages_explained">வரிசை இயல்பாகத் தேர்ந்தெடுக்கப்படும் அலகுகளைப் பாதிக்கும்.</string>
     <string name="add_language">மொழியைச் சேர்</string>
     <string name="search_language">தேடு</string>
     <string name="no_such_language">அத்தகைய மொழி இல்லை</string>

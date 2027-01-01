@@ -9,10 +9,18 @@
     <string name="copied">Скопійовано</string>
     <string name="copy_ways">Способи копіювання</string>
     <string name="copy_number">Лише число</string>
+    <string name="copy_exact">Точне значення</string>
     <string name="copy_with_units">Число з одиницями</string>
     <string name="copy_formatted">З форматуванням</string>
-    <string name="copy_precise">Висока точність, цифр: %1$s</string>
+    <string name="copy_decimals">10 знаків після коми</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s цифра</item>
+        <item quantity="few">%1$s цифри</item>
+        <item quantity="many">%1$s цифр</item>
+        <item quantity="other">%1$s цифри</item>
+    </plurals>
     <string name="exact_value">Точне значення: %1$s</string>
+    <string name="approximately">Приблизно %1$s</string>
     <string name="history">Історія</string>
     <string name="no_history">Тут зʼявляться ваші запити</string>
     <string name="back">Назад</string>
@@ -49,7 +57,7 @@
 
     <string name="settings">Налаштування</string>
     <string name="languages">Мови</string>
-    <string name="languages_explained">Запити можна писати цими мовами. Їхній порядок важливий, лише якщо ні запит, ні історія не підказують, що означає слово.</string>
+    <string name="languages_explained">Порядок впливає на вибір одиниць за замовчуванням.</string>
     <string name="add_language">Додати мову</string>
     <string name="search_language">Пошук</string>
     <string name="no_such_language">Такої мови немає</string>

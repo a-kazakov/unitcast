@@ -9,10 +9,16 @@
     <string name="copied">Copià</string>
     <string name="copy_ways">Modas da copiar</string>
     <string name="copy_number">Mo il numer</string>
+    <string name="copy_exact">Valur exacta</string>
     <string name="copy_with_units">Numer cun unitads</string>
     <string name="copy_formatted">Formatà</string>
-    <string name="copy_precise">Gronda precisiun, cifras: %1$s</string>
+    <string name="copy_decimals">10 posiziuns decimalas</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s cifra</item>
+        <item quantity="other">%1$s cifras</item>
+    </plurals>
     <string name="exact_value">Valur exacta: %1$s</string>
+    <string name="approximately">Circa %1$s</string>
     <string name="history">Istorgia</string>
     <string name="no_history">Tias dumondas cumparan qua</string>
     <string name="back">Enavos</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Parameters</string>
     <string name="languages">Linguas</string>
-    <string name="languages_explained">Las dumondas vegnan chapidas en questas linguas. Lur successiun è mo impurtanta sche ni la dumonda ni vossa cronologia mussan tge ch\'in pled vul dir.</string>
+    <string name="languages_explained">La successiun influenzescha las unitads tschernidas sco standard.</string>
     <string name="add_language">Agiuntar ina lingua</string>
     <string name="search_language">Tschertgar</string>
     <string name="no_such_language">Nagina lingua cun quest num</string>

@@ -9,10 +9,15 @@
     <string name="copied">コピーしました</string>
     <string name="copy_ways">コピーの方法</string>
     <string name="copy_number">数値のみ</string>
+    <string name="copy_exact">正確な値</string>
     <string name="copy_with_units">単位付きの数値</string>
     <string name="copy_formatted">書式付き</string>
-    <string name="copy_precise">高精度、桁数: %1$s</string>
+    <string name="copy_decimals">小数点以下10桁</string>
+    <plurals name="copy_digits">
+        <item quantity="other">%1$s桁</item>
+    </plurals>
     <string name="exact_value">正確な値: %1$s</string>
+    <string name="approximately">約 %1$s</string>
     <string name="history">履歴</string>
     <string name="no_history">入力した計算がここに表示されます</string>
     <string name="back">戻る</string>
@@ -49,7 +54,7 @@
 
     <string name="settings">設定</string>
     <string name="languages">言語</string>
-    <string name="languages_explained">これらの言語で入力できます。順序が関係するのは、入力内容からも履歴からも言葉の意味が決まらないときだけです。</string>
+    <string name="languages_explained">順序は、デフォルトで選ばれる単位に影響します。</string>
     <string name="add_language">言語を追加</string>
     <string name="search_language">検索</string>
     <string name="no_such_language">該当する言語がありません</string>

@@ -9,10 +9,16 @@
     <string name="copied">Αντιγράφηκε</string>
     <string name="copy_ways">Τρόποι αντιγραφής</string>
     <string name="copy_number">Μόνο ο αριθμός</string>
+    <string name="copy_exact">Ακριβής τιμή</string>
     <string name="copy_with_units">Αριθμός με μονάδες</string>
     <string name="copy_formatted">Με μορφοποίηση</string>
-    <string name="copy_precise">Υψηλή ακρίβεια, ψηφία: %1$s</string>
+    <string name="copy_decimals">10 δεκαδικά ψηφία</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ψηφίο</item>
+        <item quantity="other">%1$s ψηφία</item>
+    </plurals>
     <string name="exact_value">Ακριβής τιμή: %1$s</string>
+    <string name="approximately">Περίπου %1$s</string>
     <string name="history">Ιστορικό</string>
     <string name="no_history">Εδώ θα εμφανίζονται τα ερωτήματά σας</string>
     <string name="back">Πίσω</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Ρυθμίσεις</string>
     <string name="languages">Γλώσσες</string>
-    <string name="languages_explained">Τα ερωτήματα γίνονται κατανοητά σε αυτές τις γλώσσες. Η σειρά τους έχει σημασία μόνο αν ούτε το ερώτημα ούτε το ιστορικό δείχνουν τι σημαίνει μια λέξη.</string>
+    <string name="languages_explained">Η σειρά επηρεάζει ποιες μονάδες επιλέγονται από προεπιλογή.</string>
     <string name="add_language">Προσθήκη γλώσσας</string>
     <string name="search_language">Αναζήτηση</string>
     <string name="no_such_language">Δεν υπάρχει τέτοια γλώσσα</string>

@@ -9,10 +9,16 @@
     <string name="copied">Másolva</string>
     <string name="copy_ways">Másolási módok</string>
     <string name="copy_number">Csak a szám</string>
+    <string name="copy_exact">Pontos érték</string>
     <string name="copy_with_units">Szám mértékegységgel</string>
     <string name="copy_formatted">Formázva</string>
-    <string name="copy_precise">Nagy pontosság, számjegyek: %1$s</string>
+    <string name="copy_decimals">10 tizedesjegy</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s számjegy</item>
+        <item quantity="other">%1$s számjegy</item>
+    </plurals>
     <string name="exact_value">Pontos érték: %1$s</string>
+    <string name="approximately">Körülbelül %1$s</string>
     <string name="history">Előzmények</string>
     <string name="no_history">Itt jelennek meg a beírt kifejezések</string>
     <string name="back">Vissza</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Beállítások</string>
     <string name="languages">Nyelvek</string>
-    <string name="languages_explained">A kifejezéseket ezeken a nyelveken lehet beírni. A sorrendjük csak akkor számít, ha sem a kifejezésből, sem az előzményekből nem derül ki, mit jelent egy szó.</string>
+    <string name="languages_explained">A sorrend befolyásolja az alapértelmezett mértékegységeket.</string>
     <string name="add_language">Nyelv hozzáadása</string>
     <string name="search_language">Keresés</string>
     <string name="no_such_language">Nincs ilyen nyelv</string>

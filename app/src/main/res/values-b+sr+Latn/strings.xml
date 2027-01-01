@@ -9,10 +9,17 @@
     <string name="copied">Kopirano</string>
     <string name="copy_ways">Načini kopiranja</string>
     <string name="copy_number">Samo broj</string>
+    <string name="copy_exact">Tačna vrednost</string>
     <string name="copy_with_units">Broj sa jedinicama</string>
     <string name="copy_formatted">Formatirano</string>
-    <string name="copy_precise">Visoka preciznost, cifara: %1$s</string>
+    <string name="copy_decimals">10 decimala</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s cifra</item>
+        <item quantity="few">%1$s cifre</item>
+        <item quantity="other">%1$s cifara</item>
+    </plurals>
     <string name="exact_value">Tačna vrednost: %1$s</string>
+    <string name="approximately">Približno %1$s</string>
     <string name="history">Istorija</string>
     <string name="no_history">Ovde će se prikazivati vaši upiti</string>
     <string name="back">Nazad</string>
@@ -49,7 +56,7 @@
 
     <string name="settings">Podešavanja</string>
     <string name="languages">Jezici</string>
-    <string name="languages_explained">Upiti se razumeju na ovim jezicima. Njihov redosled je važan samo ako ni upit ni vaša istorija ne pokazuju šta reč znači.</string>
+    <string name="languages_explained">Redosled utiče na izbor podrazumevanih jedinica.</string>
     <string name="add_language">Dodaj jezik</string>
     <string name="search_language">Pretraži</string>
     <string name="no_such_language">Nema takvog jezika</string>

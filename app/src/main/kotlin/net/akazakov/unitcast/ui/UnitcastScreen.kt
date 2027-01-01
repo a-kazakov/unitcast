@@ -216,7 +216,7 @@ private fun MainScreen(
                 )
             },
             parsed = { ParsedLineText(shown, actions.onPick) },
-            answer = { MainAnswer(shown.result, shown.isStale, copy) },
+            answers = { Answers(shown, copy) },
             rest = { Rest(shown, copy) },
             examples = {
                 if (isEmpty && state.languages != null) {

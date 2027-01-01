@@ -9,10 +9,16 @@
     <string name="copied">Gekopieer</string>
     <string name="copy_ways">Maniere om te kopieer</string>
     <string name="copy_number">Net die getal</string>
+    <string name="copy_exact">Presiese waarde</string>
     <string name="copy_with_units">Getal met eenhede</string>
     <string name="copy_formatted">Geformateer</string>
-    <string name="copy_precise">Hoë presisie, syfers: %1$s</string>
+    <string name="copy_decimals">10 desimale plekke</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s syfer</item>
+        <item quantity="other">%1$s syfers</item>
+    </plurals>
     <string name="exact_value">Presiese waarde: %1$s</string>
+    <string name="approximately">Ongeveer %1$s</string>
     <string name="history">Geskiedenis</string>
     <string name="no_history">Jou navrae sal hier wees</string>
     <string name="back">Terug</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Instellings</string>
     <string name="languages">Tale</string>
-    <string name="languages_explained">Navrae word in hierdie tale verstaan. Hul volgorde maak net saak as nóg die navraag nóg jou geskiedenis wys wat \'n woord beteken.</string>
+    <string name="languages_explained">Die volgorde beïnvloed watter eenhede by verstek gekies word.</string>
     <string name="add_language">Voeg taal by</string>
     <string name="search_language">Soek</string>
     <string name="no_such_language">Geen so ’n taal nie</string>

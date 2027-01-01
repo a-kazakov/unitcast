@@ -30,16 +30,26 @@ internal fun combinedAnswer(amount: Fraction, units: List<UnitExpression>, conve
     val exact = divided(amount.absolute(), sizes)
     val rest = roundedRest(exact.last())
     val next = sizes[sizes.lastIndex - 1]
-    val numbers = when {
-        rest * sizes.last() >= next -> divided(amount.absolute() - exact.last() * sizes.last() + next, sizes)
+    val whole = amount / sizes.last()
+    val error = exact.last() - rest
+    val (numbers, sum) = when {
+        rest * sizes.last() >= next -> {
+            val rounded = amount.absolute() - exact.last() * sizes.last() + next
+            divided(rounded, sizes) to rounded / sizes.last()
+        }
 
-        exact.dropLast(1).any { it.sign != 0 } -> exact.dropLast(1) + rest
+        exact.dropLast(1).any { it.sign != 0 } -> exact.dropLast(1) + rest to whole.absolute() - error
 
         // Alone, it is a usual quantity, which the interface rounds.
-        else -> exact
+        else -> exact to whole.absolute()
     }
     val all = parts.zip(numbers) { (unit), number -> Answer.Combined.Part(number, unit) }
-    return Answer.Combined(amount.sign < 0, all.filter { it.number.sign != 0 }.ifEmpty { listOf(all.last()) })
+    return Answer.Combined(
+        amount.sign < 0,
+        all.filter { it.number.sign != 0 }.ifEmpty { listOf(all.last()) },
+        Answer.Quantity(whole, parts.last().first),
+        sum,
+    )
 }
 
 /** Whole numbers of all [sizes] but the last one, which gets what is left. */
@@ -55,5 +65,5 @@ private fun divided(amount: Fraction, sizes: List<Fraction>): List<Fraction> {
 
 private fun roundedRest(rest: Fraction): Fraction {
     val number = rest.toDecimal(WORKING_DIGITS).stripTrailingZeros()
-    return if (number.precision() <= SHORT_DIGITS) rest else Fraction.of(number.setScale(2, RoundingMode.HALF_UP))
+    return Fraction.of(if (number.precision() <= SHORT_DIGITS) number else number.setScale(2, RoundingMode.HALF_UP))
 }

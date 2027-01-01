@@ -158,8 +158,8 @@ internal fun result(
     return (outcomeOf(text, calculation) as Outcome.Success).result
 }
 
-internal fun quantity(number: String, unit: String, key: String? = unit) =
-    ShownAnswer(ShownAnswer.Kind.Quantity, number, unit, key)
+internal fun quantity(number: String, unit: String, key: String? = unit, isRounded: Boolean = false) =
+    ShownAnswer(ShownAnswer.Kind.Quantity, number, unit, key, roundedAt = if (isRounded) 0 else null)
 
 /** A weight that could be a volume. */
 internal val ounces = result("8 oz")

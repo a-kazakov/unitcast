@@ -9,10 +9,20 @@
     <string name="copied">تم النسخ</string>
     <string name="copy_ways">طرق النسخ</string>
     <string name="copy_number">الرقم فقط</string>
+    <string name="copy_exact">القيمة الدقيقة</string>
     <string name="copy_with_units">الرقم مع الوحدات</string>
     <string name="copy_formatted">بالتنسيق</string>
-    <string name="copy_precise">دقة عالية، عدد الأرقام: %1$s</string>
+    <string name="copy_decimals">10 منازل عشرية</string>
+    <plurals name="copy_digits">
+        <item quantity="zero">%1$s رقم</item>
+        <item quantity="one">%1$s رقم</item>
+        <item quantity="two">%1$s رقمان</item>
+        <item quantity="few">%1$s أرقام</item>
+        <item quantity="many">%1$s رقمًا</item>
+        <item quantity="other">%1$s رقم</item>
+    </plurals>
     <string name="exact_value">القيمة الدقيقة: %1$s</string>
+    <string name="approximately">تقريبًا %1$s</string>
     <string name="history">السجل</string>
     <string name="no_history">ستظهر عملياتك هنا</string>
     <string name="back">رجوع</string>
@@ -49,7 +59,7 @@
 
     <string name="settings">الإعدادات</string>
     <string name="languages">اللغات</string>
-    <string name="languages_explained">تُفهم العمليات بهذه اللغات. لا يهم ترتيبها إلا إذا لم يوضح الاستعلام ولا السجل معنى الكلمة.</string>
+    <string name="languages_explained">يؤثر الترتيب في الوحدات المختارة افتراضيًا.</string>
     <string name="add_language">إضافة لغة</string>
     <string name="search_language">بحث</string>
     <string name="no_such_language">لا توجد لغة بهذا الاسم</string>

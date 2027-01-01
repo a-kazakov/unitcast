@@ -9,10 +9,17 @@
     <string name="copied">Копирано</string>
     <string name="copy_ways">Начини копирања</string>
     <string name="copy_number">Само број</string>
+    <string name="copy_exact">Тачна вредност</string>
     <string name="copy_with_units">Број са јединицама</string>
     <string name="copy_formatted">Форматирано</string>
-    <string name="copy_precise">Висока прецизност, цифара: %1$s</string>
+    <string name="copy_decimals">10 децимала</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s цифра</item>
+        <item quantity="few">%1$s цифре</item>
+        <item quantity="other">%1$s цифара</item>
+    </plurals>
     <string name="exact_value">Тачна вредност: %1$s</string>
+    <string name="approximately">Приближно %1$s</string>
     <string name="history">Историја</string>
     <string name="no_history">Овде ће се приказивати ваши упити</string>
     <string name="back">Назад</string>
@@ -49,7 +56,7 @@
 
     <string name="settings">Подешавања</string>
     <string name="languages">Језици</string>
-    <string name="languages_explained">Упити се разумеју на овим језицима. Њихов редослед је важан само ако ни упит ни ваша историја не показују шта реч значи.</string>
+    <string name="languages_explained">Редослед утиче на избор подразумеваних јединица.</string>
     <string name="add_language">Додај језик</string>
     <string name="search_language">Претражи</string>
     <string name="no_such_language">Нема таквог језика</string>

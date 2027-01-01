@@ -52,15 +52,18 @@ internal fun exampleQueries(active: List<String>): List<String> {
     }
 }
 
-/** What the app does, in one sentence, and as many of the [queries] as fit, the first ones first. */
+/**
+ * What the app does, in one sentence, and as many of the [queries] as fit, the first ones first. All of it is as grey
+ * as the hint in the field.
+ */
 @Composable
 internal fun Examples(queries: List<String>, onClick: (String) -> Unit, modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier) {
         val type = MaterialTheme.typography
+        val color = MaterialTheme.colorScheme.onSurfaceVariant
         val paragraphs = listOf(
-            stringResource(R.string.how_it_works).inPosterFont() to type.titleLarge,
-            stringResource(R.string.try_this).inPosterFont() to
-                type.titleSmall.copy(MaterialTheme.colorScheme.onSurfaceVariant),
+            stringResource(R.string.how_it_works).inPosterFont() to type.titleLarge.copy(color),
+            stringResource(R.string.try_this).inPosterFont() to type.titleSmall.copy(color),
         )
         val explanation = paragraphs.map { (text, style) -> heightOf(text, style, maxWidth) }.reduce(Dp::plus)
         val row = rowHeight(type.titleLarge)
@@ -101,7 +104,7 @@ private fun ExampleRow(query: String, height: Dp, onClick: () -> Unit) {
         Alignment.CenterStart,
     ) {
         // With a large font, the row is high enough for two lines.
-        val style = MaterialTheme.typography.titleLarge.copy(MaterialTheme.colorScheme.primary)
+        val style = MaterialTheme.typography.titleLarge.copy(MaterialTheme.colorScheme.onSurfaceVariant)
         FittingText(AnnotatedString(query), style, maxLines = if (height > SmallestRow) 2 else 1)
     }
 }

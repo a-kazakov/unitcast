@@ -9,10 +9,16 @@
     <string name="copied">Afritað</string>
     <string name="copy_ways">Leiðir til að afrita</string>
     <string name="copy_number">Aðeins talan</string>
+    <string name="copy_exact">Nákvæmt gildi</string>
     <string name="copy_with_units">Tala með einingum</string>
     <string name="copy_formatted">Með sniði</string>
-    <string name="copy_precise">Mikil nákvæmni, tölustafir: %1$s</string>
+    <string name="copy_decimals">10 aukastafir</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s tölustafur</item>
+        <item quantity="other">%1$s tölustafir</item>
+    </plurals>
     <string name="exact_value">Nákvæmt gildi: %1$s</string>
+    <string name="approximately">Um það bil %1$s</string>
     <string name="history">Ferill</string>
     <string name="no_history">Fyrirspurnirnar þínar birtast hér</string>
     <string name="back">Til baka</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Stillingar</string>
     <string name="languages">Tungumál</string>
-    <string name="languages_explained">Fyrirspurnir skiljast á þessum tungumálum. Röð þeirra skiptir aðeins máli ef hvorki fyrirspurnin né ferill þinn sýnir hvað orð merkir.</string>
+    <string name="languages_explained">Röðin hefur áhrif á hvaða einingar eru sjálfgefnar.</string>
     <string name="add_language">Bæta við tungumáli</string>
     <string name="search_language">Leita</string>
     <string name="no_such_language">Ekkert slíkt tungumál</string>

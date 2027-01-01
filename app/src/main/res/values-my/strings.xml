@@ -9,10 +9,15 @@
     <string name="copied">ကူးယူပြီးပါပြီ</string>
     <string name="copy_ways">ကူးယူနည်းများ</string>
     <string name="copy_number">ဂဏန်းသာ</string>
+    <string name="copy_exact">တိကျသောတန်ဖိုး</string>
     <string name="copy_with_units">ယူနစ်ပါသော ဂဏန်း</string>
     <string name="copy_formatted">ပုံစံချထားသော</string>
-    <string name="copy_precise">တိကျမှုမြင့်၊ ဂဏန်းလုံးရေ- %1$s</string>
+    <string name="copy_decimals">ဒသမ 10 နေရာ</string>
+    <plurals name="copy_digits">
+        <item quantity="other">ဂဏန်း %1$s လုံး</item>
+    </plurals>
     <string name="exact_value">တိကျသောတန်ဖိုး- %1$s</string>
+    <string name="approximately">ခန့်မှန်းခြေ %1$s</string>
     <string name="history">မှတ်တမ်း</string>
     <string name="no_history">သင်တွက်ထားသမျှ ဤနေရာတွင် ပေါ်ပါမည်</string>
     <string name="back">နောက်သို့</string>
@@ -49,7 +54,7 @@
 
     <string name="settings">ဆက်တင်များ</string>
     <string name="languages">ဘာသာစကားများ</string>
-    <string name="languages_explained">ထည့်သွင်းချက်ကို ဤဘာသာစကားများဖြင့် နားလည်ပါသည်။ ထည့်သွင်းချက်နှင့် သင့်မှတ်တမ်းတို့က စကားလုံးတစ်လုံး၏ အဓိပ္ပာယ်ကို မပြသည့်အခါမှသာ ၎င်းတို့၏ အစဉ်လိုက်သည် အရေးကြီးပါသည်။</string>
+    <string name="languages_explained">အစီအစဉ်သည် မူလအတိုင်း ရွေးချယ်မည့် ယူနစ်များအပေါ် သက်ရောက်မှုရှိသည်။</string>
     <string name="add_language">ဘာသာစကား ထည့်ရန်</string>
     <string name="search_language">ရှာရန်</string>
     <string name="no_such_language">ထိုသို့သော ဘာသာစကား မရှိပါ</string>

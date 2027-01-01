@@ -9,10 +9,16 @@
     <string name="copied">Պատճենվեց</string>
     <string name="copy_ways">Պատճենելու եղանակներ</string>
     <string name="copy_number">Միայն թիվը</string>
+    <string name="copy_exact">Ճշգրիտ արժեք</string>
     <string name="copy_with_units">Թիվը՝ միավորներով</string>
     <string name="copy_formatted">Ձևաչափված</string>
-    <string name="copy_precise">Բարձր ճշգրտություն, նիշեր՝ %1$s</string>
+    <string name="copy_decimals">10 տասնորդական նիշ</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s թվանշան</item>
+        <item quantity="other">%1$s թվանշան</item>
+    </plurals>
     <string name="exact_value">Ճշգրիտ արժեք՝ %1$s</string>
+    <string name="approximately">Մոտավորապես %1$s</string>
     <string name="history">Պատմություն</string>
     <string name="no_history">Ձեր հարցումները կհայտնվեն այստեղ</string>
     <string name="back">Հետ</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Կարգավորումներ</string>
     <string name="languages">Լեզուներ</string>
-    <string name="languages_explained">Հարցումները կարելի է գրել այս լեզուներով։ Դրանց հերթականությունը կարևոր է միայն այն դեպքում, երբ ո՛չ հարցումը, ո՛չ ձեր պատմությունը ցույց չեն տալիս, թե ինչ է նշանակում բառը։</string>
+    <string name="languages_explained">Հերթականությունն ազդում է լռելյայն ընտրվող միավորների վրա։</string>
     <string name="add_language">Ավելացնել լեզու</string>
     <string name="search_language">Որոնել</string>
     <string name="no_such_language">Այդպիսի լեզու չկա</string>

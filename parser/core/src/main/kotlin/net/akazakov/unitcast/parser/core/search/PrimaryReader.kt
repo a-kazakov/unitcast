@@ -34,7 +34,7 @@ internal class PrimaryReader(
         val isOnlyPhrase = phrases.any { !it.evidence.isLastResort } || tokens.isSymbol(start + 1, ":")
         val numbers = if (phrases.isEmpty() || !isOnlyPhrase) numbersAt(start) else emptyList()
         val others = quantitiesAfterUnit(start) + constantsAt(start) + calls.callsAt(start) + groupsAt(start)
-        return phrases + numbers + others
+        return phrases + numbers + others + calls.rootsAt(start) { numbersAt(it) + constantsAt(it) }
     }
 
     private fun literalsAt(start: Int): List<Candidate> {

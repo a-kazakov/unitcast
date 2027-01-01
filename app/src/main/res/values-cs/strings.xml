@@ -9,10 +9,18 @@
     <string name="copied">Zkopírováno</string>
     <string name="copy_ways">Způsoby kopírování</string>
     <string name="copy_number">Jen číslo</string>
+    <string name="copy_exact">Přesná hodnota</string>
     <string name="copy_with_units">Číslo s jednotkami</string>
     <string name="copy_formatted">Formátovaně</string>
-    <string name="copy_precise">Vysoká přesnost, číslic: %1$s</string>
+    <string name="copy_decimals">10 desetinných míst</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s číslice</item>
+        <item quantity="few">%1$s číslice</item>
+        <item quantity="many">%1$s číslice</item>
+        <item quantity="other">%1$s číslic</item>
+    </plurals>
     <string name="exact_value">Přesná hodnota: %1$s</string>
+    <string name="approximately">Přibližně %1$s</string>
     <string name="history">Historie</string>
     <string name="no_history">Tady se objeví zadané výrazy</string>
     <string name="back">Zpět</string>
@@ -49,7 +57,7 @@
 
     <string name="settings">Nastavení</string>
     <string name="languages">Jazyky</string>
-    <string name="languages_explained">Výrazy můžete psát v těchto jazycích. Na jejich pořadí záleží jen tehdy, když ani výraz, ani historie neukazují, co slovo znamená.</string>
+    <string name="languages_explained">Pořadí ovlivňuje, které jednotky se vyberou jako výchozí.</string>
     <string name="add_language">Přidat jazyk</string>
     <string name="search_language">Hledat</string>
     <string name="no_such_language">Žádný takový jazyk</string>

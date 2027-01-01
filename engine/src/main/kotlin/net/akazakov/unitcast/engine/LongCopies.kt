@@ -1,48 +1,42 @@
 package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.converter.Answer
-import net.akazakov.unitcast.units.absolute
-import net.akazakov.unitcast.units.toDecimal
 import java.math.BigDecimal
+import java.math.RoundingMode
 
 /** The length of the beginning of a long number in a menu. With the largest font, it still fits into one line. */
 private const val SHOWN_LENGTH = 17
 private const val ELLIPSIS = "…"
 
-/** The digits of the longest number that is copied to its end. */
-private const val MOST_DIGITS = 10_000
+/** What people need of a number that is more exact than the screen. */
+private const val PLACES = 10
 
-/** So many zeros at the end of a long number are no accident. */
-private const val END_ZEROS = 20
-
-/** Writes the [numbers] with many digits for other programs, which expect this [decimalSeparator]. */
+/** Writes the [numbers] with more digits for other programs, which expect this [decimalSeparator]. */
 internal class LongCopies(private val numbers: LongNumbers, private val decimalSeparator: Char) {
-    /** The number of the [answer] with many digits, unless it is just the one that the screen [shows][shown]. */
-    fun of(answer: Answer, shown: BigDecimal): AnswerCopy? {
-        val number = numbers.numberOf(answer) ?: return null
-        val digits = digitsOf(number)
+    /**
+     * The number of the [answer] with [PLACES] digits after the point, and with many digits. There are none if it is
+     * just the one that the screen [shows][shown].
+     */
+    fun of(answer: Answer, shown: BigDecimal): List<AnswerCopy> {
+        val number = numbers.numberOf(answer)
+        val digits = number?.digits()
+        if (digits == null || digits.compareTo(shown) == 0) return emptyList()
         val sign = if (number.value.sign < 0) "-" else ""
-        val copy = AnswerCopy(
-            AnswerCopy.Way.Precise,
-            sign + write(digits) { it },
-            sign + write(digits, ::startOf),
-            digits.precision(),
-        )
-        return copy.takeIf { digits.compareTo(shown) != 0 }
+        val ways = listOf(AnswerCopy.Way.Decimals to shortOf(digits, shown), AnswerCopy.Way.Precise to digits)
+        return ways.mapNotNull { (way, number) ->
+            number?.let {
+                AnswerCopy(way, sign + write(it) { part -> part }, sign + write(it, ::startOf), it.precision())
+            }
+        }
     }
 
     /**
-     * All digits of a number that ends, up to [MOST_DIGITS]. Of any other one [LONG_DIGITS], also if the last ones are
-     * zeros.
+     * The [digits] up to the last of the [PLACES], or `null` if there are no others, or if the screen [shows][shown]
+     * the same number, or more places of a tiny one.
      */
-    private fun digitsOf(number: LongNumber): BigDecimal {
-        val size = number.value.absolute()
-        val whole = if (number.isExact) size.toDecimalOrNull()?.stripTrailingZeros() else null
-        val exact = whole?.takeIf { it.precision() <= MOST_DIGITS }
-        val digits = (exact ?: size.toDecimal(LONG_DIGITS)).stripTrailingZeros()
-        val missing = LONG_DIGITS - digits.precision()
-        // Many zeros in a row are not digits, but the end of the number.
-        return if (exact != null || missing >= END_ZEROS) digits else digits.setScale(digits.scale() + missing)
+    private fun shortOf(digits: BigDecimal, shown: BigDecimal): BigDecimal? {
+        if (digits.scale() <= PLACES || shown.stripTrailingZeros().scale() > PLACES) return null
+        return digits.setScale(PLACES, RoundingMode.HALF_UP).stripTrailingZeros().takeIf { it.compareTo(shown) != 0 }
     }
 
     private fun startOf(number: String): String =

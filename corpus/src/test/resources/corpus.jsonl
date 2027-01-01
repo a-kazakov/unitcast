@@ -3725,3 +3725,17 @@
 {"id": "104-01", "domain": "discounts and dates", "query": "80 € 20% off", "expect": "ok", "parsed": "80 EUR − 20% × 80 EUR", "value": "64", "unit": "EUR", "note": "the price before the discount"}
 {"id": "104-02", "domain": "discounts and dates", "query": "3 x 20 usd", "expect": "ok", "parsed": "3 × 20 USD", "value": "60", "unit": "USD", "note": "a price is no side of an area"}
 {"id": "104-03", "domain": "discounts and dates", "query": "days until dec 31", "expect": "ok", "parsed": "December 31, 2026 − December 29, 2026 → days", "value": "2", "unit": "day", "note": "a whole number of days from today"}
+{"id": "98-369", "domain": "functions", "query": "√3/2", "expect": "ok", "parsed": "sqrt(3) ÷ 2", "value": "0.8660254037844386467637", "unit": "", "note": "the sign of a root takes only the number directly after it"}
+{"id": "98-370", "domain": "functions", "query": "sqrt 3/2", "expect": "ok", "parsed": "sqrt(3 ÷ 2)", "value": "1.2247448713915890490986", "unit": "", "note": "a fraction is one number after a word"}
+{"id": "98-371", "domain": "functions", "query": "√2π/3", "expect": "ok", "parsed": "sqrt(2) × pi ÷ 3", "value": "1.4809609793861218", "unit": "", "note": "a root before a constant multiplies it"}
+{"id": "98-372", "domain": "functions", "query": "2√15", "expect": "ok", "parsed": "2 × sqrt(15)", "value": "7.7459666924148337703585", "unit": "", "note": "the sign of a root"}
+{"id": "98-373", "domain": "functions", "query": "√e", "expect": "ok", "parsed": "sqrt(e)", "value": "1.6487212707001281468487", "unit": "", "note": "a constant directly after the sign"}
+{"id": "98-374", "domain": "functions", "query": "√√16/2", "expect": "ok", "parsed": "sqrt(sqrt(16)) ÷ 2", "value": "1", "unit": "", "note": "a root directly after the sign"}
+{"id": "98-375", "domain": "functions", "query": "∜16", "expect": "ok", "parsed": "root4(16)", "value": "2", "unit": "", "note": "the sign of the fourth root"}
+{"id": "98-376", "domain": "functions", "query": "√16 m²", "expect": "ok", "parsed": "sqrt(16) meters^2", "value": "4", "unit": "m²", "note": "the unit is that of the result"}
+{"id": "98-377", "domain": "functions", "query": "-√9/3", "expect": "ok", "parsed": "−sqrt(9) ÷ 3", "value": "-1", "unit": "", "note": "the sign of a root"}
+{"id": "98-378", "domain": "functions", "query": "220∜2", "expect": "ok", "parsed": "220 × root4(2)", "value": "261.6255653005986346778", "unit": "", "note": "a number directly before the sign multiplies it"}
+{"id": "98-379", "domain": "functions", "query": "2πe", "expect": "ok", "parsed": "2 × pi × e", "value": "17.0794684453471341", "unit": "", "note": "two constants without a sign"}
+{"id": "98-380", "domain": "functions", "query": "√2/2 * 100", "expect": "ok", "parsed": "sqrt(2) ÷ 2 × 100", "value": "70.7106781186547524400844", "unit": "", "note": "the sign of a root takes only the number directly after it"}
+{"id": "98-381", "domain": "functions", "query": "π√2/4", "expect": "ok", "parsed": "pi × sqrt(2) ÷ 4", "value": "1.1107207345395915", "unit": "", "note": "a root after a constant"}
+{"id": "98-382", "domain": "functions", "query": "2π²√2", "expect": "ok", "parsed": "2 × pi^2 × sqrt(2)", "value": "27.9154567985555181366302", "unit": "", "note": "a root after a constant with an exponent"}

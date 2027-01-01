@@ -9,10 +9,17 @@
     <string name="copied">Copiato</string>
     <string name="copy_ways">Modi di copiare</string>
     <string name="copy_number">Solo il numero</string>
+    <string name="copy_exact">Valore esatto</string>
     <string name="copy_with_units">Numero con unità</string>
     <string name="copy_formatted">Formattato</string>
-    <string name="copy_precise">Alta precisione, cifre: %1$s</string>
+    <string name="copy_decimals">10 cifre decimali</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s cifra</item>
+        <item quantity="many">%1$s cifre</item>
+        <item quantity="other">%1$s cifre</item>
+    </plurals>
     <string name="exact_value">Valore esatto: %1$s</string>
+    <string name="approximately">Circa %1$s</string>
     <string name="history">Cronologia</string>
     <string name="no_history">Qui compariranno le tue richieste</string>
     <string name="back">Indietro</string>
@@ -49,7 +56,7 @@
 
     <string name="settings">Impostazioni</string>
     <string name="languages">Lingue</string>
-    <string name="languages_explained">Le richieste vengono capite in queste lingue. L\'ordine conta solo se né la richiesta né la cronologia mostrano che cosa significa una parola.</string>
+    <string name="languages_explained">L’ordine influisce sulle unità scelte per impostazione predefinita.</string>
     <string name="add_language">Aggiungi lingua</string>
     <string name="search_language">Cerca</string>
     <string name="no_such_language">Nessuna lingua con questo nome</string>

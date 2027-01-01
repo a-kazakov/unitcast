@@ -100,6 +100,9 @@ internal fun heightsFor(lines: LineHeights, height: Dp, arrangement: Arrangement
  * are as wide as this area and have its lower edge for themselves, below all columns. The [examples] get all the space
  * above the keys that the field leaves: they are there only while the other parts are empty.
  *
+ * The [answers] are at least as high as the main answer and get all the space below it. Only in a wide window, the main
+ * answer is alone there, and the [rest] is next to it.
+ *
  * There is one layout for all arrangements on purpose: the field keeps its place in the composition, so it keeps the
  * focus, and with it the keyboard, when the window changes.
  */
@@ -107,7 +110,7 @@ internal fun heightsFor(lines: LineHeights, height: Dp, arrangement: Arrangement
 internal fun ScreenLayout(
     field: @Composable (TextStyle) -> Unit,
     parsed: @Composable () -> Unit,
-    answer: @Composable () -> Unit,
+    answers: @Composable () -> Unit,
     rest: @Composable () -> Unit,
     examples: @Composable () -> Unit,
     keys: @Composable () -> Unit,
@@ -123,8 +126,8 @@ internal fun ScreenLayout(
                 BoxWithConstraints(propagateMinConstraints = true) { field(fieldStyle(arrangement).fitting(maxHeight)) }
                 RulerLine(isWhole = arrangement != Arrangement.SideBySide)
                 Box(propagateMinConstraints = true) { parsed() }
-                Box(propagateMinConstraints = true) { answer() }
-                Box { rest() }
+                Box(propagateMinConstraints = true) { answers() }
+                Box { if (arrangement == Arrangement.Wide) rest() }
                 Box { examples() }
                 // A very low window has room for the query only.
                 BoxWithConstraints(propagateMinConstraints = true) { if (maxHeight > 0.dp) keys() }
@@ -218,7 +221,6 @@ private class ScreenMeasurePolicy(private val arrangement: Arrangement, private 
         // Rounded down, so that together they are never higher than the column.
         val field = measure(FIELD, heights.query.field.toPx().toInt())
         val parsed = measure(PARSED, heights.query.parsed.toPx().toInt())
-        val answer = measure(ANSWER, heights.query.answer.toPx().toInt())
         val rulerTop = gap + field.height
         val ruler = measure(
             RULER,
@@ -227,9 +229,12 @@ private class ScreenMeasurePolicy(private val arrangement: Arrangement, private 
         )
         val belowRuler = rulerTop + ruler.height
         val answerTop = if (isAnswerBeside) gap else belowRuler + parsed.height + gap
-        val restTop = if (arrangement == Arrangement.Wide) belowRuler else answerTop + answer.height + gap
+        // The main answer and those below it are one part, because they are one table.
+        val lowest = maxOf(0, heights.query.answer.toPx().toInt())
+        val highest = if (arrangement == Arrangement.Wide) lowest else maxOf(lowest, bottom - answerTop)
+        val answers = measurables[ANSWERS].measure(Constraints(column, column, lowest, highest))
         val examplesTop = if (isAnswerBeside) gap else belowRuler
-        val rest = measure(REST, bottom - restTop)
+        val rest = measure(REST, bottom - belowRuler)
         val examples = measure(EXAMPLES, bottom - examplesTop)
         val keys = measure(KEYS, keysHeight, constraints.maxWidth)
 
@@ -239,8 +244,8 @@ private class ScreenMeasurePolicy(private val arrangement: Arrangement, private 
             field.placeRelative(start, gap)
             ruler.placeRelative(0, rulerTop)
             parsed.placeRelative(start, belowRuler)
-            answer.placeRelative(if (isAnswerBeside) end else start, answerTop)
-            rest.placeRelative(end, restTop)
+            answers.placeRelative(if (isAnswerBeside) end else start, answerTop)
+            rest.placeRelative(end, belowRuler)
             examples.placeRelative(if (isAnswerBeside) end else start, examplesTop)
             keys.placeRelative(0, bottom)
         }
@@ -250,7 +255,7 @@ private class ScreenMeasurePolicy(private val arrangement: Arrangement, private 
         const val FIELD = 0
         const val RULER = 1
         const val PARSED = 2
-        const val ANSWER = 3
+        const val ANSWERS = 3
         const val REST = 4
         const val EXAMPLES = 5
         const val KEYS = 6

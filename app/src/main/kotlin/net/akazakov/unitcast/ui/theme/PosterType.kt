@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.ui.theme
 
+import android.icu.util.ULocale
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.ExperimentalTextApi
@@ -9,7 +10,8 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import net.akazakov.unitcast.R
@@ -30,8 +32,18 @@ private val PosterFont = FontFamily(
 /**
  * Everything about queries and answers, and the titles of the pages, is in the poster font: the display, headline and
  * title styles below. The body and label styles, for running text, stay in the font of the system.
+ *
+ * The [locales] choose between the forms that the font has for the same letter, see [posterLocales].
  */
-internal val PosterTypography = with(Typography()) {
+internal fun posterTypography(locales: LocaleList): Typography = with(Typography()) {
+    fun TextStyle.poster(size: Int, lineHeight: Int, weight: FontWeight) = copy(
+        fontFamily = PosterFont,
+        fontSize = size.sp,
+        lineHeight = lineHeight.sp,
+        fontWeight = weight,
+        letterSpacing = 0.sp,
+        localeList = locales,
+    )
     copy(
         // The main answer: a little larger than the others, and heavier.
         displaySmallEmphasized = displaySmallEmphasized.poster(36, 42, FontWeight.ExtraBold),
@@ -50,13 +62,29 @@ internal val PosterTypography = with(Typography()) {
     )
 }
 
-private fun TextStyle.poster(size: Int, lineHeight: Int, weight: FontWeight, spacing: TextUnit = 0.sp) = copy(
-    fontFamily = PosterFont,
-    fontSize = size.sp,
-    lineHeight = lineHeight.sp,
-    fontWeight = weight,
-    letterSpacing = spacing,
-)
+/** The Cyrillic letters of the font itself are for this language. The usual ones are under one tag in the font. */
+private val bulgarian = Locale("bg")
+private val usual = Locale("ru")
+
+/**
+ * The locales of a text in the poster font for somebody who uses these [languages], the most important one first, and
+ * has these locales in the [system].
+ *
+ * The form of some letters depends on the language. In this font these are the Cyrillic ones. So the first of the
+ * languages that is written in this script decides which letters all such texts have. The font has one set for
+ * Bulgarian, and another one under a single tag, which every other language gets.
+ * Each script of a text takes the first locale that is written in it, so this one goes before all others in Cyrillic,
+ * and nothing else changes.
+ */
+internal fun posterLocales(languages: List<String>, system: List<Locale>): LocaleList {
+    val deciding = languages.map(::Locale).find { it.isCyrillic() }
+    val cyrillic = if (deciding == bulgarian) bulgarian else usual
+    val place = system.indexOfFirst { it.isCyrillic() }.takeIf { it >= 0 } ?: system.size
+    return LocaleList(system.take(place) + cyrillic + system.drop(place))
+}
+
+private fun Locale.isCyrillic(): Boolean =
+    ULocale.addLikelySubtags(ULocale.forLanguageTag(toLanguageTag())).script == "Cyrl"
 
 /**
  * The letters of the poster font: Latin with the accents of most languages, Greek and Cyrillic. Vietnamese has Latin

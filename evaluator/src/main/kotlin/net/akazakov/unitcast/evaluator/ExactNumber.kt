@@ -8,8 +8,8 @@ private const val MAX_TERMS = 8
 private const val MAX_BITS = 1000
 
 /**
- * A number without any rounding: a sum of fractions, each times roots of whole numbers and a power of pi. An operation
- * returns `null` if its result is no such number, or a very long one. Two equal numbers have the same [terms].
+ * A number without any rounding: a sum of fractions, each times roots of whole numbers and powers of pi and e. An
+ * operation returns `null` if its result is no such number, or a very long one. Two equal numbers have the same [terms].
  */
 public class ExactNumber private constructor(internal val sizes: Map<Irrational, Fraction>) {
     /** The products that make up this number; none if it is zero. */
@@ -43,13 +43,20 @@ public class ExactNumber private constructor(internal val sizes: Map<Irrational,
 
     override fun toString(): String = terms.joinToString(" + ").ifEmpty { "0" }
 
-    /** The [size] times the root of this [degree] of the [radicand] times pi to the [powerOfPi]. */
-    public data class Term(val size: Fraction, val degree: Int, val radicand: BigInteger, val powerOfPi: Int)
+    /** The [size] times the root of this [degree] of the [radicand] times pi and e to their powers. */
+    public data class Term(
+        val size: Fraction,
+        val degree: Int,
+        val radicand: BigInteger,
+        val powerOfPi: Int,
+        val powerOfE: Int,
+    )
 
     public companion object {
         public val Zero: ExactNumber = ExactNumber(emptyMap())
         public val One: ExactNumber = ExactNumber(mapOf(Irrational.None to Fraction.One))
         public val Pi: ExactNumber = ExactNumber(mapOf(Irrational.Pi to Fraction.One))
+        public val E: ExactNumber = ExactNumber(mapOf(Irrational.E to Fraction.One))
 
         public fun of(value: Fraction): ExactNumber =
             if (value.sign == 0) Zero else ExactNumber(mapOf(Irrational.None to value))

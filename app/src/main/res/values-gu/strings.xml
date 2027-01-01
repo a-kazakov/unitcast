@@ -9,10 +9,16 @@
     <string name="copied">કૉપિ કર્યું</string>
     <string name="copy_ways">કૉપિ કરવાની રીતો</string>
     <string name="copy_number">ફક્ત સંખ્યા</string>
+    <string name="copy_exact">ચોક્કસ મૂલ્ય</string>
     <string name="copy_with_units">એકમ સાથે સંખ્યા</string>
     <string name="copy_formatted">ફૉર્મેટ કરેલું</string>
-    <string name="copy_precise">ઉચ્ચ ચોકસાઈ, અંકો: %1$s</string>
+    <string name="copy_decimals">10 દશાંશ સ્થાન</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s અંક</item>
+        <item quantity="other">%1$s અંક</item>
+    </plurals>
     <string name="exact_value">ચોક્કસ મૂલ્ય: %1$s</string>
+    <string name="approximately">આશરે %1$s</string>
     <string name="history">ઇતિહાસ</string>
     <string name="no_history">તમારી ગણતરીઓ અહીં દેખાશે</string>
     <string name="back">પાછળ</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">સેટિંગ</string>
     <string name="languages">ભાષાઓ</string>
-    <string name="languages_explained">ઇનપુટ આ ભાષાઓમાં સમજાય છે. તેમનો ક્રમ ત્યારે જ મહત્ત્વનો છે જ્યારે ઇનપુટ કે ઇતિહાસ પરથી શબ્દનો અર્થ ખબર ન પડે.</string>
+    <string name="languages_explained">ક્રમ ડિફૉલ્ટ રૂપે કયા એકમો પસંદ થાય તેના પર અસર કરે છે.</string>
     <string name="add_language">ભાષા ઉમેરો</string>
     <string name="search_language">શોધો</string>
     <string name="no_such_language">આવી કોઈ ભાષા નથી</string>

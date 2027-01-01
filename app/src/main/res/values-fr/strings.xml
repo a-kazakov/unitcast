@@ -9,10 +9,17 @@
     <string name="copied">Copié</string>
     <string name="copy_ways">Façons de copier</string>
     <string name="copy_number">Nombre seul</string>
+    <string name="copy_exact">Valeur exacte</string>
     <string name="copy_with_units">Nombre avec unités</string>
     <string name="copy_formatted">Mis en forme</string>
-    <string name="copy_precise">Haute précision, chiffres : %1$s</string>
+    <string name="copy_decimals">10 décimales</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s chiffre</item>
+        <item quantity="many">%1$s chiffres</item>
+        <item quantity="other">%1$s chiffres</item>
+    </plurals>
     <string name="exact_value">Valeur exacte : %1$s</string>
+    <string name="approximately">Environ %1$s</string>
     <string name="history">Historique</string>
     <string name="no_history">Vos requêtes apparaîtront ici</string>
     <string name="back">Retour</string>
@@ -49,7 +56,7 @@
 
     <string name="settings">Paramètres</string>
     <string name="languages">Langues</string>
-    <string name="languages_explained">Les requêtes sont comprises dans ces langues. Leur ordre ne compte que si ni la requête ni l\'historique ne montrent ce que signifie un mot.</string>
+    <string name="languages_explained">L’ordre influence les unités choisies par défaut.</string>
     <string name="add_language">Ajouter une langue</string>
     <string name="search_language">Rechercher</string>
     <string name="no_such_language">Aucune langue de ce nom</string>

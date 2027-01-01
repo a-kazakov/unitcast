@@ -9,10 +9,16 @@
     <string name="copied">Kukopishiwe</string>
     <string name="copy_ways">Izindlela zokukopisha</string>
     <string name="copy_number">Inombolo kuphela</string>
+    <string name="copy_exact">Inani eliqondile</string>
     <string name="copy_with_units">Inombolo namayunithi</string>
     <string name="copy_formatted">Okufomethiwe</string>
-    <string name="copy_precise">Ukunemba okuphezulu, amadijithi: %1$s</string>
+    <string name="copy_decimals">Izindawo zedesimali ezingu-10</string>
+    <plurals name="copy_digits">
+        <item quantity="one">Idijithi engu-%1$s</item>
+        <item quantity="other">Amadijithi angu-%1$s</item>
+    </plurals>
     <string name="exact_value">Inani eliqondile: %1$s</string>
+    <string name="approximately">Cishe %1$s</string>
     <string name="history">Umlando</string>
     <string name="no_history">Imibuzo yakho izovela lapha</string>
     <string name="back">Emuva</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Amasethingi</string>
     <string name="languages">Izilimi</string>
-    <string name="languages_explained">Imibuzo iqondwa ngalezi zilimi. Ukulandelana kwazo kubalulekile kuphela uma umbuzo nomlando wakho kungabonisi ukuthi igama lisho ukuthini.</string>
+    <string name="languages_explained">Ukulandelana kuthinta amayunithi akhethwa ngokuzenzakalelayo.</string>
     <string name="add_language">Engeza ulimi</string>
     <string name="search_language">Sesha</string>
     <string name="no_such_language">Alukho lolo limi</string>

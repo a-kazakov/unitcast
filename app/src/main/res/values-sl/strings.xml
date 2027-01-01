@@ -9,10 +9,18 @@
     <string name="copied">Kopirano</string>
     <string name="copy_ways">Načini kopiranja</string>
     <string name="copy_number">Samo število</string>
+    <string name="copy_exact">Točna vrednost</string>
     <string name="copy_with_units">Število z enotami</string>
     <string name="copy_formatted">Oblikovano</string>
-    <string name="copy_precise">Visoka natančnost, števk: %1$s</string>
+    <string name="copy_decimals">10 decimalnih mest</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s števka</item>
+        <item quantity="two">%1$s števki</item>
+        <item quantity="few">%1$s števke</item>
+        <item quantity="other">%1$s števk</item>
+    </plurals>
     <string name="exact_value">Točna vrednost: %1$s</string>
+    <string name="approximately">Približno %1$s</string>
     <string name="history">Zgodovina</string>
     <string name="no_history">Tu bodo prikazani vaši vnosi</string>
     <string name="back">Nazaj</string>
@@ -49,7 +57,7 @@
 
     <string name="settings">Nastavitve</string>
     <string name="languages">Jeziki</string>
-    <string name="languages_explained">Aplikacija razume vnose v teh jezikih. Njihov vrstni red je pomemben le, če niti vnos niti vaša zgodovina ne pokažeta, kaj beseda pomeni.</string>
+    <string name="languages_explained">Vrstni red vpliva na to, katere enote so privzeto izbrane.</string>
     <string name="add_language">Dodaj jezik</string>
     <string name="search_language">Išči</string>
     <string name="no_such_language">Tega jezika ni</string>

@@ -9,10 +9,16 @@
     <string name="copied">පිටපත් කළා</string>
     <string name="copy_ways">පිටපත් කරන ක්‍රම</string>
     <string name="copy_number">අංකය පමණක්</string>
+    <string name="copy_exact">නිවැරදි අගය</string>
     <string name="copy_with_units">ඒකක සමඟ අංකය</string>
     <string name="copy_formatted">හැඩතල ගැන්වූ</string>
-    <string name="copy_precise">ඉහළ නිරවද්‍යතාව, ඉලක්කම්: %1$s</string>
+    <string name="copy_decimals">දශම ස්ථාන 10</string>
+    <plurals name="copy_digits">
+        <item quantity="one">ඉලක්කම් %1$s</item>
+        <item quantity="other">ඉලක්කම් %1$s</item>
+    </plurals>
     <string name="exact_value">නිවැරදි අගය: %1$s</string>
+    <string name="approximately">ආසන්න වශයෙන් %1$s</string>
     <string name="history">ඉතිහාසය</string>
     <string name="no_history">ඔබේ ගණනය කිරීම් මෙහි පෙන්වයි</string>
     <string name="back">ආපසු</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">සැකසීම්</string>
     <string name="languages">භාෂා</string>
-    <string name="languages_explained">ආදානය මෙම භාෂාවලින් තේරුම් ගනී. ආදානයෙන් හෝ ඔබේ ඉතිහාසයෙන් වචනයක තේරුම පැහැදිලි නොවන්නේ නම් පමණක් ඒවායේ අනුපිළිවෙළ වැදගත් වේ.</string>
+    <string name="languages_explained">අනුපිළිවෙළ පෙරනිමියෙන් තෝරන ඒකකවලට බලපායි.</string>
     <string name="add_language">භාෂාවක් එක් කරන්න</string>
     <string name="search_language">සොයන්න</string>
     <string name="no_such_language">එවැනි භාෂාවක් නැත</string>

@@ -63,12 +63,16 @@ class ShownTextTest {
     }
 
     @Test
-    fun `an exact form goes from left to right, its unit as the line`() {
-        fun shown(number: String, unit: String) = ShownText.ofNumber("$number $unit", number.length).text
-            .replace('\u200e', '<').replace('\u200f', '>')
-        assertEquals("<−√3/2> راد", shown("−√3/2", "راد"))
-        assertEquals("<(√6 + √2)/4> راد", shown("(√6 + √2)/4", "راد"))
-        assertEquals("π/4 rad", shown("π/4", "rad"))
+    fun `the sign of a rounded number stands directly before it, and before the marks of its place`() {
+        fun marked(text: ShownText) = text.text.replace('\u200e', '<').replace('\u200f', '>').replace('\u00a0', '_')
+        assertEquals("≈16 ft 4.85 in", marked(ShownText("16 ft 4.85 in", 0)))
+        assertEquals("in ≈1.51 days", marked(ShownText("in 1.51 days", 3)))
+        assertEquals("≈<−5> >كم", marked(ShownText("−5 كم", 0)))
+        val amount = ShownText.mirrored("3.79 L", listOf(Span(0, 4)), 0)
+        assertEquals("≈><3.79<> ><L<>", marked(amount))
+        assertEquals(Span(0, 1), amount.sign)
+        assertEquals(Span(3, 7), amount.placeOf(Span(0, 4)))
+        assertEquals(null, ShownText("5 km").sign)
     }
 
     @Test

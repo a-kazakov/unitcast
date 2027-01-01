@@ -9,10 +9,16 @@
     <string name="copied">কপি কৰা হ’ল</string>
     <string name="copy_ways">কপি কৰাৰ উপায়</string>
     <string name="copy_number">কেৱল সংখ্যা</string>
+    <string name="copy_exact">সঠিক মান</string>
     <string name="copy_with_units">এককৰ সৈতে সংখ্যা</string>
     <string name="copy_formatted">সজোৱা ৰূপত</string>
-    <string name="copy_precise">উচ্চ নিখুঁততা, অংক: %1$s</string>
+    <string name="copy_decimals">10 দশমিক স্থান</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s টা অংক</item>
+        <item quantity="other">%1$s টা অংক</item>
+    </plurals>
     <string name="exact_value">সঠিক মান: %1$s</string>
+    <string name="approximately">প্ৰায় %1$s</string>
     <string name="history">ইতিহাস</string>
     <string name="no_history">আপোনাৰ হিচাপবোৰ ইয়াত থাকিব</string>
     <string name="back">উভতি যাওক</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">ছেটিং</string>
     <string name="languages">ভাষা</string>
-    <string name="languages_explained">এই ভাষাবোৰত লিখা হিচাপ বুজা যায়। প্ৰশ্ন বা আপোনাৰ ইতিহাস কোনোটোৱেই শব্দ এটাৰ অৰ্থ নেদেখুৱালেহে ইয়াৰ ক্ৰম গুৰুত্বপূৰ্ণ।</string>
+    <string name="languages_explained">ক্ৰমটোৱে ডিফ’ল্টভাৱে বাছনি কৰা এককবোৰত প্ৰভাৱ পেলায়।</string>
     <string name="add_language">ভাষা যোগ কৰক</string>
     <string name="search_language">সন্ধান কৰক</string>
     <string name="no_such_language">এনে কোনো ভাষা নাই</string>

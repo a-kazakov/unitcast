@@ -14,13 +14,15 @@ private val dense = setOf(
     UnicodeScript.MYANMAR,
 )
 
+private fun Lexicon.isNumber(key: String) = isUsed(key) { it is WordUse.Number }
+
 /** Stands in a phrase where it is glued to another word: `_x` is an ending, `x_` a beginning. */
 internal const val GLUE = "_"
 
 /**
  * Splits unknown words into known ones: a text in a script without spaces anywhere, a number in one word into the
- * words for its parts, and every other word only into one word with the beginnings and the endings that the language
- * pack marks.
+ * words for its parts, signs of constants, and every other word only into one word with the beginnings and the endings
+ * that the language pack marks.
  */
 internal class WordSplitter(private val lexicon: Lexicon) {
     /** The [tokens] with the pieces of the words that are not [known]. */
@@ -46,7 +48,7 @@ internal class WordSplitter(private val lexicon: Lexicon) {
                 lexicon.isWord(piece, if (other == null) next is Token.Number else lexicon.isNumber(other))
             }
         } else {
-            shortestSplit(word.text, { true }) { piece, _ -> lexicon.isNumber(piece) }
+            shortestSplit(word.text, { true }) { piece, _ -> lexicon.isNumber(piece) } ?: signsIn(word.text)
         }
         return if (lengths != null) {
             tokensOf(word, lengths.map { word.text.substring(it.start, it.end) to it })
@@ -61,6 +63,12 @@ internal class WordSplitter(private val lexicon: Lexicon) {
             }
             pieces?.let { tokensOf(word, it) }
         }
+    }
+
+    /** Constants without a space, as in `2πe`, if one of them is a sign. In Latin letters it would be another word. */
+    private fun signsIn(text: String): List<Span>? {
+        val areConstants = text.all { char -> lexicon.isUsed("$char") { it is WordUse.Mathematical } }
+        return text.indices.map { Span(it, it + 1) }.takeIf { areConstants && text.any { it > LAST_LATIN } }
     }
 
     private fun tokensOf(word: Token.Word, pieces: List<Pair<String, Span>>): List<Token> =
@@ -143,5 +151,6 @@ internal class WordSplitter(private val lexicon: Lexicon) {
         const val MAX_FOLLOWING = 4
         const val APOSTROPHE = "'"
         const val FIRST_DENSE = '\u0e00'
+        const val LAST_LATIN = '\u024f'
     }
 }

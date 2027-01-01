@@ -9,10 +9,16 @@
     <string name="copied">പകർത്തി</string>
     <string name="copy_ways">പകർത്താനുള്ള രീതികൾ</string>
     <string name="copy_number">സംഖ്യ മാത്രം</string>
+    <string name="copy_exact">കൃത്യമായ മൂല്യം</string>
     <string name="copy_with_units">യൂണിറ്റോടുകൂടിയ സംഖ്യ</string>
     <string name="copy_formatted">ഫോർമാറ്റ് ചെയ്തത്</string>
-    <string name="copy_precise">ഉയർന്ന കൃത്യത, അക്കങ്ങൾ: %1$s</string>
+    <string name="copy_decimals">10 ദശാംശ സ്ഥാനങ്ങൾ</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s അക്കം</item>
+        <item quantity="other">%1$s അക്കങ്ങൾ</item>
+    </plurals>
     <string name="exact_value">കൃത്യമായ മൂല്യം: %1$s</string>
+    <string name="approximately">ഏകദേശം %1$s</string>
     <string name="history">ചരിത്രം</string>
     <string name="no_history">നിങ്ങളുടെ കണക്കുകൾ ഇവിടെ കാണാം</string>
     <string name="back">മടങ്ങുക</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">ക്രമീകരണം</string>
     <string name="languages">ഭാഷകൾ</string>
-    <string name="languages_explained">ഇൻപുട്ട് ഈ ഭാഷകളിൽ മനസ്സിലാക്കും. ഒരു വാക്കിന്റെ അർത്ഥം ഇൻപുട്ടിൽ നിന്നോ ചരിത്രത്തിൽ നിന്നോ വ്യക്തമല്ലെങ്കിൽ മാത്രമേ അവയുടെ ക്രമത്തിന് പ്രാധാന്യമുള്ളൂ.</string>
+    <string name="languages_explained">ക്രമം സ്ഥിരസ്ഥിതിയായി തിരഞ്ഞെടുക്കുന്ന യൂണിറ്റുകളെ ബാധിക്കുന്നു.</string>
     <string name="add_language">ഭാഷ ചേർക്കുക</string>
     <string name="search_language">തിരയുക</string>
     <string name="no_such_language">അങ്ങനെയൊരു ഭാഷയില്ല</string>

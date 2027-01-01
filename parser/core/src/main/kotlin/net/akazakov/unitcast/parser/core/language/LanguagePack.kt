@@ -83,7 +83,10 @@ public class FunctionName(
     public val isIndexed: Boolean = false,
     /** Whether the name stands after its argument. */
     public val isAfter: Boolean = false,
-)
+) {
+    /** Whether it is a sign, such as `√`, which belongs to the number directly after it, and no word. */
+    public val isSign: Boolean = phrase.none(Char::isLetterOrDigit)
+}
 
 public class ConstantName(
     public val phrase: String,

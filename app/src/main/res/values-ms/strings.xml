@@ -9,10 +9,15 @@
     <string name="copied">Disalin</string>
     <string name="copy_ways">Cara menyalin</string>
     <string name="copy_number">Nombor sahaja</string>
+    <string name="copy_exact">Nilai tepat</string>
     <string name="copy_with_units">Nombor dengan unit</string>
     <string name="copy_formatted">Berformat</string>
-    <string name="copy_precise">Ketepatan tinggi, digit: %1$s</string>
+    <string name="copy_decimals">10 tempat perpuluhan</string>
+    <plurals name="copy_digits">
+        <item quantity="other">%1$s digit</item>
+    </plurals>
     <string name="exact_value">Nilai tepat: %1$s</string>
+    <string name="approximately">Kira-kira %1$s</string>
     <string name="history">Sejarah</string>
     <string name="no_history">Pertanyaan anda akan muncul di sini</string>
     <string name="back">Kembali</string>
@@ -49,7 +54,7 @@
 
     <string name="settings">Tetapan</string>
     <string name="languages">Bahasa</string>
-    <string name="languages_explained">Pertanyaan difahami dalam bahasa-bahasa ini. Susunannya hanya penting jika pertanyaan dan sejarah anda tidak menunjukkan maksud sesuatu perkataan.</string>
+    <string name="languages_explained">Susunan mempengaruhi unit yang dipilih secara lalai.</string>
     <string name="add_language">Tambah bahasa</string>
     <string name="search_language">Cari</string>
     <string name="no_such_language">Bahasa tidak ditemukan</string>
