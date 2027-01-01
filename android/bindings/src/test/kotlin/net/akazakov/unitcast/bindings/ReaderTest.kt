@@ -71,6 +71,8 @@ class ReaderTest {
         checkNotNull(reader(listOf("en"), "en", null)).use { engine ->
             assertEquals(Span(3, 5), engine.answer("10 🪐", context()).error?.span)
             val converted = engine.answer("5 km in m", context())
+            assertEquals(AnswerKind.QUANTITY, converted.answers.first().kind)
+            assertEquals(CopyWay.NUMBER, converted.answers.first().copies.first().way)
             assertEquals("5000", converted.answers.first().copies.first().text)
         }
     }
