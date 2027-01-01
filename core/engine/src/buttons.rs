@@ -137,6 +137,43 @@ impl Engine {
             .map_or_else(|| key.to_owned(), |unit| usual(&self.catalog, &unit))
     }
 
+    fn after_number(&self, key: &str, edited: &mut Query) -> Option<UnitWord> {
+        let unit = self
+            .catalog
+            .expression(key)
+            .filter(|unit| !unit.is_empty())?;
+        self.word_for(key, &unit, |word| {
+            edited.text = format!("1 {word}");
+            let Ok(parsed) = self.parser.parse(edited) else {
+                return false;
+            };
+            let Expr::Quantity(_, units) = parsed.tree.kind else {
+                return false;
+            };
+            usual(&self.catalog, &factors(&units)) == key
+        })
+    }
+
+    fn after_amount(
+        &self,
+        key: &str,
+        unit: &[Factor],
+        tree: &Node,
+        text: &str,
+        edited: &mut Query,
+    ) -> Option<UnitWord> {
+        self.word_for(key, unit, |word| {
+            edited.text = format!("{} {word}", text.trim_end());
+            let Ok(parsed) = self.parser.parse(edited) else {
+                return false;
+            };
+            let Expr::Convert(value, Target::Unit(target), _) = parsed.tree.kind else {
+                return false;
+            };
+            usual(&self.catalog, &factors(&target)) == key && value.same_meaning(tree)
+        })
+    }
+
     fn targets(
         &self,
         q: &Query,
@@ -172,14 +209,7 @@ impl Engine {
                 if self.catalog.dimension(&unit)? != amount.dimension {
                     return None;
                 }
-                self.word_for(&key, &unit, |word| {
-                    edited.text = format!("{} {word}", q.text.trim_end());
-                    let Ok(parsed) = self.parser.parse(&edited) else {
-                        return false;
-                    };
-                    matches!(parsed.tree.kind, Expr::Convert(value,Target::Unit(target),_)
-                        if usual(&self.catalog,&factors(&target))==key && value.same_meaning(tree))
-                })
+                self.after_amount(&key, &unit, tree, &q.text, &mut edited)
             })
             .take(ROW_SIZE)
             .collect()
@@ -205,16 +235,17 @@ impl Engine {
             }
         }
         let mut edited = without_choices(q);
-        let words=self.families.starters(&self.catalog,&q.locale.region,p).into_iter()
-            .filter_map(|key|{
-                let unit=self.catalog.expression(&key).filter(|unit|!unit.is_empty())?;
-                self.word_for(&key,&unit, |word| {
-                    edited.text=format!("1 {word}");
-                    let Ok(parsed)=self.parser.parse(&edited) else {return false};
-                    matches!(parsed.tree.kind,Expr::Quantity(_,u) if usual(&self.catalog,&factors(&u))==key)
-                })
-            })
-            .take(ROW_SIZE).collect();
+        let words = self
+            .families
+            .starters(&self.catalog, &q.locale.region, p)
+            .into_iter()
+            .filter_map(|key| self.after_number(&key, &mut edited))
+            .take(ROW_SIZE)
+            .collect();
         Some(words)
     }
 }
+
+#[cfg(test)]
+#[path = "../tests/support/catalog_buttons.rs"]
+mod tests;

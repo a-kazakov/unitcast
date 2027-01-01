@@ -354,6 +354,15 @@ impl Catalog {
     pub fn unit(&self, id: &str) -> Option<&Unit> {
         self.units.get(*self.indexes.get(id)?)
     }
+    /// Prefixed units whose abbreviation is rarely used in a query.
+    pub fn rare_prefixes(&self) -> impl Iterator<Item = String> {
+        self.units.iter().flat_map(|unit| {
+            unit.prefixes
+                .iter()
+                .filter(|p| p.unlikely)
+                .map(|p| format!("{}{}", p.id, unit.id))
+        })
+    }
     pub fn unit_set_of(&self, keys: &[String]) -> Option<&UnitSet> {
         self.sets
             .iter()

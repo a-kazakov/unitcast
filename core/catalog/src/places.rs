@@ -16,6 +16,11 @@ use unitcast_parser::{NamedZone, ZoneNames, ZoneResolver};
 /// process-wide time-zone database is consulted.
 #[derive(Clone, Copy, Default)]
 pub struct BundledZones;
+impl BundledZones {
+    pub fn available() -> impl Iterator<Item = &'static str> {
+        jiff_tzdb::available()
+    }
+}
 impl ZoneResolver for BundledZones {
     fn resolve(&self, id: &str) -> Option<TimeZone> {
         if let Some((name, bytes)) = jiff_tzdb::get(id) {
