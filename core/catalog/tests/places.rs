@@ -9,7 +9,7 @@ fn names_and_qualifiers() {
     let catalog = Catalog::load().unwrap();
     let data = catalog.parser_data(&["en".into()], "en").unwrap();
     let z = data.zones;
-    let lookup = |phrase:&str| z.meanings_of(phrase, &[]).into_iter().next();
+    let lookup = |phrase: &str| z.meanings_of(phrase, &[]).into_iter().next();
     for (name, id) in [
         ("IST", "Asia/Kolkata"),
         ("cst", "America/Chicago"),
@@ -83,6 +83,7 @@ fn names_and_qualifiers() {
     }
 }
 
+#[cfg(test)]
 fn clock(id: &str) -> [Offset; 2] {
     let zone = BundledZones.resolve(id).unwrap();
     ["2027-01-01T00:00:00Z", "2027-07-01T00:00:00Z"]
@@ -126,6 +127,7 @@ fn all_places() {
         .collect::<BTreeSet<_>>();
     let mut previous = "";
     let mut count = 0;
+    let mut missing = Vec::new();
     for line in include_str!("../../data/language/world-places.txt")
         .lines()
         .filter(|s| s.contains('|'))
@@ -138,17 +140,16 @@ fn all_places() {
         assert!(previous <= key);
         assert!(!words.contains(key), "{key}");
         assert!(!data.zones.meanings_of(key, &[]).is_empty(), "{key}");
-        let shown = data
-            .zones
-            .meanings_of(name, &[])
-            .into_iter()
-            .next()
-            .unwrap();
+        let Some(shown) = data.zones.meanings_of(name, &[]).into_iter().next() else {
+            missing.push((line, place_key(name)));
+            continue;
+        };
         assert_eq!(clock(&shown.id), clock(id), "{line}");
         previous = key;
         count += 1;
     }
     assert!(count > 9000);
+    assert!(missing.is_empty(), "{missing:?}");
 }
 
 #[test]

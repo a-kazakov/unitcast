@@ -22,6 +22,7 @@ impl ZoneResolver for World {
 impl ZoneNames for World {
     fn meanings_of(&self, phrase: &str, _: &[String]) -> Vec<NamedZone> {
         let zone = |id: &str, name: &str| NamedZone {
+            source: None,
             id: id.into(),
             name: name.into(),
         };
@@ -42,6 +43,7 @@ impl ZoneNames for World {
             _ => format!("middle{id}"),
         };
         NamedZone {
+            source: None,
             id: id.into(),
             name,
         }

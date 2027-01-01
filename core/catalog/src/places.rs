@@ -86,8 +86,7 @@ fn normalize_letters(name: &str) -> String {
 pub fn place_key(name: &str) -> String {
     let latin = normalize_letters(name);
     let mut chars = latin.chars().peekable();
-    let mut result = String::with_capacity(latin.len());
-    let mut previous_letter = false;
+    let mut plain = String::with_capacity(latin.len());
     while let Some(ch) = chars.next() {
         if ch == '.'
             || (matches!(ch, '\'' | '’' | '‘' | 'ʻ' | '`')
@@ -95,6 +94,13 @@ pub fn place_key(name: &str) -> String {
         {
             continue;
         }
+        plain.push(ch);
+    }
+    // Removal of an apostrophe may leave a hyphen between letters.
+    let mut result = String::with_capacity(plain.len());
+    let mut chars = plain.chars().peekable();
+    let mut previous_letter = false;
+    while let Some(ch) = chars.next() {
         if previous_letter && (ch == '-' || ch == ',' || ch.is_whitespace()) {
             let mut rest = chars.clone();
             if ch != '-' {
@@ -215,6 +221,7 @@ impl World {
             let (id, names) = line.split_once('|').ok_or(MalformedTable)?;
             let name = names.split('|').next().ok_or(MalformedTable)?;
             let zone = NamedZone {
+                source: None,
                 id: id.into(),
                 name: name.into(),
             };
@@ -279,6 +286,7 @@ impl World {
         }
         let (id, _) = jiff_tzdb::get(place.id)?;
         Some(NamedZone {
+            source: None,
             id: id.into(),
             name: place.name.into(),
         })
@@ -306,6 +314,7 @@ impl World {
             && let Some(name) = city(id)
         {
             result.push(NamedZone {
+                source: None,
                 id: (*id).into(),
                 name,
             });
@@ -332,7 +341,7 @@ impl World {
         {
             let mut named = first.clone();
             if places.len() > 1
-                && let Some(short) = short
+                && let Some(short) = short.clone()
             {
                 named.name = short;
             }
@@ -341,10 +350,27 @@ impl World {
         if let Some(known) = self.by_id.values().find(|z| same_zone(&z.id, zone)) {
             return known.clone();
         }
+        // Old short identifiers may be used as a modern place abbreviation
+        // with different rules. Print the equivalent IANA identifier instead.
+        if short.is_none()
+            && !places.is_empty()
+            && let Some(id) = jiff_tzdb::available().find(|id| {
+                id.contains('/')
+                    && same_zone(id, zone)
+                    && !self.by_phrase.contains_key(&id.to_lowercase())
+            })
+        {
+            return NamedZone {
+                source: None,
+                id: id.into(),
+                name: id.into(),
+            };
+        }
         if let Some(offset) = fixed_offset(zone) {
             let base = geography("universal");
             if offset == Offset::UTC {
                 return NamedZone {
+                    source: None,
                     id: base.into(),
                     name: base.into(),
                 };
@@ -352,6 +378,7 @@ impl World {
             let seconds = offset.seconds().unsigned_abs();
             let sign = if offset.seconds() < 0 { '-' } else { '+' };
             return NamedZone {
+                source: None,
                 id: zone.into(),
                 name: format!(
                     "{base}{sign}{:02}:{:02}",
@@ -361,6 +388,7 @@ impl World {
             };
         }
         NamedZone {
+            source: None,
             id: zone.into(),
             name: zone.into(),
         }

@@ -36,13 +36,19 @@ pub fn folded_key(key: &str) -> String {
     } else {
         lower
     };
-    plain.chars().filter_map(|c|Some(match c {
-        'ı'=>'i','أ'|'إ'|'آ'|'ٱ'=>'ا','ى'|'ی'=>'ي','ة'=>'ه','ک'=>'ك',
-        '’'|'‘'|'ʼ'|'ʻ'|'\x60'=>'\'',
-        '\u{307}'|'\u{200c}'|'\u{200d}'=>return None,
-        _ if long && (c=='ـ'||(is_combining_mark(c)&&matches!(c as u32,0x300..=0x36f|0x591..=0x8ff|0x1ab0..=0x1aff|0x1dc0..=0x1dff|0xfe20..=0xfe2f)))=>return None,
-        _=>c
-    })).collect()
+    plain.chars().filter_map(|c| {
+        if matches!(c,'\u{307}'|'\u{200c}'|'\u{200d}') {
+            return None;
+        }
+        let optional = matches!(c as u32,0x300..=0x36f|0x591..=0x8ff|0x1ab0..=0x1aff|0x1dc0..=0x1dff|0xfe20..=0xfe2f);
+        if long && (c=='\u{640}' || optional && is_combining_mark(c)) {
+            return None;
+        }
+        let canonical=include_str!("../data/folding.txt").lines()
+            .find(|set|set.contains(c))
+            .and_then(|set|set.chars().next());
+        Some(canonical.unwrap_or(c))
+    }).collect()
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

@@ -13,3 +13,4 @@ mod tokens;
 pub use lexicon::{ConfigError, Parser};
 pub use rule::*;
 pub use tokens::{Token, TokenKind, folded_key, phrase_key};
+mod print;

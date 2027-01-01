@@ -47,7 +47,6 @@ impl Parser {
     pub fn new(data: ParserData, rules: Vec<Rule>) -> Result<Self, ConfigError> {
         let mut known = BTreeSet::new();
         let mut roles: BTreeMap<_, Vec<_>> = BTreeMap::new();
-        roles.insert("silent", vec![Production::Ignore]);
         for rule in rules {
             if !known.insert(rule.id) {
                 return Err(ConfigError::DuplicateRule(rule.id.into()));

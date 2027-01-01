@@ -3,6 +3,7 @@ use unitcast_parser::{Production::*, *};
 
 pub(super) fn rule() -> Rule {
     Rule::new("article", &[])
+        .bind("silent", Ignore)
         .bind("article", ImpliedOne)
         .bind("article", JoinUnits)
         .bind("each", JoinUnits)

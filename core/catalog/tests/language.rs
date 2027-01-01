@@ -335,3 +335,17 @@ fn intentional_collisions() {
         );
     }
 }
+
+#[test]
+fn all_languages_build_a_complete_lexicon() {
+    let catalog = Catalog::load().unwrap();
+    for code in language_codes() {
+        let locale = unitcast_catalog::locale_of(code).unwrap();
+        assert!(!locale.region.is_empty());
+        let data = catalog
+            .parser_data(&[code.to_owned()], code)
+            .unwrap_or_else(|err| panic!("{code}: {err:?}"));
+        assert!(data.spellings.len() > catalog.units.len(), "{code}");
+        assert!(data.spellings.iter().all(|s| !s.text.is_empty()), "{code}");
+    }
+}

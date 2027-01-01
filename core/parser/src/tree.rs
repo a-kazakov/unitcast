@@ -40,9 +40,11 @@ pub struct UnitFactor {
     pub count: BigInt,
     pub span: Span,
     pub open: bool,
+    pub stated: bool,
 }
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct NamedZone {
+    pub source: Option<Span>,
     pub id: String,
     pub name: String,
 }
@@ -140,6 +142,7 @@ impl UnitFactor {
             count: BigInt::one(),
             span,
             open: false,
+            stated: false,
         }
     }
 }

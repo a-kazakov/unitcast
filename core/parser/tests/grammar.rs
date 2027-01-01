@@ -346,6 +346,7 @@ fn line_format() {
         .text
     };
     let zone = NamedZone {
+        source: None,
         id: "away".into(),
         name: "far away".into(),
     };
