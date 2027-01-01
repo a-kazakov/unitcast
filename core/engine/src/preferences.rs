@@ -55,8 +55,10 @@ pub(crate) fn usual(c: &Catalog, unit: &[Factor]) -> String {
     key(&unit
         .iter()
         .map(|(id, n)| {
-            let name = c.unit(id).map_or(id.as_str(), |u| u.usual_id());
-            (name.to_owned(), *n)
+            let bare = single_id(id).unwrap_or(id);
+            let name = c.unit(bare).map_or(bare, |u| u.usual_id());
+            let prefix = id.strip_suffix(bare).unwrap_or_default();
+            (format!("{prefix}{name}"), *n)
         })
         .collect::<Vec<_>>())
 }

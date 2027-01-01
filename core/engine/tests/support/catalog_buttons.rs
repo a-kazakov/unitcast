@@ -127,7 +127,11 @@ fn all_catalog_and_compound_buttons() {
         }
     }
     assert!(simple.iter().all(|s| offered.contains_key(&s.to_string())));
-    assert!(units.len().saturating_sub(offered.len()) < 10);
+    let missing = units
+        .iter()
+        .filter(|key| !offered.contains_key(key))
+        .collect::<Vec<_>>();
+    assert!(missing.len() < 10, "{missing:?}");
     assert_eq!(offered[&"inch".to_owned()], "in");
 
     let mut converted = 0usize;

@@ -199,3 +199,28 @@ fn a_button_types_the_right_unit() {
         );
     }
 }
+
+#[test]
+fn shared_engine_keeps_each_readers_row() {
+    let e = engine(&["en", "de"], "en");
+    let mut german = liked(&[("meter", 5.), ("liter", 3.)]);
+    german.locale = locale_of("de").unwrap();
+    let mut american = liked(&[("USD", 4.), ("ounce", 1.)]);
+    american.local.insert("USD".into());
+    let expected = [&german, &american].map(|r| engine(&["en", "de"], "en").answer("", r).buttons);
+    assert_ne!(expected[0], expected[1]);
+    std::thread::scope(|scope| {
+        for (r, want) in [&german, &american].into_iter().zip(&expected) {
+            let shared = &e;
+            scope.spawn(move || {
+                for text in ["", "5", "500", "1/2", "50", ""] {
+                    assert_eq!(
+                        shared.answer(text, r).buttons.as_ref(),
+                        want.as_ref(),
+                        "{text}"
+                    );
+                }
+            });
+        }
+    });
+}

@@ -2,11 +2,16 @@
 //! text selects the intended unit and leaves the original amount intact.
 use crate::{Engine, Kind, Response, UnitWord, preferences::usual};
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::{
+    Arc, Mutex,
+    atomic::{AtomicBool, Ordering},
+};
 use unitcast_catalog::{Catalog, Factor, Language};
 use unitcast_converter::Preferences;
 use unitcast_evaluator::{Evaluation, factors};
 use unitcast_number::One;
 use unitcast_parser::{Expr, Node, Query, Target, UnitPlace, UnitSpelling};
+use unitcast_parser::{LocaleData, Reading, ZoneResolver};
 
 const ROW_SIZE: usize = 24;
 
@@ -15,6 +20,46 @@ const ROW_SIZE: usize = 24;
 pub(super) struct ButtonWords {
     spellings: BTreeMap<String, Vec<usize>>,
     shared: Vec<(String, String)>,
+    previous: Mutex<Option<Previous>>,
+}
+
+/// At most one preference snapshot per engine. Never hold a lock while
+/// parsing or calling into the platform. Text and individual picks are not
+/// inputs to an isolated button word and are never retained here.
+struct Previous {
+    locale: LocaleData,
+    preferred: BTreeMap<Reading, f64>,
+    local: BTreeSet<Reading>,
+    languages: BTreeMap<String, f64>,
+    uses: Vec<(String, f64)>,
+    local_keys: BTreeSet<String>,
+    versions: BTreeMap<String, String>,
+    starters: Vec<String>,
+    words: Option<Vec<UnitWord>>,
+}
+
+impl Previous {
+    fn matches(&self, q: &Query, p: &Preferences) -> bool {
+        self.locale == q.locale
+            && self.preferred == q.preferred
+            && self.local == q.local
+            && self.languages == q.languages
+            && self.uses == p.uses
+            && self.local_keys == p.local
+    }
+}
+
+/// A spelling may double as a calendar word. If the parser consults the
+/// caller's zone rules, the result cannot be reused across times or zones.
+struct ZoneUse {
+    resolver: Arc<dyn ZoneResolver>,
+    read: AtomicBool,
+}
+impl ZoneResolver for ZoneUse {
+    fn resolve(&self, id: &str) -> Option<jiff::tz::TimeZone> {
+        self.read.store(true, Ordering::Relaxed);
+        self.resolver.resolve(id)
+    }
 }
 
 impl ButtonWords {
@@ -59,15 +104,24 @@ impl ButtonWords {
             .into_iter()
             .filter_map(|id| Some((id.clone(), typed.plain_names.get(id)?.clone())))
             .collect();
-        Self { spellings, shared }
+        Self {
+            spellings,
+            shared,
+            previous: Mutex::default(),
+        }
     }
 }
 
-fn without_choices(query: &Query) -> Query {
+fn without_choices(query: &Query) -> (Query, Arc<ZoneUse>) {
+    let zones = Arc::new(ZoneUse {
+        resolver: query.zones.clone(),
+        read: AtomicBool::new(false),
+    });
     let mut q = query.clone();
+    q.zones = zones.clone();
     q.choices.clear();
     q.seen.clear();
-    q
+    (q, zones)
 }
 
 impl Engine {
@@ -86,7 +140,13 @@ impl Engine {
     /// The region and prior uses can change which version a plain name means.
     /// Picks in the original text do not apply to an isolated word.
     pub(crate) fn versions(&self, query: &Query, prefs: &mut Preferences) {
-        let mut q = without_choices(query);
+        if let Ok(previous) = self.words.previous.lock()
+            && let Some(last) = previous.as_ref().filter(|last| last.matches(query, prefs))
+        {
+            prefs.versions.clone_from(&last.versions);
+            return;
+        }
+        let (mut q, zones) = without_choices(query);
         for (id, word) in &self.words.shared {
             q.text = format!("1 {word}");
             let Ok(parsed) = self.parser.parse(&q) else {
@@ -108,6 +168,33 @@ impl Engine {
                     .insert(id.clone(), unit.usual_id().to_owned());
             }
         }
+        if !zones.read.load(Ordering::Relaxed) {
+            let snapshot = Previous {
+                locale: q.locale,
+                preferred: q.preferred,
+                local: q.local,
+                languages: q.languages,
+                uses: prefs.uses.clone(),
+                local_keys: prefs.local.clone(),
+                versions: prefs.versions.clone(),
+                starters: self
+                    .families
+                    .starters(&self.catalog, &query.locale.region, prefs),
+                words: None,
+            };
+            if let Ok(mut previous) = self.words.previous.lock() {
+                *previous = Some(snapshot);
+            }
+        }
+    }
+
+    fn starters(&self, q: &Query, p: &Preferences) -> Vec<String> {
+        if let Ok(previous) = self.words.previous.lock()
+            && let Some(last) = previous.as_ref().filter(|last| last.matches(q, p))
+        {
+            return last.starters.clone();
+        }
+        self.families.starters(&self.catalog, &q.locale.region, p)
     }
 
     fn word_for(
@@ -202,7 +289,7 @@ impl Engine {
             .filter_map(|a| a.key.as_deref())
             .map(|name| self.usual_key(name));
         let mut edited = q.clone();
-        keys.chain(self.families.starters(&self.catalog, &q.locale.region, p))
+        keys.chain(self.starters(q, p))
             .filter(|key| seen.insert(key.clone()))
             .filter_map(|key| {
                 let unit = self.catalog.expression(&key)?;
@@ -234,14 +321,25 @@ impl Engine {
                 return None;
             }
         }
-        let mut edited = without_choices(q);
+        if let Ok(previous) = self.words.previous.lock()
+            && let Some(last) = previous.as_ref().filter(|last| last.matches(q, p))
+            && let Some(words) = &last.words
+        {
+            return Some(words.clone());
+        }
+        let (mut edited, zones) = without_choices(q);
         let words = self
-            .families
-            .starters(&self.catalog, &q.locale.region, p)
+            .starters(q, p)
             .into_iter()
             .filter_map(|key| self.after_number(&key, &mut edited))
             .take(ROW_SIZE)
-            .collect();
+            .collect::<Vec<_>>();
+        if !zones.read.load(Ordering::Relaxed)
+            && let Ok(mut previous) = self.words.previous.lock()
+            && let Some(last) = previous.as_mut().filter(|last| last.matches(q, p))
+        {
+            last.words = Some(words.clone());
+        }
         Some(words)
     }
 }
