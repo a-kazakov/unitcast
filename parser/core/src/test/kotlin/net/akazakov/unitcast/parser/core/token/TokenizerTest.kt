@@ -130,6 +130,40 @@ class TokenizerTest {
     }
 
     @Test
+    fun `commas separate the values of a list without parentheses too`() {
+        assertEquals("word(biggest) number(3) sign(,) number(7) sign(,) number(5)", tokensOf("biggest 3,7,5"))
+        assertEquals("word(biggest) sign(-) number(3) sign(,) number(7)", tokensOf("biggest -3,7"))
+        assertEquals("word(biggest) number(50) sign(,) number(100) number(150)", tokensOf("biggest 50,100 150"))
+        assertEquals(
+            "sign(() word(biggest) number(5) sign(,) number(100) sign()) number(5100)",
+            tokensOf("(biggest 5,100) 5,100"),
+        )
+    }
+
+    @Test
+    fun `a group that begins with zero shows that commas are in the numbers of a list`() {
+        assertEquals("word(biggest) number(1000) number(2500)", tokensOf("biggest 1,000 2,500"))
+        assertEquals("word(biggest) number(2500) number(1050)", tokensOf("biggest 2,500 1,050"))
+    }
+
+    @Test
+    fun `a list ends at a parenthesis or at an operator, and only its own groups count`() {
+        assertEquals("number(5) sign(,) number(100) sign()) sign(+) number(1000)", valuesIn("(biggest 5,100) + 1,000"))
+        assertEquals("number(5) sign(,) number(100) sign(+) number(1000)", valuesIn("biggest 5,100 + 1,000"))
+        assertEquals("number(5) sign(,) number(100) sign(-) number(1000)", valuesIn("biggest 5,100 -1,000"))
+        assertEquals("number(5) sign(,) sign(-) number(100) sign(*) number(1234)", valuesIn("biggest 5,-100 * 1,234"))
+        assertEquals("number(1) sign(/) number(2) sign(,) number(3)", valuesIn("biggest 1/2,3"))
+    }
+
+    @Test
+    fun `the name of a function behind a number begins no list`() {
+        assertEquals("number(5) word(biggest) number(1234)", tokensOf("5 biggest 1,234"))
+        assertEquals("word(wum) number(1234)", tokensOf("wum 1,234"))
+    }
+
+    private fun valuesIn(text: String): String = tokensOf(text).substringAfter("word(biggest) ")
+
+    @Test
     fun `digits that cannot be a number are found from the left`() {
         assertEquals(Span(0, 4), invalidNumberIn("1,23 + 1.2.3"))
         assertEquals(Span(2, 7), invalidNumberIn("+ 1.2.3"))

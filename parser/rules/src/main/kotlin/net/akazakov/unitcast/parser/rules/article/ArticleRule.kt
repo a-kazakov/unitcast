@@ -8,10 +8,16 @@ import net.akazakov.unitcast.parser.core.rule.LiteralMatch
 import net.akazakov.unitcast.parser.core.rule.LiteralPart
 import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
+import net.akazakov.unitcast.parser.core.rule.Outcome
+import net.akazakov.unitcast.parser.core.rule.PostfixLevel
+import net.akazakov.unitcast.parser.core.rule.PostfixPart
 import net.akazakov.unitcast.parser.core.rule.RulePart
+import net.akazakov.unitcast.parser.core.rule.SignPart
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
 import net.akazakov.unitcast.parser.core.rule.cancelOrDivide
+import net.akazakov.unitcast.parser.core.rule.totalOfEach
+import net.akazakov.unitcast.parser.core.tree.Operator
 import java.math.BigDecimal
 
 /**
@@ -21,6 +27,8 @@ import java.math.BigDecimal
  * - Both between two units divide the first by the second, like a unit after `per`.
  * - `each` before a quantity multiplies if the quantity cancels a written denominator on the left, and
  *   divides otherwise. Moments and a right side without a unit are incompatible.
+ * - `each` after a value says that it is the amount for one. By itself it is this amount; multiplied by how many there
+ *   are, it is the total, of the unit of the amount. The rule for `for` does the same.
  */
 public object ArticleRule : ContextRule {
     private val article = WordRole("article")
@@ -32,10 +40,14 @@ public object ArticleRule : ContextRule {
         listOf(
             LiteralPart(setOf(article), ::readOne),
             UnitJoinPart(article),
-            UnitJoinPart(each),
+            UnitJoinPart(each, canEnd = true),
             InfixPart(Trigger.Word(each), Level.Product, right = Level.Phrase) { context, left, right ->
                 context.algebra.cancelOrDivide(left, right)
             },
+            PostfixPart(each, PostfixLevel.Neighbour) { _, amount, _ ->
+                Outcome.Accepted(Operand(amount.node, amount.type, isGrouped = amount.isGrouped, isForEach = true))
+            },
+            SignPart(Operator.Multiply) { context, left, right -> context.algebra.totalOfEach(left, right) },
         )
 
     private fun readOne(scope: LiteralScope): List<LiteralMatch> {

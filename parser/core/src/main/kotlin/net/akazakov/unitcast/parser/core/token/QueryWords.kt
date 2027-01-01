@@ -96,6 +96,11 @@ internal class QueryWords(
         new.filter { it.roles.isNotEmpty() }.flatMapTo(HashSet(earlier?.roles.orEmpty())) { it.roles }
     }
 
+    /** Whether a phrase that begins at [start] or later goes on behind the token before [end]. */
+    fun isInsidePhrase(start: Int, end: Int): Boolean =
+        (start..<end).any { index -> phrasesAt(index).any { it.end > end } }
+
+
     /** The longest name of a zone or a place at [start]. */
     fun zoneAt(start: Int): WordMatch<NamedZone>? = zones.getOrPut(start) {
         reach.add(start)

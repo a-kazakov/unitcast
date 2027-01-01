@@ -44,6 +44,13 @@ public class InfixPart(
     public val isWhole: Boolean = false,
     /** Whether the word usually stands before something else, so that an equally likely reading goes first. */
     public val isUnusual: Boolean = false,
+    /** Whether the word can have this meaning where the scope starts. This is asked before the right side is read. */
+    public val isPossibleAt: (scope: LiteralScope) -> Boolean = { true },
+    /**
+     * The token up to which the phrase goes, for a scope that starts behind the right side, or `null` if something else
+     * stands there than the part needs.
+     */
+    public val endOf: (scope: LiteralScope) -> Int? = { it.start },
     /** The meaning of the two sides together, or `null` if this part has nothing to say about them. */
     public val combine: (context: RuleContext, left: Operand, right: Operand) -> Outcome?,
 ) : RulePart {
@@ -78,12 +85,21 @@ public class PostfixPart(
 /** A phrase that is a value by itself. If one matches, the core does not read a plain number there. */
 public class LiteralPart(
     override val roles: Set<WordRole>,
+    /** Whether a word that no data knows can be one of the phrase, by the look of it. */
+    public val isWord: (word: String) -> Boolean,
     /** All ways to read a value that starts where the scope starts. */
     public val read: (scope: LiteralScope) -> List<LiteralMatch>,
-) : RulePart
+) : RulePart {
+    public constructor(roles: Set<WordRole>, read: (scope: LiteralScope) -> List<LiteralMatch>) :
+        this(roles, isWord = { false }, read)
+}
 
 /** A word between two units without a number, which divides the first by the second. */
-public class UnitJoinPart(public val role: WordRole) : RulePart {
+public class UnitJoinPart(
+    public val role: WordRole,
+    /** Whether the word is no join at the end of the query, where no unit can follow it. */
+    public val canEnd: Boolean = false,
+) : RulePart {
     override val roles: Set<WordRole> = setOf(role)
 }
 

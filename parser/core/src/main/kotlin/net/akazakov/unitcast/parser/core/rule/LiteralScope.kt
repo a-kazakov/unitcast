@@ -108,6 +108,9 @@ public class LiteralMatch internal constructor(
     /** A match that [isLastResort] only counts if there is no other way to read the query. */
     public constructor(end: Int, outcome: Outcome, isLastResort: Boolean = false) :
         this(end, outcome, if (isLastResort) Evidence.lastResort() else Evidence.None, cause = null)
+
+    /** The same with the words that follow, up to the token [end]. */
+    public fun upTo(end: Int): LiteralMatch = LiteralMatch(end, outcome, evidence, cause)
 }
 
 /** A target that a rule has read up to the token [end]. */

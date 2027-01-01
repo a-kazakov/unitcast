@@ -38,7 +38,8 @@ import net.akazakov.unitcast.parser.core.tree.Timestamp
  * | `ordinal` | directly after the number of a day in a month |
  * | `of` | between a day and its month, and before the year |
  * | `era` | after the number of a year |
- * | `of-reversed` | between a place and its time |
+ * | `of-reversed` | between a place and its time, or the question for its day |
+ * | `which-weekday-today` | the day of today, in the zone next to it if there is one |
  * | `per` | after digits with a colon: they are a pace |
  * | `in-unit` | also a unit of duration, to which digits with a colon and a range of times before it are converted |
  * | `unix` | after a number, or as a target: seconds since the start of 1970 |
@@ -96,7 +97,8 @@ public object DateTimeRule : ContextRule {
         Week(-1, last, WordRole("last-weekday")),
     )
     private val unix = WordRole("unix")
-    private val converting = listOf(WordRole("in"), WordRole("to"), at)
+    internal val whichDayToday = WordRole("which-weekday-today")
+    internal val converting = listOf(WordRole("in"), WordRole("to"), at)
 
     override val id: String = "date-time"
 
@@ -108,6 +110,7 @@ public object DateTimeRule : ContextRule {
                     setOf(at, isoSeparator, isoUtc, of, ordinal, per, inUnit, era, zoneBefore, zoneAfter, ofReversed) +
                     weeks.flatMap { listOf(it.word, it.weekday) },
             ) { scope -> DateTimeReader(scope).read() },
+            LiteralPart(setOf(whichDayToday)) { listOfNotNull(TodayReader(it).read()) },
             PostfixPart(unix, PostfixLevel.Number) { _, operand, word ->
                 val node = Timestamp(operand.node, operand.node.span.union(word))
                 Outcome.Accepted(Operand(node, ValueType.Moment))

@@ -69,11 +69,15 @@ internal class Lexicon(
     /** Whether the language pack uses [key] for this. */
     fun isUsed(key: String, isUse: (WordUse) -> Boolean): Boolean = uses[foldedKey(key)].orEmpty().any { isUse(it.use) }
 
-    /** Whether [key] is a phrase, a word of one, or a place. Some units only count if [isBeforeNumber]. */
-    fun isWord(key: String, isBeforeNumber: Boolean): Boolean {
+    /**
+     * Whether [key] is a phrase, a word of one unless it [isAlone], or a place. Some units only count if
+     * [isBeforeNumber].
+     */
+    fun isWord(key: String, isBeforeNumber: Boolean, isAlone: Boolean = false): Boolean {
         val folded = foldedKey(key)
         val isUnit = folded in catalog.phrases && (isBeforeNumber || catalog.isAfterNumber(folded))
-        return isUnit || isPhrase(key) || folded in words || (key.length > 1 && zonesOf(key).isNotEmpty())
+        return isUnit || isPhrase(key) || (!isAlone && folded in words) ||
+            (key.length > 1 && zonesOf(key).isNotEmpty())
     }
 
     /** The units of the languages with [weights], the best one first. */

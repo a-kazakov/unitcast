@@ -64,10 +64,12 @@ internal class ConversionReader(
         }
         // A unit after a number is that of the number, if its form does not say that something is converted to it.
         val isAmount = endings.endsWithNumber(left) && state.words.roleAt(left.end, inUnit) == null
+        // A word that could convert the value does not become its unit for that.
+        val doubt = if (endings.converts(left.end - 1)) Evidence.of(Likelihood.SecondReading) else Evidence.None
         return targetsAfter(left.end, left.takesParts, isAdjacent = true)
             .filterNot { it.value?.unit != null && isAmount }
             .filter { it.end >= tokens.size && it.error == null }
-            .map { converted(start, value, it) }
+            .map { converted(start, value, ScopeMatch(it.end, it.value, it.error, it.evidence + doubt)) }
             .filter { it.error == null }
     }
 

@@ -4,6 +4,7 @@ import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.Algebra
 import net.akazakov.unitcast.parser.core.rule.InfixPart
 import net.akazakov.unitcast.parser.core.rule.Level
+import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.Trigger
@@ -32,6 +33,7 @@ internal class ContinuationReader(
     private val source: ExpressionSource,
     private val parts: RuleParts,
     private val endings: Endings,
+    private val scopeAt: (Int) -> LiteralScope,
 ) {
     private val tokens = state.tokens
     private val context = state.context
@@ -50,7 +52,7 @@ internal class ContinuationReader(
             }
         }
         return signs + parts.infix[level].orEmpty().mapNotNull { part ->
-            rightsOf(part, index)?.let { rights ->
+            rightsOf(part, index)?.mapNotNull { it.closedBy(part) }?.let { rights ->
                 val complete = if (part.isWhole) rights.filter { it.error == null } else rights
                 val evidence = part.evidence + endings.evidenceOf(part.trigger, index)
                 Continuation(complete, part.isWhole, evidence) { left, right ->
@@ -64,10 +66,15 @@ internal class ContinuationReader(
         }
     }
 
+    /** This right side with what the [part] needs behind it, or `null` if it does not stand there. */
+    private fun Candidate.closedBy(part: InfixPart): Candidate? =
+        part.endOf(scopeAt(end))?.let { if (it == end) this else Candidate(it, value, error, evidence) }
+
     /** The values on the right side of a [part], or `null` if its word does not stand at [index]. */
     private fun rightsOf(part: InfixPart, index: Int): List<Candidate>? {
         val rights = when (val trigger = part.trigger) {
-            is Trigger.Word -> state.words.roleAt(index, trigger.role)?.let { source.expressions(part.right, it.end) }
+            is Trigger.Word -> state.words.roleAt(index, trigger.role)?.takeIf { part.isPossibleAt(scopeAt(index)) }
+                ?.let { source.expressions(part.right, it.end) }
 
             is Trigger.Postposed ->
                 trigger.sign.let { if (it == null) index else state.operatorEnd(index, it) }

@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.language
 
+import net.akazakov.unitcast.parser.core.tree.Notation
 import java.time.LocalDate
 
 /** The words that the parsed line uses. The parser has to understand each of them. */
@@ -15,4 +16,7 @@ public class PrintedWords(
     public val timestamp: String,
     /** Stands before the radix of a number base. */
     public val numberBase: String,
+    /** Asks for the day of a moment. */
+    public val day: String,
+    public val notation: (Notation) -> String,
 )

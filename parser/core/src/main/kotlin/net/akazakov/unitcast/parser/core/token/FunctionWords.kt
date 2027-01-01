@@ -8,9 +8,9 @@ internal class FunctionWords(
     /** The longest name at [start] that is followed by a parenthesis. */
     fun callAt(start: Int): FunctionWord? = namesAt(start).firstOrNull { tokens.isSymbol(it.end, "(") }
 
-    /** The longest name at [start] if it takes one argument and no parenthesis follows it. */
-    fun prefixAt(start: Int): FunctionWord? = namesAt(start).firstOrNull()
-        ?.takeIf { it.takes(1) && it.function.signature.arity != null && !tokens.isSymbol(it.end, "(") }
+    /** The longest name at [start] if it takes one argument or a list and no parenthesis follows it. */
+    fun prefixAt(start: Int): FunctionWord? =
+        namesAt(start).firstOrNull()?.takeIf { it.takes(1) && !tokens.isSymbol(it.end, "(") }
 
     /** The longest name at [start] of a function whose argument stands before it. */
     fun suffixAt(start: Int): FunctionWord? = tokens.ends(start).firstNotNullOfOrNull { end ->

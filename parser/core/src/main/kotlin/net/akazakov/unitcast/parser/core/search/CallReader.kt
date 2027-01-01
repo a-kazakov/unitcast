@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.search
 
+import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.Level
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.ScopeMatch
@@ -7,12 +8,15 @@ import net.akazakov.unitcast.parser.core.token.ARGUMENT_SEPARATOR
 import net.akazakov.unitcast.parser.core.token.FunctionWord
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.constantAt
+import net.akazakov.unitcast.parser.core.tree.Operator
 
 /** Reads calls of functions, with and without parentheses. */
 internal class CallReader(
     private val state: SearchState,
     private val units: UnitReader,
     private val source: ExpressionSource,
+    /** The roles of the words between the members of a list. */
+    private val joins: List<WordRole>,
 ) {
     private val tokens = state.tokens
 
@@ -59,7 +63,15 @@ internal class CallReader(
      */
     fun prefixCallsAt(start: Int): List<Candidate> {
         val name = state.words.functions.prefixAt(start)
-            ?.takeIf { units.unitsBeforeNumber(start).isEmpty() && rootAt(start) == null } ?: return emptyList()
+            ?.takeIf { units.unitsBeforeNumber(start).isEmpty() && rootAt(start) == null }
+        return when {
+            name == null -> emptyList()
+            name.takesList -> listsAfter(start, name)
+            else -> valuesAfter(start, name)
+        }
+    }
+
+    private fun valuesAfter(start: Int, name: FunctionWord): List<Candidate> {
         val operands = state.budget.nested { source.expressions(Level.Unary, name.end) }
         val longest = operands.filter { it.error == null }.maxOfOrNull { it.end }
         return operands.map { operand ->
@@ -72,6 +84,40 @@ internal class CallReader(
                 called(start, name, listOf(argument), operand.end, evidence)
             }
         }
+    }
+
+    /**
+     * A function of any number of values that stand behind its name: with a separator or the word between them, or
+     * nothing. It takes as many as there are.
+     */
+    private fun listsAfter(start: Int, name: FunctionWord): List<Candidate> {
+        val lists = mutableListOf<ScopeMatch<Arguments>>()
+        val open = CandidateTable<Arguments>({ it.key })
+        open.add(good(name.end, Arguments(emptyList()), Evidence.None))
+        open.forEachByEnd { arguments ->
+            val next = if (arguments.end == name.end) name.end else nextInList(arguments.end)
+            val operands = next?.let { state.budget.nested { source.expressions(Level.Unary, it) } }.orEmpty()
+            for (operand in operands.filter { it.error == null }) {
+                state.budget.step()
+                val extended = extended(arguments, operand)
+                val list = ScopeMatch(operand.end, extended.value, extended.error, extended.evidence)
+                lists += list
+                if (operand.end < tokens.size) open.add(list)
+            }
+        }
+        val longest = lists.maxOfOrNull { it.end }
+        return lists.filter { it.value != null && it.value.operands.size > 1 }.map { list ->
+            val evidence = if (list.end == longest) list.evidence else list.evidence + Evidence.lastResort()
+            called(start, name, list.value?.operands.orEmpty(), list.end, evidence)
+        }
+    }
+
+    /** The index of the next value behind one that ends at [end]. With nothing between them, a sign is an operator. */
+    private fun nextInList(end: Int): Int? {
+        val separated = if (isSeparator(end)) end + 1 else end
+        val next = joins.firstNotNullOfOrNull { state.words.roleAt(separated, it) }?.end ?: separated
+        val isOperator = next == end && SIGNS.any { state.operatorEnd(end, it) != null }
+        return next.takeUnless { isOperator }
     }
 
     /**
@@ -131,5 +177,6 @@ internal class CallReader(
 
     private companion object {
         val SEPARATORS = listOf(ARGUMENT_SEPARATOR.toString(), ";")
+        val SIGNS = listOf(Operator.Add, Operator.Subtract)
     }
 }

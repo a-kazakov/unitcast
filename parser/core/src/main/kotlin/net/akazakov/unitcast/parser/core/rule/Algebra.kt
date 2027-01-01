@@ -112,7 +112,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra, pr
         }
         val quotient = quotientType(value.type, divisors.valueType().power(-Fraction.One))
         val type = if (quotient.isRatio) quotient.asQuantity() else quotient
-        return rate?.let { Outcome.Accepted(Operand(it, type)) } ?: incompatible
+        return rate?.let { Outcome.Accepted(Operand(it, type, isForEach = value.isForEach)) } ?: incompatible
     }
 
     /**
@@ -126,13 +126,13 @@ public class Algebra internal constructor(private val moments: MomentAlgebra, pr
 
         is Target.Units -> angles.convert(value, target.expressions, span)
 
-        is Target.Zone, Target.Timestamp -> moments.convert(value, target, span)
+        is Target.Zone, Target.Timestamp, Target.Day -> moments.convert(value, target, span)
 
         Target.Percent -> converted(Convert(angles.number(value).node, target, span), value.type, ValueType.Percent) {
             it.dimension.isNone && it.isAmount
         }
 
-        is Target.NumberBase -> converted(
+        is Target.NumberBase, is Target.Written -> converted(
             Convert(angles.number(value).node, target, span),
             value.type,
             ValueType.Number,

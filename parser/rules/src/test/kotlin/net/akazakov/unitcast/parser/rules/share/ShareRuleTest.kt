@@ -1,0 +1,84 @@
+package net.akazakov.unitcast.parser.rules.share
+
+import net.akazakov.unitcast.parser.core.Reason
+import net.akazakov.unitcast.parser.rules.InventedWorld.assertFailures
+import net.akazakov.unitcast.parser.rules.InventedWorld.assertMeanings
+import org.junit.jupiter.api.Test
+
+class ShareRuleTest {
+    @Test
+    fun `a question for a percentage takes both values in any order`() {
+        assertMeanings(
+            "share 20 of 80" to "20 ÷ 80 → %",
+            "20 of 80 share" to "20 ÷ 80 → %",
+            "share-of 80 20" to "20 ÷ 80 → %",
+            "20 share-of 80" to "20 ÷ 80 → %",
+            "80 share-after 20" to "20 ÷ 80 → %",
+            "20 80 share-after" to "20 ÷ 80 → %",
+        )
+    }
+
+    @Test
+    fun `a part of a whole in percent is no product`() {
+        assertMeanings(
+            "20 of 80 in %" to "20 ÷ 80 → %",
+            "20 of 80 to %" to "20 ÷ 80 → %",
+            "20 of 80" to "20 × 80",
+            "20% of 80" to "20% × 80",
+            "20 of 80 in base 7" to "20 × 80 → base 7",
+            "20% of 80 in %" to "20% × 80 → %",
+        )
+    }
+
+    @Test
+    fun `the part may be any number, and the whole any sum`() {
+        assertMeanings(
+            "20z of 80z in %" to "20,000 ÷ 80,000 → %",
+            "-20 of 80 in %" to "−20 ÷ 80 → %",
+            "-20z of 80z in %" to "−20,000 ÷ 80,000 → %",
+            "-duono of 80 in %" to "−(1 ÷ 2) × 80 → %",
+            "(20 + 5) of 80 in %" to "(20 + 5) ÷ 80 → %",
+            "0.5 of 2 in %" to "0.5 ÷ 2 → %",
+            "20 of 80 + 20 in %" to "20 ÷ (80 + 20) → %",
+            "20z of 80z share" to "20,000 ÷ 80,000 → %",
+            "duono of 80 in %" to "1 ÷ 2 × 80 → %",
+        )
+    }
+
+    @Test
+    fun `the question may end what stands in parentheses`() {
+        assertMeanings(
+            "(20 of 80 in %)" to "20 ÷ 80 → %",
+            "(20 of 80 in %) * 2" to "(20 ÷ 80 → %) × 2",
+            "(20 of 80 share)" to "20 ÷ 80 → %",
+        )
+    }
+
+    @Test
+    fun `a question at the end may begin with a word that converts`() {
+        assertMeanings("20 of 80 wo kota" to "20 ÷ 80 → %")
+    }
+
+    @Test
+    fun `quantities of one dimension are parts of each other`() {
+        assertMeanings(
+            "3 blips of 12 blips" to "3 blips ÷ 12 blips",
+            "share 3 blips of 2 bloops" to "3 blips ÷ 2 bloops → %",
+            "3 blips share-of 2 bloops" to "3 blips ÷ 2 bloops → %",
+        )
+        assertFailures(
+            Reason.IncompatibleUnits,
+            "3 blips of 2 zorks" to "3 blips of 2 zorks",
+            "3 blips share-of 2 zorks" to "3 blips share-of 2 zorks",
+        )
+    }
+
+    @Test
+    fun `out of divides`() {
+        assertMeanings(
+            "20 out-of 80" to "20 ÷ 80",
+            "20 out-of 80 in %" to "20 ÷ 80 → %",
+            "1 + 20 out-of 80" to "1 + 20 ÷ 80",
+        )
+    }
+}

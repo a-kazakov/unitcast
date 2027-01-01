@@ -37,12 +37,20 @@ internal enum class SilentWords {
         get() = if (this == OnlySilent) setOf(silent) else setOf(silent, howMany, untilAfter)
 }
 
+/** What is left of a query without some of its silent words. */
+internal class SpokenTokens(
+    val tokens: TokenList,
+    /** Whether a question for the number of a unit is left out. */
+    val lacksQuestion: Boolean,
+)
+
 /** The [tokens] without the silent words. */
-internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: SilentWords): TokenList {
-    if (!words.hasRole(silent)) return tokens
+internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: SilentWords): SpokenTokens {
+    if (!words.hasRole(silent)) return SpokenTokens(tokens, lacksQuestion = false)
     val kept = mutableListOf<Token>()
     var index = 0
     var isAfterSilent = false
+    var asksForUnit = false
     while (index < tokens.size) {
         val end = if (which == SilentWords.InPhrases) {
             words.roleAt(index, silent)?.end ?: (index + 1)
@@ -53,14 +61,22 @@ internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: Sil
         val isUnit = words.meanings.unitsAt(index, end).isNotEmpty()
         if (which.leavesOut(uses, isUnit)) {
             isAfterSilent = true
+            asksForUnit = asksForUnit || (uses.hasRole(howMany) && words.isUnitWithoutNumberAt(end, tokens))
         } else {
             (index..<end).mapTo(kept) { if (isAfterSilent && it == index) tokens[it].withSpace() else tokens[it] }
             isAfterSilent = false
         }
         index = end
     }
-    return if (kept.size == tokens.size) tokens else TokenList(kept + tokens[tokens.size], tokens.invalidNumber)
+    val spoken = if (kept.size == tokens.size) tokens else TokenList(kept + tokens[tokens.size], tokens.invalidNumber)
+    return SpokenTokens(spoken, asksForUnit)
 }
+
+private fun List<WordUse>.hasRole(role: WordRole) = any { it is WordUse.Role && it.role == role }
+
+/** Whether a unit begins at [index] that no number follows, so that it is not an amount of it. */
+private fun QueryWords.isUnitWithoutNumberAt(index: Int, tokens: TokenList): Boolean =
+    tokens.ends(index).any { tokens[it] !is Token.Number && meanings.unitsAt(index, it).isNotEmpty() }
 
 private fun SilentWords.leavesOut(uses: List<WordUse>, isUnit: Boolean): Boolean {
     val roles = uses.filterIsInstance<WordUse.Role>().map { it.role }

@@ -130,7 +130,7 @@ internal class Attempts(
     }
 
     private fun errorOf(words: QueryWords): ParseError? =
-        LexicalCheck(lexicon, tokens, words, NumberSuffixes(tokens, words)).error()
+        LexicalCheck(lexicon, tokens, words, NumberSuffixes(tokens, words), parts::isWord).error()
 
     private fun variation(words: QueryWords, precedence: Precedence): Variation {
         if (errorOf(words) != null) return Variation(tree = null)

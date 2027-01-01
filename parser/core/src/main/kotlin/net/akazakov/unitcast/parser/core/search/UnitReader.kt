@@ -227,7 +227,9 @@ internal class UnitJoins(
 
     fun at(index: Int): Join? {
         val tokens = state.tokens
-        val word = parts.firstNotNullOfOrNull { state.words.roleAt(index, it.role) }
+        val word = parts.firstNotNullOfOrNull { part ->
+            state.words.roleAt(index, part.role)?.takeIf { it.end < tokens.size || !part.canEnd }
+        }
         return when {
             tokens.isSymbol(index, "/") -> Join(index, index + 1, sign = -1, signBefore(index + 1))
 

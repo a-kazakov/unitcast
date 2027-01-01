@@ -188,4 +188,14 @@ class AtRuleTest {
             "tomorrow at" to "at",
         )
     }
+
+    @Test
+    fun `an amount for each is for each one on the other side`() {
+        assertMeanings(
+            "5 blips at ¤3 each" to "5 blips × 3 FRB/blip",
+            "at ¤3 each for 5 blips" to "5 blips × 3 FRB/blip",
+            "5 blips at ¤3/zork each" to "5 blips × 3 FRB/zork/blip",
+            "5 blips/zork at ¤3 each" to "5 blips/zork × 3 FRB/blip",
+        )
+    }
 }

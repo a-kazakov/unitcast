@@ -148,7 +148,11 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
 
             Target.Percent -> text.append(words.percent)
 
+            is Target.Written -> text.append(words.nameOf(target.notation))
+
             Target.Timestamp -> text.append(words.timestamp)
+
+            Target.Day -> text.append(words.day)
         }
     }
 

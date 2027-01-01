@@ -19,9 +19,10 @@ import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.isRateFor
 import net.akazakov.unitcast.parser.core.rule.isRateOf
 import net.akazakov.unitcast.parser.core.rule.isWholeRateFor
-import net.akazakov.unitcast.parser.core.rule.perUnitOf
 import net.akazakov.unitcast.parser.core.rule.sideOf
 import net.akazakov.unitcast.parser.core.rule.spread
+import net.akazakov.unitcast.parser.core.rule.totalOf
+import net.akazakov.unitcast.parser.core.rule.totalOfEach
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
 import net.akazakov.unitcast.parser.core.tree.Quantity
@@ -47,6 +48,8 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
  * rate, but is not written as one, is a rate too. A quantity that is not written as a rate and
  * does not match is for one of the unit on the left, or for one if there is no unit; a reading that matches goes
  * first. A right side without a unit is incompatible.
+ *
+ * An amount with `each` behind it is for each one on the other side, and the total is never a guess.
  *
  * The rate may go first: `5 bloops/zork at 3 zorks`, as in the languages where the word stands behind the rate. At the
  * beginning of the query the word may stand before it: `at 5 bloops/zork 3 zorks`, `at 5 bloops/zork for 3 zorks`.
@@ -78,7 +81,9 @@ public object AtRule : ContextRule {
         return scope.expressionsAt(word.end).flatMap { rate ->
             val start = scope.roleAt(rate.end, lasting)?.end ?: rate.end
             scope.expressionsAt(start).mapNotNull { amount ->
-                rate.toLiteral(amount) { one, other -> applyRateFirst(scope.context, one, other) }
+                rate.toLiteral(amount) { one, other ->
+                    scope.context.algebra.totalOfEach(one, other) ?: applyRateFirst(scope.context, one, other)
+                }
             }
         }.filter { it.outcome is Outcome.Accepted }
     }
@@ -88,7 +93,7 @@ public object AtRule : ContextRule {
 
     private fun rate(level: Level, right: Level, trigger: Trigger = Trigger.Word(at)): RulePart =
         InfixPart(trigger, level, right) { context, left, amount ->
-            applyRateFirst(context, left, amount) ?: run {
+            context.algebra.totalOfEach(left, amount) ?: applyRateFirst(context, left, amount) ?: run {
                 val outcome = applyRate(context, left, amount)
                 if (amount.isRate) outcome else outcome.asFallback()
             }
@@ -128,20 +133,8 @@ public object AtRule : ContextRule {
             side == RateSide.Above -> context.algebra.divide(left, right)
             side == RateSide.Below && right.isRate -> context.algebra.multiply(left, right)
             left.isRate || right.type.denominators.isNotEmpty() -> null
-            else -> applyAmount(context, left, right)?.asFallback()
+            else -> context.algebra.totalOf(left, right).asFallback()
         } ?: Outcome.Rejected(Reason.IncompatibleUnits)
-    }
-
-    /** An [amount] for each one on the left; the total is of the same type. */
-    private fun applyAmount(context: RuleContext, left: Operand, amount: Operand): Outcome? = with(context.algebra) {
-        if (left.type.isPlain) {
-            multiply(left, amount)
-        } else {
-            perUnitOf(left, amount)?.then { multiply(left, it) }?.then {
-                // An angle of a function for one unit is a quantity, as the line says.
-                Outcome.Accepted(if (amount.type.kind == ValueType.Kind.Angle) it else Operand(it.node, amount.type))
-            }
-        }
     }
 }
 

@@ -92,4 +92,22 @@ class ForRuleTest {
             "1 zork + 3 zorklets for ¤5/zork" to "(1 zork + 3 zorklets) × 5 FRB/zork",
         )
     }
+
+    @Test
+    fun `an amount for each and how many there are make the total, in any order`() {
+        assertMeanings(
+            "¤3 each for 5 blips" to "5 blips × 3 FRB/blip",
+            "5 blips for ¤3 each" to "5 blips × 3 FRB/blip",
+            "3 glims each for 5 blips" to "5 blips × 3 glims/blip",
+            "¤3 each for 5" to "5 × 3 FRB",
+            "5 for ¤3 each" to "5 × 3 FRB",
+            "5 blips ¤3 each daure" to "5 blips × 3 FRB/blip",
+            "5 blips/zork each for 2 zorks" to "5 blips/zork × 2 zorks",
+            "¤5/zork each for 2 blips" to "2 blips × 5 FRB/zork/blip",
+            "2 blips for ¤5/zork each" to "2 blips × 5 FRB/zork/blip",
+            "¤5 each per zork for 2 blips" to "2 blips × 5 FRB/zork/blip",
+            "2 blips/zork for ¤5 each" to "2 blips/zork × 5 FRB/blip",
+            "¤3 for 5 blips" to "3 FRB ÷ 5 blips",
+        )
+    }
 }

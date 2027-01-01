@@ -88,6 +88,7 @@ private val units =
  * - `sunzorko` and `zorkosune` are a zork, or the word for the hour of another clock;
  * - `unubloop` names one bloop, which nobody counts, and `enbloop` one that holds what is counted;
  * - `zorkone` and `zorkletone` are forms for "in zorks" and "in zorklets";
+ * - `kiomzorke` asks how many zorks there are;
  * - `zorko` is a zork, and in the language also the word after an hour of the clock;
  * - `¤` is written before a number, and a gribble is a thousand of them;
  * - a warble is written as a quotient of units, a hum only implies one, a guzzle has one in its name;
@@ -115,6 +116,7 @@ internal fun catalogWith(vararg words: LanguageUnit): UnitCatalog = UnitCatalog(
             UnitSpelling("zorko", UnitReading(zork)),
             UnitSpelling("zorkone", UnitReading(zork)),
             UnitSpelling("zorkletone", UnitReading(zorklet)),
+            UnitSpelling("kiomzorke", UnitReading(zork)),
             UnitSpelling("smidge", UnitReading(frobling)),
             UnitSpelling("smidge", UnitReading(dreckling)),
             UnitSpelling("dax", UnitReading(heavyDax)),

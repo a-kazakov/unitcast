@@ -52,11 +52,21 @@ class ArticleRuleTest {
     }
 
     @Test
-    fun `nothing after the word`() {
+    fun `without anything after it an article is incomplete, and each leaves the amount as it is`() {
         assertFailures(
             Reason.Incomplete,
             "3 blips a" to "a",
-            "3 blips each" to "each",
+        )
+        assertMeanings("3 blips each" to "3 blips", "¤3 each * 5" to "5 × 3 FRB")
+    }
+
+    @Test
+    fun `an amount for each times how many there are is the total`() {
+        assertMeanings(
+            "¤3 each * 5 blips" to "5 blips × 3 FRB/blip",
+            "5 blips * ¤3 each" to "5 blips × 3 FRB/blip",
+            "(¤3 each) * 5 blips" to "5 blips × 3 FRB/blip",
+            "5 zorks/blip each * 2 blips" to "5 zorks/blip × 2 blips",
         )
     }
 }

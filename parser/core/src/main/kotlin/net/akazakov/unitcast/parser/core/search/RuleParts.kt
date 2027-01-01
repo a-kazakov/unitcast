@@ -31,6 +31,9 @@ internal class RuleParts(rules: List<ContextRule>) {
     val hasAdjacentTargets: Boolean = AdjacentTargetPart in parts
     val targets: List<TargetPart> = parts.filterIsInstance<TargetPart>()
 
+    /** Whether a rule knows this [word] by its look. */
+    fun isWord(word: String): Boolean = literals.any { it.isWord(word) }
+
     /** The roles of the words that join two values or convert one. */
     val relations: Set<WordRole> =
         (parts.filter { it is InfixPart && it.trigger is Trigger.Word } + conversions)
