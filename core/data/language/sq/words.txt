@@ -1,5 +1,5 @@
 # The Albanian words. The header of ../common/words.txt explains the lines.
-silent: sa është, sa eshte, sa janë, sa bën, sa bëjnë, sa bëhen, sa bëhet, sa kushton, sa kushtojnë, sa, kthe, ktheje, konverto, konvertim, konvertimi, shndërro, llogarit, llogaritje, ju lutem, të lutem, i, sa kohë, sa kohe, janë, është, bëjnë, kursi i këmbimit, kursi, kurs këmbimi, këmbimi valutor
+silent: sa është, sa eshte, sa janë, sa bën, sa bëjnë, sa bëhen, sa bëhet, sa kushton, sa kushtojnë, sa, kthe, ktheje, konverto, konvertim, konvertimi, shndërro, llogarit, llogaritje, ju lutem, të lutem, i, sa kohë, sa kohe, janë, është, bëjnë, kursi i këmbimit, kursi i, kursi, kurs këmbimi, këmbimi valutor
 # --- words of rules
 per: për, në, ne, çdo, për çdo
 per-after: -
@@ -47,7 +47,7 @@ share: sa përqind është, sa përqind janë, sa për qind është, sa përqind
 share-of: sa përqind e, sa për qind e
 share-after: -
 percent-change: ndryshimi në përqindje, ndryshim në përqindje
-rate: kursi i këmbimit, kursi, kurs këmbimi, këmbimi valutor
+rate: kursi i këmbimit, kursi i, kursi, kurs këmbimi, këmbimi valutor
 base: baza, bazën, në bazën, sistemin
 radix 16: heksadecimal, në heksadecimal
 radix 2: binar, në binar
