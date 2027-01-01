@@ -825,6 +825,18 @@ impl Plan {
                 groups,
                 pick,
             });
+            // A later target can borrow a denominator. Compare its
+            // numerator with the preferred reading of the earlier word
+            // before grouping the other standards of this dimension.
+            if let Some(id) = term
+                .options
+                .get(pick.unwrap_or_default())
+                .and_then(|a| parser.data.spellings.get(a.unit?))
+                .and_then(|row| row.reading.factors.first())
+                .and_then(|(id, _)| parser.data.units.get(id)?.standard.as_ref())
+            {
+                required.insert(id);
+            }
         }
         // When independent choices exceed the work budget, search consistent
         // interpretations of repeated words first. The same dimension may be

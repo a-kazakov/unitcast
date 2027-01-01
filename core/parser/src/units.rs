@@ -838,6 +838,15 @@ impl<'a> Reader<'a> {
                             || base && !value.shape.above.contains(&value.shape.dim)
                         {
                             20_000
+                        } else if first.len().saturating_add(below.len()) == factors.len()
+                            && first.iter().all(|u| {
+                                factors.iter().any(|v| {
+                                    u.id == v.id && u.exponent == v.exponent && u.count == v.count
+                                })
+                            })
+                        {
+                            // A partial target usually changes the numerator.
+                            2500
                         } else if value.shape.above.iter().any(Dimension::is_none) {
                             2000
                         } else {

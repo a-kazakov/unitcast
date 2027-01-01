@@ -91,3 +91,16 @@ fn conversion_to_an_inverse_unit_preserves_frequency() {
 fn a_scale_spelling_that_cancels_a_denominator_is_a_unit() {
     check("az", &[("9 L/min * 8 min", "72 L")]);
 }
+
+#[test]
+fn changing_only_the_numerator_prefers_a_new_unit() {
+    check(
+        "en",
+        &[
+            ("$8/kg $", "12.29 AUD/kg"),
+            ("8 USD/kg in $", "12.29 AUD/kg"),
+            ("8 USD/kg in $/kg", "8.00 USD/kg"),
+            ("8 USD in $", "8.00 USD"),
+        ],
+    );
+}
