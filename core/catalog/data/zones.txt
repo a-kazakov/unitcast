@@ -1,0 +1,66 @@
+# IANA identifier | usual name | other names. The first row gives the name of the local zone.
+UTC|UTC
+GMT|GMT
+America/Los_Angeles|Pacific|PT|PST|PDT
+America/Denver|Mountain|MT|MST|MDT
+America/Chicago|US Central|CT|CST|CDT
+America/New_York|Eastern|ET|EST|EDT
+Asia/Kolkata|India|IST|New Delhi|Delhi|Mumbai
+America/New_York|Washington D.C.|USA|US|United States
+America/Toronto|Toronto
+America/Toronto|Ottawa|Canada
+America/Mexico_City|Mexico City|Mexico
+America/Sao_Paulo|Sao Paulo|São Paulo
+America/Sao_Paulo|Brasilia|Brasília|Brazil
+America/Argentina/Buenos_Aires|Buenos Aires|Argentina
+America/Santiago|Santiago|Chile
+America/Bogota|Bogota|Bogotá|Colombia
+America/Lima|Lima|Peru
+Europe/London|London|UK|United Kingdom|England|Britain|BST
+Europe/Dublin|Dublin|Ireland
+Europe/Lisbon|Lisbon|Portugal
+Europe/Madrid|Madrid|Spain
+Europe/Paris|Paris|France|CET|CEST
+Europe/Brussels|Brussels|Belgium
+Europe/Amsterdam|Amsterdam|Netherlands
+Europe/Berlin|Berlin|Germany
+Europe/Zurich|Zurich|Zürich|Switzerland
+Europe/Rome|Rome|Italy
+Europe/Vienna|Vienna|Austria
+Europe/Prague|Prague|Czechia|Czech Republic
+Europe/Warsaw|Warsaw|Poland
+Europe/Budapest|Budapest|Hungary
+Europe/Copenhagen|Copenhagen|Denmark
+Europe/Oslo|Oslo|Norway
+Europe/Stockholm|Stockholm|Sweden
+Europe/Helsinki|Helsinki|Finland
+Europe/Athens|Athens|Greece
+Europe/Bucharest|Bucharest|Romania
+Europe/Kiev|Kyiv|Kiev|Ukraine
+Europe/Istanbul|Istanbul|Turkey
+Europe/Moscow|Moscow|Russia
+Africa/Cairo|Cairo|Egypt
+Africa/Johannesburg|Johannesburg|South Africa
+Africa/Lagos|Lagos|Nigeria
+Africa/Nairobi|Nairobi|Kenya
+Asia/Jerusalem|Jerusalem|Israel
+Asia/Dubai|Dubai|UAE|United Arab Emirates
+Asia/Riyadh|Riyadh|Saudi Arabia
+Asia/Karachi|Karachi|Pakistan
+Asia/Kathmandu|Kathmandu|Nepal
+Asia/Dhaka|Dhaka|Bangladesh
+Asia/Bangkok|Bangkok|Thailand
+Asia/Ho_Chi_Minh|Ho Chi Minh|Vietnam
+Asia/Jakarta|Jakarta|Indonesia
+Asia/Kuala_Lumpur|Kuala Lumpur|Malaysia
+Asia/Manila|Manila|Philippines
+Asia/Shanghai|Shanghai
+Asia/Shanghai|Beijing|China
+Asia/Taipei|Taipei|Taiwan
+Asia/Seoul|Seoul|South Korea|Korea
+Asia/Tokyo|Tokyo|Japan|JST
+Australia/Sydney|Sydney
+Australia/Sydney|Canberra|Australia
+Pacific/Auckland|Auckland
+Pacific/Auckland|Wellington|New Zealand
+Pacific/Easter|Easter Island

@@ -1,0 +1,5 @@
+# City names supplied by IANA. A holiday is more often meant than the island, which has its own name.
+regions Africa America Asia Atlantic Australia Europe Pacific
+exclude Easter
+replace saint st
+replace sainte ste
