@@ -1,11 +1,9 @@
-# times of day
 9:00 to 17:30	5:30 late − 9:00 early
 9:00 until 17:30	5:30 late − 9:00 early
 from 9:00 to 17:30	5:30 late − 9:00 early
 from 9:00 until noon	12:00 late − 9:00 early
 between 9:00 and 17:30	5:30 late − 9:00 early
 9:00 to 9:00	9:00 early − 9:00 early
-# a whole number before a time of day is an hour
 9 to 17:30	5:30 late − 9:00 early
 from 9 until 17 horloge	5:00 late − 9:00 early
 9 to 5 late	5:00 late − 9:00 early
@@ -18,18 +16,15 @@ from 12 to 5 late	5:00 late − 12:00 late
 9:00 to 5	5:00 late − 9:00 early
 from 9:00 to 11	11:00 early − 9:00 early
 6:00 late to 6	Dudeka 30, 2026, 6:00 early home − Dudeka 29, 2026, 6:00 late home
-# after an hour of the whole day another one follows
 from horo 18 to 6	Dudeka 30, 2026, 6:00 early home − Dudeka 29, 2026, 6:00 late home
 from 17 horloge to 8.00	Dudeka 30, 2026, 8:00 early home − Dudeka 29, 2026, 5:00 late home
 17:00 to 8	Dudeka 30, 2026, 8:00 early home − Dudeka 29, 2026, 5:00 late home
 5 late to 8	8:00 late − 5:00 late
-# a unit in the form for a conversion is the target
 9:00 to 17 zorkone	5:00 late − 9:00 early → zorks
 from 9 to 17 zorkone	5:00 late − 9:00 early → zorks
 9:00-17 zorkone	5:00 late − 9:00 early → zorks
 9:00-16.45 zorkletone	4:45 late − 9:00 early → zorklets
 9:00 - 17 zorks	Dudeka 29, 2026, 9:00 early home − 17 zorks
-# numbers from one to another are hours
 from 9 to 17	5:00 late − 9:00 early
 from 9 to 5	5:00 late − 9:00 early
 from ok to kvin	5:00 late − 8:00 early
@@ -44,33 +39,25 @@ horo 9 until 17 gise	5:00 late − 9:00 early
 from 9.00 to 05.00	Dudeka 30, 2026, 5:00 early home − Dudeka 29, 2026, 9:00 early home
 from 9 to 25	IncompatibleUnits: from 9 to 25
 from 9.75 to 17	IncompatibleUnits: from 9.75 to 17
-# and between two times
 9:00 and 17:30	5:30 late − 9:00 early
 today and tomorrow	Dudeka 30, 2026 − Dudeka 29, 2026
 3 blips and 5 bloops	Syntax: and
 today and 9:00	Syntax: and
-# a time before the start is on the next day
 22:00 to 6:00	Dudeka 30, 2026, 6:00 early home − Dudeka 29, 2026, 10:00 late home
-# a time with a zone is a moment
 22:00 middle to 6:00	Dudeka 29, 2026, 6:00 early home − Dudeka 30, 2026, 10:00 late middle
-# days and moments
 today to Primo 5	Primo 5, 2027 − Dudeka 29, 2026
 between today and tomorrow	Dudeka 30, 2026 − Dudeka 29, 2026
 from now to tomorrow in zorklets	Dudeka 30, 2026 − Dudeka 29, 2026, 9:36 late home → zorklets
-# the phrase is a value
 2 * between 9:00 and 17:30	2 × (5:30 late − 9:00 early)
 (9:00 to 17:30) - 1 zork	5:30 late − 9:00 early − 1 zork
-# amounts have no time between them
 3 to 5	IncompatibleUnits: 3 to 5
 between 3 blips and 5 blips	IncompatibleUnits: between 3 blips and 5 blips
 from 3 to now	IncompatibleUnits: from 3 to now
-# the end is missing
 from 9:00	Incomplete: 00
 from 9:00 to	Incomplete: to
 between 9:00	Incomplete: 00
 between 9:00 and	Incomplete: and
 9:00 to	Incomplete: to
 between	Incomplete: between
-# another word in the middle
 from 9:00 and 17:30	Syntax: from
 between 9:00 to 17:30	Syntax: between

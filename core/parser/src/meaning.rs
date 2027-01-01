@@ -72,8 +72,8 @@ impl Node {
                 Target::Percent => Head::TargetPercent,
                 Target::Timestamp => Head::TargetTimestamp,
             },
-            Expr::Binary(op @ (Operator::Add | Operator::Subtract | Operator::Power), _, _) => {
-                Head::Operator(*op)
+            Expr::Binary(operator @ (Operator::Add | Operator::Subtract | Operator::Power), _, _) => {
+                Head::Operator(*operator)
             }
             Expr::Quantity(n, u) if u.iter().any(|f| f.exponent > 0) => {
                 return Meaning::Amount(Box::new(n.meaning()), powers(u));
@@ -110,9 +110,9 @@ impl Node {
             return;
         }
         match &self.kind {
-            Expr::Binary(op @ (Operator::Multiply | Operator::Divide), a, b) => {
+            Expr::Binary(operator @ (Operator::Multiply | Operator::Divide), a, b) => {
                 a.collect_product(inverse, value, parts);
-                b.collect_product(inverse != (*op == Operator::Divide), value, parts);
+                b.collect_product(inverse != (*operator == Operator::Divide), value, parts);
             }
             Expr::Negate(a) => {
                 *value = (&*value).neg();

@@ -173,10 +173,10 @@ impl Node {
         let result = match &self.kind {
             Expr::Number(n, _) => n.clone(),
             Expr::Negate(x) => x.folded()?.neg(),
-            Expr::Binary(op, l, r) => {
+            Expr::Binary(operator, l, r) => {
                 let a = l.folded()?;
                 let b = r.folded()?;
-                match op {
+                match operator {
                     Operator::Add => a.add(b),
                     Operator::Subtract => a.sub(b),
                     Operator::Multiply => a.mul(b),

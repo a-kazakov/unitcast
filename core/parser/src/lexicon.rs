@@ -109,11 +109,11 @@ impl Parser {
                     )
                 }
             }
-            for op in &lang.operators {
+            for operator in &lang.operators {
                 add(
-                    &op.phrase,
-                    Sense::Operator(op.operator),
-                    format!("{:?}", op.operator),
+                    &operator.phrase,
+                    Sense::Operator(operator.operator),
+                    format!("{:?}", operator.operator),
                     false,
                 )
             }

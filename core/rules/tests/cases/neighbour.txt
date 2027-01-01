@@ -1,16 +1,13 @@
-# descending quantities add up
 5 bloops 3 blips	5 bloops + 3 blips
 1 blorp 5 bloops 3 blips	1 blorp + 5 bloops + 3 blips
 5 bloops 3 in in blorps	5 bloops + 3 blips → blorps
 ¤5 30 froblings	5 FRB + 30 froblings
 2 zorks ½ zorklets	2 zorks + (1 ÷ 2) zorklets
 du bloops tri blips	2 bloops + 3 blips
-# the sum is one value
 2 * 5 bloops 3 blips	2 × (5 bloops + 3 blips)
 -5 bloops 3 blips	−(5 bloops + 3 blips)
 5 bloops 3 blips/zork	(5 bloops + 3 blips)/zork
 5 bloops 3 blips per zork	(5 bloops + 3 blips)/zork
-# other neighbours lack an operator
 3 blips 5 bloops	MissingOperator: 5
 5 bloops 3 bloops	MissingOperator: 3
 5 bloops 3 zorks	MissingOperator: 3
@@ -19,32 +16,25 @@ du bloops tri blips	2 bloops + 3 blips
 5 blips^2 3 blips^2	MissingOperator: 3
 now 3 zorks	MissingOperator: 3
 (5 bloops) 3 blips	MissingOperator: 3
-# a parenthesis after a value lacks an operator
 5 bloops (3 blips)	MissingOperator: (
 2(3 + 4)	MissingOperator: (
 6/2(1+2)	MissingOperator: (
-# a word may join them
 5 bloops and 3 blips	5 bloops + 3 blips
 1 blorp 5 bloops and 3 blips	1 blorp + 5 bloops + 3 blips
-# a part after the word has the unit before it
 a bloop and a duono	1 bloop + (1 ÷ 2) bloops
 2 bloops and 1/2	2 bloops + (1 ÷ 2) bloops
-# the first unit needs no number before the word
 bloop and 3 blips	1 bloop + 3 blips
 bloop and a duono in blips	1 bloop + (1 ÷ 2) bloops → blips
 bloop kajduono	1 bloop + 0.5 bloops
-# the word joins nothing else
 5 bloops and 3 zorks	Syntax: and
 5 bloops and 3	Syntax: and
 3 blips and 5 bloops	Syntax: and
-# a number after a unit has the part of it that is usual
 5 zorks 3	5 zorks + 3 zorklets
 5 zorks 3 zorklets 2	5 zorks + 3 zorklets + 2 zorklings
 5 zorks 3 in zorklings	5 zorks + 3 zorklets → zorklings
 5zorks30	5 zorks + 30 zorklets
 5 bloops 3	MissingOperator: 3
 5 zorklets 3 zorks	MissingOperator: 3
-# only units with one standard are neighbours
 5 FRB 3 smidge	5 FRB + 3 froblings
 5 drecks 3 smidge/zork	(5 drecks + 3 drecklings)/zork
 5 drecks 3 smidge	5 drecks + 3 drecklings

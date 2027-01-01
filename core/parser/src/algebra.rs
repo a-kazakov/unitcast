@@ -1,0 +1,285 @@
+//! Dimensional checks are performed before any numeric evaluation. Keep
+//! the written sides of a quotient even when its dimension cancels.
+use crate::{*,grammar::Reader,search::Result};
+use std::ops::{Mul,Neg};
+use unitcast_number::{integer,One,Zero,Signed};
+
+#[derive(Clone,Copy,PartialEq,Eq,Debug,Default)]
+pub(crate) enum Kind{#[default] Number,Percent,Quantity,Part,Angle,Date,Time,Moment}
+#[derive(Clone,Default,Debug)]
+pub(crate) struct Shape{
+    pub kind:Kind,
+    pub dim:Dimension,
+    pub above:Vec<Dimension>,
+    pub below:Vec<Dimension>,
+    pub hidden:Option<RateShape>,
+    pub point:bool,
+}
+#[derive(Clone,Debug)]
+pub(crate) struct Value {
+    pub node:Box<Node>,
+    pub shape:Shape,
+    pub units:Vec<UnitFactor>,
+    pub grouped:bool,
+    pub height:usize,
+    pub weight:usize,
+    pub shifted:bool,
+    pub whole_day:bool,
+}
+pub(crate) fn error(reason:Reason,span:Span)->ParseError{ParseError{reason,span}}
+pub(crate) fn incompatible(span:Span)->ParseError{error(Reason::IncompatibleUnits,span)}
+impl Value{
+    pub fn new(kind:Expr,span:Span,shape:Shape)->Self{
+        Self{node:Box::new(Node::new(kind,span)),shape,units:vec![],grouped:false,height:1,weight:1,shifted:false,whole_day:false}
+    }
+    pub fn number(n:Fraction,span:Span)->Self{Self::new(Expr::Number(n,None),span,Shape::default())}
+    pub fn span(&self)->Span{self.node.span}
+    pub fn kind(&self)->Kind{self.shape.kind}
+    pub fn plain(&self)->bool{matches!(self.kind(),Kind::Number|Kind::Percent)}
+    pub fn moment(&self)->bool{matches!(self.kind(),Kind::Date|Kind::Time|Kind::Moment)}
+    pub fn angle(&self)->bool{self.kind()==Kind::Angle||self.kind()==Kind::Quantity&&self.shape.dim.is_none()&&self.shape.below.is_empty()}
+    pub fn part(&self)->bool{self.kind()==Kind::Percent || self.plain()&&self.node.folded().is_some_and(|n|n<Fraction::one())}
+    pub fn sized(mut self,height:usize,weight:usize)->Result<Self>{
+        self.height=height.saturating_add(1);
+        self.weight=weight.saturating_add(1);
+        if self.weight>4096||self.height>512{return Err(error(Reason::TooComplex,self.span()))}
+        Ok(self)
+    }
+    pub fn wrap(mut self,make:impl FnOnce(Box<Node>)->Expr,span:Span)->Result<Self>{
+        self.node=Box::new(Node::new(make(self.node),span));
+        let (height,weight)=(self.height,self.weight);
+        self.grouped=false;
+        self.sized(height,weight)
+    }
+    pub fn negate(mut self,sign:Span)->Result<Self>{
+        let span=sign.union(self.span());
+        match &mut self.node.kind{
+            Expr::Quantity(n,_)|Expr::Timestamp(n)=>{
+                let inner=sign.union(n.span);
+                let prev=std::mem::replace(n,Box::new(Node::number(Fraction::zero(),inner)));
+                **n=Node::new(Expr::Negate(prev),inner);
+                self.node.span=span;
+                let (height,weight)=(self.height,self.weight);
+                self.sized(height,weight)
+            }
+            _ if self.moment()||self.shape.point=>Err(incompatible(span)),
+            _=>self.wrap(Expr::Negate,span)
+        }
+    }
+}
+impl Shape{
+    pub fn of(kind:Kind)->Self{Self{kind,..Default::default()}}
+    pub fn quantity(dim:Dimension)->Self{Self{above:vec![dim.clone()],dim,kind:Kind::Quantity,..Default::default()}}
+    pub fn rate(&self)->bool{!self.below.is_empty()||self.hidden.is_some()}
+    pub fn raised(&self,n:&Fraction)->Self{
+        if n.is_zero(){return Self::default()}
+        let (above,below)=if n.is_negative(){(&self.below,&self.above)}else{(&self.above,&self.below)};
+        let raised=|list:&[Dimension]|list.iter().map(|d|d.power(&n.abs())).collect();
+        Self{dim:self.dim.power(n),above:raised(above),below:raised(below),kind:self.kind,..Default::default()}
+    }
+    fn product(&self,other:&Self,divide:bool)->Self{
+        let rhs=if divide{other.raised(&integer(-1))}else{other.clone()};
+        let dim=self.dim.product(&rhs.dim);
+        let mut above=self.above.clone();
+        let mut below=self.below.clone();
+        let remaining=|new:&[Dimension],old:&mut Vec<Dimension>|{
+            let mut added=Vec::new();
+            for d in new{
+                if let Some(index)=old.iter().position(|v|v==d){old.remove(index);}
+                else{added.push(d.clone())}
+            }
+            added
+        };
+        let more=remaining(&rhs.above,&mut below);
+        let less=remaining(&rhs.below,&mut above);
+        above.extend(more);below.extend(less);
+        if divide&&other.below.is_empty(){
+            for d in other.above.iter().filter(|d|!d.is_none()&&self.above.contains(d)){
+                above.push(d.clone());below.push(d.clone());
+            }
+        }
+        if above.len().saturating_add(below.len())>8{return if dim.is_none(){Self::default()}else{Self::quantity(dim)}}
+        let kind=if dim.is_none()&&!above.iter().chain(&below).any(Dimension::is_none){Kind::Number}else{Kind::Quantity};
+        Self{dim,above,below,kind,..Default::default()}
+    }
+    fn sides(&self)->(Vec<Dimension>,Vec<Dimension>){
+        if let Some(rate)=&self.hidden{return(vec![rate.numerator.clone()],vec![rate.denominator.clone()])}
+        if self.below.is_empty(){(vec![self.dim.clone()],vec![Dimension::default()])}else{(self.above.clone(),self.below.clone())}
+    }
+}
+impl Parser {
+    pub(crate) fn shape(&self,factors:&[UnitFactor])->Shape{
+        let mut shape=Shape::of(Kind::Quantity);
+        for factor in factors{
+            let Some(u)=self.data.units.get(&factor.id)else{continue};
+            let power=integer(i64::from(factor.exponent));
+            shape.dim=shape.dim.product(&u.dimension.power(&power));
+            let (above,below)=if factor.exponent>0{(&mut shape.above,&mut shape.below)}else{(&mut shape.below,&mut shape.above)};
+            if let Some(r)=u.rate.as_ref().filter(|r|r.written){
+                above.push(r.numerator.power(&power.abs()));
+                below.push(r.denominator.power(&power.abs()))
+            }else{above.push(u.dimension.power(&power.abs()))}
+            if factors.len()==1&&factor.exponent==1{
+                shape.point=u.arbitrary_zero;
+                shape.hidden=u.rate.clone().filter(|r|!r.written);
+            }
+        }
+        shape
+    }
+}
+fn matches_side(side:&[Dimension],dim:&Dimension)->bool{
+    !side.is_empty()&&(side.contains(dim)||side.iter().fold(Dimension::default(),|d,a|d.product(a))==*dim)
+}
+impl Reader<'_>{
+    pub fn facts(&self,l:&Value,r:&Value)->Facts{
+        let left=&l.shape;
+        let right=&r.shape;
+        let (left_above,left_below)=left.sides();
+        let (right_above,right_below)=right.sides();
+        let sides=|d:&Dimension|(matches_side(&right_above,d),matches_side(&right_below,d));
+        let whole=sides(&left.dim);
+        let factors=(left.above.iter().any(|d|right_above.contains(d)),left.above.iter().any(|d|right_below.contains(d)));
+        let (numerator,denominator)=if factors==(false,false)||left.below.is_empty()&&whole!=(false,false){whole}else{factors};
+        let same_id=|above:bool|l.units.iter().any(|a|a.exponent>0&&r.units.iter().any(|b|b.id==a.id&&(b.exponent>0)==above));
+        let left_unit=l.units.last().and_then(|u|self.parser.data.units.get(&u.id));
+        let right_unit=r.units.first().and_then(|u|self.parser.data.units.get(&u.id));
+        let descending=!l.grouped&&left_unit.zip(right_unit).is_some_and(|(a,b)|a.dimension==b.dimension&&a.standard==b.standard&&a.size_rank>b.size_rank)
+            &&r.units.first().is_some_and(|f|f.exponent==1)&&r.units.iter().skip(1).all(|f|f.exponent<0);
+        Facts{
+            left_plain:l.plain(),right_plain:r.plain(),left_percent:l.kind()==Kind::Percent,right_percent:r.kind()==Kind::Percent,
+            left_part:l.part(),right_part:r.part(),left_moment:l.moment(),right_moment:r.moment(),left_day:l.kind()==Kind::Date,right_clock:r.kind()==Kind::Time,
+            left_rate:left.rate(),right_rate:right.rate(),left_written:!left.below.is_empty(),right_written:!right.below.is_empty(),
+            cancels:left.rate()&&(matches_side(&left_below,&right.dim)||right.above.iter().any(|d|left_below.contains(d))),
+            reverse_cancels:right.rate()&&denominator,
+            written_cancels:matches_side(&left.below,&right.dim),
+            numerator,denominator,exact_above:same_id(true),exact_below:same_id(false),
+            reverse_numerator:matches_side(&left_above,&right.dim),same:left.dim==right.dim,side:self.parser.dimensions.contains(&right.dim.product(&right.dim)),
+            descending,part_available:!l.grouped&&left_unit.is_some_and(|u|u.part.is_some())
+        }
+    }
+    pub fn attach(&mut self,mut value:Value,units:Vec<UnitFactor>,part:bool,count:&Fraction)->Result<Value>{
+        let span=units.iter().fold(value.span(),|s,f|s.union(f.span));
+        if value.kind()==Kind::Angle{return self.convert(value,Target::Unit(units),span)}
+        if !value.plain()||value.moment(){return Err(incompatible(span))}
+        if !count.is_one(){
+            let Some(n)=value.node.folded()else{return Err(incompatible(span))};
+            value=Value::number(n.mul(count),span);
+        }
+        value.shape=self.parser.shape(&units);
+        if part{value.shape.kind=Kind::Part}
+        value.units=units.clone();
+        value.wrap(|n|Expr::Quantity(n,units),span)
+    }
+    pub fn per_unit(&mut self,mut value:Value,units:Vec<UnitFactor>)->Result<Value>{
+        let span=units.iter().fold(value.span(),|s,f|s.union(f.span));
+        if value.moment()||value.kind()==Kind::Part{return Err(incompatible(span))}
+        if value.plain(){return self.attach(value,units,false,&Fraction::one())}
+        let shape=self.parser.shape(&units);
+        value.shape=value.shape.product(&shape,false);
+        value.shape.kind=Kind::Quantity;
+        value.units.extend(units.clone());
+        if let Expr::Quantity(_,u)|Expr::PerUnit(_,u)=&mut value.node.kind{
+            u.extend(units);value.node.span=span;Ok(value)
+        }else{value.wrap(|n|Expr::PerUnit(n,units),span)}
+    }
+    pub fn binary(&mut self,operator:Operator,mut l:Value,mut r:Value)->Result<Value>{
+        let span=l.span().union(r.span());
+        if l.moment()||r.moment(){return self.moment_operation(operator,l,r)}
+        let add=matches!(operator,Operator::Add|Operator::Subtract);
+        if !add&&(l.shape.point||r.shape.point||l.kind()==Kind::Part||r.kind()==Kind::Part){return Err(incompatible(span))}
+        if add&&r.kind()==Kind::Percent&&l.kind()!=Kind::Percent{
+            if l.shape.point||l.weight.saturating_mul(2)>4096{return Err(incompatible(span))}
+            r=self.binary(Operator::Multiply,r,l.clone())?;
+        }
+        self.adjust_angles(operator,&mut l,&mut r)?;
+        let shape=match operator{
+            Operator::Add|Operator::Subtract=>{
+                if l.shape.dim!=r.shape.dim{return Err(incompatible(span))}
+                if l.kind()==Kind::Part||r.kind()==Kind::Part{
+                    let other=if l.kind()==Kind::Part{&r}else{&l};
+                    if other.plain()||other.shape.rate(){return Err(incompatible(span))}
+                    other.shape.clone()
+                }else if l.kind()==Kind::Percent&&r.kind()!=Kind::Percent{Shape::default()}else{l.shape.clone()}
+            }
+            Operator::Power=>{
+                if !r.plain(){return Err(incompatible(span))}
+                if l.plain(){Shape::default()}else{l.shape.raised(&r.node.folded().ok_or_else(||incompatible(span))?)}
+            }
+            Operator::Multiply|Operator::Divide=>{
+                if l.kind()==Kind::Angle&&r.plain(){l.shape.clone()}
+                else if r.kind()==Kind::Angle&&l.plain()&&operator==Operator::Multiply{r.shape.clone()}
+                else{l.shape.product(&r.shape,operator==Operator::Divide)}
+            }
+        };
+        let mut units=l.units;
+        if !add&&operator!=Operator::Power{
+            units.extend(r.units.into_iter().map(|mut f|{if operator==Operator::Divide{f.exponent=f.exponent.saturating_neg()}f}));
+            if operator==Operator::Multiply{
+                let mut kept:Vec<UnitFactor>=Vec::new();
+                for f in units{
+                    let dim=self.parser.data.units.get(&f.id).map(|u|&u.dimension);
+                    if let Some(i)=kept.iter().position(|a|a.exponent==f.exponent.saturating_neg()&&self.parser.data.units.get(&a.id).map(|u|&u.dimension)==dim){kept.remove(i);}
+                    else{kept.push(f)}
+                }
+                units=kept;
+            }
+        }
+        let mut result=Value::new(Expr::Binary(operator,l.node,r.node),span,shape).sized(l.height.max(r.height),l.weight.saturating_add(r.weight))?;
+        result.units=units;
+        Ok(result)
+    }
+    pub fn apply(&mut self,action:Action,mut left:Value,mut right:Value)->Result<Value>{
+        use Action::*;
+        let span=left.span().union(right.span());
+        let operator=match action{
+            Skip=>return Err(error(Reason::MissingOperator,right.span())),
+            Reject=>return Err(incompatible(span)),
+            Add=>Operator::Add,
+            Subtract=>Operator::Subtract,
+            ReverseSubtract=>return self.binary(Operator::Subtract,right,left),
+            Divide=>Operator::Divide,
+            ReverseDivide=>return self.binary(Operator::Divide,right,left),
+            Multiply=>Operator::Multiply,
+            Choose|Modulo=>return self.call(if action==Choose{Function::Combinations}else{Function::Modulo},vec![left,right],span,span),
+            UnitPrice=>{
+                self.penalty=self.penalty.saturating_add(100_000);
+                let mut below=left.units.clone();
+                for unit in &mut below{unit.exponent=unit.exponent.saturating_neg()}
+                right=self.per_unit(right,below)?;
+                Operator::Multiply
+            }
+            Join=>{
+                let below=right.units.split_off(1.min(right.units.len()));
+                if let Expr::Quantity(_,units)=&mut right.node.kind{units.truncate(1)}
+                right.shape=self.parser.shape(&right.units);
+                let units=right.units.clone();
+                let mut sum=self.binary(Operator::Add,left,right)?;
+                sum.units=units;
+                return if below.is_empty(){Ok(sum)}else{self.per_unit(sum,below)}
+            }
+            Smaller|FractionalPart=>{
+                let unit=left.units.last().ok_or_else(||incompatible(span))?;
+                let id=if action==Smaller{
+                    self.parser.data.units.get(&unit.id).and_then(|u|u.part.as_ref()).ok_or_else(||incompatible(span))?
+                }else{&unit.id};
+                let factor=UnitFactor::new(id,1,right.span());
+                right=self.attach(right,vec![factor],false,&Fraction::one())?;
+                return self.apply(Join,left,right)
+            }
+            EqualSides=>{
+                if !left.grouped{left=self.attach(left,right.units.clone(),false,&Fraction::one())?}
+                Operator::Multiply
+            }
+            Decrease|Increase|ReverseDecrease|ReverseIncrease=>{
+                if matches!(action,Decrease|Increase){std::mem::swap(&mut left,&mut right)}
+                if right.kind()!=Kind::Percent&&right.part(){
+                    right=self.binary(Operator::Multiply,right,left.clone())?
+                }
+                if matches!(action,Decrease|ReverseDecrease){Operator::Subtract}else{Operator::Add}
+            }
+            Range=>return self.range(left,right),
+            CombineMoment=>return self.combine_moment(left,right)
+        };
+        self.binary(operator,left,right)
+    }
+}

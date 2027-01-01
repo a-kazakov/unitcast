@@ -1,40 +1,28 @@
-# a unit after per is a part of the unit
 5 blips per zork	5 blips/zork
 5 glims per blip per zork	5 glims/blip/zork
 7 blips/zork per zork	7 blips/zork/zork
 5 blips/zork in bloops per zorklet	5 blips/zork → bloops/zorklet
-# a quantity cancels a written denominator
 5 ¤/zork per 3 zorklets	5 FRB/zork × 3 zorklets
 ¤5/zork per 3 zorklets	5 FRB/zork × 3 zorklets
 (2 blips/zork + 3 bloops/zork) per 1 zork	(2 blips/zork + 3 bloops/zork) × 1 zork
 2 dollops/9 bloops per 3 blips	2 dollops/9 bloops × 3 blips
-# a quantity divides if there is nothing to cancel
 6 blips per 2 zorks	6 blips ÷ 2 zorks
 6 per 2 zorks	6 ÷ 2 zorks
 5 blips/zork per 2 glims	5 blips/zork ÷ 2 glims
-# an implied denominator is not written
 5 hums per 2 zorks	5 hums ÷ 2 zorks
-# two units of one dimension ask for their ratio
 blips per bloop	1 bloop → blips
 2 * blips per blorp	2 × (1 blorp → blips)
-# the ratio has the unit on its left
 blips per blorp + 1	IncompatibleUnits: blips per blorp + 1
-# two units of different dimensions are not a ratio
 blips per zork	Syntax: blips
-# a side without a unit is incompatible
 6 blips per 2	IncompatibleUnits: 6 blips per 2
 now per 2 zorks	IncompatibleUnits: now per 2 zorks
-# nothing after per
 5 blips per	Incomplete: per
 ¤5/zork per	Incomplete: per
-# a denominator of the same dimension is cancelled too
 60 blips/2 bloops per 6 bloops	60 blips ÷ 2 bloops × 6 bloops
 60 blips/bloop per 6 bloops	60 blips/bloop × 6 bloops
 60 blips/2 bloops/3 zorks per 6 bloops	60 blips ÷ 2 bloops ÷ 3 zorks × 6 bloops
-# a word with a number in it is no form of an answer
 gribble per FRB	1000 FRB/FRB
 FRB per gribble	1000 FRB → FRB
-# a slash between two units at the beginning
 bloops/blip	1 blip → bloops
 bloop / blip	1 blip → bloops
 bloops/zork	Syntax: bloops

@@ -1,15 +1,10 @@
-# a named base and a numbered one
 100 in dozenal	100 → base 12
 100 to base 7	100 → base 7
 0xff in base 10	0xff → base 10
-# only numbers have digits
 3 blips in dozenal	IncompatibleUnits: 3 blips in dozenal
 now in dozenal	IncompatibleUnits: now in dozenal
-# an impossible base
 100 in base 1	InvalidNumber: base 1
 100 in base 37	InvalidNumber: base 37
 100 in base 99999999999	InvalidNumber: base 99999999999
-# a base without a number
 100 in base	Syntax: base
-# a percentage is a number
 5% in base 7	5% → base 7

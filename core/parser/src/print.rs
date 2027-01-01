@@ -134,8 +134,8 @@ fn level(kind: &Expr) -> u8 {
         _ => 7,
     }
 }
-fn sign(op: Operator) -> &'static str {
-    match op {
+fn sign(operator: Operator) -> &'static str {
+    match operator {
         Operator::Add => " + ",
         Operator::Subtract => " − ",
         Operator::Multiply => " × ",
@@ -151,12 +151,12 @@ impl LocaleData {
             .filter(|_| group && size >= 5 && !digits.chars().any(char::is_alphabetic));
         let mut out = String::new();
         for (index, c) in digits.char_indices() {
-            if let Some(sep) = group
+            if let Some(separator) = group
                 && index > 0
                 && index < size
                 && size.saturating_sub(index).is_multiple_of(3)
             {
-                out.push(sep)
+                out.push(separator)
             }
             out.push(if c == '.' { self.decimal_separator } else { c })
         }
@@ -398,10 +398,10 @@ impl Writer<'_> {
                 }
             }
             Expr::Date(day) => self.segment(&self.date(*day), n.span),
-            Expr::Moment(dt, z) => {
+            Expr::Moment(moment, z) => {
                 let text = self
                     .words
-                    .moment(&self.date(dt.date()), &self.time(dt.time()));
+                    .moment(&self.date(moment.date()), &self.time(moment.time()));
                 self.segment(&text, n.span);
                 self.put(" ");
                 self.zone(z);
@@ -453,13 +453,13 @@ impl Writer<'_> {
                 self.node(value, level(&value.kind) < 6, arg);
                 self.units(list, UnitPlace::Each, false, false, arg)
             }
-            Expr::Binary(op, l, r) => {
+            Expr::Binary(operator, l, r) => {
                 let strength = level(&n.kind);
-                let power = *op == Operator::Power;
+                let power = *operator == Operator::Power;
                 self.node(l, level(&l.kind) < if power { 7 } else { strength }, arg);
-                self.put(sign(*op));
+                self.put(sign(*operator));
                 let right = level(&r.kind);
-                let divided = *op == Operator::Divide
+                let divided = *operator == Operator::Divide
                     && matches!(&r.kind,Expr::Quantity(_,u) if u.iter().all(|f|f.exponent<0));
                 let wrap = right == 4
                     || right <= strength

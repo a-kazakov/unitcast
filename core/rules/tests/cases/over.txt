@@ -1,10 +1,7 @@
-# it cancels a denominator
 ¤5/zork over 3 zorklets	5 FRB/zork × 3 zorklets
 5 hums over 3 zorks	5 hums × 3 zorks
 (¤5 + 3 froblings)/zork over 3 zorks	(5 FRB + 3 froblings)/zork × 3 zorks
-# it divides if there is nothing to cancel
 300 blips over 5 zorks	300 blips ÷ 5 zorks
 6 over 3	6 ÷ 3
-# nothing to divide
 now over 3 zorks	IncompatibleUnits: now over 3 zorks
 5 blips over	Incomplete: over

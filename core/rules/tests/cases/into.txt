@@ -1,9 +1,5 @@
-# it converts
 5 bloops into blips	5 bloops → blips
 1 blip + 5 bloops into blorps	1 blip + 5 bloops → blorps
-# the dimensions differ
 5 bloops into zorks	IncompatibleUnits: 5 bloops into zorks
-# it never divides
 6 blips into 2 zorks	MissingOperator: 2
-# nothing after into
 5 bloops into	Incomplete: into

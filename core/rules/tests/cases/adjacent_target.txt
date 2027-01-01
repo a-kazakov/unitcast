@@ -1,35 +1,26 @@
-# a unit at the end is a target
 5 bloops blips	5 bloops → blips
 ¤50 froblings	50 FRB → froblings
 5 bloops + 3 blips blorps	5 bloops + 3 blips → blorps
 5 bloops 3 blips blorps	5 bloops + 3 blips → blorps
 (¤20 + 10 froblings)/zork froblings/zork	(20 FRB + 10 froblings)/zork → froblings/zork
-# whatever has a meaning already keeps it
 5 bloops 3 blips	5 bloops + 3 blips
 5 heavy dax	5 heavy daxes
 5 bloops in in	5 bloops → blips
-# a unit after a number belongs to it even if that is an error
 6 bloops/blorp at 2 bloops/1 blip	IncompatibleUnits: 6 bloops/blorp at 2 bloops/1 blip
-# a word for a conversion is a unit if it ends the query and fits
 5 bloops in	5 bloops → blips
 5 bloops + 3 blips in	5 bloops + 3 blips → blips
 5 bloops in blorps	5 bloops → blorps
 5 bloops 3 in	5 bloops + 3 blips
 5 zorks in	Incomplete: in
 5 bloops to	Incomplete: to
-# a unit of another dimension is no target
 5 bloops zorks	Syntax: zorks
 5 bloops zorks/blip	Syntax: zorks
 5 bloops blips + 3 blips	Syntax: blips
-# a number has no unit to convert
 5 blips	5 blips
 now blips	Syntax: blips
-# every other target needs no word either
 5 blips/zork zorks/blip	5 blips/zork → zorks/blip
 noon home far away	Dudeka 29, 2026, 12:00 late home → far away
 now unix	Dudeka 29, 2026, 9:36 late home → unix
 255 base 16	255 → base 16
-# a word for hundredths belongs to the number before it
 20% on 5	5 + 20% × 5
-# a percentage is no target without a word
 20% on 5%	IncompatibleUnits: 20% on 5%

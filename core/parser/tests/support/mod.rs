@@ -231,10 +231,10 @@ pub fn data() -> ParserData {
         }
         data.spellings.push(entry);
     }
-    for (word, op) in [("plus", Operator::Add), ("shared among", Operator::Divide)] {
+    for (word, operator) in [("plus", Operator::Add), ("shared among", Operator::Divide)] {
         language.operators.push(OperatorWord {
             phrase: word.into(),
-            operator: op,
+            operator: operator,
         });
     }
     for (name, function) in [

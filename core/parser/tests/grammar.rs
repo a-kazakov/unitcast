@@ -82,7 +82,7 @@ fn notation() {
 #[test]
 fn token_boundaries() {
     let p = parser();
-    for row in include_str!("cases/tokens.tsv").lines() {
+    for row in include_str!("cases/lexing.tsv").lines() {
         let mut parts = row.split('\t');
         let locale = parts.next().unwrap();
         let mut q = query(parts.next().unwrap());

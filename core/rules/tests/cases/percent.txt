@@ -1,9 +1,7 @@
-# of multiplies
 20% of 80	20% × 80
 20 percent of 80 blips	20% × 80 blips
 0.5 of 80 blips	0.5 × 80 blips
 10% of 20% of 50	10% × (20% × 50)
-# off takes a part or an amount away
 20% off 80 blips	80 blips − 20% × 80 blips
 80 blips off 20%	80 blips − 20% × 80 blips
 2 bloops off 20% off 80 bloops	80 bloops − 20% × 80 bloops − 2 bloops
@@ -12,24 +10,18 @@
 5% off 20%	20% − 5%
 80 blips 20% off	80 blips − 20% × 80 blips
 80 blips + 20 blips - 20% off	80 blips + 20 blips − 20% × (80 blips + 20 blips)
-# on adds a part
 20% on 80 blips	80 blips + 20% × 80 blips
-# they bind to the next value only
 20% off ¤80 + ¤10	80 FRB − 20% × 80 FRB + 10 FRB
 20% of 80 * 2	20% × 80 × 2
-# a percentage after a sign is a part of the left side
 80 + 10%	80 + 10% × 80
 80 blips - 10%	80 blips − 10% × 80 blips
 100 + 10% - 10%	100 + 10% × 100 − 10% × (100 + 10% × 100)
-# percentages add up
 10% + 20%	10% + 20%
 5% + 3	5% + 3
 20% - 5%	20% − 5%
-# a percentage can be a factor and a target
 80 * 110%	80 × 110%
 3 blips / 2 bloops in %	3 blips ÷ 2 bloops → %
 (1 + 1)%	(1 + 1)%
-# other operands are incompatible
 3 blips of 80	IncompatibleUnits: 3 blips of 80
 3 blips on 80 blips	IncompatibleUnits: 3 blips on 80 blips
 20% on 5%	IncompatibleUnits: 20% on 5%
@@ -37,15 +29,12 @@
 20% of now	IncompatibleUnits: 20% of now
 20% off now	IncompatibleUnits: 20% off now
 now + 5%	IncompatibleUnits: now + 5%
-# nothing after the word
 20% of	Incomplete: of
 20% off	Incomplete: off
 20% on	Incomplete: on
-# a percentage is a number inside a function
 squareroot(25%)	squareroot(25%)
 sine(50%)	sine(50% × 1 whirl)
 sine(50% × 1 whirl)	sine(50% × 1 whirl)
-# a number below one is a part of the base
 duono off 80 blips	80 blips − 1 ÷ 2 × 80 blips
 0.5 off 80	80 − 0.5 × 80
 3 off 80	80 − 3

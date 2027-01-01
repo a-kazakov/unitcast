@@ -1,10 +1,7 @@
-# the rest of a division binds like a division
 17 modulo 5	modulo(17, 5)
 1 + 2 * 7 modulo 4	1 + modulo(2 × 7, 4)
 -7 modulo 2^3	modulo(−7, 2^3)
 10 blips modulo 3 blips	modulo(10 blips, 3 blips)
 modulo(17, 5)	modulo(17, 5)
-# both sides have the same dimension
 10 blips modulo 3	IncompatibleUnits: 10 blips modulo 3
-# nothing after the word
 10 modulo	Incomplete: modulo

@@ -1,0 +1,139 @@
+use crate::{*,algebra::*,grammar::Reader,lexicon::Sense,search::Result};
+use std::ops::{Add,Mul};
+use unitcast_number::{One,Zero,CheckedDiv,integer,decimal};
+use NumberWordKind as K;
+use Production::*;
+
+impl Reader<'_>{
+    fn fraction(&mut self,mixed:bool)->Result<Option<Value>>{
+        let Some(first)=self.word()else{return Ok(None)};
+        let span=first.token.span;
+        if let TokenKind::Fraction(a,b)=first.token.kind{
+            self.step();
+            return self.binary(Operator::Divide,Value::number(integer(i64::from(a)),span),Value::number(integer(i64::from(b)),span)).map(Some)
+        }
+        let (Some(x),Some(slash),Some(rhs))=(first.token.value(),self.get(1),self.get(2))else{return Ok(None)};
+        if !x.is_integer()||slash.space||rhs.space||slash.token.text!="/"{return Ok(None)}
+        let Some(y)=rhs.token.value().filter(|n|n.is_integer())else{return Ok(None)};
+        if mixed&&!y.is_zero()&&x>=y{return Ok(None)}
+        if !mixed {
+            if self.as_exponent{return Ok(None)}
+            let chained=self.at.checked_sub(1).and_then(|i|self.words.get(i)).is_some_and(|prev|prev.token.text=="/"&&!prev.space||prev.token.text=="-"&&self.at>=2&&self.words.get(self.at.saturating_sub(2)).is_some_and(|t|t.token.text=="/"));
+            let blocked=self.get(3).is_some_and(|next|matches!(next.token.text.as_str(),"^"|"!"|"/")||matches!(next.token.kind,TokenKind::Exponent(_))||next.alt.uses.iter().any(|s|matches!(s,Sense::Suffix(_)|Sense::Scale(_)))||next.alt.has(|r|matches!(r,Percentage))&&!next.space||next.alt.uses.iter().any(|s|matches!(s,Sense::Constant(_)|Sense::Function(_))));
+            if chained||blocked{return Ok(None)}
+        }
+        self.at=self.at.saturating_add(3);
+        self.binary(Operator::Divide,Value::number(x.clone(),span),Value::number(y.clone(),rhs.token.span)).map(Some)
+    }
+    pub fn read_number(&mut self)->Result<Option<Value>>{
+        let Some(first)=self.word()else{return Ok(None)};
+        let span=first.token.span;
+        let mixed=self.default(|r|matches!(r,MixedNumeral));
+        let words=self.default(|r|matches!(r,WrittenNumeral));
+        let leading=self.has(|r|matches!(r,ImpliedOne));
+        if !matches!(first.token.kind,TokenKind::Fraction(..)|TokenKind::Number(_))&&!words{return Ok(None)}
+        if leading {
+            if !self.get(1).and_then(|w|w.alt.number_word()).is_some_and(|n|matches!(n.kind,K::Hundred|K::Dozen|K::Scale|K::Myriad|K::Fraction)){return Ok(None)}
+            self.step();
+        }
+        let mut value=if mixed&&let Some(v)=self.fraction(false)?{v}
+        else if let TokenKind::Number(n)=&first.token.kind {
+            self.step();
+            let written=first.token.text.strip_suffix('.').unwrap_or(&first.token.text);
+            Value::new(Expr::Number(n.clone(),Some(written.to_owned())),span,Shape::default())
+        }else if !words||self.word().and_then(|w|w.alt.number_word()).is_none(){return Ok(None)}
+        else{Value::number(Fraction::one(),span)};
+        let mut standalone=matches!(first.token.kind,TokenKind::Number(_)|TokenKind::Fraction(..));
+        let mut group=value.node.folded().unwrap_or_default();
+        let mut total=Fraction::zero();
+        let mut previous=None;
+        let mut last_multiple=Fraction::one();
+        let mut last_large=None;
+        let mut short=None;
+        if mixed&&group.is_integer(){
+            let saved=self.at;
+            if self.has(|r|matches!(r,TargetList)){self.step()}
+            if let Some(part)=self.fraction(true)?{value=self.binary(Operator::Add,value,part)?;group=value.node.folded().unwrap_or_default()}
+            else{self.at=saved}
+        }
+        while words{
+            let saved=self.at;
+            let conjunction=self.has(|r|matches!(r,TargetList));
+            if conjunction||self.is("-")&&!self.word().is_some_and(|w|w.space)&&previous==Some(K::Ten){self.step()}
+            if self.has(|p|matches!(p,PartSuffix))&&(standalone||previous.is_some()){
+                self.step();
+                let half=last_multiple.checked_div(&integer(2)).unwrap_or_default();
+                group=group.add(half);
+                value=Value::number(group.clone().add(&total),self.from(span));
+                continue
+            }
+            let article=self.has(|r|matches!(r,ImpliedOne));
+            if article{self.step()}
+            let Some(w)=self.word()else{self.at=saved;break};
+            let word=w.alt.number_word();
+            let (kind,n)=if let Some(n)=word{(n.kind,n.value.clone())}
+                else if let Some(digits)=w.token.value()&&matches!(previous,Some(K::Scale|K::Hundred|K::Myriad)){(K::Unit,digits.clone())}
+                else{self.at=saved;break};
+            let scale=matches!(kind,K::Scale|K::Myriad|K::Dozen|K::Hundred);
+            if article&&!conjunction&&!matches!(value.node.kind,Expr::Binary(Operator::Divide,..)){self.at=saved;break}
+            if kind==K::Fraction{
+                self.step();
+                let numerator=if conjunction{last_multiple.clone()}else if previous.is_some()||standalone{group.clone()}else{Fraction::one()};
+                let ratio=self.binary(Operator::Divide,Value::number(numerator,span),Value::number(n,w.token.span))?;
+                value=if conjunction{self.binary(Operator::Add,value,ratio)?}else{ratio};
+                group=value.node.folded().unwrap_or_default();
+                standalone=true;
+                previous=Some(kind);
+                continue
+            }
+            if scale{
+                if kind==K::Scale&&last_large.as_ref().is_some_and(|v|v<=&n){self.at=saved;break}
+                if standalone&&matches!(value.node.kind,Expr::Binary(..)){
+                    self.step();
+                    value=self.binary(Operator::Multiply,value,Value::number(n,w.token.span))?;
+                    break
+                }
+                if previous.is_none()&&!standalone||group.is_zero()&&!standalone{group=Fraction::one()}
+                if group.numer().bits()>33000||n.numer().bits()>33000{return Err(error(Reason::TooComplex,self.from(span)))}
+                group=group.mul(&n);
+                if kind==K::Myriad{
+                    total=total.mul(&n).add(&group);group=Fraction::zero()
+                }else if kind==K::Scale{
+                    total=total.add(&group);group=Fraction::zero();last_large=Some(n.clone())
+                }
+                last_multiple=n;
+                short=w.alt.roles().find_map(|(r,v)|if matches!(r,ShortDigits){v}else{None});
+            }else if previous.is_none()&&!standalone{group=n}
+            else if matches!(previous,Some(K::Scale|K::Myriad|K::Hundred|K::Hundreds))||previous==Some(K::Ten)&&kind==K::Unit&&n>integer(0)&&n<integer(10){
+                let width=if word.is_some(){n.to_integer().to_string().len()}else{w.token.text.len()};
+                let followed=self.get(1).and_then(|w|w.alt.number_word()).is_some();
+                let trailing=short.take().is_some_and(|digits|width<=digits as usize);
+                let add=if trailing&&!conjunction&&!followed&&kind==K::Unit{
+                    n.mul(&last_multiple).checked_div(&integer(10).pow(width as i32)).unwrap_or_default()
+                }else{n};
+                group=group.add(add)
+            }else{self.at=saved;break}
+            self.step();previous=Some(kind);standalone=false;
+            value=Value::number(group.clone().add(&total),self.from(span));
+        }
+        if self.has(|r|matches!(r,DecimalMark)){
+            let point=self.span();self.step();
+            let mut digits=String::from("0.");
+            while let Some(n)=self.word().and_then(|w|w.alt.number_word()).filter(|n|n.value<integer(10)){
+                digits.push_str(&n.value.to_integer().to_string());self.step()
+            }
+            if digits.len()==2{return Err(error(Reason::Syntax,point))}
+            let extra=decimal(&digits).map_err(|_|error(Reason::InvalidNumber,point))?;
+            value=Value::number(value.node.folded().unwrap_or_default().add(extra),self.from(span))
+        }
+        if let Some(suffix)=self.word().and_then(|w|w.alt.uses.iter().find_map(|s|if let Sense::Scale(n)=s{Some(n)}else{None})){
+            let next=self.get(1).is_some_and(|n|n.alt.unit.is_some());
+            let prefix=self.at.checked_sub(2).and_then(|i|self.words.get(i)).is_some_and(|n|n.alt.unit.is_some());
+            if suffix.stands_alone||next||prefix{
+                self.step();
+                value=Value::number(value.node.folded().unwrap_or_default().mul(&suffix.factor),self.from(span));
+            }
+        }
+        Ok(Some(value))
+    }
+}

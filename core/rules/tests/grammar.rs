@@ -283,12 +283,12 @@ fn choices_and_habits() {
 fn competing_languages() {
     let mut d = data();
     let example = d.languages.remove(0);
-    for (code, op, n) in [("north", "per", 1000), ("south", "by", 1_000_000)] {
+    for (code, operator, n) in [("north", "per", 1000), ("south", "by", 1_000_000)] {
         let mut w = example.clone();
         w.code = code.into();
         w.roles.push(RoleWord {
             phrase: "pa".into(),
-            role: op.into(),
+            role: operator.into(),
             ..Default::default()
         });
         if code == "south" {

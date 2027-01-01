@@ -1,4 +1,3 @@
-# a duration can still be subtracted
 sunhoro 3 early - 30 zorks	Dudeka 29, 2026, 9:00 early home − 30 zorks
 5 zorks - 1:30	5 zorks − (1 zork + 30 zorklets)
 5 zorkosune - 2 zorkosune	5 zorks − 2 zorks
