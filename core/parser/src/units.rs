@@ -918,6 +918,20 @@ impl<'a> Reader<'a> {
                 {
                     let factors = Self::combined_factors([(&value.units, 1)])
                         .ok_or_else(|| error(Reason::TooComplex, span))?;
+                    // Retaining a divisor must not force two identical
+                    // spellings in a cancelled ratio to mean different units.
+                    if value.plain()
+                        && let [a, b] = factors.as_slice()
+                        && a.span != b.span
+                        && a.span.text(&self.query.text) == b.span.text(&self.query.text)
+                        && !self
+                            .query
+                            .choices
+                            .iter()
+                            .any(|choice| choice.span == a.span || choice.span == b.span)
+                    {
+                        return Err(incompatible(span));
+                    }
                     let single = factors.iter().filter(|u| u.exponent > 0).count() == 1;
                     let below: Vec<_> = factors
                         .iter()

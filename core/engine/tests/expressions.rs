@@ -289,7 +289,12 @@ fn parentheses_distinguish_a_function_from_a_currency_prefix() {
 fn a_partial_target_retains_only_an_uncancelled_divisor() {
     let app = engine(&["en"], "en");
     let context = request("en");
-    for query in ["1 h/h in seconds", "1h30m an hour in seconds"] {
+    for query in [
+        "1 h/h in seconds",
+        "1h30m an hour in seconds",
+        "25 mm / 200 mm in in",
+        "25 mm / 200 mm in inches",
+    ] {
         assert_eq!(
             app.answer(query, &context).error.map(|e| e.reason),
             Some(unitcast::Reason::IncompatibleUnits),
@@ -300,5 +305,14 @@ fn a_partial_target_retains_only_an_uncancelled_divisor() {
     assert_eq!(
         answer.parsed.unwrap().text,
         "(1 hour + 30 minutes)/day → seconds/day"
+    );
+}
+
+#[test]
+fn differently_cased_prefixes_preserve_a_written_rate() {
+    let a = engine(&["en"], "en").answer("25 mm / 200 Mm in inches", &request("en"));
+    assert_eq!(
+        a.parsed.unwrap().text,
+        "25 millimeters ÷ 200 megameters → inches/megameter"
     );
 }
