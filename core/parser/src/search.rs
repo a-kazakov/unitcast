@@ -262,6 +262,7 @@ impl Parser {
             }
         }
         let (_, mut parsed) = best.ok_or_else(|| failure.map_or(large, |f| f.error))?;
+        let mut comparisons = BTreeMap::new();
         for word in &mut parsed.ambiguous_words {
             if let Some(alive) = menus.get(&word.span) {
                 word.options
@@ -282,7 +283,11 @@ impl Parser {
                 r == &word.selected
                     || meanings
                         .get(&(word.span, r.clone()))
-                        .is_none_or(|(_, tree)| !tree.same_meaning(&parsed.tree))
+                        .is_none_or(|(_, tree)| {
+                            !*comparisons
+                                .entry(Rc::as_ptr(tree))
+                                .or_insert_with(|| tree.same_meaning(&parsed.tree))
+                        })
             });
         }
         parsed.ambiguous_words.retain(|w| w.options.len() > 1);

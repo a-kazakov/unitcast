@@ -340,10 +340,8 @@ impl Scanner<'_> {
             "(" => self
                 .groups
                 .push(if self.after_function() { usize::MAX } else { 0 }),
-            ")" => {
-                if self.groups.len() > 1 {
-                    self.groups.pop();
-                }
+            ")" if self.groups.len() > 1 => {
+                self.groups.pop();
             }
             _ => {}
         }
