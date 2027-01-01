@@ -53,8 +53,8 @@ content but no vocabulary fails the build.
 
 - Branch off current `main`, one purpose for each pull request, update by rebase. Never push to `main`.
 - Merging is squash only. Do not merge without green `ci` and `codex-review`.
-- `codex-review` is published by the workflow on `main`: pending when a pull request opens or gets a commit,
-  and the verdict when the reviewer starts the workflow after its review.
+- `codex-review` is published by the workflow on `main` when the reviewer starts it after a review. A new
+  commit has no status until then, so it cannot be merged.
 - Never post a `CODEX-VERDICT` for your own change.
 - To release, change `versionName` and raise `versionCode` in `version.properties`.
 - Never commit a key. The repository is public.

@@ -5,18 +5,18 @@ name: codex-review
 #
 #   gh workflow run codex-review.yml --ref main -f pr=<number>
 #
-# Both triggers run the version of this file on main, also for forks, and with a token that may write the
-# status. Therefore nothing of the pull request is checked out or run here. The event only names the pull
-# request: the state always follows from its current head and reviews, so late and repeated runs are safe.
+# Nothing else starts it. A new commit has no status, and because the status is required, the commit cannot be
+# merged before its review.
+#
+# The run uses the version of this file on main, also for forks, and a token that may write the status.
+# Therefore nothing of the pull request is checked out or run here. The input only names the pull request: the
+# state always follows from its current head and reviews, so late and repeated runs are safe.
 #
 # A commit has one status for all its pull requests. If several open pull requests to main have the same
-# head, the status is green only if each of them is approved. .github/tests/codex-review.test.mjs runs the
-# script below.
+# head, a run makes the status green only if each of them is approved. One that is opened later for the same
+# commit shares the status until the next run. .github/tests/codex-review.test.mjs runs the script below.
 
 on:
-  pull_request_target:
-    # The last two change which pull requests count for a commit: `edited` includes a new base branch.
-    types: [opened, reopened, synchronize, closed, edited]
   workflow_dispatch:
     inputs:
       pr:
@@ -37,7 +37,6 @@ jobs:
   status:
     # The name must differ from the status: a check run called "codex-review" would satisfy the ruleset.
     name: Publish the review status
-    if: github.event.action != 'edited' || github.event.changes.base
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -47,9 +46,7 @@ jobs:
       - name: Derive the status from the verdicts on the head commit
         env:
           GH_TOKEN: ${{ github.token }}
-          # The head that a push has replaced; other pull requests may still have it.
-          PREVIOUS_HEAD: ${{ github.event.before }}
-          PULL_REQUEST: ${{ github.event.pull_request.number || inputs.pr }}
+          PULL_REQUEST: ${{ inputs.pr }}
           REPOSITORY: ${{ github.repository }}
           # Only the GitHub App that opens the pull requests may decide.
           REVIEWER: a-kazakov-doppelganger[bot]
@@ -107,23 +104,17 @@ jobs:
             done
           }
 
-          # Publishes the state of commit $1.
-          publish() {
-            export HEAD_SHA=$1
-            derive
-            case "$state" in
-              success) description="Codex approved this commit" ;;
-              failure) description="Codex requested changes" ;;
-              pending) description="Waiting for the Codex review of this commit" ;;
-              *) return 0 ;;
-            esac
-            link=()
-            if [ -n "$url" ]; then link=(-f target_url="$url"); fi
-            gh api "repos/$REPOSITORY/statuses/$HEAD_SHA" --silent \
-              -f state="$state" -f context=codex-review -f description="$description" "${link[@]}"
-            echo "$HEAD_SHA: $state"
-          }
-
-          head=$(gh api "repos/$REPOSITORY/pulls/$PULL_REQUEST" --jq .head.sha)
-          publish "$head"
-          if [ -n "$PREVIOUS_HEAD" ] && [ "$PREVIOUS_HEAD" != "$head" ]; then publish "$PREVIOUS_HEAD"; fi
+          HEAD_SHA=$(gh api "repos/$REPOSITORY/pulls/$PULL_REQUEST" --jq .head.sha)
+          export HEAD_SHA
+          derive
+          case "$state" in
+            success) description="Codex approved this commit" ;;
+            failure) description="Codex requested changes" ;;
+            pending) description="Waiting for the Codex review of this commit" ;;
+            *) exit 0 ;;
+          esac
+          link=()
+          if [ -n "$url" ]; then link=(-f target_url="$url"); fi
+          gh api "repos/$REPOSITORY/statuses/$HEAD_SHA" --silent \
+            -f state="$state" -f context=codex-review -f description="$description" "${link[@]}"
+          echo "$HEAD_SHA: $state"

@@ -61,8 +61,8 @@ function prepare(target, pulls) {
   }
 }
 
-/** Runs the script for one event and returns the published statuses. */
-function run(pulls, { pr = '7', previousHead = '' } = {}) {
+/** Runs the script for one pull request and returns the published statuses. */
+function run(pulls, { pr = '7' } = {}) {
   const data = fs.mkdtempSync(path.join(directory, 'run-'));
   prepare(data, pulls);
   const result = spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script], {
@@ -71,7 +71,6 @@ function run(pulls, { pr = '7', previousHead = '' } = {}) {
     timeout: 20_000,
     env: {
       PATH: `${directory}/bin:${process.env.PATH}`,
-      PREVIOUS_HEAD: previousHead,
       PULL_REQUEST: pr,
       REPOSITORY: 'o/r',
       REVIEWER,
@@ -128,10 +127,9 @@ test('a pull request that is closed, moved on or has another base no longer coun
   const approved = pull([review(APPROVE)]);
   assert.deepEqual(run({ 7: approved, 8: pull([], { open: false }) }, { pr: '8' }).statuses, [SUCCESS]);
   assert.deepEqual(run({ 7: approved, 8: pull([], { base: 'other' }) }, { pr: '8' }).statuses, [SUCCESS]);
-  assert.deepEqual(run({ 7: approved, 8: pull([], { head: 'new' }) }, { pr: '8', previousHead: 'head' }).statuses, [
-    'new pending',
-    SUCCESS,
-  ]);
+  const movedOn = { 7: approved, 8: pull([], { head: 'new' }) };
+  assert.deepEqual(run(movedOn).statuses, [SUCCESS]);
+  assert.deepEqual(run(movedOn, { pr: '8' }).statuses, ['new pending']);
 });
 
 test('a commit without an open pull request to main keeps its status', () => {
