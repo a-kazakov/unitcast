@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.calculation.ShownAnswer
 import net.akazakov.unitcast.ui.theme.inPosterFont
 
 /** A style that is made smaller to fit gets this much smaller still, because sizes are rounded. */

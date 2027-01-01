@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.PickedReading
-import net.akazakov.unitcast.engine.WordChoice
+import net.akazakov.unitcast.calculation.WordChoice
 import net.akazakov.unitcast.ui.theme.inPosterFont
 
 // Sizes of the control in em of the formula, so that it shrinks with it.

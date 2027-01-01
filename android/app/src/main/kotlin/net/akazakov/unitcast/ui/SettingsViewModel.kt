@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
-import net.akazakov.unitcast.engine.supportedLanguages
 import net.akazakov.unitcast.rates.RefreshResult
 import java.time.LocalDate
 
@@ -35,7 +34,12 @@ data class SettingsState(
     val isUpdatingRates: Boolean = false,
 )
 
-class SettingsViewModel(private val languages: Languages, private val rates: Rates, version: String) : ViewModel() {
+class SettingsViewModel(
+    private val languages: Languages,
+    private val rates: Rates,
+    version: String,
+    supportedLanguages: () -> List<String>,
+) : ViewModel() {
     private val isUpdatingRates = MutableStateFlow(false)
 
     /** What the last update of the rates did, until the user has been told. */
@@ -68,7 +72,7 @@ class SettingsViewModel(private val languages: Languages, private val rates: Rat
             initializer {
                 with(application()) {
                     val version = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty()
-                    SettingsViewModel(services.languages, services.rates, version)
+                    SettingsViewModel(services.languages, services.rates, version, services.supported)
                 }
             }
         }

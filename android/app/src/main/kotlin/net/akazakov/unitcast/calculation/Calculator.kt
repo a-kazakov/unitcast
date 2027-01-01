@@ -1,7 +1,5 @@
 package net.akazakov.unitcast.calculation
 
-import net.akazakov.unitcast.engine.Response
-import net.akazakov.unitcast.engine.UnitWord
 import java.time.LocalDate
 
 /** Answers a line of text. Safe to call from the main thread: it moves the work off it. */

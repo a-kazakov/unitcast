@@ -19,11 +19,11 @@ import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.keyboardTags
 import net.akazakov.unitcast.data.systemLocale
 import net.akazakov.unitcast.data.systemTags
-import net.akazakov.unitcast.engine.languageOf
+import net.akazakov.unitcast.bindings.languageFor
 import net.akazakov.unitcast.rates.RatesStore
 
 /** Starts to build the engine before the first frame, in the background. */
-class UnitcastApplication :
+open class UnitcastApplication :
     Application(),
     Configuration.Provider {
     lateinit var services: Services
@@ -35,22 +35,29 @@ class UnitcastApplication :
 
     override fun onCreate() {
         super.onCreate()
-        services = Services(this)
+        services = createServices()
     }
+
+    protected open fun createServices(): Services = Services(this)
 }
 
 /** The objects that live as long as the process. */
-class Services(application: Application) {
+class Services(
+    application: Application,
+    val rates: Rates = StoredRates(RatesStore(application.noBackupFilesDir.resolve("rates.json"))),
+    languageOf: (String) -> String? = ::languageFor,
+    val supported: () -> List<String> = { net.akazakov.unitcast.bindings.languages() },
+    calculatorFor: ((Languages, UserData) -> Calculator)? = null,
+) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     val userData = UserData(
         PreferenceDataStoreFactory.create { application.preferencesDataStoreFile("user") },
         scope,
     )
-    val rates: Rates = StoredRates(RatesStore(application.noBackupFilesDir.resolve("rates.json")))
-    val languages = Languages(userData, ::languageOf, { keyboardTags(application) }, ::systemTags)
+    val languages = Languages(userData, languageOf, { keyboardTags(application) }, ::systemTags)
 
-    val calculator: Calculator = EngineCalculator(
+    val calculator: Calculator = calculatorFor?.invoke(languages, userData) ?: EngineCalculator(
         scope,
         activeLanguages = languages.active,
         shownLanguage = { application.getString(R.string.language) },

@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 import net.akazakov.unitcast.rates.RatesStore
 import net.akazakov.unitcast.rates.RefreshResult
-import net.akazakov.unitcast.units.ExchangeRates
+import net.akazakov.unitcast.rates.ExchangeRates
 import java.time.LocalDate
 
 /** Exchange rates of the day. */

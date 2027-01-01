@@ -1,6 +1,6 @@
 package net.akazakov.unitcast.calculation
 
-import net.akazakov.unitcast.units.ExchangeRates
+import net.akazakov.unitcast.rates.ExchangeRates
 import java.util.Currency
 import java.util.Locale
 

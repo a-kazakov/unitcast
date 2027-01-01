@@ -3,16 +3,13 @@ package net.akazakov.unitcast.ui
 import androidx.compose.runtime.Immutable
 import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.data.HistoryEntry
-import net.akazakov.unitcast.engine.Response
-import net.akazakov.unitcast.engine.ShownAnswer
-import net.akazakov.unitcast.engine.UnitWord
-import net.akazakov.unitcast.engine.WordChoice
-import net.akazakov.unitcast.evaluator.EvaluationError
-import net.akazakov.unitcast.parser.core.ParseError
-import net.akazakov.unitcast.parser.core.ReadingChoice
-import net.akazakov.unitcast.parser.core.Reason
-import net.akazakov.unitcast.parser.core.Span
-import net.akazakov.unitcast.parser.core.print.ParsedLine
+import net.akazakov.unitcast.calculation.Response
+import net.akazakov.unitcast.calculation.ShownAnswer
+import net.akazakov.unitcast.calculation.UnitWord
+import net.akazakov.unitcast.calculation.WordChoice
+import net.akazakov.unitcast.calculation.PickedReading
+import net.akazakov.unitcast.bindings.Span
+import net.akazakov.unitcast.calculation.ParsedLine
 import java.time.LocalDate
 
 /** Everything that the screen shows, except the text in the field, which belongs to the field. */
@@ -45,7 +42,7 @@ class Result(
     /** The languages of the query. */
     val languages: Set<String> = emptySet(),
     /** What its ambiguous words mean. */
-    val readings: List<ReadingChoice> = emptyList(),
+    val readings: List<PickedReading> = emptyList(),
     /** Whether every answer is for another meaning of the query, so that all of them must be there. */
     val hasManyTargets: Boolean = false,
 )
@@ -101,9 +98,7 @@ internal fun outcomeOf(text: String, calculation: Calculation): Outcome {
             ),
         )
 
-        is Response.NotUnderstood -> Outcome.Failure(Problem(text, response.error.span, kindOf(response.error)))
-
-        is Response.NotComputable -> Outcome.Failure(Problem(text, response.error.span, kindOf(response.error)))
+        is Response.Failure -> Outcome.Failure(Problem(text, response.span, kindOf(response.reason)))
     }
 }
 
@@ -115,19 +110,16 @@ internal fun ScreenState.after(outcome: Outcome): ScreenState = when (outcome) {
     is Outcome.Failure -> copy(problem = outcome.problem, isStale = true)
 }
 
-private fun kindOf(error: ParseError): Problem.Kind = when (error.reason) {
-    Reason.Incomplete -> Problem.Kind.Unfinished
-    Reason.UnknownWord -> Problem.Kind.UnknownWord
-    Reason.InvalidNumber -> Problem.Kind.InvalidNumber
-    Reason.MissingOperator -> Problem.Kind.MissingOperator
-    Reason.Syntax -> Problem.Kind.Syntax
-    Reason.IncompatibleUnits -> Problem.Kind.IncompatibleUnits
-    Reason.TooComplex -> Problem.Kind.TooComplex
-}
-
-private fun kindOf(error: EvaluationError): Problem.Kind = when (error.reason) {
-    EvaluationError.Reason.Undefined -> Problem.Kind.Undefined
-    EvaluationError.Reason.OutOfDomain -> Problem.Kind.OutOfDomain
-    EvaluationError.Reason.TooLarge -> Problem.Kind.TooLarge
-    EvaluationError.Reason.MissingRate -> Problem.Kind.MissingRate
+private fun kindOf(reason: String): Problem.Kind = when (reason) {
+    "incomplete" -> Problem.Kind.Unfinished
+    "unknown_word" -> Problem.Kind.UnknownWord
+    "invalid_number" -> Problem.Kind.InvalidNumber
+    "missing_operator" -> Problem.Kind.MissingOperator
+    "incompatible_units" -> Problem.Kind.IncompatibleUnits
+    "too_complex" -> Problem.Kind.TooComplex
+    "undefined" -> Problem.Kind.Undefined
+    "out_of_domain" -> Problem.Kind.OutOfDomain
+    "too_large" -> Problem.Kind.TooLarge
+    "missing_rate" -> Problem.Kind.MissingRate
+    else -> Problem.Kind.Syntax
 }

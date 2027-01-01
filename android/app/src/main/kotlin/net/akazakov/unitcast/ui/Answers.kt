@@ -31,7 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
-import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.calculation.ShownAnswer
 import net.akazakov.unitcast.ui.theme.inPosterFont
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter

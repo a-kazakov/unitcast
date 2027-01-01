@@ -32,7 +32,7 @@ import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.data.UserData
-import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.calculation.ShownAnswer
 import java.time.LocalDate
 import java.time.ZoneOffset
 
@@ -153,7 +153,7 @@ class UnitcastViewModel(
         // Spaces at the start stay, because the places of the picks count them.
         val text = result.text.trimEnd().replace('\t', ' ')
         // The preferences may change, and the entry has to keep its meaning.
-        val readings = result.readings.map { PickedReading.of(it.span, it.reading, isDefault = true) }
+        val readings = result.readings
         val picks = (current.picks.filterNot { it.isDefault } + readings).distinctBy { it.start }
         query.record(HistoryEntry(text, result.answers.first().label, picks), result.units, result.languages)
     }

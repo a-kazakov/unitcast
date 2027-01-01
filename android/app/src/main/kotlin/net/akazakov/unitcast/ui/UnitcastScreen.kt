@@ -39,7 +39,7 @@ import kotlinx.coroutines.delay
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.data.HistoryEntry
-import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.calculation.ShownAnswer
 import net.akazakov.unitcast.rates.RefreshResult
 
 private const val FADE_OUT_MILLIS = 90

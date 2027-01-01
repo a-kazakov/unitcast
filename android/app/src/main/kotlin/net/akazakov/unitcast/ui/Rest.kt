@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.calculation.ShownAnswer
 
 /**
  * The main answer, which takes the smallest height of this part, and the others below it in the height that is left.

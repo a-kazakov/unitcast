@@ -21,8 +21,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import net.akazakov.unitcast.engine.AnswerCopy
-import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.calculation.AnswerCopy
+import net.akazakov.unitcast.calculation.ShownAnswer
 
 private const val MARK_MILLIS = 1_500L
 

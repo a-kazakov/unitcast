@@ -6,7 +6,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
-import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.bindings.Span
 
 private const val LEFT_TO_RIGHT = '\u200e'
 private const val RIGHT_TO_LEFT = '\u200f'

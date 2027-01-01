@@ -21,8 +21,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
-import net.akazakov.unitcast.engine.AnswerCopy
-import net.akazakov.unitcast.engine.ShownAnswer
+import net.akazakov.unitcast.calculation.AnswerCopy
+import net.akazakov.unitcast.calculation.ShownAnswer
 import net.akazakov.unitcast.ui.theme.inPosterFont
 
 /** The texts of the menu begin close to the text of its answer. */

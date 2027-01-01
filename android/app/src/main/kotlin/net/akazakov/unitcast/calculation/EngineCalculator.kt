@@ -13,20 +13,14 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import net.akazakov.unitcast.converter.likelyUnits
-import net.akazakov.unitcast.engine.Engine
-import net.akazakov.unitcast.engine.Request
-import net.akazakov.unitcast.engine.UnitWord
-import net.akazakov.unitcast.engine.usesOfUnits
-import net.akazakov.unitcast.parser.core.DateOrder
-import net.akazakov.unitcast.parser.core.LocaleData
-import net.akazakov.unitcast.units.ExchangeRates
+import net.akazakov.unitcast.bindings.Context
+import net.akazakov.unitcast.bindings.Order
+import net.akazakov.unitcast.bindings.Reader
+import net.akazakov.unitcast.bindings.reader
+import net.akazakov.unitcast.rates.ExchangeRates
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
-import java.util.Optional
-import java.util.concurrent.ConcurrentHashMap
-import kotlin.jvm.optionals.getOrNull
 
 /** More answers than fit on a tablet, so that a change of the window needs no new calculation. */
 private const val MOST_ANSWERS = 24
@@ -48,7 +42,8 @@ class EngineCalculator(
     /** How much the user writes in each language. */
     private val languageScores: suspend () -> Map<String, Double>,
 ) : Calculator {
-    private var reader: Reader? = null
+    private var cached: Session? = null
+    private val zones by lazy { DeviceZones.latest() }
 
     init {
         scope.launch { currentReader() }
@@ -56,74 +51,65 @@ class EngineCalculator(
 
     override suspend fun calculate(text: String, picks: List<PickedReading>): Calculation =
         withContext(Dispatchers.Default) {
+            val engine = currentReader().await()
             val current = rates()
-            val locale = Locale.getDefault(Locale.Category.FORMAT)
-            val liked = favourites()
-            val local = localUnits(home(), current)
-            val spoken = languageScores()
+            val locale = localeDataOf(Locale.getDefault(Locale.Category.FORMAT), is24Hour())
             val now = Instant.now()
             val zone = ZoneId.systemDefault()
-            val request = Request(
-                text = text,
-                locale = localeDataOf(locale, is24Hour()),
-                now = now,
-                zone = zone,
-                rates = current,
-                options = optionsOf(MOST_ANSWERS, picks, liked, spoken, local),
+            val context = Context(
+                now.toEpochMilli(),
+                zone.id,
+                locale.region,
+                locale.decimalSeparator.toString(),
+                locale.groupSeparator.toString(),
+                locale.dateOrder,
+                locale.is24Hour,
+                locale.hasPairs,
+                current.feed,
+                picks.map(PickedReading::encoded),
+                favourites().encoded(now),
+                languageScores().encoded(now),
+                localUnits(home(), current).toList(),
+                MOST_ANSWERS,
             )
-            val reader = currentReader()
-            val engine = reader.engine.await()
-            val response = engine.answer(request)
-            val words = reader.wordsFor(Preferences(locale, liked, spoken, local))
-            val likely = likelyUnits(locale.country, local, usesOfUnits(liked), engine.versionsFor(request))
-            val units = engine.unitsAfter(request, response, likely) { key ->
-                words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()
-            }
-            Calculation(response, current.date, now.atZone(zone).toLocalDate(), units)
+            val output = engine.answer(text, context)
+            Calculation(output.response(), current.date, now.atZone(zone).toLocalDate(), output.buttons)
         }
 
-    private suspend fun currentReader(): Reader = readerFor(UsedLanguages(activeLanguages.first(), shownLanguage()))
+    private suspend fun currentReader() = readerFor(activeLanguages.first(), shownLanguage())
 
     @Synchronized
-    private fun readerFor(languages: UsedLanguages): Reader = reader?.takeIf { it.languages == languages }
-        ?: Reader(languages, scope.async(Dispatchers.Default) { Engine(languages.active, languages.shown) })
-            .also { reader = it }
-
-    private data class UsedLanguages(val active: List<String>, val shown: String)
-
-    /** An [engine] for the [languages]. */
-    private class Reader(val languages: UsedLanguages, val engine: Deferred<Engine>) {
-        /** The words found so far, for the latest state of what they depend on. */
-        @Volatile
-        private var words: Words? = null
-
-        fun wordsFor(preferences: Preferences): MutableMap<String, Optional<UnitWord>> {
-            val known = words?.takeIf { it.preferences == preferences }
-            return (known ?: Words(preferences).also { words = it }).byUnit
-        }
+    private fun readerFor(active: List<String>, shown: String): Deferred<Reader> {
+        cached?.takeIf { it.active == active && it.shown == shown }?.let { return it.reader }
+        val next = scope.async(Dispatchers.Default) { checkNotNull(reader(active, shown, zones)) }
+        cached = Session(active, shown, next)
+        return next
     }
 
-    /** What decides about the meaning of a word. The scores count, and not only their order. */
-    private data class Preferences(
-        val locale: Locale,
-        val liked: Map<String, Double>,
-        val spoken: Map<String, Double>,
-        val local: Set<String>,
-    )
-
-    private class Words(val preferences: Preferences) {
-        val byUnit = ConcurrentHashMap<String, Optional<UnitWord>>()
-    }
+    private class Session(val active: List<String>, val shown: String, val reader: Deferred<Reader>)
 }
+
+/** DataStore has already decayed the scores to the present hour. */
+private fun Map<String, Double>.encoded(now: Instant) =
+    entries.joinToString("\n") { (key, score) -> "$score\t${now.toEpochMilli()}\t$key" }
+
+internal class LocaleData(
+    val region: String,
+    val decimalSeparator: Char,
+    val groupSeparator: Char,
+    val dateOrder: Order,
+    val is24Hour: Boolean,
+    val hasPairs: Boolean,
+)
 
 /** How [locale] writes numbers with the digits 0 to 9, and dates, and the clock that the user has set. */
 internal fun localeDataOf(locale: Locale, is24Hour: Boolean): LocaleData {
     val symbols = DecimalFormatSymbols.getInstance(ULocale.forLocale(locale).setKeywordValue("numbers", "latn"))
     val pattern = DateTimePatternGenerator.getInstance(locale).getBestPattern("yMd")
     val order = when (pattern.first { it in "yMLd" }) {
-        'y' -> DateOrder.YearFirst
-        'd' -> DateOrder.DayFirst
-        else -> DateOrder.MonthFirst
+        'y' -> Order.YEAR_FIRST
+        'd' -> Order.DAY_FIRST
+        else -> Order.MONTH_FIRST
     }
     // ICU gives this pattern for every number system.
     val hasPairs = (NumberFormat.getInstance(locale) as? DecimalFormat)?.secondaryGroupingSize == 2
