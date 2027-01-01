@@ -408,3 +408,20 @@ fn repeated_numeric_separators_keep_the_whole_invalid_literal() {
         );
     }
 }
+
+#[test]
+fn supplementary_digits_preserve_source_positions() {
+    let p = parser();
+    let text = " 𝟚𝟝 + 𝟜 wum";
+    let inputs = p.tokens(&query(text)).unwrap();
+    assert_eq!(inputs[0].value(), Some(&integer(25)));
+    assert_eq!(inputs[2].value(), Some(&integer(4)));
+    for (token, source) in inputs.iter().zip(["𝟚𝟝", "+", "𝟜", "wum"]) {
+        assert_eq!(token.span.text(text), Some(source));
+    }
+    let broken = "𝟚𝟝 + 𝟜..7";
+    assert_eq!(
+        p.tokens(&query(broken)).unwrap_err().span.text(broken),
+        Some("𝟜..7")
+    );
+}

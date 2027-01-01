@@ -171,10 +171,21 @@ impl Parser {
             groups: Vec::new(),
             tokens: Vec::new(),
         };
+        // Normalizing a supplementary decimal digit replaces a surrogate pair
+        // with one ASCII character. Measure spans in the original spelling.
+        let mut original = query.text.chars();
+        let mut width = |start: usize, end: usize| {
+            let n = end.saturating_sub(start);
+            if size == chars.len() {
+                n
+            } else {
+                original.by_ref().take(n).map(char::len_utf16).sum()
+            }
+        };
         let mut offset = 0usize;
         while scan.start < chars.len() {
             let start = scan.run(scan.start, char::is_whitespace);
-            offset = offset.saturating_add(scan.width(scan.start, start));
+            offset = offset.saturating_add(width(scan.start, start));
             if start >= chars.len() {
                 break;
             }
@@ -189,7 +200,7 @@ impl Parser {
             }
             let span = Span {
                 start: offset,
-                end: offset.saturating_add(scan.width(start, end)),
+                end: offset.saturating_add(width(start, end)),
             };
             offset = span.end;
             let kind = kind.ok_or(ParseError {
@@ -218,9 +229,6 @@ impl Scanner<'_> {
     }
     fn range(&self, a: usize, b: usize) -> &[char] {
         self.text.get(a..b).unwrap_or_default()
-    }
-    fn width(&self, a: usize, b: usize) -> usize {
-        self.range(a, b).iter().map(|c| c.len_utf16()).sum()
     }
     fn run(&self, i: usize, test: impl Fn(char) -> bool) -> usize {
         i.saturating_add(
