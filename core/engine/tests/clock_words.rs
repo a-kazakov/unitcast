@@ -63,6 +63,18 @@ fn a_calendar_difference_offers_its_exact_fraction_in_weeks() {
 }
 
 #[test]
+fn an_optional_suffix_on_elapsed_time_adds_no_language_evidence() {
+    let e = engine(&["tr"], "tr");
+    let r = request("tr");
+    let duration = e.answer("628:30'a kadar", &r);
+    assert_eq!(duration.parsed.unwrap().text, "628 dakika + 30 saniye");
+    assert!(duration.languages.is_empty());
+    let deadline = e.answer("8:30'a kadar", &r);
+    assert!(deadline.parsed.unwrap().text.contains('−'));
+    assert_eq!(deadline.languages, ["tr"]);
+}
+
+#[test]
 fn clock_markers_and_implicit_relative_counts_do_not_create_unit_choices() {
     for (language, text) in [
         ("sv", "kl 15:00 i Tokyo"),
@@ -70,6 +82,7 @@ fn clock_markers_and_implicit_relative_counts_do_not_create_unit_choices() {
         ("et", "kuu aega tagasi"),
         ("ml", "3 ദിവസം കഴിഞ്ഞ്"),
         ("ml", "3 ദിവസം മുമ്പ്"),
+        ("ml", "ജനുവരി 1 മുതൽ മാർച്ച് 15 വരെ 2028 ൽ എത്ര ദിവസം"),
     ] {
         for active in [vec![language], vec![language, "en"], vec!["en", language]] {
             let answer = engine(&active, "en").answer(text, &request(language));

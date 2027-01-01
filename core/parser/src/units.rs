@@ -10,6 +10,12 @@ impl<'a> Reader<'a> {
     pub fn unit(&self) -> Option<&'a UnitSpelling> {
         self.parser.data.spellings.get(self.word()?.alt.unit?)
     }
+    pub fn has_plain_spelling(&self, text: &str, id: &str) -> bool {
+        self.parser.entries(&folded_key(text)).any(|(_, other)| {
+            other.written_after
+                && matches!(other.reading.factors.as_slice(), [(positive, 1)] if positive == id)
+        })
+    }
     /// A unit with its possible power, excluding signs that introduce a following amount.
     pub fn unit_after(&self, offset: usize) -> Option<&'a UnitSpelling> {
         let first = self.get(offset)?;

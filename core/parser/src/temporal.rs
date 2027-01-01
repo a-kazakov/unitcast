@@ -344,16 +344,7 @@ impl Reader<'_> {
         // A standalone relative marker after a plain duration needs
         // no inferred inflection. The denominator would only recreate
         // the same quantity with a misleading reciprocal label.
-        if ending.is_none()
-            && self
-                .parser
-                .entries(&folded_key(&word.token.text))
-                .any(|(_, other)| {
-                    other.written_after
-                        && matches!(other.reading.factors.as_slice(),
-                    [(positive, 1)] if positive == id)
-                })
-        {
+        if ending.is_none() && self.has_plain_spelling(&word.token.text, id) {
             return Ok(None);
         }
         if self.at != 0
@@ -520,6 +511,25 @@ impl Reader<'_> {
         if word.alt.has(|r| matches!(r, PartSuffix)) {
             let half = unitcast_number::decimal("0.5").map_err(|_| incompatible(span))?;
             return self.apply(Action::FractionalPart, value, Value::number(half, span));
+        }
+        // An elapsed duration cannot end a countdown. If the suffix
+        // can also be ignored, let that reading supply the evidence.
+        if word.alt.has(|r| matches!(r, RangeEndSuffix))
+            && self
+                .words
+                .get(self.at.saturating_sub(3))
+                .is_some_and(|w| w.token.text == ":")
+            && self
+                .parser
+                .words
+                .get(&folded_key(&word.token.text))
+                .is_some_and(|entries| {
+                    entries
+                        .iter()
+                        .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(Ignore, _)))
+                })
+        {
+            return Err(error(Reason::Syntax, span));
         }
         Ok(value)
     }

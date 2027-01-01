@@ -850,6 +850,13 @@ impl<'a> Reader<'a> {
                         return Err(self.failure(Reason::Syntax));
                     }
                     if dimension == left.shape.dim {
+                        // Reading the same target as a denominator
+                        // would give the menu an opposite unit.
+                        if let [(id, -1)] = u.reading.factors.as_slice()
+                            && self.has_plain_spelling(&w.token.text, id)
+                        {
+                            return Err(self.failure(Reason::Syntax));
+                        }
                         self.step();
                         let total = left.span().union(self.previous());
                         left = self.convert(left, crate::Target::Unit(positive), total)?;
