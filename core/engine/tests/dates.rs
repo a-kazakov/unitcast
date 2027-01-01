@@ -709,12 +709,22 @@ fn an_explicit_clock_can_anchor_a_relative_duration() {
 #[test]
 fn grouped_ranges_keep_their_complete_opening_phrase() {
     let e = engine(&["fil"], "en");
-    let text = "(ilang araw mula Enero 1 hanggang Marso 15) / 2";
-    let answer = e.answer(text, &request("fil"));
-    assert_eq!(
-        answer.parsed.unwrap().text,
-        "(March 15, 2027 − January 1, 2027) ÷ 2"
-    );
+    let settings = request("fil");
+    for (query, expected) in [
+        (
+            "mula Enero 1 hanggang Marso 15",
+            "March 15, 2027 − January 1, 2027",
+        ),
+        (
+            "ilang araw mula Enero 1 hanggang Marso 15",
+            "March 15, 2027 − January 1, 2027 → days",
+        ),
+    ] {
+        let plain = e.answer(query, &settings);
+        assert_eq!(plain.parsed.unwrap().text, expected);
+        let half = e.answer(&format!("({query}) / 2"), &settings);
+        assert_eq!(half.parsed.unwrap().text, format!("({expected}) ÷ 2"));
+    }
 }
 
 #[test]
