@@ -1,0 +1,35 @@
+#![forbid(unsafe_code)]
+use serde_json::{Value, json};
+use std::io::Write;
+use std::process::{Command, Stdio};
+
+#[test]
+fn replay_reports_every_visible_and_persisted_field() -> Result<(), Box<dyn std::error::Error>> {
+    let mut process = Command::new(env!("CARGO_BIN_EXE_unitcast-replay"))
+        .env(
+            "RATES",
+            concat!(env!("CARGO_MANIFEST_DIR"), "/../data/corpus/rates-usd.json"),
+        )
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()?;
+    process
+        .stdin
+        .take()
+        .ok_or("missing stdin")?
+        .write_all(b"{\"text\":\"8 oz\"}\n{\"text\":\"zqxqz\"}\n")?;
+    let output = process.wait_with_output()?;
+    let metrics = std::str::from_utf8(&output.stderr)?;
+    assert!(output.status.success(), "{metrics}");
+    let rows = std::str::from_utf8(&output.stdout)?
+        .lines()
+        .map(serde_json::from_str::<Value>)
+        .collect::<Result<Vec<_>, _>>()?;
+    let answer: Value = serde_json::from_str(include_str!("response.json"))?;
+    let error = json!({"buttons":null,"error":{"reason":"UnknownWord","span":{"start":0,"end":5}}});
+    assert_eq!(rows, [answer, error]);
+    assert!(metrics.contains("First including reader, answer and buttons: "));
+    assert!(metrics.contains("rows=2 total_ns="));
+    Ok(())
+}
