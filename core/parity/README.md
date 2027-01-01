@@ -1,57 +1,26 @@
-# Comparing complete responses
+# Independent arithmetic and replay
 
-Use Python 3.11 or later, Java 21, Gradle's Android SDK, Rust, Git and Linux
-with flock. Fetch the Kotlin revision first. Work in a new directory outside
-the checkout for each revision or change of inputs.
+From `core/`, run `python3 parity/rate_chains.py` to check the printed
+formulas and answers for 312 chains of rates. The checker uses rational
+arithmetic, the bundled rates, a fixed clock and the host time zone database.
+It checks that the operands survive, evaluates the printed grouping and
+compares each alternative in the unit of that row. To check a particular
+build, pass the path to its `unitcast-replay` executable.
+
+For a larger comparison between two revisions, generate one request stream
+in a scratch directory and run both builds against that file. For example,
+start in `core/` and use Python 3.11 or newer.
 
 ```sh
-git fetch origin main refs/pull/5/head
-parity="$PWD/core/parity/run"
-mkdir ../recording
-cd ../recording
-"$parity" prepare a64598b6
-mkdir inputs
-git -C "$(dirname "$parity")/../.." archive 09851533 core/parity core/data/corpus docs android/app/src/main/res | tar -xC inputs
-python3 inputs/core/parity/generate.py > queries.jsonl
-"$parity" record
-"$parity" replay
-"$parity" snapshot
-"$parity" controls
-"$parity" compare
-"$parity" suffixes
-python3 "$(dirname "$parity")/picks.py"
-"$parity" benchmark
+core=$PWD
+cargo build --release --locked -p unitcast-replay
+mkdir -p ../../recording
+cd ../../recording
+python3 "$core/parity/generate.py" > queries.jsonl
+RATES="$core/data/corpus/rates-usd.json" "$core/target/release/unitcast-replay" < queries.jsonl | gzip > answers.jsonl.gz
 ```
 
-The reference is a Git archive. The CLI adds the app's history and scoring
-functions. Both programs read the same requests and rate snapshot. Recording
-can resume after the last complete batch. To retry a changed Rust build,
-move results aside, then repeat from replay. Keep the same queries and
-reference. The input archive freezes the corpus, examples and language data
-for this comparison. Omit the three lines after prepare to start a new
-comparison from today's tables.
-
-Snapshot saves every difference as a compressed row containing its one-based
-index, request, Kotlin response and Rust response. Controls replay focused
-requests such as explicit edits of a unit button. The comparison checks the
-complete JSON objects, including the order of arrays. See equalities.json
-and equivalent_buttons.py for equivalence conditions, OLD-BUGS.md for
-corrections and accept.py for the order of checks. The report writes
-results/summary.txt, results/verdicts.txt and results/open.diff. To inspect
-a case, run `python3 "$(dirname "$parity")/pickrows.py" results 1234`.
-
-## Coverage
-
-The fixed Kotlin recording at a64598b6 covers 748,757 queries in 75 languages.
-The generated input has SHA-256
-`b853f67b4381457007517a66e585b0cc5b8fb9e30bfff915202ab0449e3624ad`.
-A separate replay exercises 1,824 stored choices including reopened queries.
-It saves all fields in picked.json.gz and lists differences in picks.diff.
-Another 450 queries exercise signs, percentages and counts after prices and
-speeds. The suffix check exits with an error for unexplained differences.
-
-For grouped arithmetic, compare the standalone operand before checking the
-number. For joined questions, compare the positions and meanings of the
-individual words. If words change roles, the alternate reading must appear
-in splices.tsv. The independent evaluator must reproduce the explicit
-formula and the complete answer list. See DIFFERENCES.md and OLD-BUGS.md.
+There is one answer for every request. The same row in `sections.txt`
+names the input family. Compare the complete JSON objects, preserving array
+order and ignoring object key order. Keep the same request file and rates
+when comparing different builds.

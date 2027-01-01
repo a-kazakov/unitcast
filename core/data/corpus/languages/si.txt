@@ -24,6 +24,7 @@
 රුපියල් 2000ට 20% වට්ටමක් | 2000 LKR − 20% × 2000 LKR
 පැයට කිලෝමීටර් 60 තත්පරයට මීටර් වලින් | 60 kilometers/hour → meters/second
 කිලෝවට රුපියල් 250 * කිලෝ 3 | 250 LKR/kilogram × 3 kilograms
+පැයට රුපියල් 500 * පැය 8 | 500 LKR/hour × 8 hours
 ටෝකියෝ වෙලාව | December 30, 2026, 19:00 Luxembourg → Tokyo
 ටෝකියෝ වල වෙලාව කීයද | December 30, 2026, 19:00 Luxembourg → Tokyo
 නිව්යෝක් වල දැන් වෙලාව කීයද | December 30, 2026, 19:00 Luxembourg → New York
@@ -51,6 +52,7 @@
 අශ්වබල 100 කිලෝවොට් වලින් | 100 horsepower → kilowatts
 විසිපහ | 25
 පැය 1 විනාඩි 30 තත්පර කීයද | 1 hour + 30 minutes → seconds
+කිලෝව රුපියල් 250 බැගින් කිලෝ 3ක් | 250 LKR/kilogram × 3 kilograms
 රුපියල් මිලියන 2 යුරෝ වලින් | 2,000,000 LKR → EUR
 අංශක 38 ෆැරන්හයිට් වලින් | 38 degrees Celsius → degrees Fahrenheit
 ලබන සිකුරාදා උදේ 10ට | January 8, 2027, 10:00 Luxembourg

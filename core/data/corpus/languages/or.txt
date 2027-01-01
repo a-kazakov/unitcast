@@ -31,6 +31,10 @@
 ଘଣ୍ଟାକୁ 60 କିମି | 60 kilometers/hour
 ଘଣ୍ଟା ପ୍ରତି 100 କିଲୋମିଟର କେତେ ମାଇଲ | 100 kilometers/hour → miles/hour
 ଘଣ୍ଟାକୁ 60 କିମି ବେଗରେ 3 ଘଣ୍ଟା | 60 kilometers/hour × 3 hours
+କିଲୋକୁ 80 ଟଙ୍କା * 3 କିଲୋ | 80 INR/kilogram × 3 kilograms
+ଲିଟରକୁ 102 ଟଙ୍କା * 35 ଲିଟର | 102 INR/liter × 35 liters
+ଘଣ୍ଟାକୁ 500 ଟଙ୍କା * 90 ମିନିଟ | 500 INR/hour × 90 minutes
+କିଲୋ ପିଛା 60 ଟଙ୍କା * 250 ଗ୍ରାମ | 60 INR/kilogram × 250 grams
 ସନ୍ଧ୍ୟା 5ଟା ଟୋକିଓ | December 31, 2026, 5:00 pm Tokyo
 ସକାଳ 9ଟା ନ୍ୟୁୟର୍କ ସମୟ | December 30, 2026, 9:00 am New York
 ଟୋକିଓରେ ଏବେ ସମୟ କେତେ | December 30, 2026, 7:00 pm Luxembourg → Tokyo

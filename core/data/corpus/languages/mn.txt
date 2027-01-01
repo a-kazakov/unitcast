@@ -25,6 +25,7 @@
 цагт 60 км | 60 kilometers/hour
 кг нь 18000 төгрөг | 18,000 MNT/kilogram
 литр нь 2500 төгрөг * 40 литр | 2500 MNT/liter × 40 liters
+цагт 15000 төгрөг 8 цагийн турш | 15,000 MNT/hour × 8 hours
 240 км 80 км/ц хурдтай | 240 kilometers ÷ 80 kilometers/hour
 8 л/100 км | 8 liters/100 kilometers
 120 морины хүч хэдэн кВт вэ | 120 metric horsepower → kilowatts

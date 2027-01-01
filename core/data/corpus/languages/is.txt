@@ -54,8 +54,11 @@ sínus af 30 gráðum | sin(30 degrees)
 hvað eru mörg grömm í pundi | 1 pound → grams
 afsláttur 20% af 80 | 80 − 20% × 80
 80 með 20% afslætti | 80 − 20% × 80
+3 stk á 5 kr | 3 pieces × 5 ISK/piece
+5 kg á 10 kr | 5 kilograms × 10 ISK/kilogram
 10 km á 50 mínútum | 10 kilometers ÷ 50 minutes
 1200 kr á kg | 1200 ISK/kilogram
+5 kg á 10 evrur og 50 sent | 5 kilograms × ((10 EUR + 50 euro cents)/kilogram)
 hversu mörg prósent eru 20 af 80 | 20 ÷ 80 → %
 hvaða vikudagur er 4. júlí 2027 | July 4, 2027 → day of the week
 hvaða dagur er í dag | December 30, 2026 → day of the week

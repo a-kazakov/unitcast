@@ -22,6 +22,7 @@
 90 км за годину в милях на годину | 90 kilometers/hour → miles/hour
 150 грн за кг в доларах | 150 UAH/kilogram → USD/kilogram
 200 грн на годину * 8 годин | 200 UAH/hour × 8 hours
+200 грн за годину за 90 хвилин | 200 UAH/hour × 90 minutes
 15:00 за Токіо | December 31, 2026, 15:00 Tokyo
 завтра о 15:00 за Києвом | December 31, 2026, 15:00 Kyiv
 18:00 за київським часом у Лондоні | December 30, 2026, 18:00 Kyiv → London, United Kingdom
@@ -63,6 +64,8 @@
 120 мм рт ст в кПа | 120 millimeters-mercury → kilopascals
 2 роки і 3 місяці в днях | 2 × 365 days + 3 × 30 days → days
 1000 грн на 5 осіб | 1000 UAH ÷ 5 people
+5 кг по 100 грн за кг | 5 kilograms × 100 UAH/kilogram
+2 год при 80 км/год | 2 hours × 80 kilometers/hour
 час у Києві | December 30, 2026, 19:00 Luxembourg → Kyiv
 час у Харкові | December 30, 2026, 19:00 Luxembourg → Kharkiv
 час у Тернополі | December 30, 2026, 19:00 Luxembourg → Ternopil
@@ -73,6 +76,7 @@
 півлітра в мл | 0,5 liters → мл (mL)
 100 Мбіт/с в МБ/с | 100 megabits/second → МБ/second (MB/s)
 45 грн/л | 45 UAH/liter
+45 хвилин по 300 грн за годину | 45 minutes × 300 UAH/hour
 100 кВт·год по 4,32 грн | 100 kilowatt-hours × 4,32 UAH/kilowatt-hour
 25 тис. грн на місяць у доларах | 25 000 UAH/30 days → USD/30 days
 38 °C у фаренгейтах | 38 degrees Celsius → degrees Fahrenheit
@@ -124,3 +128,4 @@
 2 кг * 10 м/с^2 | 2 kilograms × 10 meters/second^2
 20 мс у Гц | 20 milliseconds → hertz
 5 годин по 100 гривень за годину в доларах | 5 hours × 100 UAH/hour → USD
+5 годин по 100 гривень за годину | 5 hours × 100 UAH/hour

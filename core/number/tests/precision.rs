@@ -85,9 +85,62 @@ fn machine_and_extended_functions_agree() {
 }
 
 #[test]
+fn logarithms_exponentials_and_tangents_keep_the_last_copied_digit() {
+    let angle = Scalar::scaled(integer(35) / integer(180), 1).unwrap();
+    for (value, expected) in [
+        (
+            Constant::E.value().pow(&n("2.5")).unwrap(),
+            "12.18249396070347343807017595116796618318276779006316131156039834183818512614331441006025552300629579",
+        ),
+        (
+            unary(Exponential, n("-2.5")),
+            "0.08208499862389879516952867446715980783780412101543664884575841051522475688041097130975157152123646591",
+        ),
+        (
+            unary(NaturalLogarithm, n("5")),
+            "1.609437912434100374600759333226187639525601354268517721912647891474178987707657764630133878093179611",
+        ),
+        (
+            unary(Tangent, angle.negated()),
+            "-0.7002075382097097794585227194448326518528580445678428692205681498555475933270092552885316493190475883",
+        ),
+    ] {
+        assert_eq!(
+            FORMAT.precise(&value, &integer(0)).last().unwrap().text,
+            expected
+        );
+    }
+}
+
+#[test]
+fn powers_of_e_keep_the_sign_and_integer_powers_multiply_exactly() {
+    let e = Constant::E.value();
+    for x in [n("2.5"), n("-2.5")] {
+        let direct = unary(Exponential, x.clone());
+        let power = e.pow(&x).unwrap();
+        assert_eq!(power, direct);
+        assert_eq!(power.extended(100).unwrap(), direct.extended(100).unwrap());
+        assert!(e.negated().pow(&x).unwrap().real().is_none());
+    }
+    let product = e.mul(&e).unwrap();
+    assert_eq!(
+        e.pow(&2.into()).unwrap().extended(100).unwrap(),
+        product.extended(100).unwrap()
+    );
+}
+
+#[test]
 fn cancellations_preserve_a_hundred_digits() {
     let one = Scalar::from(1);
     let examples = [
+        (
+            unary(Exponential, n("1e-400"))
+                .sub(&one)
+                .unwrap()
+                .mul(&n("1e400"))
+                .unwrap(),
+            "2",
+        ),
         (unary(Sine, n("1e-500")).mul(&n("1e500")).unwrap(), "2"),
         (
             one.sub(&unary(Cosine, n("1e-200")))

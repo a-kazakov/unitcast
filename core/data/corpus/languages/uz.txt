@@ -31,6 +31,7 @@ ikki yuz ming so'm | 200 000 UZS
 soatiga 60 km | 60 kilometers/hour
 kilosi 50 ming so'm | 50 000 UZS/kilogram
 soatiga 15 dollar * 8 soat | 15 USD/hour × 8 hours
+15 dollar/soat * 90 daqiqa | 15 USD/hour × 90 minutes
 240 km 60 km/soat tezlikda | 240 kilometers ÷ 60 kilometers/hour
 100 km ga 8 litr | 8 liters ÷ 100 kilometers
 150 ot kuchi necha kVt | 150 metric horsepower → kilowatts

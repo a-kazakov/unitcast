@@ -30,6 +30,7 @@
 100 ኪሜ በሰዓት ወደ ማይል በሰዓት | 100 kilometers/hour → miles/hour
 500 ብር በኪሎ | 500 ETB/kilogram
 500 ብር በኪሎ x 3 ኪሎ | 500 ETB/kilogram × 3 kilograms
+200 ብር በሰዓት ለ8 ሰዓት | 200 ETB/hour × 8 hours
 15:00 በቶኪዮ ሰዓት | December 31, 2026, 3:00 pm Tokyo
 3 PM ቶኪዮ | December 31, 2026, 3:00 pm Tokyo
 ለንደን ስንት ሰዓት ነው | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom

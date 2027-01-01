@@ -1,5 +1,34 @@
 use unitcast::{Pick, Reason, Request, Response};
 
+pub type CopyWay = unitcast::Way;
+
+#[uniffi::remote(Enum)]
+pub enum CopyWay {
+    Number,
+    Exact,
+    WithUnits,
+    Formatted,
+    Iso,
+    IsoUtc,
+    Unix,
+    Decimals,
+    Precise,
+}
+
+pub type AnswerKind = unitcast::Kind;
+
+#[uniffi::remote(Enum)]
+pub enum AnswerKind {
+    Quantity,
+    Combined,
+    Number,
+    Percent,
+    Digits,
+    LocalTime,
+    FromNow,
+    Unix,
+}
+
 fn position(x: usize) -> i32 {
     i32::try_from(x).unwrap_or(i32::MAX)
 }
@@ -56,7 +85,7 @@ pub struct Recorded {
 }
 #[derive(uniffi::Record)]
 pub struct CopyText {
-    pub way: String,
+    pub way: CopyWay,
     pub text: String,
     pub shown: String,
     pub digits: i32,
@@ -65,7 +94,7 @@ pub struct CopyText {
 impl From<unitcast::AnswerCopy> for CopyText {
     fn from(copy: unitcast::AnswerCopy) -> Self {
         Self {
-            way: format!("{:?}", copy.way),
+            way: copy.way,
             text: copy.text,
             shown: copy.shown,
             digits: position(copy.digits),
@@ -93,7 +122,7 @@ impl Precision {
 
 #[derive(uniffi::Record)]
 pub struct Row {
-    pub kind: String,
+    pub kind: AnswerKind,
     pub number: String,
     pub unit: String,
     pub key: Option<String>,
@@ -113,7 +142,7 @@ impl From<unitcast::Answer> for Row {
             precision: a
                 .may_be_precise
                 .then(|| std::sync::Arc::new(Precision(a.clone()))),
-            kind: format!("{:?}", a.kind),
+            kind: a.kind,
             number: a.number,
             unit: a.unit,
             key: a.key,

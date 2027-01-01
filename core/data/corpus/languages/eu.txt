@@ -34,11 +34,13 @@ orduko 60 kilometro | 60 kilometers/hour
 60 km orduko | 60 kilometers/hour
 12 euro kiloko | 12 EUR/kilogram
 12 €/kg * 300 g | 12 EUR/kilogram × 300 grams
+15 euro orduko * 8 ordu | 15 EUR/hour × 8 hours
 100 euro / 5 pertsona | 100 EUR ÷ 5 people
 100 zaldi kW-tan | 100 metric horsepower → kilowatts
 ordu erdi segundotan | 0,5 hours → seconds
 2 ordu eta erdi | 2 hours + 0,5 hours
 ordu bat minututan | 1 hour → minutes
+3 orduz 80 km/h | 3 hours × 80 kilometers/hour
 Tokioko ordua | December 30, 2026, 19:00 Luxembourg → Tokyo
 Tokioko 15:00ak | December 31, 2026, 15:00 Tokyo
 zer ordu da Tokion | December 30, 2026, 19:00 Luxembourg → Tokyo

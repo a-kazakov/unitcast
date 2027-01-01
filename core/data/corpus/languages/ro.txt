@@ -51,6 +51,10 @@ reducere 20% la 80 de lei | 80 RON − 20% × 80 RON
 90 de kilometri la oră în mile pe oră | 90 kilometers/hour → miles/hour
 12 lei kilogramul | 12 RON/kilogram
 12 lei pe kg pentru 300 g | 12 RON/kilogram × 300 grams
+12 lei/kg pentru 300 g | 12 RON/kilogram × 300 grams
+5 kg la 12 lei pe kg | 5 kilograms × 12 RON/kilogram
+35 de lei pe oră timp de 8 ore | 35 RON/hour × 8 hours
+35 de lei pe oră * 8 ore | 35 RON/hour × 8 hours
 35 lei pe ora pentru 8 ore | 35 RON/hour × 8 hours
 4500 de lei pe lună în euro pe an | 4500 RON/30 days → EUR/365 days (EUR/yr)
 240 km cu 80 km/h | 240 kilometers ÷ 80 kilometers/hour

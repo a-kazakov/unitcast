@@ -43,6 +43,7 @@
 الوقت في سياتل | December 30, 2026, 7:00 pm Luxembourg → Seattle
 100 ريال للكيلو | 100 SAR/kilogram
 100 كيلو في الساعة | 100 kilometers/hour
+500 غرام ب10 دولار للكيلو | 500 grams × 10 USD/kilogram
 غدا الساعة 3 | December 31, 2026, 3:00 am Luxembourg
 الساعة 3 مساء في سياتل كم الساعة في لندن | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
 بسرعة 60 كم/س 240 كم | 240 kilometers ÷ 60 kilometers/hour
@@ -83,3 +84,5 @@
 (100 ريال في اليوم لمدة أسبوع) / 2 | 100 SAR/day × 1 week ÷ 2
 (8 ساعات في اليوم لمدة 5 أيام إلى ساعات) / 2 | (8 hours/day × 5 days → hours) ÷ 2 (h)
 100 ريال في اليوم لمدة أسبوع | 100 SAR/day × 1 week
+(500 غرام ب10 دولار للكيلو) / 2 | 500 grams × 10 USD/kilogram ÷ 2
+5 ساعات بسعر 20 ريال للساعة | 5 hours × 20 SAR/hour

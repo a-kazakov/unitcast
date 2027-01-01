@@ -32,6 +32,8 @@
 గంటకు 100 కి.మీ మైళ్లలో | 100 kilometers/hour → miles/hour
 గంటకు 60 కి.మీ వేగంతో 3 గంటలు | 60 kilometers/hour × 3 hours
 కిలోకు 80 రూపాయలు | 80 INR/kilogram
+80 రూపాయలు/కిలో * 3 కిలోలు | 80 INR/kilogram × 3 kilograms
+గంటకు 500 రూపాయల చొప్పున 8 గంటలు | 500 INR/hour × 8 hours
 మధ్యాహ్నం 3 గంటలకు టోక్యో | December 31, 2026, 3:00 pm Tokyo
 టోక్యో సమయం మధ్యాహ్నం 3 గంటలు | December 31, 2026, 3:00 pm Tokyo
 టోక్యోలో ఇప్పుడు సమయం ఎంత | December 30, 2026, 7:00 pm Luxembourg → Tokyo

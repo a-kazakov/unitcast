@@ -24,6 +24,7 @@
 сағатына 60 км | 60 kilometers/hour
 килосына 500 теңге | 500 KZT/kilogram
 литріне 250 теңге * 40 литр | 250 KZT/liter × 40 liters
+сағатына 2000 теңге 8 сағат бойы | 2000 KZT/hour × 8 hours
 240 км 80 км/сағ жылдамдықпен | 240 kilometers ÷ 80 kilometers/hour
 8 л/100 км | 8 liters/100 kilometers
 120 ат күші неше кВт | 120 metric horsepower → kilowatts

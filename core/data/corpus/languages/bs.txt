@@ -44,6 +44,9 @@ sto dvadeset pet eura u markama | 125 EUR → BAM
 100 km/h u mph | 100 kilometers/hour → miles/hour
 3 KM po kilogramu | 3 BAM/kilogram
 15 KM za kilo * 300 g | 15 BAM/kilogram × 300 grams
+8 KM na sat * 40 sati | 8 BAM/hour × 40 hours
+15 €/h puta 90 minuta | 15 EUR/hour × 90 minutes
+5 kg po 3 marke | 5 kilograms × 3 BAM/kilogram
 240 km brzinom 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 KM za 3 sata | 100 kilometers ÷ 3 hours
 100 podijeljeno sa 4 | 100 ÷ 4
@@ -82,6 +85,7 @@ koliko grama ima funta | 1 pound → grams
 100 € u KM | 100 EUR → BAM
 50 KM u eurima | 50 BAM → EUR
 koliko KM je 100 eura | 100 EUR → BAM
+3 kg po 2 eura | 3 kilograms × 2 EUR/kilogram
 juče + 5 dana | December 29, 2026 + 5 days
 sat i pol u minutama | 1 hour + 0,5 hours → minutes
 100 maraka u evrima | 100 BAM → EUR

@@ -37,6 +37,8 @@ anderhalf miljoen euro in dollars | 1.500.000 EUR → USD
 100 km per uur in m/s | 100 kilometers/hour → meters/second
 5 euro de kilo | 5 EUR/kilogram
 5 euro per kilo voor 300 gram | 5 EUR/kilogram × 300 grams
+15 euro per uur * 8 uur | 15 EUR/hour × 8 hours
+15 euro per uur voor 8 uur | 15 EUR/hour × 8 hours
 2500 euro per maand in euro per jaar | 2500 EUR/30 days → EUR/365 days (EUR/yr)
 240 km met 80 km/u | 240 kilometers ÷ 80 kilometers/hour
 100 euro over 5 personen | 100 EUR ÷ 5 people
@@ -117,3 +119,4 @@ hoeveel dagen heeft 2028 | January 1, 2029 − January 1, 2028 → days
 10 $AU | 10 AUD
 8 uur per dag voor 5 dagen in uren | 8 hours/day × 5 days → hours
 2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2
+5 uur voor 20 euro per uur | 5 hours × 20 EUR/hour

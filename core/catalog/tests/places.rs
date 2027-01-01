@@ -191,3 +191,12 @@ fn localized_places() {
         }
     }
 }
+
+#[test]
+fn place_keys_preserve_vowels_and_voicing_marks() {
+    assert_eq!(place_key("Málaga"), place_key("Malaga"));
+    assert_ne!(place_key("क"), place_key("कि"));
+    assert_eq!(place_key("が"), place_key("か\u{3099}"));
+    assert_ne!(place_key("は"), place_key("ば"));
+    assert_ne!(place_key("ぱ"), place_key("ば"));
+}

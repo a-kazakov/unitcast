@@ -43,6 +43,9 @@ sto petindvajset evrov v funtih | 125 EUR → GBP
 100 km/h v mph | 100 kilometers/hour → miles/hour
 3 evre za kilo | 3 EUR/kilogram
 5 evrov za kg * 300 g | 5 EUR/kilogram × 300 grams
+8 evrov na uro * 40 ur | 8 EUR/hour × 40 hours
+15 €/h krat 90 minut | 15 EUR/hour × 90 minutes
+5 kg po 3 evre | 5 kilograms × 3 EUR/kilogram
 240 km pri 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 240 km s hitrostjo 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 evrov za 3 ure | 100 EUR ÷ 3 hours
@@ -88,6 +91,7 @@ koliko dni med 1. januarjem in 15. marcem | March 15, 2027 − January 1, 2027 �
 čez uro in pol | December 30, 2026, 19:00 Luxembourg + 1,5 hours
 od 9 do 17 ure | 17:00 − 9:00
 300 kalorij v kj | 300 calories → kilojoules
+5 kom po 3 evre | 5 pieces × 3 EUR/piece
 dvainpol milijona evrov | 2.500.000 EUR
 koliko je ura v minutah | 1 hour → minutes
 koliko minut je v uri | 1 hour → minutes

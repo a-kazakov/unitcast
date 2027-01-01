@@ -37,6 +37,7 @@ popust 20% na 80 evra | 80 EUR − 20% × 80 EUR
 240 km pri 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 500 dinara za kilogram | 500 RSD/kilogram
 500 din po kg * 300 g | 500 RSD/kilogram × 300 grams
+600 dinara na sat za 8 sati | 600 RSD/hour × 8 hours
 7 litara na 100 km | 7 liters/100 kilometers
 150 ks u kW | 150 metric horsepower → kilowatts
 100 konja u kilovatima | 100 metric horsepower → kilowatts
@@ -82,6 +83,7 @@ sinus 30 stepeni | sin(30 degrees)
 20% попуста на 800 динара | 800 RSD − 20% × 800 RSD
 100 км/ч у м/с | 100 kilometers/hour → meters/second
 500 динара за килограм | 500 RSD/kilogram
+600 дин на сат * 8 сати | 600 RSD/hour × 8 hours
 15:00 по београдском времену | December 30, 2026, 15:00 Belgrade
 колико је сати у Токију | December 30, 2026, 19:00 Luxembourg → Tokyo
 колико је сати у Њујорку | December 30, 2026, 19:00 Luxembourg → New York
@@ -100,11 +102,13 @@ koliko cm ima inč | 1 inch → centimeters
 100 евра у рсд | 100 EUR → RSD
 5 stopa u santimetre | 5 feet → centimeters
 5 стопа у сантиметре | 5 feet → centimeters
+3 kg po 250 dinara | 3 kilograms × 250 RSD/kilogram
 2 деци | 2 deciliters
 20 ч у лондону | December 30, 2026, 20:00 Luxembourg → London, United Kingdom
 2 na treći stepen | 2^3
 500 ккал у кј | 500 kilocalories → kilojoules
 60 мпх у км/х | 60 miles/hour → kilometers/hour
+6 л на 100 км пута 350 км | 6 liters/100 kilometers × 350 kilometers
 koliko je dolar u dinarima | 1 USD → RSD
 колико је сат у минутима | 1 hour → minutes
 колико минута је у сату | 1 hour → minutes

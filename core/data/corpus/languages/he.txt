@@ -35,6 +35,7 @@
 240 ק״מ ב-60 קמ״ש | 240 kilometers ÷ 60 kilometers/hour
 30 שקל לקילו | 30 ILS/kilogram
 50 שקל לשעה כפול 8 שעות | 50 ILS/hour × 8 hours
+50 שקל לשעה במשך 90 דקות | 50 ILS/hour × 90 minutes
 7 ליטר ל-100 ק״מ | 7 liters/100 kilometers
 100 כוחות סוס בקילוואט | 100 metric horsepower → kilowatts
 15:00 שעון טוקיו | December 31, 2026, 15:00 Tokyo
@@ -68,6 +69,7 @@
 15 אלף שקל בדולרים | 15,000 ILS → USD
 90 דקות בשעות | 90 minutes → hours
 3 שנים בימים | 3 × 365 days → days
+500 גרם במחיר 30 שקל לקילו | 500 grams × 30 ILS/kilogram
 240 ק״מ ב-3 שעות | 240 kilometers ÷ 3 hours
 אלפיים וחמש מאות שקל בדולר | 2500 ILS → דולר (USD)
 שעה וחצי בדקות | 1 hour + 0.5 hours → minutes
@@ -104,6 +106,7 @@
 הנחה 20% מ-80 | 80 − 20% × 80
 80 עם 20% הנחה | 80 − 20% × 80
 80 עם הנחה של 20% | 80 − 20% × 80
+5 ק"ג ב-10 ש"ח לק"ג | 5 kilograms × 10 ILS/kilogram
 100 ק"מ ב-2 שעות | 100 kilometers ÷ 2 hours
 כמה אחוז זה 20 מתוך 80 | 20 ÷ 80 → %
 איזה יום זה 4 ביולי 2027 | July 4, 2027 → day of the week
@@ -111,3 +114,4 @@
 שער הדולר | 1 USD
 2026 בספרות רומיות | 2026 → Roman numerals
 כמה ימים יש ב-2028 | January 1, 2029 − January 1, 2028 → days
+(5 ק"ג ב-10 ש"ח לק"ג) / 2 | 5 kilograms × 10 ILS/kilogram ÷ 2

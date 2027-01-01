@@ -44,6 +44,9 @@ du milijonai eurų doleriais | 2 000 000 EUR → USD
 100 km/h į mph | 100 kilometers/hour → miles/hour
 3 eurai už kilogramą | 3 EUR/kilogram
 5 eurai už kg * 300 g | 5 EUR/kilogram × 300 grams
+8 eurai per valandą * 40 valandų | 8 EUR/hour × 40 hours
+15 €/val. kart 90 min. | 15 EUR/hour × 90 minutes
+5 kg po 3 eurus | 5 kilograms × 3 EUR/kilogram
 240 km važiuojant 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 eurų per 3 valandas | 100 EUR ÷ 3 hours
 100 padalinti iš 4 | 100 ÷ 4
@@ -98,6 +101,7 @@ nuolaida 20% nuo 80 | 80 − 20% × 80
 80 su 20% nuolaida | 80 − 20% × 80
 1:30 minutėmis | 1 hour + 30 minutes → minutes
 8:15 - 16:45 valandomis | 16:45 − 8:15 → hours
+3 vnt po 5 € | 3 pieces × 5 EUR/piece
 nuo 9 iki 17 valandomis | 17:00 − 9:00 → hours
 kiek procentų yra 20 iš 80 | 20 ÷ 80 → %
 kokia savaitės diena yra 2027 m. liepos 4 d. | July 4, 2027 → day of the week

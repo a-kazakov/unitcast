@@ -34,6 +34,8 @@
 150 nghìn đồng một cân sang đô | 150.000 VND/kilogram → USD/kilogram
 35.000đ/kg | 35.000 VND/kilogram
 200 nghìn một giờ trong 8 tiếng | 200.000/hour × 8 hours
+200.000đ mỗi giờ x 8 giờ | 200.000 VND/hour × 8 hours
+200k/giờ trong 90 phút | 200.000/hour × 90 minutes
 3 giờ chiều giờ Tokyo | December 31, 2026, 15:00 Tokyo
 mấy giờ ở Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
 bây giờ là mấy giờ ở New York | December 30, 2026, 19:00 Luxembourg → New York
@@ -71,7 +73,9 @@ căn 16 | sqrt(16)
 100 chia 4 | 100 ÷ 4
 sin 30 độ | sin(30 degrees)
 100 mã lực sang kW | 100 metric horsepower → kilowatts
+10 kg giá 35 nghìn một kg | 10 kilograms × 35.000/kilogram
 8 lít cho 100 km | 8 liters/100 kilometers
+2 tiếng với tốc độ 60 km/h | 2 hours × 60 kilometers/hour
 bao nhiêu km trong 5 dặm | 5 miles → kilometers
 5 năm | 5 × 365 days
 2 tiếng sang phút | 2 hours → minutes

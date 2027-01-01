@@ -55,6 +55,18 @@ struct ZoneUse {
     resolver: Arc<dyn ZoneResolver>,
     read: AtomicBool,
 }
+
+impl ZoneUse {
+    // A cancelled parse can leave an incomplete set of versions or buttons.
+    fn reusable(&self, q: &Query) -> bool {
+        !self.read.load(Ordering::Relaxed)
+            && !q
+                .cancelled
+                .as_ref()
+                .is_some_and(|c| c.load(Ordering::Relaxed))
+    }
+}
+
 impl ZoneResolver for ZoneUse {
     fn resolve(&self, id: &str) -> Option<jiff::tz::TimeZone> {
         self.read.store(true, Ordering::Relaxed);
@@ -168,7 +180,7 @@ impl Engine {
                     .insert(id.clone(), unit.usual_id().to_owned());
             }
         }
-        if !zones.read.load(Ordering::Relaxed) {
+        if zones.reusable(&q) {
             let snapshot = Previous {
                 locale: q.locale,
                 preferred: q.preferred,
@@ -334,7 +346,7 @@ impl Engine {
             .filter_map(|key| self.after_number(&key, &mut edited))
             .take(ROW_SIZE)
             .collect::<Vec<_>>();
-        if !zones.read.load(Ordering::Relaxed)
+        if zones.reusable(&edited)
             && let Ok(mut previous) = self.words.previous.lock()
             && let Some(last) = previous.as_mut().filter(|last| last.matches(q, p))
         {

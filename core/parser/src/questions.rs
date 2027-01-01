@@ -63,9 +63,6 @@ impl Reader<'_> {
         }
     }
     pub fn question(&mut self) -> Result<Option<Value>> {
-        if !self.default(|p| matches!(p, AdjacentTarget)) {
-            return Ok(None);
-        }
         if self.unit().is_none() && self.unit_after(0).is_some() && self.get(2).is_some() {
             return self.powered_question().map(Some);
         }
@@ -146,7 +143,6 @@ impl Reader<'_> {
             let one = self.implied_one()?;
             self.step();
             let units = self.read_units(true, false)?.list;
-            self.penalty = self.penalty.saturating_add(20_000);
             if self.parser.shape(&units).dim == one.shape.dim {
                 return self
                     .convert(one, crate::Target::Unit(units), self.from(start))
@@ -392,9 +388,6 @@ impl Reader<'_> {
             return Err(incompatible(self.from(start)));
         }
         let units = self.spelled(unit, span, 1);
-        if division && !asking && source.shape.dim != self.parser.shape(&units).dim {
-            return Err(error(Reason::Syntax, span));
-        }
         if explicit && !asking && source.plain() && !self.parser.shape(&units).dim.is_none() {
             return Err(error(Reason::MissingOperator, source.span()));
         }

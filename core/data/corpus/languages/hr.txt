@@ -39,6 +39,8 @@ popust 20% na 80 eura | 80 EUR − 20% × 80 EUR
 5 eura za kilu | 5 EUR/kilogram
 5 eura po kilogramu | 5 EUR/kilogram
 12 € po kg * 300 g | 12 EUR/kilogram × 300 grams
+15 eura na sat * 8 sati | 15 EUR/hour × 8 hours
+15 €/h za 90 min | 15 EUR/hour × 90 minutes
 7 litara na 100 km | 7 liters/100 kilometers
 150 KS u kW | 150 metric horsepower → kilowatts
 100 konja u kilovatima | 100 metric horsepower → kilowatts
@@ -82,11 +84,13 @@ koliko grama ima funta | 1 pound → grams
 koliko cm ima inč | 1 inch → centimeters
 10 milja u kilometre | 10 miles → kilometers
 90 minuta u sate | 90 minutes → hours
+3 kg po 2 eura | 3 kilograms × 2 EUR/kilogram
 500 gb u mb | 500 gigabytes → mb (MB)
 2 deci u ml | 2 deciliters → ml (mL)
 144 : 12 | 144 ÷ 12
 100 eura : 4 | 100 EUR ÷ 4
 od 9.00 do 17.30 | 17:30 − 9:00
+2500 eura po kvadratu za 50 kvadrata | 2500 EUR/meter^2 × 50 meters^2
 200 uvećano za 15% | 200 + 15% × 200
 200 manje 15% | 200 − 15% × 200
 2 na treću potenciju | 2^3

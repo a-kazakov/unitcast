@@ -51,6 +51,8 @@ dy mijë euro në franga zvicerane | 2000 EUR → CHF
 3 euro për kilogram | 3 EUR/kilogram
 3 euro kilogrami | 3 EUR/kilogram
 3 €/kg * 400 g | 3 EUR/kilogram × 400 grams
+15 euro në orë * 8 orë | 15 EUR/hour × 8 hours
+15 euro në orë për 8 orë | 15 EUR/hour × 8 hours
 100 euro për 3 orë | 100 EUR ÷ 3 hours
 240 km me shpejtësi 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 litra për 100 km | 6 liters/100 kilometers
@@ -101,6 +103,7 @@ gjysma e 50 | 1 ÷ 2 × 50
 njëzet e pesë kilometra në milje | 25 kilometers → miles
 2 bar në psi | 2 bars → pounds-force/inch^2
 sa bëjnë 2+2 | 2 + 2
+8 orë në ditë * 5 ditë | 8 hours/day × 5 days
 12:00 me kohën e Londrës | December 30, 2026, 12:00 pm London, United Kingdom
 ora në Shkup | December 30, 2026, 7:00 pm Luxembourg → Skopje
 sa gramë ka 1 paund | 1 pound → grams
@@ -134,6 +137,7 @@ sa minuta ka një orë | 1 hour → minutes
 zbritje 20% nga 80 | 80 − 20% × 80
 ulje 20% në 80 | 80 − 20% × 80
 80 me 20% ulje | 80 − 20% × 80
+3 copë nga 5 € | 3 pieces × 5 EUR/piece
 sa përqind e 80 është 20 | 20 ÷ 80 → %
 çfarë dite është 4 korrik 2027 | July 4, 2027 → day of the week
 çfarë dite është sot | December 30, 2026 → day of the week

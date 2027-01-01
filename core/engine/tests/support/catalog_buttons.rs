@@ -3,6 +3,7 @@
 //! Exercise individual edits directly, including units outside a visible row.
 use super::*;
 use crate::{Rates, Request, locale_of};
+use std::sync::{Arc, atomic::AtomicBool};
 
 fn request(region: &str, count: usize) -> Request {
     let mut locale = locale_of("en").unwrap();
@@ -26,6 +27,34 @@ fn queries() -> BTreeSet<String> {
             row["query"].as_str().unwrap().to_owned()
         })
         .collect()
+}
+
+#[test]
+fn cancelling_an_isolated_word_does_not_change_the_next_edit() {
+    let r = request("GB", 5);
+    let engine = || Engine::new(vec!["en".into()], "en").unwrap();
+    let fresh = engine();
+    let (query, mut expected) = fresh.settings("", &r);
+    fresh.versions(&query, &mut expected);
+    let buttons = fresh.answer("", &r).buttons;
+
+    for during_versions in [true, false] {
+        let e = engine();
+        let (mut q, mut prefs) = e.settings("", &r);
+        let cancelled = Some(Arc::new(AtomicBool::new(true)));
+        if during_versions {
+            q.cancelled = cancelled;
+            e.versions(&q, &mut prefs);
+        } else {
+            e.versions(&q, &mut prefs);
+            q.cancelled = cancelled;
+            e.buttons(&q, &prefs, None, None, &Response::default());
+        }
+        let (q, mut next) = e.settings("", &r);
+        e.versions(&q, &mut next);
+        assert_eq!(next.versions, expected.versions);
+        assert_eq!(e.answer("", &r).buttons, buttons);
+    }
 }
 
 #[test]

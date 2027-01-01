@@ -1,6 +1,0 @@
-#!/bin/bash
-set -eu
-cd "$(dirname "$0")"
-export RATES="$(realpath rates-usd.json)"
-exec flock reference.lock java -Xmx1050m -XX:ActiveProcessorCount=5 -Dunitcast.parity=true \
-    -cp 'reference/cli/build/install/cli/lib/*' net.akazakov.unitcast.cli.OracleKt

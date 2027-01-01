@@ -47,6 +47,9 @@
 60 денари за кило | 60 MKD/kilogram
 60 денари килото | 60 MKD/kilogram
 3 €/кг * 400 г | 3 EUR/kilogram × 400 grams
+5 кг по 60 денари за кг | 5 kilograms × 60 MKD/kilogram
+300 денари на час * 8 часа | 300 MKD/hour × 8 hours
+300 денари на час за 8 часа | 300 MKD/hour × 8 hours
 100 евра за 3 часа | 100 EUR ÷ 3 hours
 240 км со 80 км/ч | 240 kilometers ÷ 80 kilometers/hour
 240 км со брзина од 80 км/ч | 240 kilometers ÷ 80 kilometers/hour
@@ -103,6 +106,7 @@ sin(30 степени) | sin(30 degrees)
 дваесет и пет километри во милји | 25 kilometers → miles
 2 бари во psi | 2 bars → pounds-force/inch^2
 колку е 2+2 | 2 + 2
+8 часа на ден * 5 дена | 8 hours/day × 5 days
 1000 ден. во евра | 1000 MKD → EUR
 12:00 по белградско време | December 30, 2026, 12:00 Belgrade
 време во Охрид | December 30, 2026, 19:00 Luxembourg → Ohrid

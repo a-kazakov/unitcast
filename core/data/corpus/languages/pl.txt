@@ -49,6 +49,9 @@ zniżka 20% na 80 zł | 80 PLN − 20% × 80 PLN
 100 km na godzinę w m/s | 100 kilometers/hour → meters/second
 5 zł za kilo | 5 PLN/kilogram
 15 zł za kg za 300 g | 15 PLN/kilogram × 300 grams
+35 zł za kg * 300 g | 35 PLN/kilogram × 300 grams
+30 zł za godzinę * 8 godzin | 30 PLN/hour × 8 hours
+30 zł za godzinę przez 8 godzin | 30 PLN/hour × 8 hours
 240 km z prędkością 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 240 km przy 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 zł na 5 osób | 100 PLN ÷ 5 people
@@ -96,6 +99,7 @@ połowa z 50 | 1 ÷ 2 × 50
 jedna trzecia z 90 | 1 ÷ 3 × 90
 3 łyżki w ml | 3 US tablespoons → ml (mL)
 4 na 5 metrów | 4 meters × 5 meters
+5 kg po 3 zł za kg | 5 kilograms × 3 PLN/kilogram
 100 dolarów w złotówkach | 100 USD → PLN
 100 franków w złotych | 100 CHF → PLN
 która godzina jest w Warszawie | December 30, 2026, 19:00 Luxembourg → Warsaw
@@ -151,3 +155,4 @@ ile litrów w baryłce | 1 oil barrel → liters
 5 kg po 10 zł za kg | 5 kilograms × 10 PLN/kilogram
 20 ms w Hz | 20 milliseconds → hertz
 40 godzin na tydzień w godzinach na dzień | 40 hours/week → hours/day
+5 godzin po 20 zł za godzinę | 5 hours × 20 PLN/hour

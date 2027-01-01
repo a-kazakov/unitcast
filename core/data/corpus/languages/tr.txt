@@ -90,3 +90,4 @@ dolar kuru | 1 USD
 6 dönüm kaç metrekare | 6 dunams → meters^2
 60 Hz kaç milisaniye | 60 hertz → milliseconds
 2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2
+5 saat * 50 TL/saat | 5 hours × 50 TRY/hour

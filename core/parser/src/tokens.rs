@@ -177,6 +177,13 @@ struct Scanner<'a> {
 }
 impl Parser {
     pub fn tokens(&self, query: &Query) -> Result<Vec<Token>, ParseError> {
+        self.scan(query, |_| None)
+    }
+    pub(crate) fn scan(
+        &self,
+        query: &Query,
+        earlier_error: impl FnOnce(&[Token]) -> Option<ParseError>,
+    ) -> Result<Vec<Token>, ParseError> {
         let size = query.text.encode_utf16().count();
         let large = ParseError {
             reason: Reason::TooComplex,
@@ -235,10 +242,12 @@ impl Parser {
                 end: offset.saturating_add(width(start, end)),
             };
             offset = span.end;
-            let kind = kind.ok_or(ParseError {
-                reason: Reason::InvalidNumber,
-                span,
-            })?;
+            let Some(kind) = kind else {
+                return Err(earlier_error(&scan.tokens).unwrap_or(ParseError {
+                    reason: Reason::InvalidNumber,
+                    span,
+                }));
+            };
             scan.tokens.push(Token {
                 span,
                 text,

@@ -40,7 +40,9 @@ kaksisataaviisikymmentä grammaa unsseina | 250 grams → ounces
 90 km tunnissa metreinä sekunnissa | 90 kilometers/hour → meters/second
 120 km/h maileina tunnissa | 120 kilometers/hour → miles/hour
 15 euroa tunnissa * 8 tuntia | 15 EUR/hour × 8 hours
+15 €/h * 8 h | 15 EUR/hour × 8 hours
 5 euroa kilolta | 5 EUR/kilogram
+12,90 €/kg * 300 g | 12,90 EUR/kilogram × 300 grams
 2800 euroa kuukaudessa dollareina | 2800 EUR/30 days → dollareina/30 days (USD/mo)
 240 km nopeudella 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 euroa jaettuna 4 hengelle | 100 EUR ÷ 4 people

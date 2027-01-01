@@ -33,6 +33,9 @@
 ಗಂಟೆಗೆ 60 ಕಿಮೀ | 60 kilometers/hour
 ಗಂಟೆಗೆ 100 ಕಿಮೀ ಎಷ್ಟು ಮೈಲಿ | 100 kilometers/hour → miles/hour
 ಗಂಟೆಗೆ 60 ಕಿಮೀ ವೇಗದಲ್ಲಿ 3 ಗಂಟೆ | 60 kilometers/hour × 3 hours
+ಕೆಜಿಗೆ 80 ರೂಪಾಯಿ * 3 ಕೆಜಿ | 80 INR/kilogram × 3 kilograms
+ಲೀಟರ್‌ಗೆ 102 ರೂಪಾಯಿ * 35 ಲೀಟರ್ | 102 INR/liter × 35 liters
+ಗಂಟೆಗೆ 500 ರೂಪಾಯಿ * 90 ನಿಮಿಷ | 500 INR/hour × 90 minutes
 ಸಂಜೆ 5 ಗಂಟೆ ಟೋಕಿಯೋ | December 31, 2026, 5:00 pm Tokyo
 ಟೋಕಿಯೋದಲ್ಲಿ ಈಗ ಸಮಯ ಎಷ್ಟು | December 30, 2026, 7:00 pm Luxembourg → Tokyo
 ಲಂಡನ್‌ನಲ್ಲಿ ಗಂಟೆ ಎಷ್ಟು | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom

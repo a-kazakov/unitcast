@@ -2,6 +2,7 @@ package net.akazakov.unitcast.ui
 
 import kotlinx.coroutines.runBlocking
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.bindings.AnswerKind
 import net.akazakov.unitcast.bindings.CopyText
 import net.akazakov.unitcast.bindings.Output
 import net.akazakov.unitcast.bindings.Precision
@@ -85,7 +86,7 @@ internal fun result(
 }
 
 internal fun quantity(number: String, unit: String, key: String? = unit, isRounded: Boolean = false) =
-    ShownAnswer(ShownAnswer.Kind.Quantity, number, unit, key, roundedAt = if (isRounded) 0 else null)
+    ShownAnswer(AnswerKind.QUANTITY, number, unit, key, roundedAt = if (isRounded) 0 else null)
 
 /** A weight that could be a volume. */
 internal val ounces = result("8 oz")

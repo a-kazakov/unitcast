@@ -183,6 +183,17 @@ impl Scalar {
         self.binary(other, Op::Div)
     }
     pub fn pow(&self, other: &Self) -> Calc<Self> {
+        // For fractional powers of e, replay exp(x) directly. Integer powers
+        // keep exact multiplication so that e² and e × e still cancel.
+        if !self.flipped
+            && matches!(
+                self.trace.as_ref().map(|t| t.op),
+                Some(Op::Constant(Constant::E))
+            )
+            && other.real().is_some_and(|x| !x.is_integer())
+        {
+            return Function::Exponential.apply(std::slice::from_ref(other));
+        }
         Function::Power.apply(&[self.clone(), other.clone()])
     }
     pub fn factorial(&self, step: u32) -> Calc<Self> {

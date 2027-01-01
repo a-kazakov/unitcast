@@ -354,7 +354,7 @@ impl<'a> Render<'a> {
             let price = catalog
                 .conversion(&self.request.rates.values)
                 .factor_of(&[(name.clone(), 1)]);
-            if price.is_some_and(|p| p > integer(100)) {
+            if price.is_some_and(|p| p > integer(unitcast_catalog::policy::PRECIOUS_PRICE)) {
                 Precision::PreciousMoney
             } else {
                 Precision::Money

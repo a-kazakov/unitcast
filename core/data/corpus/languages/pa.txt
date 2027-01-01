@@ -26,6 +26,8 @@
 800 ਰੁਪਏ 'ਤੇ 20% ਛੋਟ | 800 INR − 20% × 800 INR
 60 ਮੀਲ ਪ੍ਰਤੀ ਘੰਟਾ ਕਿਲੋਮੀਟਰ ਵਿੱਚ | 60 miles/hour → kilometers/hour
 60 ਕਿਲੋਮੀਟਰ ਪ੍ਰਤੀ ਘੰਟਾ * 2.5 ਘੰਟੇ | 60 kilometers/hour × 2.5 hours
+80 ਰੁਪਏ ਪ੍ਰਤੀ ਕਿਲੋ * 3 ਕਿਲੋ | 80 INR/kilogram × 3 kilograms
+18 ਡਾਲਰ/ਘੰਟਾ * 8 ਘੰਟੇ | 18 USD/hour × 8 hours
 ਸ਼ਾਮ 5 ਵਜੇ ਟੋਕੀਓ | December 31, 2026, 5:00 pm Tokyo
 ਟੋਰਾਂਟੋ ਵਿੱਚ ਕਿੰਨੇ ਵਜੇ ਹਨ | December 30, 2026, 7:00 pm Luxembourg → Toronto
 ਵੈਨਕੂਵਰ ਵਿੱਚ ਕੀ ਟਾਈਮ ਹੈ | December 30, 2026, 7:00 pm Luxembourg → Vancouver, British Columbia

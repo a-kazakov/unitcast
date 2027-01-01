@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 //! Bounded expression grammar and the contracts that data and rules implement.
+use unitcast_policy::parser as weights;
 mod data;
 mod meaning;
 mod tree;

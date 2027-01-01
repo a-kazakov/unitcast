@@ -33,6 +33,8 @@ rabat da 20% sin 80 francs | 80 CHF − 20% × 80 CHF
 120 km per ura en m/s | 120 kilometers/hour → meters/second
 100 km/h en miglias per ura | 100 kilometers/hour → miles/hour
 12 francs il kilo per 300 g | 12 CHF/kilogram × 300 grams
+35 francs l'ura per 8 uras | 35 CHF/hour × 8 hours
+35 francs per ura x 8 uras | 35 CHF/hour × 8 hours
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 liters per 100 km | 6 liters/100 kilometers
 100 francs dividì per 5 persunas | 100 CHF ÷ 5 people
@@ -71,6 +73,8 @@ rabat 20% sin 80 | 80 − 20% × 80
 rabat da 20% sin 80 | 80 − 20% × 80
 80 cun 20% rabat | 80 − 20% × 80
 5 francs 50 raps | 5 CHF + 50 Swiss centimes
+5 kg per 10 francs | 5 kilograms × 10 CHF/kilogram
+5 kg per 10 francs 50 raps | 5 kilograms × ((10 CHF + 50 Swiss centimes)/kilogram)
 quants pertschients da 80 èn 20 | 20 ÷ 80 → %
 tge di è 4 da fanadur 2027 | July 4, 2027 → day of the week
 tge di è oz | December 30, 2026 → day of the week

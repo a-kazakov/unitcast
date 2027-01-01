@@ -33,6 +33,7 @@ R100 plus 15% | 100 ZAR + 15% × 100 ZAR
 100 km per uur in m/s | 100 kilometers/hour → meters/second
 R120 per kilo | 120 ZAR/kilogram
 R120/kg * 300 g | 120 ZAR/kilogram × 300 grams
+R85 per uur vir 8 uur | 85 ZAR/hour × 8 hours
 240 km teen 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 R500 gedeel deur 4 | 500 ZAR ÷ 4
 100 pk in kW | 100 metric horsepower → kilowatts

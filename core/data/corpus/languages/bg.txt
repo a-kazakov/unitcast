@@ -35,6 +35,9 @@
 240 км с 80 км/ч | 240 kilometers ÷ 80 kilometers/hour
 5 евро за кило | 5 EUR/kilogram
 12 евро за кг * 300 г | 12 EUR/kilogram × 300 grams
+300 г по 12 евро за кг | 300 grams × 12 EUR/kilogram
+15 евро на час за 8 часа | 15 EUR/hour × 8 hours
+15 лв на час за 90 мин | 15 BGN/hour × 90 minutes
 7 литра на 100 км | 7 liters/100 kilometers
 150 к.с. в kW | 150 metric horsepower → kilowatts
 150 коня в киловати | 150 metric horsepower → kilowatts
@@ -102,6 +105,7 @@
 отстъпка 20% на 80 | 80 − 20% × 80
 80 с 20% отстъпка | 80 − 20% × 80
 80 с отстъпка 20% | 80 − 20% × 80
+3 броя по 5 евро | 3 pieces × 5 EUR/piece
 5 кг по 10 лв | 5 kilograms × 10 BGN/kilogram
 5 м по 3 м | 5 meters × 3 meters
 5 лева и 50 стотинки | 5 BGN + 50 stotinki

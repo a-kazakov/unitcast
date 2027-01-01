@@ -99,3 +99,5 @@ racine cubique de 27 | cbrt(27)
 40 heures par semaine en heures par jour | 40 hours/week → hours/day
 (10 cm / pi) / 2 | 10 centimeters ÷ pi ÷ 2
 100 euros par jour pendant une semaine | 100 EUR/day × 1 week
+100 euros par jour pendant une semaine en USD | 100 EUR/day × 1 week → USD
+5 heures à 20 euros par heure | 5 hours × 20 EUR/hour

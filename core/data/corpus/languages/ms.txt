@@ -25,9 +25,13 @@ RM12.90 sekilo x 2.5 kg | 12.90 MYR/kilogram × 2.5 kilograms
 RM80 dengan diskaun 20% | 80 MYR − 20% × 80 MYR
 diskaun 20% untuk RM80 | 80 MYR − 20% × 80 MYR
 20% diskaun daripada RM80 | 80 MYR − 20% × 80 MYR
+50 sen setiap minit x 10 minit | 50 Malaysian sen/minute × 10 minutes
 110 km sejam ke batu sejam | 110 kilometers/hour → miles/hour
 60 km/j ke m/s | 60 kilometers/hour → meters/second
+RM15 sejam x 8 jam | 15 MYR/hour × 8 hours
+RM15 sejam selama 90 minit | 15 MYR/hour × 90 minutes
 gaji RM3000 sebulan | 3000 MYR/30 days
+2 jam dengan kelajuan 90 km/j | 2 hours × 90 kilometers/hour
 8 jam sehari | 8 hours/day
 pukul 3 petang waktu Tokyo | December 31, 2026, 3:00 pm Tokyo
 pukul berapa di London | December 30, 2026, 7:00 pm Luxembourg → London (December 30, 2026, 6:00 pm London, United Kingdom)

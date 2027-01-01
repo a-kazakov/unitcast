@@ -24,6 +24,7 @@
 ၁၅၀၀၀ ကျပ်ကို ၂၀% လျှော့ | 15,000 MMK − 20% × 15,000 MMK
 တစ်နာရီကို ၆၀ ကီလိုမီတာ | 60 kilometers/hour
 တစ်နာရီကို ၅၀၀၀ ကျပ် * ၈ နာရီ | 5000 MMK/hour × 8 hours
+တစ်ကီလိုကို ၃၀၀၀ ကျပ် * ၅ ကီလို | 3000 MMK/kilogram × 5 kilograms
 ၆၀ ကီလိုမီတာ/နာရီကို မီတာ/စက္ကန့်ပြောင်း | 60 kilometers/hour → meters/second
 တိုကျိုမှာ ဘယ်အချိန်လဲ | December 30, 2026, 19:00 Luxembourg → Tokyo
 နယူးယောက်မှာ အခု ဘယ်နှစ်နာရီလဲ | December 30, 2026, 19:00 Luxembourg → New York

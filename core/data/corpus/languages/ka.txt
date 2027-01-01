@@ -27,6 +27,7 @@
 კილო 5 ლარი | 5 GEL/kilogram
 5 ლარი კილოზე | 5 GEL/kilogram
 3 ლარი ლიტრზე * 40 ლიტრი | 3 GEL/liter × 40 liters
+20 ლარი საათში * 8 საათი | 20 GEL/hour × 8 hours
 240 კმ 80 კმ/სთ სიჩქარით | 240 kilometers ÷ 80 kilometers/hour
 8 ლ/100 კმ | 8 liters/100 kilometers
 120 ცხენის ძალა კილოვატში | 120 metric horsepower → kilowatts

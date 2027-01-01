@@ -45,6 +45,8 @@ divi tūkstoši eiro zlotos | 2000 EUR → PLN
 3 eiro par kilogramu | 3 EUR/kilogram
 3 eiro kilogramā | 3 EUR/kilogram
 3 €/kg * 400 g | 3 EUR/kilogram × 400 grams
+15 eiro stundā * 8 stundas | 15 EUR/hour × 8 hours
+15 eiro stundā par 8 stundām | 15 EUR/hour × 8 hours
 100 eiro par 3 stundām | 100 EUR ÷ 3 hours
 240 km ar ātrumu 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 litri uz 100 km | 6 liters/100 kilometers
@@ -98,12 +100,14 @@ cik ir 2+2 | 2 + 2
 15 eiro stundā dolāros | 15 EUR/hour → dolāros/hour (USD/h)
 80 eiro ar atlaidi 20% | 80 EUR − 20% × 80 EUR
 15. janvāris 2026. gads | January 15, 2026
+8 stundas dienā * 5 dienas | 8 hours/day × 5 days
 laiks Helsinkos | December 30, 2026, 19:00 Luxembourg → Helsinki
 laiks Atēnās | December 30, 2026, 19:00 Luxembourg → Athens, Greece
 12:00 pēc Parīzes laika | December 30, 2026, 12:00 Paris
 laiks Losandželosā | December 30, 2026, 19:00 Luxembourg → Los Angeles
 cik gramu ir mārciņā | 1 pound → grams
 cik cm ir collā | 1 inch → centimeters
+3 kg pa 2,50 eiro | 3 kilograms × 2,50 EUR/kilogram
 1000 zviedru kronas eiro | 1000 SEK → EUR
 50 sterliņu mārciņas eiro | 50 GBP → EUR
 no 9 līdz 17 | 17:00 − 9:00

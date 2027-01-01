@@ -27,6 +27,7 @@ mil e quinhentos euros em reais | 1500 EUR → BRL
 60 km por hora | 60 kilometers/hour
 10 reais o quilo | 10 BRL/kilogram
 35 reais o quilo * 300 g | 35 BRL/kilogram × 300 grams
+25 reais a hora por 8 horas | 25 BRL/hour × 8 hours
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 12 km/l em l/100 km | 12 kilometers/liter → liters/100 kilometers
 100 euros por 5 pessoas | 100 EUR ÷ 5 people
@@ -74,6 +75,7 @@ dois mil e cem reais em dólares | 2100 BRL → dólares (USD)
 quantos gramas tem uma libra | 1 pound → grams
 quantos cm em uma polegada | 1 inch → centimeters
 das 9 às 17h | 17:00 − 9:00
+3 kg a 12 reais | 3 kilograms × 12 BRL/kilogram
 desconto 20% em 80 | 80 − 20% × 80
 desconto de 20% em 80 | 80 − 20% × 80
 desconto de 20% sobre 80 | 80 − 20% × 80
@@ -108,3 +110,4 @@ quantos dias tem 2028 | January 1, 2029 − January 1, 2028 → days
 5 kg a 10 reais por kg | 5 kilograms × 10 BRL/kilogram
 20 ms em Hz | 20 milliseconds → hertz
 5 horas a 30 euros por hora em dólares | 5 hours × 30 EUR/hour → dólares (USD)
+5 horas a 30 euros por hora | 5 hours × 30 EUR/hour

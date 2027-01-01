@@ -5,3 +5,6 @@ replace saint st
 replace sainte ste
 universal UTC
 offset-prefixes UTC GMT UT
+# Keep combining marks in these inclusive Unicode ranges in place keys.
+preserve-marks 0900-1CFF
+preserve-marks 3099-309A

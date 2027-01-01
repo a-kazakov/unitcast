@@ -26,6 +26,8 @@ asilimia 20 ya 500 | 20% × 500
 kilomita 60 kwa saa | 60 kilometers/hour
 km 100 kwa saa kwa maili kwa saa | 100 kilometers/hour → miles/hour
 shilingi 5000 kwa saa kwa saa 8 | 5000 TZS/hour × 8 hours
+shilingi 5000 kwa saa x saa 8 | 5000 TZS/hour × 8 hours
+saa 2 kwa kasi ya km 90 kwa saa | 2 hours × 90 kilometers/hour
 15:00 saa za Tokyo | December 31, 2026, 15:00 Tokyo
 saa 9 mchana Tokyo | December 31, 2026, 15:00 Tokyo
 saa ngapi Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo

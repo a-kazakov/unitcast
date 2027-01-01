@@ -50,6 +50,7 @@ pětadvacet eur v korunách | 25 EUR → CZK
 37 stupňů ve Fahrenheitech | 37 degrees Celsius → degrees Fahrenheit
 37 stupnu ve fahrenheitech | 37 degrees Celsius → degrees Fahrenheit
 350 stupňů Fahrenheita na Celsia | 350 degrees Fahrenheit → degrees Celsius
+350 fahrenheitů na celsia | 350 degrees Fahrenheit → degrees Celsius
 180 °C na °F | 180 degrees Celsius → degrees Fahrenheit
 20 % z 500 | 20% × 500
 20% z 500 | 20% × 500
@@ -65,6 +66,10 @@ pětadvacet eur v korunách | 25 EUR → CZK
 100 km za hodinu v m/s | 100 kilometers/hour → meters/second
 35 Kč za kilo | 35 CZK/kilogram
 35 Kč/kg * 300 g | 35 CZK/kilogram × 300 grams
+35 Kč za kg za 300 g | 35 CZK/kilogram × 300 grams
+200 Kč/h * 8 hodin | 200 CZK/hour × 8 hours
+200 Kč na hodinu * 8 hodin | 200 CZK/hour × 8 hours
+200 Kč za hodinu po dobu 8 hodin | 200 CZK/hour × 8 hours
 40 000 Kč za měsíc v eurech za rok | 40 000 CZK/30 days → EUR/365 days (EUR/yr)
 240 km rychlostí 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 240 km při 80 km/h | 240 kilometers ÷ 80 kilometers/hour
@@ -151,6 +156,7 @@ kolik ml má hrnek | 0,25 liters → ml (mL)
 2 čtvereční metry | 2 meters^2
 kolik metrů je míle | 1 mile → meters
 35 Kč kilo | 35 CZK/kilogram
+40 000 Kč měsíčně v eurech za rok | 40 000 CZK/30 days → EUR/365 days (EUR/yr)
 120 Kč za 6 ks | 120 CZK ÷ 6 pieces
 50 km v hodině | 50 kilometers/hour
 v 15 h v Tokiu | December 30, 2026, 15:00 Luxembourg → Tokyo

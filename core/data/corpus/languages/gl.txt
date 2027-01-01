@@ -32,6 +32,7 @@ trinta e dúas millas en km | 32 miles → kilometers
 60 km por hora | 60 kilometers/hour
 12 euros o quilo | 12 EUR/kilogram
 12 euros o quilo * 300 g | 12 EUR/kilogram × 300 grams
+15 euros a hora por 8 horas | 15 EUR/hour × 8 hours
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 euros entre 5 persoas | 100 EUR ÷ 5 people
 100 cabalos en kW | 100 metric horsepower → kilowatts
@@ -62,6 +63,7 @@ raíz cúbica de 27 | cbrt(27)
 seno de 30 graos | sin(30 degrees)
 a metade de 50 | 1 ÷ 2 × 50
 cantos gramos ten unha libra | 1 pound → grams
+5 kg a 10 € | 5 kilograms × 10 EUR/kilogram
 60 km a hora | 60 kilometers/hour
 100 km á hora | 100 kilometers/hour
 5 kg a libras | 5 kilograms → pounds
@@ -70,6 +72,7 @@ desconto do 20% sobre 80 | 80 − 20% × 80
 80 cun 20% de desconto | 80 − 20% × 80
 10 € a hora | 10 EUR/hour
 2 horas e media cantos minutos son | 2 hours + 0,5 hours → minutes
+5 kg a 10 euros e 50 céntimos | 5 kilograms × ((10 EUR + 50 euro cents)/kilogram)
 10 g por 100 g | 10 grams ÷ 100 grams
 que porcentaxe é 20 de 80 | 20 ÷ 80 → %
 que día da semana é o 4 de xullo de 2027 | July 4, 2027 → day of the week

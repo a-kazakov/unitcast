@@ -14,6 +14,10 @@ parsed line, menus, ordered answers with exact forms and copy texts, unit button
 The platform decides when to save it. The engine never consults a clock, default locale, file,
 network or process-wide state.
 
+Edit the costs of competing readings in `core/parser/data/weights.txt` and conversion and currency
+thresholds in `core/catalog/data/policy.txt`. The `policy` crate validates the tables and compiles
+them into typed constants at build time. Each row gives a name and a number, with an optional type.
+
 The parser decides what was written. The evaluator applies unit scales, rates and calendar rules.
 The converter chooses units for the result. The engine assembles the answer and checks that the
 displayed names can be typed back. The host command `replay` reads JSON lines and a fixed rate feed.
@@ -92,6 +96,8 @@ kinds in the same phrases. See [the test map](../core/TESTS.md).
   if its version exceeds the bundled one and supplies TZif records through `ZoneData`. Jiff reads
   those records. Missing or malformed records fall back to `jiff-tzdb`. To refresh the snapshot,
   run `cargo update -p jiff-tzdb` in `core/`, test the workspace and commit `Cargo.lock`.
+- The last whole second Jiff can represent is `9999-12-30T22:00:00Z`. Conversions to or from a
+  later instant return `out_of_domain`, even when the written local date still has four digits.
 - `:rates` downloads the [daily feed](https://github.com/fawazahmed0/exchange-api) from
   `latest.currency-api.pages.dev`, with jsDelivr as a fallback. The core validates the table
   and keeps its date. Use the last good cache offline and the bundled snapshot on first launch.

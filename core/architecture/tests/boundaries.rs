@@ -20,6 +20,8 @@ fn module_graph() {
     assert_eq!(violations(&actual, &policy), Vec::<String>::new());
     assert!(violations(&policy, &policy).is_empty());
     for (module, extra) in [
+        ("unitcast-policy", "unitcast-parser"),
+        ("unitcast-policy", "unitcast-catalog"),
         ("unitcast-parser", "unitcast-rules"),
         ("unitcast-rules", "unitcast-catalog"),
         ("unitcast-parser", "androidx"),

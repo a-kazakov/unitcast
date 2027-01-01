@@ -24,3 +24,13 @@ fn a_weekday_and_its_clock_stay_together_before_a_duration_target() {
         );
     }
 }
+
+#[test]
+fn weekdays_roll_forward_in_local_calendar_time() {
+    let engine = engine(&["en"], "en");
+    let mut request = request("en");
+    // In Los Angeles the clocks advance between March 12 and March 15.
+    request.now = "2027-03-09T12:00:00Z".parse().unwrap();
+    let result = engine.answer("from friday 9:00 to monday 9:00 in hours", &request);
+    assert_eq!(result.answers[0].text, "71 h");
+}

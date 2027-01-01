@@ -49,6 +49,7 @@ sin(30 градусов) | sin(30 degrees)
 в 3 часа | December 30, 2026, 3:00 Luxembourg
 100 разделить на 4 | 100 ÷ 4
 4 на 5 м | 4 meters × 5 meters
+100 рублей в час за полчаса | 100 RUB/hour × 0,5 hours
 100 рублей в день за неделю | 100 RUB/day × 1 week
 100 руб за кг в долларах | 100 RUB/kilogram → USD/kilogram
 1000 рублей на 5 человек | 1000 RUB ÷ 5 people
@@ -58,6 +59,7 @@ sin(30 градусов) | sin(30 degrees)
 100 руб за 100 г в руб/кг | 100 RUB ÷ 100 grams → RUB/kilogram
 1000 рублей на 5 человек в долларах | 1000 RUB ÷ 5 people → USD/person
 100 руб в час в руб/мин | 100 RUB/hour → RUB/minute
+70 долларов в день за неделю в евро | 70 USD/day × 1 week → EUR
 3 кг в день в граммах в час | 3 kilograms/day → grams/hour
 5 дней по 8 часов в день | 5 days × 8 hours/day
 8 часов в день за 5 дней в часах | 8 hours/day × 5 days → hours
@@ -138,3 +140,4 @@ sin(30 град) | sin(30 degrees)
 сколько литров в барреле | 1 oil barrel → liters
 (90 евро в день за неделю) / 2 | 90 EUR/day × 1 week ÷ 2
 (8 часов в день за 5 дней в часах) / 2 | (8 hours/day × 5 days → hours) ÷ 2 (h)
+(6 часов за 40 долларов в час) / 2 | 6 hours × 40 USD/hour ÷ 2

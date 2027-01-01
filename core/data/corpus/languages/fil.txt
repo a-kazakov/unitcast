@@ -17,7 +17,9 @@ limandaang piso sa dolyar | 500 PHP → dolyar (USD)
 98.6°F sa celsius | 98.6 degrees Fahrenheit → degrees Celsius
 100 kilometro kada oras sa metro kada segundo | 100 kilometers/hour → meters/second
 120 pesos kada kilo * 3 kilo | 120 PHP/kilogram × 3 kilograms
+75 pesos kada oras sa loob ng 8 oras | 75 PHP/hour × 8 hours
 240 km sa takbong 80 kph | 240 kilometers ÷ 80 kilometers/hour
+100 piso ang kilo * 3 kilo | 100 PHP/kilogram × 3 kilograms
 anong oras na sa Tokyo | December 30, 2026, 7:00 pm Luxembourg → Tokyo
 oras sa New York ngayon | December 30, 2026, 7:00 pm Luxembourg → New York
 3 pm oras sa Maynila | December 31, 2026, 3:00 pm Manila

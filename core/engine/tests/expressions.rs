@@ -700,3 +700,55 @@ fn a_denominator_cannot_negate_the_next_amount() {
         );
     }
 }
+
+#[test]
+fn a_price_denominator_cannot_supply_a_second_amount() {
+    let app = engine(&["en"], "en");
+    for query in ["5 kg at $3/L 5", "5 kg at $3 / L 5", "5 kg at $3/kg 5"] {
+        let response = app.answer(query, &request("en"));
+        assert!(response.error.is_some(), "{query} {:?}", response.parsed);
+    }
+    answers(&[
+        ("en", "5 kg at $3/kg", "15.00 USD"),
+        ("en", "5 kg at $3 / 5 kg", "3.00 USD"),
+    ]);
+}
+
+#[test]
+fn a_quotient_of_two_lengths_can_supply_a_number_of_radians() {
+    // A unit attached to a group measures that group in the written unit.
+    answers(&[
+        ("en", "(1 m / 2 m) degrees", "30 arcmin"),
+        ("en", "1 cm/m degrees", "0.57°"),
+        ("en", "1 cm/m + 10% degrees", "0.63°"),
+        ("en", "1 cm/m + 10% in degrees", "0.63°"),
+        ("en", "1 cm/m + 2 cm/m degrees", "1.72°"),
+    ]);
+    let reader = support::engine(&["en"], "en");
+    let r = support::request("en");
+    for (q, expected) in [
+        ("1 cm / 1 m degrees", "0.57°"),
+        ("1 cm / 1 m in degrees", "0.57°"),
+        ("1 rad + (1 m / 2 m)", "1.5 rad"),
+        ("1 m / 2 m + 1 rad", "1.5 rad"),
+    ] {
+        let a = reader.answer(q, &r);
+        assert_eq!(
+            a.answers.first().map(|v| v.text.as_str()),
+            Some(expected),
+            "{q}: {:?}",
+            a.error
+        );
+        let text = a.parsed.map(|p| p.text).unwrap_or_default();
+        assert!(text.contains("radians"), "{q}: {text}");
+        assert_eq!(
+            reader
+                .answer(&text, &r)
+                .answers
+                .first()
+                .map(|v| v.text.as_str()),
+            Some(expected),
+            "{text}"
+        );
+    }
+}
