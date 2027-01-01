@@ -3355,7 +3355,7 @@
 {"id": "98-205", "domain": "functions", "query": "√√16", "expect": "ok", "parsed": "sqrt(sqrt(16))", "value": "2", "unit": "", "note": "function"}
 {"id": "98-206", "domain": "functions", "query": "sqrt 16 m^2 in ft", "expect": "ok", "parsed": "sqrt(16 meters^2) → feet", "value": "13.1233595800525", "unit": "ft", "note": "function"}
 {"id": "98-207", "domain": "functions", "query": "log 1000", "expect": "ok", "parsed": "log10(1000)", "value": "3", "unit": "", "note": "function"}
-{"id": "98-208", "domain": "functions", "query": "lb 8", "expect": "ok", "parsed": "log2(8)", "value": "3", "unit": "", "note": "function"}
+{"id": "98-208", "domain": "functions", "query": "lb (8)", "expect": "ok", "parsed": "log2(8)", "value": "3", "unit": "", "note": "a name shared with a unit needs parentheses, even with a space"}
 {"id": "98-209", "domain": "functions", "query": "arctg 1 in deg", "expect": "ok", "parsed": "atan(1) → degrees", "value": "45", "unit": "°", "note": "function"}
 {"id": "98-210", "domain": "functions", "query": "asin 0.5 deg", "expect": "ok", "parsed": "asin(0.5 degrees)", "value": "0.00872675702578704", "unit": "rad", "note": "the unit belongs to the operand"}
 {"id": "98-211", "domain": "functions", "query": "sqrt 16 in binary", "expect": "ok", "parsed": "sqrt(16) → base 2", "value": "4", "unit": "binary", "note": "a number and a target"}

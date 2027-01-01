@@ -423,6 +423,40 @@ fn units_after_numbers_take_precedence_over_bare_functions() {
 }
 
 #[test]
+fn a_function_that_also_names_a_unit_needs_parentheses() {
+    let reader = engine(&["en"], "en");
+    let r = request("en");
+    for (query, expected) in [
+        ("$3.50/lb - 10%", "3.15 USD/lb"),
+        ("$12/lb + 8%", "12.96 USD/lb"),
+        ("20 mb/sec - 10%", "18 MB/s"),
+        ("100 m/sec + 10%", "110 m/s"),
+        ("60 rev/sec - 10%", "54 rev/s"),
+        ("30 kg/lb - 2", "29.09 kg/lb"),
+        ("lb(8)", "3"),
+        ("sin -30 deg", "−0.5"),
+        ("trunc -2.7", "−2"),
+        ("ceiling + 3 * 4", "12"),
+    ] {
+        let result = reader.answer(query, &r);
+        assert_eq!(
+            result.answers.first().map(|a| a.text.as_str()),
+            Some(expected),
+            "{query}: {:?}",
+            result.parsed
+        );
+    }
+    for (query, reason) in [
+        ("5 kg at $2/lb + 10", unitcast::Reason::IncompatibleUnits),
+        ("$12/lb 5", unitcast::Reason::MissingOperator),
+    ] {
+        let result = reader.answer(query, &r);
+        assert_eq!(result.error.map(|e| e.reason), Some(reason), "{query}");
+    }
+    assert!(reader.answer("lb 8", &r).error.is_some());
+}
+
+#[test]
 fn long_sequences_of_unit_symbols_have_a_bound() {
     let reader = engine(&["en"], "en");
     for query in ["° ".repeat(900), "pm ".repeat(900), "kg cm ".repeat(400)] {
