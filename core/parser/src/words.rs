@@ -978,14 +978,31 @@ impl Parser {
             if size > 12_000 {
                 return Err(too_large);
             }
+            // An optional ending after a complete interval adds no
+            // language evidence. A lone endpoint still needs its suffix.
+            let optional_end = options
+                .iter()
+                .any(|a| a.has(|r| matches!(r, Production::Ignore)))
+                && options
+                    .iter()
+                    .any(|a| a.has(|r| matches!(r, Production::RangeEndSuffix)))
+                && terms.iter().any(|t| {
+                    t.options
+                        .iter()
+                        .any(|a| a.has(|r| matches!(r, Production::RangeMiddle)))
+                });
             terms.push(Term {
                 token: phrase.token.clone(),
                 options,
-                languages: phrase
-                    .recorded
-                    .as_ref()
-                    .unwrap_or(&phrase.languages)
-                    .clone(),
+                languages: if optional_end {
+                    BTreeSet::new()
+                } else {
+                    phrase
+                        .recorded
+                        .as_ref()
+                        .unwrap_or(&phrase.languages)
+                        .clone()
+                },
             });
         }
         // With paired particles the first marks the end of the whole

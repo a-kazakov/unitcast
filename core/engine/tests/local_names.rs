@@ -412,3 +412,22 @@ fn a_range_marker_can_resolve_two_conversion_words() {
     assert_eq!(e.answer("9:15 to 17:45 in h", &r).languages, ["en"]);
     assert!(e.answer("1,500 m to km", &r).languages.is_empty());
 }
+
+#[test]
+fn an_optional_ending_does_not_teach_a_language_after_a_complete_interval() {
+    let r = request("en");
+    for (code, first, ending) in [
+        ("tr", "9:00'dan 17:30", "'a kadar"),
+        ("uz", "9:00 dan 17:30", " gacha"),
+    ] {
+        let complete = format!("{first}{ending}");
+        for languages in [["en", code], [code, "en"]] {
+            let e = engine(&languages, "en");
+            let result = e.answer(&complete, &r);
+            assert_eq!(result.error, None, "{complete}");
+            assert!(result.languages.is_empty(), "{complete}");
+        }
+        let one = engine(&[code], "en");
+        assert_eq!(one.answer(&complete, &r).languages, [code]);
+    }
+}
