@@ -1002,7 +1002,12 @@ impl Parser {
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             self.resolve_scale(&mut options, &terms, phrase, next, q, &weights);
             let following = phrases.get(i.saturating_add(2));
-            self.function_names(phrase, terms.last(), next, following, &mut options);
+            self.function_names(
+                phrase,
+                terms.last(),
+                phrases.get(i.saturating_add(1)..).unwrap_or_default(),
+                &mut options,
+            );
             Self::clock_markers(phrase, terms.last(), next, following, short, &mut options);
             self.word_context(&terms, phrase, next, following, &mut options);
             self.rank_connectors(&terms, phrase, next, &mut options);
@@ -1383,15 +1388,17 @@ impl Parser {
         &self,
         phrase: &Phrase,
         previous: Option<&Term>,
-        next: Option<&Phrase>,
-        following: Option<&Phrase>,
+        rest: &[Phrase],
         options: &mut Vec<Alternative>,
     ) {
         // A shared name can open a function argument at the start
         // of an operand. A slash still introduces a denominator.
         let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
         if options.iter().any(|a| a.uses.iter().any(prefix)) {
+            let next = rest.first();
+            let following = rest.get(1);
             // Spaces on both sides of a sign separate two operands.
+            // A percentage can adjust a product even without spaces.
             // A target cannot take the following amount as an argument.
             let target = previous.is_some_and(|term| {
                 term.options
@@ -1402,6 +1409,7 @@ impl Parser {
             let separated_sign = signed
                 && next.is_some_and(|p| p.token.space)
                 && following.is_some_and(|p| p.token.space);
+            let adjustment = signed && rest.get(2).is_some_and(|p| p.token.text == "%");
             let operand = previous.is_none_or(|term| {
                 let role =
                     |accept: fn(Production) -> bool| term.options.iter().any(|a| a.has(accept));
@@ -1412,7 +1420,12 @@ impl Parser {
                             .any(|s| matches!(s, Sense::Operator(kind) if accept(*kind)))
                     })
                 };
-                if term.token.text == "/" || target || operator(|o| o == Operator::Divide) {
+                if term.token.text == "/"
+                    || target
+                    || operator(|o| o == Operator::Divide)
+                    || adjustment
+                        && (term.token.text == "*" || operator(|o| o == Operator::Multiply))
+                {
                     return false;
                 }
                 // A word joining two units can also multiply a function
