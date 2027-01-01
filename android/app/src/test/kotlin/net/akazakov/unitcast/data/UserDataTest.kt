@@ -53,7 +53,8 @@ class UserDataTest {
     @Test
     fun `the 1,001st entry drops the oldest one`() = runTest {
         process { data ->
-            (1..HISTORY_SIZE + 1).forEach { data.remember(HistoryEntry("$it", "$it")) }
+            data.restoreHistory((HISTORY_SIZE - 1 downTo 1).map { HistoryEntry("$it", "$it") })
+            (HISTORY_SIZE..HISTORY_SIZE + 1).forEach { data.remember(HistoryEntry("$it", "$it")) }
             assertEquals((1_001 downTo 2).map { "$it" }, data.history.value.map { it.text })
         }
     }
@@ -64,7 +65,8 @@ class UserDataTest {
             HistoryEntry("8 oz", "0.24 L", listOf(PickedReading(2, 4, "1*fluid-ounce^1", isDefault = true)))
         process { data ->
             data.count(setOf("mile"))
-            entries.reversed().forEach { data.remember(it) }
+            data.restoreHistory(entries.drop(1))
+            data.remember(entries.first())
             data.clearHistory()
             assertEquals(emptyList<HistoryEntry>(), data.history.value)
             assertEquals(setOf("mile"), data.favourites.first().keys)
