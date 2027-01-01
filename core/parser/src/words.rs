@@ -1846,7 +1846,9 @@ impl Parser {
                     o.uses.push(Sense::Role(Production::TargetForm, None));
                 }
             }
-            if unit_count > 0
+            // As part of a spelled rate a unit cannot shift a clock.
+            if !p.rate_factor
+                && unit_count > 0
                 && uses.iter().any(|s| {
                     matches!(
                         s,
