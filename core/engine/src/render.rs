@@ -1,5 +1,6 @@
 use super::*;
 use std::collections::BTreeSet;
+use std::sync::{Arc, OnceLock};
 use unitcast_catalog::{Factor, key, single_id};
 use unitcast_converter::{Expression, Row};
 use unitcast_number::{Fraction, NumberText, Precision, Scalar, ToPrimitive, integer};
@@ -17,6 +18,22 @@ pub(crate) fn amount(number: &str, symbol: &str) -> String {
     }
 }
 
+/// Clones of one answer share its numeric expression and any verified digits.
+#[derive(Debug)]
+pub(crate) struct CopyMenu {
+    numbers: NumberText,
+    source: Scalar,
+    shown: Fraction,
+    copies: OnceLock<Vec<AnswerCopy>>,
+}
+
+impl PartialEq for CopyMenu {
+    fn eq(&self, other: &Self) -> bool {
+        self.numbers == other.numbers && self.source == other.source && self.shown == other.shown
+    }
+}
+impl Eq for CopyMenu {}
+
 impl Answer {
     pub(crate) fn new(kind: Kind, text: String) -> Self {
         Self {
@@ -31,7 +48,7 @@ impl Answer {
             rounded_at: None,
             exact: None,
             copies: vec![],
-            precise: vec![],
+            precision: None,
             may_be_precise: false,
         }
     }
@@ -78,20 +95,45 @@ impl Answer {
 
     fn precision(&mut self, numbers: &NumberText, source: &Scalar, shown: &Fraction) {
         self.may_be_precise = true;
-        self.precise = numbers
-            .precise(source, shown)
-            .into_iter()
-            .map(|c| AnswerCopy {
-                way: if c.decimals {
-                    Way::Decimals
-                } else {
-                    Way::Precise
-                },
-                text: c.text,
-                shown: c.shown,
-                digits: c.digits,
+        self.precision = Some(Arc::new(CopyMenu {
+            numbers: *numbers,
+            source: source.clone(),
+            shown: shown.clone(),
+            copies: OnceLock::new(),
+        }));
+    }
+
+    #[cfg(test)]
+    pub(crate) fn precision_ready(&self) -> bool {
+        self.precision
+            .as_ref()
+            .is_some_and(|menu| menu.copies.get().is_some())
+    }
+
+    /// Additional verified digits for the selected answer. Request these on
+    /// a worker thread when opening its copy menu. A tap uses `copies` alone.
+    pub fn precise(&self) -> Vec<AnswerCopy> {
+        let Some(menu) = &self.precision else {
+            return vec![];
+        };
+        menu.copies
+            .get_or_init(|| {
+                menu.numbers
+                    .precise(&menu.source, &menu.shown)
+                    .into_iter()
+                    .map(|c| AnswerCopy {
+                        way: if c.decimals {
+                            Way::Decimals
+                        } else {
+                            Way::Precise
+                        },
+                        text: c.text,
+                        shown: c.shown,
+                        digits: c.digits,
+                    })
+                    .collect()
             })
-            .collect();
+            .clone()
     }
 
     fn exact(&mut self, source: &Scalar, node: &Node, unit: &[Factor], symbol: &str) {

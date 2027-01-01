@@ -40,6 +40,7 @@ impl World {
     }
     fn query(&self, text: &str) -> Query {
         Query {
+            cancelled: None,
             text: text.into(),
             now: self.r.now,
             zone: self.r.zone.clone(),

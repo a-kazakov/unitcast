@@ -19,8 +19,7 @@ impl Reader {
     fn new(language: &str) -> Self {
         let mut request = support::request(language);
         request.count = 8;
-        request
-            .rates
+        std::sync::Arc::make_mut(&mut request.rates)
             .values
             .insert("EUR".into(), decimal("0.8").unwrap());
         Self {
@@ -41,7 +40,7 @@ impl Reader {
 
     fn precise(&self, query: &str) -> String {
         self.main(query)
-            .precise
+            .precise()
             .pop()
             .unwrap_or_else(|| panic!("no precise copy for {query}"))
             .text
@@ -319,14 +318,17 @@ fn precise_copies_end_when_the_number_ends() {
         ("3^10000 + 1", integer(3).pow(10000) + integer(1)),
         ("1.1^9000", decimal("1.1").unwrap().pow(9000)),
     ] {
-        let copy = reader.main(q).precise.pop().unwrap();
+        let copy = reader.main(q).precise().pop().unwrap();
         assert_eq!(decimal(&copy.text).unwrap(), expected, "{q}");
         if expected.is_integer() {
             let digits = expected.to_integer().to_string();
             assert_eq!(copy.digits, digits.trim_end_matches('0').len(), "{q}");
         }
     }
-    assert_eq!(reader.main("1.5^9999").precise.last().unwrap().digits, 100);
+    assert_eq!(
+        reader.main("1.5^9999").precise().last().unwrap().digits,
+        100
+    );
 }
 
 #[test]
@@ -343,7 +345,7 @@ fn extra_digits_and_the_menu_preview() {
             "1.4142135623730950488016887242096980785697e30",
         ),
     ] {
-        let more = reader.main(q).precise;
+        let more = reader.main(q).precise();
         assert_eq!(more.len(), 2, "{q}");
         assert_eq!(more[0].way, Decimals, "{q}");
         assert_eq!(more[0].text, shorter, "{q}");
@@ -354,12 +356,12 @@ fn extra_digits_and_the_menu_preview() {
         ("10^21/7", "14285714285714285…"),
         ("1234567.891 m in km", "1234.567891"),
     ] {
-        let copy = reader.main(q).precise.pop().unwrap();
+        let copy = reader.main(q).precise().pop().unwrap();
         assert_eq!(copy.shown, preview, "{q}");
         assert!(copy.text.starts_with(preview.split('…').next().unwrap()));
     }
     let german = Reader::new("de");
-    let more = german.main("-sqrt(2)").precise;
+    let more = german.main("-sqrt(2)").precise();
     assert_eq!(more[0].text, "-1,4142135624");
     assert_eq!(more[1].shown, "-1,414213562373095…");
     assert_eq!(more[1].way, Precise);
@@ -381,7 +383,7 @@ fn the_menu_offers_only_meaningful_digits() {
         "1.602176634e-16 J in kJ",
         "10^95/7",
     ] {
-        assert_eq!(reader.main(q).precise.len(), 1, "{q}");
+        assert_eq!(reader.main(q).precise().len(), 1, "{q}");
     }
     for q in [
         "2 + 2",
@@ -392,7 +394,7 @@ fn the_menu_offers_only_meaningful_digits() {
         "1/4 in %",
         "0.1 + 0.2",
     ] {
-        assert!(reader.main(q).precise.is_empty(), "{q}");
+        assert!(reader.main(q).precise().is_empty(), "{q}");
     }
     for q in [
         "3 pm Seattle in London",
@@ -404,7 +406,7 @@ fn the_menu_offers_only_meaningful_digits() {
     ] {
         let a = reader.main(q);
         assert!(!a.may_be_precise, "{q}");
-        assert!(a.precise.is_empty(), "{q}");
+        assert!(a.precise().is_empty(), "{q}");
     }
     assert!(reader.main("sqrt(2)").may_be_precise);
     for q in ["2 + 2", "log(100)", "sin(30 deg)"] {
@@ -427,7 +429,7 @@ fn jumps_need_a_known_side_of_the_boundary() {
         "sign(log(16)/log(2) - 4) + sqrt(2)",
         "ceil(1000 * log(16)/log(2)) / 7",
     ] {
-        assert!(reader.main(q).precise.is_empty(), "{q}");
+        assert!(reader.main(q).precise().is_empty(), "{q}");
     }
     let known = reader.precise("4 * sqrt(2)");
     for q in [
@@ -462,7 +464,7 @@ fn jumps_need_a_known_side_of_the_boundary() {
     ] {
         let answer = reader.main(q);
         assert_eq!(answer.text, text, "{q}");
-        assert!(answer.precise.is_empty(), "{q}");
+        assert!(answer.precise().is_empty(), "{q}");
     }
     assert_eq!(reader.precise("20/3"), reader.precise("floor(20 USD) / 3"));
 }
@@ -470,9 +472,7 @@ fn jumps_need_a_known_side_of_the_boundary() {
 #[test]
 fn the_screen_and_the_precise_copy_round_the_same_value() {
     let mut reader = Reader::new("en");
-    reader
-        .request
-        .rates
+    std::sync::Arc::make_mut(&mut reader.request.rates)
         .values
         .insert("EUR".into(), decimal("1.23456789").unwrap());
     for q in [
@@ -487,7 +487,7 @@ fn the_screen_and_the_precise_copy_round_the_same_value() {
         let text = &answer.copies[0].text;
         let places = text.split_once('.').map_or(0, |(_, f)| f.len());
         let ulp = decimal(&format!("1e-{places}")).unwrap();
-        let detailed = decimal(&answer.precise.last().unwrap().text).unwrap();
+        let detailed = decimal(&answer.precise().last().unwrap().text).unwrap();
         assert!((detailed - decimal(text).unwrap()).abs() <= ulp, "{q}");
     }
 }

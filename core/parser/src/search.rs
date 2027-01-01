@@ -283,7 +283,7 @@ impl Parser {
                 return Err(large);
             }
         }
-        let split = self.split(&tokens);
+        let split = self.split(q, &tokens)?;
         if split.len() > 1_000 {
             return Err(large);
         }
@@ -365,6 +365,7 @@ impl Parser {
         let mut failure = None;
         let mut selected = vec![0usize; plan.radices.len()];
         for _ in 0..plan.limit {
+            q.check_cancelled()?;
             let mut words = Vec::with_capacity(s.terms.len());
             let mut choices = Vec::new();
             let mut languages = BTreeSet::new();

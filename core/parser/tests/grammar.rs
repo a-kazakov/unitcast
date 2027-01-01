@@ -425,3 +425,26 @@ fn supplementary_digits_preserve_source_positions() {
         Some("𝟜..7")
     );
 }
+
+#[test]
+fn cancellation_applies_to_one_query_and_its_remaining_readings() {
+    use std::sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    };
+
+    let parser = support::parser();
+    let stop = Arc::new(AtomicBool::new(false));
+    let mut query = support::query("2 + 3");
+    query.cancelled = Some(stop.clone());
+    let analysis = parser.analyze(&query).unwrap();
+    stop.store(true, Ordering::Relaxed);
+    for failure in [
+        analysis.read(),
+        analysis.with_choices(vec![]),
+        parser.parse(&query),
+    ] {
+        assert_eq!(failure.err().map(|e| e.reason), Some(Reason::TooComplex));
+    }
+    assert_eq!(support::read(&parser, &support::query("2 + 3")), "2 + 3");
+}

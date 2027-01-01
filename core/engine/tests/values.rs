@@ -48,6 +48,7 @@ impl<'a> World<'a> {
             parser: Parser::new(data, unitcast_rules::rules()).unwrap(),
             words: catalog.language("en").unwrap(),
             input: Query {
+                cancelled: None,
                 text: String::new(),
                 now: r.now,
                 zone: r.zone.clone(),
@@ -64,6 +65,7 @@ impl<'a> World<'a> {
 
     fn parse(&self, text: &str) -> Option<Node> {
         let q = Query {
+            cancelled: None,
             text: text.to_owned(),
             ..self.input.clone()
         };
@@ -208,11 +210,12 @@ fn values_and_printed_lines_preserve_dimensions_instants_and_errors() {
     assert!(asked > 1100, "only {asked} requested units");
 }
 
-fn digits(a: &Answer) -> &str {
-    &a.precise
+fn digits(a: &Answer) -> String {
+    a.precise()
         .last()
         .unwrap_or_else(|| a.copies.first().unwrap())
         .text
+        .clone()
 }
 
 #[test]
@@ -255,7 +258,7 @@ fn rounding_marker_describes_the_whole_answer_but_is_never_copied() {
     let engine = engine(&["en"], "en");
     let mut r = request("en");
     r.count = 8;
-    r.rates
+    std::sync::Arc::make_mut(&mut r.rates)
         .values
         .insert("EUR".into(), decimal("1.23456789").unwrap());
     let answers = |q: &str| engine.answer(q, &r).answers;
@@ -268,7 +271,7 @@ fn rounding_marker_describes_the_whole_answer_but_is_never_copied() {
             first
                 .copies
                 .iter()
-                .chain(&first.precise)
+                .chain(&first.precise())
                 .all(|c| !c.text.contains('≈')),
             "{q}"
         );

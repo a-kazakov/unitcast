@@ -29,6 +29,7 @@ fn parser(catalog: &Catalog, code: &str) -> Parser {
 fn query(code: &str) -> Query {
     let r = request(code);
     Query {
+        cancelled: None,
         text: String::new(),
         zone: r.zone,
         now: r.now,

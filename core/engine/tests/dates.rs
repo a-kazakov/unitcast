@@ -60,6 +60,7 @@ fn each_calendar_uses_the_same_interval_rule() {
         };
         let r = request(language);
         let query = Query {
+            cancelled: None,
             text,
             now: "2027-04-10T12:00:00Z".parse().unwrap(),
             locale: r.locale,

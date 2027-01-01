@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::error::Error;
 use std::io::{self, BufRead, BufWriter, Write};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 use unitcast::{
     Answer, AnswerCopy, Engine, Pick, Rates, Request, Response, Scores, Span, locale_of,
@@ -51,7 +52,7 @@ impl Default for Input {
 }
 
 impl Input {
-    fn request(&self, rates: Rates) -> Result<Request> {
+    fn request(&self, rates: Arc<Rates>) -> Result<Request> {
         let mut locale =
             locale_of(&self.format).map_err(|_| format!("unknown format {:?}", self.format))?;
         if let Some(region) = &self.region {
@@ -103,7 +104,7 @@ fn answer(a: &Answer) -> Value {
         "kind":format!("{:?}",a.kind),"number":a.number,"unit":a.unit,"key":a.key,
         "units":a.units,"numbers":a.numbers.iter().copied().map(span).collect::<Vec<_>>(),
         "text":a.text,"label":a.label,"rounded_at":a.rounded_at,"exact":exact,
-        "copies":copies(&a.copies),"precise":copies(&a.precise),
+        "copies":copies(&a.copies),"precise":copies(&a.precise()),
         "may_be_precise":a.may_be_precise,"has_copy_ways":a.has_copy_ways()
     })
 }
@@ -180,7 +181,7 @@ fn output(q: &Input, r: &Request, result: &Response) -> Value {
 
 fn main() -> Result<()> {
     let feed = std::fs::read_to_string(std::env::var("RATES")?)?;
-    let mut rates = Rates::parse(&feed).map_err(|e| format!("invalid rates: {e:?}"))?;
+    let rates = Arc::new(Rates::parse(&feed).map_err(|e| format!("invalid rates: {e:?}"))?);
     let mut reader: Option<(Vec<String>, String, Engine)> = None;
     let mut elapsed = Duration::ZERO;
     let mut rows = 0u64;
@@ -188,7 +189,7 @@ fn main() -> Result<()> {
     let mut log = io::stderr().lock();
     for line in io::stdin().lock().lines() {
         let q: Input = serde_json::from_str(&line?)?;
-        let r = q.request(rates)?;
+        let r = q.request(Arc::clone(&rates))?;
         let start = Instant::now();
         if reader
             .as_ref()
@@ -212,7 +213,6 @@ fn main() -> Result<()> {
         elapsed = elapsed.saturating_add(duration);
         serde_json::to_writer(&mut out, &output(&q, &r, &result))?;
         writeln!(out)?;
-        rates = r.rates;
     }
     out.flush()?;
     writeln!(log, "rows={rows} total_ns={}", elapsed.as_nanos())?;

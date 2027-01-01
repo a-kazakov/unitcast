@@ -111,7 +111,9 @@ fn printed_lengths_and_calendar_addition() {
 fn exact_forms_are_short_proven_and_not_repetitions() {
     let e = engine(&["en"], "en");
     let mut r = request("en");
-    r.rates.values.insert("EUR".into(), decimal("0.7").unwrap());
+    std::sync::Arc::make_mut(&mut r.rates)
+        .values
+        .insert("EUR".into(), decimal("0.7").unwrap());
     for (q, expected) in pairs(include_str!("fixtures/exact.txt")) {
         let result = e.answer(q, &r);
         let a = result
@@ -133,7 +135,7 @@ fn exact_forms_are_short_proven_and_not_repetitions() {
 fn rounding_and_hundred_digits() {
     let e = engine(&["en"], "en");
     let mut r = request("en");
-    r.rates
+    std::sync::Arc::make_mut(&mut r.rates)
         .values
         .insert("EUR".into(), decimal("1.23456789").unwrap());
     for (q, expected) in pairs(include_str!("fixtures/rounded.txt")) {
@@ -150,7 +152,7 @@ fn rounding_and_hundred_digits() {
     assert!(rows.len() > 30);
     for (q, n) in rows {
         let result = e.answer(q, &r);
-        let copy = result.answers[0].precise.last().unwrap();
+        let copy = result.answers[0].precise().pop().unwrap();
         assert_eq!(copy.digits, 100, "{q}");
         let mantissa = copy.text.split(['e', 'E']).next().unwrap();
         let digits = mantissa

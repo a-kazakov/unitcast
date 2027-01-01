@@ -132,6 +132,7 @@ impl Engine {
             }
         }
         let query = Query {
+            cancelled: r.cancelled.clone(),
             text: text.into(),
             now: r.now,
             zone: r.zone.clone(),

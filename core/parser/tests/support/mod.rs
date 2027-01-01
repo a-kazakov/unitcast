@@ -111,6 +111,7 @@ pub fn query(text: &str) -> Query {
         seen: vec![],
         languages: Default::default(),
         local: Default::default(),
+        cancelled: None,
     }
 }
 pub fn read(parser: &Parser, query: &Query) -> String {

@@ -1,6 +1,9 @@
 use crate::{Constant, Fraction, Function, NamedZone, Operator, Reading, Span};
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::Arc;
+use std::sync::{
+    Arc,
+    atomic::{AtomicBool, Ordering},
+};
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Dimension(pub BTreeMap<String, Fraction>);
@@ -234,7 +237,28 @@ pub struct Query {
     pub seen: Vec<ReadingChoice>,
     pub languages: BTreeMap<String, f64>,
     pub local: BTreeSet<Reading>,
+    /// Set by the caller when a newer request supersedes this query.
+    pub cancelled: Option<Arc<AtomicBool>>,
 }
+impl Query {
+    pub(crate) fn check_cancelled(&self) -> Result<(), crate::ParseError> {
+        if self
+            .cancelled
+            .as_ref()
+            .is_some_and(|flag| flag.load(Ordering::Relaxed))
+        {
+            return Err(crate::ParseError {
+                reason: crate::Reason::TooComplex,
+                span: Span {
+                    start: 0,
+                    end: self.text.encode_utf16().count(),
+                },
+            });
+        }
+        Ok(())
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ReadingChoice {
     pub span: Span,

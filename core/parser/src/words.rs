@@ -516,6 +516,7 @@ impl Parser {
         let languages = &self.active_languages;
         let mut rest = tokens;
         while let Some(first) = rest.first() {
+            q.check_cancelled()?;
             let mut token = first.clone();
             let mut length = 1;
             let mut zones = Vec::new();
@@ -1008,6 +1009,7 @@ impl Parser {
         let mut size = 0usize;
         let mut adjacent_units = 0usize;
         for (i, phrase) in phrases.iter().enumerate() {
+            q.check_cancelled()?;
             let mut weights = base.clone();
             let local_zone = phrase.zones.len() > 1 && self.active_languages.len() > 1;
             if phrase.languages.len() > 1 || local_zone {

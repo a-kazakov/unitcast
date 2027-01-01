@@ -18,10 +18,10 @@ impl Reader {
     fn new() -> Self {
         let mut r = request("en");
         r.count = 5;
-        r.rates.values = [("EUR", "0.8"), ("CAD", "1.25")]
+        std::sync::Arc::make_mut(&mut r.rates).values = [("EUR", "0.8"), ("CAD", "1.25")]
             .map(|(code, value)| (code.to_owned(), decimal(value).unwrap()))
             .into();
-        r.rates.date = "2026-12-29".parse().unwrap();
+        std::sync::Arc::make_mut(&mut r.rates).date = "2026-12-29".parse().unwrap();
         Self {
             engine: engine(&["en"], "en"),
             r,

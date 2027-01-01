@@ -27,6 +27,28 @@ fn fixture() -> (Engine, Request) {
 }
 
 #[test]
+fn long_digits_are_requested_only_for_the_open_copy_menu() {
+    let (engine, request) = fixture();
+    for query in ["e^2.5 m", "ln(5) h"] {
+        let reply = engine.answer(query, &request);
+        assert!(reply.answers.len() > 1);
+        assert!(reply.answers.iter().all(|a| !a.precision_ready()));
+        let selected = reply.answers[1].clone();
+        assert!(selected.has_copy_ways());
+        assert!(reply.record(query, &request, Some(1)).is_some());
+        assert!(!selected.precision_ready());
+        let digits = selected.precise();
+        assert_eq!(digits.last().unwrap().digits, 100);
+        assert!(reply.answers[1].precision_ready());
+        assert_eq!(reply.answers[1].precise(), digits);
+        assert_eq!(
+            reply.answers.iter().filter(|a| a.precision_ready()).count(),
+            1
+        );
+    }
+}
+
+#[test]
 fn tags_aliases_and_fallback() {
     assert_eq!(language_codes().next(), Some("en"));
     for code in language_codes() {

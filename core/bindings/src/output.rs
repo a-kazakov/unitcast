@@ -78,6 +78,19 @@ pub struct Exact {
     pub unit: String,
     pub text: String,
 }
+#[derive(uniffi::Object)]
+pub struct Precision(unitcast::Answer);
+
+#[uniffi::export]
+impl Precision {
+    pub fn copies(&self) -> Vec<CopyText> {
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            self.0.precise().into_iter().map(Into::into).collect()
+        }))
+        .unwrap_or_default()
+    }
+}
+
 #[derive(uniffi::Record)]
 pub struct Row {
     pub kind: String,
@@ -91,12 +104,15 @@ pub struct Row {
     pub rounded_at: Option<i32>,
     pub exact: Option<Exact>,
     pub copies: Vec<CopyText>,
-    pub precise: Vec<CopyText>,
+    pub precision: Option<std::sync::Arc<Precision>>,
     pub may_be_precise: bool,
 }
 impl From<unitcast::Answer> for Row {
     fn from(a: unitcast::Answer) -> Self {
         Self {
+            precision: a
+                .may_be_precise
+                .then(|| std::sync::Arc::new(Precision(a.clone()))),
             kind: format!("{:?}", a.kind),
             number: a.number,
             unit: a.unit,
@@ -112,7 +128,6 @@ impl From<unitcast::Answer> for Row {
                 text: e.text,
             }),
             copies: a.copies.into_iter().map(Into::into).collect(),
-            precise: a.precise.into_iter().map(Into::into).collect(),
             may_be_precise: a.may_be_precise,
         }
     }

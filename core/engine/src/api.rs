@@ -11,7 +11,9 @@ pub struct Request {
     pub now: Timestamp,
     pub zone: String,
     pub zones: Arc<dyn ZoneResolver>,
-    pub rates: Rates,
+    pub rates: Arc<Rates>,
+    /// A platform can stop a superseded request without affecting the reader.
+    pub cancelled: Option<Arc<std::sync::atomic::AtomicBool>>,
     pub locale: LocaleData,
     pub count: usize,
     pub picks: Vec<Pick>,
@@ -21,13 +23,19 @@ pub struct Request {
 }
 
 impl Request {
-    pub fn new(locale: LocaleData, now: Timestamp, zone: &str, rates: Rates) -> Self {
+    pub fn new(
+        locale: LocaleData,
+        now: Timestamp,
+        zone: &str,
+        rates: impl Into<Arc<Rates>>,
+    ) -> Self {
         Self {
             locale,
             now,
             zone: zone.into(),
             zones: Arc::new(BundledZones),
-            rates,
+            rates: rates.into(),
+            cancelled: None,
             count: 24,
             picks: vec![],
             favourites: Scores::default(),
@@ -161,7 +169,7 @@ pub struct Answer {
     pub rounded_at: Option<usize>,
     pub exact: Option<ExactAnswer>,
     pub copies: Vec<AnswerCopy>,
-    pub precise: Vec<AnswerCopy>,
+    pub(crate) precision: Option<Arc<crate::render::CopyMenu>>,
     pub may_be_precise: bool,
 }
 

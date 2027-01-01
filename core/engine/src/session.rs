@@ -88,11 +88,31 @@ impl Engine {
     }
 
     fn run(&self, text: &str, r: &Request) -> Response {
+        let stopped = || {
+            r.cancelled
+                .as_ref()
+                .is_some_and(|cancelled| cancelled.load(std::sync::atomic::Ordering::Relaxed))
+        };
+        let interrupted = || {
+            Response::failure(
+                Reason::TooComplex,
+                Span {
+                    start: 0,
+                    end: text.encode_utf16().count(),
+                },
+            )
+        };
+        if stopped() {
+            return interrupted();
+        }
         let (q, mut prefs) = self.settings(text, r);
         let parsed = self.parser.analyze(&q).and_then(|analysis| {
             let parsed = analysis.read()?;
             Ok((analysis, parsed))
         });
+        if stopped() {
+            return interrupted();
+        }
         self.versions(&q, &mut prefs);
         let (analysis, parsed) = match parsed {
             Ok(p) => p,
@@ -130,6 +150,9 @@ impl Engine {
             target,
         };
         let result = session.eval.evaluate(&parsed.tree);
+        if stopped() {
+            return interrupted();
+        }
         let mut response = match &result {
             Ok(value) => session.success(value, &prefs),
             Err(e) => Response {
@@ -138,6 +161,9 @@ impl Engine {
                 ..Response::failure(e.reason.into(), e.span)
             },
         };
+        if stopped() {
+            return interrupted();
+        }
         response.buttons = self.buttons(
             &q,
             &prefs,

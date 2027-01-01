@@ -49,12 +49,13 @@ pub struct Context {
     pub order: Order,
     pub hour24: bool,
     pub pairs: bool,
-    pub rates: String,
+    pub rates: Arc<RateSnapshot>,
     pub picks: Vec<String>,
     pub favourites: String,
     pub languages: String,
     pub local: Vec<String>,
     pub count: i32,
+    pub cancellation: Option<Arc<Cancellation>>,
 }
 
 impl Context {
@@ -75,8 +76,9 @@ impl Context {
             locale,
             jiff::Timestamp::from_millisecond(self.now_ms).ok()?,
             &self.zone,
-            Rates::parse(&self.rates).ok()?,
+            self.rates.0.clone(),
         );
+        req.cancelled = self.cancellation.map(|c| c.0.clone());
         if let Some(platform) = platform {
             req.zones = Arc::new(Zones {
                 platform,
@@ -122,8 +124,27 @@ pub fn languages() -> Vec<String> {
 pub fn language_for(tag: String) -> Option<String> {
     unitcast::language_code(&tag).map(str::to_owned)
 }
+#[derive(uniffi::Object)]
+pub struct RateSnapshot(Arc<Rates>);
+
+#[derive(uniffi::Object, Default)]
+pub struct Cancellation(Arc<std::sync::atomic::AtomicBool>);
+
+#[uniffi::export]
+impl Cancellation {
+    #[uniffi::constructor]
+    pub fn new() -> Arc<Self> {
+        Arc::new(Self::default())
+    }
+
+    pub fn cancel(&self) {
+        self.0.store(true, std::sync::atomic::Ordering::Relaxed);
+    }
+}
+
 #[derive(uniffi::Record)]
 pub struct RateTable {
+    pub snapshot: Arc<RateSnapshot>,
     pub date: String,
     pub values: std::collections::HashMap<String, String>,
 }
@@ -134,6 +155,7 @@ pub fn read_rates(feed: String) -> Option<RateTable> {
     Some(RateTable {
         date: rates.date.to_string(),
         values: rates.decimals().map(|(k, v)| (k.to_owned(), v)).collect(),
+        snapshot: Arc::new(RateSnapshot(Arc::new(rates))),
     })
 }
 

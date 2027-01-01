@@ -20,9 +20,10 @@ impl Parser {
             None
         }
     }
-    pub(crate) fn split(&self, tokens: &[Token]) -> Vec<Token> {
+    pub(crate) fn split(&self, q: &Query, tokens: &[Token]) -> Result<Vec<Token>, ParseError> {
         let mut out = Vec::with_capacity(tokens.len());
         for (i, t) in tokens.iter().enumerate() {
+            q.check_cancelled()?;
             let name = &t.text;
             if t.kind != TokenKind::Word
                 || name.chars().count() > 128
@@ -68,7 +69,7 @@ impl Parser {
                 pos = end;
             }
         }
-        out
+        Ok(out)
     }
     /// A radix name can start with digits and end in an attached particle.
     fn radix_parts(&self, digits: &str, word: &str) -> Option<Vec<String>> {

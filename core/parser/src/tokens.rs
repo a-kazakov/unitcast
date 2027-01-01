@@ -206,6 +206,7 @@ impl Parser {
         };
         let mut offset = 0usize;
         while scan.start < chars.len() {
+            query.check_cancelled()?;
             let start = scan.run(scan.start, char::is_whitespace);
             offset = offset.saturating_add(width(scan.start, start));
             if start >= chars.len() {

@@ -12,7 +12,10 @@ fn fixture() -> Context {
         order: Order::MonthFirst,
         hour24: false,
         pairs: false,
-        rates: include_str!("../../data/corpus/rates-usd.json").into(),
+        rates: read_rates(include_str!("../../data/corpus/rates-usd.json").into())
+            .unwrap()
+            .snapshot,
+        cancellation: None,
         picks: vec![],
         favourites: String::new(),
         languages: String::new(),
@@ -50,7 +53,8 @@ fn unicode_offsets_menus_copies_and_history() {
 fn invalid_context_is_a_normal_error() {
     let e = reader(vec!["en".into()], "en".into(), None).unwrap();
     let mut bad = fixture();
-    bad.rates.clear();
+    assert!(read_rates(String::new()).is_none());
+    bad.decimal.clear();
     assert_eq!(
         e.answer("1".into(), bad).error.unwrap().reason,
         "invalid_context"
@@ -67,4 +71,20 @@ fn update_installed_scores_in_place() {
     assert_eq!(ranked[0].score, 1.0);
     let next = update_scores(stored, vec!["second".into()], vec!["first".into()], now);
     assert_eq!(next, "1.5\t604800000\tsecond");
+}
+
+#[test]
+fn a_cancelled_request_does_not_affect_the_shared_reader_or_rates() {
+    let engine = reader(vec!["en".into()], "en".into(), None).unwrap();
+    let stop = Cancellation::new();
+    let mut first = fixture();
+    first.cancellation = Some(stop.clone());
+    let mut again = fixture();
+    again.rates = first.rates.clone();
+    stop.cancel();
+    assert!(engine.answer("3 + 4".into(), first).answers.is_empty());
+    let result = engine.answer("1 / 3".into(), again);
+    assert_eq!(result.answers[0].number, "0.3333333333");
+    let precision = result.answers[0].precision.as_ref().unwrap();
+    assert!(precision.copies().iter().any(|c| c.digits == 100));
 }
