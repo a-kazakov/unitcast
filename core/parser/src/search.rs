@@ -58,45 +58,6 @@ fn pending_group(tokens: &[Token], error: &ParseError) -> Option<Span> {
     (open.start <= error.span.start || last.text == "(").then_some(last.span)
 }
 
-impl Sentence {
-    fn competing_units(
-        &self,
-        parsed: &Parsed,
-        source: &Node,
-        units: &[UnitFactor],
-    ) -> BTreeSet<Span> {
-        let compound_source = self.terms.iter().any(|t| {
-            t.token.span.end <= source.span.end
-                && t.options.iter().any(|o| {
-                    matches!(&o.reading, Some(Reading::Unit(u))
-                        if u.factors.len() > 1 || u.factors.iter().any(|(_, n)| *n > 1))
-                })
-        });
-        let target = |span| units.iter().any(|f| f.span == span);
-        let ratio_target = self
-            .terms
-            .iter()
-            .any(|t| target(t.token.span) && t.token.text.contains('/'));
-        self.terms
-            .iter()
-            .filter_map(|t| {
-                let span = t.token.span;
-                let source_name = ratio_target && span.end <= source.span.end;
-                let target_name = compound_source
-                    && target(span)
-                    && !parsed.ambiguous_words.iter().any(|w| w.span == span);
-                ((source_name || target_name)
-                    && t.options
-                        .iter()
-                        .filter(|o| o.unit.is_some())
-                        .nth(1)
-                        .is_some())
-                .then_some(span)
-            })
-            .collect()
-    }
-}
-
 impl Analysis<'_> {
     pub fn read(&self) -> Result<Parsed> {
         self.read_query(self.query)
@@ -142,39 +103,7 @@ impl Analysis<'_> {
             ..
         } = self;
         let large = *large;
-        let mut first = parser.search(q, sentence, large);
-        // Splitting a compound on one side of a conversion can
-        // make another reading viable on the other. Keep the complete
-        // spelling and its span when both parses mean the same thing.
-        if let Ok(parsed) = &mut first
-            && sentence.terms.len() < split.len()
-            && let Expr::Convert(source, Target::Unit(units), _) = &parsed.tree.kind
-            && let spans = sentence.competing_units(parsed, source, units)
-            && !spans.is_empty()
-            && let Ok(short) = parser.prepare(q, split, true)
-            && let Ok(other) = parser.search(q, &short, large)
-            && parsed.tree.same_meaning(&other.tree)
-        {
-            for word in other.ambiguous_words {
-                if !spans.contains(&word.span) || !matches!(word.selected, Reading::Unit(_)) {
-                    continue;
-                }
-                if let Some(prior) = parsed
-                    .ambiguous_words
-                    .iter_mut()
-                    .find(|w| w.span == word.span)
-                {
-                    if prior.selected == word.selected
-                        && prior.options.iter().all(|r| word.options.contains(r))
-                    {
-                        *prior = word;
-                    }
-                } else {
-                    parsed.ambiguous_words.push(word);
-                }
-            }
-            parsed.ambiguous_words.sort_by_key(|w| w.span);
-        }
+        let first = parser.search(q, sentence, large);
         if first.is_err()
             && (sentence.terms.len() < split.len() || sentence.compound)
             && !sentence.has_complete_time_phrase()
@@ -283,27 +212,7 @@ impl Parser {
         self.analyze(q)?.read()
     }
     pub fn analyze<'a>(&'a self, q: &'a Query) -> Result<Analysis<'a>> {
-        let tokens = match self.tokens(q) {
-            Err(e) if e.reason == Reason::InvalidNumber => {
-                if let Some(prefix) = (Span {
-                    start: 0,
-                    end: e.span.start,
-                })
-                .text(&q.text)
-                {
-                    let mut before = q.clone();
-                    before.text = prefix.to_owned();
-                    if let Ok(part) = self.tokens(&before)
-                        && let Err(first) = self.prepare(&before, &part, false)
-                        && first.reason == Reason::UnknownWord
-                    {
-                        return Err(first);
-                    }
-                }
-                return Err(e);
-            }
-            other => other?,
-        };
+        let tokens = self.tokens(q)?;
         let large = ParseError {
             span: Span {
                 start: 0,
@@ -469,7 +378,9 @@ impl Parser {
                 {
                     languages.extend(term.languages.iter().cloned());
                 }
-                if let Some(reading) = &a.reading
+                // Only independently written names get individual menus.
+                if !term.rate_factor
+                    && let Some(reading) = &a.reading
                     && term.options.len() > 1
                 {
                     choices.push((term, reading, group));

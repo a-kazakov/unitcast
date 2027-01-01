@@ -29,6 +29,7 @@ pub(crate) struct Alternative {
 #[derive(Debug)]
 pub(crate) struct Term {
     pub token: Token,
+    pub rate_factor: bool,
     pub options: Vec<Alternative>,
     pub languages: BTreeSet<String>,
 }
@@ -80,6 +81,7 @@ impl Sentence {
 }
 struct Phrase {
     token: Token,
+    rate_factor: bool,
     languages: BTreeSet<String>,
     recorded: Option<BTreeSet<String>>,
     zones: Vec<NamedZone>,
@@ -114,28 +116,28 @@ impl Parser {
         }
         limit
     }
+    fn has_sense(&self, name: &str, accepts: impl Fn(&Sense) -> bool) -> bool {
+        self.words
+            .get(name)
+            .is_some_and(|words| words.iter().any(|w| accepts(&w.sense)))
+    }
+
+    pub(crate) fn role_in(&self, name: &str, accepts: impl Fn(Production) -> bool) -> bool {
+        self.has_sense(name, |s| matches!(s, Sense::Role(role,_) if accepts(*role)))
+    }
+
     fn joins_units(&self, key: &str) -> bool {
-        self.words.get(key).is_some_and(|words| {
-            words.iter().any(|w| {
-                matches!(
-                    w.sense,
-                    Sense::Role(Production::JoinUnits | Production::Target, _)
-                )
-            })
+        self.role_in(key, |r| {
+            matches!(r, Production::JoinUnits | Production::Target)
         })
     }
+
     // A longer expression for the current time or a place may span a
     // complete unit and the next connector, in either order. Keep the
     // connector when neighboring amounts already call for a quotient.
     fn crosses_join(&self, rest: &[Token], n: usize, key: &str, phrases: &[Phrase]) -> bool {
         let previous = phrases.last();
-        let has = |word: &str, test: fn(Production) -> bool| {
-            self.words.get(&folded_key(word)).is_some_and(|words| {
-                words
-                    .iter()
-                    .any(|w| matches!(w.sense, Sense::Role(role, _) if test(role)))
-            })
-        };
+        let has = |word: &str, test: fn(Production) -> bool| self.role_in(&folded_key(word), test);
         // When a notation phrase already contains a conversion word,
         // keep the connector explicit, including inside parentheses.
         let notation = |role| matches!(role, Production::RomanFormat | Production::RationalFormat);
@@ -482,6 +484,7 @@ impl Parser {
         token.space = false;
         Some(Phrase {
             token: first,
+            rate_factor: false,
             languages: self.known_languages(marker, false),
             recorded: None,
             zones: Vec::new(),
@@ -523,10 +526,12 @@ impl Parser {
         let mut phrases = Vec::new();
         let mut compound = false;
         let languages = &self.active_languages;
+        let mut rate_end = 0;
         let mut rest = tokens;
         while let Some(first) = rest.first() {
             q.check_cancelled()?;
             let mut token = first.clone();
+            let mut ratio = None;
             let mut length = 1;
             let mut zones = Vec::new();
             // A fraction followed by a unit measures that unit. Even a
@@ -626,10 +631,7 @@ impl Parser {
                 };
                 for n in (1..=limit).rev() {
                     let Some(group) = rest.get(..n) else { continue };
-                    let mut text = key(group);
-                    if numbered && q.locale.decimal_separator != '.' {
-                        text = text.replace(q.locale.decimal_separator, ".")
-                    }
+                    let text = key(group);
                     let folded = folded_key(&text);
                     if calendar
                         && !numbered
@@ -683,10 +685,17 @@ impl Parser {
                         {
                             continue;
                         }
-                        // A written ratio has both a complete spelling and
-                        // individual factors. The second pass tries those
-                        // factors so a source choice can constrain the target.
-                        if short && follows_target && n > 1 && group.iter().any(|t| t.text == "/") {
+                        // A localized rate can have independently ambiguous
+                        // factors. Search those together with the other units.
+                        if languages.len() > 1
+                            && let [top, join, bottom, tail @ ..] = group
+                            && join.text == "/"
+                            && (tail.is_empty() || matches!(tail, [power,_] if power.text=="^"))
+                            && self.entries(&folded_key(&top.text)).next().is_some()
+                            && self.entries(&folded_key(&bottom.text)).next().is_some()
+                        {
+                            rate_end = bottom.span.end;
+                            ratio.get_or_insert_with(|| self.known_languages(&text, false));
                             continue;
                         }
                         if self.crosses_join(rest, n, &folded, &phrases) {
@@ -931,8 +940,9 @@ impl Parser {
             if codes.is_empty() && !zones.is_empty() {
                 codes.extend(self.data.zones.languages_of(&token.text))
             }
-            let mut recorded =
-                self.evidence(rest.get(..length).unwrap_or_default(), after, &mut codes);
+            let mut recorded = self
+                .evidence(rest.get(..length).unwrap_or_default(), after, &mut codes)
+                .or(ratio);
             // An attached power can have its own localized spelling
             // even if its base must keep a separate menu of meanings.
             if languages.len() > 1
@@ -991,6 +1001,7 @@ impl Parser {
                 phrases.push(prefix);
             }
             phrases.push(Phrase {
+                rate_factor: token.span.start < rate_end,
                 token,
                 zones,
                 languages: codes,
@@ -1256,16 +1267,6 @@ impl Parser {
                     }
                 }
             }
-            if options.iter().any(|o| o.unit.is_some())
-                && terms.last().is_some_and(|t| {
-                    t.options
-                        .iter()
-                        .any(|o| o.has(|p| matches!(p, Production::CountQuestion)))
-                })
-                && next.is_some_and(|p| self.joins_units(&folded_key(&p.token.text)))
-            {
-                options.retain(|o| !o.has(|p| matches!(p, Production::Ignore)));
-            }
             // A written sign separates a sum. Prefer a compatible unit
             // over reading the preceding word as a second sign.
             let can_be_unit = options.iter().any(|a| a.unit.is_some());
@@ -1497,6 +1498,7 @@ impl Parser {
                 self.question_unit(&mut token, &mut options);
             }
             terms.push(Term {
+                rate_factor: phrase.rate_factor,
                 token,
                 options,
                 languages: if optional_end {
@@ -1807,9 +1809,6 @@ impl Parser {
                     .find(|(_, a)| a.reading.as_ref() == Some(&id))
                 {
                     alt.languages.extend(languages);
-                    if points > *old && words.iter().any(|w| matches!(w.sense, Sense::Scale(_))) {
-                        alt.scale_language = lang;
-                    }
                     *old = old.max(points)
                 }
                 continue;
@@ -2009,13 +2008,6 @@ impl Parser {
                 .copied()
                 .fold(0., f64::max);
             for (_, alt) in out.iter_mut().skip(unit_count) {
-                if !after_number
-                    && alt
-                        .number_word()
-                        .is_some_and(|w| w.kind == NumberWordKind::Scale)
-                {
-                    alt.reading = None;
-                }
                 if after_number
                     && alt.roles().next().is_some()
                     && !alt.languages.is_empty()
