@@ -360,3 +360,31 @@ fn language_evidence_includes_partial_spellings_within_longer_names() {
         assert_eq!(result.languages, expected, "{text}");
     }
 }
+
+#[test]
+fn a_stated_duration_can_be_a_name_in_only_one_of_the_languages() {
+    // The day word itself is shared with Filipino but the printed month
+    // length also includes a number, making the whole name distinctive.
+    let r = request("en");
+    for codes in [["en", "fil"], ["fil", "en"]] {
+        let e = engine(&codes, "en");
+        assert_eq!(e.answer("8 * 4 Mbps * 30 days in TB", &r).languages, ["en"]);
+        assert!(
+            e.answer("1 foot per 3 days in mm/h", &r)
+                .languages
+                .is_empty()
+        );
+    }
+}
+
+#[test]
+fn a_percentage_operator_can_resolve_a_contested_connector() {
+    // The Estonian conversion word can also add a percentage in English.
+    let e = engine(&["et", "en"], "en");
+    let r = request("en");
+    for text in ["8% on $50", "20% on 80"] {
+        let result = e.answer(text, &r);
+        assert_eq!(result.error, None, "{text}");
+        assert_eq!(result.languages, ["en"], "{text}");
+    }
+}

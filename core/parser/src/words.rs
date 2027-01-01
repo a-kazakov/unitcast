@@ -270,15 +270,38 @@ impl Parser {
         else {
             return;
         };
+        let span = phrase.token.span;
+        let start = tokens.partition_point(|t| t.span.start < span.start);
         if !options.iter().any(|o| {
             o.cost < target.cost
                 && o.languages.is_disjoint(&target.languages)
                 && o.roles().next().is_some()
         }) {
+            // A percentage may force an infix reading in another
+            // language even when conversion was the first choice.
+            if let Some(before) = start.checked_sub(1).and_then(|i| tokens.get(i))
+                && self
+                    .words
+                    .get(&folded_key(&before.text))
+                    .is_some_and(|words| {
+                        words
+                            .iter()
+                            .any(|w| matches!(w.sense, Sense::Role(Production::Percentage, _)))
+                    })
+            {
+                let first = target.languages.clone();
+                let cost = target.cost;
+                for option in options {
+                    if option.cost > cost
+                        && option.languages.is_disjoint(&first)
+                        && option.has(|r| matches!(r, Production::Infix(..)))
+                    {
+                        option.correction = true;
+                    }
+                }
+            }
             return;
         }
-        let span = phrase.token.span;
-        let start = tokens.partition_point(|t| t.span.start < span.start);
         let overlap = (start.saturating_sub(8)..=start).any(|i| {
             let Some(rest) = tokens.get(i..) else {
                 return false;
@@ -638,6 +661,24 @@ impl Parser {
             }
             let mut recorded =
                 self.evidence(rest.get(..length).unwrap_or_default(), after, &mut codes);
+            // A written calendar length is also a name for the
+            // complete quantity even if the number is read separately.
+            if languages.len() > 1
+                && after
+                && token.space
+                && token.kind == TokenKind::Word
+                && let Some(previous) = phrases.last()
+            {
+                let text = format!("{} {}", previous.token.text, token.text);
+                let named: BTreeSet<_> = self
+                    .entries(&folded_key(&text))
+                    .filter(|(_, spelling)| spelling.name)
+                    .filter_map(|(_, spelling)| spelling.language.clone())
+                    .collect();
+                if !named.is_empty() {
+                    recorded = Some(named);
+                }
+            }
             if !token.space
                 && codes.is_empty()
                 && let Some(previous) = phrases.last()
