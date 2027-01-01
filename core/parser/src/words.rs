@@ -17,6 +17,8 @@ pub(crate) struct Alternative {
     pub cost: i32,
     pub shifted: bool,
     pub multiple: bool,
+    pub correction: bool,
+    pub list_member: bool,
     // A number suffix only competes with a unit in its own language.
     pub scale_language: Option<usize>,
     pub languages: BTreeSet<String>,
@@ -188,10 +190,22 @@ impl Parser {
         let mut written = None;
         let mut words = None;
         let mut local = BTreeSet::new();
-        for token in group {
+        for (i, token) in group.iter().enumerate() {
             let known = self.known_languages(&token.text, after);
-            if place && codes.is_empty() && known.len() < self.active_languages.len() {
-                local.extend(known.iter().cloned());
+            if place && codes.is_empty() {
+                if known.len() < self.active_languages.len() {
+                    local.extend(known.iter().cloned());
+                }
+                // An abbreviation inside a place may include punctuation.
+                for width in 2..group.len() {
+                    let Some(part) = group.get(i..i.saturating_add(width)) else {
+                        break;
+                    };
+                    let languages = self.known_languages(&key(part), false);
+                    if languages.len() < self.active_languages.len() {
+                        local.extend(languages);
+                    }
+                }
             }
             let intersect = |all: &mut Option<BTreeSet<String>>| match all {
                 Some(common) => common.retain(|l| known.contains(l)),
@@ -208,6 +222,59 @@ impl Parser {
         recorded.extend(local);
         codes.extend(words.into_iter().flatten());
         Some(recorded)
+    }
+
+    // The same spelling can name a unit, join a list, and introduce
+    // a conversion. A lower-ranked connector counts as a correction
+    // when needed, unless it overlaps an existing compound spelling.
+    fn contested_connector(
+        &self,
+        options: &mut [Alternative],
+        tokens: &[Token],
+        phrase: &Phrase,
+        next: &Phrase,
+    ) {
+        let Some(target) = options
+            .iter()
+            .find(|o| o.has(|r| matches!(r, Production::Target)))
+        else {
+            return;
+        };
+        if !options.iter().any(|o| {
+            o.cost < target.cost
+                && o.languages.is_disjoint(&target.languages)
+                && matches!(o.reading, Some(Reading::Word(_)))
+        }) {
+            return;
+        }
+        let span = phrase.token.span;
+        let start = tokens.partition_point(|t| t.span.start < span.start);
+        let overlap = (start.saturating_sub(8)..=start).any(|i| {
+            let Some(rest) = tokens.get(i..) else {
+                return false;
+            };
+            (2..=rest.len().min(9)).any(|width| {
+                rest.get(..width).is_some_and(|group| {
+                    group.last().is_some_and(|t| {
+                        t.span.end >= span.end && (i < start || t.span.end > span.end)
+                    }) && self.known(&folded_key(&key(group)))
+                })
+            })
+        });
+        let list = options
+            .iter()
+            .any(|o| o.cost < target.cost && o.has(|r| matches!(r, Production::TargetList)))
+            && phrase.token.text != next.token.text;
+        for option in options {
+            if option.has(|r| matches!(r, Production::Target)) {
+                option.correction = !overlap;
+                if list {
+                    option.cost = option.cost.saturating_add(100_000);
+                }
+            } else if list && option.unit.is_some() {
+                option.list_member = true;
+            }
+        }
     }
 
     pub(crate) fn prepare(

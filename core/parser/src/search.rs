@@ -44,8 +44,16 @@ impl Analysis<'_> {
         if first.is_err()
             && (sentence.terms.len() < split.len() || sentence.compound)
             && let Ok(short) = parser.prepare(q, split, true)
-            && let Ok(parsed) = parser.search(q, &short, large)
+            && let Ok(mut parsed) = parser.search(q, &short, large)
         {
+            // The spelling still occurred, even when a shorter grouping
+            // of the same tokens gives the only valid expression.
+            for term in &sentence.terms {
+                if term.languages.len() == 1 && !q.choices.iter().any(|c| c.span == term.token.span)
+                {
+                    parsed.languages.extend(term.languages.iter().cloned());
+                }
+            }
             return Ok(parsed);
         }
         first.map_err(|mut e| {
@@ -172,6 +180,8 @@ impl Parser {
                         || term.languages.len() < s.language_count && term.options.len() == 1
                     {
                         languages.extend(term.languages.iter().cloned());
+                    } else if a.correction {
+                        languages.extend(a.languages.iter().cloned());
                     }
                 }
                 if a.has(|role| matches!(role, Production::Ignore)) {
@@ -713,6 +723,12 @@ impl Term {
             .filter(|a| a.unit.is_some())
             .flat_map(|a| a.languages.iter().cloned())
             .collect::<BTreeSet<_>>();
+        // A list member can double as a conversion marker in a
+        // different language. Keep that choice when both trees work.
+        let list_member = self
+            .options
+            .iter()
+            .any(|o| o.list_member && o.reading.as_ref() == Some(selected));
         let mut list = Vec::new();
         for option in &self.options {
             let Some(r) = &option.reading else { continue };
@@ -750,6 +766,7 @@ impl Term {
                             && option.has(|role| {
                                 matches!(role, Production::ClockSuffix | Production::ClockPrefix)
                                     || matches!(role, Production::Target)
+                                        && !list_member
                                         && unit_languages.is_subset(&word_languages)
                             }) =>
                     {

@@ -244,10 +244,60 @@ fn words_inside_a_place_name_keep_their_language_evidence() {
         ("es", "3 pm Las Vegas", vec!["es"]),
         ("de", "3 pm St. Petersburg", vec!["de"]),
         ("de", "3 pm St Petersburg", vec![]),
+        // Here the abbreviation with the dot is a word of its own.
+        ("nl", "3 pm St. Petersburg", vec!["nl"]),
     ] {
         let e = engine(&["en", language], "en");
         let result = e.answer(text, &r);
         assert_eq!(result.error, None, "{language} {text}");
         assert_eq!(result.languages, expected, "{language} {text}");
     }
+}
+
+#[test]
+fn a_shorter_parse_keeps_the_language_of_overlapping_spellings() {
+    let r = request("en");
+    for language in ["de", "es", "ja", "ko"] {
+        let e = engine(&["en", language], "en");
+        for text in ["40deg21m3s", "-40deg21m3s"] {
+            let result = e.answer(text, &r);
+            assert_eq!(result.error, None, "{language} {text}");
+            assert_eq!(result.languages, [language], "{language} {text}");
+        }
+    }
+}
+
+#[test]
+fn a_contested_connector_teaches_the_language_only_when_it_corrects_a_failed_reading() {
+    // The spelling of the conversion word is also a Slovenian conjunction.
+    let r = request("en");
+    let e = engine(&["sl", "en"], "en");
+    let first = engine(&["en", "sl"], "en");
+    for text in ["0 K in F", "€49.99 in USD", "8 oz + 1 lb in oz"] {
+        let result = e.answer(text, &r);
+        assert_eq!(result.error, None, "{text}");
+        assert_eq!(result.languages, ["en"], "{text}");
+        assert!(first.answer(text, &r).languages.is_empty(), "{text}");
+    }
+    // The connector overlaps an entire compound spelling in both languages.
+    for text in [
+        "1 oz in g",
+        "5 kg/s in lb/min",
+        "-40 N in lbf",
+        "100 Nm in lb-ft",
+    ] {
+        assert!(e.answer(text, &r).languages.is_empty(), "{text}");
+    }
+    let combined = e.answer("1.500 km in m", &r);
+    assert!(combined.languages.is_empty());
+    assert!(combined.many_targets);
+    assert_eq!(combined.answers.len(), 2);
+    assert_eq!(combined.readings.len(), 1);
+    assert_eq!(combined.units, ["kilometer"]);
+    assert_eq!(
+        combined.parsed.unwrap().text,
+        "1.500 kilometers → in + meters"
+    );
+    let plain = first.answer("1.500 km in m", &r);
+    assert_eq!(plain.parsed.unwrap().text, "1.500 kilometers → meters");
 }

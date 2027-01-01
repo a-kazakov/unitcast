@@ -408,7 +408,7 @@ impl<'a> Reader<'a> {
             if !explicit && self.word().is_some_and(|w| w.alt.shifted) {
                 return Err(self.failure(Reason::Syntax));
             }
-            let marker = self.token().is_some_and(|t| self.converts(t));
+            let marker = !word.alt.list_member && self.converts(word.token);
             if !explicit && !self.has(|p| matches!(p, TargetForm)) {
                 if self.ends_in_number(&value) {
                     return Err(self.failure(Reason::Syntax));
