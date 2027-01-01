@@ -58,3 +58,13 @@ The examples in `engine.rs` use the original fixed instant, Pacific zone and two
 | rates matter whenever there is money | `rates_and_dimensions` |
 | every kind of answer has its own text | `answer_kinds` |
 | a query that is only a date answers how far it is, and this answer can be typed to get the date | `date_and_distance` |
+
+### Corpus ranking
+
+| Kotlin OneScoreTest | Rust check in `tests/support/score.rs` |
+| --- | --- |
+| the second meaning needs as many uses whatever it is | `second_meanings_share_a_threshold` |
+| enough uses bring every unit of every word to the first place, and no word is out of line | `thresholds_of_all_ambiguous_spellings` |
+| a simple result is a hint | `a_simple_result_is_a_hint` |
+| where a currency is the usual one, it is what its signs and names mean | `local_names_prefer_money_only_among_currencies` |
+| a local currency does not go before a unit of another kind | `local_names_prefer_money_only_among_currencies` |

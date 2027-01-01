@@ -298,3 +298,6 @@ fn used_units_and_buttons_keep_the_calculation() {
         failures.iter().take(10).collect::<Vec<_>>()
     );
 }
+
+#[path = "score.rs"]
+mod score;

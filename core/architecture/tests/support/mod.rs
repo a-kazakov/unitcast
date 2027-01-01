@@ -71,6 +71,7 @@ pub fn module_policies() -> Graph {
             "jiff",
             "serde_json",
             "dev:allocation-counter",
+            "dev:unicode-normalization",
         ],
     );
     allow("unitcast-replay", &["unitcast", "serde", "serde_json"]);

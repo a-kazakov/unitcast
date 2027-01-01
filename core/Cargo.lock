@@ -925,6 +925,7 @@ dependencies = [
  "allocation-counter",
  "jiff",
  "serde_json",
+ "unicode-normalization",
  "unitcast-catalog",
  "unitcast-converter",
  "unitcast-evaluator",
