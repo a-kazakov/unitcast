@@ -329,6 +329,13 @@ impl Reader<'_> {
                 .saturating_add(first.encode_utf16().count()),
         })
     }
+    fn marked_zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
+        if self.has(|r| matches!(r, ZoneFirst)) && self.get(1).is_some_and(|w| w.alt.zone.is_some())
+        {
+            self.penalty = self.penalty.saturating_sub(5000);
+        }
+        self.zone(iso)
+    }
     // A relation followed by two named zones introduces the source. With
     // only a single zone it usually introduces a conversion instead.
     pub(super) fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
@@ -337,11 +344,7 @@ impl Reader<'_> {
         if introduced {
             self.step();
         }
-        if self.has(|r| matches!(r, ZoneFirst)) && self.get(1).is_some_and(|w| w.alt.zone.is_some())
-        {
-            self.penalty = self.penalty.saturating_sub(5000);
-        }
-        let mut zone = self.zone(iso)?;
+        let mut zone = self.marked_zone(iso)?;
         if introduced {
             // Read the complete name, including a possible numeric offset,
             // before deciding whether a second place follows.
@@ -358,7 +361,8 @@ impl Reader<'_> {
                 self.penalty = self.penalty.saturating_sub(5000);
             } else {
                 (self.at, self.penalty) = saved;
-                zone = self.zone(iso)?;
+                // The same word can itself mark a source zone.
+                zone = self.marked_zone(iso)?;
             }
         }
         let mut last = self.previous();
