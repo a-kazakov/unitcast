@@ -39,11 +39,14 @@ case ${1:-} in
   compare)
     python3 "$here/compare.py"
     ;;
+  suffixes)
+    python3 "$here/rate_suffixes.py"
+    ;;
   benchmark)
     python3 "$here/host_measures.py"
     ;;
   *)
-    echo "Usage: $0 prepare [revision] | record | replay | snapshot | controls | compare | benchmark" >&2
+    echo "Usage: $0 prepare [revision] | record | replay | snapshot | controls | compare | suffixes | benchmark" >&2
     exit 2
     ;;
 esac

@@ -15,6 +15,7 @@ cd ../recording
 "$parity" snapshot
 "$parity" controls
 "$parity" compare
+"$parity" suffixes
 python3 "$(dirname "$parity")/picks.py"
 "$parity" benchmark
 ```
