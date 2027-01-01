@@ -792,7 +792,7 @@ fn previous_day(reader: &Reader<'_>, saved: usize) -> bool {
             || w.alt
                 .uses
                 .iter()
-                .any(|s| matches!(s, crate::lexicon::Sense::Month(_)))
+                .any(|s| matches!(s, Sense::Month(_) | Sense::Weekday(_)))
     }) || saved >= 5
         && saved
             .checked_sub(2)

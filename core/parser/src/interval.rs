@@ -49,14 +49,21 @@ impl Reader<'_> {
     }
     pub fn remaining(&mut self, value: Value, span: Span) -> Result<Value> {
         let reference = self.reference(span, value.kind() == Kind::Date)?;
-        let end = if let (Expr::Moment(now, _), Expr::Time(t, None)) =
-            (&reference.node.kind, &value.node.kind)
-            && now.time() > *t
-        {
-            self.tomorrow(value)?
-        } else {
-            self.resolve_time(value)?
-        };
+        let clock = value.kind() == Kind::Time;
+        let mut end = self.resolve_time(value)?;
+        // Compare the instants after applying the destination's daylight
+        // saving rules. Only an undated clock can move to the next day.
+        if clock && let Expr::Moment(local, zone) = &end.node.kind {
+            let current = self
+                .query
+                .zones
+                .resolve(&zone.id)
+                .ok_or_else(|| incompatible(span))?;
+            let at = local.to_zoned(current).map_err(|_| incompatible(span))?;
+            if at.timestamp().as_second() < self.query.now.as_second() {
+                end = self.tomorrow(end)?;
+            }
+        }
         self.moment_operation(Operator::Subtract, end, reference)
     }
     pub fn starts_temporal_relation(&self, left: &Value) -> bool {
