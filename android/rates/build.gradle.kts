@@ -9,5 +9,7 @@ dependencies {
 
 tasks.test {
     dependsOn(":bindings:hostLibrary")
-    systemProperty("jna.library.path", rootProject.file("../core/target/debug").absolutePath)
+    val libraries = rootProject.file("../core/target/debug")
+    inputs.file(libraries.resolve(System.mapLibraryName("unitcast_bindings")))
+    systemProperty("jna.library.path", libraries.absolutePath)
 }
