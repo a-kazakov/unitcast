@@ -17,6 +17,17 @@ impl<'a> Reader<'a> {
         })
     }
     /// A unit with its possible power, excluding signs that introduce a following amount.
+    pub fn prefix_amount(&self, offset: usize) -> bool {
+        self.get(offset).is_some_and(|w| {
+            w.token.value().is_some()
+                || w.token.text == "("
+                || w.token.text == "-"
+                    && self.get(offset.saturating_add(1)).is_some_and(|n| !n.space)
+                || w.alt.number_word().is_some()
+                || matches!(w.token.kind, TokenKind::Fraction(..))
+                || w.alt.uses.iter().any(|s| matches!(s, Sense::Function(_)))
+        })
+    }
     pub fn unit_after(&self, offset: usize) -> Option<&'a UnitSpelling> {
         let first = self.get(offset)?;
         let index = if first.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_))) {
@@ -26,10 +37,7 @@ impl<'a> Reader<'a> {
         };
         let entry = self.parser.data.spellings.get(self.get(index)?.alt.unit?)?;
         if !entry.written_after
-            || entry.written_before
-                && self
-                    .get(index.saturating_add(1))
-                    .is_some_and(|n| n.token.value().is_some())
+            || entry.written_before && self.prefix_amount(index.saturating_add(1))
         {
             None
         } else {
@@ -364,15 +372,12 @@ impl<'a> Reader<'a> {
         self.reciprocal_target(1)
             || self.get(1).is_none_or(|w| {
                 w.alt.unit.is_some_and(|id| {
-                    !self.parser.data.spellings.get(id).is_some_and(|u| {
-                        u.written_before
-                            && self.get(2).is_some_and(|n| {
-                                n.token.value().is_some()
-                                    || n.token.text == "("
-                                    || n.alt.uses.iter().any(|u| matches!(u, Sense::Function(_)))
-                                    || n.token.text == "-" && self.get(3).is_some_and(|a| !a.space)
-                            })
-                    })
+                    !self
+                        .parser
+                        .data
+                        .spellings
+                        .get(id)
+                        .is_some_and(|u| u.written_before && self.prefix_amount(2))
                 }) || w.alt.zone.is_some()
                     || w.alt.has(|r| {
                         matches!(

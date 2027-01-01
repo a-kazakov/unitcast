@@ -351,6 +351,26 @@ fn a_comma_after_a_conversion_can_start_the_next_argument() {
 }
 
 #[test]
+fn a_price_per_count_is_complete_before_the_next_multiplier() {
+    answers(&[
+        (
+            "en",
+            "1000 tokens at $3 per million tokens * 2",
+            "0.006 USD",
+        ),
+        ("en", "1000 tokens at $3 / 1000000 tokens * 2", "0.006 USD"),
+    ]);
+}
+
+#[test]
+fn a_prefixed_signed_amount_can_be_a_divisor() {
+    answers(&[
+        ("en", "2026 / $-5", "−405.2 USD⁻¹"),
+        ("en", "MMXXVI / $-5", "−405.2 USD⁻¹"),
+    ]);
+}
+
+#[test]
 fn power_targets_and_ambiguous_amounts_follow_the_complete_rate() {
     answers(&[
         ("en", "1 acre each in square meters", "4,046.86 m²"),

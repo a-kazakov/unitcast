@@ -1424,7 +1424,7 @@ impl<'a> Reader<'a> {
         probe.probing_rate = true;
         // The first denominator may complete a rate. A multiplier or
         // another operation on that rate need not be part of the divisor.
-        if self.is("/") {
+        if self.is("/") || !term.plain() && self.has(|p| matches!(p, JoinUnits)) {
             let mut inner = 0usize;
             for (offset, word) in self
                 .words
@@ -1772,16 +1772,7 @@ impl<'a> Reader<'a> {
             }
             Value::number(Fraction::one(), span)
         } else if let Some(s) = self.unit() {
-            let before = s.written_before
-                && self.get(1).is_some_and(|w| {
-                    w.token.value().is_some()
-                        || w.token.text == "("
-                        || w.token.text == "-" && self.get(2).is_some_and(|n| !n.space)
-                        || w.alt.number_word().is_some()
-                        || matches!(w.token.kind, TokenKind::Fraction(..))
-                        || w.alt.uses.iter().any(|s| matches!(s, Sense::Function(_)))
-                });
-            if before {
+            if s.written_before && self.prefix_amount(1) {
                 self.step();
                 prefix = Some(s);
                 // The tokenizer reserves the dots of a date even after
