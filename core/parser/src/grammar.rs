@@ -397,7 +397,6 @@ impl<'a> Reader<'a> {
             }
             if min <= JOIN
                 && !left.each
-                && left.kind() == Kind::Quantity
                 && w.alt.has(|p| matches!(p, AmountEach))
                 && self.get(1).is_none_or(|next| {
                     next.token.text == ")"
@@ -411,6 +410,11 @@ impl<'a> Reader<'a> {
                 })
             {
                 self.step();
+                // The marker describes the preceding operand. It cannot
+                // skip a bare count and attach to a larger expression.
+                if left.kind() != Kind::Quantity {
+                    return Err(self.failure(Reason::Syntax));
+                }
                 left.each = true;
                 continue;
             }

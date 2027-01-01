@@ -59,3 +59,4 @@ now for 3 zorks	IncompatibleUnits: now for 3 zorks
 ¤3 each for 5 blips	IncompatibleUnits: ¤3 each for 5 blips
 ¤5/zork each for 3 zorks	IncompatibleUnits: ¤5/zork each for 3 zorks
 5 gizmos each for ¤3	IncompatibleUnits: 5 gizmos each for ¤3
+3 gizmos for 8 each	Incomplete: each
