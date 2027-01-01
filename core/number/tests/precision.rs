@@ -241,3 +241,26 @@ fn real_results_keep_precision_after_complex_or_infinite_steps() {
         integer(-115)
     );
 }
+
+#[test]
+fn angles_on_the_negative_real_axis_keep_the_principal_logarithm() {
+    let third_turn = Scalar::imaginary()
+        .mul(&Constant::Pi.value())
+        .unwrap()
+        .div(&3.into())
+        .unwrap();
+    let z = unary(Exponential, third_turn).pow(&3.into()).unwrap();
+    let a = unary(SquareRoot, (-2).into())
+        .div(&unary(NaturalLogarithm, z))
+        .unwrap()
+        .cleaned();
+    assert_eq!(
+        FORMAT
+            .precise(&a, &integer(0))
+            .last()
+            .map(|c| c.text.as_str()),
+        Some(
+            "0.4501581580785530347775995955033702913322870749776103127857187356157293653595231724990413888770411705"
+        )
+    );
+}

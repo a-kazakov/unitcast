@@ -24,7 +24,16 @@ impl Extended {
         if value.is_zero() {
             return Ok(Infinity(true));
         }
+        // Powers of rotations can land on the cut with residuals from
+        // rounding the two components. A full turn then has log zero,
+        // and a half turn takes the positive argument on the cut.
         let radius = self.sqrt(&a.pow(2).add(b.pow(2)))?;
+        let tolerance = ten(self.digits.saturating_sub(2));
+        if (&radius).sub(integer(1)).abs().mul(&tolerance) < integer(1)
+            && b.abs().mul(&tolerance) < integer(1)
+        {
+            return Ok(Finite(integer(0), self.math.angle(&integer(0), a)?));
+        }
         Ok(Finite(
             self.math.near_zero(&self.math.ln(&radius)?),
             self.math.angle(b, a)?,
