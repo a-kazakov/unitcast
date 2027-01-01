@@ -26,6 +26,7 @@ enum Head {
     Zone(String),
     Base(u32),
     TargetPercent,
+    TargetRational,
     TargetTimestamp,
     Date(jiff::civil::Date),
     Moment(jiff::civil::DateTime, String),
@@ -90,6 +91,7 @@ impl Node {
                 Target::Zone(z) => Head::Zone(z.id.clone()),
                 Target::NumberBase(n) => Head::Base(*n),
                 Target::Percent => Head::TargetPercent,
+                Target::Rational(_) => Head::TargetRational,
                 Target::Timestamp => Head::TargetTimestamp,
             },
             Expr::Binary(

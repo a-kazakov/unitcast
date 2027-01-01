@@ -59,3 +59,6 @@ bloop + 3 blips	Syntax: bloop
 8 zorks/FRB at 2 bloops/zork in blips	8 zorks/FRB × 2 bloops/zork → blips/FRB
 5 bloops/zork in zorklets	IncompatibleUnits: 5 bloops/zork in zorklets
 5 hums in fizzles	IncompatibleUnits: 5 hums in fizzles
+cubic blips in cubic bloops	1 blip^3 → bloops^3
+cubic blips in 6 cubic bloops	6 bloops^3 → blips^3
+cubic blips per cubic bloops	1 bloop^3 → blips^3

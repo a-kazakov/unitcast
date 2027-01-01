@@ -302,6 +302,8 @@ impl Reader<'_> {
             && r.units.first().is_some_and(|f| f.exponent == 1)
             && r.units.iter().skip(1).all(|f| f.exponent < 0);
         Facts {
+            left_quantity: l.kind() == Kind::Quantity,
+            right_quantity: r.kind() == Kind::Quantity,
             left_plain: l.plain(),
             right_plain: r.plain(),
             left_percent: l.kind() == Kind::Percent,
@@ -317,9 +319,17 @@ impl Reader<'_> {
             left_written: !left.below.is_empty(),
             right_written: !right.below.is_empty(),
             cancels: left.rate()
-                && (matches_side(&left_below, &right.dim)
-                    || right.above.iter().any(|d| left_below.contains(d))),
-            reverse_cancels: right.rate() && denominator,
+                && r.kind() == Kind::Quantity
+                && (left_below.contains(&right.dim)
+                    || left.dim != right.dim && right.above.iter().any(|d| left_below.contains(d))),
+            reverse_cancels: right.rate()
+                && l.kind() == Kind::Quantity
+                && (right_below.contains(&left.dim)
+                    || left.dim != right.dim && left.above.iter().any(|d| right_below.contains(d))),
+            counts_right: left.rate()
+                && r.kind() == Kind::Quantity
+                && left_above.len() == 1
+                && left_above.contains(&right.dim),
             written_cancels: matches_side(&left.below, &right.dim),
             numerator,
             denominator,
@@ -348,6 +358,18 @@ impl Reader<'_> {
         count: &Fraction,
     ) -> Result<Value> {
         let span = units.iter().fold(value.span(), |s, f| s.union(f.span));
+        if value.kind() == Kind::Angle {
+            return self.convert(value, Target::Unit(units), span);
+        }
+        if !value.plain() || value.moment() {
+            return Err(incompatible(span));
+        }
+        if !count.is_one() {
+            let Some(n) = value.node.folded() else {
+                return Err(incompatible(span));
+            };
+            value = Value::number(n.mul(count), value.span());
+        }
         if units.len() == 1
             && let Some(unit) = units
                 .first()
@@ -362,18 +384,6 @@ impl Reader<'_> {
                 })
         {
             value.whole_day = value.node.folded().is_some_and(|n| n.is_integer())
-        }
-        if value.kind() == Kind::Angle {
-            return self.convert(value, Target::Unit(units), span);
-        }
-        if !value.plain() || value.moment() {
-            return Err(incompatible(span));
-        }
-        if !count.is_one() {
-            let Some(n) = value.node.folded() else {
-                return Err(incompatible(span));
-            };
-            value = Value::number(n.mul(count), value.span());
         }
         value.shifted = self
             .words
@@ -549,16 +559,6 @@ impl Reader<'_> {
                 );
             }
             UnitPrice => {
-                if right
-                    .units
-                    .first()
-                    .and_then(|f| self.parser.data.units.get(&f.id))
-                    .is_some_and(|u| u.standard.is_some())
-                {
-                    self.penalty = self.penalty.saturating_sub(80)
-                } else {
-                    self.penalty = self.penalty.saturating_add(100_000);
-                }
                 let mut below = Vec::<UnitFactor>::new();
                 for u in &left.units {
                     if let Some(prior) = below.iter_mut().find(|f| f.id == u.id) {

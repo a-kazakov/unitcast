@@ -20,6 +20,7 @@ pub(super) fn rule() -> Rule {
                 }
             }),
         )
+        .bind("of", ScalePart)
         .bind("of-reversed", ReverseScale)
         .bind("off", OptionalDecrease)
         .bind("of-reversed", Infix(PHRASE, PHRASE, |_| Action::Multiply))

@@ -234,7 +234,7 @@ pub fn data() -> ParserData {
     for (word, operator) in [("plus", Operator::Add), ("shared among", Operator::Divide)] {
         language.operators.push(OperatorWord {
             phrase: word.into(),
-            operator: operator,
+            operator,
         });
     }
     for (name, function) in [

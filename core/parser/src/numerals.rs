@@ -49,7 +49,10 @@ impl Reader<'_> {
                 .and_then(|i| self.words.get(i))
                 .is_some_and(|prev| {
                     prev.token.text == "/"
-                        && (!prev.space || !self.get(3).is_some_and(|w| w.alt.unit.is_some()))
+                        && (!prev.space
+                            || !self.get(3).is_some_and(|w| {
+                                w.alt.unit.is_some() || w.alt.has(|p| matches!(p, Infix(..)))
+                            }))
                         || !self.get(3).is_some_and(|w| w.alt.unit.is_some())
                             && prev.token.text == "-"
                             && self.at >= 2
@@ -175,7 +178,16 @@ impl Reader<'_> {
                 value = Value::number(group.clone().add(&total), self.from(span));
                 continue;
             }
-            let article = self.has(|r| matches!(r, ImpliedOne));
+            let article = self.has(|r| matches!(r, ImpliedOne))
+                || conjunction
+                    && self
+                        .word()
+                        .and_then(|w| w.alt.number_word())
+                        .is_some_and(|n| n.value.is_one())
+                    && self
+                        .get(1)
+                        .and_then(|w| w.alt.number_word())
+                        .is_some_and(|n| n.kind == K::Fraction);
             if article {
                 self.step()
             }
@@ -203,6 +215,9 @@ impl Reader<'_> {
                 break;
             }
             if kind == K::Fraction {
+                if conjunction {
+                    self.penalty = self.penalty.saturating_sub(350);
+                }
                 self.step();
                 let numerator = if conjunction {
                     last_multiple.clone()
@@ -245,7 +260,9 @@ impl Reader<'_> {
                         self.binary(Operator::Multiply, value, Value::number(n, w.token.span))?;
                     break;
                 }
-                if previous.is_none() && !standalone || group.is_zero() && !standalone {
+                if previous.is_none() && !standalone
+                    || group.is_zero() && !standalone && (kind != K::Myriad || total.is_zero())
+                {
                     group = Fraction::one()
                 }
                 if group.numer().bits() > 33000 || n.numer().bits() > 33000 {
@@ -293,6 +310,13 @@ impl Reader<'_> {
             } else {
                 self.at = saved;
                 break;
+            }
+            if kind == K::Hundreds {
+                last_multiple = integer(100);
+                short = w
+                    .alt
+                    .roles()
+                    .find_map(|(r, v)| if matches!(r, ShortDigits) { v } else { None });
             }
             self.step();
             previous = Some(kind);

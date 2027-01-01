@@ -184,6 +184,9 @@ pub trait PrintedWords: Send + Sync {
     fn percent(&self) -> &str;
     fn timestamp(&self) -> &str;
     fn number_base(&self) -> &str;
+    fn rational_format(&self) -> Option<&str> {
+        None
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

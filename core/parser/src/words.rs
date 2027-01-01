@@ -5,6 +5,7 @@ use crate::{
     *,
 };
 use std::collections::{BTreeMap, BTreeSet};
+use unitcast_number::One;
 
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Alternative {
@@ -38,6 +39,38 @@ fn capital(phrase: &str) -> bool {
     letters.next().is_some_and(char::is_uppercase) && letters.next().is_none()
 }
 impl Parser {
+    // At spaces a longer spelling must have the whole previous phrase as
+    // a registered beginning. Within a word punctuation and powers can also
+    // belong to the spelling, so keep searching up to the phrase limit.
+    fn phrase_limit(&self, rest: &[Token], numbered: bool) -> usize {
+        let limit = rest.len().min(9);
+        if numbered {
+            return limit;
+        }
+        for (i, token) in rest.iter().take(limit).enumerate().skip(1) {
+            if token.space
+                && let Some(prefix) = rest.get(..i)
+            {
+                let phrase = key(prefix);
+                if phrase.contains(',')
+                    || (!phrase.is_ascii() && phrase.encode_utf16().take(3).count() < 3)
+                {
+                    continue;
+                }
+                if !self.beginnings.contains(&folded_key(&phrase))
+                    && !self.data.zones.is_beginning(&phrase)
+                    && self
+                        .data
+                        .zones
+                        .meanings_of(&phrase, &self.active_languages)
+                        .is_empty()
+                {
+                    return i;
+                }
+            }
+        }
+        limit
+    }
     pub(crate) fn prepare(
         &self,
         q: &Query,
@@ -79,9 +112,20 @@ impl Parser {
             let calendar = first.value().is_some()
                 && rest
                     .get(1)
-                    .is_some_and(|t| t.kind == TokenKind::Word && !t.space);
+                    .is_some_and(|t| t.kind == TokenKind::Word || t.text == "-");
             if numbered || calendar || matches!(first.kind, TokenKind::Word | TokenKind::Sign) {
-                let limit = if short { 1 } else { rest.len().min(9) };
+                let limit = if short {
+                    if rest
+                        .get(1)
+                        .is_some_and(|t| !t.space && matches!(t.text.as_str(), "'" | "’" | "-"))
+                    {
+                        2
+                    } else {
+                        1
+                    }
+                } else {
+                    self.phrase_limit(rest, numbered)
+                };
                 for n in (1..=limit).rev() {
                     let Some(group) = rest.get(..n) else { continue };
                     let mut text = key(group);
@@ -92,7 +136,16 @@ impl Parser {
                     if calendar
                         && !numbered
                         && !self.words.get(&folded).is_some_and(|words| {
-                            words.iter().any(|w| matches!(w.sense, Sense::Month(_)))
+                            words.iter().any(|w| {
+                                matches!(
+                                    w.sense,
+                                    Sense::Month(_)
+                                        | Sense::Role(
+                                            Production::ClockHour(_) | Production::HalfClock,
+                                            _
+                                        )
+                                )
+                            })
                         })
                     {
                         continue;
@@ -108,11 +161,123 @@ impl Parser {
                     };
                     if known || !found.is_empty() {
                         if n > 1
+                            && self.words.get(&folded).is_some_and(|words| {
+                                words.iter().any(|w| {
+                                    matches!(w.sense, Sense::Role(Production::RelativeDay, _))
+                                })
+                            })
+                            && phrases.last().is_some_and(|p| {
+                                self.entries(&folded_key(&p.token.text)).next().is_some()
+                            })
+                            && self
+                                .words
+                                .get(&folded_key(&first.text))
+                                .is_some_and(|words| {
+                                    words.iter().any(|w| {
+                                        matches!(w.sense, Sense::Role(Production::JoinUnits, _))
+                                    })
+                                })
+                            && group.get(1..).is_some_and(|tail| {
+                                self.entries(&folded_key(&key(tail))).next().is_some()
+                            })
+                        {
+                            continue;
+                        }
+
+                        if n > 1
+                            && self
+                                .words
+                                .get(&folded_key(&first.text))
+                                .is_some_and(|words| {
+                                    words.iter().any(|w| {
+                                        matches!(w.sense, Sense::Role(Production::UnitQuestion, _))
+                                    })
+                                })
+                            && group.get(1).is_some_and(|t| {
+                                self.entries(&folded_key(&t.text)).next().is_some()
+                            })
+                            && (self.words.get(&folded).is_some_and(|words| {
+                                words.iter().any(|w| {
+                                    matches!(w.sense, Sense::Role(Production::RangeStart, _))
+                                })
+                            }) || phrases.last().is_some_and(|p| {
+                                self.words
+                                    .get(&folded_key(&p.token.text))
+                                    .is_some_and(|words| {
+                                        words.iter().any(|w| {
+                                            matches!(
+                                                w.sense,
+                                                Sense::Role(Production::RangeEndSuffix, _)
+                                            )
+                                        })
+                                    })
+                            }))
+                        {
+                            continue;
+                        }
+                        if n > 1
+                            && self.words.get(&folded).is_some_and(|words| {
+                                words.iter().any(|w| {
+                                    matches!(w.sense, Sense::Role(Production::ZoneFirst, _))
+                                })
+                            })
+                            && rest.get(n).is_some_and(|next| {
+                                !self.data.zones.is_beginning(&next.text)
+                                    && self
+                                        .data
+                                        .zones
+                                        .meanings_of(&next.text, languages)
+                                        .is_empty()
+                            })
+                        {
+                            continue;
+                        }
+                        if n > 1
+                            && self.words.get(&folded).is_some_and(|words| {
+                                words
+                                    .iter()
+                                    .any(|w| matches!(w.sense, Sense::Operator(Operator::Subtract)))
+                            })
+                            && self
+                                .words
+                                .get(&folded_key(&first.text))
+                                .is_some_and(|words| {
+                                    words.iter().any(|w| {
+                                        matches!(w.sense, Sense::Role(Production::ScalePart, _))
+                                    })
+                                })
+                            && group.get(1..).is_some_and(|tail| {
+                                self.words
+                                    .get(&folded_key(&key(tail)))
+                                    .is_some_and(|words| {
+                                        words.iter().any(|w| {
+                                            matches!(
+                                                w.sense,
+                                                Sense::Role(Production::DecreasePrefix, _)
+                                            )
+                                        })
+                                    })
+                            })
+                        {
+                            continue;
+                        }
+                        if n > 1 && !numbered
+                            && self.entries(&folded).any(|(_,s)| !s.reading.count.is_one())
+                            && group.last().is_some_and(|t|self.entries(&folded_key(&t.text)).next().is_some())
+                            && (1..n).any(|width| group.get(..width).is_some_and(|head|{
+                                self.words.get(&folded_key(&key(head))).is_some_and(|ws|ws.iter().any(|w|{
+                                    matches!(&w.sense,Sense::Number(number) if number.kind==NumberWordKind::Fraction)
+                                }))
+                            }))
+                        {
+                            continue;
+                        }
+                        if n > 1
                             && !numbered
                             && group.get(1).is_some_and(|t| t.space)
                             && self
                                 .entries(&folded)
-                                .any(|(_, s)| !s.reading.count.is_integer())
+                                .any(|(_, s)| !s.reading.count.is_one())
                             && self.words.get(&folded_key(&first.text)).is_some_and(|ws| {
                                 ws.iter().any(|w| {
                                     matches!(
@@ -129,12 +294,11 @@ impl Parser {
                         }
                         if n > 1
                             && found.is_empty()
+                            && !self.words.contains_key(&folded)
                             && group.get(1).is_some_and(|w| w.space)
-                            && phrases.last().is_some_and(|p| {
-                                p.token.value().is_none()
-                                    || rest.get(n).is_some()
-                                    || phrases.len() > 1
-                            })
+                            && phrases
+                                .last()
+                                .is_some_and(|p| p.token.value().is_none() || phrases.len() > 1)
                             && self.words.get(&folded_key(&first.text)).is_some_and(|w| {
                                 w.iter()
                                     .any(|x| matches!(x.sense, Sense::Role(Production::Target, _)))
@@ -151,6 +315,7 @@ impl Parser {
                             && !self.entries(&folded).any(|(_, s)| {
                                 (!s.case_sensitive || phrase_key(&s.text) == text)
                                     && (s.written_after
+                                        || s.reading.factors.iter().all(|(_, n)| *n < 0)
                                         || rest.get(n).is_some_and(|t| t.value().is_some()))
                             })
                         {
@@ -158,6 +323,7 @@ impl Parser {
                         }
                         if n > 1
                             && found.is_empty()
+                            && !self.words.contains_key(&folded)
                             && let Some(last) = group.last()
                             && self.words.get(&folded_key(&last.text)).is_some_and(|w| {
                                 w.iter()
@@ -221,15 +387,20 @@ impl Parser {
         let mut size = 0usize;
         for (i, phrase) in phrases.iter().enumerate() {
             let mut weights = base.clone();
-            if phrase.languages.len() > 1 {
+            let local_zone = phrase.zones.len() > 1 && self.active_languages.len() > 1;
+            if phrase.languages.len() > 1 || local_zone {
                 for other in &phrases {
                     if other.token.kind != TokenKind::Word
                         || other.token.span == phrase.token.span
-                        || phrase.languages.is_subset(&other.languages)
+                        || !local_zone && phrase.languages.is_subset(&other.languages)
                     {
                         continue;
                     }
-                    for code in other.languages.intersection(&phrase.languages) {
+                    for code in other
+                        .languages
+                        .iter()
+                        .filter(|c| local_zone || phrase.languages.contains(*c))
+                    {
                         if let Some(weight) = weights.get_mut(code) {
                             *weight = (*weight * 1000.).min(1e90)
                         }
@@ -274,6 +445,27 @@ impl Parser {
                     && next.is_some_and(|p| p.token.text == "(")
                 {
                     option.cost = option.cost.saturating_sub(3100);
+                }
+                if option.uses.iter().any(|s| matches!(s, Sense::Suffix(_)))
+                    && phrase.token.text.chars().count() > 3
+                    && before
+                {
+                    option.cost = option.cost.saturating_sub(3100);
+                }
+                if option
+                    .uses
+                    .iter()
+                    .any(|s| matches!(s, Sense::Operator(Operator::Subtract)))
+                    && phrase.token.text.chars().count() == 1
+                    && before
+                {
+                    option.cost = option.cost.saturating_add(100);
+                }
+                if option.has(|r| matches!(r, Production::ShortDigits))
+                    && before
+                    && !phrase.token.space
+                {
+                    option.cost = option.cost.saturating_sub(400);
                 }
                 if option.uses.iter().any(
                     |s| matches!(s,Sense::Scale(n) if n.stands_alone && n.text==phrase.token.text),
@@ -327,12 +519,11 @@ impl Parser {
         let mut markers = Vec::new();
         for (i, pair) in terms.windows(2).enumerate() {
             let [hour, mark] = pair else { continue };
-            if mark.token.space
-                && hour
-                    .token
-                    .text
-                    .parse::<u8>()
-                    .is_ok_and(|n| (1..=12).contains(&n))
+            if hour
+                .token
+                .text
+                .parse::<u8>()
+                .is_ok_and(|n| (1..=12).contains(&n))
                 && mark
                     .options
                     .iter()
@@ -364,10 +555,17 @@ impl Parser {
         let name = &p.token.text;
         let folded = folded_key(name);
         let mut out = Vec::new();
+        let symbol = after_number
+            && name.chars().any(char::is_uppercase)
+            && name.chars().any(char::is_lowercase)
+            && self.entries(&folded).any(|(_, s)| s.text == *name);
         let mut groups: BTreeMap<Option<usize>, Vec<&Word>> = BTreeMap::new();
         for w in self.words.get(&folded).into_iter().flatten() {
             if w.exact.as_ref().is_some_and(|s| s != name)
-                || after && capital(name) && matches!(w.sense, Sense::Role(..)) && w.exact.is_none()
+                || after
+                    && (capital(name) || symbol)
+                    && matches!(w.sense, Sense::Role(..))
+                    && w.exact.is_none()
                 || matches!(w.sense, Sense::Scale(_)) && !after_number
             {
                 continue;
@@ -435,7 +633,10 @@ impl Parser {
                 && uses.iter().any(|s| {
                     matches!(
                         s,
-                        Sense::Role(Production::ClockPrefix | Production::ClockSuffix, Some(_))
+                        Sense::Role(
+                            Production::ClockPrefix | Production::ClockSuffix,
+                            Some(1..12)
+                        )
                     )
                 })
             {
@@ -613,8 +814,23 @@ impl Parser {
             }
             alt.cost = alt.cost.saturating_add(cost as i32)
         }
-        let mut names: Vec<_> = p
-            .zones
+        // A place can be both a local alias and a different world name.
+        let reranked = if p.zones.len() > 1 && self.active_languages.len() > 1 {
+            let mut active = self.active_languages.clone();
+            active.sort_by(|a, b| {
+                weights
+                    .get(b)
+                    .partial_cmp(&weights.get(a))
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            (active != self.active_languages)
+                .then(|| self.data.zones.meanings_of(&p.token.text, &active))
+        } else {
+            None
+        };
+        let mut names: Vec<_> = reranked
+            .as_ref()
+            .unwrap_or(&p.zones)
             .iter()
             .enumerate()
             .map(|(rank, zone)| {

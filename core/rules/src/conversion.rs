@@ -11,12 +11,9 @@ pub(super) fn rule() -> Rule {
 }
 
 fn apply(f: &Facts) -> Action {
-    use Action::*;
-    if f.left_plain || f.left_moment || f.right_moment || f.right_plain {
-        Skip
-    } else if f.cancels || f.reverse_cancels {
-        Multiply
+    if !f.left_quantity || !f.right_quantity {
+        Action::Skip
     } else {
-        Divide
+        f.spread()
     }
 }

@@ -5,3 +5,6 @@
 6 over 3	6 ÷ 3
 now over 3 zorks	IncompatibleUnits: now over 3 zorks
 5 blips over	Incomplete: over
+3 zorks over 5 zorks + 2 zorklets	3 zorks ÷ (5 zorks + 2 zorklets)
+20 blips over 3 zorks / 5 blips/zork	20 blips ÷ 3 zorks ÷ 5 blips/zork
+5 blips/zork over 10 blips	10 blips ÷ 5 blips/zork

@@ -14,13 +14,73 @@ impl Reader<'_> {
             &entry.reading.count,
         )
     }
+    // A powered unit may be the amount or the target. A divisor between
+    // two bare powered units asks how many of the first fit in the second.
+    fn powered_question(&mut self) -> Result<Value> {
+        let start = self.span();
+        let first = self
+            .unit_after(0)
+            .ok_or_else(|| self.failure(Reason::Syntax))?;
+        let power = self
+            .word()
+            .and_then(|w| {
+                w.alt.uses.iter().find_map(|s| {
+                    if let crate::lexicon::Sense::Prefix(power) = s {
+                        Some(*power)
+                    } else {
+                        None
+                    }
+                })
+            })
+            .ok_or_else(|| self.failure(Reason::Syntax))?;
+        self.step();
+        self.step();
+        let span = self.from(start);
+        let factors = self.spelled(first, span, power);
+        let division = self.is("/") || self.has(|p| matches!(p, UnitQuestion));
+        let explicit = self.has(|p| matches!(p, Production::Target));
+        let one = Value::number(Fraction::one(), span);
+        if explicit || division {
+            self.step();
+        }
+        if division || explicit && self.token().is_some_and(|t| t.value().is_some()) {
+            let source = if division {
+                let span = self.span();
+                let next = self.read_units(false, false)?;
+                self.attach(
+                    Value::number(Fraction::one(), span),
+                    next.list,
+                    next.part,
+                    &next.count,
+                )?
+            } else {
+                self.expression(SUM)?
+            };
+            self.convert(source, crate::Target::Unit(factors), self.from(start))
+        } else {
+            let one = self.attach(one, factors, first.part, &first.reading.count)?;
+            self.target(one, explicit)
+        }
+    }
     pub fn question(&mut self) -> Result<Option<Value>> {
         if !self.default(|p| matches!(p, AdjacentTarget)) {
             return Ok(None);
         }
+        if self.unit().is_none() && self.unit_after(0).is_some() && self.get(2).is_some() {
+            return self.powered_question().map(Some);
+        }
         let start = self.span();
         let asking = self.has(|r| matches!(r, UnitQuestion))
             && self.has(|r| matches!(r, Production::Target));
+        if asking
+            && self
+                .get(1)
+                .is_some_and(|w| w.alt.has(|p| matches!(p, Production::Target)))
+        {
+            self.step();
+            self.step();
+            return self.expression(CONVERSION).map(Some);
+        }
         let offset = usize::from(asking);
         let Some(unit) = self
             .get(offset)
@@ -29,7 +89,7 @@ impl Reader<'_> {
         else {
             return Ok(None);
         };
-        if !unit.reading.count.is_one() {
+        if !unit.reading.count.is_one() || unit.reading.factors.iter().all(|(_, n)| *n < 0) {
             return Ok(None);
         }
         let Some(separator) = self.get(offset.saturating_add(1)) else {
@@ -81,7 +141,10 @@ impl Reader<'_> {
         }
         if !range && (explicit || division) {
             self.step();
-            if asking && self.has(|p| matches!(p, JoinUnits)) {
+            if asking
+                && self.has(|p| matches!(p, JoinUnits | Production::Target))
+                && !self.has(|p| matches!(p, RangeEnd))
+            {
                 self.step()
             }
         }

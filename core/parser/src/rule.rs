@@ -39,6 +39,8 @@ pub enum Production {
     UnitQuestion,
     ImpliedOne,
     Infix(u8, u8, fn(&Facts) -> Action),
+    /// A relation at product precedence can alternatively bind whole sums.
+    WholeSums,
     SuffixRelation(fn(&Facts) -> Action),
     Adjacent(u8, fn(&Facts) -> Action),
     MixedNumeral,
@@ -51,6 +53,7 @@ pub enum Production {
     DecreasePrefix,
     DecreaseSuffix,
     OptionalDecrease,
+    ScalePart,
     ReverseScale,
     Sides,
     Lasting,
@@ -59,6 +62,7 @@ pub enum Production {
     RemainingTenths,
     RadixPrefix,
     RadixLiteral,
+    RationalFormat,
     Epoch,
     CurrentMoment,
     RelativeDay,
@@ -89,6 +93,8 @@ pub enum Production {
 }
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Facts {
+    pub left_quantity: bool,
+    pub right_quantity: bool,
     pub left_plain: bool,
     pub right_plain: bool,
     pub left_percent: bool,
@@ -105,6 +111,7 @@ pub struct Facts {
     pub right_written: bool,
     pub cancels: bool,
     pub reverse_cancels: bool,
+    pub counts_right: bool,
     pub written_cancels: bool,
     pub numerator: bool,
     pub denominator: bool,
@@ -116,6 +123,22 @@ pub struct Facts {
     pub side: bool,
     pub descending: bool,
     pub part_available: bool,
+}
+impl Facts {
+    /// A rate counts its numerator and accumulates over its denominator.
+    pub fn spread(&self) -> Action {
+        if self.left_moment || self.right_moment {
+            Action::Reject
+        } else if self.counts_right && self.reverse_exact_above && !self.exact_below {
+            Action::ReverseDivide
+        } else if self.cancels || self.reverse_cancels {
+            Action::Multiply
+        } else if self.counts_right {
+            Action::ReverseDivide
+        } else {
+            Action::Divide
+        }
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Action {

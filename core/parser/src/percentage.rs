@@ -22,6 +22,13 @@ impl Reader<'_> {
             value.shape.kind = Kind::Percent;
             return value.wrap(Expr::Percent, self.from(start));
         }
+        if self.has(|p| matches!(p, LeadingPercentage))
+            && self
+                .get(1)
+                .is_some_and(|w| w.token.value().is_some() && !w.space)
+        {
+            return Ok(value);
+        }
         let reversed = self.has(|p| matches!(p, IncreaseMark));
         if reversed || self.has(|r| matches!(r, Percentage)) {
             self.step();

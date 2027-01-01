@@ -2,16 +2,11 @@
 use unitcast_parser::{Production::*, *};
 
 pub(super) fn rule() -> Rule {
-    Rule::new("over", &[]).bind("over", Infix(PRODUCT, PHRASE, apply))
+    Rule::new("over", &[])
+        .bind("over", WholeSums)
+        .bind("over", Infix(PRODUCT, PHRASE, apply))
 }
 
 fn apply(f: &Facts) -> Action {
-    use Action::*;
-    if f.left_moment || f.right_moment {
-        Reject
-    } else if f.cancels || f.reverse_cancels {
-        Multiply
-    } else {
-        Divide
-    }
+    f.spread()
 }

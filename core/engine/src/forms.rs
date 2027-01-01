@@ -54,6 +54,12 @@ impl Render<'_> {
                 None,
                 true,
             )?,
+            Some(Target::Rational(_)) => {
+                let plain = a.value.exact_fraction()?.to_string();
+                let mut answer = Answer::new(Kind::Digits, plain.replace('-', "−"));
+                answer.copy(Way::Number, plain);
+                answer
+            }
             Some(Target::NumberBase(radix)) => self.digits(value, *radix)?,
             Some(Target::Units(units)) => {
                 let units = units.iter().map(|u| factors(u)).collect::<Vec<_>>();
@@ -147,6 +153,28 @@ impl Render<'_> {
         Some(a)
     }
 
+    fn ordered_base_units(&self, amount: &Amount) -> Option<Vec<Factor>> {
+        let catalog = &self.engine.catalog;
+        let mut bases = catalog.base_units(&amount.dimension)?;
+        // The dimension map is canonical. Equal exponents on display follow
+        // the order in which their dimensions first occur in the expression.
+        let order = self
+            .inputs
+            .iter()
+            .flatten()
+            .filter_map(|(name, _)| catalog.unit(single_id(name)?))
+            .flat_map(|unit| unit.dimension.0.keys())
+            .collect::<Vec<_>>();
+        bases.sort_by_key(|(name, power)| {
+            let index = catalog
+                .unit(name)
+                .and_then(|u| u.dimension.0.keys().next())
+                .and_then(|base| order.iter().position(|key| *key == base))
+                .unwrap_or(usize::MAX);
+            (std::cmp::Reverse(*power), index)
+        });
+        Some(bases)
+    }
     fn unusual_forms(
         &self,
         a: &Amount,
@@ -181,7 +209,7 @@ impl Render<'_> {
                 .find(|u| eval.conversion.factor_of(u).is_some_and(|n| n.is_one()))
                 .or_else(|| members.first().copied())
                 .cloned()
-                .or_else(|| catalog.base_units(&a.dimension))?
+                .or_else(|| self.ordered_base_units(a))?
         };
         let value = if unit.is_empty() {
             a.value.clone()

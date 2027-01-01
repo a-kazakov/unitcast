@@ -22,7 +22,7 @@ pub(super) fn rule() -> Rule {
 
 fn apply(f: &Facts) -> Action {
     use Action::*;
-    if f.right_plain || f.left_moment || f.right_moment {
+    if !f.right_quantity || f.left_moment {
         Reject
     } else if f.written_cancels {
         Multiply

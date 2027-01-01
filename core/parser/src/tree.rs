@@ -55,6 +55,8 @@ pub enum Target {
     Zone(NamedZone),
     Percent,
     NumberBase(u32),
+    /// The written phrase is the fallback when the display language lacks this role.
+    Rational(String),
     Timestamp,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]

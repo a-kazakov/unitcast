@@ -476,6 +476,10 @@ impl PrintedWords for Language {
     fn timestamp(&self) -> &str {
         self.phrase("unix", "")
     }
+    fn rational_format(&self) -> Option<&str> {
+        let phrase = self.phrase("fraction-format", "");
+        (!phrase.is_empty()).then_some(phrase)
+    }
     fn number_base(&self) -> &str {
         self.phrase("base", "")
     }

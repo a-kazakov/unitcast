@@ -4,6 +4,7 @@ use unitcast_parser::{Production::*, *};
 pub(super) fn rule() -> Rule {
     Rule::new("at", &[])
         .bind("at", LeadingRate)
+        .bind("at", WholeSums)
         .bind("at", Infix(PRODUCT, PHRASE, apply))
         .bind("at-after", SuffixRelation(apply))
 }

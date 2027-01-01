@@ -69,9 +69,6 @@ impl<'a> Reader<'a> {
             power = 1;
             let span = self.span();
             let entry = self.unit().ok_or_else(|| self.failure(Reason::Syntax))?;
-            if target && self.word().is_some_and(|w| w.alt.shifted) {
-                return Err(self.failure(Reason::Syntax));
-            }
             self.step();
             if !entry.reading.count.is_one() {
                 if !list.is_empty() || inverted || target {
@@ -162,11 +159,30 @@ impl<'a> Reader<'a> {
             if list.len() > 16 {
                 return Err(error(Reason::TooComplex, self.from(start)));
             }
+            if target
+                && self.unit().is_some_and(|u| {
+                    !u.written_after && u.reading.factors.iter().all(|(_, n)| *n < 0)
+                })
+            {
+                sign = 1;
+                continue;
+            }
             let slash = self.is("/") || self.has(|p| matches!(p, JoinUnits));
             if !slash && !self.is("*") {
                 break;
             }
             let Some(next) = self.get(1) else { break };
+            if slash
+                && !target
+                && self.word().is_some_and(|w| w.alt.multiple)
+                && let Some(other) = self.unit_after(1)
+            {
+                let rhs = self.parser.shape(&self.spelled(other, next.token.span, 1));
+                let lhs = self.parser.shape(&list);
+                if lhs.above.contains(&rhs.dim) || lhs.below.contains(&rhs.dim) {
+                    self.penalty = self.penalty.saturating_add(2200);
+                }
+            }
             if slash && next.token.text == "(" && self.unit_after(2).is_some() {
                 self.step();
                 self.step();
@@ -209,8 +225,17 @@ impl<'a> Reader<'a> {
         self.get(1).is_none_or(|w| {
             w.alt.unit.is_some()
                 || w.alt.zone.is_some()
-                || w.alt
-                    .has(|r| matches!(r, RadixLiteral | RadixPrefix | Epoch | Percentage))
+                || w.alt.has(|r| {
+                    matches!(
+                        r,
+                        RadixLiteral
+                            | RadixPrefix
+                            | RationalFormat
+                            | Epoch
+                            | Percentage
+                            | ZoneFirst
+                    )
+                })
                 || w.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_)))
         })
     }
@@ -241,7 +266,13 @@ impl<'a> Reader<'a> {
                 .checked_sub(1)
                 .and_then(|i| self.words.get(i))
                 .is_some_and(|w| w.token.value().is_some());
+            let minute = self
+                .at
+                .checked_sub(2)
+                .and_then(|i| self.words.get(i))
+                .is_some_and(|w| w.token.text == ":");
             if last_number
+                && !minute
                 && clock(left)
                 && clock(right)
                 && (left.span.end == end || right.span.end == end)
@@ -260,8 +291,15 @@ impl<'a> Reader<'a> {
             || self.word().is_some_and(|w| {
                 w.alt.zone.is_some()
                     || w.alt.has(|p| {
-                        matches!(p, RadixPrefix | RadixLiteral | Epoch | TargetForm)
-                            || explicit && matches!(p, Percentage)
+                        matches!(
+                            p,
+                            RadixPrefix
+                                | RadixLiteral
+                                | RationalFormat
+                                | Epoch
+                                | TargetForm
+                                | ZoneFirst
+                        ) || explicit && matches!(p, Percentage)
                     })
             })
     }
@@ -270,7 +308,7 @@ impl<'a> Reader<'a> {
         let Some(word) = self.word() else {
             return Err(self.failure(Reason::Incomplete));
         };
-        let target = if word.alt.zone.is_some() {
+        let target = if word.alt.zone.is_some() || self.has(|p| matches!(p, ZoneFirst)) {
             crate::Target::Zone(
                 self.zone(false)?
                     .ok_or_else(|| self.failure(Reason::Syntax))?,
@@ -278,6 +316,10 @@ impl<'a> Reader<'a> {
         } else if self.has(|r| matches!(r, Percentage)) {
             self.step();
             crate::Target::Percent
+        } else if self.has(|r| matches!(r, RationalFormat)) {
+            let phrase = word.token.text.clone();
+            self.step();
+            crate::Target::Rational(phrase)
         } else if self.has(|r| matches!(r, Epoch)) {
             self.step();
             crate::Target::Timestamp
@@ -308,6 +350,9 @@ impl<'a> Reader<'a> {
                 } else {
                     Reason::Syntax
                 }));
+            }
+            if !explicit && self.word().is_some_and(|w| w.alt.shifted) {
+                return Err(self.failure(Reason::Syntax));
             }
             let marker = self.conversion_word();
             if !explicit && !self.has(|p| matches!(p, TargetForm)) {
@@ -400,6 +445,20 @@ impl<'a> Reader<'a> {
                         .and_then(|f| self.parser.data.units.get(&f.id))
                         .and_then(|f| f.standard.as_ref())
                 };
+                if !sign
+                    && !conjunction
+                    && ((shape.point || other.point)
+                        || self
+                            .words
+                            .get(self.at.saturating_sub(1))
+                            .is_some_and(|w| w.space))
+                    && prior
+                        .iter()
+                        .map(|f| (&f.id, f.exponent))
+                        .eq(next.iter().map(|f| (&f.id, f.exponent)))
+                {
+                    continue;
+                }
                 if shape.point
                     || other.point
                     || shape.dim != other.dim
@@ -459,7 +518,9 @@ impl<'a> Reader<'a> {
                 Shape::of(Kind::Moment)
             }
             crate::Target::Percent if value.plain() => Shape::of(Kind::Percent),
-            crate::Target::NumberBase(_) if value.plain() => Shape::default(),
+            crate::Target::NumberBase(_) | crate::Target::Rational(_) if value.plain() => {
+                Shape::default()
+            }
             crate::Target::Unit(_) | crate::Target::Units(_)
                 if !value.moment() && value.kind() != Kind::Part =>
             {
@@ -470,6 +531,17 @@ impl<'a> Reader<'a> {
                 };
                 let first = entries.first().ok_or_else(|| incompatible(span))?;
                 let mut shape = self.parser.shape(first);
+                if shape.below.len() == 1
+                    && value.shape.below.len() == 1
+                    && self.words.iter().any(|w| w.alt.multiple)
+                {
+                    self.penalty = self.penalty.saturating_sub(200);
+                }
+                if first.iter().filter(|u| u.exponent < 0).count() > 1
+                    && self.words.iter().any(|w| w.alt.multiple)
+                {
+                    self.penalty = self.penalty.saturating_add(2400);
+                }
                 if !shape.below.is_empty() {
                     let mut above = first.iter().filter(|u| u.exponent > 0);
                     let repeats = above.next().is_some_and(|u| {

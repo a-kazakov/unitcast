@@ -26,3 +26,4 @@ FRB per gribble	1000 FRB → FRB
 bloops/blip	1 blip → bloops
 bloop / blip	1 blip → bloops
 bloops/zork	Syntax: bloops
+3 zorks per 2 zorks per 1 zork	3 zorks ÷ 2 zorks × 1 zork
