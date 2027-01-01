@@ -195,7 +195,7 @@ fn values_and_printed_lines_preserve_dimensions_instants_and_errors() {
             }
         }
     }
-    assert_eq!(count, 3855);
+    assert_eq!(count, 3879);
     assert!(
         problems.is_empty(),
         "{} failed: {:#?}",

@@ -51,6 +51,10 @@ fn bounded_allocations_on_a_phone_stack() {
                 |n| "average of ".to_owned() + &repeated("8 oz", n, ", "),
                 |n| repeated("max 1,2", n, " + "),
                 |n| repeated("1 of 2", n, " + ") + " in %",
+                |n| repeated("(1 + 2) of 3", n, " + ") + " in %",
+                |n| repeated("1", n, " of ") + " in %",
+                |n| "(".to_owned() + &repeated("1", n, " + ") + ") of 2 in %",
+                |n| repeated("today in Tokyo", n, " "),
                 |n| repeated("$3 each for 8 oz", n, " + "),
                 |n| "5 * ".to_owned() + &repeated("ft", n, " * "),
             ] {

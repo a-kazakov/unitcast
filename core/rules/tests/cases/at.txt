@@ -73,3 +73,7 @@ at ¤3 each for 5 blips	5 blips × 3 FRB/blip
 5 each at ¤3	5 × 3 FRB
 5 blips each at ¤3	5 blips × 3 FRB/blip
 5 blips each at ¤3/zork	5 blips × 3 FRB/zork/blip
+5 blips each at ¤3/zork for 8 zorks	5 blips × 3 FRB/zork/blip × 8 zorks
+5 blips each at 2 glims	5 blips × 2 glims/blip
+¤6 each at ¤3/zork	6 FRB ÷ 3 FRB/zork
+8 zorks each at ¤3/zork	8 zorks × 3 FRB/zork

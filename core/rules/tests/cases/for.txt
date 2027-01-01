@@ -54,3 +54,11 @@ now for 3 zorks	IncompatibleUnits: now for 3 zorks
 2 blips for 3 zorks at ¤5/zork each	2 blips × ((3 zorks × 5 FRB/zork)/blip)
 ¤3 for 5 blips	3 FRB ÷ 5 blips
 ¤30/zork for 8 zorks each	30 FRB/zork × 8 zorks
+¤3/zork for 8 zorks each	3 FRB/zork × 8 zorks
+¤3/zork for 8 zorks each for 5 gizmos	5 gizmos × ((3 FRB/zork × 8 zorks)/gizmo)
+9 hums for 2 zorks each	9 hums × 2 zorks
+5 gizmos each for ¤3	5 gizmos × 3 FRB/gizmo
+5 gizmos each for ¤3/zork	5 gizmos × 3 FRB/zork/gizmo
+5 gizmos each for 2 zorks	5 gizmos × 2 zorks/gizmo
+2 zorks each for 5 gizmos	5 gizmos × 2 zorks/gizmo
+5 blips each for 2 glims/zork	5 blips × 2 glims/zork/blip

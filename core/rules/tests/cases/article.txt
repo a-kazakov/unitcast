@@ -25,3 +25,9 @@ a now	Syntax: a
 (¤3 each + ¤2 each) * 5 blips	5 blips × ((3 FRB + 2 FRB)/blip)
 (¤3 each / 2) * 5 blips	5 blips × ((3 FRB ÷ 2)/blip)
 5 blips * (10% off ¤3 each)	5 blips × ((3 FRB − 10% × 3 FRB)/blip)
+5 blips each 2 zorks	5 blips ÷ 2 zorks
+5 blips each ¤3	5 blips × 3 FRB/blip
+5 blips each ¤3/zork	5 blips × 3 FRB/zork/blip
+¤3/zork * 8 zorks each	3 FRB/zork × 8 zorks
+8 zorks each * ¤3/zork	8 zorks × 3 FRB/zork
+5 gizmos * (¤3/zork * 8 zorks each)	5 gizmos × ((3 FRB/zork × 8 zorks)/gizmo)
