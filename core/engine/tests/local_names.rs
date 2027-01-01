@@ -131,3 +131,24 @@ fn a_prefix_can_attach_to_an_abbreviation_that_contains_quotes() {
         assert_eq!(result.parsed.unwrap().text, line, "{text}");
     }
 }
+
+#[test]
+fn a_requested_fraction_is_reduced_and_can_be_copied() {
+    for (code, text, shown, copy) in [
+        ("es", "0,375 como fracción", "3/8", "3/8"),
+        ("ar", "0.375 ككسر", "3/8", "3/8"),
+        ("en", "-0.125 as a fraction", "−1/8", "-1/8"),
+    ] {
+        let e = engine(&[code], code);
+        let r = request(code);
+        let result = e.answer(text, &r);
+        assert_eq!(result.error, None, "{text}");
+        let answer = &result.answers[0];
+        assert_eq!(answer.text, shown);
+        assert_eq!(answer.rounded_at, None);
+        assert!(answer.copies.iter().any(|way| way.text == copy));
+        let parsed = result.parsed.unwrap();
+        let again = e.answer(&parsed.text, &r);
+        assert_eq!(again.answers, result.answers, "{}", parsed.text);
+    }
+}
