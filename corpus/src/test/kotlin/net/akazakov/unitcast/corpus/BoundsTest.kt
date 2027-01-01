@@ -25,7 +25,7 @@ private const val MOST_GROWTH = 6.5
 
 private const val SMALL_STACK = 512L * 1024
 
-/** The chains below need up to 320 million bytes. */
+/** The chains below need up to 450 million bytes, which is for 100 rates with all languages together. */
 private const val MOST_WORK = 500_000_000L
 
 /** The number of terms of the longer chains of each language. */

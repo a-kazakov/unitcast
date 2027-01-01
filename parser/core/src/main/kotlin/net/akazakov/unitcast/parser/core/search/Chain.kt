@@ -9,7 +9,7 @@ import net.akazakov.unitcast.parser.core.token.Reach
  * [steps] that make them longer.
  *
  * A step only depends on the values that end at one token and on the words behind it. So a later search with another
- * meaning for some words only repeats the steps near these words, and those after them as long as the values differ.
+ * meaning for some words only repeats the steps at these words, and those after them as long as the values differ.
  */
 internal class Chain(val first: List<Candidate>, val steps: List<Step>) {
     /** All [values] up to one [end], and how they go on. */
