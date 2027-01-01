@@ -1,131 +1,368 @@
 //! Best-first search over lexical readings. Reuse the tokenization, enforce
 //! choices by position, and retain every reading that made a valid expression.
-use crate::{*,words::{Sentence,Term}};
-use std::collections::{BTreeMap,BTreeSet};
-use super::grammar::{Reader,WordAt};
+use super::grammar::{Reader, WordAt};
+use crate::{
+    words::{Sentence, Term},
+    *,
+};
+use std::collections::{BTreeMap, BTreeSet};
 
-pub(crate) type Result<T>=std::result::Result<T,ParseError>;
+pub(crate) type Result<T> = std::result::Result<T, ParseError>;
 
-impl Parser{
-    pub fn parse(&self,q:&Query)->Result<Parsed>{
-        let tokens=match self.tokens(q){
-            Err(e) if e.reason==Reason::InvalidNumber=>{
-                if let Some(prefix)=(Span{start:0,end:e.span.start}).text(&q.text){
-                    let mut before=q.clone();
-                    before.text=prefix.to_owned();
-                    if let Ok(part)=self.tokens(&before)&&let Err(first)=self.prepare(&before,&part,false)&&first.reason==Reason::UnknownWord{return Err(first)}
+impl Parser {
+    pub fn parse(&self, q: &Query) -> Result<Parsed> {
+        let tokens = match self.tokens(q) {
+            Err(e) if e.reason == Reason::InvalidNumber => {
+                if let Some(prefix) = (Span {
+                    start: 0,
+                    end: e.span.start,
+                })
+                .text(&q.text)
+                {
+                    let mut before = q.clone();
+                    before.text = prefix.to_owned();
+                    if let Ok(part) = self.tokens(&before)
+                        && let Err(first) = self.prepare(&before, &part, false)
+                        && first.reason == Reason::UnknownWord
+                    {
+                        return Err(first);
+                    }
                 }
-                return Err(e)
+                return Err(e);
             }
-            other=>other?
+            other => other?,
         };
-        let large=ParseError{span:Span{start:0,end:q.text.encode_utf16().count()},reason:Reason::TooComplex};
-        if let Some(last)=tokens.last()&&matches!(last.text.as_str(),"+"|"-"|"*"|"^")&&tokens.len()>1&&let Ok(_)=self.prepare(q,&tokens,false){return Err(ParseError{reason:Reason::Incomplete,span:last.span})}
-        let split=self.split(&tokens);
-        if split.len()>1_000{return Err(large)}
-        let sentence=self.prepare(q,&split,false)?;
-        let first=self.search(q,&sentence,large);
-        if first.is_err()&&sentence.terms.len()<split.len()
-            &&let Ok(short)=self.prepare(q,&split,true)
-            &&let Ok(parsed)=self.search(q,&short,large){return Ok(parsed)}
-        first.map_err(|mut e|{
-            if matches!(e.reason,Reason::MissingOperator|Reason::Incomplete)&&let Some(token)=tokens.iter().find(|t|if e.reason==Reason::Incomplete{t.span.end==e.span.end}else{t.span.start==e.span.start})&&e.span.start<=token.span.start&&e.span.end>=token.span.end&&e.reason!=Reason::UnknownWord{e.span=token.span}
+        let large = ParseError {
+            span: Span {
+                start: 0,
+                end: q.text.encode_utf16().count(),
+            },
+            reason: Reason::TooComplex,
+        };
+        if let Some(last) = tokens.last()
+            && matches!(last.text.as_str(), "+" | "-" | "*" | "^")
+            && tokens.len() > 1
+            && let Ok(_) = self.prepare(q, &tokens, false)
+        {
+            return Err(ParseError {
+                reason: Reason::Incomplete,
+                span: last.span,
+            });
+        }
+        let mut depth = 0usize;
+        for token in &tokens {
+            match token.text.as_str() {
+                "(" => depth = depth.saturating_add(1),
+                ")" => depth = depth.saturating_sub(1),
+                _ => {}
+            }
+            if depth >= 32 {
+                return Err(ParseError {
+                    span: token.span,
+                    ..large
+                });
+            }
+        }
+        let split = self.split(&tokens);
+        if split.len() > 1_000 {
+            return Err(large);
+        }
+        let sentence = self.prepare(q, &split, false)?;
+        let first = self.search(q, &sentence, large);
+        if first.is_err()
+            && sentence.terms.len() < split.len()
+            && let Ok(short) = self.prepare(q, &split, true)
+            && let Ok(parsed) = self.search(q, &short, large)
+        {
+            return Ok(parsed);
+        }
+        first.map_err(|mut e| {
+            if matches!(e.reason, Reason::MissingOperator | Reason::Incomplete)
+                && let Some(token) = tokens.iter().find(|t| {
+                    if e.reason == Reason::Incomplete {
+                        t.span.end == e.span.end
+                    } else {
+                        t.span.start == e.span.start
+                    }
+                })
+                && e.span.start <= token.span.start
+                && e.span.end >= token.span.end
+                && e.reason != Reason::UnknownWord
+            {
+                e.span = token.span
+            }
             e
         })
     }
 
-    fn search(&self,q:&Query,s:&Sentence,large:ParseError)->Result<Parsed>{
-        let mut best:Option<(i32,Parsed)>=None;
-        let mut menus=BTreeMap::<Span,BTreeSet<Reading>>::new();
-        let mut first_error=None;
-        let mut selected=Vec::new();
-        let mut variants=Vec::new();
-        for (i,t) in s.terms.iter().enumerate(){
-            selected.push(t.picked(q).unwrap_or_default());
-            if t.options.len()>1{variants.push(i)}
-        }
-        let limit=(20_000usize/s.terms.len().max(1)).min(512);
-        let mut positions=vec![0usize;variants.len()];
-        for _ in 0..limit{
-            let mut words=Vec::with_capacity(s.terms.len());
-            let mut choices=BTreeMap::new();
-            let mut languages=BTreeSet::new();
-            let mut cost=0i32;
-            let mut forced=true;
-            let mut skipped=false;
-            for (t,&index) in s.terms.iter().zip(&selected){
-                let a=t.options.get(index).ok_or(large)?;
-                let picked=t.picked(q);
-                if let Some(chosen)=picked{
-                    forced&=chosen==index;
+    fn search(&self, q: &Query, s: &Sentence, large: ParseError) -> Result<Parsed> {
+        let plan = Plan::new(self, s, q);
+        let mut best: Option<(i32, Parsed)> = None;
+        let mut menus = BTreeMap::<Span, BTreeSet<Reading>>::new();
+        let mut failure = None;
+        let mut selected = vec![0usize; plan.radices.len()];
+        let mut best_structure = i32::MAX;
+        for _ in 0..plan.limit {
+            let mut words = Vec::with_capacity(s.terms.len());
+            let mut choices = Vec::new();
+            let mut languages = BTreeSet::new();
+            let mut cost = 0i32;
+            let mut forced = true;
+            let mut skipped = false;
+            for (term, slot) in s.terms.iter().zip(&plan.slots) {
+                let group = slot
+                    .groups
+                    .get(selected.get(slot.digit).copied().unwrap_or_default())
+                    .ok_or(large)?;
+                let index = *group.first().ok_or(large)?;
+                let a = term.options.get(index).ok_or(large)?;
+                if let Some(chosen) = slot.pick {
+                    forced &= chosen == index;
                     languages.extend(a.languages.iter().cloned());
-                }else{
-                    cost=cost.saturating_add(a.cost);
-                    if t.languages.len()==1||t.languages.len()<s.language_count&&t.options.len()==1{
-                        languages.extend(t.languages.iter().cloned());
+                } else {
+                    cost = cost.saturating_add(a.cost);
+                    if term.languages.len() == 1
+                        || term.languages.len() < s.language_count && term.options.len() == 1
+                    {
+                        languages.extend(term.languages.iter().cloned());
                     }
                 }
-                if a.has(|role|matches!(role,Production::Ignore)){
-                    skipped=true;
-                    continue
+                if a.has(|role| matches!(role, Production::Ignore)) {
+                    skipped = true;
+                    continue;
                 }
-                if let Some(reading)=&a.reading&&t.options.len()>1{
-                    choices.insert(t.token.span,reading.clone());
+                if let Some(reading) = &a.reading
+                    && term.options.len() > 1
+                {
+                    choices.push((term, reading, group));
                 }
-                words.push(WordAt{token:&t.token,alt:a,space:t.token.space||skipped});
-                skipped=false;
+                words.push(WordAt {
+                    token: &term.token,
+                    alt: a,
+                    space: term.token.space || skipped,
+                });
+                skipped = false;
             }
-            let mut reader=Reader::new(self,q,words);
-            match reader.finish(){
-                Ok((tree,penalty,angles))=>{
-                    cost=cost.saturating_add(penalty);
-                    for (span,r) in &choices{menus.entry(*span).or_default().insert(r.clone());}
-                    if forced&&best.as_ref().is_none_or(|(prior,_)|cost<*prior){
-                        let mut ambiguous_words=angles;
-                        for (span,reading) in choices{
-                            let options=s.terms.iter().find(|t|t.token.span==span).map(Term::options).unwrap_or_default();
-                            if options.len()>1{ambiguous_words.push(AmbiguousWord{span,selected:reading,options})}
+            match Reader::new(self, q, words).finish() {
+                Ok((tree, penalty, angles)) => {
+                    cost = cost.saturating_add(penalty);
+                    // A partial conversion borrows a denominator. Prefer a
+                    // complete target whenever it already fits the source.
+                    let structure = if matches!(tree.kind, Expr::Convert(..)) {
+                        penalty.div_euclid(1000)
+                    } else {
+                        0
+                    };
+                    if structure < best_structure && q.choices.is_empty() {
+                        menus.clear();
+                        best_structure = structure;
+                    }
+                    if structure <= best_structure {
+                        for (term, _, group) in &choices {
+                            let live = menus.entry(term.token.span).or_default();
+                            live.extend(
+                                group
+                                    .iter()
+                                    .filter_map(|&i| term.options.get(i)?.reading.clone()),
+                            );
                         }
-                        best=Some((cost,Parsed{tree,ambiguous_words,languages}))
+                    }
+                    if forced && best.as_ref().is_none_or(|(prior, _)| cost < *prior) {
+                        let mut ambiguous_words = angles;
+                        for (term, reading, _) in choices {
+                            let options = term.options();
+                            if options.len() > 1 {
+                                ambiguous_words.push(AmbiguousWord {
+                                    span: term.token.span,
+                                    selected: reading.clone(),
+                                    options,
+                                })
+                            }
+                        }
+                        best = Some((
+                            cost,
+                            Parsed {
+                                tree,
+                                ambiguous_words,
+                                languages,
+                            },
+                        ))
                     }
                 }
-                Err(e)=>if forced&&first_error.is_none(){first_error=Some(e)}
+                Err(e) => {
+                    if forced && failure.is_none() {
+                        failure = Some(e)
+                    }
+                }
             }
-            if !increment(s,&variants,&mut positions,&mut selected,q){break}
+            if !plan.advance(&mut selected) {
+                break;
+            }
         }
-        let (_,mut parsed)=best.ok_or_else(||first_error.unwrap_or(large))?;
-        for word in &mut parsed.ambiguous_words{
-            if let Some(alive)=menus.get(&word.span){word.options.retain(|r|alive.contains(r))}
+        let (_, mut parsed) = best.ok_or_else(|| failure.unwrap_or(large))?;
+        for word in &mut parsed.ambiguous_words {
+            if let Some(alive) = menus.get(&word.span) {
+                word.options
+                    .retain(|r| alive.contains(r) || r == &word.selected)
+            }
         }
-        parsed.ambiguous_words.retain(|w|w.options.len()>1);
-        parsed.ambiguous_words.sort_by_key(|word|word.span);
+        parsed.ambiguous_words.retain(|w| w.options.len() > 1);
+        parsed.ambiguous_words.sort_by_key(|word| word.span);
         Ok(parsed)
     }
 }
-impl Term{
-    fn picked(&self,q:&Query)->Option<usize>{
-        let wanted=&q.choices.iter().find(|c|c.span==self.token.span)?.reading;
-        self.options.iter().position(|a|a.reading.as_ref()==Some(wanted))
+
+struct Slot {
+    digit: usize,
+    groups: Vec<Vec<usize>>,
+    pick: Option<usize>,
+}
+struct Plan {
+    slots: Vec<Slot>,
+    radices: Vec<usize>,
+    limit: usize,
+}
+
+impl Plan {
+    // Each grammatical choice occupies a digit of a mixed-radix number.
+    // Equivalent spellings share a digit, but remain distinct menu entries.
+    fn new(parser: &Parser, s: &Sentence, q: &Query) -> Self {
+        let mut radices = Vec::new();
+        let mut slots = Vec::new();
+        let limit = (20_000usize / s.terms.len().max(1)).min(512);
+        let mut total = 1usize;
+        for term in &s.terms {
+            let pick = term.picked(q);
+            let mut groups = Vec::<Vec<usize>>::new();
+            for (index, option) in term.options.iter().enumerate() {
+                let spelling = option.unit.and_then(|i| parser.data.spellings.get(i));
+                let prior = spelling.and_then(|name| {
+                    groups.iter_mut().find(|group| {
+                        let Some(other) = group
+                            .first()
+                            .and_then(|&i| term.options.get(i))
+                            .and_then(|a| a.unit)
+                            .and_then(|i| parser.data.spellings.get(i))
+                        else {
+                            return false;
+                        };
+                        interchangeable(parser, name, other)
+                    })
+                });
+                if let Some(group) = prior {
+                    if pick == Some(index) {
+                        group.insert(0, index)
+                    } else {
+                        group.push(index)
+                    }
+                } else {
+                    groups.push(vec![index])
+                }
+            }
+            if let Some(p) = pick
+                && let Some(i) = groups.iter().position(|g| g.first() == Some(&p))
+            {
+                groups.swap(0, i);
+            }
+            let digit = if groups.len() > 1 {
+                total = total.saturating_mul(groups.len());
+                radices.push(groups.len());
+                radices.len().saturating_sub(1)
+            } else {
+                usize::MAX
+            };
+            slots.push(Slot {
+                digit,
+                groups,
+                pick,
+            });
+        }
+        // When independent choices exceed the work budget, search consistent
+        // interpretations of repeated words first. The same dimension may be
+        // required at every term of a long sum or list of arguments.
+        if total > limit {
+            let mut repeats = BTreeMap::new();
+            radices.clear();
+            for (term, slot) in s.terms.iter().zip(&mut slots) {
+                if slot.groups.len() == 1 {
+                    continue;
+                }
+                slot.digit = *repeats
+                    .entry((&term.token.text, slot.groups.len(), slot.pick))
+                    .or_insert_with(|| {
+                        let digit = radices.len();
+                        radices.push(slot.groups.len());
+                        digit
+                    });
+            }
+        }
+        Self {
+            slots,
+            radices,
+            limit,
+        }
     }
-    fn options(&self)->Vec<Reading>{
-        let mut list=Vec::new();
-        for option in &self.options{
-            if let Some(r)=&option.reading&&!list.contains(r){list.push(r.clone())}
+
+    fn advance(&self, selected: &mut [usize]) -> bool {
+        for (slot, &radix) in selected.iter_mut().zip(&self.radices).rev() {
+            *slot = slot.saturating_add(1);
+            if *slot < radix {
+                return true;
+            }
+            *slot = 0;
+        }
+        false
+    }
+}
+
+fn interchangeable(parser: &Parser, a: &UnitSpelling, b: &UnitSpelling) -> bool {
+    if a.written_after != b.written_after
+        || a.written_before != b.written_before
+        || a.singular != b.singular
+        || a.part != b.part
+        || a.reading.count != b.reading.count
+    {
+        return false;
+    }
+    if a.reading == b.reading {
+        return true;
+    }
+    let ([first], [second]) = (a.reading.factors.as_slice(), b.reading.factors.as_slice()) else {
+        return false;
+    };
+    let (Some(x), Some(y)) = (
+        parser.data.units.get(&first.0),
+        parser.data.units.get(&second.0),
+    ) else {
+        return false;
+    };
+    first.1 == second.1
+        && x.dimension == y.dimension
+        && x.standard.is_some()
+        && y.standard.is_some()
+        && (x.standard.as_ref() == Some(&x.id)) == (y.standard.as_ref() == Some(&y.id))
+}
+
+impl Term {
+    fn picked(&self, q: &Query) -> Option<usize> {
+        let wanted = &q
+            .choices
+            .iter()
+            .find(|c| c.span == self.token.span)?
+            .reading;
+        self.options
+            .iter()
+            .position(|a| a.reading.as_ref() == Some(wanted))
+    }
+    fn options(&self) -> Vec<Reading> {
+        let mut list = Vec::new();
+        for option in &self.options {
+            if let Some(r) = &option.reading
+                && !list.contains(r)
+            {
+                list.push(r.clone())
+            }
         }
         list
     }
-}
-fn increment(s:&Sentence,variants:&[usize],positions:&mut[usize],selected:&mut[usize],q:&Query)->bool{
-    for (index,position) in variants.iter().zip(positions).rev(){
-        let (Some(t),Some(slot))=(s.terms.get(*index),selected.get_mut(*index))else{return false};
-        let start=t.picked(q).unwrap_or_default();
-        *position=position.saturating_add(1);
-        if *position<t.options.len(){
-            *slot=if *position<=start{position.saturating_sub(1)}else{*position};
-            return true
-        }
-        *position=0;
-        *slot=start;
-    }
-    false
 }
