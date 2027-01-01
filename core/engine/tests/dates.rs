@@ -1122,3 +1122,29 @@ fn tomorrow_is_local_even_on_the_night_the_clocks_change() {
         ]
     );
 }
+
+#[test]
+fn a_zone_conversion_outside_the_timestamp_range_reports_an_error() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    // The last whole second Jiff can represent is 9999-12-30T22:00:00Z.
+    let last = e.answer("dec 30 9999 2 pm in tokyo", &r);
+    assert!(
+        last.answers[0]
+            .copies
+            .iter()
+            .any(|c| c.text == "9999-12-30T22:00:00Z")
+    );
+    for query in [
+        "dec 30 9999 2:00:01 pm in tokyo",
+        "dec 31 9999 11 pm in tokyo",
+    ] {
+        let answer = e.answer(query, &r);
+        assert!(answer.answers.is_empty(), "{query}");
+        assert_eq!(
+            answer.error.unwrap().reason,
+            unitcast::Reason::OutOfDomain,
+            "{query}"
+        );
+    }
+}
