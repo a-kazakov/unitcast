@@ -506,6 +506,23 @@ fn an_impossible_calendar_date_is_not_a_weekday_with_a_missing_operator() {
 }
 
 #[test]
+fn a_range_marker_can_also_belong_to_an_unfinished_expression() {
+    for (language, text, last) in [
+        ("es", "de 33406 a 17 h", "h"),
+        ("fr", "de 85418h à 17h", "h"),
+        ("lt", "nuo 21006 iki 17", "17"),
+        ("ru", "с 23474 до 17 ч", "ч"),
+        ("bn", "96122 থেকে 17 পর্যন্ত", "পর্যন্ত"),
+        ("pa", "4453 ਤੋਂ ਸ਼ਾਮ 5 ਵਜੇ ਤੱਕ", "ਤੱਕ"),
+    ] {
+        let result = engine(&[language], language).answer(text, &request(language));
+        let error = result.error.unwrap();
+        assert_eq!(error.reason, unitcast::Reason::Incomplete, "{text}");
+        assert_eq!(error.span.text(text), Some(last), "{text}");
+    }
+}
+
+#[test]
 fn impossible_hours_cannot_open_a_clock_interval() {
     for (language, query) in [
         ("az", "31599:00-dan 17:30-a qədər"),

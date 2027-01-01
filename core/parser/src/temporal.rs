@@ -103,11 +103,21 @@ impl Reader<'_> {
             if !self.has(|p| matches!(p, RangeMiddle)) {
                 return Err(self.failure(Reason::Syntax));
             }
+            // A rate or relative connector can absorb the rest of a
+            // failed range as its first operand. Another endpoint is
+            // still needed in that reading.
+            let relation = self
+                .word()
+                .is_some_and(|w| self.clock_role(w, |p| matches!(p, Infix(..))));
             self.step();
             let right = self.expression(SUM)?;
-            let mut result = self
-                .range(left, right)
-                .map_err(|_| incompatible(self.from(start)))?;
+            let mut result = self.range(left, right).map_err(|_| {
+                if relation && self.word().is_none() && !paired {
+                    self.failure(Reason::Incomplete)
+                } else {
+                    incompatible(self.from(start))
+                }
+            })?;
             // A complete opening and closing pair breaks a tie with a
             // city whose name also opens a range.
             self.penalty = self.penalty.saturating_sub(1);

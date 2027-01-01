@@ -97,7 +97,15 @@ impl Reader<'_> {
         }
         if amount.moment() || amount.plain() {
             if self.has(|p| matches!(p, RangeEndSuffix)) {
+                let open = self.has(|p| matches!(p, RangeMiddle)) && self.get(1).is_none();
                 self.step();
+                if open {
+                    // The same word can introduce another endpoint if
+                    // the two quantities do not make a clock range.
+                    return self
+                        .range(left, amount)
+                        .map_err(|_| self.failure(Reason::Incomplete));
+                }
             }
             self.penalty = self.penalty.saturating_sub(4500);
             return self.range(left, amount);
