@@ -271,17 +271,15 @@ impl<'a> Reader<'a> {
     }
     /// A spelling that names both a unit and a conversion cannot silently
     /// change an earlier reading to make a trailing conversion complete.
-    fn conversion_word(&self) -> bool {
-        self.token().is_some_and(|token| {
-            self.parser
-                .words
-                .get(&folded_key(&token.text))
-                .is_some_and(|entries| {
-                    entries
-                        .iter()
-                        .any(|w| matches!(w.sense, Sense::Role(Production::Target, _)))
-                })
-        })
+    pub fn converts(&self, token: &Token) -> bool {
+        self.parser
+            .words
+            .get(&folded_key(&token.text))
+            .is_some_and(|entries| {
+                entries
+                    .iter()
+                    .any(|w| matches!(w.sense, Sense::Role(Production::Target, _)))
+            })
     }
 
     /// Only a bare number takes its own unit. The last digit of a
@@ -383,7 +381,7 @@ impl<'a> Reader<'a> {
             if !explicit && self.word().is_some_and(|w| w.alt.shifted) {
                 return Err(self.failure(Reason::Syntax));
             }
-            let marker = self.conversion_word();
+            let marker = self.token().is_some_and(|t| self.converts(t));
             if !explicit && !self.has(|p| matches!(p, TargetForm)) {
                 if self.ends_in_number(&value) {
                     return Err(self.failure(Reason::Syntax));
@@ -449,7 +447,7 @@ impl<'a> Reader<'a> {
                     if marker && list.len() == 1 {
                         self.penalty = self.penalty.saturating_add(20_000);
                     }
-                    if self.conversion_word()
+                    if self.token().is_some_and(|t| self.converts(t))
                         && self.get(1).is_some()
                         && !self.unit().is_some_and(|next| {
                             list.iter().any(|l| {
@@ -523,7 +521,9 @@ impl<'a> Reader<'a> {
         };
         let span = value.span().union(self.previous());
         let value = if value.moment() && self.has(|p| matches!(p, RangeEndSuffix)) {
-            self.remaining(value, self.span())?
+            let mark = self.span();
+            self.step();
+            self.remaining(value, mark)?
         } else {
             value
         };

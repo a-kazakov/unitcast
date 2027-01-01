@@ -10,3 +10,4 @@ now over 3 zorks	IncompatibleUnits: now over 3 zorks
 5 blips/zork over 10 blips	10 blips ÷ 5 blips/zork
 0.5 zorks / (1 zork + 3 zorklets) over (1 zork + 3 zorklets)	0.5 zorks ÷ (1 zork + 3 zorklets) × (1 zork + 3 zorklets)
 1 zork over arcsine(1) over 2 zorks	2 zorks ÷ (1 zork ÷ arcsine(1))
+3 zorks over 5 blips/zork for 2 zorks	3 zorks ÷ (5 blips/zork × 2 zorks)

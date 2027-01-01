@@ -366,6 +366,11 @@ impl Reader<'_> {
         count: &Fraction,
     ) -> Result<Value> {
         let span = units.iter().fold(value.span(), |s, f| s.union(f.span));
+        // A quantity supplied by a unit alone has no separate numeral.
+        // Its implied count refers to the complete spelling.
+        if units.first().is_some_and(|f| f.span == value.span()) {
+            value.node.span = span;
+        }
         if value.kind() == Kind::Angle {
             return self.convert(value, Target::Unit(units), span);
         }
@@ -424,6 +429,64 @@ impl Reader<'_> {
             value.wrap(|n| Expr::PerUnit(n, units), span)
         }
     }
+    /// If each side cancels part of the other, the remaining written
+    /// quotient can still measure a later factor. Combine identical units
+    /// before cancelling across dimensions.
+    fn crossed(
+        &self,
+        left: &Value,
+        right: &Value,
+        divide: bool,
+    ) -> Option<(Shape, Vec<UnitFactor>)> {
+        let (above, below) = if divide {
+            (&right.shape.below, &right.shape.above)
+        } else {
+            (&right.shape.above, &right.shape.below)
+        };
+        if !left.shape.above.iter().any(|d| below.contains(d))
+            || !left.shape.below.iter().any(|d| above.contains(d))
+            || left.units.len().saturating_add(right.units.len()) > 16
+        {
+            return None;
+        }
+        let mut factors = Vec::<UnitFactor>::new();
+        for (side, sign) in [
+            (&left.units, 1),
+            (&right.units, if divide { -1 } else { 1 }),
+        ] {
+            for unit in side {
+                let power = unit.exponent.checked_mul(sign)?;
+                if let Some(prior) = factors.iter_mut().find(|f| f.id == unit.id) {
+                    prior.exponent = prior.exponent.checked_add(power)?;
+                } else {
+                    let mut factor = unit.clone();
+                    factor.exponent = power;
+                    factors.push(factor);
+                }
+            }
+        }
+        factors.retain(|f| f.exponent != 0);
+        let mut written = self.parser.shape(&factors);
+        let required = if divide {
+            left.shape.dim.product(&right.shape.dim.inverse())
+        } else {
+            left.shape.dim.product(&right.shape.dim)
+        };
+        if written.dim != required || written.above.len().saturating_add(written.below.len()) > 8 {
+            return None;
+        }
+        written.hidden = None;
+        if required.is_none()
+            && !written
+                .above
+                .iter()
+                .chain(&written.below)
+                .any(Dimension::is_none)
+        {
+            written.kind = Kind::Number;
+        }
+        Some((written, factors))
+    }
     pub fn binary(&mut self, operator: Operator, mut l: Value, mut r: Value) -> Result<Value> {
         let span = l.span().union(r.span());
         if l.moment() || r.moment() {
@@ -459,6 +522,7 @@ impl Reader<'_> {
             r = self.binary(Operator::Multiply, r, l.clone())?;
         }
         self.adjust_angles(operator, &mut l, &mut r)?;
+        let mut crossed = None;
         let shape = match operator {
             Operator::Add | Operator::Subtract => {
                 if l.shape.dim != r.shape.dim {
@@ -498,7 +562,10 @@ impl Reader<'_> {
                 }
             }
             Operator::Multiply | Operator::Divide => {
-                if l.kind() == Kind::Angle && r.plain() {
+                if let Some((shape, factors)) = self.crossed(&l, &r, operator == Operator::Divide) {
+                    crossed = Some(factors);
+                    shape
+                } else if l.kind() == Kind::Angle && r.plain() {
                     l.shape.clone()
                 } else if r.kind() == Kind::Angle && l.plain() && operator == Operator::Multiply {
                     r.shape.clone()
@@ -508,7 +575,9 @@ impl Reader<'_> {
             }
         };
         let mut units = l.units;
-        if !add && operator != Operator::Power {
+        if let Some(factors) = crossed {
+            units = factors;
+        } else if !add && operator != Operator::Power {
             if operator == Operator::Divide {
                 units.extend(r.units.into_iter().map(|mut f| {
                     f.exponent = f.exponent.saturating_neg();
@@ -645,14 +714,6 @@ impl Reader<'_> {
             Range => return self.range(left, right),
             CombineMoment => return self.combine_moment(left, right),
         };
-        let keep_rate = left.shape.rate()
-            && right.shape.rate()
-            && matches!(operator, Operator::Multiply | Operator::Divide);
-        let below = left.shape.below.clone();
-        let mut value = self.binary(operator, left, right)?;
-        if keep_rate && value.shape.dim.is_none() && value.shape.below.is_empty() {
-            value.shape.below = below;
-        }
-        Ok(value)
+        self.binary(operator, left, right)
     }
 }

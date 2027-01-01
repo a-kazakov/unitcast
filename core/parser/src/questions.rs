@@ -115,19 +115,7 @@ impl Reader<'_> {
             && (explicit
                 || separator.token.text == "/"
                 || range
-                || separator.alt.multiple
-                    && self
-                        .parser
-                        .words
-                        .get(&crate::tokens::folded_key(&separator.token.text))
-                        .is_some_and(|words| {
-                            words.iter().any(|w| {
-                                matches!(
-                                    w.sense,
-                                    crate::lexicon::Sense::Role(Production::Target, _)
-                                )
-                            })
-                        }))
+                || separator.alt.multiple && self.converts(separator.token))
         {
             return Err(self.failure(Reason::Syntax));
         }

@@ -75,6 +75,17 @@ fn conversion() {
 }
 
 #[test]
+fn implicit_amount_covers_its_compound_unit() {
+    let parser = support::parser();
+    let query = support::query("blip/zork in bloops/zorklet");
+    let parsed = parser.parse(&query).unwrap();
+    let line = parser.print(&parsed.tree, &query.locale, &support::World);
+    assert_eq!(line.segments[0].source, Span { start: 0, end: 9 });
+    assert_eq!(line.segments[1].source, Span { start: 0, end: 4 });
+    assert_eq!(line.segments[2].source, Span { start: 5, end: 9 });
+}
+
+#[test]
 fn date() {
     check(include_str!("cases/date.txt"));
 }

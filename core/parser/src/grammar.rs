@@ -111,6 +111,10 @@ impl<'a> Reader<'a> {
         // A colon can also express a duration wherever a time of day
         // makes the expression invalid. Try that reading once.
         if self.words.iter().any(|w| w.token.text == ":")
+            && self
+                .words
+                .iter()
+                .any(|w| w.token.value().is_none() && w.token.text != ":")
             && !self.words.iter().any(|w| {
                 w.alt.shifted
                     || w.alt
@@ -345,7 +349,7 @@ impl<'a> Reader<'a> {
             }
             if min <= JOIN
                 && left.kind() == Kind::Date
-                && let Some(time) = self.leading_clock()?
+                && let Some(time) = self.leading_clock(true)?
             {
                 left = self.combine_moment(left, time)?;
                 continue;
@@ -640,15 +644,12 @@ impl<'a> Reader<'a> {
                     && self
                         .get(1)
                         .is_none_or(|n| n.alt.has(|p| matches!(p, Production::Target)))
-                    && !self
-                        .parser
-                        .words
-                        .get(&folded_key(&w.token.text))
-                        .is_some_and(|entries| {
-                            entries
-                                .iter()
-                                .any(|row| matches!(row.sense, Sense::Role(Production::Target, _)))
-                        });
+                    && !self.converts(w.token);
+                // A connector between two bare units normally joins them.
+                // Supplying an implicit count is the secondary reading.
+                if bare_amount && w.alt.multiple {
+                    self.penalty = self.penalty.saturating_add(400);
+                }
                 if w.alt.multiple
                     && !bare_side
                     && !bare_amount
@@ -703,9 +704,8 @@ impl<'a> Reader<'a> {
                     rhs = self.per_unit(rhs, units)?;
                 }
                 if level == PRODUCT
-                    && w.alt.has(|r| matches!(r, Lasting | LeadingRate))
-                    && let Some(rate) =
-                        self.whole_rate(&left, right_start, w.alt.has(|r| matches!(r, LeadingRate)))
+                    && w.alt.has(|r| matches!(r, WholeSums))
+                    && let Some(rate) = self.whole_rate(&left, &rhs, right_start, w.alt)
                 {
                     rhs = rate;
                 }
@@ -856,21 +856,7 @@ impl<'a> Reader<'a> {
                 self.end_of_conversion()?;
                 continue;
             }
-            if left.moment()
-                && self.has(|p| matches!(p, CurrentMoment))
-                && matches!(
-                    &left.node.kind,
-                    Expr::Time(_, Some(_))
-                        | Expr::Convert(..)
-                        | Expr::Moment(
-                            _,
-                            crate::NamedZone {
-                                source: Some(_),
-                                ..
-                            }
-                        )
-                )
-            {
+            if self.time_question(&left) {
                 self.step();
                 continue;
             }
@@ -996,8 +982,26 @@ impl<'a> Reader<'a> {
         }
         Ok(left)
     }
-    // Using the result as a factor requires grouping the conversion.
-    fn end_of_conversion(&self) -> Result<()> {
+    // A word operating on a complete sum can use its converted
+    // result. Ordinary product signs require explicit grouping.
+    fn end_of_conversion(&mut self) -> Result<()> {
+        if self.has(|r| matches!(r, WholeSums)) {
+            self.penalty = self.penalty.saturating_add(15_000);
+            return Ok(());
+        }
+        if self.is("(")
+            || self.word().is_some_and(|w| {
+                w.token.value().is_some()
+                    || w.alt.uses.iter().any(|role| {
+                        matches!(
+                            role,
+                            Sense::Number(_) | Sense::Function(_) | Sense::Constant(_)
+                        )
+                    })
+            })
+        {
+            return Err(self.failure(Reason::MissingOperator));
+        }
         if self.get(1).is_none() {
             return Ok(());
         }
@@ -1011,11 +1015,18 @@ impl<'a> Reader<'a> {
     }
     /// Try the entire following rate before applying an infix to just
     /// its first factor. A trial never starts another trial.
-    fn whole_rate(&mut self, amount: &Value, start: usize, either_side: bool) -> Option<Value> {
+    fn whole_rate(
+        &mut self,
+        amount: &Value,
+        term: &Value,
+        start: usize,
+        connector: &Alternative,
+    ) -> Option<Value> {
+        let either_side = connector.has(|p| matches!(p, LeadingRate));
         if self.probing_rate
             || either_side && self.has(|p| matches!(p, Lasting))
             || self.words.len() > 64
-            || !(self.is("/") || self.has(|p| matches!(p, Infix(PRODUCT, ..))))
+            || !(self.is("/") || self.is("*") || self.has(|p| matches!(p, Infix(PRODUCT, ..))))
         {
             return None;
         }
@@ -1024,7 +1035,21 @@ impl<'a> Reader<'a> {
         probe.depth = self.depth;
         probe.probing_rate = true;
         let rate = probe.expression(PRODUCT).ok()?;
-        if probe.at <= self.at
+        if probe.at <= self.at {
+            return None;
+        }
+        // Taking a duration before a rate is a fallback. A following
+        // product may finish that rate and instead supply a total.
+        if !either_side
+            && term.shape.rate()
+            && self.facts(amount, term).reverse_cancels
+            && !self.facts(amount, term).cancels
+            && !rate.shape.rate()
+        {
+            self.at = probe.at;
+            return Some(rate);
+        }
+        if !connector.has(|p| matches!(p, Lasting | LeadingRate))
             || !matches!(
                 rate.node.kind,
                 Expr::Binary(Operator::Divide, ..) | Expr::PerUnit(..)
@@ -1130,7 +1155,7 @@ impl<'a> Reader<'a> {
             self.step();
             return self.implied_one();
         }
-        if let Some(value) = self.leading_clock()? {
+        if let Some(value) = self.leading_clock(false)? {
             return self.postfix(value);
         }
         if self.has(|r| matches!(r, RelativePrefix(_) | WeekOffset(_) | WeekdayShift(_)))
