@@ -224,17 +224,12 @@ impl Function {
             return Err(TooLarge);
         }
         let mut values: Vec<_> = args.iter().map(|x| x.value.cleaned()).collect();
-        let uncertain = self.correct_jump(args, &mut values)?;
+        let replay = self.correct_jump(args, &mut values)?;
         let result = self.calculate(&values)?;
-        Scalar::calculated(
-            result,
-            if uncertain {
-                Op::Uncertain
-            } else {
-                Op::Function(self)
-            },
-            args.to_vec(),
-        )
+        match replay {
+            Some(op) => Scalar::calculated(result, op, args.to_vec()),
+            None => Ok(Scalar::simple(result)),
+        }
     }
 }
 

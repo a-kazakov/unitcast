@@ -260,16 +260,16 @@ impl Function {
     /// Only jump discontinuities need a second pass while typing. If the
     /// two answers cannot resolve the side, keep the boundary on screen and
     /// mark the result as unsuitable for precise copying.
-    pub(crate) fn correct_jump(self, args: &[Scalar], values: &mut [Value]) -> Calc<bool> {
+    pub(crate) fn correct_jump(self, args: &[Scalar], values: &mut [Value]) -> Calc<Option<Op>> {
         if !matches!(self, Truncate | Floor | Ceiling | Modulo | Round | Sign) {
-            return Ok(false);
+            return Ok(Some(Op::Function(self)));
         }
         let Some(first) = values.first().and_then(Value::real) else {
-            return Ok(false);
+            return Ok(Some(Op::Function(self)));
         };
         let step = if self == Modulo {
             let Some(step) = values.get(1).and_then(Value::real).filter(|v| !v.is_zero()) else {
-                return Ok(false);
+                return Ok(Some(Op::Function(self)));
             };
             step.clone()
         } else {
@@ -282,7 +282,7 @@ impl Function {
             _ => number.round(),
         };
         if (&number).sub(&jump).abs().mul(ten(6)) > integer(1) {
-            return Ok(false);
+            return Ok(Some(Op::Function(self)));
         }
         if let Some(exact) = args
             .iter()
@@ -292,7 +292,9 @@ impl Function {
             for (slot, n) in values.iter_mut().zip(exact) {
                 *slot = Value::of(n)
             }
-            return Ok(false);
+            // An exact value at the discontinuity must survive subsequent
+            // calculations. Replaying the radicals could cross it.
+            return Ok(None);
         }
         let other = args
             .iter()
@@ -307,17 +309,17 @@ impl Function {
         if (&number).sub(&alternative).abs().mul(BigInt::from(2)) <= distance
             && (!distance.is_zero() || args.iter().all(|v| v.trace.is_none()))
         {
-            return Ok(false);
+            return Ok(Some(Op::Function(self)));
         }
         if distance.mul(ten(40)) <= integer(1) {
             if let Some(first) = values.first_mut() {
                 *first = Value::of(step.mul(jump));
             }
-            return Ok(true);
+            return Ok(Some(Op::Uncertain));
         }
         for (slot, n) in values.iter_mut().zip(other) {
             *slot = Value::of(n)
         }
-        Ok(false)
+        Ok(Some(Op::Function(self)))
     }
 }
