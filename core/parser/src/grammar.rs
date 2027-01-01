@@ -337,7 +337,7 @@ impl<'a> Reader<'a> {
             };
             return Err(self.failure(reason));
         }
-        if value.discount {
+        if value.discount.is_some() {
             value = self.remaining_percent(value)?
         }
         if value.kind() == Kind::Part {
@@ -485,7 +485,7 @@ impl<'a> Reader<'a> {
                 self.penalty = self.penalty.saturating_sub(300);
             }
             if min == PHRASE
-                && left.discount
+                && left.discount.is_some()
                 && start
                     .checked_sub(1)
                     .and_then(|i| self.words.get(i))
@@ -493,12 +493,12 @@ impl<'a> Reader<'a> {
             {
                 break;
             }
-            if min == PRODUCT && left.discount && self.has(|p| matches!(p, Infix(..))) {
+            if min == PRODUCT && left.discount.is_some() && self.has(|p| matches!(p, Infix(..))) {
                 left = self.remaining_percent(left)?;
                 break;
             }
             if min <= PHRASE
-                && left.discount
+                && left.discount.is_some()
                 && (self.starts_value()
                     || self.has(|p| matches!(p, Infix(..) | DecreaseMark | RangeStartSuffix)))
             {
@@ -883,11 +883,11 @@ impl<'a> Reader<'a> {
                 } else {
                     self.expression(right)?
                 };
-                if rhs.discount && w.alt.has(|p| matches!(p, ScalePart)) && left.plain() {
+                if rhs.discount.is_some() && w.alt.has(|p| matches!(p, ScalePart)) && left.plain() {
                     left = self.binary(Operator::Multiply, left, self.remaining_percent(rhs)?)?;
                     continue;
                 }
-                if rhs.discount
+                if rhs.discount.is_some()
                     || w.alt.has(|p| matches!(p, ReverseScale))
                         && rhs.kind() == Kind::Percent
                         && matches!(rhs.node.kind, Expr::Negate(_))
@@ -1133,12 +1133,12 @@ impl<'a> Reader<'a> {
             {
                 let saved = self.at;
                 let rhs = self.expression(JOIN)?;
-                if rhs.discount
+                if rhs.discount.is_some()
                     || rhs.kind() == Kind::Percent
                         && self.has(|p| matches!(p, OptionalDecrease))
                         && self.next_target()
                 {
-                    if !rhs.discount {
+                    if rhs.discount.is_none() {
                         self.step()
                     }
                     left = self.reduction(left, rhs)?;
@@ -1565,7 +1565,7 @@ impl<'a> Reader<'a> {
             value = value.wrap(Expr::Percent, whole)?;
             if self.has(|r| matches!(r, DecreaseSuffix)) {
                 self.step();
-                value.discount = true;
+                value.discount = Some(self.previous());
             }
             return Ok(value);
         }

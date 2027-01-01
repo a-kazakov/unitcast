@@ -605,3 +605,21 @@ fn a_complete_amount_is_incompatible_with_a_scalar_summand() {
         );
     }
 }
+
+#[test]
+fn a_discount_uses_its_word_for_the_implied_whole() {
+    let r = request("en");
+    for (lang, text, segment, expected) in [
+        ("zh", "80打8折", 1, "8"),
+        ("sl", "80 z 20% popusta", 1, "popusta"),
+        ("be", "80 са зніжкай 20%", 1, "зніжкай"),
+    ] {
+        let e = engine(&[lang], "en");
+        let line = e.answer(text, &r).parsed.unwrap();
+        assert_eq!(
+            line.segments[segment].source.text(text),
+            Some(expected),
+            "{text}"
+        );
+    }
+}

@@ -17,8 +17,8 @@ impl Reader<'_> {
                 n
             };
             self.step();
-            value = Value::number(integer(100).sub(left), self.from(start));
-            value.discount = true;
+            value = Value::number(integer(100).sub(left), start);
+            value.discount = Some(self.previous());
             value.shape.kind = Kind::Percent;
             return value.wrap(Expr::Percent, self.from(start));
         }
@@ -38,17 +38,17 @@ impl Reader<'_> {
         }
         if self.has(|r| matches!(r, DecreaseSuffix)) && value.kind() == Kind::Percent {
             self.step();
-            value.discount = true;
+            value.discount = Some(self.previous());
         }
         Ok(value)
     }
     pub fn remaining_percent(&self, mut value: Value) -> Result<Value> {
         let span = value.span();
         if let Expr::Percent(amount) = value.node.kind {
-            let hundred = Box::new(Node::number(integer(100), span));
+            let hundred = Box::new(Node::number(integer(100), value.discount.unwrap_or(span)));
             let n = Node::new(Expr::Binary(Operator::Subtract, hundred, amount), span);
             value.node.kind = Expr::Percent(Box::new(n));
-            value.discount = false;
+            value.discount = None;
             return Ok(value);
         }
         Err(incompatible(span))
@@ -60,11 +60,11 @@ impl Reader<'_> {
         if !value.part() {
             return Err(incompatible(span.union(value.span())));
         }
-        value.discount = true;
+        value.discount = Some(span);
         Ok(value)
     }
     pub fn reduction(&mut self, base: Value, mut part: Value) -> Result<Value> {
-        part.discount = false;
+        part.discount = None;
         if part.kind() == Kind::Percent
             && let Expr::Negate(amount) = part.node.kind
         {
