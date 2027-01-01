@@ -61,3 +61,38 @@ fn shorter_phrases_remain_available_in_a_quotient() {
         assert!(half.parsed.unwrap().text.contains(&plain), "{query}");
     }
 }
+
+#[test]
+fn a_group_still_has_a_start_and_an_end_for_rates_and_discounts() {
+    for (language, query, expected) in [
+        ("de", "mit 60 km/h für 240 km", "2 h"),
+        ("en", "at 60 mph for 240 miles", "2 h"),
+        ("en", "80 € 20% off", "32.00 EUR"),
+        ("en", "$80 - 20% off", "32.00 USD"),
+        ("ro", "5 kg la 12 lei pe kg", "30.00 RON"),
+        ("mk", "5 кг по 60 денари за кг", "150.00 MKD"),
+    ] {
+        let reader = engine(&[language], "en");
+        let settings = request("en");
+        let plain = reader.answer(query, &settings);
+        let grouped = reader.answer(&format!("({query})"), &settings);
+        assert_eq!(grouped.answers, plain.answers, "{query}");
+        let half = reader.answer(&format!("({query}) / 2"), &settings);
+        assert_eq!(
+            half.answers.first().map(|a| a.text.as_str()),
+            Some(expected),
+            "{query}"
+        );
+    }
+}
+
+#[test]
+fn a_temperature_target_is_still_a_target_inside_parentheses() {
+    let reader = engine(&["si"], "en");
+    let settings = request("en");
+    let query = "අංශක 38 ෆැරන්හයිට් වලින්";
+    let plain = reader.answer(query, &settings);
+    assert_eq!(plain.answers[0].text, "100.4 °F");
+    let grouped = reader.answer(&format!("({query})"), &settings);
+    assert_eq!(grouped.answers, plain.answers);
+}
