@@ -47,6 +47,8 @@ android {
 
     defaultConfig {
         applicationId = "net.akazakov.unitcast"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        ndk.abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
         versionName = releaseVersion.getProperty("versionName")
         versionCode = releaseVersion.getProperty("versionCode").toInt()
     }
@@ -63,6 +65,9 @@ android {
             }
         }
     }
+
+    // Compress the text-heavy native libraries in the universal download.
+    packaging.jniLibs.useLegacyPackaging = true
 
     bundle {
         // The examples may be in another language than the texts of the app.
@@ -104,6 +109,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.junit4)
 
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
