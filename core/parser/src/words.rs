@@ -1006,6 +1006,7 @@ impl Parser {
         let mut terms = Vec::new();
         let base = self.language_weights(q);
         let mut size = 0usize;
+        let mut adjacent_units = 0usize;
         for (i, phrase) in phrases.iter().enumerate() {
             let mut weights = base.clone();
             let local_zone = phrase.zones.len() > 1 && self.active_languages.len() > 1;
@@ -1058,8 +1059,8 @@ impl Parser {
             }
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             self.resolve_scale(&mut options, &terms, phrase, next, q, &weights);
-            // Parentheses reserve a function name for a call. A unit
-            // prefix before a number excludes the unparenthesized call.
+            // Parentheses reserve a function name for a call. Otherwise
+            // a unit next to its amount takes precedence over a function.
             let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
             if options.len() > 1
                 && next.is_some()
@@ -1078,7 +1079,7 @@ impl Parser {
                 } else if options.iter().any(|a| {
                     a.unit
                         .and_then(|i| self.data.spellings.get(i))
-                        .is_some_and(|u| u.written_before)
+                        .is_some_and(|u| u.written_before || before && u.written_after)
                 }) {
                     options.retain_mut(|a| {
                         let used = a.uses.is_empty();
@@ -1439,7 +1440,14 @@ impl Parser {
                 options.push(Alternative::default())
             }
             size = size.saturating_add(options.len());
-            if size > 12_000 {
+            // A long run of names with no amounts or operators in
+            // between leaves too many possible boundaries for targets.
+            adjacent_units = if options.iter().any(|a| a.unit.is_some()) {
+                adjacent_units.saturating_add(1)
+            } else {
+                0
+            };
+            if size > 12_000 || adjacent_units > 128 {
                 return Err(too_large);
             }
             // An optional ending after a complete interval adds no

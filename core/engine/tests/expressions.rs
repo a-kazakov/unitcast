@@ -392,3 +392,44 @@ fn grouped_notation_changes_retain_the_amount() {
         ("en", "(2026 in roman) / 2", "1,013"),
     ]);
 }
+
+#[test]
+fn a_percentage_question_accepts_the_sign_or_the_word() {
+    answers(&[
+        ("en", "120 is what % of 150", "80%"),
+        ("en", "30 is what % of 200", "15%"),
+        ("en", "what % of 150 is 120", "80%"),
+        ("en", "what % is 30 of 200", "15%"),
+        ("en", "120 as % of 150", "80%"),
+        ("en", "120 as a percentage of 150", "80%"),
+        ("en", "120 as percent of 150", "80%"),
+        ("en", "120% of 150", "180"),
+    ]);
+}
+
+#[test]
+fn units_after_numbers_take_precedence_over_bare_functions() {
+    let reader = engine(&["en"], "en");
+    for query in ["180 lb - 10", "5 lb + 5", "10 sec - 4", "180 kg - 10"] {
+        let response = reader.answer(query, &request("en"));
+        assert_eq!(
+            response.error.map(|error| error.reason),
+            Some(unitcast::Reason::IncompatibleUnits),
+            "{query}: {:?}",
+            response.parsed
+        );
+    }
+    answers(&[("en", "5 lb(8)", "15"), ("en", "10 sec(0)", "10")]);
+}
+
+#[test]
+fn long_sequences_of_unit_symbols_have_a_bound() {
+    let reader = engine(&["en"], "en");
+    for query in ["° ".repeat(900), "pm ".repeat(900), "kg cm ".repeat(400)] {
+        let response = reader.answer(&query, &request("en"));
+        assert_eq!(
+            response.error.map(|error| error.reason),
+            Some(unitcast::Reason::TooComplex)
+        );
+    }
+}

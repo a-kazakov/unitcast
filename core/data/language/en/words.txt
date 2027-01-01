@@ -43,8 +43,8 @@ and: and
 until: until, till, time until, time till, time left until, time left till, time to, how long until, how long till, how long is it until
 until-after: -
 out-of: out of
-share: what percent is, what percentage is, what percent, what percentage
-share-of: what percent of, what percentage of, what is the percentage of
+share: what percent is, what percentage is, what % is, what percent, what percentage, what %
+share-of: what percent of, what percentage of, what is the percentage of, what % of, as % of, as a % of, as percentage of, as a percentage of, as percent of, as a percent of
 share-after: -
 percent-change: percent change, percentage change, percent increase, percentage increase, percent decrease, percentage decrease, change in percent
 rate: rate, exchange rate, rate today, exchange rate today, today's rate, today's exchange rate, current rate, current exchange rate
