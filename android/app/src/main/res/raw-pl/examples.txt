@@ -1,0 +1,62 @@
+target: {a} w {b}
+1 100 km na godzinę w m/s
+1 6 litrów na 100 km w km/l
+1 5 stóp 3 cale w cm
+1 37 stopni w fahrenheitach
+1 350 stopni Fahrenheita na Celsjusza
+1 5 mil w km
+1 ile ml ma szklanka
+1 1.80 m w stopach
+1 80 m kw. w stopach kwadratowych
+1 5 metrów sześciennych w litrach
+1 12 arów w m2
+1 180 funtów w kg
+1 półtora kilograma w gramach
+1 20 deko w gramach
+1 2 tony w kg
+1 5 kwintali w kg
+2 20% zniżki na 80 zł
+2 kurs dolara
+2 100 dolarów w złotych
+2 100 euro w zł
+2 50 zł w euro
+2 20 funtów w złotych
+2 1500 zł w dolarach
+3 20% z 500
+3 20 to ile procent z 80
+3 1999 cyframi rzymskimi
+3 pierwiastek z 16
+3 pierwiastek sześcienny z 27
+3 sinus 30 stopni
+3 2 do potęgi 10
+3 połowa z 50
+3 100 podzielone przez 4
+4 ile dni ma rok 2032
+4 za 3 dni
+4 3 dni temu
+4 za tydzień
+4 dwa tygodnie temu
+4 w przyszły poniedziałek
+4 która jest godzina w Nowym Jorku
+4 godzina w Los Angeles
+4 która godzina jest w Warszawie
+4 od 9:00 do 17:30
+4 półtorej godziny w minutach
+4 dwie i pół godziny w minutach
+4 pół godziny w sekundach
+4 kwadrans w minutach
+4 za godzinę
+4 za 45 minut
+4 12:00 Kinszasa
+4 16:45 Szanghaj
+4 9:00 Dubaj
+4 15:00 Madryt
+4 18:00 Fidżi
+4 8:30 Quito
+5 100 dni w tygodniach i dniach
+6 240 km z prędkością 80 km/h
+6 100 km w 2 godziny
+6 4 na 5 metrów
+6 2000 kcal/dzień w W
+7 30 zł za godzinę * 8 godzin
+7 5 kg po 3 zł za kg

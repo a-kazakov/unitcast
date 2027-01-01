@@ -32,15 +32,6 @@
 
     <string name="how_it_works">換算や計算をふだんの言葉で入力してください。</string>
     <string name="try_this">例：</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6ftをcmに</item>
-        <item>95°F</item>
-        <item>80の20%引き</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>ロンドン15時</item>
-    </string-array>
 
     <string name="unfinished">入力が途中です</string>
     <string name="unknown_word">わからない言葉です</string>

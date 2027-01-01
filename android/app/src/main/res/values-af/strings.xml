@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Tik ’n omskakeling of ’n berekening in gewone woorde.</string>
     <string name="try_this">Probeer dit:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 vt in cm</item>
-        <item>95 °F</item>
-        <item>20% afslag op 80</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Londen</item>
-    </string-array>
 
     <string name="unfinished">Die navraag is nie klaar nie</string>
     <string name="unknown_word">Onbekende woord</string>

@@ -1,0 +1,54 @@
+target: {a} i {b}
+1 90 km i timen i m/s
+1 6 liter på 100 km i mpg
+1 6 fot 2 tommer i cm
+1 37 grader i fahrenheit
+1 350 grader fahrenheit i celsius
+1 5 miles i km
+1 1.80 m i fot
+1 3 hekto i gram
+1 3 dl i ml
+1 65 kvm i kvadratfot
+1 2 kubikkmeter i liter
+1 hvor mange cm er en tomme
+1 5 mål i kvadratmeter
+1 10 dekar i hektar
+2 20% rabatt på 800 kr
+2 dollarkurs
+2 500 kr i euro
+2 25 prosent av 240 kr
+3 20% av 500
+3 hvor mange prosent er 20 av 80
+3 1999 i romertall
+3 kvadratroten av 81
+3 kubikkroten av 27
+3 sinus til 30 grader
+3 2 opphøyd i 10
+3 halvparten av 50
+3 tjuefem ganger fire
+4 hvilken ukedag er 4. juli 2030
+4 hvor mange dager er det i 2032
+4 om 3 dager
+4 for 3 dager siden
+4 for to uker siden
+4 neste mandag
+4 fra 9:00 til 17:30
+4 halvannen time i minutter
+4 to og en halv time i minutter
+4 en halvtime i sekunder
+4 tre kvarter i minutter
+4 om en time
+4 om 45 minutter
+4 9:00 Addis Abeba
+4 15:00 Tasjkent
+4 18:00 Manila
+4 8:30 Bagdad
+4 20:00 Lisboa
+4 12:00 Reykjavík
+4 7:30 Santiago de Chile
+5 100 dager i uker og dager
+6 240 km i 80 km/t
+6 4 ganger 5 meter
+6 2000 kcal/dag i W
+7 1200 kr delt på 4 personer
+7 250 kr i timen * 8 timer

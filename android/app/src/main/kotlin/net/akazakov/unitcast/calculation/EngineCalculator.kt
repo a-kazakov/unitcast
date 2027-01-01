@@ -122,9 +122,13 @@ internal class LocaleData(
     val hasPairs: Boolean,
 )
 
+/** The separators of [locale] between the digits 0 to 9. */
+internal fun symbolsOf(locale: Locale): DecimalFormatSymbols =
+    DecimalFormatSymbols.getInstance(ULocale.forLocale(locale).setKeywordValue("numbers", "latn"))
+
 /** How [locale] writes numbers with the digits 0 to 9, and dates, and the clock that the user has set. */
 internal fun localeDataOf(locale: Locale, is24Hour: Boolean): LocaleData {
-    val symbols = DecimalFormatSymbols.getInstance(ULocale.forLocale(locale).setKeywordValue("numbers", "latn"))
+    val symbols = symbolsOf(locale)
     val pattern = DateTimePatternGenerator.getInstance(locale).getBestPattern("yMd")
     val order = when (pattern.first { it in "yMLd" }) {
         'y' -> Order.YEAR_FIRST

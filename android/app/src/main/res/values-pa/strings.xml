@@ -33,15 +33,6 @@
 
     <string name="how_it_works">ਜੋ ਬਦਲਣਾ ਜਾਂ ਹਿਸਾਬ ਕਰਨਾ ਹੈ, ਉਸ ਨੂੰ ਆਮ ਸ਼ਬਦਾਂ ਵਿੱਚ ਲਿਖੋ।</string>
     <string name="try_this">ਜਿਵੇਂ:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 ਫੁੱਟ ਮੀਟਰ ਵਿੱਚ</item>
-        <item>95 °F</item>
-        <item>80 \'ਤੇ 20% ਛੋਟ</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>ਸ਼ਾਮ 5 ਵਜੇ ਟੋਰਾਂਟੋ</item>
-    </string-array>
 
     <string name="unfinished">ਇਨਪੁੱਟ ਅਧੂਰਾ ਹੈ</string>
     <string name="unknown_word">ਅਣਜਾਣ ਸ਼ਬਦ</string>

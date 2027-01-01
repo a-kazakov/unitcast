@@ -9,6 +9,7 @@ import net.akazakov.unitcast.calculation.Response
 import net.akazakov.unitcast.calculation.ShownAnswer
 import net.akazakov.unitcast.calculation.UnitWord
 import net.akazakov.unitcast.calculation.WordChoice
+import net.akazakov.unitcast.data.Example
 import net.akazakov.unitcast.data.HistoryEntry
 import java.time.LocalDate
 
@@ -26,6 +27,8 @@ data class ScreenState(
     val history: List<HistoryEntry> = emptyList(),
     /** The languages that a query may use, the most important one first; `null` until they are known. */
     val languages: List<String>? = null,
+    /** What an empty field can be filled with, the most important first; `null` until the languages are known. */
+    val examples: List<Example>? = null,
 )
 
 /** The answers to the query [text]. */

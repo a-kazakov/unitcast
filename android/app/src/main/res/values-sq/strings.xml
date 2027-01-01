@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Shkruani një konvertim ose një llogaritje me fjalë të thjeshta.</string>
     <string name="try_this">Për shembull:</string>
-    <string-array name="examples">
-        <item>100 €</item>
-        <item>6 këmbë në cm</item>
-        <item>95 °F</item>
-        <item>20% ulje nga 80</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Londër</item>
-    </string-array>
 
     <string name="unfinished">Kërkesa nuk është e plotë</string>
     <string name="unknown_word">Fjalë e panjohur</string>

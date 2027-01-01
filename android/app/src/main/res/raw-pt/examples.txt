@@ -1,0 +1,52 @@
+target: {a} em {b}
+1 5 pés e 3 polegadas em cm
+1 37 graus em Fahrenheit
+1 350 graus Fahrenheit em Celsius
+1 5 milhas em km
+1 1.80 m em pés
+1 180 libras em quilos
+1 100 cavalos em kW
+1 1 arroba em kg
+1 quantos gramas tem uma libra
+1 quantos cm em uma polegada
+2 20% de desconto em 80 reais
+2 cotação do dólar
+2 100 dólares em reais
+2 2000 reais em euros
+2 mil e quinhentos euros em reais
+2 20 libras em euros
+3 20% de 500
+3 que porcentagem é 20 de 80
+3 1999 em algarismos romanos
+3 raiz quadrada de 16
+3 raiz cúbica de 27
+3 seno de 30 graus
+3 metade de 50
+3 dez vezes três mais dois
+3 30% a mais que 200
+4 quantos dias tem 2032
+4 daqui a 3 dias
+4 há 3 dias
+4 próxima segunda-feira
+4 antes de ontem
+4 que horas são em Tóquio
+4 que horas são no Rio
+4 10h de Brasília em Lisboa
+4 das 9h às 17h30
+4 2 horas e meia em minutos
+4 1h30 em minutos
+4 daqui a 45 minutos
+4 7:30 Adis Abeba
+4 16:45 Carachi
+4 9:00 Seul
+4 15:00 Tiblíssi
+4 18:00 Roma
+4 8:30 Reykjavík
+4 20:00 Montevidéu
+4 12:00 São Francisco
+5 100 dias em semanas e dias
+6 240 km a 80 km/h
+6 2000 kcal/dia em W
+7 25 reais a hora por 8 horas
+7 35 reais o quilo * 300 g
+7 3 kg a 12 reais

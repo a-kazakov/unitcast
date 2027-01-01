@@ -1,0 +1,58 @@
+target: {a} montako {b}
+1 90 km tunnissa metreinä sekunnissa
+1 6 jalkaa 2 tuumaa senttimetreinä
+1 37 astetta fahrenheiteina
+1 350 fahrenheitia celsiuksina
+1 5 mailia kilometreinä
+1 180 cm jalkoina
+1 150 paunaa kiloina
+1 2.5 kiloa paunoina
+1 3 dl millilitroina
+1 65 neliömetriä neliöjalkoina
+1 2 hehtaaria neliömetreinä
+1 3 kuutiota litroina
+1 180 °C fahrenheiteina
+1 150 hv kilowatteina
+1 montako grammaa on paunassa
+1 montako senttiä on tuumassa
+1 kuinka monta grammaa on unssissa
+2 20% alennus 80 eurosta
+2 dollarin kurssi
+2 100 dollaria euroina
+2 20 puntaa euroina
+3 20 prosenttia luvusta 500
+3 20 on montako prosenttia 80:sta
+3 1999 roomalaisina numeroina
+3 neliöjuuri 16
+3 kuutiojuuri 27
+3 sini 30 astetta
+3 2 potenssiin 10
+3 kaksikymmentäviisi kertaa neljä
+4 montako päivää on vuodessa 2032
+4 3 päivän päästä
+4 3 päivää sitten
+4 kaksi viikkoa sitten
+4 ensi maanantaina
+4 viime perjantaina
+4 paljonko kello on Helsingissä
+4 8:15 ja 16:45 välillä
+4 puolitoista tuntia minuutteina
+4 kaksi ja puoli tuntia minuutteina
+4 puoli tuntia sekunteina
+4 kolme varttia minuutteina
+4 tunnin päästä
+4 45 minuutin päästä
+4 8:30 Kairo
+4 20:00 Taškent
+4 12:00 Manila
+4 7:30 Riad
+4 16:45 Rooma
+4 9:00 Fidži
+4 15:00 Buenos Aires
+5 100 päivää viikkoina ja päivinä
+6 240 km nopeudella 80 km/h
+6 4 x 5 metriä
+6 2000 kcal/päivä montako W
+7 100 euroa jaettuna 4 hengelle
+7 15 euroa tunnissa * 8 tuntia
+7 12.90 €/kg * 300 g

@@ -1,0 +1,52 @@
+target: {a} ke {b}
+1 110 km sejam ke batu sejam
+1 5 kaki 7 inci berapa cm
+1 36.6 °C ke fahrenheit
+1 100 fahrenheit ke celsius
+1 5 batu ke km
+1 180 paun ke kg
+1 75 kilo berapa paun
+1 1200 kaki persegi ke meter persegi
+1 2 ekar berapa hektar
+1 2 meter padu berapa liter
+1 2 tan ke kg
+1 100 kuasa kuda ke kW
+1 berapa gram dalam satu paun
+2 RM80 dengan diskaun 20%
+2 kadar pertukaran dolar
+2 50 dolar berapa ringgit
+2 RM100 ke dolar Singapura
+2 500 ribu rupiah ke ringgit
+2 20 paun ke RM
+2 20 peratus daripada RM150
+3 20% daripada 500
+3 berapa peratus 20 daripada 80
+3 1999 dalam angka Roman
+3 punca kuasa dua 144
+3 punca kuasa tiga 27
+3 25 darab 4 tambah 10
+4 4 Julai 2030 hari apa
+4 berapa hari dalam 2032
+4 berapa hari lagi hingga 31 Ogos
+4 3 hari lagi
+4 3 hari lepas
+4 2 minggu yang lalu
+4 Isnin depan
+4 pukul berapa sekarang di Mekah
+4 pukul 3 petang waktu Tokyo
+4 dari pukul 9 pagi hingga 5 petang
+4 2 jam 30 minit ke minit
+4 dua setengah jam ke minit
+4 tiga suku jam ke minit
+4 45 minit lagi
+4 7:30 Kaherah
+4 15:00 Riyadh
+4 18:00 Paris
+4 20:00 Mexico City
+5 100 hari ke minggu dan hari
+6 2 jam dengan kelajuan 90 km/j
+6 2000 kcal/hari ke W
+7 RM15 sejam x 8 jam
+7 RM15 sejam selama 90 minit
+7 RM12.90 sekilo x 2.5 kg
+7 RM120 untuk 4 orang

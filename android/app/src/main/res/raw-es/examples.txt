@@ -1,0 +1,40 @@
+target: {a} en {b}
+1 5 pies 3 pulgadas en cm
+1 37 grados en fahrenheit
+1 5 millas en km
+1 100 caballos en kW
+1 180 libras en kilos
+1 500 g en kg
+1 cuántos gramos hay en una libra
+1 cuántos cm tiene una pulgada
+1 cuántos gramos tiene un kilo
+2 20% de descuento en 80 €
+2 cotización del dólar
+2 20 dólares en euros
+2 dos millones de pesos en euros
+3 20% de 500
+3 qué porcentaje es 20 de 80
+3 1999 en números romanos
+3 raíz de 16
+3 raíz cúbica de 27
+3 100 entre 4
+4 cuántos días tiene 2032
+4 dentro de 3 días
+4 hace 3 días
+4 el próximo lunes
+4 qué hora es en Tokio
+4 de 9 a 17 h
+4 2 horas y media en minutos
+4 dentro de 45 minutos
+4 16:45 Acra
+4 9:00 Almatý
+4 15:00 Kuala Lumpur
+4 18:00 Tiflis
+4 8:30 Atenas
+4 20:00 Honolulú
+4 12:00 La Habana
+4 7:30 Los Ángeles
+5 100 días en semanas y días
+6 240 km a 60 km/h
+6 2000 kcal/día en W
+7 800 pesos para 4 personas

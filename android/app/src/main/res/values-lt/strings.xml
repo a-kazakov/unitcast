@@ -35,15 +35,6 @@
 
     <string name="how_it_works">Įveskite konvertavimą arba skaičiavimą paprastais žodžiais.</string>
     <string name="try_this">Pavyzdžiui:</string>
-    <string-array name="examples">
-        <item>100 $</item>
-        <item>6 pėdos į cm</item>
-        <item>95 °F</item>
-        <item>20 % nuolaida nuo 80</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Londonas</item>
-    </string-array>
 
     <string name="unfinished">Užklausa nebaigta</string>
     <string name="unknown_word">Nežinomas žodis</string>

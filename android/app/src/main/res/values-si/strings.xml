@@ -33,15 +33,6 @@
 
     <string name="how_it_works">පරිවර්තනය හෝ ගණනය සාමාන්‍ය වචනවලින් ලියන්න.</string>
     <string name="try_this">මෙය උත්සාහ කරන්න:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>අඩි 6 මීටර් වලින්</item>
-        <item>95 °F</item>
-        <item>80ට 20% වට්ටමක්</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>පස්වරු 3 ඩුබායි</item>
-    </string-array>
 
     <string name="unfinished">ආදානය සම්පූර්ණ නැත</string>
     <string name="unknown_word">නොදන්නා වචනයක්</string>

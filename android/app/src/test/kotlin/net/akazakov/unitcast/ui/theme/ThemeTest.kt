@@ -105,7 +105,14 @@ class ThemeTest {
         }
         assertEquals(listOf("كم"), wordsOf("5 كم + 3 km"))
         assertEquals(listOf("キロは何マイル"), wordsOf("100キロは何マイル"))
-        assertEquals(listOf("피트를", "cm로"), wordsOf("5피트를 cm로"))
+        assertEquals(listOf("피트를", "로"), wordsOf("5피트를 cm로"))
+    }
+
+    @Test
+    fun `a word ends where the script changes, so every unit in Latin letters is in the poster font`() {
+        assertEquals(listOf("を", "に"), wordsOf("5 lbをkgに"))
+        assertEquals(listOf("في", "و"), wordsOf("5 kmفي 3 وcm"))
+        assertEquals(listOf("किमी"), wordsOf("5 kmकिमी"))
     }
 
     @Test

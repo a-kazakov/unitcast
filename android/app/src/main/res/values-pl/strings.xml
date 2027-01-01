@@ -35,15 +35,6 @@
 
     <string name="how_it_works">Wpisz przeliczenie lub obliczenie zwykłymi słowami.</string>
     <string name="try_this">Na przykład:</string>
-    <string-array name="examples">
-        <item>100 €</item>
-        <item>6 ft w cm</item>
-        <item>95 °F</item>
-        <item>20% zniżki na 80</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Londyn</item>
-    </string-array>
 
     <string name="unfinished">Zapytanie nie jest dokończone</string>
     <string name="unknown_word">Nieznane słowo</string>

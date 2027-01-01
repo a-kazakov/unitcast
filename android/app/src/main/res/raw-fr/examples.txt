@@ -1,0 +1,38 @@
+target: {a} en {b}
+1 5 pieds 3 pouces en cm
+1 37 degrés en fahrenheit
+1 5 miles en km
+1 80 mètres carrés en pieds carrés
+1 quatre-vingt-dix km en miles
+1 100 chevaux en kW
+1 2.5 litres en gallons
+1 combien de grammes dans une once
+1 combien de cm dans un pouce
+2 20 % de réduction sur 80 €
+2 cours du dollar
+2 20 dollars en euros
+3 20 % de 500
+3 1999 en chiffres romains
+3 racine carrée de 2
+3 100 divisé par 4
+4 quel jour tombe le 4 juillet 2030
+4 combien de jours en 2032
+4 dans 3 jours
+4 il y a 3 jours
+4 lundi prochain
+4 quelle heure est-il à Tokyo
+4 de 9h à 17h
+4 2 heures et demie en minutes
+4 dans 45 minutes
+4 12:00 Johannesburg
+4 7:30 Karâchi
+4 16:45 Hanoï
+4 9:00 Beyrouth
+4 15:00 Helsinki
+4 18:00 Dublin
+4 8:30 Quito
+4 20:00 Montréal
+5 100 jours en semaines et jours
+6 240 km à 60 km/h
+6 2000 kcal/jour en W
+7 96 € pour 4 personnes

@@ -1,0 +1,64 @@
+target: {a} u {b}
+1 100 km/h u m/s
+1 5 stopa i 11 inča u cm
+1 37 stupnjeva u fahrenheitima
+1 350 fahrenheita u celzijuse
+1 5 milja u km
+1 180 funti u kg
+1 180 °C u fahrenheite
+1 20 deka u gramima
+1 80 m2 u kvadratnim stopama
+1 2 hektara u četvornim metrima
+1 10 kubika u litrama
+1 150 KS u kW
+1 koliko grama ima funta
+1 koliko cm ima inč
+1 500 GB u MB
+1 2 deci u ml
+2 20% popusta na 80 €
+2 tečaj dolara
+2 20 dolara u eurima
+2 100 eura u dolarima
+2 50 funti u eurima
+2 100 bosanskih maraka u eurima
+2 15 posto od 2400 €
+3 20% od 500
+3 koliko posto je 20 od 80
+3 1999 rimskim brojevima
+3 korijen iz 16
+3 treći korijen iz 27
+3 sinus 30 stupnjeva
+3 2 na kvadrat
+3 deset puta tri plus dva
+3 200 uvećano za 15%
+4 koji je dan 4. srpnja 2030.
+4 koliko dana ima godina 2032
+4 za 3 dana
+4 prije 3 dana
+4 prije dva tjedna
+4 sljedeći ponedjeljak
+4 prošli petak
+4 koliko je sati u Tokiju
+4 koliko je sati u Zagrebu
+4 od 9:00 do 17:30
+4 dva i pol sata u minutama
+4 sat i pol u minutama
+4 pola sata u sekundama
+4 koliko minuta ima u satu
+4 za sat vremena
+4 za 45 minuta
+4 18:00 Nairobi
+4 8:30 Almaty
+4 20:00 Bangkok
+4 12:00 Bagdad
+4 7:30 Stockholm
+4 16:45 Fidži
+4 9:00 Quito
+5 100 dana u tjedne i dane
+6 240 km pri 80 km/h
+6 4 puta 5 m
+7 100 eura na 5 osoba
+7 15 eura na sat * 8 sati
+7 15 €/h za 90 min
+7 12 € po kg * 300 g
+7 3 kg po 2 eura

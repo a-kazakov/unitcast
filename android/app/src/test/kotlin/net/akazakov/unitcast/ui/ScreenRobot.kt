@@ -39,6 +39,7 @@ import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.UnitWord
+import net.akazakov.unitcast.data.Example
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.ui.theme.UnitcastTheme
 import org.junit.Assert.assertEquals
@@ -66,9 +67,16 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
         actions: ScreenActions = ScreenActions(),
         units: List<UnitWord> = unitsAt(result?.text.orEmpty()),
         history: List<HistoryEntry> = earlier,
+        examples: List<Example> = examples(),
     ) {
         this.keyboard = keyboard
-        state = ScreenState(result, history = history, units = units, languages = listOf(appLanguage()))
+        state = ScreenState(
+            result,
+            history = history,
+            units = units,
+            languages = listOf(appLanguage()),
+            examples = examples,
+        )
         field = TextFieldState(result?.text.orEmpty())
         rule.setContent {
             DeviceConfigurationOverride(DeviceConfigurationOverride.WindowInsets(insets())) {
@@ -201,4 +209,4 @@ internal fun SemanticsNodeInteractionsProvider.openPage(@StringRes name: Int) {
 }
 
 /** The language of the texts in this test. */
-private fun appLanguage(): String = RuntimeEnvironment.getApplication().getString(R.string.language)
+internal fun appLanguage(): String = RuntimeEnvironment.getApplication().getString(R.string.language)

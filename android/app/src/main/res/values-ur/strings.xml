@@ -33,15 +33,6 @@
 
     <string name="how_it_works">جو تبدیلی یا حساب کرنا ہو، اسے عام الفاظ میں لکھیں۔</string>
     <string name="try_this">مثلاً:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 فٹ میٹر میں</item>
-        <item>95 °F</item>
-        <item>80 پر 20% رعایت</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>شام 5 بجے دبئی</item>
-    </string-array>
 
     <string name="unfinished">ان پٹ نامکمل ہے</string>
     <string name="unknown_word">نامعلوم لفظ</string>

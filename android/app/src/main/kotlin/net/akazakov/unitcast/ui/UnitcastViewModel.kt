@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -28,24 +29,29 @@ import net.akazakov.unitcast.UnitcastApplication
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.ShownAnswer
+import net.akazakov.unitcast.data.Example
+import net.akazakov.unitcast.data.ExampleSource
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.data.UserData
 import java.time.LocalDate
 import java.time.ZoneOffset
+import kotlin.random.Random
 
 /** After this pause, an answered query enters the history. */
 internal const val RECORD_MILLIS = 1_500L
 
 private const val PICKS = "picks"
 private const val STAGE = "stage"
+private const val DRAW = "draw"
 
 class UnitcastViewModel(
     private val calculator: Calculator,
     private val userData: UserData,
     private val rates: Rates,
     private val languages: Languages,
+    private val examples: ExampleSource,
     private val saved: SavedStateHandle,
 ) : ViewModel() {
     private val input = MutableStateFlow(
@@ -57,6 +63,21 @@ class UnitcastViewModel(
 
     private val query = CurrentQuery(userData, saved)
 
+    /** Draws the examples. It is the same until the app starts again, even if Android ends the process in between. */
+    private val draw: Int = saved[DRAW] ?: Random.nextInt().also { saved[DRAW] = it }
+
+    /** How often the screen has become visible. The user may have chosen another language for the app since. */
+    private val starts = MutableStateFlow(0)
+
+    /** The other parts of the state do not wait for the languages. */
+    private val activeLanguages: Flow<List<String>?> =
+        languages.active.map<List<String>, List<String>?> { it }.onStart { emit(null) }
+
+    /** The files get ready while the languages are not known yet. */
+    private val drawnExamples: Flow<List<Example>?> =
+        combine(activeLanguages, starts) { active, _ -> examples.draw(active, draw).takeIf { active != null } }
+            .onStart { emit(null) }
+
     @OptIn(ExperimentalCoroutinesApi::class)
     val state: StateFlow<ScreenState> =
         combine(
@@ -64,9 +85,11 @@ class UnitcastViewModel(
             input.transformLatest { outcomes(it) }
                 .runningFold(ScreenState()) { state, outcome -> state.after(outcome) },
             userData.history,
-            // The other parts of the state do not wait for the languages.
-            languages.active.map<List<String>, List<String>?> { it }.onStart { emit(null) },
-        ) { state, history, languages -> state.copy(history = history, languages = languages) }
+            activeLanguages,
+            drawnExamples,
+        ) { state, history, languages, examples ->
+            state.copy(history = history, languages = languages, examples = examples)
+        }
             .stateIn(viewModelScope, SharingStarted.Eagerly, ScreenState())
 
     init {
@@ -132,6 +155,7 @@ class UnitcastViewModel(
     /** The screen is visible again: the time, the time zone and the rates may have changed. */
     fun onStart() {
         change(Input::again)
+        starts.update { it + 1 }
         viewModelScope.launch { rates.refresh(LocalDate.now(ZoneOffset.UTC)) }
     }
 
@@ -207,7 +231,7 @@ class UnitcastViewModel(
             initializer {
                 val services = application().services
                 with(services) {
-                    UnitcastViewModel(calculator, userData, rates, languages, createSavedStateHandle())
+                    UnitcastViewModel(calculator, userData, rates, languages, examples, createSavedStateHandle())
                 }
             }
         }

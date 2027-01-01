@@ -12,6 +12,8 @@ import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.URI
 import java.time.LocalDate
+import java.util.Currency
+import java.util.Locale
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.Executors
 
@@ -46,6 +48,16 @@ class RatesStoreTest {
 
         assertEquals(snapshotDate, rates.date)
         assertEquals(BigDecimal("0.93757826"), rates.perDollar("EUR"))
+    }
+
+    @Test
+    fun `the rates of the app have the currency of every country, even old ones that Android may still name`() {
+        val rates = store().current()
+        val current = Locale.getISOCountries()
+            .mapNotNull { Currency.getInstance(Locale.Builder().setRegion(it).build())?.currencyCode }
+        val old = listOf("ANG", "BGN", "BYR", "HRK", "MRO", "SLL", "STD", "VEF", "ZWL")
+
+        assertEquals(emptyList<String>(), (current + old).filter { rates.perDollar(it) == null })
     }
 
     @Test

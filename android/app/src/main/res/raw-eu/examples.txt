@@ -1,0 +1,46 @@
+target: {a} zenbat {b}
+1 5 oin 3 hazbete zentimetrotan
+1 37 gradu fahrenheitetan
+1 350 fahrenheit gradu celsiusetan
+1 5 milia kilometrotan
+1 1.80 m oinetan
+1 80 metro karratu oin karratutan
+1 180 libra kilotan
+1 kilo erdi gramotan
+1 2 tona kilotan
+1 hirurogeita hamabi kilo libratan
+1 100 zaldi kW-tan
+2 80 € gehi %21
+2 dolarraren kanbio tasa
+2 20 dolar eurotan
+2 20 libera eurotan
+3 500en %20
+3 20 80ren zer ehuneko da
+3 1999 zenbaki erromatarretan
+3 16ren erro karratua
+3 27ren erro kubikoa
+3 hamar bider hiru gehi bi
+4 2030eko uztailaren 4a zein egun
+4 3 egun barru
+4 duela 3 egun
+4 hurrengo astelehenean
+4 zer ordu da New Yorken
+4 9:00etatik 17:30era
+4 ordu erdi segundotan
+4 ordu bat minututan
+4 1:30 minututan
+4 90 minutu ordutan
+4 45 minutu barru
+4 15:00 Johannesburgo
+4 18:00 Kolombo
+4 8:30 Manila
+4 20:00 Teheran
+4 12:00 Varsovia
+4 7:30 Dublin
+4 16:45 Quito
+4 9:00 San Frantzisko
+5 100 egun astetan eta egunetan
+6 3 orduz 80 km/h
+6 2000 kcal/egun zenbat W
+7 15 euro orduko * 8 ordu
+7 12 €/kg * 300 g

@@ -95,7 +95,7 @@ private fun HistoryRow(entry: HistoryEntry, onClick: () -> Unit) {
             .padding(horizontal = 20.dp),
     ) {
         Text(
-            entry.text.inPosterFont(),
+            ShownText(entry.text).text.inPosterFont(),
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,
             style = MaterialTheme.typography.titleLarge.directedAs(entry.text),

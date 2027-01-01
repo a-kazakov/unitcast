@@ -42,6 +42,8 @@ class ShownTextTest {
             "11:00 م London, Ontario" to "11:00_>م >London, Ontario",
             "8 fl oz (US ounces) م" to "8 >fl oz >(US ounces) >م",
             "−5 km" to "−5 km",
+            // A sign stays before its letters.
+            "20 °C كم °+arcmin" to "20 ><°C >كم ><°+arcmin",
         ).forEach { (line, shown) ->
             val marked = ShownText(line).text.replace('\u200e', '<').replace('\u200f', '>').replace('\u00a0', '_')
             assertEquals(shown, marked)

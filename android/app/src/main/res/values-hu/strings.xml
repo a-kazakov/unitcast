@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Írjon be egy átváltást vagy számítást egyszerű szavakkal.</string>
     <string name="try_this">Például:</string>
-    <string-array name="examples">
-        <item>100 €</item>
-        <item>6 láb cm-ben</item>
-        <item>95 °F</item>
-        <item>80-ból 20% kedvezmény</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 London</item>
-    </string-array>
 
     <string name="unfinished">A kifejezés nincs befejezve</string>
     <string name="unknown_word">Ismeretlen szó</string>

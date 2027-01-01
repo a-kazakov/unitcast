@@ -1,0 +1,45 @@
+target: {a} sa {b}
+1 5 feet 6 inches sa cm
+1 37 celsius sa fahrenheit
+1 98.6°F sa celsius
+1 5 milya sa km
+1 150 pounds sa kilo
+1 isa't kalahating litro sa ml
+1 80 metro kuwadrado sa sqft
+1 2 ektarya sa sqm
+1 dalawampu't limang kilo sa libra
+1 ilang gramo ang isang libra
+1 ilang cm sa isang pulgada
+2 1500 piso na may 20% discount
+2 palitan ng dolyar
+3 20% ng 500
+3 ilang porsyento ng 80 ang 20
+3 1999 sa Roman numerals
+3 square root ng 16
+3 sangkatlo ng 300
+3 100 hati sa 4
+3 20% off sa 1500
+4 anong araw ang Hulyo 4, 2030
+4 ilang araw sa 2032
+4 3 araw ang nakalipas
+4 3 araw mula ngayon
+4 susunod na Lunes
+4 oras sa New York ngayon
+4 3 pm oras sa Maynila
+4 alas-tres ng hapon sa Dubai
+4 kalahating oras sa minuto
+4 2 at kalahating oras ilang minuto
+4 45 minuto mula ngayon
+4 20:00 Kinshasa
+4 12:00 Tashkent
+4 7:30 Jakarta
+4 16:45 Amman
+4 9:00 Helsinki
+4 15:00 Reykjavik
+4 18:00 Lungsod ng Lima
+4 8:30 Chicago
+5 100 araw sa linggo at araw
+6 240 km sa takbong 80 kph
+6 2000 kcal/araw sa W
+7 120 pesos kada kilo * 3 kilo
+7 1200 piso para sa 4 na tao
