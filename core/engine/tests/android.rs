@@ -333,10 +333,13 @@ fn examples_have_the_right_answer_in_every_language() {
                 issues.push(format!("{code} {text}: {answer}"));
             }
             let side = 1 + (index + turn) % 2;
-            let text = with_separator(line, foreign.locale.decimal_separator);
-            let actual = first_answer(&engines[side], &text, &foreign);
+            let abroad = with_separator(line, foreign.locale.decimal_separator);
+            let actual = first_answer(&engines[side], &abroad, &foreign);
             if actual != answer {
-                issues.push(format!("{:?} {text}: {actual}, not {answer}", setups[side]));
+                issues.push(format!(
+                    "{:?} {abroad}: {actual}, not {answer}",
+                    setups[side]
+                ));
             }
             for day in DAYS.iter().filter(|_| *group == '4') {
                 let mut r = x.request.clone();

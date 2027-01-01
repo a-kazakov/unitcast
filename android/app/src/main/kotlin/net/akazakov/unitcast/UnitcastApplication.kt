@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.first
 import net.akazakov.unitcast.bindings.languageFor
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.EngineCalculator
-import net.akazakov.unitcast.calculation.localUnits
 import net.akazakov.unitcast.data.CoreUsage
 import net.akazakov.unitcast.data.ExampleFiles
 import net.akazakov.unitcast.data.ExampleSource
@@ -65,8 +64,7 @@ class Services(
     )
     val languages = Languages(userData, languageOf, { keyboardTags(application) }, ::systemTags)
 
-    val examples: ExampleSource =
-        examples ?: ExampleFiles(application) { home -> localUnits(home, rates.current()).firstOrNull() }
+    val examples: ExampleSource = examples ?: ExampleFiles(application)
 
     val calculator: Calculator = calculatorFor?.invoke(languages, userData) ?: EngineCalculator(
         scope,

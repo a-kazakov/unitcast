@@ -7,6 +7,7 @@ import android.os.LocaleList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.calculation.currencyOf
 import net.akazakov.unitcast.calculation.symbolsOf
 import java.util.Locale
 
@@ -19,8 +20,8 @@ fun interface ExampleSource {
 /** Reads the examples from the files in `raw`, one for each language, and keeps the last ones that it has drawn. */
 internal class ExampleFiles(
     private val context: Context,
-    /** The currency of the country of this locale, if there are rates for it. Only called off the main thread. */
-    private val currencyOf: (Locale) -> String?,
+    /** There are rates for the currencies of all countries, so the examples do not wait until the rates are read. */
+    private val currencyOfHome: (Locale) -> String? = ::currencyOf,
 ) : ExampleSource {
     @Volatile
     private var last: Pair<Draw, List<Example>>? = null
@@ -58,7 +59,7 @@ internal class ExampleFiles(
             resources.linesOf(R.raw.shared_examples),
             resources.linesOf(R.raw.examples),
             symbolsOf(draw.format).decimalSeparator,
-        ).draw(draw.number, currencyOf(draw.home))
+        ).draw(draw.number, currencyOfHome(draw.home))
     }
 
     private fun resourcesIn(language: String): Resources {
