@@ -15,10 +15,14 @@ pub struct LanguageFiles {
     pub places: &'static str,
 }
 
-const LANGUAGES: &[LanguageFiles] = include!(concat!(env!("OUT_DIR"), "/files.rs"));
+// Keep one copy of the embedded data across code generation units.
+#[inline(never)]
+fn tables() -> &'static [LanguageFiles] {
+    include!(concat!(env!("OUT_DIR"), "/files.rs"))
+}
 
 pub fn language_codes() -> impl Iterator<Item = &'static str> {
-    LANGUAGES.iter().map(|f| f.code)
+    tables().iter().map(|f| f.code)
 }
 /// Return the supported primary language for a BCP 47 tag, including legacy aliases.
 pub fn language_code(tag: &str) -> Option<&'static str> {
@@ -32,7 +36,7 @@ pub fn language_code(tag: &str) -> Option<&'static str> {
         .next()
 }
 pub fn language_files(code: &str) -> Result<&'static LanguageFiles> {
-    LANGUAGES
+    tables()
         .iter()
         .find(|f| f.code == code)
         .ok_or(Error::UnknownLanguage)
