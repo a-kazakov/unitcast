@@ -1142,3 +1142,38 @@ fn case_and_rate_filters_preserve_other_local_meanings() {
         assert!(has(keep) && !has(omit), "{language}: {:?}", value.menus);
     }
 }
+
+#[test]
+fn numbers_and_articles_cannot_replace_a_working_conversion_connector() {
+    let r = request("en");
+    for (language, text, marker) in [
+        ("da", "250 cal to joules", "to"),
+        ("nb", "5 km to ft in cm", "to"),
+        ("ca", "5 milles a quilòmetres", "a"),
+        ("gl", "5 millas a quilómetros", "a"),
+        ("gl", "cantos ml ten unha cunca", "ten"),
+    ] {
+        for pair in [["en", language], [language, "en"]] {
+            let answer = engine(&pair, "en").answer(text, &r);
+            assert!(answer.parsed.unwrap().text.contains('→'), "{pair:?} {text}");
+            assert!(
+                answer
+                    .menus
+                    .iter()
+                    .all(|m| m.span.text(text) != Some(marker)),
+                "{pair:?} {text}: {:?}",
+                answer.menus
+            );
+        }
+    }
+    let e = engine(&["en", "ca"], "en");
+    assert_eq!(
+        e.answer("5 miles a minute", &r).parsed.unwrap().text,
+        "5 miles/minute"
+    );
+    let e = engine(&["en", "da"], "en");
+    assert_eq!(
+        e.answer("2 days two hours", &r).parsed.unwrap().text,
+        "2 days + 2 hours"
+    );
+}

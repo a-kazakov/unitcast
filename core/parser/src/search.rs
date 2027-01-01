@@ -500,7 +500,7 @@ impl Parser {
                             {
                                 continue;
                             }
-                            let options = term.options(self, reading);
+                            let options = term.options(self, reading, &tree);
                             if options.len() > 1 {
                                 ambiguous_words.push(AmbiguousWord {
                                     span: term.token.span,
@@ -1339,7 +1339,15 @@ impl Term {
             .iter()
             .position(|a| a.reading.as_ref() == Some(wanted))
     }
-    fn options(&self, parser: &Parser, selected: &Reading) -> Vec<Reading> {
+    fn options(&self, parser: &Parser, selected: &Reading, tree: &Node) -> Vec<Reading> {
+        // After a complete amount, a choice of numeral or article
+        // does not disable a compatible conversion in another language.
+        let converting = matches!(
+            tree.kind,
+            Expr::Convert(_, Target::Unit(_) | Target::Units(_), _)
+        ) && self.options.iter().any(|a| {
+            a.reading.as_ref() == Some(selected) && a.has(|r| matches!(r, Production::Target))
+        });
         // A language's grammatical reading represents all its roles in
         // this position. Only another language that knows it solely as
         // a unit can introduce a competing unit reading.
@@ -1380,6 +1388,16 @@ impl Term {
                     continue;
                 }
                 match (selected, r) {
+                    (Reading::Word(_), Reading::Word(_))
+                        if converting
+                            && (option.number_word().is_some()
+                                || option.has(|r| matches!(r, Production::ImpliedOne)))
+                            && !option.has(|r| {
+                                matches!(r, Production::Target | Production::Infix(..))
+                            }) =>
+                    {
+                        continue;
+                    }
                     (Reading::Word(_), Reading::Unit(_))
                         if !option.list_member && option.languages.is_subset(&word_languages)
                             || option
