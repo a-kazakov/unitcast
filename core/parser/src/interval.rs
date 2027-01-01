@@ -159,18 +159,6 @@ impl Reader<'_> {
         }
         self.moment_operation(Operator::Subtract, right, left)
     }
-    pub(super) fn elapsed_clock(&mut self, value: &Value) -> Result<Option<Value>> {
-        if let Expr::Time(_, None) = &value.node.kind
-            && !value.explicit_half
-            && !value.shifted
-            && let Some(fields) = &value.elapsed_fields
-        {
-            return self
-                .duration(value.span(), fields.as_slice(), false)
-                .map(Some);
-        }
-        Ok(None)
-    }
     pub fn moment_operation(
         &mut self,
         operator: Operator,
@@ -192,24 +180,6 @@ impl Reader<'_> {
             .ok_or_else(|| incompatible(span))?
             .dimension
             .clone();
-        // A clock followed by a duration normally shifts a moment.
-        // A duration target makes the clock itself elapsed time.
-        if matches!(operator, Operator::Add | Operator::Subtract)
-            && right.shape.dim == duration
-            && left.elapsed_fields.is_some()
-            && self.elapsed_target()
-            && let Some(elapsed) = self.elapsed_clock(&left)?
-        {
-            return self.binary(operator, elapsed, right);
-        }
-        // A bare clock added to a time, or added to or subtracted
-        // from a duration, can only be elapsed time.
-        if (operator == Operator::Add && left.moment()
-            || matches!(operator, Operator::Add | Operator::Subtract) && left.shape.dim == duration)
-            && let Some(elapsed) = self.elapsed_clock(&right)?
-        {
-            return self.binary(operator, left, elapsed);
-        }
         if operator == Operator::Add && right.moment() {
             std::mem::swap(&mut left, &mut right)
         }

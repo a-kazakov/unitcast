@@ -87,8 +87,12 @@ fn enclosing_arithmetic_can_require_elapsed_clocks() {
     let mut r = request("en");
     r.now = "2026-12-29T16:00:00Z".parse().unwrap();
     for (query, expected) in [
+        ("from 9:00 + 30 minutes until 5 pm in hours", "7.5 h"),
+        ("12:00 + 2 hours - 1 pm in minutes", "60 min"),
         ("1:30 + 20 min + 10 min in minutes", "120 min"),
         ("1:30 + 0:30", "2 h"),
+        ("1:30 + 0:30 in hours", "2 h"),
+        ("9:00 + 1:30 in UTC", "December 29, 2026, 6:30 pm UTC"),
         ("(1:30 + 0:30) / 2", "1 h"),
         ("(1:30 + 0:30) * 2", "4 h"),
         ("10 km in (0:45 + 0:15)", "10 km/h"),

@@ -1,5 +1,11 @@
 //! A colon can join fields of a clock reading or of a duration.
-use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
+use crate::{
+    algebra::*,
+    grammar::{ClockReading, Reader},
+    lexicon::Sense,
+    search::Result,
+    *,
+};
 use Production::*;
 use jiff::civil::Time;
 use std::ops::Add;
@@ -122,35 +128,6 @@ impl Reader<'_> {
             .get(id)
             .zip(data.units.get(&data.clock))
             .is_some_and(|(first, clock)| first.dimension == clock.dimension)
-    }
-
-    // A duration target measures the whole sum. Ignore targets of
-    // nested operands and stop at the next argument of a function.
-    pub(super) fn elapsed_target(&self) -> bool {
-        let mut depth = 0usize;
-        for (offset, word) in self.words.iter().skip(self.at).enumerate() {
-            match word.token.text.as_str() {
-                "(" => depth = depth.saturating_add(1),
-                ")" => depth = depth.saturating_sub(1),
-                "," | ";" if depth == 0 => break,
-                _ if depth != 0 => continue,
-                _ => {
-                    let target = if word.alt.has(|r| matches!(r, TargetForm)) {
-                        offset
-                    } else if word.token.text == "→"
-                        || word.alt.has(|r| matches!(r, Production::Target))
-                    {
-                        offset.saturating_add(1)
-                    } else {
-                        continue;
-                    };
-                    return self
-                        .unit_after(target)
-                        .is_some_and(|unit| self.starts_with_duration(unit));
-                }
-            }
-        }
-        false
     }
 
     fn clock_mark(&self) -> Option<bool> {
@@ -695,9 +672,20 @@ impl Reader<'_> {
                         .and_then(|i| self.words.get(i))
                         .is_some_and(|v| v.alt.unit.is_some())
         });
+        let ambiguous = open
+            && !day_adjacent
+            && !ending_interval
+            && !interval
+            && previous.is_none_or(|w| w.token.value().is_none());
+        // With two bare clocks, a sum normally measures elapsed time.
+        // A named destination instead requires a shift of the first clock.
+        let shifting = self.shift_operand == Some(saved)
+            && (destination || self.clocks != ClockReading::Ambiguous);
         let elapsed = open
             && !day_adjacent
-            && (hour >= 24
+            && (shifting
+                || self.clocks == ClockReading::Elapsed && ambiguous
+                || hour >= 24
                 || slash
                 || self.word().is_some_and(|w| w.multiplies())
                 || !interval && self.has(|p| matches!(p, WholeSums))
@@ -750,12 +738,8 @@ impl Reader<'_> {
         let time =
             clock(hour, minute, second).ok_or_else(|| error(Reason::InvalidNumber, clock_span))?;
         let mut value = Value::new(Expr::Time(time, zone), clock_span, Shape::of(Kind::Time));
-        if open && !day_adjacent {
-            value.elapsed_fields = Some(Box::new([
-                integer(i64::from(hour)),
-                integer(i64::from(minute)),
-                seconds.unwrap_or_default(),
-            ]));
+        if ambiguous {
+            self.clocks = ClockReading::Ambiguous;
         }
         // With a place already named before the clock, the place
         // after it is a destination outside the clock's source span.

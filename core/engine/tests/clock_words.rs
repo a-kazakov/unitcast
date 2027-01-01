@@ -580,7 +580,8 @@ fn bare_colon_fields_can_shift_a_clock_or_complete_a_duration() {
     let e = engine(&["en"], "en");
     let r = request("en");
     for (text, expected) in [
-        ("9:00 + 1:30", "December 29, 2026, 10:30 am Pacific"),
+        ("9:00 + 1:30", "10.5 h"),
+        ("9:00 + 90 min", "December 29, 2026, 10:30 am Pacific"),
         ("9 am + 1:30", "December 29, 2026, 10:30 am Pacific"),
         ("3 hours + 1:30 in minutes", "270 min"),
     ] {

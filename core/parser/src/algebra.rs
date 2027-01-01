@@ -46,8 +46,6 @@ pub(crate) struct Value {
     pub shifted_prefix: bool,
     pub whole_day: bool,
     pub explicit_half: bool,
-    /// A bare clock can still be a duration. Only moments drop subsecond digits.
-    pub elapsed_fields: Option<Box<[Fraction; 3]>>,
     pub inferred: Option<Inferred>,
 }
 pub(crate) fn error(reason: Reason, span: Span) -> ParseError {
@@ -72,7 +70,6 @@ impl Value {
             shifted_prefix: false,
             whole_day: false,
             explicit_half: false,
-            elapsed_fields: None,
             inferred: None,
         }
     }

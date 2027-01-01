@@ -22,7 +22,16 @@ impl WordAt<'_> {
                 .any(|s| matches!(s, Sense::Operator(Operator::Multiply)))
     }
 }
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum ClockReading {
+    Moment,
+    Ambiguous,
+    Elapsed,
+}
+
 pub(crate) struct Reader<'a> {
+    pub(super) clocks: ClockReading,
+    pub(super) shift_operand: Option<usize>,
     pub parser: &'a Parser,
     pub query: &'a Query,
     pub words: Vec<WordAt<'a>>,
@@ -42,6 +51,8 @@ pub(crate) struct Reader<'a> {
 impl<'a> Reader<'a> {
     pub fn new(parser: &'a Parser, query: &'a Query, words: Vec<WordAt<'a>>) -> Self {
         Self {
+            clocks: ClockReading::Moment,
+            shift_operand: None,
             parser,
             query,
             words,
@@ -125,6 +136,16 @@ impl<'a> Reader<'a> {
                 .is_err_and(|e| e.reason == Reason::TooComplex)
         {
             return first;
+        }
+        // A bare clock can measure elapsed time. Only retry if one
+        // was actually read and the enclosing expression failed.
+        if self.clocks == ClockReading::Ambiguous {
+            let mut other = Self::new(self.parser, self.query, self.words.clone());
+            other.clocks = ClockReading::Elapsed;
+            if let Ok(result) = other.read_sentence() {
+                self.literal_units = other.literal_units;
+                return Ok(result);
+            }
         }
         // When ordinary precedence fails, let one relation take a
         // complete sum or read an implicit factor as a list argument.
@@ -732,6 +753,19 @@ impl<'a> Reader<'a> {
                     let product = self.binary(operator, left, scalar)?;
                     left = self.target(product, true)?;
                     continue;
+                }
+                // A moment can only be increased by a duration. A
+                // subtraction from a duration also needs elapsed fields.
+                if operator == Operator::Add && left.moment()
+                    || operator == Operator::Subtract
+                        && self
+                            .parser
+                            .data
+                            .units
+                            .get(&self.parser.data.clock)
+                            .is_some_and(|clock| clock.dimension == left.shape.dim)
+                {
+                    self.shift_operand = Some(self.at);
                 }
                 let mut rhs = self.expression(precedence.saturating_add(1))?;
                 // A discount without its own price is the remaining
@@ -1421,6 +1455,7 @@ impl<'a> Reader<'a> {
         let mut probe = Self::new(self.parser, self.query, self.words.clone());
         probe.at = self.at;
         probe.depth = self.depth.saturating_add(1);
+        probe.clocks = self.clocks;
         probe.probing_rate = true;
         probe.alternate_scope = self.alternate_scope;
         let rate = probe
