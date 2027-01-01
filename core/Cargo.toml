@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["number", "catalog", "parser", "rules", "history", "engine", "converter"]
+members = ["number", "catalog", "parser", "rules", "history", "engine", "converter", "evaluator", "architecture"]
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
