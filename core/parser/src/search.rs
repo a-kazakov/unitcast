@@ -412,6 +412,13 @@ impl Parser {
                                 .options
                                 .get(chosen)
                                 .is_some_and(|o| o.reading == a.reading);
+                    // A single picked reading may allow different
+                    // grammatical roles. Keep their relative costs.
+                    if let Some(first) = term.options.get(chosen)
+                        && first.reading == a.reading
+                    {
+                        cost = cost.saturating_add(a.cost.saturating_sub(first.cost));
+                    }
                 } else {
                     cost = cost.saturating_add(a.cost);
                     if a.correction && a.has(|p| matches!(p, Production::RangeMiddle)) {
@@ -507,7 +514,13 @@ impl Parser {
                         let readings = group
                             .iter()
                             .filter_map(|&i| term.options.get(i)?.reading.clone());
-                        if written_target(&tree, term.token.span) {
+                        // A conversion particle can also put this unit in
+                        // the denominator, preserving the same choice.
+                        if written_target(&tree, term.token.span)
+                            || !term.token.space
+                                && matches!(&tree.kind, Expr::Quantity(_, units) | Expr::PerUnit(_, units)
+                                    if units.iter().any(|u| u.exponent < 0 && u.span == term.token.span))
+                        {
                             targets
                                 .entry(term.token.span)
                                 .or_default()

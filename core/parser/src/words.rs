@@ -372,20 +372,27 @@ impl Parser {
             .iter()
             .find(|o| o.has(|r| matches!(r, Production::Target)))
         else {
-            // In one language only, a rate word may also join two
-            // descending amounts. Record that language if the join wins.
+            // The shared rate reading has the same grammar in both
+            // languages. A descending pair may take the extra conjunction
+            // in one of them. Count it as a correction only if the other
+            // language was preferred.
+            let rate = |o: &Alternative| o.has(|r| matches!(r, Production::LeadingRate));
             if let Some(cost) = options
                 .iter()
-                .filter(|o| o.has(|r| matches!(r, Production::LeadingRate)))
+                .filter(|o| rate(o) && !o.multiple)
                 .map(|o| o.cost)
                 .min()
             {
                 for option in options {
-                    if option.cost > cost
-                        && option.multiple
-                        && option.has(|r| matches!(r, Production::TargetList))
-                    {
-                        option.correction = true;
+                    if option.multiple && option.has(|r| matches!(r, Production::TargetList)) {
+                        option.correction = option.cost > cost;
+                        // A descending sum keeps one dimension, while a
+                        // quotient of like units has none. Prefer the join
+                        // within the language that offers both.
+                        option.cost = option.cost.saturating_sub(100);
+                    } else if option.multiple && rate(option) {
+                        option.multiple = false;
+                        option.cost = option.cost.saturating_add(1);
                     }
                 }
             }

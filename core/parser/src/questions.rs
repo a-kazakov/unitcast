@@ -122,11 +122,12 @@ impl Reader<'_> {
         let division =
             separator.token.text == "/" || separator.alt.has(|p| matches!(p, UnitQuestion));
         let after = self.get(offset.saturating_add(2));
-        // An article shared with a conversion word can divide two
+        // An article or attached conversion particle can divide two
         // bare units when they are not convertible to one another.
         if self.at == 0
             && !asking
-            && separator.alt.has(|p| matches!(p, ImpliedOne))
+            && (separator.alt.has(|p| matches!(p, ImpliedOne))
+                || separator.alt.has(|p| matches!(p, JoinUnits)) && after.is_some_and(|w| !w.space))
             && self.converts(separator.token)
             && after.is_some_and(|w| w.alt.unit.is_some())
             && self.get(3).is_none()

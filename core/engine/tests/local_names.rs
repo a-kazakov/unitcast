@@ -1304,3 +1304,47 @@ fn a_side_connector_can_multiply_an_implicit_angle_by_a_unit() {
         );
     }
 }
+
+#[test]
+fn the_same_rate_word_can_join_descending_amounts_in_another_language() {
+    for (active, parsed, learned) in [
+        (["fil", "en"], "2 weeks + 8 hours", false),
+        (["en", "fil"], "2 weeks ÷ 8 hours", true),
+    ] {
+        let e = engine(&active, "en");
+        let r = request("en");
+        let simple = e.answer("2 weeks at 8 hours", &r);
+        assert_eq!(simple.parsed.unwrap().text, parsed);
+        assert_eq!(simple.menus[0].options.len(), 2);
+        assert!(
+            simple.menus[0]
+                .options
+                .iter()
+                .any(|o| o.name == "2 weeks + 8 hours")
+        );
+        let grouped = e.answer("2 weeks at 8 hours/1 day", &r);
+        assert_eq!(grouped.parsed.unwrap().text, "(2 weeks + 8 hours) ÷ 1 day");
+        assert_eq!(grouped.languages.iter().any(|l| l == "fil"), learned);
+        let rate = e.answer("100 m at 10 m/s", &r);
+        assert_eq!(rate.parsed.unwrap().text, "100 meters ÷ 10 meters/second");
+        assert_eq!(rate.menus.len(), 1);
+        assert_eq!(rate.readings[0].reading, "1*meter^1");
+    }
+}
+
+#[test]
+fn a_prefix_that_can_also_mean_per_keeps_the_denominator_readings() {
+    let e = engine(&["he"], "en");
+    for (query, span) in [("1 kg בפאונד", "6:11"), ("קילו אחד בפאונד", "10:15")]
+    {
+        let mut r = request("en");
+        let a = e.answer(query, &r);
+        assert_eq!(a.parsed.unwrap().text, "1 kilogram → pounds");
+        assert_eq!(a.readings.len(), 1);
+        assert_eq!(a.readings[0].reading, "1*pound^1");
+        r.picks
+            .push(unitcast::Pick::decode(&format!("{span}:1*GBP^1")).unwrap());
+        assert_eq!(e.answer(query, &r).parsed.unwrap().text, "1 kilogram/GBP");
+    }
+    assert!(e.answer("1 kg פאונד", &request("en")).readings.is_empty());
+}
