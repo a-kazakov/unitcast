@@ -72,3 +72,6 @@ sinus 30 gradus | sin(30 degrees)
 80 ga 20% chegirma | 80 − 20% × 80
 9 dan 17 gacha | 17:00 − 9:00
 2 soat yarim daqiqaga | 2 hours + 0,5 hours → minutes
+19:30 ga necha soat qoldi | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
+1 yanvargacha necha kun qoldi | January 1, 2027 − December 30, 2026 → days
+19:30 gacha qancha soat qoldi | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours

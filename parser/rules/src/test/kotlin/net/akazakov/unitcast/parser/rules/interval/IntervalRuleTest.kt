@@ -70,6 +70,7 @@ class IntervalRuleTest {
             "from 17 to 8" to "Dudeka 30, 2026, 8:00 early home − Dudeka 29, 2026, 5:00 late home",
             "9 until 17 gise" to "5:00 late − 9:00 early",
             "8.15 until 16.45 gise" to "4:45 late − 8:15 early",
+            "horo 9 until 17 gise" to "5:00 late − 9:00 early",
             "from 9.00 to 05.00" to "Dudeka 30, 2026, 5:00 early home − Dudeka 29, 2026, 9:00 early home",
         )
         assertFailures(

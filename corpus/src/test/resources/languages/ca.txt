@@ -70,3 +70,5 @@ deu per tres | 10 × 3
 2 hores i mitja quants minuts són | 2 hours + 0,5 hours → minutes
 10 g per 100 g | 10 grams ÷ 100 grams
 5 mg per 1 kg | 5 milligrams ÷ 1 kilogram
+10 grams per cent grams | 10 grams ÷ 100 grams
+5 mg per un kg | 5 milligrams ÷ 1 kilogram

@@ -66,5 +66,14 @@ saat 9'dan 17'ye kadar | 17:00 − 9:00
 1:30 dakikaya | 1 hour + 30 minutes → minutes
 saat 9-17 kaç saat | 17:00 − 9:00 → hours
 100 km 2 saatte | 100 kilometers ÷ 2 hours
-25 aralığa kaç gün kaldı | December 25, 2027 − December 30, 2026
+25 aralığa kaç gün kaldı | December 25, 2027 − December 30, 2026 → days
 1 ocakta | January 1, 2027
+19:30'a kaç saat kaldı | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
+19:30 kaç saat kaldı | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
+31 Aralığa kaç saat kaldı | December 31, 2026 − December 30, 2026 → hours
+1 ocağa kaç hafta kaldı | January 1, 2027 − December 30, 2026 → weeks
+1 milde kaç km var | 1 mile → kilometers
+saat 9'dan 17'ye | 17:00 − 9:00
+09:00-17:00 kaç saat var | 17:00 − 9:00 → hours
+1 Ocak'tan 3 Ocak'a kadar kaç gün var | January 3, 2027 − January 1, 2027 → days
+bir buçuk kiloda kaç gram var | 1,5 kilograms → grams

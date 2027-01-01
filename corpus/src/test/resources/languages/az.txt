@@ -66,4 +66,13 @@ sinus 30 dərəcə | sin(30 degrees)
 80 üçün 20% endirim | 80 − 20% × 80
 9-dan 17-yə qədər | 17:00 − 9:00
 2 saat yarım dəqiqəyə | 2 hours + 0,5 hours → minutes
-25 dekabra neçə gün qalıb | December 25, 2027 − December 30, 2026
+25 dekabra neçə gün qalıb | December 25, 2027 − December 30, 2026 → days
+19:30-a neçə saat qalıb | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
+19:30-a neçə dəqiqə qalıb | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → minutes
+19:30 neçə saat qalıb | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
+19:30-a əlavə 1 saat | December 30, 2026, 19:30 Berlin + 1 hour
+yanvarın 1-nə neçə həftə qalıb | January 1, 2027 − December 30, 2026 → weeks
+19:30-a qədər nece saat qalıb | December 30, 2026, 19:30 Berlin − December 30, 2026, 19:00 Berlin → hours
+1 gündə neçə saat var | 1 day → hours
+1 saat yarımda neçə dəqiqə var | 1 hour + 0,5 hours → minutes
+1 kilo yarımda neçə qram var | 1 kilogram + 0,5 kilograms → grams

@@ -57,3 +57,4 @@ descuento 20% de 80 | 80 − 20% × 80
 5 millas cuántos kilómetros son | 5 miles → kilometers
 2 horas y media cuántos minutos son | 2 hours + 0,5 hours → minutes
 10 g por 100 g | 10 grams ÷ 100 grams
+5 € por un kilo | 5 EUR ÷ 1 kilogram

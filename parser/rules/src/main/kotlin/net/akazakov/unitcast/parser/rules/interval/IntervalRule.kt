@@ -45,6 +45,7 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
  * | `from 9 to 17`, `9 until 17 until-after` | the same; from an hour after 12, both are times of the whole day |
  * | `until b` and a unit before it, at the beginning | b − now, in this unit; a time of day is the next one |
  * | `until b` at the beginning, `b until-after` | b − now; a time of day is the next one |
+ * | `b how-many unit until-after` | the same in this unit |
  * | `a - b`, two times of day without a zone, a before b | b − a |
  *
  * If both are times of day without a zone and b is before a, b is on the next day. Two equal times are no
@@ -82,8 +83,17 @@ public object IntervalRule : ContextRule {
             LiteralPart(setOf(until), ::readFromNow),
             LiteralPart(setOf(until), ::readUntil),
             LiteralPart(emptySet(), ::readInUnit),
-            PostfixPart(untilAfter, PostfixLevel.Neighbour) { context, operand, word ->
-                if (operand.type.isMoment) context.untilNext(operand, word) else null
+            PostfixPart(untilAfter, PostfixLevel.Neighbour, isAfterQuestion = true) { context, operand, word ->
+                when {
+                    operand.isNow(context) -> null
+
+                    operand.type.isMoment -> context.untilNext(operand, word)
+
+                    // Some languages say it twice: "until b how many zorks are left".
+                    operand.isBetweenMoments() -> Outcome.Accepted(operand)
+
+                    else -> null
+                }
             },
         )
 
@@ -151,11 +161,12 @@ public object IntervalRule : ContextRule {
         }
     }
 
-    /** Two numbers, each with its word behind it. */
+    /** Two numbers, each with its word behind it, and perhaps one for the hour before them. */
     private fun readMarkedHours(scope: LiteralScope): List<LiteralMatch> {
-        val middle = scope.roleAt(scope.start + 1, until)?.end
+        val start = scope.roleAt(scope.start, oclockBefore)?.takeIf { it.value == null }?.end ?: scope.start
+        val middle = scope.roleAt(start + 1, until)?.end
         val end = middle?.let { scope.roleAt(it + 1, untilAfter)?.end } ?: return emptyList()
-        val (first, last) = listOf(scope.start, middle).map(scope::token)
+        val (first, last) = listOf(start, middle).map(scope::token)
         val time = if (first is Token.Number && last is Token.Number) {
             betweenHours(scope.context.moments, first.toOperand(), last.toOperand())
         } else {
@@ -192,6 +203,9 @@ public object IntervalRule : ContextRule {
 }
 
 private fun Token.Number.toOperand() = Operand(NumberLiteral(value, digits, span), ValueType.Number)
+
+private fun Operand.isNow(context: RuleContext): Boolean =
+    (node as? Moment)?.let { it.zone to it.dateTime } == context.here to context.now.toLocalDateTime()
 
 /** The time from now, or from today before a day, to the next [end], for the word at [span]. */
 private fun RuleContext.untilNext(end: Operand, span: Span): Outcome {

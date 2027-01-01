@@ -726,6 +726,8 @@
 {"id": "20-42", "domain": "price per unit", "query": "3 people + 2 items", "expect": "error", "error": "incompatible_units", "note": "counted things do not add to each other"}
 {"id": "20-43", "domain": "price per unit", "query": "5 users in people", "expect": "error", "error": "incompatible_units", "note": "user and person are separate dimensions"}
 {"id": "20-44", "domain": "price per unit", "query": "3 pizzas / 8 people", "expect": "error", "error": "unknown_word", "note": "person is counted, pizza is not a unit"}
+{"id": "20-45", "domain": "price per unit", "query": "5 usd per one kg", "expect": "ok", "parsed": "5 USD ÷ 1 kilogram", "value": "5", "unit": "USD/kg", "note": "one is a number, not the currency ONE"}
+{"id": "20-46", "domain": "price per unit", "query": "20 usd per an hour", "expect": "ok", "parsed": "20 USD ÷ 1 hour", "value": "20", "unit": "USD/h", "note": "an is no unit before another one"}
 {"id": "21-01", "domain": "percent discounts and surcharges", "query": "35% off 120", "expect": "ok", "parsed": "120 − 35% × 120", "value": "78", "unit": "", "note": "plain numbers"}
 {"id": "21-02", "domain": "percent discounts and surcharges", "query": "15% of 80", "expect": "ok", "parsed": "15% × 80", "value": "12", "unit": "", "note": "of is the part, not the discount"}
 {"id": "21-03", "domain": "percent discounts and surcharges", "query": "20 percent off $59.99", "expect": "ok", "parsed": "59.99 USD − 20% × 59.99 USD", "value": "47.992", "unit": "USD", "note": "percent as a word; no rounding to cents"}

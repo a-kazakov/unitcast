@@ -62,3 +62,4 @@ réduction 20% sur 80 | 80 − 20% × 80
 80 avec remise de 20 % | 80 − 20% × 80
 5 francs 50 centimes | 5 CHF + 50 Swiss centimes
 5 euros 50 centimes | 5 EUR + 50 euro cents
+5 € par un kg | 5 EUR ÷ 1 kilogram

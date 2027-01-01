@@ -67,6 +67,8 @@ public class SignPart(
 public class PostfixPart(
     public val role: WordRole,
     public val level: PostfixLevel,
+    /** Whether a question for a unit may stand before the word. It is the unit of the result then. */
+    public val isAfterQuestion: Boolean = false,
     /** The meaning of the value with the word at `word` after it, or `null` if there is none. */
     public val apply: (context: RuleContext, operand: Operand, word: Span) -> Outcome?,
 ) : RulePart {

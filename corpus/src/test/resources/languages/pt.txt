@@ -82,3 +82,4 @@ desconto de 20% sobre 80 | 80 − 20% × 80
 80 com 20% de desconto | 80 − 20% × 80
 2 horas e meia quantos minutos são | 2 hours + 0,5 hours → minutes
 5 mg por 1 kg | 5 milligrams ÷ 1 kilogram
+5 € por um kg | 5 EUR ÷ 1 kilogram
