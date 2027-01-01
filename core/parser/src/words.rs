@@ -1,4 +1,5 @@
 //! Prepare a bounded list of lexical alternatives before looking at dimensions.
+use crate::weights;
 use crate::{
     lexicon::{Sense, Weights, Word},
     tokens::{begins_phrase, key},
@@ -387,10 +388,10 @@ impl Parser {
                         // A descending sum keeps one dimension, while a
                         // quotient of like units has none. Prefer the join
                         // within the language that offers both.
-                        option.cost = option.cost.saturating_sub(100);
+                        option.cost = option.cost.saturating_sub(weights::SHARED_CONJUNCTION);
                     } else if option.multiple && rate(option) {
                         option.multiple = false;
-                        option.cost = option.cost.saturating_add(1);
+                        option.cost = option.cost.saturating_add(weights::SHARED_RATE);
                     }
                 }
             }
@@ -408,7 +409,7 @@ impl Parser {
             && next.is_none_or(|p| p.token.value().is_none());
         for option in options {
             if prefer_list && option.has(|r| matches!(r, Production::Target)) {
-                option.cost = option.cost.saturating_add(100_000);
+                option.cost = option.cost.saturating_add(weights::LANGUAGE_PREFERENCE);
             }
             option.list_member |= list && option.unit.is_some();
         }
@@ -1240,7 +1241,7 @@ impl Parser {
             && self.entries(&folded_key(&next.token.text)).next().is_some()
         {
             for option in options.iter_mut().filter(|o| weaker(o)) {
-                option.cost = option.cost.saturating_sub(100_000);
+                option.cost = option.cost.saturating_sub(weights::LANGUAGE_PREFERENCE);
             }
         } else if matches!(terms,[..,operator,_] if operator.token.text=="^") {
             for option in options {
@@ -1371,7 +1372,7 @@ impl Parser {
                 // A word immediately after a percentage can introduce
                 // its base. A bare function is the secondary reading.
                 for o in options.iter_mut().filter(|o| o.uses.iter().any(prefix)) {
-                    o.cost = o.cost.saturating_add(100);
+                    o.cost = o.cost.saturating_add(weights::POST_PERCENT_FUNCTION);
                 }
             }
         }
@@ -1380,7 +1381,7 @@ impl Parser {
         {
             options.push(Alternative {
                 uses: vec![Sense::Numeral(n)],
-                cost: 200_000,
+                cost: weights::ROMAN_LITERAL,
                 ..Default::default()
             });
         }
@@ -1446,7 +1447,7 @@ impl Parser {
             && next.is_some_and(|p| !p.token.space && p.token.text == "%");
         for option in options {
             if attached_constant && option.has(|r| matches!(r, Production::Target)) {
-                option.cost = option.cost.saturating_add(5000);
+                option.cost = option.cost.saturating_add(weights::TARGET_BEFORE_PERCENT);
             }
             if before
                 && before_sign
@@ -1456,13 +1457,13 @@ impl Parser {
                         .iter()
                         .any(|s| matches!(s, Sense::Operator(Operator::Add | Operator::Subtract))))
             {
-                option.cost = option.cost.saturating_add(3000);
+                option.cost = option.cost.saturating_add(weights::WORD_BEFORE_SIGN);
             }
             if option.uses.iter().any(|s| matches!(s, Sense::Suffix(_)))
                 && phrase.token.text.chars().count() > 3
                 && before
             {
-                option.cost = option.cost.saturating_sub(3100);
+                option.cost = option.cost.saturating_sub(weights::LONG_SUFFIX);
             }
             if option
                 .uses
@@ -1471,7 +1472,7 @@ impl Parser {
                 && phrase.token.text.chars().count() == 1
                 && before
             {
-                option.cost = option.cost.saturating_add(100);
+                option.cost = option.cost.saturating_add(weights::SHORT_MINUS);
             }
             if option
                 .uses
@@ -1480,7 +1481,7 @@ impl Parser {
                 && (!phrase.token.space || next.is_none())
             {
                 // An explicit conversion still wins an otherwise tied scale.
-                option.cost = option.cost.saturating_sub(199);
+                option.cost = option.cost.saturating_sub(weights::ATTACHED_SCALE);
             }
         }
     }
@@ -1517,7 +1518,7 @@ impl Parser {
                     .filter(|c| local_zone || phrase.languages.contains(*c))
                 {
                     if let Some(weight) = weights.get_mut(code) {
-                        *weight = (*weight * 1000.).min(1e90)
+                        *weight = (*weight * weights::WORD_EVIDENCE).min(1e90)
                     }
                 }
             }
@@ -1565,7 +1566,7 @@ impl Parser {
                     if self.entries(&key).any(|(_, s)| {
                         !s.international_alias && !s.fallback && s.language.as_ref() == Some(code)
                     }) {
-                        *weight = (*weight * 1000.).min(1e90);
+                        *weight = (*weight * weights::WORD_EVIDENCE).min(1e90);
                     }
                 }
             }
@@ -1638,7 +1639,7 @@ impl Parser {
                     if (part && scale(option) || !part && number && option.unit.is_some())
                         && !option.reading.as_ref().is_some_and(|r| q.uses(r) > 0.)
                     {
-                        option.cost = option.cost.saturating_add(100_000);
+                        option.cost = option.cost.saturating_add(weights::LANGUAGE_PREFERENCE);
                     }
                 }
             }
@@ -1782,7 +1783,7 @@ impl Parser {
                         cost: if uses.is_empty() && unit_count == 0 {
                             0
                         } else {
-                            20_000
+                            weights::IGNORED_READING
                         },
                         ..Default::default()
                     },
@@ -1804,7 +1805,7 @@ impl Parser {
                         Sense::Role(Production::ClockPrefix | Production::ClockSuffix, _)
                     )
                 }) {
-                2000
+                weights::CLOCK_OR_UNIT
             } else if unit_count > 0
                 && is_function
                 && (after_number
@@ -1814,16 +1815,16 @@ impl Parser {
                             .is_some_and(|s| s.written_before)
                     }))
             {
-                3000
+                weights::FUNCTION_OR_UNIT
             } else if unit_count > 0 && is_word && after_number {
                 if uses.iter().any(|s| matches!(s, Sense::Scale(_))) {
                     if exact_scale && points > prior {
                         0
                     } else {
-                        180
+                        weights::SCALE_OR_UNIT
                     }
                 } else {
-                    400
+                    weights::NUMBER_OR_UNIT
                 }
             } else {
                 0
@@ -1871,12 +1872,12 @@ impl Parser {
                             Sense::Role(Production::Sides | Production::LeadingRate, _)
                         )
                     }) {
-                        -1
+                        weights::LEADING_INFIX
                     } else if senses
                         .iter()
                         .any(|s| matches!(s, Sense::Role(Production::JoinUnits, _)))
                     {
-                        100
+                        weights::DIVISOR_INFIX
                     } else {
                         0
                     };
@@ -1940,7 +1941,7 @@ impl Parser {
                         .all(|l| weights.get(l).is_some_and(|w| *w < first_unit))
                 {
                     alt.weaker_word = true;
-                    alt.cost = alt.cost.saturating_add(100_000);
+                    alt.cost = alt.cost.saturating_add(weights::LANGUAGE_PREFERENCE);
                 }
             }
             out.retain(|(_, a)| {
@@ -1957,17 +1958,17 @@ impl Parser {
             let ratio = best / points.max(f64::MIN_POSITIVE);
             let other = prior / points.max(f64::MIN_POSITIVE);
             let mut cost = if alt.reading.is_some() {
-                100. * ratio.log2()
+                weights::LEXICAL_STEP * ratio.log2()
             } else {
                 0.
             };
             // A scale sharing a symbol with several units cannot rule
             // out the less common unit that fits the following target.
-            if other >= 5.
+            if other >= weights::RARE_UNIT_RATIO
                 && alt.unit.is_some()
                 && !(p.languages.len() > 1 && after_number && best_scale > 0.)
             {
-                cost += 4000. * other.log2()
+                cost += weights::RARE_UNIT_STEP * other.log2()
             }
             let learned = alt.reading.as_ref().is_some_and(|r| q.uses(r) > 0.);
             // Keep the language preference for operators and numeric
@@ -1984,7 +1985,7 @@ impl Parser {
                         })
                     || alt.has(|r| matches!(r, Production::Infix(..))) && unit_count == 0)
             {
-                cost += 50_000.;
+                cost += weights::OTHER_LANGUAGE;
             }
             alt.cost = alt.cost.saturating_add(cost as i32)
         }
@@ -2025,7 +2026,7 @@ impl Parser {
             .collect();
         names.sort_by(|a, b| b.0.total_cmp(&a.0));
         for (rank, (_, alt)) in names.iter_mut().enumerate() {
-            alt.cost = (rank as i32).saturating_mul(100)
+            alt.cost = (rank as i32).saturating_mul(weights::ZONE_STEP)
         }
         out.extend(names);
         // Sentence penalties are whole numbers. Within a tied class retain
