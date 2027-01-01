@@ -540,7 +540,9 @@ fn percentage_questions() {
                 }
             }
         }
-        assert!(answered > 0, "{code}");
+        if answered == 0 {
+            errors.push(format!("{code} had no successful percentage question"));
+        }
         (answered, errors)
     });
     let count: usize = results.iter().map(|r| r.0).sum();
