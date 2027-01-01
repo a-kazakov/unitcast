@@ -17,6 +17,8 @@ a now	Syntax: a
 3 blips each	3 blips
 ¤3 each * 5	5 × 3 FRB
 5 blips each 2 zorks	5 blips ÷ 2 zorks
+5 gizmos each 2 blips	5 gizmos ÷ 2 blips
+5 zorks each 2 zorks	5 zorks ÷ 2 zorks
 blips a zork	Syntax: blips
 12 zorks each 5 zorklets	12 zorks ÷ 5 zorklets
 12 zorklets each 5 zorks	12 zorklets ÷ 5 zorks
@@ -26,6 +28,7 @@ blips a zork	Syntax: blips
 2 zorks each * 5 gizmos	5 gizmos × 2 zorks/gizmo
 -¤3 each * 5 gizmos	5 gizmos × (−3 FRB/gizmo)
 ¤3 each a zork * 5 gizmos	5 gizmos × 3 FRB/zork/gizmo
+5 gizmos * 2 zorks each in zorklets	5 gizmos × 2 zorks/gizmo → zorklets
 ¤3 each * 5 gizmos + ¤2	5 gizmos × 3 FRB/gizmo + 2 FRB
 ¤3 each * 5 blips	IncompatibleUnits: ¤3 each * 5 blips
 ¤3 each / 5 gizmos	IncompatibleUnits: ¤3 each / 5 gizmos
@@ -37,4 +40,5 @@ blips a zork	Syntax: blips
 5 gizmos each ¤3	MissingOperator: ¤
 5 gizmos each ¤3/zork	MissingOperator: ¤
 8 zorks each ¤3/zork	MissingOperator: ¤
-5 gizmos each 2 blips	MissingOperator: 2
+¤5 each 2 gizmos	Syntax: gizmos
+5 blips each 2 blips	Syntax: blips

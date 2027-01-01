@@ -207,6 +207,8 @@ blip + 5 blips	Syntax: blip
 biggest 4,7 /2,000	biggest(4, 7) ÷ 2000
 biggest 4,7/(2,000)	biggest(4, 7) ÷ 2000
 biggest 4,7!-2,000	biggest(4, 7!) − 2000
+biggest 1e+2,200,300	biggest(1e+2, 200, 300)
+biggest 2,1e-3,5	biggest(2, 1e-3, 5)
 biggest 4,7 : 2,000	biggest(4, 7) ÷ 2000
 biggest 4,7 – 2,000	biggest(4, 7) − 2000
 biggest 4,7 · 2,000	biggest(4, 7) × 2000
