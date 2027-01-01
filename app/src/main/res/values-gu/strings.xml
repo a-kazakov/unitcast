@@ -11,7 +11,9 @@
     <string name="copy_number">ફક્ત સંખ્યા</string>
     <string name="copy_exact">ચોક્કસ મૂલ્ય</string>
     <string name="copy_with_units">એકમ સાથે સંખ્યા</string>
+    <string name="copy_with_names">એકમનાં પૂરાં નામ સાથે</string>
     <string name="copy_formatted">ફૉર્મેટ કરેલું</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 દશાંશ સ્થાન</string>
     <plurals name="copy_digits">
         <item quantity="one">%1$s અંક</item>

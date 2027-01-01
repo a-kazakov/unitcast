@@ -8,7 +8,8 @@ fahrenheit|°F|°F|화씨,<화씨,화씨도
 rankine|란씨도|°R|
 reaumur|열씨도|°Ré|
 tonne|톤||미터톤,메트릭 톤
-short-ton|미국 톤|tn|톤,숏톤
+imperial-gallon|영국식 갤런||gal Imp.,Imp. gal
+short-ton|미국 톤||톤,숏톤,tn
 long-ton|영국 톤||롱톤,톤
 carat|캐럿|ct|
 grain|그레인|gr|
@@ -60,10 +61,10 @@ slug|슬러그||
 don|돈||
 kan|관||
 kin|근||
-hundredweight|헌드레드웨이트|cwt|
+hundredweight|헌드레드웨이트||cwt
 troy-pound|트로이 파운드||
 pennyweight|페니웨이트|dwt|
-imperial-pint|영국식 파인트|imp pt|
+imperial-pint|영국식 파인트||imp pt
 pyeong|평||
 tsubo|쓰보||
 tatami|다다미||
@@ -107,6 +108,7 @@ diopter|디옵터|dpt|
 +fluid-ounce|온스,플루이드 온스
 +calorie|칼로리
 +kilocalorie|칼로리
+>mile/gallon|=US mpg
 >day|하루
 >10000 meter^2|정보
 >kilometer/hour|=km/h,시속,킬로미터 매 시
@@ -142,6 +144,3 @@ diopter|디옵터|dpt|
 +second|초로,몇 초
 +minute|분으로,몇 분
 +hour|시간으로,몇 시간
-%average|평균
-%julian|율리우스년
-%twelfth|365일의 12분의 1

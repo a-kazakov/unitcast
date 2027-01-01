@@ -31,7 +31,7 @@ import net.akazakov.unitcast.units.key
 import net.akazakov.unitcast.units.usual
 import java.time.Instant
 import java.time.ZoneOffset
-import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Answers a line of text. This is the only entry point that an interface needs.
@@ -55,10 +55,44 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
     private val clearNames = ClearNames(language, ::meaningsOf)
     private val typedText = UnitText(language.typedUnits, language.zones)
 
-    /** What decides about the usual meaning of a unit. */
-    private data class Place(val region: String, val local: Set<String>)
+    /** The plain words that can mean another unit for the same quantity, by the unit whose name they are. */
+    private val sharedWords: Map<String, String> by lazy {
+        val readings = language.spellings.groupBy(
+            { it.text.lowercase() },
+            { it.reading.unit().factors.singleOrNull()?.unit },
+        )
+        language.plainNames.filter { (id, word) ->
+            val dimension = UnitData.unit(id).dimension
+            readings[word.lowercase()].orEmpty().any { it != null && it.usual.id != id && it.dimension == dimension }
+        }
+    }
 
-    private val symbols = ConcurrentHashMap<Place, LocalSymbols>()
+    /**
+     * The unit that the plain word for a unit means to this user, by their ids, if it is another one for the same
+     * quantity. People do not ask for a version of a gallon, but for a gallon.
+     */
+    public fun versionsFor(request: Request): Map<String, String> {
+        val reader = with(request) { Reader(locale.region, options.favourites, options.languages, options.local) }
+        val last = versions.get()
+        return if (last?.first == reader) last.second else findVersions(request).also { versions.set(reader to it) }
+    }
+
+    private fun findVersions(request: Request): Map<String, String> = sharedWords.mapNotNull { (id, word) ->
+        val amount = treeOf("1 $word", request, choices = false) as? Quantity
+        val meant = amount?.unit?.factors?.singleOrNull()?.takeIf { it.exponent == 1 }?.unit?.usual
+        if (meant == null || meant.id == id || meant.dimension != UnitData.unit(id).dimension) null else id to meant.id
+    }.toMap()
+
+    /** What decides about the meaning of a word that stands alone. */
+    private data class Reader(
+        val region: String,
+        val favourites: Map<String, Double>,
+        val languages: Map<String, Double>,
+        val local: Set<String>,
+    )
+
+    /** The last versions that were found, because they stay the same while the user types. */
+    private val versions = AtomicReference<Pair<Reader, Map<String, String>>?>()
 
     /** Nothing in the [request] is more exact than a second. */
     public fun answer(request: Request): Response = when (val parsed = parse(request.text, request)) {
@@ -142,21 +176,8 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
         return listOf(parsed.tree.units()) + readings.map { listOfNotNull((it as? UnitReading)?.unit()) }
     }
 
-    private fun symbolsFor(request: Request): LocalSymbols {
-        val place = Place(request.locale.region, request.options.local)
-        return symbols.getOrPut(place) {
-            val locale = request.locale
-            val local = localReadings(place.local)
-            val unitsIn = { text: String ->
-                val query = Query(text, locale, Instant.EPOCH, ZoneOffset.UTC, local = local)
-                (parser.parse(query) as? ParseResult.Success)?.tree?.units()
-            }
-            LocalSymbols(unitText, clearNames.of(unitsIn), unitsIn)
-        }
-    }
-
     private fun understood(parsed: ParseResult.Success, request: Request) =
-        UnderstoodQuery(parsed, request, printer, language, unitText, clearNames, symbolsFor(request)) {
+        UnderstoodQuery(parsed, request, printer, language, unitText, clearNames, versionsFor(request)) {
             treeOf(it, request, choices = false)
         }
 

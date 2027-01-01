@@ -117,17 +117,17 @@ class EngineTest {
     }
 
     @Test
-    fun `an answer in several units has full names if its symbols mean other units to the user`() {
+    fun `an answer in several units has their symbols, whatever these mean to the user alone`() {
         val britain = LocaleData("GB", '.', ',', DateOrder.DayFirst)
         val fluid = Options(1, favourites = usesOf("fluid-ounce"))
         val query = "1.5 US gallons to US gallons + US pints"
 
-        assertEquals("1 gal 4 pt", answer(query).main())
-        assertEquals("1 US gallon + 4 US pints", answer(query, locale = britain).main())
-        assertEquals("−(1 US gallon + 4 US pints)", answer("-$query", locale = britain).main())
-        assertEquals("1 US gallon + 4 US pints", answer("1 US gallon + 4 US pints", locale = britain).line())
+        assertEquals("1 US gal 4 US pt", answer(query).main())
+        assertEquals("1 US gal 4 US pt", answer(query, locale = britain).main())
+        assertEquals("−1 US gal 4 US pt", answer("-$query", locale = britain).main())
+        assertEquals("1 US gallon + 4 US pints", answer("1 US gal 4 US pt", locale = britain).line())
         assertEquals("3.53 oz", answer("100 g to lb+oz").main())
-        assertEquals("3.53 oz avdp", answer("100 g to lb+oz", fluid).main())
+        assertEquals("3.53 oz", answer("100 g to lb+oz", fluid).main())
         assertEquals("3.53 oz avdp", answer("3.53 oz avdp", fluid).line())
         assertEquals("100.07 g", answer("3.53 oz avdp to g", fluid).main())
         assertEquals("2 lb 3.27 oz", answer("1000 g to lb+oz", fluid).main())
@@ -230,12 +230,12 @@ class EngineTest {
     @Test
     fun `a length has the decimal separator of the locale`() {
         val germany = LocaleData("DE", ',', '.', DateOrder.DayFirst)
-        val line = "20 EUR/30,436875 days → USD/365,25 days"
+        val line = "20 EUR/(365,2425/12 days) → USD/365,25 days"
 
         val year = (answer("1 year", locale = germany) as Response.Answered).alternatives.single()
 
         assertEquals(line, (answer(line, locale = germany) as Response.Answered).parsed.text)
-        assertEquals("365,25 days, Julian year", year.options[2].name)
+        assertEquals("365,25 days", year.options[2].name)
     }
 
     @Test
@@ -346,15 +346,37 @@ class EngineTest {
     }
 
     @Test
-    fun `the unit of an answer has a name that means it where the user is, whatever the habits are`() {
+    fun `an answer has the symbol of its unit, whatever this is the symbol of without the query`() {
+        val spain = LocaleData("ES", ',', '.', DateOrder.DayFirst)
+        assertEquals("499 c·s", texts("1 AU to c*s").first())
+        assertEquals("36,000 C", texts("10 A * 1 h in C").first())
+        assertEquals("0.000005 F", texts("5 uF in farads").first())
+        assertEquals("36,000 C", texts("10 A * 1 h").single { it.endsWith(" C") })
+        // The symbols that say which version they are can be typed in every language.
+        val answer = Engine(listOf("es")).answer(request("1 US gal en L", Options(1), spain)) as Response.Answered
+        assertEquals("3,79 l", answer.answers.first().text)
+    }
+
+    @Test
+    fun `a target with several meanings names them only if two answers have the same unit`() {
+        val labels = { query: String -> answered(query).answers.map { it.label } }
+
+        assertEquals("118.29 mL", labels("4 oz in ml").first())
+        assertTrue(labels("1 GB in mb").none { "(" in it }, "${labels("1 GB in mb")}")
+        assertTrue(labels("5 L in gallons").none { "(" in it }, "${labels("5 L in gallons")}")
+        assertEquals(listOf("US gal", "imp gal"), answered("5 L in gal").answers.map { it.unit })
+    }
+
+    @Test
+    fun `the unit of an answer says which version it is, and this is the one that the word means to the user`() {
         fun units(query: String, region: String, options: Options = Options(5)): List<String> {
             val locale = LocaleData(region, '.', ',', DateOrder.DayFirst)
             return (answer(query, options, locale) as Response.Answered).answers.map { it.unit }
         }
-        assertEquals(listOf("L", "US gallons", "qt", "cups", "fl oz"), units("1 gal", "GB"))
-        assertEquals("gal", units("5 L", "US").first())
-        assertEquals("US gallons", units("5 L", "GB").first())
-        assertEquals("US gallons/min", units("35 L / 50 s in gpm", "GB").first())
+        assertEquals(listOf("L", "US qt", "cups", "US fl oz", "tbsp"), units("1 gal", "GB"))
+        assertEquals("US gal", units("5 L", "US").first())
+        assertEquals("imp gal", units("5 L", "GB").first())
+        assertEquals("US gal/min", units("35 L / 50 s in gpm", "GB").first())
         assertEquals(units("atan(1)", "US"), units("atan(1)", "US", Options(5, favourites = mapOf("celsius" to 9.0))))
     }
 
@@ -644,7 +666,6 @@ class EngineTest {
         assertEquals(Kind.Quantity to "1 day", main("24 h in days"))
         assertEquals(Kind.Quantity to "90°", main("90 deg in degrees"))
         assertEquals(Kind.Quantity to "300¢", main("3 dollars in cents"))
-        assertEquals("300¢ (US cents)", answered("3 dollars in cents").answers.first().label)
         assertEquals(Kind.Number to "1,000", main("10^3"))
         assertEquals(Kind.Percent to "50%", main("1/2 in percent"))
         assertEquals(Kind.Digits to "1010", main("10 in binary"))

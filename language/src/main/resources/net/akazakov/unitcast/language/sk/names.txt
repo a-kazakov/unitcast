@@ -8,6 +8,7 @@
 *CZK|koruna,koruny,korún,korunu,korunách,korunami,Kč,Kc,Kč.
 *IRR|rial,rialy,rialov
 *DEM|marka,marky,mariek,markách
+>mile/gallon|=US mpg
 >1000000 EUR|mil eur,mil. eur,mil €,mil. €
 >1000000 USD|mil dolárov,mil. dolárov
 >EUR/kilogram|eur kilo,€ kilo
@@ -38,11 +39,12 @@ inch|one=palec;few=palce;many=palca;alone=palce;palcov||palcoch,col,cól,cola,co
 arcminute|one=uhlová minúta;few=uhlové minúty;many=uhlovej minúty;alone=uhlové minúty;uhlových minút|arcmin|uhlových minútach
 arcsecond|one=uhlová sekunda;few=uhlové sekundy;many=uhlovej sekundy;alone=uhlové sekundy;uhlových sekúnd|arcsec|uhlových sekundách
 metric-horsepower|one=konská sila;few=konské sily;many=konskej sily;alone=konské sily;konských síl||kôň,koňa,kone,koní,koňoch,konských silách
+imperial-gallon|one=britský galón;few=britské galóny;many=britského galónu;alone=britské galóny;britských galónov|brit. gal.|brit. gal.
 horsepower|one=britská konská sila;few=britské konské sily;many=britskej konskej sily;alone=britské konské sily;britských konských síl|hp|hp
 grain|one=grain;few=grainy;many=grainu;alone=grainy;grainov||
 short-ton|one=americká tona;few=americké tony;many=americkej tony;alone=americké tony;amerických ton||krátka tona,krátke tony,krátkych ton
 cup|one=americká šálka;few=americké šálky;many=americkej šálky;alone=americké šálky;amerických šálok|cup|šálka,šálky,šálok,šálku,šálkach,cup,cups
-imperial-pint|one=britská pinta;few=britské pinty;many=britskej pinty;alone=britské pinty;britských pínt|imp pt|imp pt
+imperial-pint|one=britská pinta;few=britské pinty;many=britskej pinty;alone=britské pinty;britských pínt|brit. pt|imp pt,brit. pt
 fortnight|one=štrnásťdňové obdobie;few=štrnásťdňové obdobia;many=štrnásťdňového obdobia;alone=štrnásťdňové obdobia;štrnásťdňových období||
 light-speed|one=rýchlosť svetla;few=rýchlosti svetla;many=rýchlosti svetla;alone=rýchlosť svetla;rýchlostí svetla|c|
 standard-gravity|one=tiažové zrýchlenie;few=tiažové zrýchlenia;many=tiažového zrýchlenia;alone=tiažové zrýchlenia;tiažových zrýchlení|g₀|
@@ -146,6 +148,3 @@ funt|one=ruská libra;few=ruské libry;many=ruskej libry;alone=ruské libry;rusk
 +CHF|franku
 +UAH|hrivne
 +HUF|forinte
-%average|priemer
-%julian|juliánsky rok
-%twelfth|dvanástina z 365 dní

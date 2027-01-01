@@ -135,7 +135,7 @@ class ScreenshotTest {
     fun copy_menu() = captureWindows("copy_menu") {
         show(result("12345678 m in miles"), 340)
         longPress(rule.onNodeWithTag(Tags.ANSWER))
-        waitForWays(5)
+        waitForWays(6)
     }
 
     /** The menu of an answer in the list, from right to left. */

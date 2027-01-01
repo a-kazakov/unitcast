@@ -6,11 +6,16 @@ degree|度角||度,角度
 &week:周,day:天,hour:小时,minute:分,second:秒|joined
 *kilometer|公里
 metric-horsepower|公制马力|PS|!PS,马力,馬力,匹,匹马力,公制馬力
+gallon|加仑|美制加仑|加侖,美制加仑
+pint|品脱|美制品脱|品脫,美制品脱
+quart|夸脱|美制夸脱|夸脫,美制夸脱
+fluid-ounce|液盎司|美制液盎司|美制液盎司
+imperial-gallon|英制加仑|英制加仑|英制加侖
 horsepower|英制马力|hp|hp,马力,馬力,匹,英制馬力
 celsius|摄氏度|°C|攝氏度,摄氏,攝氏,<摄氏,<攝氏,度,℃
 fahrenheit|华氏度|°F|華氏度,华氏,華氏,<华氏,<華氏,度,℉
 rankine|兰氏度|°R|蘭氏度
-short-ton|美吨|tn|美噸,短吨,短噸
+short-ton|美吨||美噸,短吨,短噸,tn
 tonne|公吨|t|公噸,吨,噸
 long-ton|英吨||英噸,长吨,長噸
 arcminute|角分|角分|&分
@@ -51,7 +56,7 @@ diopter|屈光度|dpt|
 fortnight|两周||兩週,两星期,兩星期
 decade|年代||十年
 century|世纪||世紀,个世纪,個世紀
-imperial-pint|英制品脱|imp pt|英制品脫
+imperial-pint|英制品脱|英制品脱|英制品脫,imp pt
 light-speed|光速|c|倍光速
 standard-gravity|标准重力|G|標準重力,G力
 chi|市尺||尺
@@ -88,6 +93,7 @@ atmosphere|标准大气压|atm|標準大氣壓,大气压,大氣壓,个大气压,
 +byte|字节,位元組
 +megabyte|兆,兆字节
 +gigabyte|吉字节
+>mile/gallon|=mpg US
 >meter^2|平米,平方,㎡,平方公尺
 >kilometer/hour|码,迈
 >kilometer^2|平方公里
@@ -119,6 +125,3 @@ atmosphere|标准大气压|atm|標準大氣壓,大气压,大氣壓,个大气压,
 +second|换秒,換秒,等于多少秒
 +minute|换分钟,換分鐘,等于多少分钟
 +hour|换小时,換小時,等于多少小时
-%average|平均值
-%julian|儒略年
-%twelfth|365天的十二分之一

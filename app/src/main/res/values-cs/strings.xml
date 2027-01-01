@@ -11,7 +11,9 @@
     <string name="copy_number">Jen číslo</string>
     <string name="copy_exact">Přesná hodnota</string>
     <string name="copy_with_units">Číslo s jednotkami</string>
+    <string name="copy_with_names">S celými názvy jednotek</string>
     <string name="copy_formatted">Formátovaně</string>
+    <string name="copy_iso_utc">ISO 8601 v UTC</string>
     <string name="copy_decimals">10 desetinných míst</string>
     <plurals name="copy_digits">
         <item quantity="one">%1$s číslice</item>

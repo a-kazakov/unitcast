@@ -70,4 +70,6 @@ public class AnswerRequest(
     public val here: NamedZone,
     /** Keys of the usual units in the country of the user. Each goes before the first unit that measures the same. */
     public val local: Set<String> = emptySet(),
+    /** The ids of units whose plain word means another unit to this user, and the ids of those. */
+    public val versions: Map<String, String> = emptyMap(),
 )

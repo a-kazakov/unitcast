@@ -16,14 +16,18 @@ astronomical-unit|astronomik birlik|AU|a.b.
 parsec|parsek|pc|pk
 nautical-mile|dengiz mili|nmi|den. mili
 tonne|tonna|t|
-short-ton|amerika tonnasi|tn|amer. t
+gallon|gallon|AQSH gal|AQSH gal
+pint|pint|AQSH pt|AQSH pt
+quart|kvart|AQSH qt|AQSH qt
+fluid-ounce|suyuq unsiya|AQSH fl oz|AQSH fl oz
+short-ton|amerika tonnasi||amer. t,tn
 long-ton|ingliz tonnasi||
 stone|stoun|st|
 carat|karat|ct|kar
 troy-ounce|troya unsiyasi|oz t|oz t
 centimeter|santimetr|sm|cm,santi
-imperial-gallon|ingliz galloni|imp gal|imp. gallon,imp. gal.
-imperial-pint|ingliz pintasi|imp pt|
+imperial-gallon|ingliz galloni|ingliz gal|imp. gallon,imp. gal.,imp gal,ingliz gal
+imperial-pint|ingliz pintasi|ingliz pt|imp pt,ingliz pt
 acre-foot|akr-fut|ac ft|akrofut
 second|soniya|son.|son,sekund,sek,sek.
 minute|daqiqa|daq.|daq,minut,min.
@@ -130,7 +134,7 @@ UZS-cent|tiyin||
 >/liter|<litri,<литри
 >/piece|<donasi,<донаси
 >mile/hour|=mph
->mile/gallon|=mpg
+>mile/gallon|=AQSH mpg,mpg
 >pound-force/inch^2|=psi
 +yard|ярд
 +foot|фут
@@ -444,6 +448,3 @@ UZS-cent|tiyin||
 +second|sekundga,sekundlarda
 +minute|minutga,minutlarda,daqiqaga,daqiqalarda
 +hour|soatga,soatlarda
-%average|o‘rtacha
-%julian|Yulian yili
-%twelfth|365 kunning o‘n ikidan biri

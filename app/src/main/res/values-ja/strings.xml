@@ -11,7 +11,9 @@
     <string name="copy_number">数値のみ</string>
     <string name="copy_exact">正確な値</string>
     <string name="copy_with_units">単位付きの数値</string>
+    <string name="copy_with_names">単位の正式名付き</string>
     <string name="copy_formatted">書式付き</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">小数点以下10桁</string>
     <plurals name="copy_digits">
         <item quantity="other">%1$s桁</item>

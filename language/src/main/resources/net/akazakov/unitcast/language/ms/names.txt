@@ -2,12 +2,17 @@
 # The usual meaning of words that are also the names of rarer units.
 MYR-cent|sen||
 square-decameter|are||
+>mile/gallon|=bpg AS
 >meter^3|kubik,m padu
 >centimeter^3|cm padu,cc
 >decimeter^3|dm padu,desimeter padu
 >meter^2|m persegi
 &week:mgu,day:hr,hour:j,minute:min,second:s
 tonne|tan|t|tan metrik,tan metric
+gallon|gelen|gal AS|gal AS
+pint|pain|pt AS|pt AS
+quart|kuart|qt AS|qt AS
+fluid-ounce|auns cecair|fl oz AS|fl oz AS
 short-ton|tan Amerika|tn AS|tn AS,tan AS
 long-ton|tan British||tan Inggeris
 *metric-horsepower|kuasa kuda
@@ -49,8 +54,8 @@ cup|cawan||cwn
 tablespoon|sudu besar||sudu makan,camca besar,sb,sudu
 teaspoon|sudu teh||sudu kecil,camca teh,camca,st
 stone|stone||
-imperial-gallon|gelen British|gal British|
-imperial-pint|pain British|pt British|
+imperial-gallon|gelen British|gal British|gal British
+imperial-pint|pain British|pt British|pt British
 kilogram-force|kilogram daya|kgf|
 poundal|poundal|pdl|
 dyne|dyne|dyn|
@@ -102,6 +107,3 @@ ton-of-oil|tan setara minyak|toe|
 =BND|B$|dolar Brunei
 =BTC||bitcoin
 +liter-per-100-km|liter per 100 km,l per 100 km
-%average|purata
-%julian|tahun Julian
-%twelfth|satu per dua belas daripada 365 hari

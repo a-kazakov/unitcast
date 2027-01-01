@@ -10,6 +10,7 @@
 *IRR|riaal,riaali,riaalid
 quintal|one=tsentner;tsentnerit||
 square-decameter|one=aar;aari||aarides
+>mile/gallon|=US mpg
 >0.2 liter|klaas,klaasi,klaasid
 >0.5 hour|pooltund,pooltundi
 >meter^2|ruutu
@@ -62,6 +63,7 @@ day|one=päev;alone=päevad;päeva|one=päev;päeva|ööpäev,ööpäeva,ööpä
 year|one=aasta;alone=aastad;aastat||
 cup|one=USA tass;alone=USA tassid;USA tassi||tass,tassi,tassid
 metric-horsepower|one=hobujõud;alone=hobujõud;hobujõudu|hj|hj,hobust
+imperial-gallon|one=inglise gallon;alone=inglise gallonid;inglise gallonit||gal Imp.,Imp. gal
 horsepower|one=inglise hobujõud;alone=inglise hobujõud;inglise hobujõudu|hp|hp
 long-ton|one=inglise tonn;alone=inglise tonnid;inglise tonni||pikk tonn,pikka tonni
 decade|one=aastakümme;alone=aastakümned;aastakümmet||kümnend,kümnendit,dekaad,dekaadi
@@ -209,6 +211,3 @@ pood|one=puud;alone=puudad;puuda||
 +GBP|naeltes
 # "9st 17ni" is from 9 to 17 and no weight.
 stone|alone=kivid;kivi||
-%average|keskmine
-%julian|Juliuse aasta
-%twelfth|kaheteistkümnendik 365 päevast

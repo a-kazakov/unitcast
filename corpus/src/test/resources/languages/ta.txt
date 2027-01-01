@@ -54,7 +54,7 @@
 வர்க்கமூலம் 16 | sqrt(16)
 ௫ கிலோ எத்தனை கிராம் | 5 kilograms → grams
 5 டன் எத்தனை கிலோ | 5 metric tons → kilograms
-100 குதிரைத்திறன் கிலோவாட்டில் | 100 metric horsepower → kilowatts
+100 குதிரைத்திறன் கிலோவாட்டில் | 100 horsepower → kilowatts
 மணிக்கு 60 கிமீ வேகத்தில் 3 மணி நேரம் | 60 kilometers/hour × 3 hours
 ஒரு லட்சத்து இருபதாயிரம் ரூபாய் டாலரில் | 120,000 INR → USD
 மாலை 5:30 மணிக்கு | December 30, 2026, 5:30 pm Berlin

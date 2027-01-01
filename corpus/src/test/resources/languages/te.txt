@@ -56,7 +56,7 @@
 వర్గమూలం 16 | sqrt(16)
 ౫ కిలోలు ఎన్ని గ్రాములు | 5 kilograms → grams
 5 టన్నులు ఎన్ని కిలోలు | 5 metric tons → kilograms
-100 హార్స్‌పవర్ కిలోవాట్లలో | 100 metric horsepower → kilowatts
+100 హార్స్‌పవర్ కిలోవాట్లలో | 100 horsepower → kilowatts
 ఒక లక్షా ఇరవై వేల రూపాయలు డాలర్లలో | 120,000 INR → డాలర్ల (USD)
 3 రోజుల్లో | December 30, 2026 + 3 days
 గజానికి 25000 రూపాయలు | 25,000 INR/yard^2

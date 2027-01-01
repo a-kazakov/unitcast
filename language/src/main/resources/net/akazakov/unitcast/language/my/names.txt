@@ -12,7 +12,7 @@
 *SAR|$ရီယယ်
 &week:ပတ်,day:ရက်,hour:နာရီ,minute:မိနစ်,second:စက္ကန့်
 tonne|မက်ထရစ်တန်|t|t,$မက်ထရစ်တန်,$မက်ထရစ် တန်
-short-ton|အမေရိကန်တန်|tn|tn,တန်
+short-ton|အမေရိကန်တန်||tn,တန်
 long-ton|ဗြိတိသျှတန်||တန်
 bushel|ဘူရှယ်||
 knot|နော့||kn
@@ -33,8 +33,8 @@ pascal|ပါစကယ်|Pa|~Pa,+ပါစကယ်
 coulomb|ကူလွန်း|C|~C
 sievert|ဆီးဗတ်|Sv|~Sv
 becquerel|ဘက်ကရယ်|Bq|~Bq
-gallon|အမေရိကန်ဂါလံ|gal|gal,$ဂါလန်,$ဂါလံ
-imperial-gallon|ဗြိတိသျှဂါလံ|imp gal|imp gal,ယူကေ ဂါလံ,ယူကေဂါလံ
+gallon|အမေရိကန်ဂါလံ||gal,$ဂါလန်,$ဂါလံ
+imperial-gallon|ဗြိတိသျှဂါလံ||imp gal,ယူကေ ဂါလံ,ယူကေဂါလံ
 horsepower|မြင်းကောင်ရေအား|hp|hp,$မြင်းကောင်ရေ,$မြင်းကောင်ရေအား,$ကောင်ရေ
 metric-horsepower|မက်ထရစ်မြင်းကောင်ရေအား|PS|!PS
 watt-hour|ဝပ်နာရီ|Wh|~Wh,+ဝပ်နာရီ,+ဝပ်-နာရီ
@@ -72,7 +72,7 @@ dyne|ဒိုင်း|dyn|
 poundal|ပေါင်ဒယ်|pdl|
 pound-force|ပေါင်စွမ်းအား|lbf|lbf
 pound-foot|ပေါင်-ပေ|lbf·ft|lb-ft,lbf-ft
-imperial-pint|ယူကေပိုင့်|imp pt|imp pt
+imperial-pint|ယူကေပိုင့်||imp pt
 ton-of-tnt|တီအန်တီတန်|t TNT|
 ton-of-oil|ရေနံတန်|toe|toe
 diopter|ဒိုင်အော့ပ်တာ|dpt|
@@ -114,6 +114,7 @@ tola|တိုလာ||
 +volt|$ဗို့အား
 +megabyte|$မီဂါဘိုက်,$အမ်ဘီ,$မက်
 +gigabyte|$ဂစ်ဂါဘိုက်,$ဂျီဘီ,$ဂစ်,$ဂီဂါဘိုက်
+>mile/gallon|=US mpg
 >1.63293 kilogram|ပိဿာ,$ပိဿာ,$ပိသာ,$ပိဿာချိန်
 >16.3293 gram|ကျပ်သား,$ကျပ်သား,$ကျပ်သားချိန်
 >1.02058125 gram|$ပဲသား
@@ -161,6 +162,3 @@ tola|တိုလာ||
 =QAR||$ကာတာရီယယ်,$ရီယယ်
 =BTC||$ဘစ်ကွိုင်,$ဘစ်ကွိုင်း
 +celsius|ဆဲလ်စီးယပ်စ်,ဒီဂရီ ဆဲလ်စီးယပ်စ်,ဒီဂရီ ဆဲလ်စီးယပ်
-%average|ပျမ်းမျှ
-%julian|ဂျူလီယန်နှစ်
-%twelfth|365 ရက်၏ ဆယ့်နှစ်ပုံတစ်ပုံ

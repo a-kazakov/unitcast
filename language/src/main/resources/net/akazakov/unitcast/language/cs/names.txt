@@ -8,6 +8,7 @@
 *CZK|koruna,koruny,korun,korunu,korunách,korunami,Kč,Kc,Kč.
 *IRR|rijál,rijály,rijálů
 *DEM|marka,marky,marek,markách
+>mile/gallon|=US mpg
 >1000000 CZK|mil Kč,mil. Kč,mil korun,mil. korun
 >1000000 EUR|mil eur,mil. eur,mil €,mil. €
 >1000000 USD|mil dolarů,mil. dolarů
@@ -39,11 +40,13 @@ inch|one=palec;few=palce;many=palce;alone=palce;palců||palcích,palci,coul,coul
 arcminute|one=úhlová minuta;few=úhlové minuty;many=úhlové minuty;alone=úhlové minuty;úhlových minut|arcmin|úhlových minutách
 arcsecond|one=úhlová vteřina;few=úhlové vteřiny;many=úhlové vteřiny;alone=úhlové vteřiny;úhlových vteřin|arcsec|úhlových vteřinách
 metric-horsepower|one=koňská síla;few=koňské síly;many=koňské síly;alone=koňské síly;koňských sil||kůň,koně,koní,koňských silách
+short-ton|one=americká tuna;few=americké tuny;many=americké tuny;alone=americké tuny;amerických tun||sht
+imperial-gallon|one=britský galon;few=britské galony;many=britského galonu;alone=britské galony;britských galonů||gal Imp.
 horsepower|one=britská koňská síla;few=britské koňské síly;many=britské koňské síly;alone=britské koňské síly;britských koňských sil|hp|hp
 grain|one=grain;few=grainy;many=grainu;alone=grainy;grainů||
 cup|one=americký šálek;few=americké šálky;many=amerického šálku;alone=americké šálky;amerických šálků|cup|šálek,šálky,šálků,šálku,šálcích,cup,cups
 carat|one=karát;few=karáty;many=karátu;alone=karáty;karátů|ct|ct,karátem
-imperial-pint|one=britská pinta;few=britské pinty;many=britské pinty;alone=britské pinty;britských pint|imp pt|imp pt
+imperial-pint|one=britská pinta;few=britské pinty;many=britské pinty;alone=britské pinty;britských pint||imp pt
 fortnight|one=čtrnáctidenní období;few=čtrnáctidenní období;many=čtrnáctidenního období;alone=čtrnáctidenní období;čtrnáctidenních období||
 decade|one=desetiletí;few=desetiletí;many=desetiletí;alone=desetiletí;desetiletí||dekáda,dekády,dekád
 century|one=století;few=století;many=století;alone=století;století||
@@ -133,6 +136,3 @@ funt|one=ruská libra;few=ruské libry;many=ruské libry;alone=ruské libry;rusk
 +JPY|jenu
 +UAH|hřivně
 +HUF|forintu
-%average|průměr
-%julian|juliánský rok
-%twelfth|dvanáctina z 365 dnů

@@ -4,11 +4,14 @@
 *tonne|ໂຕນ,ຕ
 *LAK|ກີບ
 *THB|ບາດ
+imperial-pint|ພິນອັງກິດ||
 hectogram|ຂີດ|ຂີດ|
 &week:ອາທິດ,day:ມື້,hour:ຊົ່ວໂມງ,minute:ນາທີ,second:ວິ
 meter|ແມັດ|ມ|~ມ,ແມດ,ແມັດຕ໌,ມ.
 tonne|ໂຕນ|ຕ|ເມທຣິກໂຕນ,ໂຕນເມຕຣິກ,ໂຕ່ນ
-short-ton|ໂຕນອາເມລິກາ|tn|tn
+gallon|ແກລລອນ||
+imperial-gallon|ແກລລອນອັງກິດ||gal Imp.,Imp. gal
+short-ton|ໂຕນອາເມລິກາ||tn
 long-ton|ໂຕນອັງກິດ||
 inch|ນິ້ວ|ນິ້ວ|ນິ
 foot|ຟຸດ|ຟຸດ|ຟ,ຟຸ໋ດ
@@ -26,6 +29,7 @@ arcsecond|ຟິລິບດາ||&ວິນາທີ
 rai|ໄຮ່|ໄຮ່|
 ngan|ງານ|ງານ|
 wa|ວາ|ວາ|
+>mile/gallon|=US mpg
 >4 meter^2|ຕາລາງວາ,ຕາວາ
 hour|ຊົ່ວໂມງ|ຊົ່ວໂມງ|ຊມ
 metric-horsepower|ແຮງມ້າ|ແຮງມ້າ|!PS,ແຮງ
@@ -137,6 +141,3 @@ liter-per-100-km|ລິດຕໍ່ 100 ກິໂລແມັດ|L/100 ກມ|L/
 +celsius|ເຊວຊຽດ,ເຊນຊຽດ,ອົງສາເຊວຊຽດ,ອົງສາເຊນຊຽດ
 +USD|ໂດລ້າ
 >15.244 gram|ບາດຄຳ,ບາດຄໍາ
-%average|ສະເລ່ຍ
-%julian|ປີຈູລຽນ
-%twelfth|ໜຶ່ງສ່ວນສິບສອງຂອງ 365 ມື້

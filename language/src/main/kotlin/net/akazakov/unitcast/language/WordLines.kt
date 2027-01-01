@@ -34,6 +34,9 @@ internal class WordLines(lines: List<String>) {
     fun <T> map(key: String, build: (phrase: String, entry: Entry) -> T): List<T> =
         all(key).flatMap { entry -> entry.phrases.map { build(it, entry) } }
 
+    /** Every phrase of all lines, in lower case. */
+    fun phrases(): Set<String> = entries.values.flatten().flatMap { it.phrases }.mapTo(HashSet()) { it.lowercase() }
+
     companion object {
         /** Says that a language has no word for this. */
         const val NOTHING = "-"

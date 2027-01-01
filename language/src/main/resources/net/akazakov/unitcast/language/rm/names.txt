@@ -14,9 +14,14 @@ pound|one=glivra;glivras|lb|lb
 celsius|one=grad celsius;grads celsius|°C|grad,grads,celsius,grad C,grads C,centigrad,centigrads
 fahrenheit|one=grad fahrenheit;grads fahrenheit|°F|fahrenheit,grad F,grads F,grad,grads
 metric-horsepower|one=forza-chaval;forzas-chaval|PS|!PS,ps,forza chaval,forzas chaval,PC
+gallon|one=gallun;galluns|gal US|gal US
+pint|one=pinta;pintas|pt US|pt US
+quart|one=quart;quarts|qt US|qt US
+fluid-ounce|one=unza liquida;unzas liquidas|fl oz US|fl oz US
+imperial-gallon|one=gallun imperial;galluns imperials|gal imp|gal imp
 horsepower|one=forza-chaval britannica;forzas-chaval britannicas|hp|hp
 light-speed|one=sveltezza da la glisch;sveltezza da la glisch|c|
-short-ton|one=tonna curta;tonnas curtas|tn|tn
+short-ton|one=tonna curta;tonnas curtas||tn
 long-ton|one=tonna lunga;tonnas lungas||
 furlong|one=furlong;furlongs|fur|fur
 fathom|one=fathom;fathoms|fth|fth
@@ -28,7 +33,7 @@ minute|one=minuta;minutas|min|min.
 degree|one=grad d’angul;grads d’angul|°|grad,grads,grad d'angul
 arcminute|one=minuta d’artg;minutas d’artg|arcmin|arcmins,minuta d'artg,minutas d'artg
 arcsecond|one=secunda d’artg;secundas d’artg|arcsec|arcsecs,secunda d'artg,secundas d'artg
-imperial-pint|one=pinta imperiala;pintas imperialas|imp pt|
+imperial-pint|one=pinta imperiala;pintas imperialas|pt imp|imp pt,pt imp
 decade|one=decenni;decennis||
 century|one=tschientaner;tschientaners|tsch.|
 millennium|one=millenni;millennis||
@@ -65,6 +70,7 @@ standard-gravity|one=forza g;forzas g|G|G
 btu|one=unitad da chalur britannica;unitads da chalur britannicas|Btu|Btu
 ton-of-tnt|one=tonna TNT;tonnas TNT|t TNT|
 ton-of-oil|one=tonna d’ieli;tonnas d’ieli|toe|
+grain|one=graun;grauns|one=graun;grauns|gr
 +kilogram|kilo,kilos
 +gram|gram,grams
 +deciliter|deci,decis
@@ -82,6 +88,7 @@ ton-of-oil|one=tonna d’ieli;tonnas d’ieli|toe|
 +oil-barrel|barrel,barrels,vaschè,vaschès
 +tablespoon|tschadun,tschaduns
 +teaspoon|tschadunin,tschadunins,tschadun da té
+>mile/gallon|=mpg US
 >0.5 hour|mes'ura,mez'ura,mesura
 >15 minute|quart d'ura,quarts d'ura
 >meter^2|m2,meter quadrat,meters quadrats
@@ -97,6 +104,3 @@ CHF-cent|one=rap;raps|rp.|rp
 liter-per-100-km|one=liter per 100 kilometers;liters per 100 kilometers|l/100 km|liter per 100 km,liters per 100 km,l per 100 km,liters sin 100 km,l sin 100 km,l/100km
 >100 meter^2|ara,aras
 >pound-force/inch^2|=psi
-%average|media
-%julian|onn julian
-%twelfth|ina dudeschavla part da 365 dis

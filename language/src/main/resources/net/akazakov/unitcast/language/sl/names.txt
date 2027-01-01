@@ -9,6 +9,7 @@
 *RSD|dinar,dinarja,dinarji,dinarjev,dinarje,dinarjih
 *BAM|marka,marki,marke,mark,markah
 *IRR|rial,riala,riali,rialov
+>mile/gallon|=US mpg
 >1000 EUR|jurij,jurja,jurji,jurjev,jurje
 >1000000 EUR|mio evrov,mio. evrov,mio eur,mio €
 >1000000 USD|mio dolarjev,mio. dolarjev
@@ -38,14 +39,15 @@ week|one=teden;two=tedna;few=tedni;alone=tedni;tednov|ted.|tednu,tednom,tednoma,
 month|one=mesec;two=meseca;few=meseci;alone=meseci;mesecev|mes.|mesecu,mesecem,mesecema,mesecih,mesece,mes.,mes
 year|one=leto;two=leti;alone=leta;let||letu,letom,letoma,letih
 tonne|one=tona;two=toni;few=tone;alone=tone;ton|t|+tono,+tonama,+tonah,metrična tona,metrični toni,metrične tone,metričnih ton
-short-ton|one=ameriška tona;two=ameriški toni;few=ameriške tone;alone=ameriške tone;ameriških ton|sh tn|sh tn,ameriških tonah
+imperial-gallon|one=imperialna galona;two=imperialni galoni;few=imperialne galone;alone=imperialna galona;imperialnih galon|imp. gal|imp. gal
+short-ton|one=ameriška tona;two=ameriški toni;few=ameriške tone;alone=ameriške tone;ameriških ton||sh tn,ameriških tonah
 long-ton|one=britanska tona;two=britanski toni;few=britanske tone;alone=britanske tone;britanskih ton||angleška tona,angleške tone,angleških ton
 inch|one=palec;two=palca;few=palci;alone=palci;palcev||palce,palcih,inč,inča,inči,inčev,inče,inčih,cola,coli,cole,col,colah
 carat|one=karat;two=karata;few=karati;alone=karati;karatov|ct|ct,karate,karatih
 grain|one=gran;two=grana;few=grani;alone=grani;granov|one=gran;two=grana;few=grani;granov|grane,granih
 quart|one=kvart;two=kvarta;few=kvarti;alone=kvarti;kvartov||
 cup|one=ameriška skodelica;two=ameriški skodelici;few=ameriške skodelice;alone=ameriške skodelice;ameriških skodelic|cup|skodelica,skodelici,skodelice,skodelic,skodelico,skodelicah,cup,cups
-imperial-pint|one=britanska pinta;two=britanski pinti;few=britanske pinte;alone=britanske pinte;britanskih pint|imp pt|imp pt
+imperial-pint|one=britanska pinta;two=britanski pinti;few=britanske pinte;alone=britanske pinte;britanskih pint|imp. pt|imp pt,imp. pt
 milliliter|one=mililiter;two=mililitra;few=mililitri;alone=mililitri;mililitrov|ml|mililitru,mililitrih,mililitre,ml
 millisecond|one=milisekunda;two=milisekundi;few=milisekunde;alone=milisekunde;milisekund|ms|milisekundo,milisekundah,ms
 milliampere|one=miliamper;two=miliampera;few=miliamperi;alone=miliamperi;miliamperov|mA|miliamperu,miliamperih,miliampere,mA
@@ -163,6 +165,3 @@ funt|one=ruski funt;two=ruska funta;few=ruski funti;alone=ruski funti;ruskih fun
 +USD|dolarju
 +CHF|franku
 +HUF|forintu
-%average|povprečje
-%julian|julijansko leto
-%twelfth|dvanajstina 365 dni

@@ -15,11 +15,13 @@
 *week|недеља,недеље,недељу,седмица,nedelja,nedelje,nedelju,sedmica
 *BAM|марка,марке,марака,маркама,marka,marke,maraka,markama
 *RSD|динар,динара,динари,динаре,динарима,dinar,dinara,dinari,dinare,dinarima
+>mile/gallon|=US mpg
 >meter^3|кубик,кубика,кубици,куб. м,м куб,кубним метрима,кубном метру,kubik,kubika,kubici,kub. m,m kub,kubnim metrima,kubnom metru
 >meter^2|квадрат,квадрата,квадрати,кв. м,кв.м,кв м,м кв,м кв.,квадратним метрима,квадратном метру,квадратног метра,м2,м²,kvadrat,kvadrata,kvadrati,kv. m,kv.m,kv m,m kv,m kv.,kvadratnim metrima,kvadratnom metru,kvadratnog metra
 >kilometer^2|кв. км,квадратним километрима,км2,kv. km,kvadratnim kilometrima
 >centimeter^2|квадратним центиметрима,kvadratnim centimetrima
 >foot^2|квадратним стопама,kvadratnim stopama
+imperial-pint|one=имп. пинта;few=имп. пинте;alone=имп. пинте;имп. пинти||
 square-decameter|one=ар;few=ара;ари||ar,ara,ari
 >0.5 hour|пола сата,pola sata
 >0.5 kilogram|пола киле,pola kile
@@ -32,6 +34,7 @@ square-decameter|one=ар;few=ара;ари||ar,ara,ari
 &week:нед,day:д,hour:ч,minute:мин,second:с
 stone|one=стон;alone=стони;стона|st|ston,stoni,stona,ст,st
 tonne|one=тона;few=тоне;alone=тоне;тона|t|tona,tone,метричка тона,метричке тоне,метричких тона,тону,тоном,тонама,metrička tona,metričke tone,metričkih tona,tonu,tonom,tonama
+imperial-gallon|one=имп. галон;alone=империјални галон;имп. галона||gal Imp.,Imp. gal,imp. galon,imp. galona,imperijalni galon
 short-ton|one=кратка тона;few=кратке тоне;alone=кратке тоне;кратких тона||kratka tona,kratke tone,kratkih tona,америчка тона,америчке тоне,америчких тона,тона,тоне,američka tona,američke tone,američkih tona,tona,tone
 long-ton|one=дуга тона;few=дуге тоне;alone=дуге тоне;дугих тона||duga tona,duge tone,dugih tona,енглеска тона,енглеских тона,тона,engleska tona,engleskih tona,tona
 troy-ounce|one=тројска унца;few=тројске унце;alone=тројске унце;тројских унци|oz t|trojska unca,trojske unce,trojskih unci,оз т,фина унца,фине унце,финих унци,oz t,fina unca,fine unce,finih unci
@@ -74,6 +77,7 @@ cubit|one=лакат;few=лакта;alone=лакти;лаката||lakat,lakta,l
 hand|one=длан;few=длана;alone=длани;дланова||dlan,dlana,dlani,dlanova
 ton-of-tnt|one=тона тротила;few=тоне тротила;alone=тоне тротила;тона тротила|t TNT|tona trotila,tone trotila
 ton-of-oil|one=тона еквивалентне нафте;few=тоне еквивалентне нафте;alone=тоне еквивалентне нафте;тона еквивалентне нафте|toe|tona ekvivalentne nafte,tone ekvivalentne nafte,тона нафте,tona nafte
+light-speed|one=брзина светлости;few=брзине светлости;alone=брзина светлости;брзина светлости||светло,светла,светала,светлом,svetlo,svetla,svetlom,svetala,brzina svetlosti,brzine svetlosti
 +meter|м,м.,+метру,+метрима,мет.,+metru,+metrima,met.,+метре,метрима,+metre,metru,метру
 +kilometer|км,км.,km.,kilometru,километру
 +centimeter|цм,см,цм.,сантиметар,сантиметра,сантиметара,сантиметри,santimetar,santimetra,santimetara,santimetri,santimetre,santimetru,santimetrima,santimetrom,сантиметре,сантиметру,сантиметрима,сантиметром,centimetru,центиметру
@@ -173,6 +177,3 @@ ton-of-oil|one=тона еквивалентне нафте;few=тоне екв�
 +tonne|toni,тони
 +calorie|kaloriji,калорији
 +CHF|franku,франку
-%average|просек
-%julian|јулијанска година
-%twelfth|дванаестина од 365 дана

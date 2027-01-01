@@ -11,7 +11,9 @@ import net.akazakov.unitcast.units.UnitSet
 public class UnitWords internal constructor(private val lines: UnitLines, private val rules: PluralRules) :
     UnitNames {
     private val byId: Map<String, UnitNameLine> = lines.names.associateBy { it.id }
-    private val compounds: Map<String, String> = lines.compounds.mapNotNull { line ->
+
+    /** The lines that people write come first and win. */
+    private val compounds: Map<String, String> = lines.compounds.asReversed().mapNotNull { line ->
         line.shown?.let { line.key to it }
     }.toMap()
 
@@ -39,10 +41,8 @@ public class UnitWords internal constructor(private val lines: UnitLines, privat
         return if (symbol == null || !isReadable) nameOf(unit, place) else before?.first().orEmpty() + symbol
     }
 
-    /** What a unit without a fixed length is long, and what this length is, such as `365.25 days, Julian year`. */
-    public fun lengthOf(length: Length): String =
-        listOfNotNull(textOf(checkNotNull(length.alone.statedLength)), length.note?.let(lines.notes::getValue))
-            .joinToString(", ")
+    /** What a unit without a fixed length is long, such as `365.25 days`. */
+    public fun lengthOf(length: Length): String = textOf(checkNotNull(length.alone.statedLength))
 
     /** The short name of a compound unit with this [key], such as `mph`, or `null`. */
     public fun shownAs(key: String): String? = compounds[key]

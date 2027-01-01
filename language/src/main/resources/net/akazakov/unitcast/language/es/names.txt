@@ -6,6 +6,13 @@
 joule|one=joule;joules|J|julio,julios,+joule,+joules
 &week:sem,day:d,hour:h,minute:m,second:s|joined
 metric-horsepower|one=caballo de vapor;caballos de vapor|CV|!CV,cv,caballo,caballos
+gallon|one=galón;galones|gal EE. UU.|gal EE. UU.
+pint|one=pinta;pintas|pt EE. UU.|p,pt EE. UU.
+imperial-pint|one=pinta imperial;pintas imperiales|pt imp.|pt imp.,pint Imp.,pt Imp.
+quart|one=cuarto;cuartos|qt EE. UU.|qt EE. UU.
+fluid-ounce|one=onza líquida;onzas líquidas|fl oz EE. UU.|fl oz EE. UU.
+short-ton|one=tonelada corta;toneladas cortas||tc
+imperial-gallon|one=galón imperial;galones imperiales|gal imp.|gal imp.
 horsepower|one=caballo de fuerza;caballos de fuerza|hp|hp
 arcminute|one=minuto de arco;minutos de arco|arcmin|minuto de arco
 arcsecond|one=segundo de arco;segundos de arco|arcsec|segundo de arco
@@ -62,6 +69,5 @@ diopter|one=dioptría;dioptrías|dpt|
 =BTC||bitcoin,bitcoins
 +liter-per-100-km|l a los 100 km,litros a los 100 km,litros por cada 100 km,litros cada 100 km,l por 100 km,litros por 100 km
 quintal|one=quintal;quintales||
-%average|promedio
-%julian|año juliano
-%twelfth|la doceava parte de 365 días
+light-speed|one=velocidad de la luz;velocidades de la luz||luz
+grain|one=grano;granos|one=grano;granos|gr

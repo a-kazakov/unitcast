@@ -110,6 +110,7 @@ class ScreenActionsTest {
         val ways = listOf(
             "Number only" to "1234.57",
             "Number with units" to "1234.57 km",
+            "With full unit names" to "1234.57 kilometers",
             "Formatted" to "1,234.57 km",
             "10 digits" to "1234.567891",
         )
@@ -143,11 +144,12 @@ class ScreenActionsTest {
     private fun openLongestMenu(): List<Rect> {
         screen.show(result("200 turns in radians"), 310, actions = actions)
         screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
-        screen.waitForWays(6)
+        screen.waitForWays(7)
         val names = listOf(
             "1256.637061" to "Number only",
             "400π" to "Exact value",
             "1256.637061 rad" to "Number with units",
+            "1256.637061 radians" to "With full unit names",
             "1,256.637061 rad" to "Formatted",
             "1256.6370614359" to "10 decimal places",
             "1256.637061435917…" to "100 digits",
@@ -170,7 +172,7 @@ class ScreenActionsTest {
     @Config(qualifiers = "w360dp-h640dp-mdpi", fontScale = 2f)
     fun `with a large font it scrolls to its last line`() {
         openLongestMenu()
-        rule.onAllNodesWithTag(Tags.COPY)[5].performScrollTo().assertIsDisplayed().performClick()
+        rule.onAllNodesWithTag(Tags.COPY)[6].performScrollTo().assertIsDisplayed().performClick()
         assertEquals(101, copied().length)
     }
 
@@ -187,7 +189,7 @@ class ScreenActionsTest {
     fun `every answer of the list has a menu of its own, and back closes it`() {
         screen.show(ounces, 310, actions = actions)
         screen.longPress(rule.onNodeWithText("0.5 lb"))
-        rule.onAllNodesWithTag(Tags.COPY).assertCountEquals(2)
+        rule.onAllNodesWithTag(Tags.COPY).assertCountEquals(3)
         rule.onNodeWithText("0.5").assertExists()
         back()
         rule.onNodeWithTag(Tags.COPY).assertDoesNotExist()
@@ -196,12 +198,32 @@ class ScreenActionsTest {
 
     @Test
     fun `without a choice, a long press copies like a tap`() {
-        val time = result("3 pm Seattle in London")
-        screen.show(time, 310, actions = actions)
+        val complex = result("(3 + 4i) * (1 - 2i)")
+        screen.show(complex, 310, actions = actions)
         screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
         rule.onNodeWithTag(Tags.COPY).assertDoesNotExist()
-        assertEquals(time.answers.first().text, copied())
+        assertEquals(complex.answers.first().text, copied())
         assertEquals(1, events.size)
+    }
+
+    @Test
+    fun `a moment has the forms of other programs`() {
+        val moment = result("dec 30 2026 19:50 UTC in Tokyo")
+        screen.show(moment, 310, actions = actions)
+        val ways = listOf(
+            "Formatted" to moment.answers.first().text,
+            "ISO 8601" to "2026-12-31T04:50:00+09:00",
+            "ISO 8601 in UTC" to "2026-12-30T19:50:00Z",
+            "Unix time" to "1798660200",
+        )
+        ways.forEachIndexed { index, (name, text) ->
+            screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
+            rule.onAllNodesWithTag(Tags.COPY).assertCountEquals(ways.size)
+            rule.onAllNodesWithTag(Tags.COPY)[index].assertTextContains(name).performClick()
+            assertEquals(text, copied())
+        }
+        rule.onNodeWithTag(Tags.ANSWER).performClick()
+        assertEquals(ways.first().second, copied())
     }
 
     @Test

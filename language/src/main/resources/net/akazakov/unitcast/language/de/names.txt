@@ -2,10 +2,15 @@
 # The usual meaning of words that are also the names of rarer units.
 *EUR-cent|Cent,Cents,ct
 *joule|J
+*pound|Pfund
+*500 gram|Pfund
 *IRR|Rial,Rials
->500 gram|Pfund
+>mile/gallon|=US mpg
 &week:Wo,day:T,hour:h,minute:m,second:s|joined
 metric-horsepower|one=Pferdestärke;Pferdestärken|PS|!PS,ps
+imperial-pint|one=Imp. Pint;Imp. Pints|Imp. pt|Imp. pt,pint Imp.,pt Imp.
+short-ton|one=Short Ton;Short Tons||tn. sh.
+imperial-gallon|one=Imp. Gallone;Imp. Gallonen|Imp. gal|Imp. gal
 horsepower|one=britische Pferdestärke;britische Pferdestärken|hp|hp
 watt-hour|one=Wattstunde;Wattstunden|Wh|+wattstunde,+wattstunden
 ampere-hour|one=Amperestunde;Amperestunden|Ah|+amperestunde,+amperestunden
@@ -68,8 +73,6 @@ diopter|one=Dioptrie;Dioptrien|dpt|
 +liter-per-100-km|l auf 100 km,Liter auf 100 km,Liter pro 100 km,l pro 100 km,Liter auf 100 Kilometer
 square-decameter|Ar||
 quintal|Doppelzentner||
+light-speed|Lichtgeschwindigkeit||-fache Lichtgeschwindigkeit,-fache Lichtg.,Lichtgeschw.
 >50 kilogram|Zentner,Zentnern
 >15 minute|Viertelstunde,Viertelstunden
-%average|Durchschnitt
-%julian|julianisches Jahr
-%twelfth|ein Zwölftel von 365 Tagen

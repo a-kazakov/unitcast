@@ -51,6 +51,19 @@ internal class Form(val several: List<UnitExpression>) {
         ),
     )
 
+    /** This unit with the [versions] of its factors that the user knows, unless people use both next to each other. */
+    fun inVersions(versions: Map<String, String>): Form {
+        val known = versions.filterValues { !Families.isListed(it) }
+        if (factorsOfAll.none { it.id in known }) return this
+        return Form(
+            several.map { unit ->
+                UnitExpression(unit.factors.map { it.copy(unit = known[it.unit.id]?.let(UnitData::unit) ?: it.unit) })
+            },
+        )
+    }
+
+    private val factorsOfAll: List<CatalogUnit> get() = several.flatMap { it.factors }.map { it.unit }
+
     /** Whether one is always as many of the [other] ones: rates change, and scales have different zeros. */
     fun hasFixedRatioTo(other: Form): Boolean = currencies() == other.currencies() && zero() == other.zero()
 

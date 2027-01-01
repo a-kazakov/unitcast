@@ -6,6 +6,7 @@ PLN-cent|one=grosz;few=grosze;many=groszy;alone=grosze;grosza|gr|gr,groszach
 *pound|funt,funty,funtów,funta,funtach
 *DEM|marka,marki,marek,markach
 *IRR|rial,riale,riali,riala
+>mile/gallon|=mpg am.
 >0.25 liter|szklanka,szklanki,szklanek,szklankę,szklance,szklankach,szkl.
 quintal|one=kwintal;few=kwintale;kwintali||kwintala,kwintalach
 square-decameter|one=ar;few=ary;arów||ara,arach
@@ -23,12 +24,17 @@ square-decameter|one=ar;few=ary;arów||ara,arach
 &week:tyg.,day:d,hour:h,minute:min,second:s
 kilometer|one=kilometr;few=kilometry;many=kilometrów;alone=kilometry;kilometra|km|km
 metric-horsepower|one=koń mechaniczny;few=konie mechaniczne;many=koni mechanicznych;alone=konie mechaniczne;konia mechanicznego|KM|!!KM,koni,konie,koń,konia
+gallon|one=galon amerykański;few=galony amerykańskie;many=galonów amerykańskich;alone=galony amerykańskie;galona amerykańskiego|gal am.|galonowi amerykańskiemu,galonem amerykańskim,galonie amerykańskim,galonie amerykański,galonom amerykańskim,galonami amerykańskimi,galonach amerykańskich,gal am.
+quart|one=kwarta amerykańska;few=kwarty amerykańskie;many=kwart amerykańskich;alone=kwarty amerykańskie;kwarty amerykańskiej|qt am.|kwartę amerykańską,kwarcie amerykańskiej,kwartą amerykańską,kwarto amerykańska,kwartom amerykańskim,kwartami amerykańskimi,kwartach amerykańskich,kwarta am.,kwarty am.,kwart am.,qt am.
+fluid-ounce|one=uncja płynu amerykańska;few=uncje płynu amerykańskie;many=uncji płynu amerykańskich;alone=uncje płynu amerykańskie;uncji płynu amerykańskiej|fl oz am.|uncję płynu amerykańską,uncją płynu amerykańską,uncjo płynu amerykańska,uncjom płynu amerykańskim,uncjami płynu amerykańskimi,uncjach płynu amerykańskich,fl oz am.
+short-ton|one=krótka tona;few=krótkie tony;many=krótkich ton;alone=krótkie tony;krótkiej tony||
+imperial-gallon|one=galon angielski;few=galony angielskie;many=galonów angielskich;alone=galony angielskie;galona angielskiego|gal ang.|galonowi angielskiemu,galonu angielskiego,galonem angielskim,galonie angielskim,galonie angielski,galonom angielskim,galonami angielskimi,galonach angielskich,gal ang.
 horsepower|one=brytyjski koń mechaniczny;few=brytyjskie konie mechaniczne;many=brytyjskich koni mechanicznych;alone=brytyjskie konie mechaniczne;brytyjskiego konia mechanicznego|hp|hp
 carat|one=karat;few=karaty;many=karatów;alone=karaty;karata|ct|ct
 grain|one=gran;few=grany;many=granów;alone=grany;grana|one=gran;few=grany;many=granów;grana|granach
 cup|one=amerykańska szklanka;few=amerykańskie szklanki;many=amerykańskich szklanek;alone=amerykańskie szklanki;amerykańskiej szklanki|cup|cup,cups,filiżanka,filiżanki,filiżanek,filiżankę,filiżankach
-pint|one=pinta amerykańska;few=pinty amerykańskie;many=pint amerykańskich;alone=pinty amerykańskie;pinty amerykańskiej|pt|pinta,pinty,pint,pintę,pintach
-imperial-pint|one=pinta angielska;few=pinty angielskie;many=pint angielskich;alone=pinty angielskie;pinty angielskiej|imp pt|imp pt
+pint|one=pinta amerykańska;few=pinty amerykańskie;many=pint amerykańskich;alone=pinty amerykańskie;pinty amerykańskiej|pt am.|pinta,pinty,pint,pintę,pintach,pt,pt am.
+imperial-pint|one=pinta angielska;few=pinty angielskie;many=pint angielskich;alone=pinty angielskie;pinty angielskiej|pt ang.|imp pt,pt ang.
 century|one=wiek;few=wieki;many=wieków;alone=wieki;wieku|one=wiek;few=wieki;many=wieków;wieku|wiekach
 fortnight|one=okres dwóch tygodni;few=okresy dwóch tygodni;many=okresów dwóch tygodni;alone=okresy dwóch tygodni;okresu dwóch tygodni||
 nautical-mile|one=mila morska;few=mile morskie;many=mil morskich;alone=mile morskie;mili morskiej|NM|!NM,milach morskich
@@ -123,6 +129,3 @@ pood|one=pud;few=pudy;many=pudów;alone=pudy;puda||
 +joule|dżulu
 +watt|wacie
 +kilowatt|kilowacie
-%average|średnia
-%julian|rok juliański
-%twelfth|jedna dwunasta z 365 dni

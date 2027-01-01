@@ -12,6 +12,7 @@ import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
+import java.math.BigDecimal
 
 /** Reads values that no operator splits: numbers, phrases of rules, constants, calls and parentheses. */
 internal class PrimaryReader(
@@ -33,7 +34,8 @@ internal class PrimaryReader(
         // Digits with a colon are never a plain number, whatever they mean.
         val isOnlyPhrase = phrases.any { !it.evidence.isLastResort } || tokens.isSymbol(start + 1, ":")
         val numbers = if (phrases.isEmpty() || !isOnlyPhrase) numbersAt(start) else emptyList()
-        val others = quantitiesAfterUnit(start) + constantsAt(start) + calls.callsAt(start) + groupsAt(start)
+        val others = quantitiesAfterUnit(start) + constantsAt(start) + calls.callsAt(start) + groupsAt(start) +
+            units.numbered.quotientsAt(start).mapNotNull { state.oneOf(it, start) }
         return phrases + numbers + others + calls.rootsAt(start) { numbersAt(it) + constantsAt(it) }
     }
 
@@ -147,6 +149,12 @@ internal class PrimaryReader(
             }
         }
     }
+}
+
+/** One of the [unit] whose name begins with a number. */
+private fun SearchState.oneOf(unit: ScopeMatch<WrittenUnit>, start: Int): Candidate? = unit.value?.let {
+    val one = NumberLiteral(BigDecimal.ONE, written = null, tokens.span(start, unit.end))
+    candidate(start, unit.end, context.algebra.quantity(Operand(one, ValueType.Number), it), unit.evidence)
 }
 
 private fun numberCandidate(end: Int, node: NumberLiteral, evidence: Evidence): Candidate =

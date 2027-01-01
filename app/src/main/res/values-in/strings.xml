@@ -11,7 +11,9 @@
     <string name="copy_number">Angka saja</string>
     <string name="copy_exact">Nilai eksak</string>
     <string name="copy_with_units">Angka dengan satuan</string>
+    <string name="copy_with_names">Dengan nama lengkap satuan</string>
     <string name="copy_formatted">Terformat</string>
+    <string name="copy_iso_utc">ISO 8601 dalam UTC</string>
     <string name="copy_decimals">10 angka desimal</string>
     <plurals name="copy_digits">
         <item quantity="other">%1$s digit</item>

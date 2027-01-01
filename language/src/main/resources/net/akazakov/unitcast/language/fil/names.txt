@@ -19,7 +19,10 @@ PHP-cent|one=sentimo;sentimo||sentimos,centavo,centavos,na sentimo
 *KES|shilling,shillings
 &week:linggo,day:araw,hour:oras,minute:min,second:seg
 tonne|one=metrikong tonelada;alone=metrikong tonelada;na metrikong tonelada|t|metriko tonelada,na metriko tonelada,metric ton,metric tons
-short-ton|one=short ton;short tons|tn|tn,tonelada
+gallon|one=galon;alone=galon;na galon||na gal,gal
+imperial-pint|one=imperial pint;imperial pints||pint Imp.,pt Imp.
+imperial-gallon|alone=Imp. gal;gal Imp.||
+short-ton|one=short ton;short tons||tn,tonelada
 long-ton|one=long ton;long tons||
 troy-ounce|troy ounce|oz t|oz t,oz troy,troy ounces,troy na onsa,na troy na onsa
 carat|one=karat;alone=karat;na karat|ct|ct
@@ -106,6 +109,7 @@ ton-of-oil|tonelada ng katumbas na langis|toe|toe
 +oil-barrel|barrel,barrels,na bariles
 +megabyte|megs
 +gigabyte|gig,gigs
+>mile/gallon|=US mpg
 >50 kilogram|kaban,kabang,na kaban,sako,sakong
 >100 gram|guhit
 >10000 JPY|lapad
@@ -152,6 +156,3 @@ ton-of-oil|tonelada ng katumbas na langis|toe|toe
 =BTC||bitcoin,bitcoins
 +celsius|grado,digri
 +fahrenheit|grado,digri
-%average|karaniwan
-%julian|taong Julian
-%twelfth|ikalabindalawang bahagi ng 365 araw

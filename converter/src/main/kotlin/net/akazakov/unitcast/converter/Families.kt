@@ -7,8 +7,8 @@ import net.akazakov.unitcast.units.UnitData
 /** The first two columns of a family. The units of the third one belong to neither system. */
 internal enum class System { Metric, Us }
 
-/** A [unit] or set of a family with its [position] in its column, if the data list it. */
-internal class Place(val unit: Form, val position: Int?)
+/** A [unit] or set of a family with its [position] in its column and the [system] of this, if the data list it. */
+internal class Place(val unit: Form, val position: Int?, val system: System? = null)
 
 /** Units and sets of units for the same kind of thing in [columns]: metric, US and other ones, the usual ones first. */
 internal class Family(
@@ -36,16 +36,18 @@ internal class Family(
         unit.isSingle || members.none { it.isSingle } || members.any { it.isBuiltLike(unit) }
 
     /**
-     * What could stand instead of the unit [old], which goes first: all members with the [local] units, and those of
-     * the [others] that people use for this.
+     * What could stand instead of the unit [old], which goes first: all members in the versions and with the local
+     * units of this [request], and those of the [others] that people use for this.
      */
-    fun placesFor(old: Form?, others: Collection<Form>, local: Set<String>): List<Place> {
-        val unlisted = (listOfNotNull(old) + others).distinctBy { it.key }
-            .filter { !lists(it.key) && it.key !in local && has(it) }.map { Place(it, null) }
+    fun placesFor(old: Form?, others: Collection<Form>, request: AnswerRequest): List<Place> {
         val listed = columns.flatMapIndexed { column, units ->
-            val all = if (column < System.entries.size) units else Families.withLocal(units, local)
-            all.mapIndexed { position, unit -> Place(unit, position) }
+            val system = System.entries.getOrNull(column)
+            val all = if (system != null) units else Families.withLocal(units, request.local)
+            all.mapIndexed { position, unit -> Place(unit.inVersions(request.versions), position, system) }
         }
+        val known = listed.map { it.unit.key }.toSet() + request.local
+        val unlisted = (listOfNotNull(old) + others).distinctBy { it.key }.filter { it.key !in known && has(it) }
+            .map { Place(it, position = null, Families.systemOf(it)) }
         return (listed + unlisted).sortedBy { it.unit.key != old?.key }
     }
 }
@@ -53,14 +55,16 @@ internal class Family(
 /**
  * The keys of the units that people in this [region] use most, best first: what they start with, with the units that
  * are [local] there, and what this user has used, which counts as it does for answers. A used set says nothing more
- * than its units, which have been used with it.
+ * than its units, which have been used with it. For [versions] see [AnswerRequest].
  */
 public fun likelyUnits(
     region: String,
     local: Set<String> = emptySet(),
     uses: Map<String, Double> = emptyMap(),
+    versions: Map<String, String> = emptyMap(),
 ): List<String> {
-    val starters = Families.withLocal(Families.startersOf(region).map { Form(it) }, local).map { it.key }
+    val usual = Families.startersOf(region).map { Form(it).inVersions(versions) }
+    val starters = Families.withLocal(usual, local).map { it.key }
     val used = Uses(uses.filterKeys { !Form(it).isSet })
     return (starters + used.forms.map { it.key }).distinct()
         .sortedByDescending { key -> Score.of(starters.indexOf(key).takeIf { it >= 0 }, used.of(Form(key))) }

@@ -14,6 +14,7 @@
 *CZK|kruna,krune
 *BAM|marka,marke,maraka
 *RSD|dinar,dinara,dinari
+>mile/gallon|=US mpg
 >meter^3|kubik,kubika,kubici,m kub,kub. m,kubičnih metara
 >meter^2|kvadrat,kvadrata,kvadrati,kvadrata,kv. m,kv.m,m kv,m kv.,četvornih metara,četvorni metar,četvorna metra,četvorni metri,četvornim metrima,kvadratnim metrima,kvadratnom metru
 >kilometer^2|kv. km,četvornih kilometara,četvorni kilometar,kvadratnim kilometrima
@@ -31,6 +32,8 @@ square-decameter|one=ar;few=ara;ara||ari
 >megabit/second|=Mbps,megabita u sekundi,megabit u sekundi
 >revolution/minute|=rpm,okr/min,o/min,okretaja u minuti
 &week:tj,day:d,hour:h,minute:min,second:s
+imperial-pint|one=imp. pinta;few=imp. pinte;alone=imp. pinte;imp. pinti|imp. pt|imp. pt,pint Imp.,pt Imp.
+imperial-gallon|one=imp. galon;alone=imp. galoni;imp. galona|imp. gal.|imp. gal.
 short-ton|one=kratka tona;few=kratke tone;alone=kratke tone;kratkih tona||američka tona,američkih tona,tona
 long-ton|one=duga tona;few=duge tone;alone=duge tone;dugih tona||engleska tona,engleskih tona,tona
 quart|one=kvarta;few=kvarte;alone=kvarte;kvarti||
@@ -132,6 +135,8 @@ ton-of-oil|one=tona ekvivalentne nafte;few=tone ekvivalentne nafte;alone=tone ek
 >0.01 HRK|lipa,lipe,lipama
 +liter-per-100-km|l na 100 km,litara na 100 km,litre na 100 km,litra na 100 km,litara na sto,l na 100
 quintal|one=kvintal;few=kvintala;kvintala||
+light-speed|one=brzina svjetlosti;few=brzine svjetlosti;alone=brzina svjetlosti;brzina svjetlosti||svjetlo,svjetla,svjetala,svjetlom
+grain|one=grain;alone=grainovi;graina|one=grain;graina|gr
 +furlong|furlonze,furlonzima
 +parsec|parsece,parsecima
 +stone|kamene,kamenima
@@ -188,6 +193,3 @@ quintal|one=kvintal;few=kvintala;kvintala||
 +CHF|franku
 +RSD|dinaru
 +HUF|forinti
-%average|prosjek
-%julian|julijanska godina
-%twelfth|dvanaestina od 365 dana

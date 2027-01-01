@@ -11,7 +11,9 @@
     <string name="copy_number">الرقم فقط</string>
     <string name="copy_exact">القيمة الدقيقة</string>
     <string name="copy_with_units">الرقم مع الوحدات</string>
+    <string name="copy_with_names">بأسماء الوحدات الكاملة</string>
     <string name="copy_formatted">بالتنسيق</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 منازل عشرية</string>
     <plurals name="copy_digits">
         <item quantity="zero">%1$s رقم</item>

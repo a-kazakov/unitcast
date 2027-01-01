@@ -68,6 +68,7 @@ class SeveralUnitsTest {
             answer?.kind != ShownAnswer.Kind.Combined -> "is ${response.answers}"
             answer.units.take(2) != listOf(larger.unit.id, smaller.unit.id) -> "uses ${answer.units}"
             line != answer.text -> "prints `${response.parsed.text}`, which is $line"
+            answer.text.split(" ").any { it in clashes } -> null
             copied == null || expected == null -> "is `$answer`, which cannot be typed"
             (copied - expected).absolute() > limit -> "is `$answer`, which is another amount"
             else -> null

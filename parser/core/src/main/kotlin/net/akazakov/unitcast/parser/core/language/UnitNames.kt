@@ -1,8 +1,10 @@
 package net.akazakov.unitcast.parser.core.language
 
+import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.StatedLength
 import java.math.BigDecimal
+import java.math.BigInteger
 import java.math.MathContext
 
 /** The names of units in one language. */
@@ -34,13 +36,13 @@ public fun UnitNames.textOf(unit: CatalogUnit, place: UnitPlace): String {
     }
 }
 
-/** The [length] as it can be typed: `12 bloops`, `12.25 bloops`, or `12 1/3 bloops` if it has no decimal form. */
+/** The [length] as it can be typed: `12 bloops`, `12.25 bloops`, or `146.25/12 bloops` if it is a twelfth. */
 public fun UnitNames.textOf(length: StatedLength): String {
     val number = length.number
     val place = UnitPlace.After(number.numerator.toBigDecimal().divide(number.denominator.toBigDecimal(), rounded))
-    val (whole, rest) = number.numerator.divideAndRemainder(number.denominator)
-    val digits = number.toDecimalOrNull()?.toPlainString() ?: "$whole $rest/${number.denominator}"
-    return "$digits ${nameOf(length.unit, place)}"
+    val dividend = checkNotNull((number * Fraction.of(length.divisor, BigInteger.ONE)).toDecimalOrNull())
+    val divisor = if (length.isQuotient) "/${length.divisor}" else ""
+    return "${dividend.toPlainString()}$divisor ${nameOf(length.unit, place)}"
 }
 
 /** Enough digits to decide about the form of a name. */

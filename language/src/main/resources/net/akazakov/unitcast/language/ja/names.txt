@@ -5,8 +5,15 @@
 degree|角度||度,度角
 &week:週間,day:日,hour:時間,minute:分,second:秒|joined
 metric-horsepower|仏馬力|PS|!PS,馬力
+gallon|ガロン|米ガロン|米ガロン
+pint|パイント|米パイント|米パイント
+quart|クォート|米クォート|米クォート
+fluid-ounce|液量オンス|米液量オンス|米液量オンス
+short-ton|米トン||s/t
+imperial-gallon|英ガロン|英ガロン|gal Imp.
 horsepower|英馬力|hp|hp,馬力
 cup|米カップ||
+>mile/gallon|=米mpg
 >0.2 liter|カップ
 celsius|摂氏度|°C|摂氏,<摂氏,度,℃,セ氏
 fahrenheit|華氏度|°F|華氏,<華氏,度,℉,カ氏
@@ -48,7 +55,7 @@ ton-of-oil|石油換算トン|toe|
 diopter|ジオプトリー|dpt|
 fortnight|二週間||
 decade|十年||
-imperial-pint|英パイント|imp pt|
+imperial-pint|英パイント|英パイント|imp pt
 light-speed|光速|c|
 standard-gravity|標準重力加速度|G|
 ken|間||
@@ -107,6 +114,3 @@ tatami|畳||帖
 +second|秒に,秒で,は何秒
 +minute|分に,分で,は何分
 +hour|時間に,時間で,は何時間,何時間
-%average|平均
-%julian|ユリウス年
-%twelfth|365日の12分の1

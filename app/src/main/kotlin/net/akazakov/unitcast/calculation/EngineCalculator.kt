@@ -75,7 +75,7 @@ class EngineCalculator(
             val engine = reader.engine.await()
             val response = engine.answer(request)
             val words = reader.wordsFor(Preferences(locale, liked, spoken, local))
-            val likely = likelyUnits(locale.country, local, usesOfUnits(liked))
+            val likely = likelyUnits(locale.country, local, usesOfUnits(liked), engine.versionsFor(request))
             val units = engine.unitsAfter(request, response, likely) { key ->
                 words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()
             }

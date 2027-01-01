@@ -18,7 +18,7 @@ ounce|one=i-ounce;ama-ounce||$ama-ounce,$i-ounce,$ma-ounce,$ounce,$ama-awunsi,$a
 pound|one=iphawundi;amaphawundi||$amaphawundi,$iphawundi,$maphawundi,$phawundi,$phondo
 stone|one=i-stone;ama-stone||$ama-stone,$i-stone,$ma-stone,$stone
 tonne|one=ithani;amathani||$amathani,$ithani,$mathani,$thani
-short-ton|amathani aseMelika|tn|
+short-ton|amathani aseMelika||tn
 long-ton|amathani aseNgilandi||
 troy-ounce|ama-ounce egolide|troy oz|
 carat|amakharathi|ct|
@@ -26,8 +26,8 @@ grain|ama-grain||
 liter|one=ilitha;amalitha||$amalitha,$ilitha,$malitha,$litha
 cup|one=inkomishi;izinkomishi||$izinkomishi,$inkomishi,$zinkomishi,$nkomishi,$cup,$cups
 gallon|one=igaloni;amagaloni||$amagaloni,$igaloni,$magaloni,$galoni
-imperial-gallon|amagaloni aseNgilandi|imp gal|
-imperial-pint|ama-pint aseNgilandi|imp pt|
+imperial-gallon|amagaloni aseNgilandi||imp gal
+imperial-pint|ama-pint aseNgilandi||imp pt
 pint|one=i-pint;ama-pint||$ama-pint,$i-pint,$ma-pint,$pint
 tablespoon|one=isipuni;izipuni||$izipuni,$isipuni,$zipuni,$sipuni,$spuni,$amathebulaspuni,$thebulaspuni
 teaspoon|one=ithisipuni;amathisipuni||$amathisipuni,$ithisipuni,$mathisipuni,$thisipuni,izipuni zetiye
@@ -142,7 +142,7 @@ ton-of-oil|amathani kawoyela|toe|
 >meter^2|$amamitha skwele,$amamitha-skwele,$amamitha ayisikwele
 >kilometer/hour|amakhilomitha ngehora,makhilomitha ngehora,kph,kmh,km ngehora
 >mile/hour|mph,amamayela ngehora,mamayela ngehora
->mile/gallon|mpg
+>mile/gallon|=US mpg,mpg
 >1000 ZAR|$amarandi ayizinkulungwane
 >1000000 ZAR|$amarandi ayizigidi
 =USD|$|$amadola,$idola,$madola,$dola,amadola aseMelika,madola aseMelika,dollar
@@ -165,6 +165,3 @@ ton-of-oil|amathani kawoyela|toe|
 +gram|grams
 +ZAR-cent|c,cents,cent
 *USD|dollars,dollar
-%average|isilinganiso
-%julian|unyaka kaJulian
-%twelfth|ingxenye yeshumi nambili yezinsuku ezingu-365

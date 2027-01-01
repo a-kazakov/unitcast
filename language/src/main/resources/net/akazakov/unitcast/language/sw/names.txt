@@ -16,7 +16,7 @@ ounce|aunsi||$aunsi,$wakia
 pound|paundi||$paundi,$ratili,$pauni
 stone|one=jiwe;mawe|st|$jiwe,$mawe
 tonne|tani||$tani,$tani metriki,$tani za metriki
-short-ton|tani fupi|tn|$tani fupi,tani ya Marekani,tani za Marekani
+short-ton|tani fupi||$tani fupi,tani ya Marekani,tani za Marekani,tn
 long-ton|tani ndefu||$tani ndefu,tani ya Uingereza,tani za Uingereza
 troy-ounce|aunsi ya dhahabu|troy oz|$aunsi ya dhahabu,$aunsi za dhahabu
 carat|karati|ct|$karati
@@ -24,12 +24,12 @@ grain|grain||
 solar-mass|uzito wa jua||
 liter|lita||$lita,$lta
 cup|one=kikombe;vikombe||$kikombe,$vikombe
-gallon|galoni||$galoni
-imperial-gallon|galoni za Uingereza|gal ya Uingereza|
-fluid-ounce|aunsi za ujazo||$aunsi za ujazo
-pint|painti||$painti
-imperial-pint|painti za Uingereza|pt ya Uingereza|
-quart|kwati||$kwati
+gallon|galoni|gal ya Marekani|$galoni,gal ya Marekani
+imperial-gallon|galoni za Uingereza|gal ya Uingereza|gal ya Uingereza
+fluid-ounce|aunsi za ujazo|fl oz ya Marekani|$aunsi za ujazo,fl oz ya Marekani
+pint|painti|pt ya Marekani|$painti,pt ya Marekani
+imperial-pint|painti za Uingereza|pt ya Uingereza|pt ya Uingereza
+quart|kwati|qt ya Marekani|$kwati,qt ya Marekani
 tablespoon|one=kijiko kikubwa;vijiko vikubwa||$kijiko kikubwa,$vijiko vikubwa,$vijiko vya chakula,$kijiko cha chakula,$vijiko vya mezani,$kijiko cha mezani,$vijiko,$kijiko,vikubwa,kikubwa,vya chakula,cha chakula,vya mezani
 teaspoon|one=kijiko kidogo;vijiko vidogo||$kijiko kidogo,$vijiko vidogo,$vijiko vya chai,$kijiko cha chai,$vijiko,$kijiko,vidogo,kidogo,vya chai,cha chai
 bushel|busheli||$busheli
@@ -84,7 +84,7 @@ megawatt|megawati|MW|$megawati
 gigawatt|gigawati|GW|$gigawati
 milliwatt|miliwati|mW|$miliwati
 metric-horsepower|nguvu za farasi za metriki|PS|
-horsepower|hospawa|hp|$hospawa,$hp,$nguvu za farasi,$nguvu za farasi za Uingereza
+horsepower|hospawa|hp|$hospawa,$hp,$kipimo cha hospawa,$nguvu za farasi,$nguvu za farasi za Uingereza
 pascal|paskali||$paskali
 bar|bari||$bari
 atmosphere|kanieneo ya hewa||
@@ -151,6 +151,7 @@ cubit|one=dhiraa;dhiraa||$dhiraa
 hand|hand||
 ton-of-tnt|tani za TNT|t TNT|
 ton-of-oil|tani sawa na mafuta|toe|
+>mile/gallon|=mpg ya Marekani
 >meter^2|$mita za mraba,$mita mraba,$mita ya mraba
 >kilometer^2|$kilomita za mraba,$kilomita mraba,$km za mraba,$km mraba
 >centimeter^2|$sentimita za mraba,$sentimita mraba
@@ -211,6 +212,4 @@ ton-of-oil|tani sawa na mafuta|toe|
 =BTC||$bitcoin,$bitikoini
 +kilogram|kilo
 +GBP|paundi
-%average|wastani
-%julian|mwaka wa Juliasi
-%twelfth|sehemu ya kumi na mbili ya siku 365
++tonne|tani mita

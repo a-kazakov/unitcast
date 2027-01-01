@@ -48,22 +48,25 @@ class UnitWordsTest {
 
         assertTrue(spellingsOf("month").containsAll(listOf("month", "30 days", "months (30 days)")))
         assertTrue(spellingsOf("month-31").containsAll(listOf("month", "31 days", "months (31 days)")))
+        assertTrue(spellingsOf("month-twelfth").containsAll(listOf("month", "365/12 days", "months (365/12 days)")))
     }
 
     @Test
-    fun `every language explains the lengths that are more than a number of days`() {
-        val lengths = UnitData.definitions.mapNotNull { it.length }.filter { it.note != null }
+    fun `a length is the number that people know, and its value decides about the form of the day`() {
+        assertEquals(listOf("30 days", "365.25/12 days", "365.2425/12 days"), lengthsOf("month", "en"))
+        assertEquals(listOf("365 días", "365.25 días", "365.2425 días"), lengthsOf("year", "es"))
+    }
 
-        assertEquals(setOf("average", "julian", "twelfth"), lengths.map { it.note }.toSet())
-        languageCodes.forEach { code ->
-            val words = LanguageSet(listOf(code), shown = code).units
-            lengths.forEach { assertTrue(", " in words.lengthOf(it), "$code: ${words.lengthOf(it)}") }
-        }
+    @Test
+    fun `the Polish day has a form of its own after a fraction`() {
+        assertEquals(listOf("365 dni", "365.25 dnia", "365.2425 dnia"), lengthsOf("year", "pl"))
+        assertEquals(listOf("30 dni", "365.25/12 dnia", "365.2425/12 dnia"), lengthsOf("month", "pl"))
     }
 
     @Test
     fun `some compound units have a name`() {
         assertEquals("mph", names.shownAs("mile/hour"))
+        assertEquals("US mpg", names.shownAs("mile/gallon"))
         assertEquals("Mbps", names.shownAs("megabit/second"))
         assertNull(names.shownAs("kilometer/hour"))
     }
@@ -71,11 +74,21 @@ class UnitWordsTest {
     @Test
     fun `the lines name units that exist`() {
         val lines = Language("en").unitLines
-        val ids = lines.names.map { it.id } + (lines.aliases + lines.firstForms).map { it.id } +
+        val ids = lines.names.map { it.id } + lines.aliases.map { it.id } + lines.firstForms.map { it.key } +
             lines.sets.flatMap { it.ids + it.symbols.keys } + lines.currencies.map { it.code }
 
         assertEquals(emptyList<String>(), ids - UnitData.definitions.map { it.unit.id }.toSet())
         assertEquals(lines.names.map { it.id }.distinct(), lines.names.map { it.id })
+    }
+
+    /** The texts for the usual length of a unit, the Julian one and the average one. */
+    private fun lengthsOf(id: String, code: String): List<String> {
+        val words = LanguageSet(listOf(code), shown = code).units
+        return listOf(id, "$id-julian", "$id-average").map {
+            words.lengthOf(
+                checkNotNull(UnitData.definitionOf(UnitData.unit(it)).length),
+            )
+        }
     }
 
     private fun nameAfter(unit: CatalogUnit, number: String) = names.nameOf(unit, UnitPlace.After(BigDecimal(number)))

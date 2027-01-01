@@ -11,7 +11,9 @@
     <string name="copy_number">숫자만</string>
     <string name="copy_exact">정확한 값</string>
     <string name="copy_with_units">단위 포함 숫자</string>
+    <string name="copy_with_names">단위의 전체 이름 포함</string>
     <string name="copy_formatted">서식 적용</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">소수점 아래 10자리</string>
     <plurals name="copy_digits">
         <item quantity="other">%1$s자리</item>

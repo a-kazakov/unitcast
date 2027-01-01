@@ -17,7 +17,11 @@ internal class UnitLines(lines: List<String>, private val fallback: Fallback? = 
     private val byMark: Map<Char?, List<String>> =
         lines.groupBy({ line -> line.first().takeIf { it in MARKS } }, { it.trimStart(*MARKS.toCharArray()) })
 
-    private val ownNames = linesWith(null).map { UnitNameLine(it.split("|")) }.asReversed().associateBy { it.id }
+    private val allNames = linesWith(null).map { UnitNameLine(it.split("|")) }
+    private val ownNames = allNames.asReversed().associateBy { it.id }
+
+    /** What CLDR calls the units to which people have given another name. */
+    val replacedNames: List<UnitNameLine> = allNames.filter { ownNames[it.id] !== it }
     val names: List<UnitNameLine> = if (fallback == null) {
         ownNames.values.reversed()
     } else {
@@ -27,7 +31,7 @@ internal class UnitLines(lines: List<String>, private val fallback: Fallback? = 
     val aliases: List<AliasLine> = linesWith('+').map(::AliasLine)
 
     /** Forms that go before those of all units. */
-    val firstForms: List<AliasLine> = linesWith('*').map(::AliasLine)
+    val firstForms: List<CompoundLine> = linesWith('*').map(::CompoundLine)
     val compounds: List<CompoundLine> = linesWith('>').map(::CompoundLine) +
         fallback?.takeIf { it.usesLatin }?.latin?.compounds.orEmpty()
     val sets: List<SetLine> = linesWith('&').map(::SetLine)
@@ -35,9 +39,6 @@ internal class UnitLines(lines: List<String>, private val fallback: Fallback? = 
         PrefixLine(line, fallback?.latin?.prefixes?.find { it.id == line.substringBefore('|') })
     }
     val currencies: List<CurrencyLine> = linesWith('=').map(::CurrencyLine)
-
-    /** What the lengths of units are that are more than a number of days. */
-    val notes: Map<String, String> = linesWith('%').associate { it.substringBefore('|') to it.substringAfter('|') }
 
     private val singulars: Map<String, Singular> = linesWith('?').flatMap { line ->
         val kind = if (line.startsWith("|in|")) Singular.Whole else Singular.Asked
@@ -63,7 +64,7 @@ internal class UnitLines(lines: List<String>, private val fallback: Fallback? = 
     private fun linesWith(mark: Char?): List<String> = byMark[mark].orEmpty()
 
     private companion object {
-        const val MARKS = "+*>&^=?%"
+        const val MARKS = "+*>&^=?"
     }
 }
 

@@ -15,13 +15,16 @@ internal class NameForms(text: String) {
     /** Every form once, in the order of the file. */
     val all: Set<String> = byPlace.values.toSet()
 
+    /** The form for most amounts. */
+    val usual: String get() = byPlace[PluralRules.OTHER] ?: all.last()
+
     fun at(place: UnitPlace, rules: PluralRules): String {
         val name = when (place) {
             is UnitPlace.After -> byPlace[rules.categoryOf(place.number ?: many)]
             UnitPlace.Each -> byPlace[EACH] ?: byPlace[rules.categoryOf(BigDecimal.ONE)]
             UnitPlace.Alone -> byPlace[ALONE]
         }
-        return name ?: byPlace[PluralRules.OTHER] ?: all.last()
+        return name ?: usual
     }
 
     private companion object {

@@ -1,7 +1,7 @@
 # Arabic names that CLDR does not have. The header of ../common/units.txt explains the lines.
 # The usual meaning of words that are also the names of rarer units.
 *tonne|طن,أطنان,اطنان,طنا
-*metric-horsepower|حصان,أحصنة,حصانا
+*metric-horsepower|حصان,أحصنة,حصانا,قوة حصان
 *kilogram|كيلو
 *ounce|أوقية,اوقية
 microsecond|ميكروثانية||م.ث.
@@ -11,7 +11,13 @@ milliampere|ملي أمبير||م أمبير
 megahertz|ميغا هرتز||م هرتز
 millibar|ملي بار||م. بار
 megapascal|ميغاباسكال||م.باسكال
-metric-horsepower|حصان متري|PS|حصان,أحصنة,حصانا
+metric-horsepower|حصان متري|PS|حصان,أحصنة,حصانا,قوة حصان
+gallon|غالون|غالون أمريكي|غالون أمريكي
+pint|باينت|باينت أمريكي|باينت أمريكي
+imperial-pint|باينت إمبراطوري|باينت إمبراطوري|باينت إمبراطوري
+quart|ربع غالون|ربع غالون أمريكي|ربع غالون أمريكي
+fluid-ounce|أونصة سائلة|أونصة سائلة أمريكية|أونصة س,أونصات سائلة,أونصة سائلة أمريكية
+imperial-gallon|غالون إمبراطوري|غالون إمبراطوري|
 horsepower|حصان بريطاني|hp|حصان
 arcminute|دقيقة قوسية|د قوسية|&دقيقة,&دقائق
 arcsecond|ثانية قوسية|ث قوسية|&ثانية,&ثوان
@@ -44,6 +50,7 @@ erg|إرغ|erg|
 ton-of-tnt|طن من مادة تي إن تي|t TNT|
 ton-of-oil|طن مكافئ نفط|toe|
 diopter|ديوبتر|dpt|
+light-speed|سرعة الضوء||ضوئية,ضوئي
 +meter|متر,أمتار,امتار,مترا
 +kilometer|كيلومتر,كيلومترات,كيلو متر,كيلو,كم,كلم
 +centimeter|سم,سنتيمتر,سنتمتر,سنتيمترات,سنتي
@@ -101,6 +108,3 @@ diopter|ديوبتر|dpt|
 =EGP||جنيه مصري,جنيهات,جنيه
 =KWD||دينار,دنانير,دينار كويتي
 =BTC||بيتكوين
-%average|متوسط
-%julian|سنة يوليانية
-%twelfth|جزء من اثني عشر من 365 يومًا

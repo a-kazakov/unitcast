@@ -105,7 +105,7 @@ class UnitDataTest {
             checkNotNull(UnitData.definitionOf(unit).length).days
         }
         val year = listOf(Fraction.of(365), Fraction.of(366), decimal("365.25"), decimal("365.2425"))
-        val twelfths = listOf(Fraction.of(365), decimal("365.2425")).map { it / Fraction.of(12) }
+        val twelfths = listOf(Fraction.of(365), decimal("365.25"), decimal("365.2425")).map { it / Fraction.of(12) }
 
         assertEquals(year, lengthsOf("year"))
         assertEquals(listOf(30, 31, 28, 29).map { Fraction.of(it) } + twelfths, lengthsOf("month"))

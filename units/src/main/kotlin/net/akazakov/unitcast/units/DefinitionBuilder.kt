@@ -3,6 +3,7 @@ package net.akazakov.unitcast.units
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
 import net.akazakov.unitcast.parser.core.catalog.StatedLength
+import java.math.BigInteger
 
 /** Turns the lines of the data files into units with their sizes. */
 internal class DefinitionBuilder(units: List<UnitLine>, currencies: List<String>) {
@@ -60,7 +61,7 @@ internal class DefinitionBuilder(units: List<UnitLine>, currencies: List<String>
             val scale = scales.getValue(id)
             // A thousandth of a century is as uncertain as the century.
             val length = entry.line.lengthOf?.let { decidedBy ->
-                lengthOf(unit, scale.factor / scales.getValue(DAY).factor, day, entry.line.note, decidedBy)
+                lengthOf(unit, scale.factor / scales.getValue(DAY).factor, day, entry.line.divisor, decidedBy)
             }
             UnitDefinition(
                 unit,
@@ -77,10 +78,10 @@ internal class DefinitionBuilder(units: List<UnitLine>, currencies: List<String>
     }
 }
 
-private fun lengthOf(unit: CatalogUnit, days: Fraction, day: CatalogUnit, note: String?, decidedBy: String) = Length(
-    days,
-    unit.stating(StatedLength(days, day, isWholeName = true)),
-    unit.stating(StatedLength(days, day, isWholeName = false)),
-    note,
-    decidedBy,
-)
+private fun lengthOf(unit: CatalogUnit, days: Fraction, day: CatalogUnit, divisor: BigInteger, decidedBy: String) =
+    Length(
+        days,
+        unit.stating(StatedLength(days, day, isWholeName = true, divisor)),
+        unit.stating(StatedLength(days, day, isWholeName = false, divisor)),
+        decidedBy,
+    )

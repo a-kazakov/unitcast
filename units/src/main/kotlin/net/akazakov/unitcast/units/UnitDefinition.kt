@@ -25,8 +25,6 @@ public class Length(
     public val alone: CatalogUnit,
     /** With its length in parentheses, for the unit of an answer. */
     public val besideName: CatalogUnit,
-    /** What the length is, a key for the languages, if it is more than a number of days. */
-    public val note: String?,
     /** The id of the unit that decides about it: that of a year for a decade, and else its own. */
     public val decidedBy: String,
 )

@@ -51,6 +51,7 @@ internal class FormulaText(
     /**
      * The multiplied units, the last of them in this [place], and then the units that divide them after a slash. If
      * there is only a number before the slash, `5/12 bloops` would be a part of a bloop, so a length needs parentheses.
+     * One that is a quotient itself also needs them after a slash and before an exponent.
      */
     fun append(unit: UnitExpression, place: UnitPlace, isAfterNumber: Boolean = false) {
         val (above, below) = unit.factors.partition { it.exponent > 0 }
@@ -60,20 +61,35 @@ internal class FormulaText(
                 index > 0 -> append("\u00d7")
             }
             val isLast = factor === above.lastOrNull()
-            val needsGroup = isAfterNumber && index == 0 && factor.unit.statedLength?.isWholeName == true
-            appendPower(factor, if (isLast) place else UnitPlace.Each, abs(factor.exponent), needsGroup)
+            appendPower(
+                factor,
+                if (isLast) place else UnitPlace.Each,
+                abs(factor.exponent),
+                needsGroup = factor.needsGroup(isPartOfNumber = isAfterNumber && index == 0),
+            )
         }
+    }
+
+    /** The [unit] after a number that is already there. */
+    fun appendToNumber(unit: UnitExpression, place: UnitPlace, isAfterNumber: Boolean = false) {
+        if (unit.factors.any { it.exponent > 0 }) append(" ")
+        append(unit, place, isAfterNumber)
     }
 
     /** The unit of an answer. It has no number that a slash could divide, so it can start with an exponent. */
     fun appendTarget(unit: UnitExpression) {
         val first = unit.factors.first()
         if (unit.factors.all { it.exponent < 0 }) {
-            appendPower(first, UnitPlace.Each, first.exponent)
+            appendPower(first, UnitPlace.Each, first.exponent, first.needsGroup())
             if (unit.factors.size > 1) append(UnitExpression(unit.factors.drop(1)), UnitPlace.Each)
         } else {
             append(unit, UnitPlace.Alone)
         }
+    }
+
+    private fun UnitFactor.needsGroup(isPartOfNumber: Boolean = false): Boolean {
+        val length = unit.statedLength?.takeIf { it.isWholeName } ?: return false
+        return isPartOfNumber || (length.isQuotient && exponent != 1)
     }
 
     private companion object {

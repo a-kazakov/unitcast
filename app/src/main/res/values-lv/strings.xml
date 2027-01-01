@@ -11,7 +11,9 @@
     <string name="copy_number">Tikai skaitlis</string>
     <string name="copy_exact">Precīza vērtība</string>
     <string name="copy_with_units">Skaitlis ar mērvienībām</string>
+    <string name="copy_with_names">Ar pilniem mērvienību nosaukumiem</string>
     <string name="copy_formatted">Formatēts</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 cipari aiz komata</string>
     <plurals name="copy_digits">
         <item quantity="zero">%1$s ciparu</item>

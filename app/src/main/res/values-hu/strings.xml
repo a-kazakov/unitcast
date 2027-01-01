@@ -11,7 +11,9 @@
     <string name="copy_number">Csak a szám</string>
     <string name="copy_exact">Pontos érték</string>
     <string name="copy_with_units">Szám mértékegységgel</string>
+    <string name="copy_with_names">A mértékegységek teljes nevével</string>
     <string name="copy_formatted">Formázva</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 tizedesjegy</string>
     <plurals name="copy_digits">
         <item quantity="one">%1$s számjegy</item>

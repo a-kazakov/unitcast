@@ -21,7 +21,7 @@ import org.junit.jupiter.params.provider.MethodSource
 import java.math.BigDecimal
 
 /** Rare units whose symbols are above all the end of a time, a million, currencies and an angle. */
-private val clashes = setOf("R", "sb", "pm", "MN", "mN", "م.ب", "Gs", "TK", "Grad")
+internal val clashes = setOf("R", "sb", "pm", "MN", "mN", "م.ب", "Gs", "TK", "Grad")
 
 /** Units whose only word in this language is also one for money or for another length or area. */
 private val withoutClearName = mapOf(
@@ -34,12 +34,53 @@ private val withoutClearName = mapOf(
     "vi" to "li",
 )
 
+/** Names of CLDR that mean something else to the people who speak the language. `fw` is a femtowatt in all of them. */
+private val otherMeanings = mapOf(
+    // A quarter, and not a quart.
+    "bs" to setOf("četvrtina", "četvrtine"),
+    "ca" to setOf("quart", "quarts"),
+    "gl" to setOf("cuarto", "cuartos"),
+    "hr" to setOf("četvrtina", "četvrtine"),
+    "it" to setOf("quarto", "quarti"),
+    // A division with the same value.
+    "nb" to setOf("kWh per 100 km", "kWh per 100 kilometers"),
+    "sl" to setOf("četrtina", "četrtini", "četrtine", "četrtin"),
+    "sq" to setOf("çerek", "çerekë"),
+    // July, and not a joule.
+    "es" to setOf("julio"),
+    "is" to setOf("júl"),
+    // A hundred, and not a century.
+    "he" to setOf("מאה"),
+    "mn" to setOf("зуун"),
+    // One of something, and not a grain.
+    "eu" to setOf("ale"),
+    "fa" to setOf("دانه"),
+    // The word for a piece, which is another unit here.
+    "lo" to setOf("ອັນ"),
+    "pl" to setOf("sztuka", "sztuki", "sztuk"),
+    // A second of time, a hundredth of an acre, a hectometer, a nautical mile and an are.
+    "cs" to setOf("vteřina", "vteřiny", "vteřin"),
+    "bn" to setOf("শতক"),
+    "my" to setOf("ဟက်တိုမီတာ"),
+    "si" to setOf("නාවික සැතපුම්"),
+    "km" to setOf("គ្រាប់", "អា"),
+    // "Every second", and not a parsec.
+    "sw" to setOf("kila sekunde"),
+    // Symbols of other units, the month of December, and the end of a time.
+    "az" to setOf("dek"),
+    "ml" to setOf("tn"),
+    "rm" to setOf("fm"),
+    "zu" to setOf("CD", "ac", "dec", "c", "pm"),
+)
+
 /** What the app prints in a language can be typed again in this language. */
 class PrintedNamesTest {
     /** The parser with one active language, which is also the one of the app. */
-    private class Reader(code: String) {
+    private class Reader(code: String, region: String? = null) {
         val words = LanguageSet(listOf(code), shown = code)
-        private val locale: LocaleData = localeOf(code)
+        private val locale: LocaleData = with(localeOf(code)) {
+            LocaleData(region ?: this.region, decimalSeparator, groupSeparator, dateOrder)
+        }
         private val parser =
             QueryParser(UnitCatalog(words.spellings, UnitData.clock, UnitData.angles), words, contextRules)
 
@@ -63,6 +104,27 @@ class PrintedNamesTest {
             (places.map { reader.words.units.nameOf(unit, it) }).distinct()
                 .filter { reader.unitsIn("5 $it").firstOrNull() != unit.id }
                 .map { "$it is ${unit.id}: ${reader.unitsIn("5 $it").distinct()}" }
+        }
+        assertEquals("", problems.joinToString("\n"))
+    }
+
+    @ParameterizedTest
+    @MethodSource("languages")
+    fun `every name of a unit in CLDR can mean this unit`(code: String) {
+        val reader = Reader(code)
+        // The names of English are all written by hand.
+        val lines =
+            javaClass.getResource("/net/akazakov/unitcast/language/$code/units.txt")?.readText()?.lines().orEmpty()
+        val names = lines.filter { it.firstOrNull()?.isLetter() == true }.map { it.split("|") }.flatMap { (id, names) ->
+            names.split(";").map { it.substringAfter("=") }.distinct().map { it to id }
+        }
+        val others = otherMeanings[code].orEmpty() + "fw"
+        // A phrase such as "liters per 100 kilometers" is no name.
+        val problems = names.filter { (name) -> name !in others && name.none(Char::isDigit) }.mapNotNull { (name, id) ->
+            val read = reader.unitsIn("5 $name").distinct()
+            // The plain word for a horsepower or a ton can be another version of it.
+            val isVersion = read.firstOrNull()?.let { UnitData.unit(it).dimension } == UnitData.unit(id).dimension
+            if (id in read || isVersion) null else "$name is $id: $read"
         }
         assertEquals("", problems.joinToString("\n"))
     }
@@ -94,6 +156,22 @@ class PrintedNamesTest {
             places.map { reader.words.units.symbolOf(unit, it) }.distinct().filter { '·' !in it && '⋅' !in it }
                 .filter { it !in clashes && unit.id !in reader.unitsIn("5 $it") }
                 .map { "$it is ${unit.id}: ${reader.unitsIn("5 $it").distinct()}" }
+        }
+        assertEquals("", problems.joinToString("\n"))
+    }
+
+    @ParameterizedTest
+    @MethodSource("languages")
+    fun `no symbol means another unit for the same quantity, wherever the user is`(code: String) {
+        val problems = listOf("US", "GB").flatMap { region ->
+            val reader = Reader(code, region)
+            (units - withRarePrefixes).filter { it.id != "gigaradian" }.flatMap { unit ->
+                places.map { reader.words.units.symbolOf(unit, it) }.distinct().mapNotNull { symbol ->
+                    val read = reader.unitsIn("5 $symbol").firstOrNull()?.let(UnitData::unit)?.usual
+                    val isOther = read != null && read != unit && read.dimension == unit.dimension
+                    if (isOther) "$region: $symbol is ${unit.id}, but read as $read" else null
+                }
+            }
         }
         assertEquals("", problems.joinToString("\n"))
     }

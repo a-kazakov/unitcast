@@ -4,6 +4,7 @@ import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.BaseDimension
 import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.catalog.RateShape
+import java.math.BigInteger
 
 /** The lines of `units.txt`, whose header explains the format, without any calculation. */
 internal class UnitFile(text: String) {
@@ -29,13 +30,15 @@ internal class UnitFile(text: String) {
     }
 }
 
-/** One of the lengths of a unit in days, such as `366` or `365.25=julian`. */
+/** One of the lengths of a unit in days, such as `366` or `365.25/12=julian`. */
 internal class LengthMark(text: String) {
     val days: String = text.substringBefore('=')
-    val note: String? = text.substringAfter('=', "").ifEmpty { null }
+
+    /** People know the length as this part of the number before it. */
+    val divisor: BigInteger = days.substringAfter('/', "1").toBigInteger()
 
     /** What the id of a unit with this length ends with. */
-    val ending: String = "-" + (note ?: days)
+    val ending: String = "-" + text.substringAfter('=', days)
 }
 
 /** What is true for a unit in every language. */
@@ -43,8 +46,8 @@ internal class UnitLine(
     private val fields: List<String>,
     /** The id of the unit that this one is with another length. */
     val usualId: String = fields[0],
-    /** What its length is, if this has a name. */
-    val note: String? = null,
+    /** The number that its length is divided by. */
+    val divisor: BigInteger = BigInteger.ONE,
     /** The unit whose length decides about this one, or `null`. */
     val lengthOf: String? = null,
 ) {
@@ -68,8 +71,10 @@ internal class UnitLine(
     fun withLengths(lengths: Map<String, List<LengthMark>>): List<UnitLine> {
         val decisive = (listOf(id) + factor.split('*', '/', '+')).find { it in lengths } ?: return listOf(this)
         return listOf(UnitLine(fields, lengthOf = decisive)) + lengths.getValue(decisive).map { mark ->
-            val size = if (decisive == id) "${mark.days}*day" else factor.replace(decisive, decisive + mark.ending)
-            UnitLine(listOf(id + mark.ending, fields[1], size, fields[3]), id, mark.note, decisive + mark.ending)
+            val isOwn = decisive == id
+            val size = if (isOwn) "${mark.days}*day" else factor.replace(decisive, decisive + mark.ending)
+            val divisor = if (isOwn) mark.divisor else BigInteger.ONE
+            UnitLine(listOf(id + mark.ending, fields[1], size, fields[3]), id, divisor, decisive + mark.ending)
         }
     }
 
