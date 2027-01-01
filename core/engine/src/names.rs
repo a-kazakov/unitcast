@@ -36,7 +36,7 @@ impl Session<'_> {
         let mut names = Names {
             engine,
             language: &engine.shown,
-            q: typed,
+            q: typed.clone(),
             style: Style::Preferred,
         };
         let clear = print(&names);

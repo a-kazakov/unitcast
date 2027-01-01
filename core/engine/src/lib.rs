@@ -71,3 +71,7 @@ mod render;
 mod session;
 mod targets;
 mod names;
+
+#[cfg(test)]
+#[path = "../tests/support/habits.rs"]
+mod habits;
