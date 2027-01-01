@@ -147,41 +147,48 @@ impl Language {
         let known = builder
             .items
             .iter()
-            .map(|s| s.text.clone())
+            .map(|s| s.text.as_str())
             .collect::<BTreeSet<_>>();
-        for line in &names.units {
-            for symbol in line
-                .symbol
-                .iter()
-                .flat_map(|forms| forms.all())
-                .filter(|s| !known.contains(*s))
-            {
-                builder.add(
-                    symbol.into(),
-                    line.id,
-                    Flags {
-                        case: true,
-                        ..Flags::default()
-                    },
-                    false,
-                );
-            }
-        }
-        let known = builder
-            .items
+        let missing = names
+            .units
             .iter()
-            .map(|s| s.text.to_lowercase())
-            .chain(
-                self.entries
+            .flat_map(|line| {
+                line.symbol
                     .iter()
-                    .flat_map(|e| e.phrases())
-                    .map(str::to_lowercase),
-            )
-            .collect::<BTreeSet<_>>();
-        for line in &names.replaced {
-            for text in line.name.all().flat_map(variants) {
-                if !known.contains(&text.to_lowercase()) && !text.chars().any(char::is_numeric) {
-                    builder.add(text, line.id, Flags::default(), false);
+                    .flat_map(|forms| forms.all())
+                    .map(move |symbol| (symbol, line.id))
+            })
+            .filter(|(symbol, _)| !known.contains(symbol))
+            .collect::<Vec<_>>();
+        for (symbol, id) in missing {
+            builder.add(
+                symbol.into(),
+                id,
+                Flags {
+                    case: true,
+                    ..Flags::default()
+                },
+                false,
+            );
+        }
+        if !names.replaced.is_empty() {
+            let known = builder
+                .items
+                .iter()
+                .map(|s| s.text.to_lowercase())
+                .chain(
+                    self.entries
+                        .iter()
+                        .flat_map(|e| e.phrases())
+                        .map(str::to_lowercase),
+                )
+                .collect::<BTreeSet<_>>();
+            for line in &names.replaced {
+                for text in line.name.all().flat_map(variants) {
+                    if !known.contains(&text.to_lowercase()) && !text.chars().any(char::is_numeric)
+                    {
+                        builder.add(text, line.id, Flags::default(), false);
+                    }
                 }
             }
         }
@@ -227,8 +234,16 @@ impl Builder<'_> {
         }
     }
 
+    fn reserve(&mut self, text: &str) -> bool {
+        self.taken.insert(if text.is_ascii() {
+            text.to_owned()
+        } else {
+            text.nfkc().collect()
+        })
+    }
+
     fn add(&mut self, text: String, id: &str, flags: Flags, only_if_free: bool) {
-        if !self.taken.insert(text.nfkc().collect()) && only_if_free {
+        if !self.reserve(&text) && only_if_free {
             return;
         }
         let mut item = self.spelling(text, reading(id));
@@ -242,7 +257,7 @@ impl Builder<'_> {
         let after = !placed(mark).starts_with('<');
         for text in variants(form_text(mark)) {
             if after && reserve {
-                self.taken.insert(text.nfkc().collect());
+                self.reserve(&text);
             }
             let mut item = self.spelling(text, reading.clone());
             item.case_sensitive = mark.trim_start_matches('&').starts_with(['!', '~', '%']);

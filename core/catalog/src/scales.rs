@@ -31,10 +31,19 @@ impl Scale {
         }
     }
     pub(crate) fn prefixed(&self, prefix: &Fraction) -> Result<Self> {
+        let factor = self.factor.clone().mul(prefix);
         Ok(Self {
-            without_pi: self.without_pi.clone().mul(prefix),
-            shift: self.shift.checked_div(prefix).ok_or(MalformedTable)?,
-            factor: self.factor.clone().mul(prefix),
+            without_pi: if self.power_of_pi == 0 {
+                factor.clone()
+            } else {
+                (&self.without_pi).mul(prefix)
+            },
+            shift: if self.shift.is_zero() {
+                Fraction::zero()
+            } else {
+                self.shift.checked_div(prefix).ok_or(MalformedTable)?
+            },
+            factor,
             power_of_pi: self.power_of_pi,
             currency: self.currency.clone(),
         })

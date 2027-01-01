@@ -1,6 +1,6 @@
 use crate::{Error, MalformedTable, Result, Scale, lines, list, scales};
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     ops::{Deref, Mul},
 };
 use unitcast_number::{Fraction, One, ToPrimitive, Zero, integer};
@@ -66,6 +66,10 @@ pub struct Catalog {
     pub(crate) circle: Fraction,
     pub units: Vec<Unit>,
     indexes: BTreeMap<String, usize>,
+    variants: BTreeMap<String, Vec<usize>>,
+    followers: BTreeMap<String, Vec<usize>>,
+    affine: BTreeSet<Dimension>,
+    bases: BTreeMap<String, String>,
     pub sets: Vec<UnitSet>,
     pub currencies: Vec<String>,
     pub base_currency: String,
@@ -217,6 +221,36 @@ fn prefixes() -> Result<BTreeMap<&'static str, Vec<Prefix>>> {
     Ok(table)
 }
 
+fn rank_units(units: &mut [Unit], by_id: &BTreeMap<String, usize>) -> Result<()> {
+    let mut ordered = units.iter_mut().collect::<Vec<_>>();
+    // Exact cross products compare the bounded table values without
+    // repeated division for pairs with different denominators.
+    ordered.sort_by(|a, b| {
+        let (x, y) = (&a.scale.factor, &b.scale.factor);
+        if x.denom() == y.denom() {
+            x.numer().cmp(y.numer())
+        } else {
+            x.numer().mul(y.denom()).cmp(&y.numer().mul(x.denom()))
+        }
+    });
+    for (position, unit) in ordered.into_iter().enumerate() {
+        unit.unit.size_rank = i32::try_from(position).map_err(|_| MalformedTable)?;
+    }
+    // A chosen length retains the position of its usual expression.
+    for i in 0..units.len() {
+        let Some(usual) = units.get(i).and_then(|u| u.usual.as_ref()) else {
+            continue;
+        };
+        let rank = by_id
+            .get(usual)
+            .and_then(|&index| units.get(index))
+            .ok_or(MalformedTable)?
+            .size_rank;
+        units.get_mut(i).ok_or(MalformedTable)?.unit.size_rank = rank;
+    }
+    Ok(())
+}
+
 impl Catalog {
     pub fn load() -> Result<Self> {
         let day = role("calendar-day")?;
@@ -334,26 +368,49 @@ impl Catalog {
                 distinct.push(unit);
             }
         }
-        let mut ordered = distinct.iter().collect::<Vec<_>>();
-        ordered.sort_by(|a, b| a.scale.factor.cmp(&b.scale.factor));
-        let ranks = ordered
-            .into_iter()
-            .enumerate()
-            .map(|(i, u)| (u.id.clone(), i))
-            .collect::<BTreeMap<_, _>>();
+        rank_units(&mut distinct, &indexes)?;
         let mut groups = BTreeMap::new();
-        for u in &mut distinct {
+        let mut variants = BTreeMap::<String, Vec<usize>>::new();
+        let mut followers = BTreeMap::<String, Vec<usize>>::new();
+        let mut affine = BTreeSet::new();
+        let mut bases = BTreeMap::new();
+        for (i, u) in distinct.iter_mut().enumerate() {
+            if let Some(length) = &u.length {
+                variants.entry(u.usual_id().into()).or_default().push(i);
+                followers.entry(u.id.clone()).or_default().push(i);
+                if u.id != length.decided_by {
+                    followers
+                        .entry(length.decided_by.clone())
+                        .or_default()
+                        .push(i);
+                }
+            }
+            if u.arbitrary_zero {
+                affine.insert(u.dimension.clone());
+            }
+            if u.dimension.0.len() == 1
+                && let Some((dimension, power)) = u.dimension.0.first_key_value()
+                && power.is_one()
+                && u.scale.factor.is_one()
+                && u.scale.shift.is_zero()
+            {
+                bases
+                    .entry(dimension.clone())
+                    .or_insert_with(|| u.id.clone());
+            }
             if u.traits.turning == Some(Turning::Angle) {
                 let next = groups.len();
                 u.unit.angle_group = Some(*groups.entry(u.scale.factor.clone()).or_insert(next));
             }
-            let rank = ranks.get(u.usual_id()).ok_or(MalformedTable)?;
-            u.unit.size_rank = i32::try_from(*rank).map_err(|_| MalformedTable)?;
         }
         Ok(Self {
             units: distinct,
             circle,
             indexes,
+            variants,
+            followers,
+            affine,
+            bases,
             sets,
             currencies,
             angles,
@@ -382,22 +439,23 @@ impl Catalog {
             .find(|s| keys.len() > 1 && keys.iter().all(|key| s.units.contains(key)))
     }
     pub fn has_absolute_zero(&self, dimension: &Dimension) -> bool {
-        self.units
-            .iter()
-            .any(|u| u.arbitrary_zero && &u.dimension == dimension)
+        self.affine.contains(dimension)
     }
     pub fn variants(&self, id: &str) -> impl Iterator<Item = &Unit> {
-        let usual = self.unit(id).map(Unit::usual_id);
-        self.units
-            .iter()
-            .filter(move |u| Some(u.usual_id()) == usual)
+        let unit = self.unit(id);
+        unit.filter(|u| u.length.is_none()).into_iter().chain(
+            unit.and_then(|u| self.variants.get(u.usual_id()))
+                .into_iter()
+                .flatten()
+                .filter_map(|&i| self.units.get(i)),
+        )
     }
-    pub fn followers<'a>(&'a self, id: &'a str) -> impl Iterator<Item = &'a Unit> {
-        self.units.iter().filter(move |u| {
-            u.length
-                .as_ref()
-                .is_some_and(|l| u.id == id || l.decided_by == id)
-        })
+    pub fn followers(&self, id: &str) -> impl Iterator<Item = &Unit> {
+        self.followers
+            .get(id)
+            .into_iter()
+            .flatten()
+            .filter_map(|&i| self.units.get(i))
     }
     pub fn base_units(&self, dimension: &Dimension) -> Option<Vec<Factor>> {
         let mut factors = Vec::new();
@@ -405,13 +463,7 @@ impl Catalog {
             if !n.is_integer() {
                 return None;
             }
-            let base = self.units.iter().find(|u| {
-                u.dimension.0.len() == 1
-                    && u.dimension.0.get(id).is_some_and(Fraction::is_one)
-                    && u.scale.factor.is_one()
-                    && u.scale.shift.is_zero()
-            })?;
-            factors.push((base.id.clone(), n.to_integer().to_i32()?));
+            factors.push((self.bases.get(id)?.clone(), n.to_integer().to_i32()?));
         }
         factors.sort_by_key(|(_, n)| std::cmp::Reverse(*n));
         Some(factors)
@@ -423,8 +475,14 @@ impl Catalog {
         let mut map = BTreeMap::<String, Fraction>::new();
         for (id, power) in factors {
             for (name, n) in &self.unit(single_id(id)?)?.dimension.0 {
-                let value = map.entry(name.clone()).or_default();
-                *value = std::ops::Add::add(&*value, n.mul(integer(i64::from(*power))));
+                let term = match power {
+                    1 => n.clone(),
+                    -1 => std::ops::Neg::neg(n),
+                    _ => n.mul(integer(i64::from(*power))),
+                };
+                map.entry(name.clone())
+                    .and_modify(|v| *v = std::ops::Add::add(&*v, &term))
+                    .or_insert(term);
             }
         }
         map.retain(|_, v| !v.is_zero());
@@ -475,6 +533,11 @@ pub fn factors_of(text: &str) -> Option<Vec<Factor>> {
 /// A persistent history key. Combine powers first, then sort numerator
 /// and denominator independently, regardless of the input order.
 pub fn key(factors: &[Factor]) -> String {
+    match factors {
+        [(id, 1)] => return id.clone(),
+        [(id, -1)] => return format!("/{id}"),
+        _ => {}
+    }
     let mut powers = BTreeMap::new();
     for (id, exponent) in factors {
         let total = powers.entry(id).or_insert(0i64);

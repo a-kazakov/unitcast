@@ -279,3 +279,41 @@ fn compiled_scales_and_symbolic_powers_agree() {
         Some(integer(6))
     );
 }
+
+#[test]
+fn indexes_keep_the_order_of_the_catalog() {
+    let c = Catalog::load().unwrap();
+    let mut ordered = c.units.iter().collect::<Vec<_>>();
+    ordered.sort_by_key(|u| &u.scale.factor);
+    for unit in &c.units {
+        let id = &unit.id;
+        assert_eq!(ordered[unit.size_rank as usize].id, unit.usual_id(), "{id}");
+        assert!(
+            c.variants(id).map(|u| &u.id).eq(c
+                .units
+                .iter()
+                .filter(|u| u.usual_id() == unit.usual_id())
+                .map(|u| &u.id)),
+            "{id}"
+        );
+        assert!(
+            c.followers(id).map(|u| &u.id).eq(c
+                .units
+                .iter()
+                .filter(|u| u
+                    .length
+                    .as_ref()
+                    .is_some_and(|d| &u.id == id || &d.decided_by == id))
+                .map(|u| &u.id)),
+            "{id}"
+        );
+        assert_eq!(
+            c.has_absolute_zero(&unit.dimension),
+            c.units
+                .iter()
+                .any(|u| u.arbitrary_zero && u.dimension == unit.dimension)
+        );
+    }
+    assert!(c.variants("missing").next().is_none());
+    assert!(c.followers("missing").next().is_none());
+}
