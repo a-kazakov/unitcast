@@ -1465,3 +1465,32 @@ fn the_albanian_rate_phrase_keeps_its_article_with_the_currency() {
         }
     }
 }
+
+#[test]
+fn armenian_share_questions_accept_the_sign_with_its_definite_suffix() {
+    let e = engine(&["hy"], "en");
+    let r = request("hy");
+    let expected = e.answer("20 / 80 → %", &r);
+    let mut problems = Vec::new();
+    for question in [
+        "80-ի քանի տոկոսն է 20",
+        "80-ի քանի % է 20",
+        "80-ի քանի %-ն է 20",
+        "80-ի քանի %ն է 20",
+        "80-ի քանի՞ տոկոսն է 20",
+        "80-ի քանի՞ % է 20",
+        "80-ի քանի՞ %-ն է 20",
+    ] {
+        let answer = e.answer(question, &r);
+        if answer.parsed.as_ref().map(|p| &p.text) != expected.parsed.as_ref().map(|p| &p.text)
+            || answer.answers.first().map(|a| &a.text) != Some(&expected.answers[0].text)
+        {
+            problems.push(format!(
+                "{question}: {:?} {:?}",
+                answer.parsed.map(|p| p.text),
+                answer.error
+            ));
+        }
+    }
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
+}
