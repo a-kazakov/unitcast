@@ -170,9 +170,10 @@ impl Parser {
         };
         if previous.is_some_and(|p| has(&p.token.text, |r| matches!(r, Production::UnitQuestion)))
             && has(&next.text, |r| matches!(r, Production::RangeEndSuffix))
-            // If the deadline already has its own marker, retain
+            // A complete range or an already marked deadline leaves
             // the full spelling of the requested duration unit.
             && !matches!(phrases,[..,deadline,_] if has(&deadline.token.text, |r|matches!(r,Production::RangeEndSuffix)))
+            && !phrases.iter().any(|p| p.token.text == "-" || has(&p.token.text,|r|matches!(r,Production::RangeMiddle)))
             && self.entries(key).any(|(_, unit)| {
                 self.entries(&folded_key(&first.text))
                     .any(|(_, short)| short.reading == unit.reading)
@@ -1303,6 +1304,13 @@ impl Parser {
                 terms.get_mut(at.saturating_sub(1)..)
             && hour.token.value().is_some()
             && minute.token.value().is_some()
+            // A first field beyond the clock can still introduce a
+            // duration question, unless the endpoint is explicit.
+            && (hour.token.value().is_some_and(|n| n < &unitcast_number::integer(24))
+                || middle.iter().any(|t| {
+                    t.options.iter().any(|a| a.has(|r| matches!(r, Production::UnitFirst)))
+                        || !t.options.iter().any(|a| a.has(|r| matches!(r, Production::Ignore)))
+                }))
             && middle.iter().all(|t| {
                 t.options.iter().any(|a| {
                     a.has(|r| matches!(r, Production::UnitFirst | Production::RangeEndSuffix))

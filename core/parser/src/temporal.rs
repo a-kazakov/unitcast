@@ -393,18 +393,30 @@ impl Reader<'_> {
         // can also introduce an hour on a shifted clock.
         value.shifted = false;
         if let Expr::Quantity(number, units) = &mut value.node.kind
-            && matches!(number.kind, Expr::Number(_, None))
+            && let Expr::Number(count, None) = &number.kind
             && let Some(unit) = units.first()
             && unit.span.start == number.span.start
             && unit.span.end >= number.span.end
         {
-            // An implied amount comes from the relation. The written
-            // unit keeps its own span in the same quantity.
+            // An implied amount comes from the relation. A counted
+            // spelling, or a quantity after a duration marker, names
+            // its own amount in the first word of the unit.
             number.span = if span.end <= number.span.start
-                && let Some((first, _)) = unit
+                && (count != &unitcast_number::integer(1)
+                    || span.text(&self.query.text).is_some_and(|name| {
+                        self.parser
+                            .words
+                            .get(&folded_key(name))
+                            .is_some_and(|words| {
+                                words.iter().any(|w| {
+                                    matches!(w.sense, crate::lexicon::Sense::Role(Lasting, _))
+                                })
+                            })
+                    }))
+                && let Some(first) = unit
                     .span
                     .text(&self.query.text)
-                    .and_then(|text| text.split_once(' '))
+                    .and_then(|text| text.split_whitespace().next())
             {
                 Span {
                     start: number.span.start,

@@ -504,6 +504,23 @@ fn a_wait_needs_a_time_of_day_but_a_duration_can_exceed_twenty_four_hours() {
 }
 
 #[test]
+fn a_long_duration_can_still_answer_a_question_about_its_size() {
+    for (language, text, value) in [
+        ("az", "14336:30 neçə saat qalıb", "14,336"),
+        ("tr", "4416:30 kaç saat kaldı", "4416"),
+        ("tr", "38350:30'a kaç saat kaldı", "38,350"),
+    ] {
+        let e = engine(&[language], "en");
+        let parsed = e.answer(text, &request("en")).parsed.unwrap();
+        assert_eq!(
+            parsed.text,
+            format!("{value} minutes + 30 seconds → hours"),
+            "{text}"
+        );
+    }
+}
+
+#[test]
 fn an_impossible_calendar_date_is_not_a_weekday_with_a_missing_operator() {
     let query = "Mar 32, 2027 at 1 am + 1 h";
     let error = engine(&["en", "es"], "en")

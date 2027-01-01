@@ -32,6 +32,29 @@ fn a_total_after_a_recipient_count_is_shared() {
 }
 
 #[test]
+fn a_rate_question_still_supplies_one_unit_in_parentheses() {
+    for (code, text, currency) in [
+        ("sq", "kursi i dollarit", "CAD"),
+        ("he", "שער הדולר", "USD"),
+    ] {
+        let e = engine(&[code], "en");
+        let mut r = request(code);
+        if code == "sq" {
+            r.locale.region = "CA".into();
+            r.local.insert(currency.into());
+        }
+        let expected = e.answer(&format!("(1 {currency}) / 30880"), &r);
+        let grouped = e.answer(&format!("({text}) / 30880"), &r);
+        assert_eq!(
+            grouped.parsed.unwrap().text,
+            expected.parsed.unwrap().text,
+            "{text}"
+        );
+        assert_eq!(grouped.answers[0].text, expected.answers[0].text);
+    }
+}
+
+#[test]
 fn a_destination_particle_closes_a_compound_source() {
     check(
         "ja",

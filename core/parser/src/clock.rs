@@ -220,6 +220,7 @@ impl Reader<'_> {
             && self.zone_follows()
         {
             let start = self.span();
+            let named_now = self.has(|p| matches!(p, CurrentMoment));
             let mut now = self.reference(start, false)?;
             self.step();
             if self.has(|r| matches!(r, Production::Target)) {
@@ -236,7 +237,19 @@ impl Reader<'_> {
             let zone = self
                 .zone(false)?
                 .ok_or_else(|| self.failure(Reason::Syntax))?;
-            if self.has(|p| matches!(p, CurrentMoment)) && self.get(1).is_none() {
+            // With an intervening place particle the complete trailing
+            // question supplies the reference instead of a leading word.
+            let gap = Span {
+                start: place.end,
+                end: self.span().start,
+            };
+            if self.has(|p| matches!(p, CurrentMoment))
+                && self.get(1).is_none()
+                && (!named_now
+                    || gap
+                        .text(&self.query.text)
+                        .is_some_and(|s| !s.trim().is_empty()))
+            {
                 now.node.span = place.union(self.span());
             }
             return self
@@ -333,7 +346,28 @@ impl Reader<'_> {
         }
 
         let zone = self.zone(iso)?;
-        let last = self.previous();
+        let mut last = self.previous();
+        if zone.is_some()
+            && self.has(|p| matches!(p, CurrentMoment))
+            && let Some(token) = self.token()
+            && let Some((first, _)) = token.text.split_once(' ')
+            && self
+                .parser
+                .words
+                .get(&folded_key(first))
+                .is_some_and(|entries| {
+                    entries
+                        .iter()
+                        .any(|w| matches!(w.sense, Sense::Role(ZoneLast, _)))
+                })
+        {
+            // The place suffix can double as the opening of the
+            // following question. Include only the shared word.
+            last.end = token
+                .span
+                .start
+                .saturating_add(first.encode_utf16().count());
+        }
         if zone.is_some()
             && self.has(|r| matches!(r, CurrentMoment))
             && self
@@ -508,9 +542,15 @@ impl Reader<'_> {
         let mut literal = self.from(start);
         if before.is_some()
             && suffix.is_some()
-            && self.word().is_some_and(|w| w.alt.zone.is_some())
             && let Some([.., digits, word]) = self.words.get(..self.at)
             && digits.token.value().is_some()
+            && (word.alt.has(|r| matches!(r, Ordinal))
+                || self.word().is_some_and(|w| w.alt.zone.is_some())
+                    && self
+                        .parser
+                        .entries(&folded_key(&word.token.text))
+                        .next()
+                        .is_some())
             && self
                 .parser
                 .words
@@ -521,6 +561,9 @@ impl Reader<'_> {
         }
         let explicit_target = self.has(|r| matches!(r, Production::Target))
             && !self.has(|r| matches!(r, ZoneFirst))
+            && !self
+                .get(2)
+                .is_some_and(|w| w.alt.has(|r| matches!(r, ZoneLast)))
             && self.get(1).is_some_and(|w| w.alt.zone.is_some());
         let timestamp = self.words.get(..saved).is_some_and(|prefix| match prefix {
             [.., marker] if marker.alt.has(|p| matches!(p, TimeSeparator)) => true,
@@ -533,8 +576,21 @@ impl Reader<'_> {
             _ => false,
         });
         let (zone, last) = self.clock_zone(timestamp)?;
+        if zone.is_none()
+            && self.has(|r| matches!(r, CurrentMoment))
+            && self
+                .get(1)
+                .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target)))
+            && self.get(2).is_some_and(|w| w.alt.zone.is_some())
+        {
+            literal = literal.union(self.span());
+        }
         let span = start.union(last);
-        let clock_span = if explicit_target { literal } else { span };
+        let clock_span = if explicit_target || zone.is_none() {
+            literal
+        } else {
+            span
+        };
         if invalid_half_day {
             return Err(error(Reason::InvalidNumber, clock_span));
         }

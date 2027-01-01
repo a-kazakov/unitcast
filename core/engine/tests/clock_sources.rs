@@ -17,6 +17,18 @@ fn a_source_clock_ends_before_the_destination_and_its_question() {
         ("ja", "シアトル午後3時はロンドン何時", "シアトル午後3時"),
         ("hy", "Երևանում 15:00 Մոսկվայում", "Երևանում 15:00"),
         ("te", "సియాటిల్ మధ్యాహ్నం 3 గంటలు లండన్ సమయం ఎంత", "సియాటిల్ మధ్యాహ్నం 3"),
+        ("ta", "சியாட்டில் மாலை 3 மணி லண்டன் மணி என்ன", "சியாட்டில் மாலை 3 மணி"),
+        ("am", "15:00 በቶኪዮ ሰዓት", "15:00 በቶኪዮ ሰዓት"),
+        (
+            "mn",
+            "оройн 8 цагт Улаанбаатарт цаг хэд болж байна",
+            "оройн 8 цагт Улаанбаатарт цаг",
+        ),
+        (
+            "sr",
+            "sutra u 15:00 koliko je sati u Njujorku",
+            "sutra u 15:00 koliko je sati",
+        ),
     ] {
         assert_eq!(first_source(code, text), source, "{text}");
     }
@@ -28,6 +40,8 @@ fn a_leading_particle_is_outside_a_question_ending_in_a_time_word() {
         ("gu", "અત્યારે લંડનમાં કેટલા વાગ્યા", "લંડનમાં કેટલા વાગ્યા"),
         ("km", "នៅភ្នំពេញម៉ោងប៉ុន្មានហើយ", "ភ្នំពេញម៉ោងប៉ុន្មានហើយ"),
         ("uz", "hozir Tokioda soat necha", "Tokioda soat necha"),
+        ("bn", "এখন মুম্বইতে কটা বাজে", "এখন"),
+        ("am", "አሁን ኒው ዮርክ ስንት ሰዓት ነው", "አሁን"),
     ] {
         assert_eq!(first_source(code, text), source, "{text}");
     }
@@ -39,6 +53,13 @@ fn a_counted_unit_phrase_can_supply_its_own_magnitude() {
         ("bs", "za sedmicu dana", "sedmicu"),
         ("hr", "za sat vremena", "sat"),
         ("sl", "čez uro in pol", "uro"),
+        ("sl", "čez teden dni", "čez"),
+        ("hr", "prije godinu dana", "prije"),
+        ("bs", "prije godinu dana", "prije"),
+        ("pl", "za godzinę", "godzinę"),
+        ("cs", "za týden", "týden"),
+        ("ar", "بعد يومين", "يومين"),
+        ("he", "עוד שבועיים", "שבועיים"),
     ] {
         let parsed = engine(&[code], "en")
             .answer(text, &request(code))
@@ -49,6 +70,20 @@ fn a_counted_unit_phrase_can_supply_its_own_magnitude() {
             Some(expected),
             "{text}"
         );
+    }
+}
+
+#[test]
+fn a_complete_range_leaves_the_full_spelling_of_the_target() {
+    let e = engine(&["tr"], "en");
+    for (text, target) in [
+        ("09:00-17:00 kaç saat var", "saat var"),
+        ("1 ocak ile 5 mart arasında kaç gün var", "gün var"),
+        ("19:30 kaç saat kaldı", "saat"),
+    ] {
+        let parsed = e.answer(text, &request("tr")).parsed.unwrap();
+        let last = parsed.segments.last().unwrap();
+        assert_eq!(last.source.text(text), Some(target), "{text}");
     }
 }
 

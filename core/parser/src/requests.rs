@@ -124,7 +124,7 @@ impl Reader<'_> {
             let part = self.expression(SUM)?;
             return self.apply(Action::Share, part, whole).map(Some);
         }
-        if self.at == 0 {
+        if self.at_start() && !self.is("(") {
             let ask = self.has(|r| matches!(r, AskRate));
             let offset = usize::from(ask);
             let join = self
@@ -135,7 +135,7 @@ impl Reader<'_> {
                 .get(position.saturating_add(1))
                 .filter(|w| w.alt.has(|p| matches!(p, AskRate)));
             if ask || suffix.is_some() {
-                self.at = position;
+                self.at = self.at.saturating_add(position);
                 let marked = self.unit().is_some_and(|unit|matches!(unit.reading.factors.as_slice(),[(id,1)] if self.parser.data.units.get(id).is_some_and(|u|u.standard.is_some())));
                 if !marked {
                     return Err(error(
