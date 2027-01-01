@@ -623,3 +623,18 @@ fn a_discount_uses_its_word_for_the_implied_whole() {
         );
     }
 }
+
+#[test]
+fn grouped_questions_keep_their_answer_in_arithmetic() {
+    for (code, phrase, expected) in [
+        ("ja", "1時間30分は何分", "90 min"),
+        ("az", "1:30 dəqiqəyə", "90 min"),
+    ] {
+        let e = engine(&[code], "en");
+        let r = request("en");
+        let inner = e.answer(phrase, &r);
+        assert_eq!(inner.answers[0].text, expected);
+        let scaled = e.answer(&format!("({phrase}) / 50625"), &r);
+        assert_eq!(scaled.answers[0].text, "106.67 ms");
+    }
+}
