@@ -21,6 +21,19 @@ pub struct Analysis<'a> {
     sentence: Sentence,
     large: ParseError,
 }
+fn closing(tokens: &[Token]) -> Option<usize> {
+    let mut depth = 0usize;
+    tokens.iter().position(|token| {
+        match token.text.as_str() {
+            "(" => depth = depth.saturating_add(1),
+            ")" if depth == 0 => return true,
+            ")" => depth = depth.saturating_sub(1),
+            _ => {}
+        }
+        false
+    })
+}
+
 fn unclosed(tokens: &[Token]) -> Option<Span> {
     let mut depth = 0usize;
     for token in tokens.iter().rev() {
@@ -94,6 +107,32 @@ impl Analysis<'_> {
         self.read_query(&q)
     }
     fn read_query(&self, q: &Query) -> Result<Parsed> {
+        let parsed = self.resolve(q)?;
+        // Scaling a complete group must not rescue an invalid product
+        // by reinterpreting an affine point or a moment as another quantity.
+        // Check the operand once, without descending into nested groups.
+        if let Expr::Binary(Operator::Multiply | Operator::Divide, left, right) = &parsed.tree.kind
+            && let [open, rest @ ..] = self.split.as_slice()
+            && open.text == "("
+            && let Some(end) = closing(rest)
+            && let Some(close) = rest.get(end)
+            && left.span.end <= close.span.end
+            && close.span.end <= right.span.start
+            && right.folded().is_some()
+            && let Some(inner) = rest.get(..end)
+        {
+            let sentence = self.parser.prepare(q, inner, false)?;
+            let original = self.parser.search(q, &sentence, self.large)?;
+            if !left.same_meaning(&original.tree) {
+                return Err(ParseError {
+                    span: open.span.union(close.span),
+                    reason: Reason::IncompatibleUnits,
+                });
+            }
+        }
+        Ok(parsed)
+    }
+    fn resolve(&self, q: &Query) -> Result<Parsed> {
         let Self {
             parser,
             tokens,
