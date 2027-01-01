@@ -128,15 +128,20 @@ internal class WordSplitter(private val lexicon: Lexicon) {
             }
         }?.let { Span(it, text.length) }
 
-    /** The longest known word in the [text] with only a marked beginning and a marked ending around it. */
+    /**
+     * The longest known word in the [text] with only a marked beginning and a marked ending around it. One that only
+     * occurs in a longer phrase goes last.
+     */
     private fun coreOf(text: String): Span? {
         val beginnings = 1..<minOf(text.length, MAX_PIECE)
         val endings = text.length - 1 downTo maxOf(1, text.length - MAX_PIECE)
         val starts = listOf(0) + beginnings.filter { lexicon.isPhrase(text.substring(0, it) + GLUE) }
         val ends = listOf(text.length) + endings.filter { lexicon.isPhrase(GLUE + text.substring(it)) }
-        return starts.flatMap { start -> ends.filter { it > start }.map { Span(start, it) } }.drop(1)
+        val spans = starts.flatMap { start -> ends.filter { it > start }.map { Span(start, it) } }.drop(1)
             .sortedByDescending { it.end - it.start }
-            .find { lexicon.isWord(text.substring(it.start, it.end), isBeforeNumber = true) }
+        return listOf(true, false).firstNotNullOfOrNull { isAlone ->
+            spans.find { lexicon.isWord(text.substring(it.start, it.end), isBeforeNumber = true, isAlone) }
+        }
     }
 
     private fun Char.isDense(): Boolean = this >= FIRST_DENSE && UnicodeScript.of(code) in dense

@@ -73,8 +73,10 @@ háromnegyed óra percben | 0,75 hours → minutes
 1 óra 20 perc másodpercben | 1 hour + 20 minutes → seconds
 2 nap órában | 2 days → hours
 15:00 tokiói idő szerint | December 31, 2026, 15:00 Tokyo
+15:00 tokiói idő | December 31, 2026, 15:00 Tokyo
 15:00 magyar idő szerint New Yorkban | December 30, 2026, 15:00 Budapest → New York
 15:00 Londonban | December 30, 2026, 15:00 London, United Kingdom
+hány óra van Tokióban | December 30, 2026, 19:00 Luxembourg → Tokyo
 hány óra van most New Yorkban | December 30, 2026, 19:00 Luxembourg → New York
 délután 3 órakor Londonban | December 30, 2026, 15:00 London, United Kingdom
 délután 3-kor | December 30, 2026, 15:00 Luxembourg
@@ -146,3 +148,9 @@ hány gramm a kiló | 1 kilogram → grams
 9:00-17 órában | 17:00 − 9:00 → hours
 9-től 17-ig | 17:00 − 9:00
 2 óra és fél percben | 2 hours + (1 ÷ 2) hours → minutes
+80-nak hány százaléka 20 | 20 ÷ 80 → %
+milyen nap volt 2027. július 4. | July 4, 2027 → day of the week
+milyen nap van ma | December 30, 2026 → day of the week
+dollár árfolyam | 1 USD
+2026 római számmal | 2026 → Roman numerals
+hány nap van 2028-ban | January 1, 2029 − January 1, 2028 → days

@@ -32,6 +32,7 @@ litri 1,2 manat | 1,2 AZN/liter
 240 km 60 km/saat sürətlə | 240 kilometers ÷ 60 kilometers/hour
 150 at gücü neçə kVt | 150 metric horsepower → kilowatts
 Bakıda saat neçədir | December 30, 2026, 19:00 Luxembourg → Baku
+Nyu-Yorkda saat neçədir | December 30, 2026, 19:00 Luxembourg → New York
 Tokio vaxtı ilə 15:00 | December 31, 2026, 15:00 Tokyo
 Qahirə vaxtı ilə axşam saat 7 | December 30, 2026, 19:00 Cairo
 Bakıda saat 15:00 Londonda | December 30, 2026, 15:00 Baku → London (December 30, 2026, 11:00 London, United Kingdom)
@@ -57,6 +58,7 @@ sinus 30 dərəcə | sin(30 degrees)
 9:00-dan 17:30 qədər | 17:30 − 9:00
 100 km 2 saatda | 100 kilometers ÷ 2 hours
 1:30 dəqiqəyə | 1 hour + 30 minutes → minutes
+5 km 30 dəqiqədə | 5 kilometers ÷ 30 minutes
 100 km 2 saatda | 100 kilometers ÷ 2 hours
 80-dən 20% endirim | 80 − 20% × 80
 20% endirim 80 | 80 − 20% × 80
@@ -73,6 +75,12 @@ yanvarın 1-nə neçə həftə qalıb | January 1, 2027 − December 30, 2026 �
 1 gündə neçə saat var | 1 day → hours
 1 saat yarımda neçə dəqiqə var | 1 hour + 0,5 hours → minutes
 1 kilo yarımda neçə qram var | 1 kilogram + 0,5 kilograms → grams
+20 80-in neçə faizidir | 20 ÷ 80 → %
+4 iyul 2027 həftənin hansı günüdür | July 4, 2027 → day of the week
+bu gün hansı gündür | December 30, 2026 → day of the week
+dollar məzənnəsi | 1 USD
+2026 Roma rəqəmləri ilə | 2026 → Roman numerals
+2028-də neçə gün var | January 1, 2029 − January 1, 2028 → days
 09:00-17:00 neçə saat var | 17:00 − 9:00 → hours
 1 yanvardan 3 yanvara qədər neçə gün | January 3, 2027 − January 1, 2027 → days
 saat 9-dan 17-yə | 17:00 − 9:00

@@ -48,6 +48,7 @@ from-today -1: ਬੀਤਿਆ ਕੱਲ੍ਹ
 before-noon: AM
 after-noon: PM
 date: {day} {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one={0} ਸਾਲ ਵਿੱਚ;{0} ਸਾਲਾਂ ਵਿੱਚ
 ahead day: one={0} ਦਿਨ ਵਿੱਚ;{0} ਦਿਨਾਂ ਵਿੱਚ

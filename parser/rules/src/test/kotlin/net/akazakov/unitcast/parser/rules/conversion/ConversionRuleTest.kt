@@ -52,6 +52,14 @@ class ConversionRuleTest {
     }
 
     @Test
+    fun `a multiple that stays in the denominator goes to its end`() {
+        assertMeanings(
+            "(6 blips/zork in bloops / 30 zorks) / 2 glims in blips" to
+                "(6 blips/zork → bloops/30 zorks) ÷ 2 glims → blips/glim/30 zorks",
+        )
+    }
+
+    @Test
     fun `an inverse dimension can be converted`() {
         assertMeanings(
             "5 blips/zork in zorks/blip" to "5 blips/zork → zorks/blip",

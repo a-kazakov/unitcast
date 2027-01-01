@@ -19,7 +19,7 @@ internal class RandomQueries(private val random: Random) {
         Type.Number -> pick(
             number(),
             number(),
-            "½", "2 1/3", "3/4", "pi", "euler", "tri", "du sento", "0x1f", "7k", "2e30",
+            "½", "2 1/3", "3/4", "pi", "euler", "tri", "du sento", "0x1f", "7z", "2e30",
         )
 
         Type.Percent -> "${number()}%"

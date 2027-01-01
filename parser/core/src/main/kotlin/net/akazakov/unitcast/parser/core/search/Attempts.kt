@@ -25,6 +25,7 @@ import net.akazakov.unitcast.parser.core.token.NumberSuffixes
 import net.akazakov.unitcast.parser.core.token.Precedence
 import net.akazakov.unitcast.parser.core.token.Priorities
 import net.akazakov.unitcast.parser.core.token.QueryWords
+import net.akazakov.unitcast.parser.core.token.SpokenTokens
 import net.akazakov.unitcast.parser.core.token.TokenList
 import net.akazakov.unitcast.parser.core.token.WordLanguages
 import net.akazakov.unitcast.parser.core.tree.Node
@@ -48,18 +49,19 @@ internal class Attempt(
 internal class Variation(val tree: Node?, val units: (Span) -> List<UnitReading> = { emptyList() })
 
 /**
- * Reads the [tokens] of one [query] with different choices for its words. The [priorities] and the order of the
+ * Reads the [spoken] tokens of one [query] with different choices for its words. The [priorities] and the order of the
  * [languages] decide the others.
  */
 internal class Attempts(
     private val query: Query,
-    private val tokens: TokenList,
+    private val spoken: SpokenTokens,
     private val priorities: Priorities,
     private val lexicon: Lexicon,
     private val catalog: UnitCatalog,
     private val pack: LanguagePack,
     private val parts: RuleParts,
 ) {
+    private val tokens = spoken.tokens
     private val languages = WordLanguages(tokens, lexicon, priorities)
     private val attempts = HashMap<List<Pair<Span, Reading>>, Attempt>()
     private val variations = HashMap<List<Pair<Span, Reading>>, Variation>()
@@ -75,10 +77,11 @@ internal class Attempts(
 
     /**
      * The tree with these [choices]. Whatever does not depend on the words with another choice comes from the first
-     * search, so this is far less work than [read].
+     * search, so this is far less work than [read]. It has no tree if that is not an answer to the question.
      */
     fun variation(choices: List<ReadingChoice>): Variation = variations.getOrPut(choices.map(::keyOf)) {
-        attemptWith(choices, ::variation) { it.tree != null }
+        val variation = attemptWith(choices, ::variation) { it.tree != null }
+        variation.takeIf { it.tree == null || spoken.isAnswer(it.tree) } ?: Variation(tree = null)
     }
 
     /** The words that give way to units after digits only apply if the query has no meaning without them. */
@@ -130,7 +133,7 @@ internal class Attempts(
     }
 
     private fun errorOf(words: QueryWords): ParseError? =
-        LexicalCheck(lexicon, tokens, words, NumberSuffixes(tokens, words)).error()
+        LexicalCheck(lexicon, tokens, words, NumberSuffixes(tokens, words), parts::isWord).error()
 
     private fun variation(words: QueryWords, precedence: Precedence): Variation {
         if (errorOf(words) != null) return Variation(tree = null)

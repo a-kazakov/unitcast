@@ -63,6 +63,8 @@ kwadrans w minutach | 15 minutes → minutes
 1 godz. 30 min w minutach | 1 hour + 30 minutes → minutes
 15:00 czasu polskiego w Nowym Jorku | December 30, 2026, 15:00 Warsaw → New York
 15:00 czasu tokijskiego | December 31, 2026, 15:00 Tokyo
+która godzina jest w Tokio | December 30, 2026, 19:00 Luxembourg → Tokyo
+która jest godzina w Nowym Jorku | December 30, 2026, 19:00 Luxembourg → New York
 która godzina w Londynie | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
 3 po południu | December 30, 2026, 15:00 Luxembourg
 o trzeciej po południu | December 30, 2026, 15:00 Luxembourg
@@ -86,6 +88,7 @@ dziesięć razy trzy plus dwa | 10 × 3 + 2
 pierwiastek z 16 | sqrt(16)
 pierwiastek sześcienny z 27 | cbrt(27)
 sinus 30 stopni | sin(30 degrees)
+połowa z 50 | 1 ÷ 2 × 50
 jedna trzecia z 90 | 1 ÷ 3 × 90
 3 łyżki w ml | 3 US tablespoons → ml (mL)
 4 na 5 metrów | 4 meters × 5 meters
@@ -115,6 +118,12 @@ rabat 20% od 80 | 80 − 20% × 80
 zniżka 20% z 80 | 80 − 20% × 80
 80 ze zniżką 20% | 80 × (100 − 20)%
 5 mil ile kilometrów jest | 5 miles → kilometers
+20 to ile procent z 80 | 20 ÷ 80 → %
+jaki dzień tygodnia to 4 lipca 2027 | July 4, 2027 → day of the week
+jaki dziś dzień | December 30, 2026 → day of the week
+kurs dolara | 1 USD
+2026 cyframi rzymskimi | 2026 → Roman numerals
+ile dni ma rok 2028 | January 1, 2029 − January 1, 2028 → days
 10 dolców w złotych | 10 USD → PLN
 5 mln zł | 5 000 000 PLN
 3 m na 4 m | 3 meters × 4 meters

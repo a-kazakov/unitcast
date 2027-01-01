@@ -35,6 +35,8 @@
 ಗಂಟೆಗೆ 60 ಕಿಮೀ ವೇಗದಲ್ಲಿ 3 ಗಂಟೆ | 60 kilometers/hour × 3 hours
 ಸಂಜೆ 5 ಗಂಟೆ ಟೋಕಿಯೋ | December 31, 2026, 5:00 pm Tokyo
 ಟೋಕಿಯೋದಲ್ಲಿ ಈಗ ಸಮಯ ಎಷ್ಟು | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+ಲಂಡನ್‌ನಲ್ಲಿ ಗಂಟೆ ಎಷ್ಟು | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
+ನ್ಯೂಯಾರ್ಕ್ ನಲ್ಲಿ ಸಮಯ ಎಷ್ಟು | December 30, 2026, 7:00 pm Luxembourg → New York
 ಬೆಂಗಳೂರಿನಲ್ಲಿ ಸಮಯ | December 30, 2026, 7:00 pm Luxembourg → Bengaluru
 ನಾಳೆ ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಗೆ | December 31, 2026, 9:00 am Luxembourg
 15 ಆಗಸ್ಟ್ 2027 | August 15, 2027
@@ -61,3 +63,9 @@
 9 ರಿಂದ ಸಂಜೆ 5 ರವರೆಗೆ | 5:00 pm − 9:00 am
 80 ಮೇಲೆ 20% ರಿಯಾಯಿತಿ | 80 − 20% × 80
 20% ರಿಯಾಯಿತಿ 80 | 80 − 20% × 80
+80 ರ ಎಷ್ಟು ಪ್ರತಿಶತ 20 | 20 ÷ 80 → %
+ಜುಲೈ 4, 2027 ಯಾವ ವಾರ | July 4, 2027 → day of the week
+ಇಂದು ಯಾವ ವಾರ | December 30, 2026 → day of the week
+ಡಾಲರ್ ದರ | 1 USD
+2026 ರೋಮನ್ ಅಂಕಿಗಳಲ್ಲಿ | 2026 → Roman numerals
+2028 ರಲ್ಲಿ ಎಷ್ಟು ದಿನಗಳು | January 1, 2029 − January 1, 2028 → days

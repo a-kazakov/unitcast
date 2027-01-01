@@ -22,10 +22,12 @@ zweihundertfünfzig Gramm in Unzen | 250 grams → ounces
 36,6 Grad in Fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit
 3 Tassen in ml | 3 US cups → ml (mL)
 2 Stunden mal 15 €/Stunde | 2 hours × 15 EUR/hour
+Uhrzeit in Tokio | December 30, 2026, 19:00 Luxembourg → Tokyo
 nächsten Montag | January 4, 2027
 15 Uhr New York | December 30, 2026, 15:00 New York
 zweitausendfünfhundert Euro in Dollar | 2500 EUR → Dollar (USD)
 5 Pfund in Kilo | 5 pounds → kilograms
+wie spät ist es in Tokio | December 30, 2026, 19:00 Luxembourg → Tokyo
 50 Euro durch 4 | 50 EUR ÷ 4
 180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
 um drei Uhr | December 30, 2026, 3:00 Luxembourg
@@ -65,8 +67,16 @@ Rabatt von 20% auf 80 | 80 − 20% × 80
 50 Rappen | 50 Swiss centimes
 5 Fr. 50 Rp. | 5 CHF + 50 Swiss centimes
 5 Fr. in Euro | 5 CHF → EUR
+wie viel Prozent sind 20 von 80 | 20 ÷ 80 → %
+welcher Wochentag ist der 4. Juli 2027 | July 4, 2027 → day of the week
+welcher Tag ist heute | December 30, 2026 → day of the week
+Wechselkurs Dollar | 1 USD
+2026 in römischen Zahlen | 2026 → Roman numerals
+wie viele Tage hat 2028 | January 1, 2029 − January 1, 2028 → days
 12 Euronen in Dollar | 12 EUR → Dollar (USD)
+3 Kilogram in Gramm | 3 kilograms → grams
 4 Ar in Quadratmeter | 4 square decameters → meters^2
+2 Zentner in kg | 100 kilograms → kilograms
 10 US$ | 10 USD
 10 Quadratmeter in ft² | 10 meters^2 → feet^2
 1 Hektar in Ar | 1 hectare → square decameters

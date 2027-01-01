@@ -35,6 +35,8 @@ soatiga 15 dollar * 8 soat | 15 USD/hour × 8 hours
 100 km ga 8 litr | 8 liters ÷ 100 kilometers
 150 ot kuchi necha kVt | 150 metric horsepower → kilowatts
 Toshkentda soat necha | December 30, 2026, 19:00 Luxembourg → Tashkent
+hozir Tokioda soat necha | December 30, 2026, 19:00 Luxembourg → Tokyo
+Nyu-Yorkda soat nechi bo'ldi | December 30, 2026, 19:00 Luxembourg → New York
 Tokio vaqti bilan 15:00 | December 31, 2026, 15:00 Tokyo
 Samarqand vaqti bilan kechki soat 7 | December 30, 2026, 19:00 Samarkand
 ertalab soat 9 | December 30, 2026, 9:00 Luxembourg
@@ -63,6 +65,7 @@ sinus 30 gradus | sin(30 degrees)
 50 tiyin | 50 tiyin
 100 km 2 soatda | 100 kilometers ÷ 2 hours
 1:30 daqiqalarda | 1 hour + 30 minutes → minutes
+5 km 30 daqiqada | 5 kilometers ÷ 30 minutes
 80 dan 20% chegirma | 80 − 20% × 80
 20% chegirma 80 | 80 − 20% × 80
 80 ga 20% chegirma | 80 − 20% × 80
@@ -71,3 +74,9 @@ sinus 30 gradus | sin(30 degrees)
 19:30 ga necha soat qoldi | December 30, 2026, 19:30 Luxembourg − December 30, 2026, 19:00 Luxembourg → hours
 1 yanvargacha necha kun qoldi | January 1, 2027 − December 30, 2026 → days
 19:30 gacha qancha soat qoldi | December 30, 2026, 19:30 Luxembourg − December 30, 2026, 19:00 Luxembourg → hours
+20 80 ning necha foizi | 20 ÷ 80 → %
+4-iyul, 2027 haftaning qaysi kuni | July 4, 2027 → day of the week
+bugun haftaning qaysi kuni | December 30, 2026 → day of the week
+dollar kursi | 1 USD
+2026 rim raqamlarida | 2026 → Roman numerals
+2028 yilda necha kun bor | January 1, 2029 − January 1, 2028 → days

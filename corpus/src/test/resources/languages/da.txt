@@ -38,7 +38,9 @@ halvanden million kroner i euro | 1.500.000 DKK → EUR
 240 km ved 80 km/t | 240 kilometers ÷ 80 kilometers/hour
 1200 kr delt på 4 personer | 1200 DKK ÷ 4 people
 kl. 15:00 i Tokyo | December 30, 2026, 15:00 Luxembourg → Tokyo
+15:00 Tokyo tid | December 31, 2026, 15:00 Tokyo
 klokken 9:00 dansk tid i New York | December 30, 2026, 9:00 Copenhagen → New York
+hvad er klokken i Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
 hvad er klokken i New York | December 30, 2026, 19:00 Luxembourg → New York
 i morgen kl. 15:00 | December 31, 2026, 15:00 Luxembourg
 lørdag kl. 20:00 | January 2, 2027, 20:00 Luxembourg
@@ -63,6 +65,7 @@ to en halv time i minutter | 2,5 hours → minutes
 et kvarter i sekunder | 15 minutes → seconds
 tre kvarter i minutter | 45 minutes → minutes
 halvdelen af 50 | 1 ÷ 2 × 50
+en tredjedel af 90 | 1 ÷ 3 × 90
 4 gange 5 meter | 4 × 5 meters
 150 hk i kW | 150 metric horsepower → kilowatts
 5 liter på 100 km i mpg | 5 liters/100 kilometers → miles/US gallon
@@ -92,3 +95,9 @@ fra 17.00 til 08.00 | December 31, 2026, 8:00 Luxembourg − December 30, 2026, 
 fra kl. 18 til 6 | December 31, 2026, 6:00 Luxembourg − December 30, 2026, 18:00 Luxembourg
 fra kl. 17.00 til 8.00 | December 31, 2026, 8:00 Luxembourg − December 30, 2026, 17:00 Luxembourg
 fra 18:00 til 6 | December 31, 2026, 6:00 Luxembourg − December 30, 2026, 18:00 Luxembourg
+hvor mange procent er 20 af 80 | 20 ÷ 80 → %
+hvilken ugedag er 4. juli 2027 | July 4, 2027 → day of the week
+hvilken dag er det i dag | December 30, 2026 → day of the week
+dollar kurs | 1 USD
+2026 i romertal | 2026 → Roman numerals
+hvor mange dage er der i 2028 | January 1, 2029 − January 1, 2028 → days

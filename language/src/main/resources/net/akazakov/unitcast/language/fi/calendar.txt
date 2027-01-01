@@ -50,6 +50,7 @@ from-today -2: toissa päivänä
 before-noon: ap., ap, AM
 after-noon: ip., ip, PM
 date: {day}. {month} {year}
+day: {weekday} {date}
 time: {time} {half}
 ahead year: {0} vuoden päästä
 ahead day: {0} päivän päästä

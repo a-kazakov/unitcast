@@ -52,6 +52,13 @@ class UnitDataTest {
     }
 
     @Test
+    fun `things that people count are not measures`() {
+        val counted = definitions.map { it.unit }.filter { it.isCounted }.map { it.id }
+
+        assertEquals(listOf("person", "user", "item", "token", "piece"), counted)
+    }
+
+    @Test
     fun `an implied rate has the dimension of its unit`() {
         val wrong = definitions.map { it.unit }.filter { unit ->
             unit.rate?.let { it.numerator / it.denominator } ?: unit.dimension != unit.dimension

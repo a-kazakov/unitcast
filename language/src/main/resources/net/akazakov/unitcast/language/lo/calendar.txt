@@ -48,6 +48,7 @@ from-today -1: ມື້ວານ
 before-noon: ກ່ອນທ່ຽງ, AM
 after-noon: ຫຼັງທ່ຽງ, PM
 date: {day} {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: ໃນອີກ {0} ປີ
 ahead day: ໃນອີກ {0} ມື້

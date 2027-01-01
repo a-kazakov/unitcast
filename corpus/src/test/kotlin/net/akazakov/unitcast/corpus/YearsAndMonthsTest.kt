@@ -129,7 +129,8 @@ class YearsAndMonthsTest {
         val durations = answer("400 days to years+months").answers.map { it.label }
 
         assertEquals(listOf("60.00 USD/3 mo (30 days)", "62.00 USD/3 mo (31 days)"), prices.take(2))
-        assertEquals(listOf("1 yr 1.17 mo (365 days; 30 days)", "1 yr 1.13 mo (365 days; 31 days)"), durations.take(2))
+        assertEquals(listOf("1 yr 1.17 mo (365 days; 30 days)", "1 yr 1.13 mo (366 days; 30 days)"), durations.take(2))
+        assertEquals(5, durations.size)
     }
 
     @Test

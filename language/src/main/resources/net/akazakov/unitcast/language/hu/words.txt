@@ -1,5 +1,5 @@
 # The Hungarian words. The header of ../common/words.txt explains the lines.
-silent: a, az, _ból, _ből, -ból, -ből, hány, hányat, mennyi, mennyit, mennyi az, mennyibe kerül, mennyit ér, mennyi lesz, hány darab, van, az hány, az mennyi, váltsd át, válts át, váltsa át, átváltás, átváltva, átszámítás, átszámítva, átszámolva, számold ki, számítsd ki, számolja ki, kérlek, kérem, legyen szíves, vannak, _t, _at, _et, _ot, _öt, -t, -at, -et, -ot, -öt, _ban, _ben, -ban, -ben, _ba, _be, -ba, -be, _ra, _re, -ra, -re, _on, _en, _ön, _n, -on, -en, -ön, -n, _i, -i, -s, -es, -os, -ös, _nak, _nek, -nak, -nek, _ig, -ig, -a, -e, -ja, -je, _val, _vel, -val, -vel, -gyel, -mal, -mel, -tal, -tel, -cal, -cel, -rel, -ral, -zal, -zel, -szal, -lal, -lel, -nal, -nel, _mal, _tel, _tal, _cal, _cel, _zel, _gyel, _szal, között, közt
+silent: a, az, _ból, _ből, -ból, -ből, hány, hányat, mennyi, mennyit, mennyi az, mennyibe kerül, mennyit ér, mennyi lesz, hány darab, van, az hány, az mennyi, váltsd át, válts át, váltsa át, átváltás, átváltva, átszámítás, átszámítva, átszámolva, számold ki, számítsd ki, számolja ki, kérlek, kérem, legyen szíves, vannak, _t, _at, _et, _ot, _öt, -t, -at, -et, -ot, -öt, _ban, _ben, -ban, -ben, _ba, _be, -ba, -be, _ra, _re, -ra, -re, _on, _en, _ön, _n, -on, -en, -ön, -n, _i, -i, -s, -es, -os, -ös, _nak, _nek, -nak, -nek, _ig, -ig, -a, -e, -ja, -je, _val, _vel, -val, -vel, -gyel, -mal, -mel, -tal, -tel, -cal, -cel, -rel, -ral, -zal, -zel, -szal, -lal, -lel, -nal, -nel, _mal, _tel, _tal, _cal, _cel, _zel, _gyel, _szal, között, közt, árfolyam, árfolyama, árfolyamok, mai árfolyam
 # --- words of rules
 per: per, egy, minden
 per-after: -
@@ -42,11 +42,19 @@ between: -
 and: és, meg
 until: órától, -tól, -től, _tól, _től
 until-after: -ig, _ig
+out-of: -
+share: hány százalék, hány százaléka
+share-of: -
+share-after: hány százaléka
+percent-change: százalékos változás, százalékos növekedés, százalékos csökkenés
+rate: árfolyam, árfolyama, árfolyamok, mai árfolyam, _árfolyam
 base: számrendszer
 radix 16: tizenhatos számrendszerben, tizenhatos, hexadecimális, hexadecimálisan, hexában
 radix 2: kettes számrendszerben, kettes, bináris, binárisan
 radix 8: nyolcas számrendszerben, nyolcas, oktális
 radix 10: tízes számrendszerben, tízes, decimális, decimálisan
+roman: római számok, római számmal, római számokkal, római szám
+fraction: tört, törtként, törtben, tört alakban, közönséges tört
 decimal-mark: egész, vessző
 # --- dates and times
 ordinal: -án, -én, -jén, -e, -ei, -i, .
@@ -80,6 +88,9 @@ this: ez a, ez, ezen a, ezen, ebben a, most
 next: jövő, következő, jövő heti, a jövő, a következő
 last: múlt, elmúlt, múlt heti, előző, a múlt, az elmúlt
 place-ending: óban>o, óba>o, ói>o, éban>e, ében>e, éi>e, ban>, ben>, on>, en>, ön>, n>, i>, ba>, be>, ra>, re>, nak>, nek>
+which-weekday: a hét napja, milyen nap, milyen nap van, milyen nap lesz, milyen nap volt, milyen napra esik, melyik nap
+which-weekday-today: mai dátum, milyen nap van ma, hányadika van ma, hányadika van, a mai dátum, ma milyen nap van, mai nap
+zone-difference: időeltolódás, időkülönbség
 place Washington D.C.: Washington
 place Budapest: magyar, magyarországi, közép-európai, Pest
 place Pecs: Pécs, Pécsett
@@ -141,6 +152,8 @@ function sum: összeg
 function min: minimum
 function max: maximum
 function factorial: faktoriális
+function lcm: legkisebb közös többszörös, lkkt
+function gcd: legnagyobb közös osztó, lnko
 function-after sqrt: négyzetgyöke, gyöke, négyzetgyökét
 function-after cbrt: köbgyöke
 function-after factorial: faktoriálisa, faktoriális

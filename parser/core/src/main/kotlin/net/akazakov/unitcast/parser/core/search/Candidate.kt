@@ -30,6 +30,7 @@ internal fun List<Candidate>.withoutFailures(): List<Candidate> = filter { it.er
 
 private fun Operand?.isSameAs(other: Operand?): Boolean = this === other || (
     this != null && other != null && type == other.type && isGrouped == other.isGrouped && lateness == other.lateness &&
+        isForEach == other.isForEach &&
         node == other.node && chain.size == other.chain.size &&
         chain.indices.all { chain[it].isSameAs(other.chain[it]) }
     )

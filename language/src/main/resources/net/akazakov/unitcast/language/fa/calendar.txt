@@ -50,6 +50,7 @@ from-today -2: پریروز
 before-noon: ق.ظ., ق.ظ, قبل‌ازظهر, AM
 after-noon: ب.ظ., ب.ظ, بعدازظهر, PM
 date: {day} {month} {year}
+day: {weekday} {date}
 time: {time} {half}
 ahead year: {0} سال بعد
 ahead day: {0} روز دیگر

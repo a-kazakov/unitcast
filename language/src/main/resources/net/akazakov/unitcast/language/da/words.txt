@@ -1,5 +1,5 @@
 # The Danish words. The header of ../common/words.txt explains the lines.
-silent: på, rabatten, hvad er, hvad bliver, hvad koster, hvor meget er, hvor meget bliver, hvor meget, hvor mange, hvor langt er, hvor tungt er, hvor mange er der, det er, er det, er der, går der, der går, udregn, beregn, omregn, omregn til, omregnet, konverter, konvertér, konverteret, veksle, tak, venligst, den, det, de, d., for, ca., ca, cirka, antal, hvor lang tid, hvor længe, er
+silent: på, rabatten, hvad er, hvad bliver, hvad koster, hvor meget er, hvor meget bliver, hvor meget, hvor mange, hvor langt er, hvor tungt er, hvor mange er der, det er, er det, er der, går der, der går, udregn, beregn, omregn, omregn til, omregnet, konverter, konvertér, konverteret, veksle, tak, venligst, den, det, de, d., for, ca., ca, cirka, antal, hvor lang tid, hvor længe, er, kurs, valutakurs, vekselkurs, kurs på, kursen på
 # --- words of rules
 per: pr., pr, per, i, om, på, hver, hvert
 per-after: -
@@ -42,11 +42,19 @@ between: mellem, imellem
 and: og
 until: til, til og med, t.o.m., indtil, frem til, tilbage til, er der til
 until-after: -
+out-of: -
+share: hvor mange procent er, hvor mange procent udgør, hvor mange procent, hvilken procentdel er
+share-of: hvor mange procent af, hvor stor en procentdel af
+share-after: -
+percent-change: procentvis ændring, procentvis stigning, procentvist fald, ændring i procent
+rate: kurs, valutakurs, vekselkurs, kurs på, kursen på, _kurs, _kursen
 base: grundtal, i grundtal, base
 radix 16: hexadecimalt, hexadecimal, hexadecimale, heksadecimal, heksadecimalt
 radix 2: binært, binær, binære
 radix 8: oktalt, oktal, oktale
 radix 10: decimalt, decimal, decimale
+roman: romertal, romerske tal, med romertal
+fraction: brøk, en brøk
 decimal-mark: komma
 # --- dates and times
 ordinal: .
@@ -92,6 +100,9 @@ this: denne, dette, denne her, førstkommende
 next: næste, kommende, næstkommende
 last: sidste, forrige, seneste
 place-ending: s>
+which-weekday: ugedag, hvilken ugedag er, hvilken dag er, hvilken ugedag var, hvilken dag var, hvilken dag falder
+which-weekday-today: dagens dato, dato i dag, hvilken dag er det, hvilken dag er det i dag, hvilken dato er det, hvilken dato er det i dag, hvad dato er det i dag
+zone-difference: tidsforskel mellem, tidsforskel, tidsforskellen mellem
 place Washington D.C.: Washington
 place Copenhagen: dansk, danske, Danmark
 place New York: New York
@@ -143,6 +154,8 @@ function sum: summen af, sum af
 function min: minimum af
 function max: maksimum af, maximum af
 function factorial: fakultet af, fakultetet af
+function lcm: mindste fælles multiplum af, mindste fælles multiplum
+function gcd: største fælles divisor af, største fælles divisor, største fælles faktor af
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: fakultet

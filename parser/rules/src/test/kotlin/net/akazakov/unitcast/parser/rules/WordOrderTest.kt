@@ -46,6 +46,14 @@ class WordOrderTest {
     }
 
     @Test
+    fun `a question about the number of a unit wants a conversion`() {
+        assertMeanings(
+            "kiom blips in a zork" to "IncompatibleUnits: kiom blips in a zork",
+            "kiom blips in bloop" to "1 bloop → blips",
+        )
+    }
+
+    @Test
     fun `a unit before the time from one moment to another`() {
         assertMeanings(
             "zorks from 9:00 to 17:30" to "5:30 late − 9:00 early → zorks",
@@ -108,6 +116,7 @@ class WordOrderTest {
         assertMeanings(
             "5 bloopsn in blips" to "5 bloops → blips",
             "5 bloops kurblips" to "5 bloops → blips",
+            "5 bloops kurblipsn" to "5 bloops → blips",
             "noon kurfar away" to "Dudeka 29, 2026, 12:00 late home → far away",
         )
         assertFailures(Reason.UnknownWord, "5 bloopsx in blips" to "bloopsx")

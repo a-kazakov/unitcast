@@ -51,6 +51,7 @@ from-today -2: l’altro ieri
 before-noon: AM
 after-noon: PM
 date: {day} {month} {year}
+day: {weekday} {date}
 time: {time} {half}
 ahead year: one=tra {0} anno;tra {0} anni
 ahead day: one=tra {0} giorno;tra {0} giorni

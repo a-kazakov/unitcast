@@ -32,6 +32,8 @@
 Токио убактысы боюнча 15:00 | December 31, 2026, 15:00 Tokyo
 Анкара убактысы менен 18:00 Бишкекте | December 30, 2026, 18:00 Ankara → Bishkek
 Бишкекте саат канча | December 30, 2026, 19:00 Luxembourg → Bishkek
+Нью-Йоркто саат канча | December 30, 2026, 19:00 Luxembourg → New York
+Лондондо азыр саат канча | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
 Ошто убакыт канча | December 30, 2026, 19:00 Luxembourg → Osh
 2026-жылдын 15-январы | January 15, 2026
 15-январь 2026 | January 15, 2026
@@ -70,3 +72,9 @@
 9дан 17ге чейин | 17:00 − 9:00
 2 саат жарым канча мүнөт | 2 hours + 0,5 hours → minutes
 1-январга канча күн калды | January 1, 2027 − December 30, 2026 → days
+80 санынын канча пайызы 20 | 20 ÷ 80 → %
+2027-ж. 4-июль жуманын кайсы күнү | July 4, 2027 → day of the week
+бүгүн кайсы күн | December 30, 2026 → day of the week
+доллардын курсу | 1 USD
+2026 рим цифралары менен | 2026 → Roman numerals
+2028-жылы канча күн бар | January 1, 2029 − January 1, 2028 → days

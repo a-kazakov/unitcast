@@ -1,5 +1,5 @@
 # The Norwegian words, including those of Nynorsk. The header of ../common/words.txt explains the lines.
-silent: rabatten, hva er, hva blir, hva koster, hvor mye er, hvor mye blir, hvor mye, hvor mange, hvor langt er, hvor tungt er, det er, er det, blir det, går det, det går, regn ut, regn om, omregn, omregne, omregnet, gjør om, konverter, konvertere, konvertert, veksle, takk, vennligst, den, det, de, på, for, ca., ca, cirka, kva er, kva blir, kva kostar, kor mykje er, kor mykje blir, kor mykje, kor mange, kor langt er, rekn ut, rekn om, antall, hvor lenge, hvor lang tid, er
+silent: rabatten, hva er, hva blir, hva koster, hvor mye er, hvor mye blir, hvor mye, hvor mange, hvor langt er, hvor tungt er, det er, er det, blir det, går det, det går, regn ut, regn om, omregn, omregne, omregnet, gjør om, konverter, konvertere, konvertert, veksle, takk, vennligst, den, det, de, på, for, ca., ca, cirka, kva er, kva blir, kva kostar, kor mykje er, kor mykje blir, kor mykje, kor mange, kor langt er, rekn ut, rekn om, antall, hvor lenge, hvor lang tid, er, kurs, valutakurs, vekslingskurs, kursen på, kurs på
 # --- words of rules
 per: per, pr., pr, i, om, på, hver, hvert, kvar
 per-after: -
@@ -42,11 +42,19 @@ between: mellom
 and: og
 until: til, til og med, t.o.m., inntil, fram til, frem til, igjen til, er det til
 until-after: -
+out-of: -
+share: hvor mange prosent er, hvor mange prosent utgjør, hvor mange prosent, hvor stor prosentandel er
+share-of: hvor mange prosent av, hvor stor prosentandel av
+share-after: -
+percent-change: prosentvis endring, prosentvis økning, prosentvis nedgang, endring i prosent
+rate: kurs, valutakurs, vekslingskurs, kursen på, kurs på, _kurs, _kursen
 base: base, i base, grunntall
 radix 16: heksadesimalt, heksadesimal, heksadesimale
 radix 2: binært, binær, binære
 radix 8: oktalt, oktal, oktale
 radix 10: desimalt, desimal, desimale
+roman: romertall, romerske tall, med romertall
+fraction: brøk, en brøk
 decimal-mark: komma
 # --- dates and times
 ordinal: .
@@ -91,6 +99,9 @@ this: denne, dette, denne her, førstkommende
 next: neste, kommende, komande
 last: forrige, siste, sist, førre
 place-ending: s>
+which-weekday: ukedag, hvilken ukedag er, hvilken dag er, hvilken ukedag var, hvilken dag var, hvilken dag faller
+which-weekday-today: dagens dato, dato i dag, hvilken dag er det, hvilken dag er det i dag, hvilken dato er det, hvilken dato er det i dag
+zone-difference: tidsforskjell mellom, tidsforskjell, tidsforskjellen mellom
 place Washington D.C.: Washington
 place Oslo: norsk, norske, Norge, Noreg
 place New York: New York
@@ -143,6 +154,8 @@ function sum: summen av, sum av
 function min: minimum av
 function max: maksimum av
 function factorial: fakultetet av, fakultetet til
+function lcm: minste felles multiplum av, minste felles multiplum
+function gcd: største felles divisor av, største felles divisor, største felles faktor av
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: fakultet

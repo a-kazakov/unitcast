@@ -69,7 +69,7 @@ sho|升||
 tsubo|坪||
 tatami|畳||帖
 +kilometer|キロ
-+kilogram|キロ
++kilogram|キロ,瓩
 +centimeter|センチ
 +millimeter|ミリ
 +milliliter|ミリ

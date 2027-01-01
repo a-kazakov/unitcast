@@ -1,5 +1,5 @@
 # The Portuguese words, of Portugal and of Brazil. The header of ../common/words.txt explains the lines.
-silent: no, na, quanto é, quanto e, quanto são, quantos são, quanto dá, quanto da, quanto custa, quanto custam, quanto vale, quanto valem, quanto, quanta, quantos, quantas, qual é, converter, converta, converte, conversão de, passar, transformar, calcular, por favor, o, os, as, equivale, equivalem, a, são, é, dá, dão
+silent: no, na, quanto é, quanto e, quanto são, quantos são, quanto dá, quanto da, quanto custa, quanto custam, quanto vale, quanto valem, quanto, quanta, quantos, quantas, qual é, converter, converta, converte, conversão de, passar, transformar, calcular, por favor, o, os, as, equivale, equivalem, a, são, é, dá, dão, cotação, taxa de câmbio, câmbio, cotação hoje, cotação do, câmbio do, cotação atual
 # --- words of rules
 per: por, à, ao, o, por cada
 per-after: -
@@ -42,11 +42,19 @@ between: entre, entre as, entre o, entre a
 and: e, e o, e a, e as
 until: até, a, às, as, ao, até às, até as, até o, até a, até ao
 until-after: -
+out-of: -
+share: que porcentagem é, qual a porcentagem de, quantos por cento é, quantos por cento são, que percentagem é, que porcentagem, que percentagem, quantos por cento, que % é, qual a % de, que %
+share-of: que porcentagem de, quantos por cento de, que percentagem de, que % de
+share-after: -
+percent-change: variação percentual, aumento percentual, diminuição percentual, variação em porcentagem
+rate: cotação, taxa de câmbio, câmbio, cotação hoje, cotação do, câmbio do, cotação atual
 base: base, na base, em base
 radix 16: hexadecimal
 radix 2: binário
 radix 8: octal
 radix 10: decimal
+roman: algarismos romanos, números romanos, algarismo romano, numeração romana, romanos
+fraction: fração, forma de fração, fracção
 decimal-mark: vírgula, ponto
 # --- dates and times
 ordinal: º, o, ª, a
@@ -73,6 +81,9 @@ this: este, esta, neste, nesta, esse, essa, nesse, nessa
 next: próximo, próxima, no próximo, na próxima, que vem, da semana que vem
 last: passado, passada, último, última, no último, na última, no passado, na passada
 place-ending: -
+which-weekday: dia da semana, que dia da semana é, que dia da semana, que dia é, que dia cai, que dia foi, que dia da semana foi, que dia da semana cai
+which-weekday-today: data de hoje, que dia é hoje, qual a data de hoje, que data é hoje, a data de hoje, que dia da semana é hoje
+zone-difference: diferença de fuso horário entre, diferença de fuso horário, diferença horária entre, diferença horária, diferença de horário entre, fuso horário entre
 place Rio de Janeiro: Rio de Janeiro, Rio
 place New York: NY, NYC
 place Los Angeles: Los Angeles, LA
@@ -132,6 +143,8 @@ function sum: soma de, soma
 function min: mínimo de, mínimo
 function max: máximo de, máximo
 function factorial: fatorial de, factorial de
+function lcm: mínimo múltiplo comum de, mínimo múltiplo comum, mmc de, mmc
+function gcd: máximo divisor comum de, máximo divisor comum, mdc de, mdc
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: fatorial, factorial

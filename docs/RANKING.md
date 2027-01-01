@@ -40,7 +40,7 @@ Candidates are all units with this spelling in the languages of the user, in any
 
 A meaning that does not denote a unit (a number, `in`) has the first place of its language. Places on the map and the units of an angle that the query leaves open are lists like all others; next to a written angle a plain number has its unit.
 
-In the sentence a meaning costs 100 for each time that the best one is twice as likely, which only decides between meanings. One that is five or more times less likely than the best one for everybody costs 4000 for each half more, so it needs a better sentence: habits make their own meaning likelier, but make no other one stranger. The menu has all meanings that fit, by score. A target with several meanings has no menu, but an answer for each of them, by the same score.
+In the sentence a meaning costs 100 for each time that the best one is twice as likely, which only decides between meanings. One that is five or more times less likely than the best one for everybody costs 4000 for each half more, so it needs a better sentence: habits make their own meaning likelier, but make no other one stranger. The menu has all meanings that fit, by score. A target with several meanings has no menu, but an answer for each of them, by the same score. If several of its words are open, as in `years+months`, the answers are the best meanings together and then those that differ from them in one word; two unusual meanings at once are excluded.
 
 ## 4. Which units answer, and in which order
 

@@ -38,7 +38,9 @@ två miljoner kronor i dollar | 2 000 000 SEK → dollar (USD)
 240 km i 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 1200 kr på 4 personer | 1200 SEK ÷ 4 people
 kl 15:00 i Tokyo | December 30, 2026, 15:00 Luxembourg → Tokyo
+15:00 Tokyo tid | December 31, 2026, 15:00 Tokyo
 klockan 9:00 svensk tid i New York | December 30, 2026, 9:00 Stockholm → New York
+vad är klockan i Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
 hur mycket är klockan i New York | December 30, 2026, 19:00 Luxembourg → New York
 i morgon kl 15:00 | December 31, 2026, 15:00 Luxembourg
 på lördag kl 20:00 | January 2, 2027, 20:00 Luxembourg
@@ -62,6 +64,7 @@ en och en halv timme i minuter | 1,5 hours → minutes
 en halvtimme i sekunder | 0,5 hours → seconds
 en kvart i sekunder | 15 minutes → seconds
 hälften av 50 | 1 ÷ 2 × 50
+en tredjedel av 90 | 1 ÷ 3 × 90
 4 gånger 5 meter | 4 × 5 meters
 4 x 5 meter | 4 × 5 meters
 150 hk i kW | 150 metric horsepower → kilowatts
@@ -89,3 +92,9 @@ rabatt 20% på 80 | 80 − 20% × 80
 1 krona 50 öre | 1 SEK + 50 Swedish öre
 från kl 18 till 6 | December 31, 2026, 6:00 Luxembourg − December 30, 2026, 18:00 Luxembourg
 från kl. 17.00 till 8.00 | December 31, 2026, 8:00 Luxembourg − December 30, 2026, 17:00 Luxembourg
+hur många procent är 20 av 80 | 20 ÷ 80 → %
+vilken veckodag är 4 juli 2027 | July 4, 2027 → day of the week
+vilken dag är det idag | December 30, 2026 → day of the week
+kurs dollar | 1 USD
+2026 med romerska siffror | 2026 → Roman numerals
+hur många dagar har 2028 | January 1, 2029 − January 1, 2028 → days

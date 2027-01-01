@@ -21,6 +21,7 @@ import net.akazakov.unitcast.parser.core.tree.Quantity
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import net.akazakov.unitcast.parser.core.tree.Timestamp
+import net.akazakov.unitcast.parser.core.tree.place
 import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.ExchangeRates
 import net.akazakov.unitcast.units.dimension
@@ -128,10 +129,11 @@ public class Evaluator private constructor(rates: ExchangeRates, here: NamedZone
     private fun convert(value: Value, target: Target): Value = when (value) {
         is Measure -> quantities.convert(value, target)
 
-        is PointValue if target is Target.Zone ->
-            PointValue(value.at.withZoneSameInstant(target.zone.id), target.zone, isDay = false)
+        is PointValue if target is Target.Day -> value.dayIn(target.zone ?: value.zone)
 
-        is PointValue -> value
+        is PointValue -> target.place?.let { zone ->
+            PointValue(value.at.withZoneSameInstant(zone.id), zone, isDay = false)
+        } ?: value
     }
 
     context(_: RealMath)

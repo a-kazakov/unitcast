@@ -19,6 +19,7 @@ limandaang piso sa dolyar | 500 PHP → dolyar (USD)
 120 pesos kada kilo * 3 kilo | 120 PHP/kilogram × 3 kilograms
 240 km sa takbong 80 kph | 240 kilometers ÷ 80 kilometers/hour
 anong oras na sa Tokyo | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+oras sa New York ngayon | December 30, 2026, 7:00 pm Luxembourg → New York
 3 pm oras sa Maynila | December 31, 2026, 3:00 pm Manila
 alas tres ng hapon sa Dubai | December 30, 2026, 3:00 pm Dubai
 bukas ng alas-9 ng umaga | December 31, 2026, 9:00 am Luxembourg
@@ -50,3 +51,9 @@ makalawa | January 1, 2027
 diskwento 20% sa 80 | 80 − 20% × 80
 20% diskwento sa 80 | 80 − 20% × 80
 2 oras at kalahati ilang minuto | 2 hours + 0.5 hours → minutes
+ilang porsyento ng 80 ang 20 | 20 ÷ 80 → %
+anong araw ang Hulyo 4, 2027 | July 4, 2027 → day of the week
+anong araw ngayon | December 30, 2026 → day of the week
+palitan ng dolyar | 1 USD
+2026 sa Roman numerals | 2026 → Roman numerals
+ilang araw sa 2028 | January 1, 2029 − January 1, 2028 → days

@@ -45,7 +45,7 @@ ton-of-tnt|one=tonelada de TNT;toneladas de TNT|t TNT|
 ton-of-oil|one=tonelada equivalente de petróleo;toneladas equivalentes de petróleo|tep|tep
 diopter|one=dioptría;dioptrías|dpt|
 square-decameter|one=área;áreas||
-+kilogram|kilo,kilos,kgs
++kilogram|kilo,kilos,kgs,quilogramo,quilogramos
 +gram|gr,grs
 +tonne|tonelada,toneladas,ton
 +cup|taza,tazas

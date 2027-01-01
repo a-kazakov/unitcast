@@ -50,6 +50,7 @@ from-today -2: පෙරේදා
 before-noon: පෙ.ව., පෙ.ව, AM
 after-noon: ප.ව., ප.ව, PM
 date: {year} {month} {day}
+day: {date}, {weekday}
 time: {half} {time}
 ahead year: වසර {0}කින්
 ahead day: දින {0}න්

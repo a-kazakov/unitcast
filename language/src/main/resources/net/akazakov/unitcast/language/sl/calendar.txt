@@ -52,6 +52,7 @@ from-today -2: predvčerajšnjim
 before-noon: dop., dop, AM
 after-noon: pop., pop, PM
 date: {day}. {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=čez {0} leto;two=čez {0} leti;few=čez {0} leta;čez {0} let
 ahead day: one=čez {0} dan;two=čez {0} dneva;čez {0} dni

@@ -92,4 +92,30 @@ class ForRuleTest {
             "1 zork + 3 zorklets for ¤5/zork" to "(1 zork + 3 zorklets) × 5 FRB/zork",
         )
     }
+
+    @Test
+    fun `an amount for each and how many things there are make the total, in any order`() {
+        assertMeanings(
+            "¤3 each for 5 gizmos" to "5 gizmos × 3 FRB/gizmo",
+            "5 gizmos for ¤3 each" to "5 gizmos × 3 FRB/gizmo",
+            "3 glims each for 5 gizmos" to "5 gizmos × 3 glims/gizmo",
+            "¤3 each for 5" to "5 × 3 FRB",
+            "5 gizmos ¤3 each daure" to "5 gizmos × 3 FRB/gizmo",
+            "¤5/zork each for 2 gizmos" to "2 gizmos × 5 FRB/zork/gizmo",
+            "2 gizmos for ¤5/zork each" to "2 gizmos × 5 FRB/zork/gizmo",
+            "¤5 each per zork for 2 gizmos" to "2 gizmos × 5 FRB/zork/gizmo",
+            "¤5/zork each for 2 gizmos for 3 zorks" to "2 gizmos × 5 FRB/zork/gizmo × 3 zorks",
+            "¤3 for 5 gizmos" to "3 FRB ÷ 5 gizmos",
+        )
+    }
+
+    @Test
+    fun `an amount for each is for things that are counted`() {
+        assertFailures(
+            Reason.IncompatibleUnits,
+            "¤3 each for 5 blips" to "¤3 each for 5 blips",
+            "¤5/zork each for 3 zorks" to "¤5/zork each for 3 zorks",
+            "5 gizmos each for ¤3" to "5 gizmos each for ¤3",
+        )
+    }
 }

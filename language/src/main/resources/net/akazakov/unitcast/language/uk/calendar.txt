@@ -51,6 +51,7 @@ from-today -2: позавчора
 before-noon: дп, AM
 after-noon: пп, PM
 date: {day} {month} {year} р.
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=через {0} рік;few=через {0} роки;many=через {0} років;через {0} року
 ahead day: one=через {0} день;few=через {0} дні;many=через {0} днів;через {0} дня

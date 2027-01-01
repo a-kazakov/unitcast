@@ -28,6 +28,8 @@ km 100 kwa saa kwa maili kwa saa | 100 kilometers/hour → miles/hour
 shilingi 5000 kwa saa kwa saa 8 | 5000 TZS/hour × 8 hours
 15:00 saa za Tokyo | December 31, 2026, 15:00 Tokyo
 saa 9 mchana Tokyo | December 31, 2026, 15:00 Tokyo
+saa ngapi Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
+sasa ni saa ngapi London | December 30, 2026, 19:00 Luxembourg → London (December 30, 2026, 18:00 London, United Kingdom)
 ni saa ngapi huko Dubai | December 30, 2026, 19:00 Luxembourg → Dubai
 saa sita mchana Nairobi | December 30, 2026, 12:00 Nairobi
 punguzo la 20% kwa dola 80 | 80 USD − 20% × 80 USD
@@ -66,4 +68,10 @@ punguzo la 20% kwa 80 | 80 − 20% × 80
 punguzo 20% kwa 80 | 80 − 20% × 80
 80 kwa punguzo la 20% | 80 − 20% × 80
 theluthi mbili ya 90 | 1 ÷ 1.5 × 90
+20 ni asilimia ngapi ya 80 | 20 ÷ 80 → %
+4 Julai 2027 ni siku gani | July 4, 2027 → day of the week
+leo ni siku gani | December 30, 2026 → day of the week
+kiwango cha ubadilishaji dola | 1 USD
+2026 kwa namba za Kirumi | 2026 → Roman numerals
+siku ngapi katika 2028 | January 1, 2029 − January 1, 2028 → days
 10 KSh. | 10 KES

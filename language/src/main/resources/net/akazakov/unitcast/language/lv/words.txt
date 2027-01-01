@@ -1,5 +1,5 @@
 # The Latvian words. The header of ../common/words.txt explains the lines.
-silent: cik ir, cik tas ir, cik būs, cik, cik daudz ir, cik daudz, cik maksā, cik sanāk, tas ir, pārvērst, pārvērt, pārrēķināt, pārrēķini, pārrēķins, konvertēt, konvertē, aprēķināt, aprēķini, lūdzu, cik ilgi, ir
+silent: cik ir, cik tas ir, cik būs, cik, cik daudz ir, cik daudz, cik maksā, cik sanāk, tas ir, pārvērst, pārvērt, pārrēķināt, pārrēķini, pārrēķins, konvertēt, konvertē, aprēķināt, aprēķini, lūdzu, cik ilgi, ir, kurss, valūtas kurss, maiņas kurss
 # --- words of rules
 per: uz, par, katru, uz katru, par katru
 per-after: -
@@ -42,11 +42,19 @@ between: starp
 and: un, ar
 until: līdz, ir līdz, palikušas līdz, atlikušas līdz
 until-after: -
+out-of: -
+share: cik procenti ir, cik procentu ir, cik procenti, cik procentu
+share-of: cik procenti no, cik procentu no
+share-after: -
+percent-change: procentuālās izmaiņas, izmaiņas procentos
+rate: kurss, valūtas kurss, maiņas kurss
 base: sistēmā, skaitīšanas sistēmā, bāze
 radix 16: heksadecimāli, heksadecimālā, heksadecimālajā, sešpadsmitnieku
 radix 2: bināri, binārā, binārajā, divnieku
 radix 8: oktāli, oktālā, oktālajā, astotnieku
 radix 10: decimāli, decimālā, decimālajā, desmitnieku
+roman: romiešu cipari, romiešu cipariem, romiešu skaitļi, romiešu ciparos
+fraction: daļskaitlis, parastā daļa, daļskaitli, parastā daļā
 decimal-mark: komats
 # --- dates and times
 ordinal: .
@@ -99,6 +107,9 @@ this: šis, šī, šo, šajā, šai
 next: nākamais, nākamā, nākamo, nākamajā, nākošais, nākošā, nākošo, nākošajā, nākam_
 last: pagājušais, pagājušā, pagājušo, pagājušajā, iepriekšējais, iepriekšējā, iepriekšējo, iepriekšējajā
 place-ending: as>a, es>e, pilī>pils, u>as, os>i, u>i, s>
+which-weekday: nedēļas diena, kura nedēļas diena ir, kura nedēļas diena, kāda nedēļas diena ir, kāda diena ir
+which-weekday-today: šodienas datums, kāds šodien datums, kas šodien par dienu, kāda šodien diena, kura nedēļas diena šodien ir
+zone-difference: laika starpība starp, laika starpība
 place Washington D.C.: Vašingtona
 place Toronto: Toronto
 place Delhi: Deli
@@ -160,6 +171,8 @@ function sum: summa
 function min: minimums
 function max: maksimums
 function factorial: faktoriāls no
+function lcm: mazākais kopīgais dalāmais, MKD
+function gcd: lielākais kopīgais dalītājs, LKD
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktoriāls

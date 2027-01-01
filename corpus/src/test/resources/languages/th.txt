@@ -41,6 +41,8 @@
 6 โมงเย็น | December 30, 2026, 18:00 Luxembourg
 15:30 น. เวลาลอนดอน | December 30, 2026, 15:30 London, United Kingdom
 ตอนนี้กี่โมงที่โตเกียว | December 30, 2026, 19:00 Luxembourg → Tokyo
+ที่นิวยอร์กกี่โมงแล้ว | December 30, 2026, 19:00 Luxembourg → New York
+โตเกียวกี่โมง | December 30, 2026, 19:00 Luxembourg → Tokyo
 เวลาในปารีส | December 30, 2026, 19:00 Luxembourg → Paris
 อีก 3 วัน | December 30, 2026 + 3 days
 3 วันก่อน | December 30, 2026 − 3 days
@@ -88,9 +90,16 @@
 พรุ่งนี้ 2 ทุ่ม | December 31, 2026, 20:00 Luxembourg
 3 ทุ่มครึ่ง | December 30, 2026, 21:30 Luxembourg
 บ่าย 3 โมงที่ซีแอตเทิล ลอนดอนกี่โมง | December 30, 2026, 15:00 Seattle → London, United Kingdom
+ความเร็ว 60 กม./ชม. ระยะทาง 240 กม. | 240 kilometers ÷ 60 kilometers/hour
 2 ล้านครึ่ง | 2,500,000
 2 ล้านครึ่งบาท | 2,500,000 THB
 ลด 20% จาก 80 | 80 − 20% × 80
 ส่วนลด 20% ของ 80 | 80 − 20% × 80
 80 ลด 20% | 80 − 20% × 80
+20 เป็นกี่เปอร์เซ็นต์ของ 80 | 20 ÷ 80 → %
+4 กรกฎาคม 2027 ตรงกับวันอะไร | July 4, 2027 → day of the week
+วันนี้วันอะไร | December 30, 2026 → day of the week
+เรทดอลลาร์ | 1 USD
+2026 เป็นเลขโรมัน | 2026 → Roman numerals
+ปี 2028 มีกี่วัน | January 1, 2029 − January 1, 2028 → days
 10 บาท | 10 THB

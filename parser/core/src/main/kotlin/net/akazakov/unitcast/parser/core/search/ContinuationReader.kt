@@ -4,10 +4,13 @@ import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.Algebra
 import net.akazakov.unitcast.parser.core.rule.InfixPart
 import net.akazakov.unitcast.parser.core.rule.Level
+import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.rule.incompatible
+import net.akazakov.unitcast.parser.core.rule.totalOfEach
 import net.akazakov.unitcast.parser.core.token.QueryWords
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.inUnit
@@ -32,6 +35,7 @@ internal class ContinuationReader(
     private val source: ExpressionSource,
     private val parts: RuleParts,
     private val endings: Endings,
+    private val scopeAt: (Int) -> LiteralScope,
 ) {
     private val tokens = state.tokens
     private val context = state.context
@@ -50,24 +54,23 @@ internal class ContinuationReader(
             }
         }
         return signs + parts.infix[level].orEmpty().mapNotNull { part ->
-            rightsOf(part, index)?.let { rights ->
+            rightsOf(part, index)?.mapNotNull { it.closedBy(part) }?.let { rights ->
                 val complete = if (part.isWhole) rights.filter { it.error == null } else rights
                 val evidence = part.evidence + endings.evidenceOf(part.trigger, index)
-                Continuation(complete, part.isWhole, evidence) { left, right ->
-                    part.combine(
-                        context,
-                        left,
-                        right,
-                    )
-                }
+                Continuation(complete, part.isWhole, evidence) { left, right -> combine(part, left, right) }
             }
         }
     }
 
+    /** This right side with what the [part] needs after it, or `null` if it is not there. */
+    private fun Candidate.closedBy(part: InfixPart): Candidate? =
+        part.endOf(scopeAt(end))?.let { if (it == end) this else Candidate(it, value, error, evidence) }
+
     /** The values on the right side of a [part], or `null` if its word is not at [index]. */
     private fun rightsOf(part: InfixPart, index: Int): List<Candidate>? {
         val rights = when (val trigger = part.trigger) {
-            is Trigger.Word -> state.words.roleAt(index, trigger.role)?.let { source.expressions(part.right, it.end) }
+            is Trigger.Word -> trigger.endAt(index)?.takeIf { part.isPossibleAt(scopeAt(index)) }
+                ?.let { source.expressions(part.right, it) }
 
             is Trigger.Postposed ->
                 trigger.sign.let { if (it == null) index else state.operatorEnd(index, it) }
@@ -81,6 +84,10 @@ internal class ContinuationReader(
         }
         return if (part.level == Level.Neighbour) rights?.filterNot { it.lacksUnit(rights) } else rights
     }
+
+    /** The end of this word and of those after it, or `null` if they are not at [index]. */
+    private fun Trigger.Word.endAt(index: Int): Int? =
+        next.fold(state.words.roleAt(index, role)?.end) { end, role -> end?.let { state.words.roleAt(it, role)?.end } }
 
     /**
      * Whether this number is the beginning of a quantity among all [rights], so it is not a plain one. A half
@@ -97,8 +104,17 @@ internal class ContinuationReader(
         else -> state.words.numberWordAt(index) != null || units.unitsBeforeNumber(index).isNotEmpty()
     }
 
+    private fun combine(part: InfixPart, left: Operand, right: Operand): Outcome? = when {
+        !left.isForEach && !right.isForEach -> part.combine(context, left, right)
+        part.makesTotal -> context.algebra.totalOfEach(left, right)
+        else -> null
+    }
+
     /** `a / 2 / unit` divides from left to right, so the number does not take the unit. */
     private fun apply(operator: Operator, left: Operand, right: Operand): Outcome? = when {
+        left.isForEach || right.isForEach ->
+            if (operator == Operator.Multiply) context.algebra.totalOfEach(left, right) else incompatible
+
         operator == Operator.Divide && !right.isGrouped && right.node.isNumberPerUnit -> null
 
         else -> parts.signs[operator].orEmpty().firstNotNullOfOrNull { it.combine(context, left, right) }

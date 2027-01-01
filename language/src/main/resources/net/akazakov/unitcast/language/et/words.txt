@@ -1,5 +1,5 @@
 # The Estonian words. The header of ../common/words.txt explains the lines.
-silent: kui palju on, kui palju, palju on, palju, mitu, mis on, teisenda, teisendada, teisendus, konverdi, konverteeri, konverteerida, arvuta, arvutada, arvuta ümber, arvesta ümber, palun, maksab, see on, _st, -st, _ga, -ga, _ni, -ni, _lt, -lt, _ks, -ks, _le, -le, -t, on, vahel, vahele, vahemik
+silent: kui palju on, kui palju, palju on, palju, mitu, mis on, teisenda, teisendada, teisendus, konverdi, konverteeri, konverteerida, arvuta, arvutada, arvuta ümber, arvesta ümber, palun, maksab, see on, _st, -st, _ga, -ga, _ni, -ni, _lt, -lt, _ks, -ks, _le, -le, -t, on, vahel, vahele, vahemik, kurss, vahetuskurss, valuutakurss
 # --- words of rules
 per: iga
 per-after: -
@@ -42,11 +42,19 @@ between: -
 and: ja, ning
 until: kuni, -st, _st, -st kuni, _st kuni
 until-after: _ni, -ni
+out-of: -
+share: mitu protsenti on, mitu protsenti
+share-of: on mitu protsenti
+share-after: mitu protsenti moodustab
+percent-change: protsentuaalne muutus, muutus protsentides
+rate: kurss, vahetuskurss, valuutakurss
 base: arvusüsteem, alusel, süsteemis
 radix 16: kuueteistkümnendsüsteemis, kuueteistkümnendsüsteem, kuueteistkümnendkujul
 radix 2: kahendsüsteemis, kahendsüsteem, kahendkujul, binaarselt
 radix 8: kaheksandsüsteemis, kaheksandsüsteem, kaheksandkujul
 radix 10: kümnendsüsteemis, kümnendsüsteem, kümnendkujul
+roman: Rooma numbrid, Rooma numbrites, Rooma numbritega, Rooma number
+fraction: murd, murruna, harilik murd, hariliku murruna
 decimal-mark: koma
 # --- dates and times
 ordinal: .
@@ -99,6 +107,9 @@ this: see, sel, sellel, käesolev, käesoleval
 next: järgmine, järgmisel, järgmise, tulev, tuleval, tuleva
 last: eelmine, eelmisel, eelmise, möödunud, viimane, viimasel
 place-ending: is>, i>, as>, a>, s>, gis>k, gi>k, us>, st>, l>
+which-weekday: nädalapäev, mis nädalapäev on, mis nädalapäev, mis päev on, mis päev
+which-weekday-today: tänane kuupäev, mis kuupäev täna on, mis päev täna on, mis nädalapäev täna on
+zone-difference: ajavahe, kellaaja vahe, ajaerinevus
 place Washington D.C.: Washington
 place Tallinn: Tallinn, Tallinna, Tallinnas, Eesti, Eestis, Tartu, Tartus
 place New York: New York, New Yorgi, New Yorgis, New Yorki, New Yorkis
@@ -208,6 +219,8 @@ function sum: summa
 function min: miinimum
 function max: maksimum
 function factorial: faktoriaal
+function lcm: vähim ühiskordne, VÜK
+function gcd: suurim ühistegur, SÜT
 function-after sqrt: ruutjuur
 function-after cbrt: kuupjuur
 function-after factorial: faktoriaal

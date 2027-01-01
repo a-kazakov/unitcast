@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.parser.core.search
 
 import net.akazakov.unitcast.parser.core.rule.Level
+import net.akazakov.unitcast.parser.core.rule.LiteralScope
 import net.akazakov.unitcast.parser.core.rule.PostfixLevel
 import net.akazakov.unitcast.parser.core.tree.Convert
 
@@ -11,11 +12,12 @@ internal class InfixReader(
     private val conversions: ConversionReader,
     private val source: ExpressionSource,
     private val parts: RuleParts,
+    private val scopeAt: (Int) -> LiteralScope,
 ) {
     private val tokens = state.tokens
     private val context = state.context
     private val endings = Endings(state, units, parts)
-    private val continuations = ContinuationReader(state, units, source, parts, endings)
+    private val continuations = ContinuationReader(state, units, source, parts, endings, scopeAt)
     private val postfixes = Postfixes(state, units, parts.postfix[PostfixLevel.Neighbour].orEmpty())
     private val ranges = HourRanges(state.words, units, context.moments.clock)
 

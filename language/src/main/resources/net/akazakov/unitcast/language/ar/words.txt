@@ -1,6 +1,6 @@
 # The Arabic words. The header of ../common/words.txt explains the lines.
 moment: {date}، {time}
-silent: واحد, واحدة, هو, هي, كم, كم يساوي, كم تساوي, تحويل, حول, ما هو, ما هي, هل, تقريبا, ال_, مع
+silent: واحد, واحدة, هو, هي, كم, كم يساوي, كم تساوي, تحويل, حول, ما هو, ما هي, هل, تقريبا, ال_, مع, سعر الصرف, سعر صرف, سعر, اسعار, أسعار صرف
 # --- words of rules
 per: لكل, في, كل, بال_, لل_
 per-after: -
@@ -43,11 +43,19 @@ between: بين
 and: و, و_
 until: إلى, حتى, الى, لل_
 until-after: -
+out-of: -
+share: كم نسبة, ما نسبة, ما هي نسبة, كم بالمئة
+share-of: -
+share-after: -
+percent-change: نسبة التغير, نسبة التغيير, النسبة المئوية للتغير, نسبة الزيادة, نسبة النقصان
+rate: سعر الصرف, سعر صرف, سعر, اسعار, أسعار صرف
 base: الأساس, أساس, للأساس
 radix 16: سداسي عشري, ست عشري
 radix 2: ثنائي
 radix 8: ثماني
 radix 10: عشري
+roman: الأرقام الرومانية, أرقام رومانية, بالأرقام الرومانية, رقم روماني, ارقام رومانية, بالارقام الرومانية
+fraction: كسر, كسر عادي, كسر اعتيادي
 decimal-mark: فاصلة
 # --- dates and times
 ordinal: -
@@ -69,6 +77,9 @@ next: القادم, المقبل
 last: الماضي, السابق
 place-ending: -
 place New York: نيويورك, نيو يورك
+which-weekday: يوم الأسبوع, أي يوم هو, أي يوم, اي يوم, أي يوم يوافق, ما هو يوم
+which-weekday-today: تاريخ اليوم, ما تاريخ اليوم, ما هو تاريخ اليوم, ما هو اليوم, أي يوم اليوم, كم تاريخ اليوم
+zone-difference: فرق التوقيت, فرق التوقيت بين, فارق التوقيت, فارق التوقيت بين, فرق الوقت بين, فرق الساعات بين
 place Washington D.C.: واشنطن
 place Cairo: القاهره
 # --- arithmetic
@@ -109,6 +120,8 @@ function sum: مجموع, المجموع
 function min: أصغر, الحد الأدنى
 function max: أكبر, الحد الأقصى
 function factorial: مضروب العدد, مضروب
+function lcm: المضاعف المشترك الأصغر
+function gcd: القاسم المشترك الأكبر
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: مضروب

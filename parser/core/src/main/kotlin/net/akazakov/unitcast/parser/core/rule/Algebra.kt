@@ -78,7 +78,8 @@ public class Algebra internal constructor(private val moments: MomentAlgebra, pr
             operand.type.isMoment || operand.type.hasArbitraryZero -> null
             else -> Negate(node, span)
         }
-        return negated?.let { Outcome.Accepted(Operand(it, operand.type)) } ?: incompatible
+        return negated?.let { Outcome.Accepted(Operand(it, operand.type, isForEach = operand.isForEach)) }
+            ?: incompatible
     }
 
     /** A number of units. The angle that a function returns has a unit already, so another one converts it. */
@@ -112,7 +113,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra, pr
         }
         val quotient = quotientType(value.type, divisors.valueType().power(-Fraction.One))
         val type = if (quotient.isRatio) quotient.asQuantity() else quotient
-        return rate?.let { Outcome.Accepted(Operand(it, type)) } ?: incompatible
+        return rate?.let { Outcome.Accepted(Operand(it, type, isForEach = value.isForEach)) } ?: incompatible
     }
 
     /**
@@ -127,20 +128,20 @@ public class Algebra internal constructor(private val moments: MomentAlgebra, pr
 
         is Target.Units -> angles.convert(value, target.expressions, span)
 
-        is Target.Zone, Target.Timestamp -> moments.convert(value, target, span)
+        is Target.Zone, is Target.Day, Target.Timestamp -> moments.show(value, target, span)
 
         Target.Percent -> converted(Convert(angles.number(value).node, target, span), value.type, ValueType.Percent) {
             it.dimension.isNone && it.isAmount
         }
 
-        is Target.NumberBase -> converted(
+        is Target.NumberBase, is Target.Written -> converted(
             Convert(angles.number(value).node, target, span),
             value.type,
             ValueType.Number,
         ) {
             it.isPlain || it.isAngle
         }
-    }
+    }.let { shown -> if (value.isForEach) shown.then { Outcome.Accepted(it.forEach()) } else shown }
 
     /**
      * The [base] increased or decreased by an [amount]. If only the amount is a percentage, it is a fraction of
@@ -204,9 +205,13 @@ private fun quantityOf(number: Node, unit: WrittenUnit): Outcome {
     return Outcome.Accepted(Operand(Quantity(total, unit.expression, span), unit.type))
 }
 
-/** This unit over what the [value] has in the denominator, if it measures what the value has in the numerator. */
+/**
+ * This unit over what the [value] has in the denominator, if it measures what the value has in the numerator. A
+ * multiple such
+ * as 30 blips goes at the end, where its number belongs to nothing else.
+ */
 private fun UnitExpression.over(value: Operand): UnitExpression {
-    val quotient = UnitExpression(factors + value.node.divisors())
+    val quotient = UnitExpression((factors + value.node.divisors()).sortedBy { !it.unit.isSingle })
     val isAbove = factors.all { it.exponent > 0 } &&
         valueType().dimension == value.type.numerators.fold(Dimension.None, Dimension::times)
     return if (isAbove && quotient.valueType().dimension == value.type.dimension) quotient else this

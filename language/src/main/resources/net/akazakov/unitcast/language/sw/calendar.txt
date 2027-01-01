@@ -50,6 +50,7 @@ from-today -2: juzi
 before-noon: AM
 after-noon: PM
 date: {day} {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=baada ya mwaka {0};baada ya miaka {0}
 ahead day: baada ya siku {0}

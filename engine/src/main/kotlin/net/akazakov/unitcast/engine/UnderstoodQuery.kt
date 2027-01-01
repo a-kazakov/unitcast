@@ -23,6 +23,7 @@ import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.exchanged
 import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
+import net.akazakov.unitcast.parser.core.tree.place
 import net.akazakov.unitcast.units.key
 import java.time.temporal.ChronoUnit
 
@@ -61,7 +62,7 @@ internal class UnderstoodQuery(
 
     /** The query's value with each meaning of its target, if there are several, the best one first. */
     private val targets: List<PossibleTarget> by lazy {
-        val all = if (targetWords.isEmpty()) emptyList() else targetWords.map(::choicesOf).combined()
+        val all = if (targetWords.isEmpty()) emptyList() else targetWords.map(::choicesOf).likelyCombinations()
         val possible = mutableListOf<PossibleTarget>()
         all.forEach { readings ->
             val meaning = readings.map { it.reading }
@@ -91,7 +92,8 @@ internal class UnderstoodQuery(
         if (target != null) return tree.copy(target = target)
         val source = sourceWords.map { ReadingChoice(it.span, it.selected) }
         val other = parsed.treeWith(source + readings) as? Convert
-        return other?.takeIf { it.value.hasSameMeaningAs(tree.value) }
+        // Tomorrow begins at a different moment in each place.
+        return other?.takeIf { it.target is Target.Day || it.value.hasSameMeaningAs(tree.value) }
     }
 
     /** The meanings that a [word] of the target has as an answer, the one that the query has now first. */
@@ -198,6 +200,8 @@ internal class UnderstoodQuery(
         val answers = if (targets.isEmpty()) {
             formsOf(result, parsed.tree).take(request.options.answers)
         } else {
+            // The lengths of several units make many combinations.
+            val targets = if (openWords.size > 1) targets.take(request.options.answers) else targets
             val shared = targets.map(::symbolsOf).groupingBy { it }.eachCount().filterValues { it > 1 }.keys
             targets.map { answerFor(it, isShared = symbolsOf(it) in shared) }
         }
@@ -261,12 +265,22 @@ private class PossibleTarget(val readings: List<Reading>, val tree: Node, val re
 private fun Target.spans(): List<Span> = when (this) {
     is Target.Unit -> expression.factors.map { it.span }
     is Target.Units -> expressions.flatMap { it.factors }.map { it.span }
-    is Target.Zone -> listOfNotNull(zone.word?.span)
-    is Target.NumberBase, Target.Percent, Target.Timestamp -> emptyList()
+    is Target.Zone, is Target.Day -> listOfNotNull(place?.word?.span)
+    is Target.NumberBase, is Target.Written, Target.Percent, Target.Timestamp -> emptyList()
 }
 
 private fun Span.overlaps(other: Span): Boolean = start < other.end && other.start < end
 
-/** Every way to take one element of each list, the first of each one first. */
-private fun <T> List<List<T>>.combined(): List<List<T>> =
-    fold(listOf(emptyList())) { all, next -> all.flatMap { one -> next.map { one + it } } }
+/**
+ * One element of each list: the first ones, and then also each other element with the first ones of the other lists,
+ * the earlier ones first. Two unusual meanings at once are not worth an answer.
+ */
+private fun <T> List<List<T>>.likelyCombinations(): List<List<T>> {
+    val usual = map { it.first() }
+    val others = withIndex().flatMap { (place, all) ->
+        all.withIndex().drop(1).map { (rank, one) ->
+            rank to usual.mapIndexed { index, first -> if (index == place) one else first }
+        }
+    }
+    return listOf(usual) + others.sortedBy { it.first }.map { it.second }
+}

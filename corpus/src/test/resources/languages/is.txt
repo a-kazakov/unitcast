@@ -33,6 +33,8 @@ hundrað og fimmtíu dollarar í krónum | 150 USD → ISK
 8 lítrar á 100 km | 8 liters/100 kilometers
 150 hestöfl í kW | 150 metric horsepower → kilowatts
 hvað er klukkan í New York | December 30, 2026, 19:00 Luxembourg → New York
+hvað er klukkan í Kaupmannahöfn | December 30, 2026, 19:00 Luxembourg → Copenhagen
+klukkan í Stokkhólmi | December 30, 2026, 19:00 Luxembourg → Stockholm
 15:00 að íslenskum tíma | December 30, 2026, 15:00 Reykjavik
 klukkan 7 um kvöldið | December 30, 2026, 19:00 Luxembourg
 klukkan hálf þrjú | December 30, 2026, 2:30 Luxembourg
@@ -54,3 +56,9 @@ afsláttur 20% af 80 | 80 − 20% × 80
 80 með 20% afslætti | 80 − 20% × 80
 10 km á 50 mínútum | 10 kilometers ÷ 50 minutes
 1200 kr á kg | 1200 ISK/kilogram
+hversu mörg prósent eru 20 af 80 | 20 ÷ 80 → %
+hvaða vikudagur er 4. júlí 2027 | July 4, 2027 → day of the week
+hvaða dagur er í dag | December 30, 2026 → day of the week
+gengi dollars | 1 USD
+2026 í rómverskum tölum | 2026 → Roman numerals
+hversu margir dagar eru í 2028 | January 1, 2029 − January 1, 2028 → days

@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.MathFunction
 import net.akazakov.unitcast.parser.core.tree.Moment
 import net.akazakov.unitcast.parser.core.tree.Node
+import net.akazakov.unitcast.parser.core.tree.Notation
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 import java.math.BigDecimal
@@ -27,6 +28,7 @@ internal class FormulaWords(private val language: LanguagePack) {
     val percent: String get() = words.percent
     val timestamp: String get() = words.timestamp
     val numberBase: String get() = words.numberBase
+    val day: String get() = words.day
     val zones: ZoneNames get() = language.zones
 
     /** A node that has no parts, without the name of its zone. */
@@ -38,6 +40,8 @@ internal class FormulaWords(private val language: LanguagePack) {
         is Moment -> with(node.dateTime) { words.moment(words.date(toLocalDate()), time(toLocalTime(), locale)) }
         else -> error("a node with parts: $node")
     }
+
+    fun nameOf(notation: Notation): String = words.notation(notation)
 
     fun nameOf(function: MathFunction): FunctionName = functions.getValue(function)
 

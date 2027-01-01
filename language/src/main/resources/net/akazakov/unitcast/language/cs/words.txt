@@ -1,5 +1,5 @@
 # The Czech words. The header of ../common/words.txt explains the lines.
-silent: kolik je, kolik to je, kolik jsou, kolik je to, kolik činí, kolik stojí, kolik, převeď, převést, převod, přepočítat, přepočti, přepočet, přepočítej, spočítej, vypočítej, vypočítat, prosím, to, je, jsou, činí
+silent: kolik je, kolik to je, kolik jsou, kolik je to, kolik činí, kolik stojí, kolik, převeď, převést, převod, přepočítat, přepočti, přepočet, přepočítej, spočítej, vypočítej, vypočítat, prosím, to, je, jsou, činí, kurz, směnný kurz, kurs, aktuální kurz, kurz dnes
 # --- words of rules
 per: za, na, v, ve, per, za každý, za každou, má, je
 per-after: -
@@ -8,7 +8,7 @@ for: za, na, po dobu, během, přes, pro
 for-after: -
 over: za, během
 in: je v, je ve, v, ve, je, jsou, to je, to jsou, má, mají, se rovná, rovná se, činí, vyjádřeno v
-to: na, do
+to: na, do, ke
 into: -
 of: z, ze, od
 of-after: -
@@ -42,11 +42,19 @@ between: mezi
 and: a, i, a také
 until: do, až do, zbývá do, zbývá ještě do, ještě zbývá do, je do, je ještě do, chybí do
 until-after: -
+out-of: -
+share: kolik procent je, kolik procent činí, kolik procent
+share-of: kolik procent z
+share-after: -
+percent-change: procentuální změna, procentní změna, změna v procentech, procentuální nárůst, procentuální pokles
+rate: kurz, směnný kurz, kurs, aktuální kurz, kurz dnes
 base: základ, o základu, v soustavě
 radix 16: šestnáctkově, šestnáctkový, šestnáctkové, šestnáctkové soustavě, hexadecimálně, hexadecimální
 radix 2: dvojkově, dvojkový, dvojkové, dvojkové soustavě, binárně, binární
 radix 8: osmičkově, osmičkový, osmičkové, osmičkové soustavě
 radix 10: desítkově, desítkový, desítkové, desítkové soustavě
+roman: římské číslice, římskými číslicemi, římských číslicích, římská čísla, římsky
+fraction: zlomek, zlomkem
 decimal-mark: celá, čárka
 # --- dates and times
 ordinal: .
@@ -79,6 +87,9 @@ this: tento, tato, toto, tuto, tenhle, tahle, tuhle, tohle
 next: příští, další, následující
 last: minulý, minulá, minulé, minulou, minulého
 place-ending: ze>ha, ze>ga, ze>cha, ce>ka, ře>ra, ě>o, ě>a, ě>, e>a, e>o, e>, y>a, a>, a>o, u>o, u>, i>, ni>eň, i>ň, i>ť, zni>zeň, ci>ec, ích>e, ách>y, ech>y, ých>é, ých>y, ém>ý, ém>é, ém>o, é>á, ou>a
+which-weekday: den v týdnu, jaký den v týdnu je, jaký den v týdnu, jaký den je, který den je, jaký den byl, jaký den bude, jaký den
+which-weekday-today: dnešní datum, datum dnes, jaký je dnes den, kolikátého je dnes, co je dnes za den, jaké je dnes datum
+zone-difference: časový rozdíl mezi, časový rozdíl, rozdíl času mezi
 place Prague: Praha, pražského, českého, středoevropského, SEČ, Česku
 place Brno: Brno, Brně
 place London, United Kingdom: londýnského, britského
@@ -221,6 +232,8 @@ function sum: součet
 function min: minimum z, minimum
 function max: maximum z, maximum
 function factorial: faktoriál z, faktoriál čísla
+function lcm: nejmenší společný násobek, nsn
+function gcd: největší společný dělitel, nsd
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktoriál

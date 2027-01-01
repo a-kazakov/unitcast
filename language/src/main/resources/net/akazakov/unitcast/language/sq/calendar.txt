@@ -48,6 +48,7 @@ from-today -1: dje
 before-noon: p.d., p.d, e paradites, AM
 after-noon: m.d., m.d, e pasdites, PM
 date: {day} {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=pas {0} viti;pas {0} vjetësh
 ahead day: one=pas {0} dite;pas {0} ditësh

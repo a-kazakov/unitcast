@@ -24,12 +24,14 @@
 अगले सोमवार | January 4, 2027
 डेढ़ लीटर मिली में | 1.5 liters → milliliters
 10 इंच में कितने सेंटीमीटर | 10 inches → centimeters
+न्यूयॉर्क में कितने बजे हैं | December 30, 2026, 7:00 pm Luxembourg → New York
 180 पाउंड को किलो में | 180 pounds → kilograms
 200 घटा 50 | 200 − 50
 आधा घंटा | (1 ÷ 2) hours
 500 पर 20% छूट | 500 − 20% × 500
 16 का वर्गमूल | sqrt(16)
 5 टन किलो में | 5 metric tons → kilograms
+सिएटल में समय | December 30, 2026, 7:00 pm Luxembourg → Seattle
 मैसूर में समय | December 30, 2026, 7:00 pm Luxembourg → Mysuru
 1,00,000 रुपये | 100,000 INR
 रात 9 बजे | December 30, 2026, 9:00 pm Luxembourg
@@ -55,6 +57,12 @@
 एक किलो में कितने ग्राम | 1 kilogram → grams
 9 से 17 तक | 5:00 pm − 9:00 am
 25 दिसंबर तक कितने दिन बाकी हैं | December 25, 2027 − December 30, 2026 → days
+80 का कितना प्रतिशत 20 है | 20 ÷ 80 → %
+4 जुलाई 2027 को कौन सा दिन है | July 4, 2027 → day of the week
+आज कौन सा दिन है | December 30, 2026 → day of the week
+डॉलर रेट | 1 USD
+2026 रोमन अंकों में | 2026 → Roman numerals
+2028 में कितने दिन | January 1, 2029 − January 1, 2028 → days
 10 रु | 10 INR
 10 वर्ग मीटर को ft² | 10 meters^2 → feet^2
 2 किलो * 10 मीटर/सेकंड^2 | 2 kilograms × 10 meters/second^2

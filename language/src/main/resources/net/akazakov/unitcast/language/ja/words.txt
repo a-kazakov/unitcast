@@ -1,10 +1,10 @@
 # The Japanese words. The header of ../common/words.txt explains the lines.
 moment: {date} {time}
-silent: まで, 杯, 杯は, を, は, に, へ, で, が, の, と, も, 何, いくら, いくつ, どのくらい, どれくらい, なん, ですか, でしょうか, です, だと, なら, 換算, 変換, 換算すると, に変換, に換算, にすると, って, とは, 約, 走って, 走ると, の間, 間, の間は
+silent: まで, 杯, 杯は, を, は, に, へ, で, が, の, と, も, 何, いくら, いくつ, どのくらい, どれくらい, なん, ですか, でしょうか, です, だと, なら, 換算, 変換, 換算すると, に変換, に換算, にすると, って, とは, 約, 走って, 走ると, の間, 間, の間は, 為替レート, レート, 為替, 相場, の為替レート, のレート, 今日のレート
 # --- words of rules
 per: 毎
 per-after: 当たり, あたり, につき, 当り
-how-many: -
+how-many: 何
 for: で
 for-after: の間, 間
 over: -
@@ -43,11 +43,19 @@ between: -
 and: と
 until: から, 〜, ～
 until-after: まで, まであと, まで残り
+out-of: -
+share: 何パーセント, 何％, 何%
+share-of: -
+share-after: の何パーセント, の何％, の何%, の何割合
+percent-change: 変化率, 増減率, 増加率
+rate: 為替レート, レート, 為替, 相場, の為替レート, のレート, 今日のレート
 base: 基数
 radix 16: 16進数, 十六進数, 16進
 radix 2: 2進数, 二進数, 2進
 radix 8: 8進数, 八進数, 8進
 radix 10: 10進数, 十進数, 10進
+roman: ローマ数字, ローマ数字で, ローマ数字に
+fraction: 分数, 分数で, 分数に
 decimal-mark: -
 # --- dates and times
 ordinal: 日
@@ -60,6 +68,7 @@ after-noon: 夕方, 午後の, 夕方の
 night: 夜, 夜の, 深夜
 oclock: 時
 in-unit: 秒に, 秒で, は何秒, 分に, 分で, は何分, 時間に, 時間で, は何時間, 何時間
+how-many-unit: 何秒, は何秒, 何分, は何分, 何時間, は何時間
 oclock-before: -
 and-half: 半
 past-oclock: 分
@@ -70,6 +79,9 @@ next: 来週の, 来週, 次の
 last: 先週の, 先週, 前の
 place-ending: -
 place Los Angeles: ロス, ロサンゼルス
+which-weekday: 曜日, 何曜日, は何曜日, の曜日, は何曜日ですか
+which-weekday-today: 今日の日付, 今日は何日, 今日は何曜日, 今日は何月何日, 今日の曜日, 今日何日, 今日何曜日
+zone-difference: 時差
 place Washington D.C.: ワシントン
 place London: ロンドン
 # --- arithmetic
@@ -112,6 +124,8 @@ function sum: 合計
 function min: 最小値, 最小
 function max: 最大値, 最大
 function factorial: 階乗
+function lcm: 最小公倍数
+function gcd: 最大公約数
 function-after sqrt: の平方根, 平方根
 function-after cbrt: の立方根, 立方根
 function-after factorial: の階乗, 階乗

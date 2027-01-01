@@ -50,6 +50,7 @@ from-today -2: अस्ति
 before-noon: पूर्वाह्न, AM
 after-noon: अपराह्न, PM
 date: {year} {month} {day}
+day: {date}, {weekday}
 time: {time} {half}
 ahead year: {0} वर्षमा
 ahead day: {0} दिनमा

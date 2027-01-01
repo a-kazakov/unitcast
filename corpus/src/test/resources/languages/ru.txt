@@ -53,6 +53,8 @@ sin(30 градусов) | sin(30 degrees)
 1000 рублей на 5 человек | 1000 RUB ÷ 5 people
 350 ккал на 100 г | 350 kilocalories ÷ 100 grams
 2 кг * 10 м/с^2 | 2 kilograms × 10 meters/second^2
+время в Кении | December 30, 2026, 19:00 Luxembourg → Nairobi
+100 руб за 100 г в руб/кг | 100 RUB ÷ 100 grams → RUB/kilogram
 1000 рублей на 5 человек в долларах | 1000 RUB ÷ 5 people → USD/person
 100 руб в час в руб/мин | 100 RUB/hour → RUB/minute
 3 кг в день в граммах в час | 3 kilograms/day → grams/hour
@@ -68,6 +70,7 @@ sin(30 град) | sin(30 degrees)
 500 Р в долларах | 500 RUB → USD
 36,6 градусов в фаренгейтах | 36,6 degrees Celsius → degrees Fahrenheit
 100 по Фаренгейту в цельсиях | 100 degrees Fahrenheit → degrees Celsius
+15:00 Сиэтл в Лондоне | December 30, 2026, 15:00 Seattle → London, United Kingdom
 15:00 в Петербурге | December 30, 2026, 15:00 Luxembourg → St. Petersburg, Russia
 корень из 16 | sqrt(16)
 кубический корень из 27 | cbrt(27)
@@ -94,9 +97,11 @@ sin(30 град) | sin(30 degrees)
 сколько будет доллар в рублях | 1 USD → RUB
 сколько евро в рублях | 1 EUR → RUB
 сколько рублей в евро | 1 EUR → рублей (RUB)
+сколько евро в долларе | 1 USD → EUR
 сколько грамм в килограмме | 1 kilogram → grams
 сколько ватт в киловатте | 1 kilowatt → watts
 сколько будет квадратный метр в гектарах | 1 meter^2 → hectares
+сколько стоит доллар в рублях | 1 USD → RUB
 скидка 20% на 80 | 80 − 20% × 80
 скидка 20% от 80 | 80 − 20% × 80
 скидка 20% с 80 | 80 − 20% × 80
@@ -105,6 +110,12 @@ sin(30 град) | sin(30 degrees)
 1:30 в минутах | 1 hour + 30 minutes → minutes
 3 м на 4 м | 3 meters × 4 meters
 5kk евро | 5 000 000 EUR
+сколько процентов 20 от 80 | 20 ÷ 80 → %
+какой день недели 4 июля 2027 | July 4, 2027 → day of the week
+какое сегодня число | December 30, 2026 → day of the week
+курс доллара | 1 USD
+2026 римскими цифрами | 2026 → Roman numerals
+сколько дней в 2028 году | January 1, 2029 − January 1, 2028 → days
 1 кВт во Вт | 1 kilowatt → watts
 10 руб | 10 RUB
 сколько граммов в карате | 1 carat → grams

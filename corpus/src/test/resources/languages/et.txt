@@ -50,6 +50,8 @@ kaks tuhat eurot rootsi kroonides | 2000 EUR → SEK
 6 liitrit 100 km kohta | 6 liters/100 kilometers
 15:00 Tallinna aja järgi New Yorgis | December 30, 2026, 15:00 Tallinn → New York
 15:00 Tokyo aja järgi | December 31, 2026, 15:00 Tokyo
+mis kell on Tokyos | December 30, 2026, 19:00 Luxembourg → Tokyo
+mis kell Londonis on | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
 mis kell on praegu Oslos | December 30, 2026, 19:00 Luxembourg → Oslo
 kell 18:30 Riias | December 30, 2026, 18:30 Riga
 8 hommikul Tallinnas New Yorgis | December 30, 2026, 8:00 Tallinn → New York
@@ -121,3 +123,9 @@ kell 18.00 kuni 06.00 | December 31, 2026, 6:00 Luxembourg − December 30, 2026
 5 kivi | 5 stone
 kell 9-17 tundides | 17:00 − 9:00 → hours
 100 km 2 tunniga | 100 kilometers ÷ 2 hours
+20 on mitu protsenti 80-st | 20 ÷ 80 → %
+mis nädalapäev on 4. juuli 2027 | July 4, 2027 → day of the week
+mis päev täna on | December 30, 2026 → day of the week
+dollari kurss | 1 USD
+2026 Rooma numbrites | 2026 → Roman numerals
+mitu päeva on aastas 2028 | January 1, 2029 − January 1, 2028 → days

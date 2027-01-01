@@ -21,6 +21,8 @@
 100 રૂપિયા પ્રતિ કિલો * 3 કિલો | 100 INR/kilogram × 3 kilograms
 સાંજે 5 વાગ્યે ટોક્યો | December 31, 2026, 5:00 pm Tokyo
 ન્યૂયોર્કમાં અત્યારે કેટલા વાગ્યા છે | December 30, 2026, 7:00 pm Luxembourg → New York
+અત્યારે લંડનમાં કેટલા વાગ્યા | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
+દુબઈનો સમય | December 30, 2026, 7:00 pm Luxembourg → Dubai
 આવતીકાલે સવારે 9 વાગ્યે | December 31, 2026, 9:00 am Luxembourg
 26 જાન્યુઆરી 2027 | January 26, 2027
 3 દિવસ પછી | December 30, 2026 + 3 days
@@ -44,3 +46,9 @@
 કલાકે 60 કિમી | 60 kilometers/hour
 કિલો દીઠ 120 રૂપિયા | 120 INR/kilogram
 કિલોના 120 રૂપિયા | 120 INR/kilogram
+80 ના કેટલા ટકા 20 | 20 ÷ 80 → %
+4 જુલાઈ 2027 કયો વાર છે | July 4, 2027 → day of the week
+આજે કયો વાર છે | December 30, 2026 → day of the week
+ડોલર રેટ | 1 USD
+2026 રોમન અંકમાં | 2026 → Roman numerals
+2028 માં કેટલા દિવસ | January 1, 2029 − January 1, 2028 → days

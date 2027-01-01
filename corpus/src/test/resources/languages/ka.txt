@@ -32,6 +32,8 @@
 120 ცხენის ძალა კილოვატში | 120 metric horsepower → kilowatts
 15:00 ტოკიოს დროით | December 31, 2026, 15:00 Tokyo
 თბილისის დროით 18:00 ლონდონში | December 30, 2026, 18:00 Tbilisi → London, United Kingdom
+რომელი საათია ლონდონში | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
+რომელი საათია ნიუ-იორკში | December 30, 2026, 19:00 Luxembourg → New York
 თბილისში რომელი საათია | December 30, 2026, 19:00 Luxembourg → Tbilisi
 2026 წლის 15 იანვარი | January 15, 2026
 15 იანვარი 2026 | January 15, 2026
@@ -68,3 +70,9 @@
 9-დან 17-მდე | 17:00 − 9:00
 2 საათი და ნახევარი წუთებში | 2 hours + 0,5 hours → minutes
 25 დეკემბრამდე რამდენი დღეა | December 25, 2027 − December 30, 2026 → days
+20 80-ის რამდენი პროცენტია | 20 ÷ 80 → %
+4 ივლისი 2027 კვირის რა დღეა | July 4, 2027 → day of the week
+დღეს რა დღეა | December 30, 2026 → day of the week
+დოლარის კურსი | 1 USD
+2026 რომაული ციფრებით | 2026 → Roman numerals
+რამდენი დღეა 2028 წელს | January 1, 2029 − January 1, 2028 → days

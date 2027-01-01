@@ -284,3 +284,5 @@ diopter|dioptria|dpt|
 +second|segundotan
 +minute|minututan
 +hour|ordutan
++USD|dolarraren
++EUR|euroaren

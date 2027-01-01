@@ -54,6 +54,7 @@ from-today -2: أول أمس
 before-noon: ص, AM
 after-noon: م, PM
 date: {day} {month} {year}
+day: {weekday}، {date}
 time: {time} {half}
 ahead year: one=خلال سنة واحدة;two=خلال سنتين;few=خلال {0} سنوات;خلال {0} سنة
 ahead day: one=خلال يوم واحد;two=خلال يومين;few=خلال {0} أيام;many=خلال {0} يومًا;خلال {0} يوم

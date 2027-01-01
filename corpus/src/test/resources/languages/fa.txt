@@ -35,6 +35,8 @@
 ساعت ۳ بعد از ظهر به وقت توکیو | December 31, 2026, 15:00 Tokyo
 ۱۵:۰۰ به وقت لندن | December 30, 2026, 15:00 London, United Kingdom
 ساعت در نیویورک | December 30, 2026, 19:00 Luxembourg → New York
+نیویورک الان ساعت چنده | December 30, 2026, 19:00 Luxembourg → New York
+ساعت چند است تهران | December 30, 2026, 19:00 Luxembourg → Tehran
 فردا ساعت ۹ صبح | December 31, 2026, 9:00 Luxembourg
 ۱۵ ژانویه ۲۰۲۶ | January 15, 2026
 ۳ روز دیگر | December 30, 2026 + 3 days
@@ -74,3 +76,9 @@
 ۸۰ با تخفیف ۲۰٪ | 80 − 20% × 80
 ۲۰٪ تخفیف روی ۸۰ | 80 − 20% × 80
 2 ساعت و نیم چند دقیقه است | 2 hours + 0.5 hours → minutes
+20 چند درصد از 80 است | 20 ÷ 80 → %
+4 ژوئیه 2027 چه روزی است | July 4, 2027 → day of the week
+امروز چند شنبه است | December 30, 2026 → day of the week
+نرخ دلار | 1 USD
+2026 به اعداد رومی | 2026 → Roman numerals
+2028 چند روز است | January 1, 2029 − January 1, 2028 → days

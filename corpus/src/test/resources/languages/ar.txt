@@ -29,6 +29,7 @@
 قبل ساعتين | December 30, 2026, 7:00 pm Luxembourg − 2 hours
 بعد ساعة | December 30, 2026, 7:00 pm Luxembourg + 1 hour
 يومين | 2 days
+كم الساعة في نيويورك | December 30, 2026, 7:00 pm Luxembourg → New York
 كم سم في 10 بوصة | 10 inches → centimeters
 نصف ساعة بالدقائق | (1 ÷ 2) hours → minutes
 180 باوند بالكيلو | 180 pounds → kilograms
@@ -39,6 +40,7 @@
 100 ريال في اليوم بالدولار | 100 SAR/day → USD/day
 جذر 16 | sqrt(16)
 5 أطنان بالكيلو | 5 metric tons → kilograms
+الوقت في سياتل | December 30, 2026, 7:00 pm Luxembourg → Seattle
 100 ريال للكيلو | 100 SAR/kilogram
 100 كيلو في الساعة | 100 kilometers/hour
 غدا الساعة 3 | December 31, 2026, 3:00 am Luxembourg
@@ -54,8 +56,16 @@
 خصم 20% من 80 | 80 − 20% × 80
 80 مع خصم 20% | 80 − 20% × 80
 5 كم كم متر | 5 kilometers → meters
+كم نسبة 20 من 80 | 20 ÷ 80 → %
+أي يوم يوافق 4 يوليو 2027 | July 4, 2027 → day of the week
+ما هو تاريخ اليوم | December 30, 2026 → day of the week
+سعر صرف الدولار | 1 USD
+2026 بالأرقام الرومانية | 2026 → Roman numerals
+كم يوم في 2028 | January 1, 2029 − January 1, 2028 → days
 100 جنية مصري بالدولار | 100 EGP → USD
 3 دونمات إلى متر مربع | 3 dunams → meters^2
+5 دقيقه إلى ثوان | 5 minutes → seconds
+3 كيلو بسعر 10 ريال للكيلو | 3 kilograms × 10 SAR/kilogram
 10 ر.س | 10 SAR
 10 متر مربع إلى ft² | 10 meters^2 → feet^2
 6 دونمات في م² | 6 dunams → meters^2

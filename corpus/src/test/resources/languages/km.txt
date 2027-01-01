@@ -44,6 +44,8 @@
 ម៉ោង 10 យប់ | December 30, 2026, 10:00 pm Luxembourg
 ម៉ោង 3 កន្លះរសៀល | December 30, 2026, 3:30 pm Luxembourg
 ម៉ោងប៉ុន្មាននៅប៉ារីស | December 30, 2026, 7:00 pm Luxembourg → Paris
+ឥឡូវម៉ោងប៉ុន្មាននៅតូក្យូ | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+នៅភ្នំពេញម៉ោងប៉ុន្មានហើយ | December 30, 2026, 7:00 pm Luxembourg → Phnom Penh
 តូក្យូម៉ោងប៉ុន្មាន | December 30, 2026, 7:00 pm Luxembourg → Tokyo
 3 ថ្ងៃទៀត | December 30, 2026 + 3 days
 3 ថ្ងៃមុន | December 30, 2026 − 3 days
@@ -76,3 +78,9 @@
 1 ជីប៉ុន្មានក្រាម | 3.75 grams → grams
 បញ្ចុះតម្លៃ 20% លើ 80 | 80 − 20% × 80
 80 បញ្ចុះតម្លៃ 20% | 80 − 20% × 80
+20 ជាប៉ុន្មានភាគរយនៃ 80 | 20 ÷ 80 → %
+4 កក្កដា 2027 ជាថ្ងៃអ្វី | July 4, 2027 → day of the week
+ថ្ងៃនេះជាថ្ងៃអ្វី | December 30, 2026 → day of the week
+អត្រាប្តូរប្រាក់ ដុល្លារ | 1 USD
+2026 ជាលេខរ៉ូម៉ាំង | 2026 → Roman numerals
+ឆ្នាំ 2028 មានប៉ុន្មានថ្ងៃ | January 1, 2029 − January 1, 2028 → days

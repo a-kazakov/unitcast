@@ -65,7 +65,9 @@ o oră și 20 de minute în secunde | 1 hour + 20 minutes → seconds
 jumătate de oră în minute | (1 ÷ 2) hours → minutes
 un sfert de oră în minute | (1 ÷ 4) hours → minutes
 15:00 ora Tokyo | December 31, 2026, 15:00 Tokyo
+ora 15:00 în Tokyo | December 30, 2026, 15:00 Luxembourg → Tokyo
 15:00 ora României în New York | December 30, 2026, 15:00 Bucharest → New York
+cât e ceasul la Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
 cât este ceasul în New York | December 30, 2026, 19:00 Luxembourg → New York
 9 dimineața la Londra | December 30, 2026, 9:00 London, United Kingdom
 3 după-amiaza | December 30, 2026, 15:00 Luxembourg
@@ -94,6 +96,7 @@ rădăcina pătrată din 16 | sqrt(16)
 radical din 16 | sqrt(16)
 radical de ordinul 3 din 27 | cbrt(27)
 sinus de 30 de grade | sin(30 degrees)
+jumătate din 50 | 1 ÷ 2 × 50
 o treime din 90 | 1 ÷ 3 × 90
 4 pe 5 metri | 4 meters × 5 meters
 5 factorial | factorial(5)
@@ -120,4 +123,10 @@ reducere de 20% din 80 | 80 − 20% × 80
 80 cu 20% reducere | 80 − 20% × 80
 80 cu reducere de 20% | 80 − 20% × 80
 5 mile câți kilometri sunt | 5 miles → kilometers
+ce procent din 80 este 20 | 20 ÷ 80 → %
+ce zi este 4 iulie 2027 | July 4, 2027 → day of the week
+ce zi este azi | December 30, 2026 → day of the week
+curs dolar | 1 USD
+2026 în cifre romane | 2026 → Roman numerals
+câte zile are 2028 | January 1, 2029 − January 1, 2028 → days
 10 euroi în lei | 10 EUR → lei (RON)

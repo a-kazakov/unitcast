@@ -25,7 +25,9 @@ internal class Postfixes(
             if (error != null) {
                 broken(word.end, error, left.evidence)
             } else {
-                part.apply(context, checkNotNull(left.value), tokens.span(left.end, word.end))
+                // A word for each one ends the amount.
+                left.value?.takeUnless { it.isForEach }
+                    ?.let { part.apply(context, it, tokens.span(left.end, word.end)) }
                     ?.let { state.candidate(start, word.end, it, left.evidence) }
             }
         }

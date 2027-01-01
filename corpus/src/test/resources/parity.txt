@@ -1,0 +1,67 @@
+# What people are used to asking a search engine, and what unitcast answers.
+#
+# `group | query | parsed line | first answer`. A line without an answer is not planned: unitcast has no data for it, or it
+# is not a calculation. `ParityTest` checks each line, and that at least 90% of them have an answer. Do not remove one.
+
+units | 5 miles to km | 5 miles → kilometers | 8.04672 km
+units | km in 5 miles | 5 miles → kilometers | 8.04672 km
+units | miles to km | 1 mile → kilometers | 1.61 km
+units | how many ounces in a pound | 1 pound → ounces | 16 oz
+units | how many seconds in a year | 365 days → seconds | 31,536,000 s
+units | 5'11" in cm | 5 feet + 11 inches → centimeters | 180.34 cm
+units | 5 foot 11 in cm | 5 feet + 11 inches → centimeters | 180.34 cm
+units | 180 cm to feet and inches | 180 centimeters → feet + inches | 5 ft 10.87 in
+units | 30 mpg to l/100km | 30 miles/US gallon → liters/100 kilometers | 7.84 L/100 km
+units | 72 f to c | 72 degrees Fahrenheit → degrees Celsius | 22.22 °C
+units | 100 MB to GB | 100 megabytes → GB | 0.1 GB
+units | speed of light in mph | 1 speed of light → miles/hour | 670,616,629.38 mph
+
+money | usd to eur | 1 USD → EUR | 0.94 EUR
+money | dollar to euro | 1 USD → EUR | 0.94 EUR
+money | 100 dollars in euros | 100 USD → EUR | 93.76 EUR
+money | 100 usd to cad | 100 USD → CAD | 143.67 CAD
+money | 100 usd to jpy | 100 USD → JPY | 16,275.26 JPY
+money | 100 usd to mxn | 100 USD → MXN | 1,985.91 MXN
+money | 100 usd to rub | 100 USD → RUB | 8,223.08 RUB
+money | dollar rate | 1 USD | 0.94 EUR
+money | 1 btc to usd | 1 BTC → USD | 48,937.59 USD
+
+time and dates | time in Berlin | December 29, 2026, 9:36 pm Pacific → Berlin | December 30, 2026, 6:36 am Berlin
+time and dates | time in Cairo | December 29, 2026, 9:36 pm Pacific → Cairo | December 30, 2026, 7:36 am Cairo
+time and dates | time in Moscow | December 29, 2026, 9:36 pm Pacific → Moscow | December 30, 2026, 8:36 am Moscow
+time and dates | time in Tokyo | December 29, 2026, 9:36 pm Pacific → Tokyo | December 30, 2026, 2:36 pm Tokyo
+time and dates | Berlin time | December 29, 2026, 9:36 pm Pacific → Berlin | December 30, 2026, 6:36 am Berlin
+time and dates | Cairo time | December 29, 2026, 9:36 pm Pacific → Cairo | December 30, 2026, 7:36 am Cairo
+time and dates | Moscow time | December 29, 2026, 9:36 pm Pacific → Moscow | December 30, 2026, 8:36 am Moscow
+time and dates | Tokyo time | December 29, 2026, 9:36 pm Pacific → Tokyo | December 30, 2026, 2:36 pm Tokyo
+time and dates | what time is it in Berlin | December 29, 2026, 9:36 pm Pacific → Berlin | December 30, 2026, 6:36 am Berlin
+time and dates | what time is it in Cairo | December 29, 2026, 9:36 pm Pacific → Cairo | December 30, 2026, 7:36 am Cairo
+time and dates | what time is it in Moscow | December 29, 2026, 9:36 pm Pacific → Moscow | December 30, 2026, 8:36 am Moscow
+time and dates | what time is it in Tokyo | December 29, 2026, 9:36 pm Pacific → Tokyo | December 30, 2026, 2:36 pm Tokyo
+time and dates | EST time now | December 29, 2026, 9:36 pm Pacific → Eastern | December 30, 2026, 12:36 am Eastern
+time and dates | time in UTC | December 29, 2026, 9:36 pm Pacific → UTC | December 30, 2026, 5:36 am UTC
+time and dates | 90 days from today | December 29, 2026 + 90 days | March 29, 2027
+time and dates | what day of the week is July 4 2027 | July 4, 2027 → day of the week | Sunday, July 4, 2027
+time and dates | today's date | December 29, 2026 → day of the week | Tuesday, December 29, 2026
+time and dates | sunrise Seattle
+
+percent | 15% of 80 | 15% × 80 | 12
+percent | what percent of 80 is 20 | 20 ÷ 80 → % | 25%
+percent | 20 is what percent of 80 | 20 ÷ 80 → % | 25%
+
+numbers | 255 in hex | 255 → base 16 | ff
+numbers | 255 in binary | 255 → base 2 | 11111111
+numbers | 2026 in roman numerals | 2026 → Roman numerals | MMXXVI
+
+mathematics | 5 times 3 | 5 × 3 | 15
+mathematics | 2 to the power of 10 | 2^10 | 1,024
+mathematics | 5 squared | 5^2 | 25
+mathematics | square root of 16 | sqrt(16) | 4
+mathematics | 5 factorial | factorial(5) | 120
+mathematics | 10 choose 3 | nCr(10, 3) | 120
+mathematics | 10 mod 3 | mod(10, 3) | 1
+mathematics | sin(45 degrees) | sin(45 degrees) | 0.7071067812
+mathematics | log(100) | log10(100) | 2
+mathematics | average of 5 10 15 | average(5, 10, 15) | 10
+mathematics | random number between 1 and 10
+mathematics | area of a circle with radius 5

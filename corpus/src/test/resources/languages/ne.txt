@@ -23,8 +23,10 @@
 60 किलोमिटर प्रति घण्टा मिटर प्रति सेकेन्डमा | 60 kilometers/hour → meters/second
 120 रुपैयाँ प्रति किलो गुणा 3 किलो | 120 NPR/kilogram × 3 kilograms
 टोकियोमा कति बज्यो | December 30, 2026, 19:00 Luxembourg → Tokyo
+न्युयोर्कमा अहिले कति बज्यो | December 30, 2026, 19:00 Luxembourg → New York
 दिउँसो 3 बजे टोकियो | December 31, 2026, 15:00 Tokyo
 भोलि बिहान 9 बजे | December 31, 2026, 9:00 Luxembourg
+काठमाडौंको समय | December 30, 2026, 19:00 Luxembourg → Kathmandu
 3 दिन पछि | December 30, 2026 + 3 days
 3 दिन पहिले | December 30, 2026 − 3 days
 २ हप्ता अघि | December 30, 2026 − 2 weeks
@@ -56,3 +58,9 @@ sin(30 डिग्री) | sin(30 degrees)
 1 जनवरी देखि 3 दिन पछि | January 1, 2027 + 3 days
 80 मा 20% छुट | 80 − 20% × 80
 20% छुट 80 | 80 − 20% × 80
+80 को कति प्रतिशत 20 हो | 20 ÷ 80 → %
+2027 जुलाई 4 कुन बार हो | July 4, 2027 → day of the week
+आज कुन बार हो | December 30, 2026 → day of the week
+डलर विनिमय दर | 1 USD
+2026 रोमन अंकमा | 2026 → Roman numerals
+2028 मा कति दिन | January 1, 2029 − January 1, 2028 → days

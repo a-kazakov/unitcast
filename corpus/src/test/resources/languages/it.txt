@@ -42,6 +42,8 @@ il 15% su 200 | 15% × 200
 mezz'ora in minuti | 0,5 hours → minutes
 15:00 ora di Tokyo | December 31, 2026, 15:00 Tokyo
 15:00 ora italiana a New York | December 30, 2026, 15:00 Rome → New York
+che ore sono a Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
+che ora è a Londra | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
 alle 9 di mattina a Londra | December 30, 2026, 9:00 Luxembourg → London, United Kingdom
 domani alle 15:30 | December 31, 2026, 15:30 Luxembourg
 lunedì prossimo | January 4, 2027
@@ -58,6 +60,7 @@ radice quadrata di 16 | sqrt(16)
 radice cubica di 27 | cbrt(27)
 seno di 30 gradi | sin(30 degrees)
 metà di 50 | 1 ÷ 2 × 50
+100 euro per 3 ore | 100 EUR ÷ 3 hours
 l'altro ieri | December 28, 2026
 domani alle 15.30 | December 31, 2026, 15:30 Luxembourg
 sconto del 20% su 80 euro | 80 EUR − 20% × 80 EUR
@@ -76,8 +79,16 @@ sconto del 20% su 80 | 80 − 20% × 80
 5 miglia quanti chilometri sono | 5 miles → kilometers
 2 ore e mezza quanti minuti sono | 2 hours + 0,5 hours → minutes
 5 € per un kg | 5 EUR ÷ 1 kilogram
+che percentuale è 20 di 80 | 20 ÷ 80 → %
+che giorno è il 4 luglio 2027 | July 4, 2027 → day of the week
+che giorno è oggi | December 30, 2026 → day of the week
+cambio del dollaro | 1 USD
+2026 in numeri romani | 2026 → Roman numerals
+quanti giorni ha il 2028 | January 1, 2029 − January 1, 2028 → days
 15 euri in USD | 15 EUR → USD
+3 chilogrami in grammi | 3 kilograms → grams
 6 are in metri quadri | 6 square decameters → meters^2
+3 etti a 20 euro al chilo | 3 hectograms × 20 EUR/kilogram
 10 UK£ | 10 GBP
 1 ettaro in are | 1 hectare → square decameters
 6 are in m² | 6 square decameters → meters^2

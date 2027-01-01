@@ -48,6 +48,7 @@ private val guzzle =
     )
 private val swelter =
     CatalogUnit("swelter", glow, sizeRank = 1, hasArbitraryZero = true)
+private val gizmo = CatalogUnit("gizmo", Dimension.of(BaseDimension("gizmo")), sizeRank = 1, isCounted = true)
 private val whirl = CatalogUnit("whirl", Dimension.None, sizeRank = 1)
 
 /** How the invented language writes a unit. */
@@ -71,7 +72,7 @@ private fun pluralOf(unit: CatalogUnit): String = when (unit) {
 
 private val units =
     listOf(blip, bloop, blorp, zorkling, zorklet, zork, zorkage, glim, heavyDax, dollop, wetDax) +
-        listOf(frob, frobling, dreck, dreckling, fizzle, hum, guzzle, whirl, swelter)
+        listOf(frob, frobling, dreck, dreckling, fizzle, hum, guzzle, whirl, swelter, gizmo)
 
 /**
  * Made-up units, one for each situation that a rule has to tell apart:
@@ -88,6 +89,7 @@ private val units =
  * - `sunzorko` and `zorkosune` are a zork, or the hour word of another clock;
  * - `unubloop` names one bloop, which nobody counts, and `enbloop` one that holds what is counted;
  * - `zorkone` and `zorkletone` are forms for "in zorks" and "in zorklets";
+ * - `kiomzorke` asks how many zorks there are;
  * - `zorko` is a zork, and in the language also the word after an hour of the clock;
  * - `¤` is written before a number, and a gribble is a thousand of them;
  * - a warble is written as a quotient of units, a hum only implies one, a guzzle has one in its name;
@@ -115,6 +117,7 @@ internal fun catalogWith(vararg words: LanguageUnit): UnitCatalog = UnitCatalog(
             UnitSpelling("zorko", UnitReading(zork)),
             UnitSpelling("zorkone", UnitReading(zork)),
             UnitSpelling("zorkletone", UnitReading(zorklet)),
+            UnitSpelling("kiomzorke", UnitReading(zork)),
             UnitSpelling("smidge", UnitReading(frobling)),
             UnitSpelling("smidge", UnitReading(dreckling)),
             UnitSpelling("dax", UnitReading(heavyDax)),

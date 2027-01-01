@@ -50,6 +50,7 @@ from-today -2: usuku olwandulela olwayizolo
 before-noon: AM
 after-noon: PM
 date: {month} {day}, {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: eminyakeni engu-{0} ezayo
 ahead day: ezinsukwini ezingu-{0} ezizayo

@@ -50,6 +50,7 @@ from-today -2: ከትናንት ወዲያ
 before-noon: ጥዋት, AM
 after-noon: ከሰዓት, PM
 date: {day} {month} {year}
+day: {weekday} {date}
 time: {half} {time}
 ahead year: በ{0} ዓመታት ውስጥ
 ahead day: one=በ{0} ቀን ውስጥ;በ{0} ቀናት ውስጥ

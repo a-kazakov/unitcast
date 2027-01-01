@@ -35,6 +35,8 @@
 మధ్యాహ్నం 3 గంటలకు టోక్యో | December 31, 2026, 3:00 pm Tokyo
 టోక్యో సమయం మధ్యాహ్నం 3 గంటలు | December 31, 2026, 3:00 pm Tokyo
 టోక్యోలో ఇప్పుడు సమయం ఎంత | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+న్యూయార్క్‌లో సమయం ఎంత | December 30, 2026, 7:00 pm Luxembourg → New York
+లండన్ లో టైం ఎంత | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
 హైదరాబాద్ సమయం | December 30, 2026, 7:00 pm Luxembourg → Hyderabad, India
 రేపు ఉదయం 9 గంటలకు | December 31, 2026, 9:00 am Luxembourg
 15 జనవరి 2026 | January 15, 2026
@@ -67,3 +69,9 @@
 80పై 20% తగ్గింపు | 80 − 20% × 80
 80కి 20% తగ్గింపు | 80 − 20% × 80
 20% తగ్గింపు 80 | 80 − 20% × 80
+80 లో ఎంత శాతం 20 | 20 ÷ 80 → %
+4 జూలై 2027 ఏ వారం | July 4, 2027 → day of the week
+ఈరోజు ఏ వారం | December 30, 2026 → day of the week
+డాలర్ రేటు | 1 USD
+2026 రోమన్ అంకెల్లో | 2026 → Roman numerals
+2028 లో ఎన్ని రోజులు | January 1, 2029 − January 1, 2028 → days

@@ -52,6 +52,8 @@ du milijonai eurų doleriais | 2 000 000 EUR → USD
 pusantros valandos minutėmis | 1,5 hours → minutes
 pusvalandis sekundėmis | 0,5 hours → seconds
 kiek dabar valandų Tokijuje | December 30, 2026, 19:00 Luxembourg → Tokyo
+kiek valandų Niujorke | December 30, 2026, 19:00 Luxembourg → New York
+kiek dabar valandų Londone | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
 laikas Vilniuje | December 30, 2026, 19:00 Luxembourg → Vilnius
 9 valanda ryto Paryžiuje | December 30, 2026, 9:00 Paris
 3 valanda dienos | December 30, 2026, 15:00 Luxembourg
@@ -96,5 +98,11 @@ nuolaida 20% nuo 80 | 80 − 20% × 80
 1:30 minutėmis | 1 hour + 30 minutes → minutes
 8:15 - 16:45 valandomis | 16:45 − 8:15 → hours
 nuo 9 iki 17 valandomis | 17:00 − 9:00 → hours
+kiek procentų yra 20 iš 80 | 20 ÷ 80 → %
+kokia savaitės diena yra 2027 m. liepos 4 d. | July 4, 2027 → day of the week
+kokia šiandien diena | December 30, 2026 → day of the week
+dolerio kursas | 1 USD
+2026 romėniškais skaičiais | 2026 → Roman numerals
+kiek dienų yra 2028 metais | January 1, 2029 − January 1, 2028 → days
 kiek gramų karate | 1 carat → grams
 kiek litrų barelyje | 1 oil barrel → liters

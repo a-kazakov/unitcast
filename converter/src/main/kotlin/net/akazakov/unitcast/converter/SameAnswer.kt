@@ -27,7 +27,9 @@ public fun Answer.numberFor(result: Result, conversion: Conversion): Fraction? {
 
         is Answer.Combined -> parts.singleOrNull()?.let { numberIn(it.unit) }
 
-        is Answer.Digits, is Answer.FromNow, is Answer.LocalTime, is Answer.Polar, is Answer.Unix, is Answer.Unusual ->
+        is Answer.Digits, is Answer.Written, is Answer.FromNow, is Answer.LocalTime, is Answer.Polar, is Answer.Unix,
+        is Answer.Unusual,
+        ->
             null
     }
 }

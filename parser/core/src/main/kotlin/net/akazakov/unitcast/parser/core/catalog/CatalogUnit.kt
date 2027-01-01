@@ -31,6 +31,8 @@ public class CatalogUnit(
     public val statedLength: StatedLength? = null,
     /** How many of the [single] unit this one is. */
     public val count: BigInteger = BigInteger.ONE,
+    /** Whether it counts things, as a dozen does, and measures nothing. */
+    public val isCounted: Boolean = false,
     private val multipleOf: CatalogUnit? = null,
     private val variantOf: CatalogUnit? = null,
 ) {
@@ -50,6 +52,7 @@ public class CatalogUnit(
         standard = standard,
         statedLength = statedLength,
         count = count,
+        isCounted = isCounted,
         multipleOf = this,
         variantOf = variantOf?.times(count),
     )
@@ -65,6 +68,7 @@ public class CatalogUnit(
         hasArbitraryZero,
         length,
         count,
+        isCounted,
         multipleOf,
         variantOf,
     )

@@ -43,6 +43,8 @@ popust 20% na 80 eura | 80 EUR − 20% × 80 EUR
 150 KS u kW | 150 metric horsepower → kilowatts
 100 konja u kilovatima | 100 metric horsepower → kilowatts
 15:00 po tokijskom vremenu | December 31, 2026, 15:00 Tokyo
+koliko je sati u New Yorku | December 30, 2026, 19:00 Luxembourg → New York
+koliko je sati u Tokiju | December 30, 2026, 19:00 Luxembourg → Tokyo
 koliko je sati u Zagrebu | December 30, 2026, 19:00 Luxembourg → Zagreb
 3 popodne | December 30, 2026, 15:00 Luxembourg
 u 8 navečer | December 30, 2026, 20:00 Luxembourg
@@ -82,6 +84,7 @@ koliko cm ima inč | 1 inch → centimeters
 500 gb u mb | 500 gigabytes → mb (MB)
 2 deci u ml | 2 deciliters → ml (mL)
 144 : 12 | 144 ÷ 12
+100 eura : 4 | 100 EUR ÷ 4
 od 9.00 do 17.30 | 17:30 − 9:00
 200 uvećano za 15% | 200 + 15% × 200
 200 manje 15% | 200 − 15% × 200
@@ -99,6 +102,12 @@ popust od 20% na 80 | 80 − 20% × 80
 od 18.00 do 06.00 | December 31, 2026, 6:00 Luxembourg − December 30, 2026, 18:00 Luxembourg
 5 kg po 10 € | 5 kilograms × 10 EUR/kilogram
 5 milja koliko kilometara je | 5 miles → kilometers
+koliko posto je 20 od 80 | 20 ÷ 80 → %
+koji je dan 4. srpnja 2027. | July 4, 2027 → day of the week
+koji je danas dan | December 30, 2026 → day of the week
+tečaj dolara | 1 USD
+2026 rimskim brojevima | 2026 → Roman numerals
+koliko dana ima 2028. | January 1, 2029 − January 1, 2028 → days
 koliko je sati u Novom Sadu | December 30, 2026, 19:00 Luxembourg → Novi Sad
 koliko grama ima u karatu | 1 carat → grams
 koliko litara ima u barelu | 1 oil barrel → liters

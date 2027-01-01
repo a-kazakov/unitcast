@@ -10,6 +10,7 @@ import net.akazakov.unitcast.language.localeOf
 import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.units.UnitData
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
@@ -184,6 +185,58 @@ class WordOfTwoRolesTest {
             reader.differences(templates.flatMap(Templates::all))
         }.toList().flatten()
         assertEquals("", problems.joinToString("\n"))
+    }
+
+    /** Not every word for each one may come after an amount, and then the query is an error. */
+    @Test
+    fun `an amount for each one of so many is the total or an error, even if the word between them divides`() {
+        val answers = languageCodes.parallelStream().map(::Reader).map { reader ->
+            val words = reader.phrases("each").flatMap { each -> reader.phrases("for").map { each to it } }
+            words.flatMap { (each, between) -> totals(reader, each, between) }.distinct()
+                .map { (query, signs) -> Triple("${reader.code} `$query`", reader.answer(query), reader.answer(signs)) }
+                .filter { (_, actual) -> actual != "error" }
+        }.toList().flatten()
+        val wrong = answers.filter { (_, actual, expected) -> actual != expected }
+        assertEquals("", wrong.joinToString("\n"))
+        assertTrue(answers.size > 200) { "only ${answers.size} queries have an answer" }
+    }
+
+    private fun totals(reader: Reader, each: String, between: String): List<Pair> {
+        val units = reader.words.units
+        val people = "5 ${units.nameOf(UnitData.unit("person"), UnitPlace.After(5.toBigDecimal()))}"
+        val person = units.nameOf(UnitData.unit("person"), UnitPlace.Each)
+        val month = units.nameOf(UnitData.unit("month"), UnitPlace.Each)
+        return listOf("3 USD", "3 USD/$month").flatMap { price ->
+            listOf("$price $each $between $people", "$people $between $price $each")
+                .map { Pair(it, "$people * $price/$person") }
+        }
+    }
+
+    /** A word that also means something else may turn the query into an error, but never another answer. */
+    @Test
+    fun `a question about a percentage may have the sign or the word, and is a part or an error`() {
+        val share = "120 / 150 → %"
+        val answers = languageCodes.parallelStream().map(::Reader).map { reader ->
+            shares(reader).distinct().map { Triple(reader.code, it, reader.answer(it)) }
+                .also { all -> assertEquals(reader.answer(share), all.first { it.third != "error" }.third) }
+                .filter { it.third != "error" }
+                .map { (code, query, answer) -> "$code `$query`" to (answer == reader.answer(share)) }
+        }.toList().flatten()
+        assertEquals("", answers.filterNot { it.second }.joinToString("\n") { it.first })
+        assertTrue(answers.size > 500) { "only ${answers.size} queries have an answer" }
+    }
+
+    private fun shares(reader: Reader): List<String> {
+        val ofWhole = reader.phrases("share-of").map { "120 $it 150" }
+        val afterWhole = reader.phrases("share-after").map { "150 $it 120".replace(" _", "") }
+        // Some letters that convert are also a constant or a thousand after a number.
+        val converting = reader.phrases("in", "to", "into").filter { reader.answer("120 ${it.trim('_')}") == "error" }
+        val wholes = reader.phrases("of")
+        val converted = reader.phrases("percent").flatMap { percent ->
+            converting.take(1).flatMap { into -> wholes.take(1).map { "120 $into $percent $it 150" } }
+        } + converting.flatMap { into -> wholes.take(1).map { "120 $into % $it 150" } } +
+            wholes.flatMap { of -> converting.take(1).map { "120 $it % $of 150" } }
+        return (ofWhole + afterWhole + converted + "120 → % / 1.5").map { it.replace("_ ", "") }
     }
 
     @Test

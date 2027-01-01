@@ -12,6 +12,9 @@ import net.akazakov.unitcast.parser.core.tree.NamedZone
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.TimeOfDay
 
+/** No zone has a longer name. */
+internal const val MAX_ZONE_TOKENS = 7
+
 /** Reads a zone at the beginning of the query, and then a time there or the word for now. */
 internal class ZoneFirstReader(private val scope: LiteralScope) {
     private val clocks = ClockReader(scope)
@@ -51,8 +54,4 @@ internal class ZoneFirstReader(private val scope: LiteralScope) {
             val outcome = node?.let { Outcome.Accepted(Operand(it, ValueType.TimeOfDay)) }
             LiteralMatch(clock.end, outcome ?: Outcome.Rejected(Reason.InvalidNumber))
         }
-
-    private companion object {
-        const val MAX_ZONE_TOKENS = 7
-    }
 }

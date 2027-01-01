@@ -46,6 +46,8 @@
 10 ໂມງກາງຄືນ | December 30, 2026, 22:00 Luxembourg
 9 ໂມງເຄິ່ງຕອນເຊົ້າ | December 30, 2026, 9:30 Luxembourg
 ຢູ່ປາຣີຈັກໂມງແລ້ວ | December 30, 2026, 19:00 Luxembourg → Paris
+ຕອນນີ້ຈັກໂມງຢູ່ໂຕກຽວ | December 30, 2026, 19:00 Luxembourg → Tokyo
+ວຽງຈັນຈັກໂມງ | December 30, 2026, 19:00 Luxembourg → Vientiane
 ເວລາລອນດອນ | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
 ອີກ 3 ມື້ | December 30, 2026 + 3 days
 3 ມື້ທີ່ແລ້ວ | December 30, 2026 − 3 days
@@ -78,3 +80,9 @@
 2 ທຸ່ມ | December 30, 2026, 20:00 Luxembourg
 ຫຼຸດ 20% ຈາກ 80 | 80 − 20% × 80
 80 ຫຼຸດ 20% | 80 − 20% × 80
+20 ເປັນຈັກເປີເຊັນຂອງ 80 | 20 ÷ 80 → %
+4 ກໍລະກົດ 2027 ແມ່ນວັນຫຍັງ | July 4, 2027 → day of the week
+ມື້ນີ້ແມ່ນວັນຫຍັງ | December 30, 2026 → day of the week
+ອັດຕາແລກປ່ຽນ ໂດລາ | 1 USD
+2026 ເປັນເລກໂຣມັນ | 2026 → Roman numerals
+ປີ 2028 ມີຈັກມື້ | January 1, 2029 − January 1, 2028 → days

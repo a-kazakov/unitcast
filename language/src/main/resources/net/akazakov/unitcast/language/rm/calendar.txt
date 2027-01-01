@@ -50,6 +50,7 @@ from-today -2: stersas
 before-noon: AM
 after-noon: PM
 date: {day} {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=en {0} onn;en {0} onns
 ahead day: one=en {0} di;en {0} dis

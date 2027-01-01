@@ -75,7 +75,7 @@ ton-of-tnt|one=tonnellata di TNT;tonnellate di TNT|t TNT|tonnellata di tritolo,t
 ton-of-oil|one=tonnellata equivalente di petrolio;tonnellate equivalenti di petrolio|tep|tep
 diopter|one=diottria;diottrie|dpt|
 square-decameter|one=ara;are||
-+kilogram|chilo,chili,kilo,kili,kgs
++kilogram|chilo,chili,kilo,kili,kgs,chilogramo,chilogrami
 +hectogram|etto,etti,hg
 +gram|grammi,grs
 +tonne|tonnellata,tonnellate

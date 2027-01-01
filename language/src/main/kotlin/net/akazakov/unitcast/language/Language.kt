@@ -50,7 +50,7 @@ internal class Language(override val code: String) : LanguageWords {
             val exact = phrase.removePrefix(EXACT)
             RoleWord(exact, WordRole(key), entry.number, caseSensitive = exact != phrase || key in caseSensitiveRoles)
         }
-    }
+    } + percentQuestions()
     val spellings: List<UnitSpelling> by lazy { SpellingBuilder(code, unitLines, unitWords, words.phrases()).spellings }
     override val operators: List<OperatorWord> =
         operatorKeys.flatMap { (key, operator) -> words.map(key) { phrase, _ -> OperatorWord(phrase, operator) } }
@@ -100,6 +100,22 @@ internal class Language(override val code: String) : LanguageWords {
         FunctionName(phrase, known.function, known.lastArgument, isAfter = isAfter)
     }
 
+    /**
+     * People type the sign as often as the word, so the questions with the word have a form with the sign too, with or
+     * without a space next to it.
+     */
+    private fun percentQuestions(): List<RoleWord> {
+        val names = words.all("percent").flatMap { it.phrases }.filterNot { '%' in it }.sortedByDescending { it.length }
+        val name = Regex(names.joinToString("|", "(?<![\\p{L}\\p{M}])(?:", ")(?![\\p{L}\\p{M}])") { Regex.escape(it) })
+        return percentKeys.flatMap { key ->
+            words.map(key) { phrase, _ -> name.replace(phrase, "%") }
+                .filter { '%' in it }
+                .flatMap { setOf(it, it.replace(" %", "%"), it.replace("% ", "%")) }
+                .distinct()
+                .map { RoleWord(it, WordRole(key)) }
+        }
+    }
+
     private fun powersOf(key: String) = words.map(key) { phrase, entry ->
         PowerWord(phrase, checkNotNull(entry.number))
     }
@@ -123,12 +139,15 @@ internal class Language(override val code: String) : LanguageWords {
             "to-the-power-of" to Operator.Power,
         )
 
+        /** The questions about a part of something. */
+        val percentKeys = listOf("share", "share-of", "share-after", "percent-change")
+
         /** Lines that name no role. */
         val otherKeys = operatorKeys.keys +
             setOf("function", "function-after") +
             setOf("exponent-after", "exponent-before", "number", "myriad", "dozen", "part", "letters") +
             setOf("letters-alone", "month", "weekday", "locale", "latin", "plural", "date", "time", "moment") +
-            setOf("ahead", "passed", "place", "place-ending")
+            setOf("ahead", "passed", "day", "place", "place-ending")
 
         fun kindOf(value: BigDecimal): NumberWordKind = when {
             value >= thousand -> NumberWordKind.Scale

@@ -21,6 +21,8 @@
 100 रुपये प्रति किलो * 3 किलो | 100 INR/kilogram × 3 kilograms
 संध्याकाळी 5 वाजता टोकियो | December 31, 2026, 5:00 pm Tokyo
 न्यूयॉर्कमध्ये आता किती वाजले आहेत | December 30, 2026, 7:00 pm Luxembourg → New York
+पुण्यात किती वाजले | December 30, 2026, 7:00 pm Luxembourg → Pune
+लंडनची वेळ | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
 उद्या सकाळी 9 वाजता | December 31, 2026, 9:00 am Luxembourg
 15 ऑगस्ट 2027 | August 15, 2027
 3 दिवसांनंतर | December 30, 2026 + 3 days
@@ -47,3 +49,9 @@
 20% सूट 80 | 80 − 20% × 80
 ताशी 60 किमी | 60 kilometers/hour
 किलोला 120 रुपये | 120 INR/kilogram
+80 च्या किती टक्के 20 | 20 ÷ 80 → %
+4 जुलै 2027 कोणता वार आहे | July 4, 2027 → day of the week
+आज कोणता वार आहे | December 30, 2026 → day of the week
+डॉलर विनिमय दर | 1 USD
+2026 रोमन अंकात | 2026 → Roman numerals
+2028 मध्ये किती दिवस | January 1, 2029 − January 1, 2028 → days

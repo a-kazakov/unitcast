@@ -35,6 +35,8 @@
 മണിക്കൂറിൽ 60 കിലോമീറ്റർ വേഗത്തിൽ 3 മണിക്കൂർ | 60 kilometers/hour × 3 hours
 വൈകിട്ട് 5 മണി ടോക്കിയോ | December 31, 2026, 5:00 pm Tokyo
 ദുബായിൽ ഇപ്പോൾ സമയം എത്ര | December 30, 2026, 7:00 pm Luxembourg → Dubai
+ലണ്ടനിൽ എത്ര മണിയായി | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
+ന്യൂയോർക്കിലെ സമയം | December 30, 2026, 7:00 pm Luxembourg → New York
 തിരുവനന്തപുരത്ത് സമയം | December 30, 2026, 7:00 pm Luxembourg → Thiruvananthapuram
 നാളെ രാവിലെ 9 മണിക്ക് | December 31, 2026, 9:00 am Luxembourg
 ഉച്ചയ്ക്ക് 2 മണി 30 മിനിറ്റ് | December 30, 2026, 2:30 pm Luxembourg
@@ -57,3 +59,9 @@
 ജനുവരി 1 മുതൽ 3 ദിവസം കഴിഞ്ഞ് | January 1, 2027 + 3 days
 80ന് 20% കിഴിവ് | 80 − 20% × 80
 20% കിഴിവ് 80 | 80 − 20% × 80
+80 ന്റെ എത്ര ശതമാനം 20 | 20 ÷ 80 → %
+2027 ജൂലൈ 4 ഏത് ദിവസം | July 4, 2027 → day of the week
+ഇന്ന് ഏത് ദിവസം | December 30, 2026 → day of the week
+ഡോളർ നിരക്ക് | 1 USD
+2026 റോമൻ അക്കത്തിൽ | 2026 → Roman numerals
+2028 ൽ എത്ര ദിവസം | January 1, 2029 − January 1, 2028 → days

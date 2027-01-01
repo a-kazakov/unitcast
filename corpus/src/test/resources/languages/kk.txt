@@ -30,6 +30,8 @@
 Токио уақыты бойынша 15:00 | December 31, 2026, 15:00 Tokyo
 Вена уақытымен 18:00 Астанада | December 30, 2026, 18:00 Vienna → Astana
 Астанада сағат неше | December 30, 2026, 19:00 Luxembourg → Astana
+Нью-Йоркте сағат қанша | December 30, 2026, 19:00 Luxembourg → New York
+Лондонда қазір сағат неше | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
 Шымкентте уақыт қанша | December 30, 2026, 19:00 Luxembourg → Shymkent
 2026 жылғы 15 қаңтар | January 15, 2026
 3 күннен кейін | December 30, 2026 + 3 days
@@ -64,3 +66,9 @@
 9-дан 17-ге дейін | 17:00 − 9:00
 1 қаңтарға неше күн қалды | January 1, 2027 − December 30, 2026 → days
 19:30-ға дейін неше минут қалды | December 30, 2026, 19:30 Luxembourg − December 30, 2026, 19:00 Luxembourg → minutes
+20 80-нің неше пайызы | 20 ÷ 80 → %
+2027 ж. 4 шілде аптаның қай күні | July 4, 2027 → day of the week
+бүгін қай күн | December 30, 2026 → day of the week
+доллар бағамы | 1 USD
+2026 рим цифрларымен | 2026 → Roman numerals
+2028 жылы неше күн бар | January 1, 2029 − January 1, 2028 → days

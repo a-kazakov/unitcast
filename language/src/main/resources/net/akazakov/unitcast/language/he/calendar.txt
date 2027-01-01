@@ -45,6 +45,7 @@ from-today -2: שלשום
 before-noon: AM
 after-noon: PM
 date: {day} ב{month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=בעוד שנה;two=בעוד שנתיים;בעוד {0} שנים
 ahead day: one=בעוד יום;two=בעוד יומיים;בעוד {0} ימים

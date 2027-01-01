@@ -42,6 +42,8 @@ mes'ura en minutas | (1 ÷ 2) hours → minutes
 in'ura e 20 minutas | 1 hour + 20 minutes
 las 15:00 a Tokio | December 31, 2026, 15:00 Tokyo
 15:00 ura da Tokio | December 31, 2026, 15:00 Tokyo
+tge ura èsi a Tokio | December 30, 2026, 19:00 Luxembourg → Tokyo
+quant'ura èsi a Londra | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
 ura actuala a New York | December 30, 2026, 19:00 Luxembourg → New York
 las 9 da la damaun a Londra | December 30, 2026, 9:00 London, United Kingdom
 las 5 da la saira | December 30, 2026, 17:00 Luxembourg
@@ -69,3 +71,9 @@ rabat 20% sin 80 | 80 − 20% × 80
 rabat da 20% sin 80 | 80 − 20% × 80
 80 cun 20% rabat | 80 − 20% × 80
 5 francs 50 raps | 5 CHF + 50 Swiss centimes
+quants pertschients da 80 èn 20 | 20 ÷ 80 → %
+tge di è 4 da fanadur 2027 | July 4, 2027 → day of the week
+tge di è oz | December 30, 2026 → day of the week
+curs dollar | 1 USD
+2026 en cifras romanas | 2026 → Roman numerals
+quants dis ha 2028 | January 1, 2029 − January 1, 2028 → days

@@ -25,6 +25,8 @@
 පැයට කිලෝමීටර් 60 තත්පරයට මීටර් වලින් | 60 kilometers/hour → meters/second
 කිලෝවට රුපියල් 250 * කිලෝ 3 | 250 LKR/kilogram × 3 kilograms
 ටෝකියෝ වෙලාව | December 30, 2026, 19:00 Luxembourg → Tokyo
+ටෝකියෝ වල වෙලාව කීයද | December 30, 2026, 19:00 Luxembourg → Tokyo
+නිව්යෝක් වල දැන් වෙලාව කීයද | December 30, 2026, 19:00 Luxembourg → New York
 පස්වරු 3 ටෝකියෝ | December 31, 2026, 15:00 Tokyo
 හවස 5ට ඩුබායි | December 30, 2026, 17:00 Dubai
 හෙට උදේ 9ට | December 31, 2026, 9:00 Luxembourg
@@ -57,3 +59,8 @@
 ජනවාරි 1 සිට දින 3 කට පසු | January 1, 2027 + 3 days
 80ට 20% වට්ටමක් | 80 − 20% × 80
 20% වට්ටම 80 | 80 − 20% × 80
+80 න් සියයට කීයක්ද 20 | 20 ÷ 80 → %
+2027 ජූලි 4 මොන දවසද | July 4, 2027 → day of the week
+අද මොන දවසද | December 30, 2026 → day of the week
+ඩොලරය විනිමය අනුපාතය | 1 USD
+2026 රෝම ඉලක්කම් වලින් | 2026 → Roman numerals

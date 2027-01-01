@@ -50,6 +50,7 @@ from-today -2: گزشتہ پرسوں
 before-noon: AM
 after-noon: PM
 date: {day} {month}، {year}
+day: {weekday}، {date}
 time: {time} {half}
 ahead year: {0} سال میں
 ahead day: one={0} دن میں;{0} دنوں میں

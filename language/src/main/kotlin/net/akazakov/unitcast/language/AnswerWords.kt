@@ -7,6 +7,11 @@ public class AnswerWords internal constructor(private val words: WordLines, priv
     /** The current day. */
     public val today: String = words.all("from-today").first { it.number == 0 }.phrases.first()
 
+    /** The text of a [date] with the name of its weekday, from 1 to 7 as in ISO 8601. */
+    public fun named(date: String, weekday: Int): String = words.text("day")
+        .replace("{weekday}", words.all("weekday").first { it.number == weekday }.phrases.first())
+        .replace("{date}", date)
+
     /** The time that is a [number] of the [unit], one of years, days, hours, minutes and seconds, ahead. */
     public fun ahead(unit: String, number: String, place: UnitPlace): String = write("ahead", unit, number, place)
 

@@ -49,6 +49,7 @@ from-today -2: เมื่อวานซืน
 before-noon: AM, ก่อนเที่ยง
 after-noon: PM, หลังเที่ยง
 date: {day} {month} {year}
+day: {weekday} {date}
 time: {time} {half}
 ahead year: ในอีก {0} ปี
 ahead day: ในอีก {0} วัน

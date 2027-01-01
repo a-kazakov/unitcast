@@ -47,7 +47,7 @@ internal class TinyLanguage(override val roles: List<RoleWord> = emptyList()) :
     override val numberWords: List<NumberWord> = emptyList()
     override val numberSuffixes: List<NumberSuffix> =
         listOf(
-            NumberSuffix("k", BigDecimal(1000), standsAlone = true),
+            NumberSuffix("z", BigDecimal(1000), standsAlone = true),
             NumberSuffix("M", BigDecimal(1_000_000)),
             NumberSuffix("lots", BigDecimal(1_000_000)),
         )
@@ -64,6 +64,8 @@ internal class TinyLanguage(override val roles: List<RoleWord> = emptyList()) :
             timestamp = "stamp",
             numberBase = "base",
             moment = { date, time -> "$date, $time" },
+            day = "which weekday",
+            notation = { it.name.lowercase() },
         )
 }
 

@@ -44,11 +44,23 @@ public class InfixPart(
     public val isWhole: Boolean = false,
     /** Whether the word usually precedes something else, so an equally likely reading comes first. */
     public val isUnusual: Boolean = false,
+    /**
+     * Whether the word may come between an amount for each one and how many there are, which is the total for all
+     * rules, see [totalOfEach]. No other part is asked about an amount for each one.
+     */
+    public val makesTotal: Boolean = false,
+    /** Whether the word can have this meaning where the scope starts. This is asked before the right side is read. */
+    public val isPossibleAt: (scope: LiteralScope) -> Boolean = { true },
+    /**
+     * The token up to which the phrase goes, for a scope that starts after the right side, or `null` if something else
+     * is there than what the part needs.
+     */
+    public val endOf: (scope: LiteralScope) -> Int? = { it.start },
     /** The meaning of the two sides together, or `null` if this part has nothing to say about them. */
     public val combine: (context: RuleContext, left: Operand, right: Operand) -> Outcome?,
 ) : RulePart {
     override val roles: Set<WordRole> = when (trigger) {
-        is Trigger.Word -> setOf(trigger.role)
+        is Trigger.Word -> setOf(trigger.role) + trigger.next
         is Trigger.Postposed -> setOf(trigger.role)
         Trigger.Adjacent -> emptySet()
     }
@@ -78,12 +90,21 @@ public class PostfixPart(
 /** A phrase that is a value by itself. If one matches, the core does not read a plain number there. */
 public class LiteralPart(
     override val roles: Set<WordRole>,
+    /** Whether a word that no data knows can be one of the phrase, by the look of it. */
+    public val isWord: (word: String) -> Boolean,
     /** All ways to read a value that starts where the scope starts. */
     public val read: (scope: LiteralScope) -> List<LiteralMatch>,
-) : RulePart
+) : RulePart {
+    public constructor(roles: Set<WordRole>, read: (scope: LiteralScope) -> List<LiteralMatch>) :
+        this(roles, isWord = { false }, read)
+}
 
 /** A word between two units without a number, which divides the first by the second. */
-public class UnitJoinPart(public val role: WordRole) : RulePart {
+public class UnitJoinPart(
+    public val role: WordRole,
+    /** Whether the word is not a join at the end of the query or before a conversion, where it belongs to the value. */
+    public val canEnd: Boolean = false,
+) : RulePart {
     override val roles: Set<WordRole> = setOf(role)
 }
 
@@ -115,7 +136,8 @@ public class TargetPart(
 
 /** What has to come between the operands of an [InfixPart]. */
 public sealed interface Trigger {
-    public class Word(public val role: WordRole) : Trigger
+    /** A word between the two sides, and the words that have to follow it directly. */
+    public class Word(public val role: WordRole, public val next: List<WordRole> = emptyList()) : Trigger
 
     /**
      * A word after the right side, which then has to start with a number: `5 bloops 3 blips word`. The [sign], if

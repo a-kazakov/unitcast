@@ -32,6 +32,8 @@ isaphulelo sika-20% ku-R80 | 80 ZAR − 20% × 80 ZAR
 ngo-3 ntambama isikhathi saseTokyo | December 31, 2026, 15:00 Tokyo
 15:00 isikhathi saseGoli | December 30, 2026, 15:00 Johannesburg
 sithini isikhathi eDubai | December 30, 2026, 19:00 Luxembourg → Dubai
+ubani isikhathi eGoli | December 30, 2026, 19:00 Luxembourg → Johannesburg
+isikhathi eTokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
 kusasa ngo-9 ekuseni | December 31, 2026, 9:00 Luxembourg
 emva kwezinsuku ezi-3 | December 30, 2026 + 3 days
 izinsuku ezintathu ezizayo | December 30, 2026 + 3 days
@@ -58,3 +60,7 @@ namuhla | December 30, 2026
 izigidi ezimbili nohhafu | 2,500,000
 isaphulelo esingu-20% ku-80 | 80 − 20% × 80
 isaphulelo sika-20% ku-80 | 80 − 20% × 80
+yiluphi usuku Julayi 4, 2027 | July 4, 2027 → day of the week
+namuhla yiluphi usuku | December 30, 2026 → day of the week
+izinga lokushintshana dollar | 1 USD
+2026 izinombolo zamaRoma | 2026 → Roman numerals

@@ -51,6 +51,7 @@ from-today -2: antonte
 before-noon: a.m., a.m, AM
 after-noon: p.m., p.m, PM
 date: {day} de {month} de {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=en {0} ano;en {0} anos
 ahead day: one=en {0} día;en {0} días

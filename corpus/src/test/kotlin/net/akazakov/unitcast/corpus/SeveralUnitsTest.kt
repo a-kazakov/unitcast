@@ -20,6 +20,7 @@ import java.math.BigDecimal
 import java.util.Random
 
 private const val PAIRS = 10_000
+const val ANSWERS = 5
 private val MAX_RATIO = Fraction.of(BigDecimal("1e12"))
 
 /** A target of several units works for the units of every kind. The data gives the pairs, the same ones in each run. */
@@ -56,7 +57,7 @@ class SeveralUnitsTest {
 
     private fun problemWith(query: String, larger: UnitDefinition, smaller: UnitDefinition): String? {
         val response = CorpusEngine.answer(query) as? Response.Answered ?: return "has no answer"
-        // Each other length of a unit without a fixed one is one more answer.
+        // Each other length of a unit without a fixed one is one more answer, but not every combination of two.
         val answer = response.answers.first().takeIf { response.answers.size == lengthsOf(larger, smaller) }
         val line = (CorpusEngine.answer(response.parsed.text) as? Response.Answered)?.answers?.first()?.text
         val expected = valueOf(query)
@@ -75,8 +76,11 @@ class SeveralUnitsTest {
         }
     }
 
-    private fun lengthsOf(vararg units: UnitDefinition): Int =
-        units.map { UnitLengths.allOf(it.unit).size }.reduce(Int::times)
+    /** All lengths of the only unit that has several, or the likely combinations of two such units. */
+    private fun lengthsOf(vararg units: UnitDefinition): Int {
+        val lengths = units.map { UnitLengths.allOf(it.unit).size }.filter { it > 1 }
+        return if (lengths.size > 1) ANSWERS else lengths.singleOrNull() ?: 1
+    }
 
     /** The value of an amount in the base units of its currency or its dimension. */
     private fun valueOf(text: String): Fraction? = (RealWorld.parse(text) as? ParseResult.Success)

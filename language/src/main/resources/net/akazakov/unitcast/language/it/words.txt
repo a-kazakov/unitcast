@@ -1,5 +1,5 @@
 # The Italian words. The header of ../common/words.txt explains the lines.
-silent: quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le, sono, è, fanno, fa
+silent: quanto fa, quanto fanno, quanto è, quanto e, quanti sono, quante sono, quanto costa, quanto vale, quanto valgono, quanto, quanta, quanti, quante, a quanto, a quanti, a quante, converti, convertire, conversione, trasforma, calcola, per favore, il, lo, la, i, gli, le, sono, è, fanno, fa, tasso di cambio, cambio, quotazione, tasso di cambio oggi, cambio oggi, cambio del, quotazione del
 # --- words of rules
 per: per, all', al, alla, allo, il, lo, la, l', per ogni
 per-after: -
@@ -42,11 +42,19 @@ between: tra, fra, tra il, fra il, tra le, fra le, tra l', fra l'
 and: e, ed, e il, e le, e l'
 until: a, al, alla, alle, all', fino a, fino al, fino alla, fino alle, fino all', sino a
 until-after: -
+out-of: -
+share: che percentuale è, quale percentuale è, che percentuale, quale percentuale, quanto per cento è, che % è, quale % è, che %, quale %
+share-of: che percentuale di, quale percentuale di, quanto per cento di, che % di, quale % di
+share-after: -
+percent-change: variazione percentuale, aumento percentuale, diminuzione percentuale, incremento percentuale
+rate: tasso di cambio, cambio, quotazione, tasso di cambio oggi, cambio oggi, cambio del, quotazione del
 base: base, in base
 radix 16: esadecimale
 radix 2: binario
 radix 8: ottale
 radix 10: decimale
+roman: numeri romani, numero romano, cifre romane
+fraction: frazione, forma di frazione
 decimal-mark: virgola
 # --- dates and times
 ordinal: º, °, o
@@ -69,6 +77,9 @@ next: prossimo, prossima, il prossimo, la prossima
 last: scorso, scorsa, passato, passata, ultimo, ultima, lo scorso, la scorsa, l'ultimo, l'ultima
 place-ending: -
 place New York: NYC
+which-weekday: giorno della settimana, che giorno della settimana è, che giorno della settimana, che giorno è, che giorno è il, che giorno era il, che giorno cade il, che giorno cade
+which-weekday-today: data di oggi, la data di oggi, che giorno è oggi, che giorno è, quanti ne abbiamo oggi, che data è oggi, data odierna
+zone-difference: differenza di fuso orario tra, differenza di fuso orario, fuso orario tra, differenza oraria tra, differenza oraria
 place Rome: italiana
 place Cairo: Cairo
 place The Hague: Aia
@@ -109,6 +120,8 @@ function sum: somma di, somma
 function min: minimo di, minimo
 function max: massimo di, massimo
 function factorial: fattoriale di
+function lcm: minimo comune multiplo di, minimo comune multiplo, mcm di, mcm
+function gcd: massimo comune divisore di, massimo comun divisore di, massimo comun divisore, massimo comune divisore, mcd di, mcd
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: fattoriale

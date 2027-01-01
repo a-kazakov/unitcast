@@ -70,6 +70,7 @@ pětadvacet eur v korunách | 25 EUR → CZK
 5 kg po 35 Kč za kg | 5 kilograms × 35 CZK/kilogram
 100 km za 2 hodiny | 100 kilometers ÷ 2 hours
 1000 Kč na 5 lidí | 1000 CZK ÷ 5 people
+1000 Kč děleno 5 | 1000 CZK ÷ 5
 100 koní v kW | 100 metric horsepower → kilowatts
 2,5 hodiny v minutách | 2,5 hours → minutes
 dvě a půl hodiny v minutách | (2 + 1 ÷ 2) hours → minutes
@@ -80,6 +81,8 @@ tři čtvrtě hodiny v minutách | (3 ÷ 4) hours → minutes
 2 dny v hodinách | 2 days → hours
 15:00 tokijského času | December 31, 2026, 15:00 Tokyo
 15:00 pražského času v New Yorku | December 30, 2026, 15:00 Prague → New York
+15:00 v Tokiu | December 30, 2026, 15:00 Luxembourg → Tokyo
+kolik je hodin v Tokiu | December 30, 2026, 19:00 Luxembourg → Tokyo
 kolik je teď hodin v New Yorku | December 30, 2026, 19:00 Luxembourg → New York
 3 odpoledne | December 30, 2026, 15:00 Luxembourg
 ve 3 odpoledne | December 30, 2026, 15:00 Luxembourg
@@ -147,17 +150,25 @@ kolik je gramů v kilogramu | 1 kilogram → grams
 kolik je 5 liber v kg | 5 pounds → kilograms
 kolik minut je hodina | 1 hour → minutes
 od 9:00 do 00 | December 31, 2026, 0:00 Luxembourg − December 30, 2026, 9:00 Luxembourg
+kolik je hodina v minutách | 1 hour → minutes
 kolik je dolar v korunách | 1 USD → CZK
 kolik je euro v korunách | 1 EUR → CZK
 kolik je korun v dolaru | 1 USD → korun (CZK)
 kolik je metr krychlový v litrech | 1 meter^3 → liters
 kolik je kilometr čtvereční v hektarech | 1 kilometer^2 → hectares
 kolik je metrů čtverečních v hektaru | 1 hectare → meters^2
+kolik je euro v dolaru | 1 USD → EUR
 kolik minut je v hodině | 1 hour → minutes
 sleva 20% z 80 | 80 − 20% × 80
 sleva 20% na 80 | 80 − 20% × 80
 80 se slevou 20% | 80 − 20% × 80
 5 Kč 50 haléřů | 5 CZK + 50 halers
+kolik procent je 20 z 80 | 20 ÷ 80 → %
+jaký den je 4. července 2027 | July 4, 2027 → day of the week
+jaký je dnes den | December 30, 2026 → day of the week
+kurz dolaru | 1 USD
+2026 římskými číslicemi | 2026 → Roman numerals
+kolik dní má rok 2028 | January 1, 2029 − January 1, 2028 → days
 5 éček v Kč | 5 EUR → CZK
 1 kW ve wattech | 1 kilowatt → watts
 5 mil. Kč | 5 000 000 CZK

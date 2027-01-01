@@ -89,7 +89,7 @@ diopter|디옵터|dpt|
 +millimeter|미리,밀리
 +foot|피트,풋
 +inch|인치
-+kilogram|킬로,키로,키로그램
++kilogram|킬로,키로,키로그램,킬로그람,키로그람
 +gram|그램,그람
 +ounce|온스,온즈
 +liter|리터,리타

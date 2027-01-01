@@ -49,6 +49,7 @@ from-today -2: мурдагы күнү
 before-noon: тң, таңкы, AM
 after-noon: тк, түштөн кийинки, PM
 date: {year}-ж. {day}-{month}
+day: {date}, {weekday}
 time: {time} {half}
 ahead year: {0} жылдан кийин
 ahead day: {0} күндөн кийин

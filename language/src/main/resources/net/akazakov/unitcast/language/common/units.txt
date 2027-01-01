@@ -52,6 +52,8 @@
 +pound|lbm
 +degree|arcdeg
 +kip|klbf
+# Runners write 5k. After a number the letter is a thousand, so this only counts before a conversion.
++kilometer|!!k
 # Everybody can read the version of a unit that exists in several versions.
 +gallon|US gal
 +pint|US pt

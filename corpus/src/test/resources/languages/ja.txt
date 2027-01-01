@@ -28,6 +28,7 @@
 30%引き 5000円 | 5000 JPY − 30% × 5000 JPY
 6畳は何平米 | 6 tatami → meters^2
 100かける3 | 100 × 3
+今何時 ニューヨーク | December 30, 2026, 19:00 Luxembourg → New York
 1ドルは何円 | 1 USD → JPY
 5000円の30%引き | 5000 JPY − 30% × 5000 JPY
 100円の20%オフ | 100 JPY − 20% × 100 JPY
@@ -35,6 +36,7 @@
 16の平方根 | sqrt(16)
 ルート2 | sqrt(2)
 100馬力をkWに | 100 metric horsepower → kilowatts
+シアトルの時間 | December 30, 2026, 19:00 Luxembourg → Seattle
 トゥルクの時間 | December 30, 2026, 19:00 Luxembourg → Turku
 明日15時 | December 31, 2026, 15:00 Luxembourg
 100gあたり250円 | 250 JPY ÷ 100 grams
@@ -58,7 +60,14 @@
 9時-17時 時間で | 17:00 − 9:00 → hours
 9から17まで | 17:00 − 9:00
 12月25日まであと何日 | December 25, 2027 − December 30, 2026 → days
+20は80の何パーセント | 20 ÷ 80 → %
+2027年7月4日は何曜日 | July 4, 2027 → day of the week
+今日は何曜日 | December 30, 2026 → day of the week
+ドル為替レート | 1 USD
+2026をローマ数字で | 2026 → Roman numerals
+2028年は何日 | January 1, 2029 − January 1, 2028 → days
 20弗は何円 | 20 USD → JPY
+3瓩は何グラム | 3 kilograms → grams
 2斤は何グラム | 2 kin → grams
 8帖は何平米 | 8 tatami → meters^2
 10 円 | 10 JPY

@@ -40,6 +40,8 @@
 150 коня в киловати | 150 metric horsepower → kilowatts
 15:00 токийско време | December 31, 2026, 15:00 Tokyo
 18:00 софийско време в Лондон | December 30, 2026, 18:00 Sofia → London, United Kingdom
+колко е часът в Ню Йорк | December 30, 2026, 19:00 Luxembourg → New York
+колко е часът в Токио | December 30, 2026, 19:00 Luxembourg → Tokyo
 часът в Лондон | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
 3 следобед | December 30, 2026, 15:00 Luxembourg
 в 3 часа следобед | December 30, 2026, 15:00 Luxembourg
@@ -104,4 +106,10 @@
 5 м по 3 м | 5 meters × 3 meters
 5 лева и 50 стотинки | 5 BGN + 50 stotinki
 2 часа и половина колко минути са | 2 hours + 0,5 hours → minutes
+колко процента е 20 от 80 | 20 ÷ 80 → %
+кой ден е 4 юли 2027 | July 4, 2027 → day of the week
+кой ден е днес | December 30, 2026 → day of the week
+курс на долара | 1 USD
+2026 с римски цифри | 2026 → Roman numerals
+колко дни има в 2028 | January 1, 2029 − January 1, 2028 → days
 1 kV във волтове | 1 kilovolt → volts

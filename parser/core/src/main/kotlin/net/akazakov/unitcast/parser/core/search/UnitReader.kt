@@ -23,10 +23,10 @@ internal class UnitReader(
     conversions: List<ConversionPart>,
 ) {
     private val tokens = state.tokens
-    private val joins = UnitJoins(state, joins, conversions)
 
     /** Single names of units with their exponents. */
     val powers: UnitPowerReader = UnitPowerReader(state, names)
+    val joins: UnitJoins = UnitJoins(state, joins, conversions) { powers.at(it).isNotEmpty() }
     val numbered: NumberedNames = NumberedNames(tokens, names, powers)
 
     /**
@@ -187,6 +187,7 @@ internal class UnitJoins(
     private val state: SearchState,
     private val parts: List<UnitJoinPart>,
     private val conversions: List<ConversionPart>,
+    private val isUnitAt: (Int) -> Boolean,
 ) {
     class Join(
         private val start: Int,
@@ -227,7 +228,7 @@ internal class UnitJoins(
 
     fun at(index: Int): Join? {
         val tokens = state.tokens
-        val word = parts.firstNotNullOfOrNull { state.words.roleAt(index, it.role) }
+        val word = parts.firstNotNullOfOrNull { state.words.roleAt(index, it.role) }.takeUnless { endsValueAt(index) }
         return when {
             tokens.isSymbol(index, "/") -> Join(index, index + 1, sign = -1, signBefore(index + 1))
 
@@ -242,6 +243,19 @@ internal class UnitJoins(
             else -> null
         }
     }
+
+    /** Whether a word at [index] that can end a value does so, even if its beginning is another word. */
+    private fun endsValueAt(index: Int): Boolean = parts.filter { it.canEnd }.any { part ->
+        state.words.roleAt(index, part.role)?.let { it.end == state.tokens.size || convertsAt(it.end) } == true
+    }
+
+    /**
+     * Whether a word for a conversion is at [index] with a unit after it. Before an exponent, a sign or another
+     * conversion it is a unit itself.
+     */
+    private fun convertsAt(index: Int): Boolean =
+        conversions.mapNotNull { state.words.roleAt(index, it.role)?.end }.distinct()
+            .any { it < state.tokens.size && isUnitAt(it) && !convertsAt(it) }
 
     private fun signBefore(index: Int): Kind {
         val start = (index..<state.tokens.size).firstOrNull { !state.tokens.isSymbol(it, "(") }

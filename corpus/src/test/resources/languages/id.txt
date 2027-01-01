@@ -32,6 +32,8 @@ gaji 5 juta rupiah sebulan | 5.000.000 IDR/30 days
 8 jam sehari | 8 hours/day
 jam 3 sore waktu Tokyo | December 31, 2026, 15:00 Tokyo
 jam berapa di Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
+jam berapa sekarang di New York | December 30, 2026, 19:00 Luxembourg → New York
+sekarang jam berapa di Arab Saudi | December 30, 2026, 19:00 Luxembourg → Riyadh
 19:00 WIB di Tokyo | December 31, 2026, 19:00 Jakarta → Tokyo
 besok jam 9 pagi | December 31, 2026, 9:00 Luxembourg
 3 hari lagi | December 30, 2026 + 3 days
@@ -70,3 +72,9 @@ diskon 20% dari 80 | 80 − 20% × 80
 diskon 20% untuk 80 | 80 − 20% × 80
 80 diskon 20% | 80 − 20% × 80
 5 jam berapa menit | 5 hours → minutes
+berapa persen 20 dari 80 | 20 ÷ 80 → %
+4 Juli 2027 hari apa | July 4, 2027 → day of the week
+hari ini hari apa | December 30, 2026 → day of the week
+kurs dolar | 1 USD
+2026 dalam angka Romawi | 2026 → Roman numerals
+berapa hari dalam 2028 | January 1, 2029 − January 1, 2028 → days

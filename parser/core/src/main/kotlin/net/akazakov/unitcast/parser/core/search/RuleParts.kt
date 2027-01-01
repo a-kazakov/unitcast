@@ -31,10 +31,13 @@ internal class RuleParts(rules: List<ContextRule>) {
     val hasAdjacentTargets: Boolean = AdjacentTargetPart in parts
     val targets: List<TargetPart> = parts.filterIsInstance<TargetPart>()
 
+    /** Whether a rule recognizes this [word] by its form. */
+    fun isWord(word: String): Boolean = literals.any { it.isWord(word) }
+
     /** The roles of the words that join two values or convert one. */
     val relations: Set<WordRole> =
-        (parts.filter { it is InfixPart && it.trigger is Trigger.Word } + conversions)
-            .flatMap { it.roles }.toSet()
+        parts.mapNotNull { ((it as? InfixPart)?.trigger as? Trigger.Word)?.role }.toSet() +
+            conversions.flatMap { it.roles }
 
     /** Every role that a rule listens to. */
     val roles: Set<WordRole> = parts.flatMap { it.roles }.toSet()

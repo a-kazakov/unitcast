@@ -7,6 +7,7 @@
 100人民币等于多少美元 | 100 CNY → USD
 明天下午3点 | December 31, 2026, 15:00 Luxembourg
 東京時間 | December 30, 2026, 19:00 Luxembourg → Tokyo
+东京现在几点 | December 30, 2026, 19:00 Luxembourg → Tokyo
 北京时间下午3点30分 | December 31, 2026, 15:30 Beijing
 100的20% | 20% × 100
 3天后 | December 30, 2026 + 3 days
@@ -30,6 +31,7 @@
 1万2000日元换人民币 | 12,000 JPY → CNY
 一磅等于多少克 | 1 pound → grams
 10英寸是多少厘米 | 10 inches → centimeters
+纽约现在几点 | December 30, 2026, 19:00 Luxembourg → New York
 100加20 | 100 + 20
 8小时后 | December 30, 2026, 19:00 Luxembourg + 8 hours
 100萬日圓等於多少台幣 | 1,000,000 JPY → TWD
@@ -76,6 +78,12 @@
 1:30换分钟 | 1 hour + 30 minutes → minutes
 9点到17点等于多少分钟 | 17:00 − 9:00 → minutes
 距离12月25日还有多少天 | December 25, 2027 − December 30, 2026 → days
+20是80的百分之几 | 20 ÷ 80 → %
+2027年7月4日是星期几 | July 4, 2027 → day of the week
+今天星期几 | December 30, 2026 → day of the week
+美元汇率 | 1 USD
+2026 罗马数字 | 2026 → Roman numerals
+2028年有多少天 | January 1, 2029 − January 1, 2028 → days
 20美刀换人民币 | 20 USD → CNY
 10 元 | 10 CNY
 10平方米是多少ft² | 10 meters^2 → feet^2

@@ -21,6 +21,8 @@
 150 روپے فی کلو * 3 کلو | 150 PKR/kilogram × 3 kilograms
 شام 5 بجے ٹوکیو | December 31, 2026, 5:00 pm Tokyo
 لندن میں کیا وقت ہے | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
+اس وقت نیویارک میں کیا وقت ہوا ہے | December 30, 2026, 7:00 pm Luxembourg → New York
+دبئی کا وقت | December 30, 2026, 7:00 pm Luxembourg → Dubai
 جمعہ کو صبح 9 بجے | January 1, 2027, 9:00 am Luxembourg
 14 اگست 2027 | August 14, 2027
 ۲۳ مارچ ۲۰۲۷ | March 23, 2027
@@ -48,3 +50,9 @@
 فی کلو 120 روپے | 120 PKR/kilogram
 فی گھنٹہ 60 کلومیٹر | 60 kilometers/hour
 ایک گھنٹے میں کتنے منٹ | 1 hour → minutes
+80 کا کتنا فیصد 20 ہے | 20 ÷ 80 → %
+4 جولائی 2027 کو کون سا دن ہے | July 4, 2027 → day of the week
+آج کون سا دن ہے | December 30, 2026 → day of the week
+ڈالر ریٹ | 1 USD
+2026 رومن ہندسوں میں | 2026 → Roman numerals
+2028 میں کتنے دن | January 1, 2029 − January 1, 2028 → days

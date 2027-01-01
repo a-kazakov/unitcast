@@ -49,7 +49,7 @@ ton-of-tnt|one=tonne de TNT;tonnes de TNT|t TNT|
 ton-of-oil|one=tonne équivalent pétrole;tonnes équivalent pétrole|tep|tep
 diopter|one=dioptrie;dioptries|dpt|
 square-decameter|one=are;ares||
-+kilogram|kilo,kilos,kgs
++kilogram|kilo,kilos,kgs,kilograme,kilogrames
 +gram|gr
 +byte|~o
 +cup|tasse,tasses

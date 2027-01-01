@@ -56,6 +56,8 @@ dy mijë euro në franga zvicerane | 2000 EUR → CHF
 ora 15:00 në Tiranë | December 30, 2026, 3:00 pm Luxembourg → Tirana
 15:00 me kohën e Tokios | December 31, 2026, 3:00 pm Tokyo
 ora 15:00 e Tiranës në Nju Jork | December 30, 2026, 3:00 pm Tirana → New York
+sa është ora në Tokio | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+sa është ora në Londër | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
 sa eshte ora ne new york | December 30, 2026, 7:00 pm Luxembourg → New York
 ora 3 pasdite | December 30, 2026, 3:00 pm Luxembourg
 ora 8 e mëngjesit | December 30, 2026, 8:00 am Luxembourg
@@ -89,6 +91,7 @@ gjysma e 50 | 1 ÷ 2 × 50
 100 kuaj fuqi në kW | 100 metric horsepower → kilowatts
 5 GB në MB | 5 gigabytes → MB (MB)
 2 kWh në xhaul | 2 kilowatt-hours → joules
+1000 euro për 5 persona | 1000 EUR ÷ 5 people
 4 x 5 metra | 4 × 5 meters
 njëzet e pesë kilometra në milje | 25 kilometers → miles
 2 bar në psi | 2 bars → pounds-force/inch^2
@@ -123,3 +126,9 @@ sa minuta ka një orë | 1 hour → minutes
 zbritje 20% nga 80 | 80 − 20% × 80
 ulje 20% në 80 | 80 − 20% × 80
 80 me 20% ulje | 80 − 20% × 80
+sa përqind e 80 është 20 | 20 ÷ 80 → %
+çfarë dite është 4 korrik 2027 | July 4, 2027 → day of the week
+çfarë dite është sot | December 30, 2026 → day of the week
+kursi i dollarit | 1 USD
+2026 në numra romakë | 2026 → Roman numerals
+sa ditë ka 2028 | January 1, 2029 − January 1, 2028 → days

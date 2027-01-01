@@ -1,5 +1,5 @@
 # The Swahili words. The header of ../common/words.txt explains the lines.
-silent: ngapi, ni ngapi, ni kiasi gani, kiasi gani, bei gani, je, badilisha, badili, geuza, kokotoa, hesabu, tafadhali, ni sawa na ngapi, tarehe, mshahara, mshahara wa, takriban, karibu, kama, zote, kiwango cha, thamani ya, bei ya, ni
+silent: ngapi, ni ngapi, ni kiasi gani, kiasi gani, bei gani, je, badilisha, badili, geuza, kokotoa, hesabu, tafadhali, ni sawa na ngapi, tarehe, mshahara, mshahara wa, takriban, karibu, kama, zote, kiwango cha, thamani ya, bei ya, ni, kiwango cha ubadilishaji, kiwango cha kubadilisha fedha, bei
 # --- words of rules
 per: kwa, kwa kila, kila, kwa kila mmoja
 per-after: -
@@ -42,11 +42,19 @@ between: kati ya
 and: na
 until: hadi, mpaka
 until-after: -
+out-of: -
+share: ni asilimia ngapi, asilimia ngapi
+share-of: ni asilimia ngapi ya, asilimia ngapi ya
+share-after: -
+percent-change: mabadiliko ya asilimia
+rate: kiwango cha ubadilishaji, kiwango cha kubadilisha fedha, bei
 base: msingi, msingi wa
 radix 16: heksadesimali
 radix 2: jozi, binari
 radix 8: oktali
 radix 10: desimali
+roman: nambari za Kirumi, namba za Kirumi, Kirumi
+fraction: sehemu
 decimal-mark: nukta, pointi
 # --- dates and times
 ordinal: -
@@ -68,6 +76,9 @@ this: hii, huu, hili
 next: ijayo, ujao, lijalo
 last: iliyopita, uliopita, lililopita
 place-ending: -
+which-weekday: siku ya wiki, ni siku gani, siku gani, siku gani ya wiki
+which-weekday-today: tarehe ya leo, leo ni siku gani, leo ni tarehe ngapi, leo tarehe ngapi
+zone-difference: tofauti ya saa kati ya, tofauti ya saa, tofauti ya wakati kati ya, tofauti ya muda kati ya
 place Washington D.C.: Washington
 place London: Uingereza
 place Dar es Salaam: Dar es Salaam, Dar
@@ -268,6 +279,8 @@ function sum: jumla ya, jumla
 function min: kiwango cha chini cha, ndogo zaidi ya
 function max: kiwango cha juu cha, kubwa zaidi ya
 function factorial: faktoria ya, faktoria
+function lcm: kigawe kidogo cha shirika cha, kigawe kidogo cha shirika
+function gcd: kigawo kikubwa cha shirika cha, kigawo kikubwa cha shirika
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktoria

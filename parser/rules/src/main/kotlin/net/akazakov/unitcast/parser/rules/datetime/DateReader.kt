@@ -6,6 +6,8 @@ import net.akazakov.unitcast.parser.core.token.Token
 import java.time.LocalDate
 import java.time.YearMonth
 
+private const val YEARS_BETWEEN_LEAP_DAYS = 8
+
 /** A date up to the token [end]. */
 internal class DateMatch(
     val end: Int,
@@ -20,7 +22,9 @@ internal class DateReader(private val scope: LiteralScope) {
     private val today: LocalDate = scope.context.now.toLocalDate()
 
     fun read(index: Int): DateMatch? =
-        scope.digitDateAt(index) ?: readNamedMonth(index) ?: readRelativeDay(index) ?: readWeekday(index)
+        readDate(index)?.let(scope::withWeekday) ?: readRelativeDay(index) ?: readWeekday(index)
+
+    private fun readDate(index: Int): DateMatch? = scope.digitDateAt(index) ?: readNamedMonth(index)
 
     /** The name of a month and a day in either order, and possibly a year on either side. */
     private fun readNamedMonth(index: Int): DateMatch? {
@@ -62,19 +66,14 @@ internal class DateReader(private val scope: LiteralScope) {
     }
 
     private fun withYear(end: Int, date: MonthDay): DateMatch {
-        val comma = scope.token(end).let { it is Token.Symbol && it.text == "," }
-        val position = scope.roleAt(end, DateTimeRule.of)?.end ?: if (comma) end + 1 else end
+        val position = scope.roleAt(end, DateTimeRule.of)?.end ?: scope.afterComma(end)
         val year = yearAt(position)?.takeIf { scope.token(position).spaceBefore }
         return if (year != null) {
             DateMatch(year.end, dateOrNull(year.value, date.monthValue, date.dayOfMonth))
         } else {
-            DateMatch(end, nextOccurrence(date.monthValue, date.dayOfMonth))
+            DateMatch(end, nextOccurrence(today, date.monthValue, date.dayOfMonth))
         }
     }
-
-    /** The first day with this name from today on. Some days do not exist every year. */
-    private fun nextOccurrence(month: Int, day: Int): LocalDate? = (today.year..today.year + YEARS_BETWEEN_LEAP_DAYS)
-        .firstNotNullOfOrNull { year -> dateOrNull(year, month, day)?.takeIf { it >= today } }
 
     private fun readRelativeDay(index: Int): DateMatch? = scope.roleAt(index, DateTimeRule.fromToday)?.let {
         DateMatch(it.end, today.plusDays(checkNotNull(it.value).toLong()))
@@ -83,6 +82,11 @@ internal class DateReader(private val scope: LiteralScope) {
     /** A day of the week, alone or in the current, the next or the last week. */
     private fun readWeekday(index: Int): DateMatch? {
         val alone = scope.weekdayAt(index)
+        // Its date may follow. There is no such day if the weekday differs.
+        val date = alone?.let { readDate(scope.afterComma(it.end)) }
+        if (date != null) {
+            return DateMatch(date.end, date.date?.takeIf { it.dayOfWeek.value == alone.value }, date.isIso)
+        }
         val inWeek = DateTimeRule.weeks.firstNotNullOfOrNull { week ->
             val whole = scope.roleAt(index, week.weekday)?.let { WordMatch(it.end, checkNotNull(it.value)) }
             val after = alone?.let { scope.roleAt(it.end, week.word) }?.let { WordMatch(it.end, alone.value) }
@@ -98,10 +102,28 @@ internal class DateReader(private val scope: LiteralScope) {
     private fun daysUntil(weekday: Int): Long = (weekday - today.dayOfWeek.value).toLong()
 
     private companion object {
-        const val YEARS_BETWEEN_LEAP_DAYS = 8
         const val DAYS_IN_WEEK = 7L
     }
 }
+
+/** The [date] with the name of its weekday after it. There is no such day if the weekday differs. */
+private fun LiteralScope.withWeekday(date: DateMatch): DateMatch {
+    val weekday = weekdayAt(afterComma(date.end))
+    return if (date.date == null || weekday == null) {
+        date
+    } else {
+        DateMatch(weekday.end, date.date.takeIf { it.dayOfWeek.value == weekday.value }, date.isIso)
+    }
+}
+
+/** The first day with this name from [today] on. Some days do not exist every year. */
+private fun nextOccurrence(today: LocalDate, month: Int, day: Int): LocalDate? =
+    (today.year..today.year + YEARS_BETWEEN_LEAP_DAYS)
+        .firstNotNullOfOrNull { year -> dateOrNull(year, month, day)?.takeIf { it >= today } }
+
+/** The position after a comma at [index], if there is one. */
+internal fun LiteralScope.afterComma(index: Int): Int =
+    if (token(index).let { it is Token.Symbol && it.text == "," }) index + 1 else index
 
 /** The whole number at [index] if it is written with that many digits. */
 internal fun LiteralScope.numberAt(index: Int, digits: IntRange): Int? =

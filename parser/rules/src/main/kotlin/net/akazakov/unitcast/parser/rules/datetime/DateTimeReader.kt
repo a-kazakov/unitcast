@@ -71,8 +71,7 @@ internal class DateTimeReader(private val scope: LiteralScope) {
     private fun readTimeAfter(date: DateMatch): TimeMatch? {
         val separator = scope.roleAt(date.end, DateTimeRule.isoSeparator)
             ?.takeIf { date.isIso && !scope.token(date.end).spaceBefore }
-        val isComma = scope.token(date.end).let { it is Token.Symbol && it.text == "," }
-        val index = separator?.end ?: if (isComma) date.end + 1 else date.end
+        val index = separator?.end ?: scope.afterComma(date.end)
         return readTimeAt(index) { if (date.isIso) zones.readIso(it) else zones.read(it) }
     }
 

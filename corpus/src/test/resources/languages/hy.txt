@@ -31,6 +31,7 @@
 8 լիտր 100 կմ-ին | 8 liters/100 kilometers
 150 ձիաուժը քանի կՎտ է | 150 metric horsepower → kilowatts
 ժամը քանի՞սն է Տոկիոյում | December 30, 2026, 19:00 Luxembourg → Tokyo
+Նյու Յորքում ժամը քանիսն է | December 30, 2026, 19:00 Luxembourg → New York
 Հռոմի ժամանակով 15:00 | December 30, 2026, 15:00 Rome
 Երևանում 15:00 Մադրիդում | December 30, 2026, 15:00 Yerevan → Madrid
 ժամը 15:00-ին | December 30, 2026, 15:00 Luxembourg
@@ -61,3 +62,9 @@
 80 20% զեղչով | 80 − 20% × 80
 2 ժամ ու կես րոպեով | 2 hours + (1 ÷ 2) hours → minutes
 քանի օր է մնացել մինչև դեկտեմբերի 25 | December 25, 2027 − December 30, 2026 → days
+80-ի քանի տոկոսն է 20 | 20 ÷ 80 → %
+2027 թ. հուլիսի 4 շաբաթվա որ օրն է | July 4, 2027 → day of the week
+այսօր ինչ օր է | December 30, 2026 → day of the week
+դոլարի փոխարժեք | 1 USD
+2026 հռոմեական թվերով | 2026 → Roman numerals
+քանի օր կա 2028 թվականին | January 1, 2029 − January 1, 2028 → days

@@ -121,6 +121,16 @@ class BoundsTest {
             "dimensions" to { repeated("7", it, " x ") + " km" },
             "signs" to { "1" + repeated("!", 4 * it) },
             "one word" to { repeated("in", it, " ") },
+            "lists" to { "average of " + repeated("8 oz", it, ", ") },
+            "sums of lists" to { repeated("max 1,2", it, " + ") },
+            "parts" to { repeated("1 of 2", it, " + ") + " in %" },
+            "calculated parts" to { repeated("(1 + 2) of 3", it, " + ") + " in %" },
+            "parts of parts" to { repeated("1", it, " of ") + " in %" },
+            "parts in percent" to { repeated("20", it, " as % of ") },
+            "a long part" to { "(" + repeated("1", it, " + ") + ") of 2 in %" },
+            "days in places" to { repeated("today in Tokyo", it, " ") },
+            "amounts for each" to { repeated("${'$'}3 each for 5 items", it, " + ") },
+            "units without numbers" to { "5 * " + repeated("ft", it, " * ") },
         )
         chains.forEach { (name, chain) -> reader.assertGrowsInStep(name, longest = 100, chain = chain) }
     }

@@ -41,7 +41,7 @@ roentgen|one=Röntgen;Röntgen|R|
 ton-of-tnt|one=Tonne TNT;Tonnen TNT|t TNT|
 ton-of-oil|one=Tonne Öleinheiten;Tonnen Öleinheiten|toe|
 diopter|one=Dioptrie;Dioptrien|dpt|
-+kilogram|Kilo,Kilos
++kilogram|Kilo,Kilos,Kilogram
 +gram|Gramm
 +pound|Pfund
 +cup|Tasse,Tassen

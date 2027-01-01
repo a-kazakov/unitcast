@@ -145,3 +145,4 @@ byte|bæti|B|bætis,bætum,bæta
 *SEK|sænskar,skr
 >/kilogram|<kílóið á,<kílóið
 >/liter|<lítrinn á,<lítrinn
++USD|dollars

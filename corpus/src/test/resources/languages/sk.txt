@@ -51,6 +51,8 @@ zľava 20 % na 80 eur | 80 EUR − 20% × 80 EUR
 jeden a pol hodiny v minútach | 1,5 hours → minutes
 pol hodiny v sekundách | (1 ÷ 2) hours → seconds
 koľko je hodín v Tokiu | December 30, 2026, 19:00 Luxembourg → Tokyo
+koľko je hodín v New Yorku | December 30, 2026, 19:00 Luxembourg → New York
+koľko je hodín v Londýne | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
 čas v Košiciach | December 30, 2026, 19:00 Luxembourg → Košice
 o tretej popoludní | December 30, 2026, 15:00 Luxembourg
 zajtra o 15:00 | December 31, 2026, 15:00 Luxembourg
@@ -70,6 +72,7 @@ odmocnina zo 16 | sqrt(16)
 tretia odmocnina z 27 | cbrt(27)
 80 eur s 20 % zľavou | 80 EUR − 20% × 80 EUR
 sínus 30 stupňov | sin(30 degrees)
+polovica z 50 | 1 ÷ 2 × 50
 7 litrov na 100 km | 7 liters/100 kilometers
 koľko gramov má libra | 1 pound → grams
 koľko cm je palec | 1 inch → centimeters
@@ -91,5 +94,11 @@ zľava 20% z 80 | 80 − 20% × 80
 zľava 20% na 80 | 80 − 20% × 80
 80 so zľavou 20% | 80 − 20% × 80
 od 22 do 6 | December 31, 2026, 6:00 Luxembourg − December 30, 2026, 22:00 Luxembourg
+koľko percent je 20 z 80 | 20 ÷ 80 → %
+aký deň je 4. júla 2027 | July 4, 2027 → day of the week
+aký je dnes deň | December 30, 2026 → day of the week
+kurz dolára | 1 USD
+2026 rímskymi číslicami | 2026 → Roman numerals
+koľko dní má rok 2028 | January 1, 2029 − January 1, 2028 → days
 koľko gramov je v karáte | 1 carat → grams
 koľko litrov je v bareli | 1 oil barrel → liters

@@ -41,6 +41,8 @@ popust 20% na 80 evra | 80 EUR − 20% × 80 EUR
 150 ks u kW | 150 metric horsepower → kilowatts
 100 konja u kilovatima | 100 metric horsepower → kilowatts
 15:00 po tokijskom vremenu | December 31, 2026, 15:00 Tokyo
+koliko je sati u Njujorku | December 30, 2026, 19:00 Luxembourg → New York
+koliko je sati u Beogradu | December 30, 2026, 19:00 Luxembourg → Belgrade
 koliko je sati u Čikagu | December 30, 2026, 19:00 Luxembourg → Chicago
 3 popodne | December 30, 2026, 15:00 Luxembourg
 u 8 uveče | December 30, 2026, 20:00 Luxembourg
@@ -105,6 +107,12 @@ koliko metara ima u kilometru | 1 kilometer → meters
 popust 20% na 80 | 80 − 20% × 80
 попуст од 20% на 80 | 80 − 20% × 80
 80 са попустом 20% | 80 − 20% × 80
+колико процената је 20 од 80 | 20 ÷ 80 → %
+који је дан 4. јул 2027. | July 4, 2027 → day of the week
+који је данас дан | December 30, 2026 → day of the week
+курс долара | 1 USD
+2026 римским бројевима | 2026 → Roman numerals
+колико дана има 2028. | January 1, 2029 − January 1, 2028 → days
 колико је сати у Новом Саду | December 30, 2026, 19:00 Luxembourg → Novi Sad
 колико грама у карату | 1 carat → grams
 колико литара у барелу | 1 oil barrel → liters

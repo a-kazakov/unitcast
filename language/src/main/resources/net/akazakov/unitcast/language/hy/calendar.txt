@@ -50,6 +50,7 @@ from-today -2: նախանցյալ օրը
 before-noon: AM
 after-noon: PM
 date: {year} թ. {month} {day}
+day: {date}, {weekday}
 time: {time} {half}
 ahead year: {0} տարուց
 ahead day: {0} օրից

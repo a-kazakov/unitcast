@@ -1,5 +1,5 @@
 # The Slovak words. The header of ../common/words.txt explains the lines.
-silent: vo, koľko je, koľko to je, koľko sú, koľko je to, koľko činí, koľko stojí, koľko bude, koľko, preveď, previesť, prevod, prepočítať, prepočítaj, prepočet, premeň, premeniť, spočítaj, vypočítaj, vypočítať, prosím, prosím ťa, to, kolko, je, sú, činí
+silent: vo, koľko je, koľko to je, koľko sú, koľko je to, koľko činí, koľko stojí, koľko bude, koľko, preveď, previesť, prevod, prepočítať, prepočítaj, prepočet, premeň, premeniť, spočítaj, vypočítaj, vypočítať, prosím, prosím ťa, to, kolko, je, sú, činí, kurz, výmenný kurz, menový kurz, aktuálny kurz, kurz dnes
 # --- words of rules
 per: za, na, v, per, za každý, za každú
 per-after: -
@@ -8,7 +8,7 @@ for: za, na, počas, cez, pre
 for-after: -
 over: za, počas, na
 in: je v, je ve, v, vo, je, sú, to je, to sú, má, majú, sa rovná, rovná sa, činí, vyjadrené v, je vo
-to: na, do
+to: na, do, ku
 into: -
 of: z, zo, od
 of-after: -
@@ -42,11 +42,19 @@ between: medzi
 and: a, i, aj, a tiež
 until: do, až do, zostáva do, zostava do, ostáva do, je do
 until-after: -
+out-of: -
+share: koľko percent je, koľko percent tvorí, koľko percent
+share-of: koľko percent z, koľko percent zo
+share-after: -
+percent-change: percentuálna zmena, zmena v percentách, percentuálny nárast, percentuálny pokles
+rate: kurz, výmenný kurz, menový kurz, aktuálny kurz, kurz dnes
 base: základ, so základom, v sústave
 radix 16: šestnástkovo, šestnástkový, šestnástkové, šestnástkovej sústave, hexadecimálne, hexadecimálny
 radix 2: dvojkovo, dvojkový, dvojkové, dvojkovej sústave, binárne, binárny
 radix 8: osmičkovo, osmičkový, osmičkové, osmičkovej sústave
 radix 10: desiatkovo, desiatkový, desiatkové, desiatkovej sústave
+roman: rímske číslice, rímskymi číslicami, rímskych čísliciach, rímske čísla
+fraction: zlomok, zlomkom, tvare zlomku
 decimal-mark: celá, celých, celé, čiarka
 # --- dates and times
 ordinal: .
@@ -100,6 +108,9 @@ this: tento, táto, toto, túto, tohto
 next: budúci, budúca, budúcu, budúce, ďalší, ďalšiu, ďalšie, najbližší, najbližšiu, nasledujúci, nasledujúcu
 last: minulý, minulá, minulé, minulú, minulého
 place-ending: ze>ha, ciach>ce, ach>y, iach>e, ách>y, och>e, och>y, e>a, e>o, e>, y>a, a>, a>o, u>o, u>, i>, i>ť, i>a, ni>eň, ne>eň, i>ň, ci>ec, ca>ec, ej>á, ej>a, om>ý, ého>ý, om>o, om>e
+which-weekday: deň v týždni, aký deň v týždni je, aký deň v týždni, aký deň je, ktorý deň je, aký deň bol, aký deň bude, aký deň
+which-weekday-today: dnešný dátum, dátum dnes, aký je dnes deň, koľkého je dnes, aký je dnes dátum, čo je dnes za deň
+zone-difference: časový rozdiel medzi, časový rozdiel
 place Washington D.C.: Washington
 place Bratislava: Bratislava, Blava, Slovensko, bratislavského, slovenského, stredoeurópskeho, SEČ, Slovensku
 place Kosice: Košice, Košiciach, Košíc
@@ -183,6 +194,8 @@ function sum: súčet
 function min: minimum z, minimum
 function max: maximum z, maximum
 function factorial: faktoriál z, faktoriál čísla
+function lcm: najmenší spoločný násobok, NSN
+function gcd: najväčší spoločný deliteľ, NSD
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktoriál

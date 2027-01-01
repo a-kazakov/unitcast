@@ -9,6 +9,9 @@ internal class FunctionWord(val end: Int, val span: Span, private val name: Func
     val function = name.function
     val isSign: Boolean get() = name.isSign
 
+    /** Whether any number of values may follow the name. */
+    val takesList: Boolean get() = function.signature.arity == null
+
     /** The last argument if it is not among the others. */
     val lastArgument: Operand? get() = index ?: name.lastArgument?.let { Operand.number(it, span) }
 

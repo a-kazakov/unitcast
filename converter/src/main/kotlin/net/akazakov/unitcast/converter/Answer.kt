@@ -3,6 +3,7 @@ package net.akazakov.unitcast.converter
 import net.akazakov.unitcast.evaluator.Scalar
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.tree.NamedZone
+import net.akazakov.unitcast.parser.core.tree.Notation
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import java.time.Instant
 import java.time.ZonedDateTime
@@ -42,12 +43,17 @@ public sealed interface Answer {
 
     public class Digits(public val value: Fraction, public val radix: Int) : Answer
 
+    /** A number that the [notation] has a form for. */
+    public class Written(public val value: Fraction, public val notation: Notation) : Answer
+
     /** What the clocks of a [zone] show. */
     public class LocalTime(
         public val at: ZonedDateTime,
         public val zone: NamedZone,
         /** Whether it is a whole day, without a time. */
         public val isDay: Boolean,
+        /** Whether the name of the weekday is part of it. */
+        public val isNamed: Boolean = false,
     ) : Answer
 
     /** The time until a moment, or, if it is negative, since then. Zero days are the current day. */

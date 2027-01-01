@@ -25,6 +25,8 @@
 15:00 за Токіо | December 31, 2026, 15:00 Tokyo
 завтра о 15:00 за Києвом | December 31, 2026, 15:00 Kyiv
 18:00 за київським часом у Лондоні | December 30, 2026, 18:00 Kyiv → London, United Kingdom
+котра година в Нью-Йорку | December 30, 2026, 19:00 Luxembourg → New York
+котра година у Львові | December 30, 2026, 19:00 Luxembourg → Lviv
 котра зараз година у Варшаві | December 30, 2026, 19:00 Luxembourg → Warsaw
 через 3 дні | December 30, 2026 + 3 days
 3 дні тому | December 30, 2026 − 3 days
@@ -92,7 +94,14 @@
 знижка 20% на 80 | 80 − 20% × 80
 знижка 20% від 80 | 80 − 20% × 80
 80 зі знижкою 20% | 80 × (100 − 20)%
+5 мг на 1 кг | 5 milligrams ÷ 1 kilogram
 5kk грн | 5 000 000 UAH
+скільки відсотків становить 20 від 80 | 20 ÷ 80 → %
+який день тижня 4 липня 2027 | July 4, 2027 → day of the week
+який сьогодні день тижня | December 30, 2026 → day of the week
+курс долара | 1 USD
+2026 римськими цифрами | 2026 → Roman numerals
+скільки днів у 2028 році | January 1, 2029 − January 1, 2028 → days
 10 грн | 10 UAH
 3 м на 4 м | 3 meters × 4 meters
 4 години по 200 гривень за годину | 4 hours × 200 UAH/hour
