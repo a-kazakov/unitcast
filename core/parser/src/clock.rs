@@ -679,7 +679,8 @@ impl Reader<'_> {
             && previous.is_none_or(|w| w.token.value().is_none());
         let elapsed = open
             && !day_adjacent
-            && (self.clocks == ClockReading::Elapsed && ambiguous
+            && (matches!(self.clocks, ClockReading::ElapsedFrom(first) if start.start >= first)
+                && ambiguous
                 || hour >= 24
                 || slash
                 || self.word().is_some_and(|w| w.multiplies())
@@ -736,8 +737,8 @@ impl Reader<'_> {
         if open && !day_adjacent {
             value.clock_seconds = Some(Box::new(seconds.unwrap_or_default()));
         }
-        if ambiguous {
-            self.clocks = ClockReading::Ambiguous;
+        if ambiguous && self.clocks == ClockReading::Moment {
+            self.clocks = ClockReading::Ambiguous(start.start);
         }
         // With a place already named before the clock, the place
         // after it is a destination outside the clock's source span.
@@ -775,6 +776,9 @@ impl Reader<'_> {
             self.penalty = self.penalty.saturating_sub(crate::weights::CLOCK_TIE);
         }
         value.shifted = (1..12).contains(&shift);
+        if value.shifted {
+            self.clocks = ClockReading::Shifted;
+        }
 
         value.explicit_half = before.is_some();
         Ok(Some(value))

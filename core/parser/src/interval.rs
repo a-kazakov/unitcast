@@ -1,5 +1,11 @@
 //! Completing missing clock fields is limited to ranges.
-use crate::{algebra::*, clock::clock, grammar::Reader, search::Result, *};
+use crate::{
+    algebra::*,
+    clock::clock,
+    grammar::{ClockReading, Reader},
+    search::Result,
+    *,
+};
 use Production::*;
 use jiff::civil::{Date, DateTime};
 use unitcast_number::{ToPrimitive, integer};
@@ -202,12 +208,10 @@ impl Reader<'_> {
             .dimension
             .clone();
         // A break is subtracted from a completed duration, regardless
-        // of parentheses. A clock with an explicit anchor can also
+        // of parentheses. A clock with a zone destination can also
         // take a duration as its second operand.
         let elapsed = operator == Operator::Subtract && left.shape.dim == duration
-            || operator == Operator::Add
-                && left.moment()
-                && (left.clock_seconds.is_none() || self.zone_follows());
+            || operator == Operator::Add && left.moment() && self.zone_follows();
         if elapsed
             && let Expr::Time(time, None) = &right.node.kind
             && let Some(seconds) = right.clock_seconds.take()
@@ -239,6 +243,12 @@ impl Reader<'_> {
             } else {
                 left = self.resolve_time(left)?;
                 right = self.resolve_time(right)?
+            }
+            // A later break can require elapsed fields. Its reading must
+            // leave both endpoints of a completed interval intact.
+            if matches!(self.clocks, ClockReading::Ambiguous(first) if first >= span.start && first < span.end)
+            {
+                self.clocks = ClockReading::Moment;
             }
             Shape::quantity(duration)
         } else if matches!(operator, Operator::Add | Operator::Subtract)

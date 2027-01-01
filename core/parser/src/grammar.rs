@@ -25,8 +25,9 @@ impl WordAt<'_> {
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) enum ClockReading {
     Moment,
-    Ambiguous,
-    Elapsed,
+    Ambiguous(usize),
+    ElapsedFrom(usize),
+    Shifted,
 }
 
 pub(crate) struct Reader<'a> {
@@ -137,18 +138,9 @@ impl<'a> Reader<'a> {
         }
         // A bare clock can measure elapsed time. Only retry if one
         // was actually read and the enclosing expression failed.
-        // A shifted hour marker fixes the clock reading of a range.
-        if self.clocks == ClockReading::Ambiguous
-            && !self.words.iter().any(|word| {
-                word.alt.shifted
-                    || word
-                        .alt
-                        .roles()
-                        .any(|role| matches!(role, (ClockPrefix | ClockSuffix, Some(1..12))))
-            })
-        {
+        if let ClockReading::Ambiguous(start) = self.clocks {
             let mut other = Self::new(self.parser, self.query, self.words.clone());
-            other.clocks = ClockReading::Elapsed;
+            other.clocks = ClockReading::ElapsedFrom(start);
             if let Ok(result) = other.read_sentence() {
                 self.literal_units = other.literal_units;
                 return Ok(result);
