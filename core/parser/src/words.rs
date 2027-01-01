@@ -1,4 +1,5 @@
 //! Prepare a bounded list of lexical alternatives before looking at dimensions.
+use unitcast_number::One;
 use crate::{
     lexicon::{Sense, Weights, Word},
     tokens::key,
@@ -14,6 +15,7 @@ pub(crate) struct Alternative {
     pub reading: Option<Reading>,
     pub cost: i32,
     pub shifted: bool,
+    pub multiple: bool,
     pub languages: BTreeSet<String>,
 }
 
@@ -78,9 +80,23 @@ impl Parser {
                     if known || !found.is_empty() {
                         if n > 1
                             && found.is_empty()
+                            && group.get(1).is_some_and(|w| w.space)
+                            && !phrases.is_empty()
+                            && self.words.get(&folded_key(&first.text)).is_some_and(|w| {
+                                w.iter()
+                                    .any(|x| matches!(x.sense, Sense::Role(Production::Target, _)))
+                            })
+                            && group.get(1..).is_some_and(|tail| {
+                                self.entries(&folded_key(&key(tail))).next().is_some()
+                            })
+                        {
+                            continue;
+                        }
+                        if n > 1
+                            && found.is_empty()
                             && !self.words.contains_key(&folded)
                             && !self.entries(&folded).any(|(_, s)| {
-                                (!s.case_sensitive || s.text == text)
+                                (!s.case_sensitive || phrase_key(&s.text) == text)
                                     && (s.written_after
                                         || rest.get(n).is_some_and(|t| t.value().is_some()))
                             })
@@ -168,6 +184,26 @@ impl Parser {
                 .last()
                 .is_some_and(|t: &Term| t.token.value().is_some());
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
+            let next = phrases.get(i.saturating_add(1));
+            for option in &mut options {
+                if let Some(spelling) = option.unit.and_then(|i| self.data.spellings.get(i))
+                    && !spelling.reading.count.is_one()
+                {
+                    option.cost = option.cost.saturating_sub(500);
+                }
+                if option.uses.iter().any(|s| matches!(s, Sense::Function(_)))
+                    && next.is_some_and(|p| p.token.text == "(")
+                {
+                    option.cost = option.cost.saturating_sub(3100);
+                }
+                if option.uses.iter().any(
+                    |s| matches!(s,Sense::Scale(n) if n.stands_alone && n.text==phrase.token.text),
+                ) && !phrase.token.space
+                {
+                    option.cost = option.cost.saturating_sub(200);
+                }
+            }
+            options.sort_by_key(|o| o.cost);
             if options.is_empty() && phrase.token.kind == TokenKind::Word {
                 let remainder = key(tokens
                     .iter()
@@ -311,7 +347,11 @@ impl Parser {
                     points,
                     Alternative {
                         uses: vec![Sense::Role(Production::Ignore, None)],
-                        cost: if uses.is_empty() { 0 } else { 20_000 },
+                        cost: if uses.is_empty() && unit_count == 0 {
+                            0
+                        } else {
+                            20_000
+                        },
                         ..Default::default()
                     },
                 ));
@@ -319,7 +359,9 @@ impl Parser {
             if uses.is_empty() {
                 continue;
             }
-            let is_function = uses.iter().any(|s| matches!(s, Sense::Function(_)));
+            let is_function = uses
+                .iter()
+                .any(|s| matches!(s, Sense::Function(_) | Sense::Suffix(_)));
             let is_word = uses
                 .iter()
                 .any(|s| matches!(s, Sense::Number(_) | Sense::Scale(_)));
@@ -342,7 +384,11 @@ impl Parser {
             {
                 3000
             } else if unit_count > 0 && is_word && after_number {
-                180
+                if uses.iter().any(|s| matches!(s, Sense::Scale(_))) {
+                    180
+                } else {
+                    400
+                }
             } else {
                 0
             };
@@ -373,6 +419,7 @@ impl Parser {
                         points,
                         Alternative {
                             uses: senses.to_vec(),
+                            multiple: true,
                             reading: Some(id.clone()),
                             languages: languages.clone(),
                             cost,

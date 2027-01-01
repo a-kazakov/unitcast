@@ -16,6 +16,9 @@ fn apply(f: &Facts) -> Action {
     if f.left_moment || f.right_moment || f.right_plain && !f.right_rate {
         return Reject;
     }
+    if f.left_rate && f.right_rate && f.numerator && f.denominator {
+        return Reject;
+    }
     if f.left_rate && !f.right_rate {
         if f.reverse_numerator && f.reverse_exact_above {
             return ReverseDivide;

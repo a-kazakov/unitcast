@@ -39,10 +39,7 @@ impl Reader<'_> {
                     .at
                     .checked_sub(1)
                     .and_then(|i| self.words.get(i))
-                    .is_some_and(|w| {
-                        w.alt.unit.is_some()
-                            || w.alt.uses.iter().any(|s| matches!(s, Sense::Function(_)))
-                    })
+                    .is_some_and(|w| w.alt.unit.is_some())
             {
                 return Ok(None);
             }
@@ -83,8 +80,8 @@ impl Reader<'_> {
         self.at = self.at.saturating_add(3);
         self.binary(
             Operator::Divide,
-            Value::number(x.clone(), span),
-            Value::number(y.clone(), rhs.token.span),
+            Value::number(x.clone(), span.union(rhs.token.span)),
+            Value::number(y.clone(), span.union(rhs.token.span)),
         )
         .map(Some)
     }
@@ -160,7 +157,10 @@ impl Reader<'_> {
                 self.at = saved
             }
         }
-        while words {
+        loop {
+            if !words {
+                break;
+            }
             let saved = self.at;
             let conjunction = self.has(|r| matches!(r, TargetList));
             if conjunction
@@ -211,10 +211,18 @@ impl Reader<'_> {
                 } else {
                     Fraction::one()
                 };
+                let mut range = if conjunction {
+                    w.token.span
+                } else {
+                    span.union(w.token.span)
+                };
+                if self.has(|r| matches!(r, ImpliedOne)) {
+                    range = range.union(self.span())
+                }
                 let ratio = self.binary(
                     Operator::Divide,
-                    Value::number(numerator, span),
-                    Value::number(n, w.token.span),
+                    Value::number(numerator, range),
+                    Value::number(n, range),
                 )?;
                 value = if conjunction {
                     self.binary(Operator::Add, value, ratio)?
@@ -335,8 +343,22 @@ impl Reader<'_> {
                 .at
                 .checked_sub(2)
                 .and_then(|i| self.words.get(i))
-                .is_some_and(|n| n.alt.unit.is_some());
+                .is_some_and(|n| {
+                    n.alt
+                        .unit
+                        .and_then(|i| self.parser.data.spellings.get(i))
+                        .is_some_and(|u| u.written_before)
+                });
             if suffix.stands_alone || next || prefix {
+                if self.word().is_some_and(|w| w.space)
+                    && self
+                        .parser
+                        .entries(&folded_key(&suffix.text))
+                        .next()
+                        .is_some()
+                {
+                    self.penalty = self.penalty.saturating_add(3000)
+                }
                 self.step();
                 value = Value::number(
                     value.node.folded().unwrap_or_default().mul(&suffix.factor),

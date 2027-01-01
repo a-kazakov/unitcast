@@ -371,7 +371,7 @@ impl Reader<'_> {
             let Some(n) = value.node.folded() else {
                 return Err(incompatible(span));
             };
-            value = Value::number(n.mul(count), span);
+            value = Value::number(n.mul(count), value.span());
         }
         value.shifted = self
             .words
@@ -413,11 +413,7 @@ impl Reader<'_> {
             return self.moment_operation(operator, l, r);
         }
         let add = matches!(operator, Operator::Add | Operator::Subtract);
-        if operator == Operator::Subtract
-            && (l.shifted != r.shifted)
-            && matches!(l.node.kind, Expr::Quantity(..))
-            && matches!(r.node.kind, Expr::Quantity(..))
-        {
+        if operator == Operator::Subtract && (l.shifted != r.shifted) {
             return Err(incompatible(span));
         }
         if operator == Operator::Subtract && l.shifted_prefix && r.shifted_prefix {
@@ -429,7 +425,9 @@ impl Reader<'_> {
             return Err(incompatible(span));
         }
         if add && r.kind() == Kind::Percent && l.kind() != Kind::Percent {
-            if l.weight.saturating_mul(2) > 4096 {return Err(error(Reason::TooComplex,span))}
+            if l.weight.saturating_mul(2) > 4096 {
+                return Err(error(Reason::TooComplex, span));
+            }
             if l.shape.point {
                 return Err(incompatible(span));
             }
@@ -486,10 +484,15 @@ impl Reader<'_> {
                 let mut kept: Vec<UnitFactor> = Vec::new();
                 for f in units {
                     let dim = self.parser.data.units.get(&f.id).map(|u| &u.dimension);
-                    if let Some(i) = kept.iter().position(|a| {
+                    let matching = |a: &UnitFactor| {
                         a.exponent == f.exponent.saturating_neg()
                             && self.parser.data.units.get(&a.id).map(|u| &u.dimension) == dim
-                    }) {
+                    };
+                    if let Some(i) = kept
+                        .iter()
+                        .position(|a| a.id == f.id && matching(a))
+                        .or_else(|| kept.iter().position(matching))
+                    {
                         kept.remove(i);
                     } else {
                         kept.push(f)
@@ -501,6 +504,7 @@ impl Reader<'_> {
         let mut result = Value::new(Expr::Binary(operator, l.node, r.node), span, shape)
             .sized(l.height.max(r.height), l.weight.saturating_add(r.weight))?;
         result.units = units;
+        result.whole_day = add && l.whole_day && r.whole_day;
         Ok(result)
     }
     pub fn apply(&mut self, action: Action, mut left: Value, mut right: Value) -> Result<Value> {
@@ -553,8 +557,11 @@ impl Reader<'_> {
                 for unit in &mut below {
                     unit.exponent = unit.exponent.saturating_neg()
                 }
+                let hidden = right.shape.hidden.clone();
                 right = self.per_unit(right, below)?;
-                Operator::Multiply
+                let mut product = self.binary(Operator::Multiply, left, right)?;
+                product.shape.hidden = hidden;
+                return Ok(product);
             }
             Join => {
                 let below = right.units.split_off(1.min(right.units.len()));
@@ -609,6 +616,14 @@ impl Reader<'_> {
             Range => return self.range(left, right),
             CombineMoment => return self.combine_moment(left, right),
         };
-        self.binary(operator, left, right)
+        let keep_rate = left.shape.rate()
+            && right.shape.rate()
+            && matches!(operator, Operator::Multiply | Operator::Divide);
+        let below = left.shape.below.clone();
+        let mut value = self.binary(operator, left, right)?;
+        if keep_rate && value.shape.dim.is_none() && value.shape.below.is_empty() {
+            value.shape.below = below;
+        }
+        Ok(value)
     }
 }

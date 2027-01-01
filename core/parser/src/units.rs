@@ -47,6 +47,9 @@ impl<'a> Reader<'a> {
             }
             let span = self.span();
             let entry = self.unit().ok_or_else(|| self.failure(Reason::Syntax))?;
+            if target && self.word().is_some_and(|w| w.alt.shifted) {
+                return Err(self.failure(Reason::Syntax));
+            }
             self.step();
             if !entry.reading.count.is_one() {
                 if !list.is_empty() || inverted || target {
@@ -282,12 +285,16 @@ impl<'a> Reader<'a> {
                         error(Reason::Syntax, before)
                     });
                 }
-                if !list.iter().any(|entry| {
+                if let Some(existing) = list.iter_mut().find(|entry| {
                     entry
                         .iter()
                         .map(|u| (&u.id, u.exponent))
                         .eq(next.iter().map(|u| (&u.id, u.exponent)))
                 }) {
+                    for (first, last) in existing.iter_mut().zip(&next) {
+                        first.span = first.span.union(last.span)
+                    }
+                } else {
                     list.push(next)
                 }
                 if list.len() > 32 {
@@ -337,6 +344,28 @@ impl<'a> Reader<'a> {
                 };
                 let first = entries.first().ok_or_else(|| incompatible(span))?;
                 let mut shape = self.parser.shape(first);
+                if !shape.below.is_empty() {
+                    let mut above = first.iter().filter(|u| u.exponent > 0);
+                    let repeats = above.next().is_some_and(|u| {
+                        above.next().is_none()
+                            && value.units.iter().any(|v| v.id == u.id && v.exponent > 0)
+                            && self.parser.data.units.get(&u.id).is_some_and(|x| {
+                                self.parser.usual_denominators.contains(&x.dimension)
+                            })
+                    });
+                    let variable = first.iter().any(|u| {
+                        u.exponent < 0
+                            && self
+                                .parser
+                                .data
+                                .units
+                                .get(&u.id)
+                                .is_some_and(|x| x.standard.is_some())
+                    });
+                    if repeats || variable {
+                        self.penalty = self.penalty.saturating_add(800)
+                    }
+                }
                 if value.plain() && shape.dim.is_none() && shape.below.is_empty() {
                     let point = Span {
                         start: value.span().end,
@@ -357,7 +386,10 @@ impl<'a> Reader<'a> {
                         .cloned()
                         .collect();
                     let dim = self.parser.shape(&below).dim;
-                    if !below.is_empty() && value.shape.dim == shape.dim.product(&dim) {
+                    if !value.plain()
+                        && !below.is_empty()
+                        && value.shape.dim == shape.dim.product(&dim)
+                    {
                         for entry in entries.iter_mut() {
                             entry.extend(below.clone())
                         }

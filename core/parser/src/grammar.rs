@@ -20,6 +20,7 @@ pub(crate) struct Reader<'a> {
     pub grouped: usize,
     pub as_exponent: bool,
     pub range_start: bool,
+    pub pending_sum: Option<Dimension>,
 }
 
 impl<'a> Reader<'a> {
@@ -35,6 +36,7 @@ impl<'a> Reader<'a> {
             grouped: 0,
             as_exponent: false,
             range_start: false,
+            pending_sum: None,
         }
     }
     pub fn get(&self, n: usize) -> Option<WordAt<'a>> {
@@ -133,7 +135,7 @@ impl<'a> Reader<'a> {
             value = self.resolve_time(value)?
         }
         let count = if value.plain() {
-            1
+            0
         } else if self.parser.dimensions.contains(&value.shape.dim)
             || value.kind() != Kind::Quantity
         {
@@ -189,6 +191,9 @@ impl<'a> Reader<'a> {
         let mut left = self.primary()?;
         let mut pending_sides = Vec::new();
         while let Some(w) = self.word() {
+            if w.alt.multiple && matches!(left.node.kind, Expr::Convert(..)) && !left.grouped {
+                return Err(self.failure(Reason::Syntax));
+            }
             if min <= PHRASE
                 && left.discount
                 && (self.starts_value() || self.has(|p| matches!(p, Infix(..) | DecreaseMark)))
@@ -274,7 +279,17 @@ impl<'a> Reader<'a> {
                     || self.has(|p| matches!(p, Production::Target)) && self.next_target())
             {
                 self.step();
-                self.penalty = self.penalty.saturating_sub(12);
+                if w.alt.multiple {
+                    if matches!(left.node.kind, Expr::Convert(..)) {
+                        return Err(error(Reason::Syntax, w.token.span));
+                    }
+                    self.penalty = self
+                        .penalty
+                        .saturating_sub(4500)
+                        .saturating_add(w.token.span.start.min(100) as i32);
+                } else {
+                    self.penalty = self.penalty.saturating_sub(500)
+                }
                 left = self.target(left, true)?;
                 continue;
             }
@@ -318,7 +333,12 @@ impl<'a> Reader<'a> {
                     left = self.per_unit(left, list)?;
                     continue;
                 }
+                let pending = self.pending_sum.take();
+                if precedence == SUM && !left.plain() {
+                    self.pending_sum = Some(left.shape.dim.clone())
+                }
                 let rhs = self.expression(precedence.saturating_add(1))?;
+                self.pending_sum = pending;
                 let span = left.span().union(self.previous());
                 left = self.binary(operator, left, rhs).map_err(|mut e| {
                     if e.reason == Reason::IncompatibleUnits {
@@ -366,10 +386,21 @@ impl<'a> Reader<'a> {
                 }
             });
             if let Some((level, right, apply)) = operation {
-                if level < min {
+                if level < min
+                    || level == PRODUCT
+                        && !left.moment()
+                        && self.pending_sum.as_ref() == Some(&left.shape.dim)
+                        && w.alt.has(|r| matches!(r, Lasting | LeadingRate))
+                {
                     break;
                 }
                 self.step();
+                if w.alt.multiple
+                    && self.unit().is_some()
+                    && self.get(1).is_none_or(|n| n.token.value().is_none())
+                {
+                    return Err(self.failure(Reason::Syntax));
+                }
                 let mut rhs = if w.alt.has(|r| matches!(r, Lasting))
                     && self.unit().is_some()
                     && self.get(1).is_none()
@@ -398,9 +429,11 @@ impl<'a> Reader<'a> {
                         || !facts.cancels)
                     && (self.is("/") || self.has(|p| matches!(p, JoinUnits)))
                     && !facts.right_plain
-                    && self
-                        .get(1)
-                        .is_some_and(|w| w.token.value().is_some() || w.token.text == "(")
+                    && self.get(1).is_some_and(|w| {
+                        w.token.value().is_some()
+                            || w.alt.number_word().is_some()
+                            || w.token.text == "("
+                    })
                 {
                     let save = self.at;
                     self.step();
@@ -418,12 +451,22 @@ impl<'a> Reader<'a> {
                         self.at = save
                     }
                 }
-                if facts.cancels || facts.reverse_cancels {
+                if !w.alt.multiple
+                    && (facts.cancels || facts.reverse_cancels)
+                    && (w.alt.has(|p| matches!(p, LeadingRate))
+                        || !self.word().is_some_and(|t| t.alt.multiple))
+                {
                     self.penalty = self.penalty.saturating_sub(3000)
+                }
+                if facts.right_written
+                    && self.word().is_some_and(|t| t.alt.multiple)
+                    && w.alt.has(|p| matches!(p, Lasting))
+                {
+                    self.penalty = self.penalty.saturating_add(200)
                 }
                 let action = apply(&facts);
                 if w.alt.has(|p| matches!(p, Sides)) {
-                    if facts.same && facts.side && !facts.left_plain {
+                    if facts.right_plain || facts.same && facts.side && !facts.left_plain {
                         self.penalty = self.penalty.saturating_sub(180);
                     }
                     if facts.right_plain
@@ -480,7 +523,17 @@ impl<'a> Reader<'a> {
                     break;
                 }
                 self.step();
-                self.penalty = self.penalty.saturating_sub(12);
+                if w.alt.multiple {
+                    if matches!(left.node.kind, Expr::Convert(..)) {
+                        return Err(error(Reason::Syntax, w.token.span));
+                    }
+                    self.penalty = self
+                        .penalty
+                        .saturating_sub(4500)
+                        .saturating_add(w.token.span.start.min(100) as i32);
+                } else {
+                    self.penalty = self.penalty.saturating_sub(500)
+                }
                 left = self.target(left, true)?;
                 continue;
             }
@@ -727,8 +780,10 @@ impl<'a> Reader<'a> {
         } else {
             return Err(self.failure(Reason::Syntax));
         };
-        let mut implicit =
-            !grouped && matches!(value.node.kind, Expr::Number(..) | Expr::Constant(_));
+        let mut implicit = !grouped
+            && (matches!(value.node.kind, Expr::Number(..) | Expr::Constant(_))
+                || matches!(value.node.kind, Expr::Call(..))
+                    && !word.token.text.chars().any(char::is_alphanumeric));
         value = self.postfix(value)?;
         if self.as_exponent {
             return Ok(value);
@@ -919,7 +974,22 @@ impl<'a> Reader<'a> {
             if !unary(f.function) && index.is_none() && f.last_argument.is_none() {
                 return Err(error(Reason::Syntax, span));
             }
-            args.push(self.expression(UNARY)?)
+            if !f.phrase.chars().any(char::is_alphanumeric)
+                && self.word().is_some_and(|w| {
+                    w.token.value().is_some()
+                        || w.alt
+                            .uses
+                            .iter()
+                            .any(|s| matches!(s, Sense::Constant(_) | Sense::Function(_)))
+                })
+            {
+                let old = self.as_exponent;
+                self.as_exponent = true;
+                args.push(self.expression(POWER)?);
+                self.as_exponent = old
+            } else {
+                args.push(self.expression(UNARY)?)
+            }
         }
         if let Some(last) = index {
             args.push(last)
