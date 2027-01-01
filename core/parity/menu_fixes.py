@@ -4,6 +4,24 @@ from copy import deepcopy
 import re
 from known import prefix
 from shared_symbols import shared
+from case_alias import aliases, case_alias
+from equivalent_buttons import classify_button
+
+
+def cancelled_rate(old, selected, others):
+    """A printed price times a quantity of its denominator yields money."""
+    units = old["units"]
+    if len(units) != 2 or " × " not in old["parsed"]["text"]:
+        return False
+    price, quantity = units
+    key = old["answers"][0]["key"]
+    return (
+        re.fullmatch(r"[A-Z]{3}", key or "")
+        and price == key + "/" + quantity
+        and selected == "1*" + quantity + "^1"
+        and others
+        == {"liter": {"1*liter^-1"}, "kilogram": {"1*kilometer^1"}}.get(quantity)
+    )
 
 
 def correction(req, a, b):
@@ -59,9 +77,24 @@ def correction(req, a, b):
             )
         ):
             pass
+        elif cancelled_rate(a, selected, others):
+            pass
+        elif (
+            (selected, token) == ("1*foot^1", "ft")
+            and others == {"1*HUF^1"}
+            and "foot^2/gallon" in a["units"]
+            and a["answers"][0]["key"] == "foot^2"
+        ):
+            pass
         elif (
             selected == "1*meter^1"
-            and others == {"1*minute^1"}
+            and "1*minute^1" in others
+            and others - {"1*minute^1"}
+            <= {
+                aliases[c, token]
+                for c in req.get("active", [])
+                if (c, token) in aliases
+            }
             and re.search(r"(?:min/km|m/s|m²|m\^2)", text)
         ):
             pass
@@ -100,4 +133,10 @@ def correction(req, a, b):
             fixed["history"].split("\t")[:2] + fixed["readings"]
         )
         changed = True
-    return changed and (fixed == b or prefix(req, fixed, b) or shared(req, fixed, b))
+    return changed and (
+        fixed == b
+        or prefix(req, fixed, b)
+        or shared(req, fixed, b)
+        or case_alias(req, fixed, b)
+        or classify_button(req, fixed, b)
+    )

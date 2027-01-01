@@ -218,6 +218,7 @@ def candidates(source):
     from shared_symbols import shared
     from known import lang_order
     from equivalent_dates import button_candidates
+    from menu_fixes import correction
 
     for _, request, old, new in changes(
         source, lambda _, kind, fields: any(k.startswith(".buttons") for k in fields)
@@ -229,6 +230,10 @@ def candidates(source):
             # then check that row with the corrected evidence.
             translated = {**new, "buttons": old.get("buttons")}
             if shared(request, old, translated) or lang_order(request, old, translated):
+                old = translated
+        if old.get("menus") != new.get("menus"):
+            translated = {**new, "buttons": old.get("buttons")}
+            if correction(request, old, translated):
                 old = translated
         yield request, old, new
     yield from button_candidates(source)

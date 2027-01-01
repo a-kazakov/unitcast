@@ -1011,3 +1011,34 @@ fn a_rate_word_can_change_from_multiplication_to_division_with_the_unit() {
         assert_eq!(e.answer(text, &r).parsed.unwrap().text, relation);
     }
 }
+
+#[test]
+fn cancelling_a_written_price_does_not_offer_an_unrelated_denominator() {
+    for (language, text, old_alternative, amount) in [
+        ("ka", "3 ლარი ლიტრზე * 40 ლიტრი", "1*liter^-1", "GEL"),
+        ("my", "တစ်ကီလိုကို ၃၀၀၀ ကျပ် * ၅ ကီလို", "1*kilometer^1", "MMK"),
+    ] {
+        let e = engine(&[language], "en");
+        let value = e.answer(text, &request("en"));
+        assert_eq!(value.answers[0].key.as_deref(), Some(amount), "{text}");
+        assert!(
+            !value
+                .menus
+                .iter()
+                .flat_map(|m| &m.options)
+                .any(|o| o.reading == old_alternative),
+            "{text}: {:?}",
+            value.menus
+        );
+    }
+    let e = engine(&["en", "hu"], "en");
+    let value = e.answer("3 gallons at 350 sq ft/gallon", &request("en"));
+    assert_eq!(value.answers[0].key.as_deref(), Some("foot^2"));
+    assert!(
+        !value
+            .menus
+            .iter()
+            .flat_map(|m| &m.options)
+            .any(|o| o.reading == "1*HUF^1")
+    );
+}

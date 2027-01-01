@@ -66,7 +66,11 @@ def restricted(req, a, b):
         bad = {
             aliases[c, token] for c in req.get("active", []) if (c, token) in aliases
         }
-        if not bad or menu["selected"] not in ("1*meter^1", "1*kilometer^1"):
+        eligible = {
+            "m": {"1*meter^1", "1*minute^1"},
+            "km": {"1*kilometer^1"},
+        }.get(token, set())
+        if not bad or menu["selected"] not in eligible:
             predicted.append(menu)
             continue
         options = [o for o in menu["options"] if o["reading"] not in bad]
