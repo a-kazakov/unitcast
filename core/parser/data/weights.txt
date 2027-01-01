@@ -2,3 +2,10 @@
 # evidence in the written expression. Do not round fractional weights
 # before combining them with the number of factors.
 DIMENSION_COST 73.69656 f64
+
+# Calendar markers, clock phrases and zones.
+CLOCK_TIE 1
+PAIRED_RANGE 2
+INTERVAL_END 4500
+EXPLICIT_ZONE 5000
+CLOCK_MARKERS 2100

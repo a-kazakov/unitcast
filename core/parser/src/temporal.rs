@@ -159,7 +159,7 @@ impl Reader<'_> {
                 .map_err(|_| incompatible(self.from(start)))?;
             // A complete opening and closing pair outranks a place
             // or a leading rate with the same spelling.
-            self.penalty = self.penalty.saturating_sub(2);
+            self.penalty = self.penalty.saturating_sub(crate::weights::PAIRED_RANGE);
             result.node.span = self.from(start);
             return Ok(Some(result));
         }
@@ -189,7 +189,7 @@ impl Reader<'_> {
             // Prefer a day followed by a clock prefix over a city whose
             // name has the same spelling after accent folding.
             if self.has(|r| matches!(r, ClockPrefix)) {
-                self.penalty = self.penalty.saturating_sub(1);
+                self.penalty = self.penalty.saturating_sub(crate::weights::CLOCK_TIE);
             }
             let date = self
                 .now_at(&self.home())?
