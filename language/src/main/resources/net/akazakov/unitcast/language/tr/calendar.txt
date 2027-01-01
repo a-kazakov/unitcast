@@ -50,6 +50,7 @@ from-today -2: evvelsi gün
 before-noon: ÖÖ, AM
 after-noon: ÖS, PM
 date: {day} {month} {year}
+day: {date} {weekday}
 time: {half} {time}
 ahead year: {0} yıl sonra
 ahead day: {0} gün sonra

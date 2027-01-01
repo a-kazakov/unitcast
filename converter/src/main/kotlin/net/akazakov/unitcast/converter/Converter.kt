@@ -39,9 +39,11 @@ public class Converter(rates: ExchangeRates) {
 
             is Target.NumberBase -> listOf(Answer.Digits(value, form.radix))
 
+            is Target.Written -> listOf(Answer.Written(value, form.notation))
+
             null if amount.dimension.isNone -> listOf(Answer.Number(value))
 
-            is Target.Unit, is Target.Zone, Target.Timestamp, null ->
+            is Target.Unit, is Target.Zone, Target.Timestamp, Target.Day, null ->
                 UnitChoice(conversion, amount, value, request).answers()
         }
 }

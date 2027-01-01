@@ -49,6 +49,7 @@ from-today -2: kemarin dulu
 before-noon: AM
 after-noon: PM
 date: {day} {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: dalam {0} tahun
 ahead day: dalam {0} hari

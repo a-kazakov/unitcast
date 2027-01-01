@@ -50,6 +50,7 @@ from-today -2: προχθές
 before-noon: π.μ., π.μ, AM
 after-noon: μ.μ., μ.μ, PM
 date: {day} {month} {year}
+day: {weekday} {date}
 time: {time} {half}
 ahead year: one=σε {0} έτος;σε {0} έτη
 ahead day: one=σε {0} ημέρα;σε {0} ημέρες

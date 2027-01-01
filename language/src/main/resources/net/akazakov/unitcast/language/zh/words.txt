@@ -1,10 +1,10 @@
 # The Chinese words in both scripts. The header of ../common/words.txt explains the lines.
 moment: {date} {time}
-silent: 是, 等于, 等於, 多少, 几, 幾, 换算成, 換算成, 转换为, 轉換為, 转换成, 轉換成, 换成, 換成, 转成, 轉成, 换算, 換算, 兑换, 兌換, 兑, 兌, 的, 有, 有多少, 为, 為, 相当于, 相當於, 约, 約, 合, 请问, 請問, 是多少, 折合, 换, 換, 起, 之间, 之間, 还有, 還有, 还剩, 還剩
+silent: 是, 等于, 等於, 多少, 几, 幾, 换算成, 換算成, 转换为, 轉換為, 转换成, 轉換成, 换成, 換成, 转成, 轉成, 换算, 換算, 兑换, 兌換, 兑, 兌, 的, 有, 有多少, 为, 為, 相当于, 相當於, 约, 約, 合, 请问, 請問, 是多少, 折合, 换, 換, 起, 之间, 之間, 还有, 還有, 还剩, 還剩, 汇率, 匯率, 的汇率, 的匯率, 今日汇率, 今日匯率, 今天汇率, 实时汇率, 兑换汇率, 有几
 # --- words of rules
 per: 每, 每一
 per-after: -
-how-many: 多少, 几, 幾
+how-many: 多少, 几, 幾, 有多少, 有几
 for: 用, 行驶, 行駛, 开, 開, 跑, 走, 行走
 for-after: -
 over: -
@@ -44,11 +44,19 @@ between: -
 and: 又, 和, 零
 until: 到, 至, 距离, 距離, 距
 until-after: -
+out-of: -
+share: 是百分之几, 占百分之几, 百分之几, 是百分之多少, 百分之多少, 百分之幾, 是百分之幾
+share-of: -
+share-after: 的百分之几, 的百分之多少, 的百分之幾, 占比
+percent-change: 变化百分比, 百分比变化, 變化百分比, 涨幅, 涨跌幅, 變化率, 变化率
+rate: 汇率, 匯率, 的汇率, 的匯率, 今日汇率, 今日匯率, 今天汇率, 实时汇率, 兑换汇率
 base: 基数, 基數
 radix 16: 十六进制, 十六進制, 16进制, 16進制
 radix 2: 二进制, 二進制, 2进制, 2進制
 radix 8: 八进制, 八進制, 8进制, 8進制
 radix 10: 十进制, 十進制, 10进制, 10進制
+roman: 罗马数字, 羅馬數字, 罗马数字表示, 用罗马数字, 成罗马数字
+fraction: 分数, 分數, 分数形式, 用分数表示
 decimal-mark: 点, 點
 decimals-after 1: 百, 一百, 二百, 两百, 兩百, 三百, 四百, 五百, 六百, 七百, 八百, 九百, 千, 万, 萬, 亿, 億
 # --- dates and times
@@ -71,6 +79,9 @@ this: 这个, 這個, 本, 这, 這
 next: 下个, 下個, 下
 last: 上个, 上個, 上
 place-ending: -
+which-weekday: 星期几, 是星期几, 星期幾, 是星期幾, 周几, 是周几, 週幾, 礼拜几, 是礼拜几
+which-weekday-today: 今天日期, 今天的日期, 今天几号, 今天是几号, 今天星期几, 今天是星期几, 今天周几, 今天幾號, 今天星期幾, 今天是几月几日, 今天几月几号
+zone-difference: 时差, 時差
 place Beijing: 北京
 # --- arithmetic
 plus: 加, 加上
@@ -117,6 +128,8 @@ function sum: 总和, 總和, 求和
 function min: 最小值, 最小
 function max: 最大值, 最大
 function factorial: 阶乘, 階乘
+function lcm: 最小公倍数, 最小公倍數
+function gcd: 最大公约数, 最大公因數, 最大公因数, 最大公約數
 function-after sqrt: 的平方根, 平方根, 开平方, 開平方, 开方, 開方, 开根号, 開根號
 function-after cbrt: 的立方根, 立方根, 开立方, 開立方
 function-after factorial: 的阶乘, 的階乘, 阶乘, 階乘

@@ -48,6 +48,7 @@ from-today -1: kecha
 before-noon: AM
 after-noon: TK, PM
 date: {day}-{month}, {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: {0} yildan keyin
 ahead day: {0} kundan keyin

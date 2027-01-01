@@ -50,6 +50,7 @@ from-today -2: herenegun
 before-noon: AM
 after-noon: PM
 date: {year}(e)ko {month}ren {day}(a)
+day: {date}, {weekday}
 time: {time} {half}
 ahead year: {0} urte barru
 ahead day: {0} egun barru

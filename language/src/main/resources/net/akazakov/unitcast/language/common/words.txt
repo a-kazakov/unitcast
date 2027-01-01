@@ -22,6 +22,7 @@
 # plural category: the rule from CLDR for the numbers of this category.
 # date: how a date is written, with {day}, {year} and {month}, the name of the month, or {number}. time: the same for a time
 #        on a clock with twelve hours, with {time} and {half}, the half of the day. moment: the two together, with {date} and {time}.
+#        day: a date with its day of the week, with {date} and {weekday}.
 # place name: more names of the place with this English name.
 # place-ending: `ой>а` = a place may have the first ending in a query instead of the second one, which its name has.
 # latin: the language writes units with the international symbols of latin.txt.

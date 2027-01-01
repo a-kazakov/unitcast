@@ -1,5 +1,5 @@
 # The French words. The header of ../common/words.txt explains the lines.
-silent: combien de, combien, combien font, combien fait, c'est, convertir, le, les, la, avec une, avec un, avec, combien d', font, fait
+silent: combien de, combien, combien font, combien fait, c'est, convertir, le, les, la, avec une, avec un, avec, combien d', font, fait, calcule, calculer, s'il vous plaît, s'il te plaît, svp, stp, combien vaut, combien valent, quel est, quelle est, convertis, convertissez, taux de change, cours, taux de change du, cours du, cours de, taux de change aujourd'hui, cours du jour, représente, représentent
 # --- words of rules
 per: par, au, à la, à l', le, la, l'
 per-after: -
@@ -42,11 +42,19 @@ between: entre
 and: et, et le
 until: à, au, jusqu'à, jusqu'au
 until-after: -
+out-of: -
+share: quel pourcentage est, quel pourcentage représente, quel pourcentage représentent, quel pourcentage font, quel pourcentage, combien de pourcent, combien de pour cent
+share-of: quel pourcentage de, quel pourcentage des, quel pourcentage d'
+share-after: -
+percent-change: variation en pourcentage, évolution en pourcentage, variation en %, pourcentage de variation, augmentation en pourcentage, pourcentage d'augmentation, pourcentage de diminution, taux de variation
+rate: taux de change, cours, taux de change du, cours du, cours de, taux de change aujourd'hui, cours du jour
 base: base, en base
 radix 16: hexadécimal
 radix 2: binaire
 radix 8: octal
 radix 10: décimal
+roman: chiffres romains, chiffre romain, nombres romains, numération romaine, romain
+fraction: fraction, forme de fraction
 decimal-mark: virgule
 # --- dates and times
 ordinal: er, ère
@@ -67,6 +75,9 @@ this: ce, cette
 next: prochain, prochaine
 last: dernier, dernière
 place-ending: -
+which-weekday: jour de la semaine, quel jour de la semaine est, quel jour de la semaine, quel jour est, quel jour est le, quel jour tombe le, quel jour tombe, quel jour était le, quel jour
+which-weekday-today: date d'aujourd'hui, date du jour, quel jour sommes-nous, quel jour est-on, quel jour est-ce aujourd'hui, quel jour on est, quelle est la date d'aujourd'hui, on est quel jour, quelle date sommes-nous, la date d'aujourd'hui
+zone-difference: décalage horaire entre, décalage horaire, décalage entre, différence d'heure entre, différence horaire entre
 place London: Londres
 # --- arithmetic
 plus: plus
@@ -105,6 +116,8 @@ function sum: somme de, somme
 function min: minimum de
 function max: maximum de
 function factorial: factorielle de, factorielle
+function lcm: plus petit commun multiple de, plus petit commun multiple, ppcm de, ppcm
+function gcd: plus grand commun diviseur de, plus grand commun diviseur, pgcd de, pgcd
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorielle

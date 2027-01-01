@@ -1,5 +1,5 @@
 # The Amharic words. The header of ../common/words.txt explains the lines.
-silent: ስንት, ስንት ነው, ነው, ናቸው, ነዉ, ይሆናል, ይሆናሉ, ምን ያህል, ምን ያህል ነው, ቀይር, ቀይርልኝ, ይቀየር, አስላ, አስላልኝ, እባክህ, እባክዎ, ዋጋ, ዋጋው, ክፍያ, ደመወዝ, ደሞዝ, ያህል, ገደማ, አለ, አሉ, የ_, የ, ከ_, በ_, _ን, _ው, _ዉ, _ዎች, _ኡ, ከ, በ, የሚመጣው, የሚመጣዉ, መካከል
+silent: ስንት, ስንት ነው, ነው, ናቸው, ነዉ, ይሆናል, ይሆናሉ, ምን ያህል, ምን ያህል ነው, ቀይር, ቀይርልኝ, ይቀየር, አስላ, አስላልኝ, እባክህ, እባክዎ, ዋጋ, ዋጋው, ክፍያ, ደመወዝ, ደሞዝ, ያህል, ገደማ, አለ, አሉ, የ_, የ, ከ_, በ_, _ን, _ው, _ዉ, _ዎች, _ኡ, ከ, በ, የሚመጣው, የሚመጣዉ, መካከል, የምንዛሪ ተመን, ምንዛሪ ተመን, የምንዛሬ ተመን, ምንዛሬ
 # --- words of rules
 per: በ_, በ, በየ_, ለእያንዳንዱ, ለአንድ, በአንድ, ለ_
 per-after: -
@@ -42,11 +42,19 @@ between: በ_, መካከል
 and: እና, ና, ከ_, ከ, _ና, እና_
 until: እስከ, እስከ_
 until-after: -
+out-of: -
+share: ስንት በመቶ ነው, ስንት በመቶ
+share-of: -
+share-after: -
+percent-change: የመቶኛ ለውጥ
+rate: የምንዛሪ ተመን, ምንዛሪ ተመን, የምንዛሬ ተመን, ምንዛሬ
 base: ቤዝ
 radix 16: ሄክሳዴሲማል
 radix 2: ባይናሪ
 radix 8: ኦክታል
 radix 10: ዴሲማል
+roman: የሮማውያን ቁጥር, የሮማን ቁጥር, ሮማን ቁጥር, በሮማን ቁጥር
+fraction: ክፍልፋይ
 decimal-mark: ነጥብ
 # --- dates and times
 ordinal: -
@@ -82,6 +90,9 @@ this: ይህ, የዚህ, በዚህ, የአሁኑ, ይሄ
 next: የሚቀጥለው, ቀጣይ, ቀጣዩ, በሚቀጥለው, በሚመጣው, መጪው
 last: ያለፈው, ባለፈው, ያለፈ
 place-ending: -
+which-weekday: የሳምንቱ ቀን, ምን ቀን ነው, ምን ቀን
+which-weekday-today: የዛሬ ቀን, ዛሬ ምን ቀን ነው, ዛሬ ቀኑ ስንት ነው
+zone-difference: የሰዓት ልዩነት, የጊዜ ልዩነት
 place London, United Kingdom: ለንደን, እንግሊዝ, ሎንዶን
 place New York: ኒው ዮርክ, ኒውዮርክ, አሜሪካ
 place Washington D.C.: ዋሽንግተን, ዋሽንግተን ዲሲ, ዋሺንግተን
@@ -145,6 +156,8 @@ function sum: ድምር, ጠቅላላ ድምር
 function min: ትንሹ
 function max: ትልቁ
 function factorial: ፋክቶሪያል
+function lcm: ትንሹ የጋራ ብዜት
+function gcd: ትልቁ የጋራ አካፋይ
 function-after sqrt: ካሬ ሥር, ስኩዌር ሩት, ዳግም ዘር, ካሬ ስር
 function-after cbrt: ኩብ ሥር, ኩብ ሩት, ሳልስ ዘር, ኩብ ስር
 function-after factorial: ፋክቶሪያል

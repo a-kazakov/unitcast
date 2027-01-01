@@ -50,6 +50,7 @@ from-today -2: tegnapelőtt
 before-noon: de., de, AM
 after-noon: du., du, PM
 date: {year}. {month} {day}.
+day: {date}, {weekday}
 time: {half} {time}
 ahead year: {0} év múlva
 ahead day: {0} nap múlva

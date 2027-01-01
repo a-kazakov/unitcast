@@ -49,6 +49,7 @@ from-today -2: 一昨日
 before-noon: 午前, AM
 after-noon: 午後, PM
 date: {year}年{number}月{day}日
+day: {date}{weekday}
 time: {half}{time}
 ahead year: {0} 年後
 ahead day: {0} 日後

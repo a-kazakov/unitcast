@@ -128,7 +128,7 @@ internal class Language(override val code: String) : LanguageWords {
             setOf("function", "function-after") +
             setOf("exponent-after", "exponent-before", "number", "myriad", "dozen", "part", "letters") +
             setOf("letters-alone", "month", "weekday", "locale", "latin", "plural", "date", "time", "moment") +
-            setOf("ahead", "passed", "place", "place-ending")
+            setOf("ahead", "passed", "day", "place", "place-ending")
 
         fun kindOf(value: BigDecimal): NumberWordKind = when {
             value >= thousand -> NumberWordKind.Scale

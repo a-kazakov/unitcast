@@ -52,6 +52,7 @@ from-today -2: užvakar
 before-noon: priešpiet, AM
 after-noon: popiet, PM
 date: {year} m. {month} {day} d.
+day: {date}, {weekday}
 time: {time} {half}
 ahead year: po {0} metų
 ahead day: one=po {0} dienos;many=po {0} dienos;po {0} dienų

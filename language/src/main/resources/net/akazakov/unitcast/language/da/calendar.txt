@@ -36,6 +36,7 @@ from-today -2: i forgårs
 before-noon: AM
 after-noon: PM
 date: {day}. {month} {year}
+day: {weekday} {date}
 time: {time} {half}
 ahead year: om {0} år
 ahead day: one=om {0} dag;om {0} dage

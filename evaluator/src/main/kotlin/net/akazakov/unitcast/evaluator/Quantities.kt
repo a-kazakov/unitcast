@@ -3,11 +3,14 @@ package net.akazakov.unitcast.evaluator
 import net.akazakov.unitcast.evaluator.EvaluationError.Reason
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.catalog.Dimension
+import net.akazakov.unitcast.parser.core.tree.Notation
+import net.akazakov.unitcast.parser.core.tree.RomanNumerals
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.dimension
+import java.math.BigInteger
 
 private val duration = UnitData.clock.dimension
 
@@ -45,7 +48,7 @@ internal class Quantities(private val conversion: Conversion) {
         val units = when (target) {
             is Target.Unit -> listOf(target.expression)
             is Target.Units -> target.expressions
-            else -> return Measure(value.value.real().toScalar(), value.dimension, target)
+            else -> return inForm(value, target)
         }
         // An unknown rate is an error even if the value does not need it.
         units.forEach(::factorOf)
@@ -57,6 +60,14 @@ internal class Quantities(private val conversion: Conversion) {
             dimension == value.dimension -> Measure(turned, dimension, Target.Unit(unit), zero, value.span)
             else -> Measure(Scalar.One / turned, dimension, Target.Unit(unit), zero)
         }
+    }
+
+    /** A form of a number that is no unit. */
+    context(_: RealMath)
+    private fun inForm(value: Measure, form: Target): Measure {
+        val number = value.value.real()
+        val shown = if (form is Target.Written) writable(number, form.notation) else number
+        return Measure(shown.toScalar(), value.dimension, form)
     }
 
     /** The length of an amount of a single unit that the calendar counts, or `null`. */
@@ -71,6 +82,21 @@ internal class Quantities(private val conversion: Conversion) {
             else -> null
         }
     }
+}
+
+/** A longer divisor says nothing more than the digits. */
+private val largestDivisor = BigInteger.valueOf(1_000_000)
+
+/** The [number], if the [notation] has a form for it. */
+private fun writable(number: Fraction, notation: Notation): Fraction {
+    val isPossible = when (notation) {
+        Notation.Roman ->
+            number.denominator == BigInteger.ONE &&
+                number.numerator.bitLength() < Int.SIZE_BITS && number.numerator.toInt() in RomanNumerals.possible
+
+        Notation.Fraction -> number.denominator <= largestDivisor
+    }
+    return if (isPossible) number else fail(Reason.OutOfDomain)
 }
 
 internal fun percent(hundredths: Fraction): Measure =

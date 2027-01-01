@@ -145,7 +145,7 @@ private fun Node.per(divisor: UnitFactor): Node {
 private fun Target.withLengths(): Target = when (this) {
     is Target.Unit -> Target.Unit(expression.withLengths { it.besideName })
     is Target.Units -> Target.Units(expressions.map { unit -> unit.withLengths { it.besideName } })
-    is Target.Zone, is Target.NumberBase, Target.Percent, Target.Timestamp -> this
+    is Target.Zone, is Target.NumberBase, is Target.Written, Target.Percent, Target.Timestamp, Target.Day -> this
 }
 
 /** Every unit without a fixed length has it in its name. What stands [above] the line may keep its usual name too. */

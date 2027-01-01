@@ -61,7 +61,7 @@ internal class UnderstoodQuery(
 
     /** What the query is worth with each meaning of its target, if there are several, the best one first. */
     private val targets: List<PossibleTarget> by lazy {
-        val all = if (targetWords.isEmpty()) emptyList() else targetWords.map(::choicesOf).combined()
+        val all = if (targetWords.isEmpty()) emptyList() else targetWords.map(::choicesOf).likelyCombinations()
         val possible = mutableListOf<PossibleTarget>()
         all.forEach { readings ->
             val meaning = readings.map { it.reading }
@@ -198,6 +198,8 @@ internal class UnderstoodQuery(
         val answers = if (targets.isEmpty()) {
             formsOf(result, parsed.tree).take(request.options.answers)
         } else {
+            // The lengths of several units make many combinations.
+            val targets = if (openWords.size > 1) targets.take(request.options.answers) else targets
             val shared = targets.map(::symbolsOf).groupingBy { it }.eachCount().filterValues { it > 1 }.keys
             targets.map { answerFor(it, isShared = symbolsOf(it) in shared) }
         }
@@ -262,11 +264,21 @@ private fun Target.spans(): List<Span> = when (this) {
     is Target.Unit -> expression.factors.map { it.span }
     is Target.Units -> expressions.flatMap { it.factors }.map { it.span }
     is Target.Zone -> listOfNotNull(zone.word?.span)
-    is Target.NumberBase, Target.Percent, Target.Timestamp -> emptyList()
+    is Target.NumberBase, is Target.Written, Target.Percent, Target.Timestamp, Target.Day -> emptyList()
 }
 
 private fun Span.overlaps(other: Span): Boolean = start < other.end && other.start < end
 
-/** Every way to take one element of each list, the first of each one first. */
-private fun <T> List<List<T>>.combined(): List<List<T>> =
-    fold(listOf(emptyList())) { all, next -> all.flatMap { one -> next.map { one + it } } }
+/**
+ * One element of each list: the first ones, and then also each other element with the first ones of the other lists,
+ * the earlier ones first. Two unusual meanings at once are not worth an answer.
+ */
+private fun <T> List<List<T>>.likelyCombinations(): List<List<T>> {
+    val usual = map { it.first() }
+    val others = withIndex().flatMap { (place, all) ->
+        all.withIndex().drop(1).map { (rank, one) ->
+            rank to usual.mapIndexed { index, first -> if (index == place) one else first }
+        }
+    }
+    return listOf(usual) + others.sortedBy { it.first }.map { it.second }
+}

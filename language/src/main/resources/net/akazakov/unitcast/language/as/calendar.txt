@@ -50,6 +50,7 @@ from-today -2: পৰহি
 before-noon: পূৰ্বাহ্ন, AM
 after-noon: অপৰাহ্ন, PM
 date: {day} {month}, {year}
+day: {date}, {weekday}
 time: {half} {time}
 ahead year: {0} বছৰত
 ahead day: {0} দিনত

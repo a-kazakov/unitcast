@@ -1,5 +1,5 @@
 # The Afrikaans words. The header of ../common/words.txt explains the lines.
-silent: aanstaande, komende, hoeveel is, hoeveel, wat is, wat kos, hoeveel kos, skakel om, skakel, omskakel, om te skakel, omgeskakel, bereken, werk uit, asseblief, asb, die, is
+silent: aanstaande, komende, hoeveel is, hoeveel, wat is, wat kos, hoeveel kos, skakel om, skakel, omskakel, om te skakel, omgeskakel, bereken, werk uit, asseblief, asb, die, is, wisselkoers, koers, wisselkoers vandag
 # --- words of rules
 per: per, 'n, die, elke, vir elke
 per-after: -
@@ -42,11 +42,19 @@ between: tussen
 and: en
 until: tot, tot en met, t/m, tot by
 until-after: -
+out-of: -
+share: watter persentasie is, hoeveel persent is, watter persentasie, hoeveel persent
+share-of: watter persentasie van, hoeveel persent van
+share-after: -
+percent-change: persentasieverandering, persentasie verandering, persentasie toename, persentasie afname
+rate: wisselkoers, koers, wisselkoers vandag
 base: basis, grondtal
 radix 16: heksadesimaal, heksadesimale
 radix 2: binêr, binêre
 radix 8: oktaal, oktale
 radix 10: desimaal, desimale
+roman: Romeinse syfers, Romeinse syfer, Romeins
+fraction: breuk, gewone breuk
 decimal-mark: komma
 # --- dates and times
 ordinal: ste, de, e
@@ -80,6 +88,9 @@ this: hierdie, dié
 next: volgende
 last: verlede, vorige, afgelope, laaste, laas
 place-ending: -
+which-weekday: dag van die week, weeksdag, watter dag is, watter dag van die week is, watter dag was
+which-weekday-today: vandag se datum, datum vandag, watter dag is dit, watter dag is dit vandag, wat is vandag se datum, watter datum is dit vandag
+zone-difference: tydsverskil, tydsverskil tussen, tydverskil, tydverskil tussen
 place Johannesburg: Suid-Afrikaanse, Joburg, Jozi
 place Cape Town: Kaap
 # --- arithmetic
@@ -194,6 +205,8 @@ function sum: som van, som
 function min: minimum van
 function max: maksimum van
 function factorial: faktoriaal van
+function lcm: kleinste gemene veelvoud van, kleinste gemene veelvoud
+function gcd: grootste gemene deler van, grootste gemene deler
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktoriaal

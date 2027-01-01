@@ -1,5 +1,5 @@
 # The Serbian words, in Cyrillic and in Latin letters. The header of ../common/words.txt explains the lines.
-silent: колико је, колико су, колико износи, колико кошта, колико, износи, претвори, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko, су, је, su, je
+silent: колико је, колико су, колико износи, колико кошта, колико, износи, претвори, претварање, прерачунај, израчунај, конвертуј, молим, молим те, то је, око, koliko je, koliko su, koliko iznosi, koliko košta, koliko, iznosi, pretvori, pretvaranje, preračunaj, izračunaj, konvertuj, molim, molim te, to je, oko, су, је, su, je, курс, девизни курс, курсна листа, kurs, devizni kurs, kursna lista
 # --- words of rules
 per: на, у, за, сваки, свака, има, има у, na, u, za, svaki, svaka, ima, ima u
 per-after: -
@@ -8,7 +8,7 @@ for: за, на, током, у трајању од, za, na, tokom, u trajanju o
 for-after: -
 over: током, tokom
 in: у, је, јесте, су, има, имају, износи, једнако, је једнако, има у, u, je, jeste, su, ima, imaju, iznosi, jednako, je jednako, ima u, je u, је у
-to: у, на, до, u, na, do
+to: у, на, до, u, na, do, према, prema
 into: -
 of: од, od
 of-after: -
@@ -42,11 +42,19 @@ between: између, između
 and: и, а, i, a
 until: до, do
 until-after: -
+out-of: -
+share: колико посто је, колико процената је, колико посто, колико процената, koliko posto je, koliko procenata je, koliko posto, koliko procenata
+share-of: колико посто од, колико процената од, koliko posto od, koliko procenata od
+share-after: -
+percent-change: процентуална промена, промена у процентима, procentualna promena, promena u procentima
+rate: курс, девизни курс, курсна листа, kurs, devizni kurs, kursna lista
 base: основа, у основи, са основом, osnova, u osnovi, sa osnovom
 radix 16: хексадецимално, хексадецимални, хексадецимална, heksadecimalno, heksadecimalni, heksadecimalna
 radix 2: бинарно, бинарни, бинарна, binarno, binarni, binarna
 radix 8: октално, октални, октална, oktalno, oktalni, oktalna
 radix 10: децимално, децимални, децимална, декадни, decimalno, decimalni, decimalna, dekadni
+roman: римски бројеви, римским бројевима, римским цифрама, римске бројеве, rimski brojevi, rimskim brojevima, rimskim ciframa, rimske brojeve
+fraction: разломак, обичан разломак, razlomak, običan razlomak
 decimal-mark: запета, зарез, целих, цела, цело, zapeta, zarez, celih, cela, celo
 # --- dates and times
 ordinal: -ог, -и, -ти, ., -og, -i, -ti
@@ -98,6 +106,9 @@ this: овај, ова, ову, ово, ове, овог, ovaj, ova, ovu, ovo, o
 next: следећи, следећа, следећу, следеће, следећег, наредни, наредна, наредну, наредне, наредног, идући, идућа, идућу, идуће, идућег, сљедећи, сљедећа, сљедећу, сљедеће, сљедећег, sledeći, sledeća, sledeću, sledeće, sledećeg, naredni, naredna, narednu, naredne, narednog, idući, iduća, iduću, iduće, idućeg, sljedeći, sljedeća, sljedeću, sljedeće, sljedećeg
 last: прошли, прошла, прошлу, прошле, прошлог, протекли, протеклу, задњи, задњу, задња, prošli, prošla, prošlu, prošle, prošlog, protekli, proteklu, zadnji, zadnju, zadnja
 place-ending: у>, а>, ију>ио, ија>ио, у>о, а>о, ју>, ја>, и>а, е>а, ци>ка, зи>га, ој>а, цу>ац, ца>ац, дру>дар, дра>дар, шу>ш, u>, a>, iju>io, ija>io, u>o, a>o, ju>, ja>, i>a, e>a, ci>ka, zi>ga, oj>a, cu>ac, ca>ac, dru>dar, dra>dar, šu>š
+which-weekday: дан у недељи, који дан у недељи је, који је дан, који дан је, који је дан био, dan u nedelji, koji dan u nedelji je, koji je dan, koji dan je
+which-weekday-today: данашњи датум, који је данас дан, који је данас датум, који је дан данас, данас датум, današnji datum, koji je danas dan, koji je danas datum, koji je dan danas
+zone-difference: временска разлика између, временска разлика, разлика у времену између, vremenska razlika između, vremenska razlika, razlika u vremenu između
 place Washington D.C.: Вашингтон, Vašington
 place Belgrade: Београд, Србија, Србији, београдском, српском, Beograd, Srbija, Srbiji, beogradskom, srpskom
 place Nis: Ниш, Niš
@@ -290,6 +301,8 @@ function sum: збир од, збир, сума, zbir od, zbir, suma
 function min: минимум од, минимум, најмањи од, minimum od, minimum, najmanji od
 function max: максимум од, максимум, највећи од, maksimum od, maksimum, najveći od
 function factorial: факторијел од, faktorijel od
+function lcm: најмањи заједнички садржалац, НЗС, najmanji zajednički sadržalac
+function gcd: највећи заједнички делилац, НЗД, najveći zajednički delilac
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: факторијел, faktorijel

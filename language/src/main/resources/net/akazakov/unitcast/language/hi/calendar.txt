@@ -50,6 +50,7 @@ from-today -2: परसों
 before-noon: am
 after-noon: pm
 date: {day} {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: {0} वर्ष में
 ahead day: {0} दिन में

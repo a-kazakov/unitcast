@@ -1,5 +1,5 @@
 # The Catalan words. The header of ../common/words.txt explains the lines.
-silent: quant és, quant es, quant són, quant fa, quant fan, quant val, quant valen, quant costa, quant costen, quant, quanta, quants, quantes, quin és, converteix, convertir, conversió de, passa, passar, calcula, calcular, si us plau, sisplau, el, la, els, les, l', són, és, fan, fa
+silent: quant és, quant es, quant són, quant fa, quant fan, quant val, quant valen, quant costa, quant costen, quant, quanta, quants, quantes, quin és, converteix, convertir, conversió de, passa, passar, calcula, calcular, si us plau, sisplau, el, la, els, les, l', són, és, fan, fa, tipus de canvi, taxa de canvi, canvi, cotització, tipus de canvi del, cotització del, canvi del
 # --- words of rules
 per: per, per a, el, la, l', al, a la, a l', per cada, cada
 per-after: -
@@ -42,11 +42,19 @@ between: entre, entre les, entre el, entre l', hi ha entre, hi ha entre el, hi h
 and: i, i el, i les, i l', amb
 until: fins a, fins a les, fins al, fins a l', fins, a, a les, al, hi ha fins a, hi ha fins al, hi ha fins, falten fins a, falten fins al, falten fins, falten per a, falten per al, falten per
 until-after: -
+out-of: -
+share: quin percentatge és, quin percentatge són, quin percentatge representa, quin percentatge, quin tant per cent és, quin tant per cent
+share-of: quin percentatge de, quin tant per cent de
+share-after: -
+percent-change: variació percentual, canvi percentual, augment percentual, disminució percentual
+rate: tipus de canvi, taxa de canvi, canvi, cotització, tipus de canvi del, cotització del, canvi del
 base: base, en base
 radix 16: hexadecimal
 radix 2: binari
 radix 8: octal
 radix 10: decimal
+roman: nombres romans, números romans, numerals romans, número romà, nombre romà, xifres romanes
+fraction: fracció, forma de fracció
 decimal-mark: coma
 # --- dates and times
 ordinal: r, n, t, è
@@ -79,6 +87,9 @@ this: aquest, aquesta
 next: que ve, vinent, pròxim, pròxima, el pròxim, la pròxima, proper, propera, el proper, la propera
 last: passat, passada, últim, última, el passat, la passada
 place-ending: -
+which-weekday: dia de la setmana, quin dia de la setmana és, quin dia de la setmana, quin dia és, quin dia cau, quin dia va ser
+which-weekday-today: data d'avui, quin dia és avui, a quin dia som, a quin dia estem, quina data és avui, la data d'avui
+zone-difference: diferència horària entre, diferència horària, diferència d'hora entre
 place Washington D.C.: Washington
 place New York: Nova York
 # --- arithmetic
@@ -127,6 +138,8 @@ function sum: suma de, suma
 function min: mínim de, mínim
 function max: màxim de, màxim
 function factorial: factorial de
+function lcm: mínim comú múltiple de, mínim comú múltiple, mcm de, mcm
+function gcd: màxim comú divisor de, màxim comú divisor, mcd de, mcd
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorial

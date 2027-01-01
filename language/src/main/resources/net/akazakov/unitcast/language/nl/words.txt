@@ -1,5 +1,5 @@
 # The Dutch words. The header of ../common/words.txt explains the lines.
-silent: aanstaande, komende, aankomende, hoeveel is, hoeveel zijn, hoeveel, wat is, wat zijn, wat kost, hoe veel, reken om, omrekenen, omgerekend, omzetten, zet om, converteer, converteren, bereken, alstublieft, alsjeblieft, aub, de, het, zijn, is
+silent: aanstaande, komende, aankomende, hoeveel is, hoeveel zijn, hoeveel, wat is, wat zijn, wat kost, hoe veel, reken om, omrekenen, omgerekend, omzetten, zet om, converteer, converteren, bereken, alstublieft, alsjeblieft, aub, de, het, zijn, is, koers, wisselkoers, koers van de, koers van, wisselkoers vandaag, koers vandaag
 # --- words of rules
 per: per, de, het, een, elke, elk, iedere, ieder, 't
 per-after: -
@@ -7,7 +7,7 @@ how-many: hoeveel, hoeveel zijn
 for: voor, gedurende, over
 for-after: -
 over: onder, door
-in: in, is, zijn, zit er in, zitten er in, zit in, zitten in, gaan er in, gaat er in, gaan in, is gelijk aan, staat gelijk aan
+in: in, is, zijn, zit er in, zitten er in, zit in, zitten in, gaan er in, gaat er in, gaan in, is gelijk aan, staat gelijk aan, heeft, hebben
 to: naar, tot
 into: -
 of: van, van de, van het, van een, op
@@ -42,11 +42,19 @@ between: tussen
 and: en
 until: tot, tot en met, t/m, tot aan
 until-after: -
+out-of: -
+share: hoeveel procent is, hoeveel procent zijn, hoeveel procent, welk percentage is
+share-of: hoeveel procent van, welk percentage van
+share-after: -
+percent-change: procentuele verandering, percentuele verandering, procentuele stijging, procentuele daling, verandering in procenten
+rate: koers, wisselkoers, koers van de, koers van, wisselkoers vandaag, koers vandaag, _koers
 base: basis, grondtal
 radix 16: hexadecimaal, hexadecimale
 radix 2: binair, binaire
 radix 8: octaal, octale
 radix 10: decimaal, decimale
+roman: Romeinse cijfers, Romeins cijfer, Romeinse getallen, Romeins
+fraction: breuk, een breuk, gewone breuk
 decimal-mark: komma
 # --- dates and times
 ordinal: e, ste, de
@@ -79,6 +87,9 @@ this: deze, dit
 next: volgende
 last: vorige, afgelopen, laatste
 place-ending: -
+which-weekday: dag van de week, weekdag, welke dag is, welke dag van de week is, welke dag was, welke dag valt, wat voor dag is, op welke dag valt
+which-weekday-today: datum van vandaag, datum vandaag, welke dag is het, welke dag is het vandaag, welke datum is het vandaag, de hoeveelste is het vandaag, wat is de datum van vandaag, wat voor dag is het vandaag
+zone-difference: tijdsverschil tussen, tijdsverschil, tijdverschil tussen, tijdverschil
 place Washington D.C.: Washington
 place Amsterdam: Nederlandse
 place Brussels: Belgische
@@ -122,6 +133,8 @@ function sum: som van, som
 function min: minimum van
 function max: maximum van
 function factorial: faculteit van
+function lcm: kleinste gemene veelvoud van, kleinste gemene veelvoud, kgv van, kgv
+function gcd: grootste gemene deler van, grootste gemene deler, ggd van, ggd
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faculteit

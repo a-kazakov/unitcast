@@ -1,9 +1,9 @@
 # The Korean words. The header of ../common/words.txt explains the lines.
-silent: 몇, 동안, _동안, 일하면, 얼마, 얼마나, 얼마야, 얼마예요, 얼마에요, 얼마인가요, 얼마입니까, 얼마죠, 얼마지, 몇이야, 몇인가요, 몇 개, 인가요, 입니까, 이야, 변환, 변환해줘, 환산, 환산하면, 환산해줘, 계산, 계산해줘, 바꾸면, 바꿔줘, 바꿔, 하면, 약, 대략, 짜리, 정도, _짜리, _정도, _을, _를, _은, _는, _이, _가, _의, _로, _으로, _에, _에서, _이면, _면, _야, _이야, _는요, _은요, _로는, _으로는, _인데, 까지, _까지, _인가요, _입니까, _예요, _이에요, _인지, 남았어, 남았나요, 키, 무게, 사이, 사이의
+silent: 몇, 동안, _동안, 일하면, 얼마, 얼마나, 얼마야, 얼마예요, 얼마에요, 얼마인가요, 얼마입니까, 얼마죠, 얼마지, 몇이야, 몇인가요, 몇 개, 인가요, 입니까, 이야, 변환, 변환해줘, 환산, 환산하면, 환산해줘, 계산, 계산해줘, 바꾸면, 바꿔줘, 바꿔, 하면, 약, 대략, 짜리, 정도, _짜리, _정도, _을, _를, _은, _는, _이, _가, _의, _로, _으로, _에, _에서, _이면, _면, _야, _이야, _는요, _은요, _로는, _으로는, _인데, 까지, _까지, _인가요, _입니까, _예요, _이에요, _인지, 남았어, 남았나요, 키, 무게, 사이, 사이의, 환율, 시세, 오늘 환율, 현재 환율, 은, 는
 # --- words of rules
 per: 매
 per-after: 당, _당, _에
-how-many: -
+how-many: 몇
 for: _로, _으로, 씩, _씩
 for-after: 동안
 over: -
@@ -42,11 +42,19 @@ between: -
 and: 와, 과, 하고, _와, _과, _하고
 until: 부터, 에서, _부터, _에서
 until-after: 까지, _까지
+out-of: -
+share: 몇 퍼센트, 몇 프로, 몇%, 몇 %
+share-of: -
+share-after: 의 몇 퍼센트, 의 몇 프로, 의 몇%, 의 몇 %, _의 몇 퍼센트, _의 몇 프로, _의 몇 %
+percent-change: 변화율, 증감률, 증가율, 변동률
+rate: 환율, 시세, 오늘 환율, 현재 환율
 base: 진법, 밑
 radix 16: 16진수, 십육진수, 16진법
 radix 2: 2진수, 이진수, 2진법
 radix 8: 8진수, 팔진수, 8진법
 radix 10: 10진수, 십진수, 10진법
+roman: 로마 숫자, 로마숫자, 로마 숫자로, 로마숫자로
+fraction: 분수, 분수로
 decimal-mark: 점, 쩜
 # --- dates and times
 ordinal: 일
@@ -59,6 +67,7 @@ after-noon: 저녁, 낮
 night: 밤
 oclock: 시
 in-unit: 초로, 몇 초, 분으로, 몇 분, 시간으로, 몇 시간
+how-many-unit: 며칠
 oclock-before: -
 and-half: 반
 past-oclock: 분
@@ -68,6 +77,9 @@ this: 이번 주, 이번주, 이번
 next: 다음 주, 다음주, 다음, 내주
 last: 지난 주, 지난주, 지난, 저번 주, 저번주, 저번
 place-ending: -
+which-weekday: 요일, 무슨 요일, 무슨 요일이야, 무슨 요일인가요
+which-weekday-today: 오늘 날짜, 오늘 무슨 요일, 오늘 며칠, 오늘 무슨 요일이야, 오늘 며칠이야, 오늘은 무슨 요일, 오늘은 며칠
+zone-difference: 시차, 시간 차이
 place Washington D.C.: 워싱턴
 place London: 런던
 place Seoul: 한국
@@ -136,6 +148,8 @@ function sum: 합계
 function min: 최솟값, 최소값
 function max: 최댓값, 최대값
 function factorial: 팩토리얼, 계승
+function lcm: 최소공배수, 최소 공배수
+function gcd: 최대공약수, 최대 공약수
 function-after sqrt: 의 제곱근, _의 제곱근, 제곱근
 function-after cbrt: 의 세제곱근, _의 세제곱근, 세제곱근
 function-after factorial: 팩토리얼, 계승, 의 팩토리얼, _의 팩토리얼, 의 계승, _의 계승

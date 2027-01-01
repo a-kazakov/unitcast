@@ -48,6 +48,7 @@ from-today -1: dünən
 before-noon: AM
 after-noon: PM
 date: {day} {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: {0} il sonra
 ahead day: {0} gün sonra

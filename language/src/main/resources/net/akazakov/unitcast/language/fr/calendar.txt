@@ -51,6 +51,7 @@ from-today -2: avant-hier
 before-noon: AM
 after-noon: PM
 date: {day} {month} {year}
+day: {weekday} {date}
 time: {time} {half}
 ahead year: one=dans {0} an;dans {0} ans
 ahead day: one=dans {0} jour;dans {0} jours

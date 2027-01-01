@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test
 class LanguageFilesTest {
     /** These lines are there as often as the language needs them. */
     private val optional = setOf("number", "myriad", "letters", "place", "moment", "from-today", "half-past") +
-        setOf("month", "weekday", "this-weekday", "decimals-after", "tenths-left", "in-unit")
+        setOf("month", "weekday", "this-weekday", "decimals-after", "tenths-left", "in-unit", "how-many-unit")
 
     /** Not every language has a clock that starts to count at another hour, or a phrase for two thirds. */
     private val rare = Regex("""^(oclock(-before)? |part 1\.5$)""")

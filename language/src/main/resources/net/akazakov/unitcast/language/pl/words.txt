@@ -1,5 +1,5 @@
 # The Polish words. The header of ../common/words.txt explains the lines.
-silent: we, ile to jest, ile to, ile jest, ile kosztuje, ile wynosi, ile, przelicz, zamień, konwertuj, oblicz, policz, proszę, najbliższy, najbliższa, najbliższą, najbliższe, jest
+silent: we, ile to jest, ile to, ile jest, ile kosztuje, ile wynosi, ile, przelicz, zamień, konwertuj, oblicz, policz, proszę, najbliższy, najbliższa, najbliższą, najbliższe, jest, kurs, kurs walut, kurs wymiany, aktualny kurs, kurs dzisiaj, notowania
 # --- words of rules
 per: na, za, w, od
 per-after: -
@@ -42,11 +42,19 @@ between: między, pomiędzy
 and: i, a, oraz
 until: do
 until-after: -
+out-of: -
+share: ile procent to, ile procent stanowi, ile procent, jaki procent to, jaki procent stanowi
+share-of: ile procent z, jaki procent z, ile procent od, to ile procent z, to ile procent od
+share-after: -
+percent-change: zmiana procentowa, procentowa zmiana, wzrost procentowy, spadek procentowy, zmiana w procentach
+rate: kurs, kurs walut, kurs wymiany, aktualny kurs, kurs dzisiaj, notowania
 base: podstawa, o podstawie, przy podstawie, w systemie
 radix 16: szesnastkowo, szesnastkowy, szesnastkowym, szesnastkowego, heksadecymalnie
 radix 2: dwójkowo, dwójkowy, dwójkowym, dwójkowego, binarnie, binarny, binarnym
 radix 8: ósemkowo, ósemkowy, ósemkowym, ósemkowego
 radix 10: dziesiętnie, dziesiętny, dziesiętnym, dziesiętnego
+roman: cyfry rzymskie, cyframi rzymskimi, liczby rzymskie, cyfrach rzymskich, liczba rzymska, rzymskie, rzymskimi
+fraction: ułamek, ułamek zwykły, ułamku, postaci ułamka, ułamkiem
 decimal-mark: przecinek
 # --- dates and times
 ordinal: -go, go, .
@@ -87,6 +95,9 @@ this: ten, ta, to, tę, tą, w ten, w tę, w tą, w to
 next: przyszły, przyszła, przyszłą, następny, następna, następną, w przyszły, w przyszłą, w następny, w następną
 last: zeszły, zeszła, zeszłą, ubiegły, ubiegła, ubiegłą, ostatni, ostatnia, ostatnią, miniony, minioną, w zeszły, w zeszłą, w ubiegły, w ubiegłą, w ostatni, w ostatnią, w miniony, w minioną
 place-ending: ie>a, ie>, y>a, i>a, u>, a>, owie>ów, owa>ów, dze>ga, cie>t, ciu>ć, niu>ń, nia>ń, iu>, ia>, rze>r, le>ł, szcie>szt, ach>y, ach>i, ach>e, ii>ia, ji>ja, ce>ka
+which-weekday: dzień tygodnia, jaki dzień tygodnia, jaki dzień tygodnia to, jaki to dzień tygodnia, jaki dzień, jaki to dzień, jaki dzień był, jaki dzień będzie
+which-weekday-today: dzisiejsza data, data dzisiejsza, jaki dziś dzień, jaki dzisiaj dzień, jaki jest dziś dzień, którego dziś mamy, jaka jest dzisiejsza data, jaka dziś data, który dzisiaj
+zone-difference: różnica czasu między, różnica czasu pomiędzy, różnica czasu
 place New York: Nowy Jork, Nowym Jorku, Nowego Jorku, nowojorskiego
 place Warsaw: polskiego, warszawskiego, polski, Polsce, Polski
 place London, United Kingdom: londyńskiego, Anglia, Anglii
@@ -176,6 +187,8 @@ function sum: suma
 function min: minimum z
 function max: maksimum z, maksimum
 function factorial: silnia z
+function lcm: najmniejsza wspólna wielokrotność, NWW
+function gcd: największy wspólny dzielnik, NWD
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: silnia

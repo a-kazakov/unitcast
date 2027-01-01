@@ -51,6 +51,7 @@ from-today -2: anteontem
 before-noon: AM
 after-noon: PM
 date: {day} de {month} de {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=em {0} ano;em {0} anos
 ahead day: one=em {0} dia;em {0} dias

@@ -10,6 +10,8 @@ import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
+import net.akazakov.unitcast.parser.core.tree.Notation
+import net.akazakov.unitcast.parser.core.tree.RomanNumerals
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.ExchangeRates
@@ -29,6 +31,11 @@ private fun startIf(isRounded: Boolean): Int? = if (isRounded) 0 else null
 /** People use the number of an angle that pi counts as a plain number. */
 private val UnitExpression.isCircular: Boolean
     get() = factors.size == 1 && factors.all { it.unit == UnitData.angles.circular && it.exponent == 1 }
+
+private fun Answer.Written.text(): String = when (notation) {
+    Notation.Roman -> RomanNumerals.textOf(value.numerator.toInt())
+    Notation.Fraction -> "$value".replace('-', MINUS)
+}
 
 /** Writes answers as text in one [locale]. */
 internal class AnswerText(
@@ -63,6 +70,8 @@ internal class AnswerText(
             single(answer, Kind.Percent, answer.hundredths, numbers.write(answer.hundredths, Precision.Plain), "%")
 
         is Answer.Digits -> digits(answer)
+
+        is Answer.Written -> ungrouped(Kind.Digits, answer.text())
 
         // The evaluator gives whole seconds, so all of it is visible.
         is Answer.LocalTime -> ShownAnswer(Kind.LocalTime, time(answer), others = copiesOf(answer))
@@ -170,7 +179,8 @@ internal class AnswerText(
     private fun time(answer: Answer.LocalTime): String {
         val time = answer.at.toLocalDateTime()
         val node = if (answer.isDay) DateValue(time.toLocalDate(), nowhere) else Moment(time, answer.zone, nowhere)
-        return printer.print(node, locale).text
+        val text = printer.print(node, locale).text
+        return if (answer.isNamed) words.named(text, time.dayOfWeek.value) else text
     }
 
     private fun precisionOf(unit: UnitExpression): Precision {

@@ -43,6 +43,7 @@ from-today -2: i forgårs
 before-noon: a.m., a.m, AM
 after-noon: p.m., p.m, PM
 date: {day}. {month} {year}
+day: {weekday} {date}
 time: {time} {half}
 ahead year: om {0} år
 ahead day: om {0} døgn

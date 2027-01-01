@@ -1,5 +1,5 @@
 # The Albanian words. The header of ../common/words.txt explains the lines.
-silent: sa është, sa eshte, sa janë, sa bën, sa bëjnë, sa bëhen, sa bëhet, sa kushton, sa kushtojnë, sa, kthe, ktheje, konverto, konvertim, konvertimi, shndërro, llogarit, llogaritje, ju lutem, të lutem, i, sa kohë, sa kohe, janë, është, bëjnë
+silent: sa është, sa eshte, sa janë, sa bën, sa bëjnë, sa bëhen, sa bëhet, sa kushton, sa kushtojnë, sa, kthe, ktheje, konverto, konvertim, konvertimi, shndërro, llogarit, llogaritje, ju lutem, të lutem, i, sa kohë, sa kohe, janë, është, bëjnë, kursi i këmbimit, kursi, kurs këmbimi, këmbimi valutor
 # --- words of rules
 per: për, në, ne, çdo, për çdo
 per-after: -
@@ -42,11 +42,19 @@ between: midis, ndërmjet
 and: e, dhe
 until: deri në, deri ne, deri më, deri, gjer në, deri në orën, deri ne oren, kanë mbetur deri më, kane mbetur deri me, mbeten deri më, mbeten deri me, ka deri më
 until-after: -
+out-of: -
+share: sa përqind është, sa përqind janë, sa për qind është, sa përqind, sa për qind
+share-of: sa përqind e, sa për qind e
+share-after: -
+percent-change: ndryshimi në përqindje, ndryshim në përqindje
+rate: kursi i këmbimit, kursi, kurs këmbimi, këmbimi valutor
 base: baza, bazën, në bazën, sistemin
 radix 16: heksadecimal, në heksadecimal
 radix 2: binar, në binar
 radix 8: oktal, në oktal
 radix 10: decimal, në decimal, dhjetore
+roman: numra romakë, numrat romakë, shifra romake
+fraction: thyesë, thyese
 decimal-mark: presje, pikë
 # --- dates and times
 ordinal: -
@@ -86,6 +94,9 @@ this: këtë, kete, kjo, ky
 next: tjetër, e ardhshme, i ardhshëm, e ardhshëm, tjetrën
 last: e kaluar, i kaluar, e shkuar, i shkuar, e fundit
 place-ending: >i, >u, ës>ë, ën>ë, s>, as>a, it>i, it>, in>, ut>u, ut>, un>, n>, së>, ës>ër, ës>a, ën>a
+which-weekday: dita e javës, çfarë dite është, cila ditë e javës është, çfarë dite, cila ditë është
+which-weekday-today: data e sotme, çfarë dite është sot, çfarë date është sot, sa është data sot
+zone-difference: diferenca orare midis, diferenca orare, ndryshimi i orës midis, diferenca e orës midis
 place Washington D.C.: Uashington
 place New York: Nju Jork, Nju Jorku, New York, Nju-Jork
 place San Francisco: San Francisko, San Francisco
@@ -147,6 +158,8 @@ function sum: shuma, shuma e
 function min: minimumi, minimumi i
 function max: maksimumi, maksimumi i
 function factorial: faktoriali, faktoriali i
+function lcm: shumëfishi më i vogël i përbashkët, SHVP
+function gcd: pjesëtuesi më i madh i përbashkët, PMP
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktorial

@@ -51,6 +51,7 @@ from-today -2: prekjučer
 before-noon: AM
 after-noon: PM
 date: {day}. {month} {year}.
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=za {0} godinu;few=za {0} godine;za {0} godina
 ahead day: one=za {0} dan;za {0} dana

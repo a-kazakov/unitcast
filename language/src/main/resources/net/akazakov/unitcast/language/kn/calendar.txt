@@ -50,6 +50,7 @@ from-today -2: ಮೊನ್ನೆ
 before-noon: AM
 after-noon: PM
 date: {month} {day}, {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one={0} ವರ್ಷದಲ್ಲಿ;{0} ವರ್ಷಗಳಲ್ಲಿ
 ahead day: one={0} ದಿನದಲ್ಲಿ;{0} ದಿನಗಳಲ್ಲಿ

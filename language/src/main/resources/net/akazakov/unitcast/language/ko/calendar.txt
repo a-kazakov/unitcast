@@ -49,6 +49,7 @@ from-today -2: 그저께
 before-noon: 오전, AM
 after-noon: 오후, PM
 date: {year}년 {month} {day}일
+day: {date} {weekday}
 time: {half} {time}
 ahead year: {0}년 후
 ahead day: {0}일 후

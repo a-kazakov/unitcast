@@ -50,6 +50,7 @@ from-today -2: завчера
 before-noon: претпл., претпл, AM
 after-noon: попл., попл, PM
 date: {day} {month} {year} г.
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=за {0} година;за {0} години
 ahead day: one=за {0} ден;за {0} дена

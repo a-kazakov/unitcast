@@ -33,7 +33,7 @@ internal fun UnitExpression.hasMoney(): Boolean = factors.any { UnitData.definit
 internal fun Target.units(): List<UnitExpression> = when (this) {
     is Target.Unit -> listOf(expression)
     is Target.Units -> expressions
-    is Target.Zone, is Target.NumberBase, Target.Percent, Target.Timestamp -> emptyList()
+    is Target.Zone, is Target.NumberBase, is Target.Written, Target.Percent, Target.Timestamp, Target.Day -> emptyList()
 }
 
 /** The [key] of a unit with the usual length, if it has no fixed one: all lengths have one button. */

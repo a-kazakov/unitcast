@@ -50,6 +50,7 @@ from-today -2: გუშინწინ
 before-noon: AM
 after-noon: PM
 date: {day} {month}, {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: {0} წელიწადში
 ahead day: {0} დღეში

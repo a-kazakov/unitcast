@@ -50,6 +50,7 @@ from-today -2: vorgestern
 before-noon: AM
 after-noon: PM
 date: {day}. {month} {year}
+day: {weekday}, {date}
 time: {time} {half}
 ahead year: one=in {0} Jahr;in {0} Jahren
 ahead day: one=in {0} Tag;in {0} Tagen

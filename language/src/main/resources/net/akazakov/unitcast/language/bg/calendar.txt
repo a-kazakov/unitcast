@@ -50,6 +50,7 @@ from-today -2: онзи ден
 before-noon: am
 after-noon: pm
 date: {day} {month} {year} г.
+day: {weekday}, {date}
 time: {time} 'ч'. {half}
 ahead year: one=след {0} година;след {0} години
 ahead day: one=след {0} ден;след {0} дни

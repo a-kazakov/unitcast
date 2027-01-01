@@ -50,6 +50,7 @@ from-today -2: മിനിഞ്ഞാന്ന്
 before-noon: AM
 after-noon: PM
 date: {year} {month} {day}
+day: {date}, {weekday}
 time: {time} {half}
 ahead year: {0} വർഷത്തിൽ
 ahead day: {0} ദിവസത്തിൽ
