@@ -239,7 +239,14 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
             && text != "marc"
             && !text.to_lowercase().starts_with("marco")
         {
-            let read = ids(&parser, &mut q, text);
+            // Some counted currency names are allowed only before a number.
+            // Combining marks can put them above the alphabetic character limit.
+            let read = if row.written_after {
+                ids(&parser, &mut q, text)
+            } else {
+                q.text = format!("{text} 5");
+                readings(&parser, &q)
+            };
             check!(
                 failures,
                 read.contains(id),

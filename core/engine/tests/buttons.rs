@@ -224,3 +224,32 @@ fn shared_engine_keeps_each_readers_row() {
         }
     });
 }
+
+#[test]
+fn appended_targets_respect_the_last_number_and_conversion_words() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for text in ["(3 m)^2", "5:30 - 4:15", "23:59:59 - 0:00:01"] {
+        assert!(keys(&e, text, &r).is_empty(), "{text}");
+    }
+    for (text, key, word) in [
+        ("3 m^2", "inch^2", "inches²"),
+        ("1 h + 30 m", "second", "s"),
+        ("1h30m", "second", "s"),
+        ("15% of 8000 kg/m3", "gram/liter", "g/L"),
+        ("$(2+3)", "EUR", "EUR"),
+        ("$-5", "EUR", "EUR"),
+        ("80 € 20% off", "USD", "USD"),
+        ("5 m * asin(0.5)", "foot", "ft"),
+    ] {
+        let buttons = e.answer(text, &r).buttons.unwrap();
+        assert!(
+            buttons.iter().any(|b| b.key == key && b.text == word),
+            "{text} → {buttons:?}"
+        );
+    }
+    assert_eq!(
+        e.answer("5 ft 3 in in cm", &r).parsed.unwrap().text,
+        "5 feet + 3 inches → centimeters"
+    );
+}

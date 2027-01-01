@@ -115,7 +115,10 @@ impl<'a> Reader<'a> {
             e
         })?;
         if let Some(w) = self.word() {
-            let missing = self.starts_value() || self.is("(");
+            let missing = self.starts_value()
+                || self.is("(")
+                || self.unit().is_some_and(|u| u.written_before)
+                    && self.get(1).is_some_and(|w| w.token.value().is_some());
             let reason = if missing {
                 Reason::MissingOperator
             } else if w.alt.zone.is_some() {
@@ -567,8 +570,11 @@ impl<'a> Reader<'a> {
             }
             if min <= JOIN && matches!(left.kind(), Kind::Date | Kind::Time) && self.starts_value()
             {
+                let span = self.span();
                 let next = self.expression(POWER)?;
-                left = self.combine_moment(left, next)?;
+                left = self
+                    .combine_moment(left, next)
+                    .map_err(|_| error(Reason::MissingOperator, span))?;
                 continue;
             }
             if min <= NEIGHBOUR
@@ -581,7 +587,7 @@ impl<'a> Reader<'a> {
                 if rhs.discount
                     || rhs.kind() == Kind::Percent
                         && self.has(|p| matches!(p, OptionalDecrease))
-                        && self.get(1).is_none()
+                        && self.next_target()
                 {
                     if !rhs.discount {
                         self.step()
@@ -755,7 +761,13 @@ impl<'a> Reader<'a> {
                 if let Some(n) = self.read_number()? {
                     n
                 } else {
-                    self.expression(POWER)?
+                    // Like a power, the operand of a prefix is complete before a
+                    // following unit. That unit can be the conversion target.
+                    let old = self.as_exponent;
+                    self.as_exponent = true;
+                    let operand = self.expression(POWER)?;
+                    self.as_exponent = old;
+                    operand
                 }
             } else if !s.reading.count.is_one()
                 || s.singular.is_some()
@@ -839,7 +851,11 @@ impl<'a> Reader<'a> {
         if self.has(|r| matches!(r, ImpliedOne)) && value.part() {
             self.step()
         }
-        if (value.plain() || value.kind() == Kind::Angle)
+        if (value.plain()
+            || value.kind() == Kind::Angle
+                && self
+                    .unit()
+                    .is_none_or(|u| self.parser.shape(&self.spelled(u, span, 1)).dim.is_none()))
             && (self.unit_start()
                 || self.unit().is_some() && self.has(|r| matches!(r, TargetForm)) && self.at == 1)
             && !self.as_exponent

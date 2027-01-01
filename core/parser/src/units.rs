@@ -200,6 +200,38 @@ impl<'a> Reader<'a> {
                 || w.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_)))
         })
     }
+    /// A spelling that names both a unit and a conversion cannot silently
+    /// change an earlier reading to make a trailing conversion complete.
+    fn conversion_word(&self) -> bool {
+        self.token().is_some_and(|token| {
+            self.parser
+                .words
+                .get(&folded_key(&token.text))
+                .is_some_and(|entries| {
+                    entries
+                        .iter()
+                        .any(|w| matches!(w.sense, Sense::Role(Production::Target, _)))
+                })
+        })
+    }
+
+    /// A last number takes its own unit. In particular, a power ends in the
+    /// exponent, and a difference of clocks ends in the last clock reading.
+    fn ends_in_number(&self, value: &Value) -> bool {
+        let mut node = value.node.as_ref();
+        let end = self.previous().end;
+        if let Expr::Binary(Operator::Subtract, left, right) = &node.kind {
+            let clock = |n: &Node| matches!(n.kind, Expr::Time(..) | Expr::Moment(..));
+            if clock(left) && clock(right) && (left.span.end == end || right.span.end == end) {
+                return true;
+            }
+        }
+        while let Expr::Binary(_, _, right) = &node.kind {
+            node = right;
+        }
+        matches!(node.kind, Expr::Number(..)) && node.span.end == end
+    }
+
     pub fn target_start(&self, explicit: bool) -> bool {
         self.unit_start()
             || self.word().is_some_and(|w| {
@@ -254,6 +286,28 @@ impl<'a> Reader<'a> {
                     Reason::Syntax
                 }));
             }
+            let marker = self.conversion_word();
+            if !explicit && !self.has(|p| matches!(p, TargetForm)) {
+                if self.ends_in_number(&value) {
+                    return Err(self.failure(Reason::Syntax));
+                }
+                if marker {
+                    if let Some(next) = self.get(1) {
+                        let join = matches!(next.token.text.as_str(), "+" | "," | ":")
+                            || next.alt.has(|p| matches!(p, TargetList));
+                        if !join {
+                            return Err(self.failure(Reason::Syntax));
+                        }
+                    } else if self
+                        .words
+                        .iter()
+                        .take(self.at)
+                        .any(|w| w.alt.unit.is_some() && w.alt.cost > 0)
+                    {
+                        return Err(self.failure(Reason::Incomplete));
+                    }
+                }
+            }
             let initial = self.read_units(true, false)?;
             if initial.part && !value.angle() && value.shape.dim.is_none() {
                 return Err(incompatible(value.span().union(self.previous())));
@@ -279,6 +333,14 @@ impl<'a> Reader<'a> {
                         });
                     }
                     break;
+                }
+                if !sign && !conjunction {
+                    if marker && list.len() == 1 {
+                        self.penalty = self.penalty.saturating_add(20_000);
+                    }
+                    if self.conversion_word() && self.get(1).is_some() {
+                        break;
+                    }
                 }
                 let before = self.span();
                 let next = self.read_units(true, false)?.list;
