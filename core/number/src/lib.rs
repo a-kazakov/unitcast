@@ -148,3 +148,10 @@ pub fn decimal(text: &str) -> Result<Fraction, Error> {
 pub fn pi() -> Fraction {
     decimal("3.14159265358979323846264338327950288419716939937510582097494459").unwrap_or_default()
 }
+
+mod functions;
+mod scalar;
+mod text;
+pub use scalar::Scalar;
+pub use text::finite_decimal;
+pub use text::{NumberText, Precision, WrittenNumber};

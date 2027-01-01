@@ -32,3 +32,12 @@ fn mathematical_names_are_stable_data_keys() {
     }
     assert!("".parse::<Function>().is_err());
 }
+
+#[test]
+fn only_terminating_fractions_have_an_ungrouped_literal() {
+    assert_eq!(
+        finite_decimal(&(integer(-7) / integer(40))).as_deref(),
+        Some("-0.175")
+    );
+    assert_eq!(finite_decimal(&(integer(1) / integer(3))), None);
+}
