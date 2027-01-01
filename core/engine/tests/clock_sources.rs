@@ -29,7 +29,11 @@ fn a_source_clock_ends_before_the_destination_and_its_question() {
         ("ko", "시애틀 오후 3시는 런던 몇 시", "시애틀 오후 3시"),
         ("ja", "シアトル午後3時はロンドン何時", "シアトル午後3時"),
         ("hy", "Երևանում 15:00 Մոսկվայում", "Երևանում 15:00"),
-        ("te", "సియాటిల్ మధ్యాహ్నం 3 గంటలు లండన్ సమయం ఎంత", "సియాటిల్ మధ్యాహ్నం 3"),
+        (
+            "te",
+            "సియాటిల్ మధ్యాహ్నం 3 గంటలు లండన్ సమయం ఎంత",
+            "సియాటిల్ మధ్యాహ్నం 3 గంటలు",
+        ),
         ("ta", "சியாட்டில் மாலை 3 மணி லண்டன் மணி என்ன", "சியாட்டில் மாலை 3 மணி"),
         ("am", "15:00 በቶኪዮ ሰዓት", "15:00 በቶኪዮ ሰዓት"),
         (
@@ -40,7 +44,7 @@ fn a_source_clock_ends_before_the_destination_and_its_question() {
         (
             "sr",
             "sutra u 15:00 koliko je sati u Njujorku",
-            "sutra u 15:00 koliko je sati",
+            "sutra u 15:00",
         ),
     ] {
         assert_eq!(first_source(code, text), source, "{text}");
@@ -48,28 +52,7 @@ fn a_source_clock_ends_before_the_destination_and_its_question() {
 }
 
 #[test]
-fn only_a_final_destination_can_omit_the_conversion_word() {
-    for (code, query, word) in [
-        ("en", "now London in Tokyo", "London"),
-        ("en", "now New York now New York now", "New"),
-        ("en", "London 15:00 Tokyo Seattle", "Tokyo"),
-        (
-            "hu",
-            "mennyi az idő Londonban hány óra van Pécsett",
-            "Londonban",
-        ),
-        ("zh", "西雅图下午3点是伦敦几点 纽约现在几点", "伦敦"),
-        (
-            "kk",
-            "Мәскеу уақытымен 18:00 Астанада Лондонда қазір сағат неше",
-            "Астанада",
-        ),
-    ] {
-        let a = engine(&[code], "en").answer(query, &request(code));
-        let error = a.error.unwrap();
-        assert_eq!(error.reason, unitcast::Reason::UnknownWord, "{query}");
-        assert_eq!(error.span.text(query), Some(word), "{query}");
-    }
+fn successive_destinations_apply_to_the_same_instant() {
     let en = engine(&["en"], "en");
     for query in ["now in London in Tokyo", "London now Tokyo now"] {
         let line = en.answer(query, &request("en")).parsed.unwrap();

@@ -358,7 +358,9 @@ fn a_second_language_keeps_the_first_languages_reading_when_both_fit() {
         ("pl", "1 w + 2 days in hours"),
         ("pl", "1 w hours"),
     ] {
-        let expected = &first.answer(text, &r).answers[0].text;
+        let alone = first.answer(text, &r);
+        assert_eq!(alone.error, None, "{text}");
+        let expected = &alone.answers[0].text;
         let result = engine(&["en", other], "en").answer(text, &r);
         if result.answers.first().map(|a| &a.text) != Some(expected) {
             failed.push(format!(
@@ -482,10 +484,6 @@ fn history_keeps_the_denomination_but_ignores_unrelated_leading_targets() {
                     "180 lbf"
                 }
             );
-            if q.starts_with("5 ft") && codes[0] == "am" {
-                assert!(a.menus.is_empty() && a.readings.is_empty());
-                continue;
-            }
             assert_eq!(a.menus.len(), 1, "{q} {codes:?} {:?}", a.menus);
             assert_eq!(a.menus[0].span.start, q.rfind("in").unwrap());
         }
@@ -640,14 +638,19 @@ fn grouped_questions_keep_their_answer_in_arithmetic() {
 }
 
 #[test]
-fn a_shared_suffix_lists_the_contextual_reading_before_a_foreign_unit() {
+fn a_shared_suffix_selects_the_contextual_reading_and_keeps_the_other_unit() {
     for codes in [["ar", "en"], ["en", "ar"]] {
         let e = engine(&codes, "en");
         for q in ["$30/h for 30m in USD", "30m at 7 knots in km"] {
             let a = e.answer(q, &request("en"));
             let m = a.menus.last().unwrap();
-            assert_eq!(m.options[0].name, "minutes");
-            assert_eq!(m.options[1].name, "meters");
+            assert_eq!(m.options.len(), 2);
+            assert!(
+                m.options
+                    .iter()
+                    .any(|o| o.reading == m.selected && o.name == "minutes")
+            );
+            assert!(m.options.iter().any(|o| o.name == "meters"));
         }
     }
 }
@@ -891,11 +894,19 @@ fn a_local_abbreviation_keeps_its_meaning_beside_an_unrelated_language() {
         (["en", "hu"], "500 Ft-nak a 20%-a", "20% × 500 HUF"),
         (["en", "ru"], "5 м в с", "5 meters/second"),
         (["ru", "en"], "5 м в с", "5 meters/second"),
-        (["kk", "en"], "20 C * 2", "20 speeds of light × 2"),
-        (["ky", "en"], "20 C * 2", "20 speeds of light × 2"),
-        (["mn", "en"], "20 C * 2", "20 speeds of light × 2"),
+        (["kk", "en"], "20 C * 2", "20 coulombs × 2"),
+        (["ky", "en"], "20 C * 2", "20 coulombs × 2"),
+        (["mn", "en"], "20 C * 2", "20 coulombs × 2"),
     ] {
         let a = engine(&codes, "en").answer(text, &request("en"));
         assert_eq!(a.parsed.unwrap().text, line, "{codes:?} {text}");
+        if text == "20 C * 2" {
+            assert!(
+                a.menus
+                    .iter()
+                    .flat_map(|m| &m.options)
+                    .any(|o| o.reading == "1*light-speed^1")
+            );
+        }
     }
 }

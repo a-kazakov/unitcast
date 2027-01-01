@@ -15,26 +15,6 @@ pub(crate) fn clock(hour: i32, minute: i32, second: i32) -> Option<Time> {
     .ok()
 }
 impl Reader<'_> {
-    // An ambiguous preposition can be tried as a rate or a target before
-    // its clock reading. Diagnose the full clock phrase in either case.
-    pub fn clock_role(
-        &self,
-        word: crate::grammar::WordAt<'_>,
-        role: fn(Production) -> bool,
-    ) -> bool {
-        word.alt.has(role)
-            || word.alt.multiple
-                && self
-                    .parser
-                    .words
-                    .get(&folded_key(&word.token.text))
-                    .is_some_and(|words| {
-                        words
-                            .iter()
-                            .any(|w| matches!(w.sense, Sense::Role(p, _) if role(p)))
-                    })
-    }
-
     pub fn zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
         let start = self.span();
         if self.has(|p| matches!(p, ZoneFirst)) && self.get(1).is_some_and(|w| w.alt.zone.is_some())
@@ -174,91 +154,17 @@ impl Reader<'_> {
         })
     }
 
-    // Once the source is fixed, a bare place can only be the final
-    // destination. Another conversion needs a marker before the first
-    // destination too. Point at its first unbound word.
-    pub(super) fn check_bare_place(&self) -> Result<()> {
-        let mut remaining = self.words.iter().skip(self.at);
-        let second = remaining.find(|w| {
-            w.alt.zone.is_some()
-                || !w
-                    .alt
-                    .has(|p| matches!(p, CurrentMoment | ZoneFirst | Production::Target))
-                    && !self.converts(w.token)
-        });
-        if second.is_some_and(|w| w.alt.zone.is_some())
-            && let Some(first) = self
-                .words
-                .get(..self.at)
-                .and_then(|prior| prior.iter().rev().find(|w| w.alt.zone.is_some()))
-        {
-            let mut span = first.token.span;
-            if !self.word().is_some_and(|w| w.alt.zone.is_some())
-                && let Some(word) = span
-                    .text(&self.query.text)
-                    .and_then(|name| name.split_whitespace().next())
-            {
-                span.end = span.start.saturating_add(word.encode_utf16().count());
-            }
-            return Err(error(Reason::UnknownWord, span));
-        }
-        Ok(())
-    }
-
-    // Some phrases for the present also ask for a number of hours.
-    // A final word for the present on its own keeps the place reading.
-    fn asks_amount(&self) -> bool {
-        let Some((first, rest)) = self.token().and_then(|t| t.text.split_once(' ')) else {
-            return false;
-        };
-        self.parser
-            .words
-            .get(&folded_key(first))
-            .is_some_and(|words| {
-                words
-                    .iter()
-                    .any(|w| matches!(w.sense, Sense::Role(UnitQuestion, _)))
-            })
-            && !rest.split_whitespace().next_back().is_some_and(|last| {
-                self.parser
-                    .words
-                    .get(&folded_key(last))
-                    .is_some_and(|words| {
-                        words
-                            .iter()
-                            .any(|w| matches!(w.sense, Sense::Role(CurrentMoment, _)))
-                    })
-            })
-    }
-
     /// A question about the time may stand between a moment and its
     /// destination or after a named place.
-    pub fn time_question(&mut self, left: &Value) -> Result<bool> {
-        if !left.moment() || !self.has(|p| matches!(p, CurrentMoment)) {
-            return Ok(false);
-        }
-        let destination = self.zone_follows();
-        // A question about the present cannot supply an hour for
-        // a preceding calendar day or a relative date.
-        if destination
-            && !self.has(|p| matches!(p, ClockPrefix | ZoneLast))
-            && matches!(left.node.kind, Expr::Date(_) | Expr::Binary(..))
-            && self.asks_amount()
-        {
-            let span = left.span().union(self.span());
-            self.step();
-            if self.has(|r| matches!(r, Production::Target)) {
-                self.step();
-            }
-            self.zone(false)?;
-            return Err(incompatible(span));
-        }
-        Ok(destination
-            || match &left.node.kind {
-                Expr::Time(_, Some(_)) | Expr::Convert(..) => true,
-                Expr::Moment(_, zone) => zone.source.is_some(),
-                _ => false,
-            })
+    pub fn time_question(&self, left: &Value) -> bool {
+        left.moment()
+            && self.has(|p| matches!(p, CurrentMoment))
+            && (self.zone_follows()
+                || match &left.node.kind {
+                    Expr::Time(_, Some(_)) | Expr::Convert(..) => true,
+                    Expr::Moment(_, zone) => zone.source.is_some(),
+                    _ => false,
+                })
     }
     /// A written clock prefix also serves as a relation in many languages.
     /// Try its clock reading before taking an operator or the end of a range.
@@ -297,7 +203,6 @@ impl Reader<'_> {
             let named_now = self.has(|p| matches!(p, CurrentMoment));
             let mut now = self.reference(start, false)?;
             self.step();
-            let implicit = self.word().is_some_and(|w| w.alt.zone.is_some());
             if self.has(|r| matches!(r, Production::Target)) {
                 self.step();
             }
@@ -305,8 +210,10 @@ impl Reader<'_> {
             let zone = self
                 .zone(false)?
                 .ok_or_else(|| self.failure(Reason::Syntax))?;
-            if implicit {
-                self.check_bare_place()?;
+            // Two adjacent place names need a conversion word. A
+            // preposition can have the same spelling as the first place.
+            if self.word().is_some_and(|w| w.alt.zone.is_some()) {
+                return Err(error(Reason::UnknownWord, place));
             }
             // With an intervening place particle the complete trailing
             // question supplies the reference instead of a leading word.
@@ -650,27 +557,7 @@ impl Reader<'_> {
         let day_adjacent = previous_day(self, saved);
         // A conversion or a second place is outside the clock literal.
         // Keep it out of the diagnostic even if it identifies the source.
-        let mut literal = self.from(start);
-        if before.is_some()
-            && suffix.is_some()
-            && (saved != 0 || self.word().is_some())
-            && let Some([.., digits, word]) = self.words.get(..self.at)
-            && digits.token.value().is_some()
-            && (word.alt.has(|r| matches!(r, Ordinal))
-                || self.word().is_some_and(|w| w.alt.zone.is_some())
-                    && self
-                        .parser
-                        .entries(&folded_key(&word.token.text))
-                        .next()
-                        .is_some())
-            && self
-                .parser
-                .words
-                .get(&folded_key(&word.token.text))
-                .is_some_and(|ws| ws.iter().any(|w| matches!(w.sense, Sense::Role(Ignore, _))))
-        {
-            literal.end = digits.token.span.end;
-        }
+        let literal = self.from(start);
         let explicit_target = self.has(|r| matches!(r, Production::Target))
             && !self.has(|r| matches!(r, ZoneFirst))
             && !self
@@ -701,17 +588,6 @@ impl Reader<'_> {
         } else {
             self.clock_zone(timestamp)?
         };
-        if zone.is_none()
-            && self.has(|r| matches!(r, CurrentMoment))
-            && self.asks_amount()
-            && colon
-            && self
-                .get(1)
-                .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target)))
-            && self.get(2).is_some_and(|w| w.alt.zone.is_some())
-        {
-            literal = literal.union(self.span());
-        }
         let span = start.union(last);
         let clock_span = if explicit_target || zone.is_none() {
             literal
@@ -826,7 +702,7 @@ impl Reader<'_> {
                     })
                 || list
                 || start_duration);
-        if open
+        if elapsed
             && let Some([middle @ .., ask, _, end]) = self.words.get(self.at..)
             && middle
                 .iter()
@@ -834,14 +710,7 @@ impl Reader<'_> {
             && ask.alt.has(|r| matches!(r, UnitQuestion))
             && end.alt.has(|r| matches!(r, RangeEndSuffix))
         {
-            // A question about a deadline cannot become the second
-            // term of a sum, even if its suffix also marks a rate.
-            if previous.is_some_and(|w| w.token.text == "+") {
-                return Err(error(Reason::Syntax, ask.token.span));
-            }
-            if elapsed {
-                return Err(incompatible(span.union(end.token.span)));
-            }
+            return Err(incompatible(span.union(end.token.span)));
         }
         if elapsed {
             let short = seconds.is_none()

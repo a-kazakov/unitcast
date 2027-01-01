@@ -17,7 +17,6 @@ pub(crate) struct Alternative {
     pub cost: i32,
     pub shifted: bool,
     pub multiple: bool,
-    pub correction: bool,
     pub list_member: bool,
     pub weaker_word: bool,
     pub requires_conversion: bool,
@@ -357,13 +356,10 @@ impl Parser {
             })
     }
 
-    // The same spelling can name a unit, join a list, and introduce
-    // a conversion. A lower-ranked connector counts as a correction
-    // when needed, unless it overlaps an existing compound spelling.
+    // A connector shared by languages may join amounts, list targets
+    // or introduce a conversion.
     fn contested_connector(
-        &self,
         options: &mut [Alternative],
-        tokens: &[Token],
         phrase: &Phrase,
         prior: Option<&Term>,
         next: Option<&Phrase>,
@@ -374,18 +370,11 @@ impl Parser {
         else {
             // The shared rate reading has the same grammar in both
             // languages. A descending pair may take the extra conjunction
-            // in one of them. Count it as a correction only if the other
-            // language was preferred.
+            // in one of them.
             let rate = |o: &Alternative| o.has(|r| matches!(r, Production::LeadingRate));
-            if let Some(cost) = options
-                .iter()
-                .filter(|o| rate(o) && !o.multiple)
-                .map(|o| o.cost)
-                .min()
-            {
+            if options.iter().any(|o| rate(o) && !o.multiple) {
                 for option in options {
                     if option.multiple && option.has(|r| matches!(r, Production::TargetList)) {
-                        option.correction = option.cost > cost;
                         // A descending sum keeps one dimension, while a
                         // quotient of like units has none. Prefer the join
                         // within the language that offers both.
@@ -398,110 +387,21 @@ impl Parser {
             }
             return;
         };
-        let span = phrase.token.span;
-        let start = tokens.partition_point(|t| t.span.start < span.start);
-        if !options.iter().any(|o| {
-            o.cost < target.cost
-                && o.languages.is_disjoint(&target.languages)
-                && o.roles()
-                    .any(|(role, _)| !matches!(role, Production::Ignore))
-        }) {
-            // A percentage or range may force a different reading
-            // even when conversion was the first choice.
-            let percentage = start
-                .checked_sub(1)
-                .and_then(|i| tokens.get(i))
-                .and_then(|before| self.words.get(&folded_key(&before.text)))
-                .is_some_and(|words| {
-                    words
-                        .iter()
-                        .any(|w| matches!(w.sense, Sense::Role(Production::Percentage, _)))
-                });
-            let first = target.languages.clone();
-            let cost = target.cost;
-            // A list reading also belongs in the menu when the
-            // conversion, rather than the conjunction, ranks first.
-            let repeated_part = prior.is_some_and(|t| t.token.text == phrase.token.text)
-                && start
-                    .checked_sub(3)
-                    .and_then(|i| tokens.get(i))
-                    .is_some_and(|t| {
-                        self.entries(&folded_key(&t.text)).any(|(_, s)| {
-                            s.reading.factors.iter().any(|(id, _)| {
-                                self.data.units.get(id).is_some_and(|u| u.part.is_some())
-                            })
-                        })
-                    });
-            let list = !repeated_part
-                && next.is_some_and(|n| n.token.text != phrase.token.text)
-                && options.iter().any(|o| {
-                    o.languages.is_disjoint(&first)
-                        && o.has(|r| matches!(r, Production::TargetList))
-                });
-            let shared_target = options.iter().any(|o| {
-                o.languages.is_disjoint(&first) && o.has(|r| matches!(r, Production::Target))
-            });
-            for option in options {
-                if list && option.unit.is_some() {
-                    option.list_member = true;
-                }
-                if option.cost > cost
-                    && option.languages.is_disjoint(&first)
-                    && option.has(|r| {
-                        matches!(r, Production::RangeMiddle)
-                            || percentage && !shared_target && matches!(r, Production::Infix(..))
-                    })
-                {
-                    option.correction = true;
-                }
-            }
-            return;
-        }
-        let overlap = (start.saturating_sub(8)..=start).any(|i| {
-            let Some(rest) = tokens.get(i..) else {
-                return false;
-            };
-            // Starting a competing spelling inside a compound name
-            // only works if its prefix has a meaning of its own.
-            if i < start
-                && let Some(p) = prior
-                && let Some(t) = rest.first()
-                && t.span.start > p.token.span.start
-                && let Some(prefix) =
-                    tokens.get(tokens.partition_point(|t| t.span.start < p.token.span.start)..i)
-                && !self.known(&folded_key(&key(prefix)))
-            {
-                return false;
-            }
-            (2..=rest.len().min(9)).any(|width| {
-                rest.get(..width).is_some_and(|group| {
-                    group.last().is_some_and(|t| {
-                        t.span.end >= span.end && (i < start || t.span.end > span.end)
-                    }) && self.known(&folded_key(&key(group)))
-                })
-            })
-        });
-        let list = options
-            .iter()
-            .any(|o| o.cost < target.cost && o.has(|r| matches!(r, Production::TargetList)))
-            && next.is_none_or(|n| phrase.token.text != n.token.text);
-        // A bare unit before a number can ask for a conversion.
-        // Do not prefer a list merely because its conjunction is local.
-        let fronted = prior.is_some_and(|p| {
-            tokens
-                .first()
-                .is_some_and(|t| t.span.start == p.token.span.start)
-                && p.options.iter().any(|o| o.unit.is_some())
-        }) && next.is_some_and(|p| p.token.value().is_some());
+        let conjunction = |a: &Alternative| a.has(|r| matches!(r, Production::TargetList));
+        let repeated = |token: &Token| token.text == phrase.token.text;
+        let list = !prior.is_some_and(|p| repeated(&p.token))
+            && !next.is_some_and(|p| repeated(&p.token))
+            && options.iter().any(conjunction);
+        let prefer_list = list
+            && options
+                .iter()
+                .any(|o| conjunction(o) && o.cost < target.cost)
+            && next.is_none_or(|p| p.token.value().is_none());
         for option in options {
-            if option.has(|r| matches!(r, Production::Target)) {
-                option.correction = !overlap;
-                if list && !fronted {
-                    option.cost = option.cost.saturating_add(100_000);
-                }
-            } else if list && option.unit.is_some() {
-                option.list_member = true;
+            if prefer_list && option.has(|r| matches!(r, Production::Target)) {
+                option.cost = option.cost.saturating_add(100_000);
             }
+            option.list_member |= list && option.unit.is_some();
         }
     }
 
@@ -1393,7 +1293,7 @@ impl Parser {
                 }
             }
             if phrase.languages.len() > 1 {
-                self.contested_connector(&mut options, tokens, phrase, terms.last(), next);
+                Self::contested_connector(&mut options, phrase, terms.last(), next);
             }
             if before && next.is_some() && options.iter().any(|o| o.unit.is_some()) {
                 let weaker =
@@ -1413,7 +1313,6 @@ impl Parser {
                         // before another unit introduces the target.
                         for o in options.iter_mut().filter(|o| weaker(o)) {
                             o.cost = o.cost.saturating_sub(100_000);
-                            o.correction = true;
                         }
                     } else if matches!(terms.as_slice(), [.., operator, _] if operator.token.text == "^")
                     {
@@ -1750,8 +1649,14 @@ impl Parser {
                     .filter(|a| a.unit.is_some())
                     .map(weight)
                     .fold(0., f64::max);
+                // A word for a number in the preferred language comes
+                // first. The unit may still be the only valid reading.
                 if options.iter().any(|a| scale(a) && weight(a) >= best) {
-                    options.retain(scale);
+                    for unit in options.iter_mut().filter(|a| a.unit.is_some()) {
+                        if !unit.reading.as_ref().is_some_and(|r| q.uses(r) > 0.) {
+                            unit.cost = unit.cost.saturating_add(100_000);
+                        }
+                    }
                 }
             }
         }

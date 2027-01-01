@@ -271,44 +271,30 @@ fn a_shorter_parse_keeps_the_language_of_overlapping_spellings() {
 }
 
 #[test]
-fn a_contested_connector_teaches_the_language_only_when_it_corrects_a_failed_reading() {
-    // The spelling of the conversion word is also a Slovenian conjunction.
+fn a_shared_connector_alone_does_not_teach_a_language() {
     let r = request("en");
     let e = engine(&["sl", "en"], "en");
     let first = engine(&["en", "sl"], "en");
+    // The English conversion word is also a Slovenian conjunction.
     for text in [
         "0 K in F",
-        "€49.99 in USD",
         "8 oz + 1 lb in oz",
-        "1 troy oz in g",
-        "how much is 100 eur in usd",
-        "tell me 70 F in C",
-        "what's 5 usd in eur",
-    ] {
-        let result = e.answer(text, &r);
-        assert_eq!(result.error, None, "{text}");
-        assert_eq!(result.languages, ["en"], "{text}");
-        assert!(first.answer(text, &r).languages.is_empty(), "{text}");
-    }
-    // The connector overlaps an entire compound spelling in both languages.
-    for text in [
         "1 oz in g",
         "5 kg/s in lb/min",
-        "-40 N in lbf",
-        "100 Nm in lb-ft",
+        "1,500 m to km",
     ] {
-        assert!(e.answer(text, &r).languages.is_empty(), "{text}");
+        for app in [&e, &first] {
+            let result = app.answer(text, &r);
+            assert_eq!(result.error, None, "{text}");
+            assert!(result.languages.is_empty(), "{text}");
+        }
     }
-    // A word that can only be omitted does not compete with a conversion.
-    for text in ["1,500 m to km", "convert 72 f to c please"] {
-        assert!(e.answer(text, &r).languages.is_empty(), "{text}");
-    }
-    // The function name is also a local currency spelling. It gives the
-    // conjunction priority until the conversion forces the second reading.
-    assert_eq!(
-        first.answer("sum(1 h, 30 min, 900 s) in min", &r).languages,
-        ["en", "sl"]
+    assert!(
+        e.answer("how much is 100 eur in usd", &r)
+            .languages
+            .is_empty()
     );
+    assert_eq!(e.answer("100 euros in dollars", &r).languages, ["en"]);
     let combined = e.answer("1.500 km in m", &r);
     assert!(combined.languages.is_empty());
     assert!(combined.many_targets);
@@ -331,7 +317,7 @@ fn a_contested_connector_teaches_the_language_only_when_it_corrects_a_failed_rea
 }
 
 #[test]
-fn a_list_corrects_a_conjunction_that_would_drop_its_last_unit() {
+fn a_shared_unit_can_end_a_list_or_start_another_conversion() {
     let e = engine(&["sl", "en"], "en");
     let first = engine(&["en", "sl"], "en");
     let r = request("en");
@@ -347,17 +333,17 @@ fn a_list_corrects_a_conjunction_that_would_drop_its_last_unit() {
             "176 centimeters → feet + inches",
             "{text}"
         );
-        assert_eq!(result.languages, ["en"], "{text}");
+        assert!(result.languages.is_empty(), "{text}");
         assert!(first.answer(text, &r).languages.is_empty(), "{text}");
     }
-    for (text, languages) in [("176 cm to ft in", vec![]), ("176 cm in ft in", vec!["en"])] {
+    for text in ["176 cm to ft in", "176 cm in ft in"] {
         let result = e.answer(text, &r);
         assert_eq!(
             result.parsed.unwrap().text,
             "176 centimeters → feet → inches",
             "{text}"
         );
-        assert_eq!(result.languages, languages, "{text}");
+        assert!(result.languages.is_empty(), "{text}");
     }
     assert!(e.answer("176 cm to in+ft", &r).languages.is_empty());
 }
@@ -445,7 +431,7 @@ fn a_percentage_operator_can_resolve_a_contested_connector() {
     for text in ["8% on $50", "20% on 80"] {
         let result = e.answer(text, &r);
         assert_eq!(result.error, None, "{text}");
-        assert_eq!(result.languages, ["en"], "{text}");
+        assert!(result.languages.is_empty(), "{text}");
     }
 }
 
@@ -469,7 +455,7 @@ fn a_range_marker_can_resolve_two_conversion_words() {
     // between the endpoints of a clock range.
     let e = engine(&["pl", "en"], "en");
     let r = request("en");
-    assert_eq!(e.answer("9:15 to 17:45 in h", &r).languages, ["en"]);
+    assert!(e.answer("9:15 to 17:45 in h", &r).languages.is_empty());
     assert!(e.answer("1,500 m to km", &r).languages.is_empty());
 }
 
@@ -533,7 +519,7 @@ fn competing_conjunctions_follow_a_mixed_quantity_or_a_conversion() {
 fn a_conjunction_can_replace_a_word_for_price_or_time() {
     let r = request("en");
     let answer = engine(&["en", "fil"], "en").answer("2 weeks at 8 hours/1 day", &r);
-    assert_eq!(answer.languages, ["fil"]);
+    assert!(answer.languages.is_empty());
     let answer = engine(&["it", "en"], "en").answer("50% in decimal", &r);
     assert_eq!(answer.languages, ["en"]);
 }
@@ -711,57 +697,37 @@ fn an_unavailable_divisor_is_not_offered_as_a_conversion() {
 }
 
 #[test]
-fn a_measurement_can_price_the_total_instead_of_the_quantity() {
+fn a_unit_price_must_match_the_measured_amount() {
     let e = engine(&["ar"], "en");
     let mut r = request("ar");
     let q = "500 غرام ب10 دولار للكيلو";
     let answer = e.answer(q, &r);
     assert_eq!(answer.answers[0].text, "5.00 USD");
-    let menu = answer
-        .menus
-        .iter()
-        .find(|m| m.span.text(q) == Some("كيلو"))
-        .unwrap();
-    assert_eq!(menu.options.len(), 2);
-    let other = &menu.options[1];
-    assert_eq!(other.name, "kilometers");
-    r.picks.push(
-        unitcast::Pick::decode(&format!(
-            "{}:{}:{}",
-            menu.span.start, menu.span.end, other.reading
-        ))
-        .unwrap(),
-    );
-    let answer = e.answer(q, &r);
-    assert_eq!(
-        answer.parsed.unwrap().text,
-        "(500 grams × 10 USD/gram)/kilometer"
-    );
-    assert_eq!(answer.answers[0].text, "5,000.00 USD/km");
-    assert!(!answer.buttons.unwrap().is_empty());
-    r.picks.clear();
+    assert!(answer.menus.iter().all(|m| m.span.text(q) != Some("كيلو")));
     r.favourites =
         unitcast::Scores::decode(&format!("17.0\t{}\tkilometer", r.now.as_millisecond()));
     let grouped = e.answer(&format!("({q}) / 10"), &r);
-    assert_eq!(grouped.menus.len(), 2);
-    assert_eq!(grouped.answers[0].text, "0.50 USD");
-    assert_eq!(
-        e.answer("500 غرام ب10 دولار في كيلومتر", &r).answers[0].text,
-        "5,000.00 USD/km"
-    );
     assert!(
-        e.answer("500 غرام ب10 دولار لكل كيلومتر", &r)
-            .error
-            .is_some()
+        grouped
+            .menus
+            .iter()
+            .all(|m| m.options.iter().all(|o| o.name != "kilometers"))
     );
+    assert_eq!(grouped.answers[0].text, "0.50 USD");
+    for text in [
+        "500 غرام ب10 دولار في كيلومتر",
+        "500 غرام ب10 دولار لكل كيلومتر",
+    ] {
+        assert!(e.answer(text, &r).error.is_some());
+    }
 }
 
 #[test]
-fn a_second_connector_can_apply_a_divisor_to_a_fronted_conversion() {
+fn an_article_in_a_question_does_not_divide_its_answer() {
     for pair in [["en", "es"], ["es", "en"]] {
         let a = engine(&pair, "en").answer("how many feet in a mile", &request("en"));
-        assert_eq!(a.menus.len(), 1);
-        assert_eq!(a.menus[0].options[1].name, "(1 inch → feet)/mile");
+        assert!(a.menus.is_empty());
+        assert_eq!(a.parsed.unwrap().text, "1 mile → feet");
     }
     for pair in [["en", "cs"], ["cs", "en"]] {
         let a = engine(&pair, "en").answer("feet in a mile", &request("en"));
@@ -781,7 +747,7 @@ fn a_joined_minor_amount_can_end_at_a_shared_conversion_word() {
             Some("11"),
             "{code}"
         );
-        assert_eq!(answer.languages, ["en"], "{code}");
+        assert!(answer.languages.is_empty(), "{code}");
     }
     let local = engine(&["ar", "en"], "en").answer(text, &r);
     assert_eq!(
@@ -1181,16 +1147,11 @@ fn numbers_and_articles_cannot_replace_a_working_conversion_connector() {
 #[test]
 fn repeated_borrowed_symbols_obey_the_same_order_as_native_symbols() {
     for code in ["am", "uk"] {
-        for (languages, menu_count) in [([code, "en"], 0), (["en", code], 1)] {
+        for languages in [[code, "en"], ["en", code]] {
             let result = engine(&languages, "en").answer("5 ft 3 in in cm", &request("en"));
             assert_eq!(result.answers[0].text, "160.02 cm");
-            assert_eq!(
-                result.menus.len(),
-                menu_count,
-                "{languages:?}: {:?}",
-                result.menus
-            );
-            assert_eq!(result.readings.len(), menu_count);
+            assert_eq!(result.menus.len(), 1, "{languages:?}: {:?}", result.menus);
+            assert_eq!(result.readings.len(), 1);
             assert!(result.languages.is_empty());
         }
     }
@@ -1227,20 +1188,19 @@ fn only_open_angles_in_the_chosen_rate_produce_menus() {
 }
 
 #[test]
-fn taking_a_target_as_part_of_the_source_does_not_make_it_ambiguous() {
+fn an_open_angle_can_be_chosen_before_the_conversion() {
     let r = request("en");
     for code in ["cs", "sk", "sl"] {
         let e = engine(&["en", code], "en");
         for text in ["25 to deg", "pi to rad"] {
             let a = e.answer(text, &r);
             assert_eq!(a.error, None);
-            assert_eq!(a.readings.len(), 1, "{code} {text}: {:?}", a.readings);
+            assert_eq!(a.readings[0].reading, "1*radian^1", "{code} {text}");
             assert_eq!(a.readings[0].start, a.readings[0].end);
         }
     }
     let a = engine(&["en", "ca"], "en").answer("$3/kg in eur per 100 g", &r);
     assert_eq!(a.parsed.unwrap().text, "3 USD/kilogram → EUR/100 grams");
-    assert_eq!(a.readings.len(), 1);
     assert_eq!(a.readings[0].reading, "1*USD^1");
 }
 
@@ -1307,9 +1267,9 @@ fn a_side_connector_can_multiply_an_implicit_angle_by_a_unit() {
 
 #[test]
 fn the_same_rate_word_can_join_descending_amounts_in_another_language() {
-    for (active, parsed, learned) in [
-        (["fil", "en"], "2 weeks + 8 hours", false),
-        (["en", "fil"], "2 weeks ÷ 8 hours", true),
+    for (active, parsed) in [
+        (["fil", "en"], "2 weeks + 8 hours"),
+        (["en", "fil"], "2 weeks ÷ 8 hours"),
     ] {
         let e = engine(&active, "en");
         let r = request("en");
@@ -1324,7 +1284,7 @@ fn the_same_rate_word_can_join_descending_amounts_in_another_language() {
         );
         let grouped = e.answer("2 weeks at 8 hours/1 day", &r);
         assert_eq!(grouped.parsed.unwrap().text, "(2 weeks + 8 hours) ÷ 1 day");
-        assert_eq!(grouped.languages.iter().any(|l| l == "fil"), learned);
+        assert!(grouped.languages.is_empty());
         let rate = e.answer("100 m at 10 m/s", &r);
         assert_eq!(rate.parsed.unwrap().text, "100 meters ÷ 10 meters/second");
         assert_eq!(rate.menus.len(), 1);

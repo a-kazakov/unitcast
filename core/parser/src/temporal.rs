@@ -129,21 +129,11 @@ impl Reader<'_> {
             if !self.has(|p| matches!(p, RangeMiddle)) {
                 return Err(self.failure(Reason::Syntax));
             }
-            // A rate or relative connector can absorb the rest of a
-            // failed range as its first operand. Another endpoint is
-            // still needed in that reading.
-            let relation = self
-                .word()
-                .is_some_and(|w| self.clock_role(w, |p| matches!(p, Infix(..))));
             self.step();
             let right = self.expression(SUM)?;
-            let mut result = self.range(left, right).map_err(|_| {
-                if relation && self.word().is_none() && !paired {
-                    self.failure(Reason::Incomplete)
-                } else {
-                    incompatible(self.from(start))
-                }
-            })?;
+            let mut result = self
+                .range(left, right)
+                .map_err(|_| incompatible(self.from(start)))?;
             // A complete opening and closing pair outranks a place
             // or a leading rate with the same spelling.
             self.penalty = self.penalty.saturating_sub(2);
@@ -203,13 +193,6 @@ impl Reader<'_> {
                 return Err(error(Reason::UnknownWord, start));
             }
             self.step();
-            if self.has(|p| matches!(p, CurrentMoment)) && self.relative_endpoint(1) {
-                self.step();
-                let now = self.reference(self.from(start), false)?;
-                return self
-                    .convert(now, crate::Target::Zone(zone), self.from(start))
-                    .map(Some);
-            }
             // A second place question asks for the same instant. Keep
             // its destination outside the first question's source.
             if self.has(|p| matches!(p, CurrentMoment | ZoneLast))
@@ -261,7 +244,6 @@ impl Reader<'_> {
             })? && let Expr::Time(_, ref mut place) = v.node.kind
             {
                 if let Some(target) = place.replace(zone) {
-                    self.check_bare_place()?;
                     if self.has(|r| matches!(r, CurrentMoment)) {
                         self.step();
                     }
@@ -275,23 +257,13 @@ impl Reader<'_> {
                 v.node.span = self.from(start);
                 return Ok(Some(v));
             }
-            // A place followed by a day-part marker is known. When
-            // the numeral cannot start an hour, the marker is the
-            // first word that could not attach to the clock.
-            if self.has(|p| matches!(p, Meridiem(_) | Night))
-                && self.get(1).is_some_and(|w| w.token.value().is_some())
-            {
-                let mut span = self.span();
-                if let Some(text) = span.text(&self.query.text)
-                    && let Some(first) = text.split_whitespace().next()
-                {
-                    span.end = span.start.saturating_add(first.encode_utf16().count());
-                }
-                return Err(error(Reason::Syntax, span));
-            }
             return Err(error(Reason::UnknownWord, start));
         }
-        if (self.at == 0 || self.grouped > 0)
+        if self
+            .words
+            .get(..self.at)
+            .and_then(|s| s.last())
+            .is_none_or(|w| w.token.text == "(")
             && let Some(value) = self.inflected_duration()?
         {
             return Ok(Some(value));
@@ -300,11 +272,6 @@ impl Reader<'_> {
             return Ok(Some(day));
         }
         self.clock_value(false)
-    }
-    /// A quotient of a grouped expression cannot have a moment as
-    /// numerator. Use this to resolve an otherwise ambiguous suffix.
-    pub(super) fn duration_group(&self) -> bool {
-        self.grouped > 0 && self.is(")") && self.get(1).is_some_and(|w| w.token.text == "/")
     }
     // An inflected time unit can serve as a denominator after a quantity,
     // or express an interval from now after a bare number.
@@ -383,12 +350,6 @@ impl Reader<'_> {
         if ending.is_none() && self.has_plain_spelling(&word.token.text, id) {
             return Ok(None);
         }
-        if self.at != 0
-            && !(self.get(2).is_some_and(|w| w.token.text == ")")
-                && self.get(3).is_some_and(|w| w.token.text == "/"))
-        {
-            return Ok(None);
-        }
         let mut unit = word.token.span;
         if let Some((_, end)) = ending {
             unit.end = end;
@@ -403,9 +364,6 @@ impl Reader<'_> {
         self.step();
         if suffix.is_some() {
             self.step();
-        }
-        if self.duration_group() {
-            return Ok(Some(amount));
         }
         let mut relation = self.previous();
         if let Some((_, start)) = ending {

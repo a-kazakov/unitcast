@@ -87,7 +87,6 @@ impl Reader<'_> {
     }
     pub fn temporal_relation(&mut self, left: Value) -> Result<Value> {
         let past = self.has(|p| matches!(p, RelativePrefix(false)));
-        let range = self.has(|p| matches!(p, RangeMiddle));
         self.step();
         let amount = self.expression(JOIN)?;
         if left.kind() == Kind::Date
@@ -98,15 +97,7 @@ impl Reader<'_> {
         }
         if amount.moment() || amount.plain() {
             if self.has(|p| matches!(p, RangeEndSuffix)) {
-                let open = self.has(|p| matches!(p, RangeMiddle)) && self.get(1).is_none();
                 self.step();
-                if open {
-                    // The same word can introduce another endpoint if
-                    // the two quantities do not make a clock range.
-                    return self
-                        .range(left, amount)
-                        .map_err(|_| self.failure(Reason::Incomplete));
-                }
             }
             self.penalty = self.penalty.saturating_sub(4500);
             return self.range(left, amount);
@@ -117,14 +108,7 @@ impl Reader<'_> {
         }
         let before = past || self.has(|p| matches!(p, RelativeSuffix(false)));
         if self.has(|p| matches!(p, RelativeSuffix(_))) {
-            let end = self.span();
             self.step();
-            // If the result must be a duration, the relation can
-            // introduce an endpoint relative to the supplied present.
-            if range && self.duration_group() {
-                let right = self.relative(amount, end, !before)?;
-                return self.range(left, right);
-            }
         }
         self.binary(
             if before {
@@ -140,18 +124,6 @@ impl Reader<'_> {
         self.has(|p| matches!(p, RangeMiddle))
             && (left.moment() || left.plain())
             && !self.next_target()
-    }
-    /// A suffix can make an amount into a complete endpoint even
-    /// when the range marker can also introduce a rate or a zone.
-    pub fn relative_endpoint(&self, offset: usize) -> bool {
-        matches!(
-            self.words.get(self.at.saturating_add(offset)..),
-            Some([relation, count, unit, end, ..])
-                if relation.alt.has(|p| matches!(p, RangeMiddle))
-                    && (count.token.value().is_some() || count.alt.number_word().is_some())
-                    && unit.alt.unit.is_some()
-                    && end.alt.has(|p| matches!(p, RelativeSuffix(_)))
-        )
     }
     pub fn range(&mut self, left: Value, right: Value) -> Result<Value> {
         let span = left.span().union(right.span());

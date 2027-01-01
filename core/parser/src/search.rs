@@ -36,36 +36,13 @@ fn unclosed(tokens: &[Token]) -> Option<Span> {
 
 /// An open expression may still acquire a unit or a divisor. Only
 /// delay diagnostics that could change when the group closes.
-fn pending_group(tokens: &[Token], terms: &[Term], error: &ParseError) -> Option<Span> {
+fn pending_group(tokens: &[Token], error: &ParseError) -> Option<Span> {
+    if !matches!(error.reason, Reason::Syntax | Reason::IncompatibleUnits) {
+        return None;
+    }
     let last = tokens.last()?;
     let open = unclosed(tokens)?;
-    let pending = match error.reason {
-        Reason::IncompatibleUnits => open.start <= error.span.start || last.text == "(",
-        // A nested call or a format can finish before the group does.
-        Reason::Syntax if error.span.end == last.span.end && error.span.start < last.span.start => {
-            last.text == ")"
-                || terms.last().is_some_and(|term| {
-                    term.options
-                        .iter()
-                        .any(|a| a.has(|p| matches!(p, Production::RationalFormat)))
-                })
-        }
-        // A conversion still needs its destination.
-        Reason::Syntax if last.text == "(" && error.span == last.span => {
-            matches!(terms, [_, .., mark, _]
-                if mark.options.iter().any(|a| a.has(|p| matches!(p, Production::Target))))
-        }
-        _ => false,
-    };
-    pending.then_some(last.span)
-}
-
-fn written_target(tree: &Node, span: Span) -> bool {
-    // A partial target can inherit a denominator from the input.
-    // That occurrence still belongs to the source.
-    matches!(&tree.kind, Expr::Convert(source, Target::Unit(units), _)
-        if (span.end <= source.span.start || source.span.end <= span.start)
-            && units.iter().any(|f| f.span == span && !f.open))
+    (open.start <= error.span.start || last.text == "(").then_some(last.span)
 }
 
 impl Sentence {
@@ -204,7 +181,7 @@ impl Analysis<'_> {
                     span: original.span,
                 };
             }
-            if let Some(span) = pending_group(tokens, &sentence.terms, &e) {
+            if let Some(span) = pending_group(tokens, &e) {
                 return ParseError {
                     reason: Reason::Incomplete,
                     span,
@@ -383,7 +360,6 @@ impl Parser {
         let plan = Plan::new(self, s, q);
         let mut best: Option<(i32, Parsed)> = None;
         let mut menus = BTreeMap::<Span, BTreeSet<Reading>>::new();
-        let mut targets = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut simple = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut meanings = BTreeMap::<(Span, Reading), (i32, Rc<Node>)>::new();
         let mut failure = None;
@@ -396,8 +372,6 @@ impl Parser {
             let mut forced = true;
             let mut skipped = false;
             let mut question = None;
-            let mut range_correction = false;
-            let mut multiple_ranges = false;
             for (term, slot) in s.terms.iter().zip(&plan.slots) {
                 let group = slot
                     .groups
@@ -421,10 +395,6 @@ impl Parser {
                     }
                 } else {
                     cost = cost.saturating_add(a.cost);
-                    if a.correction && a.has(|p| matches!(p, Production::RangeMiddle)) {
-                        multiple_ranges = range_correction;
-                        range_correction = true;
-                    }
                 }
                 if a.has(|role| matches!(role, Production::Ignore)) {
                     if a.requires_conversion {
@@ -433,7 +403,9 @@ impl Parser {
                     skipped = true;
                     continue;
                 }
-                if slot.pick.is_some() || a.correction {
+                // An explicit pick identifies a meaning. Without one a
+                // spelling known to all active languages teaches none.
+                if slot.pick.is_some() {
                     languages.extend(a.languages.iter().cloned());
                 } else if term.languages.len() == 1
                     || term.languages.len() < s.language_count && term.options.len() == 1
@@ -451,14 +423,6 @@ impl Parser {
                     space: term.token.space || skipped,
                 });
                 skipped = false;
-            }
-            // A single disputed connector can rescue an interval.
-            // If that fails, diagnose the original reading.
-            if multiple_ranges {
-                if !plan.advance(&mut selected) {
-                    break;
-                }
-                continue;
             }
             let mut reader = Reader::new(self, q, words);
             let result = reader.finish().and_then(|answer| {
@@ -514,18 +478,6 @@ impl Parser {
                         let readings = group
                             .iter()
                             .filter_map(|&i| term.options.get(i)?.reading.clone());
-                        // A conversion particle can also put this unit in
-                        // the denominator, preserving the same choice.
-                        if written_target(&tree, term.token.span)
-                            || !term.token.space
-                                && matches!(&tree.kind, Expr::Quantity(_, units) | Expr::PerUnit(_, units)
-                                    if units.iter().any(|u| u.exponent < 0 && u.span == term.token.span))
-                        {
-                            targets
-                                .entry(term.token.span)
-                                .or_default()
-                                .extend(readings.clone());
-                        }
                         menus.entry(term.token.span).or_default().extend(readings);
                     }
                     if forced && best.as_ref().is_none_or(|(prior, _)| cost < *prior) {
@@ -568,7 +520,7 @@ impl Parser {
                         ))
                     }
                 }
-                Err(e) if forced && !range_correction => {
+                Err(e) if forced => {
                     let issue = Diagnosis::at(&reader, e, cost);
                     if failure
                         .as_ref()
@@ -583,29 +535,7 @@ impl Parser {
                 break;
             }
         }
-        let (_, mut parsed) = best.ok_or_else(|| failure.map_or(large, |f| f.unresolved(q, s)))?;
-        // After the first target, a unit may have displaced the preferred
-        // list conjunction. The competing connector made this list possible.
-        if s.language_count > 1
-            && let Expr::Convert(_, Target::Units(units), _) = &parsed.tree.kind
-            && let Some(first) = units.first().and_then(|f| f.first())
-        {
-            for term in &s.terms {
-                if term.token.span.start > first.span.start
-                    && units.iter().flatten().any(|f| {
-                        f.span.start == term.token.span.start || f.span.end == term.token.span.end
-                    })
-                    && term.options.iter().any(|o| o.list_member)
-                    && let Some(word) = term
-                        .options
-                        .iter()
-                        .find(|o| o.correction && o.has(|p| matches!(p, Production::Target)))
-                    && !q.choices.iter().any(|c| c.span == term.token.span)
-                {
-                    parsed.languages.extend(word.languages.iter().cloned());
-                }
-            }
-        }
+        let (_, mut parsed) = best.ok_or_else(|| failure.map_or(large, |f| f.error))?;
         // A connector and a neighbouring unit can exchange roles on
         // the same path. Offer this choice only at the connector.
         let connectors: BTreeSet<_> = parsed
@@ -625,15 +555,7 @@ impl Parser {
             .collect();
         let mut comparisons = BTreeMap::new();
         for word in &mut parsed.ambiguous_words {
-            // A different grammar may drop the conversion and use its
-            // last word in a new amount. That does not supply another
-            // destination or a reading to remember for this target.
-            let viable = if written_target(&parsed.tree, word.span) {
-                &targets
-            } else {
-                &menus
-            };
-            if let Some(alive) = viable.get(&word.span) {
+            if let Some(alive) = menus.get(&word.span) {
                 self.resolve_readings(&q.text, &parsed.tree, word, alive);
             }
             // If a unit cancels a divisor or gives a known powered
@@ -647,24 +569,6 @@ impl Parser {
                     .retain(|r| !matches!(r, Reading::Unit(_)) || known.contains(r));
             }
             let term = s.terms.iter().find(|t| t.token.span == word.span);
-            // If one language knows the suffix as a multiplier, its
-            // successful reading goes before units from the other
-            // language. Apply this only after discarding failed readings.
-            if word.options.iter().all(|r| matches!(r, Reading::Unit(_)))
-                && let Some(term) = term
-                && term.languages.len() > 1
-                && term.options.iter().any(|a| {
-                    a.uses
-                        .iter()
-                        .any(|sense| matches!(sense, lexicon::Sense::Scale(_)))
-                        && a.languages != term.languages
-                        && term.options.iter().any(|u| {
-                            u.reading.as_ref() == Some(&word.selected) && u.languages == a.languages
-                        })
-                })
-            {
-                word.options.sort_by_key(|r| *r != word.selected);
-            }
             let primary_unit = term
                 .and_then(|t| t.options.first())
                 .is_some_and(|a| a.reading.as_ref() == Some(&word.selected) && a.unit.is_some());
@@ -699,204 +603,6 @@ struct Diagnosis {
 }
 
 impl Diagnosis {
-    /// If all readings failed, distinguish an unattached place name
-    /// from the first misplaced marker in a known time phrase.
-    fn zone_error(&self, terms: &[Term]) -> Option<ParseError> {
-        use Production::*;
-        use Reason::*;
-        let has = |t: &Term, role: fn(Production) -> bool| t.options.iter().any(|a| a.has(role));
-        let place = |t: &Term| t.options.iter().any(|a| a.zone.is_some());
-        let error = |reason, t: &Term| {
-            Some(ParseError {
-                reason,
-                span: t.token.span,
-            })
-        };
-        if self.error.reason == IncompatibleUnits {
-            // An unbound unit question between two places prevents
-            // the second name from occupying a destination position.
-            if let [.., first, question, marker, city] = terms
-                && place(first)
-                && has(question, |p| matches!(p, UnitQuestion))
-                && has(marker, |p| matches!(p, Target | ZoneFirst))
-                && place(city)
-            {
-                return error(UnknownWord, city);
-            }
-            // A clock can take a source before its destination. Once
-            // the sum has failed the first conversion word and both
-            // places are outside the arithmetic expression.
-            if let [n, operator, rest @ .., city] = terms
-                && n.token.value().is_some()
-                && matches!(operator.token.text.as_str(), "+" | "-")
-                && place(city)
-            {
-                for window in rest.windows(3) {
-                    if let [last, marker, first] = window
-                        && (last.token.value().is_some() || has(last, |p| matches!(p, Meridiem(_))))
-                        && has(marker, |p| matches!(p, Target))
-                        && place(first)
-                        && self.error.span.end >= first.token.span.end
-                    {
-                        return Some(ParseError {
-                            reason: IncompatibleUnits,
-                            span: n.token.span.union(last.token.span),
-                        });
-                    }
-                }
-            }
-            return None;
-        }
-        if self.error.reason == UnknownWord {
-            for window in terms.windows(4) {
-                // The optional end of a unit question may itself
-                // name a place. Two adjacent names cannot both be
-                // the implicit destination of a duration.
-                if let [question, unit, ending, city] = window
-                    && self.error.span == city.token.span
-                    && has(question, |p| matches!(p, UnitQuestion))
-                    && unit.options.iter().any(|a| a.unit.is_some())
-                    && has(ending, |p| matches!(p, Ignore))
-                    && place(ending)
-                    && place(city)
-                {
-                    return error(Syntax, ending);
-                }
-                if let [operator, marker, city, question] = window
-                    && self.error.span == city.token.span
-                    && matches!(operator.token.text.as_str(), "(" | "+" | "-" | "*" | "/")
-                    && has(marker, |p| matches!(p, Target | ZoneFirst))
-                    && place(city)
-                    && has(question, |p| matches!(p, CurrentMoment))
-                {
-                    return error(Syntax, marker);
-                }
-            }
-        }
-        let [number, middle @ .., city] = terms else {
-            return None;
-        };
-        let n = number.token.value()?;
-        if !place(city) {
-            return None;
-        }
-        // A second amount without an operator cannot introduce
-        // a clock. The closing place is outside any zone position.
-        if self.error.reason == MissingOperator
-            && let [.., hour, marker, relation] = middle
-            && hour.token.value().is_some()
-            && has(marker, |p| matches!(p, Meridiem(_)))
-            && has(relation, |p| matches!(p, Target | ZoneFirst))
-        {
-            return error(UnknownWord, city);
-        }
-        // After a scalar the question cannot introduce a conversion.
-        if self.error.reason == MissingOperator
-            && let [question] = middle
-            && has(question, |p| matches!(p, CurrentMoment))
-        {
-            return error(UnknownWord, city);
-        }
-        // A spoken clock has at most two digits for its hour. The
-        // written duration can stand on its own, a day part cannot.
-        if n <= &unitcast_number::integer(99) {
-            return None;
-        }
-        match middle {
-            [marker, relation]
-                if has(marker, |p| matches!(p, Meridiem(_)))
-                    && has(relation, |p| matches!(p, ZoneFirst)) =>
-            {
-                error(Syntax, marker)
-            }
-            [hour, count, minute, relation]
-                if count.token.value().is_some()
-                    && has(hour, |p| matches!(p, ClockSuffix))
-                    && has(minute, |p| matches!(p, ClockMinute))
-                    && has(relation, |p| matches!(p, ZoneFirst)) =>
-            {
-                error(UnknownWord, city)
-            }
-            _ => None,
-        }
-    }
-
-    /// If a second language offered a conversion and all readings
-    /// failed, an unbound word in the preferred grammar takes priority
-    /// over a value error from the attempted conversion.
-    fn unresolved(self, q: &Query, sentence: &Sentence) -> ParseError {
-        use Reason::*;
-        let error = self.error;
-        if matches!(
-            error.reason,
-            UnknownWord | MissingOperator | IncompatibleUnits
-        ) && let Some(location) = self.zone_error(&sentence.terms)
-        {
-            return location;
-        }
-        let [source @ .., marker, target] = sentence.terms.as_slice() else {
-            return error;
-        };
-        if sentence.language_count < 2
-            || !q.choices.is_empty()
-            || !matches!(error.reason, InvalidNumber | IncompatibleUnits)
-            || !marker
-                .options
-                .iter()
-                .any(|a| a.has(|p| matches!(p, Production::Target)))
-        {
-            return error;
-        }
-        let list = marker
-            .options
-            .first()
-            .is_some_and(|a| a.has(|p| matches!(p, Production::TargetList)))
-            && marker
-                .options
-                .iter()
-                .any(|a| a.correction && a.has(|p| matches!(p, Production::Target)));
-        let unit = marker.options.first().is_some_and(|a| a.unit.is_some());
-        if unit
-            && error.reason == InvalidNumber
-            && marker.options.iter().any(|a| a.weaker_word)
-            && source.iter().any(|t| {
-                t.options.iter().any(|a| {
-                    a.uses
-                        .iter()
-                        .any(|s| matches!(s, crate::lexicon::Sense::Month(_)))
-                })
-            })
-        {
-            return ParseError {
-                reason: Syntax,
-                span: marker.token.span,
-            };
-        }
-        // A scale word absorbed the preceding digits. There is
-        // no measured duration to which the destination can attach.
-        let scale = unit && error.span.end <= marker.token.span.end
-            && source.iter().any(|t|matches!(t.options.as_slice(),[a] if a.number_word().is_some_and(|w|w.kind==NumberWordKind::Scale)));
-        if list || scale {
-            if target.options.iter().any(|a| a.zone.is_some()) {
-                return ParseError {
-                    reason: UnknownWord,
-                    span: target.token.span,
-                };
-            }
-            if target
-                .options
-                .iter()
-                .any(|a| a.unit.is_some() || a.has(|p| matches!(p, Production::Epoch)))
-            {
-                return ParseError {
-                    reason: Syntax,
-                    span: target.token.span,
-                };
-            }
-        }
-        error
-    }
-
     fn at(reader: &Reader<'_>, mut error: ParseError, cost: i32) -> Self {
         use Reason::*;
         let end = reader.words.last().map_or(0, |w| w.token.span.end);
@@ -908,75 +614,6 @@ impl Diagnosis {
                 .has(|role| matches!(role, Production::LeadingRate | Production::Target))
         {
             error.reason = Syntax;
-        }
-        // A relative phrase needs a duration before an operator
-        // can extend it. A slash still belongs to the written unit.
-        if error.reason == Incomplete
-            && let [first, .., last] = reader.words.as_slice()
-            && first
-                .alt
-                .has(|p| matches!(p, Production::RelativePrefix(_)))
-            && (last.token.text == "/"
-                || !reader.words.iter().any(|word| {
-                    word.alt
-                        .unit
-                        .and_then(|id| reader.parser.data.spellings.get(id))
-                        .is_some_and(|spelling| reader.starts_with_duration(spelling))
-                }))
-        {
-            error = ParseError {
-                reason: Syntax,
-                span: first.token.span,
-            };
-        }
-        // A clock followed by an interval endpoint or a destination
-        // is complete even when it gives an impossible time of day.
-        if error.reason == InvalidNumber
-            && error
-                .span
-                .text(&reader.query.text)
-                .is_some_and(|s| s.contains(':'))
-            && reader.has(|p| {
-                matches!(
-                    p,
-                    Production::Target | Production::RangeMiddle | Production::RangeStartSuffix
-                )
-            })
-            && (reader.zone_follows() || reader.get(1).is_some_and(|w| w.token.value().is_some()))
-        {
-            complete = true;
-        }
-        // A named date followed by a clock can fail before the clock
-        // is read. A weekday abbreviation cannot rescue the invalid date.
-        if error.reason == InvalidNumber
-            && reader.has(|p| matches!(p, Production::LeadingRate | Production::ClockPrefix))
-            && reader.get(1).is_some_and(|w| w.token.value().is_some())
-            && reader.words.iter().take(reader.at).any(|word| {
-                word.token.span.start >= error.span.start
-                    && word
-                        .alt
-                        .uses
-                        .iter()
-                        .any(|s| matches!(s, crate::lexicon::Sense::Month(_)))
-            })
-        {
-            complete = true;
-        }
-        if error.reason == Syntax
-            && let Some((word, tail)) = reader
-                .words
-                .iter()
-                .enumerate()
-                .find(|(_, w)| w.token.span == error.span)
-                .map(|(index, w)| (w, reader.words.get(index.saturating_add(1))))
-            && tail.is_some_and(|t| t.token.value().is_some())
-            && word
-                .alt
-                .unit
-                .and_then(|i| reader.parser.data.spellings.get(i))
-                .is_some_and(|u| u.written_before)
-        {
-            error.reason = MissingOperator;
         }
         if !complete
             && error.reason == IncompatibleUnits
@@ -1027,69 +664,28 @@ impl Diagnosis {
                 },
             };
         }
-        let priority =
-            match error.reason {
-                // An explicitly marked clock is complete. Prefer its
-                // invalid field to an unfinished amount that uses one
-                // of the two markers as a unit instead.
-                InvalidNumber
-                    if complete
-                        && error.span.start == 0
-                        && error.span.end == end
-                        && (reader.words.first().is_some_and(|w| {
-                            w.alt.has(|p| matches!(p, Production::ClockPrefix))
-                        }) && reader.words.last().is_some_and(|w| {
-                            w.alt.has(|p| matches!(p, Production::ClockSuffix))
-                        }) || matches!(reader.words.as_slice(), [day, marker, ..]
-                            if day.alt.has(|p| matches!(p, Production::RelativeDay))
-                                && marker.alt.has(|p| matches!(p, Production::ClockPrefix))))
-                        && reader.words.iter().any(|w| w.token.text == ":") =>
-                {
-                    0
-                }
-                // If a secondary conversion phrase also failed to
-                // interpret the date, keep the original diagnostic.
-                _ if reader.words.iter().any(|w| {
-                    w.alt.weaker_word && w.alt.has(|p| matches!(p, Production::Target))
-                }) && reader.words.iter().any(|w| {
-                    w.alt
-                        .uses
-                        .iter()
-                        .any(|s| matches!(s, crate::lexicon::Sense::Month(_)))
-                }) =>
-                {
-                    8
-                }
-                // The primary reading may still be unfinished. A weaker
-                // reading of a unit incurs at least 3,000 in lexical cost.
-                // A clock marker can have a higher lexical cost than
-                // a preposition. Its following operator is still open.
-                Incomplete
-                    if complete
-                        && (cost < 3000
-                            || matches!(reader.words.as_slice(), [.., marker, operator]
-                        if marker.alt.has(|p| matches!(p, Production::Meridiem(_)))
-                        && matches!(operator.token.text.as_str(), "+" | "-" | "*" | "/"))) =>
-                {
-                    0
-                }
-                InvalidNumber if complete => 1,
-                IncompatibleUnits if complete => 2,
-                Incomplete if complete => 3,
-                MissingOperator => 4,
-                TooComplex if complete => 5,
-                TooComplex => 7,
-                _ => 6,
-            };
+        let priority = match error.reason {
+            // A valid prefix has priority over a complete diagnosis
+            // from a reading that needed a spelling correction.
+            Incomplete
+                if complete
+                    && (cost < 3000
+                        || reader.words.last().is_some_and(|w| {
+                            matches!(w.token.text.as_str(), "+" | "-" | "*" | "/")
+                        })) =>
+            {
+                0
+            }
+            InvalidNumber => 1,
+            IncompatibleUnits if complete => 2,
+            Incomplete if complete => 3,
+            MissingOperator => 4,
+            TooComplex if complete => 5,
+            TooComplex => 7,
+            _ => 6,
+        };
         let remaining = if priority == 6 || priority == 4 {
             end.saturating_sub(error.span.start)
-        } else if priority <= 1
-            && reader.words.iter().any(|w| w.token.text == ":")
-            && (reader.words.iter().any(|w| w.alt.zone.is_some()) || priority == 0)
-        {
-            // Keep a source place in the invalid clock span, while a
-            // following destination stays outside it.
-            end.saturating_sub(error.span.end.saturating_sub(error.span.start))
         } else {
             0
         };
@@ -1521,24 +1117,24 @@ impl Term {
                 list.push(r.clone())
             }
         }
-        // In a contested phrase the different unit variants of one
-        // language form a group in that language's own order.
-        if !word_languages.is_empty()
-            && unit_languages.len() > 1
-            && list.iter().all(|r| matches!(r, Reading::Unit(_)))
-        {
-            let mut languages = vec![];
-            for a in &self.options {
-                if a.unit.is_some() && !languages.contains(&&a.languages) {
-                    languages.push(&a.languages);
-                }
+        // Keep the lengths of one unit together in their original
+        // order, even when another language knows a different unit.
+        if unit_languages.len() > 1 && list.len() > 2 {
+            let family = |r: &Reading| {
+                let Reading::Unit(u) = r else { return None };
+                let [(id, 1)] = u.factors.as_slice() else {
+                    return None;
+                };
+                let entry = parser.data.units.get(id)?;
+                Some(entry.usual.as_ref().unwrap_or(&entry.id))
+            };
+            let mut first = BTreeMap::new();
+            for (position, option) in list.iter().enumerate() {
+                first.entry(family(option)).or_insert(position);
             }
-            list.sort_by_key(|reading| {
-                self.options
-                    .iter()
-                    .find(|a| a.reading.as_ref() == Some(reading))
-                    .and_then(|a| languages.iter().position(|lang| **lang == a.languages))
-            });
+            if !first.contains_key(&None) {
+                list.sort_by_key(|r| first.get(&family(r)));
+            }
         }
         list
     }
