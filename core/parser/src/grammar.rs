@@ -635,6 +635,24 @@ impl<'a> Reader<'a> {
                     self.penalty = self.penalty.saturating_add(200)
                 }
                 let action = apply(&facts);
+                // A rate applied to its written denominator suggests a price
+                // when its numerator can be read as an exchange unit.
+                if action == Action::Multiply
+                    && facts.denominator
+                    && facts.right_rate
+                    && w.alt.has(|r| matches!(r, LeadingRate))
+                    && rhs.units.iter().any(|f| {
+                        f.exponent > 0
+                            && self
+                                .parser
+                                .data
+                                .units
+                                .get(&f.id)
+                                .is_some_and(|u| u.standard.is_some())
+                    })
+                {
+                    self.penalty = self.penalty.saturating_sub(300);
+                }
                 if action == Action::UnitPrice
                     && w.alt.multiple
                     && !rhs
