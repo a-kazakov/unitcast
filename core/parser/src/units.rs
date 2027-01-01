@@ -821,7 +821,12 @@ impl<'a> Reader<'a> {
                 }
                 Shape::of(Kind::Moment)
             }
-            crate::Target::Percent if value.plain() => Shape::of(Kind::Percent),
+            crate::Target::Percent
+                if value.shape.dim.is_none() && !value.moment() && value.kind() != Kind::Part =>
+            {
+                self.numeric(&mut value, false)?;
+                Shape::of(Kind::Percent)
+            }
             crate::Target::NumberBase(_) | crate::Target::Rational(_) | crate::Target::Roman(_)
                 if value.plain() || value.kind() == Kind::Angle =>
             {

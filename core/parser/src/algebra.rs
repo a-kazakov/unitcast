@@ -485,7 +485,10 @@ impl Reader<'_> {
         }
         let shape = self.parser.shape(&units);
         value.shape = value.shape.product(&shape.raised(&integer(-1)), true);
-        value.shape.kind = Kind::Quantity;
+        // Keep a written rate, but allow a cancelled angle to become a number.
+        if !value.shape.below.is_empty() {
+            value.shape.kind = Kind::Quantity;
+        }
         value.units.extend(units.clone());
         if let Expr::Quantity(_, u) | Expr::PerUnit(_, u) = &mut value.node.kind {
             u.extend(units);

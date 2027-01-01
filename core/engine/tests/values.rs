@@ -310,6 +310,27 @@ fn functions_count_angles_or_retain_their_units_as_requested() {
 }
 
 #[test]
+fn angle_counts_and_ratios_convert_like_numbers() {
+    let engine = engine(&["en"], "en");
+    let request = request("en");
+    for (query, expected) in [
+        ("180 degrees in %", "314.1592654%"),
+        ("(45 degrees to degrees) in %", "4,500%"),
+        ("acos(-1)/degree / (45 deg to deg+m+s) + 1", "5"),
+    ] {
+        let answer = engine.answer(query, &request);
+        assert_eq!(answer.answers[0].text, expected, "{query}");
+        let line = answer.parsed.unwrap().text;
+        assert_eq!(
+            engine.answer(&line, &request).answers[0].text,
+            expected,
+            "{line}"
+        );
+    }
+    assert!(engine.answer("1 m in %", &request).error.is_some());
+}
+
+#[test]
 fn a_composite_divisor_keeps_its_stated_length_when_retyped() {
     let c = Catalog::load().unwrap();
     let r = request("en");
