@@ -377,8 +377,7 @@ impl Plan {
                 let [(id, _)] = row.reading.factors.as_slice() else {
                     return None;
                 };
-                let standard = parser.data.units.get(id)?.standard.as_ref()?;
-                (standard != id).then_some(standard)
+                parser.data.units.get(id)?.standard.as_ref()
             });
             if let Some(first) = standards.next()
                 && standards.all(|s| s == first)
@@ -438,12 +437,32 @@ impl Plan {
         if total > limit {
             let mut repeats = BTreeMap::new();
             radices.clear();
-            for (term, slot) in s.terms.iter().zip(&mut slots) {
+            // In a short question, try the grammatical roles of all
+            // connectors before less common spellings of the units. The
+            // same word may join two factors, introduce a target, then
+            // join two more factors.
+            let mut order = s
+                .terms
+                .iter()
+                .zip(&mut slots)
+                .enumerate()
+                .collect::<Vec<_>>();
+            let short = s.terms.len() <= 16;
+            if short {
+                order.sort_by_key(|(_, (term, _))| term.options.iter().all(|o| o.unit.is_none()));
+            }
+            for (position, (term, slot)) in order {
                 if slot.groups.len() == 1 {
                     continue;
                 }
+                let separate = short && term.options.iter().any(|a| !a.uses.is_empty());
                 slot.digit = *repeats
-                    .entry((&term.token.text, slot.groups.len(), slot.pick))
+                    .entry((
+                        &term.token.text,
+                        slot.groups.len(),
+                        slot.pick,
+                        separate.then_some(position),
+                    ))
                     .or_insert_with(|| {
                         let digit = radices.len();
                         radices.push(slot.groups.len());

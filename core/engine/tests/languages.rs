@@ -209,7 +209,10 @@ fn ambiguous_target_can_be_typed_again() {
 fn repeated_connectors_can_play_different_roles_in_one_question() {
     let e = engine(&["sw"], "en");
     for (query, expected) in [
-        ("km 100 kwa saa kwa maili kwa saa", "100 kilometers/hour → miles/hour"),
+        (
+            "km 100 kwa saa kwa maili kwa saa",
+            "100 kilometers/hour → miles/hour",
+        ),
         ("dola 100 ni shilingi ngapi za Kenya", "100 USD → KES"),
     ] {
         let r = e.answer(query, &request("sw"));
