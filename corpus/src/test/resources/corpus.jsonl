@@ -3854,6 +3854,9 @@
 {"id": "98-495", "domain": "search habits", "query": "1/2 of 2 in %", "expect": "ok", "parsed": "1 ÷ 2 × 2 → %", "value": "100", "unit": "%", "note": "a fraction is a factor"}
 {"id": "98-496", "domain": "search habits", "query": "-0.5k of 2k in %", "expect": "ok", "parsed": "−500 ÷ 2000 → %", "value": "-25", "unit": "%", "note": "a part below one with a suffix"}
 {"id": "98-497", "domain": "search habits", "query": "$3 each for 5 kg", "expect": "error", "error": "incompatible_units", "note": "nothing that is counted"}
+{"id": "98-498", "domain": "search habits", "query": "3 people for 2 kg each in lb", "expect": "ok", "parsed": "3 people × 2 kilograms/person → pounds", "value": "13.227735731092655", "unit": "lb", "note": "each ends the amount before a conversion"}
+{"id": "98-499", "domain": "search habits", "query": "1 person every 10 m²", "expect": "ok", "parsed": "1 person ÷ 10 meters^2", "value": "0.1", "unit": "person/m^2", "note": "things that are counted, for so much of anything"}
+{"id": "98-500", "domain": "search habits", "query": "average of 1e+2,200,300", "expect": "ok", "parsed": "average(1e+2, 200, 300)", "value": "200", "unit": "", "note": "the sign of an exponent ends no list"}
 {"id": "98-507", "domain": "search habits", "query": "12 items every 5 minutes", "expect": "ok", "parsed": "12 items ÷ 5 minutes", "value": "2.4", "unit": "items/min", "note": "a word for each before a time is no total"}
 {"id": "98-508", "domain": "search habits", "query": "(40-60) of 80 in %", "expect": "ok", "parsed": "(40 − 60) ÷ 80 → %", "value": "-25", "unit": "%", "note": "a calculated part"}
 {"id": "98-509", "domain": "search habits", "query": "(0.2+0.3) of 2 in %", "expect": "ok", "parsed": "(0.2 + 0.3) ÷ 2 → %", "value": "25", "unit": "%", "note": "a calculated part below one"}

@@ -196,6 +196,8 @@ class QueryParserTest {
             "biggest 4,7 /2,000" to "biggest(4, 7) ÷ 2000",
             "biggest 4,7/(2,000)" to "biggest(4, 7) ÷ 2000",
             "biggest 4,7!-2,000" to "biggest(4, 7!) − 2000",
+            "biggest 1e+2,200,300" to "biggest(1e+2, 200, 300)",
+            "biggest 2,1e-3,5" to "biggest(2, 1e-3, 5)",
             "biggest 4,7z+2,000" to "biggest(4, 7000) + 2000",
             "biggest 4,7z-2,000" to "biggest(4, 7000) − 2000",
             "biggest 4,7 : 2,000" to "biggest(4, 7) ÷ 2000",
