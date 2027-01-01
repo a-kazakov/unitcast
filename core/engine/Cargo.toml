@@ -24,7 +24,7 @@ unitcast-number = { path = "../number" }
 unitcast-parser = { path = "../parser" }
 unitcast-rules = { path = "../rules" }
 unitcast-catalog = { path = "../catalog" }
-jiff = { version = "0.2", default-features = false, features = ["std"] }
+jiff = { version = "1", default-features = false, features = ["std"] }
 serde_json = { version = "1", features = ["arbitrary_precision"] }
 unitcast-converter = { path = "../converter" }
 unitcast-evaluator = { path = "../evaluator" }

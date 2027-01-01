@@ -165,7 +165,7 @@ impl Reader<'_> {
             let now =
                 jiff::Timestamp::from_second(self.query.now.as_second()).map_err(|_| invalid())?;
             let then = now
-                .to_zoned(zone)
+                .to_zoned_datetime(zone)
                 .checked_add(delta)
                 .map_err(|_| invalid())?
                 .with_time_zone(home);
@@ -208,7 +208,7 @@ impl Reader<'_> {
                 .resolve(&zone.id)
                 .ok_or_else(|| incompatible(span))?;
             let when = noon
-                .to_zoned(tz)
+                .to_zoned_datetime(tz)
                 .map_err(|_| incompatible(span))?
                 .timestamp();
             Ok((

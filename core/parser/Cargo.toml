@@ -9,5 +9,5 @@ workspace = true
 
 [dependencies]
 unitcast-number = { path = "../number" }
-jiff = { version = "0.2", default-features = false, features = ["std"] }
+jiff = { version = "1", default-features = false, features = ["std"] }
 unicode-normalization = "0.1"

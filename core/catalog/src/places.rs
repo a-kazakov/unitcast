@@ -18,7 +18,7 @@ use unitcast_parser::{NamedZone, ZoneNames, ZoneResolver};
 pub struct BundledZones;
 impl BundledZones {
     pub fn version() -> Option<&'static str> {
-        jiff_tzdb::VERSION
+        Some(jiff_tzdb::VERSION)
     }
 
     pub fn available() -> impl Iterator<Item = &'static str> {
