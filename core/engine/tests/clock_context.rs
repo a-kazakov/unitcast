@@ -147,3 +147,28 @@ fn both_endpoints_of_an_unintroduced_range_can_name_their_zones() {
         );
     }
 }
+
+#[test]
+fn a_full_zone_suffix_survives_a_word_shared_with_intervals() {
+    for (language, query) in [
+        ("az", "Tokio vaxtı ilə 15:00"),
+        ("uz", "Tokio vaqti bilan 15:00"),
+        ("uz", "Токио вақти билан 15:00"),
+        ("ky", "Токио убактысы менен 15:00"),
+    ] {
+        let r = support::request(language);
+        for languages in [vec![language], vec!["en", language], vec![language, "en"]] {
+            let e = support::engine(&languages, "en");
+            let a = e.answer(query, &r);
+            assert!(
+                a.answers.first().is_some_and(|row| row
+                    .copies
+                    .iter()
+                    .any(|copy| copy.text == "2026-12-30T06:00:00Z")),
+                "{query} {languages:?} {:?} {:?}",
+                a.error,
+                a.parsed
+            );
+        }
+    }
+}
