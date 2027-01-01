@@ -205,6 +205,14 @@ impl Parser {
                     .entries(key)
                     .any(|(_, u)| u.reading.factors.iter().any(|(_, n)| *n > 1));
         }
+        // A zone suffix and the next destination marker may form
+        // a phrase with an unrelated meaning when read together.
+        if previous.is_some_and(|p| !p.zones.is_empty())
+            && has(&first.text, |r| matches!(r, Production::ZoneLast))
+            && has(&next.text, |r| matches!(r, Production::Target))
+        {
+            return true;
+        }
         // Keep a range ending outside the target span when the unit is
         // identical with and without it.
         if previous.is_some_and(|p| has(&p.token.text, |r| matches!(r, Production::UnitQuestion)))
