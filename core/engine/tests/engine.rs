@@ -230,6 +230,8 @@ fn localized_units_and_lengths() {
         ("176 cm to ft+in", "5 ft 9,29 in"),
         ("1 mile to ft+in", "5.280 ft"),
     ]);
+    let grouped = "3 people × 30 USD/(365,25/12 days)/person";
+    assert_eq!(e.line(grouped), grouped);
     let line = "20 EUR/(365,2425/12 days) → USD/365,25 days";
     assert_eq!(e.line(line), line);
     assert_eq!(e.menu("1 year").options[2].name, "365,25 days");

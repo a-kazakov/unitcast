@@ -220,6 +220,13 @@ impl<'a> Reader<'a> {
                     return Err(self.failure(Reason::Syntax));
                 }
                 list.extend(nested.list);
+                // After a grouped denominator, another slash still
+                // belongs to this unit, even on the right of a product.
+                if self.is("/") && self.unit_after(1).is_some_and(|u| u.reading.count.is_one()) {
+                    self.step();
+                    sign = -1;
+                    continue;
+                }
                 break;
             }
             if target
