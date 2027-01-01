@@ -213,6 +213,7 @@ pub(crate) fn is_role(key: &str) -> bool {
                 | "latin"
                 | "plural"
                 | "date"
+                | "day"
                 | "time"
                 | "moment"
                 | "ahead"

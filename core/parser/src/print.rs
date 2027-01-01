@@ -381,7 +381,9 @@ impl Writer<'_> {
             }
             Target::Percent => self.put(self.words.percent()),
             Target::Timestamp => self.put(self.words.timestamp()),
+            Target::Day => self.put(self.words.weekday_question()),
             Target::Rational(phrase) => self.put(self.words.rational_format().unwrap_or(phrase)),
+            Target::Roman(phrase) => self.put(self.words.roman_format().unwrap_or(phrase)),
             Target::NumberBase(n) => self.put(&format!("{} {n}", self.words.number_base())),
             Target::Zone(z) => self.zone(z),
         }

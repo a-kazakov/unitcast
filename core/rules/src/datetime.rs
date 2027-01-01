@@ -5,6 +5,7 @@ pub(super) fn rule() -> Rule {
     Rule::new("datetime", &[])
         .bind("", Calendar)
         .bind("from-today", RelativeDay)
+        .bind("which-weekday-today", WeekdayToday)
         .bind("now", CurrentMoment)
         .bind("this", WeekOffset(0))
         .bind("next", WeekOffset(1))

@@ -38,6 +38,7 @@ pub(crate) enum Sense {
     Suffix(i32),
     Function(FunctionName),
     Constant(Constant),
+    Numeral(u32),
     Number(NumberWord),
     Scale(NumberSuffix),
     Month(i32),

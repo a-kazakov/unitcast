@@ -148,9 +148,18 @@ impl Reader<'_> {
                 return Err(error(Reason::UnknownWord, start));
             }
             self.step();
-            if self.has(|p| matches!(p, CurrentMoment | ZoneLast)) && self.get(1).is_none() {
+            if self.has(|p| matches!(p, CurrentMoment | ZoneLast))
+                && (self.get(1).is_none()
+                    || self.get(2).is_none()
+                        && self.get(1).is_some_and(|w| {
+                            w.alt.roles().any(|r| matches!(r, (RelativeDay, Some(0))))
+                        }))
+            {
                 self.step();
                 let now = self.reference(self.previous(), false)?;
+                if self.word().is_some() {
+                    self.step();
+                }
                 return self
                     .convert(now, crate::Target::Zone(zone), self.from(start))
                     .map(Some);

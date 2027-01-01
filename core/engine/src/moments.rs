@@ -14,7 +14,7 @@ pub(crate) struct Moment<'a> {
 }
 
 impl Render<'_> {
-    fn local_time(&self, at: &Zoned, name: &NamedZone, day: bool) -> Answer {
+    fn local_time(&self, at: &Zoned, name: &NamedZone, day: bool, named: bool) -> Answer {
         let kind = if day {
             Expr::Date(at.date())
         } else {
@@ -25,7 +25,14 @@ impl Render<'_> {
             &self.request.locale,
             &self.engine.shown,
         );
-        let mut answer = Answer::new(Kind::LocalTime, printed.text);
+        let text = if named {
+            self.engine
+                .shown
+                .name_weekday(&printed.text, at.date().weekday() as i32)
+        } else {
+            printed.text
+        };
+        let mut answer = Answer::new(Kind::LocalTime, text);
         answer.formatted();
         if day {
             answer.copy(Way::Iso, at.date().to_string());
@@ -80,7 +87,8 @@ impl Render<'_> {
             return Some(vec![if matches!(target, Target::Timestamp) {
                 unix
             } else {
-                self.local_time(at, point.zone, point.day)
+                let named = matches!(target, Target::Day);
+                self.local_time(at, point.zone, point.day || named, named)
             }]);
         }
         let home = self.request.zones.resolve(&self.request.zone)?;
@@ -116,7 +124,12 @@ impl Render<'_> {
             {
                 continue;
             }
-            rows.push(self.local_time(&time, zone, point.day && time.datetime() == at.datetime()));
+            rows.push(self.local_time(
+                &time,
+                zone,
+                point.day && time.datetime() == at.datetime(),
+                false,
+            ));
         }
         let seconds = if point.day {
             days.mul(catalog.unit(&catalog.day)?.scale.factor.clone())

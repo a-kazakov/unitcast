@@ -169,6 +169,36 @@ impl Reader<'_> {
         Ok(Some(date))
     }
     pub fn calendar(&mut self) -> Result<Option<Value>> {
+        let saved = self.at;
+        let start = self.span();
+        let leading = self.weekday_name();
+        if leading.is_some() {
+            self.step();
+            self.take(",");
+        }
+        if let Some(mut value) = self.written_date()? {
+            let trailing = if leading.is_none() {
+                let comma = self.take(",");
+                let day = self.weekday_name();
+                if day.is_some() {
+                    self.step();
+                } else if comma {
+                    self.at = self.at.saturating_sub(1);
+                }
+                day
+            } else {
+                None
+            };
+            if let Some(day) = leading.or(trailing) {
+                let span = self.from(start);
+                if !matches!(&value.node.kind, Expr::Date(d) if d.weekday() as i32 == day) {
+                    return Err(error(Reason::InvalidNumber, span));
+                }
+                value.node.span = span;
+            }
+            return Ok(Some(value));
+        }
+        self.at = saved;
         let Some(first) = self.word() else {
             return Ok(None);
         };
@@ -225,7 +255,17 @@ impl Reader<'_> {
                 Shape::of(Kind::Date),
             )));
         }
-        if first.token.value().is_some()
+        Ok(None)
+    }
+    fn weekday_name(&self) -> Option<i32> {
+        self.word()?.alt.uses.iter().find_map(|s| match s {
+            Sense::Weekday(day) => Some(*day),
+            _ => None,
+        })
+    }
+    fn written_date(&mut self) -> Result<Option<Value>> {
+        let start = self.span();
+        if self.token().is_some_and(|t| t.value().is_some())
             && let Some(v) = self.numeric_date()?
         {
             return Ok(Some(v));
@@ -248,7 +288,7 @@ impl Reader<'_> {
             self.step();
             let Some(d) = self.calendar_digits(0, 1..=2) else {
                 self.at = saved;
-                return if first.alt.number_word().is_some() {
+                return if self.word().is_some_and(|w| w.alt.number_word().is_some()) {
                     Ok(None)
                 } else {
                     Err(error(Reason::Syntax, start))

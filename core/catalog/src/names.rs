@@ -395,6 +395,11 @@ impl Language {
     fn phrase(&self, key: &str, arg: &str) -> &'static str {
         list(self.text(key, arg)).next().unwrap_or("")
     }
+    pub fn name_weekday(&self, date: &str, weekday: i32) -> String {
+        self.text("day", "")
+            .replace("{date}", date)
+            .replace("{weekday}", self.phrase("weekday", &weekday.to_string()))
+    }
     pub fn today(&self) -> &str {
         self.phrase("from-today", "0")
     }
@@ -473,13 +478,22 @@ impl PrintedWords for Language {
             .and_then(|e| e.phrases().next())
             .unwrap_or("")
     }
+    fn weekday_question(&self) -> &str {
+        self.phrase("which-weekday", "")
+    }
     fn timestamp(&self) -> &str {
         self.phrase("unix", "")
+    }
+    fn roman_format(&self) -> Option<&str> {
+        self.entries
+            .iter()
+            .find(|e| e.key == "roman")
+            .and_then(|e| e.phrases().next())
     }
     fn rational_format(&self) -> Option<&str> {
         self.entries
             .iter()
-            .find(|e| e.key == "fraction-format")
+            .find(|e| e.key == "fraction")
             .and_then(|e| e.phrases().next())
     }
     fn number_base(&self) -> &str {

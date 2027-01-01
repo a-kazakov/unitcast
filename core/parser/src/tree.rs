@@ -53,10 +53,12 @@ pub enum Target {
     Unit(Vec<UnitFactor>),
     Units(Vec<Vec<UnitFactor>>),
     Zone(NamedZone),
+    Day,
     Percent,
     NumberBase(u32),
     /// The written phrase is the fallback when the display language lacks this role.
     Rational(String),
+    Roman(String),
     Timestamp,
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
