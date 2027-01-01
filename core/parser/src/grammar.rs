@@ -1,4 +1,6 @@
 //! Precedence climbing over a single set of lexical readings.
+mod rates;
+
 use crate::{algebra::*, lexicon::Sense, search::Result, words::Alternative, *};
 use Production::*;
 use unitcast_number::{One, ToPrimitive, integer};
@@ -258,6 +260,14 @@ impl<'a> Reader<'a> {
     // A final variadic name binds the complete list. Keep the name outside
     // the last expression so it does not attach to just the last argument.
     fn sentence_value(&mut self) -> Result<Value> {
+        if self.alternate_scope.is_empty()
+            && self.group_target.is_none()
+            && !self.elapsed
+            && let Some(value) = self.rate_chain()
+        {
+            self.at = self.words.len();
+            return Ok(value);
+        }
         let Some(function) = self.words.last().and_then(|word| {
             word.alt.uses.iter().find_map(|sense| {
                 if let Sense::Function(name) = sense
@@ -1158,6 +1168,11 @@ impl<'a> Reader<'a> {
                         }
                     })
                 });
+                if min > CONVERSION && post.is_some_and(|apply| apply(&facts) == Action::Share) {
+                    // A postposed percentage question takes the entire sum.
+                    self.at = saved;
+                    break;
+                }
                 if facts.descending && self.words.get(saved).is_some_and(|n| n.alt.unit.is_some()) {
                     self.penalty = self.penalty.saturating_sub(100);
                 }
@@ -1668,7 +1683,8 @@ impl<'a> Reader<'a> {
                             })
                             || next.token.text == "→"
                             || (next.token.text == "/" || next.alt.has(|p| matches!(p, JoinUnits)))
-                                && !next.alt.has(|p| matches!(p, ImpliedOne))
+                                && (!next.alt.has(|p| matches!(p, ImpliedOne))
+                                    || self.get(3).is_some())
                                 && self.unit_after(2).is_some()
                     })
             {
