@@ -6,6 +6,8 @@
 mod android;
 #[path = "buttons.rs"]
 mod buttons;
+#[path = "clock_context.rs"]
+mod clock_context;
 #[path = "clock_sources.rs"]
 mod clock_sources;
 #[path = "clock_words.rs"]
@@ -20,6 +22,8 @@ mod corpus;
 mod countdown_zones;
 #[path = "dates.rs"]
 mod dates;
+#[path = "elapsed_intervals.rs"]
+mod elapsed_intervals;
 #[path = "engine.rs"]
 mod engine;
 #[path = "examples.rs"]
@@ -36,6 +40,8 @@ mod languages;
 mod local_names;
 #[path = "names.rs"]
 mod names;
+#[path = "operator_names.rs"]
+mod operator_names;
 #[path = "product_menus.rs"]
 mod product_menus;
 #[path = "rates.rs"]
