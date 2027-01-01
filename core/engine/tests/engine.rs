@@ -824,3 +824,27 @@ fn inferred_values_refer_to_their_source_phrase() {
         );
     }
 }
+
+#[test]
+fn a_fraction_of_a_duration_and_a_period_in_the_denominator() {
+    let e = Reader::new();
+    let part = e.answer("5/30 days");
+    assert_eq!(part.parsed.unwrap().text, "(5 ÷ 30) days");
+    assert_eq!(part.answers[0].text, "4 h");
+    let rate = e.answer("5/(30 days)");
+    assert_eq!(rate.parsed.unwrap().text, "5/(30 days)");
+    assert_eq!(rate.answers[0].text, "0.17 day⁻¹");
+    assert_eq!(rate.units, ["day"]);
+}
+
+#[test]
+fn an_explicit_case_restriction_applies_to_short_aliases() {
+    let e = Reader::new();
+    for q in ["10 K", "300k K", "6.5 K/km * 2 km in K"] {
+        let a = e.answer(q);
+        assert!(a.error.is_none());
+        assert!(a.menus.is_empty());
+        assert!(a.readings.is_empty());
+    }
+    assert_eq!(e.line("5k in miles"), "5 kilometers → miles");
+}

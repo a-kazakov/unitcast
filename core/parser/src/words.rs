@@ -301,23 +301,32 @@ impl Parser {
             let mut token = first.clone();
             let mut length = 1;
             let mut zones = Vec::new();
-            let numbered = first.value().is_some()
-                && phrases
-                    .iter()
-                    .rev()
-                    .take(2)
-                    .find(|p: &&Phrase| p.token.text != "(")
-                    .is_some_and(|p| {
-                        p.token.text == "/" && !p.token.space && !first.space
-                            || self
-                                .words
-                                .get(&folded_key(&p.token.text))
-                                .is_some_and(|words| {
-                                    words.iter().any(|w| {
-                                        matches!(w.sense, Sense::Role(Production::JoinUnits, _))
-                                    })
-                                })
-                    });
+            // A fraction followed by a unit measures that unit. Even a
+            // grouped denominator after a scalar keeps its own magnitude.
+            let numbered = first.value().is_some() && {
+                let mut before = phrases.iter().rev().map(|p: &Phrase| &p.token);
+                let join = before.next().and_then(|t| {
+                    if t.text == "(" {
+                        before.next()
+                    } else {
+                        Some(t)
+                    }
+                });
+                join.is_some_and(|t| {
+                    if t.text == "/" {
+                        // A power belongs to the preceding unit.
+                        let scalar = before.next().is_some_and(|n| n.value().is_some())
+                            && !before.next().is_some_and(|p| p.text == "^");
+                        !t.space && !first.space && !scalar
+                    } else {
+                        self.words.get(&folded_key(&t.text)).is_some_and(|words| {
+                            words
+                                .iter()
+                                .any(|w| matches!(w.sense, Sense::Role(Production::JoinUnits, _)))
+                        })
+                    }
+                })
+            };
             let calendar = first.value().is_some()
                 && rest
                     .get(1)
