@@ -3,9 +3,9 @@ use unitcast_parser::{Production::*, *};
 
 pub(super) fn rule() -> Rule {
     Rule::new("relative", &[])
-        .bind("after", Infix(PHRASE, PHRASE, |_| Action::Add))
+        .bind("after", Infix(PHRASE, PHRASE, |f| if f.right_moment&&!f.left_moment{Action::Add}else{Action::Reject}))
         .bind("before", Infix(PHRASE, PHRASE, |_| Action::ReverseSubtract))
-        .bind("from", Infix(PHRASE, PHRASE, |_| Action::Add))
+        .bind("from", Infix(PHRASE, PHRASE, |f| if f.right_moment&&!f.left_moment{Action::Add}else{Action::Reject}))
         .bind("ago", RelativeSuffix(false))
         .bind("ago-before", RelativePrefix(false))
         .bind("ahead-before", RelativePrefix(true))

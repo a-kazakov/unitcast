@@ -20,6 +20,7 @@ impl Parser{
             other=>other?
         };
         let large=ParseError{span:Span{start:0,end:q.text.encode_utf16().count()},reason:Reason::TooComplex};
+        if let Some(last)=tokens.last()&&matches!(last.text.as_str(),"+"|"-"|"*"|"^")&&tokens.len()>1&&let Ok(_)=self.prepare(q,&tokens,false){return Err(ParseError{reason:Reason::Incomplete,span:last.span})}
         let split=self.split(&tokens);
         if split.len()>1_000{return Err(large)}
         let sentence=self.prepare(q,&split,false)?;
@@ -27,7 +28,10 @@ impl Parser{
         if first.is_err()&&sentence.terms.len()<split.len()
             &&let Ok(short)=self.prepare(q,&split,true)
             &&let Ok(parsed)=self.search(q,&short,large){return Ok(parsed)}
-        first
+        first.map_err(|mut e|{
+            if matches!(e.reason,Reason::MissingOperator|Reason::Incomplete)&&let Some(token)=tokens.iter().find(|t|if e.reason==Reason::Incomplete{t.span.end==e.span.end}else{t.span.start==e.span.start})&&e.span.start<=token.span.start&&e.span.end>=token.span.end&&e.reason!=Reason::UnknownWord{e.span=token.span}
+            e
+        })
     }
 
     fn search(&self,q:&Query,s:&Sentence,large:ParseError)->Result<Parsed>{

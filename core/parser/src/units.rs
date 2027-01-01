@@ -28,7 +28,7 @@ impl<'a> Reader<'a>{
             let entry=self.unit().ok_or_else(||self.failure(Reason::Syntax))?;
             self.step();
             if !entry.reading.count.is_one(){
-                if !list.is_empty()||inverted||target{return Err(error(Reason::Syntax,span))}
+                if !list.is_empty()||inverted||target{return Err(error(Reason::Syntax,if inverted{Span{start:span.start,end:span.start.saturating_add(entry.text.split_whitespace().next().unwrap_or_default().encode_utf16().count())}}else{span}))}
                 count=entry.reading.count.clone();
             }
             if list.is_empty(){part=entry.part}
@@ -52,7 +52,7 @@ impl<'a> Reader<'a>{
                 self.step();self.step();
                 if self.depth>=40{return Err(error(Reason::TooComplex,self.from(start)))}
                 self.depth=self.depth.saturating_add(1);
-                let nested=self.read_units(target,!inverted)?;
+                let mut nested=self.read_units(target,false)?;if !inverted{for f in &mut nested.list{f.exponent=f.exponent.saturating_neg()}}
                 self.depth=self.depth.saturating_sub(1);
                 if !self.take(")"){return Err(self.failure(Reason::Syntax))}
                 list.extend(nested.list);
@@ -65,7 +65,7 @@ impl<'a> Reader<'a>{
                 let Some(other)=next.alt.unit.and_then(|i|self.parser.data.spellings.get(i))else{break};
                 if !other.written_after||!other.reading.count.is_one()||other.written_before&&self.get(2).is_some_and(|w|w.token.value().is_some()){break}
             }
-            sign=if slash!=inverted{-1}else{1};
+            sign=if slash{-1}else{1};
             self.step();
         }
         Ok(Written{list,part,count})
@@ -79,8 +79,8 @@ impl<'a> Reader<'a>{
     pub fn target(&mut self,value:Value,explicit:bool)->Result<Value>{
         let first=self.span();
         let Some(word)=self.word()else{return Err(self.failure(Reason::Incomplete))};
-        let target=if let Some(zone)=&word.alt.zone{
-            self.step();crate::Target::Zone(zone.clone())
+        let target=if word.alt.zone.is_some(){
+            crate::Target::Zone(self.zone(false)?.ok_or_else(||self.failure(Reason::Syntax))?)
         }else if self.has(|r|matches!(r,Percentage)){
             self.step();crate::Target::Percent
         }else if self.has(|r|matches!(r,Epoch)){
@@ -88,12 +88,12 @@ impl<'a> Reader<'a>{
         }else if let Some((part,n))=word.alt.roles().find(|(r,_)|matches!(r,RadixPrefix|RadixLiteral)){
             self.step();
             let radix=if matches!(part,RadixPrefix){
-                let n=self.small_integer().ok_or_else(||self.failure(Reason::Syntax))?;self.step();n
+                if self.token().is_none_or(|t|t.value().is_none()){return Err(error(Reason::Syntax,first))}let n=self.small_integer().unwrap_or_default();self.step();n
             }else{n.unwrap_or_default()};
             if !(2..=36).contains(&radix){return Err(error(Reason::InvalidNumber,self.from(first)))}
             crate::Target::NumberBase(radix as u32)
         }else{
-            if !self.unit_start(){return Err(self.failure(if word.token.value().is_some(){Reason::MissingOperator}else{Reason::Syntax}))}
+            if !self.unit_start()&&!self.has(|p|matches!(p,TargetForm)){return Err(self.failure(if word.token.value().is_some(){Reason::MissingOperator}else{Reason::Syntax}))}
             let initial=self.read_units(true,false)?;
             if initial.part&&!value.angle()&&value.shape.dim.is_none(){return Err(incompatible(value.span().union(self.previous())))}
             let mut list=vec![initial.list];
@@ -102,7 +102,7 @@ impl<'a> Reader<'a>{
                 let conjunction=self.has(|p|matches!(p,TargetList));
                 if conjunction{self.step()}
                 if !self.unit_start(){
-                    if sign||conjunction{return Err(self.failure(Reason::Syntax))}
+                    if sign||conjunction{return Err(if explicit{self.failure(Reason::Syntax)}else{error(Reason::Syntax,first)})}
                     break
                 }
                 let before=self.span();

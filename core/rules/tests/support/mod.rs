@@ -38,7 +38,7 @@ impl ZoneNames for World {
     }
     fn name_of(&self, id: &str) -> NamedZone {
         let name = match id {
-            "UTC" => "middle".into(),
+            "UTC" | "+00:00" => "middle".into(),
             "home" | "far away" | "middle" => id.into(),
             _ => format!("middle{id}"),
         };

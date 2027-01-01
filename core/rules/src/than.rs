@@ -6,17 +6,17 @@ pub(super) fn rule() -> Rule {
         .bind(
             "more-than",
             Infix(PHRASE, PHRASE, |f| {
-                if f.left_part {
+                if f.left_moment||f.right_moment{Action::Reject}else if f.left_part {
                     Action::Increase
                 } else {
-                    Action::Add
+                    Action::ReverseAdd
                 }
             }),
         )
         .bind(
             "less-than",
             Infix(PHRASE, PHRASE, |f| {
-                if f.left_part {
+                if f.left_moment||f.right_moment{Action::Reject}else if f.left_part {
                     Action::Decrease
                 } else {
                     Action::ReverseSubtract

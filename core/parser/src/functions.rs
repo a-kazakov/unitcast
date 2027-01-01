@@ -25,7 +25,10 @@ impl Reader<'_>{
         let mut unit=UnitFactor::new(&id,1,span);
         unit.open=true;
         let old=std::mem::replace(v,Value::number(Fraction::one(),span));
-        *v=self.attach(old,vec![unit],false,&Fraction::one())?;
+        *v=if old.kind()==Kind::Percent{
+            let quantity=self.attach(Value::number(Fraction::one(),span),vec![unit],false,&Fraction::one())?;
+            self.binary(Operator::Multiply,old,quantity)?
+        }else{self.attach(old,vec![unit],false,&Fraction::one())?};
         self.angle_menu(span,&id);
         Ok(())
     }
@@ -60,8 +63,8 @@ impl Reader<'_>{
     pub fn adjust_angles(&mut self,operator:Operator,l:&mut Value,r:&mut Value)->Result<()>{
         let add=matches!(operator,Operator::Add|Operator::Subtract);
         if add {
-            if l.kind()==Kind::Angle&&r.plain(){self.numeric(l,self.circular(&r.node))?}
-            if r.kind()==Kind::Angle&&l.plain(){self.numeric(r,self.circular(&l.node))?}
+            if (l.kind()==Kind::Angle||l.angle()&&matches!(l.node.kind,Expr::Convert(..)))&&r.plain(){self.numeric(l,self.circular(&r.node))?}
+            if (r.kind()==Kind::Angle||r.angle()&&matches!(r.node.kind,Expr::Convert(..)))&&l.plain(){self.numeric(r,self.circular(&l.node))?}
             if l.angle()&&r.plain(){let end=r.span().end;self.open_angle(r,Span{start:end,end},l.units.first().map(|f|f.id.as_str()),None)?}
             if r.angle()&&l.plain(){let end=l.span().end;self.open_angle(l,Span{start:end,end},r.units.first().map(|f|f.id.as_str()),None)?}
         }else{

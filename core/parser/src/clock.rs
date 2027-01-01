@@ -1,0 +1,116 @@
+//! A colon can join fields of a clock reading or of a duration.
+use crate::{*,algebra::*,grammar::Reader,search::Result};
+use Production::*;
+use jiff::civil::Time;
+use unitcast_number::{One,CheckedDiv,integer};
+use std::ops::Add;
+
+pub(crate) fn clock(hour:i32,minute:i32,second:i32)->Option<Time>{
+    Time::new(hour.try_into().ok()?,minute.try_into().ok()?,second.try_into().ok()?,0).ok()
+}
+impl Reader<'_>{
+    pub fn zone(&mut self,iso:bool)->Result<Option<NamedZone>>{
+        let start=self.span();
+        let initial=self.word().and_then(|w|w.alt.zone.clone());
+        if initial.is_some(){self.step()}
+        else if iso&&self.has(|p|matches!(p,ZeroOffset)){
+            self.step();
+            return Ok(Some(self.parser.data.zones.name_of("+00:00")))
+        }else if !iso{return Ok(None)}
+        if self.word().is_some_and(|w|!w.space)&&(self.is("+")||self.is("-"))&&let Some(hour)=self.whole_at(1)&&self.get(2).is_none_or(|w|w.alt.unit.is_none()){
+            let sign=if self.is("-"){"-"}else{"+"};
+            self.step();self.step();
+            let minute=if self.take(":"){let n=self.whole_at(0).ok_or_else(||self.failure(Reason::Syntax))?;self.step();n}else{0};
+            if hour>18||minute>=60||hour==18&&minute>0{return Err(error(Reason::InvalidNumber,self.from(start)))}
+            return Ok(Some(self.parser.data.zones.name_of(&format!("{sign}{hour:02}:{minute:02}"))))
+        }
+        Ok(initial)
+    }
+    fn duration(&mut self,start:Span,digits:&[i32],short:bool)->Result<Value>{
+        let mut output=None;
+        let mut unit=self.parser.data.clock.as_str();
+        if short{unit=self.parser.data.units.get(unit).and_then(|u|u.part.as_deref()).ok_or_else(||incompatible(start))?}
+        let span=self.from(start);
+        for (index,&n) in digits.iter().enumerate(){
+            if index!=0{unit=self.parser.data.units.get(unit).and_then(|u|u.part.as_deref()).ok_or_else(||incompatible(span))?}
+            if n!=0||index.saturating_add(1)==digits.len()&&output.is_none(){
+                let amount=self.attach(Value::number(integer(i64::from(n)),span),vec![UnitFactor::new(unit,1,span)],false,&Fraction::one())?;
+                output=Some(if let Some(sum)=output{self.binary(Operator::Add,sum,amount)?}else{amount});
+            }
+        }
+        output.ok_or_else(||incompatible(span))
+    }
+    fn clock_mark(&self)->Option<bool>{
+        self.word()?.alt.roles().find_map(|(r,_)|if let Meridiem(before)=r{Some(before)}else{None})
+    }
+    pub fn clock_value(&mut self,iso:bool)->Result<Option<Value>>{
+        let Some(word)=self.word()else{return Ok(None)};
+        let start=self.span();
+        let saved=self.at;
+        let mut before=self.clock_mark();
+        if before.is_some(){self.step()}
+        let prefix=self.word().and_then(|w|w.alt.roles().find(|(p,_)|matches!(p,ClockPrefix)));
+        if prefix.is_some(){self.step()}
+        let mut minute=0;
+        let mut second=0;
+        let mut seconds=false;
+        let mut fixed=false;
+        let mut colon=false;
+        let mut hour=if let Some((role,n))=word.alt.roles().find(|(p,_)|matches!(p,ClockHour(_)|HalfClock)){
+            self.step();fixed=true;
+            if let ClockHour(n)=role{i32::from(n)}else{minute=30;n.unwrap_or_default()}
+        }else if let Some(n)=self.small_integer().or_else(||self.whole_at(0)){
+            if let Some((_,digits))=self.token().and_then(|t|t.text.split_once('.')){minute=digits.parse().unwrap_or_default()}
+            self.step();
+            if self.take(":"){
+                colon=true;
+                minute=self.small_integer().ok_or_else(||self.failure(Reason::Syntax))?;self.step();
+                if self.take(":"){seconds=true;second=self.small_integer().ok_or_else(||self.failure(Reason::Syntax))?;self.step();}
+            }
+            n
+        }else{self.at=saved;return Ok(None)};
+        let suffix=self.word().and_then(|w|w.alt.roles().find(|(p,_)|matches!(p,ClockSuffix)));
+        if suffix.is_some(){self.step()}
+        if !fixed&&!colon&&prefix.is_none()&&suffix.is_none()&&before.is_none()&&!self.has(|r|matches!(r,Meridiem(_)|Night)){
+            self.at=saved;return Ok(None)
+        }
+        if suffix.is_some()&&self.has(|r|matches!(r,PartSuffix)){self.step();minute=30}
+        if suffix.is_some()&&self.get(1).is_some_and(|w|w.alt.has(|r|matches!(r,ClockMinute)))&&let Some(m)=self.whole_at(0){self.step();self.step();minute=m}
+        let shift=prefix.or(suffix).and_then(|(_,n)|n).unwrap_or_default();
+        if shift!=0&&hour<=12&&(!colon||!word.token.text.starts_with('0')){hour=hour.saturating_add(shift).rem_euclid(24)}
+        if let Some(mark)=self.clock_mark(){before=Some(mark);self.step()}
+        if self.has(|r|matches!(r,Night)){self.step();before=Some(!(6..12).contains(&hour))}
+        if let Some(am)=before{
+            if am&&hour==12{hour=0}else if !am&&hour<12&&hour!=0{hour=hour.saturating_add(12)}
+            else if am&&hour>12||!am&&hour==0{return Err(error(Reason::InvalidNumber,self.from(start)))}
+        }
+        if self.has(|r|matches!(r,ZoneFirst)){self.step()}
+        if self.has(|p|matches!(p,Production::Target))&&self.get(1).is_some_and(|w|w.alt.zone.is_some())&&self.get(2).is_some_and(|w|w.alt.has(|r|matches!(r,Production::Target))){self.step()}
+        let zone=self.zone(iso)?;
+        let span=self.from(start);
+        let previous=saved.checked_sub(1).and_then(|i|self.words.get(i));
+        let open=colon&&!iso&&zone.is_none()&&before.is_none()&&prefix.is_none()&&suffix.is_none();
+        let stated=open&&self.unit().is_some_and(|s|s.reading==UnitReading::single(&self.parser.data.clock));
+        if minute>=60||second>=60{return Err(error(Reason::InvalidNumber,if stated{span.union(self.span())}else{span}))}
+        if stated{
+            let numerator=integer(i64::from(hour).saturating_mul(3600).saturating_add(i64::from(minute).saturating_mul(60)).saturating_add(i64::from(second)));
+            let amount=numerator.checked_div(&integer(3600)).ok_or_else(||incompatible(span))?;
+            let units=self.read_units(false,false)?;
+            return self.attach(Value::number(amount,span),units.list,false,&units.count).map(Some)
+        }
+        let slash=self.is("/")||self.has(|r|matches!(r,JoinUnits));
+        let per=slash&&self.get(1).is_some_and(|w|w.alt.unit.is_some());
+        let target=self.has(|r|matches!(r,TargetForm))||self.has(|r|matches!(r,Production::Target))&&self.get(1).is_some_and(|w|w.alt.unit.is_some());
+        let start_duration=previous.is_some_and(|w|matches!(w.token.text.as_str(),"*"|"/"|"+")||w.alt.has(|p|matches!(p,Production::Target)&&!w.alt.has(|r|matches!(r,RangeMiddle)))||w.token.text=="-"&&saved.checked_sub(2).and_then(|i|self.words.get(i)).is_some_and(|v|v.alt.unit.is_some()));
+        if open&&(hour>=24||per||slash||self.is("*")||target&&!previous.is_some_and(|w|w.token.text=="-"||w.alt.has(|p|matches!(p,RangeMiddle)))||start_duration){
+            let mut fields=vec![hour,minute];if seconds{fields.push(second)}
+            let mut duration=self.duration(start,&fields,!seconds&&(per||hour>=24))?;
+            if per{self.step();let units=self.read_units(false,true)?;duration=self.per_unit(duration,units.list)?}
+            return Ok(Some(duration))
+        }
+        let time=clock(hour,minute,second).ok_or_else(||error(Reason::InvalidNumber,span))?;
+        let mut value=Value::new(Expr::Time(time,zone),span,Shape::of(Kind::Time));
+        value.shifted=shift!=0;
+        Ok(Some(value))
+    }
+}

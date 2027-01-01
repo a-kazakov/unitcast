@@ -52,6 +52,7 @@ impl Parser{
                     let possible_zone=first.kind==TokenKind::Word&&text.len()>1;
                     let found=if possible_zone{self.data.zones.meanings_of(&text,&languages)}else{vec![]};
                     if known||!found.is_empty(){
+                        if n>1&&found.is_empty()&&!self.words.contains_key(&folded)&&!self.entries(&folded).any(|(_,s)|(!s.case_sensitive||s.text==text)&&(s.written_after||rest.get(n).is_some_and(|t|t.value().is_some()))){continue}
                         if n>1&&found.is_empty()&&let Some(last)=group.last()
                             && self.words.get(&folded_key(&last.text)).is_some_and(|w|w.iter().any(|x|matches!(x.sense,Sense::Role(Production::Target,_))))
                             &&rest.get(n).is_some_and(|t|self.entries(&folded_key(&t.text)).next().is_some())
@@ -172,7 +173,7 @@ impl Parser{
         names.sort_by(|a,b|b.0.total_cmp(&a.0));
         for (rank,(_,alt)) in names.iter_mut().enumerate(){alt.cost=(rank as i32).saturating_mul(100)}
         out.extend(names);
-        out.sort_by_key(|(_,a)|a.cost);
+        out.sort_by_key(|(_,a)|(a.cost,a.unit.is_some(),a.uses.iter().any(|s|matches!(s,Sense::Function(_)))));
         out.into_iter().map(|(_,alt)|alt).collect()
     }
 }

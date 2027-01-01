@@ -3,6 +3,7 @@ use unitcast_parser::{Production::*, *};
 
 pub(super) fn rule() -> Rule {
     Rule::new("datetime", &[])
+        .bind("", Calendar)
         .bind("from-today", RelativeDay)
         .bind("now", CurrentMoment)
         .bind("this", WeekOffset(0))

@@ -28,6 +28,8 @@ impl Rule {
 #[derive(Clone, Copy, Debug)]
 pub enum Production {
     Empty,
+    Calendar,
+    PairedRange,
     Target,
     AdjacentTarget,
     TargetList,
@@ -116,6 +118,7 @@ pub enum Action {
     Reject,
     Add,
     Subtract,
+    ReverseAdd,
     ReverseSubtract,
     Multiply,
     Divide,

@@ -80,6 +80,8 @@ impl Shape{
     fn product(&self,other:&Self,divide:bool)->Self{
         let rhs=if divide{other.raised(&integer(-1))}else{other.clone()};
         let dim=self.dim.product(&rhs.dim);
+        if rhs.dim.is_none()&&self.hidden.is_some(){return self.clone()}
+        if self.dim.is_none()&&rhs.hidden.is_some(){return rhs}
         let mut above=self.above.clone();
         let mut below=self.below.clone();
         let remaining=|new:&[Dimension],old:&mut Vec<Dimension>|{
@@ -159,6 +161,9 @@ impl Reader<'_>{
     }
     pub fn attach(&mut self,mut value:Value,units:Vec<UnitFactor>,part:bool,count:&Fraction)->Result<Value>{
         let span=units.iter().fold(value.span(),|s,f|s.union(f.span));
+        if units.len()==1&&let Some(unit)=units.first().and_then(|f|self.parser.data.units.get(&f.id))&&self.parser.data.units.get(&self.parser.data.clock).is_some_and(|base|base.dimension==unit.dimension&&unit.size_rank>base.size_rank){
+            value.whole_day=value.node.folded().is_some_and(|n|n.is_integer())
+        }
         if value.kind()==Kind::Angle{return self.convert(value,Target::Unit(units),span)}
         if !value.plain()||value.moment(){return Err(incompatible(span))}
         if !count.is_one(){
@@ -236,10 +241,12 @@ impl Reader<'_>{
             Reject=>return Err(incompatible(span)),
             Add=>Operator::Add,
             Subtract=>Operator::Subtract,
+            ReverseAdd=>return self.binary(Operator::Add,right,left),
             ReverseSubtract=>return self.binary(Operator::Subtract,right,left),
             Divide=>Operator::Divide,
             ReverseDivide=>return self.binary(Operator::Divide,right,left),
             Multiply=>Operator::Multiply,
+            Choose if right.kind()==Kind::Percent||left.kind()==Kind::Percent=>return Err(incompatible(span)),
             Choose|Modulo=>return self.call(if action==Choose{Function::Combinations}else{Function::Modulo},vec![left,right],span,span),
             UnitPrice=>{
                 self.penalty=self.penalty.saturating_add(100_000);
@@ -267,7 +274,7 @@ impl Reader<'_>{
                 return self.apply(Join,left,right)
             }
             EqualSides=>{
-                if !left.grouped{left=self.attach(left,right.units.clone(),false,&Fraction::one())?}
+                if !left.grouped&&left.kind()!=Kind::Percent{left=self.attach(left,right.units.clone(),false,&Fraction::one())?}
                 Operator::Multiply
             }
             Decrease|Increase|ReverseDecrease|ReverseIncrease=>{

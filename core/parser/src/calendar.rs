@@ -1,0 +1,105 @@
+//! Calendar phrases, ISO dates and local day ordering.
+use crate::{*,algebra::*,grammar::Reader,lexicon::Sense,search::Result};
+use Production::*;
+use jiff::civil::Date;
+use unitcast_number::ToPrimitive;
+
+fn civil(year:i32,month:i32,day:i32)->Option<Date>{
+    Date::new(year.try_into().ok()?,month.try_into().ok()?,day.try_into().ok()?).ok()
+}
+impl Reader<'_>{
+    pub fn whole_at(&self,n:usize)->Option<i32>{
+        let word=self.get(n)?;
+        let value=word.token.value().or_else(||word.alt.number_word().map(|v|&v.value))?;
+        if value.is_integer(){value.to_integer().to_i32()}else{None}
+    }
+    fn month(&self,n:usize)->Option<i32>{
+        self.get(n)?.alt.uses.iter().find_map(|s|if let Sense::Month(m)=s{Some(*m)}else{None})
+    }
+    fn calendar_error(&self,start:Span)->ParseError{
+        let mut span=self.from(start);
+        for word in self.words.iter().skip(self.at).take(12){
+            if word.space {break}
+            span=span.union(word.token.span);
+        }
+        error(Reason::InvalidNumber,span)
+    }
+    fn date_value(&self,start:Span,year:Option<i32>,month:i32,day:i32)->Result<Value>{
+        let current=self.now_at(&self.home())?.date();
+        let from=year.unwrap_or(i32::from(current.year()));
+        for delta in 0..=8{
+            if let Some(d)=civil(from.saturating_add(delta),month,day)&& (year.is_some()||d>=current){
+                return Ok(Value::new(Expr::Date(d),self.from(start),Shape::of(Kind::Date)))
+            }
+            if year.is_some(){break}
+        }
+        Err(self.calendar_error(start))
+    }
+    fn numeric_date(&mut self)->Result<Option<Value>>{
+        let (Some(a),Some(b),Some(c),Some(sign))=(self.whole_at(0),self.whole_at(2),self.whole_at(4),self.get(1))else{return Ok(None)};
+        let mark=sign.token.text.as_str();
+        if !matches!(mark,"."|"/"|"-")||self.get(3).is_none_or(|x|x.token.text!=mark)||mark!="."&&(1..=4).any(|i|self.get(i).is_none_or(|w|w.space)){return Ok(None)}
+        let len=|n|self.get(n).map_or(0,|w|w.token.text.len());
+        let (year,month,day)=if len(0)==4&&len(2)<=2&&len(4)<=2&&(mark!="-"||len(2)==2&&len(4)==2){(a,b,c)}
+        else if len(4)==4&&len(0)<=2&&len(2)<=2&&mark!="-"{
+            if mark=="/"&&self.query.locale.date_order==DateOrder::MonthFirst{(c,a,b)}else{(c,b,a)}
+        }else{return Ok(None)};
+        let start=self.span();
+        self.at=self.at.saturating_add(5);
+        if mark=="."{self.take(".");}
+        let date=self.date_value(start,Some(year),month,day)?;
+        if self.has(|p|matches!(p,TimeSeparator)){
+            self.step();
+            let time=self.clock_value(true).and_then(|v|v.ok_or_else(||self.calendar_error(start))).map_err(|_|self.calendar_error(start))?;
+            return self.combine_moment(date,time).map(Some)
+        }
+        Ok(Some(date))
+    }
+    pub fn calendar(&mut self)->Result<Option<Value>>{
+        let Some(first)=self.word() else{return Ok(None)};
+        let start=self.span();
+        let offset=first.alt.roles().find_map(|(r,_)|match r{WeekOffset(offset)=>Some((offset,false)),WeekdayShift(offset)=>Some((offset,true)),_=>None});
+        if let Some(day)=self.get(usize::from(offset.is_some())).and_then(|w|w.alt.uses.iter().find_map(|s|if let Sense::Weekday(d)=s{Some(*d)}else{None})){
+            if offset.is_some(){self.step()}
+            self.step();
+            let now=self.now_at(&self.home())?.date();
+            let delta=day.saturating_sub(i32::from(now.weekday().to_monday_one_offset()));
+            let days=match offset{
+                Some((n,false))=>delta.saturating_add(i32::from(n).saturating_mul(7)),
+                Some((1,true)) if delta<=0=>delta.saturating_add(7),
+                Some((-1,true)) if delta>=0=>delta.saturating_sub(7),
+                None if delta<0=>delta.saturating_add(7),_=>delta
+            };
+            let d=now.checked_add(jiff::Span::new().try_days(days).map_err(|_|incompatible(start))?).map_err(|_|incompatible(start))?;
+            return Ok(Some(Value::new(Expr::Date(d),self.from(start),Shape::of(Kind::Date))))
+        }
+        if first.token.value().is_some()&&let Some(v)=self.numeric_date()?{return Ok(Some(v))}
+        let saved=self.at;
+        let mut year=None;
+        if self.get(1).is_some_and(|w|w.alt.has(|r|matches!(r,YearMark))){
+            year=self.whole_at(0);
+            self.step();self.step();
+        }
+        let (month,day)=if let Some(m)=self.month(0){
+            self.step();
+            let d=self.whole_at(0).ok_or_else(||error(Reason::Syntax,start))?;
+            self.step();
+            if self.has(|r|matches!(r,Ordinal))||self.is("."){self.step()}
+            (m,d)
+        }else if let Some(d)=self.whole_at(0){
+            self.step();
+            if self.has(|r|matches!(r,Ordinal))||self.is("."){self.step()}
+            if self.has(|r|matches!(r,Infix(..)))&&self.month(1).is_some(){self.step()}
+            let Some(m)=self.month(0)else{self.at=saved;return Ok(None)};
+            self.step();
+            (m,d)
+        }else{self.at=saved;return Ok(None)};
+        if year.is_none(){
+            let before=self.at;
+            self.take(",");
+            year=self.whole_at(0).filter(|n|*n>=1000);
+            if year.is_some(){self.step();self.take(".");}else{self.at=before}
+        }
+        self.date_value(start,year,month,day).map(Some)
+    }
+}

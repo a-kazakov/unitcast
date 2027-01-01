@@ -1,11 +1,11 @@
 //! Civil dates are resolved against the supplied instant and zone.
-use crate::{*,algebra::*,grammar::Reader,lexicon::Sense,search::Result};
+use crate::{*,algebra::*,grammar::Reader,clock::clock,search::Result};
 use Production::*;
-use jiff::civil::{Date,DateTime,Time};
+use jiff::civil::DateTime;
 
 impl Reader<'_>{
-    fn home(&self)->NamedZone{self.parser.data.zones.name_of(&self.query.zone)}
-    fn now_at(&self,zone:&NamedZone)->Result<DateTime>{
+    pub fn home(&self)->NamedZone{self.parser.data.zones.name_of(&self.query.zone)}
+    pub fn now_at(&self,zone:&NamedZone)->Result<DateTime>{
         let tz=self.query.zones.resolve(&zone.id).ok_or_else(||self.failure(Reason::InvalidNumber))?;
         let now=self.query.now.to_zoned(tz).datetime();
         Ok(now.date().at(now.hour(),now.minute(),0,0))
@@ -17,15 +17,16 @@ impl Reader<'_>{
         Ok(Value::new(Expr::Moment(now,home),span,Shape::of(Kind::Moment)))
     }
     pub fn temporal(&mut self)->Result<Option<Value>>{
+        if !self.default(|p|matches!(p,Calendar)){return Ok(None)}
         let Some(word)=self.word() else{return Ok(None)};
         let start=self.span();
         if self.has(|p|matches!(p,RangeStart)){
             self.step();
-            let left=self.expression(SUM)?;
+            self.range_start=true;let left=self.expression(SUM)?;self.range_start=false;
             if !self.has(|p|matches!(p,RangeMiddle)){return Err(self.failure(Reason::Syntax))}
             self.step();
             let right=self.expression(SUM)?;
-            let mut result=self.range(left,right)?;
+            let mut result=self.range(left,right).map_err(|_|incompatible(self.from(start)))?;
             result.node.span=self.from(start);
             return Ok(Some(result))
         }
@@ -40,52 +41,7 @@ impl Reader<'_>{
             return Ok(Some(Value::new(Expr::Date(date),start,Shape::of(Kind::Date))))
         }
         if let Some(day)=self.calendar()?{return Ok(Some(day))}
-        let mut hour=self.small_integer();
-        let mut minute=0;
-        let mut second=0;
-        if let Some((ClockHour(n),_))=word.alt.roles().find(|(p,_)|matches!(p,ClockHour(_))){
-            hour=Some(i32::from(n));self.step()
-        }else if hour.is_some()&&self.get(1).is_some_and(|w|w.token.text==":"||w.alt.has(|p|matches!(p,ClockSuffix|Meridiem(_)))){
-            self.step();
-            if self.take(":"){
-                minute=self.small_integer().ok_or_else(||self.failure(Reason::Syntax))?;self.step();
-                if self.take(":"){second=self.small_integer().ok_or_else(||self.failure(Reason::Syntax))?;self.step();}
-            }
-            if self.has(|r|matches!(r,ClockSuffix)){self.step()}
-        }else{return Ok(None)}
-        let mut hour=hour.unwrap_or_default();
-        if let Some((Meridiem(before),_))=self.word().and_then(|w|w.alt.roles().find(|(r,_)|matches!(r,Meridiem(_)))){
-            self.step();
-            if before&&hour==12{hour=0}else if !before&&hour<12&&hour!=0{hour=hour.saturating_add(12)}
-            else if before&&hour>12||!before&&hour==0{return Err(error(Reason::InvalidNumber,self.from(start)))}
-        }
-        let zone=self.word().and_then(|w|w.alt.zone.clone());
-        if zone.is_some(){self.step()}
-        let span=self.from(start);
-        let time=clock(hour,minute,second).ok_or_else(||error(Reason::InvalidNumber,span))?;
-        Ok(Some(Value::new(Expr::Time(time,zone),span,Shape::of(Kind::Time))))
-    }
-    fn calendar(&mut self)->Result<Option<Value>>{
-        let Some(first)=self.word() else{return Ok(None)};
-        let month=first.alt.uses.iter().find_map(|s|if let Sense::Month(n)=s{Some(*n)}else{None});
-        let Some(month)=month else{return Ok(None)};
-        let span=self.span();
-        self.step();
-        let day=self.small_integer().ok_or_else(||error(Reason::Syntax,span))?;
-        self.step();
-        let current=self.now_at(&self.home())?.date();
-        let saved=self.at;
-        self.take(",");
-        let year=self.small_integer().filter(|n|*n>=1000);
-        if year.is_some(){self.step()}else{self.at=saved}
-        let start=year.unwrap_or(i32::from(current.year()));
-        for delta in 0..=8{
-            if let Some(d)=civil(start.saturating_add(delta),month,day)&& (year.is_some()||d>=current){
-                return Ok(Some(Value::new(Expr::Date(d),self.from(span),Shape::of(Kind::Date))))
-            }
-            if year.is_some(){break}
-        }
-        Err(error(Reason::InvalidNumber,self.from(span)))
+        self.clock_value(false)
     }
     pub fn resolve_time(&self,mut value:Value)->Result<Value>{
         if let Expr::Time(time,zone)=&value.node.kind{
@@ -103,7 +59,7 @@ impl Reader<'_>{
         Ok(Value::new(Expr::Moment(date.to_datetime(*time),zone.clone().unwrap_or_else(||self.home())),span,Shape::of(Kind::Moment)))
     }
     pub fn relative(&mut self,value:Value,span:Span,after:bool)->Result<Value>{
-        let reference=self.reference(span,value.whole_day)?;
+        if value.moment(){return Err(incompatible(value.span().union(span)))}let reference=self.reference(span,value.whole_day)?;
         self.moment_operation(if after{Operator::Add}else{Operator::Subtract},reference,value)
     }
     pub fn suffix_time(&mut self,value:Value)->Result<Value>{
@@ -138,10 +94,4 @@ impl Reader<'_>{
         }else{return Err(incompatible(span))};
         Value::new(Expr::Binary(operator,left.node,right.node),span,shape).sized(left.height.max(right.height),left.weight.saturating_add(right.weight))
     }
-}
-fn civil(year:i32,month:i32,day:i32)->Option<Date>{
-    Date::new(year.try_into().ok()?,month.try_into().ok()?,day.try_into().ok()?).ok()
-}
-fn clock(hour:i32,minute:i32,second:i32)->Option<Time>{
-    Time::new(hour.try_into().ok()?,minute.try_into().ok()?,second.try_into().ok()?,0).ok()
 }

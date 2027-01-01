@@ -18,7 +18,7 @@ impl Reader<'_>{
         if mixed&&!y.is_zero()&&x>=y{return Ok(None)}
         if !mixed {
             if self.as_exponent{return Ok(None)}
-            let chained=self.at.checked_sub(1).and_then(|i|self.words.get(i)).is_some_and(|prev|prev.token.text=="/"&&!prev.space||prev.token.text=="-"&&self.at>=2&&self.words.get(self.at.saturating_sub(2)).is_some_and(|t|t.token.text=="/"));
+            let chained=self.at.checked_sub(1).and_then(|i|self.words.get(i)).is_some_and(|prev|prev.token.text=="/"||!self.get(3).is_some_and(|w|w.alt.unit.is_some())&&prev.token.text=="-"&&self.at>=2&&self.words.get(self.at.saturating_sub(2)).is_some_and(|t|t.token.text=="/"));
             let blocked=self.get(3).is_some_and(|next|matches!(next.token.text.as_str(),"^"|"!"|"/")||matches!(next.token.kind,TokenKind::Exponent(_))||next.alt.uses.iter().any(|s|matches!(s,Sense::Suffix(_)|Sense::Scale(_)))||next.alt.has(|r|matches!(r,Percentage))&&!next.space||next.alt.uses.iter().any(|s|matches!(s,Sense::Constant(_)|Sense::Function(_))));
             if chained||blocked{return Ok(None)}
         }
@@ -127,7 +127,7 @@ impl Reader<'_>{
             value=Value::number(value.node.folded().unwrap_or_default().add(extra),self.from(span))
         }
         if let Some(suffix)=self.word().and_then(|w|w.alt.uses.iter().find_map(|s|if let Sense::Scale(n)=s{Some(n)}else{None})){
-            let next=self.get(1).is_some_and(|n|n.alt.unit.is_some());
+            let next=self.get(1).and_then(|n|n.alt.unit).and_then(|i|self.parser.data.spellings.get(i)).is_some_and(|unit|!self.parser.entries(&folded_key(&suffix.text)).any(|(_,old)|old.reading==unit.reading));
             let prefix=self.at.checked_sub(2).and_then(|i|self.words.get(i)).is_some_and(|n|n.alt.unit.is_some());
             if suffix.stands_alone||next||prefix{
                 self.step();

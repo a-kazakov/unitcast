@@ -66,6 +66,8 @@ impl<'a> Reader<'a>{
     fn read_expression(&mut self,min:u8)->Result<Value>{
         let mut left=self.primary()?;
         while let Some(w)=self.word(){
+            if self.range_start&&self.has(|p|matches!(p,RangeMiddle)){break}
+            if self.is(",")&&left.kind()==Kind::Date&&self.get(1).is_some_and(|w|w.token.value().is_some()||w.alt.has(|r|matches!(r,ClockHour(_)))){self.step();continue}
             if self.is(")")||self.is(",")||self.is(";"){break}
             if min<=NEIGHBOUR&&self.has(|p|matches!(p,RelativeSuffix(_)|PartSuffix|RangeEndSuffix)){
                 left=self.suffix_time(left)?;
@@ -86,9 +88,17 @@ impl<'a> Reader<'a>{
                 let precedence=if matches!(operator,Operator::Add|Operator::Subtract){SUM}else{PRODUCT};
                 if precedence<min{break}
                 self.step();
-                if operator==Operator::Divide&&self.unit_start(){
+                if operator==Operator::Divide&&self.unit_start()&&self.unit().is_none_or(|u|u.reading.count.is_one()||!self.default(|p|matches!(p,AdjacentTarget))){
                     let units=self.read_units(false,true)?;
                     left=self.per_unit(left,units.list)?;
+                    continue
+                }
+                if operator==Operator::Divide&&self.is("(")&&self.get(1).is_some_and(|w|w.alt.unit.is_some()){
+                    self.step();
+                    let units=self.read_units(false,false)?;
+                    if !self.take(")"){return Err(self.failure(Reason::Syntax))}
+                    let list=units.list.into_iter().map(|mut f|{f.exponent=f.exponent.saturating_neg();f}).collect();
+                    left=self.per_unit(left,list)?;
                     continue
                 }
                 let rhs=self.expression(precedence.saturating_add(1))?;
@@ -109,18 +119,19 @@ impl<'a> Reader<'a>{
                 self.step();
                 let mut rhs=self.expression(right)?;
                 let mut facts=self.facts(&left,&rhs);
-                if self.is("/") && (w.alt.has(|r|matches!(r,LeadingRate))||facts.right_plain==false)
-                   && !facts.right_written && self.get(1).is_some_and(|w|w.token.value().is_some()){
+                if level==PRODUCT&&(self.is("/")||self.has(|p|matches!(p,JoinUnits))) && !facts.right_plain
+                   && self.get(1).is_some_and(|w|w.token.value().is_some()||w.token.text=="("){
                     let save=self.at;
                     self.step();
                     let extra=self.expression(PHRASE)?;
-                    if extra.shape.dim==left.shape.dim || facts.numerator&&extra.plain(){
+                    if (!extra.plain()&&(!facts.right_rate||!self.words.get(save).is_some_and(|w|w.token.text=="/")||facts.left_rate||extra.shape.dim==left.shape.dim)) || facts.numerator&&!facts.right_rate&&extra.plain(){
                         rhs=self.binary(Operator::Divide,rhs,extra)?;
                         facts=self.facts(&left,&rhs);
                     }else{self.at=save}
                 }
                 if facts.cancels||facts.reverse_cancels{self.penalty=self.penalty.saturating_sub(3000)}
                 let action=apply(&facts);
+                if action==Action::Skip&&w.alt.has(|r|matches!(r,TargetList)){return Err(error(Reason::Syntax,w.token.span))}
                 left=self.apply(action,left,rhs)?;
                 continue
             }
@@ -130,7 +141,7 @@ impl<'a> Reader<'a>{
                 left=self.target(left,true)?;
                 continue
             }
-            if min<=JOIN&&left.moment()&&self.starts_value(){
+            if min<=JOIN&&matches!(left.kind(),Kind::Date|Kind::Time)&&self.starts_value(){
                 let next=self.expression(POWER)?;
                 left=self.combine_moment(left,next)?;
                 continue
@@ -178,7 +189,7 @@ impl<'a> Reader<'a>{
         let mut prefix=None;
         let mut value=if self.take("("){
             self.grouped=self.grouped.saturating_add(1);
-            let mut v=self.expression(CONVERSION)?;
+            let old=self.as_exponent;self.as_exponent=false;let mut v=self.expression(CONVERSION)?;self.as_exponent=old;
             self.grouped=self.grouped.saturating_sub(1);
             if !self.take(")"){return Err(self.failure(Reason::Syntax))}
             grouped=true;
@@ -203,6 +214,7 @@ impl<'a> Reader<'a>{
         let mut implicit=!grouped&&matches!(value.node.kind,Expr::Number(..)|Expr::Constant(_));
         value=self.postfix(value)?;
         if self.as_exponent{return Ok(value)}
+        implicit &= !matches!(value.node.kind,Expr::Binary(Operator::Power,..));
         while implicit&&self.word().is_some_and(|w|w.alt.uses.iter().any(|s|matches!(s,Sense::Function(f) if !f.after)||matches!(s,Sense::Constant(_)))){
             let Some(next)=self.named_value()?else{break};
             implicit=!matches!(next.node.kind,Expr::Call(..));
@@ -212,6 +224,11 @@ impl<'a> Reader<'a>{
         if let Some(s)=prefix{
             let units=self.spelled(s,span,1);
             value=self.attach(value,units,s.part,&s.reading.count)?;
+            if (self.is("/")||self.has(|r|matches!(r,JoinUnits)))&&self.get(1).is_some_and(|w|w.alt.unit.is_some())&& !self.get(2).is_some_and(|w|w.token.value().is_some()){
+                self.step();
+                let list=self.read_units(false,true)?.list;
+                value=self.per_unit(value,list)?;
+            }
         }
         if self.has(|r|matches!(r,ImpliedOne))&&value.part(){self.step()}
         if (value.plain()||value.kind()==Kind::Angle)&&self.unit_start()&&!self.as_exponent{
