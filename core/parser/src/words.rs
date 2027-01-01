@@ -1079,6 +1079,14 @@ impl Parser {
             let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
             if options.len() > 1 && options.iter().any(|a| a.uses.iter().any(prefix)) {
                 let operand = terms.last().is_none_or(|term| {
+                    if term.token.text == "/"
+                        || term
+                            .options
+                            .iter()
+                            .any(|a| a.has(|r| matches!(r, Production::JoinUnits)))
+                    {
+                        return false;
+                    }
                     matches!(term.token.text.as_str(), "(" | "+" | "-" | "*" | "^")
                         || term.options.iter().any(|a| {
                             a.uses.iter().any(|s| matches!(s, Sense::Operator(_)))
