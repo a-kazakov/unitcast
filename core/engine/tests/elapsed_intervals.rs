@@ -31,10 +31,30 @@ fn an_elapsed_clock_keeps_the_fraction_written_in_its_last_field() {
         ("(0:00:01.25 + 5 seconds) in seconds", "6.25 s"),
         ("0:00:01.25 - 1 second in seconds", "0.25 s"),
         ("(5 seconds - 0:00:01.25) in seconds", "3.75 s"),
-        ("(1 second + 0:00:00.000000001) in seconds", "1.000000001 s"),
-        ("(5 seconds + 1:02:03.125) in seconds", "3,728.125 s"),
     ] {
         check(&reader, &r, query, expected);
+    }
+    // The screen rounds long quantities. Their copies keep the full value.
+    for (query, digits) in [
+        ("(1 second + 0:00:00.000000001) in seconds", "1.000000001"),
+        ("(5 seconds + 1:02:03.125) in seconds", "3728.125"),
+    ] {
+        let result = reader.answer(query, &r);
+        let printed = result.parsed.as_ref().unwrap().text.as_str();
+        for answer in [&result, &reader.answer(printed, &r)] {
+            assert_eq!(
+                answer
+                    .answers
+                    .first()
+                    .unwrap()
+                    .precise()
+                    .pop()
+                    .unwrap()
+                    .text,
+                digits,
+                "{query}: {printed}"
+            );
+        }
     }
 }
 
