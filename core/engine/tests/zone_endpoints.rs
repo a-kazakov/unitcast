@@ -33,6 +33,10 @@ fn source_zone_follows_the_complete_clock_and_date() {
     for (query, expected) in [
         ("Friday 5 pm in Berlin to New York", "2027-01-08T16:00:00Z"),
         ("5 pm Friday in Berlin to New York", "2027-01-08T16:00:00Z"),
+        (
+            "5 pm Friday in Eastern time to Tokyo",
+            "2027-01-08T22:00:00Z",
+        ),
         ("5 pm Friday to Eastern", "2027-01-09T01:00:00Z"),
         ("5 pm Friday to Eastern time", "2027-01-09T01:00:00Z"),
         ("5 pm Friday in Berlin", "2027-01-09T01:00:00Z"),
@@ -52,6 +56,9 @@ fn source_zone_follows_the_complete_clock_and_date() {
         );
         if query.ends_with("to New York") {
             assert_eq!(row.text, "January 8, 2027, 11:00 am New York");
+        }
+        if query.starts_with("5 pm Friday to Eastern") {
+            assert_eq!(row.text, "January 8, 2027, 8:00 pm Eastern");
         }
         if query == "3pm in UTC+2 to UTC" {
             assert_eq!(row.text, "January 5, 2027, 1:00 pm UTC");
