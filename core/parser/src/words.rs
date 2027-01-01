@@ -331,12 +331,19 @@ impl Parser {
     // smaller part. A borrowed alias for it has less weight than a
     // conversion word in another language.
     fn implied_part(&self, terms: &[Term], name: &str) -> bool {
-        let [.., larger, amount] = terms else {
+        terms.last().is_some_and(|amount| !amount.token.space)
+            && self.part_spelling(terms, name, |entry| entry.fallback)
+    }
+
+    fn part_spelling(
+        &self,
+        terms: &[Term],
+        name: &str,
+        accept: impl Fn(&UnitSpelling) -> bool,
+    ) -> bool {
+        let [.., larger, _] = terms else {
             return false;
         };
-        if amount.token.space {
-            return false;
-        }
         let key = folded_key(name);
         larger
             .options
@@ -350,7 +357,7 @@ impl Parser {
                     return false;
                 };
                 self.entries(&key).any(|(_, other)| {
-                    other.fallback
+                    accept(other)
                         && matches!(other.reading.factors.as_slice(),[(id,1)] if id == part)
                 })
             })
@@ -1649,13 +1656,16 @@ impl Parser {
                     .filter(|a| a.unit.is_some())
                     .map(weight)
                     .fold(0., f64::max);
-                // A word for a number in the preferred language comes
-                // first. The unit may still be the only valid reading.
-                if options.iter().any(|a| scale(a) && weight(a) >= best) {
-                    for unit in options.iter_mut().filter(|a| a.unit.is_some()) {
-                        if !unit.reading.as_ref().is_some_and(|r| q.uses(r) > 0.) {
-                            unit.cost = unit.cost.saturating_add(100_000);
-                        }
+                // Prefer the scale in its own language, except when
+                // the written unit names the smaller part of a pair.
+                // A compatible alternative and any saved choice survive.
+                let part = self.part_spelling(terms, &phrase.token.text, |_| true);
+                let number = options.iter().any(|a| scale(a) && weight(a) >= best);
+                for option in options {
+                    if (part && scale(option) || !part && number && option.unit.is_some())
+                        && !option.reading.as_ref().is_some_and(|r| q.uses(r) > 0.)
+                    {
+                        option.cost = option.cost.saturating_add(100_000);
                     }
                 }
             }

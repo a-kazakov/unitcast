@@ -322,6 +322,33 @@ fn a_connector_between_two_zones_is_not_a_weekday_abbreviation() {
 }
 
 #[test]
+fn a_written_part_is_preferred_to_scaling_an_implicit_one() {
+    let e = engine(&["az", "en"], "en");
+    let mut r = request("en");
+    for text in ["1 h 30 min", "1h30min", "1 saat 30 min"] {
+        let a = e.answer(text, &r);
+        assert_eq!(a.parsed.unwrap().text, "1 hour + 30 minutes", "{text}");
+        assert_eq!(a.answers[0].text, "1.5 h");
+    }
+    let text = "1 h 30 min in h";
+    let a = e.answer(text, &r);
+    assert_eq!(a.answers[0].text, "1.5 h");
+    let menu = a
+        .menus
+        .iter()
+        .find(|m| m.span.text(text) == Some("min"))
+        .unwrap();
+    let scale = menu.options.iter().find(|o| o.name == "30,000").unwrap();
+    r.picks.push(unitcast::Pick {
+        start: menu.span.start,
+        end: menu.span.end,
+        reading: scale.reading.clone(),
+        default: false,
+    });
+    assert_eq!(e.answer(text, &r).answers[0].text, "501 h");
+}
+
+#[test]
 fn a_unit_reading_can_survive_a_higher_ranked_scale() {
     let e = engine(&["az", "en"], "en");
     let reference = engine(&["en"], "en");
