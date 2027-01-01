@@ -722,7 +722,11 @@ fn an_unavailable_divisor_is_not_offered_as_a_conversion() {
     let query = "(100 gráður á fahrenheit í celsíus) / 34043";
     let mut r = request("is");
     let response = app.answer(query, &r);
-    assert_eq!(response.units, ["celsius/fahrenheit"]);
+    assert_eq!(
+        response.error.map(|e| e.reason),
+        Some(unitcast::Reason::IncompatibleUnits)
+    );
+    assert!(response.units.is_empty());
     assert!(response.menus.is_empty());
     r.picks
         .push(unitcast::Pick::decode("5:11:1*fahrenheit^1").unwrap());
