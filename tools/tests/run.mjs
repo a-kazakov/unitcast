@@ -23,7 +23,7 @@ const SUITES = [
 ];
 
 /** Three minutes, and thirty more that the cores share. */
-export const limitFor = (cores) => (process.env.GITHUB_ACTIONS ? 1200 : 180 + 1800 / cores); // TEMPORARY
+export const limitFor = (cores) => 180 + 1800 / cores;
 
 export function clock(seconds) {
   const whole = Math.round(seconds);
