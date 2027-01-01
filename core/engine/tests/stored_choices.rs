@@ -66,11 +66,23 @@ fn a_temperature_prefix_resolves_an_unmarked_suffix() {
 fn a_discounted_price_divides_the_total_in_the_saved_currency() {
     let reader = engine(&["sr"], "sr");
     let mut r = request("sr");
-    r.picks.push(Pick::decode("37:43:1*RSD^1:default").unwrap());
-    let result = reader.answer("5000 din u evrima 20% popusta na 800 dinara", &r);
+    r.picks.push(Pick::decode("4:10:1*RSD^1:default").unwrap());
+    let result = reader.answer("800 dinara / (5000 RSD/EUR - 20%)", &r);
     assert_eq!(result.answers.first().unwrap().text, "0,20 EUR");
     assert_eq!(
         result.parsed.unwrap().text,
         "800 RSD ÷ (5000 RSD/EUR − 20% × 5000 RSD/EUR)"
     );
+}
+
+#[test]
+fn a_saved_currency_cannot_join_two_questions_without_an_operator() {
+    let reader = engine(&["sr"], "sr");
+    let mut r = request("sr");
+    for pick in ["37:43:1*RSD^1:default", "37:43:1*BHD^1"] {
+        r.picks = vec![Pick::decode(pick).unwrap()];
+        let result = reader.answer("5000 din u evrima 20% popusta na 800 dinara", &r);
+        assert!(result.answers.is_empty());
+        assert_eq!(result.error.unwrap().reason, Reason::MissingOperator);
+    }
 }
