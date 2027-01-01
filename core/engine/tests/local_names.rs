@@ -695,19 +695,18 @@ fn an_explicit_temperature_scale_resolves_the_repeated_suffix() {
 }
 
 #[test]
-fn an_identical_written_divisor_is_available_for_a_partial_target() {
-    let response = engine(&["is"], "is").answer(
-        "(100 gráður á fahrenheit í celsíus) / 34043",
-        &request("is"),
-    );
-    assert_eq!(response.menus.len(), 1);
+fn an_unavailable_divisor_is_not_offered_as_a_conversion() {
+    let app = engine(&["is"], "is");
+    let query = "(100 gráður á fahrenheit í celsíus) / 34043";
+    let mut r = request("is");
+    let response = app.answer(query, &r);
+    assert_eq!(response.units, ["celsius/fahrenheit"]);
+    assert!(response.menus.is_empty());
+    r.picks
+        .push(unitcast::Pick::decode("5:11:1*fahrenheit^1").unwrap());
     assert_eq!(
-        response.menus[0]
-            .options
-            .iter()
-            .map(|o| o.name.as_str())
-            .collect::<Vec<_>>(),
-        ["gráður á Celsíus", "gráður á Fahrenheit"]
+        app.answer(query, &r).error.map(|e| e.reason),
+        Some(unitcast::Reason::IncompatibleUnits)
     );
 }
 
@@ -1100,4 +1099,12 @@ fn a_local_name_for_a_rate_does_not_hide_other_readings_of_its_factors() {
             assert_eq!(edited.parsed.unwrap().text, expected);
         }
     }
+}
+
+#[test]
+fn a_prefix_only_denominator_is_not_a_second_name_for_the_amount() {
+    let e = engine(&["hy"], "en");
+    let a = e.answer("մեկուկես ժամը քանի րոպե է", &request("en"));
+    assert_eq!(a.answers[0].text, "90 min");
+    assert!(a.menus.is_empty(), "{:?}", a.menus);
 }

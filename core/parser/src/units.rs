@@ -916,17 +916,8 @@ impl<'a> Reader<'a> {
                                 w.alt.multiple && w.alt.has(|p| matches!(p, Production::Target))
                             }))
                 {
-                    let mut factors = Self::combined_factors([(&value.units, 1)])
+                    let factors = Self::combined_factors([(&value.units, 1)])
                         .ok_or_else(|| error(Reason::TooComplex, span))?;
-                    // An explicit quotient may name the very same unit
-                    // twice. Its written denominator still supplies the
-                    // missing half of a target naming just the numerator.
-                    if factors.is_empty()
-                        && matches!(value.node.kind, Expr::Quantity(..))
-                        && matches!(value.units.as_slice(), [numerator, denominator] if numerator.exponent > 0 && denominator.exponent < 0)
-                    {
-                        factors.clone_from(&value.units);
-                    }
                     let single = factors.iter().filter(|u| u.exponent > 0).count() == 1;
                     let below: Vec<_> = factors
                         .iter()

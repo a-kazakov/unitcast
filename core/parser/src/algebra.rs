@@ -805,8 +805,11 @@ impl Reader<'_> {
                 right.shape = self.parser.shape(&right.units);
                 let units = right.units.clone();
                 let mut sum = self.binary(Operator::Add, left, right)?;
-                sum.units = units;
                 return if below.is_empty() {
+                    // A following smaller amount must descend from the
+                    // last unit. A divisor instead applies to the sum,
+                    // which takes its unit from the first amount.
+                    sum.units = units;
                     Ok(sum)
                 } else {
                     self.per_unit(sum, below)

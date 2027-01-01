@@ -284,3 +284,21 @@ fn parentheses_distinguish_a_function_from_a_currency_prefix() {
         );
     }
 }
+
+#[test]
+fn a_partial_target_retains_only_an_uncancelled_divisor() {
+    let app = engine(&["en"], "en");
+    let context = request("en");
+    for query in ["1 h/h in seconds", "1h30m an hour in seconds"] {
+        assert_eq!(
+            app.answer(query, &context).error.map(|e| e.reason),
+            Some(unitcast::Reason::IncompatibleUnits),
+            "{query}"
+        );
+    }
+    let answer = app.answer("1 h 30 min/day in seconds", &context);
+    assert_eq!(
+        answer.parsed.unwrap().text,
+        "(1 hour + 30 minutes)/day → seconds/day"
+    );
+}
