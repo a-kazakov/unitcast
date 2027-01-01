@@ -2,21 +2,31 @@ which-weekday Sepa 4 2027	Sepa 4, 2027 → which-weekday
 Sepa 4 2027 which-weekday	Sepa 4, 2027 → which-weekday
 which-weekday 3 zorkages from today	Dudeka 29, 2026 + 3 zorkages → which-weekday
 which-weekday-today	Dudeka 29, 2026 → which-weekday
-which-weekday-today in far away	Dudeka 30, 2026 → which-weekday
-which-weekday-today to far away	Dudeka 30, 2026 → which-weekday
-which-weekday-today far away zono	Dudeka 30, 2026 → which-weekday
-far away which-weekday-today	Dudeka 30, 2026 → which-weekday
-far away ies which-weekday-today	Dudeka 30, 2026 → which-weekday
-which-weekday-today in home	Dudeka 29, 2026 → which-weekday
-which-weekday-today now in far away	Dudeka 30, 2026 → which-weekday
-which-weekday-today in far away now	Dudeka 30, 2026 → which-weekday
-far away which-weekday-today now	Dudeka 30, 2026 → which-weekday
+which-weekday-today in far away	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
+which-weekday-today to far away	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
+which-weekday-today far away zono	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
+far away which-weekday-today	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
+far away ies which-weekday-today	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
+which-weekday-today in home	Dudeka 29, 2026, 9:36 late home → home → which-weekday
+which-weekday-today now in far away	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
+which-weekday-today in far away now	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
+far away which-weekday-today now	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
 which-weekday-today now	Dudeka 29, 2026 → which-weekday
 which-weekday-today in middle+19	InvalidNumber: which-weekday-today in middle+19
-today in far away	Dudeka 30, 2026 → which-weekday
-today now in far away	Dudeka 30, 2026 → which-weekday
-far away today	Dudeka 30, 2026 → which-weekday
-which-weekday today in far away	Dudeka 30, 2026 → which-weekday
+today in far away	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
+tomorrow in far away	Dudeka 30, 2026, 9:36 late home → far away → which-weekday
+far away today	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
+which-weekday today in far away	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
 today 5 late in far away	Dudeka 29, 2026, 5:00 late home → far away
 today	Dudeka 29, 2026
+3 zorkages from today in far away	Dudeka 29, 2026 + 3 zorkages → far away
+today now in far away	Dudeka 29, 2026, 9:36 late home → far away
+now today in far away	Dudeka 29, 2026, 9:36 late home → far away
+now in far away today	Dudeka 29, 2026, 9:36 late home → far away
+far away zono today	Dudeka 29, 2026, 9:36 late home → far away
+far away now today	Dudeka 29, 2026, 9:36 late home → far away
+now today	Dudeka 29, 2026, 9:36 late home
+which-weekday now in far away	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
+now in far away which-weekday	Dudeka 29, 2026, 9:36 late home → far away → which-weekday
+which-weekday Primo 5 in far away	Primo 5, 2027 → which-weekday
 which-weekday 3 blips	IncompatibleUnits: which-weekday 3 blips

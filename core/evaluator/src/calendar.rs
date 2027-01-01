@@ -140,7 +140,17 @@ impl Evaluator<'_> {
         )
     }
     pub(super) fn convert_time(&self, point: Point, target: &Target) -> Calc<Point> {
-        if let Target::Zone(zone) = target {
+        if let Target::Day(zone) = target {
+            let place = zone.as_ref().unwrap_or(&point.zone);
+            let tz = self.zones.resolve(&place.id).ok_or(OutOfDomain)?;
+            let date = if point.is_day {
+                point.at.date()
+            } else {
+                point.at.timestamp().to_zoned(tz.clone()).date()
+            };
+            let start = date.to_zoned(tz).map_err(|_| OutOfDomain)?;
+            Point::new(start, place.clone(), true)
+        } else if let Target::Zone(zone) = target {
             let tz = self.zones.resolve(&zone.id).ok_or(OutOfDomain)?;
             Point::new(point.at.timestamp().to_zoned(tz), zone.clone(), false)
         } else {

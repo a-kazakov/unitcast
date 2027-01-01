@@ -495,12 +495,38 @@ fn the_asked_day_uses_the_zone_at_the_supplied_instant() {
         assert_eq!(a.answers.len(), 1, "{query}: {:?}", a.error);
         assert_eq!(a.answers[0].text, day, "{query}");
     }
-    assert_eq!(
-        e.answer("Tokyo local time today", &r).answers[0].text,
-        e.answer("now in Tokyo", &r).answers[0].text
-    );
-    let choices = e.answer("today in Birmingham", &r);
-    assert!(!choices.menus.is_empty(), "{choices:?}");
+    for text in [
+        "Tokyo local time today",
+        "what time is it today in Tokyo",
+        "time in Tokyo today",
+    ] {
+        assert_eq!(
+            e.answer(text, &r).answers[0].text,
+            "December 30, 2026, 2:36 pm Tokyo"
+        );
+    }
+}
+
+#[test]
+fn today_has_a_separate_answer_for_each_city_with_the_same_name() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    let days = [
+        "Wednesday, December 30, 2026 Birmingham, United Kingdom",
+        "Tuesday, December 29, 2026 Birmingham, Alabama",
+    ];
+    for text in [
+        "today in Birmingham",
+        "what day is it in Birmingham",
+        "Birmingham today",
+    ] {
+        let response = e.answer(text, &r);
+        let labels: Vec<_> = response.answers.iter().map(|a| a.text.as_str()).collect();
+        assert_eq!(labels, days, "{text}");
+    }
+    for text in days {
+        assert!(!e.answer(text, &r).answers.is_empty(), "{text}");
+    }
 }
 
 #[test]

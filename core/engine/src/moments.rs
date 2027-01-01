@@ -32,6 +32,11 @@ impl Render<'_> {
         } else {
             printed.text
         };
+        let text = if day && name.source.is_some() {
+            format!("{text} {}", name.name)
+        } else {
+            text
+        };
         let mut answer = Answer::new(Kind::LocalTime, text);
         answer.formatted();
         if day {
@@ -87,7 +92,7 @@ impl Render<'_> {
             return Some(vec![if matches!(target, Target::Timestamp) {
                 unix
             } else {
-                let named = matches!(target, Target::Day);
+                let named = matches!(target, Target::Day(_));
                 self.local_time(at, point.zone, point.day || named, named)
             }]);
         }

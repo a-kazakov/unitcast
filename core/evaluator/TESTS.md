@@ -15,6 +15,7 @@ from the same suites are [tested separately](../number/TESTS.md).
 | FunctionsTest 128, 136, 165 | functions_use_the_written_scale |
 | ExactEvaluatorTest 115, 132, 147, 156 | exact_numbers_survive_conversion |
 | MomentsTest 25, 51 | calendar_order_and_month_ends |
+| MomentsTest, day of a moment or date in a named zone | a_local_day_starts_at_midnight_but_a_date_is_the_same_everywhere |
 | MomentsTest 35, 45, 58, 87 | clock_transitions_and_written_times |
 | MomentsTest 70, 79, 101 and ScalarTest 93 | differences_and_calendar_bounds |
 | LengthsTest 23, 36, 58, 69 | stated_lengths_follow_calendar_context |

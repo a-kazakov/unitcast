@@ -135,7 +135,10 @@ fn agrees(world: &World<'_>, row: &Row, actual: &Value) -> bool {
         if row["unit"] == "unix" {
             return *instant == Timestamp::from_second(text.parse().unwrap()).unwrap();
         }
-        let Some((local, _)) = text.rsplit_once(['+', '-']) else {
+        let Some(local) = text
+            .strip_suffix('Z')
+            .or_else(|| text.rsplit_once(['+', '-']).map(|(local, _)| local))
+        else {
             return false;
         };
         return text.parse::<Timestamp>().ok() == Some(*instant)

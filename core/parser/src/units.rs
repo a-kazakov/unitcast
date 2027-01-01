@@ -360,7 +360,7 @@ impl<'a> Reader<'a> {
             crate::Target::Percent
         } else if self.has(|r| matches!(r, WeekdayQuestion)) {
             self.step();
-            crate::Target::Day
+            crate::Target::Day(None)
         } else if self.has(|r| matches!(r, RomanFormat)) {
             let phrase = word.token.text.clone();
             self.step();
@@ -423,7 +423,7 @@ impl<'a> Reader<'a> {
                         if !join {
                             return Err(self.failure(Reason::Syntax));
                         }
-                    } else if self.words.iter().take(self.at).any(|w| {
+                    } else if self.words.iter().take(self.at).enumerate().any(|(i, w)| {
                         if let Some(id) = w.alt.unit {
                             return w.alt.cost > 0
                                 && self.parser.data.spellings.get(id).is_some_and(|old| {
@@ -433,7 +433,14 @@ impl<'a> Reader<'a> {
                                         .is_some_and(|best| best.reading != old.reading)
                                 });
                         }
+                        // A scale followed by a unit of the original
+                        // quantity is already resolved before the target.
                         w.alt.uses.iter().any(|s| matches!(s, Sense::Scale(_)))
+                            && !(i.saturating_add(1) < self.at
+                                && self
+                                    .words
+                                    .get(i.saturating_add(1))
+                                    .is_some_and(|next| next.alt.unit.is_some()))
                             && self
                                 .parser
                                 .entries(&folded_key(&w.token.text))
@@ -567,11 +574,21 @@ impl<'a> Reader<'a> {
         span: Span,
     ) -> Result<Value> {
         let shape = match &mut target {
-            crate::Target::Zone(_) | crate::Target::Timestamp | crate::Target::Day
+            crate::Target::Zone(_) | crate::Target::Timestamp | crate::Target::Day(_)
                 if value.moment() =>
             {
                 if value.kind() == Kind::Time {
                     value = self.resolve_time(value)?
+                }
+                if let Expr::Convert(inner, prior, _) = &mut value.node.kind
+                    && let (crate::Target::Zone(zone), crate::Target::Day(None))
+                    | (crate::Target::Day(None), crate::Target::Zone(zone)) = (&*prior, &target)
+                {
+                    // A civil date is independent of a viewer's zone.
+                    let place = (!matches!(inner.kind, Expr::Date(_))).then(|| zone.clone());
+                    *prior = crate::Target::Day(place);
+                    value.node.span = span;
+                    return Ok(value);
                 }
                 Shape::of(Kind::Moment)
             }
