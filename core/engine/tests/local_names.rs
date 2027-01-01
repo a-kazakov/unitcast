@@ -1435,3 +1435,29 @@ fn an_attached_unit_power_cannot_negate_a_quantity_after_a_connector() {
         );
     }
 }
+
+#[test]
+fn the_albanian_rate_phrase_keeps_its_article_with_the_currency() {
+    for active in [&["sq"][..], &["sq", "en"], &["en", "sq"]] {
+        let e = engine(active, "en");
+        let r = request("sq");
+        for (question, equivalent) in [
+            ("kursi i dollarit", "1 USD"),
+            ("96305 kursi i dollarit", "96305 USD"),
+            ("20 përqind e 500 kursi i dollarit", "20% * 500 USD"),
+        ] {
+            let actual = e.answer(question, &r);
+            let expected = e.answer(equivalent, &r);
+            assert_eq!(actual.error, None, "{active:?} {question}");
+            assert_eq!(
+                actual.parsed.unwrap().text,
+                expected.parsed.unwrap().text,
+                "{active:?} {question}"
+            );
+            assert_eq!(
+                actual.answers[0].text, expected.answers[0].text,
+                "{active:?} {question}"
+            );
+        }
+    }
+}
