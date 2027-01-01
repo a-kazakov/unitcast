@@ -125,13 +125,6 @@ impl Reader<'_> {
         let mixed = self.default(|r| matches!(r, MixedNumeral));
         let words = self.default(|r| matches!(r, WrittenNumeral));
         let leading = self.has(|r| matches!(r, ImpliedOne));
-        if !matches!(
-            first.token.kind,
-            TokenKind::Fraction(..) | TokenKind::Number(_)
-        ) && !words
-        {
-            return Ok(None);
-        }
         if leading {
             if !self
                 .get(1)

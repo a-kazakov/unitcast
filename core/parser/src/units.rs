@@ -203,9 +203,6 @@ impl<'a> Reader<'a> {
             if power == 0 || power.unsigned_abs() > 10_000 {
                 return Err(error(Reason::InvalidNumber, span.union(self.previous())));
             }
-            if (entry.part || !entry.reading.count.is_one()) && (before != 1 || power != 1) {
-                return Err(error(Reason::Syntax, span));
-            }
             // In a written quotient a prefix describes the numerator and
             // a suffix the denominator. In a single name both apply to it.
             let quotient = entry.reading.factors.iter().any(|(_, n)| *n < 0)
@@ -259,14 +256,6 @@ impl<'a> Reader<'a> {
             list.extend(units);
             if list.len() > 16 {
                 return Err(error(Reason::TooComplex, self.from(start)));
-            }
-            if target
-                && self.unit().is_some_and(|u| {
-                    !u.written_after && u.reading.factors.iter().all(|(_, n)| *n < 0)
-                })
-            {
-                sign = 1;
-                continue;
             }
             let slash = self.is("/") || self.has(|p| matches!(p, JoinUnits));
             if !slash && !self.is("*") {
@@ -431,22 +420,7 @@ impl<'a> Reader<'a> {
     /// complete calendar date or clock reading belongs to that reading.
     fn ends_in_number(&self, value: &Value) -> bool {
         let mut node = value.node.as_ref();
-        let last = self.previous();
-        let end = last.end;
-        if let Expr::Binary(Operator::Subtract, left, right) = &node.kind {
-            let clock = |n: &Node| matches!(n.kind, Expr::Time(..) | Expr::Moment(..));
-            if (left.span == last || right.span == last)
-                && clock(left)
-                && clock(right)
-                && self
-                    .at
-                    .checked_sub(1)
-                    .and_then(|i| self.words.get(i))
-                    .is_some_and(|w| w.token.value().is_some())
-            {
-                return true;
-            }
-        }
+        let end = self.previous().end;
         while let Expr::Binary(_, _, right) = &node.kind {
             node = right;
         }
@@ -624,17 +598,6 @@ impl<'a> Reader<'a> {
                     break;
                 }
                 if !sign && !conjunction {
-                    // A trailing conjunction cannot take another unit.
-                    // After a conversion word its unit reading starts
-                    // a second conversion, not an implicit list member.
-                    if self.get(1).is_none() && self.word().is_some_and(|w| w.alt.list_member) {
-                        if explicit {
-                            break;
-                        }
-                        if word.alt.list_member {
-                            return Err(self.failure(Reason::Incomplete));
-                        }
-                    }
                     if marker && list.len() == 1 {
                         self.penalty = self.penalty.saturating_add(weights::UNMARKED_LIST);
                     }
