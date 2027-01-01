@@ -151,3 +151,56 @@ fn a_full_zone_suffix_survives_a_word_shared_with_intervals() {
         }
     }
 }
+
+#[test]
+fn a_rate_factor_is_not_a_shifted_hour_marker() {
+    for active in [["sw", "en"], ["en", "sw"]] {
+        let reader = support::engine(&active, "en");
+        let request = support::request("en");
+        for unit in ["km/saa", "km/h"] {
+            let text = format!("kilomita 10 kwa (1:30) kwenda {unit}");
+            let answer = reader.answer(&text, &request);
+            assert_eq!(
+                answer.answers.first().map(|a| a.text.as_str()),
+                Some("6.67 km/h"),
+                "{active:?} {text}: {:?}",
+                answer.error
+            );
+        }
+        assert!(reader.answer("saa 3 leo - 10:00", &request).error.is_some());
+    }
+}
+
+#[test]
+fn an_adjustment_applies_to_the_wait_for_the_next_local_clock() {
+    let reader = support::engine(&["en"], "en");
+    let mut r = support::request("en");
+    for (now, expected) in [
+        ("2026-12-29T12:00:00Z", "20 h"),
+        ("2026-12-29T04:00:00Z", "4 h"),
+    ] {
+        r.now = now.parse().unwrap();
+        for query in [
+            "time until 3 pm in Tokyo time + 2 hours",
+            "time until 5 pm in Tokyo time",
+        ] {
+            let a = reader.answer(query, &r);
+            assert_eq!(
+                a.answers.first().map(|a| a.text.as_str()),
+                Some(expected),
+                "{query} {now}: {:?}",
+                a.error
+            );
+            let printed = a.parsed.unwrap().text;
+            assert_eq!(
+                reader
+                    .answer(&printed, &r)
+                    .answers
+                    .first()
+                    .map(|a| a.text.as_str()),
+                Some(expected),
+                "{printed}"
+            );
+        }
+    }
+}
