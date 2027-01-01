@@ -35,6 +35,17 @@ fn a_source_clock_ends_before_the_destination_and_its_question() {
 }
 
 #[test]
+fn a_place_particle_keeps_the_whole_first_time_question_in_its_source() {
+    for (code, question, following) in [
+        ("kn", "ನ್ಯೂಯಾರ್ಕ್ ನಲ್ಲಿ ಸಮಯ ಎಷ್ಟು", "ಟೋಕಿಯೋದಲ್ಲಿ ಈಗ ಸಮಯ ಎಷ್ಟು"),
+        ("te", "లండన్ లో టైం ఎంత", "టోక్యోలో ఇప్పుడు సమయం ఎంత"),
+    ] {
+        let text = format!("{question} {following}");
+        assert_eq!(first_source(code, &text), question);
+    }
+}
+
+#[test]
 fn a_leading_particle_is_outside_a_question_ending_in_a_time_word() {
     for (code, text, source) in [
         ("gu", "અત્યારે લંડનમાં કેટલા વાગ્યા", "લંડનમાં કેટલા વાગ્યા"),

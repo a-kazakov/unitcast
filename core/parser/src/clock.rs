@@ -239,16 +239,9 @@ impl Reader<'_> {
                 .ok_or_else(|| self.failure(Reason::Syntax))?;
             // With an intervening place particle the complete trailing
             // question supplies the reference instead of a leading word.
-            let gap = Span {
-                start: place.end,
-                end: self.span().start,
-            };
             if self.has(|p| matches!(p, CurrentMoment))
                 && self.get(1).is_none()
-                && (!named_now
-                    || gap
-                        .text(&self.query.text)
-                        .is_some_and(|s| !s.trim().is_empty()))
+                && (!named_now || self.place_particle(place))
             {
                 now.node.span = place.union(self.span());
             }
@@ -329,6 +322,15 @@ impl Reader<'_> {
         }
         Some(minute)
     }
+    pub(super) fn place_particle(&self, place: Span) -> bool {
+        Span {
+            start: place.end,
+            end: self.span().start,
+        }
+        .text(&self.query.text)
+        .is_some_and(|s| !s.trim().is_empty())
+    }
+
     // The place suffix can double as the opening of a following
     // question. Include only the shared word in that place's span.
     pub(super) fn shared_zone_suffix(&self) -> Option<Span> {

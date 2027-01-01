@@ -206,7 +206,12 @@ impl Reader<'_> {
                         .is_some_and(|w| w.alt.has(|p| matches!(p, CurrentMoment)))
                         && self.get(2).is_some_and(|w| w.alt.zone.is_some()))
             {
-                let source = start.union(self.shared_zone_suffix().unwrap_or_else(|| self.span()));
+                let question = if self.place_particle(start) {
+                    self.span()
+                } else {
+                    self.shared_zone_suffix().unwrap_or_else(|| self.span())
+                };
+                let source = start.union(question);
                 self.step();
                 let now = self.reference(source, false)?;
                 return self
