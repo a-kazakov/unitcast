@@ -894,6 +894,17 @@ impl<'a> Reader<'a> {
                 if (bare_amount || bare_rate) && w.alt.multiple {
                     self.penalty = self.penalty.saturating_add(weights::IMPLIED_COUNT);
                 }
+                // An ambiguous conversion word cannot supply a count
+                // for an unrelated unit when its target fails to fit.
+                if w.alt.multiple
+                    && !bare_side
+                    && !bare_amount
+                    && !bare_rate
+                    && self.unit().is_some_and(|s| s.reading.count.is_one())
+                    && self.get(1).is_none_or(|n| n.token.value().is_none())
+                {
+                    return Err(self.failure(Reason::Syntax));
+                }
                 if left.kind() == Kind::Percent && w.alt.multiple && level == PHRASE {
                     self.penalty = self.penalty.saturating_sub(weights::PERCENT_PHRASE);
                 }

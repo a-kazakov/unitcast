@@ -1282,12 +1282,15 @@ impl Parser {
         if !before || !options.iter().any(weaker) || !options.iter().any(|o| o.unit.is_some()) {
             return;
         }
-        // After a number prefer the unit. The connector still wins when
-        // that number is the implicit smaller part of a mixed quantity.
+        // A numeric divisor of a constant or the last count of a mixed
+        // quantity can finish the value before the conversion word.
+        let quotient = matches!(terms, [.., numerator, op, _] if op.token.text == "/"
+            && numerator.options.iter().any(|a| a.uses.iter().any(|s| matches!(s, Sense::Constant(_)))));
         if next.token.text == phrase.token.text {
             options.retain(|o| !weaker(o));
-        } else if self.implied_part(terms, &phrase.token.text)
-            && self.entries(&folded_key(&next.token.text)).next().is_some()
+        } else if quotient
+            || self.implied_part(terms, &phrase.token.text)
+                && self.entries(&folded_key(&next.token.text)).next().is_some()
         {
             for option in options.iter_mut().filter(|o| weaker(o)) {
                 option.cost = option.cost.saturating_sub(weights::LANGUAGE_PREFERENCE);

@@ -970,7 +970,7 @@ fn a_secondary_unit_choice_teaches_the_unit_without_voting_for_the_language() {
 #[test]
 fn a_conversion_after_a_quotient_or_interval_keeps_its_target() {
     let r = request("en");
-    for pair in [["fr", "en"], ["en", "fr"]] {
+    for pair in [["fr", "en"], ["en", "fr"], ["my", "en"], ["en", "my"]] {
         let a = engine(&pair, "en").answer("pi/2 in deg", &r);
         assert_eq!(
             a.answers.first().map(|a| a.text.as_str()),
