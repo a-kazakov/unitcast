@@ -1,3 +1,4 @@
+#![allow(clippy::unwrap_used)]
 use unitcast::*;
 use unitcast_catalog::locale_of;
 

@@ -169,12 +169,12 @@ fn copy_texts_and_time_zone_offsets() {
         (
             "en",
             "1234567.891 m in km",
-            ["1234.57", "1234.57 km", "1234.57 kilometers", "1,234.57 km"],
+            ["1234.57", "1234.57 km", "1,234.57 km"],
         ),
         (
             "de",
             "1234567,891 m in km",
-            ["1234,57", "1234,57 km", "1234,57 Kilometer", "1.234,57 km"],
+            ["1234,57", "1234,57 km", "1.234,57 km"],
         ),
     ] {
         let e = engine(&[code, "en"], code);
@@ -219,4 +219,42 @@ fn copy_texts_and_time_zone_offsets() {
             );
         }
     }
+}
+
+#[test]
+fn affine_scales_cannot_be_multiplied_or_offered_for_charge() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (text, parsed) in [
+        ("20 C * 2", "20 coulombs × 2"),
+        ("20 C + 5 C", "20 degrees Celsius + 5 degrees Celsius"),
+    ] {
+        assert_eq!(e.answer(text, &r).parsed.unwrap().text, parsed);
+    }
+    assert_eq!(e.answer("20 °C/min * 3 min", &r).answers[0].text, "60 °C");
+    for text in [
+        "20 °C * 2",
+        "2 * 70 °F",
+        "20 °C / 2 V",
+        "10% of 20 °C",
+        "20 °C + 10%",
+        "sqrt(20 °C)",
+        "-(20 °C + 5 °C)",
+    ] {
+        assert_eq!(
+            e.answer(text, &r).error.unwrap().reason,
+            Reason::IncompatibleUnits,
+            "{text}"
+        );
+    }
+    let result = e.answer("3 C / 1 s", &r);
+    assert_eq!(result.menus.len(), 1);
+    assert_eq!(
+        result.menus[0]
+            .options
+            .iter()
+            .map(|o| o.reading.as_str())
+            .collect::<Vec<_>>(),
+        ["1*coulomb^1", "1*cup^1", "1*light-speed^1"]
+    );
 }

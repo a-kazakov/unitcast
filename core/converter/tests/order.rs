@@ -178,7 +178,7 @@ fn show(part: &Part, precision: i32) -> String {
 fn quantities(rows: &[Row]) -> String {
     rows.iter()
         .filter(|r| !r.key.contains('+'))
-        .map(|r| show(&r.parts[0], 4))
+        .map(|r| show(r.parts.first().unwrap(), 4))
         .collect::<Vec<_>>()
         .join(", ")
 }
@@ -374,7 +374,7 @@ fn rate_answers_preserve_dimensions_and_exchange_powers() {
         let found = rows
             .iter()
             .filter(|row| row.key == unit)
-            .map(|r| show(&r.parts[0], 4))
+            .map(|r| show(r.parts.first().unwrap(), 4))
             .collect::<Vec<_>>();
         assert_eq!(found, [expected]);
     }
