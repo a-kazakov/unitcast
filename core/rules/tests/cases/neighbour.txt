@@ -40,3 +40,4 @@ bloop kajduono	1 bloop + 0.5 bloops
 5 drecks 3 smidge	5 drecks + 3 drecklings
 3 smidge	3 froblings
 5 FRB 3 drecks	MissingOperator: 3
+5 bloops 3/4 blips	5 bloops + (3 ÷ 4) blips

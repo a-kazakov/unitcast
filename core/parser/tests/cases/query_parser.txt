@@ -208,3 +208,4 @@ biggest 4,7 /2,000	biggest(4, 7) ÷ 2000
 biggest 4,7 : 2,000	biggest(4, 7) ÷ 2000
 biggest 4,7 – 2,000	biggest(4, 7) − 2000
 biggest 4,7 · 2,000	biggest(4, 7) × 2000
+plus 2	Syntax: plus

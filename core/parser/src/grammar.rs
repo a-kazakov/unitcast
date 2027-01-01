@@ -33,7 +33,7 @@ pub(crate) struct Reader<'a> {
     pub range_start: bool,
     pub elapsed: bool,
     probing_rate: bool,
-    sums: Vec<usize>,
+    pub alternate_scope: Vec<usize>,
     group_target: Option<usize>,
     list_argument: bool,
 }
@@ -54,7 +54,7 @@ impl<'a> Reader<'a> {
             range_start: false,
             elapsed: false,
             probing_rate: false,
-            sums: Vec::new(),
+            alternate_scope: Vec::new(),
             group_target: None,
             list_argument: false,
         }
@@ -142,13 +142,18 @@ impl<'a> Reader<'a> {
                 return Ok(result);
             }
         }
-        // A unit on either side can belong to a complete sum. Only try the
-        // wider scope when the ordinary product precedence cannot finish.
+        // Only try another scope when ordinary precedence cannot finish.
+        // A unit on either side can belong to a complete sum, and a
+        // comparison can be followed by a separate product.
         let positions = self
             .words
             .iter()
             .enumerate()
-            .filter_map(|(i, w)| w.alt.has(|p| matches!(p, WholeSums)).then_some(i))
+            .filter_map(|(i, w)| {
+                w.alt
+                    .has(|p| matches!(p, WholeSums | ChangePercent | AskShare))
+                    .then_some(i)
+            })
             .take(3)
             .collect::<Vec<_>>();
         let paths = 1usize
@@ -157,7 +162,7 @@ impl<'a> Reader<'a> {
         for path in 1..paths {
             let mut other = Self::new(self.parser, self.query, self.words.clone());
             other
-                .sums
+                .alternate_scope
                 .extend(positions.iter().enumerate().filter_map(|(bit, i)| {
                     (path.checked_shr(bit as u32).unwrap_or_default() & 1 != 0).then_some(*i)
                 }));
@@ -708,7 +713,7 @@ impl<'a> Reader<'a> {
                 }
             });
             if let Some((level, right, apply)) = operation {
-                let (level, right) = if self.sums.contains(&self.at) {
+                let (level, right) = if self.alternate_scope.contains(&self.at) {
                     (CONVERSION, SUM)
                 } else {
                     (level, right)
@@ -1331,7 +1336,7 @@ impl<'a> Reader<'a> {
                 e
             });
         }
-        if self.operator() == Some(Operator::Add) {
+        if self.is("+") {
             if self.as_exponent {
                 return Err(self.failure(Reason::Syntax));
             }

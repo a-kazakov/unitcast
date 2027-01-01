@@ -108,7 +108,7 @@ impl<'a> Reader<'a> {
                 }
                 count = entry.reading.count.clone();
             }
-            if (entry.part && (!list.is_empty() || inverted)) || part {
+            if amount.is_none() && ((entry.part && (!list.is_empty() || inverted)) || part) {
                 return Err(error(Reason::Syntax, span));
             }
             if list.is_empty() {
@@ -164,10 +164,17 @@ impl<'a> Reader<'a> {
                 };
                 unit.exponent = unit.exponent.saturating_mul(n).saturating_mul(sign);
             }
-            if let Some(n) = amount.take()
-                && let Some(first) = units.first_mut()
-            {
-                first.count = n
+            if let Some((n, join)) = amount.take() {
+                // Only one simple unit can follow a written divisor count.
+                let [factor] = units.as_mut_slice() else {
+                    return Err(error(Reason::Syntax, join));
+                };
+                if factor.exponent != -1 {
+                    return Err(error(Reason::Syntax, join));
+                }
+                factor.count = n;
+                list.extend(units);
+                break;
             }
             list.extend(units);
             if list.len() > 16 {
@@ -240,7 +247,7 @@ impl<'a> Reader<'a> {
                 if self.word().is_some_and(|w| w.alt.multiple) {
                     self.penalty = self.penalty.saturating_add(10_000);
                 }
-                amount = Some(n.to_integer());
+                amount = Some((n.to_integer(), self.span()));
                 self.step();
             } else if self.unit_after(1).is_none_or(|u| !u.reading.count.is_one()) {
                 break;

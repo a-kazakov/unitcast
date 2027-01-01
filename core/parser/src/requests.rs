@@ -47,6 +47,11 @@ impl Reader<'_> {
         let start = self.span();
         if self.has(|p| matches!(p, ChangePercent | AskShare)) {
             let change = self.has(|p| matches!(p, ChangePercent));
+            let scope = if self.alternate_scope.contains(&self.at) {
+                UNARY
+            } else {
+                SUM
+            };
             self.step();
             if change && self.has(|p| matches!(p, ChangeStart)) {
                 self.step();
@@ -57,7 +62,7 @@ impl Reader<'_> {
                 self.separator(|p| matches!(p, ShareJoin))
             };
             let first = self.before_mark(mark.ok_or_else(|| error(Reason::Syntax, start))?)?;
-            let second = self.expression(SUM)?;
+            let second = self.expression(scope)?;
             let whole = self.from(start);
             let answer = if change {
                 if first.weight.saturating_mul(2).saturating_add(second.weight) > 4096 {

@@ -61,7 +61,12 @@ impl Reader<'_> {
                     .at
                     .checked_sub(1)
                     .and_then(|i| self.words.get(i))
-                    .is_some_and(|w| w.alt.unit.is_some())
+                    .is_some_and(|w| {
+                        w.alt
+                            .unit
+                            .and_then(|i| self.parser.data.spellings.get(i))
+                            .is_some_and(|u| u.written_before)
+                    })
             {
                 return Ok(None);
             }
@@ -240,6 +245,10 @@ impl Reader<'_> {
                 break;
             }
             if kind == K::Fraction {
+                if standalone && !conjunction {
+                    self.at = saved;
+                    break;
+                }
                 if conjunction {
                     self.penalty = self.penalty.saturating_sub(350);
                 }
@@ -407,9 +416,13 @@ impl Reader<'_> {
             let alone = suffix.stands_alone && self.is(&suffix.text);
             let conversion = next
                 && !prefix
-                && self
-                    .get(2)
-                    .is_none_or(|n| n.space || n.token.value().is_none())
+                && self.get(2).is_none_or(|n| {
+                    (n.space || n.token.value().is_none())
+                        && !matches!(n.token.kind, TokenKind::Exponent(_))
+                        && n.token.text != "^"
+                        && !(n.token.text == "/"
+                            && self.get(3).is_some_and(|w| w.token.value().is_some()))
+                })
                 && self.get(1).is_some_and(|target| {
                     let targets = folded_key(&target.token.text);
                     let dims = |u: &UnitSpelling| {

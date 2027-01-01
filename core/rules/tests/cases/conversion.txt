@@ -85,3 +85,4 @@ blips/zork * 5	1 blip/zork × 5
 5 * blips/zork	5 × 1 blip/zork
 blip² bloop²	1 blip^2 → bloops^2
 ¤5 * blips²	5 FRB×blips^2
+5 blips/zork in blips/10 zorks²	Syntax: /
