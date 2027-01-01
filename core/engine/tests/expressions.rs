@@ -700,3 +700,16 @@ fn a_denominator_cannot_negate_the_next_amount() {
         );
     }
 }
+
+#[test]
+fn a_price_denominator_cannot_supply_a_second_amount() {
+    let app = engine(&["en"], "en");
+    for query in ["5 kg at $3/L 5", "5 kg at $3 / L 5", "5 kg at $3/kg 5"] {
+        let response = app.answer(query, &request("en"));
+        assert!(response.error.is_some(), "{query} {:?}", response.parsed);
+    }
+    answers(&[
+        ("en", "5 kg at $3/kg", "15.00 USD"),
+        ("en", "5 kg at $3 / 5 kg", "3.00 USD"),
+    ]);
+}
