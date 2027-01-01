@@ -408,8 +408,8 @@ impl Parser {
                     skipped = true;
                     continue;
                 }
-                // Omitting an intervening word cannot turn a number
-                // into a percentage. A sign introducing its own number
+                // Omitting an intervening word cannot make a number
+                // a percentage. A sign introducing its own number
                 // can still stand at the start of that amount.
                 if skipped
                     && a.has(|role| matches!(role, Production::Percentage))
