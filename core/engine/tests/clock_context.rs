@@ -244,3 +244,23 @@ fn a_clock_adjusting_a_countdown_measures_elapsed_time() {
         }
     }
 }
+
+#[test]
+fn a_named_start_keeps_the_endpoint_on_the_same_day() {
+    let reader = support::engine(&["en"], "en");
+    let mut r = support::request("en");
+    for now in ["2026-12-29T15:00:00Z", "2026-12-29T23:00:00Z"] {
+        r.now = now.parse().unwrap();
+        for relation in ["until", "to"] {
+            let query =
+                format!("from 9 am Eastern time {relation} 5 pm Eastern time - 30 min in hours");
+            let answer = reader.answer(&query, &r);
+            assert_eq!(
+                answer.answers.first().map(|a| a.text.as_str()),
+                Some("7.5 h"),
+                "{query} {now}: {:?}",
+                answer.error
+            );
+        }
+    }
+}
