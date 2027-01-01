@@ -644,6 +644,8 @@ impl<'a> Reader<'a> {
                             && value.shape.dim.0.values().all(One::is_one);
                         let cost = if base && !value.shape.above.contains(&value.shape.dim) {
                             20_000
+                        } else if value.shape.above.iter().any(Dimension::is_none) {
+                            2000
                         } else {
                             1000
                         };

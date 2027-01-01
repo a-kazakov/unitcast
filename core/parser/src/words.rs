@@ -197,6 +197,13 @@ impl Parser {
                     if calendar
                         && !numbered
                         && !(rest.get(n).is_some_and(|next| next.value().is_some())
+                            && !phrases.last().is_some_and(|previous| {
+                                self.words
+                                    .get(&folded_key(&previous.token.text))
+                                    .is_some_and(|words| {
+                                        words.iter().any(|w| matches!(w.sense, Sense::Month(_)))
+                                    })
+                            })
                             && self.entries(&folded).any(|(_, entry)| {
                                 entry.written_before
                                     && entry.reading.factors.iter().all(|(_, power)| *power < 0)
@@ -495,6 +502,14 @@ impl Parser {
                         .is_none_or(|u| u.written_after || !afters.contains(&&u.reading))
                 });
             }
+            if terms.last().is_some_and(|t| t.token.text == "(")
+                && options.iter().any(|o| {
+                    o.has(|p| matches!(p, Production::UnitQuestion))
+                        && o.has(|p| matches!(p, Production::Target))
+                })
+            {
+                options.retain(|o| !o.has(|p| matches!(p, Production::Ignore)));
+            }
             let joining = options
                 .iter()
                 .any(|option| option.has(|r| matches!(r, Production::JoinUnits)))
@@ -502,7 +517,20 @@ impl Parser {
                     .last()
                     .is_some_and(|prior| prior.options.iter().any(|o| o.unit.is_some()))
                 && next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some());
+            // A written sign separates a sum. Prefer a compatible unit
+            // over reading the preceding word as a second sign.
+            let before_sign = before
+                && next.is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"))
+                && options.iter().any(|a| a.unit.is_some());
             for option in &mut options {
+                if before_sign
+                    && option
+                        .uses
+                        .iter()
+                        .any(|s| matches!(s, Sense::Operator(Operator::Add | Operator::Subtract)))
+                {
+                    option.cost = option.cost.saturating_add(3000);
+                }
                 if joining && option.has(|r| matches!(r, Production::JoinUnits)) {
                     option.cost = option.cost.saturating_sub(100);
                 }
@@ -966,7 +994,7 @@ fn disambiguate_connectors(terms: &mut [Term]) {
         if !current
             .options
             .iter()
-            .any(|option| option.has(|r| matches!(r, JoinUnits | Target)))
+            .any(|option| option.has(|r| matches!(r, Target)))
             || !prior.options.iter().any(|a| a.unit.is_some())
             || !next.options.iter().any(|a| a.unit.is_some())
             || following.first().is_some_and(|p| p.token.value().is_some())

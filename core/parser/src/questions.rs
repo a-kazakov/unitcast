@@ -72,6 +72,9 @@ impl Reader<'_> {
         let start = self.span();
         let asking = self.has(|r| matches!(r, UnitQuestion))
             && self.has(|r| matches!(r, Production::Target));
+        if asking && self.at != 0 {
+            return Err(self.failure(Reason::Syntax));
+        }
         if asking
             && self
                 .get(1)
@@ -79,6 +82,14 @@ impl Reader<'_> {
         {
             self.step();
             self.step();
+            if self.unit().is_some()
+                && self
+                    .get(1)
+                    .is_some_and(|w| w.alt.has(|p| matches!(p, Production::Target)))
+                && self.get(2).is_some_and(|w| w.alt.unit.is_some())
+            {
+                return self.implied_one().map(Some);
+            }
             return self.expression(CONVERSION).map(Some);
         }
         let offset = usize::from(asking);
@@ -98,6 +109,28 @@ impl Reader<'_> {
         let range = separator.alt.has(|p| matches!(p, RangeStart | RangeEnd));
         let inverted = separator.alt.has(|p| matches!(p, UnitFirst));
         let explicit = separator.alt.has(|p| matches!(p, Production::Target));
+        // Only the first phrase can ask a question with a leading
+        // target. An ordinary conversion after a value can be grouped.
+        if self.at != 0
+            && (explicit
+                || separator.token.text == "/"
+                || range
+                || separator.alt.multiple
+                    && self
+                        .parser
+                        .words
+                        .get(&crate::tokens::folded_key(&separator.token.text))
+                        .is_some_and(|words| {
+                            words.iter().any(|w| {
+                                matches!(
+                                    w.sense,
+                                    crate::lexicon::Sense::Role(Production::Target, _)
+                                )
+                            })
+                        }))
+        {
+            return Err(self.failure(Reason::Syntax));
+        }
         let division =
             separator.token.text == "/" || separator.alt.has(|p| matches!(p, UnitQuestion));
         let after = self.get(offset.saturating_add(2));
