@@ -104,3 +104,17 @@ fn enclosing_arithmetic_can_require_elapsed_clocks() {
         check(&reader, &r, query, expected);
     }
 }
+
+#[test]
+fn a_break_does_not_turn_the_endpoints_into_elapsed_fields() {
+    let reader = engine(&["en"], "en");
+    let r = request("en");
+    for period in ["9:00 - 17:00", "9:00 to 17:00", "9 am to 5 pm"] {
+        for pause in ["0:30", "(0:30)", "((0:30))", "30 min"] {
+            check(&reader, &r, &format!("{period} - {pause} in hours"), "7.5 h");
+        }
+    }
+    for q in ["2h30m - (0:30)", "2h30m - ((0:30))", "2h30m - 0:30"] {
+        check(&reader, &r, q, "2 h");
+    }
+}
