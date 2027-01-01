@@ -483,6 +483,16 @@ impl Parser {
                             && (self.words.get(&folded).is_some_and(|words| {
                                 words.iter().any(|w| {
                                     matches!(w.sense, Sense::Role(Production::RangeStart, _))
+                                        // Keep an explicit question separate from
+                                        // the unit it asks for and its source span.
+                                        || !phrases.is_empty()
+                                            && matches!(w.sense, Sense::Role(Production::TargetForm, _))
+                                            && rest.get(n).is_none_or(|t| t.value().is_none())
+                                            // A particle following a clock already
+                                            // introduces the complete target.
+                                            && !matches!(phrases.as_slice(), [.., colon, minute, particle]
+                                                if colon.token.text == ":" && minute.token.value().is_some()
+                                                    && !particle.token.space && particle.token.kind == TokenKind::Word)
                                 })
                             }) || phrases.last().is_some_and(|p| {
                                 self.words

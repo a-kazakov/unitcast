@@ -392,3 +392,47 @@ fn a_bare_denominator_can_be_followed_by_a_compound_target() {
         );
     }
 }
+
+#[test]
+fn a_target_after_a_divisor_converts_the_entire_quotient() {
+    for (code, amount, target, key) in [
+        ("ko", "(1시간 30분은 몇 분) / 2", "몇 초", "second"),
+        (
+            "ky",
+            "(жарым саат канча секунд) / 2",
+            "канча мүнөт",
+            "minute",
+        ),
+    ] {
+        let e = engine(&[code], code);
+        let r = request("en");
+        let original = e.answer(amount, &r);
+        let buttons = original.buttons.unwrap();
+        assert!(
+            buttons.iter().any(|b| b.key == key && b.text == target),
+            "{amount} → {buttons:?}"
+        );
+        let edited = e.answer(&format!("{amount} {target}"), &r);
+        assert_eq!(edited.answers[0].key.as_deref(), Some(key), "{amount}");
+        assert!(
+            edited
+                .parsed
+                .unwrap()
+                .text
+                .starts_with(&format!("{} → ", original.parsed.unwrap().text))
+        );
+    }
+}
+
+#[test]
+fn a_clock_with_a_conversion_particle_keeps_the_whole_requested_unit() {
+    let e = engine(&["ko"], "ko");
+    let r = request("en");
+    for (text, target) in [("1:30은 몇 분", "몇 분"), ("1시간 30분은 몇 분", "분")] {
+        let parsed = e.answer(text, &r).parsed.unwrap();
+        assert_eq!(
+            parsed.segments.last().unwrap().source.text(text),
+            Some(target)
+        );
+    }
+}
