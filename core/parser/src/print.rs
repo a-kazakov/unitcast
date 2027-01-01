@@ -516,8 +516,12 @@ impl Writer<'_> {
                 self.node(l, level(&l.kind) < if power { 7 } else { strength }, arg);
                 self.put(sign(*operator));
                 let right = level(&r.kind);
-                let divided = *operator == Operator::Divide
-                    && matches!(&r.kind,Expr::Quantity(_,u) if u.iter().all(|f|f.exponent<0));
+                // A stated length following a product otherwise divides
+                // the entire product on the next parse.
+                let divided = matches!(&r.kind, Expr::Quantity(_, units)
+                    if units.iter().all(|f| f.exponent < 0)
+                        && (*operator == Operator::Divide
+                            || units.first().is_some_and(|f| f.stated && f.count.is_one())));
                 let wrap = right == 4
                     || right <= strength
                     || power && right < 7

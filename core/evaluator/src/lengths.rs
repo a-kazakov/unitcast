@@ -182,7 +182,12 @@ impl Evaluator<'_> {
             .units
             .iter()
             .find(|u| u.length.as_ref().is_some_and(|length| length.days == days))?;
-        let mut unit = UnitFactor::new(&named.id, -1, first.span);
+        let source = if first.span == Span::default() {
+            child.span
+        } else {
+            first.span
+        };
+        let mut unit = UnitFactor::new(&named.id, -1, source);
         unit.stated = true;
         Some(unit)
     }

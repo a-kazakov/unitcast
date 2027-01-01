@@ -103,10 +103,11 @@ impl Session<'_> {
             .chain(choices.iter().cloned())
             .collect();
         let parsed = self.analysis.with_choices(selected).ok()?;
-        let Expr::Convert(other, _, _) = &parsed.tree.kind else {
+        let Expr::Convert(other, target, _) = &parsed.tree.kind else {
             return None;
         };
-        source.same_meaning(other).then_some(parsed.tree)
+        // The start of a relative calendar day depends on the destination.
+        (matches!(target, Target::Day(_)) || source.same_meaning(other)).then_some(parsed.tree)
     }
 
     pub fn targets(&self) -> Vec<Alternative> {
