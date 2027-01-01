@@ -433,19 +433,23 @@ impl<'a> Reader<'a> {
                                         .is_some_and(|best| best.reading != old.reading)
                                 });
                         }
-                        // A scale followed by a unit of the original
-                        // quantity is already resolved before the target.
-                        w.alt.uses.iter().any(|s| matches!(s, Sense::Scale(_)))
-                            && !(i.saturating_add(1) < self.at
-                                && self
-                                    .words
-                                    .get(i.saturating_add(1))
-                                    .is_some_and(|next| next.alt.unit.is_some()))
-                            && self
-                                .parser
-                                .entries(&folded_key(&w.token.text))
-                                .next()
-                                .is_some()
+                        if !w.alt.uses.iter().any(|s| matches!(s, Sense::Scale(_))) {
+                            return false;
+                        }
+                        // When the scale and its following unit can both
+                        // measure this quantity, prefer keeping the scale
+                        // over reinterpreting them as a conversion.
+                        let next = i.saturating_add(1);
+                        let followed_by_unit = next < self.at
+                            && self.words.get(next).is_some_and(|w| w.alt.unit.is_some());
+                        let key = folded_key(&w.token.text);
+                        let mut readings = self.parser.entries(&key).peekable();
+                        readings.peek().is_some()
+                            && !(followed_by_unit
+                                && readings.any(|(_, spelling)| {
+                                    let factors = self.spelled(spelling, w.token.span, 1);
+                                    self.parser.shape(&factors).dim == value.shape.dim
+                                }))
                     }) {
                         return Err(self.failure(Reason::Incomplete));
                     }
