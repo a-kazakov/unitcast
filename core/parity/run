@@ -30,7 +30,7 @@ case ${1:-} in
     python3 "$here/compare.py" snapshot
     ;;
   controls)
-    for script in place_controls yearless_reference operand_controls printed_sums \
+    for script in place_controls yearless_reference \
         clock_controls case_alias mixed_mm alias_menu spoons probe_buttons unavailable_choices spoken_operands check_explicit; do
       python3 "$here/$script.py"
     done

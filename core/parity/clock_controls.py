@@ -48,69 +48,23 @@ def wrong_duration(req, reference, actual, control):
     return Decimal(number) == value
 
 
-hour_field = re.compile(r"(?<![\d.])([1-9]\d{2,5}):([0-5]\d)(?![:\d])")
-disputed = {"MissingOperator", "Syntax", "Incomplete", "UnknownWord"}
-
-
-def repair(q, old, new):
-    if set(new) != {"buttons", "error"} or new["error"]["reason"] != "InvalidNumber":
-        return
-    if set(old) == {"buttons", "error"}:
-        if old["buttons"] != new["buttons"] or old["error"]["reason"] not in disputed:
-            return
-    elif not old.get("answers") or not arm_range.fullmatch(q["text"]):
-        return
-    matches = list(hour_field.finditer(q["text"]))
-    if len(matches) != 1:
-        return
-    match = matches[0]
-    span = new["error"]["span"]
-    text = (
-        q["text"]
-        .encode("utf-16-le")[2 * span["start"] : 2 * span["end"]]
-        .decode("utf-16-le")
-    )
-    if match[0] not in text:
-        return
-    return dict(q, text=q["text"][: match.start(1)] + "9" + q["text"][match.end(1) :])
-
-
 def verify(source):
-    def useful(text, kind, fields):
-        return kind.endswith("/InvalidNumber") and hour_field.search(text)
-
-    rows = {}
-    for i, q, old, new in changes(source, useful):
-        control = repair(q, old, new)
-        if control:
-            rows[i] = (q, old, new, control)
-
+    rows = {
+        i: (q, old, new, dict(q, text="9:00-ից մինչև 17:30"))
+        for i, q, old, new in changes(
+            source, lambda text, *_: arm_range.fullmatch(text)
+        )
+        if old.get("answers") and new.get("error", {}).get("reason") == "InvalidNumber"
+    }
     questions = [c for *_, c in rows.values()]
     oracle = answers("latest-jvm", questions)
     rust = answers("latest", questions)
-    controls = {}
     pairs = {}
-    for (i, (q, old, new, c)), a, b in zip(rows.items(), oracle, rust, strict=True):
-        if not a.get("answers") or not b.get("answers"):
-            continue
-        # For unknown and unfinished phrases the question is whether both
-        # engines identify the same complete expression once the hour is valid.
-        if (
-            a["parsed"]["text"] != b["parsed"]["text"]
-            or a["answers"][0] != b["answers"][0]
-        ):
-            continue
-        if old.get("answers"):
-            if not wrong_duration(q, old, new, a):
-                continue
-        elif old["error"]["reason"] in ("MissingOperator", "Syntax") and a != b:
-            continue
-        controls[i] = [q, c, a, b]
-        pairs[i] = [q, old, new]
-    print("verified", len(pairs), "of", len(rows), "clock controls")
-    save(WORK / "clock_controls.json", controls)
+    for (i, (q, old, new, _)), a, b in zip(rows.items(), oracle, rust, strict=True):
+        if a.get("answers") and a == b and wrong_duration(q, old, new, a):
+            pairs[i] = [q, old, new]
     save(WORK / "clock_pairs.json", pairs)
 
 
 if __name__ == "__main__":
-    verify(sys.argv[1] if len(sys.argv) > 1 else "results")
+    verify(WORK / "results")

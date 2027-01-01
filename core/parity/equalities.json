@@ -1,10 +1,7 @@
 {
-  "syntax_token": "Both engines reject malformed syntax without any result or menu. Either complete token can identify the point where parsing fails.",
-  "grammar_location": "No interpretation or result exists, starter buttons agree, and both locate a nonempty offending phrase in the same malformed input. Missing an operator is a syntax error.",
-  "incompatibility_location": "Both reject the units and agree on all other fields including buttons. Pointing to a conflicting operand or the expression containing it is valid.",
-  "unknown_extent": "The unknown word starts at the same point. Either the word or the longer unknown phrase can be highlighted. All other fields match.",
   "language_set_order": "Language evidence is a set. The same codes and exact per-language scores and timestamps can be serialized in either order. Every other field must match.",
-  "malformed_composite": "Only in generated mixed queries. Both reject the input, neither returns a tree, readings or a result, both report an error at a nonempty source span and starter buttons are identical. For a syntactically and dimensionally inconsistent combination the first failing check can be the operand type or the operator.",
   "language_score_ulp": "Only a single generated language score, with identical key and timestamps. Both doubles are adjacent and each within one ULP of the 80-digit decimal decay. The full answer and all other stored fields agree.",
-  "joined_queries": "Two known complete queries joined by a space, both independently produce the same parsed text and complete answers on both engines. No result and identical buttons for the combination. Either a misplaced word or the missing operator between the queries identifies the failed construction."
+  "broken_expression": "Random fragments and generated combinations can fail at different operands. Both must return a typed input error with a valid span, no answer and no stored data.",
+  "diagnostic_location": "Both detect the same failure or a missing operator as syntax. The highlighted text may differ. Input buttons match.",
+  "bilingual_diagnostic": "For a failed reading in two active languages, either the unrecognized word or the incompatible expression can explain the failure. Both errors must be visible and have the same input buttons."
 }

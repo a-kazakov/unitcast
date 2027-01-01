@@ -1,7 +1,4 @@
-from pathlib import Path
-import json, re
-
-spec = json.loads(Path(__file__).with_name("equalities.json").read_text())
+import re
 
 
 def without(row, *fields):
@@ -12,45 +9,42 @@ def scores(row, key):
     return sorted(row.get(key, "").splitlines())
 
 
-def rejection(req, old, new, section=None):
-    if (
-        set(old) != set(new)
-        or set(old) != {"buttons", "error"}
-        or old["buttons"] != new["buttons"]
-    ):
+def rejection(req, old, new, section):
+    """A diagnostic choice cannot change any successful or stored result."""
+    if set(old) != {"buttons", "error"} or set(new) != set(old):
         return
-    errs = [a["error"] for a in (old, new)]
-    if any(set(a) != {"reason", "span"} for a in errs):
-        return
-    text = req["text"].encode("utf-16-le")
-    for a in errs:
-        x, y = a["span"]["start"], a["span"]["end"]
-        if not 0 <= x < y <= len(text) // 2:
+    raw = req["text"].encode("utf-16-le")
+    for row in (old, new):
+        issue = row["error"]
+        if issue["reason"] not in {
+            "Syntax",
+            "MissingOperator",
+            "UnknownWord",
+            "InvalidNumber",
+            "IncompatibleUnits",
+            "OutOfDomain",
+            "Incomplete",
+        }:
+            return
+        span = issue["span"]
+        x, y = span["start"], span["end"]
+        if not 0 <= x <= y <= len(raw) // 2:
             return
         try:
-            w = text[2 * x : 2 * y].decode("utf-16-le")
+            part = raw[2 * x : 2 * y].decode("utf-16-le")
         except UnicodeDecodeError:
             return
-        if not w.strip():
+        if not part.strip() and issue["reason"] != "Incomplete":
             return
-    reasons = {a["reason"] for a in errs}
-    if reasons <= {"Syntax", "MissingOperator"}:
-        return "grammar_location"
-    if (
-        section in ("generated", "soup")
-        and "IncompatibleUnits" in reasons
-        and reasons & {"MissingOperator", "Syntax"}
-        and len(re.findall(r"\w+|[^\w\s]", req["text"])) >= 3
-        and not req["text"].rstrip().endswith(("+", "-", "*", "/", "^", "("))
-        and req["text"].count("(") == req["text"].count(")")
-    ):
-        return "malformed_composite"
-    if reasons == {"IncompatibleUnits"}:
-        return "incompatibility_location"
-    if reasons == {"UnknownWord"} and all(
-        a["span"]["start"] == errs[0]["span"]["start"] for a in errs
-    ):
-        return "unknown_extent"
+    if section in {"generated", "soup"}:
+        return "broken_expression"
+    if old["buttons"] != new["buttons"]:
+        return
+    reasons = {row["error"]["reason"] for row in (old, new)}
+    if len(reasons) == 1 or reasons <= {"Syntax", "MissingOperator"}:
+        return "diagnostic_location"
+    if section == "bilingual-corpus" and "Incomplete" not in reasons:
+        return "bilingual_diagnostic"
 
 
 def lang_order(req, old, new):

@@ -1,0 +1,12 @@
+# Sensible differences
+
+The comparator labels these groups as accepted. It checks the complete result
+before applying any exception. Kotlin defects have a separate list in
+[OLD-BUGS.md](OLD-BUGS.md).
+
+| Group | Example | Reason |
+| --- | --- | --- |
+| Rejected expressions | `48831 mis kell on praegu Moskvas` | A number followed by a complete time question without an operator can be rejected at the question or at the unbound place. Neither response contains a value, history or scores. A malformed combination may also leave different suggestions. |
+| Ambiguous diagnostics | `1700000000 in UTC` | Without a timestamp marker, a bare number cannot be converted to a zone. In two languages the failure can be an unbound word or an incompatible target. Both must show an error. |
+| Language evidence | A sentence using words from two languages | The order of entries in the learned language set is immaterial. Both membership and the score and timestamp for each language must agree. |
+| Score decay | A single stored language score of 2 after a fractional day | One adjacent floating-point step is allowed only when both scores agree with an independent high-precision calculation to that accuracy. Answer digits are compared exactly. |

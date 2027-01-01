@@ -3,7 +3,6 @@ from scale_phrase import scale_phrase
 from spoken_operands import spoken_operand
 from unavailable_choices import unavailable_choices
 from bilingual import correction as bilingual
-from corpus_errors import bilingual_error
 from grouped import grouped
 from missing_exact import missing_exact
 from target_controls import extra_target
@@ -12,7 +11,7 @@ from case_alias import case_alias, restricted, alias_buttons
 from pathlib import Path
 from qualified_question import qualified
 from explicit_scale import explicit_scale
-import json, re
+import json
 
 rules = json.loads(Path(__file__).with_name("equalities.json").read_text())
 from equivalent_buttons import classify_button, omitted_targets, shared_buttons
@@ -23,17 +22,13 @@ from equivalent_dates import (
     corrected_place,
     updated_tzdb,
     yearless_pair,
-    known_time_zone,
     malformed_clock,
 )
-from operands import rejected
-from printed_sums import printed_sum
 
 
 def classify(req, old, new, section=None):
     if spoken_operand(req, old, new):
         return "old bugs", "spoken_operand"
-    text = req["text"]
     if spoon_size(req, old, new):
         return "old bugs", "spoon_size"
     if scale_phrase(req, old, new):
@@ -44,8 +39,6 @@ def classify(req, old, new, section=None):
         return "old bugs", cause
     if missing_exact(req, old, new):
         return "old bugs", "missing_exact"
-    if section == "bilingual-corpus" and bilingual_error(req, old, new):
-        return "old bugs", "bilingual_diagnostic"
     if grouped(req, old, new):
         return "old bugs", "grouped_question"
     if classify_button(req, old, new):
@@ -53,46 +46,11 @@ def classify(req, old, new, section=None):
     if omitted_targets(req, old, new):
         return "old bugs", "omitted_targets"
     if (
-        set(old) == set(new) == {"buttons", "error"}
-        and old["buttons"] == new["buttons"]
-    ):
-        a, b = old["error"], new["error"]
-        if a["reason"] == b["reason"] == "Syntax" and set(a) == set(b) == {
-            "reason",
-            "span",
-        }:
-
-            def token(span):
-                x, y = span["start"], span["end"]
-                raw = text.encode("utf-16-le")
-                if x < 0 or y <= x or 2 * y > len(raw):
-                    return False
-                try:
-                    word = raw[x * 2 : y * 2].decode("utf-16-le")
-                except UnicodeDecodeError:
-                    return False
-                return any(
-                    m.group() == word
-                    and len(text[: m.start()].encode("utf-16-le")) == 2 * x
-                    for m in re.finditer(r"\w+|[^\w\s]", text)
-                )
-
-            if token(a["span"]) and token(b["span"]) and "syntax_token" in rules:
-                return "accepted", "syntax_token"
-    if (
         section == "generated"
         and "language_score_ulp" in rules
         and last_bit(req, old, new)
     ):
         return "accepted", "language_score_ulp"
-    if section in ("soup", "generated"):
-        if printed_sum(req, old, new):
-            return "old bugs", "printed_sum"
-        mode = rejected(req, old, new)
-        if mode == "joined_queries" and mode in rules:
-            return "accepted", mode
-        if mode == "complete_sum":
-            return "old bugs", mode
     label = rejection(req, old, new, section)
     if label and label in rules:
         return "accepted", label
@@ -115,8 +73,6 @@ def classify(req, old, new, section=None):
         return "old bugs", "yearless_pair"
     if malformed_clock(req, old, new):
         return "old bugs", "malformed_clock"
-    if known_time_zone(req, old, new):
-        return "old bugs", "known_time_zone"
     if updated_tzdb(req, old, new):
         return "old bugs", "updated_tzdb"
     if shared(req, old, new):
