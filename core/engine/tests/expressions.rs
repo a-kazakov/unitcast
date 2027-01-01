@@ -337,7 +337,24 @@ fn a_discount_with_its_own_base_is_one_operand_of_a_sum() {
         ("es", "5 + descuento 20%", "9"),
         ("es", "5 - descuento 20%", "4"),
         ("en", "5 + 20% off of 80", "69"),
+        ("cs", "5 + 20% sleva na 80", "69"),
     ]);
+    // A discount phrase can end in a word that also introduces a rate.
+    // Adding a number to the discounted price still needs matching units.
+    for (language, query) in [
+        ("cs", "105 + 20% sleva na 800 Kč"),
+        ("bs", "82054 + 20% popusta na 80 KM"),
+        ("hr", "71175 + 20% popusta na 80 €"),
+        ("sr", "28913 + 20% попуста на 800 динара"),
+    ] {
+        let answer = engine(&[language], "en").answer(query, &request(language));
+        assert_eq!(
+            answer.error.map(|error| error.reason),
+            Some(unitcast::Reason::IncompatibleUnits),
+            "{query}: {:?}",
+            answer.parsed
+        );
+    }
 }
 
 #[test]
