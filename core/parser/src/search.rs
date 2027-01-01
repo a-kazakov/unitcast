@@ -42,7 +42,7 @@ impl Parser {
         if let Some(last) = tokens.last()
             && matches!(last.text.as_str(), "+" | "-" | "*" | "^")
             && tokens.len() > 1
-            && let Ok(_) = self.prepare(q, &tokens, false)
+            && self.prepare(q, &tokens, false).is_ok()
         {
             return Err(ParseError {
                 reason: Reason::Incomplete,
@@ -57,10 +57,7 @@ impl Parser {
                 _ => {}
             }
             if depth >= 32 {
-                return Err(ParseError {
-                    span: token.span,
-                    ..large
-                });
+                return Err(large);
             }
         }
         let split = self.split(&tokens);
@@ -77,6 +74,9 @@ impl Parser {
             return Ok(parsed);
         }
         first.map_err(|mut e| {
+            if e.reason == Reason::TooComplex {
+                return large;
+            }
             if matches!(e.reason, Reason::MissingOperator | Reason::Incomplete)
                 && let Some(token) = tokens.iter().find(|t| {
                     if e.reason == Reason::Incomplete {
@@ -101,7 +101,6 @@ impl Parser {
         let mut menus = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut failure = None;
         let mut selected = vec![0usize; plan.radices.len()];
-        let mut best_structure = i32::MAX;
         for _ in 0..plan.limit {
             let mut words = Vec::with_capacity(s.terms.len());
             let mut choices = Vec::new();
@@ -146,26 +145,13 @@ impl Parser {
             match Reader::new(self, q, words).finish() {
                 Ok((tree, penalty, angles)) => {
                     cost = cost.saturating_add(penalty);
-                    // A partial conversion borrows a denominator. Prefer a
-                    // complete target whenever it already fits the source.
-                    let structure = if matches!(tree.kind, Expr::Convert(..)) {
-                        penalty.div_euclid(1000)
-                    } else {
-                        0
-                    };
-                    if structure < best_structure && q.choices.is_empty() {
-                        menus.clear();
-                        best_structure = structure;
-                    }
-                    if structure <= best_structure {
-                        for (term, _, group) in &choices {
-                            let live = menus.entry(term.token.span).or_default();
-                            live.extend(
-                                group
-                                    .iter()
-                                    .filter_map(|&i| term.options.get(i)?.reading.clone()),
-                            );
-                        }
+                    for (term, _, group) in &choices {
+                        let live = menus.entry(term.token.span).or_default();
+                        live.extend(
+                            group
+                                .iter()
+                                .filter_map(|&i| term.options.get(i)?.reading.clone()),
+                        );
                     }
                     if forced && best.as_ref().is_none_or(|(prior, _)| cost < *prior) {
                         let mut ambiguous_words = angles;
@@ -190,7 +176,11 @@ impl Parser {
                     }
                 }
                 Err(e) => {
-                    if forced && failure.is_none() {
+                    if forced
+                        && failure.is_none_or(|prior: ParseError| {
+                            priority(e.reason) < priority(prior.reason)
+                        })
+                    {
                         failure = Some(e)
                     }
                 }
@@ -209,6 +199,15 @@ impl Parser {
         parsed.ambiguous_words.retain(|w| w.options.len() > 1);
         parsed.ambiguous_words.sort_by_key(|word| word.span);
         Ok(parsed)
+    }
+}
+
+fn priority(reason: Reason) -> u8 {
+    match reason {
+        Reason::InvalidNumber => 0,
+        Reason::MissingOperator => 1,
+        Reason::TooComplex => 2,
+        _ => 3,
     }
 }
 
@@ -231,6 +230,24 @@ impl Plan {
         let mut slots = Vec::new();
         let limit = (20_000usize / s.terms.len().max(1)).min(512);
         let mut total = 1usize;
+        // A smaller denomination may determine which standard the preceding
+        // word belongs to. Such a standard must get its own attempt.
+        let mut required = BTreeSet::new();
+        for term in &s.terms {
+            let mut standards = term.options.iter().filter_map(|option| {
+                let row = parser.data.spellings.get(option.unit?)?;
+                let [(id, _)] = row.reading.factors.as_slice() else {
+                    return None;
+                };
+                let standard = parser.data.units.get(id)?.standard.as_ref()?;
+                (standard != id).then_some(standard)
+            });
+            if let Some(first) = standards.next()
+                && standards.all(|s| s == first)
+            {
+                required.insert(first);
+            }
+        }
         for term in &s.terms {
             let pick = term.picked(q);
             let mut groups = Vec::<Vec<usize>>::new();
@@ -246,7 +263,7 @@ impl Plan {
                         else {
                             return false;
                         };
-                        interchangeable(parser, name, other)
+                        interchangeable(parser, name, other, &required)
                     })
                 });
                 if let Some(group) = prior {
@@ -315,7 +332,12 @@ impl Plan {
     }
 }
 
-fn interchangeable(parser: &Parser, a: &UnitSpelling, b: &UnitSpelling) -> bool {
+fn interchangeable(
+    parser: &Parser,
+    a: &UnitSpelling,
+    b: &UnitSpelling,
+    required: &BTreeSet<&String>,
+) -> bool {
     if a.written_after != b.written_after
         || a.written_before != b.written_before
         || a.singular != b.singular
@@ -338,9 +360,10 @@ fn interchangeable(parser: &Parser, a: &UnitSpelling, b: &UnitSpelling) -> bool 
     };
     first.1 == second.1
         && x.dimension == y.dimension
-        && x.standard.is_some()
-        && y.standard.is_some()
-        && (x.standard.as_ref() == Some(&x.id)) == (y.standard.as_ref() == Some(&y.id))
+        && x.standard.as_ref() == Some(&x.id)
+        && y.standard.as_ref() == Some(&y.id)
+        && !required.contains(&x.id)
+        && !required.contains(&y.id)
 }
 
 impl Term {
