@@ -219,7 +219,7 @@ private fun MainScreen(
                 )
             },
             parsed = { ParsedLineText(shown, guard, actions.onPick) },
-            answers = { Answers(shown, copy) },
+            answers = { isAlone -> Answers(shown, copy, isAlone) },
             rest = { Rest(shown, copy) },
             examples = {
                 if (isEmpty && state.languages != null) {
@@ -233,6 +233,8 @@ private fun MainScreen(
                 }
             },
             keys = { Keys(state.units, field) },
+            // No unit may follow such a query.
+            coversKeys = shown.result?.hasManyTargets == true && state.units.isNullOrEmpty(),
         )
     }
 }

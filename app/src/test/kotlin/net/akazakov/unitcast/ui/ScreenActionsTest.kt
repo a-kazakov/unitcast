@@ -31,6 +31,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
@@ -330,7 +331,7 @@ class ScreenActionsTest {
     @Test
     fun `the answers for all meanings of a target scroll, and none is left out`() {
         val dollars = result("100 eur in dollars")
-        screen.show(dollars, 310, actions = actions)
+        screen.show(dollars, 420, actions = actions)
         val shown = screen.options.size
         assertTrue("$shown of ${dollars.answers.size}", shown in 3..<dollars.answers.size - 1)
         dollars.answers.drop(1).forEach { answer ->
@@ -344,6 +345,35 @@ class ScreenActionsTest {
         screen.state = ScreenState(result("20 eur in dollars"))
         rule.waitForIdle()
         rule.onAllNodesWithTag(Tags.OPTION).onFirst().assertTextContains("AUD", substring = true)
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h384dp-land-mdpi")
+    fun `in a low window, every meaning of a target can still be reached`() = assertMeaningsCanBeReached(keyboard = 200)
+
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-land-mdpi", fontScale = 2f)
+    fun `so it can with a large font`() = assertMeaningsCanBeReached(keyboard = 200)
+
+    @Test
+    @Config(qualifiers = "w360dp-h400dp-mdpi")
+    fun `so it can in the lower half of a split screen`() = assertMeaningsCanBeReached(keyboard = 230)
+
+    /** Each answer gets the height of a full touch target above the keyboard when the list has scrolled to it. */
+    private fun assertMeaningsCanBeReached(keyboard: Int) {
+        val queries = listOf("100 eur in dollars", "now in Birmingham").map(::result)
+        screen.show(queries.first(), keyboard, actions = actions)
+        val window = rule.onAllNodes(isRoot()).onFirst().fetchSemanticsNode().boundsInRoot
+        queries.forEach { query ->
+            screen.state = ScreenState(query)
+            rule.waitForIdle()
+            query.answers.drop(1).forEach { answer ->
+                val text = hasText(ShownText(answer.label, answer.roundedAt).text)
+                rule.onNodeWithTag(Tags.OPTIONS).performScrollToNode(text)
+                val row = rule.onNode(hasTestTag(Tags.OPTION) and text).fetchSemanticsNode().boundsInRoot
+                assertTrue("${answer.text}: $row", row.height >= 47 && row.bottom <= window.bottom - keyboard)
+            }
+        }
     }
 
     @Test

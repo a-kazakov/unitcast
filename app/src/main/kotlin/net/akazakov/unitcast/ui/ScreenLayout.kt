@@ -102,7 +102,8 @@ internal fun heightsFor(lines: LineHeights, height: Dp, arrangement: Arrangement
  * the space above the keys that the field leaves: they are there only while the other parts are empty.
  *
  * The [answers] are at least as high as the main answer and get all the space below it. Only in a wide window, the main
- * answer is alone there, and the [rest] is next to it.
+ * answer is alone there, and the [rest] is next to it. If all of them are a list that scrolls, it [covers][coversKeys]
+ * the place of the keys too.
  *
  * There is one layout for all arrangements on purpose: the field keeps its place in the composition, so it keeps the
  * focus, and with it the keyboard, when the window changes.
@@ -111,17 +112,20 @@ internal fun heightsFor(lines: LineHeights, height: Dp, arrangement: Arrangement
 internal fun ScreenLayout(
     field: @Composable (style: TextStyle, isCompact: Boolean) -> Unit,
     parsed: @Composable () -> Unit,
-    answers: @Composable () -> Unit,
+    answers: @Composable (isAlone: Boolean) -> Unit,
     rest: @Composable () -> Unit,
     examples: @Composable () -> Unit,
     keys: @Composable () -> Unit,
+    coversKeys: Boolean,
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         val arrangement = arrangementFor(maxWidth, maxHeight)
         val isCompact = maxWidth < CompactWidth
         val lines = lineHeights(arrangement)
-        val policy = remember(arrangement, lines.row, lines.keys) { ScreenMeasurePolicy(arrangement, lines) }
+        val policy = remember(arrangement, lines.row, lines.keys, coversKeys) {
+            ScreenMeasurePolicy(arrangement, lines, coversKeys)
+        }
         Layout(
             content = {
                 // Exactly seven children, in the order that the policy expects.
@@ -130,7 +134,7 @@ internal fun ScreenLayout(
                 }
                 RulerLine()
                 Box(propagateMinConstraints = true) { parsed() }
-                Box(propagateMinConstraints = true) { answers() }
+                Box(propagateMinConstraints = true) { answers(arrangement == Arrangement.Wide) }
                 Box { if (arrangement == Arrangement.Wide) rest() }
                 Box { examples() }
                 // A very low window has room for the query only.
@@ -207,8 +211,11 @@ internal val WidestColumn = 640.dp
 /** Windows below this width are of the compact class of Material 3. */
 private val CompactWidth = 600.dp
 
-private class ScreenMeasurePolicy(private val arrangement: Arrangement, private val lines: LineHeights) :
-    MeasurePolicy {
+private class ScreenMeasurePolicy(
+    private val arrangement: Arrangement,
+    private val lines: LineHeights,
+    private val coversKeys: Boolean,
+) : MeasurePolicy {
     override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
         val margin = Margin.roundToPx()
         val gap = Gap.roundToPx()
@@ -221,6 +228,7 @@ private class ScreenMeasurePolicy(private val arrangement: Arrangement, private 
         val keysHeight = if (heights.hasKeys) lines.keys.roundToPx() else 0
         // The columns end here.
         val bottom = gap + height - keysHeight
+        val listBottom = if (coversKeys) gap + height else bottom
 
         fun measure(index: Int, partHeight: Int, partWidth: Int = column) =
             measurables[index].measure(Constraints.fixed(partWidth, maxOf(0, partHeight)))
@@ -236,11 +244,11 @@ private class ScreenMeasurePolicy(private val arrangement: Arrangement, private 
         val answerTop = if (isAnswerBeside) belowRuler else belowRuler + parsed.height + gap
         // The main answer and those below it are one part, because they are one table.
         val lowest = maxOf(0, heights.query.answer.toPx().toInt())
-        val highest = if (arrangement == Arrangement.Wide) lowest else maxOf(lowest, bottom - answerTop)
+        val highest = if (arrangement == Arrangement.Wide) lowest else maxOf(lowest, listBottom - answerTop)
         val answers = measurables[ANSWERS].measure(Constraints(column, column, lowest, highest))
-        val rest = measure(REST, bottom - belowRuler)
+        val rest = measure(REST, listBottom - belowRuler)
         val examples = measure(EXAMPLES, bottom - belowRuler)
-        val keys = measure(KEYS, keysHeight, constraints.maxWidth)
+        val keys = measure(KEYS, if (coversKeys) 0 else keysHeight, constraints.maxWidth)
 
         return layout(constraints.maxWidth, constraints.maxHeight) {
             // The last column ends with the field, also if the width is odd.

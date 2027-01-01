@@ -16,7 +16,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
@@ -67,7 +69,8 @@ internal fun Modifier.opens(menu: MenuState, enabled: Boolean = true): Modifier 
 
 /**
  * The open [menu] at the element around it. A menu that takes the focus would close the keyboard. This one lies above
- * it and closes on any other tap, which [does nothing else][guardedBy].
+ * it and closes on any other tap, which [does nothing else][guardedBy]. Only a menu that is opened with the keys of a
+ * physical keyboard takes the focus, so that they reach its items.
  */
 @Composable
 internal fun OpenMenu(menu: MenuState, start: Dp = 0.dp, items: @Composable ColumnScope.() -> Unit) {
@@ -76,6 +79,8 @@ internal fun OpenMenu(menu: MenuState, start: Dp = 0.dp, items: @Composable Colu
         menu.guard.onOpen(menu)
         onDispose { menu.guard.onLeave(menu) }
     }
+    val inputMode = LocalInputModeManager.current
+    val isFocusable = remember(menu) { inputMode.inputMode == InputMode.Keyboard }
     val height = LocalWindowInfo.current.containerSize.height
     val density = LocalDensity.current
     val position = remember(height, density, start) {
@@ -88,7 +93,7 @@ internal fun OpenMenu(menu: MenuState, start: Dp = 0.dp, items: @Composable Colu
             menu.close()
         },
         popupPositionProvider = position,
-        properties = PopupProperties(focusable = false),
+        properties = PopupProperties(focusable = isFocusable),
     ) {
         val shape = MaterialTheme.shapes.large
         DropdownMenuGroup(

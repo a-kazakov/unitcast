@@ -1,5 +1,7 @@
 package net.akazakov.unitcast.ui
 
+import android.view.KeyEvent
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredWidth
@@ -8,6 +10,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertCountEquals
@@ -20,10 +24,14 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.ui.theme.UnitcastTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -82,6 +90,44 @@ class PageButtonsTest {
             assertClosed()
             rule.onNodeWithTag(Tags.FIELD).assertIsFocused()
         }
+    }
+
+    /** Before Android 13, the keyboard takes this key if nothing else has taken it before. */
+    @Test
+    fun `the back key closes the menu before the keyboard gets it`() {
+        screen.show(ounces, 310)
+        assertFalse(backBeforeKeyboard())
+        menu.performClick()
+        rule.onAllNodesWithTag(Tags.PAGE).assertCountEquals(2)
+        assertTrue(backBeforeKeyboard())
+        assertClosed()
+        rule.onNodeWithTag(Tags.FIELD).assertIsFocused()
+        assertFalse(backBeforeKeyboard())
+    }
+
+    /** Whether the app takes the key. */
+    private fun backBeforeKeyboard(): Boolean = listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP).map { action ->
+        rule.runOnUiThread {
+            rule.activity.window.decorView.dispatchKeyEventPreIme(KeyEvent(action, KeyEvent.KEYCODE_BACK))
+        }.also { rule.waitForIdle() }
+    }.all { it }
+
+    @Test
+    fun `only a menu that is opened with a physical keyboard gets its keys`() {
+        screen.show(ounces)
+        menu.performClick()
+        assertFalse(menuGetsKeys())
+        menu.performClick()
+        // The first key that the user presses ends the touch mode in the same way.
+        rule.runOnUiThread { rule.activity.window.decorView.requestFocusFromTouch() }
+        menu.requestFocus().performKeyInput { pressKey(Key.Enter) }
+        assertTrue(menuGetsKeys())
+    }
+
+    private fun menuGetsKeys(): Boolean {
+        val window = rule.onAllNodesWithTag(Tags.PAGE)[0].fetchSemanticsNode().root as ViewRootForTest
+        val params = window.view.rootView.layoutParams as WindowManager.LayoutParams
+        return params.flags and WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE == 0
     }
 
     @Test
