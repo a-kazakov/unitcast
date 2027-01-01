@@ -966,3 +966,23 @@ fn a_secondary_unit_choice_teaches_the_unit_without_voting_for_the_language() {
     assert_eq!(switched.units, ["nanometer"]);
     assert!(switched.languages.is_empty());
 }
+
+#[test]
+fn a_conversion_after_a_quotient_or_interval_keeps_its_target() {
+    let r = request("en");
+    for pair in [["fr", "en"], ["en", "fr"]] {
+        let a = engine(&pair, "en").answer("pi/2 in deg", &r);
+        assert_eq!(
+            a.answers.first().map(|a| a.text.as_str()),
+            Some("90°"),
+            "{pair:?}"
+        );
+    }
+    for pair in [["it", "en"], ["en", "it"]] {
+        let e = engine(&pair, "en");
+        for text in ["Jan 1, 2027 - Jan 1, 2026 in kg", "(9 am to 5 pm) in USD"] {
+            let a = e.answer(text, &r);
+            assert!(a.error.is_some(), "{pair:?} {text}");
+        }
+    }
+}
