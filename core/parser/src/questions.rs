@@ -389,6 +389,16 @@ impl Reader<'_> {
         } else {
             self.expression(SUM)?
         };
+        // Only a conversion that can also connect two quantities
+        // introduces the amount after a bare target.
+        if explicit
+            && !asking
+            && !range
+            && !division
+            && !separator.alt.has(|p| matches!(p, Infix(CONVERSION, ..)))
+        {
+            return Err(incompatible(self.from(start)));
+        }
         let units = self.spelled(unit, span, 1);
         if division && !asking && source.shape.dim != self.parser.shape(&units).dim {
             return Err(error(Reason::Syntax, span));

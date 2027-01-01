@@ -46,6 +46,7 @@ bloop → blips	1 bloop → blips
 blips/zork zorks/blip	1 blip/zork → zorks/blip
 blips in a bloop	1 bloop → blips
 blips in 3 bloops	3 bloops → blips
+blips to 3 bloops	IncompatibleUnits: blips to 3 bloops
 blips in 1 bloop + 2 bloops	1 bloop + 2 bloops → blips
 blips in 3 zorks	1 blip ÷ 3 zorks
 bloop	Syntax: bloop
