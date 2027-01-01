@@ -358,6 +358,11 @@ impl Reader<'_> {
                 && l.kind() == Kind::Quantity
                 && (right_below.contains(&left.dim)
                     || left.dim != right.dim && left.above.iter().any(|d| right_below.contains(d))),
+            counts_left: right.rate()
+                && !right.dim.is_none()
+                && l.kind() == Kind::Quantity
+                && right_above.len() == 1
+                && right_above.contains(&left.dim),
             counts_right: left.rate()
                 && r.kind() == Kind::Quantity
                 && left_above.len() == 1

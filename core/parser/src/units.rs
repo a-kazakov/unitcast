@@ -292,13 +292,7 @@ impl<'a> Reader<'a> {
                 break;
             }
             let Some(next) = self.get(1) else { break };
-            // A marker that ends an amount stays with it before a
-            // conversion. Before a sign the same word can be a unit.
-            if self.has(|p| matches!(p, AmountEach))
-                && self.converts(next.token)
-                && self.get(2).is_some_and(|after| after.token.text != ")")
-                && self.operator_at_offset(2).is_none()
-            {
+            if self.has(|p| matches!(p, AmountEach)) && self.conversion_follows() {
                 break;
             }
             if slash
@@ -418,6 +412,28 @@ impl<'a> Reader<'a> {
                     matches!(unit.reading.factors.as_slice(), [(id, exponent)] if id == &last.id && *exponent == last.exponent)
                 })
             })
+    }
+
+    /// A marker that ends an amount stays with it before a conversion.
+    /// A spelling before a power, sign or another conversion is itself
+    /// a unit. Resolve consecutive ambiguous spellings from the right.
+    fn conversion_follows(&self) -> bool {
+        let mut conversion = false;
+        for pair in self.words.windows(2).skip(self.at.saturating_add(1)) {
+            let [marker, name] = pair else { break };
+            if !self.converts(marker.token)
+                || name.alt.unit.is_none()
+                    && self
+                        .parser
+                        .entries(&folded_key(&name.token.text))
+                        .next()
+                        .is_none()
+            {
+                break;
+            }
+            conversion = !conversion;
+        }
+        conversion
     }
 
     /// A spelling that names both a unit and a conversion cannot silently
