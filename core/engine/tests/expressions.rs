@@ -209,3 +209,21 @@ fn a_reciprocal_outranks_an_inferred_numerator() {
         );
     }
 }
+
+#[test]
+fn a_descending_measure_precedes_a_unit_price() {
+    let app = engine(&["en"], "en");
+    for (text, expected) in [
+        ("12 items every 5 pounds", "12 items × 5 GBP/item"),
+        ("12 kg every 5 pounds", "12 kilograms + 5 pounds"),
+        ("5 ft 3 in 1 cm", "5 feet + 3 inches + 1 centimeter"),
+        ("5 ft 3 in 1 yard", "(5 feet + 3 inches) ÷ 1 yard"),
+    ] {
+        let answer = app.answer(text, &request("en"));
+        assert_eq!(
+            answer.parsed.as_ref().map(|p| p.text.as_str()),
+            Some(expected),
+            "{text}"
+        );
+    }
+}

@@ -1091,6 +1091,13 @@ impl<'a> Reader<'a> {
                     self.penalty = self.penalty.saturating_sub(100);
                 }
                 if action == Action::UnitPrice
+                    && w.alt.has(|p| matches!(p, AmountEach))
+                    && !facts.left_rate
+                    && !facts.right_rate
+                {
+                    self.penalty = self.penalty.saturating_sub(100);
+                }
+                if action == Action::UnitPrice
                     && w.alt.multiple
                     && !rhs
                         .units
@@ -1254,7 +1261,10 @@ impl<'a> Reader<'a> {
                     self.at = saved;
                     break;
                 }
-                if facts.descending && self.words.get(saved).is_some_and(|n| n.alt.unit.is_some()) {
+                if facts.descending
+                    && (self.words.get(saved).is_some_and(|n| n.alt.unit.is_some())
+                        || matches!(left.node.kind, Expr::Binary(Operator::Add, ..)))
+                {
                     self.penalty = self.penalty.saturating_sub(100);
                 }
                 let action = if let Some(f) = post {

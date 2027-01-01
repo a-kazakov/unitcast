@@ -450,6 +450,24 @@ impl<'a> Reader<'a> {
                     || w.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_)))
             })
     }
+    // A question word can separate two parts of a single name.
+    // Keep that reading when the first part already names the destination.
+    fn same_destination(&self, prior: &[UnitFactor], next: &[UnitFactor]) -> bool {
+        let ([previous], [last]) = (prior, next) else {
+            return false;
+        };
+        let gap = Span {
+            start: previous.span.end,
+            end: last.span.start,
+        };
+        gap.text(&self.query.text).is_some_and(|s| !s.trim().is_empty())
+            && previous.span.text(&self.query.text).is_some_and(|name| {
+                self.parser.entries(&folded_key(name)).any(|(_, unit)| {
+                    matches!(unit.reading.factors.as_slice(), [(id, exponent)] if id == &last.id && *exponent == last.exponent)
+                })
+            })
+    }
+
     /// A spelling that names both a unit and a conversion cannot silently
     /// change an earlier reading to make a trailing conversion complete.
     pub fn converts(&self, token: &Token) -> bool {
@@ -730,6 +748,7 @@ impl<'a> Reader<'a> {
                     && shape.dim == other.dim
                     && (shape.point || other.point || standard(prior) != standard(&next))
                     && self.word().is_none()
+                    && !self.same_destination(prior, &next)
                 {
                     self.at = position;
                     self.penalty = penalty.saturating_add(15_000);

@@ -17,6 +17,8 @@ fn apply(f: &Facts) -> Action {
         Reject
     } else if f.written_cancels || f.reverse_cancels {
         Multiply
+    } else if f.descending {
+        Join
     } else if f.price_on_right && f.left_quantity {
         UnitPrice
     } else {
