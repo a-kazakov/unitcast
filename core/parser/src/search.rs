@@ -300,13 +300,14 @@ impl Diagnosis {
             };
         }
         let priority = match error.reason {
-            TooComplex => 0,
+            Incomplete if complete => 0,
             InvalidNumber if complete => 1,
             IncompatibleUnits if complete => 2,
-            Incomplete if complete => 3,
-            _ => 4,
+            MissingOperator if complete => 3,
+            TooComplex => 4,
+            _ => 5,
         };
-        let remaining = if priority == 4 {
+        let remaining = if priority == 5 {
             end.saturating_sub(error.span.start)
         } else {
             0
@@ -497,16 +498,60 @@ impl Term {
             .filter(|a| matches!(a.reading, Some(Reading::Word(_))))
             .flat_map(|a| a.languages.iter().cloned())
             .collect::<BTreeSet<_>>();
+        let unit_languages = self
+            .options
+            .iter()
+            .filter(|a| a.unit.is_some())
+            .flat_map(|a| a.languages.iter().cloned())
+            .collect::<BTreeSet<_>>();
         let mut list = Vec::new();
         for option in &self.options {
-            if let Some(r) = &option.reading
-                && !(matches!(selected, Reading::Word(_))
-                    && option.unit.is_some()
-                    && option.languages.is_subset(&word_languages))
-                && !list.contains(r)
-            {
+            let Some(r) = &option.reading else { continue };
+            if selected != r {
+                match (selected, r) {
+                    (Reading::Word(_), Reading::Unit(_))
+                        if !option.languages.is_disjoint(&word_languages) =>
+                    {
+                        continue;
+                    }
+                    (Reading::Unit(_), Reading::Word(_))
+                        if !option.languages.is_disjoint(&unit_languages)
+                            && option.has(|role| {
+                                matches!(
+                                    role,
+                                    Production::ClockSuffix
+                                        | Production::ClockPrefix
+                                        | Production::Target
+                                )
+                            }) =>
+                    {
+                        continue;
+                    }
+                    _ => {}
+                }
+            }
+            if !list.contains(r) {
                 list.push(r.clone())
             }
+        }
+        // In a contested phrase the different unit variants of one
+        // language form a group in that language's own order.
+        if !word_languages.is_empty()
+            && unit_languages.len() > 1
+            && list.iter().all(|r| matches!(r, Reading::Unit(_)))
+        {
+            let mut languages = vec![];
+            for a in &self.options {
+                if a.unit.is_some() && !languages.contains(&&a.languages) {
+                    languages.push(&a.languages);
+                }
+            }
+            list.sort_by_key(|reading| {
+                self.options
+                    .iter()
+                    .find(|a| a.reading.as_ref() == Some(reading))
+                    .and_then(|a| languages.iter().position(|lang| **lang == a.languages))
+            });
         }
         list
     }

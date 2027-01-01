@@ -69,11 +69,13 @@ fn language_order_and_evidence() {
 }
 #[test]
 fn same_role_in_two_languages_does_not_add_a_menu_or_a_score() {
-    let e = engine(&["en", "af"], "en");
-    let r = answer(&e, "7 in in cm", &[], &[], vec![]);
-    assert_eq!(describe(&r), "7 inches → centimeters");
-    assert!(r.readings.is_empty());
-    assert_eq!(r.units, ["inch", "centimeter"]);
+    for other in ["af", "am"] {
+        let e = engine(&["en", other], "en");
+        let r = answer(&e, "7 in in cm", &[], &[], vec![]);
+        assert_eq!(describe(&r), "7 inches → centimeters");
+        assert!(r.readings.is_empty());
+        assert_eq!(r.units, ["inch", "centimeter"]);
+    }
 }
 #[test]
 fn habits_break_ties_but_do_not_override_dimensions() {
