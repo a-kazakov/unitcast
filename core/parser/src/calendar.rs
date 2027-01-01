@@ -284,6 +284,7 @@ impl Reader<'_> {
                 self.step();
             }
         }
+        let mut date_end = None;
         let (month, day) = if let Some(m) = self.month(0) {
             self.step();
             let Some(d) = self.calendar_digits(0, 1..=2) else {
@@ -301,6 +302,12 @@ impl Reader<'_> {
                     && self.has(|r| matches!(r, Ordinal))
                     && self.token().is_some_and(|t| t.text.ends_with('.'))
             {
+                if self
+                    .word()
+                    .is_some_and(|w| w.space && w.alt.has(|p| matches!(p, Ordinal)))
+                {
+                    date_end = Some(self.previous());
+                }
                 self.step()
             }
             (m, d)
@@ -338,6 +345,10 @@ impl Reader<'_> {
                 self.at = before
             }
         }
-        self.date_value(start, year, month, day).map(Some)
+        let mut date = self.date_value(start, year, month, day)?;
+        if let Some(end) = date_end {
+            date.node.span = start.union(end);
+        }
+        Ok(Some(date))
     }
 }

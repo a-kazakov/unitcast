@@ -587,6 +587,45 @@ fn a_range_marker_can_also_belong_to_an_unfinished_expression() {
 }
 
 #[test]
+fn clock_and_calendar_segments_do_not_absorb_connectors() {
+    for (code, text, expected) in [
+        ("de", "15 Uhr in Seattle wie spät in London", "15 Uhr"),
+        (
+            "en",
+            "3 pm Sri Lanka now in St. Petersburg, FL",
+            "3 pm Sri Lanka",
+        ),
+        ("lt", "2026 m. sausio 15 d.", "2026 m. sausio 15"),
+    ] {
+        let e = engine(&[code], "en");
+        let parsed = e.answer(text, &request(code)).parsed.unwrap();
+        assert_eq!(
+            parsed.segments[0].source.text(text),
+            Some(expected),
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn relative_markers_supply_both_the_anchor_and_an_unwritten_count() {
+    for (code, text, anchor, unit) in [
+        ("ar", "بعد ساعة", "بعد", "ساعة"),
+        ("et", "nädala pärast", "pärast", "nädala"),
+        ("fi", "tunnin päästä", "päästä", "tunnin"),
+    ] {
+        let e = engine(&[code], "en");
+        let parsed = e.answer(text, &request(code)).parsed.unwrap();
+        let sources: Vec<_> = parsed
+            .segments
+            .iter()
+            .filter_map(|s| s.source.text(text))
+            .collect();
+        assert_eq!(sources, [anchor, anchor, unit], "{text}");
+    }
+}
+
+#[test]
 fn connected_clock_questions_keep_both_destinations() {
     let r = request("ca");
     let e = engine(&["ca"], "en");

@@ -360,6 +360,14 @@ impl Reader<'_> {
         // The relation calls for an amount, even if the name of its unit
         // can also introduce an hour on a shifted clock.
         value.shifted = false;
+        if let Expr::Quantity(number, units) = &mut value.node.kind
+            && matches!(number.kind, Expr::Number(_, None))
+            && units.first().is_some_and(|u| u.span == number.span)
+        {
+            // An implied amount comes from the relation. The written
+            // unit keeps its own span in the same quantity.
+            number.span = span;
+        }
         let reference = self.reference(span, value.whole_day)?;
 
         self.moment_operation(

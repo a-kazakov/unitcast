@@ -302,7 +302,7 @@ impl Reader<'_> {
     }
     // A relation followed by two named zones introduces the source. With
     // only a single zone it usually introduces a conversion instead.
-    fn clock_zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
+    fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
         if self.has(|p| matches!(p, Production::Target))
             && self.get(1).is_some_and(|w| w.alt.zone.is_some())
             && self.get(2).is_some_and(|w| {
@@ -320,6 +320,7 @@ impl Reader<'_> {
         }
 
         let zone = self.zone(iso)?;
+        let last = self.previous();
         if zone.is_some()
             && self.has(|r| matches!(r, CurrentMoment))
             && self
@@ -338,7 +339,7 @@ impl Reader<'_> {
             self.step();
         }
 
-        Ok(zone)
+        Ok((zone, last))
     }
     pub fn clock_value(&mut self, iso: bool) -> Result<Option<Value>> {
         if self.word().is_none() {
@@ -505,8 +506,8 @@ impl Reader<'_> {
             }
             _ => false,
         });
-        let zone = self.clock_zone(timestamp)?;
-        let span = self.from(start);
+        let (zone, last) = self.clock_zone(timestamp)?;
+        let span = start.union(last);
         let clock_span = if explicit_target { literal } else { span };
         if invalid_half_day {
             return Err(error(Reason::InvalidNumber, clock_span));
@@ -664,7 +665,7 @@ impl Reader<'_> {
         }
         let time =
             clock(hour, minute, second).ok_or_else(|| error(Reason::InvalidNumber, clock_span))?;
-        let mut value = Value::new(Expr::Time(time, zone), span, Shape::of(Kind::Time));
+        let mut value = Value::new(Expr::Time(time, zone), clock_span, Shape::of(Kind::Time));
         let repeated_suffix = suffix.is_some()
             && colon
             && saved
