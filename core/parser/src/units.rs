@@ -328,14 +328,16 @@ impl<'a> Reader<'a> {
     pub fn next_target(&self) -> bool {
         self.reciprocal_target(1)
             || self.get(1).is_none_or(|w| {
-                w.alt.unit.is_some_and(|id| {
-                    !self
-                        .parser
-                        .data
-                        .spellings
-                        .get(id)
-                        .is_some_and(|u| u.written_before && self.prefix_amount(2))
-                }) || w.alt.zone.is_some()
+                w.token.text == ")"
+                    || w.alt.unit.is_some_and(|id| {
+                        !self
+                            .parser
+                            .data
+                            .spellings
+                            .get(id)
+                            .is_some_and(|u| u.written_before && self.prefix_amount(2))
+                    })
+                    || w.alt.zone.is_some()
                     || w.alt.has(|r| {
                         matches!(
                             r,

@@ -31,7 +31,7 @@ fn short_numbers(node: &Node) -> bool {
 }
 
 impl Reader<'_> {
-    fn at_start(&self) -> bool {
+    pub(super) fn at_start(&self) -> bool {
         self.at == 0
             || self
                 .at

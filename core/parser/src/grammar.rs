@@ -520,8 +520,9 @@ impl<'a> Reader<'a> {
             if min <= PHRASE
                 && left.kind() == Kind::Percent
                 && self.has(|p| matches!(p, OptionalDecrease))
-                && (self.get(1).is_none()
-                    || (self.unit_after(1).is_some() && self.get(2).is_none()))
+                && (self.get(1).is_none_or(|t| t.token.text == ")")
+                    || (self.unit_after(1).is_some()
+                        && self.get(2).is_none_or(|t| t.token.text == ")")))
                 && start
                     .checked_sub(1)
                     .and_then(|i| self.words.get(i))
@@ -1312,7 +1313,8 @@ impl<'a> Reader<'a> {
                 && self.target_start(false)
             {
                 // Only a final target can omit its conversion word.
-                // A target marked on the unit itself is explicit.
+                // A case ending can be part of the name or a separate
+                // particle between the destination and a closing bracket.
                 let marked = self.has(|r| matches!(r, TargetForm));
                 let start = self.span();
                 left = self.target(left, false)?;
@@ -1322,7 +1324,9 @@ impl<'a> Reader<'a> {
                 if self.token().is_some_and(|t| t.value().is_some()) {
                     return Err(self.failure(Reason::MissingOperator));
                 }
-                if self.word().is_some() && !(marked && self.is(")")) {
+                if let Some(next) = self.word()
+                    && !(self.is(")") && (marked || next.skipped_word))
+                {
                     return Err(error(Reason::Syntax, start));
                 }
                 continue;
@@ -1379,7 +1383,7 @@ impl<'a> Reader<'a> {
         let total =
             !leading && term.shape.rate() && self.has(|p| matches!(p, Lasting | LeadingRate));
         let divisor = self.is("/") || !term.plain() && self.has(|p| matches!(p, JoinUnits));
-        let ratio = self.has(|p| matches!(p, WholeSums));
+        let ratio = (term.plain() || !leading) && self.has(|p| matches!(p, WholeSums));
         let rate = (divisor || ratio) && (leading || connector.has(|p| matches!(p, Lasting)));
         if !(total || rate) {
             return None;
@@ -1394,6 +1398,7 @@ impl<'a> Reader<'a> {
         probe.at = self.at;
         probe.depth = self.depth.saturating_add(1);
         probe.probing_rate = true;
+        probe.alternate_scope = self.alternate_scope;
         let rate = probe
             .continue_expression(start, term.clone(), PRODUCT, divisor)
             .ok()?;
@@ -1520,7 +1525,7 @@ impl<'a> Reader<'a> {
         }
         if self.operator() == Some(Operator::Subtract)
             && !self.has(|p| matches!(p, DecreasePrefix))
-            && (self.at != 0 || !self.has(|p| matches!(p, LeadingRate)))
+            && (!self.at_start() || !self.has(|p| matches!(p, LeadingRate)))
         {
             self.step();
             return self.expression(UNARY)?.negate(span).map_err(|mut e| {
@@ -1561,7 +1566,7 @@ impl<'a> Reader<'a> {
         {
             return self.postfix(value);
         }
-        if self.at == 0 && self.has(|r| matches!(r, LeadingRate)) {
+        if self.at_start() && self.has(|r| matches!(r, LeadingRate)) {
             self.step();
             let rate = self.expression(JOIN)?;
             if rate.each {
