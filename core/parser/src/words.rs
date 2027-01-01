@@ -1226,9 +1226,24 @@ impl Parser {
                 && next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some());
             // A written sign separates a sum. Prefer a compatible unit
             // over reading the preceding word as a second sign.
-            let before_sign = before
-                && next.is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"))
+            let before_sign = next.is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"))
                 && options.iter().any(|a| a.unit.is_some());
+            if before_sign
+                && terms.last().is_some_and(|t| {
+                    t.token.text == "/"
+                        || t.options
+                            .iter()
+                            .any(|a| a.has(|p| matches!(p, Production::JoinUnits)))
+                })
+            {
+                // A sign closes the written denominator. Treating its
+                // unit as another sign would erase the whole divisor.
+                options.retain(|a| {
+                    !a.uses
+                        .iter()
+                        .any(|s| matches!(s, Sense::Operator(Operator::Add | Operator::Subtract)))
+                });
+            }
             let attached_constant = before
                 && !phrase.token.space
                 && options
@@ -1243,7 +1258,8 @@ impl Parser {
                 if counted && option.has(|r| matches!(r, Production::AmountEach)) {
                     option.cost = option.cost.saturating_add(2000);
                 }
-                if before_sign
+                if before
+                    && before_sign
                     && (option.roles().next().is_some()
                         || option.uses.iter().any(|s| {
                             matches!(s, Sense::Operator(Operator::Add | Operator::Subtract))

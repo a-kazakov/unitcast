@@ -217,6 +217,26 @@ fn the_word_for_subtraction_does_not_replace_an_angle_unit_before_a_plus_sign() 
 }
 
 #[test]
+fn a_divisor_before_a_sign_cannot_negate_the_following_amount() {
+    for languages in [["en", "af"], ["af", "en"]] {
+        let e = engine(&languages, "en");
+        let r = request("en");
+        for text in ["5 L/min + 5 L", "5 kg/min - 10 kg", "5 L per min + 5 L"] {
+            assert_eq!(
+                e.answer(text, &r).error.map(|e| e.reason),
+                Some(unitcast::Reason::IncompatibleUnits),
+                "{languages:?} {text}"
+            );
+        }
+        assert_eq!(
+            e.answer("5 L/min + 5 L/min", &r).answers[0].text,
+            "10 L/min"
+        );
+        assert_eq!(e.answer("5 / minus +5", &r).answers[0].number, "−1");
+    }
+}
+
+#[test]
 fn a_compound_spelling_can_teach_a_language_without_changing_its_operands() {
     let r = request("en");
     for (language, text, expected) in [
