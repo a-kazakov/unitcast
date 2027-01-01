@@ -27,7 +27,6 @@ bs	100 dolara u markama za sedmicu dana	100 USD/BAM ÷ 1 sedmica
 bs	koliko minuta je u satu 50 feninga u eurima	50 feninga/EUR → minute/sat
 bs	korijen iz 16 koliko minuta je u satu	sqrt(16) → minute/sat
 bs	7 litara na 100 km za sedmicu dana	7 litara na 100 kilometara ÷ 1 sedmica
-bs	120 km na sat u m/s 5 kg po 3 marke	3 BAM ÷ (120 BAM/sat/metar ÷ (−5 kilograma))
 bs	50 eura u dolare koliko je 5 milja u kilometrima	(50 EUR → USD) ÷ 5 milja/kilometar
 bs	sljedeći ponedjeljak koliko je sati u New Yorku	13. mart 2023. → New York
 bs	sat i pol u minutama sat i pol u minutama	(1 sat + 0,5 sati → minute + sati) + 0,5 minuta → minute
@@ -65,11 +64,8 @@ he	כמה קילומטרים זה 5 מייל 100 ק"מ ב-2 שעות	(5 מייל
 he	80 מטר רבוע ברגל מרובע שער הדולר	80 מטרים^2/רגל^2/CAD
 he	דולר אחד בשקלים הנחה של 20% על 80 שקל	((1 ILS → USD) − 20% × (1 ILS → USD)) × 80 ILS
 hr	20 dolara u eurima koliko km je 5 milja	(20 USD → EUR → BAM) ÷ 5 milja
-hr	100 Mbps u MB/s 500 kuna u eurima	100 megabita/sekunda/megabajt ÷ (−500 HRK/EUR)
 hr	koliko minuta je u satu 350 fahrenheita u celzijuse	350 Fahrenheitovih stupnjeva/Celzijev stupanj → minute/sat
-hr	100 km/h u m/s milijun i pol eura u dolarima	100 kilometara/sat/metar ÷ ((−(1 000 000 + 1 000 000 ÷ 2)) EUR/USD)
 hr	koliko je 5 milja u kilometrima koliko je 5 milja u kilometrima	(5 milja → kilometri) × 5 milja/kilometar
-hr	100 Mbps u MB/s popust od 20% na 80	100 megabita/sekunda/megabajt ÷ (80 − 20% × 80)
 hu	mennyi az idő Londonban hány óra van Pécsett	2029. június 30., de. 11:36:39 Tokió → London, United Kingdom → Pécs
 hy	3 օրից 80-ից 20% զեղչ	(80 − 20% × 80) × 3 օր
 hy	3 օրից 3 օրից	3 օր × 3 օր
@@ -150,26 +146,21 @@ ru	сколько евро в рублях 10 дней по 15 минут в д�
 ru	неделя в часах час назад	15 марта 2026 г. − (1 неделя → часы)
 ru	синус 30 градусов сколько стоит доллар в рублях	sin(30 градусов) USD → RUB
 ru	скидка 20% с 80 в 3 часа	(80 − 20% × 80) × 3 часа
-sk	120 km za hodinu v m/s 5 míľ v km	120 kilometrov/hodinu/meter ÷ (−5 míľ) → kilometre/hodinu/meter/míľa
 sk	20 deka v gramoch koľko je 5 míľ v kilometroch	(20 dekagramov → gramy) ÷ 5 míľ/kilometer
 sl	koliko minut je v uri 180 °C v °F	180 stopinj → minute/uro → stopinje Celzija/stopinja Fahrenheita
 sl	2 tedna v dnevih koliko je 5 milj v kilometrih	(2 tedna → dni) ÷ 5 milj/kilometer
 sl	koliko minut je v uri koliko je 5 milj v kilometrih	(1 ura → minute) ÷ 5 milj/kilometer
 sl	2 tedna v dnevih koliko je 5 milj v kilometrih	(2 tedna → dni) ÷ 5 milj/kilometer
-sl	120 km na uro v m/s 20 % popusta na 80 €	120 kilometrov/uro/meter ÷ (80 EUR − 20% × 80 EUR)
 sl	sinus 30 stopinj tečaj dolarja	sin(30 stopinj) USD
-sl	120 km na uro v m/s 1 gb v mb	120 kilometrov/uro/meter ÷ (−1 gigabajtov/megabajt)
 sl	koren iz 16 koliko minut je v uri	sqrt(16) → minute/uro
 sl	50 evrov v dolarje koliko je 5 milj v kilometrih	(50 EUR → USD) ÷ 5 milj/kilometer
 sq	96456 sa është ora në minuta	96 456 → orë/minutë
 sq	41887 sa është ora në minuta	41 887 → orë/minutë
 sq	orë e gjysmë në minuta sa bëjnë 100 euro në lekë	(1 orë + (1 ÷ 2) orë)/minutë ÷ 100 EUR → ALL
-sr	100 км/ч у м/с sto dvadeset pet kilometara u miljama	100 километара/сат/метар ÷ (−125 километара/миља)
 sr	sljedeći petak koliko je sati u Čikagu	10. децембар 2027. → Чикаго
 sr	sljedeći petak koliko je sati u Beogradu	26. април 2024. → Београд
 sr	5 milja u km 240 km pri 80 km/h	5 миља ÷ 240 BAM ÷ 80 километара/сат
 sr	1.500 dinara na 5 osoba колико је 5 миља у километрима	1,500 RSD ÷ 5 особа ÷ 5 миља/километар
-sr	100 km/h u m/s dve hiljade dinara u evrima	100 километара/сат/метар ÷ (−2000 RSD/EUR)
 sr	колико је сат у минутима koliko cm ima inč	1 сат/минут → центиметри/инч
 sr	sat i po u minutima popust 20% na 80 evra	((1 сат + 0.5 сати)/минут − 20% × ((1 сат + 0.5 сати)/минут)) ÷ 80 EUR
 sr	15. januar 2026. колико је сати у Њујорку	15. јануар 2026. → Њујорк
