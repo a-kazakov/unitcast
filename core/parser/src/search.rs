@@ -89,6 +89,7 @@ impl Parser {
         let plan = Plan::new(self, s, q);
         let mut best: Option<(i32, Parsed)> = None;
         let mut menus = BTreeMap::<Span, BTreeSet<Reading>>::new();
+        let mut meanings = BTreeMap::<(Span, Reading), (i32, Node)>::new();
         let mut failure = None;
         let mut selected = vec![0usize; plan.radices.len()];
         for _ in 0..plan.limit {
@@ -136,7 +137,13 @@ impl Parser {
             match reader.finish() {
                 Ok((tree, penalty, angles)) => {
                     cost = cost.saturating_add(penalty);
-                    for (term, _, group) in &choices {
+                    for (term, reading, group) in &choices {
+                        if matches!(reading, Reading::Word(_)) {
+                            let key = (term.token.span, (*reading).clone());
+                            if meanings.get(&key).is_none_or(|(prior, _)| *prior > cost) {
+                                meanings.insert(key, (cost, tree.clone()));
+                            }
+                        }
                         let live = menus.entry(term.token.span).or_default();
                         live.extend(
                             group
@@ -147,7 +154,7 @@ impl Parser {
                     if forced && best.as_ref().is_none_or(|(prior, _)| cost < *prior) {
                         let mut ambiguous_words = angles;
                         for (term, reading, _) in choices {
-                            let options = term.options();
+                            let options = term.options(reading);
                             if options.len() > 1 {
                                 ambiguous_words.push(AmbiguousWord {
                                     span: term.token.span,
@@ -187,6 +194,14 @@ impl Parser {
                 word.options
                     .retain(|r| alive.contains(r) || r == &word.selected)
             }
+            // Two languages can assign different roles to a word yet use
+            // exactly the same one here. Offer only distinct expressions.
+            word.options.retain(|r| {
+                r == &word.selected
+                    || meanings
+                        .get(&(word.span, r.clone()))
+                        .is_none_or(|(_, tree)| !tree.same_meaning(&parsed.tree))
+            });
         }
         parsed.ambiguous_words.retain(|w| w.options.len() > 1);
         parsed.ambiguous_words.sort_by_key(|word| word.span);
@@ -277,7 +292,10 @@ impl Plan {
     fn new(parser: &Parser, s: &Sentence, q: &Query) -> Self {
         let mut radices = Vec::new();
         let mut slots = Vec::new();
-        let limit = (20_000usize / s.terms.len().max(1)).min(512);
+        let limit = 20_000usize
+            .checked_div(s.terms.len())
+            .unwrap_or(512)
+            .min(512);
         let mut total = 1usize;
         // A smaller denomination may determine which standard the preceding
         // word belongs to. Such a standard must get its own attempt.
@@ -426,10 +444,22 @@ impl Term {
             .iter()
             .position(|a| a.reading.as_ref() == Some(wanted))
     }
-    fn options(&self) -> Vec<Reading> {
+    fn options(&self, selected: &Reading) -> Vec<Reading> {
+        // A language's grammatical reading represents all its roles in
+        // this position. Only another language that knows it solely as
+        // a unit can introduce a competing unit reading.
+        let word_languages = self
+            .options
+            .iter()
+            .filter(|a| matches!(a.reading, Some(Reading::Word(_))))
+            .flat_map(|a| a.languages.iter().cloned())
+            .collect::<BTreeSet<_>>();
         let mut list = Vec::new();
         for option in &self.options {
             if let Some(r) = &option.reading
+                && !(matches!(selected, Reading::Word(_))
+                    && option.unit.is_some()
+                    && option.languages.is_subset(&word_languages))
                 && !list.contains(r)
             {
                 list.push(r.clone())
