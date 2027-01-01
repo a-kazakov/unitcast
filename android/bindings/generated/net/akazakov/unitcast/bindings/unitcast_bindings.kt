@@ -759,9 +759,13 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_unitcast_bindings_checksum_func_languages(
     ): Int
+    external fun uniffi_unitcast_bindings_checksum_func_ranked_scores(
+    ): Int
     external fun uniffi_unitcast_bindings_checksum_func_read_rates(
     ): Int
     external fun uniffi_unitcast_bindings_checksum_func_reader(
+    ): Int
+    external fun uniffi_unitcast_bindings_checksum_func_update_scores(
     ): Int
     external fun uniffi_unitcast_bindings_checksum_func_zone_data_version(
     ): Int
@@ -809,9 +813,13 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_unitcast_bindings_fn_func_languages(uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
+    external fun uniffi_unitcast_bindings_fn_func_ranked_scores(`stored`: RustBuffer.ByValue,`nowMs`: Long,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
     external fun uniffi_unitcast_bindings_fn_func_read_rates(`feed`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
     external fun uniffi_unitcast_bindings_fn_func_reader(`active`: RustBuffer.ByValue,`shown`: RustBuffer.ByValue,`zones`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_unitcast_bindings_fn_func_update_scores(`stored`: RustBuffer.ByValue,`added`: RustBuffer.ByValue,`removed`: RustBuffer.ByValue,`nowMs`: Long,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
     external fun uniffi_unitcast_bindings_fn_func_zone_data_version(uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
@@ -940,10 +948,16 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_unitcast_bindings_checksum_func_languages() and 0xFFFF) != 27865) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_unitcast_bindings_checksum_func_ranked_scores() and 0xFFFF) != 58840) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_unitcast_bindings_checksum_func_read_rates() and 0xFFFF) != 13445) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_unitcast_bindings_checksum_func_reader() and 0xFFFF) != 62924) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_unitcast_bindings_checksum_func_update_scores() and 0xFFFF) != 3054) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_unitcast_bindings_checksum_func_zone_data_version() and 0xFFFF) != 6148) {
@@ -1186,6 +1200,29 @@ public object FfiConverterLong: FfiConverter<Long, Long> {
 
     override fun write(value: Long, buf: ByteBuffer) {
         buf.putLong(value)
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterDouble: FfiConverter<Double, Double> {
+    override fun lift(value: Double): Double {
+        return value
+    }
+
+    override fun read(buf: ByteBuffer): Double {
+        return buf.getDouble()
+    }
+
+    override fun lower(value: Double): Double {
+        return value
+    }
+
+    override fun allocationSize(value: Double) = 8UL
+
+    override fun write(value: Double, buf: ByteBuffer) {
+        buf.putDouble(value)
     }
 }
 
@@ -2518,6 +2555,47 @@ public object FfiConverterTypeRow: FfiConverterRustBuffer<Row> {
 
 
 
+/**
+ * A sequence preserves the order of equal scores across the language boundary.
+ */
+data class ScoredKey (
+    var `key`: kotlin.String
+    , 
+    var `score`: kotlin.Double
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeScoredKey: FfiConverterRustBuffer<ScoredKey> {
+    override fun read(buf: ByteBuffer): ScoredKey {
+        return ScoredKey(
+            FfiConverterString.read(buf),
+            FfiConverterDouble.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ScoredKey) = (
+            FfiConverterString.allocationSize(value.`key`) +
+            FfiConverterDouble.allocationSize(value.`score`)
+    )
+
+    override fun write(value: ScoredKey, buf: ByteBuffer) {
+            FfiConverterString.write(value.`key`, buf)
+            FfiConverterDouble.write(value.`score`, buf)
+    }
+}
+
+
+
 data class Segment (
     var `source`: Span
     , 
@@ -3153,6 +3231,34 @@ public object FfiConverterSequenceTypeRow: FfiConverterRustBuffer<List<Row>> {
 /**
  * @suppress
  */
+public object FfiConverterSequenceTypeScoredKey: FfiConverterRustBuffer<List<ScoredKey>> {
+    override fun read(buf: ByteBuffer): List<ScoredKey> {
+        val len = buf.getInt()
+        return List<ScoredKey>(len) {
+            FfiConverterTypeScoredKey.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<ScoredKey>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeScoredKey.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<ScoredKey>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeScoredKey.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceTypeSegment: FfiConverterRustBuffer<List<Segment>> {
     override fun read(buf: ByteBuffer): List<Segment> {
         val len = buf.getInt()
@@ -3261,6 +3367,18 @@ public object FfiConverterMapStringString: FfiConverterRustBuffer<Map<kotlin.Str
     )
     }
     
+ fun `rankedScores`(`stored`: kotlin.String, `nowMs`: kotlin.Long): List<ScoredKey> {
+            return FfiConverterSequenceTypeScoredKey.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_unitcast_bindings_fn_func_ranked_scores(
+    
+        
+        FfiConverterString.lower(`stored`),
+        FfiConverterLong.lower(`nowMs`),_status)
+}
+    )
+    }
+    
  fun `readRates`(`feed`: kotlin.String): RateTable? {
             return FfiConverterOptionalTypeRateTable.lift(
     uniffiRustCall() { _status ->
@@ -3281,6 +3399,23 @@ public object FfiConverterMapStringString: FfiConverterRustBuffer<Map<kotlin.Str
         FfiConverterSequenceString.lower(`active`),
         FfiConverterString.lower(`shown`),
         FfiConverterOptionalTypeZoneData.lower(`zones`),_status)
+}
+    )
+    }
+    
+
+        /**
+         * Apply a single edit to the latest stored scores inside the platform transaction.
+         */ fun `updateScores`(`stored`: kotlin.String, `added`: List<kotlin.String>, `removed`: List<kotlin.String>, `nowMs`: kotlin.Long): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_unitcast_bindings_fn_func_update_scores(
+    
+        
+        FfiConverterString.lower(`stored`),
+        FfiConverterSequenceString.lower(`added`),
+        FfiConverterSequenceString.lower(`removed`),
+        FfiConverterLong.lower(`nowMs`),_status)
 }
     )
     }

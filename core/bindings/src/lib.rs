@@ -155,3 +155,43 @@ impl Reader {
 pub fn zone_data_version() -> Option<String> {
     unitcast::BundledZones::version().map(str::to_owned)
 }
+
+/// A sequence preserves the order of equal scores across the language boundary.
+#[derive(uniffi::Record)]
+pub struct ScoredKey {
+    pub key: String,
+    pub score: f64,
+}
+
+#[uniffi::export]
+pub fn ranked_scores(stored: String, now_ms: i64) -> Vec<ScoredKey> {
+    catch_unwind(|| {
+        Scores::decode(&stored)
+            .ranked(now_ms)
+            .into_iter()
+            .map(|(key, score)| ScoredKey {
+                key: key.to_owned(),
+                score,
+            })
+            .collect()
+    })
+    .unwrap_or_default()
+}
+
+/// Apply a single edit to the latest stored scores inside the platform transaction.
+#[uniffi::export]
+pub fn update_scores(
+    stored: String,
+    added: Vec<String>,
+    removed: Vec<String>,
+    now_ms: i64,
+) -> String {
+    catch_unwind(|| {
+        let added: Vec<_> = added.iter().map(String::as_str).collect();
+        let removed: Vec<_> = removed.iter().map(String::as_str).collect();
+        Scores::decode(&stored)
+            .after(&added, &removed, now_ms)
+            .encode()
+    })
+    .unwrap_or(stored)
+}

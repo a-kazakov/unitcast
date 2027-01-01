@@ -6,6 +6,18 @@ import org.junit.jupiter.api.Test
 import java.io.File
 
 class ReaderTest {
+    @Test
+    fun installedScoresKeepTheirOrderAndTimestamps() {
+        val stored = "2.0\t0\tfirst\n1.0\t0\tsecond"
+        val week = 604_800_000L
+        assertEquals(listOf("first", "second"), rankedScores(stored, week).map { it.key })
+        assertEquals(1.0, rankedScores(stored, week).first().score)
+        assertEquals(
+            "1.5\t604800000\tsecond\n2.0\t0\tfirst",
+            updateScores(stored, listOf("second"), emptyList(), week),
+        )
+    }
+
     private val feed = File(System.getProperty("unitcast.rates")).readText()
 
     private fun context(picks: List<String> = emptyList()) = Context(

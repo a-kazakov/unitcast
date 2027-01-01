@@ -57,3 +57,14 @@ fn invalid_context_is_a_normal_error() {
     );
     assert_eq!(e.answer("3 + 4".into(), fixture()).answers[0].text, "7");
 }
+
+#[test]
+fn update_installed_scores_in_place() {
+    let stored = "2.0\t0\tfirst\ninvalid\n1.0\t0\tsecond".to_owned();
+    let now = 604_800_000;
+    let ranked = ranked_scores(stored.clone(), now);
+    assert_eq!(ranked[0].key, "first");
+    assert_eq!(ranked[0].score, 1.0);
+    let next = update_scores(stored, vec!["second".into()], vec!["first".into()], now);
+    assert_eq!(next, "1.5\t604800000\tsecond");
+}
