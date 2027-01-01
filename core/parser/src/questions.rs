@@ -72,7 +72,17 @@ impl Reader<'_> {
         let start = self.span();
         let asking = self.has(|r| matches!(r, UnitQuestion))
             && self.has(|r| matches!(r, Production::Target));
-        if asking && self.at != 0 {
+        // A range can start a group with a question naming its unit.
+        let grouped_range = asking
+            && self
+                .at
+                .checked_sub(1)
+                .and_then(|i| self.words.get(i))
+                .is_some_and(|opening| opening.token.text == "(")
+            && self
+                .get(2)
+                .is_some_and(|w| w.alt.has(|p| matches!(p, RangeStart)));
+        if asking && self.at != 0 && !grouped_range {
             return Err(self.failure(Reason::Syntax));
         }
         if asking
@@ -112,6 +122,7 @@ impl Reader<'_> {
         // Only the first phrase can ask a question with a leading
         // target. An ordinary conversion after a value can be grouped.
         if self.at != 0
+            && !grouped_range
             && (explicit
                 || separator.token.text == "/"
                 || range
