@@ -1,5 +1,11 @@
 use crate::weights;
-use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
+use crate::{
+    algebra::*,
+    grammar::{ClockReading, Reader},
+    lexicon::Sense,
+    search::Result,
+    *,
+};
 use Production::*;
 use unitcast_number::{One, integer};
 pub(crate) struct Written {
@@ -786,9 +792,17 @@ impl<'a> Reader<'a> {
         span: Span,
     ) -> Result<Value> {
         let shape = match &mut target {
-            crate::Target::Zone(_) | crate::Target::Timestamp | crate::Target::Day(_)
-                if value.moment() =>
-            {
+            crate::Target::Zone(_) | crate::Target::Timestamp | crate::Target::Day(_) => {
+                if !value.moment() {
+                    // A moment target needs the whole chain of shifts,
+                    // including any clocks in earlier parentheses.
+                    if let Some(first) = self.shift_start
+                        && self.clocks != ClockReading::Shifted
+                    {
+                        self.clocks = ClockReading::Ambiguous(first);
+                    }
+                    return Err(incompatible(span));
+                }
                 if value.kind() == Kind::Time {
                     value = self.resolve_time(value)?
                 }

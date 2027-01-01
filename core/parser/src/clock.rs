@@ -737,12 +737,7 @@ impl Reader<'_> {
         if open && !day_adjacent {
             value.clock_seconds = Some(Box::new(seconds.unwrap_or_default()));
         }
-        if ambiguous
-            && matches!(
-                self.clocks,
-                ClockReading::Moment | ClockReading::Endpoint(_)
-            )
-        {
+        if ambiguous && self.clocks == ClockReading::Moment {
             self.clocks = ClockReading::Ambiguous(start.start);
         }
         // With a place already named before the clock, the place

@@ -26,13 +26,14 @@ impl WordAt<'_> {
 pub(super) enum ClockReading {
     Moment,
     Ambiguous(usize),
-    Endpoint(usize),
     ElapsedFrom(usize),
     Shifted,
 }
 
 pub(crate) struct Reader<'a> {
     pub(super) clocks: ClockReading,
+    /// First possible duration in a chain that can shift a moment.
+    pub(super) shift_start: Option<usize>,
     pub parser: &'a Parser,
     pub query: &'a Query,
     pub words: Vec<WordAt<'a>>,
@@ -53,6 +54,7 @@ impl<'a> Reader<'a> {
     pub fn new(parser: &'a Parser, query: &'a Query, words: Vec<WordAt<'a>>) -> Self {
         Self {
             clocks: ClockReading::Moment,
+            shift_start: None,
             parser,
             query,
             words,
@@ -139,7 +141,7 @@ impl<'a> Reader<'a> {
         }
         // A bare clock can measure elapsed time. Only retry if one
         // was actually read and the enclosing expression failed.
-        if let ClockReading::Ambiguous(start) | ClockReading::Endpoint(start) = self.clocks {
+        if let ClockReading::Ambiguous(start) = self.clocks {
             let mut other = Self::new(self.parser, self.query, self.words.clone());
             other.clocks = ClockReading::ElapsedFrom(start);
             if let Ok(result) = other.read_sentence() {

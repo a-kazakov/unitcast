@@ -213,7 +213,8 @@ impl Reader<'_> {
         let elapsed = operator == Operator::Subtract && left.shape.dim == duration
             || matches!(operator, Operator::Add | Operator::Subtract)
                 && left.moment()
-                && self.zone_follows();
+                && (self.zone_follows()
+                    || matches!(self.clocks, ClockReading::ElapsedFrom(first) if first <= right.span().start));
         if elapsed
             && let Expr::Time(time, None) = &right.node.kind
             && let Some(seconds) = right.clock_seconds.take()
@@ -233,17 +234,15 @@ impl Reader<'_> {
             return Err(incompatible(span));
         }
         let shape = if operator == Operator::Subtract && left.moment() && right.moment() {
-            // A bare endpoint can still shift a known moment if the
-            // destination requires one. A later clock in a break has
-            // priority so that retrying leaves this interval intact.
+            // A later break can still contain ambiguous clock fields.
+            // Keep this interval intact unless a target requires a moment.
             if let ClockReading::Ambiguous(first) = self.clocks
                 && (span.start..span.end).contains(&first)
             {
-                self.clocks = if (right.span().start..right.span().end).contains(&first) {
-                    ClockReading::Endpoint(first)
-                } else {
-                    ClockReading::Moment
-                };
+                self.clocks = ClockReading::Moment;
+            }
+            if right.span().start > left.span().start {
+                self.shift_start.get_or_insert(right.span().start);
             }
             if left.inferred == Some(Inferred::Year) && right.inferred == Some(Inferred::Year) {
                 align_years(&mut right.node.kind, &mut left.node.kind)
