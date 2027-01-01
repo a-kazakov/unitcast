@@ -12,5 +12,5 @@ now over 3 zorks	IncompatibleUnits: now over 3 zorks
 1 zork over arcsine(1) over 2 zorks	2 zorks ÷ (1 zork ÷ arcsine(1))
 3 zorks over 5 blips/zork for 2 zorks	3 zorks ÷ (5 blips/zork × 2 zorks)
 (¤5 + 3 froblings)/zork * FRB/zork	IncompatibleUnits: (¤5 + 3 froblings)/zork * FRB/zork
-2 over 2 * 1/3 per 20 FRB	2 ÷ (2 × (1 ÷ 3) ÷ 20 FRB)
-3 zorklets over (1 FRB + 2 FRB)/zork per 1.5 zorks	3 zorklets ÷ ((1 FRB + 2 FRB)/zork × 1.5 zorks)
+2 over 2 * 1/3 per 20 FRB	2 ÷ 2 × (1 ÷ 3) ÷ 20 FRB
+3 zorklets over (1 FRB + 2 FRB)/zork per 1.5 zorks	(3 zorklets ÷ (1 FRB + 2 FRB))/zork × 1.5 zorks
