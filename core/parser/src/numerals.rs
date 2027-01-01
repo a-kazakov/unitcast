@@ -201,6 +201,8 @@ impl Reader<'_> {
                 (n.kind, n.value.clone())
             } else if let Some(digits) = w.token.value()
                 && matches!(previous, Some(K::Scale | K::Hundred | K::Myriad))
+                && !conjunction
+                && digits < &last_multiple
             {
                 (K::Unit, digits.clone())
             } else {

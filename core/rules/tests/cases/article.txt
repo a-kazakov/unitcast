@@ -13,3 +13,4 @@ a 3 blips	Syntax: a
 a now	Syntax: a
 3 blips a	Incomplete: a
 3 blips each	Incomplete: each
+5 a 3 blips	Syntax: a

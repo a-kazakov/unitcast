@@ -219,6 +219,9 @@ impl Reader<'_> {
             self.expression(SUM)?
         };
         let units = self.spelled(unit, span, 1);
+        if explicit && !asking && source.plain() {
+            return Err(error(Reason::MissingOperator, source.span()));
+        }
         if explicit && !asking && source.shape.dim != self.parser.shape(&units).dim {
             let one = self.attach(
                 Value::number(Fraction::one(), span),

@@ -7,7 +7,6 @@ pub(super) fn rule() -> Rule {
         .bind("article", ImpliedOne)
         .bind("article", JoinUnits)
         .bind("each", JoinUnits)
-        .bind("article", Infix(PRODUCT, PHRASE, apply))
         .bind("each", Infix(PRODUCT, PHRASE, apply))
 }
 

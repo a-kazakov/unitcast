@@ -354,8 +354,17 @@ impl Reader<'_> {
                     .parser
                     .dimensions
                     .contains(&right.dim.product(&right.dim)),
-            descending,
-            part_available: !l.grouped && left_unit.is_some_and(|u| u.part.is_some()),
+            descending: descending
+                && matches!(
+                    l.node.kind,
+                    Expr::Quantity(..) | Expr::Binary(Operator::Add, ..)
+                ),
+            part_available: !l.grouped
+                && matches!(
+                    l.node.kind,
+                    Expr::Quantity(..) | Expr::Binary(Operator::Add, ..)
+                )
+                && left_unit.is_some_and(|u| u.part.is_some()),
         }
     }
     pub fn attach(
@@ -429,6 +438,25 @@ impl Reader<'_> {
             value.wrap(|n| Expr::PerUnit(n, units), span)
         }
     }
+    pub(crate) fn combined_factors<'b>(
+        sides: impl IntoIterator<Item = (&'b Vec<UnitFactor>, i32)>,
+    ) -> Option<Vec<UnitFactor>> {
+        let mut factors = Vec::<UnitFactor>::new();
+        for (side, sign) in sides {
+            for unit in side {
+                let power = unit.exponent.checked_mul(sign)?;
+                if let Some(prior) = factors.iter_mut().find(|f| f.id == unit.id) {
+                    prior.exponent = prior.exponent.checked_add(power)?;
+                } else {
+                    let mut factor = unit.clone();
+                    factor.exponent = power;
+                    factors.push(factor);
+                }
+            }
+        }
+        factors.retain(|f| f.exponent != 0);
+        Some(factors)
+    }
     /// If each side cancels part of the other, the remaining written
     /// quotient can still measure a later factor. Combine identical units
     /// before cancelling across dimensions.
@@ -449,23 +477,10 @@ impl Reader<'_> {
         {
             return None;
         }
-        let mut factors = Vec::<UnitFactor>::new();
-        for (side, sign) in [
+        let factors = Self::combined_factors([
             (&left.units, 1),
             (&right.units, if divide { -1 } else { 1 }),
-        ] {
-            for unit in side {
-                let power = unit.exponent.checked_mul(sign)?;
-                if let Some(prior) = factors.iter_mut().find(|f| f.id == unit.id) {
-                    prior.exponent = prior.exponent.checked_add(power)?;
-                } else {
-                    let mut factor = unit.clone();
-                    factor.exponent = power;
-                    factors.push(factor);
-                }
-            }
-        }
-        factors.retain(|f| f.exponent != 0);
+        ])?;
         let mut written = self.parser.shape(&factors);
         let required = if divide {
             left.shape.dim.product(&right.shape.dim.inverse())

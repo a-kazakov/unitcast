@@ -111,10 +111,9 @@ impl<'a> Reader<'a> {
         // A colon can also express a duration wherever a time of day
         // makes the expression invalid. Try that reading once.
         if self.words.iter().any(|w| w.token.text == ":")
-            && self
-                .words
-                .iter()
-                .any(|w| w.token.value().is_none() && w.token.text != ":")
+            && !self.words.windows(3).any(|words| {
+                matches!(words, [n, hour, colon] if n.token.value().is_some() && hour.token.value().is_some() && colon.token.text == ":")
+            })
             && !self.words.iter().any(|w| {
                 w.alt.shifted
                     || w.alt
@@ -349,12 +348,28 @@ impl<'a> Reader<'a> {
             }
             if min <= JOIN
                 && left.kind() == Kind::Date
-                && let Some(time) = self.leading_clock(true)?
+                && let Some(time) = self.leading_clock(true).map_err(|mut err| {
+                    if err.reason == Reason::InvalidNumber
+                        && w.alt.has(|r| matches!(r, ClockPrefix))
+                    {
+                        err.span = left.span().union(err.span);
+                    }
+                    err
+                })?
             {
                 left = self.combine_moment(left, time)?;
                 continue;
             }
-            if w.alt.multiple && matches!(left.node.kind, Expr::Convert(..)) && !left.grouped {
+            if w.alt.has(|p| matches!(p, ImpliedOne)) && self.get(1).is_none() {
+                return Err(self.failure(Reason::Incomplete));
+            }
+            if w.alt.multiple
+                && matches!(left.node.kind, Expr::Convert(..))
+                && !left.grouped
+                && !(w.alt.has(|p| matches!(p, Production::Target))
+                    && self.get(1).is_some_and(|n| n.alt.unit.is_some())
+                    && !self.next_target())
+            {
                 return Err(self.failure(Reason::Syntax));
             }
             // A denominator suffix must introduce a numerator, not a
@@ -934,6 +949,13 @@ impl<'a> Reader<'a> {
                 {
                     // A leading denominator is itself the marker for a rate.
                     Action::Multiply
+                } else if w
+                    .alt
+                    .uses
+                    .iter()
+                    .any(|u| matches!(u, Sense::Constant(_) | Sense::Function(_)))
+                {
+                    Action::Skip
                 } else {
                     self.parser
                         .defaults
@@ -1137,6 +1159,9 @@ impl<'a> Reader<'a> {
             });
         }
         if self.operator() == Some(Operator::Add) {
+            if self.as_exponent {
+                return Err(self.failure(Reason::Syntax));
+            }
             self.step();
             return self.expression(UNARY);
         }
@@ -1254,6 +1279,9 @@ impl<'a> Reader<'a> {
         } else if let Some(v) = self.named_value()? {
             v
         } else if self.has(|r| matches!(r, ImpliedOne)) {
+            if after_divisor {
+                return Err(self.failure(Reason::Syntax));
+            }
             self.step();
             if !self.unit_start() {
                 return Err(error(Reason::Syntax, span));
@@ -1263,7 +1291,8 @@ impl<'a> Reader<'a> {
             let before = s.written_before
                 && self.get(1).is_some_and(|w| {
                     w.token.value().is_some()
-                        || matches!(w.token.text.as_str(), "(" | "-" | "+")
+                        || w.token.text == "("
+                        || w.token.text == "-" && self.get(2).is_some_and(|n| !n.space)
                         || w.alt.number_word().is_some()
                         || matches!(w.token.kind, TokenKind::Fraction(..))
                         || w.alt.uses.iter().any(|s| matches!(s, Sense::Function(_)))
@@ -1292,7 +1321,6 @@ impl<'a> Reader<'a> {
                                 matches!(
                                     p,
                                     Production::Target
-                                        | UnitQuestion
                                         | TargetList
                                         | PartSuffix
                                         | UnitFirst
@@ -1302,7 +1330,8 @@ impl<'a> Reader<'a> {
                                 )
                             })
                             || next.token.text == "→"
-                            || next.token.text == "/"
+                            || (next.token.text == "/" || next.alt.has(|p| matches!(p, JoinUnits)))
+                                && self.unit_after(2).is_some()
                     })
             {
                 Value::number(Fraction::one(), span)
@@ -1315,12 +1344,17 @@ impl<'a> Reader<'a> {
             return Err(self.failure(Reason::Syntax));
         };
         let mut implicit = !grouped
+            && prefix.is_none()
             && (matches!(
                 word.token.kind,
                 TokenKind::Fraction(..) | TokenKind::Number(_)
             ) || matches!(value.node.kind, Expr::Number(..) | Expr::Constant(_))
                 || matches!(value.node.kind, Expr::Call(..))
-                    && !word.token.text.chars().any(char::is_alphanumeric));
+                    && (!word.token.text.chars().any(char::is_alphanumeric)
+                        || matches!(
+                            value.node.kind,
+                            Expr::Call(unitcast_number::Function::SquareRoot, ..)
+                        )));
         if grouped && self.is("!") {
             value = self.factorial(value, span)?;
         }
@@ -1328,7 +1362,10 @@ impl<'a> Reader<'a> {
         if self.as_exponent {
             return Ok(value);
         }
-        implicit &= !matches!(value.node.kind, Expr::Binary(Operator::Power, ..));
+        implicit &= !matches!(
+            value.node.kind,
+            Expr::Binary(Operator::Power, ..) | Expr::Factorial(..)
+        );
         while implicit
             && self.word().is_some_and(|w| {
                 w.alt.uses.iter().any(|s| {

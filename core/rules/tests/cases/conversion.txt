@@ -75,3 +75,9 @@ blips/zork in 20 bloops / 2 zorks	20 bloops ÷ 2 zorks → blips/zork
 5 bloops blips * 2	Syntax: blips
 5 zorks in zorklets sine(1)	MissingOperator: sine
 5 zorks in zorklets 2	MissingOperator: 2
+blips in 3	MissingOperator: 3
+blip / 2	Syntax: blip
+blip / 2 zorks	Syntax: blip
+5 glims in ¤3/glim	5 glims × 3 FRB/glim
+5 glims in ¤-3	5 glims ÷ (−3 FRB)
+5 blips / 2 bloops in blorps	5 blips ÷ 2 bloops → blorps/bloop

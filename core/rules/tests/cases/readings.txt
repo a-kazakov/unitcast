@@ -47,3 +47,5 @@ from now to tomorrow	Dudeka 30, 2026 − Dudeka 29, 2026, 9:36 late home
 ¤60/4 zorks	60 FRB ÷ 4 zorks
 ¤2.5 milion/zork	2,500,000 FRB/zork
 5 glims - ¤0 / 1 frobling * 1 glim	5 glims − 0 FRB ÷ 1 frobling × 1 glim
+¤ - 2	Syntax: ¤
+¤ + 2	Syntax: ¤

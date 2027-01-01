@@ -200,6 +200,9 @@ impl Parser {
                     if rest.get(1).is_some_and(|t| {
                         self.joins_units(&folded_key(&first.text))
                             && t.space
+                            && rest.get(..2).is_some_and(|pair| {
+                                self.entries(&folded_key(&key(pair))).next().is_some()
+                            })
                             && phrases
                                 .last()
                                 .is_some_and(|p: &Phrase| p.token.value().is_some())
@@ -919,8 +922,11 @@ impl Parser {
             let infix_roles: BTreeSet<_> = words
                 .iter()
                 .filter_map(|w| {
-                    matches!(w.sense, Sense::Role(Production::Infix(..), _))
-                        .then_some(w.id.as_str())
+                    matches!(
+                        w.sense,
+                        Sense::Role(Production::Infix(..) | Production::JoinUnits, _)
+                    )
+                    .then_some(w.id.as_str())
                 })
                 .collect();
             let another_target = words.iter().any(|w| {

@@ -253,8 +253,17 @@ impl<'a> Reader<'a> {
     pub fn next_target(&self) -> bool {
         self.reciprocal_target(1)
             || self.get(1).is_none_or(|w| {
-                w.alt.unit.is_some()
-                    || w.alt.zone.is_some()
+                w.alt.unit.is_some_and(|id| {
+                    !self.parser.data.spellings.get(id).is_some_and(|u| {
+                        u.written_before
+                            && self.get(2).is_some_and(|n| {
+                                n.token.value().is_some()
+                                    || n.token.text == "("
+                                    || n.alt.uses.iter().any(|u| matches!(u, Sense::Function(_)))
+                                    || n.token.text == "-" && self.get(3).is_some_and(|a| !a.space)
+                            })
+                    })
+                }) || w.alt.zone.is_some()
                     || w.alt.has(|r| {
                         matches!(
                             r,
@@ -620,10 +629,22 @@ impl<'a> Reader<'a> {
                     .above
                     .iter()
                     .fold(Dimension::default(), |d, a| d.product(a));
-                if first.iter().all(|f| f.exponent > 0) && above == shape.dim && !value.plain() {
-                    let single = value.units.iter().filter(|u| u.exponent > 0).count() == 1;
-                    let below: Vec<_> = value
-                        .units
+                if first.iter().all(|f| f.exponent > 0)
+                    && above == shape.dim
+                    && !value.units.is_empty()
+                    && !(value.plain()
+                        && self
+                            .at
+                            .checked_sub(2)
+                            .and_then(|index| self.words.get(index))
+                            .is_some_and(|w| {
+                                w.alt.multiple && w.alt.has(|p| matches!(p, Production::Target))
+                            }))
+                {
+                    let factors = Self::combined_factors([(&value.units, 1)])
+                        .ok_or_else(|| error(Reason::TooComplex, span))?;
+                    let single = factors.iter().filter(|u| u.exponent > 0).count() == 1;
+                    let below: Vec<_> = factors
                         .iter()
                         .filter(|f| {
                             f.exponent < 0
@@ -642,7 +663,9 @@ impl<'a> Reader<'a> {
                     {
                         let base = value.shape.dim.0.len() == 1
                             && value.shape.dim.0.values().all(One::is_one);
-                        let cost = if base && !value.shape.above.contains(&value.shape.dim) {
+                        let cost = if value.plain()
+                            || base && !value.shape.above.contains(&value.shape.dim)
+                        {
                             20_000
                         } else if value.shape.above.iter().any(Dimension::is_none) {
                             2000
@@ -664,7 +687,7 @@ impl<'a> Reader<'a> {
                     self.penalty = self.penalty.saturating_add(2000);
                 }
                 if shape.dim != value.shape.dim {
-                    if shape.dim == value.shape.dim.inverse() {
+                    if entries.len() == 1 && shape.dim == value.shape.dim.inverse() {
                         self.penalty = self.penalty.saturating_add(1500);
                     } else {
                         return Err(incompatible(span));

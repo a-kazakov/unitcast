@@ -5,7 +5,7 @@ pub(super) fn rule() -> Rule {
     Rule::new("than", &[])
         .bind(
             "more-than",
-            Infix(PHRASE, PHRASE, |f| {
+            Infix(PHRASE, UNARY, |f| {
                 if f.left_moment || f.right_moment {
                     Action::Reject
                 } else if f.left_part {
@@ -17,7 +17,7 @@ pub(super) fn rule() -> Rule {
         )
         .bind(
             "less-than",
-            Infix(PHRASE, PHRASE, |f| {
+            Infix(PHRASE, UNARY, |f| {
                 if f.left_moment || f.right_moment {
                     Action::Reject
                 } else if f.left_part {

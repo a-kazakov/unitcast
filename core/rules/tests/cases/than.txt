@@ -8,3 +8,4 @@
 3 zorks more than now	IncompatibleUnits: 3 zorks more than now
 3 more	Incomplete: more
 3 less than	Incomplete: than
+5 more than 10 of 3 blips	(10 + 5) × 3 blips

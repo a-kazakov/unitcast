@@ -64,3 +64,4 @@ du and a duono milion	(2 + 1 ÷ 2) × 1,000,000
 duono a doz blips	(1 ÷ 2 × 12) blips
 2 and a duono blips	(2 + 1 ÷ 2) blips
 3 mylo and a duono	3000 + 1000 ÷ 2
+kvin mylo 2027	MissingOperator: 2027
