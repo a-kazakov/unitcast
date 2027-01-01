@@ -23,10 +23,10 @@ internal class UnitReader(
     conversions: List<ConversionPart>,
 ) {
     private val tokens = state.tokens
-    val joins: UnitJoins = UnitJoins(state, joins, conversions) { names.namesAt(it).isNotEmpty() }
 
     /** Single names of units with their exponents. */
     val powers: UnitPowerReader = UnitPowerReader(state, names)
+    val joins: UnitJoins = UnitJoins(state, joins, conversions) { powers.at(it).isNotEmpty() }
     val numbered: NumberedNames = NumberedNames(tokens, names, powers)
 
     /**

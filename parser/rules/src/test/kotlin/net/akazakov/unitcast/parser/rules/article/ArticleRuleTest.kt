@@ -37,6 +37,8 @@ class ArticleRuleTest {
             "5 blips each 2 zorks / 3 glims" to "5 blips ÷ 2 zorks ÷ 3 glims",
             "5 zorks each 2 blips for 3 zorks" to "3 zorks ÷ (5 zorks ÷ 2 blips)",
             "5 zorks each 2 zorks for 3 zorks" to "5 zorks ÷ 2 zorks × 3 zorks",
+            "5 zorks each 2 zorks for 3 zorklets" to "5 zorks ÷ 2 zorks × 3 zorklets",
+            "5 zorks each 2 zorks / 3 blips" to "5 zorks ÷ 2 zorks ÷ 3 blips",
         )
     }
 
@@ -77,6 +79,7 @@ class ArticleRuleTest {
             "-¤3 each * 5 gizmos" to "5 gizmos × (−3 FRB/gizmo)",
             "¤3 each a zork * 5 gizmos" to "5 gizmos × 3 FRB/zork/gizmo",
             "5 gizmos * 2 zorks each in zorklets" to "5 gizmos × 2 zorks/gizmo → zorklets",
+            "5 gizmos * 2 zorks³ each in cubic zorklets" to "5 gizmos × 2 zorks^3/gizmo → zorklets^3",
             "¤3 each * 5 gizmos + ¤2" to "5 gizmos × 3 FRB/gizmo + 2 FRB",
         )
     }
@@ -102,8 +105,7 @@ class ArticleRuleTest {
             "5 gizmos each ¤3/zork" to "¤",
             "8 zorks each ¤3/zork" to "¤",
         )
-        assertFailures(Reason.Syntax, "¤5 each 2 gizmos" to "gizmos")
-        assertIncompatible("6 blips each 3 blips/2 zorks", "6 blips each 3 blips/zork")
+        assertFailures(Reason.Syntax, "¤5 each 2 gizmos" to "gizmos", "6 blips each 3 blips/zork" to "blips")
     }
 
     private fun assertIncompatible(vararg queries: String) =

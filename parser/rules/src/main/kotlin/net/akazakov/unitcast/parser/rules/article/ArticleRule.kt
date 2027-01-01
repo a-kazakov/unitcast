@@ -1,6 +1,5 @@
 package net.akazakov.unitcast.parser.rules.article
 
-import net.akazakov.unitcast.parser.core.Reason
 import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.rule.ContextRule
 import net.akazakov.unitcast.parser.core.rule.InfixPart
@@ -22,7 +21,6 @@ import net.akazakov.unitcast.parser.core.rule.cancels
 import net.akazakov.unitcast.parser.core.rule.isCounted
 import net.akazakov.unitcast.parser.core.rule.isPrice
 import net.akazakov.unitcast.parser.core.rule.isRate
-import net.akazakov.unitcast.parser.core.rule.isRateOf
 import java.math.BigDecimal
 
 /**
@@ -47,33 +45,18 @@ public object ArticleRule : ContextRule {
             LiteralPart(setOf(article), ::readOne),
             UnitJoinPart(article),
             UnitJoinPart(each, canEnd = true),
-            before(Level.Product, isWhole = true) { context, left, right ->
-                // So that the word does not take only the part before the slash.
-                val isRate = right.isRateOf(left) && !right.type.dimension.isNone
-                val isSplit = isRate && !context.algebra.cancels(left, right)
-                if (isSplit) Outcome.Rejected(Reason.IncompatibleUnits) else null
-            },
-            before(Level.Phrase) { context, left, right ->
+            InfixPart(
+                Trigger.Word(each),
+                Level.Product,
+                right = Level.Phrase,
+                isPossibleAt = { !it.isBeforeArticle() },
+            ) { context, left, right ->
                 if (context.divides(left, right)) context.algebra.cancelOrDivide(left, right) else null
             },
             PostfixPart(each, PostfixLevel.Neighbour) { _, amount, _ ->
                 if (amount.type.kind == ValueType.Kind.Quantity) Outcome.Accepted(amount.forEach()) else null
             },
         )
-
-    /** The word before an amount on its [right] side. */
-    private fun before(
-        right: Level,
-        isWhole: Boolean = false,
-        combine: (RuleContext, Operand, Operand) -> Outcome?,
-    ): RulePart = InfixPart(
-        Trigger.Word(each),
-        Level.Product,
-        right,
-        isWhole,
-        isPossibleAt = { !it.isBeforeArticle() },
-        combine = combine,
-    )
 
     /** In `5 blips each a zork`, the article is the one that divides. */
     private fun LiteralScope.isBeforeArticle(): Boolean = roleAt(start, each)?.let { roleAt(it.end, article) } != null
