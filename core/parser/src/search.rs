@@ -380,7 +380,12 @@ impl Parser {
                                 meanings.insert(key, (cost, Rc::clone(shared)));
                             }
                         }
-                        if known_dimension && written_product(&tree) {
+                        // An alternative that reads the connector as
+                        // division need not cancel a product's divisor.
+                        if known_dimension && written_product(&tree)
+                            || matches!(&tree.kind, Expr::Binary(Operator::Divide, _, amount)
+                                if term.token.span.start >= amount.span.start)
+                        {
                             simple.entry(term.token.span).or_default().extend(
                                 group
                                     .iter()
@@ -490,6 +495,7 @@ impl Parser {
             // If a unit cancels a divisor or gives a known powered
             // dimension, do not suggest readings that break this relation.
             if let Some(known) = simple.get(&word.span)
+                && written_product(&parsed.tree)
                 && known.contains(&word.selected)
                 && matches!(word.selected, Reading::Unit(_))
             {

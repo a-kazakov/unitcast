@@ -953,7 +953,8 @@ impl<'a> Reader<'a> {
                     && (w.alt.has(|p| matches!(p, LeadingRate))
                         || !self.word().is_some_and(|t| t.alt.multiple))
                 {
-                    let single_rate = self.word().is_none()
+                    let single_rate = (self.word().is_none()
+                        || self.target_start(false) && self.get(1).is_none())
                         && self.depth == 1
                         && self
                             .words
