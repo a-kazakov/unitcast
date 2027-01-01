@@ -129,3 +129,16 @@ fn weekday_phrases_and_spelled_years_are_not_relative_intervals() {
         );
     }
 }
+
+#[test]
+fn timestamp_markers_never_enter_the_reading_menu() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    let answer = e.answer("2027-01-01T00:00:00Z in unix", &r);
+    assert_eq!(answer.answers[0].text, "1798761600");
+    assert!(answer.menus.is_empty());
+    let bad = e.answer("2026-12-30T25:00:00Z in Pacific", &r);
+    let error = bad.error.unwrap();
+    assert_eq!(error.reason, unitcast::Reason::InvalidNumber);
+    assert_eq!((error.span.start, error.span.end), (0, 20));
+}

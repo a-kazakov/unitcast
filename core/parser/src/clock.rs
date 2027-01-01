@@ -17,9 +17,16 @@ pub(crate) fn clock(hour: i32, minute: i32, second: i32) -> Option<Time> {
 impl Reader<'_> {
     pub fn zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
         let start = self.span();
+        if self.has(|p| matches!(p, ZoneFirst)) && self.get(1).is_some_and(|w| w.alt.zone.is_some())
+        {
+            self.step()
+        }
         let initial = self.word().and_then(|w| w.alt.zone.clone());
         if initial.is_some() {
-            self.step()
+            self.step();
+            if self.has(|p| matches!(p, ZoneLast)) {
+                self.step()
+            }
         } else if iso && self.has(|p| matches!(p, ZeroOffset)) {
             self.step();
             return Ok(Some(self.parser.data.zones.name_of("+00:00")));
@@ -119,6 +126,17 @@ impl Reader<'_> {
             }
         })
     }
+    /// A written clock prefix also serves as a relation in many languages.
+    /// Try its clock reading before taking an operator or the end of a range.
+    pub fn leading_clock(&mut self) -> Result<Option<Value>> {
+        if self.default(|p| matches!(p, Calendar))
+            && self.has(|p| matches!(p, Meridiem(_) | ClockPrefix | Night))
+        {
+            self.clock_value(false)
+        } else {
+            Ok(None)
+        }
+    }
     pub fn clock_value(&mut self, iso: bool) -> Result<Option<Value>> {
         let Some(word) = self.word() else {
             return Ok(None);
@@ -126,7 +144,8 @@ impl Reader<'_> {
         let start = self.span();
         let saved = self.at;
         let mut before = self.clock_mark();
-        if before.is_some() {
+        let night = self.has(|r| matches!(r, Night));
+        if before.is_some() || night {
             self.step()
         }
         let prefix = self
@@ -189,6 +208,7 @@ impl Reader<'_> {
             && prefix.is_none()
             && suffix.is_none()
             && before.is_none()
+            && !night
             && !self.has(|r| matches!(r, Meridiem(_) | Night))
         {
             self.at = saved;
@@ -216,8 +236,10 @@ impl Reader<'_> {
             before = Some(mark);
             self.step()
         }
-        if self.has(|r| matches!(r, Night)) {
-            self.step();
+        if night || self.has(|r| matches!(r, Night)) {
+            if !night {
+                self.step();
+            }
             before = Some(!(6..12).contains(&hour))
         }
         if let Some(am) = before {
@@ -228,9 +250,6 @@ impl Reader<'_> {
             } else if am && hour > 12 || !am && hour == 0 {
                 return Err(error(Reason::InvalidNumber, self.from(start)));
             }
-        }
-        if self.has(|r| matches!(r, ZoneFirst)) {
-            self.step()
         }
         if self.has(|p| matches!(p, Production::Target))
             && self.get(1).is_some_and(|w| w.alt.zone.is_some())

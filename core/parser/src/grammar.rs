@@ -197,6 +197,13 @@ impl<'a> Reader<'a> {
         let mut left = self.primary()?;
         let mut pending_sides = Vec::new();
         while let Some(w) = self.word() {
+            if min <= JOIN
+                && left.kind() == Kind::Date
+                && let Some(time) = self.leading_clock()?
+            {
+                left = self.combine_moment(left, time)?;
+                continue;
+            }
             if w.alt.multiple && matches!(left.node.kind, Expr::Convert(..)) && !left.grouped {
                 return Err(self.failure(Reason::Syntax));
             }
@@ -244,7 +251,9 @@ impl<'a> Reader<'a> {
             if self.is(",")
                 && left.kind() == Kind::Date
                 && self.get(1).is_some_and(|w| {
-                    w.token.value().is_some() || w.alt.has(|r| matches!(r, ClockHour(_)))
+                    w.token.value().is_some()
+                        || w.alt
+                            .has(|r| matches!(r, ClockHour(_) | ClockPrefix | Meridiem(_) | Night))
                 })
             {
                 self.step();
@@ -367,6 +376,16 @@ impl<'a> Reader<'a> {
                 left = self.per_unit(left, units.list)?;
                 continue;
             }
+            if min <= PRODUCT
+                && !left.plain()
+                && self.unit().is_some_and(|u| {
+                    u.written_after && u.reading.factors.iter().all(|(_, n)| *n < 0)
+                })
+            {
+                let units = self.read_units(false, false)?;
+                left = self.per_unit(left, units.list)?;
+                continue;
+            }
             if min <= PHRASE
                 && w.alt.has(|p| matches!(p, SuffixRelation(_)))
                 && self.get(1).is_some_and(|v| v.token.value().is_some())
@@ -406,6 +425,7 @@ impl<'a> Reader<'a> {
                     && self.unit().is_some()
                     && self.get(1).is_none();
                 if w.alt.multiple
+                    && !(w.alt.has(|r| matches!(r, Lasting)) && left.shape.rate())
                     && !bare_side
                     && self.unit().is_some()
                     && self.get(1).is_none_or(|n| n.token.value().is_none())
@@ -697,6 +717,14 @@ impl<'a> Reader<'a> {
         if self.has(|r| matches!(r, DecreasePrefix)) {
             return self.leading_discount();
         }
+        if let Some(value) = self.leading_clock()? {
+            return self.postfix(value);
+        }
+        if self.has(|r| matches!(r, RelativePrefix(_) | WeekOffset(_) | WeekdayShift(_)))
+            && let Some(value) = self.temporal()?
+        {
+            return self.postfix(value);
+        }
         if self.has(|r| matches!(r, LeadingRate)) {
             self.step();
             let rate = self.expression(JOIN)?;
@@ -723,7 +751,12 @@ impl<'a> Reader<'a> {
             let mut value = self.expression(POWER)?;
             value.shape.kind = Kind::Percent;
             let whole = self.from(span);
-            return value.wrap(Expr::Percent, whole);
+            value = value.wrap(Expr::Percent, whole)?;
+            if self.has(|r| matches!(r, DecreaseSuffix)) {
+                self.step();
+                value.discount = true;
+            }
+            return Ok(value);
         }
         if let Some(value) = self.question()? {
             return Ok(value);
@@ -817,6 +850,9 @@ impl<'a> Reader<'a> {
             ) || matches!(value.node.kind, Expr::Number(..) | Expr::Constant(_))
                 || matches!(value.node.kind, Expr::Call(..))
                     && !word.token.text.chars().any(char::is_alphanumeric));
+        if grouped && self.is("!") {
+            value = self.factorial(value, span)?;
+        }
         value = self.postfix(value)?;
         if self.as_exponent {
             return Ok(value);
@@ -837,8 +873,15 @@ impl<'a> Reader<'a> {
             value = self.binary(Operator::Multiply, value, right)?;
         }
         if let Some(s) = prefix {
-            let units = self.spelled(s, span, 1);
-            value = self.attach(value, units, s.part, &s.reading.count)?;
+            let mut units = self.spelled(s, span, 1);
+            let mut count = s.reading.count.clone();
+            if units.iter().all(|u| u.exponent < 0) && self.unit_start() {
+                let mut following = self.read_units(false, false)?;
+                count = std::ops::Mul::mul(count, following.count);
+                following.list.extend(units);
+                units = following.list;
+            }
+            value = self.attach(value, units, s.part, &count)?;
             value.shifted_prefix = value.shifted
                 && self
                     .words
@@ -897,18 +940,23 @@ impl<'a> Reader<'a> {
         }
         self.percentage(value)
     }
+    fn factorial(&mut self, value: Value, start: Span) -> Result<Value> {
+        let mut n = 0u32;
+        while self.take("!") {
+            n = n.saturating_add(1)
+        }
+        let span = self.from(start);
+        if !value.plain() {
+            return Err(incompatible(span));
+        }
+        value.wrap(|v| Expr::Factorial(v, n), span)
+    }
+
     fn postfix(&mut self, mut value: Value) -> Result<Value> {
         loop {
             let span = value.span();
             if self.is("!") {
-                let mut n = 0u32;
-                while self.take("!") {
-                    n = n.saturating_add(1)
-                }
-                if !value.plain() {
-                    return Err(incompatible(self.from(span)));
-                }
-                value = value.wrap(|v| Expr::Factorial(v, n), self.from(span))?;
+                value = self.factorial(value, span)?;
             } else if self.take("^") {
                 let old = self.as_exponent;
                 self.as_exponent = true;

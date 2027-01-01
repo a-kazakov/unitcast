@@ -464,7 +464,24 @@ impl Writer<'_> {
             }
             Expr::PerUnit(value, list) => {
                 self.node(value, level(&value.kind) < 6, arg);
-                self.units(list, UnitPlace::Each, false, false, arg)
+                // A compound unit modifying an expression must start with
+                // its divisor. A positive factor belongs after that slash.
+                if let Some((first, rest)) = list.split_first()
+                    && first.exponent < 0
+                    && rest.iter().any(|f| f.exponent > 0)
+                {
+                    self.units(
+                        std::slice::from_ref(first),
+                        UnitPlace::Each,
+                        false,
+                        false,
+                        arg,
+                    );
+                    self.put("×");
+                    self.units(rest, UnitPlace::Each, false, false, arg)
+                } else {
+                    self.units(list, UnitPlace::Each, false, false, arg)
+                }
             }
             Expr::Binary(operator, l, r) => {
                 let strength = level(&n.kind);

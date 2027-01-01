@@ -81,11 +81,9 @@ impl Parser {
                     .get(1)
                     .is_some_and(|t| t.kind == TokenKind::Word && !t.space);
             if numbered || calendar || matches!(first.kind, TokenKind::Word | TokenKind::Sign) {
-                for n in (1..=rest.len().min(9)).rev() {
+                let limit = if short { 1 } else { rest.len().min(9) };
+                for n in (1..=limit).rev() {
                     let Some(group) = rest.get(..n) else { continue };
-                    if n > 1 && short {
-                        continue;
-                    }
                     let mut text = key(group);
                     if numbered && q.locale.decimal_separator != '.' {
                         text = text.replace(q.locale.decimal_separator, ".")
@@ -109,6 +107,26 @@ impl Parser {
                         vec![]
                     };
                     if known || !found.is_empty() {
+                        if n > 1
+                            && !numbered
+                            && group.get(1).is_some_and(|t| t.space)
+                            && self
+                                .entries(&folded)
+                                .any(|(_, s)| !s.reading.count.is_integer())
+                            && self.words.get(&folded_key(&first.text)).is_some_and(|ws| {
+                                ws.iter().any(|w| {
+                                    matches!(
+                                        w.sense,
+                                        Sense::Number(_) | Sense::Role(Production::ImpliedOne, _)
+                                    )
+                                })
+                            })
+                            && group.get(1..).is_some_and(|tail| {
+                                self.entries(&folded_key(&key(tail))).next().is_some()
+                            })
+                        {
+                            continue;
+                        }
                         if n > 1
                             && found.is_empty()
                             && group.get(1).is_some_and(|w| w.space)
@@ -223,6 +241,26 @@ impl Parser {
                 .is_some_and(|t: &Term| t.token.value().is_some());
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             let next = phrases.get(i.saturating_add(1));
+            if options.len() > 1
+                && next.is_none_or(|p| {
+                    p.token.kind == TokenKind::Sign
+                        && !matches!(p.token.text.as_str(), "(" | "-" | "+")
+                })
+            {
+                // A spelling offered on both sides has only one usable
+                // reading if the next token cannot start its amount.
+                let afters: Vec<_> = options
+                    .iter()
+                    .filter_map(|a| self.data.spellings.get(a.unit?))
+                    .filter(|u| u.written_after)
+                    .map(|u| &u.reading)
+                    .collect();
+                options.retain(|a| {
+                    a.unit
+                        .and_then(|i| self.data.spellings.get(i))
+                        .is_none_or(|u| u.written_after || !afters.contains(&&u.reading))
+                });
+            }
             for option in &mut options {
                 if option
                     .unit
@@ -459,19 +497,38 @@ impl Parser {
             } else {
                 0
             };
-            let infix_count = uses
+            // A word may give different rules their own infix meanings.
+            // Keep each meaning with the other productions of the same
+            // role, regardless of its position in the language table.
+            let infix_roles: BTreeSet<_> = words
                 .iter()
-                .filter(|s| matches!(s, Sense::Role(Production::Infix(..), _)))
-                .count();
-            if infix_count > 1 {
-                let mut groups: Vec<_> = uses
-                    .split_inclusive(|s| matches!(s, Sense::Role(Production::Infix(..), _)))
-                    .collect();
-                if groups.last().is_some_and(|g| {
-                    !g.iter()
-                        .any(|s| matches!(s, Sense::Role(Production::Infix(..), _)))
-                }) {
-                    groups.pop();
+                .filter_map(|w| {
+                    matches!(w.sense, Sense::Role(Production::Infix(..), _))
+                        .then_some(w.id.as_str())
+                })
+                .collect();
+            let another_target = words.iter().any(|w| {
+                matches!(w.sense, Sense::Role(Production::Target, _))
+                    && !infix_roles.contains(w.id.as_str())
+            });
+            if infix_roles.len() > 1 || !infix_roles.is_empty() && another_target {
+                let mut groups: Vec<Vec<Sense>> = Vec::new();
+                let mut keys = Vec::new();
+                for w in &words {
+                    if matches!(w.sense, Sense::Role(Production::Ignore, _)) {
+                        continue;
+                    }
+                    let key = infix_roles.get(w.id.as_str());
+                    if let Some(group) = keys
+                        .iter()
+                        .position(|k| k == &key)
+                        .and_then(|i| groups.get_mut(i))
+                    {
+                        group.push(w.sense.clone())
+                    } else {
+                        keys.push(key);
+                        groups.push(vec![w.sense.clone()])
+                    }
                 }
                 for senses in groups {
                     let cost = if senses.iter().any(|s| {
@@ -492,7 +549,7 @@ impl Parser {
                     out.push((
                         points,
                         Alternative {
-                            uses: senses.to_vec(),
+                            uses: senses,
                             multiple: true,
                             reading: Some(id.clone()),
                             languages: languages.clone(),

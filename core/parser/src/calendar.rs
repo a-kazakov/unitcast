@@ -93,6 +93,22 @@ impl Reader<'_> {
         Err(self.calendar_error(start))
     }
     fn numeric_date(&mut self) -> Result<Option<Value>> {
+        use DateOrder::*;
+        let locale = self.query.locale.date_order;
+        let start = self.span();
+        if locale == DayFirst
+            && [1, 3]
+                .into_iter()
+                .all(|i| self.get(i).is_some_and(|w| !w.space && w.token.text == "."))
+            && let (Some(day), Some(month)) = (
+                self.calendar_digits(0, 1..=2),
+                self.calendar_digits(2, 1..=2),
+            )
+            && self.calendar_digits(4, 4..=4).is_none()
+        {
+            self.at = self.at.saturating_add(4);
+            return self.date_value(start, None, month, day).map(Some);
+        }
         let (Some(a), Some(b), Some(c), Some(sign)) = (
             self.whole_at(0),
             self.whole_at(2),
@@ -109,33 +125,45 @@ impl Reader<'_> {
             return Ok(None);
         }
         let len = |n| self.get(n).map_or(0, |w| w.token.text.len());
-        let (year, month, day) = if len(0) == 4
-            && len(2) <= 2
-            && len(4) <= 2
-            && (mark != "-" || len(2) == 2 && len(4) == 2)
-        {
-            (a, b, c)
-        } else if len(4) == 4 && len(0) <= 2 && len(2) <= 2 && mark != "-" {
-            if mark == "/" && self.query.locale.date_order == DateOrder::MonthFirst {
-                (c, a, b)
-            } else {
-                (c, b, a)
-            }
+        let order = if mark == "/" {
+            locale
+        } else if len(0) == 4 {
+            YearFirst
+        } else if mark == "-" && locale == MonthFirst && a <= 12 {
+            MonthFirst
         } else {
-            return Ok(None);
+            DayFirst
         };
-        let start = self.span();
+        let (year, month, day, year_index, other) = match order {
+            YearFirst => (a, b, c, 0, 4),
+            DayFirst => (c, b, a, 4, 0),
+            MonthFirst => (c, a, b, 4, 0),
+        };
+        let digits = if mark == "-" && !(order == DayFirst && locale == DayFirst) {
+            2..=2
+        } else {
+            1..=2
+        };
+        if len(year_index) != 4 || !digits.contains(&len(2)) || !digits.contains(&len(other)) {
+            return Ok(None);
+        }
         self.at = self.at.saturating_add(5);
         if mark == "." {
             self.take(".");
         }
         let date = self.date_value(start, Some(year), month, day)?;
         if self.date_mark(|p| matches!(p, TimeSeparator)) {
+            let mark = self.has(|p| matches!(p, TimeSeparator));
             self.step();
             let time = self
                 .clock_value(true)
                 .and_then(|v| v.ok_or_else(|| self.calendar_error(start)))
                 .map_err(|_| self.calendar_error(start))?;
+            if !mark {
+                // The separator belongs to the timestamp. It cannot be
+                // chosen as a freestanding unit in the reading menu.
+                return Err(error(Reason::Syntax, self.from(start)));
+            }
             return self.combine_moment(date, time).map(Some);
         }
         Ok(Some(date))
@@ -246,10 +274,15 @@ impl Reader<'_> {
         };
         if year.is_none() {
             let before = self.at;
-            self.take(",");
+            if self.is(",") || self.has(|p| matches!(p, Infix(..))) {
+                self.step();
+            }
             year = self.calendar_digits(0, 4..=4);
             if year.is_some() {
                 self.step();
+                if self.has(|r| matches!(r, YearMark)) {
+                    self.step();
+                }
                 self.take(".");
             } else {
                 self.at = before

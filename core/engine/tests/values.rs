@@ -331,3 +331,14 @@ fn a_composite_divisor_keeps_its_stated_length_when_retyped() {
         assert_eq!(shown, print(&repeated), "{q}");
     }
 }
+
+#[test]
+fn factorial_error_includes_the_parenthesized_argument() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for q in ["(-3)!", "(-3)!!", "((-3))!"] {
+        let error = e.answer(q, &r).error.unwrap();
+        assert_eq!(error.reason, unitcast::Reason::OutOfDomain);
+        assert_eq!((error.span.start, error.span.end), (0, q.len()), "{q}");
+    }
+}

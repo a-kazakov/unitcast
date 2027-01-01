@@ -106,7 +106,9 @@ impl Reader<'_> {
         }
         if let Some(zone) = word.alt.zone.clone() {
             self.step();
-            if self.has(|p| matches!(p, CurrentMoment)) {
+            if self.has(|p| matches!(p, CurrentMoment))
+                || self.has(|p| matches!(p, ZoneLast)) && self.get(1).is_none()
+            {
                 self.step();
                 let now = self.reference(self.previous(), false)?;
                 return self
