@@ -434,6 +434,14 @@ fn a_bilingual_menu_has_distinct_readings_in_either_order() {
         let a = e.answer("2 PB / 330000000 in MB", &r);
         let line = a.parsed.unwrap();
         let m = a.menus.iter().find(|m| m.span.start == 17).unwrap();
+        assert!(m.options.iter().any(|o| o.name.ends_with("→ MB/inch")));
+        let infinite = e.answer("5 liters / 0 in gallons", &r);
+        assert!(
+            infinite.menus[0]
+                .options
+                .iter()
+                .any(|o| o.name.ends_with("→ gallons/inch"))
+        );
         assert_eq!(
             m.options
                 .iter()

@@ -61,6 +61,7 @@ impl Session<'_> {
         w: &AmbiguousWord,
         reading: &Reading,
         displayed: Option<&ParsedLine>,
+        names: &[&AmbiguousWord],
     ) -> Option<ParsedLine> {
         if *reading == w.selected {
             return Some(
@@ -77,10 +78,14 @@ impl Session<'_> {
         });
         let tree = self.analysis.with_choices(choices).ok()?.tree;
         self.eval.evaluate(&tree).ok()?;
-        Some(self.line(&tree))
+        Some(
+            names
+                .iter()
+                .fold(self.line(&tree), |line, w| self.rename(&line, w)),
+        )
     }
 
-    pub fn menus(&self, displayed: Option<&ParsedLine>) -> Vec<Menu> {
+    pub fn menus(&self, displayed: Option<&ParsedLine>, names: &[&AmbiguousWord]) -> Vec<Menu> {
         if self.source.is_empty() {
             return vec![];
         }
@@ -110,7 +115,7 @@ impl Session<'_> {
                     }
                     let mut name = self.name(reading, calendar);
                     if formulas {
-                        let Some(line) = self.formula(word, reading, displayed) else {
+                        let Some(line) = self.formula(word, reading, displayed, names) else {
                             continue;
                         };
                         if matches!(reading, Reading::Word(_)) {

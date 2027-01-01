@@ -183,7 +183,7 @@ impl Session<'_> {
         all
     }
 
-    fn rename(&self, line: &ParsedLine, word: &AmbiguousWord) -> ParsedLine {
+    pub(crate) fn rename(&self, line: &ParsedLine, word: &AmbiguousWord) -> ParsedLine {
         let Expr::Convert(_, target, _) = &self.parsed.tree.kind else {
             return line.clone();
         };
@@ -255,12 +255,28 @@ impl Session<'_> {
         })
     }
 
+    // A target with several possible units retains its spelling on
+    // the main line and in every formula in a source menu.
+    pub fn variable_names(&self, targets: &[Alternative]) -> Vec<&AmbiguousWord> {
+        self.target
+            .iter()
+            .enumerate()
+            .filter_map(|(i, word)| {
+                let mut variants = targets
+                    .iter()
+                    .filter_map(|a| a.choices.get(i))
+                    .map(|choice| self.usual(&choice.reading));
+                let first = variants.next()?;
+                variants.any(|r| r != first).then_some(*word)
+            })
+            .collect()
+    }
+
     pub fn alternatives(
         &self,
         targets: &[Alternative],
         inputs: &[Expression],
         prefs: &Preferences,
-        line: &mut ParsedLine,
     ) -> Vec<Answer> {
         let mut open = BTreeSet::new();
         for (i, w) in self.target.iter().enumerate() {
@@ -271,15 +287,6 @@ impl Session<'_> {
                 .collect::<BTreeSet<_>>();
             if choices.len() > 1 {
                 open.insert(w.span);
-            }
-            if choices
-                .iter()
-                .map(|r| self.usual(r))
-                .collect::<BTreeSet<_>>()
-                .len()
-                > 1
-            {
-                *line = self.rename(line, w)
             }
         }
         let targets = if open.len() > 1 {

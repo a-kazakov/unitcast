@@ -134,7 +134,7 @@ impl Engine {
             Ok(value) => session.success(value, &prefs),
             Err(e) => Response {
                 parsed: Some(session.line(&parsed.tree)),
-                menus: session.menus(None),
+                menus: session.menus(None, &[]),
                 ..Response::failure(e.reason.into(), e.span)
             },
         };
@@ -196,8 +196,12 @@ impl Session<'_> {
         let many = targets.len() > 1;
         let inputs = self.inputs(many);
         let mut line = self.line(tree);
+        let names = self.variable_names(&targets);
+        for word in &names {
+            line = self.rename(&line, word);
+        }
         let mut answers = if many {
-            self.alternatives(&targets, &inputs, prefs, &mut line)
+            self.alternatives(&targets, &inputs, prefs)
         } else {
             Render::new(self.engine, self.request, tree, &inputs)
                 .forms(result, &self.q.text, &self.eval, prefs)
@@ -206,7 +210,7 @@ impl Session<'_> {
         if answers.is_empty() {
             return Response {
                 parsed: Some(line),
-                menus: self.menus(None),
+                menus: self.menus(None, &[]),
                 ..Response::failure(Reason::OutOfDomain, tree.span)
             };
         }
@@ -215,7 +219,7 @@ impl Session<'_> {
             answer.copies.retain(|c| c.way != Way::Exact);
         }
         Response {
-            menus: self.menus(Some(&line)),
+            menus: self.menus(Some(&line), &names),
             parsed: Some(line),
             answers,
             many_targets: many,
