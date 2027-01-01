@@ -26,12 +26,24 @@ fn normalize(text: &str) -> String {
         .collect()
 }
 pub fn folded_key(key: &str) -> String {
+    fold_key(key, false)
+}
+
+/// A later letter can trigger accent decomposition for the entire phrase.
+/// Keep both possible prefixes while testing whether to read another word.
+pub(crate) fn begins_phrase(key: &str, prefixes: &std::collections::BTreeSet<String>) -> bool {
+    prefixes.contains(&folded_key(key))
+        || (!key.is_ascii() && prefixes.contains(&fold_key(key, true)))
+}
+
+fn fold_key(key: &str, later_accent: bool) -> String {
     let lower = key.to_lowercase();
     if lower.is_ascii() {
         return lower;
     }
-    let long = lower.encode_utf16().take(3).count() >= 3;
-    let decompose = long && lower.chars().any(|c| ('\u{c0}'..='\u{4ff}').contains(&c));
+    let long = later_accent || lower.encode_utf16().take(3).count() >= 3;
+    let decompose =
+        later_accent || long && lower.chars().any(|c| ('\u{c0}'..='\u{4ff}').contains(&c));
     let fold = |c: char| {
         if c == '\n' {
             return Some(c);

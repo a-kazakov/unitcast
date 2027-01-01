@@ -239,15 +239,27 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
             "{code}: {symbol} should be {expected}, got {found:?}"
         );
     }
-    q.text = "10 km → mi".to_owned();
-    check!(
-        failures,
-        parser
-            .parse(&q)
-            .is_ok_and(|v| matches!(v.tree.kind, Expr::Convert(..))),
-        "{code}: {}",
-        q.text
-    );
+    for source in ["10 km → mi", "120 Hz → 1/s"] {
+        q.text = source.to_owned();
+        check!(
+            failures,
+            parser
+                .parse(&q)
+                .is_ok_and(|v| matches!(v.tree.kind, Expr::Convert(..))),
+            "{code}: {}",
+            q.text
+        );
+    }
+    for source in ["1 au / c", "384400 km / c"] {
+        q.text = source.to_owned();
+        check!(
+            failures,
+            parser.parse(&q).is_ok_and(|parsed| matches!(parsed.tree.kind,
+                Expr::Quantity(_, units) if units.iter().any(|f| f.id == "light-speed" && f.exponent == -1)
+            )),
+            "{code}: {source} should divide distance by speed"
+        );
+    }
     let home = q.locale.region.clone();
     let currencies = catalog
         .currencies

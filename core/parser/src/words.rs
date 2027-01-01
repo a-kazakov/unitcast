@@ -1,7 +1,7 @@
 //! Prepare a bounded list of lexical alternatives before looking at dimensions.
 use crate::{
     lexicon::{Sense, Weights, Word},
-    tokens::key,
+    tokens::{begins_phrase, key},
     *,
 };
 use std::collections::{BTreeMap, BTreeSet};
@@ -52,12 +52,10 @@ impl Parser {
                 && let Some(prefix) = rest.get(..i)
             {
                 let phrase = key(prefix);
-                if phrase.contains(',')
-                    || (!phrase.is_ascii() && phrase.encode_utf16().take(3).count() < 3)
-                {
+                if phrase.contains(',') {
                     continue;
                 }
-                if !self.beginnings.contains(&folded_key(&phrase))
+                if !begins_phrase(&phrase, &self.beginnings)
                     && !self.data.zones.can_continue(&phrase)
                 {
                     return i;

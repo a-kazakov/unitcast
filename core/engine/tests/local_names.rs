@@ -164,3 +164,17 @@ fn a_range_ending_can_also_introduce_a_denominator() {
     assert_eq!(by_word.answers[0].number, "2.40");
     assert_eq!(by_word.answers[0].text, by_sign.answers[0].text);
 }
+
+// A later word can be the first one to trigger accent folding for the whole phrase.
+#[test]
+fn longer_phrases_survive_a_change_in_accent_folding() {
+    let e = engine(&["vi"], "vi");
+    for (text, unit) in [
+        ("5 franc Thụy Sĩ", "CHF"),
+        ("5 rupee Ấn Độ", "INR"),
+        ("5 trọng lượng mặt trời", "solar-mass"),
+    ] {
+        let result = e.answer(text, &request("en"));
+        assert_eq!(result.units, [unit], "{text}");
+    }
+}

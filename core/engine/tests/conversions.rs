@@ -79,7 +79,11 @@ fn dividing_a_distance_by_a_speed_gives_a_duration() {
 fn conversion_to_an_inverse_unit_preserves_frequency() {
     check(
         "en",
-        &[("60 bpm in 1/s", "1 s⁻¹"), ("120 Hz in 1/s", "120 s⁻¹")],
+        &[
+            ("60 bpm in 1/s", "1 s⁻¹"),
+            ("60 bpm in 1 / s", "1 s⁻¹"),
+            ("120 Hz in 1/s", "120 s⁻¹"),
+        ],
     );
 }
 
