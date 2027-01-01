@@ -1,41 +1,44 @@
-from copy import deepcopy
+"""Check a newly available exact form against the unchanged 100-place copy."""
 
-# Verified independently from operations in the parsed expressions.
-calendar_waits = {"yanvarın 1-nə neçə həftə qalıb", "1 ocağa kaç hafta kaldı"}
-forms = {
-    **{q: ("0,29 weeks", "2/7 weeks") for q in calendar_waits},
-    "number pi min(90 min, 2 h) in min": ("282.74 min", "90π min"),
-    "round(atan(1) * 45 deg)": ("35.34°", "45π/4°"),
-    "за 3 дена во 8 часот наутро": ("−2,67 дена", "−8/3 дена"),
-    "2 horas e meia quantos minutos são das 9h às 17h30": ("0,2941176471", "5/17"),
-    "od 9 do 17 o 3 dni": ("0,1111111111", "1/9"),
-}
+from copy import deepcopy
+from decimal import Decimal, localcontext, ROUND_HALF_UP
+import re
+
+# More than 100 significant decimal places for checking rational multiples.
+PI = Decimal(
+    "3.141592653589793238462643383279502884197169399375105820974944592307816406286"
+    "208998628034825342117067982148086513282306647093844609550582231725359408128481"
+)
 
 
 def missing_exact(r, a, b):
-    if r["text"] not in forms or not a.get("answers"):
+    if not a.get("answers") or not b.get("answers"):
         return False
-    text, form = forms[r["text"]]
-    if r["text"] in calendar_waits:
-        if a["answers"][0].get("key") != "week":
-            return False
-        line = a.get("parsed", {}).get("text")
-        if line == "1 yanvar 2027 − 30 dekabr 2026 → həftə" and r["text"].startswith(
-            "yanvarın"
-        ):
-            text, form = "0,29 hft", "2/7 hft"
-        elif line == "1 Ocak 2027 − 30 Aralık 2026 → hafta" and r["text"].startswith(
-            "1 ocağa"
-        ):
-            text, form = "0,29 hf.", "2/7 hf."
-        elif line != "January 1, 2027 − December 30, 2026 → weeks":
+    x = a["answers"][0]
+    exact = b["answers"][0].get("exact")
+    if not exact or x.get("exact") or x["rounded_at"] is None:
+        return False
+    raw = exact["number"]
+    digits = raw.replace("−", "-")
+    match = re.fullmatch(r"(-?)([1-9][0-9]{0,19})(π)?(?:/([1-9][0-9]{0,19}))?", digits)
+    precise = next(
+        (p["text"] for p in x["precise"] if p["way"] == "Precise" and p["digits"] == 100),
+        "",
+    )
+    if not match or not re.fullmatch(r"-?[0-9]+[.,][0-9]{100}", precise):
+        return False
+    sign, multiple, pi, denominator = match.groups()
+    with localcontext() as ctx:
+        ctx.prec = 150
+        number = Decimal(sign + multiple) * (PI if pi else 1) / int(denominator or 1)
+        reference = Decimal(precise.replace(",", "."))
+        if number.quantize(reference, rounding=ROUND_HALF_UP) != reference:
             return False
     predicted = deepcopy(a)
-    x = predicted["answers"][0]
-    if x["text"] != text or x.get("exact") or x["rounded_at"] is None:
+    answer = predicted["answers"][0]
+    if not x["text"].startswith(x["number"]):
         return False
-    digits = form.split()[0].rstrip("°")
-    x["exact"] = dict(number=digits, text=form, unit=x["unit"])
-    copy = digits.replace("−", "-")
-    x["copies"].insert(1, dict(shown=copy, text=copy, way="Exact", digits=0))
+    form = raw + x["text"][len(x["number"]) :]
+    answer["exact"] = dict(number=raw, text=form, unit=x["unit"])
+    answer["copies"].insert(1, dict(shown=digits, text=digits, way="Exact", digits=0))
     return predicted == b

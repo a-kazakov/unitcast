@@ -219,3 +219,35 @@ def last_bit(req, old, new):
             )
     except (ValueError, KeyError):
         return False
+
+
+def recorded_choice(req, old, new):
+    """A second interpretation can add a menu and its default to fresh history."""
+    if set(req) != {"active", "text"} or not old.get("answers"):
+        return False
+    if len(new.get("menus", [])) != len(old["menus"]) + 1:
+        return False
+    extra = [m for m in new["menus"] if m not in old["menus"]]
+    if len(extra) != 1:
+        return False
+    menu = extra[0]
+    selected = menu["selected"]
+    span = menu["span"]
+    if not 0 <= span["start"] < span["end"] <= len(req["text"].encode("utf-16-le")) // 2:
+        return False
+    labels = {o["reading"]: o["name"] for o in menu["options"]}
+    if len(set(labels.values())) < 2 or labels.get(selected) != old["parsed"]["text"]:
+        return False
+    key = f'{span["start"]}:{span["end"]}:{selected}:default'
+    if key in old["readings"] or new["readings"].count(key) != 1:
+        return False
+    if old["readings"] != [k for k in new["readings"] if k != key]:
+        return False
+    if [m for m in new["menus"] if m != menu] != old["menus"]:
+        return False
+    predicted = dict(old, menus=new["menus"], readings=new["readings"])
+    predicted["history"] = "\t".join(old["history"].split("\t")[:2] + new["readings"])
+    if selected.startswith("~") and selected not in old["units"]:
+        predicted["units"] = old["units"] + [selected]
+        predicted["scores"] = old["scores"] + "\n1.0\t1798608960000\t" + selected
+    return predicted == new
