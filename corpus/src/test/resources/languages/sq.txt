@@ -9,9 +9,9 @@ kthe 5 milje në kilometra | 5 miles → kilometers
 6 këmbë e 2 inç në centimetra | 6 feet + 2 inches → centimeters
 250 gramë në onsë | 250 grams → ounces
 gjysmë kilogrami në gramë | (1 ÷ 2) kilograms → grams
-një litër e gjysmë në ml | 1 liter + 0,5 liters → milliliters
-2 filxhanë në ml | 2 US cups → milliliters
-3 lugë gjelle në ml | 3 US tablespoons → milliliters
+një litër e gjysmë në ml | 1 liter + 0,5 liters → ml (mL)
+2 filxhanë në ml | 2 US cups → ml (mL)
+3 lugë gjelle në ml | 3 US tablespoons → ml (mL)
 80 metra katrorë në këmbë katrore | 80 meters^2 → feet^2
 80 m2 në këmbë katrore | 80 meters^2 → feet^2
 2 hektarë në metra katrorë | 2 hectares → meters^2

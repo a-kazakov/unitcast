@@ -12,6 +12,7 @@
     <string name="copy_with_units">Getal met eenhede</string>
     <string name="copy_formatted">Geformateer</string>
     <string name="copy_precise">Hoë presisie, syfers: %1$s</string>
+    <string name="exact_value">Presiese waarde: %1$s</string>
     <string name="history">Geskiedenis</string>
     <string name="no_history">Jou navrae sal hier wees</string>
     <string name="back">Terug</string>

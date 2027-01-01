@@ -20,8 +20,8 @@ pola milijuna kuna u eurima | (1 ÷ 2 × 1.000.000) HRK → EUR
 37 stupnjeva u fahrenheitima | 37 degrees Celsius → degrees Fahrenheit
 350 fahrenheita u celzijuse | 350 degrees Fahrenheit → degrees Celsius
 180°C u Fahrenheit | 180 degrees Celsius → degrees Fahrenheit
-3 šalice u ml | 3 US cups → milliliters
-2 žlice u ml | 2 US tablespoons → milliliters
+3 šalice u ml | 3 US cups → ml (mL)
+2 žlice u ml | 2 US tablespoons → ml (mL)
 20 deka u gramima | 20 decagrams → grams
 80 m2 u kvadratnim stopama | 80 meters^2 → feet^2
 80 kvadrata u kvadratnim stopama | 80 meters^2 → feet^2
@@ -85,8 +85,8 @@ koliko cm ima inč | 1 inch → centimeters
 10 milja u kilometre | 10 miles → kilometers
 90 minuta u sate | 90 minutes → hours
 3 kg po 2 eura | 3 kilograms × 2 EUR/kilogram
-500 gb u mb | 500 gigabytes → megabytes
-2 deci u ml | 2 deciliters → milliliters
+500 gb u mb | 500 gigabytes → mb (MB)
+2 deci u ml | 2 deciliters → ml (mL)
 144 : 12 | 144 ÷ 12
 100 eura : 4 | 100 EUR ÷ 4
 od 9.00 do 17.30 | 17:30 − 9:00

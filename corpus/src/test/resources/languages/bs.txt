@@ -11,8 +11,8 @@ pola kile u gramima | (1 ÷ 2) kilograms → grams
 kilo i po u gramima | 1 kilogram + 0,5 kilograms → grams
 20 deka u gramima | 20 decagrams → grams
 2 tone u kg | 2 metric tons → kilograms
-3 kašike u ml | 3 US tablespoons → milliliters
-2 deci u ml | 2 deciliters → milliliters
+3 kašike u ml | 3 US tablespoons → ml (mL)
+2 deci u ml | 2 deciliters → ml (mL)
 5 kubika u litrima | 5 meters^3 → liters
 80 kvadratnih metara u kvadratne stope | 80 meters^2 → feet^2
 80 kvadrata u ft2 | 80 meters^2 → feet^2
@@ -91,7 +91,7 @@ sat i pol u minutama | 1 hour + 0,5 hours → minutes
 100 maraka u evrima | 100 BAM → EUR
 za sedmicu dana | December 30, 2026 + 1 week
 prije godinu dana | December 30, 2026 − 1 year
-1 gb u mb | 1 gigabyte → megabytes
+1 gb u mb | 1 gigabyte → mb (MB)
 300 kalorija u kj | 300 calories → kilojoules
 prije 2 hefte | December 30, 2026 − 2 weeks
 koliko je sat u minutama | 1 hour → minutes

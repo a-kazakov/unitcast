@@ -21,7 +21,7 @@ quatre-vingt-dix km en miles | 90 kilometers → miles
 quelle heure est-il à Tokyo | December 30, 2026, 19:00 Berlin → Tokyo
 100 chevaux en kW | 100 metric horsepower → kilowatts
 lundi prochain | January 4, 2027
-une tasse en ml | 1 US cup → milliliters
+une tasse en ml | 1 US cup → ml (mL)
 5 euros le kg | 5 EUR/kilogram
 15h30 | 15 hours + 30 minutes
 2h30 en minutes | 2 hours + 30 minutes → minutes

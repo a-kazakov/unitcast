@@ -12,6 +12,7 @@
     <string name="copy_with_units">Número amb unitats</string>
     <string name="copy_formatted">Amb format</string>
     <string name="copy_precise">Alta precisió, xifres: %1$s</string>
+    <string name="exact_value">Valor exacte: %1$s</string>
     <string name="history">Historial</string>
     <string name="no_history">Aquí apareixeran les teves consultes</string>
     <string name="back">Enrere</string>

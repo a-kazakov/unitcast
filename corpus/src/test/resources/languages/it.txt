@@ -12,7 +12,7 @@ a quanti km equivalgono 5 miglia | 5 miles → kilometers
 mezzo chilo in grammi | (1 ÷ 2) kilograms → grams
 2 quintali in kg | 2 quintals → kilograms
 2 tonnellate in kg | 2 metric tons → kilograms
-2 cucchiai in ml | 2 US tablespoons → milliliters
+2 cucchiai in ml | 2 US tablespoons → ml (mL)
 37 gradi in fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 350 gradi fahrenheit in celsius | 350 degrees Fahrenheit → degrees Celsius
 180 °C in °F | 180 degrees Celsius → degrees Fahrenheit

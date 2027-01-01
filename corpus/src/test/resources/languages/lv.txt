@@ -8,9 +8,9 @@ cik km ir 5 jūdzēs | 5 miles → kilometers
 6 pēdas un 2 collas centimetros | 6 feet + 2 inches → centimeters
 250 grami uncēs | 250 grams → ounces
 puskilograms gramos | (1 ÷ 2) kilograms → grams
-pusotrs litrs ml | 1,5 liters → milliliters
-2 glāzes ml | 2 US cups → milliliters
-3 ēdamkarotes ml | 3 US tablespoons → milliliters
+pusotrs litrs ml | 1,5 liters → ml (mL)
+2 glāzes ml | 2 US cups → ml (mL)
+3 ēdamkarotes ml | 3 US tablespoons → ml (mL)
 80 kvadrātmetri kvadrātpēdās | 80 meters^2 → feet^2
 80 kv.m kvadrātpēdās | 80 meters^2 → feet^2
 2 ha kvadrātmetros | 2 hectares → meters^2

@@ -20,8 +20,8 @@
 500 γρ. σε ουγγιές | 500 grams → ounces
 διακόσια πενήντα γραμμάρια σε ουγγιές | 250 grams → ounces
 2 τόνοι σε κιλά | 2 metric tons → kilograms
-2 φλιτζάνια σε ml | 2 US cups → milliliters
-3 κουταλιές της σούπας σε ml | 3 US tablespoons → milliliters
+2 φλιτζάνια σε ml | 2 US cups → ml (mL)
+3 κουταλιές της σούπας σε ml | 3 US tablespoons → ml (mL)
 100 δολάρια σε ευρώ | 100 USD → EUR
 100 ευρώ σε δολάρια | 100 EUR → δολάρια (USD)
 100€ σε δολαρια | 100 EUR → δολαρια (USD)

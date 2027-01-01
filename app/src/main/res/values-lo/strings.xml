@@ -12,6 +12,7 @@
     <string name="copy_with_units">ຕົວເລກພ້ອມຫົວໜ່ວຍ</string>
     <string name="copy_formatted">ຈັດຮູບແບບແລ້ວ</string>
     <string name="copy_precise">ຄວາມລະອຽດສູງ, ຕົວເລກ: %1$s</string>
+    <string name="exact_value">ຄ່າທີ່ແນ່ນອນ: %1$s</string>
     <string name="history">ປະຫວັດ</string>
     <string name="no_history">ຄຳຖາມຂອງທ່ານຈະສະແດງຢູ່ນີ້</string>
     <string name="back">ກັບຄືນ</string>

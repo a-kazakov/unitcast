@@ -6,7 +6,7 @@
 70 kilo necha funt | 70 kilograms → pounds
 180 funt necha kilogramm | 180 pounds → kilograms
 3 tonna necha kg | 3 metric tons → kilograms
-2,5 litr necha ml | 2,5 liters → milliliters
+2,5 litr necha ml | 2,5 liters → ml (mL)
 6 sotix necha kvadrat metr | 6 square decameters → meters^2
 80 kv metr necha kv fut | 80 meters^2 → feet^2
 3 kub metr necha litr | 3 meters^3 → liters

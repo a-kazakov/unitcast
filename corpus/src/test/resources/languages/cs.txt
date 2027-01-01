@@ -24,9 +24,9 @@ půl kilogramu v gramech | (1 ÷ 2) kilograms → grams
 5 metráků v kg | 5 quintals → kilograms
 250 gramů v uncích | 250 grams → ounces
 dvě stě padesát gramů v uncích | 250 grams → ounces
-2 deci v ml | 2 deciliters → milliliters
-3 lžíce v ml | 3 US tablespoons → milliliters
-1 hrnek v ml | 0,25 liters → milliliters
+2 deci v ml | 2 deciliters → ml (mL)
+3 lžíce v ml | 3 US tablespoons → ml (mL)
+1 hrnek v ml | 0,25 liters → ml (mL)
 100 eur v korunách | 100 EUR → CZK
 100 euro v Kč | 100 EUR → CZK
 100 eur na koruny | 100 EUR → koruny (CZK)
@@ -154,7 +154,7 @@ za čtvrt hodiny | December 30, 2026, 19:00 Berlin + (1 ÷ 4) hours
 12,5 % z 1 200 Kč | 12,5% × 1200 CZK
 kolik gramů má libra | 1 pound → grams
 kolik gramů je libra | 1 pound → grams
-kolik ml má hrnek | 0,25 liters → milliliters
+kolik ml má hrnek | 0,25 liters → ml (mL)
 2 čtvereční metry | 2 meters^2
 kolik metrů je míle | 1 mile → meters
 35 Kč kilo | 35 CZK/kilogram

@@ -3,7 +3,7 @@
 5 myl na kilometer | 5 miles → kilometers
 hoeveel km is 5 myl | 5 miles → kilometers
 hoeveel is 5 myl in kilometer | 5 miles → kilometers
-hoeveel ml is 1 koppie | 1 US cup → milliliters
+hoeveel ml is 1 koppie | 1 US cup → ml (mL)
 1,80 m in voet | 1,80 meters → feet
 5 voet 3 duim in cm | 5 feet + 3 inches → centimeters
 80 vierkante meter in vierkante voet | 80 meters^2 → feet^2
@@ -11,7 +11,7 @@ hoeveel ml is 1 koppie | 1 US cup → milliliters
 'n halwe kilo in gram | (1 ÷ 2) kilograms → grams
 anderhalwe kilo in gram | 1,5 kilograms → grams
 2 ton in kg | 2 metric tons → kilograms
-2 koppies in ml | 2 US cups → milliliters
+2 koppies in ml | 2 US cups → ml (mL)
 100 dollar in rand | 100 USD → ZAR
 R500 in dollar | 500 ZAR → dollar (USD)
 R1 500,50 in euro | 1500,50 ZAR → EUR

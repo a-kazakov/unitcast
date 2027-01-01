@@ -15,7 +15,7 @@ nyuzi joto 100 farenheiti kwa selsiasi | 100 degrees Fahrenheit → degrees Cels
 38 °C kwa farenheiti | 38 degrees Celsius → degrees Fahrenheit
 lita 20 kwa galoni | 20 liters → US gallons
 vikombe 3 kwa mililita | 3 US cups → milliliters
-vijiko 2 vikubwa kwa ml | 2 US tablespoons → milliliters
+vijiko 2 vikubwa kwa ml | 2 US tablespoons → ml (mL)
 mita za mraba 100 kwa futi za mraba | 100 meters^2 → feet^2
 ekari 3 kwa hekta | 3 acres → hectares
 mita za ujazo 2 kwa lita | 2 meters^3 → liters

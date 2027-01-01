@@ -1,49 +1,49 @@
-# Units that people use for the same kind of thing, best first. Members have one dimension or its inverse.
+# Units that people use for the same kind of thing. Members have one dimension or its inverse.
 #
-# name | order | metric units | US units | other units
+# name | metric units | US units | other units
 #
-# order: `ladder` prefers the units in which the number is neither tiny nor huge; `clock` is a ladder that changes to a
-#        larger unit earlier; `fixed` always keeps the order; `special` is a ladder for units like its own, while other
-#        units of its dimension mean something else: J/kg is not always a dose of radiation.
+# In each column the usual unit goes first, and the order is the start of the scores. `foot+inch` is an amount in both
+# units. A name with `*` is for units like its own, while other units of its dimension mean something else: J/kg is not
+# always a dose of radiation.
 #
 # A unit that is not listed belongs to the first family of its dimension with a member of the same shape (L/mile is like
 # km/L, a rood is like an acre), or else to the first of its dimension. Energy therefore stands before torque.
 #
 # The currencies are the five most traded ones of the world, in this order: 89.2%, 28.9%, 16.8%, 10.2% and 8.5% of the
 # turnover in April 2025, BIS Triennial Central Bank Survey, https://www.bis.org/statistics/rpfx25_fx.pdf
-money | fixed | | | USD, EUR, JPY, GBP, CNY
-temperature | fixed | celsius | fahrenheit | kelvin
-length | ladder | kilometer, meter, centimeter, millimeter, micrometer, nanometer | mile, foot, inch, yard | light-year, astronomical-unit
-mass | ladder | kilogram, gram, milligram, tonne, microgram | pound, ounce, short-ton, stone |
-volume | ladder | liter, milliliter, meter^3 | gallon, quart, cup, fluid-ounce, tablespoon, teaspoon, foot^3 |
-area | ladder | kilometer^2, hectare, meter^2, centimeter^2, millimeter^2 | mile^2, acre, foot^2, inch^2, yard^2 |
-fuel-use | ladder | liter-per-100-km, kilometer/liter | mile/gallon |
-energy-use | special | kilowatt-hour-per-100-km, watt-hour/kilometer | mile/kilowatt-hour, watt-hour/mile |
-speed | ladder | kilometer/hour, meter/second | mile/hour, foot/second | knot
-pace | ladder | minute/kilometer, second/meter | minute/mile |
-acceleration | ladder | meter/second^2 | foot/second^2 | standard-gravity
-flow | ladder | liter/minute, meter^3/hour, milliliter/minute | gallon/minute, foot^3/minute | liter/second, meter^3/second
-density | ladder | kilogram/meter^3, gram/milliliter, gram/liter, milligram/liter | pound/foot^3, pound/gallon |
-time | clock | | | year, day, hour, minute, second, millisecond, microsecond, nanosecond, week, month
-force | ladder | newton, kilonewton | pound-force | kilogram-force
-energy | ladder | kilowatt-hour, kilojoule, joule, watt-hour, megajoule | btu | kilocalorie, calorie, electronvolt
-torque | ladder | newton-meter | pound-foot, inch-pound | kilogram-force-centimeter
-power | ladder | kilowatt, watt, milliwatt, megawatt | horsepower, btu/hour |
-pressure | ladder | bar, kilopascal, pascal, megapascal | pound-force/inch^2 | atmosphere, millimeter-mercury
-data | ladder | | | terabyte, gigabyte, megabyte, kilobyte, byte, bit, gibibyte, mebibyte
-data-rate | ladder | | | gigabit/second, megabit/second, kilobit/second, bit/second, megabyte/second, gigabyte/hour
-frequency | ladder | | | gigahertz, megahertz, kilohertz, hertz, revolution/minute
-rotation | ladder | | | revolution/minute, degree/second, radian/second, hertz
-angle | ladder | | | degree, radian, turn, arcminute, arcsecond
-absorbed-dose | special | | | gray, milligray, rad
-dose | ladder | | | millisievert, microsievert, sievert, rem
-activity | ladder | | | gigabecquerel, megabecquerel, kilobecquerel, becquerel, curie
-luminous-flux | ladder | | | lumen, kilolumen, millilumen
-luminous-intensity | ladder | | | candela, kilocandela, millicandela
-illuminance | ladder | lux, kilolux, millilux | foot-candle |
-luminance | ladder | nit | foot-lambert | stilb
-charge | ladder | | | ampere-hour, milliampere-hour, coulomb
-current | ladder | | | ampere, milliampere, microampere
-voltage | ladder | | | kilovolt, volt, millivolt
-resistance | ladder | | | megaohm, kiloohm, ohm, milliohm
-capacitance | ladder | | | farad, millifarad, microfarad, nanofarad, picofarad
+money | | | USD, EUR, JPY, GBP, CNY
+temperature | celsius | fahrenheit | kelvin
+length | kilometer, meter, centimeter, millimeter, micrometer, nanometer | mile, foot, foot+inch, inch, yard | light-year, astronomical-unit
+mass | kilogram, gram, milligram, tonne, microgram | pound, pound+ounce, ounce, short-ton, stone, stone+pound |
+volume | liter, milliliter, meter^3 | gallon, quart, cup, fluid-ounce, tablespoon, teaspoon, foot^3 |
+area | kilometer^2, hectare, meter^2, centimeter^2, millimeter^2 | mile^2, acre, foot^2, inch^2, yard^2 |
+fuel-use | liter-per-100-km, kilometer/liter | mile/gallon |
+energy-use* | kilowatt-hour-per-100-km, watt-hour/kilometer | mile/kilowatt-hour, watt-hour/mile |
+speed | kilometer/hour, meter/second | mile/hour, foot/second | knot
+pace | minute/kilometer, second/meter | minute/mile |
+acceleration | meter/second^2 | foot/second^2 | standard-gravity
+flow | liter/minute, meter^3/hour, milliliter/minute | gallon/minute, foot^3/minute | liter/second, meter^3/second
+density | kilogram/meter^3, gram/milliliter, gram/liter, milligram/liter | pound/foot^3, pound/gallon |
+time | | | year, day, week, hour, minute, week+day+hour+minute+second, second, month, millisecond, microsecond, nanosecond
+force | newton, kilonewton | pound-force | kilogram-force
+energy | kilowatt-hour, kilojoule, joule, watt-hour, megajoule | btu | kilocalorie, calorie, electronvolt
+torque | newton-meter | pound-foot, inch-pound | kilogram-force-centimeter
+power | kilowatt, watt, milliwatt, megawatt | horsepower, btu/hour |
+pressure | bar, kilopascal, pascal, megapascal | pound-force/inch^2 | atmosphere, millimeter-mercury
+data | | | terabyte, gigabyte, megabyte, kilobyte, byte, bit, gibibyte, mebibyte
+data-rate | | | gigabit/second, megabit/second, kilobit/second, bit/second, megabyte/second, gigabyte/hour
+frequency | | | gigahertz, megahertz, kilohertz, hertz, revolution/minute
+rotation | | | revolution/minute, degree/second, radian/second, hertz
+angle | | | degree, radian, turn, arcminute, degree+arcminute+arcsecond, arcsecond
+absorbed-dose* | | | gray, milligray, rad
+dose | | | millisievert, microsievert, sievert, rem
+activity | | | gigabecquerel, megabecquerel, kilobecquerel, becquerel, curie
+luminous-flux | | | lumen, kilolumen, millilumen
+luminous-intensity | | | candela, kilocandela, millicandela
+illuminance | lux, kilolux, millilux | foot-candle |
+luminance | nit | foot-lambert | stilb
+charge | | | ampere-hour, milliampere-hour, coulomb
+current | | | ampere, milliampere, microampere
+voltage | | | kilovolt, volt, millivolt
+resistance | | | megaohm, kiloohm, ohm, milliohm
+capacitance | | | farad, millifarad, microfarad, nanofarad, picofarad

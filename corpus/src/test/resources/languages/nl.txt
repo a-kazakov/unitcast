@@ -2,7 +2,7 @@
 5 mijl in km | 5 miles → kilometers
 hoeveel km is 5 mijl | 5 miles → kilometers
 hoeveel kilometer zijn 5 mijl | 5 miles → kilometers
-hoeveel ml zit er in een kop | 1 US cup → milliliters
+hoeveel ml zit er in een kop | 1 US cup → ml (mL)
 1,80 m in voet | 1,80 meters → feet
 5 voet 3 inch in cm | 5 feet + 3 inches → centimeters
 80 m2 in vierkante voet | 80 meters^2 → feet^2
@@ -82,7 +82,7 @@ sinus van 30 graden | sin(30 degrees)
 de helft van 50 | 1 ÷ 2 × 50
 een derde van 90 | 1 ÷ 3 × 90
 4 bij 5 meter | 4 meters × 5 meters
-3 eetlepels in ml | 3 US tablespoons → milliliters
+3 eetlepels in ml | 3 US tablespoons → ml (mL)
 6 liter op 100 km in km/l | 6 liters/100 kilometers → kilometers/liter
 220 volt * 10 ampère | 220 volts × 10 amperes
 1 uur en 20 minuten | 1 hour + 20 minutes

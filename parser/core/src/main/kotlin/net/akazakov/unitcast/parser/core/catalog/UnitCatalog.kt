@@ -68,14 +68,6 @@ public class UnitCatalog(
             .distinctBy { it.value.reading to it.value.writtenBefore }
     }
 
-    /** What the [text] means without a change of the case of its letters. */
-    public fun readingsOf(text: String): Set<Reading> {
-        val key = phraseKey(text)
-        return spellingsByKey[foldedKey(key)].orEmpty().filter { it.key == key }.mapTo(HashSet()) {
-            it.spelling.reading
-        }
-    }
-
     /** The codes of the languages that have this folded [key] for a unit. */
     internal fun languagesOf(key: String): Set<String> =
         spellingsByKey[key].orEmpty().mapNotNullTo(HashSet()) { it.spelling.language }

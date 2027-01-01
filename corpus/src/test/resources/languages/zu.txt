@@ -20,7 +20,7 @@ amadigri angu-37 ku-Fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 100 °F ku-Celsius | 100 degrees Fahrenheit → degrees Celsius
 amalitha angu-20 ngamagaloni | 20 liters → US gallons
 izinkomishi ezi-3 ngamamililitha | 3 US cups → milliliters
-izipuni ezi-2 ku-ml | 2 US tablespoons → milliliters
+izipuni ezi-2 ku-ml | 2 US tablespoons → ml (mL)
 100 m² ku-ft² | 100 meters^2 → feet^2
 ama-eka angu-3 ngamahektha | 3 acres → hectares
 amathani amabili ngamakhilogremu | 2 metric tons → kilograms

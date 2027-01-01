@@ -12,6 +12,7 @@
     <string name="copy_with_units">Zenbakia unitateekin</string>
     <string name="copy_formatted">Formatuarekin</string>
     <string name="copy_precise">Zehaztasun handia, zifrak: %1$s</string>
+    <string name="exact_value">Balio zehatza: %1$s</string>
     <string name="history">Historia</string>
     <string name="no_history">Zure kontsultak hemen agertuko dira</string>
     <string name="back">Atzera</string>

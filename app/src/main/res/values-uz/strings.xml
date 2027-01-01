@@ -12,6 +12,7 @@
     <string name="copy_with_units">Birliklari bilan son</string>
     <string name="copy_formatted">Formatlangan</string>
     <string name="copy_precise">Yuqori aniqlik, raqamlar: %1$s</string>
+    <string name="exact_value">Aniq qiymat: %1$s</string>
     <string name="history">Tarix</string>
     <string name="no_history">So‘rovlaringiz shu yerda ko‘rinadi</string>
     <string name="back">Orqaga</string>

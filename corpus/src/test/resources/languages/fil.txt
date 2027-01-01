@@ -33,13 +33,13 @@ ika-12 ng Hunyo 2026 | June 12, 2026
 ilang araw mula Enero 1 hanggang Marso 15 | March 15, 2027 − January 1, 2027 → days
 kalahating oras sa minuto | (1 ÷ 2) hours → minutes
 2 at kalahating kilo sa pounds | (2 + 1 ÷ 2) kilograms → pounds
-isa't kalahating litro sa ml | 1.5 liters → milliliters
+isa't kalahating litro sa ml | 1.5 liters → ml (mL)
 square root ng 16 | sqrt(16)
 100 hati sa 4 | 100 ÷ 4
 25 beses 4 | 25 × 4
 80 metro kuwadrado sa sqft | 80 meters^2 → feet^2
 2 ektarya sa sqm | 2 hectares → meters^2
-2 tasa sa ml | 2 US cups → milliliters
+2 tasa sa ml | 2 US cups → ml (mL)
 bente singko pesos beses 4 | 25 PHP × 4
 dalawampu't limang kilo sa libra | 25 kilograms → pounds
 ilang gramo ang isang libra | 1 pound → grams

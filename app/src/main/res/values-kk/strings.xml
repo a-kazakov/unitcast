@@ -12,6 +12,7 @@
     <string name="copy_with_units">Бірліктерімен сан</string>
     <string name="copy_formatted">Пішімделген</string>
     <string name="copy_precise">Жоғары дәлдік, цифрлар: %1$s</string>
+    <string name="exact_value">Дәл мәні: %1$s</string>
     <string name="history">Тарих</string>
     <string name="no_history">Сұрауларыңыз осында көрсетіледі</string>
     <string name="back">Артқа</string>

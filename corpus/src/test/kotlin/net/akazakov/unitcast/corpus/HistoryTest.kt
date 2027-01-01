@@ -12,26 +12,27 @@ class HistoryTest {
     private val engine = Engine()
 
     @Test
-    fun `the unit of a calculation is the one of the query that the user uses most`() {
+    fun `the unit of a calculation is the first one of the query, unless the user uses another one much more`() {
         check(
             """
             20 EUR + 10 USD | | 29.38 EUR · 31.33 USD · 5,099.29 JPY
-            20 EUR + 10 USD | USD 2, EUR 1 | 31.33 USD · 29.38 EUR · 5,099.29 JPY
+            20 EUR + 10 USD | USD 2, EUR 1 | 29.38 EUR · 31.33 USD · 5,099.29 JPY
+            20 EUR + 10 USD | USD 5, EUR 1 | 31.33 USD · 29.38 EUR · 5,099.29 JPY
             20 EUR + 10 USD | EUR 2, USD 1 | 29.38 EUR · 31.33 USD · 5,099.29 JPY
-            (20 EUR + 10 usd)/mo | | 29.38 EUR/mo · 31.33 USD/mo · 5,099.29 JPY/mo
-            (20 EUR + 10 usd)/mo | USD 2, EUR 1 | 31.33 USD/mo · 29.38 EUR/mo · 5,099.29 JPY/mo
-            (20 EUR + 10 usd)/mo | EUR 2, USD 1 | 29.38 EUR/mo · 31.33 USD/mo · 5,099.29 JPY/mo
+            (20 EUR + 10 usd)/mo | | 29.38 EUR/mo · 31.33 USD/mo · 357.41 EUR/yr
+            (20 EUR + 10 usd)/mo | USD 5, EUR 1 | 31.33 USD/mo · 29.38 EUR/mo · 357.41 EUR/yr
+            (20 EUR + 10 usd)/mo | EUR 2, USD 1 | 29.38 EUR/mo · 31.33 USD/mo · 357.41 EUR/yr
             (20 EUR + 10 usd)/mo over 3 months | | 88.13 EUR · 93.99 USD · 15,297.87 JPY
-            (20 EUR + 10 usd)/mo over 3 months | USD 2, EUR 1 | 93.99 USD · 88.13 EUR · 15,297.87 JPY
+            (20 EUR + 10 usd)/mo over 3 months | USD 5, EUR 1 | 93.99 USD · 88.13 EUR · 15,297.87 JPY
             (20 EUR + 10 usd)/mo over 3 months | EUR 2, USD 1 | 88.13 EUR · 93.99 USD · 15,297.87 JPY
             5 km + 3 mi | | 9.83 km · 6.11 mi
-            5 km + 3 mi | mile 2, kilometer 1 | 6.11 mi · 9.83 km
+            5 km + 3 mi | mile 2, kilometer 1 | 9.83 km · 6.11 mi
+            5 km + 3 mi | mile 9, kilometer 1 | 6.11 mi · 9.83 km
             5 km + 3 mi | kilometer 2, mile 1 | 9.83 km · 6.11 mi
-            (5 km + 3 mi)/h | | 9.83 km/h · 6.11 mph
-            (5 km + 3 mi)/h | mile 2, kilometer 1 | 6.11 mph · 9.83 km/h
-            (5 km + 3 mi)/h | kilometer 2, mile 1 | 9.83 km/h · 6.11 mph
-            2.5 USD/h + 20 EUR/mo | EUR 1 | 1,707.64 EUR/mo · 2.37 EUR/h · 2.53 USD/h
-            1 acre + 500 m^2 | meter 1 | 4,546.86 m² · 1.12 acres
+            (5 km + 3 mi)/h | | 9.83 km/h · 2.73 m/s
+            (5 km + 3 mi)/h | kilometer 2, mile 1 | 9.83 km/h · 2.73 m/s
+            2.5 USD/h + 20 EUR/mo | EUR 1 | 2.53 USD/h · 2.37 EUR/h · 60.71 USD/day
+            1 acre + 500 m^2 | meter 1 | 1.12 acres · 4,546.86 m²
             """,
         )
     }
@@ -42,28 +43,28 @@ class HistoryTest {
             """
             100 usd + 50 usd | | 150.00 USD · 140.64 EUR
             100 usd + 50 usd | CHF 5, USD 1 | 150.00 USD · 129.90 CHF · 140.64 EUR
-            20 EUR + 10 USD | CHF 5, USD 1 | 31.33 USD · 29.38 EUR · 27.13 CHF
-            20 USD/mo | | 18.75 EUR/mo · 3,255.05 JPY/mo
-            20 USD/mo | CHF 5, EUR 1 | 17.32 CHF/mo · 18.75 EUR/mo · 3,255.05 JPY/mo
+            20 EUR + 10 USD | CHF 5, USD 1 | 29.38 EUR · 31.33 USD · 27.13 CHF
+            20 USD/mo | | 243.33 USD/yr · 18.75 EUR/mo
+            20 USD/mo | CHF 5, EUR 1 | 17.32 CHF/mo · 243.33 USD/yr · 18.75 EUR/mo
             50 USD/h | day 2 | 1,200.00 USD/day · 46.88 EUR/h
             20 g/person | ounce 1 | 0.71 oz/person
-            100 km/h | meter 1, second 1 | 27.78 m/s · 62.14 mph
+            100 km/h | meter 1, second 1 | 62.14 mph · 91.13 ft/s
             """,
         )
     }
 
     @Test
-    fun `an answer in several units has a place by the uses of its set, and never a later one than without them`() {
+    fun `an answer in several units has a place by the uses of its set`() {
         check(
             """
-            180 cm | | 5.91 ft · 5 ft 10.87 in · 1.8 m
+            180 cm | | 5.91 ft · 5 ft 10.87 in · 70.87 in
             180 cm | centimeter 5, foot 5, inch 5, foot+inch 5 | 5 ft 10.87 in · 5.91 ft · 70.87 in
             180 cm | centimeter 6, foot 6, inch 5, foot+inch 5 | 5 ft 10.87 in · 5.91 ft · 70.87 in
-            180 cm | meter 7, foot 5, inch 5, foot+inch 5 | 1.8 m · 5 ft 10.87 in · 5.91 ft
-            180 cm | foot 9, meter 8, inch 1, foot+inch 1 | 5.91 ft · 5 ft 10.87 in · 1.8 m
-            1 m + 80 cm + 0 m | foot 5, inch 5, foot+inch 5 | 1.8 m · 180 cm · 5 ft 10.87 in
-            75 kg | stone 1, pound 1, stone+pound 1 | 11 st 11.35 lb · 11.81 st · 165.35 lb
-            75 kg | pound 4, stone 1 | 165.35 lb · 11.81 st · 11 st 11.35 lb
+            180 cm | meter 7, foot 5, inch 5, foot+inch 5 | 5 ft 10.87 in · 5.91 ft · 70.87 in
+            180 cm | foot 9, meter 8, inch 1, foot+inch 1 | 5.91 ft · 5 ft 10.87 in · 70.87 in
+            1 m + 80 cm + 0 m | foot 5, inch 5, foot+inch 5 | 1.8 m · 5 ft 10.87 in · 5.91 ft
+            75 kg | stone 1, pound 1, stone+pound 1 | 165.35 lb · 165 lb 5.55 oz · 11 st 11.35 lb
+            75 kg | pound 4, stone 1 | 165.35 lb · 11.81 st · 165 lb 5.55 oz
             """,
         )
     }
@@ -73,11 +74,11 @@ class HistoryTest {
         check(
             """
             20 EUR + 10 USD | EUR 3, USD 2 | 29.38 EUR · 31.33 USD
-            20 EUR + 10 USD | EUR 3, USD 2, USD/month 2 | 31.33 USD · 29.38 EUR
-            20 USD/day | CHF/month 1 | 17.32 CHF/day · 600.00 USD/mo
-            1 kg | EUR/100 gram 1 | 1,000 g · 2.2 lb
-            300 km | USD/100 kilometer 1 | 186.41 mi · 984,251.97 ft
-            ${'$'}30/kg | EUR/100 gram 1 | 28.13 EUR/kg · 2.81 EUR/100 g
+            20 EUR + 10 USD | EUR 3, USD 2, USD/month 2 | 29.38 EUR · 31.33 USD
+            20 USD/day | CHF/month 3 | 600.00 USD/mo · 17.32 CHF/day
+            1 kg | EUR/100 gram 1 | 2.2 lb · 2 lb 3.27 oz
+            300 km | USD/100 kilometer 1 | 186.41 mi · 328,083.99 yd
+            ${'$'}30/kg | EUR/100 gram 1 | 13.61 USD/lb · 28.13 EUR/kg
             """,
         )
     }
@@ -88,8 +89,8 @@ class HistoryTest {
             """
             0.5 btc at 60000 usd/btc | BTC 5, USD 1 | 30,000.00 USD · 0.613026 BTC
             40 h/week at ${'$'}20/h | hour 5 | 800.00 USD/week · 4.76 USD/h
-            20 USD/mo | hour 9, CHF 1 | 17.32 CHF/mo · 18.75 EUR/mo
-            100 km/h | minute 9 | 62.14 mph · 54 kt
+            20 USD/mo | hour 9, CHF 1 | 243.33 USD/yr · 18.75 EUR/mo
+            100 km/h | minute 9 | 62.14 mph · 91.13 ft/s
             10 W * 3 h | day 9 | 30 Wh · 108 kJ
             """,
         )

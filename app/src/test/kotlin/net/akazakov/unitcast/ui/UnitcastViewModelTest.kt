@@ -325,7 +325,8 @@ class UnitcastViewModelTest {
         val model = realModel(data)
         model.onTextChange("20 USD")
         assertFalse(checkNotNull(model.state.value.result).answers.any { it.key == "CAD" })
-        type(model, "50 CAD")
+        // The first currency of the data starts with 3.
+        listOf("50 CAD", "60 CAD", "70 CAD", "80 CAD").forEach { type(model, it) }
         model.onTextChange("")
         model.onTextChange("20 USD")
         assertEquals("28.73 CAD", model.state.value.result?.answers?.first()?.text)

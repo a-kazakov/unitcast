@@ -24,7 +24,7 @@
 30평은 몇 제곱미터 | 30 pyeong → meters^2
 84제곱미터는 몇 평 | 84 meters^2 → pyeong
 500ml는 몇 온스 | 500 milliliters → US fluid ounces
-1.5리터는 몇 ml | 1.5 liters → milliliters
+1.5리터는 몇 ml | 1.5 liters → ml (mL)
 500의 20% | 20% × 500
 500의 20퍼센트는 얼마 | 20% × 500
 80000원의 20% 할인 | 80,000 KRW − 20% × 80,000 KRW

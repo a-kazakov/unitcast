@@ -23,7 +23,7 @@
 38 ອົງສາ | 38 degrees Celsius
 20°C ເປັນຟາເຣນຮາຍ | 20 degrees Celsius → degrees Fahrenheit
 2 ລິດເທົ່າກັບຈັກມິນລີລິດ | 2 liters → milliliters
-3 ບ່ວງແກງເປັນ ml | 3 US tablespoons → milliliters
+3 ບ່ວງແກງເປັນ ml | 3 US tablespoons → ml (mL)
 3 ໄຮ່ເທົ່າກັບຈັກຕາແມັດ | 3 rai → meters^2
 2 ເຮັກຕາເປັນຕາແມັດ | 2 hectares → meters^2
 800 ຕາແມັດເປັນໄຮ່ | 800 meters^2 → rai

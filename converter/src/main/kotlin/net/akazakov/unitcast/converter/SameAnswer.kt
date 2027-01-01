@@ -15,8 +15,8 @@ public fun Answer.numberFor(result: Result, conversion: Conversion): Fraction? {
     val amount = result as? Amount
     val value = amount?.value?.realOrNull() ?: return null
     fun numberIn(unit: UnitExpression): Fraction? {
-        val reference = candidateOf(amount.target) ?: sourceOf(amount)
-        return Numbers(conversion, amount, value, reference, family = null).answerIn(Candidate(unit))?.amount
+        val reference = formOf(amount.target) ?: formOf(amount.source)
+        return (Numbers(conversion, amount, value, reference).answerIn(Form(unit)) as? Answer.Quantity)?.amount
     }
     return when (this) {
         is Answer.Number -> value

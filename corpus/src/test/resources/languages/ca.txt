@@ -2,14 +2,14 @@
 5 milles en km | 5 miles → kilometers
 5 milles a quilòmetres | 5 miles → kilometers
 quants km són 5 milles | 5 miles → kilometers
-quants ml té una tassa | 1 US cup → milliliters
+quants ml té una tassa | 1 US cup → ml (mL)
 1,80 m en peus | 1,80 meters → feet
 5 peus i 3 polzades en cm | 5 feet + 3 inches → centimeters
 80 metres quadrats en peus quadrats | 80 meters^2 → feet^2
 180 lliures en quilos | 180 pounds → kilograms
 mig quilo en grams | (1 ÷ 2) kilograms → grams
 2 tones en kg | 2 metric tons → kilograms
-2 tasses en ml | 2 US cups → milliliters
+2 tasses en ml | 2 US cups → ml (mL)
 20 dòlars en euros | 20 USD → EUR
 20 lliures en euros | 20 GBP → EUR
 50 cèntims en dòlars | 50 euro cents → dòlars (USD)

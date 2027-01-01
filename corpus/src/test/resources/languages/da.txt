@@ -6,8 +6,8 @@ hvor mange km er der på 5 engelske mil | 5 miles → kilometers
 6 fod 2 tommer i cm | 6 feet + 2 inches → centimeters
 150 pund i kg | 150 pounds → kilograms
 2,5 kilo i pund | 2,5 kilograms → pounds
-3 dl i ml | 3 deciliters → milliliters
-2 spsk i ml | 2 US tablespoons → milliliters
+3 dl i ml | 3 deciliters → ml (mL)
+2 spsk i ml | 2 US tablespoons → ml (mL)
 85 kvm i kvadratfod | 85 meters^2 → feet^2
 85 kvadratmeter i kvadratfod | 85 meters^2 → feet^2
 3 hektar i m2 | 3 hectares → meters^2

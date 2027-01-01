@@ -12,7 +12,7 @@ import kotlin.math.abs
 internal class TargetNames(private val text: String, private val target: Target?, private val unitText: UnitText) {
     /** The [line] with the [word] itself instead of one of its meanings. */
     fun write(line: ParsedLine, word: AmbiguousWord): ParsedLine {
-        val factor = (target as? Target.Unit)?.expression?.factors?.find { it.span == word.span }
+        val factor = target?.units().orEmpty().flatMap { it.factors }.find { it.span == word.span }
         // As in `g/100 ml`.
         val count = factor?.unit?.takeUnless { it.isSingle }?.let { "${it.count} " }.orEmpty()
         return line.renamed(word.span, count + nameOf(word), powerOf(word, factor))

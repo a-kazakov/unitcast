@@ -3,8 +3,8 @@
 5 մղոն քանի՞ կմ է | 5 miles → kilometers
 10 դյույմը սանտիմետրով | 10 inches → centimeters
 180 ֆունտը քանի կիլոգրամ է | 180 pounds → kilograms
-2,5 լիտրը քանի մլ է | 2,5 liters → milliliters
-3 բաժակը քանի մլ է | 3 US cups → milliliters
+2,5 լիտրը քանի մլ է | 2,5 liters → մլ (mL)
+3 բաժակը քանի մլ է | 3 US cups → մլ (mL)
 600 քմ քանի հեկտար է | 600 meters^2 → hectares
 30 քառակուսի մետրը քանի քառակուսի ֆուտ է | 30 meters^2 → feet^2
 3 խորանարդ մետրը քանի լիտր է | 3 meters^3 → liters

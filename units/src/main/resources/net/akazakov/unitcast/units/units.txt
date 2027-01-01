@@ -21,12 +21,11 @@
 #        whose factor names such a unit has a length for each of these. `=note`: what the length is; the languages
 #        have the words for the note.
 #
-# `&id,...|regions`: a set of units that people use together for one amount, the largest first. Of the sets for one amount
-#        the first one is the usual one. A set with `regions` goes before it there, and elsewhere waits until it is used.
+# `&id,...`: a set of units that people use together for one amount, the largest first.
 &week,day,hour,minute,second
 &foot,inch
 &pound,ounce
-&stone,pound|GB,IE
+&stone,pound
 &degree,arcminute,arcsecond
 # --- the lengths of units that have no fixed one
 %month|31,28,29,365/12=twelfth,365.2425/12=average

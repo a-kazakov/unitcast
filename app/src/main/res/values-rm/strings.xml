@@ -12,6 +12,7 @@
     <string name="copy_with_units">Numer cun unitads</string>
     <string name="copy_formatted">Formatà</string>
     <string name="copy_precise">Gronda precisiun, cifras: %1$s</string>
+    <string name="exact_value">Valur exacta: %1$s</string>
     <string name="history">Istorgia</string>
     <string name="no_history">Tias dumondas cumparan qua</string>
     <string name="back">Enavos</string>

@@ -20,8 +20,8 @@ dvesta pedeset evra u dolarima | 250 EUR → USD
 37 stepeni u farenhajtima | 37 degrees Celsius → degrees Fahrenheit
 350 farenhajta u celzijuse | 350 degrees Fahrenheit → degrees Celsius
 180°C u farenhajt | 180 degrees Celsius → degrees Fahrenheit
-3 šolje u ml | 3 US cups → milliliters
-2 kašike u ml | 2 US tablespoons → milliliters
+3 šolje u ml | 3 US cups → ml (mL)
+2 kašike u ml | 2 US tablespoons → ml (mL)
 20 deka u gramima | 20 decagrams → grams
 80 kvadrata u kvadratnim stopama | 80 meters^2 → feet^2
 5 ari u m2 | 5 square decameters → meters^2

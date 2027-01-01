@@ -7,9 +7,9 @@ hvor mange kilometer er 5 engelske mil | 5 miles → kilometers
 150 pund i kg | 150 pounds → kilograms
 2,5 kilo i pund | 2,5 kilograms → pounds
 3 hekto i gram | 3 hectograms → grams
-hvor mange ml er det i en kopp | 1 US cup → milliliters
-2 ss i ml | 2 US tablespoons → milliliters
-3 dl i ml | 3 deciliters → milliliters
+hvor mange ml er det i en kopp | 1 US cup → ml (mL)
+2 ss i ml | 2 US tablespoons → ml (mL)
+3 dl i ml | 3 deciliters → ml (mL)
 65 kvm i kvadratfot | 65 meters^2 → feet^2
 80 kvadratmeter i kvadratfot | 80 meters^2 → feet^2
 2 kubikkmeter i liter | 2 meters^3 → liters

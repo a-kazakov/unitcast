@@ -5,8 +5,8 @@
 180 фунтаў у кг | 180 pounds → kilograms
 70 кг у пудах | 70 kilograms → poods
 колькі грамаў у 1 унцыі | 1 ounce → grams
-2,5 літра ў мл | 2,5 liters → milliliters
-3 шклянкі ў мл | 0,75 liters → milliliters
+2,5 літра ў мл | 2,5 liters → мл (mL)
+3 шклянкі ў мл | 0,75 liters → мл (mL)
 6 сотак у м² | 6 square decameters → meters^2
 30 квадратных метраў у квадратных футах | 30 meters^2 → feet^2
 3 кубаметры ў літрах | 3 meters^3 → liters
@@ -52,7 +52,7 @@
 сінус 30 градусаў | sin(30 degrees)
 5 у квадраце | 5^2
 колькі км у мілі | 1 mile → kilometers
-колькі мл у шклянцы | 0,25 liters → milliliters
+колькі мл у шклянцы | 0,25 liters → мл (mL)
 1 рубель у капейках | 1 BYN → Belarusian kopecks
 зніжка 20% на 80 | 80 − 20% × 80
 зніжка 20% ад 80 | 80 − 20% × 80

@@ -13,7 +13,7 @@ pusė kilogramo gramais | (1 ÷ 2) kilograms → grams
 pusantro kilogramo gramais | 1,5 kilograms → grams
 20 dag į g | 20 decagrams → grams
 2 tonos kilogramais | 2 metric tons → kilograms
-3 šaukštai ml | 3 US tablespoons → milliliters
+3 šaukštai ml | 3 US tablespoons → ml (mL)
 5 kubai litrais | 5 meters^3 → liters
 80 kvadratinių metrų į kvadratines pėdas | 80 meters^2 → feet^2
 80 kv. m į kv. pėdas | 80 meters^2 → feet^2

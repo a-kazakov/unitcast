@@ -10,7 +10,7 @@
 36,6 градусів у фаренгейтах | 36,6 degrees Celsius → degrees Fahrenheit
 350°F в цельсіях | 350 degrees Fahrenheit → degrees Celsius
 100 за Фаренгейтом у Цельсіях | 100 degrees Fahrenheit → degrees Celsius
-3 склянки в мл | 0,75 liters → milliliters
+3 склянки в мл | 0,75 liters → мл (mL)
 20 соток у квадратних метрах | 20 square decameters → meters^2
 2 га в сотках | 2 hectares → square decameters
 20% від 500 | 20% × 500
@@ -73,8 +73,8 @@
 9:00 за нью-йоркським часом у Києві | December 30, 2026, 9:00 New York → Kyiv
 800 грн зі знижкою 20% | 800 UAH − 20% × 800 UAH
 три тисячі п'ятсот гривень у злотих | 3500 UAH → PLN
-півлітра в мл | 0,5 liters → milliliters
-100 Мбіт/с в МБ/с | 100 megabits/second → megabytes/second
+півлітра в мл | 0,5 liters → мл (mL)
+100 Мбіт/с в МБ/с | 100 megabits/second → МБ/second (MB/s)
 45 грн/л | 45 UAH/liter
 45 хвилин по 300 грн за годину | 45 minutes × 300 UAH/hour
 100 кВт·год по 4,32 грн | 100 kilowatt-hours × 4,32 UAH/kilowatt-hour

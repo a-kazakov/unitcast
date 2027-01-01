@@ -1,7 +1,7 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 5 milhas em km | 5 miles → kilometers
 quantos km são 5 milhas | 5 miles → kilometers
-quantos ml tem 2 xícaras | 2 US cups → milliliters
+quantos ml tem 2 xícaras | 2 US cups → ml (mL)
 1,80 m em pés | 1,80 meters → feet
 5 pés e 3 polegadas em cm | 5 feet + 3 inches → centimeters
 80 metros quadrados em pés quadrados | 80 meters^2 → feet^2

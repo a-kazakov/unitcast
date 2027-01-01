@@ -12,6 +12,7 @@
     <string name="copy_with_units">លេខជាមួយឯកតា</string>
     <string name="copy_formatted">មានទម្រង់</string>
     <string name="copy_precise">ភាពជាក់លាក់ខ្ពស់ ខ្ទង់៖ %1$s</string>
+    <string name="exact_value">តម្លៃពិតប្រាកដ៖ %1$s</string>
     <string name="history">ប្រវត្តិ</string>
     <string name="no_history">សំណួររបស់អ្នកនឹងបង្ហាញនៅទីនេះ</string>
     <string name="back">ថយក្រោយ</string>

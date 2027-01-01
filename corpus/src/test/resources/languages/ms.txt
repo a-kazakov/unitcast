@@ -14,8 +14,8 @@ RM12.90 sekilo x 2.5 kg | 12.90 MYR/kilogram × 2.5 kilograms
 38 darjah | 38 degrees Celsius
 100 fahrenheit ke celsius | 100 degrees Fahrenheit → degrees Celsius
 36.6 °C ke fahrenheit | 36.6 degrees Celsius → degrees Fahrenheit
-3 cawan ke ml | 3 US cups → milliliters
-2 sudu besar ke ml | 2 US tablespoons → milliliters
+3 cawan ke ml | 3 US cups → ml (mL)
+2 sudu besar ke ml | 2 US tablespoons → ml (mL)
 1200 kaki persegi ke meter persegi | 1200 feet^2 → meters^2
 2 ekar berapa hektar | 2 acres → hectares
 2 meter padu berapa liter | 2 meters^3 → liters
@@ -61,7 +61,7 @@ punca kuasa tiga 27 | cbrt(27)
 100 tolak 35 | 100 − 35
 100 kuasa kuda ke kW | 100 metric horsepower → kilowatts
 8 liter per 100 km | 8 liters/100 kilometers
-RM1.5 juta ke dolar | 1,500,000 MYR → USD
+RM1.5 juta ke dolar | 1,500,000 MYR → dolar (USD)
 berapa gram dalam satu paun | 1 pound → grams
 dari 9 pagi hingga 5 petang | 5:00 pm − 9:00 am
 5.30 petang | December 30, 2026, 5:30 pm Berlin

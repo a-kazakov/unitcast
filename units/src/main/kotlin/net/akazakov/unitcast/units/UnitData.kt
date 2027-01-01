@@ -41,7 +41,7 @@ public object UnitData {
 
     /** The units that people use together for one amount. Of the sets of one dimension the first is the usual one. */
     public val sets: List<UnitSet> =
-        file.sets.map { UnitSet(it.ids.map(::unit), it.regions) }
+        file.sets.map { UnitSet(it.ids.map(::unit)) }
 
     /** Every unit in the order of the files. */
     public val definitions: Collection<UnitDefinition> get() = byId.values

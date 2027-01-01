@@ -11,8 +11,8 @@ preveď 5 míľ na kilometre | 5 miles → kilometers
 pol kila v gramoch | (1 ÷ 2) kilograms → grams
 20 deka v gramoch | 20 decagrams → grams
 2 tony v kg | 2 metric tons → kilograms
-2 deci v ml | 2 deciliters → milliliters
-3 lyžice v ml | 3 US tablespoons → milliliters
+2 deci v ml | 2 deciliters → ml (mL)
+3 lyžice v ml | 3 US tablespoons → ml (mL)
 5 kubíkov v litroch | 5 meters^3 → liters
 80 m štvorcových v stopách štvorcových | 80 meters^2 → feet^2
 12 árov v m2 | 12 square decameters → meters^2

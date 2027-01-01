@@ -12,6 +12,7 @@
     <string name="copy_with_units">Թիվը՝ միավորներով</string>
     <string name="copy_formatted">Ձևաչափված</string>
     <string name="copy_precise">Բարձր ճշգրտություն, նիշեր՝ %1$s</string>
+    <string name="exact_value">Ճշգրիտ արժեք՝ %1$s</string>
     <string name="history">Պատմություն</string>
     <string name="no_history">Ձեր հարցումները կհայտնվեն այստեղ</string>
     <string name="back">Հետ</string>

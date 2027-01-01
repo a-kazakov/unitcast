@@ -18,9 +18,9 @@ másfél kiló grammban | 1,5 kilograms → grams
 5 mázsa kg-ban | 5 quintals → kilograms
 250 gramm unciában | 250 grams → ounces
 kétszázötven gramm unciában | 250 grams → ounces
-2 deci ml-ben | 2 deciliters → milliliters
-3 evőkanál ml-ben | 3 US tablespoons → milliliters
-egy csésze ml-ben | 1 US cup → milliliters
+2 deci ml-ben | 2 deciliters → ml (mL)
+3 evőkanál ml-ben | 3 US tablespoons → ml (mL)
+egy csésze ml-ben | 1 US cup → ml (mL)
 100 euró forintban | 100 EUR → forint (HUF)
 100 euró hány forint | 100 EUR → forint (HUF)
 mennyi 100 euró forintban | 100 EUR → forint (HUF)

@@ -10,10 +10,10 @@ mitu km on 5 miili | 5 miles → kilometers
 6 jalga ja 2 tolli sentimeetrites | 6 feet + 2 inches → centimeters
 250 grammi untsides | 250 grams → ounces
 pool kilo grammides | (1 ÷ 2) kilograms → grams
-poolteist liitrit ml | 1,5 liters → milliliters
-2 tassi ml | 2 US cups → milliliters
-3 supilusikatäit ml | 3 US tablespoons → milliliters
-2 klaasi ml | 0,4 liters → milliliters
+poolteist liitrit ml | 1,5 liters → ml (mL)
+2 tassi ml | 2 US cups → ml (mL)
+3 supilusikatäit ml | 3 US tablespoons → ml (mL)
+2 klaasi ml | 0,4 liters → ml (mL)
 80 ruutmeetrit ruutjalgades | 80 meters^2 → feet^2
 2 hektarit ruutmeetrites | 2 hectares → meters^2
 5 kuupmeetrit liitrites | 5 meters^3 → liters
