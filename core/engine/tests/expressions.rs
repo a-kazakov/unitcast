@@ -327,3 +327,14 @@ fn a_word_for_an_extra_half_extends_the_preceding_number() {
         ("ky", "жарым кило канча грамм", "500 g"),
     ]);
 }
+
+#[test]
+fn a_discount_with_its_own_base_is_one_operand_of_a_sum() {
+    answers(&[
+        ("es", "5 + descuento 20% en 80", "69"),
+        ("es", "5 + 20% de descuento en 80", "69"),
+        ("es", "5 + descuento 20% de 80 + 1", "70"),
+        ("es", "5 + descuento 20%", "9"),
+        ("en", "5 + 20% off of 80", "69"),
+    ]);
+}

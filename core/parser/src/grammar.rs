@@ -613,6 +613,7 @@ impl<'a> Reader<'a> {
             }
             if min == PRODUCT
                 && left.discount.is_some()
+                && w.token.kind != TokenKind::Word
                 && self.has(|p| matches!(p, Infix(CONVERSION | PRODUCT | SUM, ..)))
             {
                 left = self.remaining_percent(left)?;
@@ -845,6 +846,11 @@ impl<'a> Reader<'a> {
                     continue;
                 }
                 let mut rhs = self.expression(precedence.saturating_add(1))?;
+                // A discount without its own price is the remaining
+                // percentage. A phrase with a price is already a sum.
+                if rhs.discount.is_some() {
+                    rhs = self.remaining_percent(rhs)?;
+                }
                 // After a duration instead of an opening time, a marked
                 // time unit measures the second term of the subtraction.
                 if operator == Operator::Subtract
