@@ -153,6 +153,11 @@ impl Shape {
     pub fn stated_angle(&self) -> bool {
         self.kind == Kind::Quantity && self.dim.is_none() && self.below.is_empty()
     }
+    // Dividing two quantities can produce a bare number even when
+    // the written numerator and denominator are kept for display.
+    pub fn measured_rate(&self) -> bool {
+        self.kind == Kind::Quantity && self.rate()
+    }
     pub fn rate(&self) -> bool {
         !self.below.is_empty() || self.hidden.is_some()
     }
@@ -613,8 +618,8 @@ impl Reader<'_> {
         // A written rate can have cancelling dimensions. That does not
         // give it the same meaning as an angle in a sum.
         if add
-            && (l.shape.rate() && r.shape.stated_angle()
-                || r.shape.rate() && l.shape.stated_angle())
+            && (l.shape.measured_rate() && r.shape.stated_angle()
+                || r.shape.measured_rate() && l.shape.stated_angle())
         {
             return Err(incompatible(span));
         }

@@ -594,7 +594,14 @@ impl<'a> Reader<'a> {
             let initial = self.read_units(true, inverted)?;
             // A stated angle following a group measures the group. It cannot
             // silently convert an entire rate with cancelling dimensions.
-            if !explicit && value.shape.rate() && self.parser.shape(&initial.list).stated_angle() {
+            if !explicit
+                && value.shape.measured_rate()
+                && matches!(
+                    value.node.kind,
+                    Expr::Binary(Operator::Add | Operator::Subtract, ..)
+                )
+                && self.parser.shape(&initial.list).stated_angle()
+            {
                 return Err(incompatible(value.span().union(self.previous())));
             }
             let mut parts_only = initial.part;

@@ -716,6 +716,11 @@ fn a_price_denominator_cannot_supply_a_second_amount() {
 
 #[test]
 fn a_quotient_of_two_lengths_can_supply_a_number_of_radians() {
+    // A unit attached to a group measures that group in the written unit.
+    answers(&[
+        ("en", "(1 m / 2 m) degrees", "30 arcmin"),
+        ("en", "1 cm/m degrees", "0.57°"),
+    ]);
     let reader = support::engine(&["en"], "en");
     let r = support::request("en");
     for (q, expected) in [
@@ -723,7 +728,6 @@ fn a_quotient_of_two_lengths_can_supply_a_number_of_radians() {
         ("1 cm / 1 m in degrees", "0.57°"),
         ("1 rad + (1 m / 2 m)", "1.5 rad"),
         ("1 m / 2 m + 1 rad", "1.5 rad"),
-        ("(1 m / 2 m) degrees", "28.65°"),
     ] {
         let a = reader.answer(q, &r);
         assert_eq!(
@@ -732,7 +736,7 @@ fn a_quotient_of_two_lengths_can_supply_a_number_of_radians() {
             "{q}: {:?}",
             a.error
         );
-        let text = a.parsed.unwrap().text;
+        let text = a.parsed.map(|p| p.text).unwrap_or_default();
         assert!(text.contains("radians"), "{q}: {text}");
         assert_eq!(
             reader
