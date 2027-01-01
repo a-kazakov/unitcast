@@ -10,3 +10,7 @@ dependencies {
     implementation(projects.language)
     implementation(projects.parser.rules)
 }
+
+sourceSets.test {
+    resources.srcDir(rootProject.file("core/data/test"))
+}
