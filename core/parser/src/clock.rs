@@ -124,6 +124,30 @@ impl Reader<'_> {
             .is_some_and(|(first, clock)| first.dimension == clock.dimension)
     }
 
+    // At the end of a clock shift, a duration target can refer to the
+    // entire expression even when the arithmetic was parenthesized.
+    pub(super) fn elapsed_target(&self) -> bool {
+        let closing = self
+            .words
+            .iter()
+            .skip(self.at)
+            .take_while(|w| w.token.text == ")")
+            .count();
+        let Some(marker) = self.get(closing) else {
+            return false;
+        };
+        let offset = if marker.alt.has(|r| matches!(r, TargetForm)) {
+            closing
+        } else if marker.token.text == "→" || marker.alt.has(|r| matches!(r, Production::Target))
+        {
+            closing.saturating_add(1)
+        } else {
+            return false;
+        };
+        self.unit_after(offset)
+            .is_some_and(|unit| self.starts_with_duration(unit))
+    }
+
     fn clock_mark(&self) -> Option<bool> {
         self.word()?.alt.roles().find_map(|(r, _)| {
             if let Meridiem(before) = r {
@@ -216,7 +240,7 @@ impl Reader<'_> {
                 day.node.span = self.from(start);
                 return Ok(Some(day));
             }
-            if let Some(mut t) = self.clock_value(false)?
+            if let Some(mut t) = self.clock_value(following_day)?
                 && t.kind() == Kind::Time
             {
                 t.node.span = self.from(start);
@@ -230,7 +254,7 @@ impl Reader<'_> {
                     .get(1)
                     .is_some_and(|w| w.alt.has(|p| matches!(p, ClockPrefix))))
         {
-            self.clock_value(false)
+            self.clock_value(following_day)
         } else {
             Ok(None)
         }
@@ -310,6 +334,7 @@ impl Reader<'_> {
         };
         suffix.alt.has(|p| matches!(p, ZoneLast))
             && (self.range_start
+                || self.has(|p| matches!(p, RangeMiddle))
                 || matches!(
                     self.operator_at_offset(0),
                     Some(Operator::Add | Operator::Subtract)
@@ -637,7 +662,8 @@ impl Reader<'_> {
                 .attach(value, units.list, false, &units.count)
                 .map(Some);
         }
-        let slash = self.is("/") || self.has(|r| matches!(r, JoinUnits));
+        let slash = self.operator_at_offset(0) == Some(Operator::Divide)
+            || self.has(|r| matches!(r, JoinUnits));
         let per = slash
             && !self.has(|p| matches!(p, Production::Target))
             && self.get(1).is_some_and(|w| w.alt.unit.is_some());
@@ -650,6 +676,11 @@ impl Reader<'_> {
         let start_duration = previous.is_some_and(|w| {
             w.multiplies()
                 || w.token.text == "/"
+                || w.alt
+                    .uses
+                    .iter()
+                    .any(|s| matches!(s, Sense::Operator(Operator::Divide)))
+                || !ending_interval && w.alt.has(|r| matches!(r, JoinUnits))
                 || saved > 1 && !ending_interval && w.alt.has(|p| matches!(p, WholeSums))
                 || w.alt.has(|p| matches!(p, Production::Target))
                     && !w.alt.has(|r| matches!(r, RangeMiddle))
@@ -714,6 +745,13 @@ impl Reader<'_> {
         let time =
             clock(hour, minute, second).ok_or_else(|| error(Reason::InvalidNumber, clock_span))?;
         let mut value = Value::new(Expr::Time(time, zone), clock_span, Shape::of(Kind::Time));
+        if open && !day_adjacent {
+            value.elapsed_fields = Some(Box::new([
+                integer(i64::from(hour)),
+                integer(i64::from(minute)),
+                seconds.unwrap_or_default(),
+            ]));
+        }
         // With a place already named before the clock, the place
         // after it is a destination outside the clock's source span.
         if saved > 0 && self.words.first().is_some_and(|w| w.alt.zone.is_some()) {
