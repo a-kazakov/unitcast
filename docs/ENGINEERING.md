@@ -64,7 +64,7 @@ The parser test suite runs on an invented catalog (made-up words and dimensions)
 - Changes reach `main` only through a pull request, only by **squash and merge**. Merge commits are forbidden. Branch off current `main`; update a branch by rebase.
 - Small pull requests with one purpose; the description says what changed and how it was tested, with screenshots for UI.
 - `ci` job on each PR: build, all unit and architecture tests, Android lint, formatting, static analysis, screenshot/UI tests that run without a device; uploads an installable debug APK.
-- `codex-review` commit status: pending when a PR opens or gets a commit; success or failure only from the review of the current head commit.
+- `codex-review` commit status: the reviewer starts its workflow after each review; success or failure only from the review of the current head commit. A new commit has no status, so it cannot be merged before its review.
 - A new version starts the build automatically: when the version changes on `main`, the release workflow tags it, builds the signed release APK, and the bundle (AAB) for the stores, in GitHub Actions and publishes both in a GitHub Release. Neither is built by hand.
 - Signing uses repository secrets `SIGNING_KEYSTORE_BASE64` and `SIGNING_KEYSTORE_PASSWORD` (PKCS12, alias `unitcast`). A release without them fails clearly. Never commit a key. The repository is public.
 - Debug builds use the suffix `.debug`, so they install next to the release.
