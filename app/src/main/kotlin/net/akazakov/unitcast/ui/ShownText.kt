@@ -10,6 +10,7 @@ import net.akazakov.unitcast.parser.core.Span
 
 private const val LEFT_TO_RIGHT = '\u200e'
 private const val RIGHT_TO_LEFT = '\u200f'
+private const val APPROXIMATELY = '≈'
 private const val WORD = """[\p{L}\p{M}]+\.?"""
 
 /** `December 30, 2026`, `30. Dezember 2026`, `30 de diciembre de 2026`, and `2:15:00 pm`. */
@@ -27,14 +28,21 @@ private val signedNumbers = Regex("""[−-][\d.,]+(?:[e^][-−]?\d+)?|[\d.,]+[e^
  */
 internal class ShownText private constructor(
     line: String,
-    /** Invisible marks of the direction and the places in the line where they are inserted, in order. */
-    private val marks: List<Pair<Int, Char>>,
+    /** What is not in the line, a sign and invisible marks of the direction, with the places in it. */
+    inserted: List<Pair<Int, Char>>,
 ) {
-    constructor(line: String) : this(line, if (line.isRightToLeft()) marksOf(line) else emptyList())
+    private val marks = inserted.sortedBy { it.first }
+
+    /** If the line has a [rounded] number, a sign is at this place before it. */
+    constructor(line: String, rounded: Int? = null) :
+        this(line, signAt(rounded) + if (line.isRightToLeft()) marksOf(line) else emptyList())
 
     val text: String = StringBuilder(dates.replace(line) { it.value.replace(' ', '\u00a0') })
         .apply { marks.asReversed().forEach { (place, mark) -> insert(place, mark) } }
         .toString()
+
+    /** Where the sign of a rounded number is, or `null`. */
+    val sign: Span? = text.indexOf(APPROXIMATELY).takeIf { it >= 0 }?.let { Span(it, it + 1) }
 
     /** Where the text shows the part [span] of the line. */
     fun placeOf(span: Span): Span =
@@ -43,10 +51,11 @@ internal class ShownText private constructor(
     companion object {
         /**
          * The [line] of an amount for a table that goes from right to left, even if it has no words of that direction.
-         * Each of its [numbers] keeps its own direction, and so do the words between two of them, as one name.
+         * Each of its [numbers] keeps its own direction, and so do the words between two of them, as one name. The sign
+         * of a [rounded] number goes to its right.
          */
-        fun mirrored(line: String, numbers: List<Span>): ShownText {
-            if (line.isRightToLeft()) return ShownText(line)
+        fun mirrored(line: String, numbers: List<Span>, rounded: Int? = null): ShownText {
+            if (line.isRightToLeft()) return ShownText(line, rounded)
             val names = Span(0, line.length).without(numbers).mapNotNull { it.trimmed(line) }
             val marks = (numbers + names).sortedBy { it.start }.flatMap {
                 // The second mark from left to right keeps a sign at the end, such as a parenthesis, in its place.
@@ -57,17 +66,11 @@ internal class ShownText private constructor(
                     it.end to RIGHT_TO_LEFT,
                 )
             }
-            return ShownText(line, marks)
+            return ShownText(line, signAt(rounded) + marks)
         }
 
-        /**
-         * A [line] that begins with a formula of this [length] and ends with its unit. The formula goes from left to
-         * right as a whole, although it begins with a sign or a parenthesis.
-         */
-        fun ofNumber(line: String, length: Int): ShownText {
-            val marks = listOf(0 to LEFT_TO_RIGHT, length to RIGHT_TO_LEFT)
-            return ShownText(line, if (line.isRightToLeft()) marks else emptyList())
-        }
+        /** It comes before the marks of its place. */
+        private fun signAt(place: Int?): List<Pair<Int, Char>> = listOfNotNull(place?.to(APPROXIMATELY))
 
         private fun marksOf(line: String): List<Pair<Int, Char>> {
             val words = line.indices.filter { line[it] == ' ' && !isInsideName(line, it) }

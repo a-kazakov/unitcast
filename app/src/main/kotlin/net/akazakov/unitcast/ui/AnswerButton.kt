@@ -13,8 +13,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
@@ -26,8 +28,8 @@ import net.akazakov.unitcast.ui.theme.inPosterFont
 /** The texts of the menu begin close to the text of its answer. */
 private val MenuStart = 12.dp
 
-/** Four two-line ways fit between the main answer and the keyboard of a typical phone. */
-private val WayPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)
+/** Five ways of two lines fit between the main answer and the keyboard of a typical phone. */
+private val WayPadding = PaddingValues(horizontal = 16.dp, vertical = 5.dp)
 
 /** Everything about the [answer] in its place. A tap copies it, and a long press opens a menu with other ways. */
 @Composable
@@ -61,6 +63,14 @@ internal fun AnswerButton(
     }
 }
 
+/** A screen reader says in words that an [answer] is rounded. */
+@Composable
+internal fun Modifier.saysRounded(answer: ShownAnswer): Modifier {
+    if (answer.roundedAt == null) return this
+    val spoken = stringResource(R.string.approximately, answer.label)
+    return semantics { contentDescription = spoken }
+}
+
 /** The [ways] to copy an answer, each with the text that it copies, or with the beginning of a long number. */
 @Composable
 private fun CopyMenu(ways: List<AnswerCopy>, onDismiss: () -> Unit, onCopy: (AnswerCopy) -> Unit) {
@@ -84,7 +94,9 @@ private fun CopyMenu(ways: List<AnswerCopy>, onDismiss: () -> Unit, onCopy: (Ans
 @Composable
 private fun AnswerCopy.label(): String = when (way) {
     AnswerCopy.Way.Number -> stringResource(R.string.copy_number)
+    AnswerCopy.Way.Exact -> stringResource(R.string.copy_exact)
     AnswerCopy.Way.WithUnits -> stringResource(R.string.copy_with_units)
     AnswerCopy.Way.Formatted -> stringResource(R.string.copy_formatted)
-    AnswerCopy.Way.Precise -> stringResource(R.string.copy_precise, digits.toString())
+    AnswerCopy.Way.Decimals -> stringResource(R.string.copy_decimals)
+    AnswerCopy.Way.Precise -> pluralStringResource(R.plurals.copy_digits, digits, digits.toString())
 }

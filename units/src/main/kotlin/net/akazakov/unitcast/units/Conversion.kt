@@ -29,13 +29,20 @@ public class Conversion(private val rates: ExchangeRates, private val pi: Fracti
     }
 
     /** What a value in [from] has to be multiplied by for [to], because one counts turns and the other angles. */
-    public fun turnFactor(from: UnitExpression?, to: UnitExpression?): Fraction {
+    public fun turnFactor(from: UnitExpression?, to: UnitExpression?): Fraction =
+        when (val power = powerOfTurn(from, to)) {
+            0 -> Fraction.One
+            else -> fullTurn.pow(power)
+        }
+
+    /** The same factor as a power of a full turn in radians. */
+    public fun powerOfTurn(from: UnitExpression?, to: UnitExpression?): Int {
         val source = from?.turning()
         val target = to?.turning()
         return when {
-            source == null || target == null || source == target -> Fraction.One
-            source == Turning.Angle -> fullTurn.pow(-from.turns())
-            else -> fullTurn.pow(from.turns())
+            source == null || target == null || source == target -> 0
+            source == Turning.Angle -> -from.turns()
+            else -> from.turns()
         }
     }
 

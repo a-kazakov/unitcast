@@ -64,17 +64,17 @@ class MainActivityTest {
 
         rule.onNodeWithTag(Tags.FIELD).performTextInput("8 oz")
         rule.waitUntilAtLeastOneExists(hasText("8 ounces"), TIMEOUT_MILLIS)
-        rule.onNodeWithTag(Tags.ANSWER).assertTextContains("226.8 g")
+        rule.onNodeWithTag(Tags.ANSWER).assertTextContains("≈226.8 g")
 
         // An unfinished word changes nothing.
         rule.onNodeWithTag(Tags.FIELD).performTextInput(" in lit")
         rule.waitForIdle()
-        rule.onNodeWithTag(Tags.ANSWER).assertTextContains("226.8 g")
+        rule.onNodeWithTag(Tags.ANSWER).assertTextContains("≈226.8 g")
         rule.onNodeWithTag(Tags.FIELD).performTextInput("ers")
-        rule.waitUntilAtLeastOneExists(hasText("0.24 L"), TIMEOUT_MILLIS)
+        rule.waitUntilAtLeastOneExists(hasText("≈0.24 L"), TIMEOUT_MILLIS)
 
         rule.activityRule.scenario.recreate()
-        rule.waitUntilAtLeastOneExists(hasText("0.24 L"), TIMEOUT_MILLIS)
+        rule.waitUntilAtLeastOneExists(hasText("≈0.24 L"), TIMEOUT_MILLIS)
         rule.onNodeWithTag(Tags.FIELD).assertIsFocused()
     }
 
@@ -124,7 +124,7 @@ class MainActivityTest {
     fun `a tap on an example answers it, and the keyboard stays open`() {
         rule.waitUntilAtLeastOneExists(hasText("2 m in ft"), TIMEOUT_MILLIS)
         rule.onNodeWithText("2 m in ft").performClick()
-        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.ANSWER).and(hasText("6.56 ft")), TIMEOUT_MILLIS)
+        rule.waitUntilAtLeastOneExists(hasTestTag(Tags.ANSWER).and(hasText("≈6.56 ft")), TIMEOUT_MILLIS)
         rule.onNodeWithTag(Tags.FIELD).assertTextContains("2 m in ft").assertIsFocused()
         val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         assertTrue(shadowOf(keyboard).isSoftInputVisible)

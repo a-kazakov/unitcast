@@ -50,14 +50,6 @@ public class Evaluator private constructor(rates: ExchangeRates, here: NamedZone
     private val quantities = Quantities(conversion)
     private val arithmetic = Arithmetic(conversion)
 
-    /** The same query with other digits. Only a number without any rounding is the same in both. */
-    private val second by lazy {
-        if (isSecond) null else Evaluator(rates, here, digits?.let { it / 2 } ?: OTHER_DIGITS, isSecond = true)
-    }
-    private val functions =
-        Functions(arithmetic, quantities, math, Jumps(quantities, conversion, digits) { second?.amountAt?.invoke(it) })
-    private val moments = Moments(here)
-
     /** What a part of the tree is worth, or `null` if it is not an amount. */
     private val amountAt: (Node) -> Measure? = { node ->
         try {
@@ -66,6 +58,17 @@ public class Evaluator private constructor(rates: ExchangeRates, here: NamedZone
             null
         }
     }
+
+    /** The same calculation without any rounding, for the trees that it is possible for. */
+    public val exact: ExactEvaluator = ExactEvaluator(conversion, amountAt)
+
+    /** The same query with other digits. Only a number without any rounding is the same in both. */
+    private val second by lazy {
+        if (isSecond) null else Evaluator(rates, here, digits?.let { it / 2 } ?: OTHER_DIGITS, isSecond = true)
+    }
+    private val functions =
+        Functions(arithmetic, quantities, math, Jumps(quantities, exact, digits) { second?.amountAt?.invoke(it) })
+    private val moments = Moments(here)
 
     public fun evaluate(tree: Node): Evaluation = try {
         context(math) { Evaluation.Success(resultOf(tree, valueOf(tree))) }

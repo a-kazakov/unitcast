@@ -9,10 +9,17 @@
     <string name="copied">S-a copiat</string>
     <string name="copy_ways">Moduri de copiere</string>
     <string name="copy_number">Doar numărul</string>
+    <string name="copy_exact">Valoare exactă</string>
     <string name="copy_with_units">Număr cu unități</string>
     <string name="copy_formatted">Formatat</string>
-    <string name="copy_precise">Precizie ridicată, cifre: %1$s</string>
+    <string name="copy_decimals">10 zecimale</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s cifră</item>
+        <item quantity="few">%1$s cifre</item>
+        <item quantity="other">%1$s de cifre</item>
+    </plurals>
     <string name="exact_value">Valoare exactă: %1$s</string>
+    <string name="approximately">Aproximativ %1$s</string>
     <string name="history">Istoric</string>
     <string name="no_history">Aici vor apărea expresiile dvs.</string>
     <string name="back">Înapoi</string>
@@ -49,7 +56,7 @@
 
     <string name="settings">Setări</string>
     <string name="languages">Limbi</string>
-    <string name="languages_explained">Expresiile sunt înțelese în aceste limbi. Ordinea lor contează doar dacă nici expresia, nici istoricul nu arată ce înseamnă un cuvânt.</string>
+    <string name="languages_explained">Ordinea influențează unitățile alese implicit.</string>
     <string name="add_language">Adăugați o limbă</string>
     <string name="search_language">Căutați</string>
     <string name="no_such_language">Nu există o astfel de limbă</string>

@@ -19,6 +19,7 @@ import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.Quantity
+import net.akazakov.unitcast.parser.core.tree.Signature
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.foldedOrNull
 import net.akazakov.unitcast.parser.core.tree.isBelowOne
@@ -64,12 +65,26 @@ internal class PowerReader(
     private fun withFactors(start: Int, left: Candidate): List<Candidate> {
         val operand = left.value
         val isCoefficient = operand != null && !operand.isGrouped &&
-            (operand.node.lastFactor is ConstantValue || operand.node.foldedOrNull(MAX_COEFFICIENT_DIGITS) != null)
+            (operand.node.lastFactor.isSymbolic || operand.node.foldedOrNull(MAX_COEFFICIENT_DIGITS) != null)
         if (!isCoefficient || !isFactorAt(left.end)) return listOf(left)
         val factors = state.budget.nested { powersAt(left.end) + calls.prefixCallsAt(left.end) }
         return listOf(left) + factors.mapNotNull { state.combine(start, left, it, algebra::multiply) }
             .flatMap { withFactors(start, it) }
     }
+
+    /**
+     * A product with a constant or a root needs no sign: `√2π`, `π²√2`. After `^2` it is unclear where the exponent
+     * ends.
+     */
+    private val Node.isSymbolic: Boolean
+        get() {
+            val hasRaisedExponent = this is Binary && operator == Operator.Power && right.isUnwritten
+            val base = if (this is Binary && hasRaisedExponent) left else this
+            val signature = (this as? Call)?.function?.signature
+            return base is ConstantValue || signature is Signature.Root || signature == Signature.AnyRoot
+        }
+
+    private val Node.isUnwritten: Boolean get() = this is NumberLiteral && written == null
 
     private val Node.lastFactor: Node get() = if (this is Binary && operator == Operator.Multiply) right else this
 

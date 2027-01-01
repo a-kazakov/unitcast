@@ -9,10 +9,17 @@
     <string name="copied">הועתק</string>
     <string name="copy_ways">דרכי העתקה</string>
     <string name="copy_number">המספר בלבד</string>
+    <string name="copy_exact">ערך מדויק</string>
     <string name="copy_with_units">המספר עם היחידות</string>
     <string name="copy_formatted">מעוצב</string>
-    <string name="copy_precise">דיוק גבוה, ספרות: %1$s</string>
+    <string name="copy_decimals">10 ספרות אחרי הנקודה</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ספרה</item>
+        <item quantity="two">%1$s ספרות</item>
+        <item quantity="other">%1$s ספרות</item>
+    </plurals>
     <string name="exact_value">ערך מדויק: %1$s</string>
+    <string name="approximately">בערך %1$s</string>
     <string name="history">היסטוריה</string>
     <string name="no_history">השאילתות שלך יופיעו כאן</string>
     <string name="back">חזרה</string>
@@ -49,7 +56,7 @@
 
     <string name="settings">הגדרות</string>
     <string name="languages">שפות</string>
-    <string name="languages_explained">אפשר לכתוב שאילתות בשפות האלה. הסדר שלהן חשוב רק אם לא השאילתה ולא ההיסטוריה שלך מראות מה משמעות המילה.</string>
+    <string name="languages_explained">הסדר משפיע על היחידות שנבחרות כברירת מחדל.</string>
     <string name="add_language">הוספת שפה</string>
     <string name="search_language">חיפוש</string>
     <string name="no_such_language">אין שפה כזו</string>

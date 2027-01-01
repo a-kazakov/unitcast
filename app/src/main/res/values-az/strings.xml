@@ -9,10 +9,16 @@
     <string name="copied">Kopyalandı</string>
     <string name="copy_ways">Kopyalama üsulları</string>
     <string name="copy_number">Yalnız ədəd</string>
+    <string name="copy_exact">Dəqiq qiymət</string>
     <string name="copy_with_units">Vahidləri ilə ədəd</string>
     <string name="copy_formatted">Formatlanmış</string>
-    <string name="copy_precise">Yüksək dəqiqlik, rəqəmlər: %1$s</string>
+    <string name="copy_decimals">10 onluq yer</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s rəqəm</item>
+        <item quantity="other">%1$s rəqəm</item>
+    </plurals>
     <string name="exact_value">Dəqiq qiymət: %1$s</string>
+    <string name="approximately">Təxminən %1$s</string>
     <string name="history">Tarixçə</string>
     <string name="no_history">Sorğularınız burada görünəcək</string>
     <string name="back">Geri</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Ayarlar</string>
     <string name="languages">Dillər</string>
-    <string name="languages_explained">Sorğular bu dillərdə başa düşülür. Onların sırası yalnız nə sorğu, nə də tarixçəniz sözün mənasını göstərmədikdə əhəmiyyət daşıyır.</string>
+    <string name="languages_explained">Sıra standart olaraq hansı vahidlərin seçilməsinə təsir edir.</string>
     <string name="add_language">Dil əlavə et</string>
     <string name="search_language">Axtarış</string>
     <string name="no_such_language">Belə dil yoxdur</string>

@@ -5,6 +5,7 @@ import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.token.ARGUMENT_SEPARATOR
 import net.akazakov.unitcast.parser.core.token.FunctionWord
+import net.akazakov.unitcast.parser.core.token.Token
 
 /** Reads calls of functions, with and without parentheses. */
 internal class CallReader(
@@ -56,8 +57,8 @@ internal class CallReader(
      * be shorter, this only applies if the query has no other meaning. A unit that comes before numbers stays a unit.
      */
     fun prefixCallsAt(start: Int): List<Candidate> {
-        val name = state.words.functions.prefixAt(start)?.takeIf { units.unitsBeforeNumber(start).isEmpty() }
-            ?: return emptyList()
+        val name = state.words.functions.prefixAt(start)
+            ?.takeIf { units.unitsBeforeNumber(start).isEmpty() && rootAt(start) == null } ?: return emptyList()
         val operands = state.budget.nested { source.expressions(Level.Unary, name.end) }
         val longest = operands.filter { it.error == null }.maxOfOrNull { it.end }
         return operands.map { operand ->
@@ -69,6 +70,27 @@ internal class CallReader(
             } else {
                 called(start, name, listOf(argument), operand.end, evidence)
             }
+        }
+    }
+
+    /**
+     * The function whose sign is at [start], if it only takes what is directly after it: `√3/2` is a half of a
+     * root, although `3/2` is one number after a word.
+     */
+    private fun rootAt(start: Int): FunctionWord? = state.words.functions.prefixAt(start)?.takeIf { name ->
+        val next = name.end
+        name.isSign && (
+            tokens[next] is Token.Number || state.words.constantAt(next) != null ||
+                state.words.functions.callAt(next) != null || rootAt(next) != null
+            )
+    }
+
+    /** The values of the sign at [start] with what is directly after it, one of the [values] there. */
+    fun rootsAt(start: Int, values: (Int) -> List<Candidate>): List<Candidate> {
+        val name = rootAt(start) ?: return emptyList()
+        return (values(name.end) + callsAt(name.end) + rootsAt(name.end, values)).map { operand ->
+            val argument = operand.value
+            if (argument == null) operand else called(start, name, listOf(argument), operand.end, operand.evidence)
         }
     }
 

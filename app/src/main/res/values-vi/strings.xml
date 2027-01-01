@@ -9,10 +9,15 @@
     <string name="copied">Đã sao chép</string>
     <string name="copy_ways">Cách sao chép</string>
     <string name="copy_number">Chỉ số</string>
+    <string name="copy_exact">Giá trị chính xác</string>
     <string name="copy_with_units">Số kèm đơn vị</string>
     <string name="copy_formatted">Có định dạng</string>
-    <string name="copy_precise">Độ chính xác cao, số chữ số: %1$s</string>
+    <string name="copy_decimals">10 chữ số thập phân</string>
+    <plurals name="copy_digits">
+        <item quantity="other">%1$s chữ số</item>
+    </plurals>
     <string name="exact_value">Giá trị chính xác: %1$s</string>
+    <string name="approximately">Khoảng %1$s</string>
     <string name="history">Lịch sử</string>
     <string name="no_history">Các truy vấn của bạn sẽ xuất hiện ở đây</string>
     <string name="back">Quay lại</string>
@@ -49,7 +54,7 @@
 
     <string name="settings">Cài đặt</string>
     <string name="languages">Ngôn ngữ</string>
-    <string name="languages_explained">Ứng dụng hiểu truy vấn bằng các ngôn ngữ này. Thứ tự chỉ quan trọng khi cả truy vấn lẫn lịch sử đều không cho biết nghĩa của một từ.</string>
+    <string name="languages_explained">Thứ tự ảnh hưởng đến đơn vị được chọn theo mặc định.</string>
     <string name="add_language">Thêm ngôn ngữ</string>
     <string name="search_language">Tìm kiếm</string>
     <string name="no_such_language">Không có ngôn ngữ này</string>

@@ -62,6 +62,16 @@ class ThemeTest {
         )
     }
 
+    /** What a sign needs, see https://www.w3.org/TR/WCAG22/#non-text-contrast. */
+    @Test
+    fun `the sign of a rounded number can be seen, but it is paler than a note`() {
+        listOf(LightColors, DarkColors).forEach { scheme ->
+            val contrast = contrastOf(scheme.outline, scheme.surface)
+            assertTrue("$contrast", contrast >= 3f)
+            assertTrue("$contrast", contrast < contrastOf(scheme.onSurfaceVariant, scheme.surface) * 0.8f)
+        }
+    }
+
     private fun contrastOf(one: Color, other: Color): Float {
         val (dark, light) = listOf(one.luminance(), other.luminance()).sorted()
         return (light + 0.05f) / (dark + 0.05f)
@@ -83,7 +93,7 @@ class ThemeTest {
         val wrong = (Char.MIN_VALUE..Char.MAX_VALUE)
             .filter { it.isLetter() && isInPosterFont(it) && !font.canDisplay(it) }
         assertEquals(emptyList<Char>(), wrong)
-        assertTrue("0123456789.,−+×÷/^()→∞°%$€£¥µ²³".all(font::canDisplay))
+        assertTrue("0123456789.,−+×÷/^()→∞≈°%$€£¥µ²³".all(font::canDisplay))
     }
 
     private fun wordsOf(text: String) = text.systemWords().map { text.substring(it) }

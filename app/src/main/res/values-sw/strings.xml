@@ -9,10 +9,16 @@
     <string name="copied">Imenakiliwa</string>
     <string name="copy_ways">Njia za kunakili</string>
     <string name="copy_number">Nambari pekee</string>
+    <string name="copy_exact">Thamani kamili</string>
     <string name="copy_with_units">Nambari pamoja na vipimo</string>
     <string name="copy_formatted">Iliyoumbizwa</string>
-    <string name="copy_precise">Usahihi wa juu, tarakimu: %1$s</string>
+    <string name="copy_decimals">Nafasi 10 za desimali</string>
+    <plurals name="copy_digits">
+        <item quantity="one">Tarakimu %1$s</item>
+        <item quantity="other">Tarakimu %1$s</item>
+    </plurals>
     <string name="exact_value">Thamani kamili: %1$s</string>
+    <string name="approximately">Takriban %1$s</string>
     <string name="history">Historia</string>
     <string name="no_history">Maswali yako yataonekana hapa</string>
     <string name="back">Rudi nyuma</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Mipangilio</string>
     <string name="languages">Lugha</string>
-    <string name="languages_explained">Maswali yanaeleweka katika lugha hizi. Mpangilio wake ni muhimu tu ikiwa swali na historia yako hazionyeshi maana ya neno.</string>
+    <string name="languages_explained">Mpangilio huathiri vipimo vinavyochaguliwa kwa chaguomsingi.</string>
     <string name="add_language">Ongeza lugha</string>
     <string name="search_language">Tafuta</string>
     <string name="no_such_language">Hakuna lugha kama hiyo</string>

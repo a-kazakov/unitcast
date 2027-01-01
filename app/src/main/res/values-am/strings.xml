@@ -9,10 +9,16 @@
     <string name="copied">ተቀድቷል</string>
     <string name="copy_ways">የመቅዳት መንገዶች</string>
     <string name="copy_number">ቁጥር ብቻ</string>
+    <string name="copy_exact">ትክክለኛ ዋጋ</string>
     <string name="copy_with_units">ቁጥር ከመለኪያ ጋር</string>
     <string name="copy_formatted">የተቀረጸ</string>
-    <string name="copy_precise">ከፍተኛ ትክክለኛነት፣ አሃዞች፦ %1$s</string>
+    <string name="copy_decimals">10 አስርዮሽ ቦታዎች</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s አሃዝ</item>
+        <item quantity="other">%1$s አሃዞች</item>
+    </plurals>
     <string name="exact_value">ትክክለኛ ዋጋ፦ %1$s</string>
+    <string name="approximately">በግምት %1$s</string>
     <string name="history">ታሪክ</string>
     <string name="no_history">ጥያቄዎችዎ እዚህ ይታያሉ</string>
     <string name="back">ተመለስ</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">ቅንብሮች</string>
     <string name="languages">ቋንቋዎች</string>
-    <string name="languages_explained">ጥያቄዎች በእነዚህ ቋንቋዎች ይተረጎማሉ። ቅደም ተከተላቸው የሚያስፈልገው የአንድ ቃል ትርጉም ከጥያቄውም ሆነ ከታሪክዎ ካልታወቀ ብቻ ነው።</string>
+    <string name="languages_explained">ቅደም ተከተሉ በነባሪ በሚመረጡ አሃዶች ላይ ተጽዕኖ ያሳድራል።</string>
     <string name="add_language">ቋንቋ አክል</string>
     <string name="search_language">ፈልግ</string>
     <string name="no_such_language">እንዲህ ያለ ቋንቋ የለም</string>

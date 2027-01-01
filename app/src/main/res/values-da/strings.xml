@@ -9,10 +9,16 @@
     <string name="copied">Kopieret</string>
     <string name="copy_ways">Måder at kopiere på</string>
     <string name="copy_number">Kun tallet</string>
+    <string name="copy_exact">Eksakt værdi</string>
     <string name="copy_with_units">Tal med enheder</string>
     <string name="copy_formatted">Formateret</string>
-    <string name="copy_precise">Høj præcision, cifre: %1$s</string>
+    <string name="copy_decimals">10 decimaler</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ciffer</item>
+        <item quantity="other">%1$s cifre</item>
+    </plurals>
     <string name="exact_value">Eksakt værdi: %1$s</string>
+    <string name="approximately">Cirka %1$s</string>
     <string name="history">Historik</string>
     <string name="no_history">Her vises det, du har indtastet</string>
     <string name="back">Tilbage</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Indstillinger</string>
     <string name="languages">Sprog</string>
-    <string name="languages_explained">Indtastninger forstås på disse sprog. Rækkefølgen betyder kun noget, hvis hverken indtastningen eller din historik viser, hvad et ord betyder.</string>
+    <string name="languages_explained">Rækkefølgen påvirker, hvilke enheder der vælges som standard.</string>
     <string name="add_language">Tilføj sprog</string>
     <string name="search_language">Søg</string>
     <string name="no_such_language">Intet sprog med det navn</string>

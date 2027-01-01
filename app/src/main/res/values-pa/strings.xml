@@ -9,10 +9,16 @@
     <string name="copied">ਕਾਪੀ ਹੋ ਗਿਆ</string>
     <string name="copy_ways">ਕਾਪੀ ਕਰਨ ਦੇ ਤਰੀਕੇ</string>
     <string name="copy_number">ਸਿਰਫ਼ ਸੰਖਿਆ</string>
+    <string name="copy_exact">ਸਹੀ ਮੁੱਲ</string>
     <string name="copy_with_units">ਇਕਾਈ ਸਮੇਤ ਸੰਖਿਆ</string>
     <string name="copy_formatted">ਫਾਰਮੈਟ ਕੀਤਾ</string>
-    <string name="copy_precise">ਉੱਚ ਸ਼ੁੱਧਤਾ, ਅੰਕ: %1$s</string>
+    <string name="copy_decimals">10 ਦਸ਼ਮਲਵ ਸਥਾਨ</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ਅੰਕ</item>
+        <item quantity="other">%1$s ਅੰਕ</item>
+    </plurals>
     <string name="exact_value">ਸਹੀ ਮੁੱਲ: %1$s</string>
+    <string name="approximately">ਲਗਭਗ %1$s</string>
     <string name="history">ਇਤਿਹਾਸ</string>
     <string name="no_history">ਤੁਹਾਡੇ ਹਿਸਾਬ ਇੱਥੇ ਦਿਸਣਗੇ</string>
     <string name="back">ਪਿੱਛੇ</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">ਸੈਟਿੰਗਾਂ</string>
     <string name="languages">ਭਾਸ਼ਾਵਾਂ</string>
-    <string name="languages_explained">ਇਨਪੁੱਟ ਇਹਨਾਂ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਸਮਝਿਆ ਜਾਂਦਾ ਹੈ। ਉਨ੍ਹਾਂ ਦਾ ਕ੍ਰਮ ਸਿਰਫ਼ ਤਾਂ ਮਾਇਨੇ ਰੱਖਦਾ ਹੈ ਜੇ ਨਾ ਇਨਪੁੱਟ ਤੋਂ ਅਤੇ ਨਾ ਹੀ ਤੁਹਾਡੇ ਇਤਿਹਾਸ ਤੋਂ ਪਤਾ ਲੱਗੇ ਕਿ ਸ਼ਬਦ ਦਾ ਕੀ ਅਰਥ ਹੈ।</string>
+    <string name="languages_explained">ਕ੍ਰਮ ਮੂਲ ਰੂਪ ਵਿੱਚ ਚੁਣੀਆਂ ਜਾਣ ਵਾਲੀਆਂ ਇਕਾਈਆਂ ਉੱਤੇ ਅਸਰ ਪਾਉਂਦਾ ਹੈ।</string>
     <string name="add_language">ਭਾਸ਼ਾ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="search_language">ਖੋਜੋ</string>
     <string name="no_such_language">ਅਜਿਹੀ ਕੋਈ ਭਾਸ਼ਾ ਨਹੀਂ ਹੈ</string>

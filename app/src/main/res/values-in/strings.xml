@@ -9,10 +9,15 @@
     <string name="copied">Disalin</string>
     <string name="copy_ways">Cara menyalin</string>
     <string name="copy_number">Angka saja</string>
+    <string name="copy_exact">Nilai eksak</string>
     <string name="copy_with_units">Angka dengan satuan</string>
     <string name="copy_formatted">Terformat</string>
-    <string name="copy_precise">Presisi tinggi, digit: %1$s</string>
+    <string name="copy_decimals">10 angka desimal</string>
+    <plurals name="copy_digits">
+        <item quantity="other">%1$s digit</item>
+    </plurals>
     <string name="exact_value">Nilai eksak: %1$s</string>
+    <string name="approximately">Kira-kira %1$s</string>
     <string name="history">Riwayat</string>
     <string name="no_history">Kueri Anda akan muncul di sini</string>
     <string name="back">Kembali</string>
@@ -49,7 +54,7 @@
 
     <string name="settings">Setelan</string>
     <string name="languages">Bahasa</string>
-    <string name="languages_explained">Kueri dipahami dalam bahasa-bahasa ini. Urutannya hanya penting jika kueri maupun riwayat tidak menunjukkan arti sebuah kata.</string>
+    <string name="languages_explained">Urutan memengaruhi satuan yang dipilih secara default.</string>
     <string name="add_language">Tambahkan bahasa</string>
     <string name="search_language">Telusuri</string>
     <string name="no_such_language">Bahasa tidak ditemukan</string>

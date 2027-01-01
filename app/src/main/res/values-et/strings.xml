@@ -9,10 +9,16 @@
     <string name="copied">Kopeeritud</string>
     <string name="copy_ways">Kopeerimise viisid</string>
     <string name="copy_number">Ainult arv</string>
+    <string name="copy_exact">Täpne väärtus</string>
     <string name="copy_with_units">Arv koos ühikutega</string>
     <string name="copy_formatted">Vormindatud</string>
-    <string name="copy_precise">Suur täpsus, numbrikohti: %1$s</string>
+    <string name="copy_decimals">10 kohta pärast koma</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s number</item>
+        <item quantity="other">%1$s numbrit</item>
+    </plurals>
     <string name="exact_value">Täpne väärtus: %1$s</string>
+    <string name="approximately">Ligikaudu %1$s</string>
     <string name="history">Ajalugu</string>
     <string name="no_history">Siia ilmuvad teie päringud</string>
     <string name="back">Tagasi</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Seaded</string>
     <string name="languages">Keeled</string>
-    <string name="languages_explained">Päringuid mõistetakse nendes keeltes. Nende järjekord on oluline ainult siis, kui ei päring ega teie ajalugu ei näita, mida sõna tähendab.</string>
+    <string name="languages_explained">Järjekord mõjutab, millised ühikud vaikimisi valitakse.</string>
     <string name="add_language">Lisa keel</string>
     <string name="search_language">Otsi</string>
     <string name="no_such_language">Sellist keelt pole</string>

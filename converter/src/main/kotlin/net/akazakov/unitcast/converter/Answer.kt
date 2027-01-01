@@ -20,7 +20,13 @@ public sealed interface Answer {
      * An amount in several units, the largest first, without those whose number is zero. The numbers have no sign and
      * are whole, but the last one may have a fraction. It is rounded here, because that can change the other numbers.
      */
-    public class Combined(public val isNegative: Boolean, public val parts: List<Part>) : Answer {
+    public class Combined(
+        public val isNegative: Boolean,
+        public val parts: List<Part>,
+        /** The amount without rounding in the smallest of the units, and what the [parts] together are in it. */
+        public val whole: Quantity,
+        public val sum: Fraction,
+    ) : Answer {
         public class Part(public val number: Fraction, public val unit: UnitExpression)
     }
 

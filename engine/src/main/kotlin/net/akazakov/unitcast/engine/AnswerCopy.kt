@@ -6,12 +6,15 @@ public class AnswerCopy(
     public val text: String,
     /** The text for a menu: of a number that nobody reads to the end, only the first digits. */
     public val shown: String = text,
-    /** How many digits a [long number][Way.Precise] has, or 0. */
+    /** How many digits a [precise number][Way.Precise] has, or 0. */
     public val digits: Int = 0,
 ) {
     public enum class Way {
         /** Only the number, in a form that spreadsheets and other calculators read. */
         Number,
+
+        /** Only the number without rounding, as a formula. */
+        Exact,
 
         /** Such a number with its unit, or all such numbers of the answer with their units. */
         WithUnits,
@@ -19,7 +22,10 @@ public class AnswerCopy(
         /** As on the screen. */
         Formatted,
 
-        /** Only the number, but with a hundred digits, or with all of them if it ends. */
+        /** Only the number, but with ten digits after the point. */
+        Decimals,
+
+        /** Only the number, but with as many digits as anybody may need. */
         Precise,
     }
 }
@@ -40,9 +46,10 @@ public class PlainAnswer(
     }
 }
 
-/** The [formatted] answer in all ways that differ. A minus looks the same in all of them. */
-internal fun copiesOf(formatted: String, plain: PlainAnswer?): List<AnswerCopy> = listOfNotNull(
+/** The [formatted] answer and its [exact] number in all ways that differ. A minus looks the same in all of them. */
+internal fun copiesOf(formatted: String, plain: PlainAnswer?, exact: ExactAnswer?): List<AnswerCopy> = listOfNotNull(
     plain?.number?.let { AnswerCopy(AnswerCopy.Way.Number, it) },
+    exact?.let { AnswerCopy(AnswerCopy.Way.Exact, it.number.withPlainMinus()) },
     plain?.text?.let { AnswerCopy(AnswerCopy.Way.WithUnits, it) },
     AnswerCopy(AnswerCopy.Way.Formatted, formatted),
 ).distinctBy { it.text.withPlainMinus() }

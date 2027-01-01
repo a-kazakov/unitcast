@@ -24,7 +24,13 @@ class LongNumbersTest {
         return (engines.getValue(language).answer(request) as Response.Answered).answers.first()
     }
 
-    private fun precise(query: String, language: String = "en"): AnswerCopy? = answer(query, language).preciseCopy()
+    /** The copy with all digits, or with a hundred. */
+    private fun precise(query: String, language: String = "en"): AnswerCopy? =
+        answer(query, language).preciseCopies().lastOrNull()
+
+    /** The copies with more digits than the screen shows, the short one first. */
+    private fun preciseTexts(query: String, language: String = "en") =
+        answer(query, language).preciseCopies().map { it.text }
 
     private fun known(): Map<String, String> = checkNotNull(javaClass.getResource("/known-numbers.txt")).readText()
         .lines().filter { it.isNotEmpty() && !it.startsWith("#") }
@@ -57,6 +63,39 @@ class LongNumbersTest {
         assertEquals(134, factorial.digits)
         val product = (1..100).fold(BigDecimal.ONE) { product, next -> product * BigDecimal(next) }
         assertEquals(0, product.compareTo(BigDecimal(factorial.text)))
+    }
+
+    @Test
+    fun `before the hundred digits there is a number with ten after the point`() {
+        mapOf(
+            "sqrt(2)" to "1.4142135624",
+            "-sqrt(2)" to "-1.4142135624",
+            "10 km in miles" to "6.2137119224",
+            "10^6 * sqrt(2)" to "1414213.562373095",
+            "10 + 1/10^9 + 1/10^15" to "10.000000001",
+            "sqrt(2) * 10^30" to "1.4142135623730950488016887242096980785697e30",
+        ).forEach { (query, number) ->
+            val texts = preciseTexts(query)
+            assertEquals(2, texts.size, query)
+            assertEquals(0, BigDecimal(number).compareTo(BigDecimal(texts.first())), "$query: $texts")
+            assertTrue(!texts.first().substringBefore('e').endsWith("0"), "$query: $texts")
+        }
+        assertEquals("-1,4142135624", preciseTexts("-sqrt(2)", "es").first())
+        assertEquals(listOf(11, 100), answer("sqrt(2)").preciseCopies().map { it.digits })
+    }
+
+    @Test
+    fun `it is left out where it would repeat another way or say less than the screen`() {
+        // All digits of these are within ten places.
+        listOf("1 mile in km", "1234567.891 m in km", "2^100").forEach { assertEquals(1, preciseTexts(it).size, it) }
+        // The screen shows the same ten digits.
+        listOf("1/3", "cos(30 deg)", "2 + 1/10^11").forEach { assertEquals(1, preciseTexts(it).size, it) }
+        // The screen shows more places of these.
+        listOf("sqrt(2)/1000", "e^(-50)", "1.602176634e-16 J in kJ").forEach {
+            assertEquals(1, preciseTexts(it).size, it)
+        }
+        // With many digits before the point, the hundred digits end earlier.
+        assertEquals(1, preciseTexts("10^95/7").size)
     }
 
     @Test

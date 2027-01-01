@@ -8,10 +8,10 @@ import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 
-/** Reads several units as the form of one answer, as in `bloops + blips`. */
+/** Reads several units as the form of one answer, as in `bloops + blips` and `bloops/3 zorks + blips/3 zorks`. */
 internal class UnitListReader(
     private val state: SearchState,
-    private val units: UnitReader,
+    private val targets: UnitTargetReader,
     private val parts: List<UnitListPart>,
     private val endings: Endings,
 ) {
@@ -49,7 +49,7 @@ internal class UnitListReader(
     private fun listsAt(start: Int): List<ScopeMatch<List<WrittenUnit>>> {
         val table = CandidateTable<List<WrittenUnit>>({ it.first().type.dimension }, { it.first().expression.standard })
         val finished = mutableListOf<ScopeMatch<List<WrittenUnit>>>()
-        units.unitsAt(start).forEach { unit ->
+        targets.targetsAt(start).forEach { unit ->
             unit.value?.let { table.add(good(unit.end, listOf(it), unit.evidence)) }
         }
         table.forEachByEnd { list ->
@@ -67,7 +67,7 @@ internal class UnitListReader(
     ): List<ScopeMatch<List<WrittenUnit>>> {
         val index = nextAt(match.end)
         val isAnnounced = index > match.end
-        val next = units.unitsAt(index)
+        val next = targets.targetsAt(index)
         // In `5 blips in zorks`, where `in` also names a unit, it only begins a list if nothing else is possible.
         val isDoubtful = !isAnnounced && list.size == 1 && isConversion(start, match.end)
         val evidence = if (isDoubtful) match.evidence + Evidence.lastResort() else match.evidence

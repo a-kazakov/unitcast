@@ -9,10 +9,16 @@
     <string name="copied">কপি করা হয়েছে</string>
     <string name="copy_ways">কপি করার উপায়</string>
     <string name="copy_number">শুধু সংখ্যা</string>
+    <string name="copy_exact">সঠিক মান</string>
     <string name="copy_with_units">এককসহ সংখ্যা</string>
     <string name="copy_formatted">ফরম্যাট করা</string>
-    <string name="copy_precise">উচ্চ নির্ভুলতা, অঙ্ক: %1$s</string>
+    <string name="copy_decimals">10 দশমিক স্থান</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$sটি অঙ্ক</item>
+        <item quantity="other">%1$sটি অঙ্ক</item>
+    </plurals>
     <string name="exact_value">সঠিক মান: %1$s</string>
+    <string name="approximately">প্রায় %1$s</string>
     <string name="history">ইতিহাস</string>
     <string name="no_history">আপনার হিসাবগুলো এখানে থাকবে</string>
     <string name="back">ফিরে যান</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">সেটিংস</string>
     <string name="languages">ভাষা</string>
-    <string name="languages_explained">এই ভাষাগুলোতে লেখা হিসাব বোঝা যায়। এগুলোর ক্রম শুধু তখনই গুরুত্বপূর্ণ, যখন লেখা বা ইতিহাস থেকে কোনো শব্দের অর্থ বোঝা যায় না।</string>
+    <string name="languages_explained">ক্রমটি ডিফল্টভাবে কোন একক বাছা হবে তা প্রভাবিত করে।</string>
     <string name="add_language">ভাষা যোগ করুন</string>
     <string name="search_language">খুঁজুন</string>
     <string name="no_such_language">এমন কোনো ভাষা নেই</string>

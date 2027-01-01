@@ -9,10 +9,16 @@
     <string name="copied">कॉपी केले</string>
     <string name="copy_ways">कॉपी करण्याचे मार्ग</string>
     <string name="copy_number">फक्त संख्या</string>
+    <string name="copy_exact">अचूक मूल्य</string>
     <string name="copy_with_units">एककासह संख्या</string>
     <string name="copy_formatted">फॉरमॅट केलेले</string>
-    <string name="copy_precise">उच्च अचूकता, अंक: %1$s</string>
+    <string name="copy_decimals">10 दशांश स्थाने</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s अंक</item>
+        <item quantity="other">%1$s अंक</item>
+    </plurals>
     <string name="exact_value">अचूक मूल्य: %1$s</string>
+    <string name="approximately">अंदाजे %1$s</string>
     <string name="history">इतिहास</string>
     <string name="no_history">तुमचे हिशोब इथे दिसतील</string>
     <string name="back">मागे</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">सेटिंग्ज</string>
     <string name="languages">भाषा</string>
-    <string name="languages_explained">इनपुट या भाषांमध्ये समजले जाते. त्यांचा क्रम फक्त तेव्हाच महत्त्वाचा असतो जेव्हा इनपुट किंवा इतिहासावरून शब्दाचा अर्थ कळत नाही.</string>
+    <string name="languages_explained">क्रमाचा परिणाम डीफॉल्टनुसार निवडल्या जाणाऱ्या एककांवर होतो.</string>
     <string name="add_language">भाषा जोडा</string>
     <string name="search_language">शोधा</string>
     <string name="no_such_language">अशी कोणतीही भाषा नाही</string>

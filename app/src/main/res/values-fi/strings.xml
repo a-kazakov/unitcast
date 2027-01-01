@@ -9,10 +9,16 @@
     <string name="copied">Kopioitu</string>
     <string name="copy_ways">Kopiointitavat</string>
     <string name="copy_number">Vain luku</string>
+    <string name="copy_exact">Tarkka arvo</string>
     <string name="copy_with_units">Luku yksikköineen</string>
     <string name="copy_formatted">Muotoiltuna</string>
-    <string name="copy_precise">Suuri tarkkuus, numeroita: %1$s</string>
+    <string name="copy_decimals">10 desimaalia</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s numero</item>
+        <item quantity="other">%1$s numeroa</item>
+    </plurals>
     <string name="exact_value">Tarkka arvo: %1$s</string>
+    <string name="approximately">Noin %1$s</string>
     <string name="history">Historia</string>
     <string name="no_history">Tekemäsi laskut näkyvät täällä</string>
     <string name="back">Takaisin</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Asetukset</string>
     <string name="languages">Kielet</string>
-    <string name="languages_explained">Syötteet ymmärretään näillä kielillä. Niiden järjestyksellä on merkitystä vain, jos syöte ja historiasi eivät kerro, mitä sana tarkoittaa.</string>
+    <string name="languages_explained">Järjestys vaikuttaa siihen, mitkä yksiköt valitaan oletuksena.</string>
     <string name="add_language">Lisää kieli</string>
     <string name="search_language">Haku</string>
     <string name="no_such_language">Kieltä ei löydy</string>

@@ -72,7 +72,8 @@ internal val functionNames: List<FunctionName> =
         FunctionName("log", MathFunction.Logarithm, lastArgument = BigDecimal.TEN, isIndexed = true) +
         FunctionName("lg", MathFunction.Logarithm, lastArgument = BigDecimal.TEN) +
         FunctionName("lb", MathFunction.Logarithm, lastArgument = BigDecimal(2)) +
-        FunctionName("root", MathFunction.AnyRoot, lastArgument = BigDecimal(2), isIndexed = true)
+        FunctionName("root", MathFunction.AnyRoot, lastArgument = BigDecimal(2), isIndexed = true) +
+        FunctionName("∜", MathFunction.AnyRoot, lastArgument = BigDecimal(4))
 
 /** Exponents and arguments with the imaginary unit are angles in radians, as in Euler's formula. */
 private val circularConstants = setOf(Constant.Pi, Constant.Tau, Constant.ImaginaryUnit)

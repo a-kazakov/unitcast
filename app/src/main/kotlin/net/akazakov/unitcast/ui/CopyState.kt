@@ -40,7 +40,7 @@ internal class CopyState(
     private var offered by mutableStateOf<ShownAnswer?>(null)
     private var offer: Job? = null
 
-    /** What the menu offers. The number with many digits comes last, when it is ready. */
+    /** What the menu offers. The numbers with more digits come last, when they are ready. */
     var ways by mutableStateOf(emptyList<AnswerCopy>())
         private set
 
@@ -63,9 +63,9 @@ internal class CopyState(
             return copy(answer, copies.first())
         }
         offer = scope.launch {
-            val precise = withContext(Dispatchers.Default) { answer.preciseCopy() }
+            val precise = withContext(Dispatchers.Default) { answer.preciseCopies() }
             when {
-                precise == null -> if (copies.size == 1) copy(answer, copies.first())
+                precise.isEmpty() -> if (copies.size == 1) copy(answer, copies.first())
 
                 copies.size == 1 -> open(answer, copies + precise)
 

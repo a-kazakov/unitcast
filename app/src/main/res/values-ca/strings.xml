@@ -9,10 +9,17 @@
     <string name="copied">S\'ha copiat</string>
     <string name="copy_ways">Maneres de copiar</string>
     <string name="copy_number">Només el número</string>
+    <string name="copy_exact">Valor exacte</string>
     <string name="copy_with_units">Número amb unitats</string>
     <string name="copy_formatted">Amb format</string>
-    <string name="copy_precise">Alta precisió, xifres: %1$s</string>
+    <string name="copy_decimals">10 decimals</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s xifra</item>
+        <item quantity="many">%1$s xifres</item>
+        <item quantity="other">%1$s xifres</item>
+    </plurals>
     <string name="exact_value">Valor exacte: %1$s</string>
+    <string name="approximately">Aproximadament %1$s</string>
     <string name="history">Historial</string>
     <string name="no_history">Aquí apareixeran les teves consultes</string>
     <string name="back">Enrere</string>
@@ -49,7 +56,7 @@
 
     <string name="settings">Configuració</string>
     <string name="languages">Idiomes</string>
-    <string name="languages_explained">Les consultes s\'entenen en aquests idiomes. El seu ordre només importa si ni la consulta ni el vostre historial mostren què vol dir una paraula.</string>
+    <string name="languages_explained">L’ordre influeix en les unitats triades per defecte.</string>
     <string name="add_language">Afegeix un idioma</string>
     <string name="search_language">Cerca</string>
     <string name="no_such_language">No existeix aquest idioma</string>

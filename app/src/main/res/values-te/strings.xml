@@ -9,10 +9,16 @@
     <string name="copied">కాపీ అయింది</string>
     <string name="copy_ways">కాపీ చేసే మార్గాలు</string>
     <string name="copy_number">సంఖ్య మాత్రమే</string>
+    <string name="copy_exact">ఖచ్చితమైన విలువ</string>
     <string name="copy_with_units">యూనిట్‌తో సంఖ్య</string>
     <string name="copy_formatted">ఫార్మాట్ చేసినది</string>
-    <string name="copy_precise">అధిక ఖచ్చితత్వం, అంకెలు: %1$s</string>
+    <string name="copy_decimals">10 దశాంశ స్థానాలు</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s అంకె</item>
+        <item quantity="other">%1$s అంకెలు</item>
+    </plurals>
     <string name="exact_value">ఖచ్చితమైన విలువ: %1$s</string>
+    <string name="approximately">సుమారు %1$s</string>
     <string name="history">చరిత్ర</string>
     <string name="no_history">మీ లెక్కలు ఇక్కడ కనిపిస్తాయి</string>
     <string name="back">వెనుకకు</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">సెట్టింగ్‌లు</string>
     <string name="languages">భాషలు</string>
-    <string name="languages_explained">ఇన్‌పుట్ ఈ భాషల్లో అర్థం చేసుకోబడుతుంది. ఇన్‌పుట్ గానీ చరిత్ర గానీ ఒక పదం అర్థాన్ని చూపనప్పుడు మాత్రమే వాటి క్రమం ముఖ్యం.</string>
+    <string name="languages_explained">క్రమం డిఫాల్ట్‌గా ఎంచుకునే యూనిట్‌లపై ప్రభావం చూపుతుంది.</string>
     <string name="add_language">భాషను జోడించు</string>
     <string name="search_language">వెతుకు</string>
     <string name="no_such_language">అలాంటి భాష లేదు</string>

@@ -39,17 +39,17 @@ class RatesDateTest {
     @Test
     fun `rates from today or yesterday leave the whole width to the answer`() {
         screen.show(result("100 swiss francs", today))
-        rule.onNodeWithTag(Tags.ANSWER).assertTextEquals("115.48 USD")
+        rule.onNodeWithTag(Tags.ANSWER).assertTextEquals("≈115.48 USD")
         val whole = answerWidth()
         // The padding on both sides, and the icon with its distance.
         assertEquals(screen.bounds(Tags.ANSWER).width - 24 - 32, whole, 1f)
 
         screen.state = screen.state.copy(result = result("100 swiss francs", today.minusDays(1)))
-        rule.onNodeWithTag(Tags.ANSWER).assertTextEquals("115.48 USD")
+        rule.onNodeWithTag(Tags.ANSWER).assertTextEquals("≈115.48 USD")
         assertEquals(whole, answerWidth(), 0f)
 
         screen.state = screen.state.copy(result = result("100 swiss francs", today.minusDays(2)))
-        rule.onNodeWithTag(Tags.ANSWER).assertContentDescriptionEquals(LABEL)
+        rule.onNodeWithTag(Tags.ANSWER).assertContentDescriptionEquals("Approximately 115.48 USD", LABEL)
         assertTrue(answerWidth() < whole)
     }
 
@@ -73,5 +73,5 @@ class RatesDateTest {
     }
 
     private fun answerWidth() =
-        rule.onNodeWithText("115.48 USD", useUnmergedTree = true).fetchSemanticsNode().size.width.toFloat()
+        rule.onNodeWithText("≈115.48 USD", useUnmergedTree = true).fetchSemanticsNode().size.width.toFloat()
 }

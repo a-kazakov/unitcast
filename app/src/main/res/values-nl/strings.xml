@@ -9,10 +9,16 @@
     <string name="copied">Gekopieerd</string>
     <string name="copy_ways">Manieren om te kopiëren</string>
     <string name="copy_number">Alleen het getal</string>
+    <string name="copy_exact">Exacte waarde</string>
     <string name="copy_with_units">Getal met eenheden</string>
     <string name="copy_formatted">Opgemaakt</string>
-    <string name="copy_precise">Hoge precisie, cijfers: %1$s</string>
+    <string name="copy_decimals">10 decimalen</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s cijfer</item>
+        <item quantity="other">%1$s cijfers</item>
+    </plurals>
     <string name="exact_value">Exacte waarde: %1$s</string>
+    <string name="approximately">Ongeveer %1$s</string>
     <string name="history">Geschiedenis</string>
     <string name="no_history">Hier komt te staan wat je hebt ingevoerd</string>
     <string name="back">Terug</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Instellingen</string>
     <string name="languages">Talen</string>
-    <string name="languages_explained">Invoer wordt in deze talen begrepen. De volgorde telt alleen als noch de invoer noch je geschiedenis laat zien wat een woord betekent.</string>
+    <string name="languages_explained">De volgorde beïnvloedt welke eenheden standaard worden gekozen.</string>
     <string name="add_language">Taal toevoegen</string>
     <string name="search_language">Zoeken</string>
     <string name="no_such_language">Geen taal met deze naam</string>

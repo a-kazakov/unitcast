@@ -56,7 +56,12 @@ class UnitListRuleTest {
 
     @Test
     fun `they keep the units in the denominator`() {
-        assertMeanings("5 blorps/zork in bloops + blips" to "5 blorps/zork → bloops/zork + blips/zork")
+        assertMeanings(
+            "5 blorps/zork in bloops + blips" to "5 blorps/zork → bloops/zork + blips/zork",
+            "5 blorps/zork in bloops/3 zorks + blips/3 zorks" to "5 blorps/zork → bloops/3 zorks + blips/3 zorks",
+            "5 blorps/zork in blorps/3 zorks in bloops + blips" to
+                "5 blorps/zork → blorps/3 zorks → bloops/3 zorks + blips/3 zorks",
+        )
     }
 
     @Test

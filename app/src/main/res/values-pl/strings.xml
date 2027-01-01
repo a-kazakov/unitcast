@@ -9,10 +9,18 @@
     <string name="copied">Skopiowano</string>
     <string name="copy_ways">Sposoby kopiowania</string>
     <string name="copy_number">Tylko liczba</string>
+    <string name="copy_exact">Dokładna wartość</string>
     <string name="copy_with_units">Liczba z jednostkami</string>
     <string name="copy_formatted">Sformatowane</string>
-    <string name="copy_precise">Wysoka dokładność, cyfry: %1$s</string>
+    <string name="copy_decimals">10 miejsc po przecinku</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s cyfra</item>
+        <item quantity="few">%1$s cyfry</item>
+        <item quantity="many">%1$s cyfr</item>
+        <item quantity="other">%1$s cyfry</item>
+    </plurals>
     <string name="exact_value">Dokładna wartość: %1$s</string>
+    <string name="approximately">Około %1$s</string>
     <string name="history">Historia</string>
     <string name="no_history">Tutaj pojawią się Twoje zapytania</string>
     <string name="back">Wstecz</string>
@@ -49,7 +57,7 @@
 
     <string name="settings">Ustawienia</string>
     <string name="languages">Języki</string>
-    <string name="languages_explained">Zapytania są rozumiane w tych językach. Ich kolejność ma znaczenie tylko wtedy, gdy ani zapytanie, ani historia nie wskazują, co znaczy słowo.</string>
+    <string name="languages_explained">Kolejność wpływa na to, które jednostki są wybierane domyślnie.</string>
     <string name="add_language">Dodaj język</string>
     <string name="search_language">Szukaj</string>
     <string name="no_such_language">Nie ma takiego języka</string>

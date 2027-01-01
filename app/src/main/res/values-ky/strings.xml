@@ -9,10 +9,16 @@
     <string name="copied">Көчүрүлдү</string>
     <string name="copy_ways">Көчүрүү жолдору</string>
     <string name="copy_number">Сан гана</string>
+    <string name="copy_exact">Так мааниси</string>
     <string name="copy_with_units">Бирдиктери менен сан</string>
     <string name="copy_formatted">Форматталган</string>
-    <string name="copy_precise">Жогорку тактык, цифралар: %1$s</string>
+    <string name="copy_decimals">Үтүрдөн кийин 10 белги</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s цифра</item>
+        <item quantity="other">%1$s цифра</item>
+    </plurals>
     <string name="exact_value">Так мааниси: %1$s</string>
+    <string name="approximately">Болжол менен %1$s</string>
     <string name="history">Таржымал</string>
     <string name="no_history">Суроолоруңуз ушул жерде көрүнөт</string>
     <string name="back">Артка</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Параметрлер</string>
     <string name="languages">Тилдер</string>
-    <string name="languages_explained">Суроолор ушул тилдерде түшүнүлөт. Алардын тартиби сөздүн маанисин суроо да, тарыхыңыз да көрсөтпөгөндө гана маанилүү.</string>
+    <string name="languages_explained">Ирети демейки боюнча тандалуучу бирдиктерге таасир этет.</string>
     <string name="add_language">Тил кошуу</string>
     <string name="search_language">Издөө</string>
     <string name="no_such_language">Мындай тил жок</string>

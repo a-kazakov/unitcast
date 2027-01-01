@@ -82,11 +82,17 @@ public class ShownAnswer(
     private val target: String = "",
     /** The same for other programs, or `null` if the answer is not a number and has none before a unit. */
     private val plain: PlainAnswer? = null,
-    /** Calculates the number with many digits, or `null` if the answer is not one number. */
-    private val long: (() -> AnswerCopy?)? = null,
-    /** Whether the number has more digits than the screen shows. */
-    private val isRounded: Boolean = false,
-    /** The number without rounding, if it has a short form that says more than the digits. No copy contains it. */
+    /** Calculates the number with more digits, or `null` if the answer is not one number. */
+    private val long: (() -> List<AnswerCopy>)? = null,
+    /**
+     * Where the first number of the [text] starts if the answer has more digits than the text shows, and `null` if it
+     * shows all of them. An error of the arithmetic is not a digit.
+     */
+    public val roundedAt: Int? = null,
+    /**
+     * The number of the main answer without rounding, if it has a short form that says more than the digits. It is one
+     * of the [copies], and not a part of the others.
+     */
     public val exact: ExactAnswer? = null,
 ) {
     /** The answer in a form that can be typed again. A sign follows the number without a space. */
@@ -96,26 +102,34 @@ public class ShownAnswer(
     public val label: String = if (target.isEmpty()) text else "$text ($target)"
 
     /** All ways to copy the answer whose texts differ, at least one. A tap uses the first. */
-    public val copies: List<AnswerCopy> = copiesOf(text, plain)
+    public val copies: List<AnswerCopy> = copiesOf(text, plain, exact)
 
     /** The same answer for a [target], a copy of which is a use of these [units]. */
     internal fun of(target: String, units: List<String>): ShownAnswer =
-        ShownAnswer(kind, number, unit, key, units, numbers, target, plain, long, isRounded, exact)
+        ShownAnswer(kind, number, unit, key, units, numbers, target, plain, long, roundedAt, exact)
 
-    /** Whether there can be a [preciseCopy]. */
+    /** The same answer for a place where only the digits are shown. */
+    internal fun withoutExact(): ShownAnswer = if (exact == null) {
+        this
+    } else {
+        ShownAnswer(kind, number, unit, key, units, numbers, target, plain, long, roundedAt)
+    }
+
+    /** Whether there can be [preciseCopies]. */
     public val mayBePrecise: Boolean get() = long != null
 
     /**
-     * Whether to expect several ways to copy. Only a [preciseCopy] could tell for sure: in rare cases a number that is
-     * not rounded on the screen has more digits too.
+     * Whether to expect several ways to copy. Only the [preciseCopies] could tell for sure: in rare cases a number that
+     * is not rounded on the screen has more digits too.
      */
-    public val hasCopyWays: Boolean get() = copies.size > 1 || (mayBePrecise && isRounded)
+    public val hasCopyWays: Boolean get() = copies.size > 1 || (mayBePrecise && roundedAt != null)
 
     /**
-     * One more way to copy the answer: its number with many digits, or `null` if there are no more than the other ways
-     * have. It calculates the query again, so it must not run where somebody waits for the interface.
+     * More ways to copy the answer: its number with ten digits after the point, and with a hundred digits, or with all
+     * of them if it ends. None of them repeats another way or says less than the screen, so there may be one or none.
+     * It calculates the query again, so it must not run where it would make the interface wait.
      */
-    public fun preciseCopy(): AnswerCopy? = long?.invoke()
+    public fun preciseCopies(): List<AnswerCopy> = long?.invoke().orEmpty()
 
     override fun toString(): String = label
 

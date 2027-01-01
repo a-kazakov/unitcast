@@ -9,10 +9,16 @@
     <string name="copied">U kopjua</string>
     <string name="copy_ways">Mënyrat e kopjimit</string>
     <string name="copy_number">Vetëm numri</string>
+    <string name="copy_exact">Vlera e saktë</string>
     <string name="copy_with_units">Numri me njësi</string>
     <string name="copy_formatted">I formatuar</string>
-    <string name="copy_precise">Saktësi e lartë, shifra: %1$s</string>
+    <string name="copy_decimals">10 shifra dhjetore</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s shifër</item>
+        <item quantity="other">%1$s shifra</item>
+    </plurals>
     <string name="exact_value">Vlera e saktë: %1$s</string>
+    <string name="approximately">Afërsisht %1$s</string>
     <string name="history">Historiku</string>
     <string name="no_history">Kërkesat tuaja do të shfaqen këtu</string>
     <string name="back">Prapa</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Cilësimet</string>
     <string name="languages">Gjuhët</string>
-    <string name="languages_explained">Kërkesat kuptohen në këto gjuhë. Radha e tyre ka rëndësi vetëm nëse as kërkesa, as historiku juaj nuk tregon çfarë do të thotë një fjalë.</string>
+    <string name="languages_explained">Renditja ndikon se cilat njësi zgjidhen si parazgjedhje.</string>
     <string name="add_language">Shto gjuhë</string>
     <string name="search_language">Kërko</string>
     <string name="no_such_language">Nuk ka gjuhë të tillë</string>

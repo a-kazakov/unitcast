@@ -9,10 +9,15 @@
     <string name="copied">已复制</string>
     <string name="copy_ways">复制方式</string>
     <string name="copy_number">仅数字</string>
+    <string name="copy_exact">精确值</string>
     <string name="copy_with_units">数字和单位</string>
     <string name="copy_formatted">带格式</string>
-    <string name="copy_precise">高精度，位数：%1$s</string>
+    <string name="copy_decimals">10 位小数</string>
+    <plurals name="copy_digits">
+        <item quantity="other">%1$s 位数字</item>
+    </plurals>
     <string name="exact_value">精确值：%1$s</string>
+    <string name="approximately">约 %1$s</string>
     <string name="history">历史记录</string>
     <string name="no_history">您的查询会显示在这里</string>
     <string name="back">返回</string>
@@ -49,7 +54,7 @@
 
     <string name="settings">设置</string>
     <string name="languages">语言</string>
-    <string name="languages_explained">可以用这些语言输入。只有当输入内容和历史记录都无法判断一个词的意思时，顺序才起作用。</string>
+    <string name="languages_explained">顺序会影响默认选用的单位。</string>
     <string name="add_language">添加语言</string>
     <string name="search_language">搜索</string>
     <string name="no_such_language">没有这种语言</string>

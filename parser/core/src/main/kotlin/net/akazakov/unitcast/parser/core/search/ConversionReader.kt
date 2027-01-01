@@ -26,7 +26,7 @@ internal class ConversionReader(
     private val tokens = state.tokens
     private val endings = Endings(state, units, parts)
     private val unitTargets = UnitTargetReader(state, units, parts.unitJoins, parts.conversions)
-    private val unitLists = UnitListReader(state, units, parts.unitLists, endings)
+    private val unitLists = UnitListReader(state, unitTargets, parts.unitLists, endings)
 
     /** The value [left], which starts at [start], converted into each target that follows it. */
     fun convert(start: Int, left: Candidate): List<Candidate> {

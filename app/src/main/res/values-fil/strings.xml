@@ -9,10 +9,16 @@
     <string name="copied">Nakopya na</string>
     <string name="copy_ways">Mga paraan ng pagkopya</string>
     <string name="copy_number">Numero lang</string>
+    <string name="copy_exact">Eksaktong halaga</string>
     <string name="copy_with_units">Numero na may yunit</string>
     <string name="copy_formatted">Naka-format</string>
-    <string name="copy_precise">Mataas na katumpakan, mga digit: %1$s</string>
+    <string name="copy_decimals">10 decimal place</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s digit</item>
+        <item quantity="other">%1$s digit</item>
+    </plurals>
     <string name="exact_value">Eksaktong halaga: %1$s</string>
+    <string name="approximately">Humigit-kumulang %1$s</string>
     <string name="history">History</string>
     <string name="no_history">Dito lalabas ang mga kinuwenta mo</string>
     <string name="back">Bumalik</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Mga Setting</string>
     <string name="languages">Mga Wika</string>
-    <string name="languages_explained">Naiintindihan ang input sa mga wikang ito. Mahalaga lang ang pagkakasunod-sunod ng mga ito kung hindi malinaw sa input o sa history mo ang kahulugan ng isang salita.</string>
+    <string name="languages_explained">Nakakaapekto ang pagkakasunod-sunod sa mga unit na pinipili bilang default.</string>
     <string name="add_language">Magdagdag ng wika</string>
     <string name="search_language">Maghanap</string>
     <string name="no_such_language">Walang ganyang wika</string>

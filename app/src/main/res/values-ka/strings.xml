@@ -9,10 +9,16 @@
     <string name="copied">დაკოპირდა</string>
     <string name="copy_ways">კოპირების გზები</string>
     <string name="copy_number">მხოლოდ რიცხვი</string>
+    <string name="copy_exact">ზუსტი მნიშვნელობა</string>
     <string name="copy_with_units">რიცხვი ერთეულებით</string>
     <string name="copy_formatted">ფორმატირებული</string>
-    <string name="copy_precise">მაღალი სიზუსტე, ციფრები: %1$s</string>
+    <string name="copy_decimals">10 ათწილადი ნიშანი</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ციფრი</item>
+        <item quantity="other">%1$s ციფრი</item>
+    </plurals>
     <string name="exact_value">ზუსტი მნიშვნელობა: %1$s</string>
+    <string name="approximately">დაახლოებით %1$s</string>
     <string name="history">ისტორია</string>
     <string name="no_history">თქვენი მოთხოვნები აქ გამოჩნდება</string>
     <string name="back">უკან</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">პარამეტრები</string>
     <string name="languages">ენები</string>
-    <string name="languages_explained">მოთხოვნები ამ ენებზეა გასაგები. მათ თანმიმდევრობას მნიშვნელობა აქვს მხოლოდ მაშინ, თუ არც მოთხოვნა და არც თქვენი ისტორია არ აჩვენებს, რას ნიშნავს სიტყვა.</string>
+    <string name="languages_explained">თანმიმდევრობა გავლენას ახდენს ნაგულისხმევად არჩეულ ერთეულებზე.</string>
     <string name="add_language">ენის დამატება</string>
     <string name="search_language">ძიება</string>
     <string name="no_such_language">ასეთი ენა არ არის</string>

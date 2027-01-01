@@ -9,10 +9,16 @@
     <string name="copied">Nusxa olindi</string>
     <string name="copy_ways">Nusxa olish usullari</string>
     <string name="copy_number">Faqat son</string>
+    <string name="copy_exact">Aniq qiymat</string>
     <string name="copy_with_units">Birliklari bilan son</string>
     <string name="copy_formatted">Formatlangan</string>
-    <string name="copy_precise">Yuqori aniqlik, raqamlar: %1$s</string>
+    <string name="copy_decimals">Verguldan keyin 10 ta raqam</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ta raqam</item>
+        <item quantity="other">%1$s ta raqam</item>
+    </plurals>
     <string name="exact_value">Aniq qiymat: %1$s</string>
+    <string name="approximately">Taxminan %1$s</string>
     <string name="history">Tarix</string>
     <string name="no_history">So‘rovlaringiz shu yerda ko‘rinadi</string>
     <string name="back">Orqaga</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Sozlamalar</string>
     <string name="languages">Tillar</string>
-    <string name="languages_explained">So‘rovlar shu tillarda tushuniladi. Ularning tartibi faqat so‘rov ham, tarixingiz ham so‘z nimani anglatishini ko‘rsatmaganda ahamiyatga ega.</string>
+    <string name="languages_explained">Tartib standart bo‘yicha tanlanadigan birliklarga ta’sir qiladi.</string>
     <string name="add_language">Til qo‘shish</string>
     <string name="search_language">Qidirish</string>
     <string name="no_such_language">Bunday til yo‘q</string>

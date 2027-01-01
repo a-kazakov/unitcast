@@ -9,10 +9,16 @@
     <string name="copied">Kopiert</string>
     <string name="copy_ways">Arten zu kopieren</string>
     <string name="copy_number">Nur die Zahl</string>
+    <string name="copy_exact">Exakter Wert</string>
     <string name="copy_with_units">Zahl mit Einheiten</string>
     <string name="copy_formatted">Formatiert</string>
-    <string name="copy_precise">Hohe Genauigkeit, Ziffern: %1$s</string>
+    <string name="copy_decimals">10 Nachkommastellen</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s Ziffer</item>
+        <item quantity="other">%1$s Ziffern</item>
+    </plurals>
     <string name="exact_value">Exakter Wert: %1$s</string>
+    <string name="approximately">Ungefähr %1$s</string>
     <string name="history">Verlauf</string>
     <string name="no_history">Hier erscheinen deine Eingaben</string>
     <string name="back">Zurück</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">Einstellungen</string>
     <string name="languages">Sprachen</string>
-    <string name="languages_explained">Eingaben werden in diesen Sprachen verstanden. Ihre Reihenfolge zählt nur, wenn weder die Eingabe noch dein Verlauf zeigt, was ein Wort bedeutet.</string>
+    <string name="languages_explained">Die Reihenfolge beeinflusst, welche Einheiten standardmäßig gewählt werden.</string>
     <string name="add_language">Sprache hinzufügen</string>
     <string name="search_language">Suchen</string>
     <string name="no_such_language">Keine solche Sprache</string>

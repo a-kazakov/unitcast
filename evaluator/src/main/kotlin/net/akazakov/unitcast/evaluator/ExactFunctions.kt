@@ -12,6 +12,7 @@ internal val exactFunctions: Map<MathFunction, (List<ExactNumber>) -> ExactNumbe
     MathFunction.SquareRoot to { it.first().power(half) },
     MathFunction.CubeRoot to { cubeRoot(it.first()) },
     MathFunction.AnyRoot to { (value, degree) -> degree.reciprocalFraction()?.let { value.power(it) } },
+    MathFunction.Exponential to { it.first().fraction?.let(ExactNumber.E::power) },
     MathFunction.Power to { (base, exponent) -> exponent.fraction?.let { base.power(it) } },
     MathFunction.Sum to ::sum,
     MathFunction.Average to ::mean,

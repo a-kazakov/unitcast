@@ -9,10 +9,16 @@
     <string name="copied">ನಕಲಿಸಲಾಗಿದೆ</string>
     <string name="copy_ways">ನಕಲಿಸುವ ವಿಧಾನಗಳು</string>
     <string name="copy_number">ಸಂಖ್ಯೆ ಮಾತ್ರ</string>
+    <string name="copy_exact">ನಿಖರ ಮೌಲ್ಯ</string>
     <string name="copy_with_units">ಏಕಮಾನದೊಂದಿಗೆ ಸಂಖ್ಯೆ</string>
     <string name="copy_formatted">ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿದ್ದು</string>
-    <string name="copy_precise">ಹೆಚ್ಚಿನ ನಿಖರತೆ, ಅಂಕಿಗಳು: %1$s</string>
+    <string name="copy_decimals">10 ದಶಮಾಂಶ ಸ್ಥಾನಗಳು</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ಅಂಕಿ</item>
+        <item quantity="other">%1$s ಅಂಕಿಗಳು</item>
+    </plurals>
     <string name="exact_value">ನಿಖರ ಮೌಲ್ಯ: %1$s</string>
+    <string name="approximately">ಸುಮಾರು %1$s</string>
     <string name="history">ಇತಿಹಾಸ</string>
     <string name="no_history">ನಿಮ್ಮ ಲೆಕ್ಕಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ</string>
     <string name="back">ಹಿಂದೆ</string>
@@ -49,7 +55,7 @@
 
     <string name="settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
     <string name="languages">ಭಾಷೆಗಳು</string>
-    <string name="languages_explained">ಇನ್‌ಪುಟ್ ಅನ್ನು ಈ ಭಾಷೆಗಳಲ್ಲಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲಾಗುತ್ತದೆ. ಪದದ ಅರ್ಥ ಇನ್‌ಪುಟ್‌ನಿಂದಾಗಲಿ ನಿಮ್ಮ ಇತಿಹಾಸದಿಂದಾಗಲಿ ತಿಳಿಯದಿದ್ದಾಗ ಮಾತ್ರ ಅವುಗಳ ಕ್ರಮ ಮುಖ್ಯವಾಗುತ್ತದೆ.</string>
+    <string name="languages_explained">ಕ್ರಮವು ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಯ್ಕೆಯಾಗುವ ಘಟಕಗಳ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುತ್ತದೆ.</string>
     <string name="add_language">ಭಾಷೆ ಸೇರಿಸಿ</string>
     <string name="search_language">ಹುಡುಕಿ</string>
     <string name="no_such_language">ಅಂತಹ ಭಾಷೆ ಇಲ್ಲ</string>

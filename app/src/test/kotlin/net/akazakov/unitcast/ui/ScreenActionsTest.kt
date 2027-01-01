@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -20,6 +21,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotFocused
@@ -37,6 +39,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
@@ -85,8 +88,8 @@ class ScreenActionsTest {
     fun `a screen reader names the exact form after the main answer`() {
         screen.show(rootForm, 310, actions = actions)
         val answer = rule.onNodeWithTag(Tags.ANSWER)
-        answer.assertContentDescriptionEquals("Exact value: √3/2")
-        answer.assertTextEquals("0.8660254038", "√3/2")
+        answer.assertContentDescriptionEquals("Approximately 0.8660254038", "Exact value: √3/2")
+        answer.assertTextEquals("≈0.8660254038", "√3/2")
         answer.performClick()
         assertEquals("0.8660254038", copied())
     }
@@ -108,7 +111,7 @@ class ScreenActionsTest {
             "Number only" to "1234.57",
             "Number with units" to "1234.57 km",
             "Formatted" to "1,234.57 km",
-            "High precision, digits: 10" to "1234.567891",
+            "10 digits" to "1234.567891",
         )
         ways.forEachIndexed { index, (name, text) ->
             screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
@@ -127,12 +130,48 @@ class ScreenActionsTest {
         screen.show(root, 310, actions = actions)
         // Nothing but its digits tells this answer from its number, so the menu waits for them.
         screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
-        screen.waitForWays(2)
-        rule.onAllNodesWithTag(Tags.COPY)[1]
-            .assertTextEquals("1.414213562373095…", "High precision, digits: 100").performClick()
-        assertEquals(root.answers.first().preciseCopy()?.text, copied())
+        screen.waitForWays(3)
+        rule.onAllNodesWithTag(Tags.COPY)[1].assertTextEquals("1.4142135624", "10 decimal places")
+        rule.onAllNodesWithTag(Tags.COPY)[2]
+            .assertTextEquals("1.414213562373095…", "100 digits").performClick()
+        assertEquals(root.answers.first().preciseCopies().last().text, copied())
         assertEquals(101, copied().length)
         assertEquals(1, events.size)
+    }
+
+    /** Opens the menu with every way to copy on a small phone, and returns where its lines are. */
+    private fun openLongestMenu(): List<Rect> {
+        screen.show(result("200 turns in radians"), 310, actions = actions)
+        screen.longPress(rule.onNodeWithTag(Tags.ANSWER))
+        screen.waitForWays(6)
+        val names = listOf(
+            "1256.637061" to "Number only",
+            "400π" to "Exact value",
+            "1256.637061 rad" to "Number with units",
+            "1,256.637061 rad" to "Formatted",
+            "1256.6370614359" to "10 decimal places",
+            "1256.637061435917…" to "100 digits",
+        )
+        val ways = rule.onAllNodesWithTag(Tags.COPY)
+        names.forEachIndexed { index, (text, name) -> ways[index].assertTextEquals(text, name) }
+        return ways.fetchSemanticsNodes().map { it.boundsInRoot }
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-mdpi")
+    fun `the longest menu fits on a small phone, and its second line copies the exact value`() {
+        val lines = openLongestMenu()
+        assertTrue("$lines", lines.all { it.height > 0 } && lines.last().bottom <= 640)
+        rule.onAllNodesWithTag(Tags.COPY)[1].performClick()
+        assertEquals("400π", copied())
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-mdpi", fontScale = 2f)
+    fun `with a large font it scrolls to its last line`() {
+        openLongestMenu()
+        rule.onAllNodesWithTag(Tags.COPY)[5].performScrollTo().assertIsDisplayed().performClick()
+        assertEquals(101, copied().length)
     }
 
     @Test
@@ -249,10 +288,11 @@ class ScreenActionsTest {
         val shown = screen.options.size
         assertTrue("$shown of ${dollars.answers.size}", shown in 3..<dollars.answers.size - 1)
         dollars.answers.drop(1).forEach { answer ->
-            rule.onNodeWithTag(Tags.OPTIONS).performScrollToNode(hasText(ShownText(answer.label).text))
+            val text = ShownText(answer.label, answer.roundedAt).text
+            rule.onNodeWithTag(Tags.OPTIONS).performScrollToNode(hasText(text))
         }
         val last = dollars.answers.last()
-        rule.onNode(hasTestTag(Tags.OPTION).and(hasText(ShownText(last.label).text))).performClick()
+        rule.onNode(hasTestTag(Tags.OPTION).and(hasText(ShownText(last.label, last.roundedAt).text))).performClick()
         assertEquals(listOf("copy ${last.key}"), events)
         // The next query starts at the top.
         screen.state = ScreenState(result("20 eur in dollars"))
@@ -387,7 +427,9 @@ class ScreenActionsTest {
                 connections++
                 next.startInputMethod(request)
             }) {
-                UnitcastTheme { QueryField(field, problem, MaterialTheme.typography.titleLarge, {}, {}, {}, {}) }
+                UnitcastTheme(emptyList()) {
+                    QueryField(field, problem, MaterialTheme.typography.titleLarge, {}, {}, {}, {})
+                }
             }
         }
         rule.onNodeWithTag(Tags.FIELD).performClick()
@@ -405,7 +447,7 @@ class ScreenActionsTest {
         val query = "9.99 usd/mo over 12 months"
         val date = "December 30, 2026, 6:00 am UTC"
         val entries = listOf(HistoryEntry(query, "119.88 USD"), HistoryEntry("3 pm Tokyo", date))
-        rule.setContent { UnitcastTheme { HistoryScreen(entries, {}, { {} }, {}) } }
+        rule.setContent { UnitcastTheme(emptyList()) { HistoryScreen(entries, {}, { {} }, {}) } }
         listOf(query, date).forEach { text ->
             val layouts = mutableListOf<TextLayoutResult>()
             rule.onNodeWithText(ShownText(text).text, useUnmergedTree = true)

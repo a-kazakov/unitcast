@@ -9,10 +9,18 @@
     <string name="copied">Skopírované</string>
     <string name="copy_ways">Spôsoby kopírovania</string>
     <string name="copy_number">Len číslo</string>
+    <string name="copy_exact">Presná hodnota</string>
     <string name="copy_with_units">Číslo s jednotkami</string>
     <string name="copy_formatted">Formátované</string>
-    <string name="copy_precise">Vysoká presnosť, číslic: %1$s</string>
+    <string name="copy_decimals">10 desatinných miest</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s číslica</item>
+        <item quantity="few">%1$s číslice</item>
+        <item quantity="many">%1$s číslice</item>
+        <item quantity="other">%1$s číslic</item>
+    </plurals>
     <string name="exact_value">Presná hodnota: %1$s</string>
+    <string name="approximately">Približne %1$s</string>
     <string name="history">História</string>
     <string name="no_history">Tu sa zobrazia vaše zadania</string>
     <string name="back">Späť</string>
@@ -49,7 +57,7 @@
 
     <string name="settings">Nastavenia</string>
     <string name="languages">Jazyky</string>
-    <string name="languages_explained">Aplikácia rozumie zadaniam v týchto jazykoch. Na ich poradí záleží len vtedy, keď ani zadanie, ani vaša história neukazuje, čo slovo znamená.</string>
+    <string name="languages_explained">Poradie ovplyvňuje, ktoré jednotky sa vyberú ako predvolené.</string>
     <string name="add_language">Pridať jazyk</string>
     <string name="search_language">Hľadať</string>
     <string name="no_such_language">Taký jazyk sa nenašiel</string>

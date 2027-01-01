@@ -7,6 +7,7 @@ import net.akazakov.unitcast.parser.core.rule.Operand
 /** The name of a function in a query, up to the token [end], possibly with a number that belongs to the name. */
 internal class FunctionWord(val end: Int, val span: Span, private val name: FunctionName, private val index: Operand?) {
     val function = name.function
+    val isSign: Boolean get() = name.isSign
 
     /** The last argument if it is not among the others. */
     val lastArgument: Operand? get() = index ?: name.lastArgument?.let { Operand.number(it, span) }

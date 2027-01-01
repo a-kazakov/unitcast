@@ -66,8 +66,8 @@ internal class Lexicon(
     /** Whether the language pack has this [key]. */
     fun isPhrase(key: String): Boolean = foldedKey(key) in uses
 
-    /** Whether [key] is a word for a number. */
-    fun isNumber(key: String): Boolean = uses[foldedKey(key)].orEmpty().any { it.use is WordUse.Number }
+    /** Whether the language pack uses [key] for this. */
+    fun isUsed(key: String, isUse: (WordUse) -> Boolean): Boolean = uses[foldedKey(key)].orEmpty().any { isUse(it.use) }
 
     /** Whether [key] is a phrase, a word of one, or a place. Some units are only valid if [isBeforeNumber]. */
     fun isWord(key: String, isBeforeNumber: Boolean): Boolean {
