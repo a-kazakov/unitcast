@@ -416,12 +416,30 @@ fn a_percentage_question_accepts_the_sign_or_the_word() {
         ("en", "120 is what % of 150", "80%"),
         ("en", "30 is what % of 200", "15%"),
         ("en", "what % of 150 is 120", "80%"),
+        ("en", "what % of 2 is 1/2 + 1/2", "50%"),
+        ("en", "what % of 2 is 1/2", "25%"),
+        ("en", "what percent of 2 is ½", "25%"),
+        ("en", "what % of 2 1/2 is 1/2", "20%"),
         ("en", "what % is 30 of 200", "15%"),
         ("en", "120 as % of 150", "80%"),
         ("en", "120 as a percentage of 150", "80%"),
         ("en", "120 as percent of 150", "80%"),
         ("en", "120% of 150", "180"),
     ]);
+}
+
+#[test]
+fn a_conversion_cannot_supply_a_missing_percentage_question() {
+    let reader = engine(&["en"], "en");
+    for query in ["20 is % of 80", "20 is % of 80 in percent"] {
+        let response = reader.answer(query, &request("en"));
+        assert_eq!(
+            response.error.map(|error| error.reason),
+            Some(unitcast::Reason::IncompatibleUnits),
+            "{query}: {:?}",
+            response.parsed
+        );
+    }
 }
 
 #[test]
