@@ -23,6 +23,7 @@ internal class SearchState(
     val words: QueryWords,
     val suffixes: NumberSuffixes,
     val context: RuleContext,
+    val findings: Findings,
 ) {
     val budget: Budget = Budget()
 

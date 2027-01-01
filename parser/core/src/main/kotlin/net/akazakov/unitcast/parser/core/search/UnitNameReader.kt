@@ -9,7 +9,9 @@ import net.akazakov.unitcast.parser.core.token.QueryWords
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.TokenList
 import net.akazakov.unitcast.parser.core.token.WordUse
+import net.akazakov.unitcast.parser.core.token.constantAt
 import net.akazakov.unitcast.parser.core.token.ends
+import net.akazakov.unitcast.parser.core.token.isNumberWordBefore
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 
@@ -46,10 +48,9 @@ internal class UnitNameReader(
     private val words: QueryWords,
     private val suffixes: NumberSuffixes,
     private val readings: ReadingIndex,
+    private val findings: Findings,
     choices: List<ReadingChoice>,
 ) {
-    private val names = HashMap<Pair<Int, Boolean>, List<UnitName>>()
-
     /** The choices that name a reading which exists at their place. */
     private val choices: List<ReadingChoice> =
         choices.filter { choice ->
@@ -64,9 +65,14 @@ internal class UnitNameReader(
      * If [isBeforeNumber], only the names that may stand before a number. Otherwise a sign that may stand on both sides
      * belongs to the number after it.
      */
-    fun namesAt(start: Int, isBeforeNumber: Boolean = false): List<UnitName> = names.getOrPut(start to isBeforeNumber) {
+    fun namesAt(start: Int, isBeforeNumber: Boolean = false): List<UnitName> =
+        (if (isBeforeNumber) findings.namesBeforeNumbers else findings.names).getOrPut(start) {
+            namesNow(start, isBeforeNumber)
+        }
+
+    private fun namesNow(start: Int, isBeforeNumber: Boolean): List<UnitName> {
         var isShorter = false
-        tokens.ends(start).flatMap { end ->
+        return tokens.ends(start).flatMap { end ->
             val spellings = words.meanings.unitsAt(start, end).takeUnless { isFunction(start, end) }.orEmpty()
             val before = spellings.filter { it.writtenBefore }
             val usable = when {
@@ -87,7 +93,7 @@ internal class UnitNameReader(
     private fun isAfterNumber(start: Int): Boolean = start > 0 && (
         tokens[start - 1] is Token.Number ||
             suffixes.suffixAt(start - 1) != null ||
-            (0..<start).any { words.numberWordAt(it)?.end == start }
+            words.isNumberWordBefore(start)
         )
 
     /** The longest name at [start] that begins with a number, such as the length of a unit in a smaller one. */
@@ -97,12 +103,14 @@ internal class UnitNameReader(
         .orEmpty()
 
     private fun namesOf(start: Int, end: Int, spellings: List<UnitSpelling>, isShorter: Boolean): List<UnitName> {
+        if (spellings.isEmpty()) return emptyList()
+        words.reach.add(start)
         val span = tokens.span(start, end)
         val choice = choices.firstOrNull { it.span.overlaps(span) }
         val isLater = isShorter || isOtherwiseUsed(start, end) || endsWithRole(start, end) ||
             // It means the number unless this makes no sense.
             words.constantAt(start)?.end == end
-        val isAmount = spellings.isNotEmpty() && isNumberOfUnit(start, end)
+        val isAmount = isNumberOfUnit(start, end)
         return spellings.distinctBy { it.reading }.withIndex()
             .filter { (_, spelling) -> choice == null || (choice.span == span && choice.reading == spelling.reading) }
             .map { (rank, spelling) ->
@@ -118,7 +126,7 @@ internal class UnitNameReader(
 
     /** Whether the first word multiplies the number before it, or a longer phrase begins with a word of a rule. */
     private fun isOtherwiseUsed(start: Int, end: Int): Boolean = suffixes.suffixAloneAt(start) != null ||
-        words.phrases[start].any { phrase ->
+        words.phrasesAt(start).any { phrase ->
             phrase.end < end && tokens[phrase.end].spaceBefore && phrase.uses.any { it is WordUse.Role }
         }
 
@@ -126,7 +134,7 @@ internal class UnitNameReader(
     private fun endsWithRole(start: Int, end: Int): Boolean {
         val last = end - 1
         return end < tokens.size && last > start && tokens[last].spaceBefore &&
-            words.phrases[last].any { phrase -> phrase.end == end && phrase.uses.any { it is WordUse.Role } }
+            words.phrasesAt(last).any { phrase -> phrase.end == end && phrase.uses.any { it is WordUse.Role } }
     }
 
     private fun isFunction(start: Int, end: Int): Boolean =
@@ -137,23 +145,23 @@ internal class UnitNameReader(
         val isAfterSign = start > 0 && tokens[start - 1] is Token.Symbol
         return end < tokens.size &&
             isUsedAs(start, end) { it is WordUse.Number || (it is WordUse.Role && !isAfterSign) } &&
-            words.phrases[end].none { phrase -> phrase.uses.any { it is WordUse.Role } } &&
+            words.phrasesAt(end).none { phrase -> phrase.uses.any { it is WordUse.Role } } &&
             tokens.ends(end).any { next -> words.meanings.unitsAt(end, next).any { it.writtenAfter } } &&
             !isAfterNumber(start)
     }
 
     private fun isUsedAs(start: Int, end: Int, isUse: (WordUse) -> Boolean): Boolean =
-        words.phrases[start].any { it.end == end && it.uses.any(isUse) }
+        words.phrasesAt(start).any { it.end == end && it.uses.any(isUse) }
 
     private fun readingsAt(start: Int, span: Span) =
         tokens.ends(start).filter { tokens.span(start, it) == span }.flatMap { words.meanings.unitsAt(start, it) }.map {
             it.reading
         }
 
-    private fun Span.overlaps(other: Span): Boolean = start < other.end && other.start < end
-
     private companion object {
         /** What a name costs whose words also have another use: its score is between a half and a third. */
         const val LATER = 150
     }
 }
+
+private fun Span.overlaps(other: Span): Boolean = start < other.end && other.start < end

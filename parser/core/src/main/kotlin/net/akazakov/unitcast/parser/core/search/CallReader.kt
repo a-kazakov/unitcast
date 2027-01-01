@@ -6,6 +6,7 @@ import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.token.ARGUMENT_SEPARATOR
 import net.akazakov.unitcast.parser.core.token.FunctionWord
 import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.token.constantAt
 
 /** Reads calls of functions, with and without parentheses. */
 internal class CallReader(

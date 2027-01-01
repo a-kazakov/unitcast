@@ -18,6 +18,22 @@ internal fun broken(end: Int, error: ParseError, evidence: Evidence): ScopeMatch
 internal fun worstOf(first: ScopeMatch<*>, second: ScopeMatch<*>): ParseError? =
     listOfNotNull(first.error, second.error).minByOrNull { it.reason.precedence }
 
+/** Whether both are the same way to read the same text, so that whatever continues them has the same result. */
+internal fun Candidate.isSameAs(other: Candidate): Boolean = this === other || (
+    end == other.end && error == other.error && evidence.isSameAs(other.evidence) && value.isSameAs(other.value)
+    )
+
+internal fun List<Candidate>.areSameAs(others: List<Candidate>): Boolean =
+    this === others || (size == others.size && indices.all { this[it].isSameAs(others[it]) })
+
+internal fun List<Candidate>.withoutFailures(): List<Candidate> = filter { it.error == null }
+
+private fun Operand?.isSameAs(other: Operand?): Boolean = this === other || (
+    this != null && other != null && type == other.type && isGrouped == other.isGrouped && lateness == other.lateness &&
+        node == other.node && chain.size == other.chain.size &&
+        chain.indices.all { chain[it].isSameAs(other.chain[it]) }
+    )
+
 /**
  * Candidates with the same start.
  *
@@ -45,21 +61,29 @@ internal class CandidateTable<T : Any>(private val typeOf: (T) -> Any, private v
      * Calls [action] for every candidate, those that end first go first. It may add candidates with a later
      * end. Of the good ones with one end only those of the cheapest types are used, the others are dropped.
      */
-    fun forEachByEnd(action: (ScopeMatch<T>) -> Unit): Unit = forEachEnd { it.forEach(action) }
+    inline fun forEachByEnd(action: (ScopeMatch<T>) -> Unit): Unit =
+        forEachEnd { _, sameEnd -> sameEnd.sortedBy { it.evidence.cost }.forEach(action) }
 
-    /** As [forEachByEnd], for all candidates with one end together. */
-    fun forEachEnd(action: (List<ScopeMatch<T>>) -> Unit) {
-        var end = byEnd.firstEntry()?.key
+    /** As [forEachByEnd], for all candidates with one end together, in the order in which they were added. */
+    inline fun forEachEnd(action: (Int, List<ScopeMatch<T>>) -> Unit) {
+        var end = firstEnd()
         while (end != null) {
-            prune(byEnd.getValue(end))
-            action(byEnd.getValue(end).values.sortedBy { it.evidence.cost })
-            end = byEnd.higherKey(end)
+            action(end, bestAt(end))
+            end = endAfter(end)
         }
     }
+
+    fun firstEnd(): Int? = byEnd.firstEntry()?.key
+
+    fun endAfter(end: Int): Int? = byEnd.higherKey(end)
+
+    /** The candidates with this [end] without those of the most expensive types. */
+    fun bestAt(end: Int): List<ScopeMatch<T>> = byEnd.getValue(end).also(::prune).values.toList()
 
     fun toList(): List<ScopeMatch<T>> = byEnd.values.flatMap { it.values }
 
     private fun prune(sameEnd: LinkedHashMap<Any, ScopeMatch<T>>) {
+        if (sameEnd.size <= Limits.CANDIDATES) return
         val good = sameEnd.entries.filter { it.value.error == null }.sortedBy { it.value.evidence.cost }
         val types = good.groupBy { typeOf(checkNotNull(it.value.value)) }.values
         types.drop(Limits.CANDIDATES).flatten().forEach { sameEnd.remove(it.key) }

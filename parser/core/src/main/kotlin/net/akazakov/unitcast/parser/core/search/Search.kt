@@ -15,6 +15,8 @@ import net.akazakov.unitcast.parser.core.rule.WordMatch
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.WordUse
+import net.akazakov.unitcast.parser.core.token.monthAt
+import net.akazakov.unitcast.parser.core.token.weekdayAt
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 import net.akazakov.unitcast.parser.core.tree.Operator
 
@@ -33,14 +35,13 @@ internal class Search(
 ) {
     private val tokens = state.tokens
     private val units = UnitReader(state, names, parts.unitJoins, parts.conversions)
-    private val known = HashMap<Pair<Level, Int>, List<Candidate>>()
     private val calls = CallReader(state, units, ::expressions)
     private val primaries = PrimaryReader(state, units, calls, ::expressions, parts.literals, ::Scope)
     private val powers = PowerReader(state, units, primaries, calls, parts.postfix[PostfixLevel.Number].orEmpty())
     private val chains = InfixReader(state, units, ConversionReader(state, units, parts, ::Scope), ::expressions, parts)
 
     /** All values at [start] that consist of constructs of this [level] or a tighter one. */
-    fun expressions(level: Level, start: Int): List<Candidate> = known.getOrPut(level to start) {
+    fun expressions(level: Level, start: Int): List<Candidate> = state.findings.expressions(level).getOrPut(start) {
         when (level) {
             Level.Unary -> signed(start)
             Level.Power -> powers.values(start)

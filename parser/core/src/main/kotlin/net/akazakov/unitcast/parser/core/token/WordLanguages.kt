@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.catalog.WordReading
 import net.akazakov.unitcast.parser.core.language.NumberSuffix
 import net.akazakov.unitcast.parser.core.language.WordRole
+import net.akazakov.unitcast.parser.core.tree.NamedZone
 import kotlin.math.pow
 
 /** What a phrase of a query can stand for in one [language]. */
@@ -91,9 +92,12 @@ internal class WordLanguages(
     private val lexicon: Lexicon,
     private val priorities: Priorities,
 ) {
-    private val known = HashMap<Pair<Int, Int>, List<Meaning>>()
-    private val ordered = HashMap<Pair<Int, Int>, List<Meaning>>()
-    private val parts = HashMap<Pair<Int, Int>, List<Meaning>>()
+    private val known = HashMap<Int, List<Meaning>>()
+    private val ordered = HashMap<Int, List<Meaning>>()
+    private val parts = HashMap<Int, List<Meaning>>()
+    private val units = HashMap<Int, List<Scored<UnitSpelling>>>()
+    private val places = HashMap<Int, List<NamedZone>>()
+    private val starts = HashMap<Int, List<Int>>()
 
     /** For each token the languages that know a phrase with it. */
     private val languagesByToken: List<Set<String>> by lazy {
@@ -120,14 +124,32 @@ internal class WordLanguages(
     }
 
     /** The meanings of a phrase in all languages that know it, the best language first. */
-    fun meaningsAt(start: Int, end: Int): List<Meaning> = ordered.getOrPut(start to end) {
+    fun meaningsAt(start: Int, end: Int): List<Meaning> = ordered.getOrPut(placeOf(start, end)) {
         val known = knownAt(start, end)
         if (known.size < 2) known else sorted(start, end, known)
     }
 
     /** The words and the units of all languages that know a phrase, each by itself, the most likely one first. */
     fun partsAt(start: Int, end: Int): List<Meaning> =
-        parts.getOrPut(start to end) { sorted(start, end, meaningsAt(start, end).flatMap { it.parts() }) }
+        parts.getOrPut(placeOf(start, end)) { sorted(start, end, meaningsAt(start, end).flatMap { it.parts() }) }
+
+    /** The units that a phrase names, the most likely one first. */
+    fun unitsAt(start: Int, end: Int): List<Scored<UnitSpelling>> = units.getOrPut(placeOf(start, end)) {
+        val codes = meaningsAt(start, end).map { it.language }
+        lexicon.unitsOf(tokens.key(start, end), priorities, weightsAt(start, end, codes))
+    }
+
+    /** The zones and places that a phrase names, those of the best language first. */
+    fun placesAt(start: Int, end: Int): List<NamedZone> = places.getOrPut(placeOf(start, end)) {
+        val key = tokens.key(start, end)
+        val places = lexicon.zonesOf(key)
+        if (places.size < 2) places else lexicon.zonesOf(key, weightsAt(start, end).keys)
+    }
+
+    /** Where the phrases begin that end before the token [end] and have a meaning besides units in some language. */
+    fun startsBefore(end: Int): List<Int> = starts.getOrPut(end) {
+        (maxOf(end - MAX_PHRASE_TOKENS, 0)..<end).filter { lexicon.isPhrase(tokens.key(it, end)) }
+    }
 
     /** How much each of the [languages] counts for a phrase, the best one first. */
     fun weightsAt(
@@ -185,8 +207,11 @@ internal class WordLanguages(
             .groupBy({ it.first }, { it.second }).mapValues { (_, counts) -> counts.sum() }
     }
 
-    private fun knownAt(start: Int, end: Int): List<Meaning> = known.getOrPut(start to end) {
+    private fun knownAt(start: Int, end: Int): List<Meaning> = known.getOrPut(placeOf(start, end)) {
         val isAfterNumber = start > 0 && end == start + 1 && tokens[start - 1] is Token.Number
         lexicon.meaningsOf(tokens.key(start, end), priorities, isAfterNumber)
     }
+
+    /** One number for the phrase from [start] to [end]. */
+    private fun placeOf(start: Int, end: Int): Int = start * (tokens.size + 1) + end
 }

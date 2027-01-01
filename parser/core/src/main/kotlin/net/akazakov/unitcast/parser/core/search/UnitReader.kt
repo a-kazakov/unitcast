@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.WordUse
+import net.akazakov.unitcast.parser.core.token.constantAt
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import java.math.BigDecimal
@@ -27,14 +28,13 @@ internal class UnitReader(
     /** Single names of units with their exponents. */
     val powers: UnitPowerReader = UnitPowerReader(state, names)
     val numbered: NumberedNames = NumberedNames(tokens, names, powers)
-    private val expressions = HashMap<Int, List<ScopeMatch<WrittenUnit>>>()
 
     /**
      * All readings of the unit that starts at [start]. The longest expression is always taken; a shorter one
      * is only offered if what follows is not a unit.
      */
     fun unitsAt(start: Int): List<ScopeMatch<WrittenUnit>> =
-        expressions.getOrPut(start) { withFollowingUnits(powers.at(start)) }
+        state.findings.units.getOrPut(start) { withFollowingUnits(powers.at(start)) }
 
     /** The units that may be written before a number. Whether there is one is for the caller to see. */
     fun unitsBeforeNumber(start: Int): List<ScopeMatch<WrittenUnit>> = names.namesAt(start, isBeforeNumber = true)
@@ -63,6 +63,9 @@ internal class UnitReader(
     fun divisorsAt(start: Int): List<ScopeMatch<WrittenUnit>> =
         withFollowingUnits(dividing(start).mapNotNull { joined(left = null, Evidence.None, it, sign = -1) })
 
+    /** Whether a slash or a word that divides units stands at [index]. */
+    fun dividesAt(index: Int): Boolean = joins.at(index)?.let { it.sign < 0 } == true
+
     /** The units that divide a value of the type [left] before [index], after a slash or a word that divides units. */
     fun divisorsAfter(index: Int, left: ValueType?): List<ScopeMatch<WrittenUnit>> =
         joins.at(index)?.takeIf { it.sign < 0 }?.let { join ->
@@ -70,8 +73,6 @@ internal class UnitReader(
                 unit.with(join.evidenceBetween(left, unit.value?.type?.denominators))
             }
         }.orEmpty()
-
-    private fun ScopeMatch<WrittenUnit>.with(other: Evidence) = ScopeMatch(end, value, error, evidence + other)
 
     /** What can stand directly after a slash: a group, a name, or a name that begins with a number. */
     private fun dividing(start: Int): List<ScopeMatch<WrittenUnit>> = when {
@@ -145,14 +146,15 @@ internal class UnitReader(
     }
 }
 
+private fun ScopeMatch<WrittenUnit>.with(other: Evidence) = ScopeMatch(end, value, error, evidence + other)
+
 private fun WrittenUnit.toReading() = expression.factors.map { it.unit to it.exponent } to count
 
 /** Reads one name of a unit with its exponent. */
 internal class UnitPowerReader(private val state: SearchState, private val names: UnitNameReader) {
     private val exponents = UnitExponentReader(state.tokens, state.words)
-    private val powers = HashMap<Int, List<ScopeMatch<WrittenUnit>>>()
 
-    fun at(start: Int): List<ScopeMatch<WrittenUnit>> = powers.getOrPut(start) {
+    fun at(start: Int): List<ScopeMatch<WrittenUnit>> = state.findings.powersOfUnits.getOrPut(start) {
         val prefix = state.words.find<WordUse.PowerPrefix, Int>(start) { it.exponent }
         val plain = names.namesAt(start).mapNotNull { power(start, it, prefixExponent = 1) }
         val prefixed = prefix?.let { word -> names.namesAt(word.end).mapNotNull { power(start, it, word.value) } }

@@ -5,7 +5,7 @@ import net.akazakov.unitcast.parser.core.language.NumberSuffix
 /** Finds letters that multiply the number before them. */
 internal class NumberSuffixes(private val tokens: TokenList, private val words: QueryWords) {
     /** The suffix that the token at [index] can be, if a unit stands on either side. */
-    fun suffixAt(index: Int): NumberSuffix? = words.meanings.suffixAt(index)
+    fun suffixAt(index: Int): NumberSuffix? = words.suffixAt(index)
 
     /** The suffix at [index] if it needs no unit. */
     fun suffixAloneAt(index: Int): NumberSuffix? = suffixAt(index)?.takeIf {
