@@ -3,6 +3,32 @@
 use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
 use Production::*;
 use jiff::civil::Date;
+use unitcast_number::Signed;
+
+// Only inspect short numeric literals when deciding whether the old value
+// needs an absolute value. Larger expressions can keep it until evaluation.
+fn short_numbers(node: &Node) -> bool {
+    match &node.kind {
+        Expr::Number(n, _) => {
+            if n.numer().bits() > 333 || n.denom().bits() > 333 {
+                return false;
+            }
+            unitcast_number::finite_decimal(n).is_some_and(|text| {
+                let scale = text.split_once('.').map_or(0, |(_, digits)| digits.len());
+                let precision = text
+                    .bytes()
+                    .filter(u8::is_ascii_digit)
+                    .skip_while(|b| *b == b'0')
+                    .count()
+                    .max(1);
+                precision.saturating_add(scale) <= 100
+            })
+        }
+        Expr::Negate(n) => short_numbers(n),
+        Expr::Binary(_, l, r) => short_numbers(l) && short_numbers(r),
+        _ => false,
+    }
+}
 
 impl Reader<'_> {
     fn at_start(&self) -> bool {
@@ -69,7 +95,21 @@ impl Reader<'_> {
                     return Err(error(Reason::TooComplex, whole));
                 }
                 self.binary(Operator::Subtract, second, first.clone())
-                    .and_then(|delta| self.apply(Action::Share, delta, first))
+                    .and_then(|delta| {
+                        let number = match &first.node.kind {
+                            Expr::Quantity(n, _) => n.as_ref(),
+                            _ => first.node.as_ref(),
+                        };
+                        let divisor = if short_numbers(number)
+                            && number.folded().is_some_and(|n| !n.is_negative())
+                        {
+                            first
+                        } else {
+                            let span = first.span();
+                            self.call(Function::Absolute, vec![first], span, span)?
+                        };
+                        self.apply(Action::Share, delta, divisor)
+                    })
             } else {
                 self.apply(Action::Share, first, second)
             };
@@ -311,7 +351,7 @@ impl Reader<'_> {
         }
         let base = unsigned(&part.node);
         let fraction = matches!(&base.kind, Expr::Binary(Operator::Divide,l,r)
-            if matches!(unsigned(l).kind,Expr::Number(..)) && matches!(r.kind, Expr::Number(..)));
+            if matches!(l.kind,Expr::Number(_,None)) && matches!(r.kind, Expr::Number(_,None)));
         if (fraction || matches!(base.kind, Expr::Number(_, None)))
             && base
                 .folded()

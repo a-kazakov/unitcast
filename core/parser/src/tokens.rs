@@ -390,14 +390,23 @@ impl Scanner<'_> {
             }
             let signed = matches!(previous, ',' | ';');
             let space_before = i.checked_sub(1).is_some_and(|j| self.ch(j).is_whitespace());
-            let space_after = self.ch(i.saturating_add(1)).is_whitespace();
+            let next = self.text.get(i.saturating_add(1)).copied().unwrap_or(' ');
+            let space_after = next.is_whitespace();
             if depth == 0
                 && (match plain_sign(c) {
                     ')' | '*' => true,
-                    '/' => space_before || space_after || previous == ')',
+                    // A slash in a fraction or a unit belongs to the
+                    // argument. A divisor outside ends the list.
+                    '/' => {
+                        space_before
+                            || space_after
+                            || next == '('
+                            || next.is_ascii_digit() && !previous.is_ascii_digit()
+                    }
                     ':' => space_before && space_after,
                     '+' | '-' => {
-                        !signed && (space_after || previous.is_ascii_digit() || previous == ')')
+                        !matches!(previous, ',' | ';' | '(' | '^')
+                            && (space_after || !previous.is_alphabetic())
                     }
                     _ => {
                         c.is_alphabetic()
