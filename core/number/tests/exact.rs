@@ -121,7 +121,7 @@ fn exact_operations_and_inverse_functions() {
             .unwrap(),
         Average.apply(&[1.into(), radical.clone()]).unwrap(),
     ] {
-        assert!(v.has_exact_value(), "{v:?}");
+        assert!(v.exact().is_some(), "{v:?}");
     }
     assert_eq!(
         radical.mul(&radical).unwrap().exact_fraction(),
@@ -147,9 +147,9 @@ fn exact_operations_and_inverse_functions() {
             for k in [-2, -1, 1, 2] {
                 let value = root(i).div(&k.into()).unwrap();
                 if let Ok(result) = f.apply(&[value])
-                    && result.has_exact_value()
+                    && result.exact().is_some()
                 {
-                    assert!(result.exact_matches_digits(), "{f:?} {i} {k}");
+                    assert!(matches_digits(&result), "{f:?} {i} {k}");
                     found += 1;
                 }
             }
@@ -160,11 +160,17 @@ fn exact_operations_and_inverse_functions() {
     for step in -150..=150 {
         for f in [Sine, Cosine, Tangent, Cotangent, Secant, Cosecant] {
             let result = unary(f, angle(step, 60));
-            if result.has_exact_value() {
-                assert!(result.exact_matches_digits(), "{step} {f:?}");
+            if result.exact().is_some() {
+                assert!(matches_digits(&result), "{step} {f:?}");
                 found += 1;
             }
         }
     }
     assert!(found > 300);
+}
+
+fn matches_digits(value: &Scalar) -> bool {
+    let estimate = value.exact().unwrap().estimate().unwrap();
+    let actual = value.real().unwrap().to_f64().unwrap();
+    (estimate - actual).abs() < 1e-9 * estimate.abs().max(1.)
 }

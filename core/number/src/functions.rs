@@ -150,7 +150,8 @@ fn ln(x: &Fraction) -> Calc<f64> {
     }
     let part = |v: &BigInt| -> Calc<f64> {
         let shift = u32::try_from(v.bits().saturating_sub(1000)).map_err(|_| TooLarge)?;
-        Ok((v >> shift).to_f64().ok_or(TooLarge)?.ln() + f64::from(shift) * std::f64::consts::LN_2)
+        Ok(std::ops::Shr::shr(v, shift).to_f64().ok_or(TooLarge)?.ln()
+            + f64::from(shift) * std::f64::consts::LN_2)
     };
     Ok(part(x.numer())? - part(x.denom())?)
 }

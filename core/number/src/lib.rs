@@ -155,3 +155,5 @@ mod text;
 pub use scalar::Scalar;
 pub use text::finite_decimal;
 pub use text::{NumberText, Precision, WrittenNumber};
+mod exact;
+pub use exact::{Exact, ExactForm};
