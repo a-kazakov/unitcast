@@ -549,7 +549,14 @@ impl Parser {
                                     .any(|w| matches!(w.sense, Sense::Role(Production::Target, _)))
                             })
                     });
-                let limit = if short && !follows_target {
+                // An alternative grouping can split an ambiguous name in
+                // the amount while keeping a compound target intact.
+                let after_unit = short
+                    && phrases.last().is_some_and(|prev| {
+                        prev.token.text == "/"
+                            || self.entries(&folded_key(&prev.token.text)).next().is_some()
+                    });
+                let limit = if short && !follows_target && !after_unit {
                     if rest.get(1).is_some_and(|t| {
                         (self.joins_units(&folded_key(&first.text))
                             || self.joins_units(&folded_key(&t.text)))

@@ -350,6 +350,9 @@ impl Reader<'_> {
         let mut value = sequence.resolve(&mut reader)?;
         if reader.word().is_some() {
             value = reader.target(value, false).ok()?;
+            // Prefer an exact target on the established rate to a
+            // reading that must change the scope of a connector.
+            reader.penalty = reader.penalty.saturating_sub(16_000);
             if reader.word().is_some() {
                 return None;
             }

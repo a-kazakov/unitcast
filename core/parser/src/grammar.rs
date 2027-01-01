@@ -207,6 +207,12 @@ impl<'a> Reader<'a> {
                 .find_map(|(i, pair)| {
                     let [last, unit] = pair else { return None };
                     unit.alt.unit?;
+                    // A fractional suffix can finish a quantity before a
+                    // target if it cannot start the next denomination.
+                    if last.alt.has(|r| matches!(r, PartSuffix)) && last.alt.number_word().is_some()
+                    {
+                        return Some(i);
+                    }
                     // A symbol can also be a conversion word following
                     // an amount with an implied smaller part.
                     if last.token.value().is_some()
@@ -396,6 +402,32 @@ impl<'a> Reader<'a> {
         self.step();
         let divisor = self.read_units(false, true)?;
         self.per_unit(one, divisor.list)
+    }
+    // A form marked for conversion can also be an ordinary unit in a
+    // second language. The mark can complete a preceding quantity.
+    fn marked_target(&self, token: &Token) -> bool {
+        self.parser
+            .words
+            .get(&folded_key(&token.text))
+            .is_some_and(|words| {
+                words
+                    .iter()
+                    .any(|w| matches!(w.sense, Sense::Role(TargetForm, _)))
+            })
+    }
+    fn after_fraction(&self, value: &Value) -> bool {
+        value.part()
+            && self
+                .words
+                .get(self.at.saturating_sub(1))
+                .and_then(|w| w.alt.number_word())
+                .is_some_and(|n| n.kind == NumberWordKind::Fraction)
+            && self
+                .words
+                .iter()
+                .take(self.at)
+                .any(|w| w.alt.unit.is_some())
+            && self.token().is_some_and(|t| self.marked_target(t))
     }
     fn starts_value(&self) -> bool {
         self.word().is_some_and(|w| {
@@ -625,7 +657,7 @@ impl<'a> Reader<'a> {
                     && self.get(1).is_some_and(|w| w.token.value().is_some()))
                 && !self.word().is_some_and(|w| {
                     w.alt.number_word().is_some()
-                        && !w.alt.has(|p| matches!(p, PartSuffix))
+                        && self.group_target != Some(self.at.saturating_add(1))
                         && self.get(1).is_some_and(|n| {
                             n.alt.unit.is_some() && !n.alt.has(|r| matches!(r, TargetForm))
                         })
@@ -751,20 +783,17 @@ impl<'a> Reader<'a> {
                     && zero.token.value().is_some_and(|n| n == &integer(0))
                     && let Some(unit) = self.unit_after(1)
                     && !left.shape.dim.is_none()
+                    && !self
+                        .words
+                        .iter()
+                        .take(self.at)
+                        .any(|w| w.alt.unit.is_some() && w.alt.cost > 0)
                     && self
                         .parser
                         .shape(&self.spelled(unit, target.token.span, 1))
                         .dim
                         == left.shape.dim
-                    && self
-                        .parser
-                        .words
-                        .get(&folded_key(&target.token.text))
-                        .is_some_and(|words| {
-                            words
-                                .iter()
-                                .any(|w| matches!(w.sense, Sense::Role(TargetForm, _)))
-                        })
+                    && self.marked_target(target.token)
                 {
                     let scalar = self
                         .read_number()?
@@ -1932,7 +1961,20 @@ impl<'a> Reader<'a> {
                 .get(1)
                 .is_some_and(|w| w.alt.has(|p| matches!(p, UnitQuestion)))
         {
-            let factors = self.spelled(unit, self.span(), -1);
+            // A full rate name may already include its own count.
+            // A preceding number is then the numerator, not a count
+            // of the named unit.
+            let counted = unit.text.split_whitespace().next().is_some_and(|first| {
+                self.parser
+                    .words
+                    .get(&folded_key(first))
+                    .is_some_and(|entries| {
+                        entries
+                            .iter()
+                            .any(|w| matches!(&w.sense, Sense::Number(n) if n.value.is_one()))
+                    })
+            });
+            let factors = self.spelled(unit, self.span(), if counted { 1 } else { -1 });
             self.step();
             value = self.attach(value, factors, unit.part, &unit.reading.count)?;
         }
@@ -1956,22 +1998,7 @@ impl<'a> Reader<'a> {
                             })))
             && !self.as_exponent
             && self.group_target != Some(self.at)
-            && !(value.part()
-                && self
-                    .words
-                    .iter()
-                    .take(self.at)
-                    .any(|w| w.alt.unit.is_some())
-                && self.token().is_some_and(|t| {
-                    self.parser
-                        .words
-                        .get(&folded_key(&t.text))
-                        .is_some_and(|words| {
-                            words
-                                .iter()
-                                .any(|w| matches!(w.sense, Sense::Role(TargetForm, _)))
-                        })
-                }))
+            && !self.after_fraction(&value)
         {
             let mut entry = self.read_units(false, false)?;
             if self.has(|p| matches!(p, UnitQuestion)) && entry.list.iter().all(|f| f.exponent < 0)

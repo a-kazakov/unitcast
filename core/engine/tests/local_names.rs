@@ -838,3 +838,39 @@ fn a_conversion_button_preserves_scope_across_rate_connectors() {
         format!("{} → years (365 days)/USD", a.parsed.unwrap().text)
     );
 }
+
+#[test]
+fn a_target_after_a_fraction_can_be_marked_in_another_language() {
+    let r = request("en");
+    let ask =
+        |codes: &[&str], text: &str| engine(codes, "en").answer(text, &r).parsed.unwrap().text;
+    // An inflected locative and a written plural coincide without accents.
+    assert_eq!(
+        ask(&["en", "lv"], "an hour and a half minutes"),
+        "1 hour + (1 ÷ 2) hours → minutes"
+    );
+    assert_eq!(
+        ask(&["en"], "an hour and a half minutes"),
+        "1 hour + (1 ÷ 2) minutes"
+    );
+    // The fractional suffix completes the amount before an adjacent target.
+    assert_eq!(
+        ask(&["mn"], "хоёр цаг хагас хоног"),
+        "2 hours + 0.5 hours → days"
+    );
+}
+
+#[test]
+fn an_exact_rate_target_takes_precedence_over_an_unrelated_denominator() {
+    let a = engine(&["en"], "en").answer(
+        "1 month over 1/3 / 0.5 month over 1/3 * 3 days min",
+        &request("en"),
+    );
+    assert_eq!(a.answers[0].key.as_deref(), Some("minute"));
+}
+
+#[test]
+fn a_compound_name_keeps_a_compound_target() {
+    let a = engine(&["en"], "en").answer("-40 / in lbf N·m⁻¹", &request("en"));
+    assert_eq!(a.parsed.unwrap().text, "−40/inch-pound → newton-meter^-1");
+}
