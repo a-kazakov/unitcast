@@ -5,14 +5,6 @@ use jiff::{Zoned, tz::AmbiguousOffset};
 use unitcast_number::One;
 
 impl Reader<'_> {
-    pub(super) fn skip_role(&mut self, accepts: impl Fn(Production) -> bool) {
-        if self.has(accepts) {
-            self.step();
-        }
-    }
-}
-
-impl Reader<'_> {
     // Reading an endpoint retains the enclosing range or shift on
     // the stack. Charge one extra level until that endpoint returns.
     fn endpoint(&mut self, min: u8) -> Result<Value> {

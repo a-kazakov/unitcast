@@ -1,3 +1,4 @@
+use crate::weights;
 use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
 use Production::*;
 use unitcast_number::{One, integer};
@@ -147,20 +148,6 @@ impl<'a> Reader<'a> {
             power = 1;
             let span = self.span();
             let entry = self.unit().ok_or_else(|| self.failure(Reason::Syntax))?;
-            // A rate whose numerator cancels the measured quantity is
-            // stronger evidence than the usual reading of its short name.
-            if sign < 0
-                && !target
-                && !list.is_empty()
-                && self.token().is_some_and(|token| token.text == entry.text)
-                && let [(id, 1)] = entry.reading.factors.as_slice()
-                && let Some(rate) = self.parser.data.units.get(id).and_then(|u| u.rate.as_ref())
-                && rate.numerator == self.parser.shape(&list).dim
-            {
-                // Even a symbol with several calendar variants ahead of
-                // it remains a valid reading when it cancels exactly.
-                self.penalty = self.penalty.saturating_sub(15_000);
-            }
             self.step();
             if !entry.reading.count.is_one() {
                 if !list.is_empty() || inverted || target {
@@ -292,18 +279,10 @@ impl<'a> Reader<'a> {
             if slash
                 && !target
                 && self.word().is_some_and(|w| w.alt.multiple)
-                && let Some(other) = self.unit_after(1)
+                && self.unit_after(1).is_some()
+                && !self.parser.shape(&list).below.is_empty()
             {
-                let rhs = self.parser.shape(&self.spelled(other, next.token.span, 1));
-                let lhs = self.parser.shape(&list);
-                // When the joining word can also start a conversion,
-                // prefer one written quotient on each side over stacking
-                // unrelated denominators in a single unit.
-                if !lhs.below.is_empty() {
-                    self.penalty = self.penalty.saturating_add(15_000);
-                } else if lhs.above.contains(&rhs.dim) {
-                    self.penalty = self.penalty.saturating_add(2200);
-                }
+                self.penalty = self.penalty.saturating_add(weights::STACKED_DIVISOR);
             }
             if slash && next.token.text == "(" && self.unit_after(2).is_some() {
                 self.step();
@@ -339,9 +318,6 @@ impl<'a> Reader<'a> {
             {
                 if !n.is_integer() || n <= &integer(0) {
                     return Err(self.failure(Reason::Syntax));
-                }
-                if self.word().is_some_and(|w| w.alt.multiple) {
-                    self.penalty = self.penalty.saturating_add(10_000);
                 }
                 amount = Some((n.to_integer(), self.span()));
                 self.step();
@@ -660,7 +636,7 @@ impl<'a> Reader<'a> {
                         }
                     }
                     if marker && list.len() == 1 {
-                        self.penalty = self.penalty.saturating_add(20_000);
+                        self.penalty = self.penalty.saturating_add(weights::UNMARKED_LIST);
                     }
                     if self.token().is_some_and(|t| self.converts(t))
                         && self.get(1).is_some()
@@ -729,7 +705,7 @@ impl<'a> Reader<'a> {
                     && !self.same_destination(prior, &next)
                 {
                     self.at = position;
-                    self.penalty = penalty.saturating_add(15_000);
+                    self.penalty = penalty.saturating_add(weights::REPEATED_DESTINATION);
                     break;
                 }
                 parts_only &= member.part;
@@ -855,7 +831,7 @@ impl<'a> Reader<'a> {
                     && value.shape.below.len() == 1
                     && self.words.iter().any(|w| w.alt.multiple)
                 {
-                    self.penalty = self.penalty.saturating_sub(5000);
+                    self.penalty = self.penalty.saturating_sub(weights::RATE_TARGET);
                 }
                 // An attached number suffix can be an abbreviation.
                 // A complete target naming its denominator confirms
@@ -880,12 +856,12 @@ impl<'a> Reader<'a> {
                             })
                     })
                 {
-                    self.penalty = self.penalty.saturating_sub(500);
+                    self.penalty = self.penalty.saturating_sub(weights::MEASURED_DENOMINATOR);
                 }
                 if first.iter().filter(|u| u.exponent < 0).count() > 1
                     && self.words.iter().any(|w| w.alt.multiple)
                 {
-                    self.penalty = self.penalty.saturating_add(12_000);
+                    self.penalty = self.penalty.saturating_add(weights::COMPOUND_DENOMINATOR);
                 }
                 if !shape.below.is_empty() {
                     let mut above = first.iter().filter(|u| u.exponent > 0);
@@ -910,9 +886,9 @@ impl<'a> Reader<'a> {
                             if shape.dim == value.shape.dim
                                 && self.words.iter().any(|w| w.alt.multiple)
                             {
-                                5800
+                                weights::AMBIGUOUS_RATE
                             } else {
-                                60
+                                weights::REPEATED_FACTOR
                             },
                         )
                     }
@@ -992,7 +968,7 @@ impl<'a> Reader<'a> {
                         let cost = if value.plain()
                             || base && !value.shape.above.contains(&value.shape.dim)
                         {
-                            20_000
+                            weights::IMPLIED_DIMENSION
                         } else if let [unit] = first.as_slice()
                             && factors.len() == below.len().saturating_add(1)
                             && factors
@@ -1002,13 +978,13 @@ impl<'a> Reader<'a> {
                         {
                             // A partial target with a choice of standards
                             // usually asks for a different one.
-                            2500
+                            weights::SAME_STANDARD
                         } else if value.shape.above.is_empty()
                             || value.shape.above.iter().any(Dimension::is_none)
                         {
-                            2000
+                            weights::PLAIN_NUMERATOR
                         } else {
-                            1000
+                            weights::PARTIAL_TARGET
                         };
                         self.penalty = self.penalty.saturating_add(cost);
                         for entry in entries.iter_mut() {
@@ -1021,17 +997,10 @@ impl<'a> Reader<'a> {
                             .shape(entries.first().ok_or_else(|| incompatible(span))?);
                     }
                 }
-                // A denominator that cancels an entire ambiguous unit
-                // should not outrank conversion to a reciprocal rate.
-                if shape.dim.is_none() && !shape.below.is_empty() {
-                    self.penalty = self.penalty.saturating_add(2000);
-                }
-                if shape.dim != value.shape.dim {
-                    if entries.len() == 1 && shape.dim == value.shape.dim.inverse() {
-                        self.penalty = self.penalty.saturating_add(1500);
-                    } else {
-                        return Err(incompatible(span));
-                    }
+                if shape.dim != value.shape.dim
+                    && !(entries.len() == 1 && shape.dim == value.shape.dim.inverse())
+                {
+                    return Err(incompatible(span));
                 }
                 if shape.dim.is_none() && shape.below.is_empty() && shape.above.len() == 1 {
                     shape = Shape::of(Kind::Angle)

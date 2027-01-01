@@ -1,5 +1,6 @@
 //! Precedence climbing over a single set of lexical readings.
 
+use crate::weights;
 use crate::{algebra::*, lexicon::Sense, search::Result, words::Alternative, *};
 use Production::*;
 use unitcast_number::{One, ToPrimitive, integer};
@@ -12,7 +13,7 @@ pub(crate) struct WordAt<'a> {
     pub skipped_word: bool,
 }
 impl WordAt<'_> {
-    fn multiplies(&self) -> bool {
+    pub(super) fn multiplies(&self) -> bool {
         self.token.text == "*"
             || self
                 .alt
@@ -81,6 +82,11 @@ impl<'a> Reader<'a> {
             true
         } else {
             false
+        }
+    }
+    pub(super) fn skip_role(&mut self, accepts: impl Fn(Production) -> bool) {
+        if self.has(accepts) {
+            self.step();
         }
     }
     pub fn step(&mut self) {
@@ -443,7 +449,7 @@ impl<'a> Reader<'a> {
                 }
                 // A conversion before a new quantity is secondary to a
                 // rate whose denominator the new quantity cancels.
-                self.penalty = self.penalty.saturating_add(15_000);
+                self.penalty = self.penalty.saturating_add(weights::CONTINUED_CONVERSION);
             }
             // A denominator suffix must introduce a numerator, not a
             // following sum. A case ending can have both readings.
@@ -458,7 +464,7 @@ impl<'a> Reader<'a> {
                 return Err(self.failure(Reason::Syntax));
             }
             if min <= PHRASE && w.alt.multiple && w.alt.has(|p| matches!(p, UnitFirst)) {
-                self.penalty = self.penalty.saturating_sub(300);
+                self.penalty = self.penalty.saturating_sub(weights::UNIT_FIRST);
             }
             if min == PHRASE
                 && left.discount.is_some()
@@ -490,7 +496,7 @@ impl<'a> Reader<'a> {
             {
                 if self.has(|r| matches!(r, Infix(..) | DecreaseMark | RangeStartSuffix)) {
                     if self.has(|p| matches!(p, RangeStartSuffix)) {
-                        self.penalty = self.penalty.saturating_sub(100);
+                        self.penalty = self.penalty.saturating_sub(weights::RANGE_SUFFIX);
                     }
                     self.step()
                 }
@@ -636,10 +642,12 @@ impl<'a> Reader<'a> {
                     }
                     self.penalty = self
                         .penalty
-                        .saturating_sub(4500)
-                        .saturating_add(w.token.span.start.min(100) as i32);
+                        .saturating_sub(weights::COMPETING_TARGET)
+                        .saturating_add(
+                            w.token.span.start.min(weights::TARGET_POSITION_LIMIT) as i32
+                        );
                 } else {
-                    self.penalty = self.penalty.saturating_sub(500)
+                    self.penalty = self.penalty.saturating_sub(weights::EXPLICIT_TARGET)
                 }
                 left = self.target(left, true)?;
                 self.end_of_conversion()?;
@@ -686,11 +694,6 @@ impl<'a> Reader<'a> {
                         .collect();
                     left = self.per_unit(left, list)?;
                     continue;
-                }
-                // A conversion normally concludes the expression. When
-                // arithmetic follows, favour a reading as a compound unit.
-                if !left.grouped && matches!(left.node.kind, Expr::Convert(..)) {
-                    self.penalty = self.penalty.saturating_add(15_000);
                 }
                 // A final zero factor can be followed by a marked
                 // conversion of the product, even if another language
@@ -772,7 +775,7 @@ impl<'a> Reader<'a> {
                         .entries(&folded_key(&w.token.text))
                         .any(|(_, u)| u.written_after)
                 {
-                    self.penalty = self.penalty.saturating_add(10_000);
+                    self.penalty = self.penalty.saturating_add(weights::ATTACHED_UNIT_JOIN);
                 }
                 if min > PRODUCT && !self.has(|p| matches!(p, ImpliedOne)) {
                     break;
@@ -886,7 +889,7 @@ impl<'a> Reader<'a> {
                 // A connector between two bare units normally joins them.
                 // Supplying an implicit count is the secondary reading.
                 if (bare_amount || bare_rate) && w.alt.multiple {
-                    self.penalty = self.penalty.saturating_add(400);
+                    self.penalty = self.penalty.saturating_add(weights::IMPLIED_COUNT);
                 }
                 if w.alt.multiple
                     && !bare_side
@@ -898,7 +901,7 @@ impl<'a> Reader<'a> {
                     return Err(self.failure(Reason::Syntax));
                 }
                 if left.kind() == Kind::Percent && w.alt.multiple && level == PHRASE {
-                    self.penalty = self.penalty.saturating_sub(800);
+                    self.penalty = self.penalty.saturating_sub(weights::PERCENT_PHRASE);
                 }
                 let right_start = self.at;
                 // A unit price can itself be multiplied by a count.
@@ -978,9 +981,9 @@ impl<'a> Reader<'a> {
                 {
                     self.penalty = self.penalty.saturating_sub(
                         if facts.exact_below || w.alt.has(|p| matches!(p, LeadingRate)) {
-                            4000
+                            weights::EXACT_RATE
                         } else {
-                            2700
+                            weights::COMPATIBLE_RATE
                         },
                     );
                 }
@@ -1015,19 +1018,13 @@ impl<'a> Reader<'a> {
                     let bonus = if (single_rate || self.has(|r| matches!(r, Production::Target)))
                         && (w.alt.has(|r| matches!(r, Lasting | LeadingRate)))
                     {
-                        18_000
+                        weights::SINGLE_RATE
                     } else if facts.reverse_cancels && facts.exact_below && self.word().is_none() {
-                        5500
+                        weights::EXACT_DIVISOR
                     } else {
-                        3000
+                        weights::CANCELLATION
                     };
                     self.penalty = self.penalty.saturating_sub(bonus)
-                }
-                if facts.right_written
-                    && self.word().is_some_and(|t| t.alt.multiple)
-                    && w.alt.has(|p| matches!(p, Lasting))
-                {
-                    self.penalty = self.penalty.saturating_add(200)
                 }
                 let action = if w.alt.has(|p| matches!(p, ShareJoin))
                     && facts.left_quantity
@@ -1073,7 +1070,7 @@ impl<'a> Reader<'a> {
                                 .is_some_and(|u| u.standard.is_some())
                     })
                 {
-                    self.penalty = self.penalty.saturating_sub(100);
+                    self.penalty = self.penalty.saturating_sub(weights::CURRENCY_RATE);
                 }
                 if action == Action::UnitPrice
                     && w.alt.multiple
@@ -1083,11 +1080,11 @@ impl<'a> Reader<'a> {
                         .and_then(|f| self.parser.data.units.get(&f.id))
                         .is_some_and(|u| u.standard.is_some())
                 {
-                    self.penalty = self.penalty.saturating_add(100_000);
+                    self.penalty = self.penalty.saturating_add(weights::IMPLAUSIBLE_PRICE);
                 }
                 if w.alt.has(|p| matches!(p, Sides)) {
                     if facts.right_plain || facts.same && facts.side && !facts.left_plain {
-                        self.penalty = self.penalty.saturating_sub(180);
+                        self.penalty = self.penalty.saturating_sub(weights::SIDES);
                     }
                     if facts.right_plain
                         && facts.left_plain
@@ -1147,12 +1144,8 @@ impl<'a> Reader<'a> {
                     if matches!(left.node.kind, Expr::Convert(..)) {
                         return Err(error(Reason::Syntax, w.token.span));
                     }
-                    self.penalty = self
-                        .penalty
-                        .saturating_sub(4500)
-                        .saturating_add(w.token.span.start.min(100) as i32);
                 } else {
-                    self.penalty = self.penalty.saturating_sub(500)
+                    self.penalty = self.penalty.saturating_sub(weights::EXPLICIT_TARGET)
                 }
                 left = self.target(left, true)?;
                 self.end_of_conversion()?;
@@ -1274,7 +1267,7 @@ impl<'a> Reader<'a> {
                     && (self.words.get(saved).is_some_and(|n| n.alt.unit.is_some())
                         || matches!(left.node.kind, Expr::Binary(Operator::Add, ..)))
                 {
-                    self.penalty = self.penalty.saturating_sub(100);
+                    self.penalty = self.penalty.saturating_sub(weights::DESCENDING_UNITS);
                 }
                 let action = if let Some((_, f)) = post {
                     let makes_total = self.has(|r| matches!(r, MakesTotal));
@@ -1357,7 +1350,7 @@ impl<'a> Reader<'a> {
     // result. Ordinary product signs require explicit grouping.
     fn end_of_conversion(&mut self) -> Result<()> {
         if self.has(|r| matches!(r, WholeSums)) {
-            self.penalty = self.penalty.saturating_add(15_000);
+            self.penalty = self.penalty.saturating_add(weights::CONTINUED_CONVERSION);
             return Ok(());
         }
         if self.is("(")
@@ -1574,7 +1567,7 @@ impl<'a> Reader<'a> {
                 || self.word().is_some_and(|w| w.multiplies())
                 || leading_power && self.target_start(false))
         {
-            self.penalty = self.penalty.saturating_add(100_000);
+            self.penalty = self.penalty.saturating_add(weights::IMPLIED_UNIT);
             return self
                 .attach(
                     Value::number(Fraction::one(), self.from(start)),
@@ -1868,7 +1861,7 @@ impl<'a> Reader<'a> {
                                 .any(|n| self.get(n).is_some_and(|w| w.token.text == current.text))
                         });
                     if !surrounds {
-                        self.penalty = self.penalty.saturating_sub(3000);
+                        self.penalty = self.penalty.saturating_sub(weights::PREFIX_SCALE);
                     }
                 }
                 self.step();

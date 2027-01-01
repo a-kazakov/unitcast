@@ -1,3 +1,4 @@
+use crate::weights;
 use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
 use NumberWordKind as K;
 use Production::*;
@@ -262,7 +263,7 @@ impl Reader<'_> {
                     break;
                 }
                 if conjunction {
-                    self.penalty = self.penalty.saturating_sub(350);
+                    self.penalty = self.penalty.saturating_sub(weights::NUMERAL_GROUP);
                 }
                 self.step();
                 let numerator = if conjunction {
@@ -498,7 +499,7 @@ impl Reader<'_> {
                         })
                     && (!alone || next && self.word().is_some_and(|w| w.space))
                 {
-                    self.penalty = self.penalty.saturating_add(3000)
+                    self.penalty = self.penalty.saturating_add(weights::SCALE_COLLISION)
                 }
                 self.step();
                 value = Value::number(
