@@ -115,6 +115,9 @@ impl<'a> Reader<'a> {
             e
         })?;
         if let Some(w) = self.word() {
+            if self.unit().is_some_and(|u| !u.written_after) && self.get(1).is_none() {
+                return Err(self.failure(Reason::UnknownWord));
+            }
             let missing = self.starts_value()
                 || self.is("(")
                 || self.unit().is_some_and(|u| u.written_before)
@@ -465,7 +468,14 @@ impl<'a> Reader<'a> {
                     && (w.alt.has(|p| matches!(p, LeadingRate))
                         || !self.word().is_some_and(|t| t.alt.multiple))
                 {
-                    self.penalty = self.penalty.saturating_sub(3000)
+                    let bonus = if self.has(|r| matches!(r, Production::Target))
+                        && (w.alt.has(|r| matches!(r, Lasting | LeadingRate)))
+                    {
+                        18_000
+                    } else {
+                        3000
+                    };
+                    self.penalty = self.penalty.saturating_sub(bonus)
                 }
                 if facts.right_written
                     && self.word().is_some_and(|t| t.alt.multiple)
@@ -853,9 +863,10 @@ impl<'a> Reader<'a> {
         }
         if (value.plain()
             || value.kind() == Kind::Angle
-                && self
-                    .unit()
-                    .is_none_or(|u| self.parser.shape(&self.spelled(u, span, 1)).dim.is_none()))
+                && (self.depth == 1
+                    || self.unit().is_none_or(|u| {
+                        self.parser.shape(&self.spelled(u, span, 1)).dim.is_none()
+                    })))
             && (self.unit_start()
                 || self.unit().is_some() && self.has(|r| matches!(r, TargetForm)) && self.at == 1)
             && !self.as_exponent

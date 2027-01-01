@@ -355,30 +355,32 @@ impl Reader<'_> {
             let conversion = next
                 && !prefix
                 && self
-                    .get(1)
-                    .and_then(|w| w.alt.unit)
-                    .and_then(|i| self.parser.data.spellings.get(i))
-                    .is_some_and(|unit| {
-                        let dims = |u: &UnitSpelling| {
-                            u.reading
-                                .factors
-                                .iter()
-                                .map(|(key, n)| {
-                                    (self.parser.data.units.get(key).map(|e| &e.dimension), *n)
-                                })
-                                .collect::<Vec<_>>()
-                        };
-                        self.get(2)
-                            .is_none_or(|n| n.space || n.token.value().is_none())
-                            && self
-                                .parser
-                                .entries(&folded_key(&suffix.text))
-                                .any(|(_, old)| {
-                                    !old.part
+                    .get(2)
+                    .is_none_or(|n| n.space || n.token.value().is_none())
+                && self.get(1).is_some_and(|target| {
+                    let targets = folded_key(&target.token.text);
+                    let dims = |u: &UnitSpelling| {
+                        u.reading
+                            .factors
+                            .iter()
+                            .map(|(id, n)| {
+                                (self.parser.data.units.get(id).map(|e| &e.dimension), *n)
+                            })
+                            .collect::<Vec<_>>()
+                    };
+                    self.parser
+                        .entries(&folded_key(&suffix.text))
+                        .any(|(_, old)| {
+                            old.written_after
+                                && !old.part
+                                && self.parser.entries(&targets).any(|(_, unit)| {
+                                    unit.written_after
+                                        && !unit.part
                                         && (!alone || old.reading != unit.reading)
                                         && dims(old) == dims(unit)
                                 })
-                    });
+                        })
+                });
             if (alone || next || prefix) && !conversion {
                 if !prefix
                     && (!alone || self.word().is_some_and(|w| w.space))

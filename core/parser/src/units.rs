@@ -147,7 +147,7 @@ impl<'a> Reader<'a> {
                 return Err(error(Reason::TooComplex, self.from(start)));
             }
             let slash = self.is("/") || self.has(|p| matches!(p, JoinUnits));
-            if !slash && !self.is("*") {
+            if !slash && (inverted || !self.is("*")) {
                 break;
             }
             let Some(next) = self.get(1) else { break };
@@ -181,10 +181,8 @@ impl<'a> Reader<'a> {
                 }
                 amount = Some(n.to_integer());
                 self.step();
-            } else {
-                if self.unit_after(1).is_none_or(|u| !u.reading.count.is_one()) {
-                    break;
-                }
+            } else if self.unit_after(1).is_none_or(|u| !u.reading.count.is_one()) {
+                break;
             }
             sign = if slash { -1 } else { 1 };
             self.step();
@@ -293,7 +291,10 @@ impl<'a> Reader<'a> {
                 }
                 if marker {
                     if let Some(next) = self.get(1) {
-                        let join = matches!(next.token.text.as_str(), "+" | "," | ":")
+                        let join = self.unit().is_some_and(|entry| {
+                            self.unit_after(1)
+                                .is_some_and(|other| entry.reading == other.reading)
+                        }) || matches!(next.token.text.as_str(), "+" | "," | ":")
                             || next.alt.has(|p| matches!(p, TargetList));
                         if !join {
                             return Err(self.failure(Reason::Syntax));
@@ -338,7 +339,18 @@ impl<'a> Reader<'a> {
                     if marker && list.len() == 1 {
                         self.penalty = self.penalty.saturating_add(20_000);
                     }
-                    if self.conversion_word() && self.get(1).is_some() {
+                    if self.conversion_word()
+                        && self.get(1).is_some()
+                        && !self.unit().is_some_and(|next| {
+                            list.iter().any(|l| {
+                                l.iter().map(|f| (&f.id, f.exponent)).eq(next
+                                    .reading
+                                    .factors
+                                    .iter()
+                                    .map(|(id, n)| (id, *n)))
+                            })
+                        })
+                    {
                         break;
                     }
                 }
@@ -456,24 +468,59 @@ impl<'a> Reader<'a> {
                         first.first().map(|u| u.id.as_str()),
                     )?;
                 }
-                if shape.dim != value.shape.dim {
+                // Naming the numerator of a written rate retains its denominator.
+                // This includes dimensionless divisors of a single numerator.
+                let above = value
+                    .shape
+                    .above
+                    .iter()
+                    .fold(Dimension::default(), |d, a| d.product(a));
+                if first.iter().all(|f| f.exponent > 0) && above == shape.dim && !value.plain() {
+                    let single = value.units.iter().filter(|u| u.exponent > 0).count() == 1;
                     let below: Vec<_> = value
                         .units
                         .iter()
-                        .filter(|u| u.exponent < 0)
+                        .filter(|f| {
+                            f.exponent < 0
+                                && (single
+                                    || self
+                                        .parser
+                                        .data
+                                        .units
+                                        .get(&f.id)
+                                        .is_some_and(|u| !u.dimension.is_none()))
+                        })
                         .cloned()
                         .collect();
-                    let dim = self.parser.shape(&below).dim;
-                    if !value.plain()
-                        && !below.is_empty()
-                        && value.shape.dim == shape.dim.product(&dim)
+                    if !below.is_empty()
+                        && shape.dim.product(&self.parser.shape(&below).dim) == value.shape.dim
                     {
+                        let base = value.shape.dim.0.len() == 1
+                            && value.shape.dim.0.values().all(One::is_one);
+                        let repeats = first.iter().all(|f| {
+                            value
+                                .units
+                                .iter()
+                                .any(|u| u.id == f.id && u.exponent == f.exponent)
+                        });
+                        let cost = if base && !value.shape.above.contains(&value.shape.dim) {
+                            20_000
+                        } else if repeats {
+                            2500
+                        } else {
+                            1000
+                        };
+                        self.penalty = self.penalty.saturating_add(cost);
                         for entry in entries.iter_mut() {
                             entry.extend(below.clone())
                         }
-                        shape.dim = value.shape.dim.clone();
-                        self.penalty = self.penalty.saturating_add(1000);
-                    } else if shape.dim == value.shape.dim.inverse() {
+                        shape = self
+                            .parser
+                            .shape(entries.first().ok_or_else(|| incompatible(span))?);
+                    }
+                }
+                if shape.dim != value.shape.dim {
+                    if shape.dim == value.shape.dim.inverse() {
                         self.penalty = self.penalty.saturating_add(1500);
                     } else {
                         return Err(incompatible(span));

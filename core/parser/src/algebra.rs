@@ -447,7 +447,7 @@ impl Reader<'_> {
                     } else {
                         (&r, &l)
                     };
-                    if whole.plain() || whole.shape.rate() || whole.kind() == Kind::Part {
+                    if whole.plain() || whole.shape.rate() {
                         return Err(incompatible(span));
                     }
                     if whole.kind() == Kind::Angle {
@@ -486,31 +486,32 @@ impl Reader<'_> {
         };
         let mut units = l.units;
         if !add && operator != Operator::Power {
-            units.extend(r.units.into_iter().map(|mut f| {
-                if operator == Operator::Divide {
-                    f.exponent = f.exponent.saturating_neg()
-                }
-                f
-            }));
-            if operator == Operator::Multiply {
-                let mut kept: Vec<UnitFactor> = Vec::new();
-                for f in units {
-                    let dim = self.parser.data.units.get(&f.id).map(|u| &u.dimension);
+            if operator == Operator::Divide {
+                units.extend(r.units.into_iter().map(|mut f| {
+                    f.exponent = f.exponent.saturating_neg();
+                    f
+                }));
+            } else {
+                // A product may cancel across the two operands. Keep quotients
+                // written within one operand intact until the other side is known.
+                let mut positive = Vec::new();
+                for factor in r.units {
+                    let dim = self.parser.data.units.get(&factor.id).map(|u| &u.dimension);
                     let matching = |a: &UnitFactor| {
-                        a.exponent == f.exponent.saturating_neg()
+                        a.exponent == factor.exponent.saturating_neg()
                             && self.parser.data.units.get(&a.id).map(|u| &u.dimension) == dim
                     };
-                    if let Some(i) = kept
+                    if let Some(i) = units
                         .iter()
-                        .position(|a| a.id == f.id && matching(a))
-                        .or_else(|| kept.iter().position(matching))
+                        .position(|a| a.id == factor.id && matching(a))
+                        .or_else(|| units.iter().position(matching))
                     {
-                        kept.remove(i);
+                        units.remove(i);
                     } else {
-                        kept.push(f)
+                        positive.push(factor)
                     }
                 }
-                units = kept;
+                units.extend(positive);
             }
         }
         let mut result = Value::new(Expr::Binary(operator, l.node, r.node), span, shape)
@@ -576,6 +577,9 @@ impl Reader<'_> {
                 return Ok(product);
             }
             Join => {
+                if left.kind() == Kind::Part && right.kind() == Kind::Part {
+                    return Err(incompatible(span));
+                }
                 let below = right.units.split_off(1.min(right.units.len()));
                 if let Expr::Quantity(_, units) = &mut right.node.kind {
                     units.truncate(1)
