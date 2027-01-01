@@ -4,9 +4,9 @@ name: release
 # A manual run publishes the current version if it has no release yet.
 
 on:
+  # Read the version from Git even if a large move exceeds the path filter limit.
   push:
     branches: [main]
-    paths: [android/version.properties]
   workflow_dispatch:
 
 permissions: {}
