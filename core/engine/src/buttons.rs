@@ -224,7 +224,7 @@ impl Engine {
             .map_or_else(|| key.to_owned(), |unit| usual(&self.catalog, &unit))
     }
 
-    fn after_number(&self, key: &str, edited: &mut Query) -> Option<UnitWord> {
+    pub(super) fn after_number(&self, key: &str, edited: &mut Query) -> Option<UnitWord> {
         let unit = self
             .catalog
             .expression(key)
@@ -241,7 +241,7 @@ impl Engine {
         })
     }
 
-    fn after_amount(
+    pub(super) fn after_amount(
         &self,
         key: &str,
         unit: &[Factor],

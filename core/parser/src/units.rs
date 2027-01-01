@@ -608,12 +608,12 @@ impl<'a> Reader<'a> {
                         start: value.span().end,
                         end: value.span().end,
                     };
-                    self.open_angle(
-                        &mut value,
-                        point,
-                        None,
-                        first.first().map(|u| u.id.as_str()),
-                    )?;
+                    let targets = entries
+                        .iter()
+                        .flatten()
+                        .map(|u| u.id.as_str())
+                        .collect::<Vec<_>>();
+                    self.open_angle(&mut value, point, None, &targets)?;
                 }
                 // Naming the numerator of a written rate retains its denominator.
                 // This includes dimensionless divisors of a single numerator.

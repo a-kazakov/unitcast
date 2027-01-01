@@ -84,7 +84,7 @@ impl Reader<'_> {
         &self,
         span: Span,
         beside: Option<&str>,
-        exclude: Option<&str>,
+        exclude: &[&str],
         circular: bool,
     ) -> String {
         let ranked = self.ranked_angles();
@@ -106,7 +106,7 @@ impl Reader<'_> {
             .into_iter()
             .chain(choice(&self.query.seen))
             .chain(ranked.iter().copied())
-            .find(|id| exclude.is_none_or(|avoid| !self.same_size(id, avoid)))
+            .find(|id| exclude.iter().all(|avoid| !self.same_size(id, avoid)))
             .or_else(|| ranked.first().copied())
             .unwrap_or_default()
             .into()
@@ -117,7 +117,7 @@ impl Reader<'_> {
         v: &mut Value,
         span: Span,
         beside: Option<&str>,
-        exclude: Option<&str>,
+        exclude: &[&str],
     ) -> Result<()> {
         let id = self.preferred_angle(span, beside, exclude, self.circular(&v.node));
         let mut unit = UnitFactor::new(&id, 1, span);
@@ -193,7 +193,7 @@ impl Reader<'_> {
             }
             Expr::Call(function, _, unit) if returns_angle(*function) => {
                 let name = unit.as_ref().map_or(span, |u| u.span);
-                let id = self.preferred_angle(name, beside, None, circular);
+                let id = self.preferred_angle(name, beside, &[], circular);
                 let mut chosen = UnitFactor::new(&id, 1, name);
                 chosen.open = true;
                 self.angle_menu(name, &id);
@@ -218,7 +218,7 @@ impl Reader<'_> {
                 .map(str::to_owned);
             for v in values.iter_mut().filter(|v| v.plain()) {
                 let end = v.span().end;
-                self.open_angle(v, Span { start: end, end }, unit.as_deref(), None)?;
+                self.open_angle(v, Span { start: end, end }, unit.as_deref(), &[])?;
             }
         } else if values.iter().any(|v| v.plain()) {
             let circle = values.iter().any(|v| v.plain() && self.circular(&v.node));
@@ -275,7 +275,7 @@ impl Reader<'_> {
             Sine | Cosine | Tangent | Cotangent | Secant | Cosecant => {
                 let a = args.first_mut().ok_or_else(|| incompatible(span))?;
                 if a.plain() {
-                    self.open_angle(a, name, None, None)?
+                    self.open_angle(a, name, None, &[])?
                 }
             }
             Truncate | Floor | Ceiling | Round => {
@@ -349,7 +349,7 @@ impl Reader<'_> {
                     return Err(incompatible(span));
                 }
                 if returns_angle(function) {
-                    let id = self.preferred_angle(name, None, None, false);
+                    let id = self.preferred_angle(name, None, &[], false);
                     angle = Some(UnitFactor::new(&id, 1, name));
                     Shape::of(Kind::Angle)
                 } else {

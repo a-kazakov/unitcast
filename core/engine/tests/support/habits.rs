@@ -10,7 +10,7 @@ use std::collections::BTreeSet;
 use unitcast_catalog::key;
 use unitcast_evaluator::Evaluator;
 use unitcast_number::{One, decimal, integer};
-use unitcast_parser::{Parsed, Reading};
+use unitcast_parser::{Expr, Parsed, Reading};
 
 fn fixture() -> (Engine, Request) {
     let reader = Engine::new(vec!["en".into()], "en").unwrap();
@@ -250,12 +250,22 @@ fn used_units_and_buttons_keep_the_calculation() {
                 .and_then(|k| e.catalog.expression(k))
                 .map(|u| usual(&e.catalog, &u))
         };
-        for button in before.buttons.unwrap_or_default() {
-            let Some(expected) = before
-                .answers
-                .iter()
-                .find(|a| stored_key(a).as_ref() == Some(&button.key))
-            else {
+        // A button row omits units already written and has a fixed capacity.
+        // Exercise every answer as an edit, even when it did not fit the row.
+        let mut edited = e.settings(&q, &r).0;
+        let tree = e.parser.parse(&edited).unwrap().tree;
+        let mut seen = BTreeSet::new();
+        for expected in &before.answers {
+            if matches!(tree.kind, Expr::Convert(..)) {
+                break;
+            }
+            let Some(key) = stored_key(expected).filter(|k| seen.insert(k.clone())) else {
+                continue;
+            };
+            let Some(unit) = e.catalog.expression(&key) else {
+                continue;
+            };
+            let Some(button) = e.after_amount(&key, &unit, &tree, &q, &mut edited) else {
                 continue;
             };
             offered += 1;
@@ -285,10 +295,35 @@ fn used_units_and_buttons_keep_the_calculation() {
     }
     prefer(
         &mut r,
-        used.into_iter().enumerate().map(|(i, k)| (k, 2 * (i + 1))),
+        used.iter()
+            .rev()
+            .cloned()
+            .enumerate()
+            .map(|(i, k)| (k, 2 * (i + 1))),
     );
     for q in ["5 km", "5 per day", "90 degrees", "50 USD/h"] {
-        assert!(!e.answer(q, &r).answers.is_empty())
+        let result = e.answer(q, &r);
+        assert!(!result.answers.is_empty());
+        let source = result
+            .units
+            .iter()
+            .filter_map(|k| e.catalog.expression(k))
+            .collect::<Vec<_>>();
+        let dimension = e.catalog.dimension(&source[0]).unwrap();
+        let mut edited = e.settings("", &r).0;
+        let mut found = 0;
+        for key in &used {
+            let Some(unit) = e.catalog.expression(key) else {
+                continue;
+            };
+            if !source.contains(&unit)
+                && e.catalog.dimension(&unit).as_ref() == Some(&dimension)
+                && e.after_number(key, &mut edited).is_some()
+            {
+                found += 1;
+            }
+        }
+        assert!(found > 0, "{q}");
     }
     assert!(offered > 1000, "{offered} edits");
     assert!(
@@ -301,3 +336,44 @@ fn used_units_and_buttons_keep_the_calculation() {
 
 #[path = "score.rs"]
 mod score;
+
+#[test]
+fn compound_targets_preserve_angle_and_duration_preferences() {
+    let (e, mut r) = fixture();
+    prefer(
+        &mut r,
+        [("arcsecond".to_owned(), 6), ("arcminute".to_owned(), 4)],
+    );
+    let result = e.answer("34.12345 to deg+m+s", &r);
+    assert_eq!(
+        result.parsed.unwrap().text,
+        "34.12345 radians → degrees + arcminutes + arcseconds"
+    );
+    prefer(&mut r, [("month-average".to_owned(), 20)]);
+    let result = e.answer("20 usd/month in usd/3 months", &r);
+    let line = result.parsed.unwrap().text;
+    assert_eq!(
+        line,
+        "20 USD/(365.2425/12 days) → USD/3 months (365.2425/12 days)"
+    );
+    let again = e.answer(&line, &r);
+    assert_eq!(again.answers[0].number, result.answers[0].number);
+}
+
+#[test]
+fn ranking_a_compound_leaves_its_parts_and_duration_abbreviations_alone() {
+    let (e, mut r) = fixture();
+    r.count = 1;
+    prefer(&mut r, [("pound-force/inch^2".into(), 9)]);
+    assert_eq!(e.answer("5 pounds", &r).parsed.unwrap().text, "5 pounds");
+    prefer(&mut r, [("week".into(), 9), ("minute".into(), 9)]);
+    for (text, line) in [
+        ("10 w * 3 h", "10 watts × 3 hours"),
+        ("10w", "10 watts"),
+        ("10 m", "10 meters"),
+        ("1w2d", "1 week + 2 days"),
+        ("13m20s", "13 minutes + 20 seconds"),
+    ] {
+        assert_eq!(e.answer(text, &r).parsed.unwrap().text, line, "{text}");
+    }
+}

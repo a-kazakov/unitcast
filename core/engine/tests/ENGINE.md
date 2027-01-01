@@ -68,3 +68,26 @@ The examples in `engine.rs` use the original fixed instant, Pacific zone and two
 | a simple result is a hint | `a_simple_result_is_a_hint` |
 | where a currency is the usual one, it is what its signs and names mean | `local_names_prefer_money_only_among_currencies` |
 | a local currency does not go before a unit of another kind | `local_names_prefer_money_only_among_currencies` |
+
+| Kotlin PreferencesTest | Rust check in `tests/support/habits.rs` unless specified |
+| --- | --- |
+| a query keeps its meaning after its own units were used | `used_units_and_buttons_keep_the_calculation` |
+| every unit that a query can leave behind may follow another query | `used_units_and_buttons_keep_the_calculation` |
+| a preference is stronger than the region | `habits_can_override_case_and_region_but_not_the_context` |
+| a unit that is offered after a query converts its result | `used_units_and_buttons_keep_the_calculation` |
+| a parsed line keeps its meaning after one use of any reading | `printed_meanings_survive_picks_and_scores` |
+| a parsed line that is typed again means the same whatever the habits are | `printed_meanings_survive_picks_and_scores` |
+| a parsed line that is typed again means the same after one use of a unit that a name in it can mean | `printed_meanings_survive_picks_and_scores` |
+| a parsed line that is typed again keeps every meaning that the user has picked | `printed_meanings_survive_picks_and_scores` |
+| a habit that fits nothing changes nothing | `habits_can_override_case_and_region_but_not_the_context` |
+| the case of a word is stronger than one use, and weaker than many | `habits_can_override_case_and_region_but_not_the_context` |
+
+| Kotlin HistoryTest | Rust check in `tests/support/habits.rs` unless specified |
+| --- | --- |
+| the unit of a calculation is the first one of the query, unless the user uses another one much more | `scores_change_order_but_keep_named_products` in `examples.rs` |
+| other units follow those of the query, the most used first | `scores_change_order_but_keep_named_products` in `examples.rs` |
+| an answer in several units has a place by the uses of its set | `scores_change_order_but_keep_named_products` in `examples.rs` |
+| a use of a compound unit counts for its parts | `scores_change_order_but_keep_named_products` in `examples.rs` |
+| a unit that the query converts away, or that has an odd number, does not lead | `scores_change_order_but_keep_named_products` in `examples.rs` |
+| the parts of a unit do not change what a word means | `ranking_a_compound_leaves_its_parts_and_duration_abbreviations_alone` |
+| the short symbols of a combined duration mean nothing else for somebody who uses its units | `ranking_a_compound_leaves_its_parts_and_duration_abbreviations_alone` |

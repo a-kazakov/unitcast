@@ -348,6 +348,7 @@ impl Writer<'_> {
                 self.words.name_of(&f.id, form)
             };
             let grouped = f.stated
+                && f.count.is_one()
                 && f.exponent < 0
                 && (after_number && i == 0 || name.contains('/') && f.exponent != 1);
             if grouped {
