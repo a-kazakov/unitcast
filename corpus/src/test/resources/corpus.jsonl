@@ -3861,6 +3861,8 @@
 {"id": "98-502", "domain": "search habits", "query": "$2 each in to USD/ft", "expect": "ok", "parsed": "2 USD/inch → USD/foot", "value": "24", "unit": "USD/ft", "note": "the same without an exponent"}
 {"id": "98-503", "domain": "search habits", "query": "3 kg every 100 g", "expect": "ok", "parsed": "3 kilograms ÷ 100 grams", "value": "30", "unit": "", "note": "so many times"}
 {"id": "98-504", "domain": "search habits", "query": "30 min every 2 h for 2 days", "expect": "ok", "parsed": "30 minutes ÷ 2 hours × 2 days", "value": "12", "unit": "h", "note": "a part of a duration"}
+{"id": "98-505", "domain": "search habits", "query": "1 g every 2 kg for 100 lb", "expect": "ok", "parsed": "1 gram ÷ 2 kilograms × 100 pounds", "value": "22.6796185", "unit": "g", "note": "an amount of the same kind, for so much"}
+{"id": "98-506", "domain": "search habits", "query": "1 min every 5 min for 30m", "expect": "ok", "parsed": "1 minute ÷ 5 minutes × 30 minutes", "value": "6", "unit": "min", "note": "the same with a unit that has two meanings"}
 {"id": "98-507", "domain": "search habits", "query": "12 items every 5 minutes", "expect": "ok", "parsed": "12 items ÷ 5 minutes", "value": "2.4", "unit": "items/min", "note": "a word for each before a time is no total"}
 {"id": "98-508", "domain": "search habits", "query": "(40-60) of 80 in %", "expect": "ok", "parsed": "(40 − 60) ÷ 80 → %", "value": "-25", "unit": "%", "note": "a calculated part"}
 {"id": "98-509", "domain": "search habits", "query": "(0.2+0.3) of 2 in %", "expect": "ok", "parsed": "(0.2 + 0.3) ÷ 2 → %", "value": "25", "unit": "%", "note": "a calculated part below one"}
@@ -3887,3 +3889,13 @@
 {"id": "98-537", "domain": "search habits", "query": "$5 * 3/month", "expect": "ok", "parsed": "5 USD × (3/(30 days))", "value": "15", "unit": "USD/mo", "note": "the line keeps the tree: without parentheses, the days would divide the product"}
 {"id": "98-543", "domain": "search habits", "query": "(10k / 20k) of 2 in %", "expect": "ok", "parsed": "10000 ÷ 20000 ÷ 2 → %", "value": "25", "unit": "%", "note": "numbers with a suffix make no fraction"}
 {"id": "98-544", "domain": "search habits", "query": "max 3,7k+1,000", "expect": "ok", "parsed": "max(3, 7000) + 1000", "value": "8000", "unit": "", "note": "a plus behind a suffix ends the list"}
+{"id": "98-545", "domain": "search habits", "query": "1 acre each in square meters", "expect": "ok", "parsed": "1 acre → meters^2", "value": "4046.8564224", "unit": "m^2", "note": "the unit of a conversion begins with its exponent"}
+{"id": "98-546", "domain": "search habits", "query": "3 people for 2 m² each in square feet", "expect": "ok", "parsed": "3 people × 2 meters^2/person → feet^2", "value": "64.583462500583335", "unit": "ft^2", "note": "the same for a total"}
+{"id": "98-547", "domain": "search habits", "query": "120 is what % of 150", "expect": "ok", "parsed": "120 ÷ 150 → %", "value": "80", "unit": "%", "note": "the sign in place of the word"}
+{"id": "98-548", "domain": "search habits", "query": "30 is what % of 200", "expect": "ok", "parsed": "30 ÷ 200 → %", "value": "15", "unit": "%", "note": "the same"}
+{"id": "98-549", "domain": "search habits", "query": "what % of 150 is 120", "expect": "ok", "parsed": "120 ÷ 150 → %", "value": "80", "unit": "%", "note": "the whole first"}
+{"id": "98-550", "domain": "search habits", "query": "120 as % of 150", "expect": "ok", "parsed": "120 ÷ 150 → %", "value": "80", "unit": "%", "note": "a conversion to percent of a whole"}
+{"id": "98-551", "domain": "search habits", "query": "30 min as a percentage of 2 h", "expect": "ok", "parsed": "30 minutes ÷ 2 hours → %", "value": "25", "unit": "%", "note": "the same with the word, for quantities"}
+{"id": "98-552", "domain": "search habits", "query": "120 is what% of 150", "expect": "ok", "parsed": "120 ÷ 150 → %", "value": "80", "unit": "%", "note": "no space before the sign"}
+{"id": "98-553", "domain": "search habits", "query": "% change from 50 to 75", "expect": "ok", "parsed": "(75 − 50) ÷ 50 → %", "value": "50", "unit": "%", "note": "a change with the sign"}
+{"id": "98-554", "domain": "search habits", "query": "120 is % of 150", "expect": "error", "error": "incompatible_units", "note": "not 120% of 150"}

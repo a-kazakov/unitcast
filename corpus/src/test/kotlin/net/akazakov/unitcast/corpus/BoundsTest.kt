@@ -126,6 +126,7 @@ class BoundsTest {
             "parts" to { repeated("1 of 2", it, " + ") + " in %" },
             "calculated parts" to { repeated("(1 + 2) of 3", it, " + ") + " in %" },
             "parts of parts" to { repeated("1", it, " of ") + " in %" },
+            "parts in percent" to { repeated("20", it, " as % of ") },
             "a long part" to { "(" + repeated("1", it, " + ") + ") of 2 in %" },
             "days in places" to { repeated("today in Tokyo", it, " ") },
             "amounts for each" to { repeated("${'$'}3 each for 5 items", it, " + ") },

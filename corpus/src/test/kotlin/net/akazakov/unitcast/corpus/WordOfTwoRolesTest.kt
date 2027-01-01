@@ -214,6 +214,33 @@ class WordOfTwoRolesTest {
         }
     }
 
+    /** A word that also means something else may make an error of the query, but never another answer. */
+    @Test
+    fun `a question for a percentage may have the sign or the word, and is a part or an error`() {
+        val share = "120 / 150 → %"
+        val answers = languageCodes.parallelStream().map(::Reader).map { reader ->
+            shares(reader).distinct().map { Triple(reader.code, it, reader.answer(it)) }
+                .also { all -> assertEquals(reader.answer(share), all.first { it.third != "error" }.third) }
+                .filter { it.third != "error" }
+                .map { (code, query, answer) -> "$code `$query`" to (answer == reader.answer(share)) }
+        }.toList().flatten()
+        assertEquals("", answers.filterNot { it.second }.joinToString("\n") { it.first })
+        assertTrue(answers.size > 500) { "only ${answers.size} queries have an answer" }
+    }
+
+    private fun shares(reader: Reader): List<String> {
+        val ofWhole = reader.phrases("share-of").map { "120 $it 150" }
+        val afterWhole = reader.phrases("share-after").map { "150 $it 120".replace(" _", "") }
+        // Some letters that convert are also a constant or a thousand after a number.
+        val converting = reader.phrases("in", "to", "into").filter { reader.answer("120 ${it.trim('_')}") == "error" }
+        val wholes = reader.phrases("of")
+        val converted = reader.phrases("percent").flatMap { percent ->
+            converting.take(1).flatMap { into -> wholes.take(1).map { "120 $into $percent $it 150" } }
+        } + converting.flatMap { into -> wholes.take(1).map { "120 $into % $it 150" } } +
+            wholes.flatMap { of -> converting.take(1).map { "120 $it % $of 150" } }
+        return (ofWhole + afterWhole + converted + "120 → % / 1.5").map { it.replace("_ ", "") }
+    }
+
     @Test
     fun `pi, which is also a foot in French, means the same as its sign`() {
         val formulas = listOf(
