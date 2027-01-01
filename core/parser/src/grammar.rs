@@ -477,7 +477,16 @@ impl<'a> Reader<'a> {
                     && self.get(1).is_some_and(|n| n.alt.unit.is_some())
                     && !self.next_target())
             {
-                return Err(self.failure(Reason::Syntax));
+                if !w.alt.has(|r| matches!(r, Infix(CONVERSION | PRODUCT, ..)))
+                    || !self
+                        .get(1)
+                        .is_some_and(|n| n.token.value().is_some() || n.alt.number_word().is_some())
+                {
+                    return Err(self.failure(Reason::Syntax));
+                }
+                // A conversion before a new quantity is secondary to a
+                // rate whose denominator the new quantity cancels.
+                self.penalty = self.penalty.saturating_add(15_000);
             }
             // A denominator suffix must introduce a numerator, not a
             // following sum. A case ending can have both readings.
@@ -503,7 +512,10 @@ impl<'a> Reader<'a> {
             {
                 break;
             }
-            if min == PRODUCT && left.discount.is_some() && self.has(|p| matches!(p, Infix(..))) {
+            if min == PRODUCT
+                && left.discount.is_some()
+                && self.has(|p| matches!(p, Infix(CONVERSION | PRODUCT | SUM, ..)))
+            {
                 left = self.remaining_percent(left)?;
                 break;
             }
@@ -775,17 +787,20 @@ impl<'a> Reader<'a> {
                     .unit()
                     .is_some_and(|u| u.reading.factors.iter().all(|(_, n)| *n < 0))
             {
-                if self.unit().is_some_and(|u| !u.written_after)
-                    && self.get(1).is_some_and(|w| w.token.text == ")")
-                {
-                    return Err(self.failure(Reason::Syntax));
-                }
                 if let Some(u) = self.unit()
                     && !u.written_after
-                    && self.get(1).is_none()
+                    && self.get(1).is_none_or(|w| w.token.text == ")")
                 {
                     let positive = self.spelled(u, self.span(), -1);
-                    if self.parser.shape(&positive).dim == left.shape.dim {
+                    let dimension = self.parser.shape(&positive).dim;
+                    // A trailing target belongs to the entire query.
+                    // An unrelated divisor still measures a grouped price.
+                    if self.get(1).is_some()
+                        && (dimension == left.shape.dim || left.shape.below.contains(&dimension))
+                    {
+                        return Err(self.failure(Reason::Syntax));
+                    }
+                    if dimension == left.shape.dim {
                         self.step();
                         let total = left.span().union(self.previous());
                         left = self.convert(left, crate::Target::Unit(positive), total)?;

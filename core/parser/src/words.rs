@@ -500,7 +500,19 @@ impl Parser {
                     .get(1)
                     .is_some_and(|t| t.kind == TokenKind::Word || t.text == "-");
             if numbered || calendar || matches!(first.kind, TokenKind::Word | TokenKind::Sign) {
-                let limit = if short {
+                // Splitting a conversion from a longer phrase preserves
+                // the multiword name immediately following the connector.
+                let follows_target = short
+                    && phrases.last().is_some_and(|prev| {
+                        self.words
+                            .get(&folded_key(&prev.token.text))
+                            .is_some_and(|words| {
+                                words
+                                    .iter()
+                                    .any(|w| matches!(w.sense, Sense::Role(Production::Target, _)))
+                            })
+                    });
+                let limit = if short && !follows_target {
                     if rest.get(1).is_some_and(|t| {
                         (self.joins_units(&folded_key(&first.text))
                             || self.joins_units(&folded_key(&t.text)))
@@ -511,11 +523,11 @@ impl Parser {
                             && phrases.last().is_some_and(|p: &Phrase| {
                                 p.token.value().is_some() || p.token.text == "/"
                             })
-                            // The last word in a longer discount may
-                            // bind to the sum as a separate operation.
+                            // Keep multiword operators when splitting a discount
+                            // from the operation that follows it.
                             || t.space && rest.get(..2).is_some_and(|pair| {
                                 self.words.get(&folded_key(&key(pair))).is_some_and(|words| words.iter().any(|word| {
-                                    matches!(word.sense, Sense::Role(Production::DecreaseSuffix, _))
+                                    matches!(word.sense, Sense::Role(Production::DecreaseSuffix, _) | Sense::Function(_) | Sense::Operator(_))
                                 }))
                             })
                             || !t.space
@@ -696,8 +708,20 @@ impl Parser {
                         {
                             continue;
                         }
-                        let after_digits =
-                            phrases.last().is_some_and(|p| p.token.value().is_some());
+                        // A numeric word joined to a scale may supply the
+                        // count of a following denomination, just as digits do.
+                        let after_digits = phrases.last().is_some_and(|p| {
+                            p.token.value().is_some()
+                                || n > 1
+                                    && !first.space
+                                    && self.words.get(&folded_key(&p.token.text)).is_some_and(
+                                        |words| {
+                                            words
+                                                .iter()
+                                                .any(|w| matches!(w.sense, Sense::Number(_)))
+                                        },
+                                    )
+                        });
                         if n > 1 && !numbered && !after_digits
                             && self.entries(&folded).any(|(_,s)| !s.reading.count.is_one())
                             && group.last().is_some_and(|t|self.entries(&folded_key(&t.text)).next().is_some())

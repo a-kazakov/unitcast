@@ -275,11 +275,17 @@ pub fn data() -> ParserData {
         ("swig", "swelter"),
         ("swig", "fizzle"),
         ("warble", "blip"),
+        ("zorkweise", "zork"),
     ] {
         let mut entry = spelling(text, id);
         match text {
             "glim in" => entry.reading.factors.push(("blip".into(), 1)),
             "warble" => entry.reading.factors.push(("zork".into(), -1)),
+            "zorkweise" => {
+                entry.reading.factors = vec![("zork".into(), -1)];
+                entry.written_before = true;
+                entry.written_after = false;
+            }
             "lap" if id == "zorklet" => entry.regions.push("WW".into()),
             "gribble" => entry.reading.count = integer(1000),
             "¤" | "sunzorko" => entry.written_before = true,
@@ -305,6 +311,10 @@ pub fn data() -> ParserData {
     language.operators.push(OperatorWord {
         phrase: "multiplied".into(),
         operator: Operator::Multiply,
+    });
+    language.operators.push(OperatorWord {
+        phrase: "dividita per".into(),
+        operator: Operator::Divide,
     });
     language.calendar = CalendarWords {
         months: MONTHS

@@ -29,3 +29,4 @@ bloops/zork	Syntax: bloops
 3 zorks per 2 zorks per 1 zork	3 zorks ÷ 2 zorks × 1 zork
 300 FRB / 2 / zork	(300 FRB ÷ 2)/zork
 3 zorks * 2 / blip	3 zorks × 2/blip
+(5 blips zorkweise) / 2	5 blips/zork ÷ 2

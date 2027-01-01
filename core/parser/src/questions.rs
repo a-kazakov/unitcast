@@ -122,6 +122,30 @@ impl Reader<'_> {
         let division =
             separator.token.text == "/" || separator.alt.has(|p| matches!(p, UnitQuestion));
         let after = self.get(offset.saturating_add(2));
+        // A question may specify a compound target before the whole
+        // amount. The unit following its join then belongs to the target.
+        if asking
+            && separator.alt.has(|p| matches!(p, JoinUnits))
+            && after.is_some_and(|w| w.alt.unit.is_some())
+            && self.get(offset.saturating_add(3)).is_some_and(|w| {
+                w.token.value().is_some() || w.alt.number_word().is_some() || w.token.text == "("
+            })
+        {
+            let mut probe = Self::new(self.parser, self.query, self.words.clone());
+            probe.depth = self.depth;
+            probe.step();
+            if let Ok(target) = probe.read_units(true, false)
+                && let Ok(value) = probe.expression(SUM)
+                && value.shape.dim == self.parser.shape(&target.list).dim
+            {
+                self.at = probe.at;
+                self.angles.extend(probe.angles);
+                self.penalty = self.penalty.saturating_add(probe.penalty);
+                return self
+                    .convert(value, crate::Target::Unit(target.list), self.from(start))
+                    .map(Some);
+            }
+        }
         if asking
             && self.converts(separator.token)
             && after.is_some_and(|next| next.token.text == separator.token.text)

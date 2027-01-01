@@ -40,3 +40,5 @@ duono off 80 blips	80 blips − 1 ÷ 2 × 80 blips
 3 off 80	80 − 3
 80 blips + 20% off	Incomplete: off
 50 + 20% kun rabato over 80 blips	(50 + (100 − 20)% × 50) ÷ 80 blips
+60 + 20% rabato of 80 blips	IncompatibleUnits: 60 + 20% rabato of 80 blips
+500 dividita per 4 20% kun rabato over 80	500 ÷ (4 − 20% × 4) ÷ 80
