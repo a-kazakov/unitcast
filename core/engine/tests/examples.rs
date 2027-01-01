@@ -152,6 +152,13 @@ fn rounding_and_hundred_digits() {
         let result = e.answer(q, &r);
         let copy = result.answers[0].precise.last().unwrap();
         assert_eq!(copy.digits, 100, "{q}");
+        let mantissa = copy.text.split(['e', 'E']).next().unwrap();
+        let digits = mantissa
+            .chars()
+            .filter(char::is_ascii_digit)
+            .skip_while(|c| *c == '0')
+            .count();
+        assert_eq!(digits, 100, "{q}: {}", copy.text);
         assert_eq!(decimal(&copy.text).unwrap(), decimal(n).unwrap(), "{q}");
     }
 }

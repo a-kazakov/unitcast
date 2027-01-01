@@ -1,0 +1,204 @@
+#![forbid(unsafe_code)]
+#![allow(clippy::unwrap_used, clippy::indexing_slicing)]
+mod support;
+use support::{engine, request};
+use unitcast::{Engine, Pick, Response, Scores};
+
+fn answer(
+    e: &Engine,
+    text: &str,
+    units: &[(&str, i32)],
+    written: &[(&str, i32)],
+    picks: Vec<Pick>,
+) -> Response {
+    let mut r = request("en");
+    r.count = 1;
+    let scores = |items: &[(&str, i32)]| {
+        Scores::decode(
+            &items
+                .iter()
+                .map(|(key, n)| format!("{n}\t{}\t{key}", r.now.as_millisecond()))
+                .collect::<Vec<_>>()
+                .join("\n"),
+        )
+    };
+    r.favourites = scores(units);
+    r.languages = scores(written);
+    r.picks = picks;
+    e.answer(text, &r)
+}
+fn describe(r: &Response) -> String {
+    let mut result = r
+        .parsed
+        .as_ref()
+        .map(|p| p.text.clone())
+        .unwrap_or_else(|| format!("{:?}", r.error));
+    for m in &r.menus {
+        result.push_str(" | ");
+        result.push_str(
+            &m.options
+                .iter()
+                .map(|o| {
+                    if o.reading == m.selected {
+                        format!("[{}]", o.name)
+                    } else {
+                        o.name.clone()
+                    }
+                })
+                .collect::<Vec<_>>()
+                .join(" / "),
+        );
+    }
+    result
+}
+#[test]
+fn language_order_and_evidence() {
+    let mut failures = vec![];
+    for row in include_str!("fixtures/language_order.txt").lines() {
+        let mut parts = row.splitn(3, " | ");
+        let pair = parts.next().unwrap();
+        let query = parts.next().unwrap();
+        let expected = parts.next().unwrap();
+        let e = engine(&pair.split(", ").collect::<Vec<_>>(), "en");
+        let actual = describe(&answer(&e, query, &[], &[], vec![]));
+        if actual != expected {
+            failures.push(format!("{row} => {actual}"))
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+#[test]
+fn same_role_in_two_languages_does_not_add_a_menu_or_a_score() {
+    let e = engine(&["en", "af"], "en");
+    let r = answer(&e, "7 in in cm", &[], &[], vec![]);
+    assert_eq!(describe(&r), "7 inches → centimeters");
+    assert!(r.readings.is_empty());
+    assert_eq!(r.units, ["inch", "centimeter"]);
+}
+#[test]
+fn habits_break_ties_but_do_not_override_dimensions() {
+    let cents = &[("EUR-cent", 4)];
+    for pair in [["de", "es"], ["es", "de"]] {
+        let e = engine(&pair, "en");
+        let line = |q, u, w| answer(&e, q, u, w, vec![]).parsed.unwrap().text;
+        assert_eq!(line("5 ct", cents, &[]), "5 euro cents");
+        assert_eq!(
+            line("5 ct", &[("carat", 12), ("EUR-cent", 4)], &[]),
+            "5 carats"
+        );
+        assert_eq!(line("5 ct", &[], &[("de", 2)]), "5 euro cents");
+        assert_eq!(line("5 ct", &[], &[("es", 3), ("de", 1)]), "5 carats");
+        assert_eq!(
+            line("5 ct", &[("EUR-cent", 9)], &[("es", 1)]),
+            "5 euro cents"
+        );
+        assert_eq!(line("5 ct", cents, &[("es", 9)]), "5 carats");
+        assert_eq!(
+            line("5 ct + 30 g", cents, &[("de", 9)]),
+            "5 carats + 30 grams"
+        );
+        let original = line("5 ct", &[], &[]);
+        assert_eq!(
+            line("5 ct", &[("EUR-cent", 1), ("carat", 1)], &[]),
+            original
+        );
+    }
+    let e = engine(&["pl", "en"], "en");
+    assert_eq!(
+        answer(&e, "1w2d", &[], &[("en", 2)], vec![])
+            .parsed
+            .unwrap()
+            .text,
+        "1 week + 2 days"
+    );
+    for pair in [["en", "es"], ["es", "en"]] {
+        let e = engine(&pair, "en");
+        let line = |w| answer(&e, "5 mil USD", &[], w, vec![]).parsed.unwrap().text;
+        assert_eq!(line(&[("es", 2)]), "5000 USD");
+        assert_eq!(line(&[("es", 1), ("en", 1)]), line(&[]));
+    }
+}
+
+fn pick(r: &Response, index: usize) -> Vec<Pick> {
+    let m = &r.menus[0];
+    vec![Pick {
+        start: m.span.start,
+        end: m.span.end,
+        reading: m.options[index].reading.clone(),
+        default: false,
+    }]
+}
+#[test]
+fn chosen_reading_teaches_the_language_and_the_meaning() {
+    let e = engine(&["en", "es"], "en");
+    let r = answer(&e, "5 mil USD", &[], &[], vec![]);
+    let picked = answer(&e, "5 mil USD", &[], &[], pick(&r, 1));
+    assert_eq!(describe(&picked), "5000 USD | 5,000,000 / [5000]");
+    assert_eq!(picked.languages, ["es"]);
+    for (weight, written) in [(4, vec![]), (1, vec![("es", 1)])] {
+        let used = picked
+            .units
+            .iter()
+            .map(|k| (k.as_str(), weight))
+            .collect::<Vec<_>>();
+        assert_eq!(
+            answer(&e, "7 mil EUR", &used, &written, vec![])
+                .parsed
+                .unwrap()
+                .text,
+            "7000 EUR"
+        );
+    }
+    let e = engine(&["es", "de"], "en");
+    let r = answer(&e, "5 ct", &[], &[], vec![]);
+    assert!(r.languages.is_empty());
+    let chosen = answer(&e, "5 ct", &[], &[], pick(&r, 1));
+    assert_eq!(chosen.units, ["EUR-cent"]);
+    assert_eq!(chosen.languages, ["de"]);
+    let e = engine(&["de", "es"], "en");
+    assert_eq!(
+        answer(&e, "5 ct + 3 gramos", &[], &[], vec![]).languages,
+        ["es"]
+    );
+}
+#[test]
+fn multiplier_requires_money() {
+    let e = engine(&["en", "id"], "en");
+    let r = answer(&e, "5m IDR", &[], &[], vec![]);
+    let picked = answer(&e, "5m IDR", &[], &[], pick(&r, 1));
+    assert_eq!(picked.parsed.unwrap().text, "5,000,000,000 IDR");
+    let mut used = picked
+        .units
+        .iter()
+        .map(|k| (k.as_str(), 4))
+        .collect::<Vec<_>>();
+    used.push(("meter", 2));
+    for (query, expected) in [("7m IDR", "7,000,000,000 IDR"), ("7m", "7 meters")] {
+        assert_eq!(
+            answer(&e, query, &used, &[], vec![]).parsed.unwrap().text,
+            expected
+        );
+    }
+}
+#[test]
+fn ambiguous_target_can_be_typed_again() {
+    let e = engine(&["en", "fr"], "en");
+    for (query, line) in [
+        ("1 L in cc", "1 liter → cc"),
+        ("9 g/L in g/cc", "9 grams/liter → grams/cc"),
+    ] {
+        let r = answer(&e, query, &[], &[], vec![]);
+        assert_eq!(r.parsed.unwrap().text, line);
+        let labels = |response: Response| {
+            response
+                .answers
+                .into_iter()
+                .map(|a| a.label)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            labels(answer(&e, query, &[], &[], vec![])),
+            labels(answer(&e, line, &[], &[], vec![]))
+        );
+    }
+}
