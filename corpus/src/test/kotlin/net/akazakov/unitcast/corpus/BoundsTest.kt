@@ -124,6 +124,10 @@ class BoundsTest {
             "lists" to { "average of " + repeated("8 oz", it, ", ") },
             "sums of lists" to { repeated("max 1,2", it, " + ") },
             "parts" to { repeated("1 of 2", it, " + ") + " in %" },
+            "calculated parts" to { repeated("(1 + 2) of 3", it, " + ") + " in %" },
+            "parts of parts" to { repeated("1", it, " of ") + " in %" },
+            "a long part" to { "(" + repeated("1", it, " + ") + ") of 2 in %" },
+            "days in places" to { repeated("today in Tokyo", it, " ") },
             "amounts for each" to { repeated("${'$'}3 each for 8 oz", it, " + ") },
             "units without numbers" to { "5 * " + repeated("ft", it, " * ") },
         )
