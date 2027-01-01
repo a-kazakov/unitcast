@@ -139,7 +139,16 @@ impl<'a> Reader<'a> {
         }
         // A bare clock can measure elapsed time. Only retry if one
         // was actually read and the enclosing expression failed.
-        if self.clocks == ClockReading::Ambiguous {
+        // A shifted hour marker fixes the clock reading of a range.
+        if self.clocks == ClockReading::Ambiguous
+            && !self.words.iter().any(|word| {
+                word.alt.shifted
+                    || word
+                        .alt
+                        .roles()
+                        .any(|role| matches!(role, (ClockPrefix | ClockSuffix, Some(1..12))))
+            })
+        {
             let mut other = Self::new(self.parser, self.query, self.words.clone());
             other.clocks = ClockReading::Elapsed;
             if let Ok(result) = other.read_sentence() {
