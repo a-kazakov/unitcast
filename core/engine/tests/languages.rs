@@ -572,3 +572,33 @@ fn case_restricted_symbols_do_not_add_choices_for_lowercase_distances() {
         }
     }
 }
+
+#[test]
+fn shared_symbols_offer_both_the_connector_and_the_measurement() {
+    let r = request("en");
+    for code in ["be", "kk", "ky", "mn", "ru", "uk"] {
+        let e = engine(&["en", code], "en");
+        let a = e.answer("10 km / 4 in miles", &r);
+        assert_eq!(a.answers[0].text, "1.55 mi", "{code}");
+        assert_eq!(a.menus.len(), 1, "{code}");
+        assert_eq!(a.menus[0].options.len(), 2, "{code}");
+        assert_eq!(
+            a.menus[0].options[1].name,
+            "10 kilometers ÷ 4 inches → miles/inch"
+        );
+    }
+}
+
+#[test]
+fn a_complete_amount_is_incompatible_with_a_scalar_summand() {
+    let e = engine(&["am"], "am");
+    let r = request("am");
+    let price = "80 ብር በ20% ቅናሽ";
+    assert!(!e.answer(price, &r).answers.is_empty());
+    for text in [format!("46248 + {price}"), format!("46248 + ({price})")] {
+        assert_eq!(
+            e.answer(&text, &r).error.unwrap().reason,
+            unitcast::Reason::IncompatibleUnits
+        );
+    }
+}
