@@ -8,6 +8,8 @@ use std::{
 };
 use unitcast::{Engine, Pick, Rates, Reason, Request, Scores, ZoneResolver};
 
+mod history;
+pub use history::*;
 mod output;
 pub use output::*;
 uniffi::setup_scaffolding!();

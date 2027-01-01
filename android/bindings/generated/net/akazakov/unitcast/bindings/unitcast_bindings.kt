@@ -769,6 +769,16 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_unitcast_bindings_checksum_func_zone_data_version(
     ): Int
+    external fun uniffi_unitcast_bindings_checksum_func_moved_picks(
+    ): Int
+    external fun uniffi_unitcast_bindings_checksum_func_read_history(
+    ): Int
+    external fun uniffi_unitcast_bindings_checksum_func_remember(
+    ): Int
+    external fun uniffi_unitcast_bindings_checksum_func_restore_history(
+    ): Int
+    external fun uniffi_unitcast_bindings_checksum_func_same_query(
+    ): Int
     external fun uniffi_unitcast_bindings_checksum_method_cancellation_cancel(
     ): Int
     external fun uniffi_unitcast_bindings_checksum_method_reader_answer(
@@ -847,6 +857,16 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_unitcast_bindings_fn_func_zone_data_version(uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
+    external fun uniffi_unitcast_bindings_fn_func_moved_picks(`picks`: RustBuffer.ByValue,`before`: RustBuffer.ByValue,`after`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_unitcast_bindings_fn_func_read_history(`stored`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_unitcast_bindings_fn_func_remember(`stored`: RustBuffer.ByValue,`entry`: RustBuffer.ByValue,`replaced`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_unitcast_bindings_fn_func_restore_history(`stored`: RustBuffer.ByValue,`entries`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_unitcast_bindings_fn_func_same_query(`a`: RustBuffer.ByValue,`b`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): Byte
     external fun ffi_unitcast_bindings_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
     external fun ffi_unitcast_bindings_rustbuffer_from_bytes(`bytes`: ForeignBytes.ByValue,uniffi_out_err: Pointer, 
@@ -985,6 +1005,21 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_unitcast_bindings_checksum_func_zone_data_version() and 0xFFFF) != 6148) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_unitcast_bindings_checksum_func_moved_picks() and 0xFFFF) != 33255) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_unitcast_bindings_checksum_func_read_history() and 0xFFFF) != 14566) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_unitcast_bindings_checksum_func_remember() and 0xFFFF) != 55114) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_unitcast_bindings_checksum_func_restore_history() and 0xFFFF) != 57555) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_unitcast_bindings_checksum_func_same_query() and 0xFFFF) != 34364) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_unitcast_bindings_checksum_method_cancellation_cancel() and 0xFFFF) != 56228) {
@@ -3440,6 +3475,49 @@ public object FfiConverterTypeRow: FfiConverterRustBuffer<Row> {
 
 
 
+data class SavedEntry (
+    var `text`: kotlin.String
+    , 
+    var `answer`: kotlin.String
+    , 
+    var `picks`: List<kotlin.String>
+    
+){
+    
+
+    
+
+    
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeSavedEntry: FfiConverterRustBuffer<SavedEntry> {
+    override fun read(buf: ByteBuffer): SavedEntry {
+        return SavedEntry(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterSequenceString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: SavedEntry) = (
+            FfiConverterString.allocationSize(value.`text`) +
+            FfiConverterString.allocationSize(value.`answer`) +
+            FfiConverterSequenceString.allocationSize(value.`picks`)
+    )
+
+    override fun write(value: SavedEntry, buf: ByteBuffer) {
+            FfiConverterString.write(value.`text`, buf)
+            FfiConverterString.write(value.`answer`, buf)
+            FfiConverterSequenceString.write(value.`picks`, buf)
+    }
+}
+
+
+
 /**
  * A sequence preserves the order of equal scores across the language boundary.
  */
@@ -3980,6 +4058,38 @@ public object FfiConverterOptionalTypeRecorded: FfiConverterRustBuffer<Recorded?
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeSavedEntry: FfiConverterRustBuffer<SavedEntry?> {
+    override fun read(buf: ByteBuffer): SavedEntry? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeSavedEntry.read(buf)
+    }
+
+    override fun allocationSize(value: SavedEntry?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeSavedEntry.allocationSize(value)
+        }
+    }
+
+    override fun write(value: SavedEntry?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeSavedEntry.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalSequenceTypeButton: FfiConverterRustBuffer<List<Button>?> {
     override fun read(buf: ByteBuffer): List<Button>? {
         if (buf.get().toInt() == 0) {
@@ -4170,6 +4280,34 @@ public object FfiConverterSequenceTypeRow: FfiConverterRustBuffer<List<Row>> {
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeRow.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeSavedEntry: FfiConverterRustBuffer<List<SavedEntry>> {
+    override fun read(buf: ByteBuffer): List<SavedEntry> {
+        val len = buf.getInt()
+        return List<SavedEntry>(len) {
+            FfiConverterTypeSavedEntry.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<SavedEntry>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeSavedEntry.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<SavedEntry>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeSavedEntry.write(it, buf)
         }
     }
 }
@@ -4375,6 +4513,67 @@ public object FfiConverterMapStringString: FfiConverterRustBuffer<Map<kotlin.Str
     UniffiLib.uniffi_unitcast_bindings_fn_func_zone_data_version(
     
         _status)
+}
+    )
+    }
+    
+ fun `movedPicks`(`picks`: List<kotlin.String>, `before`: kotlin.String, `after`: kotlin.String): List<kotlin.String> {
+            return FfiConverterSequenceString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_unitcast_bindings_fn_func_moved_picks(
+    
+        
+        FfiConverterSequenceString.lower(`picks`),
+        FfiConverterString.lower(`before`),
+        FfiConverterString.lower(`after`),_status)
+}
+    )
+    }
+    
+ fun `readHistory`(`stored`: kotlin.String): List<SavedEntry> {
+            return FfiConverterSequenceTypeSavedEntry.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_unitcast_bindings_fn_func_read_history(
+    
+        
+        FfiConverterString.lower(`stored`),_status)
+}
+    )
+    }
+    
+ fun `remember`(`stored`: kotlin.String, `entry`: SavedEntry, `replaced`: SavedEntry?): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_unitcast_bindings_fn_func_remember(
+    
+        
+        FfiConverterString.lower(`stored`),
+        FfiConverterTypeSavedEntry.lower(`entry`),
+        FfiConverterOptionalTypeSavedEntry.lower(`replaced`),_status)
+}
+    )
+    }
+    
+ fun `restoreHistory`(`stored`: kotlin.String, `entries`: List<SavedEntry>): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_unitcast_bindings_fn_func_restore_history(
+    
+        
+        FfiConverterString.lower(`stored`),
+        FfiConverterSequenceTypeSavedEntry.lower(`entries`),_status)
+}
+    )
+    }
+    
+ fun `sameQuery`(`a`: SavedEntry, `b`: SavedEntry): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_unitcast_bindings_fn_func_same_query(
+    
+        
+        FfiConverterTypeSavedEntry.lower(`a`),
+        FfiConverterTypeSavedEntry.lower(`b`),_status)
 }
     )
     }

@@ -110,6 +110,19 @@ const CAPACITY: usize = 1_000;
 pub struct History(Vec<Entry>);
 
 impl History {
+    pub fn into_entries(self) -> Vec<Entry> {
+        self.0
+    }
+
+    /// Restore cleared entries behind any newer ones.
+    pub fn restore(&mut self, entries: impl IntoIterator<Item = Entry>) {
+        self.0.extend(
+            entries
+                .into_iter()
+                .take(CAPACITY.saturating_sub(self.0.len())),
+        );
+    }
+
     pub fn decode(text: &str) -> Self {
         Self(
             text.lines()

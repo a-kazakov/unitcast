@@ -88,3 +88,22 @@ fn a_cancelled_request_does_not_affect_the_shared_reader_or_rates() {
     let precision = result.answers[0].precision.as_ref().unwrap();
     assert!(precision.copies().iter().any(|c| c.digits == 100));
 }
+
+#[test]
+fn installed_history_retains_picks_across_edits_and_restore() {
+    let old = "8 oz\t0.24 L\t2:4:1*fluid-ounce^1:default";
+    let mut entries = read_history(old.into());
+    let prior = entries.pop().unwrap();
+    let explicit = SavedEntry {
+        text: "8 oz".into(),
+        answer: "236.59 mL".into(),
+        picks: vec!["2:4:1*fluid-ounce^1".into()],
+    };
+    assert!(same_query(prior, explicit.clone()));
+    let next = remember(old.into(), explicit.clone(), None);
+    assert_eq!(next, "8 oz\t236.59 mL\t2:4:1*fluid-ounce^1");
+    let restored = restore_history("3 + 4\t7".into(), vec![explicit.clone()]);
+    assert_eq!(restored, format!("3 + 4\t7\n{next}"));
+    let moved = moved_picks(explicit.picks, "8 oz".into(), "1.8 oz".into());
+    assert_eq!(moved, ["4:6:1*fluid-ounce^1"]);
+}

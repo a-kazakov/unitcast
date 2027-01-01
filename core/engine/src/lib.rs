@@ -9,7 +9,7 @@ pub use api::*;
 pub use unitcast_catalog::{BundledZones, language_code, language_codes, locale_of};
 use unitcast_catalog::{Catalog, Language};
 use unitcast_converter::Families;
-pub use unitcast_history::{Pick, Scores};
+pub use unitcast_history::{Entry, History, Pick, Scores};
 use unitcast_parser::Parser;
 pub use unitcast_parser::{DateOrder, LocaleData, Span, ZoneResolver};
 
