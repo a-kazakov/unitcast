@@ -49,6 +49,8 @@ pub struct UnitSpelling {
     pub exact_alternative: bool,
     pub part: bool,
     pub name: bool,
+    /// Accepted as an international alias, independently of local wording.
+    pub international_alias: bool,
     pub language: Option<String>,
     pub singular: Option<Singular>,
 }

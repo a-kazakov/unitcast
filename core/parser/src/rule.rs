@@ -91,6 +91,7 @@ pub enum Production {
     ZoneOpening,
     ZoneConnector,
     Ordinal,
+    DateJoin,
     YearMark,
     ClockHour(i8),
     HalfClock,

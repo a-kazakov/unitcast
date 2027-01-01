@@ -920,7 +920,11 @@ impl Parser {
             let before = terms
                 .last()
                 .is_some_and(|t: &Term| t.token.value().is_some());
+            if before {
+                self.scale_evidence(phrase, &phrases, &mut weights);
+            }
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
+            Self::resolve_scale(&mut options, &terms, phrase, before, q, &weights);
             if phrase.token.kind == TokenKind::Word
                 && let Some(n) = self.roman_literal(&phrase.token.text)
             {
@@ -1339,6 +1343,85 @@ impl Parser {
             language_count: languages.len(),
         })
     }
+    // Prefer a local abbreviation to an international alias when
+    // deciding whether a word scales a number or measures it.
+    fn scale_evidence(&self, phrase: &Phrase, phrases: &[Phrase], weights: &mut Weights) {
+        if phrase.languages.len() < 2 {
+            return;
+        }
+        let key = folded_key(&phrase.token.text);
+        let scale = self.words.get(&key).is_some_and(|words| {
+            words
+                .iter()
+                .any(|w| matches!(&w.sense, Sense::Number(n) if n.kind == NumberWordKind::Scale))
+        });
+        if !scale {
+            return;
+        }
+        for other in phrases {
+            if other.token.text == phrase.token.text || other.token.kind != TokenKind::Word {
+                continue;
+            }
+            let key = folded_key(&other.token.text);
+            if self.entries(&key).any(|(_, s)| s.international_alias) {
+                for (code, weight) in weights.iter_mut() {
+                    if self
+                        .entries(&key)
+                        .any(|(_, s)| !s.international_alias && s.language.as_ref() == Some(code))
+                    {
+                        *weight = (*weight * 1000.).min(1e90);
+                    }
+                }
+            }
+        }
+    }
+    // A scale extends the preceding number. It cannot replace a
+    // bare denominator, except as part of the same repeated quantity.
+    fn resolve_scale(
+        options: &mut Vec<Alternative>,
+        terms: &[Term],
+        phrase: &Phrase,
+        before: bool,
+        q: &Query,
+        weights: &Weights,
+    ) {
+        let scale = |a: &Alternative| {
+            a.number_word()
+                .is_some_and(|n| n.kind == NumberWordKind::Scale)
+        };
+        if options.iter().any(scale) && options.iter().any(|a| a.unit.is_some()) {
+            let clock = matches!(terms,[..,sep,_] if sep.token.text==":");
+            let follows_number = before
+                || terms
+                    .last()
+                    .is_some_and(|t| t.options.iter().any(|a| a.number_word().is_some()));
+            if clock
+                || !follows_number
+                    && !terms.is_empty()
+                    && !terms
+                        .iter()
+                        .any(|t| t.token.text == phrase.token.text && t.options.iter().any(scale))
+            {
+                options.retain(|a| !scale(a));
+            } else if before && !q.choices.iter().any(|c| c.span == phrase.token.span) {
+                let weight = |a: &Alternative| {
+                    a.languages
+                        .iter()
+                        .filter_map(|l| weights.get(l))
+                        .copied()
+                        .fold(0., f64::max)
+                };
+                let best = options
+                    .iter()
+                    .filter(|a| a.unit.is_some())
+                    .map(weight)
+                    .fold(0., f64::max);
+                if options.iter().any(|a| scale(a) && weight(a) >= best) {
+                    options.retain(scale);
+                }
+            }
+        }
+    }
     fn alternatives(
         &self,
         p: &Phrase,
@@ -1614,7 +1697,6 @@ impl Parser {
                 .filter_map(|l| weights.get(l))
                 .copied()
                 .fold(0., f64::max);
-            let mut scale = false;
             for (_, alt) in out.iter_mut().skip(unit_count) {
                 if !after_number
                     && alt
@@ -1622,17 +1704,6 @@ impl Parser {
                         .is_some_and(|w| w.kind == NumberWordKind::Scale)
                 {
                     alt.reading = None;
-                }
-                if after_number
-                    && alt
-                        .number_word()
-                        .is_some_and(|w| w.kind == NumberWordKind::Scale)
-                    && alt
-                        .languages
-                        .iter()
-                        .any(|l| weights.get(l).is_some_and(|w| *w >= first_unit))
-                {
-                    scale = true;
                 }
                 if after_number
                     && alt.roles().next().is_some()
@@ -1646,12 +1717,8 @@ impl Parser {
                     alt.cost = alt.cost.saturating_add(100_000);
                 }
             }
-            // In the leading language a scale extends a written
-            // number before units are considered. A unit elsewhere
-            // does not introduce a scale word on its own.
             out.retain(|(_, a)| {
-                !(scale && a.unit.is_some()
-                    || a.weaker_word && a.has(|p| matches!(p, Production::ClockMinute)))
+                !(a.weaker_word && a.has(|p| matches!(p, Production::ClockMinute)))
             });
         }
         let best = out.iter().map(|(points, _)| *points).fold(0f64, f64::max);

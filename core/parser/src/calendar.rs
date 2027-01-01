@@ -287,6 +287,9 @@ impl Reader<'_> {
         let mut date_end = None;
         let (month, day) = if let Some(m) = self.month(0) {
             self.step();
+            if self.has(|p| matches!(p, DateJoin)) {
+                self.step();
+            }
             let Some(d) = self.calendar_digits(0, 1..=2) else {
                 self.at = saved;
                 return if self.word().is_some_and(|w| w.alt.number_word().is_some()) {
@@ -316,7 +319,7 @@ impl Reader<'_> {
             if self.date_mark(|r| matches!(r, Ordinal)) || self.is(".") {
                 self.step()
             }
-            if self.has(|r| matches!(r, Infix(..))) && self.month(1).is_some() {
+            if self.has(|r| matches!(r, DateJoin)) && self.month(1).is_some() {
                 self.step()
             }
             let Some(m) = self.month(0) else {
@@ -331,7 +334,7 @@ impl Reader<'_> {
         };
         if year.is_none() {
             let before = self.at;
-            if self.is(",") || self.has(|p| matches!(p, Infix(..))) {
+            if self.is(",") || self.has(|p| matches!(p, DateJoin)) {
                 self.step();
             }
             year = self.calendar_digits(0, 4..=4);

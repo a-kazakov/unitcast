@@ -81,8 +81,16 @@ impl Language {
                     builder.add(text, line.id, flags, false);
                 }
             }
-            for (mark, _) in &line.forms {
+            for (mark, borrowed) in &line.forms {
+                let start = builder.items.len();
                 builder.form(mark, &reading(line.id), true);
+                if *borrowed {
+                    for item in builder.items.iter_mut().skip(start) {
+                        item.international_alias = !line
+                            .international_symbol
+                            .is_some_and(|s| s.all().any(|symbol| symbol == item.text));
+                    }
+                }
             }
         }
         for (_, style) in &names.sets {
@@ -134,10 +142,15 @@ impl Language {
                 builder.form(mark, &reading(id), true);
             }
         }
-        for (key, forms) in &names.compounds {
+        let local = names
+            .compounds
+            .len()
+            .saturating_sub(names.international_compounds);
+        for (i, (key, forms)) in names.compounds.iter().enumerate() {
             for mark in list(forms) {
                 let mark = mark.replace('=', "");
                 let mut item = builder.spelling(form_text(&mark).into(), compound(key)?);
+                item.international_alias = i >= local;
                 item.case_sensitive = mark.starts_with(['!', '~', '%']);
                 item.written_before = placed(&mark).starts_with(['$', '<']);
                 item.written_after = !placed(&mark).starts_with('<');
@@ -229,6 +242,7 @@ impl Builder<'_> {
             exact_alternative: false,
             part: false,
             name: false,
+            international_alias: false,
             language: Some(self.language.code.into()),
             singular,
         }

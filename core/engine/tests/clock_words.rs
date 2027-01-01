@@ -14,6 +14,8 @@ fn a_number_word_takes_precedence_over_a_later_languages_unit() {
     assert_eq!(answer.parsed.unwrap().text, "(6:00 pm − 10:00 am) ÷ 45,000");
     assert_eq!(answer.answers[0].text, "640 ms");
     assert!(answer.menus.is_empty());
+    let repeated = e.answer("5.5 min/km in min/mi", &r);
+    assert_eq!(repeated.answers[0].text, "8.851392");
     let other = engine(&["en", "az"], "en").answer(text, &r);
     assert_eq!(
         other.parsed.unwrap().text,
@@ -127,5 +129,57 @@ fn a_clock_question_does_not_absorb_the_connector_or_the_hour() {
             .filter_map(|s| s.source.text(text))
             .collect();
         assert_eq!(actual, expected, "{text}");
+    }
+}
+
+#[test]
+fn a_bare_denominator_is_a_unit_even_if_its_name_also_scales_numbers() {
+    for active in [["en", "az"], ["az", "en"]] {
+        let e = engine(&active, "en");
+        let r = request("en");
+        assert_eq!(
+            e.answer("5 L/min + 5 L", &r).error.unwrap().reason,
+            Reason::IncompatibleUnits
+        );
+        assert_eq!(e.answer("10 mph in min/mi", &r).answers[0].text, "6 min/mi");
+        assert_eq!(e.answer("60 L / 12 L/min", &r).answers[0].text, "5 min");
+        assert_eq!(
+            e.answer("7:30 min/mi in km/h", &r).answers[0].text,
+            "12.87 km/h"
+        );
+    }
+}
+
+#[test]
+fn localized_spellings_help_choose_a_unit_over_a_number_word() {
+    let e = engine(&["az", "en"], "en");
+    for (text, answer) in [
+        ("4.7 GB / 10 min in Mbps", "62.67 Mbps"),
+        ("320 kbps * 4 min in MB", "9.6 MB"),
+        ("90 deg - 21 min", "89.65°"),
+        ("60 deg / 5 min", "12 °/min"),
+    ] {
+        assert_eq!(
+            e.answer(text, &request("en")).answers[0].text,
+            answer,
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn only_a_date_connector_can_join_a_day_to_a_month() {
+    let e = engine(&["en", "es"], "en");
+    let r = request("en");
+    assert_eq!(
+        e.answer("1 for Nov", &r).error.unwrap().reason,
+        Reason::Syntax
+    );
+    for text in ["1 of November", "November of 1", "1 de noviembre"] {
+        assert_eq!(
+            e.answer(text, &r).parsed.unwrap().text,
+            "November 1, 2027",
+            "{text}"
+        );
     }
 }

@@ -14,6 +14,7 @@ pub(super) fn rule() -> Rule {
         .bind("last-weekday", WeekdayShift(-1))
         .bind("this-weekday", WeekdayShift(0))
         .bind("ordinal", Ordinal)
+        .bind("of", DateJoin)
         .bind("era", YearMark)
         .bind("noon", ClockHour(12))
         .bind("midnight", ClockHour(0))

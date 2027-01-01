@@ -24,6 +24,7 @@ pub(crate) struct Name {
     pub id: &'static str,
     pub name: Forms,
     pub symbol: Option<Forms>,
+    pub international_symbol: Option<Forms>,
     pub forms: Vec<(&'static str, bool)>,
     latin_symbol: bool,
 }
@@ -35,6 +36,7 @@ impl Name {
             id: parts.next().ok_or(MalformedTable)?,
             name: Forms(parts.next().ok_or(MalformedTable)?),
             symbol: parts.next().filter(|s| !s.is_empty()).map(Forms),
+            international_symbol: None,
             forms: list(parts.next().ok_or(MalformedTable)?)
                 .map(|s| (s, false))
                 .collect(),
@@ -95,6 +97,7 @@ pub(crate) struct Names {
     pub aliases: Vec<(&'static str, &'static str)>,
     pub priorities: Vec<(&'static str, &'static str)>,
     pub compounds: Vec<(&'static str, &'static str)>,
+    pub international_compounds: usize,
     pub currencies: Vec<(&'static str, &'static str)>,
     pub singulars: BTreeMap<&'static str, Singular>,
 }
@@ -180,6 +183,7 @@ impl Names {
                 id,
                 name: default.name,
                 symbol: None,
+                international_symbol: None,
                 forms: vec![],
                 latin_symbol: true,
             });
@@ -191,6 +195,7 @@ impl Names {
                 name.latin_symbol =
                     name.symbol.is_none() || name.symbol.map(|s| s.0) == intl.symbol.map(|s| s.0);
                 name.symbol = name.symbol.or(intl.symbol);
+                name.international_symbol = intl.symbol;
             }
             units.push(name);
         }
@@ -207,6 +212,7 @@ impl Names {
             .enumerate()
             .map(|(i, n)| (n.id, i))
             .collect();
+        self.international_compounds = latin.compounds.len();
         self.compounds.extend_from_slice(&latin.compounds);
     }
     pub fn singular(&self, text: &str) -> Option<Singular> {
