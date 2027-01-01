@@ -249,6 +249,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "unitcast-converter"
+version = "0.1.0"
+dependencies = [
+ "unitcast-catalog",
+ "unitcast-number",
+ "unitcast-parser",
+]
+
+[[package]]
 name = "unitcast-history"
 version = "0.1.0"
 
