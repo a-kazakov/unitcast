@@ -1,0 +1,7 @@
+5 choose 2	combinations(5, 2)
+(2 + 3) choose 2 / 4	combinations(2 + 3, 2) ÷ 4
+5 blips choose 2	IncompatibleUnits: 5 blips choose 2
+5 choose 2 blips	IncompatibleUnits: 5 choose 2 blips
+5 choose 2%	IncompatibleUnits: 5 choose 2%
+5 choose	Incomplete: choose
+30 / 5 choose 2	30 ÷ combinations(5, 2)

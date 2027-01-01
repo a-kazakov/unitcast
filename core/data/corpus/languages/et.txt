@@ -1,0 +1,136 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 miili kilomeetrites | 5 miles → kilometers
+5 miili kilomeetriteks | 5 miles → kilometers
+teisenda 5 miili kilomeetriteks | 5 miles → kilometers
+mitu kilomeetrit on 5 miili | 5 miles → kilometers
+mitu km on 5 miili | 5 miles → kilometers
+180 naela kilogrammides | 180 pounds → kilograms
+180 naela kg | 180 pounds → kilograms
+6 jalga 2 tolli cm | 6 feet + 2 inches → centimeters
+6 jalga ja 2 tolli sentimeetrites | 6 feet + 2 inches → centimeters
+250 grammi untsides | 250 grams → ounces
+pool kilo grammides | (1 ÷ 2) kilograms → grams
+poolteist liitrit ml | 1,5 liters → ml (mL)
+2 tassi ml | 2 US cups → ml (mL)
+3 supilusikatäit ml | 3 US tablespoons → ml (mL)
+2 klaasi ml | 0,4 liters → ml (mL)
+80 ruutmeetrit ruutjalgades | 80 meters^2 → feet^2
+2 hektarit ruutmeetrites | 2 hectares → meters^2
+5 kuupmeetrit liitrites | 5 meters^3 → liters
+37 kraadi fahrenheitides | 37 degrees Celsius → degrees Fahrenheit
+100 fahrenheiti celsiustes | 100 degrees Fahrenheit → degrees Celsius
+100 kraadi Fahrenheiti järgi celsiuses | 100 degrees Fahrenheit → degrees Celsius
+180 °C °F | 180 degrees Celsius → degrees Fahrenheit
+100 dollarit eurodes | 100 USD → EUR
+100 dollarit eurodesse | 100 USD → EUR
+kui palju on 100 dollarit eurodes | 100 USD → EUR
+100 eurot dollarites | 100 EUR → dollarites (USD)
+mitu eurot on 100 dollarit | 100 USD → EUR
+50 taala eurodes | 50 USD → EUR
+sada eurot dollarites | 100 EUR → dollarites (USD)
+kaks tuhat eurot rootsi kroonides | 2000 EUR → SEK
+5 tuhat eurot dollarites | 5000 EUR → dollarites (USD)
+2 miljonit eurot dollarites | 2 000 000 EUR → dollarites (USD)
+2 mln € dollarites | 2 000 000 EUR → dollarites (USD)
+1000 krooni eurodes | 1000 EEK → EUR
+500 Rootsi krooni eurodes | 500 SEK → EUR
+50 senti dollarites | 50 euro cents → dollarites (USD)
+100 naela eurodes | 100 GBP → EUR
+20% soodustust 80 eurolt | 80 EUR − 20% × 80 EUR
+20% soodustus 80 eurost | 80 EUR − 20% × 80 EUR
+80 eurot miinus 20% | 80 EUR − 20% × 80 EUR
+100 eurot + 22% | 100 EUR + 22% × 100 EUR
+60 km tunnis m/s | 60 kilometers/hour → meters/second
+60 km/h miili tunnis | 60 kilometers/hour → miles/hour
+90 km/h m/s | 90 kilometers/hour → meters/second
+3 eurot kilogrammi kohta | 3 EUR/kilogram
+3 eurot kilo | 3 EUR/kilogram
+3 €/kg * 400 g | 3 EUR/kilogram × 400 grams
+1500 eurot kuus dollarites | 1500 EUR/30 days → dollarites/30 days (USD/mo)
+240 km kiirusega 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+6 liitrit 100 km kohta | 6 liters/100 kilometers
+15:00 Tallinna aja järgi New Yorgis | December 30, 2026, 15:00 Tallinn → New York
+15:00 Tokyo aja järgi | December 31, 2026, 15:00 Tokyo
+mis kell on Tokyos | December 30, 2026, 19:00 Luxembourg → Tokyo
+mis kell Londonis on | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
+mis kell on praegu Oslos | December 30, 2026, 19:00 Luxembourg → Oslo
+kell New Yorgis | December 30, 2026, 19:00 Luxembourg → New York
+kellaaeg Berliinis | December 30, 2026, 19:00 Luxembourg → Berlin
+kell 18:30 Riias | December 30, 2026, 18:30 Riga
+8 hommikul Tallinnas New Yorgis | December 30, 2026, 8:00 Tallinn → New York
+3 pärastlõunal | December 30, 2026, 15:00 Luxembourg
+kell kolm pärastlõunal | December 30, 2026, 15:00 Luxembourg
+8 õhtul | December 30, 2026, 20:00 Luxembourg
+15. jaanuar 2026 | January 15, 2026
+15. jaanuar | January 15, 2027
+15.01.2026 | January 15, 2026
+3 päeva pärast | December 30, 2026 + 3 days
+kolme päeva pärast | December 30, 2026 + 3 days
+3 päeva tagasi | December 30, 2026 − 3 days
+kahe nädala eest | December 30, 2026 − 2 weeks
+nädala pärast | December 30, 2026 + 1 week
+tunni aja pärast | December 30, 2026, 19:00 Luxembourg + 1 hour
+tunni pärast | December 30, 2026, 19:00 Luxembourg + 1 hour
+järgmine esmaspäev | January 4, 2027
+homme kell 15:00 | December 31, 2026, 15:00 Luxembourg
+9:00-st 17:30-ni | 17:30 − 9:00
+kella 9:00-st kuni 17:30-ni | 17:30 − 9:00
+9:00 kuni 17:30 | 17:30 − 9:00
+kaks ja pool tundi minutites | (2 + 1 ÷ 2) hours → minutes
+2 tundi 15 minutit sekundites | 2 hours + 15 minutes → seconds
+poolteist tundi minutites | 1,5 hours → minutes
+veerand tundi minutites | (1 ÷ 4) hours → minutes
+kolmveerand tundi minutites | 0,75 hours → minutes
+kaks pluss kolm korda neli | 2 + 3 × 4
+100 jagatud 4-ga | 100 ÷ 4
+kümme korda kolm | 10 × 3
+5 ruudus | 5^2
+ruutjuur 16 | sqrt(16)
+ruutjuur 16-st | sqrt(16)
+kuupjuur 27-st | cbrt(27)
+siinus 30 kraadi | sin(30 degrees)
+sin(30 kraadi) | sin(30 degrees)
+100 hj kW | 100 metric horsepower → kilowatts
+5 GB MB | 5 gigabytes → MB (MB)
+2 kWh džaulides | 2 kilowatt-hours → joules
+4 x 5 meetrit | 4 × 5 meters
+kakskümmend viis kilomeetrit miilides | 25 kilometers → miles
+2 baari psi | 2 bars → pounds-force/inch^2
+kui palju on 2+2 | 2 + 2
+mis kell Los Angeleses on | December 30, 2026, 19:00 Luxembourg → Los Angeles
+aeg Kiievis | December 30, 2026, 19:00 Luxembourg → Kyiv
+12:00 Helsingi aja järgi | December 30, 2026, 12:00 Helsinki
+40 tundi nädalas | 40 hours/week
+4 korda 5 meetrit | 4 × 5 meters
+100 kraadi celsiust fahrenheitides | 100 degrees Celsius → degrees Fahrenheit
+mitu grammi on naelas | 1 pound → grams
+mitu cm on tollis | 1 inch → centimeters
+20% 150st | 20% × 150
+mitu päeva 1. maini | May 1, 2027 − December 30, 2026 → days
+mitu päeva reedeni | January 1, 2027 − December 30, 2026 → days
+1. jaanuarist 15. märtsini | March 15, 2027 − January 1, 2027
+pooleteise tunni pärast | December 30, 2026, 19:00 Luxembourg + 1,5 hours
+100 € naeltes | 100 EUR → GBP
+kell 8.15 kuni 16.45 | 16:45 − 8:15
+kuu aja pärast | December 30, 2026 + 1 month
+kuu aega tagasi | December 30, 2026 − 1 month
+mitu minutit on tunnis | 1 hour → minutes
+mitu grammi on kilogrammis | 1 kilogram → grams
+mitu päeva on nädalas | 1 week → days
+100 km tunnis | 100 kilometers/hour
+5 eurot kuus | 5 EUR/30 days
+allahindlus 20% 80 eurolt | 80 EUR − 20% × 80 EUR
+80 eurot 20% soodustusega | 80 EUR − 20% × 80 EUR
+soodustus 20% 80 eurost | 80 EUR − 20% × 80 EUR
+1:30 minutites | 1 hour + 30 minutes → minutes
+8:15 - 16:45 tundides | 16:45 − 8:15 → hours
+kell 18.00 kuni 06.00 | December 31, 2026, 6:00 Luxembourg − December 30, 2026, 18:00 Luxembourg
+5 kivi | 5 stone
+kell 9-17 tundides | 17:00 − 9:00 → hours
+100 km 2 tunniga | 100 kilometers ÷ 2 hours
+20 on mitu protsenti 80-st | 20 ÷ 80 → %
+mis nädalapäev on 4. juuli 2027 | July 4, 2027 → day of the week
+mis päev täna on | December 30, 2026 → day of the week
+dollari kurss | 1 USD
+2026 Rooma numbrites | 2026 → Roman numerals
+mitu päeva on aastas 2028 | January 1, 2029 − January 1, 2028 → days

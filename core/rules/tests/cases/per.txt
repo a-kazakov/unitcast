@@ -1,0 +1,32 @@
+5 blips per zork	5 blips/zork
+5 glims per blip per zork	5 glims/blip/zork
+7 blips/zork per zork	7 blips/zork/zork
+5 blips/zork in bloops per zorklet	5 blips/zork → bloops/zorklet
+5 ¤/zork per 3 zorklets	5 FRB/zork × 3 zorklets
+¤5/zork per 3 zorklets	5 FRB/zork × 3 zorklets
+(2 blips/zork + 3 bloops/zork) per 1 zork	(2 blips/zork + 3 bloops/zork) × 1 zork
+2 dollops/9 bloops per 3 blips	2 dollops/9 bloops × 3 blips
+6 blips per 2 zorks	6 blips ÷ 2 zorks
+6 per 2 zorks	6 ÷ 2 zorks
+5 blips/zork per 2 glims	5 blips/zork ÷ 2 glims
+5 hums per 2 zorks	5 hums ÷ 2 zorks
+blips per bloop	1 bloop → blips
+2 * blips per blorp	2 × (1 blorp → blips)
+blips per blorp + 1	IncompatibleUnits: blips per blorp + 1
+blips per zork	Syntax: blips
+6 blips per 2	IncompatibleUnits: 6 blips per 2
+now per 2 zorks	IncompatibleUnits: now per 2 zorks
+5 blips per	Incomplete: per
+¤5/zork per	Incomplete: per
+60 blips/2 bloops per 6 bloops	60 blips ÷ 2 bloops × 6 bloops
+60 blips/bloop per 6 bloops	60 blips/bloop × 6 bloops
+60 blips/2 bloops/3 zorks per 6 bloops	60 blips ÷ 2 bloops ÷ 3 zorks × 6 bloops
+gribble per FRB	1000 FRB/FRB
+FRB per gribble	1000 FRB → FRB
+bloops/blip	1 blip → bloops
+bloop / blip	1 blip → bloops
+bloops/zork	Syntax: bloops
+3 zorks per 2 zorks per 1 zork	3 zorks ÷ 2 zorks × 1 zork
+300 FRB / 2 / zork	(300 FRB ÷ 2)/zork
+3 zorks * 2 / blip	3 zorks × 2/blip
+(5 blips zorkweise) / 2	5 blips/zork ÷ 2

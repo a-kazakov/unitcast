@@ -1,0 +1,121 @@
+# The English words. The header of ../common/words.txt explains the lines.
+silent: rate, exchange rate, how many, how much is, how much are, how much does, how much, what is, what are, what's, whats, what, is, are, equals, equal, equal to, the, convert, conversion, converter, calculate, compute, solve, please, show me, tell me, give me, there are, are there, is there, left, number, value of
+# --- words of rules
+per: per
+per-after: -
+how-many: how many
+for: for
+for-after: -
+over: over
+in: in
+to: to, as, as a, as an
+into: into
+of: of
+of-after: -
+on: on
+off: off, off of, discount, discount on, discount of, discount from
+percent-off: -
+off-after: -
+off-before: discount, discount of, a discount of
+by: by
+choose: choose
+at: at
+at-after: -
+article: a, an
+each: each, every
+percent: percent, per cent, percentage
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: more than
+less-than: less than
+modulo: mod
+after: after
+before: before
+from: from
+from-after: -
+ago: ago
+ago-before: -
+ahead-before: in
+ahead-after: -
+between: between, time between
+and: and
+until: until, till, time until, time till, time left until, time left till, time to, how long until, how long till, how long is it until
+until-after: -
+out-of: out of
+share: what percent is, what percentage is, what percent, what percentage, how many percent is, how many percent
+share-of: what percent of, what percentage of, what is the percentage of, how many percent of
+share-after: -
+percent-change: percent change, percentage change, percent increase, percentage increase, percent decrease, percentage decrease, change in percent
+rate: rate, exchange rate, rate today, exchange rate today, today's rate, today's exchange rate, current rate, current exchange rate
+base: base
+radix 16: hex, hexadecimal
+radix 2: binary
+radix 8: octal
+radix 10: decimal, decimal number, arabic numerals, numbers
+roman: Roman numerals, Roman numeral, Roman
+fraction: fraction, simple fraction, common fraction, as a fraction, as fraction
+decimal-mark: point
+# --- dates and times
+ordinal: st, nd, rd, th
+era: -
+now: now, currently, at the moment, current time, local time, time now, right now, time, the time, current local time, what time is it, what time is it now, what time is it right now, what is the time, what's the time
+from-today -1: yesterday
+from-today 0: today
+from-today 1: tomorrow
+noon: noon
+midnight: midnight
+before-noon: am, a.m.
+after-noon: pm, p.m.
+night: at night
+oclock: o'clock
+oclock-before: -
+and-half: -
+past-oclock: -
+zone-before: -
+zone-after: time, local time
+this: this
+next: next
+last: last
+which-weekday: day of the week, day of week, weekday, what day of the week is, what day of the week was, what day of the week will be, what day of the week, what day is, what day was, what day will it be, what day will be, what weekday is, what weekday was, which day is, day of the week for, day of the week of
+which-weekday-today: today's date, date today, what day is it, what day is it today, what day is today, what is today's date, what is the date today, what's the date today, what's the date, what is the date, what date is it, what date is it today, what date is today, current date, what day of the week is it, what day of the week is today, which day is it, which day is today, which day of the week is it, what weekday is it
+zone-difference: time difference, time difference between, time zone difference, time zone difference between
+place-ending: -
+# --- arithmetic
+plus: plus
+minus: minus
+times: times, multiplied by
+divided-by: divided by
+to-the-power-of: to the power of
+exponent-after 2: squared
+exponent-after 3: cubed
+exponent-before 2: square, sq
+exponent-before 3: cubic, cu
+dozen: dozen
+part 2: half, halves
+part 3: third, thirds
+part 4: quarter, quarters
+letters-alone 3: k
+letters 6: m, mm, mn, mln, mil
+letters 9: b, bn, bln
+letters 12: t, tn, trn
+# --- functions; the international names are always known
+function sqrt: square root of, square root, sqrt of, root of
+function cbrt: cube root of, cube root, cubic root of, cubic root
+function sin: sine of, sine
+function cos: cosine of, cosine
+function tan: tangent of, tangent
+function ln: natural logarithm of, natural logarithm, natural log of, natural log
+function log: logarithm of, logarithm, log of
+function abs: absolute value of, absolute value
+function average: average of, mean of
+function sum: sum of
+function min: minimum of, min of
+function max: maximum of, max of
+function factorial: factorial of
+function-after average: -
+function lcm: lcm of, least common multiple of, least common multiple, lowest common multiple of, lowest common multiple
+function gcd: gcd of, greatest common divisor of, greatest common divisor, greatest common factor of, greatest common factor, gcf of, gcf
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: factorial

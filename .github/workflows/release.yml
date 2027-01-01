@@ -1,12 +1,12 @@
 name: release
 
-# Publishes a release when a push to main changes the version in version.properties.
+# Publishes a release when a push to main changes the version in android/version.properties.
 # A manual run publishes the current version if it has no release yet.
 
 on:
+  # Read the version from Git even if a large move exceeds the path filter limit.
   push:
     branches: [main]
-    paths: [version.properties]
   workflow_dispatch:
 
 permissions: {}
@@ -41,9 +41,9 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           read_version() { sed -n 's/^versionName=//p'; }
-          name=$(read_version < version.properties)
+          name=$(read_version < android/version.properties)
           if ! [[ "$name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error file=version.properties::versionName must look like 1.2.3, found '$name'"
+            echo "::error file=android/version.properties::versionName must look like 1.2.3, found '$name'"
             exit 1
           fi
           release=true
@@ -51,7 +51,7 @@ jobs:
             echo "v$name is already tagged."
             release=false
           elif [ "$EVENT" = push ]; then
-            previous=$(git show "$BEFORE:version.properties" 2> /dev/null | read_version || true)
+            previous=$({ git show "$BEFORE:android/version.properties" 2> /dev/null || git show "$BEFORE:version.properties"; } | read_version || true)
             if [ -z "$previous" ] || [ "$previous" = "$name" ]; then
               echo "The version did not change (previous: '${previous:-none}', current: '$name')."
               release=false
@@ -100,7 +100,8 @@ jobs:
       - name: Install Android SDK packages
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;36.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;36.0.0" "ndk;29.0.14206865"
+          rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
 
       - name: Build the signed APK and the bundle for the stores
         env:
@@ -110,13 +111,14 @@ jobs:
         run: |
           trap 'rm -f "$SIGNING_KEYSTORE_FILE"' EXIT
           printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > "$SIGNING_KEYSTORE_FILE"
+          cd android
           ./gradlew --no-configuration-cache :app:assembleRelease :app:bundleRelease
 
       - name: Verify the signatures
         run: |
-          cp app/build/outputs/apk/release/app-release.apk "unitcast-$TAG.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "unitcast-$TAG.apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "unitcast-$TAG.apk"
-          cp app/build/outputs/bundle/release/app-release.aab "unitcast-$TAG.aab"
+          cp android/app/build/outputs/bundle/release/app-release.aab "unitcast-$TAG.aab"
           # jarsigner accepts a file with no signature, so check its output instead.
           jarsigner -verify "unitcast-$TAG.aab" | grep "jar verified"
 

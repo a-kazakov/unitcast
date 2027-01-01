@@ -1,0 +1,1127 @@
+#![forbid(unsafe_code)]
+#![allow(clippy::unwrap_used, clippy::indexing_slicing)]
+
+mod support;
+use support::*;
+use unitcast::language_codes;
+use unitcast_catalog::Catalog;
+use unitcast_parser::{Expr, Operator, Parser, Query};
+
+#[test]
+fn both_ends_of_a_yearless_interval_belong_together() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    for date in ["2027-01-10", "2027-04-10", "2027-08-10"] {
+        r.now = format!("{date}T12:00:00Z").parse().unwrap();
+        for (text, expected) in [
+            ("June 15 - March 1 in days", "106 days"),
+            ("March 1 to June 15 in days", "106 days"),
+            ("January 2 - December 31 in days", "2 days"),
+            ("March 1 - February 29 in days", "1 day"),
+            ("February 29 - February 28 in days", "1 day"),
+            ("January 1, 2026 - January 2, 2027 in days", "−366 days"),
+        ] {
+            let result = e.answer(text, &r);
+            let shown = result.answers.first().map(|a| a.text.as_str());
+            assert_eq!(shown, Some(expected), "{date}: {text}, {:?}", result.error);
+            let printed = result.parsed.unwrap().text;
+            assert_eq!(
+                e.answer(&printed, &r).answers[0].text,
+                expected,
+                "{printed}"
+            );
+        }
+    }
+}
+
+#[test]
+fn each_calendar_uses_the_same_interval_rule() {
+    let catalog = Catalog::load().unwrap();
+    let mut failures = vec![];
+    for language in language_codes() {
+        let data = catalog
+            .parser_data(&[language.to_owned()], language)
+            .unwrap();
+        let month = |m| {
+            data.languages[0]
+                .calendar
+                .months
+                .iter()
+                .filter(|(_, n)| **n == m)
+                .max_by_key(|(name, _)| name.chars().count())
+                .unwrap()
+                .0
+                .clone()
+        };
+        let text = match language {
+            "ja" => "6月15日 - 3月1日".into(),
+            "ko" => "6월 15일 - 3월 1일".into(),
+            _ => format!("{} 15 - {} 1", month(6), month(3)),
+        };
+        let r = request(language);
+        let query = Query {
+            cancelled: None,
+            text,
+            now: "2027-04-10T12:00:00Z".parse().unwrap(),
+            locale: r.locale,
+            zone: r.zone,
+            zones: r.zones,
+            choices: vec![],
+            seen: vec![],
+            local: Default::default(),
+            preferred: Default::default(),
+            languages: Default::default(),
+        };
+        let p = Parser::new(data, unitcast_rules::rules()).unwrap();
+        let pair = p.parse(&query).ok().and_then(|parsed| {
+            if let Expr::Binary(Operator::Subtract, left, right) = parsed.tree.kind
+                && let (Expr::Date(a), Expr::Date(b)) = (left.kind, right.kind)
+            {
+                return Some((a, b));
+            }
+            None
+        });
+        if !pair.is_some_and(|(a, b)| {
+            a.year() == b.year() && (a.month(), a.day(), b.month(), b.day()) == (6, 15, 3, 1)
+        }) {
+            failures.push(format!("{language} {}: {pair:?}", query.text));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+#[test]
+fn duration_fields_are_sixtieths_of_the_stated_unit() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (q, expected) in [
+        ("7:30 min/mi in km/h", "12.87 km/h"),
+        ("10 km at 5:30 min/km in minutes", "55 min"),
+        ("25:10 - 9:00 in seconds", "−30,890 s"),
+        ("$20/h for 7:45", "155.00 USD"),
+        ("1:30 h in minutes", "90 min"),
+        ("1:30 min in seconds", "90 s"),
+        ("00:00:01.5 h in ms", "1,500 ms"),
+    ] {
+        let result = e.answer(q, &r);
+        let shown = result.answers.first().map(|a| a.text.as_str());
+        assert_eq!(shown, Some(expected), "{q}, {:?}", result.error);
+    }
+}
+
+#[test]
+fn weekday_phrases_and_spelled_years_are_not_relative_intervals() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2027-04-12T12:00:00Z".parse().unwrap();
+    for (q, expected) in [
+        ("next Friday", "April 23, 2027"),
+        ("this Friday", "April 16, 2027"),
+        ("last Friday", "April 9, 2027"),
+        ("2024 June 15", "June 15, 2024"),
+        ("15th of June 2024", "June 15, 2024"),
+    ] {
+        let result = e.answer(q, &r);
+        assert!(
+            result.answers.iter().any(|a| a.text == expected),
+            "{q} gave {:?} {:?}",
+            result.parsed,
+            result.error
+        );
+    }
+}
+
+#[test]
+fn corrected_connector_preserves_all_place_choices() {
+    let r = request("en");
+    let first = engine(&["en", "sl"], "en");
+    let other = engine(&["sl", "en"], "en");
+    for text in [
+        "3 pm Columbus in London",
+        "3 pm in Portland",
+        "3 pm Portland in Birmingham",
+    ] {
+        let expected = first.answer(text, &r);
+        let actual = other.answer(text, &r);
+        assert!(actual.many_targets);
+        assert_eq!(actual.answers.len(), 2);
+        assert_eq!(expected.parsed, actual.parsed);
+        assert_eq!(expected.answers, actual.answers);
+    }
+    for (e, text) in [(&first, "90 min"), (&other, "1h30m")] {
+        let answer = e.answer("1:30 h in min", &r);
+        assert_eq!(answer.answers[0].text, text);
+        assert_eq!(answer.menus[0].options.len(), 2);
+    }
+}
+
+#[test]
+fn place_names_can_coincide_with_calendar_and_clock_words() {
+    let mut r = request("en");
+    let e = engine(&["pl", "en"], "en");
+    assert_eq!(
+        e.answer("5 pm pt et", &r).answers[0].text,
+        "December 29, 2026, 8:00 pm Eastern",
+    );
+    r.zone = "Europe/Luxembourg".into();
+    r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+    let e = engine(&["en", "ko"], "en");
+    assert_eq!(
+        e.answer("오후 3시 반 뉴욕", &r).parsed.unwrap().text,
+        "December 30, 2026, 3:30 pm New York",
+    );
+    let e = engine(&["en", "ro"], "en");
+    assert_eq!(
+        e.answer("cât e ceasul la Tokyo", &r).parsed.unwrap().text,
+        "December 30, 2026, 7:00 pm Luxembourg → Tokyo",
+    );
+    assert_eq!(
+        e.answer("mâine la 15:00", &r).answers[0].text,
+        "December 31, 2026, 3:00 pm Luxembourg",
+    );
+}
+
+#[test]
+fn a_zone_suffix_wins_over_a_place_with_the_same_name() {
+    let mut r = request("en");
+    r.zone = "Europe/Luxembourg".into();
+    r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+    for active in [["en", "is"], ["is", "en"]] {
+        let e = engine(&active, "en");
+        let answer = e.answer("15:00 að íslenskum tíma", &r);
+        assert_eq!(
+            answer.answers[0].text,
+            "December 30, 2026, 4:00 pm Luxembourg"
+        );
+    }
+}
+
+#[test]
+fn a_city_on_zero_offset_in_winter_cannot_introduce_an_offset() {
+    let r = request("en");
+    for active in [["en", "hu"], ["hu", "en"]] {
+        let e = engine(&active, "en");
+        let answer = e.answer("3pm London-5h", &r);
+        assert_eq!(
+            answer.parsed.unwrap().text,
+            "December 30, 2026, 3:00 pm London, United Kingdom − 5 hours"
+        );
+        assert_eq!(answer.answers[0].text, "December 30, 2026, 2:00 am Pacific");
+    }
+    let e = engine(&["en"], "en");
+    for zone in ["UTC", "GMT"] {
+        let answer = e.answer(&format!("3pm {zone}-5"), &r);
+        assert!(answer.parsed.unwrap().text.ends_with("UTC-05:00"), "{zone}");
+    }
+}
+
+#[test]
+fn a_duration_after_an_operator_is_not_part_of_the_preceding_date() {
+    let e = engine(&["en"], "en");
+    let answer = e.answer("a week from tomorrow + 25:00 - 1 h", &request("en"));
+    assert_eq!(answer.answers[0].text, "January 5, 2027, 11:25 pm Pacific");
+}
+
+#[test]
+fn timestamp_markers_never_enter_the_reading_menu() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    let answer = e.answer("2027-01-01T00:00:00Z in unix", &r);
+    assert_eq!(answer.answers[0].text, "1798761600");
+    assert!(answer.menus.is_empty());
+    let bad = e.answer("2026-12-30T25:00:00Z in Pacific", &r);
+    let error = bad.error.unwrap();
+    assert_eq!(error.reason, unitcast::Reason::InvalidNumber);
+    assert_eq!((error.span.start, error.span.end), (0, 20));
+}
+
+#[test]
+fn a_spoken_date_can_anchor_a_relative_duration() {
+    let e = engine(&["de"], "en");
+    let mut r = request("de");
+    r.now = "2027-01-01T12:00:00Z".parse().unwrap();
+    for (q, result) in [
+        ("heute in 90 Tagen", "April 1, 2027"),
+        ("morgen in 90 Tagen", "April 2, 2027"),
+    ] {
+        let answer = e.answer(q, &r);
+        assert!(
+            answer.answers.iter().any(|a| a.text == result),
+            "{q} gave {:?} {:?}",
+            answer.parsed,
+            answer.error
+        );
+    }
+    let today = e.answer("heute in 90 Tagen", &r);
+    let implied = e.answer("in 90 Tagen", &r);
+    assert_eq!(today.parsed.unwrap().text, implied.parsed.unwrap().text);
+}
+
+#[test]
+fn the_supplied_instant_discards_only_the_fraction_of_a_second() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2027-01-01T12:34:56.789Z".parse().unwrap();
+    assert_eq!(
+        e.answer("now in unix", &r).answers[0].text,
+        r.now.as_second().to_string()
+    );
+    let relative = e.answer("in 2 hours", &r);
+    assert!(relative.parsed.unwrap().text.contains("4:34:56 am"));
+    assert!(
+        relative
+            .answers
+            .iter()
+            .any(|a| a.text.contains("6:34:56 am"))
+    );
+}
+
+#[test]
+fn unit_after_an_interval_with_minutes_selects_the_result_unit() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    assert_eq!(e.answer("9 to 17:30", &r).buttons.unwrap().len(), 10);
+    for (q, result) in [
+        ("9 to 17:30 h", "8.5 h"),
+        ("9:00 to 17:30 min", "510 min"),
+        ("from 9 to 17:30 min", "510 min"),
+        ("9-17:30 min", "510 min"),
+    ] {
+        let answer = e.answer(q, &r);
+        assert_eq!(
+            answer.answers.first().map(|a| a.text.as_str()),
+            Some(result),
+            "{q} {:?}",
+            answer.error
+        );
+    }
+    assert!(e.answer("from 9 to 17 min", &r).error.is_some());
+}
+
+#[test]
+fn surrounding_words_choose_the_language_for_ambiguous_places() {
+    let e = engine(&["de", "en"], "en");
+    let r = request("en");
+    let answer = e.answer("now in Kathmandu", &r);
+    assert!(
+        answer.answers[0].text.ends_with(" Kathmandu"),
+        "{:?}",
+        answer.answers[0]
+    );
+}
+
+#[test]
+fn bundled_zone_rules_preserve_the_instant_after_offset_changes() {
+    use unitcast::Way;
+    for (language, text, local, utc) in [
+        (
+            "en",
+            "Mar 1, 2027 at 9 am in Vancouver",
+            "2027-03-01T10:00:00-07:00",
+            "2027-03-01T17:00:00Z",
+        ),
+        (
+            "pa",
+            "ਵੈਨਕੂਵਰ ਵਿੱਚ ਕੀ ਟਾਈਮ ਹੈ",
+            "2026-12-30T11:00:00-07:00",
+            "2026-12-30T18:00:00Z",
+        ),
+        (
+            "gl",
+            "que hora é na Habana",
+            "2026-12-30T14:00:00-04:00",
+            "2026-12-30T18:00:00Z",
+        ),
+    ] {
+        let mut r = request(language);
+        r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+        let answer = engine(&[language], "en").answer(text, &r);
+        if language == "pa" {
+            let source = answer.parsed.as_ref().unwrap().segments[0].source;
+            assert_eq!((source.start, source.end), (0, text.encode_utf16().count()));
+        }
+        let copy = |way| {
+            answer.answers[0]
+                .copies
+                .iter()
+                .find(|a| a.way == way)
+                .unwrap()
+                .text
+                .as_str()
+        };
+        assert_eq!(copy(Way::Iso), local, "{text}");
+        assert_eq!(copy(Way::IsoUtc), utc, "{text}");
+    }
+}
+
+#[test]
+fn explicit_half_day_marks_are_not_unit_fallbacks() {
+    let e = engine(&["en"], "en");
+    for text in [
+        "0 pm",
+        "20 am / 360",
+        "3 pm m",
+        "3 pm in",
+        "3 kg at 2 pm",
+        "2 in / 4 pm",
+        "5 pm / am",
+        "10 pm per 5 s",
+    ] {
+        let answer = e.answer(text, &request("en"));
+        assert!(answer.error.is_some(), "{text}: {:?}", answer.parsed);
+    }
+}
+
+#[test]
+fn elapsed_time_can_supply_a_missing_amount() {
+    let e = engine(&["en"], "en");
+    for (q, expected) in [
+        ("12:30 for 90 min", "8.333333333"),
+        ("8:45 x 7", "61.25 h"),
+        ("200 barrels at 12:30", "2,500 h"),
+        ("3:00 2", "3.03 h"),
+        ("23:59:59 h 0:00:01", "24 h"),
+    ] {
+        let answer = e.answer(q, &request("en"));
+        assert_eq!(
+            answer.answers.first().map(|a| a.text.as_str()),
+            Some(expected),
+            "{q}: {:?} {:?}",
+            answer.parsed,
+            answer.error
+        );
+    }
+}
+
+#[test]
+fn a_hyphenated_zone_suffix_cannot_turn_into_a_subtraction() {
+    let e = engine(&["af"], "en");
+    let r = request("af");
+    let source = e.answer("15:00 Tokio-tyd", &r);
+    assert!(source.parsed.unwrap().text.ends_with("Tokyo"));
+    assert!(e.answer("(15:00 Tokio-tyd) / 3", &r).error.is_some());
+}
+
+#[test]
+fn a_capitalized_zone_after_a_clock_takes_precedence_over_weekday_initials() {
+    for active in [["en", "ca"], ["ca", "en"]] {
+        let e = engine(&active, "en");
+        let reply = e.answer("3 pm DC", &request("en"));
+        assert!(reply.parsed.unwrap().text.ends_with("Washington D.C."));
+    }
+}
+
+#[test]
+fn a_number_without_an_epoch_cannot_be_converted_to_a_known_zone() {
+    for active in [["es", "en"], ["en", "es"]] {
+        let result = engine(&active, "en").answer("1700000000 in UTC", &request(active[0]));
+        let error = result.error.unwrap();
+        assert_eq!(error.reason, unitcast::Reason::IncompatibleUnits);
+        assert_eq!((error.span.start, error.span.end), (0, 17));
+    }
+}
+
+#[test]
+fn range_markers_can_also_be_places_and_weekday_abbreviations() {
+    let e = engine(&["en", "af"], "en");
+    assert_eq!(
+        e.answer("van 9:00 tot 17:30", &request("en")).answers[0].text,
+        "8.5 h"
+    );
+    for active in [["en", "fi"], ["fi", "en"]] {
+        let e = engine(&active, "en");
+        assert_eq!(
+            e.answer("9 am to", &request("en")).error.unwrap().reason,
+            unitcast::Reason::Incomplete
+        );
+    }
+}
+
+#[test]
+fn a_clock_prefix_can_also_spell_a_place() {
+    let mut r = request("en");
+    r.zone = "Europe/Luxembourg".into();
+    r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+    for (code, text, control) in [
+        ("sv", "kl 15:00 i Tokyo", "15:00 in Tokyo"),
+        ("ur", "شام 5 بجے ٹوکیو", "5 pm Tokyo"),
+    ] {
+        let e = engine(&["en", code], "en");
+        assert_eq!(
+            e.answer(text, &r).parsed.unwrap().text,
+            e.answer(control, &r).parsed.unwrap().text,
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn a_relative_phrase_uses_the_written_day_and_time() {
+    let r = request("en");
+    let e = engine(&["af", "en"], "en");
+    assert_eq!(e.answer("in a week", &r).answers[0].text, "January 5, 2027");
+    let e = engine(&["et", "en"], "en");
+    assert_eq!(
+        e.answer("kolme päeva pärast homme kell 15:00", &r)
+            .parsed
+            .unwrap()
+            .text,
+        e.answer("3 days after tomorrow 15:00", &r)
+            .parsed
+            .unwrap()
+            .text
+    );
+}
+
+#[test]
+fn a_duration_target_can_be_marked_by_the_unit_itself_inside_parentheses() {
+    let r = request("en");
+    let e = engine(&["tr"], "en");
+    for source in [
+        "1:30 kaç dakika",
+        "19:30 kaç saat kaldı",
+        "09:00-17:00 kaç saat var",
+    ] {
+        let direct = e.answer(source, &r).parsed.unwrap().text;
+        let nested = e.answer(&format!("({source}) / 2"), &r);
+        assert!(nested.parsed.unwrap().text.contains(&direct), "{source}");
+    }
+}
+
+#[test]
+fn a_wait_needs_a_time_of_day_but_a_duration_can_exceed_twenty_four_hours() {
+    let r = request("en");
+    for (code, text, duration) in [
+        ("az", "39328:30-a neçə saat qalıb", "39328:30 saat"),
+        ("uz", "39328:30 ga necha soat qoldi", "39328:30 soat"),
+    ] {
+        let e = engine(&[code], "en");
+        let error = e.answer(text, &r).error.unwrap();
+        assert_eq!(error.reason, unitcast::Reason::IncompatibleUnits, "{text}");
+        assert_eq!(error.span.text(text), Some(text));
+        assert_eq!(
+            e.answer(duration, &r).parsed.unwrap().text,
+            "39,328.5 hours",
+            "{duration}"
+        );
+    }
+}
+
+#[test]
+fn a_long_duration_can_still_answer_a_question_about_its_size() {
+    for (language, text, value) in [
+        ("az", "14336:30 neçə saat qalıb", "14,336"),
+        ("tr", "4416:30 kaç saat kaldı", "4416"),
+        ("tr", "38350:30'a kaç saat kaldı", "38,350"),
+    ] {
+        let e = engine(&[language], "en");
+        let parsed = e.answer(text, &request("en")).parsed.unwrap();
+        assert_eq!(
+            parsed.text,
+            format!("{value} minutes + 30 seconds → hours"),
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn an_impossible_calendar_date_is_not_a_weekday_with_a_missing_operator() {
+    let query = "Mar 32, 2027 at 1 am + 1 h";
+    let error = engine(&["en", "es"], "en")
+        .answer(query, &request("en"))
+        .error
+        .unwrap();
+    assert_eq!(error.reason, unitcast::Reason::InvalidNumber);
+    assert_eq!(error.span.text(query), Some("Mar 32, 2027"));
+}
+
+#[test]
+fn dividing_a_group_does_not_turn_a_date_into_a_different_interval() {
+    for (code, phrase) in [
+        ("ko", "1월 1일부터 3일 후"),
+        ("kn", "ಜನವರಿ 1 ರಿಂದ 3 ದಿನಗಳ ನಂತರ"),
+        ("ml", "ജനുവരി 1 മുതൽ 3 ദിവസം കഴിഞ്ഞ്"),
+        ("ka", "3 დღეში"),
+    ] {
+        let r = request(code);
+        let e = engine(&[code], "en");
+        let date = e.answer(phrase, &r).parsed.unwrap().text;
+        assert!(date.ends_with(" + 3 days"), "{date}");
+        let grouped = format!("({phrase}) / 2");
+        let reply = e.answer(&grouped, &r);
+        assert!(reply.error.is_some(), "{grouped} {:?}", reply.parsed);
+    }
+}
+
+#[test]
+fn words_not_shared_with_timestamps_cannot_introduce_an_offset() {
+    let e = engine(&["fi"], "en");
+    let r = request("fi");
+    let parsed = e
+        .answer("ensi maanantaina 9:00-17:30", &r)
+        .parsed
+        .unwrap()
+        .text;
+    assert!(parsed.contains(" − "), "{parsed}");
+}
+
+#[test]
+fn explicit_endings_cannot_be_dropped_to_form_a_product_or_rate() {
+    for (code, text) in [
+        ("az", "74661 + 9-dan 17-yə qədər"),
+        ("kk", "40971:30-ға дейін неше минут қалды"),
+    ] {
+        let reply = engine(&[code], code).answer(text, &request(code));
+        assert_eq!(
+            reply.error.unwrap().reason,
+            unitcast::Reason::IncompatibleUnits,
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn an_oversized_hour_cannot_open_a_clock_or_range() {
+    for (language, text) in [
+        ("es", "de 33406 a 17 h"),
+        ("fr", "de 85418h à 17h"),
+        ("lt", "nuo 21006 iki 17"),
+        ("bg", "в 33676:30 ч"),
+        ("ru", "с 23474 до 17 ч"),
+        ("bn", "96122 থেকে 17 পর্যন্ত"),
+        ("pa", "4453 ਤੋਂ ਸ਼ਾਮ 5 ਵਜੇ ਤੱਕ"),
+        ("hi", "52583 से शाम 5 बजे तक"),
+    ] {
+        let result = engine(&[language], language).answer(text, &request(language));
+        let error = result.error.unwrap();
+        assert!(
+            error.span.text(text).is_some_and(|s| !s.is_empty()),
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn clock_and_calendar_segments_do_not_absorb_connectors() {
+    for (code, text, expected) in [
+        ("de", "15 Uhr in Seattle wie spät in London", "15 Uhr"),
+        (
+            "en",
+            "3 pm Sri Lanka now in St. Petersburg, FL",
+            "3 pm Sri Lanka",
+        ),
+        ("lt", "2026 m. sausio 15 d.", "2026 m. sausio 15"),
+    ] {
+        let e = engine(&[code], "en");
+        let parsed = e.answer(text, &request(code)).parsed.unwrap();
+        assert_eq!(
+            parsed.segments[0].source.text(text),
+            Some(expected),
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn relative_markers_supply_both_the_anchor_and_an_unwritten_count() {
+    for (code, text, anchor, unit) in [
+        ("ar", "بعد ساعة", "بعد", "ساعة"),
+        ("et", "nädala pärast", "pärast", "nädala"),
+        ("fi", "tunnin päästä", "päästä", "tunnin"),
+    ] {
+        let e = engine(&[code], "en");
+        let parsed = e.answer(text, &request(code)).parsed.unwrap();
+        let sources: Vec<_> = parsed
+            .segments
+            .iter()
+            .filter_map(|s| s.source.text(text))
+            .collect();
+        assert_eq!(sources, [anchor, anchor, unit], "{text}");
+    }
+}
+
+#[test]
+fn connected_clock_questions_keep_both_destinations() {
+    let r = request("ca");
+    let e = engine(&["ca"], "en");
+    let text = "quina hora és a Nova York quina hora és a Tòquio";
+    let result = e.answer(text, &r);
+    assert!(
+        result.parsed.unwrap().text.ends_with("→ New York → Tokyo"),
+        "{text}"
+    );
+}
+
+#[test]
+fn clocks_with_a_postposed_question_can_name_a_second_destination() {
+    for (code, first, second) in [
+        ("kk", "Нью-Йоркте сағат қанша", "Лондонда қазір сағат неше"),
+        ("hi", "मैसूर में समय", "टोक्यो में समय"),
+        ("am", "ለንደን ውስጥ ስንት ሰዓት ነው", "አሁን ኒው ዮርክ ስንት ሰዓት ነው"),
+    ] {
+        let r = request(code);
+        let e = engine(&[code], "en");
+        let source = format!("{first} {second}");
+        let joined = e.answer(&source, &r);
+        let parsed = joined.parsed.unwrap();
+        assert_eq!(parsed.text.matches('→').count(), 2, "{source}");
+        assert_eq!(parsed.segments[0].source.text(&source), Some(first));
+        assert_eq!(
+            joined.answers[0].text,
+            e.answer(second, &r).answers[0].text,
+            "{source}"
+        );
+    }
+}
+
+#[test]
+fn a_year_month_and_day_do_not_become_three_durations_in_a_product() {
+    let e = engine(&["zh"], "en");
+    let r = request("zh");
+    let text = "(2026年1月15日) / 27431";
+    let problem = e.answer(text, &r).error.unwrap();
+    assert_eq!(problem.reason, unitcast::Reason::IncompatibleUnits);
+    assert_eq!(problem.span.text(text), Some(text));
+}
+
+#[test]
+fn a_named_half_hour_completes_an_interval_endpoint() {
+    let e = engine(&["nl"], "en");
+    let text = "van 1 januari tot 15 maart half drie";
+    let reply = e.answer(text, &request("en"));
+    assert_eq!(
+        reply.parsed.unwrap().text,
+        "March 15, 2027, 2:30 am Pacific − January 1, 2027"
+    );
+}
+
+#[test]
+fn an_explicit_clock_can_anchor_a_relative_duration() {
+    let e = engine(&["et"], "en");
+    let text = "3 päeva pärast 15:00 Tokyo aja järgi";
+    let result = e.answer(text, &request("en"));
+    let parsed = result.parsed.unwrap().text;
+    assert!(parsed.ends_with("3:00 pm Tokyo + 3 days"), "{parsed}");
+    let e = engine(&["th"], "en");
+    let text = "3 วันก่อน 9 โมงเช้าเวลานิวยอร์ก";
+    let result = e.answer(text, &request("en"));
+    let parsed = result.parsed.unwrap().text;
+    assert!(parsed.ends_with("9:00 am New York − 3 days"), "{parsed}");
+}
+
+#[test]
+fn grouped_ranges_keep_their_complete_opening_phrase() {
+    let e = engine(&["fil"], "en");
+    let settings = request("fil");
+    for (query, expected) in [
+        (
+            "mula Enero 1 hanggang Marso 15",
+            "March 15, 2027 − January 1, 2027",
+        ),
+        (
+            "ilang araw mula Enero 1 hanggang Marso 15",
+            "March 15, 2027 − January 1, 2027 → days",
+        ),
+    ] {
+        let plain = e.answer(query, &settings);
+        assert_eq!(plain.parsed.unwrap().text, expected);
+        let half = e.answer(&format!("({query}) / 2"), &settings);
+        assert_eq!(half.parsed.unwrap().text, format!("({expected}) ÷ 2"));
+    }
+}
+
+#[test]
+fn an_explicit_clock_prefix_is_not_split_to_make_a_quotient() {
+    for (code, text) in [
+        ("es", "(mañana a las 15) / 20100"),
+        ("sq", "(nesër në orën 15:00) / 59830"),
+    ] {
+        let reply = engine(&[code], code).answer(text, &request(code));
+        assert_eq!(
+            reply.error.unwrap().reason,
+            unitcast::Reason::IncompatibleUnits,
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn impossible_hours_cannot_open_a_clock_interval() {
+    for (language, query) in [
+        ("az", "31599:00-dan 17:30-a qədər"),
+        ("et", "12437:00-st 17:30-ni"),
+    ] {
+        let result = engine(&[language], "en").answer(query, &request(language));
+        assert!(result.error.is_some(), "{query}: {:?}", result.parsed);
+    }
+}
+
+#[test]
+fn a_full_clock_or_date_at_the_end_of_a_range_can_take_a_target() {
+    for (language, source, unit) in [
+        ("eu", "9:00etatik 17:30era 2026/01/15", "egun"),
+        ("fil", "mula 9 ng umaga hanggang 5 ng hapon", "oras"),
+        ("id", "dari jam 9 sampai jam 17", "jam"),
+        ("gu", "સવારે 9 થી સાંજે 5", "કલાક"),
+    ] {
+        let e = engine(&[language], "en");
+        let mut r = request(language);
+        r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+        r.zone = "Europe/Luxembourg".into();
+        let original = e.answer(source, &r).parsed.unwrap().text;
+        let target = e.answer(&format!("{source} {unit}"), &r);
+        let printed = target.parsed.map(|p| p.text);
+        assert!(
+            printed
+                .as_ref()
+                .is_some_and(|s| s.starts_with(&format!("{original} → "))),
+            "{source} {unit}: {printed:?} {:?}",
+            target.error
+        );
+    }
+}
+
+#[test]
+fn a_day_of_month_followed_by_a_clock_is_not_a_leading_rate() {
+    let e = engine(&["ja"], "en");
+    let result = e.answer("2027年1月1日 23:00 UTC", &request("ja"));
+    assert_eq!(result.parsed.unwrap().text, "January 1, 2027, 23:00 UTC");
+}
+
+#[test]
+fn a_question_for_today_includes_the_following_clock_before_selecting_the_weekday() {
+    let r = request("en");
+    for (code, query, source, day) in [
+        (
+            "ca",
+            "quin dia és avui les 9 del matí a Londres",
+            "avui les 9 del matí",
+            "Tuesday, December 29, 2026",
+        ),
+        (
+            "is",
+            "hvaða dagur er í dag klukkan hálf þrjú",
+            "í dag klukkan hálf þrjú",
+            "Tuesday, December 29, 2026",
+        ),
+        (
+            "it",
+            "che giorno è oggi le 5 del pomeriggio a Madrid",
+            "oggi le 5 del pomeriggio",
+            "Wednesday, December 30, 2026",
+        ),
+    ] {
+        let e = engine(&[code], "en");
+        let a = e.answer(query, &r);
+        assert_eq!(a.answers.len(), 1, "{query}: {:?}", a.error);
+        assert_eq!(a.answers[0].text, day);
+        assert_eq!(
+            a.parsed.unwrap().segments[0].source.text(query),
+            Some(source)
+        );
+    }
+}
+
+#[test]
+fn weekday_questions_name_the_date_and_the_answer_can_be_read_back() {
+    for (code, query, day) in [
+        (
+            "en",
+            "what day of the week is July 4 2027",
+            "Sunday, July 4, 2027",
+        ),
+        (
+            "de",
+            "welcher Wochentag ist der 4. Juli 2027",
+            "Sonntag, 4. Juli 2027",
+        ),
+        (
+            "es",
+            "qué día de la semana es el 4 de julio de 2027",
+            "domingo, 4 de julio de 2027",
+        ),
+        ("ar", "أي يوم يوافق 4 يوليو 2027", "الأحد، 4 يوليو 2027"),
+        ("ko", "2027년 7월 4일 무슨 요일", "2027년 7월 4일 일요일"),
+        ("ja", "2027年7月4日は何曜日", "2027年7月4日日曜日"),
+    ] {
+        let e = engine(&[code], code);
+        let r = request(code);
+        let result = e.answer(query, &r);
+        assert_eq!(result.answers.len(), 1, "{query}: {:?}", result.error);
+        assert_eq!(result.answers[0].kind, unitcast::Kind::LocalTime);
+        assert_eq!(result.answers[0].text, day);
+        let line = e.answer(day, &r);
+        assert_eq!(
+            line.parsed.unwrap().text,
+            e.answer("2027-07-04", &r).parsed.unwrap().text
+        );
+    }
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    assert_eq!(
+        e.answer("july 4, 2027 day of the week", &r)
+            .parsed
+            .unwrap()
+            .text,
+        "July 4, 2027 → day of the week"
+    );
+    for invalid in ["Monday, July 4, 2027", "July 4, 2027 Monday"] {
+        assert_eq!(
+            e.answer(invalid, &r).error.unwrap().reason,
+            unitcast::Reason::InvalidNumber,
+            "{invalid}"
+        );
+    }
+}
+
+#[test]
+fn zone_difference_compares_both_places_at_noon_on_the_same_day() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    for (now, hours) in [
+        ("2027-01-15T20:00:00Z", "17 h"),
+        ("2027-07-15T20:00:00Z", "16 h"),
+    ] {
+        r.now = now.parse().unwrap();
+        for q in [
+            "time difference between Tokyo and Los Angeles",
+            "time difference between Los Angeles and Tokyo",
+        ] {
+            let answer = e.answer(q, &r);
+            assert_eq!(
+                answer.answers.first().map(|a| a.text.as_str()),
+                Some(hours),
+                "{q}: {:?} {:?}",
+                answer.parsed,
+                answer.error
+            );
+        }
+    }
+}
+
+#[test]
+fn the_asked_day_uses_the_zone_at_the_supplied_instant() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (query, day) in [
+        ("what day is today", "Tuesday, December 29, 2026"),
+        ("what day is it", "Tuesday, December 29, 2026"),
+        ("what day is it in Tokyo", "Wednesday, December 30, 2026"),
+        (
+            "what day is it right now in Tokyo",
+            "Wednesday, December 30, 2026",
+        ),
+        (
+            "what day is tomorrow in Tokyo",
+            "Thursday, December 31, 2026",
+        ),
+    ] {
+        let a = e.answer(query, &r);
+        assert_eq!(a.answers.len(), 1, "{query}: {:?}", a.error);
+        assert_eq!(a.answers[0].text, day, "{query}");
+    }
+    for text in [
+        "Tokyo local time today",
+        "what time is it today in Tokyo",
+        "time in Tokyo today",
+    ] {
+        assert_eq!(
+            e.answer(text, &r).answers[0].text,
+            "December 30, 2026, 2:36 pm Tokyo"
+        );
+    }
+}
+
+#[test]
+fn today_has_a_separate_answer_for_each_city_with_the_same_name() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    let days = [
+        "Wednesday, December 30, 2026 Birmingham, United Kingdom",
+        "Tuesday, December 29, 2026 Birmingham, Alabama",
+    ];
+    for text in [
+        "today in Birmingham",
+        "what day is it in Birmingham",
+        "Birmingham today",
+    ] {
+        let response = e.answer(text, &r);
+        let labels: Vec<_> = response.answers.iter().map(|a| a.text.as_str()).collect();
+        assert_eq!(labels, days, "{text}");
+    }
+    for text in days {
+        assert!(!e.answer(text, &r).answers.is_empty(), "{text}");
+    }
+}
+
+#[test]
+fn a_divisor_after_a_grouped_countdown_applies_to_the_time_left() {
+    let e = engine(&["az"], "en");
+    let r = request("en");
+    for inner in [
+        "19:30-a neçə saat qalıb",
+        "19:30-a qədər nece saat qalıb",
+        "19:30 neçə saat qalıb",
+    ] {
+        let text = format!("({inner}) / 2");
+        let a = e.answer(&text, &r);
+        let bare = e.answer(inner, &r).parsed.unwrap();
+        assert_eq!(a.parsed.unwrap().text, format!("({}) ÷ 2", bare.text));
+        assert_eq!(a.answers[0].text, "10.95 h", "{text}");
+    }
+}
+
+#[test]
+fn a_countdown_cannot_lose_its_deadline_to_an_operator() {
+    let e = engine(&["az"], "en");
+    let r = request("en");
+    let query = "19:30-a neçə dəqiqə qalıb";
+    for arithmetic in ["/ 2", "+ 1 saat"] {
+        let text = format!("{query} {arithmetic}");
+        let answer = e.answer(&text, &r);
+        assert!(answer.error.is_some(), "{text} {:?}", answer.parsed);
+    }
+}
+
+#[test]
+fn a_remaining_time_question_is_not_a_scalar_term() {
+    let e = engine(&["az"], "az");
+    let r = request("az");
+    let text = "61812 + 19:30-a neçə saat qalıb";
+    let error = e.answer(text, &r).error.unwrap();
+    assert!(error.span.text(text).is_some_and(|s| !s.is_empty()));
+    assert!(!e.answer("19:30-a neçə saat qalıb", &r).answers.is_empty());
+}
+
+#[test]
+fn malformed_clocks_do_not_hide_known_places_or_endpoints() {
+    for (code, text, clock) in [
+        ("af", "van 34047:00 tot 17:30", "34047:00"),
+        ("hy", "39857:00-ից մինչև 17:30", "39857:00"),
+        ("ky", "Анкара убактысы менен 79155:00 Бишкекте", "79155:00"),
+        ("hu", "45328:00 New York-i idő szerint", "45328:00"),
+        ("sv", "på lördag kl 69021:00", "69021:00"),
+    ] {
+        let e = engine(&[code], code);
+        let r = request(code);
+        let error = e.answer(text, &r).error.unwrap();
+        assert_eq!(error.reason, unitcast::Reason::InvalidNumber);
+        assert!(error.span.text(text).unwrap().contains(clock));
+        let fixed = text.replace(clock, "9:00");
+        assert!(!e.answer(&fixed, &r).answers.is_empty(), "{fixed}");
+    }
+}
+
+#[test]
+fn colon_fields_are_two_tight_digits_with_optional_fractional_seconds() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for text in [
+        "1:0",
+        "1:005",
+        "1:100",
+        "1: 20",
+        "1 :20",
+        "1:0.5",
+        "1:3e2",
+        "1:23:4",
+        "1:23:004",
+        "1:23:45.1234567890",
+        "1:20:",
+        "1:",
+    ] {
+        let error = e.answer(text, &r).error.unwrap();
+        assert_eq!(error.reason, unitcast::Reason::Syntax, "{text}");
+        assert_eq!(error.span.start, text.rfind(':').unwrap(), "{text}");
+        assert_eq!(error.span.text(text), Some(":"), "{text}");
+    }
+    assert!(e.answer("1:23:45.123456789", &r).error.is_none());
+    let text = "mañana a las 15:00 100 pesos en dólares";
+    let e = engine(&["es"], "es");
+    let error = e.answer(text, &request("es")).error.unwrap();
+    assert_eq!(error.reason, unitcast::Reason::Syntax);
+    assert_eq!(error.span.text(text), Some(":"));
+}
+
+#[test]
+fn an_invalid_date_keeps_the_clock_and_stops_at_the_closing_parenthesis() {
+    for (code, text, marked) in [
+        ("en", "(15/01/2026) / 26968", "15/01/2026"),
+        (
+            "en",
+            "Friday, Jan 15, 2026 18:00",
+            "Friday, Jan 15, 2026 18:00",
+        ),
+        (
+            "hy",
+            "2026 թ. հունվարի 15 ուրբաթ օրը ժամը 18:00",
+            "2026 թ. հունվարի 15 ուրբաթ օրը",
+        ),
+    ] {
+        let problem = engine(&[code], "en")
+            .answer(text, &request("en"))
+            .error
+            .unwrap();
+        assert_eq!(problem.reason, unitcast::Reason::InvalidNumber, "{text}");
+        assert_eq!(problem.span.text(text), Some(marked), "{text}");
+    }
+}
+
+#[test]
+fn an_invalid_clock_marks_the_impossible_hour() {
+    for (code, text, clock) in [
+        ("bs", "sutra u 2803:00", "2803:00"),
+        ("ca", "demà a les 31961:00", "31961:00"),
+        ("hu", "pénteken 26306:00-kor", "26306:00"),
+        ("bg", "утре в 71927:00", "71927:00"),
+        ("mk", "утре во 91457:30 часот", "91457:30"),
+        ("am", "23342:00 በቶኪዮ ሰዓት", "23342:00"),
+        ("sq", "ora 63873:00 e Tiranës në Nju Jork", "63873:00"),
+        ("he", "מחר בשעה 42326:00", "42326:00"),
+        ("he", "ביום שישי ב-2347:00", "2347:00"),
+    ] {
+        let error = engine(&[code], code)
+            .answer(text, &request(code))
+            .error
+            .unwrap();
+        assert_eq!(error.reason, unitcast::Reason::InvalidNumber, "{text}");
+        assert!(
+            error.span.text(text).is_some_and(|s| s.contains(clock)),
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn a_prefix_cannot_consume_only_the_first_field_of_an_invalid_dotted_date() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (text, marked) in [
+        ("$4322.0.9/GB * 10 GB", "4322.0.9"),
+        ("$5.16.2026", "5.16.2026"),
+    ] {
+        let problem = e.answer(text, &r).error.unwrap();
+        assert_eq!(problem.reason, unitcast::Reason::InvalidNumber, "{text}");
+        assert_eq!(problem.span.text(text), Some(marked), "{text}");
+    }
+    assert_eq!(
+        e.answer("$2026.5.23", &r).error.unwrap().reason,
+        unitcast::Reason::Syntax
+    );
+}
+
+#[test]
+fn tomorrow_is_local_even_on_the_night_the_clocks_change() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2027-03-28T00:30:00Z".parse().unwrap();
+    let result = e.answer("tomorrow in Birmingham", &r);
+    let days: Vec<_> = result.answers.iter().map(|a| a.text.as_str()).collect();
+    assert_eq!(
+        days,
+        [
+            "Monday, March 29, 2027 Birmingham, United Kingdom",
+            "Sunday, March 28, 2027 Birmingham, Alabama",
+        ]
+    );
+}

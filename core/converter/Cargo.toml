@@ -1,0 +1,13 @@
+[package]
+name = "unitcast-converter"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+unitcast-parser = { path = "../parser" }
+unitcast-number = { path = "../number" }
+unitcast-catalog = { path = "../catalog" }

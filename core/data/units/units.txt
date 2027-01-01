@@ -1,0 +1,303 @@
+# The units: what is true for them in every language. The language files have their names.
+#
+# id | dimension[;rate] | factor | traits
+#
+# The order of the lines is the order in which people expect the units: do not sort them.
+#
+# dimension: base^exponent separated by spaces; `1` = none. After `;` the quotient of dimensions that the unit
+#        implies, or, with `!`, that its name spells out.
+# factor: the size in SI base units, bits or US dollars: numbers, `pi` and ids of units, multiplied and divided from
+#        left to right. `rate` = the exchange rate of the currency with this id. `f+s` = a scale with its own zero:
+#        the amount plus s, times f.
+# traits: joined by `+`, `-` = none. Prefixes: `si`, `bin` (binary), `big` (kilo and above). Turns: `angle` and
+#        `cycle`, see `Turning`. Length in the calendar: `days:n`, `months:n`; prefixed units do not have it.
+#        `part:id` = the unit that a number after it has, as in `5 ft 11` or `1h30`.
+#        An angle without a written unit, as in a sine, can be in every unit with `angle`, usually in the first one.
+#        Pi takes the one of size 1.
+#        `log` = a logarithmic scale, whose amounts cannot be added.
+#        `share` = the count of recipients when splitting a total.
+#
+# `%id|days,...`: the other lengths of a unit whose length is a matter of convention; its own line has the usual one. Each
+#        of them is a unit of its own with the same names, so a word for it has several readings, in this order. A unit
+#        whose factor names such a unit has a length for each of these. `=name`: what its id ends with instead of the
+#        number. The length is written as it is here, even as a quotient.
+#
+# `&id,...`: a set of units that people use together for one amount, the largest first.
+&week,day,hour,minute,second
+&foot,inch
+&pound,ounce
+&stone,pound
+&degree,arcminute,arcsecond
+# --- the lengths of units that have no fixed one
+%month|31,28,29,365/12=twelfth,365.25/12=julian,365.2425/12=average
+%year|366,365.25=julian,365.2425=average
+# --- length
+meter|L|1|si+part:centimeter
+mile|L|5280*foot|-
+yard|L|3*foot|-
+foot|L|0.3048|part:inch
+inch|L|0.0254|-
+smoot|L|67*inch|si
+furlong|L|660*foot|-
+hand|L|4*inch|-
+fathom|L|6*foot|-
+nautical-mile|L|1852|-
+light-year|L|9460730472580800|si
+light-day|L|299792458*86400|-
+light-hour|L|299792458*3600|-
+light-minute|L|299792458*60|-
+light-second|L|299792458|-
+astronomical-unit|L|149597870700|-
+parsec|L|648000/pi*astronomical-unit|si
+angstrom|L|1e-10|-
+cubit|L|1.5*foot|-
+scandinavian-mile|L|10000|-
+league|L|3*mile|-
+chain|L|66*foot|-
+rod|L|16.5*foot|-
+link|L|0.66*foot|-
+barleycorn|L|1/3*inch|-
+arshin|L|28*inch|-
+chi|L|1/3|-
+cun|L|1/30|-
+ell|L|45*inch|-
+ken|L|60/33|-
+li|L|500|-
+sazhen|L|7*foot|-
+shaku|L|10/33|-
+span|L|9*inch|-
+sun|L|1/33|-
+vershok|L|1.75*inch|-
+verst|L|3500*foot|-
+wa|L|2|-
+zhang|L|10/3|-
+potrzebie|L|0.0022633484517438173216473|-
+# --- mass
+gram|M|0.001|si
+ounce|M|1/16*pound|-
+pound|M|0.45359237|part:ounce
+stone|M|14*pound|part:pound
+tonne|M|1000|-
+short-ton|M|2000*pound|-
+long-ton|M|2240*pound|-
+troy-ounce|M|480*grain|-
+troy-pound|M|5760*grain|-
+pennyweight|M|24*grain|-
+carat|M|0.0002|-
+grain|M|1/7000*pound|-
+scruple|M|20*grain|-
+slug|M|pound*standard-gravity/foot|-
+blob|M|12*slug|-
+hundredweight|M|100*pound|-
+solar-mass|M|1.98841e30|-
+don|M|0.00375|-
+funt|M|0.40951241|-
+jin|M|0.5|-
+kan|M|3.75|-
+kin|M|0.6|-
+liang|M|0.05|-
+momme|M|0.00375|-
+pood|M|40*funt|-
+tola|M|180*grain|-
+quintal|M|100|-
+# --- volume
+liter|L^3|0.001|si
+cup|L^3|1/16*gallon|-
+gallon|L^3|0.003785411784|-
+imperial-gallon|L^3|0.00454609|-
+fluid-ounce|L^3|1/128*gallon|-
+pint|L^3|1/8*gallon|-
+imperial-pint|L^3|1/8*imperial-gallon|-
+quart|L^3|1/4*gallon|-
+tablespoon|L^3|1/256*gallon|-
+teaspoon|L^3|1/768*gallon|-
+metric-tablespoon|L^3|0.015*liter|-
+metric-teaspoon|L^3|0.005*liter|-
+gill|L^3|1/32*gallon|-
+hogshead|L^3|63*gallon|-
+bushel|L^3|0.03523907016688|-
+peck|L^3|1/4*bushel|-
+oil-barrel|L^3|42*gallon|-
+acre-foot|L^3|acre*foot|-
+cord|L^3|3.624556363776|-
+koku|L^3|100*sho|-
+sho|L^3|2401/1331000|-
+# --- area
+acre|L^2|4046.8564224|-
+# Egyptian agricultural measure, https://faolex.fao.org/docs/pdf/egy141040E.pdf#page=19
+feddan|L^2|4200|-
+hectare|L^2|10000|-
+square-decameter|L^2|100|-
+decare|L^2|1000|-
+acre-cent|L^2|1/100*acre|-
+marla|L^2|1089/4*foot*foot|-
+kanal|L^2|20*marla|-
+gunta|L^2|1089*foot*foot|-
+bengali-bigha|L^2|14400*foot*foot|-
+bengali-katha|L^2|720*foot*foot|-
+rood|L^2|1/4*acre|-
+barn|L^2|1e-28|si
+shed|L^2|1e-52|-
+outhouse|L^2|1e-34|-
+pyeong|L^2|400/121|-
+tsubo|L^2|400/121|-
+tatami|L^2|1.6529|-
+mu|L^2|2000/3|-
+rai|L^2|1600|-
+ngan|L^2|400|-
+dunam|L^2|1000|-
+stremma|L^2|1000|-
+# --- time
+second|T|1|si
+minute|T|60|part:second
+hour|T|3600|part:minute
+day|T|86400|days:1
+week|T|604800|days:7
+fortnight|T|14*day|si+days:14
+month|T|30*day|months:1
+year|T|365*day|months:12
+decade|T|10*year|months:120
+century|T|100*year|si+months:1200
+millennium|T|1000*year|months:12000
+shake|T|1e-8|-
+# --- temperature, speed, acceleration
+celsius|K|1+273.15|-
+fahrenheit|K|5/9+459.67|-
+kelvin|K|1|si
+rankine|K|5/9|-
+reaumur|K|5/4+218.52|-
+knot|L T^-1;L/T|1852/3600|-
+light-speed|L T^-1;L/T|299792458|-
+standard-gravity|L T^-2|9.80665|-
+galileo|L T^-2|0.01|-
+milligal|L T^-2|0.00001|-
+# --- force, torque, energy, power
+newton|M L T^-2|1|si
+pound-force|M L T^-2|pound*standard-gravity|-
+kilogram-force|M L T^-2|9.80665|-
+kip|M L T^-2|1000*pound-force|-
+poundal|M L T^-2|0.45359237*0.3048|-
+dyne|M L T^-2|1e-5|-
+newton-meter|M L^2 T^-2|1|-
+pound-foot|M L^2 T^-2|pound-force*foot|-
+inch-pound|M L^2 T^-2|inch*pound-force|-
+ounce-inch|M L^2 T^-2|1/16*pound-force*inch|-
+kilogram-force-centimeter|M L^2 T^-2|0.01*9.80665|-
+joule|M L^2 T^-2|1|si
+watt-hour|M L^2 T^-2|3600|si
+calorie|M L^2 T^-2|4.184|-
+kilocalorie|M L^2 T^-2|4184|-
+electronvolt|M L^2 T^-2|1.602176634e-19|si
+btu|M L^2 T^-2|1055.05585262|-
+therm|M L^2 T^-2|105480400|-
+quad|M L^2 T^-2|1e15*btu|-
+erg|M L^2 T^-2|1e-7|-
+foe|M L^2 T^-2|1e44|-
+foot-pound|M L^2 T^-2|foot*pound-force|-
+horsepower-hour|M L^2 T^-2|horsepower*hour|-
+ton-of-oil|M L^2 T^-2|41868000000|-
+ton-of-tnt|M L^2 T^-2|4184000000|si
+watt|M L^2 T^-3;M L^2 T^-2/T|1|si
+horsepower|M L^2 T^-3;M L^2 T^-2/T|550*0.3048*0.45359237*9.80665|-
+metric-horsepower|M L^2 T^-3;M L^2 T^-2/T|75*9.80665|-
+ton-of-refrigeration|M L^2 T^-3;M L^2 T^-2/T|12000*btu/hour|-
+# --- pressure
+pascal|M L^-1 T^-2|1|si
+bar|M L^-1 T^-2|100000|si
+atmosphere|M L^-1 T^-2|101325|-
+torr|M L^-1 T^-2|101325/760|-
+millimeter-mercury|M L^-1 T^-2|133.322387415|-
+inch-mercury|M L^-1 T^-2|25.4*133.322387415|-
+# --- data
+byte|B|8|big+bin
+bit|B|1|big+bin
+# --- frequency, flow, angle and other dimensionless
+hertz|T^-1|1|si+cycle
+sverdrup|L^3 T^-1;L^3/T|1000000|-
+radian|1|1|si+angle
+degree|1|pi/180|angle
+gradian|1|pi/200|angle
+arcminute|1|pi/10800|angle
+arcsecond|1|pi/648000|si+angle
+turn|1|2*pi|angle
+revolution|1|2*pi|angle
+beat|1|1|cycle
+# --- electricity
+ampere|A;A T/T|1|si
+volt|M L^2 T^-3 A^-1|1|si
+ohm|M L^2 T^-3 A^-2|1|si
+farad|A^2 T^4 M^-1 L^-2|1|si
+coulomb|A T|1|si
+ampere-hour|A T|3600|si
+# --- radiation
+sievert|Sv|1|si
+rem|Sv|0.01|si
+gray|L^2 T^-2|1|si
+rad|L^2 T^-2|0.01|-
+becquerel|Bq|1|si
+curie|Bq|3.7e10|si
+roentgen|A T M^-1|0.000258|-
+# --- light
+lumen|Lm|1|si
+candela|Cd|1|si
+lux|Lm L^-2|1|si
+foot-candle|Lm L^-2|1/0.3048/0.3048|-
+phot|Lm L^-2|10000|-
+nit|Cd L^-2|1|-
+stilb|Cd L^-2|10000|-
+foot-lambert|Cd L^-2|1/pi/0.3048/0.3048|-
+diopter|L^-1|1|-
+jansky|M T^-2|1e-26|-
+# --- fuel use
+liter-per-100-km|L^2;!L^3/L|0.001/100000|-
+# --- energy use
+kilowatt-hour-per-100-km|M L T^-2;!M L^2 T^-2/L|3600000/100000|-
+# --- counted things
+person|person|1|share
+user|user|1|-
+item|item|1|-
+token|token|1|-
+piece|piece|1|-
+decibel|level|1|log
+# --- parts of a currency; the currencies are in currencies.txt
+US-cent|S|1/100*USD|-
+EUR-cent|S|1/100*EUR|-
+penny|S|1/100*GBP|-
+jiao|S|1/10*CNY|-
+CNY-cent|S|1/100*CNY|-
+CHF-cent|S|1/100*CHF|-
+AUD-cent|S|1/100*AUD|-
+CAD-cent|S|1/100*CAD|-
+HKD-cent|S|1/100*HKD|-
+SGD-cent|S|1/100*SGD|-
+paisa|S|1/100*INR|-
+SEK-cent|S|1/100*SEK|-
+NZD-cent|S|1/100*NZD|-
+NOK-cent|S|1/100*NOK|-
+BRL-cent|S|1/100*BRL|-
+ZAR-cent|S|1/100*ZAR|-
+PLN-cent|S|1/100*PLN|-
+DKK-cent|S|1/100*DKK|-
+TRY-cent|S|1/100*TRY|-
+THB-cent|S|1/100*THB|-
+ILS-cent|S|1/100*ILS|-
+CZK-cent|S|1/100*CZK|-
+PHP-cent|S|1/100*PHP|-
+MYR-cent|S|1/100*MYR|-
+RON-cent|S|1/100*RON|-
+BGN-cent|S|1/100*BGN|-
+kopeck|S|1/100*RUB|-
+PKR-cent|S|1/100*PKR|-
+BDT-cent|S|1/100*BDT|-
+toman|S|10*IRR|-
+UZS-cent|S|1/100*UZS|-
+UAH-cent|S|1/100*UAH|-
+NPR-cent|S|1/100*NPR|-
+KZT-cent|S|1/100*KZT|-
+AZN-cent|S|1/100*AZN|-
+BYN-cent|S|1/100*BYN|-
+KGS-cent|S|1/100*KGS|-
+GEL-cent|S|1/100*GEL|-
+BAM-cent|S|1/100*BAM|-
+satoshi|S|1e-8*BTC|-
+gwei|S|1e-9*ETH|-

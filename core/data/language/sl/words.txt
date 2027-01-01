@@ -1,0 +1,199 @@
+# The Slovene words. The header of ../common/words.txt explains the lines.
+silent: popustom, popusti, koliko je, koliko to znaša, koliko znaša, koliko stane, koliko so, koliko je to, koliko bo, koliko, pretvori, pretvorba, pretvoriti, preračunaj, preračunati, spremeni, izračunaj, izračun, prosim, to, je, so, znaša, tečaj, menjalni tečaj, devizni tečaj, tečajnica
+# --- words of rules
+per: na, za, v, per, na vsak, na vsako, za vsak, za vsako
+per-after: -
+how-many: koliko, koliko je, koliko to znaša, koliko znaša, koliko so, koliko je to, koliko bo
+for: za, na, skozi, v času
+for-after: -
+over: na
+in: v, je, sta, so, to je, ima, imata, imajo, znaša, znašajo, je enako, enako, izraženo v, je v, so v
+to: na, do
+into: -
+of: od, iz, z
+of-after: -
+on: -
+off: popusta na, popust na, popusta od, popust od, popusta pri, popust pri, popusta za, znižanja na, znižanje na, ceneje od
+percent-off: na
+off-after: popusta, popust
+off-before: popust
+by: krat, na
+choose: nad
+at: ob, v, pri, po, s hitrostjo, z hitrostjo, pri hitrosti, s povprečno hitrostjo
+at-after: -
+article: -
+each: vsak, vsaka, vsako, vsakega, vsake
+percent: odstotkov, odstotek, odstotka, odstotki, odstotke, odstotkih, procentov, procent, procenta, procenti, procente, odst.
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: več kot, več od
+less-than: manj kot, manj od
+modulo: modulo, po modulu
+after: po
+before: pred
+from: od, iz
+from-after: -
+ago: nazaj
+ago-before: pred
+ahead-before: čez
+ahead-after: kasneje, pozneje
+between: med
+and: in, ter, pa
+until: do
+until-after: -
+out-of: -
+share: koliko odstotkov je, koliko odstotkov, kolikšen odstotek je, koliko procentov je, koliko procentov
+share-of: koliko odstotkov od, koliko procentov od
+share-after: -
+percent-change: odstotna sprememba, sprememba v odstotkih
+rate: tečaj, menjalni tečaj, devizni tečaj, tečajnica
+base: osnova, z osnovo, v osnovi, v sistemu
+radix 16: šestnajstiško, šestnajstiški, šestnajstiška, šestnajstiškem, heksadecimalno, heksadecimalni
+radix 2: dvojiško, dvojiški, dvojiška, dvojiškem, binarno, binarni
+radix 8: osmiško, osmiški, osmiška, osmiškem
+radix 10: desetiško, desetiški, desetiška, desetiškem
+roman: rimske številke, rimskimi številkami, rimskih številkah, rimska številka, rimskimi števili, z rimskimi številkami
+fraction: ulomek, obliki ulomka, ulomkom, navadni ulomek
+decimal-mark: cela, celi, celih, vejica
+# --- dates and times
+ordinal: .
+era: leta, l.
+now: zdaj, koliko je ura, koliko je zdaj ura, koliko je ura zdaj, koliko je sedaj ura, kateri čas je, trenutni čas, točen čas, lokalni čas, sedaj, čas, ura
+from-today 0: danes
+from-today 1: jutri
+noon: poldne, opoldne
+midnight: polnoč, opolnoči, polnoči
+before-noon: zjutraj, dopoldne, dopoldan, ura zjutraj, uri zjutraj, ure zjutraj, ur zjutraj, davi, danes zjutraj
+after-noon: popoldne, zvečer, popoldan, ura popoldne, uri popoldne, ure popoldne, ur popoldne, ura zvečer, uri zvečer, ure zvečer, ur zvečer, nocoj, danes zvečer
+night: ponoči
+oclock: h, uri, ura, . uri, . ura, . uro, ure
+oclock-before: ob
+and-half: -
+past-oclock: min, min., minut, minute, minuta, minuti
+half-past 12: pol enih, ob pol enih, pol 1, ob pol 1
+half-past 1: pol dveh, ob pol dveh, pol 2, ob pol 2
+half-past 2: pol treh, ob pol treh, pol 3, ob pol 3
+half-past 3: pol štirih, ob pol štirih, pol 4, ob pol 4
+half-past 4: pol petih, ob pol petih, pol 5, ob pol 5
+half-past 5: pol šestih, ob pol šestih, pol 6, ob pol 6
+half-past 6: pol sedmih, ob pol sedmih, pol 7, ob pol 7
+half-past 7: pol osmih, ob pol osmih, pol 8, ob pol 8
+half-past 8: pol devetih, ob pol devetih, pol 9, ob pol 9
+half-past 9: pol desetih, ob pol desetih, pol 10, ob pol 10
+half-past 10: pol enajstih, ob pol enajstih, pol 11, ob pol 11
+half-past 11: pol dvanajstih, ob pol dvanajstih, pol 12, ob pol 12
+zone-before: po
+zone-after: času, čas, časa, časom
+month 1: januarja, januarju, januarjem
+month 2: februarja, februarju, februarjem
+month 3: marca, marcu, marcem
+month 4: aprila, aprilu, aprilom
+month 5: maja, maju, majem
+month 6: junija, juniju, junijem
+month 7: julija, juliju, julijem
+month 8: avgusta, avgustu, avgustom
+month 9: septembra, septembru, septembrom
+month 10: oktobra, oktobru, oktobrom
+month 11: novembra, novembru, novembrom
+month 12: decembra, decembru, decembrom
+weekday 1: ponedeljka, ponedeljku, ponedeljkom
+weekday 2: torka, torku, torkom
+weekday 3: srede, sredi
+weekday 4: četrtka, četrtku, četrtkom
+weekday 5: petka, petku, petkom
+weekday 6: sobote, soboti
+weekday 7: nedelje, nedelji
+this: ta, tega, tem, v ta
+next: naslednji, naslednja, naslednjo, naslednje, naslednjega, naslednjem, prihodnji, prihodnja, prihodnjo, prihodnje, prihodnjem, v naslednji, v naslednjo
+last: prejšnji, prejšnja, prejšnjo, prejšnje, prejšnjem, pretekli, preteklo, pretekle, zadnji, zadnjo, minuli, minulo
+place-ending: u>, u>o, u>e, ju>, i>a, a>, a>o, a>e, e>a, ah>e, em>a, em>o, ega>o, jem>je, pru>per, nu>en, na>en, dnu>den
+which-weekday: dan v tednu, kateri dan v tednu je, kateri dan v tednu, kateri dan je, kateri dan je bil, kateri dan
+which-weekday-today: današnji datum, kateri dan je danes, kateri datum je danes, katerega smo danes
+zone-difference: časovna razlika med, časovna razlika
+place Washington D.C.: Washington
+place Ljubljana: Ljubljana, ljubljanskem, slovenskem, srednjeevropskem, SEČ, Slovenija
+place Zagreb: Zagreb, zagrebškem
+place Belgrade: beograjskem
+place Trieste: Trst, tržaškem
+place Venice: Benetke
+place Sarajevo: Sarajevo
+place Skopje: Skopje
+place Graz: Gradec
+place London, United Kingdom: London, londonskem, londonski, britanskem
+place New York: New York, newyorškem, Newyorku
+place Tokyo: tokijskem, tokijski, japonskem
+place Moscow: moskovskem, moskovski
+place Paris: pariškem
+place Berlin: berlinskem
+place Vienna: dunajskem
+place Istanbul: Carigrad
+place Munich: Münchnu, Münchna
+place Los Angeles: Los Angeles, L.A., Los Angelesu
+place San Francisco: San Francisco, San Franciscu
+place Sydney: Sydney
+place Toronto: Toronto
+place Chicago: Chicago
+place Tel Aviv: Tel Aviv, Tel Avivu
+place Barcelona: Barcelona
+place Miami: Miami, Miamiju
+place Boston: Boston
+# --- arithmetic
+plus: plus, povečano za, zvišano za
+minus: minus, manj, s popustom, z, s, zmanjšano za, znižano za
+times: krat, pomnoženo z, pomnoženo s, množeno z, množeno s
+divided-by: deljeno z, deljeno s, deljeno, ulomljeno
+to-the-power-of: na potenco
+exponent-after 2: na kvadrat, na drugo, kvadratni, kvadratna, kvadratnih
+exponent-after 3: na kub, na tretjo, kubični, kubična, kubičnih
+exponent-before 2: kvadratni, kvadratna, kvadratne, kvadratnih, kvadratnega, kvadratnem, kvadratno, kv., kv
+exponent-before 3: kubični, kubična, kubične, kubičnih, kubičnega, kubičnem, kub.
+number 1: enih
+number 2: dveh
+number 3: treh
+number 4: štirih
+number 5: petih
+number 6: šestih
+number 7: sedmih
+number 8: osmih
+number 9: devetih
+number 10: desetih
+number 11: enajstih
+number 12: dvanajstih
+dozen: ducat, ducata, ducati, ducatov
+part 2: pol, polovica, polovico, polovici, polovice
+part 3: tretjina, tretjini, tretjine, tretjin, tretjino
+part 4: četrt, četrtina, četrtini, četrtine, četrtin, četrtino
+letters-alone 3: k
+letters 6: M, mio, mio.
+letters 9: mrd, mrd.
+letters 12: bio
+number 1: enih
+number 1.5: ena in pol, eno in pol, en in pol, enega in pol, poldrugi, poldruga, poldrugo
+number 21: enaindvajset
+number 1000: tisoč, tisoča, tisočih, tisoči, tis, tis.
+number 1000000: milijon, milijona, milijoni, milijonov, milijone, mio, mio.
+number 1000000000: milijarda, milijardi, milijarde, milijard, milijardo, mrd, mrd.
+number 1000000000000: bilijon, bilijona, bilijoni, bilijonov
+# --- functions; the international names are always known
+function sqrt: kvadratni koren iz, kvadratni koren od, kvadratni koren števila, koren iz, koren od, koren števila, kvadratni koren, koren
+function cbrt: kubični koren iz, tretji koren iz, kubični koren števila, kubični koren, tretji koren
+function sin: sinus
+function cos: kosinus
+function tan: tangens
+function ln: naravni logaritem od, naravni logaritem
+function log: logaritem od, desetiški logaritem, logaritem
+function abs: absolutna vrednost od, absolutna vrednost
+function average: povprečje od, povprečje
+function sum: vsota
+function min: minimum
+function max: maksimum
+function factorial: fakulteta od, fakulteta števila
+function-after average: -
+function lcm: najmanjši skupni večkratnik
+function gcd: največji skupni delitelj
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: fakulteta
+number 2.5: dvainpol
+number 3.5: triinpol

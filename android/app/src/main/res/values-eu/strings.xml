@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">eu</string>
+
+    <string name="query">Kontsulta</string>
+    <string name="query_hint">Bihurtu edo kalkulatu</string>
+    <string name="clear">Garbitu</string>
+    <string name="more_options">Aukera gehiago</string>
+    <string name="copy">Kopiatu</string>
+    <string name="copied">Kopiatu da</string>
+    <string name="copy_ways">Kopiatzeko moduak</string>
+    <string name="copy_number">Zenbakia bakarrik</string>
+    <string name="copy_exact">Balio zehatza</string>
+    <string name="copy_with_units">Zenbakia unitateekin</string>
+    <string name="copy_formatted">Formatuarekin</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">10 dezimal</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s zifra</item>
+        <item quantity="other">%1$s zifra</item>
+    </plurals>
+    <string name="exact_value">Balio zehatza: %1$s</string>
+    <string name="approximately">Gutxi gorabehera %1$s</string>
+    <string name="history">Historia</string>
+    <string name="no_history">Zure kontsultak hemen agertuko dira</string>
+    <string name="back">Atzera</string>
+    <string name="clear_history">Garbitu</string>
+    <string name="history_cleared">Garbitu da historia</string>
+    <string name="undo">Desegin</string>
+    <string name="use_again">Erabili berriro</string>
+    <string name="rates_of">Kanbio-tasak:\n%1$s</string>
+    <string name="unix_time">Unix ordua</string>
+
+    <string name="how_it_works">Idatzi bihurketa edo kalkulu bat hitz arruntekin.</string>
+    <string name="try_this">Adibidez:</string>
+    <string-array name="examples">
+        <item>100 $</item>
+        <item>6 oin metrotan</item>
+        <item>95 °F</item>
+        <item>%20ko deskontua 80 eurotan</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Londres</item>
+    </string-array>
+
+    <string name="unfinished">Kontsulta ez dago amaituta</string>
+    <string name="unknown_word">Hitz ezezaguna</string>
+    <string name="invalid_number">Ez da zenbaki edo data baliozkoa</string>
+    <string name="missing_operator">Eragiketa-zeinu bat falta da hemen</string>
+    <string name="syntax">Hau ez da hemen egokia</string>
+    <string name="incompatible_units">Unitate hauek ezin dira konbinatu</string>
+    <string name="too_complex">Kontsulta luzeegia da</string>
+    <string name="undefined">Definitu gabea</string>
+    <string name="out_of_domain">Ez dago emaitzarik balio honentzat</string>
+    <string name="too_large">Zenbakia handiegia da</string>
+    <string name="missing_rate">Ez dago kanbio-tasarik moneta honentzat</string>
+    <string name="internal_failure">Ezin izan da kalkulua egin</string>
+
+    <string name="settings">Ezarpenak</string>
+    <string name="languages">Hizkuntzak</string>
+    <string name="languages_explained">Ordenak lehenespenez aukeratzen diren unitateei eragiten die.</string>
+    <string name="add_language">Gehitu hizkuntza</string>
+    <string name="search_language">Bilatu</string>
+    <string name="no_such_language">Ez dago horrelako hizkuntzarik</string>
+    <string name="remove_language">Kendu %1$s</string>
+    <string name="move_up">Eraman gora</string>
+    <string name="move_down">Eraman behera</string>
+    <string name="exchange_rates">Kanbio-tasak</string>
+    <string name="update_rates">Eguneratu kanbio-tasak</string>
+    <string name="rates_updated">Eguneratu dira kanbio-tasak</string>
+    <string name="rates_unchanged">Kanbio-tasak ez dira aldatu</string>
+    <string name="rates_not_updated">Ezin izan dira eguneratu kanbio-tasak</string>
+    <string name="version">Bertsioa</string>
+
+    <string name="about">Aplikazioari buruz</string>
+    <string name="source_code">Iturburu-kodea</string>
+    <string name="privacy_policy">Pribatutasun-gidalerroak</string>
+    <string name="licences">Lizentziak</string>
+    <string name="data_and_libraries">Datuak eta liburutegiak</string>
+    <string name="places">Lekuak</string>
+    <string name="names_of_units">Unitateen eta daten izenak</string>
+    <string name="libraries">Liburutegiak</string>
+</resources>

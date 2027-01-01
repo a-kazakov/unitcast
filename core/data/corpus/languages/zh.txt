@@ -1,0 +1,96 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5英里等于多少公里 | 5 miles → kilometers
+5英里是多少公里 | 5 miles → kilometers
+5公里換算成英里 | 5 kilometers → miles
+20美元兑欧元 | 20 USD → EUR
+100块换美元 | 100 CNY → USD
+100人民币等于多少美元 | 100 CNY → USD
+明天下午3点 | December 31, 2026, 15:00 Luxembourg
+東京時間 | December 30, 2026, 19:00 Luxembourg → Tokyo
+东京现在几点 | December 30, 2026, 19:00 Luxembourg → Tokyo
+北京时间下午3点30分 | December 31, 2026, 15:30 Beijing
+100的20% | 20% × 100
+3天后 | December 30, 2026 + 3 days
+3天前 | December 30, 2026 − 3 days
+2026年1月15日 | January 15, 2026
+下周一 | January 4, 2027
+每小时60公里 | 60 kilometers/hour
+时速60公里 | 60 kilometers/hour
+摄氏37度是多少华氏度 | 37 degrees Celsius → degrees Fahrenheit
+一百二十五公里 | 125 kilometers
+两个半小时 | 2.5 hours
+3万5千日元换人民币 | 35,000 JPY → CNY
+5斤是多少公斤 | 5 jin → kilograms
+180cm是多少英尺 | 180 centimeters → feet
+80平方米是多少平方英尺 | 80 meters^2 → feet^2
+1.5吨 | 1.5 metric tons
+500毫升 | 500 milliliters
+五英尺三英寸 | 5 feet + 3 inches
+2小时30分钟等于多少分钟 | 2 hours + 30 minutes → minutes
+500的百分之二十 | 20% × 500
+1万2000日元换人民币 | 12,000 JPY → CNY
+一磅等于多少克 | 1 pound → grams
+10英寸是多少厘米 | 10 inches → centimeters
+纽约现在几点 | December 30, 2026, 19:00 Luxembourg → New York
+100加20 | 100 + 20
+8小时后 | December 30, 2026, 19:00 Luxembourg + 8 hours
+100萬日圓等於多少台幣 | 1,000,000 JPY → TWD
+下午三点半 | December 30, 2026, 15:30 Luxembourg
+300平方呎是幾平方米 | 300 feet^2 → meters^2
+1公里等于几米 | 1 kilometer → meters
+5元每公斤 | 5 CNY/kilogram
+100公里每小时等于多少米每秒 | 100 kilometers/hour → meters/second
+100元每公斤换成美元每磅 | 100 CNY/kilogram → USD/pound
+16的平方根 | sqrt(16)
+根号2 | sqrt(2)
+100马力等于多少千瓦 | 100 metric horsepower → kilowatts
+每小时六十公里 | 60 kilometers/hour
+每人100元 | 100 CNY/person
+西雅图现在几点 | December 30, 2026, 19:00 Luxembourg → Seattle
+晚上8点 | December 30, 2026, 20:00 Luxembourg
+3块5毛 | 3 CNY + 5 jiao
+晚上12点 | December 30, 2026, 0:00 Luxembourg
+西雅图下午3点是伦敦几点 | December 30, 2026, 15:00 Seattle → London, United Kingdom
+西雅图下午3点 伦敦几点 | December 30, 2026, 15:00 Seattle → London, United Kingdom
+时速60英里行驶240英里 | 240 miles ÷ 60 miles/hour
+时速60英里 | 60 miles/hour
+以每小时60公里行驶240公里 | 240 kilometers ÷ 60 kilometers/hour
+两百五十万人民币 | 2,500,000 CNY
+2万5 | 25,000
+两百五 | 250
+一万五人民币换美元 | 15,000 CNY → USD
+3千5 | 3500
+1万2千 | 12,000
+三百五人民币 | 350 CNY
+两百零五 | 205
+9点到17点 | 17:00 − 9:00
+1月1日后3天 | January 1, 2027 + 3 days
+80打8折 | 80 − 20% × 80
+80的8折 | 80 − 20% × 80
+80打八折 | 80 − 20% × 80
+80打7.5折 | 80 − 25% × 80
+80打75折 | 80 − 25% × 80
+80元打8折 | 80 CNY − 20% × 80 CNY
+80减20% | 80 − 20% × 80
+80優惠20% | 80 − 20% × 80
+20%优惠 80 | 80 − 20% × 80
+1:30等于多少分钟 | 1 hour + 30 minutes → minutes
+1:30换分钟 | 1 hour + 30 minutes → minutes
+9点到17点等于多少分钟 | 17:00 − 9:00 → minutes
+距离12月25日还有多少天 | December 25, 2027 − December 30, 2026 → days
+20是80的百分之几 | 20 ÷ 80 → %
+2027年7月4日是星期几 | July 4, 2027 → day of the week
+今天星期几 | December 30, 2026 → day of the week
+美元汇率 | 1 USD
+2026 罗马数字 | 2026 → Roman numerals
+2028年有多少天 | January 1, 2029 − January 1, 2028 → days
+20美刀换人民币 | 20 USD → CNY
+10 元 | 10 CNY
+10平方米是多少ft² | 10 meters^2 → feet^2
+150美刀换成人民币 | 150 USD → CNY
+20块钱换美元 | 20 CNY → USD
+1公顷是多少亩 | 1 hectare → mu
+6亩等于多少平方米 | 6 mu → meters^2
+60赫兹等于多少毫秒 | 60 hertz → milliseconds
+2 公斤 * 10 米/秒^2 | 2 kilograms × 10 meters/second^2
+时速60公里开3小时 | 60 kilometers/hour × 3 hours

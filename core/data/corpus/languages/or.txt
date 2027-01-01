@@ -1,0 +1,79 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 ମାଇଲ କେତେ କିଲୋମିଟର | 5 miles → kilometers
+5 ମାଇଲକୁ କିଲୋମିଟରରେ ବଦଳାନ୍ତୁ | 5 miles → kilometers
+୫ କିଲୋ କେତେ ଗ୍ରାମ | 5 kilograms → grams
+5 ଫୁଟ 6 ଇଞ୍ଚ କେତେ ସେଣ୍ଟିମିଟର | 5 feet + 6 inches → centimeters
+5 ଫୁଟ 6 ଇଞ୍ଚ ସେମିରେ | 5 feet + 6 inches → centimeters
+150 ପାଉଣ୍ଡ କେତେ କେଜି | 150 pounds → kilograms
+70 କେଜି ପାଉଣ୍ଡରେ | 70 kilograms → pounds
+ଅଢ଼େଇ କିଲୋ ଗ୍ରାମରେ | 2.5 kilograms → grams
+ପଚିଶ କେଜି କେତେ ପାଉଣ୍ଡ | 25 kilograms → pounds
+100 ଡଲାର କେତେ ଟଙ୍କା | 100 USD → INR
+100 ଡଲାରକୁ ଟଙ୍କାରେ | 100 USD → INR
+5000 ଟଙ୍କା କେତେ ଡଲାର ହେବ | 5000 INR → ଡଲାର (USD)
+5 ଲକ୍ଷ ଟଙ୍କା ଡଲାରରେ | 500,000 INR → ଡଲାର (USD)
+ଦୁଇ କୋଟି ଟଙ୍କା ୟୁରୋରେ | 20,000,000 INR → EUR
+ଏକ ଲକ୍ଷ କୋଡ଼ିଏ ହଜାର ଟଙ୍କା ଡଲାରରେ | 120,000 INR → ଡଲାର (USD)
+200 ଦିରହାମ କେତେ ଟଙ୍କା | 200 AED → INR
+100 ଡିଗ୍ରୀ ଫାରେନହାଇଟ ସେଲସିୟସରେ | 100 degrees Fahrenheit → degrees Celsius
+38°C ଫାରେନହାଇଟରେ | 38 degrees Celsius → degrees Fahrenheit
+37 ସେଲସିୟସ କେତେ ଫାରେନହାଇଟ | 37 degrees Celsius → degrees Fahrenheit
+2 ଲିଟର କେତେ ମିଲି | 2 liters → milliliters
+2 ଚାମଚ କେତେ ମିଲି | 2 US teaspoons → milliliters
+1200 ବର୍ଗଫୁଟ କେତେ ବର୍ଗ ମିଟର | 1200 feet^2 → meters^2
+10 ଗୁଣ୍ଠ କେତେ ବର୍ଗଫୁଟ | 17,424 feet^2 → feet^2
+2 ଏକର କେତେ ବର୍ଗ ଫୁଟ | 2 acres → feet^2
+500ର 20% | 20% × 500
+800 ଟଙ୍କା ଉପରେ 20% ରିହାତି | 800 INR − 20% × 800 INR
+800 ଟଙ୍କାରେ 20% ଛାଡ଼ | 800 INR − 20% × 800 INR
+1000 ର ଶତକଡ଼ା 18 | 18% × 1000
+1000 ଟଙ୍କାର 18 ପ୍ରତିଶତ | 18% × 1000 INR
+ଘଣ୍ଟାକୁ 60 କିମି | 60 kilometers/hour
+ଘଣ୍ଟା ପ୍ରତି 100 କିଲୋମିଟର କେତେ ମାଇଲ | 100 kilometers/hour → miles/hour
+ଘଣ୍ଟାକୁ 60 କିମି ବେଗରେ 3 ଘଣ୍ଟା | 60 kilometers/hour × 3 hours
+ସନ୍ଧ୍ୟା 5ଟା ଟୋକିଓ | December 31, 2026, 5:00 pm Tokyo
+ସକାଳ 9ଟା ନ୍ୟୁୟର୍କ ସମୟ | December 30, 2026, 9:00 am New York
+ଟୋକିଓରେ ଏବେ ସମୟ କେତେ | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+ଲଣ୍ଡନରେ କେତେଟା ବାଜିଛି | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
+ନ୍ୟୁୟର୍କରେ ସମୟ କେତେ | December 30, 2026, 7:00 pm Luxembourg → New York
+ଭୁବନେଶ୍ୱରରେ ସମୟ | December 30, 2026, 7:00 pm Luxembourg → Bhubaneswar
+କାଲି ସକାଳ 9ଟାରେ | December 31, 2026, 9:00 am Luxembourg
+15 ଅଗଷ୍ଟ 2027 | August 15, 2027
+୨୬ ଜାନୁଆରୀ ୨୦୨୭ | January 26, 2027
+3 ଦିନ ପରେ | December 30, 2026 + 3 days
+3 ଦିନ ତଳେ | December 30, 2026 − 3 days
+2 ଘଣ୍ଟା ପରେ | December 30, 2026, 7:00 pm Luxembourg + 2 hours
+2 ସପ୍ତାହ ପୂର୍ବେ | December 30, 2026 − 2 weeks
+ଆସନ୍ତା ସୋମବାର | January 4, 2027
+ଗତ ଶୁକ୍ରବାର | December 25, 2026
+ଜାନୁଆରୀ 1ରୁ ମାର୍ଚ୍ଚ 15 ପର୍ଯ୍ୟନ୍ତ | March 15, 2027 − January 1, 2027
+144ର ବର୍ଗମୂଳ | sqrt(144)
+25 ଗୁଣନ 4 | 25 × 4
+100 ମାଇନସ 35 | 100 − 35
+12ର ବର୍ଗ | 12^2
+ଅଧ ଘଣ୍ଟା କେତେ ମିନିଟ | (1 ÷ 2) hours → minutes
+ଦେଢ଼ ଘଣ୍ଟା କେତେ ମିନିଟ | 1.5 hours → minutes
+3 ଦିନ କେତେ ଘଣ୍ଟା | 3 days → hours
+90 ମିନିଟ ଘଣ୍ଟାରେ | 90 minutes → hours
+1 ଭରି କେତେ ଗ୍ରାମ | 1 tola → grams
+5 କ୍ୱିଣ୍ଟାଲ କେତେ କିଲୋ | 5 quintals → kilograms
+5 ଟନ କିଲୋଗ୍ରାମରେ | 5 metric tons → kilograms
+100 ହର୍ସପାୱାର କିଲୋୱାଟରେ | 100 horsepower → kilowatts
+10 ଜିବି କେତେ ଏମବି | 10 gigabytes → megabytes
+ଏବେ ଦୁବାଇରେ ସମୟ କେତେ | December 30, 2026, 7:00 pm Luxembourg → Dubai
+100 ୟୁରୋରେ କେତେ ଟଙ୍କା | 100 EUR → INR
+ଗୋଟିଏ ମାଇଲରେ କେତେ କିଲୋମିଟର | 1 mile → kilometers
+ରାତି 9ଟା 30 ମିନିଟ | December 30, 2026, 9:30 pm Luxembourg
+ଜଣକୁ 250 ଟଙ୍କା * 12 ଜଣ | 250 INR/person × 12 people
+15 ଅଗଷ୍ଟ 1947ରୁ ଆଜି ପର୍ଯ୍ୟନ୍ତ | December 30, 2026 − August 15, 1947
+40 ଡିଗ୍ରୀ କେତେ ଫାରେନହାଇଟ | 40 degrees Celsius → degrees Fahrenheit
+ସକାଳ 9ଟାରୁ ସନ୍ଧ୍ୟା 5ଟା ପର୍ଯ୍ୟନ୍ତ | 5:00 pm − 9:00 am
+80 ଉପରେ 20% ରିହାତି | 80 − 20% × 80
+20% ରିହାତି 80 | 80 − 20% × 80
+ପ୍ରତି କିଲୋ 120 ଟଙ୍କା | 120 INR/kilogram
+80 ର କେତେ ପ୍ରତିଶତ 20 | 20 ÷ 80 → %
+ଜୁଲାଇ 4, 2027 କି ବାର | July 4, 2027 → day of the week
+ଆଜି କି ବାର | December 30, 2026 → day of the week
+ଡଲାର ବିନିମୟ ହାର | 1 USD
+2026 ରୋମାନ ସଂଖ୍ୟାରେ | 2026 → Roman numerals
+2028 ରେ କେତେ ଦିନ | January 1, 2029 − January 1, 2028 → days

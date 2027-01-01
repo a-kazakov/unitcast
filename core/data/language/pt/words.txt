@@ -1,0 +1,151 @@
+# The Portuguese words, of Portugal and of Brazil. The header of ../common/words.txt explains the lines.
+silent: no, na, quanto é, quanto e, quanto são, quantos são, quanto dá, quanto da, quanto custa, quanto custam, quanto vale, quanto valem, quanto, quanta, quantos, quantas, qual é, converter, converta, converte, conversão de, passar, transformar, calcular, por favor, o, os, as, equivale, equivalem, a, são, é, dá, dão, cotação, taxa de câmbio, câmbio, cotação hoje, cotação do, câmbio do, cotação atual
+# --- words of rules
+per: por, à, ao, o, por cada
+per-after: -
+how-many: quantos, quantas, quantos são
+for: por, para, durante, em
+for-after: -
+over: em
+in: em, no, na, nos, nas, é, são, dá, dão, tem, têm, equivale a, equivalem a, igual a
+to: para, pra, a
+into: -
+of: de, do, da, dos, das, sobre
+of-after: -
+on: -
+off: de desconto em, de desconto sobre, de desconto de, de desconto no, de desconto na, de desconto nos, de desconto nas, desconto em, desconto sobre, off em, off
+percent-off: em, no, na, nos, nas
+off-after: de desconto, desconto
+off-before: desconto, desconto de
+by: por
+choose: -
+at: a, às, as, à, ao, a uma velocidade de
+at-after: -
+article: um, uma, a, a cada
+each: cada, cada um, cada uma
+percent: por cento, porcento
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: mais que, mais do que, a mais que, a mais do que
+less-than: menos que, menos do que, a menos que, a menos do que
+modulo: módulo
+after: depois de, depois do, depois da, após
+before: antes de, antes do, antes da
+from: de, desde, do, da, das, a partir de, desde as, desde o
+from-after: -
+ago: atrás
+ago-before: há, faz
+ahead-before: em, daqui a, dentro de, daqui
+ahead-after: depois, mais tarde
+between: entre, entre as, entre o, entre a
+and: e, e o, e a, e as
+until: até, a, às, as, ao, até às, até as, até o, até a, até ao
+until-after: -
+out-of: -
+share: que porcentagem é, qual a porcentagem de, quantos por cento é, quantos por cento são, que percentagem é, que porcentagem, que percentagem, quantos por cento, que % é, qual a % de, que %
+share-of: que porcentagem de, quantos por cento de, que percentagem de, que % de
+share-after: -
+percent-change: variação percentual, aumento percentual, diminuição percentual, variação em porcentagem
+rate: cotação, taxa de câmbio, câmbio, cotação hoje, cotação do, câmbio do, cotação atual
+base: base, na base, em base
+radix 16: hexadecimal
+radix 2: binário
+radix 8: octal
+radix 10: decimal
+roman: algarismos romanos, números romanos, algarismo romano, numeração romana, romanos
+fraction: fração, forma de fração, fracção
+decimal-mark: vírgula, ponto
+# --- dates and times
+ordinal: º, o, ª, a
+era: -
+now: agora, hora, a hora, hora atual, hora actual, hora certa, que horas são, são que horas, que hora é, horas são, horário, que horas
+from-today -2: antes de ontem
+noon: meio-dia, meio dia, ao meio-dia, ao meio dia
+midnight: meia-noite, meia noite, à meia-noite, à meia noite
+before-noon: da manhã, da madrugada, horas da manhã, horas da madrugada
+after-noon: da tarde, horas da tarde
+night: da noite, horas da noite, à noite
+oclock: h, horas, hora, hs, em ponto
+oclock-before: às
+and-half: e meia, e meio, e meio de, e meia de
+past-oclock: min, minutos
+zone-before: hora de, horário de, hora do, horário do, hora da, horário da, de, do, da
+zone-after: -
+weekday 1: segunda
+weekday 2: terça
+weekday 3: quarta
+weekday 4: quinta
+weekday 5: sexta
+this: este, esta, neste, nesta, esse, essa, nesse, nessa
+next: próximo, próxima, no próximo, na próxima, que vem, da semana que vem
+last: passado, passada, último, última, no último, na última, no passado, na passada
+place-ending: -
+which-weekday: dia da semana, que dia da semana é, que dia da semana, que dia é, que dia cai, que dia foi, que dia da semana foi, que dia da semana cai
+which-weekday-today: data de hoje, que dia é hoje, qual a data de hoje, que data é hoje, a data de hoje, que dia da semana é hoje
+zone-difference: diferença de fuso horário entre, diferença de fuso horário, diferença horária entre, diferença horária, diferença de horário entre, fuso horário entre
+place Rio de Janeiro: Rio de Janeiro, Rio
+place New York: NY, NYC
+place Los Angeles: Los Angeles, LA
+place Amsterdam: Amesterdão
+place Tel Aviv: Telavive
+place Delhi: Délhi, Nova Délhi, Nova Deli, Deli
+place Moscow: Moscovo
+place Sao Paulo: SP
+# --- arithmetic
+plus: mais
+minus: menos, com, com desconto de
+times: vezes, multiplicado por
+divided-by: dividido por, a dividir por
+to-the-power-of: elevado a, elevado à, à potência de
+exponent-after 2: ao quadrado, quadrado, quadrados, quadrada, quadradas
+exponent-after 3: ao cubo, cúbico, cúbicos, cúbica, cúbicas
+exponent-before 2: -
+exponent-before 3: -
+dozen: dúzia, dúzias, dúzia de, dúzias de
+part 2: meio, meia, metade, meio de, meia de
+part 3: terço, terços
+part 4: quarto, quartos
+letters-alone 3: k
+letters 6: M, mi, mln
+letters 9: bi
+letters 12: tri
+number 1: e uma
+number 2: e duas
+number 14: quatorze
+number 16: dezasseis
+number 17: dezassete
+number 19: dezanove
+number 100: cento, e cem
+number 200: e duzentos, e duzentas
+number 300: e trezentos, e trezentas
+number 400: e quatrocentos, e quatrocentas
+number 500: e quinhentos, e quinhentas
+number 600: e seiscentos, e seiscentas
+number 700: e setecentos, e setecentas
+number 800: e oitocentos, e oitocentas
+number 900: e novecentos, e novecentas
+number 1000: mil
+number 1000000: milhão, milhões, milhão de, milhões de, mi de
+number 1000000000: bilhão, bilhões, bilhão de, bilhões de, mil milhões, mil milhões de, bi de
+number 1000000000000: trilhão, trilhões, trilhão de, trilhões de, bilião, biliões, bilião de, biliões de, tri de
+# --- functions; the international names are always known
+function sqrt: raiz quadrada de, raiz de, raiz quadrada, raiz
+function cbrt: raiz cúbica de, raiz cúbica
+function sin: seno de, seno, sen
+function cos: cosseno de, cosseno, co-seno
+function tan: tangente de, tangente
+function ln: logaritmo natural de, logaritmo natural, logaritmo neperiano de, logaritmo neperiano
+function log: logaritmo de, logaritmo
+function abs: valor absoluto de, valor absoluto, módulo de
+function average: média de, média
+function sum: soma de, soma
+function min: mínimo de, mínimo
+function max: máximo de, máximo
+function factorial: fatorial de, factorial de
+function-after average: -
+function lcm: mínimo múltiplo comum de, mínimo múltiplo comum, mmc de, mmc
+function gcd: máximo divisor comum de, máximo divisor comum, mdc de, mdc
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: fatorial, factorial

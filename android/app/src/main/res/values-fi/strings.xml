@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">fi</string>
+
+    <string name="query">Syöte</string>
+    <string name="query_hint">Muunna tai laske</string>
+    <string name="clear">Tyhjennä</string>
+    <string name="more_options">Lisää asetuksia</string>
+    <string name="copy">Kopioi</string>
+    <string name="copied">Kopioitu</string>
+    <string name="copy_ways">Kopiointitavat</string>
+    <string name="copy_number">Vain luku</string>
+    <string name="copy_exact">Tarkka arvo</string>
+    <string name="copy_with_units">Luku yksikköineen</string>
+    <string name="copy_formatted">Muotoiltuna</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">10 desimaalia</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s numero</item>
+        <item quantity="other">%1$s numeroa</item>
+    </plurals>
+    <string name="exact_value">Tarkka arvo: %1$s</string>
+    <string name="approximately">Noin %1$s</string>
+    <string name="history">Historia</string>
+    <string name="no_history">Tekemäsi laskut näkyvät täällä</string>
+    <string name="back">Takaisin</string>
+    <string name="clear_history">Tyhjennä</string>
+    <string name="history_cleared">Historia tyhjennetty</string>
+    <string name="undo">Kumoa</string>
+    <string name="use_again">Käytä uudelleen</string>
+    <string name="rates_of">Kurssit ajalta\n%1$s</string>
+    <string name="unix_time">Unix-aika</string>
+
+    <string name="how_it_works">Kirjoita muunnos tai lasku tavallisin sanoin.</string>
+    <string name="try_this">Kokeile esimerkiksi:</string>
+    <string-array name="examples">
+        <item>100 $</item>
+        <item>6 jalkaa metreinä</item>
+        <item>95 °F</item>
+        <item>20% alennus 80 eurosta</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>klo 15 Lontoo</item>
+    </string-array>
+
+    <string name="unfinished">Syöte on kesken</string>
+    <string name="unknown_word">Tuntematon sana</string>
+    <string name="invalid_number">Virheellinen luku tai päivämäärä</string>
+    <string name="missing_operator">Tästä puuttuu laskutoimitus</string>
+    <string name="syntax">Tämä ei sovi tähän</string>
+    <string name="incompatible_units">Nämä yksiköt eivät sovi yhteen</string>
+    <string name="too_complex">Syöte on liian pitkä</string>
+    <string name="undefined">Ei määritelty</string>
+    <string name="out_of_domain">Tälle arvolle ei ole tulosta</string>
+    <string name="too_large">Luku on liian suuri</string>
+    <string name="missing_rate">Tälle valuutalle ei ole vaihtokurssia</string>
+    <string name="internal_failure">Laskenta epäonnistui</string>
+
+    <string name="settings">Asetukset</string>
+    <string name="languages">Kielet</string>
+    <string name="languages_explained">Järjestys vaikuttaa siihen, mitkä yksiköt valitaan oletuksena.</string>
+    <string name="add_language">Lisää kieli</string>
+    <string name="search_language">Haku</string>
+    <string name="no_such_language">Kieltä ei löydy</string>
+    <string name="remove_language">Poista %1$s</string>
+    <string name="move_up">Siirrä ylös</string>
+    <string name="move_down">Siirrä alas</string>
+    <string name="exchange_rates">Vaihtokurssit</string>
+    <string name="update_rates">Päivitä vaihtokurssit</string>
+    <string name="rates_updated">Vaihtokurssit päivitetty</string>
+    <string name="rates_unchanged">Vaihtokurssit eivät ole muuttuneet</string>
+    <string name="rates_not_updated">Vaihtokurssien päivitys epäonnistui</string>
+    <string name="version">Versio</string>
+
+    <string name="about">Tietoja sovelluksesta</string>
+    <string name="source_code">Lähdekoodi</string>
+    <string name="privacy_policy">Tietosuojakäytäntö</string>
+    <string name="licences">Lisenssit</string>
+    <string name="data_and_libraries">Tiedot ja kirjastot</string>
+    <string name="places">Paikat</string>
+    <string name="names_of_units">Yksiköiden ja päivämäärien nimet</string>
+    <string name="libraries">Kirjastot</string>
+</resources>

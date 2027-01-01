@@ -1,0 +1,86 @@
+kiomzorke	how-many-unit
+wo kota	share
+kurblips than	more-than
+share	share
+share-of	share-of
+share-after	share-after
+out-of	out-of
+percent-change	percent-change
+rate	rate
+roman	roman
+fraction	fraction
+%	percent
+in	ahead-before
+poste	ahead-after
+postea	silent
+postea	ahead-after
+pasinte	ago-before
+cente	percent-before
+ies	of-reversed
+rabate	percent-off
+rabato	off-after
+rabatante	off-before
+dekonoj	tenths-left
+pere	per-after
+daure	for-after
+rapide	at-after
+iesante	of-after
+horloge	oclock
+zorko	oclock
+horo	oclock-before
+sunhoro	oclock-before	6
+sunzorko	oclock-before	6
+zorkosune	oclock	6
+vespere	oclock	18
+nokte	night
+zorkone	in-unit
+zorkletone	in-unit
+duontria	half-past	2
+kajduono	and-half
+duonajo	and-half
+milion	decimals-after	2
+poe	past-oclock
+jaro	era
+laue	zone-before
+zono	zone-after
+kiom	silent
+kiom	how-many
+la	silent
+la	per
+poi	from-after
+gise	until-after
+percenta	percent-of
+pote	per
+pote	at
+pote	by
+wo	per
+wo	in
+wo	over
+_n	silent
+kur_	to
+a	article
+yesterday	from-today	-1
+today	from-today	0
+tomorrow	from-today	1
+punkto	decimal-mark
+more than	more-than
+less than	less-than
+dozenal	radix	12
+ono	ordinal
+early	before-noon
+late	after-noon
+T	iso-separator
+Z	iso-utc
+ero	source-after
+alo	target-after
+which-weekday	which-weekday
+which-weekday-today	which-weekday-today
+zone-difference	zone-difference
+kun rabato	off-after
+kun rabato over	off
+in skriba romano	roman
+skriba romano	roman
+zorge	for
+zorge	per
+sentaro	decimals-after	1
+in fraction	fraction

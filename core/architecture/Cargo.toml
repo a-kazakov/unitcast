@@ -1,0 +1,15 @@
+[package]
+name = "unitcast-architecture"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+unitcast-catalog = { path = "../catalog" }
+serde_json = "1"
+regex = "1"
+proc-macro2 = { version = "1", features = ["span-locations"] }
+syn = { version = "2", default-features = false, features = ["parsing"] }

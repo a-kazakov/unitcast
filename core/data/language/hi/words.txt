@@ -1,0 +1,151 @@
+# The Hindi words. The header of ../common/words.txt explains the lines.
+silent: तक, को, में, का, के, की, कितना, कितने, कितनी, कितना होता है, कितने होते हैं, होता है, होते हैं, है, हैं, बदलें, बदलो, क्या, बराबर, पर, मे, के बीच, के बीच में, के बीच कितने, बाकी हैं, बाकी है, बाकी, बचे हैं, विनिमय दर, रेट, भाव, एक्सचेंज रेट, का रेट, का भाव, की कीमत, की विनिमय दर
+# --- words of rules
+per: प्रति, हर, फी
+per-after: के लिए, के लिये
+how-many: कितने, कितनी, कितने होते हैं
+for: -
+for-after: के लिए, तक, के लिये
+over: -
+in: बराबर
+to: से
+into: -
+of: -
+of-after: -
+on: -
+off: -
+percent-off: -
+off-after: छूट, की छूट, डिस्काउंट, कम
+off-before: -
+by: गुणा
+choose: -
+at: की दर से, पर, को, की रफ़्तार से, की रफ्तार से, की स्पीड से, की गति से
+at-after: -
+article: एक
+each: प्रत्येक, हर
+percent: प्रतिशत, फीसदी, फ़ीसदी, परसेंट
+percent-before: -
+percent-of: -
+of-reversed: पर, का, के, की, से, में से, में
+more-than: -
+less-than: -
+modulo: मॉड्यूलो
+after: -
+before: -
+from: -
+from-after: से, के, का, की
+ago: पहले, पूर्व
+ago-before: -
+ahead-before: अगले
+ahead-after: बाद, के बाद, में, बाद में
+between: -
+and: और, व
+until: से, तक
+until-after: तक
+out-of: -
+share: कितना प्रतिशत, कितने प्रतिशत
+share-of: -
+share-after: का कितना प्रतिशत, का कितने प्रतिशत, के कितने प्रतिशत
+percent-change: प्रतिशत परिवर्तन, प्रतिशत बदलाव, प्रतिशत वृद्धि, प्रतिशत कमी
+rate: विनिमय दर, रेट, भाव, एक्सचेंज रेट, का रेट, का भाव, की कीमत, की विनिमय दर
+base: आधार
+radix 16: हेक्साडेसिमल, षोडश आधारी
+radix 2: बाइनरी, द्विआधारी
+radix 8: ऑक्टल, अष्टाधारी
+radix 10: दशमलव
+roman: रोमन अंक, रोमन अंकों में, रोमन अंकों, रोमन संख्या में, रोमन संख्या, रोमन में
+fraction: भिन्न, भिन्न में, भिन्न के रूप में
+decimal-mark: दशमलव, पॉइंट
+# --- dates and times
+ordinal: -
+era: -
+now: अभी, अब, समय, अभी का समय, वर्तमान समय, कितने बजे, कितने बजे हैं, टाइम, कितना समय
+noon: दोपहर 12 बजे
+midnight: आधी रात, मध्यरात्रि
+before-noon: सुबह, सुबह के, पूर्वाह्न, सवेरे
+after-noon: शाम, शाम के, दोपहर, दोपहर के, अपराह्न
+night: रात, रात के, रात को
+oclock: बजे, बजकर
+oclock-before: -
+and-half: -
+past-oclock: मिनट
+zone-before: -
+zone-after: समय, के समय, टाइम
+this: इस
+next: अगले
+last: पिछले
+place-ending: -
+which-weekday: सप्ताह का दिन, कौन सा दिन, कौन सा दिन है, को कौन सा दिन है, कौन सा वार है, कौन सा दिन था, को कौन सा दिन था, हफ़्ते का कौन सा दिन
+which-weekday-today: आज की तारीख, आज कौन सा दिन है, आज क्या तारीख है, आज की तारीख क्या है, आज कौन सी तारीख है, आज क्या दिन है, आज कौन सा वार है
+zone-difference: समय का अंतर, समय अंतर
+place Washington D.C.: वॉशिंगटन, वाशिंगटन
+place Delhi: दिल्ली, नई दिल्ली
+place Seattle: सिएटल
+# --- arithmetic
+plus: जमा, धन, प्लस, जोड़
+minus: घटा, घटाव, माइनस, ऋण
+times: गुणा, गुना, इंटू
+divided-by: भाग, बटा, भाग दें
+to-the-power-of: की घात
+exponent-after 2: का वर्ग, स्क्वायर
+exponent-after 3: का घन, क्यूब
+exponent-before 2: वर्ग, वर्ग_
+exponent-before 3: घन, घन_
+dozen: दर्जन
+part 2: आधा, आधी, आधे
+part 3: तिहाई
+part 4: चौथाई, पाव
+letters-alone 3: k
+letters 6: -
+letters 9: -
+letters 12: -
+number 1.5: डेढ़
+number 2.5: ढाई
+number 1000: हज़ार, हजार
+number 100000: लाख
+number 1000000: मिलियन
+number 10000000: करोड़
+number 1000000000: अरब, बिलियन
+number 1000000000000: ट्रिलियन
+# --- functions; the international names are always known
+function sqrt: वर्गमूल, स्क्वायर रूट
+function cbrt: घनमूल, क्यूब रूट
+function sin: साइन, ज्या
+function cos: कोसाइन, कोज्या
+function tan: टैन्जेंट, स्पर्शज्या
+function ln: प्राकृतिक लघुगणक
+function log: लघुगणक
+function abs: निरपेक्ष मान
+function average: औसत
+function sum: योग
+function min: न्यूनतम
+function max: अधिकतम
+function factorial: क्रमगुणित, फैक्टोरियल
+function-after average: -
+function lcm: लघुत्तम समापवर्त्य, लघुत्तम समापवर्तक, ल.स.
+function gcd: महत्तम समापवर्तक, म.स.
+function-after sqrt: का वर्गमूल, का स्क्वायर रूट, वर्गमूल
+function-after cbrt: का घनमूल, का क्यूब रूट, घनमूल
+function-after factorial: का क्रमगुणित, का फैक्टोरियल, क्रमगुणित, फैक्टोरियल
+number 2.25: सवा दो, सवा 2
+number 1.75: पौने दो, पौने 2
+number 3.25: सवा तीन, सवा 3
+number 2.75: पौने तीन, पौने 3
+number 4.25: सवा चार, सवा 4
+number 3.75: पौने चार, पौने 4
+number 5.25: सवा पाँच, सवा 5
+number 4.75: पौने पाँच, पौने 5
+number 6.25: सवा छह, सवा 6
+number 5.75: पौने छह, पौने 6
+number 7.25: सवा सात, सवा 7
+number 6.75: पौने सात, पौने 7
+number 8.25: सवा आठ, सवा 8
+number 7.75: पौने आठ, पौने 8
+number 9.25: सवा नौ, सवा 9
+number 8.75: पौने नौ, पौने 9
+number 10.25: सवा दस, सवा 10
+number 9.75: पौने दस, पौने 10
+number 11.25: सवा ग्यारह, सवा 11
+number 10.75: पौने ग्यारह, पौने 11
+number 12.25: सवा बारह, सवा 12
+number 11.75: पौने बारह, पौने 12

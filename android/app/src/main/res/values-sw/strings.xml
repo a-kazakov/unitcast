@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">sw</string>
+
+    <string name="query">Swali</string>
+    <string name="query_hint">Badilisha au kokotoa</string>
+    <string name="clear">Futa</string>
+    <string name="more_options">Chaguo zaidi</string>
+    <string name="copy">Nakili</string>
+    <string name="copied">Imenakiliwa</string>
+    <string name="copy_ways">Njia za kunakili</string>
+    <string name="copy_number">Nambari pekee</string>
+    <string name="copy_exact">Thamani kamili</string>
+    <string name="copy_with_units">Nambari pamoja na vipimo</string>
+    <string name="copy_formatted">Iliyoumbizwa</string>
+    <string name="copy_iso_utc">ISO 8601 katika UTC</string>
+    <string name="copy_decimals">Nafasi 10 za desimali</string>
+    <plurals name="copy_digits">
+        <item quantity="one">Tarakimu %1$s</item>
+        <item quantity="other">Tarakimu %1$s</item>
+    </plurals>
+    <string name="exact_value">Thamani kamili: %1$s</string>
+    <string name="approximately">Takriban %1$s</string>
+    <string name="history">Historia</string>
+    <string name="no_history">Maswali yako yataonekana hapa</string>
+    <string name="back">Rudi nyuma</string>
+    <string name="clear_history">Futa</string>
+    <string name="history_cleared">Historia imefutwa</string>
+    <string name="undo">Tendua</string>
+    <string name="use_again">Tumia tena</string>
+    <string name="rates_of">Viwango vya\n%1$s</string>
+    <string name="unix_time">Muda wa Unix</string>
+
+    <string name="how_it_works">Andika ubadilishaji au hesabu kwa maneno ya kawaida.</string>
+    <string name="try_this">Jaribu hii:</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>6 ft kwa cm</item>
+        <item>95 °F</item>
+        <item>punguzo la 20% kwa 80</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Dubai</item>
+    </string-array>
+
+    <string name="unfinished">Swali halijakamilika</string>
+    <string name="unknown_word">Neno halijulikani</string>
+    <string name="invalid_number">Si nambari au tarehe sahihi</string>
+    <string name="missing_operator">Alama ya hesabu inakosekana hapa</string>
+    <string name="syntax">Hii haifai hapa</string>
+    <string name="incompatible_units">Vipimo hivi haviendani</string>
+    <string name="too_complex">Swali ni refu mno</string>
+    <string name="undefined">Haijafafanuliwa</string>
+    <string name="out_of_domain">Hakuna jibu kwa thamani hii</string>
+    <string name="too_large">Nambari ni kubwa mno</string>
+    <string name="missing_rate">Hakuna kiwango cha ubadilishaji cha sarafu hii</string>
+    <string name="internal_failure">Imeshindikana kukokotoa</string>
+
+    <string name="settings">Mipangilio</string>
+    <string name="languages">Lugha</string>
+    <string name="languages_explained">Mpangilio huathiri vipimo vinavyochaguliwa kwa chaguomsingi.</string>
+    <string name="add_language">Ongeza lugha</string>
+    <string name="search_language">Tafuta</string>
+    <string name="no_such_language">Hakuna lugha kama hiyo</string>
+    <string name="remove_language">Ondoa %1$s</string>
+    <string name="move_up">Sogeza juu</string>
+    <string name="move_down">Sogeza chini</string>
+    <string name="exchange_rates">Viwango vya ubadilishaji</string>
+    <string name="update_rates">Sasisha viwango vya ubadilishaji</string>
+    <string name="rates_updated">Viwango vya ubadilishaji vimesasishwa</string>
+    <string name="rates_unchanged">Viwango vya ubadilishaji havijabadilika</string>
+    <string name="rates_not_updated">Imeshindwa kusasisha viwango vya ubadilishaji</string>
+    <string name="version">Toleo</string>
+
+    <string name="about">Kuhusu programu</string>
+    <string name="source_code">Msimbo wa chanzo</string>
+    <string name="privacy_policy">Sera ya faragha</string>
+    <string name="licences">Leseni</string>
+    <string name="data_and_libraries">Data na maktaba</string>
+    <string name="places">Mahali</string>
+    <string name="names_of_units">Majina ya vipimo na tarehe</string>
+    <string name="libraries">Maktaba</string>
+</resources>

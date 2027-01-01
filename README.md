@@ -41,22 +41,30 @@ No ads, no tracking, no account; the app goes online only for the exchange rates
 
 ## For developers
 
-Kotlin and Jetpack Compose. The app is called `unitcast` in the code. It is split into Gradle modules: the parser knows no
-units, the units and languages are data, and the evaluator, the converter and the app build on them.
-[CLAUDE.md](CLAUDE.md) has the table of the modules and all commands.
+The [Rust engine](core/) reads a query and returns the parsed line, menus, answers, copy texts and
+unit buttons. Its [editable tables](core/data/) hold the units, currencies, languages and places.
+The [Android app](android/) uses Kotlin and Jetpack Compose.
 
-- [docs/SPEC.md](docs/SPEC.md): what the app does
-- [docs/ENGINEERING.md](docs/ENGINEERING.md): the rules for the code
-- [docs/LANGUAGE.md](docs/LANGUAGE.md): how queries are read, and the languages
-- [docs/RANKING.md](docs/RANKING.md): the one score behind every choice
-
-You need JDK 21 and the Android SDK with `platforms;android-37.2` and `build-tools;36.0.0`. Set `ANDROID_HOME`, then run:
+With stable Rust on Linux or macOS, try a query using the bundled test rates and a fixed clock.
 
 ```bash
-./gradlew :app:assembleDebug                       # build
-./gradlew -q :cli:run --args="'8 oz in liters'"    # try a query without a phone
-./gradlew detekt lint test :app:verifyRoborazziDebug   # the checks
+(cd core && printf '%s\n' '{"text":"8 oz in liters"}' | RATES=data/corpus/rates-usd.json cargo run --locked -q -p unitcast-replay)
+(cd core && cargo test --workspace --locked)
 ```
+
+For Android, install JDK 21 and the Android SDK command-line tools, set `ANDROID_HOME`, then run
+these commands from the repository root. Gradle builds the native libraries for all four Android ABIs.
+
+```bash
+"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;36.0.0" "ndk;29.0.14206865"
+rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android
+(cd android && ./gradlew :app:assembleDebug)
+```
+
+See [CLAUDE.md](CLAUDE.md) for the module table and commands, [the specification](docs/SPEC.md) for
+product behaviour and [the engineering guide](docs/ENGINEERING.md) for the architecture.
+[Query syntax](docs/LANGUAGE.md) and [ranking](docs/RANKING.md) cover how the engine interprets words
+and orders the results.
 
 ## Contributing
 

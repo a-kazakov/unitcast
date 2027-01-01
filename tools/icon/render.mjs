@@ -2,7 +2,7 @@
 //
 //   node tools/icon/render.mjs [chrome]
 //
-// The background and the one-colour icon are vectors in app/src/main/res/drawable, written by hand. The foreground has
+// The background and the one-colour icon are vectors in android/app/src/main/res/drawable, written by hand. The foreground has
 // a shadow and a glow, which a vector cannot have.
 
 import { execFileSync } from 'node:child_process';
@@ -10,7 +10,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const ROOT = new URL('../../', import.meta.url);
+const ROOT = new URL('../../android/', import.meta.url);
 const DENSITIES = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 /** The canvas of an adaptive icon in dp, and how much smaller the marks get, so they fit into its safe zone. */
 const CANVAS = 108;

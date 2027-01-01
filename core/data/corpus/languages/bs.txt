@@ -1,0 +1,107 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 milja u km | 5 miles → kilometers
+koliko km je 5 milja | 5 miles → kilometers
+koliko je 5 milja u kilometrima | 5 miles → kilometers
+pretvori 5 milja u kilometre | 5 miles → kilometers
+1,80 m u stopama | 1,80 meters → feet
+5 stopa 3 inča u cm | 5 feet + 3 inches → centimeters
+27 inča u cm | 27 inches → centimeters
+180 funti u kg | 180 pounds → kilograms
+pola kile u gramima | (1 ÷ 2) kilograms → grams
+kilo i po u gramima | 1 kilogram + 0,5 kilograms → grams
+20 deka u gramima | 20 decagrams → grams
+2 tone u kg | 2 metric tons → kilograms
+3 kašike u ml | 3 US tablespoons → ml (mL)
+2 deci u ml | 2 deciliters → ml (mL)
+5 kubika u litrima | 5 meters^3 → liters
+80 kvadratnih metara u kvadratne stope | 80 meters^2 → feet^2
+80 kvadrata u ft2 | 80 meters^2 → feet^2
+5 duluma u m2 | 5 dunams → meters^2
+12 ari u m2 | 12 square decameters → meters^2
+350 stepeni Farenhajta u Celzijuse | 350 degrees Fahrenheit → degrees Celsius
+350 F u C | 350 degrees Fahrenheit → degrees Celsius
+37 stepeni u farenhajte | 37 degrees Celsius → degrees Fahrenheit
+180 °C u °F | 180 degrees Celsius → degrees Fahrenheit
+100 KM u eurima | 100 BAM → EUR
+100 maraka u eurima | 100 BAM → EUR
+100 eura u KM | 100 EUR → BAM
+100 dolara u markama | 100 USD → BAM
+50 eura u dolare | 50 EUR → USD
+1000 dinara u KM | 1000 RSD → BAM
+100 franaka u eure | 100 CHF → EUR
+20 britanskih funti u eure | 20 GBP → EUR
+50 feninga u eurima | 50 fenings → EUR
+dvije hiljade maraka u eurima | 2000 BAM → EUR
+2 miliona KM u eurima | 2.000.000 BAM → EUR
+sto dvadeset pet eura u markama | 125 EUR → BAM
+1.234,56 KM u EUR | 1234,56 BAM → EUR
+20% od 500 | 20% × 500
+20 posto od 500 | 20% × 500
+20% popusta na 80 KM | 80 BAM − 20% × 80 BAM
+80 KM minus 20% | 80 BAM − 20% × 80 BAM
+80 KM sa 20% popusta | 80 BAM − 20% × 80 BAM
+120 km na sat u m/s | 120 kilometers/hour → meters/second
+100 km/h u mph | 100 kilometers/hour → miles/hour
+3 KM po kilogramu | 3 BAM/kilogram
+15 KM za kilo * 300 g | 15 BAM/kilogram × 300 grams
+240 km brzinom 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+100 KM za 3 sata | 100 kilometers ÷ 3 hours
+100 podijeljeno sa 4 | 100 ÷ 4
+100 konja u kW | 100 metric horsepower → kilowatts
+2,5 sata u minutama | 2,5 hours → minutes
+pola sata u sekundama | (1 ÷ 2) hours → seconds
+sat i po u minutama | 1 hour + 0,5 hours → minutes
+dva i po sata u minutama | 2,5 hours → minutes
+koliko je sati u Tokiju | December 30, 2026, 19:00 Luxembourg → Tokyo
+koliko je sati u New Yorku | December 30, 2026, 19:00 Luxembourg → New York
+koliko je sati u Londonu | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
+vrijeme u Sarajevu | December 30, 2026, 19:00 Luxembourg → Sarajevo
+15:00 po tokijskom vremenu | December 31, 2026, 15:00 Tokyo
+9 ujutro u Beču | December 30, 2026, 9:00 Luxembourg → Vienna
+u 3 popodne | December 30, 2026, 15:00 Luxembourg
+sutra u 15:00 | December 31, 2026, 15:00 Luxembourg
+u petak u 20h | January 1, 2027, 20:00 Luxembourg
+sljedeći ponedjeljak | January 4, 2027
+15. januar 2026 | January 15, 2026
+15.1.2026 | January 15, 2026
+za 3 dana | December 30, 2026 + 3 days
+prije 3 dana | December 30, 2026 − 3 days
+prije dvije sedmice | December 30, 2026 − 2 weeks
+od 9:00 do 17:30 | 17:30 − 9:00
+deset puta tri plus dva | 10 × 3 + 2
+5 na kvadrat | 5^2
+korijen iz 16 | sqrt(16)
+kvadratni korijen iz 16 | sqrt(16)
+kubni korijen iz 27 | cbrt(27)
+sinus 30 stepeni | sin(30 degrees)
+polovina od 50 | 1 ÷ 2 × 50
+7 litara na 100 km | 7 liters/100 kilometers
+5 миља у км | 5 miles → kilometers
+100 марака у еврима | 100 BAM → EUR
+koliko grama ima funta | 1 pound → grams
+100 € u KM | 100 EUR → BAM
+50 KM u eurima | 50 BAM → EUR
+koliko KM je 100 eura | 100 EUR → BAM
+juče + 5 dana | December 29, 2026 + 5 days
+sat i pol u minutama | 1 hour + 0,5 hours → minutes
+100 maraka u evrima | 100 BAM → EUR
+za sedmicu dana | December 30, 2026 + 1 week
+prije godinu dana | December 30, 2026 − 1 year
+1 gb u mb | 1 gigabyte → mb (MB)
+300 kalorija u kj | 300 calories → kilojoules
+prije 2 hefte | December 30, 2026 − 2 weeks
+koliko je sat u minutama | 1 hour → minutes
+koliko minuta je u satu | 1 hour → minutes
+popust 20% na 80 | 80 − 20% × 80
+popust od 20% na 80 | 80 − 20% × 80
+80 sa 20% popusta | 80 − 20% × 80
+5 KM i 50 feninga | 5 BAM + 50 fenings
+koliko posto je 20 od 80 | 20 ÷ 80 → %
+koji je dan 4. juli 2027. | July 4, 2027 → day of the week
+koji je danas dan | December 30, 2026 → day of the week
+kurs dolara | 1 USD
+2026 rimskim brojevima | 2026 → Roman numerals
+koliko dana ima 2028. | January 1, 2029 − January 1, 2028 → days
+koliko je sati u Novom Sadu | December 30, 2026, 19:00 Luxembourg → Novi Sad
+koliko grama ima u karatu | 1 carat → grams
+koliko litara ima u barelu | 1 oil barrel → liters

@@ -1,0 +1,129 @@
+# The Romanian words. The header of ../common/words.txt explains the lines.
+silent: de, ora, cât face, cât fac, cât costă, cât înseamnă, cât este, cât e, cât, câți, câte, câtă, convertește, convertire, convertiți, conversie, transformă, transformați, transformare, schimbă, calculează, te rog, vă rog, iată, cati, cate, sunt, este, fac, face, curs valutar, curs, cursul, curs BNR, cursul valutar, curs de schimb
+# --- words of rules
+per: pe, la, pentru, pentru fiecare, de fiecare
+per-after: -
+how-many: câți, câte, cati, cate
+for: pentru, timp de, vreme de, în, pe
+for-after: -
+over: în, pe
+in: în, in, sunt, este, e, are, au, înseamnă, fac, face, egal, este egal cu, sunt în, are un, are o, intră în
+to: la, spre, în
+into: -
+of: din, a, al, ale, de la, de
+of-after: -
+on: pe
+off: reducere la, reducere din, reducere de la, reducere pentru, discount la, discount din, mai puțin decât
+percent-off: la
+off-after: reducere, discount
+off-before: reducere de, reducere, discount de, discount
+by: pe, ori
+choose: luate câte, luate cate
+at: la, la ora, cu, cu viteza de, la viteza de, la o viteză de, cu o viteză de, pe data de, în data de, a
+at-after: -
+article: un, o, unui, unei
+each: fiecare, fiecărui, fiecărei
+percent: la sută, procente, procent, de procente, de la sută
+percent-before: -
+percent-of: -
+of-reversed: cu
+more-than: mai mult decât, peste
+less-than: mai puțin decât, sub
+modulo: modulo
+after: după
+before: înainte de, până la
+from: de la, din, de
+from-after: -
+ago: în urmă
+ago-before: acum
+ahead-before: peste, în, in
+ahead-after: mai târziu
+between: între
+and: și, si, şi
+until: până la, până pe, până în, la, până, sunt până la, mai sunt până la, au mai rămas până la, au rămas până la, rămân până la, mai sunt până în
+until-after: -
+out-of: -
+share: ce procent este, ce procent reprezintă, cât la sută este, cât la sută, ce procent
+share-of: ce procent din, cât la sută din
+share-after: -
+percent-change: variație procentuală, modificare procentuală, creștere procentuală, scădere procentuală
+rate: curs valutar, curs, cursul, curs BNR, cursul valutar, curs de schimb
+base: baza, în baza
+radix 16: hexazecimal, hexadecimal
+radix 2: binar
+radix 8: octal
+radix 10: zecimal
+roman: cifre romane, numere romane, cifră romană
+fraction: fracție, fracție ordinară, fractie, formă de fracție
+decimal-mark: virgulă
+# --- dates and times
+ordinal: -
+era: -
+now: acum, ora, ora actuală, ora exactă, ora locală, cât e ceasul, cât este ceasul, ce oră este, ce oră e, cât este ora, cât e ora, ce ora este acum, ceasul
+noon: prânz, la prânz, amiază, la amiază
+midnight: miezul nopții, la miezul nopții
+before-noon: dimineața, dimineață, a dimineții
+after-noon: după-amiaza, după-amiază, după amiaza, după amiază, seara, după masa, după-masa, diseară, deseară
+night: noaptea
+oclock: h, ore, fix
+oclock-before: la ora, ora, la orele, orele, la
+and-half: și jumătate, si jumatate, jumate, jumatate
+past-oclock: min, minute, de minute
+zone-before: ora din, ora de la, ora, ora locală din, ora locală a, la
+zone-after: -
+this: acest, această, aceasta, acesta, asta, ăsta
+next: viitor, viitoare, următor, următoare, următorul, următoarea
+last: trecut, trecută, precedent, precedentă
+place-ending: ei>a
+which-weekday: ziua săptămânii, ce zi a săptămânii este, ce zi a săptămânii, ce zi este, ce zi e, ce zi a fost, ce zi pică, ce zi
+which-weekday-today: data de azi, data de astăzi, ce zi este azi, ce zi e azi, ce dată este azi, ce zi este astăzi, în ce dată suntem
+zone-difference: diferența de fus orar între, diferența de fus orar, diferența de ore între, diferență de fus orar între, diferență de fus orar, diferența orară între
+place Washington D.C.: Washington
+place New York: New York, New York-ul
+place Bucharest: României, Bucureștiului, Bucureștilor
+place Chisinau: Chișinăului, Moldovei
+# --- arithmetic
+plus: plus, adunat cu
+minus: minus, scăzut cu, cu reducere de, cu o reducere de, cu discount de, redus cu, fără
+times: ori, înmulțit cu, înmulțite cu
+divided-by: împărțit la, împărțite la, împărțiți la, supra, împărțit
+to-the-power-of: la puterea, la puterea a, ridicat la
+exponent-after 2: la pătrat, pătrat, pătrați, pătrate, pătrată, patrați, p.
+exponent-after 3: la cub, cub, cubi, cubic, cubici, cubică, cubice
+exponent-before 2: -
+exponent-before 3: -
+dozen: duzină, duzini
+part 2: jumătate, jumătăți
+part 3: treime, treimi
+part 4: sfert, sferturi, pătrime, pătrimi
+letters-alone 3: k
+letters 6: M, mil, mil., mln
+letters 9: mld, mld., mrd
+letters 12: -
+number 1: o
+number 1.5: unu și jumătate, unu jumate
+number 100: sută, sute
+number 1000: mie, mii, de mii, mii de, de mii de, mia
+number 1000000: milion, milioane, de milioane, milioane de, milion de, mil, mil.
+number 1000000000: miliard, miliarde, de miliarde, miliarde de, miliard de, mld, mld.
+number 1000000000000: trilion, trilioane, trilioane de
+# --- functions; the international names are always known
+function sqrt: rădăcina pătrată din, rădăcina pătrată a lui, rădăcina pătrată, rădăcină pătrată din, rădăcină pătrată, radical din, radical de ordinul 2 din, radical, rădăcina din
+function cbrt: rădăcina cubică din, rădăcina cubică a lui, rădăcina cubică, rădăcină cubică din, radical de ordinul 3 din, radical de ordin 3 din, radical de ordinul trei din
+function sin: sinus din, sinus de, sinus
+function cos: cosinus din, cosinus de, cosinus
+function tan: tangentă din, tangentă de, tangentă, tangenta
+function ln: logaritm natural din, logaritm natural
+function log: logaritm din, logaritm zecimal din, logaritm
+function abs: valoarea absolută a lui, valoarea absolută, modul din, modul
+function average: media, media dintre, medie
+function sum: suma, sumă
+function min: minimul dintre, minim
+function max: maximul dintre, maxim
+function factorial: factorial de, factorial din
+function-after average: -
+function lcm: cel mai mic multiplu comun, cmmmc
+function gcd: cel mai mare divizor comun, cmmdc
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: factorial

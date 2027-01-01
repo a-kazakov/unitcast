@@ -1,0 +1,104 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 miles i km | 5 miles → kilometers
+hvor mange km er 5 miles | 5 miles → kilometers
+hvor mange kilometer er 5 engelske mil | 5 miles → kilometers
+1,80 m i fot | 1,80 meters → feet
+6 fot 2 tommer i cm | 6 feet + 2 inches → centimeters
+150 pund i kg | 150 pounds → kilograms
+2,5 kilo i pund | 2,5 kilograms → pounds
+3 hekto i gram | 3 hectograms → grams
+hvor mange ml er det i en kopp | 1 US cup → ml (mL)
+2 ss i ml | 2 US tablespoons → ml (mL)
+3 dl i ml | 3 deciliters → ml (mL)
+65 kvm i kvadratfot | 65 meters^2 → feet^2
+80 kvadratmeter i kvadratfot | 80 meters^2 → feet^2
+2 kubikkmeter i liter | 2 meters^3 → liters
+37 grader i fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+350 grader fahrenheit i celsius | 350 degrees Fahrenheit → degrees Celsius
+180 °C i °F | 180 degrees Celsius → degrees Fahrenheit
+500 kr i euro | 500 NOK → EUR
+100 dollar i kroner | 100 USD → kroner (NOK)
+20 pund i kroner | 20 GBP → kroner (NOK)
+200 svenske kroner i norske kroner | 200 SEK → NOK
+500 danske kr i norske kr | 500 DKK → NOK
+1 500 kr i euro | 1500 NOK → EUR
+femten hundre kroner i euro | 1500 NOK → EUR
+to millioner kroner i dollar | 2 000 000 NOK → dollar (USD)
+3,5 mill. kr i euro | 3 500 000 NOK → EUR
+halvannen million kroner i euro | 1 500 000 NOK → EUR
+20% av 500 | 20% × 500
+25 prosent av 240 kr | 25% × 240 NOK
+20% rabatt på 800 kr | 800 NOK − 20% × 800 NOK
+800 kr med 20% rabatt | 800 NOK − 20% × 800 NOK
+800 kr pluss 25% | 800 NOK + 25% × 800 NOK
+90 km i timen i m/s | 90 kilometers/hour → meters/second
+120 km/t i mph | 120 kilometers/hour → miles/hour
+250 kr i timen * 8 timer | 250 NOK/hour × 8 hours
+39 kr kiloen | 39 NOK/kilogram
+45000 kr i måneden i euro | 45 000 NOK/30 days → EUR/30 days
+240 km i 80 km/t | 240 kilometers ÷ 80 kilometers/hour
+1200 kr delt på 4 personer | 1200 NOK ÷ 4 people
+kl. 15:00 i Tokyo | December 30, 2026, 15:00 Luxembourg → Tokyo
+15:00 Tokyo tid | December 31, 2026, 15:00 Tokyo
+klokka 9:00 norsk tid i New York | December 30, 2026, 9:00 Oslo → New York
+hva er klokka i Tokyo | December 30, 2026, 19:00 Luxembourg → Tokyo
+hvor mye er klokken i New York | December 30, 2026, 19:00 Luxembourg → New York
+kva er klokka i London | December 30, 2026, 19:00 Luxembourg → London (December 30, 2026, 18:00 London, United Kingdom)
+i morgen kl. 15:00 | December 31, 2026, 15:00 Luxembourg
+på lørdag kl. 20:00 | January 2, 2027, 20:00 Luxembourg
+15. januar 2026 | January 15, 2026
+15.01.2026 | January 15, 2026
+17. mai | May 17, 2027
+om 3 dager | December 30, 2026 + 3 days
+for 3 dager siden | December 30, 2026 − 3 days
+for to veker sidan | December 30, 2026 − 2 weeks
+om en time | December 30, 2026, 19:00 Luxembourg + 1 hour
+neste mandag | January 4, 2027
+fra 9:00 til 17:30 | 17:30 − 9:00
+tjuefem ganger fire | 25 × 4
+hundre delt på fire | 100 ÷ 4
+4 ganger 5 meter | 4 × 5 meters
+3 ganger 250 kr | 3 × 250 NOK
+2 opphøyd i 10 | 2^10
+5 i andre | 5^2
+kvadratroten av 81 | sqrt(81)
+kubikkroten av 27 | cbrt(27)
+sinus til 30 grader | sin(30 degrees)
+halvannen time i minutter | 1,5 hours → minutes
+to og en halv time i minutter | (2 + 1 ÷ 2) hours → minutes
+en halvtime i sekunder | 0,5 hours → seconds
+tre kvarter i minutter | 45 minutes → minutes
+halvparten av 50 | 1 ÷ 2 × 50
+en tredjedel av 90 | 1 ÷ 3 × 90
+4 x 5 meter | 4 × 5 meters
+150 hk i kW | 150 metric horsepower → kilowatts
+6 liter på 100 km i mpg | 6 liters/100 kilometers → miles/US gallon
+2 t 45 min i minutter | 2 hours + 45 minutes → minutes
+200 W i 3 timer i kWh | 200 watts × 3 hours → kilowatt-hours
+kor mange km er 5 miles | 5 miles → kilometers
+to veker i dagar | 2 weeks → days
+hvor mange gram i et pund | 1 pound → grams
+hvor mange cm er en tomme | 1 inch → centimeters
+kr 100 i euro | 100 NOK → EUR
+kr 50 000 i dollar | 50 000 NOK → dollar (USD)
+10% på 200 kr | 10% × 200 NOK
+i kveld kl 20 | December 30, 2026, 20:00 Luxembourg
+5 mål i kvadratmeter | 5 decares → meters^2
+10 dekar i hektar | 10 decares → hectares
+tohundreogfemti kroner | 250 NOK
+hvor lenge er det til 1. juni | June 1, 2027 − December 30, 2026
+en time og et kvarter | 1 hour + 15 minutes
+femogtyve | 25
+hvor mange minutter er det i en time | 1 hour → minutes
+rabatt 20% på 80 | 80 − 20% × 80
+80 med 20% rabatt | 80 − 20% × 80
+5 kr 50 øre | 5 NOK + 50 Norwegian øre
+5 kroner og 50 øre | 5 NOK + 50 Norwegian øre
+fra kl. 18 til 6 | December 31, 2026, 6:00 Luxembourg − December 30, 2026, 18:00 Luxembourg
+fra kl. 17.00 til 8.00 | December 31, 2026, 8:00 Luxembourg − December 30, 2026, 17:00 Luxembourg
+hvor mange prosent er 20 av 80 | 20 ÷ 80 → %
+hvilken ukedag er 4. juli 2027 | July 4, 2027 → day of the week
+hvilken dag er det i dag | December 30, 2026 → day of the week
+dollar kurs | 1 USD
+2026 i romertall | 2026 → Roman numerals
+hvor mange dager er det i 2028 | January 1, 2029 − January 1, 2028 → days

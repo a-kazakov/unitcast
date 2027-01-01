@@ -1,0 +1,207 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 mil v km | 5 miles → kilometers
+5 mil na km | 5 miles → kilometers
+5 mil na kilometry | 5 miles → kilometers
+kolik km je 5 mil | 5 miles → kilometers
+kolik je 5 mil v km | 5 miles → kilometers
+kolik kilometru je 5 mil | 5 miles → kilometers
+převeď 5 mil na kilometry | 5 miles → kilometers
+1,80 m ve stopách | 1,80 meters → feet
+5 stop 3 palce v cm | 5 feet + 3 inches → centimeters
+5 stop a 3 palce v cm | 5 feet + 3 inches → centimeters
+80 m2 ve čtverečních stopách | 80 meters^2 → feet^2
+80 metrů čtverečních na stopy čtvereční | 80 meters^2 → feet^2
+5 metrů krychlových v litrech | 5 meters^3 → liters
+5 kubíků v litrech | 5 meters^3 → liters
+12 arů v m2 | 12 square decameters → meters^2
+2 hektary v m2 | 2 hectares → meters^2
+180 liber v kg | 180 pounds → kilograms
+180 liber na kila | 180 pounds → kilograms
+půl kila v gramech | (1 ÷ 2) kilograms → grams
+půl kilogramu v gramech | (1 ÷ 2) kilograms → grams
+20 deka v gramech | 20 decagrams → grams
+2 tuny v kg | 2 metric tons → kilograms
+5 metráků v kg | 5 quintals → kilograms
+250 gramů v uncích | 250 grams → ounces
+dvě stě padesát gramů v uncích | 250 grams → ounces
+2 deci v ml | 2 deciliters → ml (mL)
+3 lžíce v ml | 3 US tablespoons → ml (mL)
+1 hrnek v ml | 0,25 liters → ml (mL)
+100 eur v korunách | 100 EUR → CZK
+100 euro v Kč | 100 EUR → CZK
+100 eur na koruny | 100 EUR → koruny (CZK)
+100 dolarů v korunách | 100 USD → CZK
+100 dolarů na Kč | 100 USD → CZK
+100 usd czk | 100 USD → CZK
+20 liber v korunách | 20 GBP → CZK
+1500 Kč v eurech | 1500 CZK → EUR
+1500 kc na eura | 1500 CZK → EUR
+1 500 Kč na eura | 1500 CZK → EUR
+dva tisíce korun v eurech | 2000 CZK → EUR
+2 miliony korun v eurech | 2 000 000 CZK → EUR
+2 mil. Kč v eurech | 2 000 000 CZK → EUR
+půl milionu korun v eurech | (1 ÷ 2 × 1 000 000) CZK → EUR
+jeden a půl milionu korun v eurech | 1 500 000 CZK → EUR
+sto dvacet pět kilometrů v mílích | 125 kilometers → miles
+pětadvacet eur v korunách | 25 EUR → CZK
+1 234,56 € v Kč | 1234,56 EUR → CZK
+50 centů v korunách | 50 euro cents → CZK
+100 korun v zlotých | 100 CZK → PLN
+37 stupňů ve Fahrenheitech | 37 degrees Celsius → degrees Fahrenheit
+37 stupnu ve fahrenheitech | 37 degrees Celsius → degrees Fahrenheit
+350 stupňů Fahrenheita na Celsia | 350 degrees Fahrenheit → degrees Celsius
+180 °C na °F | 180 degrees Celsius → degrees Fahrenheit
+20 % z 500 | 20% × 500
+20% z 500 | 20% × 500
+20 procent z 500 | 20% × 500
+20% sleva z 800 Kč | 800 CZK − 20% × 800 CZK
+20% sleva na 800 Kč | 800 CZK − 20% × 800 CZK
+800 Kč se slevou 20 % | 800 CZK − 20% × 800 CZK
+800 Kč po slevě 20 % | 800 CZK − 20% × 800 CZK
+800 Kč minus 20 % | 800 CZK − 20% × 800 CZK
+800 Kč - 20% | 800 CZK − 20% × 800 CZK
+1000 Kč + 21 % | 1000 CZK + 21% × 1000 CZK
+130 km/h v m/s | 130 kilometers/hour → meters/second
+100 km za hodinu v m/s | 100 kilometers/hour → meters/second
+35 Kč za kilo | 35 CZK/kilogram
+35 Kč/kg * 300 g | 35 CZK/kilogram × 300 grams
+40 000 Kč za měsíc v eurech za rok | 40 000 CZK/30 days → EUR/365 days (EUR/yr)
+240 km rychlostí 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+240 km při 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+5 kg po 35 Kč za kg | 5 kilograms × 35 CZK/kilogram
+100 km za 2 hodiny | 100 kilometers ÷ 2 hours
+1000 Kč na 5 lidí | 1000 CZK ÷ 5 people
+1000 Kč děleno 5 | 1000 CZK ÷ 5
+100 koní v kW | 100 metric horsepower → kilowatts
+2,5 hodiny v minutách | 2,5 hours → minutes
+dvě a půl hodiny v minutách | (2 + 1 ÷ 2) hours → minutes
+půl hodiny v minutách | (1 ÷ 2) hours → minutes
+čtvrt hodiny v minutách | (1 ÷ 4) hours → minutes
+tři čtvrtě hodiny v minutách | (3 ÷ 4) hours → minutes
+1 hodina 20 minut v sekundách | 1 hour + 20 minutes → seconds
+2 dny v hodinách | 2 days → hours
+15:00 tokijského času | December 31, 2026, 15:00 Tokyo
+15:00 pražského času v New Yorku | December 30, 2026, 15:00 Prague → New York
+15:00 v Tokiu | December 30, 2026, 15:00 Luxembourg → Tokyo
+kolik je hodin v Tokiu | December 30, 2026, 19:00 Luxembourg → Tokyo
+kolik je teď hodin v New Yorku | December 30, 2026, 19:00 Luxembourg → New York
+kolik je hodin v Londýně | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
+čas v Nairobi | December 30, 2026, 19:00 Luxembourg → Nairobi
+aktuální čas v Pekingu | December 30, 2026, 19:00 Luxembourg → Beijing
+9 ráno v Londýně | December 30, 2026, 9:00 Luxembourg → London, United Kingdom
+9 hodin ráno v Paříži | December 30, 2026, 9:00 Luxembourg → Paris
+3 odpoledne | December 30, 2026, 15:00 Luxembourg
+ve 3 odpoledne | December 30, 2026, 15:00 Luxembourg
+ve tři odpoledne | December 30, 2026, 15:00 Luxembourg
+v 15 h v Praze | December 30, 2026, 15:00 Luxembourg → Prague
+zítra v 15:00 | December 31, 2026, 15:00 Luxembourg
+v pátek ve 20:00 | January 1, 2027, 20:00 Luxembourg
+příští pondělí | January 4, 2027
+15. ledna 2026 | January 15, 2026
+15.1.2026 | January 15, 2026
+1. května | May 1, 2027
+za 3 dny | December 30, 2026 + 3 days
+před 3 dny | December 30, 2026 − 3 days
+za týden | December 30, 2026 + 1 week
+před dvěma týdny | December 30, 2026 − 2 weeks
+za hodinu | December 30, 2026, 19:00 Luxembourg + 1 hour
+za 2 hodiny | December 30, 2026, 19:00 Luxembourg + 2 hours
+3 dny zpátky | December 30, 2026 − 3 days
+od 9:00 do 17:30 | 17:30 − 9:00
+od 1. ledna do 15. března | March 15, 2027 − January 1, 2027
+deset krát tři plus dva | 10 × 3 + 2
+100 děleno 4 | 100 ÷ 4
+5 na druhou | 5^2
+odmocnina z 16 | sqrt(16)
+druhá odmocnina z 16 | sqrt(16)
+třetí odmocnina z 27 | cbrt(27)
+sinus 30 stupňů | sin(30 degrees)
+polovina z 50 | 1 ÷ 2 × 50
+třetina z 90 | 1 ÷ 3 × 90
+5 faktoriál | factorial(5)
+4 x 5 metrů | 4 × 5 meters
+255 binárně | 255 → base 2
+26,2 mil v km | 26,2 miles → kilometers
+2 mil Kč v eurech | 2 000 000 CZK → EUR
+5 mil. eur v korunách | 5 000 000 EUR → CZK
+kolik eur je 1000 Kč | 1000 CZK → EUR
+kolik je hodin v Bratislavě | December 30, 2026, 19:00 Luxembourg → Bratislava
+kolik je hodin v Brně | December 30, 2026, 19:00 Luxembourg → Brno
+kolik je hodin ve Vídni | December 30, 2026, 19:00 Luxembourg → Vienna
+kolik je hodin ve Varšavě | December 30, 2026, 19:00 Luxembourg → Warsaw
+kolik je hodin v Los Angeles | December 30, 2026, 19:00 Luxembourg → Los Angeles
+kolik je hodin v Chicagu | December 30, 2026, 19:00 Luxembourg → Chicago
+kolik je hodin v Aténách | December 30, 2026, 19:00 Luxembourg → Athens, Greece
+kolik je hodin v Mnichově | December 30, 2026, 19:00 Luxembourg → Munich
+kolik je hodin v Ženevě | December 30, 2026, 19:00 Luxembourg → Geneva
+kolik je hodin v San Franciscu | December 30, 2026, 19:00 Luxembourg → San Francisco
+18:00 pařížského času | December 30, 2026, 18:00 Paris
+v osm večer | December 30, 2026, 20:00 Luxembourg
+zitra v 8 rano | December 31, 2026, 8:00 Luxembourg
+ctvrt hodiny v minutach | (1 ÷ 4) hours → minutes
+1,5 metru ve stopách | 1,5 meters → feet
+sin(30 stupňů) | sin(30 degrees)
+500 kcal na 100 g | 500 kilocalories ÷ 100 grams
+za čtvrt hodiny | December 30, 2026, 19:00 Luxembourg + (1 ÷ 4) hours
+200 Kč na osobu * 4 osoby | 200 CZK/person × 4 people
+12,5 % z 1 200 Kč | 12,5% × 1200 CZK
+kolik gramů má libra | 1 pound → grams
+kolik gramů je libra | 1 pound → grams
+kolik ml má hrnek | 0,25 liters → ml (mL)
+2 čtvereční metry | 2 meters^2
+kolik metrů je míle | 1 mile → meters
+35 Kč kilo | 35 CZK/kilogram
+120 Kč za 6 ks | 120 CZK ÷ 6 pieces
+50 km v hodině | 50 kilometers/hour
+v 15 h v Tokiu | December 30, 2026, 15:00 Luxembourg → Tokyo
+8 hodin po 200 Kč za hodinu | 8 hours × 200 CZK/hour
+kolik cm má palec | 1 inch → centimeters
+kolik gramů je v libře | 1 pound → grams
+od 9 do 17 hodin | 17:00 − 9:00
+17 hodin | 17 hours
+od 9:00 do 17 hodin | 17:00 − 9:00
+od 9 do 17 h | 17:00 − 9:00
+17 hodin v Tokiu | December 30, 2026, 17:00 Luxembourg → Tokyo
+týden v hodinách | 1 week → hours
+24. 12. | December 24, 2027
+půl 8 večer | December 30, 2026, 19:30 Luxembourg
+kolik dní zbývá do 1. června | June 1, 2027 − December 30, 2026 → days
+kolik hodin od 9:30 do 17:15 | 17:15 − 9:30 → hours
+mezi 1. březnem a 15. květnem | May 15, 2027 − March 1, 2027
+kolik je minut v hodině | 1 hour → minutes
+kolik je gramů v kilogramu | 1 kilogram → grams
+kolik je 5 liber v kg | 5 pounds → kilograms
+kolik minut je hodina | 1 hour → minutes
+od 9:00 do 00 | December 31, 2026, 0:00 Luxembourg − December 30, 2026, 9:00 Luxembourg
+kolik je hodina v minutách | 1 hour → minutes
+kolik je kilogram v gramech | 1 kilogram → grams
+kolik je dolar v korunách | 1 USD → CZK
+kolik je euro v korunách | 1 EUR → CZK
+kolik je korun v dolaru | 1 USD → korun (CZK)
+kolik je metr krychlový v litrech | 1 meter^3 → liters
+kolik je kilometr čtvereční v hektarech | 1 kilometer^2 → hectares
+kolik je metrů čtverečních v hektaru | 1 hectare → meters^2
+kolik je euro v dolaru | 1 USD → EUR
+kolik minut je v hodině | 1 hour → minutes
+sleva 20% z 80 | 80 − 20% × 80
+sleva 20% na 80 | 80 − 20% × 80
+80 se slevou 20% | 80 − 20% × 80
+5 Kč 50 haléřů | 5 CZK + 50 halers
+kolik procent je 20 z 80 | 20 ÷ 80 → %
+jaký den je 4. července 2027 | July 4, 2027 → day of the week
+jaký je dnes den | December 30, 2026 → day of the week
+kurz dolaru | 1 USD
+2026 římskými číslicemi | 2026 → Roman numerals
+kolik dní má rok 2028 | January 1, 2029 − January 1, 2028 → days
+5 éček v Kč | 5 EUR → CZK
+1 kW ve wattech | 1 kilowatt → watts
+5 mil. Kč | 5 000 000 CZK
+3 m na 4 m | 3 meters × 4 meters
+4 hodiny za 100 Kč za hodinu | 4 hours × 100 CZK/hour
+kolik je teď hodin v Karlových Varech | December 30, 2026, 19:00 Luxembourg → Karlovy Vary
+kolik gramů je v karátu | 1 carat → grams
+kolik litrů je v barelu | 1 oil barrel → liters
+3 kg za den v gramech za hodinu | 3 kilograms/day → grams/hour
+60 Hz v ms | 60 hertz → ms (ms)
+100 Kč za hodinu v dolarech | 100 CZK/hour → USD/hour
+20 ms v Hz | 20 milliseconds → hertz

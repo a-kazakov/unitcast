@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">be</string>
+
+    <string name="query">Запыт</string>
+    <string name="query_hint">Перавесці або падлічыць</string>
+    <string name="clear">Сцерці</string>
+    <string name="more_options">Больш налад</string>
+    <string name="copy">Капіяваць</string>
+    <string name="copied">Скапіявана</string>
+    <string name="copy_ways">Спосабы капіявання</string>
+    <string name="copy_number">Толькі лік</string>
+    <string name="copy_exact">Дакладнае значэнне</string>
+    <string name="copy_with_units">Лік з адзінкамі</string>
+    <string name="copy_formatted">З фарматаваннем</string>
+    <string name="copy_iso_utc">ISO 8601 у UTC</string>
+    <string name="copy_decimals">10 знакаў пасля коскі</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s лічба</item>
+        <item quantity="few">%1$s лічбы</item>
+        <item quantity="many">%1$s лічбаў</item>
+        <item quantity="other">%1$s лічбы</item>
+    </plurals>
+    <string name="exact_value">Дакладнае значэнне: %1$s</string>
+    <string name="approximately">Прыблізна %1$s</string>
+    <string name="history">Гісторыя</string>
+    <string name="no_history">Тут зʼявяцца вашы запыты</string>
+    <string name="back">Назад</string>
+    <string name="clear_history">Ачысціць</string>
+    <string name="history_cleared">Гісторыя ачышчана</string>
+    <string name="undo">Адрабіць</string>
+    <string name="use_again">Выкарыстаць зноў</string>
+    <string name="rates_of">Курсы на\n%1$s</string>
+    <string name="unix_time">Час Unix</string>
+
+    <string name="how_it_works">Напішыце звычайнымі словамі, што перавесці або падлічыць.</string>
+    <string name="try_this">Напрыклад:</string>
+    <string-array name="examples">
+        <item>100 $</item>
+        <item>6 футаў у см</item>
+        <item>95 °F</item>
+        <item>зніжка 20% на 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Варшава</item>
+    </string-array>
+
+    <string name="unfinished">Запыт не скончаны</string>
+    <string name="unknown_word">Невядомае слова</string>
+    <string name="invalid_number">Гэта не лік і не дата</string>
+    <string name="missing_operator">Тут не хапае знака дзеяння</string>
+    <string name="syntax">Гэта сюды не падыходзіць</string>
+    <string name="incompatible_units">Гэтыя адзінкі не спалучаюцца</string>
+    <string name="too_complex">Запыт занадта доўгі</string>
+    <string name="undefined">Не вызначана</string>
+    <string name="out_of_domain">Для гэтага значэння няма выніку</string>
+    <string name="too_large">Лік занадта вялікі</string>
+    <string name="missing_rate">Няма курсу для гэтай валюты</string>
+    <string name="internal_failure">Не ўдалося выканаць разлік</string>
+
+    <string name="settings">Налады</string>
+    <string name="languages">Мовы</string>
+    <string name="languages_explained">Парадак уплывае на выбар адзінак па змаўчанні.</string>
+    <string name="add_language">Дадаць мову</string>
+    <string name="search_language">Пошук</string>
+    <string name="no_such_language">Такой мовы няма</string>
+    <string name="remove_language">Выдаліць: %1$s</string>
+    <string name="move_up">Перамясціць вышэй</string>
+    <string name="move_down">Перамясціць ніжэй</string>
+    <string name="exchange_rates">Курсы валют</string>
+    <string name="update_rates">Абнавіць курсы валют</string>
+    <string name="rates_updated">Курсы валют абноўлены</string>
+    <string name="rates_unchanged">Курсы валют не змяніліся</string>
+    <string name="rates_not_updated">Не ўдалося абнавіць курсы валют</string>
+    <string name="version">Версія</string>
+
+    <string name="about">Пра праграму</string>
+    <string name="source_code">Зыходны код</string>
+    <string name="privacy_policy">Палітыка прыватнасці</string>
+    <string name="licences">Ліцэнзіі</string>
+    <string name="data_and_libraries">Даныя і бібліятэкі</string>
+    <string name="places">Гарады і краіны</string>
+    <string name="names_of_units">Назвы адзінак і дат</string>
+    <string name="libraries">Бібліятэкі</string>
+</resources>

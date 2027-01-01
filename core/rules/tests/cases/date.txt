@@ -1,0 +1,62 @@
+Primo 5, 2027	Primo 5, 2027
+Primo 5 2027	Primo 5, 2027
+primo 5	Primo 5, 2027
+Dudeka 29	Dudeka 29, 2026
+Dudeka 28	Dudeka 28, 2027
+Dua 29	Dua 29, 2028
+1/31/2027	Primo 31, 2027
+2027-01-31	Primo 31, 2027
+1 / 31 / 2027	1 ÷ 31 ÷ 2027
+2027 - 01 - 31	2027 − 01 − 31
+2027-1-31	2027 − 1 − 31
+today	Dudeka 29, 2026
+tomorrow	Dudeka 30, 2026
+yesterday	Dudeka 28, 2026
+mard	Dudeka 29, 2026
+lun	Primo 4, 2027
+this lun	Dudeka 28, 2026
+next lun	Primo 4, 2027
+last dim	Dudeka 27, 2026
+next ven	Primo 8, 2027
+Primo 5, 2027, 3:15 late	Primo 5, 2027, 3:15 late home
+Primo 5 15:15	Primo 5, 2027, 3:15 late home
+tomorrow, noon	Dudeka 30, 2026, 12:00 late home
+Primo 5, 2027, 3:15 late far away	Primo 5, 2027, 3:15 late far away
+2027-01-31T10:00:00Z	Primo 31, 2027, 10:00 early middle
+2027-01-31T10:00	Primo 31, 2027, 10:00 early home
+2027-01-31 10:00+05:30	Primo 31, 2027, 10:00 early middle+05:30
+2027-01-31T10:00:05.25-03:00	Primo 31, 2027, 10:00:05 early middle-03:00
+Dua 30	InvalidNumber: Dua 30
+Dua 29, 2027	InvalidNumber: Dua 29, 2027
+13/1/2027	InvalidNumber: 13/1/2027
+2027-02-30T10:00:00Z	InvalidNumber: 2027-02-30T10:00:00Z
+2027-02-28T25:00:00+01:00	InvalidNumber: 2027-02-28T25:00:00+01:00
+2027-02-28T10:00+19:00	InvalidNumber: 2027-02-28T10:00+19:00
+Primo 5 at 25:00	InvalidNumber: 25:00
+tomorrow 25:00	InvalidNumber: tomorrow 25:00
+Primo 5, 2027, 9:60	InvalidNumber: Primo 5, 2027, 9:60
+tomorrow horo 25:00	InvalidNumber: tomorrow horo 25:00
+Primo 5 - today	Primo 5, 2027 − Dudeka 29, 2026
+today + 3 zorks	Dudeka 29, 2026 + 3 zorks
+3 zorks + today	Dudeka 29, 2026 + 3 zorks
+today - 3 zorks	Dudeka 29, 2026 − 3 zorks
+today + tomorrow	IncompatibleUnits: today + tomorrow
+today * 2	IncompatibleUnits: today * 2
+today + 3 blips	IncompatibleUnits: today + 3 blips
+3 zorks - today	IncompatibleUnits: 3 zorks - today
+-today	IncompatibleUnits: -today
+today^2	IncompatibleUnits: today^2
+maximum(today, tomorrow)	IncompatibleUnits: maximum(today, tomorrow)
+next	Syntax: next
+Primo	Syntax: Primo
+next Primo 5	Syntax: next
+5 Primo	Primo 5, 2027
+5 Primo 2028	Primo 5, 2028
+5ono of Primo	Primo 5, 2027
+5. Primo	Primo 5, 2027
+Primo 5.	Primo 5, 2027
+5. Primo 2028.	Primo 5, 2028
+Primo 5ono, 2028	Primo 5, 2028
+noon tomorrow	Dudeka 30, 2026, 12:00 late home
+3:15 late far away Primo 5	Primo 5, 2027, 3:15 late far away
+15:15 mard	Dudeka 29, 2026, 3:15 late home

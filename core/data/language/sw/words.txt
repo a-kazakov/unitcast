@@ -1,0 +1,330 @@
+# The Swahili words. The header of ../common/words.txt explains the lines.
+silent: ngapi, ni ngapi, ni kiasi gani, kiasi gani, bei gani, je, badilisha, badili, geuza, kokotoa, hesabu, tafadhali, ni sawa na ngapi, tarehe, mshahara, mshahara wa, takriban, karibu, kama, zote, kiwango cha, thamani ya, bei ya, ni, kiwango cha ubadilishaji, kiwango cha kubadilisha fedha, bei
+# --- words of rules
+per: kwa, kwa kila, kila, kwa kila mmoja
+per-after: -
+how-many: -
+for: kwa, kwa muda wa, kwa ajili ya
+for-after: -
+over: katika kipindi cha
+in: katika, kwenye, ndani ya, ni, kuna, ina, zina, ni sawa na, sawa na, kwa, huko, mjini, hapa
+to: kwa, hadi, kuwa, kwenda, kwenda kwa, iwe, ziwe, kwenda kwenye
+into: -
+of: ya, za, wa, la, cha, vya
+of-after: -
+on: -
+off: punguzo kwa, punguzo kwenye, punguzo la bei ya
+percent-off: kwa, kwa bei ya
+off-after: punguzo
+off-before: punguzo la, punguzo
+by: kwa, mara
+choose: -
+at: saa ya, kwa, kwa bei ya, kwa kasi ya, kwa mwendo wa, kwa mwendokasi wa, tarehe, siku ya, mnamo, majira ya
+at-after: -
+article: -
+each: kila, kila moja
+percent: asilimia
+percent-before: asilimia
+percent-of: -
+of-reversed: -
+more-than: zaidi ya
+less-than: chini ya, pungufu ya
+modulo: baki ya kugawanya kwa, mod
+after: baada ya
+before: kabla ya
+from: kutoka, kuanzia, tangu, toka, siku ngapi kutoka, siku ngapi tangu, ni siku ngapi kutoka
+from-after: -
+ago: iliyopita, zilizopita, uliopita, yaliyopita, nyuma, zilizopita tangu sasa
+ago-before: -
+ahead-before: baada ya, ndani ya
+ahead-after: zijazo, ijayo, ujao, yajayo
+between: kati ya
+and: na
+until: hadi, mpaka
+until-after: -
+out-of: -
+share: ni asilimia ngapi, asilimia ngapi
+share-of: ni asilimia ngapi ya, asilimia ngapi ya
+share-after: -
+percent-change: mabadiliko ya asilimia
+rate: kiwango cha ubadilishaji, kiwango cha kubadilisha fedha, bei
+base: msingi, msingi wa
+radix 16: heksadesimali
+radix 2: jozi, binari
+radix 8: oktali
+radix 10: desimali
+roman: nambari za Kirumi, namba za Kirumi, Kirumi
+fraction: sehemu
+decimal-mark: nukta, pointi
+# --- dates and times
+ordinal: -
+era: -
+now: sasa, sasa hivi, saa ngapi, ni saa ngapi, saa ngapi sasa, sasa ni saa ngapi, sasa hivi ni saa ngapi, muda, muda wa sasa, wakati wa sasa, muda wa, saa ngapi hapa
+noon: adhuhuri, sita mchana, 6 mchana, 12 mchana
+midnight: usiku wa manane, sita usiku, 6 usiku, sita za usiku
+before-noon: asubuhi, alfajiri, ya asubuhi, za asubuhi
+after-noon: mchana, jioni, alasiri, ya mchana, ya jioni, za mchana, za jioni
+night: usiku, ya usiku, za usiku
+oclock: -
+oclock-before: -
+oclock-before 6: saa
+and-half: na nusu
+past-oclock: dakika
+zone-before: saa za, kwa saa za, majira ya, kwa majira ya, wakati wa
+zone-after: -
+this: hii, huu, hili
+next: ijayo, ujao, lijalo
+last: iliyopita, uliopita, lililopita
+place-ending: -
+which-weekday: siku ya wiki, ni siku gani, siku gani, siku gani ya wiki
+which-weekday-today: tarehe ya leo, leo ni siku gani, leo ni tarehe ngapi, leo tarehe ngapi
+zone-difference: tofauti ya saa kati ya, tofauti ya saa, tofauti ya wakati kati ya, tofauti ya muda kati ya
+place Washington D.C.: Washington
+place London: Uingereza
+place Dar es Salaam: Dar es Salaam, Dar
+place Mecca: Maka, Makka
+place New York: New York, Marekani
+# --- arithmetic
+plus: jumlisha, kujumlisha, ongeza, ukijumlisha, jumlisha na
+minus: toa, kutoa, ukitoa, ondoa, punguza, pungufu, hasi, kwa punguzo la, lenye punguzo la, toa punguzo la
+times: mara, zidisha kwa, zidisha, kuzidisha kwa, kuzidisha, ukizidisha kwa
+divided-by: gawanya kwa, gawanya, kugawanya kwa, gawa kwa, ukigawanya kwa, kugawa kwa, gawa
+to-the-power-of: kipeo cha, kwa kipeo cha, kipeo
+exponent-after 2: mraba, za mraba, ya mraba, kipeo cha pili
+exponent-after 3: za ujazo, ya ujazo, ujazo, mchemraba, za mchemraba, kipeo cha tatu
+exponent-before 2: -
+exponent-before 3: -
+dozen: dazeni, darzeni
+part 2: nusu, nusu ya
+part 3: theluthi, thuluthi
+part 1.5: theluthi mbili, thuluthi mbili
+part 4: robo, robo ya
+letters-alone 3: k
+letters 6: m
+letters 9: b
+letters 12: t
+number 1: mmoja, kimoja, moja, limoja, mamoja
+number 0.75: robo tatu, robo tatu ya
+number 100: mia
+number 1000: elfu, elfu moja
+number 1000000: milioni, milioni moja
+number 1000000000: bilioni, bilioni moja
+number 1000000000000: trilioni, trilioni moja
+number 2000: elfu mbili, elfu 2
+number 3000: elfu tatu, elfu 3
+number 4000: elfu nne, elfu 4
+number 5000: elfu tano, elfu 5
+number 6000: elfu sita, elfu 6
+number 7000: elfu saba, elfu 7
+number 8000: elfu nane, elfu 8
+number 9000: elfu tisa, elfu 9
+number 10000: elfu kumi, elfu 10
+number 11000: elfu kumi na moja, elfu 11
+number 12000: elfu kumi na mbili, elfu 12
+number 13000: elfu kumi na tatu, elfu 13
+number 14000: elfu kumi na nne, elfu 14
+number 15000: elfu kumi na tano, elfu 15
+number 16000: elfu kumi na sita, elfu 16
+number 17000: elfu kumi na saba, elfu 17
+number 18000: elfu kumi na nane, elfu 18
+number 19000: elfu kumi na tisa, elfu 19
+number 20000: elfu ishirini, elfu 20
+number 21000: elfu ishirini na moja, elfu 21
+number 22000: elfu ishirini na mbili, elfu 22
+number 23000: elfu ishirini na tatu, elfu 23
+number 24000: elfu ishirini na nne, elfu 24
+number 25000: elfu ishirini na tano, elfu 25
+number 26000: elfu ishirini na sita, elfu 26
+number 27000: elfu ishirini na saba, elfu 27
+number 28000: elfu ishirini na nane, elfu 28
+number 29000: elfu ishirini na tisa, elfu 29
+number 30000: elfu thelathini, elfu 30
+number 31000: elfu thelathini na moja, elfu 31
+number 32000: elfu thelathini na mbili, elfu 32
+number 33000: elfu thelathini na tatu, elfu 33
+number 34000: elfu thelathini na nne, elfu 34
+number 35000: elfu thelathini na tano, elfu 35
+number 36000: elfu thelathini na sita, elfu 36
+number 37000: elfu thelathini na saba, elfu 37
+number 38000: elfu thelathini na nane, elfu 38
+number 39000: elfu thelathini na tisa, elfu 39
+number 40000: elfu arobaini, elfu 40
+number 41000: elfu arobaini na moja, elfu 41
+number 42000: elfu arobaini na mbili, elfu 42
+number 43000: elfu arobaini na tatu, elfu 43
+number 44000: elfu arobaini na nne, elfu 44
+number 45000: elfu arobaini na tano, elfu 45
+number 46000: elfu arobaini na sita, elfu 46
+number 47000: elfu arobaini na saba, elfu 47
+number 48000: elfu arobaini na nane, elfu 48
+number 49000: elfu arobaini na tisa, elfu 49
+number 50000: elfu hamsini, elfu 50
+number 51000: elfu hamsini na moja, elfu 51
+number 52000: elfu hamsini na mbili, elfu 52
+number 53000: elfu hamsini na tatu, elfu 53
+number 54000: elfu hamsini na nne, elfu 54
+number 55000: elfu hamsini na tano, elfu 55
+number 56000: elfu hamsini na sita, elfu 56
+number 57000: elfu hamsini na saba, elfu 57
+number 58000: elfu hamsini na nane, elfu 58
+number 59000: elfu hamsini na tisa, elfu 59
+number 60000: elfu sitini, elfu 60
+number 61000: elfu sitini na moja, elfu 61
+number 62000: elfu sitini na mbili, elfu 62
+number 63000: elfu sitini na tatu, elfu 63
+number 64000: elfu sitini na nne, elfu 64
+number 65000: elfu sitini na tano, elfu 65
+number 66000: elfu sitini na sita, elfu 66
+number 67000: elfu sitini na saba, elfu 67
+number 68000: elfu sitini na nane, elfu 68
+number 69000: elfu sitini na tisa, elfu 69
+number 70000: elfu sabini, elfu 70
+number 71000: elfu sabini na moja, elfu 71
+number 72000: elfu sabini na mbili, elfu 72
+number 73000: elfu sabini na tatu, elfu 73
+number 74000: elfu sabini na nne, elfu 74
+number 75000: elfu sabini na tano, elfu 75
+number 76000: elfu sabini na sita, elfu 76
+number 77000: elfu sabini na saba, elfu 77
+number 78000: elfu sabini na nane, elfu 78
+number 79000: elfu sabini na tisa, elfu 79
+number 80000: elfu themanini, elfu 80
+number 81000: elfu themanini na moja, elfu 81
+number 82000: elfu themanini na mbili, elfu 82
+number 83000: elfu themanini na tatu, elfu 83
+number 84000: elfu themanini na nne, elfu 84
+number 85000: elfu themanini na tano, elfu 85
+number 86000: elfu themanini na sita, elfu 86
+number 87000: elfu themanini na saba, elfu 87
+number 88000: elfu themanini na nane, elfu 88
+number 89000: elfu themanini na tisa, elfu 89
+number 90000: elfu tisini, elfu 90
+number 91000: elfu tisini na moja, elfu 91
+number 92000: elfu tisini na mbili, elfu 92
+number 93000: elfu tisini na tatu, elfu 93
+number 94000: elfu tisini na nne, elfu 94
+number 95000: elfu tisini na tano, elfu 95
+number 96000: elfu tisini na sita, elfu 96
+number 97000: elfu tisini na saba, elfu 97
+number 98000: elfu tisini na nane, elfu 98
+number 99000: elfu tisini na tisa, elfu 99
+number 100000: elfu mia moja, elfu 100, laki moja, laki 1
+number 200000: elfu mia mbili, elfu 200, laki mbili, laki 2
+number 300000: elfu mia tatu, elfu 300, laki tatu, laki 3
+number 400000: elfu mia nne, elfu 400, laki nne, laki 4
+number 500000: elfu mia tano, elfu 500, laki tano, laki 5
+number 600000: elfu mia sita, elfu 600, laki sita, laki 6
+number 700000: elfu mia saba, elfu 700, laki saba, laki 7
+number 800000: elfu mia nane, elfu 800, laki nane, laki 8
+number 900000: elfu mia tisa, elfu 900, laki tisa, laki 9
+number 2000000: milioni mbili, milioni 2
+number 3000000: milioni tatu, milioni 3
+number 4000000: milioni nne, milioni 4
+number 5000000: milioni tano, milioni 5
+number 6000000: milioni sita, milioni 6
+number 7000000: milioni saba, milioni 7
+number 8000000: milioni nane, milioni 8
+number 9000000: milioni tisa, milioni 9
+number 10000000: milioni kumi, milioni 10
+number 11000000: milioni kumi na moja, milioni 11
+number 12000000: milioni kumi na mbili, milioni 12
+number 13000000: milioni kumi na tatu, milioni 13
+number 14000000: milioni kumi na nne, milioni 14
+number 15000000: milioni kumi na tano, milioni 15
+number 16000000: milioni kumi na sita, milioni 16
+number 17000000: milioni kumi na saba, milioni 17
+number 18000000: milioni kumi na nane, milioni 18
+number 19000000: milioni kumi na tisa, milioni 19
+number 20000000: milioni ishirini, milioni 20
+number 25000000: milioni ishirini na tano, milioni 25
+number 30000000: milioni thelathini, milioni 30
+number 40000000: milioni arobaini, milioni 40
+number 50000000: milioni hamsini, milioni 50
+number 60000000: milioni sitini, milioni 60
+number 70000000: milioni sabini, milioni 70
+number 80000000: milioni themanini, milioni 80
+number 90000000: milioni tisini, milioni 90
+number 100000000: milioni mia moja, milioni 100
+number 200000000: milioni mia mbili, milioni 200
+number 300000000: milioni mia tatu, milioni 300
+number 400000000: milioni mia nne, milioni 400
+number 500000000: milioni mia tano, milioni 500
+number 600000000: milioni mia sita, milioni 600
+number 700000000: milioni mia saba, milioni 700
+number 800000000: milioni mia nane, milioni 800
+number 900000000: milioni mia tisa, milioni 900
+number 2000000000: bilioni mbili, bilioni 2
+number 3000000000: bilioni tatu, bilioni 3
+number 4000000000: bilioni nne, bilioni 4
+number 5000000000: bilioni tano, bilioni 5
+number 6000000000: bilioni sita, bilioni 6
+number 7000000000: bilioni saba, bilioni 7
+number 8000000000: bilioni nane, bilioni 8
+number 9000000000: bilioni tisa, bilioni 9
+number 10000000000: bilioni kumi, bilioni 10
+number 20000000000: bilioni ishirini, bilioni 20
+number 50000000000: bilioni hamsini, bilioni 50
+number 100000000000: bilioni mia moja, bilioni 100
+# --- functions; the international names are always known
+function sqrt: kipeuo cha pili cha, kipeuo cha pili, kipeuo cha 2 cha, kipeuo cha, kipeuo, kipeo cha pili cha
+function cbrt: kipeuo cha tatu cha, kipeuo cha tatu, kipeuo cha 3 cha
+function sin: sini
+function cos: kosini
+function tan: tanjiti
+function ln: logi asilia, logi asili
+function log: logi, logi ya
+function abs: thamani kamili, thamani halisi
+function average: wastani wa, wastani
+function sum: jumla ya, jumla
+function min: kiwango cha chini cha, ndogo zaidi ya
+function max: kiwango cha juu cha, kubwa zaidi ya
+function factorial: faktoria ya, faktoria
+function-after average: -
+function lcm: kigawe kidogo cha shirika cha, kigawe kidogo cha shirika
+function gcd: kigawo kikubwa cha shirika cha, kigawo kikubwa cha shirika
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: faktoria
+number 2500: elfu mbili na nusu
+number 3500: elfu tatu na nusu
+number 4500: elfu nne na nusu
+number 5500: elfu tano na nusu
+number 6500: elfu sita na nusu
+number 7500: elfu saba na nusu
+number 8500: elfu nane na nusu
+number 9500: elfu tisa na nusu
+number 10500: elfu kumi na nusu
+number 2500000: milioni mbili na nusu
+number 3500000: milioni tatu na nusu
+number 4500000: milioni nne na nusu
+number 5500000: milioni tano na nusu
+number 6500000: milioni sita na nusu
+number 7500000: milioni saba na nusu
+number 8500000: milioni nane na nusu
+number 9500000: milioni tisa na nusu
+number 10500000: milioni kumi na nusu
+number 2500000000: bilioni mbili na nusu
+number 3500000000: bilioni tatu na nusu
+number 4500000000: bilioni nne na nusu
+number 5500000000: bilioni tano na nusu
+number 6500000000: bilioni sita na nusu
+number 7500000000: bilioni saba na nusu
+number 8500000000: bilioni nane na nusu
+number 9500000000: bilioni tisa na nusu
+number 10500000000: bilioni kumi na nusu
+number 2: wawili, mawili, miwili, viwili
+number 3: watatu, matatu, mitatu, vitatu
+number 4: wanne, manne, minne, vinne
+number 5: watano, matano, mitano, vitano
+number 8: wanane, manane, minane, vinane
+from-today 2: keshokutwa
+number 12: dazeni moja, dazeni 1
+number 24: dazeni mbili, dazeni 2
+number 36: dazeni tatu, dazeni 3
+number 48: dazeni nne, dazeni 4
+number 60: dazeni tano, dazeni 5
+number 72: dazeni sita, dazeni 6
+number 84: dazeni saba, dazeni 7
+number 96: dazeni nane, dazeni 8
+number 108: dazeni tisa, dazeni 9
+number 120: dazeni kumi, dazeni 10

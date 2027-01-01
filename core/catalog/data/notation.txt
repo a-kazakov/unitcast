@@ -1,0 +1,5 @@
+exponents e E
+radix x 16
+radix b 2
+radix o 8
+ignored = ?

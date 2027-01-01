@@ -1,0 +1,176 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 μίλια σε χλμ | 5 miles → kilometers
+5 μίλια σε χιλιόμετρα | 5 miles → kilometers
+5 μιλια σε km | 5 miles → kilometers
+πόσα χιλιόμετρα είναι 5 μίλια | 5 miles → kilometers
+πόσα χλμ είναι τα 5 μίλια | 5 miles → kilometers
+1,80 μ. σε πόδια | 1,80 meters → feet
+1,80 m σε πόδια | 1,80 meters → feet
+5 πόδια και 3 ίντσες σε εκατοστά | 5 feet + 3 inches → centimeters
+10 ίντσες σε πόντους | 10 inches → centimeters
+80 τ.μ. σε τετραγωνικά πόδια | 80 meters^2 → feet^2
+80 τετραγωνικά μέτρα σε τετραγωνικά πόδια | 80 meters^2 → feet^2
+80 τετραγωνικά σε ft2 | 80 meters^2 → feet^2
+5 κυβικά μέτρα σε λίτρα | 5 meters^3 → liters
+3 στρέμματα σε τ.μ. | 3 dunams → meters^2
+2 εκτάρια σε στρέμματα | 2 hectares → dunams
+180 λίβρες σε κιλά | 180 pounds → kilograms
+μισό κιλό σε γραμμάρια | (1 ÷ 2) kilograms → grams
+ενάμισι κιλό σε γραμμάρια | 1,5 kilograms → grams
+500 γρ. σε ουγγιές | 500 grams → ounces
+διακόσια πενήντα γραμμάρια σε ουγγιές | 250 grams → ounces
+2 τόνοι σε κιλά | 2 metric tons → kilograms
+2 φλιτζάνια σε ml | 2 US cups → ml (mL)
+3 κουταλιές της σούπας σε ml | 3 US tablespoons → ml (mL)
+100 δολάρια σε ευρώ | 100 USD → EUR
+100 ευρώ σε δολάρια | 100 EUR → δολάρια (USD)
+100€ σε δολαρια | 100 EUR → δολαρια (USD)
+100 usd σε eur | 100 USD → EUR
+20 λίρες σε ευρώ | 20 GBP → EUR
+50 στερλίνες σε ευρώ | 50 GBP → EUR
+10000 δραχμές σε ευρώ | 10.000 GRD → EUR
+1.500 € σε δολάρια | 1500 EUR → δολάρια (USD)
+1.234,56 ευρώ σε δολάρια | 1234,56 EUR → δολάρια (USD)
+δύο χιλιάδες ευρώ σε δολάρια | 2000 EUR → δολάρια (USD)
+2 εκατομμύρια ευρώ σε δολάρια | 2.000.000 EUR → δολάρια (USD)
+2 εκατ. ευρώ σε δολάρια | 2.000.000 EUR → δολάρια (USD)
+2 εκ. ευρώ σε δολάρια | 2.000.000 EUR → δολάρια (USD)
+ενάμισι εκατομμύριο ευρώ σε δολάρια | 1.500.000 EUR → δολάρια (USD)
+χίλια πεντακόσια ευρώ σε λίρες | 1500 EUR → λίρες (GBP)
+εκατόν είκοσι πέντε χιλιόμετρα σε μίλια | 125 kilometers → miles
+50 λεπτά του ευρώ σε δολάρια | 50 euro cents → δολάρια (USD)
+37 βαθμοί σε Φαρενάιτ | 37 degrees Celsius → degrees Fahrenheit
+37 βαθμούς Κελσίου σε Φαρενάιτ | 37 degrees Celsius → degrees Fahrenheit
+350 βαθμοί Φαρενάιτ σε Κελσίου | 350 degrees Fahrenheit → degrees Celsius
+180 °C σε °F | 180 degrees Celsius → degrees Fahrenheit
+100 F σε C | 100 degrees Fahrenheit → degrees Celsius
+20% του 500 | 20% × 500
+20% των 500 | 20% × 500
+20% από 500 | 20% × 500
+20 τοις εκατό του 500 | 20% × 500
+20% έκπτωση σε 80 ευρώ | 80 EUR − 20% × 80 EUR
+20% έκπτωση στα 80 ευρώ | 80 EUR − 20% × 80 EUR
+80 ευρώ με 20% έκπτωση | 80 EUR − 20% × 80 EUR
+80 ευρώ με έκπτωση 20% | 80 EUR − 20% × 80 EUR
+80 ευρώ μείον 20% | 80 EUR − 20% × 80 EUR
+80 ευρώ - 20% | 80 EUR − 20% × 80 EUR
+100 ευρώ + 24% | 100 EUR + 24% × 100 EUR
+100 χλμ την ώρα σε m/s | 100 kilometers/hour → meters/second
+120 χλμ/ώρα σε μίλια την ώρα | 120 kilometers/hour → miles/hour
+100 χιλιόμετρα ανά ώρα σε μέτρα ανά δευτερόλεπτο | 100 kilometers/hour → meters/second
+120 km/h σε mph | 120 kilometers/hour → miles/hour
+10 ευρώ το κιλό | 10 EUR/kilogram
+10 ευρώ το κιλό * 300 γρ | 10 EUR/kilogram × 300 grams
+50 ευρώ την ημέρα για 2 εβδομάδες | 50 EUR/day × 2 weeks
+900 ευρώ το μήνα σε δολάρια το χρόνο | 900 EUR/30 days → δολάρια/365 days (USD/yr)
+240 χλμ με 80 χλμ/ώρα | 240 kilometers ÷ 80 kilometers/hour
+100 χλμ σε 2 ώρες | 100 kilometers ÷ 2 hours
+6 λίτρα στα 100 χλμ σε χλμ/λίτρο | 6 liters/100 kilometers → kilometers/liter
+6 λίτρα ανά 100 χλμ | 6 liters/100 kilometers
+100 ευρώ διά 5 άτομα | 100 EUR ÷ 5 people
+100 ευρώ για 5 άτομα | 100 EUR ÷ 5 people
+100 άλογα σε kW | 100 metric horsepower → kilowatts
+100 ίπποι σε κιλοβάτ | 100 metric horsepower → kilowatts
+2,5 ώρες σε λεπτά | 2,5 hours → minutes
+δυόμισι ώρες σε λεπτά | 2,5 hours → minutes
+μιάμιση ώρα σε λεπτά | 1,5 hours → minutes
+μισή ώρα σε λεπτά | (1 ÷ 2) hours → minutes
+1 ώρα και 20 λεπτά σε δευτερόλεπτα | 1 hour + 20 minutes → seconds
+2 μέρες σε ώρες | 2 days → hours
+15:00 ώρα Τόκιο | December 31, 2026, 3:00 pm Tokyo
+15:00 ώρα Ελλάδος στη Νέα Υόρκη | December 30, 2026, 3:00 pm Athens, Greece → New York
+15:00 ώρα Λονδίνου | December 30, 2026, 3:00 pm London, United Kingdom
+15:00 στο Τόκιο | December 30, 2026, 3:00 pm Luxembourg → Tokyo
+τι ώρα είναι στο Τόκιο | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+τι ώρα είναι τώρα στη Νέα Υόρκη | December 30, 2026, 7:00 pm Luxembourg → New York
+τι ώρα έχει στο Λονδίνο | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
+ώρα στην Αθήνα | December 30, 2026, 7:00 pm Luxembourg → Athens, Greece
+ώρα στη Λίμα | December 30, 2026, 7:00 pm Luxembourg → Lima
+τι ωρα ειναι στο Λος Αντζελες | December 30, 2026, 7:00 pm Luxembourg → Los Angeles
+9 το πρωί στο Λονδίνο | December 30, 2026, 9:00 am Luxembourg → London, United Kingdom
+στις 9 το πρωί στο Παρίσι | December 30, 2026, 9:00 am Luxembourg → Paris
+3 μ.μ. στο Τόκιο | December 30, 2026, 3:00 pm Luxembourg → Tokyo
+3 μμ | December 30, 2026, 3:00 pm Luxembourg
+3 το απόγευμα | December 30, 2026, 3:00 pm Luxembourg
+στις 3 το μεσημέρι | December 30, 2026, 3:00 pm Luxembourg
+8 το βράδυ στη Βιέννη | December 30, 2026, 8:00 pm Luxembourg → Vienna
+αύριο στις 15:00 | December 31, 2026, 3:00 pm Luxembourg
+αύριο στις 3 το μεσημέρι | December 31, 2026, 3:00 pm Luxembourg
+την Παρασκευή στις 20:00 | January 1, 2027, 8:00 pm Luxembourg
+επόμενη Δευτέρα | January 4, 2027
+την επόμενη Δευτέρα | January 4, 2027
+15 Ιανουαρίου 2026 | January 15, 2026
+15/1/2026 | January 15, 2026
+1η Μαΐου | May 1, 2027
+1 Μαΐου | May 1, 2027
+σε 3 μέρες | December 30, 2026 + 3 days
+πριν 3 μέρες | December 30, 2026 − 3 days
+πριν από 3 ημέρες | December 30, 2026 − 3 days
+3 μέρες πριν | December 30, 2026 − 3 days
+σε μία εβδομάδα | December 30, 2026 + 1 week
+πριν δύο εβδομάδες | December 30, 2026 − 2 weeks
+σε 2 ώρες | December 30, 2026, 7:00 pm Luxembourg + 2 hours
+σε 3 μήνες | December 30, 2026 + 3 months
+από τις 9:00 έως τις 17:30 | 5:30 pm − 9:00 am
+από 9:00 μέχρι 17:30 | 5:30 pm − 9:00 am
+από 1 Ιανουαρίου έως 15 Μαρτίου | March 15, 2027 − January 1, 2027
+μεταξύ 1 Ιανουαρίου και 15 Μαρτίου | March 15, 2027 − January 1, 2027
+δέκα επί τρία συν δύο | 10 × 3 + 2
+100 διά 4 | 100 ÷ 4
+100 δια 4 | 100 ÷ 4
+2 εις την 10 | 2^10
+5 στο τετράγωνο | 5^2
+ρίζα του 16 | sqrt(16)
+τετραγωνική ρίζα του 16 | sqrt(16)
+κυβική ρίζα του 27 | cbrt(27)
+ημίτονο 30 μοιρών | sin(30 degrees)
+sin(30 μοίρες) | sin(30 degrees)
+το μισό του 50 | 1 ÷ 2 × 50
+το ένα τρίτο του 90 | 1 ÷ 3 × 90
+4 επί 5 μέτρα | 4 meters × 5 meters
+5 παραγοντικό | factorial(5)
+150 χιλ. ευρώ σε δολάρια | 150.000 EUR → δολάρια (USD)
+70 κ. σε λίβρες | 70 kilograms → pounds
+100 ελβετικά φράγκα σε ευρώ | 100 CHF → EUR
+ποσα χιλιομετρα ειναι 5 μιλια | 5 miles → kilometers
+χιλια διακοσια ευρω σε δολαρια | 1200 EUR → δολαρια (USD)
+6 μέτρα και 20 εκατοστά σε πόδια | 6 meters + 20 centimeters → feet
+ώρα στη Θεσσαλονίκη | December 30, 2026, 7:00 pm Luxembourg → Thessaloníki
+ώρα στην Κύπρο | December 30, 2026, 7:00 pm Luxembourg → Nicosia
+ώρα στο Σίδνεϊ | December 30, 2026, 7:00 pm Luxembourg → Sydney
+ώρα στην Κωνσταντινούπολη | December 30, 2026, 7:00 pm Luxembourg → Istanbul
+ώρα στις Βρυξέλλες | December 30, 2026, 7:00 pm Luxembourg → Brussels
+15:00 ώρα Κύπρου | December 30, 2026, 3:00 pm Nicosia
+15:00 ώρα Νέας Υόρκης στην Αθήνα | December 30, 2026, 3:00 pm New York → Athens, Greece
+σε μισή ώρα | December 30, 2026, 7:00 pm Luxembourg + (1 ÷ 2) hours
+10 μ. x 4 μ. | 10 meters × 4 meters
+3 φορές το 5 | 3 × 5
+40 λίτρα προς 1,85 ευρώ το λίτρο | 40 liters × 1,85 EUR/liter
+40 λίτρα με 1,85 €/λίτρο | 40 liters × 1,85 EUR/liter
+75 kg σε λίβρες | 75 kilograms → pounds
+περασμένη Παρασκευή | December 25, 2026
+5 στρ. σε εκτάρια | 5 dunams → hectares
+100 ΕΥΡΩ ΣΕ ΔΟΛΑΡΙΑ | 100 EUR → ΔΟΛΑΡΙΑ (USD)
+100 τουρκικές λίρες σε ευρώ | 100 TRY → EUR
+15 χλμ στο λίτρο σε λίτρα ανά 100 χλμ | 15 kilometers/liter → liters/100 kilometers
+πόσα γραμμάρια είναι μια λίβρα | 1 pound → grams
+πόσα εκατοστά έχει μια ίντσα | 1 inch → centimeters
+από 9 έως 17:30 | 5:30 pm − 9:00 am
+πόσες μέρες μένουν μέχρι 1 Ιουνίου | June 1, 2027 − December 30, 2026 → days
+5 ευρώ και 50 λεπτά | 5 EUR + 50 euro cents
+οχτώμισι ώρες σε λεπτά | 8,5 hours → minutes
+8 και μισή το βράδυ | December 30, 2026, 8:30 pm Luxembourg
+πόσα γραμμάρια έχει το κιλό | 1 kilogram → grams
+πόσες ώρες έχει η μέρα | 1 day → hours
+πόσα είναι 5 μίλια σε χιλιόμετρα | 5 miles → kilometers
+πόσα γραμμάρια είναι το κιλό | 1 kilogram → grams
+έκπτωση 20% σε 80 | 80 − 20% × 80
+έκπτωση 20% στα 80 | 80 − 20% × 80
+80 με έκπτωση 20% | 80 − 20% × 80
+2 ώρες και μισή πόσα λεπτά είναι | 2 hours + 0,5 hours → minutes
+τι ποσοστό είναι 20 από 80 | 20 ÷ 80 → %
+τι μέρα είναι 4 Ιουλίου 2027 | July 4, 2027 → day of the week
+τι μέρα είναι σήμερα | December 30, 2026 → day of the week
+ισοτιμία δολαρίου | 1 USD
+2026 σε λατινικούς αριθμούς | 2026 → Roman numerals
+πόσες μέρες έχει το 2028 | January 1, 2029 − January 1, 2028 → days

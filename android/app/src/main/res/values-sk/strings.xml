@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">sk</string>
+
+    <string name="query">Zadanie</string>
+    <string name="query_hint">Prevádzajte alebo počítajte</string>
+    <string name="clear">Vymazať</string>
+    <string name="more_options">Viac možností</string>
+    <string name="copy">Kopírovať</string>
+    <string name="copied">Skopírované</string>
+    <string name="copy_ways">Spôsoby kopírovania</string>
+    <string name="copy_number">Len číslo</string>
+    <string name="copy_exact">Presná hodnota</string>
+    <string name="copy_with_units">Číslo s jednotkami</string>
+    <string name="copy_formatted">Formátované</string>
+    <string name="copy_iso_utc">ISO 8601 v UTC</string>
+    <string name="copy_decimals">10 desatinných miest</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s číslica</item>
+        <item quantity="few">%1$s číslice</item>
+        <item quantity="many">%1$s číslice</item>
+        <item quantity="other">%1$s číslic</item>
+    </plurals>
+    <string name="exact_value">Presná hodnota: %1$s</string>
+    <string name="approximately">Približne %1$s</string>
+    <string name="history">História</string>
+    <string name="no_history">Tu sa zobrazia vaše zadania</string>
+    <string name="back">Späť</string>
+    <string name="clear_history">Vymazať</string>
+    <string name="history_cleared">História bola vymazaná</string>
+    <string name="undo">Vrátiť späť</string>
+    <string name="use_again">Použiť znova</string>
+    <string name="rates_of">Kurzy z\n%1$s</string>
+    <string name="unix_time">Unixový čas</string>
+
+    <string name="how_it_works">Zadajte prevod alebo výpočet bežnými slovami.</string>
+    <string name="try_this">Napríklad:</string>
+    <string-array name="examples">
+        <item>100 $</item>
+        <item>6 stôp v cm</item>
+        <item>95 °F</item>
+        <item>20 % zľava z 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Londýn</item>
+    </string-array>
+
+    <string name="unfinished">Zadanie nie je dokončené</string>
+    <string name="unknown_word">Neznáme slovo</string>
+    <string name="invalid_number">Toto nie je platné číslo ani dátum</string>
+    <string name="missing_operator">Tu chýba operátor</string>
+    <string name="syntax">Toto sem nepatrí</string>
+    <string name="incompatible_units">Tieto jednotky k sebe nepatria</string>
+    <string name="too_complex">Zadanie je príliš dlhé</string>
+    <string name="undefined">Nedefinované</string>
+    <string name="out_of_domain">Pre túto hodnotu neexistuje výsledok</string>
+    <string name="too_large">Číslo je príliš veľké</string>
+    <string name="missing_rate">Pre túto menu nie je kurz</string>
+    <string name="internal_failure">Výpočet zlyhal</string>
+
+    <string name="settings">Nastavenia</string>
+    <string name="languages">Jazyky</string>
+    <string name="languages_explained">Poradie ovplyvňuje, ktoré jednotky sa vyberú ako predvolené.</string>
+    <string name="add_language">Pridať jazyk</string>
+    <string name="search_language">Hľadať</string>
+    <string name="no_such_language">Taký jazyk sa nenašiel</string>
+    <string name="remove_language">Odstrániť: %1$s</string>
+    <string name="move_up">Posunúť nahor</string>
+    <string name="move_down">Posunúť nadol</string>
+    <string name="exchange_rates">Výmenné kurzy</string>
+    <string name="update_rates">Aktualizovať výmenné kurzy</string>
+    <string name="rates_updated">Výmenné kurzy boli aktualizované</string>
+    <string name="rates_unchanged">Výmenné kurzy sa nezmenili</string>
+    <string name="rates_not_updated">Výmenné kurzy sa nepodarilo aktualizovať</string>
+    <string name="version">Verzia</string>
+
+    <string name="about">O aplikácii</string>
+    <string name="source_code">Zdrojový kód</string>
+    <string name="privacy_policy">Zásady ochrany súkromia</string>
+    <string name="licences">Licencie</string>
+    <string name="data_and_libraries">Dáta a knižnice</string>
+    <string name="places">Miesta</string>
+    <string name="names_of_units">Názvy jednotiek a dátumov</string>
+    <string name="libraries">Knižnice</string>
+</resources>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">da</string>
+
+    <string name="query">Indtastning</string>
+    <string name="query_hint">Omregn eller regn</string>
+    <string name="clear">Ryd</string>
+    <string name="more_options">Flere valgmuligheder</string>
+    <string name="copy">Kopiér</string>
+    <string name="copied">Kopieret</string>
+    <string name="copy_ways">Måder at kopiere på</string>
+    <string name="copy_number">Kun tallet</string>
+    <string name="copy_exact">Eksakt værdi</string>
+    <string name="copy_with_units">Tal med enheder</string>
+    <string name="copy_formatted">Formateret</string>
+    <string name="copy_iso_utc">ISO 8601 i UTC</string>
+    <string name="copy_decimals">10 decimaler</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ciffer</item>
+        <item quantity="other">%1$s cifre</item>
+    </plurals>
+    <string name="exact_value">Eksakt værdi: %1$s</string>
+    <string name="approximately">Cirka %1$s</string>
+    <string name="history">Historik</string>
+    <string name="no_history">Her vises det, du har indtastet</string>
+    <string name="back">Tilbage</string>
+    <string name="clear_history">Ryd</string>
+    <string name="history_cleared">Historikken er ryddet</string>
+    <string name="undo">Fortryd</string>
+    <string name="use_again">Brug igen</string>
+    <string name="rates_of">Kurser fra\n%1$s</string>
+    <string name="unix_time">Unix-tid</string>
+
+    <string name="how_it_works">Skriv en omregning eller en beregning med almindelige ord.</string>
+    <string name="try_this">Prøv for eksempel:</string>
+    <string-array name="examples">
+        <item>100 €</item>
+        <item>6 fod i cm</item>
+        <item>95 °F</item>
+        <item>20% rabat på 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 New York</item>
+    </string-array>
+
+    <string name="unfinished">Indtastningen er ikke færdig</string>
+    <string name="unknown_word">Ukendt ord</string>
+    <string name="invalid_number">Ikke et gyldigt tal eller en gyldig dato</string>
+    <string name="missing_operator">Her mangler et regnetegn</string>
+    <string name="syntax">Det passer ikke her</string>
+    <string name="incompatible_units">Disse enheder passer ikke sammen</string>
+    <string name="too_complex">Indtastningen er for lang</string>
+    <string name="undefined">Ikke defineret</string>
+    <string name="out_of_domain">Der er intet resultat for denne værdi</string>
+    <string name="too_large">Tallet er for stort</string>
+    <string name="missing_rate">Der er ingen valutakurs for denne valuta</string>
+    <string name="internal_failure">Beregningen mislykkedes</string>
+
+    <string name="settings">Indstillinger</string>
+    <string name="languages">Sprog</string>
+    <string name="languages_explained">Rækkefølgen påvirker, hvilke enheder der vælges som standard.</string>
+    <string name="add_language">Tilføj sprog</string>
+    <string name="search_language">Søg</string>
+    <string name="no_such_language">Intet sprog med det navn</string>
+    <string name="remove_language">Fjern %1$s</string>
+    <string name="move_up">Flyt op</string>
+    <string name="move_down">Flyt ned</string>
+    <string name="exchange_rates">Valutakurser</string>
+    <string name="update_rates">Opdater valutakurserne</string>
+    <string name="rates_updated">Valutakurserne er opdateret</string>
+    <string name="rates_unchanged">Valutakurserne har ikke ændret sig</string>
+    <string name="rates_not_updated">Valutakurserne kunne ikke opdateres</string>
+    <string name="version">Version</string>
+
+    <string name="about">Om appen</string>
+    <string name="source_code">Kildekode</string>
+    <string name="privacy_policy">Privatlivspolitik</string>
+    <string name="licences">Licenser</string>
+    <string name="data_and_libraries">Data og biblioteker</string>
+    <string name="places">Steder</string>
+    <string name="names_of_units">Navne på enheder og datoer</string>
+    <string name="libraries">Biblioteker</string>
+</resources>

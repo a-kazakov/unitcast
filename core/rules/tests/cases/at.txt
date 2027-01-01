@@ -1,0 +1,74 @@
+3 glims at 5 FRB per 2 glims	3 glims × (5 FRB ÷ 2 glims)
+9 FRB at 5 FRB per 2 glims	9 FRB ÷ (5 FRB ÷ 2 glims)
+9 bloops at 5:00/bloop	9 bloops × 5 zorklets/bloop
+9 FRB at 5 FRB/1 zork 3 zorklets	9 FRB ÷ (5 FRB ÷ (1 zork + 3 zorklets))
+9 FRB/zork at 5 FRB/2 glims	9 FRB/zork ÷ (5 FRB ÷ 2 glims)
+9 FRB/zork at 5 FRB / 2 zorklets	9 FRB/zork ÷ (5 FRB ÷ 2 zorklets)
+9 zorks at 5 FRB/zork / 2 in froblings	9 zorks × 5 FRB/zork ÷ 2 → froblings
+9 zorks/zorklet at 5 FRB/zork for 3 zorklets / 2 blips	9 zorks/zorklet × 5 FRB/zork × 3 zorklets ÷ 2 blips
+9 zorks/zorklet at 5 FRB/zork for 3 zorklets	9 zorks/zorklet × 5 FRB/zork × 3 zorklets
+9 glims/zork at 5 FRB/glim for 3 zorks	9 glims/zork × 5 FRB/glim × 3 zorks
+9 FRB/zork at 5 FRB/glim for 3 zorks / 2 blips	9 FRB/zork ÷ 5 FRB/glim × 3 zorks ÷ 2 blips
+9 FRB at 5 FRB / 12	9 FRB ÷ (5 FRB ÷ 12)
+9 FRB/zork at 5 FRB/zork per 2 glims	9 FRB/zork ÷ (5 FRB/zork ÷ 2 glims)
+9 glims at 5 FRB/zork per 2 glims	9 glims × (5 FRB/zork ÷ 2 glims)
+9 FRB at 5 FRB/glim / 2 zorks	9 FRB ÷ 5 FRB/glim ÷ 2 zorks
+9 blips at 5 blips/zork / 2	9 blips ÷ 5 blips/zork ÷ 2
+9 fizzles at 5 hums / 2	9 fizzles ÷ 5 hums ÷ 2
+3 blips pote 5 FRB	3 blips × 5 FRB/blip
+3 blips pote 5 FRB/blip	3 blips × 5 FRB/blip
+3 blips pote 5 FRB 2 froblings	3 blips × ((5 FRB + 2 froblings)/blip)
+5 FRB pote blip	5 FRB/blip
+3 blips pote 5 zorks	3 blips ÷ 5 zorks
+6 bloops at 2 blips/bloop	6 bloops × 2 blips/bloop
+6 blips at 2 blips/bloop	6 blips ÷ 2 blips/bloop
+(6 blips + 1 bloop) at 2 blips/bloop	(6 blips + 1 bloop) ÷ 2 blips/bloop
+6 bloops at 2 blips per 3 bloops	6 bloops × (2 blips ÷ 3 bloops)
+6 blips at 2 blips / 3 bloops	6 blips ÷ (2 blips ÷ 3 bloops)
+6 blorps at 2 blips/bloop	IncompatibleUnits: 6 blorps at 2 blips/bloop
+6 blorps at 2 blips per 3 bloops	IncompatibleUnits: 6 blorps at 2 blips per 3 bloops
+6 blorps at 2 blips/1 bloop	IncompatibleUnits: 6 blorps at 2 blips/1 bloop
+3 zorks at 5 blips/zork	3 zorks × 5 blips/zork
+4 zorklets at ¤5/zork	4 zorklets × 5 FRB/zork
+6 bloops at 2 dollops/9 bloops	6 bloops × 2 dollops/9 bloops
+60 blips at 5 bloops/zork	60 blips ÷ 5 bloops/zork
+60 blips at 5 warble	60 blips ÷ 5 blips/zork
+3 zorks at 5 hums	3 zorks × 5 hums
+8 fizzles at 2 hums	8 fizzles ÷ 2 hums
+6 blips*zorks at ¤3/blip/zork	6 blip×zorks × 3 FRB/blip/zork
+3 zorks at (¤2/zork + ¤1/zorklet)	3 zorks × (2 FRB/zork + 1 FRB/zorklet)
+1 blip + 3 zorks at 5 blips/zork	1 blip + 3 zorks × 5 blips/zork
+3 zorks at 50% of 5 blips/zork	3 zorks × (50% × 5 blips/zork)
+6 blips at 3 bloops/blip	6 blips × 3 bloops/blip
+6 bloops at 3 bloops/blip	6 bloops ÷ 3 bloops/blip
+6 blips at 3 blips/blip	6 blips × 3 blips/blip
+6 blips at 3 glims	6 blips × 3 glims/blip
+6 at 3 glims	6 × 3 glims
+6 blips at 3 bloops	6 blips ÷ 3 bloops
+3 zz at 5 hums	3 zorks × 5 hums
+3 glims at 5 hums	3 glims × 5 hums/glim
+3 at 5 hums	3 × 5 hums
+3 glims at 5 hums for 2 zorks	3 glims × 5 hums/glim × 2 zorks
+3 zz at 5 blips	3 glims × 5 blips/glim
+6 zorks/glim at ¤2/zork	6 zorks/glim × 2 FRB/zork
+6 blips/glim at 3 blips/zork	6 blips/glim ÷ 3 blips/zork
+3 zorks + 1 zorklet at ¤2/zork	(3 zorks + 1 zorklet) × 2 FRB/zork
+6 glims at 3 blips / 2 glims	6 glims × (3 blips ÷ 2 glims)
+6 glims at 3 blips/zork	IncompatibleUnits: 6 glims at 3 blips/zork
+6 at 3 blips/zork	IncompatibleUnits: 6 at 3 blips/zork
+6 blips at 3	IncompatibleUnits: 6 blips at 3
+now at 3 blips/zork	IncompatibleUnits: now at 3 blips/zork
+Primo 5, 2027 at 3:15 late	Primo 5, 2027, 3:15 late home
+tomorrow at noon	Dudeka 30, 2026, 12:00 late home
+Primo 5, 2027 at 15:15 far away	Primo 5, 2027, 3:15 late far away
+tomorrow at noon + 3 zorks	Dudeka 30, 2026, 12:00 late home + 3 zorks
+now at noon	IncompatibleUnits: now at noon
+noon at noon	IncompatibleUnits: noon at noon
+3 zorks at	Incomplete: at
+tomorrow at	Incomplete: at
+at 6 blips 12 zorks	Syntax: at
+5 gizmos at ¤3 each	5 gizmos × 3 FRB/gizmo
+5 gizmos at ¤3/zork each	5 gizmos × 3 FRB/zork/gizmo
+5 at ¤3 each	5 × 3 FRB
+5 gizmos each at ¤3	IncompatibleUnits: 5 gizmos each at ¤3
+8 zorks each at ¤3/zork	IncompatibleUnits: 8 zorks each at ¤3/zork

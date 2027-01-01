@@ -1,0 +1,77 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 மைல் எத்தனை கிலோமீட்டர் | 5 miles → kilometers
+5 மைலை கிலோமீட்டராக மாற்று | 5 miles → kilometers
+5 மைல் கிமீ | 5 miles → kilometers
+10 அங்குலம் எத்தனை செமீ | 10 inches → centimeters
+10 அங்குலத்தை சென்டிமீட்டரில் | 10 inches → centimeters
+5 அடி 6 அங்குலம் செ.மீ இல் | 5 feet + 6 inches → centimeters
+150 பவுண்டு எத்தனை கிலோ | 150 pounds → kilograms
+70 கிலோவை பவுண்டுகளில் | 70 kilograms → pounds
+இருபத்தைந்து கிலோ எத்தனை பவுண்டு | 25 kilograms → pounds
+2 சவரன் எத்தனை கிராம் | 16 grams → grams
+100 டாலர் எத்தனை ரூபாய் | 100 USD → ரூபாய் (INR)
+100 டாலரை ரூபாயில் மாற்று | 100 USD → ரூபாய (INR)
+500 ரூபாய்க்கு எத்தனை டாலர் | 500 INR → டாலர் (USD)
+ரூ.5000 டாலரில் | 5000 INR → USD
+5 லட்சம் ரூபாய் டாலரில் | 500,000 INR → USD
+இரண்டு கோடி ரூபாய் யூரோவில் | 20,000,000 INR → EUR
+பத்தாயிரம் ரூபாய் திர்ஹாமில் | 10,000 INR → AED
+100 ரிங்கிட் எத்தனை ரூபாய் | 100 MYR → ரூபாய் (INR)
+37 டிகிரி செல்சியஸ் ஃபாரன்ஹீட்டில் | 37 degrees Celsius → degrees Fahrenheit
+100 ஃபாரன்ஹீட் எத்தனை செல்சியஸ் | 100 degrees Fahrenheit → degrees Celsius
+98.6°F செல்சியஸில் | 98.6 degrees Fahrenheit → degrees Celsius
+1200 சதுர அடி எத்தனை சதுர மீட்டர் | 1200 feet^2 → meters^2
+3 கப் எத்தனை மில்லி | 3 US cups → milliliters
+ஒன்றரை லிட்டர் எத்தனை மிலி | 1.5 liters → milliliters
+500 இல் 20% | 20% × 500
+500ல் 20 சதவீதம் | 20% × 500
+500 ரூபாயில் 20% | 20% × 500 INR
+800 ரூபாயில் 20% தள்ளுபடி | 800 INR − 20% × 800 INR
+மணிக்கு 60 கிமீ | 60 kilometers/hour
+மணிக்கு 100 கிமீ மைலில் | 100 kilometers/hour → miles/hour
+கிலோவுக்கு 80 ரூபாய் | 80 INR/kilogram
+80 ரூபாய்/கிலோ * 3 கிலோ | 80 INR/kilogram × 3 kilograms
+மாலை 3 மணி டோக்கியோ | December 31, 2026, 3:00 pm Tokyo
+டோக்கியோ நேரம் மாலை 3 மணி | December 31, 2026, 3:00 pm Tokyo
+டோக்கியோவில் இப்போது மணி என்ன | December 30, 2026, 7:00 pm Luxembourg → Tokyo
+நியூயார்க்கில் நேரம் என்ன | December 30, 2026, 7:00 pm Luxembourg → New York
+லண்டனில் மணி என்ன | December 30, 2026, 7:00 pm Luxembourg → London, United Kingdom
+சென்னை நேரம் | December 30, 2026, 7:00 pm Luxembourg → Chennai
+நாளை காலை 9 மணிக்கு | December 31, 2026, 9:00 am Luxembourg
+15 ஜனவரி 2026 | January 15, 2026
+ஜனவரி 15, 2026 | January 15, 2026
+3 நாட்களுக்கு முன்பு | December 30, 2026 − 3 days
+3 நாட்கள் கழித்து | December 30, 2026 + 3 days
+2 வாரங்களுக்குப் பிறகு | December 30, 2026 + 2 weeks
+அடுத்த திங்கட்கிழமை | January 4, 2027
+அடுத்த வெள்ளிக்கிழமை | January 8, 2027
+அரை மணி நேரம் எத்தனை நிமிடம் | (1 ÷ 2) hours → minutes
+1 மணி நேரம் 30 நிமிடம் எத்தனை நிமிடம் | 1 hour + 30 minutes → minutes
+200 கழித்தல் 50 | 200 − 50
+12 பெருக்கல் 5 | 12 × 5
+16 இன் வர்க்கமூலம் | sqrt(16)
+வர்க்கமூலம் 16 | sqrt(16)
+௫ கிலோ எத்தனை கிராம் | 5 kilograms → grams
+5 டன் எத்தனை கிலோ | 5 metric tons → kilograms
+100 குதிரைத்திறன் கிலோவாட்டில் | 100 horsepower → kilowatts
+ஒரு லட்சத்து இருபதாயிரம் ரூபாய் டாலரில் | 120,000 INR → USD
+மாலை 5:30 மணிக்கு | December 30, 2026, 5:30 pm Luxembourg
+80 ரூபாய் ஒரு கிலோ | 80 INR/kilogram
+துபாயில் நேரம் என்ன | December 30, 2026, 7:00 pm Luxembourg → Dubai
+இன்று முதல் மார்ச் 1 வரை | March 1, 2027 − December 30, 2026
+நாளை இரவு 9 மணி | December 31, 2026, 9:00 pm Luxembourg
+சியாட்டில் மாலை 3 மணி லண்டன் மணி என்ன | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+மணிக்கு 60 கிமீ வேகத்தில் 240 கிமீ | 240 kilometers ÷ 60 kilometers/hour
+இரண்டரை லட்சம் ரூபாய் | 250,000 INR
+காலை 9 மணி முதல் மாலை 5 மணி வரை | 5:00 pm − 9:00 am
+ஜனவரி 1 முதல் 3 நாட்களுக்குப் பிறகு | January 1, 2027 + 3 days
+80க்கு 20% தள்ளுபடி | 80 − 20% × 80
+80இல் 20% தள்ளுபடி | 80 − 20% × 80
+20% தள்ளுபடி 80 | 80 − 20% × 80
+9 முதல் 17 வரை | 5:00 pm − 9:00 am
+80 இல் எத்தனை சதவீதம் 20 | 20 ÷ 80 → %
+4 ஜூலை 2027 என்ன கிழமை | July 4, 2027 → day of the week
+இன்று என்ன கிழமை | December 30, 2026 → day of the week
+டாலர் மதிப்பு | 1 USD
+2026 ரோமன் எண்களில் | 2026 → Roman numerals
+2028 இல் எத்தனை நாட்கள் | January 1, 2029 − January 1, 2028 → days

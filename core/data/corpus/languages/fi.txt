@@ -1,0 +1,112 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5 mailia kilometreinä | 5 miles → kilometers
+paljonko on 5 mailia kilometreinä | 5 miles → kilometers
+5 mailia kilometreiksi | 5 miles → kilometers
+montako kilometriä on 5 mailia | 5 miles → kilometers
+5 mailia km | 5 miles → kilometers
+180 cm jalkoina | 180 centimeters → feet
+6 jalkaa 2 tuumaa senttimetreinä | 6 feet + 2 inches → centimeters
+150 paunaa kiloina | 150 pounds → kilograms
+2,5 kiloa paunoina | 2,5 kilograms → pounds
+3 dl millilitroina | 3 deciliters → milliliters
+2 rkl millilitroina | 2 US tablespoons → milliliters
+65 neliömetriä neliöjalkoina | 65 meters^2 → feet^2
+80 neliötä neliöjalkoina | 80 meters^2 → feet^2
+2 hehtaaria neliömetreinä | 2 hectares → meters^2
+3 kuutiota litroina | 3 meters^3 → liters
+37 astetta fahrenheitina | 37 degrees Celsius → degrees Fahrenheit
+350 fahrenheitia celsiuksena | 350 degrees Fahrenheit → degrees Celsius
+350 fahrenheitastetta celsiusasteina | 350 degrees Fahrenheit → degrees Celsius
+180 °C fahrenheiteina | 180 degrees Celsius → degrees Fahrenheit
+100 dollaria euroina | 100 USD → EUR
+100 euroa dollareina | 100 EUR → dollareina (USD)
+50 euroa dollareiksi | 50 EUR → dollareiksi (USD)
+20 puntaa euroina | 20 GBP → EUR
+500 kruunua euroina | 500 SEK → EUR
+500 Norjan kruunua euroiksi | 500 NOK → EUR
+100 € dollareina | 100 EUR → dollareina (USD)
+1 250,50 € dollareina | 1250,50 EUR → dollareina (USD)
+1000 markkaa euroina | 1000 FIM → EUR
+50 senttiä dollareina | 50 euro cents → dollareina (USD)
+tuhat euroa dollareina | 1000 EUR → dollareina (USD)
+kaksi miljoonaa euroa dollareina | 2 000 000 EUR → dollareina (USD)
+3,5 milj. euroa dollareina | 3 500 000 EUR → dollareina (USD)
+kaksisataaviisikymmentä grammaa unsseina | 250 grams → ounces
+20% alennus 80 eurosta | 80 EUR − 20% × 80 EUR
+80 euroa - 20% | 80 EUR − 20% × 80 EUR
+100 euroa plus 25,5% | 100 EUR + 25,5% × 100 EUR
+20 prosenttia luvusta 500 | 20% × 500
+500 eurosta 20% | 20% × 500 EUR
+90 km tunnissa metreinä sekunnissa | 90 kilometers/hour → meters/second
+120 km/h maileina tunnissa | 120 kilometers/hour → miles/hour
+15 euroa tunnissa * 8 tuntia | 15 EUR/hour × 8 hours
+5 euroa kilolta | 5 EUR/kilogram
+2800 euroa kuukaudessa dollareina | 2800 EUR/30 days → dollareina/30 days (USD/mo)
+240 km nopeudella 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+100 euroa jaettuna 4 hengelle | 100 EUR ÷ 4 people
+klo 15:00 Tokiossa | December 31, 2026, 15:00 Tokyo
+15:00 Tokion aikaa | December 31, 2026, 15:00 Tokyo
+klo 9:00 Suomen aikaa New Yorkissa | December 30, 2026, 9:00 Helsinki → New York
+paljonko kello on Tokiossa | December 30, 2026, 19:00 Luxembourg → Tokyo
+mitä kello on New Yorkissa | December 30, 2026, 19:00 Luxembourg → New York
+paljonko kello on Helsingissä | December 30, 2026, 19:00 Luxembourg → Helsinki
+kello Lontoossa | December 30, 2026, 19:00 Luxembourg → London, United Kingdom
+huomenna klo 15:00 | December 31, 2026, 15:00 Luxembourg
+lauantaina klo 20:00 | January 2, 2027, 20:00 Luxembourg
+15. tammikuuta 2026 | January 15, 2026
+15.1.2026 | January 15, 2026
+3 päivän päästä | December 30, 2026 + 3 days
+3 päivää sitten | December 30, 2026 − 3 days
+kaksi viikkoa sitten | December 30, 2026 − 2 weeks
+tunnin päästä | December 30, 2026, 19:00 Luxembourg + 1 hour
+ensi maanantaina | January 4, 2027
+viime perjantaina | December 25, 2026
+9:00-17:30 | 17:30 − 9:00
+kaksikymmentäviisi kertaa neljä | 25 × 4
+sata jaettuna neljällä | 100 ÷ 4
+3 kertaa 25 euroa | 3 × 25 EUR
+2 potenssiin 10 | 2^10
+5 toiseen | 5^2
+neliöjuuri 16 | sqrt(16)
+luvun 81 neliöjuuri | sqrt(81)
+kuutiojuuri 27 | cbrt(27)
+sini 30 astetta | sin(30 degrees)
+puolitoista tuntia minuutteina | 1,5 hours → minutes
+kaksi ja puoli tuntia minuutteina | (2 + 1 ÷ 2) hours → minutes
+puoli tuntia sekunteina | (1 ÷ 2) hours → seconds
+kolme varttia minuutteina | 45 minutes → minutes
+4 x 5 metriä | 4 × 5 meters
+150 hv kilowatteina | 150 metric horsepower → kilowatts
+6 litraa sadalla mpg | 6 liters/100 kilometers → miles/US gallon
+2 h 45 min minuutteina | 2 hours + 45 minutes → minutes
+montako minuuttia on 2 tuntia | 2 hours → minutes
+montako grammaa on paunassa | 1 pound → grams
+montako senttiä on tuumassa | 1 inch → centimeters
+kuinka monta grammaa on unssissa | 1 ounce → grams
+montako senttiä on 5 tuumaa | 5 inches → centimeters
+9:00:sta 17:30:een | 17:30 − 9:00
+kello 9–17 | 17:00 − 9:00
+klo 9 - 17 | 17:00 − 9:00
+8:15 - 16:45 tunteina | 16:45 − 8:15 → hours
+8:15 ja 16:45 välillä | 16:45 − 8:15
+tänä iltana klo 8 | December 30, 2026, 20:00 Luxembourg
+tunti ja vartti | 1 hour + 15 minutes
+tunti ja 15 minuuttia | 1 hour + 15 minutes
+500 mt gt | 500 megabytes → gigabytes
+montako minuuttia on tunnissa | 1 hour → minutes
+alennus 20% 80 eurosta | 80 EUR − 20% × 80 EUR
+80 euroa 20% alennuksella | 80 EUR − 20% × 80 EUR
+20% alennus 80 | 80 − 20% × 80
+1:30 minuutteina | 1 hour + 30 minutes → minutes
+kello 15.30 Lontoo | December 30, 2026, 15:30 London, United Kingdom
+kello 9–17 tunteina | 17:00 − 9:00 → hours
+kello 8.15–16.45 minuutteina | 16:45 − 8:15 → minutes
+5 mailia montako kilometriä on | 5 miles → kilometers
+20 on montako prosenttia 80:sta | 20 ÷ 80 → %
+mikä viikonpäivä on 4. heinäkuuta 2027 | July 4, 2027 → day of the week
+mikä päivä tänään on | December 30, 2026 → day of the week
+dollarin kurssi | 1 USD
+2026 roomalaisina numeroina | 2026 → Roman numerals
+montako päivää on vuodessa 2028 | January 1, 2029 − January 1, 2028 → days
+4 aaria neliömetreinä | 4 square decameters → meters^2
+10 egee dollareina | 10 EUR → dollareina (USD)

@@ -1,0 +1,227 @@
+# The Estonian words. The header of ../common/words.txt explains the lines.
+silent: kui palju on, kui palju, palju on, palju, mitu, mis on, teisenda, teisendada, teisendus, konverdi, konverteeri, konverteerida, arvuta, arvutada, arvuta ümber, arvesta ümber, palun, maksab, see on, _st, -st, _ga, -ga, _ni, -ni, _lt, -lt, _ks, -ks, _le, -le, -t, on, vahel, vahele, vahemik, kurss, vahetuskurss, valuutakurss
+# --- words of rules
+per: iga
+per-after: -
+how-many: mitu
+for: -
+for-after: eest, jooksul, kohta, _ga
+over: -
+in: on, võrdub, on võrdne
+to: -
+into: -
+of: -
+of-after: _st, -st, st
+on: -
+off: soodustus, soodustust, allahindlus, allahindlust, soodukas
+percent-off: -
+off-after: soodustust, soodustus, soodustusega, allahindlust, allahindlus, allahindlusega
+off-before: soodustus, allahindlus
+by: -
+choose: -
+at: kell, kella, kiirusega
+at-after: kiirusega
+article: -
+each: iga, igaüks
+percent: protsenti, protsent, protsendi, protsendiline, prots, prots.
+percent-before: -
+percent-of: -
+of-reversed: -st, _st, -lt, _lt
+more-than: rohkem kui, enam kui
+less-than: vähem kui
+modulo: jääk jagamisel
+after: pärast, peale
+before: enne
+from: alates
+from-after: -st, _st
+ago: tagasi, eest
+ago-before: -
+ahead-before: -
+ahead-after: pärast, hiljem
+between: -
+and: ja, ning
+until: kuni, -st, _st, -st kuni, _st kuni
+until-after: _ni, -ni
+out-of: -
+share: mitu protsenti on, mitu protsenti
+share-of: on mitu protsenti
+share-after: mitu protsenti moodustab
+percent-change: protsentuaalne muutus, muutus protsentides
+rate: kurss, vahetuskurss, valuutakurss
+base: arvusüsteem, alusel, süsteemis
+radix 16: kuueteistkümnendsüsteemis, kuueteistkümnendsüsteem, kuueteistkümnendkujul
+radix 2: kahendsüsteemis, kahendsüsteem, kahendkujul, binaarselt
+radix 8: kaheksandsüsteemis, kaheksandsüsteem, kaheksandkujul
+radix 10: kümnendsüsteemis, kümnendsüsteem, kümnendkujul
+roman: Rooma numbrid, Rooma numbrites, Rooma numbritega, Rooma number
+fraction: murd, murruna, harilik murd, hariliku murruna
+decimal-mark: koma
+# --- dates and times
+ordinal: .
+era: a., a, aasta, aastal, . aasta, . aastal, . a, . a.
+now: praegu, mis kell on, mis kell, mis kell praegu on, mis kell on praegu, palju kell on, kui palju kell on, kell, kellaaeg, aeg, praegune aeg, hetkeaeg, kohalik aeg, täpne aeg
+noon: keskpäev, keskpäeval, lõuna ajal
+midnight: kesköö, keskööl, südaöö, südaööl
+before-noon: hommikul, hommik, enne lõunat, ennelõunal, e.l., täna hommikul
+after-noon: õhtul, õhtu, pärastlõunal, pärast lõunat, päeval, p.l., täna õhtul
+night: öösel
+oclock: -
+in-unit: sekundites, sekunditesse, minutites, minutitesse, tundides, tundidesse
+oclock-before: kell, kella
+and-half: -
+past-oclock: minutit, minut, min
+half-past 12: pool üks, pool 1
+half-past 1: pool kaks, pool 2
+half-past 2: pool kolm, pool 3
+half-past 3: pool neli, pool 4
+half-past 4: pool viis, pool 5
+half-past 5: pool kuus, pool 6
+half-past 6: pool seitse, pool 7
+half-past 7: pool kaheksa, pool 8
+half-past 8: pool üheksa, pool 9
+half-past 9: pool kümme, pool 10
+half-past 10: pool üksteist, pool 11
+half-past 11: pool kaksteist, pool 12
+zone-before: -
+zone-after: aja järgi, aeg, ajal, aja, ajas, järgi, kohaliku aja järgi
+weekday 1: esmaspäeval, esmaspäeva
+weekday 2: teisipäeval, teisipäeva
+weekday 3: kolmapäeval, kolmapäeva
+weekday 4: neljapäeval, neljapäeva
+weekday 5: reedel
+weekday 6: laupäeval, laupäeva
+weekday 7: pühapäeval, pühapäeva
+month 1: jaanuaril, jaanuari, jaanuaris
+month 2: veebruaril, veebruari, veebruaris
+month 3: märtsil, märtsi, märtsis
+month 4: aprillil, aprilli, aprillis
+month 5: mail, mais
+month 6: juunil, juunis
+month 7: juulil, juulis
+month 8: augustil, augusti, augustis
+month 9: septembril, septembri, septembris
+month 10: oktoobril, oktoobri, oktoobris
+month 11: novembril, novembri, novembris
+month 12: detsembril, detsembri, detsembris
+this: see, sel, sellel, käesolev, käesoleval
+next: järgmine, järgmisel, järgmise, tulev, tuleval, tuleva
+last: eelmine, eelmisel, eelmise, möödunud, viimane, viimasel
+place-ending: is>, i>, as>, a>, s>, gis>k, gi>k, us>, st>, l>
+which-weekday: nädalapäev, mis nädalapäev on, mis nädalapäev, mis päev on, mis päev
+which-weekday-today: tänane kuupäev, mis kuupäev täna on, mis päev täna on, mis nädalapäev täna on
+zone-difference: ajavahe, kellaaja vahe, ajaerinevus
+place Washington D.C.: Washington
+place Tallinn: Tallinn, Tallinna, Tallinnas, Eesti, Eestis, Tartu, Tartus
+place New York: New York, New Yorgi, New Yorgis, New Yorki, New Yorkis
+place Los Angeles: Los Angeles, Los Angelese, Los Angeleses
+place San Francisco: San Francisco
+place Chicago: Chicago
+place Toronto: Toronto
+place Boston: Boston
+place Miami: Miami
+place Las Vegas: Las Vegas, Las Vegase, Las Vegases
+place Seattle: Seattle
+place Houston: Houston
+place Dallas: Dallas, Dallase, Dallases
+place Denver: Denver
+place Barcelona, Spain: Barcelona
+place Manchester, United Kingdom: Manchester
+place Edinburgh: Edinburgh
+place Sydney: Sydney
+place Melbourne: Melbourne
+place Istanbul: Istanbul, Istanbuli, Istanbulis
+place Ankara: Ankara
+place Antalya: Antalya
+place Delhi: Delhi
+place New Delhi: New Delhi
+place Mumbai: Mumbai
+place Shanghai: Shanghai
+place Hamburg: Hamburg, Hamburgi, Hamburgis
+place Venice: Veneetsia
+place Minsk: Minsk, Minski, Minskis
+place Sofia: Sofia
+place Tel Aviv: Tel Aviv
+place Zagreb: Zagreb
+place Sarajevo: Sarajevo
+place Ljubljana: Ljubljana
+place Skopje: Skopje
+place Tirana: Tirana
+place Vilnius: Vilnius, Vilniuse, Vilniuses, Leedu
+place Kaunas: Kaunas, Kaunase, Kaunases
+place Rio de Janeiro: Rio de Janeiro
+place Buenos Aires: Buenos Aires, Buenos Airese, Buenos Aireses
+place Tokyo: Tokyo, Tokio
+place Bali: Bali
+place Phuket: Phuket
+place Malta: Malta
+place Gothenburg: Göteborg, Göteborgi, Göteborgis
+place Helsinki: Helsingi, Soome
+place Kyiv: Kiiev, Kiievi, Kiievis, Kiev
+place St. Petersburg, Russia: Peterburi, Piiter
+place London, United Kingdom: London, Londoni, Londonis
+# --- arithmetic
+plus: pluss, plus, liita, liidetud
+minus: miinus, lahutada
+times: korda, korrutatud, korrutada
+divided-by: jagatud, jagada, jaga
+to-the-power-of: astmes
+exponent-after 2: ruudus
+exponent-after 3: kuubis
+exponent-before 2: ruut_, ruut
+exponent-before 3: kuup_, kuup
+dozen: tosin, tosinat, tosina
+part 2: pool, poole, poolt, pool_
+part 3: kolmandik, kolmandikku, kolmandiku
+part 4: veerand, veerandi, veerandit, neljandik, neljandikku
+letters-alone 3: k
+letters 6: M, mln, mln., milj, mlj
+letters 9: mld, mld., mlrd
+letters 12: trl
+number 0.75: kolmveerand
+number 1.5: poolteist, poolteise, pooltteist, pooleteise
+number 1: ühe, üht, ühte
+number 2: kahe, kaht, kahte
+number 3: kolme
+number 4: nelja
+number 5: viie, viit
+number 6: kuue, kuut
+number 7: seitsme, seitset
+number 8: kaheksat
+number 9: üheksat
+number 10: kümne, kümmet
+number 11: üheteistkümne, üheteist
+number 12: kaheteistkümne, kaheteist
+number 13: kolmeteistkümne
+number 14: neljateistkümne
+number 15: viieteistkümne
+number 20: kahekümne
+number 30: kolmekümne
+number 40: neljakümne
+number 50: viiekümne
+number 60: kuuekümne
+number 90: üheksakümne
+number 100: sada, saja, sadat
+number 1000: tuhat, tuhande, tuhandet, tuh, tuh.
+number 1000000: miljon, miljonit, miljoni, mln, mln., milj
+number 1000000000: miljard, miljardit, miljardi, mld, mld., mlrd
+number 1000000000000: triljon, triljonit, triljoni
+# --- functions; the international names are always known
+function sqrt: ruutjuur, ruutjuur arvust, juur, juur arvust
+function cbrt: kuupjuur, kuupjuur arvust
+function sin: siinus
+function cos: koosinus
+function tan: tangens
+function ln: naturaallogaritm
+function log: logaritm, kümnendlogaritm
+function abs: absoluutväärtus
+function average: keskmine, aritmeetiline keskmine
+function sum: summa
+function min: miinimum
+function max: maksimum
+function factorial: faktoriaal
+function-after average: -
+function lcm: vähim ühiskordne, VÜK
+function gcd: suurim ühistegur, SÜT
+function-after sqrt: ruutjuur
+function-after cbrt: kuupjuur
+function-after factorial: faktoriaal

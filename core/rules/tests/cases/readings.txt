@@ -1,0 +1,52 @@
+8 dax	8 heavy daxes
+8 dax + 3 dax	8 heavy daxes + 3 heavy daxes
+8 dax * 3 blips	8 heavy daxes × 3 blips
+8 dax in dollops	8 wet daxes → dollops
+1/2 dax in dollops	(1 ÷ 2) wet daxes → dollops
+8 dax + 3 dollops	8 wet daxes + 3 dollops
+8 dax + 3 dax in dollops	8 wet daxes + 3 wet daxes → dollops
+3 dollops at ¤2/dax	3 dollops × 2 FRB/wet dax
+3 zorks for 2 FRB wo zork wo drecks	3 zorks × 2 FRB/zork → drecks
+3 glims for 2 FRB wo glim wo drecks	3 glims × 2 FRB/glim → drecks
+3 zorks for 2 blips wo zork wo bloops	3 zorks × 2 blips/zork → bloops
+3 blips for 2 zorks wo blips wo zorkling	3 blips ÷ 2 zorks → blips/zorkling
+8 swig	8 swelters
+8 swig + 3 swig	8 swelters + 3 swelters
+8 swig/zork * 3 zorks	8 swelters/zork × 3 zorks
+8 swig * 2	8 fizzles × 2
+8 swig / 2 zorks	8 fizzles ÷ 2 zorks
+2 blips * 8 swig	2 blips × 8 fizzles
+(8 swig)^2	(8 fizzles)^2
+squareroot((8 swig)^2)	squareroot((8 fizzles)^2)
+8 swig + 10%	8 fizzles + 10% × 8 fizzles
+8 swelters * 2	IncompatibleUnits: 8 swelters * 2
+squareroot(8 swelters)	IncompatibleUnits: squareroot(8 swelters)
+-(8 swelters + 3 swelters)	IncompatibleUnits: -(8 swelters + 3 swelters)
+8 dax in blips	IncompatibleUnits: 8 dax in blips
+5 glims at 3 dax/glim	5 glims × 3 heavy daxes/glim
+8 dax / 2 dollops	8 wet daxes ÷ 2 dollops
+8 dax / 2 zorks	8 heavy daxes ÷ 2 zorks
+9:00 twin	Dudeka 30, 2026, 9:00 early Twin, Up
+now in twin	Dudeka 29, 2026, 9:36 late home → Twin, Up
+now in twin, down	Dudeka 29, 2026, 9:36 late home → Twin, Down
+5 in in in	5 blips → blips
+5 in in 2 zorks	5 blips ÷ 2 zorks
+9:00 to far away	Dudeka 29, 2026, 9:00 early home → far away
+9:00 to 17:30 to zorklets	5:30 late − 9:00 early → zorklets
+tomorrow at noon - now at noon	IncompatibleUnits: now at noon
+between sento and kvin zorks ago and now	Dudeka 29, 2026, 9:36 late home − (Dudeka 29, 2026, 9:36 late home − 105 zorks)
+3 zorks from now	Dudeka 29, 2026, 9:36 late home + 3 zorks
+from now to tomorrow	Dudeka 30, 2026 − Dudeka 29, 2026, 9:36 late home
+¤2.5 milion	2,500,000 FRB
+¤1 1/2	(1 + 1 ÷ 2) FRB
+¤½	(1 ÷ 2) FRB
+¤kvin	5 FRB
+¤(2 + 3)	(2 + 3) FRB
+¤squareroot(16)	squareroot(16) FRB
+¤-5	−5 FRB
+¤60/4 zorks	60 FRB ÷ 4 zorks
+¤2.5 milion/zork	2,500,000 FRB/zork
+5 glims - ¤0 / 1 frobling * 1 glim	5 glims − 0 FRB ÷ 1 frobling × 1 glim
+¤ - 2	Syntax: ¤
+¤ + 2	Syntax: ¤
+3 blips for 2 zorks wo bloops	3 blips ÷ 2 zorks → bloops/zork

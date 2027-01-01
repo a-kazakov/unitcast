@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ja</string>
+
+    <string name="query">入力</string>
+    <string name="query_hint">換算または計算</string>
+    <string name="clear">消去</string>
+    <string name="more_options">その他のオプション</string>
+    <string name="copy">コピー</string>
+    <string name="copied">コピーしました</string>
+    <string name="copy_ways">コピーの方法</string>
+    <string name="copy_number">数値のみ</string>
+    <string name="copy_exact">正確な値</string>
+    <string name="copy_with_units">単位付きの数値</string>
+    <string name="copy_formatted">書式付き</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">小数点以下10桁</string>
+    <plurals name="copy_digits">
+        <item quantity="other">%1$s桁</item>
+    </plurals>
+    <string name="exact_value">正確な値: %1$s</string>
+    <string name="approximately">約 %1$s</string>
+    <string name="history">履歴</string>
+    <string name="no_history">入力した計算がここに表示されます</string>
+    <string name="back">戻る</string>
+    <string name="clear_history">消去</string>
+    <string name="history_cleared">履歴を消去しました</string>
+    <string name="undo">元に戻す</string>
+    <string name="use_again">もう一度使う</string>
+    <string name="rates_of">レート\n%1$s</string>
+    <string name="unix_time">UNIX時間</string>
+
+    <string name="how_it_works">換算や計算をふだんの言葉で入力してください。</string>
+    <string name="try_this">例：</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>6ftをcmに</item>
+        <item>95°F</item>
+        <item>80の20%引き</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>ロンドン15時</item>
+    </string-array>
+
+    <string name="unfinished">入力が途中です</string>
+    <string name="unknown_word">わからない言葉です</string>
+    <string name="invalid_number">数や日付として正しくありません</string>
+    <string name="missing_operator">ここに演算記号が必要です</string>
+    <string name="syntax">ここには使えません</string>
+    <string name="incompatible_units">これらの単位は組み合わせられません</string>
+    <string name="too_complex">入力が長すぎます</string>
+    <string name="undefined">定義されていません</string>
+    <string name="out_of_domain">この値には結果がありません</string>
+    <string name="too_large">数が大きすぎます</string>
+    <string name="missing_rate">この通貨の為替レートがありません</string>
+    <string name="internal_failure">計算できませんでした</string>
+
+    <string name="settings">設定</string>
+    <string name="languages">言語</string>
+    <string name="languages_explained">順序は、デフォルトで選ばれる単位に影響します。</string>
+    <string name="add_language">言語を追加</string>
+    <string name="search_language">検索</string>
+    <string name="no_such_language">該当する言語がありません</string>
+    <string name="remove_language">%1$sを削除</string>
+    <string name="move_up">上へ移動</string>
+    <string name="move_down">下へ移動</string>
+    <string name="exchange_rates">為替レート</string>
+    <string name="update_rates">為替レートを更新</string>
+    <string name="rates_updated">為替レートを更新しました</string>
+    <string name="rates_unchanged">為替レートに変更はありません</string>
+    <string name="rates_not_updated">為替レートを更新できませんでした</string>
+    <string name="version">バージョン</string>
+
+    <string name="about">このアプリについて</string>
+    <string name="source_code">ソースコード</string>
+    <string name="privacy_policy">プライバシー ポリシー</string>
+    <string name="licences">ライセンス</string>
+    <string name="data_and_libraries">データとライブラリ</string>
+    <string name="places">地名</string>
+    <string name="names_of_units">単位と日付の名称</string>
+    <string name="libraries">ライブラリ</string>
+</resources>

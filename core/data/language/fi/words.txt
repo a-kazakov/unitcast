@@ -1,0 +1,183 @@
+# The Finnish words. The header of ../common/words.txt explains the lines.
+silent: :een, :iin, :hin, asti, saakka, _sta, _stä, paljonko on, paljonko, paljon on, paljonko maksaa, kuinka paljon on, kuinka paljon, kuinka monta, kuinka pitkä on, kuinka painava on, montako, monta, mitä on, mikä on, mitä, laske, muunna, muuta, muunnos, muunnettuna, vaihda, vaihdettuna, kiitos, noin, n., :sta, :stä, :n, :tä, :ta, luvun, maanantaina, _han, _hän, _ko, _kö, välillä, välissä, välinen, on, ovat, kurssi, valuuttakurssi, vaihtokurssi, kurssi tänään
+# --- words of rules
+per: per, joka, jokaista
+per-after: -
+how-many: montako, kuinka monta
+for: -
+for-after: ajan, ajalta, tunnin ajan
+over: per
+in: on, ovat, on yhtä kuin, yhtä kuin, yhtä suuri kuin, vastaa, tekee, muutettuna
+to: -
+into: -
+of: luvusta, summasta, hinnasta, määrästä
+of-after: _sta, _stä, :sta, :stä
+on: -
+off: alennus, alennusta, alennus hinnasta, alennus summasta, alennusta hinnasta, ale
+percent-off: -
+off-after: alennuksella, alennus, alennuksella, alennuksessa, alennuksen jälkeen, alella
+off-before: alennus, alennusta
+of-reversed: _sta, _stä, :sta, :stä
+by: -
+choose: -
+at: klo, klo., kello, klo:lta, nopeudella, vauhdilla, keskinopeudella, hinnalla, hintaan
+at-after: nopeudella, vauhdilla, hintaan
+article: -
+each: kukin, joka, jokainen, kpl
+percent: prosenttia, prosentti, prosentin, pros., pros, %:n, %:a, %:ia
+percent-before: -
+percent-of: -
+more-than: enemmän kuin, suurempi kuin
+less-than: vähemmän kuin, pienempi kuin
+modulo: modulo
+after: -
+before: ennen
+from: -
+from-after: :sta, :stä
+ago: sitten
+ago-before: -
+ahead-before: -
+ahead-after: päästä, kuluttua, myöhemmin, jälkeen
+between: -
+and: ja, sekä
+until: :sta, :stä, jäljellä
+until-after: asti, saakka
+out-of: -
+share: montako prosenttia on, kuinka monta prosenttia on, montako prosenttia, kuinka monta prosenttia
+share-of: on montako prosenttia, on kuinka monta prosenttia
+share-after: -
+percent-change: prosentuaalinen muutos, muutosprosentti, muutos prosentteina
+rate: kurssi, valuuttakurssi, vaihtokurssi, kurssi tänään
+base: kantaluku
+radix 16: heksadesimaalina, heksadesimaali, heksana, heksaksi, heksalukuna, heksadesimaalilukuna
+radix 2: binäärinä, binääri, binääriksi, binäärilukuna
+radix 8: oktaalina, oktaali, oktaaliksi, oktaalilukuna
+radix 10: desimaalina, desimaali, desimaaliksi, desimaalilukuna
+roman: roomalaiset numerot, roomalaisina numeroina, roomalaisilla numeroilla, roomalainen numero
+fraction: murtoluku, murtolukuna
+decimal-mark: pilkku
+# --- dates and times
+ordinal: ., :s, :nä, :na
+era: -
+now: nyt, kello, aika, kellonaika, paljonko kello on, paljonko kello on nyt, paljonko kello, paljon kello on, mitä kello on, mitä kello on nyt, mikä kellonaika on, mikä on kellonaika, mikä on kello, tämänhetkinen aika, paikallinen aika
+from-today -2: toissapäivänä
+noon: keskipäivä, keskipäivällä
+midnight: keskiyö, keskiyöllä, puoliyö, puoliyöllä
+before-noon: aamulla, aamupäivällä, aamuyöllä, tänä aamuna, aamuna
+after-noon: iltapäivällä, illalla, päivällä, tänä iltana, tänään illalla, iltana
+night: yöllä
+oclock: -
+in-unit: sekunteina, sekunneissa, sekunneiksi, minuutteina, minuuteissa, minuuteiksi, tunteina, tunneissa, tunneiksi
+oclock-before: klo, klo., kello
+and-half: -
+past-oclock: -
+half-past 12: puoli yksi, puoli yhdeltä, puoli 1
+half-past 1: puoli kaksi, puoli kahdelta, puoli 2
+half-past 2: puoli kolme, puoli kolmelta, puoli 3
+half-past 3: puoli neljä, puoli neljältä, puoli 4
+half-past 4: puoli viisi, puoli viideltä, puoli 5
+half-past 5: puoli kuusi, puoli kuudelta, puoli 6
+half-past 6: puoli seitsemän, puoli seitsemältä, puoli 7
+half-past 7: puoli kahdeksan, puoli kahdeksalta, puoli 8
+half-past 8: puoli yhdeksän, puoli yhdeksältä, puoli 9
+half-past 9: puoli kymmenen, puoli kymmeneltä, puoli 10
+half-past 10: puoli yksitoista, puoli yhdeltätoista, puoli 11
+half-past 11: puoli kaksitoista, puoli kahdeltatoista, puoli 12
+zone-before: -
+zone-after: aikaa, aika, ajassa, aikana, paikallista aikaa, paikallinen aika
+weekday 1: maanantain, maanantaista, maanantaihin
+weekday 2: tiistain, tiistaista, tiistaihin
+weekday 3: keskiviikon, keskiviikosta, keskiviikkoon
+weekday 4: torstain, torstaista, torstaihin
+weekday 5: perjantain, perjantaista, perjantaihin
+weekday 6: lauantain, lauantaista, lauantaihin
+weekday 7: sunnuntain, sunnuntaista, sunnuntaihin
+this: tämä, tänä
+next: ensi, seuraava, seuraavana, tuleva, tulevana
+last: viime, edellinen, edellisenä, viimeisin
+place-ending: ngissa>nki, ngissä>nki, ngin>nki, issa>, issä>, ssa>, ssä>, in>, n>, lla>, llä>, eella>e, een>e, russa>rku, run>rku, dessa>si, den>si, nnissa>nti, nnin>nti
+which-weekday: viikonpäivä, mikä viikonpäivä on, mikä viikonpäivä, mikä päivä on, mikä viikonpäivä oli
+which-weekday-today: tämän päivän päivämäärä, mikä päivä tänään on, mikä viikonpäivä tänään on, monesko päivä tänään on, mikä päivä on tänään
+zone-difference: aikaero, aikaero välillä, kellonaikojen ero
+place Helsinki: Suomen, Suomessa, Suomi
+place New York: New York, New Yorkin, New Yorkissa, New Yorkista
+place Los Angeles: Los Angeles, Los Angelesin, Los Angelesissa
+place San Francisco: San Francisco, San Franciscon, San Franciscossa
+place Las Vegas: Las Vegas, Las Vegasin, Las Vegasissa
+place Stockholm: Ruotsin, Ruotsissa
+place Tampere: Tampere
+place Turku: Turku
+place Espoo: Espoo
+place Vantaa: Vantaa
+place Oulu: Oulu
+place Rovaniemi: Rovaniemi
+place Istanbul: Istanbul
+place Chicago: Chicago
+place Toronto: Toronto
+place Singapore: Singapore
+place Delhi: Delhi
+place Sydney: Sydney
+place Melbourne: Melbourne
+place Seattle: Seattle
+place Boston: Boston
+place Houston: Houston
+place Miami: Miami
+place Dallas: Dallas
+place Denver: Denver
+place Vancouver: Vancouver
+place Montreal: Montreal
+place Mumbai: Mumbai
+place Shanghai: Shanghai
+place Seoul: Soul
+place Manila: Manila
+place Jakarta: Jakarta
+place Nairobi: Nairobi
+place Honolulu: Honolulu
+place Barcelona: Barcelona
+place Milan: Milano
+place Munich: München
+place Frankfurt: Frankfurt
+place Washington D.C.: Washington
+# --- arithmetic
+plus: plus, lisättynä
+minus: miinus, vähennettynä
+times: kertaa, kerrottuna
+divided-by: jaettuna, jaettu, jaa
+to-the-power-of: potenssiin, korotettuna potenssiin
+exponent-after 2: toiseen, toiseen potenssiin, neliöön, neliössä
+exponent-after 3: kolmanteen, kolmanteen potenssiin, kuutioon, kuutiossa
+exponent-before 2: neliö, neliö_
+exponent-before 3: kuutio, kuutio_
+dozen: tusina, tusinaa
+part 2: puoli, puolet, puolikas, puolta, puolen, puolikasta
+part 3: kolmasosa, kolmasosaa, kolmannes, kolmannesta
+part 4: neljäsosa, neljäsosaa, neljännes, neljännestä
+letters-alone 3: k
+letters 6: M, milj, milj., mn
+letters 9: mrd, mrd.
+letters 12: bilj
+number 1.5: puolitoista, puolentoista, puoltatoista
+number 1000: tuhat, tuhatta, tuhannen, tuhansia, tuh., tuh
+number 1000000: miljoona, miljoonaa, miljoonan, miljoonia, milj., milj
+number 1000000000: miljardi, miljardia, miljardin, miljardeja, mrd., mrd
+number 1000000000000: biljoona, biljoonaa, biljoonan
+# --- functions; the international names are always known
+function sqrt: neliöjuuri, neliöjuuri luvusta, neliöjuuri luvun, juuri, juuri luvusta
+function cbrt: kuutiojuuri, kuutiojuuri luvusta, kolmas juuri
+function sin: sini
+function cos: kosini
+function tan: tangentti
+function ln: luonnollinen logaritmi, luonnollinen logaritmi luvusta
+function log: logaritmi, logaritmi luvusta
+function abs: itseisarvo, itseisarvo luvusta
+function average: keskiarvo
+function sum: summa
+function min: minimi, pienin
+function max: maksimi, suurin
+function factorial: kertoma luvusta
+function-after average: -
+function lcm: pienin yhteinen jaettava, pyj
+function gcd: suurin yhteinen tekijä, syt
+function-after sqrt: neliöjuuri
+function-after cbrt: kuutiojuuri
+function-after factorial: kertoma

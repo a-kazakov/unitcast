@@ -1,0 +1,162 @@
+# The Swedish words. The header of ../common/words.txt explains the lines.
+silent: rabatten, vad är, vad blir, vad kostar, hur mycket är, hur mycket blir, hur mycket, hur många, hur långt är, hur tungt är, det är, är det, blir det, går det, det går, finns det, räkna ut, räkna om, omräkna, omräknat, omvandla, konvertera, konverterat, växla, tack, snälla, den, det, de, på, för, ca, cirka, antal, hur länge, hur lång tid, är, kurs, växelkurs, valutakurs, kurs på, växelkurs idag, kursen på
+# --- words of rules
+per: per, i, om, på, varje, pr, pr.
+per-after: -
+how-many: hur många
+for: för, i, under
+for-after: -
+over: på, under, mellan
+in: i, är, finns det i, är det i, går det på, går det i, ryms i, till, blir, är lika med, lika med, motsvarar, uttryckt i, omräknat till, omvandlat till, är det på, finns det på, har
+to: till
+into: -
+of: av, på, av en, av ett
+of-after: -
+on: -
+off: rabatt på, rabatt från, avdrag på, rea på
+percent-off: -
+off-after: rabatt, avdrag
+off-before: rabatt på, rabatt
+by: -
+choose: -
+at: kl., kl, klockan, vid, à, á, med en hastighet av, med hastigheten, i en hastighet av
+at-after: -
+article: -
+each: varje, var, vart, varje enskild
+percent: procent, proc
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: mer än, större än
+less-than: mindre än
+modulo: modulo
+after: efter
+before: före, innan
+from: från, från och med, fr.o.m., sedan
+from-after: -
+ago: sedan, sen
+ago-before: -
+ahead-before: om
+ahead-after: senare, framåt
+between: mellan
+and: och, plus
+until: till, till och med, t.o.m., tills, fram till, kvar till, är det till, är det kvar till
+until-after: -
+out-of: -
+share: hur många procent är, hur många procent utgör, hur många procent, hur stor procentandel är
+share-of: hur många procent av, hur stor andel av
+share-after: -
+percent-change: procentuell förändring, procentuell ökning, procentuell minskning, förändring i procent
+rate: kurs, växelkurs, valutakurs, kurs på, växelkurs idag, kursen på, _kurs, _kursen
+base: bas, i bas
+radix 16: hexadecimalt, hexadecimal, hexadecimala
+radix 2: binärt, binär, binära
+radix 8: oktalt, oktal, oktala
+radix 10: decimalt, decimal, decimala
+roman: romerska siffror, romersk siffra, romerska tal, med romerska siffror
+fraction: bråk, ett bråk, bråkform
+decimal-mark: komma
+# --- dates and times
+ordinal: :e, :a, e, a
+era: -
+now: nu, tid, tiden, klockan, vad är klockan, vad är klockan nu, vad är klockan just nu, hur mycket är klockan, hur mycket är klockan nu, vad är tiden, just nu, aktuell tid, lokal tid
+from-today 0: idag
+from-today 1: imorgon
+from-today 2: iövermorgon, övermorgon
+from-today -1: igår
+from-today -2: iförrgår, förrgår
+noon: kl. 12 på dagen, mitt på dagen
+midnight: midnatt
+before-noon: fm, f.m., på morgonen, på förmiddagen, imorse, i morse
+after-noon: em, e.m., på eftermiddagen, på kvällen, ikväll, i kväll, i eftermiddag
+night: på natten, om natten, natten, inatt, i natt
+oclock: -
+oclock-before: kl., kl, klockan
+and-half: -
+past-oclock: -
+half-past 12: halv ett, halv 1
+half-past 1: halv två, halv 2
+half-past 2: halv tre, halv 3
+half-past 3: halv fyra, halv 4
+half-past 4: halv fem, halv 5
+half-past 5: halv sex, halv 6
+half-past 6: halv sju, halv 7
+half-past 7: halv åtta, halv 8
+half-past 8: halv nio, halv 9
+half-past 9: halv tio, halv 10
+half-past 10: halv elva, halv 11
+half-past 11: halv tolv, halv 12
+zone-before: -
+zone-after: tid, lokal tid, lokaltid, _tid
+weekday 1: måndagen, måndagar
+weekday 2: tisdagen, tisdagar
+weekday 3: onsdagen, onsdagar
+weekday 4: torsdagen, torsdagar, tor
+weekday 5: fredagen, fredagar
+weekday 6: lördagen, lördagar
+weekday 7: söndagen, söndagar
+month 3: mar
+month 6: jun
+month 7: jul
+month 9: sept
+this: denna, den här, detta, det här, nästkommande
+next: nästa, kommande
+last: förra, senaste, föregående
+place-ending: s>
+which-weekday: veckodag, vilken veckodag är, vilken dag är, vilken veckodag var, vilken dag var, vilken veckodag, vilken dag infaller
+which-weekday-today: dagens datum, datum idag, vilken dag är det, vilken dag är det idag, vilket datum är det, vilket datum är det idag, vad är det för dag idag, vad är det för datum idag
+zone-difference: tidsskillnad mellan, tidsskillnad, tidsskillnaden mellan
+place Washington D.C.: Washington
+place Stockholm: svensk, svenska, Sverige
+place New York: New York
+place Chicago: Chicago
+place Sydney: Sydney
+place Toronto: Toronto
+place Singapore: Singapore
+place Istanbul: Istanbul
+place Delhi: Delhi
+place Dubai: Dubai
+# --- arithmetic
+plus: plus, adderat med
+minus: minus, med
+times: gånger, multiplicerat med, multiplicerad med, ggr
+divided-by: delat med, delat på, delat i, dividerat med, dividerad med, genom
+to-the-power-of: upphöjt till, upphöjt i, upphöjd till
+exponent-after 2: i kvadrat, kvadrat
+exponent-after 3: i kubik, kubik
+exponent-before 2: kvadrat, kvadrat_, kv, kv.
+exponent-before 3: kubik, kubik_
+dozen: dussin
+part 2: halv, halvt, halva, hälften, en halv, ett halvt
+part 3: tredjedel, tredjedelar, en tredjedel
+part 4: fjärdedel, fjärdedelar, en fjärdedel
+letters-alone 3: k
+letters 6: M, mn, milj, mkr
+letters 9: md, mdr, mrd
+letters 12: bn
+number 1.5: en och en halv, ett och ett halvt, en och halv, halvannan, halvtannat
+number 100: hundra, ett hundra
+number 1000: tusen, ettusen, ett tusen
+number 1000000: miljon, miljoner, milj, milj., mn
+number 1000000000: miljard, miljarder, md, mdr
+number 1000000000000: biljon, biljoner
+# --- functions; the international names are always known
+function sqrt: roten ur, kvadratroten ur, kvadratroten av, roten av, kvadratrot, kvadratroten, roten, rot
+function cbrt: kubikroten ur, kubikroten av, tredje roten ur, tredjeroten ur, kubikroten, kubikrot
+function sin: sinus för, sinus av, sinus
+function cos: cosinus för, cosinus av, cosinus
+function tan: tangens för, tangens av, tangens
+function ln: naturliga logaritmen av, naturliga logaritmen för, naturliga logaritmen, naturlig logaritm
+function log: logaritmen av, logaritmen för, logaritmen, logaritm, tiologaritmen av
+function abs: absolutbeloppet av, absolutbelopp, absolutvärdet av
+function average: medelvärdet av, genomsnittet av, medelvärde av, genomsnitt av, medelvärde, genomsnitt, snittet av
+function sum: summan av, summa
+function min: minsta av, minimum av
+function max: största av, maximum av
+function factorial: fakulteten av
+function-after average: -
+function lcm: minsta gemensamma multipel av, minsta gemensamma multipel, mgm
+function gcd: största gemensamma delare av, största gemensamma delare, sgd
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: fakultet

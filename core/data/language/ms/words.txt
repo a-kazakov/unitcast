@@ -1,0 +1,139 @@
+# The Malay words. The header of ../common/words.txt explains the lines.
+silent: berapa, berapakah, itu, ialah, adalah, ada, sama dengan berapa, bersamaan, bersamaan dengan, bersamaan berapa, setara dengan, tukar, tukarkan, tukaran, penukaran, kira, kirakan, tolong, sila, kadar, kadar tukaran, harga, iaitu, ya, lebih kurang, kira-kira, tarikh, gaji, upah, jam, hari, nak, suhu, kadar pertukaran, kadar hari ini
+# --- words of rules
+per: setiap, tiap, tiap-tiap, per, se_, untuk, bagi
+per-after: -
+how-many: berapa
+for: selama, untuk, bagi
+for-after: -
+over: -
+in: dalam, di, sama dengan, ke, kat
+to: ke, kepada, jadi, menjadi
+into: -
+of: daripada, dari, drpd, atas
+of-after: -
+on: -
+off: diskaun daripada, diskaun untuk, diskaun atas, diskaun dari, potongan daripada, potongan untuk, potongan harga
+percent-off: untuk, ke atas, diskaun
+off-after: diskaun, potongan
+off-before: diskaun, potongan, diskaun sebanyak
+by: kali, darab
+choose: -
+at: pukul, pada, pada pukul, pada jam, pkl, di, dengan, dengan harga, dengan kelajuan, pada kelajuan, kelajuan, pada hari
+at-after: -
+article: se_
+each: setiap, tiap, tiap-tiap, masing-masing
+percent: peratus, persen
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: lebih daripada
+less-than: kurang daripada
+modulo: mod, modulo, baki bahagi
+after: selepas, lepas, setelah, sesudah
+before: sebelum
+from: dari, daripada, sejak, bermula, mulai, dari pukul, dari jam
+from-after: -
+ago: lalu, yang lalu, lepas, yang lepas, dahulu, dulu
+ago-before: -
+ahead-before: dalam
+ahead-after: lagi, kemudian, akan datang, dari sekarang
+between: antara
+and: dan, lebih
+until: hingga, sehingga, sampai, ke, hingga pukul, sampai pukul, hingga jam, lagi hingga, lagi sehingga, lagi sampai, lagi sebelum, sebelum
+until-after: -
+out-of: -
+share: berapa peratus, berapa peratuskah
+share-of: berapa peratus daripada, berapa peratus dari
+share-after: -
+percent-change: perubahan peratusan, peratusan perubahan, peratus perubahan
+rate: kadar pertukaran, kadar tukaran, kadar, kadar hari ini
+base: asas
+radix 16: perenambelasan, heksadesimal, heksa
+radix 2: perduaan, binari
+radix 8: perlapanan, oktal
+radix 10: perpuluhan
+roman: angka Roman, nombor Roman, Roman
+fraction: pecahan, bentuk pecahan
+decimal-mark: perpuluhan
+# --- dates and times
+ordinal: hb, hb.
+era: -
+now: sekarang, saat ini, pukul berapa, pukul berapa sekarang, sekarang pukul berapa, jam berapa, jam berapa sekarang, sekarang jam berapa, waktu, waktu sekarang, waktu tempatan, masa, masa sekarang
+noon: tengah hari, tengahari
+midnight: tengah malam, 12 tengah malam, pukul 12 tengah malam
+before-noon: pagi, subuh, PG
+after-noon: petang, tengah hari, tengahari, PTG
+night: malam
+oclock: -
+oclock-before: pukul, pkl, pkl., jam, pada pukul
+and-half: setengah
+past-oclock: minit
+zone-before: waktu, masa
+zone-after: -
+this: ini, minggu ini
+next: depan, minggu depan, hadapan, minggu hadapan, berikutnya, akan datang, yang akan datang
+last: lalu, yang lalu, lepas, yang lepas, minggu lepas, minggu lalu
+place-ending: -
+which-weekday: hari dalam minggu, hari apa, hari apakah, jatuh pada hari apa
+which-weekday-today: tarikh hari ini, hari ini hari apa, hari ini berapa hari bulan, hari apa hari ini, apakah tarikh hari ini
+zone-difference: perbezaan masa antara, perbezaan masa, perbezaan waktu antara
+place Washington D.C.: Washington
+place Mecca: Makkah, Mekah
+place Kuala Lumpur: Kuala Lumpur, KL, Malaysia
+place Kota Kinabalu: Kota Kinabalu, KK
+place Johor Bahru: Johor Bahru, JB
+place London: London, England
+place Seoul: Korea
+# --- arithmetic
+plus: tambah, campur, ditambah, dicampur, ditambah dengan
+minus: tolak, ditolak, kurang, minus, negatif, tolak diskaun, ditolak diskaun, dengan diskaun, selepas diskaun, lepas diskaun, tolak potongan
+times: darab, didarab, didarabkan, didarab dengan, didarabkan dengan, kali
+divided-by: bahagi, dibahagi, dibahagikan, dibahagi dengan, dibahagikan dengan
+to-the-power-of: dikuasakan, dikuasakan dengan, kuasa ke
+exponent-after 2: persegi, kuasa dua, kuasa 2, ganda dua
+exponent-after 3: padu, kuasa tiga, kuasa 3, kubik
+exponent-before 2: -
+exponent-before 3: -
+dozen: dozen, sedozen
+part 2: setengah, separuh, separa, perdua
+part 3: sepertiga, pertiga
+part 4: suku, sesuku, seperempat, perempat
+letters-alone 3: k, rb
+letters 6: j, juta
+letters 9: b
+letters 12: t
+number 1.5: satu setengah
+number 2.5: dua setengah
+number 3.5: tiga setengah
+number 4.5: empat setengah
+number 5.5: lima setengah
+number 6.5: enam setengah
+number 7.5: tujuh setengah
+number 8.5: lapan setengah
+number 9.5: sembilan setengah
+number 1000: ribu, seribu
+number 1000000: juta, sejuta
+number 1000000000: bilion, sebilion
+number 1000000000000: trilion, setrilion
+# --- functions; the international names are always known
+function sqrt: punca kuasa dua, punca kuasa dua bagi, punca kuasa dua daripada, punca kuasa dua dari, punca kuasa 2, akar kuasa dua, punca, akar
+function cbrt: punca kuasa tiga, punca kuasa tiga bagi, punca kuasa tiga daripada, punca kuasa tiga dari, punca kuasa 3, akar kuasa tiga
+function sin: sinus
+function cos: kosinus
+function tan: tangen
+function ln: logaritma asli, log asli
+function log: logaritma
+function abs: nilai mutlak, nilai mutlak bagi
+function average: purata, purata bagi, min bagi
+function sum: jumlah, jumlah bagi, hasil tambah
+function min: nilai terkecil, terkecil, minimum
+function max: nilai terbesar, terbesar, maksimum
+function factorial: faktorial bagi, faktorial
+function-after average: -
+function lcm: gandaan sepunya terkecil, GSTK
+function gcd: faktor sepunya terbesar, FSTB
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: faktorial
+from-today 3: tulat

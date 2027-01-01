@@ -1,0 +1,24 @@
+5 blips in blips + blorps + bloops	5 blips → blips + blorps + bloops
+500 zorklings zorks zorklets, and zorklings	500 zorklings → zorks + zorklets + zorklings
+blorp in bloops + blips	1 blorp → bloops + blips
+blorp bloops blips	1 blorp → bloops + blips
+5 blorps in + bloops	5 blorps → blips + bloops
+5 blorps to in + bloops	5 blorps → blips + bloops
+5 blorps to bloops in blips	5 blorps → bloops → blips
+5 bloops in	5 bloops → blips
+5 bloops in in	5 bloops → blips
+5 blorps in bloops + bloops	5 blorps → bloops
+5 blorps in blips + bloops + in	5 blorps → blips + bloops
+5 FRB in FRB + smidge	5 FRB → FRB + froblings
+5 FRB in drecks + smidge	5 FRB → drecks + drecklings
+5 zz in zorks + zorklets	5 zorks → zorks + zorklets
+5 blorps/zork in bloops + blips	5 blorps/zork → bloops/zork + blips/zork
+5 blorps/zork in bloops/3 zorks + blips/3 zorks	5 blorps/zork → bloops/3 zorks + blips/3 zorks
+5 blorps/zork in blorps/3 zorks in bloops + blips	5 blorps/zork → blorps/3 zorks → bloops/3 zorks + blips/3 zorks
+(5 blorps in bloops + blips) * 2	(5 blorps → bloops + blips) × 2
+5 blorps in bloops + zorks	IncompatibleUnits: bloops + zorks
+5 FRB in FRB + drecks	IncompatibleUnits: FRB + drecks
+5 zorks in bloops + blips	IncompatibleUnits: 5 zorks in bloops + blips
+5 blorps in bloops zorks	Syntax: zorks
+5 blorps in bloops +	Incomplete: +
+5 blorps in bloops and	Incomplete: and

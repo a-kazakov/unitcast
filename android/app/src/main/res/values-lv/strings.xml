@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">lv</string>
+
+    <string name="query">Vaicājums</string>
+    <string name="query_hint">Pārvērst vai aprēķināt</string>
+    <string name="clear">Notīrīt</string>
+    <string name="more_options">Vairāk opciju</string>
+    <string name="copy">Kopēt</string>
+    <string name="copied">Nokopēts</string>
+    <string name="copy_ways">Kopēšanas veidi</string>
+    <string name="copy_number">Tikai skaitlis</string>
+    <string name="copy_exact">Precīza vērtība</string>
+    <string name="copy_with_units">Skaitlis ar mērvienībām</string>
+    <string name="copy_formatted">Formatēts</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">10 cipari aiz komata</string>
+    <plurals name="copy_digits">
+        <item quantity="zero">%1$s ciparu</item>
+        <item quantity="one">%1$s cipars</item>
+        <item quantity="other">%1$s cipari</item>
+    </plurals>
+    <string name="exact_value">Precīza vērtība: %1$s</string>
+    <string name="approximately">Aptuveni %1$s</string>
+    <string name="history">Vēsture</string>
+    <string name="no_history">Šeit būs redzami jūsu vaicājumi</string>
+    <string name="back">Atpakaļ</string>
+    <string name="clear_history">Notīrīt</string>
+    <string name="history_cleared">Vēsture notīrīta</string>
+    <string name="undo">Atsaukt</string>
+    <string name="use_again">Izmantot vēlreiz</string>
+    <string name="rates_of">Kursi datumā\n%1$s</string>
+    <string name="unix_time">Unix laiks</string>
+
+    <string name="how_it_works">Ierakstiet pārvēršanu vai aprēķinu vienkāršiem vārdiem.</string>
+    <string name="try_this">Piemēram:</string>
+    <string-array name="examples">
+        <item>100 $</item>
+        <item>6 pēdas metros</item>
+        <item>95 °F</item>
+        <item>20% atlaide 80 eiro</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Londona</item>
+    </string-array>
+
+    <string name="unfinished">Vaicājums nav pabeigts</string>
+    <string name="unknown_word">Nezināms vārds</string>
+    <string name="invalid_number">Nav derīgs skaitlis vai datums</string>
+    <string name="missing_operator">Šeit trūkst darbības zīmes</string>
+    <string name="syntax">Šis te neiederas</string>
+    <string name="incompatible_units">Šīs mērvienības nav savienojamas</string>
+    <string name="too_complex">Vaicājums ir pārāk garš</string>
+    <string name="undefined">Nav definēts</string>
+    <string name="out_of_domain">Šai vērtībai nav rezultāta</string>
+    <string name="too_large">Skaitlis ir pārāk liels</string>
+    <string name="missing_rate">Šai valūtai nav maiņas kursa</string>
+    <string name="internal_failure">Aprēķins neizdevās</string>
+
+    <string name="settings">Iestatījumi</string>
+    <string name="languages">Valodas</string>
+    <string name="languages_explained">Secība ietekmē, kuras mērvienības tiek izvēlētas pēc noklusējuma.</string>
+    <string name="add_language">Pievienot valodu</string>
+    <string name="search_language">Meklēt</string>
+    <string name="no_such_language">Tādas valodas nav</string>
+    <string name="remove_language">Noņemt: %1$s</string>
+    <string name="move_up">Pārvietot uz augšu</string>
+    <string name="move_down">Pārvietot uz leju</string>
+    <string name="exchange_rates">Valūtu kursi</string>
+    <string name="update_rates">Atjaunināt valūtu kursus</string>
+    <string name="rates_updated">Valūtu kursi atjaunināti</string>
+    <string name="rates_unchanged">Valūtu kursi nav mainījušies</string>
+    <string name="rates_not_updated">Valūtu kursus neizdevās atjaunināt</string>
+    <string name="version">Versija</string>
+
+    <string name="about">Par lietotni</string>
+    <string name="source_code">Pirmkods</string>
+    <string name="privacy_policy">Konfidencialitātes politika</string>
+    <string name="licences">Licences</string>
+    <string name="data_and_libraries">Dati un bibliotēkas</string>
+    <string name="places">Vietas</string>
+    <string name="names_of_units">Mērvienību un datumu nosaukumi</string>
+    <string name="libraries">Bibliotēkas</string>
+</resources>

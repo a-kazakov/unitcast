@@ -1,0 +1,26 @@
+5 bloops blips	5 bloops → blips
+¤50 froblings	50 FRB → froblings
+5 bloops + 3 blips blorps	5 bloops + 3 blips → blorps
+5 bloops 3 blips blorps	5 bloops + 3 blips → blorps
+(¤20 + 10 froblings)/zork froblings/zork	(20 FRB + 10 froblings)/zork → froblings/zork
+5 bloops 3 blips	5 bloops + 3 blips
+5 heavy dax	5 heavy daxes
+5 bloops in in	5 bloops → blips
+6 bloops/blorp at 2 bloops/1 blip	IncompatibleUnits: 6 bloops/blorp at 2 bloops/1 blip
+5 bloops in	5 bloops → blips
+5 bloops + 3 blips in	5 bloops + 3 blips → blips
+5 bloops in blorps	5 bloops → blorps
+5 bloops 3 in	5 bloops + 3 blips
+5 zorks in	Incomplete: in
+5 bloops to	Incomplete: to
+5 bloops zorks	Syntax: zorks
+5 bloops zorks/blip	Syntax: zorks
+5 bloops blips + 3 blips	Syntax: blips
+5 blips	5 blips
+now blips	Syntax: blips
+5 blips/zork zorks/blip	5 blips/zork → zorks/blip
+noon home far away	Dudeka 29, 2026, 12:00 late home → far away
+now unix	Dudeka 29, 2026, 9:36 late home → unix
+255 base 16	255 → base 16
+20% on 5	5 + 20% × 5
+20% on 5%	IncompatibleUnits: 20% on 5%

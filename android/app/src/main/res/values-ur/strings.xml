@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ur</string>
+
+    <string name="query">ان پٹ</string>
+    <string name="query_hint">تبدیل کریں یا حساب کریں</string>
+    <string name="clear">صاف کریں</string>
+    <string name="more_options">مزید اختیارات</string>
+    <string name="copy">کاپی کریں</string>
+    <string name="copied">کاپی ہو گیا</string>
+    <string name="copy_ways">کاپی کرنے کے طریقے</string>
+    <string name="copy_number">صرف عدد</string>
+    <string name="copy_exact">درست قدر</string>
+    <string name="copy_with_units">اکائی کے ساتھ عدد</string>
+    <string name="copy_formatted">فارمیٹ شدہ</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">10 اعشاری مقامات</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ہندسہ</item>
+        <item quantity="other">%1$s ہندسے</item>
+    </plurals>
+    <string name="exact_value">درست قدر: %1$s</string>
+    <string name="approximately">تقریباً %1$s</string>
+    <string name="history">سرگزشت</string>
+    <string name="no_history">آپ کے حساب یہاں نظر آئیں گے</string>
+    <string name="back">واپس</string>
+    <string name="clear_history">صاف کریں</string>
+    <string name="history_cleared">سرگزشت صاف ہو گئی</string>
+    <string name="undo">کالعدم کریں</string>
+    <string name="use_again">دوبارہ استعمال کریں</string>
+    <string name="rates_of">شرح تبادلہ\n%1$s</string>
+    <string name="unix_time">یونکس وقت</string>
+
+    <string name="how_it_works">جو تبدیلی یا حساب کرنا ہو، اسے عام الفاظ میں لکھیں۔</string>
+    <string name="try_this">مثلاً:</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>6 فٹ میٹر میں</item>
+        <item>95 °F</item>
+        <item>80 پر 20% رعایت</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>شام 5 بجے دبئی</item>
+    </string-array>
+
+    <string name="unfinished">ان پٹ نامکمل ہے</string>
+    <string name="unknown_word">نامعلوم لفظ</string>
+    <string name="invalid_number">یہ درست عدد یا تاریخ نہیں ہے</string>
+    <string name="missing_operator">یہاں جمع یا منفی جیسی علامت چاہیے</string>
+    <string name="syntax">یہ یہاں موزوں نہیں ہے</string>
+    <string name="incompatible_units">یہ اکائیاں ایک ساتھ نہیں آ سکتیں</string>
+    <string name="too_complex">ان پٹ بہت لمبا ہے</string>
+    <string name="undefined">غیر متعین</string>
+    <string name="out_of_domain">اس قدر کا کوئی نتیجہ نہیں ہے</string>
+    <string name="too_large">عدد بہت بڑا ہے</string>
+    <string name="missing_rate">اس کرنسی کی شرح تبادلہ دستیاب نہیں ہے</string>
+    <string name="internal_failure">حساب نہیں ہو سکا</string>
+
+    <string name="settings">ترتیبات</string>
+    <string name="languages">زبانیں</string>
+    <string name="languages_explained">ترتیب طے شدہ طور پر چنی جانے والی اکائیوں پر اثر ڈالتی ہے۔</string>
+    <string name="add_language">زبان شامل کریں</string>
+    <string name="search_language">تلاش کریں</string>
+    <string name="no_such_language">ایسی کوئی زبان نہیں ہے</string>
+    <string name="remove_language">%1$s ہٹائیں</string>
+    <string name="move_up">اوپر لے جائیں</string>
+    <string name="move_down">نیچے لے جائیں</string>
+    <string name="exchange_rates">شرح تبادلہ</string>
+    <string name="update_rates">شرح تبادلہ اپ ڈیٹ کریں</string>
+    <string name="rates_updated">شرح تبادلہ اپ ڈیٹ ہو گئی</string>
+    <string name="rates_unchanged">شرح تبادلہ تبدیل نہیں ہوئی</string>
+    <string name="rates_not_updated">شرح تبادلہ اپ ڈیٹ نہیں ہو سکی</string>
+    <string name="version">ورژن</string>
+
+    <string name="about">ایپ کے بارے میں</string>
+    <string name="source_code">سورس کوڈ</string>
+    <string name="privacy_policy">رازداری کی پالیسی</string>
+    <string name="licences">لائسنس</string>
+    <string name="data_and_libraries">ڈیٹا اور لائبریریاں</string>
+    <string name="places">مقامات</string>
+    <string name="names_of_units">اکائیوں اور تاریخوں کے نام</string>
+    <string name="libraries">لائبریریاں</string>
+</resources>
