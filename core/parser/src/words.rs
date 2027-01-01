@@ -1062,15 +1062,27 @@ impl Parser {
             }
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             self.resolve_scale(&mut options, &terms, phrase, next, q, &weights);
-            // Parentheses reserve a function name for a call. Otherwise
-            // a unit next to its amount takes precedence over a function.
+            // A function that shares a spelling with a unit requires
+            // parentheses, including after a division sign.
             let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
-            if options.len() > 1
-                && next.is_some()
-                && options.iter().any(|a| a.uses.iter().any(prefix))
-            {
+            if options.len() > 1 && options.iter().any(|a| a.uses.iter().any(prefix)) {
                 if next.is_some_and(|p| p.token.text == "(") {
                     options.retain(|a| a.unit.is_none());
+                } else if options.iter().any(|a| {
+                    a.unit
+                        .and_then(|i| self.data.spellings.get(i))
+                        .is_some_and(|unit| {
+                            let name = phrase_key(&unit.text);
+                            name == phrase.token.text
+                                || !unit.case_sensitive
+                                    && name.to_lowercase() == phrase.token.text.to_lowercase()
+                        })
+                }) {
+                    options.retain_mut(|a| {
+                        let used = a.uses.is_empty();
+                        a.uses.retain(|s| !prefix(s));
+                        used || !a.uses.is_empty()
+                    });
                 } else if terms.last().is_some_and(|t| t.token.text == "%")
                     && options.iter().any(|o| o.roles().next().is_some())
                 {
@@ -1079,16 +1091,6 @@ impl Parser {
                     for o in options.iter_mut().filter(|o| o.uses.iter().any(prefix)) {
                         o.cost = o.cost.saturating_add(100);
                     }
-                } else if options.iter().any(|a| {
-                    a.unit
-                        .and_then(|i| self.data.spellings.get(i))
-                        .is_some_and(|u| u.written_before || before && u.written_after)
-                }) {
-                    options.retain_mut(|a| {
-                        let used = a.uses.is_empty();
-                        a.uses.retain(|s| !prefix(s));
-                        used || !a.uses.is_empty()
-                    });
                 }
             }
             if phrase.token.kind == TokenKind::Word

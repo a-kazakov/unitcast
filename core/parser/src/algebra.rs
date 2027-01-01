@@ -383,6 +383,7 @@ impl Reader<'_> {
                     Expr::Quantity(..) | Expr::Binary(Operator::Add, ..)
                 ),
             part_available: !l.grouped
+                && matches!(l.units.as_slice(), [unit] if unit.exponent == 1)
                 && matches!(
                     l.node.kind,
                     Expr::Quantity(..) | Expr::Binary(Operator::Add, ..)
