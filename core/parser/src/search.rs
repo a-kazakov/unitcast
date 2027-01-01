@@ -429,7 +429,7 @@ impl Parser {
                         // division need not cancel a product's divisor.
                         if known_dimension && written_product(&tree)
                             || matches!(&tree.kind, Expr::Binary(Operator::Divide, _, amount)
-                                if term.token.span.start >= amount.span.start)
+                                if term.token.span.start >= amount.span.start || !written_rate_or_power(amount))
                             || matches!(&tree.kind, Expr::PerUnit(_, units)
                                 if units.iter().any(|u| u.span == term.token.span))
                         {
@@ -1237,13 +1237,17 @@ fn written_product(tree: &Node) -> bool {
     let Expr::Binary(Operator::Multiply, left, right) = &tree.kind else {
         return false;
     };
-    [left, right].iter().any(|node| match &node.kind {
+    written_rate_or_power(left) || written_rate_or_power(right)
+}
+
+fn written_rate_or_power(node: &Node) -> bool {
+    match &node.kind {
         Expr::Quantity(_, factors) | Expr::PerUnit(_, factors) => {
             factors.iter().any(|f| f.exponent != 1)
         }
         Expr::Binary(Operator::Divide, _, _) => true,
         _ => false,
-    })
+    }
 }
 
 impl Term {

@@ -982,3 +982,32 @@ fn a_unit_price_can_be_multiplied_by_a_count_before_conversion() {
         "3 kilograms × (((2 EUR − 20% × 2 EUR) × 80)/kilogram) → GBP"
     );
 }
+
+#[test]
+fn a_rate_word_can_change_from_multiplication_to_division_with_the_unit() {
+    for (language, text, pick, relation) in [
+        (
+            "da",
+            "150 kr/t i 8 timer",
+            "7:8:1*tonne^1",
+            "150 DKK/metric ton ÷ 8 hours",
+        ),
+        ("sk", "3 ks po 5 €", "2:4:1*MMK^1", "3 MMK ÷ 5 EUR"),
+    ] {
+        let e = engine(&[language], "en");
+        let mut r = request("en");
+        let alternate = unitcast::Pick::decode(pick).unwrap();
+        let result = e.answer(text, &r);
+        assert!(
+            result.menus.iter().any(|m| {
+                m.span.start == alternate.start
+                    && m.span.end == alternate.end
+                    && m.options.iter().any(|o| o.reading == alternate.reading)
+            }),
+            "{text}: {:?}",
+            result.menus
+        );
+        r.picks.push(alternate);
+        assert_eq!(e.answer(text, &r).parsed.unwrap().text, relation);
+    }
+}
