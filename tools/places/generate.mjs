@@ -38,7 +38,7 @@ const CREDIT = '# From GeoNames, https://www.geonames.org, licensed under CC BY 
 const folder = process.argv[2];
 if (!folder) throw new Error('usage: node tools/places/generate.mjs <folder>');
 
-/** The same as `keyOf` in Places.kt, which a test compares with this file. */
+/** The same as `place_key` in core/catalog/src/places.rs, which a test compares with this file. */
 const LETTERS = { ß: 'ss', æ: 'ae', œ: 'oe', ø: 'o', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i', ə: 'a' };
 const keyOf = (name) => name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   .replace(/[ßæœøłđðþıə]/g, (letter) => LETTERS[letter])

@@ -357,8 +357,7 @@ function unitFile(code, languages) {
 
 // --- places.txt
 
-const curated = [...readFileSync(new URL('language/src/main/kotlin/net/akazakov/unitcast/language/CuratedZones.kt', ROOT), 'utf8')
-  .matchAll(/Place\(([^)]*)\)/g)].map((it) => [...it[1].matchAll(/"([^"]*)"/g)].map((part) => part[1]));
+const curated = own('core/catalog/data/zones.txt').map((line) => line.split('|'));
 const known = new Map(curated.flatMap(([, name, ...others]) => [name, ...others].map((it) => [it.toLowerCase(), name])));
 const plain = (name) => name.normalize('NFD').replace(/(?![\u0900-\u1cff\u3099\u309a])[\p{M}\u200c\u200d]/gu, '').toLowerCase().replace(/[.'’]/g, '').replace(/-/g, ' ')
   .replace(/\bsaint\b/g, 'st').replace(/ı/g, 'i');

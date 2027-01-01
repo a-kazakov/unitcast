@@ -17,7 +17,6 @@ updates:
           - "androidx.*"
       test-libraries:
         patterns:
-          - "com.tngtech.archunit*"
           - "io.github.takahirom.roborazzi*"
           - "junit*"
           - "org.junit*"
