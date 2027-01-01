@@ -13,7 +13,36 @@ val releaseVersion =
 val signingKeystore: Provider<String> = providers.environmentVariable("SIGNING_KEYSTORE_FILE")
 val signingPassword: Provider<String> = providers.environmentVariable("SIGNING_KEYSTORE_PASSWORD")
 
+val ndkRevision = "29.0.14206865"
+val sdk = androidComponents.sdkComponents.sdkDirectory
+val core = rootProject.layout.projectDirectory.dir("../core")
+val nativeLibraries =
+    tasks.register<Exec>("nativeLibraries") {
+        val script = rootProject.layout.projectDirectory.file("tools/native-libraries.sh")
+        val output = layout.buildDirectory.dir("generated/core/jniLibs")
+        inputs.file(script)
+        inputs.property("ndk", ndkRevision)
+        inputs.files(core.asFileTree.matching { exclude("target/**", "**/tests/**") })
+        outputs.dir(output)
+        commandLine(script.asFile, output.get().asFile, sdk.get().dir("ndk/$ndkRevision").asFile)
+    }
+
+abstract class VariantLibraries : Sync() {
+    @get:OutputDirectory
+    abstract val libraries: DirectoryProperty
+}
+
+androidComponents.onVariants { variant ->
+    val packageLibraries =
+        tasks.register<VariantLibraries>("package${variant.name.replaceFirstChar { it.uppercase() }}Core") {
+            from(nativeLibraries)
+            into(libraries)
+        }
+    variant.sources.jniLibs?.addGeneratedSourceDirectory(packageLibraries, VariantLibraries::libraries)
+}
+
 android {
+    ndkVersion = ndkRevision
     namespace = "net.akazakov.unitcast"
 
     defaultConfig {
@@ -46,6 +75,7 @@ android {
             versionNameSuffix = "-debug"
         }
         release {
+            proguardFiles("proguard-rules.pro")
             optimization {
                 enable = true
             }
@@ -80,6 +110,7 @@ dependencies {
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.work.testing)
     testImplementation(libs.junit4)
+    testImplementation(libs.gson)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
