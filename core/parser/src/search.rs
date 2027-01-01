@@ -958,12 +958,13 @@ impl Diagnosis {
                     if complete
                         && error.span.start == 0
                         && error.span.end == end
-                        && reader.words.first().is_some_and(|w| {
+                        && (reader.words.first().is_some_and(|w| {
                             w.alt.has(|p| matches!(p, Production::ClockPrefix))
-                        })
-                        && reader.words.last().is_some_and(|w| {
+                        }) && reader.words.last().is_some_and(|w| {
                             w.alt.has(|p| matches!(p, Production::ClockSuffix))
-                        })
+                        }) || matches!(reader.words.as_slice(), [day, marker, ..]
+                            if day.alt.has(|p| matches!(p, Production::RelativeDay))
+                                && marker.alt.has(|p| matches!(p, Production::ClockPrefix))))
                         && reader.words.iter().any(|w| w.token.text == ":") =>
                 {
                     0

@@ -13,6 +13,19 @@ fn first_source<'a>(language: &str, text: &'a str) -> &'a str {
 #[test]
 fn a_source_clock_ends_before_the_destination_and_its_question() {
     for (code, text, source) in [
+        ("hy", "երեկոյան ժամը 7-ին", "երեկոյան ժամը 7-ին"),
+        ("hy", "առավոտյան 8-ին", "առավոտյան 8-ին"),
+        ("af", "môre om 15:00 tyd in Londen", "môre om 15:00"),
+        (
+            "bg",
+            "в петък в 20:00 колко е часът в Токио",
+            "в петък в 20:00",
+        ),
+        (
+            "pt",
+            "às três da tarde que horas são em Nova York",
+            "às três da tarde",
+        ),
         ("ko", "시애틀 오후 3시는 런던 몇 시", "시애틀 오후 3시"),
         ("ja", "シアトル午後3時はロンドン何時", "シアトル午後3時"),
         ("hy", "Երևանում 15:00 Մոսկվայում", "Երևանում 15:00"),

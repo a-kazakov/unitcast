@@ -289,6 +289,22 @@ fn a_scalar_does_not_open_a_current_time_question() {
 #[test]
 fn a_clock_or_zone_marker_can_introduce_a_calendar_destination() {
     for (code, query, target) in [
+        ("de", "vor 3 Tagen Uhrzeit in Tokio", "− 3 days → Tokyo"),
+        (
+            "de",
+            "in 3 Tagen wie spät ist es in Tokio",
+            "+ 3 days → Tokyo",
+        ),
+        (
+            "et",
+            "nädala pärast kellaaeg Berliinis",
+            "+ 1 week → Berlin",
+        ),
+        (
+            "fr",
+            "15 janvier 2026 quelle heure est-il à Tokyo",
+            "2026 → Tokyo",
+        ),
         ("et", "15.01.2026 kell New Yorgis", "→ New York"),
         ("sk", "o týždeň čas v Moskve", "+ 1 week → Moscow"),
     ] {
@@ -326,6 +342,16 @@ fn a_date_and_a_separate_current_time_question_are_two_values() {
         let error = response.error.unwrap();
         assert_eq!(error.reason, Reason::IncompatibleUnits, "{query}");
         assert_eq!(error.span.text(query), Some(rejected), "{query}");
+    }
+}
+
+#[test]
+fn a_pair_of_range_markers_identifies_the_language_even_with_a_shared_opening() {
+    for (code, query) in [("uz", "9 dan 17 gacha"), ("tr", "9'dan 17:30'a kadar")] {
+        for active in [[code, "en"], ["en", code]] {
+            let a = engine(&active, "en").answer(query, &request(code));
+            assert_eq!(a.languages, [code], "{active:?} {query}");
+        }
     }
 }
 

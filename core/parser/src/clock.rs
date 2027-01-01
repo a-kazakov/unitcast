@@ -205,6 +205,32 @@ impl Reader<'_> {
         Ok(())
     }
 
+    // Some phrases for the present also ask for a number of hours.
+    // A final word for the present on its own keeps the place reading.
+    fn asks_amount(&self) -> bool {
+        let Some((first, rest)) = self.token().and_then(|t| t.text.split_once(' ')) else {
+            return false;
+        };
+        self.parser
+            .words
+            .get(&folded_key(first))
+            .is_some_and(|words| {
+                words
+                    .iter()
+                    .any(|w| matches!(w.sense, Sense::Role(UnitQuestion, _)))
+            })
+            && !rest.split_whitespace().next_back().is_some_and(|last| {
+                self.parser
+                    .words
+                    .get(&folded_key(last))
+                    .is_some_and(|words| {
+                        words
+                            .iter()
+                            .any(|w| matches!(w.sense, Sense::Role(CurrentMoment, _)))
+                    })
+            })
+    }
+
     /// A question about the time may stand between a moment and its
     /// destination or after a named place.
     pub fn time_question(&mut self, left: &Value) -> Result<bool> {
@@ -217,6 +243,7 @@ impl Reader<'_> {
         if destination
             && !self.has(|p| matches!(p, ClockPrefix | ZoneLast))
             && matches!(left.node.kind, Expr::Date(_) | Expr::Binary(..))
+            && self.asks_amount()
         {
             let span = left.span().union(self.span());
             self.step();
@@ -626,6 +653,7 @@ impl Reader<'_> {
         let mut literal = self.from(start);
         if before.is_some()
             && suffix.is_some()
+            && (saved != 0 || self.word().is_some())
             && let Some([.., digits, word]) = self.words.get(..self.at)
             && digits.token.value().is_some()
             && (word.alt.has(|r| matches!(r, Ordinal))
@@ -675,6 +703,7 @@ impl Reader<'_> {
         };
         if zone.is_none()
             && self.has(|r| matches!(r, CurrentMoment))
+            && self.asks_amount()
             && self
                 .get(1)
                 .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target)))

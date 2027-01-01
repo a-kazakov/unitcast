@@ -1051,6 +1051,11 @@ fn an_invalid_date_keeps_the_clock_and_stops_at_the_closing_parenthesis() {
 #[test]
 fn an_invalid_clock_keeps_its_place_and_excludes_separate_dates() {
     for (code, text, marked) in [
+        ("bs", "sutra u 2803:00", "sutra u 2803:00"),
+        ("ca", "demà a les 31961:00", "demà a les 31961:00"),
+        ("hu", "pénteken 26306:00-kor", "pénteken 26306:00-kor"),
+        ("bg", "утре в 71927:00", "утре в 71927:00"),
+        ("mk", "утре во 91457:30 часот", "утре во 91457:30 часот"),
         ("am", "23342:00 በቶኪዮ ሰዓት", "23342:00 በቶኪዮ ሰዓት"),
         (
             "sq",

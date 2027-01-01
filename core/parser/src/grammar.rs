@@ -530,7 +530,20 @@ impl<'a> Reader<'a> {
                             end: err.span.start,
                         })
                         .text(&self.query.text)
-                        .is_some_and(|gap| gap.trim().chars().all(|c| c == ','))
+                        .is_some_and(|gap| {
+                            gap.trim().chars().all(|c| c == ',')
+                                || !gap.starts_with(char::is_whitespace)
+                                    && gap.ends_with(char::is_whitespace)
+                                    && self
+                                        .parser
+                                        .words
+                                        .get(&folded_key(&format!("_{}", gap.trim_end())))
+                                        .is_some_and(|words| {
+                                            words
+                                                .iter()
+                                                .any(|w| matches!(w.sense, Sense::Role(Ignore, _)))
+                                        })
+                        })
                         && (w.token.value().is_some()
                             || self
                                 .clock_role(w, |r| matches!(r, ClockPrefix | Meridiem(_) | Night)))
