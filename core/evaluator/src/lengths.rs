@@ -117,8 +117,7 @@ impl Evaluator<'_> {
         }
     }
 
-    fn stated_quantity(&self, n: &Node, units: &[UnitFactor], span: Span) -> Node {
-        let magnitude = self.with_lengths(n);
+    fn stated_quantity(&self, magnitude: Node, units: &[UnitFactor], span: Span) -> Node {
         let mut positive = vec![];
         let mut denominators = vec![];
         let mut lengths = vec![];
@@ -193,16 +192,34 @@ impl Evaluator<'_> {
     }
 
     pub fn with_lengths(&self, tree: &Node) -> Node {
+        // Rebuild from the leaves so long left-associated expressions
+        // do not need a call frame per operation on the platform stack.
+        let mut work = vec![(tree, false)];
+        let mut ready = Vec::new();
+        while let Some((node, visited)) = work.pop() {
+            if visited {
+                let Some(shown) = self.stated_node(node, &mut ready) else {
+                    return tree.clone();
+                };
+                ready.push(shown);
+            } else {
+                work.push((node, true));
+                work.extend(node.parts().into_iter().rev().map(|part| (part, false)));
+            }
+        }
+        ready.pop().unwrap_or_else(|| tree.clone())
+    }
+
+    fn stated_node(&self, tree: &Node, ready: &mut Vec<Node>) -> Option<Node> {
         let span = tree.span;
-        let stated = |n: &Node| Box::new(self.with_lengths(n));
         let expr = match &tree.kind {
-            Expr::Quantity(n, u) => return self.stated_quantity(n, u, span),
-            Expr::PerUnit(n, u) => {
+            Expr::Quantity(_, u) => return Some(self.stated_quantity(ready.pop()?, u, span)),
+            Expr::PerUnit(_, u) => {
                 let mut u = u.clone();
                 self.mark(&mut u);
-                Expr::PerUnit(stated(n), u)
+                Expr::PerUnit(Box::new(ready.pop()?), u)
             }
-            Expr::Convert(n, t, numeric) => {
+            Expr::Convert(_, t, numeric) => {
                 let mut target = t.clone();
                 match &mut target {
                     Target::Unit(units) => self.mark(units),
@@ -213,14 +230,15 @@ impl Evaluator<'_> {
                     }
                     _ => {}
                 }
-                Expr::Convert(stated(n), target, *numeric)
+                Expr::Convert(Box::new(ready.pop()?), target, *numeric)
             }
-            Expr::Binary(op, a, b) => {
-                let mut left = self.with_lengths(a);
+            Expr::Binary(op, _, b) => {
+                let right = ready.pop()?;
+                let mut left = ready.pop()?;
                 let mut right = if point(tree) {
-                    self.on_calendar(b).unwrap_or_else(|| self.with_lengths(b))
+                    self.on_calendar(b).unwrap_or(right)
                 } else {
-                    self.with_lengths(b)
+                    right
                 };
                 if *op == Operator::Divide
                     && let Some(divisor) = self.as_divisor(&right)
@@ -234,16 +252,16 @@ impl Evaluator<'_> {
                         {
                             u.push(divisor);
                             left.span = span;
-                            return left;
+                            return Some(left);
                         }
-                        return Node::new(
+                        return Some(Node::new(
                             if plain(&left) {
                                 Expr::Quantity(Box::new(left), vec![divisor])
                             } else {
                                 Expr::PerUnit(Box::new(left), vec![divisor])
                             },
                             span,
-                        );
+                        ));
                     }
                     // A stated length over further divisors is grouped on
                     // the printed line. Preserve that grouping when typed.
@@ -266,19 +284,19 @@ impl Evaluator<'_> {
                         );
                     }
                 }
-                return binary(*op, left, right, span);
+                return Some(binary(*op, left, right, span));
             }
-            Expr::Percent(n) => Expr::Percent(stated(n)),
-            Expr::Negate(n) => Expr::Negate(stated(n)),
-            Expr::Factorial(n, k) => Expr::Factorial(stated(n), *k),
-            Expr::Timestamp(n) => Expr::Timestamp(stated(n)),
+            Expr::Percent(_) => Expr::Percent(Box::new(ready.pop()?)),
+            Expr::Negate(_) => Expr::Negate(Box::new(ready.pop()?)),
+            Expr::Factorial(_, k) => Expr::Factorial(Box::new(ready.pop()?), *k),
+            Expr::Timestamp(_) => Expr::Timestamp(Box::new(ready.pop()?)),
             Expr::Call(f, args, angle) => Expr::Call(
                 *f,
-                args.iter().map(|a| self.with_lengths(a)).collect(),
+                ready.split_off(ready.len().checked_sub(args.len())?),
                 angle.clone(),
             ),
-            _ => return tree.clone(),
+            _ => return Some(tree.clone()),
         };
-        Node::new(expr, span)
+        Some(Node::new(expr, span))
     }
 }
