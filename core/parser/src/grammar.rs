@@ -342,7 +342,9 @@ impl<'a> Reader<'a> {
         })
     }
     pub fn expression(&mut self, min: u8) -> Result<Value> {
-        if self.depth >= 56 {
+        // A call may recurse through a list, a sign and another call.
+        // Keep the entire chain within the same budget as grouped units.
+        if self.depth >= 40 {
             return Err(self.failure(Reason::TooComplex));
         }
         self.depth = self.depth.saturating_add(1);
