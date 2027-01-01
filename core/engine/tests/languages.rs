@@ -910,3 +910,19 @@ fn a_local_abbreviation_keeps_its_meaning_beside_an_unrelated_language() {
         }
     }
 }
+
+#[test]
+fn a_secondary_unit_choice_teaches_the_unit_without_voting_for_the_language() {
+    let e = engine(&["en"], "en");
+    let text = "20 nm";
+    let r = answer(&e, text, &[], &[], vec![]);
+    let first = answer(&e, text, &[], &[], pick(&r, 0));
+    assert_eq!(first.languages, ["en"]);
+    let chosen = answer(&e, text, &[], &[], pick(&r, 1));
+    assert_eq!(chosen.units, ["nautical-mile"]);
+    assert!(chosen.languages.is_empty());
+    let later = answer(&e, text, &[("nautical-mile", 1)], &[], vec![]);
+    assert_eq!(later.units, ["nanometer"]);
+    let twice = answer(&e, text, &[("nautical-mile", 2)], &[], vec![]);
+    assert_eq!(twice.units, ["nautical-mile"]);
+}
