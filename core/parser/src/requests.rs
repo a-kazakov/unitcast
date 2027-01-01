@@ -141,6 +141,11 @@ impl Reader<'_> {
             let day = |date| Value::new(Expr::Date(date), all, Shape::of(Kind::Date));
             let elapsed = self.binary(Operator::Subtract, day(last), day(first))?;
             self.penalty = self.penalty.saturating_sub(1000);
+            // An explicit target following the period replaces the
+            // question's unit. Parentheses complete the inner request.
+            if self.has(|p| matches!(p, Target)) {
+                return Ok(Some(elapsed));
+            }
             return self
                 .convert(elapsed, crate::Target::Unit(factors), all)
                 .map(Some);
@@ -165,7 +170,13 @@ impl Reader<'_> {
             self.get(n)
                 .is_some_and(|w| w.alt.has(|p| matches!(p, PeriodJoin)))
         };
-        let finished = |n| self.get(n).is_none_or(|w| w.token.text == ")");
+        let finished = |n| {
+            self.get(n).is_none_or(|w| {
+                w.token.text == ")"
+                    || w.alt.has(|p| matches!(p, Target))
+                        && self.unit_after(n.saturating_add(1)).is_some()
+            })
+        };
         let unit = usize::from(asks(0));
         if self.duration_at(unit) {
             let mark = unit.saturating_add(1);
