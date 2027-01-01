@@ -205,6 +205,8 @@ pick 5 2	Syntax: pick
 blip * 5	1 blip × 5
 blip + 5 blips	Syntax: blip
 biggest 4,7 /2,000	biggest(4, 7) ÷ 2000
+biggest 4,7/(2,000)	biggest(4, 7) ÷ 2000
+biggest 4,7!-2,000	biggest(4, 7!) − 2000
 biggest 4,7 : 2,000	biggest(4, 7) ÷ 2000
 biggest 4,7 – 2,000	biggest(4, 7) − 2000
 biggest 4,7 · 2,000	biggest(4, 7) × 2000

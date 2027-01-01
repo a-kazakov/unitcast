@@ -890,3 +890,19 @@ fn malformed_clocks_do_not_hide_known_places_or_endpoints() {
         assert!(!e.answer(&fixed, &r).answers.is_empty(), "{fixed}");
     }
 }
+
+#[test]
+fn tomorrow_is_local_even_on_the_night_the_clocks_change() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2027-03-28T00:30:00Z".parse().unwrap();
+    let result = e.answer("tomorrow in Birmingham", &r);
+    let days: Vec<_> = result.answers.iter().map(|a| a.text.as_str()).collect();
+    assert_eq!(
+        days,
+        [
+            "Monday, March 29, 2027 Birmingham, United Kingdom",
+            "Sunday, March 28, 2027 Birmingham, Alabama",
+        ]
+    );
+}

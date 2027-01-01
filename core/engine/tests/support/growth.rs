@@ -56,6 +56,7 @@ fn bounded_allocations_on_a_phone_stack() {
                 |n| "(".to_owned() + &repeated("1", n, " + ") + ") of 2 in %",
                 |n| repeated("today in Tokyo", n, " "),
                 |n| repeated("$3 each for 8 oz", n, " + "),
+                |n| "8 hours each at $3/h".to_owned() + &" for 2 kg".repeat(n),
                 |n| "5 * ".to_owned() + &repeated("ft", n, " * "),
             ] {
                 linear(&w, chain, false)
