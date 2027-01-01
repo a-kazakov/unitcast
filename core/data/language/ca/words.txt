@@ -43,8 +43,8 @@ and: i, i el, i les, i l', amb
 until: fins a, fins a les, fins al, fins a l', fins, a, a les, al, hi ha fins a, hi ha fins al, hi ha fins, falten fins a, falten fins al, falten fins, falten per a, falten per al, falten per
 until-after: -
 out-of: -
-share: quin percentatge és, quin percentatge són, quin percentatge representa, quin percentatge, quin tant per cent és, quin tant per cent
-share-of: quin percentatge de, quin tant per cent de
+share: quin percentatge és, quin percentatge són, quin percentatge representa, quin percentatge, quin tant per cent és, quin tant per cent, quin % és, quin % són, quin %
+share-of: quin percentatge de, quin tant per cent de, quin % de
 share-after: -
 percent-change: variació percentual, canvi percentual, augment percentual, disminució percentual
 rate: tipus de canvi, taxa de canvi, canvi, cotització, tipus de canvi del, cotització del, canvi del

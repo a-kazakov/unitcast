@@ -43,8 +43,8 @@ and: e, ed, e il, e le, e l'
 until: a, al, alla, alle, all', fino a, fino al, fino alla, fino alle, fino all', sino a
 until-after: -
 out-of: -
-share: che percentuale è, quale percentuale è, che percentuale, quale percentuale, quanto per cento è
-share-of: che percentuale di, quale percentuale di, quanto per cento di
+share: che percentuale è, quale percentuale è, che percentuale, quale percentuale, quanto per cento è, che % è, quale % è, che %, quale %
+share-of: che percentuale di, quale percentuale di, quanto per cento di, che % di, quale % di
 share-after: -
 percent-change: variazione percentuale, aumento percentuale, diminuzione percentuale, incremento percentuale
 rate: tasso di cambio, cambio, quotazione, tasso di cambio oggi, cambio oggi, cambio del, quotazione del

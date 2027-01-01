@@ -43,8 +43,8 @@ and: e, e o, e a, e as, con
 until: ata, ata as, ata o, ata a, até, até as, até o, a, ás, ao, hai ata, hai ata o, hai ata as, ó, faltan para o, faltan para, faltan ata, faltan ata o
 until-after: -
 out-of: -
-share: que porcentaxe é, que porcentaxe son, que porcentaxe representa, que porcentaxe
-share-of: que porcentaxe de
+share: que porcentaxe é, que porcentaxe son, que porcentaxe representa, que porcentaxe, que % é, que % son, que % representa, que %
+share-of: que porcentaxe de, que % de
 share-after: -
 percent-change: variación porcentual, cambio porcentual, aumento porcentual, diminución porcentual
 rate: tipo de cambio, taxa de cambio, cotización, cambio
