@@ -11,7 +11,7 @@ import org.robolectric.RobolectricTestRunner
 class PlaceZonesTest {
     @Test
     fun `Android knows the time zone of every place`() {
-        val file = "/net/akazakov/unitcast/language/world-places.txt"
+        val file = "/world-places.txt"
         val lines = checkNotNull(javaClass.getResource(file)).readText().lines().map { it.split('|') }
         val zones = lines.mapNotNull { it.getOrNull(2) }.toSet()
 

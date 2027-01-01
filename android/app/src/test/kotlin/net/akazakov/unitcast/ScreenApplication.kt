@@ -7,9 +7,9 @@ import net.akazakov.unitcast.data.FakeRates
 import net.akazakov.unitcast.data.systemLocale
 import net.akazakov.unitcast.ui.calculated
 import net.akazakov.unitcast.ui.usesOf
-import java.io.File
 
-internal fun supportedLanguages() = File("../../core/data/language/languages.txt").readLines()
+internal fun supportedLanguages() = checkNotNull(ScreenApplication::class.java.getResource("/languages.txt"))
+    .readText().trim().lines().map { it.substringBefore(' ') }
 
 /** Keep the activity, DataStore and locale changes real. Only the calculator and downloads are fakes. */
 class ScreenApplication : UnitcastApplication() {

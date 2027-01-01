@@ -43,6 +43,10 @@ androidComponents.onVariants { variant ->
 
 android {
     ndkVersion = ndkRevision
+    sourceSets.named("test") {
+        resources.srcDir(core.dir("data/language"))
+        resources.include("*.json", "*.properties", "*.txt")
+    }
     namespace = "net.akazakov.unitcast"
 
     defaultConfig {

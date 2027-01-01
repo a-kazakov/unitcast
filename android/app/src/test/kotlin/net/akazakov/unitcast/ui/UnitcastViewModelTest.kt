@@ -33,7 +33,10 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import java.time.Clock
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneOffset
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class UnitcastViewModelTest {
@@ -55,7 +58,7 @@ class UnitcastViewModelTest {
         val store = PreferenceDataStoreFactory.create(scope = backgroundScope) {
             folder.root.resolve("$file.preferences_pb")
         }
-        return UserData(store, backgroundScope)
+        return UserData(store, backgroundScope, Clock.fixed(Instant.EPOCH, ZoneOffset.UTC))
     }
 
     private fun TestScope.model(
