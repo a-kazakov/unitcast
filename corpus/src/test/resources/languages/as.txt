@@ -26,6 +26,7 @@
 ৬০ কিলোমিটাৰ প্ৰতি ঘণ্টা | 60 kilometers/hour
 ঘণ্টাত ৬০ কিমি | 60 kilometers/hour
 প্ৰতি কেজি ১২০ টকা | 120 INR/kilogram
+১২০ টকা প্ৰতি কেজি * ৩ কেজি | 120 INR/kilogram × 3 kilograms
 টোকিঅ’ত আবেলি ৩ বজা | December 31, 2026, 3:00 pm Tokyo
 লণ্ডনৰ সময় ৰাতিপুৱা ৯ বজা | December 30, 2026, 9:00 am London, United Kingdom
 নিউয়ৰ্কত এতিয়া কিমান বাজিছে | December 30, 2026, 7:00 pm Luxembourg → New York

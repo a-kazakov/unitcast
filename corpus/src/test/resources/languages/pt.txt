@@ -26,6 +26,7 @@ mil e quinhentos euros em reais | 1500 EUR → BRL
 30% a mais que 200 | 200 + 30% × 200
 60 km por hora | 60 kilometers/hour
 10 reais o quilo | 10 BRL/kilogram
+35 reais o quilo * 300 g | 35 BRL/kilogram × 300 grams
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 12 km/l em l/100 km | 12 kilometers/liter → liters/100 kilometers
 100 euros por 5 pessoas | 100 EUR ÷ 5 people
@@ -92,3 +93,4 @@ desconto de 20% sobre 80 | 80 − 20% × 80
 8 horas por dia durante 5 dias em horas | 8 hours/day × 5 days → hours
 100 euros por hora em dólares | 100 EUR/hour → dólares/hour (USD/h)
 2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2
+5 kg a 10 reais por kg | 5 kilograms × 10 BRL/kilogram

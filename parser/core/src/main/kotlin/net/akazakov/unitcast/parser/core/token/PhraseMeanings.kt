@@ -4,7 +4,6 @@ import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.Score
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.Reading
-import net.akazakov.unitcast.parser.core.catalog.Scored
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.UnitSpelling
 import net.akazakov.unitcast.parser.core.catalog.WordReading
@@ -21,20 +20,18 @@ internal enum class Precedence {
 internal class PhraseMeanings(
     private val tokens: TokenList,
     private val lexicon: Lexicon,
-    private val priorities: Priorities,
     private val choices: List<ReadingChoice>,
     private val precedence: Precedence,
-    private val languages: WordLanguages = WordLanguages(tokens, lexicon, priorities),
+    private val languages: WordLanguages,
+    private val reach: Reach,
 ) {
-    private val units = HashMap<Pair<Int, Int>, List<Scored<UnitSpelling>>>()
-
     /**
      * Units whose name has these tokens. If [isNumbered], the name has to begin with a number: only a slash or a word
      * like it makes a number a part of a name.
      */
     fun unitsAt(start: Int, end: Int, isNumbered: Boolean = false): List<UnitSpelling> {
         val isNumber = tokens[start] is Token.Number
-        return if (isNumber == isNumbered) scoredAt(start, end).map { it.value } else emptyList()
+        return if (isNumber == isNumbered) languages.unitsAt(start, end).map { it.value } else emptyList()
     }
 
     /**
@@ -47,14 +44,9 @@ internal class PhraseMeanings(
 
     /** How far this [reading] of these tokens is from what they usually mean. */
     fun distanceOf(start: Int, end: Int, reading: Reading): Distance {
-        val scored = scoredAt(start, end)
+        val scored = languages.unitsAt(start, end)
         val score = scored.first { it.value.reading == reading }.score
         return Distance(ofUser = scored.first().score / score, ofEverybody = scored.maxOf { it.everybody } / score)
-    }
-
-    private fun scoredAt(start: Int, end: Int) = units.getOrPut(start to end) {
-        val codes = languages.meaningsAt(start, end).map { it.language }
-        lexicon.unitsOf(tokens.key(start, end), priorities, languages.weightsAt(start, end, codes))
     }
 
     /** The words and units that a phrase can be, the one that the user has picked first. */
@@ -66,6 +58,7 @@ internal class PhraseMeanings(
 
     /** What the user has picked for this phrase, if it can mean that. */
     private fun pickedAt(start: Int, end: Int): Reading? {
+        reach.add(start)
         val span = tokens.span(start, end)
         val reading = choices.find { it.span == span }?.reading
         return when (reading) {
@@ -105,6 +98,9 @@ internal class PhraseMeanings(
             }
         }
     }
+
+    /** Where the phrases begin that end before the token [end] and have a meaning besides units in some language. */
+    fun startsBefore(end: Int): List<Int> = languages.startsBefore(end)
 
     /** The letters at [start] that multiply the number before them. */
     fun suffixAt(start: Int): NumberSuffix? {

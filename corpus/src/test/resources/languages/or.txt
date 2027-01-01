@@ -30,6 +30,7 @@
 1000 ଟଙ୍କାର 18 ପ୍ରତିଶତ | 18% × 1000 INR
 ଘଣ୍ଟାକୁ 60 କିମି | 60 kilometers/hour
 ଘଣ୍ଟା ପ୍ରତି 100 କିଲୋମିଟର କେତେ ମାଇଲ | 100 kilometers/hour → miles/hour
+ଘଣ୍ଟାକୁ 60 କିମି ବେଗରେ 3 ଘଣ୍ଟା | 60 kilometers/hour × 3 hours
 ସନ୍ଧ୍ୟା 5ଟା ଟୋକିଓ | December 31, 2026, 5:00 pm Tokyo
 ସକାଳ 9ଟା ନ୍ୟୁୟର୍କ ସମୟ | December 30, 2026, 9:00 am New York
 ଟୋକିଓରେ ଏବେ ସମୟ କେତେ | December 30, 2026, 7:00 pm Luxembourg → Tokyo

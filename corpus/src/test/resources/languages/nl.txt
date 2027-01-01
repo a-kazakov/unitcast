@@ -36,6 +36,7 @@ anderhalf miljoen euro in dollars | 1.500.000 EUR → USD
 80 euro plus 21% | 80 EUR + 21% × 80 EUR
 100 km per uur in m/s | 100 kilometers/hour → meters/second
 5 euro de kilo | 5 EUR/kilogram
+5 euro per kilo voor 300 gram | 5 EUR/kilogram × 300 grams
 2500 euro per maand in euro per jaar | 2500 EUR/30 days → EUR/365 days (EUR/yr)
 240 km met 80 km/u | 240 kilometers ÷ 80 kilometers/hour
 100 euro over 5 personen | 100 EUR ÷ 5 people

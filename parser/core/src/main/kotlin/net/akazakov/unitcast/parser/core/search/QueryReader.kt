@@ -34,7 +34,7 @@ internal class QueryReader(private val picked: List<ReadingChoice>, private val 
             result.tree,
             (contested + others).sortedBy { it.span.start },
             words.meanings.usedLanguages(),
-        ) { attempts.read(it).tree }
+        ) { attempts.variation(it).tree }
     }
 
     /**
@@ -49,7 +49,7 @@ internal class QueryReader(private val picked: List<ReadingChoice>, private val 
                 val best = meanings.first().word
                 meanings.mapNotNull { it.word }.distinct().filter { it != best }.map { ReadingChoice(span, it) }
             }
-            .find { attempts.read(picked + it).tree != null }
+            .find { attempts.variation(picked + it).tree != null }
     }
 
     /**
@@ -69,7 +69,13 @@ internal class QueryReader(private val picked: List<ReadingChoice>, private val 
         val trees = LinkedHashMap<Reading, Node>()
         for (reading in meanings.flatMap { it.word?.let(::listOf) ?: it.units.filter(possible::contains) }.distinct()) {
             val isNow = reading == now || reading == current
-            val other = if (isNow) attempt else attempts.read(others + ReadingChoice(span, reading))
+            val other = if (isNow) {
+                Variation(attempt.tree, attempt.units)
+            } else {
+                attempts.variation(
+                    others + ReadingChoice(span, reading),
+                )
+            }
             val tree = other.tree
             if (tree != null && trees.values.none(tree::hasSameMeaningAs)) {
                 trees.putIfAbsent(other.units(span).firstOrNull() ?: reading, tree)

@@ -34,6 +34,7 @@
 60 קילומטר בשעה | 60 kilometers/hour
 240 ק״מ ב-60 קמ״ש | 240 kilometers ÷ 60 kilometers/hour
 30 שקל לקילו | 30 ILS/kilogram
+50 שקל לשעה כפול 8 שעות | 50 ILS/hour × 8 hours
 7 ליטר ל-100 ק״מ | 7 liters/100 kilometers
 100 כוחות סוס בקילוואט | 100 metric horsepower → kilowatts
 15:00 שעון טוקיו | December 31, 2026, 15:00 Tokyo

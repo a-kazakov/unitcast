@@ -33,6 +33,7 @@
 50 บาทต่อกิโลเป็นดอลลาร์ | 50 THB/kilogram → USD/kilogram
 กิโลละ 50 บาท | 50 THB/kilogram
 วันละ 300 บาท | 300 THB/day
+ชั่วโมงละ 100 บาท x 8 ชั่วโมง | 100 THB/hour × 8 hours
 บ่าย 3 โมงเวลาโตเกียว | December 31, 2026, 15:00 Tokyo
 บ่ายสามโมงเวลาโตเกียว | December 31, 2026, 15:00 Tokyo
 ตี 2 เวลาลอนดอน | December 30, 2026, 2:00 London, United Kingdom

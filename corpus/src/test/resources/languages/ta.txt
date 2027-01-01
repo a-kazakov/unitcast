@@ -30,6 +30,7 @@
 மணிக்கு 60 கிமீ | 60 kilometers/hour
 மணிக்கு 100 கிமீ மைலில் | 100 kilometers/hour → miles/hour
 கிலோவுக்கு 80 ரூபாய் | 80 INR/kilogram
+80 ரூபாய்/கிலோ * 3 கிலோ | 80 INR/kilogram × 3 kilograms
 மாலை 3 மணி டோக்கியோ | December 31, 2026, 3:00 pm Tokyo
 டோக்கியோ நேரம் மாலை 3 மணி | December 31, 2026, 3:00 pm Tokyo
 டோக்கியோவில் இப்போது மணி என்ன | December 30, 2026, 7:00 pm Luxembourg → Tokyo

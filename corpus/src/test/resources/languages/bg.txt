@@ -34,6 +34,7 @@
 90 километра в час | 90 kilometers/hour
 240 км с 80 км/ч | 240 kilometers ÷ 80 kilometers/hour
 5 евро за кило | 5 EUR/kilogram
+12 евро за кг * 300 г | 12 EUR/kilogram × 300 grams
 7 литра на 100 км | 7 liters/100 kilometers
 150 к.с. в kW | 150 metric horsepower → kilowatts
 150 коня в киловати | 150 metric horsepower → kilowatts

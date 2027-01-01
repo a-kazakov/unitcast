@@ -8,11 +8,17 @@ import net.akazakov.unitcast.parser.core.language.NumberWord
 import net.akazakov.unitcast.parser.core.language.WordRole
 import net.akazakov.unitcast.parser.core.search.Evidence
 import net.akazakov.unitcast.parser.core.search.worstOf
+import net.akazakov.unitcast.parser.core.token.MAX_PHRASE_TOKENS
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.tree.NamedZone
 import net.akazakov.unitcast.parser.core.tree.Target
 
-/** A read-only view of the query from one position. Positions are indexes of tokens. */
+/**
+ * A read-only view of the query from one position. Positions are indexes of tokens.
+ *
+ * The search keeps a result as long as the words that the rule has asked for keep their meaning. So a rule for the
+ * beginning of the query looks at [start] before it asks for a word there.
+ */
 public interface LiteralScope {
     public val context: RuleContext
 
@@ -53,6 +59,10 @@ public interface LiteralScope {
     /** All values without a conversion that start at [index], which has to be after the start. */
     public fun expressionsAt(index: Int): List<ScopeMatch<Operand>>
 }
+
+/** Where the phrases begin that have a [role] and end directly before the start. */
+public fun LiteralScope.startsBefore(role: WordRole): List<Int> =
+    (maxOf(start - MAX_PHRASE_TOKENS, 0)..<start).filter { roleAt(it, role)?.end == start }
 
 /** A phrase of the language pack up to the token [end]. */
 public class WordMatch<out T>(

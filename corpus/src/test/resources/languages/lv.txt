@@ -43,6 +43,7 @@ divi tūkstoši eiro zlotos | 2000 EUR → PLN
 60 kilometri stundā jūdzēs stundā | 60 kilometers/hour → miles/hour
 3 eiro par kilogramu | 3 EUR/kilogram
 3 eiro kilogramā | 3 EUR/kilogram
+3 €/kg * 400 g | 3 EUR/kilogram × 400 grams
 100 eiro par 3 stundām | 100 EUR ÷ 3 hours
 240 km ar ātrumu 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 litri uz 100 km | 6 liters/100 kilometers

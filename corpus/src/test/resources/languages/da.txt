@@ -32,6 +32,7 @@ halvanden million kroner i euro | 1.500.000 DKK → EUR
 800 kr plus 25% | 800 DKK + 25% × 800 DKK
 90 km i timen i m/s | 90 kilometers/hour → meters/second
 120 km/t i mph | 120 kilometers/hour → miles/hour
+150 kr. i timen * 8 timer | 150 DKK/hour × 8 hours
 39 kr kiloet | 39 DKK/kilogram
 35.000 kr om måneden i euro | 35.000 DKK/30 days → EUR/30 days
 240 km ved 80 km/t | 240 kilometers ÷ 80 kilometers/hour
@@ -66,6 +67,7 @@ halvdelen af 50 | 1 ÷ 2 × 50
 150 hk i kW | 150 metric horsepower → kilowatts
 5 liter på 100 km i mpg | 5 liters/100 kilometers → miles/US gallon
 2 t 45 min i minutter | 2 hours + 45 minutes → minutes
+200 W i 3 timer i kWh | 200 watts × 3 hours → kilowatt-hours
 3 gange 200 kr | 3 × 200 DKK
 hvor mange gram er et pund | 1 pound → grams
 hvor mange cm er en tomme | 1 inch → centimeters

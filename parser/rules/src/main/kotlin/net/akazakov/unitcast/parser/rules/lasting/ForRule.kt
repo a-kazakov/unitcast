@@ -15,6 +15,7 @@ import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.isRateFor
 import net.akazakov.unitcast.parser.core.rule.isWholeRateFor
 import net.akazakov.unitcast.parser.core.rule.spread
+import net.akazakov.unitcast.parser.core.rule.startsBefore
 import java.math.BigDecimal
 
 /**
@@ -48,8 +49,8 @@ public object ForRule : ContextRule {
         )
 
     private fun readOne(scope: LiteralScope): List<LiteralMatch> {
-        val isAfterWord = (0..<scope.start).any { index ->
-            scope.roleAt(index, lasting)?.end == scope.start && converting.none { scope.roleAt(index, it) != null }
+        val isAfterWord = scope.startsBefore(lasting).any { index ->
+            converting.none { scope.roleAt(index, it) != null }
         }
         val one = Operand.number(BigDecimal.ONE, scope.span(scope.start, scope.start + 1))
         return if (!isAfterWord) {

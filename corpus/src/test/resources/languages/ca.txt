@@ -28,6 +28,7 @@ cent vint-i-cinc quilòmetres en milles | 125 kilometers → miles
 80 euros més 21% | 80 EUR + 21% × 80 EUR
 60 km per hora | 60 kilometers/hour
 12 euros el quilo | 12 EUR/kilogram
+12 euros el quilo * 300 g | 12 EUR/kilogram × 300 grams
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 euros entre 5 persones | 100 EUR ÷ 5 people
 100 cavalls en kW | 100 metric horsepower → kilowatts

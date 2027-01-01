@@ -17,8 +17,10 @@ import net.akazakov.unitcast.parser.core.rule.MomentAlgebra
 import net.akazakov.unitcast.parser.core.rule.OpenAngles
 import net.akazakov.unitcast.parser.core.rule.RuleContext
 import net.akazakov.unitcast.parser.core.rule.menuOf
+import net.akazakov.unitcast.parser.core.token.Change
 import net.akazakov.unitcast.parser.core.token.LexicalCheck
 import net.akazakov.unitcast.parser.core.token.Lexicon
+import net.akazakov.unitcast.parser.core.token.MAX_PHRASE_TOKENS
 import net.akazakov.unitcast.parser.core.token.NumberSuffixes
 import net.akazakov.unitcast.parser.core.token.Precedence
 import net.akazakov.unitcast.parser.core.token.Priorities
@@ -42,6 +44,9 @@ internal class Attempt(
     val tree: Node? get() = (result as? ParseResult.Success)?.tree
 }
 
+/** The tree that the text would have with other choices, and the units of its words. */
+internal class Variation(val tree: Node?, val units: (Span) -> List<UnitReading> = { emptyList() })
+
 /**
  * Reads the [tokens] of one [query] with different choices for its words. The [priorities] and the order of the
  * [languages] decide the others.
@@ -54,54 +59,107 @@ internal class Attempts(
     private val catalog: UnitCatalog,
     private val pack: LanguagePack,
     private val parts: RuleParts,
-    val languages: WordLanguages = WordLanguages(tokens, lexicon, priorities),
 ) {
+    private val languages = WordLanguages(tokens, lexicon, priorities)
     private val attempts = HashMap<List<Pair<Span, Reading>>, Attempt>()
+    private val variations = HashMap<List<Pair<Span, Reading>>, Variation>()
+    private val firstWords = HashMap<Precedence, QueryWords>()
+    private val firstSearches = HashMap<Precedence, WordSearch>()
     private val circular = pack.constants.filter { it.isCircular }.map { it.constant }.toSet()
+    private val angles = catalog.angles.all.mapTo(HashSet<Reading>()) { UnitReading(it) }
 
-    fun read(choices: List<ReadingChoice>): Attempt =
-        attempts.getOrPut(choices.map { it.span to it.reading }) { attemptWith(choices) }
+    /** What the text says with these [choices], and what its words could be besides. */
+    fun read(choices: List<ReadingChoice>): Attempt = attempts.getOrPut(choices.map(::keyOf)) {
+        attemptWith(choices, ::attempt) { it.tree != null }
+    }
+
+    /**
+     * The tree with these [choices]. Whatever does not depend on the words with another choice comes from the first
+     * search, so this is far less work than [read].
+     */
+    fun variation(choices: List<ReadingChoice>): Variation = variations.getOrPut(choices.map(::keyOf)) {
+        attemptWith(choices, ::variation) { it.tree != null }
+    }
 
     /** The words that give way to units after digits only apply if the query has no meaning without them. */
-    private fun attemptWith(choices: List<ReadingChoice>): Attempt {
-        val attempt = read(choices, wordsOf(choices, Precedence.UnitsFirst))
-        val words = if (attempt.tree != null) null else wordsOf(choices, Precedence.EveryWord)
-        val other = words?.takeIf { it.hasWordsBehindUnits }?.let { read(choices, it) }
-        return other?.takeIf { it.tree != null } ?: attempt
+    private fun <T> attemptWith(
+        choices: List<ReadingChoice>,
+        read: (QueryWords, Precedence) -> T,
+        hasMeaning: (T) -> Boolean,
+    ): T {
+        val attempt = read(wordsOf(choices, Precedence.UnitsFirst), Precedence.UnitsFirst)
+        val words = if (hasMeaning(attempt)) null else wordsOf(choices, Precedence.EveryWord)
+        val other = words?.takeIf { it.hasWordsBehindUnits }?.let { read(it, Precedence.EveryWord) }
+        return other?.takeIf(hasMeaning) ?: attempt
     }
 
-    fun wordsOf(choices: List<ReadingChoice>, precedence: Precedence): QueryWords =
-        QueryWords(tokens, lexicon, priorities, choices, precedence, languages)
-
-    private fun read(choices: List<ReadingChoice>, words: QueryWords): Attempt {
-        val suffixes = NumberSuffixes(tokens, words)
-        val error = LexicalCheck(lexicon, tokens, words, suffixes).error()
-        return if (error != null) Attempt(ParseResult.Failure(error)) else search(choices, words, suffixes)
+    fun wordsOf(choices: List<ReadingChoice>, precedence: Precedence): QueryWords {
+        val first = firstWords[precedence]
+        val changes = first?.let { changesBetween(it.choices, choices) }
+        val earlier = first.takeIf { changes != null }
+        return QueryWords(
+            tokens,
+            lexicon,
+            priorities,
+            choices,
+            precedence,
+            languages,
+            earlier,
+            changes.orEmpty(),
+        ).also { firstWords.putIfAbsent(precedence, it) }
     }
 
-    private fun search(choices: List<ReadingChoice>, words: QueryWords, suffixes: NumberSuffixes): Attempt {
-        val readings = ReadingIndex()
-        val angles = OpenAngles(catalog.angles, circular, choices, query.seen, priorities)
-        val context = contextOf(angles)
-        // The meaning of a word that does not denote a unit only decides which language comes first.
-        val units = choices.filter { it.reading !is WordReading }
+    /** The words whose choices differ, or `null` if more than some words can have another meaning. */
+    private fun changesBetween(before: List<ReadingChoice>, after: List<ReadingChoice>): List<Change>? {
+        val (known, wanted) = listOf(before, after).map { it.map(::keyOf).toSet() }
+        val different = before.filter { keyOf(it) !in wanted } + after.filter { keyOf(it) !in known }
+        // The unit of an open angle belongs to no word.
+        return if (different.any { it.reading in angles }) null else different.mapNotNull(::changeOf)
+    }
 
-        fun verdict(choices: List<ReadingChoice>): Verdict {
-            val state = SearchState(tokens, words, suffixes, context)
-            val names = UnitNameReader(tokens, words, suffixes, readings, choices)
-            return Diagnosis(state, Search(state, names, parts, query.locale.dateOrder)).verdict()
-        }
+    private fun keyOf(choice: ReadingChoice): Pair<Span, Reading> = choice.span to choice.reading
+
+    /** What a [choice] changes, or `null` if there is no such word. */
+    private fun changeOf(choice: ReadingChoice): Change? {
+        val start = (0..<tokens.size).firstOrNull { tokens[it].span.start == choice.span.start } ?: return null
+        val end = (start..<tokens.size).first { tokens[it].span.end >= choice.span.end || it == tokens.size - 1 }
+        return Change(
+            start,
+            if (choice.reading is UnitReading) maxOf(start - MAX_PHRASE_TOKENS + 1, 0)..end else start..start,
+        )
+    }
+
+    private fun errorOf(words: QueryWords): ParseError? =
+        LexicalCheck(lexicon, tokens, words, NumberSuffixes(tokens, words)).error()
+
+    private fun variation(words: QueryWords, precedence: Precedence): Variation {
+        if (errorOf(words) != null) return Variation(tree = null)
+        val first = firstSearches[precedence]
+        val changes = first?.let { changesBetween(it.words.choices, words.choices) }
+        val search = WordSearch(words, first.takeIf { changes != null }, changes.orEmpty())
+        firstSearches.putIfAbsent(precedence, search)
         return try {
-            val verdict = verdict(units)
+            val verdict = search.verdict()
+            Variation(verdict.tree) { search.readings.unitsAt(it, verdict.chosen) }
+        } catch (_: TooComplexException) {
+            Variation(tree = null)
+        }
+    }
+
+    private fun attempt(words: QueryWords, precedence: Precedence): Attempt {
+        val error = errorOf(words)
+        if (error != null) return Attempt(ParseResult.Failure(error))
+        val search = WordSearch(words)
+        firstSearches.putIfAbsent(precedence, search)
+        return try {
+            val verdict = search.verdict()
             val tree = verdict.tree
             if (tree == null) {
                 Attempt(ParseResult.Failure(checkNotNull(verdict.error)))
             } else {
-                // The user can take a choice back, so its word keeps the readings that it had before.
-                val spans = units.map { it.span }.toSet()
-                val before = if (spans.isEmpty()) verdict.alive else readings.at(spans, verdict(emptyList()).alive)
-                val alive = BitSet().apply { or(verdict.alive) }.apply { or(before) }
-                val open = tree.openUnits().map(angles::menuOf)
+                val readings = search.readings
+                val alive = search.withTakenBack(verdict.alive)
+                val open = tree.openUnits().map(search.angles::menuOf)
                 val ambiguous = readings.ambiguousWords(verdict.chosen, alive) + open + tree.ambiguousPlaces()
                 Attempt(
                     ParseResult.Success(tree, ambiguous),
@@ -111,6 +169,38 @@ internal class Attempts(
             }
         } catch (_: TooComplexException) {
             Attempt(ParseResult.Failure(ParseError(Reason.TooComplex, Span(0, query.text.length))))
+        }
+    }
+
+    /** One search with these [words], after an [earlier] one from which it differs by the [changes]. */
+    private inner class WordSearch(
+        val words: QueryWords,
+        private val earlier: WordSearch? = null,
+        private val changes: List<Change> = emptyList(),
+    ) {
+        val readings: ReadingIndex = earlier?.readings ?: ReadingIndex()
+        val angles: OpenAngles = OpenAngles(catalog.angles, circular, words.choices, query.seen, priorities)
+        private val context = contextOf(angles)
+        private val findings: Findings = Findings(words.reach, earlier?.findings, changes)
+
+        /** The meaning of a word that does not denote a unit only decides which language comes first. */
+        private val units = words.choices.filter { it.reading !is WordReading }
+
+        fun verdict(): Verdict = verdict(units, findings)
+
+        private fun verdict(choices: List<ReadingChoice>, findings: Findings): Verdict {
+            val suffixes = NumberSuffixes(tokens, words)
+            val state = SearchState(tokens, words, suffixes, context, findings)
+            val names = UnitNameReader(tokens, words, suffixes, readings, findings, choices)
+            return Diagnosis(state, Search(state, names, parts, query.locale.dateOrder)).verdict()
+        }
+
+        /** The user can take a choice back, so its word keeps the readings besides [alive] that it had before. */
+        fun withTakenBack(alive: BitSet): BitSet {
+            val spans = units.map { it.span }.toSet()
+            if (spans.isEmpty()) return alive
+            val before = verdict(emptyList(), Findings(words.reach)).alive
+            return BitSet().apply { or(alive) }.apply { or(readings.at(spans, before)) }
         }
     }
 

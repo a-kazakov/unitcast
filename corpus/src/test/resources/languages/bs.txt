@@ -43,6 +43,7 @@ sto dvadeset pet eura u markama | 125 EUR → BAM
 120 km na sat u m/s | 120 kilometers/hour → meters/second
 100 km/h u mph | 100 kilometers/hour → miles/hour
 3 KM po kilogramu | 3 BAM/kilogram
+15 KM za kilo * 300 g | 15 BAM/kilogram × 300 grams
 240 km brzinom 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 KM za 3 sata | 100 kilometers ÷ 3 hours
 100 podijeljeno sa 4 | 100 ÷ 4

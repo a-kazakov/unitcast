@@ -25,6 +25,7 @@
 60 км/саат канча м/сек | 60 kilometers/hour → meters/second
 саатына 60 км | 60 kilometers/hour
 килосуна 500 сом | 500 KGS/kilogram
+литрине 75 сом * 40 литр | 75 KGS/liter × 40 liters
 240 км 80 км/саат ылдамдык менен | 240 kilometers ÷ 80 kilometers/hour
 8 л/100 км | 8 liters/100 kilometers
 120 ат күчү канча кВт | 120 metric horsepower → kilowatts

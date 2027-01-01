@@ -45,6 +45,7 @@
 3 евра за килограм | 3 EUR/kilogram
 60 денари за кило | 60 MKD/kilogram
 60 денари килото | 60 MKD/kilogram
+3 €/кг * 400 г | 3 EUR/kilogram × 400 grams
 100 евра за 3 часа | 100 EUR ÷ 3 hours
 240 км со 80 км/ч | 240 kilometers ÷ 80 kilometers/hour
 240 км со брзина од 80 км/ч | 240 kilometers ÷ 80 kilometers/hour

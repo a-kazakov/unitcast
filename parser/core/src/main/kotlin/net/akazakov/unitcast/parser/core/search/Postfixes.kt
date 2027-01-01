@@ -12,6 +12,12 @@ internal class Postfixes(
     private val tokens = state.tokens
     private val context = state.context
 
+    /** Whether one of the words is at [index]. */
+    fun followAt(index: Int): Boolean = parts.any { state.words.roleAt(index, it.role) != null }
+
+    /** Whether a question about a unit is at [index]. */
+    fun questionsFollowAt(index: Int): Boolean = state.words.roleAt(index, howMany) != null
+
     /** The quantities on the [left] with each of the words that can come after them. */
     fun after(start: Int, left: Candidate): List<Candidate> = parts.mapNotNull { part ->
         state.words.roleAt(left.end, part.role)?.let { word ->

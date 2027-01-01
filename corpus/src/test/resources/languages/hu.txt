@@ -55,6 +55,7 @@ másfél millió forint euróban | 1 500 000 HUF → EUR
 8000 Ft mínusz 20% | 8000 HUF − 20% × 8000 HUF
 1000 Ft + 27% | 1000 HUF + 27% × 1000 HUF
 100 km/h m/s-ban | 100 kilometers/hour → meters/second
+1200 Ft/kg * 30 dkg | 1200 HUF/kilogram × 30 decagrams
 3000 Ft óránként | 3000 HUF/hour
 óránként 3000 Ft | 3000 HUF/hour
 kilónként 1200 Ft | 1200 HUF/kilogram

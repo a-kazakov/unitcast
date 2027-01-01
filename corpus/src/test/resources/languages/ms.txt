@@ -10,6 +10,7 @@ seratus ringgit ke baht | 100 MYR → THB
 180 paun ke kg | 180 pounds → kilograms
 75 kilo berapa paun | 75 kilograms → pounds
 RM15 sekilo | 15 MYR/kilogram
+RM12.90 sekilo x 2.5 kg | 12.90 MYR/kilogram × 2.5 kilograms
 38 darjah | 38 degrees Celsius
 100 fahrenheit ke celsius | 100 degrees Fahrenheit → degrees Celsius
 36.6 °C ke fahrenheit | 36.6 degrees Celsius → degrees Fahrenheit

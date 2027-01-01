@@ -30,6 +30,7 @@
 800 రూపాయలపై 20% తగ్గింపు | 800 INR − 20% × 800 INR
 గంటకు 60 కి.మీ | 60 kilometers/hour
 గంటకు 100 కి.మీ మైళ్లలో | 100 kilometers/hour → miles/hour
+గంటకు 60 కి.మీ వేగంతో 3 గంటలు | 60 kilometers/hour × 3 hours
 కిలోకు 80 రూపాయలు | 80 INR/kilogram
 మధ్యాహ్నం 3 గంటలకు టోక్యో | December 31, 2026, 3:00 pm Tokyo
 టోక్యో సమయం మధ్యాహ్నం 3 గంటలు | December 31, 2026, 3:00 pm Tokyo

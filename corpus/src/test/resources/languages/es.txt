@@ -76,3 +76,5 @@ de 9 a 17 en horas | 17:00 − 9:00 → hours
 8 horas al día durante 5 días en horas | 8 hours/day × 5 days → hours
 100 euros por hora en euros por minuto | 100 EUR/hour → EUR/minute
 2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2
+10 kg por semana en g/día | 10 kilograms/week → grams/day
+5 kg a 10 euros por kg | 5 kilograms × 10 EUR/kilogram

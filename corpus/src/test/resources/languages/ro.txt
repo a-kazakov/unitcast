@@ -50,6 +50,7 @@ reducere 20% la 80 de lei | 80 RON − 20% × 80 RON
 100 km pe oră în m/s | 100 kilometers/hour → meters/second
 90 de kilometri la oră în mile pe oră | 90 kilometers/hour → miles/hour
 12 lei kilogramul | 12 RON/kilogram
+12 lei pe kg pentru 300 g | 12 RON/kilogram × 300 grams
 35 lei pe ora pentru 8 ore | 35 RON/hour × 8 hours
 4500 de lei pe lună în euro pe an | 4500 RON/30 days → EUR/365 days (EUR/yr)
 240 km cu 80 km/h | 240 kilometers ÷ 80 kilometers/hour
@@ -97,6 +98,7 @@ o treime din 90 | 1 ÷ 3 × 90
 4 pe 5 metri | 4 meters × 5 meters
 5 factorial | factorial(5)
 35 lei ora * 8 ore | 35 RON/hour × 8 hours
+5 lei bucata * 12 bucăți | 5 RON/piece × 12 pieces
 18:00 ora Atenei în Londra | December 30, 2026, 18:00 Athens, Greece → London, United Kingdom
 3 noaptea | December 30, 2026, 3:00 Luxembourg
 180 cm în picioare și inci | 180 centimeters → feet + inches

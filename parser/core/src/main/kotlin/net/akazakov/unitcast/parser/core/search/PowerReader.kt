@@ -10,6 +10,7 @@ import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.rule.incompatible
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.WordUse
+import net.akazakov.unitcast.parser.core.token.constantAt
 import net.akazakov.unitcast.parser.core.token.inUnit
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Call
@@ -34,7 +35,6 @@ internal class PowerReader(
 ) {
     private val tokens = state.tokens
     private val algebra = state.context.algebra
-    private val unitless = HashMap<Int, List<Candidate>>()
 
     /** A unit attaches after the exponent, so `2^3 blips` is eight of them. */
     fun values(start: Int): List<Candidate> {
@@ -117,7 +117,7 @@ internal class PowerReader(
         }
 
     /** Values with exponents but without a unit after them. */
-    private fun powersAt(start: Int): List<Candidate> = unitless.getOrPut(start) {
+    private fun powersAt(start: Int): List<Candidate> = state.findings.unitless.getOrPut(start) {
         val table = operandTable()
         for (primary in primaries.primaries(start)) {
             val base = withFactorialsAndSquares(start, primary)

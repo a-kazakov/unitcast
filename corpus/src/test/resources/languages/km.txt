@@ -35,6 +35,7 @@
 100 គម/ម៉ោង ជាម៉ាយក្នុងមួយម៉ោង | 100 kilometers/hour → miles/hour
 5000 រៀលមួយគីឡូ | 5000 KHR/kilogram
 5000 រៀលក្នុងមួយគីឡូជាដុល្លារ | 5000 KHR/kilogram → USD/kilogram
+15 ដុល្លារក្នុងមួយម៉ោង x 8 ម៉ោង | 15 USD/hour × 8 hours
 100 គីឡូម៉ែត្រក្នុង 2 ម៉ោង | 100 kilometers ÷ 2 hours
 ម៉ោង 3 រសៀលនៅតូក្យូ | December 31, 2026, 3:00 pm Tokyo
 ម៉ោង៣រសៀលម៉ោងតូក្យូ | December 31, 2026, 3:00 pm Tokyo

@@ -10,6 +10,7 @@ import net.akazakov.unitcast.parser.core.language.NumberSyntax
 import net.akazakov.unitcast.parser.core.language.PrintedWords
 import net.akazakov.unitcast.parser.core.language.ZoneNames
 import java.time.LocalDate
+import java.util.concurrent.ConcurrentHashMap
 
 /** The codes of all languages with data. The first one is there for users who speak none of them. */
 public val languageCodes: List<String> by lazy { languageLines.map { it.first() } }
@@ -24,7 +25,9 @@ private val languageLines: List<List<String>> by lazy {
 }
 
 /** How numbers and dates are usually written in the language with this [code]. */
-public fun localeOf(code: String): LocaleData = Language(code).locale
+public fun localeOf(code: String): LocaleData = locales.computeIfAbsent(code) { Language(it).locale }
+
+private val locales = ConcurrentHashMap<String, LocaleData>()
 
 private const val YEAR_DIGITS = 4
 

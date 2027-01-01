@@ -59,6 +59,7 @@
 120 χλμ/ώρα σε μίλια την ώρα | 120 kilometers/hour → miles/hour
 120 km/h σε mph | 120 kilometers/hour → miles/hour
 10 ευρώ το κιλό | 10 EUR/kilogram
+10 ευρώ το κιλό * 300 γρ | 10 EUR/kilogram × 300 grams
 50 ευρώ την ημέρα για 2 εβδομάδες | 50 EUR/day × 2 weeks
 900 ευρώ το μήνα σε δολάρια το χρόνο | 900 EUR/30 days → δολάρια/365 days (USD/yr)
 240 χλμ με 80 χλμ/ώρα | 240 kilometers ÷ 80 kilometers/hour
@@ -128,6 +129,7 @@ sin(30 μοίρες) | sin(30 degrees)
 10 μ. x 4 μ. | 10 meters × 4 meters
 3 φορές το 5 | 3 × 5
 40 λίτρα προς 1,85 ευρώ το λίτρο | 40 liters × 1,85 EUR/liter
+40 λίτρα με 1,85 €/λίτρο | 40 liters × 1,85 EUR/liter
 75 kg σε λίβρες | 75 kilograms → pounds
 περασμένη Παρασκευή | December 25, 2026
 5 στρ. σε εκτάρια | 5 dunams → hectares

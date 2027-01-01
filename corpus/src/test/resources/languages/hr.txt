@@ -38,6 +38,7 @@ popust 20% na 80 eura | 80 EUR − 20% × 80 EUR
 240 km pri 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 5 eura za kilu | 5 EUR/kilogram
 5 eura po kilogramu | 5 EUR/kilogram
+12 € po kg * 300 g | 12 EUR/kilogram × 300 grams
 7 litara na 100 km | 7 liters/100 kilometers
 150 KS u kW | 150 metric horsepower → kilowatts
 100 konja u kilovatima | 100 metric horsepower → kilowatts

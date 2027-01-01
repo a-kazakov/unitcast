@@ -21,6 +21,7 @@ zweihundertfünfzig Gramm in Unzen | 250 grams → ounces
 80 Quadratmeter in Quadratfuß | 80 meters^2 → feet^2
 36,6 Grad in Fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit
 3 Tassen in ml | 3 US cups → ml (mL)
+2 Stunden mal 15 €/Stunde | 2 hours × 15 EUR/hour
 nächsten Montag | January 4, 2027
 15 Uhr New York | December 30, 2026, 15:00 New York
 zweitausendfünfhundert Euro in Dollar | 2500 EUR → Dollar (USD)
@@ -84,3 +85,5 @@ Kubikwurzel aus 27 | cbrt(27)
 1000 Euro für 5 Personen in USD | 1000 EUR ÷ 5 people → USD/person
 8 Stunden pro Tag für 5 Tage in Stunden | 8 hours/day × 5 days → hours
 100 Euro pro Stunde in Euro pro Minute | 100 EUR/hour → EUR/minute
+10 kg pro Woche in g/Tag | 10 kilograms/week → grams/day
+5 kg für 10 Euro pro kg | 5 kilograms × 10 EUR/kilogram

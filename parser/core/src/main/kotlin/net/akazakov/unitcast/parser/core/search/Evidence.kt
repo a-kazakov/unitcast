@@ -36,6 +36,10 @@ internal class Evidence private constructor(
     fun differsInWords(other: Evidence): Boolean =
         costOfWords > other.costOfWords && cost - costOfWords <= other.cost - other.costOfWords
 
+    fun isSameAs(other: Evidence): Boolean = this === other || (
+        cost == other.cost && costOfWords == other.costOfWords && chosen == other.chosen && alive == other.alive
+        )
+
     /** The evidence of a candidate that needs both parts. */
     operator fun plus(other: Evidence): Evidence = when {
         this === None -> other

@@ -49,6 +49,7 @@ dy mijë euro në franga zvicerane | 2000 EUR → CHF
 60 kilometra në orë në milje në orë | 60 kilometers/hour → miles/hour
 3 euro për kilogram | 3 EUR/kilogram
 3 euro kilogrami | 3 EUR/kilogram
+3 €/kg * 400 g | 3 EUR/kilogram × 400 grams
 100 euro për 3 orë | 100 EUR ÷ 3 hours
 240 km me shpejtësi 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 litra për 100 km | 6 liters/100 kilometers

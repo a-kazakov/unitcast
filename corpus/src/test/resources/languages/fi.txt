@@ -39,6 +39,7 @@ kaksisataaviisikymmentä grammaa unsseina | 250 grams → ounces
 500 eurosta 20% | 20% × 500 EUR
 90 km tunnissa metreinä sekunnissa | 90 kilometers/hour → meters/second
 120 km/h maileina tunnissa | 120 kilometers/hour → miles/hour
+15 euroa tunnissa * 8 tuntia | 15 EUR/hour × 8 hours
 5 euroa kilolta | 5 EUR/kilogram
 2800 euroa kuukaudessa dollareina | 2800 EUR/30 days → dollareina/30 days (USD/mo)
 240 km nopeudella 80 km/h | 240 kilometers ÷ 80 kilometers/hour

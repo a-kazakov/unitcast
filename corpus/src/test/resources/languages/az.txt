@@ -28,6 +28,7 @@ yüz əlli dollar neçə manat | 150 USD → manat (AZN)
 saatda 60 km | 60 kilometers/hour
 100 km-ə 8 litr | 8 liters ÷ 100 kilometers
 litri 1,2 manat | 1,2 AZN/liter
+15 manat/saat * 8 saat | 15 AZN/hour × 8 hours
 240 km 60 km/saat sürətlə | 240 kilometers ÷ 60 kilometers/hour
 150 at gücü neçə kVt | 150 metric horsepower → kilowatts
 Bakıda saat neçədir | December 30, 2026, 19:00 Luxembourg → Baku

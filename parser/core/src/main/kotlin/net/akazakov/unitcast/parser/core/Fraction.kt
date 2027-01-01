@@ -49,6 +49,7 @@ public class Fraction private constructor(public val numerator: BigInteger, publ
         /** Throws [IllegalArgumentException] if [denominator] is zero. */
         public fun of(numerator: BigInteger, denominator: BigInteger): Fraction {
             require(denominator.signum() != 0) { "the denominator is zero" }
+            if (denominator == BigInteger.ONE) return Fraction(numerator, denominator)
             val divisor = numerator.gcd(denominator).let { if (denominator.signum() < 0) -it else it }
             return Fraction(numerator / divisor, denominator / divisor)
         }

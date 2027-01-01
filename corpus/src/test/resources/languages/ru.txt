@@ -22,6 +22,7 @@
 сто двадцать пять километров в милях | 125 kilometers → miles
 36,6 градусов в фаренгейт | 36,6 degrees Celsius → degrees Fahrenheit
 100 л.с. в кВт | 100 metric horsepower → kilowatts
+5 кг по 100 руб за кг | 5 kilograms × 100 RUB/kilogram
 8 л на 100 км | 8 liters/100 kilometers
 1 000 000 м в км | 1 000 000 meters → kilometers
 скидка 20% на 100 $ | 100 USD − 20% × 100 USD
@@ -59,6 +60,7 @@ sin(30 градусов) | sin(30 degrees)
 8 часов в день за 5 дней в часах | 8 hours/day × 5 days → hours
 100 метров в минуту в секундах на 100 метров | 100 meters/minute → seconds/100 meters
 60 Гц в миллисекундах | 60 hertz → milliseconds
+10 дней по 15 минут в день в часах | 10 days × 15 minutes/day → hours
 5 килограммов в граммах | 5 kilograms → grams
 5 часов за 500 рублей в час | 5 hours × 500 RUB/hour
 10 квадратных метров в кв футах | 10 meters^2 → feet^2

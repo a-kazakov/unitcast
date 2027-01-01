@@ -25,6 +25,7 @@ asilimia 20 ya 500 | 20% × 500
 80 toa 20% | 80 − 20% × 80
 kilomita 60 kwa saa | 60 kilometers/hour
 km 100 kwa saa kwa maili kwa saa | 100 kilometers/hour → miles/hour
+shilingi 5000 kwa saa kwa saa 8 | 5000 TZS/hour × 8 hours
 15:00 saa za Tokyo | December 31, 2026, 15:00 Tokyo
 saa 9 mchana Tokyo | December 31, 2026, 15:00 Tokyo
 ni saa ngapi huko Dubai | December 30, 2026, 19:00 Luxembourg → Dubai

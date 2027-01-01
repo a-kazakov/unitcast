@@ -74,7 +74,7 @@ public object AtRule : ContextRule {
         )
 
     private fun readRateFirst(scope: LiteralScope): List<LiteralMatch> {
-        val word = scope.roleAt(0, at)?.takeIf { scope.start == 0 } ?: return emptyList()
+        val word = (if (scope.start == 0) scope.roleAt(0, at) else null) ?: return emptyList()
         return scope.expressionsAt(word.end).flatMap { rate ->
             val start = scope.roleAt(rate.end, lasting)?.end ?: rate.end
             scope.expressionsAt(start).mapNotNull { amount ->

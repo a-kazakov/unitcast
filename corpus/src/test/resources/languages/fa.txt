@@ -28,6 +28,7 @@
 ۸۰ دلار با ۲۰ درصد تخفیف | 80 USD − 20% × 80 USD
 ۶۰ کیلومتر در ساعت | 60 kilometers/hour
 ۱۰۰ کیلومتر بر ساعت به متر بر ثانیه | 100 kilometers/hour → meters/second
+۵ ساعت با سرعت ۶۰ کیلومتر در ساعت | 5 hours × 60 kilometers/hour
 کیلویی ۵ دلار | 5 USD/kilogram
 ۵ دلار هر کیلو | 5 USD/kilogram
 ساعت ۳ بعدازظهر توکیو | December 31, 2026, 15:00 Tokyo

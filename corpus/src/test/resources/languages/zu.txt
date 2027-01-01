@@ -13,6 +13,7 @@ $20 ngamarandi | 20 USD → ZAR
 amadola amahlanu ngamarandi | 5 USD → ZAR
 amaphawundi angu-20 ngamarandi | 20 GBP → ZAR
 R25 ngekhilo | 25 ZAR/kilogram
+R22.50 ngelitha x 40 L | 22.50 ZAR/liter × 40 liters
 R150 ngehora | 150 ZAR/hour
 amadigri angu-37 ku-Fahrenheit | 37 degrees Celsius → degrees Fahrenheit
 100 °F ku-Celsius | 100 degrees Fahrenheit → degrees Celsius

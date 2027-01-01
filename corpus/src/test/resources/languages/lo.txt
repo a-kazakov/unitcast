@@ -36,6 +36,7 @@
 100 ກມ/ຊມ ເປັນແມັດຕໍ່ວິນາທີ | 100 kilometers/hour → meters/second
 ກິໂລລະ 20.000 ກີບ | 20.000 LAK/kilogram
 20.000 ກີບຕໍ່ກິໂລເປັນບາດ | 20.000 LAK/kilogram → THB/kilogram
+ຊົ່ວໂມງລະ 30.000 ກີບ x 8 ຊົ່ວໂມງ | 30.000 LAK/hour × 8 hours
 100 ກິໂລແມັດໃນ 2 ຊົ່ວໂມງ | 100 kilometers ÷ 2 hours
 3 ໂມງແລງເວລາໂຕກຽວ | December 31, 2026, 15:00 Tokyo
 ບ່າຍ 3 ໂມງເວລາໂຕກຽວ | December 31, 2026, 15:00 Tokyo

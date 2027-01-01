@@ -33,6 +33,7 @@ hirurogeita hamabi kilo libratan | 72 kilograms → pounds
 orduko 60 kilometro | 60 kilometers/hour
 60 km orduko | 60 kilometers/hour
 12 euro kiloko | 12 EUR/kilogram
+12 €/kg * 300 g | 12 EUR/kilogram × 300 grams
 100 euro / 5 pertsona | 100 EUR ÷ 5 people
 100 zaldi kW-tan | 100 metric horsepower → kilowatts
 ordu erdi segundotan | 0,5 hours → seconds

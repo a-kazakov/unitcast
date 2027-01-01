@@ -21,6 +21,7 @@
 60 км на годину | 60 kilometers/hour
 90 км за годину в милях на годину | 90 kilometers/hour → miles/hour
 150 грн за кг в доларах | 150 UAH/kilogram → USD/kilogram
+200 грн на годину * 8 годин | 200 UAH/hour × 8 hours
 15:00 за Токіо | December 31, 2026, 15:00 Tokyo
 завтра о 15:00 за Києвом | December 31, 2026, 15:00 Kyiv
 18:00 за київським часом у Лондоні | December 30, 2026, 18:00 Kyiv → London, United Kingdom

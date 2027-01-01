@@ -34,7 +34,7 @@ internal class LexicalCheck(
     fun known(): BooleanArray {
         val known = BooleanArray(tokens.size) { tokens[it] !is Token.Word || suffixes.isSuffix(it) }
         for (start in known.indices) {
-            tokens.ends(start).firstOrNull { words.isKnown(start, it) }?.let { known.fill(true, start, it) }
+            known.fill(true, start, words.knownEndAt(start))
         }
         // Most queries name no place, and there are many place names.
         if (firstUnknown(known) != null) {

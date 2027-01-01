@@ -42,6 +42,7 @@ sto petindvajset evrov v funtih | 125 EUR → GBP
 120 km na uro v m/s | 120 kilometers/hour → meters/second
 100 km/h v mph | 100 kilometers/hour → miles/hour
 3 evre za kilo | 3 EUR/kilogram
+5 evrov za kg * 300 g | 5 EUR/kilogram × 300 grams
 240 km pri 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 240 km s hitrostjo 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 evrov za 3 ure | 100 EUR ÷ 3 hours
