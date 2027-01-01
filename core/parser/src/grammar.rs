@@ -129,17 +129,13 @@ impl<'a> Reader<'a> {
         // When ordinary precedence fails, let one relation take a
         // complete sum or read an implicit factor as a list argument.
         // Bound retries independently of the input size.
-        let sum = self
-            .words
-            .iter()
-            .any(|w| matches!(w.token.text.as_str(), "+" | "-"));
         for (index, _) in self
             .words
             .iter()
             .enumerate()
             .filter(|(_, w)| {
                 w.alt
-                    .has(|p| matches!(p, ChangePercent | AskShare) || sum && matches!(p, WholeSums))
+                    .has(|p| matches!(p, WholeSums | ChangePercent | AskShare))
                     || w.alt.uses.iter().any(|s| matches!(s, Sense::Constant(_)))
             })
             .take(4)
@@ -1368,7 +1364,7 @@ impl<'a> Reader<'a> {
         let total =
             !leading && term.shape.rate() && self.has(|p| matches!(p, Lasting | LeadingRate));
         let divisor = self.is("/") || !term.plain() && self.has(|p| matches!(p, JoinUnits));
-        let ratio = term.plain() && self.has(|p| matches!(p, WholeSums));
+        let ratio = self.has(|p| matches!(p, WholeSums));
         let rate = (divisor || ratio) && (leading || connector.has(|p| matches!(p, Lasting)));
         if !(total || rate) {
             return None;

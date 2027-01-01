@@ -252,6 +252,9 @@ impl Reader<'_> {
                 let Ok(value) = source.expression(minimum) else {
                     continue;
                 };
+                if value.shape.dim != self.parser.shape(&entry.list).dim {
+                    continue;
+                }
                 self.at = source.at;
                 self.penalty = self.penalty.saturating_add(source.penalty);
                 return self
