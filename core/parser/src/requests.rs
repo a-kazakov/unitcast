@@ -73,7 +73,7 @@ impl Reader<'_> {
         let start = self.span();
         if self.has(|p| matches!(p, ChangePercent | AskShare)) {
             let change = self.has(|p| matches!(p, ChangePercent));
-            let scope = if self.alternate_scope.contains(&self.at) {
+            let scope = if self.alternate_scope == Some(self.at) {
                 UNARY
             } else {
                 SUM

@@ -192,25 +192,6 @@ impl Reader<'_> {
             && self.converts(separator.token)
             && let Some(connector) = after
         {
-            // A second conversion word may instead introduce a
-            // divisor of a complete fronted question. Try this only
-            // when the connector itself is read as the amount.
-            if asking
-                && connector.alt.has(|r| matches!(r, ImpliedOne))
-                && self.converts(connector.token)
-                && self.get(4).is_some_and(|w| w.alt.unit.is_some())
-                && self.get(5).is_none()
-            {
-                self.step();
-                let target = self.spelled(unit, self.span(), 1);
-                self.step();
-                let one = self.implied_one()?;
-                let converted = self.convert(one, crate::Target::Unit(target), self.from(start))?;
-                self.step();
-                let below = self.read_units(false, true)?.list;
-                self.penalty = self.penalty.saturating_add(20_000);
-                return self.per_unit(converted, below).map(Some);
-            }
             // Without a leading question, a bare unit and an article
             // ask for one of the final unit, not a list of targets.
             if !asking

@@ -339,3 +339,13 @@ fn a_discount_with_its_own_base_is_one_operand_of_a_sum() {
         ("en", "5 + 20% off of 80", "69"),
     ]);
 }
+
+#[test]
+fn a_comma_after_a_conversion_can_start_the_next_argument() {
+    let app = engine(&["en"], "en");
+    let first = app.answer("average asin 0 and 2", &request("en"));
+    let text = first.parsed.unwrap().text;
+    let second = app.answer(&text, &request("en"));
+    assert_eq!(first.answers[0].text, "1");
+    assert_eq!(second.answers, first.answers, "{text}");
+}

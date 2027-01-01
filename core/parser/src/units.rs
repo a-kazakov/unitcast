@@ -281,12 +281,6 @@ impl<'a> Reader<'a> {
                 sign = 1;
                 continue;
             }
-            if !target
-                && self.alternate_scope.contains(&self.at)
-                && self.has(|p| matches!(p, JoinUnits))
-            {
-                break;
-            }
             let slash = self.is("/") || self.has(|p| matches!(p, JoinUnits));
             if !slash && !self.is("*") {
                 break;
@@ -621,12 +615,21 @@ impl<'a> Reader<'a> {
                 .iter()
                 .any(|p| matches!(p, AdjacentTarget))
             {
+                let comma = self.is(",").then_some(self.at);
                 let sign = self.take("+") || self.take(",") || self.take(":");
                 let conjunction = self.has(|p| matches!(p, TargetList));
                 if conjunction {
                     self.step()
                 }
                 if !self.unit_start() {
+                    // A comma without a further target separates arguments.
+                    if let Some(mark) = comma
+                        && !conjunction
+                        && self.word().is_some()
+                    {
+                        self.at = mark;
+                        break;
+                    }
                     if sign || conjunction {
                         return Err(if explicit {
                             self.failure(Reason::Syntax)
