@@ -261,6 +261,7 @@ impl Reader<'_> {
             })? && let Expr::Time(_, ref mut place) = v.node.kind
             {
                 if let Some(target) = place.replace(zone) {
+                    self.check_bare_place()?;
                     if self.has(|r| matches!(r, CurrentMoment)) {
                         self.step();
                     }

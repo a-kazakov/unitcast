@@ -783,20 +783,23 @@ fn a_day_of_month_followed_by_a_clock_is_not_a_leading_rate() {
 #[test]
 fn a_question_for_today_includes_the_following_clock_before_selecting_the_weekday() {
     let r = request("en");
-    for (code, query, day) in [
+    for (code, query, source, day) in [
         (
             "ca",
             "quin dia és avui les 9 del matí a Londres",
+            "avui les 9 del matí",
             "Tuesday, December 29, 2026",
         ),
         (
             "is",
             "hvaða dagur er í dag klukkan hálf þrjú",
+            "í dag klukkan hálf þrjú",
             "Tuesday, December 29, 2026",
         ),
         (
             "it",
             "che giorno è oggi le 5 del pomeriggio a Madrid",
+            "oggi le 5 del pomeriggio",
             "Wednesday, December 30, 2026",
         ),
     ] {
@@ -804,6 +807,10 @@ fn a_question_for_today_includes_the_following_clock_before_selecting_the_weekda
         let a = e.answer(query, &r);
         assert_eq!(a.answers.len(), 1, "{query}: {:?}", a.error);
         assert_eq!(a.answers[0].text, day);
+        assert_eq!(
+            a.parsed.unwrap().segments[0].source.text(query),
+            Some(source)
+        );
     }
 }
 

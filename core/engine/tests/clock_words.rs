@@ -62,6 +62,14 @@ fn a_place_after_an_elapsed_clock_applies_to_the_relative_moment() {
             .text,
         expected
     );
+    let zu = engine(&["zu"], "en");
+    let a = zu.answer("emva kwezinsuku ezi-3 15:00 isikhathi saseGoli", &r);
+    assert!(
+        a.parsed
+            .unwrap()
+            .text
+            .ends_with(" + (3 days + 15 hours) → Johannesburg")
+    );
     assert_eq!(
         e.answer("in 2 days 3 pm in Tokyo", &r)
             .error

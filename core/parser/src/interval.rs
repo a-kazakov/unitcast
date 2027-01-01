@@ -146,8 +146,8 @@ impl Reader<'_> {
     pub fn relative_endpoint(&self, offset: usize) -> bool {
         matches!(
             self.words.get(self.at.saturating_add(offset)..),
-            Some([link, count, unit, end, ..])
-                if link.alt.has(|p| matches!(p, RangeMiddle))
+            Some([relation, count, unit, end, ..])
+                if relation.alt.has(|p| matches!(p, RangeMiddle))
                     && (count.token.value().is_some() || count.alt.number_word().is_some())
                     && unit.alt.unit.is_some()
                     && end.alt.has(|p| matches!(p, RelativeSuffix(_)))

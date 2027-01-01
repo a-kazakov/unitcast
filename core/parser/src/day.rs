@@ -65,7 +65,7 @@ impl Reader<'_> {
                     && !timed
                     && let Some(clock) = self.leading_clock(true)?
                 {
-                    let date = self.relative_day(start, 0, None)?;
+                    let date = self.relative_day(self.day_at_end(start), 0, None)?;
                     let moment = self.combine_moment(date, clock)?;
                     return self
                         .convert(moment, crate::Target::Day(None), self.from(start))
@@ -129,6 +129,28 @@ impl Reader<'_> {
         let value = self.relative_day(asked, offset, place.as_ref())?;
         self.convert(value, crate::Target::Day(place), span)
             .map(Some)
+    }
+
+    // Inside a complete weekday question a final relative day supplies
+    // the date of a following clock. Keep the question outside the date.
+    fn day_at_end(&self, asked: Span) -> Span {
+        if let Some(name) = asked.text(&self.query.text) {
+            for (i, _) in name.match_indices(' ') {
+                if let Some(tail) = name.get(i.saturating_add(1)..)
+                    && self.parser.words.get(&folded_key(tail)).is_some_and(|ws| {
+                        ws.iter().any(|w| {
+                            matches!(w.sense, crate::lexicon::Sense::Role(RelativeDay, Some(0)))
+                        })
+                    })
+                {
+                    return Span {
+                        start: asked.end.saturating_sub(tail.encode_utf16().count()),
+                        ..asked
+                    };
+                }
+            }
+        }
+        asked
     }
 
     fn relative_day(&self, asked: Span, offset: i32, place: Option<&NamedZone>) -> Result<Value> {

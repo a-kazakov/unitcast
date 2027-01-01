@@ -174,6 +174,37 @@ impl Reader<'_> {
         })
     }
 
+    // Once the source is fixed, a bare place can only be the final
+    // destination. Another conversion needs a marker before the first
+    // destination too. Point at its first unbound word.
+    pub(super) fn check_bare_place(&self) -> Result<()> {
+        let mut remaining = self.words.iter().skip(self.at);
+        let second = remaining.find(|w| {
+            w.alt.zone.is_some()
+                || !w
+                    .alt
+                    .has(|p| matches!(p, CurrentMoment | ZoneFirst | Production::Target))
+                    && !self.converts(w.token)
+        });
+        if second.is_some_and(|w| w.alt.zone.is_some())
+            && let Some(first) = self
+                .words
+                .get(..self.at)
+                .and_then(|prior| prior.iter().rev().find(|w| w.alt.zone.is_some()))
+        {
+            let mut span = first.token.span;
+            if !self.word().is_some_and(|w| w.alt.zone.is_some())
+                && let Some(word) = span
+                    .text(&self.query.text)
+                    .and_then(|name| name.split_whitespace().next())
+            {
+                span.end = span.start.saturating_add(word.encode_utf16().count());
+            }
+            return Err(error(Reason::UnknownWord, span));
+        }
+        Ok(())
+    }
+
     /// A question about the time may stand between a moment and its
     /// destination or after a named place.
     pub fn time_question(&mut self, left: &Value) -> Result<bool> {
@@ -239,20 +270,17 @@ impl Reader<'_> {
             let named_now = self.has(|p| matches!(p, CurrentMoment));
             let mut now = self.reference(start, false)?;
             self.step();
+            let implicit = self.word().is_some_and(|w| w.alt.zone.is_some());
             if self.has(|r| matches!(r, Production::Target)) {
                 self.step();
-            }
-            // The current instant already has a source zone. Two bare
-            // places can flank a clock, but cannot both follow this word.
-            if self.word().is_some_and(|w| w.alt.zone.is_some())
-                && self.get(1).is_some_and(|w| w.alt.zone.is_some())
-            {
-                return Err(self.failure(Reason::UnknownWord));
             }
             let place = self.span();
             let zone = self
                 .zone(false)?
                 .ok_or_else(|| self.failure(Reason::Syntax))?;
+            if implicit {
+                self.check_bare_place()?;
+            }
             // With an intervening place particle the complete trailing
             // question supplies the reference instead of a leading word.
             if self.has(|p| matches!(p, CurrentMoment))

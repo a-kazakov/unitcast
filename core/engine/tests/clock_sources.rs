@@ -35,6 +35,39 @@ fn a_source_clock_ends_before_the_destination_and_its_question() {
 }
 
 #[test]
+fn only_a_final_destination_can_omit_the_conversion_word() {
+    for (code, query, word) in [
+        ("en", "now London in Tokyo", "London"),
+        ("en", "now New York now New York now", "New"),
+        ("en", "London 15:00 Tokyo Seattle", "Tokyo"),
+        (
+            "hu",
+            "mennyi az idő Londonban hány óra van Pécsett",
+            "Londonban",
+        ),
+        ("zh", "西雅图下午3点是伦敦几点 纽约现在几点", "伦敦"),
+        (
+            "kk",
+            "Мәскеу уақытымен 18:00 Астанада Лондонда қазір сағат неше",
+            "Астанада",
+        ),
+    ] {
+        let a = engine(&[code], "en").answer(query, &request(code));
+        let error = a.error.unwrap();
+        assert_eq!(error.reason, unitcast::Reason::UnknownWord, "{query}");
+        assert_eq!(error.span.text(query), Some(word), "{query}");
+    }
+    let en = engine(&["en"], "en");
+    for query in ["now in London in Tokyo", "London now Tokyo now"] {
+        let line = en.answer(query, &request("en")).parsed.unwrap();
+        assert!(
+            line.text.ends_with(" → London, United Kingdom → Tokyo"),
+            "{line:?}"
+        );
+    }
+}
+
+#[test]
 fn a_place_particle_keeps_the_whole_first_time_question_in_its_source() {
     for (code, question, following) in [
         ("kn", "ನ್ಯೂಯಾರ್ಕ್ ನಲ್ಲಿ ಸಮಯ ಎಷ್ಟು", "ಟೋಕಿಯೋದಲ್ಲಿ ಈಗ ಸಮಯ ಎಷ್ಟು"),

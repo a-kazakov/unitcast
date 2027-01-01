@@ -127,8 +127,12 @@ impl<'a> Reader<'a> {
         // A colon can also express a duration wherever a time of day
         // makes the expression invalid. Try that reading once.
         if self.words.iter().any(|w| w.token.text == ":")
-            && !self.words.windows(3).any(|words| {
+            && !self.words.windows(3).enumerate().any(|(at, words)| {
                 matches!(words, [n, hour, colon] if n.token.value().is_some() && hour.token.value().is_some() && colon.token.text == ":")
+                    && !at.checked_sub(1).and_then(|i| self.words.get(i))
+                        .and_then(|w| w.alt.unit)
+                        .and_then(|i| self.parser.data.spellings.get(i))
+                        .is_some_and(|u| u.written_before && self.starts_with_duration(u))
             })
             && !self.words.iter().any(|w| {
                 w.alt.shifted
