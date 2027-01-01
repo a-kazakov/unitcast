@@ -1,0 +1,60 @@
+target: {a} į {b}
+1 120 km per valandą į m/s
+1 5 pėdos 3 coliai į cm
+1 37 laipsniai Farenheitais
+1 350 laipsnių Farenheito į Celsijų
+1 5 mylios kilometrais
+1 1,80 m pėdomis
+1 27 coliai centimetrais
+1 180 svarų į kg
+1 pusantro kilogramo gramais
+1 20 dag į g
+1 2 tonos kilogramais
+1 5 kubai litrais
+1 80 kv. m į kv. pėdas
+1 12 arų į m2
+1 3 hektarai į m2
+1 100 arklio galių kilovatais
+1 kiek gramų svare
+2 20 % nuolaida nuo 80 €
+2 dolerio kursas
+2 100 dolerių į eurus
+2 50 eurų doleriais
+2 20 svarų sterlingų eurais
+2 šimtas dvidešimt eurų svarais
+3 20 % nuo 500
+3 kiek procentų yra 20 iš 80
+3 1999 romėniškais skaičiais
+3 šaknis iš 16
+3 kubinė šaknis iš 27
+3 sinusas 30 laipsnių
+3 5 kvadratu
+3 pusė iš 50
+3 100 padalinti iš 4
+4 kiek dienų yra 2032 metais
+4 po 3 dienų
+4 prieš 3 dienas
+4 prieš dvi savaites
+4 kitą pirmadienį
+4 laikas Vilniuje
+4 9 valanda ryto Paryžiuje
+4 nuo 9:00 iki 17:30
+4 2,5 valandos minutėmis
+4 pusvalandis sekundėmis
+4 kiek minučių yra valandoje
+4 1:30 minutėmis
+4 po 45 minučių
+4 9:00 Nairobis
+4 15:00 Lahoras
+4 18:00 Honkongas
+4 8:30 Dubajus
+4 20:00 Londonas
+4 12:00 Sidnėjus
+4 16:45 Hiustonas
+5 100 dienų į savaites ir dienas
+6 240 km važiuojant 80 km/h
+6 2000 kcal/diena į W
+7 8 eurai per valandą * 40 valandų
+7 15 €/val. kart 90 min.
+7 5 eurai už kg * 300 g
+7 5 kg po 3 eurus

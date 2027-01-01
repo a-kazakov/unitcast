@@ -1,0 +1,57 @@
+target: {a} in {b}
+1 130 km/h in mph
+1 6 litri ogni 100 km in km/l
+1 5 piedi e 3 pollici in cm
+1 37 gradi in fahrenheit
+1 350 gradi fahrenheit in celsius
+1 5 miglia in km
+1 1,80 m in piedi
+1 80 mq in piedi quadrati
+1 5 metri cubi in litri
+1 180 libbre in chili
+1 3 etti in grammi
+1 2 quintali in kg
+1 2 tonnellate in kg
+1 centoventi km in miglia
+1 100 cavalli in kW
+1 quanti grammi in una libbra
+1 quanti cm sono un pollice
+2 20% di sconto su 80 euro
+2 cambio del dollaro
+2 100 dollari in euro
+3 20% di 500
+3 che percentuale è 20 di 80
+3 1999 in numeri romani
+3 radice quadrata di 16
+3 radice cubica di 27
+3 seno di 30 gradi
+3 2 alla 10
+3 metà di 50
+3 dieci per tre più due
+4 che giorno è il 4 luglio 2030
+4 quanti giorni ha il 2032
+4 tra 3 giorni
+4 3 giorni fa
+4 fra due settimane
+4 lunedì prossimo
+4 l'altro ieri
+4 che ore sono a Tokyo
+4 dalle 9:00 alle 17:30
+4 2 ore e mezza in minuti
+4 mezz'ora in minuti
+4 tra 45 minuti
+4 16:45 Johannesburg
+4 9:00 Calcutta
+4 15:00 Bangkok
+4 18:00 Riyad
+4 8:30 Helsinki
+4 20:00 Dublino
+4 12:00 L’Avana
+4 7:30 Montréal
+5 100 giorni in settimane e giorni
+6 240 km a 80 km/h
+6 2000 kcal/giorno in W
+7 100 euro in 5 persone
+7 10 euro l'ora per 8 ore
+7 1,50 € l'etto in euro al kg
+7 3 kg a 2 euro

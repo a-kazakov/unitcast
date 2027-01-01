@@ -1,0 +1,70 @@
+target: {a} in {b}
+1 180 celsius in fahrenheit
+1 9 stone in kg
+1 how many feet in a mile
+1 5 feet 9 inches in cm
+1 50 pounds in kilos
+1 2 cups in ml
+1 3 tablespoons in ml
+1 half a gallon in liters
+1 1200 sq ft in square meters
+1 5 acres in hectares
+1 32 psi in bar
+1 70 mph in km/h
+1 30 mpg in L/100km
+1 a dozen inches in cm
+2 50 pounds in yen
+2 2 million yen in dollars
+2 pounds to euros
+2 how much is 1000 rupees
+2 200 Canadian dollars in euros
+2 30% off 85 dollars
+2 500 yuan in dollars
+3 20% off 80
+3 15% of 64
+3 what percent of 80 is 20
+3 average of 7, 8 and 12
+3 49 in roman numerals
+3 square root of 144
+3 cube root of 27
+3 half of 250
+3 0.375 as a fraction
+3 255 in hex
+3 percent change from 80 to 92
+4 3 pm Cape Town
+4 time in Nairobi
+4 time in Kathmandu
+4 9 am Mumbai in Toronto
+4 8 pm Buenos Aires
+4 noon in Auckland
+4 7:30 am Seoul
+4 6 pm Istanbul in Lisbon
+4 90 days from today
+4 days until December 31
+4 next Friday
+4 9 am to 5:30 pm
+4 6 weeks ago
+4 May 1 + 3 weeks
+4 now + 36 h
+4 2 and a half hours in minutes
+4 what day is May 1 2030
+4 how many days in 2032
+4 tomorrow at 8 am
+4 3 days ago
+4 in 45 minutes
+5 200000 s in d+h+min
+5 500 minutes in hours and minutes
+5 100 days in weeks and days
+6 100 GB at 50 Mbps
+6 300 km at 80 km/h
+6 26.2 miles in 4 hours
+6 12 by 15 feet
+6 2000 kcal/day in W
+7 15 pounds an hour for 6 hours
+7 300 g at 12 euros per kilo
+7 80 pounds a day for 5 days
+7 (20 eur + 10 usd)/mo over 3 months in gbp
+7 3 kg at 90 rupees per kg
+7 $3.50 per gallon in euros per liter
+7 2400 dollars an ounce in euros per gram
+7 96 dollars for 4 people

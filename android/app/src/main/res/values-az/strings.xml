@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Nəyi çevirmək və ya hesablamaq istədiyinizi adi sözlərlə yazın.</string>
     <string name="try_this">Məsələn:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 fut neçə sm</item>
-        <item>95 °F</item>
-        <item>80 manatdan 20% endirim</item>
-        <item>$20 + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 İstanbul</item>
-    </string-array>
 
     <string name="unfinished">Sorğu tamamlanmayıb</string>
     <string name="unknown_word">Naməlum söz</string>

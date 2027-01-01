@@ -1,0 +1,51 @@
+target: {a} in {b}
+1 100 km per uur in m/s
+1 6 liter per 100 km in km/l
+1 5 voet 3 duim in cm
+1 37 grade in Fahrenheit
+1 350 grade Fahrenheit in Celsius
+1 5 myl in km
+1 1,80 m in voet
+1 180 pond in kg
+1 anderhalwe kilo in gram
+1 2 ton in kg
+1 100 pk in kW
+2 20% afslag op R80
+2 wisselkoers dollar
+2 100 dollar in rand
+2 R1 500,50 in euro
+2 20 pond in rand
+3 20% van 500
+3 hoeveel persent is 20 van 80
+3 1999 in Romeinse syfers
+3 wortel van 16
+3 derdemagswortel van 27
+3 sinus van 30 grade
+3 2 tot die mag 10
+3 die helfte van 50
+3 tien maal drie plus twee
+4 watter dag is 4 Julie 2030
+4 hoeveel dae in 2032
+4 oor 3 dae
+4 3 dae gelede
+4 volgende Maandag
+4 hoe laat is dit in New York
+4 van 9:00 tot 17:30
+4 2 en 'n half uur in minute
+4 'n halfuur in sekondes
+4 1 uur 30 min in minute
+4 oor 45 minute
+4 9:00 Nairobi
+4 15:00 Karatsji
+4 18:00 Djakarta
+4 8:30 Doebai
+4 20:00 Londen
+4 12:00 Fidji
+4 7:30 Meksikostad
+4 16:45 Montreal
+5 100 dae in weke en dae
+6 240 km teen 80 km/h
+6 2000 kcal/dag in W
+7 R85 per uur vir 8 uur
+7 R120/kg * 300 g
+7 R900 vir 4 mense

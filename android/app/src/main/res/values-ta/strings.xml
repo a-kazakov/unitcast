@@ -33,15 +33,6 @@
 
     <string name="how_it_works">மாற்ற வேண்டியதையோ கணக்கையோ சாதாரண சொற்களில் எழுதவும்.</string>
     <string name="try_this">முயன்று பார்க்கவும்:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 அடி செமீயில்</item>
-        <item>95 °F</item>
-        <item>80இல் 20% தள்ளுபடி</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>மாலை 5 மணி சிங்கப்பூர்</item>
-    </string-array>
 
     <string name="unfinished">உள்ளீடு முழுமையாக இல்லை</string>
     <string name="unknown_word">அறியப்படாத சொல்</string>

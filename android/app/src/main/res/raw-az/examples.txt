@@ -1,0 +1,50 @@
+target: {a} neçə {b}
+1 120 km/saat neçə mil/saat
+1 36,6 dərəcə neçə farenheyt
+1 100 °F selsiyə
+1 5 mil neçə km
+1 10 düym neçə sm
+1 180 funt neçə kiloqramdır
+1 2,5 litr neçə ml
+1 6 sot neçə kvadrat metr
+1 5 kv metr neçə kv fut
+1 3 kub metr neçə litr
+1 150 at gücü neçə kVt
+2 80 manatdan 20% endirim
+2 dollar məzənnəsi
+2 500 manatın 20%-i
+3 20 80-in neçə faizidir
+3 1999 Roma rəqəmləri ilə
+3 16-nın kvadrat kökü
+3 sinus 30 dərəcə
+3 5-in kvadratı
+3 100 bölünsün 4
+4 4 iyul 2030 həftənin hansı günüdür
+4 2032-də neçə gün var
+4 25 dekabra neçə gün qalıb
+4 3 gün sonra
+4 3 gün əvvəl
+4 gələn bazar ertəsi
+4 Bakıda saat neçədir
+4 Nyu-Yorkda saat neçədir
+4 9:00-dan 17:30-a qədər
+4 yarım saat neçə dəqiqə
+4 1:30 neçə dəqiqə
+4 2 saat yarım neçə dəqiqə
+4 1 gündə neçə saat var
+4 45 dəqiqə sonra
+4 20:00 Əddis Əbəbə
+4 12:00 Almatı
+4 7:30 Seul
+4 16:45 Riyad
+4 9:00 Roma
+4 15:00 Brisbeyn
+4 18:00 Buenos Ayres
+4 8:30 Mayami
+5 100 gün neçə həftə və gün
+6 240 km 60 km/saat sürətlə
+6 100 km 2 saatda
+6 2000 kcal/gün neçə W
+7 15 manat/saat * 8 saat
+7 2 kq 5 manatdan
+7 80 manat / 4 nəfər

@@ -1,0 +1,51 @@
+target: {a} ke {b}
+1 60 km/jam ke m/s
+1 5 kaki 7 inci berapa cm
+1 36,6 derajat celsius ke fahrenheit
+1 100 °F ke celsius
+1 5 mil ke km
+1 75 kg ke pon
+1 2 ons ke gram
+1 1 kg berapa ons
+1 3 kuintal ke kg
+1 3 gelas ke ml
+1 1 hektar berapa meter persegi
+1 100 m2 ke kaki persegi
+1 2 kubik berapa liter
+1 berapa gram dalam satu pon
+2 kurs dolar
+2 20 dolar ke euro
+2 100 dolar berapa rupiah
+2 Rp500.000 ke USD
+3 diskon 20% dari 80
+3 20% dari 500
+3 berapa persen 20 dari 80
+3 1999 dalam angka Romawi
+3 akar 16
+3 akar pangkat tiga dari 27
+3 2 pangkat 10
+3 100 dibagi 4
+4 4 Juli 2030 hari apa
+4 berapa hari dalam tahun 2032
+4 3 hari lagi
+4 3 hari yang lalu
+4 seminggu lagi
+4 Senin depan
+4 jam berapa sekarang di New York
+4 sekarang jam berapa di Arab Saudi
+4 dari jam 9 pagi sampai jam 5 sore
+4 dua setengah jam ke menit
+4 45 menit lagi
+4 12:00 Kairo
+4 7:30 Kolombo
+4 16:45 Singapura
+4 9:00 Dubai
+4 15:00 Paris
+4 18:00 Dublin
+4 8:30 Mexico City
+5 100 hari ke minggu dan hari
+6 2 jam dengan kecepatan 60 km/jam
+6 2000 kcal/hari ke W
+7 Rp50.000 per jam x 8 jam
+7 Rp15.000 per kg ke dolar
+7 320 ribu rupiah untuk 4 orang

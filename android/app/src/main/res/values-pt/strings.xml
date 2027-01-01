@@ -34,15 +34,6 @@
 
     <string name="how_it_works">Escreva uma conversão ou um cálculo com palavras simples.</string>
     <string name="try_this">Por exemplo:</string>
-    <string-array name="examples">
-        <item>US$ 100</item>
-        <item>6 ft em cm</item>
-        <item>95 °F</item>
-        <item>20% off em 80</item>
-        <item>US$ 20 + € 10</item>
-        <item>sqrt(16)</item>
-        <item>15h Lisboa</item>
-    </string-array>
 
     <string name="unfinished">A consulta não está completa</string>
     <string name="unknown_word">Palavra desconhecida</string>

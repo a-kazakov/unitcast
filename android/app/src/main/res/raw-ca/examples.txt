@@ -1,0 +1,48 @@
+target: {a} en {b}
+1 6 litres als 100 km en km/l
+1 5 peus i 3 polzades en cm
+1 37 graus en fahrenheit
+1 350 graus fahrenheit a centígrads
+1 5 milles en km
+1 1,80 m en peus
+1 180 lliures en quilos
+1 2 tones en kg
+1 100 cavalls en kW
+1 quants grams té una lliura
+1 quants cm té una polzada
+1 quants grams té un quilo
+2 20% de descompte sobre 80 €
+2 tipus de canvi del dòlar
+2 20 dòlars en euros
+2 20 lliures en euros
+3 20% de 500
+3 quin percentatge és 20 de 80
+3 1999 en números romans
+3 arrel quadrada de 16
+3 arrel cúbica de 27
+3 sinus de 30 graus
+3 la meitat de 50
+3 deu per tres més dos
+4 quants dies té el 2032
+4 d'aquí a 3 dies
+4 fa 3 dies
+4 dilluns que ve
+4 quina hora és a Tòquio
+4 de 9:00 a 17:30
+4 2 hores i mitja en minuts
+4 mitja hora en segons
+4 tres quarts d'hora en minuts
+4 d'aquí a 45 minuts
+4 15:00 Lagos
+4 18:00 Taixkent
+4 8:30 Kuala Lumpur
+4 20:00 Riad
+4 12:00 París
+4 7:30 Reykjavík
+4 16:45 Lima
+5 100 dies en setmanes i dies
+6 240 km a 80 km/h
+6 2000 kcal/dia en W
+7 100 euros entre 5 persones
+7 15 euros l'hora per 8 hores
+7 12 euros el quilo * 300 g

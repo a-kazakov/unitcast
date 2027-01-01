@@ -99,7 +99,8 @@ private val posterLetters = listOf(
 
 internal fun isInPosterFont(letter: Char): Boolean = posterLetters.any { letter in it }
 
-private fun Char.isPartOfWord(): Boolean = isLetter() || Character.getType(this) in marks
+/** A mark belongs to the letter before it in every script. */
+private fun Char.isMark(): Boolean = Character.getType(this) in marks
 
 private val marks = setOf(Character.NON_SPACING_MARK, Character.COMBINING_SPACING_MARK).map { it.toInt() }
 
@@ -107,23 +108,36 @@ private val marks = setOf(Character.NON_SPACING_MARK, Character.COMBINING_SPACIN
 internal val SystemWords = SpanStyle(fontFamily = FontFamily.Default, fontSize = 0.85.em)
 
 /**
- * The words of this text, from start to end, that need the font of the system. No word is in two fonts, and neither are
- * two words in Latin, Greek or Cyrillic: if the poster font lacks a letter of one, all words are in the other font.
+ * The words of this text, from start to end, that need the font of the system. A word ends where the script changes, as
+ * in `5 lbをkgに`, so that a unit looks the same next to every script. No word is in two fonts, and neither are two words
+ * in Latin, Greek or Cyrillic: if the poster font lacks a letter of one, all words are in the other font.
  */
 internal fun CharSequence.systemWords(): List<IntRange> {
     val words = buildList {
         var start = 0
         while (start < this@systemWords.length) {
-            var end = start
-            while (end < this@systemWords.length && this@systemWords[end].isPartOfWord()) end++
+            val end = endOfWord(start)
             if (end > start) add(start until end)
-            start = end + 1
+            start = maxOf(end, start + 1)
         }
     }
     val missing = words.filter { word -> word.any { !isInPosterFont(this[it]) } }
     val lacksLetters = missing.any { word -> word.any { !isInPosterFont(this[it]) && this[it].isOfPosterScript() } }
     return if (lacksLetters) words else missing
 }
+
+/**
+ * The end of the word at [start], which is [start] itself if there is none. Scripts that the poster font does not have
+ * may be mixed in a word, as Japanese does.
+ */
+private fun CharSequence.endOfWord(start: Int): Int {
+    var end = start
+    while (end < length && (this[end].isMark() || isLetterLike(start, end))) end++
+    return end
+}
+
+private fun CharSequence.isLetterLike(one: Int, place: Int): Boolean =
+    this[place].isLetter() && this[place].isOfPosterScript() == this[one].isOfPosterScript()
 
 private val posterScripts = setOf(UnicodeScript.LATIN, UnicodeScript.GREEK, UnicodeScript.CYRILLIC)
 

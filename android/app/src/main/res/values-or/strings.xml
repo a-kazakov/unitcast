@@ -33,15 +33,6 @@
 
     <string name="how_it_works">ଯାହା ବଦଳାଇବାକୁ କିମ୍ବା ହିସାବ କରିବାକୁ ଚାହାଁନ୍ତି, ତାହା ସାଧାରଣ ଭାଷାରେ ଲେଖନ୍ତୁ।</string>
     <string name="try_this">ଯେପରି:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 ଫୁଟ ସେମିରେ</item>
-        <item>95 °F</item>
-        <item>80 ଉପରେ 20% ରିହାତି</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>ସନ୍ଧ୍ୟା 5ଟା ଦୁବାଇ</item>
-    </string-array>
 
     <string name="unfinished">ଇନପୁଟ୍ ଅସମ୍ପୂର୍ଣ୍ଣ ଅଛି</string>
     <string name="unknown_word">ଅଜଣା ଶବ୍ଦ</string>

@@ -9,6 +9,7 @@ import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.insert
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,6 +31,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.bindings.Span
 import net.akazakov.unitcast.ui.theme.SystemWords
 import net.akazakov.unitcast.ui.theme.systemWords
 
@@ -101,9 +103,10 @@ internal fun QueryField(
 }
 
 /**
- * Puts the words that the poster font does not have into the font of the system, and marks the place of the [problem]
- * while the field still has the text that it belongs to. It is the same object with and without a problem: another one
- * would connect the keyboard anew, and a character typed meanwhile would be lost.
+ * Shows the words in the same order as the examples and the parsed line, puts those that the poster font does not have
+ * into the font of the system, and marks the place of the [problem] while the field still has the text that it belongs
+ * to. It is the same object with and without a problem: another one would connect the keyboard anew, and a character
+ * typed meanwhile would be lost.
  */
 @Composable
 private fun rememberLook(problem: Problem?): OutputTransformation {
@@ -114,12 +117,18 @@ private fun rememberLook(problem: Problem?): OutputTransformation {
     val current by rememberUpdatedState(problem)
     return remember {
         OutputTransformation {
-            originalText.systemWords().forEach { addStyle(SystemWords, it.first, it.last + 1) }
+            // The marks change the order of the words on the screen. They are not in the text that the user edits.
+            val shown = ShownText(originalText.toString())
+            shown.marks.asReversed().forEach { (place, mark) -> insert(place, mark.toString()) }
+            fun mark(part: Span, style: SpanStyle) = shown.placeOf(part).let { addStyle(style, it.start, it.end) }
+
+            originalText.systemWords().forEach { mark(Span(it.first, it.last + 1), SystemWords) }
             val span = current?.takeIf { originalText.contentEquals(it.text) }?.span ?: return@OutputTransformation
             // A problem at the very end of the text has no character of its own: mark the last one.
+            val length = originalText.length
             val end = span.end.coerceIn(minOf(1, length), length)
             val start = span.start.coerceIn(0, maxOf(end - 1, 0))
-            if (start < end) addStyle(style, start, end)
+            if (start < end) mark(Span(start, end), style)
         }
     }
 }

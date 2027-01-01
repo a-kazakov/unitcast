@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Γράψτε μια μετατροπή ή έναν υπολογισμό με απλά λόγια.</string>
     <string name="try_this">Για παράδειγμα:</string>
-    <string-array name="examples">
-        <item>100 $</item>
-        <item>6 πόδια σε cm</item>
-        <item>95 °F</item>
-        <item>20% έκπτωση σε 80</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Λονδίνο</item>
-    </string-array>
 
     <string name="unfinished">Το ερώτημα δεν έχει ολοκληρωθεί</string>
     <string name="unknown_word">Άγνωστη λέξη</string>

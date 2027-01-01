@@ -1,0 +1,55 @@
+target: {a} en {b}
+1 120 km per ura en m/s
+1 quants cm èn 5 pes e 7 poleschs
+1 37 grads en fahrenheit
+1 350 grads fahrenheit en celsius
+1 5 miglias en km
+1 1,80 m en pes
+1 60 kilos en glivras
+1 2 tonnas en kg
+1 500 grams en unzas
+1 3 deci en ml
+1 2 liters en ml
+1 80 meters quadrats en pes quadrats
+1 5 meters cubics en liters
+1 2 hectaras en m2
+1 20 °C en °F
+1 quants grams ha in kilo
+1 quants meters ha ina miglia
+2 20% rabat sin 80 francs
+2 curs dollar
+2 100 francs en euros
+2 20 pertschient da 80 francs
+3 20% da 500
+3 quants pertschients da 80 èn 20
+3 1999 en cifras romanas
+3 ragisch quadrata da 16
+3 ragisch cubica da 27
+3 sinus da 30 grads
+3 2 a la potenza 10
+3 diesch giadas trais plus dus
+4 tge di è 4 da fanadur 2030
+4 quants dis ha 2032
+4 en 3 dis
+4 avant 3 dis
+4 en duas emnas
+4 proxim glindesdi
+4 l'ultim venderdi
+4 tge ura èsi a Tokio
+4 da las 9:00 fin las 17:30
+4 duas uras e mesa en minutas
+4 mes'ura en minutas
+4 en 45 minutas
+4 16:45 Cairo
+4 9:00 Dhaka
+4 15:00 Kuala Lumpur
+4 18:00 Riad
+4 8:30 Athen
+4 20:00 Fidschi
+4 12:00 Havanna
+5 100 dis en emnas e dis
+6 240 km a 80 km/h
+6 2000 kcal/di en W
+7 100 francs dividì per 5 persunas
+7 35 francs l'ura per 8 uras
+7 5 kg per 10 francs

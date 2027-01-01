@@ -1,0 +1,45 @@
+target: {a} kwa {b}
+1 km 100 kwa saa ni maili ngapi kwa saa
+1 futi 5 na inchi 7 kwa sentimita
+1 nyuzi 37 kwa farenheiti
+1 kilomita 5 kwa maili
+1 maili 5 ni kilomita ngapi
+1 kilo 75 kwa paundi
+1 lita 20 kwa galoni
+1 ekari 3 kwa hekta
+1 mita za ujazo 2 kwa lita
+1 tani 2 kwa kilo
+1 kilo moja na nusu kwa gramu
+2 punguzo la 20% kwa dola 80
+2 kiwango cha ubadilishaji wa dola
+3 20% ya 500
+3 20 ni asilimia ngapi ya 80
+3 1999 kwa namba za Kirumi
+3 kipeuo cha pili cha 144
+3 kipeuo cha tatu cha 27
+3 2 kipeo cha 10
+3 25 mara 4 jumlisha 10
+4 4 Julai 2030 ni siku gani
+4 baada ya siku 3
+4 siku 3 zilizopita
+4 wiki 2 zilizopita
+4 Jumatatu ijayo
+4 sasa ni saa ngapi London
+4 ni saa ngapi huko Dubai
+4 saa sita mchana Nairobi
+4 saa 2 na dakika 30 kwa dakika
+4 saa moja na nusu kwa dakika
+4 nusu saa kwa dakika
+4 baada ya dakika 45
+4 9:00 Kairo
+4 15:00 Tashkent
+4 18:00 Seoul
+4 8:30 Dubai
+4 20:00 Roma
+4 12:00 Dublin
+4 7:30 Quito
+5 siku 100 kwa wiki na siku
+6 saa 2 kwa kasi ya km 90 kwa saa
+6 2000 kcal/siku kwa W
+7 shilingi 5000 kwa saa kwa saa 8
+7 shilingi 4800 kwa watu 4

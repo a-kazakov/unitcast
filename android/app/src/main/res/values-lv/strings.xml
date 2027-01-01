@@ -34,15 +34,6 @@
 
     <string name="how_it_works">Ierakstiet pārvēršanu vai aprēķinu vienkāršiem vārdiem.</string>
     <string name="try_this">Piemēram:</string>
-    <string-array name="examples">
-        <item>100 $</item>
-        <item>6 pēdas metros</item>
-        <item>95 °F</item>
-        <item>20% atlaide 80 eiro</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Londona</item>
-    </string-array>
 
     <string name="unfinished">Vaicājums nav pabeigts</string>
     <string name="unknown_word">Nezināms vārds</string>

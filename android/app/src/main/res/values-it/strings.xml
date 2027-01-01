@@ -34,15 +34,6 @@
 
     <string name="how_it_works">Scrivi una conversione o un calcolo con parole semplici.</string>
     <string name="try_this">Prova così:</string>
-    <string-array name="examples">
-        <item>100 $</item>
-        <item>6 ft in cm</item>
-        <item>95 °F</item>
-        <item>sconto 20% su 80</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 New York</item>
-    </string-array>
 
     <string name="unfinished">La richiesta non è completa</string>
     <string name="unknown_word">Parola sconosciuta</string>

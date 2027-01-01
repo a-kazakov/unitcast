@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Kirjoita muunnos tai lasku tavallisin sanoin.</string>
     <string name="try_this">Kokeile esimerkiksi:</string>
-    <string-array name="examples">
-        <item>100 $</item>
-        <item>6 jalkaa metreinä</item>
-        <item>95 °F</item>
-        <item>20% alennus 80 eurosta</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>klo 15 Lontoo</item>
-    </string-array>
 
     <string name="unfinished">Syöte on kesken</string>
     <string name="unknown_word">Tuntematon sana</string>

@@ -1,0 +1,58 @@
+target: {a} in {b}
+1 100 km per uur in m/s
+1 6 liter op 100 km in km/l
+1 5 voet 3 inch in cm
+1 37 graden in fahrenheit
+1 350 graden fahrenheit in celsius
+1 5 mijl in km
+1 1,80 m in voet
+1 80 m2 in vierkante voet
+1 5 kuub in liter
+1 180 pond in kg
+1 2 ons in gram
+1 anderhalve kilo in gram
+1 2 ton in kg
+1 100 pk in kW
+1 hoeveel gram in een pond
+1 hoeveel cm is een inch
+1 hoeveel gram is een kilo
+2 20% korting op 80 euro
+2 koers dollar
+2 100 dollar in euro
+2 20 pond in euro
+3 20% van 500
+3 hoeveel procent is 20 van 80
+3 1999 in Romeinse cijfers
+3 wortel van 16
+3 derdemachtswortel van 27
+3 sinus van 30 graden
+3 2 tot de macht 10
+3 de helft van 50
+3 100 gedeeld door 4
+4 welke dag is 4 juli 2030
+4 hoeveel dagen heeft 2032
+4 over 3 dagen
+4 3 dagen geleden
+4 twee weken geleden
+4 volgende maandag
+4 hoe laat is het in Tokio
+4 van 9:00 tot 17:30
+4 tweeënhalf uur in minuten
+4 1 uur 30 min in minuten
+4 een half uur in seconden
+4 over een uur
+4 over 45 minuten
+4 18:00 Nairobi
+4 8:30 Calcutta
+4 20:00 Jakarta
+4 12:00 Beiroet
+4 7:30 Londen
+4 16:45 Dublin
+4 9:00 Buenos Aires
+4 15:00 Montréal
+5 100 dagen in weken en dagen
+6 240 km met 80 km/u
+6 4 bij 5 meter
+6 2000 kcal/dag in W
+7 15 euro per uur * 8 uur
+7 5 euro per kilo voor 300 gram

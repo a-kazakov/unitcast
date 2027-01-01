@@ -32,15 +32,6 @@
 
     <string name="how_it_works">Taip penukaran atau pengiraan dengan perkataan biasa.</string>
     <string name="try_this">Cuba ini:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 kaki ke cm</item>
-        <item>95 °F</item>
-        <item>80 tolak 20%</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>3 petang London</item>
-    </string-array>
 
     <string name="unfinished">Pertanyaan belum lengkap</string>
     <string name="unknown_word">Perkataan tidak diketahui</string>

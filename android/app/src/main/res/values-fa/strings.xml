@@ -33,15 +33,6 @@
 
     <string name="how_it_works">یک تبدیل یا محاسبه را با کلمات معمولی بنویسید.</string>
     <string name="try_this">امتحان کنید:</string>
-    <string-array name="examples">
-        <item>۱۰۰ دلار</item>
-        <item>۶ فوت به سانت</item>
-        <item>۹۵ °F</item>
-        <item>۸۰ با ۲۰٪ تخفیف</item>
-        <item>۲۰ دلار + ۱۰ یورو</item>
-        <item>sqrt(۱۶)</item>
-        <item>۱۵:۰۰ دبی</item>
-    </string-array>
 
     <string name="unfinished">عبارت کامل نیست</string>
     <string name="unknown_word">کلمهٔ ناشناخته</string>

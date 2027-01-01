@@ -33,15 +33,6 @@
 
     <string name="how_it_works">დაწერეთ გადაყვანა ან გამოთვლა ჩვეულებრივი სიტყვებით.</string>
     <string name="try_this">მაგალითად:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 ფუტი მეტრებში</item>
-        <item>95 °F</item>
-        <item>20% ფასდაკლება 80 ლარზე</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>15:00 ბერლინი</item>
-    </string-array>
 
     <string name="unfinished">მოთხოვნა დაუსრულებელია</string>
     <string name="unknown_word">უცნობი სიტყვა</string>

@@ -1,0 +1,44 @@
+target: {a} in {b}
+1 6 Liter auf 100 km in mpg
+1 5 Fuß 3 Zoll in cm
+1 36,6 Grad in Fahrenheit
+1 5 Meilen in km
+1 wie viele Meter sind 5 Meilen
+1 zweihundertfünfzig Gramm in Unzen
+1 80 Quadratmeter in Quadratfuß
+1 5 Pfund in Kilo
+1 wie viele Gramm hat ein Pfund
+1 wie viele Zentimeter sind ein Zoll
+1 wie viele Gramm in einer Unze
+2 20 % Rabatt auf 80 €
+2 Wechselkurs Dollar
+2 20 Dollar in Euro
+2 5 Fr. in Euro
+3 20% von 500
+3 wie viel Prozent sind 20 von 80
+3 1999 in römischen Zahlen
+3 Wurzel aus 16
+3 Sinus von 30 Grad
+3 100 plus 19%
+4 wie viele Tage hat 2032
+4 wie viele Tage bis 24. Dezember
+4 in 3 Tagen
+4 vor 3 Tagen
+4 nächsten Montag
+4 Uhrzeit in Tokio
+4 15 Uhr New York
+4 von 9 bis 17 Uhr
+4 anderthalb Stunden in Minuten
+4 in 45 Minuten
+4 20:00 Kapstadt
+4 12:00 Kolkata
+4 7:30 Taipeh
+4 16:45 Tiflis
+4 9:00 Wien
+4 15:00 Reykjavík
+4 18:00 Buenos Aires
+5 100 Tage in Wochen und Tage
+6 mit 60 km/h für 240 km
+6 2000 kcal/Tag in W
+7 2 Stunden mal 15 €/Stunde
+7 96 € für 4 Personen

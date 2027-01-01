@@ -222,9 +222,9 @@ private fun MainScreen(
             answers = { isAlone -> Answers(shown, copy, isAlone) },
             rest = { Rest(shown, copy) },
             examples = {
-                if (isEmpty && state.languages != null) {
+                if (isEmpty && state.examples != null) {
                     Examples(
-                        exampleQueries(state.languages),
+                        state.examples,
                         onClick = { query ->
                             actions.onExample(query)
                             field.setTextAndPlaceCursorAtEnd(query)

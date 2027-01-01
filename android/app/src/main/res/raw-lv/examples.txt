@@ -1,0 +1,67 @@
+target: {a} cik {b}
+1 60 km stundā m/s
+1 6 pēdas 2 collas cm
+1 37 °C Fārenheita grādos
+1 100 Fārenheita grādi Celsija grādos
+1 5 jūdzes kilometros
+1 180 mārciņas kilogramos
+1 250 grami uncēs
+1 pusotrs litrs ml
+1 80 kvadrātmetri kvadrātpēdās
+1 2 ha kvadrātmetros
+1 5 kubikmetri litros
+1 180 °C °F
+1 100 zs kW
+1 5 GB MB
+1 2 kWh džoulos
+1 divdesmit pieci kilometri jūdzēs
+1 cik gramu ir mārciņā
+1 cik cm ir collā
+2 20% atlaide 80 eiro
+2 dolāra kurss
+2 100 dolāri eiro
+2 100 mārciņas eiro
+3 20% no 500
+3 cik procenti ir 20 no 80
+3 1999 romiešu cipariem
+3 kvadrātsakne no 16
+3 kubsakne no 27
+3 5 kvadrātā
+3 puse no 50
+4 cik dienu ir 2032. gadā
+4 cik dienas ir līdz 1. maijam
+4 pēc 3 dienām
+4 pirms 3 dienām
+4 pirms divām nedēļām
+4 pēc nedēļas
+4 nākamā pirmdiena
+4 laiks Berlīnē
+4 laiks Helsinkos
+4 laiks Atēnās
+4 15:00 pēc Rīgas laika Ņujorkā
+4 plkst. 18:30 Rīgā
+4 12:00 pēc Parīzes laika
+4 no 9:00 līdz 17:30
+4 divas ar pusi stundas minūtēs
+4 2 stundas 15 minūtes sekundēs
+4 pusotra stunda minūtēs
+4 ceturtdaļa stundas minūtēs
+4 pēc stundas
+4 pēc 45 minūtēm
+4 15:00 Kinšasa
+4 18:00 Kolkata
+4 8:30 Honkonga
+4 20:00 Ammāna
+4 12:00 Helsinki
+4 7:30 Melburna
+4 16:45 Kito
+4 9:00 Sanfrancisko
+5 100 dienas nedēļās un dienās
+6 240 km ar ātrumu 80 km/h
+6 4 x 5 metri
+6 2000 kcal/diena cik W
+7 1000 eiro uz 5 cilvēkiem
+7 15 eiro stundā * 8 stundas
+7 15 eiro stundā dolāros
+7 3 €/kg * 400 g
+7 3 kg pa 2,50 eiro

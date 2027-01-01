@@ -33,15 +33,6 @@
 
     <string name="how_it_works">O‘girish yoki hisobni oddiy so‘zlar bilan yozing.</string>
     <string name="try_this">Masalan:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 fut necha sm</item>
-        <item>95 °F</item>
-        <item>80 dollardan 20% chegirma</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Moskva</item>
-    </string-array>
 
     <string name="unfinished">So‘rov tugallanmagan</string>
     <string name="unknown_word">Noma’lum so‘z</string>

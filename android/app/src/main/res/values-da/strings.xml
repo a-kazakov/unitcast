@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Skriv en omregning eller en beregning med almindelige ord.</string>
     <string name="try_this">Prøv for eksempel:</string>
-    <string-array name="examples">
-        <item>100 €</item>
-        <item>6 fod i cm</item>
-        <item>95 °F</item>
-        <item>20% rabat på 80</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 New York</item>
-    </string-array>
 
     <string name="unfinished">Indtastningen er ikke færdig</string>
     <string name="unknown_word">Ukendt ord</string>

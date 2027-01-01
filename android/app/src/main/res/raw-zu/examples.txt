@@ -1,0 +1,39 @@
+target: {a} ku-{b}
+1 120 km/h ku-mph
+1 amadigri angu-37 ku-Fahrenheit
+1 100 °F ku-Celsius
+1 5 km ngamamayela
+1 amasentimitha angu-180 ngezinyawo
+1 amakhilo angu-50 ngamaphawundi
+1 amalitha angu-20 ngamagaloni
+1 100 m² ku-ft²
+1 ama-eka angu-3 ngamahektha
+1 amathani amabili ngamakhilogremu
+2 R80 ngesaphulelo sika-20%
+2 izinga lokushintshana kwedola
+2 R100 ngamadola
+2 $20 ngamarandi
+2 amaphawundi angu-20 ngamarandi
+3 20% ka-500
+3 impande yesikwele ka-144
+3 impande yesithathu ka-27
+3 2 emandleni ka-10
+3 25 phinda ka-4
+4 yiluphi usuku uJulayi 4, 2030
+4 emva kwezinsuku ezi-3
+4 izinsuku ezi-3 ezedlule
+4 amaviki amabili edlule
+4 uMsombuluko ozayo
+4 sithini isikhathi eDubai
+4 isikhathi eTokyo
+4 15:00 isikhathi saseGoli
+4 imizuzu engu-90 ngamahora
+4 uhhafu wehora ngemizuzu
+4 emva kwemizuzu engama-45
+4 18:00 iKapa
+4 8:30 Kathmandu
+4 9:00 Quito
+5 izinsuku ezi-100 ngamaviki nezinsuku
+6 2000 kcal/usuku ku-W
+7 R150 ngehora x amahora angu-8
+7 R22.50 ngelitha x 40 L

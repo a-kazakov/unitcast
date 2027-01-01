@@ -1,0 +1,71 @@
+target: {a} v {b}
+1 130 km/h v m/s
+1 6 litrů na 100 km v km/l
+1 5 stop 3 palce v cm
+1 37 stupňů ve Fahrenheitech
+1 350 stupňů Fahrenheita na Celsia
+1 5 mil v km
+1 1,80 m ve stopách
+1 80 m2 ve čtverečních stopách
+1 5 metrů krychlových v litrech
+1 12 arů v m2
+1 2 hektary v m2
+1 180 liber v kg
+1 20 deka v gramech
+1 2 tuny v kg
+1 5 metráků v kg
+1 250 gramů v uncích
+1 2 deci v ml
+1 1 hrnek v ml
+1 sto dvacet pět kilometrů v mílích
+2 20% sleva z 800 Kč
+2 kurz dolaru
+2 100 eur v korunách
+2 100 dolarů v korunách
+2 20 liber v korunách
+2 1500 Kč v eurech
+2 půl milionu korun v eurech
+2 12,5 % z 1 200 Kč
+3 20 % z 500
+3 kolik procent je 20 z 80
+3 1999 římskými číslicemi
+3 odmocnina z 16
+3 třetí odmocnina z 27
+3 sinus 30 stupňů
+3 5 na druhou
+3 polovina z 50
+3 deset krát tři plus dva
+4 jaký den je 4. července 2030
+4 kolik dní má rok 2032
+4 kolik dní zbývá do 1. června
+4 za 3 dny
+4 před 3 dny
+4 za týden
+4 před dvěma týdny
+4 příští pondělí
+4 čas v Moskvě
+4 aktuální čas v Pekingu
+4 kolik je hodin v Bratislavě
+4 18:00 moskevského času
+4 od 9:00 do 17:30
+4 dvě a půl hodiny v minutách
+4 tři čtvrtě hodiny v minutách
+4 1 hodina 20 minut v sekundách
+4 za hodinu
+4 za 45 minut
+4 18:00 Nairobi
+4 8:30 Karáčí
+4 20:00 Bangkok
+4 12:00 Dubaj
+4 7:30 Londýn
+4 16:45 Fidži
+4 9:00 Ciudad de México
+5 100 dní v týdnech a dnech
+6 240 km rychlostí 80 km/h
+6 100 km za 2 hodiny
+6 4 x 5 metrů
+6 2000 kcal/den v W
+7 1000 Kč na 5 lidí
+7 8 hodin po 200 Kč za hodinu
+7 35 Kč/kg * 300 g
+7 5 kg po 35 Kč za kg

@@ -1,0 +1,49 @@
+target: {a} kaç {b}
+1 120 km/s kaç mil/saat
+1 36,6 derece kaç Fahrenheit
+1 5 mil kaç km
+1 5 kiloyu pounda çevir
+1 5 kilometre kaç mildir
+1 10 inç kaç cm
+1 180 libre kaç kilo
+1 2,5 litre kaç ml
+1 250 gram kaç ons
+1 20 Celsius kaç Fahrenheit
+1 bir pound kaç gram
+1 bir buçuk kiloda kaç gram var
+2 80 TL'den %20 indirim
+2 dolar kuru
+2 20 dolar kaç euro
+2 100 TL kaç dolar
+3 500'ün yüzde 20'si
+3 1999 Romen rakamıyla
+3 16'nın karekökü
+3 sinüs 30 derece
+3 3'ün karesi
+3 250'nin yarısı
+3 100 bölü 4
+4 4 Temmuz 2030 hangi gün
+4 2032 kaç gün
+4 1 Ocak'a kadar kaç gün
+4 25 Aralık'a kaç gün kaldı
+4 3 gün sonra
+4 3 gün önce
+4 gelecek pazartesi
+4 İstanbul'da saat kaç
+4 9'dan 17:30'a kadar
+4 yarım saat kaç dakika
+4 1:30 kaç dakika
+4 45 dakika sonra
+4 20:00 Kinşasa
+4 12:00 Dakka
+4 7:30 Singapur
+4 16:45 İstanbul
+4 9:00 Lizbon
+4 15:00 Sidney
+4 18:00 Karakas
+4 8:30 Şikago
+5 100 gün kaç hafta ve gün
+6 60 km/s hızla 240 km
+6 100 km 2 saatte
+6 2000 kcal/gün kaç W
+7 4 kişi için 1200 lira

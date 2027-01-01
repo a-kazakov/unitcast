@@ -18,6 +18,8 @@ import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.calculation.ParsedLine
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.Response
+import net.akazakov.unitcast.data.Example
+import net.akazakov.unitcast.data.ExampleSource
 import net.akazakov.unitcast.data.FakeRates
 import net.akazakov.unitcast.data.FakeUsage
 import net.akazakov.unitcast.data.HistoryEntry
@@ -67,7 +69,8 @@ class UnitcastViewModelTest {
         data: UserData = userData(),
         rates: Rates = FakeRates(),
         languages: Languages = languagesFor(data),
-    ) = UnitcastViewModel(::answer, data, rates, languages, saved)
+        examples: ExampleSource = ExampleSource { _, _ -> emptyList() },
+    ) = UnitcastViewModel(::answer, data, rates, languages, examples, saved)
 
     /** What a new process gets. */
     private fun SavedStateHandle.copy() = SavedStateHandle(keys().associateWith { get<Any?>(it) })
@@ -107,6 +110,7 @@ class UnitcastViewModelTest {
         data,
         FakeRates(),
         languagesFor(data),
+        { _, _ -> emptyList() },
         saved,
     ).also { runCurrent() }
 
@@ -222,6 +226,62 @@ class UnitcastViewModelTest {
     }
 
     /** As the screen does. */
+    @Test
+    fun `the examples stay until the app starts anew`() = runTest(dispatcher) {
+        val numbers = mutableListOf<Int>()
+        val source = ExampleSource { _, number ->
+            numbers += number
+            listOf(Example(1, "$number"))
+        }
+        val data = userData()
+        val languages = languagesFor(data).apply { setUp() }
+        val saved = SavedStateHandle()
+        val model = model(saved, data, languages = languages, examples = source)
+        runCurrent()
+        val first = model.state.value.examples
+        assertEquals(listOf(Example(1, "${numbers.first()}")), first)
+        model.onTextChange("1 lb in kg")
+        model.onTextChange("")
+        model.onStop()
+        model.onStart()
+        runCurrent()
+        assertEquals(first, model.state.value.examples)
+
+        // Android has ended the process in between.
+        val restored = model(saved.copy(), data, languages = languages, examples = source)
+        runCurrent()
+        assertEquals(first, restored.state.value.examples)
+        assertEquals(1, numbers.distinct().size)
+
+        model(SavedStateHandle(), data, languages = languages, examples = source)
+        runCurrent()
+        assertEquals(2, numbers.distinct().size)
+    }
+
+    @Test
+    fun `the examples follow the language of the app and the active ones`() = runTest(dispatcher) {
+        var shown = "de"
+        val asked = mutableListOf<List<String>?>()
+        val source = ExampleSource { active, _ ->
+            asked += active
+            listOf(Example(1, shown))
+        }
+        val data = userData()
+        val languages = languagesFor(data)
+        val model = model(data = data, languages = languages, examples = source)
+        runCurrent()
+        assertNull("the files are read before the languages are known", asked.single())
+        assertNull(model.state.value.examples)
+        languages.setUp()
+        runCurrent()
+        assertEquals(listOf(Example(1, "de")), model.state.value.examples)
+        assertEquals(listOf("en"), asked.last())
+        shown = "ja"
+        model.onStart()
+        runCurrent()
+        assertEquals(listOf(Example(1, "ja")), model.state.value.examples)
+    }
+
     private fun UnitcastViewModel.tapExample() {
         onTextChange("")
         onOpen(HistoryEntry("1 lb in kg", answer = ""), isExample = true)

@@ -1,0 +1,57 @@
+target: {a} u {b}
+1 5 stopa i 11 inča u cm
+1 350 farenhajta u celzijuse
+1 5 milja u km
+1 180 funti u kg
+1 180 °C u farenhajte
+1 20 deka u gramima
+1 80 kvadrata u kvadratnim stopama
+1 5 ari u m2
+1 10 kubika u litrima
+1 150 KS u kW
+1 koliko cm ima inč
+1 koliko metara ima u kilometru
+1 100 km/h u m/s
+1 37 stepeni u farenhajtima
+2 100 evra u dinare
+2 5000 dinara u evre
+2 20 dolara u evre
+2 100 maraka u evre
+2 dvesta pedeset evra u dolarima
+2 koliko je dolar u dinarima
+2 15 odsto od 2400 dinara
+2 20% popusta na 800 dinara
+3 kubni koren iz 27
+3 sinus 30 stepeni
+3 5 na kvadrat
+3 deset puta tri plus dva
+3 20% od 500
+3 koliko procenata je 20 od 80
+3 1999 rimskim brojevima
+3 kvadratni koren iz 144
+4 pre dve nedelje
+4 za nedelju dana
+4 koliko je sati u Beogradu
+4 koliko je sati u Čikagu
+4 15:00 po tokijskom vremenu
+4 od 9:00 do 17:30
+4 sat i po u minutima
+4 pola sata u sekundama
+4 koji je dan 4. jul 2030.
+4 koliko dana ima 2032.
+4 za 3 dana
+4 pre 3 dana
+4 za 45 minuta
+4 7:30 Dakar
+4 16:45 Karači
+4 9:00 Tajpej
+4 18:00 Beč
+4 8:30 Sidnej
+4 20:00 Lima
+4 12:00 Vankuver
+5 100 dana u nedelje i dane
+6 240 km pri 80 km/h
+7 1.500 dinara na 5 osoba
+7 500 din po kg * 300 g
+7 3 kg po 250 dinara
+7 600 din na sat * 8 sati

@@ -51,4 +51,4 @@ The catalog tests check spelling generation. These tests read the same spellings
 | LocalCurrencyTest · two uses of the currency that everybody means first are worth more than the country | `android::repeated_uses_outweigh_the_region` |
 | LocalCurrencyTest · a sign of several currencies means the local one first, and keeps its menu | `android::a_shared_sign_keeps_its_menu` |
 | EngineCalculatorTest · a button says what its unit is for the scores of now | `android::buttons_disambiguate_for_the_current_scores` |
-| TranslationsTest · examples in every language and both scripts | `android::examples_are_queries_in_their_own_language` |
+| ExamplePoolTest · examples in every language and both scripts | `android::examples_have_the_right_answer_in_every_language` |

@@ -33,15 +33,6 @@
 
     <string name="how_it_works">जो बदलना या हिसाब करना है, उसे आम शब्दों में लिखें।</string>
     <string name="try_this">जैसे:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 फुट सेमी में</item>
-        <item>95 °F</item>
-        <item>80 पर 20% छूट</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>शाम 5 बजे दुबई</item>
-    </string-array>
 
     <string name="unfinished">इनपुट अधूरा है</string>
     <string name="unknown_word">अनजान शब्द</string>

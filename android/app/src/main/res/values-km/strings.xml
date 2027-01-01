@@ -32,15 +32,6 @@
 
     <string name="how_it_works">វាយបញ្ចូលការបំប្លែង ឬការគណនាជាពាក្យសាមញ្ញ។</string>
     <string name="try_this">សាកល្បងវាយ៖</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 ហ្វីតជាម៉ែត្រ</item>
-        <item>95 °F</item>
-        <item>80 បញ្ចុះតម្លៃ 20%</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>ម៉ោង 15 តូក្យូ</item>
-    </string-array>
 
     <string name="unfinished">សំណួរមិនទាន់ពេញលេញ</string>
     <string name="unknown_word">មិនស្គាល់ពាក្យនេះ</string>

@@ -1,0 +1,61 @@
+target: {a} v {b}
+1 120 km na uro v m/s
+1 5 čevljev 3 palce v cm
+1 37 stopinj v fahrenheitih
+1 350 stopinj Fahrenheita v stopinje Celzija
+1 5 milj v km
+1 2 kilometra v miljah
+1 1,80 m v čevljih
+1 27 palcev v cm
+1 180 funtov v kg
+1 20 dek v gramih
+1 2 toni v kg
+1 2 deci v ml
+1 5 kubikov v litrih
+1 80 kvadratov v ft2
+1 12 arov v m2
+1 3 hektarje v m2
+1 100 konjev v kW
+2 20 % popusta na 80 €
+2 tečaj dolarja
+2 100 dolarjev v evrih
+2 50 evrov v dolarje
+2 20 britanskih funtov v evre
+2 sto petindvajset evrov v funtih
+3 20 % od 500
+3 koliko odstotkov je 20 od 80
+3 1999 z rimskimi številkami
+3 kvadratni koren iz 16
+3 kubični koren iz 27
+3 sinus 30 stopinj
+3 5 na kvadrat
+3 polovica od 50
+3 100 deljeno s 4
+4 kateri dan je 4. julij 2030
+4 koliko dni ima 2032
+4 čez 3 dni
+4 pred 3 dnevi
+4 čez dva tedna
+4 čez teden dni
+4 naslednji ponedeljek
+4 od 9:00 do 17:30
+4 2,5 ure v minutah
+4 pol ure v sekundah
+4 2 tedna v dnevih
+4 koliko minut ima ura
+4 čez uro in pol
+4 čez 45 minut
+4 20:00 Nairobi
+4 12:00 Kolombo
+4 7:30 Tajpej
+4 16:45 Dubaj
+4 9:00 London
+4 15:00 Fidži
+4 18:00 Ciudad de México
+5 100 dni v tednih in dnevih
+6 240 km pri 80 km/h
+7 8 evrov na uro * 40 ur
+7 15 €/h krat 90 minut
+7 5 evrov za kg * 300 g
+7 5 kg po 3 evre
+7 96 € za 4 osebe

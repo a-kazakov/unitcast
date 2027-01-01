@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Напишете преобразуване или изчисление с обикновени думи.</string>
     <string name="try_this">Например:</string>
-    <string-array name="examples">
-        <item>100 $</item>
-        <item>6 фута в см</item>
-        <item>95 °F</item>
-        <item>20% отстъпка от 80</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Лондон</item>
-    </string-array>
 
     <string name="unfinished">Заявката не е завършена</string>
     <string name="unknown_word">Непозната дума</string>

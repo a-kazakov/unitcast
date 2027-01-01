@@ -1,0 +1,61 @@
+target: {a} hány {b}
+1 100 km/h m/s-ban
+1 6 liter/100 km mpg-ben
+1 5 láb 3 hüvelyk cm-ben
+1 37 fok Fahrenheitben
+1 350 Fahrenheit Celsiusban
+1 5 mérföld km-ben
+1 1,80 m lábban
+1 80 m2 négyzetlábban
+1 5 köbméter literben
+1 2 hektár négyzetméterben
+1 180 font kg-ban
+1 másfél kiló grammban
+1 20 deka grammban
+1 2 tonna kg-ban
+1 5 mázsa kg-ban
+1 250 gramm unciában
+1 2 deci ml-ben
+1 180 °C °F-ben
+1 100 lóerő kW-ban
+2 dollárárfolyam
+2 válts át 100 dollárt euróra
+2 100 USD HUF
+2 ötezer forint euróban
+3 500-nak a 20 százaléka
+3 80-nak hány százaléka a 20
+3 1999 római számmal
+3 négyzetgyök 16
+3 27 köbgyöke
+3 szinusz 30 fok
+3 5 a négyzeten
+3 háromszor öt
+4 milyen nap lesz 2030. július 4.
+4 hány nap van 2032-ben
+4 3 nap múlva
+4 3 nappal ezelőtt
+4 egy hét múlva
+4 két héttel ezelőtt
+4 jövő hétfő
+4 pontos idő Budapesten
+4 idő Párizsban
+4 este 8 Bécsben
+4 18:00 pekingi idő Budapesten
+4 9 órától 17 óráig
+4 másfél óra percben
+4 két és fél óra percben
+4 fél óra percben
+4 1 óra 20 perc másodpercben
+4 2 óra múlva
+4 45 perc múlva
+4 8:30 Fokváros
+4 20:00 Katmandu
+4 7:30 Bejrút
+4 16:45 Varsó
+4 9:00 Reykjavík
+4 15:00 Buenos Aires
+5 100 nap hány hét és nap
+6 240 km / 80 km/h
+6 4 x 5 méter
+6 2000 kcal/nap hány W
+7 óránként 3000 forint * 8 óra

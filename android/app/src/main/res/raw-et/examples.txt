@@ -1,0 +1,66 @@
+target: {a} mitu {b}
+1 60 km tunnis mitu m/s
+1 6 jalga 2 tolli cm
+1 37 kraadi fahrenheitides
+1 100 fahrenheiti celsiustes
+1 5 miili kilomeetrites
+1 180 naela kilogrammides
+1 250 grammi untsides
+1 poolteist liitrit ml
+1 80 ruutmeetrit ruutjalgades
+1 2 hektarit ruutmeetrites
+1 5 kuupmeetrit liitrites
+1 100 hj kW
+1 5 GB mitu MB
+1 2 kWh džaulides
+1 mitu grammi on naelas
+1 mitu cm on tollis
+1 mitu grammi on kilogrammis
+2 20% soodustust 80 eurolt
+2 dollari kurss
+2 100 dollarit eurodes
+2 100 naela eurodes
+2 100 € naeltes
+3 20 on mitu protsenti 80-st
+3 1999 Rooma numbrites
+3 ruutjuur 16-st
+3 kuupjuur 27-st
+3 siinus 30 kraadi
+3 5 ruudus
+3 kaks pluss kolm korda neli
+4 mis nädalapäev on 4. juuli 2030
+4 mitu päeva on aastas 2032
+4 mitu päeva 1. maini
+4 mitu päeva reedeni
+4 3 päeva pärast
+4 3 päeva tagasi
+4 kahe nädala eest
+4 nädala pärast
+4 järgmine esmaspäev
+4 kellaaeg Berliinis
+4 mis kell Los Angeleses on
+4 kell 18:30 Riias
+4 9:00-st 17:30-ni
+4 kaks ja pool tundi minutites
+4 2 tundi 15 minutit sekundites
+4 poolteist tundi minutites
+4 veerand tundi minutites
+4 tunni aja pärast
+4 pooleteise tunni pärast
+4 45 minuti pärast
+4 9:00 Addis Abeba
+4 15:00 Taškent
+4 18:00 Soul
+4 8:30 Bakuu
+4 20:00 Stockholm
+4 12:00 Fidži
+4 7:30 Santiago
+4 16:45 Montréal
+5 100 päeva nädalates ja päevades
+6 240 km kiirusega 80 km/h
+6 100 km 2 tunniga
+6 4 x 5 meetrit
+6 2000 kcal/päev mitu W
+7 15 eurot tunnis * 8 tundi
+7 3 €/kg * 400 g
+7 96 eurot / 4 inimest

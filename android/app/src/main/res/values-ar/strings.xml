@@ -37,15 +37,6 @@
 
     <string name="how_it_works">اكتب تحويلا أو عملية حسابية بكلمات عادية.</string>
     <string name="try_this">جرّب:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 أقدام بالمتر</item>
-        <item>95 °F</item>
-        <item>خصم 20% على 80</item>
-        <item>$20 + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>3 مساءً لندن</item>
-    </string-array>
 
     <string name="unfinished">العملية غير مكتملة</string>
     <string name="unknown_word">كلمة غير معروفة</string>
