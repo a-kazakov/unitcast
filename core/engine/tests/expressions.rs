@@ -489,3 +489,33 @@ fn a_length_pick_survives_the_prefix_on_a_written_count() {
         );
     }
 }
+
+#[test]
+fn an_exponent_attached_to_a_unit_precedes_a_competing_word() {
+    let reader = engine(&["en"], "en");
+    let r = request("en");
+    for (text, expected) in [
+        ("30 psi * 6 in2 / lbf", "180"),
+        ("5 kg / 6 in2 / m", "32.81 kg/in"),
+        ("5 kg * 2 in2 / mi", "157.83 mg·in"),
+        ("5 kg / 6 in3 / m", "32.81 kg/in²"),
+        ("30 psi * 6 in2 in lbf", "180 lbf"),
+    ] {
+        let written = text.replace("in2", "in^2").replace("in3", "in^3");
+        let explicit = reader.answer(&written, &r);
+        let actual = reader.answer(text, &r);
+        assert_eq!(
+            actual.answers.first().map(|a| a.text.as_str()),
+            Some(expected),
+            "{text}"
+        );
+        assert_eq!(actual.answers, explicit.answers, "{text}");
+        assert_eq!(
+            actual.parsed.unwrap().text,
+            explicit.parsed.unwrap().text,
+            "{text}"
+        );
+    }
+    let duration = reader.answer("5 kg / 6 in2h", &r);
+    assert_eq!(duration.parsed.unwrap().text, "5 kilograms ÷ 6 ÷ 2 hours");
+}
