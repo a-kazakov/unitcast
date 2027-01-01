@@ -1248,18 +1248,20 @@ impl Parser {
                 && next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some());
             // A written sign separates a sum. Prefer a compatible unit
             // over reading the preceding word as a second sign.
-            let before_sign = next.is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"))
-                && options.iter().any(|a| a.unit.is_some());
-            if before_sign
+            let can_be_unit = options.iter().any(|a| a.unit.is_some());
+            let before_sign =
+                can_be_unit && next.is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"));
+            if can_be_unit
                 && terms.last().is_some_and(|t| {
                     t.token.text == "/"
-                        || t.options
-                            .iter()
-                            .any(|a| a.has(|p| matches!(p, Production::JoinUnits)))
+                        || before_sign
+                            && t.options
+                                .iter()
+                                .any(|a| a.has(|p| matches!(p, Production::JoinUnits)))
                 })
             {
-                // A sign closes the written denominator. Treating its
-                // unit as another sign would erase the whole divisor.
+                // A unit following a slash is a divisor. Treating it as
+                // a sign would erase the unit and negate the next amount.
                 options.retain(|a| {
                     !a.uses
                         .iter()
