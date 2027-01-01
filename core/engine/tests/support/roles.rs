@@ -393,7 +393,22 @@ fn compare(e: &Engine, pairs: BTreeSet<Pair>) -> Vec<String> {
 fn quotients_and_conversions_agree_with_signs() {
     let mut report = vec![];
     let mut total = 0usize;
-    for code in language_codes() {
+    let languages = language_codes().collect::<Vec<_>>();
+    for (count, errors) in crate::batches::run(&languages, 4, check_languages) {
+        total = total.saturating_add(count);
+        report.extend(errors);
+    }
+    assert!(
+        report.is_empty(),
+        "{total} differences\n{}",
+        report.join("\n")
+    );
+}
+
+fn check_languages(languages: &[&str]) -> (usize, Vec<String>) {
+    let mut report = vec![];
+    let mut total = 0usize;
+    for &code in languages {
         let e = Engine::new(vec![code.into()], code).unwrap();
         let pairs = examples(&e);
         let count = pairs.len();
@@ -404,11 +419,7 @@ fn quotients_and_conversions_agree_with_signs() {
             report.extend(differences.into_iter().take(6));
         }
     }
-    assert!(
-        report.is_empty(),
-        "{total} differences\n{}",
-        report.join("\n")
-    );
+    (total, report)
 }
 
 #[test]

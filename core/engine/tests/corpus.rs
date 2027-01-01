@@ -1,6 +1,8 @@
 #![forbid(unsafe_code)]
 #![allow(clippy::unwrap_used)]
 #![allow(clippy::arithmetic_side_effects)]
+#[path = "support/batches.rs"]
+mod batches;
 mod support;
 use serde_json::Value;
 use std::collections::BTreeSet;
@@ -131,26 +133,15 @@ fn language_rows(code: &str) -> Vec<(String, String)> {
 fn each_language(check: impl Fn(&str) -> Vec<String> + Sync) {
     let codes: Vec<_> = language_codes().skip(1).collect();
     assert_eq!(codes.len(), 74);
-    let workers = std::thread::available_parallelism()
-        .map_or(1, usize::from)
-        .min(4);
-    let errors = std::thread::scope(|scope| {
-        let tasks = codes
-            .chunks(codes.len().div_ceil(workers))
-            .map(|chunk| {
-                scope.spawn(|| {
-                    chunk
-                        .iter()
-                        .flat_map(|code| check(code))
-                        .collect::<Vec<_>>()
-                })
-            })
-            .collect::<Vec<_>>();
-        tasks
-            .into_iter()
-            .flat_map(|task| task.join().unwrap())
+    let errors: Vec<String> = batches::run(&codes, 8, |chunk| {
+        chunk
+            .iter()
+            .flat_map(|code| check(code))
             .collect::<Vec<_>>()
-    });
+    })
+    .into_iter()
+    .flatten()
+    .collect();
     assert!(
         errors.is_empty(),
         "{} failures\n{}",

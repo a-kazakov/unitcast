@@ -78,6 +78,10 @@ mod session;
 mod targets;
 
 #[cfg(test)]
+#[path = "../tests/support/batches.rs"]
+mod batches;
+
+#[cfg(test)]
 #[path = "../tests/support/habits.rs"]
 mod habits;
 

@@ -24,7 +24,7 @@ fn fixture() -> (Engine, Request) {
     (reader, request)
 }
 
-fn queries() -> BTreeSet<String> {
+fn queries() -> Vec<String> {
     include_str!("../../../data/corpus/corpus.jsonl")
         .lines()
         .filter(|s| !s.is_empty())
@@ -34,6 +34,8 @@ fn queries() -> BTreeSet<String> {
                 .unwrap()
                 .to_owned()
         })
+        .collect::<BTreeSet<_>>()
+        .into_iter()
         .collect()
 }
 
@@ -112,30 +114,48 @@ fn habits_can_override_case_and_region_but_not_the_context() {
 
 #[test]
 fn printed_meanings_survive_picks_and_scores() {
+    let (mut picks, mut habits, mut ambiguous) = (0, 0, 0);
+    let mut failures = vec![];
+    for (p, h, a, errors) in batches::run(&queries(), 3, check_meanings) {
+        picks += p;
+        habits += h;
+        ambiguous += a;
+        failures.extend(errors);
+    }
+    assert!(picks > 100 && habits > 100 && ambiguous > 100);
+    assert!(
+        failures.is_empty(),
+        "{} cases {:#?}",
+        failures.len(),
+        failures
+    );
+}
+
+fn check_meanings(batch: &[String]) -> (usize, usize, usize, Vec<String>) {
     let (e, mut r) = fixture();
     r.count = 1;
     let mut picks = 0;
     let mut habits = 0;
     let mut ambiguous = 0;
     let mut failures = Vec::new();
-    for text in queries() {
+    for text in batch {
         r.favourites = Scores::default();
         r.picks.clear();
-        let q = e.settings(&text, &r).0;
+        let q = e.settings(text, &r).0;
         let Ok(original) = e.parser.parse(&q) else {
             continue;
         };
-        let answer = e.answer(&text, &r);
+        let answer = e.answer(text, &r);
         let Some(line) = answer.parsed else { continue };
         let compare = |r: &Request| {
-            let answer = e.answer(&text, r);
+            let answer = e.answer(text, r);
             if answer.answers.is_empty() {
                 return true;
             }
             let Some(line) = answer.parsed else {
                 return false;
             };
-            let mut typed = e.settings(&text, r).0;
+            let mut typed = e.settings(text, r).0;
             let Ok(before) = e.parser.parse(&typed) else {
                 return false;
             };
@@ -209,13 +229,7 @@ fn printed_meanings_survive_picks_and_scores() {
             }
         }
     }
-    assert!(picks > 100 && habits > 100 && ambiguous > 100);
-    assert!(
-        failures.is_empty(),
-        "{} cases {:#?}",
-        failures.len(),
-        failures
-    );
+    (picks, habits, ambiguous, failures)
 }
 
 fn rounds_to(text: &str, displayed: &str) -> bool {
@@ -237,58 +251,10 @@ fn used_units_and_buttons_keep_the_calculation() {
     let mut offered = 0;
     let mut used = BTreeSet::new();
     let mut failures = vec![];
-    for q in queries() {
-        r.favourites = Scores::default();
-        let before = e.answer(&q, &r);
-        if before.answers.is_empty() {
-            continue;
-        }
-        used.extend(before.units.iter().cloned());
-        let stored_key = |a: &Answer| {
-            a.key
-                .as_deref()
-                .and_then(|k| e.catalog.expression(k))
-                .map(|u| usual(&e.catalog, &u))
-        };
-        // A button row omits units already written and has a fixed capacity.
-        // Exercise every answer as an edit, even when it did not fit the row.
-        let mut edited = e.settings(&q, &r).0;
-        let tree = e.parser.parse(&edited).unwrap().tree;
-        let mut seen = BTreeSet::new();
-        for expected in &before.answers {
-            if matches!(tree.kind, Expr::Convert(..)) {
-                break;
-            }
-            let Some(key) = stored_key(expected).filter(|k| seen.insert(k.clone())) else {
-                continue;
-            };
-            let Some(unit) = e.catalog.expression(&key) else {
-                continue;
-            };
-            let Some(button) = e.after_amount(&key, &unit, &tree, &q, &mut edited) else {
-                continue;
-            };
-            offered += 1;
-            let typed = format!("{q} {}", button.text);
-            let after = e.answer(&typed, &r);
-            if !after.answers.first().is_some_and(|a| {
-                stored_key(a).as_ref() == Some(&button.key)
-                    && rounds_to(&a.number, &expected.number)
-            }) {
-                failures.push(typed)
-            }
-        }
-        prefer(
-            &mut r,
-            before
-                .units
-                .iter()
-                .enumerate()
-                .map(|(i, k)| (k.clone(), 2 * (i + 1))),
-        );
-        if e.answer(&q, &r).parsed.map(|l| l.text) != before.parsed.map(|l| l.text) {
-            failures.push(q)
-        }
+    for (count, units, errors) in batches::run(&queries(), 3, check_buttons) {
+        offered += count;
+        used.extend(units);
+        failures.extend(errors);
     }
     for name in ["/day", "USD/month", "nautical-mile"] {
         assert!(used.contains(name))
@@ -337,6 +303,67 @@ fn used_units_and_buttons_keep_the_calculation() {
 #[path = "score.rs"]
 mod score;
 
+fn check_buttons(batch: &[String]) -> (usize, BTreeSet<String>, Vec<String>) {
+    let (e, mut r) = fixture();
+    let mut offered = 0;
+    let mut used = BTreeSet::new();
+    let mut failures = vec![];
+    for q in batch {
+        r.favourites = Scores::default();
+        let before = e.answer(q, &r);
+        if before.answers.is_empty() {
+            continue;
+        }
+        used.extend(before.units.iter().cloned());
+        let stored_key = |a: &Answer| {
+            a.key
+                .as_deref()
+                .and_then(|k| e.catalog.expression(k))
+                .map(|u| usual(&e.catalog, &u))
+        };
+        // A button row omits units already written and has a fixed capacity.
+        // Exercise every answer as an edit, even when it did not fit the row.
+        let mut edited = e.settings(q, &r).0;
+        let tree = e.parser.parse(&edited).unwrap().tree;
+        let mut seen = BTreeSet::new();
+        for expected in &before.answers {
+            if matches!(tree.kind, Expr::Convert(..)) {
+                break;
+            }
+            let Some(key) = stored_key(expected).filter(|k| seen.insert(k.clone())) else {
+                continue;
+            };
+            let Some(unit) = e.catalog.expression(&key) else {
+                continue;
+            };
+            let Some(button) = e.after_amount(&key, &unit, &tree, q, &mut edited) else {
+                continue;
+            };
+            offered += 1;
+            let typed = format!("{q} {}", button.text);
+            let after = e.answer(&typed, &r);
+            if !after.answers.first().is_some_and(|a| {
+                stored_key(a).as_ref() == Some(&button.key)
+                    && rounds_to(&a.number, &expected.number)
+            }) {
+                failures.push(typed)
+            }
+        }
+        prefer(
+            &mut r,
+            before
+                .units
+                .iter()
+                .enumerate()
+                .map(|(i, k)| (k.clone(), 2 * (i + 1))),
+        );
+        if e.answer(q, &r).parsed.map(|l| l.text) != before.parsed.map(|l| l.text) {
+            failures.push(q.clone())
+        }
+    }
+    (offered, used, failures)
+}
+
 #[test]
 fn compound_targets_preserve_angle_and_duration_preferences() {
     let (e, mut r) = fixture();
@@ -377,7 +404,6 @@ fn ranking_a_compound_leaves_its_parts_and_duration_abbreviations_alone() {
         assert_eq!(e.answer(text, &r).parsed.unwrap().text, line, "{text}");
     }
 }
-
 
 #[test]
 fn named_quotients_do_not_invert_the_unit_on_retyping() {
