@@ -895,3 +895,30 @@ fn unfinished_divisors_and_context_only_words_are_distinct_errors() {
         assert_eq!(issue.span.text(text), Some(word), "{text}");
     }
 }
+
+#[test]
+fn an_open_group_is_unfinished_even_when_its_operands_do_not_yet_match() {
+    let e = Reader::new();
+    for (text, last) in [
+        ("(20 EUR + 10 s", "s"),
+        ("20% off ($80 + 1", "1"),
+        ("cos(atan(1) + 45 ft", "ft"),
+        ("360 deg / (90 deg - 90 month", "month"),
+        (".5 cup to (", "("),
+    ] {
+        let issue = e.engine.answer(text, &e.r).error.unwrap();
+        assert_eq!(issue.reason, Reason::Incomplete, "{text}");
+        assert_eq!(issue.span.text(text), Some(last));
+    }
+    for (text, reason) in [
+        ("(20 EUR + 10 s)", Reason::IncompatibleUnits),
+        ("(3 + nonsense", Reason::UnknownWord),
+        ("3(2", Reason::MissingOperator),
+    ] {
+        assert_eq!(
+            e.engine.answer(text, &e.r).error.unwrap().reason,
+            reason,
+            "{text}"
+        );
+    }
+}

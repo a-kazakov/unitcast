@@ -21,6 +21,19 @@ pub struct Analysis<'a> {
     sentence: Sentence,
     large: ParseError,
 }
+fn unclosed(tokens: &[Token]) -> Option<Span> {
+    let mut depth = 0usize;
+    for token in tokens.iter().rev() {
+        match token.text.as_str() {
+            ")" => depth = depth.saturating_add(1),
+            "(" if depth == 0 => return Some(token.span),
+            "(" => depth = depth.saturating_sub(1),
+            _ => {}
+        }
+    }
+    None
+}
+
 impl Analysis<'_> {
     pub fn read(&self) -> Result<Parsed> {
         self.read_query(self.query)
@@ -103,6 +116,18 @@ impl Analysis<'_> {
         first.map_err(|mut e| {
             if e.reason == Reason::TooComplex {
                 return large;
+            }
+            // A quantity inside an unclosed group can still acquire a unit
+            // or a denominator. Delay a dimensional error until it closes.
+            if matches!(e.reason, Reason::IncompatibleUnits | Reason::Syntax)
+                && let Some(last) = tokens.last()
+                && let Some(open) = unclosed(tokens)
+                && (open.start <= e.span.start || last.text == "(")
+            {
+                return ParseError {
+                    reason: Reason::Incomplete,
+                    span: last.span,
+                };
             }
             if e.reason == Reason::Incomplete && e.span == Span::default() {
                 // With only introductory words or punctuation, the
