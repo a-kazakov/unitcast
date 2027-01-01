@@ -52,7 +52,18 @@ You need JDK 21 and the Android SDK with `platforms;android-37.2` and `build-too
 ./gradlew detekt lint test :app:verifyRoborazziDebug   # the checks
 ```
 
+## Contributing
+
+Found a bug, or missing a feature? Please [open an issue](https://github.com/a-kazakov/unitcast/issues): bug reports and
+feature requests are very welcome, and so are questions and ideas. Pull requests are not accepted, but a good issue helps
+just as much.
+
 ## Licence
 
-[LICENSE](LICENSE). The data, the font and the libraries of others are listed in [NOTICE](NOTICE), and the files in `.claude/skills` in
-[SOURCES.md](.claude/skills/SOURCES.md).
+You may use, copy and change the code, and share your version for free if it has its own name, icon and application ID and
+does not look like this app. You may not use the name, the icon, the screenshots or the store texts for another app, or
+make money with an app or product based on this code, unless you have written permission. The [licence](LICENSE) has the
+exact conditions.
+
+The data, the font and the libraries of others keep their own licences, listed in [NOTICE](NOTICE), and so do the files in
+`.claude/skills`, listed in [SOURCES.md](.claude/skills/SOURCES.md).

@@ -52,8 +52,8 @@
     <string name="places">Places</string>
     <string name="names_of_units">Names of units and dates</string>
     <string name="libraries">Libraries</string>
-    <!-- Below the texts of this page: names of works, their authors and licences. -->
-    <string name="source_code_licence" translatable="false">GitHub</string>
+    <!-- Below the texts of this page: names of sites and works, their authors and licences. -->
+    <string name="source_code_host" translatable="false">GitHub</string>
     <string name="places_credit" translatable="false">GeoNames, CC BY 4.0</string>
     <string name="names_of_units_credit" translatable="false">Unicode CLDR, Unicode License v3</string>
     <string name="exchange_rates_credit" translatable="false">fawazahmed0/exchange-api, CC0 1.0</string>
