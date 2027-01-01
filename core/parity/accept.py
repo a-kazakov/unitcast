@@ -16,7 +16,7 @@ import json
 
 rules = json.loads(Path(__file__).with_name("equalities.json").read_text())
 from equivalent_buttons import classify_button, omitted_targets, shared_buttons
-from known import last_bit, rejection, lang_order, prefix, presentation, recorded_choice
+from known import compound_spelling, last_bit, rejection, lang_order, prefix, presentation, learned_defaults, additional_options
 from shared_symbols import shared
 from menu_fixes import correction
 from equivalent_dates import (
@@ -106,10 +106,14 @@ def classify(req, old, new, section=None):
         return "old bugs", "qualified_question"
     if correction(req, old, new):
         return "old bugs", "incompatible_menus"
-    if section == "bilingual-corpus" and recorded_choice(req, old, new):
-        return "accepted", "recorded_choice"
+    if section in {"bilingual-corpus", "language"} and (label := learned_defaults(req, old, new)):
+        return "accepted", label
+    if additional_options(old, new):
+        return "accepted", "additional_options"
     if label := presentation(req, old, new):
         return "accepted", label
+    if section == "soup" and compound_spelling(old, new):
+        return "accepted", "compound_spelling"
     if section == "soup" and rate_chain(req, old, new):
         return "accepted", "rate_chain"
     return "open", ""

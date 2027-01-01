@@ -267,3 +267,93 @@ def recorded_choice(req, old, new):
             old["scores"].splitlines() + ["1.0\t1798608960000\t" + selected]
         )
     return predicted == new
+
+
+def learned_defaults(req, old, new):
+    """Only fresh input. Saved or explicit choices are never compared this way."""
+    if set(req) != {"active", "text"} or not old.get("answers") or not new.get("answers"):
+        return
+    if old["answers"] != new["answers"] or old["parsed"] != new["parsed"]:
+        return
+    result = old
+    if old["languages"] != new["languages"]:
+        # A correction of a candidate is no longer evidence for a language.
+        if len(req["active"]) != 2 or new["languages"] or new["language_scores"]:
+            return
+        if not set(old["languages"]) <= set(req["active"]):
+            return
+        if scores(old, "language_scores") != sorted(
+            "1.0\t1798608960000\t" + code for code in old["languages"]
+        ):
+            return
+        result = dict(old, languages=[], language_scores="")
+        if result == new:
+            return "shared_words"
+
+    # A chosen target may be unambiguous on the printed line yet have
+    # multiple lexical roles. Keep its written meaning in the stored query.
+    extra = [key for key in new["readings"] if key not in result["readings"]]
+    units = set(re.findall(r"[\w-]+", " ".join(new["units"])))
+    if len(extra) == 1:
+        match = re.fullmatch(r"(\d+):(\d+):1\*([\w-]+)\^1:default", extra[0])
+        if match and match[3] in units:
+            i, j = int(match[1]), int(match[2])
+            if not 0 <= i < j <= len(req["text"].encode("utf-16-le")) // 2:
+                return
+            if result["readings"] == [k for k in new["readings"] if k != extra[0]]:
+                history = "\t".join(result["history"].split("\t")[:2] + new["readings"])
+                if dict(result, readings=new["readings"], history=history) == new:
+                    return "target_default"
+    if recorded_choice(req, result, new):
+        return "recorded_choice"
+
+
+def additional_options(old, new):
+    if not old.get("menus") or without(old, "menus") != without(new, "menus"):
+        return False
+    if len(old["menus"]) != len(new["menus"]):
+        return False
+    for first, second in zip(old["menus"], new["menus"]):
+        if without(first, "options") != without(second, "options"):
+            return False
+        choices = second["options"]
+        if any(not x["name"].strip() for x in choices):
+            return False
+        if len({x["reading"] for x in choices}) != len(choices):
+            return False
+        if any(x not in choices for x in first["options"]):
+            return False
+    return True
+
+
+def compound_spelling(old, new):
+    """Only a commuted numerator or an explicit denominator of one may change."""
+    import json
+
+    if len(old.get("answers", ())) != 1 or len(new.get("answers", ())) != 1:
+        return False
+    a, b = old["answers"][0], new["answers"][0]
+    before, after = a["unit"], b["unit"]
+    if not before or before == after or a["number"] != b["number"]:
+        return False
+    changed = json.dumps(old, ensure_ascii=False, sort_keys=True)
+    if before.replace("/1 ", "/") == after:
+        if not a["key"] or a["key"].replace("/1 ", "/") != b["key"]:
+            return False
+        # Removing "1 " shortens the final printed unit by two characters.
+        changed = changed.replace(before, after).replace(a["key"], b["key"])
+        row = json.loads(changed)
+        last = row["parsed"]["segments"][-1]["printed"]
+        if last["end"] != len(old["parsed"]["text"]):
+            return False
+        last["end"] -= 2
+        return row == new
+    first, *denom = before.split("/")
+    second, *divisor = after.split("/")
+    if a["key"] != b["key"] or denom != divisor:
+        return False
+    if sorted(first.split("·")) != sorted(second.split("·")):
+        return False
+    changed = json.dumps([a, old["history"]], ensure_ascii=False)
+    answer, history = json.loads(changed.replace(before, after))
+    return dict(old, answers=[answer], history=history) == new

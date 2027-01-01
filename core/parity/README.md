@@ -35,10 +35,9 @@ a case, run `python3 "$(dirname "$parity")/pickrows.py" results 1234`.
 
 ## Outstanding groups
 
-The last full comparison used 3b7e4fb3 and predates the narrower rules
-for totals. It had 5,360 open differences in 747,259 queries. Targeted
-reruns have reduced this number. The remaining work includes language order
-for shared symbols and prepositions, partial clock expressions, grouping and
-diagnostics for generated queries, menu and button scope in random formulas,
-and rounding or unit selection in localized answers. Repeat the entire
-comparison against main after the language changes land.
+The full recording for a64598b6 uses 748,757 queries including the narrower
+rules for totals. The previous 3b7e4fb3 comparison had 4,033 open differences
+in 747,259 queries. Outstanding groups include multilingual choices and
+language evidence, mixed arithmetic in random formulas, date readings,
+and unit selection in localized answers. See DIFFERENCES.md for the groups
+already explained. Compare the entire latest main before release.
