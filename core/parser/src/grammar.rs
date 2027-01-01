@@ -370,7 +370,7 @@ impl<'a> Reader<'a> {
         })
     }
     // A nested range can put four parser frames on the stack per
-    // level. Keep space for the caller on a 512 KiB worker.
+    // level. Leave room for the caller on small worker stacks.
     pub(crate) const MAX_DEPTH: u8 = 32;
 
     pub fn expression(&mut self, min: u8) -> Result<Value> {
