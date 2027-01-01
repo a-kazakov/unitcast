@@ -91,3 +91,9 @@ fn history_identity_ignores_labels_order_and_default_but_preserves_meaning() {
     assert_eq!(history.encode().lines().count(), 1000);
     assert_eq!(history.encode().lines().last(), Some("50\t50"));
 }
+
+#[test]
+fn legacy_exponents_survive_storage() {
+    let rows = "1.0E7\t0\ta\n0.001\t0\tb\n1.0E-4\t0\tc";
+    assert_eq!(Scores::decode(rows).encode(), rows);
+}
