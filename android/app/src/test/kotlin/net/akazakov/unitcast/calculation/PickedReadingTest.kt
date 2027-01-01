@@ -1,46 +1,38 @@
 package net.akazakov.unitcast.calculation
 
-import net.akazakov.unitcast.parser.core.Span
-import net.akazakov.unitcast.parser.core.catalog.TemplateFactor
-import net.akazakov.unitcast.parser.core.catalog.UnitReading
-import net.akazakov.unitcast.parser.core.catalog.WordReading
-import net.akazakov.unitcast.parser.core.catalog.ZoneReading
-import net.akazakov.unitcast.units.UnitData
+import net.akazakov.unitcast.bindings.Span
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.math.BigDecimal
 
 class PickedReadingTest {
     @Test
     fun `a pick survives storage`() {
-        val factors = listOf(TemplateFactor(UnitData.unit("mile"), 1), TemplateFactor(UnitData.unit("hour"), -1))
-        val reading = UnitReading(factors, BigDecimal("12"))
+        val reading = "12*mile^1*hour^-1"
         val pick = PickedReading.of(Span(2, 4), reading)
         val restored = PickedReading.decoded(pick.encoded())
         assertEquals(pick, restored)
-        assertEquals(reading, restored?.toChoice()?.reading)
+        assertEquals(reading, restored?.reading)
     }
 
     @Test
     fun `a picked place survives storage`() {
-        val reading = ZoneReading("Birmingham, Alabama")
+        val reading = "@Birmingham, Alabama"
         val pick = PickedReading.of(Span(7, 17), reading, isDefault = true)
         assertEquals(pick, PickedReading.decoded(pick.encoded()))
-        assertEquals(reading, pick.toChoice()?.reading)
+        assertEquals(reading, pick.reading)
     }
 
     @Test
     fun `a picked meaning that is no unit survives storage`() {
-        val reading = WordReading("mil=1000")
+        val reading = "~mil=1000"
         val pick = PickedReading.of(Span(2, 5), reading)
         assertEquals(pick, PickedReading.decoded(pick.encoded()))
-        assertEquals(reading, pick.toChoice()?.reading)
+        assertEquals(reading, pick.reading)
     }
 
     @Test
-    fun `a pick of an unknown unit is ignored`() {
-        assertNull(PickedReading(0, 1, "1*no-such-unit^1").toChoice())
+    fun `an unreadable pick is ignored`() {
         assertNull(PickedReading.decoded("garbage"))
     }
 
@@ -60,8 +52,6 @@ class PickedReadingTest {
         val pick = PickedReading(2, 4, "1*ounce^1", isDefault = true)
         assertEquals(pick, PickedReading.decoded(pick.encoded()))
         assertEquals(listOf(pick), listOf(pick).keptAfterEdit("8 oz", "8 oz in"))
-        val options = optionsOf(1, listOf(pick), emptyMap())
-        assertEquals(0, options.choices.size)
-        assertEquals(1, options.readings.size)
+        assertEquals("2:4:1*ounce^1:default", pick.encoded())
     }
 }

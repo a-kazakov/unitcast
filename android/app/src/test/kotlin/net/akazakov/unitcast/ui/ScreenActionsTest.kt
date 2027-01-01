@@ -49,7 +49,7 @@ import androidx.compose.ui.text.TextRange
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.data.HistoryEntry
-import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.bindings.Span
 import net.akazakov.unitcast.ui.theme.UnitcastTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

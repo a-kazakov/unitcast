@@ -46,7 +46,7 @@ import org.robolectric.annotation.Config
 
 private const val TIMEOUT_MILLIS = 20_000L
 
-/** The wiring: the real activity, view model and engine. */
+/** The wiring: the real activity and view model with a prepared calculator. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 class MainActivityTest {

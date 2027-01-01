@@ -12,7 +12,7 @@ import net.akazakov.unitcast.data.FakeRates
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.languagesFor
 import net.akazakov.unitcast.rates.RefreshResult
-import net.akazakov.unitcast.units.ExchangeRates
+import net.akazakov.unitcast.rates.ExchangeRates
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -42,7 +42,7 @@ class SettingsViewModelTest {
             PreferenceDataStoreFactory.create(scope = backgroundScope) { folder.root.resolve("user.preferences_pb") },
             backgroundScope,
         )
-        val model = SettingsViewModel(languagesFor(data).apply { setUp() }, rates, "1.2.3")
+        val model = SettingsViewModel(languagesFor(data).apply { setUp() }, rates, "1.2.3") { listOf("en") }
         RefreshResult.entries.forEach { result ->
             model.onUpdateRates()
             // A tap during the update.

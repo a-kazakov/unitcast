@@ -1,6 +1,6 @@
 package net.akazakov.unitcast.ui
 
-import net.akazakov.unitcast.parser.core.Span
+import net.akazakov.unitcast.bindings.Span
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

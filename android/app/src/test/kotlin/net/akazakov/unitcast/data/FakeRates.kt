@@ -4,7 +4,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import net.akazakov.unitcast.rates.RefreshResult
-import net.akazakov.unitcast.units.ExchangeRates
+import net.akazakov.unitcast.rates.ExchangeRates
 import java.time.LocalDate
 
 /** Needs no network: a refresh only says [result], and an update waits for one in [updates]. */

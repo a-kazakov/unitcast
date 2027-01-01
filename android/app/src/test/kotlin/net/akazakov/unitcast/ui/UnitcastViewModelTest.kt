@@ -21,11 +21,9 @@ import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.languagesFor
-import net.akazakov.unitcast.engine.Response
-import net.akazakov.unitcast.parser.core.ParseError
-import net.akazakov.unitcast.parser.core.Reason
-import net.akazakov.unitcast.parser.core.Span
-import net.akazakov.unitcast.parser.core.print.ParsedLine
+import net.akazakov.unitcast.calculation.Response
+import net.akazakov.unitcast.bindings.Span
+import net.akazakov.unitcast.calculation.ParsedLine
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -76,12 +74,12 @@ class UnitcastViewModelTest {
         asked += text to picks
         if (text == "slow") slow.await()
         val error = when {
-            text.trimEnd().endsWith("+") -> ParseError(Reason.Incomplete, Span(text.length, text.length))
-            "foo" in text -> ParseError(Reason.UnknownWord, Span(text.indexOf("foo"), text.indexOf("foo") + 3))
+            text.trimEnd().endsWith("+") -> Response.Failure("incomplete", Span(text.length, text.length))
+            "foo" in text -> Response.Failure("unknown_word", Span(text.indexOf("foo"), text.indexOf("foo") + 3))
             else -> null
         }
         val response = if (error != null) {
-            Response.NotUnderstood(error)
+            error
         } else {
             Response.Answered(
                 ParsedLine(text, emptyList()),
@@ -92,15 +90,14 @@ class UnitcastViewModelTest {
                 languages = emptySet(),
                 readings = emptyList(),
                 hasManyTargets = false,
-                open = null,
             )
         }
         val today = LocalDate.of(2026, 12, 29)
         return Calculation(response, today, today, units = null)
     }
 
-    /** With the real engine, which gets the units that the user prefers. */
-    private fun TestScope.realModel(data: UserData, saved: SavedStateHandle = SavedStateHandle()) = UnitcastViewModel(
+    /** With the prepared answers for the units that the user prefers. */
+    private fun TestScope.sampleModel(data: UserData, saved: SavedStateHandle = SavedStateHandle()) = UnitcastViewModel(
         { text, picks -> calculated(text, picks, data.favourites.first()) },
         data,
         FakeRates(),
@@ -132,7 +129,7 @@ class UnitcastViewModelTest {
     @Test
     fun `a query counts each of its units once, when it is finished`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
         type(model, "5 lb + 5 lb in kg")
         assertEquals("a pause does not count", emptyList<String>(), data.favourites.first().keys.toList())
         model.onDone()
@@ -152,11 +149,11 @@ class UnitcastViewModelTest {
     fun `a query that goes on after a stop counts its last version`() = runTest(dispatcher) {
         val data = userData()
         val saved = SavedStateHandle()
-        val model = realModel(data, saved)
+        val model = sampleModel(data, saved)
         model.onTextChange("5 km")
         model.onStop()
         assertEquals(listOf("kilometer"), data.favourites.first().keys.toList())
-        val restored = realModel(data, saved.copy())
+        val restored = sampleModel(data, saved.copy())
         restored.onTextChange("5 km")
         restored.onTextChange("5 kg")
         restored.onStop()
@@ -166,7 +163,7 @@ class UnitcastViewModelTest {
     @Test
     fun `clearing the field and a copy count too`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
         model.onTextChange("5 km")
         model.onCopy(checkNotNull(model.state.value.result).answers.single { it.key == "foot" })
         // The clear button.
@@ -180,14 +177,14 @@ class UnitcastViewModelTest {
     fun `an example is answered at once, but neither counted nor recorded`() = runTest(dispatcher) {
         val data = userData()
         val saved = SavedStateHandle()
-        val model = realModel(data, saved)
+        val model = sampleModel(data, saved)
         model.tapExample()
         assertEquals("1 pound → kilograms", model.parsed())
         advanceTimeBy(2 * RECORD_MILLIS)
         model.onDone()
         model.record()
         model.onStop()
-        val restored = realModel(data, saved.copy())
+        val restored = sampleModel(data, saved.copy())
         restored.onTextChange("1 lb in kg")
         advanceTimeBy(2 * RECORD_MILLIS)
         restored.onTextChange("")
@@ -199,7 +196,7 @@ class UnitcastViewModelTest {
     @Test
     fun `an example that the user changes is a query like any other`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
         model.tapExample()
         model.onTextChange("1 lb in g")
         advanceTimeBy(2 * RECORD_MILLIS)
@@ -211,7 +208,7 @@ class UnitcastViewModelTest {
     @Test
     fun `an example counts when its answer is copied`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
         model.tapExample()
         model.onCopy(checkNotNull(model.state.value.result).answers.first())
         model.onStop()
@@ -231,7 +228,7 @@ class UnitcastViewModelTest {
     @Test
     fun `an entry of the history keeps its reading when the preferences change`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
         model.onTextChange("8 oz")
         model.onDone()
         val entry = model.state.value.history.single()
@@ -247,7 +244,7 @@ class UnitcastViewModelTest {
     @Test
     fun `a copied duration in several units is a use of each of them`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
         model.onTextChange("800 s")
         model.onCopy(model.answers().single { it.text == "13m20s" })
         model.onStop()
@@ -261,7 +258,7 @@ class UnitcastViewModelTest {
         for (used in listOf(emptyList(), everyday)) {
             val data = userData("used ${used.size}")
             used.forEach { data.count(setOf(it)) }
-            val model = realModel(data)
+            val model = sampleModel(data)
             model.onTextChange("1s * 3a")
             assertEquals("3 C", model.answers().first().text)
             assertEquals(null, model.answers().find { it.key == "ampere*second" })
@@ -270,7 +267,7 @@ class UnitcastViewModelTest {
 
     @Test
     fun `an entry of the history gets the reading that its changes ask for`() = runTest(dispatcher) {
-        val model = realModel(userData())
+        val model = sampleModel(userData())
         model.onTextChange("8 oz")
         model.onDone()
         model.onOpen(model.state.value.history.single())
@@ -283,7 +280,7 @@ class UnitcastViewModelTest {
         val cases = listOf(Triple("500 cal", "kilocalorie", "kilojoule"), Triple("¥100", "CNY", "USD"))
         cases.forEach { (text, liked, to) ->
             val data = userData(text)
-            val model = realModel(data)
+            val model = sampleModel(data)
             model.onTextChange(text)
             model.onDone()
             val shown = model.answerIn(to)
@@ -309,7 +306,7 @@ class UnitcastViewModelTest {
     @Test
     fun `a unit without a numerator breaks no later query`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
         listOf("5 per day", "(20 EUR + 10 USD)/mo").forEach {
             model.onTextChange(it)
             model.onDone()
@@ -322,7 +319,7 @@ class UnitcastViewModelTest {
     @Test
     fun `a frequent unit leads the answers`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
         model.onTextChange("20 USD")
         assertFalse(checkNotNull(model.state.value.result).answers.any { it.key == "CAD" })
         // The first currency of the data starts with 3.

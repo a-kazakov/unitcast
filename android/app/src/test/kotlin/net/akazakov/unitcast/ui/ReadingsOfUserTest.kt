@@ -15,7 +15,7 @@ import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.data.FakeRates
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.languagesFor
-import net.akazakov.unitcast.engine.WordChoice
+import net.akazakov.unitcast.calculation.WordChoice
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -26,7 +26,7 @@ import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
 
-/** What the choices of the user and the finished queries do to the next ones, with the real engine. */
+/** What the choices of the user and the finished queries do to the next ones, with prepared answers. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ReadingsOfUserTest {
     @get:Rule
@@ -46,7 +46,7 @@ class ReadingsOfUserTest {
         return UserData(store, backgroundScope, Clock.fixed(Instant.EPOCH, ZoneOffset.UTC))
     }
 
-    private fun TestScope.realModel(data: UserData, vararg languages: String = arrayOf("en")) = UnitcastViewModel(
+    private fun TestScope.sampleModel(data: UserData, vararg languages: String = arrayOf("en")) = UnitcastViewModel(
         { text, picks ->
             val spoken = data.languageScores.first()
             calculated(text, picks, data.favourites.first(), languages = languages.asList(), spoken = spoken)
@@ -84,7 +84,7 @@ class ReadingsOfUserTest {
     @Test
     fun `the default reading is the one with the highest score`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
 
         assertEquals("20 nanometers", model.ask("20 nm"))
         model.choose("nautical miles")
@@ -103,7 +103,7 @@ class ReadingsOfUserTest {
     @Test
     fun `a choice after Enter replaces the default in the count`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
         model.onTextChange("8 oz")
         model.onDone()
         assertEquals(listOf("ounce"), data.favourites.first().keys.toList())
@@ -114,7 +114,7 @@ class ReadingsOfUserTest {
     @Test
     fun `a picked place leads the next time, and the history keeps the one that it showed`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
         val query = "3 pm Birmingham"
         model.onTextChange(query)
         model.onDone()
@@ -142,7 +142,7 @@ class ReadingsOfUserTest {
     @Test
     fun `a copied line of a target goes first the next time, and the history keeps its order`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data)
+        val model = sampleModel(data)
         val query = "now in Portland"
         fun places() = model.answers().map { it.text.substringAfterLast("m ") }
         assertEquals("December 29, 2026, 9:36 pm Pacific → Portland", model.ask(query))
@@ -165,7 +165,7 @@ class ReadingsOfUserTest {
     @Test
     fun `a choice for a word of two languages stays in the history, and decides the next time`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data, "en", "es")
+        val model = sampleModel(data, "en", "es")
         assertEquals("5,000,000 USD", model.ask("5 mil USD"))
         model.choose("5000")
         assertEquals("5000 USD", model.parsed())
@@ -190,7 +190,7 @@ class ReadingsOfUserTest {
     @Test
     fun `the languages of the finished queries decide about a word of two languages`() = runTest(dispatcher) {
         val data = userData()
-        val model = realModel(data, "es", "de")
+        val model = sampleModel(data, "es", "de")
         assertEquals("the order of the settings", "5 carats", model.parsedAs("5 ct"))
         listOf("20 Minuten", "20 minutos", "30 Minuten", "40 Minuten", "50 Minuten", "").forEach { model.ask(it) }
         assertEquals(listOf("de", "es"), data.languageScores.first().keys.toList())
