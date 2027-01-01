@@ -13,8 +13,8 @@ name: codex-review
 # state always follows from its current head and reviews, so late and repeated runs are safe.
 #
 # A commit has one status for all its pull requests. If several open pull requests to main have the same
-# head, the status is green only if each of them is approved. .github/tests/codex-review.test.mjs runs the
-# script below.
+# head, a run makes the status green only if each of them is approved. One that is opened later for the same
+# commit shares the status until the next run. .github/tests/codex-review.test.mjs runs the script below.
 
 on:
   workflow_dispatch:
