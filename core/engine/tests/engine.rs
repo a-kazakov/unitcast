@@ -832,7 +832,9 @@ fn a_fraction_of_a_duration_and_a_period_in_the_denominator() {
     assert_eq!(part.parsed.unwrap().text, "(5 ÷ 30) days");
     assert_eq!(part.answers[0].text, "4 h");
     let rate = e.answer("5/(30 days)");
-    assert_eq!(rate.parsed.unwrap().text, "5/(30 days)");
+    let line = rate.parsed.unwrap();
+    assert_eq!(line.text, "5/(30 days)");
+    assert_eq!(line.segments[1].source, Span { start: 6, end: 10 });
     assert_eq!(rate.answers[0].text, "0.17 day⁻¹");
     assert_eq!(rate.units, ["day"]);
 }
