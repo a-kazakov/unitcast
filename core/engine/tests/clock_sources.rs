@@ -85,6 +85,32 @@ fn a_counted_unit_phrase_can_supply_its_own_magnitude() {
 }
 
 #[test]
+fn an_interval_ending_inside_parentheses_is_separate_from_the_target() {
+    let e = engine(&["tr"], "en");
+    for text in [
+        "(1 ocak ile 5 mart arasında kaç gün var) / 38211",
+        "(1 ocak'a kaç gün var) / 37019",
+    ] {
+        let a = e.answer(text, &request("tr"));
+        let parsed = a.parsed.unwrap();
+        assert_eq!(parsed.segments[2].source.text(text), Some("gün"));
+    }
+}
+
+#[test]
+fn two_places_can_follow_a_clock_even_with_an_explicit_zone_prefix() {
+    let e = engine(&["sw"], "en");
+    let r = request("sw");
+    let text = "10:00 kwenda saa za Tokyo sasa ni saa ngapi London";
+    let parsed = e.answer(text, &r).parsed.unwrap();
+    assert!(parsed.text.ends_with("Tokyo → London"), "{}", parsed.text);
+    assert_eq!(parsed.segments[0].source.text(text), Some("10:00"));
+    assert_eq!(parsed.segments[1].source.text(text), Some("London"));
+    let simple = e.answer("10:00 kwenda saa za Tokyo", &r);
+    assert!(simple.parsed.unwrap().text.ends_with("→ Tokyo"));
+}
+
+#[test]
 fn a_complete_range_leaves_the_full_spelling_of_the_target() {
     let e = engine(&["tr"], "en");
     for (text, target) in [

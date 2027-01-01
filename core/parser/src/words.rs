@@ -184,10 +184,12 @@ impl Parser {
         };
         if previous.is_some_and(|p| has(&p.token.text, |r| matches!(r, Production::UnitQuestion)))
             && has(&next.text, |r| matches!(r, Production::RangeEndSuffix))
-            // A complete range or an already marked deadline leaves
-            // the full spelling of the requested duration unit.
-            && !matches!(phrases,[..,deadline,_] if has(&deadline.token.text, |r|matches!(r,Production::RangeEndSuffix)))
-            && !phrases.iter().any(|p| p.token.text == "-" || has(&p.token.text,|r|matches!(r,Production::RangeMiddle)))
+            // In a grouped interval the final word closes the range.
+            // At the end of a complete question it can belong to the
+            // full spelling of the requested duration unit.
+            && (rest.get(n).is_some_and(|t| t.text == ")")
+                || !matches!(phrases,[..,deadline,_] if has(&deadline.token.text, |r|matches!(r,Production::RangeEndSuffix)))
+                    && !phrases.iter().any(|p| p.token.text == "-" || has(&p.token.text,|r|matches!(r,Production::RangeMiddle))))
             && self.entries(key).any(|(_, unit)| {
                 self.entries(&folded_key(&first.text))
                     .any(|(_, short)| short.reading == unit.reading)

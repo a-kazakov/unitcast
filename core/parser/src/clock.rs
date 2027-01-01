@@ -367,9 +367,17 @@ impl Reader<'_> {
     // A relation followed by two named zones introduces the source. With
     // only a single zone it usually introduces a conversion instead.
     fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
+        let place = if self
+            .get(1)
+            .is_some_and(|w| w.alt.has(|r| matches!(r, ZoneFirst)))
+        {
+            2usize
+        } else {
+            1
+        };
         if self.has(|p| matches!(p, Production::Target))
-            && self.get(1).is_some_and(|w| w.alt.zone.is_some())
-            && self.get(2).is_some_and(|w| {
+            && self.get(place).is_some_and(|w| w.alt.zone.is_some())
+            && self.get(place.saturating_add(1)).is_some_and(|w| {
                 w.alt
                     .has(|r| matches!(r, Production::Target | CurrentMoment | ZoneLast))
                     || w.alt.zone.is_some()
@@ -609,7 +617,7 @@ impl Reader<'_> {
             && !self
                 .get(2)
                 .is_some_and(|w| w.alt.has(|r| matches!(r, ZoneLast)))
-            && self.get(1).is_some_and(|w| w.alt.zone.is_some());
+            && self.zone_follows();
         let timestamp = self.words.get(..saved).is_some_and(|prefix| match prefix {
             [.., marker] if marker.alt.has(|p| matches!(p, TimeSeparator)) => true,
             [.., year, first, _, second, _] => {
