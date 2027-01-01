@@ -130,10 +130,10 @@ fn language_rows(code: &str) -> Vec<(String, String)> {
 
 // Keep one parser per worker and language. Report the complete set of
 // regressions, since a spelling can have an effect in several languages.
-fn each_language(check: impl Fn(&str) -> Vec<String> + Sync) {
+fn each_language(limit: usize, check: impl Fn(&str) -> Vec<String> + Sync) {
     let codes: Vec<_> = language_codes().skip(1).collect();
     assert_eq!(codes.len(), 74);
-    let errors: Vec<String> = batches::run(&codes, 8, |chunk| {
+    let errors: Vec<String> = batches::run(&codes, limit, |chunk| {
         chunk
             .iter()
             .flat_map(|code| check(code))
@@ -152,7 +152,7 @@ fn each_language(check: impl Fn(&str) -> Vec<String> + Sync) {
 
 #[test]
 fn all_language_rows_and_localized_round_trips() {
-    each_language(|code| {
+    each_language(8, |code| {
         let mut errors = vec![];
         let mut r = request(code);
         r.now = "2026-12-30T18:00:00Z".parse().unwrap();
@@ -225,7 +225,7 @@ fn english_keeps_its_answers_beside_every_language() {
         })
         .collect::<Vec<_>>();
     assert!(checked.len() > 2000);
-    each_language(|code| {
+    each_language(16, |code| {
         let both = engine(&["en", code], "en");
         let mut errors = vec![];
         for (q, expected) in &checked {

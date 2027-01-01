@@ -1,6 +1,8 @@
 #![forbid(unsafe_code)]
 #![allow(clippy::unwrap_used, clippy::indexing_slicing)]
 
+#[path = "support/batches.rs"]
+mod batches;
 mod support;
 use std::collections::{BTreeMap, BTreeSet};
 use support::*;
@@ -424,26 +426,16 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
 fn in_languages(check: fn(&Catalog, &str, &mut Vec<String>)) {
     let catalog = Catalog::load().unwrap();
     let languages = language_codes().collect::<Vec<_>>();
-    let workers = std::thread::available_parallelism().map_or(1, |n| n.get().min(3));
-    let failures = std::thread::scope(|scope| {
-        let groups = languages
-            .chunks(languages.len().div_ceil(workers))
-            .map(|codes| {
-                let catalog = &catalog;
-                scope.spawn(move || {
-                    let mut failures = Vec::new();
-                    for &code in codes {
-                        check(catalog, code, &mut failures)
-                    }
-                    failures
-                })
-            })
-            .collect::<Vec<_>>();
-        groups
-            .into_iter()
-            .flat_map(|g| g.join().unwrap())
-            .collect::<Vec<_>>()
-    });
+    let failures = batches::run(&languages, 8, |codes| {
+        let mut failures = Vec::new();
+        for &code in codes {
+            check(&catalog, code, &mut failures)
+        }
+        failures
+    })
+    .into_iter()
+    .flatten()
+    .collect::<Vec<_>>();
     assert!(
         failures.is_empty(),
         "{} failures: {failures:#?}",
