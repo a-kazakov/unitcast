@@ -126,11 +126,43 @@ fn language_rows(code: &str) -> Vec<(String, String)> {
     rows
 }
 
+// Keep one parser per worker and language. Report the complete set of
+// regressions, since a spelling can have an effect in several languages.
+fn each_language(check: impl Fn(&str) -> Vec<String> + Sync) {
+    let codes: Vec<_> = language_codes().skip(1).collect();
+    assert_eq!(codes.len(), 74);
+    let workers = std::thread::available_parallelism()
+        .map_or(1, usize::from)
+        .min(4);
+    let errors = std::thread::scope(|scope| {
+        let tasks = codes
+            .chunks(codes.len().div_ceil(workers))
+            .map(|chunk| {
+                scope.spawn(|| {
+                    chunk
+                        .iter()
+                        .flat_map(|code| check(code))
+                        .collect::<Vec<_>>()
+                })
+            })
+            .collect::<Vec<_>>();
+        tasks
+            .into_iter()
+            .flat_map(|task| task.join().unwrap())
+            .collect::<Vec<_>>()
+    });
+    assert!(
+        errors.is_empty(),
+        "{} failures\n{}",
+        errors.len(),
+        errors.join("\n")
+    );
+}
+
 #[test]
 fn all_language_rows_and_localized_round_trips() {
-    let codes = language_codes().collect::<Vec<_>>();
-    assert_eq!(codes.len(), 75);
-    for code in codes.into_iter().filter(|c| *c != "en") {
+    each_language(|code| {
+        let mut errors = vec![];
         let mut r = request(code);
         r.now = "2026-12-30T18:00:00Z".parse().unwrap();
         r.zone = "Europe/Berlin".to_owned();
@@ -141,8 +173,8 @@ fn all_language_rows_and_localized_round_trips() {
             let a = english.answer(&q, &r);
             let mut actual = a
                 .parsed
-                .unwrap_or_else(|| panic!("{code}: {q}: {:?}", a.error))
-                .text;
+                .map(|p| p.text)
+                .unwrap_or_else(|| format!("{:?}", a.error));
             if actual.contains(['→', '←']) && a.answers.len() > 1 {
                 let first = &a.answers[0];
                 let target = if first.unit.is_empty() {
@@ -152,21 +184,33 @@ fn all_language_rows_and_localized_round_trips() {
                 };
                 actual.push_str(&format!(" ({target})"));
             }
-            assert_eq!(actual, expected, "{code}: {q}");
+            if actual != expected {
+                errors.push(format!("{code} {q}: {actual} vs {expected}"))
+            }
             let local = native.answer(&q, &r);
-            let line = local.parsed.unwrap().text;
-            let again = native.answer(&line, &r);
-            assert_eq!(again.parsed.unwrap().text, line, "{code}: {q}");
-            assert!(!local.answers.is_empty());
+            if local.answers.is_empty() {
+                errors.push(format!("{code} {q}: no local answer {:?}", local.error))
+            }
+            if let Some(p) = local.parsed {
+                let again = native.answer(&p.text, &r);
+                let typed = again.parsed.map(|l| l.text);
+                if typed.as_ref() != Some(&p.text) {
+                    errors.push(format!(
+                        "{code} {q}: {} -> {typed:?} {:?}",
+                        p.text, again.error
+                    ));
+                }
+            } else {
+                errors.push(format!("{code} {q}: missing parsed line"))
+            }
             for answer in local.answers {
-                assert!(
-                    native.answer(&answer.text, &r).error.is_none(),
-                    "{code}: {q} -> {}",
-                    answer.text
-                );
+                if let Some(err) = native.answer(&answer.text, &r).error {
+                    errors.push(format!("{code} {q} -> {} {err:?}", answer.text));
+                }
             }
         }
-    }
+        errors
+    });
 }
 
 #[test]
@@ -190,14 +234,16 @@ fn english_keeps_its_answers_beside_every_language() {
         })
         .collect::<Vec<_>>();
     assert!(checked.len() > 2000);
-    for code in language_codes().filter(|code| *code != "en") {
+    each_language(|code| {
         let both = engine(&["en", code], "en");
+        let mut errors = vec![];
         for (q, expected) in &checked {
-            assert_eq!(
-                both.answer(q, &r).answers.first().map(|a| &a.text),
-                Some(expected),
-                "{code}: {q}"
-            );
+            let response = both.answer(q, &r);
+            let actual = response.answers.first().map(|a| &a.text);
+            if actual != Some(expected) {
+                errors.push(format!("{code} {q}: {actual:?} vs {expected}"));
+            }
         }
-    }
+        errors
+    });
 }
