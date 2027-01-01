@@ -4,9 +4,7 @@ use std::ops::{Mul, Sub};
 use unitcast_catalog::{Factor, key, single_id};
 use unitcast_converter::{Expression, Row};
 use unitcast_number::{Fraction, NumberText, Precision, Scalar, Signed, ToPrimitive, integer};
-use unitcast_parser::{
-    Constant, Expr, Function, Node, Operator, PrintedWords, UnitFactor, UnitPlace,
-};
+use unitcast_parser::{Constant, Expr, Function, Node, Operator, PrintedWords, UnitPlace};
 
 pub(crate) fn amount(number: &str, symbol: &str) -> String {
     if symbol.chars().any(char::is_alphanumeric) {
@@ -184,10 +182,12 @@ fn superscript(power: i32) -> String {
         .collect()
 }
 
-pub(crate) fn printed_factors(expr: &[Factor]) -> Vec<UnitFactor> {
+#[cfg(test)]
+pub(crate) fn printed_factors(expr: &[Factor]) -> Vec<unitcast_parser::UnitFactor> {
     expr.iter()
         .map(|(id, n)| {
-            let mut f = UnitFactor::new(single_id(id).unwrap_or(id), *n, Span::default());
+            let mut f =
+                unitcast_parser::UnitFactor::new(single_id(id).unwrap_or(id), *n, Span::default());
             if let Some((count, _)) = id.split_once(' ')
                 && let Ok(value) = count.parse()
             {
@@ -318,14 +318,6 @@ impl<'a> Render<'a> {
             Precision::Quantity
         }
     }
-    fn full_name(&self, expr: &[Factor], value: &Fraction) -> String {
-        self.engine.parser.print_unit(
-            &printed_factors(expr),
-            UnitPlace::After(Some(value)),
-            &self.request.locale,
-            &self.engine.shown,
-        )
-    }
     pub(crate) fn lengths(&self, answer: &mut Answer, units: &[Expression]) {
         let mut notes = vec![];
         for (name, _) in units.iter().flatten() {
@@ -388,9 +380,6 @@ impl<'a> Render<'a> {
             a.exact(value, self.tree, unit, &symbol);
         }
         a.copy(Way::WithUnits, amount(&n.plain, &symbol));
-        if !unit.is_empty() {
-            a.copy(Way::WithNames, n.plain + &self.full_name(unit, &n.value));
-        }
         a.formatted();
         a.precision(&self.numbers, value, &n.value);
         self.lengths(&mut a, &[unit.to_vec()]);
@@ -441,14 +430,14 @@ impl<'a> Render<'a> {
                     .unit_text(&self.engine.shown, u, UnitPlace::After(None), true)
                     .contains(['·', '/'])
         });
-        let named_sep = if simple { " " } else { " + " };
+        let default_sep = if simple { " " } else { " + " };
         let joined = style.as_ref().is_some_and(|s| s.joined);
         let sep = if joined {
             ""
         } else if style.is_some() {
             " "
         } else {
-            named_sep
+            default_sep
         };
         let start = |sep: &str| {
             if row.negative && sep.contains('+') && units.len() > 1 {
@@ -459,7 +448,6 @@ impl<'a> Render<'a> {
         };
         let mut printed = start(sep).replace('-', "−");
         let mut plain = start(sep).to_owned();
-        let mut named = start(named_sep).to_owned();
         let mut rounded = row.rounded;
         for (i, part) in row.parts.iter().enumerate() {
             let n = self.numbers.write(&part.value, Precision::Quantity, None);
@@ -479,16 +467,12 @@ impl<'a> Render<'a> {
             if i != 0 {
                 printed.push_str(sep);
                 plain.push_str(sep);
-                named.push_str(named_sep);
             }
             let offset = printed.encode_utf16().count();
             let negative = i == 0 && row.negative;
             if negative && start(sep).is_empty() {
                 printed.push('−');
                 plain.push('-');
-            }
-            if negative && start(named_sep).is_empty() {
-                named.push('-');
             }
             printed.push_str(&n.text);
             a.numbers.push(Span {
@@ -503,8 +487,6 @@ impl<'a> Render<'a> {
             printed.push_str(&suffix);
             plain.push_str(&n.plain);
             plain.push_str(&suffix);
-            named.push_str(&n.plain);
-            named.push_str(&self.full_name(&part.unit, &n.value));
             if let Some(scalar) = only {
                 rounded = scalar.rounded(&n.value);
                 a.rounded_at = rounded.then_some(0);
@@ -522,14 +504,10 @@ impl<'a> Render<'a> {
             printed.push(')');
             plain.push(')');
         }
-        if !start(named_sep).is_empty() {
-            named.push(')');
-        }
         a.number.clone_from(&printed);
         a.text = printed;
         a.rounded_at = rounded.then_some(0);
         a.copy(Way::WithUnits, plain);
-        a.copy(Way::WithNames, named);
         a.formatted();
         self.lengths(&mut a, &units);
         a

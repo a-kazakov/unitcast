@@ -126,7 +126,6 @@ pub enum Way {
     Number,
     Exact,
     WithUnits,
-    WithNames,
     Formatted,
     Iso,
     IsoUtc,

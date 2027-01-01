@@ -206,26 +206,6 @@ impl Parser {
         }
         writer.line
     }
-    pub fn print_unit(
-        &self,
-        list: &[UnitFactor],
-        place: UnitPlace<'_>,
-        locale: &LocaleData,
-        words: &dyn PrintedWords,
-    ) -> String {
-        let mut writer = Writer {
-            parser: self,
-            words,
-            locale,
-            line: ParsedLine::default(),
-            pos: 0,
-        };
-        if list.iter().any(|f| f.exponent > 0) {
-            writer.put(" ")
-        }
-        writer.units(list, place, false, false, false);
-        writer.line.text
-    }
 }
 impl Writer<'_> {
     fn put(&mut self, text: &str) {

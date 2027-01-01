@@ -40,7 +40,7 @@ class ShownAnswer(
 }
 
 class AnswerCopy(val way: Way, val text: String, val shown: String = text, val digits: Int = 0) {
-    enum class Way { Number, Exact, WithUnits, WithNames, Formatted, Iso, IsoUtc, Unix, Decimals, Precise }
+    enum class Way { Number, Exact, WithUnits, Formatted, Iso, IsoUtc, Unix, Decimals, Precise }
 }
 
 sealed interface Response {
