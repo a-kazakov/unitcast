@@ -41,7 +41,7 @@ impl Analysis<'_> {
         let large = *large;
         let first = parser.search(q, sentence, large);
         if first.is_err()
-            && sentence.terms.len() < split.len()
+            && (sentence.terms.len() < split.len() || sentence.compound)
             && let Ok(short) = parser.prepare(q, split, true)
             && let Ok(parsed) = parser.search(q, &short, large)
         {
@@ -151,7 +151,12 @@ impl Parser {
                 let index = *group.first().ok_or(large)?;
                 let a = term.options.get(index).ok_or(large)?;
                 if let Some(chosen) = slot.pick {
-                    forced &= chosen == index;
+                    forced &= chosen == index
+                        || a.reading.is_some()
+                            && term
+                                .options
+                                .get(chosen)
+                                .is_some_and(|o| o.reading == a.reading);
                     languages.extend(a.languages.iter().cloned());
                 } else {
                     cost = cost.saturating_add(a.cost);
@@ -281,6 +286,25 @@ impl Diagnosis {
         use Reason::*;
         let end = reader.words.last().map_or(0, |w| w.token.span.end);
         let mut complete = reader.at >= reader.words.len() || error.span.end >= end;
+        // A clock followed by an interval endpoint or a destination
+        // is complete even when it gives an impossible time of day.
+        if error.reason == InvalidNumber
+            && error
+                .span
+                .text(&reader.query.text)
+                .is_some_and(|s| s.contains(':'))
+            && reader.has(|p| {
+                matches!(
+                    p,
+                    Production::Target | Production::RangeMiddle | Production::RangeStartSuffix
+                )
+            })
+            && reader
+                .get(1)
+                .is_some_and(|w| w.alt.zone.is_some() || w.token.value().is_some())
+        {
+            complete = true;
+        }
         if error.reason == Syntax
             && let Some((word, tail)) = reader
                 .words
@@ -331,7 +355,10 @@ impl Diagnosis {
         {
             error = ParseError {
                 span: next.token.span,
-                reason: if matches!(
+                reason: if next.alt.zone.is_some() {
+                    // Outside a zone position a place alone is unknown.
+                    UnknownWord
+                } else if matches!(
                     next.token.kind,
                     TokenKind::Number(_) | TokenKind::Fraction(..)
                 ) || next.token.text == "("
@@ -670,7 +697,15 @@ impl Term {
                 }
                 match (selected, r) {
                     (Reading::Word(_), Reading::Unit(_))
-                        if !option.languages.is_disjoint(&word_languages) =>
+                        if option.languages.is_subset(&word_languages)
+                            || option
+                                .unit
+                                .and_then(|i| parser.data.spellings.get(i))
+                                .is_some_and(|s| s.text != self.token.text)
+                                && self.options.iter().any(|o| {
+                                    o.reading.as_ref() == Some(selected)
+                                        && o.has(|role| matches!(role, Production::Target))
+                                }) =>
                     {
                         continue;
                     }

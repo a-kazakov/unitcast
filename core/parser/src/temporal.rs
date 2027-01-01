@@ -119,6 +119,9 @@ impl Reader<'_> {
             self.step();
             if let RelativePrefix(after) = role {
                 let value = if self.unit().is_some() && self.get(1).is_none() {
+                    if self.converts(word.token) {
+                        return Err(self.failure(Reason::Syntax));
+                    }
                     self.implied_one()?
                 } else {
                     self.expression(SUM)?
@@ -155,8 +158,12 @@ impl Reader<'_> {
             if self.has(|p| matches!(p, ZoneLast | Infix(..))) {
                 self.step()
             }
-            if let Some(mut v) = self.clock_value(false)?
-                && let Expr::Time(_, ref mut place) = v.node.kind
+            if let Some(mut v) = self.clock_value(true).map_err(|mut e| {
+                if e.reason == Reason::InvalidNumber {
+                    e.span = start.union(e.span);
+                }
+                e
+            })? && let Expr::Time(_, ref mut place) = v.node.kind
             {
                 if let Some(target) = place.replace(zone) {
                     if self.has(|r| matches!(r, CurrentMoment)) {

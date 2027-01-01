@@ -29,6 +29,7 @@ pub(crate) struct Term {
 }
 pub(crate) struct Sentence {
     pub terms: Vec<Term>,
+    pub compound: bool,
     pub language_count: usize,
 }
 struct Phrase {
@@ -166,6 +167,7 @@ impl Parser {
             reason: Reason::TooComplex,
         };
         let mut phrases = Vec::new();
+        let mut compound = false;
         let languages = &self.active_languages;
         let mut rest = tokens;
         while let Some(first) = rest.first() {
@@ -196,9 +198,16 @@ impl Parser {
             if numbered || calendar || matches!(first.kind, TokenKind::Word | TokenKind::Sign) {
                 let limit = if short {
                     if rest.get(1).is_some_and(|t| {
-                        !t.space
-                            && (matches!(t.text.as_str(), "'" | "’" | "-")
-                                || first.text == "-" && !first.space && t.kind == TokenKind::Word)
+                        self.joins_units(&folded_key(&first.text))
+                            && t.space
+                            && phrases
+                                .last()
+                                .is_some_and(|p: &Phrase| p.token.value().is_some())
+                            || !t.space
+                                && (matches!(t.text.as_str(), "'" | "’" | "-")
+                                    || first.text == "-"
+                                        && !first.space
+                                        && t.kind == TokenKind::Word)
                     }) {
                         2
                     } else {
@@ -379,7 +388,8 @@ impl Parser {
                         {
                             continue;
                         }
-                        if n > 1
+                        if !short
+                            && n > 1
                             && found.is_empty()
                             && !self.words.contains_key(&folded)
                             && group.get(1).is_some_and(|w| w.space)
@@ -387,13 +397,22 @@ impl Parser {
                                 .last()
                                 .is_some_and(|p| p.token.value().is_none() || phrases.len() > 1)
                             && self.words.get(&folded_key(&first.text)).is_some_and(|w| {
-                                w.iter()
-                                    .any(|x| matches!(x.sense, Sense::Role(Production::Target, _)))
+                                w.iter().any(|x| {
+                                    matches!(x.sense, Sense::Role(Production::Target, _))
+                                        && (x.lang == Some(0)
+                                            || !phrases
+                                                .last()
+                                                .is_some_and(|p| p.token.value().is_some())
+                                            || !self.entries(&folded).any(|(_, u)| {
+                                                u.language.as_ref() == languages.first()
+                                            }))
+                                })
                             })
                             && group.get(1..).is_some_and(|tail| {
                                 self.entries(&folded_key(&key(tail))).next().is_some()
                             })
                         {
+                            compound = true;
                             continue;
                         }
                         if n > 1
@@ -457,8 +476,6 @@ impl Parser {
                 }
                 if let Some(language) = word.lang.and_then(|index| languages.get(index)) {
                     codes.insert(language.clone());
-                } else if languages.len() > 1 {
-                    codes.extend(languages.iter().cloned());
                 }
             }
             if codes.is_empty() && !zones.is_empty() {
@@ -509,6 +526,10 @@ impl Parser {
             if phrase.languages.len() > 1 || local_zone {
                 for other in &phrases {
                     if other.token.kind != TokenKind::Word
+                        || self
+                            .words
+                            .get(&folded_key(&other.token.text))
+                            .is_some_and(|words| words.iter().any(|w| w.lang.is_none()))
                         || other.token.span == phrase.token.span
                         || !local_zone && phrase.languages.is_subset(&other.languages)
                     {
@@ -723,6 +744,7 @@ impl Parser {
         disambiguate_connectors(&mut terms);
         Ok(Sentence {
             terms,
+            compound,
             language_count: languages.len(),
         })
     }
@@ -966,6 +988,13 @@ impl Parser {
                 ));
             }
         }
+        // A shared mathematical name can participate in the grammar of
+        // any language. It does not create a choice between languages.
+        for (_, alt) in out.iter_mut().skip(unit_count) {
+            if alt.languages.is_empty() {
+                alt.reading = None;
+            }
+        }
         // A unit and an operator of one language are two grammatical uses,
         // not two entries in the user's reading menu.
         if choose_words.len() == 1 && (p.languages.len() < 2 || unit_count == 0) {
@@ -996,7 +1025,15 @@ impl Parser {
             }
         }
         let best = out.iter().map(|(points, _)| *points).fold(0f64, f64::max);
+        let best_scale = out
+            .iter()
+            .filter(|(_, o)| o.uses.iter().any(|s| matches!(s, Sense::Scale(_))))
+            .map(|(points, _)| *points)
+            .fold(0f64, f64::max);
         for (points, alt) in &mut out {
+            if *points < best_scale && alt.uses.iter().any(|s| matches!(s, Sense::Scale(_))) {
+                alt.cost = alt.cost.saturating_add(100_000);
+            }
             let ratio = best / points.max(f64::MIN_POSITIVE);
             let other = prior / points.max(f64::MIN_POSITIVE);
             let mut cost = if alt.reading.is_some() {

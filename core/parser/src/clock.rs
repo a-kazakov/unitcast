@@ -323,6 +323,28 @@ impl Reader<'_> {
                 n.unwrap_or_default()
             }
         } else if let Some(n) = self.small_integer().or_else(|| self.whole_at(0)) {
+            // Long initial fields occur only in elapsed durations.
+            // A bare hour has at most two digits and, optionally, two
+            // digits for the minute after the separator.
+            let with_colon = self.get(1).is_some_and(|w| w.token.text == ":");
+            if let Some(token) = self.token().filter(|t| t.value().is_some()) {
+                let digits = &token.text;
+                let valid = if with_colon {
+                    digits.len() <= 6 && digits.bytes().all(|b| b.is_ascii_digit())
+                } else {
+                    let (hour, minute) = digits
+                        .split_once('.')
+                        .map_or((digits.as_str(), None), |(h, m)| (h, Some(m)));
+                    (1..=2).contains(&hour.len())
+                        && hour.bytes().all(|b| b.is_ascii_digit())
+                        && minute
+                            .is_none_or(|m| m.len() == 2 && m.bytes().all(|b| b.is_ascii_digit()))
+                };
+                if !valid {
+                    self.at = saved;
+                    return Ok(None);
+                }
+            }
             if let Some((_, digits)) = self.token().and_then(|t| t.text.split_once('.')) {
                 minute = digits.parse().unwrap_or_default()
             }
@@ -441,7 +463,10 @@ impl Reader<'_> {
             && !self.has(|r| matches!(r, TargetForm))
             && self.unit().is_some_and(|s| self.starts_with_duration(s));
         let interval = self.range_start || self.has(|r| matches!(r, RangeStartSuffix));
-        if minute >= 60 || second >= 60 || interval && hour >= 24 {
+        let destination = self.get(1).is_some_and(|w| w.alt.zone.is_some())
+            && (self.has(|p| matches!(p, Production::Target | ZoneFirst))
+                || self.token().is_some_and(|w| self.converts(w)));
+        if minute >= 60 || second >= 60 || (interval || destination) && hour >= 24 {
             return Err(error(
                 Reason::InvalidNumber,
                 if stated {

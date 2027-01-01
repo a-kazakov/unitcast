@@ -62,4 +62,7 @@ tomorrow 15:00 now in far away	Dudeka 30, 2026, 3:00 late home → far away
 12345 late	Syntax: late
 12345:00	12,345 zorklets
 5 + far away now	UnknownWord: far away
-1700000000 in far away	UnknownWord: far away
+5 + now far away	UnknownWord: far away
+1700000000 in far away	IncompatibleUnits: 1700000000 in far away
+far away 12345:00	InvalidNumber: far away 12345:00
+12345:00 in far away	InvalidNumber: 12345:00

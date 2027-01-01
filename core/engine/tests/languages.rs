@@ -340,6 +340,7 @@ fn a_second_language_keeps_the_first_languages_reading_when_both_fit() {
     let first = engine(&["en"], "en");
     let mut failed = Vec::new();
     for (other, text) in [
+        ("id", "60 m h"),
         ("de", "8oz/2 in g"),
         ("ro", "pi/2 in deg"),
         ("id", "100M INR"),
@@ -392,4 +393,22 @@ fn a_written_denomination_or_rate_restricts_source_menus() {
             a.menus
         );
     }
+}
+
+#[test]
+fn language_choices_distinguish_words_from_shared_formulas() {
+    let e = engine(&["en", "am"], "en");
+    let r = request("en");
+    for text in ["50 lb - 2 * 3.5 kg in lb", "sh(1)"] {
+        assert!(e.answer(text, &r).menus.is_empty(), "{text}");
+    }
+    for text in ["one hundred and five * 2", "10 km / 4 in miles"] {
+        assert_eq!(e.answer(text, &r).menus.len(), 1, "{text}");
+    }
+    assert_eq!(e.answer("th(0.5)", &r).languages, ["en"]);
+    let other = engine(&["am", "en"], "en");
+    assert_eq!(
+        other.answer("3 kg * 4 in lb", &r).answers[0].text,
+        "12 kg·in·lbf"
+    );
 }

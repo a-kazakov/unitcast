@@ -310,6 +310,16 @@ fn a_capitalized_zone_after_a_clock_takes_precedence_over_weekday_initials() {
 }
 
 #[test]
+fn a_number_without_an_epoch_cannot_be_converted_to_a_known_zone() {
+    for active in [["es", "en"], ["en", "es"]] {
+        let result = engine(&active, "en").answer("1700000000 in UTC", &request(active[0]));
+        let error = result.error.unwrap();
+        assert_eq!(error.reason, unitcast::Reason::IncompatibleUnits);
+        assert_eq!((error.span.start, error.span.end), (0, 17));
+    }
+}
+
+#[test]
 fn range_markers_can_also_be_places_and_weekday_abbreviations() {
     let e = engine(&["en", "af"], "en");
     assert_eq!(
