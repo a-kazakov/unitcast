@@ -1,0 +1,34 @@
+# Engine regression tests
+
+Run `cargo test --locked --workspace` here. These lists map the Kotlin suites to
+their current checks. The grammar tests use an invented catalog. Integration
+tests under `engine/tests` use the same text tables as the application.
+
+- [Grammar and word rules](parser/TESTS.md)
+- [Tables and vocabulary](catalog/TESTS.md)
+- [Numbers](number/TESTS.md), [evaluation](evaluator/TESTS.md) and [conversion](converter/TESTS.md)
+- [Answers](engine/tests/ENGINE.md), [values](engine/tests/VALUES.md),
+  [names](engine/tests/NAMES.md) and [copying](engine/tests/COPIES.md)
+- [Module boundaries](architecture/TESTS.md)
+
+## Cross-module checks
+
+Paths in this table are relative to `engine/tests` unless otherwise indicated.
+
+| Former suite | Current check |
+| --- | --- |
+| AlternativesTest | `examples.rs` checks every convertible unit with peers and the order of other answers. |
+| BoundsTest | `meaning.rs` checks parsing, printing and UTF-16 limits. `support/growth.rs` measures allocations and stack limits. |
+| CombinedAnswersTest | `support/combined.rs` lists, requests, retypes and prefers each set of units and checks order through the first combined answer. |
+| CorpusTest | `corpus.rs` checks the shared rows, disputes and both clock formats. `meaning.rs` checks printed trees and meanings. |
+| NextToEnglishTest | `corpus.rs` checks English beside every other language. |
+| OtherReadingsTest | `support/readings.rs` compares each change of reading against a fresh parse. |
+| MemoTest | `support/readings.rs` checks unchanged, single and simultaneous choices including overlapping unit names. An Analysis reuses all tokens and lexical alternatives. Search results are local to a choice, so there is no dependency chain to invalidate. `support/growth.rs` checks the work bound. |
+| ProductsTest | `examples.rs` checks preferred products, arbitrary zero and electric charge. |
+| SpecExamplesTest | `examples.rs` checks ordered answers and multiple targets. |
+| WordOfTwoLanguagesTest | `languages.rs` checks language order, usage, local readings, competing words and suffixes. |
+| WordSoupTest | `meaning.rs` checks random words, expressions and dates through printing and reparsing. |
+| YearsAndMonthsTest | `examples.rs` checks month and year lengths in dates, prices, menus and targets. |
+| RatesTextTest | `rates.rs` checks the rate table format. |
+| RatesStoreTest | Android keeps the persistence and offline fallback tests in `:rates`. |
+| MainTest | `replay/tests/requests.rs` checks streamed requests, fixed context, answer order and error spans. |

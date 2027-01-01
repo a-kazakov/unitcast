@@ -101,3 +101,30 @@ fn choices_in_corpus_and_language_rows() {
         }
     }
 }
+
+#[test]
+fn repeated_reads_and_choices_keep_overlapping_names_independent() {
+    let w = World::new(&["en", "de"]);
+    for text in ["5 fl oz + 2 oz", "1 pound + 2 oz", "1 US gallon + 1 pint"] {
+        let q = w.query(text);
+        let prepared = w.p.analyze(&q).unwrap();
+        let original = prepared.read();
+        assert_eq!(original, prepared.with_choices(vec![]), "{text}");
+        let tree = original.unwrap();
+        for word in tree.ambiguous_words {
+            for reading in word.options {
+                let mut changed = q.clone();
+                changed.choices.push(ReadingChoice {
+                    span: word.span,
+                    reading,
+                });
+                assert_eq!(
+                    prepared.with_choices(changed.choices.clone()),
+                    w.p.parse(&changed),
+                    "{text}"
+                );
+                assert_eq!(prepared.read(), w.p.parse(&q), "{text}");
+            }
+        }
+    }
+}
