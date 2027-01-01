@@ -4,8 +4,14 @@ set -euo pipefail
 sudo chgrp "$(id -gn)" /dev/kvm
 image='system-images;android-36;google_apis;x86_64'
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
-"$tools/sdkmanager" --install emulator "$image"
-echo no | "$tools/avdmanager" create avd --name unitcast --package "$image"
+"$tools/sdkmanager" --install platform-tools emulator "$image"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
+export ANDROID_USER_HOME="$HOME/.android"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+adb start-server
+"$tools/avdmanager" create avd --name unitcast --package "$image" --path "$ANDROID_AVD_HOME/unitcast.avd" <<< no
+"$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx unitcast
 "$ANDROID_HOME/emulator/emulator" -avd unitcast -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect &
 timeout 180 adb wait-for-device
 timeout 180 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
