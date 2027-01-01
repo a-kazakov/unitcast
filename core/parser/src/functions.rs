@@ -297,7 +297,6 @@ impl Reader<'_> {
             }
         }
         let mut angle = None;
-        let mut units = vec![];
         let first = args.first().ok_or_else(|| incompatible(span))?;
         let shape = match function {
             SquareRoot | CubeRoot | Power | AnyRoot => {
@@ -340,7 +339,6 @@ impl Reader<'_> {
                         .find(|a| a.kind() != Kind::Angle)
                         .unwrap_or(first)
                 };
-                units = v.units.clone();
                 if function == Variance && !v.plain() {
                     v.shape.raised(&integer(2))
                 } else {
@@ -362,13 +360,12 @@ impl Reader<'_> {
         };
         let weight = args.iter().map(|a| a.weight).sum();
         let height = args.iter().map(|a| a.height).max().unwrap_or_default();
-        let mut v = Value::new(
+        let v = Value::new(
             Expr::Call(function, args.into_iter().map(|v| *v.node).collect(), angle),
             span,
             shape,
         )
         .sized(height, weight)?;
-        v.units = units;
         Ok(v)
     }
 }

@@ -287,7 +287,7 @@ impl Sequence {
         }
         (sequence.joins.len() >= 2).then_some(sequence)
     }
-    fn resolve(self, reader: &mut Reader<'_>) -> Option<Value> {
+    fn resolve(self, reader: &mut Reader<'_>) -> Option<Candidate> {
         let mut readings = Readings::new();
         for (begin, value) in self.factors.into_iter().rev() {
             let mut current = Endings::new();
@@ -324,11 +324,35 @@ impl Sequence {
             .remove(&self.joins.len())?
             .into_iter()
             .min_by_key(|c| c.cost)
-            .map(|c| Rc::unwrap_or_clone(c.value))
     }
 }
 
-impl Reader<'_> {
+impl<'a> Reader<'a> {
+    // A reversed rate can end in a number in the input but in the
+    // original price in the formula. Only the latter takes a target.
+    fn final_rate_target(&self, prior: &Candidate) -> Option<(Reader<'a>, Value)> {
+        let [.., join, number, target] = self.words.as_slice() else {
+            return None;
+        };
+        target.alt.unit?;
+        number.token.value()?;
+        if !target.space || !(join.token.text == "/" || join.alt.has(|p| matches!(p, Infix(..)))) {
+            return None;
+        }
+        let mut other = Reader::new(self.parser, self.query, self.words.clone());
+        other.probing_rate = true;
+        other.group_target = Some(self.words.len().saturating_sub(1));
+        let candidate = Sequence::read(&mut other)?.resolve(&mut other)?;
+        if other.word().is_none() {
+            return None;
+        }
+        let value = other
+            .target(Rc::unwrap_or_clone(candidate.value), false)
+            .ok()?;
+        let cost = candidate.cost.saturating_add(other.penalty.max(0) as u32);
+        (other.word().is_none() && cost < prior.cost.saturating_add(16_000))
+            .then_some((other, value))
+    }
     pub(super) fn rate_chain(&mut self) -> Option<Value> {
         if self.words.len() > 48
             || !self.words.iter().any(|w| {
@@ -347,7 +371,18 @@ impl Reader<'_> {
         let mut reader = Reader::new(self.parser, self.query, self.words.clone());
         reader.probing_rate = true;
         let sequence = Sequence::read(&mut reader)?;
-        let mut value = sequence.resolve(&mut reader)?;
+        let candidate = sequence.resolve(&mut reader)?;
+        if reader.word().is_none()
+            && candidate.priority != Priority::Direct
+            && self.default(|p| matches!(p, AdjacentTarget))
+            && let Some((other, converted)) = self.final_rate_target(&candidate)
+        {
+            self.literal_units = other.literal_units;
+            self.angles = other.angles;
+            self.penalty = other.penalty;
+            return Some(converted);
+        }
+        let mut value = Rc::unwrap_or_clone(candidate.value);
         if reader.word().is_some() {
             value = reader.target(value, false).ok()?;
             // Prefer an exact target on the established rate to a

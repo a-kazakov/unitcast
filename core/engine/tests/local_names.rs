@@ -874,3 +874,31 @@ fn a_compound_name_keeps_a_compound_target() {
     let a = engine(&["en"], "en").answer("-40 / in lbf N·m⁻¹", &request("en"));
     assert_eq!(a.parsed.unwrap().text, "−40/inch-pound → newton-meter^-1");
 }
+
+#[test]
+fn a_reversed_price_can_end_in_the_requested_time_unit() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (text, expected) in [
+        (
+            "5 usd/mo in 20 eur for 2 mo",
+            "20 EUR ÷ 2 ÷ 5 USD/30 days → months (30 days)",
+        ),
+        (
+            "5 usd/mo in 5 usd/mo over (1 month + 3 days) / 1.5 years",
+            "5 USD/30 days × (30 days + 3 days) ÷ 1.5 ÷ 5 USD/30 days → years (365 days)",
+        ),
+    ] {
+        assert_eq!(e.answer(text, &r).parsed.unwrap().text, expected);
+    }
+}
+
+#[test]
+fn an_argument_unit_does_not_become_a_denominator_after_rounding() {
+    let e = engine(&["en"], "en");
+    let a = e.answer(
+        "10 cun in chi in round(atan(1)/pi * 180°) ft",
+        &request("en"),
+    );
+    assert_eq!(a.answers[0].key.as_deref(), Some("foot"));
+}
