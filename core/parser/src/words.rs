@@ -188,21 +188,27 @@ impl Parser {
             }
         }
         let [first, next] = group else { return false };
-        // A zone suffix may also start a question. Keep it with
-        // the zone before a destination or a second clock.
+        if previous.is_none() || self.joins_units(key) {
+            return false;
+        }
+        let numbered = following.is_some_and(|t| t.value().is_some());
         if next.space
             && previous.is_some_and(|p| !p.zones.is_empty())
-            && has(&first.text, |r| matches!(r, Production::ZoneLast))
-            && has(&next.text, |r| {
-                matches!(r, Production::Target | Production::RangeMiddle)
-            })
+            && has(&first.text, |p| matches!(p, ZoneLast))
         {
-            return true;
+            // A complete zone suffix belongs to the place. Otherwise
+            // the second word can introduce a destination or endpoint.
+            if self.role_in(key, |p| matches!(p, ZoneLast)) {
+                return false;
+            }
+            if !numbered && has(&next.text, |p| matches!(p, Target))
+                || self.role_in(key, |p| matches!(p, RangeMiddle))
+                    && has(&next.text, |p| matches!(p, RangeMiddle))
+            {
+                return true;
+            }
         }
-        if previous.is_none()
-            || self.joins_units(key)
-            || following.is_some_and(|t| t.value().is_some())
-        {
+        if numbered {
             return false;
         }
         if !next.space {
