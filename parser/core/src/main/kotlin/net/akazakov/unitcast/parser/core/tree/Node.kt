@@ -61,6 +61,10 @@ public data class Quantity(val magnitude: Node, val unit: UnitExpression, overri
 /** Whether this is a number that is only divided by units, as in `5/unit`. */
 internal val Node.isNumberPerUnit: Boolean get() = this is Quantity && unit.factors.all { it.exponent < 0 }
 
+/** The same where the first unit is written as its length. After a product, `/(12 bloops)` divides all of it. */
+internal val Node.isNumberPerLength: Boolean
+    get() = this is Quantity && isNumberPerUnit && unit.factors.first().unit.statedLength?.isWholeName == true
+
 /** Whether this is one of a unit whose name is only a length, such as the `12 bloops` that make a zork. */
 internal val Quantity.isLength: Boolean
     get() = unit.factors.singleOrNull()?.takeIf { it.exponent == 1 }?.unit?.statedLength?.isWholeName == true

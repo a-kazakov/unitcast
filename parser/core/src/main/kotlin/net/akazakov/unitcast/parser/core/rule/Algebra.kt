@@ -204,9 +204,12 @@ private fun quantityOf(number: Node, unit: WrittenUnit): Outcome {
     return Outcome.Accepted(Operand(Quantity(total, unit.expression, span), unit.type))
 }
 
-/** This unit over what the [value] has below the line, if it measures what the value has above the line. */
+/**
+ * This unit over what the [value] has below the line, if it measures what the value has above the line. A multiple such
+ * as 30 blips stands at the end, where its number belongs to nothing else.
+ */
 private fun UnitExpression.over(value: Operand): UnitExpression {
-    val quotient = UnitExpression(factors + value.node.divisors())
+    val quotient = UnitExpression((factors + value.node.divisors()).sortedBy { !it.unit.isSingle })
     val isAbove = factors.all { it.exponent > 0 } &&
         valueType().dimension == value.type.numerators.fold(Dimension.None, Dimension::times)
     return if (isAbove && quotient.valueType().dimension == value.type.dimension) quotient else this

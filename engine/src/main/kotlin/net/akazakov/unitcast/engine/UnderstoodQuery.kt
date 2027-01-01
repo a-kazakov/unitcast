@@ -92,7 +92,8 @@ internal class UnderstoodQuery(
         if (target != null) return tree.copy(target = target)
         val source = sourceWords.map { ReadingChoice(it.span, it.selected) }
         val other = parsed.treeWith(source + readings) as? Convert
-        return other?.takeIf { it.value.hasSameMeaningAs(tree.value) }
+        // Tomorrow begins at another moment in each place.
+        return other?.takeIf { it.target is Target.Day || it.value.hasSameMeaningAs(tree.value) }
     }
 
     /** The meanings that a [word] of the target has as an answer, the one that the query has now first. */

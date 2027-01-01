@@ -94,17 +94,21 @@ private fun String.wordsAt(index: Int): List<String> = operatorWords.matchAt(thi
 private val operatorWords = Regex("""[\p{L}\p{M}]+(?: [\p{L}\p{M}]+){0,2}""")
 
 /**
- * Whether an operator stands at [index], with the character [before] it. The sign of the next value is none, nor is the
- * slash in a fraction, which has a digit on both sides, or the colon in a time.
+ * Whether an operator stands at [index], with the character [before] it. The sign of the next value is none, nor are
+ * the slash in a fraction or in a unit, the colon in a time, and the hyphen in a word.
  */
 private fun String.isSignAt(index: Int, before: Char): Boolean {
-    val isSpaced = getOrNull(index + 1)?.isWhitespace() == true
+    val next = getOrElse(index + 1) { ' ' }
+    val isSpaced = next.isWhitespace()
     val isAfterSpace = index > 0 && this[index - 1].isWhitespace()
     return when (plainSign(this[index])) {
         '*' -> true
-        '/' -> isSpaced || isAfterSpace || before == ')'
+        '/' -> isSpaced || isAfterSpace || next == '(' || (next.isDigit() && !before.isDigit())
         ':' -> isSpaced && isAfterSpace
-        '+', '-' -> !before.isSeparator() && (isSpaced || before.isDigit() || before == ')')
+        '+', '-' -> before !in BEFORE_SIGNS && (isSpaced || !before.isLetter())
         else -> false
     }
 }
+
+/** What follows one of these is a value with its sign. */
+private const val BEFORE_SIGNS = ",;(^"

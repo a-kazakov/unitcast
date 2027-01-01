@@ -156,14 +156,13 @@ public object ShareRule : ContextRule {
 
 /**
  * Whether this is a part of one, maybe a negative one, that the text says in words, with a sign of its own or as a
- * fraction of two numbers. What is calculated in another way is a number.
+ * fraction such as `1/2`. None of them has digits of its own in the tree, but the numbers of a division do.
  */
 private fun Operand.isWrittenPart(): Boolean {
-    val number = node.withoutSign()
+    val number = generateSequence(node) { (it as? Negate)?.operand }.last()
     val isFraction = number is Binary && number.operator == Operator.Divide &&
-        number.left.withoutSign() is NumberLiteral && number.right is NumberLiteral
-    val isWord = number is NumberLiteral && number.written == null
-    return (isFraction || isWord) && number.isBelowOne()
+        number.left.hasNoDigits && number.right.hasNoDigits
+    return (isFraction || number.hasNoDigits) && number.isBelowOne()
 }
 
-private fun Node.withoutSign(): Node = generateSequence(this) { (it as? Negate)?.operand }.last()
+private val Node.hasNoDigits: Boolean get() = this is NumberLiteral && written == null

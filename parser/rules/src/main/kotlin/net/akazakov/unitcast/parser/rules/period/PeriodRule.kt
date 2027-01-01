@@ -24,7 +24,8 @@ import java.time.YearMonth
  *
  * The whole query, or all that stands in parentheses, is a unit of duration, one of the words and a period:
  * `zorks in 2028`, `zorks in Sepa 2028`, also with a question for the number before it. With the question, the period
- * may also stand first: `2028 how-many zorks`.
+ * may also stand first: `2028 how-many zorks`. Only a conversion may follow, whose unit takes the place of the first
+ * one.
  * A word that has both the question and the unit in it, role `how-many-unit`, asks the same behind a period.
  *
  * A period is a year of four digits, perhaps with `era` behind it or a unit of duration before it, or a month with or
@@ -34,6 +35,7 @@ import java.time.YearMonth
 public object PeriodRule : ContextRule {
     private val within = WordRole("in")
     private val of = WordRole("of")
+    private val to = WordRole("to")
     private val era = WordRole("era")
     private val howManyUnits = WordRole("how-many-unit")
     private val years = 1000..9999
@@ -41,7 +43,7 @@ public object PeriodRule : ContextRule {
 
     override val id: String = "period"
 
-    override val parts: List<RulePart> = listOf(LiteralPart(setOf(within, of, era, howMany, howManyUnits), ::read))
+    override val parts: List<RulePart> = listOf(LiteralPart(setOf(within, of, to, era, howMany, howManyUnits), ::read))
 
     /** Two days, of which the last one is not in the period any more. */
     private class Period(val start: LocalDate, val end: LocalDate)
@@ -70,16 +72,22 @@ public object PeriodRule : ContextRule {
 
     private fun LiteralScope.wordAt(index: Int): Int? = (roleAt(index, within) ?: roleAt(index, of))?.end
 
-    /** The [period] in the [unit], if the query or the parentheses around it end at [end] and the unit measures it. */
+    /** Whether a word and a unit at [index] convert what stands before them. */
+    private fun LiteralScope.isConverted(index: Int): Boolean =
+        (roleAt(index, within) ?: roleAt(index, to))?.let { unitsAt(it.end).isNotEmpty() } == true
+
+    /** The [period] in the [unit], if nothing but a conversion goes on at [end] and the unit measures it. */
     private fun LiteralScope.length(period: WordMatch<Period>, unit: ScopeMatch<WrittenUnit>, end: Int): LiteralMatch? {
         val moments = context.moments
         val span = span(start, end)
         val (first, last) = listOf(period.value.start, period.value.end)
             .map { Operand(DateValue(it, span), ValueType.Day) }
-        return unit.takeIf { token(end) is Token.End || isSymbol(end, ")") }?.toLiteral { shown ->
+        val isConverted = isConverted(end)
+        return unit.takeIf { isConverted || token(end) is Token.End || isSymbol(end, ")") }?.toLiteral { shown ->
             val target = shown.toTarget()?.takeIf { shown.type.dimension == moments.duration }
             target?.let {
-                context.algebra.subtract(last, first).then { days -> context.algebra.convert(days, it, span) }
+                val length = context.algebra.subtract(last, first)
+                if (isConverted) length else length.then { days -> context.algebra.convert(days, it, span) }
             }
         }?.upTo(end)
     }

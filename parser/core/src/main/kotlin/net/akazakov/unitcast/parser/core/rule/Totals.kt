@@ -50,9 +50,13 @@ public fun Algebra.totalOfEach(left: Operand, right: Operand, isAmountLast: Bool
         val amount = amountOf(left, right, isAmountLast)
         val count = if (amount === left) right else left
         val isNumber = count.isForEach && count.type.isPlain
-        if (amount == null || isNumber) null else totalOf(count, amount)
+        if (amount == null || isNumber) null else totalOf(count, amount).unlessRate(count, amount)
     }
 }
+
+/** Another meaning of a word may be what a rate on one of the sides is for, and then it goes first. */
+private fun Outcome.unlessRate(count: Operand, amount: Operand): Outcome =
+    if (count.isAnyRate || amount.isAnyRate) asFallback() else this
 
 private fun amountOf(left: Operand, right: Operand, isLast: Boolean): Operand? = when {
     left.isMoney && right.isMoney -> null
@@ -66,7 +70,7 @@ private fun amountOf(left: Operand, right: Operand, isLast: Boolean): Operand? =
 /** Whether a side of this rate is the [other] value. */
 private fun Operand.isRateWith(other: Operand): Boolean = isRateFor(other) || isRateOf(other)
 
-private val Operand.isAnyRate: Boolean get() = type.denominators.isNotEmpty() || type.impliedRate != null
+internal val Operand.isAnyRate: Boolean get() = type.denominators.isNotEmpty() || type.impliedRate != null
 
 /** Whether this is an amount of money, also one for a period or for anything else. */
 public val Operand.isMoney: Boolean get() = node.unitFactors().any { it.exponent > 0 && it.unit.standard != null }

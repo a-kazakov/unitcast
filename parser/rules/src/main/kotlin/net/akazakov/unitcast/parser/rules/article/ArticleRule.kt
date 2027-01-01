@@ -19,6 +19,7 @@ import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.cancelOrDivide
 import net.akazakov.unitcast.parser.core.rule.cancels
 import net.akazakov.unitcast.parser.core.rule.isMoney
+import net.akazakov.unitcast.parser.core.rule.isRateFor
 import net.akazakov.unitcast.parser.core.rule.totalOf
 import net.akazakov.unitcast.parser.core.rule.totalOfEach
 import net.akazakov.unitcast.parser.core.tree.Operator
@@ -30,8 +31,8 @@ import java.math.BigDecimal
  * - `article` before a unit is the number one. A name that says how many units it means needs no number at all.
  * - Both between two units divide the first by the second, like a unit after `per`.
  * - `each` before a quantity multiplies if the quantity cancels a written denominator on the left, and
- *   divides otherwise. Moments and a right side without a unit are incompatible. A price is the one for each of what
- *   is on the left, because nobody divides by it.
+ *   divides otherwise. Moments and a right side without a unit are incompatible. A rate for what is on
+ *   the left is applied, and any other price is the one for each of it, because nobody divides by a price.
  * - `each` after a value says that it is the amount for one. By itself it is this amount; multiplied by how many there
  *   are, it is the total, of the unit of the amount. The rule for `for` does the same.
  */
@@ -52,9 +53,12 @@ public object ArticleRule : ContextRule {
                 right = Level.Phrase,
                 isPossibleAt = { !it.isBeforeArticle() },
             ) { context, left, right ->
-                val isPrice = right.isMoney && !left.isMoney && left.type.kind == ValueType.Kind.Quantity
-                val isTotal = isPrice && !context.algebra.cancels(left, right)
-                if (isTotal) context.algebra.totalOf(left, right) else context.algebra.cancelOrDivide(left, right)
+                val isAmount = left.type.kind == ValueType.Kind.Quantity && !context.algebra.cancels(left, right)
+                when {
+                    isAmount && right.isRateFor(left) -> context.algebra.multiply(left, right)
+                    isAmount && right.isMoney && !left.isMoney -> context.algebra.totalOf(left, right).asFallback()
+                    else -> context.algebra.cancelOrDivide(left, right)
+                }
             },
             PostfixPart(each, PostfixLevel.Neighbour) { _, amount, _ ->
                 Outcome.Accepted(amount.forEach())
