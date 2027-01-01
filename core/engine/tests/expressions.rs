@@ -434,6 +434,7 @@ fn a_function_that_also_names_a_unit_needs_parentheses() {
         ("60 rev/sec - 10%", "54 rev/s"),
         ("30 kg/lb - 2", "29.09 kg/lb"),
         ("lb(8)", "3"),
+        ("tg 45 deg", "1"),
         ("sin -30 deg", "−0.5"),
         ("trunc -2.7", "−2"),
         ("ceiling + 3 * 4", "12"),
@@ -454,6 +455,13 @@ fn a_function_that_also_names_a_unit_needs_parentheses() {
         assert_eq!(result.error.map(|e| e.reason), Some(reason), "{query}");
     }
     assert!(reader.answer("lb 8", &r).error.is_some());
+    // The same letters name a tablespoon in Romansh.
+    let both = engine(&["en", "rm"], "en");
+    assert!(both.answer("tg 45 deg", &r).error.is_some());
+    assert_eq!(
+        both.answer("tg (45 deg)", &r).answers.first().unwrap().text,
+        "1"
+    );
 }
 
 #[test]

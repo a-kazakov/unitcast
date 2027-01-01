@@ -3344,7 +3344,7 @@
 {"id": "98-194", "domain": "functions", "query": "cos 60 deg + 1", "expect": "ok", "parsed": "cos(60 degrees) + 1", "value": "1.5", "unit": "", "note": "function"}
 {"id": "98-195", "domain": "functions", "query": "ln 10", "expect": "ok", "parsed": "ln(10)", "value": "2.30258509299405", "unit": "", "note": "function"}
 {"id": "98-196", "domain": "functions", "query": "ln e^3", "expect": "ok", "parsed": "ln(e^3)", "value": "3", "unit": "", "note": "function"}
-{"id": "98-197", "domain": "functions", "query": "tg 45 deg", "expect": "ok", "parsed": "tan(45 degrees)", "value": "1", "unit": "", "note": "function"}
+{"id": "98-197", "domain": "functions", "query": "tg (45 deg)", "expect": "ok", "parsed": "tan(45 degrees)", "value": "1", "unit": "", "note": "parentheses distinguish this alias from a Romansh unit"}
 {"id": "98-198", "domain": "functions", "query": "CTG 45°", "expect": "ok", "parsed": "cot(45 degrees)", "value": "1", "unit": "", "note": "function"}
 {"id": "98-199", "domain": "functions", "query": "sin pi / 2", "expect": "ok", "parsed": "sin(pi radians) ÷ 2", "value": "0", "unit": "", "note": "only the next operand"}
 {"id": "98-200", "domain": "functions", "query": "√16", "expect": "ok", "parsed": "sqrt(16)", "value": "4", "unit": "", "note": "function"}
