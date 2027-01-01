@@ -331,32 +331,36 @@ impl Reader<'_> {
     }
     // A relation followed by two named zones introduces the source. With
     // only a single zone it usually introduces a conversion instead.
-    fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
-        let place = if self
-            .get(1)
-            .is_some_and(|w| w.alt.has(|r| matches!(r, ZoneFirst)))
-        {
-            2usize
-        } else {
-            1
-        };
-        if self.has(|p| matches!(p, Production::Target))
-            && self.get(place).is_some_and(|w| w.alt.zone.is_some())
-            && self.get(place.saturating_add(1)).is_some_and(|w| {
-                w.alt
-                    .has(|r| matches!(r, Production::Target | CurrentMoment | ZoneLast))
-                    || w.alt.zone.is_some()
-            })
-        {
+    pub(super) fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
+        let saved = (self.at, self.penalty);
+        let introduced = self.has(|p| matches!(p, Production::Target)) && self.zone_follows();
+        if introduced {
             self.step();
-            self.penalty = self.penalty.saturating_sub(5000);
         }
         if self.has(|r| matches!(r, ZoneFirst)) && self.get(1).is_some_and(|w| w.alt.zone.is_some())
         {
             self.penalty = self.penalty.saturating_sub(5000);
         }
-
-        let zone = self.zone(iso)?;
+        let mut zone = self.zone(iso)?;
+        if introduced {
+            // Read the complete name, including a possible numeric offset,
+            // before deciding whether a second place follows.
+            let source = zone.is_some()
+                && (self.word().is_some_and(|w| {
+                    w.alt
+                        .has(|p| matches!(p, Production::Target | CurrentMoment | ZoneLast))
+                        || w.alt.zone.is_some()
+                }) || self
+                    .words
+                    .get(self.at.saturating_sub(1))
+                    .is_some_and(|w| w.alt.has(|p| matches!(p, ZoneLast))));
+            if source {
+                self.penalty = self.penalty.saturating_sub(5000);
+            } else {
+                (self.at, self.penalty) = saved;
+                zone = self.zone(iso)?;
+            }
+        }
         let mut last = self.previous();
         if zone.is_some()
             && let Some(suffix) = self.shared_zone_suffix()

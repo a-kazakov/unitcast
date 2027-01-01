@@ -400,22 +400,34 @@ impl Reader<'_> {
         }
         Ok(value)
     }
-    pub fn combine_moment(&self, mut left: Value, mut right: Value) -> Result<Value> {
-        if right.kind() == Kind::Date {
+    pub fn combine_moment(&mut self, mut left: Value, mut right: Value) -> Result<Value> {
+        let date_last = right.kind() == Kind::Date;
+        if date_last {
             if self.words.first().is_some_and(|w| w.alt.zone.is_some()) {
                 // A leading zone introduces only the clock that follows.
                 return Err(error(Reason::MissingOperator, right.span()));
             }
             std::mem::swap(&mut left, &mut right)
         }
-        let span = left.span().union(right.span());
+        let mut span = left.span().union(right.span());
         let (Expr::Date(date), Expr::Time(time, zone)) = (&left.node.kind, &right.node.kind) else {
             return Err(incompatible(span));
+        };
+        // A clock followed by its date can still have a source zone
+        // after the date. Resolve the device default only once both are read.
+        let source = if date_last && zone.is_none() {
+            let (source, end) = self.clock_zone(false)?;
+            if source.is_some() {
+                span = span.union(end);
+            }
+            source
+        } else {
+            zone.clone()
         };
         let mut result = Value::new(
             Expr::Moment(
                 date.to_datetime(*time),
-                zone.clone().unwrap_or_else(|| self.home()),
+                source.unwrap_or_else(|| self.home()),
             ),
             span,
             Shape::of(Kind::Moment),

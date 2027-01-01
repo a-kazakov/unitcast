@@ -34,6 +34,8 @@ fn source_zone_follows_the_complete_clock_and_date() {
         ("Friday 5 pm in Berlin to New York", "2027-01-08T16:00:00Z"),
         ("5 pm Friday in Berlin to New York", "2027-01-08T16:00:00Z"),
         ("5 pm Friday in Berlin", "2027-01-09T01:00:00Z"),
+        ("5 pm Friday+2 hours in UTC", "2027-01-09T03:00:00Z"),
+        ("5 pm Friday in UTC+2 to UTC", "2027-01-08T15:00:00Z"),
         ("3pm in UTC+2 to UTC", "2027-01-05T13:00:00Z"),
         ("3pm in UTC-03:30 to UTC", "2027-01-05T18:30:00Z"),
         ("3pm in UTC+2", "2027-01-05T23:00:00Z"),
@@ -46,8 +48,27 @@ fn source_zone_follows_the_complete_clock_and_date() {
             row.text,
             answer.parsed
         );
-        let printed = answer.parsed.unwrap().text;
-        assert_eq!(e.answer(&printed, &r).answers, answer.answers, "{printed}");
+        if query.ends_with("to New York") {
+            assert_eq!(row.text, "January 8, 2027, 11:00 am New York");
+        }
+        if query == "3pm in UTC+2 to UTC" {
+            assert_eq!(row.text, "January 5, 2027, 1:00 pm UTC");
+        }
+        let line = answer.parsed.unwrap();
+        if let Some((source, _)) = query.split_once(" to ")
+            && source.contains(" pm Friday")
+        {
+            assert_eq!(
+                line.segments.first().unwrap().source.text(query),
+                Some(source)
+            );
+        }
+        assert_eq!(
+            e.answer(&line.text, &r).answers,
+            answer.answers,
+            "{}",
+            line.text
+        );
     }
 }
 
