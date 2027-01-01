@@ -28,11 +28,20 @@ internal class ConversionReader(
     private val unitTargets = UnitTargetReader(state, units, parts.unitJoins, parts.conversions)
     private val unitLists = UnitListReader(state, unitTargets, parts.unitLists, endings)
 
+    /** Whether a word for a conversion or a target stands at [index]. */
+    fun followAt(index: Int): Boolean = wordsAt(index).isNotEmpty() ||
+        listOf(true, false).any { targetsAfter(index, hasQuantity = it, isAdjacent = true).isNotEmpty() }
+
+    /** The ends of the words and signs for a conversion at [index]. */
+    private fun wordsAt(index: Int): List<Int> {
+        val words = parts.conversions.mapNotNull { state.words.roleAt(index, it.role)?.end }
+        val sign = listOf(index + 1).filter { tokens.isSymbol(index, ARROW) }
+        return (words + sign).distinct()
+    }
+
     /** The value [left], which starts at [start], converted into each target that follows it. */
     fun convert(start: Int, left: Candidate): List<Candidate> {
-        val words = parts.conversions.mapNotNull { state.words.roleAt(left.end, it.role)?.end }
-        val sign = listOf(left.end + 1).filter { tokens.isSymbol(left.end, ARROW) }
-        val ends = (words + sign).distinct()
+        val ends = wordsAt(left.end)
         val named = ends.flatMap { targetsAt(it, left) }.map { converted(start, left, it) }
         // A word that converts may also name a unit. It is one if nothing follows it and the value converts to it, but
         // no other word changes its meaning for that: then the query is not finished yet. It is also one if it begins a
@@ -55,7 +64,7 @@ internal class ConversionReader(
         }
         // A unit after a number is that of the number, if its form does not say that something is converted to it.
         val isAmount = endings.endsWithNumber(left) && state.words.roleAt(left.end, inUnit) == null
-        return targetsAfter(left.end, left, isAdjacent = true)
+        return targetsAfter(left.end, left.takesParts, isAdjacent = true)
             .filterNot { it.value?.unit != null && isAmount }
             .filter { it.end >= tokens.size && it.error == null }
             .map { converted(start, value, it) }
@@ -95,16 +104,6 @@ internal class ConversionReader(
     }
 
     /**
-     * Whether this target has a unit of angles that the [value] has not: it fits always, having no dimension. Nor does
-     * anybody ask for angles for each few zorks instead of zorks.
-     */
-    private fun UnitExpression.addsAngle(value: ValueType, isInverse: Boolean): Boolean {
-        val type = valueType()
-        return (type.denominators.any { it.isNone } && value.denominators.none { it.isNone }) ||
-            (isInverse && type.numerators.any { it.isNone } && factors.any { !it.unit.isSingle })
-    }
-
-    /**
      * Whether a unit below the line has no constant ratio to others, or the [value] has its own unit above the line
      * and that one usually stands below.
      */
@@ -115,18 +114,18 @@ internal class ConversionReader(
             (isRepeated && below.isNotEmpty() && above.single().unit.dimension in state.context.usualDenominators)
     }
 
-    private fun UnitExpression?.isUnitOf(value: Operand): Boolean =
-        this?.factors?.mapTo(HashSet()) { it.unit to it.exponent } ==
-            value.node.unitFactors().mapTo(HashSet()) { it.unit to it.exponent }
-
     private fun targetsAt(start: Int, value: Candidate): List<ScopeMatch<Target>> {
         if (start >= tokens.size) return listOf(broken(tokens.size, state.incomplete, Evidence.None))
-        return targetsAfter(start, value).also { if (it.isEmpty()) state.stopAt(start) }
+        return targetsAfter(start, value.takesParts, isAdjacent = false).also { if (it.isEmpty()) state.stopAt(start) }
     }
 
-    private fun targetsAfter(start: Int, value: Candidate, isAdjacent: Boolean = false): List<ScopeMatch<Target>> {
-        // A unit that needs a quantity next to it has one here.
-        val hasQuantity = value.value?.type?.takesParts == true
+    /** A unit that needs a quantity next to it has one in this. */
+    private val Candidate.takesParts: Boolean get() = value?.type?.takesParts == true
+
+    private fun targetsAfter(start: Int, hasQuantity: Boolean, isAdjacent: Boolean): List<ScopeMatch<Target>> =
+        state.findings.targets(hasQuantity, isAdjacent).getOrPut(start) { targetsNow(start, hasQuantity, isAdjacent) }
+
+    private fun targetsNow(start: Int, hasQuantity: Boolean, isAdjacent: Boolean): List<ScopeMatch<Target>> {
         val inUnits = unitTargets.targetsAt(start).filter { hasQuantity || it.value?.isPart != true }.map { unit ->
             val target = unit.value?.toTarget()
             val error = unit.error ?: state.failure(Reason.Syntax, start, unit.end).takeIf { target == null }
@@ -146,3 +145,17 @@ internal class ConversionReader(
         return inUnits + inSeveralUnits + inOtherForms
     }
 }
+
+/**
+ * Whether this target has a unit of angles that the [value] has not: it fits always, having no dimension. Nor does
+ * anybody ask for angles for each few zorks instead of zorks.
+ */
+private fun UnitExpression.addsAngle(value: ValueType, isInverse: Boolean): Boolean {
+    val type = valueType()
+    return (type.denominators.any { it.isNone } && value.denominators.none { it.isNone }) ||
+        (isInverse && type.numerators.any { it.isNone } && factors.any { !it.unit.isSingle })
+}
+
+private fun UnitExpression?.isUnitOf(value: Operand): Boolean =
+    this?.factors?.mapTo(HashSet()) { it.unit to it.exponent } ==
+        value.node.unitFactors().mapTo(HashSet()) { it.unit to it.exponent }

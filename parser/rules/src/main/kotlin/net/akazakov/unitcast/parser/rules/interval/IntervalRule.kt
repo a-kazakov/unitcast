@@ -125,8 +125,9 @@ public object IntervalRule : ContextRule {
 
     /** A unit, perhaps after "how many", and then a phrase for the time from one moment to another. */
     private fun readInUnit(scope: LiteralScope): List<LiteralMatch> {
+        if (scope.start > 0) return emptyList()
         val first = scope.roleAt(0, howMany)?.end ?: 0
-        val units = if (scope.start > 0 || scope.isHourAt(first)) emptyList() else scope.unitsAt(first)
+        val units = if (scope.isHourAt(first)) emptyList() else scope.unitsAt(first)
         return units.flatMap { unit ->
             // A word for the hour behind a time belongs to it, even if it is also a unit.
             val times = scope.expressionsAt(unit.end).filter { scope.roleAt(it.end, PlainHours.oclock) == null }

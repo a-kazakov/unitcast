@@ -36,7 +36,16 @@ internal class TokenList(
     }
 
     /** The text of the tokens as it is looked up: one space between separated tokens, numbers without a locale. */
-    fun key(start: Int, end: Int): String = (start..<end).joinToString("") { index ->
+    fun key(start: Int, end: Int): String {
+        if (end - start !in 1..MAX_PHRASE_TOKENS || end > size) return newKey(start, end)
+        val index = start * MAX_PHRASE_TOKENS + end - start - 1
+        return keys[index] ?: newKey(start, end).also { keys[index] = it }
+    }
+
+    /** The keys of all phrases that were looked up. */
+    private val keys = arrayOfNulls<String>(tokens.size * MAX_PHRASE_TOKENS)
+
+    private fun newKey(start: Int, end: Int): String = (start..<end).joinToString("") { index ->
         val token = this[index]
         val text = if (token is Token.Number) token.digits else token.text
         if (index > start && token.spaceBefore) " $text" else text

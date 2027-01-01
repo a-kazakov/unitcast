@@ -28,12 +28,13 @@ private fun ValueType.onlyScales(other: ValueType): Boolean = isPlain && (!isRat
 internal fun rateType(left: Operand, right: Operand, factor: ValueType): ValueType? {
     val isCrossed = left.type.denominators.any { it in factor.numerators } &&
         left.type.numerators.any { it in factor.denominators }
+    if (!isCrossed) return null
     val sign = if (factor === right.type) 1 else -1
     val units = right.node.writtenFactors().map { it.copy(exponent = sign * it.exponent) }
     val written = UnitExpression((left.node.writtenFactors() + units).simplified()).valueType()
     val dimension = left.type.dimension * factor.dimension
     return ValueType.rate(dimension, written.numerators, written.denominators)
-        .takeIf { isCrossed && written.dimension == dimension }
+        .takeIf { written.dimension == dimension }
 }
 
 internal fun productType(left: ValueType, right: ValueType): ValueType = when {

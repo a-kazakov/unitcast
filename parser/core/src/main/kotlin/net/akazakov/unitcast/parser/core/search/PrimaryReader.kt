@@ -9,6 +9,7 @@ import net.akazakov.unitcast.parser.core.rule.ScopeMatch
 import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.token.constantAt
 import net.akazakov.unitcast.parser.core.tree.ConstantValue
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
 import net.akazakov.unitcast.parser.core.tree.Operator
@@ -130,7 +131,7 @@ internal class PrimaryReader(
     private fun constantsAt(start: Int): List<Candidate> = listOfNotNull(state.words.constantAt(start)).map {
         val node = ConstantValue(it.value, tokens.span(start, it.end))
         // A letter can also be the first word of a phrase.
-        val isPart = state.words.phrases[start].any { phrase -> phrase.end > it.end }
+        val isPart = state.words.phrasesAt(start).any { phrase -> phrase.end > it.end }
         val evidence = if (isPart) Evidence.of(Likelihood.PartialConversion) else Evidence.None
         state.candidate(start, it.end, Outcome.Accepted(Operand(node, ValueType.Number)), evidence)
     }

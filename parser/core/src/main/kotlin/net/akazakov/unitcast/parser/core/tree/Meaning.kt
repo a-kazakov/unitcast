@@ -9,7 +9,7 @@ import net.akazakov.unitcast.parser.core.Fraction
  * - A product is a coefficient and a list of factors, however it is grouped. A minus is a part of the coefficient.
  * - The order of the terms of a sum matters, because adding calendar durations to a date is not commutative.
  */
-public fun Node.hasSameMeaningAs(other: Node): Boolean = toForm() == other.toForm()
+public fun Node.hasSameMeaningAs(other: Node): Boolean = this === other || toForm() == other.toForm()
 
 /** A tree without spans, notation and grouping. */
 private sealed interface Form {

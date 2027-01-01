@@ -39,6 +39,7 @@ internal enum class SilentWords {
 
 /** The [tokens] without the silent words. */
 internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: SilentWords): TokenList {
+    if (!words.hasRole(silent)) return tokens
     val kept = mutableListOf<Token>()
     var index = 0
     var isAfterSilent = false
@@ -48,7 +49,7 @@ internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: Sil
         } else {
             words.endAt(index, tokens)
         }
-        val uses = words.phrases[index].find { it.end == end }?.uses.orEmpty()
+        val uses = words.phrasesAt(index).find { it.end == end }?.uses.orEmpty()
         val isUnit = words.meanings.unitsAt(index, end).isNotEmpty()
         if (which.leavesOut(uses, isUnit)) {
             isAfterSilent = true

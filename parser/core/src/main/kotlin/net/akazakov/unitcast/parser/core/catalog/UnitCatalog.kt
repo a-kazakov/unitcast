@@ -49,6 +49,7 @@ public class UnitCatalog(
         weights: Map<String, Double>,
     ): List<Scored<UnitSpelling>> {
         val all = spellingsByKey[foldedKey(phrase)].orEmpty().filter { it.key == phrase || it.mayChangeCase }
+            .ifEmpty { return emptyList() }
         return (listOf(null) + weights.keys)
             .flatMap { language ->
                 val known = all.filter { it.spelling.language == language }
