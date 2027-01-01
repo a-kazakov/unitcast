@@ -26,6 +26,10 @@ opt-level = 1
 [profile.test]
 opt-level = 1
 
+# Exact arithmetic takes much of the time of the tests, and changes rarely.
+[profile.test.package."*"]
+opt-level = 3
+
 [profile.release]
 strip = "debuginfo"
 lto = "thin"

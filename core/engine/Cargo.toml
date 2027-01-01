@@ -3,6 +3,17 @@ name = "unitcast"
 version = "0.1.0"
 edition = "2024"
 publish = false
+# One binary for most tests: each further binary links the whole engine again.
+autotests = false
+
+[[test]]
+name = "all"
+path = "tests/all.rs"
+
+# Counts allocations, and therefore replaces the allocator of its binary.
+[[test]]
+name = "meaning"
+path = "tests/meaning.rs"
 
 [lints]
 workspace = true

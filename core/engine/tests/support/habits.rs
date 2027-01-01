@@ -116,7 +116,7 @@ fn habits_can_override_case_and_region_but_not_the_context() {
 fn printed_meanings_survive_picks_and_scores() {
     let (mut picks, mut habits, mut ambiguous) = (0, 0, 0);
     let mut failures = vec![];
-    for (p, h, a, errors) in batches::run(&queries(), 3, check_meanings) {
+    for (p, h, a, errors) in batches::run(&queries(), 24, check_meanings) {
         picks += p;
         habits += h;
         ambiguous += a;
@@ -251,7 +251,7 @@ fn used_units_and_buttons_keep_the_calculation() {
     let mut offered = 0;
     let mut used = BTreeSet::new();
     let mut failures = vec![];
-    for (count, units, errors) in batches::run(&queries(), 3, check_buttons) {
+    for (count, units, errors) in batches::run(&queries(), 24, check_buttons) {
         offered += count;
         used.extend(units);
         failures.extend(errors);

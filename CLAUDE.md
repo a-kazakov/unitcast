@@ -20,7 +20,8 @@ cargo install --locked cargo-deny  # once
 (cd core && cargo test --locked --workspace --no-fail-fast)
 (cd core && cargo fmt --all -- --check && cargo clippy --locked --workspace --all-targets -- -D warnings)
 (cd core && cargo deny --locked check)
-(cd core && UNITCAST_SEED=61 UNITCAST_FUZZ=100000 cargo test --locked -p unitcast --test fuzz)
+(cd core && UNITCAST_SEED=61 UNITCAST_FUZZ=100000 cargo test --locked -p unitcast --test all fuzz)
+(cd core && UNITCAST_FULL_SWEEPS=1 cargo test --locked -p unitcast --lib --test all)  # every case in every language
 
 # Non-Android targets
 rustup target add aarch64-apple-ios wasm32-unknown-unknown
