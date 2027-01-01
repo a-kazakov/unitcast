@@ -1104,6 +1104,27 @@ impl Parser {
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             let next = phrases.get(i.saturating_add(1));
             self.resolve_scale(&mut options, &terms, phrase, next, q, &weights);
+            // Parentheses reserve a function name for a call. A unit
+            // prefix before a number excludes the unparenthesized call.
+            let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
+            if options.len() > 1
+                && next.is_some()
+                && options.iter().any(|a| a.uses.iter().any(prefix))
+            {
+                if next.is_some_and(|p| p.token.text == "(") {
+                    options.retain(|a| a.unit.is_none());
+                } else if options.iter().any(|a| {
+                    a.unit
+                        .and_then(|i| self.data.spellings.get(i))
+                        .is_some_and(|u| u.written_before)
+                }) {
+                    options.retain_mut(|a| {
+                        let used = a.uses.is_empty();
+                        a.uses.retain(|s| !prefix(s));
+                        used || !a.uses.is_empty()
+                    });
+                }
+            }
             if phrase.token.kind == TokenKind::Word
                 && let Some(n) = self.roman_literal(&phrase.token.text)
             {

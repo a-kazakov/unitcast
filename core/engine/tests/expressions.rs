@@ -268,3 +268,24 @@ fn a_rate_name_that_includes_one_still_divides_a_preceding_amount() {
         );
     }
 }
+
+#[test]
+fn parentheses_distinguish_a_function_from_a_currency_prefix() {
+    use unitcast::Reason::{IncompatibleUnits, MissingOperator};
+    let app = engine(&["en"], "en");
+    let settings = request("en");
+    assert_eq!(
+        app.answer("Sh(1)", &settings).parsed.unwrap().text,
+        "sinh(1)"
+    );
+    for (query, expected) in [
+        ("sh(1) in sh(1)", MissingOperator),
+        ("2 hours + 30 minutes * Sh 100", IncompatibleUnits),
+    ] {
+        assert_eq!(
+            app.answer(query, &settings).error.map(|error| error.reason),
+            Some(expected),
+            "{query}"
+        );
+    }
+}
