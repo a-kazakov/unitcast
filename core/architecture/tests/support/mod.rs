@@ -1,0 +1,116 @@
+use serde_json::Value;
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+    path::Path,
+    process::Command,
+};
+mod syntax;
+mod vocabulary;
+pub use syntax::{parser_violations, rule_leak, word_branch};
+pub use vocabulary::Forbidden;
+
+type Graph = BTreeMap<String, BTreeSet<String>>;
+
+/// Explicit allow-list for every dependency kind. Cargo's package declarations
+/// include test, build, optional and target-specific dependencies too.
+pub fn module_policies() -> Graph {
+    [
+        ("unitcast-number","num-bigint num-integer num-rational num-traits"),
+        ("unitcast-history",""),
+        ("unitcast-parser","unitcast-number unicode-normalization jiff"),
+        ("unitcast-rules","unitcast-parser unitcast-number jiff"),
+        ("unitcast-catalog","unitcast-number unitcast-parser unicode-normalization jiff jiff-tzdb"),
+        ("unitcast-evaluator","unitcast-number unitcast-parser unitcast-catalog jiff"),
+        ("unitcast-converter","unitcast-number unitcast-parser unitcast-catalog"),
+        ("unitcast","unitcast-catalog unitcast-converter unitcast-evaluator unitcast-history unitcast-number unitcast-parser unitcast-rules jiff serde_json"),
+        ("unitcast-replay","unitcast serde serde_json"),
+        ("unitcast-architecture","unitcast-catalog proc-macro2 syn regex serde_json"),
+    ].into_iter().map(|(name,dependencies)|(name.to_owned(),dependencies.split_ascii_whitespace().map(String::from).collect())).collect()
+}
+
+pub fn graph(json: &Value) -> Graph {
+    json["packages"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|package| {
+            let name = package["name"].as_str().unwrap();
+            let dependencies = package["dependencies"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|dep| dep["name"].as_str().unwrap().to_owned())
+                .collect();
+            (name.to_owned(), dependencies)
+        })
+        .collect()
+}
+
+pub fn workspace_graph() -> Graph {
+    let result = Command::new(env!("CARGO"))
+        .args(["metadata", "--no-deps", "--frozen", "--format-version", "1"])
+        .output()
+        .unwrap();
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    let metadata: Value = serde_json::from_slice(&result.stdout).unwrap();
+    let graph = graph(&metadata);
+    for package in metadata["packages"].as_array().unwrap() {
+        let name = package["name"].as_str().unwrap();
+        let folder = folder_of(name);
+        let manifest = Path::new(package["manifest_path"].as_str().unwrap());
+        assert_eq!(manifest.parent().unwrap().file_name().unwrap(), folder);
+    }
+    graph
+}
+
+pub fn folder_of(name: &str) -> &str {
+    name.strip_prefix("unitcast-").unwrap_or("engine")
+}
+
+pub fn violations(actual: &Graph, policy: &Graph) -> Vec<String> {
+    let mut out = vec![];
+    for (package, dependencies) in actual {
+        if let Some(allowed) = policy.get(package) {
+            for dep in dependencies.difference(allowed) {
+                out.push(format!("{package} -> {dep}"));
+            }
+        } else {
+            out.push(format!("unregistered {package}"));
+        }
+    }
+    for missing in policy.keys().filter(|p| !actual.contains_key(*p)) {
+        out.push(format!("missing {missing}"));
+    }
+    out
+}
+
+pub fn sources(package: &str, folder: &str) -> BTreeMap<String, String> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+    let mut pending = vec![root.join(package).join(folder)];
+    let mut files = BTreeMap::new();
+    while let Some(dir) = pending.pop() {
+        if !dir.exists() {
+            continue;
+        }
+        for entry in fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                pending.push(path);
+            } else {
+                let relative = path
+                    .strip_prefix(root)
+                    .unwrap()
+                    .to_str()
+                    .unwrap()
+                    .replace('\\', "/");
+                files.insert(relative, fs::read_to_string(path).unwrap());
+            }
+        }
+    }
+    files
+}

@@ -350,6 +350,19 @@ impl Catalog {
         })
     }
     pub fn vocabulary(&self) -> Result<Vocabulary> {
+        let mut combined = Vocabulary {
+            names: BTreeSet::new(),
+            symbols: BTreeSet::new(),
+        };
+        for vocabulary in self.vocabularies()?.into_values() {
+            combined.names.extend(vocabulary.names);
+            combined.symbols.extend(vocabulary.symbols);
+        }
+        Ok(combined)
+    }
+    /// The architecture checks cover both the unit table and the language
+    /// used to write the parser. A missing or empty provider is an error.
+    pub fn vocabularies(&self) -> Result<BTreeMap<&'static str, Vocabulary>> {
         let code = language_codes().next().ok_or(MalformedTable)?;
         let data = self.parser_data(&[code.into()], code)?;
         let powers = &self
@@ -363,6 +376,11 @@ impl Catalog {
             names.insert(u.id.replace('-', " "));
             names.extend(u.prefixes.iter().map(|p| p.id.into()));
         }
+        let units = Vocabulary {
+            names,
+            symbols: BTreeSet::new(),
+        };
+        let mut names = BTreeSet::new();
         for lang in data.languages {
             names.extend(lang.calendar.months.into_keys());
             names.extend(lang.calendar.weekdays.into_keys());
@@ -386,6 +404,9 @@ impl Catalog {
                 names.insert(s.text);
             }
         }
-        Ok(Vocabulary { names, symbols })
+        Ok(BTreeMap::from([
+            ("units", units),
+            ("language", Vocabulary { names, symbols }),
+        ]))
     }
 }
