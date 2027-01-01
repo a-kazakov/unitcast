@@ -1395,21 +1395,20 @@ impl Parser {
         // of an operand. A slash still introduces a denominator.
         let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
         if options.iter().any(|a| a.uses.iter().any(prefix)) {
-            let next = rest.first();
-            let following = rest.get(1);
-            // Spaces on both sides of a sign separate two operands.
-            // A percentage can adjust a product even without spaces.
-            // A target cannot take the following amount as an argument.
+            // At the start of an operand the argument can be signed,
+            // regardless of spacing. A percentage can adjust a product,
+            // and a conversion target cannot take a signed argument.
             let target = previous.is_some_and(|term| {
                 term.options
                     .iter()
                     .any(|a| a.has(|p| matches!(p, Production::Target)))
             });
-            let signed = next.is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"));
-            let separated_sign = signed
-                && next.is_some_and(|p| p.token.space)
-                && following.is_some_and(|p| p.token.space);
-            let adjustment = signed && rest.get(2).is_some_and(|p| p.token.text == "%");
+            let (signed, argument) = match rest {
+                [sign, tail @ ..] if matches!(sign.token.text.as_str(), "+" | "-") => (true, tail),
+                _ => (false, rest),
+            };
+            let suffix = argument.get(1);
+            let adjustment = signed && suffix.is_some_and(|p| p.token.text == "%");
             let operand = previous.is_none_or(|term| {
                 let role =
                     |accept: fn(Production) -> bool| term.options.iter().any(|a| a.has(accept));
@@ -1432,8 +1431,8 @@ impl Parser {
                 // whose argument carries a unit of its own.
                 if role(|p| matches!(p, Production::JoinUnits)) {
                     return role(|p| matches!(p, Production::Sides))
-                        && next.is_some_and(|p| p.token.value().is_some())
-                        && following.is_some_and(|p| {
+                        && argument.first().is_some_and(|p| p.token.value().is_some())
+                        && suffix.is_some_and(|p| {
                             self.entries(&folded_key(&p.token.text))
                                 .any(|(_, s)| s.written_after)
                         });
@@ -1455,9 +1454,10 @@ impl Parser {
                 });
             let shared = spellings.clone().next().is_some();
             let prefix_unit = spellings.any(|s| s.written_before);
-            if next.is_some_and(|p| p.token.text == "(") {
-                options.retain(|a| a.unit.is_none());
-            } else if shared && (!operand || prefix_unit || separated_sign) || target && signed {
+            if rest.first().is_some_and(|p| p.token.text == "(") {
+                // A call must keep its name even if another language can omit it.
+                options.retain(|a| a.unit.is_none() && !a.has(|p| matches!(p, Production::Ignore)));
+            } else if shared && (!operand || prefix_unit) || target && signed {
                 options.retain_mut(|a| {
                     let used = a.uses.is_empty();
                     a.uses.retain(|s| !prefix(s));

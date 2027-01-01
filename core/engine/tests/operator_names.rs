@@ -25,6 +25,35 @@ fn denominator_and_product_adjustments_apply_to_the_measured_price() {
 }
 
 #[test]
+fn spacing_around_a_signed_function_argument_does_not_change_its_reading() {
+    let mut failures = Vec::new();
+    for (language, prefix, angle, expected) in [
+        ("en", "sec", "60°", "2"),
+        ("en", "(sec", "60°)", "2"),
+        ("en", "2 * sec", "60°", "4"),
+        ("en", "1 + sec", "60°", "3"),
+        ("ms", "tan", "45 deg", "−1"),
+        ("ro", "cot", "45 deg", "−1"),
+        ("rm", "tg", "45 deg", "−1"),
+    ] {
+        let reader = engine(&[language], "en");
+        let settings = request("en");
+        for sign in [" - ", " -", "- ", "-"] {
+            let text = format!("{prefix}{sign}{angle}");
+            let answer = reader.answer(&text, &settings);
+            if answer.answers.first().map(|a| a.text.as_str()) != Some(expected) {
+                failures.push(format!(
+                    "{language} {text}: {:?} {:?}",
+                    answer.parsed.map(|p| p.text),
+                    answer.error
+                ));
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+#[test]
 fn a_conversion_target_cannot_call_a_function_on_the_following_sign() {
     for (language, connector) in [("es", "en"), ("fil", "sa")] {
         for active in [&[language][..], &[language, "en"], &["en", language]] {
@@ -56,7 +85,12 @@ fn a_shared_rate_word_can_multiply_a_function_with_an_angle_argument() {
     for languages in [&["it"][..], &["en", "it"], &["it", "en"]] {
         let reader = engine(languages, "en");
         let settings = request("en");
-        for text in ["2 per sec 60°", "2 volte sec 60°"] {
+        for text in [
+            "2 per sec 60°",
+            "2 volte sec 60°",
+            "2 per sec - 60°",
+            "2 volte sec - 60°",
+        ] {
             let reply = reader.answer(text, &settings);
             assert_eq!(
                 reply.answers.first().map(|a| a.text.as_str()),
@@ -95,4 +129,22 @@ fn a_local_rate_spelling_keeps_its_dimension_alongside_english() {
         }
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+#[test]
+fn a_parenthesized_function_name_cannot_be_skipped_as_a_filler_word() {
+    for active in [["az", "en"], ["en", "az"]] {
+        let reader = engine(&active, "en");
+        let settings = request("en");
+        let single = reader.answer("var(1)", &settings);
+        assert_eq!(
+            single.error.map(|e| e.reason),
+            Some(unitcast::Reason::OutOfDomain),
+            "{active:?}: {:?}",
+            single.parsed
+        );
+        assert_eq!(single.parsed.unwrap().text, "sample var(1)");
+        let pair = reader.answer("var(1,2)", &settings);
+        assert_eq!(pair.answers[0].text, "0.5", "{active:?}: {:?}", pair.parsed);
+    }
 }
