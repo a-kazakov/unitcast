@@ -654,6 +654,41 @@ impl Diagnosis {
                 span: t.token.span,
             })
         };
+        if self.error.reason == IncompatibleUnits {
+            // An unbound unit question between two places prevents
+            // the second name from occupying a destination position.
+            if let [.., first, question, marker, city] = terms
+                && place(first)
+                && has(question, |p| matches!(p, UnitQuestion))
+                && has(marker, |p| matches!(p, Target | ZoneFirst))
+                && place(city)
+            {
+                return error(UnknownWord, city);
+            }
+            // A clock can take a source before its destination. Once
+            // the sum has failed the first conversion word and both
+            // places are outside the arithmetic expression.
+            if let [n, op, rest @ .., city] = terms
+                && n.token.value().is_some()
+                && matches!(op.token.text.as_str(), "+" | "-")
+                && place(city)
+            {
+                for window in rest.windows(3) {
+                    if let [last, marker, first] = window
+                        && (last.token.value().is_some() || has(last, |p| matches!(p, Meridiem(_))))
+                        && has(marker, |p| matches!(p, Target))
+                        && place(first)
+                        && self.error.span.end >= first.token.span.end
+                    {
+                        return Some(ParseError {
+                            reason: IncompatibleUnits,
+                            span: n.token.span.union(last.token.span),
+                        });
+                    }
+                }
+            }
+            return None;
+        }
         if self.error.reason == UnknownWord {
             for window in terms.windows(4) {
                 // The optional end of a unit question may itself
@@ -734,8 +769,10 @@ impl Diagnosis {
     fn unresolved(self, q: &Query, sentence: &Sentence) -> ParseError {
         use Reason::*;
         let error = self.error;
-        if matches!(error.reason, UnknownWord | MissingOperator)
-            && let Some(location) = self.zone_error(&sentence.terms)
+        if matches!(
+            error.reason,
+            UnknownWord | MissingOperator | IncompatibleUnits
+        ) && let Some(location) = self.zone_error(&sentence.terms)
         {
             return location;
         }

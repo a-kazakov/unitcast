@@ -6,6 +6,30 @@ use support::*;
 use unitcast::Reason;
 
 #[test]
+fn a_failed_sum_stops_before_the_place_conversion() {
+    for (code, query, issue) in [
+        ("en", "1 + 15:00 in Seattle in London", "1 + 15:00"),
+        (
+            "en",
+            "1 + 15:00 in Seattle what time in London",
+            "1 + 15:00",
+        ),
+        ("en", "1 + 15:00 in Seattle how many in London", "London"),
+        ("ru", "1 + 15:00 в Сиэтле сколько в Лондоне", "Лондоне"),
+    ] {
+        let a = engine(&[code], "en").answer(query, &request(code));
+        let error = a.error.unwrap();
+        let reason = if query.ends_with(issue) {
+            Reason::UnknownWord
+        } else {
+            Reason::IncompatibleUnits
+        };
+        assert_eq!(error.reason, reason, "{query}");
+        assert_eq!(error.span.text(query), Some(issue), "{query}");
+    }
+}
+
+#[test]
 fn a_relative_date_can_end_a_range_or_start_a_shift() {
     let r = request("en");
     let e = engine(&["en"], "en");
