@@ -58,3 +58,8 @@ noon middle+3	Dudeka 30, 2026, 12:00 late middle+03:00
 noon middle-3:30	Dudeka 30, 2026, 12:00 late middle-03:30
 noon middle+3 zorks	Dudeka 30, 2026, 12:00 late middle + 3 zorks
 tomorrow 15:00 now in far away	Dudeka 30, 2026, 3:00 late home → far away
+23:59:59 100 0:00:01	MissingOperator: 100
+12345 late	Syntax: late
+12345:00	12,345 zorklets
+5 + far away now	UnknownWord: far away
+1700000000 in far away	UnknownWord: far away

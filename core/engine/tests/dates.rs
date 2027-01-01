@@ -310,6 +310,20 @@ fn a_capitalized_zone_after_a_clock_takes_precedence_over_weekday_initials() {
 }
 
 #[test]
+fn range_markers_can_also_be_places_and_weekday_abbreviations() {
+    let e = engine(&["en", "af"], "en");
+    assert_eq!(
+        e.answer("van 9:00 tot 17:30", &request("en")).answers[0].text,
+        "8.5 h"
+    );
+    let e = engine(&["en", "fi"], "en");
+    assert_eq!(
+        e.answer("9 am to", &request("en")).error.unwrap().reason,
+        unitcast::Reason::Incomplete
+    );
+}
+
+#[test]
 fn impossible_hours_cannot_open_a_clock_interval() {
     for (language, query) in [
         ("az", "31599:00-dan 17:30-a qədər"),

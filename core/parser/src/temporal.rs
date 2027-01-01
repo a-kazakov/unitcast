@@ -103,6 +103,9 @@ impl Reader<'_> {
             let mut result = self
                 .range(left, right)
                 .map_err(|_| incompatible(self.from(start)))?;
+            // A complete opening and closing pair breaks a tie with a
+            // city whose name also opens a range.
+            self.penalty = self.penalty.saturating_sub(1);
             result.node.span = self.from(start);
             return Ok(Some(result));
         }
@@ -138,6 +141,9 @@ impl Reader<'_> {
             )));
         }
         if let Some(zone) = word.alt.zone.clone() {
+            if self.at != 0 {
+                return Err(error(Reason::UnknownWord, start));
+            }
             self.step();
             if self.has(|p| matches!(p, CurrentMoment | ZoneLast)) && self.get(1).is_none() {
                 self.step();

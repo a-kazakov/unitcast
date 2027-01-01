@@ -529,17 +529,24 @@ impl Parser {
                 .last()
                 .is_some_and(|t: &Term| t.token.value().is_some());
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
-            // A capitalized zone after a clock can coincide with the
-            // weekday initials in a different active language.
-            if !phrase.zones.is_empty()
-                && phrase.token.text.chars().all(char::is_uppercase)
-                && terms.last().is_some_and(|t| {
-                    t.options.iter().any(|a| {
-                        a.has(|r| matches!(r, Production::Meridiem(_) | Production::ClockSuffix))
-                    })
+            // A capitalized zone or an unfinished conversion can coincide
+            // with weekday initials in another active language.
+            if terms.last().is_some_and(|t| {
+                t.options.iter().any(|a| {
+                    a.has(|r| matches!(r, Production::Meridiem(_) | Production::ClockSuffix))
                 })
-            {
-                options.retain(|a| !a.uses.iter().any(|s| matches!(s, Sense::Weekday(_))));
+            }) {
+                let zone =
+                    !phrase.zones.is_empty() && phrase.token.text.chars().all(char::is_uppercase);
+                let target = options
+                    .iter()
+                    .filter(|a| a.has(|r| matches!(r, Production::Target)))
+                    .map(|a| a.cost)
+                    .min();
+                options.retain(|a| {
+                    !(zone || target.is_some_and(|cost| cost < a.cost))
+                        || !a.uses.iter().any(|s| matches!(s, Sense::Weekday(_)))
+                });
             }
             let next = phrases.get(i.saturating_add(1));
             if options.len() > 1
