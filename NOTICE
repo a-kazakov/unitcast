@@ -6,16 +6,16 @@ The licence of the app is in the file LICENSE. The data, the font and the librar
 The app contains data from GeoNames, https://www.geonames.org, licensed under the Creative Commons Attribution 4.0
 License, https://creativecommons.org/licenses/by/4.0/. The data is provided "as is", without warranty.
 
-  language/src/main/resources/net/akazakov/unitcast/language/world-places.txt
-  language/src/main/resources/net/akazakov/unitcast/language/world-regions.txt
-  language/src/main/resources/net/akazakov/unitcast/language/*/places.txt
+  core/data/language/world-places.txt
+  core/data/language/world-regions.txt
+  core/data/language/*/places.txt
 
 Changes: tools/places/generate.mjs selects towns, countries and states, leaves out everything but their names, time zones
 and regions, and adds the names of tools/places/names.txt. tools/languages/generate.mjs selects the names of large cities
 in other languages.
 
 The app contains data from the Unicode Common Locale Data Repository, https://cldr.unicode.org, in the files calendar.txt,
-units.txt and places.txt of each language in language/src/main/resources/net/akazakov/unitcast/language. The Chinese names
+units.txt and places.txt of each language in core/data/language. The Chinese names
 of cities are written in both scripts with the Unihan database, https://www.unicode.org/charts/unihan.html:
 
 UNICODE LICENSE V3

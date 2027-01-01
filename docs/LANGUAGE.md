@@ -209,4 +209,4 @@ Compare quantities (dimension and value, relative tolerance 1e-9), not the unit 
 - Accents, the vowel marks of Arabic and Hebrew and letters that are often written for each other make no difference in words of three letters and more; the exact spelling goes first.
 - Digits of all scripts are read, and dates with dots, also with spaces or a dot at the end, `15. 1. 2026.`, whatever the language. Groups as in `1,00,000` are read where the locale writes them.
 - A unit without a number is one of them next to a word for the direction: `через час`, `za godzinę`. A word that means two units needs no number: `ساعتين`.
-- `corpus/src/test/resources/languages/<code>.txt` has queries of speakers with the parsed line in English. The tests also type every name and symbol of a unit, every parsed line and every answer again.
+- `core/data/corpus/languages/<code>.txt` has queries of speakers with the parsed line in English. The tests also type every name and symbol of a unit, every parsed line and every answer again.

@@ -13,3 +13,7 @@ dependencies {
     testImplementation(projects.rates)
     testImplementation(projects.units)
 }
+
+sourceSets.test {
+    resources.srcDir(rootProject.file("core/data/corpus"))
+}

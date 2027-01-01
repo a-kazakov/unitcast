@@ -16,7 +16,7 @@ import { createInterface } from 'node:readline';
 
 const SOURCE = 'https://download.geonames.org/export/dump/';
 const TARGET = new URL(
-  '../../language/src/main/resources/net/akazakov/unitcast/language/', import.meta.url);
+  '../../core/data/language/', import.meta.url);
 /** Every town with so many people is a place. */
 const LARGE = 100_000;
 /** A smaller town is one too if it shares the name of another place: with the region after it, people mean it. */
