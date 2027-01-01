@@ -1251,6 +1251,20 @@ impl Parser {
         next: Option<&Phrase>,
         options: &mut Vec<Alternative>,
     ) {
+        // Between unit names, prefer a written quotient over a
+        // second amount with an inferred subunit.
+        if terms
+            .last()
+            .is_some_and(|t| t.options.iter().any(|a| a.unit.is_some()))
+            && next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some())
+        {
+            for option in options
+                .iter_mut()
+                .filter(|a| a.has(|p| matches!(p, Production::JoinUnits)))
+            {
+                option.cost = option.cost.saturating_sub(weights::WRITTEN_QUOTIENT);
+            }
+        }
         let before = terms.last().is_some_and(|t| t.token.value().is_some());
         if phrase.languages.len() > 1 {
             Self::contested_connector(options, phrase, terms.last(), next);

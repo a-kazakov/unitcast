@@ -148,6 +148,20 @@ impl<'a> Reader<'a> {
             power = 1;
             let span = self.span();
             let entry = self.unit().ok_or_else(|| self.failure(Reason::Syntax))?;
+            // A rate whose numerator cancels the measured quantity is
+            // stronger evidence than the usual reading of its short name.
+            if sign < 0
+                && !target
+                && !list.is_empty()
+                && self.token().is_some_and(|token| token.text == entry.text)
+                && let [(id, 1)] = entry.reading.factors.as_slice()
+                && let Some(rate) = self.parser.data.units.get(id).and_then(|u| u.rate.as_ref())
+                && rate.numerator == self.parser.shape(&list).dim
+            {
+                // Even a symbol with several calendar variants ahead of
+                // it remains a valid reading when it cancels exactly.
+                self.penalty = self.penalty.saturating_sub(weights::CANCELLING_RATE);
+            }
             self.step();
             if !entry.reading.count.is_one() {
                 if !list.is_empty() || inverted || target {
@@ -257,6 +271,14 @@ impl<'a> Reader<'a> {
             if list.len() > 16 {
                 return Err(error(Reason::TooComplex, self.from(start)));
             }
+            if target
+                && self.unit().is_some_and(|u| {
+                    !u.written_after && u.reading.factors.iter().all(|(_, n)| *n < 0)
+                })
+            {
+                sign = 1;
+                continue;
+            }
             let slash = self.is("/") || self.has(|p| matches!(p, JoinUnits));
             if !slash && !self.is("*") {
                 break;
@@ -307,6 +329,9 @@ impl<'a> Reader<'a> {
             {
                 if !n.is_integer() || n <= &integer(0) {
                     return Err(self.failure(Reason::Syntax));
+                }
+                if self.word().is_some_and(|w| w.alt.multiple) {
+                    self.penalty = self.penalty.saturating_add(weights::COUNTED_DIVISOR);
                 }
                 amount = Some((n.to_integer(), self.span()));
                 self.step();
