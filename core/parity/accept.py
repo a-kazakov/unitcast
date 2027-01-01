@@ -18,7 +18,7 @@ import json
 
 rules = json.loads(Path(__file__).with_name("equalities.json").read_text())
 from equivalent_buttons import classify_button, omitted_targets, shared_buttons
-from known import compound_spelling, last_bit, rejection, lang_order, prefix, presentation, learned_defaults, additional_options
+from known import disconnected, compound_spelling, last_bit, rejection, lang_order, prefix, presentation, learned_defaults, additional_options
 from shared_symbols import shared
 from menu_fixes import correction
 from equivalent_dates import (
@@ -123,6 +123,8 @@ def classify(req, old, new, section=None):
         return "accepted", "rate_chain"
     if section == "soup" and fragment(req, old, new):
         return "accepted", "joined_expressions"
+    if section == "generated" and (label := disconnected(req, old, new)):
+        return "accepted", label
     if section == "generated" and visible(req, old, new):
         return "accepted", "visible_formula"
     return "open", ""

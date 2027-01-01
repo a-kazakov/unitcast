@@ -1,4 +1,31 @@
 import re
+from sources import languages
+
+
+def disconnected(req, old, new):
+    """Two complete questions with no operator, or an amount added to a price."""
+    if (
+        not old.get("answers")
+        or set(new) != {"error", "buttons"}
+        or len(req.get("active", [])) != 1
+        or new["error"]["reason"] not in {
+            "Syntax", "MissingOperator", "UnknownWord", "IncompatibleUnits", "OutOfDomain"
+        }
+    ):
+        return
+    text = req["text"]
+    span = new["error"]["span"]
+    if not 0 <= span["start"] < span["end"] <= len(text.encode("utf-16-le")) // 2:
+        return
+    rows = languages[req["active"][0]]
+    if text in rows:
+        return
+    if any(text.startswith(q + " ") and text[len(q) + 1 :] in rows for q in rows):
+        return "joined_questions"
+    n, operator, question = text.partition(" + ")
+    if n.isdecimal() and operator and question in rows and "%" in question:
+        if new["error"]["reason"] == "IncompatibleUnits":
+            return "added_discount"
 
 
 def without(row, *fields):

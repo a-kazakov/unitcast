@@ -15,6 +15,7 @@ $5 ^ 0 kg|Syntax
 1 h + 30 min at $20/h per 10 kg for 5 days|IncompatibleUnits
 10 km in 55:30 / $20 for 4|MissingOperator
 2 liters in oz in 2 h / 0|MissingOperator
+20 each + 5 electron volts|Syntax
 26 L at 8 L/100km * 60 m h|Syntax
 3 acre-feet in ML per 210 miles at 3.5 mi/kWh at $0.4/kWh|IncompatibleUnits
 5 log 50 cents|IncompatibleUnits
@@ -49,6 +50,7 @@ $5,000 at $2.5/ft² per 200 barrels at $70/barrel|5000 USD × (2.5 AUD/foot^2 ÷
 15% off $89 * a dozen / 4|(89 USD − 15% × 89 USD) × 12 ÷ 4|226.95 USD
 20 out of 80 per 3 kg * 4 in lb|20 ÷ 80 ÷ 3 kilograms × 4 → pounds|6.61 lb
 25 in turns + seconds per day|25 radians → turns + seconds/day|3 turns + 531,398.37 s/day
+26.2 miles at 9 min/mi per $3 each for 5|5 × (26.2 miles × (9 minutes/mile ÷ 3 USD))|393 min/USD
 30 min every 2 h for 2 days / 1.500 km in m|30 minutes ÷ 2 hours × (2 days ÷ 1.500 kilometers) → minutes/kilometer|480 min/km
 30 psi * 6 in2 in lbf in 440 Hz * 3 / 2|(30 pounds-force/inch^2 × 6 inches^2 → pounds-force) ÷ (440 hertz × 3 ÷ 2)|1.21 N/Hz
 30 rad at 2 rad/rad per 26.2 miles into km|30 radians × (2 radians/radian ÷ 26.2 miles) → kilometers|0.7 km
