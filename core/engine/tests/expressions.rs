@@ -713,3 +713,35 @@ fn a_price_denominator_cannot_supply_a_second_amount() {
         ("en", "5 kg at $3 / 5 kg", "3.00 USD"),
     ]);
 }
+
+#[test]
+fn a_quotient_of_two_lengths_can_supply_a_number_of_radians() {
+    let reader = support::engine(&["en"], "en");
+    let r = support::request("en");
+    for (q, expected) in [
+        ("1 cm / 1 m degrees", "0.57°"),
+        ("1 cm / 1 m in degrees", "0.57°"),
+        ("1 rad + (1 m / 2 m)", "1.5 rad"),
+        ("1 m / 2 m + 1 rad", "1.5 rad"),
+        ("(1 m / 2 m) degrees", "28.65°"),
+    ] {
+        let a = reader.answer(q, &r);
+        assert_eq!(
+            a.answers.first().map(|v| v.text.as_str()),
+            Some(expected),
+            "{q}: {:?}",
+            a.error
+        );
+        let text = a.parsed.unwrap().text;
+        assert!(text.contains("radians"), "{q}: {text}");
+        assert_eq!(
+            reader
+                .answer(&text, &r)
+                .answers
+                .first()
+                .map(|v| v.text.as_str()),
+            Some(expected),
+            "{text}"
+        );
+    }
+}

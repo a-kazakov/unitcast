@@ -164,3 +164,29 @@ fn a_shifted_hour_marker_is_distinct_from_an_hour_in_a_rate() {
         assert!(reader.answer("saa 3 leo - 10:00", &r).error.is_some());
     }
 }
+
+#[test]
+fn a_zone_destination_can_require_a_subtracted_duration() {
+    let reader = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2026-12-29T16:00:00Z".parse().unwrap();
+    for (q, expected) in [
+        ("now - 0:30 in UTC", "December 29, 2026, 3:30 pm UTC"),
+        ("now - (0:30) in UTC", "December 29, 2026, 3:30 pm UTC"),
+        (
+            "12:00 UTC - 0:30 in Tokyo",
+            "December 29, 2026, 8:30 pm Tokyo",
+        ),
+        (
+            "12:00 UTC - (0:30) in Tokyo",
+            "December 29, 2026, 8:30 pm Tokyo",
+        ),
+        (
+            "12:00 UTC - 1:30 in Tokyo",
+            "December 29, 2026, 7:30 pm Tokyo",
+        ),
+        ("12:00 UTC - 9:00 UTC in hours", "3 h"),
+    ] {
+        check(&reader, &r, q, expected);
+    }
+}
