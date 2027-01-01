@@ -52,3 +52,20 @@ fn a_function_can_follow_its_arguments() {
         ("ja", "7, 8, 12の平均", "9"),
     ]);
 }
+
+#[test]
+fn a_count_preserves_the_period_in_a_price() {
+    answers(&[
+        ("en", "5 users each at $3/month", "15.00 USD/mo"),
+        ("en", "$30/hour for 8 hours each", "240.00 USD"),
+        ("en", "8 hours each for $30/hour", "240.00 USD"),
+    ]);
+}
+
+#[test]
+fn a_calculated_part_can_be_negative_or_span_a_long_group() {
+    answers(&[
+        ("en", "(40-60) of 80 in %", "−25%"),
+        ("en", "(30 + 10 + 5 - 25) of 80 in %", "25%"),
+    ]);
+}

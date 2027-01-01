@@ -639,7 +639,7 @@ impl Parser {
                 && phrases
                     .get(i.saturating_add(2))
                     .is_none_or(|p| p.token.value().is_none());
-            if (asks_unit || terms.last().is_some_and(|t| t.token.text == "("))
+            if (terms.is_empty() && asks_unit || terms.last().is_some_and(|t| t.token.text == "("))
                 && options.iter().any(|o| {
                     o.has(|p| matches!(p, Production::UnitQuestion))
                         && o.has(|p| matches!(p, Production::Target))
