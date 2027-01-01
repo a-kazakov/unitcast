@@ -428,7 +428,7 @@ impl Reader<'_> {
                         .entries(&folded_key(&suffix.text))
                         .any(|(_, old)| {
                             old.written_after
-                                && !old.unlikely
+                                && !old.exact_alternative
                                 && old.language.as_ref().is_none_or(|l| language == Some(l))
                                 && !old.part
                                 && self.parser.entries(&targets).any(|(_, unit)| {
