@@ -219,3 +219,57 @@ pub struct ReadingChoice {
     pub span: Span,
     pub reading: Reading,
 }
+use std::ops::{Add, Mul, Neg};
+use unitcast_number::{One, Zero};
+impl Dimension {
+    pub fn base(id: &str) -> Self {
+        Self([(id.into(), Fraction::one())].into())
+    }
+    pub fn product(&self, other: &Self) -> Self {
+        let mut result = self.0.clone();
+        for (id, power) in &other.0 {
+            let value = result.get(id).cloned().unwrap_or_default().add(power);
+            if value.is_zero() {
+                result.remove(id);
+            } else {
+                result.insert(id.clone(), value);
+            }
+        }
+        Self(result)
+    }
+    pub fn quotient(&self, other: &Self) -> Self {
+        self.product(&other.inverse())
+    }
+    pub fn power(&self, by: &Fraction) -> Self {
+        if by.is_zero() {
+            return Self::default();
+        }
+        Self(
+            self.0
+                .iter()
+                .map(|(id, power)| (id.clone(), power.mul(by)))
+                .collect(),
+        )
+    }
+    pub fn inverse(&self) -> Self {
+        self.power(&Fraction::one().neg())
+    }
+    pub fn is_none(&self) -> bool {
+        self.0.is_empty()
+    }
+}
+
+impl UnitReading {
+    pub fn single(id: &str) -> Self {
+        Self {
+            factors: vec![(id.into(), 1)],
+            count: Fraction::one(),
+        }
+    }
+}
+
+/// Initial uses decrease with the position in the data. An unlisted candidate
+/// only has the uses supplied by the caller.
+pub fn score(position: Option<usize>, uses: f64) -> f64 {
+    uses + position.map_or(0., |p| 3. / (1. + p as f64))
+}

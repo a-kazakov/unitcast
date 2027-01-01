@@ -106,3 +106,83 @@ pub struct Segment {
     pub printed: Span,
     pub source: Span,
 }
+use std::ops::{Add, Mul, Neg, Sub};
+use unitcast_number::{CheckedDiv, One};
+impl Span {
+    pub fn union(self, other: Self) -> Self {
+        Self {
+            start: self.start.min(other.start),
+            end: self.end.max(other.end),
+        }
+    }
+    pub fn text(self, source: &str) -> Option<&str> {
+        if source.is_ascii() {
+            return source.get(self.start..self.end);
+        }
+        let position = |offset| {
+            let mut size = 0usize;
+            for (byte, ch) in source.char_indices() {
+                if size == offset {
+                    return Some(byte);
+                }
+                size = size.checked_add(ch.len_utf16())?;
+            }
+            (size == offset).then_some(source.len())
+        };
+        source.get(position(self.start)?..position(self.end)?)
+    }
+}
+impl UnitFactor {
+    pub fn new(id: &str, exponent: i32, span: Span) -> Self {
+        Self {
+            id: id.into(),
+            exponent,
+            count: BigInt::one(),
+            span,
+            open: false,
+        }
+    }
+}
+impl Node {
+    pub fn new(kind: Expr, span: Span) -> Self {
+        Self { kind, span }
+    }
+    pub fn number(n: Fraction, span: Span) -> Self {
+        Self::new(Expr::Number(n, None), span)
+    }
+    pub fn parts(&self) -> Vec<&Self> {
+        match &self.kind {
+            Expr::Binary(_, a, b) => vec![a, b],
+            Expr::Quantity(n, _)
+            | Expr::PerUnit(n, _)
+            | Expr::Percent(n)
+            | Expr::Negate(n)
+            | Expr::Factorial(n, _)
+            | Expr::Timestamp(n)
+            | Expr::Convert(n, _, _) => vec![n],
+            Expr::Call(_, args, _) => args.iter().collect(),
+            _ => vec![],
+        }
+    }
+    /// Fold only expressions over plain numbers. Bound the size of all
+    /// intermediates independently of the evaluator's larger result limits.
+    pub fn folded(&self) -> Option<Fraction> {
+        let result = match &self.kind {
+            Expr::Number(n, _) => n.clone(),
+            Expr::Negate(x) => x.folded()?.neg(),
+            Expr::Binary(op, l, r) => {
+                let a = l.folded()?;
+                let b = r.folded()?;
+                match op {
+                    Operator::Add => a.add(b),
+                    Operator::Subtract => a.sub(b),
+                    Operator::Multiply => a.mul(b),
+                    Operator::Divide => a.checked_div(&b)?,
+                    Operator::Power => return None,
+                }
+            }
+            _ => return None,
+        };
+        (result.numer().bits() <= 4096 && result.denom().bits() <= 4096).then_some(result)
+    }
+}
