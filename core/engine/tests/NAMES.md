@@ -44,3 +44,10 @@ The catalog tests check spelling generation. These tests read the same spellings
 | EngineTest · the word of a unit is a target after an amount of its kind | `buttons::a_button_types_the_right_unit`, `buttons::targets_follow_answers_without_changing_the_amount` |
 | WordOfTwoRolesTest · a chain of words for quotients and conversions means the same as with signs | `roles::quotients_and_conversions_agree_with_signs` generates all templates from each language's data |
 | WordOfTwoRolesTest · pi, which is also a foot in French, means the same as its sign | `roles::constant_or_length` uses the formulas from `fixtures/pi.txt` |
+| LocalCurrencyTest · without a history the local currency is the first answer and the first button, and the others stay | `android::local_first_keeps_every_other_choice` |
+| LocalCurrencyTest · an amount in the local currency has the usual answers | `android::local_first_keeps_every_other_choice` |
+| LocalCurrencyTest · a few uses of another currency are worth more than the country | `android::repeated_uses_outweigh_the_region` |
+| LocalCurrencyTest · two uses of the currency that everybody means first are worth more than the country | `android::repeated_uses_outweigh_the_region` |
+| LocalCurrencyTest · a sign of several currencies means the local one first, and keeps its menu | `android::a_shared_sign_keeps_its_menu` |
+| EngineCalculatorTest · a button says what its unit is for the scores of now | `android::buttons_disambiguate_for_the_current_scores` |
+| TranslationsTest · examples in every language and both scripts | `android::examples_are_queries_in_their_own_language` |

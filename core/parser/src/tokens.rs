@@ -31,24 +31,33 @@ pub fn folded_key(key: &str) -> String {
         return lower;
     }
     let long = lower.encode_utf16().take(3).count() >= 3;
-    let plain = if long && lower.chars().any(|c| ('\u{c0}'..='\u{4ff}').contains(&c)) {
-        lower.nfd().collect()
-    } else {
-        lower
-    };
-    plain.chars().filter_map(|c| {
-        if matches!(c,'\u{307}'|'\u{200c}'|'\u{200d}') {
+    let decompose = long && lower.chars().any(|c| ('\u{c0}'..='\u{4ff}').contains(&c));
+    let fold = |c: char| {
+        if c == '\n' {
+            return Some(c);
+        }
+        if matches!(c, '\u{307}' | '\u{200c}' | '\u{200d}') {
             return None;
         }
         let optional = matches!(c as u32,0x300..=0x36f|0x591..=0x8ff|0x1ab0..=0x1aff|0x1dc0..=0x1dff|0xfe20..=0xfe2f);
-        if long && (c as u32==0x640 || optional && is_combining_mark(c)) {
+        if long && (c as u32 == 0x640 || optional && is_combining_mark(c)) {
             return None;
         }
-        let canonical=include_str!("../data/folding.txt").lines()
-            .find(|set|set.contains(c))
-            .and_then(|set|set.chars().next());
+        // Only a few letters have equivalent forms. Search the table once
+        // and find the start of the matching row only on a hit.
+        const GROUPS: &str = include_str!("../data/folding.txt");
+        let canonical = GROUPS
+            .find(c)
+            .and_then(|index| GROUPS.get(..index))
+            .and_then(|prefix| prefix.rsplit('\n').next())
+            .and_then(|row| row.chars().next());
         Some(canonical.unwrap_or(c))
-    }).collect()
+    };
+    if decompose {
+        lower.nfd().filter_map(fold).collect()
+    } else {
+        lower.chars().filter_map(fold).collect()
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

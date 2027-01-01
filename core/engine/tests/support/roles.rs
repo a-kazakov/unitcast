@@ -4,11 +4,10 @@
 //! Compare natural-language calculations to their symbolic forms, with
 //! special attention to words that can either divide units or convert.
 
-mod support;
-use std::collections::{BTreeMap, BTreeSet};
-use support::{engine, request};
-use unitcast::language_codes;
-use unitcast_catalog::{Catalog, Language};
+use crate::{Engine, Rates, Request, language_codes, locale_of, render::Render, session::written};
+use std::collections::BTreeSet;
+use unitcast_catalog::Language;
+use unitcast_evaluator::{Evaluator, factors};
 use unitcast_number::integer;
 use unitcast_parser::{PrintedWords, RoleWord, UnitPlace};
 
@@ -29,8 +28,9 @@ const RATES: &[(&[&str], &[&str])] = &[
 
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord)]
 struct Pair {
-    words: String,
+    // Keep all spellings of one expression together.
     signs: String,
+    words: String,
 }
 impl Pair {
     fn new(words: String, signs: String) -> Self {
@@ -238,9 +238,8 @@ impl Templates<'_> {
     }
 }
 
-fn examples(catalog: &Catalog, code: &str) -> BTreeSet<Pair> {
-    let data = catalog.parser_data(&[code.to_owned()], code).unwrap();
-    let names = catalog.language(code).unwrap();
+fn examples(engine: &Engine) -> BTreeSet<Pair> {
+    let data = &engine.parser.data;
     let units = data
         .spellings
         .iter()
@@ -261,7 +260,7 @@ fn examples(catalog: &Catalog, code: &str) -> BTreeSet<Pair> {
         let n = if both { usize::MAX } else { 1 };
         let other = phrases(roles, &["per", "and"]);
         let templates = Templates {
-            names: &names,
+            names: &engine.shown,
             units: &units,
             per,
             into,
@@ -293,77 +292,99 @@ fn examples(catalog: &Catalog, code: &str) -> BTreeSet<Pair> {
     out
 }
 
-fn compare(code: &str, pairs: BTreeSet<Pair>) -> Vec<String> {
-    let e = engine(&[code], code);
-    let mut r = request(code);
+fn compare(e: &Engine, pairs: BTreeSet<Pair>) -> Vec<String> {
+    let code = e.shown.code;
+    let mut r = Request::new(
+        locale_of(code).unwrap(),
+        "2026-12-30T05:36:00Z".parse().unwrap(),
+        "America/Los_Angeles",
+        Rates::parse(include_str!("../../../data/corpus/rates-usd.json")).unwrap(),
+    );
     r.count = 1;
-    let mut results = BTreeMap::new();
-    let mut answer = |text: String| {
-        results
-            .entry(text)
-            .or_insert_with_key(|text| {
-                e.answer(text, &r)
-                    .answers
-                    .into_iter()
-                    .next()
-                    .map(|a| a.text)
-            })
-            .clone()
-    };
-    let mut failures = vec![];
-    for pair in pairs {
-        let actual = answer(pair.words.clone());
-        let expected = answer(pair.signs.clone());
-        if expected.is_none() || actual != expected {
-            failures.push(format!(
-                "{code} {} {actual:?} → {} {expected:?}",
-                pair.words, pair.signs
-            ));
+    let (q, mut prefs) = e.settings("", &r);
+    e.versions(&q, &mut prefs);
+    let zone = e.parser.data.zones.name_of(&r.zone);
+    let eval = Evaluator::new(&e.catalog, &r.rates.values, zone, r.zones.as_ref());
+    let check = |batch: &[Pair]| {
+        let mut q = q.clone();
+        let mut answer = |text: &String| {
+            // These pairs compare only the first displayed answer. Stop
+            // before computing alternative readings, buttons and history.
+            q.text.clone_from(text);
+            let tree = e.parser.parse(&q).ok()?.tree;
+            let value = eval.evaluate(&tree).ok()?;
+            let inputs = written(&tree)
+                .into_iter()
+                .filter(|u| u.iter().all(|f| !f.open))
+                .map(factors)
+                .collect::<Vec<_>>();
+            Render::new(e, &r, &tree, &inputs)
+                .forms(&value, text, &eval, &prefs)?
+                .into_iter()
+                .next()
+                .map(|a| a.text)
+        };
+        let mut failures = vec![];
+        for group in batch.chunk_by(|a, b| a.signs == b.signs) {
+            let signs = &group[0].signs;
+            let expected = answer(signs);
+            for pair in group {
+                let actual = answer(&pair.words);
+                if expected.is_none() || actual != expected {
+                    failures.push(format!(
+                        "{code} {} {actual:?} → {signs} {expected:?}",
+                        pair.words
+                    ));
+                }
+            }
         }
-    }
-    failures
-}
-
-#[test]
-fn quotients_and_conversions_agree_with_signs() {
-    let catalog = Catalog::load().unwrap();
-    let codes = language_codes().collect::<Vec<_>>();
-    let n = std::thread::available_parallelism().map_or(1, |n| n.get().min(4));
-    let failures = std::thread::scope(|scope| {
-        let handles = (0..n)
-            .map(|i| {
-                let catalog = &catalog;
-                let codes = &codes;
-                scope.spawn(move || {
-                    let mut errors = vec![];
-                    for &code in codes.iter().skip(i).step_by(n) {
-                        let pairs = examples(catalog, code);
-                        errors.extend(compare(code, pairs));
-                    }
-                    errors
-                })
-            })
+        failures
+    };
+    // One language can have a hundred times as many templates as another.
+    // Split its queries across workers, all sharing the same catalog.
+    let pairs = pairs.into_iter().collect::<Vec<_>>();
+    let workers = std::thread::available_parallelism().map_or(1, |n| n.get().min(8));
+    std::thread::scope(|scope| {
+        let handles = pairs
+            .chunks(pairs.len().div_ceil(workers).max(1))
+            .map(|batch| scope.spawn(|| check(batch)))
             .collect::<Vec<_>>();
         handles
             .into_iter()
             .flat_map(|h| h.join().unwrap())
-            .collect::<Vec<_>>()
-    });
+            .collect()
+    })
+}
+
+#[test]
+fn quotients_and_conversions_agree_with_signs() {
+    let mut report = vec![];
+    let mut total = 0usize;
+    for code in language_codes() {
+        let e = Engine::new(vec![code.into()], code).unwrap();
+        let pairs = examples(&e);
+        let count = pairs.len();
+        let differences = compare(&e, pairs);
+        if !differences.is_empty() {
+            total = total.saturating_add(differences.len());
+            report.push(format!("{code} {} of {count}", differences.len()));
+            report.extend(differences.into_iter().take(6));
+        }
+    }
     assert!(
-        failures.is_empty(),
-        "{} differences\n{}",
-        failures.len(),
-        failures.join("\n")
+        report.is_empty(),
+        "{total} differences\n{}",
+        report.join("\n")
     );
 }
 
 #[test]
 fn constant_or_length() {
     // The French abbreviation for a foot also names a mathematical constant.
-    let pairs = include_str!("fixtures/pi.txt")
+    let pairs = include_str!("../fixtures/pi.txt")
         .lines()
         .map(|s| Pair::new(s.replace('π', "pi"), s.into()))
         .collect();
-    let errors = compare("fr", pairs);
+    let errors = compare(&Engine::new(vec!["fr".into()], "fr").unwrap(), pairs);
     assert!(errors.is_empty(), "{}", errors.join("\n"));
 }
