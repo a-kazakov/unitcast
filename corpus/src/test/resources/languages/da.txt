@@ -100,3 +100,9 @@ fra 17.00 til 08.00 | December 31, 2026, 8:00 Berlin − December 30, 2026, 17:0
 fra kl. 18 til 6 | December 31, 2026, 6:00 Berlin − December 30, 2026, 18:00 Berlin
 fra kl. 17.00 til 8.00 | December 31, 2026, 8:00 Berlin − December 30, 2026, 17:00 Berlin
 fra 18:00 til 6 | December 31, 2026, 6:00 Berlin − December 30, 2026, 18:00 Berlin
+hvor mange procent er 20 af 80 | 20 ÷ 80 → %
+hvilken ugedag er 4. juli 2027 | July 4, 2027 → day of the week
+hvilken dag er det i dag | December 30, 2026 → day of the week
+dollar kurs | 1 USD
+2026 i romertal | 2026 → Roman numerals
+hvor mange dage er der i 2028 | January 1, 2029 − January 1, 2028 → days

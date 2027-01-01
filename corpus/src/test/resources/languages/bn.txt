@@ -56,3 +56,9 @@
 মাসে কত দিন | 30 days → days
 9 থেকে 17 পর্যন্ত | 5:00 pm − 9:00 am
 ২৫ ডিসেম্বর পর্যন্ত কত দিন বাকি | December 25, 2027 − December 30, 2026 → days
+80 এর কত শতাংশ 20 | 20 ÷ 80 → %
+4 জুলাই 2027 কি বার | July 4, 2027 → day of the week
+আজ কি বার | December 30, 2026 → day of the week
+ডলার রেট | 1 USD
+2026 রোমান সংখ্যায় | 2026 → Roman numerals
+2028 সালে কত দিন | January 1, 2029 − January 1, 2028 → days

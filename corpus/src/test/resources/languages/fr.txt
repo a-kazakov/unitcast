@@ -63,3 +63,9 @@ réduction 20% sur 80 | 80 − 20% × 80
 5 francs 50 centimes | 5 CHF + 50 Swiss centimes
 5 euros 50 centimes | 5 EUR + 50 euro cents
 5 € par un kg | 5 EUR ÷ 1 kilogram
+quel pourcentage de 80 représente 20 | 20 ÷ 80 → %
+quel jour tombe le 4 juillet 2027 | July 4, 2027 → day of the week
+quel jour sommes-nous | December 30, 2026 → day of the week
+cours du dollar | 1 USD
+2026 en chiffres romains | 2026 → Roman numerals
+combien de jours en 2028 | January 1, 2029 − January 1, 2028 → days

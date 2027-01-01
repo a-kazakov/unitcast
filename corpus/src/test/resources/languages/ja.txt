@@ -60,3 +60,9 @@
 9時-17時 時間で | 17:00 − 9:00 → hours
 9から17まで | 17:00 − 9:00
 12月25日まであと何日 | December 25, 2027 − December 30, 2026 → days
+20は80の何パーセント | 20 ÷ 80 → %
+2027年7月4日は何曜日 | July 4, 2027 → day of the week
+今日は何曜日 | December 30, 2026 → day of the week
+ドル為替レート | 1 USD
+2026をローマ数字で | 2026 → Roman numerals
+2028年は何日 | January 1, 2029 − January 1, 2028 → days

@@ -57,3 +57,9 @@
 एक किलो में कितने ग्राम | 1 kilogram → grams
 9 से 17 तक | 5:00 pm − 9:00 am
 25 दिसंबर तक कितने दिन बाकी हैं | December 25, 2027 − December 30, 2026 → days
+80 का कितना प्रतिशत 20 है | 20 ÷ 80 → %
+4 जुलाई 2027 को कौन सा दिन है | July 4, 2027 → day of the week
+आज कौन सा दिन है | December 30, 2026 → day of the week
+डॉलर रेट | 1 USD
+2026 रोमन अंकों में | 2026 → Roman numerals
+2028 में कितने दिन | January 1, 2029 − January 1, 2028 → days

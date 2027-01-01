@@ -83,3 +83,9 @@ desconto de 20% sobre 80 | 80 − 20% × 80
 2 horas e meia quantos minutos são | 2 hours + 0,5 hours → minutes
 5 mg por 1 kg | 5 milligrams ÷ 1 kilogram
 5 € por um kg | 5 EUR ÷ 1 kilogram
+que porcentagem é 20 de 80 | 20 ÷ 80 → %
+que dia da semana é 4 de julho de 2027 | July 4, 2027 → day of the week
+que dia é hoje | December 30, 2026 → day of the week
+cotação do dólar | 1 USD
+2026 em algarismos romanos | 2026 → Roman numerals
+quantos dias tem 2028 | January 1, 2029 − January 1, 2028 → days

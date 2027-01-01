@@ -72,3 +72,9 @@ diskaun 20% untuk 80 | 80 − 20% × 80
 diskaun 20% daripada 80 | 80 − 20% × 80
 80 diskaun 20% | 80 − 20% × 80
 5 jam berapa minit | 5 hours → minutes
+berapa peratus 20 daripada 80 | 20 ÷ 80 → %
+4 Julai 2027 hari apa | July 4, 2027 → day of the week
+hari ini hari apa | December 30, 2026 → day of the week
+kadar pertukaran dolar | 1 USD
+2026 dalam angka Roman | 2026 → Roman numerals
+berapa hari dalam 2028 | January 1, 2029 − January 1, 2028 → days

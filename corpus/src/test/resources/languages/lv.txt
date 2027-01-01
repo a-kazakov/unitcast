@@ -131,3 +131,9 @@ atlaide 20% 80 eiro | 80 EUR − 20% × 80 EUR
 3 gab pa 5 € | 3 pieces × 5 EUR/piece
 plkst. 9-17 stundās | 17:00 − 9:00 → hours
 no plkst. 9 līdz 17 stundās | 17:00 − 9:00 → hours
+cik procenti ir 20 no 80 | 20 ÷ 80 → %
+kura nedēļas diena ir 2027. gada 4. jūlijs | July 4, 2027 → day of the week
+kāda šodien diena | December 30, 2026 → day of the week
+dolāra kurss | 1 USD
+2026 romiešu cipariem | 2026 → Roman numerals
+cik dienu ir 2028. gadā | January 1, 2029 − January 1, 2028 → days

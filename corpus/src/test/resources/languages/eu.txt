@@ -70,3 +70,9 @@ hamar bider hiru gehi bi | 10 × 3 + 2
 5 euro zenbat zentimo dira | 5 EUR → zentimo (euro cents)
 2 ordu eta erdi minututan | 2 hours + 0,5 hours → minutes
 zenbat egun falta dira abenduaren 25era arte | December 25, 2027 − December 30, 2026 → days
+20 80ren zer ehuneko da | 20 ÷ 80 → %
+2027ko uztailaren 4a zein egun | July 4, 2027 → day of the week
+gaur zer egun da | December 30, 2026 → day of the week
+dolarraren kanbio tasa | 1 USD
+2026 zenbaki erromatarretan | 2026 → Roman numerals
+zenbat egun ditu 2028 | January 1, 2029 − January 1, 2028 → days

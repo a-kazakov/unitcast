@@ -62,3 +62,9 @@
 দুঘণ্টাত ১০০ কিমি | 100 kilometers ÷ 2 hours
 দুকেজিত ১২০ টকা | 120 INR ÷ 2 kilograms
 ২৫ ডিচেম্বৰলৈ কিমান দিন | December 25, 2027 − December 30, 2026 → days
+80 ৰ কিমান শতাংশ 20 | 20 ÷ 80 → %
+4 জুলাই 2027 কি বাৰ | July 4, 2027 → day of the week
+আজি কি বাৰ | December 30, 2026 → day of the week
+ডলাৰৰ বিনিময় হাৰ | 1 USD
+2026 ৰোমান সংখ্যাত | 2026 → Roman numerals
+2028 ত কিমান দিন | January 1, 2029 − January 1, 2028 → days

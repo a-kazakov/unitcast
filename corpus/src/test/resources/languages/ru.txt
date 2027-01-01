@@ -131,3 +131,9 @@ sin(30 град) | sin(30 degrees)
 10 г на 100 г | 10 grams ÷ 100 grams
 3 м на 4 м | 3 meters × 4 meters
 5kk рублей | 5 000 000 RUB
+сколько процентов 20 от 80 | 20 ÷ 80 → %
+какой день недели 4 июля 2027 | July 4, 2027 → day of the week
+какое сегодня число | December 30, 2026 → day of the week
+курс доллара | 1 USD
+2026 римскими цифрами | 2026 → Roman numerals
+сколько дней в 2028 году | January 1, 2029 − January 1, 2028 → days

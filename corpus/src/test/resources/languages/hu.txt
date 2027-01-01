@@ -163,3 +163,9 @@ hány gramm a kiló | 1 kilogram → grams
 9:00-17 órában | 17:00 − 9:00 → hours
 9-től 17-ig | 17:00 − 9:00
 2 óra és fél percben | 2 hours + (1 ÷ 2) hours → minutes
+80-nak hány százaléka 20 | 20 ÷ 80 → %
+milyen nap volt 2027. július 4. | July 4, 2027 → day of the week
+milyen nap van ma | December 30, 2026 → day of the week
+dollár árfolyam | 1 USD
+2026 római számmal | 2026 → Roman numerals
+hány nap van 2028-ban | January 1, 2029 − January 1, 2028 → days

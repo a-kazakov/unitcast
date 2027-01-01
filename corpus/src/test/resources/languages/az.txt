@@ -76,3 +76,9 @@ yanvarın 1-nə neçə həftə qalıb | January 1, 2027 − December 30, 2026 �
 1 gündə neçə saat var | 1 day → hours
 1 saat yarımda neçə dəqiqə var | 1 hour + 0,5 hours → minutes
 1 kilo yarımda neçə qram var | 1 kilogram + 0,5 kilograms → grams
+20 80-in neçə faizidir | 20 ÷ 80 → %
+4 iyul 2027 həftənin hansı günüdür | July 4, 2027 → day of the week
+bu gün hansı gündür | December 30, 2026 → day of the week
+dollar məzənnəsi | 1 USD
+2026 Roma rəqəmləri ilə | 2026 → Roman numerals
+2028-də neçə gün var | January 1, 2029 − January 1, 2028 → days
