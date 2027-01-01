@@ -54,7 +54,9 @@ def verify(source):
         for i, q, old, new in changes(
             source, lambda text, *_: arm_range.fullmatch(text)
         )
-        if old.get("answers") and new.get("error", {}).get("reason") == "InvalidNumber"
+        if arm_range.fullmatch(q["text"])
+        and old.get("answers")
+        and new.get("error", {}).get("reason") == "InvalidNumber"
     }
     questions = [c for *_, c in rows.values()]
     oracle = answers("latest-jvm", questions)

@@ -58,37 +58,50 @@ def lang_order(req, old, new):
     )
 
 
-def shared(req, old, new):
-    active = req.get("active", [])
-    if (
-        len(active) != 2
-        or "en" not in active
-        or "languages" not in old
-        or "languages" not in new
+def presentation(req, old, new):
+    """Check the same printed line, menu choices, selections and stored result."""
+    if not old.get("answers") or without(old, "menus", "parsed") != without(
+        new, "menus", "parsed"
     ):
-        return False
-    if not re.search(
-        r"(?<![^\W\d_])(?:mph|mpg|psi|deg|knots|[kMGT]?bps|mi|nmi|kt|kts)(?![^\W\d_])",
-        req["text"],
-        re.I,
-    ):
-        return False
-    if (
-        req.get("languages")
-        or req.get("picks")
-        or set(old["languages"]) - set(new["languages"]) != {"en"}
-        or "en" in new["languages"]
-    ):
-        return False
-    if sorted(new["languages"] + ["en"]) != sorted(old["languages"]):
-        return False
-    if scores(old, "language_scores") != sorted(
-        scores(new, "language_scores") + ["1.0\t1798608960000\ten"]
-    ):
-        return False
-    return without(old, "languages", "language_scores") == without(
-        new, "languages", "language_scores"
-    )
+        return
+    if len(old["menus"]) != len(new["menus"]):
+        return
+    for a, b in zip(old["menus"], new["menus"]):
+        if without(a, "options") != without(b, "options"):
+            return
+        if sorted(a["options"], key=str_choice) != sorted(b["options"], key=str_choice):
+            return
+    a, b = old["parsed"], new["parsed"]
+    if a == b:
+        return "choice_order"
+    if without(a, "segments") != without(b, "segments"):
+        return
+    raw = req["text"].encode("utf-16-le")
+    if len(a["segments"]) != len(b["segments"]):
+        return
+    for x, y in zip(a["segments"], b["segments"]):
+        if without(x, "source") != without(y, "source"):
+            return
+        if x == y:
+            continue
+        left, right = x["source"], y["source"]
+        for span in [left, right]:
+            i, j = span["start"] * 2, span["end"] * 2
+            if not 0 <= i < j <= len(raw):
+                return
+            try:
+                if not raw[i:j].decode("utf-16-le").strip():
+                    return
+            except UnicodeDecodeError:
+                return
+        # Same token, with or without its attached suffix or repeated target.
+        if (left["start"] - right["start"]) * (left["end"] - right["end"]) > 0:
+            return
+    return "source_extent"
+
+
+def str_choice(option):
+    return option["reading"], option["name"]
 
 
 def prefix(req, old, new):
