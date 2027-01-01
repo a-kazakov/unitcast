@@ -661,3 +661,28 @@ fn a_conversion_marker_can_exchange_places_with_a_powered_unit() {
     assert_eq!(a.menus[1].span.start, 15);
     assert_eq!(a.menus[0].options[1].name, a.menus[1].options[0].name);
 }
+
+#[test]
+fn a_bare_part_cannot_form_a_product_without_an_amount() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for text in ["s·A", "min * kg"] {
+        let failure = e.answer(text, &r).error.unwrap();
+        assert_eq!(failure.reason, unitcast::Reason::IncompatibleUnits);
+        assert_eq!(failure.span.text(text), Some(text));
+    }
+    assert_eq!(e.answer("1 s·A", &r).answers[0].text, "1 C");
+}
+
+#[test]
+fn shared_symbols_preserve_incompatible_conversions() {
+    for code in ["ar", "es", "de", "ja", "ko"] {
+        let e = engine(&[code, "en"], "en");
+        let r = request("en");
+        for text in ["0xFF in kg", "9.8 m/s^2 in m/s"] {
+            let failure = e.answer(text, &r).error.unwrap();
+            assert_eq!(failure.reason, unitcast::Reason::IncompatibleUnits);
+            assert_eq!(failure.span.text(text), Some(text));
+        }
+    }
+}

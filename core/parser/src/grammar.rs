@@ -1470,6 +1470,19 @@ impl<'a> Reader<'a> {
         {
             return Ok(None);
         }
+        // A fragment of a larger measure cannot form a compound
+        // unit by itself. Point at the whole incompatible product.
+        if self.at == 0
+            && self.unit().is_some_and(|u| u.part)
+            && let [first, join, last] = self.words.as_slice()
+            && join.multiplies()
+            && last.alt.unit.is_some()
+        {
+            return Err(error(
+                Reason::IncompatibleUnits,
+                first.token.span.union(last.token.span),
+            ));
+        }
         let saved = (self.at, self.penalty, self.depth);
         let start = self.span();
         let leading_power = self
