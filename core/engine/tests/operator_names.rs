@@ -270,3 +270,29 @@ fn an_arithmetic_divisor_requires_an_explicit_function_call() {
         assert_eq!(reply.answers[0].text, "50 m", "{text}: {:?}", reply.parsed);
     }
 }
+
+#[test]
+fn complete_numeric_amounts_take_a_unit_before_a_percentage_adjustment() {
+    let reader = engine(&["en"], "en");
+    let settings = request("en");
+    for (text, expected) in [
+        ("½ lb + 10%", "8.8 oz"),
+        ("1½ lb + 10%", "1.65 lb"),
+        ("1½ sec + 10%", "1.65 s"),
+        ("1k lb + 10%", "1,100 lb"),
+        ("1.5 k lb + 10%", "1,650 lb"),
+        ("one thousand lb + 10%", "1,100 lb"),
+        ("IV lb + 10%", "4.4 lb"),
+        ("pi lb + 10%", "3.46 lb"),
+        ("1½ lb(8)", "4.5"),
+        ("1k lb(8)", "3,000"),
+    ] {
+        let reply = reader.answer(text, &settings);
+        assert_eq!(
+            reply.answers.first().map(|a| a.text.as_str()),
+            Some(expected),
+            "{text}: {:?}",
+            reply.parsed
+        );
+    }
+}

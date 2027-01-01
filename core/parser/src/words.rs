@@ -1418,13 +1418,17 @@ impl Parser {
             let adjustment = signed && rest.get(2).is_some_and(|p| p.token.text == "%");
             let unit_position = target
                 || previous.is_some_and(|term| {
-                    term.token.value().is_some()
+                    !matches!(term.token.kind, TokenKind::Word | TokenKind::Sign)
                         || term.token.text == "/"
                         || adjustment && term.token.text == "*"
                         || term.options.iter().any(|a| {
                             a.has(|p| matches!(p, Production::JoinUnits | Production::Divisor))
                                 || a.uses.iter().any(|sense| match sense {
-                                    Sense::Operator(Operator::Divide) | Sense::Number(_) => true,
+                                    Sense::Operator(Operator::Divide)
+                                    | Sense::Number(_)
+                                    | Sense::Numeral(_)
+                                    | Sense::Constant(_)
+                                    | Sense::Scale(_) => true,
                                     Sense::Operator(Operator::Multiply) => adjustment,
                                     _ => false,
                                 })
