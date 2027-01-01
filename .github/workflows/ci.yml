@@ -49,6 +49,17 @@ jobs:
         id: tests
         run: node tools/tests/run.mjs
 
+      - name: Temporary check of a real stop
+        if: ${{ !cancelled() }}
+        run: |
+          node --input-type=module -e "
+          import { runAll } from './tools/tests/run.mjs';
+          const args = [':parser:rules:test', '--rerun', '--console=plain', '-Punitcast.logTests=true'];
+          console.log(await runAll({ suites: [{ command: './gradlew', args }], limit: 20, cores: 4 }));"
+          workers() { ps -Awwo pid,etimes,args | grep -F "Dorg.gradle.internal.worker.tmpdir=" | grep -v grep | cut -c1-150; }
+          echo "workers left: $(workers | wc -l)"; workers; sleep 15
+          echo "workers left 15 s later: $(workers | wc -l)"; workers; uptime
+
       - name: Build and analyse
         if: ${{ !cancelled() }}
         run: >
