@@ -60,17 +60,18 @@ internal class Scores private constructor(private val uses: Map<String, Use>) {
 internal object FakeUsage : StoredUsage {
     override fun read(stored: String) = stored.lines().mapNotNull {
         val fields = it.split('\t')
-        if (fields.size < 2) null else HistoryEntry(
-            fields[0], fields[1], fields.drop(2).mapNotNull(PickedReading::decoded),
-        )
+        if (fields.size < 2) return@mapNotNull null
+        HistoryEntry(fields[0], fields[1], fields.drop(2).mapNotNull(PickedReading::decoded))
     }
 
     override fun same(left: HistoryEntry, right: HistoryEntry) =
         left.text == right.text && left.picks.map { it.copy(isDefault = false) }.toSet() ==
             right.picks.map { it.copy(isDefault = false) }.toSet()
 
-    override fun remember(stored: String, entry: HistoryEntry, replaced: HistoryEntry?) =
-        restore("", listOf(entry) + read(stored).filterNot { same(it, entry) || replaced != null && same(it, replaced) })
+    override fun remember(stored: String, entry: HistoryEntry, replaced: HistoryEntry?): String {
+        val rest = read(stored).filterNot { same(it, entry) || (replaced != null && same(it, replaced)) }
+        return restore("", listOf(entry) + rest)
+    }
 
     override fun restore(stored: String, entries: List<HistoryEntry>) =
         (read(stored) + entries).take(HISTORY_SIZE).joinToString("\n") {

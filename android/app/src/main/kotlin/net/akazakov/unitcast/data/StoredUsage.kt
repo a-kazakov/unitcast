@@ -42,9 +42,10 @@ internal object CoreUsage : StoredUsage {
 
     override fun same(left: HistoryEntry, right: HistoryEntry) = sameQuery(left.saved(), right.saved())
 
-    override fun move(picks: List<PickedReading>, before: String, after: String) =
-        if (picks.isEmpty()) emptyList() else movedPicks(picks.map(PickedReading::encoded), before, after)
-            .mapNotNull(PickedReading::decoded)
+    override fun move(picks: List<PickedReading>, before: String, after: String): List<PickedReading> {
+        if (picks.isEmpty()) return emptyList()
+        return movedPicks(picks.map(PickedReading::encoded), before, after).mapNotNull(PickedReading::decoded)
+    }
 
     override fun ranked(stored: String, now: Instant): Map<String, Double> =
         rankedScores(stored, now.toEpochMilli()).associate { it.key to it.score }

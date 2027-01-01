@@ -112,9 +112,10 @@ class ScreenSamplesTest {
             }
         }
         if (java.lang.Boolean.getBoolean("unitcast.updateSamples")) {
-            file.writeText(samples.entries.joinToString(",\n", "{\n", "\n}\n") { (key, sample) ->
+            val json = samples.entries.joinToString(",\n", "{\n", "\n}\n") { (key, sample) ->
                 "  ${gson.toJson(key)}: ${gson.toJson(sample)}"
-            })
+            }
+            file.writeText(json)
         }
         val fixtures = JsonParser.parseString(file.readText()).asJsonObject
         assertEquals(samples.keys, fixtures.keySet())

@@ -19,5 +19,6 @@ public class ExchangeRates(
 /** Only a complete, dated table can replace the offline cache. */
 public fun exchangeRatesFrom(json: String): ExchangeRates? {
     val table = readRates(json) ?: return null
-    return ExchangeRates(LocalDate.parse(table.date), table.values.mapValues { it.value.toBigDecimal() }, table.snapshot)
+    val values = table.values.mapValues { it.value.toBigDecimal() }
+    return ExchangeRates(LocalDate.parse(table.date), values, table.snapshot)
 }
