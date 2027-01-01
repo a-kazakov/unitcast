@@ -1059,6 +1059,9 @@ impl<'a> Reader<'a> {
                 if left.moment() && self.has(|p| matches!(p, CurrentMoment)) {
                     self.step();
                 }
+                if self.token().is_some_and(|t| t.value().is_some()) {
+                    return Err(self.failure(Reason::MissingOperator));
+                }
                 if self.word().is_some() {
                     return Err(error(Reason::Syntax, start));
                 }

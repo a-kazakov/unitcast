@@ -10,6 +10,7 @@ use unitcast_number::One;
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Alternative {
     pub unit: Option<usize>,
+    pub adjacent_rank: Option<i32>,
     pub uses: Vec<Sense>,
     pub zone: Option<NamedZone>,
     pub reading: Option<Reading>,
@@ -627,7 +628,7 @@ impl Parser {
                         .is_none_or(|u| u.written_after || !afters.contains(&&u.reading))
                 });
             }
-            // Dropping a question before a bare unit would turn an
+            // Dropping a question before a bare unit would change an
             // incompatible conversion into an unrelated quotient.
             let asks_unit = next
                 .is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some())
@@ -714,7 +715,31 @@ impl Parser {
                     option.cost = option.cost.saturating_sub(200);
                 }
             }
+            if phrase.languages.len() > 1
+                && let Some(following) = next
+            {
+                self.contested_connector(&mut options, tokens, phrase, following);
+            }
             options.sort_by_key(|o| o.cost);
+            // Units with a common measure can only form a descending
+            // sum in their preferred sizes. A change of case must not
+            // make the second term smaller to finish the expression.
+            if before && options.len() > 1 && !q.choices.iter().any(|c| c.span == phrase.token.span)
+            {
+                let mut sizes = BTreeMap::new();
+                for alt in &mut options {
+                    if let Some(spelling) = alt.unit.and_then(|i| self.data.spellings.get(i))
+                        && let [(id, 1)] = spelling.reading.factors.as_slice()
+                        && let Some(unit) = self.data.units.get(id)
+                    {
+                        alt.adjacent_rank = Some(
+                            *sizes
+                                .entry((&unit.dimension, &unit.standard))
+                                .or_insert(unit.size_rank),
+                        );
+                    }
+                }
+            }
             if options.is_empty() && phrase.token.kind == TokenKind::Word {
                 let remainder = key(tokens
                     .iter()

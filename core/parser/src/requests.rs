@@ -260,9 +260,8 @@ impl Reader<'_> {
         };
         if matches!(base.kind, Expr::Binary(Operator::Divide, ..))
             && base
-                .span
-                .text(&self.query.text)
-                .is_some_and(|s| !s.chars().any(|c| c.is_ascii_digit()))
+                .folded()
+                .is_some_and(|n| n < unitcast_number::integer(1))
         {
             return None;
         }

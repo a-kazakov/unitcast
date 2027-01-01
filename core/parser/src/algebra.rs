@@ -302,9 +302,22 @@ impl Reader<'_> {
             .units
             .first()
             .and_then(|u| self.parser.data.units.get(&u.id));
+        let size = |factor: &UnitFactor, unit: &CatalogUnit| {
+            self.words
+                .iter()
+                .find(|w| w.token.span == factor.span)
+                .and_then(|w| w.alt.adjacent_rank)
+                .unwrap_or(unit.size_rank)
+        };
         let descending = !l.grouped
             && left_unit.zip(right_unit).is_some_and(|(a, b)| {
-                a.dimension == b.dimension && a.standard == b.standard && a.size_rank > b.size_rank
+                a.dimension == b.dimension
+                    && a.standard == b.standard
+                    && a.size_rank > b.size_rank
+                    && l.units
+                        .last()
+                        .zip(r.units.first())
+                        .is_some_and(|(x, y)| size(x, a) > size(y, b))
             })
             && r.units.first().is_some_and(|f| f.exponent == 1)
             && r.units.iter().skip(1).all(|f| f.exponent < 0);

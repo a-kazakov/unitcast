@@ -69,3 +69,16 @@ fn a_calculated_part_can_be_negative_or_span_a_long_group() {
         ("en", "(30 + 10 + 5 - 25) of 80 in %", "25%"),
     ]);
 }
+
+#[test]
+fn a_sum_of_adjacent_amounts_requires_descending_units_in_their_preferred_case() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for query in ["1 TB 5 TiB", "1013.25 mbar 1 atm", "10 mm 917 in"] {
+        assert_eq!(
+            e.answer(query, &r).error.map(|error| error.reason),
+            Some(unitcast::Reason::MissingOperator),
+            "{query}"
+        );
+    }
+}

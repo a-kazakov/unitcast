@@ -7,7 +7,7 @@ fn dense(c: char) -> bool {
 }
 impl Parser {
     /// A literal is already a whole word. Splitting its final letter
-    /// as an inflection can turn it into a unit and a connector.
+    /// as an inflection can produce a unit and a connector.
     pub(crate) fn roman_literal(&self, name: &str) -> Option<u32> {
         if name.len() > 1
             && self
