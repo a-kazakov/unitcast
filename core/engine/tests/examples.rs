@@ -1,6 +1,8 @@
 #![forbid(unsafe_code)]
 #![allow(clippy::unwrap_used)]
 #![allow(clippy::arithmetic_side_effects)]
+#[path = "support/batches.rs"]
+mod batches;
 mod support;
 use support::*;
 use unitcast::*;
@@ -270,38 +272,46 @@ fn every_convertible_unit_with_peers_has_nonzero_alternatives() {
     let words = c.language("en").unwrap();
     let mut r = request("en");
     r.count = 5;
-    let mut failures = Vec::new();
-    let mut checked = 0;
-    for u in &c.units {
-        if u.dimension.0.is_empty() && u.traits.turning.is_none() {
-            continue;
-        }
-        if c.units
-            .iter()
-            .filter(|v| v.dimension == u.dimension)
-            .take(3)
-            .count()
-            < 3
-        {
-            continue;
-        }
-        for amount in ["2", "2000000"] {
-            let text = format!("{amount} {}", words.name_of(&u.id, UnitPlace::Alone));
-            let a = e.answer(&text, &r);
-            if a.answers.len() < 2
-                || a.answers
-                    .iter()
-                    .any(|row| row.key.as_ref() == Some(&u.id) || row.number == "0")
-            {
-                failures.push((
-                    text,
-                    a.error,
-                    a.answers.into_iter().map(|a| a.text).collect::<Vec<_>>(),
-                ));
+    let batches = batches::run(&c.units, 8, |units| {
+        let mut failures = Vec::new();
+        let mut checked = 0usize;
+        for u in units {
+            if u.dimension.0.is_empty() && u.traits.turning.is_none() {
+                continue;
             }
-            checked += 1;
+            if c.units
+                .iter()
+                .filter(|v| v.dimension == u.dimension)
+                .take(3)
+                .count()
+                < 3
+            {
+                continue;
+            }
+            for amount in ["2", "2000000"] {
+                let text = format!("{amount} {}", words.name_of(&u.id, UnitPlace::Alone));
+                let a = e.answer(&text, &r);
+                if a.answers.len() < 2
+                    || a.answers
+                        .iter()
+                        .any(|row| row.key.as_ref() == Some(&u.id) || row.number == "0")
+                {
+                    failures.push((
+                        text,
+                        a.error,
+                        a.answers.into_iter().map(|a| a.text).collect::<Vec<_>>(),
+                    ));
+                }
+                checked += 1;
+            }
         }
-    }
+        (checked, failures)
+    });
+    let checked: usize = batches.iter().map(|(count, _)| *count).sum();
+    let failures = batches
+        .into_iter()
+        .flat_map(|(_, failures)| failures)
+        .collect::<Vec<_>>();
     assert!(checked > 500);
     assert!(
         failures.is_empty(),

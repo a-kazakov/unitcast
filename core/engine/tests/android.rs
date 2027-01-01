@@ -4,6 +4,8 @@
 //! Checks that use the app's resources and requests. They belong in this
 //! integration test so that the engine itself has no platform dependencies.
 
+#[path = "support/pool.rs"]
+mod pool;
 mod support;
 
 use std::{
@@ -135,18 +137,16 @@ fn examples_are_queries_in_their_own_language() {
         "/../../android/app/src/main/res"
     ))
     .unwrap();
-    for dir in folders {
+    let checks = pool::map(folders, 8, |dir| {
         let folder = dir.unwrap().path();
         let file = folder.join("strings.xml");
         if !file.is_file() {
-            continue;
+            return None;
         }
         let xml = fs::read_to_string(file).unwrap();
-        let Some((_, language)) = xml.split_once(r#"<string name="language">"#) else {
-            continue;
-        };
+        let (_, language) = xml.split_once(r#"<string name="language">"#)?;
         let code = language.split_once("</string>").unwrap().0;
-        seen.insert(code.to_owned());
+        let mut issues = vec![];
         let list = xml
             .split_once(r#"<string-array name="examples">"#)
             .unwrap()
@@ -171,14 +171,19 @@ fn examples_are_queries_in_their_own_language() {
         for (index, text) in examples.iter().enumerate() {
             let result = e.answer(text, &r);
             if result.error.is_some() || result.answers.is_empty() {
-                failures.push(format!("{code} {text} {:?}", result.error));
+                issues.push(format!("{code} {text} {:?}", result.error));
             } else if index == 0 && result.answers[0].key.as_deref() != Some(local) {
-                failures.push(format!(
+                issues.push(format!(
                     "{code} {text} expected {local}, got {}",
                     result.answers[0].text
                 ));
             }
         }
+        Some((code.to_owned(), issues))
+    });
+    for (code, issues) in checks.into_iter().flatten() {
+        seen.insert(code);
+        failures.extend(issues);
     }
     assert_eq!(seen, language_codes().map(String::from).collect());
     failures.sort();
