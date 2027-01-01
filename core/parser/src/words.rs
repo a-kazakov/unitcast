@@ -85,6 +85,27 @@ impl Parser {
     // complete unit and the next connector, in either order. Keep the
     // connector when neighboring amounts already call for a quotient.
     fn crosses_join(&self, rest: &[Token], n: usize, key: &str, previous: Option<&Phrase>) -> bool {
+        // An article may also mean division. Keep that reading between
+        // an amount and a fraction even when both words name the fraction.
+        if previous.is_some_and(|p| p.token.value().is_some())
+            && let Some((article, part)) = key.rsplit_once(' ')
+        {
+            let fraction = |name: &str| {
+                self.words.get(name).is_some_and(|ws| {
+                    ws.iter().any(|w|
+                 matches!(&w.sense, Sense::Number(num) if num.kind==NumberWordKind::Fraction))
+                })
+            };
+            if fraction(key)
+                && fraction(part)
+                && self.words.get(article).is_some_and(|ws| {
+                    ws.iter()
+                        .any(|w| matches!(w.sense, Sense::Role(Production::UnitQuestion, _)))
+                })
+            {
+                return true;
+            }
+        }
         if n != 2
             || previous.is_none()
             || self.joins_units(key)

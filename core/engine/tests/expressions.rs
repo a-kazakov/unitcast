@@ -93,3 +93,18 @@ fn the_name_of_a_calendar_period_is_not_a_choice_of_quantity() {
     assert!(response.menus.is_empty());
     assert!(response.readings.is_empty());
 }
+
+#[test]
+fn an_article_before_a_fraction_can_divide_an_existing_amount() {
+    let parser = engine(&["af"], "en");
+    for (query, expected) in [
+        ("'n halwe kilo in gram", "(1 ÷ 2) kilograms → grams"),
+        (
+            "55607 'n halwe kilo in gram",
+            "55,607 ÷ (1 ÷ 2) kilograms → grams",
+        ),
+    ] {
+        let line = parser.answer(query, &request("en")).parsed;
+        assert_eq!(line.map(|p| p.text).as_deref(), Some(expected), "{query}");
+    }
+}
