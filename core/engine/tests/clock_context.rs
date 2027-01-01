@@ -270,21 +270,29 @@ fn an_explicit_current_moment_and_a_grouped_clock_keep_the_countdown() {
     let reader = support::engine(&["en"], "en");
     let mut r = support::request("en");
     r.now = "2026-12-29T12:00:00Z".parse().unwrap();
-    let plain = reader.answer("from now until 3 pm in Tokyo time", &r);
-    assert_eq!(plain.answers.first().map(|a| a.text.as_str()), Some("18 h"));
-    for text in [
-        "from now until 3 pm in Tokyo time + 2 hours",
-        "from now to 3 pm in Tokyo time + 2 hours",
-        "hours until (3 pm in Tokyo time) + 2 hours",
-        "hours until (3 pm in Tokyo time + 2 hours)",
+    for opening in [
+        "from now until",
+        "from now to",
+        "now until",
+        "now to",
+        "hours until",
     ] {
-        let a = reader.answer(text, &r);
-        assert_eq!(
-            a.answers.first().map(|a| a.text.as_str()),
-            Some("20 h"),
-            "{text}: {:?}",
-            a.error
-        );
+        for (endpoint, expected) in [
+            ("3 pm in Tokyo time", "18 h"),
+            ("3 pm in Tokyo time + 2 hours", "20 h"),
+            ("2 hours + 3 pm in Tokyo time", "20 h"),
+            ("(3 pm in Tokyo time) + 2 hours", "20 h"),
+            ("(3 pm in Tokyo time + 2 hours)", "20 h"),
+        ] {
+            let text = format!("{opening} {endpoint}");
+            let answer = reader.answer(&text, &r);
+            assert_eq!(
+                answer.answers.first().map(|a| a.text.as_str()),
+                Some(expected),
+                "{text}: {:?}",
+                answer.error
+            );
+        }
     }
 }
 
@@ -293,11 +301,15 @@ fn a_zone_conversion_inside_a_work_interval_cannot_return_a_negative_wait() {
     let reader = support::engine(&["en"], "en");
     let mut r = support::request("en");
     r.now = "2026-12-29T23:00:00Z".parse().unwrap();
-    let text = "from 10 pm Eastern time until 6 am in Eastern time - 30 min in hours";
-    let answer = reader.answer(text, &r);
-    assert!(
-        answer.error.is_some() || answer.answers.first().map(|a| a.text.as_str()) == Some("7.5 h"),
-        "{text}: {:?}",
-        answer.parsed
-    );
+    for opening in ["from ", ""] {
+        let text =
+            format!("{opening}10 pm Eastern time until 6 am in Eastern time - 30 min in hours");
+        let answer = reader.answer(&text, &r);
+        assert!(
+            answer.error.is_some()
+                || answer.answers.first().map(|a| a.text.as_str()) == Some("7.5 h"),
+            "{text}: {:?}",
+            answer.parsed
+        );
+    }
 }
