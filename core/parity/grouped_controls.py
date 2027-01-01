@@ -10,7 +10,10 @@ os.environ["RATES"] = str(
 parts = []
 for i, r, a, b in rows(sys.argv[1]):
     m = re.fullmatch(r"\((.*)\) / (\d+)", r["text"])
-    if not m or not b.get("answers") or a.get("answers") == b["answers"]:
+    if not m or not b.get("answers"):
+        continue
+    # Even with identical values a missing target can change learned units.
+    if a.get("answers") == b["answers"] and a.get("units") == b.get("units"):
         continue
     parts.append((i, r, b, m[1], m[2]))
 

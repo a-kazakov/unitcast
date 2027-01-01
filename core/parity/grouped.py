@@ -80,7 +80,7 @@ def grouped(r, a, b):
     if old_reason != "Syntax":
         if (
             old_reason not in (None, "IncompatibleUnits")
-            or a.get("answers") == b["answers"]
+            or (a.get("answers") == b["answers"] and a.get("units") == b.get("units"))
         ):
             return
         if not any(
