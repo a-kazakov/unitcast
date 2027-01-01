@@ -323,6 +323,7 @@ impl Reader<'_> {
             && r.units.iter().skip(1).all(|f| f.exponent < 0);
         Facts {
             left_quantity: l.kind() == Kind::Quantity,
+            price_on_right: self.price(r) && !self.price(l),
             right_quantity: r.kind() == Kind::Quantity,
             left_plain: l.plain(),
             right_plain: r.plain(),
@@ -643,10 +644,44 @@ impl Reader<'_> {
         result.whole_day = add && l.whole_day && r.whole_day;
         Ok(result)
     }
-    /// A marked amount is for one of the other operand. A written
-    /// rate takes precedence when it already names that denominator.
-    pub fn each_action(&self, left: &Value, right: &Value, facts: &Facts) -> Option<Action> {
-        if !left.each && !right.each {
+    pub fn price(&self, value: &Value) -> bool {
+        value.units.iter().any(|f| {
+            f.exponent > 0
+                && self
+                    .parser
+                    .data
+                    .units
+                    .get(&f.id)
+                    .is_some_and(|unit| unit.standard.is_some())
+        })
+    }
+    fn counts(&self, value: &Value) -> bool {
+        let mut positive = value.units.iter().filter(|f| f.exponent > 0).peekable();
+        positive.peek().is_some()
+            && positive.all(|f| {
+                self.parser
+                    .data
+                    .units
+                    .get(&f.id)
+                    .is_some_and(|unit| unit.counted)
+            })
+    }
+    /// A rate with a matching side already states how the quantities
+    /// combine. Otherwise a price or a counted unit settles the order,
+    /// followed by the position of the marker and the connector.
+    pub fn each_action(
+        &self,
+        left: &Value,
+        right: &Value,
+        facts: &Facts,
+        amount_last: bool,
+    ) -> Option<Action> {
+        if !left.each && !right.each
+            || facts.cancels
+            || facts.reverse_cancels
+            || facts.counts_right
+            || facts.right_rate && facts.numerator
+        {
             return None;
         }
         if left
@@ -657,27 +692,23 @@ impl Reader<'_> {
         {
             return Some(Action::Reject);
         }
-        let is_price = |value: &Value| {
-            value.units.iter().any(|f| {
-                f.exponent > 0
-                    && self
-                        .parser
-                        .data
-                        .units
-                        .get(&f.id)
-                        .is_some_and(|unit| unit.standard.is_some())
-            })
+        let amount_on_right = match (self.price(left), self.price(right)) {
+            (true, true) => return None,
+            (true, false) => false,
+            (false, true) => true,
+            _ if right.each => true,
+            _ => match (self.counts(left), self.counts(right)) {
+                (true, false) => true,
+                (false, true) => false,
+                _ => amount_last || facts.right_rate && !facts.left_rate,
+            },
         };
-        if (right.each || left.each && is_price(right) && !facts.cancels)
-            && !facts.reverse_cancels
-            && !is_price(left)
-        {
-            Some(Action::UnitPrice)
-        } else if left.each && !facts.cancels && !is_price(right) {
-            Some(Action::ReversePrice)
+        let (count, action) = if amount_on_right {
+            (left, Action::UnitPrice)
         } else {
-            None
-        }
+            (right, Action::ReversePrice)
+        };
+        (!(count.each && count.plain())).then_some(action)
     }
     fn total(&mut self, mut count: Value, mut amount: Value) -> Result<Value> {
         count.each = false;

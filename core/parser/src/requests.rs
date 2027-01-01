@@ -249,16 +249,20 @@ impl Reader<'_> {
 
     /// A final percentage question asks for a ratio. Written fractions
     /// keep their ordinary multiplicative interpretation.
-    pub fn share_end(&self, part: &Value) -> Option<usize> {
+    pub fn share_end(&self, part: &Value) -> Option<(usize, Action)> {
         if part.kind() != Kind::Number {
             return None;
         }
-        let base = if let Expr::Negate(n) = &part.node.kind {
-            n
-        } else {
-            &part.node
-        };
-        if matches!(base.kind, Expr::Binary(Operator::Divide, ..))
+        fn unsigned(mut node: &Node) -> &Node {
+            while let Expr::Negate(child) = &node.kind {
+                node = child;
+            }
+            node
+        }
+        let base = unsigned(&part.node);
+        let fraction = matches!(&base.kind, Expr::Binary(Operator::Divide,l,r)
+            if matches!(unsigned(l).kind,Expr::Number(..)) && matches!(r.kind, Expr::Number(..)));
+        if (fraction || matches!(base.kind, Expr::Number(_, None)))
             && base
                 .folded()
                 .is_some_and(|n| n < unitcast_number::integer(1))
@@ -267,16 +271,18 @@ impl Reader<'_> {
         }
         let last = self.separator(|p| matches!(p, AskShare | Production::Target))?;
         let after = last.saturating_add(1);
-        let end = if self.words.get(last)?.alt.has(|r| matches!(r, AskShare)) {
-            after
+        // Leave a written conversion for the enclosing expression. It
+        // applies to the entire sum, including any earlier terms.
+        let (end, resume) = if self.words.get(last)?.alt.has(|r| matches!(r, AskShare)) {
+            (after, (after, Action::Share))
         } else if self.words.get(after)?.alt.has(|p| matches!(p, Percentage)) {
-            after.saturating_add(1)
+            (after.saturating_add(1), (last, Action::Divide))
         } else {
             return None;
         };
         self.words
             .get(end)
             .is_none_or(|w| w.token.text == ")")
-            .then_some(end)
+            .then_some(resume)
     }
 }

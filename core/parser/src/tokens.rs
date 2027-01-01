@@ -15,15 +15,16 @@ pub fn phrase_key(text: &str) -> String {
     let normalized = normalize(text);
     normalized.split_whitespace().collect::<Vec<_>>().join(" ")
 }
+fn plain_sign(sign: char) -> char {
+    match sign {
+        '−' | '–' | '‐' | '‑' => '-',
+        '×' | '·' | '⋅' => '*',
+        '÷' | '∕' | '⁄' => '/',
+        other => other,
+    }
+}
 fn normalize(text: &str) -> String {
-    text.nfkc()
-        .map(|ch| match ch {
-            '−' | '–' | '‐' | '‑' => '-',
-            '×' | '·' | '⋅' => '*',
-            '÷' | '∕' | '⁄' => '/',
-            other => other,
-        })
-        .collect()
+    text.nfkc().map(plain_sign).collect()
 }
 pub fn folded_key(key: &str) -> String {
     fold_key(key, false)
@@ -388,18 +389,15 @@ impl Scanner<'_> {
                 continue;
             }
             let signed = matches!(previous, ',' | ';');
+            let space_before = i.checked_sub(1).is_some_and(|j| self.ch(j).is_whitespace());
+            let space_after = self.ch(i.saturating_add(1)).is_whitespace();
             if depth == 0
-                && (match c {
-                    ')' | '*' | '×' | '÷' => true,
-                    '/' => {
-                        self.ch(i.saturating_add(1)).is_whitespace()
-                            || i.checked_sub(1).is_some_and(|j| self.ch(j).is_whitespace())
-                    }
-                    '+' | '-' | '−' => {
-                        !signed
-                            && (self.ch(i.saturating_add(1)).is_whitespace()
-                                || previous.is_ascii_digit()
-                                || previous == ')')
+                && (match plain_sign(c) {
+                    ')' | '*' => true,
+                    '/' => space_before || space_after || previous == ')',
+                    ':' => space_before && space_after,
+                    '+' | '-' => {
+                        !signed && (space_after || previous.is_ascii_digit() || previous == ')')
                     }
                     _ => {
                         c.is_alphabetic()

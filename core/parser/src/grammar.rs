@@ -606,7 +606,7 @@ impl<'a> Reader<'a> {
                 let rhs = self.expression(precedence.saturating_add(1))?;
                 let span = left.span().union(self.previous());
                 let total = if operator == Operator::Multiply && (left.each || rhs.each) {
-                    self.each_action(&left, &rhs, &self.facts(&left, &rhs))
+                    self.each_action(&left, &rhs, &self.facts(&left, &rhs), false)
                 } else {
                     None
                 };
@@ -695,11 +695,11 @@ impl<'a> Reader<'a> {
                 }
                 self.step();
                 if w.alt.has(|r| matches!(r, ShareJoin))
-                    && let Some(end) = self.share_end(&left)
+                    && let Some((end, action)) = self.share_end(&left)
                 {
                     let right = self.expression(SUM)?;
                     self.at = end;
-                    left = self.apply(Action::Share, left, right)?;
+                    left = self.apply(action, left, right)?;
                     continue;
                 }
                 let bare_side = w.alt.multiple
@@ -731,7 +731,17 @@ impl<'a> Reader<'a> {
                     self.penalty = self.penalty.saturating_sub(800);
                 }
                 let right_start = self.at;
-                let mut rhs = if bare_side
+                // A price for each cannot count another sum of money.
+                // A final monetary unit then converts the total.
+                let count_before_target = left.each && w.alt.has(|r| matches!(r, Lasting))
+                    && self.price(&left) && self.get(2).is_none()
+                    && self.token().is_some_and(|t| t.value().is_some())
+                    && self.unit_after(1).is_some_and(|entry| matches!(entry.reading.factors.as_slice(),
+                        [(id,1)] if self.parser.data.units.get(id).is_some_and(|u|u.standard.is_some())));
+                let mut rhs = if count_before_target {
+                    self.read_number()?
+                        .ok_or_else(|| self.failure(Reason::Syntax))?
+                } else if bare_side
                     || bare_amount
                     || w.alt.has(|r| matches!(r, Lasting))
                         && self.unit().is_some()
@@ -830,7 +840,7 @@ impl<'a> Reader<'a> {
                 {
                     Action::Divide
                 } else if w.alt.has(|p| matches!(p, LeadingRate | Lasting)) {
-                    self.each_action(&left, &rhs, &facts)
+                    self.each_action(&left, &rhs, &facts, w.alt.has(|p| matches!(p, LeadingRate)))
                         .unwrap_or_else(|| apply(&facts))
                 } else {
                     apply(&facts)
@@ -1005,7 +1015,7 @@ impl<'a> Reader<'a> {
                 }
                 let action = if let Some(f) = post {
                     self.step();
-                    self.each_action(&left, &rhs, &facts)
+                    self.each_action(&left, &rhs, &facts, false)
                         .unwrap_or_else(|| f(&facts))
                 } else if facts.written_cancels
                     && left

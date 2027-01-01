@@ -116,6 +116,7 @@ pub enum Production {
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Facts {
     pub left_quantity: bool,
+    pub price_on_right: bool,
     pub right_quantity: bool,
     pub left_plain: bool,
     pub right_plain: bool,
