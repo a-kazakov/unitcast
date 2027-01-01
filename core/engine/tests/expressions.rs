@@ -242,3 +242,28 @@ fn a_duration_with_every_divides_an_amount_but_descending_units_add() {
         );
     }
 }
+
+#[test]
+fn a_scale_after_a_half_multiplies_only_the_last_group() {
+    answers(&[
+        ("vi", "trăm rưỡi nghìn", "150,000"),
+        ("vi", "1 triệu hai trăm rưỡi nghìn", "1,250,000"),
+        ("vi", "4054 trăm rưỡi nghìn", "405,450,000"),
+        ("vi", "82038 trăm rưỡi nghìn", "8,203,850,000"),
+    ]);
+}
+
+#[test]
+fn a_rate_name_that_includes_one_still_divides_a_preceding_amount() {
+    for (language, query, expected) in [
+        ("hi", "36443 एक घंटे में कितने मिनट", "36,443/घंटा → मिनट"),
+        ("ur", "40199 ایک گھنٹے میں کتنے منٹ", "40,199/گھنٹہ ← منٹ"),
+    ] {
+        let response = engine(&[language], language).answer(query, &request("en"));
+        assert_eq!(
+            response.parsed.as_ref().map(|p| p.text.as_str()),
+            Some(expected),
+            "{query}"
+        );
+    }
+}

@@ -201,7 +201,16 @@ impl Reader<'_> {
             }
             if self.has(|p| matches!(p, PartSuffix)) && (standalone || previous.is_some()) {
                 self.step();
-                let half = last_multiple.checked_div(&integer(2)).unwrap_or_default();
+                // A later scale multiplies the entire current group.
+                // Only groups already marked by a larger scale stay apart.
+                let reference = if short.is_some()
+                    || matches!(previous, Some(K::Scale | K::Myriad | K::Dozen))
+                {
+                    &last_multiple
+                } else {
+                    &Fraction::one()
+                };
+                let half = reference.checked_div(&integer(2)).unwrap_or_default();
                 group = group.add(half);
                 value = Value::number(group.clone().add(&total), self.from(span));
                 continue;
@@ -348,10 +357,25 @@ impl Reader<'_> {
             }
             if kind == K::Hundreds {
                 last_multiple = integer(100);
+                // The scale can be the final part of a multiword number.
                 short = w
                     .alt
                     .roles()
-                    .find_map(|(r, v)| if matches!(r, ShortDigits) { v } else { None });
+                    .find_map(|(r, v)| if matches!(r, ShortDigits) { v } else { None })
+                    .or_else(|| {
+                        let (_, suffix) = w.token.text.rsplit_once(' ')?;
+                        self.parser
+                            .words
+                            .get(&folded_key(suffix))?
+                            .iter()
+                            .find_map(|name| {
+                                if let Sense::Role(ShortDigits, places) = name.sense {
+                                    places
+                                } else {
+                                    None
+                                }
+                            })
+                    });
             }
             self.step();
             previous = Some(kind);

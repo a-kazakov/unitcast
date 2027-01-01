@@ -359,6 +359,7 @@ pub fn data() -> ParserData {
         ("dudek", 20, Kind::Ten),
         ("tridek", 30, Kind::Ten),
         ("sento", 100, Kind::Hundred),
+        ("sentaro", 100, Kind::Hundred),
         ("dusento", 200, Kind::Hundreds),
         ("miriado", 10_000, Kind::Myriad),
         ("doz", 12, Kind::Dozen),

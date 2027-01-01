@@ -68,3 +68,6 @@ kvin mylo 2027	MissingOperator: 2027
 3 duono	MissingOperator: duono
 mylo 2	MissingOperator: 2
 du sento 5 mylo	MissingOperator: 5
+2 milion 4 sentaro kajduono mylo	2,450,000
+4054 sentaro kajduono mylo	405,450,000
+du sento kajduono	200.5
