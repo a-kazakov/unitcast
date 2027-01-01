@@ -1086,6 +1086,7 @@ impl Parser {
             if phrase.languages.len() > 1 || local_zone {
                 for other in &phrases {
                     if other.token.kind != TokenKind::Word
+                        && !(other.token.kind == TokenKind::Sign && other.token.text.contains(' '))
                         || other.token.span == phrase.token.span
                         || !local_zone && phrase.languages.is_subset(&other.languages)
                     {
@@ -2068,7 +2069,7 @@ impl Parser {
             // out the less common unit that fits the following target.
             if other >= 5.
                 && alt.unit.is_some()
-                && !(self.active_languages.len() > 1 && after_number && best_scale > 0.)
+                && !(p.languages.len() > 1 && after_number && best_scale > 0.)
             {
                 cost += 4000. * other.log2()
             }

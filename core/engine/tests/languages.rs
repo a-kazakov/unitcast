@@ -884,3 +884,18 @@ fn borrowed_prefixes_respect_the_order_of_the_native_symbols() {
         }
     }
 }
+
+#[test]
+fn a_local_abbreviation_keeps_its_meaning_beside_an_unrelated_language() {
+    for (codes, text, line) in [
+        (["en", "hu"], "500 Ft-nak a 20%-a", "20% × 500 HUF"),
+        (["en", "ru"], "5 м в с", "5 meters/second"),
+        (["ru", "en"], "5 м в с", "5 meters/second"),
+        (["kk", "en"], "20 C * 2", "20 speeds of light × 2"),
+        (["ky", "en"], "20 C * 2", "20 speeds of light × 2"),
+        (["mn", "en"], "20 C * 2", "20 speeds of light × 2"),
+    ] {
+        let a = engine(&codes, "en").answer(text, &request("en"));
+        assert_eq!(a.parsed.unwrap().text, line, "{codes:?} {text}");
+    }
+}

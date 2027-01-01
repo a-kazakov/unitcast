@@ -320,6 +320,11 @@ impl Parser {
             let Some(list) = known.get_mut(&language) else {
                 continue;
             };
+            // A borrowed duplicate does not consume a position in
+            // the local language's ranking.
+            list.retain(|(_, s, _, _)| {
+                !s.fallback || !native.contains(&(&s.reading, s.written_before))
+            });
             list.sort_by_key(|(_, s, exact, _)| (!exact, s.unlikely));
             let mut order = Vec::new();
             for (_, s, _, _) in list.iter() {
@@ -341,9 +346,6 @@ impl Parser {
                 }
             }
             for &(i, s, exact, _) in list.iter() {
-                if s.fallback && native.contains(&(&s.reading, s.written_before)) {
-                    continue;
-                }
                 let rank = order.iter().position(|r| **r == s.reading);
                 let hints = language
                     .and_then(|lang| weights.get(lang))
@@ -355,7 +357,19 @@ impl Parser {
                 results.push((i, score(rank, uses) * hints, score(rank, 0.) * hints));
             }
         }
-        results.sort_by(|a, b| b.1.total_cmp(&a.1));
+        // A single letter retains the language priority on a tie.
+        // Prefixes in longer symbols use the written capitalization.
+        let compound = phrase.chars().nth(1).is_some();
+        results.sort_by(|a, b| {
+            let exact = |i: usize| {
+                self.data
+                    .spellings
+                    .get(i)
+                    .is_some_and(|s| compound && s.text == phrase)
+            };
+            b.1.total_cmp(&a.1)
+                .then_with(|| exact(b.0).cmp(&exact(a.0)))
+        });
         let mut seen = BTreeSet::new();
         results.retain(|(i, _, _)| {
             self.data
