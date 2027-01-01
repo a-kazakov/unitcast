@@ -519,3 +519,29 @@ fn an_exponent_attached_to_a_unit_precedes_a_competing_word() {
     let duration = reader.answer("5 kg / 6 in2h", &r);
     assert_eq!(duration.parsed.unwrap().text, "5 kilograms ÷ 6 ÷ 2 hours");
 }
+
+#[test]
+fn complete_answers_for_long_arithmetic_fit_a_phone_stack() {
+    let engine = engine(&["en", "ko", "de"], "en");
+    let request = request("en");
+    std::thread::Builder::new()
+        .stack_size(524_288)
+        .spawn(move || {
+            for (operator, printed, expected) in [
+                (" + ", " + ", "500"),
+                (" * ", " × ", "1"),
+                (" / ", " ÷ ", "1"),
+            ] {
+                let query = vec!["1"; 500].join(operator);
+                let answer = engine.answer(&query, &request);
+                assert_eq!(
+                    answer.answers.first().map(|a| a.text.as_str()),
+                    Some(expected)
+                );
+                assert_eq!(answer.parsed.unwrap().text, vec!["1"; 500].join(printed));
+            }
+        })
+        .unwrap()
+        .join()
+        .unwrap();
+}
