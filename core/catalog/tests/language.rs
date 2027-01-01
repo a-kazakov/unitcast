@@ -148,6 +148,7 @@ fn language_schema() {
                         | "decimals-after"
                         | "tenths-left"
                         | "in-unit"
+                        | "how-many-unit"
                 ) && !key.starts_with("oclock ")
                     && !key.starts_with("oclock-before ")
                     && *key != "part 1.5"

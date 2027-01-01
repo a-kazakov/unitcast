@@ -1,0 +1,35 @@
+share 20 of 80	20 ÷ 80 → %
+20 of 80 share	20 ÷ 80 → %
+share-of 80 20	20 ÷ 80 → %
+20 share-of 80	20 ÷ 80 → %
+80 share-after 20	20 ÷ 80 → %
+20 80 share-after	20 ÷ 80 → %
+20 of 80 in %	20 ÷ 80 → %
+20 of 80 to %	20 ÷ 80 → %
+20 of 80	20 × 80
+20% of 80	20% × 80
+20 of 80 in base 7	20 × 80 → base 7
+20% of 80 in %	20% × 80 → %
+20z of 80z in %	20,000 ÷ 80,000 → %
+-20 of 80 in %	−20 ÷ 80 → %
+-20z of 80z in %	−20,000 ÷ 80,000 → %
+-duono of 80 in %	−(1 ÷ 2) × 80 → %
+(20 + 5) of 80 in %	(20 + 5) ÷ 80 → %
+0.5 of 2 in %	0.5 ÷ 2 → %
+20 of 80 + 20 in %	20 ÷ (80 + 20) → %
+20z of 80z share	20,000 ÷ 80,000 → %
+duono of 80 in %	1 ÷ 2 × 80 → %
+(20 of 80 in %)	20 ÷ 80 → %
+(20 of 80 in %) * 2	(20 ÷ 80 → %) × 2
+(20 of 80 share)	20 ÷ 80 → %
+20 of 80 wo kota	20 ÷ 80 → %
+3 blips of 12 blips	3 blips ÷ 12 blips
+share 3 blips of 2 bloops	3 blips ÷ 2 bloops → %
+3 blips share-of 2 bloops	3 blips ÷ 2 bloops → %
+3 blips of 2 zorks	IncompatibleUnits: 3 blips of 2 zorks
+3 blips share-of 2 zorks	IncompatibleUnits: 3 blips share-of 2 zorks
+20 out-of 80	20 ÷ 80
+20 out-of 80 in %	20 ÷ 80 → %
+1 + 20 out-of 80	1 + 20 ÷ 80
+(40 - 60) of 80 in %	(40 − 60) ÷ 80 → %
+(30 + 10 + 5 - 25) of 80 in %	(30 + 10 + 5 − 25) ÷ 80 → %

@@ -32,3 +32,7 @@ Paths in this table are relative to `engine/tests` unless otherwise indicated.
 | RatesTextTest | `rates.rs` checks the rate table format. |
 | RatesStoreTest | Android keeps the persistence and offline fallback tests in `:rates`. |
 | MainTest | `replay/tests/requests.rs` checks streamed requests, fixed context, answer order and error spans. |
+| ParityTest | `corpus.rs` checks all 45 search questions and the minimum answer rate. |
+| WrittenAnswersTest | `dates.rs` checks named days and local dates. `examples.rs` checks written numbers and combinations of lengths. |
+| RomanNumeralsTest | `number/tests/roman.rs` round-trips every supported integer and rejects noncanonical forms. |
+| NotationRuleTest | `rules/tests/cases/notation.txt` checks notation targets, literals, conflicts and failures. |

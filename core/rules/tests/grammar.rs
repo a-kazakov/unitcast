@@ -157,6 +157,7 @@ fn number_word() {
 
 #[test]
 fn numeral_base() {
+    check(include_str!("cases/notation.txt"));
     check(include_str!("cases/numeral_base.txt"));
 }
 

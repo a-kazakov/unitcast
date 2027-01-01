@@ -66,3 +66,10 @@ now at noon	IncompatibleUnits: now at noon
 noon at noon	IncompatibleUnits: noon at noon
 3 zorks at	Incomplete: at
 tomorrow at	Incomplete: at
+5 blips at ¤3 each	5 blips × 3 FRB/blip
+at ¤3 each for 5 blips	5 blips × 3 FRB/blip
+5 blips at ¤3/zork each	5 blips × 3 FRB/zork/blip
+5 blips/zork at ¤3 each	5 blips/zork × 3 FRB/blip
+5 each at ¤3	5 × 3 FRB
+5 blips each at ¤3	5 blips × 3 FRB/blip
+5 blips each at ¤3/zork	5 blips × 3 FRB/zork/blip

@@ -82,6 +82,9 @@ impl PrintedWords for World {
     fn percent(&self) -> &str {
         "%"
     }
+    fn weekday_question(&self) -> &str {
+        "which-weekday"
+    }
     fn timestamp(&self) -> &str {
         "unix"
     }
@@ -169,7 +172,7 @@ pub fn data() -> ParserData {
         }],
         number_suffixes: vec![
             NumberSuffix {
-                text: "k".into(),
+                text: "z".into(),
                 factor: integer(1000),
                 stands_alone: true,
             },
@@ -232,7 +235,11 @@ pub fn data() -> ParserData {
         }
         data.spellings.push(entry);
     }
-    for (word, operator) in [("plus", Operator::Add), ("shared among", Operator::Divide)] {
+    for (word, operator) in [
+        ("plus", Operator::Add),
+        ("pluso", Operator::Add),
+        ("shared among", Operator::Divide),
+    ] {
         language.operators.push(OperatorWord {
             phrase: word.into(),
             operator,

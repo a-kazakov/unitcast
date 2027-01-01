@@ -78,7 +78,7 @@ fn every_row_and_every_dispute() {
         failures.len(),
         failures.iter().take(20).collect::<Vec<_>>()
     );
-    assert_eq!((ids.len(), disputed), (3741, 1));
+    assert_eq!((ids.len(), disputed), (3855, 1));
     assert!(stated > 50);
 }
 
@@ -109,7 +109,7 @@ fn parsed_lines_keep_their_meaning_with_either_clock() {
             );
             checked += 1;
         }
-        assert_eq!(checked, 3083);
+        assert_eq!(checked, 3207);
     }
 }
 
@@ -246,4 +246,37 @@ fn english_keeps_its_answers_beside_every_language() {
         }
         errors
     });
+}
+
+#[test]
+fn common_questions_have_the_listed_parsed_line_and_first_answer() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    r.count = 5;
+    let mut checked = 0;
+    let mut answered = 0;
+    let mut failures = vec![];
+    for line in include_str!("../../data/corpus/parity.txt")
+        .lines()
+        .filter(|s| !s.is_empty() && !s.starts_with('#'))
+    {
+        let mut fields = line.split(" | ");
+        let group = fields.next().unwrap();
+        let q = fields.next().unwrap();
+        let a = e.answer(q, &r);
+        let actual = match (a.parsed, a.answers.first()) {
+            (Some(p), Some(first)) => {
+                answered += 1;
+                format!("{group} | {q} | {} | {}", p.text, first.text)
+            }
+            _ => format!("{group} | {q}"),
+        };
+        if actual != line {
+            failures.push((line, actual, a.error));
+        }
+        checked += 1;
+    }
+    assert_eq!(checked, 45);
+    assert!(failures.is_empty(), "{failures:?}");
+    assert!(answered * 10 >= 9 * checked);
 }

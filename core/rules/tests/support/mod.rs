@@ -82,6 +82,7 @@ impl PrintedWords for World {
     fn percent(&self) -> &str {
         "%"
     }
+    fn weekday_question(&self) -> &str { "which-weekday" }
     fn timestamp(&self) -> &str {
         "unix"
     }
@@ -169,7 +170,7 @@ pub fn data() -> ParserData {
         }],
         number_suffixes: vec![
             NumberSuffix {
-                text: "k".into(),
+                text: "z".into(),
                 factor: integer(1000),
                 stands_alone: true,
             },
@@ -252,6 +253,7 @@ pub fn data() -> ParserData {
         ("unubloop", "bloop"),
         ("enbloop", "bloop"),
         ("unublip", "blip"),
+        ("kiomzorke", "zork"),
         ("zorko", "zork"),
         ("zorkone", "zork"),
         ("zorkletone", "zorklet"),

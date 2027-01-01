@@ -405,11 +405,12 @@ fn calendar_choices_and_their_use_in_prices_and_targets() {
         &labels("20 USD/month in USD/3 months")[..2],
         ["60.00 USD/3 mo (30 days)", "62.00 USD/3 mo (31 days)"]
     );
+    assert_eq!(labels("400 days to years+months").len(), 5);
     assert_eq!(
         &labels("400 days to years+months")[..2],
         [
             "1 yr 1.17 mo (365 days; 30 days)",
-            "1 yr 1.13 mo (365 days; 31 days)"
+            "1 yr 1.13 mo (366 days; 30 days)"
         ]
     );
     assert!(labels("100 days").contains(&"3.33 mo (30 days)".into()));
@@ -454,4 +455,44 @@ fn calendar_choices_and_their_use_in_prices_and_targets() {
         e.answer("366 USD/year in USD/day", &r).answers[0].text,
         "1.00 USD/day"
     );
+}
+
+#[test]
+fn written_numbers_and_independent_calendar_lengths() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    r.count = 5;
+    for (query, value) in [
+        ("1994 in roman numerals", "MCMXCIV"),
+        ("2026 in roman numerals", "MMXXVI"),
+        ("0.375 as a fraction", "3/8"),
+        ("-1/3 as a fraction", "−1/3"),
+    ] {
+        let a = e.answer(query, &r);
+        assert_eq!(a.answers.len(), 1, "{query}");
+        assert_eq!(a.answers[0].text, value);
+    }
+    for q in [
+        "0 in roman numerals",
+        "4000 in roman numerals",
+        "2.5 in roman numerals",
+        "pi as a fraction",
+    ] {
+        assert_eq!(
+            e.answer(q, &r).error.unwrap().reason,
+            unitcast::Reason::OutOfDomain,
+            "{q}"
+        );
+    }
+    let a = e.answer("400 days to years+months", &r);
+    assert_eq!(a.answers.len(), 5);
+    assert!(a.answers[0].label.contains("365 days; 30 days"));
+    for answer in a.answers.iter().skip(1) {
+        assert_ne!(
+            answer.label.contains("365 days"),
+            answer.label.contains(" 30 days"),
+            "{}",
+            answer.label
+        );
+    }
 }

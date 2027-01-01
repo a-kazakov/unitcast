@@ -1,0 +1,7 @@
+rate FRB	1 FRB
+rate of FRB	1 FRB
+FRB rate	1 FRB
+rate FRB in dreck	1 FRB → drecks
+FRB rate in dreck	1 FRB → drecks
+rate blip	Syntax: rate
+blip rate	Syntax: rate

@@ -48,6 +48,11 @@ fn bounded_allocations_on_a_phone_stack() {
                 |n| repeated("7", n, " x ") + " km",
                 |n| "1".to_owned() + &"!".repeat(4 * n),
                 |n| repeated("in", n, " "),
+                |n| "average of ".to_owned() + &repeated("8 oz", n, ", "),
+                |n| repeated("max 1,2", n, " + "),
+                |n| repeated("1 of 2", n, " + ") + " in %",
+                |n| repeated("$3 each for 8 oz", n, " + "),
+                |n| "5 * ".to_owned() + &repeated("ft", n, " * "),
             ] {
                 linear(&w, chain, false)
             }

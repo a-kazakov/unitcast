@@ -107,7 +107,10 @@ fn two_unit_targets_use_whole_larger_units_and_the_remainder() {
     let mut failures = vec![];
     for (a, b) in pairs {
         let amount = format!("{}.37 {}", 1 + stream.next(9), name(a));
-        let n = c.variants(&a.id).count() * c.variants(&b.id).count();
+        let n = match (c.variants(&a.id).count(), c.variants(&b.id).count()) {
+            (1, n) | (n, 1) => n,
+            _ => 5,
+        };
         for (x, y) in [(a, b), (b, a)] {
             let q = format!("{amount} in {} + {}", name(x), name(y));
             let result = e.answer(&q, &r);

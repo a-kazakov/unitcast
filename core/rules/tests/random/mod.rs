@@ -70,7 +70,7 @@ impl Queries {
                     "tri",
                     "du sento",
                     "0x1f",
-                    "7k",
+                    "7z",
                     "2e30",
                 ])
                 .into(),
