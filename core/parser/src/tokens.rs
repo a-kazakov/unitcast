@@ -177,6 +177,13 @@ struct Scanner<'a> {
 }
 impl Parser {
     pub fn tokens(&self, query: &Query) -> Result<Vec<Token>, ParseError> {
+        self.scan(query, |_| None)
+    }
+    pub(crate) fn scan(
+        &self,
+        query: &Query,
+        earlier_error: impl FnOnce(&[Token]) -> Option<ParseError>,
+    ) -> Result<Vec<Token>, ParseError> {
         let size = query.text.encode_utf16().count();
         let large = ParseError {
             reason: Reason::TooComplex,
@@ -236,17 +243,10 @@ impl Parser {
             };
             offset = span.end;
             let Some(kind) = kind else {
-                // A later malformed number cannot hide an earlier unknown word.
-                // Reuse the tokens already scanned up to the first bad digit.
-                if let Err(first) = self.prepare(query, &scan.tokens, false)
-                    && first.reason == Reason::UnknownWord
-                {
-                    return Err(first);
-                }
-                return Err(ParseError {
+                return Err(earlier_error(&scan.tokens).unwrap_or(ParseError {
                     reason: Reason::InvalidNumber,
                     span,
-                });
+                }));
             };
             scan.tokens.push(Token {
                 span,

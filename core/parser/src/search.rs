@@ -212,7 +212,12 @@ impl Parser {
         self.analyze(q)?.read()
     }
     pub fn analyze<'a>(&'a self, q: &'a Query) -> Result<Analysis<'a>> {
-        let tokens = self.tokens(q)?;
+        // Report an earlier unknown word without scanning the prefix again.
+        let tokens = self.scan(q, |prefix| {
+            self.prepare(q, prefix, false)
+                .err()
+                .filter(|e| e.reason == Reason::UnknownWord)
+        })?;
         let large = ParseError {
             span: Span {
                 start: 0,
