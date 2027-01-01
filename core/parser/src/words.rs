@@ -464,10 +464,18 @@ impl Parser {
             .iter()
             .any(|o| o.cost < target.cost && o.has(|r| matches!(r, Production::TargetList)))
             && next.is_none_or(|n| phrase.token.text != n.token.text);
+        // A bare unit before a number can ask for a conversion.
+        // Do not prefer a list merely because its conjunction is local.
+        let fronted = prior.is_some_and(|p| {
+            tokens
+                .first()
+                .is_some_and(|t| t.span.start == p.token.span.start)
+                && p.options.iter().any(|o| o.unit.is_some())
+        }) && next.is_some_and(|p| p.token.value().is_some());
         for option in options {
             if option.has(|r| matches!(r, Production::Target)) {
                 option.correction = !overlap;
-                if list {
+                if list && !fronted {
                     option.cost = option.cost.saturating_add(100_000);
                 }
             } else if list && option.unit.is_some() {
@@ -1157,10 +1165,10 @@ impl Parser {
                     option.cost = option.cost.saturating_add(2000);
                 }
                 if before_sign
-                    && option
-                        .uses
-                        .iter()
-                        .any(|s| matches!(s, Sense::Operator(Operator::Add | Operator::Subtract)))
+                    && (option.roles().next().is_some()
+                        || option.uses.iter().any(|s| {
+                            matches!(s, Sense::Operator(Operator::Add | Operator::Subtract))
+                        }))
                 {
                     option.cost = option.cost.saturating_add(3000);
                 }
@@ -1208,7 +1216,8 @@ impl Parser {
                     |s| matches!(s,Sense::Scale(n) if n.stands_alone && n.text==phrase.token.text),
                 ) && (!phrase.token.space || next.is_none())
                 {
-                    option.cost = option.cost.saturating_sub(200);
+                    // An explicit conversion still wins an otherwise tied scale.
+                    option.cost = option.cost.saturating_sub(199);
                 }
             }
             if phrase.languages.len() > 1 {
@@ -1856,7 +1865,9 @@ impl Parser {
             } else {
                 0.
             };
-            if other >= 5. && alt.unit.is_some() {
+            // A scale sharing a symbol with several units cannot rule
+            // out the less common unit that fits the following target.
+            if other >= 5. && alt.unit.is_some() && !(after_number && best_scale > 0.) {
                 cost += 4000. * other.log2()
             }
             let learned = alt.reading.as_ref().is_some_and(|r| q.uses(r) > 0.);

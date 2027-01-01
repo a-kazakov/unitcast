@@ -705,3 +705,22 @@ fn borrowed_symbols_do_not_displace_a_local_spelling() {
         }
     }
 }
+
+#[test]
+fn written_signs_and_target_positions_resolve_competing_prepositions() {
+    let r = request("en");
+    for (code, text, expected) in [
+        (
+            "fr",
+            "40 AU + 3 light hours in km",
+            "40 astronomical units + 3 light-hours → kilometers",
+        ),
+        ("it", "12 in + 1 ft", "12 inches + 1 foot"),
+        ("da", "5k in miles", "5 kilometers → miles"),
+        ("sl", "ml in 3 cups", "3 US cups → ml"),
+        ("id", "60 m h", "60 minutes → hours"),
+    ] {
+        let a = engine(&[code, "en"], "en").answer(text, &r);
+        assert_eq!(a.parsed.unwrap().text, expected, "{code} {text}");
+    }
+}
