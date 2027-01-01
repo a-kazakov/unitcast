@@ -220,7 +220,7 @@ impl Reader<'_> {
             && self.zone_follows()
         {
             let start = self.span();
-            let now = self.reference(start, false)?;
+            let mut now = self.reference(start, false)?;
             self.step();
             if self.has(|r| matches!(r, Production::Target)) {
                 self.step();
@@ -232,9 +232,13 @@ impl Reader<'_> {
             {
                 return Err(self.failure(Reason::UnknownWord));
             }
+            let place = self.span();
             let zone = self
                 .zone(false)?
                 .ok_or_else(|| self.failure(Reason::Syntax))?;
+            if self.has(|p| matches!(p, CurrentMoment)) && self.get(1).is_none() {
+                now.node.span = place.union(self.span());
+            }
             return self
                 .convert(now, crate::Target::Zone(zone), self.from(start))
                 .map(Some);
@@ -501,7 +505,20 @@ impl Reader<'_> {
         let day_adjacent = previous_day(self, saved);
         // A conversion or a second place is outside the clock literal.
         // Keep it out of the diagnostic even if it identifies the source.
-        let literal = self.from(start);
+        let mut literal = self.from(start);
+        if before.is_some()
+            && suffix.is_some()
+            && self.word().is_some_and(|w| w.alt.zone.is_some())
+            && let Some([.., digits, word]) = self.words.get(..self.at)
+            && digits.token.value().is_some()
+            && self
+                .parser
+                .words
+                .get(&folded_key(&word.token.text))
+                .is_some_and(|ws| ws.iter().any(|w| matches!(w.sense, Sense::Role(Ignore, _))))
+        {
+            literal.end = digits.token.span.end;
+        }
         let explicit_target = self.has(|r| matches!(r, Production::Target))
             && !self.has(|r| matches!(r, ZoneFirst))
             && self.get(1).is_some_and(|w| w.alt.zone.is_some());
@@ -675,13 +692,17 @@ impl Reader<'_> {
         let time =
             clock(hour, minute, second).ok_or_else(|| error(Reason::InvalidNumber, clock_span))?;
         let mut value = Value::new(Expr::Time(time, zone), clock_span, Shape::of(Kind::Time));
+        // With a place already named before the clock, the place
+        // after it is a destination outside the clock's source span.
+        if saved > 0 && self.words.first().is_some_and(|w| w.alt.zone.is_some()) {
+            value.node.span = literal;
+        }
         // An initial word asking for the time is outside an
         // interval whose hours are marked by trailing particles.
-        if saved == 0
-            && prefix.is_some()
+        if prefix.is_some()
             && !colon
             && self.has(|p| matches!(p, RangeStartSuffix))
-            && let [mark, digits, ..] = self.words.as_slice()
+            && let Some([mark, digits, ..]) = self.words.get(saved..)
             && mark.alt.has(|p| matches!(p, CurrentMoment))
             && digits.token.value().is_some()
         {

@@ -80,8 +80,29 @@ impl Reader<'_> {
         {
             self.step();
             self.range_start = true;
-            let left = self.expression(SUM)?;
+            let opening = self.word();
+            let endpoint = self.get(1);
+            let mut left = self.expression(SUM)?;
             self.range_start = false;
+            // A two-word opening may share its second word with a
+            // clock prefix. Keep both words outside the first hour.
+            if left.kind() == Kind::Time
+                && let Some(mark) = opening
+                && mark.alt.has(|p| matches!(p, ClockPrefix))
+                && let Some(hour) = endpoint
+                && hour.token.value().is_some()
+                && let Some(phrase) = start.union(mark.token.span).text(&self.query.text)
+                && self
+                    .parser
+                    .words
+                    .get(&folded_key(phrase))
+                    .is_some_and(|ws| {
+                        ws.iter()
+                            .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(RangeStart, _)))
+                    })
+            {
+                left.node.span.start = hour.token.span.start;
+            }
             if left.moment() && self.word().is_some_and(|w| w.token.value().is_some()) {
                 let amount = self.expression(SUM)?;
                 return self.binary(Operator::Add, left, amount).map(Some);
@@ -118,9 +139,9 @@ impl Reader<'_> {
                     incompatible(self.from(start))
                 }
             })?;
-            // A complete opening and closing pair breaks a tie with a
-            // city whose name also opens a range.
-            self.penalty = self.penalty.saturating_sub(1);
+            // A complete opening and closing pair outranks a place
+            // or a leading rate with the same spelling.
+            self.penalty = self.penalty.saturating_sub(2);
             result.node.span = self.from(start);
             return Ok(Some(result));
         }
@@ -203,16 +224,7 @@ impl Reader<'_> {
                     if self.has(|r| matches!(r, CurrentMoment)) {
                         self.step();
                     }
-                    v.node.span = target
-                        .source
-                        .and_then(|s| {
-                            self.words
-                                .iter()
-                                .take(self.at)
-                                .rev()
-                                .find(|w| w.token.span.end <= s.start)
-                        })
-                        .map_or(self.from(start), |w| start.union(w.token.span));
+                    v.node.span = start.union(v.node.span);
 
                     return self
                         .convert(v, crate::Target::Zone(target), self.from(start))
@@ -382,11 +394,28 @@ impl Reader<'_> {
         value.shifted = false;
         if let Expr::Quantity(number, units) = &mut value.node.kind
             && matches!(number.kind, Expr::Number(_, None))
-            && units.first().is_some_and(|u| u.span == number.span)
+            && let Some(unit) = units.first()
+            && unit.span.start == number.span.start
+            && unit.span.end >= number.span.end
         {
             // An implied amount comes from the relation. The written
             // unit keeps its own span in the same quantity.
-            number.span = span;
+            number.span = if span.end <= number.span.start
+                && let Some((first, _)) = unit
+                    .span
+                    .text(&self.query.text)
+                    .and_then(|text| text.split_once(' '))
+            {
+                Span {
+                    start: number.span.start,
+                    end: number
+                        .span
+                        .start
+                        .saturating_add(first.encode_utf16().count()),
+                }
+            } else {
+                span
+            };
         }
         let reference = self.reference(span, value.whole_day)?;
 

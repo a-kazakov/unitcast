@@ -927,7 +927,8 @@ impl Parser {
                 self.scale_evidence(phrase, &phrases, &mut weights);
             }
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
-            Self::resolve_scale(&mut options, &terms, phrase, before, q, &weights);
+            let next = phrases.get(i.saturating_add(1));
+            self.resolve_scale(&mut options, &terms, phrase, next, q, &weights);
             if phrase.token.kind == TokenKind::Word
                 && let Some(n) = self.roman_literal(&phrase.token.text)
             {
@@ -968,7 +969,6 @@ impl Parser {
                         || !a.uses.iter().any(|s| matches!(s, Sense::Weekday(_)))
                 });
             }
-            let next = phrases.get(i.saturating_add(1));
             // When a long clock phrase is retried as a range, an
             // optional article is outside the explicit clock fields.
             if short
@@ -1381,10 +1381,11 @@ impl Parser {
     // A scale extends the preceding number. It cannot replace a
     // bare denominator, except as part of the same repeated quantity.
     fn resolve_scale(
+        &self,
         options: &mut Vec<Alternative>,
         terms: &[Term],
         phrase: &Phrase,
-        before: bool,
+        next: Option<&Phrase>,
         q: &Query,
         weights: &Weights,
     ) {
@@ -1393,7 +1394,8 @@ impl Parser {
                 .is_some_and(|n| n.kind == NumberWordKind::Scale)
         };
         if options.iter().any(scale) && options.iter().any(|a| a.unit.is_some()) {
-            let clock = matches!(terms,[..,sep,_] if sep.token.text==":");
+            let before = terms.last().is_some_and(|t| t.token.value().is_some());
+            let clock = matches!(terms,[..,colon,_] if colon.token.text==":");
             // A repeated name can cancel the denominator of a rate.
             // Preserve the unit reading even when the language would
             // otherwise use this spelling as a scale.
@@ -1410,6 +1412,8 @@ impl Parser {
                 || denominator
                 || !follows_number
                     && !terms.is_empty()
+                    // A scale may introduce the next measured amount.
+                    && !next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some())
                     && !terms
                         .iter()
                         .any(|t| t.token.text == phrase.token.text && t.options.iter().any(scale))
