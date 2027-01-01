@@ -5,6 +5,7 @@
     <string name="query">Indtastning</string>
     <string name="query_hint">Omregn eller regn</string>
     <string name="clear">Ryd</string>
+    <string name="more_options">Flere valgmuligheder</string>
     <string name="copy">Kopiér</string>
     <string name="copied">Kopieret</string>
     <string name="copy_ways">Måder at kopiere på</string>

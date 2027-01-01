@@ -5,6 +5,7 @@
     <string name="query">שאילתה</string>
     <string name="query_hint">המרה או חישוב</string>
     <string name="clear">ניקוי</string>
+    <string name="more_options">אפשרויות נוספות</string>
     <string name="copy">העתקה</string>
     <string name="copied">הועתק</string>
     <string name="copy_ways">דרכי העתקה</string>

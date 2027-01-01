@@ -195,19 +195,22 @@ private fun MainScreen(
     isActive: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val copy = rememberCopyState(actions.onCopy)
+    val guard = remember { MenuGuard() }
+    val copy = rememberCopyState(guard, actions.onCopy)
     val focus = remember { FocusRequester() }
     Keyboard(isActive, focus)
     val isEmpty = field.text.isEmpty()
     // The state follows the field a moment later. Without a text, nothing may be left of the old one.
     val shown = if (isEmpty) state.copy(result = null, problem = null) else state
-    Surface(modifier.fillMaxSize()) {
+    Surface(modifier.fillMaxSize().guardedBy(guard)) {
         ScreenLayout(
-            field = { style ->
+            field = { style, isCompact ->
                 QueryField(
                     field,
                     shown.problem,
                     style,
+                    isCompact,
+                    guard,
                     actions.onDone,
                     actions.onClear,
                     onHistoryClick,
@@ -215,7 +218,7 @@ private fun MainScreen(
                     Modifier.focusRequester(focus),
                 )
             },
-            parsed = { ParsedLineText(shown, actions.onPick) },
+            parsed = { ParsedLineText(shown, guard, actions.onPick) },
             answers = { Answers(shown, copy) },
             rest = { Rest(shown, copy) },
             examples = {

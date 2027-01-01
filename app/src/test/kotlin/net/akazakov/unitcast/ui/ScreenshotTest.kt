@@ -4,7 +4,6 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -12,6 +11,7 @@ import androidx.compose.ui.test.performScrollTo
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import net.akazakov.unitcast.R
 import net.akazakov.unitcast.data.HistoryEntry
 import org.junit.Rule
 import org.junit.Test
@@ -165,7 +165,7 @@ class ScreenshotTest {
 
     @Test fun history() = capture("history") {
         show(ounces, 0)
-        rule.onNodeWithContentDescription("History").performClick()
+        rule.openPage(R.string.history)
     }
 
     @Test fun history_undo() = capture("history_undo") { showCleared() }
@@ -181,7 +181,7 @@ class ScreenshotTest {
             undo
         }
         show(ounces, 0, actions = ScreenActions(onClearHistory = clear))
-        rule.onNodeWithContentDescription("History").performClick()
+        rule.openPage(R.string.history)
         rule.onNodeWithText("Clear").performClick()
     }
 
@@ -191,7 +191,7 @@ class ScreenshotTest {
         show(ounces, 0)
         val entries = listOf("9.99 usd/mo over 1 year", "3 pm Tokyo", "750 ml * 12 + 3 l * 4 + 5 gal * 2 in liters")
         state = state.copy(history = entries.map { HistoryEntry(it, result(it).answers.first().text) } + earlier * 4)
-        rule.onNodeWithContentDescription("History").performClick()
+        rule.openPage(R.string.history)
     }
 
     @Test
@@ -216,6 +216,20 @@ class ScreenshotTest {
 
     @Test
     @Config(qualifiers = "w411dp-h915dp-mdpi")
+    fun pages_menu() = captureWindows("pages_menu") {
+        show(ounces, 340)
+        openPages()
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
+    fun arabic_pages_menu() = captureWindows("arabic_pages_menu") {
+        showIn("ar", "5 أميال + 300 متر")
+        openPages()
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-mdpi")
     fun add_language() = capture("add_language") {
         openSettings(keyboard = 340)
         rule.onNodeWithText("Add language").performClick()
@@ -225,7 +239,7 @@ class ScreenshotTest {
     @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
     fun arabic_settings() = capture("arabic_settings") {
         show(null)
-        rule.onNodeWithContentDescription("الإعدادات").performClick()
+        rule.openPage(R.string.settings)
     }
 
     @Test
@@ -246,13 +260,13 @@ class ScreenshotTest {
     @Config(qualifiers = "ar-rEG-ldrtl-w411dp-h915dp-mdpi")
     fun arabic_about() = capture("arabic_about") {
         show(null)
-        rule.onNodeWithContentDescription("الإعدادات").performClick()
+        rule.openPage(R.string.settings)
         rule.onNodeWithText("حول التطبيق").performClick()
     }
 
     private fun ScreenRobot.openSettings(dark: Boolean = false, keyboard: Int = 0) {
         show(null, keyboard, dark)
-        rule.onNodeWithContentDescription("Settings").performClick()
+        rule.openPage(R.string.settings)
     }
 
     /** One of the answers is in several units. */
@@ -300,7 +314,7 @@ class ScreenshotTest {
     fun arabic_history() = capture("arabic_history") {
         val texts = listOf("5 أميال بالكيلومتر", "sqrt(3^2 + 4^2)", "20 دولار باليورو", "3 م طوكيو")
         show(null, 0, history = texts.map { HistoryEntry(it, result(it, language = "ar").answers.first().text) })
-        rule.onNodeWithContentDescription("السجل").performClick()
+        rule.openPage(R.string.history)
     }
 
     @Test

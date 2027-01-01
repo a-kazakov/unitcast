@@ -5,9 +5,11 @@ import android.provider.Settings
 import android.view.inputmethod.InputMethodManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -29,6 +31,7 @@ import androidx.work.testing.WorkManagerTestInitHelper
 import net.akazakov.unitcast.data.RatesWorker
 import net.akazakov.unitcast.ui.ShownText
 import net.akazakov.unitcast.ui.Tags
+import net.akazakov.unitcast.ui.openPage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -194,13 +197,34 @@ class MainActivityTest {
 
     @Test
     fun `the settings show the languages, the date of the rates and the version`() {
-        rule.onNodeWithContentDescription("Settings").performClick()
+        rule.openPage(R.string.settings)
         rule.waitUntilAtLeastOneExists(hasTestTag(Tags.LANGUAGE).and(hasText("English")), TIMEOUT_MILLIS)
         val services = (rule.activity.application as UnitcastApplication).services
         val year = "${services.rates.current().date.year}"
         rule.onNode(hasText("Exchange rates").and(hasText(year, substring = true))).assertExists()
         val version = rule.activity.packageManager.getPackageInfo(rule.activity.packageName, 0).versionName.orEmpty()
         rule.onNode(hasText("Version").and(hasText(version))).assertExists()
+    }
+
+    /** Android makes the activity anew when a foldable phone opens. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-port")
+    fun `the keyboard stays with the open menu, and a wider window has two buttons and the same query`() {
+        rule.onNodeWithTag(Tags.FIELD).performTextInput("5 km")
+        rule.onNodeWithContentDescription("More options").performClick()
+        rule.onAllNodesWithTag(Tags.PAGE).assertCountEquals(2)
+        rule.onNodeWithTag(Tags.FIELD).assertIsFocused()
+        val keyboard = rule.activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        assertTrue(shadowOf(keyboard).isSoftInputVisible)
+
+        RuntimeEnvironment.setQualifiers("w841dp-h701dp-land")
+        rule.activityRule.scenario.recreate()
+        rule.onNodeWithTag(Tags.PAGE).assertDoesNotExist()
+        rule.onNodeWithContentDescription("More options").assertDoesNotExist()
+        rule.onNodeWithTag(Tags.FIELD).assertTextEquals("5 km").assertIsFocused()
+        rule.onNodeWithContentDescription("History").assertExists()
+        rule.onNodeWithContentDescription("Settings").performClick()
+        rule.onNodeWithTag(Tags.SETTINGS_SCREEN).assertExists()
     }
 
     @Test

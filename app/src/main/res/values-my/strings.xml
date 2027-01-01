@@ -5,6 +5,7 @@
     <string name="query">ထည့်သွင်းချက်</string>
     <string name="query_hint">ပြောင်းရန် သို့မဟုတ် တွက်ချက်ရန်</string>
     <string name="clear">ရှင်းလင်းရန်</string>
+    <string name="more_options">ပိုမိုရွေးချယ်စရာများ</string>
     <string name="copy">ကူးယူရန်</string>
     <string name="copied">ကူးယူပြီးပါပြီ</string>
     <string name="copy_ways">ကူးယူနည်းများ</string>

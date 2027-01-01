@@ -45,6 +45,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
+import net.akazakov.unitcast.R
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.parser.core.Span
@@ -236,18 +237,41 @@ class ScreenActionsTest {
         }
     }
 
+    /** Each menu is open when the finger touches an answer. */
     @Test
-    fun `the touch that closes a menu is no click, and the next one is`() {
-        val menu = MenuState()
-        menu.open()
-        menu.touch(SystemClock.uptimeMillis())
-        menu.dismiss()
-        assertFalse(menu.isOpen)
-        assertTrue(menu.isClosedByClick())
-        // From TalkBack, without a touch.
-        assertFalse(menu.isClosedByClick())
-        menu.touch(SystemClock.uptimeMillis() + 1)
-        assertFalse(menu.isClosedByClick())
+    fun `the touch that closes a menu does nothing else, and the next one does`() {
+        screen.show(ounces, 310, actions = actions)
+        val menus = listOf(
+            Tags.PAGE to { screen.openPages() },
+            Tags.READING to { screen.openReadings() },
+            Tags.COPY to { screen.longPress(rule.onNodeWithText("0.5 lb")) },
+        )
+        val touched = listOf(rule.onNodeWithTag(Tags.ANSWER), rule.onNodeWithContentDescription("Clear"))
+        menus.forEach { (item, open) ->
+            touched.forEach { button ->
+                open()
+                rule.onAllNodesWithTag(item).onFirst().assertExists()
+                button.performClick()
+                rule.onNodeWithTag(item).assertDoesNotExist()
+            }
+        }
+        assertEquals(emptyList<String>(), events)
+        assertEquals("8 oz", screen.field.text.toString())
+        touched.forEach { it.performClick() }
+        assertEquals(listOf("copy gram", "clear"), events)
+    }
+
+    /** The window of the menu may hear of the touch first, and then the menu is closed when the screen gets it. */
+    @Test
+    fun `a touch belongs to the menu also if the menu has closed before`() {
+        val guard = MenuGuard()
+        val menu = MenuState(guard)
+        val at = SystemClock.uptimeMillis()
+        guard.onOpen(menu)
+        guard.onTouchOutside()
+        guard.onLeave(menu)
+        assertTrue(guard.closesMenu(at))
+        assertFalse(guard.closesMenu(SystemClock.uptimeMillis() + 1))
     }
 
     private fun copied(): String {
@@ -347,7 +371,7 @@ class ScreenActionsTest {
     fun `a query from the history returns to the field`() {
         screen.show(ounces, 310, actions = actions)
         rule.onNodeWithTag(Tags.HISTORY).assertDoesNotExist()
-        rule.onNodeWithContentDescription("History").performClick()
+        rule.openPage(R.string.history)
         rule.onNodeWithTag(Tags.FIELD).assertDoesNotExist()
         rule.onAllNodesWithTag(Tags.HISTORY).onFirst().performClick()
         rule.onNodeWithTag(Tags.HISTORY_SCREEN).assertDoesNotExist()
@@ -358,13 +382,13 @@ class ScreenActionsTest {
     @Test
     fun `back and the arrow close the history, and Clear stays there`() {
         screen.show(ounces, 310, actions = actions)
-        rule.onNodeWithContentDescription("History").performClick()
+        rule.openPage(R.string.history)
         rule.onNodeWithText("Clear").performClick()
         rule.onNodeWithTag(Tags.HISTORY_SCREEN).assertExists()
         back()
         rule.onNodeWithTag(Tags.HISTORY_SCREEN).assertDoesNotExist()
         rule.onNodeWithTag(Tags.FIELD).assertTextEquals("8 oz").assertIsFocused()
-        rule.onNodeWithContentDescription("History").performClick()
+        rule.openPage(R.string.history)
         rule.onNodeWithContentDescription("Back").performClick()
         rule.onNodeWithTag(Tags.FIELD).assertIsFocused()
         assertEquals(listOf("history", "clear history", "history"), events)
@@ -373,7 +397,7 @@ class ScreenActionsTest {
     @Test
     fun `for some seconds, Undo brings a cleared history back`() {
         screen.show(ounces, 0, actions = actions)
-        rule.onNodeWithContentDescription("History").performClick()
+        rule.openPage(R.string.history)
         rule.onNodeWithText("Clear").performClick()
         rule.onNodeWithTag(Tags.HISTORY).assertDoesNotExist()
         rule.onNodeWithText("Undo").performClick()
@@ -392,7 +416,7 @@ class ScreenActionsTest {
     @Test
     fun `the back gesture shows the main screen, and the history stays when it is cancelled`() {
         screen.show(ounces, 310, actions = actions)
-        rule.onNodeWithContentDescription("History").performClick()
+        rule.openPage(R.string.history)
         val dispatcher = rule.activity.onBackPressedDispatcher
         fun gesture(step: OnBackPressedDispatcher.() -> Unit) {
             rule.runOnUiThread { dispatcher.step() }
@@ -450,7 +474,8 @@ class ScreenActionsTest {
                 next.startInputMethod(request)
             }) {
                 UnitcastTheme(emptyList()) {
-                    QueryField(field, problem, MaterialTheme.typography.titleLarge, {}, {}, {}, {})
+                    QueryField(field, problem, MaterialTheme.typography.titleLarge, isCompact = true, MenuGuard(), {}, {
+                    }, {}, {})
                 }
             }
         }

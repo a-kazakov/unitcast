@@ -2,6 +2,8 @@ package net.akazakov.unitcast.ui
 
 internal object Tags {
     const val FIELD = "field"
+    const val QUERY = "query"
+    const val PAGE = "page"
     const val PARSED = "parsed"
     const val WORD = "word"
     const val ANSWER = "answer"
