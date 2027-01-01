@@ -193,3 +193,35 @@ fn an_angle_component_alone_does_not_mark_a_function_argument() {
         );
     }
 }
+
+#[test]
+fn a_written_divisor_may_be_a_function_with_a_compound_argument_or_list() {
+    let reader = engine(&["en"], "en");
+    let settings = request("en");
+    let mut failures = Vec::new();
+    for (text, expected) in [
+        ("2 divided by sec 1/6 turn", "1"),
+        ("12 divided by min 3, 4", "4"),
+        ("100 m divided by sec pi", "−100 m"),
+        ("100 m divided by sec - 1/2 rad", "87.76 m"),
+        ("100 m divided by sec - ½ rad", "87.76 m"),
+        ("100 m divided by sec - 1 1/2 rad", "7.07 m"),
+        ("100 m divided by sec - (1/2 rad)", "87.76 m"),
+        ("100 m divided by sec - (1/2) rad", "87.76 m"),
+        ("100 m divided by sec - (45 + 15)°", "50 m"),
+        ("100 m divided by sec - (pi / 3) rad", "50 m"),
+        ("100 m divided by sec - 1/2 m/s", "99.5 m/s"),
+        ("100 m divided by sec + 10%", "110 m/s"),
+    ] {
+        let response = reader.answer(text, &settings);
+        if response.answers.first().map(|a| a.text.as_str()) != Some(expected) {
+            failures.push(format!(
+                "{text}: {:?}, {:?}, {:?}",
+                response.parsed.map(|p| p.text),
+                response.answers.first().map(|a| a.text.as_str()),
+                response.error
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}

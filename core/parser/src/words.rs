@@ -1396,16 +1396,30 @@ impl Parser {
         }
     }
 
+    // Find a unit on a fraction, mixed number or group. A sign outside
+    // the group starts another operand, so its unit cannot qualify this one.
     fn measured_argument(&self, argument: &[Phrase], angle_only: bool) -> bool {
-        let [number, mark, ..] = argument else {
-            return false;
-        };
-        number.token.value().is_some()
-            && self.entries(&folded_key(&mark.token.text)).any(|(_, s)| {
-                let angle = matches!(s.reading.factors.as_slice(),
-                    [(id, 1)] if self.data.angles.contains(id));
-                s.written_after && !s.part && (!angle_only || angle)
-            })
+        let mut depth = 0usize;
+        for p in argument {
+            let token = &p.token;
+            match token.text.as_str() {
+                "(" => depth = depth.saturating_add(1),
+                ")" if depth > 0 => depth = depth.saturating_sub(1),
+                "/" => {}
+                _ if token.value().is_some() || matches!(token.kind, TokenKind::Fraction(..)) => {}
+                _ => {
+                    let measured = self.entries(&folded_key(&token.text)).any(|(_, s)| {
+                        let angle = matches!(s.reading.factors.as_slice(),
+                            [(id, 1)] if self.data.angles.contains(id));
+                        s.written_after && !s.part && (!angle_only || angle)
+                    });
+                    if measured || depth == 0 {
+                        return measured;
+                    }
+                }
+            }
+        }
+        false
     }
 
     fn function_names(
@@ -1449,13 +1463,14 @@ impl Parser {
                 {
                     return false;
                 }
-                // A word joining two units can also multiply a function
-                // with a measured argument. After written division, an
-                // explicit angle distinguishes a call from a rate adjustment.
-                let division = operator(|o| o == Operator::Divide);
-                if division || role(|p| matches!(p, Production::JoinUnits)) {
-                    return (division || role(|p| matches!(p, Production::Sides)))
-                        && self.measured_argument(argument, division);
+                // Written division can introduce any function call. A sign
+                // instead adjusts the rate unless the argument states an angle.
+                if operator(|o| o == Operator::Divide) {
+                    return !signed || self.measured_argument(argument, true);
+                }
+                if role(|p| matches!(p, Production::JoinUnits)) {
+                    return role(|p| matches!(p, Production::Sides))
+                        && self.measured_argument(argument, false);
                 }
                 matches!(term.token.text.as_str(), "(" | "+" | "-" | "*" | "^")
                     || operator(|_| true)
