@@ -1364,7 +1364,6 @@ impl<'a> Reader<'a> {
             {
                 let saved = self.at;
                 let rhs = self.adjacent_value(JOIN)?;
-                let rhs = self.duration_argument(rhs)?;
                 if rhs.discount.is_some()
                     || rhs.kind() == Kind::Percent
                         && self.has(|p| matches!(p, OptionalDecrease))
