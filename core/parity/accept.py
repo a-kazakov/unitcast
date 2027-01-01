@@ -1,3 +1,4 @@
+from bilingual import correction as bilingual
 from corpus_errors import bilingual_error
 from grouped import grouped
 from missing_exact import missing_exact
@@ -27,6 +28,8 @@ from printed_sums import printed_sum
 
 def classify(req, old, new, section=None):
     text = req["text"]
+    if section == "bilingual-corpus" and (cause := bilingual(req, old, new)):
+        return "old bugs", cause
     if missing_exact(req, old, new):
         return "old bugs", "missing_exact"
     if section == "bilingual-corpus" and bilingual_error(req, old, new):

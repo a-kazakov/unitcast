@@ -724,3 +724,55 @@ fn written_signs_and_target_positions_resolve_competing_prepositions() {
         assert_eq!(a.parsed.unwrap().text, expected, "{code} {text}");
     }
 }
+
+#[test]
+fn grouping_preserves_the_inner_conversion_before_division() {
+    for (code, query) in [
+        ("ar", "100 ريال في اليوم بالدولار"),
+        ("bs", "100 km/h u mph"),
+        ("da", "5 liter på 100 km i mpg"),
+        ("lt", "nuo 9 iki 17 valandomis"),
+        ("tr", "1 Ocak'tan 3 Ocak'a kadar kaç gün var"),
+    ] {
+        let e = engine(&[code], code);
+        let r = request(code);
+        let inner = e.answer(query, &r).parsed.unwrap().text;
+        let grouped = e.answer(&format!("({query}) / 528"), &r);
+        let explicit = e.answer(&format!("({inner}) / 528"), &r);
+        assert!(inner.contains(['→', '←']), "{code} {inner}");
+        assert!(!grouped.answers.is_empty(), "{code} {query}");
+        assert_eq!(
+            grouped.parsed.unwrap().text,
+            explicit.parsed.unwrap().text,
+            "{code}"
+        );
+        assert_eq!(grouped.answers, explicit.answers, "{code}");
+    }
+}
+
+#[test]
+fn shared_spellings_respect_case_and_compatible_rate_units() {
+    let r = request("en");
+    for code in ["be", "kk", "ky", "mn", "ru", "uk"] {
+        let e = engine(&[code, "en"], "en");
+        for (text, expected) in [("5 Mbar", "5 megabars"), ("10 rad", "10 radians")] {
+            assert_eq!(e.answer(text, &r).parsed.unwrap().text, expected, "{code}");
+        }
+    }
+    for code in ["da", "fil", "nb", "sv"] {
+        let e = engine(&[code, "en"], "en");
+        assert_eq!(
+            e.answer("$30/h for 30m in USD", &r).answers[0].text,
+            "15.00 USD",
+            "{code}"
+        );
+    }
+    let e = engine(&["sl", "en"], "en");
+    assert_eq!(e.answer("12 fl oz in ml", &r).answers[0].text, "354.88 mL");
+    for codes in [["es", "en"], ["en", "es"]] {
+        let e = engine(&codes, "en");
+        let a = e.answer("17 hands in m", &r);
+        assert_eq!(a.answers.len(), 1);
+        assert_eq!(a.answers[0].text, "1.7272 m");
+    }
+}

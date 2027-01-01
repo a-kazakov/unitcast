@@ -10,7 +10,7 @@ os.environ["RATES"] = str(
 parts = []
 for i, r, a, b in rows(sys.argv[1]):
     m = re.fullmatch(r"\((.*)\) / (\d+)", r["text"])
-    if not m or a.get("error", {}).get("reason") != "Syntax" or not b.get("answers"):
+    if not m or not b.get("answers") or a.get("answers") == b["answers"]:
         continue
     parts.append((i, r, b, m[1], m[2]))
 

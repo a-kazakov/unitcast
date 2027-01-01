@@ -36,12 +36,23 @@ controls = build()
 
 
 def grouped(r, a, b):
-    if (
-        set(a) != {"buttons", "error"}
-        or a["error"]["reason"] != "Syntax"
-        or not b.get("answers")
-    ):
+    if not b.get("answers"):
         return
+    # A conversion lost inside parentheses also changes the dimension
+    # of the quotient. Require an independent explicit rendering on the JVM.
+    old_reason = a.get("error", {}).get("reason")
+    if old_reason != "Syntax":
+        if (
+            old_reason not in (None, "IncompatibleUnits")
+            or a.get("answers") == b["answers"]
+        ):
+            return
+        if not any(
+            arrow in b["parsed"]["text"]
+            and arrow not in a.get("parsed", {}).get("text", "")
+            for arrow in ("→", "←")
+        ):
+            return
     check = controls.get(key(r))
     if not check:
         return
