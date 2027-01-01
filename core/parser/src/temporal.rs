@@ -1,20 +1,19 @@
 //! Civil dates are resolved against the supplied instant and zone.
 use crate::{algebra::*, grammar::Reader, search::Result, *};
 use Production::*;
-use jiff::civil::DateTime;
+use jiff::{Zoned, tz::AmbiguousOffset};
 
 impl Reader<'_> {
     pub fn home(&self) -> NamedZone {
         self.parser.data.zones.name_of(&self.query.zone)
     }
-    pub fn now_at(&self, zone: &NamedZone) -> Result<DateTime> {
+    pub fn now_at(&self, zone: &NamedZone) -> Result<Zoned> {
         let tz = self
             .query
             .zones
             .resolve(&zone.id)
             .ok_or_else(|| self.failure(Reason::InvalidNumber))?;
-        let now = self.query.now.to_zoned(tz).datetime();
-        Ok(now.date().at(now.hour(), now.minute(), now.second(), 0))
+        Ok(self.query.now.to_zoned(tz))
     }
     pub fn reference(&self, span: Span, day: bool) -> Result<Value> {
         let home = self.home();
@@ -26,8 +25,20 @@ impl Reader<'_> {
                 Shape::of(Kind::Date),
             ));
         }
+        let local = now.date().at(now.hour(), now.minute(), now.second(), 0);
+        // A written local time resolves to the first occurrence of a
+        // repeated hour. Only a timestamp can reprint the second one.
+        if let AmbiguousOffset::Fold { after, .. } =
+            now.time_zone().to_ambiguous_timestamp(local).offset()
+            && now.offset() == after
+        {
+            let mut value =
+                Value::number(unitcast_number::integer(self.query.now.as_second()), span);
+            value.shape.kind = Kind::Moment;
+            return value.wrap(Expr::Timestamp, span);
+        }
         Ok(Value::new(
-            Expr::Moment(now, home),
+            Expr::Moment(local, home),
             span,
             Shape::of(Kind::Moment),
         ))
