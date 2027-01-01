@@ -1,5 +1,8 @@
 #![forbid(unsafe_code)]
 //! Bounded expression grammar and the contracts that data and rules implement.
+mod weights {
+    include!(concat!(env!("OUT_DIR"), "/weights.rs"));
+}
 mod data;
 mod meaning;
 mod tree;

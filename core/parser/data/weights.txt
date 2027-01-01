@@ -1,0 +1,4 @@
+# When readings compete, prefer lower costs. Deduct bonuses only for
+# evidence in the written expression. Do not round fractional weights
+# before combining them with the number of factors.
+DIMENSION_COST 73.69656 f64

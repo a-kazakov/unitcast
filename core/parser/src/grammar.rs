@@ -273,7 +273,7 @@ impl<'a> Reader<'a> {
         };
         self.penalty = self
             .penalty
-            .saturating_add((count as f64 * 73.69656) as i32);
+            .saturating_add((count as f64 * crate::weights::DIMENSION_COST) as i32);
         Ok((
             *value.node,
             self.penalty,
