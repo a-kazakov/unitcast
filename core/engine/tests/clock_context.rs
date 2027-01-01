@@ -264,3 +264,38 @@ fn a_named_start_keeps_the_endpoint_on_the_same_day() {
         }
     }
 }
+
+#[test]
+fn an_explicit_current_moment_and_a_grouped_clock_keep_the_countdown() {
+    let reader = support::engine(&["en"], "en");
+    let mut r = support::request("en");
+    r.now = "2026-12-29T12:00:00Z".parse().unwrap();
+    for text in [
+        "from now until 3 pm in Tokyo time + 2 hours",
+        "from now to 3 pm in Tokyo time + 2 hours",
+        "hours until (3 pm in Tokyo time) + 2 hours",
+        "hours until (3 pm in Tokyo time + 2 hours)",
+    ] {
+        let a = reader.answer(text, &r);
+        assert_eq!(
+            a.answers.first().map(|a| a.text.as_str()),
+            Some("20 h"),
+            "{text}: {:?}",
+            a.error
+        );
+    }
+}
+
+#[test]
+fn a_zone_conversion_inside_a_work_interval_cannot_return_a_negative_wait() {
+    let reader = support::engine(&["en"], "en");
+    let mut r = support::request("en");
+    r.now = "2026-12-29T23:00:00Z".parse().unwrap();
+    let text = "from 10 pm Eastern time until 6 am in Eastern time - 30 min in hours";
+    let answer = reader.answer(text, &r);
+    assert!(
+        answer.error.is_some() || answer.answers.first().map(|a| a.text.as_str()) == Some("7.5 h"),
+        "{text}: {:?}",
+        answer.parsed
+    );
+}
