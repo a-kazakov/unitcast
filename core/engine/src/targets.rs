@@ -317,7 +317,24 @@ impl Session<'_> {
                     {
                         continue;
                     }
-                    let name = self.name(&c.reading, false);
+                    // A connector can replace part of a mixed target.
+                    // Name the actual destination of that interpretation.
+                    let name = if matches!(c.reading, Reading::Word(_)) {
+                        target_units(a.result.target()?)
+                            .into_iter()
+                            .map(|unit| {
+                                self.engine.unit_text(
+                                    &self.engine.shown,
+                                    &factors(unit),
+                                    UnitPlace::After(None),
+                                    false,
+                                )
+                            })
+                            .collect::<Vec<_>>()
+                            .join(" + ")
+                    } else {
+                        self.name(&c.reading, false)
+                    };
                     if !names.contains(&name) && !answer.text.contains(&name) {
                         names.push(name)
                     }

@@ -18,7 +18,7 @@
 >/kilometer|<километріне,<шақырымына
 >/meter|<метріне
 >/piece|<данасына,<данасы
-&week:week:апта,day:күн,hour:сағ,minute:мин,second:с
+&week:апта,day:күн,hour:сағ,minute:мин,second:с
 acre-foot|акр-фут|акр-фут|
 solar-mass|Күн массасы||
 tonne|тонна|т|+тонна,~т,метрлік тонна

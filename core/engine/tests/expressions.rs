@@ -433,3 +433,59 @@ fn long_sequences_of_unit_symbols_have_a_bound() {
         );
     }
 }
+
+#[test]
+fn a_connector_reading_is_labeled_with_its_target() {
+    let reader = engine(&["sl", "en"], "en");
+    for text in ["6.5 K/km * 2 km in K", "62 in - 158 cm in mm"] {
+        let result = reader.answer(text, &request("en"));
+        assert!(result.error.is_none(), "{text}");
+        assert!(
+            result
+                .answers
+                .iter()
+                .all(|answer| !answer.label.contains('='))
+        );
+        assert!(
+            result
+                .menus
+                .iter()
+                .flat_map(|menu| &menu.options)
+                .all(|option| !option.name.contains('='))
+        );
+    }
+    let result = reader.answer("6.5 K/km * 2 km in K", &request("en"));
+    assert!(
+        result
+            .answers
+            .iter()
+            .any(|a| a.label == "13 km (kilometers)")
+    );
+}
+
+#[test]
+fn combined_duration_uses_the_local_week_symbol_in_labels_and_copies() {
+    let mut input = request("kk");
+    input.count = 24;
+    let result = engine(&["kk"], "kk").answer("37620 сағат үш жарым", &input);
+    let expected = "223 апта 6 күн 12 сағ 3 мин 30 с";
+    assert!(result.answers.iter().any(|a| a.number == expected
+        && a.label == expected
+        && a.copies.iter().any(|c| c.text == expected)));
+}
+
+#[test]
+fn a_length_pick_survives_the_prefix_on_a_written_count() {
+    let mut input = request("zu");
+    input
+        .picks
+        .push(unitcast::Pick::decode("0:8:1*year-366^1").unwrap());
+    for (language, expected) in [("en", "1,830 days"), ("zu", "1,830 izinsuku")] {
+        let result = engine(&["zu"], language).answer("iminyaka emi-5 ngezinsuku", &input);
+        assert_eq!(
+            result.answers.first().map(|a| a.text.as_str()),
+            Some(expected),
+            "{language}"
+        );
+    }
+}

@@ -128,10 +128,16 @@ impl Names {
                     }
                 }
                 '&' => {
-                    let symbols = list(id)
-                        .filter_map(|s| s.split_once(':'))
-                        .map(|(k, v)| (k.to_owned(), v.to_owned()))
-                        .collect();
+                    let mut symbols = BTreeMap::new();
+                    for entry in list(id) {
+                        let Some((key, symbol)) = entry.split_once(':') else {
+                            continue;
+                        };
+                        if key.is_empty() || symbol.is_empty() || symbol.contains(':') {
+                            return Err(MalformedTable);
+                        }
+                        symbols.insert(key.to_owned(), symbol.to_owned());
+                    }
                     table.sets.push((
                         id,
                         SetStyle {
@@ -504,5 +510,15 @@ impl PrintedWords for Language {
     }
     fn number_base(&self) -> &str {
         self.phrase("base", "")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Names;
+
+    #[test]
+    fn a_combined_symbol_has_exactly_one_key() {
+        assert!(Names::parse(["&first:first:local"].into_iter(), None).is_err());
     }
 }

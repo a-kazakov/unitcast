@@ -755,7 +755,12 @@ impl Plan {
                     })
                 });
                 if let Some(group) = prior {
-                    if pick == Some(index) {
+                    // One reading may be written on either side of its
+                    // amount. Promote the choice in every applicable group.
+                    if pick
+                        .and_then(|i| term.options.get(i))
+                        .is_some_and(|wanted| wanted.reading == option.reading)
+                    {
                         group.insert(0, index)
                     } else {
                         group.push(index)

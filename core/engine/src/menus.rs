@@ -21,7 +21,8 @@ impl Session<'_> {
 
     pub fn name(&self, reading: &Reading, calendar: bool) -> String {
         let name = match reading {
-            Reading::Word(w) => w.clone(),
+            // Word choices take their labels from the printed formula.
+            Reading::Word(_) => String::new(),
             Reading::Zone(z) => self.engine.parser.data.zones.text_of(z),
             Reading::Unit(u) => {
                 let mut name = self.engine.unit_text(
