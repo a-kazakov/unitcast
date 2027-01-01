@@ -458,7 +458,7 @@ fn units_after_numbers_take_precedence_over_bare_functions() {
 }
 
 #[test]
-fn a_function_that_also_names_a_unit_needs_parentheses() {
+fn a_slash_keeps_a_function_name_in_the_denominator() {
     let reader = engine(&["en"], "en");
     let r = request("en");
     for (query, expected) in [
@@ -489,10 +489,24 @@ fn a_function_that_also_names_a_unit_needs_parentheses() {
         let result = reader.answer(query, &r);
         assert_eq!(result.error.map(|e| e.reason), Some(reason), "{query}");
     }
-    assert!(reader.answer("lb 8", &r).error.is_some());
+}
+
+#[test]
+fn a_function_can_open_an_operand_even_when_its_name_also_denotes_a_unit() {
+    answers(&[
+        ("ms", "tan 45 deg", "1"),
+        ("ro", "cot 45 deg", "1"),
+        ("rm", "tg 45 deg", "1"),
+        ("en", "sec 60 deg", "2"),
+        ("en", "lb 8", "3"),
+        ("en", "1 + sec 60 deg", "3"),
+        ("en", "2 * lb 8", "6"),
+        ("en", "(lb 8) - 1", "2"),
+    ]);
+    let r = request("en");
     // The same letters name a tablespoon in Romansh.
     let both = engine(&["en", "rm"], "en");
-    assert!(both.answer("tg 45 deg", &r).error.is_some());
+    assert_eq!(both.answer("tg 45 deg", &r).answers[0].text, "1");
     assert_eq!(
         both.answer("tg (45 deg)", &r).answers.first().unwrap().text,
         "1"

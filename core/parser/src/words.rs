@@ -1066,12 +1066,31 @@ impl Parser {
             }
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             self.resolve_scale(&mut options, &terms, phrase, next, q, &weights);
-            // A function that shares a spelling with a unit requires
-            // parentheses, including after a division sign.
+            // A shared name can open a function argument at the start
+            // of an operand. A slash still introduces a denominator.
             let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
             if options.len() > 1 && options.iter().any(|a| a.uses.iter().any(prefix)) {
+                let operand = terms.last().is_none_or(|term| {
+                    matches!(term.token.text.as_str(), "(" | "+" | "-" | "*" | "^")
+                        || term
+                            .options
+                            .iter()
+                            .any(|a| a.uses.iter().any(|s| matches!(s, Sense::Operator(_))))
+                });
+                let argument = next.is_some_and(|p| {
+                    p.token.value().is_some()
+                        || matches!(p.token.kind, TokenKind::Fraction(..))
+                        || matches!(p.token.text.as_str(), "+" | "-")
+                });
                 if next.is_some_and(|p| p.token.text == "(") {
                     options.retain(|a| a.unit.is_none());
+                } else if operand && argument {
+                    // A prefix symbol can itself introduce the amount.
+                    options.retain(|a| {
+                        a.unit
+                            .and_then(|i| self.data.spellings.get(i))
+                            .is_none_or(|s| s.written_before)
+                    });
                 } else if options.iter().any(|a| {
                     a.unit
                         .and_then(|i| self.data.spellings.get(i))
