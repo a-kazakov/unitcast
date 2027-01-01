@@ -258,3 +258,198 @@ fn affine_scales_cannot_be_multiplied_or_offered_for_charge() {
         ["1*coulomb^1", "1*cup^1", "1*light-speed^1"]
     );
 }
+
+#[test]
+fn every_convertible_unit_with_peers_has_nonzero_alternatives() {
+    use unitcast_catalog::Catalog;
+    use unitcast_parser::{PrintedWords, UnitPlace};
+    let e = engine(&["en"], "en");
+    let c = Catalog::load().unwrap();
+    let words = c.language("en").unwrap();
+    let mut r = request("en");
+    r.count = 5;
+    let mut failures = Vec::new();
+    let mut checked = 0;
+    for u in &c.units {
+        if u.dimension.0.is_empty() && u.traits.turning.is_none() {
+            continue;
+        }
+        if c.units
+            .iter()
+            .filter(|v| v.dimension == u.dimension)
+            .take(3)
+            .count()
+            < 3
+        {
+            continue;
+        }
+        for amount in ["2", "2000000"] {
+            let text = format!("{amount} {}", words.name_of(&u.id, UnitPlace::Alone));
+            let a = e.answer(&text, &r);
+            if a.answers.len() < 2
+                || a.answers
+                    .iter()
+                    .any(|row| row.key.as_ref() == Some(&u.id) || row.number == "0")
+            {
+                failures.push((
+                    text,
+                    a.error,
+                    a.answers.into_iter().map(|a| a.text).collect::<Vec<_>>(),
+                ));
+            }
+            checked += 1;
+        }
+    }
+    assert!(checked > 500);
+    assert!(
+        failures.is_empty(),
+        "{} problems: {:?}",
+        failures.len(),
+        failures.iter().take(8).collect::<Vec<_>>()
+    );
+}
+
+#[test]
+fn calendar_choices_and_their_use_in_prices_and_targets() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    r.count = 5;
+    let pick = |text: &str, indices: &[usize]| {
+        let mut r = r.clone();
+        r.picks = e
+            .answer(text, &r)
+            .menus
+            .into_iter()
+            .zip(indices)
+            .map(|(m, &i)| Pick {
+                start: m.span.start,
+                end: m.span.end,
+                reading: m.options[i].reading.clone(),
+                default: false,
+            })
+            .collect();
+        assert_eq!(indices.len(), r.picks.len());
+        e.answer(text, &r)
+    };
+    let history = |q: &str, i| {
+        let a = pick(q, &[i]);
+        uses(
+            &a.units
+                .iter()
+                .rev()
+                .zip(1..)
+                .map(|(u, n)| format!("{u} {}", n * 2))
+                .collect::<Vec<_>>()
+                .join(", "),
+        )
+    };
+    let menus = e.answer("60000 USD/year * 1 month", &r).menus;
+    assert_eq!(menus.len(), 2);
+    for (m, names) in menus.iter().zip([
+        &["365 days", "366 days", "365.25 days", "365.2425 days"][..],
+        &[
+            "30 days",
+            "31 days",
+            "28 days",
+            "29 days",
+            "365/12 days",
+            "365.25/12 days",
+            "365.2425/12 days",
+        ][..],
+    ]) {
+        assert_eq!(
+            m.options
+                .iter()
+                .map(|o| o.name.as_str())
+                .collect::<Vec<_>>(),
+            names
+        );
+    }
+    for (text, i, line) in [
+        ("1 year in days", 1, "366 days → days"),
+        ("20 EUR/mo in EUR/day", 1, "20 EUR/31 days → EUR/day"),
+        ("1 month in hours", 4, "365/12 days → hours"),
+    ] {
+        assert_eq!(pick(text, &[i]).parsed.unwrap().text, line);
+    }
+    assert_eq!(pick("1 year in days", &[1]).answers[0].text, "366 days");
+    for (i, j, label) in [
+        (1, 2, "1.9 mo (31 days)"),
+        (2, 1, "2.11 mo (28 days)"),
+        (1, 1, "2 mo"),
+    ] {
+        assert_eq!(pick("1 month + 1 month", &[i, j]).answers[0].label, label);
+    }
+    let labels = |text: &str| {
+        e.answer(text, &r)
+            .answers
+            .into_iter()
+            .map(|a| a.label)
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        labels("1000 days in months"),
+        [
+            "33.33 mo (30 days)",
+            "32.26 mo (31 days)",
+            "35.71 mo (28 days)",
+            "34.48 mo (29 days)",
+            "32.88 mo (365/12 days)",
+            "32.85 mo (365.25/12 days)",
+            "32.85 mo (365.2425/12 days)"
+        ]
+    );
+    assert_eq!(
+        &labels("20 USD/month in USD/3 months")[..2],
+        ["60.00 USD/3 mo (30 days)", "62.00 USD/3 mo (31 days)"]
+    );
+    assert_eq!(
+        &labels("400 days to years+months")[..2],
+        [
+            "1 yr 1.17 mo (365 days; 30 days)",
+            "1 yr 1.13 mo (365 days; 31 days)"
+        ]
+    );
+    assert!(labels("100 days").contains(&"3.33 mo (30 days)".into()));
+    for label in ["243.33 USD/yr (365 days)", "18.75 EUR/mo"] {
+        assert!(labels("20 USD/mo").iter().any(|s| s == label));
+    }
+    let yearly = history("1 year in days", 3);
+    let price = history("310 USD/month in USD/day", 1);
+    let leap = history("366 USD/year in USD/day", 1);
+    r.favourites = yearly;
+    for (q, line) in [
+        ("1 year in days", "365.2425 days → days"),
+        ("1 decade in days", "3652.425 days → days"),
+        ("3 months", "3 × 30 days"),
+        ("1000 days in years", "1000 days → years (365.2425 days)"),
+    ] {
+        assert_eq!(e.answer(q, &r).parsed.unwrap().text, line);
+    }
+    assert_eq!(
+        e.answer("1000 days in years", &r).answers[0].label,
+        "2.74 yr (365.2425 days)"
+    );
+    r.favourites = Scores::decode(&format!(
+        "{}\n9.0\t1798608960000\tyear",
+        r.favourites.encode()
+    ));
+    assert_eq!(
+        e.answer("1 year in days", &r).parsed.unwrap().text,
+        "365 days → days"
+    );
+    r.favourites = price;
+    assert_eq!(
+        e.answer("310 USD/month in USD/day", &r)
+            .parsed
+            .unwrap()
+            .text,
+        "310 USD/31 days → USD/day"
+    );
+    assert_eq!(e.answer("1 month", &r).parsed.unwrap().text, "31 days");
+    r.favourites = leap;
+    assert_eq!(
+        e.answer("366 USD/year in USD/day", &r).answers[0].text,
+        "1.00 USD/day"
+    );
+}
