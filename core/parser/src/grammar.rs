@@ -44,7 +44,7 @@ pub(crate) struct Reader<'a> {
     pub range_start: bool,
     probing_rate: bool,
     pub alternate_scope: Option<usize>,
-    group_target: Option<usize>,
+    pub(super) group_target: Option<usize>,
     list_argument: bool,
 }
 
