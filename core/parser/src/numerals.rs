@@ -468,20 +468,13 @@ impl Reader<'_> {
                             old.written_after
                                 && !old.exact_alternative
                                 && old.language.as_ref().is_none_or(|l| {
-                                    // A later language's numeric suffix must
-                                    // not override a compatible conversion
-                                    // in a language already in use.
+                                    // A spelling can express a conversion in one
+                                    // language and scale a number in another.
                                     language == Some(l)
                                         || self.word().is_some_and(|word| {
                                             old.text.to_lowercase()
                                                 == word.token.text.to_lowercase()
-                                                && (word.alt.languages.contains(l)
-                                                    || self
-                                                        .parser
-                                                        .active_languages
-                                                        .iter()
-                                                        .take_while(|code| Some(*code) != language)
-                                                        .any(|code| code == l))
+                                                && word.alt.languages.contains(l)
                                         })
                                 })
                                 && !old.part

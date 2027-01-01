@@ -1252,3 +1252,55 @@ fn the_last_quantity_cancels_a_price_instead_of_repeating_its_prefix() {
     assert!(a.menus.is_empty(), "{:?}", a.menus);
     assert!(a.readings.is_empty());
 }
+
+#[test]
+fn a_unit_in_one_language_can_also_scale_a_number_in_another_language() {
+    let e = engine(&["az", "en"], "en");
+    for query in ["5 mil km", "5 mili kilometrə çevir"] {
+        let mut r = request("en");
+        let a = e.answer(query, &r);
+        assert_eq!(a.parsed.unwrap().text, "5 miles → kilometers");
+        assert!(
+            a.menus
+                .iter()
+                .flat_map(|m| &m.options)
+                .any(|o| o.reading == "~mil=1000000")
+        );
+        r.picks
+            .push(unitcast::Pick::decode("2:5:~mil=1000000").unwrap());
+        assert_eq!(
+            e.answer(query, &r).parsed.unwrap().text,
+            "5,000,000 kilometers"
+        );
+    }
+    assert_eq!(
+        e.answer("5 mil km in ft", &request("en"))
+            .parsed
+            .unwrap()
+            .text,
+        "5,000,000 kilometers → feet"
+    );
+}
+
+#[test]
+fn a_side_connector_can_multiply_an_implicit_angle_by_a_unit() {
+    let query = "acos(-1) per degree";
+    for active in [["ca", "en"], ["en", "ca"]] {
+        let e = engine(&active, "en");
+        let mut r = request("en");
+        let a = e.answer(query, &r);
+        assert_eq!(a.parsed.unwrap().text, "acos(−1)/degree");
+        assert!(
+            a.menus
+                .iter()
+                .flat_map(|m| &m.options)
+                .any(|o| o.reading == "~per=by+for+per")
+        );
+        r.picks
+            .push(unitcast::Pick::decode("9:12:~per=by+for+per").unwrap());
+        assert_eq!(
+            e.answer(query, &r).parsed.unwrap().text,
+            "acos(−1) × 1 degree"
+        );
+    }
+}

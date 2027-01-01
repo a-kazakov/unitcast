@@ -984,7 +984,7 @@ impl<'a> Reader<'a> {
                 }
                 let bare_side = w.alt.multiple
                     && w.alt.has(|r| matches!(r, Sides))
-                    && left.plain()
+                    && (left.plain() || left.kind() == Kind::Angle)
                     && self.unit().is_some()
                     && self.get(1).is_none();
                 let bare_rate = w.alt.has(|r| matches!(r, Lasting))
