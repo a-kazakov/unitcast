@@ -69,12 +69,6 @@ fn a_price_for_each_needs_a_count() {
             "{query}"
         );
     }
-    assert_eq!(
-        app.answer("12 items every 5 pounds", &request("en"))
-            .error
-            .map(|e| e.reason),
-        Some(unitcast::Reason::MissingOperator)
-    );
     answers(&[("en", "5 users at $3/month each", "15.00 USD/mo")]);
 }
 
@@ -228,10 +222,11 @@ fn a_reciprocal_outranks_an_inferred_numerator() {
 }
 
 #[test]
-fn a_duration_with_every_divides_an_amount_but_descending_units_add() {
+fn every_divides_an_amount_but_descending_units_add() {
     let app = engine(&["en"], "en");
     for (text, expected) in [
         ("12 items every 5 minutes", "12 items ÷ 5 minutes"),
+        ("12 items every 5 pounds", "12 items ÷ 5 pounds"),
         ("5 ft 3 in 1 cm", "5 feet + 3 inches + 1 centimeter"),
         ("5 ft 3 in 1 yard", "(5 feet + 3 inches) ÷ 1 yard"),
     ] {

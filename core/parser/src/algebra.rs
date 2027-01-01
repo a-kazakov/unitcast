@@ -330,7 +330,6 @@ impl Reader<'_> {
                 .units
                 .get(&self.parser.data.clock)
                 .is_some_and(|clock| clock.dimension == r.shape.dim),
-            left_counted: self.counts(l),
             right_counted: self.counts(r),
             right_quantity: r.kind() == Kind::Quantity,
             left_plain: l.plain(),

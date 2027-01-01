@@ -951,6 +951,8 @@ impl<'a> Reader<'a> {
                     && self.unit_after(2).is_some();
                 let bare_amount = w.alt.has(|r| matches!(r, Lasting))
                     && !(w.alt.multiple
+                        && self.get(1).is_none()
+                        && !left.shape.rate()
                         && self
                             .parser
                             .words
@@ -1124,6 +1126,16 @@ impl<'a> Reader<'a> {
                     apply(&facts)
                 };
                 if action == Action::Skip && w.alt.has(|r| matches!(r, AmountEach)) {
+                    // A number after the marker is a possible count.
+                    // Its unit prevents that reading. A prefix instead
+                    // needs an operator before the amount starts.
+                    if self
+                        .words
+                        .get(right_start)
+                        .is_some_and(|w| w.token.value().is_some())
+                    {
+                        return Err(error(Reason::Syntax, self.previous()));
+                    }
                     return Err(error(
                         Reason::MissingOperator,
                         self.words
@@ -1576,7 +1588,10 @@ impl<'a> Reader<'a> {
         Some(rate)
     }
     fn operator(&self) -> Option<Operator> {
-        let w = self.word()?;
+        self.operator_at_offset(0)
+    }
+    pub(super) fn operator_at_offset(&self, offset: usize) -> Option<Operator> {
+        let w = self.get(offset)?;
         match w.token.text.as_str() {
             "+" => Some(Operator::Add),
             "-" => Some(Operator::Subtract),

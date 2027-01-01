@@ -15,7 +15,7 @@ fn apply(f: &Facts) -> Action {
     use Action::*;
     if !f.written_cancels
         && !f.right_duration
-        && (f.right_price || f.right_rate || f.same || f.left_counted || f.right_counted)
+        && (f.right_price || f.right_rate || f.same || f.right_counted)
     {
         Skip
     } else if f.right_plain || f.right_moment || f.left_moment {

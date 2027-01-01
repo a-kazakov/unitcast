@@ -292,6 +292,15 @@ impl<'a> Reader<'a> {
                 break;
             }
             let Some(next) = self.get(1) else { break };
+            // A marker that ends an amount stays with it before a
+            // conversion. Before a sign the same word can be a unit.
+            if self.has(|p| matches!(p, AmountEach))
+                && self.converts(next.token)
+                && self.get(2).is_some_and(|after| after.token.text != ")")
+                && self.operator_at_offset(2).is_none()
+            {
+                break;
+            }
             if slash
                 && !target
                 && self.word().is_some_and(|w| w.alt.multiple)

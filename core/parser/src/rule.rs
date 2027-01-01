@@ -120,7 +120,6 @@ pub struct Facts {
     pub left_quantity: bool,
     pub right_price: bool,
     pub right_duration: bool,
-    pub left_counted: bool,
     pub right_counted: bool,
     pub right_quantity: bool,
     pub left_plain: bool,

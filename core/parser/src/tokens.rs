@@ -405,7 +405,18 @@ impl Scanner<'_> {
                     }
                     ':' => space_before && space_after,
                     '+' | '-' => {
-                        !matches!(previous, ',' | ';' | '(' | '^')
+                        let exponent = !space_before
+                            && self
+                                .parser
+                                .data
+                                .number_syntax
+                                .exponent_marks
+                                .contains(&previous)
+                            && next.is_ascii_digit()
+                            && i.checked_sub(2)
+                                .is_some_and(|j| self.ch(j).is_ascii_digit());
+                        !exponent
+                            && !matches!(previous, ',' | ';' | '(' | '^')
                             && (c != '-'
                                 || space_before
                                 || !previous.is_alphabetic()
