@@ -442,7 +442,23 @@ impl Reader<'_> {
                         .any(|(_, old)| {
                             old.written_after
                                 && !old.exact_alternative
-                                && old.language.as_ref().is_none_or(|l| language == Some(l))
+                                && old.language.as_ref().is_none_or(|l| {
+                                    // A later language's numeric suffix must
+                                    // not override a compatible conversion
+                                    // in a language already in use.
+                                    language == Some(l)
+                                        || self.word().is_some_and(|word| {
+                                            old.text.to_lowercase()
+                                                == word.token.text.to_lowercase()
+                                                && (word.alt.languages.contains(l)
+                                                    || self
+                                                        .parser
+                                                        .active_languages
+                                                        .iter()
+                                                        .take_while(|code| Some(*code) != language)
+                                                        .any(|code| code == l))
+                                        })
+                                })
                                 && !old.part
                                 && self.parser.entries(&targets).any(|(_, unit)| {
                                     unit.written_after

@@ -388,3 +388,27 @@ fn a_percentage_operator_can_resolve_a_contested_connector() {
         assert_eq!(result.languages, ["en"], "{text}");
     }
 }
+
+#[test]
+fn a_numeric_suffix_has_to_match_the_letters_in_the_query() {
+    // Folding Slovak accents would turn the name into a scale suffix.
+    let r = request("en");
+    for codes in [["en", "sk"], ["sk", "en"]] {
+        let e = engine(&codes, "en");
+        for text in ["5 míľ v km", "5 míľ na km", "preveď 5 míľ na kilometre"] {
+            let result = e.answer(text, &r);
+            assert_eq!(result.languages, ["sk"], "{text}");
+            assert_eq!(result.answers[0].key.as_deref(), Some("kilometer"));
+        }
+    }
+}
+
+#[test]
+fn a_range_marker_can_resolve_two_conversion_words() {
+    // Polish and English both know this connector. Only one uses it
+    // between the endpoints of a clock range.
+    let e = engine(&["pl", "en"], "en");
+    let r = request("en");
+    assert_eq!(e.answer("9:15 to 17:45 in h", &r).languages, ["en"]);
+    assert!(e.answer("1,500 m to km", &r).languages.is_empty());
+}

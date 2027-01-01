@@ -436,3 +436,29 @@ fn a_clock_with_a_conversion_particle_keeps_the_whole_requested_unit() {
         );
     }
 }
+
+#[test]
+fn a_number_suffix_may_already_be_a_duration_in_another_active_language() {
+    let r = request("en");
+    for (language, text, original, target) in [
+        ("da", "2t", "2 hours", "week"),
+        ("de", "5 T", "5 days", "week"),
+        ("fil", "1h30m", "1 hour + 30 minutes", "second"),
+    ] {
+        let e = engine(&[language, "en"], "en");
+        let amount = e.answer(text, &r);
+        assert_eq!(amount.parsed.unwrap().text, original);
+        let buttons = amount.buttons.unwrap();
+        let option = buttons.iter().find(|b| b.key == target);
+        assert!(option.is_some(), "{language} {text} → {buttons:?}");
+        let converted = e.answer(&format!("{text} {}", option.unwrap().text), &r);
+        assert_eq!(converted.answers[0].key.as_deref(), Some(target));
+        assert!(
+            converted
+                .parsed
+                .unwrap()
+                .text
+                .starts_with(&format!("{original} → "))
+        );
+    }
+}
