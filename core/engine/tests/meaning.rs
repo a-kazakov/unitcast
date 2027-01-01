@@ -306,3 +306,93 @@ fn random_formulas_preserve_the_quantity_or_moment() {
     }
     assert!(valid > 400);
 }
+
+fn repeated(term: &str, times: usize, separator: &str) -> String {
+    vec![term; times].join(separator)
+}
+
+#[test]
+fn parse_and_print_at_the_limits() {
+    use unitcast_parser::Reason::*;
+    let w = World::new(&["en", "ko", "de"]);
+    let long_sum = repeated("8 oz", 100, " + ");
+    let long_list = format!("max({})", repeated("8 oz", 100, ", "));
+    let mut cases = vec![
+        (format!("{long_sum} in cups"), None),
+        (long_sum, None),
+        (repeated("8 oz", 100, " * "), None),
+        (repeated("8 oz", 100, " / "), None),
+        (format!("{long_list} in cups"), None),
+        (long_list, None),
+        ("8 oz / 3 oz * ".repeat(40) + "2", None),
+        (format!("5{} 5", " in".repeat(120)), Some(MissingOperator)),
+        (repeated("in", 120, " "), None),
+        (format!("5 {}", repeated("oz", 120, "/")), Some(TooComplex)),
+        (format!("5 {}", repeated("oz", 15, "/")), None),
+        (format!("{}8 oz{}", "(".repeat(30), ")".repeat(30)), None),
+        ("(".repeat(400), Some(TooComplex)),
+        (
+            format!("{}5{}", "(".repeat(40), ")".repeat(40)),
+            Some(TooComplex),
+        ),
+        (format!("5 km/{}", "(".repeat(400)), Some(TooComplex)),
+        ("10% of ".repeat(30) + "5", None),
+        ("80".to_owned() + &" - 10%".repeat(8), None),
+        ("80".to_owned() + &" - 10%".repeat(40), Some(TooComplex)),
+        ("10% off ".repeat(8) + "80", None),
+        ("10% off ".repeat(50) + "80", Some(TooComplex)),
+        (repeated("1", 500, "+"), None),
+        (repeated("1", 501, "+"), Some(TooComplex)),
+        ("9:00".to_owned() + &" + 1 min".repeat(300), None),
+        (repeated("7", 100, " x ") + " km", None),
+        ("1".to_owned() + &"!".repeat(500), None),
+        ("1".to_owned() + &"!²".repeat(260), Some(TooComplex)),
+        (
+            "(".repeat(15) + "1" + &("!²".repeat(25) + ")").repeat(15),
+            Some(TooComplex),
+        ),
+        ("a".repeat(20001), Some(TooComplex)),
+        ("q".repeat(20000), Some(UnknownWord)),
+        ("9".repeat(19000), None),
+        ("5 km * 1e99999".into(), None),
+        (repeated("1e99999", 300, " * ") + " km", None),
+        ("1e100001".into(), Some(InvalidNumber)),
+        ("1e99999999999".into(), Some(InvalidNumber)),
+        ("5 km^99999999999".into(), Some(InvalidNumber)),
+        (
+            format!("(5 km)^({})", repeated("1e99999", 300, " * ")),
+            Some(IncompatibleUnits),
+        ),
+    ];
+    for (term, n) in [
+        ("- ", 400),
+        ("2^", 400),
+        ("2^-", 300),
+        ("abs(", 200),
+        ("between ", 400),
+        ("10% of ", 200),
+    ] {
+        cases.push((term.repeat(n) + "5", Some(TooComplex)));
+    }
+    let errors = std::thread::Builder::new()
+        .stack_size(512 * 1024)
+        .spawn(move || {
+            let mut errors = vec![];
+            for (i, (query, expected)) in cases.into_iter().enumerate() {
+                eprintln!("limit {i} {:?}", query.chars().take(24).collect::<String>());
+                let actual = w
+                    .parse(&query)
+                    .map(|p| w.print(&p.tree, false))
+                    .err()
+                    .map(|e| e.reason);
+                if expected != actual {
+                    errors.push((i, expected, actual))
+                }
+            }
+            errors
+        })
+        .unwrap()
+        .join()
+        .unwrap();
+    assert!(errors.is_empty(), "{errors:?}");
+}
