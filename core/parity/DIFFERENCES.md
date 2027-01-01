@@ -10,7 +10,7 @@ before applying any exception. Kotlin defects have a separate list in
 | Ambiguous diagnostics | `1700000000 in UTC` | Without a timestamp marker, a bare number cannot be converted to a zone. In two languages the failure can be an unbound word or an incompatible target. Both must show an error. |
 | Price per item | `5 kg at $3 each` | The language guide requires an error. A mass is incompatible with a price per item. The new diagnostic explains that mismatch instead of treating the expression as unfinished. |
 | Language evidence | A sentence using words from two languages | The order of entries in the learned language set is immaterial. Both membership and the score and timestamp for each language must agree. |
-| Score decay | A single stored language score of 2 after a fractional day | One adjacent floating-point step is allowed only when both scores agree with an independent high-precision calculation to that accuracy. Answer digits are compared exactly. |
+| Score decay | A language or unit score after a fractional day | Scores may differ by one floating-point step if one equals the correctly rounded result of an independent 80-digit calculation. Answer digits are compared exactly. |
 | Parsed source range | `10 pm to 6 am h h` | A repeated target can point to the first occurrence or the whole phrase. Changed ranges must be nested and valid UTF-16. Printed text, highlights, menu anchors, answers and history stay the same. |
 | Order of choices | `$30/h for 30m in USD` with Arabic and English | Keep the score order of the alternatives even when context selects minutes. Names, readings and selection agree. |
 | Additional choices | `sqrt 16 m^2 in ft` with English and Afrikaans | The connector can also denote a unit. Where both readings work, show both and store the selected default. The answer stays 13.12 ft. A newly recorded connector earns one use. |
@@ -28,3 +28,11 @@ before applying any exception. Kotlin defects have a separate list in
 | Successive angular targets | `arg(-1) s deg` | Reading the last target as degrees gives 180°, as does showing zero arcseconds as part of a combined angle. |
 | Long sums | One hundred copies of `$3 each for 5 items` added together | The bounded reader can complete this expression for 1,500.00 USD. The old reader stopped at its complexity limit. |
 | Joined intervals | A duration followed by a second question about time | Treat adjacent quantities as an implicit operation where compatible. Check the result against the two durations independently. |
+| Meaning of a connector | `5 ft 3 in in cm` | Distinguish the unit from the conversion word by position. A neighbouring word need not offer the same interpretation a second time. Record only choices that remain. |
+| Evidence from a connector | `33 rpm in deg/s` with Slovenian and English | The word joining amounts in one language can introduce a conversion in the other. The spelling alone does not establish the language. |
+| Bilingual conversions | `1 h 30 min` with Azerbaijani and English | An ordinary English duration remains available even if the second language can read “min” as a number. Compare the answers and copies with the recorded English reading. |
+| Bilingual errors | `10 km + 50 min` | An extra language does not make a length and a duration addable. A rejected English expression may keep its English diagnostic. |
+| Incomplete target | `5 h to ft+in` | The reader can report the incompatibility before waiting for another term. |
+| Prefix case | `1 gallon / 100 sq ft in mm` | Use the written prefix for the target. An alternative that requires an uppercase letter can disappear. |
+| Additional target evidence | `5 milja u km` | A target with several lexical roles can store its chosen meaning without a source menu. |
+| Repeated currency targets | A conversion followed by a second request for a dollar rate | A generic dollar target can show additional currencies. The original answer must remain first and every additional currency is checked against the supplied rates. |

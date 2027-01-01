@@ -1,3 +1,6 @@
+from labels import correct_labels
+from choices import choices
+from joined_values import joined_values
 from temporal import temporal
 from known import fragments, written_line
 from fragments import fragment
@@ -33,6 +36,11 @@ from equivalent_dates import (
 
 
 def classify(req, old, new, section=None):
+    fixed = correct_labels(req, old)
+    if fixed is not old:
+        if fixed == new:
+            return "old bugs", "corrected_labels"
+        old = fixed
     if spoken_operand(req, old, new):
         return "old bugs", "spoken_operand"
     if spoon_size(req, old, new):
@@ -53,10 +61,10 @@ def classify(req, old, new, section=None):
         return "old bugs", "omitted_targets"
     if (
         section == "generated"
-        and "language_score_ulp" in rules
+        and "score_ulp" in rules
         and last_bit(req, old, new)
     ):
-        return "accepted", "language_score_ulp"
+        return "accepted", "score_ulp"
     label = rejection(req, old, new, section)
     if label and label in rules:
         return "accepted", label
@@ -137,4 +145,8 @@ def classify(req, old, new, section=None):
         adjusted = dict(old, parsed=new["parsed"])
         if missing_exact(req, adjusted, new) and written_line(req, dict(new, parsed=old["parsed"]), new):
             return "old bugs", "missing_exact"
+    if section == "generated" and joined_values(req, old, new):
+        return "accepted", "joined_values"
+    if label := choices(req, old, new, section):
+        return "accepted", label
     return "open", ""

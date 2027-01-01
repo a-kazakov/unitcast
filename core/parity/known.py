@@ -226,36 +226,44 @@ def prefix(req, old, new):
 
 
 def last_bit(req, old, new):
+    """A use of a unit or language decays its own previous score by the same rule."""
     from decimal import Decimal, localcontext
     import datetime, math
 
-    # This exception is only for a generated single initial language use.
-    if without(old, "language_scores") != without(new, "language_scores"):
+    if without(old, "scores", "language_scores") != without(new, "scores", "language_scores"):
         return False
+    changed = False
     try:
-        a, ta, ka = old["language_scores"].split("\t")
-        b, tb, kb = new["language_scores"].split("\t")
-        prev, t, k = req["languages"].split("\t")
-        if not (
-            ka == kb == k and ta == tb and old["languages"] == [k] and prev == "2.0"
-        ):
-            return False
-        if int(ta) != round(
-            datetime.datetime.fromisoformat(req["now"]).timestamp() * 1000
-        ):
-            return False
-        a, b = map(float, (a, b))
-        if not (a != b and math.nextafter(a, b) == b):
-            return False
-        with localcontext() as ctx:
-            ctx.prec = 80
-            age = max(int(ta) - int(t), 0)
-            expected = Decimal(prev) * Decimal("0.5") ** (Decimal(age) / 604800000) + 1
-            return all(
-                abs(Decimal(x) - expected) <= Decimal(math.ulp(x)) for x in [a, b]
-            )
-    except (ValueError, KeyError):
+        for field, initial, used in [
+            ("scores", "favourites", "units"),
+            ("language_scores", "languages", "languages"),
+        ]:
+            if old.get(field) == new.get(field):
+                continue
+            # Keep every unchanged record, the order and the timestamp.
+            pairs = zip(old[field].splitlines(), new[field].splitlines(), strict=True)
+            (left, right), = [(x, y) for x, y in pairs if x != y]
+            a, ta, ka = left.split("\t")
+            b, tb, kb = right.split("\t")
+            if ka != kb or ta != tb or ka not in old[used]:
+                return False
+            if int(ta) != round(datetime.datetime.fromisoformat(req["now"]).timestamp() * 1000):
+                return False
+            records = (row.split("\t") for row in req[initial].splitlines())
+            (prev, t), = [(x, y) for x, y, key in records if key == ka]
+            a, b = map(float, (a, b))
+            if a == b or math.nextafter(a, b) != b:
+                return False
+            with localcontext() as ctx:
+                ctx.prec = 80
+                age = max(int(ta) - int(t), 0)
+                expected = Decimal(prev) * Decimal("0.5") ** (Decimal(age) / 604800000) + 1
+                if float(expected) not in (a, b):
+                    return False
+            changed = True
+    except (ValueError, KeyError, ArithmeticError):
         return False
+    return changed
 
 
 def recorded_choice(req, old, new):
