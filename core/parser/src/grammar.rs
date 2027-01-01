@@ -654,6 +654,11 @@ impl<'a> Reader<'a> {
                     left = self.per_unit(left, list)?;
                     continue;
                 }
+                // A conversion normally concludes the expression. When
+                // arithmetic follows, favour a reading as a compound unit.
+                if matches!(left.node.kind, Expr::Convert(..)) {
+                    self.penalty = self.penalty.saturating_add(15_000);
+                }
                 let mut rhs = self.expression(precedence.saturating_add(1))?;
                 // After a duration instead of an opening time, a marked
                 // time unit measures the second term of the subtraction.
