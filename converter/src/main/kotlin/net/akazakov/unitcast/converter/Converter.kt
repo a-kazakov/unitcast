@@ -43,7 +43,7 @@ public class Converter(rates: ExchangeRates) {
 
             null if amount.dimension.isNone -> listOf(Answer.Number(value))
 
-            is Target.Unit, is Target.Zone, Target.Timestamp, Target.Day, null ->
+            is Target.Unit, is Target.Zone, is Target.Day, Target.Timestamp, null ->
                 UnitChoice(conversion, amount, value, request).answers()
         }
 }

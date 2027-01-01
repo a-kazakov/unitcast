@@ -50,7 +50,7 @@ internal fun answersToMoment(point: PointInTime, now: Instant, here: NamedZone):
 
         Target.Timestamp -> listOf(unix)
 
-        Target.Day -> listOf(Answer.LocalTime(point.at, point.zone, isDay = true, isNamed = true))
+        is Target.Day -> listOf(Answer.LocalTime(point.at, point.zone, isDay = true, isNamed = true))
 
         else -> listOf(localTime(point))
     }

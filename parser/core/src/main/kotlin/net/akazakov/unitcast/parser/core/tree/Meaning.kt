@@ -119,6 +119,7 @@ private fun Target.toKey(): Any = when (this) {
     is Target.Unit -> expression.toExponents()
     is Target.Units -> expressions.map { it.toExponents() }.toSet()
     is Target.Zone -> zone.id
+    is Target.Day -> Target.Day() to zone?.id
     is Target.NumberBase -> radix
-    is Target.Written, Target.Percent, Target.Timestamp, Target.Day -> this
+    is Target.Written, Target.Percent, Target.Timestamp -> this
 }

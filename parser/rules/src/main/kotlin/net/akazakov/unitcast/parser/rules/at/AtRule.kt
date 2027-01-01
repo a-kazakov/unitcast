@@ -49,7 +49,8 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
  * does not match is for one of the unit on the left, or for one if there is no unit; a reading that matches goes
  * first. A right side without a unit is incompatible.
  *
- * An amount with `each` behind it is for each one on the other side, and the total is never a guess.
+ * An amount with `each` behind it is for each one on the other side, and the total is never a guess. Before `at` the
+ * word stands behind what is counted: `5 blips each at 3 bloops`.
  *
  * The rate may go first: `5 bloops/zork at 3 zorks`, as in the languages where the word stands behind the rate. At the
  * beginning of the query the word may stand before it: `at 5 bloops/zork 3 zorks`, `at 5 bloops/zork for 3 zorks`.
@@ -93,7 +94,8 @@ public object AtRule : ContextRule {
 
     private fun rate(level: Level, right: Level, trigger: Trigger = Trigger.Word(at)): RulePart =
         InfixPart(trigger, level, right) { context, left, amount ->
-            context.algebra.totalOfEach(left, amount) ?: applyRateFirst(context, left, amount) ?: run {
+            val isAmountLast = trigger is Trigger.Word
+            context.algebra.totalOfEach(left, amount, isAmountLast) ?: applyRateFirst(context, left, amount) ?: run {
                 val outcome = applyRate(context, left, amount)
                 if (amount.isRate) outcome else outcome.asFallback()
             }

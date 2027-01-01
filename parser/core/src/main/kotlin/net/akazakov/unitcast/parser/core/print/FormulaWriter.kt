@@ -152,7 +152,11 @@ internal class FormulaWriter(private val words: FormulaWords, private val locale
 
             Target.Timestamp -> text.append(words.timestamp)
 
-            Target.Day -> text.append(words.day)
+            is Target.Day -> {
+                target.zone?.let(text::append)
+                if (target.zone != null) text.append(" $ARROW ")
+                text.append(words.day)
+            }
         }
     }
 

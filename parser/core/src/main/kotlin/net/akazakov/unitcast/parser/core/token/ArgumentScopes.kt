@@ -95,14 +95,16 @@ private val operatorWords = Regex("""[\p{L}\p{M}]+(?: [\p{L}\p{M}]+){0,2}""")
 
 /**
  * Whether an operator stands at [index], with the character [before] it. The sign of the next value is none, nor is the
- * slash in a fraction.
+ * slash in a fraction, which has a digit on both sides, or the colon in a time.
  */
 private fun String.isSignAt(index: Int, before: Char): Boolean {
     val isSpaced = getOrNull(index + 1)?.isWhitespace() == true
-    return when (this[index]) {
-        '*', '×', '÷' -> true
-        '/' -> isSpaced
-        '+', '-', '−' -> !before.isSeparator() && (isSpaced || before.isDigit() || before == ')')
+    val isAfterSpace = index > 0 && this[index - 1].isWhitespace()
+    return when (plainSign(this[index])) {
+        '*' -> true
+        '/' -> isSpaced || isAfterSpace || before == ')'
+        ':' -> isSpaced && isAfterSpace
+        '+', '-' -> !before.isSeparator() && (isSpaced || before.isDigit() || before == ')')
         else -> false
     }
 }

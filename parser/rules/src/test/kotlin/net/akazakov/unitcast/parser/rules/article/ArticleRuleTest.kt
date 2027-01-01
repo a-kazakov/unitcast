@@ -30,6 +30,24 @@ class ArticleRuleTest {
         assertMeanings(
             "¤3/zork each 2 zorks" to "3 FRB/zork × 2 zorks",
             "¤3 each 2 zorks" to "3 FRB ÷ 2 zorks",
+            "5 blips each 2 zorks" to "5 blips ÷ 2 zorks",
+        )
+    }
+
+    @Test
+    fun `a price after each is the one for each`() {
+        assertMeanings(
+            "5 blips each ¤3" to "5 blips × 3 FRB/blip",
+            "5 blips each ¤3/zork" to "5 blips × 3 FRB/zork/blip",
+        )
+    }
+
+    @Test
+    fun `a rate for what each one has is applied as a rate`() {
+        assertMeanings(
+            "¤3/zork * 8 zorks each" to "3 FRB/zork × 8 zorks",
+            "8 zorks each * ¤3/zork" to "8 zorks × 3 FRB/zork",
+            "5 gizmos * (¤3/zork * 8 zorks each)" to "5 gizmos × ((3 FRB/zork × 8 zorks)/gizmo)",
         )
     }
 

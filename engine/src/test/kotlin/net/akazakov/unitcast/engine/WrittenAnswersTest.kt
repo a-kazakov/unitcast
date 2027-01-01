@@ -65,6 +65,25 @@ class WrittenAnswersTest {
     }
 
     @Test
+    fun `a day in a place that several cities have is there for each of them`() {
+        val days = listOf(
+            "Wednesday, December 30, 2026 Birmingham, United Kingdom",
+            "Tuesday, December 29, 2026 Birmingham, Alabama",
+        )
+        for (query in listOf("today in Birmingham", "what day is it in Birmingham", "Birmingham today")) {
+            assertEquals(days, answered(query).answers.map { it.text }, query)
+        }
+        for (day in days) answered(day)
+    }
+
+    @Test
+    fun `a question for the time of today is answered with the time`() {
+        for (query in listOf("Tokyo local time today", "what time is it today in Tokyo", "time in Tokyo today")) {
+            assertEquals("December 30, 2026, 2:36 pm Tokyo", main(query).second, query)
+        }
+    }
+
+    @Test
     fun `a number in another notation has only this answer, and some numbers have none`() {
         assertEquals("MCMXCIV", main("1994 in roman numerals").second)
         assertEquals("3/8", main("0.375 as a fraction").second)

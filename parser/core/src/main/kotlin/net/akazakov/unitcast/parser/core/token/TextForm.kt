@@ -12,7 +12,8 @@ internal fun normalized(text: String): String {
     return plain.map(::plainSign).joinToString("")
 }
 
-private fun plainSign(char: Char): Char = when (val index = SIGN_VARIANTS.indexOf(char)) {
+/** The usual one of the signs that are written for this one. */
+internal fun plainSign(char: Char): Char = when (val index = SIGN_VARIANTS.indexOf(char)) {
     -1 -> char
     else -> SIGNS[index]
 }

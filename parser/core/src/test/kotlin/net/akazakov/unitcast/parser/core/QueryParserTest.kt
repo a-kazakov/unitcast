@@ -193,6 +193,10 @@ class QueryParserTest {
             "biggest 4 7 + 1" to "biggest(4, 7) + 1",
             "biggest 4 7 -1" to "biggest(4, 7) − 1",
             "biggest 4, 7, -1" to "biggest(4, 7, −1)",
+            "biggest 4,7 /2,000" to "biggest(4, 7) ÷ 2000",
+            "biggest 4,7 : 2,000" to "biggest(4, 7) ÷ 2000",
+            "biggest 4,7 – 2,000" to "biggest(4, 7) − 2000",
+            "biggest 4,7 · 2,000" to "biggest(4, 7) × 2000",
             "biggest 4, 7 plus 5" to "biggest(4, 7) + 5",
             "pick 5 2" to "Syntax: pick",
         )

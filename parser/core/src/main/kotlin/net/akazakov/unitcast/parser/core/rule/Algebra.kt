@@ -127,7 +127,7 @@ public class Algebra internal constructor(private val moments: MomentAlgebra, pr
 
         is Target.Units -> angles.convert(value, target.expressions, span)
 
-        is Target.Zone, Target.Timestamp, Target.Day -> moments.convert(value, target, span)
+        is Target.Zone, is Target.Day, Target.Timestamp -> moments.show(value, target, span)
 
         Target.Percent -> converted(Convert(angles.number(value).node, target, span), value.type, ValueType.Percent) {
             it.dimension.isNone && it.isAmount

@@ -161,7 +161,7 @@ internal fun Node.ambiguousPlaces(): List<AmbiguousWord> {
 internal fun Node.namedZone(): NamedZone? = when (this) {
     is Moment -> zone
     is TimeOfDay -> zone
-    is Convert -> (target as? Target.Zone)?.zone
+    is Convert -> target.place
     else -> null
 }
 

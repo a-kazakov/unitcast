@@ -204,6 +204,11 @@ class AtRuleTest {
         assertMeanings(
             "5 each at ¤3" to "5 × 3 FRB",
             "5 blips each at ¤3" to "5 blips × 3 FRB/blip",
+            "5 blips each at ¤3/zork" to "5 blips × 3 FRB/zork/blip",
+            "5 blips each at ¤3/zork for 8 zorks" to "5 blips × 3 FRB/zork/blip × 8 zorks",
+            "5 blips each at 2 glims" to "5 blips × 2 glims/blip",
+            "¤6 each at ¤3/zork" to "6 FRB ÷ 3 FRB/zork",
+            "8 zorks each at ¤3/zork" to "8 zorks × 3 FRB/zork",
         )
     }
 }

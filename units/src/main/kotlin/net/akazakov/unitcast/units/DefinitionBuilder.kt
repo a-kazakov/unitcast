@@ -1,7 +1,9 @@
 package net.akazakov.unitcast.units
 
 import net.akazakov.unitcast.parser.core.Fraction
+import net.akazakov.unitcast.parser.core.catalog.BaseDimension
 import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
+import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.catalog.StatedLength
 import java.math.BigInteger
 
@@ -53,6 +55,8 @@ internal class DefinitionBuilder(units: List<UnitLine>, currencies: List<String>
                 // A unit with a prefix has a line of the unit without it.
                 part = line.part?.takeIf { line.id == id }?.let(::unitOf),
                 hasArbitraryZero = scale.shift.sign != 0,
+                // Each thing that people count has a dimension of its own, with its name.
+                isCounted = line.dimension == Dimension.of(BaseDimension(id)),
             )
         }
         val day = unitOf(DAY)

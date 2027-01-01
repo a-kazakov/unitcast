@@ -175,12 +175,13 @@ internal class AnswerText(
         )
     }
 
-    /** The parsed line writes dates in the same way. */
+    /** The parsed line writes dates in the same way. A day says its place if the word of the query has several. */
     private fun time(answer: Answer.LocalTime): String {
         val time = answer.at.toLocalDateTime()
         val node = if (answer.isDay) DateValue(time.toLocalDate(), nowhere) else Moment(time, answer.zone, nowhere)
         val text = printer.print(node, locale).text
-        return if (answer.isNamed) words.named(text, time.dayOfWeek.value) else text
+        val named = if (answer.isNamed) words.named(text, time.dayOfWeek.value) else text
+        return if (answer.isDay && answer.zone.word != null) "$named ${answer.zone.name}" else named
     }
 
     private fun precisionOf(unit: UnitExpression): Precision {

@@ -25,7 +25,7 @@ public object WhichDayRule : ContextRule {
     override val parts: List<RulePart> =
         listOf(
             TargetPart(setOf(whichDay)) { scope ->
-                listOfNotNull(scope.roleAt(scope.start, whichDay)).map { TargetMatch.Found(it.end, Target.Day) }
+                listOfNotNull(scope.roleAt(scope.start, whichDay)).map { TargetMatch.Found(it.end, Target.Day()) }
             },
             LiteralPart(setOf(whichDay), ::readMoment),
         )
@@ -34,9 +34,9 @@ public object WhichDayRule : ContextRule {
         val word = scope.roleAt(scope.start, whichDay) ?: return emptyList()
         return scope.expressionsAt(word.end).mapNotNull { moment ->
             moment.toLiteral {
-                val isDay = (it.node as? Convert)?.target == Target.Day
+                val isDay = (it.node as? Convert)?.target is Target.Day
                 val span = scope.span(scope.start, moment.end)
-                if (isDay) Outcome.Accepted(it) else scope.context.algebra.convert(it, Target.Day, span)
+                if (isDay) Outcome.Accepted(it) else scope.context.algebra.convert(it, Target.Day(), span)
             }
         }
     }

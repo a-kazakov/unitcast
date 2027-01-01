@@ -23,6 +23,7 @@ import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.exchanged
 import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
+import net.akazakov.unitcast.parser.core.tree.place
 import net.akazakov.unitcast.units.key
 import java.time.temporal.ChronoUnit
 
@@ -263,8 +264,8 @@ private class PossibleTarget(val readings: List<Reading>, val tree: Node, val re
 private fun Target.spans(): List<Span> = when (this) {
     is Target.Unit -> expression.factors.map { it.span }
     is Target.Units -> expressions.flatMap { it.factors }.map { it.span }
-    is Target.Zone -> listOfNotNull(zone.word?.span)
-    is Target.NumberBase, is Target.Written, Target.Percent, Target.Timestamp, Target.Day -> emptyList()
+    is Target.Zone, is Target.Day -> listOfNotNull(place?.word?.span)
+    is Target.NumberBase, is Target.Written, Target.Percent, Target.Timestamp -> emptyList()
 }
 
 private fun Span.overlaps(other: Span): Boolean = start < other.end && other.start < end

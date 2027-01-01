@@ -97,6 +97,7 @@ public object DateTimeRule : ContextRule {
         Week(-1, last, WordRole("last-weekday")),
     )
     private val unix = WordRole("unix")
+    internal val whichDay = WordRole("which-weekday")
     internal val whichDayToday = WordRole("which-weekday-today")
     internal val converting = listOf(WordRole("in"), WordRole("to"), at)
 

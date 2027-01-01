@@ -113,4 +113,24 @@ class ForRuleTest {
             "¤3 for 5 blips" to "3 FRB ÷ 5 blips",
         )
     }
+
+    @Test
+    fun `a rate for what each one has is applied first`() {
+        assertMeanings(
+            "¤3/zork for 8 zorks each" to "3 FRB/zork × 8 zorks",
+            "¤3/zork for 8 zorks each for 5 gizmos" to "5 gizmos × ((3 FRB/zork × 8 zorks)/gizmo)",
+            "9 hums for 2 zorks each" to "9 hums × 2 zorks",
+        )
+    }
+
+    @Test
+    fun `the word for each may stand behind what is counted`() {
+        assertMeanings(
+            "5 gizmos each for ¤3" to "5 gizmos × 3 FRB/gizmo",
+            "5 gizmos each for ¤3/zork" to "5 gizmos × 3 FRB/zork/gizmo",
+            "5 gizmos each for 2 zorks" to "5 gizmos × 2 zorks/gizmo",
+            "2 zorks each for 5 gizmos" to "5 gizmos × 2 zorks/gizmo",
+            "5 blips each for 2 glims/zork" to "5 blips × 2 glims/zork/blip",
+        )
+    }
 }

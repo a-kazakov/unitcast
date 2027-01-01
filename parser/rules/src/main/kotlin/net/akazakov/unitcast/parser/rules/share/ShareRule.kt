@@ -15,8 +15,11 @@ import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.WordMatch
 import net.akazakov.unitcast.parser.core.token.Token
+import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Negate
+import net.akazakov.unitcast.parser.core.tree.Node
 import net.akazakov.unitcast.parser.core.tree.NumberLiteral
+import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.Target
 import net.akazakov.unitcast.parser.core.tree.isBelowOne
 
@@ -42,7 +45,7 @@ public object ShareRule : ContextRule {
     private val outOf = WordRole("out-of")
     private val of = WordRole("of")
     private val percent = WordRole("percent")
-    private const val MAX_PART_TOKENS = 5
+    private const val MAX_PART_TOKENS = 10
     private val conversions = listOf(WordRole("in"), WordRole("to"), WordRole("into"))
 
     override val id: String = "share"
@@ -121,22 +124,46 @@ public object ShareRule : ContextRule {
     }
 
     /**
-     * Whether the query or a parenthesis begins so few tokens before the word that only one value stands between. Then
-     * the whole is everything up to the question, and there are only few such words, however long the query is.
+     * Whether the query or a parenthesis begins so few tokens before the word that only one value stands between. A
+     * value in parentheses counts as one token. Then the whole is everything up to the question, and there are only few
+     * such words, however long the query is.
      */
-    private fun LiteralScope.isAfterFirstValue(): Boolean = start <= MAX_PART_TOKENS ||
-        (start - MAX_PART_TOKENS..<start).any { index -> token(index).let { it is Token.Symbol && it.text == "(" } }
+    private fun LiteralScope.isAfterFirstValue(): Boolean {
+        val beginnings = generateSequence(start) { beginningOfValueBefore(it) }.take(MAX_PART_TOKENS + 1)
+        return beginnings.any { it == 0 || isSign(it - 1, "(") }
+    }
+
+    /** Where the token before [end] begins, or the parentheses that end there. The query begins before all others. */
+    private fun LiteralScope.beginningOfValueBefore(end: Int): Int? {
+        var depth = 0
+        return (end - 1 downTo 0).firstOrNull { index ->
+            if (isSign(index, ")")) depth++
+            if (isSign(index, "(")) depth--
+            depth <= 0
+        }
+    }
+
+    private fun LiteralScope.isSign(index: Int, sign: String): Boolean =
+        token(index).let { it is Token.Symbol && it.text == sign }
 
     private fun LiteralScope.convertsToPercent(): Boolean =
         conversions.mapNotNull { roleAt(start, it)?.end }.mapNotNull { roleAt(it, percent) }.any { isLast(it) }
 
     /** Whether nothing follows the [word] in the query or in the parentheses around it. */
     private fun LiteralScope.isLast(word: WordMatch<Int?>): Boolean =
-        token(word.end).let { it is Token.End || (it is Token.Symbol && it.text == ")") }
+        token(word.end) is Token.End || isSign(word.end, ")")
 }
 
-/** Whether this is a part of one, maybe a negative one, that the text says in words or with a sign of its own. */
+/**
+ * Whether this is a part of one, maybe a negative one, that the text says in words, with a sign of its own or as a
+ * fraction of two numbers. What is calculated in another way is a number.
+ */
 private fun Operand.isWrittenPart(): Boolean {
-    val number = (node as? Negate)?.operand ?: node
-    return number.isBelowOne() && (number as? NumberLiteral)?.written == null
+    val number = node.withoutSign()
+    val isFraction = number is Binary && number.operator == Operator.Divide &&
+        number.left.withoutSign() is NumberLiteral && number.right is NumberLiteral
+    val isWord = number is NumberLiteral && number.written == null
+    return (isFraction || isWord) && number.isBelowOne()
 }
+
+private fun Node.withoutSign(): Node = generateSequence(this) { (it as? Negate)?.operand }.last()

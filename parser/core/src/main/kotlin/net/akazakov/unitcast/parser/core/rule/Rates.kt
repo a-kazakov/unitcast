@@ -52,7 +52,7 @@ public fun Algebra.cancelOrDivide(value: Operand, divisor: Operand): Outcome = w
 }
 
 /** Nobody divides by a price, so that a word that also has another meaning before one rather has that one. */
-internal val Operand.isPrice: Boolean
+private val Operand.isPrice: Boolean
     get() = node.unitFactors().singleOrNull()?.unit?.standard != null
 
 /**

@@ -118,6 +118,28 @@ public class MomentAlgebra internal constructor(
     }
 }
 
+/**
+ * Shows the moment [value] in the form [target]. A day and a zone, in either order, ask for the day in this zone.
+ */
+internal fun MomentAlgebra.show(value: Operand, target: Target, span: Span): Outcome {
+    val shown = value.node as? Convert
+    val day = shown?.let { dayIn(it.target, target) }
+    return if (shown == null || day == null) {
+        convert(value, target, span)
+    } else {
+        // A date has the same name everywhere.
+        val own = if (shown.value is DateValue) Target.Day() else day
+        Outcome.Accepted(Operand(Convert(shown.value, own, span), ValueType.Moment))
+    }
+}
+
+/** The target of a query that asks for a day and for a zone, one after the other, or `null` for any other one. */
+private fun dayIn(first: Target, second: Target): Target.Day? = when {
+    second == Target.Day() -> (first as? Target.Zone)?.let { Target.Day(it.zone) }
+    first == Target.Day() -> (second as? Target.Zone)?.let { Target.Day(it.zone) }
+    else -> null
+}
+
 /** Whether this is written in whole numbers of units that are longer than [unit]. */
 private fun Node.isWholeAbove(unit: CatalogUnit): Boolean = when (this) {
     is Quantity -> {

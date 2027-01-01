@@ -48,6 +48,7 @@ private val guzzle =
     )
 private val swelter =
     CatalogUnit("swelter", glow, sizeRank = 1, hasArbitraryZero = true)
+private val gizmo = CatalogUnit("gizmo", Dimension.of(BaseDimension("gizmo")), sizeRank = 1, isCounted = true)
 private val whirl = CatalogUnit("whirl", Dimension.None, sizeRank = 1)
 
 /** How the invented language writes a unit. */
@@ -71,7 +72,7 @@ private fun pluralOf(unit: CatalogUnit): String = when (unit) {
 
 private val units =
     listOf(blip, bloop, blorp, zorkling, zorklet, zork, zorkage, glim, heavyDax, dollop, wetDax) +
-        listOf(frob, frobling, dreck, dreckling, fizzle, hum, guzzle, whirl, swelter)
+        listOf(frob, frobling, dreck, dreckling, fizzle, hum, guzzle, whirl, swelter, gizmo)
 
 /**
  * Made-up units, one for each situation that a rule has to tell apart:
