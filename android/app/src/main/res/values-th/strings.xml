@@ -53,6 +53,7 @@
     <string name="out_of_domain">ไม่มีผลลัพธ์สำหรับค่านี้</string>
     <string name="too_large">ตัวเลขใหญ่เกินไป</string>
     <string name="missing_rate">ไม่มีอัตราแลกเปลี่ยนสำหรับสกุลเงินนี้</string>
+    <string name="internal_failure">คำนวณไม่สำเร็จ</string>
 
     <string name="settings">การตั้งค่า</string>
     <string name="languages">ภาษา</string>

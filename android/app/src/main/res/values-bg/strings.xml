@@ -54,6 +54,7 @@
     <string name="out_of_domain">Няма резултат за тази стойност</string>
     <string name="too_large">Числото е твърде голямо</string>
     <string name="missing_rate">Няма обменен курс за тази валута</string>
+    <string name="internal_failure">Изчислението не бе успешно</string>
 
     <string name="settings">Настройки</string>
     <string name="languages">Езици</string>

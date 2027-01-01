@@ -56,6 +56,7 @@
     <string name="out_of_domain">Dla tej wartości nie ma wyniku</string>
     <string name="too_large">Liczba jest za duża</string>
     <string name="missing_rate">Brak kursu tej waluty</string>
+    <string name="internal_failure">Nie udało się wykonać obliczenia</string>
 
     <string name="settings">Ustawienia</string>
     <string name="languages">Języki</string>

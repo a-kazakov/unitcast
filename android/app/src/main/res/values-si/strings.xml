@@ -54,6 +54,7 @@
     <string name="out_of_domain">මෙම අගයට ප්‍රතිඵලයක් නැත</string>
     <string name="too_large">සංඛ්‍යාව විශාල වැඩියි</string>
     <string name="missing_rate">මෙම මුදලට විනිමය අනුපාතයක් නැත</string>
+    <string name="internal_failure">ගණනය කළ නොහැකි විය</string>
 
     <string name="settings">සැකසීම්</string>
     <string name="languages">භාෂා</string>

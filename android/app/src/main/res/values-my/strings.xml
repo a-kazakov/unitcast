@@ -53,6 +53,7 @@
     <string name="out_of_domain">ဤတန်ဖိုးအတွက် ရလဒ် မရှိပါ</string>
     <string name="too_large">ဂဏန်း ကြီးလွန်းသည်</string>
     <string name="missing_rate">ဤငွေကြေးအတွက် ငွေလဲနှုန်း မရှိပါ</string>
+    <string name="internal_failure">တွက်ချက်၍ မရပါ</string>
 
     <string name="settings">ဆက်တင်များ</string>
     <string name="languages">ဘာသာစကားများ</string>

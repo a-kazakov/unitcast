@@ -55,6 +55,7 @@
     <string name="out_of_domain">אין תוצאה עבור הערך הזה</string>
     <string name="too_large">המספר גדול מדי</string>
     <string name="missing_rate">אין שער חליפין למטבע הזה</string>
+    <string name="internal_failure">החישוב נכשל</string>
 
     <string name="settings">הגדרות</string>
     <string name="languages">שפות</string>

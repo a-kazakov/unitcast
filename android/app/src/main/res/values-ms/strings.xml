@@ -53,6 +53,7 @@
     <string name="out_of_domain">Tiada hasil untuk nilai ini</string>
     <string name="too_large">Nombor terlalu besar</string>
     <string name="missing_rate">Tiada kadar pertukaran untuk mata wang ini</string>
+    <string name="internal_failure">Pengiraan gagal</string>
 
     <string name="settings">Tetapan</string>
     <string name="languages">Bahasa</string>

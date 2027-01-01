@@ -54,6 +54,7 @@
     <string name="out_of_domain">Det finnes ikke noe resultat for denne verdien</string>
     <string name="too_large">Tallet er for stort</string>
     <string name="missing_rate">Det finnes ingen valutakurs for denne valutaen</string>
+    <string name="internal_failure">Beregningen mislyktes</string>
 
     <string name="settings">Innstillinger</string>
     <string name="languages">Språk</string>

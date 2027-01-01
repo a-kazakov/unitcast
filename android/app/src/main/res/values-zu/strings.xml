@@ -54,6 +54,7 @@
     <string name="out_of_domain">Awukho umphumela waleli nani</string>
     <string name="too_large">Inombolo inkulu kakhulu</string>
     <string name="missing_rate">Alikho izinga lokushintshana lale mali</string>
+    <string name="internal_failure">Ukubala kuhlulekile</string>
 
     <string name="settings">Amasethingi</string>
     <string name="languages">Izilimi</string>

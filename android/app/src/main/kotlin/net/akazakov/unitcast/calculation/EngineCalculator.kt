@@ -5,6 +5,7 @@ import android.icu.text.DecimalFormat
 import android.icu.text.DecimalFormatSymbols
 import android.icu.text.NumberFormat
 import android.icu.util.ULocale
+import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -87,6 +88,10 @@ class EngineCalculator(
                 throw cancelled
             } finally {
                 pending.invokeOnCompletion { stop.close() }
+            }
+            val reason = output.error?.reason
+            if (reason == "internal" || reason == "invalid_context") {
+                Log.e("Unitcast", "Calculation failed ($reason)")
             }
             Calculation(output.response(), current.date, now.atZone(zone).toLocalDate(), output.buttons)
         }

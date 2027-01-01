@@ -53,6 +53,7 @@
     <string name="out_of_domain">这个值没有结果</string>
     <string name="too_large">数字太大</string>
     <string name="missing_rate">没有这种货币的汇率</string>
+    <string name="internal_failure">无法完成计算</string>
 
     <string name="settings">设置</string>
     <string name="languages">语言</string>

@@ -54,6 +54,7 @@
     <string name="out_of_domain">Бұл мән үшін нәтиже жоқ</string>
     <string name="too_large">Сан тым үлкен</string>
     <string name="missing_rate">Бұл валютаның бағамы жоқ</string>
+    <string name="internal_failure">Есептеу сәтсіз аяқталды</string>
 
     <string name="settings">Параметрлер</string>
     <string name="languages">Тілдер</string>

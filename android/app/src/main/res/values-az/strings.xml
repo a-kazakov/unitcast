@@ -54,6 +54,7 @@
     <string name="out_of_domain">Bu qiymət üçün nəticə yoxdur</string>
     <string name="too_large">Ədəd çox böyükdür</string>
     <string name="missing_rate">Bu valyuta üçün məzənnə yoxdur</string>
+    <string name="internal_failure">Hesablama alınmadı</string>
 
     <string name="settings">Ayarlar</string>
     <string name="languages">Dillər</string>

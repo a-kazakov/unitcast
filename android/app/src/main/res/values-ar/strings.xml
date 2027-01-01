@@ -58,6 +58,7 @@
     <string name="out_of_domain">لا توجد نتيجة لهذه القيمة</string>
     <string name="too_large">الرقم كبير جدا</string>
     <string name="missing_rate">لا يوجد سعر صرف لهذه العملة</string>
+    <string name="internal_failure">تعذر إجراء الحساب</string>
 
     <string name="settings">الإعدادات</string>
     <string name="languages">اللغات</string>

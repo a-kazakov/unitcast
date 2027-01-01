@@ -53,6 +53,7 @@
     <string name="out_of_domain">この値には結果がありません</string>
     <string name="too_large">数が大きすぎます</string>
     <string name="missing_rate">この通貨の為替レートがありません</string>
+    <string name="internal_failure">計算できませんでした</string>
 
     <string name="settings">設定</string>
     <string name="languages">言語</string>

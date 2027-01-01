@@ -53,6 +53,7 @@
     <string name="out_of_domain">이 값에 대한 결과가 없습니다</string>
     <string name="too_large">숫자가 너무 큽니다</string>
     <string name="missing_rate">이 통화의 환율이 없습니다</string>
+    <string name="internal_failure">계산하지 못했습니다</string>
 
     <string name="settings">설정</string>
     <string name="languages">언어</string>

@@ -53,6 +53,7 @@
     <string name="out_of_domain">ບໍ່ມີຜົນລັບສຳລັບຄ່ານີ້</string>
     <string name="too_large">ຕົວເລກໃຫຍ່ເກີນໄປ</string>
     <string name="missing_rate">ບໍ່ມີອັດຕາແລກປ່ຽນສຳລັບສະກຸນເງິນນີ້</string>
+    <string name="internal_failure">ຄິດໄລ່ບໍ່ສຳເລັດ</string>
 
     <string name="settings">ການຕັ້ງຄ່າ</string>
     <string name="languages">ພາສາ</string>

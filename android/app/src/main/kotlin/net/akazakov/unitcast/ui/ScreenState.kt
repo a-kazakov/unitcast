@@ -62,6 +62,7 @@ data class Problem(val text: String, val span: Span, val kind: Kind) {
         OutOfDomain,
         TooLarge,
         MissingRate,
+        Internal,
     }
 }
 
@@ -98,7 +99,11 @@ internal fun outcomeOf(text: String, calculation: Calculation): Outcome {
             ),
         )
 
-        is Response.Failure -> Outcome.Failure(Problem(text, response.span, kindOf(response.reason)))
+        is Response.Failure -> {
+            val kind = kindOf(response.reason)
+            val span = if (kind == Problem.Kind.Internal) Span(0, 0) else response.span
+            Outcome.Failure(Problem(text, span, kind))
+        }
     }
 }
 
@@ -121,5 +126,6 @@ private fun kindOf(reason: String): Problem.Kind = when (reason) {
     "out_of_domain" -> Problem.Kind.OutOfDomain
     "too_large" -> Problem.Kind.TooLarge
     "missing_rate" -> Problem.Kind.MissingRate
-    else -> Problem.Kind.Syntax
+    "syntax" -> Problem.Kind.Syntax
+    else -> Problem.Kind.Internal
 }

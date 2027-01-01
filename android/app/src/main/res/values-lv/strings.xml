@@ -55,6 +55,7 @@
     <string name="out_of_domain">Šai vērtībai nav rezultāta</string>
     <string name="too_large">Skaitlis ir pārāk liels</string>
     <string name="missing_rate">Šai valūtai nav maiņas kursa</string>
+    <string name="internal_failure">Aprēķins neizdevās</string>
 
     <string name="settings">Iestatījumi</string>
     <string name="languages">Valodas</string>

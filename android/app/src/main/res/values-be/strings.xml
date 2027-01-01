@@ -56,6 +56,7 @@
     <string name="out_of_domain">Для гэтага значэння няма выніку</string>
     <string name="too_large">Лік занадта вялікі</string>
     <string name="missing_rate">Няма курсу для гэтай валюты</string>
+    <string name="internal_failure">Не ўдалося выканаць разлік</string>
 
     <string name="settings">Налады</string>
     <string name="languages">Мовы</string>

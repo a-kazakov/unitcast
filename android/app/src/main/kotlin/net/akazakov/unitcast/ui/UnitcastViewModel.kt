@@ -176,6 +176,8 @@ class UnitcastViewModel(
                 if (isEntered) query.finish()
             }
 
+            outcome is Outcome.Failure && outcome.problem.kind == Problem.Kind.Internal -> emit(outcome)
+
             outcome == Outcome.Nothing || isEntered -> {
                 emit(outcome)
             }

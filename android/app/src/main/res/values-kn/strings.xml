@@ -54,6 +54,7 @@
     <string name="out_of_domain">ಈ ಮೌಲ್ಯಕ್ಕೆ ಫಲಿತಾಂಶವಿಲ್ಲ</string>
     <string name="too_large">ಸಂಖ್ಯೆ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ</string>
     <string name="missing_rate">ಈ ಕರೆನ್ಸಿಗೆ ವಿನಿಮಯ ದರ ಇಲ್ಲ</string>
+    <string name="internal_failure">ಲೆಕ್ಕಾಚಾರ ವಿಫಲವಾಯಿತು</string>
 
     <string name="settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
     <string name="languages">ಭಾಷೆಗಳು</string>

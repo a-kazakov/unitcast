@@ -54,6 +54,7 @@
     <string name="out_of_domain">এই মানৰ কোনো ফলাফল নাই</string>
     <string name="too_large">সংখ্যাটো বেছি ডাঙৰ</string>
     <string name="missing_rate">এই মুদ্ৰাৰ বিনিময় হাৰ নাই</string>
+    <string name="internal_failure">গণনা কৰিব পৰা নগ’ল</string>
 
     <string name="settings">ছেটিং</string>
     <string name="languages">ভাষা</string>

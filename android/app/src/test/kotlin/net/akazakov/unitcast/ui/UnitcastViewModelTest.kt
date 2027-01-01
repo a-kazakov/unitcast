@@ -78,6 +78,7 @@ class UnitcastViewModelTest {
         asked += text to picks
         if (text == "slow") slow.await()
         val error = when {
+            text == "fault" -> Response.Failure("internal", Span(0, 5))
             text.trimEnd().endsWith("+") -> Response.Failure("incomplete", Span(text.length, text.length))
             "foo" in text -> Response.Failure("unknown_word", Span(text.indexOf("foo"), text.indexOf("foo") + 3))
             else -> null
@@ -356,6 +357,15 @@ class UnitcastViewModelTest {
             model.onTextChange("1")
             assertFalse(model.state.value.isStale)
         }
+    }
+
+    @Test
+    fun `an internal failure has its own message without blaming the text`() = runTest(dispatcher) {
+        val model = model(SavedStateHandle())
+        model.onTextChange("fault")
+        assertEquals(Problem("fault", Span(0, 0), Problem.Kind.Internal), model.state.value.problem)
+        model.onTextChange("1")
+        assertNull(model.state.value.problem)
     }
 
     @Test

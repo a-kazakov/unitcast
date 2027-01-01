@@ -55,6 +55,7 @@
     <string name="out_of_domain">Nu există un rezultat pentru această valoare</string>
     <string name="too_large">Numărul este prea mare</string>
     <string name="missing_rate">Nu există curs de schimb pentru această monedă</string>
+    <string name="internal_failure">Calculul nu a reușit</string>
 
     <string name="settings">Setări</string>
     <string name="languages">Limbi</string>

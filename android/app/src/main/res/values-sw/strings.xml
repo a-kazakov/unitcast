@@ -54,6 +54,7 @@
     <string name="out_of_domain">Hakuna jibu kwa thamani hii</string>
     <string name="too_large">Nambari ni kubwa mno</string>
     <string name="missing_rate">Hakuna kiwango cha ubadilishaji cha sarafu hii</string>
+    <string name="internal_failure">Imeshindikana kukokotoa</string>
 
     <string name="settings">Mipangilio</string>
     <string name="languages">Lugha</string>

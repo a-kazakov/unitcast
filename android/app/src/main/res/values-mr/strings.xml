@@ -54,6 +54,7 @@
     <string name="out_of_domain">या मूल्यासाठी निकाल नाही</string>
     <string name="too_large">संख्या खूप मोठी आहे</string>
     <string name="missing_rate">या चलनाचा विनिमय दर उपलब्ध नाही</string>
+    <string name="internal_failure">गणना करता आली नाही</string>
 
     <string name="settings">सेटिंग्ज</string>
     <string name="languages">भाषा</string>

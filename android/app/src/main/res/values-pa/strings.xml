@@ -54,6 +54,7 @@
     <string name="out_of_domain">ਇਸ ਮੁੱਲ ਲਈ ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ ਹੈ</string>
     <string name="too_large">ਸੰਖਿਆ ਬਹੁਤ ਵੱਡੀ ਹੈ</string>
     <string name="missing_rate">ਇਸ ਮੁਦਰਾ ਦੀ ਵਟਾਂਦਰਾ ਦਰ ਨਹੀਂ ਹੈ</string>
+    <string name="internal_failure">ਗਣਨਾ ਨਹੀਂ ਹੋ ਸਕੀ</string>
 
     <string name="settings">ਸੈਟਿੰਗਾਂ</string>
     <string name="languages">ਭਾਸ਼ਾਵਾਂ</string>

@@ -55,6 +55,7 @@
     <string name="out_of_domain">No hay resultado para este valor</string>
     <string name="too_large">El número es demasiado grande</string>
     <string name="missing_rate">No hay tipo de cambio para esta moneda</string>
+    <string name="internal_failure">No se pudo completar el cálculo</string>
 
     <string name="settings">Ajustes</string>
     <string name="languages">Idiomas</string>

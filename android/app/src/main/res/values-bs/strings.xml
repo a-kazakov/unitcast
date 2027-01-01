@@ -55,6 +55,7 @@
     <string name="out_of_domain">Za ovu vrijednost nema rezultata</string>
     <string name="too_large">Broj je prevelik</string>
     <string name="missing_rate">Nema kursa za ovu valutu</string>
+    <string name="internal_failure">Izračunavanje nije uspjelo</string>
 
     <string name="settings">Postavke</string>
     <string name="languages">Jezici</string>

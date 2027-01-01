@@ -56,6 +56,7 @@
     <string name="out_of_domain">Pre túto hodnotu neexistuje výsledok</string>
     <string name="too_large">Číslo je príliš veľké</string>
     <string name="missing_rate">Pre túto menu nie je kurz</string>
+    <string name="internal_failure">Výpočet zlyhal</string>
 
     <string name="settings">Nastavenia</string>
     <string name="languages">Jazyky</string>

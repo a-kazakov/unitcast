@@ -56,6 +56,7 @@
     <string name="out_of_domain">Pro tuto hodnotu neexistuje výsledek</string>
     <string name="too_large">Číslo je příliš velké</string>
     <string name="missing_rate">Pro tuto měnu není k dispozici kurz</string>
+    <string name="internal_failure">Výpočet se nezdařil</string>
 
     <string name="settings">Nastavení</string>
     <string name="languages">Jazyky</string>
