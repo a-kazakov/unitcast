@@ -2,7 +2,7 @@
 use crate::{algebra::*, clock::clock, grammar::Reader, search::Result, *};
 use Production::*;
 use jiff::civil::{Date, DateTime};
-use unitcast_number::{ToPrimitive, integer};
+use unitcast_number::ToPrimitive;
 impl Reader<'_> {
     fn as_clock(&self, mut v: Value, other: &Value, start: bool) -> Option<Value> {
         if !v.plain() {
@@ -48,22 +48,24 @@ impl Reader<'_> {
         }
         Ok(v)
     }
+    fn instant(&self, value: &Value) -> Result<jiff::Timestamp> {
+        let invalid = || incompatible(value.span());
+        let zone = |id: &str| self.query.zones.resolve(id).ok_or_else(invalid);
+        let at = match &value.node.kind {
+            Expr::Date(d) => d.to_zoned(zone(&self.home().id)?),
+            Expr::Moment(t, place) => t.to_zoned(zone(&place.id)?),
+            _ => return Err(invalid()),
+        };
+        Ok(at.map_err(|_| invalid())?.timestamp())
+    }
     pub fn remaining(&mut self, value: Value, span: Span) -> Result<Value> {
         let reference = self.reference(span, value.kind() == Kind::Date)?;
         let clock = value.kind() == Kind::Time;
         let mut end = self.resolve_time(value)?;
         // Compare the instants after applying the destination's daylight
         // saving rules. Only an undated clock can move to the next day.
-        if clock && let Expr::Moment(local, zone) = &end.node.kind {
-            let current = self
-                .query
-                .zones
-                .resolve(&zone.id)
-                .ok_or_else(|| incompatible(span))?;
-            let at = local.to_zoned(current).map_err(|_| incompatible(span))?;
-            if at.timestamp().as_second() < self.query.now.as_second() {
-                end = self.tomorrow(end)?;
-            }
+        if clock && self.instant(&end)?.as_second() < self.query.now.as_second() {
+            end = self.tomorrow(end)?;
         }
         self.moment_operation(Operator::Subtract, end, reference)
     }
@@ -142,12 +144,12 @@ impl Reader<'_> {
             left = self.resolve_time(left)?;
             right = self.tomorrow(right)?
         }
-        // Both weekdays were resolved relative to today. In a range
-        // the end follows the start, even across a change of offset.
+        // Compare instants across zones, then advance the local date
+        // so a change of offset preserves the written ending time.
         if left.inferred == Some(Inferred::Week)
             && right.inferred == Some(Inferred::Week)
-            && let (Some(a), Some(b)) = (local(&left.node.kind), local(&right.node.kind))
-            && b < a
+            && self.instant(&right)? < self.instant(&left)?
+            && let Some(b) = local(&right.node.kind)
         {
             let next = b
                 .date()
@@ -156,6 +158,18 @@ impl Reader<'_> {
             set_date(&mut right.node.kind, next);
         }
         self.moment_operation(Operator::Subtract, right, left)
+    }
+    pub(super) fn elapsed_clock(&mut self, value: &Value) -> Result<Option<Value>> {
+        if let Expr::Time(_, None) = &value.node.kind
+            && !value.explicit_half
+            && !value.shifted
+            && let Some(fields) = &value.elapsed_fields
+        {
+            return self
+                .duration(value.span(), fields.as_slice(), false)
+                .map(Some);
+        }
+        Ok(None)
     }
     pub fn moment_operation(
         &mut self,
@@ -178,20 +192,21 @@ impl Reader<'_> {
             .ok_or_else(|| incompatible(span))?
             .dimension
             .clone();
+        // A clock followed by a duration normally shifts a moment.
+        // A duration target makes the clock itself elapsed time.
+        if matches!(operator, Operator::Add | Operator::Subtract)
+            && right.shape.dim == duration
+            && self.elapsed_target()
+            && let Some(elapsed) = self.elapsed_clock(&left)?
+        {
+            return self.binary(operator, elapsed, right);
+        }
         // A bare clock added to a time, or added to or subtracted
         // from a duration, can only be elapsed time.
         if (operator == Operator::Add && left.moment()
             || matches!(operator, Operator::Add | Operator::Subtract) && left.shape.dim == duration)
-            && let Expr::Time(t, None) = &right.node.kind
-            && !right.explicit_half
-            && !right.shifted
-            && right
-                .span()
-                .text(&self.query.text)
-                .is_some_and(|text| text.contains(':'))
+            && let Some(elapsed) = self.elapsed_clock(&right)?
         {
-            let fields = [t.hour(), t.minute(), t.second()].map(|n| integer(i64::from(n)));
-            let elapsed = self.duration(right.span(), &fields, false)?;
             return self.binary(operator, left, elapsed);
         }
         if operator == Operator::Add && right.moment() {
