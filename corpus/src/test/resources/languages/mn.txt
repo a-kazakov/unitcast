@@ -64,3 +64,4 @@
 9-өөс 17 хүртэл | 17:00 − 9:00
 2 цаг хагас минутаар | 2 hours + 0.5 hours → minutes
 12 сарын 25 хүртэл хэдэн өдөр үлдсэн | December 25, 2027 − December 30, 2026 → days
+19:30 хүртэл хэдэн цаг үлдлээ | December 30, 2026, 19:30 Luxembourg − December 30, 2026, 19:00 Luxembourg → hours

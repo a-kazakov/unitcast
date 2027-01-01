@@ -34,6 +34,7 @@ il 15% su 200 | 15% × 200
 100 km all'ora in m/s | 100 kilometers/hour → meters/second
 1,50 € l'etto in euro al kg | 1,50 EUR/hectogram → EUR/kilogram
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+100 euro in 5 persone | 100 EUR ÷ 5 people
 100 cavalli in kW | 100 metric horsepower → kilowatts
 2 ore e mezza in minuti | 2 hours + 0,5 hours → minutes
 mezz'ora in minuti | 0,5 hours → minutes
@@ -54,10 +55,12 @@ dieci per tre più due | 10 × 3 + 2
 radice quadrata di 16 | sqrt(16)
 radice cubica di 27 | cbrt(27)
 seno di 30 gradi | sin(30 degrees)
+metà di 50 | 1 ÷ 2 × 50
 l'altro ieri | December 28, 2026
 domani alle 15.30 | December 31, 2026, 15:30 Luxembourg
 sconto del 20% su 80 euro | 80 EUR − 20% × 80 EUR
 80 € con il 20% di sconto | 80 EUR − 20% × 80 EUR
+a 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
 2 milioni e mezzo di euro | 2.500.000 EUR
 2 ore e mezza | 2 hours + 0,5 hours
 quanti grammi in una libbra | 1 pound → grams
@@ -70,6 +73,7 @@ sconto del 20% su 80 | 80 − 20% × 80
 5 euro 50 centesimi | 5 EUR + 50 euro cents
 5 miglia quanti chilometri sono | 5 miles → kilometers
 2 ore e mezza quanti minuti sono | 2 hours + 0,5 hours → minutes
+5 € per un kg | 5 EUR ÷ 1 kilogram
 15 euri in USD | 15 EUR → USD
 6 are in metri quadri | 6 square decameters → meters^2
 10 UK£ | 10 GBP
@@ -80,3 +84,7 @@ sconto del 20% su 80 | 80 − 20% × 80
 4 ore a 20 euro all'ora | 4 hours × 20 EUR/hour
 3 kg al giorno in grammi all'ora | 3 kilograms/day → grams/hour
 60 Hz in millisecondi | 60 hertz → milliseconds
+100 metri al minuto in secondi per 100 metri | 100 meters/minute → seconds/100 meters
+5 giorni a 8 ore al giorno | 5 days × 8 hours/day
+1000 euro per 5 persone in USD | 1000 EUR ÷ 5 people → USD/person
+8 ore al giorno per 5 giorni in ore | 8 hours/day × 5 days → hours

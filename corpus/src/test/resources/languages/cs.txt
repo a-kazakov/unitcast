@@ -64,6 +64,10 @@ pětadvacet eur v korunách | 25 EUR → CZK
 35 Kč za kilo | 35 CZK/kilogram
 40 000 Kč za měsíc v eurech za rok | 40 000 CZK/30 days → EUR/365 days (EUR/yr)
 240 km rychlostí 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+240 km při 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+5 kg po 35 Kč za kg | 5 kilograms × 35 CZK/kilogram
+100 km za 2 hodiny | 100 kilometers ÷ 2 hours
+1000 Kč na 5 lidí | 1000 CZK ÷ 5 people
 100 koní v kW | 100 metric horsepower → kilowatts
 2,5 hodiny v minutách | 2,5 hours → minutes
 dvě a půl hodiny v minutách | (2 + 1 ÷ 2) hours → minutes
@@ -109,9 +113,12 @@ sinus 30 stupňů | sin(30 degrees)
 kolik eur je 1000 Kč | 1000 CZK → EUR
 18:00 pařížského času | December 30, 2026, 18:00 Paris
 v osm večer | December 30, 2026, 20:00 Luxembourg
+zitra v 8 rano | December 31, 2026, 8:00 Luxembourg
+ctvrt hodiny v minutach | (1 ÷ 4) hours → minutes
 1,5 metru ve stopách | 1,5 meters → feet
 sin(30 stupňů) | sin(30 degrees)
 za čtvrt hodiny | December 30, 2026, 19:00 Luxembourg + (1 ÷ 4) hours
+200 Kč na osobu * 4 osoby | 200 CZK/person × 4 people
 12,5 % z 1 200 Kč | 12,5% × 1200 CZK
 kolik gramů má libra | 1 pound → grams
 kolik gramů je libra | 1 pound → grams
@@ -127,6 +134,8 @@ od 9 do 17 hodin | 17:00 − 9:00
 od 9:00 do 17 hodin | 17:00 − 9:00
 od 9 do 17 h | 17:00 − 9:00
 týden v hodinách | 1 week → hours
+24. 12. | December 24, 2027
+půl 8 večer | December 30, 2026, 19:30 Luxembourg
 kolik dní zbývá do 1. června | June 1, 2027 − December 30, 2026 → days
 kolik hodin od 9:30 do 17:15 | 17:15 − 9:30 → hours
 mezi 1. březnem a 15. květnem | May 15, 2027 − March 1, 2027

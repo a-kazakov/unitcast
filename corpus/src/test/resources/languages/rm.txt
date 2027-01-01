@@ -33,6 +33,7 @@ rabat da 20% sin 80 francs | 80 CHF − 20% × 80 CHF
 120 km per ura en m/s | 120 kilometers/hour → meters/second
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 liters per 100 km | 6 liters/100 kilometers
+100 francs dividì per 5 persunas | 100 CHF ÷ 5 people
 100 PS en kW | 100 metric horsepower → kilowatts
 duas uras e mesa en minutas | 2 hours + 0,5 hours → minutes
 mes'ura en minutas | (1 ÷ 2) hours → minutes
@@ -59,6 +60,7 @@ diesch giadas trais plus dus | 10 × 3 + 2
 ragisch quadrata da 16 | sqrt(16)
 ragisch cubica da 27 | cbrt(27)
 sinus da 30 grads | sin(30 degrees)
+trais quarts da 80 | 3 ÷ 4 × 80
 quants grams ha in kilo | 1 kilogram → grams
 quants meters ha ina miglia | 1 mile → meters
 rabat 20% sin 80 | 80 − 20% × 80

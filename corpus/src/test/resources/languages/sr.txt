@@ -64,6 +64,7 @@ deset puta tri plus dva | 10 × 3 + 2
 koren iz 16 | sqrt(16)
 kubni koren iz 27 | cbrt(27)
 sinus 30 stepeni | sin(30 degrees)
+1.500 dinara na 5 osoba | 1500 RSD ÷ 5 people
 # In Cyrillic letters.
 5 миља у км | 5 miles → kilometers
 колико је 5 миља у километрима | 5 miles → kilometers

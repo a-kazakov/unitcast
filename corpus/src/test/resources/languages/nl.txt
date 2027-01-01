@@ -38,6 +38,7 @@ anderhalf miljoen euro in dollars | 1.500.000 EUR → USD
 5 euro de kilo | 5 EUR/kilogram
 2500 euro per maand in euro per jaar | 2500 EUR/30 days → EUR/365 days (EUR/yr)
 240 km met 80 km/u | 240 kilometers ÷ 80 kilometers/hour
+100 euro over 5 personen | 100 EUR ÷ 5 people
 100 gedeeld door 4 | 100 ÷ 4
 100 pk in kW | 100 metric horsepower → kilowatts
 2 en een half uur in minuten | (2 + 1 ÷ 2) hours → minutes
@@ -69,12 +70,14 @@ tien keer drie plus twee | 10 × 3 + 2
 wortel van 16 | sqrt(16)
 derdemachtswortel van 27 | cbrt(27)
 sinus van 30 graden | sin(30 degrees)
+de helft van 50 | 1 ÷ 2 × 50
 4 bij 5 meter | 4 meters × 5 meters
 3 eetlepels in ml | 3 US tablespoons → ml (mL)
 220 volt * 10 ampère | 220 volts × 10 amperes
 1 uur en 20 minuten | 1 hour + 20 minutes
 15.01.2026 | January 15, 2026
 15/01/2026 | January 15, 2026
+100 euro voor 3 uur | 100 EUR ÷ 3 hours
 half drie | December 30, 2026, 2:30 Luxembourg
 morgen om 15.30 | December 31, 2026, 15:30 Luxembourg
 3 x 20 euro | 3 × 20 EUR
@@ -97,3 +100,4 @@ korting van 20% op 80 | 80 − 20% × 80
 80 met 20% korting | 80 − 20% × 80
 6 are in vierkante meter | 6 square decameters → meters^2
 10 $AU | 10 AUD
+8 uur per dag voor 5 dagen in uren | 8 hours/day × 5 days → hours

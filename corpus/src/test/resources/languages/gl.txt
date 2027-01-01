@@ -32,6 +32,7 @@ trinta e dúas millas en km | 32 miles → kilometers
 60 km por hora | 60 kilometers/hour
 12 euros o quilo | 12 EUR/kilogram
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+100 euros entre 5 persoas | 100 EUR ÷ 5 people
 100 cabalos en kW | 100 metric horsepower → kilowatts
 6 litros aos 100 km en km/l | 6 liters/100 kilometers → kilometers/liter
 2 horas e media en minutos | 2 hours + 0,5 hours → minutes
@@ -54,6 +55,7 @@ dez por tres máis dous | 10 × 3 + 2
 raíz cadrada de 16 | sqrt(16)
 raíz cúbica de 27 | cbrt(27)
 seno de 30 graos | sin(30 degrees)
+a metade de 50 | 1 ÷ 2 × 50
 cantos gramos ten unha libra | 1 pound → grams
 60 km a hora | 60 kilometers/hour
 100 km á hora | 100 kilometers/hour

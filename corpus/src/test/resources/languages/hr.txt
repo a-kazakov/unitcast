@@ -69,6 +69,7 @@ kvadratni korijen iz 144 | sqrt(144)
 treći korijen iz 27 | cbrt(27)
 sinus 30 stupnjeva | sin(30 degrees)
 4 puta 5 m | 4 meters × 5 meters
+100 eura na 5 osoba | 100 EUR ÷ 5 people
 milijun i pol eura u dolarima | 1.500.000 EUR → USD
 koliko minuta ima u satu | 1 hour → minutes
 prije godinu dana | December 30, 2026 − 1 year
@@ -94,6 +95,7 @@ popust od 20% na 80 | 80 − 20% × 80
 80 s popustom 20% | 80 − 20% × 80
 80 s 20% popusta | 80 seconds − 20% × 80 seconds
 od 18.00 do 06.00 | December 31, 2026, 6:00 Luxembourg − December 30, 2026, 18:00 Luxembourg
+5 kg po 10 € | 5 kilograms × 10 EUR/kilogram
 5 milja koliko kilometara je | 5 miles → kilometers
 koliko je sati u Novom Sadu | December 30, 2026, 19:00 Luxembourg → Novi Sad
 koliko grama ima u karatu | 1 carat → grams

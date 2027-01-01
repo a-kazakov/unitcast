@@ -49,8 +49,11 @@
 চাৰে তিনি ঘণ্টা কিমান মিনিট | 3.5 hours → minutes
 ১ তোলা কিমান গ্ৰাম | 1 tola → grams
 এশ পঁচিশ কিলোমিটাৰ মাইললৈ | 125 kilometers → miles
+২ ঘণ্টাত ১০০ কিমি | 100 kilometers ÷ 2 hours
 ঘণ্টা প্ৰতি ৬০ কিলোমিটাৰ | 60 kilometers/hour
+5 কিলোমিটাৰ 30 মিনিটত | 5 kilometers ÷ 30 minutes
 ৮০ৰ ওপৰত ২০% ৰেহাই | 80 − 20% × 80
 ২০% ৰেহাই ৮০ | 80 − 20% × 80
 9ৰ পৰা 17লৈ | 5:00 pm − 9:00 am
+দুঘণ্টাত ১০০ কিমি | 100 kilometers ÷ 2 hours
 ২৫ ডিচেম্বৰলৈ কিমান দিন | December 25, 2027 − December 30, 2026 → days

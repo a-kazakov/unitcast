@@ -81,6 +81,7 @@ hai triệu rưỡi | 2.500.000
 một triệu rưỡi đồng sang đô | 1.500.000 VND → USD
 1 tỷ rưỡi | 1.500.000.000
 trăm rưỡi nghìn | 150.000
+1 triệu đồng cho 5 người | 1.000.000 VND ÷ 5 people
 5 năm | 5 × 365 days
 20% của 500 nghìn | 20% × 500.000
 800k giảm giá 20% | 800.000 − 20% × 800.000
@@ -94,12 +95,15 @@ từ 1/1/2026 đến 30/4/2026 | April 30, 2026 − January 1, 2026
 5 phút nữa | December 30, 2026, 19:00 Luxembourg + 5 minutes
 180 độ sang radian | 180 degrees → radians
 2 mét vuông | 2 meters^2
+100 km trong 2 giờ | 100 kilometers ÷ 2 hours
+100k một ngày trong 30 ngày | 100.000/day × 30 days
 6 giờ tối hôm nay | December 30, 2026, 18:00 Luxembourg
 từ ngày 1/1/2026 đến ngày 30/4/2026 | April 30, 2026 − January 1, 2026
 1m75 | 1 meter + 75 centimeters
 12 giờ đêm | December 30, 2026, 0:00 Luxembourg
 2 giờ sang phút | 2 hours → minutes
 giảm 20% của 800k | 800.000 − 20% × 800.000
+với vận tốc 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
 2 triệu rưỡi | 2.500.000
 2 triệu rưỡi đồng | 2.500.000 VND
 1 triệu 2 | 1.200.000

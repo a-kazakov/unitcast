@@ -117,3 +117,4 @@ soodustus 20% 80 eurost | 80 EUR − 20% × 80 EUR
 kell 18.00 kuni 06.00 | December 31, 2026, 6:00 Luxembourg − December 30, 2026, 18:00 Luxembourg
 5 kivi | 5 stone
 kell 9-17 tundides | 17:00 − 9:00 → hours
+100 km 2 tunniga | 100 kilometers ÷ 2 hours

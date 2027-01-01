@@ -40,6 +40,7 @@ morgen um halb neun | December 31, 2026, 8:30 Luxembourg
 wie viele Tage bis 24. Dezember | December 24, 2027 − December 30, 2026 → days
 15 Uhr in Seattle wie spät in London | December 30, 2026, 15:00 Seattle → London (December 30, 2026, 23:00 London, United Kingdom)
 15 Uhr in Seattle ist wie viel Uhr in London | December 30, 2026, 15:00 Seattle → London (December 30, 2026, 23:00 London, United Kingdom)
+mit 60 km/h für 240 km | 240 kilometers ÷ 60 kilometers/hour
 2 einhalb Millionen Euro | 2.500.000 EUR
 zweieinhalb Millionen Euro | 2.500.000 EUR
 1-5-2026 | May 1, 2026
@@ -75,3 +76,9 @@ Rabatt von 20% auf 80 | 80 − 20% × 80
 Kubikwurzel aus 27 | cbrt(27)
 3 kg pro Tag in Gramm pro Stunde | 3 kilograms/day → grams/hour
 60 Hz in Millisekunden | 60 hertz → milliseconds
+9 bis 17 Uhr in Stunden | 17:00 − 9:00 → hours
+9:00-17:00 in Stunden | 17:00 − 9:00 → hours
+100 Meter pro Minute in Sekunden pro 100 Meter | 100 meters/minute → seconds/100 meters
+5 Tage mit 8 Stunden pro Tag | 5 days × 8 hours/day
+1000 Euro für 5 Personen in USD | 1000 EUR ÷ 5 people → USD/person
+8 Stunden pro Tag für 5 Tage in Stunden | 8 hours/day × 5 days → hours

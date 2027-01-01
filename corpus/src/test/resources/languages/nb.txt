@@ -35,6 +35,7 @@ halvannen million kroner i euro | 1 500 000 NOK → EUR
 39 kr kiloen | 39 NOK/kilogram
 45000 kr i måneden i euro | 45 000 NOK/30 days → EUR/30 days
 240 km i 80 km/t | 240 kilometers ÷ 80 kilometers/hour
+1200 kr delt på 4 personer | 1200 NOK ÷ 4 people
 kl. 15:00 i Tokyo | December 30, 2026, 15:00 Luxembourg → Tokyo
 klokka 9:00 norsk tid i New York | December 30, 2026, 9:00 Oslo → New York
 hvor mye er klokken i New York | December 30, 2026, 19:00 Luxembourg → New York
@@ -62,6 +63,7 @@ halvannen time i minutter | 1,5 hours → minutes
 to og en halv time i minutter | (2 + 1 ÷ 2) hours → minutes
 en halvtime i sekunder | 0,5 hours → seconds
 tre kvarter i minutter | 45 minutes → minutes
+halvparten av 50 | 1 ÷ 2 × 50
 4 x 5 meter | 4 × 5 meters
 150 hk i kW | 150 metric horsepower → kilowatts
 2 t 45 min i minutter | 2 hours + 45 minutes → minutes

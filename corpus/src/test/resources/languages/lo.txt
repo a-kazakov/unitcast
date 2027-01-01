@@ -72,6 +72,7 @@
 ໒໕ ກິໂລແມັດເປັນໄມ | 25 kilometers → miles
 100 ແຮງມ້າເປັນກິໂລວັດ | 100 metric horsepower → kilowatts
 ຊິນ 30 ອົງສາ | sin(30 degrees)
+1.000.000 ກີບຫານ 5 ຄົນ | 1.000.000 LAK ÷ 5 people
 2 ທຸ່ມ | December 30, 2026, 20:00 Luxembourg
 ຫຼຸດ 20% ຈາກ 80 | 80 − 20% × 80
 80 ຫຼຸດ 20% | 80 − 20% × 80

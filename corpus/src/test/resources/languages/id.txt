@@ -57,6 +57,8 @@ akar pangkat tiga dari 27 | cbrt(27)
 tiga perempat jam | (3 ÷ 4) hours
 jam setengah 3 | December 30, 2026, 2:30 Luxembourg
 besok jam 8 malam | December 31, 2026, 20:00 Luxembourg
+kecepatan 60 km/jam 240 km | 240 kilometers ÷ 60 kilometers/hour
+240 km dengan kecepatan 60 km/jam | 240 kilometers ÷ 60 kilometers/hour
 2,5 juta rupiah | 2.500.000 IDR
 dua setengah juta rupiah | 2.500.000 IDR
 berapa gram dalam satu pon | 1 pound → grams

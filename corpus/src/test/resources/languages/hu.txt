@@ -62,6 +62,7 @@ kilónként 1200 Ft | 1200 HUF/kilogram
 240 km / 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 lóerő kW-ban | 100 metric horsepower → kilowatts
 100 LE kW-ban | 100 metric horsepower → kilowatts
+10 000 Ft / 5 fő | 10 000 HUF ÷ 5 people
 2,5 óra percben | 2,5 hours → minutes
 két és fél óra percben | (2 + 1 ÷ 2) hours → minutes
 másfél óra percben | 1,5 hours → minutes

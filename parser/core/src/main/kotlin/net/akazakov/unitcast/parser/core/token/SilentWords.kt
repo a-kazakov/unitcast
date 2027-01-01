@@ -22,7 +22,7 @@ internal enum class SilentWords {
     /** Including those that ask for a number, and those for the end of a time. */
     Questions,
 
-    /** Those that could mean something else, but not a word that asks for a number. */
+    /** Those that could mean something else, but not a word that asks for a number or ends a time. */
     ExceptQuestions,
 
     /** Including those that could mean something else. */
@@ -66,7 +66,7 @@ private fun SilentWords.leavesOut(uses: List<WordUse>, isUnit: Boolean): Boolean
     val hasMeaning = isUnit || roles.size < uses.size || !meaningless.containsAll(roles)
     return when {
         silent !in roles -> false
-        this == SilentWords.ExceptQuestions && howMany in roles -> false
+        this == SilentWords.ExceptQuestions && (howMany in roles || untilAfter in roles) -> false
         else -> this >= SilentWords.ExceptQuestions || !hasMeaning
     }
 }

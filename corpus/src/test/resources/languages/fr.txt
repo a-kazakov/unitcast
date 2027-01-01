@@ -31,10 +31,13 @@ une tasse en ml | 1 US cup → ml (mL)
 le 14 juillet 2027 | July 14, 2027
 50 m² en pieds carrés | 50 meters^2 → feet^2
 2pi | 2 × pi
+180/π | 180 ÷ pi
 5 pi 3 po en cm | 5 feet + 3 inches → centimeters
 10 cm * π | 10 centimeters × pi
 10 cm * pi | 10 centimeters × pi
+10 cm / pi | 10 centimeters ÷ pi
 100 l/pi en l/cm | 100 liters/foot → liters/centimeter
+10 cm/(pi) | 10 centimeters ÷ pi
 racine carrée de 2 | sqrt(2)
 20 centigrades en fahrenheit | 20 degrees Celsius → degrees Fahrenheit
 à 15h30 | December 30, 2026, 15:30 Luxembourg
@@ -56,6 +59,7 @@ réduction 20% sur 80 | 80 − 20% × 80
 80 avec remise de 20 % | 80 − 20% × 80
 5 francs 50 centimes | 5 CHF + 50 Swiss centimes
 5 euros 50 centimes | 5 EUR + 50 euro cents
+5 € par un kg | 5 EUR ÷ 1 kilogram
 15 balles en dollars | 15 EUR → dollars (USD)
 8 ares en mètres carrés | 8 square decameters → meters^2
 10 CA$ | 10 CAD
@@ -69,3 +73,8 @@ réduction 20% sur 80 | 80 − 20% × 80
 racine cubique de 27 | cbrt(27)
 3 kg par jour en grammes par heure | 3 kilograms/day → grams/hour
 60 Hz en millisecondes | 60 hertz → milliseconds
+100 mètres par minute en secondes par 100 mètres | 100 meters/minute → seconds/100 meters
+5 jours à 8 heures par jour | 5 days × 8 hours/day
+1000 euros pour 5 personnes en USD | 1000 EUR ÷ 5 people → USD/person
+9:00-17:00 en heures | 17:00 − 9:00 → hours
+8 heures par jour pendant 5 jours en heures | 8 hours/day × 5 days → hours

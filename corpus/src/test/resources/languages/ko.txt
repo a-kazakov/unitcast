@@ -58,9 +58,12 @@ kg당 5000원 | 5000 KRW/kilogram
 영하 5도를 화씨로 | −5 degrees Celsius → degrees Fahrenheit
 오늘부터 12월 25일까지 며칠 | December 25, 2027 − December 30, 2026 → days
 평당 3000만원 | 30,000,000 KRW/pyeong
+100g당 2500원 | 2500 KRW ÷ 100 grams
 80000원 20% 할인 | 80,000 KRW − 20% × 80,000 KRW
 시간당 15000원 | 15,000 KRW/hour
 밤 11시 | December 30, 2026, 11:00 pm Luxembourg
+1시간에 15000원 | 15,000 KRW ÷ 1 hour
+8시간에 12만원 | 120,000 KRW ÷ 8 hours
 시애틀 오후 3시는 런던 몇 시 | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
 3pm 도쿄 | December 31, 2026, 3:00 pm Tokyo
 200원에서 마이너스 20% | 200 KRW − 20% × 200 KRW

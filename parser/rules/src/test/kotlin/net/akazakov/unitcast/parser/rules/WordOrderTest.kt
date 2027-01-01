@@ -60,6 +60,11 @@ class WordOrderTest {
             "Primo 5 poi 3 zorkages ago" to "Primo 5, 2027 − 3 zorkages",
             "from Primo 5 3 zorkages" to "Primo 5, 2027 + 3 zorkages",
             "Primo 5 gise" to "Primo 5, 2027 − Dudeka 29, 2026",
+            "Primo 5 kiom zorks gise" to "Primo 5, 2027 − Dudeka 29, 2026 → zorks",
+            "Primo 5 gise kiom zorks gise" to "Primo 5, 2027 − Dudeka 29, 2026 → zorks",
+            "9:00-17:00 kiom zorks gise" to "5:00 late − 9:00 early → zorks",
+            "23:00 kiom zorklets gise" to
+                "Dudeka 29, 2026, 11:00 late home − Dudeka 29, 2026, 9:36 late home → zorklets",
             "until Primo 5" to "Primo 5, 2027 − Dudeka 29, 2026",
         )
     }

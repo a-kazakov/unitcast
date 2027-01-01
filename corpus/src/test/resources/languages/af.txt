@@ -34,6 +34,7 @@ R100 plus 15% | 100 ZAR + 15% × 100 ZAR
 R120 per kilo | 120 ZAR/kilogram
 R120/kg * 300 g | 120 ZAR/kilogram × 300 grams
 240 km teen 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+R500 gedeel deur 4 | 500 ZAR ÷ 4
 100 pk in kW | 100 metric horsepower → kilowatts
 2 en 'n half uur in minute | (2 + 1 ÷ 2) hours → minutes
 twee en 'n half uur in minute | 2,5 hours → minutes
@@ -57,6 +58,7 @@ tien maal drie plus twee | 10 × 3 + 2
 wortel van 16 | sqrt(16)
 derdemagswortel van 27 | cbrt(27)
 sinus van 30 grade | sin(30 degrees)
+die helfte van 50 | 1 ÷ 2 × 50
 6 liter per 100 km in km/l | 6 liters/100 kilometers → kilometers/liter
 hoeveel gram is in 'n pond | 1 pound → grams
 R1 in sent | 1 ZAR → sent (South African cents)

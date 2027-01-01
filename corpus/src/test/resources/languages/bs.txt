@@ -43,6 +43,7 @@ sto dvadeset pet eura u markama | 125 EUR → BAM
 120 km na sat u m/s | 120 kilometers/hour → meters/second
 3 KM po kilogramu | 3 BAM/kilogram
 240 km brzinom 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+100 KM za 3 sata | 100 kilometers ÷ 3 hours
 100 podijeljeno sa 4 | 100 ÷ 4
 100 konja u kW | 100 metric horsepower → kilowatts
 2,5 sata u minutama | 2,5 hours → minutes
@@ -67,6 +68,7 @@ korijen iz 16 | sqrt(16)
 kvadratni korijen iz 16 | sqrt(16)
 kubni korijen iz 27 | cbrt(27)
 sinus 30 stepeni | sin(30 degrees)
+polovina od 50 | 1 ÷ 2 × 50
 7 litara na 100 km | 7 liters/100 kilometers
 5 миља у км | 5 miles → kilometers
 100 марака у еврима | 100 BAM → EUR

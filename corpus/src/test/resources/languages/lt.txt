@@ -43,6 +43,7 @@ du milijonai eurų doleriais | 2 000 000 EUR → USD
 120 km per valandą į m/s | 120 kilometers/hour → meters/second
 3 eurai už kilogramą | 3 EUR/kilogram
 240 km važiuojant 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+100 eurų per 3 valandas | 100 EUR ÷ 3 hours
 100 padalinti iš 4 | 100 ÷ 4
 100 arklio galių kilovatais | 100 metric horsepower → kilowatts
 2,5 valandos minutėmis | 2,5 hours → minutes
@@ -69,6 +70,7 @@ dešimt kart trys plius du | 10 × 3 + 2
 kvadratinė šaknis iš 16 | sqrt(16)
 kubinė šaknis iš 27 | cbrt(27)
 sinusas 30 laipsnių | sin(30 degrees)
+pusė iš 50 | 1 ÷ 2 × 50
 7 l 100 km | 7 liters/100 kilometers
 kiek gramų svare | 1 pound → grams
 kiek cm yra colyje | 1 inch → centimeters

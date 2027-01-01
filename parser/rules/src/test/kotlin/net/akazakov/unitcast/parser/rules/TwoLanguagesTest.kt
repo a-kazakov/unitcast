@@ -177,6 +177,13 @@ class TwoLanguagesTest {
         assertEquals("5 zorks", northFirst.read("5 gad", preferred = mapOf(million to 9.0)).line)
     }
 
+    @Test
+    fun `a number before the unit in the denominator is not a unit`() {
+        assertEquals("5 glims ÷ 1000 bloops", northFirst.read("5 glims per lim bloops").line)
+        assertEquals("5 glims ÷ 1000 bloops", northFirst.read("5 glims / lim bloops").line)
+        assertEquals("5 glims/zork", northFirst.read("5 glims per lim").line)
+    }
+
     /** `lim` is also a unit in both languages, but before another unit it only fits as a number. */
     @Test
     fun `the score of a reading that does not fit the query has no effect`() {

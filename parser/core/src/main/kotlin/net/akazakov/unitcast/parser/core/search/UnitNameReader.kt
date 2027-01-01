@@ -99,14 +99,17 @@ internal class UnitNameReader(
     private fun namesOf(start: Int, end: Int, spellings: List<UnitSpelling>, isShorter: Boolean): List<UnitName> {
         val span = tokens.span(start, end)
         val choice = choices.firstOrNull { it.span.overlaps(span) }
-        val isLater = isShorter || isOtherwiseUsed(start, end) || endsWithRole(start, end) || isConstant(start, end)
+        val isLater = isShorter || isOtherwiseUsed(start, end) || endsWithRole(start, end) ||
+            // It means the number unless this makes no sense.
+            words.constantAt(start)?.end == end
+        val isAmount = spellings.isNotEmpty() && isNumberOfUnit(start, end)
         return spellings.distinctBy { it.reading }.withIndex()
             .filter { (_, spelling) -> choice == null || (choice.span == span && choice.reading == spelling.reading) }
             .map { (rank, spelling) ->
                 val distance = words.meanings.distanceOf(start, end, spelling.reading)
                 val later = if (isLater) LATER else 0
                 val cost = if (choice != null) 0 else later + rank + Evidence.costOf(distance)
-                val isWord = choice == null && words.meanings.isWord(start, end)
+                val isWord = choice == null && (isAmount || words.meanings.isWord(start, end))
                 val evidence = Evidence.of(readings.numberOf(span, rank, spelling.reading), cost) +
                     if (isWord) Evidence.lastResort() else Evidence.None
                 UnitName(end, spelling, evidence, span, isPhrase = end - start > 1)
@@ -129,8 +132,18 @@ internal class UnitNameReader(
     private fun isFunction(start: Int, end: Int): Boolean =
         tokens.isSymbol(end, "(") && words.functions.callAt(start)?.end == end
 
-    /** Whether the name is also the one of a number, which it means unless this makes no sense. */
-    private fun isConstant(start: Int, end: Int): Boolean = words.constantAt(start)?.end == end
+    /** Whether the name is also a number, or an article after a word, that a unit follows, with no number before it. */
+    private fun isNumberOfUnit(start: Int, end: Int): Boolean {
+        val isAfterSign = start > 0 && tokens[start - 1] is Token.Symbol
+        return end < tokens.size &&
+            isUsedAs(start, end) { it is WordUse.Number || (it is WordUse.Role && !isAfterSign) } &&
+            words.phrases[end].none { phrase -> phrase.uses.any { it is WordUse.Role } } &&
+            tokens.ends(end).any { next -> words.meanings.unitsAt(end, next).any { it.writtenAfter } } &&
+            !isAfterNumber(start)
+    }
+
+    private fun isUsedAs(start: Int, end: Int, isUse: (WordUse) -> Boolean): Boolean =
+        words.phrases[start].any { it.end == end && it.uses.any(isUse) }
 
     private fun readingsAt(start: Int, span: Span) =
         tokens.ends(start).filter { tokens.span(start, it) == span }.flatMap { words.meanings.unitsAt(start, it) }.map {

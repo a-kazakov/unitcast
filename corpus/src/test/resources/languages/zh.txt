@@ -51,6 +51,7 @@
 西雅图下午3点 伦敦几点 | December 30, 2026, 15:00 Seattle → London, United Kingdom
 时速60英里行驶240英里 | 240 miles ÷ 60 miles/hour
 时速60英里 | 60 miles/hour
+以每小时60公里行驶240公里 | 240 kilometers ÷ 60 kilometers/hour
 两百五十万人民币 | 2,500,000 CNY
 2万5 | 25,000
 两百五 | 250

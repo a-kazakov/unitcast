@@ -3,7 +3,7 @@ silent: -a qədər, -ə qədər, -ya qədər, -yə qədər, -a, -ə, -e, -ya, -y
 # --- words of rules
 per: hər, başına
 per-after: _da, _də, _de, _a, _ə, _ya, _yə, -a, -ə, -e, -ya, -yə, -da, -də, _ı, _i, _u, _ü, _sı, _si, _su, _sü
-how-many: neçə, neçə olar, neçə edir, neçə eləyir
+how-many: neçə, nece, neçə olar, neçə edir, neçə eləyir
 for: -
 for-after: üçün, ərzində, erzinde, müddətinə, müddətində, boyunca, boyu, _da, _də
 over: -
@@ -41,7 +41,7 @@ ahead-after: sonra, sonraya, ərzində
 between: -
 and: və, ve, ilə
 until: ilə, _dan, _dən, _den, -dan, -dən, -den
-until-after: qədər, _dək, _dak, -dək, -dak, dək, _a kimi, _ə kimi, _ya kimi, _yə kimi, -a kimi, -ə kimi, -ya kimi, -yə kimi, kimi, _a qədər, _ə qədər, _ya qədər, _yə qədər, -a qədər, -ə qədər, -ya qədər, -yə qədər, neçə gün qalıb, neçə gün qaldı, neçə gün var, nə qədər qalıb
+until-after: qədər, _dək, _dak, -dək, -dak, dək, _a kimi, _ə kimi, _ya kimi, _yə kimi, -a kimi, -ə kimi, -ya kimi, -yə kimi, kimi, _a qədər, _ə qədər, _ya qədər, _yə qədər, -a qədər, -ə qədər, -ya qədər, -yə qədər, qalıb, qalib, qaldı, neçə gün var, nə qədər qalıb, nə qədər qaldı, nə qədər var
 base: əsaslı
 radix 16: onaltılıq, on altılıq, onaltılıqda
 radix 2: ikilik, ikilikdə

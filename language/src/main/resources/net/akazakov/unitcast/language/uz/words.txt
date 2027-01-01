@@ -3,7 +3,7 @@ silent: hozir, qancha, qanchaga, qanchadir, nechta, nechchi, nechaga, necha bo'l
 # --- words of rules
 per: har, har bir, boshiga, ҳар, ҳар бир, бошига
 per-after: _iga, _siga, _i, _si, _ga, _da, boshiga, ga, -ga, _ига, _сига, _и, _си, _га, _да, бошига, га, -га
-how-many: necha, nechta, necha bo'ladi, неча, нечта, неча бўлади
+how-many: necha, nechta, nechi, nechchi, qancha, қанча, нечи, necha bo'ladi, неча, нечта, неча бўлади
 for: -
 for-after: uchun, davomida, mobaynida, ichida, учун, давомида, мобайнида, ичида, _da, _да
 over: -
@@ -41,7 +41,7 @@ ahead-after: keyin, so'ng, sung, _dan keyin, ichida, o'tgach, кейин, сўн
 between: -
 and: va, bilan, ва, билан
 until: dan, _dan, -dan, дан, _дан, -дан
-until-after: gacha, _gacha, гача, _гача
+until-after: gacha, _gacha, гача, _гача, qoldi, qolgan, қолди, қолган
 base: asosli, асосли
 radix 16: o'n oltilik, o'noltilik
 radix 2: ikkilik

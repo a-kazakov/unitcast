@@ -30,6 +30,7 @@ ikki yuz ming so'm | 200 000 UZS
 soatiga 60 km | 60 kilometers/hour
 kilosi 50 ming so'm | 50 000 UZS/kilogram
 240 km 60 km/soat tezlikda | 240 kilometers ÷ 60 kilometers/hour
+100 km ga 8 litr | 8 liters ÷ 100 kilometers
 150 ot kuchi necha kVt | 150 metric horsepower → kilowatts
 Toshkentda soat necha | December 30, 2026, 19:00 Luxembourg → Tashkent
 Tokio vaqti bilan 15:00 | December 31, 2026, 15:00 Tokyo
@@ -58,9 +59,13 @@ sinus 30 gradus | sin(30 degrees)
 5 ning kvadrati | 5^2
 9:00 dan 17:30 gacha | 17:30 − 9:00
 50 tiyin | 50 tiyin
+100 km 2 soatda | 100 kilometers ÷ 2 hours
 1:30 daqiqalarda | 1 hour + 30 minutes → minutes
 80 dan 20% chegirma | 80 − 20% × 80
 20% chegirma 80 | 80 − 20% × 80
 80 ga 20% chegirma | 80 − 20% × 80
 9 dan 17 gacha | 17:00 − 9:00
 2 soat yarim daqiqaga | 2 hours + 0,5 hours → minutes
+19:30 ga necha soat qoldi | December 30, 2026, 19:30 Luxembourg − December 30, 2026, 19:00 Luxembourg → hours
+1 yanvargacha necha kun qoldi | January 1, 2027 − December 30, 2026 → days
+19:30 gacha qancha soat qoldi | December 30, 2026, 19:30 Luxembourg − December 30, 2026, 19:00 Luxembourg → hours

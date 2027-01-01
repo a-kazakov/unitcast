@@ -28,6 +28,7 @@ internal class InfixReader(
     private val tokens = state.tokens
     private val context = state.context
     private val endings = Endings(state, units, parts)
+    private val postfixes = Postfixes(state, units, parts.postfix[PostfixLevel.Neighbour].orEmpty())
     private val ranges = HourRanges(state.words, units, context.moments.clock)
 
     /** A way to continue a value: what may follow, and what the two mean together. */
@@ -65,8 +66,8 @@ internal class InfixReader(
 
     private fun extend(level: Level, start: Int, left: Candidate): List<Candidate> {
         val special = when (level) {
-            Level.Neighbour -> withPostfixes(start, left)
-            Level.Conversion -> conversions.convert(start, left)
+            Level.Neighbour -> postfixes.after(start, left)
+            Level.Conversion -> conversions.convert(start, left) + postfixes.afterQuestion(start, left)
             Level.Product -> dividedByUnits(start, left)
             else -> emptyList()
         }
@@ -182,20 +183,6 @@ internal class InfixReader(
         else -> parts.signs[operator].orEmpty().firstNotNullOfOrNull { it.combine(context, left, right) }
             ?: context.algebra.apply(operator, left, right)
     }
-
-    /** Words after a chain of quantities. */
-    private fun withPostfixes(start: Int, left: Candidate): List<Candidate> =
-        parts.postfix[PostfixLevel.Neighbour].orEmpty().mapNotNull { part ->
-            state.words.roleAt(left.end, part.role)?.let { word ->
-                val error = left.error
-                if (error != null) {
-                    broken(word.end, error, left.evidence)
-                } else {
-                    part.apply(context, checkNotNull(left.value), tokens.span(left.end, word.end))
-                        ?.let { state.candidate(start, word.end, it, left.evidence) }
-                }
-            }
-        }
 }
 
 /** This value with a word for the [role] after it, or `null` if there is no such word. */

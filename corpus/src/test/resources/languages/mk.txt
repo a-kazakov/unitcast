@@ -45,6 +45,8 @@
 60 денари за кило | 60 MKD/kilogram
 60 денари килото | 60 MKD/kilogram
 100 евра за 3 часа | 100 EUR ÷ 3 hours
+240 км со 80 км/ч | 240 kilometers ÷ 80 kilometers/hour
+240 км со брзина од 80 км/ч | 240 kilometers ÷ 80 kilometers/hour
 6 литри на 100 км | 6 liters/100 kilometers
 30000 денари месечно во евра | 30.000 MKD/30 days → EUR/30 days
 15:00 по токиско време | December 31, 2026, 15:00 Tokyo
@@ -81,6 +83,7 @@
 кубен корен од 27 | cbrt(27)
 синус од 30 степени | sin(30 degrees)
 sin(30 степени) | sin(30 degrees)
+третина од 90 | 1 ÷ 3 × 90
 100 кс во kW | 100 metric horsepower → kilowatts
 5 GB во MB | 5 gigabytes → MB (MB)
 2 kWh во џули | 2 kilowatt-hours → joules
@@ -97,6 +100,7 @@ sin(30 степени) | sin(30 degrees)
 колку грама има една фунта | 1 pound → grams
 колку см е еден инч | 1 inch → centimeters
 500 ден. + 18% | 500 MKD + 18% × 500 MKD
+120 ден/кг по 2,5 кг | 120 MKD/kilogram × 2,5 kilograms
 500 ден. | 500 MKD
 1000 мкд во евра | 1000 MKD → EUR
 колку минути има во 3 часа | 3 hours → minutes
@@ -120,6 +124,7 @@ sin(30 степени) | sin(30 degrees)
 попуст 20% на 80 | 80 − 20% × 80
 попуст од 20% на 80 | 80 − 20% × 80
 80 со 20% попуст | 80 − 20% × 80
+5 кг по 10 денари | 5 kilograms × 10 MKD/kilogram
 3 по 5 | 3 × 5
 5 м по 3 м | 5 meters × 3 meters
 1 kV во волти | 1 kilovolt → volts

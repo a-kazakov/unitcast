@@ -27,6 +27,7 @@ yüz əlli dollar neçə manat | 150 USD → manat (AZN)
 saatda 60 km | 60 kilometers/hour
 100 km-ə 8 litr | 8 liters ÷ 100 kilometers
 litri 1,2 manat | 1,2 AZN/liter
+240 km 60 km/saat sürətlə | 240 kilometers ÷ 60 kilometers/hour
 150 at gücü neçə kVt | 150 metric horsepower → kilowatts
 Bakıda saat neçədir | December 30, 2026, 19:00 Luxembourg → Baku
 Tokio vaxtı ilə 15:00 | December 31, 2026, 15:00 Tokyo
@@ -52,10 +53,24 @@ sinus 30 dərəcə | sin(30 degrees)
 9:00-dan 17:30-a qədər | 17:30 − 9:00
 9:00-dan 17:30 | 17:30 − 9:00
 9:00-dan 17:30 qədər | 17:30 − 9:00
+100 km 2 saatda | 100 kilometers ÷ 2 hours
 1:30 dəqiqəyə | 1 hour + 30 minutes → minutes
+100 km 2 saatda | 100 kilometers ÷ 2 hours
 80-dən 20% endirim | 80 − 20% × 80
 20% endirim 80 | 80 − 20% × 80
 80 üçün 20% endirim | 80 − 20% × 80
 9-dan 17-yə qədər | 17:00 − 9:00
 2 saat yarım dəqiqəyə | 2 hours + 0,5 hours → minutes
-25 dekabra neçə gün qalıb | December 25, 2027 − December 30, 2026
+25 dekabra neçə gün qalıb | December 25, 2027 − December 30, 2026 → days
+19:30-a neçə saat qalıb | December 30, 2026, 19:30 Luxembourg − December 30, 2026, 19:00 Luxembourg → hours
+19:30-a neçə dəqiqə qalıb | December 30, 2026, 19:30 Luxembourg − December 30, 2026, 19:00 Luxembourg → minutes
+19:30 neçə saat qalıb | December 30, 2026, 19:30 Luxembourg − December 30, 2026, 19:00 Luxembourg → hours
+19:30-a əlavə 1 saat | December 30, 2026, 19:30 Luxembourg + 1 hour
+yanvarın 1-nə neçə həftə qalıb | January 1, 2027 − December 30, 2026 → weeks
+19:30-a qədər nece saat qalıb | December 30, 2026, 19:30 Luxembourg − December 30, 2026, 19:00 Luxembourg → hours
+1 gündə neçə saat var | 1 day → hours
+1 saat yarımda neçə dəqiqə var | 1 hour + 0,5 hours → minutes
+1 kilo yarımda neçə qram var | 1 kilogram + 0,5 kilograms → grams
+09:00-17:00 neçə saat var | 17:00 − 9:00 → hours
+1 yanvardan 3 yanvara qədər neçə gün | January 3, 2027 − January 1, 2027 → days
+saat 9-dan 17-yə | 17:00 − 9:00

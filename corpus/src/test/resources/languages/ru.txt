@@ -48,7 +48,13 @@ sin(30 градусов) | sin(30 degrees)
 100 разделить на 4 | 100 ÷ 4
 4 на 5 м | 4 meters × 5 meters
 100 руб за кг в долларах | 100 RUB/kilogram → USD/kilogram
+1000 рублей на 5 человек | 1000 RUB ÷ 5 people
+350 ккал на 100 г | 350 kilocalories ÷ 100 grams
+1000 рублей на 5 человек в долларах | 1000 RUB ÷ 5 people → USD/person
 3 кг в день в граммах в час | 3 kilograms/day → grams/hour
+5 дней по 8 часов в день | 5 days × 8 hours/day
+8 часов в день за 5 дней в часах | 8 hours/day × 5 days → hours
+100 метров в минуту в секундах на 100 метров | 100 meters/minute → seconds/100 meters
 60 Гц в миллисекундах | 60 hertz → milliseconds
 5 килограммов в граммах | 5 kilograms → grams
 5 часов за 500 рублей в час | 5 hours × 500 RUB/hour

@@ -41,6 +41,7 @@
 100 كيلو في الساعة | 100 kilometers/hour
 غدا الساعة 3 | December 31, 2026, 3:00 am Luxembourg
 الساعة 3 مساء في سياتل كم الساعة في لندن | December 30, 2026, 3:00 pm Seattle → London, United Kingdom
+بسرعة 60 كم/س 240 كم | 240 kilometers ÷ 60 kilometers/hour
 2 مليون ونصف دولار | 2,500,000 USD
 كم غرام في الرطل | 1 pound → grams
 كم سم في البوصة | 1 inch → centimeters
@@ -58,3 +59,4 @@
 6 دونمات في م² | 6 dunams → meters^2
 3 كغ في اليوم بالغرام في الساعة | 3 kilograms/day → grams/hour
 60 Hz في ms | 60 hertz → ms (ms)
+9:00-17:00 بالساعات | 5:00 pm − 9:00 am → hours

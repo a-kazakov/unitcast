@@ -34,6 +34,7 @@ två miljoner kronor i dollar | 2 000 000 SEK → dollar (USD)
 39 kr kilot | 39 SEK/kilogram
 35000 kr i månaden i euro | 35 000 SEK/30 days → EUR/30 days
 240 km i 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+1200 kr på 4 personer | 1200 SEK ÷ 4 people
 kl 15:00 i Tokyo | December 30, 2026, 15:00 Luxembourg → Tokyo
 klockan 9:00 svensk tid i New York | December 30, 2026, 9:00 Stockholm → New York
 hur mycket är klockan i New York | December 30, 2026, 19:00 Luxembourg → New York
@@ -58,6 +59,7 @@ sinus för 30 grader | sin(30 degrees)
 en och en halv timme i minuter | 1,5 hours → minutes
 en halvtimme i sekunder | 0,5 hours → seconds
 en kvart i sekunder | 15 minutes → seconds
+hälften av 50 | 1 ÷ 2 × 50
 4 gånger 5 meter | 4 × 5 meters
 4 x 5 meter | 4 × 5 meters
 150 hk i kW | 150 metric horsepower → kilowatts

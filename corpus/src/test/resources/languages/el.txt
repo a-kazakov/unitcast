@@ -58,9 +58,13 @@
 100 χλμ την ώρα σε m/s | 100 kilometers/hour → meters/second
 120 km/h σε mph | 120 kilometers/hour → miles/hour
 10 ευρώ το κιλό | 10 EUR/kilogram
+50 ευρώ την ημέρα για 2 εβδομάδες | 50 EUR/day × 2 weeks
 240 χλμ με 80 χλμ/ώρα | 240 kilometers ÷ 80 kilometers/hour
+100 χλμ σε 2 ώρες | 100 kilometers ÷ 2 hours
 6 λίτρα στα 100 χλμ σε χλμ/λίτρο | 6 liters/100 kilometers → kilometers/liter
 6 λίτρα ανά 100 χλμ | 6 liters/100 kilometers
+100 ευρώ διά 5 άτομα | 100 EUR ÷ 5 people
+100 ευρώ για 5 άτομα | 100 EUR ÷ 5 people
 100 άλογα σε kW | 100 metric horsepower → kilowatts
 100 ίπποι σε κιλοβάτ | 100 metric horsepower → kilowatts
 2,5 ώρες σε λεπτά | 2,5 hours → minutes
@@ -121,6 +125,7 @@ sin(30 μοίρες) | sin(30 degrees)
 σε μισή ώρα | December 30, 2026, 7:00 pm Luxembourg + (1 ÷ 2) hours
 10 μ. x 4 μ. | 10 meters × 4 meters
 3 φορές το 5 | 3 × 5
+40 λίτρα προς 1,85 ευρώ το λίτρο | 40 liters × 1,85 EUR/liter
 75 kg σε λίβρες | 75 kilograms → pounds
 περασμένη Παρασκευή | December 25, 2026
 5 στρ. σε εκτάρια | 5 dunams → hectares

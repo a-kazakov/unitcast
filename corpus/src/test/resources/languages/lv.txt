@@ -43,6 +43,7 @@ divi tūkstoši eiro zlotos | 2000 EUR → PLN
 3 eiro par kilogramu | 3 EUR/kilogram
 3 eiro kilogramā | 3 EUR/kilogram
 100 eiro par 3 stundām | 100 EUR ÷ 3 hours
+240 km ar ātrumu 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 litri uz 100 km | 6 liters/100 kilometers
 15:00 pēc Rīgas laika Ņujorkā | December 30, 2026, 15:00 Riga → New York
 15:00 pēc Tokijas laika | December 31, 2026, 15:00 Tokyo
@@ -78,6 +79,7 @@ kvadrātsakne no 16 | sqrt(16)
 kubsakne no 27 | cbrt(27)
 sinuss 30 grādi | sin(30 degrees)
 sin(30 grādi) | sin(30 degrees)
+puse no 50 | 1 ÷ 2 × 50
 100 zs kW | 100 metric horsepower → kilowatts
 5 GB MB | 5 gigabytes → MB (MB)
 100 Mbit/s MB/s | 100 megabits/second → MB/second (MB/s)
@@ -99,6 +101,7 @@ plkst. 3 dienā | December 30, 2026, 15:00 Luxembourg
 100 poļu zloti eiro | 100 PLN → EUR
 cik dienas ir līdz 1. maijam | May 1, 2027 − December 30, 2026 → days
 cik ilgi līdz 1. maijam | May 1, 2027 − December 30, 2026
+2 stundas ar 80 km/h | 2 hours × 80 kilometers/hour
 110 kw zirgspēkos | 110 kilowatts → metric horsepower
 ceturtdaļstunda minūtēs | 15 minutes → minutes
 nākampiektdien | January 8, 2027
@@ -110,6 +113,7 @@ atlaide 20% 80 eiro | 80 EUR − 20% × 80 EUR
 80 ar 20% atlaidi | 80 − 20% × 80
 1:30 minūtēs | 1 hour + 30 minutes → minutes
 8:15 - 16:45 stundās | 16:45 − 8:15 → hours
+3 gab pa 5 € | 3 pieces × 5 EUR/piece
 plkst. 9-17 stundās | 17:00 − 9:00 → hours
 no plkst. 9 līdz 17 stundās | 17:00 − 9:00 → hours
 cik gramu ir karātā | 1 carat → grams

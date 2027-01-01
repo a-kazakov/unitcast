@@ -29,6 +29,7 @@ cent vint-i-cinc quilòmetres en milles | 125 kilometers → miles
 60 km per hora | 60 kilometers/hour
 12 euros el quilo | 12 EUR/kilogram
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+100 euros entre 5 persones | 100 EUR ÷ 5 people
 100 cavalls en kW | 100 metric horsepower → kilowatts
 6 litres als 100 km en km/l | 6 liters/100 kilometers → kilometers/liter
 2 hores i mitja en minuts | 2 hours + 0,5 hours → minutes
@@ -53,6 +54,7 @@ deu per tres més dos | 10 × 3 + 2
 arrel quadrada de 16 | sqrt(16)
 arrel cúbica de 27 | cbrt(27)
 sinus de 30 graus | sin(30 degrees)
+la meitat de 50 | 1 ÷ 2 × 50
 quants grams té una lliura | 1 pound → grams
 quants cm té una polzada | 1 inch → centimeters
 quants grams té el quilo | 1 kilogram → grams
@@ -61,4 +63,7 @@ descompte del 20% en 80 | 80 − 20% × 80
 80 amb 20% de descompte | 80 − 20% × 80
 deu per tres | 10 × 3
 2 hores i mitja quants minuts són | 2 hours + 0,5 hours → minutes
+10 g per 100 g | 10 grams ÷ 100 grams
+10 grams per cent grams | 10 grams ÷ 100 grams
+5 mg per un kg | 5 milligrams ÷ 1 kilogram
 4 àrees en metres quadrats | 4 square decameters → meters^2

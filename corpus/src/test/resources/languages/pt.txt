@@ -28,6 +28,7 @@ mil e quinhentos euros em reais | 1500 EUR → BRL
 10 reais o quilo | 10 BRL/kilogram
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 12 km/l em l/100 km | 12 kilometers/liter → liters/100 kilometers
+100 euros por 5 pessoas | 100 EUR ÷ 5 people
 2 horas e meia em minutos | 2 hours + 0,5 hours → minutes
 1h30 em minutos | 1 hour + 30 minutes → minutes
 100 cavalos em kW | 100 metric horsepower → kilowatts
@@ -52,12 +53,14 @@ dez vezes três mais dois | 10 × 3 + 2
 raiz quadrada de 16 | sqrt(16)
 raiz cúbica de 27 | cbrt(27)
 seno de 30 graus | sin(30 degrees)
+metade de 50 | 1 ÷ 2 × 50
 desconto de 20% em 80 reais | 80 BRL − 20% × 80 BRL
 10% sobre 200 | 10% × 200
 antes de ontem | December 28, 2026
 5 reais e 50 centavos | 5 BRL + 50 Brazilian centavos
 amanhã às 15 | December 31, 2026, 15:00 Luxembourg
 15h em Seattle que horas são em Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
+a 60 km/h 240 km | 240 kilometers ÷ 60 kilometers/hour
 15h em Seattle são que horas em Londres | December 30, 2026, 15:00 Seattle → London, United Kingdom
 2 milhões e meio de reais | 2.500.000 BRL
 2 horas e meia | 2 hours + 0,5 hours
@@ -72,6 +75,7 @@ desconto de 20% em 80 | 80 − 20% × 80
 desconto de 20% sobre 80 | 80 − 20% × 80
 80 com 20% de desconto | 80 − 20% × 80
 2 horas e meia quantos minutos são | 2 hours + 0,5 hours → minutes
+5 € por um kg | 5 EUR ÷ 1 kilogram
 20 contos em dólares | 20 BRL → dólares (USD)
 4 ares em metros quadrados | 4 square decameters → meters^2
 10 R$ | 10 BRL
@@ -82,3 +86,7 @@ desconto de 20% sobre 80 | 80 − 20% × 80
 4 horas a 50 reais por hora | 4 hours × 50 BRL/hour
 3 kg por dia em gramas por hora | 3 kilograms/day → grams/hour
 60 Hz em milissegundos | 60 hertz → milliseconds
+100 metros por minuto em segundos por 100 metros | 100 meters/minute → seconds/100 meters
+5 dias a 8 horas por dia | 5 days × 8 hours/day
+1000 reais por 5 pessoas em USD | 1000 BRL ÷ 5 people → USD/person
+8 horas por dia durante 5 dias em horas | 8 hours/day × 5 days → hours
