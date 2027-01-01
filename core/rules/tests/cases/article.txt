@@ -19,6 +19,10 @@ a now	Syntax: a
 5 blips each 2 zorks	5 blips ÷ 2 zorks
 5 gizmos each 2 blips	5 gizmos ÷ 2 blips
 5 zorks each 2 zorks	5 zorks ÷ 2 zorks
+5 blips each 2 zorks / 3	5 blips ÷ 2 zorks ÷ 3
+5 blips each 2 zorks / 3 glims	5 blips ÷ 2 zorks ÷ 3 glims
+5 zorks each 2 blips for 3 zorks	3 zorks ÷ (5 zorks ÷ 2 blips)
+5 zorks each 2 zorks for 3 zorks	5 zorks ÷ 2 zorks × 3 zorks
 blips a zork	Syntax: blips
 12 zorks each 5 zorklets	12 zorks ÷ 5 zorklets
 12 zorklets each 5 zorks	12 zorklets ÷ 5 zorks
@@ -41,4 +45,5 @@ blips a zork	Syntax: blips
 5 gizmos each ¤3/zork	MissingOperator: ¤
 8 zorks each ¤3/zork	MissingOperator: ¤
 ¤5 each 2 gizmos	Syntax: gizmos
-5 blips each 2 blips	Syntax: blips
+6 blips each 3 blips/2 zorks	IncompatibleUnits: 6 blips each 3 blips/2 zorks
+6 blips each 3 blips/zork	IncompatibleUnits: 6 blips each 3 blips/zork
