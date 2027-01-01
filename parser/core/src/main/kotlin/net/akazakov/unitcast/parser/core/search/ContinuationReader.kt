@@ -69,8 +69,8 @@ internal class ContinuationReader(
     /** The values on the right side of a [part], or `null` if its word does not stand at [index]. */
     private fun rightsOf(part: InfixPart, index: Int): List<Candidate>? {
         val rights = when (val trigger = part.trigger) {
-            is Trigger.Word -> state.words.roleAt(index, trigger.role)?.takeIf { part.isPossibleAt(scopeAt(index)) }
-                ?.let { source.expressions(part.right, it.end) }
+            is Trigger.Word -> trigger.endAt(index)?.takeIf { part.isPossibleAt(scopeAt(index)) }
+                ?.let { source.expressions(part.right, it) }
 
             is Trigger.Postposed ->
                 trigger.sign.let { if (it == null) index else state.operatorEnd(index, it) }
@@ -84,6 +84,10 @@ internal class ContinuationReader(
         }
         return if (part.level == Level.Neighbour) rights?.filterNot { it.lacksUnit(rights) } else rights
     }
+
+    /** The end of this word and of those after it, or `null` if they do not stand at [index]. */
+    private fun Trigger.Word.endAt(index: Int): Int? =
+        next.fold(state.words.roleAt(index, role)?.end) { end, role -> end?.let { state.words.roleAt(it, role)?.end } }
 
     /**
      * Whether this number is the beginning of a quantity among all [rights], so that it is not a plain one. A half

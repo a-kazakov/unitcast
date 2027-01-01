@@ -31,6 +31,7 @@ import net.akazakov.unitcast.parser.core.tree.isBelowOne
  * | `share p of w`, `p of w share` | p ÷ w as a percentage |
  * | `share-of w p`, `p share-of w` | the same |
  * | `w share-after p`, `p w share-after` | the same |
+ * | `p in percent of w`, with any word for a conversion | the same |
  * | `p of w` for a number p, before a conversion to `percent` at the end | p ÷ w |
  * | `p of w` for two quantities of one dimension | p ÷ w |
  * | `p out-of w` | p ÷ w |
@@ -65,7 +66,8 @@ public object ShareRule : ContextRule {
                 val areAlike = areQuantities && part.type.dimension == whole.type.dimension
                 if (areAlike) context.algebra.divide(part, whole) else null
             },
-        ) + listOf(Level.Phrase, Level.Sum).flatMap(::partsOf)
+        ) + listOf(Level.Phrase, Level.Sum).flatMap(::partsOf) +
+            conversions.map { question(Trigger.Word(it, next = listOf(percent, of))) { part, whole -> part to whole } }
 
     private fun question(trigger: Trigger, order: (Operand, Operand) -> Pair<Operand, Operand>): RulePart =
         InfixPart(trigger, Level.Conversion, right = Level.Sum) { context, left, right ->

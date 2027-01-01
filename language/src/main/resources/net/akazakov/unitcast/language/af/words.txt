@@ -43,8 +43,8 @@ and: en
 until: tot, tot en met, t/m, tot by
 until-after: -
 out-of: -
-share: watter persentasie is, hoeveel persent is, watter persentasie, hoeveel persent
-share-of: watter persentasie van, hoeveel persent van
+share: watter persentasie is, hoeveel persent is, watter persentasie, hoeveel persent, watter % is, watter %
+share-of: watter persentasie van, hoeveel persent van, watter % van
 share-after: -
 percent-change: persentasieverandering, persentasie verandering, persentasie toename, persentasie afname
 rate: wisselkoers, koers, wisselkoers vandag

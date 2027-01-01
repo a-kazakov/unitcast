@@ -43,8 +43,8 @@ and: et, et le
 until: à, au, jusqu'à, jusqu'au
 until-after: -
 out-of: -
-share: quel pourcentage est, quel pourcentage représente, quel pourcentage représentent, quel pourcentage font, quel pourcentage, combien de pourcent, combien de pour cent
-share-of: quel pourcentage de, quel pourcentage des, quel pourcentage d'
+share: quel pourcentage est, quel pourcentage représente, quel pourcentage représentent, quel pourcentage font, quel pourcentage, combien de pourcent, combien de pour cent, quel % est, quel % représente, quel % représentent, quel % font, quel %
+share-of: quel pourcentage de, quel pourcentage des, quel pourcentage d', quel % de, quel % des, quel % d'
 share-after: -
 percent-change: variation en pourcentage, évolution en pourcentage, variation en %, pourcentage de variation, augmentation en pourcentage, pourcentage d'augmentation, pourcentage de diminution, taux de variation
 rate: taux de change, cours, taux de change du, cours du, cours de, taux de change aujourd'hui, cours du jour

@@ -13,6 +13,9 @@ public val howMany: WordRole = WordRole("how-many")
 /** The role of a word that ends a time where it stands. After a time with a beginning it says nothing. */
 public val untilAfter: WordRole = WordRole("until-after")
 
+/** The role of the sign and the words for percent. */
+public val percent: WordRole = WordRole("percent")
+
 /** The role of a unit of duration in the form for a conversion to it, and not for an amount of it. */
 public val inUnit: WordRole = WordRole("in-unit")
 
@@ -42,10 +45,13 @@ internal enum class SilentWords {
 /** What is left of a query without some of its silent words. */
 internal class SpokenTokens(
     val tokens: TokenList,
-    /** Whether a question for the number of a unit is left out. */
+    /** Whether a question for the number of a unit, or a word before the one for percent, is left out. */
     private val lacksQuestion: Boolean,
 ) {
-    /** Whether the [tree] can be the meaning of the query. A question for the number of a unit wants a conversion. */
+    /**
+     * Whether the [tree] can be the meaning of the query. A question for the number of a unit wants a conversion, and
+     * without the word between them a number does not become one of percent.
+     */
     fun isAnswer(tree: Node): Boolean = !lacksQuestion || tree is Convert
 }
 
@@ -66,7 +72,8 @@ internal fun withoutSilentWords(tokens: TokenList, words: QueryWords, which: Sil
         val isUnit = words.meanings.unitsAt(index, end).isNotEmpty()
         if (which.leavesOut(uses, isUnit)) {
             isAfterSilent = true
-            asksForUnit = asksForUnit || (uses.hasRole(howMany) && words.isUnitWithoutNumberAt(end, tokens))
+            asksForUnit = asksForUnit || (uses.hasRole(howMany) && words.isUnitWithoutNumberAt(end, tokens)) ||
+                words.isPercentWithoutNumberAt(end, tokens)
         } else {
             (index..<end).mapTo(kept) { if (isAfterSilent && it == index) tokens[it].withSpace() else tokens[it] }
             isAfterSilent = false
@@ -82,6 +89,9 @@ private fun List<WordUse>.hasRole(role: WordRole) = any { it is WordUse.Role && 
 /** Whether a unit begins at [index] that no number follows, so that it is not an amount of it. */
 private fun QueryWords.isUnitWithoutNumberAt(index: Int, tokens: TokenList): Boolean =
     tokens.ends(index).any { tokens[it] !is Token.Number && meanings.unitsAt(index, it).isNotEmpty() }
+
+private fun QueryWords.isPercentWithoutNumberAt(index: Int, tokens: TokenList): Boolean =
+    roleAt(index, percent)?.let { tokens[it.end] !is Token.Number } == true
 
 private fun SilentWords.leavesOut(uses: List<WordUse>, isUnit: Boolean): Boolean {
     val roles = uses.filterIsInstance<WordUse.Role>().map { it.role }

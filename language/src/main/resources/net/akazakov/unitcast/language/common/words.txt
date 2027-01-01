@@ -13,6 +13,7 @@
 # myriad n: a power of ten thousand, which multiplies everything before it.
 # `!x`, for a role: only if it is written exactly so, with the same accents.
 # `_x` in a phrase: an ending that is written together with another word; `x_`: a beginning.
+# share, share-of, share-after, percent-change: a phrase with a word of `percent` is also read with the sign in its place.
 # month n, weekday n: names, the first one as in a date. from-today n: the day that is n days from today.
 # In `words.txt` they are more forms: the case after a word for "at", for example.
 # oclock n, oclock-before n: words of a clock that starts to count at n o'clock, as at 6 in East Africa and at 18 in Thailand.

@@ -60,7 +60,7 @@ public class InfixPart(
     public val combine: (context: RuleContext, left: Operand, right: Operand) -> Outcome?,
 ) : RulePart {
     override val roles: Set<WordRole> = when (trigger) {
-        is Trigger.Word -> setOf(trigger.role)
+        is Trigger.Word -> setOf(trigger.role) + trigger.next
         is Trigger.Postposed -> setOf(trigger.role)
         Trigger.Adjacent -> emptySet()
     }
@@ -136,7 +136,8 @@ public class TargetPart(
 
 /** What has to stand between the operands of an [InfixPart]. */
 public sealed interface Trigger {
-    public class Word(public val role: WordRole) : Trigger
+    /** A word between the two sides, and the words that have to follow it directly. */
+    public class Word(public val role: WordRole, public val next: List<WordRole> = emptyList()) : Trigger
 
     /**
      * A word behind the right side, which then has to start with a number: `5 bloops 3 blips word`. The [sign], if

@@ -43,8 +43,8 @@ and: y, con, e, y el, y las
 until: hasta, a, hasta las, hasta el, a las, al
 until-after: -
 out-of: -
-share: qué porcentaje es, qué porcentaje son, qué porcentaje representa, qué porcentaje, que porcentaje es, que porcentaje, qué tanto por ciento es
-share-of: qué porcentaje de, que porcentaje de, qué tanto por ciento de
+share: qué porcentaje es, qué porcentaje son, qué porcentaje representa, qué porcentaje, que porcentaje es, que porcentaje, qué tanto por ciento es, qué % es, qué % son, qué % representa, qué %, que % es, que %
+share-of: qué porcentaje de, que porcentaje de, qué tanto por ciento de, qué % de, que % de
 share-after: -
 percent-change: variación porcentual, cambio porcentual, aumento porcentual, disminución porcentual, incremento porcentual
 rate: tipo de cambio, tasa de cambio, cotización, cambio, tipo de cambio hoy, cotización del, tipo de cambio del, precio del

@@ -19,6 +19,24 @@ class ShareRuleTest {
     }
 
     @Test
+    fun `a conversion to percent of a whole is the same question`() {
+        assertMeanings(
+            "20 in % of 80" to "20 ÷ 80 → %",
+            "20 to % of 80" to "20 ÷ 80 → %",
+            "3 blips in % of 12 blips" to "3 blips ÷ 12 blips → %",
+            "15 + 5 in % of 60 + 20" to "(15 + 5) ÷ (60 + 20) → %",
+            "(20 in % of 80) * 2" to "(20 ÷ 80 → %) × 2",
+        )
+        assertFailures(Reason.Incomplete, "20 in % of" to "of")
+    }
+
+    @Test
+    fun `without the word between them, a number is not one of percent`() {
+        assertMeanings("la 20 % of 80" to "20% × 80", "20 la in % of 80" to "20 ÷ 80 → %")
+        assertFailures(Reason.IncompatibleUnits, "20 la % of 80" to "20 la % of 80")
+    }
+
+    @Test
     fun `a part of a whole in percent is no product`() {
         assertMeanings(
             "20 of 80 in %" to "20 ÷ 80 → %",
