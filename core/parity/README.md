@@ -5,16 +5,17 @@ with flock. Fetch the Kotlin revision first. Work in a new directory outside
 the checkout for each revision or change of inputs.
 
 ```sh
-git fetch origin main
+git fetch origin main google
 parity="$PWD/core/parity/run"
 mkdir ../recording
 cd ../recording
-"$parity" prepare origin/main
+"$parity" prepare a64598b6
 "$parity" record
 "$parity" replay
 "$parity" snapshot
 "$parity" controls
 "$parity" compare
+python3 "$(dirname "$parity")/picks.py"
 "$parity" benchmark
 ```
 
@@ -35,9 +36,10 @@ a case, run `python3 "$(dirname "$parity")/pickrows.py" results 1234`.
 
 ## Outstanding groups
 
-The full recording for a64598b6 uses 748,757 queries including the narrower
-rules for totals. The previous 3b7e4fb3 comparison had 4,033 open differences
-in 747,259 queries. Outstanding groups include multilingual choices and
-language evidence, mixed arithmetic in random formulas, date readings,
-and unit selection in localized answers. See DIFFERENCES.md for the groups
-already explained. Compare the entire latest main before release.
+The fixed Kotlin recording at a64598b6 covers 748,757 queries in 75 languages.
+A separate replay exercises 1,824 stored choices including reopened queries.
+The comparison at c32d1c3c had eleven open cases involving choices on rates,
+symbol powers and a repeated mixed target. Repeat the complete comparison
+after changes to these rules. See DIFFERENCES.md for the groups already
+explained. The picks replay records all fields in picked.json.gz and lists
+all differing fields in picks.diff without applying any equivalence rules.
