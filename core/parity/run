@@ -26,11 +26,24 @@ case ${1:-} in
     cp "$root/core/target/release/unitcast-replay" latest
     python3 "$here/record.py" results latest
     ;;
+  snapshot)
+    python3 "$here/compare.py" snapshot
+    ;;
+  controls)
+    for script in place_controls yearless_reference operand_controls printed_sums \
+        clock_controls case_alias mixed_mm alias_menu probe_buttons check_explicit; do
+      python3 "$here/$script.py"
+    done
+    python3 "$here/grouped_controls.py" results
+    ;;
+  compare)
+    python3 "$here/compare.py"
+    ;;
   benchmark)
     python3 "$here/host_measures.py"
     ;;
   *)
-    echo "Usage: $0 prepare [revision] | record | replay | benchmark" >&2
+    echo "Usage: $0 prepare [revision] | record | replay | snapshot | controls | compare | benchmark" >&2
     exit 2
     ;;
 esac

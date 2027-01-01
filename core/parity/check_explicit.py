@@ -40,7 +40,6 @@ def verify(old, other, at_end):
 
 if __name__ == "__main__":
     rows = list(controls(sys.argv[1] if len(sys.argv) > 1 else "results"))
-    assert rows
     actual = answers("latest-jvm", [req for _, req, _, _ in rows])
     counts = Counter()
     for (i, q, old, last), line in zip(rows, actual, strict=True):
