@@ -387,6 +387,9 @@ fn parse_and_print_at_the_limits() {
     assert!(errors.is_empty(), "{errors:?}");
 }
 
+#[path = "support/batches.rs"]
+mod batches;
+
 #[path = "support/growth.rs"]
 mod growth;
 

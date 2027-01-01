@@ -80,26 +80,38 @@ fn choices_in_long_queries() {
 }
 #[test]
 fn choices_in_corpus_and_language_rows() {
-    for codes in [
+    let corpus = rows()
+        .map(|row| row["query"].as_str().unwrap().to_owned())
+        .collect::<Vec<_>>();
+    let sets = [
         &["en"][..],
         &["de", "en"],
         &["es", "ar"],
         &["ko", "ja", "en"],
-    ] {
-        let w = World::new(codes);
-        for row in rows() {
-            all(&w, row["query"].as_str().unwrap());
-        }
-    }
-    for code in unitcast_catalog::language_codes().filter(|s| *s != "en") {
-        let w = World::new(&[code, "en"]);
-        let text = std::fs::read_to_string(format!("../data/corpus/languages/{code}.txt")).unwrap();
-        for line in text.lines().filter(|line| !line.starts_with('#')) {
-            if let Some((query, _)) = line.split_once(" | ") {
+    ];
+    super::batches::run(&sets, 4, |batch| {
+        for codes in batch {
+            let w = World::new(codes);
+            for query in &corpus {
                 all(&w, query);
             }
         }
-    }
+    });
+    let languages = unitcast_catalog::language_codes()
+        .filter(|s| *s != "en")
+        .collect::<Vec<_>>();
+    super::batches::run(&languages, 6, |batch| {
+        for &code in batch {
+            let w = World::new(&[code, "en"]);
+            let text =
+                std::fs::read_to_string(format!("../data/corpus/languages/{code}.txt")).unwrap();
+            for line in text.lines().filter(|line| !line.starts_with('#')) {
+                if let Some((query, _)) = line.split_once(" | ") {
+                    all(&w, query);
+                }
+            }
+        }
+    });
 }
 
 #[test]

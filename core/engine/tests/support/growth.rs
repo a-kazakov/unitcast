@@ -70,33 +70,33 @@ fn bounded_allocations_on_a_phone_stack() {
 #[test]
 fn ambiguities_in_each_language_and_all_together() {
     let codes: Vec<_> = unitcast_catalog::language_codes().collect();
-    for active in codes
-        .iter()
-        .map(|&code| {
+    super::batches::run(&codes, 4, |batch| {
+        for &code in batch {
             if code == "en" {
-                vec![code]
+                check(&[code]);
             } else {
-                vec!["en", code]
+                check(&["en", code]);
             }
-        })
-        .chain([codes.clone()])
-    {
-        let world = World::new(&active);
-        let language = world.c.language(active.last().unwrap()).unwrap();
-        let own = language.name_of(
-            "minute",
-            UnitPlace::After(Some(&unitcast_number::integer(1))),
-        );
-        for (term, sign) in [
-            ("1 min", " + "),
-            (&format!("1 {own}"), " + "),
-            ("8 oz", " + "),
-            ("1 min", " - "),
-        ] {
-            linear(&world, |n| repeated(term, n, sign), true);
         }
-        for count in [LONG / 4, LONG / 2, LONG] {
-            work(&world, &repeated("5 m per min", count, " + "));
-        }
+    });
+    check(&codes);
+}
+fn check(active: &[&str]) {
+    let world = World::new(active);
+    let language = world.c.language(active.last().unwrap()).unwrap();
+    let own = language.name_of(
+        "minute",
+        UnitPlace::After(Some(&unitcast_number::integer(1))),
+    );
+    for (term, sign) in [
+        ("1 min", " + "),
+        (&format!("1 {own}"), " + "),
+        ("8 oz", " + "),
+        ("1 min", " - "),
+    ] {
+        linear(&world, |n| repeated(term, n, sign), true);
+    }
+    for count in [LONG / 4, LONG / 2, LONG] {
+        work(&world, &repeated("5 m per min", count, " + "));
     }
 }
