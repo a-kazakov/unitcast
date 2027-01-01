@@ -334,6 +334,42 @@ fn angle_counts_and_ratios_convert_like_numbers() {
 }
 
 #[test]
+fn a_remainder_and_a_hypotenuse_require_multiplicative_scales() {
+    let engine = engine(&["en"], "en");
+    let mut request = request("en");
+    let angle = "370 deg mod 360 deg in deg";
+    for (query, expected) in [
+        (angle, "10°"),
+        ("370 K mod 360 K", "10 K"),
+        ("hypot(3 K, 4 K)", "5 K"),
+        ("avg(2 °C, 4 °C)", "3 °C"),
+    ] {
+        assert_eq!(
+            engine.answer(query, &request).answers[0].text,
+            expected,
+            "{query}"
+        );
+    }
+    for query in ["370 °C mod 360 K", "370 K mod 360 °C", "hypot(3 °C, 4 °C)"] {
+        let response = engine.answer(query, &request);
+        assert_eq!(
+            response.error.unwrap().reason,
+            unitcast::Reason::OutOfDomain,
+            "{query}"
+        );
+    }
+    for pick in ["4:7:1*celsius^1", "16:19:1*celsius^1"] {
+        request.picks.push(unitcast::Pick::decode(pick).unwrap());
+        let response = engine.answer(angle, &request);
+        assert_eq!(
+            response.error.unwrap().reason,
+            unitcast::Reason::OutOfDomain,
+            "{pick}"
+        );
+    }
+}
+
+#[test]
 fn a_composite_divisor_keeps_its_stated_length_when_retyped() {
     let c = Catalog::load().unwrap();
     let r = request("en");
