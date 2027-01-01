@@ -14,6 +14,7 @@ pub struct CatalogUnit {
     pub angle_group: Option<usize>,
     pub rate: Option<RateShape>,
     pub standard: Option<String>,
+    pub receives_share: bool,
     pub part: Option<String>,
     pub arbitrary_zero: bool,
     pub usual: Option<String>,

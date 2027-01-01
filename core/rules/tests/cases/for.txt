@@ -30,3 +30,4 @@ now for 3 zorks	IncompatibleUnits: now for 3 zorks
 ¤5/zork for 3 zorks/blorp	5 FRB/zork × 3 zorks/blorp
 1 zork + 3 zorklets for ¤5/zork	(1 zork + 3 zorklets) × 5 FRB/zork
 5 blips/zork for 2 zorks + 3 zorklets	5 blips/zork × (2 zorks + 3 zorklets)
+4 fizzles for 12 FRB	12 FRB ÷ 4 fizzles

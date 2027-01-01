@@ -246,6 +246,7 @@ impl Catalog {
             let (dimension, rate) = shape(row.dimensions)?;
             let mut traits = Traits::default();
             let mut part = None;
+            let mut receives_share = false;
             let mut available = Vec::new();
             for mark in row.marks.split('+') {
                 let (key, arg) = mark.split_once(':').unwrap_or((mark, ""));
@@ -259,6 +260,7 @@ impl Catalog {
                         angles.push(row.id.clone());
                     }
                     "part" => part = Some(arg.to_owned()),
+                    "share" => receives_share = true,
                     "" | "-" => {}
                     group => {
                         available.extend(prefixes.get(group).ok_or(MalformedTable)?.iter().cloned())
@@ -272,6 +274,7 @@ impl Catalog {
                 angle_group: None,
                 rate,
                 standard: scale.currency.clone(),
+                receives_share,
                 part,
                 arbitrary_zero: !scale.shift.is_zero(),
                 usual: row.usual,

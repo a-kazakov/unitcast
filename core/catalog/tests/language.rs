@@ -130,7 +130,7 @@ fn language_schema() {
                 .filter(|l| !l.starts_with('#'))
                 .filter_map(|l| l.split_once(':').map(|(k, _)| k))
         };
-        let required = keys(files.words)
+        let mut required = keys(files.words)
             .filter(|key| {
                 let head = key.split(' ').next().unwrap();
                 !matches!(
@@ -153,6 +153,11 @@ fn language_schema() {
                     && *key != "part 1.5"
             })
             .collect::<BTreeSet<_>>();
+        assert_eq!(
+            required.remove("source-after"),
+            required.remove("target-after"),
+            "{code}: conversion particles come in pairs"
+        );
         assert_eq!(
             &required,
             expected_keys.get_or_insert_with(|| required.clone()),

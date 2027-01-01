@@ -62,3 +62,5 @@ bloop + 3 blips	Syntax: bloop
 cubic blips in cubic bloops	1 blip^3 → bloops^3
 cubic blips in 6 cubic bloops	6 bloops^3 → blips^3
 cubic blips per cubic bloops	1 bloop^3 → blips^3
+6 bloops / 2 ero blips alo	6 bloops ÷ 2 → blips
+3/5 ero % alo	3 ÷ 5 → %

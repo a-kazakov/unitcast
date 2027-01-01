@@ -1,4 +1,5 @@
 //! A bare unit gives a target. With amounts, cancel either denominator or divide.
+//! Paired particles can close the source expression and the target respectively.
 use unitcast_parser::{Production::*, *};
 
 pub(super) fn rule() -> Rule {
@@ -7,6 +8,8 @@ pub(super) fn rule() -> Rule {
         .conversion("to")
         .conversion("how-many")
         .bind("in-unit", TargetForm)
+        .bind("source-after", SourceEnd)
+        .bind("target-after", TargetEnd)
         .bind("in", Infix(CONVERSION, SUM, apply))
 }
 

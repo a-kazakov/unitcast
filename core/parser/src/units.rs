@@ -69,6 +69,18 @@ impl<'a> Reader<'a> {
             power = 1;
             let span = self.span();
             let entry = self.unit().ok_or_else(|| self.failure(Reason::Syntax))?;
+            // A rate whose numerator cancels the measured quantity is
+            // stronger evidence than the usual reading of its short name.
+            if sign < 0
+                && !target
+                && !list.is_empty()
+                && self.token().is_some_and(|token| token.text == entry.text)
+                && let [(id, 1)] = entry.reading.factors.as_slice()
+                && let Some(rate) = self.parser.data.units.get(id).and_then(|u| u.rate.as_ref())
+                && rate.numerator == self.parser.shape(&list).dim
+            {
+                self.penalty = self.penalty.saturating_sub(3000);
+            }
             self.step();
             if !entry.reading.count.is_one() {
                 if !list.is_empty() || inverted || target {
@@ -179,7 +191,12 @@ impl<'a> Reader<'a> {
             {
                 let rhs = self.parser.shape(&self.spelled(other, next.token.span, 1));
                 let lhs = self.parser.shape(&list);
-                if lhs.above.contains(&rhs.dim) || lhs.below.contains(&rhs.dim) {
+                // When the joining word can also start a conversion,
+                // prefer one written quotient on each side over stacking
+                // unrelated denominators in a single unit.
+                if !lhs.below.is_empty() {
+                    self.penalty = self.penalty.saturating_add(15_000);
+                } else if lhs.above.contains(&rhs.dim) {
                     self.penalty = self.penalty.saturating_add(2200);
                 }
             }
@@ -211,6 +228,9 @@ impl<'a> Reader<'a> {
                 if !n.is_integer() || n <= &integer(0) {
                     return Err(self.failure(Reason::Syntax));
                 }
+                if self.word().is_some_and(|w| w.alt.multiple) {
+                    self.penalty = self.penalty.saturating_add(10_000);
+                }
                 amount = Some(n.to_integer());
                 self.step();
             } else if self.unit_after(1).is_none_or(|u| !u.reading.count.is_one()) {
@@ -221,23 +241,31 @@ impl<'a> Reader<'a> {
         }
         Ok(Written { list, part, count })
     }
+    fn reciprocal_target(&self, offset: usize) -> bool {
+        self.whole_at(offset) == Some(1)
+            && self
+                .get(offset.saturating_add(1))
+                .is_some_and(|w| w.token.text == "/" && !w.space)
+            && self.unit_after(offset.saturating_add(2)).is_some()
+    }
     pub fn next_target(&self) -> bool {
-        self.get(1).is_none_or(|w| {
-            w.alt.unit.is_some()
-                || w.alt.zone.is_some()
-                || w.alt.has(|r| {
-                    matches!(
-                        r,
-                        RadixLiteral
-                            | RadixPrefix
-                            | RationalFormat
-                            | Epoch
-                            | Percentage
-                            | ZoneFirst
-                    )
-                })
-                || w.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_)))
-        })
+        self.reciprocal_target(1)
+            || self.get(1).is_none_or(|w| {
+                w.alt.unit.is_some()
+                    || w.alt.zone.is_some()
+                    || w.alt.has(|r| {
+                        matches!(
+                            r,
+                            RadixLiteral
+                                | RadixPrefix
+                                | RationalFormat
+                                | Epoch
+                                | Percentage
+                                | ZoneFirst
+                        )
+                    })
+                    || w.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_)))
+            })
     }
     /// A spelling that names both a unit and a conversion cannot silently
     /// change an earlier reading to make a trailing conversion complete.
@@ -344,6 +372,11 @@ impl<'a> Reader<'a> {
             }
             crate::Target::NumberBase(radix as u32)
         } else {
+            let inverted = explicit && self.reciprocal_target(0);
+            if inverted {
+                self.step();
+                self.step();
+            }
             if !self.unit_start() && !self.has(|p| matches!(p, TargetForm)) {
                 return Err(self.failure(if word.token.value().is_some() {
                     Reason::MissingOperator
@@ -390,7 +423,7 @@ impl<'a> Reader<'a> {
                     }
                 }
             }
-            let initial = self.read_units(true, false)?;
+            let initial = self.read_units(true, inverted)?;
             if initial.part && !value.angle() && value.shape.dim.is_none() {
                 return Err(incompatible(value.span().union(self.previous())));
             }
@@ -535,7 +568,7 @@ impl<'a> Reader<'a> {
                     && value.shape.below.len() == 1
                     && self.words.iter().any(|w| w.alt.multiple)
                 {
-                    self.penalty = self.penalty.saturating_sub(200);
+                    self.penalty = self.penalty.saturating_sub(5000);
                 }
                 if first.iter().filter(|u| u.exponent < 0).count() > 1
                     && self.words.iter().any(|w| w.alt.multiple)
@@ -563,7 +596,7 @@ impl<'a> Reader<'a> {
                     if repeats || variable {
                         self.penalty = self.penalty.saturating_add(
                             if self.words.iter().any(|w| w.alt.multiple) {
-                                800
+                                5800
                             } else {
                                 60
                             },

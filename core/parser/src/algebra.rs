@@ -309,6 +309,10 @@ impl Reader<'_> {
             left_percent: l.kind() == Kind::Percent,
             right_percent: r.kind() == Kind::Percent,
             left_part: l.part(),
+            split_total: matches!(l.units.as_slice(), [u] if u.exponent == 1)
+                && matches!(r.units.as_slice(), [u] if u.exponent == 1)
+                && left_unit.is_some_and(|u| u.receives_share)
+                && right_unit.is_some_and(|u| u.standard.is_some()),
             right_part: r.part(),
             left_moment: l.moment(),
             right_moment: r.moment(),

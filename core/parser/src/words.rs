@@ -516,6 +516,25 @@ impl Parser {
                 languages: phrase.languages.clone(),
             });
         }
+        // With paired particles the first marks the end of the whole
+        // expression, including any division before its final operand.
+        if let [_, middle @ .., _, last] = terms.as_mut_slice()
+            && last
+                .options
+                .iter()
+                .any(|a| a.has(|r| matches!(r, Production::TargetEnd)))
+            && let Some(after) = middle.iter_mut().rev().find(|t| {
+                t.options
+                    .iter()
+                    .any(|a| a.has(|r| matches!(r, Production::SourceEnd)))
+            })
+        {
+            after.options = vec![Alternative {
+                uses: vec![Sense::Role(Production::Target, None)],
+                ..Default::default()
+            }];
+            terms.pop();
+        }
         // Repeated, explicit half-day marks establish clock syntax even when
         // the two clocks cannot legally be combined by the chosen operator.
         let mut markers = Vec::new();

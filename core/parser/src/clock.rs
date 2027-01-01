@@ -496,7 +496,17 @@ impl Reader<'_> {
         }
         let time = clock(hour, minute, second).ok_or_else(|| error(Reason::InvalidNumber, span))?;
         let mut value = Value::new(Expr::Time(time, zone), span, Shape::of(Kind::Time));
-        if prefix.is_some() && (colon || shift != 0) {
+        let repeated_suffix = suffix.is_some()
+            && colon
+            && saved
+                .checked_sub(1)
+                .and_then(|i| self.words.get(i))
+                .is_some_and(|w| w.alt.has(|r| matches!(r, RangeMiddle)))
+            && saved
+                .checked_sub(2)
+                .and_then(|i| self.words.get(i))
+                .is_some_and(|w| w.alt.has(|r| matches!(r, ClockSuffix)));
+        if repeated_suffix || prefix.is_some() && (colon || shift != 0) {
             self.penalty = self.penalty.saturating_sub(2100);
         }
         value.shifted = (1..12).contains(&shift);

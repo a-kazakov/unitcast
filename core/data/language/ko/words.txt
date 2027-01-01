@@ -9,6 +9,8 @@ for-after: 동안
 over: -
 in: 은, 는, 이퀄
 to: 로, 으로, _로, _으로
+source-after: _를, _을
+target-after: 로, 으로, _로, _으로
 into: -
 of: -
 of-after: -
