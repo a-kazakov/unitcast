@@ -72,70 +72,7 @@ impl<'a> Reader<'a> {
         {
             return span;
         }
-        let stem = |part: &str| {
-            self.parser
-                .entries(&folded_key(part))
-                .any(|(_, s)| matches!(s.reading.factors.as_slice(), [(other,1)] if other == id))
-        };
-        let role = |text: &str, test: fn(Production) -> bool| {
-            self.parser
-                .words
-                .get(&folded_key(text))
-                .is_some_and(|words| {
-                    words
-                        .iter()
-                        .any(|word| matches!(word.sense,Sense::Role(p,_) if test(p)))
-                })
-        };
-        // A written amount of one can precede the name and its ending.
-        if let Some((one, rest)) = name.split_once(' ')
-            && let Some((base, marker)) = rest.rsplit_once(' ')
-            && stem(base)
-            && role(marker, |p| matches!(p, Ignore | UnitFirst))
-            && self
-                .parser
-                .words
-                .get(&folded_key(one))
-                .is_some_and(|words| {
-                    words
-                        .iter()
-                        .any(|w| matches!(&w.sense, Sense::Number(n) if n.value.is_one()))
-                })
-        {
-            return Span {
-                start: span
-                    .start
-                    .saturating_add(one.encode_utf16().count())
-                    .saturating_add(1),
-                end: span
-                    .end
-                    .saturating_sub(marker.encode_utf16().count())
-                    .saturating_sub(1),
-            };
-        }
-        for (i, _) in name.char_indices().skip(1).take(64) {
-            let Some((left, right)) = name.split_at_checked(i) else {
-                break;
-            };
-            if right.starts_with(['\u{200c}', '\u{200d}']) {
-                continue;
-            }
-            let end = |p| matches!(p, UnitFirst | Ignore | TargetForm);
-            if stem(left) && (role(&format!("_{right}"), end) || role(right, end)) {
-                return Span {
-                    end: span.start.saturating_add(left.encode_utf16().count()),
-                    ..span
-                };
-            }
-            let start = |p| matches!(p, JoinUnits);
-            if stem(right) && (role(left, start) || role(&format!("{left}_"), start)) {
-                return Span {
-                    start: span.end.saturating_sub(right.encode_utf16().count()),
-                    ..span
-                };
-            }
-        }
-        span
+        self.parser.denominator_stem(name, id, span)
     }
     /// A name for a rate can also spell out its numerator and
     /// denominator separately. In a quantity, associate each visible label
@@ -651,9 +588,7 @@ impl<'a> Reader<'a> {
                 }
             }
             let initial = self.read_units(true, inverted)?;
-            if initial.part && !value.angle() && value.shape.dim.is_none() {
-                return Err(incompatible(value.span().union(self.previous())));
-            }
+            let mut parts_only = initial.part;
             let mut list = vec![initial.list];
             while self
                 .parser
@@ -708,7 +643,8 @@ impl<'a> Reader<'a> {
                 }
                 let before = self.span();
                 let (position, penalty) = (self.at, self.penalty);
-                let next = self.read_units(true, false)?.list;
+                let member = self.read_units(true, false)?;
+                let next = member.list;
                 let prior = list.first().ok_or_else(|| self.failure(Reason::Syntax))?;
                 let shape = self.parser.shape(prior);
                 let other = self.parser.shape(&next);
@@ -760,6 +696,7 @@ impl<'a> Reader<'a> {
                     self.penalty = penalty.saturating_add(15_000);
                     break;
                 }
+                parts_only &= member.part;
                 if shape.point
                     || other.point
                     || shape.dim != other.dim
@@ -786,6 +723,16 @@ impl<'a> Reader<'a> {
                 if list.len() > 32 {
                     return Err(self.failure(Reason::TooComplex));
                 }
+            }
+            // A part name can stand alone only with a single quantity.
+            // A rate cannot acquire a new numerator from a part spelling.
+            if parts_only
+                && !matches!(value.kind(), Kind::Part | Kind::Angle)
+                && !(value.kind() == Kind::Quantity
+                    && value.shape.below.is_empty()
+                    && value.shape.above.as_slice() == std::slice::from_ref(&value.shape.dim))
+            {
+                return Err(incompatible(value.span().union(self.previous())));
             }
             if list.len() == 1 {
                 crate::Target::Unit(list.pop().unwrap_or_default())
@@ -1020,5 +967,66 @@ impl<'a> Reader<'a> {
         };
         value.shape = shape;
         value.wrap(|v| Expr::Convert(v, target, false), span)
+    }
+}
+
+impl Parser {
+    pub(crate) fn denominator_stem(&self, name: &str, id: &str, span: Span) -> Span {
+        let stem = |part: &str| {
+            self.entries(&folded_key(part))
+                .any(|(_, s)| matches!(s.reading.factors.as_slice(), [(other,1)] if other == id))
+        };
+        let role = |text: &str, test: fn(Production) -> bool| {
+            self.words.get(&folded_key(text)).is_some_and(|words| {
+                words
+                    .iter()
+                    .any(|word| matches!(word.sense,Sense::Role(p,_) if test(p)))
+            })
+        };
+        // A written amount of one can precede the name and its ending.
+        if let Some((one, rest)) = name.split_once(' ')
+            && let Some((base, marker)) = rest.rsplit_once(' ')
+            && stem(base)
+            && role(marker, |p| matches!(p, Ignore | UnitFirst))
+            && self.words.get(&folded_key(one)).is_some_and(|words| {
+                words
+                    .iter()
+                    .any(|w| matches!(&w.sense, Sense::Number(n) if n.value.is_one()))
+            })
+        {
+            return Span {
+                start: span
+                    .start
+                    .saturating_add(one.encode_utf16().count())
+                    .saturating_add(1),
+                end: span
+                    .end
+                    .saturating_sub(marker.encode_utf16().count())
+                    .saturating_sub(1),
+            };
+        }
+        for (i, _) in name.char_indices().skip(1).take(64) {
+            let Some((left, right)) = name.split_at_checked(i) else {
+                break;
+            };
+            if right.starts_with(['\u{200c}', '\u{200d}']) {
+                continue;
+            }
+            let end = |p| matches!(p, UnitFirst | Ignore | TargetForm);
+            if stem(left) && (role(&format!("_{right}"), end) || role(right, end)) {
+                return Span {
+                    end: span.start.saturating_add(left.encode_utf16().count()),
+                    ..span
+                };
+            }
+            let start = |p| matches!(p, JoinUnits);
+            if stem(right) && (role(left, start) || role(&format!("{left}_"), start)) {
+                return Span {
+                    start: span.end.saturating_sub(right.encode_utf16().count()),
+                    ..span
+                };
+            }
+        }
+        span
     }
 }

@@ -218,6 +218,7 @@ fn a_reciprocal_outranks_an_inferred_numerator() {
         ("1000 per second in seconds", "1000/second → seconds"),
     ] {
         let answer = app.answer(text, &request("en"));
+        assert_eq!(answer.answers.len(), 1, "{text}");
         assert_eq!(
             answer.parsed.as_ref().map(|p| p.text.as_str()),
             Some(expected),

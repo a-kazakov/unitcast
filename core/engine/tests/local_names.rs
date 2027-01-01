@@ -902,3 +902,42 @@ fn an_argument_unit_does_not_become_a_denominator_after_rounding() {
     );
     assert_eq!(a.answers[0].key.as_deref(), Some("foot"));
 }
+
+#[test]
+fn attached_markers_leave_readings_and_picks_on_the_visible_unit() {
+    for (code, query, stem, alternate, expected) in [
+        (
+            "bn",
+            "২ বছরে কত মাস",
+            "বছর",
+            "1*year-366^1",
+            "2 × 366 days → months (30 days)",
+        ),
+        ("bn", "মাসে কত দিন", "মাস", "1*month-31^1", "31 days → days"),
+        (
+            "km",
+            "5000 រៀលមួយគីឡូ",
+            "គីឡូ",
+            "1*kilometer^1",
+            "5000 KHR/kilometer",
+        ),
+    ] {
+        let e = engine(&[code], "en");
+        let mut r = request(code);
+        let a = e.answer(query, &r);
+        let menu = a
+            .menus
+            .iter()
+            .find(|m| m.span.text(query) == Some(stem))
+            .unwrap();
+        assert!(menu.options.iter().any(|o| o.reading == alternate));
+        r.picks.push(
+            unitcast::Pick::decode(&format!(
+                "{}:{}:{alternate}",
+                menu.span.start, menu.span.end
+            ))
+            .unwrap(),
+        );
+        assert_eq!(e.answer(query, &r).parsed.unwrap().text, expected);
+    }
+}

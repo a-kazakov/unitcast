@@ -486,6 +486,79 @@ impl Parser {
         }
     }
 
+    // An attached denominator may consist of a grammatical particle
+    // and a unit with several meanings. Keep the choice on the unit.
+    fn divisor_parts(&self, token: &Token) -> Option<Span> {
+        let name = &token.text;
+        let (_, spelling) = self.entries(&folded_key(name)).next()?;
+        let [(id, -1)] = spelling.reading.factors.as_slice() else {
+            return None;
+        };
+        if spelling.written_after
+            || name.encode_utf16().count() != token.span.end.saturating_sub(token.span.start)
+        {
+            return None;
+        }
+        let span = self.denominator_stem(name, id, token.span);
+        (span != token.span).then_some(span)
+    }
+    fn split_divisor(&self, token: &mut Token, text: &str) -> Option<Phrase> {
+        let span = self.divisor_parts(token)?;
+        if span.end != token.span.end {
+            return None;
+        }
+        let stem = span.text(text)?;
+        let key = folded_key(stem);
+        let mut entries = self.entries(&key).filter(|(_, s)| s.written_after);
+        let (_, first) = entries.next()?;
+        if !entries.any(|(_, s)| s.reading != first.reading) {
+            return None;
+        }
+        let prefix = Span {
+            start: token.span.start,
+            end: span.start,
+        };
+        let marker = prefix.text(text)?;
+        if !self
+            .words
+            .get(&folded_key(marker))?
+            .iter()
+            .any(|w| matches!(w.sense, Sense::Role(Production::JoinUnits, _)))
+        {
+            return None;
+        }
+        let mut first = token.clone();
+        first.text = marker.to_owned();
+        first.span = prefix;
+        token.text = stem.to_owned();
+        token.span = span;
+        token.space = false;
+        Some(Phrase {
+            token: first,
+            languages: self.known_languages(marker, false),
+            recorded: None,
+            zones: Vec::new(),
+        })
+    }
+    // In a question the marked unit supplies a quantity. Keep its
+    // grammatical form for parsing and its name for choices and history.
+    fn question_unit(&self, token: &mut Token, options: &mut [Alternative]) {
+        let Some(span) = self.divisor_parts(token) else {
+            return;
+        };
+        let divisor = |a: &Alternative| matches!(&a.reading, Some(Reading::Unit(u)) if matches!(u.factors.as_slice(), [(_, -1)]));
+        if span.start != token.span.start || !options.iter().all(divisor) {
+            return;
+        }
+        token.span = span;
+        for option in options {
+            if let Some(Reading::Unit(unit)) = &mut option.reading
+                && let [(.., power)] = unit.factors.as_mut_slice()
+            {
+                *power = 1;
+            }
+        }
+    }
     pub(crate) fn prepare(
         &self,
         q: &Query,
@@ -951,6 +1024,14 @@ impl Parser {
             {
                 recorded = Some(self.known_languages(&format!("-{}", token.text), false));
             }
+            if token.kind == TokenKind::Word
+                && !token.space
+                && !phrases.is_empty()
+                && zones.is_empty()
+                && let Some(prefix) = self.split_divisor(&mut token, &q.text)
+            {
+                phrases.push(prefix);
+            }
             phrases.push(Phrase {
                 token,
                 zones,
@@ -1366,8 +1447,22 @@ impl Parser {
                         .iter()
                         .any(|a| a.has(|r| matches!(r, Production::RangeMiddle)))
                 });
+            let mut token = phrase.token.clone();
+            if options.len() > 1
+                && next.is_some_and(|word| {
+                    self.words
+                        .get(&folded_key(&word.token.text))
+                        .is_some_and(|words| {
+                            words.iter().any(|w| {
+                                matches!(w.sense, Sense::Role(Production::UnitQuestion, _))
+                            })
+                        })
+                })
+            {
+                self.question_unit(&mut token, &mut options);
+            }
             terms.push(Term {
-                token: phrase.token.clone(),
+                token,
                 options,
                 languages: if optional_end {
                     BTreeSet::new()

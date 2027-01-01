@@ -343,9 +343,7 @@ impl<'a> Reader<'a> {
         other.probing_rate = true;
         other.group_target = Some(self.words.len().saturating_sub(1));
         let candidate = Sequence::read(&mut other)?.resolve(&mut other)?;
-        if other.word().is_none() {
-            return None;
-        }
+        other.word()?;
         let value = other
             .target(Rc::unwrap_or_clone(candidate.value), false)
             .ok()?;
