@@ -104,7 +104,12 @@ impl Reader<'_> {
                 left.node.span.start = hour.token.span.start;
             }
             if left.moment() && self.word().is_some_and(|w| w.token.value().is_some()) {
-                let amount = self.expression(SUM)?;
+                let mut amount = self.expression(SUM)?;
+                // A shift from a moment, like a relative phrase, names
+                // an amount even if its unit can mark a local clock.
+                if amount.kind() == Kind::Quantity {
+                    amount.shifted = false;
+                }
                 return self.binary(Operator::Add, left, amount).map(Some);
             }
             // A single opening may also start an unpaired range.
@@ -198,6 +203,13 @@ impl Reader<'_> {
                 return Err(error(Reason::UnknownWord, start));
             }
             self.step();
+            if self.has(|p| matches!(p, CurrentMoment)) && self.relative_endpoint(1) {
+                self.step();
+                let now = self.reference(self.from(start), false)?;
+                return self
+                    .convert(now, crate::Target::Zone(zone), self.from(start))
+                    .map(Some);
+            }
             // A second place question asks for the same instant. Keep
             // its destination outside the first question's source.
             if self.has(|p| matches!(p, CurrentMoment | ZoneLast))

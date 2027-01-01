@@ -631,7 +631,20 @@ impl Reader<'_> {
             }
             _ => false,
         });
-        let (zone, last) = self.clock_zone(timestamp)?;
+        // An elapsed field after a relative duration has no source
+        // place. A following place converts the resulting moment.
+        let bare = colon && !iso && before.is_none() && prefix.is_none() && suffix.is_none();
+        let (zone, last) = if self.elapsed
+            && bare
+            && self
+                .words
+                .first()
+                .is_some_and(|w| w.alt.has(|p| matches!(p, RelativePrefix(_))))
+        {
+            (None, self.previous())
+        } else {
+            self.clock_zone(timestamp)?
+        };
         if zone.is_none()
             && self.has(|r| matches!(r, CurrentMoment))
             && self
@@ -651,12 +664,7 @@ impl Reader<'_> {
             return Err(error(Reason::InvalidNumber, clock_span));
         }
         let previous = saved.checked_sub(1).and_then(|i| self.words.get(i));
-        let open = colon
-            && !iso
-            && zone.is_none()
-            && before.is_none()
-            && prefix.is_none()
-            && suffix.is_none();
+        let open = bare && zone.is_none();
         let ending_interval = previous.is_some_and(|w| {
             w.alt.has(|p| matches!(p, RangeMiddle))
                 || w.token.text == "-"

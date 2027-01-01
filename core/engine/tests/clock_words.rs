@@ -6,6 +6,72 @@ use support::*;
 use unitcast::Reason;
 
 #[test]
+fn a_relative_date_can_end_a_range_or_start_a_shift() {
+    let r = request("en");
+    let e = engine(&["en"], "en");
+    let arrival = e.answer("3 days ago", &r).parsed.unwrap().text;
+    let departure = e.answer("London now", &r).parsed.unwrap().text;
+    for text in ["London now to 3 days ago", "now in London to 3 days ago"] {
+        let a = e.answer(text, &r);
+        assert_eq!(a.parsed.unwrap().text, format!("{arrival} − ({departure})"));
+    }
+    let shifted = e.answer("from 2 weeks ago 3 hours", &r);
+    assert!(
+        shifted
+            .parsed
+            .unwrap()
+            .text
+            .ends_with(" − 2 weeks + 3 hours")
+    );
+    let am = engine(&["am"], "en");
+    let d = am.answer("ከሁለት ሳምንት በፊት 3 ሰዓት", &r);
+    assert!(d.parsed.unwrap().text.ends_with(" − 2 weeks + 3 hours"));
+    for text in [
+        "ለንደን ውስጥ ስንት ሰዓት ነው ከ3 ቀን በፊት",
+        "ለንደን ስንት ሰዓት ነው በ3 ቀን ውስጥ",
+        "ስንት ሰዓት ነው በዱባይ ከሁለት ሳምንት በፊት",
+    ] {
+        let a = am.answer(text, &r);
+        assert!(
+            a.parsed.as_ref().is_some_and(|p| p.text.contains(" − (")),
+            "{text} {:?} {:?}",
+            a.error,
+            a.parsed
+        );
+    }
+}
+
+#[test]
+fn a_place_after_an_elapsed_clock_applies_to_the_relative_moment() {
+    let r = request("en");
+    let e = engine(&["en"], "en");
+    let expected = e
+        .answer("in 2 days 15:00 in Tokyo", &r)
+        .parsed
+        .unwrap()
+        .text;
+    assert!(expected.ends_with(" + (2 days + 15 hours) → Tokyo"));
+    for text in ["in 2 days 15:00 Tokyo", "in 2 days 15:00 Tokyo time"] {
+        assert_eq!(e.answer(text, &r).parsed.unwrap().text, expected);
+    }
+    let ar = engine(&["ar"], "en");
+    assert_eq!(
+        ar.answer("بعد يومين 15:00 بتوقيت طوكيو", &r)
+            .parsed
+            .unwrap()
+            .text,
+        expected
+    );
+    assert_eq!(
+        e.answer("in 2 days 3 pm in Tokyo", &r)
+            .error
+            .unwrap()
+            .reason,
+        Reason::MissingOperator
+    );
+}
+
+#[test]
 fn a_numbered_days_ordinal_is_not_another_languages_year_unit() {
     for code in ["id", "ms", "vi"] {
         for active in [["en", code], [code, "en"]] {

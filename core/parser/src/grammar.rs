@@ -506,6 +506,19 @@ impl<'a> Reader<'a> {
                 left = self.temporal_relation(left)?;
                 continue;
             }
+            if min <= CONVERSION && left.moment() && self.relative_endpoint(0) {
+                self.step();
+                let right = self.expression(SUM)?;
+                left = self.range(left, right)?;
+                continue;
+            }
+            if self.range_start
+                && left.moment()
+                && matches!(left.node.kind, Expr::Binary(..))
+                && w.token.value().is_some()
+            {
+                break;
+            }
             if min <= JOIN
                 && left.kind() == Kind::Date
                 && let Some(time) = self.leading_clock(true).map_err(|mut err| {
@@ -1461,6 +1474,9 @@ impl<'a> Reader<'a> {
     // A word operating on a complete sum can use its converted
     // result. Ordinary product signs require explicit grouping.
     fn end_of_conversion(&mut self) -> Result<()> {
+        if self.relative_endpoint(0) {
+            return Ok(());
+        }
         if self.has(|r| matches!(r, WholeSums)) {
             self.penalty = self.penalty.saturating_add(15_000);
             return Ok(());
