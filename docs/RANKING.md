@@ -4,7 +4,7 @@ Every choice (what a word means, its menu, several readings of a target, the uni
 
 **score = (start + uses) × hints**, with **start = 3 / (1 + place)**: 3, 1.5, 1, 0.75, 0.6 … and 0 without a place.
 
-*Start* is what people usually mean, as if this user had done it a little already; *uses* is what this user does; *hints* is what this query says. Nothing else ranks. The code is `Score` in `:parser:core`. It names no unit, currency, language or dimension: what is special stands in the data files, and whatever needs a name is a special case.
+*Start* is what people usually mean, as if this user had done it a little already; *uses* is what this user does; *hints* is what this query says. Nothing else ranks. The function `score` lives in `core/parser/src/data.rs`. It names no unit, currency, language or dimension: what is special stands in the data files, and whatever needs a name is a special case.
 
 ## 1. Inputs
 
@@ -53,7 +53,7 @@ In the sentence a meaning costs 100 for each time that the best one is twice as 
 | its number only has another decimal point than one that is already there: the written one, or that of an answer before it | × 1/8 |
 | readable: nothing between 1 and 3,400, and outside of that min(x, 3400/x)¹⁴; x is the number, for a set that of its largest part | × 0 … 1 |
 
-The number of a unit whose rate changes, or of a dimension with scales that have different zeros, says nothing about the unit: money and temperatures have neither of the last two hints. That is a property of the data (`Form.hasFreeRatio`), and `Form.hasFixedRatioTo`. Where nobody knows the system of the old unit, nothing is halved. The number of an angle says nothing either if the query names no unit of angles: people have one unit for angles, so `asin(1)` and `asin(0.5)` are in the same one.
+The number of a unit whose rate changes, or of a dimension with scales that have different zeros, says nothing about the unit: money and temperatures have neither of the last two hints. The catalog supplies these properties to `core/converter/src/ranking.rs`. Where nobody knows the system of the old unit, nothing is halved. The number of an angle says nothing either if the query names no unit of angles: people have one unit for angles, so `asin(1)` and `asin(0.5)` are in the same one.
 
 Units that only move the decimal point of each other, such as USD/L and USD/m³, are one choice. When one of them is the best of all, the place is that of the group, and it goes to the member with the highest score if the number counts with the power 3 instead of 14: 0.79 USD/L, and not 792 USD/m³. The others then have the hint for the decimal point.
 
