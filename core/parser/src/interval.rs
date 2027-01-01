@@ -59,6 +59,62 @@ impl Reader<'_> {
         };
         self.moment_operation(Operator::Subtract, end, reference)
     }
+    pub fn starts_temporal_relation(&self, left: &Value) -> bool {
+        if left.kind() == Kind::Date
+            && self.has(|p| matches!(p, RelativePrefix(_)))
+            && self
+                .get(1)
+                .is_some_and(|w| w.token.value().is_some() || w.alt.number_word().is_some())
+            && self.get(2).is_some_and(|w| w.alt.unit.is_some())
+        {
+            return true;
+        }
+
+        self.has(|p| matches!(p, RangeStartSuffix))
+            && self.get(1).is_some()
+            && (left.moment()
+                || left.plain()
+                    && self
+                        .words
+                        .iter()
+                        .skip(self.at)
+                        .any(|w| w.alt.has(|p| matches!(p, RangeEndSuffix))))
+    }
+    pub fn temporal_relation(&mut self, left: Value) -> Result<Value> {
+        let past = self.has(|p| matches!(p, RelativePrefix(false)));
+        self.step();
+        let amount = self.expression(JOIN)?;
+        if left.kind() == Kind::Date
+            && amount.kind() == Kind::Time
+            && !self.has(|p| matches!(p, RangeEndSuffix))
+        {
+            return self.combine_moment(left, amount);
+        }
+        if amount.moment() || amount.plain() {
+            if self.has(|p| matches!(p, RangeEndSuffix)) {
+                self.step();
+            }
+            self.penalty = self.penalty.saturating_sub(4500);
+            return self.range(left, amount);
+        }
+        if self.has(|p| matches!(p, RangeEndSuffix)) {
+            self.step();
+            return self.range(left, amount);
+        }
+        let before = past || self.has(|p| matches!(p, RelativeSuffix(false)));
+        if self.has(|p| matches!(p, RelativeSuffix(_))) {
+            self.step();
+        }
+        self.binary(
+            if before {
+                Operator::Subtract
+            } else {
+                Operator::Add
+            },
+            left,
+            amount,
+        )
+    }
     pub fn is_interval(&self, left: &Value) -> bool {
         self.has(|p| matches!(p, RangeMiddle))
             && (left.moment() || left.plain())

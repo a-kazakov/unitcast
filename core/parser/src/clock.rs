@@ -1,5 +1,5 @@
 //! A colon can join fields of a clock reading or of a duration.
-use crate::{algebra::*, grammar::Reader, search::Result, *};
+use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
 use Production::*;
 use jiff::civil::Time;
 use std::ops::Add;
@@ -129,16 +129,135 @@ impl Reader<'_> {
     /// A written clock prefix also serves as a relation in many languages.
     /// Try its clock reading before taking an operator or the end of a range.
     pub fn leading_clock(&mut self) -> Result<Option<Value>> {
-        if self.default(|p| matches!(p, Calendar))
-            && self.has(|p| matches!(p, Meridiem(_) | ClockPrefix | Night))
+        if !self.default(|p| matches!(p, Calendar)) {
+            return Ok(None);
+        }
+        if self.has(|p| matches!(p, LeadingRate | ClockPrefix))
+            && self.get(1).is_some_and(|w| {
+                w.alt.has(|p| matches!(p, WeekdayShift(_) | WeekOffset(_)))
+                    || w.alt.uses.iter().any(|s| matches!(s, Sense::Weekday(_)))
+            })
         {
+            let start = self.span();
+            let at = self.at;
+            self.step();
+            if let Some(mut day) = self.calendar()? {
+                day.node.span = self.from(start);
+                return Ok(Some(day));
+            }
+            self.at = at;
+        }
+        if self.at == 0
+            && self.has(|r| matches!(r, CurrentMoment | ZoneFirst))
+            && (self.get(1).is_some_and(|w| w.alt.zone.is_some())
+                || self
+                    .get(1)
+                    .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target | ZoneFirst)))
+                    && self.get(2).is_some_and(|w| w.alt.zone.is_some()))
+        {
+            let start = self.span();
+            let now = self.reference(start, false)?;
+            self.step();
+            if self.has(|r| matches!(r, Production::Target)) {
+                self.step();
+            }
+            let zone = self
+                .zone(false)?
+                .ok_or_else(|| self.failure(Reason::Syntax))?;
+            return self
+                .convert(now, crate::Target::Zone(zone), self.from(start))
+                .map(Some);
+        }
+        if self.has(|r| matches!(r, RelativePrefix(_)))
+            && self.get(2).is_some_and(|w| w.alt.unit.is_some())
+        {
+            return Ok(None);
+        }
+        if self.has(|p| matches!(p, LeadingRate))
+            && !self.has(|p| matches!(p, ClockPrefix | RangeMiddle))
+        {
+            let start = self.span();
+            let at = self.at;
+            self.step();
+            if let Some(mut day) = self.calendar()? {
+                day.node.span = self.from(start);
+                return Ok(Some(day));
+            }
+            if let Some(mut t) = self.clock_value(false)?
+                && t.kind() == Kind::Time
+            {
+                t.node.span = self.from(start);
+                return Ok(Some(t));
+            }
+            self.at = at;
+        }
+        if self.has(|p| matches!(p, Meridiem(_) | ClockPrefix | Night)) {
             self.clock_value(false)
         } else {
             Ok(None)
         }
     }
+    fn minutes_after_hour(&mut self, marked: bool, part: bool) -> Option<i32> {
+        if self.has(|r| matches!(r, PartSuffix))
+            && (marked
+                || part
+                || self
+                    .get(1)
+                    .is_some_and(|w| w.alt.has(|r| matches!(r, Meridiem(_) | Night))))
+        {
+            self.step();
+            return Some(30);
+        }
+        let minute = self.whole_at(0).filter(|m| marked && *m < 60)?;
+        let named = self
+            .get(1)
+            .is_some_and(|w| w.alt.has(|r| matches!(r, ClockMinute)));
+        if !named
+            && !self
+                .token()
+                .is_some_and(|t| t.value().is_some() && t.text.len() == 2)
+        {
+            return None;
+        }
+        self.step();
+        if named {
+            self.step();
+        }
+        Some(minute)
+    }
+    // A relation followed by two named zones introduces the source. With
+    // only a single zone it usually introduces a conversion instead.
+    fn clock_zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
+        if self.has(|p| matches!(p, Production::Target))
+            && self.get(1).is_some_and(|w| w.alt.zone.is_some())
+            && self.get(2).is_some_and(|w| {
+                w.alt
+                    .has(|r| matches!(r, Production::Target | CurrentMoment | ZoneLast))
+                    || w.alt.zone.is_some()
+            })
+        {
+            self.step();
+            self.penalty = self.penalty.saturating_sub(5000);
+        }
+        if self.has(|r| matches!(r, ZoneFirst)) && self.get(1).is_some_and(|w| w.alt.zone.is_some())
+        {
+            self.penalty = self.penalty.saturating_sub(5000);
+        }
+
+        let zone = self.zone(iso)?;
+        if zone.is_some()
+            && self.has(|p| matches!(p, Production::Target))
+            && self
+                .get(1)
+                .is_some_and(|w| w.alt.has(|r| matches!(r, CurrentMoment)))
+        {
+            self.step();
+        }
+
+        Ok(zone)
+    }
     pub fn clock_value(&mut self, iso: bool) -> Result<Option<Value>> {
-        let Some(word) = self.word() else {
+        if self.word().is_none() {
             return Ok(None);
         };
         let start = self.span();
@@ -160,11 +279,11 @@ impl Reader<'_> {
         let mut fixed = false;
         let mut colon = false;
         let leading_zero = self.token().is_some_and(|t| t.text.starts_with('0'));
-        let mut hour = if let Some((role, n)) = word
-            .alt
-            .roles()
-            .find(|(p, _)| matches!(p, ClockHour(_) | HalfClock))
-        {
+        let mut hour = if let Some((role, n)) = self.word().and_then(|w| {
+            w.alt
+                .roles()
+                .find(|(p, _)| matches!(p, ClockHour(_) | HalfClock))
+        }) {
             self.step();
             fixed = true;
             if let ClockHour(n) = role {
@@ -197,70 +316,75 @@ impl Reader<'_> {
             self.at = saved;
             return Ok(None);
         };
+        if !colon
+            && !fixed
+            && self.has(|r| matches!(r, ClockSuffix))
+            && self.has(|r| matches!(r, Ordinal))
+            && self.get(1).is_some_and(|w| w.token.value().is_some())
+            && self
+                .get(2)
+                .is_some_and(|w| w.alt.has(|r| matches!(r, Percentage)))
+        {
+            self.at = saved;
+            return Ok(None);
+        }
         let suffix = self
             .word()
             .and_then(|w| w.alt.roles().find(|(p, _)| matches!(p, ClockSuffix)));
         if suffix.is_some() {
             self.step()
         }
-        if !fixed
-            && !colon
-            && prefix.is_none()
-            && suffix.is_none()
-            && before.is_none()
+        let marked = suffix.is_some() || prefix.is_some();
+        if !colon
+            && !fixed
+            && let Some(m) = self.minutes_after_hour(marked, before.is_some())
+        {
+            minute = m;
+        }
+        if before.is_none()
             && !night
-            && !self.has(|r| matches!(r, Meridiem(_) | Night))
+            && let Some(mark) = self.clock_mark()
         {
-            self.at = saved;
-            return Ok(None);
-        }
-        if suffix.is_some() && self.has(|r| matches!(r, PartSuffix)) {
-            self.step();
-            minute = 30
-        }
-        if suffix.is_some()
-            && self
-                .get(1)
-                .is_some_and(|w| w.alt.has(|r| matches!(r, ClockMinute)))
-            && let Some(m) = self.whole_at(0)
-        {
-            self.step();
-            self.step();
-            minute = m
-        }
-        let shift = prefix.or(suffix).and_then(|(_, n)| n).unwrap_or_default();
-        if shift != 0 && hour <= 12 && (!colon || !leading_zero) {
-            hour = hour.saturating_add(shift).rem_euclid(24)
-        }
-        if let Some(mark) = self.clock_mark() {
             before = Some(mark);
             self.step()
         }
-        if night || self.has(|r| matches!(r, Night)) {
-            if !night {
-                self.step();
+        let night = if !night && before.is_none() && self.has(|r| matches!(r, Night)) {
+            self.step();
+            true
+        } else {
+            night
+        };
+        if !fixed && !colon && !marked && before.is_none() && !night {
+            self.at = saved;
+            return Ok(None);
+        }
+        let shift = suffix
+            .and_then(|(_, n)| n)
+            .or_else(|| prefix.and_then(|(_, n)| n))
+            .unwrap_or_default();
+        if shift != 0 && (1..=12).contains(&hour) && !leading_zero && !fixed {
+            hour = if before.is_some() || night {
+                hour.saturating_add(shift)
+                    .saturating_sub(1)
+                    .rem_euclid(12)
+                    .saturating_add(1)
+            } else {
+                hour.rem_euclid(12).saturating_add(shift).rem_euclid(24)
             }
-            before = Some(!(6..12).contains(&hour))
+        }
+        if night {
+            before = Some(hour.rem_euclid(12) < 6);
         }
         if let Some(am) = before {
-            if am && hour == 12 {
-                hour = 0
-            } else if !am && hour < 12 && hour != 0 {
-                hour = hour.saturating_add(12)
-            } else if am && hour > 12 || !am && hour == 0 {
+            let full = hour.rem_euclid(12).saturating_add(if am { 0 } else { 12 });
+            if full != hour && !(1..=12).contains(&hour) {
                 return Err(error(Reason::InvalidNumber, self.from(start)));
             }
+            hour = full;
         }
-        if self.has(|p| matches!(p, Production::Target))
-            && self.get(1).is_some_and(|w| w.alt.zone.is_some())
-            && self
-                .get(2)
-                .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target)))
-        {
-            self.step()
-        }
+
         let day_adjacent = previous_day(self, saved);
-        let zone = self.zone(iso || day_adjacent)?;
+        let zone = self.clock_zone(iso || day_adjacent)?;
         let span = self.from(start);
         let previous = saved.checked_sub(1).and_then(|i| self.words.get(i));
         let open = colon
@@ -311,12 +435,12 @@ impl Reader<'_> {
         let per = slash
             && !self.has(|p| matches!(p, Production::Target))
             && self.get(1).is_some_and(|w| w.alt.unit.is_some());
-        let target = !self
-            .get(2)
-            .is_some_and(|w| w.alt.has(|p| matches!(p, RangeEndSuffix)))
-            && (self.has(|r| matches!(r, TargetForm))
-                || self.has(|r| matches!(r, Production::Target))
-                    && self.get(1).is_some_and(|w| w.alt.unit.is_some()));
+        let target = !(1..=2).any(|i| {
+            self.get(i)
+                .is_some_and(|w| w.alt.has(|p| matches!(p, RangeEndSuffix)))
+        }) && (self.has(|r| matches!(r, TargetForm))
+            || self.has(|r| matches!(r, Production::Target))
+                && self.get(1).is_some_and(|w| w.alt.unit.is_some()));
         let start_duration = previous.is_some_and(|w| {
             matches!(w.token.text.as_str(), "*" | "/" | "+")
                 || w.alt.has(|p| matches!(p, Lasting))
@@ -359,7 +483,11 @@ impl Reader<'_> {
         }
         let time = clock(hour, minute, second).ok_or_else(|| error(Reason::InvalidNumber, span))?;
         let mut value = Value::new(Expr::Time(time, zone), span, Shape::of(Kind::Time));
-        value.shifted = shift != 0;
+        if prefix.is_some() && (colon || shift != 0) {
+            self.penalty = self.penalty.saturating_sub(2100);
+        }
+        value.shifted = (1..12).contains(&shift);
+
         value.explicit_half = before.is_some();
         Ok(Some(value))
     }

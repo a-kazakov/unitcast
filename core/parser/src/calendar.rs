@@ -246,11 +246,21 @@ impl Reader<'_> {
         }
         let (month, day) = if let Some(m) = self.month(0) {
             self.step();
-            let d = self
-                .calendar_digits(0, 1..=2)
-                .ok_or_else(|| error(Reason::Syntax, start))?;
+            let Some(d) = self.calendar_digits(0, 1..=2) else {
+                self.at = saved;
+                return if first.alt.number_word().is_some() {
+                    Ok(None)
+                } else {
+                    Err(error(Reason::Syntax, start))
+                };
+            };
             self.step();
-            if self.date_mark(|r| matches!(r, Ordinal)) || self.is(".") {
+            if self.date_mark(|r| matches!(r, Ordinal))
+                || self.is(".")
+                || year.is_some()
+                    && self.has(|r| matches!(r, Ordinal))
+                    && self.token().is_some_and(|t| t.text.ends_with('.'))
+            {
                 self.step()
             }
             (m, d)

@@ -40,12 +40,28 @@ impl Reader<'_> {
             return Ok(None);
         };
         let start = self.span();
-        if self.has(|p| matches!(p, RangeEnd)) {
+        if self.has(|p| matches!(p, WeekOffset(_) | WeekdayShift(_)))
+            && let Some(day) = self.calendar()?
+        {
+            return Ok(Some(day));
+        }
+        let relative = self.has(|p| matches!(p, RelativePrefix(_)))
+            && self.get(1).is_some_and(|w| {
+                w.token.value().is_some() || w.alt.number_word().is_some() || w.alt.unit.is_some()
+            });
+        if !relative && self.has(|p| matches!(p, RangeEnd)) {
             self.step();
             let value = self.expression(SUM)?;
             return self.remaining(value, start).map(Some);
         }
-        if self.has(|p| matches!(p, RangeStart)) {
+        if (!relative
+            || self
+                .words
+                .iter()
+                .skip(self.at)
+                .any(|w| w.alt.has(|p| matches!(p, RangeMiddle))))
+            && self.has(|p| matches!(p, RangeStart))
+        {
             self.step();
             self.range_start = true;
             let left = self.expression(SUM)?;
@@ -54,9 +70,17 @@ impl Reader<'_> {
                 let amount = self.expression(SUM)?;
                 return self.binary(Operator::Add, left, amount).map(Some);
             }
+            // A single opening may also start an unpaired range.
+            let paired = word.alt.has(|r| matches!(r, PairedRange));
+            let ordinary = word
+                .alt
+                .roles()
+                .filter(|(r, _)| matches!(r, RangeStart))
+                .count()
+                > 1;
             if self.word().is_some()
-                && word.alt.has(|r| matches!(r, PairedRange))
-                    != self.has(|r| matches!(r, PairedRange))
+                && self.has(|r| matches!(r, PairedRange)) != paired
+                && !ordinary
             {
                 return Err(error(Reason::Syntax, start));
             }
@@ -71,7 +95,7 @@ impl Reader<'_> {
             result.node.span = self.from(start);
             return Ok(Some(result));
         }
-        if self.has(|p| matches!(p, CurrentMoment)) {
+        if !relative && self.has(|p| matches!(p, CurrentMoment)) {
             self.step();
             return self.reference(start, false).map(Some);
         }
@@ -106,9 +130,7 @@ impl Reader<'_> {
         }
         if let Some(zone) = word.alt.zone.clone() {
             self.step();
-            if self.has(|p| matches!(p, CurrentMoment))
-                || self.has(|p| matches!(p, ZoneLast)) && self.get(1).is_none()
-            {
+            if self.has(|p| matches!(p, CurrentMoment | ZoneLast)) && self.get(1).is_none() {
                 self.step();
                 let now = self.reference(self.previous(), false)?;
                 return self
@@ -121,16 +143,112 @@ impl Reader<'_> {
             if let Some(mut v) = self.clock_value(false)?
                 && let Expr::Time(_, ref mut place) = v.node.kind
             {
-                *place = Some(zone);
+                if let Some(target) = place.replace(zone) {
+                    if self.has(|r| matches!(r, CurrentMoment)) {
+                        self.step();
+                    }
+                    v.node.span = target
+                        .source
+                        .and_then(|s| {
+                            self.words
+                                .iter()
+                                .take(self.at)
+                                .rev()
+                                .find(|w| w.token.span.end <= s.start)
+                        })
+                        .map_or(self.from(start), |w| start.union(w.token.span));
+
+                    return self
+                        .convert(v, crate::Target::Zone(target), self.from(start))
+                        .map(Some);
+                }
+
                 v.node.span = self.from(start);
                 return Ok(Some(v));
             }
             return Err(error(Reason::UnknownWord, start));
         }
+        if self.at == 0
+            && let Some(value) = self.inflected_duration()?
+        {
+            return Ok(Some(value));
+        }
         if let Some(day) = self.calendar()? {
             return Ok(Some(day));
         }
         self.clock_value(false)
+    }
+    // An inflected time unit can serve as a denominator after a quantity,
+    // or express an interval from now after a bare number.
+    fn inflected_duration(&mut self) -> Result<Option<Value>> {
+        let Some(number) = self.token().and_then(Token::value) else {
+            return Ok(None);
+        };
+        let Some(word) = self.get(1) else {
+            return Ok(None);
+        };
+        let Some(entry) = word
+            .alt
+            .unit
+            .and_then(|i| self.parser.data.spellings.get(i))
+        else {
+            return Ok(None);
+        };
+        let [(id, -1)] = entry.reading.factors.as_slice() else {
+            return Ok(None);
+        };
+        let units = &self.parser.data.units;
+        if !units
+            .get(id)
+            .zip(units.get(&self.parser.data.clock))
+            .is_some_and(|(a, b)| a.dimension == b.dimension)
+        {
+            return Ok(None);
+        }
+        let suffix = self.get(2).and_then(|w| {
+            w.alt.roles().find_map(|(p, _)| {
+                if let RelativeSuffix(after) = p {
+                    Some(after)
+                } else {
+                    None
+                }
+            })
+        });
+        let ending = || {
+            word.token
+                .text
+                .char_indices()
+                .rev()
+                .take(16)
+                .filter(|(i, _)| *i > 0)
+                .find_map(|(idx, _)| {
+                    let end = word.token.text.get(idx..)?;
+                    let key = folded_key(&format!("_{end}"));
+                    self.parser
+                        .words
+                        .get(&key)?
+                        .iter()
+                        .find_map(|w| match w.sense {
+                            crate::lexicon::Sense::Role(RelativeSuffix(after), _) => Some(after),
+                            _ => None,
+                        })
+                })
+        };
+        let Some(after) = suffix.or_else(ending) else {
+            return Ok(None);
+        };
+        let amount = self.attach(
+            Value::number(number.clone(), self.span()),
+            self.spelled(entry, word.token.span, -1),
+            entry.part,
+            &entry.reading.count,
+        )?;
+        self.step();
+        self.step();
+        if suffix.is_some() {
+            self.step();
+        }
+        self.relative(amount, self.previous(), after).map(Some)
     }
     pub fn resolve_time(&self, mut value: Value) -> Result<Value> {
         if let Expr::Time(time, zone) = &value.node.kind {
@@ -161,11 +279,15 @@ impl Reader<'_> {
         result.year_inferred = left.year_inferred;
         Ok(result)
     }
-    pub fn relative(&mut self, value: Value, span: Span, after: bool) -> Result<Value> {
+    pub fn relative(&mut self, mut value: Value, span: Span, after: bool) -> Result<Value> {
         if value.moment() {
             return Err(incompatible(value.span().union(span)));
         }
+        // The relation calls for an amount, even if the name of its unit
+        // can also introduce an hour on a shifted clock.
+        value.shifted = false;
         let reference = self.reference(span, value.whole_day)?;
+
         self.moment_operation(
             if after {
                 Operator::Add
@@ -185,6 +307,20 @@ impl Reader<'_> {
             .roles()
             .find(|(r, _)| matches!(r, RelativeSuffix(_)))
         {
+            if self.word().is_some()
+                && word.alt.has(|r| matches!(r, Infix(..)))
+                && let Some(day) = self.calendar()?
+            {
+                return self.moment_operation(
+                    if after {
+                        Operator::Add
+                    } else {
+                        Operator::Subtract
+                    },
+                    day,
+                    value,
+                );
+            }
             return self.relative(value, span, after);
         }
         if word.alt.has(|r| matches!(r, RangeEndSuffix)) && value.moment() {
