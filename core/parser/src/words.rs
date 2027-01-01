@@ -1575,6 +1575,26 @@ impl Parser {
 // product before searching the actual alternatives for joins and targets.
 fn disambiguate_connectors(terms: &mut [Term]) {
     use Production::*;
+    // With a single repeated spelling, alternate conversion words
+    // and targets. A final unpaired name repeats the last target.
+    if let Some(first) = terms.first()
+        && terms.len() > 2
+        && terms.iter().all(|term| {
+            term.token.text == first.token.text
+                && term.options.iter().any(|o| o.unit.is_some())
+                && term.options.iter().any(|o| o.has(|p| matches!(p, Target)))
+        })
+    {
+        let last = terms.len().saturating_sub(1);
+        for (i, term) in terms.iter_mut().enumerate() {
+            if i % 2 == 1 && i < last {
+                term.options.retain(|o| o.has(|p| matches!(p, Target)));
+            } else {
+                term.options.retain(|o| o.unit.is_some());
+            }
+        }
+        return;
+    }
     for position in 1..terms.len() {
         let Some([prior, current, next, following @ ..]) =
             terms.get_mut(position.saturating_sub(1)..)

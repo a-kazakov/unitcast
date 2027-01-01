@@ -529,6 +529,11 @@ impl<'a> Reader<'a> {
                         .map(|f| (&f.id, f.exponent))
                         .eq(next.iter().map(|f| (&f.id, f.exponent)))
                 {
+                    if marker && let Some(first) = list.first_mut() {
+                        for (unit, repeated) in first.iter_mut().zip(&next) {
+                            unit.span = unit.span.union(repeated.span);
+                        }
+                    }
                     continue;
                 }
                 if shape.point

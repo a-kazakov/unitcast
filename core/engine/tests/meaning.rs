@@ -402,3 +402,19 @@ fn api_limits_are_reported_in_utf16() {
     assert_eq!(error.reason, Reason::TooComplex);
     assert_eq!(error.span.end, 20_002);
 }
+
+#[test]
+fn repeated_targets_retain_the_explicit_conversions() {
+    let w = World::new(&["en", "ko", "de"]);
+    let tree = w.parse(&repeated("in", 120, " ")).unwrap().tree;
+    let line = w.p.print(&tree, &w.r.locale, &w.shown);
+    assert_eq!(line.text, "1 inch".to_owned() + &" → inches".repeat(59));
+    assert_eq!(line.segments[2].source, unitcast::Span { start: 6, end: 8 });
+    assert_eq!(
+        line.segments.last().unwrap().source,
+        unitcast::Span {
+            start: 354,
+            end: 359
+        }
+    );
+}
