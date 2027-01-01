@@ -143,6 +143,27 @@ impl Reader<'_> {
         {
             left = self.resolve_time(left)?;
             right = self.tomorrow(right)?
+        } else if let (Expr::Time(_, from), Expr::Time(time, to)) =
+            (&left.node.kind, &right.node.kind)
+            && (from.is_some() || to.is_some())
+        {
+            // At the start of the range the destination may already have
+            // changed dates. Keep its local clock through an offset change.
+            left = self.resolve_time(left)?;
+            let start = self.instant(&left)?;
+            let place = to.clone().unwrap_or_else(|| self.home());
+            let zone = self
+                .query
+                .zones
+                .resolve(&place.id)
+                .ok_or_else(|| incompatible(span))?;
+            let local = start.to_zoned(zone.clone()).date().to_datetime(*time);
+            let end = local.to_zoned(zone).map_err(|_| incompatible(span))?;
+            right.node.kind = Expr::Moment(local, place);
+            right.shape.kind = Kind::Moment;
+            if end.timestamp() < start {
+                right = self.tomorrow(right)?;
+            }
         }
         // Compare instants across zones, then advance the local date
         // so a change of offset preserves the written ending time.
