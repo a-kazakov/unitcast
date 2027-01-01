@@ -1,11 +1,5 @@
 //! A colon can join fields of a clock reading or of a duration.
-use crate::{
-    algebra::*,
-    grammar::{ClockUse, Reader},
-    lexicon::Sense,
-    search::Result,
-    *,
-};
+use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
 use Production::*;
 use jiff::civil::Time;
 use std::ops::Add;
@@ -342,25 +336,8 @@ impl Reader<'_> {
         }
         self.zone(iso)
     }
-    // In a countdown or a shift, a suffixed place names the clock's
-    // source. A terminal request for a single zone is a conversion.
-    pub(super) fn suffixed_zone(&self) -> bool {
-        self.words
-            .get(..self.at)
-            .and_then(|words| words.iter().rev().find(|w| w.token.text != ")"))
-            .is_some_and(|w| w.alt.has(|p| matches!(p, ZoneLast)))
-    }
-    fn zoned_operand(&self) -> bool {
-        self.suffixed_zone()
-            && match self.clock_use {
-                ClockUse::Countdown => true,
-                ClockUse::Interval => false,
-                ClockUse::Standalone => matches!(
-                    self.operator_at_offset(0),
-                    Some(Operator::Add | Operator::Subtract)
-                ),
-            }
-    }
+    // A relation followed by two named zones introduces the source. With
+    // only a single zone it usually introduces a conversion instead.
     pub(super) fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
         let saved = (self.at, self.penalty);
         let introduced = self.has(|p| matches!(p, Production::Target)) && self.zone_follows();
@@ -372,12 +349,11 @@ impl Reader<'_> {
             // Read the complete name, including a possible numeric offset,
             // before deciding whether a second place follows.
             let source = zone.is_some()
-                && (self.zoned_operand()
-                    || self.word().is_some_and(|w| {
-                        w.alt
-                            .has(|p| matches!(p, Production::Target | CurrentMoment))
-                            || w.alt.zone.is_some()
-                    }));
+                && self.word().is_some_and(|w| {
+                    w.alt
+                        .has(|p| matches!(p, Production::Target | CurrentMoment))
+                        || w.alt.zone.is_some()
+                });
             if source {
                 self.penalty = self.penalty.saturating_sub(crate::weights::EXPLICIT_ZONE);
             } else {

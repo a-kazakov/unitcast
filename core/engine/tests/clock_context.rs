@@ -4,37 +4,23 @@
 mod support;
 
 #[test]
-fn a_trailing_zone_marker_supplies_the_clock_source() {
-    let e = support::engine(&["en"], "en");
-    let r = support::request("en");
-    for (query, expected) in [
-        ("time until 3 pm in Tokyo time", "24 min"),
-        (
-            "3 pm in Tokyo time + 2 hours",
-            "December 30, 2026, 12:00 am Pacific",
-        ),
-        (
-            "3 pm in Tokyo time to New York",
-            "December 30, 2026, 1:00 am New York",
-        ),
+fn arithmetic_uses_the_completed_interval_from_the_current_moment() {
+    let reader = support::engine(&["en"], "en");
+    let mut r = support::request("en");
+    r.now = "2026-12-29T16:00:00Z".parse().unwrap();
+    for (text, expected) in [
+        ("now until 5 pm - 0:30 in hours", "8.5 h"),
+        ("now to 17:00 - 0:30 in hours", "8.5 h"),
+        ("now to 5 pm * $10/h", "90.00 USD"),
+        ("now to 5 pm / 2", "4.5 h"),
+        ("now to 5 pm + 10%", "9.9 h"),
     ] {
-        let a = e.answer(query, &r);
+        let answer = reader.answer(text, &r);
         assert_eq!(
-            a.answers.first().map(|row| row.text.as_str()),
+            answer.answers.first().map(|a| a.text.as_str()),
             Some(expected),
-            "{query} {:?}",
-            a.error
-        );
-        let parsed = a.parsed.unwrap();
-        assert_eq!(
-            parsed.segments.first().unwrap().source.text(query),
-            Some("3 pm in Tokyo time")
-        );
-        assert_eq!(
-            e.answer(&parsed.text, &r).answers,
-            a.answers,
-            "{}",
-            parsed.text
+            "{text}: {:?}",
+            answer.error
         );
     }
 }
@@ -172,77 +158,12 @@ fn a_rate_factor_is_not_a_shifted_hour_marker() {
 }
 
 #[test]
-fn an_adjustment_applies_to_the_wait_for_the_next_local_clock() {
-    let reader = support::engine(&["en"], "en");
-    let mut r = support::request("en");
-    for (now, expected) in [
-        ("2026-12-29T12:00:00Z", "20 h"),
-        ("2026-12-29T04:00:00Z", "4 h"),
-    ] {
-        r.now = now.parse().unwrap();
-        for query in [
-            "time until 3 pm in Tokyo time + 2 hours",
-            "time until 5 pm in Tokyo time",
-        ] {
-            let a = reader.answer(query, &r);
-            assert_eq!(
-                a.answers.first().map(|a| a.text.as_str()),
-                Some(expected),
-                "{query} {now}: {:?}",
-                a.error
-            );
-            let printed = a.parsed.unwrap().text;
-            assert_eq!(
-                reader
-                    .answer(&printed, &r)
-                    .answers
-                    .first()
-                    .map(|a| a.text.as_str()),
-                Some(expected),
-                "{printed}"
-            );
-        }
-    }
-}
-
-#[test]
 fn an_adjustment_to_a_date_belongs_to_the_endpoint() {
     let reader = support::engine(&["en"], "en");
     let mut r = support::request("en");
     r.now = "2026-12-29T04:00:00Z".parse().unwrap();
     let answer = reader.answer("time until tomorrow + 2 hours", &r);
     assert_eq!(answer.answers.first().map(|a| a.text.as_str()), Some("6 h"));
-}
-
-#[test]
-fn a_clock_adjusting_a_countdown_measures_elapsed_time() {
-    let reader = support::engine(&["en"], "en");
-    let mut r = support::request("en");
-    r.now = "2026-12-29T04:00:00Z".parse().unwrap();
-    for place in ["Tokyo time", "in Tokyo time"] {
-        for (sign, expected) in [("+", "150 min"), ("-", "90 min")] {
-            for duration in ["0:30", "30 min"] {
-                let text = format!("time until 3 pm {place} {sign} {duration}");
-                let answer = reader.answer(&text, &r);
-                assert_eq!(
-                    answer.answers.first().map(|a| a.text.as_str()),
-                    Some(expected),
-                    "{text}: {:?}",
-                    answer.error
-                );
-                let printed = answer.parsed.unwrap().text;
-                assert_eq!(
-                    reader
-                        .answer(&printed, &r)
-                        .answers
-                        .first()
-                        .map(|a| a.text.as_str()),
-                    Some(expected),
-                    "{printed}"
-                );
-            }
-        }
-    }
 }
 
 #[test]
@@ -259,37 +180,6 @@ fn a_named_start_keeps_the_endpoint_on_the_same_day() {
                 answer.answers.first().map(|a| a.text.as_str()),
                 Some("7.5 h"),
                 "{query} {now}: {:?}",
-                answer.error
-            );
-        }
-    }
-}
-
-#[test]
-fn an_explicit_current_moment_and_a_grouped_clock_keep_the_countdown() {
-    let reader = support::engine(&["en"], "en");
-    let mut r = support::request("en");
-    r.now = "2026-12-29T12:00:00Z".parse().unwrap();
-    for opening in [
-        "from now until",
-        "from now to",
-        "now until",
-        "now to",
-        "hours until",
-    ] {
-        for (endpoint, expected) in [
-            ("3 pm in Tokyo time", "18 h"),
-            ("3 pm in Tokyo time + 2 hours", "20 h"),
-            ("2 hours + 3 pm in Tokyo time", "20 h"),
-            ("(3 pm in Tokyo time) + 2 hours", "20 h"),
-            ("(3 pm in Tokyo time + 2 hours)", "20 h"),
-        ] {
-            let text = format!("{opening} {endpoint}");
-            let answer = reader.answer(&text, &r);
-            assert_eq!(
-                answer.answers.first().map(|a| a.text.as_str()),
-                Some(expected),
-                "{text}: {:?}",
                 answer.error
             );
         }

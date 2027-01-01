@@ -49,10 +49,6 @@ impl Reader<'_> {
     }
     pub fn remaining(&mut self, value: Value, span: Span) -> Result<Value> {
         let reference = self.reference(span, value.kind() == Kind::Date)?;
-        let end = self.next_occurrence(value, span)?;
-        self.moment_operation(Operator::Subtract, end, reference)
-    }
-    pub(super) fn next_occurrence(&self, value: Value, span: Span) -> Result<Value> {
         let clock = value.kind() == Kind::Time;
         let mut end = self.resolve_time(value)?;
         // Compare the instants after applying the destination's daylight
@@ -68,7 +64,7 @@ impl Reader<'_> {
                 end = self.tomorrow(end)?;
             }
         }
-        Ok(end)
+        self.moment_operation(Operator::Subtract, end, reference)
     }
     pub fn starts_temporal_relation(&self, left: &Value) -> bool {
         if left.kind() == Kind::Date

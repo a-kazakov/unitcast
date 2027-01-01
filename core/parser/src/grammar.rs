@@ -22,13 +22,6 @@ impl WordAt<'_> {
                 .any(|s| matches!(s, Sense::Operator(Operator::Multiply)))
     }
 }
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum ClockUse {
-    Standalone,
-    Countdown,
-    Interval,
-}
-
 pub(crate) struct Reader<'a> {
     pub parser: &'a Parser,
     pub query: &'a Query,
@@ -40,7 +33,6 @@ pub(crate) struct Reader<'a> {
     pub grouped: usize,
     pub as_exponent: bool,
     pub range_start: bool,
-    pub(super) clock_use: ClockUse,
     pub elapsed: bool,
     probing_rate: bool,
     pub alternate_scope: Option<usize>,
@@ -61,7 +53,6 @@ impl<'a> Reader<'a> {
             grouped: 0,
             as_exponent: false,
             range_start: false,
-            clock_use: ClockUse::Standalone,
             elapsed: false,
             probing_rate: false,
             alternate_scope: None,
@@ -667,17 +658,13 @@ impl<'a> Reader<'a> {
                 let paired = self.has(|r| matches!(r, PairedRange));
                 let end = self.has(|r| matches!(r, RangeEnd));
                 let mark = self.span();
-                let kind = self.range_kind(start);
                 self.step();
-                let endpoint = if kind == ClockUse::Interval
-                    && left.moment()
-                    && !self.has(|r| matches!(r, CurrentMoment))
-                {
+                let endpoint = if left.moment() && !self.has(|r| matches!(r, CurrentMoment)) {
                     JOIN
                 } else {
                     SUM
                 };
-                let right = self.range_endpoint(kind, endpoint)?;
+                let right = self.expression(endpoint)?;
                 if paired && left.kind() != right.kind() {
                     return Err(error(Reason::Syntax, mark));
                 }
@@ -721,9 +708,6 @@ impl<'a> Reader<'a> {
                 };
                 if precedence < min {
                     break;
-                }
-                if precedence == SUM {
-                    left = self.countdown_clock(left)?;
                 }
                 self.step();
                 if operator == Operator::Divide
@@ -783,9 +767,6 @@ impl<'a> Reader<'a> {
                     continue;
                 }
                 let mut rhs = self.expression(precedence.saturating_add(1))?;
-                if operator == Operator::Add {
-                    rhs = self.countdown_clock(rhs)?;
-                }
                 // A discount without its own price is the remaining
                 // percentage. A phrase with a price is already a sum.
                 if rhs.discount.is_some() && operator != Operator::Subtract {
