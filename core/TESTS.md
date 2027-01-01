@@ -1,8 +1,13 @@
 # Engine regression tests
 
-Run `cargo test --locked --workspace` here. These lists map the Kotlin suites to
-their current checks. The grammar tests use an invented catalog. Integration
-tests under `engine/tests` use the same text tables as the application.
+Run `cargo test --locked --workspace` here. The two largest sweeps then check a sample:
+`quotients_and_conversions_agree_with_signs` and `english_keeps_its_answers_beside_every_language`
+take every eighth case of a language, and start at a different one in each language.
+`UNITCAST_FULL_SWEEPS=1` checks every case in every language.
+
+These lists map the Kotlin suites to their current checks. The grammar tests use an invented
+catalog. Integration tests under `engine/tests` use the same text tables as the application. Their
+files are modules of one binary, `tests/all.rs`, except `meaning.rs`.
 
 - [Grammar and word rules](parser/TESTS.md)
 - [Tables and vocabulary](catalog/TESTS.md)
