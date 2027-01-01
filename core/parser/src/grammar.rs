@@ -614,7 +614,22 @@ impl<'a> Reader<'a> {
                     left = self.per_unit(left, list)?;
                     continue;
                 }
-                let rhs = self.expression(precedence.saturating_add(1))?;
+                let mut rhs = self.expression(precedence.saturating_add(1))?;
+                // After a duration instead of an opening time, a marked
+                // time unit measures the second term of the subtraction.
+                if operator == Operator::Subtract
+                    && !left.moment()
+                    && rhs.plain()
+                    && self.has(|p| matches!(p, TargetForm))
+                    && let Some(unit) = self.unit()
+                    && self.starts_with_duration(unit)
+                {
+                    let factors = self.spelled(unit, self.span(), 1);
+                    if self.parser.shape(&factors).dim == left.shape.dim {
+                        self.step();
+                        rhs = self.attach(rhs, factors, unit.part, &unit.reading.count)?;
+                    }
+                }
                 let span = left.span().union(self.previous());
                 let total = if operator == Operator::Multiply && (left.each || rhs.each) {
                     self.each_action(&left, &rhs, &self.facts(&left, &rhs), false)

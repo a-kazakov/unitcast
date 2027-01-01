@@ -131,6 +131,44 @@ fn weekday_phrases_and_spelled_years_are_not_relative_intervals() {
 }
 
 #[test]
+fn a_zone_suffix_wins_over_a_place_with_the_same_name() {
+    let mut r = request("en");
+    r.zone = "Europe/Berlin".into();
+    r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+    for active in [["en", "is"], ["is", "en"]] {
+        let e = engine(&active, "en");
+        let answer = e.answer("15:00 að íslenskum tíma", &r);
+        assert_eq!(answer.answers[0].text, "December 30, 2026, 4:00 pm Berlin");
+    }
+}
+
+#[test]
+fn a_city_on_zero_offset_in_winter_cannot_introduce_an_offset() {
+    let r = request("en");
+    for active in [["en", "hu"], ["hu", "en"]] {
+        let e = engine(&active, "en");
+        let answer = e.answer("3pm London-5h", &r);
+        assert_eq!(
+            answer.parsed.unwrap().text,
+            "December 30, 2026, 3:00 pm London, United Kingdom − 5 hours"
+        );
+        assert_eq!(answer.answers[0].text, "December 30, 2026, 2:00 am Pacific");
+    }
+    let e = engine(&["en"], "en");
+    for zone in ["UTC", "GMT"] {
+        let answer = e.answer(&format!("3pm {zone}-5"), &r);
+        assert!(answer.parsed.unwrap().text.ends_with("UTC-05:00"), "{zone}");
+    }
+}
+
+#[test]
+fn a_duration_after_an_operator_is_not_part_of_the_preceding_date() {
+    let e = engine(&["en"], "en");
+    let answer = e.answer("a week from tomorrow + 25:00 - 1 h", &request("en"));
+    assert_eq!(answer.answers[0].text, "January 5, 2027, 11:25 pm Pacific");
+}
+
+#[test]
 fn timestamp_markers_never_enter_the_reading_menu() {
     let e = engine(&["en"], "en");
     let r = request("en");
@@ -605,6 +643,7 @@ fn today_has_a_separate_answer_for_each_city_with_the_same_name() {
 fn malformed_clocks_do_not_hide_known_places_or_endpoints() {
     for (code, text, clock) in [
         ("af", "van 34047:00 tot 17:30", "34047:00"),
+        ("hy", "39857:00-ից մինչև 17:30", "39857:00"),
         ("ky", "Москва убактысы менен 79155:00 Бишкекте", "79155:00"),
     ] {
         let e = engine(&[code], code);

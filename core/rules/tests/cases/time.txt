@@ -32,6 +32,8 @@ now in unix	Dudeka 29, 2026, 9:36 late home → unix
 2 * 1:30	2 × (1 zork + 30 zorklets)
 9 early + 1:30	Dudeka 29, 2026, 9:00 early home + (1 zork + 30 zorklets)
 25:00	25 zorklets
+17:30 12	MissingOperator: 12
+tomorrow + 25:00	Dudeka 30, 2026 + 25 zorklets
 1:30 wo zorklets	1 zork + 30 zorklets → zorklets
 1:30 zorkletone	1 zork + 30 zorklets → zorklets
 2 zorks 15 zorklets zorkletone	2 zorks + 15 zorklets → zorklets

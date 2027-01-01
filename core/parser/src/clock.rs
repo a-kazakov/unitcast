@@ -45,6 +45,7 @@ impl Reader<'_> {
         if initial.is_some() {
             self.step();
             if self.has(|p| matches!(p, ZoneLast)) {
+                self.penalty = self.penalty.saturating_sub(1);
                 self.step()
             }
         } else if iso && self.has(|p| matches!(p, ZeroOffset)) {
@@ -55,9 +56,25 @@ impl Reader<'_> {
         }
         if self.word().is_some_and(|w| !w.space)
             && (self.is("+") || self.is("-"))
+            && self
+                .get(1)
+                .is_some_and(|w| !w.space && w.token.text.len() <= 2)
             && let Some(hour) = self.whole_at(1)
             && self.get(2).is_none_or(|w| w.alt.unit.is_none())
         {
+            // A place on zero offset for part of the year still names a
+            // civil zone. Only a fixed zero reference introduces an offset.
+            if let Some(name) = &initial {
+                let now = self.query.now;
+                let universal = self.query.zones.resolve(&name.id).is_some_and(|zone| {
+                    zone.to_offset(now).seconds() == 0
+                        && zone.preceding(now).next().is_none()
+                        && zone.following(now).next().is_none()
+                });
+                if !universal {
+                    return Ok(initial);
+                }
+            }
             let sign = if self.is("-") { "-" } else { "+" };
             self.step();
             self.step();
@@ -126,7 +143,7 @@ impl Reader<'_> {
         }
         output.ok_or_else(|| incompatible(span))
     }
-    fn starts_with_duration(&self, unit: &UnitSpelling) -> bool {
+    pub fn starts_with_duration(&self, unit: &UnitSpelling) -> bool {
         let data = &self.parser.data;
         let Some((id, 1)) = unit.reading.factors.first() else {
             return false;
@@ -590,6 +607,13 @@ impl Reader<'_> {
             let mut fields = vec![integer(i64::from(hour)), integer(i64::from(minute))];
             fields.extend(seconds);
             let mut duration = self.duration(span, &fields, short)?;
+            // A bare part can complete one quantity, not a sum of fields.
+            if matches!(duration.node.kind, Expr::Binary(..))
+                && self.token().is_some_and(|t| t.value().is_some())
+                && self.get(1).is_none()
+            {
+                return Err(self.failure(Reason::MissingOperator));
+            }
             if per {
                 self.step();
                 let units = self.read_units(false, true)?;
@@ -625,6 +649,13 @@ impl Reader<'_> {
 }
 
 fn previous_day(reader: &Reader<'_>, saved: usize) -> bool {
+    if saved
+        .checked_sub(1)
+        .and_then(|i| reader.words.get(i))
+        .is_some_and(|w| matches!(w.token.text.as_str(), "+" | "-" | "*" | "/"))
+    {
+        return false;
+    }
     reader.words.iter().take(saved).rev().take(6).any(|w| {
         w.alt.has(|p| matches!(p, RelativeDay | TimeSeparator))
             || w.alt
