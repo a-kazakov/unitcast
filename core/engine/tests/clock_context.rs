@@ -65,3 +65,76 @@ fn a_romanian_interval_remains_a_duration_in_parentheses() {
         );
     }
 }
+
+#[test]
+fn a_date_supplies_context_for_a_clock_after_a_relation() {
+    let e = support::engine(&["en"], "en");
+    let r = support::request("en");
+    for (query, expected) in [
+        ("2027-01-01 at 17:00", "January 1, 2027, 5:00 pm Pacific"),
+        ("2027-01-01 17:00", "January 1, 2027, 5:00 pm Pacific"),
+        ("01/05/2027 at 12:30", "January 5, 2027, 12:30 pm Pacific"),
+        ("01/05/2027 12:30", "January 5, 2027, 12:30 pm Pacific"),
+        (
+            "January 5, 2027 at 12:30",
+            "January 5, 2027, 12:30 pm Pacific",
+        ),
+        (
+            "2027-01-01 at 17:00 in Tokyo",
+            "January 2, 2027, 10:00 am Tokyo",
+        ),
+    ] {
+        let a = e.answer(query, &r);
+        assert_eq!(
+            a.answers.first().map(|row| row.text.as_str()),
+            Some(expected),
+            "{query} {:?}",
+            a.error
+        );
+    }
+    assert!(e.answer("2027-01-01 at 25:00", &r).error.is_some());
+}
+
+#[test]
+fn elapsed_fields_can_form_a_sum_or_a_rate() {
+    let e = support::engine(&["en"], "en");
+    let r = support::request("en");
+    for (query, expected) in [
+        ("1:30 + 30 min in minutes", "120 min"),
+        ("(1:30 + 30 min) in minutes", "120 min"),
+        ("1:30 - 30 min in minutes", "60 min"),
+        ("1:30 divided by 2", "45 min"),
+        ("5 km per 0:30", "10 km/h"),
+        ("1:30 + 30 min", "December 29, 2026, 2:00 am Pacific"),
+    ] {
+        let a = e.answer(query, &r);
+        assert_eq!(
+            a.answers.first().map(|row| row.text.as_str()),
+            Some(expected),
+            "{query} {:?} {:?}",
+            a.error,
+            a.parsed
+        );
+    }
+}
+
+#[test]
+fn both_endpoints_of_an_unintroduced_range_can_name_their_zones() {
+    let e = support::engine(&["en"], "en");
+    let mut r = support::request("en");
+    r.now = "2026-12-29T16:00:00Z".parse().unwrap();
+    for (query, expected) in [
+        ("9 am in Eastern time to 5 pm in Eastern time", "8 h"),
+        ("from 9 am in Eastern time to 5 pm in Eastern time", "8 h"),
+        ("9 am in Eastern time to 5 pm in Pacific time", "11 h"),
+    ] {
+        let a = e.answer(query, &r);
+        assert_eq!(
+            a.answers.first().map(|row| row.text.as_str()),
+            Some(expected),
+            "{query} {:?} {:?}",
+            a.error,
+            a.parsed
+        );
+    }
+}
