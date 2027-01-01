@@ -382,7 +382,9 @@ impl<'a> Reader<'a> {
                 && left.kind() == Kind::Date
                 && let Some(time) = self.leading_clock(true).map_err(|mut err| {
                     if err.reason == Reason::InvalidNumber
-                        && w.alt.has(|r| matches!(r, ClockPrefix))
+                        && (w.token.value().is_some()
+                            || self
+                                .clock_role(w, |r| matches!(r, ClockPrefix | Meridiem(_) | Night)))
                     {
                         err.span = left.span().union(err.span);
                     }

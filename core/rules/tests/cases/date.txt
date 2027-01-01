@@ -33,6 +33,9 @@ Dua 29, 2027	InvalidNumber: Dua 29, 2027
 2027-02-28T25:00:00+01:00	InvalidNumber: 2027-02-28T25:00:00+01:00
 2027-02-28T10:00+19:00	InvalidNumber: 2027-02-28T10:00+19:00
 Primo 5 at 25:00	InvalidNumber: 25:00
+tomorrow 25:00	InvalidNumber: tomorrow 25:00
+Primo 5, 2027, 9:60	InvalidNumber: Primo 5, 2027, 9:60
+tomorrow horo 25:00	InvalidNumber: tomorrow horo 25:00
 Primo 5 - today	Primo 5, 2027 − Dudeka 29, 2026
 today + 3 zorks	Dudeka 29, 2026 + 3 zorks
 3 zorks + today	Dudeka 29, 2026 + 3 zorks

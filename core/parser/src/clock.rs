@@ -15,6 +15,26 @@ pub(crate) fn clock(hour: i32, minute: i32, second: i32) -> Option<Time> {
     .ok()
 }
 impl Reader<'_> {
+    // An ambiguous preposition can be tried as a rate or a target before
+    // its clock reading. Diagnose the full clock phrase in either case.
+    pub fn clock_role(
+        &self,
+        word: crate::grammar::WordAt<'_>,
+        role: fn(Production) -> bool,
+    ) -> bool {
+        word.alt.has(role)
+            || word.alt.multiple
+                && self
+                    .parser
+                    .words
+                    .get(&folded_key(&word.token.text))
+                    .is_some_and(|words| {
+                        words
+                            .iter()
+                            .any(|w| matches!(w.sense, Sense::Role(p, _) if role(p)))
+                    })
+    }
+
     pub fn zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
         let start = self.span();
         if self.has(|p| matches!(p, ZoneFirst)) && self.get(1).is_some_and(|w| w.alt.zone.is_some())
@@ -154,6 +174,12 @@ impl Reader<'_> {
     pub fn leading_clock(&mut self, following_day: bool) -> Result<Option<Value>> {
         if !self.default(|p| matches!(p, Calendar)) {
             return Ok(None);
+        }
+        if following_day
+            && self.token().is_some_and(|t| t.value().is_some())
+            && self.get(1).is_some_and(|w| w.token.text == ":")
+        {
+            return self.clock_value(true);
         }
         let standalone = self.at == 0 || following_day;
         if self.has(|p| matches!(p, ClockPrefix) || standalone && matches!(p, LeadingRate))
@@ -427,17 +453,26 @@ impl Reader<'_> {
         if night {
             before = Some(hour.rem_euclid(12) < 6);
         }
+        let mut invalid_half_day = false;
         if let Some(am) = before {
             let full = hour.rem_euclid(12).saturating_add(if am { 0 } else { 12 });
-            if full != hour && !(1..=12).contains(&hour) {
-                return Err(error(Reason::InvalidNumber, self.from(start)));
-            }
+            invalid_half_day = full != hour && !(1..=12).contains(&hour);
             hour = full;
         }
 
         let day_adjacent = previous_day(self, saved);
+        // A conversion or a second place is outside the clock literal.
+        // Keep it out of the diagnostic even if it identifies the source.
+        let literal = self.from(start);
+        let explicit_target = self.has(|r| matches!(r, Production::Target))
+            && !self.has(|r| matches!(r, ZoneFirst))
+            && self.get(1).is_some_and(|w| w.alt.zone.is_some());
         let zone = self.clock_zone(iso || day_adjacent)?;
         let span = self.from(start);
+        let clock_span = if explicit_target { literal } else { span };
+        if invalid_half_day {
+            return Err(error(Reason::InvalidNumber, clock_span));
+        }
         let previous = saved.checked_sub(1).and_then(|i| self.words.get(i));
         let open = colon
             && !iso
@@ -472,7 +507,7 @@ impl Reader<'_> {
                 if stated {
                     span.union(self.span())
                 } else {
-                    span
+                    clock_span
                 },
             ));
         }
@@ -551,7 +586,8 @@ impl Reader<'_> {
             }
             return Ok(Some(duration));
         }
-        let time = clock(hour, minute, second).ok_or_else(|| error(Reason::InvalidNumber, span))?;
+        let time =
+            clock(hour, minute, second).ok_or_else(|| error(Reason::InvalidNumber, clock_span))?;
         let mut value = Value::new(Expr::Time(time, zone), span, Shape::of(Kind::Time));
         let repeated_suffix = suffix.is_some()
             && colon
