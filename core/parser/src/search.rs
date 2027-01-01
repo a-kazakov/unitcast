@@ -264,6 +264,22 @@ impl Diagnosis {
         use Reason::*;
         let end = reader.words.last().map_or(0, |w| w.token.span.end);
         let mut complete = reader.at >= reader.words.len() || error.span.end >= end;
+        if error.reason == Syntax
+            && let Some((word, tail)) = reader
+                .words
+                .iter()
+                .enumerate()
+                .find(|(_, w)| w.token.span == error.span)
+                .map(|(index, w)| (w, reader.words.get(index.saturating_add(1))))
+            && tail.is_some_and(|t| t.token.value().is_some())
+            && word
+                .alt
+                .unit
+                .and_then(|i| reader.parser.data.spellings.get(i))
+                .is_some_and(|u| u.written_before)
+        {
+            error.reason = MissingOperator;
+        }
         if !complete
             && error.reason == IncompatibleUnits
             && let Some(next) = reader.word()
@@ -278,7 +294,17 @@ impl Diagnosis {
                     span: next.token.span,
                 };
                 complete = true;
-            } else if next.token.text == ")" || operator && next.token.text != "/" {
+            } else if next.token.text == ")" {
+                let mut balance = 0i32;
+                complete = reader.words.iter().all(|word| {
+                    match word.token.text.as_str() {
+                        "(" => balance = balance.saturating_add(1),
+                        ")" => balance = balance.saturating_sub(1),
+                        _ => {}
+                    }
+                    balance >= 0
+                }) && balance == 0;
+            } else if operator && next.token.text != "/" {
                 complete = true;
             }
         }
@@ -300,14 +326,15 @@ impl Diagnosis {
             };
         }
         let priority = match error.reason {
-            Incomplete if complete => 0,
-            InvalidNumber if complete => 1,
-            IncompatibleUnits if complete => 2,
-            MissingOperator if complete => 3,
-            TooComplex => 4,
+            InvalidNumber if complete => 0,
+            IncompatibleUnits if complete => 1,
+            Incomplete if complete => 2,
+            MissingOperator => 3,
+            TooComplex if complete => 4,
+            TooComplex => 6,
             _ => 5,
         };
-        let remaining = if priority == 5 {
+        let remaining = if priority == 5 || priority == 3 {
             end.saturating_sub(error.span.start)
         } else {
             0

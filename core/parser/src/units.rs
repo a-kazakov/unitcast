@@ -453,7 +453,7 @@ impl<'a> Reader<'a> {
                                 .is_some_and(|x| x.standard.is_some())
                     });
                     if repeats || variable {
-                        self.penalty = self.penalty.saturating_add(800)
+                        self.penalty = self.penalty.saturating_add(60)
                     }
                 }
                 if value.plain() && shape.dim.is_none() && shape.below.is_empty() {
@@ -497,16 +497,8 @@ impl<'a> Reader<'a> {
                     {
                         let base = value.shape.dim.0.len() == 1
                             && value.shape.dim.0.values().all(One::is_one);
-                        let repeats = first.iter().all(|f| {
-                            value
-                                .units
-                                .iter()
-                                .any(|u| u.id == f.id && u.exponent == f.exponent)
-                        });
                         let cost = if base && !value.shape.above.contains(&value.shape.dim) {
                             20_000
-                        } else if repeats {
-                            2500
                         } else {
                             1000
                         };
