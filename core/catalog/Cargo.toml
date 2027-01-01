@@ -12,4 +12,4 @@ unitcast-number = { path = "../number" }
 unicode-normalization = "0.1"
 unitcast-parser = { path = "../parser" }
 jiff = { version = "0.2", default-features = false, features = ["std"] }
-jiff-tzdb = "0.1"
+jiff-tzdb = "1.0"
