@@ -1,3 +1,5 @@
+from fragments import fragment
+from visible import visible
 from rate_chains import rate_chain
 from spoons import correction as spoon_size
 from scale_phrase import scale_phrase
@@ -21,6 +23,7 @@ from shared_symbols import shared
 from menu_fixes import correction
 from equivalent_dates import (
     corrected_place,
+    divided_date,
     updated_tzdb,
     yearless_pair,
     malformed_clock,
@@ -70,6 +73,8 @@ def classify(req, old, new, section=None):
                 return "old bugs", "language_order_omitted_targets"
     if corrected_place(req, old, new):
         return "old bugs", "corrected_place"
+    if section == "generated" and divided_date(req, old, new):
+        return "old bugs", "divided_date"
     if yearless_pair(req, old, new):
         return "old bugs", "yearless_pair"
     if malformed_clock(req, old, new):
@@ -116,4 +121,8 @@ def classify(req, old, new, section=None):
         return "accepted", "compound_spelling"
     if section == "soup" and rate_chain(req, old, new):
         return "accepted", "rate_chain"
+    if section == "soup" and fragment(req, old, new):
+        return "accepted", "joined_expressions"
+    if section == "generated" and visible(req, old, new):
+        return "accepted", "visible_formula"
     return "open", ""

@@ -68,11 +68,18 @@ def unavailable_choices(request, old, new):
 
 
 def refresh(source):
+    from menu_fixes import correction
+    from case_alias import case_alias, restricted
+
     cases = {}
     for _, request, old, new in changes(
         source, lambda _text, _kind, fields: any(k.startswith(".menus") for k in fields)
     ):
-        cases.update((signature(q), q) for q in trials(request, old, new))
+        checks = trials(request, old, new)
+        if checks and not any(
+            rule(request, old, new) for rule in (correction, case_alias, restricted)
+        ):
+            cases.update((signature(q), q) for q in checks)
     requests = list(cases.values())
     accepted = []
     for start in range(0, len(requests), 1024):

@@ -5,6 +5,33 @@ No differing instant, alternate place, menu, or unrelated field is allowed.
 
 from copy import deepcopy
 from datetime import datetime
+import re
+
+from control_data import DATA
+
+
+# The language examples specify which standalone phrases give a date
+# plus an offset. Parentheses preserve that type, so division is invalid.
+shifted_dates = {
+    (table.stem, phrase)
+    for table in (DATA / "corpus/languages").glob("*.txt")
+    for row in table.read_text().splitlines()
+    for phrase, _, expected in [row.partition(" | ")]
+    if re.fullmatch(r"\w+ \d+, \d{4} [−+] \d+ days?", expected)
+}
+
+
+def divided_date(req, old, new):
+    match = re.fullmatch(r"\((.+)\) / [1-9][0-9]*", req["text"])
+    return (
+        match is not None
+        and len(req.get("active", [])) == 1
+        and (req["active"][0], match[1]) in shifted_dates
+        and old.get("answers")
+        and old["answers"][0]["kind"] == "Quantity"
+        and set(new) == {"buttons", "error"}
+        and new["error"]["reason"] == "IncompatibleUnits"
+    )
 
 
 offset_changes = {

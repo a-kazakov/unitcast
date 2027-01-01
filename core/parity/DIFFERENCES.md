@@ -18,3 +18,5 @@ before applying any exception. Kotlin defects have a separate list in
 | Remembering the target | `25 to rad` with English and Czech | Record the selected radian target when it also has another lexical role, preserving the source angle preference and the complete result. |
 | Extra alternatives | `80 ar 20% atlaidi` with English and Latvian | Present all viable currency readings in addition to the selected discount. Preserve the existing options and selection. |
 | Product notation | `(3 + 4i) ohm in 100M`, `$116/g in usd per 1 ounce` | Factors in a product may commute and a denominator of one can be implicit. The number, physical unit and every copy must be equivalent. |
+| Joined expressions | `15% off $89 * a dozen / 4` | Apply the discount to 89 USD and multiply by three for 226.95 USD. Other splices, such as two adjacent function calls, may require explicit grouping or an operator. |
+| Generated questions in arithmetic | `15211 + 80 с отстъпка 20%` | A trailing discount can apply to the whole sum. The displayed expression gives 12,232.8. Check the entire answer list by calculating the printed reading independently. |
