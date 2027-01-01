@@ -33,15 +33,6 @@
 
     <string name="how_it_works">మార్పిడిని లేదా లెక్కను మామూలు మాటల్లో రాయండి.</string>
     <string name="try_this">ఇలా ప్రయత్నించండి:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 అడుగులు సెం.మీలో</item>
-        <item>95 °F</item>
-        <item>80పై 20% తగ్గింపు</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>సాయంత్రం 5కి న్యూయార్క్</item>
-    </string-array>
 
     <string name="unfinished">ఇన్‌పుట్ పూర్తి కాలేదు</string>
     <string name="unknown_word">తెలియని పదం</string>

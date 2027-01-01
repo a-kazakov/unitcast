@@ -3,6 +3,7 @@ package net.akazakov.unitcast
 import android.text.format.DateFormat
 import kotlinx.coroutines.flow.first
 import net.akazakov.unitcast.calculation.Calculator
+import net.akazakov.unitcast.data.Example
 import net.akazakov.unitcast.data.FakeRates
 import net.akazakov.unitcast.data.FakeUsage
 import net.akazakov.unitcast.data.systemLocale
@@ -21,6 +22,7 @@ class ScreenApplication : UnitcastApplication() {
         languageOf = { tag -> tag.substringBefore('-').takeIf { it in supportedLanguages() } },
         supported = ::supportedLanguages,
         usage = FakeUsage,
+        examples = { _, _ -> listOf(Example(1, "2 m in ft")) },
     ) { languages, data ->
         Calculator { text, picks ->
             val shown = getString(R.string.language)

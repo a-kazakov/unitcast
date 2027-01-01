@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.ui
 
+import kotlinx.coroutines.runBlocking
 import net.akazakov.unitcast.R
 import net.akazakov.unitcast.bindings.CopyText
 import net.akazakov.unitcast.bindings.Output
@@ -9,6 +10,8 @@ import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.ShownAnswer
 import net.akazakov.unitcast.calculation.UnitWord
 import net.akazakov.unitcast.calculation.response
+import net.akazakov.unitcast.data.Example
+import net.akazakov.unitcast.data.ExampleFiles
 import net.akazakov.unitcast.data.HistoryEntry
 import org.robolectric.RuntimeEnvironment
 import java.time.LocalDate
@@ -96,9 +99,11 @@ internal val moment = result("3 pm in Tokyo")
 /** An answer with a second line. */
 internal val rootForm = result("cos(30 deg)")
 
-/** The queries that an empty field offers. */
-internal fun examples(): List<String> =
-    RuntimeEnvironment.getApplication().resources.getStringArray(R.array.examples).asList()
+/** What an empty field offers at the start with this [number], in the language of the app and in the United States. */
+internal fun examples(number: Int = 1): List<Example> {
+    val context = RuntimeEnvironment.getApplication()
+    return runBlocking { ExampleFiles(context) { "USD" }.draw(listOf(context.getString(R.string.language)), number) }
+}
 
 /** More answers than one query has, to fill large windows. */
 internal val crowded = with(ounces) {

@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.TextRange
+import net.akazakov.unitcast.data.Example
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -38,13 +39,10 @@ class ExamplesTest {
     private val screen = ScreenRobot(rule)
 
     @Test
-    fun `every example has an answer`() = examples().forEach { result(it) }
-
-    @Test
     fun `phone, keyboard open`() = check(rows = 6, keyboard = 340)
 
     @Test
-    fun `phone, keyboard closed`() = check(rows = 7, keyboard = 0)
+    fun `phone, keyboard closed`() = check(rows = 10, keyboard = 0)
 
     @Test
     @Config(fontScale = 2f)
@@ -75,8 +73,8 @@ class ExamplesTest {
     fun `landscape, keyboard open, large font`() = check(rows = 0, keyboard = 200, isExplained = false)
 
     /**
-     * Expects the first [rows] examples, whole, between the field and the keys, below the whole explanation if there
-     * is one, and a layout that never moves.
+     * Expects the first [rows] examples, whole and in the order of their groups, between the field and the keys, below
+     * the whole explanation if there is one, and a layout that never moves.
      */
     private fun check(rows: Int, keyboard: Int, isExplained: Boolean = true) {
         screen.show(null, keyboard)
@@ -85,7 +83,8 @@ class ExamplesTest {
         val shown = rule.onAllNodesWithTag(Tags.EXAMPLE)
         val places = shown.fetchSemanticsNodes().map { it.boundsInRoot }
         assertEquals(rows, places.size)
-        examples().take(rows).forEachIndexed { index, query -> shown[index].assertTextEquals(query) }
+        examples().take(rows).sortedBy { it.group }
+            .forEachIndexed { index, example -> shown[index].assertTextEquals(ShownText(example.query).text) }
         val explanation = rule.onAllNodesWithTag(Tags.EXPLANATION).fetchSemanticsNodes().map { it.boundsInRoot }
         assertEquals(if (isExplained) 2 else 0, explanation.size)
         assertTrue(explanation.all { !it.overlaps(field) && it.bottom <= places.first().top })
@@ -108,26 +107,44 @@ class ExamplesTest {
     }
 
     @Test
-    fun `the examples are in the language of the app if it is active, and otherwise in the first active one`() {
+    fun `another height adds or removes rows, and exchanges none`() {
+        fun shown() = rule.onAllNodesWithTag(Tags.EXAMPLE).fetchSemanticsNodes()
+            .map { node -> node.config[SemanticsProperties.Text].single().text }
+        screen.show(null, keyboard = 0)
+        val many = shown()
+        screen.keyboard = 340
+        rule.waitForIdle()
+        val few = shown()
+        assertTrue("$few of $many", few.size < many.size && few == many.filter { it in few })
+        screen.keyboard = 0
+        rule.waitForIdle()
+        assertEquals(many, shown())
+    }
+
+    @Test
+    fun `there are no examples before the languages are known`() {
         screen.show(null, 340)
-        screen.state = screen.state.copy(languages = listOf("ja", "en"))
-        rule.onNodeWithText("€100").assertExists()
-        screen.state = screen.state.copy(languages = listOf("ja", "de"))
-        rule.onNodeWithText("€100").assertDoesNotExist()
-        rule.onNodeWithText("\$100").assertExists()
+        screen.state = screen.state.copy(languages = null, examples = null)
+        rule.onNodeWithTag(Tags.EXAMPLE).assertDoesNotExist()
     }
 
     @Test
     fun `a tap types the query, and the field keeps the focus and the keyboard`() {
         val tapped = mutableListOf<String>()
-        screen.show(null, 340, actions = ScreenActions(onExample = { tapped += it }))
-        rule.onNodeWithText("20% off 80")
+        val query = "20% off 80"
+        screen.show(
+            null,
+            340,
+            actions = ScreenActions(onExample = { tapped += it }),
+            examples = listOf(Example(3, query)),
+        )
+        rule.onNodeWithText(query)
             .assertHasClickAction()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
             .performClick()
-        rule.onNodeWithTag(Tags.FIELD).assertTextEquals("20% off 80").assertIsFocused()
-        assertEquals(TextRange("20% off 80".length), screen.field.selection)
-        assertEquals(listOf("20% off 80"), tapped)
+        rule.onNodeWithTag(Tags.FIELD).assertTextEquals(query).assertIsFocused()
+        assertEquals(TextRange(query.length), screen.field.selection)
+        assertEquals(listOf(query), tapped)
         rule.onNodeWithTag(Tags.EXAMPLE).assertDoesNotExist()
     }
 

@@ -1,0 +1,65 @@
+target: {a} në {b}
+1 60 km në orë në m/s
+1 6 këmbë 2 inç në cm
+1 37 gradë në fahrenheit
+1 100 fahrenheit në celsius
+1 5 milje në kilometra
+1 180 paundë në kilogramë
+1 250 gramë në onsë
+1 80 metra katrorë në këmbë katrore
+1 2 hektarë në metra katrorë
+1 5 metra kub në litra
+1 5 dynymë në metra katrorë
+1 100 kuaj fuqi në kW
+1 5 GB në MB
+1 2 kWh në xhaul
+1 njëzet e pesë kilometra në milje
+1 sa gramë ka 1 paund
+1 1 inç sa cm
+2 20% ulje nga 80 euro
+2 kursi i dollarit
+2 100 dollarë në euro
+2 sa bëjnë 100 euro në lekë
+2 100 sterlina në euro
+3 20% e 500
+3 sa përqind e 80 është 20
+3 1999 në numra romakë
+3 rrënja katrore e 16
+3 rrënja kubike e 27
+3 sinusi i 30 gradëve
+3 5 në katror
+3 gjysma e 50
+4 çfarë dite është 4 korrik 2030
+4 sa ditë ka 2032
+4 sa ditë kanë mbetur deri më 1 maj
+4 pas 3 ditësh
+4 3 ditë më parë
+4 pas dy javësh
+4 pas një jave
+4 të hënën e ardhshme
+4 pardje
+4 sa është ora në Nju Jork
+4 ora tani në Berlin
+4 ora në Stamboll
+4 ora 15:00 e Tiranës në Nju Jork
+4 nga 9:00 deri në 17:30
+4 dy orë e gjysmë në minuta
+4 dy orë e 15 minuta në sekonda
+4 gjysmë ore në minuta
+4 sa minuta ka në 3 orë
+4 pas një ore
+4 pas 45 minutash
+4 12:00 Lagos
+4 7:30 Kalkuta
+4 16:45 Bangkok
+4 9:00 Aman
+4 15:00 Helsinki
+4 18:00 Brisbejn
+4 8:30 Kuito
+4 20:00 Çikago
+5 100 ditë në javë dhe ditë
+6 240 km me shpejtësi 80 km/h
+6 4 x 5 metra
+6 2000 kcal/ditë në W
+7 15 euro në orë * 8 orë
+7 3 €/kg * 400 g

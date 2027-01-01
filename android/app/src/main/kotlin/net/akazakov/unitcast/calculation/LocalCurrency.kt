@@ -12,7 +12,7 @@ internal fun localUnits(home: Locale, rates: ExchangeRates): Set<String> =
     setOfNotNull(currencyOf(home)?.takeIf { rates.perDollar(it) != null })
 
 /** Android returns `null` for a country without a currency, and throws if [home] names no country. */
-private fun currencyOf(home: Locale): String? = try {
+internal fun currencyOf(home: Locale): String? = try {
     Currency.getInstance(home)?.currencyCode
 } catch (_: IllegalArgumentException) {
     null

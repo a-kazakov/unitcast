@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Idatzi bihurketa edo kalkulu bat hitz arruntekin.</string>
     <string name="try_this">Adibidez:</string>
-    <string-array name="examples">
-        <item>100 $</item>
-        <item>6 oin metrotan</item>
-        <item>95 °F</item>
-        <item>%20ko deskontua 80 eurotan</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Londres</item>
-    </string-array>
 
     <string name="unfinished">Kontsulta ez dago amaituta</string>
     <string name="unknown_word">Hitz ezezaguna</string>

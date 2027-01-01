@@ -1,0 +1,624 @@
+# The examples of an empty field that all languages share: "group query", with symbols and the codes of currencies only.
+#
+# The groups: 1 a plain conversion, 2 money, 3 percent and math, 4 times and durations, 5 a sum of units, 6 calculating
+# with units, 7 money with units, 8 any compound unit as the target.
+# " > " stands before a target. The first line of examples.txt of each language says how the language writes one. The
+# other lines of examples.txt are in words. In both files a number has a decimal point, which becomes the separator of
+# the user, and nothing between its thousands.
+#
+# The currencies here are the five that the app starts with, because other codes look random to most people, and
+# {currency}: the one of the country of the user. Words for others are only in the languages of their countries.
+#
+# core/engine/tests/android.rs calculates all lines: one has the same answer in every language, order and format. No answer may
+# pass with a date, mislead, or have a unit that nobody knows, and no word may offer an absurd meaning.
+1 10 km > mi
+1 5 mi > km
+1 26.2 mi > km
+1 400 m > ft
+1 6 ft > cm
+1 50 ft > m
+1 100 yd > m
+1 27" > cm
+1 55" > cm
+1 35000 ft > km
+1 8848 m > ft
+1 50 nmi > km
+1 1 ly > km
+1 1 AU > km
+1 1 pc > ly
+1 150 g > oz
+1 75 kg > lb
+1 180 lb > kg
+1 23 kg > lb
+1 2.5 t > lb
+1 30 °C
+1 72 °F > °C
+1 180 °C > °F
+1 350 °F > °C
+1 38.5 °C > °F
+1 -40 °C > °F
+1 0 K > °C
+1 120 km/h
+1 65 mi/h > km/h
+1 130 km/h > mi/h
+1 20 kn > km/h
+1 10 m/s > km/h
+1 343 m/s > km/h
+1 15 gal > L
+1 50 L > gal
+1 12 fl oz > mL
+1 1 pt > mL
+1 2 tbsp > mL
+1 1 tsp > mL
+1 1 bbl > L
+1 1 m³ > L
+1 5 ha > m²
+1 2 km² > ha
+1 1000 ft² > m²
+1 850 kJ > kcal
+1 500 kcal > kJ
+1 1 kWh > MJ
+1 110 kW > hp
+1 300 hp > kW
+1 100 PS > kW
+1 9000 BTU/h > kW
+1 2.4 bar
+1 32 lbf/in² > bar
+1 1013 hPa > mmHg
+1 120 mmHg > kPa
+1 3 atm > bar
+1 29.92 inHg > hPa
+1 1 TB > GiB
+1 16 GiB > MB
+1 100 Mbit/s > MB/s
+1 500 GB > TB
+1 90 min > h
+1 45° > rad
+1 2 rad > °
+1 80 kgf > N
+1 7.5 L/100km > km/L
+1 1 g/cm³ > kg/L
+1 42.195 km > mi
+1 60 in > cm
+1 2 m > ft
+1 6 mi > km
+1 30 cm > in
+1 100 L > gal
+1 212 °F > °C
+1 -18 °C > °F
+1 250 kW > hp
+1 60 Mbit/s > MB/s
+1 2000 lb > t
+1 15 in > cm
+1 100 ft > m
+3 sqrt(144)
+3 sqrt(2)
+3 cbrt(27)
+3 cos(30°)
+3 sin(45°)
+3 tan(60°)
+3 1/3 + 1/2
+3 3/4 - 1/6
+3 2/3 * 9/10
+3 1/2 + 1/4 + 1/8
+3 2^10
+3 2^64
+3 1.5^3
+3 9^(1/2)
+3 5!
+3 10!
+3 pi * 6^2
+3 2 * pi * 5
+3 4/3 * pi * 3^3
+3 sqrt(3^2 + 4^2)
+3 sqrt(1920^2 + 1080^2)
+3 (18 + 24) * 3
+3 (7 + 8 + 12) / 3
+3 12 * 15
+3 365 * 24
+3 1000 / 7
+3 144 / 12
+3 17 * 23
+3 99 * 101
+3 24 * 60 * 60
+3 1 + 2 * 3
+3 (1 + 2) * 3
+3 80 + 19%
+3 250 + 8%
+3 120 - 15%
+3 59.90 - 30%
+3 15% * 64
+3 2.5% * 12000
+3 100 * 1.07^10
+3 1000 * 1.05^10
+3 1000 * (1 - 0.2)^3
+3 ln(2)
+3 ln(10)
+3 log(1000)
+3 e^2
+3 72 / 7
+3 0.1 + 0.2
+3 1.1^2
+3 11^2
+3 25^2
+3 2^32
+3 (5 + 3) * (5 - 3)
+3 100 / 8
+3 1/7
+3 5/8
+3 10 / 3
+3 atan(1)
+3 acos(1/2)
+3 3 * 4 * 5 / 2
+3 48 * 1.2
+3 240 / 1.2
+3 sqrt(50)
+3 (1 + sqrt(5)) / 2
+3 1000000 / 365
+3 0.5^10
+3 13^2
+3 2^16
+3 8^(1/3)
+3 90 + 21%
+3 1500 - 35%
+3 240 - 25%
+3 60 * 24 * 7
+3 1 + 1/2 + 1/3
+3 5/6 - 3/8
+3 3 * (2 + 4)^2
+3 10^6 / 60
+3 cos(60°)
+3 log(50)
+3 6! / 3!
+3 pi^2
+3 22/7
+3 7 * 8 * 9
+3 850 * 12
+3 4 * 19.99
+3 4 * 250 + 3 * 180
+4 22:40 + 7 h 25 min
+4 23:15 + 9 h 40 min
+4 6:30 + 50 min
+4 8:45 + 3 h
+4 17:20 + 1 h 45 min
+4 13:05 + 95 min
+4 7:00 - 40 min
+4 9:30 - 1 h 15 min
+4 20:00 - 2.5 h
+4 6:45 - 8 h
+4 1h30 * 4
+4 7 h 45 min * 5
+4 8 h 20 min - 45 min
+4 1 h 52 min + 2 h 13 min
+4 4 h / 3
+4 17:45 - 8:30
+4 22:10 - 6:55
+4 15:00 UTC
+4 9:00 UTC
+4 18:30 UTC + 2 h
+4 21:35 + 11 h 20 min
+4 11:50 + 2 h 30 min
+4 14:25 - 50 min
+4 5:30 + 8 h
+4 19:00 - 3 h 15 min
+4 2 h 35 min * 3
+4 10 h - 3 h 20 min
+4 5 h 10 min + 40 min
+4 23:05 - 14:20
+4 12:00 - 7:35
+4 7:45 + 8 h 30 min
+4 16:00 UTC - 5 h
+5 176 cm > ft+in
+5 163 cm > ft+in
+5 1.9 m > ft+in
+5 65 in > ft+in
+5 3.4 kg > lb+oz
+5 2.8 kg > lb+oz
+5 700 g > lb+oz
+5 40 oz > lb+oz
+5 142 min > h+min
+5 95 min > h+min
+5 500 min > h+min
+5 7.6 h > h+min
+5 2.75 h > h+min
+5 5000 s > h+min+s
+5 12345 s > h+min+s
+5 200 s > min+s
+5 1000 s > min+s
+5 5.2 min > min+s
+5 4.35 min > min+s
+5 0.53° > arcmin+arcsec
+5 5 ft 4 in + 8 cm > ft+in
+5 2 * (5 ft 10 in) > ft+in
+5 3 * (1 lb 6 oz) > lb+oz
+5 10 lb - 2 lb 5 oz > lb+oz
+5 2 kg + 8 oz > kg+g
+5 3 h 25 min + 1 h 50 min > h+min
+5 8 h - 2 h 35 min > h+min
+5 5 * (1 h 35 min) > h+min
+5 1 mi > km+m
+5 3 mi > km+m
+5 26.2 mi > km+m
+5 12 lb > kg+g
+5 7 lb 9 oz > kg+g
+5 90 in > m+cm
+5 6 ft 1 in > m+cm
+5 8 ft > m+cm
+5 2.35 m > m+cm
+5 12 yd > m+cm
+5 650 km / (100 km/h) > h+min
+5 42.195 km / (11 km/h) > h+min+s
+5 10 km / (9 km/h) > h+min+s
+5 120 nmi / (18 kn) > h+min
+5 4.7 GB / (50 Mbit/s) > min+s
+5 1 gal > L+mL
+5 3 pt > L+mL
+5 2.4 L > L+mL
+5 9300 lb > t+kg
+5 1.75 t > t+kg
+5 100 m > yd+ft+in
+5 2.5 m > yd+ft+in
+5 5 km > mi+yd
+5 10000 m > mi+ft
+5 72 kg > lb+oz
+5 1 m > ft+in
+5 20 kg > lb+oz
+5 1000 min > h+min
+5 1350 km / (900 km/h) > h+min
+5 1.8 TB / (100 MB/s) > h+min
+5 1000 L / (8 L/min) > h+min
+5 0.42 h > min+s
+5 6 ft 2 in - 4 ft 9 in > ft+in
+5 185 cm > ft+in
+5 150 cm > ft+in
+5 4.1 kg > lb+oz
+5 90 kg > lb+oz
+5 7 ft 1 in > m+cm
+5 170 min > h+min
+5 1.3 h > h+min
+5 75000 s > h+min+s
+5 3.75 min > min+s
+5 4 * (2 h 20 min) > h+min
+5 3 * (5 ft 3 in) > ft+in
+5 2 lb 3 oz + 1 lb 15 oz > lb+oz
+5 21.1 km / (10 km/h) > h+min+s
+5 300 km / (80 km/h) > h+min
+5 2 mi > km+m
+5 15 lb > kg+g
+5 50 lb > kg+g
+5 2 gal > L+mL
+5 34.1234° > °+arcmin+arcsec
+5 51.4779° > °+arcmin+arcsec
+5 -22.9519° > °+arcmin+arcsec
+5 12.55° > °+arcmin
+5 35.6762° > °+arcmin+arcsec
+5 -33.8688° > °+arcmin+arcsec
+5 19.4326° > °+arcmin+arcsec
+6 42.195 km / (3.5 h) > min/km
+6 10 km / 52 min > km/h
+6 100 m / 9.58 s > km/h
+6 400 m / 50 s > km/h
+6 240 km / 3 h
+6 650 km / 6.5 h
+6 90 km / 75 min > km/h
+6 110 km/h * 2.5 h
+6 900 km/h * 11 h
+6 2 cm * 80 m² > L
+6 4 m * 5 m * 10 cm > m³
+6 60 cm * 30 cm * 40 cm > L
+6 120 cm * 50 cm * 50 cm > L
+6 55 cm * 40 cm * 20 cm > L
+6 8 m * 4 m * 1.5 m > L
+6 12 ft * 15 ft > m²
+6 pi * (15 cm)^2
+6 pi * (5 m)^2 * 1 m > L
+6 45 L / 600 km > L/100km
+6 38 L / 520 km > L/100km
+6 7 L/100km * 350 km
+6 50 L / (6 L/100km)
+6 16 kWh/100km * 400 km
+6 75 kWh / (18 kWh/100km)
+6 2 kW / 230 V > A
+6 1500 W / 120 V > A
+6 16 A * 230 V > kW
+6 12 V * 60 Ah > Wh
+6 20 Ah * 3.7 V > Wh
+6 400 W * 5 h > kWh
+6 60 W * 8 h > kWh
+6 1.2 kW * 24 h > kWh
+6 10 W * 8760 h > kWh
+6 60 kWh / 11 kW
+6 230 V / 50 Ω > A
+6 5 A * 12 Ω > V
+6 9 L/min * 8 min
+6 200 L / (10 L/min)
+6 15 L/min * 1 h
+6 8 * 0.25 L
+6 2.5 kg / 8
+6 3 * 250 g + 1.2 kg
+6 500 g + 2 lb > g
+6 6 ft - 20 cm > cm
+6 2 m + 15 in > cm
+6 3 km + 800 m + 2 mi > km
+6 100 GB / (50 Mbit/s)
+6 25 GB / (200 Mbit/s) > min
+6 8 Mbit/s * 2 h > GB
+6 320 kbit/s * 1 h > MB
+6 2 TB / 50 GB
+6 80 kg * 9.81 m/s² > N
+6 80 kg * 10 m * 9.81 m/s² > kJ
+6 9.81 m/s² * 3 s > km/h
+6 21.1 km / (1.75 h) > min/km
+6 1500 m / 225 s > km/h
+6 420 km / 5 h
+6 80 km/h * 3.5 h
+6 25 m * 10 m * 2 m > L
+6 200 cm * 90 cm * 20 cm > L
+6 1800 W * 20 min > kWh
+6 150 W * 24 h > kWh
+6 3 kW / 400 V > A
+6 48 V * 100 Ah > kWh
+6 10 L/min * 12 min
+6 40 L / 8
+6 6 * 1.5 L
+6 20 * 0.33 L
+6 5 kg / 20
+6 4 * 2.5 kg
+6 3 * 2 lb > kg
+6 2 lb + 300 g > kg
+6 5 ft + 30 cm > cm
+6 10 ft - 1 m > cm
+6 4 * 1.2 km
+6 72 kg - 5 lb > kg
+6 300 km / (50 mi/h)
+6 1 TB / (20 MB/s) > h
+8 100 Mbit/s > GB/h
+8 25 Mbit/s > GB/h
+8 1 Gbit/s > TB/h
+8 5 Mbit/s > MB/min
+8 19.3 g/cm³ > lb/in³
+8 0.79 kg/L > lb/gal
+8 62.4 lb/ft³ > kg/m³
+8 1 bar > kgf/cm²
+8 35 lbf/in² > kgf/cm²
+8 2.2 bar > lbf/in²
+8 1 bar > N/cm²
+8 100 km/h / 8 s > m/s²
+8 60 mi/h / 4 s > m/s²
+8 9.81 m/s² > ft/s²
+8 9.81 m/s² > km/h/s
+8 1 m³/h > L/min
+8 20 L/min > m³/h
+8 5 gal/min > L/min
+8 10 L/s > m³/h
+8 1 bbl/h > L/min
+8 250 m³/h > ft³/min
+8 50 N*m > lbf*ft
+8 100 lbf*ft > N*m
+8 9 N*m > lbf*in
+8 343 m/s > km/min
+8 900 km/h > km/min
+8 120 km/h > m/s
+8 70 mi/h > ft/s
+8 10 kn > m/min
+8 10 kg/m² > lb/ft²
+8 200 lb/ft² > kg/m²
+8 80 g/m² > oz/yd²
+8 12 km/h > min/km
+8 8 mi/h > min/mi
+8 4 min/km > km/h
+8 2 min / 100 m > km/h
+8 4.18 kJ/kg > kcal/kg
+8 100 W > kcal/h
+8 500 kcal/h > kJ/min
+8 2 kW > MJ/h
+8 15 km/L > mi/gal
+8 30 mi/gal > km/L
+8 18 kWh/100km > Wh/km
+8 90 kW / 1300 kg > W/kg
+8 33.3333 rev/min > °/s
+8 3000 rev/min > rev/s
+8 7200 rev/min > rev/s
+8 360° / 24 h > °/h
+8 2700 kg/m³ > lb/ft³
+8 8 lb/gal > kg/L
+8 30 g/m² > kg/ha
+8 300 km/h > m/s
+8 12 MB/s > GB/min
+8 1.5 GB/h > Mbit/s
+8 400 MB/s > TB/h
+8 1 mi / 4 min > km/h
+8 1 km / 200 s > km/h
+8 45 L/min > m³/h
+8 2 L/h > mL/min
+8 1 L / 8 h > mL/min
+8 100 m³/h > L/s
+8 15 gal/h > L/min
+8 75 lbf*ft > N*m
+8 35 N*m > lbf*ft
+8 200 N*m > lbf*ft
+8 2.5 bar > lbf/in²
+8 25 km/h > m/s
+8 1500 kcal/h > W
+8 60 W > kJ/h
+8 250 Wh/km > kWh/100km
+8 20 kWh/100km > mi/kWh
+8 12 km/L > mi/gal
+8 40 mi/gal > km/L
+8 1 kg/L > lb/gal
+2 €100
+2 $50
+2 £20
+2 ¥5000
+2 75 EUR
+2 250 USD
+2 40 GBP
+2 10000 JPY
+2 300 CNY
+2 100 USD > EUR
+2 50 EUR > USD
+2 20 GBP > USD
+2 100 GBP > EUR
+2 80 EUR > GBP
+2 30 USD > GBP
+2 10000 JPY > USD
+2 5000 JPY > EUR
+2 3000 JPY > GBP
+2 50 USD > JPY
+2 200 EUR > JPY
+2 60 GBP > JPY
+2 1000 CNY > USD
+2 500 CNY > EUR
+2 300 CNY > GBP
+2 150 USD > CNY
+2 90 EUR > CNY
+2 45 GBP > CNY
+2 2000 CNY > JPY
+2 20000 JPY > CNY
+2 20 EUR + 10 USD
+2 50 GBP + 30 EUR
+2 1000 JPY + 5 USD
+2 700 CNY - 50 EUR
+2 100 USD + 80 EUR > GBP
+2 5000 JPY + 200 CNY
+2 120 USD - 40 GBP
+2 250 EUR - 100 USD
+2 60 GBP + 50 USD > EUR
+2 300 CNY + 20 USD
+2 15000 JPY - 50 EUR
+2 400 USD + 300 EUR + 200 GBP
+2 3 * 45 EUR
+2 4 * 12.50 USD
+2 6 * 8.99 GBP
+2 7 * 1500 JPY
+2 12 * 9.99 USD
+2 5 * 68 CNY
+2 2 * 39.90 EUR
+2 180 USD / 4
+2 96 EUR / 3
+2 18000 JPY / 6
+2 250 GBP / 2
+2 640 CNY / 5
+2 75 EUR / 2
+2 1000 USD / 12
+2 85 USD + 18%
+2 120 GBP - 30%
+2 64 EUR + 10%
+2 4500 JPY + 10%
+2 480 CNY + 6%
+2 199 USD - 15%
+2 49.90 EUR - 20%
+2 250 GBP + 20%
+2 80 EUR + 19%
+2 12800 JPY - 25%
+2 1299 CNY - 40%
+2 60 USD + 20%
+2 950 EUR + 3.5%
+2 35 GBP + 12.5%
+2 100 USD > {currency}
+2 50 EUR > {currency}
+2 20 GBP > {currency}
+2 10000 JPY > {currency}
+2 300 CNY > {currency}
+2 1 USD > {currency}
+2 250 EUR > {currency}
+2 20 EUR + 10 USD > {currency}
+2 50 GBP + 30 EUR > {currency}
+2 85 USD + 18% > {currency}
+2 49.90 EUR - 20% > {currency}
+2 12 * 9.99 USD > {currency}
+2 5 * 68 CNY > {currency}
+7 3.50 USD/gal > EUR/L
+7 1.45 GBP/L > EUR/L
+7 1.80 EUR/L > USD/gal
+7 175 JPY/L > CNY/L
+7 45 L * 1.75 EUR/L
+7 60 L * 170 JPY/L
+7 30 L * 1.40 GBP/L
+7 48 L * 7.60 CNY/L
+7 5 kW * 3 h * 0.30 USD/kWh
+7 2 kW * 8 h * 0.25 EUR/kWh
+7 1.5 kW * 4 h * 0.28 GBP/kWh
+7 250 kWh * 0.28 GBP/kWh
+7 60 kWh * 0.35 EUR/kWh
+7 90 kWh * 0.55 CNY/kWh
+7 400 kWh * 0.17 USD/kWh
+7 300 kWh * 31 JPY/kWh
+7 0.35 USD/kWh > EUR/kWh
+7 31 JPY/kWh > CNY/kWh
+7 9 EUR / 750 g > EUR/kg
+7 4.20 GBP / 250 g > GBP/kg
+7 3.49 EUR / 400 g > EUR/kg
+7 199 JPY / 150 g > JPY/kg
+7 6.50 USD/lb > EUR/kg
+7 12 EUR/kg > USD/lb
+7 8 EUR/kg > GBP/lb
+7 60 CNY/kg > JPY/kg
+7 1.5 kg * 12 EUR/kg
+7 2.5 kg * 18 USD/kg
+7 3 lb * 5.99 USD/lb
+7 0.8 kg * 1200 JPY/kg
+7 5 kg * 13 CNY/kg
+7 4 kg * 3.20 EUR/kg
+7 2 kg * 6.50 GBP/kg
+7 5 L * 250 JPY/L
+7 14 EUR / 0.75 L > EUR/L
+7 5 USD / 0.5 L > USD/L
+7 650 JPY / 2.5 km
+7 24 EUR / 9 km
+7 90 CNY / 15 km
+7 38 USD / 11 mi > USD/km
+7 25 km * 2.40 EUR/km
+7 12 km * 400 JPY/km
+7 8 mi * 2.50 USD/mi
+7 240 km * 7 L/100km * 1.80 EUR/L
+7 500 km * 8 L/100km * 1.45 GBP/L
+7 1200 km * 9 L/100km * 1.10 USD/L
+7 600 km * 6 L/100km * 7.80 CNY/L
+7 350 km * 5 L/100km * 175 JPY/L
+7 250 km * 20 kWh/100km * 0.40 EUR/kWh
+7 3000 EUR/m² > USD/ft²
+7 900 USD/ft² > EUR/m²
+7 12000 GBP/m² > USD/ft²
+7 60000 CNY/m² > USD/ft²
+7 8000 EUR/m² > GBP/ft²
+7 1000000 JPY/m² > USD/ft²
+7 12 h * 25 USD/h
+7 38 h * 22 EUR/h
+7 160 h * 14.50 GBP/h
+7 8 h * 1200 JPY/h
+7 6 h * 80 CNY/h
+7 7.5 h * 18 EUR/h
+7 2400 USD/ozt > EUR/ozt
+7 50 USD / 60 GB
+7 15 GB * 0.80 USD/GB
+7 20 EUR / 50 GB > EUR/GB
+7 99 USD / 50 GB > USD/GB
+7 3.50 USD/gal > {currency}/L
+7 1.80 EUR/L > {currency}/L
+7 1.45 GBP/L > {currency}/L
+7 0.30 USD/kWh > {currency}/kWh
+7 0.35 EUR/kWh > {currency}/kWh
+7 900 USD/ft² > {currency}/m²
+7 12 EUR/kg > {currency}/kg
+7 5 USD/lb > {currency}/kg
+7 15 GBP/h > {currency}/h
+7 8 h * 25 USD/h > {currency}
+7 45 L * 1.75 EUR/L > {currency}
+7 50 kWh * 0.40 EUR/kWh > {currency}
+1 1 kg > lb
+1 1 lb > kg
+1 20 oz > kg
+4 1.5 h * 3
+4 3 * 2.5 h
+4 7 h / 4
+4 6 h + 45 min
+4 2 h + 1.5 h + 3 h
+4 45 s * 8
+4 8 * 90 s
+6 5 km/h * 1.5 h
+6 25 km/h * 3 h
+8 300 km / 24 L > km/L
+8 20 kWh / 130 km > kWh/km
+8 24 km / 5 h > km/h
+8 1.5 km / 4 h > m/h

@@ -32,15 +32,6 @@
 
     <string name="how_it_works">用平常的話輸入換算或算式。</string>
     <string name="try_this">例如：</string>
-    <string-array name="examples">
-        <item>US$100</item>
-        <item>6呎換公分</item>
-        <item>95°F</item>
-        <item>80的20%</item>
-        <item>US$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>東京15點</item>
-    </string-array>
 
     <string name="unfinished">輸入還沒有完成</string>
     <string name="unknown_word">不認識的詞</string>

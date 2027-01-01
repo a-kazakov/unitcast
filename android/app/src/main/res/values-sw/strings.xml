@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Andika ubadilishaji au hesabu kwa maneno ya kawaida.</string>
     <string name="try_this">Jaribu hii:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 ft kwa cm</item>
-        <item>95 °F</item>
-        <item>punguzo la 20% kwa 80</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Dubai</item>
-    </string-array>
 
     <string name="unfinished">Swali halijakamilika</string>
     <string name="unknown_word">Neno halijulikani</string>

@@ -33,15 +33,6 @@
 
     <string name="how_it_works">যা রূপান্তর বা হিসাব করতে চান, সাধারণ ভাষায় লিখুন।</string>
     <string name="try_this">যেমন:</string>
-    <string-array name="examples">
-        <item>$১০০</item>
-        <item>৬ ফুট সেমিতে</item>
-        <item>৯৫ °F</item>
-        <item>৮০তে ২০% ছাড়</item>
-        <item>$২০ + €১০</item>
-        <item>sqrt(১৬)</item>
-        <item>বিকেল ৫টা দুবাই</item>
-    </string-array>
 
     <string name="unfinished">লেখাটি অসম্পূর্ণ</string>
     <string name="unknown_word">অজানা শব্দ</string>

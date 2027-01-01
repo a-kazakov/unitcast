@@ -32,15 +32,6 @@
 
     <string name="how_it_works">변환하거나 계산할 내용을 평소 쓰는 말로 입력하세요.</string>
     <string name="try_this">예:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6피트를 cm로</item>
-        <item>95°F</item>
-        <item>8만원 20% 할인</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>뉴욕 오후 3시</item>
-    </string-array>
 
     <string name="unfinished">입력이 끝나지 않았습니다</string>
     <string name="unknown_word">알 수 없는 단어입니다</string>

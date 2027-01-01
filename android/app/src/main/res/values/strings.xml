@@ -78,16 +78,6 @@
     <!-- What an empty field shows: this sentence and, below the second text, the queries. -->
     <string name="how_it_works">Type a conversion or calculation in plain words.</string>
     <string name="try_this">Try this:</string>
-    <!-- The most useful first. A test calculates every query, so a translation has to be a query in its language. -->
-    <string-array name="examples">
-        <item>€100</item>
-        <item>2 m in ft</item>
-        <item>30 °C</item>
-        <item>20% off 80</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>3 pm London</item>
-    </string-array>
 
     <string name="unfinished">The query is not finished</string>
     <string name="unknown_word">Unknown word</string>

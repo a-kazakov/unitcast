@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 #![allow(clippy::unwrap_used, clippy::indexing_slicing)]
+#![allow(clippy::arithmetic_side_effects)]
 
 //! Checks that use the app's resources and requests. They belong in this
 //! integration test so that the engine itself has no platform dependencies.
@@ -122,70 +123,240 @@ fn buttons_disambiguate_for_the_current_scores() {
     }
 }
 
-#[test]
-fn examples_are_queries_in_their_own_language() {
+const RESOURCES: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../android/app/src/main/res"
+);
+
+/// An ordinary day, and days on which something could pass or not exist.
+const DAYS: [&str; 4] = [
+    "2027-04-10T09:20:00Z",
+    "2028-02-29T23:30:00Z",
+    "2029-12-31T20:15:00Z",
+    "2031-07-05T04:00:00Z",
+];
+
+/// The examples of an empty field in one language and script.
+struct Examples {
+    code: String,
+    request: Request,
+    currency: &'static str,
+    /// How the language writes `{a} in {b}`.
+    target: String,
+    /// The group and the query of each line in words.
+    worded: Vec<(char, String)>,
+}
+
+fn lines(path: &str) -> Vec<(char, String)> {
+    fs::read_to_string(format!("{RESOURCES}/{path}"))
+        .unwrap()
+        .lines()
+        .filter(|line| line.starts_with(|c: char| c.is_ascii_digit()))
+        .map(|line| (line.chars().next().unwrap(), line[2..].to_owned()))
+        .collect()
+}
+
+fn all_examples() -> Vec<Examples> {
     // The region defaults agree with the app's likely subtags except for
     // the traditional script override. Currency codes come from java.util.Currency.
     let currencies = include_str!("fixtures/local_currency.txt")
         .lines()
         .map(|line| line.split_once(' ').unwrap())
         .collect::<BTreeMap<_, _>>();
-    let mut seen = BTreeSet::new();
-    let mut failures = vec![];
-    let folders = fs::read_dir(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../android/app/src/main/res"
-    ))
-    .unwrap();
-    let checks = pool::map(folders, 8, |dir| {
-        let folder = dir.unwrap().path();
-        let file = folder.join("strings.xml");
-        if !file.is_file() {
-            return None;
+    fs::read_dir(RESOURCES)
+        .unwrap()
+        .filter_map(|dir| {
+            let name = dir.unwrap().file_name().into_string().unwrap();
+            let suffix = name.strip_prefix("values")?;
+            let xml = fs::read_to_string(format!("{RESOURCES}/{name}/strings.xml")).ok()?;
+            let (_, language) = xml.split_once(r#"<string name="language">"#)?;
+            let code = language.split_once("</string>").unwrap().0.to_owned();
+            let mut request = request(&code);
+            if suffix == "-b+zh+Hant" {
+                request.locale.region = "TW".into();
+            }
+            request.locale.hour24 = true;
+            request.zone = "UTC".into();
+            request.now = DAYS[0].parse().unwrap();
+            request.count = 1;
+            let currency = currencies[request.locale.region.as_str()];
+            request.local.insert(currency.into());
+            let file = format!("raw{suffix}/examples.txt");
+            let text = fs::read_to_string(format!("{RESOURCES}/{file}")).unwrap();
+            let target = text.lines().next().unwrap().strip_prefix("target: ");
+            Some(Examples {
+                code,
+                request,
+                currency,
+                target: target.unwrap().to_owned(),
+                worded: lines(&file),
+            })
+        })
+        .collect()
+}
+
+/// A shared line as the app writes it for a user, or none if it is not for this currency.
+fn written(line: &str, target: &str, decimal: char, currency: &str) -> Option<String> {
+    if line.contains("{currency}") && line.contains(currency) {
+        return None;
+    }
+    let line = with_separator(&line.replace("{currency}", currency), decimal);
+    Some(match line.split_once(" > ") {
+        Some((a, b)) => target.replace("{a}", a).replace("{b}", b),
+        None => line,
+    })
+}
+
+fn with_separator(line: &str, decimal: char) -> String {
+    let chars = line.chars().collect::<Vec<_>>();
+    (0..chars.len())
+        .map(|i| {
+            let inside = i > 0 && chars.get(i + 1).is_some_and(char::is_ascii_digit);
+            if chars[i] == '.' && inside && chars[i - 1].is_ascii_digit() {
+                decimal
+            } else {
+                chars[i]
+            }
+        })
+        .collect()
+}
+
+/// The first answer without the separators of the country, or the error.
+fn first_answer(e: &Engine, text: &str, r: &Request) -> String {
+    let result = e.answer(text, r);
+    let Some(answer) = result.answers.first() else {
+        return format!("{:?}", result.error);
+    };
+    let mut rest = answer.text.chars().peekable();
+    let mut plain = String::new();
+    while let Some(c) = rest.next() {
+        let inside = rest.peek().is_some_and(char::is_ascii_digit)
+            && plain.ends_with(|last: char| last.is_ascii_digit());
+        if inside && c == r.locale.decimal_separator {
+            plain.push('.');
+        } else if !matches!(c, '.' | ',') && !(inside && Some(c) == r.locale.group_separator) {
+            plain.push(c);
         }
-        let xml = fs::read_to_string(file).unwrap();
-        let (_, language) = xml.split_once(r#"<string name="language">"#)?;
-        let code = language.split_once("</string>").unwrap().0;
+    }
+    plain
+}
+
+/// Money without a target is converted to the currency of the country.
+fn depends_on_country(group: char, line: &str) -> bool {
+    group == '2' || line.contains("{currency}")
+}
+
+/// Whether the first answer is an amount of money, or has a price in its unit.
+fn is_money(e: &Engine, text: &str, r: &Request) -> bool {
+    let result = e.answer(text, r);
+    let mut words = result.answers.first().into_iter().flat_map(|answer| {
+        answer
+            .unit
+            .split(|c: char| !c.is_alphabetic())
+            .collect::<Vec<_>>()
+    });
+    words.any(|word| word == "tomans" || r.rates.values.contains_key(word))
+}
+
+/// The app has two lists: one in symbols for all languages, and one in the words of each language.
+/// The active languages of a line change by turns, which keeps this to a few seconds.
+#[test]
+fn examples_have_the_right_answer_in_every_language() {
+    let all = all_examples();
+    let seen = all.iter().map(|x| x.code.clone()).collect::<BTreeSet<_>>();
+    assert_eq!(seen, language_codes().map(String::from).collect());
+    let shared = lines("raw/shared_examples.txt");
+    let mut english = request("en");
+    english.locale.hour24 = true;
+    english.zone = "UTC".into();
+    english.now = DAYS[0].parse().unwrap();
+    english.count = 1;
+    let currencies = all.iter().map(|x| x.currency).collect::<BTreeSet<_>>();
+    let expected = pool::map(currencies.iter().enumerate(), 8, |(index, currency)| {
+        let e = engine(&["en"], "en");
+        let mut r = english.clone();
+        r.local.insert((*currency).into());
+        shared
+            .iter()
+            .filter(|(group, line)| index == 0 || depends_on_country(*group, line))
+            .filter_map(|(group, line)| {
+                let text = written(line, "{a} in {b}", '.', currency)?;
+                let answer = first_answer(&e, &text, &r);
+                let country = if depends_on_country(*group, line) {
+                    *currency
+                } else {
+                    ""
+                };
+                Some(((country, text), answer))
+            })
+            .collect::<Vec<_>>()
+    });
+    let expected = expected.into_iter().flatten().collect::<BTreeMap<_, _>>();
+    let failures = pool::map(all.iter().enumerate(), 8, |(turn, x)| {
+        let code = x.code.as_str();
         let mut issues = vec![];
-        let list = xml
-            .split_once(r#"<string-array name="examples">"#)
-            .unwrap()
-            .1
-            .split_once("</string-array>")
-            .unwrap()
-            .0;
-        let examples = list
-            .split("<item>")
-            .skip(1)
-            .map(|item| item.split_once("</item>").unwrap().0.replace("\\'", "'"))
-            .collect::<Vec<_>>();
-        assert!((1..=7).contains(&examples.len()), "{code}");
-        let e = engine(&[code], code);
-        let mut r = request(code);
-        if folder.ends_with("values-b+zh+Hant") {
-            r.locale.region = "TW".into();
-        }
-        r.locale.hour24 = false;
-        let local = currencies[r.locale.region.as_str()];
-        r.local.insert(local.into());
-        for (index, text) in examples.iter().enumerate() {
-            let result = e.answer(text, &r);
-            if result.error.is_some() || result.answers.is_empty() {
-                issues.push(format!("{code} {text} {:?}", result.error));
-            } else if index == 0 && result.answers[0].key.as_deref() != Some(local) {
-                issues.push(format!(
-                    "{code} {text} expected {local}, got {}",
-                    result.answers[0].text
-                ));
+        // The names of units in the answers do not matter here.
+        let setups = [vec![code], vec![code, "en"], vec!["en", code]];
+        let engines = setups.each_ref().map(|active| engine(active, "en"));
+        let own = &x.request.locale;
+        for (index, (group, line)) in shared.iter().enumerate() {
+            let Some(text) = written(line, &x.target, own.decimal_separator, x.currency) else {
+                continue;
+            };
+            let side = (index + turn) % setups.len();
+            let actual = first_answer(&engines[side], &text, &x.request);
+            let country = if depends_on_country(*group, line) {
+                x.currency
+            } else {
+                ""
+            };
+            let in_english = written(line, "{a} in {b}", '.', x.currency).unwrap();
+            let same = &expected[&(country, in_english)];
+            if actual != *same || actual.starts_with("Some(") {
+                issues.push(format!("{:?} {text}: {actual}, not {same}", setups[side]));
             }
         }
-        Some((code.to_owned(), issues))
+        // The user may write numbers in another way than the language does.
+        let mut foreign = x.request.clone();
+        let other = if own.decimal_separator == '.' {
+            "de"
+        } else {
+            "en"
+        };
+        foreign.locale = request(other).locale;
+        foreign.locale.hour24 = true;
+        for (index, (group, line)) in x.worded.iter().enumerate() {
+            let text = with_separator(line, own.decimal_separator);
+            let answer = first_answer(&engines[0], &text, &x.request);
+            let wrong = matches!(group, '2' | '7') && !is_money(&engines[0], &text, &x.request);
+            if answer.starts_with("Some(") || wrong {
+                issues.push(format!("{code} {text}: {answer}"));
+            }
+            let side = 1 + (index + turn) % 2;
+            let abroad = with_separator(line, foreign.locale.decimal_separator);
+            let actual = first_answer(&engines[side], &abroad, &foreign);
+            if actual != answer {
+                issues.push(format!(
+                    "{:?} {abroad}: {actual}, not {answer}",
+                    setups[side]
+                ));
+            }
+            for day in DAYS.iter().filter(|_| *group == '4') {
+                let mut r = x.request.clone();
+                r.now = day.parse().unwrap();
+                let actual = first_answer(&engines[0], &text, &r);
+                if actual.starts_with("Some(") || actual.starts_with('−') {
+                    issues.push(format!("{code} {day} {text}: {actual}"));
+                }
+            }
+        }
+        issues
     });
-    for (code, issues) in checks.into_iter().flatten() {
-        seen.insert(code);
-        failures.extend(issues);
-    }
-    assert_eq!(seen, language_codes().map(String::from).collect());
-    failures.sort();
-    assert!(failures.is_empty(), "{}", failures.join("\n"));
+    let failures = failures.concat();
+    assert!(
+        failures.is_empty(),
+        "{} examples\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
 }

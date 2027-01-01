@@ -10,6 +10,7 @@ import net.akazakov.unitcast.bindings.Span
 
 private const val LEFT_TO_RIGHT = '\u200e'
 private const val RIGHT_TO_LEFT = '\u200f'
+internal val directionMarks = setOf(LEFT_TO_RIGHT, RIGHT_TO_LEFT)
 private const val APPROXIMATELY = '≈'
 private const val WORD = """[\p{L}\p{M}]+\.?"""
 
@@ -18,6 +19,9 @@ private val dates = Regex("""$WORD \d{1,2}, \d{4}|\d{1,2}\.? (?:$WORD ){1,3}\d{4
 
 /** Numbers whose signs would change places between words that are written from right to left. */
 private val signedNumbers = Regex("""[−-][\d.,]+(?:[e^][-−]?\d+)?|[\d.,]+[e^][-−]?\d+""")
+
+/** A sign that belongs before Latin letters, as in `°C`, and would go behind them from right to left. */
+private val leadingSigns = Regex("""°(?=\+?[A-Za-z])""")
 
 /**
  * A [line] as the screen shows it, not as it is copied. No line ends in the middle of a date or a time.
@@ -30,7 +34,8 @@ internal class ShownText private constructor(
     /** What is not in the line, a sign and invisible marks of the direction, with the places in it. */
     inserted: List<Pair<Int, Char>>,
 ) {
-    private val marks = inserted.sortedBy { it.first }
+    /** They are in the order of their places. */
+    val marks: List<Pair<Int, Char>> = inserted.sortedBy { it.first }
 
     /** If the line has a [rounded] number, a sign stands at this place before it. */
     constructor(line: String, rounded: Int? = null) :
@@ -76,7 +81,8 @@ internal class ShownText private constructor(
                 .map { it + 1 to RIGHT_TO_LEFT }
             val numbers = signedNumbers.findAll(line)
                 .flatMap { listOf(it.range.first to LEFT_TO_RIGHT, it.range.last + 1 to RIGHT_TO_LEFT) }
-            return (words + numbers).sortedBy { it.first }
+            val signs = leadingSigns.findAll(line).map { it.range.first to LEFT_TO_RIGHT }
+            return (words + numbers + signs).sortedBy { it.first }
         }
 
         /** Whether the [space] is between two words of one name, such as `London, Ontario`, which stay together. */

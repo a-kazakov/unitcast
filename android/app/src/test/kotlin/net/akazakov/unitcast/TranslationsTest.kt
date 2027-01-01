@@ -2,7 +2,6 @@ package net.akazakov.unitcast
 
 import android.content.res.XmlResourceParser
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -10,20 +9,16 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.util.Locale
 
-/** They have to fit on a phone. */
-private const val MOST_EXAMPLES = 7
-
-/** Lint finds missing texts. This finds missing languages, and too many examples. */
+/** Lint finds missing texts. This finds missing languages. */
 @RunWith(RobolectricTestRunner::class)
 class TranslationsTest {
     private val resources get() = RuntimeEnvironment.getApplication().resources
 
     @Test
-    fun `the app has texts and examples in every language of the queries`() {
+    fun `the app has texts in every language of the queries`() {
         supportedLanguages().forEach { language ->
             RuntimeEnvironment.setQualifiers(language)
             assertEquals(language, resources.getString(R.string.language))
-            assertExamplesFit()
         }
     }
 
@@ -32,7 +27,6 @@ class TranslationsTest {
     fun `Chinese has texts in both scripts`() {
         assertEquals("zh", resources.getString(R.string.language))
         assertEquals("歷史記錄", resources.getString(R.string.history))
-        assertExamplesFit()
     }
 
     @Test
@@ -47,10 +41,5 @@ class TranslationsTest {
         }
         // Android has older codes for some languages.
         assertEquals(supportedLanguages().map(Locale::forLanguageTag), offered.map(Locale::forLanguageTag))
-    }
-
-    private fun assertExamplesFit() {
-        val examples = resources.getStringArray(R.array.examples)
-        assertTrue(examples.size in 1..MOST_EXAMPLES)
     }
 }

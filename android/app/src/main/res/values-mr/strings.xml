@@ -33,15 +33,6 @@
 
     <string name="how_it_works">जे रूपांतर किंवा हिशोब करायचा आहे तो साध्या शब्दांत लिहा.</string>
     <string name="try_this">उदाहरणार्थ:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 फूट सेमीमध्ये</item>
-        <item>95 °F</item>
-        <item>80वर 20% सूट</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>संध्याकाळी 5 ला दुबई</item>
-    </string-array>
 
     <string name="unfinished">इनपुट अपूर्ण आहे</string>
     <string name="unknown_word">अनोळखी शब्द</string>

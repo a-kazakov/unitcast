@@ -13,6 +13,8 @@ import net.akazakov.unitcast.bindings.languageFor
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.EngineCalculator
 import net.akazakov.unitcast.data.CoreUsage
+import net.akazakov.unitcast.data.ExampleFiles
+import net.akazakov.unitcast.data.ExampleSource
 import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.data.RatesWorker
@@ -50,6 +52,7 @@ class Services(
     languageOf: (String) -> String? = ::languageFor,
     val supported: () -> List<String> = { net.akazakov.unitcast.bindings.languages() },
     usage: StoredUsage = CoreUsage,
+    examples: ExampleSource? = null,
     calculatorFor: ((Languages, UserData) -> Calculator)? = null,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -60,6 +63,8 @@ class Services(
         usage,
     )
     val languages = Languages(userData, languageOf, { keyboardTags(application) }, ::systemTags)
+
+    val examples: ExampleSource = examples ?: ExampleFiles(application)
 
     val calculator: Calculator = calculatorFor?.invoke(languages, userData) ?: EngineCalculator(
         scope,

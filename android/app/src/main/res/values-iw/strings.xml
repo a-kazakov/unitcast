@@ -34,15 +34,6 @@
 
     <string name="how_it_works">אפשר להקליד המרה או חישוב במילים רגילות.</string>
     <string name="try_this">למשל:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 רגל במטרים</item>
-        <item>95 °F</item>
-        <item>20% הנחה על 80</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>15:00 ניו יורק</item>
-    </string-array>
 
     <string name="unfinished">השאילתה לא הושלמה</string>
     <string name="unknown_word">מילה לא מוכרת</string>

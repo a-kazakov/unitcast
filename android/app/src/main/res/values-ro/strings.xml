@@ -34,15 +34,6 @@
 
     <string name="how_it_works">Scrieți o conversie sau un calcul în cuvinte simple.</string>
     <string name="try_this">De exemplu:</string>
-    <string-array name="examples">
-        <item>100 €</item>
-        <item>6 ft în cm</item>
-        <item>95 °F</item>
-        <item>20% reducere la 80</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Londra</item>
-    </string-array>
 
     <string name="unfinished">Expresia nu este completă</string>
     <string name="unknown_word">Cuvânt necunoscut</string>

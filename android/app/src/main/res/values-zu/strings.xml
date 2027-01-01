@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Bhala ukuguqulwa noma isibalo ngamagama avamile.</string>
     <string name="try_this">Zama lokhu:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 ft ku-cm</item>
-        <item>95 °F</item>
-        <item>R80 ngesaphulelo sika-20%</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>15:00 London</item>
-    </string-array>
 
     <string name="unfinished">Umbuzo awuphelele</string>
     <string name="unknown_word">Igama elingaziwa</string>

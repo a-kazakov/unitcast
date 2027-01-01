@@ -1,0 +1,67 @@
+target: {a} în {b}
+1 100 km pe oră în m/s
+1 6 litri la 100 km în km/l
+1 5 picioare și 3 inci în cm
+1 37 de grade în fahrenheit
+1 350 de grade Fahrenheit în Celsius
+1 5 mile în km
+1 20 de kilometri în mile
+1 1.80 m în picioare
+1 80 mp în picioare pătrate
+1 5 metri cubi în litri
+1 12 ari în mp
+1 2 hectare în mp
+1 180 de livre în kg
+1 2 tone în kg
+1 5 chintale în kg
+1 500 de grame în uncii
+1 100 CP în kW
+1 câte grame are o livră
+2 20% reducere la 80 de lei
+2 curs dolar
+2 50 lei în euro
+2 1 USD în RON
+3 20% din 500
+3 ce procent din 80 este 20
+3 1999 în cifre romane
+3 rădăcina pătrată din 16
+3 radical de ordinul 3 din 27
+3 sinus de 30 de grade
+3 2 la puterea 10
+3 jumătate din 50
+3 350 fără 20%
+4 ce zi este 4 iulie 2030
+4 câte zile are 2032
+4 câte zile mai sunt până la 1 iunie
+4 peste 3 zile
+4 3 zile în urmă
+4 peste o săptămână
+4 acum două săptămâni
+4 lunea viitoare
+4 ora în Chișinău
+4 ora la Paris
+4 9 dimineața la Londra
+4 8 seara la Viena
+4 de la 9:00 la 17:30
+4 2 ore și jumătate în minute
+4 o oră și 20 de minute în secunde
+4 jumătate de oră în minute
+4 peste două ore
+4 peste 45 de minute
+4 9:00 Johannesburg
+4 15:00 Almatî
+4 18:00 Bangkok
+4 8:30 Bagdad
+4 20:00 Stockholm
+4 12:00 Dublin
+4 7:30 Santiago de Chile
+4 16:45 Los Angeles
+5 100 de zile în săptămâni și zile
+6 240 km cu 80 km/h
+6 100 de km în 2 ore
+6 4 pe 5 metri
+6 2000 kcal/zi în W
+7 100 de lei împărțiți la 5 persoane
+7 35 de lei pe oră timp de 8 ore
+7 5 kg la 12 lei pe kg
+7 5 euro kilul în lei pe kg

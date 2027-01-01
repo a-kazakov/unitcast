@@ -33,15 +33,6 @@
 
     <string name="how_it_works">ልወጣ ወይም ስሌት በተራ ቃላት ይጻፉ።</string>
     <string name="try_this">ይህን ይሞክሩ፦</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 ጫማ በሜትር</item>
-        <item>95 °F</item>
-        <item>20% ቅናሽ ከ80</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>3 PM ዱባይ</item>
-    </string-array>
 
     <string name="unfinished">ጥያቄው አልተጠናቀቀም</string>
     <string name="unknown_word">ያልታወቀ ቃል</string>

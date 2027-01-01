@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Mag-type ng conversion o kuwenta gamit ang karaniwang salita.</string>
     <string name="try_this">Subukan ito:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 ft sa cm</item>
-        <item>95 °F</item>
-        <item>20% off sa 80</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>3 pm Dubai</item>
-    </string-array>
 
     <string name="unfinished">Hindi pa tapos ang input</string>
     <string name="unknown_word">Hindi kilalang salita</string>

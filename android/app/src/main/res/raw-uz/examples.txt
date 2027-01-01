@@ -1,0 +1,56 @@
+target: {a} necha {b}
+1 120 km/soat necha mil/soat
+1 36.6 daraja necha farengeyt
+1 100 °F selsiyda
+1 5 mil necha km
+1 10 dyuym necha sm
+1 180 sm necha fut
+1 70 kilo necha funt
+1 180 funt necha kilogramm
+1 3 tonna necha kg
+1 2.5 litr necha ml
+1 6 sotix necha kvadrat metr
+1 80 kv metr necha kv fut
+1 3 kub metr necha litr
+1 150 ot kuchi necha kVt
+2 80 ming so'mdan 20% chegirma
+2 dollar kursi
+2 100 dollar necha so'm
+2 50 yevro necha so‘m bo‘ladi
+3 500 ning 20 foizi
+3 20 80 ning necha foizi
+3 1999 Rim raqamlarida
+3 16 ning kvadrat ildizi
+3 sinus 30 gradus
+3 5 ning kvadrati
+3 25 plyus 17
+4 2030-yil 4-iyul haftaning qaysi kuni
+4 2032-yilda necha kun bor
+4 1-yanvargacha necha kun qoldi
+4 3 kundan keyin
+4 3 kun oldin
+4 ikki haftadan so'ng
+4 kelasi dushanba
+4 o'tgan juma
+4 Toshkentda soat necha
+4 Moskva vaqti bilan kechki soat 7
+4 9:00 dan 17:30 gacha
+4 yarim soat necha daqiqa
+4 2 soat 30 minut necha minut
+4 1:30 necha daqiqa
+4 45 daqiqadan keyin
+4 16:45 Nayrobi
+4 9:00 Kalkutta
+4 15:00 Gonkong
+4 18:00 Bayrut
+4 8:30 Xelsinki
+4 20:00 Brisben
+4 12:00 Gavana
+4 7:30 San-Fransisko
+5 100 kun necha hafta va kun
+6 240 km 60 km/soat tezlikda
+6 100 km 2 soatda
+6 2000 kcal/kun necha W
+7 soatiga 15 dollar * 8 soat
+7 15 dollar/soat * 90 daqiqa
+7 4 kishiga 240 ming so'm

@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Түрлендіруді немесе есепті қарапайым сөзбен жазыңыз.</string>
     <string name="try_this">Мысалы:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 фут неше см</item>
-        <item>95 °F</item>
-        <item>80 теңгеден 20% жеңілдік</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Мәскеу</item>
-    </string-array>
 
     <string name="unfinished">Сұрау аяқталмаған</string>
     <string name="unknown_word">Белгісіз сөз</string>

@@ -34,15 +34,6 @@
 
     <string name="how_it_works">Напишите обичним речима шта треба конвертовати или израчунати.</string>
     <string name="try_this">На пример:</string>
-    <string-array name="examples">
-        <item>100 €</item>
-        <item>6 стопа у цм</item>
-        <item>95 °F</item>
-        <item>20% попуста на 80</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Лондон</item>
-    </string-array>
 
     <string name="unfinished">Упит није довршен</string>
     <string name="unknown_word">Непозната реч</string>

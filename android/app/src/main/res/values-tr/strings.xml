@@ -33,15 +33,6 @@
 
     <string name="how_it_works">Çevirmek veya hesaplamak istediğini günlük kelimelerle yaz.</string>
     <string name="try_this">Örneğin:</string>
-    <string-array name="examples">
-        <item>100 $</item>
-        <item>6 ft kaç cm</item>
-        <item>95 °F</item>
-        <item>80\'den %20 indirim</item>
-        <item>20 $ + 10 €</item>
-        <item>sqrt(16)</item>
-        <item>15:00 Berlin</item>
-    </string-array>
 
     <string name="unfinished">Sorgu tamamlanmadı</string>
     <string name="unknown_word">Bilinmeyen kelime</string>

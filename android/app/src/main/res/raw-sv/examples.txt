@@ -1,0 +1,56 @@
+target: {a} i {b}
+1 90 km i timmen i m/s
+1 7 liter på 100 km i mpg
+1 6 fot 2 tum i cm
+1 37 grader i fahrenheit
+1 350 grader fahrenheit i celsius
+1 5 miles i km
+1 1.80 m i fot
+1 150 pund i kg
+1 3 hekto i gram
+1 2.5 kilo i pund
+1 3 dl i ml
+1 65 kvm i kvadratfot
+1 2 kubikmeter i liter
+1 225 °C i °F
+1 hur många gram går det på ett pund
+1 hur många cm är en tum
+2 20% rabatt på 800 kr
+2 dollarkurs
+2 500 kr i euro
+2 15 procent av 240 kr
+3 20% av 500
+3 hur många procent är 20 av 80
+3 1999 med romerska siffror
+3 roten ur 16
+3 kubikroten ur 27
+3 sinus för 30 grader
+3 2 upphöjt till 10
+3 hälften av 50
+3 tjugofem gånger fyra
+4 vilken veckodag är 4 juli 2030
+4 hur många dagar har 2032
+4 dagar kvar till 1 juni
+4 om 3 dagar
+4 för 3 dagar sedan
+4 för två veckor sedan
+4 nästa måndag
+4 vad är klockan i Tokyo
+4 från 9:00 till 17:30
+4 en och en halv timme i minuter
+4 en halvtimme i sekunder
+4 en kvart i sekunder
+4 2 h 45 min i minuter
+4 om en timme
+4 om 45 minuter
+4 16:45 Kapstaden
+4 18:00 Riyadh
+4 8:30 Madrid
+4 20:00 Dublin
+4 12:00 Havanna
+5 100 dagar i veckor och dagar
+6 240 km i 80 km/h
+6 4 gånger 5 meter
+6 2000 kcal/dag i W
+7 1200 kr på 4 personer
+7 150 kr i timmen * 8 timmar

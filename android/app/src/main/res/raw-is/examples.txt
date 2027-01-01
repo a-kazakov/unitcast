@@ -1,0 +1,49 @@
+target: {a} í {b}
+1 120 km/klst í mílur á klukkustund
+1 36.6 °C í °F
+1 100 gráður á Fahrenheit í Celsíus
+1 5 mílur í km
+1 55 tommur í sentimetrum
+1 hvað er 1 únsa mörg grömm
+1 2.5 lítrar í ml
+1 30 fermetrar í ferfet
+1 3 rúmmetrar í lítrum
+1 150 hestöfl í kW
+2 20% afsláttur af 8000 kr
+2 gengi dollars
+2 20 dollarar í krónum
+2 100 evrur í íslenskum krónum
+2 5000 kr. í dollurum
+2 fimm þúsund krónur í evrum
+2 20 prósent af 5000 krónum
+3 hversu mörg prósent eru 20 af 80
+3 1999 í rómverskum tölum
+3 kvaðratrótin af 16
+3 sínus af 30 gráðum
+3 5 í öðru veldi
+3 100 deilt með 4
+4 hvaða vikudagur er 4. júlí 2030
+4 hversu margir dagar eru til 1. maí
+4 eftir 3 daga
+4 fyrir 3 dögum
+4 næsta mánudag
+4 hvað er klukkan í Kaupmannahöfn
+4 klukkan í Stokkhólmi
+4 15:00 að íslenskum tíma
+4 einn og hálfur tími í mínútum
+4 eftir 45 mínútur
+4 7:30 Lagos
+4 16:45 Dakka
+4 9:00 Djakarta
+4 15:00 Dubai
+4 18:00 Lundúnir
+4 8:30 Fídjí
+4 20:00 Karakas
+4 12:00 Montréal
+5 100 dagar í vikum og dögum
+6 240 km á 60 km hraða
+6 10 km á 50 mínútum
+6 2000 kcal/dag í W
+7 3500 kr á tímann í 8 tíma
+7 5 kg á 500 kr
+7 12000 kr fyrir 4 manns

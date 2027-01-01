@@ -1,19 +1,28 @@
 package net.akazakov.unitcast.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.style.ResolvedTextDirection
 import net.akazakov.unitcast.calculation.UnitWord
+import net.akazakov.unitcast.data.Example
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /** On a screen that goes from right to left, a unit still has its signs where its own letters expect them. */
@@ -31,22 +40,67 @@ class LabelDirectionTest {
     @Config(qualifiers = "iw-ldrtl-w411dp-h915dp-mdpi")
     fun `the mark inside a Hebrew abbreviation stays between its letters`() = check("כ״ס/ק״ג")
 
+    @Test
+    fun `an example is read from right to left if it has a word, and a formula from left to right`() {
+        val sum = Example(5, "5 ft 4 in + 8 cm إلى ft+in")
+        val degrees = Example(5, "20 °C إلى °F")
+        screen.show(null, 340, examples = listOf(sum, degrees, Example(6, "2.5 kg / 8")))
+        val to = "إلى".reversed()
+        assertEquals(listOf("ft+in $to cm 8 + in 4 ft 5", "°F $to °C 20", "2.5 kg / 8"), shownIn(Tags.EXAMPLE))
+    }
+
+    @Test
+    fun `the field shows the words in the order of an example, and keeps the text as it was typed`() {
+        val query = "5 ft 4 in + 8 cm إلى ft+in"
+        screen.show(null, 340)
+        rule.onNodeWithTag(Tags.FIELD).performTextInput(query)
+        assertEquals("ft+in ${"إلى".reversed()} cm 8 + in 4 ft 5", charactersOf(rule.onNodeWithTag(Tags.FIELD)))
+        assertEquals(query, screen.field.text.toString())
+        assertEquals(TextRange(query.length), screen.field.selection)
+    }
+
+    @Test
+    fun `a copied and a cut query are as they were typed`() {
+        val query = "5 ft 4 in + 8 cm إلى °C"
+        screen.show(null, 340)
+        val field = rule.onNodeWithTag(Tags.FIELD)
+        field.performTextInput(query)
+        val clipboard = RuntimeEnvironment.getApplication().getSystemService(ClipboardManager::class.java)
+        listOf(SemanticsActions.CopyText, SemanticsActions.CutText).forEach { action ->
+            field.performTextInputSelection(TextRange(0, query.length))
+            clipboard.setPrimaryClip(ClipData.newPlainText("", ""))
+            field.performSemanticsAction(action)
+            rule.waitForIdle()
+            assertEquals(query, clipboard.primaryClip?.getItemAt(0)?.text.toString())
+        }
+        assertEquals("", screen.field.text.toString())
+        field.performSemanticsAction(SemanticsActions.PasteText)
+        rule.waitForIdle()
+        assertEquals(query, screen.field.text.toString())
+    }
+
     /** The signs without letters, and a unit in the letters of the [own] language. */
     private fun check(own: String) {
         val labels = listOf("°C", "$/h", "m²", "°", "%", "′", own)
         screen.show(null, 340)
         screen.state = screen.state.copy(units = labels.map { UnitWord(it, it) })
         rule.waitForIdle()
-        val texts = rule.onAllNodes(hasAnyAncestor(hasTestTag(Tags.UNIT)), useUnmergedTree = true)
-        val shown = List(texts.fetchSemanticsNodes().size) { index ->
-            val layouts = mutableListOf<TextLayoutResult>()
-            texts[index].performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
-            val layout = layouts.single()
-            // The characters as the eye meets them from the left.
-            val text = layout.layoutInput.text.text
-            assertEquals(text.isRightToLeft(), layout.getParagraphDirection(0) == ResolvedTextDirection.Rtl)
-            text.indices.sortedBy { layout.getBoundingBox(it).left }.joinToString("") { "${text[it]}" }
-        }
-        assertEquals(labels.dropLast(1) + labels.last().reversed(), shown)
+        assertEquals(labels.dropLast(1) + labels.last().reversed(), shownIn(Tags.UNIT))
+    }
+
+    /** The texts in the nodes with this [tag]: their characters as the eye meets them from the left. */
+    private fun shownIn(tag: String): List<String> {
+        val texts = rule.onAllNodes(hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
+        return List(texts.fetchSemanticsNodes().size) { charactersOf(texts[it]) }
+    }
+
+    private fun charactersOf(node: SemanticsNodeInteraction): String {
+        val layouts = mutableListOf<TextLayoutResult>()
+        node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+        val layout = layouts.single()
+        val text = layout.layoutInput.text.text
+        assertEquals(text.isRightToLeft(), layout.getParagraphDirection(0) == ResolvedTextDirection.Rtl)
+        val places = text.indices.filter { Character.getType(text[it]) != Character.FORMAT.toInt() }
+        return places.sortedBy { layout.getBoundingBox(it).left }.joinToString("") { "${text[it]}" }
     }
 }

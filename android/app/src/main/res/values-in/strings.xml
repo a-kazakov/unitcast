@@ -32,15 +32,6 @@
 
     <string name="how_it_works">Ketik konversi atau hitungan dengan kata-kata biasa.</string>
     <string name="try_this">Coba ini:</string>
-    <string-array name="examples">
-        <item>$100</item>
-        <item>6 kaki ke cm</item>
-        <item>95 °F</item>
-        <item>80 diskon 20%</item>
-        <item>$20 + €10</item>
-        <item>sqrt(16)</item>
-        <item>jam 15 Mekkah</item>
-    </string-array>
 
     <string name="unfinished">Kueri belum selesai</string>
     <string name="unknown_word">Kata tidak dikenal</string>

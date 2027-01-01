@@ -55,6 +55,7 @@ class ReadingsOfUserTest {
         data,
         FakeRates(),
         languagesFor(data),
+        { _, _ -> emptyList() },
         SavedStateHandle(),
     ).also { runCurrent() }
 

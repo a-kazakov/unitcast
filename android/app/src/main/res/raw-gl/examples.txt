@@ -1,0 +1,50 @@
+target: {a} en {b}
+1 6 litros aos 100 km en km/l
+1 5 pés e 3 polgadas en cm
+1 37 graos en fahrenheit
+1 350 graos fahrenheit a centígrados
+1 5 millas en km
+1 80 metros cadrados en pés cadrados
+1 180 libras en quilos
+1 2 toneladas en kg
+1 100 cabalos en kW
+1 cantos gramos ten unha libra
+1 5 kg a libras
+2 20% de desconto en 80 €
+2 cotización do dólar
+2 20 dólares en euros
+2 20 libras en euros
+3 20% de 500
+3 que porcentaxe é 20 de 80
+3 1999 en números romanos
+3 raíz cadrada de 16
+3 raíz cúbica de 27
+3 seno de 30 graos
+3 a metade de 50
+3 dez por tres máis dous
+4 cantos días ten 2032
+4 dentro de 3 días
+4 hai 3 días
+4 o próximo luns
+4 que hora é en Toquio
+4 que hora é na Habana
+4 das 9:00 ás 17:30
+4 2 horas e media en minutos
+4 media hora en segundos
+4 tres cuartos de hora en minutos
+4 dentro de 45 minutos
+4 7:30 Lagos
+4 16:45 Dhaka
+4 9:00 Taipei
+4 15:00 Amán
+4 18:00 Viena
+4 8:30 Sidney
+4 20:00 A Habana
+4 12:00 Os Ánxeles
+5 100 días en semanas e días
+6 240 km a 80 km/h
+6 2000 kcal/día en W
+7 100 euros entre 5 persoas
+7 15 euros a hora por 8 horas
+7 12 euros o quilo * 300 g
+7 5 kg a 10 €
