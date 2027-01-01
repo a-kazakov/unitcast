@@ -340,6 +340,10 @@ fn a_second_language_keeps_the_first_languages_reading_when_both_fit() {
     let first = engine(&["en"], "en");
     let mut failed = Vec::new();
     for (other, text) in [
+        ("de", "8oz/2 in g"),
+        ("ro", "pi/2 in deg"),
+        ("id", "100M INR"),
+        ("sk", "5 mil km"),
         ("az", "-i"),
         ("az", "0 km/h in min/km"),
         ("az", "5 mil km"),

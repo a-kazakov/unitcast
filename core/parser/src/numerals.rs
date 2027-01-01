@@ -376,6 +376,10 @@ impl Reader<'_> {
                         .and_then(|i| self.parser.data.spellings.get(i))
                         .is_some_and(|u| u.written_before)
                 });
+            let language = self
+                .word()
+                .and_then(|w| w.alt.scale_language)
+                .and_then(|i| self.parser.active_languages.get(i));
             let alone = suffix.stands_alone && self.is(&suffix.text);
             let conversion = next
                 && !prefix
@@ -400,9 +404,7 @@ impl Reader<'_> {
                         .entries(&folded_key(&suffix.text))
                         .any(|(_, old)| {
                             old.written_after
-                                && old.language.as_ref().is_none_or(|l| {
-                                    self.word().is_some_and(|w| w.alt.languages.contains(l))
-                                })
+                                && old.language.as_ref().is_none_or(|l| language == Some(l))
                                 && !old.part
                                 && self.parser.entries(&targets).any(|(_, unit)| {
                                     unit.written_after
@@ -418,9 +420,7 @@ impl Reader<'_> {
                         .parser
                         .entries(&folded_key(&suffix.text))
                         .any(|(_, entry)| {
-                            entry.language.as_ref().is_none_or(|l| {
-                                self.word().is_some_and(|w| w.alt.languages.contains(l))
-                            })
+                            entry.language.as_ref().is_none_or(|l| language == Some(l))
                         })
                     && (!alone || self.word().is_some_and(|w| w.space))
                 {

@@ -16,6 +16,8 @@ pub(crate) struct Alternative {
     pub cost: i32,
     pub shifted: bool,
     pub multiple: bool,
+    // A number suffix only competes with a unit in its own language.
+    pub scale_language: Option<usize>,
     pub languages: BTreeSet<String>,
 }
 
@@ -462,6 +464,35 @@ impl Parser {
             if codes.is_empty() && !zones.is_empty() {
                 codes.extend(self.data.zones.languages_of(&token.text))
             }
+            // A language may spell a power as a single name while another
+            // joins a unit and a number. Neither spelling is extra evidence.
+            if length > 1 && codes.len() < languages.len() {
+                let mut shared = None::<BTreeSet<String>>;
+                for t in rest
+                    .iter()
+                    .take(length)
+                    .filter(|t| t.kind == TokenKind::Word)
+                {
+                    let part = folded_key(&t.text);
+                    let mut known = self
+                        .entries(&part)
+                        .filter_map(|(_, s)| s.language.clone())
+                        .collect::<BTreeSet<_>>();
+                    known.extend(
+                        self.words
+                            .get(&part)
+                            .into_iter()
+                            .flatten()
+                            .filter_map(|w| languages.get(w.lang?).cloned()),
+                    );
+                    if let Some(common) = &mut shared {
+                        common.retain(|l| known.contains(l))
+                    } else {
+                        shared = Some(known)
+                    }
+                }
+                codes.extend(shared.into_iter().flatten());
+            }
             phrases.push(Phrase {
                 token,
                 zones,
@@ -762,6 +793,9 @@ impl Parser {
                     .find(|(_, a)| a.reading.as_ref() == Some(&id))
                 {
                     alt.languages.extend(languages);
+                    if points > *old && words.iter().any(|w| matches!(w.sense, Sense::Scale(_))) {
+                        alt.scale_language = lang;
+                    }
                     *old = old.max(points)
                 }
                 continue;
@@ -915,6 +949,7 @@ impl Parser {
                 out.push((
                     points,
                     Alternative {
+                        scale_language: lang,
                         uses,
                         reading: Some(id),
                         languages,
@@ -971,14 +1006,12 @@ impl Parser {
             if !learned
                 && self.active_languages.len() > 1
                 && ratio > 1.
-                && (alt.uses.iter().any(|s| {
-                    matches!(s, Sense::Number(_))
-                }) || alt.unit.is_some()
-                    && !after_number
-                    && self
-                        .words
-                        .get(&folded)
-                        .is_some_and(|ws| ws.iter().any(|w| matches!(w.sense, Sense::Constant(_))))
+                && (alt.uses.iter().any(|s| matches!(s, Sense::Number(_)))
+                    || alt.unit.is_some()
+                        && !after_number
+                        && self.words.get(&folded).is_some_and(|ws| {
+                            ws.iter().any(|w| matches!(w.sense, Sense::Constant(_)))
+                        })
                     || alt.has(|r| matches!(r, Production::Infix(..))) && unit_count == 0)
             {
                 cost += 50_000.;
