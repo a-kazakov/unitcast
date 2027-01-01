@@ -14,6 +14,7 @@ import kotlinx.coroutines.test.setMain
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.WordChoice
 import net.akazakov.unitcast.data.FakeRates
+import net.akazakov.unitcast.data.FakeScores
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.languagesFor
 import org.junit.After
@@ -43,7 +44,7 @@ class ReadingsOfUserTest {
         val store = PreferenceDataStoreFactory.create(scope = backgroundScope) {
             folder.root.resolve("user.preferences_pb")
         }
-        return UserData(store, backgroundScope, Clock.fixed(Instant.EPOCH, ZoneOffset.UTC))
+        return UserData(store, backgroundScope, FakeScores, Clock.fixed(Instant.EPOCH, ZoneOffset.UTC))
     }
 
     private fun TestScope.sampleModel(data: UserData, vararg languages: String = arrayOf("en")) = UnitcastViewModel(

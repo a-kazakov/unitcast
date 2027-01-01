@@ -9,6 +9,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import net.akazakov.unitcast.data.FakeRates
+import net.akazakov.unitcast.data.FakeScores
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.languagesFor
 import net.akazakov.unitcast.rates.ExchangeRates
@@ -41,6 +42,7 @@ class SettingsViewModelTest {
         val data = UserData(
             PreferenceDataStoreFactory.create(scope = backgroundScope) { folder.root.resolve("user.preferences_pb") },
             backgroundScope,
+            FakeScores,
         )
         val model = SettingsViewModel(languagesFor(data).apply { setUp() }, rates, "1.2.3") { listOf("en") }
         RefreshResult.entries.forEach { result ->

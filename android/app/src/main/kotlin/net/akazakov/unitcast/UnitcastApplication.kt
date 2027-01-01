@@ -12,9 +12,11 @@ import kotlinx.coroutines.flow.first
 import net.akazakov.unitcast.bindings.languageFor
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.EngineCalculator
+import net.akazakov.unitcast.data.CoreScores
 import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.data.RatesWorker
+import net.akazakov.unitcast.data.ScoreKeeper
 import net.akazakov.unitcast.data.StoredRates
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.keyboardTags
@@ -47,6 +49,7 @@ class Services(
     val rates: Rates = StoredRates(RatesStore(application.noBackupFilesDir.resolve("rates.json"))),
     languageOf: (String) -> String? = ::languageFor,
     val supported: () -> List<String> = { net.akazakov.unitcast.bindings.languages() },
+    scores: ScoreKeeper = CoreScores,
     calculatorFor: ((Languages, UserData) -> Calculator)? = null,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -54,6 +57,7 @@ class Services(
     val userData = UserData(
         PreferenceDataStoreFactory.create { application.preferencesDataStoreFile("user") },
         scope,
+        scores,
     )
     val languages = Languages(userData, languageOf, { keyboardTags(application) }, ::systemTags)
 

@@ -36,6 +36,7 @@ class LanguagesTest {
     private fun TestScope.userData() = UserData(
         PreferenceDataStoreFactory.create(scope = backgroundScope) { folder.root.resolve("user.preferences_pb") },
         backgroundScope,
+        FakeScores,
     )
 
     @Test

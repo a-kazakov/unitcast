@@ -51,3 +51,11 @@ internal class Scores private constructor(private val uses: Map<String, Use>) {
         )
     }
 }
+
+/** A local stand-in for use by DataStore and screen tests, including edits and clock changes. */
+internal object FakeScores : ScoreKeeper {
+    override fun ranked(stored: String, now: Instant) = Scores.decoded(stored).ranked(now)
+
+    override fun update(stored: String, added: Set<String>, removed: Set<String>, now: Instant) =
+        Scores.decoded(stored).after(added, removed, now).encoded()
+}

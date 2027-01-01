@@ -47,6 +47,7 @@ data class HistoryEntry(val text: String, val answer: String, val picks: List<Pi
 class UserData(
     private val store: DataStore<Preferences>,
     private val scope: CoroutineScope,
+    private val scores: ScoreKeeper,
     private val clock: Clock = Clock.systemUTC(),
 ) {
     /** Latest first. */
@@ -98,12 +99,12 @@ class UserData(
     }
 
     private fun scoresIn(list: Preferences.Key<String>): Flow<Map<String, Double>> =
-        store.data.map { it[list] }.distinctUntilChanged().map(Scores::decoded)
+        store.data.map { it[list] }.distinctUntilChanged()
             .shareIn(scope, SharingStarted.Eagerly, replay = 1)
-            .map { it.ranked(clock.instant().truncatedTo(ChronoUnit.HOURS)) }
+            .map { scores.ranked(it.orEmpty(), clock.instant().truncatedTo(ChronoUnit.HOURS)) }
 
     private fun count(list: Preferences.Key<String>, added: Set<String>, removed: Set<String>) = change { data ->
-        data[list] = Scores.decoded(data[list]).after(added, removed, clock.instant()).encoded()
+        data[list] = scores.update(data[list].orEmpty(), added, removed, clock.instant())
     }
 
     private fun change(edit: (MutablePreferences) -> Unit) {
