@@ -220,3 +220,50 @@ fn repeated_connectors_can_play_different_roles_in_one_question() {
         assert_eq!(r.parsed.unwrap().text, expected, "{query}");
     }
 }
+
+#[test]
+fn a_compound_target_keeps_factors_outside_the_ambiguous_abbreviation() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    let a = e.answer("1 PB in Gbps*days", &r);
+    let parsed = a.parsed.unwrap();
+    assert!(parsed.text.contains("days"), "{}", parsed.text);
+    let again = e.answer(&parsed.text, &r);
+    assert_eq!(again.answers, a.answers);
+    assert!(parsed.segments.iter().any(|s| s.source.start == 13 && s.source.end == 17));
+}
+
+#[test]
+fn case_in_a_prefixed_target_does_not_introduce_a_second_answer() {
+    let e = engine(&["en"], "en");
+    for (q, text) in [("3/4 in in mm", "19.05 mm"), ("30 MPa in N/mm²", "30 N/mm²")] {
+        let a = e.answer(q, &request("en"));
+        assert_eq!(a.answers.len(), 1, "{q}");
+        assert_eq!(a.answers[0].text, text);
+    }
+}
+
+#[test]
+fn menus_keep_only_meanings_used_by_the_calculation() {
+    for (active, text) in [
+        (vec!["en"], "12 m² * 3"),
+        (vec!["en"], "250 g * 18 chf/kg"),
+        (vec!["es"], "3 m en cm"),
+        (vec!["ko"], "섭씨 180도를 화씨로"),
+        (vec!["ja"], "摂氏180度を華氏に"),
+        (vec!["es", "en"], "1200 mxn / 3 en usd"),
+    ] {
+        let e = engine(&active, "en");
+        let a = e.answer(text, &request(active[0]));
+        assert!(a.error.is_none(), "{text}: {:?}", a.error);
+        assert!(a.menus.is_empty(), "{text}: {:?}", a.menus);
+        assert!(!a.many_targets, "{text}");
+    }
+}
+
+#[test]
+fn a_price_per_unit_uses_the_money_reading_before_a_mechanical_one() {
+    let e = engine(&["en"], "en");
+    let a = e.answer("300 g at 12 pounds per kilo", &request("en"));
+    assert_eq!(a.answers[0].text, "3.60 GBP");
+}
