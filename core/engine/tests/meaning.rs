@@ -422,3 +422,6 @@ fn repeated_targets_retain_the_explicit_conversions() {
         }
     );
 }
+
+#[path = "support/brackets.rs"]
+mod brackets;
