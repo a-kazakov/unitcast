@@ -230,13 +230,21 @@ fn a_compound_target_keeps_factors_outside_the_ambiguous_abbreviation() {
     assert!(parsed.text.contains("days"), "{}", parsed.text);
     let again = e.answer(&parsed.text, &r);
     assert_eq!(again.answers, a.answers);
-    assert!(parsed.segments.iter().any(|s| s.source.start == 13 && s.source.end == 17));
+    assert!(
+        parsed
+            .segments
+            .iter()
+            .any(|s| s.source.start == 13 && s.source.end == 17)
+    );
 }
 
 #[test]
 fn case_in_a_prefixed_target_does_not_introduce_a_second_answer() {
     let e = engine(&["en"], "en");
-    for (q, text) in [("3/4 in in mm", "19.05 mm"), ("30 MPa in N/mm²", "30 N/mm²")] {
+    for (q, text) in [
+        ("3/4 in in mm", "19.05 mm"),
+        ("30 MPa in N/mm²", "30 N/mm²"),
+    ] {
         let a = e.answer(q, &request("en"));
         assert_eq!(a.answers.len(), 1, "{q}");
         assert_eq!(a.answers[0].text, text);

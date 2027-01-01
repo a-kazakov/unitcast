@@ -58,8 +58,41 @@ impl ParsedLine {
         let Some(first) = own.next() else {
             return self.clone();
         };
-        let end = own.next_back().unwrap_or(first).printed.end;
+        let last = own.next_back().unwrap_or(first);
+        let end = last.printed.end;
         let start = first.printed.start;
+        // Numerators are printed together. Another unit may thus lie
+        // between the numerator and denominator of one abbreviation.
+        // Remove the later pieces of that abbreviation only.
+        let mut between = String::new();
+        let mut kept = vec![];
+        let mut cursor = first.printed.end;
+        let mut offset = start.saturating_add(name.encode_utf16().count());
+        for part in self
+            .segments
+            .iter()
+            .filter(|s| s.printed.start >= first.printed.end && s.printed.end <= end)
+        {
+            if part.source != word {
+                let chunk = Span {
+                    start: cursor,
+                    end: part.printed.end,
+                }
+                .text(&self.text)
+                .unwrap_or_default();
+                between.push_str(chunk);
+                offset = offset.saturating_add(chunk.encode_utf16().count());
+                let length = part.printed.end.saturating_sub(part.printed.start);
+                kept.push(Segment {
+                    source: part.source,
+                    printed: Span {
+                        start: offset.saturating_sub(length),
+                        end: offset,
+                    },
+                });
+            }
+            cursor = part.printed.end;
+        }
         let tail = Span {
             start: end,
             end: self.text.encode_utf16().count(),
@@ -88,7 +121,7 @@ impl ParsedLine {
         };
         let prior_end = end.saturating_add(old);
         let name_end = start.saturating_add(name.encode_utf16().count());
-        let replacement_end = name_end.saturating_add(exponent.len());
+        let replacement_end = offset.saturating_add(exponent.len());
         let mut segments: Vec<_> = self
             .segments
             .iter()
@@ -102,6 +135,7 @@ impl ParsedLine {
                 end: name_end,
             },
         });
+        segments.extend(kept);
         let shift = |n: usize| n.saturating_sub(prior_end).saturating_add(replacement_end);
         segments.extend(
             self.segments
@@ -116,7 +150,10 @@ impl ParsedLine {
                 }),
         );
         Self {
-            text: format!("{head}{name}{exponent}{}", tail.get(old..).unwrap_or(tail)),
+            text: format!(
+                "{head}{name}{between}{exponent}{}",
+                tail.get(old..).unwrap_or(tail)
+            ),
             segments,
         }
     }
