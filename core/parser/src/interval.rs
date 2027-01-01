@@ -104,9 +104,7 @@ impl Reader<'_> {
             return self.combine_moment(left, amount);
         }
         if amount.moment() || amount.plain() {
-            if self.has(|p| matches!(p, RangeEndSuffix)) {
-                self.step();
-            }
+            self.skip_role(|p| matches!(p, RangeEndSuffix));
             self.penalty = self.penalty.saturating_sub(4500);
             return self.range(left, amount);
         }
@@ -115,9 +113,7 @@ impl Reader<'_> {
             return self.range(left, amount);
         }
         let before = past || self.has(|p| matches!(p, RelativeSuffix(false)));
-        if self.has(|p| matches!(p, RelativeSuffix(_))) {
-            self.step();
-        }
+        self.skip_role(|p| matches!(p, RelativeSuffix(_)));
         self.binary(
             if before {
                 Operator::Subtract

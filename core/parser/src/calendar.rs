@@ -286,16 +286,12 @@ impl Reader<'_> {
         {
             year = Some(y);
             self.step();
-            if self.has(|r| matches!(r, YearMark)) {
-                self.step();
-            }
+            self.skip_role(|r| matches!(r, YearMark));
         }
         let mut date_end = None;
         let (month, day) = if let Some(m) = self.month(0) {
             self.step();
-            if self.has(|p| matches!(p, DateJoin)) {
-                self.step();
-            }
+            self.skip_role(|p| matches!(p, DateJoin));
             let Some(d) = self.calendar_digits(0, 1..=2) else {
                 self.at = saved;
                 return if self.word().is_some_and(|w| w.alt.number_word().is_some()) {
@@ -311,12 +307,10 @@ impl Reader<'_> {
                     && self.has(|r| matches!(r, Ordinal))
                     && self.token().is_some_and(|t| t.text.ends_with('.'))
             {
-                if self
+                date_end = self
                     .word()
-                    .is_some_and(|w| w.space && w.alt.has(|p| matches!(p, Ordinal)))
-                {
-                    date_end = Some(self.previous());
-                }
+                    .filter(|w| w.space && w.alt.has(|p| matches!(p, Ordinal)))
+                    .map(|_| self.previous());
                 self.step()
             }
             (m, d)
@@ -346,9 +340,7 @@ impl Reader<'_> {
             year = self.calendar_digits(0, 4..=4);
             if year.is_some() {
                 self.step();
-                if self.has(|r| matches!(r, YearMark)) {
-                    self.step();
-                }
+                self.skip_role(|r| matches!(r, YearMark));
                 self.take(".");
             } else {
                 self.at = before

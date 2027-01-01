@@ -75,9 +75,7 @@ impl Reader<'_> {
                 timed = true;
                 self.step();
             } else if place.is_none() {
-                if self.has(|r| matches!(r, Production::Target)) {
-                    self.step();
-                }
+                self.skip_role(|r| matches!(r, Production::Target));
                 let zone_word = self.has(|p| matches!(p, ZoneFirst))
                     || self
                         .get(1)
@@ -108,13 +106,10 @@ impl Reader<'_> {
                 });
         let span = self.from(start);
         if !question {
-            if !initial || self.word().is_some() && !self.is(")") {
+            if !initial || self.word().is_some() && !self.is(")") || timed && offset != 0 {
                 return Ok(None);
             }
             if timed {
-                if offset != 0 {
-                    return Ok(None);
-                }
                 let now = self.reference(asked, false)?;
                 return if let Some(zone) = place {
                     self.convert(now, crate::Target::Zone(zone), span).map(Some)
@@ -134,21 +129,18 @@ impl Reader<'_> {
     // Inside a complete weekday question a final relative day supplies
     // the date of a following clock. Keep the question outside the date.
     fn day_at_end(&self, asked: Span) -> Span {
-        if let Some(name) = asked.text(&self.query.text) {
-            for (i, _) in name.match_indices(' ') {
-                if let Some(tail) = name.get(i.saturating_add(1)..)
-                    && self.parser.words.get(&folded_key(tail)).is_some_and(|ws| {
-                        ws.iter().any(|w| {
-                            matches!(w.sense, crate::lexicon::Sense::Role(RelativeDay, Some(0)))
-                        })
-                    })
-                {
-                    return Span {
-                        start: asked.end.saturating_sub(tail.encode_utf16().count()),
-                        ..asked
-                    };
-                }
+        let mut name = asked.text(&self.query.text).unwrap_or_default();
+        while let Some((_, tail)) = name.split_once(' ') {
+            if self.parser.words.get(&folded_key(tail)).is_some_and(|ws| {
+                ws.iter()
+                    .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(RelativeDay, Some(0))))
+            }) {
+                return Span {
+                    start: asked.end.saturating_sub(tail.encode_utf16().count()),
+                    ..asked
+                };
             }
+            name = tail;
         }
         asked
     }
@@ -187,15 +179,11 @@ impl Reader<'_> {
     fn zone_difference(&mut self) -> Result<Value> {
         let start = self.span();
         self.step();
-        if self.has(|p| matches!(p, ZoneOpening)) {
-            self.step();
-        }
+        self.skip_role(|p| matches!(p, ZoneOpening));
         let first = self
             .zone(false)?
             .ok_or_else(|| error(Reason::Syntax, start))?;
-        if self.has(|p| matches!(p, ZoneConnector)) {
-            self.step();
-        }
+        self.skip_role(|p| matches!(p, ZoneConnector));
         let second = self
             .zone(false)?
             .ok_or_else(|| error(Reason::Syntax, start))?;

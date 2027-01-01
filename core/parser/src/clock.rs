@@ -180,21 +180,6 @@ impl Reader<'_> {
             return self.clock_value(true);
         }
         let standalone = self.at == 0 || following_day;
-        if self.has(|p| matches!(p, ClockPrefix) || standalone && matches!(p, LeadingRate))
-            && self.get(1).is_some_and(|w| {
-                w.alt.has(|p| matches!(p, WeekdayShift(_) | WeekOffset(_)))
-                    || w.alt.uses.iter().any(|s| matches!(s, Sense::Weekday(_)))
-            })
-        {
-            let start = self.span();
-            let at = self.at;
-            self.step();
-            if let Some(mut day) = self.calendar()? {
-                day.node.span = self.from(start);
-                return Ok(Some(day));
-            }
-            self.at = at;
-        }
         if self.at == 0
             && self.has(|r| matches!(r, CurrentMoment | ZoneFirst))
             && self.zone_follows()
@@ -203,9 +188,7 @@ impl Reader<'_> {
             let named_now = self.has(|p| matches!(p, CurrentMoment));
             let mut now = self.reference(start, false)?;
             self.step();
-            if self.has(|r| matches!(r, Production::Target)) {
-                self.step();
-            }
+            self.skip_role(|r| matches!(r, Production::Target));
             let place = self.span();
             let zone = self
                 .zone(false)?
@@ -251,16 +234,12 @@ impl Reader<'_> {
             }
             self.at = at;
         }
-        // A relative date can share a name with a part of the day.
-        // A following clock prefix starts a separate time reading.
-        if self.has(|p| matches!(p, RelativeDay))
-            && self
-                .get(1)
-                .is_some_and(|w| w.alt.has(|p| matches!(p, ClockPrefix)))
+        if self.has(|p| matches!(p, Meridiem(_) | ClockPrefix | Night))
+            && !(self.has(|p| matches!(p, RelativeDay))
+                && self
+                    .get(1)
+                    .is_some_and(|w| w.alt.has(|p| matches!(p, ClockPrefix))))
         {
-            return Ok(None);
-        }
-        if self.has(|p| matches!(p, Meridiem(_) | ClockPrefix | Night)) {
             self.clock_value(false)
         } else {
             Ok(None)
@@ -317,10 +296,7 @@ impl Reader<'_> {
         (self.has(|p| matches!(p, CurrentMoment))
             && self
                 .parser
-                .words
-                .get(&folded_key(first))?
-                .iter()
-                .any(|w| matches!(w.sense, Sense::Role(ZoneLast, _))))
+                .role_in(&folded_key(first), |r| matches!(r, ZoneLast)))
         .then(|| Span {
             start: token.span.start,
             end: token
@@ -363,19 +339,15 @@ impl Reader<'_> {
             }
         }
         let mut last = self.previous();
-        if zone.is_some()
-            && let Some(suffix) = self.shared_zone_suffix()
-        {
-            last = last.union(suffix);
-        }
-        if zone.is_some()
-            && self.has(|r| matches!(r, CurrentMoment))
-            && self
+        if zone.is_some() && self.has(|r| matches!(r, CurrentMoment)) {
+            last = last.union(self.shared_zone_suffix().unwrap_or(last));
+            if self
                 .get(1)
                 .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target)))
-            && self.get(2).is_some_and(|w| w.alt.zone.is_some())
-        {
-            self.step();
+                && self.get(2).is_some_and(|w| w.alt.zone.is_some())
+            {
+                self.step();
+            }
         }
         Ok((zone, last))
     }
@@ -409,9 +381,6 @@ impl Reader<'_> {
         Ok(field)
     }
     pub fn clock_value(&mut self, iso: bool) -> Result<Option<Value>> {
-        if self.word().is_none() {
-            return Ok(None);
-        };
         let start = self.span();
         let saved = self.at;
         let mut before = self.clock_mark();
@@ -484,18 +453,6 @@ impl Reader<'_> {
             self.at = saved;
             return Ok(None);
         };
-        if !colon
-            && !fixed
-            && self.has(|r| matches!(r, ClockSuffix))
-            && self.has(|r| matches!(r, Ordinal))
-            && self.get(1).is_some_and(|w| w.token.value().is_some())
-            && self
-                .get(2)
-                .is_some_and(|w| w.alt.has(|r| matches!(r, Percentage)))
-        {
-            self.at = saved;
-            return Ok(None);
-        }
         let suffix = self
             .word()
             .and_then(|w| w.alt.roles().find(|(p, _)| matches!(p, ClockSuffix)));
@@ -686,7 +643,7 @@ impl Reader<'_> {
                 && self.get(1).is_some_and(|w| w.alt.unit.is_some()));
         let start_duration = previous.is_some_and(|w| {
             matches!(w.token.text.as_str(), "*" | "/")
-                || saved > 1 && w.alt.has(|p| matches!(p, WholeSums))
+                || saved > 1 && !ending_interval && w.alt.has(|p| matches!(p, WholeSums))
                 || w.alt.has(|p| {
                     matches!(p, Production::Target) && !w.alt.has(|r| matches!(r, RangeMiddle))
                 })
@@ -701,7 +658,7 @@ impl Reader<'_> {
             && (hour >= 24
                 || slash
                 || self.operator_at_offset(0) == Some(Operator::Multiply)
-                || self.has(|p| matches!(p, WholeSums))
+                || !interval && self.has(|p| matches!(p, WholeSums))
                 || self.get(1).is_none() && self.token().is_some_and(|t| t.value().is_some())
                 || continuation
                 || target
