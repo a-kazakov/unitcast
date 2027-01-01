@@ -1,0 +1,73 @@
+# a time alone is today
+3:15 late	Dudeka 29, 2026, 3:15 late home
+3 late	Dudeka 29, 2026, 3:00 late home
+12 early	Dudeka 29, 2026, 12:00 early home
+12 late	Dudeka 29, 2026, 12:00 late home
+15 late	Dudeka 29, 2026, 3:00 late home
+0:30 early	Dudeka 29, 2026, 12:30 early home
+0:05	Dudeka 29, 2026, 12:05 early home
+23:59:58.5	Dudeka 29, 2026, 11:59:58 late home
+noon	Dudeka 29, 2026, 12:00 late home
+midnight	Dudeka 29, 2026, 12:00 early home
+# now
+now	Dudeka 29, 2026, 9:36 late home
+# a time in a zone is on the current date there
+3 late far away	Dudeka 30, 2026, 3:00 late far away
+noon middle+05:30	Dudeka 30, 2026, 12:00 late middle+05:30
+# a zone is a target
+now in far away	Dudeka 29, 2026, 9:36 late home → far away
+3 late far away in home	Dudeka 30, 2026, 3:00 late far away → home
+now to middle-03:00	Dudeka 29, 2026, 9:36 late home → middle-03:00
+# timestamps
+1700000000 unix	1700000000 unix
+-5 unix	−5 unix
+1700000000 unix in far away	1700000000 unix → far away
+now in unix	Dudeka 29, 2026, 9:36 late home → unix
+5 unix + 3 zorks	5 unix + 3 zorks
+# two times of day have a difference without a date
+17:30 - 9:00	5:30 late − 9:00 early
+9:00 late - 5 late	9:00 late − 5:00 late
+# a minus from an earlier to a later time of day is an interval
+9:00 - 17:30	5:30 late − 9:00 early
+9 early-5 late	5:00 late − 9:00 early
+9 early home - 5 late	Dudeka 29, 2026, 9:00 early home − Dudeka 29, 2026, 5:00 late home
+# digits with a colon are a duration where only that fits
+1:30 in zorklets	1 zork + 30 zorklets → zorklets
+0:45 in zorklings	45 zorklets → zorklings
+9 blips in 1:30	9 blips ÷ (1 zork + 30 zorklets)
+9 blips in 55:30	9 blips ÷ (55 zorklets + 30 zorklings)
+9 blips in 3:30:15	9 blips ÷ (3 zorks + 30 zorklets + 15 zorklings)
+2 * 1:30	2 × (1 zork + 30 zorklets)
+9 early + 1:30	Dudeka 29, 2026, 9:00 early home + (1 zork + 30 zorklets)
+25:00	25 zorklets
+1:30 wo zorklets	1 zork + 30 zorklets → zorklets
+# some forms of a unit say that a time is converted to it
+1:30 zorkletone	1 zork + 30 zorklets → zorklets
+2 zorks 15 zorklets zorkletone	2 zorks + 15 zorklets → zorklets
+2 zorkone	2 zorks
+8:15 - 16:45 zorkone	4:45 late − 8:15 early → zorks
+# digits with a colon for one of a unit are a pace
+5:30/bloop	(5 zorklets + 30 zorklings)/bloop
+5:30 per bloop	(5 zorklets + 30 zorklings)/bloop
+10 bloops at 5:30/bloop	10 bloops × ((5 zorklets + 30 zorklings)/bloop)
+5:30 / 2	(5 zorks + 30 zorklets) ÷ 2
+# digits with a colon before a duration are a quantity
+1:30 zorks	1.5 zorks
+5:30 zorks/blip	5.5 zorks/blip
+1:20 zorks	(4 ÷ 3) zorks
+30:30 zorks	30.5 zorks
+1:30:36 zorks	1.51 zorks
+3 zorks + 1:30 zorks	3 zorks + 1.5 zorks
+# a time that does not exist
+9:60	InvalidNumber: 9:60
+13 early	InvalidNumber: 13 early
+0 late	InvalidNumber: 0 late
+25:00 far away	InvalidNumber: 25:00 far away
+1:75 zorks	InvalidNumber: 1:75 zorks
+now to middle+20:00	InvalidNumber: middle+20:00
+# a time before other units
+1:30 blips	Syntax: blips
+# a short offset
+noon middle+3	Dudeka 30, 2026, 12:00 late middle+03:00
+noon middle-3:30	Dudeka 30, 2026, 12:00 late middle-03:30
+noon middle+3 zorks	Dudeka 30, 2026, 12:00 late middle + 3 zorks

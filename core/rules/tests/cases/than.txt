@@ -1,0 +1,15 @@
+# a part more or less
+20% more than 80	80 + 20% × 80
+20% less than 80 blips	80 blips − 20% × 80 blips
+# an amount more or less
+3 blips more than 2 bloops	2 bloops + 3 blips
+3 less than 10	10 − 3
+# it binds to the next value only
+3 more than 10 * 2	(10 + 3) × 2
+# the dimensions differ
+3 blips more than 2 zorks	IncompatibleUnits: 3 blips more than 2 zorks
+3 less than 2 zorks	IncompatibleUnits: 3 less than 2 zorks
+3 zorks more than now	IncompatibleUnits: 3 zorks more than now
+# half of the phrase or nothing after it
+3 more	Incomplete: more
+3 less than	Incomplete: than

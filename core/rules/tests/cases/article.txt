@@ -1,0 +1,21 @@
+# before a unit it is one
+a blip	1 blip
+a blip in bloops	1 blip → bloops
+3 blips + a bloop	3 blips + 1 bloop
+a blip/zork	1 blip/zork
+# between two units it divides
+3 blips a zork	3 blips/zork
+¤3 each blip	3 FRB/blip
+¤3 a blip for 2 blips	3 FRB/blip × 2 blips
+# each before a quantity cancels or divides
+¤3/zork each 2 zorks	3 FRB/zork × 2 zorks
+¤3 each 2 zorks	3 FRB ÷ 2 zorks
+# a side without a unit is incompatible
+¤3 each 2	IncompatibleUnits: ¤3 each 2
+now each 2 zorks	IncompatibleUnits: now each 2 zorks
+# an article needs a unit
+a 3 blips	Syntax: a
+a now	Syntax: a
+# nothing after the word
+3 blips a	Incomplete: a
+3 blips each	Incomplete: each

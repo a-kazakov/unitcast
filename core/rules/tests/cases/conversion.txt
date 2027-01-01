@@ -1,0 +1,80 @@
+# a unit is a target
+5 bloops in blips	5 bloops → blips
+5 bloops to blips	5 bloops → blips
+5 bloops → blips	5 bloops → blips
+5 bloops -> blips	5 bloops → blips
+5 bloops in blips in blorps	5 bloops → blips → blorps
+# it converts everything on its left
+5 bloops + 3 blips in blorps	5 bloops + 3 blips → blorps
+(1 + 1) * 2 bloops in blips	(1 + 1) × 2 bloops → blips
+# a unit can have the name of the word
+5 in in in	5 blips → blips
+5 in in bloops	5 blips → bloops
+5 in + 3 in in in	5 blips + 3 blips → blips
+# a reading that fits the target as it is goes first
+6 zz at 3 glims/zork in zorks	6 glims ÷ 3 glims/zork → zorks
+6 zz at 3 glims/zork in glims	6 zorks × 3 glims/zork → glims
+# a name can end with the word
+5 glim in heavy dax	5 glims → heavy daxes
+5 glim in	5 glim×blips
+5 glim in in glim in	5 glim×blips → glim×blips
+# an inverse dimension can be converted
+5 blips/zork in zorks/blip	5 blips/zork → zorks/blip
+# a word that contains a number divides as this amount
+5 dollops/gribble	5 dollops ÷ 1000 FRB
+# a zone, a percentage and a number base are targets
+noon in far away	Dudeka 29, 2026, 12:00 late home → far away
+noon in far away in home	Dudeka 30, 2026, 12:00 late far away → home
+0.5 to %	0.5 → %
+255 in base 16	255 → base 16
+now in unix	Dudeka 29, 2026, 9:36 late home → unix
+# a quantity in a quantity divides
+6 blips in 2 zorks	6 blips ÷ 2 zorks
+6 blips + 1 bloop in 2 zorks	(6 blips + 1 bloop) ÷ 2 zorks
+6 in in 2 zorks	6 blips ÷ 2 zorks
+# a quantity that cancels a denominator multiplies
+¤5/zork in 3 zorklets	5 FRB/zork × 3 zorklets
+5 hums in 3 zorks	5 hums × 3 zorks
+(¤5 + 3 froblings)/zork in 3 zorks	(5 FRB + 3 froblings)/zork × 3 zorks
+(5 blips + 3 blips)/bloop in 3 bloops	(5 blips + 3 blips)/bloop × 3 bloops
+5 bloops 3 blips per blorp in 3 blorps	(5 bloops + 3 blips)/blorp × 3 blorps
+# a unit without a number is one of it
+¤/zork in froblings/zorklet	1 FRB/zork → froblings/zorklet
+bloop in blips	1 bloop → blips
+# the dimensions differ
+5 bloops in zorks	IncompatibleUnits: 5 bloops in zorks
+5 to blips	IncompatibleUnits: 5 to blips
+now in blips	IncompatibleUnits: now in blips
+5 bloops in far away	IncompatibleUnits: 5 bloops in far away
+5 bloops in %	IncompatibleUnits: 5 bloops in %
+# a number is not a target
+5 bloops in 3	MissingOperator: 3
+5 in 3 zorks	MissingOperator: 3
+# nothing after the word
+5 zorks in	Incomplete: in
+5 bloops to	Incomplete: to
+5 bloops →	Incomplete: →
+# a unit without a number is one of it before any conversion
+bloop blips	1 bloop → blips
+bloop into blips	1 bloop → blips
+bloop → blips	1 bloop → blips
+blips/zork zorks/blip	1 blip/zork → zorks/blip
+# a unit before an amount of its dimension is the target
+blips in a bloop	1 bloop → blips
+blips in 3 bloops	3 bloops → blips
+blips in 1 bloop + 2 bloops	1 bloop + 2 bloops → blips
+blips in 3 zorks	1 blip ÷ 3 zorks
+# a unit alone is not a value
+bloop	Syntax: bloop
+bloop + 3 blips	Syntax: bloop
+# a target may be for an amount
+5 blips/zork in blips/100 zorks	5 blips/zork → blips/100 zorks
+5 blips/zork in blips per 100 zorklets	5 blips/zork → blips/100 zorklets
+5 blips/zork in blips/1.5 zorks	Syntax: /
+# a target for what stands above the line keeps the units below it
+5 bloops/zork in blips	5 bloops/zork → blips/zork
+5 bloops / 2 zorks in blips	5 bloops ÷ 2 zorks → blips/zork
+5 bloops/zork blips	5 bloops/zork → blips/zork
+8 zorks/FRB at 2 bloops/zork in blips	8 zorks/FRB × 2 bloops/zork → blips/FRB
+5 bloops/zork in zorklets	IncompatibleUnits: 5 bloops/zork in zorklets
+5 hums in fizzles	IncompatibleUnits: 5 hums in fizzles

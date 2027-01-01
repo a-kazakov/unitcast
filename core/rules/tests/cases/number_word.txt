@@ -1,0 +1,79 @@
+# numbers in words
+unu	1
+dudek-tri	23
+dudek tri	23
+sento and kvin	105
+sento kvin	105
+du sento	200
+undek sento	1100
+du mylo tri sento dudek unu	2321
+tri sento mylo	300,000
+du milion kvin mylo ses	2,005,006
+unu doz	12
+# an article before a multiple
+a sento	100
+a doz blips	12 blips
+a mylo and unu	1001
+# digits before a multiple
+3 sento	300
+2.5 milion	2,500,000
+3 sento mylo blips	300,000 blips
+# digits, a multiple and the rest in words
+2 mylo kvin sento	2500
+2 mylo and dudek blips	2020 blips
+2 mylo and kvin sento	2500
+2 mylo and sento	2100
+2 milion sento mylo	2,100,000
+du milion and tri mylo	2,003,000
+du mylo and dusento	2200
+2 milion 300 mylo kvin sento	2,300,500
+3 sento and kvin	305
+2 miriado kvin mylo	25,000
+2 milion kvin	2,500,000
+# decimals
+tri punkto unu kvar	3.14
+nil punkto nil kvin	0.05
+# parts
+duono	1 ÷ 2
+a triono	1 ÷ 3
+du triono	2 ÷ 3
+duono a blip	(1 ÷ 2) blips
+duono of 80	1 ÷ 2 × 80
+# a whole number and a part
+du and a duono blips	(2 + 1 ÷ 2) blips
+du and duono	2 + 1 ÷ 2
+# a multiple and a part of it
+a milion and a duono blips	(1,000,000 + 1,000,000 ÷ 2) blips
+2 milion kajduono blips	2,500,000 blips
+2 kajduono milion blips	2,500,000 blips
+tri duonajo blips	3.5 blips
+duonajo blip	(1 ÷ 2) blips
+2 milion 5 blips	2,500,000 blips
+2 milion 25	2,250,000
+2 milion 05	2,050,000
+2 milion 250	2,000,250
+2 milion 5 mylo	2,005,000
+du milion kvin	2,500,000
+du milion and kvin	2,000,005
+2 mylo 5	2005
+# words that do not continue the number
+kvin ses	MissingOperator: ses
+dudek nil	MissingOperator: nil
+dudek undek	MissingOperator: undek
+mylo milion	MissingOperator: milion
+doz unu	MissingOperator: unu
+kvin a sento	MissingOperator: a
+# an unfinished number leaves its last word over
+tri punkto	Syntax: punkto
+a unu	Syntax: a
+# a hyphen with spaces is a minus
+dudek - tri	20 − 3
+kvin-tri	5 − 3
+# a part of a multiple
+duono a milion	1 ÷ 2 × 1,000,000
+a triono milion blips	(1 ÷ 3 × 1,000,000) blips
+du and a duono milion	(2 + 1 ÷ 2) × 1,000,000
+duono a doz blips	(1 ÷ 2 × 12) blips
+# a part after digits
+2 and a duono blips	(2 + 1 ÷ 2) blips
+3 mylo and a duono	3000 + 1000 ÷ 2

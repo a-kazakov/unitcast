@@ -1,0 +1,211 @@
+# operators bind as in mathematics
+1 + 2 * 3	1 + 2 × 3
+(1 + 2) * 3	(1 + 2) × 3
+8 - 3 - 2	8 − 3 − 2
+8 - (3 - 2)	8 − (3 − 2)
+8 / 4 / 2	8 ÷ 4 ÷ 2
+8 : 4	8 ÷ 4
+8 : (4 - 2)	8 ÷ (4 − 2)
+2^3^2	2^(3^2)
+(2^3)^2	(2^3)^2
+-2^2	−(2^2)
+2**3	2^3
+(-2)^2	(−2)^2
+2^-1	2^(−1)
+2 * -3	2 × (−3)
++5	5
+3! + 2²	3! + 2^2
+# words of the language pack are operators
+1 plus 2	1 + 2
+6 shared among 3	6 ÷ 3
+3 squared	3^2
+# units follow a number or its exponent
+5 blips	5 blips
+1 blips	1 blip
+2^3 blips	(2^3) blips
+¤5	5 blips
+¤5k	5000 blips
+¤5M	5,000,000 blips
+5k	5000
+2 heap of blips	40 blips
+# a suffix multiplies next to a unit, unless it is a unit of the same kind
+5M	5 zorks
+5M blips	5,000,000 blips
+5 LOTS blips	5,000,000 blips
+5M¤	5,000,000 blips
+BLP 5M	5,000,000 blips
+5M zorks	Syntax: zorks
+5M blips + 5k blips	5,000,000 blips + 5000 blips
+5M / 2 blips	5 zorks ÷ 2 blips
+5M -> zorks	5 zorks → zorks
+5k	5000
+5 k	5000
+# some units also stand before their number, or only there
+BLP 5	5 blips
+blp5k	5000 blips
+5blp	5 blips
+BLP 5/zork	5 blips/zork
+BLP10/BLP5	10 blips ÷ 5 blips
+BLP 10 / BLP 5	10 blips ÷ 5 blips
+3 zorks * BLP5/zork	3 zorks × 5 blips/zork
+3 zorks/BLP^2	3 zorks/blip^2
+bl.500	500 blips
+500 Bl.	500 blips
+Z/5	5 zorks
+5 Z	5 blips
+5 blips/z/5	5 blips/blip ÷ 5
+5 blips Z/	Syntax: Z
+blips 5	Syntax: blips
+# units have exponents, products and quotients
+5 blips/zork	5 blips/zork
+5 blip^2	5 blips^2
+5 blip2	5 blips^2
+5 blip²/zork^2	5 blips^2/zork^2
+5 blip^-1	5/blip
+5 cubic blips	5 blips^3
+5 blips squared	5 blips^2
+5 blip*zork	5 blip×zorks
+5/zork	5/zork
+5/zork/blip	5/zork/blip
+5/zork*blip	5 blips/zork
+5/(zork*blip)	5/zork/blip
+5/heap of blips	Syntax: heap
+5 blips/(zork*blip)	5 blips/zork/blip
+# a unit after a slash divides everything before it
+(5 blips + 3 blips)/zork	(5 blips + 3 blips)/zork
+(5 blips + 3 blips)/zork/blip	(5 blips + 3 blips)/zork/blip
+(5 blips)/zork	5 blips/zork
+(5 + 3)/zork	(5 + 3)/zork
+300 blips / 2 / zork	(300 blips ÷ 2)/zork
+300 blips / (2/zork)	300 blips ÷ (2/zork)
+300 blips / ((2 blips + 1 blip)/zork)	300 blips ÷ ((2 blips + 1 blip)/zork)
+5 blips + 3 blips/zork	IncompatibleUnits: 5 blips + 3 blips/zork
+(5 blips + 3 blips)/zork + 1 blip/zork	(5 blips + 3 blips)/zork + 1 blip/zork
+# the arrow converts the whole value
+5 blips + 3 blips -> blips	5 blips + 3 blips → blips
+5 blips/zork → zork/blip	5 blips/zork → zorks/blip
+5/zork -> zork^-1	5/zork → zork^-1
+5/zork/blip -> zork^-1/blip	5/zork/blip → zork^-1/blip
+50 blips -> heap of blips	Syntax: heap of blips
+5 blips -> zorks	IncompatibleUnits: 5 blips -> zorks
+# functions check their arguments
+root(4 blip^2) + 1 blip	root(4 blips^2) + 1 blip
+sine(1)	sine(1 whirl)
+biggest(1,234)	biggest(1, 234)
+biggest(5 blips; 3 blips)	biggest(5 blips, 3 blips)
+log2(8)	log2(8)
+pi * 2	pi × 2
+biggest(5 blips, 3)	IncompatibleUnits: biggest(5 blips, 3)
+sine(1 blip)	IncompatibleUnits: sine(1 blip)
+pick(5)	Syntax: pick(5)
+# a function without parentheses takes the next value
+root 4	root(4)
+root4	root(4)
+root 4 + 5	root(4) + 5
+root 2^4	root(2^4)
+root -4	root(−4)
+-root 4	−root(4)
+2^root 4	2^root(4)
+root root 16	root(root(16))
+root 4 blip^2	root(4 blips^2)
+sine 3 twirls	sine(3 twirls)
+biggest 4	Syntax: biggest
+root	Incomplete: root
+root 4 5	MissingOperator: 5
+# a number directly before a constant or a function multiplies it
+2pi	2 × pi
+2 pi blips	(2 × pi) blips
+2 root(9)	2 × root(9)
+2 root 9	2 × root(9)
+2pi root(9)	2 × pi × root(9)
+1/2pi	1 ÷ (2 × pi)
+2pi^2	2 × pi^2
+-2pi	−(2 × pi)
+sine(2pi / 3)	sine((2 × pi ÷ 3) whirls)
+2 pi(3)	MissingOperator: (
+2^2pi	MissingOperator: pi
+(1 + 2) pi	MissingOperator: pi
+5 blips pi	MissingOperator: pi
+# several signs of a factorial are one operator
+5!!	5!!
+5! !!	5!!!
+(5!)!	(5!)!
+(5!!)!!!	(5!!)!!!
+-5!!	−5!!
+5!!^2	5!!^2
+# some words only mean a unit next to a quantity of its kind
+5 tick	5 zorks
+3 whirls + 5 tick	3 whirls + 5 twirls
+5 tick + 3 whirls	5 twirls + 3 whirls
+3 whirls - (5 tick + 1 tick)	3 whirls − (5 twirls + 1 twirl)
+arcsine(1) + 5 tick	arcsine(1) + 5 twirls
+3 whirls -> tick	3 whirls → twirls
+3 whirls / 5 tick	3 whirls ÷ 5 zorks
+3 whirls/tick	3 whirls/zork
+sine(5 tick)	IncompatibleUnits: sine(5 tick)
+3 + 5 tick	IncompatibleUnits: 3 + 5 tick
+3 blips + 5 tick	IncompatibleUnits: 3 blips + 5 tick
+biggest(3 whirls; 5 tick)	IncompatibleUnits: biggest(3 whirls; 5 tick)
+3 -> tick	IncompatibleUnits: 3 -> tick
+# a plain number has a unit where only an angle fits
+25 -> twirls	25 whirls → twirls
+25 -> whirls	25 twirls → whirls
+pi / 2 -> twirls	(pi ÷ 2) whirls → twirls
+arcsine(1) -> twirls	arcsine(1) → twirls
+3 twirls + 1	3 twirls + 1 twirl
+1 - 3 twirls	1 twirl − 3 twirls
+biggest(3 twirls; pi)	biggest(3 twirls, pi whirls)
+25 -> blips	IncompatibleUnits: 25 -> blips
+# a number directly after some names is the last argument
+log3(9)	log3(9)
+log(9, 3)	log3(9)
+log₃(9)	log3(9)
+log_1.5 9	log1.5(9)
+log 9	log10(9)
+tenlog(9)	log10(9)
+log(9, 1 + 2)	log(9, 1 + 2)
+log3(9, 3)	Syntax: log3(9, 3)
+tenlog(9, 3)	Syntax: tenlog(9, 3)
+log3	Incomplete: 3
+# the angle of a function only has a unit where it is a number
+arcsine(1)	arcsine(1)
+arcsine(1) twirls	arcsine(1) → twirls
+arcsine(1) * 2	arcsine(1) × 2
+arcsine(1) + 3 twirls	arcsine(1) + 3 twirls
+sine(arcsine(1))	sine(arcsine(1))
+5 blips * arcsine(1)	5 blips × arcsine(1)
+arcsine(1) / arcsine(2)	arcsine(1) ÷ arcsine(2)
+arcsine(1) + 1	(arcsine(1) → whirls) + 1
+arcsine(1) * 2 + 1	(arcsine(1) → whirls) × 2 + 1
+nearest(arcsine(1)) + 1	nearest(arcsine(1) → whirls) + 1
+arcsine(1) * 2 / pi	(arcsine(1) → whirls) × 2 ÷ pi
+1 / arcsine(1)	1 ÷ (arcsine(1) → whirls)
+arcsine(1) * arcsine(2)	(arcsine(1) → whirls) × (arcsine(2) → whirls)
+(arcsine(1) -> twirls) + 1	(arcsine(1) → twirls) + 1
+root(arcsine(1))	root(arcsine(1) → whirls)
+arcsine(1) blips	IncompatibleUnits: arcsine(1) blips
+# the comma can be a decimal separator
+1,5 blips	@comma 1,5 blips
+biggest(1,5; 2)	@comma biggest(1,5; 2)
+# errors name the part to blame
+5 gloop + 3 snark	UnknownWord: gloop
+1,23 gloop	InvalidNumber: 1,23
+gloop 1,23	UnknownWord: gloop
+5 3	MissingOperator: 3
+5 blips (3)	MissingOperator: (
+* 5	Syntax: *
+5 ) 3	Syntax: )
+5 # 3	Syntax: #
+5 blips + 3 zorks	IncompatibleUnits: 5 blips + 3 zorks
+1 + (5 blips - 3) * 2	IncompatibleUnits: 5 blips - 3
+2^(1 blip)	IncompatibleUnits: 2^(1 blip)
+# a query that goes on is incomplete
+	Incomplete: 
+=	Incomplete: 
+5 +	Incomplete: +
+(5	Incomplete: 5
+5 blips/	Incomplete: /
+5 blips ->	Incomplete: ->
+biggest(5,	Incomplete: ,
+2 heap of	Incomplete: heap of
+5 blips + 3 zorks +	Incomplete: +

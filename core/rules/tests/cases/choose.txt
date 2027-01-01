@@ -1,0 +1,9 @@
+# a number of combinations
+5 choose 2	combinations(5, 2)
+(2 + 3) choose 2 / 4	combinations(2 + 3, 2) ÷ 4
+# only numbers can be chosen
+5 blips choose 2	IncompatibleUnits: 5 blips choose 2
+5 choose 2 blips	IncompatibleUnits: 5 choose 2 blips
+5 choose 2%	IncompatibleUnits: 5 choose 2%
+# nothing after choose
+5 choose	Incomplete: choose

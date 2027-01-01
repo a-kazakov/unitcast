@@ -1,0 +1,40 @@
+# a rate for an amount is one rate
+3 glims for 5 FRB/2 glims	3 glims × (5 FRB ÷ 2 glims)
+3 glims/zork for 5 FRB/2 glims	3 glims/zork × (5 FRB ÷ 2 glims)
+3 glims for 5 FRB/zork per 2 glims	3 glims × (5 FRB/zork ÷ 2 glims)
+3 zorks for 5 FRB per (9:00-17:00)	3 zorks × (5 FRB ÷ (5:00 late − 9:00 early))
+5 FRB/zork for 3 zorks / 2 glims	5 FRB/zork × 3 zorks ÷ 2 glims
+3 glims for 5 FRB / 2	3 glims ÷ 5 FRB ÷ 2
+# it cancels a written denominator
+¤5/zork for 3 zorklets	5 FRB/zork × 3 zorklets
+5 blips/zork for 2 zorks	5 blips/zork × 2 zorks
+5 blips/zork for zorklet	5 blips/zork × 1 zorklet
+5 blips/zork at 6 zorklets/blip for 2 zorks	5 blips/zork × 6 zorklets/blip × 2 zorks
+5 blips/zork at 6 blips/zorklet for 2 zorks	5 blips/zork ÷ 6 blips/zorklet × 2 zorks
+¤5/blip/zork for 2 zorks	5 FRB/blip/zork × 2 zorks
+# it cancels an implied denominator
+5 hums for 3 zorks	5 hums × 3 zorks
+2 * 5 hums for 3 zorks	2 × 5 hums × 3 zorks
+5 hums * (1 hum / 2 hums) for 3 zorks	5 hums × (1 hum ÷ 2 hums) × 3 zorks
+5 hums / (1 hum / 2 hums) for 3 zorks	5 hums ÷ (1 hum ÷ 2 hums) × 3 zorks
+# nothing to cancel
+5 for 3 zorks	IncompatibleUnits: 5 for 3 zorks
+(6 blips/zork / 2 blips/zork) for 3 zorks	IncompatibleUnits: (6 blips/zork / 2 blips/zork) for 3 zorks
+now for 3 zorks	IncompatibleUnits: now for 3 zorks
+# nothing after for
+5 hums for	Incomplete: for
+# it divides if there is nothing to cancel
+5 blips for 3 zorks	5 blips ÷ 3 zorks
+¤5/zork for 3 glims	5 FRB/zork ÷ 3 glims
+¤5 for 3	5 FRB ÷ 3
+# the reading that cancels goes before one that divides
+¤5/dollop for 3 dax	5 FRB/dollop × 3 wet daxes
+¤5/dollop for 3 dax in drecks	5 FRB/dollop × 3 wet daxes → drecks
+¤5/dollop for 3 dax in FRB/dollop/glim	5 FRB/dollop ÷ 3 heavy daxes → FRB/dollop/glim
+¤5 for 3 dax	5 FRB ÷ 3 heavy daxes
+3 zorks at ¤5/zork for 2 zorks	3 zorks × 5 FRB/zork ÷ 2 zorks
+# a rate on the right cancels too
+3 zorks for ¤5/zork	3 zorks × 5 FRB/zork
+¤5/zork for 3 zorks/blorp	5 FRB/zork × 3 zorks/blorp
+# the whole left side counts if the last factor does not match
+1 zork + 3 zorklets for ¤5/zork	(1 zork + 3 zorklets) × 5 FRB/zork

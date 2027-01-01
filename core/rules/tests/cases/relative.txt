@@ -1,0 +1,29 @@
+# a duration after or from a moment
+3 zorks after tomorrow	Dudeka 30, 2026 + 3 zorks
+3 zorks from noon	Dudeka 29, 2026, 12:00 late home + 3 zorks
+2 zorks 5 zorklets from now	Dudeka 29, 2026, 9:36 late home + (2 zorks + 5 zorklets)
+# a duration before a moment
+3 zorks before Primo 5, 2027	Primo 5, 2027 − 3 zorks
+# a duration ago
+3 zorks ago	Dudeka 29, 2026, 9:36 late home − 3 zorks
+2 zorks 5 zorklets ago	Dudeka 29, 2026, 9:36 late home − (2 zorks + 5 zorklets)
+# a duration ahead
+in 3 zorks	Dudeka 29, 2026, 9:36 late home + 3 zorks
+in 2 zorks 5 zorklets	Dudeka 29, 2026, 9:36 late home + (2 zorks + 5 zorklets)
+# whole units longer than that of the clock are counted from the current day
+in 3 zorkages	Dudeka 29, 2026 + 3 zorkages
+3 zorkages ago	Dudeka 29, 2026 − 3 zorkages
+1.5 zorkages ago	Dudeka 29, 2026, 9:36 late home − 1.5 zorkages
+3 zorkages 2 zorks ago	Dudeka 29, 2026, 9:36 late home − (3 zorkages + 2 zorks)
+3 zorkages from now	Dudeka 29, 2026, 9:36 late home + 3 zorkages
+# anything else is incompatible
+3 blips after now	IncompatibleUnits: 3 blips after now
+3 zorks after 2 zorks	IncompatibleUnits: 3 zorks after 2 zorks
+now before 3 zorks	IncompatibleUnits: now before 3 zorks
+3 blips ago	IncompatibleUnits: 3 blips ago
+now ago	IncompatibleUnits: now ago
+3 ago	IncompatibleUnits: 3 ago
+# nothing after the word
+3 zorks after	Incomplete: after
+3 zorks before	Incomplete: before
+3 zorks from	Incomplete: from
