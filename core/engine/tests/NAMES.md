@@ -42,3 +42,5 @@ The catalog tests check spelling generation. These tests read the same spellings
 | EngineTest · an amount without a target converts to the other units of its dimension | `buttons::a_button_types_the_right_unit`, `buttons::targets_follow_answers_without_changing_the_amount` |
 | EngineTest · a unit is typed by its short name unless that means another one | `buttons::a_button_types_the_right_unit`, `buttons::targets_follow_answers_without_changing_the_amount` |
 | EngineTest · the word of a unit is a target after an amount of its kind | `buttons::a_button_types_the_right_unit`, `buttons::targets_follow_answers_without_changing_the_amount` |
+| WordOfTwoRolesTest · a chain of words for quotients and conversions means the same as with signs | `roles::quotients_and_conversions_agree_with_signs` generates all templates from each language's data |
+| WordOfTwoRolesTest · pi, which is also a foot in French, means the same as its sign | `roles::constant_or_length` uses the formulas from `fixtures/pi.txt` |
