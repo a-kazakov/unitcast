@@ -372,15 +372,6 @@ impl Reader<'_> {
         {
             self.step();
         }
-        if zone.is_some()
-            && self.has(|p| matches!(p, Production::Target))
-            && self
-                .get(1)
-                .is_some_and(|w| w.alt.has(|r| matches!(r, CurrentMoment)))
-        {
-            self.step();
-        }
-
         Ok((zone, last))
     }
     // Check the written fields before reducing them to numbers. A group
