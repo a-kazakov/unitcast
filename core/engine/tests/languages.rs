@@ -523,3 +523,23 @@ fn a_power_ends_the_quantity_before_a_competing_unit_list() {
         assert_eq!(e.answer(q, &r).parsed.unwrap().text, expected, "{q}");
     }
 }
+
+#[test]
+fn a_written_rate_links_each_part_to_its_own_word() {
+    let r = request("en");
+    let e = engine(&["af"], "en");
+    let line = e.answer("100 km per uur in m/s", &r).parsed.unwrap();
+    assert_eq!(line.segments[1].source, unitcast::Span { start: 4, end: 6 });
+    assert_eq!(
+        line.segments[2].source,
+        unitcast::Span { start: 11, end: 14 }
+    );
+
+    let e = engine(&["en", "as"], "en");
+    let line = e.answer("30 psi * 6 in2 in lbf", &r).parsed.unwrap();
+    assert!(
+        line.segments
+            .iter()
+            .any(|s| s.source == unitcast::Span { start: 11, end: 14 })
+    );
+}

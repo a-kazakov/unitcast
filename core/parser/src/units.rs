@@ -44,6 +44,31 @@ impl<'a> Reader<'a> {
             .map(|(id, n)| UnitFactor::new(id, n.saturating_mul(sign), span))
             .collect()
     }
+    /// A name for a rate can also spell out its numerator and
+    /// denominator separately. In a quantity, link each visible label
+    /// to the matching word. A single symbol still has a single span.
+    fn rate_spans(&self, units: &mut [UnitFactor], span: Span) {
+        let [top, bottom] = units else { return };
+        let Some(raw) = span.text(&self.query.text) else {
+            return;
+        };
+        let mut words = raw.split_whitespace();
+        let (Some(first), Some(_), Some(last), None) =
+            (words.next(), words.next(), words.next(), words.next())
+        else {
+            return;
+        };
+        let names = |name: &str, unit: &UnitFactor| {
+            self.parser.entries(&folded_key(name)).any(|(_, entry)| {
+                matches!(entry.reading.factors.as_slice(), [(id, 1)] if *id == unit.id)
+            })
+        };
+        if names(first, top) && names(last, bottom) {
+            top.span.end = span.start.saturating_add(first.encode_utf16().count());
+            bottom.span.start = span.end.saturating_sub(last.encode_utf16().count());
+        }
+    }
+
     pub fn read_units(&mut self, target: bool, inverted: bool) -> Result<Written> {
         let mut sign = if inverted { -1i32 } else { 1 };
         let mut list = Vec::new();
@@ -154,6 +179,18 @@ impl<'a> Reader<'a> {
             let quotient = entry.reading.factors.iter().any(|(_, n)| *n < 0)
                 && entry.reading.factors.iter().any(|(_, n)| *n > 0);
             let mut units = self.spelled(entry, span, 1);
+            if !target && !inverted && quotient && entry.text.contains(' ') {
+                self.rate_spans(&mut units, span);
+            }
+            if power > 1 && self.previous().start == span.end
+                && let [unit] = units.as_mut_slice()
+                && let Some(text) = self.from(span).text(&self.query.text)
+                && self.parser.entries(&folded_key(text)).any(|(_, name)| {
+                    matches!(name.reading.factors.as_slice(), [(id, exponent)] if *id==unit.id && *exponent==power)
+                })
+            {
+                unit.span = self.from(span);
+            }
             for unit in &mut units {
                 let n = if !quotient {
                     before.saturating_mul(power)
