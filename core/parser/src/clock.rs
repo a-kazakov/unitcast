@@ -338,23 +338,18 @@ impl Reader<'_> {
     }
     // In a countdown or a shift, a suffixed place names the clock's
     // source. A terminal request for a single zone is a conversion.
-    fn zoned_operand(&self, moment: Span) -> bool {
-        let Some([before @ .., suffix]) = self.words.get(..self.at) else {
-            return false;
-        };
-        suffix.alt.has(|p| matches!(p, ZoneLast))
-            && (matches!(
-                self.operator_at_offset(0),
-                Some(Operator::Add | Operator::Subtract)
-            ) || before.first().is_some_and(|w| {
-                w.token.span.end <= moment.start && w.alt.has(|p| matches!(p, RangeEnd))
-            }))
+    fn zoned_operand(&self) -> bool {
+        self.words
+            .get(..self.at)
+            .and_then(|w| w.last())
+            .is_some_and(|w| w.alt.has(|p| matches!(p, ZoneLast)))
+            && (self.countdown.is_some()
+                || matches!(
+                    self.operator_at_offset(0),
+                    Some(Operator::Add | Operator::Subtract)
+                ))
     }
-    pub(super) fn clock_zone(
-        &mut self,
-        iso: bool,
-        moment: Span,
-    ) -> Result<(Option<NamedZone>, Span)> {
+    pub(super) fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
         let saved = (self.at, self.penalty);
         let introduced = self.has(|p| matches!(p, Production::Target)) && self.zone_follows();
         if introduced {
@@ -365,7 +360,7 @@ impl Reader<'_> {
             // Read the complete name, including a possible numeric offset,
             // before deciding whether a second place follows.
             let source = zone.is_some()
-                && (self.zoned_operand(moment)
+                && (self.zoned_operand()
                     || self.word().is_some_and(|w| {
                         w.alt
                             .has(|p| matches!(p, Production::Target | CurrentMoment))
@@ -599,7 +594,7 @@ impl Reader<'_> {
         {
             (None, self.previous())
         } else {
-            self.clock_zone(timestamp, literal)?
+            self.clock_zone(timestamp)?
         };
         let span = start.union(last);
         let clock_span = if explicit_target || zone.is_none() {

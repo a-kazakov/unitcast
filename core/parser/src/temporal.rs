@@ -87,8 +87,10 @@ impl Reader<'_> {
                 .and_then(|i| self.words.get(i))
                 .map_or(start, |unit| unit.token.span.union(start));
             self.step();
-            let value = self.endpoint(SUM)?;
-            return self.remaining(value, start).map(Some);
+            let outer = self.countdown.replace(self.at);
+            let value = self.endpoint(SUM);
+            self.countdown = outer;
+            return self.remaining(value?, start).map(Some);
         }
         if (!relative
             || self
@@ -416,7 +418,7 @@ impl Reader<'_> {
         // A clock followed by its date can still have a source zone
         // after the date. Resolve the device default only once both are read.
         let source = if date_last && zone.is_none() {
-            let (source, end) = self.clock_zone(false, span)?;
+            let (source, end) = self.clock_zone(false)?;
             if source.is_some() {
                 span = span.union(end);
             }

@@ -33,6 +33,8 @@ pub(crate) struct Reader<'a> {
     pub grouped: usize,
     pub as_exponent: bool,
     pub range_start: bool,
+    /// Start of the endpoint in a countdown anchored to the supplied moment.
+    pub(super) countdown: Option<usize>,
     pub elapsed: bool,
     probing_rate: bool,
     pub alternate_scope: Option<usize>,
@@ -53,6 +55,7 @@ impl<'a> Reader<'a> {
             grouped: 0,
             as_exponent: false,
             range_start: false,
+            countdown: None,
             elapsed: false,
             probing_rate: false,
             alternate_scope: None,
@@ -713,11 +716,7 @@ impl<'a> Reader<'a> {
                 // before a shift gives it a date.
                 if precedence == SUM
                     && left.kind() == Kind::Time
-                    && self
-                        .words
-                        .get(..start)
-                        .and_then(|w| w.last())
-                        .is_some_and(|w| w.alt.has(|p| matches!(p, RangeEnd)))
+                    && self.countdown == Some(start)
                     && self
                         .words
                         .get(..self.at)
