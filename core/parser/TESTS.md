@@ -376,3 +376,11 @@ The grammar suites in `parser/tests` and `rules/tests` exercise the parser with 
 - WhichDayRuleTest → rules/tests/cases/whichday.txt covers the question on either side of a date, the day here and in another zone, questions for adjacent days and rejection of quantities.
 - ZoneDifferenceRuleTest → rules/tests/cases/zonedifference.txt covers reversed, joined and adjacent places and a missing second place.
 - WrittenAnswersTest → engine/tests/dates.rs checks weekday names, the printed target, localized round trips, zone-relative dates and the number of answers.
+
+### Questions about periods, prices and proportions
+
+- PeriodRuleTest → rules/tests/cases/period.txt checks calendar periods, inferred years, leading and trailing questions and joined words.
+- RateRuleTest → rules/tests/cases/rate.txt checks the implied amount, either word order, a target and invalid requests.
+- ShareRuleTest → rules/tests/cases/share.txt checks the order of the part and whole, explicit proportions, negative parts, grouping and percentages.
+- ChangeRuleTest → rules/tests/cases/change.txt checks both endpoints, a common unit and an incomplete question.
+- ArticleRuleTest, AtRuleTest, ForRuleTest and WordOrderRuleTest extend the corresponding case tables with prices per item, rates with periods and conversions with articles.

@@ -215,3 +215,39 @@ fn the_word_for_subtraction_does_not_replace_an_angle_unit_before_a_plus_sign() 
         }
     }
 }
+
+#[test]
+fn a_compound_spelling_can_teach_a_language_without_changing_its_operands() {
+    let r = request("en");
+    for (language, text, expected) in [
+        ("de", "1.5m m2", vec!["de"]),
+        ("es", "100 m / 9.58 s in km/h", vec!["es"]),
+        ("ko", "1 cord in m3", vec!["ko"]),
+        ("ja", "55 miles per hour in km/h", vec!["en", "ja"]),
+        ("de", "10 km → mi", vec![]),
+        ("es", "5 uk gal in l", vec![]),
+    ] {
+        let e = engine(&["en", language], "en");
+        let result = e.answer(text, &r);
+        assert_eq!(result.error, None, "{language} {text}");
+        assert_eq!(result.languages, expected, "{language} {text}");
+    }
+}
+
+#[test]
+fn words_inside_a_place_name_keep_their_language_evidence() {
+    let r = request("en");
+    for (language, text, expected) in [
+        ("ar", "3 pm St Petersburg", vec!["en"]),
+        ("ar", "3 pm St. Petersburg", vec!["en"]),
+        ("es", "3 pm Rio de Janeiro", vec!["es"]),
+        ("es", "3 pm Las Vegas", vec!["es"]),
+        ("de", "3 pm St. Petersburg", vec!["de"]),
+        ("de", "3 pm St Petersburg", vec![]),
+    ] {
+        let e = engine(&["en", language], "en");
+        let result = e.answer(text, &r);
+        assert_eq!(result.error, None, "{language} {text}");
+        assert_eq!(result.languages, expected, "{language} {text}");
+    }
+}

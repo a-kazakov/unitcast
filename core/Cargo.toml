@@ -19,6 +19,10 @@ unimplemented = "deny"
 debug = 0
 incremental = false
 
+# Keep recursive parser frames compact on development and mobile stacks.
+[profile.dev.package.unitcast-parser]
+opt-level = 1
+
 [profile.test]
 opt-level = 1
 

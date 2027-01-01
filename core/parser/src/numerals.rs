@@ -424,7 +424,7 @@ impl Reader<'_> {
                         .any(|(_, entry)| {
                             entry.language.as_ref().is_none_or(|l| language == Some(l))
                         })
-                    && (!alone || self.word().is_some_and(|w| w.space))
+                    && (!alone || next && self.word().is_some_and(|w| w.space))
                 {
                     self.penalty = self.penalty.saturating_add(3000)
                 }

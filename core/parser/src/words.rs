@@ -35,6 +35,7 @@ pub(crate) struct Sentence {
 struct Phrase {
     token: Token,
     languages: BTreeSet<String>,
+    recorded: Option<BTreeSet<String>>,
     zones: Vec<NamedZone>,
 }
 fn capital(phrase: &str) -> bool {
@@ -152,6 +153,62 @@ impl Parser {
                 self.entries(&key).next().is_some() || self.joins_units(&key)
             })
     }
+    fn known_languages(&self, text: &str, after_number: bool) -> BTreeSet<String> {
+        let folded = folded_key(text);
+        let mut codes: BTreeSet<_> = self
+            .entries(&folded)
+            .filter_map(|(_, s)| s.language.clone())
+            .collect();
+        for word in self.words.get(&folded).into_iter().flatten() {
+            if matches!(word.sense, Sense::Scale(_)) && !after_number {
+                continue;
+            }
+            if let Some(lang) = word.lang.and_then(|i| self.active_languages.get(i)) {
+                codes.insert(lang.clone());
+            }
+        }
+        codes
+    }
+
+    // Ranking uses the words alone. History records the languages that
+    // recognize the entire spelling, including a separator or exponent.
+    // A place with no lexical meaning can still contain familiar words.
+    fn evidence(
+        &self,
+        group: &[Token],
+        after_number: bool,
+        codes: &mut BTreeSet<String>,
+        place: bool,
+    ) -> Option<BTreeSet<String>> {
+        if group.len() <= 1 || codes.len() == self.active_languages.len() {
+            return None;
+        }
+        let mut after = after_number;
+        let mut written = None;
+        let mut words = None;
+        let mut local = BTreeSet::new();
+        for token in group {
+            let known = self.known_languages(&token.text, after);
+            if place && codes.is_empty() && known.len() < self.active_languages.len() {
+                local.extend(known.iter().cloned());
+            }
+            let intersect = |all: &mut Option<BTreeSet<String>>| match all {
+                Some(common) => common.retain(|l| known.contains(l)),
+                None => *all = Some(known.clone()),
+            };
+            if token.kind == TokenKind::Word {
+                intersect(&mut words);
+            }
+            intersect(&mut written);
+            after = token.value().is_some();
+        }
+        let mut recorded = codes.clone();
+        recorded.extend(written.into_iter().flatten());
+        recorded.extend(local);
+        codes.extend(words.into_iter().flatten());
+        Some(recorded)
+    }
+
     pub(crate) fn prepare(
         &self,
         q: &Query,
@@ -465,58 +522,24 @@ impl Parser {
                     }
                 }
             }
-            let folded = folded_key(&token.text);
-            let mut codes: BTreeSet<_> = self
-                .entries(&folded)
-                .filter_map(|(_, s)| s.language.clone())
-                .collect();
             let after = phrases
                 .last()
                 .is_some_and(|p: &Phrase| p.token.value().is_some());
-            for word in self.words.get(&folded).into_iter().flatten() {
-                if matches!(word.sense, Sense::Scale(_)) && !after {
-                    continue;
-                }
-                if let Some(language) = word.lang.and_then(|index| languages.get(index)) {
-                    codes.insert(language.clone());
-                }
-            }
+            let mut codes = self.known_languages(&token.text, after);
             if codes.is_empty() && !zones.is_empty() {
                 codes.extend(self.data.zones.languages_of(&token.text))
             }
-            // A language may spell a power as a single name while another
-            // joins a unit and a number. Neither spelling is extra evidence.
-            if length > 1 && codes.len() < languages.len() {
-                let mut shared = None::<BTreeSet<String>>;
-                for t in rest
-                    .iter()
-                    .take(length)
-                    .filter(|t| t.kind == TokenKind::Word)
-                {
-                    let part = folded_key(&t.text);
-                    let mut known = self
-                        .entries(&part)
-                        .filter_map(|(_, s)| s.language.clone())
-                        .collect::<BTreeSet<_>>();
-                    known.extend(
-                        self.words
-                            .get(&part)
-                            .into_iter()
-                            .flatten()
-                            .filter_map(|w| languages.get(w.lang?).cloned()),
-                    );
-                    if let Some(common) = &mut shared {
-                        common.retain(|l| known.contains(l))
-                    } else {
-                        shared = Some(known)
-                    }
-                }
-                codes.extend(shared.into_iter().flatten());
-            }
+            let recorded = self.evidence(
+                rest.get(..length).unwrap_or_default(),
+                after,
+                &mut codes,
+                !zones.is_empty(),
+            );
             phrases.push(Phrase {
                 token,
                 zones,
                 languages: codes,
+                recorded,
             });
             rest = rest.get(length..).unwrap_or_default();
         }
@@ -609,7 +632,14 @@ impl Parser {
                         .is_none_or(|u| u.written_after || !afters.contains(&&u.reading))
                 });
             }
-            if terms.last().is_some_and(|t| t.token.text == "(")
+            // Dropping a question before a bare unit would turn an
+            // incompatible conversion into an unrelated quotient.
+            let asks_unit = next
+                .is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some())
+                && phrases
+                    .get(i.saturating_add(2))
+                    .is_none_or(|p| p.token.value().is_none());
+            if (asks_unit || terms.last().is_some_and(|t| t.token.text == "("))
                 && options.iter().any(|o| {
                     o.has(|p| matches!(p, Production::UnitQuestion))
                         && o.has(|p| matches!(p, Production::Target))
@@ -629,7 +659,11 @@ impl Parser {
             let before_sign = before
                 && next.is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"))
                 && options.iter().any(|a| a.unit.is_some());
+            let counted = before && options.iter().any(|a| a.unit.is_some());
             for option in &mut options {
+                if counted && option.has(|r| matches!(r, Production::AmountEach)) {
+                    option.cost = option.cost.saturating_add(2000);
+                }
                 if before_sign
                     && option
                         .uses
@@ -680,7 +714,7 @@ impl Parser {
                 }
                 if option.uses.iter().any(
                     |s| matches!(s,Sense::Scale(n) if n.stands_alone && n.text==phrase.token.text),
-                ) && !phrase.token.space
+                ) && (!phrase.token.space || next.is_none())
                 {
                     option.cost = option.cost.saturating_sub(200);
                 }
@@ -722,7 +756,11 @@ impl Parser {
             terms.push(Term {
                 token: phrase.token.clone(),
                 options,
-                languages: phrase.languages.clone(),
+                languages: phrase
+                    .recorded
+                    .as_ref()
+                    .unwrap_or(&phrase.languages)
+                    .clone(),
             });
         }
         // With paired particles the first marks the end of the whole
