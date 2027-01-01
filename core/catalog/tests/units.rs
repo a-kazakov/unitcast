@@ -1,0 +1,198 @@
+#![forbid(unsafe_code)]
+#![allow(clippy::arithmetic_side_effects)]
+
+use std::collections::{BTreeMap, BTreeSet};
+use unitcast_catalog::{Catalog, Turning, key};
+use unitcast_number::{Fraction, One, Zero, decimal, integer};
+
+#[test]
+fn independent_definitions() {
+    let catalog = Catalog::load().unwrap();
+    let rates = BTreeMap::from([("EUR".into(), decimal("0.8").unwrap())]);
+    let conversion = catalog.conversion(&rates);
+    let expression = |id| catalog.expression(id).unwrap();
+    let factor = |id| conversion.factor_of(&expression(id)).unwrap();
+    for relation in include_str!("data/relations.txt").lines() {
+        let (lhs, rhs) = relation.split_once(" = ").unwrap();
+        let (amount, unit) = rhs.split_once(' ').unwrap();
+        assert_eq!(
+            factor(lhs),
+            decimal(amount).unwrap() * factor(unit),
+            "{relation}"
+        );
+    }
+    assert_eq!(conversion.factor_of(&expression("GBP/hour")), None);
+    for (n, unit, expected) in [
+        ("100", "celsius", "373.15"),
+        ("212", "fahrenheit", "373.15"),
+        ("80", "reaumur", "373.15"),
+        ("671.67", "rankine", "373.15"),
+        ("-273.15", "celsius", "0"),
+        ("-459.67", "fahrenheit", "0"),
+    ] {
+        assert_eq!(
+            decimal(n).unwrap() * factor(unit) + conversion.zero_of(&expression(unit)),
+            decimal(expected).unwrap()
+        );
+    }
+    let liters = Fraction::one() / factor("mile/gallon") / factor("liter-per-100-km");
+    assert_eq!((liters * integer(1_000_000)).round(), integer(235214583));
+    let speed = expression("revolution/minute");
+    let frequency = expression("hertz");
+    let turns = conversion.turn_factor(&speed, &frequency);
+    assert_eq!(
+        integer(60) * factor("revolution/minute") * &turns,
+        factor("hertz")
+    );
+    assert_eq!(
+        turns * conversion.turn_factor(&frequency, &speed),
+        Fraction::one()
+    );
+    assert_eq!(
+        conversion.turn_factor(&speed, &expression("radian/second")),
+        Fraction::one()
+    );
+}
+
+#[test]
+fn consistent_units() {
+    let catalog = Catalog::load().unwrap();
+    let unit = |id| catalog.unit(id).unwrap();
+    let rates = BTreeMap::new();
+    let conversion = catalog.conversion(&rates);
+    let mut ids = BTreeSet::new();
+    let mut dimensions = BTreeSet::new();
+    assert!(catalog.units.len() > 900);
+    assert_eq!(&catalog.angles[..2], ["radian", "degree"]);
+    assert_eq!(catalog.circular, "radian");
+    for u in &catalog.units {
+        assert!(ids.insert(&u.id));
+        assert!(u.scale.factor > Fraction::zero());
+        if let Some(rate) = &u.rate {
+            assert_eq!(rate.numerator.quotient(&rate.denominator), u.dimension);
+        }
+        if u.traits.turning == Some(Turning::Angle) {
+            assert!(catalog.angles.iter().any(|id| u.id.ends_with(id)));
+        }
+        if dimensions.insert(&u.dimension.0) {
+            let base = catalog.base_units(&u.dimension).unwrap();
+            assert_eq!(catalog.dimension(&base).unwrap(), u.dimension);
+            assert_eq!(conversion.factor_of(&base), Some(Fraction::one()));
+            assert!(conversion.zero_of(&base).is_zero());
+        }
+    }
+    for (a, b) in [
+        ("inch", "foot"),
+        ("kilobyte", "kibibyte"),
+        ("US-cent", "USD"),
+    ] {
+        assert!(unit(a).size_rank < unit(b).size_rank);
+    }
+    assert_eq!(unit("kilometer").scale.factor, integer(1000));
+    assert_eq!(unit("week").traits.days, Some(7));
+    assert_eq!(unit("century").traits.months, Some(1200));
+    assert_eq!(unit("millicentury").traits.months, None);
+    assert_eq!(
+        key(&catalog.base_units(&unit("newton").dimension).unwrap()),
+        "kilogram*meter/second^2"
+    );
+    assert_eq!(
+        key(&catalog.expression("pound-force*foot").unwrap()),
+        "foot*pound-force"
+    );
+    assert_eq!(
+        key(&catalog.expression("USD/month/foot^2").unwrap()),
+        "USD/foot^2/month"
+    );
+}
+
+#[test]
+fn formulas_agree_with_dimensions() {
+    let catalog = Catalog::load().unwrap();
+    let mut mismatches = Vec::new();
+    for line in include_str!("../../data/units/units.txt")
+        .lines()
+        .filter(|line| !line.is_empty() && !line.starts_with(['#', '%', '&']))
+    {
+        let mut fields = line.split('|');
+        let id = fields.next().unwrap();
+        let mut formula = fields.nth(1).unwrap().split('+').next().unwrap();
+        let mut terms = vec![];
+        let mut sign = 1;
+        loop {
+            let n = formula.find(['*', '/']).unwrap_or(formula.len());
+            let (word, rest) = formula.split_at(n);
+            if catalog.unit(word).is_some() {
+                terms.push((word.to_owned(), sign));
+            }
+            if rest.is_empty() {
+                break;
+            }
+            sign = if rest.starts_with('/') { -1 } else { 1 };
+            formula = &rest[1..];
+        }
+        if !terms.is_empty()
+            && catalog.dimension(&terms).unwrap() != catalog.unit(id).unwrap().dimension
+        {
+            mismatches.push(id);
+        }
+    }
+    // The file has no name for the unit of the missing squared duration.
+    assert_eq!(mismatches, ["slug"]);
+}
+
+#[test]
+fn sets_and_lengths() {
+    let catalog = Catalog::load().unwrap();
+    assert!(catalog.sets.len() >= 5);
+    let mut keys = BTreeSet::new();
+    for set in &catalog.sets {
+        assert!(keys.insert(&set.key));
+        assert!(catalog.unit(&set.key).is_none());
+        assert!(set.units.len() > 1);
+        for pair in set.units.windows(2) {
+            let a = catalog.unit(&pair[0]).unwrap();
+            let b = catalog.unit(&pair[1]).unwrap();
+            assert_eq!(a.dimension, b.dimension);
+            assert!(a.size_rank > b.size_rank);
+        }
+        let last_two = set.units.iter().rev().take(2).cloned().collect::<Vec<_>>();
+        assert_eq!(catalog.unit_set_of(&last_two), Some(set));
+        assert!(catalog.unit_set_of(&last_two[..1]).is_none());
+    }
+    assert!(
+        catalog
+            .unit_set_of(&["mile".into(), "foot".into()])
+            .is_none()
+    );
+    let lengths = |id: &str| {
+        catalog
+            .variants(id)
+            .map(|unit| {
+                assert_eq!(unit.usual_id(), id);
+                unit.length.as_ref().unwrap().days.clone()
+            })
+            .collect::<Vec<_>>()
+    };
+    let year = vec![
+        integer(365),
+        integer(366),
+        decimal("365.25").unwrap(),
+        decimal("365.2425").unwrap(),
+    ];
+    assert_eq!(lengths("year"), year);
+    assert_eq!(
+        lengths("decade"),
+        year.iter().map(|d| d * integer(10)).collect::<Vec<_>>()
+    );
+    let mut months = vec![integer(30), integer(31), integer(28), integer(29)];
+    months.extend(
+        year.iter()
+            .enumerate()
+            .filter(|(i, _)| *i != 1)
+            .map(|(_, d)| d / integer(12)),
+    );
+    assert_eq!(lengths("month"), months);
+    assert!(catalog.unit("week").unwrap().length.is_none());
+    assert_eq!(catalog.variants("week").count(), 1);
+}
