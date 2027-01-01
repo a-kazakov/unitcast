@@ -496,6 +496,28 @@ impl Parser {
                 word.options
                     .retain(|r| !matches!(r, Reading::Unit(_)) || known.contains(r));
             }
+            let term = s.terms.iter().find(|t| t.token.span == word.span);
+            // If one language knows the suffix as a multiplier, its
+            // successful reading goes before units from the other
+            // language. Apply this only after discarding failed readings.
+            if word.options.iter().all(|r| matches!(r, Reading::Unit(_)))
+                && let Some(term) = term
+                && term.languages.len() > 1
+                && term.options.iter().any(|a| {
+                    a.uses
+                        .iter()
+                        .any(|sense| matches!(sense, lexicon::Sense::Scale(_)))
+                        && a.languages != term.languages
+                        && term.options.iter().any(|u| {
+                            u.reading.as_ref() == Some(&word.selected) && u.languages == a.languages
+                        })
+                })
+            {
+                word.options.sort_by_key(|r| *r != word.selected);
+            }
+            let primary_unit = term
+                .and_then(|t| t.options.first())
+                .is_some_and(|a| a.reading.as_ref() == Some(&word.selected) && a.unit.is_some());
             // Two languages can assign different roles to a word yet use
             // exactly the same one here. Offer only distinct expressions.
             word.options.retain(|r| {
@@ -504,7 +526,8 @@ impl Parser {
                         .get(&(word.span, r.clone()))
                         .is_none_or(|(_, tree)| {
                             !(matches!(r, Reading::Word(_))
-                                && connectors.contains(&Rc::as_ptr(tree)))
+                                && connectors.contains(&Rc::as_ptr(tree))
+                                && !primary_unit)
                                 && !*comparisons
                                     .entry(Rc::as_ptr(tree))
                                     .or_insert_with(|| tree.same_meaning(&parsed.tree))

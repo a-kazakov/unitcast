@@ -638,3 +638,26 @@ fn grouped_questions_keep_their_answer_in_arithmetic() {
         assert_eq!(scaled.answers[0].text, "106.67 ms");
     }
 }
+
+#[test]
+fn a_shared_suffix_lists_the_contextual_reading_before_a_foreign_unit() {
+    for codes in [["ar", "en"], ["en", "ar"]] {
+        let e = engine(&codes, "en");
+        for q in ["$30/h for 30m in USD", "30m at 7 knots in km"] {
+            let a = e.answer(q, &request("en"));
+            let m = a.menus.last().unwrap();
+            assert_eq!(m.options[0].name, "minutes");
+            assert_eq!(m.options[1].name, "meters");
+        }
+    }
+}
+
+#[test]
+fn a_conversion_marker_can_exchange_places_with_a_powered_unit() {
+    let e = engine(&["es", "en"], "en");
+    let a = e.answer("30 psi * 6 in2 in lbf", &request("en"));
+    assert_eq!(a.menus.len(), 2);
+    assert_eq!(a.menus[0].span.start, 11);
+    assert_eq!(a.menus[1].span.start, 15);
+    assert_eq!(a.menus[0].options[1].name, a.menus[1].options[0].name);
+}

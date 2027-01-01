@@ -924,7 +924,7 @@ impl Parser {
                 .last()
                 .is_some_and(|t: &Term| t.token.value().is_some());
             if before {
-                self.scale_evidence(phrase, &phrases, &mut weights);
+                self.local_evidence(phrase, &phrases, &mut weights);
             }
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             let next = phrases.get(i.saturating_add(1));
@@ -1347,18 +1347,19 @@ impl Parser {
         })
     }
     // Prefer a local abbreviation to an international alias when
-    // deciding whether a word scales a number or measures it.
-    fn scale_evidence(&self, phrase: &Phrase, phrases: &[Phrase], weights: &mut Weights) {
+    // deciding whether a word scales, converts or measures a number.
+    fn local_evidence(&self, phrase: &Phrase, phrases: &[Phrase], weights: &mut Weights) {
         if phrase.languages.len() < 2 {
             return;
         }
         let key = folded_key(&phrase.token.text);
-        let scale = self.words.get(&key).is_some_and(|words| {
-            words
-                .iter()
-                .any(|w| matches!(&w.sense, Sense::Number(n) if n.kind == NumberWordKind::Scale))
+        let ambiguous = self.words.get(&key).is_some_and(|words| {
+            words.iter().any(|w| {
+                matches!(&w.sense, Sense::Number(n) if n.kind == NumberWordKind::Scale)
+                    || matches!(&w.sense, Sense::Role(Production::Target, _))
+            })
         });
-        if !scale {
+        if !ambiguous {
             return;
         }
         for other in phrases {
