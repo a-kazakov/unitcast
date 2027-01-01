@@ -706,6 +706,23 @@ impl<'a> Reader<'a> {
                 } else {
                     PRODUCT
                 };
+                // A source-zone suffix closes an undated countdown.
+                // Resolve the next local occurrence before adjusting the wait.
+                if precedence == SUM
+                    && left.kind() == Kind::Time
+                    && self
+                        .words
+                        .get(..start)
+                        .and_then(|w| w.last())
+                        .is_some_and(|w| w.alt.has(|p| matches!(p, RangeEnd)))
+                    && self
+                        .words
+                        .get(..self.at)
+                        .and_then(|w| w.last())
+                        .is_some_and(|w| w.alt.has(|p| matches!(p, ZoneLast)))
+                {
+                    break;
+                }
                 if precedence < min {
                     break;
                 }

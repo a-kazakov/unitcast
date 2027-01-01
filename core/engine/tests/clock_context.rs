@@ -204,3 +204,12 @@ fn an_adjustment_applies_to_the_wait_for_the_next_local_clock() {
         }
     }
 }
+
+#[test]
+fn an_adjustment_to_a_date_belongs_to_the_endpoint() {
+    let reader = support::engine(&["en"], "en");
+    let mut r = support::request("en");
+    r.now = "2026-12-29T04:00:00Z".parse().unwrap();
+    let answer = reader.answer("time until tomorrow + 2 hours", &r);
+    assert_eq!(answer.answers.first().map(|a| a.text.as_str()), Some("6 h"));
+}
