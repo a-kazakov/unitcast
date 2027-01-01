@@ -492,6 +492,26 @@ fn a_slash_keeps_a_function_name_in_the_denominator() {
 }
 
 #[test]
+fn conversions_keep_units_whose_names_also_call_functions() {
+    answers(&[
+        ("en", "10000 s in h+min+sec", "2h46m40s"),
+        ("en", "75 kg to st+lb+oz", "11 st 11 lb 5.55 oz"),
+    ]);
+    // A conversion word in one language can be a number in another.
+    for languages in [["en", "da"], ["da", "en"]] {
+        let reader = engine(&languages, "en");
+        for (query, expected) in [("lb to kg", "0.45 kg"), ("min to sec", "60 s")] {
+            let answer = reader.answer(query, &request("en"));
+            assert_eq!(
+                answer.answers.first().map(|a| a.text.as_str()),
+                Some(expected),
+                "{languages:?} {query}"
+            );
+        }
+    }
+}
+
+#[test]
 fn a_function_can_open_an_operand_even_when_its_name_also_denotes_a_unit() {
     answers(&[
         ("ms", "tan 45 deg", "1"),
