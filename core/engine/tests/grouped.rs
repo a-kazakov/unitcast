@@ -9,7 +9,7 @@ fn a_rate_and_a_constant_keep_their_meaning_in_parentheses() {
     for (language, query, expected) in [
         ("en", "$30/h for 30m", "7.50 USD"),
         ("fr", "10 cm / pi", "1.59 cm"),
-        ("ru", "100 рублей в день за неделю", "350 RUB"),
+        ("ru", "100 рублей в день за неделю", "350.00 RUB"),
     ] {
         let reader = engine(&[language], "en");
         let settings = request("en");

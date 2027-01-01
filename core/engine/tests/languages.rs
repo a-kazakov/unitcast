@@ -531,12 +531,12 @@ fn history_keeps_the_denomination_but_ignores_unrelated_leading_targets() {
 }
 
 #[test]
-fn a_conversion_before_arithmetic_can_be_a_rate_instead() {
+fn a_grouped_conversion_keeps_its_target_before_arithmetic() {
     let e = engine(&["da"], "da");
     let r = request("da");
     for (q, expected) in [
         ("5 miles i km", "5 miles → kilometer"),
-        ("(5 miles i km) / 2", "5 miles/kilometer ÷ 2"),
+        ("(5 miles i km) / 2", "(5 miles → kilometer) ÷ 2"),
         ("(5 miles → km) / 2", "(5 miles → kilometer) ÷ 2"),
     ] {
         assert_eq!(e.answer(q, &r).parsed.unwrap().text, expected, "{q}");
