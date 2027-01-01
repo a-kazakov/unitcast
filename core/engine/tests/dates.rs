@@ -947,6 +947,23 @@ fn today_has_a_separate_answer_for_each_city_with_the_same_name() {
 }
 
 #[test]
+fn a_divisor_after_a_grouped_countdown_applies_to_the_time_left() {
+    let e = engine(&["az"], "en");
+    let r = request("en");
+    for inner in [
+        "19:30-a neçə saat qalıb",
+        "19:30-a qədər nece saat qalıb",
+        "19:30 neçə saat qalıb",
+    ] {
+        let text = format!("({inner}) / 2");
+        let a = e.answer(&text, &r);
+        let bare = e.answer(inner, &r).parsed.unwrap();
+        assert_eq!(a.parsed.unwrap().text, format!("({}) ÷ 2", bare.text));
+        assert_eq!(a.answers[0].text, "10.95 h", "{text}");
+    }
+}
+
+#[test]
 fn a_remaining_time_question_is_not_a_scalar_term() {
     let e = engine(&["az"], "az");
     let r = request("az");

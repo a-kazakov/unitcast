@@ -1567,8 +1567,11 @@ impl Parser {
         let question = |a: &Alternative| a.has(|r| matches!(r, Production::UnitQuestion));
         let suffix = |a: &Alternative| a.has(|r| matches!(r, Production::RangeEndSuffix));
         if let Some(at) = terms.iter().rposition(|term| term.token.text == ":")
+            // The question may end at a closing parenthesis before
+            // a calculation on the time left.
+            && let Some(remaining) = terms.get_mut(at.saturating_sub(1)..)
             && let Some([hour, _, minute, middle @ .., ask, unit, end]) =
-                terms.get_mut(at.saturating_sub(1)..)
+                remaining.split_mut(|t| t.token.text == ")").next()
             && hour.token.value().is_some()
             && minute.token.value().is_some()
             // A first field beyond the clock can still introduce a
