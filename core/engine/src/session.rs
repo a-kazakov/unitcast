@@ -134,7 +134,7 @@ impl Engine {
             Ok(value) => session.success(value, &prefs),
             Err(e) => Response {
                 parsed: Some(session.line(&parsed.tree)),
-                menus: session.menus(),
+                menus: session.menus(None),
                 ..Response::failure(e.reason.into(), e.span)
             },
         };
@@ -206,7 +206,7 @@ impl Session<'_> {
         if answers.is_empty() {
             return Response {
                 parsed: Some(line),
-                menus: self.menus(),
+                menus: self.menus(None),
                 ..Response::failure(Reason::OutOfDomain, tree.span)
             };
         }
@@ -215,8 +215,8 @@ impl Session<'_> {
             answer.copies.retain(|c| c.way != Way::Exact);
         }
         Response {
+            menus: self.menus(Some(&line)),
             parsed: Some(line),
-            menus: self.menus(),
             answers,
             many_targets: many,
             units: self.used(&inputs, many),

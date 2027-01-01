@@ -412,3 +412,35 @@ fn language_choices_distinguish_words_from_shared_formulas() {
         "12 kg·in·lbf"
     );
 }
+
+#[test]
+fn a_bilingual_menu_has_distinct_readings_in_either_order() {
+    let r = request("en");
+    for codes in [["en", "am"], ["am", "en"]] {
+        let e = engine(&codes, "en");
+        for q in ["5 in in in", "-12 cm in inches", "2 ft in in"] {
+            let a = e.answer(q, &r);
+            assert!(
+                a.error.is_none() && a.menus.is_empty() && a.readings.is_empty(),
+                "{codes:?} {q} {:?} {:?}",
+                a.menus,
+                a.readings
+            );
+        }
+        let a = e.answer("8oz/2 in g", &r);
+        assert_eq!(a.menus.len(), 1);
+        assert_eq!(a.menus[0].options.len(), 2);
+        assert_eq!(a.menus[0].options[0].name, a.parsed.unwrap().text);
+        let a = e.answer("2 PB / 330000000 in MB", &r);
+        let line = a.parsed.unwrap();
+        let m = a.menus.iter().find(|m| m.span.start == 17).unwrap();
+        assert_eq!(
+            m.options
+                .iter()
+                .find(|o| o.reading == m.selected)
+                .unwrap()
+                .name,
+            line.text
+        );
+    }
+}

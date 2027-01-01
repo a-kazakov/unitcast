@@ -194,7 +194,11 @@ impl Parser {
                 Ok((tree, penalty, angles, known_dimension)) => {
                     cost = cost.saturating_add(penalty);
                     for (term, reading, group) in &choices {
-                        if matches!(reading, Reading::Word(_)) {
+                        if term
+                            .options
+                            .iter()
+                            .any(|a| matches!(a.reading, Some(Reading::Word(_))))
+                        {
                             let key = (term.token.span, (*reading).clone());
                             if meanings.get(&key).is_none_or(|(prior, _)| *prior > cost) {
                                 meanings.insert(key, (cost, tree.clone()));
@@ -719,12 +723,9 @@ impl Term {
                     (Reading::Unit(_), Reading::Word(_))
                         if !option.languages.is_disjoint(&unit_languages)
                             && option.has(|role| {
-                                matches!(
-                                    role,
-                                    Production::ClockSuffix
-                                        | Production::ClockPrefix
-                                        | Production::Target
-                                )
+                                matches!(role, Production::ClockSuffix | Production::ClockPrefix)
+                                    || matches!(role, Production::Target)
+                                        && unit_languages.is_subset(&word_languages)
                             }) =>
                     {
                         continue;

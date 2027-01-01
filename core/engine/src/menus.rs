@@ -56,9 +56,18 @@ impl Session<'_> {
         self.q.locale.with_numbers_of(&name, true)
     }
 
-    fn formula(&self, w: &AmbiguousWord, reading: &Reading) -> Option<ParsedLine> {
+    fn formula(
+        &self,
+        w: &AmbiguousWord,
+        reading: &Reading,
+        displayed: Option<&ParsedLine>,
+    ) -> Option<ParsedLine> {
         if *reading == w.selected {
-            return Some(self.line(&self.parsed.tree));
+            return Some(
+                displayed
+                    .cloned()
+                    .unwrap_or_else(|| self.line(&self.parsed.tree)),
+            );
         }
         let mut choices = self.q.choices.clone();
         choices.retain(|c| c.span != w.span);
@@ -71,7 +80,7 @@ impl Session<'_> {
         Some(self.line(&tree))
     }
 
-    pub fn menus(&self) -> Vec<Menu> {
+    pub fn menus(&self, displayed: Option<&ParsedLine>) -> Vec<Menu> {
         if self.source.is_empty() {
             return vec![];
         }
@@ -101,7 +110,7 @@ impl Session<'_> {
                     }
                     let mut name = self.name(reading, calendar);
                     if formulas {
-                        let Some(line) = self.formula(word, reading) else {
+                        let Some(line) = self.formula(word, reading, displayed) else {
                             continue;
                         };
                         if matches!(reading, Reading::Word(_)) {
