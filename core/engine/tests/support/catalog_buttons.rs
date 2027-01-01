@@ -122,7 +122,11 @@ fn all_catalog_and_compound_buttons() {
         by_dimension.entry(dimension).or_default().push(key);
         if let Some(button) = e.after_number(key, &mut edited) {
             let text = format!("5 {}", button.text);
-            assert_eq!(e.answer(&text, &r).units, [key.clone()], "{text}");
+            assert_eq!(
+                e.answer(&text, &r).units,
+                std::slice::from_ref(key),
+                "{text}"
+            );
             offered.insert(key, button.text);
         }
     }

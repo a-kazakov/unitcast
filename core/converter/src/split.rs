@@ -38,7 +38,7 @@ pub fn split(conversion: &Conversion<'_>, value: &Fraction, units: &[Expression]
         .map(|unit| {
             let factor = conversion
                 .factor_of(unit)?
-                .checked_div(&conversion.turn_factor(reference, unit))?;
+                .checked_div(&conversion.turn_factor(reference, unit)?)?;
             Some((unit.clone(), factor))
         })
         .collect::<Option<Vec<_>>>()?;

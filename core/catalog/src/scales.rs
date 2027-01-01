@@ -222,11 +222,12 @@ impl Conversion<'_> {
             turns
         }
     }
-    pub fn turn_factor(&self, from: &[Factor], to: &[Factor]) -> Fraction {
+    /// A conversion beyond the exponent limit cannot supply a display row.
+    pub fn turn_factor(&self, from: &[Factor], to: &[Factor]) -> Option<Fraction> {
         let power = self.power_of_turn(from, to);
         if power.unsigned_abs() > 512 {
-            return Fraction::zero();
+            return None;
         }
-        self.circle.clone().mul(integer(2)).pow(power)
+        Some(self.circle.clone().mul(integer(2)).pow(power))
     }
 }

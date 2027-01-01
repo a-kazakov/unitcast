@@ -1,14 +1,14 @@
 use crate::{
     Catalog, Error, LanguageFiles, MalformedTable, Result, UnitSet, language_codes, language_files,
     lines, list,
-    plural::{Forms, Rules, length_number},
+    plural::{Forms, Rules},
     words::Entry,
 };
 use std::{
     collections::{BTreeMap, BTreeSet},
     ops::Mul,
 };
-use unitcast_number::integer;
+use unitcast_number::{finite_decimal, integer, significant};
 use unitcast_parser::{PrintedWords, Singular, UnitPlace};
 
 pub(crate) const LATIN: &str = include_str!("../../data/language/common/latin.txt");
@@ -309,13 +309,16 @@ impl Language {
         };
         for unit in &catalog.units {
             if let Some(length) = &unit.length {
-                let n = length_number(&length.days.clone().mul(integer(i64::from(length.divisor))));
+                let n =
+                    finite_decimal(&length.days.clone().mul(integer(i64::from(length.divisor))))
+                        .ok_or(MalformedTable)?;
                 let divisor = if length.divisor == 1 {
                     String::new()
                 } else {
                     format!("/{}", length.divisor)
                 };
-                let day = language.name_of(&catalog.day, UnitPlace::After(Some(&length.days)));
+                let rounded = significant(&length.days, 10);
+                let day = language.name_of(&catalog.day, UnitPlace::After(Some(&rounded)));
                 language
                     .lengths
                     .insert(unit.id.clone(), format!("{n}{divisor} {day}"));

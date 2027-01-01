@@ -11,7 +11,7 @@ use unitcast_number::{Fraction, One, decimal};
 use unitcast_parser::{UnitReading, UnitSpelling};
 
 fn placed(mark: &str) -> &str {
-    mark.trim_start_matches(['&', '!', '~', '%', '+'])
+    mark.trim_start_matches(['&', '!', '~', '%', '+', '='])
 }
 pub(crate) fn form_text(mark: &str) -> &str {
     let text = placed(mark);

@@ -170,7 +170,7 @@ impl Ranking<'_> {
             .amount
             .value
             .clone()
-            .mul(self.conversion.turn_factor(source, expr));
+            .mul(self.conversion.turn_factor(source, expr)?);
         if form.units.len() > 1 {
             return split(&self.conversion, &value, &form.units);
         }

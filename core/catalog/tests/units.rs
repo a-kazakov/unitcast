@@ -10,7 +10,7 @@ fn independent_definitions() {
     let catalog = Catalog::load().unwrap();
     let rates = BTreeMap::from([("EUR".into(), decimal("0.8").unwrap())]);
     let conversion = catalog.conversion(&rates);
-    let expression = |id| catalog.expression(id).unwrap();
+    let expression = |id: &str| catalog.expression(id).unwrap();
     let factor = |id| conversion.factor_of(&expression(id)).unwrap();
     for relation in include_str!("data/relations.txt").lines() {
         let (lhs, rhs) = relation.split_once(" = ").unwrap();
@@ -39,19 +39,29 @@ fn independent_definitions() {
     assert_eq!((liters * integer(1_000_000)).round(), integer(235214583));
     let speed = expression("revolution/minute");
     let frequency = expression("hertz");
-    let turns = conversion.turn_factor(&speed, &frequency);
+    let turns = conversion.turn_factor(&speed, &frequency).unwrap();
     assert_eq!(
         integer(60) * factor("revolution/minute") * &turns,
         factor("hertz")
     );
     assert_eq!(
-        turns * conversion.turn_factor(&frequency, &speed),
+        turns * conversion.turn_factor(&frequency, &speed).unwrap(),
         Fraction::one()
     );
     assert_eq!(
         conversion.turn_factor(&speed, &expression("radian/second")),
-        Fraction::one()
+        Some(Fraction::one())
     );
+    for power in [-513, 513] {
+        let cycles = expression(&format!("hertz^{power}"));
+        let rotations = expression(&format!("radian^{power}/second^{power}"));
+        assert_eq!(conversion.turn_factor(&cycles, &rotations), None);
+        assert_eq!(conversion.turn_factor(&rotations, &cycles), None);
+        assert_eq!(
+            conversion.turn_factor(&rotations, &rotations),
+            Some(Fraction::one())
+        );
+    }
 }
 
 #[test]

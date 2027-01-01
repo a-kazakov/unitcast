@@ -1,8 +1,10 @@
 //! CLDR rules in the calendar tables. The operands describe the decimal
 //! actually shown (no trailing zeroes), not a floating-point approximation.
 use crate::{MalformedTable, Result, list, words::Entry};
-use std::ops::{Mul, Rem};
-use unitcast_number::{BigInt, Fraction, Signed, ToPrimitive, Zero, integer};
+use std::ops::Rem;
+use unitcast_number::{
+    BigInt, Fraction, Signed, ToPrimitive, finite_decimal, integer, significant,
+};
 use unitcast_parser::UnitPlace;
 
 #[derive(Clone)]
@@ -122,7 +124,10 @@ impl Operands {
                 places: 0,
             };
         }
-        let digits = fraction_digits(&number.abs(), 128);
+        let decimal = finite_decimal(number)
+            .or_else(|| finite_decimal(&significant(number, 10)))
+            .unwrap_or_default();
+        let digits = decimal.split_once('.').map_or("", |(_, part)| part);
         let fraction = BigInt::parse_bytes(digits.as_bytes(), 10)
             .map(|n| compact(&n))
             .unwrap_or_default();
@@ -131,28 +136,6 @@ impl Operands {
             fraction,
             places: digits.len() as u64,
         }
-    }
-}
-
-fn fraction_digits(number: &Fraction, limit: usize) -> String {
-    let mut digits = String::new();
-    let mut fraction = number.fract();
-    while !fraction.is_zero() && digits.len() < limit {
-        let shifted = fraction.mul(integer(10));
-        digits.push_str(&shifted.to_integer().to_string());
-        fraction = shifted.fract();
-    }
-    digits
-}
-
-/// Every stated length is a positive finite decimal before its written divisor.
-pub(crate) fn length_number(value: &Fraction) -> String {
-    let digits = fraction_digits(value, 100);
-    let whole = value.to_integer();
-    if digits.is_empty() {
-        whole.to_string()
-    } else {
-        format!("{whole}.{digits}")
     }
 }
 

@@ -365,18 +365,41 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
     }
 }
 
-#[test]
-fn printed_names_and_symbols() {
+/// Languages do not share an engine. Bound simultaneous readers even on
+/// machines with many cores, and report differences in table order.
+fn in_languages(check: fn(&Catalog, &str, &mut Vec<String>)) {
     let catalog = Catalog::load().unwrap();
-    let mut failures = vec![];
-    for code in language_codes() {
-        check_names(&catalog, code, &mut failures);
-    }
+    let languages = language_codes().collect::<Vec<_>>();
+    let workers = std::thread::available_parallelism().map_or(1, |n| n.get().min(3));
+    let failures = std::thread::scope(|scope| {
+        let groups = languages
+            .chunks(languages.len().div_ceil(workers))
+            .map(|codes| {
+                let catalog = &catalog;
+                scope.spawn(move || {
+                    let mut failures = Vec::new();
+                    for &code in codes {
+                        check(catalog, code, &mut failures)
+                    }
+                    failures
+                })
+            })
+            .collect::<Vec<_>>();
+        groups
+            .into_iter()
+            .flat_map(|g| g.join().unwrap())
+            .collect::<Vec<_>>()
+    });
     assert!(
         failures.is_empty(),
         "{} failures: {failures:#?}",
         failures.len()
     );
+}
+
+#[test]
+fn printed_names_and_symbols() {
+    in_languages(check_names);
 }
 
 fn language_request(code: &str) -> unitcast::Request {
@@ -404,8 +427,7 @@ fn english_line(e: &unitcast::Engine, r: &unitcast::Request, text: &str) -> Stri
 
 #[test]
 fn abbreviations_and_versions() {
-    let catalog = Catalog::load().unwrap();
-    for code in language_codes() {
+    in_languages(|catalog, code, failures| {
         let words = catalog.language(code).unwrap();
         if code != "en" {
             for active in [&[code][..], &[code, "en"], &["en", code]] {
@@ -416,7 +438,12 @@ fn abbreviations_and_versions() {
                     ("1 gal", "1 US gallon"),
                     ("5 Gal", "5 galileos"),
                 ] {
-                    assert_eq!(english_line(&e, &r, text), want, "{active:?}: {text}");
+                    let read = english_line(&e, &r, text);
+                    check!(
+                        failures,
+                        read == want,
+                        "{active:?}: {text} read as {read} instead of {want}"
+                    );
                 }
             }
         }
@@ -435,7 +462,10 @@ fn abbreviations_and_versions() {
                     continue;
                 };
                 let intended = e.answer(&format!("5 {word}"), &r).units;
-                assert_eq!(intended.len(), 1, "{code}/{region}: {word}");
+                if intended.len() != 1 {
+                    failures.push(format!("{code}/{region}: {word} read as {intended:?}"));
+                    continue;
+                }
                 let meant = intended[0].as_str();
                 let answers = e.answer(query, &r);
                 let keys = answers
@@ -443,7 +473,8 @@ fn abbreviations_and_versions() {
                     .iter()
                     .filter_map(|a| a.key.as_deref())
                     .collect::<Vec<_>>();
-                assert!(
+                check!(
+                    failures,
                     keys.contains(&meant)
                         && [id, other]
                             .into_iter()
@@ -452,7 +483,7 @@ fn abbreviations_and_versions() {
                 );
             }
         }
-    }
+    });
 }
 
 #[test]
