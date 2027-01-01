@@ -70,7 +70,8 @@ fn compatible(a: &Unit, b: &Unit) -> bool {
 fn two_unit_targets_use_whole_larger_units_and_the_remainder() {
     let c = Catalog::load().unwrap();
     let e = engine(&["en"], "en");
-    let r = request("en");
+    let mut r = request("en");
+    r.count = 5;
     let w = World::new(&c, &r);
     let name = |u: &Unit| w.words.name_of(&u.id, UnitPlace::Alone);
     let all = c

@@ -113,26 +113,36 @@ impl Session<'_> {
         if self.target.is_empty() {
             return vec![];
         }
-        let mut combinations = vec![vec![]];
-        for word in &self.target {
-            let mut next = vec![];
-            for picks in &combinations {
-                for r in std::iter::once(&word.selected)
-                    .chain(word.options.iter().filter(|r| **r != word.selected))
-                {
-                    if next.len() >= 128 {
-                        break;
-                    }
-                    let mut picks = picks.clone();
-                    picks.push(ReadingChoice {
-                        span: word.span,
-                        reading: r.clone(),
-                    });
-                    next.push(picks);
-                }
-            }
-            combinations = next;
-        }
+        // Vary one target at a time, in rank order. Do not build the
+        // Cartesian product of all month lengths and all year lengths.
+        let usual: Vec<_> = self
+            .target
+            .iter()
+            .map(|w| ReadingChoice {
+                span: w.span,
+                reading: w.selected.clone(),
+            })
+            .collect();
+        let mut others: Vec<_> = self
+            .target
+            .iter()
+            .enumerate()
+            .flat_map(|(place, word)| {
+                word.options
+                    .iter()
+                    .filter(|r| **r != word.selected)
+                    .enumerate()
+                    .map(move |(rank, reading)| (rank, place, reading))
+            })
+            .collect();
+        others.sort_by_key(|(rank, _, _)| *rank);
+        let combinations = std::iter::once(usual.clone())
+            .chain(others.into_iter().filter_map(|(_, place, reading)| {
+                let mut picks = usual.clone();
+                picks.get_mut(place)?.reading = reading.clone();
+                Some(picks)
+            }))
+            .take(128);
         let mut all = Vec::<Alternative>::new();
         for choices in combinations {
             let Some(tree) = self.meaning(&choices) else {
@@ -272,6 +282,11 @@ impl Session<'_> {
                 *line = self.rename(line, w)
             }
         }
+        let targets = if open.len() > 1 {
+            targets.get(..self.request.count.max(1)).unwrap_or(targets)
+        } else {
+            targets
+        };
         let mut counts = BTreeMap::new();
         for a in targets {
             let count = counts.entry(&a.symbols).or_insert(0u32);
