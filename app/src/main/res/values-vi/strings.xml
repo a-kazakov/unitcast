@@ -11,7 +11,9 @@
     <string name="copy_number">Chỉ số</string>
     <string name="copy_exact">Giá trị chính xác</string>
     <string name="copy_with_units">Số kèm đơn vị</string>
+    <string name="copy_with_names">Kèm tên đầy đủ của đơn vị</string>
     <string name="copy_formatted">Có định dạng</string>
+    <string name="copy_iso_utc">ISO 8601 theo UTC</string>
     <string name="copy_decimals">10 chữ số thập phân</string>
     <plurals name="copy_digits">
         <item quantity="other">%1$s chữ số</item>

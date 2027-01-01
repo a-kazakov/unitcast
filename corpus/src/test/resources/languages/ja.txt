@@ -67,3 +67,4 @@
 6 坪をm²に | 6 tsubo → meters^2
 3メートルかける4メートル | 3 meters × 4 meters
 60 Hzをミリ秒に | 60 hertz → milliseconds
+2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2

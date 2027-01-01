@@ -11,7 +11,9 @@
     <string name="copy_number">Nombor sahaja</string>
     <string name="copy_exact">Nilai tepat</string>
     <string name="copy_with_units">Nombor dengan unit</string>
+    <string name="copy_with_names">Dengan nama penuh unit</string>
     <string name="copy_formatted">Berformat</string>
+    <string name="copy_iso_utc">ISO 8601 dalam UTC</string>
     <string name="copy_decimals">10 tempat perpuluhan</string>
     <plurals name="copy_digits">
         <item quantity="other">%1$s digit</item>

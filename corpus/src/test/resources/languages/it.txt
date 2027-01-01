@@ -33,6 +33,7 @@ il 15% su 200 | 15% × 200
 80 € + 22% | 80 EUR + 22% × 80 EUR
 100 km all'ora in m/s | 100 kilometers/hour → meters/second
 1,50 € l'etto in euro al kg | 1,50 EUR/hectogram → EUR/kilogram
+1500 euro al mese in euro all'anno | 1500 EUR/30 days → EUR/365 days (EUR/yr)
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 euro in 5 persone | 100 EUR ÷ 5 people
 100 cavalli in kW | 100 metric horsepower → kilowatts
@@ -88,3 +89,5 @@ sconto del 20% su 80 | 80 − 20% × 80
 5 giorni a 8 ore al giorno | 5 days × 8 hours/day
 1000 euro per 5 persone in USD | 1000 EUR ÷ 5 people → USD/person
 8 ore al giorno per 5 giorni in ore | 8 hours/day × 5 days → hours
+100 euro all'ora in dollari | 100 EUR/hour → dollari/hour (USD/h)
+2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2

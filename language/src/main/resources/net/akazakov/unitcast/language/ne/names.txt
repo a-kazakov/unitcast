@@ -14,6 +14,7 @@ acre-foot|एकड-फुट|ac ft|ac ft
 gray|ग्रे||
 bar|बार||
 solar-mass|सौर्य द्रव्यमान||
+gallon|ग्यालोन||
 short-ton|सर्ट टन||टन
 parsec|पार्सेक||
 light-speed|प्रकाशको गति||
@@ -77,8 +78,8 @@ roentgen|रोन्टजेन|R|
 erg|अर्ग|erg|
 dyne|डाइन|dyn|
 poundal|पाउन्डल|pdl|
-imperial-gallon|इम्पेरियल ग्यालोन|imp gal|
-imperial-pint|इम्पेरियल पिन्ट|imp pt|
+imperial-gallon|इम्पेरियल ग्यालोन||imp gal
+imperial-pint|इम्पेरियल पिन्ट||imp pt
 ton-of-tnt|टन टीएनटी|t TNT|
 ton-of-oil|टन तेल बराबर|toe|
 diopter|डायोप्टर|dpt|
@@ -124,6 +125,7 @@ tola|तोला||
 +bit|+बिट
 +pascal|+पास्कल
 +revolution|चक्कर
+>mile/gallon|=US mpg
 >5476 foot^2|रोपनी
 >342.25 foot^2|आना
 >72900 foot^2|बिघा,बिगाहा
@@ -189,6 +191,3 @@ quintal|क्विन्टल||
 +BHD|बहराइन दिनार,बहराइनी दिनार
 +SGD|सिंगापुर डलर
 +KWD|कुवेती दिनार,कुवेत दिनार
-%average|औसत
-%julian|जुलियन वर्ष
-%twelfth|365 दिनको बाह्र भागको एक भाग

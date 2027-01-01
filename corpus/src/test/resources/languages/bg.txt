@@ -68,6 +68,7 @@
 4 на 5 м | 4 meters × 5 meters
 50 хиляди лева в евро | 50 000 BGN → EUR
 100 лв на 5 души | 100 BGN ÷ 5 people
+100 Mbps в MB/s | 100 megabits/second → MB/second (MB/s)
 един и половина милиона лева в евро | 1 500 000 BGN → EUR
 колко грама е един паунд | 1 pound → grams
 колко грама в един паунд | 1 pound → grams

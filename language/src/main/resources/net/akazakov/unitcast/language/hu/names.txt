@@ -7,6 +7,7 @@
 *tonne|t
 *gram|gr
 quintal|mázsa||
+>mile/gallon|=US mpg
 >0.01 HUF|fillér
 >meter^2|m négyzet
 >meter^3|köbméter,m köb,köbös
@@ -56,10 +57,12 @@ fortnight|kéthetes időszak||
 light-speed|fénysebesség|c|
 standard-gravity|nehézségi gyorsulás|G|
 kilowatt-hour-per-100-km|kilowattóra/100 kilométer|kWh/100 km|kWh/100km,kWh/100 km,kWh 100 km-en
-imperial-pint|angol pint|imp pt|imp pt
+imperial-pint|angol pint|bir. pt|imp pt,bir. pt
 arcminute|ívperc||
 arcsecond|ívmásodperc||
 metric-horsepower|lóerő|LE|!LE,ló
+short-ton|amerikai tonna||tn
+imperial-gallon|birodalmi gallon|bir. gal|bir. gal
 horsepower|angol lóerő|hp|hp
 watt-hour|wattóra|Wh|+wattóra
 ampere-hour|amperóra|Ah|+amperóra
@@ -127,6 +130,3 @@ funt|orosz font||
 +second|másodpercben,másodpercre
 +minute|percben,percre
 +hour|órában,órára
-%average|átlag
-%julian|Julián-év
-%twelfth|365 nap tizenketted része

@@ -11,7 +11,9 @@
     <string name="copy_number">Kun tallet</string>
     <string name="copy_exact">Eksakt værdi</string>
     <string name="copy_with_units">Tal med enheder</string>
+    <string name="copy_with_names">Med enhedernes fulde navne</string>
     <string name="copy_formatted">Formateret</string>
+    <string name="copy_iso_utc">ISO 8601 i UTC</string>
     <string name="copy_decimals">10 decimaler</string>
     <plurals name="copy_digits">
         <item quantity="one">%1$s ciffer</item>

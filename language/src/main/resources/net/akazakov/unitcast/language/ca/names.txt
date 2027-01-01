@@ -18,10 +18,14 @@ quintal|one=quintar mètric;quintars mètrics||
 >gigabit/second|=Gbps
 &week:setm,day:d,hour:h,minute:min,second:s|joined
 tonne|one=tona;tones|t|t,t m,tona mètrica,tones mètriques
-short-ton|one=tona curta;tones curtes|tn|tn,tona americana,tones americanes
+gallon|one=galó;galons|gal EUA|gal EUA
+pint|one=pinta;pintes|pt EUA|pt EUA
+fluid-ounce|one=unça líquida;unces líquides|fl oz EUA|fl oz EUA
+imperial-gallon|one=galó imperial;galons imperials|gal imp.|gal imp.
+short-ton|one=tona curta;tones curtes||tn,tona americana,tones americanes
 long-ton|one=tona llarga;tones llargues||tona britànica,tones britàniques
-imperial-pint|one=pinta imperial;pintes imperials|imp pt|imp pt
-quart|one=quart de galó;quarts de galó|qt|qt
+imperial-pint|one=pinta imperial;pintes imperials|pt imp.|imp pt,pt imp.
+quart|one=quart de galó;quarts de galó|qt EUA|qt,qt EUA
 fortnight|one=quinzena;quinzenes||
 month|one=mes;mesos|one=mes;mesos|
 light-speed|one=velocitat de la llum;velocitats de la llum|c|
@@ -55,6 +59,7 @@ roentgen|one=roentgen;roentgens|R|
 ton-of-tnt|one=tona de TNT;tones de TNT|t TNT|
 ton-of-oil|one=tona equivalent de petroli;tones equivalents de petroli|tep|tep
 diopter|one=diòptria;diòptries|dpt|
+grain|one=gra;grans|one=gra;grans|gr
 square-decameter|one=àrea;àrees||
 +kilogram|quilo,quilos,kilo,kilos,kgs
 +kilometer|kilòmetre,kilòmetres
@@ -82,7 +87,4 @@ square-decameter|one=àrea;àrees||
 =ESP||pela,peles
 +liter-per-100-km|l als 100 km,litres als 100 km,litres als 100,l als 100,litres cada 100 km,l cada 100 km,l per 100 km,litres per 100 km
 >mile/hour|=mph
->mile/gallon|=mpg
-%average|mitjana
-%julian|any julià
-%twelfth|una dotzena part de 365 dies
+>mile/gallon|=mpg EUA,mpg

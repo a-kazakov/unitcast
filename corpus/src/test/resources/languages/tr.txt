@@ -24,6 +24,7 @@ yarım saat kaç dakika | (1 ÷ 2) hours → minutes
 100 bölü 4 | 100 ÷ 4
 250 gram kaç ons | 250 grams → ounces
 gelecek pazartesi | January 4, 2027
+120 km/s kaç mil/saat | 120 kilometers/hour → miles/hour
 Tokyo saatiyle 15:00 | December 31, 2026, 15:00 Tokyo
 80 TL'den %20 indirim | 80 TRY − 20% × 80 TRY
 10 km/s^2 | 10 kilometers/hour^2
@@ -78,3 +79,4 @@ bir buçuk kiloda kaç gram var | 1,5 kilograms → grams
 1 hektar kaç dönüm | 1 hectare → dunams
 6 dönüm kaç metrekare | 6 dunams → meters^2
 60 Hz kaç milisaniye | 60 hertz → milliseconds
+2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2

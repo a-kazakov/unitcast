@@ -31,6 +31,7 @@ tschientventgatschintg kilometers en miglias | 125 kilometers → miles
 rabat da 20% sin 80 francs | 80 CHF − 20% × 80 CHF
 100 fr. + 8,1% | 100 CHF + 8,1% × 100 CHF
 120 km per ura en m/s | 120 kilometers/hour → meters/second
+100 km/h en miglias per ura | 100 kilometers/hour → miles/hour
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 liters per 100 km | 6 liters/100 kilometers
 100 francs dividì per 5 persunas | 100 CHF ÷ 5 people

@@ -90,3 +90,5 @@ desconto de 20% sobre 80 | 80 − 20% × 80
 5 dias a 8 horas por dia | 5 days × 8 hours/day
 1000 reais por 5 pessoas em USD | 1000 BRL ÷ 5 people → USD/person
 8 horas por dia durante 5 dias em horas | 8 hours/day × 5 days → hours
+100 euros por hora em dólares | 100 EUR/hour → dólares/hour (USD/h)
+2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2

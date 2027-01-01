@@ -39,6 +39,7 @@ sin(30 градусов) | sin(30 degrees)
 сколько будет 15% от 2400 | 15% × 2400
 120 фунтов в кг | 120 pounds → kilograms
 5'11" в см | 5 feet + 11 inches → centimeters
+100 км/ч в милях в час | 100 kilometers/hour → miles/hour
 15 соток в кв м | 15 square decameters → meters^2
 120 мм рт ст в кПа | 120 millimeters-mercury → kilopascals
 2 года и 3 месяца в днях | 2 × 365 days + 3 × 30 days → days
@@ -50,7 +51,9 @@ sin(30 градусов) | sin(30 degrees)
 100 руб за кг в долларах | 100 RUB/kilogram → USD/kilogram
 1000 рублей на 5 человек | 1000 RUB ÷ 5 people
 350 ккал на 100 г | 350 kilocalories ÷ 100 grams
+2 кг * 10 м/с^2 | 2 kilograms × 10 meters/second^2
 1000 рублей на 5 человек в долларах | 1000 RUB ÷ 5 people → USD/person
+100 руб в час в руб/мин | 100 RUB/hour → RUB/minute
 3 кг в день в граммах в час | 3 kilograms/day → grams/hour
 5 дней по 8 часов в день | 5 days × 8 hours/day
 8 часов в день за 5 дней в часах | 8 hours/day × 5 days → hours

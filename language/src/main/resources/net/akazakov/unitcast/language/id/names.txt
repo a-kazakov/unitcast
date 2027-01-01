@@ -3,12 +3,19 @@
 hectogram|ons|ons|
 quintal|kuintal||kwintal
 square-decameter|are||
+>mile/gallon|=mpg AS
 >meter^3|kubik,m kubik
 >centimeter^3|cm kubik
 >decimeter^3|desimeter kubik,dm kubik
 >meter^2|m persegi
 &week:mgg,day:hr,hour:j,minute:mnt,second:dtk
 tonne|ton|t|ton metrik,metrik ton
+gallon|galon|gal AS|gal AS
+pint|pint|pt AS|pt AS
+imperial-pint|pint Inggris|pt Inggris|pt Inggris,pint Imp.,pt Imp.
+quart|quart|qt AS|qt AS
+fluid-ounce|fluid ounce|fl oz AS|fl oz AS
+imperial-gallon|galon Imp.|gal Inggris|gal Imp.,gal Inggris
 short-ton|ton Amerika|tn AS|tn AS,ton AS
 long-ton|ton Inggris||
 metric-horsepower|daya kuda|PS|!PS,tenaga kuda,dk,tk
@@ -82,6 +89,3 @@ ton-of-oil|ton setara minyak|toe|
 =SAR||riyal,real
 =BTC||bitcoin
 +liter-per-100-km|liter per 100 km,l per 100 km
-%average|rata-rata
-%julian|tahun Julian
-%twelfth|seperdua belas dari 365 hari

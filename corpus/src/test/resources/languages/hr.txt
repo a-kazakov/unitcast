@@ -70,6 +70,7 @@ treći korijen iz 27 | cbrt(27)
 sinus 30 stupnjeva | sin(30 degrees)
 4 puta 5 m | 4 meters × 5 meters
 100 eura na 5 osoba | 100 EUR ÷ 5 people
+100 Mbps u MB/s | 100 megabits/second → MB/second (MB/s)
 milijun i pol eura u dolarima | 1.500.000 EUR → USD
 koliko minuta ima u satu | 1 hour → minutes
 prije godinu dana | December 30, 2026 − 1 year

@@ -47,9 +47,9 @@ class YearsAndMonthsTest {
 
     @Test
     fun `the menu has every length, even in a denominator, but not for the calendar or a target`() {
-        val years = listOf("365 days", "366 days", "365.25 days, Julian year", "365.2425 days, average")
+        val years = listOf("365 days", "366 days", "365.25 days", "365.2425 days")
         val months = listOf("30 days", "31 days", "28 days", "29 days") +
-            listOf("30 5/12 days, a twelfth of 365 days", "30.436875 days, average")
+            listOf("365/12 days", "365.25/12 days", "365.2425/12 days")
 
         assertEquals(listOf(years), menusOf("1 year"))
         assertEquals(listOf(months), menusOf("20 EUR/mo in EUR/day"))
@@ -66,7 +66,7 @@ class YearsAndMonthsTest {
         assertEquals("366 days → days", picked.parsed.text)
         assertEquals("366 days", picked.answers.first().text)
         assertEquals("20 EUR/31 days → EUR/day", pick("20 EUR/mo in EUR/day", 1).parsed.text)
-        assertEquals("30 5/12 days → hours", pick("1 month in hours", 4).parsed.text)
+        assertEquals("365/12 days → hours", pick("1 month in hours", 4).parsed.text)
     }
 
     @Test
@@ -77,7 +77,7 @@ class YearsAndMonthsTest {
         assertEquals("3652.425 days → days", answer("1 decade in days", history).parsed.text)
         assertEquals("3 × 30 days", answer("3 months", history).parsed.text)
         assertEquals("365 days → days", answer("1 year in days", history + ("year" to 9.0)).parsed.text)
-        assertEquals("2.74 yr (365.2425 days, average)", answer("1000 days in years", history).answers.first().label)
+        assertEquals("2.74 yr (365.2425 days)", answer("1000 days in years", history).answers.first().label)
         assertEquals("1000 days → years (365.2425 days)", answer("1000 days in years", history).parsed.text)
     }
 
@@ -115,8 +115,9 @@ class YearsAndMonthsTest {
                 "32.26 mo (31 days)",
                 "35.71 mo (28 days)",
                 "34.48 mo (29 days)",
-                "32.88 mo (30 5/12 days, a twelfth of 365 days)",
-                "32.85 mo (30.436875 days, average)",
+                "32.88 mo (365/12 days)",
+                "32.85 mo (365.25/12 days)",
+                "32.85 mo (365.2425/12 days)",
             ),
             answer("1000 days in months").answers.map { it.label },
         )

@@ -30,6 +30,7 @@
 800 บาทลด 20% | 800 THB − 20% × 800 THB
 60 กม./ชม. เป็นเมตรต่อวินาที | 60 kilometers/hour → meters/second
 60 กิโลเมตรต่อชั่วโมง | 60 kilometers/hour
+50 บาทต่อกิโลเป็นดอลลาร์ | 50 THB/kilogram → USD/kilogram
 กิโลละ 50 บาท | 50 THB/kilogram
 วันละ 300 บาท | 300 THB/day
 บ่าย 3 โมงเวลาโตเกียว | December 31, 2026, 15:00 Tokyo

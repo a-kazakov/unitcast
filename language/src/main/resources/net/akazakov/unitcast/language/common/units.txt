@@ -5,7 +5,8 @@
 #
 # The order of the lines is the priority of the readings of an ambiguous spelling: do not sort them.
 #
-# name, symbol: how the parsed line and the answers write the unit. `one=mile;miles`: the part without a category is the
+# name, symbol: how the parsed line and the answers write the unit. The symbol of a unit that exists in several versions
+#        for the same quantity says which one it is, such as `US gal`. `one=mile;miles`: the part without a category is the
 #        usual one, the others are for the numbers of that plural category, for `each` = after a slash or for `alone` =
 #        without a number. Without a symbol, answers use the name. A prefixed unit gets the word or the symbol of the
 #        prefix in front, unless it has a line.
@@ -17,15 +18,13 @@
 # A form in another case still means the unit, but a form in exactly the case of the query comes first.
 #
 # `+id | forms`: more forms of a unit, which may have a prefix. All of them go after the forms of the units.
-# `*id | forms`: the same, but they come before the forms of the units.
+# `*id | forms`: the same, but they come before the forms of the units. `*500 gram | forms` is for that many of them.
 # `>count and factors | forms`: a spelling for a product of units; `=x` marks the one that answers show
 # `^id | word | symbols | borrowed`: a prefix. Answers use the first symbol. borrowed: the symbol of the decimal prefix
 #        in upper case, which people also use for the binary one.
 # `?|forms`: forms that name one of a unit, for languages in which one word asks how many and how much. After it such a
 #        form is not counted: "how much is a dollar in pesos". `?|in|forms`: the forms for one of a unit after a word for
 #        "in", where the first form is also one for several: "how many euros are in a dollar".
-# `%note | words`: what a unit's length is, for a note of `units.txt` in `:units`. The menu shows it after the
-#        number of days.
 # `&id:symbol,... | style`: how a set of units for one amount is written. Without `:symbol` a unit has its usual symbol. A
 #        symbol that is not a form of its unit yet becomes one, but it ranks behind the other meanings, whatever the user
 #        prefers. style: `joined` = without spaces.
@@ -53,6 +52,15 @@
 +pound|lbm
 +degree|arcdeg
 +kip|klbf
+# Everybody can read the version of a unit that exists in several versions.
++gallon|US gal
++pint|US pt
++imperial-gallon|imp gal
++imperial-pint|imp pt
++quart|US qt
++fluid-ounce|US fl oz
++hundredweight|US cwt
+>mile/gallon|US mpg
 # People write the euro sign after the number, so there it can come between two numbers: `80 € 20% off`.
 +EUR|€
 =USD|$,US$,U.S.$,$US|

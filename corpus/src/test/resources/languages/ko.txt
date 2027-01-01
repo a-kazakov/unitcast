@@ -30,6 +30,7 @@
 80000원의 20% 할인 | 80,000 KRW − 20% × 80,000 KRW
 8만원에서 30% 할인 | 80,000 KRW − 30% × 80,000 KRW
 시속 60km | 60 kilometers/hour
+시속 100킬로를 마일로 | 100 kilometers/hour → miles/hour
 시간당 60km | 60 kilometers/hour
 시속 60km로 5시간 | 60 kilometers/hour × 5 hours
 한 시간에 15000원 | 15,000 KRW/hour
@@ -84,3 +85,4 @@ kg당 5000원 | 5000 KRW/kilogram
 6평은 몇 제곱미터 | 6 pyeong → meters^2
 3미터 곱하기 4미터 | 3 meters × 4 meters
 60 Hz를 밀리초로 | 60 hertz → milliseconds
+2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2

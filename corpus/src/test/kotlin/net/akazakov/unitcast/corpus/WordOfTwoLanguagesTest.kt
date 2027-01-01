@@ -85,9 +85,19 @@ class WordOfTwoLanguagesTest {
     @Test
     fun `години are years in Bulgarian and hours in Ukrainian, and each length of a year is a meaning`() = check(
         """
-        bg, uk | 5 години | 5 × 365 days | [365 days] / 366 days / 365.25 days, Julian year / 365.2425 days, average / hours
-        uk, bg | 5 години | 5 hours | [hours] / 365 days / 366 days / 365.25 days, Julian year / 365.2425 days, average
-        bg, uk | 5 години 30 хвилин | 5 hours + 30 minutes | [hours] / 365 days / 366 days / 365.25 days, Julian year / 365.2425 days, average
+        bg, uk | 5 години | 5 × 365 days | [365 days] / 366 days / 365.25 days / 365.2425 days / hours
+        uk, bg | 5 години | 5 hours | [hours] / 365 days / 366 days / 365.25 days / 365.2425 days
+        bg, uk | 5 години 30 хвилин | 5 hours + 30 minutes | [hours] / 365 days / 366 days / 365.25 days / 365.2425 days
+        """,
+    ) { languages, query -> describe(answer(languages, query)) }
+
+    @Test
+    fun `the German, Dutch, Danish and French pound of 500 grams comes directly after the usual one`() = check(
+        """
+        de, en | 5 Pfund | 5 pounds | [pounds] / 500 grams / GBP / EGP / SDG / SYP / SSP / LBP / GIP / SHP / FKP / CYP / IEP
+        nl, en | 5 pond | 5 pounds | [pounds] / 500 grams / GBP / EGP / SDG / SYP / SSP / LBP / GIP / SHP / FKP / CYP / IEP
+        da, en | 5 pund | 5 pounds | [pounds] / 500 grams / GBP / EGP / SDG / SYP / SSP / LBP / GIP / CYP / IEP
+        fr, en | 5 livres | 5 pounds | [pounds] / 500 grams / GBP / TRY / EGP / SDG / SYP / SSP / LBP / GIP / SHP / FKP / CYP / IEP
         """,
     ) { languages, query -> describe(answer(languages, query)) }
 

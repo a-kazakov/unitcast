@@ -11,7 +11,9 @@
     <string name="copy_number">Nambari pekee</string>
     <string name="copy_exact">Thamani kamili</string>
     <string name="copy_with_units">Nambari pamoja na vipimo</string>
+    <string name="copy_with_names">Pamoja na majina kamili ya vipimo</string>
     <string name="copy_formatted">Iliyoumbizwa</string>
+    <string name="copy_iso_utc">ISO 8601 katika UTC</string>
     <string name="copy_decimals">Nafasi 10 za desimali</string>
     <plurals name="copy_digits">
         <item quantity="one">Tarakimu %1$s</item>

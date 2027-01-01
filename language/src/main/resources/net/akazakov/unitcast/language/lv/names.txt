@@ -11,6 +11,7 @@
 *hour|st,st.
 quintal|one=centners;centneri||centneru,centneros
 square-decameter|one=ārs;āri||āru,āros
+>mile/gallon|=ASV mpg
 >0.5 hour|pusstunda,pusstundas,pusstundu
 >meter^2|m kvadrātā
 >meter^3|kubs,kubi,kubu,kubos
@@ -51,7 +52,12 @@ square-decameter|one=ārs;āri||āru,āros
 >hour/week|stundas nedēļā,stundu nedēļā,h nedēļā
 >minute/day|minūtes dienā,minūšu dienā,min dienā
 tonne|zero=tonnu;one=tonna;tonnas|t|metriskā tonna,metriskās tonnas,metrisko tonnu,metriskajām tonnām
-short-ton|zero=ASV tonnu;one=ASV tonna;ASV tonnas|sh tn|īsā tonna,īsās tonnas,īso tonnu
+gallon|zero=galonu;one=galons;galoni|ASV gal|ASV gal
+pint|zero=pinšu;one=pinte;pintes|ASV pt|ASV pt
+quart|zero=kvartu;one=kvarta;kvartas|ASV qt|ASV qt
+fluid-ounce|zero=šķidruma unču;one=šķidruma unce;šķidruma unces|ASV fl oz|ASV fl oz
+imperial-gallon|zero=britu galonu;one=britu galons;britu galoni|britu gal|britu gal
+short-ton|zero=ASV tonnu;one=ASV tonna;ASV tonnas||īsā tonna,īsās tonnas,īso tonnu,sh tn
 long-ton|zero=britu tonnu;one=britu tonna;britu tonnas||garā tonna,garās tonnas,garo tonnu
 metric-horsepower|zero=zirgspēku;one=zirgspēks;zirgspēki|ZS|ZS,zs,z.s.
 horsepower|zero=britu zirgspēku;one=britu zirgspēks;britu zirgspēki|hp|hp
@@ -61,7 +67,7 @@ fortnight|divas nedēļas||
 light-speed|zero=gaismas ātrumu;one=gaismas ātrums;gaismas ātrumi|c|gaismas ātruma,gaismas ātrumā
 standard-gravity|zero=brīvās krišanas paātrinājumu;one=brīvās krišanas paātrinājums;brīvās krišanas paātrinājumi|G|G
 pound-force|zero=spēka mārciņu;one=spēka mārciņa;spēka mārciņas||
-imperial-pint|zero=britu pinšu;one=britu pinte;britu pintes||
+imperial-pint|zero=britu pinšu;one=britu pinte;britu pintes|britu pt|britu pt
 solar-mass|zero=Saules masu;one=Saules masa;Saules masas||
 oil-barrel|zero=barelu;one=barels;bareli|bbl|barela,barelam,barelus,bareliem,barelos,muca,mucas,mucu,mucām
 becquerel|zero=bekerelu;one=bekerels;bekereli||
@@ -92,6 +98,7 @@ span|zero=sprīžu;one=sprīdis;sprīži||
 hand|zero=plaukstu;one=plauksta;plaukstas||
 verst|zero=verstu;one=versta;verstas||
 pood|zero=pudu;one=puds;pudi||
+grain|zero=granu;one=grans;alone=grans;grana|zero=granu;one=grans;grana|gr.
 +kilogram|kilo,kilogramā
 +kilometer|kilometrs,kilometrā
 +celsius|grāds,grādi,grādu,grādos,grādiem,grādus,Celsijs,Celsija,Celsiju,Celsiji,Celsijos,pēc Celsija,grādi pēc Celsija,grādu pēc Celsija,grāds pēc Celsija,grādi C,grādi Celsija,grādu Celsija
@@ -190,9 +197,6 @@ pood|zero=pudu;one=puds;pudi||
 +kilocalorie|kilokalorijā
 +watt|vatā
 +kilowatt|kilovatā
-%average|vidēji
-%julian|Jūlija gads
-%twelfth|divpadsmitā daļa no 365 dienām
 +carat|karātā
 +pint|pintē
 +quart|kvartā

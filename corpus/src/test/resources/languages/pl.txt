@@ -123,3 +123,5 @@ ile litrów w baryłce | 1 oil barrel → liters
 60 Hz w ms | 60 hertz → ms (ms)
 100 metrów na minutę w sekundach na 100 metrów | 100 meters/minute → seconds/100 meters
 1000 zł na 5 osób w USD | 1000 PLN ÷ 5 people → USD/person
+100 zł za godzinę w dolarach | 100 PLN/hour → USD/hour
+2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2

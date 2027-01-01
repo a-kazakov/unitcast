@@ -18,8 +18,8 @@
 #
 # `%id|days,...`: the other lengths of a unit whose length is a matter of convention; its own line has the usual one. Each
 #        of them is a unit of its own with the same names, so a word for it has several readings, in this order. A unit
-#        whose factor names such a unit has a length for each of these. `=note`: what the length is; the languages
-#        have the words for the note.
+#        whose factor names such a unit has a length for each of these. `=name`: what its id ends with instead of the
+#        number. The length is written as it is here, even as a quotient.
 #
 # `&id,...`: a set of units that people use together for one amount, the largest first.
 &week,day,hour,minute,second
@@ -28,7 +28,7 @@
 &stone,pound
 &degree,arcminute,arcsecond
 # --- the lengths of units that have no fixed one
-%month|31,28,29,365/12=twelfth,365.2425/12=average
+%month|31,28,29,365/12=twelfth,365.25/12=julian,365.2425/12=average
 %year|366,365.25=julian,365.2425=average
 # --- length
 meter|L|1|si+part:centimeter

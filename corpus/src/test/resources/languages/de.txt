@@ -28,6 +28,7 @@ zweitausendfünfhundert Euro in Dollar | 2500 EUR → Dollar (USD)
 50 Euro durch 4 | 50 EUR ÷ 4
 180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
 um drei Uhr | December 30, 2026, 3:00 Luxembourg
+2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2
 Wurzel aus 16 | sqrt(16)
 Sinus von 30 Grad | sin(30 degrees)
 30 ct in Dollar | 30 euro cents → Dollar (USD)
@@ -82,3 +83,4 @@ Kubikwurzel aus 27 | cbrt(27)
 5 Tage mit 8 Stunden pro Tag | 5 days × 8 hours/day
 1000 Euro für 5 Personen in USD | 1000 EUR ÷ 5 people → USD/person
 8 Stunden pro Tag für 5 Tage in Stunden | 8 hours/day × 5 days → hours
+100 Euro pro Stunde in Euro pro Minute | 100 EUR/hour → EUR/minute

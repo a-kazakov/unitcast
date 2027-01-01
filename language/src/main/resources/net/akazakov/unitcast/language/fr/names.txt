@@ -1,11 +1,20 @@
 # French names that CLDR does not have. The header of ../common/units.txt explains the lines.
 # The usual meaning of words that are also the names of rarer units.
 *EUR-cent|cent,cents
+*pound|livre,livres
+*500 gram|livre,livres
 decade|one=décennie;décennies||
 # Answers do not write `pi`, which is the constant after a number.
 foot|one=pied;pieds|one=pied;pieds|pi
 &week:sem,day:j,hour:h,minute:m,second:s|joined
 metric-horsepower|one=cheval-vapeur;chevaux-vapeur|ch|ch,cv,cheval,chevaux
+gallon|one=gallon;gallons|gal US|gal US
+pint|one=pinte;pintes|pt US|pte,pt US
+imperial-pint|one=pinte impériale;pintes impériales|pt imp.|pt imp.,pint Imp.,pt Imp.
+quart|one=quart;quarts|qt US|qt US
+fluid-ounce|one=once liquide;onces liquides|fl oz US|fl oz US
+short-ton|one=tonne courte;tonnes courtes||sh tn
+imperial-gallon|one=gallon impérial;gallons impériaux|gal imp.|gal imp.
 horsepower|one=cheval-vapeur britannique;chevaux-vapeur britanniques|hp|hp
 arcminute|one=minute d'arc;minutes d'arc|arcmin|
 arcsecond|one=seconde d'arc;secondes d'arc|arcsec|
@@ -65,6 +74,4 @@ square-decameter|one=are;ares||
 =BTC||bitcoin,bitcoins
 +liter-per-100-km|l aux 100 km,litres aux 100 km,litres aux 100,l aux 100,litres pour 100 km,l pour 100 km
 quintal|one=quintal;quintaux||
-%average|moyenne
-%julian|année julienne
-%twelfth|un douzième de 365 jours
+light-speed|one=vitesse de la lumière;vitesses de la lumière||lumière

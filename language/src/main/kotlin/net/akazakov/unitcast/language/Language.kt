@@ -36,13 +36,22 @@ internal class Language(override val code: String) : LanguageWords {
     val plurals: PluralRules = PluralRules(words.all("plural").associate { checkNotNull(it.argument) to it.text })
     val unitWords: UnitWords = UnitWords(unitLines, plurals)
 
+    /**
+     * The word for each unit, by its id, that says nothing about other versions of the unit: the name in CLDR, and the
+     * first form in English.
+     */
+    val plainNames: Map<String, String> by lazy {
+        val lines = if (code == ENGLISH) unitLines else UnitLines(files.lines("units.txt"))
+        lines.names.associate { it.id to (it.forms.firstOrNull()?.text?.takeIf { code == ENGLISH } ?: it.name.usual) }
+    }
+
     override val roles: List<RoleWord> = (words.keys - otherKeys).flatMap { key ->
         words.map(key) { phrase, entry ->
             val exact = phrase.removePrefix(EXACT)
             RoleWord(exact, WordRole(key), entry.number, caseSensitive = exact != phrase || key in caseSensitiveRoles)
         }
     }
-    val spellings: List<UnitSpelling> by lazy { SpellingBuilder(code, unitLines, unitWords).spellings }
+    val spellings: List<UnitSpelling> by lazy { SpellingBuilder(code, unitLines, unitWords, words.phrases()).spellings }
     override val operators: List<OperatorWord> =
         operatorKeys.flatMap { (key, operator) -> words.map(key) { phrase, _ -> OperatorWord(phrase, operator) } }
     override val functions: List<FunctionName> = functionsOf("function", isAfter = false) +

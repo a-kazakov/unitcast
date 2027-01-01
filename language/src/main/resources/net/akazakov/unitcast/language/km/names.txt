@@ -5,6 +5,7 @@
 *KHR|រៀល
 *USD|ដុល្លារ,ដុល្លា
 *EUR|អឺរ៉ូ
+imperial-pint|អ៊ីមភៀរៀលភីន||
 hectogram|ខាំ||ខីត
 &week:សប្ដាហ៍,day:ថ្ងៃ,hour:ម៉ោង,minute:នាទី,second:វិ
 ton-of-refrigeration|តោនត្រជាក់|TR|
@@ -14,12 +15,15 @@ long-ton|តោនអង់គ្លេស||
 cup|ពែង|ពែង|ពែងវាស់
 acre|អេក័រ|ac|អាក្រ,អេខ័រ
 square-decameter|អា||
+>mile/gallon|=US mpg
 >3.75 gram|ជី,ជីមាស
 >37.5 gram|តម្លឹង,ដំឡឹង,ដំឡឹងមាស
 celsius|អង្សាសេ|°C|អង្សា,អង្សាសេលស៊ីស,សែលស៊ីស,សេលស៊ីស,អង្សា C,អង្សាC,ដឺក្រេសេ
 fahrenheit|អង្សាហ្វារិនហៃ|°F|ហ្វារិនហៃ,អង្សាហ្វារ៉ិនហៃ,ហ្វារ៉ិនហៃ,អង្សាហ្វារ៉េនហៃ,ហ្វារ៉េនហៃ,អង្សា F,អង្សាF,ហ្វារិនហាយ,អង្សា
 degree|ដឺក្រេ|°|អង្សា
 metric-horsepower|សេះ|សេះ|!PS,កម្លាំងសេះ
+short-ton|តោនអាមេរិក||tn
+imperial-gallon|អ៊ីមភៀរៀលហ្គាឡុង||gal Imp.,Imp. gal
 horsepower|សេះអង់គ្លេស|hp|hp
 watt-hour|វ៉ាត់ម៉ោង|Wh|Wh
 kilowatt-hour|គីឡូវ៉ាត់ម៉ោង|kWh|kWh,គីឡូវ៉ាត់-ម៉ោង
@@ -131,6 +135,3 @@ kilowatt-hour-per-100-km|គីឡូវ៉ាត់ម៉ោងក្នុង 
 >1.5 meter|មួយម៉ែត្រកន្លះ
 >1.5 year|មួយឆ្នាំកន្លះ
 +gigabyte|ជីហ្គាបៃ,ហ្គីហ្គាបៃ,ជីហ្គា
-%average|មធ្យម
-%julian|ឆ្នាំជូលៀន
-%twelfth|មួយភាគដប់ពីរនៃ 365 ថ្ងៃ

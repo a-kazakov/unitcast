@@ -4,8 +4,14 @@ TRY-cent|kuruş|kr|kr,kurus,krş
 *piece|tane
 kilowatt-hour-per-100-km|kilowatt-saat/100 kilometre|kWh/100 km|kWh/100km,kWh/100 km
 &week:hf,day:g,hour:sa,minute:dk,second:sn|joined
-metric-horsepower|metrik beygir gücü|PS|!PS,beygir,beygir gücü,bg
-horsepower|mekanik beygir gücü|hp|hp,beygir gücü
+metric-horsepower|beygir gücü|PS|!PS,beygir,bg,metrik beygir gücü
+gallon|galon|ABD gal|ABD gal
+pint|pint|ABD pint|ABD pint
+imperial-pint|İngiliz pinti|İng. pint|İng. pint,pint Imp.,pt Imp.
+quart|quart|ABD qt|ABD qt
+fluid-ounce|sıvı ons|ABD sıvı ons|ABD sıvı ons
+imperial-gallon|İng. galonu|İng. gal|İng. gal
+horsepower|mekanik beygir gücü|hp|hp
 arcminute|yay dakikası|arcmin|&dakika,&dk
 arcsecond|yay saniyesi|arcsec|&saniye,&sn
 watt-hour|watt-saat|Wh|+watt-saat,+vat-saat
@@ -36,6 +42,7 @@ roentgen|röntgen|R|
 ton-of-tnt|ton TNT|t TNT|
 ton-of-oil|ton eşdeğer petrol|tep|tep
 diopter|diyoptri|dpt|
+light-speed|ışık hızı||ışık
 +meter|metre,mt
 +kilometer|kilometre
 +foot|ayak,feet,fit
@@ -49,6 +56,7 @@ diopter|diyoptri|dpt|
 +liter|litre,lt
 +gallon|galon
 +cup|kupa,fincan
+>mile/gallon|=ABD mpg
 >0.2 liter|bardak
 +hour|saat,sa,saat var
 +minute|dakika,dk,dakika var
@@ -83,6 +91,3 @@ diopter|diyoptri|dpt|
 +second|saniyeye,kaç saniye
 +minute|dakikaya,kaç dakika
 +hour|saate,kaç saat
-%average|ortalama
-%julian|Jülyen yılı
-%twelfth|365 günün on ikide biri

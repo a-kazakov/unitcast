@@ -24,6 +24,7 @@ RM15 sekilo | 15 MYR/kilogram
 RM80 dengan diskaun 20% | 80 MYR − 20% × 80 MYR
 diskaun 20% untuk RM80 | 80 MYR − 20% × 80 MYR
 20% diskaun daripada RM80 | 80 MYR − 20% × 80 MYR
+110 km sejam ke batu sejam | 110 kilometers/hour → miles/hour
 60 km/j ke m/s | 60 kilometers/hour → meters/second
 gaji RM3000 sebulan | 3000 MYR/30 days
 8 jam sehari | 8 hours/day

@@ -86,7 +86,12 @@ public class StatedLength(
     public val unit: CatalogUnit,
     /** Whether the length replaces the usual name, and not in parentheses after it. */
     public val isWholeName: Boolean,
-)
+    /** What the length is written as a part of: 12 for a twelfth, as in `365/12`, and 1 for a plain number. */
+    public val divisor: BigInteger = BigInteger.ONE,
+) {
+    /** Whether the number is written as a quotient. */
+    public val isQuotient: Boolean get() = divisor != BigInteger.ONE
+}
 
 /** The quotient that a unit stands for. */
 public data class RateShape(

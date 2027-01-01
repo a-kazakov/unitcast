@@ -11,7 +11,9 @@
     <string name="copy_number">เฉพาะตัวเลข</string>
     <string name="copy_exact">ค่าที่แน่นอน</string>
     <string name="copy_with_units">ตัวเลขพร้อมหน่วย</string>
+    <string name="copy_with_names">พร้อมชื่อเต็มของหน่วย</string>
     <string name="copy_formatted">จัดรูปแบบแล้ว</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">ทศนิยม 10 ตำแหน่ง</string>
     <plurals name="copy_digits">
         <item quantity="other">%1$s หลัก</item>

@@ -104,7 +104,7 @@ grain|one=grain;grains|gr|gr
 scruple|one=scruple;scruples||
 slug|one=slug;slugs||
 blob|one=blob;blobs||
-hundredweight|US hundredweight|cwt|hundredweight,cwt,hundredweight@GB
+hundredweight|US hundredweight|US cwt|hundredweight,cwt,hundredweight@GB
 solar-mass|one=solar mass;solar masses|M☉|
 don|don||
 funt|one=funt;funts||
@@ -118,15 +118,15 @@ tola|one=tola;tolas||
 # --- volume
 liter|one=liter;liters|L|+litre,+litres,~L,~l
 cup|one=US cup;US cups|one=cup;cups|cup,cups,!c
-gallon|one=US gallon;US gallons|gal|gallon,gallons,gal,us gal
+gallon|one=US gallon;US gallons|US gal|gallon,gallons,gal
 imperial-gallon|one=imperial gallon;imperial gallons|imp gal|gallon@GB,gallons@GB,gal@GB,imp gal,uk gallon,uk gallons,uk gal
-fluid-ounce|one=US fluid ounce;US fluid ounces|fl oz|fluid ounce,fluid ounces,fl oz,oz,ounce,ounces
-pint|one=US pint;US pints|pt|pint,pints,pt,us pt
+fluid-ounce|one=US fluid ounce;US fluid ounces|US fl oz|fluid ounce,fluid ounces,fl oz,oz,ounce,ounces
+pint|one=US pint;US pints|US pt|pint,pints,pt
 imperial-pint|one=imperial pint;imperial pints|imp pt|pint@GB,pints@GB,pt@GB,imp pt,uk pint,uk pints,uk pt
-quart|one=US quart;US quarts|qt|quart,quarts,qt
+quart|one=US quart;US quarts|US qt|quart,quarts,qt
 tablespoon|one=US tablespoon;US tablespoons|tbsp|tablespoon,tablespoons,tbsp
 teaspoon|one=US teaspoon;US teaspoons|tsp|teaspoon,teaspoons,tsp
-gill|one=US gill;US gills|one=gill;gills|gill,gills
+gill|one=US gill;US gills||gill,gills
 hogshead|one=US hogshead;US hogsheads|one=hogshead;hogsheads|hogshead,hogsheads
 bushel|one=US bushel;US bushels|bu|bushel,bushels,bu
 peck|one=US peck;US pecks|one=peck;pecks|peck,pecks
@@ -318,7 +318,8 @@ gwei|gwei||
 >kilometer/second|!km/s
 >revolution/minute|=rpm
 >beat/minute|=bpm
->mile/gallon|=mpg
+>mile/gallon|=US mpg,mpg
+>mile/imperial-gallon|=imp mpg,uk mpg
 >pound-force/inch^2|=psi
 >kip/inch^2|=ksi
 >foot^2|sqft
@@ -536,6 +537,3 @@ gwei|gwei||
 =DOGE||dogecoin|
 =ETH||ethereum|
 >15 minute|quarter hour,quarter of an hour,quarter-hour
-%average|average
-%julian|Julian year
-%twelfth|a twelfth of 365 days

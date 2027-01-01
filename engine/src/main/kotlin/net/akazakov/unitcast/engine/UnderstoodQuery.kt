@@ -34,7 +34,7 @@ internal class UnderstoodQuery(
     private val language: LanguageSet,
     private val unitText: UnitText,
     clear: ClearNames,
-    private val symbols: LocalSymbols,
+    private val versions: Map<String, String>,
     /** What a text means if this user types it, or `null` if it has no meaning. */
     private val meaningOf: (String) -> Node?,
 ) {
@@ -198,14 +198,21 @@ internal class UnderstoodQuery(
         val answers = if (targets.isEmpty()) {
             formsOf(result, parsed.tree).take(request.options.answers)
         } else {
-            targets.map(::answerFor)
+            val shared = targets.map(::symbolsOf).groupingBy { it }.eachCount().filterValues { it > 1 }.keys
+            targets.map { answerFor(it, isShared = symbolsOf(it) in shared) }
         }
         return answers.take(1) + answers.drop(1).map { it.withoutExact() }
     }
 
-    private fun answerFor(target: PossibleTarget): ShownAnswer {
+    /** What the units of this [target] look like in its answer. */
+    private fun symbolsOf(target: PossibleTarget): List<String> =
+        (target.tree as Convert).target.units().map { unitText.symbol(it) }
+
+    /** The answer for one [target]. Its unit needs a name if it [isShared], so another answer looks the same. */
+    private fun answerFor(target: PossibleTarget, isShared: Boolean): ShownAnswer {
         val answer = formsOf(target.result, target.tree).first()
         val open = target.readings.zip(targetWords).filter { (_, word) -> word in openWords }.map { it.first }
+            .filter { isShared || it !is UnitReading }
         val unnamed = open.filterNot { unitText.isNamedIn(answer.text, it) }.map(names::nameOf).distinct()
             .filter { it !in answer.text }
         return answer.of(unnamed.joinToString("; "), answer.units + target.readings.mapNotNull(::signedKeyOf))
@@ -217,12 +224,26 @@ internal class UnderstoodQuery(
         val now = request.now.truncatedTo(ChronoUnit.SECONDS)
         // One more, because one of them may be left out.
         val local = options.local.filterTo(HashSet()) { unitOf(it) != null }
-        val wanted = AnswerRequest(options.answers + 1, usesOfUnits(options.favourites), units, now, here, local)
+        val wanted = AnswerRequest(
+            options.answers + 1,
+            usesOfUnits(options.favourites),
+            units,
+            now,
+            here,
+            local,
+            versions,
+        )
         val long = LongNumbers(tree, request.rates, here)
         val exact = ExactAnswers(tree, evaluator.exact)
         val words = language.answers
         val text = AnswerText(
-            request.locale, printer, words, unitText, symbols, clearNames, request.rates, unitsIn, long, exact,
+            request.locale,
+            printer,
+            words,
+            unitText,
+            request.rates,
+            long,
+            exact,
             Rounding(tree, long),
         )
         return Converter(request.rates).answersTo(result, wanted).map { names.withLengths(text.show(it), unitsOf(it)) }

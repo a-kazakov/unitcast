@@ -8,7 +8,6 @@ import net.akazakov.unitcast.parser.core.catalog.Reading
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.WordReading
 import net.akazakov.unitcast.parser.core.catalog.ZoneReading
-import net.akazakov.unitcast.parser.core.language.UnitNames
 import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.language.ZoneNames
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
@@ -23,13 +22,17 @@ private val superscripts = "-0123456789".toList().zip("⁻⁰¹²³⁴⁵⁶⁷�
 
 /** Writes units and [places] in the [words] of one language. */
 internal class UnitText(private val words: UnitWords, private val places: ZoneNames) {
-    /** The short name of a [unit], such as `km/h` or `lb/ft³`, which may depend on the number at its [place]. */
+    /**
+     * The short name of a [unit], such as `km/h` or `lb/ft³`, which may depend on the number at its [place]. It can
+     * also be one of something else: the query says what an answer measures. But it never means two units for the same
+     * quantity, because a symbol says which version of a unit it is: `US gal`.
+     */
     fun symbol(unit: UnitExpression, place: UnitPlace = UnitPlace.After(null)): String =
         words.shownAs(unit.usual().key()) ?: written(unit, place, words::symbolOf)
 
-    /** The full name of a [unit], such as `kilometers/hour`, made of these [names] if they are not the usual ones. */
-    fun name(unit: UnitExpression, place: UnitPlace = UnitPlace.After(null), names: UnitNames? = null): String =
-        written(unit, place, (names ?: words)::nameOf)
+    /** The full name of a [unit], such as `kilometers/hour`. */
+    fun name(unit: UnitExpression, place: UnitPlace = UnitPlace.After(null)): String =
+        written(unit, place, words::nameOf)
 
     /** The full name of a [reading], or its length if it is not fixed, unless it only has a meaning in its query. */
     fun name(reading: Reading): String = when (reading) {

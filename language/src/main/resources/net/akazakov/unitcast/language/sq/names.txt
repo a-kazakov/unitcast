@@ -27,7 +27,8 @@ funt|one=funt rus;funtë rusë||
 >kilometer/hour|kmh
 &week:javë,day:d,hour:h,minute:min,second:s
 tonne|one=ton;tonë|t|ton metrik,tonë metrikë
-short-ton|one=ton amerikan;tonë amerikanë|sh tn|
+imperial-gallon|one=gallon imperial;gallonë imperial||gal Imp.
+short-ton|one=ton amerikan;tonë amerikanë||sh tn
 long-ton|one=ton anglez;tonë anglezë||
 carat|one=karat;karatë|ct|
 cup|one=kupë;kupa||filxhan,filxhanë
@@ -162,6 +163,3 @@ hand|dorë||
 >ALL/piece|lekë copa,lekë copën,lekë copë,lek copa,lek copën,lek copë
 >ALL/meter^2|lekë metri katror,lek metri katror
 >1000 meter^2|dylym,dylymë
-%average|mesatarisht
-%julian|vit julian
-%twelfth|një e dymbëdhjeta e 365 ditëve

@@ -25,6 +25,7 @@ hundrað og fimmtíu dollarar í krónum | 150 USD → ISK
 20% afsláttur af 8000 kr | 8000 ISK − 20% × 8000 ISK
 8000 kr með 20% afslætti | 8000 ISK − 20% × 8000 ISK
 5000 kr + 24% | 5000 ISK + 24% × 5000 ISK
+120 km/klst í mílur á klukkustund | 120 kilometers/hour → miles/hour
 60 kílómetrar á klukkustund | 60 kilometers/hour
 500 kr kílóið | 500 ISK/kilogram
 240 km á 60 km hraða | 240 kilometers ÷ 60 kilometers/hour

@@ -29,6 +29,6 @@ class EngineCalculatorTest {
             uses = mapOf("imperial-gallon" to count, "gallon" to 0.5)
             calculator.calculate("5 ", emptyList()).units?.find { it.key == "gallon" }?.text
         }
-        assertEquals(listOf("gal", "US gallons"), words)
+        assertEquals(listOf("US gal", "US gal"), words)
     }
 }

@@ -38,6 +38,7 @@ kaksisataaviisikymmentä grammaa unsseina | 250 grams → ounces
 20 prosenttia luvusta 500 | 20% × 500
 500 eurosta 20% | 20% × 500 EUR
 90 km tunnissa metreinä sekunnissa | 90 kilometers/hour → meters/second
+120 km/h maileina tunnissa | 120 kilometers/hour → miles/hour
 5 euroa kilolta | 5 EUR/kilogram
 2800 euroa kuukaudessa dollareina | 2800 EUR/30 days → dollareina/30 days (USD/mo)
 240 km nopeudella 80 km/h | 240 kilometers ÷ 80 kilometers/hour
@@ -72,6 +73,7 @@ puoli tuntia sekunteina | (1 ÷ 2) hours → seconds
 kolme varttia minuutteina | 45 minutes → minutes
 4 x 5 metriä | 4 × 5 meters
 150 hv kilowatteina | 150 metric horsepower → kilowatts
+6 litraa sadalla mpg | 6 liters/100 kilometers → miles/US gallon
 2 h 45 min minuutteina | 2 hours + 45 minutes → minutes
 montako minuuttia on 2 tuntia | 2 hours → minutes
 montako grammaa on paunassa | 1 pound → grams

@@ -101,3 +101,4 @@ korting van 20% op 80 | 80 − 20% × 80
 6 are in vierkante meter | 6 square decameters → meters^2
 10 $AU | 10 AUD
 8 uur per dag voor 5 dagen in uren | 8 hours/day × 5 days → hours
+2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2

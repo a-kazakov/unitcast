@@ -21,6 +21,7 @@
 80 դոլարից 20% զեղչ | 80 USD − 20% × 80 USD
 20% զեղչ 80 դոլար | 80 USD − 20% × 80 USD
 5000 դրամ + 20% | 5000 AMD + 20% × 5000 AMD
+120 կմ/ժ քանի մղոն/ժ է | 120 kilometers/hour → miles/hour
 60 կմ ժամում | 60 kilometers/hour
 կիլոն 500 դրամ | 500 AMD/kilogram
 500 դրամ կիլոգրամը | 500 AMD/kilogram

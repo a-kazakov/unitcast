@@ -11,7 +11,9 @@
     <string name="copy_number">ဂဏန်းသာ</string>
     <string name="copy_exact">တိကျသောတန်ဖိုး</string>
     <string name="copy_with_units">ယူနစ်ပါသော ဂဏန်း</string>
+    <string name="copy_with_names">ယူနစ်အမည်အပြည့်အစုံဖြင့်</string>
     <string name="copy_formatted">ပုံစံချထားသော</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">ဒသမ 10 နေရာ</string>
     <plurals name="copy_digits">
         <item quantity="other">ဂဏန်း %1$s လုံး</item>

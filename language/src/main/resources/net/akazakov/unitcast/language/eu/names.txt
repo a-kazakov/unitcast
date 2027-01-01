@@ -161,10 +161,14 @@
 >gigabit/second|=Gbps
 &week:ast,day:eg,hour:h,minute:min,second:s|joined
 tonne|alone=tonak;tona||tona metriko
-short-ton|alone=tona laburrak;tona labur|tn|tn,AEBko tona,tona amerikar
+gallon|galoi|AEBko gal|AEBko gal
+pint|pinta|AEBko pt|AEBko pt
+quart|galoi-laurden|AEBko qt|AEBko qt
+fluid-ounce|alone=ontza likido;likido-ontza|AEBko fl oz|AEBko fl oz
+short-ton|alone=tona laburrak;tona labur||tn,AEBko tona,tona amerikar
 long-ton|alone=tona luzeak;tona luze||tona britainiar
-imperial-gallon|galoi britainiar|imp gal|imp gal,galoi brit.
-imperial-pint|pinta britainiar|imp pt|imp pt
+imperial-gallon|galoi britainiar|gal brit.|imp gal,galoi brit.,gal brit.
+imperial-pint|pinta britainiar|pt brit.|imp pt,pt brit.
 grain|alone=garauak;garau|garau|
 cup|alone=katilukadak;katilukada|katilukada|katilu,kikara,kikarakada,kopa
 fortnight|alone=hamabostaldiak;hamabostaldi|hamabostaldi|
@@ -224,7 +228,7 @@ diopter|dioptria|dpt|
 +GBP|libra
 >0.25 liter|litro laurden,litro laurden bat
 >0.25 kilogram|kilo laurden,kilo laurden bat
->mile/gallon|=mpg
+>mile/gallon|=AEBko mpg,mpg
 >2.5 hour|bi ordu eta erdi,2 ordu eta erdi
 >3.5 hour|hiru ordu eta erdi,3 ordu eta erdi
 >4.5 hour|lau ordu eta erdi,4 ordu eta erdi
@@ -280,6 +284,3 @@ diopter|dioptria|dpt|
 +second|segundotan
 +minute|minututan
 +hour|ordutan
-%average|batezbestekoa
-%julian|urte juliotarra
-%twelfth|365 egunen hamabirena

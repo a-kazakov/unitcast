@@ -17,6 +17,8 @@ internal class SpellingBuilder(
     private val language: String,
     private val lines: UnitLines,
     private val words: UnitWords,
+    /** What the language calls everything else, in lower case. */
+    private val otherWords: Set<String>,
 ) {
     /** The first line of a prefix counts, as for the units. */
     private val prefixes = lines.prefixes.asReversed().associateBy { it.id }
@@ -28,14 +30,14 @@ internal class SpellingBuilder(
     val spellings: List<UnitSpelling>
 
     init {
-        lines.firstForms.forEach { line -> line.forms.forEach { addForm(it, line.id, isOnlyMeaning = false) } }
+        lines.firstForms.forEach { line -> line.forms.forEach { addForm(it, readingOf(line), isOnlyMeaning = false) } }
         lines.names.forEach(::addUnit)
         lines.sets.flatMap { it.symbols.entries }.filterNot { (id, symbol) -> hasForm(id, symbol) }
             .forEach { (id, symbol) -> add(symbol, id, caseSensitive = true, isUnlikely = true) }
         UnitData.currencies.forEach(::addCurrency)
-        lines.currencies.forEach { line -> line.forms.forEach { addForm(it, line.code) } }
+        lines.currencies.forEach { line -> line.forms.forEach { addForm(it, readingOf(line.code)) } }
         lines.names.forEach { line -> UnitData.definitionOf(line.id).prefixes.forEach { addPrefixed(line, it) } }
-        lines.aliases.forEach { alias -> alias.forms.forEach { addForm(it, alias.id) } }
+        lines.aliases.forEach { alias -> alias.forms.forEach { addForm(it, readingOf(alias.id)) } }
         lines.compounds.forEach(::addCompound)
         // What an answer writes can be typed, unless it already means something else.
         val known = collected.mapTo(HashSet()) { it.text }
@@ -43,6 +45,7 @@ internal class SpellingBuilder(
             line.symbol?.all.orEmpty().filterNot { it in known }
                 .forEach { add(it, line.id, caseSensitive = true) }
         }
+        addReplacedNames()
         lines.names.forEach(::addBinaryReadings)
         val open = collected.flatMap(::withAllLengths)
         collected.clear()
@@ -58,16 +61,16 @@ internal class SpellingBuilder(
 
     private fun addUnit(line: UnitNameLine) {
         line.name.all.forEach { name -> withSpaces(name).forEach { add(it, line.id, isName = it == name) } }
-        line.forms.forEach { addForm(it, line.id) }
+        line.forms.forEach { addForm(it, readingOf(line.id)) }
     }
 
     /** If this [isOnlyMeaning] of the form, no prefixed unit gets it. */
-    private fun addForm(form: UnitForm, id: String, isOnlyMeaning: Boolean = form.writtenAfter) {
+    private fun addForm(form: UnitForm, reading: UnitReading, isOnlyMeaning: Boolean = form.writtenAfter) {
         for (text in withSpaces(form.text)) {
             if (isOnlyMeaning) taken += plain(text)
             collected += UnitSpelling(
                 text,
-                readingOf(id),
+                reading,
                 form.caseSensitive,
                 form.writtenBefore,
                 setOfNotNull(form.region),
@@ -82,7 +85,7 @@ internal class SpellingBuilder(
 
     private fun addCurrency(code: String) {
         add(code, code, isName = true)
-        addForm(UnitForm("<$code"), code)
+        addForm(UnitForm("<$code"), readingOf(code))
     }
 
     /** Adds a unit with a prefix. A form that already means something else is left out. */
@@ -105,6 +108,16 @@ internal class SpellingBuilder(
         }
     }
 
+    /** The name in CLDR can be typed even if answers have a better one, unless it already means something else. */
+    private fun addReplacedNames() {
+        val known = collected.mapTo(HashSet(otherWords)) { it.text.lowercase() }
+        for (line in lines.replacedNames) {
+            // A name with a number is a formula, which has its own meaning.
+            line.name.all.flatMap(::withSpaces).filter { it.lowercase() !in known && it.none(Char::isDigit) }
+                .forEach { add(it, line.id) }
+        }
+    }
+
     /** `KB` is a kilobyte, but many people mean a kibibyte. */
     private fun addBinaryReadings(line: UnitNameLine) {
         for (form in line.forms.filter { it.hasBinaryReadings }) {
@@ -117,11 +130,11 @@ internal class SpellingBuilder(
     }
 
     private fun addCompound(line: CompoundLine) {
-        val factors = line.factors.map { (id, exponent) -> TemplateFactor(UnitData.unit(id), exponent) }
+        val reading = readingOf(line)
         line.forms.mapTo(collected) { form ->
             UnitSpelling(
                 form.text,
-                UnitReading(factors, line.count),
+                reading,
                 form.caseSensitive,
                 form.writtenBefore,
                 writtenAfter = form.writtenAfter,
@@ -167,9 +180,12 @@ internal class SpellingBuilder(
             singular = lines.singularOf(text),
         )
     }
-
-    private fun readingOf(id: String) = UnitReading(UnitData.unit(id))
 }
+
+private fun readingOf(id: String) = UnitReading(UnitData.unit(id))
+
+private fun readingOf(line: CompoundLine) =
+    UnitReading(line.factors.map { (id, exponent) -> TemplateFactor(UnitData.unit(id), exponent) }, line.count)
 
 /** The spelling with each length that its unit can have. None of them is the one name of its unit. */
 private fun withAllLengths(spelling: UnitSpelling): List<UnitSpelling> {

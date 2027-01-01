@@ -59,6 +59,9 @@ public class LanguageSet(active: List<String>, shown: String) : LanguagePack {
     /** The words for units that a query can have: those that are shown, if this language is active. */
     public val typedUnits: UnitWords = (typed.find { it === shownLanguage } ?: typed.first()).unitWords
 
+    /** What people call each unit, by its id, if they do not think of its versions: a gallon, whatever its size is. */
+    public val plainNames: Map<String, String> get() = (typed.find { it === shownLanguage } ?: typed.first()).plainNames
+
     /** The words of answers that the parsed line does not have. */
     public val answers: AnswerWords = AnswerWords(shownLanguage.words, shownLanguage.plurals)
 

@@ -13,16 +13,19 @@ grain|qran|gr|
 stone|stoun||
 fathom|dəniz sajını|fth|fth
 tonne|ton|t|metrik ton
-short-ton|qısa ton|tn|ABŞ tonu
+gallon|qallon|ABŞ qal|qal,ABŞ qal
+quart|kvart|ABŞ qt|ABŞ qt
+fluid-ounce|maye unsiyası|ABŞ fl oz|ABŞ fl oz
+short-ton|qısa ton||ABŞ tonu,tn
 long-ton|uzun ton||ingilis tonu,İngiltərə tonu
 troy-ounce|troya unsiyası|oz t|oz t,troy unsiyası
 celsius|dərəcə Selsi|°C|Selsi,Selsi dərəcəsi,Selsi dərəcə,Selsiy,Selsius,derece Selsi,Selsiyə
 fahrenheit|dərəcə Farenheyt|°F|Farenheyt,Farenheyt dərəcəsi,Farenheyt dərəcə,dərəcə Farengeyt,Farengeyt,Farengeyt dərəcəsi,derece Farenheyt,Fahrenheyt
 kelvin|kelvin|K|dərəcə Kelvin
 oil-barrel|barrel|bbl|barel,neft barreli
-imperial-gallon|ingilis qallonu|imp. qal|İmp. qallon,imp. qallon,İmp. qal
-imperial-pint|ingilis pintası|pt Imp.|
-pint|pint|pt|pinta
+imperial-gallon|ingilis qallonu|imp. qal|İmp. qallon,imp. qallon,İmp. qal,imp. qal
+imperial-pint|ingilis pintası|imp. pt|pt Imp.,imp. pt
+pint|pint|ABŞ pt|pinta,pt,ABŞ pt
 fortnight|on dörd gün||iki həftəlik
 decade|onillik||dekada,dek
 century|əsr|əsr|yüzillik
@@ -136,10 +139,7 @@ AZN-cent|qəpik|qəp.|qepik,qəp
 >/liter|<litri
 >/piece|<dənəsi,<ədədi
 >mile/hour|=mph
->mile/gallon|=mpg
+>mile/gallon|=ABŞ mpg,mpg
 +second|saniyəyə
 +minute|dəqiqəyə
 +hour|saata
-%average|orta
-%julian|Yuli ili
-%twelfth|365 günün on ikidə biri

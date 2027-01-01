@@ -40,6 +40,7 @@ divi tūkstoši eiro zlotos | 2000 EUR → PLN
 80 eiro mīnus 20% | 80 EUR − 20% × 80 EUR
 100 eiro + 21% | 100 EUR + 21% × 100 EUR
 60 km stundā m/s | 60 kilometers/hour → meters/second
+60 kilometri stundā jūdzēs stundā | 60 kilometers/hour → miles/hour
 3 eiro par kilogramu | 3 EUR/kilogram
 3 eiro kilogramā | 3 EUR/kilogram
 100 eiro par 3 stundām | 100 EUR ÷ 3 hours
@@ -86,6 +87,7 @@ puse no 50 | 1 ÷ 2 × 50
 2 kWh džoulos | 2 kilowatt-hours → joules
 4 x 5 metri | 4 × 5 meters
 divdesmit pieci kilometri jūdzēs | 25 kilometers → miles
+2 bāri psi | 2 bars → pounds-force/inch^2
 cik ir 2+2 | 2 + 2
 15 eiro stundā dolāros | 15 EUR/hour → dolāros/hour (USD/h)
 80 eiro ar atlaidi 20% | 80 EUR − 20% × 80 EUR

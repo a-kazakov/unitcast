@@ -28,6 +28,7 @@
 500 ரூபாயில் 20% | 20% × 500 INR
 800 ரூபாயில் 20% தள்ளுபடி | 800 INR − 20% × 800 INR
 மணிக்கு 60 கிமீ | 60 kilometers/hour
+மணிக்கு 100 கிமீ மைலில் | 100 kilometers/hour → miles/hour
 கிலோவுக்கு 80 ரூபாய் | 80 INR/kilogram
 மாலை 3 மணி டோக்கியோ | December 31, 2026, 3:00 pm Tokyo
 டோக்கியோ நேரம் மாலை 3 மணி | December 31, 2026, 3:00 pm Tokyo
@@ -49,7 +50,7 @@
 வர்க்கமூலம் 16 | sqrt(16)
 ௫ கிலோ எத்தனை கிராம் | 5 kilograms → grams
 5 டன் எத்தனை கிலோ | 5 metric tons → kilograms
-100 குதிரைத்திறன் கிலோவாட்டில் | 100 metric horsepower → kilowatts
+100 குதிரைத்திறன் கிலோவாட்டில் | 100 horsepower → kilowatts
 ஒரு லட்சத்து இருபதாயிரம் ரூபாய் டாலரில் | 120,000 INR → USD
 மாலை 5:30 மணிக்கு | December 30, 2026, 5:30 pm Luxembourg
 80 ரூபாய் ஒரு கிலோ | 80 INR/kilogram

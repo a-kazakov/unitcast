@@ -94,6 +94,8 @@ public class ShownAnswer(
      * of the [copies], and not a part of the others.
      */
     public val exact: ExactAnswer? = null,
+    /** Ways to copy it that no number has. */
+    private val others: List<AnswerCopy> = emptyList(),
 ) {
     /** The answer in a form that can be typed again. A sign follows the number without a space. */
     public val text: String = amountText(number, unit)
@@ -102,11 +104,11 @@ public class ShownAnswer(
     public val label: String = if (target.isEmpty()) text else "$text ($target)"
 
     /** All ways to copy the answer whose texts differ, at least one. A tap uses the first. */
-    public val copies: List<AnswerCopy> = copiesOf(text, plain, exact)
+    public val copies: List<AnswerCopy> = copiesOf(text, plain, exact, others)
 
     /** The same answer for a [target], a copy of which is a use of these [units]. */
     internal fun of(target: String, units: List<String>): ShownAnswer =
-        ShownAnswer(kind, number, unit, key, units, numbers, target, plain, long, roundedAt, exact)
+        ShownAnswer(kind, number, unit, key, units, numbers, target, plain, long, roundedAt, exact, others)
 
     /** The same answer for a place where only the digits are shown. */
     internal fun withoutExact(): ShownAnswer = if (exact == null) {

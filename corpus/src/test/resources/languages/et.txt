@@ -41,6 +41,7 @@ kaks tuhat eurot rootsi kroonides | 2000 EUR → SEK
 80 eurot miinus 20% | 80 EUR − 20% × 80 EUR
 100 eurot + 22% | 100 EUR + 22% × 100 EUR
 60 km tunnis m/s | 60 kilometers/hour → meters/second
+60 km/h miili tunnis | 60 kilometers/hour → miles/hour
 3 eurot kilogrammi kohta | 3 EUR/kilogram
 3 eurot kilo | 3 EUR/kilogram
 1500 eurot kuus dollarites | 1500 EUR/30 days → dollarites/30 days (USD/mo)
@@ -88,6 +89,7 @@ sin(30 kraadi) | sin(30 degrees)
 2 kWh džaulides | 2 kilowatt-hours → joules
 4 x 5 meetrit | 4 × 5 meters
 kakskümmend viis kilomeetrit miilides | 25 kilometers → miles
+2 baari psi | 2 bars → pounds-force/inch^2
 kui palju on 2+2 | 2 + 2
 12:00 Helsingi aja järgi | December 30, 2026, 12:00 Helsinki
 40 tundi nädalas | 40 hours/week

@@ -8,6 +8,7 @@
 *RSD|dinar,dinara,dinari,dinare,dinarima
 *IRR|rijal,rijala,rijali
 BAM-cent|one=fening;feninga||feninzi
+>mile/gallon|=US mpg
 >1000 BAM|hiljadarka,hiljadarke
 >1000000 BAM|miliona KM,miliona maraka
 >BAM/month|KM mjesečno,maraka mjesečno
@@ -48,7 +49,7 @@ square-decameter|one=ar;few=ara;ari||arima
 decade|one=decenija;few=decenije;alone=decenije;decenija||deceniju,decenijama
 hour|one=sat;few=sata;alone=sati;each=sat;sati||satima,sahat,sahata,sahati,satu,сату
 tonne|one=tona;few=tone;alone=tone;tona|t|+tonu,+tonama,metrička tona,metričke tone,metričkih tona
-short-ton|one=američka tona;few=američke tone;alone=američke tone;američkih tona|sh tn|sh tn
+short-ton|one=američka tona;few=američke tone;alone=američke tone;američkih tona||sh tn
 long-ton|one=britanska tona;few=britanske tone;alone=britanske tone;britanskih tona||engleska tona,engleske tone,engleskih tona
 pound|one=funta;few=funte;alone=funte;funti|lb|lbs
 acre|one=aker;few=akera;alone=akeri;akera|ac|ac,akere,akerima,akra,akri,jutro zemlje
@@ -59,7 +60,7 @@ stone|stone|st|st
 item|one=stavka;few=stavke;alone=stavke;stavki||artikal,artikla,artikala
 quart|one=kvart;few=kvarta;alone=kvarti;kvarta||kvarte
 cup|one=američka šolja;few=američke šolje;alone=američke šolje;američkih šolja|cup|šolja,šolje,šolju,šoljama,šolji,šalica,šalice,šalicu,cup,cups
-imperial-pint|one=britanska pinta;few=britanske pinte;alone=britanske pinte;britanskih pinti|imp pt|imp pt
+imperial-pint|one=britanska pinta;few=britanske pinte;alone=britanske pinte;britanskih pinti||imp pt
 imperial-gallon|one=britanski galon;few=britanska galona;alone=britanski galoni;britanskih galona||
 arcminute|one=ugaona minuta;few=ugaone minute;alone=ugaone minute;ugaonih minuta|arcmin|
 arcsecond|one=ugaona sekunda;few=ugaone sekunde;alone=ugaone sekunde;ugaonih sekundi|arcsec|
@@ -335,9 +336,6 @@ kiloliter|one=kilolitar;few=kilolitra;alone=kilolitri;kilolitara|kl|kl,kilolitri
 ?|in|sekundi,minuti,satu,danu,tjednu,mjesecu,godini,metru,kilometru,centimetru,milimetru,milji,jardu,stopi,palcu,inču,gramu,kilogramu,toni,unci,funti,litri,mililitru,decilitru,galonu,hektaru,bajtu,kilobajtu,megabajtu,gigabajtu,terabajtu,kaloriji,kilokaloriji,vatu,kilovatu,dolaru,euru,franku,dinaru,forinti,rublju,jenu,juanu,kruni,kuni,sedmici,feningu,секунди,минути,сату,дану,тједну,мјесецу,години,метру,километру,центиметру,милиметру,миљи,јарду,стопи,палцу,инчу,граму,килограму,тони,унци,фунти,литри,милилитру,децилитру,галону,хектару,бајту,килобајту,мегабајту,гигабајту,терабајту,калорији,килокалорији,вату,киловату,долару,еуру,франку,динару,форинти,рубљу,јену,јуану,круни,куни,karatu,карату,pinti,пинти,kvartu,кварту,barelu,барелу,atmosferi,атмосфери,baru,бару,kvintalu,квинталу
 +USD|dolaru,долару
 +CHF|franku
-%average|prosjek
-%julian|julijanska godina
-%twelfth|dvanaestina od 365 dana
 +carat|karatu,карату
 +pint|pinti,пинти
 +quart|kvartu,кварту

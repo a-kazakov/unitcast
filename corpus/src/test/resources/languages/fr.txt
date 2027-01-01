@@ -78,3 +78,5 @@ racine cubique de 27 | cbrt(27)
 1000 euros pour 5 personnes en USD | 1000 EUR ÷ 5 people → USD/person
 9:00-17:00 en heures | 17:00 − 9:00 → hours
 8 heures par jour pendant 5 jours en heures | 8 hours/day × 5 days → hours
+100 euros par heure en euros par minute | 100 EUR/hour → EUR/minute
+2 kg * 10 m/s^2 | 2 kilograms × 10 meters/second^2

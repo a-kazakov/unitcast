@@ -31,6 +31,7 @@
 800 ರೂಪಾಯಿಗೆ 20% ರಿಯಾಯಿತಿ | 800 INR − 20% × 800 INR
 1000ಕ್ಕೆ ಶೇ 18 | 18% × 1000
 ಗಂಟೆಗೆ 60 ಕಿಮೀ | 60 kilometers/hour
+ಗಂಟೆಗೆ 100 ಕಿಮೀ ಎಷ್ಟು ಮೈಲಿ | 100 kilometers/hour → miles/hour
 ಸಂಜೆ 5 ಗಂಟೆ ಟೋಕಿಯೋ | December 31, 2026, 5:00 pm Tokyo
 ಟೋಕಿಯೋದಲ್ಲಿ ಈಗ ಸಮಯ ಎಷ್ಟು | December 30, 2026, 7:00 pm Luxembourg → Tokyo
 ಬೆಂಗಳೂರಿನಲ್ಲಿ ಸಮಯ | December 30, 2026, 7:00 pm Luxembourg → Bengaluru

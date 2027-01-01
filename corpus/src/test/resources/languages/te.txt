@@ -29,6 +29,7 @@
 500 రూపాయల్లో 20% | 20% × 500 INR
 800 రూపాయలపై 20% తగ్గింపు | 800 INR − 20% × 800 INR
 గంటకు 60 కి.మీ | 60 kilometers/hour
+గంటకు 100 కి.మీ మైళ్లలో | 100 kilometers/hour → miles/hour
 కిలోకు 80 రూపాయలు | 80 INR/kilogram
 మధ్యాహ్నం 3 గంటలకు టోక్యో | December 31, 2026, 3:00 pm Tokyo
 టోక్యో సమయం మధ్యాహ్నం 3 గంటలు | December 31, 2026, 3:00 pm Tokyo
@@ -50,7 +51,7 @@
 వర్గమూలం 16 | sqrt(16)
 ౫ కిలోలు ఎన్ని గ్రాములు | 5 kilograms → grams
 5 టన్నులు ఎన్ని కిలోలు | 5 metric tons → kilograms
-100 హార్స్‌పవర్ కిలోవాట్లలో | 100 metric horsepower → kilowatts
+100 హార్స్‌పవర్ కిలోవాట్లలో | 100 horsepower → kilowatts
 ఒక లక్షా ఇరవై వేల రూపాయలు డాలర్లలో | 120,000 INR → డాలర్ల (USD)
 3 రోజుల్లో | December 30, 2026 + 3 days
 గజానికి 25000 రూపాయలు | 25,000 INR/yard^2

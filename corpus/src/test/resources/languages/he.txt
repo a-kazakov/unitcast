@@ -30,6 +30,7 @@
 20% הנחה על 80 ש״ח | 80 ILS − 20% × 80 ILS
 הנחה של 20% על 80 שקל | 80 ILS − 20% × 80 ILS
 80 שקל פחות 20% | 80 ILS − 20% × 80 ILS
+100 קמ״ש במייל לשעה | 100 kilometers/hour → miles/hour
 60 קילומטר בשעה | 60 kilometers/hour
 240 ק״מ ב-60 קמ״ש | 240 kilometers ÷ 60 kilometers/hour
 30 שקל לקילו | 30 ILS/kilogram

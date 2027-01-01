@@ -95,6 +95,7 @@ koliko cm ima inč | 1 inch → centimeters
 2 деци | 2 deciliters
 2 na treći stepen | 2^3
 500 ккал у кј | 500 kilocalories → kilojoules
+60 мпх у км/х | 60 miles/hour → kilometers/hour
 koliko je dolar u dinarima | 1 USD → RSD
 колико је сат у минутима | 1 hour → minutes
 колико минута је у сату | 1 hour → minutes

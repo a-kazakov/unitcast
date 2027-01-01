@@ -11,7 +11,9 @@
     <string name="copy_number">តែលេខប៉ុណ្ណោះ</string>
     <string name="copy_exact">តម្លៃពិតប្រាកដ</string>
     <string name="copy_with_units">លេខជាមួយឯកតា</string>
+    <string name="copy_with_names">ជាមួយឈ្មោះពេញនៃឯកតា</string>
     <string name="copy_formatted">មានទម្រង់</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 ខ្ទង់ក្រោយក្បៀស</string>
     <plurals name="copy_digits">
         <item quantity="other">%1$s ខ្ទង់</item>

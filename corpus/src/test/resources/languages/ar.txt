@@ -35,6 +35,7 @@
 100 على 4 | 100 ÷ 4
 1000 جنيه مصري بالدولار | 1000 EGP → USD
 100 ريال في الساعة | 100 SAR/hour
+100 ريال في اليوم بالدولار | 100 SAR/day → USD/day
 جذر 16 | sqrt(16)
 5 أطنان بالكيلو | 5 metric tons → kilograms
 100 ريال للكيلو | 100 SAR/kilogram
@@ -60,3 +61,5 @@
 3 كغ في اليوم بالغرام في الساعة | 3 kilograms/day → grams/hour
 60 Hz في ms | 60 hertz → ms (ms)
 9:00-17:00 بالساعات | 5:00 pm − 9:00 am → hours
+100 ريال في الساعة بالدولار | 100 SAR/hour → USD/hour
+2 كغ * 10 م/ث^2 | 2 kilograms × 10 meters/second^2

@@ -40,6 +40,7 @@ sto petindvajset evrov v funtih | 125 EUR → GBP
 80 € minus 20 % | 80 EUR − 20% × 80 EUR
 80 € z 20 % popustom | 80 EUR − 20% × 80 EUR
 120 km na uro v m/s | 120 kilometers/hour → meters/second
+100 km/h v mph | 100 kilometers/hour → miles/hour
 3 evre za kilo | 3 EUR/kilogram
 240 km pri 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 240 km s hitrostjo 80 km/h | 240 kilometers ÷ 80 kilometers/hour

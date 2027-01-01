@@ -26,15 +26,20 @@
 >liter/minute|litraa minuutissa,l minuutissa,litroina minuutissa
 >liter/hour|litraa tunnissa,l tunnissa
 >megabit/second|megabittiä sekunnissa
->mile/gallon|=mpg,mailia gallonalla
+>mile/gallon|=mpg-am,mpg,mailia gallonalla
 &week:vk,day:pv,hour:h,minute:min,second:s
 metric-horsepower|one=hevosvoima;alone=hevosvoimat;hevosvoimaa|hv|hv,heppaa
+gallon|one=am. gallona;alone=am. gallonat;am. gallonaa|am. gal|am. gal
+pint|one=pint;alone=pintit;pinttiä|am. pt|am. pt
+quart|one=neljännesgallona;alone=neljännesgallonat;neljännesgallonaa|am. qt|am. qt
+fluid-ounce|one=nesteunssi;alone=nesteunssit;nesteunssia|one=am. nesteunssi;am. nesteunssia|am. nesteunssi,am. nesteunssia
+imperial-gallon|one=br. gallona;alone=br. gallonat;br. gallonaa|br. gal|br. gal
 horsepower|one=brittiläinen hevosvoima;alone=brittiläiset hevosvoimat;brittiläistä hevosvoimaa|hp|hp
 hour|one=tunti;alone=tunnit;tuntia|h|t
 byte|one=tavu;alone=tavut;tavua||
 fathom|one=syli;alone=sylet;syltä|one=syli;syltä|
 cup|one=kuppi;alone=kupit;kuppia|one=kuppi;kuppia|akp,cup,cups
-short-ton|one=amerikkalainen tonni;alone=amerikkalaiset tonnit;amerikkalaista tonnia|short ton|short ton,am. tn
+short-ton|one=amerikkalainen tonni;alone=amerikkalaiset tonnit;amerikkalaista tonnia|am. tn|short ton,am. tn
 long-ton|one=brittiläinen tonni;alone=brittiläiset tonnit;brittiläistä tonnia||
 imperial-pint|one=brittiläinen pint;alone=brittiläiset pintit;brittiläistä pinttiä|br. pt|br. pt
 fortnight|one=kahden viikon jakso;alone=kahden viikon jaksot;kahden viikon jaksoa||
@@ -207,6 +212,3 @@ square-decameter|one=aari;alone=aarit;aaria||aarin,aarina,aareina,aareiksi
 >EUR/year|euroina vuodessa,euroiksi vuodessa
 *EUR|e
 +terabyte|tt
-%average|keskiarvo
-%julian|juliaaninen vuosi
-%twelfth|kahdestoistaosa 365 päivästä

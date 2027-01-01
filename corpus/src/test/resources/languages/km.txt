@@ -32,6 +32,7 @@
 80 ដុល្លារចុះ 20% | 80 USD − 20% × 80 USD
 បញ្ចុះតម្លៃ 20% ពី 80 ដុល្លារ | 80 USD − 20% × 80 USD
 60 គីឡូម៉ែត្រក្នុងមួយម៉ោង | 60 kilometers/hour
+100 គម/ម៉ោង ជាម៉ាយក្នុងមួយម៉ោង | 100 kilometers/hour → miles/hour
 5000 រៀលមួយគីឡូ | 5000 KHR/kilogram
 5000 រៀលក្នុងមួយគីឡូជាដុល្លារ | 5000 KHR/kilogram → USD/kilogram
 100 គីឡូម៉ែត្រក្នុង 2 ម៉ោង | 100 kilometers ÷ 2 hours

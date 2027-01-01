@@ -21,9 +21,9 @@ class ProductsTest {
     @Test
     fun `a product or a quotient leads with a unit that has a name`() {
         val expected = """
-            1s * 3a | 3 coulombs
-            1 s * 3 A | 3 coulombs
-            3 A * 1 s | 3 coulombs
+            1s * 3a | 3 C
+            1 s * 3 A | 3 C
+            3 A * 1 s | 3 C
             2 A * 5 h | 10 Ah
             5 h * 2 A | 10 Ah
             500 mA * 3 h | 1,500 mAh
@@ -34,11 +34,11 @@ class ProductsTest {
             12 V * 2 A | 24 W
             2 V * 3 C | 6 J
             3 C / 1 s | 3 A
-            1 C / 1 V | 1 farad
+            1 C / 1 V | 1 F
             12 V / 2 A | 6 Ω
             6 V / 2 ohm | 3 A
             6 J / 2 C | 3 V
-            6 J / 3 V | 2 coulombs
+            6 J / 3 V | 2 C
             3 V * 2 s | 6 V·s
             100 lm / 2 m^2 | 50 lx
             100 m / 5 min | 20 m/min
@@ -61,8 +61,8 @@ class ProductsTest {
     @Test
     fun `a product is not shown next to the unit that names it`() {
         for (uses in listOf(emptyMap(), everyday)) {
-            assertEquals(listOf("3 coulombs", "0.83 mAh", "0.000833 Ah"), answers("1 s * 3 A", uses))
-            assertEquals(listOf("10 Ah", "10,000 mAh", "36,000 coulombs"), answers("2 A * 5 h", uses))
+            assertEquals(listOf("3 C", "0.83 mAh", "0.000833 Ah"), answers("1 s * 3 A", uses))
+            assertEquals(listOf("10 Ah", "10,000 mAh", "36,000 C"), answers("2 A * 5 h", uses))
         }
     }
 

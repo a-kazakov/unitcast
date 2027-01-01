@@ -11,7 +11,9 @@
     <string name="copy_number">സംഖ്യ മാത്രം</string>
     <string name="copy_exact">കൃത്യമായ മൂല്യം</string>
     <string name="copy_with_units">യൂണിറ്റോടുകൂടിയ സംഖ്യ</string>
+    <string name="copy_with_names">യൂണിറ്റുകളുടെ മുഴുവൻ പേരോടെ</string>
     <string name="copy_formatted">ഫോർമാറ്റ് ചെയ്തത്</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 ദശാംശ സ്ഥാനങ്ങൾ</string>
     <plurals name="copy_digits">
         <item quantity="one">%1$s അക്കം</item>

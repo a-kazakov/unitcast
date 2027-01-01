@@ -2,6 +2,7 @@
 # The usual meaning of words that are also the names of rarer units.
 hectogram|lạng|lạng|
 quintal|tạ||
+>mile/gallon|=mpg Mỹ
 >10 kilogram|yến
 >meter^3|khối,m khối
 >decimeter^3|dm khối,đề-xi-mét khối
@@ -11,7 +12,11 @@ quintal|tạ||
 >centimeter^2|cm vuông
 &week:tuần,day:ngày,hour:giờ,minute:phút,second:giây
 tonne|tấn|t|
-short-ton|tấn Mỹ|tn|tn,tấn thiếu
+gallon|gallon|gal Mỹ|gal Mỹ
+imperial-pint|pint Anh|pt Anh|pt Anh,pint Imp.,pt Imp.
+quart|quart|qt Mỹ|qt Mỹ
+imperial-gallon|gallon Anh|gal Anh|gal Anh
+short-ton|tấn Mỹ||tn,tấn thiếu
 long-ton|tấn Anh||tấn dư
 acre|mẫu Anh|ac|ac,acre
 celsius|độ C||độ Celsius,Celsius,độ xê,độ
@@ -23,9 +28,9 @@ metric-horsepower|mã lực|PS|!PS,ngựa,sức ngựa
 horsepower|mã lực Anh|hp|hp
 ounce|ounce||aoxơ,ao-xơ
 troy-ounce|ounce troy|ozt|ozt,aoxơ troy
-fluid-ounce|ounce chất lỏng||aoxơ chất lỏng
+fluid-ounce|ounce chất lỏng|fl oz Mỹ|aoxơ chất lỏng,fl oz Mỹ
 foot|feet||foot,bộ,bộ Anh
-pint|pint||panh
+pint|pint|pt Mỹ|panh,pt Mỹ
 light-year|năm ánh sáng|năm ánh sáng|
 ngan|ngan Thái|ngan Thái|
 ton-of-refrigeration|tấn lạnh|tấn lạnh|
@@ -107,6 +112,4 @@ ton-of-oil|tấn dầu tương đương|toe|
 =VND|₫|đồng,đ,tiền Việt,tiền Việt Nam,Việt Nam đồng,vnđ,vnd,dong
 =BTC||bitcoin
 +liter-per-100-km|lít trên 100 km,lít cho 100 km,lít/100 km,lít/100km
-%average|trung bình
-%julian|năm Julius
-%twelfth|một phần mười hai của 365 ngày
++tonne|tấn hệ mét

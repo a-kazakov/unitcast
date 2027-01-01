@@ -118,6 +118,7 @@ hány perc az 2 óra | 2 hours → minutes
 délután háromkor | December 30, 2026, 15:00 Luxembourg
 hány dollár az 5000 forint | 5000 HUF → dollár (USD)
 50 nm négyzetlábban | 50 meters^2 → feet^2
+havi 500 000 Ft euróban | 500 000 HUF/30 days → EUR/30 days
 sin(30 fok) | sin(30 degrees)
 háromszáznegyvenöt forint | 345 HUF
 harmincöt fok fahrenheitben | 35 degrees Celsius → degrees Fahrenheit

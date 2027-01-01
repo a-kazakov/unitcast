@@ -3,6 +3,7 @@
 *DKK|$kr,$kr.,krone,kroner
 *USD|dollar
 *pound|pund
+*500 gram|pund
 *GBP|pund
 *CHF|franc
 *INR|rupee,rupees
@@ -14,7 +15,7 @@
 *hour|t
 *celsius|!c,!C
 *tonne|ton,tons
->500 gram|pund
+>mile/gallon|=US mpg
 >meter^2|kvm,kvm.
 >meter^3|kbm
 >centimeter^3|cc
@@ -38,6 +39,7 @@ DKK-cent|øre||
 >mile/hour|mph,miles i timen,miles pr. time
 &week:u,day:d,hour:t,minute:min,second:s
 metric-horsepower|one=hestekraft;hestekræfter|hk|hk,heste
+imperial-gallon|one=engelsk gallon;engelske gallons|eng. gal|eng. gal
 horsepower|one=britisk hestekraft;britiske hestekræfter|hp|hp
 second|one=sekund;sekunder|s|+sekunds,+sekunders,sek,sek.,sekundet
 minute|one=minut;minutter|min|min.,minuttet,minuts,minutters
@@ -46,14 +48,14 @@ day|one=dag;dage|d|dags,dages,dagen,døgn,døgnet
 week|one=uge;uger|u|uges,ugers,ugen
 month|one=måned;måneder|md.|md.,mdr.,md,mdr,måneden
 stone|stone|st|
-gallon|one=gallon;gallons|gal|gal
-fluid-ounce|one=fluid ounce;fluid ounces|fl oz|
-quart|one=quart;quarts|qt|
+gallon|one=gallon;gallons||gal
+fluid-ounce|one=fluid ounce;fluid ounces||fl oz
+quart|one=quart;quarts||qt
 cup|one=cup;cups||kop,kopper
 tablespoon|one=spiseske;spiseskeer|spsk|spsk,spsk.
 teaspoon|one=teske;teskeer|tsk|tsk,tsk.
 nautical-mile|sømil|sm|sm,nautisk mil,nautiske mil
-short-ton|one=amerikansk ton;amerikanske tons|short ton|short ton
+short-ton|one=amerikansk ton;amerikanske tons||short ton
 long-ton|one=britisk ton;britiske tons||
 troy-ounce|one=troy ounce;troy ounces|oz t|oz t
 imperial-pint|one=britisk pint;britiske pints|br. pt|br. pt,engelsk pint,engelske pints
@@ -124,6 +126,4 @@ diopter|one=dioptri;dioptrier|dpt|
 +DKK|danske
 +NOK|norske
 +DKK|kr
-%average|gennemsnit
-%julian|juliansk år
-%twelfth|en tolvtedel af 365 dage
++fluid-ounce|engelsk fluid ounce,engelske fluid ounces

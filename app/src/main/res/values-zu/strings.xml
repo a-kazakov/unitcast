@@ -11,7 +11,9 @@
     <string name="copy_number">Inombolo kuphela</string>
     <string name="copy_exact">Inani eliqondile</string>
     <string name="copy_with_units">Inombolo namayunithi</string>
+    <string name="copy_with_names">Namagama aphelele amayunithi</string>
     <string name="copy_formatted">Okufomethiwe</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">Izindawo zedesimali ezingu-10</string>
     <plurals name="copy_digits">
         <item quantity="one">Idijithi engu-%1$s</item>

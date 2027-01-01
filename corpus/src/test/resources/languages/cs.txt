@@ -147,6 +147,9 @@ od 9:00 do 00 | December 31, 2026, 0:00 Luxembourg − December 30, 2026, 9:00 L
 kolik je dolar v korunách | 1 USD → CZK
 kolik je euro v korunách | 1 EUR → CZK
 kolik je korun v dolaru | 1 USD → korun (CZK)
+kolik je metr krychlový v litrech | 1 meter^3 → liters
+kolik je kilometr čtvereční v hektarech | 1 kilometer^2 → hectares
+kolik je metrů čtverečních v hektaru | 1 hectare → meters^2
 kolik minut je v hodině | 1 hour → minutes
 sleva 20% z 80 | 80 − 20% × 80
 sleva 20% na 80 | 80 − 20% × 80
@@ -162,3 +165,4 @@ kolik gramů je v karátu | 1 carat → grams
 kolik litrů je v barelu | 1 oil barrel → liters
 3 kg za den v gramech za hodinu | 3 kilograms/day → grams/hour
 60 Hz v ms | 60 hertz → ms (ms)
+100 Kč za hodinu v dolarech | 100 CZK/hour → USD/hour

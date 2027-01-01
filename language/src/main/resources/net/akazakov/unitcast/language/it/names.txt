@@ -8,6 +8,7 @@
 *IRR|rial
 *metric-horsepower|cavallo vapore,cavalli vapore
 quintal|one=quintale;quintali||q.li
+>mile/gallon|=mpg US
 >meter^2|mq,metro quadro,metri quadri
 >kilometer^2|kmq,chilometro quadro,chilometri quadri
 >centimeter^2|cmq,centimetro quadro,centimetri quadri
@@ -21,14 +22,18 @@ quintal|one=quintale;quintali||q.li
 &week:sett,day:g,hour:h,minute:min,second:s|joined
 ^kilo|chilo,kilo|
 light-year|one=anno luce;anni luce|ly|
-short-ton|one=tonnellata corta;tonnellate corte|tn|tn,tonnellata americana,tonnellate americane
+gallon|one=gallone;galloni|gal US|gal US
+pint|one=pinta;pinte|pt US|pt US
+fluid-ounce|one=oncia liquida;once liquide|fl oz US|fl oz US
+imperial-gallon|one=gallone imperiale;galloni imperiali|gal imp.|gal imp.
+short-ton|one=tonnellata corta;tonnellate corte||tn,tonnellata americana,tonnellate americane
 carat|one=carato;carati|ct|ct
 cup|one=tazza;tazze|one=tazza;tazze|
 teaspoon|one=cucchiaino;cucchiaini||cucchiaino da tè,cucchiaini da tè,cucchiaino da caffè,cucchiaini da caffè,cucchiaio da tè,cucchiai da tè
 tablespoon|one=cucchiaio;cucchiai||cucchiaio da tavola,cucchiai da tavola
-quart|one=quarto di gallone;quarti di gallone|qt|
+quart|one=quarto di gallone;quarti di gallone|qt US|qt,qt US
 acre-foot|one=acro-piede;acri-piede|ac ft|ac ft
-imperial-pint|one=pinta imperiale;pinte imperiali|imp pt|imp pt
+imperial-pint|one=pinta imperiale;pinte imperiali|pt imp.|imp pt,pt imp.
 decade|one=decennio;decenni||
 century|one=secolo;secoli|one=secolo;secoli|
 fortnight|one=quindicina;quindicine||
@@ -98,6 +103,3 @@ square-decameter|one=ara;are||
 =ILS||shekel,sheqel
 =BTC||bitcoin
 +liter-per-100-km|l per 100 km,litri per 100 km,l ogni 100 km,litri ogni 100 km,l ai 100 km,litri ai 100 km,litri per 100 chilometri,L/100 km
-%average|media
-%julian|anno giuliano
-%twelfth|un dodicesimo di 365 giorni

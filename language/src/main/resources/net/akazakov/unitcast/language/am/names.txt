@@ -5,15 +5,17 @@ nautical-mile|የባህር ማይል|nmi|ኖቲካል ማይል
 ounce|አውንስ|አውንስ|ኦንስ,ወቄት
 pound|ፓውንድ|ፓውንድ|ፓዉንድ
 tonne|ቶን|ቶን|ሜትሪክ ቶን,ቶኖች,ቶ
-short-ton|የአሜሪካ ቶን|የአሜሪካ ቶን|
+imperial-pint|የእንግሊዝ ፓይንት|የእንግሊዝ ፓይንት|የእንግሊዝ ፓይንት
+quart|ኳርትስ|የአሜሪካ ኳርትስ|የአሜሪካ ኳርትስ
+short-ton|የአሜሪካ ቶን||
 long-ton|የእንግሊዝ ቶን|የእንግሊዝ ቶን|
 grain|ግሬን|ግሬን|
 carat|ካራት|ct|
 troy-ounce|ትሮይ አውንስ|oz t|
-gallon|ጋሎን|ጋሎን|ጋሎኖች
+gallon|ጋሎን|የአሜሪካ ጋሎን|ጋሎኖች,የአሜሪካ ጋሎን
 imperial-gallon|የእንግሊዝ ጋሎን|የእንግሊዝ ጋሎን|
-pint|ፓይንት|pt|
-fluid-ounce|ፈሳሽ አውንስ|fl oz|
+pint|ፓይንት|የአሜሪካ ፓይንት|pt,የአሜሪካ ፓይንት
+fluid-ounce|ፈሳሽ አውንስ||fl oz
 cup|ኩባያ|ኩባያ|ኩባያዎች,ሲኒ,ስኒ
 tablespoon|የሾርባ ማንኪያ|የሾርባ ማንኪያ|ሾርባ ማንኪያ,ማንኪያ
 teaspoon|የሻይ ማንኪያ|የሻይ ማንኪያ|ሻይ ማንኪያ
@@ -112,6 +114,7 @@ liter-per-100-km|ሊትር በ100 ኪሎ ሜትር|ሊ/100ኪሜ|ሊ/100ኪሜ,�
 +hour|h
 +minute|min
 quintal|ኩንታል||ኩንታሎች
+>mile/gallon|=US mpg
 >40 hectare|ጋሻ,ጋሻዎች
 >0.25 liter|ብርጭቆ
 >kilometer/hour|ኪሜ/ሰዓት,ኪሜ/ሰዓ,km/h
@@ -139,6 +142,4 @@ quintal|ኩንታል||ኩንታሎች
 +CAD|ካናዳ ዶላር,የካናዳ ዶላር
 +SAR|ሳውዲ ሪያል,የሳውዲ ሪያል
 +AED|ዱባይ ድርሃም
-%average|አማካይ
-%julian|የጁሊያን ዓመት
-%twelfth|የ365 ቀናት አንድ አስራ ሁለተኛ
++tonne|ሜትሪክ ቶኖች

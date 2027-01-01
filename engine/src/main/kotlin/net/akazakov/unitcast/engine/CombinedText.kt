@@ -2,7 +2,7 @@ package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.converter.Answer
 import net.akazakov.unitcast.parser.core.Span
-import net.akazakov.unitcast.parser.core.language.UnitNames
+import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.key
 import net.akazakov.unitcast.units.unitSetOf
@@ -10,45 +10,43 @@ import net.akazakov.unitcast.units.unitSetOf
 /** An amount in several units as [text], where its [numbers] are, and the same for other programs. */
 internal class WrittenSum(val text: String, val numbers: List<Span>, val plain: PlainAnswer)
 
-/** Writes an amount in several units, such as `5 ft 3 in`, so it can be typed. */
+/** Writes the full name of a unit after a number at this place, with the space between them. */
+internal typealias FullNames = (UnitExpression, UnitPlace) -> String
+
+/** Writes an amount in several units, such as `5 ft 3 in`. */
 internal class CombinedText(
     private val numbers: NumberText,
     private val names: UnitText,
-    /** Full names that mean the same units to this user. */
-    private val clearNames: UnitNames,
-    /** Whether a text that this user types has exactly these units. */
-    private val hasUnits: (String, List<UnitExpression>) -> Boolean,
+    private val fullNames: FullNames,
 ) {
-    /**
-     * In its set's style, or else with the usual symbols, if they mean the same units to this user, and otherwise
-     * with full names, like the parsed line, or with others for those that mean something else to this user.
-     */
-    fun write(answer: Answer.Combined): WrittenSum {
-        val units = answer.parts.map { it.unit }
-        return sequenceOf(asInSet(answer), withSymbols(answer), withNames(answer)).filterNotNull()
-            .find { hasUnits(it.text, units) } ?: withNames(answer, clearNames)
-    }
+    /** In its set's style, or else with the usual symbols. */
+    fun write(answer: Answer.Combined): WrittenSum = asInSet(answer) ?: withSymbols(answer)
 
-    private fun withNames(answer: Answer.Combined, these: UnitNames? = null): WrittenSum =
-        sum(answer, " + ") { number, unit -> amountText(number.text, names.name(unit, number.place, these)) }
+    /** With full names, like the parsed line. */
+    fun named(answer: Answer.Combined): WrittenSum =
+        sum(answer, separatorOf(answer)) { number, unit -> number.text + fullNames(unit, number.place) }
 
     private fun asInSet(answer: Answer.Combined): WrittenSum? {
         val set = unitSetOf(answer.parts.map { it.unit }) ?: return null
         val style = names.styleOf(set)
+        // Without the largest unit, signs such as `1′ 22.2″` belong to another quantity.
+        val hasSigns = answer.parts.first().unit.key() == set.units.first().id
         return sum(answer, if (style.isJoined) "" else " ") { number, unit ->
-            val symbol = style.symbols[unit.key()] ?: names.symbol(unit, number.place)
+            val own = style.symbols[unit.key()]?.takeIf { hasSigns || it.any(Char::isLetter) }
+            val symbol = own ?: names.symbol(unit, number.place)
             if (style.isJoined) number.text + symbol else amountText(number.text, symbol)
         }
     }
 
-    private fun withSymbols(answer: Answer.Combined): WrittenSum {
-        // Adjacent amounts add up if each of them has one unit.
+    private fun withSymbols(answer: Answer.Combined): WrittenSum =
+        sum(answer, separatorOf(answer)) { number, unit -> amountText(number.text, names.symbol(unit, number.place)) }
+
+    /** Adjacent amounts add up if each of them has one unit. */
+    private fun separatorOf(answer: Answer.Combined): String {
         val areNeighbours = answer.parts.map { it.unit }.all { unit ->
             unit.factors.singleOrNull()?.exponent == 1 && names.symbol(unit).none { it in "·/" }
         }
-        return sum(answer, if (areNeighbours) " " else " + ") { number, unit ->
-            amountText(number.text, names.symbol(unit, number.place))
-        }
+        return if (areNeighbours) " " else " + "
     }
 
     /** Each part starts with its number. */

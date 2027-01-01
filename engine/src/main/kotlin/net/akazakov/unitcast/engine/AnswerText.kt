@@ -7,7 +7,6 @@ import net.akazakov.unitcast.language.AnswerWords
 import net.akazakov.unitcast.parser.core.Fraction
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.parser.core.Span
-import net.akazakov.unitcast.parser.core.language.UnitNames
 import net.akazakov.unitcast.parser.core.print.ParsedLinePrinter
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
@@ -17,9 +16,7 @@ import net.akazakov.unitcast.units.ExchangeRates
 import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.absolute
 import net.akazakov.unitcast.units.compareTo
-import net.akazakov.unitcast.units.dimension
 import net.akazakov.unitcast.units.key
-import net.akazakov.unitcast.units.usual
 import java.math.BigInteger
 
 /** Above this price in dollars, a currency is precious. */
@@ -28,9 +25,6 @@ private val nowhere = Span(0, 0)
 
 /** Where the sign goes in a rounded answer that starts with a number. */
 private fun startIf(isRounded: Boolean): Int? = if (isRounded) 0 else null
-
-/** What a [unit] measures, and how large it usually is. Two ways to write a unit have the same one. */
-private fun Conversion.measureOf(unit: UnitExpression) = unit.dimension() to factorOf(unit.usual())
 
 /** People use the number for an angle counted by pi as a plain number. */
 private val UnitExpression.isCircular: Boolean
@@ -42,11 +36,7 @@ internal class AnswerText(
     private val printer: ParsedLinePrinter,
     private val words: AnswerWords,
     private val units: UnitText,
-    private val symbols: LocalSymbols,
-    clearNames: UnitNames,
     rates: ExchangeRates,
-    /** The units of a query if this user types it, or `null` if it has no meaning. */
-    private val unitsIn: (String) -> List<UnitExpression>?,
     /** The numbers of the same answers with many digits. */
     longNumbers: LongNumbers,
     private val exactAnswers: ExactAnswers,
@@ -56,9 +46,8 @@ internal class AnswerText(
     private val numbers = NumberText(locale)
     private val complex = ScalarText(numbers)
     private val conversion = Conversion(rates)
-    private val combinedText = CombinedText(numbers, units, clearNames) { text, units ->
-        unitsIn(text)?.map(conversion::measureOf) == units.map(conversion::measureOf)
-    }
+    private val fullNames: FullNames = { unit, place -> printer.print(unit, place, locale) }
+    private val combinedText = CombinedText(numbers, units, fullNames)
 
     fun show(answer: Answer): ShownAnswer = when (answer) {
         is Answer.Quantity -> quantity(answer)
@@ -77,7 +66,7 @@ internal class AnswerText(
         is Answer.Digits -> digits(answer)
 
         // The evaluator gives whole seconds, so all of it is visible.
-        is Answer.LocalTime -> ShownAnswer(Kind.LocalTime, time(answer))
+        is Answer.LocalTime -> ShownAnswer(Kind.LocalTime, time(answer), others = copiesOf(answer))
 
         is Answer.FromNow -> fromNow(answer)
 
@@ -92,12 +81,13 @@ internal class AnswerText(
         number: WrittenNumber,
         unit: String = "",
         key: String? = null,
+        name: String? = null,
     ) = ShownAnswer(
         kind,
         number.text,
         unit,
         key,
-        plain = PlainAnswer.of(number.plain, unit),
+        plain = PlainAnswer.of(number.plain, unit, name),
         long = { longCopies.of(answer, number.value) },
         roundedAt = startIf(rounding.hides(answer, value, number)),
         exact = exactAnswers.of(answer, number.value)?.let { ExactAnswer(it.text, unit) },
@@ -117,8 +107,9 @@ internal class AnswerText(
     private fun quantity(answer: Answer.Quantity): ShownAnswer {
         val precision = if (answer.unit.isCircular) Precision.Plain else precisionOf(answer.unit)
         val number = numbers.write(answer.amount, precision, answer.step)
-        val symbol = symbols.symbolOf(answer.unit, number.place)
-        return single(answer, Kind.Quantity, answer.amount, number, symbol, answer.unit.key())
+        val symbol = units.symbol(answer.unit, number.place)
+        val name = fullNames(answer.unit, number.place)
+        return single(answer, Kind.Quantity, answer.amount, number, symbol, answer.unit.key(), name)
     }
 
     private fun unusual(answer: Answer.Unusual): ShownAnswer {
@@ -126,7 +117,7 @@ internal class AnswerText(
         val rounded = startIf(parts.any { rounding.hides(answer, it, numbers.write(it, Precision.Plain)) })
         val unit = answer.unit ?: return ShownAnswer(Kind.Number, complex.text(answer.value), roundedAt = rounded)
         val number = complex.textBeforeUnit(answer.value)
-        return ShownAnswer(Kind.Quantity, number, symbols.symbolOf(unit), unit.key(), roundedAt = rounded)
+        return ShownAnswer(Kind.Quantity, number, units.symbol(unit), unit.key(), roundedAt = rounded)
     }
 
     /** Its numbers come from a root and an angle, so the arithmetic may have made an error, whatever the query is. */
@@ -136,7 +127,7 @@ internal class AnswerText(
         val isRounded = values.zip(listOf(size, angle)).any { (value, number) ->
             rounding.differs(value, Fraction.of(number.value))
         }
-        val text = "${size.text} ∠ ${amountText(angle.text, symbols.symbolOf(answer.unit))}"
+        val text = "${size.text} ∠ ${amountText(angle.text, units.symbol(answer.unit))}"
         return ShownAnswer(Kind.Number, text, roundedAt = startIf(isRounded))
     }
 
@@ -152,7 +143,7 @@ internal class AnswerText(
             sum.text,
             units = units,
             numbers = sum.numbers,
-            plain = sum.plain,
+            plain = PlainAnswer(sum.plain.number, sum.plain.text, combinedText.named(answer).plain.text),
             long = only?.let { { longCopies.of(answer, it.value) } },
             roundedAt = startIf(isRounded),
             exact = only?.let { exactAnswers.of(answer, it.value) }?.let { form ->

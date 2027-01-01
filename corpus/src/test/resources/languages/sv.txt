@@ -31,6 +31,7 @@ två miljoner kronor i dollar | 2 000 000 SEK → dollar (USD)
 800 kr med 20% rabatt | 800 SEK − 20% × 800 SEK
 800 kr plus 25% | 800 SEK + 25% × 800 SEK
 90 km i timmen i m/s | 90 kilometers/hour → meters/second
+120 km/h i mph | 120 kilometers/hour → miles/hour
 39 kr kilot | 39 SEK/kilogram
 35000 kr i månaden i euro | 35 000 SEK/30 days → EUR/30 days
 240 km i 80 km/h | 240 kilometers ÷ 80 kilometers/hour
@@ -63,6 +64,7 @@ hälften av 50 | 1 ÷ 2 × 50
 4 gånger 5 meter | 4 × 5 meters
 4 x 5 meter | 4 × 5 meters
 150 hk i kW | 150 metric horsepower → kilowatts
+7 liter på 100 km i mpg | 7 liters/100 kilometers → miles/US gallon
 2 h 45 min i minuter | 2 hours + 45 minutes → minutes
 hur många ml är det i en kopp | 1 US cup → ml (mL)
 hur många gram går det på ett pund | 1 pound → grams

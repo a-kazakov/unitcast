@@ -14,6 +14,7 @@
 *hour|t
 *celsius|!c,!C
 *tonne|tonn
+>mile/gallon|=US mpg
 >meter^2|kvm,kvm.
 >meter^3|kbm,kubikk
 >centimeter^3|cc
@@ -37,12 +38,13 @@ NOK-cent|øre||ører
 >mile/hour|mph,miles i timen,miles per time
 &week:u,day:d,hour:t,minute:min,second:s
 metric-horsepower|one=hestekraft;hestekrefter|hk|hk,hester,hestekraftar
+imperial-gallon|one=britisk gallon;britiske gallon|brit. gal|brit. gal
 horsepower|one=britisk hestekraft;britiske hestekrefter|hp|hp
 day|one=dag;dager|d|dags,dagers,dagen,døgn,døgnet,dagar
 cup|one=kopp;kopper|one=kopp;kopper|cup,cups,koppar
 fathom|one=favn;favner|one=favn;favner|
 nautical-mile|one=nautisk mil;nautiske mil|NM|!NM,sjømil
-imperial-pint|one=britisk pint;britiske pint|br. pt|br. pt
+imperial-pint|one=britisk pint;britiske pint|brit. pt|br. pt,brit. pt
 fortnight|one=fjortendagersperiode;fjortendagersperioder||
 light-speed|lysets hastighet||lyshastighet,lyshastigheten,lysfarten,lysfart
 standard-gravity|g-kraft|G|g-krefter
@@ -53,7 +55,7 @@ kilowatt-hour-per-100-km|one=kilowattime per 100 kilometer;kilowattimer per 100 
 watt-hour|one=wattime;wattimer|Wh|+wattime,+wattimer,+wattimar
 ampere-hour|one=amperetime;amperetimer|Ah|+amperetime,+amperetimer
 long-ton|one=britisk tonn;britiske tonn||
-short-ton|one=amerikansk tonn;amerikanske tonn|short ton|short ton
+short-ton|one=amerikansk tonn;amerikanske tonn||short ton
 item|one=gjenstand;gjenstander||enhet,enheter
 person|one=person;personer|pers.|pers.,pers,personar,mennesker,menneske
 user|one=bruker;brukere||
@@ -120,6 +122,3 @@ diopter|one=dioptri;dioptrier|dpt|
 +DKK|danske
 +NOK|norske
 +NOK|kr
-%average|gjennomsnitt
-%julian|juliansk år
-%twelfth|en tolvdel av 365 dager

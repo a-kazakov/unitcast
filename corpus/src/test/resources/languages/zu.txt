@@ -27,6 +27,7 @@ amaphesenti angu-20 ka-500 | 20% × 500
 R80 ngesaphulelo sika-20% | 80 ZAR − 20% × 80 ZAR
 isaphulelo sika-20% ku-R80 | 80 ZAR − 20% × 80 ZAR
 60 km ngehora | 60 kilometers/hour
+120 km/h ku-mph | 120 kilometers/hour → miles/hour
 ngo-3 ntambama isikhathi saseTokyo | December 31, 2026, 15:00 Tokyo
 15:00 isikhathi saseGoli | December 30, 2026, 15:00 Johannesburg
 sithini isikhathi eDubai | December 30, 2026, 19:00 Luxembourg → Dubai

@@ -46,6 +46,7 @@ dy mijë euro në franga zvicerane | 2000 EUR → CHF
 80 euro me zbritje 20% | 80 EUR − 20% × 80 EUR
 100 euro + 20% | 100 EUR + 20% × 100 EUR
 60 km në orë në m/s | 60 kilometers/hour → meters/second
+60 kilometra në orë në milje në orë | 60 kilometers/hour → miles/hour
 3 euro për kilogram | 3 EUR/kilogram
 3 euro kilogrami | 3 EUR/kilogram
 100 euro për 3 orë | 100 EUR ÷ 3 hours
@@ -95,6 +96,7 @@ sa bëjnë 2+2 | 2 + 2
 sa gramë ka 1 paund | 1 pound → grams
 1 inç sa cm | 1 inch → centimeters
 sinusi i 30 gradëve | sin(30 degrees)
+40 000 lekë në muaj në euro | 40 000 ALL/30 days → EUR/30 days
 1 milion lekë të vjetra në euro | 100 000 ALL → EUR
 1.5 milion euro në lekë | 1 500 000 EUR → ALL
 sa gramë ka një paund | 1 pound → grams

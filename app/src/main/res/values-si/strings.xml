@@ -11,7 +11,9 @@
     <string name="copy_number">අංකය පමණක්</string>
     <string name="copy_exact">නිවැරදි අගය</string>
     <string name="copy_with_units">ඒකක සමඟ අංකය</string>
+    <string name="copy_with_names">ඒකකවල සම්පූර්ණ නම් සමඟ</string>
     <string name="copy_formatted">හැඩතල ගැන්වූ</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">දශම ස්ථාන 10</string>
     <plurals name="copy_digits">
         <item quantity="one">ඉලක්කම් %1$s</item>

@@ -56,9 +56,11 @@
 80 ευρώ - 20% | 80 EUR − 20% × 80 EUR
 100 ευρώ + 24% | 100 EUR + 24% × 100 EUR
 100 χλμ την ώρα σε m/s | 100 kilometers/hour → meters/second
+120 χλμ/ώρα σε μίλια την ώρα | 120 kilometers/hour → miles/hour
 120 km/h σε mph | 120 kilometers/hour → miles/hour
 10 ευρώ το κιλό | 10 EUR/kilogram
 50 ευρώ την ημέρα για 2 εβδομάδες | 50 EUR/day × 2 weeks
+900 ευρώ το μήνα σε δολάρια το χρόνο | 900 EUR/30 days → δολάρια/365 days (USD/yr)
 240 χλμ με 80 χλμ/ώρα | 240 kilometers ÷ 80 kilometers/hour
 100 χλμ σε 2 ώρες | 100 kilometers ÷ 2 hours
 6 λίτρα στα 100 χλμ σε χλμ/λίτρο | 6 liters/100 kilometers → kilometers/liter

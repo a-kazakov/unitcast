@@ -19,10 +19,14 @@ quintal|one=quintal métrico;quintais métricos||
 >megabit/second|=Mbps
 >gigabit/second|=Gbps
 &week:sem,day:d,hour:h,minute:min,second:s|joined
-short-ton|one=tonelada curta;toneladas curtas|tn|tn,tonelada estadounidense,toneladas estadounidenses,tonelada americana,toneladas americanas
+gallon|one=galón estadounidense;galóns estadounidenses|gal EUA|gal EUA
+pint|one=pinta;pintas|pt EUA|pt EUA
+fluid-ounce|one=onza líquida;onzas líquidas|fl oz EUA|fl oz EUA
+imperial-gallon|one=galón imperial;galóns imperiais|gal imp.|gal imp.
+short-ton|one=tonelada curta;toneladas curtas||tn,tonelada estadounidense,toneladas estadounidenses,tonelada americana,toneladas americanas
 long-ton|one=tonelada longa;toneladas longas||tonelada británica,toneladas británicas
-imperial-pint|one=pinta imperial;pintas imperiais|imp pt|imp pt
-quart|one=cuarto de galón;cuartos de galón|qt|qt
+imperial-pint|one=pinta imperial;pintas imperiais|pt imp.|imp pt,pt imp.
+quart|one=cuarto de galón;cuartos de galón|qt EUA|qt,qt EUA
 cup|one=cunca;cuncas|one=cunca;cuncas|taza,tazas
 teaspoon|one=culleriña;culleriñas||culleradiña,culleradiñas,culleriña de café,cullña.,cullñs.
 fortnight|one=quincena;quincenas||
@@ -88,7 +92,4 @@ decade|one=década;décadas|one=década;décadas|
 +foot|pe
 +teaspoon|culler de té,culleres de té
 >mile/hour|=mph
->mile/gallon|=mpg
-%average|media
-%julian|ano xuliano
-%twelfth|unha doceava parte de 365 días
+>mile/gallon|=mpg EUA,mpg

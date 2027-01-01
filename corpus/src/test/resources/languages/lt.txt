@@ -41,6 +41,7 @@ du milijonai eurų doleriais | 2 000 000 EUR → USD
 80 € su 20 % nuolaida | 80 EUR − 20% × 80 EUR
 80 € minus 20 % | 80 EUR − 20% × 80 EUR
 120 km per valandą į m/s | 120 kilometers/hour → meters/second
+100 km/h į mph | 100 kilometers/hour → miles/hour
 3 eurai už kilogramą | 3 EUR/kilogram
 240 km važiuojant 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 eurų per 3 valandas | 100 EUR ÷ 3 hours

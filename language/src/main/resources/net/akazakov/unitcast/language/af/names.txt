@@ -18,7 +18,9 @@
 >gigabit/second|=Gbps
 &week:w,day:d,hour:h,minute:min,second:s|joined
 tonne|metrieke ton|t|t.
-short-ton|Amerikaanse ton|sh tn|sh tn,VSA-ton,kort ton
+quart|one=kwartgelling;kwartgellings|VSA-kw.gell.|kw.gell.,VSA-kw.gell.
+fluid-ounce|vloeistofons|VSA-vl.oz.|vl.oz.,VSA-vl.oz.
+short-ton|Amerikaanse ton||sh tn,VSA-ton,kort ton
 long-ton|Britse ton||lang ton
 pound|pond|lb|lb.
 ounce|one=ons;onse|oz|oz.
@@ -32,10 +34,10 @@ second|one=sekonde;sekondes|s|s.
 week|one=week;weke|w|w.
 newton-meter|newtonmeter|N⋅m|N⋅m
 nanometer|nanometer|nanometer|
-gallon|gelling|gell|gell.
-imperial-gallon|one=Britse gelling;Britse gellings|imp gal|imp gal,Br. gelling
-imperial-pint|one=Britse pint;Britse pinte|imp pt|imp pt
-pint|one=pint;pinte|pt|pt.
+gallon|gelling|VSA-gell.|gell.,gell,VSA-gell.
+imperial-gallon|one=Britse gelling;Britse gellings|Br. gell.|imp gal,Br. gelling,Br. gell.
+imperial-pint|one=Britse pint;Britse pinte|Br. pt.|imp pt,Br. pt.
+pint|one=pint;pinte|VSA-pt.|pt.,pt,VSA-pt.
 tablespoon|one=eetlepel;eetlepels|eetl.|eetl.,eetl
 teaspoon|one=teelepel;teelepels|tl|tl.
 fortnight|one=twee weke;alone=twee weke;tydperke van twee weke||
@@ -118,8 +120,5 @@ ZAR-cent|Suid-Afrikaanse sent||
 >0.5 liter|halfliter,halwe liter
 >0.25 liter|kwartliter
 +fluid-ounce|vloeistofonse,vl oz
->mile/gallon|=mpg
+>mile/gallon|=VSA-mpg,mpg
 >pound-force/inch^2|=psi
-%average|gemiddeld
-%julian|Juliaanse jaar
-%twelfth|’n twaalfde van 365 dae

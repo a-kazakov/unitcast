@@ -19,6 +19,7 @@
 500 мінус 20% | 500 − 20% × 500
 60 км/год у м/с | 60 kilometers/hour → meters/second
 60 км на годину | 60 kilometers/hour
+90 км за годину в милях на годину | 90 kilometers/hour → miles/hour
 150 грн за кг в доларах | 150 UAH/kilogram → USD/kilogram
 15:00 за Токіо | December 31, 2026, 15:00 Tokyo
 завтра о 15:00 за Києвом | December 31, 2026, 15:00 Kyiv
@@ -61,6 +62,7 @@
 800 грн зі знижкою 20% | 800 UAH − 20% × 800 UAH
 три тисячі п'ятсот гривень у злотих | 3500 UAH → PLN
 півлітра в мл | 0,5 liters → мл (mL)
+100 Мбіт/с в МБ/с | 100 megabits/second → МБ/second (MB/s)
 45 грн/л | 45 UAH/liter
 100 кВт·год по 4,32 грн | 100 kilowatt-hours × 4,32 UAH/kilowatt-hour
 25 тис. грн на місяць у доларах | 25 000 UAH/30 days → USD/30 days
@@ -101,3 +103,5 @@
 100 метрів за хвилину в секундах на 100 метрів | 100 meters/minute → seconds/100 meters
 5 днів по 8 годин на день | 5 days × 8 hours/day
 1000 гривень на 5 осіб у доларах | 1000 UAH ÷ 5 people → USD/person
+100 гривень за годину в доларах | 100 UAH/hour → USD/hour
+2 кг * 10 м/с^2 | 2 kilograms × 10 meters/second^2

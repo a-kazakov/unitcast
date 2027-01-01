@@ -18,15 +18,15 @@ troy-ounce||troy oz|troy oz,ozt
 troy-pound||troy lb|troy lb
 pennyweight||dwt|dwt
 carat||ct|ct
-hundredweight||cwt|cwt
+hundredweight||US cwt|cwt
 solar-mass||M☉|
 liter||L|~L,~l
-gallon||gal|gal
+gallon||US gal|gal
 imperial-gallon||imp gal|imp gal
-fluid-ounce||fl oz|fl oz
-pint||pt|pt
+fluid-ounce||US fl oz|fl oz
+pint||US pt|pt
 imperial-pint||imp pt|imp pt
-quart||qt|qt
+quart||US qt|qt
 tablespoon||tbsp|tbsp
 teaspoon||tsp|tsp
 bushel||bu|bu

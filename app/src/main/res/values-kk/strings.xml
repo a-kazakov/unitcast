@@ -11,7 +11,9 @@
     <string name="copy_number">Тек сан</string>
     <string name="copy_exact">Дәл мәні</string>
     <string name="copy_with_units">Бірліктерімен сан</string>
+    <string name="copy_with_names">Бірліктердің толық атауымен</string>
     <string name="copy_formatted">Пішімделген</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">Үтірден кейін 10 таңба</string>
     <plurals name="copy_digits">
         <item quantity="one">%1$s цифр</item>

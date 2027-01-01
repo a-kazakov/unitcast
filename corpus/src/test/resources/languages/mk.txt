@@ -41,6 +41,7 @@
 80 евра со попуст од 20% | 80 EUR − 20% × 80 EUR
 1000 денари + 18% | 1000 MKD + 18% × 1000 MKD
 60 км на час во м/с | 60 kilometers/hour → meters/second
+60 километри на час во милји на час | 60 kilometers/hour → miles/hour
 3 евра за килограм | 3 EUR/kilogram
 60 денари за кило | 60 MKD/kilogram
 60 денари килото | 60 MKD/kilogram
@@ -89,6 +90,7 @@ sin(30 степени) | sin(30 degrees)
 2 kWh во џули | 2 kilowatt-hours → joules
 4 х 5 метри | 4 × 5 meters
 дваесет и пет километри во милји | 25 kilometers → miles
+2 бари во psi | 2 bars → pounds-force/inch^2
 колку е 2+2 | 2 + 2
 1000 ден. во евра | 1000 MKD → EUR
 12:00 по белградско време | December 30, 2026, 12:00 Belgrade

@@ -108,7 +108,7 @@ internal class UnitChoice(
     }
 
     private fun placesIn(family: Family, old: Form?): List<Place> =
-        family.placesFor(old, uses.forms + calculated, request.local)
+        family.placesFor(old, uses.forms + calculated, request)
 
     /**
      * The [unit] itself, all with one of its factors exchanged for something that people use for the same, and those
@@ -125,7 +125,7 @@ internal class UnitChoice(
         val used = uses.forms
             .filter { !it.isSet && it.dimension == unit.dimension && Families.of(it, it.dimension) == null }
             .map { candidate(Place(it, position = null), it, unit) }
-        return listOf(candidate(Place(unit, position = 0), unit, unit)) + exchanged + used
+        return listOf(candidate(Place(unit, position = 0, Families.systemOf(unit)), unit, unit)) + exchanged + used
     }
 
     /**
@@ -133,7 +133,7 @@ internal class UnitChoice(
      * of some amounts are so large that the score itself would be zero for all units.
      */
     private fun candidate(place: Place, form: Form, old: Form?): Candidate {
-        val fits = fits(place.unit, old)
+        val fits = fits(place.system, old)
         val order = calculated.indexOfFirst { numbers.areSame(it, form) }.takeIf { it >= 0 }
         val number = if (isOpen || place.unit.hasFreeRatio) Fraction.One else numbers.firstIn(form) ?: Fraction.Zero
         val hints = (if (order == null) 1.0 else Score.CALCULATED) *
@@ -142,10 +142,9 @@ internal class UnitChoice(
         return Candidate(form, fits, score, Score.readability(number.toDecimal(DIGITS).toDouble()))
     }
 
-    /** A result stays in the system of its [old] unit, and an amount is usually wanted in the other one. */
-    private fun fits(new: Form, old: Form?): Boolean {
+    /** A result stays in the system of its [old] unit, and an amount is usually wanted in the [other] one. */
+    private fun fits(other: System?, old: Form?): Boolean {
         val system = old?.let(Families::systemOf)
-        val other = Families.systemOf(new)
         return system == null || (if (isCalculated) other == system else other != null && other != system)
     }
 

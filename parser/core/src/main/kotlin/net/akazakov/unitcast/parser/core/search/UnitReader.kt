@@ -26,6 +26,7 @@ internal class UnitReader(
 
     /** Single names of units with their exponents. */
     val powers: UnitPowerReader = UnitPowerReader(state, names)
+    val numbered: NumberedNames = NumberedNames(tokens, names, powers)
     private val expressions = HashMap<Int, List<ScopeMatch<WrittenUnit>>>()
 
     /**
@@ -74,12 +75,8 @@ internal class UnitReader(
 
     /** What can come directly after a slash: a group, a name, or a name that begins with a number. */
     private fun dividing(start: Int): List<ScopeMatch<WrittenUnit>> = when {
-        tokens.isSymbol(start, "(") -> groupsAt(start)
-
-        tokens[start] is Token.Number -> names.numberedNamesAt(start).mapNotNull {
-            powers.power(start, it, prefixExponent = 1)
-        }
-
+        tokens.isSymbol(start, "(") -> groupsAt(start) + numbered.groupedQuotientsAt(start)
+        tokens[start] is Token.Number -> numbered.at(start)
         else -> powers.at(start)
     }
 
