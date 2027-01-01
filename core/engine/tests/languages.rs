@@ -806,3 +806,37 @@ fn a_preposition_cannot_change_a_symbol_or_rewrite_a_price() {
         );
     }
 }
+
+#[test]
+fn a_local_connector_can_also_be_a_math_symbol() {
+    let e = engine(&["en", "nb"], "en");
+    let r = request("nb");
+    for text in ["500 kr i euro", "kr 100 i euro"] {
+        let a = e.answer(text, &r);
+        assert!(a.parsed.unwrap().text.contains("NOK"), "{text}");
+    }
+    let a = e.answer("100 dollar i kroner", &r);
+    assert_eq!(a.answers[1].key.as_deref(), Some("SEK"));
+    let e = engine(&["en", "rm"], "en");
+    let r = request("rm");
+    for text in ["rabat 20% sin 80", "rabat da 20% sin 80"] {
+        assert_eq!(
+            e.answer(text, &r).parsed.unwrap().text,
+            "80 − 20% × 80",
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn an_incidental_place_prefix_does_not_define_an_unknown_rate_unit() {
+    for codes in [["en", "tr"], ["tr", "en"]] {
+        let text = "$3 per banana";
+        let issue = engine(&codes, "en")
+            .answer(text, &request("en"))
+            .error
+            .unwrap();
+        assert_eq!(issue.reason, unitcast::Reason::UnknownWord);
+        assert_eq!(issue.span.text(text), Some("banana"));
+    }
+}

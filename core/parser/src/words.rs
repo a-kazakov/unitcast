@@ -1077,6 +1077,10 @@ impl Parser {
                     let key = folded_key(&other.token.text);
                     if self.words.get(&key).is_some_and(|words| {
                         (words.iter().any(|w| w.lang.is_none())
+                            && !(other.token.space
+                                && words.iter().any(|w| {
+                                    matches!(w.sense, Sense::Role(Production::Target, _))
+                                }))
                             || words
                                 .iter()
                                 .all(|w| matches!(w.sense, Sense::Role(Production::Ignore, _))))
@@ -1113,6 +1117,14 @@ impl Parser {
             {
                 if next.is_some_and(|p| p.token.text == "(") {
                     options.retain(|a| a.unit.is_none());
+                } else if terms.last().is_some_and(|t| t.token.text == "%")
+                    && options.iter().any(|o| o.roles().next().is_some())
+                {
+                    // A word immediately after a percentage can introduce
+                    // its base. A bare function is the secondary reading.
+                    for o in options.iter_mut().filter(|o| o.uses.iter().any(prefix)) {
+                        o.cost = o.cost.saturating_add(100);
+                    }
                 } else if options.iter().any(|a| {
                     a.unit
                         .and_then(|i| self.data.spellings.get(i))

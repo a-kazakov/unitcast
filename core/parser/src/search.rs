@@ -117,6 +117,26 @@ impl Analysis<'_> {
             if e.reason == Reason::TooComplex {
                 return large;
             }
+            // Splitting a place and its case ending can make a place
+            // look known where a rate requires a unit. Report the
+            // original unknown word if no reading used the split.
+            if matches!(e.reason, Reason::MissingOperator | Reason::Syntax)
+                && let [.., join, place, ending] = sentence.terms.as_slice()
+                && e.span == join.token.span
+                && join
+                    .options
+                    .iter()
+                    .any(|o| o.has(|p| matches!(p, Production::JoinUnits)))
+                && place.options.iter().all(|o| o.zone.is_some())
+                && ending.token.text.starts_with('_')
+                && let Some(original) = tokens.last()
+                && original.span == place.token.span.union(ending.token.span)
+            {
+                return ParseError {
+                    reason: Reason::UnknownWord,
+                    span: original.span,
+                };
+            }
             // A quantity inside an unclosed group can still acquire a unit
             // or a denominator. Delay a dimensional error until it closes.
             if matches!(e.reason, Reason::IncompatibleUnits | Reason::Syntax)
@@ -588,51 +608,103 @@ struct Diagnosis {
 }
 
 impl Diagnosis {
+    /// If all readings failed, distinguish an unattached place name
+    /// from the first misplaced marker in a known time phrase.
+    fn zone_error(&self, terms: &[Term]) -> Option<ParseError> {
+        use Production::*;
+        use Reason::*;
+        let has = |t: &Term, role: fn(Production) -> bool| t.options.iter().any(|a| a.has(role));
+        let place = |t: &Term| t.options.iter().any(|a| a.zone.is_some());
+        let error = |reason, t: &Term| {
+            Some(ParseError {
+                reason,
+                span: t.token.span,
+            })
+        };
+        if self.error.reason == UnknownWord {
+            for window in terms.windows(4) {
+                // The optional end of a unit question may itself
+                // name a place. Two adjacent names cannot both be
+                // the implicit destination of a duration.
+                if let [question, unit, ending, city] = window
+                    && self.error.span == city.token.span
+                    && has(question, |p| matches!(p, UnitQuestion))
+                    && unit.options.iter().any(|a| a.unit.is_some())
+                    && has(ending, |p| matches!(p, Ignore))
+                    && place(ending)
+                    && place(city)
+                {
+                    return error(Syntax, ending);
+                }
+                if let [operator, marker, city, question] = window
+                    && self.error.span == city.token.span
+                    && matches!(operator.token.text.as_str(), "(" | "+" | "-" | "*" | "/")
+                    && has(marker, |p| matches!(p, Target | ZoneFirst))
+                    && place(city)
+                    && has(question, |p| matches!(p, CurrentMoment))
+                {
+                    return error(Syntax, marker);
+                }
+            }
+        }
+        let [number, middle @ .., city] = terms else {
+            return None;
+        };
+        let n = number.token.value()?;
+        if !place(city) {
+            return None;
+        }
+        // A second amount without an operator cannot introduce
+        // a clock. The closing place is outside any zone position.
+        if self.error.reason == MissingOperator
+            && let [.., hour, marker, relation] = middle
+            && hour.token.value().is_some()
+            && has(marker, |p| matches!(p, Meridiem(_)))
+            && has(relation, |p| matches!(p, Target | ZoneFirst))
+        {
+            return error(UnknownWord, city);
+        }
+        // After a scalar the question cannot introduce a conversion.
+        if self.error.reason == MissingOperator
+            && let [question] = middle
+            && has(question, |p| matches!(p, CurrentMoment))
+        {
+            return error(UnknownWord, city);
+        }
+        // A spoken clock has at most two digits for its hour. The
+        // written duration can stand on its own, a day part cannot.
+        if n <= &unitcast_number::integer(99) {
+            return None;
+        }
+        match middle {
+            [marker, relation]
+                if has(marker, |p| matches!(p, Meridiem(_)))
+                    && has(relation, |p| matches!(p, ZoneFirst)) =>
+            {
+                error(Syntax, marker)
+            }
+            [hour, count, minute, relation]
+                if count.token.value().is_some()
+                    && has(hour, |p| matches!(p, ClockSuffix))
+                    && has(minute, |p| matches!(p, ClockMinute))
+                    && has(relation, |p| matches!(p, ZoneFirst)) =>
+            {
+                error(UnknownWord, city)
+            }
+            _ => None,
+        }
+    }
+
     /// If a second language offered a conversion and all readings
     /// failed, an unbound word in the preferred grammar takes priority
     /// over a value error from the attempted conversion.
     fn unresolved(self, q: &Query, sentence: &Sentence) -> ParseError {
         use Reason::*;
         let error = self.error;
-        // A place marker may start a time question, but in arithmetic
-        // the phrase fails at the marker, before the place itself.
-        if error.reason == UnknownWord {
-            for terms in sentence.terms.windows(4) {
-                if let [operator, marker, place, question] = terms
-                    && error.span == place.token.span
-                    && matches!(operator.token.text.as_str(), "(" | "+" | "-" | "*" | "/")
-                    && marker
-                        .options
-                        .iter()
-                        .any(|a| a.has(|p| matches!(p, Production::Target | Production::ZoneFirst)))
-                    && place.options.iter().any(|a| a.zone.is_some())
-                    && question
-                        .options
-                        .iter()
-                        .any(|a| a.has(|p| matches!(p, Production::CurrentMoment)))
-                {
-                    return ParseError {
-                        reason: Syntax,
-                        span: marker.token.span,
-                    };
-                }
-            }
-        }
-        // After a scalar the question cannot introduce a conversion.
-        // The final place has no zone position in this expression.
-        if error.reason == MissingOperator
-            && let [number, question, place] = sentence.terms.as_slice()
-            && number.token.value().is_some()
-            && question
-                .options
-                .iter()
-                .any(|a| a.has(|p| matches!(p, Production::CurrentMoment)))
-            && place.options.iter().any(|a| a.zone.is_some())
+        if matches!(error.reason, UnknownWord | MissingOperator)
+            && let Some(location) = self.zone_error(&sentence.terms)
         {
-            return ParseError {
-                reason: UnknownWord,
-                span: place.token.span,
-            };
+            return location;
         }
         let [source @ .., marker, target] = sentence.terms.as_slice() else {
             return error;

@@ -131,6 +131,49 @@ fn a_leading_location_marker_cannot_open_a_time_question_inside_arithmetic() {
 }
 
 #[test]
+fn a_trailing_place_question_needs_a_clock_to_describe() {
+    let e = engine(&["cs"], "en");
+    let r = request("or");
+    for text in [
+        "40 000 Kč měsíčně v eurech za rok 9 ráno v Londýně",
+        "40 9 ráno v Londýně",
+    ] {
+        let error = e.answer(text, &r).error.unwrap();
+        assert_eq!(error.reason, Reason::UnknownWord);
+        assert_eq!(error.span.text(text), Some("Londýně"));
+    }
+    assert!(e.answer("9 ráno v Londýně", &r).parsed.is_some());
+    let e = engine(&["hu"], "en");
+    let r = request("hu");
+    let text = "január 1-től március 15-ig hány óra van Szegeden";
+    let error = e.answer(text, &r).error.unwrap();
+    assert_eq!(error.reason, Reason::Syntax);
+    assert_eq!(error.span.text(text), Some("van"));
+    assert!(e.answer("hány óra van Szegeden", &r).parsed.is_some());
+}
+
+#[test]
+fn a_place_after_an_oversized_clock_cannot_supply_the_missing_hour() {
+    let e = engine(&["ru"], "en");
+    let r = request("ru");
+    for (text, reason, word) in [
+        ("68520 pm по Токио", Reason::Syntax, "pm"),
+        (
+            "64175 часов 30 минут по Лондону",
+            Reason::UnknownWord,
+            "Лондону",
+        ),
+    ] {
+        let error = e.answer(text, &r).error.unwrap();
+        assert_eq!(error.reason, reason);
+        assert_eq!(error.span.text(text), Some(word));
+    }
+    for text in ["3 pm по Токио", "9 часов 30 минут по Лондону"] {
+        assert!(e.answer(text, &r).parsed.is_some(), "{text}");
+    }
+}
+
+#[test]
 fn a_scalar_does_not_open_a_current_time_question() {
     for (code, text, place) in [
         ("fa", "76487 ساعت در نیویورک", "نیویورک"),
