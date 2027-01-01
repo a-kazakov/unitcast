@@ -82,3 +82,14 @@ fn a_sum_of_adjacent_amounts_requires_descending_units_in_their_preferred_case()
         );
     }
 }
+
+#[test]
+fn the_name_of_a_calendar_period_is_not_a_choice_of_quantity() {
+    let response = engine(&["en"], "en").answer("weeks in the year 2028", &request("en"));
+    assert_eq!(
+        response.parsed.map(|line| line.text).as_deref(),
+        Some("January 1, 2029 − January 1, 2028 → weeks")
+    );
+    assert!(response.menus.is_empty());
+    assert!(response.readings.is_empty());
+}

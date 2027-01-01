@@ -26,6 +26,7 @@ pub(crate) struct Reader<'a> {
     pub at: usize,
     pub penalty: i32,
     pub angles: Vec<AmbiguousWord>,
+    pub literal_units: std::collections::BTreeSet<Span>,
     pub depth: u8,
     pub grouped: usize,
     pub as_exponent: bool,
@@ -46,6 +47,7 @@ impl<'a> Reader<'a> {
             at: 0,
             penalty: 0,
             angles: Vec::new(),
+            literal_units: Default::default(),
             depth: 0,
             grouped: 0,
             as_exponent: false,
@@ -136,6 +138,7 @@ impl<'a> Reader<'a> {
             let mut other = Self::new(self.parser, self.query, self.words.clone());
             other.elapsed = true;
             if let Ok(result) = other.read_sentence() {
+                self.literal_units = other.literal_units;
                 return Ok(result);
             }
         }
@@ -159,6 +162,7 @@ impl<'a> Reader<'a> {
                     (path.checked_shr(bit as u32).unwrap_or_default() & 1 != 0).then_some(*i)
                 }));
             if let Ok(result) = other.read_sentence() {
+                self.literal_units = other.literal_units;
                 return Ok(result);
             }
         }
@@ -185,6 +189,12 @@ impl<'a> Reader<'a> {
                                     .uses
                                     .iter()
                                     .any(|s| matches!(s,Sense::Function(f) if !f.after))
+                                    || w.token.text == "^"
+                                        && self.words.iter().take(i).any(|head| {
+                                            head.alt.uses.iter().any(
+                                                |s| matches!(s, Sense::Function(f) if !f.after),
+                                            )
+                                        })
                             });
                     (last.token.text == ")" || call).then_some(i)
                 })
@@ -194,6 +204,7 @@ impl<'a> Reader<'a> {
             if let Ok(result) = other.read_sentence()
                 && matches!(result.0.kind, Expr::Convert(_, crate::Target::Unit(_), _))
             {
+                self.literal_units = other.literal_units;
                 return Ok(result);
             }
         }
@@ -718,9 +729,12 @@ impl<'a> Reader<'a> {
                 let bare_amount = w.alt.has(|r| matches!(r, Lasting))
                     && left.shape.rate()
                     && self.unit().is_some()
-                    && self
-                        .get(1)
-                        .is_none_or(|n| n.alt.has(|p| matches!(p, Production::Target)))
+                    && self.get(1).is_none_or(|n| {
+                        n.alt.has(|p| matches!(p, Production::Target))
+                            || n.space
+                                && self.default(|r| matches!(r, AdjacentTarget))
+                                && self.unit_after(1).is_some()
+                    })
                     && !self.converts(w.token);
                 // A connector between two bare units normally joins them.
                 // Supplying an implicit count is the secondary reading.

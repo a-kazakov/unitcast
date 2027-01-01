@@ -208,6 +208,11 @@ impl Parser {
             match reader.finish() {
                 Ok((tree, penalty, angles, known_dimension)) => {
                     cost = cost.saturating_add(penalty);
+                    if !reader.literal_units.is_empty() {
+                        choices.retain(|(term, _, _)| {
+                            !reader.literal_units.contains(&term.token.span)
+                        });
+                    }
                     // All contested words on this path share a single tree.
                     let mut meaning = None;
                     for (term, reading, group) in &choices {

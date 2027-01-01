@@ -120,6 +120,17 @@ impl Reader<'_> {
                 self.get(unit).map_or(start, |w| w.token.span),
                 1,
             );
+            // A duration spelling before a year names the period.
+            // The requested unit alone is a reading of a quantity.
+            self.literal_units.extend(
+                self.words
+                    .iter()
+                    .skip(self.at)
+                    .take(end)
+                    .enumerate()
+                    .filter(|(i, w)| *i != unit && w.alt.unit.is_some())
+                    .map(|(_, w)| w.token.span),
+            );
             self.at = self.at.saturating_add(end);
             let all = self.from(start);
             let day = |date| Value::new(Expr::Date(date), all, Shape::of(Kind::Date));
