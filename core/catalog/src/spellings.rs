@@ -47,6 +47,7 @@ struct Builder<'a> {
     catalog: &'a Catalog,
     items: Vec<UnitSpelling>,
     taken: BTreeSet<String>,
+    latin: bool,
 }
 
 #[derive(Default, Clone, Copy)]
@@ -63,6 +64,7 @@ impl Language {
             catalog,
             items: vec![],
             taken: BTreeSet::new(),
+            latin: self.entries.iter().any(|entry| entry.key == "latin"),
         };
         let names = &self.names;
         for (key, forms) in &names.priorities {
@@ -86,6 +88,7 @@ impl Language {
                 builder.form(mark, &reading(line.id), true);
                 if *borrowed {
                     for item in builder.items.iter_mut().skip(start) {
+                        item.fallback = !builder.latin;
                         item.international_alias = !line
                             .international_symbol
                             .is_some_and(|s| s.all().any(|symbol| symbol == item.text));
@@ -151,6 +154,7 @@ impl Language {
                 let mark = mark.replace('=', "");
                 let mut item = builder.spelling(form_text(&mark).into(), compound(key)?);
                 item.international_alias = i >= local;
+                item.fallback = item.international_alias && !builder.latin;
                 item.case_sensitive = mark.starts_with(['!', '~', '%']);
                 item.written_before = placed(&mark).starts_with(['$', '<']);
                 item.written_after = !placed(&mark).starts_with('<');
@@ -243,6 +247,7 @@ impl Builder<'_> {
             part: false,
             name: false,
             international_alias: false,
+            fallback: false,
             language: Some(self.language.code.into()),
             singular,
         }
@@ -355,6 +360,7 @@ impl Builder<'_> {
                 &written.symbols
             };
             for symbol in symbols {
+                let start = self.items.len();
                 self.add(
                     format!("{symbol}{}", form_text(form)),
                     &id,
@@ -365,6 +371,12 @@ impl Builder<'_> {
                     },
                     true,
                 );
+                if *latin
+                    && !self.latin
+                    && let Some(item) = self.items.get_mut(start)
+                {
+                    item.fallback = true;
+                }
             }
         }
         Ok(())

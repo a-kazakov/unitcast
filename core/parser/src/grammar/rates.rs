@@ -229,13 +229,18 @@ struct Sequence {
 impl Sequence {
     fn read(reader: &mut Reader<'_>) -> Option<Self> {
         let mut sequence = Self::default();
-        loop {
+        'expression: loop {
             let value = reader.expression(PHRASE).ok()?;
             if value.weight > 48 || value.moment() || value.each || value.kind() == Kind::Percent {
                 return None;
             }
             sequence.factors.insert(sequence.joins.len(), value);
             while let Some(w) = reader.word() {
+                // An adjacent target applies to the completed expression,
+                // so resolve its connectors before converting it.
+                if reader.unit_start() && reader.default(|p| matches!(p, AdjacentTarget)) {
+                    break 'expression;
+                }
                 if sequence.joins.len() >= MAX_JOINS {
                     return None;
                 }
@@ -342,7 +347,13 @@ impl Reader<'_> {
         let mut reader = Reader::new(self.parser, self.query, self.words.clone());
         reader.probing_rate = true;
         let sequence = Sequence::read(&mut reader)?;
-        let value = sequence.resolve(&mut reader)?;
+        let mut value = sequence.resolve(&mut reader)?;
+        if reader.word().is_some() {
+            value = reader.target(value, false).ok()?;
+            if reader.word().is_some() {
+                return None;
+            }
+        }
         self.literal_units = reader.literal_units;
         self.angles = reader.angles;
         self.penalty = reader.penalty;

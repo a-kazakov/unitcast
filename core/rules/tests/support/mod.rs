@@ -136,6 +136,7 @@ pub fn spelling(name: &str, id: &str) -> UnitSpelling {
         part: false,
         name: false,
         international_alias: false,
+        fallback: false,
         language: None,
         singular: None,
     }

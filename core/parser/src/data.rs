@@ -51,6 +51,8 @@ pub struct UnitSpelling {
     pub name: bool,
     /// Accepted as an international alias, independently of local wording.
     pub international_alias: bool,
+    /// A shared symbol outside this vocabulary's usual writing system.
+    pub fallback: bool,
     pub language: Option<String>,
     pub singular: Option<Singular>,
 }

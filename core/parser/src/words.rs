@@ -314,6 +314,35 @@ impl Parser {
         Some(recorded)
     }
 
+    // The second number in a compact mixed quantity already names the
+    // smaller part. A borrowed alias for it has less weight than a
+    // conversion word in another language.
+    fn implied_part(&self, terms: &[Term], name: &str) -> bool {
+        let [.., larger, amount] = terms else {
+            return false;
+        };
+        if amount.token.space {
+            return false;
+        }
+        let key = folded_key(name);
+        larger
+            .options
+            .iter()
+            .filter_map(|o| self.data.spellings.get(o.unit?))
+            .any(|entry| {
+                let [(id, 1)] = entry.reading.factors.as_slice() else {
+                    return false;
+                };
+                let Some(part) = self.data.units.get(id).and_then(|unit| unit.part.as_ref()) else {
+                    return false;
+                };
+                self.entries(&key).any(|(_, other)| {
+                    other.fallback
+                        && matches!(other.reading.factors.as_slice(),[(id,1)] if id == part)
+                })
+            })
+    }
+
     // The same spelling can name a unit, join a list, and introduce
     // a conversion. A lower-ranked connector counts as a correction
     // when needed, unless it overlaps an existing compound spelling.
@@ -778,7 +807,7 @@ impl Parser {
                                                 .last()
                                                 .is_some_and(|p| p.token.value().is_some())
                                             || !self.entries(&folded).any(|(_, u)| {
-                                                u.language.as_ref() == languages.first()
+                                                !u.fallback && u.language.as_ref() == languages.first()
                                             }))
                                 })
                             })
@@ -962,7 +991,7 @@ impl Parser {
             let before = terms
                 .last()
                 .is_some_and(|t: &Term| t.token.value().is_some());
-            if before {
+            if before && !self.implied_part(&terms, &phrase.token.text) {
                 self.local_evidence(phrase, &phrases, &mut weights);
             }
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
@@ -1010,9 +1039,13 @@ impl Parser {
             }
             // Between two written places, a conversion word cannot
             // simultaneously attach a weekday to the clock.
-            if terms.last().is_some_and(|t| t.options.iter().any(|o| o.zone.is_some()))
+            if terms
+                .last()
+                .is_some_and(|t| t.options.iter().any(|o| o.zone.is_some()))
                 && next.is_some_and(|p| !p.zones.is_empty())
-                && options.iter().any(|o| o.has(|p| matches!(p, Production::Target)))
+                && options
+                    .iter()
+                    .any(|o| o.has(|p| matches!(p, Production::Target)))
             {
                 options.retain(|o| !o.uses.iter().any(|s| matches!(s, Sense::Weekday(_))));
             }
@@ -1020,9 +1053,9 @@ impl Parser {
             // optional article is outside the explicit clock fields.
             if short
                 && terms.last().is_some_and(|prev| {
-                    prev.options
-                        .iter()
-                        .any(|a| a.has(|r| matches!(r, Production::RangeEnd | Production::RangeMiddle)))
+                    prev.options.iter().any(|a| {
+                        a.has(|r| matches!(r, Production::RangeEnd | Production::RangeMiddle))
+                    })
                 })
                 && options
                     .iter()
@@ -1189,16 +1222,9 @@ impl Parser {
                         // The repeated connector already has a position
                         // after the quantity, so the first name measures it.
                         options.retain(|o| !weaker(o));
-                    } else if let [.., large, small] = terms.as_slice()
-                        && !small.token.space
-                        && next.is_some_and(|n| self.entries(&folded_key(&n.token.text)).next().is_some())
-                        && large.options.iter().filter_map(|o| self.data.spellings.get(o.unit?)).any(|name| {
-                            let [(id, 1)] = name.reading.factors.as_slice() else { return false };
-                            self.data.units.get(id).and_then(|u| u.part.as_ref()).is_some_and(|part| {
-                                options.iter().filter_map(|o| self.data.spellings.get(o.unit?)).any(|other| {
-                                    matches!(other.reading.factors.as_slice(), [(id, 1)] if id == part)
-                                })
-                            })
+                    } else if self.implied_part(&terms, &phrase.token.text)
+                        && next.is_some_and(|n| {
+                            self.entries(&folded_key(&n.token.text)).next().is_some()
                         })
                     {
                         // An amount attached to the larger unit already
@@ -1440,12 +1466,14 @@ impl Parser {
                 continue;
             }
             let key = folded_key(&other.token.text);
-            if self.entries(&key).any(|(_, s)| s.international_alias) {
+            if self
+                .entries(&key)
+                .any(|(_, s)| s.international_alias || s.fallback)
+            {
                 for (code, weight) in weights.iter_mut() {
-                    if self
-                        .entries(&key)
-                        .any(|(_, s)| !s.international_alias && s.language.as_ref() == Some(code))
-                    {
+                    if self.entries(&key).any(|(_, s)| {
+                        !s.international_alias && !s.fallback && s.language.as_ref() == Some(code)
+                    }) {
                         *weight = (*weight * 1000.).min(1e90);
                     }
                 }

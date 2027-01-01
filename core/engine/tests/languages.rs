@@ -686,3 +686,22 @@ fn shared_symbols_preserve_incompatible_conversions() {
         }
     }
 }
+
+#[test]
+fn borrowed_symbols_do_not_displace_a_local_spelling() {
+    let r = request("en");
+    for code in ["be", "kk", "ky", "mn", "ru", "uk"] {
+        let e = engine(&[code, "en"], "en");
+        for (text, expected) in [
+            ("3000mah", "3000 milliampere-hours"),
+            ("5 mw", "5 milliwatts"),
+            ("95 kb", "95 kilobytes"),
+            ("95 Kb", "95 kilobits"),
+            ("3 kg * 4 in lb", "3 kilograms × 4 → pounds"),
+            ("8oz/2 in g", "8 ounces ÷ 2 → grams"),
+        ] {
+            let a = e.answer(text, &r);
+            assert_eq!(a.parsed.unwrap().text, expected, "{code} {text}");
+        }
+    }
+}

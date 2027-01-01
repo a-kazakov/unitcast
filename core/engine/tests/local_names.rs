@@ -784,6 +784,12 @@ fn a_joined_minor_amount_can_end_at_a_shared_conversion_word() {
         );
         assert_eq!(answer.languages, ["en"], "{code}");
     }
+    let local = engine(&["ar", "en"], "en").answer(text, &r);
+    assert_eq!(
+        local.parsed.unwrap().segments[3].source.text(text),
+        Some("in")
+    );
+    assert!(local.languages.is_empty());
 }
 
 #[test]
@@ -811,5 +817,24 @@ fn a_relative_date_can_compete_with_a_rate_when_its_article_also_converts() {
             .answer("in a week", &r)
             .menus
             .is_empty()
+    );
+}
+
+#[test]
+fn a_conversion_button_preserves_scope_across_rate_connectors() {
+    let e = engine(&["en"], "en");
+    let text = "1.5 years over (1 usd + 2 eur)/mo per 1.5 years";
+    let r = request("en");
+    let a = e.answer(text, &r);
+    let word = a
+        .buttons
+        .unwrap()
+        .into_iter()
+        .find(|w| w.text == "yr/USD")
+        .unwrap();
+    let edited = e.answer(&format!("{text} {}", word.text), &r);
+    assert_eq!(
+        edited.parsed.unwrap().text,
+        format!("{} → years (365 days)/USD", a.parsed.unwrap().text)
     );
 }

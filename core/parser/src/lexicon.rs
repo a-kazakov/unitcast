@@ -304,6 +304,15 @@ impl Parser {
                 .or_default()
                 .push((i, s, exact, local));
         }
+        // Cross-script input remains readable on its own. If a
+        // selected vocabulary has local spellings, keep their order
+        // ahead of the generic prefix and symbol combinations.
+        let native = known
+            .values()
+            .flatten()
+            .filter(|(_, s, _, _)| !s.fallback)
+            .map(|(_, s, _, _)| (&s.reading, s.written_before))
+            .collect::<BTreeSet<_>>();
         let mut results = Vec::new();
         for language in
             std::iter::once(None).chain(self.data.languages.iter().map(|l| Some(l.code.as_str())))
@@ -332,6 +341,9 @@ impl Parser {
                 }
             }
             for &(i, s, exact, _) in list.iter() {
+                if s.fallback && native.contains(&(&s.reading, s.written_before)) {
+                    continue;
+                }
                 let rank = order.iter().position(|r| **r == s.reading);
                 let hints = language
                     .and_then(|lang| weights.get(lang))
