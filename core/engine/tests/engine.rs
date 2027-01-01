@@ -797,3 +797,30 @@ fn date_and_distance() {
     e.r.count = 1;
     assert_eq!(e.texts("today").len(), 1);
 }
+
+#[test]
+fn a_label_needs_a_duration_only_when_the_symbol_is_shared() {
+    let e = Reader::new();
+    let answers = e.answer("0.1 uSv/h in mSv/year").answers;
+    assert_eq!(answers[0].label, "0.876 mSv/yr (millisieverts; 365 days)");
+    assert_eq!(answers[1].label, "8.76e-10 MSv/yr");
+    assert_eq!(answers[2].label, "0.8784 mSv/yr (millisieverts; 366 days)");
+}
+
+#[test]
+fn inferred_values_refer_to_their_source_phrase() {
+    let e = Reader::new();
+    for (q, idx, start, end) in [
+        ("how many AU in a parsec", 0, 15, 16),
+        ("how many cups are there in a quart", 0, 27, 28),
+        ("days until dec 31", 1, 0, 10),
+        ("how many days until July 4", 1, 9, 19),
+    ] {
+        let segment = &e.answer(q).parsed.unwrap().segments[idx];
+        assert_eq!(
+            (segment.source.start, segment.source.end),
+            (start, end),
+            "{q}"
+        );
+    }
+}

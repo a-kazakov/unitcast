@@ -314,9 +314,9 @@ impl Session<'_> {
                         names.push(name)
                     }
                 }
-                if !names.is_empty() {
-                    answer.annotate(&names.join("; "))
-                }
+                // Replace a single-answer duration hint. Only rows
+                // sharing a symbol still need that hint here.
+                answer.annotate(&names.join("; "));
                 Some(answer)
             })
             .collect()

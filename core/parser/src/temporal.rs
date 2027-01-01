@@ -61,6 +61,11 @@ impl Reader<'_> {
             _ => false,
         };
         if opening && !relative && self.has(|p| matches!(p, RangeEnd)) {
+            let start = self
+                .at
+                .checked_sub(1)
+                .and_then(|i| self.words.get(i))
+                .map_or(start, |unit| unit.token.span.union(start));
             self.step();
             let value = self.expression(SUM)?;
             return self.remaining(value, start).map(Some);
@@ -118,6 +123,11 @@ impl Reader<'_> {
         }) {
             self.step();
             if let RelativePrefix(after) = role {
+                if self.has(|r| matches!(r, ImpliedOne)) {
+                    // A relative phrase with an article can also look
+                    // like a bare unit followed by a denominator.
+                    self.penalty = self.penalty.saturating_sub(500);
+                }
                 let value = if self.unit().is_some() && self.get(1).is_none() {
                     if self.converts(word.token) {
                         return Err(self.failure(Reason::Syntax));
@@ -340,7 +350,11 @@ impl Reader<'_> {
         {
             if self.word().is_some()
                 && word.alt.has(|r| matches!(r, Infix(..)))
-                && let Some(day) = self.calendar()?
+                && let Some(day) = if self.has(|r| matches!(r, RelativeDay)) {
+                    Some(self.expression(JOIN)?)
+                } else {
+                    self.calendar()?
+                }
             {
                 return self.moment_operation(
                     if after {

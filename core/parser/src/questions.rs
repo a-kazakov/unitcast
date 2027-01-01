@@ -203,7 +203,7 @@ impl Reader<'_> {
             self.step();
             if asking
                 && self.has(|p| matches!(p, JoinUnits | Production::Target))
-                && !self.has(|p| matches!(p, RangeEnd))
+                && !self.has(|p| matches!(p, RangeEnd | ImpliedOne))
             {
                 self.step()
             }
