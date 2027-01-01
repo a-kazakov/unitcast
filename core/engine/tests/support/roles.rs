@@ -487,3 +487,64 @@ fn an_amount_for_each_person_is_a_total_or_an_error() {
     }
     assert!(answered > 200, "only {answered} totals");
 }
+
+#[test]
+fn percentage_questions() {
+    let results = pool::map(language_codes(), 6, |code| {
+        let e = Engine::new(vec![code.into()], code).unwrap();
+        let r = request(code);
+        let roles = &e.parser.data.languages[0].roles;
+        let answer = |text: &str| {
+            e.answer(text, &r)
+                .answers
+                .into_iter()
+                .next()
+                .map(|a| a.text)
+        };
+        let expected = answer("120 / 150 → %").unwrap();
+        let mut queries = BTreeSet::from(["120 → % / 1.5".to_owned()]);
+        for phrase in phrases(roles, &["share-of"]) {
+            queries.insert(format!("120 {phrase} 150"));
+        }
+        for phrase in phrases(roles, &["share-after"]) {
+            queries.insert(format!("150 {phrase} 120").replace(" _", ""));
+        }
+        // Some conversion words can be a number or a constant here.
+        let into: Vec<_> = phrases(roles, &["in", "to", "into"])
+            .into_iter()
+            .filter(|p| answer(&format!("120 {}", p.trim_matches('_'))).is_none())
+            .collect();
+        let whole = phrases(roles, &["of"]);
+        if let (Some(first), Some(of)) = (into.first(), whole.first()) {
+            for name in phrases(roles, &["percent"]) {
+                queries.insert(format!("120 {first} {name} {of} 150"));
+            }
+            for word in &into {
+                queries.insert(format!("120 {word} % {of} 150"));
+            }
+            for word in &whole {
+                queries.insert(format!("120 {first} % {word} 150"));
+            }
+        }
+        let mut errors = Vec::new();
+        let mut answered = 0usize;
+        for query in queries
+            .into_iter()
+            .map(|q| q.replace("_ ", ""))
+            .collect::<BTreeSet<_>>()
+        {
+            if let Some(value) = answer(&query) {
+                answered = answered.saturating_add(1);
+                if value != expected {
+                    errors.push(format!("{code} {query}: {value} instead of {expected}"));
+                }
+            }
+        }
+        assert!(answered > 0, "{code}");
+        (answered, errors)
+    });
+    let count: usize = results.iter().map(|r| r.0).sum();
+    let errors: Vec<_> = results.into_iter().flat_map(|r| r.1).collect();
+    assert!(errors.is_empty(), "{}", errors.join("\n"));
+    assert!(count > 500, "only {count} percentage answers");
+}
