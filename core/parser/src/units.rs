@@ -49,9 +49,21 @@ impl<'a> Reader<'a> {
             .collect()
     }
     // Some languages write the denominator and its preposition as
-    // one word. Link the label to the unit when both pieces are known.
+    // one word. Associate the label with the unit when both pieces are known.
     fn denominator_span(&self, name: &str, id: &str, span: Span) -> Span {
         if name.encode_utf16().count() != span.end.saturating_sub(span.start) {
+            return span;
+        }
+        // Before an explicit amount this is the complete prefix of
+        // that amount. It has no separate token for the relation.
+        let next = self
+            .words
+            .partition_point(|w| w.token.span.start < span.end);
+        if self
+            .words
+            .get(next)
+            .is_some_and(|w| w.token.value().is_some())
+        {
             return span;
         }
         let stem = |part: &str| {
@@ -698,6 +710,20 @@ impl<'a> Reader<'a> {
         }
         result
     }
+    fn alternative_standard(&self, unit: &UnitFactor) -> bool {
+        let Some(name) = unit.span.text(&self.query.text) else {
+            return false;
+        };
+        let standard = |id: &str| self.parser.data.units.get(id)?.standard.as_ref();
+        let Some(current) = standard(&unit.id) else {
+            return false;
+        };
+        self.parser.entries(&folded_key(name)).any(|(_, s)| {
+            matches!(s.reading.factors.as_slice(), [(id, 1)]
+                if standard(id).is_some_and(|other| other != current))
+        })
+    }
+
     pub fn convert(
         &mut self,
         mut value: Value,
@@ -838,14 +864,15 @@ impl<'a> Reader<'a> {
                             || base && !value.shape.above.contains(&value.shape.dim)
                         {
                             20_000
-                        } else if first.len().saturating_add(below.len()) == factors.len()
-                            && first.iter().all(|u| {
-                                factors.iter().any(|v| {
-                                    u.id == v.id && u.exponent == v.exponent && u.count == v.count
-                                })
-                            })
+                        } else if let [unit] = first.as_slice()
+                            && factors.len() == below.len().saturating_add(1)
+                            && factors
+                                .iter()
+                                .any(|u| u.id == unit.id && u.exponent == unit.exponent)
+                            && self.alternative_standard(unit)
                         {
-                            // A partial target usually changes the numerator.
+                            // A partial target with a choice of standards
+                            // usually asks for a different one.
                             2500
                         } else if value.shape.above.iter().any(Dimension::is_none) {
                             2000

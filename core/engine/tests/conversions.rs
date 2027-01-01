@@ -101,6 +101,9 @@ fn changing_only_the_numerator_prefers_a_new_unit() {
             ("8 USD/kg in $", "12.29 AUD/kg"),
             ("8 USD/kg in $/kg", "8.00 USD/kg"),
             ("8 USD in $", "8.00 USD"),
+            ("$8/kg in USD", "8.00 USD/kg"),
+            ("8 gal/h in gallons", "8 US gal/h"),
+            ("15 mg/h in mg", "15 mg/h"),
         ],
     );
 }
