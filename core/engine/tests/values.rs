@@ -368,3 +368,24 @@ fn equal_exponents_preserve_the_order_of_the_written_dimensions() {
 
 #[path = "support/combined.rs"]
 mod combined;
+
+#[test]
+fn a_ratio_of_two_stated_lengths_keeps_its_grouping() {
+    let c = Catalog::load().unwrap();
+    let r = request("en");
+    let w = World::new(&c, &r);
+    for (source, expected) in [
+        ("1/3 + 1 month over 1 month", "1 ÷ 3 + (30 days/30 days)"),
+        (
+            "1.5 years for 1 month / 1 month",
+            "1.5 × 365 days × (30 days/30 days)",
+        ),
+    ] {
+        let tree = w.parse(source).unwrap();
+        let stated = w.eval.with_lengths(&tree);
+        let printed = w.parser.print(&stated, &r.locale, &w.words);
+        assert_eq!(printed.text, expected, "{source}");
+        let again = w.parse(&printed.text).unwrap();
+        assert_eq!(w.value(&tree), w.value(&again), "{source}");
+    }
+}

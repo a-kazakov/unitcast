@@ -202,7 +202,11 @@ impl Evaluator<'_> {
                     && let Expr::Quantity(magnitude, unit) = &mut right.kind
                 {
                     if unit.len() == 1 {
-                        if let Expr::Quantity(_, u) | Expr::PerUnit(_, u) = &mut left.kind {
+                        // A stated numerator already contains a number.
+                        // Keep it whole under the following division.
+                        if let Expr::Quantity(_, u) | Expr::PerUnit(_, u) = &mut left.kind
+                            && !u.iter().any(|f| f.exponent > 0 && f.stated)
+                        {
                             u.push(divisor);
                             left.span = span;
                             return left;
