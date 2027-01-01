@@ -577,12 +577,7 @@ impl Parser {
                 .is_some_and(|t: &Term| t.token.value().is_some());
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             if phrase.token.kind == TokenKind::Word
-                && phrase.token.text.len() > 1
-                && self
-                    .defaults
-                    .iter()
-                    .any(|p| matches!(p, Production::RomanLiteral))
-                && let Some(n) = unitcast_number::roman::decode(&phrase.token.text)
+                && let Some(n) = self.roman_literal(&phrase.token.text)
             {
                 options.push(Alternative {
                     uses: vec![Sense::Numeral(n)],

@@ -6,6 +6,20 @@ fn dense(c: char) -> bool {
     matches!(c as u32,0xe00..=0xeff|0x1000..=0x109f|0x1780..=0x17ff|0x3040..=0x30ff|0x3400..=0x9fff|0xf900..=0xfaff|0x20000..=0x323af)
 }
 impl Parser {
+    /// A literal is already a whole word. Splitting its final letter
+    /// as an inflection can turn it into a unit and a connector.
+    pub(crate) fn roman_literal(&self, name: &str) -> Option<u32> {
+        if name.len() > 1
+            && self
+                .defaults
+                .iter()
+                .any(|p| matches!(p, Production::RomanLiteral))
+        {
+            unitcast_number::roman::decode(name)
+        } else {
+            None
+        }
+    }
     pub(crate) fn split(&self, tokens: &[Token]) -> Vec<Token> {
         let mut out = Vec::with_capacity(tokens.len());
         for (i, t) in tokens.iter().enumerate() {
@@ -13,6 +27,7 @@ impl Parser {
             if t.kind != TokenKind::Word
                 || name.chars().count() > 128
                 || self.known(&folded_key(name))
+                || self.roman_literal(name).is_some()
                 || !self
                     .data
                     .zones
