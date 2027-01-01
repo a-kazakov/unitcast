@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+#![allow(clippy::unwrap_used)]
 use unitcast::Rates;
 use unitcast_number::{decimal, integer};
 

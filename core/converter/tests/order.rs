@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+#![allow(clippy::unwrap_used)]
 #![allow(clippy::arithmetic_side_effects)]
 use std::collections::BTreeMap;
 use unitcast_catalog::*;
