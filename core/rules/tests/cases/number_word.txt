@@ -66,3 +66,5 @@ duono a doz blips	(1 ÷ 2 × 12) blips
 3 mylo and a duono	3000 + 1000 ÷ 2
 kvin mylo 2027	MissingOperator: 2027
 3 duono	MissingOperator: duono
+mylo 2	MissingOperator: 2
+du sento 5 mylo	MissingOperator: 5

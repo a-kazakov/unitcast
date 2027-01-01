@@ -38,3 +38,4 @@ sine(50% × 1 whirl)	sine(50% × 1 whirl)
 duono off 80 blips	80 blips − 1 ÷ 2 × 80 blips
 0.5 off 80	80 − 0.5 × 80
 3 off 80	80 − 3
+80 blips + 20% off	Incomplete: off

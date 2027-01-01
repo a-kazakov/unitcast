@@ -49,3 +49,4 @@ from now to tomorrow	Dudeka 30, 2026 − Dudeka 29, 2026, 9:36 late home
 5 glims - ¤0 / 1 frobling * 1 glim	5 glims − 0 FRB ÷ 1 frobling × 1 glim
 ¤ - 2	Syntax: ¤
 ¤ + 2	Syntax: ¤
+3 blips for 2 zorks wo bloops	3 blips ÷ 2 zorks → bloops/zork

@@ -8,3 +8,4 @@ mmxxvi in base 10	UnknownWord: mmxxvi
 IIII in base 10	UnknownWord: IIII
 X in base 10	UnknownWord: X
 3 blips in roman	IncompatibleUnits: 3 blips in roman
+1 whirl in base 10	IncompatibleUnits: 1 whirl in base 10
