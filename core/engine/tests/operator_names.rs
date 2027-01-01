@@ -8,6 +8,9 @@ fn denominator_and_product_adjustments_apply_to_the_measured_price() {
     let settings = request("en");
     for (text, expected) in [
         ("12 usd divided by lb + 8%", "12.96 USD/lb"),
+        ("100 m divided by sec - 1/2 m/s", "99.5 m/s"),
+        ("100 m divided by sec + 10%", "110 m/s"),
+        ("30 kg/lb - 2", "29.09 kg/lb"),
         ("$12 * lb - 10%", "10.80 USD·lb"),
         ("$12 * lb-10%", "10.80 USD·lb"),
         ("$12 * lb +8%", "12.96 USD·lb"),
@@ -81,14 +84,22 @@ fn a_conversion_target_cannot_call_a_function_on_the_following_sign() {
 }
 
 #[test]
-fn a_shared_rate_word_can_multiply_a_function_with_an_angle_argument() {
+fn a_shared_rate_word_needs_parentheses_to_multiply_a_function() {
     for languages in [&["it"][..], &["en", "it"], &["it", "en"]] {
         let reader = engine(languages, "en");
         let settings = request("en");
+        for text in ["2 per sec 60°", "2 per sec - 60°"] {
+            let reply = reader.answer(text, &settings);
+            assert!(
+                reply.error.is_some(),
+                "{languages:?} {text}: {:?}",
+                reply.parsed
+            );
+        }
         for text in [
-            "2 per sec 60°",
+            "2 per sec(60°)",
             "2 volte sec 60°",
-            "2 per sec - 60°",
+            "2 per sec(-60°)",
             "2 volte sec - 60°",
         ] {
             let reply = reader.answer(text, &settings);
@@ -150,7 +161,7 @@ fn a_parenthesized_function_name_cannot_be_skipped_as_a_filler_word() {
 }
 
 #[test]
-fn written_division_accepts_a_function_of_a_stated_angle() {
+fn written_division_accepts_a_parenthesized_function_call() {
     for (language, division) in [
         ("en", "divided by"),
         ("es", "dividido por"),
@@ -163,7 +174,7 @@ fn written_division_accepts_a_function_of_a_stated_angle() {
             ("100 m", "- 60°", "50 m"),
             ("100 m", "+60°", "50 m"),
         ] {
-            let text = format!("{left} {division} sec {argument}");
+            let text = format!("{left} {division} sec({argument})");
             let reply = reader.answer(&text, &settings);
             assert_eq!(
                 reply.answers.first().map(|a| a.text.as_str()),
@@ -195,33 +206,67 @@ fn an_angle_component_alone_does_not_mark_a_function_argument() {
 }
 
 #[test]
-fn a_written_divisor_may_be_a_function_with_a_compound_argument_or_list() {
+fn names_shared_by_units_and_functions_need_parentheses_after_division() {
     let reader = engine(&["en"], "en");
     let settings = request("en");
     let mut failures = Vec::new();
-    for (text, expected) in [
-        ("2 divided by sec 1/6 turn", "1"),
-        ("12 divided by min 3, 4", "4"),
-        ("100 m divided by sec pi", "−100 m"),
-        ("100 m divided by sec - 1/2 rad", "87.76 m"),
-        ("100 m divided by sec - ½ rad", "87.76 m"),
-        ("100 m divided by sec - 1 1/2 rad", "7.07 m"),
-        ("100 m divided by sec - (1/2 rad)", "87.76 m"),
-        ("100 m divided by sec - (1/2) rad", "87.76 m"),
-        ("100 m divided by sec - (45 + 15)°", "50 m"),
-        ("100 m divided by sec - (pi / 3) rad", "50 m"),
-        ("100 m divided by sec - 1/2 m/s", "99.5 m/s"),
-        ("100 m divided by sec + 10%", "110 m/s"),
+    for (left, name, argument, expected) in [
+        ("2", "sec", "1/6 turn", "1"),
+        ("12", "min", "3, 4", "4"),
+        ("12", "min", "-3, 4", "−4"),
+        ("100 m", "sec", "pi", "−100 m"),
+        ("100 m", "sec", "- pi rad", "−100 m"),
+        ("100 m", "sec", "- 60°", "50 m"),
+        ("100 m", "sec", "+60°", "50 m"),
+        ("100 m", "sec", "- 1/2 rad", "87.76 m"),
+        ("100 m", "sec", "- ½ rad", "87.76 m"),
+        ("100 m", "sec", "- 1 1/2 rad", "7.07 m"),
+        ("100 m", "sec", "- (1/2 rad)", "87.76 m"),
+        ("100 m", "sec", "- (1/2) rad", "87.76 m"),
+        ("100 m", "sec", "- (45 + 15)°", "50 m"),
+        ("100 m", "sec", "- (pi / 3) rad", "50 m"),
     ] {
-        let response = reader.answer(text, &settings);
-        if response.answers.first().map(|a| a.text.as_str()) != Some(expected) {
-            failures.push(format!(
-                "{text}: {:?}, {:?}, {:?}",
-                response.parsed.map(|p| p.text),
-                response.answers.first().map(|a| a.text.as_str()),
-                response.error
-            ));
+        for division in ["divided by", "/"] {
+            let prefix = format!("{left} {division} {name}");
+            let bare = reader.answer(&format!("{prefix} {argument}"), &settings);
+            if bare.error.is_none() {
+                failures.push(format!(
+                    "{prefix} {argument}: {:?}",
+                    bare.parsed.map(|p| p.text)
+                ));
+            }
+            let call = reader.answer(&format!("{prefix}({argument})"), &settings);
+            if call.answers.first().map(|a| a.text.as_str()) != Some(expected) {
+                failures.push(format!(
+                    "{prefix}({argument}): {:?} {:?}",
+                    call.parsed.map(|p| p.text),
+                    call.error
+                ));
+            }
         }
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+#[test]
+fn an_arithmetic_divisor_requires_an_explicit_function_call() {
+    let reader = engine(&["en"], "en");
+    let settings = request("en");
+    for word in ["over", "for", "out of"] {
+        for text in [
+            format!("12 USD {word} lb + 8%"),
+            format!("100 m {word} sec - 10%"),
+        ] {
+            let reply = reader.answer(&text, &settings);
+            assert_eq!(
+                reply.error.map(|e| e.reason),
+                Some(unitcast::Reason::Syntax),
+                "{text}: {:?}",
+                reply.parsed
+            );
+        }
+        let text = format!("100 m {word} sec(-60°)");
+        let reply = reader.answer(&text, &settings);
+        assert_eq!(reply.answers[0].text, "50 m", "{text}: {:?}", reply.parsed);
+    }
 }

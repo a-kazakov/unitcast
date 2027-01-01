@@ -51,6 +51,8 @@ pub enum Production {
     SourceEnd,
     TargetEnd,
     JoinUnits,
+    /// Introduces a divisor in arithmetic without joining a compound unit.
+    Divisor,
     UnitFirst,
     UnitQuestion,
     ImpliedOne,

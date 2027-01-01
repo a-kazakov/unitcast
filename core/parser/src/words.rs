@@ -1396,32 +1396,6 @@ impl Parser {
         }
     }
 
-    // Find a unit on a fraction, mixed number or group. A sign outside
-    // the group starts another operand, so its unit cannot qualify this one.
-    fn measured_argument(&self, argument: &[Phrase], angle_only: bool) -> bool {
-        let mut depth = 0usize;
-        for p in argument {
-            let token = &p.token;
-            match token.text.as_str() {
-                "(" => depth = depth.saturating_add(1),
-                ")" if depth > 0 => depth = depth.saturating_sub(1),
-                "/" => {}
-                _ if token.value().is_some() || matches!(token.kind, TokenKind::Fraction(..)) => {}
-                _ => {
-                    let measured = self.entries(&folded_key(&token.text)).any(|(_, s)| {
-                        let angle = matches!(s.reading.factors.as_slice(),
-                            [(id, 1)] if self.data.angles.contains(id));
-                        s.written_after && !s.part && (!angle_only || angle)
-                    });
-                    if measured || depth == 0 {
-                        return measured;
-                    }
-                }
-            }
-        }
-        false
-    }
-
     fn function_names(
         &self,
         phrase: &Phrase,
@@ -1429,53 +1403,33 @@ impl Parser {
         rest: &[Phrase],
         options: &mut Vec<Alternative>,
     ) {
-        // A shared name can open a function argument at the start
-        // of an operand. A slash still introduces a denominator.
         let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
         if options.iter().any(|a| a.uses.iter().any(prefix)) {
-            // At the start of an operand the argument can be signed,
-            // regardless of spacing. A percentage can adjust a product,
-            // and a conversion target cannot take a signed argument.
+            // Numbers, divisors and conversion markers introduce a unit.
+            // Only an explicit call can override that reading.
             let target = previous.is_some_and(|term| {
                 term.options
                     .iter()
                     .any(|a| a.has(|p| matches!(p, Production::Target)))
             });
-            let (signed, argument) = match rest {
-                [sign, tail @ ..] if matches!(sign.token.text.as_str(), "+" | "-") => (true, tail),
-                _ => (false, rest),
-            };
-            let adjustment = signed && argument.get(1).is_some_and(|p| p.token.text == "%");
-            let operand = previous.is_none_or(|term| {
-                let role =
-                    |accept: fn(Production) -> bool| term.options.iter().any(|a| a.has(accept));
-                let operator = |accept: fn(Operator) -> bool| {
-                    term.options.iter().any(|a| {
-                        a.uses
-                            .iter()
-                            .any(|s| matches!(s, Sense::Operator(kind) if accept(*kind)))
-                    })
-                };
-                if term.token.text == "/"
-                    || target
-                    || adjustment
-                        && (term.token.text == "*" || operator(|o| o == Operator::Multiply))
-                {
-                    return false;
-                }
-                // Written division can introduce any function call. A sign
-                // instead adjusts the rate unless the argument states an angle.
-                if operator(|o| o == Operator::Divide) {
-                    return !signed || self.measured_argument(argument, true);
-                }
-                if role(|p| matches!(p, Production::JoinUnits)) {
-                    return role(|p| matches!(p, Production::Sides))
-                        && self.measured_argument(argument, false);
-                }
-                matches!(term.token.text.as_str(), "(" | "+" | "-" | "*" | "^")
-                    || operator(|_| true)
-                    || role(|p| matches!(p, Production::Infix(PHRASE, ..)))
-            });
+            let signed = rest
+                .first()
+                .is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"));
+            let adjustment = signed && rest.get(2).is_some_and(|p| p.token.text == "%");
+            let unit_position = target
+                || previous.is_some_and(|term| {
+                    term.token.value().is_some()
+                        || term.token.text == "/"
+                        || adjustment && term.token.text == "*"
+                        || term.options.iter().any(|a| {
+                            a.has(|p| matches!(p, Production::JoinUnits | Production::Divisor))
+                                || a.uses.iter().any(|sense| match sense {
+                                    Sense::Operator(Operator::Divide) | Sense::Number(_) => true,
+                                    Sense::Operator(Operator::Multiply) => adjustment,
+                                    _ => false,
+                                })
+                        })
+                });
             // A symbol written before an amount keeps that meaning
             // unless parentheses explicitly mark a function call.
             let mut spellings = options
@@ -1492,7 +1446,7 @@ impl Parser {
             if rest.first().is_some_and(|p| p.token.text == "(") {
                 // A call must keep its name even if another language can omit it.
                 options.retain(|a| a.unit.is_none() && !a.has(|p| matches!(p, Production::Ignore)));
-            } else if shared && (!operand || prefix_unit) || target && signed {
+            } else if shared && (unit_position || prefix_unit) || target && signed {
                 options.retain_mut(|a| {
                     let used = a.uses.is_empty();
                     a.uses.retain(|s| !prefix(s));

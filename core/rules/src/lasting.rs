@@ -8,6 +8,7 @@ pub(super) fn rule() -> Rule {
         .bind("for", WholeSums)
         .bind("for", MakesTotal)
         .bind("for-after", MakesTotal)
+        .bind("for", Divisor)
         .bind("for", Infix(PRODUCT, PHRASE, apply))
         .bind("for-after", SuffixRelation(PRODUCT, apply))
 }

@@ -93,10 +93,7 @@ impl Value {
         matches!(self.kind(), Kind::Date | Kind::Time | Kind::Moment)
     }
     pub fn angle(&self) -> bool {
-        self.kind() == Kind::Angle
-            || self.kind() == Kind::Quantity
-                && self.shape.dim.is_none()
-                && self.shape.below.is_empty()
+        self.kind() == Kind::Angle || self.shape.stated_angle()
     }
     pub fn part(&self) -> bool {
         self.kind() == Kind::Percent
@@ -152,6 +149,9 @@ impl Shape {
             kind: Kind::Quantity,
             ..Default::default()
         }
+    }
+    pub fn stated_angle(&self) -> bool {
+        self.kind == Kind::Quantity && self.dim.is_none() && self.below.is_empty()
     }
     pub fn rate(&self) -> bool {
         !self.below.is_empty() || self.hidden.is_some()
@@ -609,6 +609,14 @@ impl Reader<'_> {
                 return Err(incompatible(span));
             }
             r = self.binary(Operator::Multiply, r, l.clone())?;
+        }
+        // A written rate can have cancelling dimensions. That does not
+        // give it the same meaning as an angle in a sum.
+        if add
+            && (l.shape.rate() && r.shape.stated_angle()
+                || r.shape.rate() && l.shape.stated_angle())
+        {
+            return Err(incompatible(span));
         }
         self.adjust_angles(operator, &mut l, &mut r)?;
         let mut crossed = None;
