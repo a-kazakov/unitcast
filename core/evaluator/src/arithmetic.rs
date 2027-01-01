@@ -335,11 +335,22 @@ impl Evaluator<'_> {
     pub(super) fn call(
         &self,
         f: Function,
-        arguments: Vec<Measure>,
+        mut arguments: Vec<Measure>,
         angle: Option<&UnitFactor>,
     ) -> Calc<Measure> {
         if f.arity().is_some_and(|n| n != arguments.len()) {
             return Err(OutOfDomain);
+        }
+        // A remainder uses a quotient, a hypotenuse squares each side.
+        // Neither operation is defined on a point with an arbitrary origin.
+        if matches!(f, Modulo | Hypotenuse) {
+            for arg in &mut arguments {
+                if f == Modulo && arg.step {
+                    arg.value = arg.multiplier()?;
+                } else {
+                    arg.multiplicative()?;
+                }
+            }
         }
         let mut args = arguments.into_iter();
         let first = args.next().ok_or(OutOfDomain)?;
@@ -370,11 +381,11 @@ impl Evaluator<'_> {
             value = value.without_form()?
         }
         match f {
-            Average | Median | Minimum | Maximum | Modulo | Hypotenuse => {
-                Ok(first.with_value(value))
-            }
-            StandardDeviation => {
-                value = value.add(&first.zero.clone().into())?;
+            Average | Median | Minimum | Maximum | Hypotenuse => Ok(first.with_value(value)),
+            Modulo | StandardDeviation => {
+                if !first.zero.is_zero() {
+                    value = value.add(&first.zero.clone().into())?;
+                }
                 Ok(first.with_value(value))
             }
             Variance => {
