@@ -60,6 +60,14 @@ fn pending_group(tokens: &[Token], terms: &[Term], error: &ParseError) -> Option
     pending.then_some(last.span)
 }
 
+fn written_target(tree: &Node, span: Span) -> bool {
+    // A partial target can inherit a denominator from the input.
+    // That occurrence still belongs to the source.
+    matches!(&tree.kind, Expr::Convert(source, Target::Unit(units), _)
+        if (span.end <= source.span.start || source.span.end <= span.start)
+            && units.iter().any(|f| f.span == span && !f.open))
+}
+
 impl Sentence {
     fn competing_units(
         &self,
@@ -375,6 +383,7 @@ impl Parser {
         let plan = Plan::new(self, s, q);
         let mut best: Option<(i32, Parsed)> = None;
         let mut menus = BTreeMap::<Span, BTreeSet<Reading>>::new();
+        let mut targets = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut simple = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut meanings = BTreeMap::<(Span, Reading), (i32, Rc<Node>)>::new();
         let mut failure = None;
@@ -495,12 +504,16 @@ impl Parser {
                                     .filter_map(|&i| term.options.get(i)?.reading.clone()),
                             );
                         }
-                        let live = menus.entry(term.token.span).or_default();
-                        live.extend(
-                            group
-                                .iter()
-                                .filter_map(|&i| term.options.get(i)?.reading.clone()),
-                        );
+                        let readings = group
+                            .iter()
+                            .filter_map(|&i| term.options.get(i)?.reading.clone());
+                        if written_target(&tree, term.token.span) {
+                            targets
+                                .entry(term.token.span)
+                                .or_default()
+                                .extend(readings.clone());
+                        }
+                        menus.entry(term.token.span).or_default().extend(readings);
                     }
                     if forced && best.as_ref().is_none_or(|(prior, _)| cost < *prior) {
                         let mut ambiguous_words = Vec::new();
@@ -599,7 +612,15 @@ impl Parser {
             .collect();
         let mut comparisons = BTreeMap::new();
         for word in &mut parsed.ambiguous_words {
-            if let Some(alive) = menus.get(&word.span) {
+            // A different grammar may drop the conversion and use its
+            // last word in a new amount. That does not supply another
+            // destination or a reading to remember for this target.
+            let viable = if written_target(&parsed.tree, word.span) {
+                &targets
+            } else {
+                &menus
+            };
+            if let Some(alive) = viable.get(&word.span) {
                 self.resolve_readings(&q.text, &parsed.tree, word, alive);
             }
             // If a unit cancels a divisor or gives a known powered

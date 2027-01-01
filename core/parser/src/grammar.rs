@@ -915,19 +915,16 @@ impl<'a> Reader<'a> {
                     let dimension = self.parser.shape(&positive).dim;
                     // A trailing target belongs to the entire query.
                     // An unrelated divisor still measures a grouped price.
-                    if self.get(1).is_some()
-                        && (dimension == left.shape.dim || left.shape.below.contains(&dimension))
+                    // A prefix cannot give a final amount its opposite
+                    // unit or add the same divisor twice to a price.
+                    if (dimension == left.shape.dim || left.shape.below.contains(&dimension))
+                        && (self.get(1).is_some()
+                            || matches!(u.reading.factors.as_slice(), [(id, -1)]
+                                if self.has_plain_spelling(&w.token.text, id)))
                     {
                         return Err(self.failure(Reason::Syntax));
                     }
                     if dimension == left.shape.dim {
-                        // Reading the same target as a denominator
-                        // would give the menu an opposite unit.
-                        if let [(id, -1)] = u.reading.factors.as_slice()
-                            && self.has_plain_spelling(&w.token.text, id)
-                        {
-                            return Err(self.failure(Reason::Syntax));
-                        }
                         self.step();
                         let total = left.span().union(self.previous());
                         left = self.convert(left, crate::Target::Unit(positive), total)?;

@@ -1225,3 +1225,30 @@ fn only_open_angles_in_the_chosen_rate_produce_menus() {
         );
     }
 }
+
+#[test]
+fn taking_a_target_as_part_of_the_source_does_not_make_it_ambiguous() {
+    let r = request("en");
+    for code in ["cs", "sk", "sl"] {
+        let e = engine(&["en", code], "en");
+        for text in ["25 to deg", "pi to rad"] {
+            let a = e.answer(text, &r);
+            assert_eq!(a.error, None);
+            assert_eq!(a.readings.len(), 1, "{code} {text}: {:?}", a.readings);
+            assert_eq!(a.readings[0].start, a.readings[0].end);
+        }
+    }
+    let a = engine(&["en", "ca"], "en").answer("$3/kg in eur per 100 g", &r);
+    assert_eq!(a.parsed.unwrap().text, "3 USD/kilogram → EUR/100 grams");
+    assert_eq!(a.readings.len(), 1);
+    assert_eq!(a.readings[0].reading, "1*USD^1");
+}
+
+#[test]
+fn the_last_quantity_cancels_a_price_instead_of_repeating_its_prefix() {
+    let text = "ദിവസം 900 രൂപ * 26 ദിവസം";
+    let a = engine(&["ml"], "en").answer(text, &request("en"));
+    assert_eq!(a.parsed.unwrap().text, "900 INR/day × 26 days");
+    assert!(a.menus.is_empty(), "{:?}", a.menus);
+    assert!(a.readings.is_empty());
+}
