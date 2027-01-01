@@ -55,16 +55,18 @@ impl Render<'_> {
                 true,
             )?,
             Some(Target::Roman(_)) => {
-                use unitcast_number::{ToPrimitive,roman};
-                let n=a.value.exact_fraction()?;
-                if !n.is_integer(){return None}
-                let text=roman::encode(n.to_integer().to_u32()?)?;
-                let mut answer=Answer::new(Kind::Digits,text.clone());
-                answer.copy(Way::Number,text);
+                use unitcast_number::{ToPrimitive, roman};
+                let n = value;
+                if !n.is_integer() {
+                    return None;
+                }
+                let text = roman::encode(n.to_integer().to_u32()?)?;
+                let mut answer = Answer::new(Kind::Digits, text.clone());
+                answer.copy(Way::Number, text);
                 answer
             }
             Some(Target::Rational(_)) => {
-                let plain = a.value.exact_fraction()?.to_string();
+                let plain = value.to_string();
                 let mut answer = Answer::new(Kind::Digits, plain.replace('-', "−"));
                 answer.copy(Way::Number, plain);
                 answer
