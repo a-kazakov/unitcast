@@ -1,8 +1,6 @@
 package net.akazakov.unitcast.parser.core.search
 
-import net.akazakov.unitcast.parser.core.rule.ConversionPart
 import net.akazakov.unitcast.parser.core.rule.ScopeMatch
-import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
 import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
@@ -11,19 +9,12 @@ import java.math.BigDecimal
 import java.math.BigInteger
 
 /** Reads units as the form of an answer. They may be for an amount, as in `blips/100 zorks`. */
-internal class UnitTargetReader(
-    private val state: SearchState,
-    private val units: UnitReader,
-    joins: List<UnitJoinPart>,
-    conversions: List<ConversionPart>,
-) {
-    private val joins = UnitJoins(state, joins, conversions)
-
+internal class UnitTargetReader(private val state: SearchState, private val units: UnitReader) {
     fun targetsAt(start: Int): List<ScopeMatch<WrittenUnit>> =
         units.unitsAt(start).flatMap { listOf(it) + perAmount(it) }
 
     private fun perAmount(unit: ScopeMatch<WrittenUnit>): List<ScopeMatch<WrittenUnit>> {
-        val index = joins.at(unit.end)?.takeIf { it.sign < 0 }?.end
+        val index = units.joins.at(unit.end)?.takeIf { it.sign < 0 }?.end
         val count = index?.let(::countAt)
         val above = unit.value?.expression?.factors
         return if (index == null || count == null || above == null) {

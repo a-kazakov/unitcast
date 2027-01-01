@@ -10,7 +10,6 @@ import net.akazakov.unitcast.parser.core.rule.WrittenUnit
 import net.akazakov.unitcast.parser.core.token.Token
 import net.akazakov.unitcast.parser.core.token.WordUse
 import net.akazakov.unitcast.parser.core.token.constantAt
-import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.UnitFactor
 import java.math.BigDecimal
@@ -24,7 +23,7 @@ internal class UnitReader(
     conversions: List<ConversionPart>,
 ) {
     private val tokens = state.tokens
-    private val joins = UnitJoins(state, joins, conversions)
+    val joins: UnitJoins = UnitJoins(state, joins, conversions) { names.namesAt(it).isNotEmpty() }
 
     /** Single names of units with their exponents. */
     val powers: UnitPowerReader = UnitPowerReader(state, names)
@@ -188,6 +187,7 @@ internal class UnitJoins(
     private val state: SearchState,
     private val parts: List<UnitJoinPart>,
     private val conversions: List<ConversionPart>,
+    private val isUnitAt: (Int) -> Boolean,
 ) {
     class Join(
         private val start: Int,
@@ -249,12 +249,13 @@ internal class UnitJoins(
         state.words.roleAt(index, part.role)?.let { it.end == state.tokens.size || convertsAt(it.end) } == true
     }
 
-    /** Whether a word for a conversion stands at [index] and has a target. Before an operator it is rather a unit. */
+    /**
+     * Whether a word for a conversion stands at [index] with a unit behind it. Before an exponent, a sign or another
+     * conversion it is a unit itself.
+     */
     private fun convertsAt(index: Int): Boolean =
-        conversions.mapNotNull { state.words.roleAt(index, it.role)?.end }.any { end ->
-            val isEnd = end >= state.tokens.size || state.tokens.isSymbol(end, ")")
-            !isEnd && Operator.entries.none { state.operatorEnd(end, it) != null }
-        }
+        conversions.mapNotNull { state.words.roleAt(index, it.role)?.end }.distinct()
+            .any { it < state.tokens.size && isUnitAt(it) && !convertsAt(it) }
 
     private fun signBefore(index: Int): Kind {
         val start = (index..<state.tokens.size).firstOrNull { !state.tokens.isSymbol(it, "(") }
