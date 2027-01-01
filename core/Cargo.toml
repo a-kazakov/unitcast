@@ -26,9 +26,12 @@ opt-level = 1
 [profile.test]
 opt-level = 1
 
-# Exact arithmetic takes much of the time of the tests, and changes rarely.
-[profile.test.package."*"]
-opt-level = 3
+# Exact arithmetic takes much of the time of the tests, and its crates compile quickly.
+[profile.test.package]
+num-bigint.opt-level = 3
+num-integer.opt-level = 3
+num-rational.opt-level = 3
+num-traits.opt-level = 3
 
 [profile.release]
 strip = "debuginfo"
