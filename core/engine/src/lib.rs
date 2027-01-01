@@ -18,6 +18,7 @@ pub struct Engine {
     parser: Parser,
     shown: Language,
     typed: Language,
+    words: buttons::ButtonWords,
     families: Families,
 }
 
@@ -38,10 +39,17 @@ impl Engine {
             first
         };
         let catalog = Catalog::load().map_err(|_| Reason::Internal)?;
-        let typed = catalog.language(first).map_err(|_| Reason::Internal)?;
+        let typed = catalog
+            .language(if active.iter().any(|s| s == shown) {
+                shown
+            } else {
+                first
+            })
+            .map_err(|_| Reason::Internal)?;
         let data = catalog
             .parser_data(&active, shown)
             .map_err(|_| Reason::Internal)?;
+        let words = buttons::ButtonWords::new(&catalog, &typed, shown, &data.spellings);
         let parser = Parser::new(data, unitcast_rules::rules()).map_err(|_| Reason::Internal)?;
         let shown = catalog.language(shown).map_err(|_| Reason::Internal)?;
         let families = Families::load(&catalog).ok_or(Reason::Internal)?;
@@ -49,11 +57,16 @@ impl Engine {
             catalog,
             parser,
             typed,
+            words,
             shown,
             families,
         })
     }
 }
+mod buttons;
 mod forms;
+mod menus;
 mod moments;
 mod render;
+mod session;
+mod targets;

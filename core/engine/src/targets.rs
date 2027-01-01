@@ -1,0 +1,249 @@
+use super::{
+    Answer,
+    preferences::signed,
+    render::Render,
+    session::{Session, target_units},
+};
+use std::collections::{BTreeMap, BTreeSet};
+use unitcast_converter::{Expression, Preferences};
+use unitcast_evaluator::{Evaluation, factors};
+use unitcast_number::{One, integer};
+use unitcast_parser::{
+    AmbiguousWord, Expr, Node, ParsedLine, PrintedWords, Reading, ReadingChoice, UnitPlace,
+};
+
+pub(crate) struct Alternative {
+    choices: Vec<ReadingChoice>,
+    tree: Node,
+    result: Evaluation,
+    symbols: Vec<String>,
+}
+
+impl Session<'_> {
+    fn meaning(&self, choices: &[ReadingChoice]) -> Option<Node> {
+        let tree = &self.parsed.tree;
+        if choices
+            .iter()
+            .zip(&self.target)
+            .all(|(c, w)| c.reading == w.selected)
+        {
+            return Some(tree.clone());
+        }
+        let Expr::Convert(source, _, _) = &tree.kind else {
+            return None;
+        };
+        let mut q = self.q.clone();
+        q.choices = self
+            .source
+            .iter()
+            .map(|w| ReadingChoice {
+                span: w.span,
+                reading: w.selected.clone(),
+            })
+            .chain(choices.iter().cloned())
+            .collect();
+        let parsed = self.engine.parser.parse(&q).ok()?;
+        let Expr::Convert(other, _, _) = &parsed.tree.kind else {
+            return None;
+        };
+        source.same_meaning(other).then_some(parsed.tree)
+    }
+
+    pub fn targets(&self) -> Vec<Alternative> {
+        if self.target.is_empty() {
+            return vec![];
+        }
+        let mut combinations = vec![vec![]];
+        for word in &self.target {
+            let mut next = vec![];
+            for picks in &combinations {
+                for r in std::iter::once(&word.selected)
+                    .chain(word.options.iter().filter(|r| **r != word.selected))
+                {
+                    if next.len() >= 128 {
+                        break;
+                    }
+                    let mut picks = picks.clone();
+                    picks.push(ReadingChoice {
+                        span: word.span,
+                        reading: r.clone(),
+                    });
+                    next.push(picks);
+                }
+            }
+            combinations = next;
+        }
+        let mut all = Vec::<Alternative>::new();
+        for choices in combinations {
+            let Some(tree) = self.meaning(&choices) else {
+                continue;
+            };
+            let zones = |c: &ReadingChoice| matches!(c.reading, Reading::Zone(_));
+            if all.iter().any(|a| {
+                a.tree.same_meaning(&tree)
+                    && a.choices
+                        .iter()
+                        .filter(|c| zones(c))
+                        .eq(choices.iter().filter(|c| zones(c)))
+            }) {
+                continue;
+            }
+            let Ok(result) = self.eval.evaluate(&tree) else {
+                continue;
+            };
+            let Some(t) = result.target() else { continue };
+            let symbols = target_units(t)
+                .into_iter()
+                .map(|u| {
+                    self.engine.unit_text(
+                        &self.engine.shown,
+                        &factors(u),
+                        UnitPlace::After(None),
+                        true,
+                    )
+                })
+                .collect();
+            all.push(Alternative {
+                choices,
+                tree,
+                result,
+                symbols,
+            });
+        }
+        all
+    }
+
+    fn rename(&self, line: &ParsedLine, word: &AmbiguousWord) -> ParsedLine {
+        let Expr::Convert(_, target, _) = &self.parsed.tree.kind else {
+            return line.clone();
+        };
+        let factor = target_units(target)
+            .into_iter()
+            .flatten()
+            .find(|f| f.span == word.span);
+        let power = match (&word.selected, factor) {
+            (Reading::Unit(u), Some(f)) => u
+                .factors
+                .first()
+                .and_then(|(_, e)| f.exponent.checked_div(*e))
+                .map(i32::unsigned_abs)
+                .unwrap_or(1),
+            _ => 1,
+        };
+        let mut name = word.span.text(&self.q.text).unwrap_or_default().to_owned();
+        if word.options.iter().all(|r| matches!(r, Reading::Zone(_))) {
+            let names = word
+                .options
+                .iter()
+                .map(|r| self.name(r, false))
+                .collect::<Vec<_>>();
+            let mut prefix = names.first().cloned().unwrap_or_default();
+            for n in &names {
+                while !n.starts_with(&prefix) {
+                    prefix.pop();
+                }
+            }
+            let common = prefix.trim_end_matches(|c: char| !c.is_alphanumeric());
+            if !common.is_empty()
+                && names.iter().all(|n| {
+                    !n.strip_prefix(common)
+                        .and_then(|s| s.chars().next())
+                        .is_some_and(char::is_alphanumeric)
+                })
+            {
+                name = common.into()
+            }
+        }
+        if let Some(f) = factor
+            && !f.count.is_one()
+        {
+            name = format!("{} {name}", f.count)
+        }
+        line.renamed(word.span, &name, power)
+    }
+
+    fn named(&self, text: &str, r: &Reading) -> bool {
+        let Reading::Unit(u) = r else { return false };
+        if u.factors
+            .iter()
+            .any(|(id, _)| self.engine.shown.length_of(id).is_some())
+        {
+            return false;
+        }
+        [
+            UnitPlace::After(None),
+            UnitPlace::After(Some(&integer(1))),
+            UnitPlace::Each,
+        ]
+        .into_iter()
+        .any(|place| {
+            text.contains(
+                &self
+                    .engine
+                    .unit_text(&self.engine.shown, &u.factors, place, false),
+            )
+        })
+    }
+
+    pub fn alternatives(
+        &self,
+        targets: &[Alternative],
+        inputs: &[Expression],
+        prefs: &Preferences,
+        line: &mut ParsedLine,
+    ) -> Vec<Answer> {
+        let mut open = BTreeSet::new();
+        for (i, w) in self.target.iter().enumerate() {
+            let choices = targets
+                .iter()
+                .filter_map(|a| a.choices.get(i))
+                .map(|c| &c.reading)
+                .collect::<BTreeSet<_>>();
+            if choices.len() > 1 {
+                open.insert(w.span);
+            }
+            if choices
+                .iter()
+                .map(|r| self.usual(r))
+                .collect::<BTreeSet<_>>()
+                .len()
+                > 1
+            {
+                *line = self.rename(line, w)
+            }
+        }
+        let mut counts = BTreeMap::new();
+        for a in targets {
+            let count = counts.entry(&a.symbols).or_insert(0u32);
+            *count = count.saturating_add(1);
+        }
+        targets
+            .iter()
+            .filter_map(|a| {
+                let mut answer = Render::new(self.engine, self.request, &a.tree, inputs)
+                    .forms(&a.result, &self.q.text, &self.eval, prefs)?
+                    .into_iter()
+                    .next()?;
+                let shared = counts.get(&a.symbols).is_some_and(|n| *n > 1);
+                let mut names = vec![];
+                for c in &a.choices {
+                    answer.units.extend(signed(&c.reading));
+                    if !open.contains(&c.span)
+                        || (!shared && matches!(c.reading, Reading::Unit(_)))
+                        || self.named(&answer.text, &c.reading)
+                    {
+                        continue;
+                    }
+                    let name = self.name(&c.reading, false);
+                    if !names.contains(&name) && !answer.text.contains(&name) {
+                        names.push(name)
+                    }
+                }
+                if !names.is_empty() {
+                    answer.annotate(&names.join("; "))
+                }
+                Some(answer)
+            })
+            .collect()
+    }
+}

@@ -99,6 +99,7 @@ impl Answer {
         if let Some(form) = source.exact_form() {
             let mut symbols = vec![];
             if collect(node, unit, self.kind == Kind::Percent, &mut symbols).is_some() {
+                symbols.retain(|s| s != "1");
                 symbols.sort();
                 if form.symbols == symbols {
                     return;
