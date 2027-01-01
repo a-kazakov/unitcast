@@ -131,6 +131,26 @@ fn weekday_phrases_and_spelled_years_are_not_relative_intervals() {
 }
 
 #[test]
+fn corrected_connector_preserves_all_place_choices() {
+    let r = request("en");
+    let first = engine(&["en", "sl"], "en");
+    let other = engine(&["sl", "en"], "en");
+    for text in ["3 pm Columbus in London", "3 pm in Portland"] {
+        let expected = first.answer(text, &r);
+        let actual = other.answer(text, &r);
+        assert!(actual.many_targets);
+        assert_eq!(actual.answers.len(), 2);
+        assert_eq!(expected.parsed, actual.parsed);
+        assert_eq!(expected.answers, actual.answers);
+    }
+    for (e, text) in [(&first, "90 min"), (&other, "1h30m")] {
+        let answer = e.answer("1:30 h in min", &r);
+        assert_eq!(answer.answers[0].text, text);
+        assert_eq!(answer.menus[0].options.len(), 2);
+    }
+}
+
+#[test]
 fn place_names_can_coincide_with_calendar_and_clock_words() {
     let mut r = request("en");
     let e = engine(&["pl", "en"], "en");

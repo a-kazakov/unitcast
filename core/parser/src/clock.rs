@@ -539,7 +539,16 @@ impl Reader<'_> {
                 },
             ));
         }
-        if stated {
+        // A list of units after the fields names a compound target.
+        // A single unit specifies the scale of the fields themselves.
+        let list = stated
+            && self
+                .get(1)
+                .is_some_and(|w| w.alt.has(|r| matches!(r, TargetList)))
+            && self
+                .unit_after(2)
+                .is_some_and(|s| self.starts_with_duration(s));
+        if stated && !list {
             let numerator = integer(
                 i64::from(hour)
                     .saturating_mul(3600)
@@ -596,6 +605,7 @@ impl Reader<'_> {
                     && !previous.is_some_and(|w| {
                         w.token.text == "-" || w.alt.has(|p| matches!(p, RangeMiddle))
                     })
+                || list
                 || start_duration);
         if open
             && let Some([middle @ .., ask, _, end]) = self.words.get(self.at..)

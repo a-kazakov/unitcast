@@ -45,6 +45,7 @@ tomorrow + 25:00	Dudeka 30, 2026 + 25 zorklets
 10 bloops at 5:30/bloop	10 bloops × ((5 zorklets + 30 zorklings)/bloop)
 5:30 / 2	(5 zorks + 30 zorklets) ÷ 2
 1:30 zorks	1.5 zorks
+1:30 zorks and zorklets	1 zork + 30 zorklets → zorks + zorklets
 5:30 zorks/blip	5.5 zorks/blip
 1:20 zorks	(4 ÷ 3) zorks
 30:30 zorks	30.5 zorks
