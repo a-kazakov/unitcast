@@ -213,3 +213,34 @@ fn an_adjustment_to_a_date_belongs_to_the_endpoint() {
     let answer = reader.answer("time until tomorrow + 2 hours", &r);
     assert_eq!(answer.answers.first().map(|a| a.text.as_str()), Some("6 h"));
 }
+
+#[test]
+fn a_clock_adjusting_a_countdown_measures_elapsed_time() {
+    let reader = support::engine(&["en"], "en");
+    let mut r = support::request("en");
+    r.now = "2026-12-29T04:00:00Z".parse().unwrap();
+    for place in ["Tokyo time", "in Tokyo time"] {
+        for (sign, expected) in [("+", "150 min"), ("-", "90 min")] {
+            for duration in ["0:30", "30 min"] {
+                let text = format!("time until 3 pm {place} {sign} {duration}");
+                let answer = reader.answer(&text, &r);
+                assert_eq!(
+                    answer.answers.first().map(|a| a.text.as_str()),
+                    Some(expected),
+                    "{text}: {:?}",
+                    answer.error
+                );
+                let printed = answer.parsed.unwrap().text;
+                assert_eq!(
+                    reader
+                        .answer(&printed, &r)
+                        .answers
+                        .first()
+                        .map(|a| a.text.as_str()),
+                    Some(expected),
+                    "{printed}"
+                );
+            }
+        }
+    }
+}
