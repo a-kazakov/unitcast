@@ -229,9 +229,7 @@ fn shared_engine_keeps_each_readers_row() {
 fn appended_targets_respect_the_last_number_and_conversion_words() {
     let e = engine(&["en"], "en");
     let r = request("en");
-    for text in ["(3 m)^2", "5:30 - 4:15", "23:59:59 - 0:00:01"] {
-        assert!(keys(&e, text, &r).is_empty(), "{text}");
-    }
+    assert!(keys(&e, "(3 m)^2", &r).is_empty());
     for (text, key, word) in [
         ("5 pm - 9 am", "hour", "h"),
         ("tomorrow at midnight - now", "hour", "h"),
@@ -256,4 +254,64 @@ fn appended_targets_respect_the_last_number_and_conversion_words() {
         e.answer("5 ft 3 in in cm", &r).parsed.unwrap().text,
         "5 feet + 3 inches → centimeters"
     );
+}
+
+#[test]
+fn a_target_after_a_call_can_convert_the_whole_sum() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (input, unit) in [
+        ("13 TeV - 2 * 6.5 TeV / log3(10)", "joule"),
+        ("$80 + 20% of $50 * sinh(1)", "EUR"),
+    ] {
+        let before = e.answer(input, &r);
+        let buttons = before.buttons.unwrap();
+        let word = buttons.iter().find(|entry| entry.key == unit);
+        assert!(word.is_some(), "{input} → {buttons:?}");
+        let edited = e.answer(&format!("{input} {}", word.unwrap().text), &r);
+        assert_eq!(edited.answers[0].key.as_deref(), Some(unit));
+        assert!(
+            edited
+                .parsed
+                .unwrap()
+                .text
+                .starts_with(&format!("{} → ", before.parsed.unwrap().text))
+        );
+    }
+    // A unit that completes a valid term still belongs to that term.
+    let sum = e.answer("3 m + sqrt(9) ft", &r);
+    assert_eq!(sum.parsed.unwrap().text, "3 meters + sqrt(9) feet");
+}
+
+#[test]
+fn additional_targets_preserve_the_expression_and_displayed_amount() {
+    for (languages, format, text, required) in [
+        (&["en"][..], "en", "5:30 - 4:15", "hour"),
+        (&["en"][..], "en", "23:59:59 - 0:00:01", "minute"),
+        // In these bilingual rows the letter after the amount can also be an article.
+        (&["en", "af"][..], "en", "12v * 2a", "watt"),
+        (&["af", "en"][..], "en", "5a", "milliampere"),
+        (&["es"][..], "es", "5 kilos y medio", "pound"),
+    ] {
+        let e = engine(languages, "en");
+        let r = request(format);
+        let before = e.answer(text, &r);
+        let line = before.parsed.unwrap().text;
+        let row = before.buttons.unwrap();
+        assert!(row.iter().any(|b| b.key == required), "{text}: {row:?}");
+        for button in row {
+            let query = format!("{text} {}", button.text);
+            let edited = e.answer(&query, &r);
+            let new_line = edited.parsed.unwrap().text;
+            assert!(
+                new_line.starts_with(&format!("{line} → ")),
+                "{query}: {new_line}"
+            );
+            let main = &edited.answers[0];
+            assert_eq!(main.key.as_ref(), Some(&button.key), "{query}");
+            if let Some(shown) = before.answers.iter().find(|a| a.key == main.key) {
+                assert_eq!(main.number, shown.number, "{query}");
+            }
+        }
+    }
 }

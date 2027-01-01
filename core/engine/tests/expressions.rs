@@ -1,0 +1,54 @@
+#![forbid(unsafe_code)]
+mod support;
+use support::{engine, request};
+
+fn answers(rows: &[(&str, &str, &str)]) {
+    let mut failures = Vec::new();
+    for &(language, query, expected) in rows {
+        let response = engine(&[language], "en").answer(query, &request("en"));
+        let answer = response.answers.first().map(|a| a.text.as_str());
+        if answer != Some(expected) {
+            let parsed = response.parsed.map(|p| p.text);
+            failures.push(format!(
+                "{language} {query} => {parsed:?} {answer:?} {:?}, wanted {expected}",
+                response.error
+            ));
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+#[test]
+fn source_and_target_without_an_amount_convert_one() {
+    answers(&[
+        ("en", "from euros to yen", "173.59 JPY"),
+        ("es", "de euros a yenes", "173.59 JPY"),
+    ]);
+}
+
+#[test]
+fn local_radix_names_work_as_targets() {
+    answers(&[
+        ("de", "255 in hex", "ff"),
+        ("ja", "255を16進数に", "ff"),
+        ("ko", "255를 16진수로", "ff"),
+    ]);
+}
+
+#[test]
+fn a_price_can_precede_or_follow_its_unit() {
+    answers(&[
+        ("ja", "時給1200円で6時間", "7,200.00 JPY"),
+        ("ja", "1日800バーツで5日", "4,000.00 THB"),
+        ("ko", "하루 800바트 5일", "4,000.00 THB"),
+        ("es", "300 g a 12 € el kilo", "3.60 EUR"),
+    ]);
+}
+
+#[test]
+fn a_function_can_follow_its_arguments() {
+    answers(&[
+        ("ko", "7, 8, 12의 평균", "9"),
+        ("ja", "7, 8, 12の平均", "9"),
+    ]);
+}
