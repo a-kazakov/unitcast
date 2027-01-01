@@ -32,7 +32,6 @@ pub(crate) struct Reader<'a> {
     pub grouped: usize,
     pub as_exponent: bool,
     pub range_start: bool,
-    pub elapsed: bool,
     probing_rate: bool,
     pub alternate_scope: Option<usize>,
     group_target: Option<usize>,
@@ -52,7 +51,6 @@ impl<'a> Reader<'a> {
             grouped: 0,
             as_exponent: false,
             range_start: false,
-            elapsed: false,
             probing_rate: false,
             alternate_scope: None,
             group_target: None,
@@ -121,30 +119,6 @@ impl<'a> Reader<'a> {
                 .is_err_and(|e| e.reason == Reason::TooComplex)
         {
             return first;
-        }
-        // A colon can also express a duration wherever a time of day
-        // makes the expression invalid. Try that reading once.
-        if self.words.iter().any(|w| w.token.text == ":")
-            && !self.words.windows(3).enumerate().any(|(at, words)| {
-                matches!(words, [n, hour, colon] if n.token.value().is_some() && hour.token.value().is_some() && colon.token.text == ":")
-                    && !at.checked_sub(1).and_then(|i| self.words.get(i))
-                        .and_then(|w| w.alt.unit)
-                        .and_then(|i| self.parser.data.spellings.get(i))
-                        .is_some_and(|u| u.written_before && self.starts_with_duration(u))
-            })
-            && !self.words.iter().any(|w| {
-                w.alt.shifted
-                    || w.alt
-                        .roles()
-                        .any(|p| matches!(p, (ClockPrefix | ClockSuffix, Some(1..12))))
-            })
-        {
-            let mut other = Self::new(self.parser, self.query, self.words.clone());
-            other.elapsed = true;
-            if let Ok(result) = other.read_sentence() {
-                self.literal_units = other.literal_units;
-                return Ok(result);
-            }
         }
         // When ordinary precedence fails, let one relation take a
         // complete sum or read an implicit factor as a list argument.
