@@ -1,0 +1,109 @@
+[
+  {
+    "text": "1 milde kaç km var",
+    "active": [
+      "tr"
+    ],
+    "format": "tr",
+    "zone": "Europe/Berlin",
+    "now": "2026-12-30T18:00:00Z"
+  },
+  {
+    "buttons": [],
+    "parsed": {
+      "text": "1 mile → kilometers",
+      "segments": [
+        {
+          "printed": {
+            "start": 0,
+            "end": 1
+          },
+          "source": {
+            "start": 0,
+            "end": 1
+          }
+        },
+        {
+          "printed": {
+            "start": 2,
+            "end": 6
+          },
+          "source": {
+            "start": 2,
+            "end": 5
+          }
+        },
+        {
+          "printed": {
+            "start": 9,
+            "end": 19
+          },
+          "source": {
+            "start": 12,
+            "end": 14
+          }
+        }
+      ]
+    },
+    "menus": [],
+    "uses_rates": false,
+    "rates_date": "2026-12-29",
+    "many_targets": false,
+    "units": [
+      "mile",
+      "kilometer"
+    ],
+    "languages": [
+      "tr"
+    ],
+    "answers": [
+      {
+        "kind": "Quantity",
+        "number": "1,61",
+        "unit": "km",
+        "key": "kilometer",
+        "units": [
+          "kilometer"
+        ],
+        "numbers": [
+          {
+            "start": 0,
+            "end": 4
+          }
+        ],
+        "text": "1,61 km",
+        "label": "1,61 km",
+        "rounded_at": 0,
+        "exact": null,
+        "copies": [
+          {
+            "way": "Number",
+            "text": "1,61",
+            "shown": "1,61",
+            "digits": 0
+          },
+          {
+            "way": "WithUnits",
+            "text": "1,61 km",
+            "shown": "1,61 km",
+            "digits": 0
+          }
+        ],
+        "precise": [
+          {
+            "way": "Precise",
+            "text": "1,609344",
+            "shown": "1,609344",
+            "digits": 7
+          }
+        ],
+        "may_be_precise": true,
+        "has_copy_ways": true
+      }
+    ],
+    "readings": [],
+    "history": "1 milde kaç km var\t1,61 km",
+    "scores": "1.0\t1798653600000\tmile\n1.0\t1798653600000\tkilometer",
+    "language_scores": "1.0\t1798653600000\ttr"
+  }
+]
