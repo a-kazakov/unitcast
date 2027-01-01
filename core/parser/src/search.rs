@@ -83,7 +83,7 @@ impl Analysis<'_> {
             && let Some(inner) = rest.get(..end)
         {
             let sentence = self.parser.prepare(q, inner, false)?;
-            let original = self.parser.search(q, &sentence, self.large)?;
+            let original = self.resolve_phrases(q, inner, &sentence)?;
             if !left.same_meaning(&original.tree) {
                 return Err(ParseError {
                     span: open.span.union(close.span),
@@ -93,16 +93,9 @@ impl Analysis<'_> {
         }
         Ok(parsed)
     }
-    fn resolve(&self, q: &Query) -> Result<Parsed> {
-        let Self {
-            parser,
-            tokens,
-            split,
-            sentence,
-            large,
-            ..
-        } = self;
-        let large = *large;
+    fn resolve_phrases(&self, q: &Query, split: &[Token], sentence: &Sentence) -> Result<Parsed> {
+        let parser = self.parser;
+        let large = self.large;
         let first = parser.search(q, sentence, large);
         if first.is_err()
             && (sentence.terms.len() < split.len() || sentence.compound)
@@ -125,6 +118,14 @@ impl Analysis<'_> {
             }
             return Ok(parsed);
         }
+        first
+    }
+
+    fn resolve(&self, q: &Query) -> Result<Parsed> {
+        let tokens = &self.tokens;
+        let sentence = &self.sentence;
+        let large = self.large;
+        let first = self.resolve_phrases(q, &self.split, sentence);
         first.map_err(|mut e| {
             if e.reason == Reason::TooComplex {
                 return large;
