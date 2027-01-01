@@ -42,7 +42,12 @@ between: antara
 and: dan, lebih, lewat
 until: sampai, hingga, sampai dengan, s/d, sd, s.d., lagi hingga, lagi sampai, lagi menuju, sebelum, menuju
 until-after: -
-fraction-format: -
+out-of: -
+share: berapa persen, berapa persenkah
+share-of: berapa persen dari
+share-after: -
+percent-change: perubahan persentase, persentase perubahan, persentase kenaikan, persentase penurunan
+rate: kurs, nilai tukar, kurs hari ini, harga
 base: basis
 radix 16: heksadesimal, heksa
 radix 2: biner
@@ -138,6 +143,8 @@ function min: nilai terkecil dari, terkecil, minimum
 function max: nilai terbesar dari, terbesar, maksimum
 function factorial: faktorial dari, faktorial
 function-after average: -
+function lcm: kelipatan persekutuan terkecil dari, kelipatan persekutuan terkecil, KPK dari, KPK
+function gcd: faktor persekutuan terbesar dari, faktor persekutuan terbesar, FPB dari, FPB
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktorial

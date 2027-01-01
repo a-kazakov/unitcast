@@ -42,7 +42,12 @@ between: -
 and: და
 until: _დან, _იდან, -დან, -იდან
 until-after: _მდე, -მდე, მდე, _ამდე, -ამდე
-fraction-format: -
+out-of: -
+share: რამდენი პროცენტია, რამდენი პროცენტი
+share-of: -
+share-after: რამდენი პროცენტია, რამდენი პროცენტი, _ის რამდენი პროცენტია, -ის რამდენი პროცენტია
+percent-change: პროცენტული ცვლილება
+rate: გაცვლითი კურსი, კურსი, ვალუტის კურსი, გაცვლის კურსი
 base: ფუძე, ფუძით
 radix 16: თექვსმეტობითი, თექვსმეტობით სისტემაში, თექვსმეტობითში
 radix 2: ორობითი, ორობით სისტემაში, ორობითში
@@ -193,6 +198,8 @@ function min: მინიმუმი
 function max: მაქსიმუმი
 function factorial: ფაქტორიალი
 function-after average: -
+function lcm: უმცირესი საერთო ჯერადი
+function gcd: უდიდესი საერთო გამყოფი
 function-after sqrt: კვადრატული ფესვი, ფესვი
 function-after cbrt: კუბური ფესვი
 function-after factorial: ფაქტორიალი

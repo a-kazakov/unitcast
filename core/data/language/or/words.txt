@@ -43,7 +43,12 @@ between: -
 and: ଏବଂ, ଓ, ଆଉ, ଆଣ୍ଡ
 until: _ରୁ, ରୁ, ଠାରୁ, _ଠାରୁ, ଠୁ, _ଠୁ, ପର୍ଯ୍ୟନ୍ତ, ଯାଏଁ, ଯାଏ
 until-after: ପର୍ଯ୍ୟନ୍ତ, ଯାଏଁ, ଯାଏ
-fraction-format: -
+out-of: -
+share: କେତେ ପ୍ରତିଶତ
+share-of: -
+share-after: ର କେତେ ପ୍ରତିଶତ, _ର କେତେ ପ୍ରତିଶତ
+percent-change: ପ୍ରତିଶତ ପରିବର୍ତ୍ତନ
+rate: ବିନିମୟ ହାର, ରେଟ୍
 base: ଆଧାର
 radix 16: ହେକ୍ସାଡେସିମାଲ୍, ହେକ୍ସାଡେସିମାଲ, ହେକ୍ସ
 radix 2: ବାଇନାରୀ, ଦ୍ୱିଆଧାରୀ
@@ -284,6 +289,8 @@ function min: ସର୍ବନିମ୍ନ
 function max: ସର୍ବାଧିକ, ସର୍ବୋଚ୍ଚ
 function factorial: ଫ୍ୟାକ୍ଟୋରିଆଲ୍, ଫ୍ୟାକ୍ଟୋରିଆଲ
 function-after average: -
+function lcm: ଲଘିଷ୍ଠ ସାଧାରଣ ଗୁଣିତକ
+function gcd: ଗରିଷ୍ଠ ସାଧାରଣ ଗୁଣନୀୟକ
 function-after sqrt: ର ବର୍ଗମୂଳ, _ର ବର୍ଗମୂଳ, ର ବର୍ଗ ମୂଳ, _ର ବର୍ଗ ମୂଳ, ବର୍ଗମୂଳ
 function-after cbrt: ର ଘନମୂଳ, _ର ଘନମୂଳ, ଘନମୂଳ
 function-after factorial: ର ଫ୍ୟାକ୍ଟୋରିଆଲ, _ର ଫ୍ୟାକ୍ଟୋରିଆଲ, ଫ୍ୟାକ୍ଟୋରିଆଲ, ର ଫ୍ୟାକ୍ଟୋରିଆଲ୍, _ର ଫ୍ୟାକ୍ଟୋରିଆଲ୍, ଫ୍ୟାକ୍ଟୋରିଆଲ୍

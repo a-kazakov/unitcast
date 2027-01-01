@@ -42,7 +42,12 @@ between: medzi
 and: a, i, aj, a tiež
 until: do, až do, zostáva do, zostava do, ostáva do, je do
 until-after: -
-fraction-format: -
+out-of: -
+share: koľko percent je, koľko percent tvorí, koľko percent
+share-of: koľko percent z, koľko percent zo
+share-after: -
+percent-change: percentuálna zmena, zmena v percentách, percentuálny nárast, percentuálny pokles
+rate: kurz, výmenný kurz, menový kurz, aktuálny kurz, kurz dnes
 base: základ, so základom, v sústave
 radix 16: šestnástkovo, šestnástkový, šestnástkové, šestnástkovej sústave, hexadecimálne, hexadecimálny
 radix 2: dvojkovo, dvojkový, dvojkové, dvojkovej sústave, binárne, binárny
@@ -190,6 +195,8 @@ function min: minimum z, minimum
 function max: maximum z, maximum
 function factorial: faktoriál z, faktoriál čísla
 function-after average: -
+function lcm: najmenší spoločný násobok, NSN
+function gcd: najväčší spoločný deliteľ, NSD
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktoriál

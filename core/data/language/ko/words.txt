@@ -44,7 +44,12 @@ between: -
 and: 와, 과, 하고, _와, _과, _하고
 until: 부터, 에서, _부터, _에서
 until-after: 까지, _까지
-fraction-format: -
+out-of: -
+share: 몇 퍼센트, 몇 프로, 몇%, 몇 %
+share-of: -
+share-after: 의 몇 퍼센트, 의 몇 프로, 의 몇%, 의 몇 %, _의 몇 퍼센트, _의 몇 프로, _의 몇 %
+percent-change: 변화율, 증감률, 증가율, 변동률
+rate: 환율, 시세, 오늘 환율, 현재 환율
 base: 진법, 밑
 radix 16: 16진수, 십육진수, 16진법
 radix 2: 2진수, 이진수, 2진법
@@ -146,6 +151,8 @@ function min: 최솟값, 최소값
 function max: 최댓값, 최대값
 function factorial: 팩토리얼, 계승
 function-after average: 의 평균, _의 평균
+function lcm: 최소공배수, 최소 공배수
+function gcd: 최대공약수, 최대 공약수
 function-after sqrt: 의 제곱근, _의 제곱근, 제곱근
 function-after cbrt: 의 세제곱근, _의 세제곱근, 세제곱근
 function-after factorial: 팩토리얼, 계승, 의 팩토리얼, _의 팩토리얼, 의 계승, _의 계승

@@ -42,7 +42,12 @@ between: በ_, መካከል
 and: እና, ና, ከ_, ከ, _ና, እና_
 until: እስከ, እስከ_
 until-after: -
-fraction-format: -
+out-of: -
+share: ስንት በመቶ ነው, ስንት በመቶ
+share-of: -
+share-after: -
+percent-change: የመቶኛ ለውጥ
+rate: የምንዛሪ ተመን, ምንዛሪ ተመን, የምንዛሬ ተመን, ምንዛሬ
 base: ቤዝ
 radix 16: ሄክሳዴሲማል
 radix 2: ባይናሪ
@@ -152,6 +157,8 @@ function min: ትንሹ
 function max: ትልቁ
 function factorial: ፋክቶሪያል
 function-after average: -
+function lcm: ትንሹ የጋራ ብዜት
+function gcd: ትልቁ የጋራ አካፋይ
 function-after sqrt: ካሬ ሥር, ስኩዌር ሩት, ዳግም ዘር, ካሬ ስር
 function-after cbrt: ኩብ ሥር, ኩብ ሩት, ሳልስ ዘር, ኩብ ስር
 function-after factorial: ፋክቶሪያል

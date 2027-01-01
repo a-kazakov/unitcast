@@ -42,7 +42,12 @@ between: -
 and: আৰু, ও
 until: পৰা, _ৰ পৰা, ৰ পৰা
 until-after: লৈ, পৰ্যন্ত, লৈকে, _লৈ, _লৈকে
-fraction-format: -
+out-of: -
+share: কিমান শতাংশ
+share-of: -
+share-after: ৰ কিমান শতাংশ, _ৰ কিমান শতাংশ
+percent-change: শতাংশ পৰিৱৰ্তন, শতকৰা পৰিৱৰ্তন
+rate: বিনিময় হাৰ, বিনিময়ৰ হাৰ, _ৰ বিনিময় হাৰ, ৰ বিনিময় হাৰ
 base: ভিত্তি
 radix 16: হেক্সাডেচিমেল, ষোড়শিক
 radix 2: বাইনাৰী, দ্বৈত
@@ -272,6 +277,8 @@ function min: সৰ্বনিম্ন
 function max: সৰ্বোচ্চ
 function factorial: ফেক্টৰিয়েল, ক্ৰমগুণিত
 function-after average: -
+function lcm: লঘিষ্ঠ সাধাৰণ গুণিতক
+function gcd: গৰিষ্ঠ সাধাৰণ উৎপাদক
 function-after sqrt: _ৰ বৰ্গমূল, ৰ বৰ্গমূল, -ৰ বৰ্গমূল, বৰ্গমূল
 function-after cbrt: _ৰ ঘনমূল, ৰ ঘনমূল, -ৰ ঘনমূল, ঘনমূল
 function-after factorial: _ৰ ফেক্টৰিয়েল, ফেক্টৰিয়েল, _ৰ ক্ৰমগুণিত, ক্ৰমগুণিত

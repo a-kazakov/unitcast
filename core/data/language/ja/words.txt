@@ -45,7 +45,12 @@ between: -
 and: と
 until: から, 〜, ～
 until-after: まで, まであと, まで残り
-fraction-format: -
+out-of: -
+share: 何パーセント, 何％, 何%
+share-of: -
+share-after: の何パーセント, の何％, の何%, の何割合
+percent-change: 変化率, 増減率, 増加率
+rate: 為替レート, レート, 為替, 相場, の為替レート, のレート, 今日のレート
 base: 基数
 radix 16: 16進数, 十六進数, 16進
 radix 2: 2進数, 二進数, 2進
@@ -121,6 +126,8 @@ function min: 最小値, 最小
 function max: 最大値, 最大
 function factorial: 階乗
 function-after average: の平均
+function lcm: 最小公倍数
+function gcd: 最大公約数
 function-after sqrt: の平方根, 平方根
 function-after cbrt: の立方根, 立方根
 function-after factorial: の階乗, 階乗

@@ -42,7 +42,12 @@ between: milli, á milli
 and: og
 until: til, til og með, fram að, fram til, þangað til, þar til, í, i
 until-after: -
-fraction-format: -
+out-of: -
+share: hversu mörg prósent eru, hversu mörg prósent er, hversu mörg prósent, hvað eru mörg prósent
+share-of: hversu mörg prósent af
+share-after: -
+percent-change: prósentubreyting, prósentuleg breyting, breyting í prósentum
+rate: gengi, gengið, gengi á
 base: grunntala, grunntölu, í grunntölu
 radix 16: sextánda kerfi, sextándakerfi, sextándakerfið, hexadesimal
 radix 2: tvíundakerfi, tvíundakerfið, tvíunda, tvíundatölu, tvíundatala
@@ -189,6 +194,8 @@ function min: lágmark af, minnsta af, lággildi
 function max: hámark af, stærsta af, hágildi
 function factorial: aðfeldi af, aðfeldi, hrópmerkt
 function-after average: -
+function lcm: minnsta samfeldi
+function gcd: stærsti samdeilir, stærsti samnefnari
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: hrópmerkt

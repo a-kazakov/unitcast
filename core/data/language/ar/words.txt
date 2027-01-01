@@ -43,14 +43,19 @@ between: بين
 and: و, و_
 until: إلى, حتى, الى, لل_
 until-after: -
-fraction-format: كسر, ككسر
+out-of: -
+share: كم نسبة, ما نسبة, ما هي نسبة, كم بالمئة
+share-of: -
+share-after: -
+percent-change: نسبة التغير, نسبة التغيير, النسبة المئوية للتغير, نسبة الزيادة, نسبة النقصان
+rate: سعر الصرف, سعر صرف, سعر, اسعار, أسعار صرف
 base: الأساس, أساس, للأساس
 radix 16: سداسي عشري, ست عشري
 radix 2: ثنائي
 radix 8: ثماني
 radix 10: عشري
 roman: الأرقام الرومانية, أرقام رومانية, بالأرقام الرومانية, رقم روماني, ارقام رومانية, بالارقام الرومانية
-fraction: كسر, كسر عادي, كسر اعتيادي
+fraction: كسر, كسر عادي, كسر اعتيادي, ككسر
 decimal-mark: فاصلة
 # --- dates and times
 ordinal: -
@@ -115,6 +120,8 @@ function min: أصغر, الحد الأدنى
 function max: أكبر, الحد الأقصى
 function factorial: مضروب العدد, مضروب
 function-after average: -
+function lcm: المضاعف المشترك الأصغر
+function gcd: القاسم المشترك الأكبر
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: مضروب

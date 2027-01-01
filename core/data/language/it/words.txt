@@ -42,7 +42,12 @@ between: tra, fra, tra il, fra il, tra le, fra le, tra l', fra l'
 and: e, ed, e il, e le, e l'
 until: a, al, alla, alle, all', fino a, fino al, fino alla, fino alle, fino all', sino a
 until-after: -
-fraction-format: -
+out-of: -
+share: che percentuale è, quale percentuale è, che percentuale, quale percentuale, quanto per cento è
+share-of: che percentuale di, quale percentuale di, quanto per cento di
+share-after: -
+percent-change: variazione percentuale, aumento percentuale, diminuzione percentuale, incremento percentuale
+rate: tasso di cambio, cambio, quotazione, tasso di cambio oggi, cambio oggi, cambio del, quotazione del
 base: base, in base
 radix 16: esadecimale
 radix 2: binario
@@ -115,6 +120,8 @@ function min: minimo di, minimo
 function max: massimo di, massimo
 function factorial: fattoriale di
 function-after average: -
+function lcm: minimo comune multiplo di, minimo comune multiplo, mcm di, mcm
+function gcd: massimo comune divisore di, massimo comun divisore di, massimo comun divisore, massimo comune divisore, mcd di, mcd
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: fattoriale

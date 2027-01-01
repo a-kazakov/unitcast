@@ -42,7 +42,12 @@ between: entre, entre les, entre el, entre l', hi ha entre, hi ha entre el, hi h
 and: i, i el, i les, i l', amb
 until: fins a, fins a les, fins al, fins a l', fins, a, a les, al, hi ha fins a, hi ha fins al, hi ha fins, falten fins a, falten fins al, falten fins, falten per a, falten per al, falten per
 until-after: -
-fraction-format: -
+out-of: -
+share: quin percentatge és, quin percentatge són, quin percentatge representa, quin percentatge, quin tant per cent és, quin tant per cent
+share-of: quin percentatge de, quin tant per cent de
+share-after: -
+percent-change: variació percentual, canvi percentual, augment percentual, disminució percentual
+rate: tipus de canvi, taxa de canvi, canvi, cotització, tipus de canvi del, cotització del, canvi del
 base: base, en base
 radix 16: hexadecimal
 radix 2: binari
@@ -134,6 +139,8 @@ function min: mínim de, mínim
 function max: màxim de, màxim
 function factorial: factorial de
 function-after average: -
+function lcm: mínim comú múltiple de, mínim comú múltiple, mcm de, mcm
+function gcd: màxim comú divisor de, màxim comú divisor, mcd de, mcd
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorial

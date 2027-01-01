@@ -42,7 +42,12 @@ between: -
 and: és, meg
 until: órától, -tól, -től, _tól, _től
 until-after: -ig, _ig
-fraction-format: -
+out-of: -
+share: hány százalék, hány százaléka
+share-of: -
+share-after: hány százaléka
+percent-change: százalékos változás, százalékos növekedés, százalékos csökkenés
+rate: árfolyam, árfolyama, árfolyamok, mai árfolyam, _árfolyam
 base: számrendszer
 radix 16: tizenhatos számrendszerben, tizenhatos, hexadecimális, hexadecimálisan, hexában
 radix 2: kettes számrendszerben, kettes, bináris, binárisan
@@ -148,6 +153,8 @@ function min: minimum
 function max: maximum
 function factorial: faktoriális
 function-after average: -
+function lcm: legkisebb közös többszörös, lkkt
+function gcd: legnagyobb közös osztó, lnko
 function-after sqrt: négyzetgyöke, gyöke, négyzetgyökét
 function-after cbrt: köbgyöke
 function-after factorial: faktoriálisa, faktoriális

@@ -42,7 +42,12 @@ between: între
 and: și, si, şi
 until: până la, până pe, până în, la, până, sunt până la, mai sunt până la, au mai rămas până la, au rămas până la, rămân până la, mai sunt până în
 until-after: -
-fraction-format: -
+out-of: -
+share: ce procent este, ce procent reprezintă, cât la sută este, cât la sută, ce procent
+share-of: ce procent din, cât la sută din
+share-after: -
+percent-change: variație procentuală, modificare procentuală, creștere procentuală, scădere procentuală
+rate: curs valutar, curs, cursul, curs BNR, cursul valutar, curs de schimb
 base: baza, în baza
 radix 16: hexazecimal, hexadecimal
 radix 2: binar
@@ -117,6 +122,8 @@ function min: minimul dintre, minim
 function max: maximul dintre, maxim
 function factorial: factorial de, factorial din
 function-after average: -
+function lcm: cel mai mic multiplu comun, cmmmc
+function gcd: cel mai mare divizor comun, cmmdc
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorial

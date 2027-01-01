@@ -42,7 +42,12 @@ between: između
 and: i, a
 until: do
 until-after: -
-fraction-format: -
+out-of: -
+share: koliko posto je, koliko posto iznosi, koliko posto, koji postotak je
+share-of: koliko posto od, koji postotak od
+share-after: -
+percent-change: postotna promjena, promjena u postocima, postotni rast, postotni pad
+rate: tečaj, devizni tečaj, tečajna lista, kurs, valutni tečaj
 base: baza, u bazi, po bazi
 radix 16: heksadecimalno, heksadecimalni, heksadecimalna
 radix 2: binarno, binarni, binarna
@@ -200,6 +205,8 @@ function min: minimum od, minimum, najmanji od
 function max: maksimum od, maksimum, najveći od
 function factorial: faktorijel od, faktorijela od
 function-after average: -
+function lcm: najmanji zajednički višekratnik, NZV
+function gcd: najveći zajednički djelitelj, NZD
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktorijel, faktorijela

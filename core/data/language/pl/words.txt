@@ -42,7 +42,12 @@ between: między, pomiędzy
 and: i, a, oraz
 until: do
 until-after: -
-fraction-format: -
+out-of: -
+share: ile procent to, ile procent stanowi, ile procent, jaki procent to, jaki procent stanowi
+share-of: ile procent z, jaki procent z, ile procent od, to ile procent z, to ile procent od
+share-after: -
+percent-change: zmiana procentowa, procentowa zmiana, wzrost procentowy, spadek procentowy, zmiana w procentach
+rate: kurs, kurs walut, kurs wymiany, aktualny kurs, kurs dzisiaj, notowania
 base: podstawa, o podstawie, przy podstawie, w systemie
 radix 16: szesnastkowo, szesnastkowy, szesnastkowym, szesnastkowego, heksadecymalnie
 radix 2: dwójkowo, dwójkowy, dwójkowym, dwójkowego, binarnie, binarny, binarnym
@@ -183,6 +188,8 @@ function min: minimum z
 function max: maksimum z, maksimum
 function factorial: silnia z
 function-after average: -
+function lcm: najmniejsza wspólna wielokrotność, NWW
+function gcd: największy wspólny dzielnik, NWD
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: silnia

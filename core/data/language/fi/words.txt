@@ -42,7 +42,12 @@ between: -
 and: ja, sekä
 until: :sta, :stä, jäljellä
 until-after: asti, saakka
-fraction-format: -
+out-of: -
+share: montako prosenttia on, kuinka monta prosenttia on, montako prosenttia, kuinka monta prosenttia
+share-of: on montako prosenttia, on kuinka monta prosenttia
+share-after: -
+percent-change: prosentuaalinen muutos, muutosprosentti, muutos prosentteina
+rate: kurssi, valuuttakurssi, vaihtokurssi, kurssi tänään
 base: kantaluku
 radix 16: heksadesimaalina, heksadesimaali, heksana, heksaksi, heksalukuna, heksadesimaalilukuna
 radix 2: binäärinä, binääri, binääriksi, binäärilukuna
@@ -171,6 +176,8 @@ function min: minimi, pienin
 function max: maksimi, suurin
 function factorial: kertoma luvusta
 function-after average: -
+function lcm: pienin yhteinen jaettava, pyj
+function gcd: suurin yhteinen tekijä, syt
 function-after sqrt: neliöjuuri
 function-after cbrt: kuutiojuuri
 function-after factorial: kertoma

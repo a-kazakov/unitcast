@@ -43,7 +43,12 @@ between: -
 and: eta
 until: _etatik, _tatik, _tik, _etik, -etatik, -tik
 until-after: arte, _etara, _tara, _ra, -etara, -ra
-fraction-format: -
+out-of: -
+share: -
+share-of: -
+share-after: zer ehuneko da, zer ehuneko
+percent-change: ehuneko aldaketa, aldaketa ehunekotan
+rate: kanbio-tasa, truke-tasa, kanbio tasa, _raren kanbio tasa, _aren kanbio tasa, _raren kanbio-tasa, _aren kanbio-tasa
 base: oinarria
 radix 16: hamaseitar, hexadezimal
 radix 2: bitar
@@ -248,6 +253,8 @@ function min: minimoa, txikiena
 function max: maximoa, handiena
 function factorial: faktoriala
 function-after average: -
+function lcm: multiplo komun txikiena
+function gcd: zatitzaile komun handiena
 function-after sqrt: erro karratua, erroa, erro karratu
 function-after cbrt: erro kubikoa, erro kubiko
 function-after factorial: faktoriala, faktorial

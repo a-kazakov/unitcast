@@ -42,14 +42,19 @@ between: between, time between
 and: and
 until: until, till, time until, time till, time left until, time left till, time to, how long until, how long till, how long is it until
 until-after: -
-fraction-format: fraction, as a fraction, as fraction
+out-of: out of
+share: what percent is, what percentage is, what percent, what percentage
+share-of: what percent of, what percentage of, what is the percentage of
+share-after: -
+percent-change: percent change, percentage change, percent increase, percentage increase, percent decrease, percentage decrease, change in percent
+rate: rate, exchange rate, rate today, exchange rate today, today's rate, today's exchange rate, current rate, current exchange rate
 base: base
 radix 16: hex, hexadecimal
 radix 2: binary
 radix 8: octal
 radix 10: decimal, decimal number, arabic numerals, numbers
 roman: Roman numerals, Roman numeral, Roman
-fraction: fraction, simple fraction, common fraction
+fraction: fraction, simple fraction, common fraction, as a fraction, as fraction
 decimal-mark: point
 # --- dates and times
 ordinal: st, nd, rd, th
@@ -109,6 +114,8 @@ function min: minimum of, min of
 function max: maximum of, max of
 function factorial: factorial of
 function-after average: -
+function lcm: lcm of, least common multiple of, least common multiple, lowest common multiple of, lowest common multiple
+function gcd: gcd of, greatest common divisor of, greatest common divisor, greatest common factor of, greatest common factor, gcf of, gcf
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorial

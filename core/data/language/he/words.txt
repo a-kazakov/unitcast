@@ -42,7 +42,12 @@ between: בין, בין ה_
 and: ו_, ו-, ועוד, לבין, ו
 until: עד, עד ה_, נשארו עד, נותרו עד, נשאר עד, נותר עד
 until-after: -
-fraction-format: -
+out-of: -
+share: כמה אחוז זה, כמה אחוזים זה, כמה אחוז הם, כמה אחוזים הם, כמה אחוז, כמה אחוזים, איזה אחוז
+share-of: -
+share-after: -
+percent-change: שינוי באחוזים, אחוז שינוי, אחוז השינוי
+rate: שער חליפין, שער, שער החליפין של, שער ה_, שער היציג
 base: בסיס, בבסיס, לבסיס
 radix 16: הקסדצימלי, הקסדצימלית, הקס
 radix 2: בינארי, בינרי, בינארית
@@ -207,6 +212,8 @@ function min: מינימום של, מינימום
 function max: מקסימום של, מקסימום
 function factorial: עצרת של
 function-after average: -
+function lcm: הכפולה המשותפת המינימלית של, כפולה משותפת מינימלית
+function gcd: המחלק המשותף המקסימלי של, מחלק משותף מקסימלי
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: עצרת

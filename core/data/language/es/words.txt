@@ -42,14 +42,19 @@ between: entre, entre las, entre el
 and: y, con, e, y el, y las
 until: hasta, a, hasta las, hasta el, a las, al
 until-after: -
-fraction-format: fracción, como fracción, como una fracción
+out-of: -
+share: qué porcentaje es, qué porcentaje son, qué porcentaje representa, qué porcentaje, que porcentaje es, que porcentaje, qué tanto por ciento es
+share-of: qué porcentaje de, que porcentaje de, qué tanto por ciento de
+share-after: -
+percent-change: variación porcentual, cambio porcentual, aumento porcentual, disminución porcentual, incremento porcentual
+rate: tipo de cambio, tasa de cambio, cotización, cambio, tipo de cambio hoy, cotización del, tipo de cambio del, precio del
 base: base, en base
 radix 16: hexadecimal
 radix 2: binario
 radix 8: octal
 radix 10: decimal
 roman: números romanos, número romano, numeros romanos, numeración romana
-fraction: fracción, forma de fracción, fraccion
+fraction: fracción, forma de fracción, fraccion, como fracción, como una fracción
 decimal-mark: coma, punto
 # --- dates and times
 ordinal: º, o, ro
@@ -112,6 +117,8 @@ function min: mínimo de, mínimo
 function max: máximo de, máximo
 function factorial: factorial de
 function-after average: -
+function lcm: mínimo común múltiplo de, mínimo común múltiplo, minimo comun multiplo de, mcm de, mcm
+function gcd: máximo común divisor de, máximo común divisor, maximo comun divisor de, mcd de, mcd
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorial

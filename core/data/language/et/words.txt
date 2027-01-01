@@ -42,7 +42,12 @@ between: -
 and: ja, ning
 until: kuni, -st, _st, -st kuni, _st kuni
 until-after: _ni, -ni
-fraction-format: -
+out-of: -
+share: mitu protsenti on, mitu protsenti
+share-of: on mitu protsenti
+share-after: mitu protsenti moodustab
+percent-change: protsentuaalne muutus, muutus protsentides
+rate: kurss, vahetuskurss, valuutakurss
 base: arvusüsteem, alusel, süsteemis
 radix 16: kuueteistkümnendsüsteemis, kuueteistkümnendsüsteem, kuueteistkümnendkujul
 radix 2: kahendsüsteemis, kahendsüsteem, kahendkujul, binaarselt
@@ -215,6 +220,8 @@ function min: miinimum
 function max: maksimum
 function factorial: faktoriaal
 function-after average: -
+function lcm: vähim ühiskordne, VÜK
+function gcd: suurim ühistegur, SÜT
 function-after sqrt: ruutjuur
 function-after cbrt: kuupjuur
 function-after factorial: faktoriaal

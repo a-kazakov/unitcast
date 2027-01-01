@@ -42,7 +42,12 @@ between: zwischen
 and: und
 until: bis, bis zum
 until-after: -
-fraction-format: -
+out-of: -
+share: wie viel Prozent sind, wie viel Prozent ist, wieviel Prozent sind, wie viel Prozent, wieviel Prozent
+share-of: wie viel Prozent von, wieviel Prozent von, wie viel Prozent vom
+share-after: -
+percent-change: prozentuale Änderung, prozentuale Veränderung, Änderung in Prozent, prozentuale Steigerung, prozentualer Anstieg, prozentuale Zunahme, prozentuale Abnahme
+rate: Kurs, Wechselkurs, Währungskurs, aktueller Kurs, aktueller Wechselkurs, Kurs heute, Wechselkurs heute, _kurs
 base: Basis, zur Basis
 radix 16: hexadezimal, hex
 radix 2: binär
@@ -126,6 +131,8 @@ function min: Minimum von
 function max: Maximum von
 function factorial: Fakultät von, Fakultät
 function-after average: -
+function lcm: kleinstes gemeinsames Vielfaches von, kleinstes gemeinsames Vielfaches, kgV von, kgV
+function gcd: größter gemeinsamer Teiler von, größter gemeinsamer Teiler, ggT von, ggT
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: Fakultät

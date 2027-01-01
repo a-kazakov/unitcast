@@ -42,7 +42,12 @@ between: -
 and: र, तथा, अनि
 until: देखि, _देखि, सम्म, _सम्म
 until-after: सम्म, _सम्म
-fraction-format: -
+out-of: -
+share: कति प्रतिशत, कति प्रतिशत हो
+share-of: -
+share-after: को कति प्रतिशत, _को कति प्रतिशत
+percent-change: प्रतिशत परिवर्तन
+rate: विनिमय दर, विनिमयदर, भाउ, रेट
 base: आधार
 radix 16: हेक्साडेसिमल, षोडशमलव
 radix 2: बाइनरी, द्विआधारी
@@ -184,6 +189,8 @@ function min: न्यूनतम
 function max: अधिकतम
 function factorial: फ्याक्टोरियल
 function-after average: -
+function lcm: लघुत्तम समापवर्त्य, ल.स.
+function gcd: महत्तम समापवर्तक, म.स.
 function-after sqrt: को वर्गमूल, _को वर्गमूल, वर्गमूल, को स्क्वायर रुट
 function-after cbrt: को घनमूल, _को घनमूल, घनमूल
 function-after factorial: को फ्याक्टोरियल, _को फ्याक्टोरियल, फ्याक्टोरियल

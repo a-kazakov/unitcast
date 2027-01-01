@@ -43,7 +43,12 @@ between: -
 and: மற்றும்
 until: முதல்
 until-after: வரை
-fraction-format: -
+out-of: -
+share: எத்தனை சதவீதம், எத்தனை சதவிகிதம்
+share-of: -
+share-after: இல் எத்தனை சதவீதம், _இல் எத்தனை சதவீதம்
+percent-change: சதவீத மாற்றம்
+rate: மாற்று விகிதம், நாணய மாற்று விகிதம், மதிப்பு
 base: அடிமானம்
 radix 16: பதினறும, ஹெக்ஸாடெசிமல்
 radix 2: இரும, பைனரி
@@ -232,6 +237,8 @@ function min: குறைந்தபட்சம்
 function max: அதிகபட்சம்
 function factorial: காரணீயம்
 function-after average: -
+function lcm: மீச்சிறு பொது மடங்கு, மீ.சி.ம.
+function gcd: மீப்பெரு பொது வகுத்தி, மீ.பொ.வ.
 function-after sqrt: இன் வர்க்கமூலம், _இன் வர்க்கமூலம், -இன் வர்க்கமூலம், இன் வர்க்க மூலம், _இன் வர்க்க மூலம், வர்க்கமூலம், வர்க்க மூலம்
 function-after cbrt: இன் கனமூலம், _இன் கனமூலம், -இன் கனமூலம், கனமூலம்
 function-after factorial: இன் காரணீயம், _இன் காரணீயம், காரணீயம்
