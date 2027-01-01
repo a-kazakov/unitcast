@@ -604,3 +604,15 @@ fn complete_answers_for_long_arithmetic_fit_a_phone_stack() {
         .join()
         .unwrap();
 }
+
+#[test]
+fn a_denominator_cannot_negate_the_next_amount() {
+    for language in ["sl", "hr", "bs", "sr"] {
+        let reader = engine(&[language], "en");
+        let r = request(language);
+        let adjacent = reader.answer("5 m/s 30", &r);
+        assert!(adjacent.error.is_some(), "{language}: {:?}", adjacent.parsed);
+        let discount = reader.answer("5 m/s - 10%", &r);
+        assert_eq!(discount.answers[0].text, "4.5 m/s", "{language}");
+    }
+}
