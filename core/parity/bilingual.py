@@ -3,6 +3,7 @@
 import gzip, json
 from pathlib import Path
 from case_alias import aliases
+from known import recorded_choice
 from menu_fixes import correction as menu_correction
 
 
@@ -69,12 +70,38 @@ def checked_target(req, expected, a, b):
     return expected == b or menu_correction(req, expected, b)
 
 
+def scale_or_unit(req, expected, old, new):
+    """The Azerbaijani word for a thousand also spells a time unit."""
+    if req["active"] != ["az", "en"] or "min" not in req["text"]:
+        return False
+    if (
+        not expected.get("answers")
+        or old.get("answers") == new.get("answers")
+        or not isinstance(expected.get("buttons"), list)
+    ):
+        return False
+    # The spelling is shared in this pair. Localized button labels can
+    # expand, but every key must remain in order. All values, units, copies,
+    # history and scores must match the same single-language query.
+    buttons = new.get("buttons")
+    if not isinstance(buttons, list) or not all(b["text"].strip() for b in buttons):
+        return False
+    if [b["key"] for b in buttons] != [b["key"] for b in expected["buttons"]]:
+        return False
+    result = dict(expected, languages=[], language_scores="", buttons=buttons)
+    return result == new if old.get("error") else recorded_choice(req, result, new)
+
+
 def correction(r, a, b):
     if set(r) != {"active", "text"} or len(r["active"]) != 2 or "en" not in r["active"]:
         return
     q = r["text"]
     expected = controls.get(q)
-    if not expected or not b.get("answers") or not a.get("answers"):
+    if not expected or not b.get("answers"):
+        return
+    if scale_or_unit(r, expected, a, b):
+        return "scale_or_unit"
+    if not a.get("answers"):
         return
     expected = dict(
         expected, languages=a["languages"], language_scores=a["language_scores"]

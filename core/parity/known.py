@@ -236,7 +236,21 @@ def recorded_choice(req, old, new):
     if not 0 <= span["start"] < span["end"] <= len(req["text"].encode("utf-16-le")) // 2:
         return False
     labels = {o["reading"]: o["name"] for o in menu["options"]}
-    if len(set(labels.values())) < 2 or labels.get(selected) != old["parsed"]["text"]:
+    line = old["parsed"]["text"]
+    name = labels.get(selected)
+    if len(set(labels.values())) < 2 or not name:
+        return False
+    # A scale or unit can label just the corresponding part of the line.
+    scale = re.fullmatch(r"~(.+)=\d+", selected)
+    if scale:
+        source = req["text"].encode("utf-16-le")
+        if source[2 * span["start"] : 2 * span["end"]] != scale[1].encode("utf-16-le"):
+            return False
+    unit = re.fullmatch(r"1\*(.+)\^1", selected)
+    if name != line and not (
+        scale and name in re.findall(r"\d[\d,.]*", line)
+        or unit and unit[1] in old["units"] and name in line.split()
+    ):
         return False
     key = f'{span["start"]}:{span["end"]}:{selected}:default'
     if key in old["readings"] or new["readings"].count(key) != 1:
@@ -249,5 +263,7 @@ def recorded_choice(req, old, new):
     predicted["history"] = "\t".join(old["history"].split("\t")[:2] + new["readings"])
     if selected.startswith("~") and selected not in old["units"]:
         predicted["units"] = old["units"] + [selected]
-        predicted["scores"] = old["scores"] + "\n1.0\t1798608960000\t" + selected
+        predicted["scores"] = "\n".join(
+            old["scores"].splitlines() + ["1.0\t1798608960000\t" + selected]
+        )
     return predicted == new
