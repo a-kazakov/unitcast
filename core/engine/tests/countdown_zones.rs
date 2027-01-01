@@ -57,3 +57,29 @@ fn a_countdown_uses_the_instant_after_resolving_a_gap_or_fold() {
         assert_eq!(answer.answers[0].text, expected, "{query}");
     }
 }
+
+#[test]
+fn the_supplied_instant_distinguishes_the_two_occurrences_of_a_local_hour() {
+    let engine = engine(&["en"], "en");
+    let mut request = request("en");
+    for (instant, seconds, remaining) in [
+        ("2027-11-07T08:15:00Z", "1825575300", "2.75 h"),
+        ("2027-11-07T09:15:00.789Z", "1825578900", "1.75 h"),
+    ] {
+        request.now = instant.parse().unwrap();
+        for (query, expected) in [
+            ("now in unix", seconds),
+            ("time until 3 am", remaining),
+            ("1:15 am in unix", "1825575300"),
+        ] {
+            let answer = engine.answer(query, &request);
+            assert_eq!(answer.answers[0].text, expected, "{instant}: {query}");
+            let printed = answer.parsed.unwrap().text;
+            assert_eq!(
+                engine.answer(&printed, &request).answers[0].text,
+                expected,
+                "{printed}"
+            );
+        }
+    }
+}
