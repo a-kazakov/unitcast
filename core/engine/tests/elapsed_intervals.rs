@@ -139,7 +139,10 @@ fn combining_breaks_preserves_a_finished_interval() {
     for (q, answer) in [
         ("2h + 0:30 + 0:30", "3 h"),
         ("1:30 + 30 min + 0:30", "2.5 h"),
-        ("9 am + 30 min + 0:30", "December 29, 2026, 10:00 am Pacific"),
+        (
+            "9 am + 30 min + 0:30",
+            "December 29, 2026, 10:00 am Pacific",
+        ),
     ] {
         check(&reader, &r, q, answer);
     }
