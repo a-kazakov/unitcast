@@ -8,7 +8,7 @@ use crate::{Engine, Rates, Request, language_codes, locale_of, render::Render, s
 use std::collections::BTreeSet;
 use std::sync::Arc;
 #[path = "pool.rs"]
-mod pool;
+pub mod pool;
 #[path = "sample.rs"]
 mod sample;
 use unitcast_catalog::Language;
