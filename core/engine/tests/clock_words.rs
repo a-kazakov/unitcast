@@ -83,6 +83,69 @@ fn a_relative_case_ending_does_not_multiply_an_unrelated_amount() {
 }
 
 #[test]
+fn an_operator_after_a_complete_clock_is_unfinished_even_with_a_second_language() {
+    let text = "Mar 14, 2027 at 3 am -";
+    for active in [["en", "de"], ["de", "en"]] {
+        let error = engine(&active, "en")
+            .answer(text, &request("en"))
+            .error
+            .unwrap();
+        assert_eq!(error.reason, Reason::Incomplete);
+        assert_eq!(error.span.text(text), Some("-"));
+    }
+}
+
+#[test]
+fn a_known_place_before_an_oversized_hour_leaves_the_clock_marker_unbound() {
+    for (code, text, marker) in [
+        ("ko", "도쿄 시간 오후 33185시", "오후"),
+        ("as", "লণ্ডনৰ সময় ৰাতিপুৱা 39620 বজা", "ৰাতিপুৱা"),
+        ("az", "Moskva vaxtı ilə axşam saat 87566", "axşam"),
+        ("te", "టోక్యో సమయం మధ్యాహ్నం 10090 గంటలు", "మధ్యాహ్నం"),
+        ("zh", "北京时间下午66234点30分", "下午"),
+    ] {
+        let error = engine(&[code], "en")
+            .answer(text, &request(code))
+            .error
+            .unwrap();
+        assert_eq!(error.reason, Reason::Syntax, "{text}");
+        assert_eq!(error.span.text(text), Some(marker), "{text}");
+    }
+}
+
+#[test]
+fn a_leading_location_marker_cannot_open_a_time_question_inside_arithmetic() {
+    for (code, text, marker) in [
+        ("km", "(នៅភ្នំពេញម៉ោងប៉ុន្មានហើយ) / 74927", "នៅ"),
+        ("vi", "(ở Paris mấy giờ rồi) / 31601", "ở"),
+        ("th", "6249 + ที่นิวยอร์กกี่โมงแล้ว", "ที่"),
+        ("lo", "82854 + ຢູ່ປາຣີຈັກໂມງແລ້ວ", "ຢູ່"),
+    ] {
+        let error = engine(&[code], "en")
+            .answer(text, &request(code))
+            .error
+            .unwrap();
+        assert_eq!(error.reason, Reason::Syntax, "{text}");
+        assert_eq!(error.span.text(text), Some(marker), "{text}");
+    }
+}
+
+#[test]
+fn a_scalar_does_not_open_a_current_time_question() {
+    for (code, text, place) in [
+        ("fa", "76487 ساعت در نیویورک", "نیویورک"),
+        ("lt", "37893 kiek valandų Niujorke", "Niujorke"),
+    ] {
+        let error = engine(&[code], "en")
+            .answer(text, &request(code))
+            .error
+            .unwrap();
+        assert_eq!(error.reason, Reason::UnknownWord, "{text}");
+        assert_eq!(error.span.text(text), Some(place), "{text}");
+    }
+}
+
+#[test]
 fn a_clock_or_zone_marker_can_introduce_a_calendar_destination() {
     for (code, query, target) in [
         ("et", "15.01.2026 kell New Yorgis", "→ New York"),

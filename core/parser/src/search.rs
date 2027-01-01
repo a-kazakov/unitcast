@@ -594,6 +594,46 @@ impl Diagnosis {
     fn unresolved(self, q: &Query, sentence: &Sentence) -> ParseError {
         use Reason::*;
         let error = self.error;
+        // A place marker may start a time question, but in arithmetic
+        // the phrase fails at the marker, before the place itself.
+        if error.reason == UnknownWord {
+            for terms in sentence.terms.windows(4) {
+                if let [operator, marker, place, question] = terms
+                    && error.span == place.token.span
+                    && matches!(operator.token.text.as_str(), "(" | "+" | "-" | "*" | "/")
+                    && marker
+                        .options
+                        .iter()
+                        .any(|a| a.has(|p| matches!(p, Production::Target | Production::ZoneFirst)))
+                    && place.options.iter().any(|a| a.zone.is_some())
+                    && question
+                        .options
+                        .iter()
+                        .any(|a| a.has(|p| matches!(p, Production::CurrentMoment)))
+                {
+                    return ParseError {
+                        reason: Syntax,
+                        span: marker.token.span,
+                    };
+                }
+            }
+        }
+        // After a scalar the question cannot introduce a conversion.
+        // The final place has no zone position in this expression.
+        if error.reason == MissingOperator
+            && let [number, question, place] = sentence.terms.as_slice()
+            && number.token.value().is_some()
+            && question
+                .options
+                .iter()
+                .any(|a| a.has(|p| matches!(p, Production::CurrentMoment)))
+            && place.options.iter().any(|a| a.zone.is_some())
+        {
+            return ParseError {
+                reason: UnknownWord,
+                span: place.token.span,
+            };
+        }
         let [source @ .., marker, target] = sentence.terms.as_slice() else {
             return error;
         };
@@ -800,7 +840,17 @@ impl Diagnosis {
                 }
                 // The primary reading may still be unfinished. A weaker
                 // reading of a unit incurs at least 3,000 in lexical cost.
-                Incomplete if complete && cost < 3000 => 0,
+                // A clock marker can have a higher lexical cost than
+                // a preposition. Its following operator is still open.
+                Incomplete
+                    if complete
+                        && (cost < 3000
+                            || matches!(reader.words.as_slice(), [.., marker, operator]
+                        if marker.alt.has(|p| matches!(p, Production::Meridiem(_)))
+                        && matches!(operator.token.text.as_str(), "+" | "-" | "*" | "/"))) =>
+                {
+                    0
+                }
                 InvalidNumber if complete => 1,
                 IncompatibleUnits if complete => 2,
                 Incomplete if complete => 3,

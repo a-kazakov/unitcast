@@ -262,6 +262,20 @@ impl Reader<'_> {
                 v.node.span = self.from(start);
                 return Ok(Some(v));
             }
+            // A place followed by a day-part marker is known. When
+            // the numeral cannot start an hour, the marker is the
+            // first word that could not attach to the clock.
+            if self.has(|p| matches!(p, Meridiem(_) | Night))
+                && self.get(1).is_some_and(|w| w.token.value().is_some())
+            {
+                let mut span = self.span();
+                if let Some(text) = span.text(&self.query.text)
+                    && let Some(first) = text.split_whitespace().next()
+                {
+                    span.end = span.start.saturating_add(first.encode_utf16().count());
+                }
+                return Err(error(Reason::Syntax, span));
+            }
             return Err(error(Reason::UnknownWord, start));
         }
         if (self.at == 0 || self.grouped > 0)
