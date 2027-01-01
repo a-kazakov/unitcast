@@ -34,6 +34,7 @@ le 14 juillet 2027 | July 14, 2027
 5 pi 3 po en cm | 5 feet + 3 inches → centimeters
 10 cm * π | 10 centimeters × pi
 10 cm * pi | 10 centimeters × pi
+100 l/pi en l/cm | 100 liters/foot → liters/centimeter
 racine carrée de 2 | sqrt(2)
 20 centigrades en fahrenheit | 20 degrees Celsius → degrees Fahrenheit
 à 15h30 | December 30, 2026, 15:30 Luxembourg

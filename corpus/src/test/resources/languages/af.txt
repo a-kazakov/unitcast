@@ -57,6 +57,7 @@ tien maal drie plus twee | 10 × 3 + 2
 wortel van 16 | sqrt(16)
 derdemagswortel van 27 | cbrt(27)
 sinus van 30 grade | sin(30 degrees)
+6 liter per 100 km in km/l | 6 liters/100 kilometers → kilometers/liter
 hoeveel gram is in 'n pond | 1 pound → grams
 R1 in sent | 1 ZAR → sent (South African cents)
 20% afslag op 80 | 80 − 20% × 80

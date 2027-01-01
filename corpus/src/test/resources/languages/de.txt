@@ -16,6 +16,7 @@ anderthalb Stunden in Minuten | 1,5 hours → minutes
 zweihundertfünfzig Gramm in Unzen | 250 grams → ounces
 1.234,56 € in Dollar | 1234,56 EUR → Dollar (USD)
 100 PS in kW | 100 metric horsepower → kilowatts
+6 Liter auf 100 km in mpg | 6 liters/100 kilometers → miles/US gallon
 120 km/h in m/s | 120 kilometers/hour → meters/second
 80 Quadratmeter in Quadratfuß | 80 meters^2 → feet^2
 36,6 Grad in Fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit

@@ -45,6 +45,12 @@ public object Score {
     /** How fast that gets worse, and with numbers below one: at 0.9 to a fifth, at 0.8 to a twentieth. */
     private const val STEEPNESS = 14
 
+    /**
+     * What is left of the logarithm of [readability] among units that only move the decimal point of each other: 0.8
+     * of the usual one is as good as 800 of another one, but 0.5 is not.
+     */
+    public const val AMONG_SHIFTED: Double = 3.0 / STEEPNESS
+
     /** What the word meant when the user saw the same text before. */
     public const val SEEN: Double = 1_000_000.0
 

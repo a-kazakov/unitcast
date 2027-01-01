@@ -30,6 +30,7 @@ cent vint-i-cinc quilòmetres en milles | 125 kilometers → miles
 12 euros el quilo | 12 EUR/kilogram
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 cavalls en kW | 100 metric horsepower → kilowatts
+6 litres als 100 km en km/l | 6 liters/100 kilometers → kilometers/liter
 2 hores i mitja en minuts | 2 hours + 0,5 hours → minutes
 mitja hora en segons | (1 ÷ 2) hours → seconds
 tres quarts d'hora en minuts | (3 ÷ 4) hours → minutes

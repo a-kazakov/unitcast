@@ -15,11 +15,17 @@ import kotlin.math.ln
 /** Enough digits of a number to say how well it reads. */
 private const val DIGITS = 9
 
-/** A [form] with the logarithm of its [own] score, and whether it [fits] the system of the amount. */
-private class Candidate(val form: Form, val fits: Boolean, private val own: Double) {
+/**
+ * A [form] with the logarithms of its score without its number and of the hint how well its number [reads], and
+ * whether it [fits] the system of the amount.
+ */
+private class Candidate(val form: Form, val fits: Boolean, private val own: Double, private val reads: Double) {
     /** Whether its number only has a different decimal point from one that is already there. */
     var isShifted: Boolean = false
-    val score: Double get() = if (isShifted) own + ln(Score.SHIFTED) else own
+    val score: Double get() = own + reads + if (isShifted) ln(Score.SHIFTED) else 0.0
+
+    /** Its score among units that only move the decimal point of each other. */
+    val scoreAmongShifted: Double get() = own + reads * Score.AMONG_SHIFTED
 }
 
 /**
@@ -42,6 +48,13 @@ internal class UnitChoice(
 
     /** Whether nobody has written the amount down, because the query calculates it. */
     private val isCalculated = !amount.isWritten
+
+    /**
+     * Whether the amount is an angle, and the query names no unit of angles. People have one unit for angles, and do
+     * not choose it by the number.
+     */
+    private val isOpen: Boolean = isCalculated && source?.unit?.turning() == Turning.Angle &&
+        request.written.none { it.turning() == Turning.Angle }
 
     /**
      * The units in which the query calculates, first that of the result, if its units are in the query, and then those
@@ -84,7 +97,10 @@ internal class UnitChoice(
         var known = source.takeIf { amount.isWritten && amount.parts.isEmpty() }
         while (open.isNotEmpty()) {
             known?.let { form -> open.filter { numbers.areShifted(form, it.form) }.forEach { it.isShifted = true } }
-            val best = open.maxBy { it.score }
+            val first = open.maxBy { it.score }
+            // Of several units that only differ in the decimal point, people want the usual one.
+            val best = open.filter { it === first || numbers.areShifted(first.form, it.form) }
+                .maxBy { it.scoreAmongShifted }
             open.remove(best)
             known = best.form
             yield(best.form)
@@ -119,12 +135,11 @@ internal class UnitChoice(
     private fun candidate(place: Place, form: Form, old: Form?): Candidate {
         val fits = fits(place.unit, old)
         val order = calculated.indexOfFirst { numbers.areSame(it, form) }.takeIf { it >= 0 }
-        val number = if (place.unit.hasFreeRatio) Fraction.One else numbers.firstIn(form) ?: Fraction.Zero
+        val number = if (isOpen || place.unit.hasFreeRatio) Fraction.One else numbers.firstIn(form) ?: Fraction.Zero
         val hints = (if (order == null) 1.0 else Score.CALCULATED) *
             (if (fits) 1.0 else Score.WRONG_SYSTEM)
-        val score = ln(Score.of(order ?: place.position, uses.of(place.unit)) * hints) +
-            Score.readability(number.toDecimal(DIGITS).toDouble())
-        return Candidate(form, fits, score)
+        val score = ln(Score.of(order ?: place.position, uses.of(place.unit)) * hints)
+        return Candidate(form, fits, score, Score.readability(number.toDecimal(DIGITS).toDouble()))
     }
 
     /** A result stays in the system of its [old] unit, and an amount is usually wanted in the other one. */

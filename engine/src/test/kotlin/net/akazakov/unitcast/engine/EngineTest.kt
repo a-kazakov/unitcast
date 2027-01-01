@@ -302,6 +302,22 @@ class EngineTest {
     }
 
     @Test
+    fun `an angle without a unit gets the same one whatever its number is`() {
+        val degrees = Options(5, favourites = usesOf("degree", "radian"))
+        val queries = listOf("asin(1)", "asin(0.5)", "atan(10)", "atan(0.001)", "-atan(1)", "atan(10) / 2")
+
+        assertEquals(List(queries.size) { "rad" }, queries.map { answered(it).answers.first().unit })
+        assertEquals(List(queries.size) { "°" }, queries.map { answered(it, degrees).answers.first().unit })
+    }
+
+    @Test
+    fun `a unit that people use is not hidden by another one that only moves the decimal point`() {
+        for (price in listOf("2.79", "3", "3.49", "4.10", "5")) {
+            assertTrue("USD/L" in answered("$$price/gal").answers.take(3).map { it.unit }, price)
+        }
+    }
+
+    @Test
     fun `an angle without a unit can be in every unit of angles, but only once in those of the same size`() {
         val names = listOf("radians", "degrees", "gradians", "arcminutes", "arcseconds", "turns")
 

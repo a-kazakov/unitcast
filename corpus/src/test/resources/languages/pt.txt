@@ -27,6 +27,7 @@ mil e quinhentos euros em reais | 1500 EUR → BRL
 60 km por hora | 60 kilometers/hour
 10 reais o quilo | 10 BRL/kilogram
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
+12 km/l em l/100 km | 12 kilometers/liter → liters/100 kilometers
 2 horas e meia em minutos | 2 hours + 0,5 hours → minutes
 1h30 em minutos | 1 hour + 30 minutes → minutes
 100 cavalos em kW | 100 metric horsepower → kilowatts

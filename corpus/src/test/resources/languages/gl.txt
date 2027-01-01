@@ -33,6 +33,7 @@ trinta e dúas millas en km | 32 miles → kilometers
 12 euros o quilo | 12 EUR/kilogram
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 cabalos en kW | 100 metric horsepower → kilowatts
+6 litros aos 100 km en km/l | 6 liters/100 kilometers → kilometers/liter
 2 horas e media en minutos | 2 hours + 0,5 hours → minutes
 media hora en segundos | (1 ÷ 2) hours → seconds
 tres cuartos de hora en minutos | (3 ÷ 4) hours → minutes
