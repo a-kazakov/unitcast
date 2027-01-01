@@ -129,13 +129,17 @@ impl<'a> Reader<'a> {
         // When ordinary precedence fails, let one relation take a
         // complete sum or read an implicit factor as a list argument.
         // Bound retries independently of the input size.
+        let sum = self
+            .words
+            .iter()
+            .any(|w| matches!(w.token.text.as_str(), "+" | "-"));
         for (index, _) in self
             .words
             .iter()
             .enumerate()
             .filter(|(_, w)| {
                 w.alt
-                    .has(|p| matches!(p, WholeSums | ChangePercent | AskShare))
+                    .has(|p| matches!(p, ChangePercent | AskShare) || sum && matches!(p, WholeSums))
                     || w.alt.uses.iter().any(|s| matches!(s, Sense::Constant(_)))
             })
             .take(4)
@@ -368,7 +372,16 @@ impl<'a> Reader<'a> {
     }
     fn read_expression(&mut self, min: u8) -> Result<Value> {
         let start = self.at;
-        let mut left = self.primary()?;
+        let left = self.primary()?;
+        self.continue_expression(start, left, min, false)
+    }
+    fn continue_expression(
+        &mut self,
+        start: usize,
+        mut left: Value,
+        min: u8,
+        divisor: bool,
+    ) -> Result<Value> {
         let mut pending_sides = Vec::new();
         let mut suffix_end = None;
         // A leading divisor can take a ratio as its numerator.
@@ -377,7 +390,16 @@ impl<'a> Reader<'a> {
                 .checked_sub(1)
                 .and_then(|i| self.words.get(i))
                 .is_some_and(|word| word.alt.has(|p| matches!(p, UnitFirst)));
+        let first = self.at;
         while let Some(w) = self.word() {
+            // A multiplier after a counted denominator applies to the total.
+            if divisor
+                && self.at != first
+                && (w.multiplies() && self.unit_after(1).is_none()
+                    || w.alt.has(|p| matches!(p, Infix(PRODUCT, ..))))
+            {
+                break;
+            }
             if self.list_argument && min == UNARY && w.alt.has(|p| matches!(p, TargetList)) {
                 break;
             }
@@ -968,7 +990,7 @@ impl<'a> Reader<'a> {
                 }
                 if level == PRODUCT
                     && w.alt.has(|r| matches!(r, WholeSums))
-                    && let Some(rate) = self.whole_rate(&left, &rhs, right_start, w.alt)
+                    && let Some(rate) = self.complete_rate(&left, &rhs, right_start, w.alt)
                 {
                     rhs = rate;
                 }
@@ -1378,125 +1400,64 @@ impl<'a> Reader<'a> {
         }
         Ok(())
     }
-    /// Try the entire following rate before applying an infix to just
-    /// its first factor. A trial never starts another trial.
-    fn whole_rate(
+    // Continue a quantity through its written denominator. Keep the
+    // ordinary left-to-right reading unless the resulting rate fits.
+    fn complete_rate(
         &mut self,
         amount: &Value,
         term: &Value,
         start: usize,
         connector: &Alternative,
     ) -> Option<Value> {
-        let either_side = connector.has(|p| matches!(p, LeadingRate));
-        if self.probing_rate
-            || either_side
-                && self.has(|p| matches!(p, Lasting))
-                && (!term.shape.rate() || !amount.shape.below.is_empty())
-            || self.words.len() > 64
-            || !(self.is("/") || self.is("*") || self.has(|p| matches!(p, Infix(PRODUCT, ..))))
-        {
+        if self.probing_rate || self.words.len() > 64 || self.depth >= Self::MAX_DEPTH {
             return None;
+        }
+        let leading = connector.has(|p| matches!(p, LeadingRate));
+        let total =
+            !leading && term.shape.rate() && self.has(|p| matches!(p, Lasting | LeadingRate));
+        let divisor = self.is("/") || !term.plain() && self.has(|p| matches!(p, JoinUnits));
+        let ratio = term.plain() && self.has(|p| matches!(p, WholeSums));
+        let rate = (divisor || ratio) && (leading || connector.has(|p| matches!(p, Lasting)));
+        if !(total || rate) {
+            return None;
+        }
+        if leading && term.shape.rate() && !amount.shape.rate() {
+            let direct = self.facts(amount, term);
+            if direct.numerator || direct.denominator {
+                return None;
+            }
         }
         let mut probe = Self::new(self.parser, self.query, self.words.clone());
-        probe.at = start;
-        probe.depth = self.depth;
+        probe.at = self.at;
+        probe.depth = self.depth.saturating_add(1);
         probe.probing_rate = true;
-        // The first denominator may complete a rate. A multiplier or
-        // another operation on that rate need not be part of the divisor.
-        if self.is("/") || !term.plain() && self.has(|p| matches!(p, JoinUnits)) {
-            let mut inner = 0usize;
-            for (offset, word) in self
-                .words
-                .iter()
-                .enumerate()
-                .skip(self.at.saturating_add(1))
-            {
-                match word.token.text.as_str() {
-                    "(" => inner = inner.saturating_add(1),
-                    ")" if inner == 0 => break,
-                    ")" => inner = inner.saturating_sub(1),
-                    _ if inner == 0
-                        && (word.multiplies()
-                            && self
-                                .unit_after(offset.saturating_sub(self.at).saturating_add(1))
-                                .is_none()
-                            || word.alt.has(|p| matches!(p, Infix(PRODUCT, ..)))) =>
-                    {
-                        probe.words.truncate(offset);
-                        break;
-                    }
-                    _ => {}
-                }
+        let rate = probe
+            .continue_expression(start, term.clone(), PRODUCT, divisor)
+            .ok()?;
+        if probe.at <= self.at || rate.each {
+            return None;
+        }
+        if total && !rate.shape.rate() {
+            let facts = self.facts(amount, term);
+            if !facts.reverse_cancels || facts.cancels {
+                return None;
             }
-        }
-        probe.alternate_scope = self.alternate_scope;
-        let rate = probe.expression(PRODUCT).ok()?;
-        if probe.at <= self.at {
-            return None;
-        }
-        if rate.each {
-            return None;
-        }
-        // Taking a duration before a rate is a fallback. A following
-        // product may finish that rate and instead supply a total.
-        if !either_side
-            && self.has(|p| matches!(p, Lasting | LeadingRate))
-            && term.shape.rate()
-            && self.facts(amount, term).reverse_cancels
-            && !self.facts(amount, term).cancels
-            && !rate.shape.rate()
-        {
-            self.at = probe.at;
-            return Some(rate);
-        }
-        if !connector.has(|p| matches!(p, Lasting | LeadingRate))
-            || !matches!(
+        } else {
+            if !matches!(
                 rate.node.kind,
                 Expr::Binary(Operator::Divide, ..) | Expr::PerUnit(..)
-            )
-        {
-            return None;
-        }
-        let facts = self.facts(amount, &rate);
-        let fits = if either_side {
-            facts.numerator || facts.denominator
-        } else {
-            facts.reverse_cancels && facts.right_written
-        };
-        if !fits {
-            return None;
-        }
-        let mut rest = rate.shape.below.clone();
-        for side in &amount.shape.below {
-            if let Some(i) = rest.iter().position(|d| d == side) {
-                rest.remove(i);
+            ) {
+                return None;
             }
-        }
-        if rest.len() > 1 && !facts.reverse_cancels {
-            return None;
-        }
-        if either_side
-            && let Expr::Binary(Operator::Divide, _, right) = &rate.node.kind
-            && right.folded().is_some()
-            && (!rest.is_empty() || rate.shape.hidden.is_some())
-        {
-            return None;
-        }
-        // A further divisor that cancels a side of the original
-        // amount applies after the rate, not inside it.
-        if let Expr::Binary(Operator::Divide, left, right) = &rate.node.kind
-            && let Expr::Quantity(_, units) = &left.kind
-            && units.iter().any(|u| u.exponent < 0)
-            && let Expr::Quantity(_, end) = &right.kind
-            && end.iter().filter(|u| u.exponent > 0).any(|u| {
-                self.parser
-                    .data
-                    .units
-                    .get(&u.id)
-                    .is_some_and(|c| amount.shape.below.contains(&c.dimension))
-            })
-        {
-            return None;
+            let facts = self.facts(amount, &rate);
+            let fits = if leading {
+                facts.numerator || facts.denominator
+            } else {
+                facts.reverse_cancels && facts.right_written
+            };
+            if !fits {
+                return None;
+            }
         }
         self.at = probe.at;
         Some(rate)
