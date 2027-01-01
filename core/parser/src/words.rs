@@ -531,6 +531,7 @@ impl Parser {
                             && (self.words.get(&folded).is_some_and(|words| {
                                 words.iter().any(|w| {
                                     matches!(w.sense, Sense::Role(Production::RangeStart, _))
+                                        && phrases.last().is_none_or(|p| p.token.text != "(")
                                         // Keep an explicit question separate from
                                         // the unit it asks for and its source span.
                                         || !phrases.is_empty()

@@ -193,8 +193,9 @@ impl Reader<'_> {
             return Ok(None);
         }
         if following_day
-            && self.token().is_some_and(|t| t.value().is_some())
-            && self.get(1).is_some_and(|w| w.token.text == ":")
+            && (self.has(|p| matches!(p, HalfClock))
+                || self.token().is_some_and(|t| t.value().is_some())
+                    && self.get(1).is_some_and(|w| w.token.text == ":"))
         {
             return self.clock_value(true);
         }

@@ -13,6 +13,7 @@ now	Dudeka 29, 2026, 9:36 late home
 noon middle+05:30	Dudeka 30, 2026, 12:00 late middle+05:30
 now in far away	Dudeka 29, 2026, 9:36 late home → far away
 now far away middle	UnknownWord: far away
+far away 15:00 tomorrow	MissingOperator: tomorrow
 3 late far away in home	Dudeka 30, 2026, 3:00 late far away → home
 now to middle-03:00	Dudeka 29, 2026, 9:36 late home → middle-03:00
 1700000000 unix	1700000000 unix

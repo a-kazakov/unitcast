@@ -453,6 +453,9 @@ impl<'a> Reader<'a> {
             if w.alt.multiple
                 && matches!(left.node.kind, Expr::Convert(..))
                 && !left.grouped
+                && !(left.moment()
+                    && w.alt.has(|p| matches!(p, Production::Target))
+                    && self.get(1).is_some_and(|n| n.alt.zone.is_some()))
                 && !(w.alt.has(|p| matches!(p, Production::Target))
                     && self.get(1).is_some_and(|n| n.alt.unit.is_some())
                     && !self.next_target())

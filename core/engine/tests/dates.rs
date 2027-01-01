@@ -587,6 +587,54 @@ fn a_range_marker_can_also_belong_to_an_unfinished_expression() {
 }
 
 #[test]
+fn connected_clock_questions_keep_both_destinations() {
+    let r = request("ca");
+    let e = engine(&["ca"], "en");
+    let text = "quina hora és a Nova York quina hora és a Tòquio";
+    let result = e.answer(text, &r);
+    assert!(
+        result.parsed.unwrap().text.ends_with("→ New York → Tokyo"),
+        "{text}"
+    );
+}
+
+#[test]
+fn a_named_half_hour_completes_an_interval_endpoint() {
+    let e = engine(&["nl"], "en");
+    let text = "van 1 januari tot 15 maart half drie";
+    let reply = e.answer(text, &request("en"));
+    assert_eq!(
+        reply.parsed.unwrap().text,
+        "March 15, 2027, 2:30 am Pacific − January 1, 2027"
+    );
+}
+
+#[test]
+fn an_explicit_clock_can_anchor_a_relative_duration() {
+    let e = engine(&["et"], "en");
+    let text = "3 päeva pärast 15:00 Tokyo aja järgi";
+    let result = e.answer(text, &request("en"));
+    let parsed = result.parsed.unwrap().text;
+    assert!(parsed.ends_with("3:00 pm Tokyo + 3 days"), "{parsed}");
+    let e = engine(&["th"], "en");
+    let text = "3 วันก่อน 9 โมงเช้าเวลานิวยอร์ก";
+    let result = e.answer(text, &request("en"));
+    let parsed = result.parsed.unwrap().text;
+    assert!(parsed.ends_with("9:00 am New York − 3 days"), "{parsed}");
+}
+
+#[test]
+fn grouped_ranges_keep_their_complete_opening_phrase() {
+    let e = engine(&["fil"], "en");
+    let text = "(ilang araw mula Enero 1 hanggang Marso 15) / 2";
+    let answer = e.answer(text, &request("fil"));
+    assert_eq!(
+        answer.parsed.unwrap().text,
+        "(March 15, 2027 − January 1, 2027) ÷ 2"
+    );
+}
+
+#[test]
 fn an_explicit_clock_prefix_is_not_split_to_make_a_quotient() {
     for (code, text) in [
         ("es", "(mañana a las 15) / 20100"),

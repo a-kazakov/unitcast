@@ -331,6 +331,10 @@ impl Reader<'_> {
     }
     pub fn combine_moment(&self, mut left: Value, mut right: Value) -> Result<Value> {
         if right.kind() == Kind::Date {
+            if self.words.first().is_some_and(|w| w.alt.zone.is_some()) {
+                // A leading zone introduces only the clock that follows.
+                return Err(error(Reason::MissingOperator, right.span()));
+            }
             std::mem::swap(&mut left, &mut right)
         }
         let span = left.span().union(right.span());
@@ -381,12 +385,16 @@ impl Reader<'_> {
                 && word.alt.has(|r| matches!(r, Infix(..)))
                 && let Some(day) = if self.has(|r| matches!(r, RelativeDay)) {
                     Some(self.expression(JOIN)?)
+                } else if self.get(1).is_some_and(|w| {
+                    w.token.text == ":" || w.alt.has(|p| matches!(p, ClockSuffix | Meridiem(_)))
+                }) {
+                    self.clock_value(false)?
                 } else {
                     self.calendar()?
                 }
             {
                 return self.moment_operation(
-                    if after {
+                    if after || word.alt.has(|r| matches!(r, RangeStart)) {
                         Operator::Add
                     } else {
                         Operator::Subtract
