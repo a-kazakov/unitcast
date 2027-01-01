@@ -38,7 +38,9 @@ def render(result, text, group, value):
         dict(way="Number", text=str(value), shown=str(value), digits=0),
         dict(way="Formatted", text=shown, shown=shown, digits=0),
     ]
-    answer = dict(result["answers"][0], number=shown, text=shown, label=shown, copies=copies)
+    answer = dict(
+        result["answers"][0], number=shown, text=shown, label=shown, copies=copies
+    )
     return dict(
         result,
         parsed=dict(text=shown, segments=[segment]),
@@ -59,7 +61,12 @@ def scale_phrase(req, old, new):
     if hundred not in decimals or half not in halves or len(digits) > 9:
         return False
     size, multiple = values.get(hundred), values.get(scale)
-    if not size or not multiple or multiple <= size or old["answers"][0]["kind"] != "Number":
+    if (
+        not size
+        or not multiple
+        or multiple <= size
+        or old["answers"][0]["kind"] != "Number"
+    ):
         return False
     # The old reader split the group at an unwritten multiple before adding half.
     whole = int(digits) * size

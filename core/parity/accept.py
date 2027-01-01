@@ -1,5 +1,6 @@
 from spoons import correction as spoon_size
 from scale_phrase import scale_phrase
+from spoken_operands import spoken_operand
 from unavailable_choices import unavailable_choices
 from bilingual import correction as bilingual
 from corpus_errors import bilingual_error
@@ -30,6 +31,8 @@ from printed_sums import printed_sum
 
 
 def classify(req, old, new, section=None):
+    if spoken_operand(req, old, new):
+        return "old bugs", "spoken_operand"
     text = req["text"]
     if spoon_size(req, old, new):
         return "old bugs", "spoon_size"

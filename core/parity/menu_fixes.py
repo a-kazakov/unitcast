@@ -96,7 +96,11 @@ def correction(req, a, b):
         elif (
             selected == "1*meter^1"
             and others == {"1*minute^1"}
-            and re.search(r"(?:min/km|m/s|m²|m\^2)", text)
+            and (
+                re.search(r"(?:min/km|m/s|m²|m\^2)", text)
+                or a["units"] == ["meter^3/second", "liter/second"]
+                and a["answers"][0]["kind"] == "Number"
+            )
         ):
             pass
         elif selected == "1*watt^1" and others == {"1*week^1"} and "kWh" in text:
