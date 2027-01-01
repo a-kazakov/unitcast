@@ -27,7 +27,6 @@ pub(crate) struct Reader<'a> {
     pub words: Vec<WordAt<'a>>,
     pub at: usize,
     pub penalty: i32,
-    pub angles: Vec<AmbiguousWord>,
     pub literal_units: std::collections::BTreeSet<Span>,
     pub depth: u8,
     pub grouped: usize,
@@ -48,7 +47,6 @@ impl<'a> Reader<'a> {
             words,
             at: 0,
             penalty: 0,
-            angles: Vec::new(),
             literal_units: Default::default(),
             depth: 0,
             grouped: 0,
@@ -114,7 +112,7 @@ impl<'a> Reader<'a> {
             self.span(),
         )
     }
-    pub fn finish(&mut self) -> Result<(Node, i32, Vec<AmbiguousWord>, bool)> {
+    pub fn finish(&mut self) -> Result<(Node, i32, bool)> {
         let first = self.read_sentence();
         if first.is_ok()
             || self.words.len() > 64
@@ -326,7 +324,7 @@ impl<'a> Reader<'a> {
         result
     }
 
-    fn read_sentence(&mut self) -> Result<(Node, i32, Vec<AmbiguousWord>, bool)> {
+    fn read_sentence(&mut self) -> Result<(Node, i32, bool)> {
         let mut value = self.sentence_value().map_err(|mut e| {
             if e.reason == Reason::IncompatibleUnits
                 && let Some(first) = self.words.first()
@@ -393,7 +391,6 @@ impl<'a> Reader<'a> {
         Ok((
             *value.node,
             self.penalty,
-            std::mem::take(&mut self.angles),
             self.parser.dimensions.contains(&value.shape.dim),
         ))
     }

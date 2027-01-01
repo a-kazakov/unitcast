@@ -44,6 +44,60 @@ fn same_dimension(f: Function) -> bool {
     )
 }
 
+impl Parser {
+    fn ranked_angles(&self, q: &Query) -> Vec<&str> {
+        let mut ids: Vec<_> = self.data.angles.iter().enumerate().collect();
+        let rank = |(i, id): &(usize, &String)| {
+            score(Some(*i), q.uses(&Reading::Unit(UnitReading::single(id))))
+        };
+        ids.sort_by(|a, b| rank(b).total_cmp(&rank(a)));
+        ids.into_iter().map(|(_, id)| id.as_str()).collect()
+    }
+
+    fn same_size(&self, left: &str, right: &str) -> bool {
+        let units = &self.data.units;
+        left == right
+            || units
+                .get(left)
+                .zip(units.get(right))
+                .is_some_and(|(a, b)| a.angle_group.is_some() && a.angle_group == b.angle_group)
+    }
+
+    /// Search probes may put different units on the same inverse
+    /// function. Only open factors of the winning tree have a menu.
+    pub(crate) fn add_angle_menus(&self, q: &Query, parsed: &mut Parsed) {
+        let mut stack = vec![&parsed.tree];
+        let mut visited = std::collections::BTreeSet::new();
+        while let Some(node) = stack.pop() {
+            stack.extend(node.parts().into_iter().rev());
+            let (Expr::Quantity(_, units) | Expr::Convert(_, Target::Unit(units), _)) = &node.kind
+            else {
+                continue;
+            };
+            for unit in units
+                .iter()
+                .filter(|unit| unit.open && visited.insert(unit.span))
+            {
+                let mut seen = vec![unit.id.as_str()];
+                let mut options = Vec::new();
+                for key in self.ranked_angles(q) {
+                    if key == unit.id || !seen.iter().any(|prev| self.same_size(prev, key)) {
+                        seen.push(key);
+                        options.push(Reading::Unit(UnitReading::single(key)));
+                    }
+                }
+                if options.len() > 1 {
+                    parsed.ambiguous_words.push(AmbiguousWord {
+                        span: unit.span,
+                        selected: Reading::Unit(UnitReading::single(&unit.id)),
+                        options,
+                    });
+                }
+            }
+        }
+    }
+}
+
 impl Reader<'_> {
     fn circular(&self, node: &Node) -> bool {
         match &node.kind {
@@ -59,27 +113,6 @@ impl Reader<'_> {
         }
     }
 
-    fn ranked_angles(&self) -> Vec<&str> {
-        let mut ids: Vec<_> = self.parser.data.angles.iter().enumerate().collect();
-        let rank = |(i, id): &(usize, &String)| {
-            score(
-                Some(*i),
-                self.query.uses(&Reading::Unit(UnitReading::single(id))),
-            )
-        };
-        ids.sort_by(|a, b| rank(b).total_cmp(&rank(a)));
-        ids.into_iter().map(|(_, id)| id.as_str()).collect()
-    }
-
-    fn same_size(&self, left: &str, right: &str) -> bool {
-        let units = &self.parser.data.units;
-        left == right
-            || units
-                .get(left)
-                .zip(units.get(right))
-                .is_some_and(|(a, b)| a.angle_group.is_some() && a.angle_group == b.angle_group)
-    }
-
     fn preferred_angle(
         &self,
         span: Span,
@@ -87,7 +120,7 @@ impl Reader<'_> {
         exclude: &[&str],
         circular: bool,
     ) -> String {
-        let ranked = self.ranked_angles();
+        let ranked = self.parser.ranked_angles(self.query);
         let choice = |list: &[ReadingChoice]| {
             let reading = &list.iter().find(|c| c.span == span)?.reading;
             ranked
@@ -106,7 +139,11 @@ impl Reader<'_> {
             .into_iter()
             .chain(choice(&self.query.seen))
             .chain(ranked.iter().copied())
-            .find(|id| exclude.iter().all(|avoid| !self.same_size(id, avoid)))
+            .find(|id| {
+                exclude
+                    .iter()
+                    .all(|avoid| !self.parser.same_size(id, avoid))
+            })
             .or_else(|| ranked.first().copied())
             .unwrap_or_default()
             .into()
@@ -134,26 +171,7 @@ impl Reader<'_> {
         } else {
             self.attach(old, vec![unit], false, &Fraction::one())?
         };
-        self.angle_menu(span, &id);
         Ok(())
-    }
-
-    fn angle_menu(&mut self, span: Span, id: &str) {
-        let mut seen = vec![id];
-        let mut options = vec![];
-        for key in self.ranked_angles() {
-            if key == id || !seen.iter().any(|prev| self.same_size(prev, key)) {
-                seen.push(key);
-                options.push(Reading::Unit(UnitReading::single(key)));
-            }
-        }
-        if options.len() > 1 {
-            self.angles.push(AmbiguousWord {
-                span,
-                selected: Reading::Unit(UnitReading::single(id)),
-                options,
-            })
-        }
     }
 
     pub fn numeric(&mut self, v: &mut Value, circular: bool) -> Result<()> {
@@ -196,7 +214,6 @@ impl Reader<'_> {
                 let id = self.preferred_angle(name, beside, &[], circular);
                 let mut chosen = UnitFactor::new(&id, 1, name);
                 chosen.open = true;
-                self.angle_menu(name, &id);
                 let old = std::mem::replace(node, Node::number(Fraction::one(), span));
                 *node = Node::new(
                     Expr::Convert(Box::new(old), Target::Unit(vec![chosen]), count_only),

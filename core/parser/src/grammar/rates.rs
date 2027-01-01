@@ -376,7 +376,6 @@ impl<'a> Reader<'a> {
             && let Some((other, converted)) = self.final_rate_target(&candidate)
         {
             self.literal_units = other.literal_units;
-            self.angles = other.angles;
             self.penalty = other.penalty;
             return Some(converted);
         }
@@ -391,7 +390,6 @@ impl<'a> Reader<'a> {
             }
         }
         self.literal_units = reader.literal_units;
-        self.angles = reader.angles;
         self.penalty = reader.penalty;
         Some(value)
     }

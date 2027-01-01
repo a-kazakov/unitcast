@@ -435,7 +435,7 @@ impl Parser {
                 }
             });
             match result {
-                Ok((tree, penalty, angles, known_dimension)) => {
+                Ok((tree, penalty, known_dimension)) => {
                     cost = cost.saturating_add(penalty);
                     if !reader.literal_units.is_empty() {
                         choices.retain(|(term, _, _)| {
@@ -480,7 +480,7 @@ impl Parser {
                         );
                     }
                     if forced && best.as_ref().is_none_or(|(prior, _)| cost < *prior) {
-                        let mut ambiguous_words = angles;
+                        let mut ambiguous_words = Vec::new();
                         for (term, reading, _) in choices {
                             // A leading relative date can also name a rate
                             // when the article doubles as a conversion word.
@@ -628,6 +628,7 @@ impl Parser {
             });
         }
         parsed.ambiguous_words.retain(|w| w.options.len() > 1);
+        self.add_angle_menus(q, &mut parsed);
         parsed.ambiguous_words.sort_by_key(|word| word.span);
         Ok(parsed)
     }

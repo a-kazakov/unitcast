@@ -172,7 +172,6 @@ impl Reader<'_> {
                 && value.shape.dim == self.parser.shape(&target.list).dim
             {
                 self.at = probe.at;
-                self.angles.extend(probe.angles);
                 self.penalty = self.penalty.saturating_add(probe.penalty);
                 return self
                     .convert(value, crate::Target::Unit(target.list), self.from(start))
@@ -268,7 +267,6 @@ impl Reader<'_> {
                     continue;
                 }
                 self.at = source.at;
-                self.angles.extend(source.angles);
                 self.penalty = self.penalty.saturating_add(source.penalty);
                 return self
                     .convert(value, crate::Target::Unit(entry.list), self.from(start))

@@ -1195,3 +1195,33 @@ fn repeated_borrowed_symbols_obey_the_same_order_as_native_symbols() {
         }
     }
 }
+
+#[test]
+fn only_open_angles_in_the_chosen_rate_produce_menus() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (text, expected) in [
+        ("1 month over 1/3 / 2 - asin(1) for 2 h", 1),
+        ("asin(1) * 2/7 months * 2 h over 2/7 months / asin(1)", 0),
+        ("0.5 month * 2/7 months * 1/3 over asin(1)", 0),
+    ] {
+        let a = e.answer(text, &r);
+        assert_eq!(a.error, None, "{text}");
+        assert_eq!(
+            a.menus
+                .iter()
+                .filter(|m| m.selected == "1*radian^1")
+                .count(),
+            expected,
+            "{text}"
+        );
+        assert_eq!(
+            a.readings
+                .iter()
+                .filter(|m| m.reading == "1*radian^1")
+                .count(),
+            expected,
+            "{text}"
+        );
+    }
+}
