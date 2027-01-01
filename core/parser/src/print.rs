@@ -319,7 +319,7 @@ impl Writer<'_> {
                 format!(
                     "{} {}",
                     f.count,
-                    self.words.name_of(&f.id, UnitPlace::After(Some(&count)))
+                    self.words.text_of(&f.id, UnitPlace::After(Some(&count)))
                 )
             } else if target && !(f.stated && f.exponent < 0) {
                 self.words.text_of(&f.id, form)

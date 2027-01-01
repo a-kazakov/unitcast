@@ -42,6 +42,16 @@ impl Reader<'_> {
             separator.token.text == "/" || separator.alt.has(|p| matches!(p, UnitQuestion));
         let after = self.get(offset.saturating_add(2));
         if !asking
+            && division
+            && self.get(3).is_some_and(|w| {
+                w.alt.unit.is_some()
+                    || w.alt.has(|p| matches!(p, Production::Target))
+                    || w.token.text == "→"
+            })
+        {
+            return Ok(None);
+        }
+        if !asking
             && !range
             && !inverted
             && !(division && after.is_some_and(|w| w.alt.unit.is_some()))
@@ -49,6 +59,9 @@ impl Reader<'_> {
                 && after.is_some_and(|w| {
                     w.token.value().is_some()
                         || w.alt.number_word().is_some()
+                            && self
+                                .get(offset.saturating_add(3))
+                                .is_some_and(|n| n.alt.unit.is_some())
                         || w.alt.has(|r| matches!(r, ImpliedOne))
                 }))
         {
@@ -67,7 +80,10 @@ impl Reader<'_> {
                 .map(Some);
         }
         if !range && (explicit || division) {
-            self.step()
+            self.step();
+            if asking && self.has(|p| matches!(p, JoinUnits)) {
+                self.step()
+            }
         }
         let source = if let Some(other) = self.unit()
             && self.get(1).is_none_or(|w| w.token.value().is_none())
@@ -86,7 +102,17 @@ impl Reader<'_> {
         } else {
             self.expression(SUM)?
         };
-        let target = crate::Target::Unit(self.spelled(unit, span, 1));
+        let units = self.spelled(unit, span, 1);
+        if explicit && !asking && source.shape.dim != self.parser.shape(&units).dim {
+            let one = self.attach(
+                Value::number(Fraction::one(), span),
+                units,
+                false,
+                &Fraction::one(),
+            )?;
+            return self.binary(Operator::Divide, one, source).map(Some);
+        }
+        let target = crate::Target::Unit(units);
         self.convert(source, target, self.from(start))
             .map(Some)
             .map_err(|e| {

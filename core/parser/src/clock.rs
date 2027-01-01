@@ -277,9 +277,12 @@ impl Reader<'_> {
         let per = slash
             && !self.has(|p| matches!(p, Production::Target))
             && self.get(1).is_some_and(|w| w.alt.unit.is_some());
-        let target = self.has(|r| matches!(r, TargetForm))
-            || self.has(|r| matches!(r, Production::Target))
-                && self.get(1).is_some_and(|w| w.alt.unit.is_some());
+        let target = !self
+            .get(2)
+            .is_some_and(|w| w.alt.has(|p| matches!(p, RangeEndSuffix)))
+            && (self.has(|r| matches!(r, TargetForm))
+                || self.has(|r| matches!(r, Production::Target))
+                    && self.get(1).is_some_and(|w| w.alt.unit.is_some()));
         let start_duration = previous.is_some_and(|w| {
             matches!(w.token.text.as_str(), "*" | "/" | "+")
                 || w.alt.has(|p| {

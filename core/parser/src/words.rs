@@ -67,7 +67,9 @@ impl Parser {
                     let text = key(group);
                     let folded = folded_key(&text);
                     let known = self.known(&folded);
-                    let possible_zone = first.kind == TokenKind::Word && text.len() > 1;
+                    let possible_zone =
+                        (first.kind == TokenKind::Word || first.text == "'" || first.text == "’")
+                            && text.len() > 1;
                     let found = if possible_zone {
                         self.data.zones.meanings_of(&text, &languages)
                     } else {
@@ -169,8 +171,8 @@ impl Parser {
             if options.is_empty() && phrase.token.kind == TokenKind::Word {
                 let remainder = key(tokens
                     .iter()
-                    .find(|t| t.span.start == phrase.token.span.start)
-                    .map(std::slice::from_ref)
+                    .position(|t| t.span.start == phrase.token.span.start)
+                    .and_then(|i| tokens.get(i..))
                     .unwrap_or_default());
                 let incomplete = self.beginnings.contains(&folded_key(&remainder))
                     || self.data.zones.is_beginning(&remainder);
@@ -329,10 +331,18 @@ impl Parser {
                     )
                 }) {
                 2000
-            } else if unit_count > 0 && is_function && after_number {
+            } else if unit_count > 0
+                && is_function
+                && (after_number
+                    || out.iter().any(|(_, v)| {
+                        v.unit
+                            .and_then(|i| self.data.spellings.get(i))
+                            .is_some_and(|s| s.written_before)
+                    }))
+            {
                 3000
             } else if unit_count > 0 && is_word && after_number {
-                5
+                180
             } else {
                 0
             };
@@ -351,6 +361,14 @@ impl Parser {
                     groups.pop();
                 }
                 for senses in groups {
+                    let cost = if senses
+                        .iter()
+                        .any(|s| matches!(s, Sense::Role(Production::Target, _)))
+                    {
+                        -30
+                    } else {
+                        0
+                    };
                     out.push((
                         points,
                         Alternative {

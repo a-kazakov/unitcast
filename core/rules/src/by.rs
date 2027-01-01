@@ -2,7 +2,9 @@
 use unitcast_parser::{Production::*, *};
 
 pub(super) fn rule() -> Rule {
-    Rule::new("by", &[]).bind("by", Infix(PHRASE, UNARY, apply))
+    Rule::new("by", &[])
+        .bind("by", Sides)
+        .bind("by", Infix(PHRASE, UNARY, apply))
 }
 
 fn apply(f: &Facts) -> Action {

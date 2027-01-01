@@ -17,6 +17,9 @@ fn apply(f: &Facts) -> Action {
         return Reject;
     }
     if f.left_rate && !f.right_rate {
+        if f.reverse_numerator && f.reverse_exact_above {
+            return ReverseDivide;
+        }
         if f.cancels {
             return Multiply;
         }

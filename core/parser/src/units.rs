@@ -72,7 +72,7 @@ impl<'a> Reader<'a> {
                 }
                 count = entry.reading.count.clone();
             }
-            if (entry.part && (!list.is_empty() || inverted || target)) || part {
+            if (entry.part && (!list.is_empty() || inverted)) || part {
                 return Err(error(Reason::Syntax, span));
             }
             if list.is_empty() {
@@ -80,9 +80,13 @@ impl<'a> Reader<'a> {
             }
             if self.take("^") {
                 let negative = self.take("-");
-                let n = self
-                    .small_integer()
-                    .ok_or_else(|| self.failure(Reason::Syntax))?;
+                let n = self.whole_at(0).ok_or_else(|| {
+                    if self.token().is_some_and(|t| t.value().is_some()) {
+                        error(Reason::InvalidNumber, span.union(self.span()))
+                    } else {
+                        self.failure(Reason::Syntax)
+                    }
+                })?;
                 power = if negative { n.saturating_neg() } else { n };
                 self.step()
             } else if let Some(n) = self.exponent() {
@@ -96,7 +100,7 @@ impl<'a> Reader<'a> {
                 self.step();
             }
             if power == 0 || power.unsigned_abs() > 10_000 {
-                return Err(error(Reason::InvalidNumber, self.previous()));
+                return Err(error(Reason::InvalidNumber, span.union(self.previous())));
             }
             if (entry.part || !entry.reading.count.is_one()) && power != 1 {
                 return Err(error(Reason::Syntax, span));

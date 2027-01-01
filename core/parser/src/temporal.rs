@@ -50,6 +50,10 @@ impl Reader<'_> {
             self.range_start = true;
             let left = self.expression(SUM)?;
             self.range_start = false;
+            if left.moment() && self.word().is_some_and(|w| w.token.value().is_some()) {
+                let amount = self.expression(SUM)?;
+                return self.binary(Operator::Add, left, amount).map(Some);
+            }
             if self.word().is_some()
                 && word.alt.has(|r| matches!(r, PairedRange))
                     != self.has(|r| matches!(r, PairedRange))

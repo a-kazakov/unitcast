@@ -20,6 +20,7 @@ mod functions;
 mod grammar;
 mod interval;
 mod numerals;
+mod percentage;
 mod print;
 mod questions;
 mod search;

@@ -34,6 +34,9 @@ pub(crate) struct Value {
     pub height: usize,
     pub weight: usize,
     pub shifted: bool,
+    pub discount: bool,
+    pub reversed: bool,
+    pub shifted_prefix: bool,
     pub whole_day: bool,
     pub explicit_half: bool,
 }
@@ -53,6 +56,9 @@ impl Value {
             height: 1,
             weight: 1,
             shifted: false,
+            discount: false,
+            reversed: false,
+            shifted_prefix: false,
             whole_day: false,
             explicit_half: false,
         }
@@ -318,11 +324,16 @@ impl Reader<'_> {
             exact_above: same_id(true),
             exact_below: same_id(false),
             reverse_numerator: matches_side(&left_above, &right.dim),
+            reverse_exact_above: l
+                .units
+                .iter()
+                .any(|a| a.exponent > 0 && r.units.iter().any(|b| b.id == a.id)),
             same: left.dim == right.dim,
-            side: self
-                .parser
-                .dimensions
-                .contains(&right.dim.product(&right.dim)),
+            side: !r.plain()
+                && self
+                    .parser
+                    .dimensions
+                    .contains(&right.dim.product(&right.dim)),
             descending,
             part_available: !l.grouped && left_unit.is_some_and(|u| u.part.is_some()),
         }
@@ -402,13 +413,24 @@ impl Reader<'_> {
             return self.moment_operation(operator, l, r);
         }
         let add = matches!(operator, Operator::Add | Operator::Subtract);
+        if operator == Operator::Subtract
+            && (l.shifted != r.shifted)
+            && matches!(l.node.kind, Expr::Quantity(..))
+            && matches!(r.node.kind, Expr::Quantity(..))
+        {
+            return Err(incompatible(span));
+        }
+        if operator == Operator::Subtract && l.shifted_prefix && r.shifted_prefix {
+            return Err(incompatible(span));
+        }
         if !add
             && (l.shape.point || r.shape.point || l.kind() == Kind::Part || r.kind() == Kind::Part)
         {
             return Err(incompatible(span));
         }
         if add && r.kind() == Kind::Percent && l.kind() != Kind::Percent {
-            if l.shape.point || l.weight.saturating_mul(2) > 4096 {
+            if l.weight.saturating_mul(2) > 4096 {return Err(error(Reason::TooComplex,span))}
+            if l.shape.point {
                 return Err(incompatible(span));
             }
             r = self.binary(Operator::Multiply, r, l.clone())?;
@@ -510,8 +532,24 @@ impl Reader<'_> {
                 );
             }
             UnitPrice => {
-                self.penalty = self.penalty.saturating_add(100_000);
-                let mut below = left.units.clone();
+                if right
+                    .units
+                    .first()
+                    .and_then(|f| self.parser.data.units.get(&f.id))
+                    .is_some_and(|u| u.standard.is_some())
+                {
+                    self.penalty = self.penalty.saturating_sub(80)
+                } else {
+                    self.penalty = self.penalty.saturating_add(100_000);
+                }
+                let mut below = Vec::<UnitFactor>::new();
+                for u in &left.units {
+                    if let Some(prior) = below.iter_mut().find(|f| f.id == u.id) {
+                        prior.exponent = prior.exponent.saturating_add(u.exponent)
+                    } else {
+                        below.push(u.clone())
+                    }
+                }
                 for unit in &mut below {
                     unit.exponent = unit.exponent.saturating_neg()
                 }

@@ -122,11 +122,12 @@ impl Reader<'_> {
             v
         } else if let TokenKind::Number(n) = &first.token.kind {
             self.step();
-            let written = first
-                .token
-                .text
-                .strip_suffix('.')
-                .unwrap_or(&first.token.text);
+            let digits = &first.token.text;
+            let original = span
+                .text(&self.query.text)
+                .filter(|s| s.eq_ignore_ascii_case(digits))
+                .unwrap_or(digits);
+            let written = original.strip_suffix('.').unwrap_or(original);
             Value::new(
                 Expr::Number(n.clone(), Some(written.to_owned())),
                 span,

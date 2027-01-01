@@ -1,0 +1,77 @@
+//! Normalize marked reductions to a positive part of the base.
+use crate::{algebra::*, grammar::Reader, search::Result, *};
+use Production::*;
+use std::ops::{Mul, Sub};
+use unitcast_number::{One, integer};
+impl Reader<'_> {
+    pub fn percentage(&mut self, mut value: Value) -> Result<Value> {
+        if !value.plain() {
+            return Ok(value);
+        }
+        let start = value.span();
+        if self.has(|p| matches!(p, RemainingTenths)) {
+            let n = value.node.folded().ok_or_else(|| incompatible(start))?;
+            let left = if n < integer(10) {
+                n.mul(integer(10))
+            } else {
+                n
+            };
+            self.step();
+            value = Value::number(integer(100).sub(left), self.from(start));
+            value.discount = true;
+            value.shape.kind = Kind::Percent;
+            return value.wrap(Expr::Percent, self.from(start));
+        }
+        let reversed = self.has(|p| matches!(p, IncreaseMark));
+        if reversed || self.has(|r| matches!(r, Percentage)) {
+            self.step();
+            value.reversed = reversed;
+            value.shape.kind = Kind::Percent;
+            value = value.wrap(Expr::Percent, self.from(start))?;
+        }
+        if self.has(|r| matches!(r, DecreaseSuffix)) && value.kind() == Kind::Percent {
+            self.step();
+            value.discount = true;
+        }
+        Ok(value)
+    }
+    pub fn remaining_percent(&self, mut value: Value) -> Result<Value> {
+        let span = value.span();
+        if let Expr::Percent(amount) = value.node.kind {
+            let hundred = Box::new(Node::number(integer(100), span));
+            let n = Node::new(Expr::Binary(Operator::Subtract, hundred, amount), span);
+            value.node.kind = Expr::Percent(Box::new(n));
+            return Ok(value);
+        }
+        Err(incompatible(span))
+    }
+    pub fn leading_discount(&mut self) -> Result<Value> {
+        let span = self.span();
+        self.step();
+        let mut value = self.expression(JOIN)?;
+        if !value.part() {
+            return Err(incompatible(span.union(value.span())));
+        }
+        value.discount = true;
+        Ok(value)
+    }
+    pub fn reduction(&mut self, base: Value, mut part: Value) -> Result<Value> {
+        part.discount = false;
+        if part.kind() == Kind::Percent
+            && let Expr::Negate(amount) = part.node.kind
+        {
+            part.node = amount;
+        }
+        if part.kind() == Kind::Percent {
+            return self.binary(Operator::Subtract, base, part);
+        }
+        let span = part.span();
+        let ratio = part
+            .node
+            .folded()
+            .filter(|v| v <= &Fraction::one())
+            .ok_or_else(|| incompatible(span))?;
+        let amount = self.binary(Operator::Multiply, Value::number(ratio, span), base.clone())?;
+        self.binary(Operator::Subtract, base, amount)
+    }
+}

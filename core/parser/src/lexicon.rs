@@ -151,7 +151,12 @@ impl Parser {
                 add(&n.text, Sense::Number(n.clone()), id, false)
             }
             for n in &lang.number_suffixes {
-                add(&n.text, Sense::Scale(n.clone()), n.factor.to_string(), true)
+                add(
+                    &n.text,
+                    Sense::Scale(n.clone()),
+                    n.factor.to_string(),
+                    n.text.chars().count() == 1,
+                )
             }
             for (name, &month) in &lang.calendar.months {
                 add(name, Sense::Month(month), format!("date {month}"), false)
