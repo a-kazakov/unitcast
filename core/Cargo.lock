@@ -270,6 +270,7 @@ dependencies = [
  "serde_json",
  "unitcast-catalog",
  "unitcast-converter",
+ "unitcast-evaluator",
  "unitcast-history",
  "unitcast-number",
  "unitcast-parser",

@@ -7,7 +7,7 @@ use unitcast_parser::{
     Constant, Expr, Function, Node, Operator, PrintedWords, UnitFactor, UnitPlace,
 };
 
-fn amount(number: &str, symbol: &str) -> String {
+pub(crate) fn amount(number: &str, symbol: &str) -> String {
     if symbol.chars().any(char::is_alphanumeric) {
         format!("{number} {symbol}")
     } else {
