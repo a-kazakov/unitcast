@@ -24,7 +24,6 @@ import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.parser.core.tree.exchanged
 import net.akazakov.unitcast.parser.core.tree.hasSameMeaningAs
 import net.akazakov.unitcast.units.Conversion
-import net.akazakov.unitcast.units.UnitData
 import net.akazakov.unitcast.units.key
 import java.time.temporal.ChronoUnit
 
@@ -36,6 +35,7 @@ internal class UnderstoodQuery(
     private val language: LanguageSet,
     private val unitText: UnitText,
     clear: ClearNames,
+    private val symbols: LocalSymbols,
     /** What a text means if this user types it, or `null` if it has no meaning. */
     private val meaningOf: (String) -> Node?,
 ) {
@@ -204,23 +204,23 @@ internal class UnderstoodQuery(
     private fun answerFor(target: PossibleTarget): ShownAnswer {
         val answer = formsOf(target.result, target.tree).first()
         val open = target.readings.zip(targetWords).filter { (_, word) -> word in openWords }.map { it.first }
-        val unnamed = open.map(names::nameOf).distinct().filter { it !in answer.text }
+        val unnamed = open.filterNot { unitText.isNamedIn(answer.text, it) }.map(names::nameOf).distinct()
+            .filter { it !in answer.text }
         return answer.of(unnamed.joinToString("; "), answer.units + target.readings.mapNotNull(::signedKeyOf))
     }
 
     /** All forms of the [result] of this [tree]. */
     private fun formsOf(result: Result, tree: Node): List<ShownAnswer> {
         val options = request.options
-        val sets = UnitData.sets.map { it.key }
-        val favourites = options.favourites.filterKeys { it in sets || unitOf(it) != null }
         val now = request.now.truncatedTo(ChronoUnit.SECONDS)
         // One more, because one of them may be left out.
         val local = options.local.filterTo(HashSet()) { unitOf(it) != null }
-        val wanted = AnswerRequest(options.answers + 1, favourites, units, now, here, local)
+        val wanted = AnswerRequest(options.answers + 1, usesOfUnits(options.favourites), units, now, here, local)
         val long = LongNumbers(tree, request.rates, here)
         val exact = ExactAnswers(tree, Conversion(request.rates))
+        val words = language.answers
         val text = AnswerText(
-            request.locale, printer, language.answers, unitText, clearNames, request.rates, unitsIn, long, exact,
+            request.locale, printer, words, unitText, symbols, clearNames, request.rates, unitsIn, long, exact,
         )
         return Converter(request.rates).answersTo(result, wanted).map { names.withLengths(text.show(it), unitsOf(it)) }
             .filterNot(::isQuery)

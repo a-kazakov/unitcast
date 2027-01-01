@@ -186,9 +186,19 @@ class ConverterTest {
         assertEquals(listOf("GBP", "CHF", "USD"), answers("80 EUR", often("GBP")).take(3))
         assertEquals("CHF/kilogram", answers("5 USD/kilogram").first())
         assertEquals(answers("5 kilometer", local = "EUR"), answers("5 kilometer"))
-        val usual = startingUnits("*")
-        assertEquals(listOf("CHF") + usual, startingUnits("*", setOf("CHF")))
-        assertEquals(listOf("JPY") + (usual - "JPY"), startingUnits("*", setOf("JPY")))
+        val usual = likelyUnits("*")
+        assertEquals(listOf("CHF") + usual, likelyUnits("*", setOf("CHF")))
+        assertEquals(listOf("JPY") + (usual - "JPY"), likelyUnits("*", setOf("JPY")))
+    }
+
+    @Test
+    fun `uses of a compound unit count for its parts among the buttons, as they do among the answers`() {
+        fun best(vararg uses: Pair<String, Double>) = likelyUnits("US", uses = mapOf(*uses)).take(2)
+
+        assertEquals("USD", likelyUnits("US").first())
+        assertEquals(listOf("EUR", "hour"), best("EUR/hour" to 10.0))
+        assertEquals("kilometer/hour", best("kilometer/hour" to 10.0).first())
+        assertEquals(listOf("foot", "inch"), best("foot+inch" to 10.0, "foot" to 10.0, "inch" to 10.0))
     }
 
     @Test

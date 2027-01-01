@@ -1,6 +1,5 @@
 package net.akazakov.unitcast.parser.core.search
 
-import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.ParseError
 import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.Query
@@ -17,6 +16,7 @@ import net.akazakov.unitcast.parser.core.rule.FunctionCalls
 import net.akazakov.unitcast.parser.core.rule.MomentAlgebra
 import net.akazakov.unitcast.parser.core.rule.OpenAngles
 import net.akazakov.unitcast.parser.core.rule.RuleContext
+import net.akazakov.unitcast.parser.core.rule.menuOf
 import net.akazakov.unitcast.parser.core.token.LexicalCheck
 import net.akazakov.unitcast.parser.core.token.Lexicon
 import net.akazakov.unitcast.parser.core.token.NumberSuffixes
@@ -101,7 +101,7 @@ internal class Attempts(
                 val spans = units.map { it.span }.toSet()
                 val before = if (spans.isEmpty()) verdict.alive else readings.at(spans, verdict(emptyList()).alive)
                 val alive = BitSet().apply { or(verdict.alive) }.apply { or(before) }
-                val open = tree.openUnits().map { AmbiguousWord(it.span, UnitReading(it.unit), angles.readings) }
+                val open = tree.openUnits().map(angles::menuOf)
                 val ambiguous = readings.ambiguousWords(verdict.chosen, alive) + open + tree.ambiguousPlaces()
                 Attempt(
                     ParseResult.Success(tree, ambiguous),

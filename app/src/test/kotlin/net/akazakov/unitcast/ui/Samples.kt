@@ -7,12 +7,13 @@ import net.akazakov.unitcast.calculation.localUnits
 import net.akazakov.unitcast.calculation.localeDataOf
 import net.akazakov.unitcast.calculation.optionsOf
 import net.akazakov.unitcast.calculation.unitsAfter
-import net.akazakov.unitcast.converter.startingUnits
+import net.akazakov.unitcast.converter.likelyUnits
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.engine.Engine
 import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.ShownAnswer
 import net.akazakov.unitcast.engine.UnitWord
+import net.akazakov.unitcast.engine.usesOfUnits
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.units.ExchangeRates
@@ -133,8 +134,8 @@ internal fun calculated(
         options = optionsOf(answers = 24, picks, favourites, spoken, local),
     )
     val response = engine.answer(request)
-    val starting = startingUnits(Locale.US.country, local)
-    val units = engine.unitsAfter(request, response, favourites.keys, starting) { engine.wordFor(it, request) }
+    val likely = likelyUnits(Locale.US.country, local, usesOfUnits(favourites))
+    val units = engine.unitsAfter(request, response, likely) { engine.wordFor(it, request) }
     return Calculation(response, ratesDate, today, units)
 }
 
