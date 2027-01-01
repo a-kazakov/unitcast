@@ -211,7 +211,9 @@ impl Reader<'_> {
         // of parentheses. A clock with a zone destination can also
         // take a duration as its second operand.
         let elapsed = operator == Operator::Subtract && left.shape.dim == duration
-            || operator == Operator::Add && left.moment() && self.zone_follows();
+            || matches!(operator, Operator::Add | Operator::Subtract)
+                && left.moment()
+                && self.zone_follows();
         if elapsed
             && let Expr::Time(time, None) = &right.node.kind
             && let Some(seconds) = right.clock_seconds.take()
