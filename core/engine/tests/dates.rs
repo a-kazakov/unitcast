@@ -429,6 +429,31 @@ fn weekday_questions_name_the_date_and_the_answer_can_be_read_back() {
 }
 
 #[test]
+fn zone_difference_compares_both_places_at_noon_on_the_same_day() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    for (now, hours) in [
+        ("2027-01-15T20:00:00Z", "17 h"),
+        ("2027-07-15T20:00:00Z", "16 h"),
+    ] {
+        r.now = now.parse().unwrap();
+        for q in [
+            "time difference between Tokyo and Los Angeles",
+            "time difference between Los Angeles and Tokyo",
+        ] {
+            let answer = e.answer(q, &r);
+            assert_eq!(
+                answer.answers.first().map(|a| a.text.as_str()),
+                Some(hours),
+                "{q}: {:?} {:?}",
+                answer.parsed,
+                answer.error
+            );
+        }
+    }
+}
+
+#[test]
 fn the_asked_day_uses_the_zone_at_the_supplied_instant() {
     let e = engine(&["en"], "en");
     let r = request("en");

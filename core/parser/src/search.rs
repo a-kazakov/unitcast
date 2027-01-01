@@ -51,7 +51,14 @@ impl Analysis<'_> {
             if e.reason == Reason::TooComplex {
                 return large;
             }
-            if matches!(e.reason, Reason::MissingOperator | Reason::Incomplete)
+            // If the opening phrase has no valid production, report its
+            // first token. Later syntax errors keep their own span.
+            let opening = e.reason == Reason::Syntax
+                && sentence
+                    .terms
+                    .first()
+                    .is_some_and(|term| term.token.span == e.span);
+            if (opening || matches!(e.reason, Reason::MissingOperator | Reason::Incomplete))
                 && let Some(token) = tokens.iter().find(|t| {
                     if e.reason == Reason::Incomplete {
                         t.span.end == e.span.end
