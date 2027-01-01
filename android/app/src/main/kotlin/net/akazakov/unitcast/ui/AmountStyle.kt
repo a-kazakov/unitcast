@@ -7,9 +7,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.unit.em
+import net.akazakov.unitcast.bindings.Span
 import net.akazakov.unitcast.calculation.ExactAnswer
 import net.akazakov.unitcast.calculation.ShownAnswer
-import net.akazakov.unitcast.bindings.Span
 
 /** How an amount looks: its units are in the style of its [text], and its numbers stand out from them. */
 internal data class AmountStyle(

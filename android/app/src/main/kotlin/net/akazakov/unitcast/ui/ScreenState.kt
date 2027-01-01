@@ -1,15 +1,15 @@
 package net.akazakov.unitcast.ui
 
 import androidx.compose.runtime.Immutable
+import net.akazakov.unitcast.bindings.Span
 import net.akazakov.unitcast.calculation.Calculation
-import net.akazakov.unitcast.data.HistoryEntry
+import net.akazakov.unitcast.calculation.ParsedLine
+import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.Response
 import net.akazakov.unitcast.calculation.ShownAnswer
 import net.akazakov.unitcast.calculation.UnitWord
 import net.akazakov.unitcast.calculation.WordChoice
-import net.akazakov.unitcast.calculation.PickedReading
-import net.akazakov.unitcast.bindings.Span
-import net.akazakov.unitcast.calculation.ParsedLine
+import net.akazakov.unitcast.data.HistoryEntry
 import java.time.LocalDate
 
 /** Everything that the screen shows, except the text in the field, which belongs to the field. */

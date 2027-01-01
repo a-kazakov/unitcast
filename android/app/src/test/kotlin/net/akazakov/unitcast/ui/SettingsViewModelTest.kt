@@ -11,8 +11,8 @@ import kotlinx.coroutines.test.setMain
 import net.akazakov.unitcast.data.FakeRates
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.languagesFor
-import net.akazakov.unitcast.rates.RefreshResult
 import net.akazakov.unitcast.rates.ExchangeRates
+import net.akazakov.unitcast.rates.RefreshResult
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

@@ -1,9 +1,9 @@
 package net.akazakov.unitcast.ui
 
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.bindings.Output
 import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.calculation.PickedReading
-import net.akazakov.unitcast.bindings.Output
 import net.akazakov.unitcast.calculation.ShownAnswer
 import net.akazakov.unitcast.calculation.UnitWord
 import net.akazakov.unitcast.calculation.response
@@ -35,7 +35,15 @@ internal fun calculated(
     languages: List<String> = listOf(language),
     spoken: Map<String, Double> = emptyMap(),
 ): Calculation {
-    val key = listOf(text, picks.map { it.encoded() }, favourites.toSortedMap(), is24Hour, language, languages, spoken.toSortedMap())
+    val key = listOf(
+        text,
+        picks.map { it.encoded() },
+        favourites.toSortedMap(),
+        is24Hour,
+        language,
+        languages,
+        spoken.toSortedMap(),
+    )
         .joinToString("|")
     val entry = checkNotNull(samples.get(key)) { "Missing screen sample $key" }
     val output = gson.fromJson(entry, Output::class.java)

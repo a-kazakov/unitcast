@@ -92,7 +92,10 @@ internal fun Output.response(): Response {
 
 /** A hidden operator is represented by the sign between the surrounding printed segments. */
 internal fun ParsedLine.placeOf(word: Span): Span? {
-    val own = segments.filter { it.source.start <= word.start && word.end <= it.source.end && it.printed.start < it.printed.end }
+    val own = segments.filter {
+        it.source.start <= word.start && word.end <= it.source.end &&
+            it.printed.start < it.printed.end
+    }
         .minByOrNull { it.source.end - it.source.start }
     if (own != null) return own.printed
     val before = segments.filter { it.source.end <= word.start }.maxByOrNull { it.source.end }?.printed

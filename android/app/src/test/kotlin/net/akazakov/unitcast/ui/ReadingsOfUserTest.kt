@@ -12,10 +12,10 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import net.akazakov.unitcast.calculation.PickedReading
+import net.akazakov.unitcast.calculation.WordChoice
 import net.akazakov.unitcast.data.FakeRates
 import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.languagesFor
-import net.akazakov.unitcast.calculation.WordChoice
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before

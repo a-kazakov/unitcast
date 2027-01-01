@@ -8,23 +8,22 @@ import java.io.File
 class ReaderTest {
     private val feed = File(System.getProperty("unitcast.rates")).readText()
 
-    private fun context(picks: List<String> = emptyList()) =
-        Context(
-            1_798_608_960_000,
-            "America/Los_Angeles",
-            "US",
-            ".",
-            ",",
-            Order.MONTH_FIRST,
-            false,
-            false,
-            feed,
-            picks,
-            "",
-            "",
-            emptyList(),
-            24,
-        )
+    private fun context(picks: List<String> = emptyList()) = Context(
+        1_798_608_960_000,
+        "America/Los_Angeles",
+        "US",
+        ".",
+        ",",
+        Order.MONTH_FIRST,
+        false,
+        false,
+        feed,
+        picks,
+        "",
+        "",
+        emptyList(),
+        24,
+    )
 
     @Test
     fun `menus and picks survive a native round trip`() {

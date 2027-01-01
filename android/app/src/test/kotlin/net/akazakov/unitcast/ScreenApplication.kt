@@ -25,11 +25,16 @@ class ScreenApplication : UnitcastApplication() {
             when {
                 text.endsWith("Meilen in km") ->
                     calculated(text, language = shown, languages = listOf("de"))
+
                 text == "5 キロ" -> calculated(text, languages = languages.active.first())
+
                 text == "100 eur" -> calculated(text, favourites = usesOf(systemLocale(this).country))
+
                 text == "6 pm UTC in UTC" -> calculated(text, is24Hour = DateFormat.is24HourFormat(this))
+
                 text == "50" || (text.isBlank() && "INR" in data.favourites.first()) ->
                     calculated(text, favourites = usesOf("INR", "USD"))
+
                 else -> calculated(text, picks)
             }
         }

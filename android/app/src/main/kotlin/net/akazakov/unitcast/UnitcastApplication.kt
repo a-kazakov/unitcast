@@ -9,6 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
+import net.akazakov.unitcast.bindings.languageFor
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.EngineCalculator
 import net.akazakov.unitcast.data.Languages
@@ -19,7 +20,6 @@ import net.akazakov.unitcast.data.UserData
 import net.akazakov.unitcast.data.keyboardTags
 import net.akazakov.unitcast.data.systemLocale
 import net.akazakov.unitcast.data.systemTags
-import net.akazakov.unitcast.bindings.languageFor
 import net.akazakov.unitcast.rates.RatesStore
 
 /** Starts to build the engine before the first frame, in the background. */

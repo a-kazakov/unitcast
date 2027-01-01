@@ -20,9 +20,9 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import net.akazakov.unitcast.calculation.ParsedLine
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.WordChoice
-import net.akazakov.unitcast.calculation.ParsedLine
 import net.akazakov.unitcast.calculation.placeOf
 
 private const val WORD_JOINER = '\u2060'

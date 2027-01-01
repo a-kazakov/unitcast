@@ -27,12 +27,12 @@ import kotlinx.coroutines.launch
 import net.akazakov.unitcast.UnitcastApplication
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.PickedReading
+import net.akazakov.unitcast.calculation.ShownAnswer
 import net.akazakov.unitcast.calculation.keptAfterEdit
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
 import net.akazakov.unitcast.data.UserData
-import net.akazakov.unitcast.calculation.ShownAnswer
 import java.time.LocalDate
 import java.time.ZoneOffset
 

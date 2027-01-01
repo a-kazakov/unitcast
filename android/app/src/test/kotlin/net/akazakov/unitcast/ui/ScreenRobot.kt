@@ -38,8 +38,8 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
 import net.akazakov.unitcast.R
-import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.calculation.UnitWord
+import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.ui.theme.UnitcastTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
