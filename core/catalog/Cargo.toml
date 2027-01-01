@@ -1,0 +1,12 @@
+[package]
+name = "unitcast-catalog"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+unitcast-number = { path = "../number" }
+unicode-normalization = "0.1"

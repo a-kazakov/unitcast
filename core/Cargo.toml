@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+members = ["number", "catalog"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unreachable = "deny"
+indexing_slicing = "deny"
+arithmetic_side_effects = "deny"
+unimplemented = "deny"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.test]
+opt-level = 1
+
+[profile.release]
+strip = "debuginfo"
+lto = "thin"
+overflow-checks = true

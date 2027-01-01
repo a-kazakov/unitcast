@@ -1,0 +1,34 @@
+#![forbid(unsafe_code)]
+#![allow(clippy::arithmetic_side_effects)]
+use unitcast_number::*;
+
+#[test]
+fn finite_decimal_input_is_exact_and_bounded() {
+    assert_eq!(
+        decimal("0.1").unwrap() + decimal(".2").unwrap(),
+        decimal("3e-1").unwrap()
+    );
+    assert_eq!(decimal("-5.50E+2").unwrap(), integer(-550));
+    assert_eq!(
+        decimal("1e-4000").unwrap() * decimal("1e4000").unwrap(),
+        Fraction::one()
+    );
+    for bad in ["", ".", "-", "1e", "2.4.5", "0_0", "1e++2", "1e999999999"] {
+        assert!(decimal(bad).is_err(), "{bad}");
+    }
+    assert_eq!(
+        pi(),
+        decimal("3.14159265358979323846264338327950288419716939937510582097494459").unwrap()
+    );
+}
+
+#[test]
+fn mathematical_names_are_stable_data_keys() {
+    for f in Function::ALL {
+        assert_eq!(format!("{f:?}").parse(), Ok(*f));
+    }
+    for c in Constant::ALL {
+        assert_eq!(format!("{c:?}").parse(), Ok(*c));
+    }
+    assert!("".parse::<Function>().is_err());
+}
