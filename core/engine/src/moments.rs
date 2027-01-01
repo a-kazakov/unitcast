@@ -182,7 +182,7 @@ mod tests {
         let render = Render::new(&e, &r, &tree, &[]);
         let zone = e.parser.data.zones.name_of("Asia/Tokyo");
         let at = r.now.to_zoned(BundledZones.resolve(&zone.id).unwrap());
-        let a = render.local_time(&at, &zone, false);
+        let a = render.local_time(&at, &zone, false, false);
         assert_eq!(
             a.copies
                 .iter()

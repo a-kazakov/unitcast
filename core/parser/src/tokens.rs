@@ -488,6 +488,14 @@ impl Scanner<'_> {
         let e = self.digits(d);
         let lengths = (a.saturating_sub(start), e.saturating_sub(d));
         match lengths {
+            // With neither decimal nor grouping dots, an overlong first
+            // field still leaves the separators for date diagnostics.
+            (3.., 4)
+                if self.locale.decimal_separator != '.'
+                    && self.locale.group_separator != Some('.') =>
+            {
+                Some(e)
+            }
             (1..=2, 4) | (4, 1..=2)
                 if self.ch(e) != '.' || !self.ch(e.saturating_add(1)).is_ascii_digit() =>
             {

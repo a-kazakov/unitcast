@@ -156,10 +156,10 @@ impl Reader<'_> {
                         }))
             {
                 self.step();
-                let now = self.reference(self.previous(), false)?;
                 if self.word().is_some() {
                     self.step();
                 }
+                let now = self.reference(self.from(start), false)?;
                 return self
                     .convert(now, crate::Target::Zone(zone), self.from(start))
                     .map(Some);

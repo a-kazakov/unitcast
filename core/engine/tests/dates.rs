@@ -229,6 +229,12 @@ fn bundled_zone_rules_preserve_the_instant_after_offset_changes() {
             "2027-03-01T17:00:00Z",
         ),
         (
+            "pa",
+            "ਵੈਨਕੂਵਰ ਵਿੱਚ ਕੀ ਟਾਈਮ ਹੈ",
+            "2026-12-30T11:00:00-07:00",
+            "2026-12-30T18:00:00Z",
+        ),
+        (
             "gl",
             "que hora é na Habana",
             "2026-12-30T14:00:00-04:00",
@@ -238,6 +244,10 @@ fn bundled_zone_rules_preserve_the_instant_after_offset_changes() {
         let mut r = request(language);
         r.now = "2026-12-30T18:00:00Z".parse().unwrap();
         let answer = engine(&[language], "en").answer(text, &r);
+        if language == "pa" {
+            let source = answer.parsed.as_ref().unwrap().segments[0].source;
+            assert_eq!((source.start, source.end), (0, text.encode_utf16().count()));
+        }
         let copy = |way| {
             answer.answers[0]
                 .copies
@@ -480,4 +490,20 @@ fn the_asked_day_uses_the_zone_at_the_supplied_instant() {
     );
     let choices = e.answer("today in Birmingham", &r);
     assert!(!choices.menus.is_empty(), "{choices:?}");
+}
+
+#[test]
+fn malformed_clocks_do_not_hide_known_places_or_endpoints() {
+    for (code, text, clock) in [
+        ("af", "van 34047:00 tot 17:30", "34047:00"),
+        ("ky", "Москва убактысы менен 79155:00 Бишкекте", "79155:00"),
+    ] {
+        let e = engine(&[code], code);
+        let r = request(code);
+        let error = e.answer(text, &r).error.unwrap();
+        assert_eq!(error.reason, unitcast::Reason::InvalidNumber);
+        assert!(error.span.text(text).unwrap().contains(clock));
+        let fixed = text.replace(clock, "9:00");
+        assert!(!e.answer(&fixed, &r).answers.is_empty(), "{fixed}");
+    }
 }
