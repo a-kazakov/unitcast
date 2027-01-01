@@ -1266,13 +1266,6 @@ impl Parser {
             {
                 options.retain(|o| !o.has(|p| matches!(p, Production::Ignore)));
             }
-            let joining = options
-                .iter()
-                .any(|option| option.has(|r| matches!(r, Production::JoinUnits)))
-                && terms
-                    .last()
-                    .is_some_and(|prior| prior.options.iter().any(|o| o.unit.is_some()))
-                && next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some());
             // A written sign separates a sum. Prefer a compatible unit
             // over reading the preceding word as a second sign.
             let can_be_unit = options.iter().any(|a| a.unit.is_some());
@@ -1323,13 +1316,9 @@ impl Parser {
                     .iter()
                     .any(|o| o.uses.iter().any(|s| matches!(s, Sense::Constant(_))))
                 && next.is_some_and(|p| !p.token.space && p.token.text == "%");
-            let counted = before && options.iter().any(|a| a.unit.is_some());
             for option in &mut options {
                 if attached_constant && option.has(|r| matches!(r, Production::Target)) {
                     option.cost = option.cost.saturating_add(5000);
-                }
-                if counted && option.has(|r| matches!(r, Production::AmountEach)) {
-                    option.cost = option.cost.saturating_add(2000);
                 }
                 if before
                     && before_sign
@@ -1339,25 +1328,6 @@ impl Parser {
                         }))
                 {
                     option.cost = option.cost.saturating_add(3000);
-                }
-                if joining && option.has(|r| matches!(r, Production::JoinUnits)) {
-                    option.cost = option.cost.saturating_sub(100);
-                }
-                if joining && option.uses.iter().any(|s| matches!(s, Sense::Constant(_))) {
-                    option.cost = option.cost.saturating_add(10_000);
-                }
-                if option
-                    .unit
-                    .and_then(|i| self.data.spellings.get(i))
-                    .is_some_and(|u| u.written_before && !u.written_after)
-                    && next.is_some_and(|p| p.token.value().is_some())
-                {
-                    option.cost = option.cost.saturating_sub(100);
-                }
-                if option.uses.iter().any(|s| matches!(s, Sense::Function(_)))
-                    && next.is_some_and(|p| p.token.text == "(")
-                {
-                    option.cost = option.cost.saturating_sub(3100);
                 }
                 if option.uses.iter().any(|s| matches!(s, Sense::Suffix(_)))
                     && phrase.token.text.chars().count() > 3
@@ -1373,12 +1343,6 @@ impl Parser {
                     && before
                 {
                     option.cost = option.cost.saturating_add(100);
-                }
-                if option.has(|r| matches!(r, Production::ShortDigits))
-                    && before
-                    && !phrase.token.space
-                {
-                    option.cost = option.cost.saturating_sub(400);
                 }
                 if option.uses.iter().any(
                     |s| matches!(s,Sense::Scale(n) if n.stands_alone && n.text==phrase.token.text),
@@ -1416,16 +1380,6 @@ impl Parser {
                         // preferred language can now start the target list.
                         for o in &mut options {
                             o.list_member |= o.unit.is_some();
-                        }
-                    } else if matches!(terms.as_slice(), [.., numerator, operator, _]
-                        if operator.token.text == "/" && (numerator.options.iter().any(|a|
-                            a.uses.iter().any(|s| matches!(s, Sense::Constant(_))))
-                            || self.entries(&folded_key(&phrase.token.text)).any(|(_,s)| s.fallback)))
-                    {
-                        // A target after a numeric divisor applies to the
-                        // whole ratio, even next to a borrowed symbol.
-                        for o in options.iter_mut().filter(|o| weaker(o)) {
-                            o.cost = o.cost.saturating_sub(100_000);
                         }
                     }
                 }
@@ -2085,9 +2039,6 @@ impl Parser {
             .map(|(points, _)| *points)
             .fold(0f64, f64::max);
         for (points, alt) in &mut out {
-            if *points < best_scale && alt.uses.iter().any(|s| matches!(s, Sense::Scale(_))) {
-                alt.cost = alt.cost.saturating_add(100_000);
-            }
             let ratio = best / points.max(f64::MIN_POSITIVE);
             let other = prior / points.max(f64::MIN_POSITIVE);
             let mut cost = if alt.reading.is_some() {
