@@ -273,7 +273,15 @@ fn a_contested_connector_teaches_the_language_only_when_it_corrects_a_failed_rea
     let r = request("en");
     let e = engine(&["sl", "en"], "en");
     let first = engine(&["en", "sl"], "en");
-    for text in ["0 K in F", "€49.99 in USD", "8 oz + 1 lb in oz"] {
+    for text in [
+        "0 K in F",
+        "€49.99 in USD",
+        "8 oz + 1 lb in oz",
+        "1 troy oz in g",
+        "how much is 100 eur in usd",
+        "tell me 70 F in C",
+        "what's 5 usd in eur",
+    ] {
         let result = e.answer(text, &r);
         assert_eq!(result.error, None, "{text}");
         assert_eq!(result.languages, ["en"], "{text}");
@@ -286,6 +294,10 @@ fn a_contested_connector_teaches_the_language_only_when_it_corrects_a_failed_rea
         "-40 N in lbf",
         "100 Nm in lb-ft",
     ] {
+        assert!(e.answer(text, &r).languages.is_empty(), "{text}");
+    }
+    // A word that can only be omitted does not compete with a conversion.
+    for text in ["1,500 m to km", "convert 72 f to c please"] {
         assert!(e.answer(text, &r).languages.is_empty(), "{text}");
     }
     let combined = e.answer("1.500 km in m", &r);

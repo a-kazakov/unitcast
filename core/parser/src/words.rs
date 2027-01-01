@@ -294,6 +294,7 @@ impl Parser {
         options: &mut [Alternative],
         tokens: &[Token],
         phrase: &Phrase,
+        prior: Option<&Term>,
         next: &Phrase,
     ) {
         let Some(target) = options
@@ -307,7 +308,8 @@ impl Parser {
         if !options.iter().any(|o| {
             o.cost < target.cost
                 && o.languages.is_disjoint(&target.languages)
-                && o.roles().next().is_some()
+                && o.roles()
+                    .any(|(role, _)| !matches!(role, Production::Ignore))
         }) {
             // A percentage or range may force a different reading
             // even when conversion was the first choice.
@@ -339,6 +341,18 @@ impl Parser {
             let Some(rest) = tokens.get(i..) else {
                 return false;
             };
+            // Starting a competing spelling inside a compound name
+            // only works if its prefix has a meaning of its own.
+            if i < start
+                && let Some(p) = prior
+                && let Some(t) = rest.first()
+                && t.span.start > p.token.span.start
+                && let Some(prefix) =
+                    tokens.get(tokens.partition_point(|t| t.span.start < p.token.span.start)..i)
+                && !self.known(&folded_key(&key(prefix)))
+            {
+                return false;
+            }
             (2..=rest.len().min(9)).any(|width| {
                 rest.get(..width).is_some_and(|group| {
                     group.last().is_some_and(|t| {
@@ -781,13 +795,20 @@ impl Parser {
             if phrase.languages.len() > 1 || local_zone {
                 for other in &phrases {
                     if other.token.kind != TokenKind::Word
-                        || self
-                            .words
-                            .get(&folded_key(&other.token.text))
-                            .is_some_and(|words| words.iter().any(|w| w.lang.is_none()))
                         || other.token.span == phrase.token.span
                         || !local_zone && phrase.languages.is_subset(&other.languages)
                     {
+                        continue;
+                    }
+                    // Discarded filler cannot promote a competing language.
+                    let key = folded_key(&other.token.text);
+                    if self.words.get(&key).is_some_and(|words| {
+                        words.iter().any(|w| w.lang.is_none())
+                            || words
+                                .iter()
+                                .all(|w| matches!(w.sense, Sense::Role(Production::Ignore, _)))
+                                && self.entries(&key).next().is_none()
+                    }) {
                         continue;
                     }
                     for code in other
@@ -976,7 +997,7 @@ impl Parser {
             if phrase.languages.len() > 1
                 && let Some(following) = next
             {
-                self.contested_connector(&mut options, tokens, phrase, following);
+                self.contested_connector(&mut options, tokens, phrase, terms.last(), following);
             }
             if before && next.is_some() && options.iter().any(|o| o.unit.is_some()) {
                 let weaker =
