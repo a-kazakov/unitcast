@@ -667,13 +667,17 @@ impl<'a> Reader<'a> {
                 let paired = self.has(|r| matches!(r, PairedRange));
                 let end = self.has(|r| matches!(r, RangeEnd));
                 let mark = self.span();
+                let kind = self.range_kind(start);
                 self.step();
-                let endpoint = if left.moment() && !self.has(|r| matches!(r, CurrentMoment)) {
+                let endpoint = if kind == ClockUse::Interval
+                    && left.moment()
+                    && !self.has(|r| matches!(r, CurrentMoment))
+                {
                     JOIN
                 } else {
                     SUM
                 };
-                let right = self.expression(endpoint)?;
+                let right = self.range_endpoint(kind, endpoint)?;
                 if paired && left.kind() != right.kind() {
                     return Err(error(Reason::Syntax, mark));
                 }
@@ -718,15 +722,8 @@ impl<'a> Reader<'a> {
                 if precedence < min {
                     break;
                 }
-                // Resolve the next occurrence of an undated zoned clock
-                // before a shift gives it a date.
-                if precedence == SUM
-                    && left.kind() == Kind::Time
-                    && self.clock_use == ClockUse::Countdown
-                    && self.suffixed_zone()
-                {
-                    let span = left.span();
-                    left = self.next_occurrence(left, span)?;
+                if precedence == SUM {
+                    left = self.countdown_clock(left)?;
                 }
                 self.step();
                 if operator == Operator::Divide
@@ -786,6 +783,9 @@ impl<'a> Reader<'a> {
                     continue;
                 }
                 let mut rhs = self.expression(precedence.saturating_add(1))?;
+                if operator == Operator::Add {
+                    rhs = self.countdown_clock(rhs)?;
+                }
                 // A discount without its own price is the remaining
                 // percentage. A phrase with a price is already a sum.
                 if rhs.discount.is_some() && operator != Operator::Subtract {

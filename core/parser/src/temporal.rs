@@ -18,12 +18,35 @@ impl Reader<'_> {
         result
     }
 
-    fn range_endpoint(&mut self, kind: ClockUse) -> Result<Value> {
+    pub(super) fn range_kind(&self, start: usize) -> ClockUse {
+        let mut words = self
+            .words
+            .get(start..self.at)
+            .into_iter()
+            .flatten()
+            .filter(|w| !matches!(w.token.text.as_str(), "(" | ")"));
+        if words
+            .next()
+            .is_some_and(|w| w.alt.has(|p| matches!(p, CurrentMoment)))
+            && words.next().is_none()
+        {
+            ClockUse::Countdown
+        } else {
+            ClockUse::Interval
+        }
+    }
+    pub(super) fn range_endpoint(&mut self, kind: ClockUse, min: u8) -> Result<Value> {
         let outer = std::mem::replace(&mut self.clock_use, kind);
-        let value = self.endpoint(SUM);
+        let value = self.endpoint(min).and_then(|v| self.countdown_clock(v));
         self.clock_use = outer;
-        let value = value?;
-        if kind == ClockUse::Countdown && value.kind() == Kind::Time && self.suffixed_zone() {
+        value
+    }
+    // Resolve an undated source clock before a shift gives it a date.
+    pub(super) fn countdown_clock(&self, value: Value) -> Result<Value> {
+        if self.clock_use == ClockUse::Countdown
+            && value.kind() == Kind::Time
+            && self.suffixed_zone()
+        {
             let span = value.span();
             self.next_occurrence(value, span)
         } else {
@@ -104,7 +127,7 @@ impl Reader<'_> {
                 .and_then(|i| self.words.get(i))
                 .map_or(start, |unit| unit.token.span.union(start));
             self.step();
-            let value = self.range_endpoint(ClockUse::Countdown)?;
+            let value = self.range_endpoint(ClockUse::Countdown, SUM)?;
             return self.remaining(value, start).map(Some);
         }
         if (!relative
@@ -120,7 +143,7 @@ impl Reader<'_> {
             let opening = self.word();
             let endpoint = self.get(1);
             let begin = self.at;
-            let mut left = self.range_endpoint(ClockUse::Interval)?;
+            let mut left = self.range_endpoint(ClockUse::Interval, SUM)?;
             self.range_start = false;
             // A two-word opening may share its second word with a
             // clock prefix. Keep both words outside the first hour.
@@ -167,14 +190,9 @@ impl Reader<'_> {
             if !self.has(|p| matches!(p, RangeMiddle)) {
                 return Err(self.failure(Reason::Syntax));
             }
-            let kind = if matches!(self.words.get(begin..self.at), Some([now]) if now.alt.has(|p| matches!(p, CurrentMoment)))
-            {
-                ClockUse::Countdown
-            } else {
-                ClockUse::Interval
-            };
+            let kind = self.range_kind(begin);
             self.step();
-            let right = self.range_endpoint(kind)?;
+            let right = self.range_endpoint(kind, SUM)?;
             let mut result = self
                 .range(left, right)
                 .map_err(|_| incompatible(self.from(start)))?;
