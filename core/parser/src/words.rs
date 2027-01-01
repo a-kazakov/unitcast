@@ -66,7 +66,7 @@ impl Parser {
                     .take(2)
                     .find(|p: &&Phrase| p.token.text != "(")
                     .is_some_and(|p| {
-                        p.token.text == "/"
+                        p.token.text == "/" && !p.token.space && !first.space
                             || self
                                 .words
                                 .get(&folded_key(&p.token.text))
@@ -112,9 +112,11 @@ impl Parser {
                         if n > 1
                             && found.is_empty()
                             && group.get(1).is_some_and(|w| w.space)
-                            && phrases
-                                .last()
-                                .is_some_and(|p| p.token.value().is_none() || rest.get(n).is_some())
+                            && phrases.last().is_some_and(|p| {
+                                p.token.value().is_none()
+                                    || rest.get(n).is_some()
+                                    || phrases.len() > 1
+                            })
                             && self.words.get(&folded_key(&first.text)).is_some_and(|w| {
                                 w.iter()
                                     .any(|x| matches!(x.sense, Sense::Role(Production::Target, _)))
@@ -222,6 +224,14 @@ impl Parser {
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             let next = phrases.get(i.saturating_add(1));
             for option in &mut options {
+                if option
+                    .unit
+                    .and_then(|i| self.data.spellings.get(i))
+                    .is_some_and(|u| u.written_before && !u.written_after)
+                    && next.is_some_and(|p| p.token.value().is_some())
+                {
+                    option.cost = option.cost.saturating_sub(100);
+                }
                 if option.uses.iter().any(|s| matches!(s, Sense::Function(_)))
                     && next.is_some_and(|p| p.token.text == "(")
                 {
@@ -438,7 +448,14 @@ impl Parser {
                     groups.pop();
                 }
                 for senses in groups {
-                    let cost = if senses
+                    let cost = if senses.iter().any(|s| {
+                        matches!(
+                            s,
+                            Sense::Role(Production::Sides | Production::LeadingRate, _)
+                        )
+                    }) {
+                        -1
+                    } else if senses
                         .iter()
                         .any(|s| matches!(s, Sense::Role(Production::JoinUnits, _)))
                     {
@@ -476,6 +493,27 @@ impl Parser {
         if choose_words.len() == 1 && (p.languages.len() < 2 || unit_count == 0) {
             for (_, alt) in out.iter_mut().skip(unit_count) {
                 alt.reading = None;
+            }
+        }
+        // In a run of adjacent quantities a word of a later language
+        // gives way to an earlier language that uses it as a unit.
+        if after_number && !p.token.space && unit_count > 0 {
+            let first_unit = out
+                .iter()
+                .take(unit_count)
+                .flat_map(|(_, o)| o.languages.iter())
+                .filter_map(|l| weights.get(l))
+                .copied()
+                .fold(0., f64::max);
+            for (_, alt) in out.iter_mut().skip(unit_count) {
+                if alt.roles().next().is_some()
+                    && alt
+                        .languages
+                        .iter()
+                        .any(|l| weights.get(l).is_some_and(|w| *w < first_unit))
+                {
+                    alt.cost = alt.cost.saturating_add(100_000);
+                }
             }
         }
         let best = out.iter().map(|(points, _)| *points).fold(0f64, f64::max);
