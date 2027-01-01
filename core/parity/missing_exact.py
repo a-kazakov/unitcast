@@ -1,4 +1,4 @@
-"""Check a newly available exact form against the unchanged 100-place copy."""
+"""Check a newly available exact form against the unchanged 100-digit copy."""
 
 from copy import deepcopy
 from decimal import Decimal, localcontext, ROUND_HALF_UP
@@ -25,13 +25,15 @@ def missing_exact(r, a, b):
         (p["text"] for p in x["precise"] if p["way"] == "Precise" and p["digits"] == 100),
         "",
     )
-    if not match or not re.fullmatch(r"-?[0-9]+[.,][0-9]{100}", precise):
+    if not match or not re.fullmatch(r"-?[0-9]+[.,][0-9]+", precise):
         return False
     sign, multiple, pi, denominator = match.groups()
     with localcontext() as ctx:
         ctx.prec = 150
         number = Decimal(sign + multiple) * (PI if pi else 1) / int(denominator or 1)
         reference = Decimal(precise.replace(",", "."))
+        if len(reference.as_tuple().digits) != 100:
+            return False
         if number.quantize(reference, rounding=ROUND_HALF_UP) != reference:
             return False
     predicted = deepcopy(a)

@@ -1,3 +1,5 @@
+from temporal import temporal
+from known import fragments, written_line
 from fragments import fragment
 from visible import visible
 from rate_chains import rate_chain
@@ -127,4 +129,12 @@ def classify(req, old, new, section=None):
         return "accepted", label
     if section == "generated" and visible(req, old, new):
         return "accepted", "visible_formula"
+    if section == "generated" and temporal(req, old, new):
+        return "accepted", "joined_durations"
+    if label := fragments(req, old, new, section):
+        return "accepted", label
+    if section in {"soup", "generated"} and old.get("answers") and new.get("answers"):
+        adjusted = dict(old, parsed=new["parsed"])
+        if missing_exact(req, adjusted, new) and written_line(req, dict(new, parsed=old["parsed"]), new):
+            return "old bugs", "missing_exact"
     return "open", ""

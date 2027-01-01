@@ -22,3 +22,8 @@ before applying any exception. Kotlin defects have a separate list in
 | Generated questions in arithmetic | `15211 + 80 с отстъпка 20%` | A trailing discount can apply to the whole sum. The displayed expression gives 12,232.8. Check the entire answer list by calculating the printed reading independently. |
 | Unconnected questions | `100円の20%オフ 1ドルは何円` | Two separate questions joined by a space can require an operator. Neither part alone may fail. |
 | Incompatible addition | `50287 + descuento del 20% en 80 €` | A scalar cannot be added to a discounted price. Reject the sum instead of inventing a ratio. |
+| Grouping and spelling in generated expressions | `20 pund i kronor` inside a division | Unit names may expand or abbreviate and a product in a denominator can use parentheses. The full result, including precise copies and histories, must be identical. |
+| Suggestions after joined questions | `40 h at 8 h/day in days per 50 min at 12 km/h` | A further target may change the grouping of a chain. Only offer units that can be appended. The result and saved state stay identical. |
+| Successive angular targets | `arg(-1) s deg` | Reading the last target as degrees gives 180°, as does showing zero arcseconds as part of a combined angle. |
+| Long sums | One hundred copies of `$3 each for 5 items` added together | The bounded reader can complete this expression for 1,500.00 USD. The old reader stopped at its complexity limit. |
+| Joined intervals | A duration followed by a second question about time | Treat adjacent quantities as an implicit operation where compatible. Check the result against the two durations independently. |

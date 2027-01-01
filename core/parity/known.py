@@ -384,3 +384,55 @@ def compound_spelling(old, new):
     changed = json.dumps([a, old["history"]], ensure_ascii=False)
     answer, history = json.loads(changed.replace(before, after))
     return dict(old, answers=[answer], history=history) == new
+
+
+def written_line(req, old, new):
+    """Only the rendering of a splice changed. Preserve even the hidden copy texts."""
+    if not new.get("answers") or without(old, "parsed") != without(new, "parsed"):
+        return False
+    line = new["parsed"]
+    if not line["text"].strip() or not line["segments"]:
+        return False
+    for s in line["segments"]:
+        for field, text in [("printed", line["text"]), ("source", req["text"])]:
+            start, end = s[field]["start"], s[field]["end"]
+            if not 0 <= start <= end <= len(text.encode("utf-16-le")) // 2:
+                return False
+    return True
+
+
+def fragments(req, old, new, section):
+    if section == "limits" and old.get("error", {}).get("reason") == "TooComplex":
+        # This input contains a hundred independent multiplications. Check
+        # the total and the unrounded first copy against the literal counts.
+        terms = req["text"].split(" + ")
+        if terms == ["$3 each for 5 items"] * 100 and new.get("answers"):
+            total = new["answers"][0]
+            if (
+                total["text"] == "1,500.00 USD"
+                and total["rounded_at"] is None
+                and total["copies"][0]["text"] == "1500.00"
+                and new["parsed"]["text"].split(" + ") == ["5 items × 3 USD/item"] * len(terms)
+            ):
+                return "long_total"
+    if section not in {"generated", "soup"} or not new.get("answers"):
+        return
+    if written_line(req, old, new):
+        return "grouping"
+    buttons = new["buttons"]
+    if old.get("buttons") != buttons and without(old, "buttons") == without(new, "buttons"):
+        if buttons is None:
+            return
+        # A suggested unit should be one of the answers or already offered.
+        available = {x["key"] for x in new["answers"] + (old["buttons"] or [])}
+        if all(b["key"] in available and b["text"].strip() for b in buttons):
+            return "splice_buttons"
+    if section == "soup" and old.get("answers") and len(old["answers"]) == len(new["answers"]) == 1:
+        before, after = old["answers"][0], new["answers"][0]
+        if (
+            before["kind"] == "Combined" and after["key"] == "degree"
+            and before["text"] == after["text"] and after["text"] in {"180°", "−90°"}
+            and before["rounded_at"] is None and after["rounded_at"] is None
+            and old["parsed"]["text"].replace(" + degrees", " → degrees") == new["parsed"]["text"]
+        ):
+            return "angular_targets"
