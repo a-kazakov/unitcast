@@ -347,3 +347,21 @@ fn factorial_error_includes_the_parenthesized_argument() {
 mod measures;
 #[path = "support/stream.rs"]
 mod stream;
+
+#[test]
+fn equal_exponents_preserve_the_order_of_the_written_dimensions() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (query, expected) in [
+        ("10 m/s/50 / 5 kg / 0 L", "∞ s⁻¹·kg⁻¹·m⁻²"),
+        ("3 * 20 quid * 10 km / 0 min", "∞ USD·m/s"),
+        (
+            "10 km / (3 h - 180 min) per $1.50 per mile * 8 km",
+            "∞ m³/s/USD",
+        ),
+        ("cbrt(-27) / 360 deg / (90 deg - 90 deg)", "∞°⁻²"),
+    ] {
+        let result = e.answer(query, &r);
+        assert_eq!(result.answers[0].text, expected, "{query}");
+    }
+}

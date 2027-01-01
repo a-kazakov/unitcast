@@ -7,7 +7,11 @@ use unitcast_number::{Fraction, NumberText, Precision, Scalar, Signed, ToPrimiti
 use unitcast_parser::{Constant, Expr, Function, Node, Operator, PrintedWords, UnitPlace};
 
 pub(crate) fn amount(number: &str, symbol: &str) -> String {
-    if symbol.chars().any(char::is_alphanumeric) {
+    // Exponents are part of a sign, not digits of the unit name.
+    if symbol
+        .chars()
+        .any(|c| c.is_alphanumeric() && !"⁰¹²³⁴⁵⁶⁷⁸⁹".contains(c))
+    {
         format!("{number} {symbol}")
     } else {
         format!("{number}{symbol}")
