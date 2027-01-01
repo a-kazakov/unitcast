@@ -24,3 +24,48 @@ fn now_ends_a_range_after_a_zoned_time() {
         );
     }
 }
+
+#[test]
+fn source_zone_follows_the_complete_clock_and_date() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2027-01-05T17:00:00Z".parse().unwrap();
+    for (query, expected) in [
+        ("Friday 5 pm in Berlin to New York", "2027-01-08T16:00:00Z"),
+        ("5 pm Friday in Berlin to New York", "2027-01-08T16:00:00Z"),
+        ("5 pm Friday in Berlin", "2027-01-09T01:00:00Z"),
+        ("3pm in UTC+2 to UTC", "2027-01-05T13:00:00Z"),
+        ("3pm in UTC-03:30 to UTC", "2027-01-05T18:30:00Z"),
+        ("3pm in UTC+2", "2027-01-05T23:00:00Z"),
+    ] {
+        let answer = e.answer(query, &r);
+        let row = answer.answers.first().unwrap();
+        assert!(
+            row.copies.iter().any(|copy| copy.text == expected),
+            "{query} gave {} {:?}",
+            row.text,
+            answer.parsed
+        );
+        let printed = answer.parsed.unwrap().text;
+        assert_eq!(e.answer(&printed, &r).answers, answer.answers, "{printed}");
+    }
+}
+
+#[test]
+fn device_time_zones_can_be_fixed_offsets() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    for zone in ["GMT+05:30", "UTC+05:30", "UT+05:30", "+05:30"] {
+        r.zone = zone.into();
+        let a = e.answer("now in UTC", &r);
+        assert_eq!(a.error, None, "{zone}");
+        assert!(
+            a.answers
+                .first()
+                .unwrap()
+                .copies
+                .iter()
+                .any(|copy| copy.text == "2026-12-30T05:36:00Z")
+        );
+    }
+}
