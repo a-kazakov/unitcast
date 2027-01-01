@@ -1089,26 +1089,33 @@ impl Parser {
                     p.token.value().is_some()
                         || matches!(p.token.kind, TokenKind::Fraction(..))
                         || matches!(p.token.text.as_str(), "+" | "-")
+                        || self
+                            .words
+                            .get(&folded_key(&p.token.text))
+                            .is_some_and(|words| {
+                                words.iter().any(|w| {
+                                    matches!(w.sense, Sense::Constant(_) | Sense::Number(_))
+                                        || prefix(&w.sense)
+                                })
+                            })
                 });
-                if next.is_some_and(|p| p.token.text == "(") {
-                    options.retain(|a| a.unit.is_none());
-                } else if operand && argument {
-                    // A prefix symbol can itself introduce the amount.
-                    options.retain(|a| {
-                        a.unit
-                            .and_then(|i| self.data.spellings.get(i))
-                            .is_none_or(|s| s.written_before)
+                // A symbol written before an amount keeps that meaning
+                // unless parentheses explicitly mark a function call.
+                let mut spellings = options
+                    .iter()
+                    .filter_map(|a| self.data.spellings.get(a.unit?))
+                    .filter(|unit| {
+                        let name = phrase_key(&unit.text);
+                        name == phrase.token.text
+                            || !unit.case_sensitive
+                                && name.to_lowercase() == phrase.token.text.to_lowercase()
                     });
-                } else if options.iter().any(|a| {
-                    a.unit
-                        .and_then(|i| self.data.spellings.get(i))
-                        .is_some_and(|unit| {
-                            let name = phrase_key(&unit.text);
-                            name == phrase.token.text
-                                || !unit.case_sensitive
-                                    && name.to_lowercase() == phrase.token.text.to_lowercase()
-                        })
-                }) {
+                let shared = spellings.clone().next().is_some();
+                let prefix_unit = spellings.any(|s| s.written_before);
+                if next.is_some_and(|p| p.token.text == "(") || operand && argument && !prefix_unit
+                {
+                    options.retain(|a| a.unit.is_none());
+                } else if shared {
                     options.retain_mut(|a| {
                         let used = a.uses.is_empty();
                         a.uses.retain(|s| !prefix(s));

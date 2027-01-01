@@ -498,6 +498,8 @@ fn a_function_can_open_an_operand_even_when_its_name_also_denotes_a_unit() {
         ("ro", "cot 45 deg", "1"),
         ("rm", "tg 45 deg", "1"),
         ("en", "sec 60 deg", "2"),
+        ("en", "sec pi", "−1"),
+        ("en", "sec acos(0.5)", "2"),
         ("en", "lb 8", "3"),
         ("en", "1 + sec 60 deg", "3"),
         ("en", "2 * lb 8", "6"),
