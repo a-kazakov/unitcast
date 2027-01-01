@@ -1,9 +1,8 @@
 use super::*;
 use std::collections::BTreeSet;
-use std::ops::{Mul, Sub};
 use unitcast_catalog::{Factor, key, single_id};
 use unitcast_converter::{Expression, Row};
-use unitcast_number::{Fraction, NumberText, Precision, Scalar, Signed, ToPrimitive, integer};
+use unitcast_number::{Fraction, NumberText, Precision, Scalar, ToPrimitive, integer};
 use unitcast_parser::{Constant, Expr, Function, Node, Operator, PrintedWords, UnitPlace};
 
 pub(crate) fn amount(number: &str, symbol: &str) -> String {
@@ -407,14 +406,7 @@ impl<'a> Render<'a> {
                 Some(key(unit)),
             );
         }
-        if let Some((x, y)) = value.parts()
-            && [x, y].iter().any(|v| {
-                let shown = self.numbers.write(v, Precision::Plain, None).value;
-                v.abs().sub(shown).abs().mul(integer(1_000_000_000_000)) > v.abs()
-            })
-        {
-            a.rounded_at = Some(0);
-        }
+        a.rounded_at = self.numbers.complex_rounded(value).then_some(0);
         a.formatted();
         a
     }

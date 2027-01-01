@@ -704,6 +704,10 @@ fn least_written_part() {
 #[test]
 fn complex_and_infinite() {
     let e = Reader::new();
+    let hidden = e.main("1.0000000000001i");
+    assert_eq!(hidden.text, "i");
+    assert_eq!(hidden.rounded_at, Some(0));
+    assert_eq!(e.main("1i").rounded_at, None);
     for (q, want) in [
         ("(3 + 4i) * (1 - 2i)", &["11 − 2i", "11.18 ∠ −10.3°"][..]),
         ("1/i", &["−i", "1 ∠ −90°"]),

@@ -248,6 +248,23 @@ impl NumberText {
         Err(Error::TooLarge)
     }
 
+    /// A component obtained entirely by rational operations can be
+    /// compared exactly even when its last digit is far below the display
+    /// precision. Only approximate calculations need a noise tolerance.
+    pub fn complex_rounded(&self, value: &Scalar) -> bool {
+        value.parts().is_some_and(|(real, imaginary)| {
+            [real, imaginary].into_iter().any(|part| {
+                let shown = self.write(part, Precision::Plain, None).value;
+                let size = part.abs();
+                if value.trace.is_none() {
+                    size != shown
+                } else {
+                    std::ops::Sub::sub(&size, shown).abs().mul(ten(12)) > size
+                }
+            })
+        })
+    }
+
     pub fn scalar(&self, value: &Scalar, before_unit: bool) -> String {
         let cleaned = value.value.cleaned();
         let Some((a, b)) = cleaned.parts() else {
