@@ -126,6 +126,8 @@ imperial-pint|one=imperial pint;imperial pints|imp pt|pint@GB,pints@GB,pt@GB,imp
 quart|one=US quart;US quarts|US qt|quart,quarts,qt
 tablespoon|one=US tablespoon;US tablespoons|tbsp|tablespoon,tablespoons,tbsp
 teaspoon|one=US teaspoon;US teaspoons|tsp|teaspoon,teaspoons,tsp
+metric-tablespoon|one=metric tablespoon;metric tablespoons|metric tbsp|metric tbsp
+metric-teaspoon|one=metric teaspoon;metric teaspoons|metric tsp|metric tsp
 gill|one=US gill;US gills||gill,gills
 hogshead|one=US hogshead;US hogsheads|one=hogshead;hogsheads|hogshead,hogsheads
 bushel|one=US bushel;US bushels|bu|bushel,bushels,bu

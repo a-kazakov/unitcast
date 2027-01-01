@@ -21,3 +21,79 @@ fn names_for_money_work_without_a_second_language() {
         assert_eq!(result.answers[0].key.as_deref(), Some("EUR"), "{text}");
     }
 }
+
+#[test]
+fn spoon_sizes_follow_the_language_and_can_be_changed_in_the_menu() {
+    for (language, text, metric, other, expected) in [
+        (
+            "de",
+            "3 Esslöffel in ml",
+            "metric-tablespoon",
+            "tablespoon",
+            "45",
+        ),
+        (
+            "de",
+            "3 Teelöffel in ml",
+            "metric-teaspoon",
+            "teaspoon",
+            "15",
+        ),
+        (
+            "ja",
+            "大さじ3は何ml",
+            "metric-tablespoon",
+            "tablespoon",
+            "45",
+        ),
+        ("ja", "小さじ3 → ml", "metric-teaspoon", "teaspoon", "15"),
+        (
+            "ar",
+            "3 ملاعق كبيرة → ml",
+            "metric-tablespoon",
+            "tablespoon",
+            "45",
+        ),
+        (
+            "ar",
+            "3 ملاعق صغيرة → ml",
+            "metric-teaspoon",
+            "teaspoon",
+            "15",
+        ),
+    ] {
+        let e = engine(&[language], language);
+        let mut r = request(language);
+        let result = e.answer(text, &r);
+        assert_eq!(result.error, None, "{text}");
+        assert_eq!(result.units[0], metric, "{text}");
+        assert_eq!(result.answers[0].number, expected, "{text}");
+        let other_id = format!("1*{other}^1");
+        let menu = result
+            .menus
+            .iter()
+            .find(|m| m.options.iter().any(|option| option.reading == other_id));
+        assert!(menu.is_some(), "{text}: {:?}", result.menus);
+        let menu = menu.unwrap();
+        assert_eq!(menu.selected, format!("1*{metric}^1"));
+        r.picks = vec![unitcast::Pick {
+            start: menu.span.start,
+            end: menu.span.end,
+            reading: other_id,
+            default: false,
+        }];
+        let earlier = e.answer(text, &r);
+        assert_eq!(earlier.units[0], other, "{text}");
+        assert_ne!(earlier.answers[0].number, expected, "{text}");
+    }
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    assert_eq!(
+        e.answer("3 tablespoons in ml", &r).answers[0].number,
+        "44.36"
+    );
+    assert_eq!(
+        e.answer("3 metric tablespoons in ml", &r).answers[0].number,
+        "45"
+    );
+}

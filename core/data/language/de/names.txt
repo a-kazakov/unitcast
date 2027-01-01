@@ -11,6 +11,12 @@ metric-horsepower|one=Pferdestärke;Pferdestärken|PS|!PS,ps
 imperial-pint|one=Imp. Pint;Imp. Pints|Imp. pt|Imp. pt,pint Imp.,pt Imp.
 short-ton|one=Short Ton;Short Tons||tn. sh.
 imperial-gallon|one=Imp. Gallone;Imp. Gallonen|Imp. gal|Imp. gal
+*metric-tablespoon|Esslöffel,Esslöffels,Esslöffeln
+*metric-teaspoon|Teelöffel,Teelöffels,Teelöffeln
+tablespoon|US-Esslöffel|US-EL|US-EL,Esslöffel,Esslöffels,Esslöffeln
+teaspoon|US-Teelöffel|US-TL|US-TL,Teelöffel,Teelöffels,Teelöffeln
+metric-tablespoon|Esslöffel|EL|EL,Esslöffels,Esslöffeln
+metric-teaspoon|Teelöffel|TL|TL,Teelöffels,Teelöffeln
 horsepower|one=britische Pferdestärke;britische Pferdestärken|hp|hp
 watt-hour|one=Wattstunde;Wattstunden|Wh|+wattstunde,+wattstunden
 ampere-hour|one=Amperestunde;Amperestunden|Ah|+amperestunde,+amperestunden

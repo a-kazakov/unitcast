@@ -110,6 +110,8 @@ imperial-pint|L^3|1/8*imperial-gallon|-
 quart|L^3|1/4*gallon|-
 tablespoon|L^3|1/256*gallon|-
 teaspoon|L^3|1/768*gallon|-
+metric-tablespoon|L^3|0.015*liter|-
+metric-teaspoon|L^3|0.005*liter|-
 gill|L^3|1/32*gallon|-
 hogshead|L^3|63*gallon|-
 bushel|L^3|0.03523907016688|-

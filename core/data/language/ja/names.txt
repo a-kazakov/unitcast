@@ -13,6 +13,12 @@ short-ton|米トン||s/t
 imperial-gallon|英ガロン|英ガロン|gal Imp.
 horsepower|英馬力|hp|hp,馬力
 cup|米カップ||
+*metric-tablespoon|大さじ,<大さじ,テーブルスプーン
+*metric-teaspoon|小さじ,<小さじ,ティースプーン
+tablespoon|米大さじ|米大さじ|テーブルスプーン
+teaspoon|米小さじ|米小さじ|ティースプーン
+metric-tablespoon|大さじ|大さじ|<大さじ,テーブルスプーン,計量大さじ
+metric-teaspoon|小さじ|小さじ|<小さじ,ティースプーン,計量小さじ
 >mile/gallon|=米mpg
 >0.2 liter|カップ
 celsius|摂氏度|°C|摂氏,<摂氏,度,℃,セ氏
