@@ -204,6 +204,14 @@ impl Parser {
                     .entries(key)
                     .any(|(_, u)| u.reading.factors.iter().any(|(_, n)| *n > 1));
         }
+        // A zone suffix and the next destination marker may form
+        // a phrase with an unrelated meaning when read together.
+        if previous.is_some_and(|p| !p.zones.is_empty())
+            && has(&first.text, |r| matches!(r, Production::ZoneLast))
+            && has(&next.text, |r| matches!(r, Production::Target))
+        {
+            return true;
+        }
         // Keep a range ending outside the target span when the unit is
         // identical with and without it.
         if previous.is_some_and(|p| has(&p.token.text, |r| matches!(r, Production::UnitQuestion)))
@@ -1345,22 +1353,41 @@ impl Parser {
         next: Option<&Phrase>,
         options: &mut Vec<Alternative>,
     ) {
-        // A function that shares a spelling with a unit requires
-        // parentheses, including after a division sign.
+        // A shared name can open a function argument at the start
+        // of an operand. A slash still introduces a denominator.
         let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
         if options.len() > 1 && options.iter().any(|a| a.uses.iter().any(prefix)) {
+            let operand = previous.is_none_or(|term| {
+                if term.token.text == "/"
+                    || term
+                        .options
+                        .iter()
+                        .any(|a| a.has(|r| matches!(r, Production::JoinUnits)))
+                {
+                    return false;
+                }
+                matches!(term.token.text.as_str(), "(" | "+" | "-" | "*" | "^")
+                    || term.options.iter().any(|a| {
+                        a.uses.iter().any(|s| matches!(s, Sense::Operator(_)))
+                            || a.has(|r| matches!(r, Production::Infix(PHRASE, ..)))
+                    })
+            });
+            // A symbol written before an amount keeps that meaning
+            // unless parentheses explicitly mark a function call.
+            let mut spellings = options
+                .iter()
+                .filter_map(|a| self.data.spellings.get(a.unit?))
+                .filter(|unit| {
+                    let name = phrase_key(&unit.text);
+                    name == phrase.token.text
+                        || !unit.case_sensitive
+                            && name.to_lowercase() == phrase.token.text.to_lowercase()
+                });
+            let shared = spellings.clone().next().is_some();
+            let prefix_unit = spellings.any(|s| s.written_before);
             if next.is_some_and(|p| p.token.text == "(") {
                 options.retain(|a| a.unit.is_none());
-            } else if options.iter().any(|a| {
-                a.unit
-                    .and_then(|i| self.data.spellings.get(i))
-                    .is_some_and(|unit| {
-                        let name = phrase_key(&unit.text);
-                        name == phrase.token.text
-                            || !unit.case_sensitive
-                                && name.to_lowercase() == phrase.token.text.to_lowercase()
-                    })
-            }) {
+            } else if shared && (!operand || prefix_unit) {
                 options.retain_mut(|a| {
                     let used = a.uses.is_empty();
                     a.uses.retain(|s| !prefix(s));
