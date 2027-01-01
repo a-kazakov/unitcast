@@ -13,7 +13,7 @@ fn returns_angle(f: Function) -> bool {
 
 fn written_unit(node: &Node) -> Option<&str> {
     match &node.kind {
-        Expr::Quantity(_, u) | Expr::Convert(_, Target::Unit(u), _) if u.len() == 1 => {
+        Expr::Quantity(_, u) | Expr::Convert(_, Target::Unit(u), false) if u.len() == 1 => {
             u.first().map(|f| f.id.as_str())
         }
         Expr::Negate(x) => written_unit(x),
@@ -125,7 +125,7 @@ impl Reader<'_> {
         let old = std::mem::replace(v, Value::number(Fraction::one(), span));
         *v = if old.kind() == Kind::Percent {
             let quantity = self.attach(
-                Value::number(Fraction::one(), span),
+                Value::number(Fraction::one(), old.span()),
                 vec![unit],
                 false,
                 &Fraction::one(),

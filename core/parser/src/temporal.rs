@@ -156,6 +156,7 @@ impl Reader<'_> {
             Shape::of(Kind::Moment),
         );
         result.shifted = right.shifted;
+        result.year_inferred = left.year_inferred;
         Ok(result)
     }
     pub fn relative(&mut self, value: Value, span: Span, after: bool) -> Result<Value> {

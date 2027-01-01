@@ -34,6 +34,37 @@ impl Reader<'_> {
             }
         })
     }
+    /// Adjacent marks are part of the date, even when the same spelling is
+    /// also a unit that could follow the entire expression as its target.
+    fn date_mark(&self, accept: impl Fn(Production) -> bool) -> bool {
+        let Some(word) = self.word().filter(|w| !w.space) else {
+            return false;
+        };
+        word.alt.has(&accept)
+            || word.alt.unit.is_some()
+                && self
+                    .parser
+                    .words
+                    .get(&folded_key(&word.token.text))
+                    .is_some_and(|meanings| {
+                        meanings.iter().any(|m| {
+                            m.exact.as_ref().is_none_or(|s| *s == word.token.text)
+                                && matches!(m.sense, Sense::Role(r,_) if accept(r))
+                        })
+                    })
+    }
+    fn calendar_digits(&self, at: usize, lengths: std::ops::RangeInclusive<usize>) -> Option<i32> {
+        let token = self.get(at)?.token;
+        let digits = token.text.trim_end_matches('.');
+        if token.value().is_some()
+            && lengths.contains(&digits.len())
+            && digits.bytes().all(|c| c.is_ascii_digit())
+        {
+            digits.parse().ok()
+        } else {
+            None
+        }
+    }
     fn calendar_error(&self, start: Span) -> ParseError {
         let mut span = self.from(start);
         for word in self.words.iter().skip(self.at).take(12) {
@@ -51,11 +82,9 @@ impl Reader<'_> {
             if let Some(d) = civil(from.saturating_add(delta), month, day)
                 && (year.is_some() || d >= current)
             {
-                return Ok(Value::new(
-                    Expr::Date(d),
-                    self.from(start),
-                    Shape::of(Kind::Date),
-                ));
+                let mut value = Value::new(Expr::Date(d), self.from(start), Shape::of(Kind::Date));
+                value.year_inferred = year.is_none();
+                return Ok(value);
             }
             if year.is_some() {
                 break;
@@ -101,7 +130,7 @@ impl Reader<'_> {
             self.take(".");
         }
         let date = self.date_value(start, Some(year), month, day)?;
-        if self.has(|p| matches!(p, TimeSeparator)) {
+        if self.date_mark(|p| matches!(p, TimeSeparator)) {
             self.step();
             let time = self
                 .clock_value(true)
@@ -116,30 +145,42 @@ impl Reader<'_> {
             return Ok(None);
         };
         let start = self.span();
-        let offset = first.alt.roles().find_map(|(r, _)| match r {
-            WeekOffset(offset) => Some((offset, false)),
-            WeekdayShift(offset) => Some((offset, true)),
+        let shift = first.alt.roles().find_map(|(r, n)| match r {
+            WeekOffset(offset) => Some((offset, None)),
+            WeekdayShift(offset) => Some((offset, n)),
             _ => None,
         });
-        if let Some(day) = self.get(usize::from(offset.is_some())).and_then(|w| {
-            w.alt.uses.iter().find_map(|s| {
-                if let Sense::Weekday(d) = s {
-                    Some(*d)
-                } else {
-                    None
-                }
+        let whole = shift.and_then(|(_, day)| day);
+        if let Some(day) = whole.or_else(|| {
+            self.get(usize::from(shift.is_some())).and_then(|w| {
+                w.alt.uses.iter().find_map(|s| {
+                    if let Sense::Weekday(d) = s {
+                        Some(*d)
+                    } else {
+                        None
+                    }
+                })
             })
         }) {
-            if offset.is_some() {
+            if shift.is_some() && whole.is_none() {
                 self.step()
             }
             self.step();
+            let mut offset = shift.map(|(n, _)| n);
+            if offset.is_none()
+                && let Some(n) = self.word().and_then(|w| {
+                    w.alt
+                        .roles()
+                        .find_map(|(r, _)| if let WeekOffset(n) = r { Some(n) } else { None })
+                })
+            {
+                self.step();
+                offset = Some(n)
+            }
             let now = self.now_at(&self.home())?.date();
             let delta = day.saturating_sub(now.weekday() as i32);
             let days = match offset {
-                Some((n, false)) => delta.saturating_add(i32::from(n).saturating_mul(7)),
-                Some((1, true)) if delta <= 0 => delta.saturating_add(7),
-                Some((-1, true)) if delta >= 0 => delta.saturating_sub(7),
+                Some(n) => delta.saturating_add(i32::from(n).saturating_mul(7)),
                 None if delta < 0 => delta.saturating_add(7),
                 _ => delta,
             };
@@ -163,27 +204,31 @@ impl Reader<'_> {
         }
         let saved = self.at;
         let mut year = None;
-        if self
-            .get(1)
-            .is_some_and(|w| w.alt.has(|r| matches!(r, YearMark)))
+        if let Some(y) = self.calendar_digits(0, 4..=4)
+            && (self
+                .get(1)
+                .is_some_and(|w| w.alt.has(|r| matches!(r, YearMark)))
+                || self.month(1).is_some())
         {
-            year = self.whole_at(0);
+            year = Some(y);
             self.step();
-            self.step();
+            if self.has(|r| matches!(r, YearMark)) {
+                self.step();
+            }
         }
         let (month, day) = if let Some(m) = self.month(0) {
             self.step();
             let d = self
-                .whole_at(0)
+                .calendar_digits(0, 1..=2)
                 .ok_or_else(|| error(Reason::Syntax, start))?;
             self.step();
-            if self.has(|r| matches!(r, Ordinal)) || self.is(".") {
+            if self.date_mark(|r| matches!(r, Ordinal)) || self.is(".") {
                 self.step()
             }
             (m, d)
-        } else if let Some(d) = self.whole_at(0) {
+        } else if let Some(d) = self.calendar_digits(0, 1..=2) {
             self.step();
-            if self.has(|r| matches!(r, Ordinal)) || self.is(".") {
+            if self.date_mark(|r| matches!(r, Ordinal)) || self.is(".") {
                 self.step()
             }
             if self.has(|r| matches!(r, Infix(..))) && self.month(1).is_some() {
@@ -202,7 +247,7 @@ impl Reader<'_> {
         if year.is_none() {
             let before = self.at;
             self.take(",");
-            year = self.whole_at(0).filter(|n| *n >= 1000);
+            year = self.calendar_digits(0, 4..=4);
             if year.is_some() {
                 self.step();
                 self.take(".");

@@ -2,7 +2,8 @@
 use crate::{algebra::*, grammar::Reader, search::Result, *};
 use Production::*;
 use jiff::civil::Time;
-use unitcast_number::{CheckedDiv, One, integer};
+use std::ops::Add;
+use unitcast_number::{CheckedDiv, One, Zero, integer};
 
 pub(crate) fn clock(hour: i32, minute: i32, second: i32) -> Option<Time> {
     Time::new(
@@ -54,8 +55,14 @@ impl Reader<'_> {
         }
         Ok(initial)
     }
-    fn duration(&mut self, start: Span, digits: &[i32], short: bool) -> Result<Value> {
+    pub(super) fn duration(
+        &mut self,
+        span: Span,
+        digits: &[Fraction],
+        short: bool,
+    ) -> Result<Value> {
         let mut output = None;
+        let zero = digits.iter().all(Zero::is_zero);
         let mut unit = self.parser.data.clock.as_str();
         if short {
             unit = self
@@ -64,10 +71,9 @@ impl Reader<'_> {
                 .units
                 .get(unit)
                 .and_then(|u| u.part.as_deref())
-                .ok_or_else(|| incompatible(start))?
+                .ok_or_else(|| incompatible(span))?
         }
-        let span = self.from(start);
-        for (index, &n) in digits.iter().enumerate() {
+        for (index, n) in digits.iter().enumerate() {
             if index != 0 {
                 unit = self
                     .parser
@@ -77,9 +83,9 @@ impl Reader<'_> {
                     .and_then(|u| u.part.as_deref())
                     .ok_or_else(|| incompatible(span))?
             }
-            if n != 0 || index.saturating_add(1) == digits.len() && output.is_none() {
+            if !n.is_zero() || index == 0 && zero {
                 let amount = self.attach(
-                    Value::number(integer(i64::from(n)), span),
+                    Value::number(n.clone(), span),
                     vec![UnitFactor::new(unit, 1, span)],
                     false,
                     &Fraction::one(),
@@ -93,6 +99,17 @@ impl Reader<'_> {
         }
         output.ok_or_else(|| incompatible(span))
     }
+    fn starts_with_duration(&self, unit: &UnitSpelling) -> bool {
+        let data = &self.parser.data;
+        let Some((id, 1)) = unit.reading.factors.first() else {
+            return false;
+        };
+        data.units
+            .get(id)
+            .zip(data.units.get(&data.clock))
+            .is_some_and(|(first, clock)| first.dimension == clock.dimension)
+    }
+
     fn clock_mark(&self) -> Option<bool> {
         self.word()?.alt.roles().find_map(|(r, _)| {
             if let Meridiem(before) = r {
@@ -120,7 +137,7 @@ impl Reader<'_> {
         }
         let mut minute = 0;
         let mut second = 0;
-        let mut seconds = false;
+        let mut seconds = None;
         let mut fixed = false;
         let mut colon = false;
         let leading_zero = self.token().is_some_and(|t| t.text.starts_with('0'));
@@ -149,7 +166,7 @@ impl Reader<'_> {
                     .ok_or_else(|| self.failure(Reason::Syntax))?;
                 self.step();
                 if self.take(":") {
-                    seconds = true;
+                    seconds = self.token().and_then(Token::value).cloned();
                     second = self
                         .small_integer()
                         .ok_or_else(|| self.failure(Reason::Syntax))?;
@@ -236,9 +253,7 @@ impl Reader<'_> {
         let stated = open
             && !day_adjacent
             && !self.has(|r| matches!(r, TargetForm))
-            && self
-                .unit()
-                .is_some_and(|s| s.reading == UnitReading::single(&self.parser.data.clock));
+            && self.unit().is_some_and(|s| self.starts_with_duration(s));
         if minute >= 60 || second >= 60 {
             return Err(error(
                 Reason::InvalidNumber,
@@ -253,9 +268,9 @@ impl Reader<'_> {
             let numerator = integer(
                 i64::from(hour)
                     .saturating_mul(3600)
-                    .saturating_add(i64::from(minute).saturating_mul(60))
-                    .saturating_add(i64::from(second)),
-            );
+                    .saturating_add(i64::from(minute).saturating_mul(60)),
+            )
+            .add(seconds.unwrap_or_default());
             let amount = numerator
                 .checked_div(&integer(3600))
                 .ok_or_else(|| incompatible(span))?;
@@ -285,6 +300,7 @@ impl Reader<'_> {
                     && self.get(1).is_some_and(|w| w.alt.unit.is_some()));
         let start_duration = previous.is_some_and(|w| {
             matches!(w.token.text.as_str(), "*" | "/" | "+")
+                || w.alt.has(|p| matches!(p, Lasting))
                 || w.alt.has(|p| {
                     matches!(p, Production::Target) && !w.alt.has(|r| matches!(r, RangeMiddle))
                 })
@@ -306,11 +322,15 @@ impl Reader<'_> {
                     })
                 || start_duration)
         {
-            let mut fields = vec![hour, minute];
-            if seconds {
-                fields.push(second)
-            }
-            let mut duration = self.duration(start, &fields, !seconds && (per || hour >= 24))?;
+            let short = seconds.is_none()
+                && (hour >= 24
+                    || per
+                        && self
+                            .unit_after(1)
+                            .is_some_and(|u| !self.starts_with_duration(u)));
+            let mut fields = vec![integer(i64::from(hour)), integer(i64::from(minute))];
+            fields.extend(seconds);
+            let mut duration = self.duration(span, &fields, short)?;
             if per {
                 self.step();
                 let units = self.read_units(false, true)?;

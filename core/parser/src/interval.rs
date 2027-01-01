@@ -1,7 +1,7 @@
 //! Completing missing clock fields is limited to ranges.
 use crate::{algebra::*, clock::clock, grammar::Reader, search::Result, *};
 use Production::*;
-use unitcast_number::ToPrimitive;
+use unitcast_number::{ToPrimitive, integer};
 impl Reader<'_> {
     fn as_clock(&self, mut v: Value, other: &Value, start: bool) -> Option<Value> {
         if !v.plain() {
@@ -104,10 +104,31 @@ impl Reader<'_> {
             .ok_or_else(|| incompatible(span))?
             .dimension
             .clone();
+        // Only elapsed time makes sense after a duration and a minus sign.
+        // The two quantities need not use the same first unit.
+        if operator == Operator::Subtract
+            && !left.moment()
+            && left.shape.dim == duration
+            && let Expr::Time(t, None) = &right.node.kind
+            && !right.explicit_half
+            && !right.shifted
+            && right
+                .span()
+                .text(&self.query.text)
+                .is_some_and(|text| text.contains(':'))
+        {
+            let fields = [t.hour(), t.minute(), t.second()].map(|n| integer(i64::from(n)));
+            let elapsed = self.duration(right.span(), &fields, false)?;
+            return self.binary(operator, left, elapsed);
+        }
         if operator == Operator::Add && right.moment() {
             std::mem::swap(&mut left, &mut right)
         }
         let shape = if operator == Operator::Subtract && left.moment() && right.moment() {
+            if left.year_inferred && right.year_inferred {
+                align_years(&mut right.node.kind, &mut left.node.kind)
+                    .ok_or_else(|| incompatible(span))?;
+            }
             if left.shifted || right.shifted {
                 return Err(incompatible(span));
             }
@@ -138,4 +159,37 @@ impl Reader<'_> {
             left.weight.saturating_add(right.weight),
         )
     }
+}
+
+/// Resolve a yearless pair as one interval starting at the next occurrence
+/// of its first day. The interval crosses New Year only if the month and day
+/// require it. At most eight years separate successive leap days.
+fn align_years(start: &mut Expr, end: &mut Expr) -> Option<()> {
+    use jiff::civil::Date;
+    let day = |expr: &Expr| match expr {
+        Expr::Date(d) => Some(*d),
+        Expr::Moment(dt, _) => Some(dt.date()),
+        _ => None,
+    };
+    let set = |expr: &mut Expr, date| match expr {
+        Expr::Date(d) => *d = date,
+        Expr::Moment(dt, _) => *dt = date.to_datetime(dt.time()),
+        _ => {}
+    };
+    let a = day(start)?;
+    let b = day(end)?;
+    let crosses = (b.month(), b.day()) < (a.month(), a.day());
+    for delta in 0..=8 {
+        let year = a.year().checked_add(delta)?;
+        let other = year.checked_add(i16::from(crosses))?;
+        if let (Ok(from), Ok(to)) = (
+            Date::new(year, a.month(), a.day()),
+            Date::new(other, b.month(), b.day()),
+        ) {
+            set(start, from);
+            set(end, to);
+            return Some(());
+        }
+    }
+    None
 }

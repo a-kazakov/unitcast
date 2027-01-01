@@ -39,6 +39,7 @@ pub(crate) struct Value {
     pub shifted_prefix: bool,
     pub whole_day: bool,
     pub explicit_half: bool,
+    pub year_inferred: bool,
 }
 pub(crate) fn error(reason: Reason, span: Span) -> ParseError {
     ParseError { reason, span }
@@ -61,6 +62,7 @@ impl Value {
             shifted_prefix: false,
             whole_day: false,
             explicit_half: false,
+            year_inferred: false,
         }
     }
     pub fn number(n: Fraction, span: Span) -> Self {
@@ -445,7 +447,7 @@ impl Reader<'_> {
                     } else {
                         (&r, &l)
                     };
-                    if whole.plain() || whole.shape.rate() {
+                    if whole.plain() || whole.shape.rate() || whole.kind() == Kind::Part {
                         return Err(incompatible(span));
                     }
                     if whole.kind() == Kind::Angle {
