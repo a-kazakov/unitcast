@@ -788,7 +788,9 @@ impl<'a> Reader<'a> {
                         };
                         self.penalty = self.penalty.saturating_add(cost);
                         for entry in entries.iter_mut() {
-                            entry.extend(below.clone())
+                            entry.extend(below.iter().cloned());
+                            // A written count can belong only to the final divisor.
+                            entry.sort_by_key(|factor| !factor.count.is_one());
                         }
                         shape = self
                             .parser

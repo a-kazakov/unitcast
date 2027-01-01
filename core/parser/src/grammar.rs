@@ -200,7 +200,10 @@ impl<'a> Reader<'a> {
                     // A symbol can also be a conversion word following
                     // an amount with an implied smaller part.
                     if last.token.value().is_some()
-                        && i.saturating_add(2) == self.words.len()
+                        && (i.saturating_add(2) == self.words.len()
+                            || self.words.get(i.saturating_add(2)).is_some_and(|w| {
+                                w.alt.correction && w.alt.has(|r| matches!(r, TargetList))
+                            }))
                         && self.converts(unit.token)
                         && let Some(previous) = i.checked_sub(1).and_then(|j| self.words.get(j))
                         && let Some(name) = previous
@@ -241,7 +244,10 @@ impl<'a> Reader<'a> {
             let mut other = Self::new(self.parser, self.query, self.words.clone());
             other.group_target = Some(end.saturating_add(1));
             if let Ok(result) = other.read_sentence()
-                && matches!(result.0.kind, Expr::Convert(_, crate::Target::Unit(_), _))
+                && matches!(
+                    result.0.kind,
+                    Expr::Convert(_, crate::Target::Unit(_) | crate::Target::Units(_), _)
+                )
             {
                 self.literal_units = other.literal_units;
                 return Ok(result);
@@ -403,6 +409,7 @@ impl<'a> Reader<'a> {
         value
     }
     fn read_expression(&mut self, min: u8) -> Result<Value> {
+        let start = self.at;
         let mut left = self.primary()?;
         let mut pending_sides = Vec::new();
         while let Some(w) = self.word() {
@@ -512,7 +519,17 @@ impl<'a> Reader<'a> {
                 && self.has(|p| matches!(p, OptionalDecrease))
                 && (self.get(1).is_none()
                     || (self.unit_after(1).is_some() && self.get(2).is_none()))
-                && self.depth > 1
+                && start
+                    .checked_sub(1)
+                    .and_then(|i| self.words.get(i))
+                    .is_some_and(|prev| {
+                        prev.token.text == "-"
+                            || prev
+                                .alt
+                                .uses
+                                .iter()
+                                .any(|s| matches!(s, Sense::Operator(Operator::Subtract)))
+                    })
             {
                 self.step();
                 break;
@@ -920,7 +937,12 @@ impl<'a> Reader<'a> {
                             .is_some_and(|t| t.token.span.start == left.span().start)
                         && matches!(left.node.kind, Expr::Quantity(..))
                         && matches!(rhs.node.kind, Expr::Quantity(..))
-                        && facts.left_rate != facts.right_rate;
+                        && facts.left_rate != facts.right_rate
+                        // An ambiguous denominator can instead convert
+                        // the numerator of the quotient already read.
+                        && !self.words.iter().skip(right_start).any(|term| {
+                            term.alt.multiple && term.alt.has(|r| matches!(r, JoinUnits))
+                        });
                     let bonus = if (single_rate || self.has(|r| matches!(r, Production::Target)))
                         && (w.alt.has(|r| matches!(r, Lasting | LeadingRate)))
                     {
@@ -950,6 +972,13 @@ impl<'a> Reader<'a> {
                 } else {
                     apply(&facts)
                 };
+                if matches!(action, Action::UnitPrice | Action::ReversePrice)
+                    && (left.each || rhs.each || w.alt.has(|p| matches!(p, AmountEach)))
+                    && (facts.left_rate || facts.right_rate)
+                {
+                    // Prefer a rate applying directly to the amount.
+                    self.penalty = self.penalty.saturating_add(100);
+                }
                 // A rate applied to its written denominator suggests a price
                 // when its numerator can be read as an exchange unit.
                 if action == Action::Multiply
@@ -1232,7 +1261,9 @@ impl<'a> Reader<'a> {
     ) -> Option<Value> {
         let either_side = connector.has(|p| matches!(p, LeadingRate));
         if self.probing_rate
-            || either_side && self.has(|p| matches!(p, Lasting))
+            || either_side
+                && self.has(|p| matches!(p, Lasting))
+                && (!term.shape.rate() || !amount.shape.below.is_empty())
             || self.words.len() > 64
             || !(self.is("/") || self.is("*") || self.has(|p| matches!(p, Infix(PRODUCT, ..))))
         {
@@ -1314,6 +1345,15 @@ impl<'a> Reader<'a> {
             if let Some(i) = rest.iter().position(|d| d == side) {
                 rest.remove(i);
             }
+        }
+        // When the amount is marked for each, a further divisor
+        // outside that amount counts the recipients of the result.
+        if amount.each
+            && rest
+                .iter()
+                .any(|d| *d != amount.shape.dim && !amount.shape.above.contains(d))
+        {
+            return None;
         }
         if rest.len() > 1 && !facts.reverse_cancels {
             return None;
@@ -1481,6 +1521,9 @@ impl<'a> Reader<'a> {
             }
             let amount = self.expression(JOIN)?;
             let facts = self.facts(&rate, &amount);
+            if !facts.left_rate || facts.right_rate || !(facts.cancels || facts.reverse_numerator) {
+                return Err(error(Reason::Syntax, span));
+            }
             let apply = word
                 .alt
                 .roles()
@@ -1767,7 +1810,9 @@ impl<'a> Reader<'a> {
         {
             self.step();
             let units = self.read_units(false, true)?;
-            value = self.per_unit(value, units.list)?;
+            // A unit beginning with a slash can still have factors
+            // above the line when the numeral introduces it.
+            value = self.attach(value, units.list, units.part, &units.count)?;
         }
         if self.has(|r| matches!(r, Epoch)) && value.plain() {
             self.step();

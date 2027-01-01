@@ -227,6 +227,7 @@ impl Reader<'_> {
             let (kind, n) = if let Some(n) = word {
                 (n.kind, n.value.clone())
             } else if let Some(digits) = w.token.value()
+                && first.token.value().is_some()
                 && matches!(previous, Some(K::Scale | K::Hundred | K::Myriad))
                 && !conjunction
                 && digits < &last_multiple

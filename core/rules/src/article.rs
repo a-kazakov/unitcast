@@ -15,10 +15,10 @@ fn apply(f: &Facts) -> Action {
     use Action::*;
     if f.right_plain || f.right_moment {
         Reject
-    } else if f.price_on_right && f.left_quantity && !f.written_cancels {
-        UnitPrice
-    } else if f.written_cancels {
+    } else if f.written_cancels || f.reverse_cancels {
         Multiply
+    } else if f.price_on_right && f.left_quantity {
+        UnitPrice
     } else {
         Divide
     }
