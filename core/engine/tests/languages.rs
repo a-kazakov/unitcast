@@ -317,3 +317,11 @@ fn shared_symbols_do_not_teach_a_language() {
         }
     }
 }
+
+#[test]
+fn a_target_with_two_ordinary_prefixes_keeps_both_readings() {
+    let e = engine(&["en"], "en");
+    let a = e.answer("2 s in ms", &request("en"));
+    assert!(a.many_targets);
+    assert_eq!(a.answers.iter().map(|a|a.unit.as_str()).collect::<Vec<_>>(), ["ms", "Ms"]);
+}
