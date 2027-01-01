@@ -73,6 +73,30 @@ def same_reading(req, result, parts):
     return expected and set(tokens(result["parsed"])) == expected
 
 
+def expanded_target(req, response, parts):
+    """A nested target may expand an abbreviation or resolve a currency code."""
+    if not division.fullmatch(req["text"]) or not all(p.get("answers") for p in parts):
+        return None
+    operand, divisor = parts
+    printed = response["parsed"]["text"]
+    ending = ") ÷ " + divisor["parsed"]["text"]
+    if not printed.startswith("(") or not printed.endswith(ending):
+        return None
+    inner = printed[1:-len(ending)]
+    source, arrow, _ = operand["parsed"]["text"].rpartition(" → ")
+    if arrow and inner.rpartition(" → ")[:2] == (source, arrow):
+        return dict(req, text=inner)
+    return None
+
+
+def same_target(original, expanded):
+    if not expanded.get("answers"):
+        return False
+    first = original["answers"][0]
+    second = expanded["answers"][0]
+    return first.get("key") and first["key"] == second["key"] and first["number"] == second["number"]
+
+
 def verify():
     pairs = [
         (req, new)
@@ -85,10 +109,18 @@ def verify():
     inputs = {identity(q, text): dict(q, text=text)
               for q, _ in pairs for text in operands(q)}
     independent = dict(zip(inputs, answers("latest", list(inputs.values())), strict=True))
-    retained = [
-        (q, new) for q, new in pairs
-        if same_reading(q, new, [independent[identity(q, s)] for s in operands(q)])
-    ]
+    retained = []
+    targets = []
+    for q, new in pairs:
+        parts = [independent[identity(q, s)] for s in operands(q)]
+        if same_reading(q, new, parts):
+            retained.append((q, new))
+        elif alternate := expanded_target(q, new, parts):
+            targets.append((q, new, parts[0], alternate))
+    expanded = answers("latest", [t[3] for t in targets])
+    for (q, new, source, _), result in zip(targets, expanded, strict=True):
+        if same_target(source, result):
+            retained.append((q, new))
     formulas = [dict(req, text=new["parsed"]["text"]) for req, new in retained]
     results = answers("latest-jvm", formulas)
     verified = [
