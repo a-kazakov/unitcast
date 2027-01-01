@@ -365,3 +365,27 @@ fn a_second_language_keeps_the_first_languages_reading_when_both_fit() {
     }
     assert!(failed.is_empty(), "{failed:#?}");
 }
+
+#[test]
+fn a_written_denomination_or_rate_restricts_source_menus() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (query, value, removed) in [
+        ("1 mm in miles", "0.000000621 mi", "megameter"),
+        ("60 W * 5 h * $0.3/kWh", "0.09 USD", "week"),
+        ("400 m at 4 min/km", "1.6 min", "minute"),
+        ("3 pounds at 2 usd/lb", "6.00 USD", "GBP"),
+        ("5 pounds 50 pence", "7.03 USD", "EGP"),
+    ] {
+        let a = e.answer(query, &r);
+        assert_eq!(a.answers[0].text, value, "{query}");
+        assert!(
+            a.menus
+                .iter()
+                .flat_map(|m| &m.options)
+                .all(|o| !o.reading.contains(removed)),
+            "{query}: {:?}",
+            a.menus
+        );
+    }
+}
