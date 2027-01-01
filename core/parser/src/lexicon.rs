@@ -16,6 +16,7 @@ pub struct Parser {
     pub data: ParserData,
     pub(crate) defaults: Vec<Production>,
     pub(crate) dimensions: BTreeSet<Dimension>,
+    pub(crate) usual_denominators: BTreeSet<Dimension>,
     pub(crate) words: BTreeMap<String, Vec<Word>>,
     units: BTreeMap<String, Vec<usize>>,
     pub(crate) beginnings: BTreeSet<String>,
@@ -78,7 +79,25 @@ impl Parser {
                 .or_default()
                 .push(index);
         }
-        let dimensions = data.units.values().map(|u| u.dimension.clone()).collect();
+        let dimensions = data
+            .spellings
+            .iter()
+            .filter_map(|s| {
+                let [(id, 1)] = s.reading.factors.as_slice() else {
+                    return None;
+                };
+                Some(data.units.get(id)?.dimension.clone())
+            })
+            .collect();
+        let usual_denominators = data
+            .spellings
+            .iter()
+            .flat_map(|s| &s.reading.factors)
+            .filter_map(|(id, _)| {
+                let rate = data.units.get(id)?.rate.as_ref()?;
+                (!rate.written).then(|| rate.denominator.clone())
+            })
+            .collect();
         let mut words: BTreeMap<String, Vec<Word>> = BTreeMap::new();
         for (index, lang) in data.languages.iter().enumerate() {
             let mut add = |phrase: &str, sense: Sense, id: String, exact: bool| {
@@ -200,6 +219,7 @@ impl Parser {
             data,
             defaults: roles.remove("").unwrap_or_default(),
             dimensions,
+            usual_denominators,
             words,
             units,
             beginnings,
