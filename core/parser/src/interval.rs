@@ -1,13 +1,6 @@
 //! Completing missing clock fields is limited to ranges.
-use crate::{
-    algebra::*,
-    clock::clock,
-    grammar::{ClockReading, Reader},
-    search::Result,
-    *,
-};
+use crate::{algebra::*, clock::clock, grammar::Reader, search::Result, *};
 use Production::*;
-use jiff::civil::{Date, DateTime};
 use unitcast_number::{ToPrimitive, integer};
 impl Reader<'_> {
     fn as_clock(&self, mut v: Value, other: &Value, start: bool) -> Option<Value> {
@@ -54,35 +47,37 @@ impl Reader<'_> {
         }
         Ok(v)
     }
-    fn instant(&self, value: &Value) -> Result<jiff::Timestamp> {
-        let invalid = || incompatible(value.span());
-        let zone = |id: &str| self.query.zones.resolve(id).ok_or_else(invalid);
-        let at = match &value.node.kind {
-            Expr::Date(d) => d.to_zoned(zone(&self.home().id)?),
-            Expr::Moment(t, place) => t.to_zoned(zone(&place.id)?),
-            _ => return Err(invalid()),
-        };
-        Ok(at.map_err(|_| invalid())?.timestamp())
-    }
     pub fn remaining(&mut self, value: Value, span: Span) -> Result<Value> {
         let reference = self.reference(span, value.kind() == Kind::Date)?;
         let clock = value.kind() == Kind::Time;
         let mut end = self.resolve_time(value)?;
         // Compare the instants after applying the destination's daylight
         // saving rules. Only an undated clock can move to the next day.
-        if clock && self.instant(&end)?.as_second() < self.query.now.as_second() {
-            end = self.tomorrow(end)?;
+        if clock && let Expr::Moment(local, zone) = &end.node.kind {
+            let current = self
+                .query
+                .zones
+                .resolve(&zone.id)
+                .ok_or_else(|| incompatible(span))?;
+            let at = local.to_zoned(current).map_err(|_| incompatible(span))?;
+            if at.timestamp().as_second() < self.query.now.as_second() {
+                end = self.tomorrow(end)?;
+            }
         }
         self.moment_operation(Operator::Subtract, end, reference)
     }
     pub fn starts_temporal_relation(&self, left: &Value) -> bool {
         if left.kind() == Kind::Date
             && self.at == 1
-            && let [date, prefix, count, unit, ..] = self.words.as_slice()
-            && date.alt.has(|r| matches!(r, RelativeDay))
-            && prefix.alt.has(|p| matches!(p, RelativePrefix(_)))
-            && (count.token.value().is_some() || count.alt.number_word().is_some())
-            && unit.alt.unit.is_some()
+            && self
+                .words
+                .get(self.at.saturating_sub(1))
+                .is_some_and(|w| w.alt.has(|r| matches!(r, RelativeDay)))
+            && self.has(|p| matches!(p, RelativePrefix(_)))
+            && self
+                .get(1)
+                .is_some_and(|w| w.token.value().is_some() || w.alt.number_word().is_some())
+            && self.get(2).is_some_and(|w| w.alt.unit.is_some())
         {
             return true;
         }
@@ -108,7 +103,9 @@ impl Reader<'_> {
             return self.combine_moment(left, amount);
         }
         if amount.moment() || amount.plain() {
-            self.skip_role(|p| matches!(p, RangeEndSuffix));
+            if self.has(|p| matches!(p, RangeEndSuffix)) {
+                self.step();
+            }
             self.penalty = self.penalty.saturating_sub(crate::weights::INTERVAL_END);
             return self.range(left, amount);
         }
@@ -117,7 +114,9 @@ impl Reader<'_> {
             return self.range(left, amount);
         }
         let before = past || self.has(|p| matches!(p, RelativeSuffix(false)));
-        self.skip_role(|p| matches!(p, RelativeSuffix(_)));
+        if self.has(|p| matches!(p, RelativeSuffix(_))) {
+            self.step();
+        }
         self.binary(
             if before {
                 Operator::Subtract
@@ -141,7 +140,7 @@ impl Reader<'_> {
         let mut right = self
             .as_clock(right, &left, false)
             .ok_or_else(|| incompatible(span))?;
-        if !left.moment() || !right.moment() {
+        if !left.moment() || !right.moment() || left.shifted || right.shifted {
             return Err(incompatible(span));
         }
         if let (Expr::Time(a, None), Expr::Time(b, None)) = (&left.node.kind, &right.node.kind)
@@ -149,40 +148,6 @@ impl Reader<'_> {
         {
             left = self.resolve_time(left)?;
             right = self.tomorrow(right)?
-        } else if let (Expr::Time(_, from), Expr::Time(time, to)) =
-            (&left.node.kind, &right.node.kind)
-            && (from.is_some() || to.is_some())
-        {
-            // At the start of the range the destination may already have
-            // changed dates. Keep its local clock through an offset change.
-            left = self.resolve_time(left)?;
-            let start = self.instant(&left)?;
-            let place = to.clone().unwrap_or_else(|| self.home());
-            let zone = self
-                .query
-                .zones
-                .resolve(&place.id)
-                .ok_or_else(|| incompatible(span))?;
-            let local = start.to_zoned(zone.clone()).date().to_datetime(*time);
-            let end = local.to_zoned(zone).map_err(|_| incompatible(span))?;
-            right.node.kind = Expr::Moment(local, place);
-            right.shape.kind = Kind::Moment;
-            if end.timestamp() < start {
-                right = self.tomorrow(right)?;
-            }
-        }
-        // Compare instants across zones, then advance the local date
-        // so a change of offset preserves the written ending time.
-        if left.inferred == Some(Inferred::Week)
-            && right.inferred == Some(Inferred::Week)
-            && self.instant(&right)? < self.instant(&left)?
-            && let Some(b) = local(&right.node.kind)
-        {
-            let next = b
-                .date()
-                .checked_add(jiff::Span::new().weeks(1))
-                .map_err(|_| incompatible(span))?;
-            set_date(&mut right.node.kind, next);
         }
         self.moment_operation(Operator::Subtract, right, left)
     }
@@ -207,46 +172,33 @@ impl Reader<'_> {
             .ok_or_else(|| incompatible(span))?
             .dimension
             .clone();
-        // A break is subtracted from a completed duration, regardless
-        // of parentheses. A clock with a zone destination can also
-        // take a duration as its second operand.
-        let elapsed = operator == Operator::Subtract && left.shape.dim == duration
-            || matches!(operator, Operator::Add | Operator::Subtract)
-                && left.moment()
-                && (self.zone_follows()
-                    || matches!(self.clocks, ClockReading::ElapsedFrom(first) if first <= right.span().start));
-        if elapsed
-            && let Expr::Time(time, None) = &right.node.kind
-            && let Some(seconds) = right.clock_seconds.take()
+        // Only elapsed time makes sense after a duration and a minus sign.
+        // The two quantities need not use the same first unit.
+        if operator == Operator::Subtract
+            && !left.moment()
+            && left.shape.dim == duration
+            && let Expr::Time(t, None) = &right.node.kind
+            && !right.explicit_half
+            && !right.shifted
+            && right
+                .span()
+                .text(&self.query.text)
+                .is_some_and(|text| text.contains(':'))
         {
-            let fields = [
-                integer(i64::from(time.hour())),
-                integer(i64::from(time.minute())),
-                *seconds,
-            ];
-            let amount = self.duration(right.span(), &fields, false)?;
-            return self.binary(operator, left, amount);
+            let fields = [t.hour(), t.minute(), t.second()].map(|n| integer(i64::from(n)));
+            let elapsed = self.duration(right.span(), &fields, false)?;
+            return self.binary(operator, left, elapsed);
         }
         if operator == Operator::Add && right.moment() {
             std::mem::swap(&mut left, &mut right)
         }
-        if right.shifted || left.shifted && right.moment() {
-            return Err(incompatible(span));
-        }
         let shape = if operator == Operator::Subtract && left.moment() && right.moment() {
-            // A later break can still contain ambiguous clock fields.
-            // Keep this interval intact unless a target requires a moment.
-            if let ClockReading::Ambiguous(first) = self.clocks
-                && (span.start..span.end).contains(&first)
-            {
-                self.clocks = ClockReading::Moment;
-            }
-            if right.span().start > left.span().start {
-                self.shift_start.get_or_insert(right.span().start);
-            }
-            if left.inferred == Some(Inferred::Year) && right.inferred == Some(Inferred::Year) {
+            if left.year_inferred && right.year_inferred {
                 align_years(&mut right.node.kind, &mut left.node.kind)
                     .ok_or_else(|| incompatible(span))?;
+            }
+            if left.shifted || right.shifted {
+                return Err(incompatible(span));
             }
             if let (Expr::Time(a, None), Expr::Time(b, None)) = (&left.node.kind, &right.node.kind)
             {
@@ -262,6 +214,9 @@ impl Reader<'_> {
             && left.moment()
             && right.shape.dim == duration
         {
+            if right.shifted {
+                return Err(incompatible(span));
+            }
             left = self.resolve_time(left)?;
             Shape::of(Kind::Moment)
         } else {
@@ -274,28 +229,23 @@ impl Reader<'_> {
     }
 }
 
-fn local(expr: &Expr) -> Option<DateTime> {
-    match expr {
-        Expr::Date(d) => Some(d.at(0, 0, 0, 0)),
-        Expr::Moment(t, _) => Some(*t),
-        _ => None,
-    }
-}
-
-fn set_date(expr: &mut Expr, date: Date) {
-    match expr {
-        Expr::Date(d) => *d = date,
-        Expr::Moment(t, _) => *t = date.to_datetime(t.time()),
-        _ => {}
-    }
-}
-
 /// Resolve a yearless pair as one interval starting at the next occurrence
 /// of its first day. The interval crosses New Year only if the month and day
 /// require it. At most eight years separate successive leap days.
 fn align_years(start: &mut Expr, end: &mut Expr) -> Option<()> {
-    let a = local(start)?;
-    let b = local(end)?;
+    use jiff::civil::Date;
+    let day = |expr: &Expr| match expr {
+        Expr::Date(d) => Some(*d),
+        Expr::Moment(local_time, _) => Some(local_time.date()),
+        _ => None,
+    };
+    let set = |expr: &mut Expr, date| match expr {
+        Expr::Date(d) => *d = date,
+        Expr::Moment(local_time, _) => *local_time = date.to_datetime(local_time.time()),
+        _ => {}
+    };
+    let a = day(start)?;
+    let b = day(end)?;
     let crosses = (b.month(), b.day()) < (a.month(), a.day());
     for delta in 0..=8 {
         let year = a.year().checked_add(delta)?;
@@ -304,8 +254,8 @@ fn align_years(start: &mut Expr, end: &mut Expr) -> Option<()> {
             Date::new(year, a.month(), a.day()),
             Date::new(other, b.month(), b.day()),
         ) {
-            set_date(start, from);
-            set_date(end, to);
+            set(start, from);
+            set(end, to);
             return Some(());
         }
     }

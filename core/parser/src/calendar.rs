@@ -83,7 +83,7 @@ impl Reader<'_> {
                 && (year.is_some() || d >= current)
             {
                 let mut value = Value::new(Expr::Date(d), self.from(start), Shape::of(Kind::Date));
-                value.inferred = year.is_none().then_some(Inferred::Year);
+                value.year_inferred = year.is_none();
                 return Ok(value);
             }
             if year.is_some() {
@@ -247,9 +247,11 @@ impl Reader<'_> {
                         .map_err(|_| incompatible(start))?,
                 )
                 .map_err(|_| incompatible(start))?;
-            let mut value = Value::new(Expr::Date(d), self.from(start), Shape::of(Kind::Date));
-            value.inferred = offset.is_none().then_some(Inferred::Week);
-            return Ok(Some(value));
+            return Ok(Some(Value::new(
+                Expr::Date(d),
+                self.from(start),
+                Shape::of(Kind::Date),
+            )));
         }
         Ok(None)
     }

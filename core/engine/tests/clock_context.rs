@@ -128,27 +128,6 @@ fn elapsed_fields_can_form_a_sum_or_a_rate() {
 }
 
 #[test]
-fn both_endpoints_of_an_unintroduced_range_can_name_their_zones() {
-    let e = support::engine(&["en"], "en");
-    let mut r = support::request("en");
-    r.now = "2026-12-29T16:00:00Z".parse().unwrap();
-    for (query, expected) in [
-        ("9 am in Eastern time to 5 pm in Eastern time", "8 h"),
-        ("from 9 am in Eastern time to 5 pm in Eastern time", "8 h"),
-        ("9 am in Eastern time to 5 pm in Pacific time", "11 h"),
-    ] {
-        let a = e.answer(query, &r);
-        assert_eq!(
-            a.answers.first().map(|row| row.text.as_str()),
-            Some(expected),
-            "{query} {:?} {:?}",
-            a.error,
-            a.parsed
-        );
-    }
-}
-
-#[test]
 fn a_full_zone_suffix_survives_a_word_shared_with_intervals() {
     for (language, query) in [
         ("az", "Tokio vaxtı ilə 15:00"),

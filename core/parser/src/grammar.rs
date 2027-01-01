@@ -22,18 +22,7 @@ impl WordAt<'_> {
                 .any(|s| matches!(s, Sense::Operator(Operator::Multiply)))
     }
 }
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) enum ClockReading {
-    Moment,
-    Ambiguous(usize),
-    ElapsedFrom(usize),
-    Shifted,
-}
-
 pub(crate) struct Reader<'a> {
-    pub(super) clocks: ClockReading,
-    /// First possible duration in a chain that can shift a moment.
-    pub(super) shift_start: Option<usize>,
     pub parser: &'a Parser,
     pub query: &'a Query,
     pub words: Vec<WordAt<'a>>,
@@ -44,6 +33,7 @@ pub(crate) struct Reader<'a> {
     pub grouped: usize,
     pub as_exponent: bool,
     pub range_start: bool,
+    pub elapsed: bool,
     probing_rate: bool,
     pub alternate_scope: Option<usize>,
     pub(super) group_target: Option<usize>,
@@ -53,8 +43,6 @@ pub(crate) struct Reader<'a> {
 impl<'a> Reader<'a> {
     pub fn new(parser: &'a Parser, query: &'a Query, words: Vec<WordAt<'a>>) -> Self {
         Self {
-            clocks: ClockReading::Moment,
-            shift_start: None,
             parser,
             query,
             words,
@@ -65,6 +53,7 @@ impl<'a> Reader<'a> {
             grouped: 0,
             as_exponent: false,
             range_start: false,
+            elapsed: false,
             probing_rate: false,
             alternate_scope: None,
             group_target: None,
@@ -139,11 +128,25 @@ impl<'a> Reader<'a> {
         {
             return first;
         }
-        // A bare clock can measure elapsed time. Only retry if one
-        // was actually read and the enclosing expression failed.
-        if let ClockReading::Ambiguous(start) = self.clocks {
+        // A colon can also express a duration wherever a time of day
+        // makes the expression invalid. Try that reading once.
+        if self.words.iter().any(|w| w.token.text == ":")
+            && !self.words.windows(3).enumerate().any(|(at, words)| {
+                matches!(words, [n, hour, colon] if n.token.value().is_some() && hour.token.value().is_some() && colon.token.text == ":")
+                    && !at.checked_sub(1).and_then(|i| self.words.get(i))
+                        .and_then(|w| w.alt.unit)
+                        .and_then(|i| self.parser.data.spellings.get(i))
+                        .is_some_and(|u| u.written_before && self.starts_with_duration(u))
+            })
+            && !self.words.iter().any(|w| {
+                w.alt.shifted
+                    || w.alt
+                        .roles()
+                        .any(|p| matches!(p, (ClockPrefix | ClockSuffix, Some(1..12))))
+            })
+        {
             let mut other = Self::new(self.parser, self.query, self.words.clone());
-            other.clocks = ClockReading::ElapsedFrom(start);
+            other.elapsed = true;
             if let Ok(result) = other.read_sentence() {
                 self.literal_units = other.literal_units;
                 return Ok(result);
@@ -461,6 +464,13 @@ impl<'a> Reader<'a> {
             if min <= NEIGHBOUR && self.starts_temporal_relation(&left) {
                 left = self.temporal_relation(left)?;
                 continue;
+            }
+            if self.range_start
+                && left.moment()
+                && matches!(left.node.kind, Expr::Binary(..))
+                && w.token.value().is_some()
+            {
+                break;
             }
             if min <= JOIN
                 && left.kind() == Kind::Date
@@ -1444,7 +1454,7 @@ impl<'a> Reader<'a> {
         let mut probe = Self::new(self.parser, self.query, self.words.clone());
         probe.at = self.at;
         probe.depth = self.depth.saturating_add(1);
-        probe.clocks = self.clocks;
+        probe.elapsed = self.elapsed;
         probe.probing_rate = true;
         probe.alternate_scope = self.alternate_scope;
         let rate = probe

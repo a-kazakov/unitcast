@@ -59,29 +59,6 @@ fn an_elapsed_clock_keeps_the_fraction_written_in_its_last_field() {
 }
 
 #[test]
-fn weekdays_roll_forward_only_if_the_second_instant_is_earlier() {
-    let reader = engine(&["en"], "en");
-    let mut r = request("en");
-    r.now = "2026-12-29T16:00:00Z".parse().unwrap();
-    for (query, expected) in [
-        (
-            "Monday 10 am New York to Monday 9 am Los Angeles in hours",
-            "2 h",
-        ),
-        (
-            "Monday 10 am New York to Monday 7 am Los Angeles in hours",
-            "0 h",
-        ),
-        (
-            "Monday 9 am Los Angeles to Monday 10 am New York in hours",
-            "166 h",
-        ),
-    ] {
-        check(&reader, &r, query, expected);
-    }
-}
-
-#[test]
 fn enclosing_arithmetic_can_require_elapsed_clocks() {
     let reader = engine(&["en"], "en");
     let mut r = request("en");
@@ -92,7 +69,6 @@ fn enclosing_arithmetic_can_require_elapsed_clocks() {
         ("1:30 + 20 min + 10 min in minutes", "120 min"),
         ("1:30 + 0:30", "2 h"),
         ("1:30 + 0:30 in hours", "2 h"),
-        ("9:00 + 1:30 in UTC", "December 29, 2026, 6:30 pm UTC"),
         ("(1:30 + 0:30) / 2", "1 h"),
         ("(1:30 + 0:30) * 2", "4 h"),
         ("10 km in (0:45 + 0:15)", "10 km/h"),
@@ -125,62 +101,6 @@ fn a_break_does_not_turn_the_endpoints_into_elapsed_fields() {
 }
 
 #[test]
-fn combining_breaks_preserves_a_finished_interval() {
-    let reader = engine(&["en"], "en");
-    let r = request("en");
-    for period in ["9:00 - 17:00", "9:00 to 17:00", "9 am to 5 pm"] {
-        check(
-            &reader,
-            &r,
-            &format!("{period} - (0:30 + 0:15) in hours"),
-            "7.25 h",
-        );
-    }
-    for (q, answer) in [
-        ("2h + 0:30 + 0:30", "3 h"),
-        ("1:30 + 30 min + 0:30", "2.5 h"),
-        (
-            "9 am + 30 min + 0:30",
-            "December 29, 2026, 10:00 am Pacific",
-        ),
-    ] {
-        check(&reader, &r, q, answer);
-    }
-}
-
-#[test]
-fn a_clock_in_a_break_takes_priority_over_a_completed_endpoint() {
-    let reader = engine(&["en"], "en");
-    let mut r = request("en");
-    r.now = "2026-12-30T01:00:00Z".parse().unwrap();
-    for period in ["now - 9:00", "now - (9:00)", "17:00 Pacific - 9:00"] {
-        for pause in ["0:30 + 0:15", "0:30 + 15 min", "30 min + 0:15"] {
-            let line = format!("{period} - ({pause})");
-            check(&reader, &r, &format!("{line} in hours"), "7.25 h");
-            check(&reader, &r, &format!("{line} in minutes"), "435 min");
-            check(&reader, &r, &line, "435 min");
-        }
-    }
-}
-
-#[test]
-fn a_shifted_hour_marker_is_distinct_from_an_hour_in_a_rate() {
-    let r = request("en");
-    for pair in [["sw", "en"], ["en", "sw"]] {
-        let reader = engine(&pair, "en");
-        for unit in ["km/saa", "km/h"] {
-            check(
-                &reader,
-                &r,
-                &format!("kilomita 10 kwa (1:30) kwenda {unit}"),
-                "6.67 km/h",
-            );
-        }
-        assert!(reader.answer("saa 3 leo - 10:00", &r).error.is_some());
-    }
-}
-
-#[test]
 fn a_moment_destination_can_require_a_subtracted_duration() {
     let reader = engine(&["en"], "en");
     let mut r = request("en");
@@ -198,10 +118,6 @@ fn a_moment_destination_can_require_a_subtracted_duration() {
         ("now - (0:30) in UTC", "December 29, 2026, 3:30 pm UTC"),
         (
             "12:00 UTC - 0:30 in Tokyo",
-            "December 29, 2026, 8:30 pm Tokyo",
-        ),
-        (
-            "12:00 UTC - (0:30) in Tokyo",
             "December 29, 2026, 8:30 pm Tokyo",
         ),
         (
@@ -224,9 +140,7 @@ fn a_moment_target_applies_to_the_entire_chain_of_shifts() {
         "now - (0:30 + 0:15)",
         "now - (30 min + 0:15)",
         "now - (0:30 + 15 min)",
-        "8 am - 0:30 - 0:15",
         "now minus 0:30 minus 0:15",
-        "now - 0:30 - 0:15",
         "(16:00 UTC - 0:30) - 0:15",
     ] {
         check(
@@ -237,4 +151,25 @@ fn a_moment_target_applies_to_the_entire_chain_of_shifts() {
         );
         check(&reader, &r, &format!("{line} in unix"), "1798557300");
     }
+}
+
+#[test]
+fn a_deduction_can_shift_the_end_of_an_interval() {
+    let reader = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2026-12-30T01:00:00Z".parse().unwrap();
+    for query in [
+        "from 9:00 to now - 0:30 in hours",
+        "9 am to now - 0:30 in hours",
+        "9:00 - 17:00 - 0:30 in hours",
+    ] {
+        check(&reader, &r, query, "7.5 h");
+    }
+    r.now = "2026-12-29T16:00:00Z".parse().unwrap();
+    check(
+        &reader,
+        &r,
+        "now + (17:00 - 9:00) - 0:15 in unix",
+        "1798587900",
+    );
 }

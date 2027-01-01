@@ -25,12 +25,6 @@ pub(crate) struct Shape {
     pub hidden: Option<RateShape>,
     pub point: bool,
 }
-/// A pair of calendar endpoints can share an implicit week or year.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum Inferred {
-    Week,
-    Year,
-}
 #[derive(Clone, Debug)]
 pub(crate) struct Value {
     pub node: Box<Node>,
@@ -46,10 +40,7 @@ pub(crate) struct Value {
     pub shifted_prefix: bool,
     pub whole_day: bool,
     pub explicit_half: bool,
-    /// Bare fields can measure elapsed time. Keep their full precision
-    /// until the enclosing operation chooses between the two readings.
-    pub clock_seconds: Option<Box<Fraction>>,
-    pub inferred: Option<Inferred>,
+    pub year_inferred: bool,
 }
 pub(crate) fn error(reason: Reason, span: Span) -> ParseError {
     ParseError { reason, span }
@@ -73,8 +64,7 @@ impl Value {
             shifted_prefix: false,
             whole_day: false,
             explicit_half: false,
-            clock_seconds: None,
-            inferred: None,
+            year_inferred: false,
         }
     }
     pub fn number(n: Fraction, span: Span) -> Self {

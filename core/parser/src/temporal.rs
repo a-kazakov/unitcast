@@ -2,7 +2,6 @@
 use crate::{algebra::*, grammar::Reader, search::Result, *};
 use Production::*;
 use jiff::{Zoned, tz::AmbiguousOffset};
-use unitcast_number::One;
 
 impl Reader<'_> {
     // Reading an endpoint retains the enclosing range or shift on
@@ -115,7 +114,12 @@ impl Reader<'_> {
                 && let Some(phrase) = start.union(mark.token.span).text(&self.query.text)
                 && self
                     .parser
-                    .role_in(&folded_key(phrase), |r| matches!(r, RangeStart))
+                    .words
+                    .get(&folded_key(phrase))
+                    .is_some_and(|ws| {
+                        ws.iter()
+                            .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(RangeStart, _)))
+                    })
             {
                 left.node.span.start = hour.token.span.start;
             }
@@ -165,6 +169,11 @@ impl Reader<'_> {
         }) {
             self.step();
             if let RelativePrefix(after) = role {
+                if self.has(|r| matches!(r, ImpliedOne)) {
+                    // A relative phrase with an article can also look
+                    // like a bare unit followed by a denominator.
+                    self.penalty = self.penalty.saturating_sub(500);
+                }
                 let value = if self.unit().is_some()
                     && self.get(1).is_none_or(|w| {
                         w.alt.has(|p| matches!(p, CurrentMoment))
@@ -206,39 +215,47 @@ impl Reader<'_> {
             self.step();
             // A second place question asks for the same instant. Keep
             // its destination outside the first question's source.
-            if self.has(|p| matches!(p, CurrentMoment | ZoneLast)) {
-                let end = match self.words.get(self.at..) {
-                    Some([_]) => Some(self.span()),
-                    Some([_, day])
-                        if day.alt.roles().any(|r| matches!(r, (RelativeDay, Some(0)))) =>
-                    {
-                        self.step();
-                        Some(self.span())
-                    }
-                    Some([_, a, b, ..])
-                        if a.alt.zone.is_some()
-                            && b.alt.has(|p| matches!(p, CurrentMoment | ZoneLast))
-                            || a.alt.has(|p| matches!(p, CurrentMoment))
-                                && b.alt.zone.is_some() =>
-                    {
-                        Some(if self.place_particle(start) {
-                            self.span()
-                        } else {
-                            self.shared_zone_suffix().unwrap_or_else(|| self.span())
-                        })
-                    }
-                    _ => None,
+            if self.has(|p| matches!(p, CurrentMoment | ZoneLast))
+                && (self.get(1).is_some_and(|w| w.alt.zone.is_some())
+                    && self
+                        .get(2)
+                        .is_some_and(|w| w.alt.has(|p| matches!(p, CurrentMoment | ZoneLast)))
+                    || self
+                        .get(1)
+                        .is_some_and(|w| w.alt.has(|p| matches!(p, CurrentMoment)))
+                        && self.get(2).is_some_and(|w| w.alt.zone.is_some()))
+            {
+                let question = if self.place_particle(start) {
+                    self.span()
+                } else {
+                    self.shared_zone_suffix().unwrap_or_else(|| self.span())
                 };
-                if let Some(end) = end {
-                    self.step();
-                    let source = start.union(end);
-                    let now = self.reference(source, false)?;
-                    return self
-                        .convert(now, crate::Target::Zone(zone), self.from(start))
-                        .map(Some);
-                }
+                let source = start.union(question);
+                self.step();
+                let now = self.reference(source, false)?;
+                return self
+                    .convert(now, crate::Target::Zone(zone), self.from(start))
+                    .map(Some);
             }
-            self.skip_role(|p| matches!(p, ZoneLast | Infix(..)));
+            if self.has(|p| matches!(p, CurrentMoment | ZoneLast))
+                && (self.get(1).is_none()
+                    || self.get(2).is_none()
+                        && self.get(1).is_some_and(|w| {
+                            w.alt.roles().any(|r| matches!(r, (RelativeDay, Some(0))))
+                        }))
+            {
+                self.step();
+                if self.word().is_some() {
+                    self.step();
+                }
+                let now = self.reference(self.from(start), false)?;
+                return self
+                    .convert(now, crate::Target::Zone(zone), self.from(start))
+                    .map(Some);
+            }
+            if self.has(|p| matches!(p, ZoneLast | Infix(..))) {
+                self.step()
+            }
             if let Some(mut v) = self.clock_value(true).map_err(|mut e| {
                 if e.reason == Reason::InvalidNumber {
                     e.span = start.union(e.span);
@@ -247,6 +264,9 @@ impl Reader<'_> {
             })? && let Expr::Time(_, ref mut place) = v.node.kind
             {
                 if let Some(target) = place.replace(zone) {
+                    if self.has(|r| matches!(r, CurrentMoment)) {
+                        self.step();
+                    }
                     v.node.span = start.union(v.node.span);
 
                     return self
@@ -292,7 +312,12 @@ impl Reader<'_> {
         let [(id, -1)] = entry.reading.factors.as_slice() else {
             return Ok(None);
         };
-        if !self.is_duration(id) {
+        let units = &self.parser.data.units;
+        if !units
+            .get(id)
+            .zip(units.get(&self.parser.data.clock))
+            .is_some_and(|(a, b)| a.dimension == b.dimension)
+        {
             return Ok(None);
         }
         let suffix = self.get(2).and_then(|w| {
@@ -346,13 +371,8 @@ impl Reader<'_> {
             return Ok(None);
         }
         let mut unit = word.token.span;
-        let mut relation = self
-            .get(2)
-            .filter(|_| suffix.is_some())
-            .map_or(unit, |w| w.token.span);
-        if let Some((_, boundary)) = ending {
-            unit.end = boundary;
-            relation.start = boundary;
+        if let Some((_, end)) = ending {
+            unit.end = end;
         }
         let amount = self.attach(
             Value::number(number.clone(), self.span()),
@@ -364,6 +384,10 @@ impl Reader<'_> {
         self.step();
         if suffix.is_some() {
             self.step();
+        }
+        let mut relation = self.previous();
+        if let Some((_, start)) = ending {
+            relation.start = start;
         }
         self.relative(amount, relation, after).map(Some)
     }
@@ -409,7 +433,7 @@ impl Reader<'_> {
             Shape::of(Kind::Moment),
         );
         result.shifted = right.shifted;
-        result.inferred = left.inferred;
+        result.year_inferred = left.year_inferred;
         Ok(result)
     }
     pub fn relative(&mut self, mut value: Value, span: Span, after: bool) -> Result<Value> {
@@ -435,10 +459,16 @@ impl Reader<'_> {
             // spelling, or a quantity after a duration marker, names
             // its own amount in the first word of the unit.
             number.span = if span.end <= number.span.start
-                && (!count.is_one()
+                && (count != &unitcast_number::integer(1)
                     || span.text(&self.query.text).is_some_and(|name| {
                         self.parser
-                            .role_in(&folded_key(name), |r| matches!(r, Lasting))
+                            .words
+                            .get(&folded_key(name))
+                            .is_some_and(|words| {
+                                words.iter().any(|w| {
+                                    matches!(w.sense, crate::lexicon::Sense::Role(Lasting, _))
+                                })
+                            })
                     }))
                 && let Some(first) = unit
                     .span
@@ -517,7 +547,13 @@ impl Reader<'_> {
                 .is_some_and(|w| w.token.text == ":")
             && self
                 .parser
-                .role_in(&folded_key(&word.token.text), |p| matches!(p, Ignore))
+                .words
+                .get(&folded_key(&word.token.text))
+                .is_some_and(|entries| {
+                    entries
+                        .iter()
+                        .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(Ignore, _)))
+                })
         {
             return Err(error(Reason::Syntax, span));
         }
