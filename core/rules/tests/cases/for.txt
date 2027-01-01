@@ -38,30 +38,7 @@ now for 3 zorks	IncompatibleUnits: now for 3 zorks
 5 blips/zork in blips/zork for 2 zorks	(5 blips/zork → blips/zork) × 2 zorks
 5 blips/zork for 5 blips/zork per 3 zorks	5 blips/zork × 3 zorks ÷ 5 blips/zork
 3 zorks for 5 blips/zork for 2 zorks	3 zorks ÷ (5 blips/zork × 2 zorks)
-¤3 each for 5 blips	5 blips × 3 FRB/blip
-5 blips for ¤3 each	5 blips × 3 FRB/blip
-3 glims each for 5 blips	5 blips × 3 glims/blip
 ¤3 each for 5	5 × 3 FRB
-5 for ¤3 each	5 × 3 FRB
-5 blips ¤3 each daure	5 blips × 3 FRB/blip
-5 blips/zork each for 2 zorks	5 blips/zork × 2 zorks
-¤5/zork each for 2 blips	2 blips × 5 FRB/zork/blip
-2 blips for ¤5/zork each	2 blips × 5 FRB/zork/blip
-¤5 each per zork for 2 blips	2 blips × 5 FRB/zork/blip
-2 blips/zork for ¤5 each	2 blips/zork × 5 FRB/blip
-¤5/zork each for 2 blips for 3 zorks	2 blips × 5 FRB/zork/blip × 3 zorks
-¤5/zork each for 3 zorks for 2 blips	2 blips × ((5 FRB/zork × 3 zorks)/blip)
-2 blips for 3 zorks at ¤5/zork each	2 blips × ((3 zorks × 5 FRB/zork)/blip)
-¤3 for 5 blips	3 FRB ÷ 5 blips
-¤30/zork for 8 zorks each	30 FRB/zork × 8 zorks
-¤3/zork for 8 zorks each	3 FRB/zork × 8 zorks
-¤3/zork for 8 zorks each for 5 gizmos	5 gizmos × ((3 FRB/zork × 8 zorks)/gizmo)
-9 hums for 2 zorks each	9 hums × 2 zorks
-5 gizmos each for ¤3	5 gizmos × 3 FRB/gizmo
-5 gizmos each for ¤3/zork	5 gizmos × 3 FRB/zork/gizmo
-5 gizmos each for 2 zorks	5 gizmos × 2 zorks/gizmo
-2 zorks each for 5 gizmos	5 gizmos × 2 zorks/gizmo
-5 blips each for 2 glims/zork	5 blips × 2 glims/zork/blip
 ¤3 each for 5 drecks	5 × 3 FRB → drecks
 5 blips for zorks	5 blips ÷ 1 zork
 3 zorks for blips/zork	3 zorks × 1 blip/zork
@@ -70,3 +47,15 @@ now for 3 zorks	IncompatibleUnits: now for 3 zorks
 5 blips/zork for 5 blips/zork per 3 zorklets	5 blips/zork ÷ 5 blips/zork ÷ 3 zorklets
 75 + 100 FRB/zork zorge zorks wo dreck	75 + 100 FRB/zork × 1 zork/dreck
 100 FRB/zork zorge zorks wo dreck	100 FRB/zork × 1 zork → drecks
+¤3 each for 5 gizmos	5 gizmos × 3 FRB/gizmo
+5 gizmos for ¤3 each	5 gizmos × 3 FRB/gizmo
+3 glims each for 5 gizmos	5 gizmos × 3 glims/gizmo
+5 gizmos ¤3 each daure	5 gizmos × 3 FRB/gizmo
+¤5/zork each for 2 gizmos	2 gizmos × 5 FRB/zork/gizmo
+2 gizmos for ¤5/zork each	2 gizmos × 5 FRB/zork/gizmo
+¤5 each per zork for 2 gizmos	2 gizmos × 5 FRB/zork/gizmo
+¤5/zork each for 2 gizmos for 3 zorks	2 gizmos × 5 FRB/zork/gizmo × 3 zorks
+¤3 for 5 gizmos	3 FRB ÷ 5 gizmos
+¤3 each for 5 blips	IncompatibleUnits: ¤3 each for 5 blips
+¤5/zork each for 3 zorks	IncompatibleUnits: ¤5/zork each for 3 zorks
+5 gizmos each for ¤3	IncompatibleUnits: 5 gizmos each for ¤3

@@ -45,3 +45,4 @@ share 3 blips of 2 bloops	3 blips ÷ 2 bloops → %
 (-40 / 2) of 80 in %	−40 ÷ 2 ÷ 80 → %
 (-40/2) of 80 in %	−(40 ÷ 2) ÷ 80 → %
 20 + 20 80 share-after	(20 + 20) ÷ 80 → %
+(1z / 2z) of 80 in %	1000 ÷ 2000 ÷ 80 → %

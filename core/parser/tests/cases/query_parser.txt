@@ -215,3 +215,5 @@ biggest 3pi	biggest(3, pi)
 2 raised to 3 blips	(2^3) blips
 2 raised to 3 raised to 2	2^(3^2)
 2 * 3 raised to 2	2 × 3^2
+biggest 4,7z+2,000	biggest(4, 7000) + 2000
+biggest 4,7z-2,000	biggest(4, 7000) − 2000

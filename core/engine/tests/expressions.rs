@@ -54,12 +54,22 @@ fn a_function_can_follow_its_arguments() {
 }
 
 #[test]
-fn a_count_preserves_the_period_in_a_price() {
-    answers(&[
-        ("en", "5 users each at $3/month", "15.00 USD/mo"),
-        ("en", "$30/hour for 8 hours each", "240.00 USD"),
-        ("en", "8 hours each for $30/hour", "240.00 USD"),
-    ]);
+fn a_price_for_each_needs_a_count() {
+    let app = engine(&["en"], "en");
+    for query in [
+        "5 users each at $3/month",
+        "$30/hour for 8 hours each",
+        "8 hours each for $30/hour",
+    ] {
+        assert_eq!(
+            app.answer(query, &request("en"))
+                .error
+                .map(|error| error.reason),
+            Some(unitcast::Reason::IncompatibleUnits),
+            "{query}"
+        );
+    }
+    answers(&[("en", "5 users at $3/month each", "15.00 USD/mo")]);
 }
 
 #[test]
@@ -214,7 +224,6 @@ fn a_reciprocal_outranks_an_inferred_numerator() {
 fn a_descending_measure_precedes_a_unit_price() {
     let app = engine(&["en"], "en");
     for (text, expected) in [
-        ("12 items every 5 pounds", "12 items × 5 GBP/item"),
         ("12 kg every 5 pounds", "12 kilograms + 5 pounds"),
         ("5 ft 3 in 1 cm", "5 feet + 3 inches + 1 centimeter"),
         ("5 ft 3 in 1 yard", "(5 feet + 3 inches) ÷ 1 yard"),

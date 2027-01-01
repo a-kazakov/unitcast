@@ -432,3 +432,53 @@ fn constant_or_length() {
     let errors = compare(&Engine::new(vec!["fr".into()], "fr").unwrap(), pairs);
     assert!(errors.is_empty(), "{}", errors.join("\n"));
 }
+
+#[test]
+fn an_amount_for_each_person_is_a_total_or_an_error() {
+    let mut answered = 0usize;
+    for code in language_codes() {
+        let e = Engine::new(vec![code.into()], code).unwrap();
+        let mut request = Request::new(
+            locale_of(code).unwrap(),
+            "2026-12-30T05:36:00Z".parse().unwrap(),
+            "America/Los_Angeles",
+            Rates::parse(include_str!("../../../data/corpus/rates-usd.json")).unwrap(),
+        );
+        request.count = 1;
+        let roles = &e.parser.data.languages[0].roles;
+        let person = e.shown.name_of("person", UnitPlace::Each);
+        let people = e
+            .shown
+            .name_of("person", UnitPlace::After(Some(&integer(5))));
+        let month = e.shown.name_of("month", UnitPlace::Each);
+        let mut pairs = BTreeSet::new();
+        for each in phrases(roles, &["each"]) {
+            for between in phrases(roles, &["for"]) {
+                for price in ["3 USD".to_string(), format!("3 USD/{month}")] {
+                    let signs = format!("5 {people} * {price}/{person}");
+                    for text in [
+                        format!("{price} {each} {between} 5 {people}"),
+                        format!("5 {people} {between} {price} {each}"),
+                    ] {
+                        pairs.insert(Pair::new(text, signs.clone()));
+                    }
+                }
+            }
+        }
+        for pair in pairs {
+            let actual = e.answer(&pair.words, &request);
+            if let Some(a) = actual.answers.first() {
+                let expected = e.answer(&pair.signs, &request);
+                assert_eq!(
+                    Some(&a.text),
+                    expected.answers.first().map(|x| &x.text),
+                    "{code} {} and {}",
+                    pair.words,
+                    pair.signs
+                );
+                answered = answered.saturating_add(1);
+            }
+        }
+    }
+    assert!(answered > 200, "only {answered} totals");
+}

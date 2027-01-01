@@ -16,24 +16,25 @@ a now	Syntax: a
 5 blips/zork * (¤3/zork each)	IncompatibleUnits: 5 blips/zork * (¤3/zork each)
 3 blips each	3 blips
 ¤3 each * 5	5 × 3 FRB
-¤3 each * 5 blips	5 blips × 3 FRB/blip
-5 blips * ¤3 each	5 blips × 3 FRB/blip
-(¤3 each) * 5 blips	5 blips × 3 FRB/blip
-5 zorks/blip each * 2 blips	5 zorks/blip × 2 blips
--¤3 each * 5 blips	5 blips × (−3 FRB/blip)
-¤3 each a zork * 5 blips	5 blips × 3 FRB/zork/blip
-(¤3 each + ¤2 each) * 5 blips	5 blips × ((3 FRB + 2 FRB)/blip)
-(¤3 each / 2) * 5 blips	5 blips × ((3 FRB ÷ 2)/blip)
-5 blips * (10% off ¤3 each)	5 blips × ((3 FRB − 10% × 3 FRB)/blip)
 5 blips each 2 zorks	5 blips ÷ 2 zorks
-5 blips each ¤3	5 blips × 3 FRB/blip
-5 blips each ¤3/zork	5 blips × 3 FRB/zork/blip
-¤3/zork * 8 zorks each	3 FRB/zork × 8 zorks
-8 zorks each * ¤3/zork	8 zorks × 3 FRB/zork
-5 gizmos * (¤3/zork * 8 zorks each)	5 gizmos × ((3 FRB/zork × 8 zorks)/gizmo)
-5 blips each ¤3/blip	5 blips × 3 FRB/blip
-5 blips each ¤3/bloop	5 blips × 3 FRB/bloop
-5 blips each 2 zorks/blip	5 blips × 2 zorks/blip
 blips a zork	Syntax: blips
 12 zorks each 5 zorklets	12 zorks + 5 zorklets
 12 zorklets each 5 zorks	12 zorklets ÷ 5 zorks
+¤3 each * 5 gizmos	5 gizmos × 3 FRB/gizmo
+5 gizmos * ¤3 each	5 gizmos × 3 FRB/gizmo
+(¤3 each) * 5 gizmos	5 gizmos × 3 FRB/gizmo
+2 zorks each * 5 gizmos	5 gizmos × 2 zorks/gizmo
+-¤3 each * 5 gizmos	5 gizmos × (−3 FRB/gizmo)
+¤3 each a zork * 5 gizmos	5 gizmos × 3 FRB/zork/gizmo
+¤3 each * 5 gizmos + ¤2	5 gizmos × 3 FRB/gizmo + 2 FRB
+¤3 each * 5 blips	IncompatibleUnits: ¤3 each * 5 blips
+¤3 each / 5 gizmos	IncompatibleUnits: ¤3 each / 5 gizmos
+¤3 each + ¤2	IncompatibleUnits: ¤3 each + ¤2
+¤3 each * ¤2	IncompatibleUnits: ¤3 each * ¤2
+¤3/gizmo each * 5 gizmos	IncompatibleUnits: ¤3/gizmo each * 5 gizmos
+¤3 each * 5 gizmos/zork	IncompatibleUnits: ¤3 each * 5 gizmos/zork
+8 zorks each * ¤3/zork	IncompatibleUnits: 8 zorks each * ¤3/zork
+5 gizmos each ¤3	MissingOperator: ¤
+5 gizmos each ¤3/zork	MissingOperator: ¤
+8 zorks each ¤3/zork	MissingOperator: ¤
+5 gizmos each 2 blips	MissingOperator: 2
