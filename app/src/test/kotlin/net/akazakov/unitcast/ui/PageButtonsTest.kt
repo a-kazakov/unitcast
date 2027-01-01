@@ -1,6 +1,7 @@
 package net.akazakov.unitcast.ui
 
 import android.view.KeyEvent
+import android.view.View
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
@@ -113,7 +114,7 @@ class PageButtonsTest {
     }.all { it }
 
     @Test
-    fun `only a menu that is opened with a physical keyboard gets its keys`() {
+    fun `only a menu that is opened with a physical keyboard gets its keys, which choose a page`() {
         screen.show(ounces)
         menu.performClick()
         assertFalse(menuGetsKeys())
@@ -122,12 +123,30 @@ class PageButtonsTest {
         rule.runOnUiThread { rule.activity.window.decorView.requestFocusFromTouch() }
         menu.requestFocus().performKeyInput { pressKey(Key.Enter) }
         assertTrue(menuGetsKeys())
+        rule.runOnUiThread { menuWindow().requestFocusFromTouch() }
+        rule.onAllNodesWithTag(Tags.PAGE)[0].assertIsFocused()
+        press(KeyEvent.KEYCODE_DPAD_DOWN)
+        rule.onAllNodesWithTag(Tags.PAGE)[1].assertIsFocused()
+        press(KeyEvent.KEYCODE_ENTER)
+        rule.onNodeWithTag(Tags.SETTINGS_SCREEN).assertExists()
+        rule.onNodeWithTag(Tags.PAGE).assertDoesNotExist()
     }
 
+    private fun menuWindow(): View =
+        (rule.onAllNodesWithTag(Tags.PAGE)[0].fetchSemanticsNode().root as ViewRootForTest).view.rootView
+
     private fun menuGetsKeys(): Boolean {
-        val window = rule.onAllNodesWithTag(Tags.PAGE)[0].fetchSemanticsNode().root as ViewRootForTest
-        val params = window.view.rootView.layoutParams as WindowManager.LayoutParams
+        val params = menuWindow().layoutParams as WindowManager.LayoutParams
         return params.flags and WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE == 0
+    }
+
+    /** Sends the key to the window of the menu, as the system does. */
+    private fun press(code: Int) {
+        val window = menuWindow()
+        listOf(KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP).forEach { action ->
+            rule.runOnUiThread { window.dispatchKeyEvent(KeyEvent(action, code)) }
+            rule.waitForIdle()
+        }
     }
 
     @Test
