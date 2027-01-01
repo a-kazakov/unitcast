@@ -111,7 +111,7 @@ fn parsed_lines_keep_their_meaning_with_either_clock() {
             );
             checked += 1;
         }
-        assert_eq!(checked, 3238);
+        assert_eq!(checked, 3249);
     }
 }
 
