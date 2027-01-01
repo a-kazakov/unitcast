@@ -47,7 +47,8 @@ today and tomorrow	Dudeka 30, 2026 − Dudeka 29, 2026
 3 blips and 5 bloops	Syntax: and
 today and 9:00	Syntax: and
 22:00 to 6:00	Dudeka 30, 2026, 6:00 early home − Dudeka 29, 2026, 10:00 late home
-22:00 middle to 6:00	Dudeka 29, 2026, 6:00 early home − Dudeka 30, 2026, 10:00 late middle
+22:00 middle to 6:00	Dudeka 31, 2026, 6:00 early home − Dudeka 30, 2026, 10:00 late middle
+22:00 middle to 18:00	Dudeka 30, 2026, 6:00 late home − Dudeka 30, 2026, 10:00 late middle
 today to Primo 5	Primo 5, 2027 − Dudeka 29, 2026
 between today and tomorrow	Dudeka 30, 2026 − Dudeka 29, 2026
 from now to tomorrow in zorklets	Dudeka 30, 2026 − Dudeka 29, 2026, 9:36 late home → zorklets
