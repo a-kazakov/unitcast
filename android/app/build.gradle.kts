@@ -55,14 +55,9 @@ android {
 }
 
 dependencies {
-    implementation(projects.converter)
-    implementation(projects.engine)
-    implementation(projects.evaluator)
-    implementation(projects.language)
-    implementation(projects.parser.core)
-    implementation(projects.parser.rules)
+    implementation(projects.bindings)
     implementation(projects.rates)
-    implementation(projects.units)
+    implementation(libs.jna) { artifact { type = "aar" } }
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

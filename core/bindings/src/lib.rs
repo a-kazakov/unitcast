@@ -122,10 +122,21 @@ pub fn languages() -> Vec<String> {
 pub fn language_for(tag: String) -> Option<String> {
     unitcast::language_code(&tag).map(str::to_owned)
 }
-#[uniffi::export]
-pub fn rates_date(feed: String) -> Option<String> {
-    Rates::parse(&feed).ok().map(|rates| rates.date.to_string())
+#[derive(uniffi::Record)]
+pub struct RateTable {
+    pub date: String,
+    pub values: std::collections::HashMap<String, String>,
 }
+
+#[uniffi::export]
+pub fn read_rates(feed: String) -> Option<RateTable> {
+    let rates = Rates::parse(&feed).ok()?;
+    Some(RateTable {
+        date: rates.date.to_string(),
+        values: rates.decimals().map(|(k, v)| (k.to_owned(), v)).collect(),
+    })
+}
+
 #[uniffi::export]
 impl Reader {
     pub fn answer(&self, text: String, context: Context) -> Output {

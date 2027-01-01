@@ -1,0 +1,38 @@
+plugins {
+    id("org.jetbrains.kotlin.jvm")
+    id("unitcast.module-graph")
+    id("unitcast.quality")
+}
+
+kotlin {
+    compilerOptions.jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    sourceSets.main { kotlin.srcDir("generated") }
+}
+
+dependencies {
+    compileOnly(libs.jna)
+    testImplementation(libs.jna)
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
+}
+
+val core = rootProject.layout.projectDirectory.dir("../core")
+val hostLibrary =
+    tasks.register<Exec>("hostLibrary") {
+        workingDir(core)
+        inputs.files(core.asFileTree.matching { exclude("target/**", "**/tests/**") })
+        commandLine("cargo", "rustc", "--locked", "-p", "unitcast-bindings", "--lib", "--crate-type", "cdylib")
+    }
+
+tasks.test {
+    useJUnitPlatform()
+    dependsOn(hostLibrary)
+    systemProperty("jna.library.path", core.dir("target/debug").asFile.absolutePath)
+    inputs.file(core.file("data/corpus/rates-usd.json"))
+    systemProperty("unitcast.rates", core.file("data/corpus/rates-usd.json").asFile.absolutePath)
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release = 17
+}

@@ -16,6 +16,14 @@ pub enum InvalidRates {
 }
 
 impl Rates {
+    /// Exact decimal values for comparing a refreshed feed with the
+    /// stored one, independent of trailing zeroes in the JSON.
+    pub fn decimals(&self) -> impl Iterator<Item = (&str, String)> {
+        self.values.iter().filter_map(|(key, value)| {
+            Some((key.as_str(), unitcast_number::finite_decimal(value)?))
+        })
+    }
+
     /// Validate the platform's cached feed without turning its decimal
     /// literals into binary floating point. Only the base table is trusted.
     pub fn parse(text: &str) -> Result<Self, InvalidRates> {
