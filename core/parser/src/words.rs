@@ -1080,10 +1080,10 @@ impl Parser {
             if options.len() > 1 && options.iter().any(|a| a.uses.iter().any(prefix)) {
                 let operand = terms.last().is_none_or(|term| {
                     matches!(term.token.text.as_str(), "(" | "+" | "-" | "*" | "^")
-                        || term
-                            .options
-                            .iter()
-                            .any(|a| a.uses.iter().any(|s| matches!(s, Sense::Operator(_))))
+                        || term.options.iter().any(|a| {
+                            a.uses.iter().any(|s| matches!(s, Sense::Operator(_)))
+                                || a.has(|r| matches!(r, Production::Infix(PHRASE, ..)))
+                        })
                 });
                 let argument = next.is_some_and(|p| {
                     p.token.value().is_some()
