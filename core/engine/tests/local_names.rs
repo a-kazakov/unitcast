@@ -243,6 +243,8 @@ fn words_inside_a_place_name_keep_their_language_evidence() {
         ("ar", "3 pm St. Petersburg", vec!["en"]),
         ("es", "3 pm Rio de Janeiro", vec!["es"]),
         ("es", "3 pm Las Vegas", vec!["es"]),
+        // The first word also names a place in Lithuanian.
+        ("lt", "3 pm Los Angeles", vec!["lt"]),
         ("de", "3 pm St. Petersburg", vec!["de"]),
         ("de", "3 pm St Petersburg", vec![]),
         // Here the abbreviation with the dot is a word of its own.
@@ -301,6 +303,12 @@ fn a_contested_connector_teaches_the_language_only_when_it_corrects_a_failed_rea
     for text in ["1,500 m to km", "convert 72 f to c please"] {
         assert!(e.answer(text, &r).languages.is_empty(), "{text}");
     }
+    // The function name is also a local currency spelling. It gives the
+    // conjunction priority until the conversion forces the second reading.
+    assert_eq!(
+        first.answer("sum(1 h, 30 min, 900 s) in min", &r).languages,
+        ["en", "sl"]
+    );
     let combined = e.answer("1.500 km in m", &r);
     assert!(combined.languages.is_empty());
     assert!(combined.many_targets);

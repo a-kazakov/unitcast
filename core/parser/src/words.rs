@@ -256,6 +256,11 @@ impl Parser {
             let known = self.known_languages(&token.text, after);
             if codes.is_empty() && known.len() < self.active_languages.len() {
                 local.extend(known.iter().cloned());
+                // A word inside a world name may also be a local place
+                // name, even when the whole spelling is universal.
+                if self.active_languages.len() > 1 && token.kind == TokenKind::Word {
+                    local.extend(self.data.zones.languages_of(&token.text));
+                }
             }
             let intersect = |all: &mut Option<BTreeSet<String>>| match all {
                 Some(common) => common.retain(|l| known.contains(l)),
@@ -893,11 +898,11 @@ impl Parser {
                     // Discarded filler cannot promote a competing language.
                     let key = folded_key(&other.token.text);
                     if self.words.get(&key).is_some_and(|words| {
-                        words.iter().any(|w| w.lang.is_none())
+                        (words.iter().any(|w| w.lang.is_none())
                             || words
                                 .iter()
-                                .all(|w| matches!(w.sense, Sense::Role(Production::Ignore, _)))
-                                && self.entries(&key).next().is_none()
+                                .all(|w| matches!(w.sense, Sense::Role(Production::Ignore, _))))
+                            && self.entries(&key).next().is_none()
                     }) {
                         continue;
                     }
