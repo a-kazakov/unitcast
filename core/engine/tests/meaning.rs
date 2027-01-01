@@ -177,7 +177,7 @@ impl Stream {
             self.0 = self.0.wrapping_mul(0x5deece66d).wrapping_add(11) & ((1 << 48) - 1);
             let b = (self.0 >> 17) as usize;
             if n.is_power_of_two() {
-                return b * n >> 31;
+                return (b * n) >> 31;
             }
             if b - b % n + n - 1 < 1 << 31 {
                 return b % n;
@@ -405,3 +405,13 @@ mod growth;
 
 #[path = "support/readings.rs"]
 mod alternatives;
+
+#[test]
+fn api_limits_are_reported_in_utf16() {
+    let engine = support::engine(&["en"], "en");
+    let r = support::request("en");
+    let text = "🪐".repeat(10_001);
+    let error = engine.answer(&text, &r).error.unwrap();
+    assert_eq!(error.reason, Reason::TooComplex);
+    assert_eq!(error.span.end, 20_002);
+}
