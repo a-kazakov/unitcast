@@ -452,6 +452,13 @@ impl<'a> Reader<'a> {
                 && left.kind() == Kind::Date
                 && let Some(time) = self.leading_clock(true).map_err(|mut err| {
                     if err.reason == Reason::InvalidNumber
+                        && err.span.start == w.token.span.start
+                        && (Span {
+                            start: left.span().end,
+                            end: err.span.start,
+                        })
+                        .text(&self.query.text)
+                        .is_some_and(|gap| gap.trim().chars().all(|c| c == ','))
                         && (w.token.value().is_some()
                             || self
                                 .clock_role(w, |r| matches!(r, ClockPrefix | Meridiem(_) | Night)))
@@ -1681,6 +1688,14 @@ impl<'a> Reader<'a> {
             if before {
                 self.step();
                 prefix = Some(s);
+                // The tokenizer reserves the dots of a date even after
+                // a prefix. Diagnose malformed fields before accepting
+                // the first one as the entire amount.
+                if self.get(1).is_some_and(|w| w.token.text == ".") {
+                    let saved = self.at;
+                    self.numeric_date()?;
+                    self.at = saved;
+                }
                 if let Some(n) = self.read_number()? {
                     n
                 } else {

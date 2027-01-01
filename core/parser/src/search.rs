@@ -734,6 +734,23 @@ impl Diagnosis {
         }
         let priority =
             match error.reason {
+                // An explicitly marked clock is complete. Prefer its
+                // invalid field to an unfinished amount that uses one
+                // of the two markers as a unit instead.
+                InvalidNumber
+                    if complete
+                        && error.span.start == 0
+                        && error.span.end == end
+                        && reader.words.first().is_some_and(|w| {
+                            w.alt.has(|p| matches!(p, Production::ClockPrefix))
+                        })
+                        && reader.words.last().is_some_and(|w| {
+                            w.alt.has(|p| matches!(p, Production::ClockSuffix))
+                        })
+                        && reader.words.iter().any(|w| w.token.text == ":") =>
+                {
+                    0
+                }
                 // If a secondary conversion phrase also failed to
                 // interpret the date, keep the original diagnostic.
                 _ if reader.words.iter().any(|w| {
@@ -760,6 +777,13 @@ impl Diagnosis {
             };
         let remaining = if priority == 6 || priority == 4 {
             end.saturating_sub(error.span.start)
+        } else if priority <= 1
+            && reader.words.iter().any(|w| w.token.text == ":")
+            && (reader.words.iter().any(|w| w.alt.zone.is_some()) || priority == 0)
+        {
+            // Keep a source place in the invalid clock span, while a
+            // following destination stays outside it.
+            end.saturating_sub(error.span.end.saturating_sub(error.span.start))
         } else {
             0
         };

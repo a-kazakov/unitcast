@@ -326,8 +326,6 @@ impl Reader<'_> {
         }
         Some(minute)
     }
-    // A relation followed by two named zones introduces the source. With
-    // only a single zone it usually introduces a conversion instead.
     // The place suffix can double as the opening of a following
     // question. Include only the shared word in that place's span.
     pub(super) fn shared_zone_suffix(&self) -> Option<Span> {
@@ -348,6 +346,8 @@ impl Reader<'_> {
                 .saturating_add(first.encode_utf16().count()),
         })
     }
+    // A relation followed by two named zones introduces the source. With
+    // only a single zone it usually introduces a conversion instead.
     fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
         if self.has(|p| matches!(p, Production::Target))
             && self.get(1).is_some_and(|w| w.alt.zone.is_some())
@@ -391,6 +391,35 @@ impl Reader<'_> {
         }
 
         Ok((zone, last))
+    }
+    // Check the written fields before reducing them to numbers. A group
+    // separator can otherwise add the next amount to the minute field.
+    fn colon_field(&mut self, fractional: bool) -> Result<i32> {
+        let bad = error(Reason::Syntax, self.span());
+        let value = self.get(1).ok_or(bad)?;
+        let text = &value.token.text;
+        let (digits, valid) = text
+            .split_once('.')
+            .map_or((text.as_str(), true), |(n, tail)| {
+                (
+                    n,
+                    fractional
+                        && (1..=9).contains(&tail.len())
+                        && tail.bytes().all(|b| b.is_ascii_digit()),
+                )
+            });
+        if self.word().is_none_or(|w| w.space)
+            || value.space
+            || !valid
+            || digits.len() != 2
+            || !digits.bytes().all(|b| b.is_ascii_digit())
+        {
+            return Err(bad);
+        }
+        self.step();
+        let field = self.small_integer().ok_or(bad)?;
+        self.step();
+        Ok(field)
     }
     pub fn clock_value(&mut self, iso: bool) -> Result<Option<Value>> {
         if self.word().is_none() {
@@ -455,18 +484,12 @@ impl Reader<'_> {
                 minute = digits.parse().unwrap_or_default()
             }
             self.step();
-            if self.take(":") {
+            if self.is(":") {
                 colon = true;
-                minute = self
-                    .small_integer()
-                    .ok_or_else(|| self.failure(Reason::Syntax))?;
-                self.step();
-                if self.take(":") {
-                    seconds = self.token().and_then(Token::value).cloned();
-                    second = self
-                        .small_integer()
-                        .ok_or_else(|| self.failure(Reason::Syntax))?;
-                    self.step();
+                minute = self.colon_field(false)?;
+                if self.is(":") {
+                    seconds = self.get(1).and_then(|w| w.token.value()).cloned();
+                    second = self.colon_field(true)?;
                 }
             }
             n

@@ -929,6 +929,8 @@ fn malformed_clocks_do_not_hide_known_places_or_endpoints() {
         ("af", "van 34047:00 tot 17:30", "34047:00"),
         ("hy", "39857:00-ից մինչև 17:30", "39857:00"),
         ("ky", "Москва убактысы менен 79155:00 Бишкекте", "79155:00"),
+        ("hu", "45328:00 New York-i idő szerint", "45328:00"),
+        ("sv", "på lördag kl 69021:00", "69021:00"),
     ] {
         let e = engine(&[code], code);
         let r = request(code);
@@ -938,6 +940,77 @@ fn malformed_clocks_do_not_hide_known_places_or_endpoints() {
         let fixed = text.replace(clock, "9:00");
         assert!(!e.answer(&fixed, &r).answers.is_empty(), "{fixed}");
     }
+}
+
+#[test]
+fn colon_fields_are_two_tight_digits_with_optional_fractional_seconds() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for text in [
+        "1:0",
+        "1:005",
+        "1:100",
+        "1: 20",
+        "1 :20",
+        "1:0.5",
+        "1:3e2",
+        "1:23:4",
+        "1:23:004",
+        "1:23:45.1234567890",
+        "1:20:",
+        "1:",
+    ] {
+        let error = e.answer(text, &r).error.unwrap();
+        assert_eq!(error.reason, unitcast::Reason::Syntax, "{text}");
+        assert_eq!(error.span.start, text.rfind(':').unwrap(), "{text}");
+        assert_eq!(error.span.text(text), Some(":"), "{text}");
+    }
+    assert!(e.answer("1:23:45.123456789", &r).error.is_none());
+    let text = "mañana a las 15:00 100 pesos en dólares";
+    let e = engine(&["es"], "es");
+    let error = e.answer(text, &request("es")).error.unwrap();
+    assert_eq!(error.reason, unitcast::Reason::Syntax);
+    assert_eq!(error.span.text(text), Some(":"));
+}
+
+#[test]
+fn an_invalid_clock_keeps_its_place_and_excludes_separate_dates() {
+    for (code, text, marked) in [
+        ("am", "23342:00 በቶኪዮ ሰዓት", "23342:00 በቶኪዮ ሰዓት"),
+        (
+            "sq",
+            "ora 63873:00 e Tiranës në Nju Jork",
+            "ora 63873:00 e Tiranës",
+        ),
+        ("bg", "в 33676:30 ч", "в 33676:30 ч"),
+        ("he", "מחר בשעה 42326:00", "שעה 42326:00"),
+        ("he", "ביום שישי ב-2347:00", "2347:00"),
+    ] {
+        let error = engine(&[code], code)
+            .answer(text, &request(code))
+            .error
+            .unwrap();
+        assert_eq!(error.reason, unitcast::Reason::InvalidNumber, "{text}");
+        assert_eq!(error.span.text(text), Some(marked), "{text}");
+    }
+}
+
+#[test]
+fn a_prefix_cannot_consume_only_the_first_field_of_an_invalid_dotted_date() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (text, marked) in [
+        ("$4322.0.9/GB * 10 GB", "4322.0.9"),
+        ("$5.16.2026", "5.16.2026"),
+    ] {
+        let problem = e.answer(text, &r).error.unwrap();
+        assert_eq!(problem.reason, unitcast::Reason::InvalidNumber, "{text}");
+        assert_eq!(problem.span.text(text), Some(marked), "{text}");
+    }
+    assert_eq!(
+        e.answer("$2026.5.23", &r).error.unwrap().reason,
+        unitcast::Reason::Syntax
+    );
 }
 
 #[test]

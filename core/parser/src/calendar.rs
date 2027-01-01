@@ -68,7 +68,7 @@ impl Reader<'_> {
     fn calendar_error(&self, start: Span) -> ParseError {
         let mut span = self.from(start);
         for word in self.words.iter().skip(self.at).take(12) {
-            if word.space {
+            if word.space || matches!(word.token.text.as_str(), "/" | "*" | "^") {
                 break;
             }
             span = span.union(word.token.span);
@@ -92,7 +92,7 @@ impl Reader<'_> {
         }
         Err(self.calendar_error(start))
     }
-    fn numeric_date(&mut self) -> Result<Option<Value>> {
+    pub(super) fn numeric_date(&mut self) -> Result<Option<Value>> {
         use DateOrder::*;
         let locale = self.query.locale.date_order;
         let start = self.span();
