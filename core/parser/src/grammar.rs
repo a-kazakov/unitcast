@@ -379,6 +379,16 @@ impl<'a> Reader<'a> {
             self.parser.dimensions.contains(&value.shape.dim),
         ))
     }
+    // A single implied count belongs to the numerator alone.
+    fn implied_rate(&mut self) -> Result<Value> {
+        let one = self.implied_one()?;
+        if self.unit_after(1).is_none() {
+            return Ok(one);
+        }
+        self.step();
+        let divisor = self.read_units(false, true)?;
+        self.per_unit(one, divisor.list)
+    }
     fn starts_value(&self) -> bool {
         self.word().is_some_and(|w| {
             matches!(w.token.kind, TokenKind::Number(_) | TokenKind::Fraction(..))
@@ -864,6 +874,13 @@ impl<'a> Reader<'a> {
                     && left.plain()
                     && self.unit().is_some()
                     && self.get(1).is_none();
+                let bare_rate = w.alt.has(|r| matches!(r, Lasting))
+                    && left.shape.rate()
+                    && self.unit().is_some()
+                    && self
+                        .get(1)
+                        .is_some_and(|n| n.alt.has(|p| matches!(p, JoinUnits)))
+                    && self.unit_after(2).is_some();
                 let bare_amount = w.alt.has(|r| matches!(r, Lasting))
                     && self.unit().is_some()
                     && self.get(1).is_none_or(|n| {
@@ -875,12 +892,13 @@ impl<'a> Reader<'a> {
                     && !self.converts(w.token);
                 // A connector between two bare units normally joins them.
                 // Supplying an implicit count is the secondary reading.
-                if bare_amount && w.alt.multiple {
+                if (bare_amount || bare_rate) && w.alt.multiple {
                     self.penalty = self.penalty.saturating_add(400);
                 }
                 if w.alt.multiple
                     && !bare_side
                     && !bare_amount
+                    && !bare_rate
                     && self.unit().is_some_and(|s| s.reading.count.is_one())
                     && self.get(1).is_none_or(|n| n.token.value().is_none())
                 {
@@ -900,6 +918,8 @@ impl<'a> Reader<'a> {
                 let mut rhs = if count_before_target {
                     self.read_number()?
                         .ok_or_else(|| self.failure(Reason::Syntax))?
+                } else if bare_rate {
+                    self.implied_rate()?
                 } else if bare_side
                     || bare_amount
                     || w.alt.has(|r| matches!(r, Lasting))
@@ -1171,6 +1191,18 @@ impl<'a> Reader<'a> {
                         && self.has(|p| matches!(p, OptionalDecrease))
                         && self.next_target()
                 {
+                    // A following discount adjusts a function's result.
+                    if min == UNARY
+                        && start
+                            .checked_sub(1)
+                            .and_then(|i| self.words.get(i))
+                            .is_some_and(|w| {
+                                w.alt.uses.iter().any(|s| matches!(s, Sense::Function(_)))
+                            })
+                    {
+                        self.at = saved;
+                        break;
+                    }
                     if rhs.discount.is_none() {
                         self.step()
                     }
@@ -1630,13 +1662,7 @@ impl<'a> Reader<'a> {
                 .get(1)
                 .is_some_and(|w| w.token.text == "/" || w.alt.has(|p| matches!(p, JoinUnits)))
         {
-            let one = self.implied_one()?;
-            if self.unit_after(1).is_none() {
-                return Ok(one);
-            }
-            self.step();
-            let divisor = self.read_units(false, true)?;
-            return self.per_unit(one, divisor.list);
+            return self.implied_rate();
         }
         if let Some(value) = self.single_factor()? {
             return Ok(value);
@@ -1914,7 +1940,8 @@ impl<'a> Reader<'a> {
             let span = value.span();
             if self.is("!") {
                 value = self.factorial(value, span)?;
-            } else if self.take("^") {
+            } else if self.is("^") || self.operator() == Some(Operator::Power) {
+                self.step();
                 let old = self.as_exponent;
                 self.as_exponent = true;
                 let right = self.expression(POWER)?;

@@ -212,3 +212,6 @@ biggest 4,7 – 2,000	biggest(4, 7) − 2000
 biggest 4,7 · 2,000	biggest(4, 7) × 2000
 plus 2	Syntax: plus
 biggest 3pi	biggest(3, pi)
+2 raised to 3 blips	(2^3) blips
+2 raised to 3 raised to 2	2^(3^2)
+2 * 3 raised to 2	2 × 3^2

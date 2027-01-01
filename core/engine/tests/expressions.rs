@@ -174,3 +174,38 @@ fn implicit_conversion_preserves_the_price_and_its_duration() {
         assert_eq!(response.answers.first().unwrap().text, expected);
     }
 }
+
+#[test]
+fn a_final_unit_can_convert_a_result_that_cannot_be_split() {
+    for (query, line) in [
+        ("5 USD in EUR JPY", "5 USD → EUR → JPY"),
+        (
+            "5 °C in °F K",
+            "5 degrees Celsius → degrees Fahrenheit → kelvins",
+        ),
+    ] {
+        let answer = engine(&["en"], "en").answer(query, &request("en"));
+        assert_eq!(
+            answer.parsed.as_ref().map(|p| p.text.as_str()),
+            Some(line),
+            "{query}"
+        );
+    }
+}
+
+#[test]
+fn a_reciprocal_outranks_an_inferred_numerator() {
+    let app = engine(&["en"], "en");
+    for (text, expected) in [
+        ("1000 an hour in minutes", "1000/hour → minutes"),
+        ("1000 an hour in arcminutes", "1000/hour → arcminutes/hour"),
+        ("1000 per second in seconds", "1000/second → seconds"),
+    ] {
+        let answer = app.answer(text, &request("en"));
+        assert_eq!(
+            answer.parsed.as_ref().map(|p| p.text.as_str()),
+            Some(expected),
+            "{text}"
+        );
+    }
+}

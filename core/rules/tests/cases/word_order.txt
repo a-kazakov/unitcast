@@ -159,3 +159,4 @@ kiom blips in / bloop	Syntax: /
 5 blips in bloops rabatante 20%	MissingOperator: rabatante
 kiom blips per zork 3 bloops/zorklet	3 bloops/zorklet → blips/zork
 kiom blips per bloop 255	255 → blips/bloop
+kiom blips per bloop squareroot 16	squareroot(16) → blips/bloop

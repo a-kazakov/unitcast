@@ -240,6 +240,7 @@ pub fn data() -> ParserData {
         ("plus", Operator::Add),
         ("pluso", Operator::Add),
         ("shared among", Operator::Divide),
+        ("raised to", Operator::Power),
     ] {
         language.operators.push(OperatorWord {
             phrase: word.into(),

@@ -88,3 +88,7 @@ blip² bloop²	1 blip^2 → bloops^2
 5 blips/zork in blips/10 zorks²	Syntax: /
 (6 blips/zork in bloops / 30 zorks) / 2 glims in blips	(6 blips/zork → bloops/30 zorks) ÷ 2 glims → blips/glim/30 zorks
 5 bloops in blips wo 2 zorks	(5 bloops → blips) ÷ 2 zorks
+5 FRB in drecks FRB	5 FRB → drecks → FRB
+5 FRB in drecks + FRB	IncompatibleUnits: drecks + FRB
+drecks in ¤0.25	0.25 FRB → drecks
+blips in ¤0.25	1 blip ÷ 0.25 FRB

@@ -676,6 +676,7 @@ impl<'a> Reader<'a> {
                     }
                 }
                 let before = self.span();
+                let (position, penalty) = (self.at, self.penalty);
                 let next = self.read_units(true, false)?.list;
                 let prior = list.first().ok_or_else(|| self.failure(Reason::Syntax))?;
                 let shape = self.parser.shape(prior);
@@ -713,6 +714,19 @@ impl<'a> Reader<'a> {
                         }
                     }
                     continue;
+                }
+                // An explicit conversion can be followed by a new
+                // destination. A written list still needs one standard.
+                if explicit
+                    && !sign
+                    && !conjunction
+                    && shape.dim == other.dim
+                    && (shape.point || other.point || standard(prior) != standard(&next))
+                    && self.word().is_none()
+                {
+                    self.at = position;
+                    self.penalty = penalty.saturating_add(15_000);
+                    break;
                 }
                 if shape.point
                     || other.point

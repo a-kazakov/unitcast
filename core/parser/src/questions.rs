@@ -220,6 +220,13 @@ impl Reader<'_> {
                 && after.is_some_and(|w| {
                     w.token.value().is_some()
                         || w.alt
+                            .unit
+                            .and_then(|id| self.parser.data.spellings.get(id))
+                            .is_some_and(|u| u.written_before)
+                            && self
+                                .get(offset.saturating_add(3))
+                                .is_some_and(|n| n.token.value().is_some())
+                        || w.alt
                             .uses
                             .iter()
                             .any(|s| matches!(s, crate::lexicon::Sense::Function(_)))

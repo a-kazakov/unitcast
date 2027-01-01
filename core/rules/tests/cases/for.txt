@@ -68,3 +68,5 @@ now for 3 zorks	IncompatibleUnits: now for 3 zorks
 1 zorkage * 1/52 zork for FRB/zork * 2	1 zorkage × (1 ÷ 52) zorks × (1 FRB/zork × 2)
 20 drecks for 1/3 per 5 FRB/zork for 2 zorklets	20 drecks ÷ (2 zorklets ÷ (1 ÷ 3 ÷ 5 FRB/zork))
 5 blips/zork for 5 blips/zork per 3 zorklets	5 blips/zork ÷ 5 blips/zork ÷ 3 zorklets
+75 + 100 FRB/zork zorge zorks wo dreck	75 + 100 FRB/zork × 1 zork/dreck
+100 FRB/zork zorge zorks wo dreck	100 FRB/zork × 1 zork → drecks
