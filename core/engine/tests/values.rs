@@ -305,3 +305,29 @@ fn functions_count_angles_or_retain_their_units_as_requested() {
         "46"
     );
 }
+
+#[test]
+fn a_composite_divisor_keeps_its_stated_length_when_retyped() {
+    let c = Catalog::load().unwrap();
+    let r = request("en");
+    let w = World::new(&c, &r);
+    let print = |n: &Node| w.parser.print(n, &r.locale, &w.words).text;
+    for q in [
+        "1 mSv per 1 year / uSv/h",
+        "20 EUR / (365 days/mile)",
+        "1 m / (30 days/km)",
+    ] {
+        let original = w.parse(q).unwrap();
+        let stated = w.eval.with_lengths(&original);
+        let shown = print(&stated);
+        let again = w.parse(&shown).unwrap_or_else(|| panic!("{shown}"));
+        let repeated = w.eval.with_lengths(&again);
+        assert_eq!(w.value(&original), w.value(&again), "{q}: {shown}");
+        assert!(
+            stated.same_meaning(&repeated),
+            "{q} -> {shown} -> {}\n{stated:?}\n{repeated:?}",
+            print(&repeated)
+        );
+        assert_eq!(shown, print(&repeated), "{q}");
+    }
+}

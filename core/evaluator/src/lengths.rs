@@ -216,13 +216,26 @@ impl Evaluator<'_> {
                             span,
                         );
                     }
-                    let pos = magnitude.span;
-                    **magnitude = binary(
-                        Operator::Multiply,
-                        Node::number(integer(1), pos),
-                        *magnitude.clone(),
-                        pos,
-                    );
+                    // A stated length over further divisors is grouped on
+                    // the printed line. Preserve that grouping when typed.
+                    if let Some((first, below)) = unit.split_first()
+                        && below.iter().all(|u| u.exponent < 0)
+                    {
+                        let length = Node::new(
+                            Expr::Quantity(magnitude.clone(), vec![first.clone()]),
+                            right.span,
+                        );
+                        right.kind = Expr::PerUnit(Box::new(length), below.to_vec());
+                    } else if !matches!(&magnitude.kind, Expr::Binary(Operator::Multiply, one, _) if one.folded().is_some_and(|n| n.is_one()))
+                    {
+                        let pos = magnitude.span;
+                        **magnitude = binary(
+                            Operator::Multiply,
+                            Node::number(integer(1), pos),
+                            *magnitude.clone(),
+                            pos,
+                        );
+                    }
                 }
                 return binary(*op, left, right, span);
             }
