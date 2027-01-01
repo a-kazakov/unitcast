@@ -335,6 +335,7 @@ fn a_discount_with_its_own_base_is_one_operand_of_a_sum() {
         ("es", "5 + 20% de descuento en 80", "69"),
         ("es", "5 + descuento 20% de 80 + 1", "70"),
         ("es", "5 + descuento 20%", "9"),
+        ("es", "5 - descuento 20%", "4"),
         ("en", "5 + 20% off of 80", "69"),
     ]);
 }

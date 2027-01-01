@@ -516,6 +516,22 @@ impl<'a> Reader<'a> {
                 .and_then(|i| self.words.get(i))
                 .is_some_and(|word| word.alt.has(|p| matches!(p, UnitFirst)));
         while let Some(w) = self.word() {
+            // A following discount describes the completed interval.
+            // Its percentage is outside the final clock reading.
+            if min == SUM
+                && (left.kind() == Kind::Time || left.plain())
+                && start
+                    .checked_sub(1)
+                    .and_then(|i| self.words.get(i))
+                    .is_some_and(|opening| opening.alt.has(|p| matches!(p, RangeMiddle)))
+                && (w.alt.has(|p| matches!(p, DecreaseMark | DecreasePrefix))
+                    || w.token.value().is_some()
+                        && self
+                            .get(1)
+                            .is_some_and(|u| u.alt.has(|p| matches!(p, Percentage))))
+            {
+                break;
+            }
             if self.list_argument && min == UNARY && w.alt.has(|p| matches!(p, TargetList)) {
                 break;
             }
@@ -641,7 +657,12 @@ impl<'a> Reader<'a> {
             }
             if min == PRODUCT
                 && left.discount.is_some()
-                && w.token.kind != TokenKind::Word
+                && !(w.token.kind == TokenKind::Word
+                    && self
+                        .words
+                        .get(start)
+                        .is_some_and(|t| t.alt.has(|p| matches!(p, DecreasePrefix))))
+                && !self.has(|p| matches!(p, ScalePart))
                 && self.has(|p| matches!(p, Infix(CONVERSION | PRODUCT | SUM, ..)))
             {
                 left = self.remaining_percent(left)?;
@@ -876,7 +897,7 @@ impl<'a> Reader<'a> {
                 let mut rhs = self.expression(precedence.saturating_add(1))?;
                 // A discount without its own price is the remaining
                 // percentage. A phrase with a price is already a sum.
-                if rhs.discount.is_some() {
+                if rhs.discount.is_some() && operator != Operator::Subtract {
                     rhs = self.remaining_percent(rhs)?;
                 }
                 // After a duration instead of an opening time, a marked
