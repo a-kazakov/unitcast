@@ -974,6 +974,30 @@ fn colon_fields_are_two_tight_digits_with_optional_fractional_seconds() {
 }
 
 #[test]
+fn an_invalid_date_keeps_the_clock_and_stops_at_the_closing_parenthesis() {
+    for (code, text, marked) in [
+        ("en", "(15/01/2026) / 26968", "15/01/2026"),
+        (
+            "en",
+            "Friday, Jan 15, 2026 18:00",
+            "Friday, Jan 15, 2026 18:00",
+        ),
+        (
+            "hy",
+            "2026 թ. հունվարի 15 ուրբաթ օրը ժամը 18:00",
+            "2026 թ. հունվարի 15 ուրբաթ օրը ժամը 18:00",
+        ),
+    ] {
+        let problem = engine(&[code], "en")
+            .answer(text, &request("en"))
+            .error
+            .unwrap();
+        assert_eq!(problem.reason, unitcast::Reason::InvalidNumber, "{text}");
+        assert_eq!(problem.span.text(text), Some(marked), "{text}");
+    }
+}
+
+#[test]
 fn an_invalid_clock_keeps_its_place_and_excludes_separate_dates() {
     for (code, text, marked) in [
         ("am", "23342:00 በቶኪዮ ሰዓት", "23342:00 በቶኪዮ ሰዓት"),

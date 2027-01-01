@@ -68,7 +68,7 @@ impl Reader<'_> {
     fn calendar_error(&self, start: Span) -> ParseError {
         let mut span = self.from(start);
         for word in self.words.iter().skip(self.at).take(12) {
-            if word.space || matches!(word.token.text.as_str(), "/" | "*" | "^") {
+            if word.space || matches!(word.token.text.as_str(), "/" | "*" | "^" | ")") {
                 break;
             }
             span = span.union(word.token.span);
@@ -192,6 +192,14 @@ impl Reader<'_> {
             if let Some(day) = leading.or(trailing) {
                 let span = self.from(start);
                 if !matches!(&value.node.kind, Expr::Date(d) if d.weekday() as i32 == day) {
+                    // A conflicting weekday invalidates the complete
+                    // date and time, including a written clock prefix.
+                    let clock = self.at;
+                    self.take(",");
+                    if let Ok(Some(time)) = self.clock_value(true) {
+                        return Err(error(Reason::InvalidNumber, span.union(time.span())));
+                    }
+                    self.at = clock;
                     return Err(error(Reason::InvalidNumber, span));
                 }
                 value.node.span = span;
