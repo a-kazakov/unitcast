@@ -308,6 +308,17 @@ impl<'a> Reader<'a> {
                     .any(|w| matches!(w.sense, Sense::Role(TargetForm, _)))
             })
     }
+    fn fraction_bar(&self) -> bool {
+        self.is("/")
+            && self.word().is_some_and(|w| !w.space)
+            && self
+                .words
+                .get(self.at.saturating_sub(1))
+                .is_some_and(|w| w.token.value().is_some())
+            && self
+                .get(1)
+                .is_some_and(|w| !w.space && w.token.value().is_some())
+    }
     fn after_fraction(&self, value: &Value) -> bool {
         value.part()
             && self
@@ -388,10 +399,12 @@ impl<'a> Reader<'a> {
                 .is_some_and(|word| word.alt.has(|p| matches!(p, UnitFirst)));
         let first = self.at;
         while let Some(w) = self.word() {
-            // A multiplier after a counted denominator applies to the total.
+            // A further product or quotient applies to the completed rate.
+            // Leave adjacent digits together in a written fraction.
             if divisor
                 && self.at != first
-                && (w.multiplies() && self.unit_after(1).is_none()
+                && (self.operator() == Some(Operator::Divide) && !self.fraction_bar()
+                    || w.multiplies() && self.unit_after(1).is_none()
                     || w.alt.has(|p| matches!(p, Infix(PRODUCT, ..))))
             {
                 break;
@@ -1404,6 +1417,12 @@ impl<'a> Reader<'a> {
             .ok()?;
         if probe.at <= self.at || rate.each {
             return None;
+        }
+        // Parentheses around the numerator do not detach a following
+        // unit. Keep it even if that makes the rate incompatible.
+        if leading && term.grouped && divisor && self.unit_after(1).is_some() {
+            self.at = probe.at;
+            return Some(rate);
         }
         if total && !rate.shape.rate() {
             let facts = self.facts(amount, term);
