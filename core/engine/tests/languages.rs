@@ -693,6 +693,15 @@ fn borrowed_symbols_do_not_displace_a_local_spelling() {
     for code in ["be", "kk", "ky", "mn", "ru", "uk"] {
         let e = engine(&[code, "en"], "en");
         for (text, expected) in [
+            (
+                "19.3 g/cm^3 * 2 cm^3",
+                "19.3 grams/centimeter^3 × 2 centimeters^3",
+            ),
+            (
+                "(3 g + 4 g) / (2 ml + 3 ml) in g/ml",
+                "(3 grams + 4 grams) ÷ (2 milliliters + 3 milliliters) → grams/ml",
+            ),
+            ("5 g/ml in g/100ml", "5 grams/milliliter → grams/100 ml"),
             ("3000mah", "3000 milliampere-hours"),
             ("5 mw", "5 milliwatts"),
             ("95 kb", "95 kilobytes"),

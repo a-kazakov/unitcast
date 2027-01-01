@@ -1634,7 +1634,19 @@ impl Parser {
                     || matches!(&w.sense, Sense::Role(Production::Target, _))
             })
         });
-        if !ambiguous {
+        // A shared spelling can stand for unrelated quantities. A second
+        // symbol written in the same alphabet can distinguish them.
+        let mut dimensions = self.entries(&key).filter_map(|(_, spelling)| {
+            let [(id, _)] = spelling.reading.factors.as_slice() else {
+                return None;
+            };
+            self.data.units.get(id).map(|u| &u.dimension)
+        });
+        if !ambiguous
+            && !dimensions
+                .next()
+                .is_some_and(|first| dimensions.any(|d| d != first))
+        {
             return;
         }
         for other in phrases {
