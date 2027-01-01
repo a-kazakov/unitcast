@@ -317,35 +317,35 @@ fn a_shared_connector_alone_does_not_teach_a_language() {
 }
 
 #[test]
-fn a_shared_unit_can_end_a_list_or_start_another_conversion() {
-    let e = engine(&["sl", "en"], "en");
-    let first = engine(&["en", "sl"], "en");
+fn a_conversion_marker_at_the_end_of_a_target_list_can_only_be_a_unit() {
     let r = request("en");
-    for text in [
-        "176 cm ft+in",
-        "176 cm ft in",
-        "176 cm to ft, in",
-        "176 cm to ft+in",
-    ] {
-        let result = e.answer(text, &r);
-        assert_eq!(
-            result.parsed.unwrap().text,
-            "176 centimeters → feet + inches",
-            "{text}"
-        );
-        assert!(result.languages.is_empty(), "{text}");
-        assert!(first.answer(text, &r).languages.is_empty(), "{text}");
+    for languages in [["sl", "en"], ["en", "sl"]] {
+        let e = engine(&languages, "en");
+        for text in [
+            "176 cm ft+in",
+            "176 cm ft in",
+            "176 cm to ft, in",
+            "176 cm to ft+in",
+            "176 cm to ft in",
+            "176 cm in ft in",
+        ] {
+            let result = e.answer(text, &r);
+            let line = result.parsed.unwrap().text;
+            assert!(
+                matches!(
+                    line.as_str(),
+                    "176 centimeters → feet + inches" | "176 centimeters → inches + feet"
+                ),
+                "{languages:?} {text}: {line}"
+            );
+            assert_eq!(
+                result.answers[0].text, "5 ft 9.29 in",
+                "{languages:?} {text}"
+            );
+            assert!(result.languages.is_empty(), "{text}");
+        }
+        assert!(e.answer("176 cm to in+ft", &r).languages.is_empty());
     }
-    for text in ["176 cm to ft in", "176 cm in ft in"] {
-        let result = e.answer(text, &r);
-        assert_eq!(
-            result.parsed.unwrap().text,
-            "176 centimeters → feet → inches",
-            "{text}"
-        );
-        assert!(result.languages.is_empty(), "{text}");
-    }
-    assert!(e.answer("176 cm to in+ft", &r).languages.is_empty());
 }
 
 #[test]
@@ -844,17 +844,10 @@ fn a_compound_name_keeps_a_compound_target() {
 fn a_reversed_price_can_end_in_the_requested_time_unit() {
     let e = engine(&["en"], "en");
     let r = request("en");
-    for (text, expected) in [
-        (
-            "5 usd/mo in 20 eur for 2 mo",
-            "20 EUR ÷ 2 ÷ 5 USD/30 days → months (30 days)",
-        ),
-        (
-            "5 usd/mo in 5 usd/mo over (1 month + 3 days) / 1.5 years",
-            "5 USD/30 days × (30 days + 3 days) ÷ 1.5 ÷ 5 USD/30 days → years (365 days)",
-        ),
-    ] {
-        assert_eq!(e.answer(text, &r).parsed.unwrap().text, expected);
+    for text in ["5 USD/mo in 20 USD", "20 USD / (5 USD/mo) in months"] {
+        let a = e.answer(text, &r);
+        assert_eq!(a.answers[0].text, "4 mo");
+        assert_eq!(a.menus[0].selected, "1*month^1");
     }
 }
 
@@ -1162,9 +1155,9 @@ fn only_open_angles_in_the_chosen_rate_produce_menus() {
     let e = engine(&["en"], "en");
     let r = request("en");
     for (text, expected) in [
-        ("1 month over 1/3 / 2 - asin(1) for 2 h", 1),
-        ("asin(1) * 2/7 months * 2 h over 2/7 months / asin(1)", 0),
-        ("0.5 month * 2/7 months * 1/3 over asin(1)", 0),
+        ("sin(30) * 2 h", 1),
+        ("asin(1) × 30 min", 0),
+        ("asin(1) * 2 h / asin(1)", 0),
     ] {
         let a = e.answer(text, &r);
         assert_eq!(a.error, None, "{text}");

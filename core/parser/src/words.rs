@@ -390,7 +390,7 @@ impl Parser {
         let conjunction = |a: &Alternative| a.has(|r| matches!(r, Production::TargetList));
         let repeated = |token: &Token| token.text == phrase.token.text;
         let list = !prior.is_some_and(|p| repeated(&p.token))
-            && !next.is_some_and(|p| repeated(&p.token))
+            && next.is_some_and(|p| !repeated(&p.token))
             && options.iter().any(conjunction);
         let prefer_list = list
             && options
