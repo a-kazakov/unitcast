@@ -19,6 +19,7 @@ pub(crate) struct Alternative {
     pub multiple: bool,
     pub correction: bool,
     pub list_member: bool,
+    pub weaker_word: bool,
     pub requires_conversion: bool,
     // A number suffix only competes with a unit in its own language.
     pub scale_language: Option<usize>,
@@ -144,7 +145,14 @@ impl Parser {
             return false;
         };
         if !next.space {
-            return false;
+            // A written power may follow a unit which also connects
+            // two amounts. Keep the separate readings of that symbol.
+            return next.value().is_some()
+                && self.joins_units(&folded_key(&first.text))
+                && self.entries(&folded_key(&first.text)).next().is_some()
+                && self
+                    .entries(key)
+                    .any(|(_, u)| u.reading.factors.iter().any(|(_, n)| *n > 1));
         }
         // Keep a range ending outside the target span when the unit is
         // identical with and without it.
@@ -970,6 +978,32 @@ impl Parser {
             {
                 self.contested_connector(&mut options, tokens, phrase, following);
             }
+            if before && next.is_some() && options.iter().any(|o| o.unit.is_some()) {
+                let weaker =
+                    |o: &Alternative| o.weaker_word && o.has(|r| matches!(r, Production::Target));
+                if options.iter().any(weaker) {
+                    if next.is_some_and(|n| n.token.text == phrase.token.text) {
+                        // The repeated connector already has a position
+                        // after the quantity, so the first name measures it.
+                        options.retain(|o| !weaker(o));
+                    } else if matches!(terms.as_slice(), [.., op, _] if op.token.text == "^") {
+                        // An exponent ends the value. A unit of the
+                        // preferred language can now start the target list.
+                        for o in &mut options {
+                            o.list_member |= o.unit.is_some();
+                        }
+                    } else if matches!(terms.as_slice(), [.., numerator, op, _]
+                        if op.token.text == "/" && numerator.options.iter().any(|a|
+                            a.uses.iter().any(|s| matches!(s, Sense::Constant(_)))))
+                    {
+                        // A constant divided by a number may take an
+                        // angular target for the entire ratio.
+                        for o in options.iter_mut().filter(|o| weaker(o)) {
+                            o.cost = o.cost.saturating_sub(100_000);
+                        }
+                    }
+                }
+            }
             options.sort_by_key(|o| o.cost);
             // Units with a common measure can only form a descending
             // sum in their preferred sizes. A change of case must not
@@ -1418,6 +1452,7 @@ impl Parser {
                         .iter()
                         .all(|l| weights.get(l).is_some_and(|w| *w < first_unit))
                 {
+                    alt.weaker_word = true;
                     alt.cost = alt.cost.saturating_add(100_000);
                 }
             }

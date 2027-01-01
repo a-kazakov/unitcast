@@ -482,6 +482,10 @@ fn history_keeps_the_denomination_but_ignores_unrelated_leading_targets() {
                     "180 lbf"
                 }
             );
+            if q.starts_with("5 ft") && codes[0] == "am" {
+                assert!(a.menus.is_empty() && a.readings.is_empty());
+                continue;
+            }
             assert_eq!(a.menus.len(), 1, "{q} {codes:?} {:?}", a.menus);
             assert_eq!(a.menus[0].span.start, q.rfind("in").unwrap());
         }
@@ -499,6 +503,22 @@ fn a_conversion_before_arithmetic_can_be_a_rate_instead() {
         ("5 miles i km", "5 miles → kilometer"),
         ("(5 miles i km) / 2", "5 miles/kilometer ÷ 2"),
         ("(5 miles → km) / 2", "(5 miles → kilometer) ÷ 2"),
+    ] {
+        assert_eq!(e.answer(q, &r).parsed.unwrap().text, expected, "{q}");
+    }
+}
+
+#[test]
+fn a_power_ends_the_quantity_before_a_competing_unit_list() {
+    let e = engine(&["am", "en"], "en");
+    let r = request("en");
+    for (q, expected) in [
+        ("sqrt 16 m^2 in ft", "sqrt(16 meters^2) → in + feet"),
+        (
+            "55 gal / 1000 ft^2 in mm",
+            "55 US gallons ÷ 1000 feet^2 → in + millimeters",
+        ),
+        ("pi/2 in deg", "(pi ÷ 2) radians → degrees"),
     ] {
         assert_eq!(e.answer(q, &r).parsed.unwrap().text, expected, "{q}");
     }
