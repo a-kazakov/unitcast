@@ -139,3 +139,7 @@ sqrt(-8) | -
 3 pm + 1/3 h | -
 now + 1/3 day | -
 60 dB in dB | -
+number pi min(90 min, 2 h) in min | 90π min
+round(atan(1) * 45 deg) | 45π/4°
+2 h 30 min / (from 9 to 17:30) | 5/17
+(from 9 to 17) / 3 days | 1/9
