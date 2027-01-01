@@ -275,27 +275,39 @@ impl Reader<'_> {
                 }
             })
         });
-        let ending = || {
-            word.token
-                .text
-                .char_indices()
-                .rev()
-                .take(16)
-                .filter(|(i, _)| *i > 0)
-                .find_map(|(idx, _)| {
-                    let end = word.token.text.get(idx..)?;
-                    let key = folded_key(&format!("_{end}"));
-                    self.parser
-                        .words
-                        .get(&key)?
-                        .iter()
-                        .find_map(|w| match w.sense {
-                            crate::lexicon::Sense::Role(RelativeSuffix(after), _) => Some(after),
-                            _ => None,
-                        })
-                })
-        };
-        let Some(after) = suffix.or_else(ending) else {
+        // The relative marker may be joined to the unit, or begin
+        // inside it and continue in the next word. The catalog also
+        // recognizes this inflection as a denominator.
+        let ending = word
+            .token
+            .text
+            .char_indices()
+            .rev()
+            .take(16)
+            .filter(|(i, _)| *i > 0)
+            .find_map(|(idx, _)| {
+                let end = word.token.text.get(idx..)?;
+                let phrase = if suffix.is_some() {
+                    format!("_{end} {}", self.get(2)?.token.text)
+                } else {
+                    format!("_{end}")
+                };
+                self.parser
+                    .words
+                    .get(&folded_key(&phrase))?
+                    .iter()
+                    .find_map(|w| match w.sense {
+                        crate::lexicon::Sense::Role(RelativeSuffix(after), _) => Some((
+                            after,
+                            word.token
+                                .span
+                                .end
+                                .saturating_sub(end.encode_utf16().count()),
+                        )),
+                        _ => None,
+                    })
+            });
+        let Some(after) = suffix.or_else(|| ending.map(|(after, _)| after)) else {
             return Ok(None);
         };
         if self.at != 0
@@ -304,9 +316,13 @@ impl Reader<'_> {
         {
             return Ok(None);
         }
+        let mut unit = word.token.span;
+        if let Some((_, end)) = ending {
+            unit.end = end;
+        }
         let amount = self.attach(
             Value::number(number.clone(), self.span()),
-            self.spelled(entry, word.token.span, -1),
+            self.spelled(entry, unit, -1),
             entry.part,
             &entry.reading.count,
         )?;
@@ -318,7 +334,11 @@ impl Reader<'_> {
         if self.duration_group() {
             return Ok(Some(amount));
         }
-        self.relative(amount, self.previous(), after).map(Some)
+        let mut relation = self.previous();
+        if let Some((_, start)) = ending {
+            relation.start = start;
+        }
+        self.relative(amount, relation, after).map(Some)
     }
     pub fn resolve_time(&self, mut value: Value) -> Result<Value> {
         if let Expr::Time(time, zone) = &value.node.kind {

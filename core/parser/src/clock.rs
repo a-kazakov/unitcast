@@ -675,6 +675,18 @@ impl Reader<'_> {
         let time =
             clock(hour, minute, second).ok_or_else(|| error(Reason::InvalidNumber, clock_span))?;
         let mut value = Value::new(Expr::Time(time, zone), clock_span, Shape::of(Kind::Time));
+        // An initial word asking for the time is outside an
+        // interval whose hours are marked by trailing particles.
+        if saved == 0
+            && prefix.is_some()
+            && !colon
+            && self.has(|p| matches!(p, RangeStartSuffix))
+            && let [mark, digits, ..] = self.words.as_slice()
+            && mark.alt.has(|p| matches!(p, CurrentMoment))
+            && digits.token.value().is_some()
+        {
+            value.node.span.start = digits.token.span.start;
+        }
         let repeated_suffix = suffix.is_some()
             && colon
             && saved

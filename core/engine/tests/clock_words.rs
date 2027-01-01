@@ -88,3 +88,44 @@ fn a_weaker_clock_marker_does_not_displace_an_explicit_duration() {
     assert_eq!(answer.answers[0].text, "1.5 h");
     assert!(answer.menus.is_empty());
 }
+
+#[test]
+fn a_suffix_sharing_the_unit_word_keeps_its_own_span() {
+    for (code, text, expected) in [
+        ("ka", "3 დღეში", ["ში", "3", "დღე"]),
+        ("ml", "2 ആഴ്ചയ്ക്ക് ശേഷം", ["യ്ക്ക് ശേഷം", "2", "ആഴ്ച"]),
+        ("tr", "1 ocak'a kaç gün var", ["1 ocak", "'a", "gün var"]),
+        (
+            "et",
+            "pooleteise tunni pärast",
+            ["pärast", "pärast", "pooleteise tunni"],
+        ),
+    ] {
+        let answer = engine(&[code], "en").answer(text, &request(code));
+        let parsed = answer.parsed.unwrap();
+        let actual: Vec<_> = parsed
+            .segments
+            .iter()
+            .filter_map(|s| s.source.text(text))
+            .collect();
+        assert_eq!(actual, expected, "{text}");
+    }
+}
+
+#[test]
+fn a_clock_question_does_not_absorb_the_connector_or_the_hour() {
+    for (code, text, expected) in [
+        ("tr", "saat 9'dan 17'ye kadar", vec!["17", "9"]),
+        ("sq", "ora në Moskë", vec!["ora"]),
+        ("bg", "часът в Лондон", vec!["часът"]),
+    ] {
+        let answer = engine(&[code], "en").answer(text, &request(code));
+        let parsed = answer.parsed.unwrap();
+        let actual: Vec<_> = parsed
+            .segments
+            .iter()
+            .filter_map(|s| s.source.text(text))
+            .collect();
+        assert_eq!(actual, expected, "{text}");
+    }
+}

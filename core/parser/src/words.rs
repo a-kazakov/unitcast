@@ -113,7 +113,8 @@ impl Parser {
     // A longer expression for the current time or a place may span a
     // complete unit and the next connector, in either order. Keep the
     // connector when neighboring amounts already call for a quotient.
-    fn crosses_join(&self, rest: &[Token], n: usize, key: &str, previous: Option<&Phrase>) -> bool {
+    fn crosses_join(&self, rest: &[Token], n: usize, key: &str, phrases: &[Phrase]) -> bool {
+        let previous = phrases.last();
         // An article may also mean division. Keep that reading between
         // an amount and a fraction even when both words name the fraction.
         if previous.is_some_and(|p| p.token.value().is_some())
@@ -169,6 +170,9 @@ impl Parser {
         };
         if previous.is_some_and(|p| has(&p.token.text, |r| matches!(r, Production::UnitQuestion)))
             && has(&next.text, |r| matches!(r, Production::RangeEndSuffix))
+            // If the deadline already has its own marker, retain
+            // the full spelling of the requested duration unit.
+            && !matches!(phrases,[..,deadline,_] if has(&deadline.token.text, |r|matches!(r,Production::RangeEndSuffix)))
             && self.entries(key).any(|(_, unit)| {
                 self.entries(&folded_key(&first.text))
                     .any(|(_, short)| short.reading == unit.reading)
@@ -559,7 +563,7 @@ impl Parser {
                         {
                             continue;
                         }
-                        if self.crosses_join(rest, n, &folded, phrases.last()) {
+                        if self.crosses_join(rest, n, &folded, &phrases) {
                             continue;
                         }
                         if n > 1
