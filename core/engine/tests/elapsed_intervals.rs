@@ -80,3 +80,23 @@ fn weekdays_roll_forward_only_if_the_second_instant_is_earlier() {
         check(&reader, &r, query, expected);
     }
 }
+
+#[test]
+fn enclosing_arithmetic_can_require_elapsed_clocks() {
+    let reader = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2026-12-29T16:00:00Z".parse().unwrap();
+    for (query, expected) in [
+        ("1:30 + 20 min + 10 min in minutes", "120 min"),
+        ("1:30 + 0:30", "2 h"),
+        ("(1:30 + 0:30) / 2", "1 h"),
+        ("(1:30 + 0:30) * 2", "4 h"),
+        ("10 km in (0:45 + 0:15)", "10 km/h"),
+        ("30 min + 9:00 in UTC", "December 29, 2026, 5:30 pm UTC"),
+        ("9:00 + 30 min in UTC", "December 29, 2026, 5:30 pm UTC"),
+        ("30 min + 9:00", "December 29, 2026, 9:30 am Pacific"),
+        ("(30 min + 9:00) in minutes", "570 min"),
+    ] {
+        check(&reader, &r, query, expected);
+    }
+}
