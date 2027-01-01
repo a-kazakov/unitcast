@@ -392,7 +392,7 @@ impl Reader<'_> {
         // A clock followed by its date can still have a source zone
         // after the date. Resolve the device default only once both are read.
         let source = if date_last && zone.is_none() {
-            let (source, end) = self.clock_zone(false)?;
+            let (source, end) = self.clock_zone(false, span)?;
             if source.is_some() {
                 span = span.union(end);
             }

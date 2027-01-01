@@ -302,9 +302,29 @@ impl Reader<'_> {
         }
         self.zone(iso)
     }
-    // A relation followed by two named zones introduces the source. With
-    // only a single zone it usually introduces a conversion instead.
-    pub(super) fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
+    // A suffixed zone belongs to a clock used as an endpoint or an
+    // operand. A terminal request for a single zone is a conversion.
+    fn zoned_operand(&self, moment: Span) -> bool {
+        let Some([before @ .., suffix]) = self.words.get(..self.at) else {
+            return false;
+        };
+        suffix.alt.has(|p| matches!(p, ZoneLast))
+            && (self.range_start
+                || matches!(
+                    self.operator_at_offset(0),
+                    Some(Operator::Add | Operator::Subtract)
+                )
+                || before
+                    .iter()
+                    .rev()
+                    .find(|w| w.token.span.end <= moment.start)
+                    .is_some_and(|w| w.alt.has(|p| matches!(p, RangeEnd | RangeMiddle))))
+    }
+    pub(super) fn clock_zone(
+        &mut self,
+        iso: bool,
+        moment: Span,
+    ) -> Result<(Option<NamedZone>, Span)> {
         let saved = (self.at, self.penalty);
         let introduced = self.has(|p| matches!(p, Production::Target)) && self.zone_follows();
         if introduced {
@@ -315,13 +335,14 @@ impl Reader<'_> {
             // Read the complete name, including a possible numeric offset,
             // before deciding whether a second place follows.
             let source = zone.is_some()
-                && self.word().is_some_and(|w| {
-                    w.alt
-                        .has(|p| matches!(p, Production::Target | CurrentMoment))
-                        || w.alt.zone.is_some()
-                });
+                && (self.zoned_operand(moment)
+                    || self.word().is_some_and(|w| {
+                        w.alt
+                            .has(|p| matches!(p, Production::Target | CurrentMoment))
+                            || w.alt.zone.is_some()
+                    }));
             if source {
-                self.penalty = self.penalty.saturating_sub(5000);
+                self.penalty = self.penalty.saturating_sub(crate::weights::EXPLICIT_ZONE);
             } else {
                 (self.at, self.penalty) = saved;
                 // The same word can itself mark a source zone.
@@ -536,7 +557,7 @@ impl Reader<'_> {
         let (zone, last) = if continuation {
             (None, self.previous())
         } else {
-            self.clock_zone(timestamp)?
+            self.clock_zone(timestamp, literal)?
         };
         let span = start.union(last);
         let clock_span = if explicit_target || zone.is_none() {
