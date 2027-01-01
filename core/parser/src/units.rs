@@ -308,7 +308,7 @@ impl<'a> Reader<'a> {
             if slash && next.token.text == "(" && self.unit_after(2).is_some() {
                 self.step();
                 self.step();
-                if self.depth >= 40 {
+                if self.depth >= Self::MAX_DEPTH {
                     return Err(error(Reason::TooComplex, self.from(start)));
                 }
                 self.depth = self.depth.saturating_add(1);
