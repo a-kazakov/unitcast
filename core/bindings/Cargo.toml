@@ -1,0 +1,24 @@
+[package]
+name = "unitcast-bindings"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[[bin]]
+name = "generate-bindings"
+path = "src/generate.rs"
+required-features = ["generator"]
+
+[features]
+generator = ["uniffi/cli", "uniffi/cargo-metadata"]
+
+[lints]
+workspace = true
+
+[dependencies]
+unitcast = { path = "../engine" }
+jiff = { version = "0.2", default-features = false, features = ["std"] }
+uniffi = { version = "0.33", default-features = false, features = ["macro-scaffolding"] }

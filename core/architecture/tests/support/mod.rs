@@ -70,18 +70,19 @@ pub fn module_policies() -> Graph {
             "unitcast-rules",
             "jiff",
             "serde_json",
-            "allocation-counter",
+            "dev:allocation-counter",
         ],
     );
     allow("unitcast-replay", &["unitcast", "serde", "serde_json"]);
+    allow("unitcast-bindings", &["unitcast", "jiff", "uniffi"]);
     allow(
         "unitcast-architecture",
         &[
-            "unitcast-catalog",
-            "proc-macro2",
-            "syn",
-            "regex",
-            "serde_json",
+            "dev:unitcast-catalog",
+            "dev:proc-macro2",
+            "dev:syn",
+            "dev:regex",
+            "dev:serde_json",
         ],
     );
     policies
@@ -98,7 +99,14 @@ pub fn graph(json: &Value) -> Graph {
                 .as_array()
                 .unwrap()
                 .iter()
-                .map(|dep| dep["name"].as_str().unwrap().to_owned())
+                .map(|dep| {
+                    let id = dep["name"].as_str().unwrap();
+                    if dep["kind"] == "dev" {
+                        format!("dev:{id}")
+                    } else {
+                        id.to_owned()
+                    }
+                })
                 .collect();
             (name.to_owned(), dependencies)
         })

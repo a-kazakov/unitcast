@@ -25,6 +25,7 @@ fn module_graph() {
         ("unitcast-parser", "androidx"),
         ("unitcast-parser", "rand"),
         ("unitcast-converter", "unitcast"),
+        ("unitcast", "allocation-counter"),
     ] {
         let mut broken = policy.clone();
         broken.get_mut(module).unwrap().insert(extra.into());
@@ -35,9 +36,10 @@ fn module_graph() {
     }
     for kind in ["normal", "dev", "build"] {
         let metadata = serde_json::json!({"packages":[{"name":"unitcast-parser","dependencies":[{"name":"unitcast-catalog","kind":kind,"target":"cfg(unix)"}]}]});
+        let prefix = if kind == "dev" { "dev:" } else { "" };
         assert!(
             violations(&graph(&metadata), &policy)
-                .contains(&"unitcast-parser -> unitcast-catalog".into())
+                .contains(&format!("unitcast-parser -> {prefix}unitcast-catalog"))
         );
     }
     let mut broken = policy.clone();

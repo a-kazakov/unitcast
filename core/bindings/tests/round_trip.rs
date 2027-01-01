@@ -1,0 +1,59 @@
+#![forbid(unsafe_code)]
+#![allow(clippy::unwrap_used, clippy::indexing_slicing)]
+use unitcast_bindings::*;
+
+fn fixture() -> Context {
+    Context {
+        now_ms: 1_798_608_960_000,
+        zone: "America/Los_Angeles".into(),
+        region: "US".into(),
+        decimal: ".".into(),
+        group: ",".into(),
+        order: Order::MonthFirst,
+        hour24: false,
+        pairs: false,
+        rates: include_str!("../../data/corpus/rates-usd.json").into(),
+        picks: vec![],
+        favourites: String::new(),
+        languages: String::new(),
+        local: vec![],
+        count: 24,
+    }
+}
+
+#[test]
+fn unicode_offsets_menus_copies_and_history() {
+    let reader = reader(vec!["en".into()], "en".into(), None).unwrap();
+    let first = reader.answer("8 oz".into(), fixture());
+    let menu = &first.menus[0];
+    assert!(menu.options.len() >= 2);
+    let mut chosen = fixture();
+    chosen.picks = vec![format!(
+        "{}:{}:{}",
+        menu.span.start, menu.span.end, menu.options[1].reading
+    )];
+    let other = reader.answer("8 oz".into(), chosen);
+    assert_ne!(first.parsed.unwrap().text, other.parsed.unwrap().text);
+    assert!(!other.answers[0].copies.is_empty());
+    assert!(other.readings[0].contains(&menu.options[1].reading));
+    assert!(
+        other
+            .record
+            .unwrap()
+            .entry
+            .contains(&menu.options[1].reading)
+    );
+    let failed = reader.answer("10 🪐".into(), fixture()).error.unwrap();
+    assert_eq!((failed.span.start, failed.span.end), (3, 5));
+}
+#[test]
+fn invalid_context_is_a_normal_error() {
+    let e = reader(vec!["en".into()], "en".into(), None).unwrap();
+    let mut bad = fixture();
+    bad.rates.clear();
+    assert_eq!(
+        e.answer("1".into(), bad).error.unwrap().reason,
+        "invalid_context"
+    );
+    assert_eq!(e.answer("3 + 4".into(), fixture()).answers[0].text, "7");
+}
