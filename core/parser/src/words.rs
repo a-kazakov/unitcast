@@ -1260,9 +1260,9 @@ impl Parser {
                         .any(|s| matches!(s, Sense::Operator(Operator::Add | Operator::Subtract)))
                 });
             }
-            // Prefer a written power over splitting it at an operator or
-            // connector, while keeping both readings available to pick.
-            // A digit after a numeric scale can be part of the number.
+            // An attached power cannot negate a quantity. A connector
+            // reading is still available explicitly. Numeric scales
+            // can take digits of their own.
             if options.len() > 1
                 && next.is_some_and(|p| {
                     phrase.token.takes_power(
@@ -1272,10 +1272,14 @@ impl Parser {
                 })
                 && options.iter().any(|a| a.unit.is_some())
             {
+                options.retain(|a| {
+                    !a.uses
+                        .iter()
+                        .any(|s| matches!(s, Sense::Operator(Operator::Subtract)))
+                });
                 for option in &mut options {
-                    option.splits_power = option.unit.is_none()
-                        && (option.has(|r| matches!(r, Production::Target))
-                            || option.uses.iter().any(|s| matches!(s, Sense::Operator(_))));
+                    option.splits_power =
+                        option.unit.is_none() && option.has(|r| matches!(r, Production::Target));
                 }
             }
             let attached_constant = before
