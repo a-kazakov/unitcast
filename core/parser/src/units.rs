@@ -435,17 +435,23 @@ impl<'a> Reader<'a> {
         conversion
     }
 
-    /// A spelling that names both a unit and a conversion cannot silently
-    /// change an earlier reading to make a trailing conversion complete.
-    pub fn converts(&self, token: &Token) -> bool {
+    fn has_role(&self, token: &Token, role: impl Fn(Production) -> bool) -> bool {
         self.parser
             .words
             .get(&folded_key(&token.text))
             .is_some_and(|entries| {
                 entries
                     .iter()
-                    .any(|w| matches!(w.sense, Sense::Role(Production::Target, _)))
+                    .any(|w| matches!(w.sense, Sense::Role(p, _) if role(p)))
             })
+    }
+
+    pub fn converts(&self, token: &Token) -> bool {
+        self.has_role(token, |p| matches!(p, Production::Target))
+    }
+
+    pub fn divides(&self, token: &Token) -> bool {
+        self.has_role(token, |p| matches!(p, JoinUnits))
     }
 
     /// Only a bare number takes its own unit. The last digit of a
@@ -933,17 +939,22 @@ impl<'a> Reader<'a> {
                     .above
                     .iter()
                     .fold(Dimension::default(), |d, a| d.product(a));
+                // A marker joining the two sides of a rate cannot also
+                // convert the numerator of a cancelled ratio.
+                let divides = value.plain()
+                    && self
+                        .at
+                        .checked_sub(2)
+                        .and_then(|index| self.words.get(index))
+                        .is_some_and(|w| {
+                            w.alt.multiple
+                                && w.alt.has(|p| matches!(p, Production::Target))
+                                && self.divides(w.token)
+                        });
                 if first.iter().all(|f| f.exponent > 0)
                     && above == shape.dim
                     && !value.units.is_empty()
-                    && !(value.plain()
-                        && self
-                            .at
-                            .checked_sub(2)
-                            .and_then(|index| self.words.get(index))
-                            .is_some_and(|w| {
-                                w.alt.multiple && w.alt.has(|p| matches!(p, Production::Target))
-                            }))
+                    && !divides
                 {
                     let factors = Self::combined_factors([(&value.units, 1)])
                         .ok_or_else(|| error(Reason::TooComplex, span))?;

@@ -1311,6 +1311,20 @@ fn the_same_rate_word_can_join_descending_amounts_in_another_language() {
                 .iter()
                 .any(|o| o.name == "2 weeks + 8 hours")
         );
+        let text = "5 talampakan at 3 pulgada sa sentimetro";
+        let answer = e.answer(text, &r);
+        assert_eq!(answer.answers[0].text, "160.02 cm");
+        assert!(
+            answer
+                .menus
+                .iter()
+                .any(|menu| menu.options.iter().any(|o| o.reading == "~at=at"))
+        );
+        let mut restored = r.clone();
+        restored
+            .picks
+            .push(unitcast::Pick::decode("13:15:~at=at").unwrap());
+        assert_eq!(e.answer(text, &restored).answers[0].text, "50.8 cm/in");
         let grouped = e.answer("2 weeks at 8 hours/1 day", &r);
         assert_eq!(grouped.parsed.unwrap().text, "(2 weeks + 8 hours) ÷ 1 day");
         assert!(grouped.languages.is_empty());

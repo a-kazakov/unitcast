@@ -881,15 +881,7 @@ impl<'a> Reader<'a> {
                     && !(w.alt.multiple
                         && self.get(1).is_none()
                         && !left.shape.rate()
-                        && self
-                            .parser
-                            .words
-                            .get(&folded_key(&w.token.text))
-                            .is_some_and(|words| {
-                                words
-                                    .iter()
-                                    .any(|x| matches!(x.sense, Sense::Role(JoinUnits, _)))
-                            }))
+                        && self.divides(w.token))
                     && self.unit().is_some()
                     && self.get(1).is_none_or(|n| {
                         n.alt.has(|p| matches!(p, Production::Target))
