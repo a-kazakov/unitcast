@@ -247,6 +247,29 @@ impl Reader<'_> {
         }
     }
 
+    /// Only an early part can take a whole sum as its
+    /// second operand. Parenthesized values count as one regardless of
+    /// their length. This keeps a repeated chain from nesting each sum.
+    pub fn whole_level(&self) -> u8 {
+        let mut remaining = 10usize;
+        let mut depth = 0usize;
+        for word in self.words.iter().take(self.at.saturating_sub(1)).rev() {
+            match word.token.text.as_str() {
+                ")" => depth = depth.saturating_add(1),
+                "(" if depth == 0 => return SUM,
+                "(" => depth = depth.saturating_sub(1),
+                _ => {}
+            }
+            if depth == 0 {
+                let Some(n) = remaining.checked_sub(1) else {
+                    return PHRASE;
+                };
+                remaining = n;
+            }
+        }
+        SUM
+    }
+
     /// A final percentage question asks for a ratio. Written fractions
     /// keep their ordinary multiplicative interpretation.
     pub fn share_end(&self, part: &Value) -> Option<(usize, Action)> {
@@ -274,7 +297,7 @@ impl Reader<'_> {
         // Leave a written conversion for the enclosing expression. It
         // applies to the entire sum, including any earlier terms.
         let (end, resume) = if self.words.get(last)?.alt.has(|r| matches!(r, AskShare)) {
-            (after, (after, Action::Share))
+            (after, (last, Action::Share))
         } else if self.words.get(after)?.alt.has(|p| matches!(p, Percentage)) {
             (after.saturating_add(1), (last, Action::Divide))
         } else {

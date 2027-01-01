@@ -697,9 +697,17 @@ impl<'a> Reader<'a> {
                 if w.alt.has(|r| matches!(r, ShareJoin))
                     && let Some((end, action)) = self.share_end(&left)
                 {
-                    let right = self.expression(SUM)?;
-                    self.at = end;
-                    left = self.apply(action, left, right)?;
+                    let right = self.expression(self.whole_level())?;
+                    if self.at == end {
+                        if action == Action::Share {
+                            self.step();
+                        }
+                        left = self.apply(action, left, right)?;
+                    } else {
+                        // No final question belongs to this part. Leave
+                        // any intervening terms for the outer expression.
+                        left = self.binary(Operator::Multiply, left, right)?;
+                    }
                     continue;
                 }
                 let bare_side = w.alt.multiple

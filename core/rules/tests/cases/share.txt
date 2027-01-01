@@ -39,3 +39,4 @@ share 3 blips of 2 bloops	3 blips ÷ 2 bloops → %
 (2z + 3z) of 10z + 10z in %	(2000 + 3000) ÷ (10,000 + 10,000) → %
 -((1 + 2) * (3 + 4) + 5) of 50 + 2 in %	−((1 + 2) × (3 + 4) + 5) ÷ (50 + 2) → %
 5 + (1 + 2 + 3 + 4) of 20 in %	5 + (1 + 2 + 3 + 4) ÷ 20 → %
+20 of 80 30 in %	MissingOperator: 30
