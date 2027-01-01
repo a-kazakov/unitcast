@@ -96,3 +96,32 @@ fn a_temperature_target_is_still_a_target_inside_parentheses() {
     let grouped = reader.answer(&format!("({query})"), &settings);
     assert_eq!(grouped.answers, plain.answers);
 }
+
+#[test]
+fn grouped_prices_and_speeds_keep_their_written_divisor() {
+    let reader = engine(&["en"], "en");
+    let settings = request("en");
+    for (query, expected) in [
+        ("5 kg at ($3)/lb", "33.07 USD"),
+        ("5 kg at ($3) per lb", "33.07 USD"),
+        ("5 kg at ($3 + $1)/lb / 2", "22.05 USD"),
+        ("150 km at (60 km)/h in hours", "2.5 h"),
+        ("240 miles at (60 miles + 20 miles)/h / 2", "1.5 h"),
+        ("240 miles at (80 miles)/h * 2", "6 h"),
+        ("240 miles at (60 miles + 20 miles) / 2 h / 2", "3 h"),
+        ("240 miles at 80 miles / 2 h / 2", "3 h"),
+        ("5 kg at $3/2 lb / 2", "8.27 USD"),
+    ] {
+        let response = reader.answer(query, &settings);
+        assert_eq!(
+            response.answers.first().map(|a| a.text.as_str()),
+            Some(expected),
+            "{query}: {:?} {:?}",
+            response.parsed,
+            response.error
+        );
+    }
+    for query in ["5 kg at ($3)/L", "5 kg at ($3 + $1)/L"] {
+        assert!(reader.answer(query, &settings).error.is_some(), "{query}");
+    }
+}
