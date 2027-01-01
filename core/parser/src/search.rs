@@ -572,6 +572,17 @@ impl Plan {
                         let Some(option) = g.first().and_then(|&i| term.options.get(i)) else {
                             return 4;
                         };
+                        // Keep the preferred attached scale in the first
+                        // combination even when many repeated terms
+                        // exhaust the search budget.
+                        if option.cost < 0
+                            && option
+                                .uses
+                                .iter()
+                                .any(|s| matches!(s, crate::lexicon::Sense::Scale(_)))
+                        {
+                            return 0;
+                        }
                         if position
                             .checked_sub(1)
                             .and_then(|i| s.terms.get(i))
