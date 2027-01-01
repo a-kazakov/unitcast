@@ -31,7 +31,7 @@ case ${1:-} in
     ;;
   controls)
     for script in place_controls yearless_reference operand_controls printed_sums \
-        clock_controls case_alias mixed_mm alias_menu probe_buttons unavailable_choices check_explicit; do
+        clock_controls case_alias mixed_mm alias_menu spoons probe_buttons unavailable_choices check_explicit; do
       python3 "$here/$script.py"
     done
     python3 "$here/grouped_controls.py" results
