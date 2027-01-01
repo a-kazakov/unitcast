@@ -1,8 +1,9 @@
 """Check an incorrect additional target or an explicitly marked spelling against the single-language oracle."""
 
-import gzip, json, re
+import gzip, json
 from pathlib import Path
 from case_alias import aliases
+from menu_fixes import correction as menu_correction
 
 
 def english():
@@ -30,15 +31,42 @@ def upper_only(q, a, b):
         or first.replace("meter", "nautical-mile") != second
     ):
         return
-    dropped = [x for x in a["readings"] if x not in b["readings"]]
-    if len(dropped) != 1:
+    # An unambiguous target can retain its original default reading.
+    # Verify the spelling from its printed and source spans in both lines.
+    before = a["parsed"]
+    after = b["parsed"]
+    if before["segments"][:-1] != after["segments"][:-1]:
         return
-    m = re.fullmatch(r"(\d+):(\d+):1\*meter\^1:default", dropped[0])
-    if not m:
+    if not before["segments"] or not after["segments"]:
         return
-    start, end = map(int, m.groups())
-    raw = q.encode("utf-16-le")
-    return raw[start * 2 : end * 2] == b"m\x00" and "→" in a["parsed"]["text"]
+    old, new = before["segments"][-1], after["segments"][-1]
+    if old["source"] != new["source"] or not q.isascii():
+        return
+    start, end = (old["source"][part] for part in ("start", "end"))
+    left, right = (old["printed"][part] for part in ("start", "end"))
+    if q[start:end] != "m" or before["text"][left:right] != "m":
+        return
+    if "→" not in before["text"][:left] or new["printed"]["start"] != left:
+        return
+    name = after["text"][left : new["printed"]["end"]]
+    return name in ("meters", "meter") and after["text"] == (
+        before["text"][:left] + name + before["text"][right:]
+    )
+
+
+def checked_target(req, expected, a, b):
+    if not upper_only(req["text"], a, b):
+        return
+    # A compound in the Spanish vocabulary has one source span. Its
+    # printed words must still agree with the English reference.
+    if expected["parsed"]["text"] != b["parsed"]["text"]:
+        return
+    if [s["printed"] for s in expected["parsed"]["segments"]] != [
+        s["printed"] for s in b["parsed"]["segments"]
+    ]:
+        return
+    expected = dict(expected, parsed=b["parsed"])
+    return expected == b or menu_correction(req, expected, b)
 
 
 def correction(r, a, b):
@@ -48,14 +76,13 @@ def correction(r, a, b):
     expected = controls.get(q)
     if not expected or not b.get("answers") or not a.get("answers"):
         return
-    if {
-        **expected,
-        "languages": a["languages"],
-        "language_scores": a["language_scores"],
-    } != b:
-        return
-    if "es" in r["active"] and upper_only(q, a, b):
+    expected = dict(
+        expected, languages=a["languages"], language_scores=a["language_scores"]
+    )
+    if "es" in r["active"] and checked_target(r, expected, a, b):
         return "uppercase_target"
+    if expected != b:
+        return
     first, second = r["active"]
     if second != "en":
         return

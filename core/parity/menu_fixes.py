@@ -141,6 +141,18 @@ def correction(req, a, b):
     return changed and (
         fixed == b
         or prefix(req, fixed, b)
+        or (
+            shared(
+                req,
+                fixed,
+                localized := dict(
+                    fixed,
+                    languages=b["languages"],
+                    language_scores=b["language_scores"],
+                ),
+            )
+            and prefix(req, localized, b)
+        )
         or shared(req, fixed, b)
         or case_alias(req, fixed, b)
         or classify_button(req, fixed, b)

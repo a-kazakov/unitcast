@@ -36,7 +36,7 @@ a case, run `python3 "$(dirname "$parity")/pickrows.py" results 1234`.
 ## Outstanding groups
 
 The last full comparison used 3b7e4fb3 and predates the narrower rules
-for totals. It had 10,741 open differences in 747,259 queries. Targeted
+for totals. It had 5,360 open differences in 747,259 queries. Targeted
 reruns have reduced this number. The remaining work includes language order
 for shared symbols and prepositions, partial clock expressions, grouping and
 diagnostics for generated queries, menu and button scope in random formulas,
