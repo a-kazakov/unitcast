@@ -33,6 +33,8 @@ fn source_zone_follows_the_complete_clock_and_date() {
     for (query, expected) in [
         ("Friday 5 pm in Berlin to New York", "2027-01-08T16:00:00Z"),
         ("5 pm Friday in Berlin to New York", "2027-01-08T16:00:00Z"),
+        ("5 pm Friday to Eastern", "2027-01-09T01:00:00Z"),
+        ("5 pm Friday to Eastern time", "2027-01-09T01:00:00Z"),
         ("5 pm Friday in Berlin", "2027-01-09T01:00:00Z"),
         ("5 pm Friday+2 hours in UTC", "2027-01-09T03:00:00Z"),
         ("5 pm Friday in UTC+2 to UTC", "2027-01-08T15:00:00Z"),
