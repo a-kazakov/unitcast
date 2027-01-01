@@ -591,11 +591,16 @@ impl Parser {
                             && phrases.last().is_some_and(|p: &Phrase| {
                                 p.token.value().is_some() || p.token.text == "/"
                             })
-                            // Keep multiword operators when splitting a discount
-                            // from the operation that follows it.
+                            // A discount can end in a word that also introduces
+                            // a rate. Keep the whole operator in the second reading.
                             || t.space && rest.get(..2).is_some_and(|pair| {
                                 self.words.get(&folded_key(&key(pair))).is_some_and(|words| words.iter().any(|word| {
-                                    matches!(word.sense, Sense::Role(Production::DecreaseSuffix, _) | Sense::Function(_) | Sense::Operator(_))
+                                    matches!(
+                                        word.sense,
+                                        Sense::Role(Production::DecreaseSuffix | Production::OptionalDecrease, _)
+                                            | Sense::Function(_)
+                                            | Sense::Operator(_)
+                                    )
                                 }))
                             })
                             || !t.space

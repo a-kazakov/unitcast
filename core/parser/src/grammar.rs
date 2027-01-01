@@ -529,7 +529,10 @@ impl<'a> Reader<'a> {
                 left = self.reduction(base, left)?;
                 continue;
             }
-            if min <= PHRASE && self.has(|p| matches!(p, DecreasePrefix)) {
+            if min <= PHRASE
+                && self.has(|p| matches!(p, DecreasePrefix))
+                && !(left.part() && self.has(|p| matches!(p, OptionalDecrease)))
+            {
                 let part = self.leading_discount()?;
                 left = self.reduction(left, part)?;
                 continue;
