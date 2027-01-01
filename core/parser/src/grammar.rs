@@ -112,6 +112,13 @@ impl<'a> Reader<'a> {
             self.span(),
         )
     }
+    fn expected_closer(&self) -> ParseError {
+        self.failure(if self.starts_value() || self.is("(") {
+            Reason::MissingOperator
+        } else {
+            Reason::Syntax
+        })
+    }
     pub fn finish(&mut self) -> Result<(Node, i32, bool)> {
         let first = self.read_sentence();
         if first.is_ok()
@@ -1865,7 +1872,7 @@ impl<'a> Reader<'a> {
             self.as_exponent = old;
             self.grouped = self.grouped.saturating_sub(1);
             if !self.take(")") {
-                return Err(self.failure(Reason::Syntax));
+                return Err(self.expected_closer());
             }
             grouped = true;
             v.grouped = true;
@@ -2270,7 +2277,7 @@ impl<'a> Reader<'a> {
                     break;
                 }
                 if !self.take(",") && !self.take(";") {
-                    return Err(self.failure(Reason::Syntax));
+                    return Err(self.expected_closer());
                 }
             }
         } else if f.function.arity().is_none() {

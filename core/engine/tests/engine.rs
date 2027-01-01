@@ -914,6 +914,11 @@ fn an_open_group_is_unfinished_even_when_its_operands_do_not_yet_match() {
         ("(20 EUR + 10 s)", Reason::IncompatibleUnits),
         ("(3 + nonsense", Reason::UnknownWord),
         ("3(2", Reason::MissingOperator),
+        ("( / at ft 5", Reason::Syntax),
+        ("(3 + s", Reason::Syntax),
+        (") / (", Reason::Syntax),
+        ("sin(30 55", Reason::MissingOperator),
+        ("( 20 2", Reason::MissingOperator),
     ] {
         assert_eq!(
             e.engine.answer(text, &e.r).error.unwrap().reason,

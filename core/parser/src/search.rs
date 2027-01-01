@@ -34,6 +34,32 @@ fn unclosed(tokens: &[Token]) -> Option<Span> {
     None
 }
 
+/// An open expression may still acquire a unit or a divisor. Only
+/// delay diagnostics that could change when the group closes.
+fn pending_group(tokens: &[Token], terms: &[Term], error: &ParseError) -> Option<Span> {
+    let last = tokens.last()?;
+    let open = unclosed(tokens)?;
+    let pending = match error.reason {
+        Reason::IncompatibleUnits => open.start <= error.span.start || last.text == "(",
+        // A nested call or a format can finish before the group does.
+        Reason::Syntax if error.span.end == last.span.end && error.span.start < last.span.start => {
+            last.text == ")"
+                || terms.last().is_some_and(|term| {
+                    term.options
+                        .iter()
+                        .any(|a| a.has(|p| matches!(p, Production::RationalFormat)))
+                })
+        }
+        // A conversion still needs its destination.
+        Reason::Syntax if last.text == "(" && error.span == last.span => {
+            matches!(terms, [_, .., mark, _]
+                if mark.options.iter().any(|a| a.has(|p| matches!(p, Production::Target))))
+        }
+        _ => false,
+    };
+    pending.then_some(last.span)
+}
+
 impl Sentence {
     fn competing_units(
         &self,
@@ -170,16 +196,10 @@ impl Analysis<'_> {
                     span: original.span,
                 };
             }
-            // A quantity inside an unclosed group can still acquire a unit
-            // or a denominator. Delay a dimensional error until it closes.
-            if matches!(e.reason, Reason::IncompatibleUnits | Reason::Syntax)
-                && let Some(last) = tokens.last()
-                && let Some(open) = unclosed(tokens)
-                && (open.start <= e.span.start || last.text == "(")
-            {
+            if let Some(span) = pending_group(tokens, &sentence.terms, &e) {
                 return ParseError {
                     reason: Reason::Incomplete,
-                    span: last.span,
+                    span,
                 };
             }
             if e.reason == Reason::Incomplete && e.span == Span::default() {
@@ -199,7 +219,10 @@ impl Analysis<'_> {
                 e.reason = Reason::Syntax;
             }
             if e.reason == Reason::Syntax
-                && let [name, slash] = sentence.terms.as_slice()
+                && let [before @ .., name, slash] = sentence.terms.as_slice()
+                && before
+                    .last()
+                    .is_none_or(|open| open.token.text == "(" && e.span == name.token.span)
                 && slash.token.text == "/"
                 && name.options.iter().any(|a| a.unit.is_some())
             {
@@ -924,7 +947,8 @@ impl Diagnosis {
                         _ => {}
                     }
                     balance >= 0
-                }) && balance == 0;
+                }) && (balance == 0
+                    || reader.words.last().is_some_and(|w| w.token.text == "("));
             } else if operator && next.token.text != "/" {
                 complete = true;
             }
