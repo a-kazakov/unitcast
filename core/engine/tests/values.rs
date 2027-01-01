@@ -365,3 +365,6 @@ fn equal_exponents_preserve_the_order_of_the_written_dimensions() {
         assert_eq!(result.answers[0].text, expected, "{query}");
     }
 }
+
+#[path = "support/combined.rs"]
+mod combined;
