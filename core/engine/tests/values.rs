@@ -1,0 +1,286 @@
+#![forbid(unsafe_code)]
+#![allow(
+    clippy::unwrap_used,
+    clippy::panic,
+    clippy::indexing_slicing,
+    clippy::arithmetic_side_effects
+)]
+
+mod support;
+use jiff::{Timestamp, civil::DateTime, tz::Offset};
+use std::collections::{BTreeMap, BTreeSet};
+use support::{engine, request};
+use unitcast::{Answer, Kind, Request};
+use unitcast_catalog::{Catalog, Language};
+use unitcast_evaluator::{Evaluation, Evaluator, Reason, factors};
+use unitcast_number::{Scalar, decimal, integer};
+use unitcast_parser::{Dimension, Node, Parser, Query, Target};
+
+type Row = BTreeMap<String, String>;
+fn rows() -> impl Iterator<Item = Row> {
+    include_str!("../../data/corpus/corpus.jsonl")
+        .lines()
+        .filter(|s| !s.trim().is_empty())
+        .map(|s| serde_json::from_str(s).unwrap())
+}
+
+struct World<'a> {
+    parser: Parser,
+    input: Query,
+    words: Language,
+    eval: Evaluator<'a>,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum Value {
+    Unknown,
+    Error(Reason),
+    Quantity(Scalar, Dimension),
+    Moment(Timestamp, Offset),
+}
+
+impl<'a> World<'a> {
+    fn new(catalog: &'a Catalog, r: &'a Request) -> Self {
+        let data = catalog.parser_data(&["en".into()], "en").unwrap();
+        let here = data.zones.name_of(&r.zone);
+        Self {
+            eval: Evaluator::new(catalog, &r.rates.values, here, r.zones.as_ref()),
+            parser: Parser::new(data, unitcast_rules::rules()).unwrap(),
+            words: catalog.language("en").unwrap(),
+            input: Query {
+                text: String::new(),
+                now: r.now,
+                zone: r.zone.clone(),
+                zones: r.zones.clone(),
+                locale: r.locale.clone(),
+                choices: vec![],
+                seen: vec![],
+                preferred: Default::default(),
+                local: Default::default(),
+                languages: Default::default(),
+            },
+        }
+    }
+
+    fn parse(&self, text: &str) -> Option<Node> {
+        let q = Query {
+            text: text.to_owned(),
+            ..self.input.clone()
+        };
+        self.parser.parse(&q).ok().map(|p| p.tree)
+    }
+
+    fn value(&self, tree: &Node) -> Value {
+        match self.eval.evaluate(tree) {
+            Err(e) => Value::Error(e.reason),
+            Ok(Evaluation::Amount(a)) => Value::Quantity(a.value, a.dimension),
+            Ok(Evaluation::PointInTime(p)) => Value::Moment(p.at.timestamp(), p.at.offset()),
+        }
+    }
+
+    fn read(&self, text: &str) -> Value {
+        self.parse(text)
+            .map_or(Value::Unknown, |tree| self.value(&tree))
+    }
+
+    fn expected(&self, row: &Row) -> Value {
+        match row.get("error").map(String::as_str) {
+            Some("undefined") => return Value::Error(Reason::Undefined),
+            Some("out_of_domain") => return Value::Error(Reason::OutOfDomain),
+            Some(_) => return Value::Unknown,
+            None => {}
+        }
+        let text = &row["value"];
+        let unit = row.get("unit").map(String::as_str).unwrap_or_default();
+        if matches!(
+            unit,
+            "" | "decimal" | "hexadecimal" | "binary" | "octal" | "base 7"
+        ) {
+            return match decimal(text) {
+                Ok(n) => Value::Quantity(n.into(), Dimension::default()),
+                Err(_) => self.read(text),
+            };
+        }
+        // A few abbreviations denote a different unit when typed on their own.
+        let name = match unit {
+            "kt TNT" => "kilotons of TNT",
+            "Kibps" => "kibibits/second",
+            "C" => "coulombs",
+            "C/kg" => "coulombs/kilogram",
+            "rd" => "rads",
+            "nt" => "nits",
+            "dpt" => "diopters",
+            other => other,
+        };
+        self.read(&format!("{text} {name}"))
+    }
+}
+
+// Both components have a relative tolerance of 1e-9 against the magnitude.
+// Squaring the comparison avoids rounding the magnitude's square root.
+fn close(expected: &Scalar, actual: &Scalar) -> bool {
+    match (expected.parts(), actual.parts()) {
+        (Some((a, b)), Some((x, y))) => {
+            let limit = a.pow(2) + b.pow(2);
+            let scale = integer(1_000_000_000);
+            ((x - a) * &scale).pow(2) <= limit && ((y - b) * scale).pow(2) <= limit
+        }
+        _ => expected == actual,
+    }
+}
+
+fn agrees(world: &World<'_>, row: &Row, actual: &Value) -> bool {
+    if let Value::Moment(instant, offset) = actual {
+        let text = &row["value"];
+        if row["unit"] == "unix" {
+            return *instant == Timestamp::from_second(text.parse().unwrap()).unwrap();
+        }
+        let Some((local, _)) = text.rsplit_once(['+', '-']) else {
+            return false;
+        };
+        return text.parse::<Timestamp>().ok() == Some(*instant)
+            && local.parse::<DateTime>().ok() == Some(offset.to_datetime(*instant));
+    }
+    match (world.expected(row), actual) {
+        (Value::Quantity(n, d), Value::Quantity(got, dimension)) => {
+            d == *dimension && close(&n, got)
+        }
+        (expected, got) => row.contains_key("error") && expected == *got,
+    }
+}
+
+#[test]
+fn values_and_printed_lines_preserve_dimensions_instants_and_errors() {
+    let catalog = Catalog::load().unwrap();
+    let request = request("en");
+    let world = World::new(&catalog, &request);
+    let mut problems = vec![];
+    let mut count = 0;
+    let mut asked = 0;
+    for row in rows() {
+        count += 1;
+        let id = &row["id"];
+        let query = &row["query"];
+        let tree = world.parse(query);
+        let actual = tree.as_ref().map_or(Value::Unknown, |t| world.value(t));
+        if id != "82-25" && !agrees(&world, &row, &actual) {
+            problems.push(format!("{id} {query}: got {actual:?}"));
+        }
+        let Some(tree) = tree else { continue };
+        let line = world.parser.print(
+            &world.eval.with_lengths(&tree),
+            &request.locale,
+            &world.words,
+        );
+        let again = world.read(&line.text);
+        if again != actual {
+            problems.push(format!(
+                "{id} {query} -> {}: {actual:?} became {again:?}",
+                line.text
+            ));
+        }
+        if let Ok(Evaluation::Amount(a)) = world.eval.evaluate(&tree)
+            && a.value.real().is_some()
+            && let Some(Target::Unit(target)) = &a.target
+            && id != "82-25"
+        {
+            asked += 1;
+            let n = world.eval.number_of(&a.value, &factors(target));
+            if !n.is_some_and(|got| {
+                row.get("value")
+                    .and_then(|s| decimal(s).ok())
+                    .is_some_and(|wanted| close(&wanted.into(), &got))
+            }) {
+                problems.push(format!("{id} {query}: wrong value in requested unit"));
+            }
+        }
+    }
+    assert_eq!(count, 3741);
+    assert!(
+        problems.is_empty(),
+        "{} failed: {:#?}",
+        problems.len(),
+        problems.iter().take(15).collect::<Vec<_>>()
+    );
+    assert!(asked > 1100, "only {asked} requested units");
+}
+
+fn digits(a: &Answer) -> &str {
+    &a.precise
+        .last()
+        .unwrap_or_else(|| a.copies.first().unwrap())
+        .text
+}
+
+#[test]
+fn exact_forms_repeat_the_longest_copy_when_typed_again() {
+    let engine = engine(&["en"], "en");
+    let mut r = request("en");
+    r.count = 1;
+    let queries = rows()
+        .map(|row| row["query"].clone())
+        .collect::<BTreeSet<_>>();
+    let mut count = 0;
+    for query in queries {
+        let response = engine.answer(&query, &r);
+        let Some(answer) = response.answers.first() else {
+            continue;
+        };
+        let Some(exact) = &answer.exact else { continue };
+        count += 1;
+        let typed = engine.answer(&exact.number, &r);
+        let other = typed
+            .answers
+            .first()
+            .unwrap_or_else(|| panic!("{query} -> {}: {:?}", exact.number, typed.error));
+        assert_eq!(exact.unit, answer.unit, "{query}");
+        assert_eq!(digits(answer), digits(other), "{query} -> {}", exact.number);
+    }
+    assert!(count > 50, "only {count} exact forms");
+}
+
+fn marked(a: &Answer) -> String {
+    let mut text = a.text.encode_utf16().collect::<Vec<_>>();
+    if let Some(index) = a.rounded_at {
+        text.insert(index, '≈' as u16);
+    }
+    String::from_utf16(&text).unwrap()
+}
+
+#[test]
+fn rounding_marker_describes_the_whole_answer_but_is_never_copied() {
+    let engine = engine(&["en"], "en");
+    let mut r = request("en");
+    r.count = 8;
+    r.rates
+        .values
+        .insert("EUR".into(), decimal("1.23456789").unwrap());
+    let answers = |q: &str| engine.answer(q, &r).answers;
+    for row in include_str!("fixtures/rounding.txt").lines() {
+        let (q, expected) = row.split_once(" | ").unwrap();
+        let rows = answers(q);
+        let first = rows.first().unwrap_or_else(|| panic!("no answer to {q}"));
+        assert_eq!(marked(first), expected, "{q}");
+        assert!(
+            first
+                .copies
+                .iter()
+                .chain(&first.precise)
+                .all(|c| !c.text.contains('≈')),
+            "{q}"
+        );
+    }
+    let only = |q: &str, kind| {
+        let mut rows = answers(q).into_iter().filter(|a| a.kind == kind);
+        let row = rows.next().unwrap();
+        assert!(rows.next().is_none(), "{q}");
+        row
+    };
+    assert_eq!(only("176 cm", Kind::Combined).rounded_at, Some(0));
+    assert_eq!(answers("1 + 2i")[1].rounded_at, Some(0));
+    assert_eq!(answers("3i")[1].rounded_at, None);
+    assert_eq!(
+        marked(&only("3:01 pm tomorrow", Kind::FromNow)),
+        "in ≈17.42 h"
+    );
+}

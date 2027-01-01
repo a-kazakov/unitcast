@@ -18,7 +18,7 @@ fn replay_reports_every_visible_and_persisted_field() -> Result<(), Box<dyn std:
         .stdin
         .take()
         .ok_or("missing stdin")?
-        .write_all(b"{\"text\":\"8 oz\"}\n{\"text\":\"zqxqz\"}\n")?;
+        .write_all(b"{\"text\":\"8 oz\",\"count\":2}\n{\"text\":\"zqxqz\"}\n")?;
     let output = process.wait_with_output()?;
     let metrics = std::str::from_utf8(&output.stderr)?;
     assert!(output.status.success(), "{metrics}");
