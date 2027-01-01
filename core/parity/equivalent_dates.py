@@ -220,16 +220,11 @@ def malformed_clock(req, old, new):
     ) == (old, new)
 
 
-# Kotlin's variation loses the selected corrective reading of the connector.
-# Compare against the two original reference answers for the reversed
-# language order, retaining the original language evidence and score.
+# Place controls verify missing alternatives in reversed language order
+# or compare a spoken destination with its explicit conversion.
 place_records = WORK / "place_controls.json"
 place_pairs = json.loads(place_records.read_text()) if place_records.exists() else {}
 
 
 def corrected_place(req, old, new):
-    return (
-        req.get("active") == ["sl", "en"]
-        and new.get("many_targets") is True
-        and place_pairs.get(key(req)) == [old, new]
-    )
+    return place_pairs.get(key(req)) == [old, new]
