@@ -113,6 +113,14 @@ function forms(byCategory) {
 
 // --- calendar.txt
 
+/** On which side of a date its day of the week stands, and what separates them. */
+function dayPattern(pattern) {
+  const [, before, after] = pattern.match(/^(?:.*[dMy']([^dMy']*))?[Ec]+([^dMy']*)/);
+  const gap = before ?? after;
+  const separator = gap.match(/[,،]/)?.[0].concat(' ') ?? (/\s/.test(gap) ? ' ' : '');
+  return before === undefined ? `{weekday}${separator}{date}` : `{date}${separator}{weekday}`;
+}
+
 const writesLatin = (units) => units.short['length-kilometer'].displayName === 'km';
 const RELATIONS = /@.*$/;
 function calendarLines(code, languages) {
@@ -169,6 +177,8 @@ function calendarLines(code, languages) {
   const long = dates[0].dateFormats.long;
   lines.push(`date: ${clean(long._value ?? long).replace(/G+ /, '').replace(/'([^']*)'|d+|M+|L+|y+/g, (part, literal) => literal ??
     (part[0] === 'd' ? '{day}' : part[0] === 'y' ? '{year}' : part.length > 2 ? '{month}' : '{number}')).replace(/(^\{year\}[^,{]*), /, '$1 ')}`);
+  const full = dates[0].dateFormats.full;
+  lines.push(`day: ${dayPattern(clean(full._value ?? full).replace(/G+ /, ''))}`);
   const half = dates[0].dateTimeFormats.availableFormats.hm;
   lines.push(`time: ${clean(half).replace(/[hK]+[^a-zA-Z]mm/, '{time}').replace(/[aB]+/, '{half}')}`);
   for (const [key, type] of [['ahead', 'future'], ['passed', 'past']]) {
