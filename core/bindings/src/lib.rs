@@ -150,3 +150,8 @@ impl Reader {
         .unwrap_or_else(|_| Output::failure(&text, Reason::Internal))
     }
 }
+
+#[uniffi::export]
+pub fn zone_data_version() -> Option<String> {
+    unitcast::BundledZones::version().map(str::to_owned)
+}

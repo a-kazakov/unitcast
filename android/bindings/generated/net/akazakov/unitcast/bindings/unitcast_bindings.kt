@@ -763,6 +763,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_unitcast_bindings_checksum_func_reader(
     ): Int
+    external fun uniffi_unitcast_bindings_checksum_func_zone_data_version(
+    ): Int
     external fun uniffi_unitcast_bindings_checksum_method_reader_answer(
     ): Int
     external fun uniffi_unitcast_bindings_checksum_method_zonedata_tzif(
@@ -810,6 +812,8 @@ internal object UniffiLib {
     external fun uniffi_unitcast_bindings_fn_func_read_rates(`feed`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
     external fun uniffi_unitcast_bindings_fn_func_reader(`active`: RustBuffer.ByValue,`shown`: RustBuffer.ByValue,`zones`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
+    ): RustBuffer.ByValue
+    external fun uniffi_unitcast_bindings_fn_func_zone_data_version(uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
     external fun ffi_unitcast_bindings_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
@@ -940,6 +944,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_unitcast_bindings_checksum_func_reader() and 0xFFFF) != 62924) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_unitcast_bindings_checksum_func_zone_data_version() and 0xFFFF) != 6148) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_unitcast_bindings_checksum_method_reader_answer() and 0xFFFF) != 19633) {
@@ -3274,6 +3281,16 @@ public object FfiConverterMapStringString: FfiConverterRustBuffer<Map<kotlin.Str
         FfiConverterSequenceString.lower(`active`),
         FfiConverterString.lower(`shown`),
         FfiConverterOptionalTypeZoneData.lower(`zones`),_status)
+}
+    )
+    }
+    
+ fun `zoneDataVersion`(): kotlin.String? {
+            return FfiConverterOptionalString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_unitcast_bindings_fn_func_zone_data_version(
+    
+        _status)
 }
     )
     }

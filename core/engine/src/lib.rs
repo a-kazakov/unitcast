@@ -7,7 +7,7 @@ mod api;
 mod preferences;
 pub use api::*;
 use unitcast_catalog::{Catalog, Language};
-pub use unitcast_catalog::{language_code, language_codes, locale_of};
+pub use unitcast_catalog::{BundledZones, language_code, language_codes, locale_of};
 use unitcast_converter::Families;
 pub use unitcast_history::{Pick, Scores};
 use unitcast_parser::Parser;
