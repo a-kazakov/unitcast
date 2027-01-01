@@ -6,6 +6,10 @@ from decimal import Decimal
 from fractions import Fraction as F
 import json
 import re
+import os
+import subprocess
+import sys
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from sources import data
@@ -195,7 +199,7 @@ def timestamp(value, answers):
     ]
 
 
-def rate_chain(req, old, new):
+def rate_chain(req, new):
     text = req["text"]
     if (
         set(req) != {"text"}
@@ -204,18 +208,8 @@ def rate_chain(req, old, new):
     ):
         return False
     if "error" in new:
-        # Some random sums become dimensionally incompatible without
-        # regrouping across several operators or a bare conversion.
-        return (
-            set(new) == {"buttons", "error"}
-            and bool(old.get("answers"))
-            and new["error"]["reason"] in {"IncompatibleUnits", "MissingOperator"}
-            and len(re.findall(TERM, text)) >= 4
-            and re.search(" (?:[-+]|in) ", text) is not None
-        )
-    line = new["parsed"]["text"]
-    if line == old.get("parsed", {}).get("text"):
         return False
+    line = new["parsed"]["text"]
 
     def inventory(s):
         return Counter(re.findall(r"\d+(?:\.\d+)?|[a-zA-Z]+", s))
@@ -237,3 +231,23 @@ def rate_chain(req, old, new):
         return all(correct(value, a, angular) for a in answers)
     except (KeyError, ValueError, ArithmeticError, TypeError):
         return False
+
+
+if __name__ == "__main__":
+    queries = [{"text": q} for q in Path(__file__).with_name("rates.txt").read_text().splitlines()]
+    result = subprocess.run(
+        sys.argv[1:] or ["cargo", "run", "--locked", "-q", "-p", "unitcast-replay"],
+        env=dict(os.environ, RATES=str(data / "corpus/rates-usd.json")),
+        input="".join(json.dumps(q) + "\n" for q in queries),
+        stdout=subprocess.PIPE,
+        text=True,
+        check=True,
+    )
+    failures = 0
+    for req, row in zip(queries, result.stdout.splitlines(), strict=True):
+        answer = json.loads(row)
+        if not rate_chain(req, answer):
+            failures += 1
+            print(req["text"], answer.get("parsed", {}).get("text"), answer.get("error"))
+    print(f"{len(queries)} chains, {failures} failures")
+    sys.exit(bool(failures))

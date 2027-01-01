@@ -146,6 +146,22 @@ def long_queries():
     yield "(5 km)^(" + " * ".join(["1e99999"] * 300) + ")"
 
 
+def rate_suffixes():
+    examples = [
+        "$3.50/lb", "$12/lb", "20 mb/sec", "100 m/sec", "60 rev/sec",
+        "30 kg/lb", "5 kg at $2/lb", "sin -30 deg",
+    ]
+    rows = (data / "corpus/corpus.jsonl").read_text().splitlines()
+    for line in rows:
+        if line.strip():
+            row = json.loads(line)
+            if row["domain"] in {"price per unit", "speed"}:
+                examples.append(row["query"])
+    for text in dict.fromkeys(examples):
+        for suffix in [" - 10%", " + 8%", " - 2", " + 10", " 5"]:
+            yield text + suffix
+
+
 rng = random.Random(61)
 for text in corpus:
     add("corpus", text)
@@ -247,5 +263,7 @@ for code, rows in languages.items():
             languages=f"2.0\t{last}\t{code}",
             copy=rng.randrange(4),
         )
+for text in rate_suffixes():
+    add("suffix", text)
 sections.close()
 print(counter, file=sys.stderr)
