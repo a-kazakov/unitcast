@@ -39,3 +39,4 @@ duono off 80 blips	80 blips − 1 ÷ 2 × 80 blips
 0.5 off 80	80 − 0.5 × 80
 3 off 80	80 − 3
 80 blips + 20% off	Incomplete: off
+50 + 20% kun rabato over 80 blips	(50 + (100 − 20)% × 50) ÷ 80 blips

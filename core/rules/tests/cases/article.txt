@@ -34,3 +34,4 @@ a now	Syntax: a
 5 blips each ¤3/blip	5 blips × 3 FRB/blip
 5 blips each ¤3/bloop	5 blips × 3 FRB/bloop
 5 blips each 2 zorks/blip	5 blips × 2 zorks/blip
+blips a zork	Syntax: blips

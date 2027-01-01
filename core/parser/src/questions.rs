@@ -123,9 +123,18 @@ impl Reader<'_> {
             separator.token.text == "/" || separator.alt.has(|p| matches!(p, UnitQuestion));
         let after = self.get(offset.saturating_add(2));
         if asking
+            && self.converts(separator.token)
+            && after.is_some_and(|next| next.token.text == separator.token.text)
+            && self
+                .get(offset.saturating_add(3))
+                .is_some_and(|next| next.alt.unit.is_some())
+        {
+            return Err(error(Reason::Syntax, separator.token.span));
+        }
+        if asking
             && separator.alt.unit.is_some()
             && self.converts(separator.token)
-            && after.is_some_and(|w| w.alt.has(|p| matches!(p, ImpliedOne)))
+            && after.is_some_and(|w| w.token.text == "/" || w.alt.has(|p| matches!(p, ImpliedOne)))
         {
             return Err(self.failure(Reason::Syntax));
         }
@@ -216,6 +225,7 @@ impl Reader<'_> {
             self.step();
             if asking
                 && self.has(|p| matches!(p, JoinUnits | Production::Target))
+                && self.token().is_some_and(|w| w.text != separator.token.text)
                 && !self.has(|p| matches!(p, RangeEnd | ImpliedOne))
             {
                 self.step()
@@ -239,6 +249,9 @@ impl Reader<'_> {
             self.expression(SUM)?
         };
         let units = self.spelled(unit, span, 1);
+        if division && !asking && source.shape.dim != self.parser.shape(&units).dim {
+            return Err(error(Reason::Syntax, span));
+        }
         if explicit && !asking && source.plain() && !self.parser.shape(&units).dim.is_none() {
             return Err(error(Reason::MissingOperator, source.span()));
         }

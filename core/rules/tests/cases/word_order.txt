@@ -153,3 +153,7 @@ kiom blips in a zork	IncompatibleUnits: kiom blips in a zork
 5 bloops kurblipsn	5 bloops → blips
 kiom blorps bloops + blips	1 blorp → bloops + blips
 (50 blips daure 20% rabato) / 2	(50 blips − 20% × 50 blips) ÷ 2
+kiom blips in in bloop	Syntax: in
+kiom blips in / bloop	Syntax: /
+50 blips ies 20% rabato 5 glims	MissingOperator: 5
+5 blips in bloops rabatante 20%	MissingOperator: rabatante

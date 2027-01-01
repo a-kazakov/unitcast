@@ -484,6 +484,15 @@ impl<'a> Reader<'a> {
             if min <= PHRASE && w.alt.multiple && w.alt.has(|p| matches!(p, UnitFirst)) {
                 self.penalty = self.penalty.saturating_sub(300);
             }
+            if min == PHRASE
+                && left.discount
+                && start
+                    .checked_sub(1)
+                    .and_then(|i| self.words.get(i))
+                    .is_some_and(|prev| prev.alt.has(|p| matches!(p, ReverseScale)))
+            {
+                break;
+            }
             if min == PRODUCT && left.discount && self.has(|p| matches!(p, Infix(..))) {
                 left = self.remaining_percent(left)?;
                 break;
@@ -756,6 +765,11 @@ impl<'a> Reader<'a> {
                     .unit()
                     .is_some_and(|u| u.reading.factors.iter().all(|(_, n)| *n < 0))
             {
+                if self.unit().is_some_and(|u| !u.written_after)
+                    && self.get(1).is_some_and(|w| w.token.text == ")")
+                {
+                    return Err(self.failure(Reason::Syntax));
+                }
                 if let Some(u) = self.unit()
                     && !u.written_after
                     && self.get(1).is_none()
@@ -1227,6 +1241,7 @@ impl<'a> Reader<'a> {
             return Ok(());
         }
         if self.is("(")
+            || self.has(|r| matches!(r, DecreasePrefix))
             || self.word().is_some_and(|w| {
                 w.token.value().is_some()
                     || w.alt.uses.iter().any(|role| {
@@ -1653,6 +1668,7 @@ impl<'a> Reader<'a> {
                             })
                             || next.token.text == "→"
                             || (next.token.text == "/" || next.alt.has(|p| matches!(p, JoinUnits)))
+                                && !next.alt.has(|p| matches!(p, ImpliedOne))
                                 && self.unit_after(2).is_some()
                     })
             {

@@ -491,6 +491,13 @@ impl Parser {
                             && phrases.last().is_some_and(|p: &Phrase| {
                                 p.token.value().is_some() || p.token.text == "/"
                             })
+                            // The last word in a longer discount may
+                            // bind to the sum as a separate operation.
+                            || t.space && rest.get(..2).is_some_and(|pair| {
+                                self.words.get(&folded_key(&key(pair))).is_some_and(|words| words.iter().any(|word| {
+                                    matches!(word.sense, Sense::Role(Production::DecreaseSuffix, _))
+                                }))
+                            })
                             || !t.space
                                 && (matches!(t.text.as_str(), "'" | "’" | "-")
                                     || first.text == "-"
