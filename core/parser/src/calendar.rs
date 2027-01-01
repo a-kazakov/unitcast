@@ -349,6 +349,18 @@ impl Reader<'_> {
             }
         }
         let mut date = self.date_value(start, year, month, day)?;
+        // A directly attached day ending remains a part of the
+        // calendar literal even when it also spells a duration.
+        self.literal_units.extend(
+            self.words
+                .get(saved..self.at)
+                .into_iter()
+                .flatten()
+                .filter(|w| {
+                    !w.space && (w.alt.unit.is_some() || w.alt.has(|r| matches!(r, Ordinal)))
+                })
+                .map(|w| w.token.span),
+        );
         if let Some(end) = date_end {
             date.node.span = start.union(end);
         }

@@ -6,6 +6,63 @@ use support::*;
 use unitcast::Reason;
 
 #[test]
+fn a_numbered_days_ordinal_is_not_another_languages_year_unit() {
+    for code in ["id", "ms", "vi"] {
+        for active in [["en", code], [code, "en"]] {
+            let e = engine(&active, "en");
+            for text in ["5th of january 2027", "jan 5th, 2027"] {
+                let a = e.answer(text, &request("en"));
+                assert_eq!(a.parsed.unwrap().text, "January 5, 2027");
+                assert!(a.readings.is_empty(), "{active:?} {text}: {:?}", a.readings);
+            }
+        }
+    }
+}
+
+#[test]
+fn a_form_marking_a_target_can_follow_a_zero_divisor() {
+    let e = engine(&["en", "lv"], "en");
+    let r = request("en");
+    let source = "(5 pm - 9 am) / 0";
+    let buttons = e.answer(source, &r).buttons.unwrap();
+    assert!(
+        buttons
+            .iter()
+            .any(|b| b.key == "minute" && b.text == "minutes")
+    );
+    let converted = e.answer(&format!("{source} minutes"), &r);
+    assert_eq!(converted.answers[0].text, "∞ min");
+    for (text, expected) in [
+        ("8 h / 0 minutes", "8 hours ÷ 0 → minutes"),
+        ("8 h / 2 minutes", "8 hours ÷ 2 minutes"),
+        ("5 m / 0 minutes", "5 meters ÷ 0 minutes"),
+        ("8 h - 0 minutes", "8 hours − 0 minutes"),
+        ("8 h / 0 min", "8 hours ÷ 0 minutes"),
+    ] {
+        assert_eq!(e.answer(text, &r).parsed.unwrap().text, expected);
+    }
+}
+
+#[test]
+fn a_calendar_difference_offers_its_exact_fraction_in_weeks() {
+    for (code, text) in [
+        ("az", "yanvarın 1-nə neçə həftə qalıb"),
+        ("tr", "1 ocağa kaç hafta kaldı"),
+    ] {
+        let e = engine(&[code], "en");
+        let mut r = request(code);
+        r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+        let a = e.answer(text, &r);
+        assert_eq!(
+            a.parsed.unwrap().text,
+            "January 1, 2027 − December 30, 2026 → weeks"
+        );
+        assert_eq!(a.answers[0].exact.as_ref().unwrap().text, "2/7 weeks");
+        assert!(a.answers[0].copies.iter().any(|c| c.text == "2/7"));
+    }
+}
+
+#[test]
 fn clock_markers_and_implicit_relative_counts_do_not_create_unit_choices() {
     for (language, text) in [
         ("sv", "kl 15:00 i Tokyo"),

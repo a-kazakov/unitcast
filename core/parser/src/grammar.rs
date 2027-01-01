@@ -746,6 +746,37 @@ impl<'a> Reader<'a> {
                 if matches!(left.node.kind, Expr::Convert(..)) {
                     self.penalty = self.penalty.saturating_add(15_000);
                 }
+                // A final zero factor can be followed by a marked
+                // conversion of the product, even if another language
+                // uses the same spelling as an ordinary quantity.
+                if min <= CONVERSION
+                    && matches!(operator, Operator::Multiply | Operator::Divide)
+                    && let Some([zero, target]) = self.words.get(self.at..)
+                    && zero.token.value().is_some_and(|n| n == &integer(0))
+                    && let Some(unit) = self.unit_after(1)
+                    && !left.shape.dim.is_none()
+                    && self
+                        .parser
+                        .shape(&self.spelled(unit, target.token.span, 1))
+                        .dim
+                        == left.shape.dim
+                    && self
+                        .parser
+                        .words
+                        .get(&folded_key(&target.token.text))
+                        .is_some_and(|words| {
+                            words
+                                .iter()
+                                .any(|w| matches!(w.sense, Sense::Role(TargetForm, _)))
+                        })
+                {
+                    let scalar = self
+                        .read_number()?
+                        .ok_or_else(|| self.failure(Reason::Syntax))?;
+                    let product = self.binary(operator, left, scalar)?;
+                    left = self.target(product, true)?;
+                    continue;
+                }
                 let mut rhs = self.expression(precedence.saturating_add(1))?;
                 // After a duration instead of an opening time, a marked
                 // time unit measures the second term of the subtraction.
