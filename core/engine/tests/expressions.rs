@@ -316,3 +316,14 @@ fn differently_cased_prefixes_preserve_a_written_rate() {
         "25 millimeters ÷ 200 megameters → inches/megameter"
     );
 }
+
+#[test]
+fn a_word_for_an_extra_half_extends_the_preceding_number() {
+    answers(&[
+        ("ky", "3 жарым кило канча грамм", "3,500 g"),
+        ("mn", "3 хагас цаг хэдэн секунд вэ", "12,600 s"),
+        ("az", "3 yarım saat neçə dəqiqə", "210 min"),
+        ("uz", "3 yarim soat necha daqiqa", "210 min"),
+        ("ky", "жарым кило канча грамм", "500 g"),
+    ]);
+}

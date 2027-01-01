@@ -134,6 +134,18 @@ impl Parser {
         if previous.is_some_and(|p| p.token.value().is_some())
             && let Some((article, part)) = key.rsplit_once(' ')
         {
+            // A fractional suffix extends the preceding amount even
+            // when the suffix and unit also have a collective name.
+            if self.words.get(article).is_some_and(|ws| {
+                ws.iter()
+                    .any(|w| matches!(w.sense, Sense::Role(Production::PartSuffix, _)))
+            }) && self.entries(part).next().is_some()
+                && self
+                    .entries(key)
+                    .any(|(_, unit)| !unit.reading.count.is_integer())
+            {
+                return true;
+            }
             let fraction = |name: &str| {
                 self.words.get(name).is_some_and(|ws| {
                     ws.iter().any(|w|
