@@ -12,6 +12,7 @@ Read before you change anything:
 
 Start in the repository root. See [README.md](README.md) for Android prerequisites.
 The Rust workspace uses stable Rust and the lockfile under `core/`.
+The independent replay tests use Python 3.11 or newer with the system time zone database.
 
 ```bash
 # Core, including the architecture and corpus tests
