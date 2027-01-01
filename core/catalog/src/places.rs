@@ -627,3 +627,8 @@ impl ZoneNames for Zones {
         self.world.beginning(phrase) || self.active.iter().any(|t| !t.get().starts(&key).is_empty())
     }
 }
+
+/// The universal reference for the extra time row.
+pub fn universal_zone() -> &'static str {
+    geography("universal")
+}
