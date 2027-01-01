@@ -329,3 +329,34 @@ fn a_case_sensitive_zone_marker_does_not_hide_the_language_of_a_preposition() {
         }
     }
 }
+
+#[test]
+fn alternatives_that_are_numbers_do_not_choose_a_language_for_a_connector() {
+    // The conversion word in English is also a number in Danish.
+    let e = engine(&["da", "en"], "en");
+    let r = request("en");
+    for text in ["350F to C", "1,500 m to km", "9:15 to 17:45 in h"] {
+        let result = e.answer(text, &r);
+        assert_eq!(result.error, None, "{text}");
+        assert!(result.languages.is_empty(), "{text}");
+    }
+}
+
+#[test]
+fn language_evidence_includes_partial_spellings_within_longer_names() {
+    let r = request("en");
+    for (language, text, expected) in [
+        // The prefix and the two-word name also exist separately in Danish.
+        ("da", "8 US fluid ounces → liters", vec![]),
+        // The unit word also names a time zone in Czech.
+        ("cs", "asin(0.5) in sec", vec![]),
+        // Only the inner word or punctuation belongs to this language.
+        ("az", "sample var(5 kg, 7 kg)", vec!["az"]),
+        ("az", "-i", vec!["az"]),
+    ] {
+        let e = engine(&["en", language], "en");
+        let result = e.answer(text, &r);
+        assert_eq!(result.error, None, "{text}");
+        assert_eq!(result.languages, expected, "{text}");
+    }
+}

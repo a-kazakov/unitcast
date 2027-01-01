@@ -183,31 +183,18 @@ impl Parser {
         group: &[Token],
         after_number: bool,
         codes: &mut BTreeSet<String>,
-        place: bool,
     ) -> Option<BTreeSet<String>> {
         if group.len() <= 1 || codes.len() == self.active_languages.len() {
             return None;
         }
         let mut after = after_number;
-        let mut written = None;
+        let mut components = Vec::with_capacity(group.len());
         let mut words = None;
         let mut local = BTreeSet::new();
-        for (i, token) in group.iter().enumerate() {
+        for token in group {
             let known = self.known_languages(&token.text, after);
-            if place && codes.is_empty() {
-                if known.len() < self.active_languages.len() {
-                    local.extend(known.iter().cloned());
-                }
-                // An abbreviation inside a place may include punctuation.
-                for width in 2..group.len() {
-                    let Some(part) = group.get(i..i.saturating_add(width)) else {
-                        break;
-                    };
-                    let languages = self.known_languages(&key(part), false);
-                    if languages.len() < self.active_languages.len() {
-                        local.extend(languages);
-                    }
-                }
+            if codes.is_empty() && known.len() < self.active_languages.len() {
+                local.extend(known.iter().cloned());
             }
             let intersect = |all: &mut Option<BTreeSet<String>>| match all {
                 Some(common) => common.retain(|l| known.contains(l)),
@@ -216,11 +203,31 @@ impl Parser {
             if token.kind == TokenKind::Word {
                 intersect(&mut words);
             }
-            intersect(&mut written);
+            components.push(known);
             after = token.value().is_some();
         }
+        // A name may include a shorter name and punctuation. Evidence
+        // for the whole spelling must cover every token in it.
+        for width in 2..group.len() {
+            for (i, part) in group.windows(width).enumerate() {
+                let languages = self.known_languages(&key(part), false);
+                if codes.is_empty() && languages.len() < self.active_languages.len() {
+                    local.extend(languages.iter().cloned());
+                }
+                for component in components.iter_mut().skip(i).take(width) {
+                    component.extend(languages.iter().cloned());
+                }
+            }
+        }
         let mut recorded = codes.clone();
-        recorded.extend(written.into_iter().flatten());
+        if let Some((first, rest)) = components.split_first() {
+            recorded.extend(
+                first
+                    .iter()
+                    .filter(|lang| rest.iter().all(|set| set.contains(*lang)))
+                    .cloned(),
+            );
+        }
         recorded.extend(local);
         codes.extend(words.into_iter().flatten());
         Some(recorded)
@@ -245,7 +252,7 @@ impl Parser {
         if !options.iter().any(|o| {
             o.cost < target.cost
                 && o.languages.is_disjoint(&target.languages)
-                && matches!(o.reading, Some(Reading::Word(_)))
+                && o.roles().next().is_some()
         }) {
             return;
         }
@@ -608,12 +615,21 @@ impl Parser {
             if codes.is_empty() && !zones.is_empty() {
                 codes.extend(self.data.zones.languages_of(&token.text))
             }
-            let recorded = self.evidence(
-                rest.get(..length).unwrap_or_default(),
-                after,
-                &mut codes,
-                !zones.is_empty(),
-            );
+            let mut recorded =
+                self.evidence(rest.get(..length).unwrap_or_default(), after, &mut codes);
+            if !token.space
+                && codes.is_empty()
+                && let Some(previous) = phrases.last()
+                && previous.token.text == "-"
+                && self
+                    .words
+                    .get(&folded_key(&token.text))
+                    .is_some_and(|words| {
+                        words.iter().any(|w| matches!(w.sense, Sense::Constant(_)))
+                    })
+            {
+                recorded = Some(self.known_languages(&format!("-{}", token.text), false));
+            }
             phrases.push(Phrase {
                 token,
                 zones,
@@ -621,6 +637,25 @@ impl Parser {
                 recorded,
             });
             rest = rest.get(length..).unwrap_or_default();
+        }
+        // If a word has no lexical meaning it may be part of a place.
+        // Include local place names in the evidence for overlapping words.
+        if phrases
+            .iter()
+            .any(|p| p.token.kind == TokenKind::Word && p.languages.is_empty())
+        {
+            for phrase in &mut phrases {
+                if !phrase.zones.is_empty()
+                    && !phrase.languages.is_empty()
+                    && phrase.languages.len() < languages.len()
+                {
+                    let names = self.data.zones.languages_of(&phrase.token.text);
+                    phrase
+                        .recorded
+                        .get_or_insert_with(|| phrase.languages.clone())
+                        .extend(names);
+                }
+            }
         }
         let mut terms = Vec::new();
         let base = self.language_weights(q);
