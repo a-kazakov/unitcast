@@ -4,6 +4,15 @@ use Production::*;
 use jiff::{Zoned, tz::AmbiguousOffset};
 
 impl Reader<'_> {
+    // Reading an endpoint retains the enclosing range or shift on
+    // the stack. Charge one extra level until that endpoint returns.
+    fn endpoint(&mut self, min: u8) -> Result<Value> {
+        self.depth = self.depth.saturating_add(1);
+        let result = self.expression(min);
+        self.depth = self.depth.saturating_sub(1);
+        result
+    }
+
     pub fn home(&self) -> NamedZone {
         self.parser.data.zones.name_of(&self.query.zone)
     }
@@ -78,7 +87,7 @@ impl Reader<'_> {
                 .and_then(|i| self.words.get(i))
                 .map_or(start, |unit| unit.token.span.union(start));
             self.step();
-            let value = self.expression(SUM)?;
+            let value = self.endpoint(SUM)?;
             return self.remaining(value, start).map(Some);
         }
         if (!relative
@@ -93,7 +102,7 @@ impl Reader<'_> {
             self.range_start = true;
             let opening = self.word();
             let endpoint = self.get(1);
-            let mut left = self.expression(SUM)?;
+            let mut left = self.endpoint(SUM)?;
             self.range_start = false;
             // A two-word opening may share its second word with a
             // clock prefix. Keep both words outside the first hour.
@@ -115,7 +124,7 @@ impl Reader<'_> {
                 left.node.span.start = hour.token.span.start;
             }
             if left.moment() && self.word().is_some_and(|w| w.token.value().is_some()) {
-                let mut amount = self.expression(SUM)?;
+                let mut amount = self.endpoint(SUM)?;
                 // A shift from a moment, like a relative phrase, names
                 // an amount even if its unit can mark a local clock.
                 if amount.kind() == Kind::Quantity {
@@ -141,7 +150,7 @@ impl Reader<'_> {
                 return Err(self.failure(Reason::Syntax));
             }
             self.step();
-            let right = self.expression(SUM)?;
+            let right = self.endpoint(SUM)?;
             let mut result = self
                 .range(left, right)
                 .map_err(|_| incompatible(self.from(start)))?;
@@ -175,7 +184,7 @@ impl Reader<'_> {
                     }
                     self.implied_one()?
                 } else {
-                    self.expression(SUM)?
+                    self.endpoint(SUM)?
                 };
                 return self.relative(value, start, after).map(Some);
             }
@@ -489,7 +498,7 @@ impl Reader<'_> {
             if self.word().is_some()
                 && word.alt.has(|r| matches!(r, Infix(..)))
                 && let Some(day) = if self.has(|r| matches!(r, RelativeDay)) {
-                    Some(self.expression(JOIN)?)
+                    Some(self.endpoint(JOIN)?)
                 } else if self.get(1).is_some_and(|w| {
                     w.token.text == ":" || w.alt.has(|p| matches!(p, ClockSuffix | Meridiem(_)))
                 }) {
