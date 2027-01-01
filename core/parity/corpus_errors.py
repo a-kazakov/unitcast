@@ -9,15 +9,16 @@ corpus = Path(__file__).resolve().parents[1] / "data/corpus/corpus.jsonl"
 
 def build():
     controls = {}
-    with gzip.open(t / "reference/0000000.gz") as f:
-        for row, old in zip(corpus.open(), f):
-            row = json.loads(row)
-            old = json.loads(old)
-            if (
-                row.get("error") == "incompatible_units"
-                and old.get("error", {}).get("reason") == "IncompatibleUnits"
-            ):
-                controls[row["query"]] = old["error"]
+    expected = {
+        row["query"]
+        for row in map(json.loads, corpus.open())
+        if row.get("error") == "incompatible_units"
+    }
+    with gzip.open(t / "reference/0000000.gz") as f, (t / "queries.jsonl").open() as requests:
+        for old, request in zip(map(json.loads, f), map(json.loads, requests)):
+            text = request["text"]
+            if text in expected and old.get("error", {}).get("reason") == "IncompatibleUnits":
+                controls[text] = old["error"]
     return controls
 
 
