@@ -30,7 +30,7 @@ class ScreenApplication : UnitcastApplication() {
 
                 text == "5 キロ" -> calculated(text, languages = languages.active.first())
 
-                text == "100 eur" -> calculated(text, favourites = usesOf(systemLocale(this).country))
+                text == "100 eur" -> calculated(text, region = systemLocale(this).country)
 
                 text == "6 pm UTC in UTC" -> calculated(text, is24Hour = DateFormat.is24HourFormat(this))
 

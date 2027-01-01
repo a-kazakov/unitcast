@@ -40,6 +40,11 @@ tools/test-all.sh
 UNITCAST_DEVICE_TESTS=1 tools/test-all.sh  # include the connected device
 ```
 
+The screen suite reads prepared answers without loading Rust. `:bindings:test` checks all of them
+against the host engine. Edit requests in `android/bindings/src/test/resources/screen-queries.jsonl`.
+Run `(cd android && ./gradlew :bindings:test -PupdateSamples)` to regenerate `answers.json` after a
+deliberate change, then inspect the diff and rerun the screen suite.
+
 ## Modules
 
 The table lists allowed dependencies within the repository. Paths in the first column are relative

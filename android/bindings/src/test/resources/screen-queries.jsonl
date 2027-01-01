@@ -1,0 +1,246 @@
+{"text": "$12/day in eur"}
+{"text": "$20 + €10"}
+{"text": "$3/gal per 8 oz in USD"}
+{"text": "(20 EUR + 10 USD)/mo", "favourites": {"/day": 1.0}}
+{"text": "(3 + 4i) * (1 - 2i)"}
+{"text": "(3 + 4i) * 2"}
+{"text": "(3 g + 4 g) / (2 ml + 3 ml) in g/ml"}
+{"text": "(3 g + 4 g) / 2 m^2"}
+{"text": "(4 m * 5 m + 3 m * 2.5 m) at €14/m²/month"}
+{"text": "(5 - 3 * 2^3) usd", "language": "ar"}
+{"text": "(next Friday at 2:15 UTC - now) at (14 USD/h + 2 EUR/day)"}
+{"text": "(next Friday at 2:15 UTC - now) at (14 USD/h + 2 EUR/day)", "hour24": true}
+{"text": "-5 كم", "language": "ar"}
+{"text": "-80 in / 12 in ft"}
+{"text": "1 atm"}
+{"text": "1 ft in yd"}
+{"text": "1 lb in g"}
+{"text": "1 lb in kg"}
+{"text": "1 mi", "favourites": {"kilogram": 1.0, "pound": 1.0}}
+{"text": "1 year in months"}
+{"text": "100 MB at 1 Mbps"}
+{"text": "100 eur in dollars"}
+{"text": "100 eur", "region": "CA"}
+{"text": "100 swiss francs"}
+{"text": "1234567.891 m in km"}
+{"text": "12345678 m in miles"}
+{"text": "176 cm in ft+in"}
+{"text": "176 cm"}
+{"text": "1s * 3a", "favourites": {"CAD": 1.0, "USD": 1.0, "ampere": 1.0, "ampere*second": 1.0, "celsius": 1.0, "kilometer": 1.0, "second": 1.0}}
+{"text": "1s * 3a"}
+{"text": "1w2d", "picks": ["1:2:~w=at+in+per"], "active": ["en", "pl"]}
+{"text": "1w2d", "active": ["en", "pl"]}
+{"text": "1w2d"}
+{"text": "2 + 2"}
+{"text": "2 m in ft"}
+{"text": "2 miles", "favourites": {"kilogram": 1.0, "mile": 1.0, "pound": 1.0}}
+{"text": "2 speeds of light"}
+{"text": "20 EUR/mo in EUR/day"}
+{"text": "20 Meilen in km", "language": "ar", "active": ["de"]}
+{"text": "20 Meilen in km", "language": "de"}
+{"text": "20 Minuten", "active": ["es", "de"]}
+{"text": "20 USD", "favourites": {"CAD": 4.0}}
+{"text": "20 USD"}
+{"text": "20 eur in dollars"}
+{"text": "20 minutos", "favourites": {"minute": 1.0}, "active": ["es", "de"], "spoken": {"de": 1.0}}
+{"text": "20 nm", "picks": ["3:5:1*nanometer^1"], "favourites": {"nautical-mile": 6.0}, "spoken": {"en": 4.0}}
+{"text": "20 nm", "picks": ["3:5:1*nautical-mile^1"], "favourites": {"nautical-mile": 1.0}}
+{"text": "20 nm", "picks": ["3:5:1*nautical-mile^1"]}
+{"text": "20 nm", "favourites": {"nanometer": 1.0, "nautical-mile": 6.0}, "spoken": {"en": 4.0}}
+{"text": "20 nm", "favourites": {"nautical-mile": 1.0}}
+{"text": "20 nm", "favourites": {"nautical-mile": 2.0}}
+{"text": "20 nm", "favourites": {"nautical-mile": 3.0}, "spoken": {"en": 1.0}}
+{"text": "20 nm", "favourites": {"nautical-mile": 4.0}, "spoken": {"en": 2.0}}
+{"text": "20 nm", "favourites": {"nautical-mile": 5.0}, "spoken": {"en": 3.0}}
+{"text": "20 nm", "favourites": {"nautical-mile": 6.0}, "spoken": {"en": 4.0}}
+{"text": "20 nm"}
+{"text": "20 دولار باليورو", "language": "ar"}
+{"text": "20% off 80"}
+{"text": "200 turns in radians"}
+{"text": "240 miles at 60 mph"}
+{"text": "3 pm Birmingham", "picks": ["5:15:@Birmingham, Alabama"], "favourites": {"@Birmingham, Alabama": 2.0}, "spoken": {"en": 2.0}}
+{"text": "3 pm Birmingham", "picks": ["5:15:@Birmingham, Alabama"], "spoken": {"en": 1.0}}
+{"text": "3 pm Birmingham", "picks": ["5:15:@Birmingham, United Kingdom:default"], "favourites": {"@Birmingham, Alabama": 2.0}, "spoken": {"en": 1.0}}
+{"text": "3 pm Birmingham", "favourites": {"@Birmingham, Alabama": 2.0}, "spoken": {"en": 1.0}}
+{"text": "3 pm Birmingham"}
+{"text": "3 pm London"}
+{"text": "3 pm Portland in UTC"}
+{"text": "3 pm Tokyo"}
+{"text": "3 pm in Tokyo"}
+{"text": "3 كم - 180 باوند / 2 باوند * 4 كم", "language": "ar"}
+{"text": "3 م طوكيو", "language": "ar"}
+{"text": "30 C"}
+{"text": "30 Meilen in km", "language": "ar", "active": ["de"]}
+{"text": "30 Minuten", "favourites": {"minute": 2.0}, "active": ["es", "de"], "spoken": {"de": 1.0, "es": 1.0}}
+{"text": "30 °C"}
+{"text": "34.12345 deg"}
+{"text": "350 F in C"}
+{"text": "40 Minuten", "favourites": {"minute": 3.0}, "active": ["es", "de"], "spoken": {"de": 2.0, "es": 1.0}}
+{"text": "5 ct + 30 g", "favourites": {"minute": 5.0}, "active": ["es", "de"], "spoken": {"de": 4.0, "es": 1.0}}
+{"text": "5 ct", "favourites": {"carat": 2.0, "minute": 5.0}, "active": ["es", "de"], "spoken": {"de": 4.0, "es": 1.0}}
+{"text": "5 ct", "favourites": {"minute": 5.0}, "active": ["es", "de"], "spoken": {"de": 4.0, "es": 1.0}}
+{"text": "5 ct", "active": ["es", "de"]}
+{"text": "5 in in cm"}
+{"text": "5 kg", "favourites": {"kilometer": 1.0}}
+{"text": "5 km", "favourites": {"/day": 1.0, "/month": 1.0, "EUR": 1.0, "USD": 1.0}}
+{"text": "5 km", "favourites": {"kilometer": 1.0}}
+{"text": "5 km", "language": "de"}
+{"text": "5 km"}
+{"text": "5 km", "language": "es"}
+{"text": "5 lb + 5 lb in kg", "favourites": {"kilogram": 1.0, "pound": 1.0}}
+{"text": "5 lb + 5 lb in kg"}
+{"text": "5 lb + 5 lb in k"}
+{"text": "5 lb + 5 lb in "}
+{"text": "5 lb + 5 lb in"}
+{"text": "5 lb + 5 lb i"}
+{"text": "5 lb + 5 lb "}
+{"text": "5 lb + 5 lb"}
+{"text": "5 lb + 5 l"}
+{"text": "5 lb + 5 "}
+{"text": "5 lb + 5"}
+{"text": "5 lb + "}
+{"text": "5 lb +"}
+{"text": "5 lb "}
+{"text": "5 lb"}
+{"text": "5 l"}
+{"text": "5 mil USD", "picks": ["2:5:~mil=1000000"], "favourites": {"USD": 2.0, "~mil=1000": 2.0}, "active": ["en", "es"], "spoken": {"es": 1.0}}
+{"text": "5 mil USD", "picks": ["2:5:~mil=1000000"], "favourites": {"USD": 4.0, "~mil=1000": 3.0, "~mil=1000000": 1.0}, "active": ["en", "es"], "spoken": {"en": 1.0, "es": 2.0}}
+{"text": "5 mil USD", "picks": ["2:5:~mil=1000"], "favourites": {"USD": 3.0, "~mil=1000": 2.0, "~mil=1000000": 1.0}, "active": ["en", "es"], "spoken": {"en": 1.0, "es": 1.0}}
+{"text": "5 mil USD", "picks": ["2:5:~mil=1000"], "favourites": {"USD": 5.0, "~mil=1000": 3.0, "~mil=1000000": 2.0}, "active": ["en", "es"], "spoken": {"en": 2.0, "es": 2.0}}
+{"text": "5 mil USD", "picks": ["2:5:~mil=1000"], "active": ["en", "es"]}
+{"text": "5 mil USD", "favourites": {"USD": 2.0, "~mil=1000": 2.0}, "active": ["en", "es"], "spoken": {"es": 1.0}}
+{"text": "5 mil USD", "active": ["en", "es"]}
+{"text": "5 mil USD"}
+{"text": "5 m"}
+{"text": "5 per day"}
+{"text": "5 "}
+{"text": "5 أميال + 300 متر", "language": "ar"}
+{"text": "5 أميال بالكيلومتر", "language": "ar"}
+{"text": "5 كم", "language": "ar"}
+{"text": "5 फुट 3 इंच सेमी में", "language": "hi"}
+{"text": "5 キロ", "active": ["en", "ja"]}
+{"text": "5 キロ"}
+{"text": "5 킬로미터", "language": "ko"}
+{"text": "50 AUD", "favourites": {"AUD": 4.0, "USD": 3.0, "kilometer": 1.0, "nautical-mile": 2.0}}
+{"text": "50 AUD"}
+{"text": "50 CAD"}
+{"text": "50 CA"}
+{"text": "50 C"}
+{"text": "50 INR USD"}
+{"text": "50 INR"}
+{"text": "50 Minuten", "favourites": {"minute": 4.0}, "active": ["es", "de"], "spoken": {"de": 3.0, "es": 1.0}}
+{"text": "50 SEK USD"}
+{"text": "50 "}
+{"text": "500 cal in kJ", "picks": ["4:7:1*calorie^1:default"], "favourites": {"calorie": 1.0, "kilocalorie": 3.0}}
+{"text": "500 cal i", "picks": ["4:7:1*calorie^1:default"], "favourites": {"calorie": 1.0, "kilocalorie": 3.0}}
+{"text": "500 cal kJ", "picks": ["4:7:1*calorie^1:default"], "favourites": {"calorie": 1.0, "kilocalorie": 3.0}}
+{"text": "500 cal kJ", "picks": ["4:7:1*calorie^1:default"], "favourites": {"calorie": 2.0, "kilocalorie": 3.0, "kilojoule": 1.0}}
+{"text": "500 cal", "picks": ["4:7:1*calorie^1:default"], "favourites": {"calorie": 1.0, "kilocalorie": 3.0}}
+{"text": "500 cal", "picks": ["4:7:1*calorie^1:default"], "favourites": {"calorie": 2.0, "kilocalorie": 3.0, "kilojoule": 1.0}}
+{"text": "500 cal"}
+{"text": "50", "favourites": {"AUD": 4.0, "USD": 3.0, "kilometer": 1.0, "nautical-mile": 2.0}}
+{"text": "50", "favourites": {"INR": 2.0, "USD": 1.0}}
+{"text": "50"}
+{"text": "5"}
+{"text": "5キロメートル", "language": "ja"}
+{"text": "6 ft 2 in"}
+{"text": "6 pm UTC in Tokyo"}
+{"text": "6 pm UTC in Tokyo", "hour24": true}
+{"text": "6 pm UTC in UTC"}
+{"text": "6 pm UTC in UTC", "hour24": true}
+{"text": "60 CAD", "favourites": {"CAD": 1.0}}
+{"text": "60 CA", "favourites": {"CAD": 1.0}}
+{"text": "60 C", "favourites": {"CAD": 1.0}}
+{"text": "60 mph"}
+{"text": "60 ", "favourites": {"CAD": 1.0}}
+{"text": "60", "favourites": {"CAD": 1.0}}
+{"text": "6", "favourites": {"CAD": 1.0}}
+{"text": "7 mil USD", "favourites": {"USD": 1.0, "~mil=1000": 1.0}, "active": ["en", "es"], "spoken": {"es": 1.0}}
+{"text": "70 CAD", "favourites": {"CAD": 2.0}}
+{"text": "70 CA", "favourites": {"CAD": 2.0}}
+{"text": "70 C", "favourites": {"CAD": 2.0}}
+{"text": "70 ", "favourites": {"CAD": 2.0}}
+{"text": "70", "favourites": {"CAD": 2.0}}
+{"text": "750 ml * 12 + 3 l * 4 + 5 gal * 2 in liters"}
+{"text": "7", "favourites": {"CAD": 2.0}}
+{"text": "8 oz in liters", "picks": ["2:4:1*ounce^1:default"], "favourites": {"ounce": 1.0}}
+{"text": "8 oz in liters"}
+{"text": "8 oz in litter"}
+{"text": "8 oz in lit"}
+{"text": "8 oz", "picks": ["2:4:1*fluid-ounce^1"], "favourites": {"ounce": 1.0}, "spoken": {"en": 1.0}}
+{"text": "8 oz", "picks": ["2:4:1*fluid-ounce^1"]}
+{"text": "8 oz", "picks": ["2:4:1*ounce^1:default"], "favourites": {"fluid-ounce": 4.0, "ounce": 1.0}}
+{"text": "8 oz", "picks": ["2:4:1*ounce^1:default"], "favourites": {"ounce": 1.0}}
+{"text": "8 oz", "favourites": {"fluid-ounce": 3.0, "ounce": 1.0}}
+{"text": "8 oz"}
+{"text": "80 CAD", "favourites": {"CAD": 3.0}}
+{"text": "80 CA", "favourites": {"CAD": 3.0}}
+{"text": "80 C", "favourites": {"CAD": 3.0}}
+{"text": "80 ", "favourites": {"CAD": 3.0}}
+{"text": "800 s"}
+{"text": "80", "favourites": {"CAD": 3.0}}
+{"text": "8", "favourites": {"CAD": 3.0}}
+{"text": "9.99 usd/mo over 1 year"}
+{"text": "atan(1) in radians"}
+{"text": "cos(30 deg)"}
+{"text": "dec 30 2026 19:50 UTC in Tokyo"}
+{"text": "e^(i*pi)"}
+{"text": "jan 5"}
+{"text": "now in Birmingham"}
+{"text": "now in Portland", "picks": ["7:15:@Portland, Oregon:default"], "favourites": {"@Portland, Maine": 2.0}, "spoken": {"en": 2.0}}
+{"text": "now in Portland", "favourites": {"@Portland, Maine": 1.0}, "spoken": {"en": 1.0}}
+{"text": "now in Portland", "favourites": {"@Portland, Maine": 2.0}, "spoken": {"en": 2.0}}
+{"text": "now in Portland"}
+{"text": "sin(30)", "language": "es"}
+{"text": "sqrt(16)"}
+{"text": "sqrt(2)"}
+{"text": "sqrt(3^2 + 4^2)", "language": "ar"}
+{"text": "", "favourites": {"@Birmingham, Alabama": 2.0}, "spoken": {"en": 1.0}}
+{"text": "", "favourites": {"@Portland, Maine": 1.0}, "spoken": {"en": 1.0}}
+{"text": "", "favourites": {"@Portland, Maine": 2.0}, "spoken": {"en": 2.0}}
+{"text": "", "favourites": {"AUD": 4.0, "USD": 3.0, "kilometer": 1.0, "nautical-mile": 2.0}}
+{"text": "", "favourites": {"BRL": 2.0, "USD": 1.0}}
+{"text": "", "favourites": {"CAD": 1.0}}
+{"text": "", "favourites": {"CAD": 2.0}}
+{"text": "", "favourites": {"CAD": 3.0}}
+{"text": "", "favourites": {"CAD": 4.0}}
+{"text": "", "favourites": {"INR": 2.0, "USD": 1.0}}
+{"text": "", "favourites": {"USD": 1.0, "~mil=1000": 1.0}, "active": ["en", "es"], "spoken": {"es": 1.0}}
+{"text": "", "favourites": {"USD": 2.0, "~mil=1000": 2.0}, "active": ["en", "es"], "spoken": {"es": 1.0}}
+{"text": "", "favourites": {"USD": 3.0, "~mil=1000": 2.0, "~mil=1000000": 1.0}, "active": ["en", "es"], "spoken": {"en": 1.0, "es": 1.0}}
+{"text": "", "favourites": {"USD": 4.0, "~mil=1000": 3.0, "~mil=1000000": 1.0}, "active": ["en", "es"], "spoken": {"en": 1.0, "es": 2.0}}
+{"text": "", "favourites": {"USD": 5.0, "~mil=1000": 3.0, "~mil=1000000": 2.0}, "active": ["en", "es"], "spoken": {"en": 2.0, "es": 2.0}}
+{"text": "", "favourites": {"carat": 1.0, "minute": 5.0}, "active": ["es", "de"], "spoken": {"de": 4.0, "es": 1.0}}
+{"text": "", "favourites": {"carat": 2.0, "minute": 5.0}, "active": ["es", "de"], "spoken": {"de": 4.0, "es": 1.0}}
+{"text": "", "favourites": {"fluid-ounce": 3.0, "ounce": 1.0}}
+{"text": "", "favourites": {"foot": 1.0, "kilometer": 1.0}}
+{"text": "", "favourites": {"kilogram": 1.0, "mile": 1.0, "pound": 1.0}}
+{"text": "", "favourites": {"kilogram": 1.0, "mile": 2.0, "pound": 1.0}}
+{"text": "", "favourites": {"kilogram": 1.0, "pound": 1.0}}
+{"text": "", "favourites": {"minute": 1.0}, "active": ["es", "de"], "spoken": {"de": 1.0}}
+{"text": "", "favourites": {"minute": 2.0}, "active": ["es", "de"], "spoken": {"de": 1.0, "es": 1.0}}
+{"text": "", "favourites": {"minute": 3.0}, "active": ["es", "de"], "spoken": {"de": 2.0, "es": 1.0}}
+{"text": "", "favourites": {"minute": 4.0}, "active": ["es", "de"], "spoken": {"de": 3.0, "es": 1.0}}
+{"text": "", "favourites": {"minute": 5.0}, "active": ["es", "de"], "spoken": {"de": 4.0, "es": 1.0}}
+{"text": "", "favourites": {"nanometer": 1.0, "nautical-mile": 6.0}, "spoken": {"en": 4.0}}
+{"text": "", "favourites": {"nautical-mile": 1.0}}
+{"text": "", "favourites": {"nautical-mile": 2.0}}
+{"text": "", "favourites": {"nautical-mile": 3.0}, "spoken": {"en": 1.0}}
+{"text": "", "favourites": {"nautical-mile": 4.0}, "spoken": {"en": 2.0}}
+{"text": "", "favourites": {"nautical-mile": 5.0}, "spoken": {"en": 3.0}}
+{"text": "", "favourites": {"nautical-mile": 6.0}, "spoken": {"en": 4.0}}
+{"text": "", "language": "ar"}
+{"text": "", "language": "de"}
+{"text": "", "active": ["en", "es"]}
+{"text": ""}
+{"text": "", "active": ["es", "de"]}
+{"text": "", "language": "ja"}
+{"text": "¥100 USD", "picks": ["0:1:1*JPY^1:default"], "favourites": {"CNY": 3.0, "JPY": 1.0}}
+{"text": "¥100 USD", "picks": ["0:1:1*JPY^1:default"], "favourites": {"CNY": 3.0, "JPY": 2.0, "USD": 1.0}}
+{"text": "¥100 in USD", "picks": ["0:1:1*JPY^1:default"], "favourites": {"CNY": 3.0, "JPY": 1.0}}
+{"text": "¥100 i", "picks": ["0:1:1*JPY^1:default"], "favourites": {"CNY": 3.0, "JPY": 1.0}}
+{"text": "¥100", "picks": ["0:1:1*JPY^1:default"], "favourites": {"CNY": 3.0, "JPY": 1.0}}
+{"text": "¥100", "picks": ["0:1:1*JPY^1:default"], "favourites": {"CNY": 3.0, "JPY": 2.0, "USD": 1.0}}
+{"text": "¥100"}
+{"text": "€100"}
+{"text": "明日の午後3時 東京", "language": "ja"}

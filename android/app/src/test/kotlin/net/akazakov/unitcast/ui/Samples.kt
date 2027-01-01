@@ -1,7 +1,9 @@
 package net.akazakov.unitcast.ui
 
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.bindings.CopyText
 import net.akazakov.unitcast.bindings.Output
+import net.akazakov.unitcast.bindings.Precision
 import net.akazakov.unitcast.calculation.Calculation
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.ShownAnswer
@@ -18,7 +20,12 @@ private val samples by lazy {
     stream.bufferedReader().use { com.google.gson.JsonParser.parseReader(it).asJsonObject }
 }
 
-private val gson = com.google.gson.Gson()
+private val gson = com.google.gson.GsonBuilder()
+    .registerTypeAdapter(
+        Precision::class.java,
+        com.google.gson.JsonDeserializer<Precision> { _, _, _ -> error("Screen tests require plain copy texts") },
+    )
+    .create()
 
 /** The history of a user who uses these [units], the first one most. */
 internal fun usesOf(vararg units: String): Map<String, Double> =
@@ -34,8 +41,9 @@ internal fun calculated(
     language: String = "en",
     languages: List<String> = listOf(language),
     spoken: Map<String, Double> = emptyMap(),
+    region: String? = null,
 ): Calculation {
-    val key = listOf(
+    val key = listOfNotNull(
         text,
         picks.map { it.encoded() },
         favourites.toSortedMap(),
@@ -43,11 +51,16 @@ internal fun calculated(
         language,
         languages,
         spoken.toSortedMap(),
+        region,
     )
         .joinToString("|")
     val entry = checkNotNull(samples.get(key)) { "Missing screen sample $key" }
     val output = gson.fromJson(entry, Output::class.java)
-    return Calculation(output.response(), ratesDate, today, output.buttons)
+    val response = output.response { index ->
+        val copies = entry.asJsonObject["answers"].asJsonArray[index].asJsonObject["precise"]
+        gson.fromJson(copies, Array<CopyText>::class.java).toList()
+    }
+    return Calculation(response, ratesDate, today, output.buttons)
 }
 
 internal fun unitsAt(

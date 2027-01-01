@@ -12,6 +12,7 @@ kotlin {
 dependencies {
     compileOnly(libs.jna)
     testImplementation(libs.jna)
+    testImplementation(libs.gson)
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)
@@ -28,6 +29,12 @@ val hostLibrary =
 tasks.test {
     useJUnitPlatform()
     dependsOn(hostLibrary)
+    val samples = rootProject.layout.projectDirectory.file("app/src/test/resources/answers.json")
+    val update = providers.gradleProperty("updateSamples").isPresent
+    inputs.files(samples)
+    inputs.file(core.file("target/debug/${System.mapLibraryName("unitcast_bindings")}"))
+    systemProperty("unitcast.samples", samples.asFile.absolutePath)
+    systemProperty("unitcast.updateSamples", update)
     systemProperty("jna.library.path", core.dir("target/debug").asFile.absolutePath)
     inputs.file(core.file("data/corpus/rates-usd.json"))
     systemProperty("unitcast.rates", core.file("data/corpus/rates-usd.json").asFile.absolutePath)
