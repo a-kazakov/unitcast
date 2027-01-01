@@ -8,9 +8,6 @@ use std::{
     path::{Path, PathBuf},
 };
 
-#[path = "../policy.rs"]
-mod policy;
-
 fn place_marks(out: &Path) -> io::Result<()> {
     let source = "data/geography.txt";
     println!("cargo:rerun-if-changed={source}");
@@ -76,7 +73,6 @@ fn main() -> io::Result<()> {
     let root = PathBuf::from("../data/language");
     println!("cargo:rerun-if-changed={}", root.display());
     let out = PathBuf::from(env::var_os("OUT_DIR").ok_or(io::ErrorKind::NotFound)?);
-    policy::compile("data/policy.txt", "policy.rs", "f64")?;
     place_marks(&out)?;
     let mut file = fs::File::create(out.join("files.rs"))?;
     let mut places = Places::default();

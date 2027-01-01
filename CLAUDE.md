@@ -55,12 +55,13 @@ to `core/` for Rust and Gradle project names under `android/` for Kotlin.
 |---|---|---|
 | `number` | Fractions, complex numbers, functions, exact forms and decimal rounding | None |
 | `history` | Stored entries, reading choices and decaying scores | None |
-| `parser` | Tokens, grammar, rule contracts, reading search, tree and parsed line | `number` |
+| `policy` | Typed numeric constants compiled from the parser and catalog tables | None |
+| `parser` | Tokens, grammar, rule contracts, reading search, tree and parsed line | `number`, `policy` |
 | `rules` | Independent modules for context-dependent words and their registry | `parser`, `number` |
-| `catalog` | Units, exact scales, language tables, places and zone resolver | `parser`, `number` |
+| `catalog` | Units, exact scales, language tables, places and zone resolver | `parser`, `number`, `policy` |
 | `evaluator` | Operations on quantities, dates and moments | `catalog`, `parser`, `number` |
 | `converter` | Candidate units, ranking and combined answers | `catalog`, `parser`, `number` |
-| `engine` (crate `unitcast`) | Public API, rate validation, readings, buttons, answers, copy texts and history projection | All seven above |
+| `engine` (crate `unitcast`) | Public API, rate validation, readings, buttons, answers, copy texts and history projection | `number`, `history`, `parser`, `rules`, `catalog`, `evaluator`, `converter` |
 | `bindings` | UniFFI records, callbacks and entry points | `engine` |
 | `replay` | Host command for streams of JSON requests | `engine` |
 | `architecture` | Source and dependency tests | `catalog` in tests |

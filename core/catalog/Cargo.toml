@@ -8,6 +8,7 @@ publish = false
 workspace = true
 
 [dependencies]
+unitcast-policy = { path = "../policy" }
 unitcast-number = { path = "../number" }
 unicode-normalization = "0.1"
 unitcast-parser = { path = "../parser" }

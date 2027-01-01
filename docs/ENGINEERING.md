@@ -14,6 +14,10 @@ parsed line, menus, ordered answers with exact forms and copy texts, unit button
 The platform decides when to save it. The engine never consults a clock, default locale, file,
 network or process-wide state.
 
+Edit the costs of competing readings in `core/parser/data/weights.txt` and conversion and currency
+thresholds in `core/catalog/data/policy.txt`. The `policy` crate validates the tables and compiles
+them into typed constants at build time. Each row gives a name and a number, with an optional type.
+
 The parser decides what was written. The evaluator applies unit scales, rates and calendar rules.
 The converter chooses units for the result. The engine assembles the answer and checks that the
 displayed names can be typed back. The host command `replay` reads JSON lines and a fixed rate feed.

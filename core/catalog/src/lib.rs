@@ -35,6 +35,4 @@ mod places;
 pub use places::{BundledZones, place_key, universal_zone};
 
 /// Thresholds and multipliers from the catalog's numeric policy table.
-pub mod policy {
-    include!(concat!(env!("OUT_DIR"), "/policy.rs"));
-}
+pub use unitcast_policy::catalog as policy;

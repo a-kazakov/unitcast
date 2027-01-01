@@ -2,14 +2,14 @@
 #![allow(clippy::unwrap_used)]
 
 #[allow(dead_code)]
-#[path = "../../policy.rs"]
-mod policy;
+#[path = "../compile.rs"]
+mod compile;
 
 #[test]
 fn data_rows_are_validated_before_becoming_constants() {
     let data = "# score\nBASE -20\nOFFSET 0\nFACTOR 0.125 f64\n";
     assert_eq!(
-        policy::constants(data, "i32").unwrap(),
+        compile::constants(data, "i32").unwrap(),
         "pub const BASE: i32 = -20;\npub const OFFSET: i32 = 0;\npub const FACTOR: f64 = 0.125;\n"
     );
     for invalid in [
@@ -25,13 +25,13 @@ fn data_rows_are_validated_before_becoming_constants() {
         "BASE 1;panic!()",
         "BASE: 3",
     ] {
-        assert!(policy::constants(invalid, "i32").is_err(), "{invalid}");
+        assert!(compile::constants(invalid, "i32").is_err(), "{invalid}");
     }
 }
 
 #[test]
 fn ranking_coefficients_and_currency_limits_stay_in_domain() {
-    use unitcast_catalog::policy::*;
+    use unitcast_policy::catalog::*;
     const {
         assert!(MINIMUM_QUOTES > 0);
         assert!(PRECIOUS_PRICE > 0);
