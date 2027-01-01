@@ -9,6 +9,10 @@ fn denominator_and_product_adjustments_apply_to_the_measured_price() {
     for (text, expected) in [
         ("12 usd divided by lb + 8%", "12.96 USD/lb"),
         ("$12 * lb - 10%", "10.80 USD·lb"),
+        ("$12 * lb-10%", "10.80 USD·lb"),
+        ("$12 * lb +8%", "12.96 USD·lb"),
+        ("2 * sec -60°", "4"),
+        ("2 * lb(-8)", "6 + 9.064720284i"),
     ] {
         let reply = reader.answer(text, &settings);
         assert_eq!(
