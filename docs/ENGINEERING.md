@@ -92,6 +92,8 @@ kinds in the same phrases. See [the test map](../core/TESTS.md).
   if its version exceeds the bundled one and supplies TZif records through `ZoneData`. Jiff reads
   those records. Missing or malformed records fall back to `jiff-tzdb`. To refresh the snapshot,
   run `cargo update -p jiff-tzdb` in `core/`, test the workspace and commit `Cargo.lock`.
+- The last whole second Jiff can represent is `9999-12-30T22:00:00Z`. Conversions to or from a
+  later instant return `out_of_domain`, even when the written local date still has four digits.
 - `:rates` downloads the [daily feed](https://github.com/fawazahmed0/exchange-api) from
   `latest.currency-api.pages.dev`, with jsDelivr as a fallback. The core validates the table
   and keeps its date. Use the last good cache offline and the bundled snapshot on first launch.
