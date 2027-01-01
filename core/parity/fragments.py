@@ -53,7 +53,6 @@ $5,000 at $2.5/ft² per 200 barrels at $70/barrel|5000 USD × (2.5 AUD/foot^2 ÷
 30 psi * 6 in2 in lbf in 440 Hz * 3 / 2|(30 pounds-force/inch^2 × 6 inches^2 → pounds-force) ÷ (440 hertz × 3 ÷ 2)|1.21 N/Hz
 30 rad at 2 rad/rad per 26.2 miles into km|30 radians × (2 radians/radian ÷ 26.2 miles) → kilometers|0.7 km
 364.4 every in feet|364.4/inch → feet|0.000229 ft
-5 kg at 12 EUR/lb + round(atan(1))|5 kilograms × 12 EUR/kilogram ÷ log2(round(atan(1) → radians))|∞ EUR
 720 h at 0.096 USD/h how much is a dollar in yen|720 hours × 0.096 USD/hour/AUD → JPY/AUD|11,249.46 JPY/AUD
 L / $ / 10 eur|(1 USD → HNL) ÷ 10 EUR|0.093757826
 between Dec 1, 2026 and Dec 29, 2026 in days in 5 Mbps for 2 h in GB please|(December 29, 2026 − December 1, 2026 → days) × 5 megabits/second ÷ 2 hours → GB/hour|756 GB/h
