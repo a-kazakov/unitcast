@@ -1,12 +1,12 @@
 use crate::{Answer, Kind, Span, Way, render::Render};
-use jiff::{Timestamp, Zoned, tz::TimeZone};
+use jiff::{Timestamp, ZonedDateTime, tz::TimeZone};
 use std::ops::Mul;
 use unitcast_catalog::universal_zone;
 use unitcast_number::{CheckedDiv, Fraction, One, Precision, Signed, Zero, integer};
 use unitcast_parser::{Expr, NamedZone, Node, Target, UnitPlace};
 
 pub(crate) struct Moment<'a> {
-    pub at: &'a Zoned,
+    pub at: &'a ZonedDateTime,
     pub zone: &'a NamedZone,
     pub day: bool,
     pub target: Option<&'a Target>,
@@ -14,7 +14,7 @@ pub(crate) struct Moment<'a> {
 }
 
 impl Render<'_> {
-    fn local_time(&self, at: &Zoned, name: &NamedZone, day: bool, named: bool) -> Answer {
+    fn local_time(&self, at: &ZonedDateTime, name: &NamedZone, day: bool, named: bool) -> Answer {
         let kind = if day {
             Expr::Date(at.date())
         } else {
@@ -101,7 +101,7 @@ impl Render<'_> {
         let universal = self.engine.parser.data.zones.name_of(universal_zone());
         let now = Timestamp::from_second(self.request.now.as_second()).ok()?;
         let days = integer(i64::from(
-            now.to_zoned(home.clone())
+            now.to_zoned_datetime(home.clone())
                 .date()
                 .until(at.date())
                 .ok()?
@@ -186,7 +186,9 @@ mod tests {
         let tree = Node::number(integer(1), Span::default());
         let render = Render::new(&e, &r, &tree, &[]);
         let zone = e.parser.data.zones.name_of("Asia/Tokyo");
-        let at = r.now.to_zoned(BundledZones.resolve(&zone.id).unwrap());
+        let at = r
+            .now
+            .to_zoned_datetime(BundledZones.resolve(&zone.id).unwrap());
         let a = render.local_time(&at, &zone, false, false);
         assert_eq!(
             a.copies

@@ -79,7 +79,7 @@ impl Amount {
 
 #[derive(Debug, Clone)]
 pub struct PointInTime {
-    pub at: jiff::Zoned,
+    pub at: jiff::ZonedDateTime,
     pub zone: NamedZone,
     pub is_day: bool,
     pub target: Option<Target>,

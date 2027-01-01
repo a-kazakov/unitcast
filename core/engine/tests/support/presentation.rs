@@ -265,7 +265,9 @@ fn clock_answers(
         time.to_owned()
     };
     let local = local.parse::<jiff::civil::DateTime>().unwrap();
-    let at = local.to_zoned(req.zones.resolve(id).unwrap()).unwrap();
+    let at = local
+        .to_zoned_datetime(req.zones.resolve(id).unwrap())
+        .unwrap();
     let point = Moment {
         at: &at,
         zone: &zone,
