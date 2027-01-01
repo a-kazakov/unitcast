@@ -128,6 +128,26 @@ impl Parser {
     // connector when neighboring amounts already call for a quotient.
     fn crosses_join(&self, rest: &[Token], n: usize, key: &str, phrases: &[Phrase]) -> bool {
         let previous = phrases.last();
+        let has = |word: &str, test: fn(Production) -> bool| {
+            self.words.get(&folded_key(word)).is_some_and(|words| {
+                words
+                    .iter()
+                    .any(|w| matches!(w.sense, Sense::Role(role, _) if test(role)))
+            })
+        };
+        // When a notation phrase already contains a conversion word,
+        // keep the connector explicit, including inside parentheses.
+        let notation = |role| matches!(role, Production::RomanFormat | Production::RationalFormat);
+        if has(key, notation)
+            && key.match_indices(' ').any(|(index, _)| {
+                key.split_at_checked(index).is_some_and(|(head, tail)| {
+                    has(head, |r| matches!(r, Production::Target))
+                        && has(tail.trim_start(), notation)
+                })
+            })
+        {
+            return true;
+        }
         // An article may also mean division. Keep that reading between
         // an amount and a fraction even when both words name the fraction.
         if previous.is_some_and(|p| p.token.value().is_some())
@@ -186,13 +206,6 @@ impl Parser {
         }
         // Keep a range ending outside the target span when the unit is
         // identical with and without it.
-        let has = |word: &str, test: fn(Production) -> bool| {
-            self.words.get(&folded_key(word)).is_some_and(|words| {
-                words
-                    .iter()
-                    .any(|w| matches!(w.sense, Sense::Role(role, _) if test(role)))
-            })
-        };
         if previous.is_some_and(|p| has(&p.token.text, |r| matches!(r, Production::UnitQuestion)))
             && has(&next.text, |r| matches!(r, Production::RangeEndSuffix))
             // Only at the end of the input can the complete spelling

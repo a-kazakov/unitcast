@@ -359,6 +359,11 @@ fn a_price_per_count_is_complete_before_the_next_multiplier() {
             "0.006 USD",
         ),
         ("en", "1000 tokens at $3 / 1000000 tokens * 2", "0.006 USD"),
+        (
+            "en",
+            "1000 tokens at $3 per million tokens * $20",
+            "0.12 USD²",
+        ),
     ]);
 }
 
@@ -377,5 +382,13 @@ fn power_targets_and_ambiguous_amounts_follow_the_complete_rate() {
         ("en", "3 people for 2 m² each in square feet", "64.58 ft²"),
         ("en", "1 g every 2 kg for 100 lb", "22.68 g"),
         ("en", "1 min every 5 min for 30 min", "6 min"),
+    ]);
+}
+
+#[test]
+fn grouped_notation_changes_retain_the_amount() {
+    answers(&[
+        ("en", "(2.5 as a fraction) / 2", "1.25"),
+        ("en", "(2026 in roman) / 2", "1,013"),
     ]);
 }

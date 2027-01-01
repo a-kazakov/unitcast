@@ -10,3 +10,4 @@ X in base 10	UnknownWord: X
 3 blips in roman	IncompatibleUnits: 3 blips in roman
 1 whirl in base 10	IncompatibleUnits: 1 whirl in base 10
 (2026 in skriba romano) / 2	(2026 → skriba romano) ÷ 2
+(0.375 in fraction) * 8	(0.375 → fraction) × 8

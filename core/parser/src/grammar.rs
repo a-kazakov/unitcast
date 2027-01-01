@@ -1431,9 +1431,8 @@ impl<'a> Reader<'a> {
                     _ if inner == 0
                         && (word.multiplies()
                             && self
-                                .words
-                                .get(offset.saturating_add(1))
-                                .is_some_and(|w| w.alt.unit.is_none())
+                                .unit_after(offset.saturating_sub(self.at).saturating_add(1))
+                                .is_none()
                             || word.alt.has(|p| matches!(p, Infix(PRODUCT, ..)))) =>
                     {
                         probe.words.truncate(offset);
