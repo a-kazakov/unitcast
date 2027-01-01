@@ -43,12 +43,7 @@ between: -
 and: اور, و
 until: سے, تک
 until-after: تک
-out-of: -
-share: کتنے فیصد, کتنا فیصد
-share-of: -
-share-after: کا کتنا فیصد, کا کتنے فیصد, کے کتنے فیصد
-percent-change: فیصد تبدیلی, فیصدی تبدیلی
-rate: شرح تبادلہ, ریٹ, کا ریٹ, قیمت, کی قیمت, زر مبادلہ کی شرح
+fraction-format: -
 base: اساس
 radix 16: ہیکساڈیسیمل, ہیکس, سولہ اساسی
 radix 2: بائنری, ثنائی
@@ -167,8 +162,7 @@ function sum: مجموعہ
 function min: کم از کم, کم سے کم
 function max: زیادہ سے زیادہ
 function factorial: فیکٹوریل
-function lcm: ذو اضعاف اقل
-function gcd: عاد اعظم
+function-after average: -
 function-after sqrt: کا جذر, کا مربع جذر, کا جذر المربع, کا سکوائر روٹ
 function-after cbrt: کا مکعب جذر, کا جذر المکعب, کا کیوب روٹ
 function-after factorial: کا فیکٹوریل, فیکٹوریل

@@ -42,12 +42,7 @@ between: tussen
 and: en
 until: tot, tot en met, t/m, tot by
 until-after: -
-out-of: -
-share: watter persentasie is, hoeveel persent is, watter persentasie, hoeveel persent, watter % is, watter %
-share-of: watter persentasie van, hoeveel persent van, watter % van
-share-after: -
-percent-change: persentasieverandering, persentasie verandering, persentasie toename, persentasie afname
-rate: wisselkoers, koers, wisselkoers vandag
+fraction-format: -
 base: basis, grondtal
 radix 16: heksadesimaal, heksadesimale
 radix 2: binêr, binêre
@@ -205,8 +200,7 @@ function sum: som van, som
 function min: minimum van
 function max: maksimum van
 function factorial: faktoriaal van
-function lcm: kleinste gemene veelvoud van, kleinste gemene veelvoud
-function gcd: grootste gemene deler van, grootste gemene deler
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktoriaal

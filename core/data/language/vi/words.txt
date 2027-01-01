@@ -42,12 +42,7 @@ between: giữa
 and: và, linh, lẻ
 until: đến, tới, cho đến, đến ngày, tới ngày
 until-after: -
-out-of: -
-share: bao nhiêu phần trăm, mấy phần trăm
-share-of: là bao nhiêu phần trăm của, bằng bao nhiêu phần trăm của, chiếm bao nhiêu phần trăm của, bao nhiêu phần trăm của, là bao nhiêu % của, bằng bao nhiêu % của
-share-after: -
-percent-change: phần trăm thay đổi, tỷ lệ thay đổi, phần trăm tăng, phần trăm giảm
-rate: tỷ giá, tỉ giá, giá, tỷ giá hôm nay, tỉ giá hôm nay, tỷ giá hối đoái
+fraction-format: -
 base: cơ số, hệ
 radix 16: thập lục phân
 radix 2: nhị phân
@@ -131,8 +126,7 @@ function sum: tổng của, tổng
 function min: giá trị nhỏ nhất, nhỏ nhất
 function max: giá trị lớn nhất, lớn nhất
 function factorial: giai thừa của, giai thừa
-function lcm: bội chung nhỏ nhất của, bội chung nhỏ nhất, BCNN
-function gcd: ước chung lớn nhất của, ước chung lớn nhất, ƯCLN
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: giai thừa

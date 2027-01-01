@@ -42,12 +42,7 @@ between: -
 and: va, bilan, ва, билан
 until: dan, _dan, -dan, дан, _дан, -дан
 until-after: gacha, _gacha, гача, _гача, qoldi, qolgan, қолди, қолган
-out-of: -
-share: necha foiz, necha foizi, qancha foiz
-share-of: -
-share-after: necha foizi, qancha foizi
-percent-change: foiz o'zgarishi, foizli o'zgarish
-rate: kurs, kursi, valyuta kursi, almashuv kursi, ayirboshlash kursi
+fraction-format: -
 base: asosli, асосли
 radix 16: o'n oltilik, o'noltilik
 radix 2: ikkilik
@@ -173,8 +168,7 @@ function sum: yig'indi, yig'indisi, jami, йиғинди, йиғиндиси, ж
 function min: minimum, eng kichik, минимум, энг кичик
 function max: maksimum, eng katta, максимум, энг катта
 function factorial: faktorial, факториал
-function lcm: eng kichik umumiy karrali, EKUK
-function gcd: eng katta umumiy bo'luvchi, EKUB
+function-after average: -
 function-after sqrt: kvadrat ildizi, ildizi, kvadrat ildiz, квадрат илдизи, илдизи, квадрат илдиз
 function-after cbrt: kub ildizi, куб илдизи
 function-after factorial: faktoriali, faktorial, факториали, факториал

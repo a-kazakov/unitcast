@@ -477,8 +477,10 @@ impl PrintedWords for Language {
         self.phrase("unix", "")
     }
     fn rational_format(&self) -> Option<&str> {
-        let phrase = self.phrase("fraction-format", "");
-        (!phrase.is_empty()).then_some(phrase)
+        self.entries
+            .iter()
+            .find(|e| e.key == "fraction-format")
+            .and_then(|e| e.phrases().next())
     }
     fn number_base(&self) -> &str {
         self.phrase("base", "")

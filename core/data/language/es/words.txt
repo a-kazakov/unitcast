@@ -111,8 +111,7 @@ function sum: suma de, suma
 function min: mínimo de, mínimo
 function max: máximo de, máximo
 function factorial: factorial de
-function lcm: mínimo común múltiplo de, mínimo común múltiplo, minimo comun multiplo de, mcm de, mcm
-function gcd: máximo común divisor de, máximo común divisor, maximo comun divisor de, mcd de, mcd
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorial

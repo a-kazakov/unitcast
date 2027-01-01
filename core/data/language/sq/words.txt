@@ -42,12 +42,7 @@ between: midis, ndërmjet
 and: e, dhe
 until: deri në, deri ne, deri më, deri, gjer në, deri në orën, deri ne oren, kanë mbetur deri më, kane mbetur deri me, mbeten deri më, mbeten deri me, ka deri më
 until-after: -
-out-of: -
-share: sa përqind është, sa përqind janë, sa për qind është, sa përqind, sa për qind
-share-of: sa përqind e, sa për qind e
-share-after: -
-percent-change: ndryshimi në përqindje, ndryshim në përqindje
-rate: kursi i këmbimit, kursi, kurs këmbimi, këmbimi valutor
+fraction-format: -
 base: baza, bazën, në bazën, sistemin
 radix 16: heksadecimal, në heksadecimal
 radix 2: binar, në binar
@@ -158,8 +153,7 @@ function sum: shuma, shuma e
 function min: minimumi, minimumi i
 function max: maksimumi, maksimumi i
 function factorial: faktoriali, faktoriali i
-function lcm: shumëfishi më i vogël i përbashkët, SHVP
-function gcd: pjesëtuesi më i madh i përbashkët, PMP
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktorial

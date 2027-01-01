@@ -42,12 +42,7 @@ between: -
 and: आणि, व, अन्
 until: ते, पासून, _पासून, _ापासून, पर्यंत
 until-after: पर्यंत
-out-of: -
-share: किती टक्के, किती टक्के आहे
-share-of: -
-share-after: च्या किती टक्के, _च्या किती टक्के
-percent-change: टक्केवारी बदल, टक्केवारीतील बदल
-rate: विनिमय दर, रेट, भाव
+fraction-format: -
 base: पाया
 radix 16: हेक्साडेसिमल, हेक्स, षोडशमान
 radix 2: बायनरी, द्विमान
@@ -161,8 +156,7 @@ function sum: एकूण
 function min: किमान
 function max: कमाल
 function factorial: क्रमगुणित, फॅक्टोरियल
-function lcm: लघुत्तम साधारण विभाज्य, ल.सा.वि.
-function gcd: महत्तम साधारण विभाजक, म.सा.वि.
+function-after average: -
 function-after sqrt: चे वर्गमूळ, _चे वर्गमूळ, चं वर्गमूळ, वर्गमूळ, चा स्क्वेअर रूट
 function-after cbrt: चे घनमूळ, _चे घनमूळ, चं घनमूळ, घनमूळ
 function-after factorial: चे क्रमगुणित, क्रमगुणित, चा फॅक्टोरियल, फॅक्टोरियल

@@ -45,12 +45,7 @@ between: -
 and: と
 until: から, 〜, ～
 until-after: まで, まであと, まで残り
-out-of: -
-share: 何パーセント, 何％, 何%
-share-of: -
-share-after: の何パーセント, の何％, の何%, の何割合
-percent-change: 変化率, 増減率, 増加率
-rate: 為替レート, レート, 為替, 相場, の為替レート, のレート, 今日のレート
+fraction-format: -
 base: 基数
 radix 16: 16進数, 十六進数, 16進
 radix 2: 2進数, 二進数, 2進

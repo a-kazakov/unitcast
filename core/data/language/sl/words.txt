@@ -42,12 +42,7 @@ between: med
 and: in, ter, pa
 until: do
 until-after: -
-out-of: -
-share: koliko odstotkov je, koliko odstotkov, kolikšen odstotek je, koliko procentov je, koliko procentov
-share-of: koliko odstotkov od, koliko procentov od
-share-after: -
-percent-change: odstotna sprememba, sprememba v odstotkih
-rate: tečaj, menjalni tečaj, devizni tečaj, tečajnica
+fraction-format: -
 base: osnova, z osnovo, v osnovi, v sistemu
 radix 16: šestnajstiško, šestnajstiški, šestnajstiška, šestnajstiškem, heksadecimalno, heksadecimalni
 radix 2: dvojiško, dvojiški, dvojiška, dvojiškem, binarno, binarni
@@ -189,8 +184,7 @@ function sum: vsota
 function min: minimum
 function max: maksimum
 function factorial: fakulteta od, fakulteta števila
-function lcm: najmanjši skupni večkratnik
-function gcd: največji skupni delitelj
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: fakulteta

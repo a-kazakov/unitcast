@@ -42,12 +42,7 @@ between: tarp
 and: ir, su
 until: iki, liko iki, liko dienų iki
 until-after: -
-out-of: -
-share: kiek procentų yra, kiek procentų sudaro, kiek procentų
-share-of: kiek procentų nuo
-share-after: -
-percent-change: procentinis pokytis, pokytis procentais
-rate: kursas, valiutos kursas, valiutų kursas, keitimo kursas
+fraction-format: -
 base: pagrindas, pagrindu, sistema, sistemoje
 radix 16: šešioliktainis, šešioliktainė, šešioliktaine, šešioliktainėje, šešioliktainiu
 radix 2: dvejetainis, dvejetainė, dvejetaine, dvejetainėje, dvejetainiu
@@ -179,8 +174,7 @@ function sum: suma
 function min: minimumas
 function max: maksimumas
 function factorial: faktorialas iš
-function lcm: mažiausias bendrasis kartotinis, MBK
-function gcd: didžiausias bendrasis daliklis, DBD
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktorialas

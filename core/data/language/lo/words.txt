@@ -42,12 +42,7 @@ between: ລະຫວ່າງ
 and: ແລະ, ກັບ
 until: ຫາ, ເຖິງ, ຮອດ, ຈົນຮອດ, ຈົນເຖິງ, ຈະຮອດ, ຈະເຖິງ
 until-after: -
-out-of: -
-share: ຈັກເປີເຊັນ, ເທົ່າໃດເປີເຊັນ, ຈັກ%, ຈັກ %
-share-of: ເປັນຈັກເປີເຊັນຂອງ, ເປັນຈັກ%ຂອງ, ເປັນຈັກ % ຂອງ
-share-after: -
-percent-change: ເປີເຊັນການປ່ຽນແປງ
-rate: ອັດຕາແລກປ່ຽນ
+fraction-format: -
 base: ຖານ, ເລກຖານ
 radix 16: ຖານສິບຫົກ, ເລກຖານສິບຫົກ, ຖານ 16
 radix 2: ຖານສອງ, ເລກຖານສອງ, ຖານ 2
@@ -143,8 +138,7 @@ function sum: ຜົນບວກຂອງ, ຜົນບວກ, ຜົນລວ�
 function min: ຄ່ານ້ອຍສຸດຂອງ, ຄ່ານ້ອຍສຸດ, ນ້ອຍສຸດ, ຕ່ຳສຸດ
 function max: ຄ່າໃຫຍ່ສຸດຂອງ, ຄ່າໃຫຍ່ສຸດ, ໃຫຍ່ສຸດ, ສູງສຸດ
 function factorial: ແຟັກທໍຣຽນ
-function lcm: ຕົວຄູນຮ່ວມນ້ອຍສຸດ
-function gcd: ຕົວຫານຮ່ວມໃຫຍ່ສຸດ
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: ແຟັກທໍຣຽນ

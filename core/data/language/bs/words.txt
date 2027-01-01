@@ -42,12 +42,7 @@ between: između, између
 and: i, a, и, а
 until: do, до
 until-after: -
-out-of: -
-share: koliko posto je, koliko posto iznosi, koliko posto, koji postotak je, колико посто је, колико посто
-share-of: koliko posto od, koji postotak od, колико посто од
-share-after: -
-percent-change: postotna promjena, procentualna promjena, promjena u postocima, процентуална промјена
-rate: kurs, devizni kurs, tečaj, kursna lista, курс, девизни курс
+fraction-format: -
 base: baza, u bazi, po bazi, osnova, sa osnovom, база, по бази, основа, са основом
 radix 16: heksadecimalno, heksadecimalni, heksadecimalna, хексадецимално, хексадецимални, хексадецимална
 radix 2: binarno, binarni, binarna, бинарно, бинарни, бинарна
@@ -274,8 +269,7 @@ function sum: zbir, zbroj, suma, збир, зброј, сума
 function min: minimum, минимум
 function max: maksimum, максимум
 function factorial: faktorijel od, faktorijel broja, факторијел од, факторијел броја
-function lcm: najmanji zajednički sadržalac, NZS
-function gcd: najveći zajednički djelilac, NZD
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktorijel, факторијел

@@ -42,12 +42,7 @@ between: entre
 and: et, et le
 until: à, au, jusqu'à, jusqu'au
 until-after: -
-out-of: -
-share: quel pourcentage est, quel pourcentage représente, quel pourcentage représentent, quel pourcentage font, quel pourcentage, combien de pourcent, combien de pour cent, quel % est, quel % représente, quel % représentent, quel % font, quel %
-share-of: quel pourcentage de, quel pourcentage des, quel pourcentage d', quel % de, quel % des, quel % d'
-share-after: -
-percent-change: variation en pourcentage, évolution en pourcentage, variation en %, pourcentage de variation, augmentation en pourcentage, pourcentage d'augmentation, pourcentage de diminution, taux de variation
-rate: taux de change, cours, taux de change du, cours du, cours de, taux de change aujourd'hui, cours du jour
+fraction-format: -
 base: base, en base
 radix 16: hexadécimal
 radix 2: binaire
@@ -116,8 +111,7 @@ function sum: somme de, somme
 function min: minimum de
 function max: maximum de
 function factorial: factorielle de, factorielle
-function lcm: plus petit commun multiple de, plus petit commun multiple, ppcm de, ppcm
-function gcd: plus grand commun diviseur de, plus grand commun diviseur, pgcd de, pgcd
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorielle

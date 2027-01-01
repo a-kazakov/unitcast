@@ -42,12 +42,7 @@ between: -
 and: ਅਤੇ, ਤੇ, ਔਰ
 until: ਤੋਂ, ਤੱਕ, ਤਕ
 until-after: ਤੱਕ, ਤਕ
-out-of: -
-share: ਕਿੰਨੇ ਪ੍ਰਤੀਸ਼ਤ, ਕਿੰਨਾ ਪ੍ਰਤੀਸ਼ਤ
-share-of: -
-share-after: ਦਾ ਕਿੰਨਾ ਪ੍ਰਤੀਸ਼ਤ, ਦਾ ਕਿੰਨੇ ਪ੍ਰਤੀਸ਼ਤ
-percent-change: ਪ੍ਰਤੀਸ਼ਤ ਤਬਦੀਲੀ, ਪ੍ਰਤੀਸ਼ਤ ਬਦਲਾਅ
-rate: ਵਟਾਂਦਰਾ ਦਰ, ਐਕਸਚੇਂਜ ਰੇਟ, ਰੇਟ, ਦਾ ਰੇਟ, ਭਾਅ
+fraction-format: -
 base: ਆਧਾਰ
 radix 16: ਹੈਕਸਾਡੈਸੀਮਲ, ਹੈਕਸ
 radix 2: ਬਾਈਨਰੀ, ਦੋ-ਆਧਾਰੀ
@@ -172,8 +167,7 @@ function sum: ਜੋੜ, ਕੁੱਲ ਜੋੜ
 function min: ਘੱਟੋ-ਘੱਟ, ਨਿਊਨਤਮ
 function max: ਵੱਧ ਤੋਂ ਵੱਧ, ਅਧਿਕਤਮ
 function factorial: ਫੈਕਟੋਰੀਅਲ, ਫ਼ੈਕਟੋਰੀਅਲ
-function lcm: ਲਘੂਤਮ ਸਮਾਪਵਰਤਕ
-function gcd: ਮਹੱਤਮ ਸਮਾਪਵਰਤਕ
+function-after average: -
 function-after sqrt: ਦਾ ਵਰਗਮੂਲ, ਦਾ ਵਰਗ ਮੂਲ, ਦਾ ਸਕੁਏਅਰ ਰੂਟ, ਵਰਗਮੂਲ, ਵਰਗ ਮੂਲ
 function-after cbrt: ਦਾ ਘਣਮੂਲ, ਦਾ ਘਣ ਮੂਲ, ਦਾ ਕਿਊਬ ਰੂਟ, ਘਣਮੂਲ, ਘਣ ਮੂਲ
 function-after factorial: ਦਾ ਫੈਕਟੋਰੀਅਲ, ਫੈਕਟੋਰੀਅਲ, ਦਾ ਫ਼ੈਕਟੋਰੀਅਲ

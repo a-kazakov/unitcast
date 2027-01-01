@@ -42,12 +42,7 @@ between: mellan
 and: och, plus
 until: till, till och med, t.o.m., tills, fram till, kvar till, är det till, är det kvar till
 until-after: -
-out-of: -
-share: hur många procent är, hur många procent utgör, hur många procent, hur stor procentandel är
-share-of: hur många procent av, hur stor andel av
-share-after: -
-percent-change: procentuell förändring, procentuell ökning, procentuell minskning, förändring i procent
-rate: kurs, växelkurs, valutakurs, kurs på, växelkurs idag, kursen på, _kurs, _kursen
+fraction-format: -
 base: bas, i bas
 radix 16: hexadecimalt, hexadecimal, hexadecimala
 radix 2: binärt, binär, binära
@@ -154,8 +149,7 @@ function sum: summan av, summa
 function min: minsta av, minimum av
 function max: största av, maximum av
 function factorial: fakulteten av
-function lcm: minsta gemensamma multipel av, minsta gemensamma multipel, mgm
-function gcd: största gemensamma delare av, största gemensamma delare, sgd
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: fakultet

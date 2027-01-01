@@ -42,12 +42,7 @@ between: меѓу, помеѓу
 and: и, со
 until: до, има до, останаа до, остануваат до, остана до
 until-after: -
-out-of: -
-share: колку проценти се, колку проценти е, колку проценти, колку проценти изнесува
-share-of: колку проценти од
-share-after: -
-percent-change: процентуална промена, промена во проценти
-rate: курс, девизен курс, курсна листа, курс на, курсот на, курсот
+fraction-format: -
 base: основа, со основа, при основа
 radix 16: хексадецимално, хексадецимален, хексадецимална, хексадецимален систем
 radix 2: бинарно, бинарен, бинарна, бинарен систем
@@ -136,8 +131,7 @@ function sum: збир од, збир, сума од
 function min: минимум од, минимум
 function max: максимум од, максимум
 function factorial: факториел од
-function lcm: најмал заеднички содржател, НЗС
-function gcd: најголем заеднички делител, НЗД
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: факториел

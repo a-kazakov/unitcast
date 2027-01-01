@@ -42,12 +42,7 @@ between: -
 and: və, ve, ilə
 until: ilə, _dan, _dən, _den, -dan, -dən, -den
 until-after: qədər, _dək, _dak, -dək, -dak, dək, _a kimi, _ə kimi, _ya kimi, _yə kimi, -a kimi, -ə kimi, -ya kimi, -yə kimi, kimi, _a qədər, _ə qədər, _ya qədər, _yə qədər, -a qədər, -ə qədər, -ya qədər, -yə qədər, qalıb, qalib, qaldı, neçə gün var, nə qədər qalıb, nə qədər qaldı, nə qədər var
-out-of: -
-share: neçə faizdir
-share-of: -
-share-after: neçə faizi, neçə faizidir
-percent-change: faiz dəyişməsi, faiz dəyişikliyi
-rate: məzənnə, məzənnəsi, valyuta məzənnəsi, kurs, kursu, mezenne
+fraction-format: -
 base: əsaslı
 radix 16: onaltılıq, on altılıq, onaltılıqda
 radix 2: ikilik, ikilikdə
@@ -167,8 +162,7 @@ function sum: cəm, cem
 function min: minimum, ən kiçik
 function max: maksimum, ən böyük
 function factorial: faktorial
-function lcm: ən kiçik ortaq bölünən
-function gcd: ən böyük ortaq bölən
+function-after average: -
 function-after sqrt: kvadrat kökü, kvadrat kök
 function-after cbrt: kub kökü
 function-after factorial: faktorialı, faktorial

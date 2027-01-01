@@ -42,12 +42,7 @@ between: starp
 and: un, ar
 until: līdz, ir līdz, palikušas līdz, atlikušas līdz
 until-after: -
-out-of: -
-share: cik procenti ir, cik procentu ir, cik procenti, cik procentu
-share-of: cik procenti no, cik procentu no
-share-after: -
-percent-change: procentuālās izmaiņas, izmaiņas procentos
-rate: kurss, valūtas kurss, maiņas kurss
+fraction-format: -
 base: sistēmā, skaitīšanas sistēmā, bāze
 radix 16: heksadecimāli, heksadecimālā, heksadecimālajā, sešpadsmitnieku
 radix 2: bināri, binārā, binārajā, divnieku
@@ -171,8 +166,7 @@ function sum: summa
 function min: minimums
 function max: maksimums
 function factorial: faktoriāls no
-function lcm: mazākais kopīgais dalāmais, MKD
-function gcd: lielākais kopīgais dalītājs, LKD
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktoriāls

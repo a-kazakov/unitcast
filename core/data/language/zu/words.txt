@@ -42,12 +42,7 @@ between: phakathi kuka-, phakathi kwe_, phakathi kwa_, phakathi kuka
 and: no-, ne-, na-, na_, ne_, no_, nama-, kanye no-, kanye ne_, kanye na_, futhi
 until: kuya ku_, kuya ku-, kuze kube ngu-, kuze kube, kuya, kuze kube ngo-, kuya ngo-, kuze kube ngomhla ka-
 until-after: -
-out-of: -
-share: -
-share-of: -
-share-after: -
-percent-change: ushintsho lwamaphesenti
-rate: izinga lokushintshana, izinga lokushintshisana
+fraction-format: -
 base: isisekelo, kwisisekelo
 radix 16: i-hexadecimal, hexadecimal
 radix 2: i-binary, binary
@@ -184,8 +179,7 @@ function sum: isamba sika-, isamba
 function min: okuncane kunakho konke
 function max: okukhulu kunakho konke
 function factorial: ifektheli
-function lcm: isiphindwa esincane esivamile
-function gcd: isihlukanisi esikhulu esivamile
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: ifektheli

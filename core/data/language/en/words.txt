@@ -108,8 +108,7 @@ function sum: sum of
 function min: minimum of, min of
 function max: maximum of, max of
 function factorial: factorial of
-function lcm: lcm of, least common multiple of, least common multiple, lowest common multiple of, lowest common multiple
-function gcd: gcd of, greatest common divisor of, greatest common divisor, greatest common factor of, greatest common factor, gcf of, gcf
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorial

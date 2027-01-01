@@ -44,12 +44,7 @@ between: sa pagitan ng, pagitan ng
 and: at, 't, _'t, and
 until: hanggang, hanggang sa, papuntang, patungong, pa hanggang, pa bago ang, pa bago mag, bago ang, bago mag
 until-after: -
-out-of: -
-share: ilang porsyento ang, ilang porsiyento ang, ilang porsyento, ilang porsiyento, anong porsyento ang
-share-of: ilang porsyento ng, ilang porsiyento ng, anong porsyento ng
-share-after: -
-percent-change: porsyento ng pagbabago, pagbabago sa porsyento
-rate: palitan, palitan ng, exchange rate, palitan ngayon
+fraction-format: -
 base: base
 radix 16: hexadecimal, hex
 radix 2: binary, binaryo
@@ -248,8 +243,7 @@ function sum: kabuuan ng, suma ng, total ng, kabuuan
 function min: pinakamababa sa, pinakamaliit sa, pinakamababa
 function max: pinakamataas sa, pinakamalaki sa, pinakamataas
 function factorial: factorial ng, factorial
-function lcm: pinakamaliit na karaniwang multiple ng
-function gcd: pinakamalaking karaniwang divisor ng
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: factorial

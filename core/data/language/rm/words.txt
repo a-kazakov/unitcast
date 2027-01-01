@@ -42,12 +42,7 @@ between: tranter, tranter il, tranter las, tranter ils, tranter la
 and: e, ed, e las, e la, e il, ed ils, e ils
 until: fin, fin a, fin las, fin a las, fin il, fin al, fin ils, enfin, enfin a las, fin la
 until-after: -
-out-of: -
-share: quants pertschients èn, quants pertschients, quants % èn, quants %
-share-of: quants pertschients da, quants % da
-share-after: -
-percent-change: midada en pertschients, midada procentuala
-rate: curs, curs da barat, curs da midada
+fraction-format: -
 base: basa, en basa, sin basa
 radix 16: hexadecimal
 radix 2: binar
@@ -180,8 +175,7 @@ function sum: summa da, summa
 function min: minimum da, minimum, minim da, minim
 function max: maximum da, maximum, maxim da, maxim
 function factorial: facultad da, facultad, factoriala da
-function lcm: pli pitschen multipel cuminaivel
-function gcd: pli grond divisur cuminaivel
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: facultad

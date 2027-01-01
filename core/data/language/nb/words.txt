@@ -42,12 +42,7 @@ between: mellom
 and: og
 until: til, til og med, t.o.m., inntil, fram til, frem til, igjen til, er det til
 until-after: -
-out-of: -
-share: hvor mange prosent er, hvor mange prosent utgjør, hvor mange prosent, hvor stor prosentandel er
-share-of: hvor mange prosent av, hvor stor prosentandel av
-share-after: -
-percent-change: prosentvis endring, prosentvis økning, prosentvis nedgang, endring i prosent
-rate: kurs, valutakurs, vekslingskurs, kursen på, kurs på, _kurs, _kursen
+fraction-format: -
 base: base, i base, grunntall
 radix 16: heksadesimalt, heksadesimal, heksadesimale
 radix 2: binært, binær, binære
@@ -154,8 +149,7 @@ function sum: summen av, sum av
 function min: minimum av
 function max: maksimum av
 function factorial: fakultetet av, fakultetet til
-function lcm: minste felles multiplum av, minste felles multiplum
-function gcd: største felles divisor av, største felles divisor, største felles faktor av
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: fakultet

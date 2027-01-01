@@ -114,8 +114,7 @@ function sum: مجموع, المجموع
 function min: أصغر, الحد الأدنى
 function max: أكبر, الحد الأقصى
 function factorial: مضروب العدد, مضروب
-function lcm: المضاعف المشترك الأصغر
-function gcd: القاسم المشترك الأكبر
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: مضروب

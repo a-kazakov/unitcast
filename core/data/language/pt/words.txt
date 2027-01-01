@@ -42,12 +42,7 @@ between: entre, entre as, entre o, entre a
 and: e, e o, e a, e as
 until: até, a, às, as, ao, até às, até as, até o, até a, até ao
 until-after: -
-out-of: -
-share: que porcentagem é, qual a porcentagem de, quantos por cento é, quantos por cento são, que percentagem é, que porcentagem, que percentagem, quantos por cento, que % é, qual a % de, que %
-share-of: que porcentagem de, quantos por cento de, que percentagem de, que % de
-share-after: -
-percent-change: variação percentual, aumento percentual, diminuição percentual, variação em porcentagem
-rate: cotação, taxa de câmbio, câmbio, cotação hoje, cotação do, câmbio do, cotação atual
+fraction-format: -
 base: base, na base, em base
 radix 16: hexadecimal
 radix 2: binário
@@ -143,8 +138,7 @@ function sum: soma de, soma
 function min: mínimo de, mínimo
 function max: máximo de, máximo
 function factorial: fatorial de, factorial de
-function lcm: mínimo múltiplo comum de, mínimo múltiplo comum, mmc de, mmc
-function gcd: máximo divisor comum de, máximo divisor comum, mdc de, mdc
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: fatorial, factorial

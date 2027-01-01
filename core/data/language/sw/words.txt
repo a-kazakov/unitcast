@@ -42,12 +42,7 @@ between: kati ya
 and: na
 until: hadi, mpaka
 until-after: -
-out-of: -
-share: ni asilimia ngapi, asilimia ngapi
-share-of: ni asilimia ngapi ya, asilimia ngapi ya
-share-after: -
-percent-change: mabadiliko ya asilimia
-rate: kiwango cha ubadilishaji, kiwango cha kubadilisha fedha, bei
+fraction-format: -
 base: msingi, msingi wa
 radix 16: heksadesimali
 radix 2: jozi, binari
@@ -279,8 +274,7 @@ function sum: jumla ya, jumla
 function min: kiwango cha chini cha, ndogo zaidi ya
 function max: kiwango cha juu cha, kubwa zaidi ya
 function factorial: faktoria ya, faktoria
-function lcm: kigawe kidogo cha shirika cha, kigawe kidogo cha shirika
-function gcd: kigawo kikubwa cha shirika cha, kigawo kikubwa cha shirika
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: faktoria

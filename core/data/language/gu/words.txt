@@ -42,12 +42,7 @@ between: -
 and: અને, તથા
 until: થી, _થી, સુધી
 until-after: સુધી
-out-of: -
-share: કેટલા ટકા થાય, કેટલા ટકા
-share-of: -
-share-after: ના કેટલા ટકા, _ના કેટલા ટકા
-percent-change: ટકાવારી ફેરફાર, ટકાવારીમાં ફેરફાર
-rate: વિનિમય દર, ભાવ, રેટ
+fraction-format: -
 base: આધાર
 radix 16: હેક્સાડેસિમલ, હેક્સ, ષોડશાંકી
 radix 2: બાઇનરી, દ્વિઅંકી
@@ -178,8 +173,7 @@ function sum: કુલ
 function min: ન્યૂનતમ, ન્યુનતમ
 function max: મહત્તમ
 function factorial: ક્રમગુણિત, ફેક્ટોરિયલ
-function lcm: લઘુત્તમ સામાન્ય અવયવી, લ.સા.અ.
-function gcd: ગુરુત્તમ સામાન્ય અવયવ, ગુ.સા.અ.
+function-after average: -
 function-after sqrt: નું વર્ગમૂળ, _નું વર્ગમૂળ, વર્ગમૂળ, નો સ્ક્વેર રૂટ
 function-after cbrt: નું ઘનમૂળ, _નું ઘનમૂળ, ઘનમૂળ
 function-after factorial: નું ક્રમગુણિત, ક્રમગુણિત, નો ફેક્ટોરિયલ, ફેક્ટોરિયલ

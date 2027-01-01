@@ -42,12 +42,7 @@ between: -
 and: ve
 until: ile, 'dan, 'den, 'tan, 'ten, _dan, _den, _tan, _ten
 until-after: 'a kadar, 'e kadar, 'ye kadar, 'ya kadar, kadar, _a kadar, _e kadar, _ya kadar, _ye kadar, 'a, 'e, 'ya, 'ye, _a, _e, _ya, _ye, kaldı, var, ne kadar kaldı, ne kadar var
-out-of: -
-share: yüzde kaçı, yüzde kaç eder, yüzde kaç
-share-of: -
-share-after: yüzde kaçı, yüzde kaçıdır, yüzde kaçıdir
-percent-change: yüzde değişim, yüzdelik değişim, yüzde değişimi, yüzde artış, yüzde azalış
-rate: kur, kuru, döviz kuru, güncel kur, fiyatı
+fraction-format: -
 base: taban
 radix 16: onaltılık, on altılık
 radix 2: ikilik
@@ -118,8 +113,7 @@ function sum: toplam
 function min: en küçük, minimum
 function max: en büyük, maksimum
 function factorial: faktöriyel
-function lcm: en küçük ortak kat, ekok
-function gcd: en büyük ortak bölen, ebob
+function-after average: -
 function-after sqrt: karekökü, kare kökü, karekök
 function-after cbrt: küpkökü, küp kökü
 function-after factorial: faktöriyeli, faktöriyel

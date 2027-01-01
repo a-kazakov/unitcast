@@ -43,12 +43,7 @@ between: -
 and: మరియు
 until: నుండి, నుంచి
 until-after: వరకు
-out-of: -
-share: ఎంత శాతం, ఎన్ని శాతం
-share-of: -
-share-after: లో ఎంత శాతం, _లో ఎంత శాతం
-percent-change: శాతం మార్పు, శాతంలో మార్పు
-rate: మారకపు రేటు, మారకం రేటు, రేటు, ధర
+fraction-format: -
 base: ఆధారం
 radix 16: హెక్సాడెసిమల్
 radix 2: ద్విసంఖ్యా, బైనరీ
@@ -141,8 +136,7 @@ function sum: మొత్తం
 function min: కనిష్ఠం, కనిష్టం
 function max: గరిష్ఠం, గరిష్టం
 function factorial: ఫ్యాక్టోరియల్, క్రమగుణితం
-function lcm: కనిష్ఠ సామాన్య గుణిజం, క.సా.గు.
-function gcd: గరిష్ఠ సామాన్య భాజకం, గ.సా.భా.
+function-after average: -
 function-after sqrt: యొక్క వర్గమూలం, యొక్క వర్గ మూలం, వర్గమూలం, వర్గ మూలం
 function-after cbrt: యొక్క ఘనమూలం, యొక్క ఘన మూలం, ఘనమూలం, ఘన మూలం
 function-after factorial: యొక్క ఫ్యాక్టోరియల్, ఫ్యాక్టోరియల్, క్రమగుణితం

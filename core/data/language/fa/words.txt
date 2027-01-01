@@ -42,12 +42,7 @@ between: بین, میان
 and: و
 until: تا
 until-after: -
-out-of: -
-share: چند درصد است, چند درصد, چه درصدی
-share-of: چند درصد از, چه درصدی از
-share-after: -
-percent-change: درصد تغییر, درصد تغییرات, تغییر درصدی, درصد افزایش, درصد کاهش
-rate: نرخ ارز, نرخ, قیمت, نرخ تبدیل, نرخ برابری
+fraction-format: -
 base: مبنای, در مبنای, پایه
 radix 16: شانزده‌شانزدهی, مبنای شانزده, هگزادسیمال, هگز
 radix 2: دودویی, باینری
@@ -124,8 +119,7 @@ function sum: مجموع, جمع
 function min: کمینه, حداقل
 function max: بیشینه, حداکثر
 function factorial: فاکتوریل
-function lcm: کوچکترین مضرب مشترک, ک م م
-function gcd: بزرگترین مقسوم علیه مشترک, ب م م
+function-after average: -
 function-after sqrt: -
 function-after cbrt: -
 function-after factorial: فاکتوریل
