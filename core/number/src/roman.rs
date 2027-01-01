@@ -1,4 +1,6 @@
 //! Canonical subtractive notation, with no overbars or repetitions above three.
+pub const POSSIBLE: std::ops::RangeInclusive<u32> = 1..=3999;
+
 const DIGITS: [(u32, &str); 13] = [
     (1000, "M"),
     (900, "CM"),
@@ -16,7 +18,7 @@ const DIGITS: [(u32, &str); 13] = [
 ];
 
 pub fn encode(mut n: u32) -> Option<String> {
-    if !(1..=3999).contains(&n) {
+    if !POSSIBLE.contains(&n) {
         return None;
     }
     let mut text = String::new();

@@ -1,6 +1,20 @@
 use super::*;
 use unitcast_catalog::{Turning, single_id};
-use unitcast_number::{CheckedDiv, Function, Function::*};
+use unitcast_number::{CheckedDiv, Function, Function::*, ToPrimitive, roman};
+
+fn writable(number: &Fraction, target: &Target) -> bool {
+    match target {
+        Target::Roman(_) => {
+            number.is_integer()
+                && number
+                    .numer()
+                    .to_u32()
+                    .is_some_and(|n| roman::POSSIBLE.contains(&n))
+        }
+        Target::Rational(_) => number.denom().to_u32().is_some_and(|n| n <= 1_000_000),
+        _ => true,
+    }
+}
 
 impl Measure {
     fn multiplicative(&self) -> Calc<()> {
@@ -149,7 +163,9 @@ impl Evaluator<'_> {
                 all.first().ok_or(OutOfDomain)?
             }
             _ => {
-                m.real()?;
+                if !writable(m.real()?, target) {
+                    return Err(OutOfDomain);
+                }
                 return Ok(Measure {
                     dimension: m.dimension,
                     source: Some(target.clone()),

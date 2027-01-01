@@ -86,6 +86,36 @@ fn same(expected: Node, actual: Node) {
 }
 
 #[test]
+fn notation_limits_apply_at_the_conversion_even_inside_a_larger_expression() {
+    let roman = Target::Roman(String::new());
+    let fraction = Target::Rational(String::new());
+    for n in ["1", "3999"] {
+        same(num(n), target(num(n), roman.clone()));
+    }
+    for n in ["-0.000001", "1.5", "1000001"] {
+        same(num(n), target(num(n), fraction.clone()));
+    }
+    let span = Span { start: 4, end: 25 };
+    for mut term in [
+        target(num("0"), roman.clone()),
+        target(num("2.5"), roman.clone()),
+        target(num("4000"), roman),
+        target(op(Divide, num("1"), num("1000001")), fraction),
+    ] {
+        term.span = span;
+        let tree = op(Add, num("2"), term);
+        let error = eval().evaluate(&tree).unwrap_err();
+        assert_eq!(
+            error,
+            EvaluationError {
+                reason: OutOfDomain,
+                span
+            }
+        );
+    }
+}
+
+#[test]
 fn errors_are_local_and_bounded() {
     let mut broken = op(Divide, num("0"), num("0"));
     broken.span = Span { start: 4, end: 9 };
