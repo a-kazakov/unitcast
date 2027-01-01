@@ -27,7 +27,7 @@ licences against [the policy](../core/deny.toml). Update [NOTICE](../NOTICE) wit
 |---|---|
 | `num-bigint`, `num-integer`, `num-rational`, `num-traits` | Exact fractions, powers and decimal rounding |
 | `unicode-normalization` | Match equivalent spellings and combining marks |
-| Jiff 0.2.46 and [jiff-tzdb](https://docs.rs/jiff-tzdb/latest/jiff_tzdb/) 0.1.10 | Calendar calculations, device TZif records and the fallback IANA database |
+| Jiff 1.1.1 and [jiff-tzdb](https://docs.rs/jiff-tzdb/latest/jiff_tzdb/) 1.0.0 | Calendar calculations, device TZif records and the fallback IANA database |
 | `serde_json`, `serde` | Preserve decimal literals in rate tables and stream test queries through the host command |
 | [UniFFI](https://mozilla.github.io/uniffi-rs/latest/) 0.33.0 | One native API for Kotlin and Swift. The generator runs only on the host |
 | `allocation-counter`, `regex`, `syn`, `proc-macro2` | Test allocation growth and check source boundaries with tokens and spans |
@@ -37,7 +37,7 @@ licences against [the policy](../core/deny.toml). Update [NOTICE](../NOTICE) wit
 | Component | Version | Why |
 |---|---|---|
 | Android Gradle Plugin | 9.5.3 | Current stable; 9.6 is a release candidate |
-| Gradle | 9.8.1 | Newest version that Kotlin 2.5.0 fully supports; AGP 9.5 needs 9.6.0 or later. 9.9.4 is newer but outside the range tested by Kotlin |
+| Gradle | 9.9.4 | Current stable. The documentation of Kotlin 2.5.0 lists Gradle up to 9.8.1 as fully supported; newer Gradle is allowed, and our build and tests pass |
 | Kotlin and the Compose compiler | 2.5.0 | Current stable. Its documentation lists AGP up to 9.4.1 as fully supported; newer AGP is allowed, and our build and tests pass |
 | JDK | 21 to run Gradle, 17 as bytecode target | 21 is needed by Robolectric for SDK 36; 17 is what AGP 9 uses |
 | compileSdk, targetSdk, minSdk | 37.2, 37, 26 | Newest stable platform. 26 has `java.time` and adaptive icons without backports |
@@ -47,12 +47,12 @@ licences against [the policy](../core/deny.toml). Update [NOTICE](../NOTICE) wit
 | Lifecycle | 2.11.1 | Current stable |
 | DataStore Preferences | 1.3.0 | Current stable. A list of 1,000 short lines and one of 50 do not need a database |
 | WorkManager | 2.12.0 | Current stable. It starts [on demand](https://developer.android.com/develop/background-work/background-tasks/persistent/configuration/custom-configuration), not with the app |
-| Navigation Event | 1.1.1 | Stable, and the version that Activity 1.13.1 brings; 1.2.0 is newer |
+| Navigation Event | 1.2.0 | Current stable |
 | Coroutines | 1.11.0 | Current stable |
 | JUnit | 6.1.3 in JVM modules, 4.13.2 in `:app` | Robolectric and the Compose test rule still use JUnit 4 |
 | Robolectric, Roborazzi | 4.18.1, 1.84.0 | Current stable; UI and screenshot tests without a device |
 | Android NDK | 29.0.14206865 | Link at API 26 for arm64-v8a, armeabi-v7a, x86_64 and x86 with [16 KB page support](https://developer.android.com/guide/practices/page-sizes) |
-| JNA | 5.18.1 | Loads the generated UniFFI interface on Android and on the host JVM |
+| JNA | 5.19.1 | Loads the generated UniFFI interface on Android and on the host JVM |
 | AndroidX Test Runner | 1.7.0 | Exercises the packaged native library on an emulator |
 | detekt | 2.0.0-alpha.8 | **Alpha.** The stable 1.23.8 predates Kotlin 2.5. This release is built against Kotlin 2.5.0 and AGP 9.5.3. It is a build tool and does not reach the APK |
 | ktlint rules, Compose rules | 2.0.0, 0.7.0 | The versions made for this detekt release |
