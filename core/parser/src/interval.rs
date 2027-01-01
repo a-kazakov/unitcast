@@ -1,6 +1,7 @@
 //! Completing missing clock fields is limited to ranges.
 use crate::{algebra::*, clock::clock, grammar::Reader, search::Result, *};
 use Production::*;
+use jiff::civil::{Date, DateTime};
 use unitcast_number::{ToPrimitive, integer};
 impl Reader<'_> {
     fn as_clock(&self, mut v: Value, other: &Value, start: bool) -> Option<Value> {
@@ -149,6 +150,19 @@ impl Reader<'_> {
             left = self.resolve_time(left)?;
             right = self.tomorrow(right)?
         }
+        // Both weekdays were resolved relative to today. In a range
+        // the end follows the start, even across a change of offset.
+        if left.inferred == Some(Inferred::Week)
+            && right.inferred == Some(Inferred::Week)
+            && let (Some(a), Some(b)) = (local(&left.node.kind), local(&right.node.kind))
+            && b < a
+        {
+            let next = b
+                .date()
+                .checked_add(jiff::Span::new().weeks(1))
+                .map_err(|_| incompatible(span))?;
+            set_date(&mut right.node.kind, next);
+        }
         self.moment_operation(Operator::Subtract, right, left)
     }
     pub fn moment_operation(
@@ -193,7 +207,7 @@ impl Reader<'_> {
             std::mem::swap(&mut left, &mut right)
         }
         let shape = if operator == Operator::Subtract && left.moment() && right.moment() {
-            if left.year_inferred && right.year_inferred {
+            if left.inferred == Some(Inferred::Year) && right.inferred == Some(Inferred::Year) {
                 align_years(&mut right.node.kind, &mut left.node.kind)
                     .ok_or_else(|| incompatible(span))?;
             }
@@ -229,23 +243,28 @@ impl Reader<'_> {
     }
 }
 
+fn local(expr: &Expr) -> Option<DateTime> {
+    match expr {
+        Expr::Date(d) => Some(d.at(0, 0, 0, 0)),
+        Expr::Moment(t, _) => Some(*t),
+        _ => None,
+    }
+}
+
+fn set_date(expr: &mut Expr, date: Date) {
+    match expr {
+        Expr::Date(d) => *d = date,
+        Expr::Moment(t, _) => *t = date.to_datetime(t.time()),
+        _ => {}
+    }
+}
+
 /// Resolve a yearless pair as one interval starting at the next occurrence
 /// of its first day. The interval crosses New Year only if the month and day
 /// require it. At most eight years separate successive leap days.
 fn align_years(start: &mut Expr, end: &mut Expr) -> Option<()> {
-    use jiff::civil::Date;
-    let day = |expr: &Expr| match expr {
-        Expr::Date(d) => Some(*d),
-        Expr::Moment(local_time, _) => Some(local_time.date()),
-        _ => None,
-    };
-    let set = |expr: &mut Expr, date| match expr {
-        Expr::Date(d) => *d = date,
-        Expr::Moment(local_time, _) => *local_time = date.to_datetime(local_time.time()),
-        _ => {}
-    };
-    let a = day(start)?;
-    let b = day(end)?;
+    let a = local(start)?;
+    let b = local(end)?;
     let crosses = (b.month(), b.day()) < (a.month(), a.day());
     for delta in 0..=8 {
         let year = a.year().checked_add(delta)?;
@@ -254,8 +273,8 @@ fn align_years(start: &mut Expr, end: &mut Expr) -> Option<()> {
             Date::new(year, a.month(), a.day()),
             Date::new(other, b.month(), b.day()),
         ) {
-            set(start, from);
-            set(end, to);
+            set_date(start, from);
+            set_date(end, to);
             return Some(());
         }
     }
