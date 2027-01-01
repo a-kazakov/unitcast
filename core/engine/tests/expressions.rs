@@ -143,3 +143,21 @@ fn a_connector_can_belong_to_the_unit_before_it() {
         Some("8 ounce-inches → electronvolts")
     );
 }
+
+#[test]
+fn dropping_a_question_must_still_answer_the_requested_conversion() {
+    let response =
+        engine(&["de"], "en").answer("3714 wie viele Gramm in einer Unze", &request("en"));
+    assert!(response.error.is_some());
+}
+
+#[test]
+fn a_written_number_multiplies_the_count_of_a_named_unit() {
+    let line = engine(&["bs"], "en")
+        .answer("16791 pola sata u sekundama", &request("en"))
+        .parsed;
+    assert_eq!(
+        line.map(|p| p.text).as_deref(),
+        Some("8395.5 hours → seconds")
+    );
+}

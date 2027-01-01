@@ -474,6 +474,10 @@ impl<'a> Reader<'a> {
             if min <= PHRASE && w.alt.multiple && w.alt.has(|p| matches!(p, UnitFirst)) {
                 self.penalty = self.penalty.saturating_sub(300);
             }
+            if min == PRODUCT && left.discount && self.has(|p| matches!(p, Infix(..))) {
+                left = self.remaining_percent(left)?;
+                break;
+            }
             if min <= PHRASE
                 && left.discount
                 && (self.starts_value()
@@ -559,10 +563,11 @@ impl<'a> Reader<'a> {
                 && self
                     .get(1)
                     .is_some_and(|v| v.token.value().is_some() || v.alt.number_word().is_some())
-                && self
-                    .words
-                    .last()
-                    .is_some_and(|t| t.alt.has(|p| matches!(p, DecreaseSuffix | RemainingTenths)))
+                && (2..=3).any(|offset| {
+                    self.get(offset).is_some_and(|t| {
+                        t.alt.has(|p| matches!(p, DecreaseSuffix | RemainingTenths))
+                    })
+                })
             {
                 self.step();
                 let part = self.expression(JOIN)?;
@@ -701,7 +706,9 @@ impl<'a> Reader<'a> {
             {
                 return Err(self.failure(Reason::MissingOperator));
             }
-            if self.has(|p| matches!(p, JoinUnits)) && self.unit_after(1).is_some() {
+            if self.has(|p| matches!(p, JoinUnits))
+                && self.unit_after(1).is_some_and(|s| s.reading.count.is_one())
+            {
                 // A name joined to a number binds to that number before
                 // a separate target. A quotient is still possible when
                 // there is no compatible target.
@@ -808,7 +815,7 @@ impl<'a> Reader<'a> {
                 if w.alt.multiple
                     && !bare_side
                     && !bare_amount
-                    && self.unit().is_some()
+                    && self.unit().is_some_and(|s| s.reading.count.is_one())
                     && self.get(1).is_none_or(|n| n.token.value().is_none())
                 {
                     return Err(self.failure(Reason::Syntax));
@@ -902,8 +909,16 @@ impl<'a> Reader<'a> {
                     && (w.alt.has(|p| matches!(p, LeadingRate))
                         || !self.word().is_some_and(|t| t.alt.multiple))
                 {
-                    let bonus = if (self.word().is_none()
-                        || self.has(|r| matches!(r, Production::Target)))
+                    let single_rate = self.word().is_none()
+                        && self.depth == 1
+                        && self
+                            .words
+                            .first()
+                            .is_some_and(|t| t.token.span.start == left.span().start)
+                        && matches!(left.node.kind, Expr::Quantity(..))
+                        && matches!(rhs.node.kind, Expr::Quantity(..))
+                        && facts.left_rate != facts.right_rate;
+                    let bonus = if (single_rate || self.has(|r| matches!(r, Production::Target)))
                         && (w.alt.has(|r| matches!(r, Lasting | LeadingRate)))
                     {
                         18_000
@@ -1373,7 +1388,8 @@ impl<'a> Reader<'a> {
             return Ok(value);
         }
         if self.operator() == Some(Operator::Subtract)
-            && !self.has(|p| matches!(p, DecreasePrefix | LeadingRate))
+            && !self.has(|p| matches!(p, DecreasePrefix))
+            && (self.at != 0 || !self.has(|p| matches!(p, LeadingRate)))
         {
             self.step();
             return self.expression(UNARY)?.negate(span).map_err(|mut e| {

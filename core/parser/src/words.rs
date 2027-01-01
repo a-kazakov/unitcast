@@ -19,6 +19,7 @@ pub(crate) struct Alternative {
     pub multiple: bool,
     pub correction: bool,
     pub list_member: bool,
+    pub requires_conversion: bool,
     // A number suffix only competes with a unit in its own language.
     pub scale_language: Option<usize>,
     pub languages: BTreeSet<String>,
@@ -582,7 +583,9 @@ impl Parser {
                         {
                             continue;
                         }
-                        if n > 1 && !numbered
+                        let after_digits =
+                            phrases.last().is_some_and(|p| p.token.value().is_some());
+                        if n > 1 && !numbered && !after_digits
                             && self.entries(&folded).any(|(_,s)| !s.reading.count.is_one())
                             && group.last().is_some_and(|t|self.entries(&folded_key(&t.text)).next().is_some())
                             && (1..n).any(|width| group.get(..width).is_some_and(|head|{
@@ -595,6 +598,7 @@ impl Parser {
                         }
                         if n > 1
                             && !numbered
+                            && !after_digits
                             && group.get(1).is_some_and(|t| t.space)
                             && self
                                 .entries(&folded)
@@ -863,11 +867,29 @@ impl Parser {
                 && phrases
                     .get(i.saturating_add(2))
                     .is_none_or(|p| p.token.value().is_none());
-            if (terms.is_empty() && asks_unit || terms.last().is_some_and(|t| t.token.text == "("))
+            if asks_unit
                 && options.iter().any(|o| {
                     o.has(|p| matches!(p, Production::UnitQuestion))
                         && o.has(|p| matches!(p, Production::Target))
                 })
+            {
+                if terms.is_empty() || terms.last().is_some_and(|t| t.token.text == "(") {
+                    options.retain(|o| !o.has(|p| matches!(p, Production::Ignore)));
+                } else {
+                    for o in &mut options {
+                        if o.has(|p| matches!(p, Production::Ignore)) {
+                            o.requires_conversion = true;
+                        }
+                    }
+                }
+            }
+            if options.iter().any(|o| o.unit.is_some())
+                && terms.last().is_some_and(|t| {
+                    t.options
+                        .iter()
+                        .any(|o| o.has(|p| matches!(p, Production::CountQuestion)))
+                })
+                && next.is_some_and(|p| self.joins_units(&folded_key(&p.token.text)))
             {
                 options.retain(|o| !o.has(|p| matches!(p, Production::Ignore)));
             }

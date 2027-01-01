@@ -229,6 +229,7 @@ impl Parser {
             let mut cost = 0i32;
             let mut forced = true;
             let mut skipped = false;
+            let mut question = None;
             for (term, slot) in s.terms.iter().zip(&plan.slots) {
                 let group = slot
                     .groups
@@ -247,6 +248,9 @@ impl Parser {
                     cost = cost.saturating_add(a.cost);
                 }
                 if a.has(|role| matches!(role, Production::Ignore)) {
+                    if a.requires_conversion {
+                        question = Some(term.token.span);
+                    }
                     skipped = true;
                     continue;
                 }
@@ -270,7 +274,19 @@ impl Parser {
                 skipped = false;
             }
             let mut reader = Reader::new(self, q, words);
-            match reader.finish() {
+            let result = reader.finish().and_then(|answer| {
+                if let Some(span) = question
+                    && !matches!(answer.0.kind, Expr::Convert(..))
+                {
+                    Err(ParseError {
+                        span,
+                        reason: Reason::IncompatibleUnits,
+                    })
+                } else {
+                    Ok(answer)
+                }
+            });
+            match result {
                 Ok((tree, penalty, angles, known_dimension)) => {
                     cost = cost.saturating_add(penalty);
                     if !reader.literal_units.is_empty() {

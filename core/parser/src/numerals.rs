@@ -419,7 +419,7 @@ impl Reader<'_> {
                 && self.get(2).is_none_or(|n| {
                     (n.space || n.token.value().is_none())
                         && !matches!(n.token.kind, TokenKind::Exponent(_))
-                        && n.token.text != "^"
+                        && !matches!(n.token.text.as_str(), "^" | ")")
                         && !(n.token.text == "/"
                             && self.get(3).is_some_and(|w| w.token.value().is_some()))
                 })

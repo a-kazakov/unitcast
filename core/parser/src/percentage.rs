@@ -48,6 +48,7 @@ impl Reader<'_> {
             let hundred = Box::new(Node::number(integer(100), span));
             let n = Node::new(Expr::Binary(Operator::Subtract, hundred, amount), span);
             value.node.kind = Expr::Percent(Box::new(n));
+            value.discount = false;
             return Ok(value);
         }
         Err(incompatible(span))
