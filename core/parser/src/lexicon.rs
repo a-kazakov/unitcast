@@ -341,9 +341,7 @@ impl Parser {
                     order.insert(index.min(order.len()), &s.reading);
                 }
             }
-            if let (Some(language), Some(reading)) = (language, order.first()) {
-                primary(language, reading);
-            }
+            let mut best = None;
             for &(i, s, exact, _) in list.iter() {
                 if s.fallback && native.contains(&(&s.reading, s.written_before)) {
                     continue;
@@ -356,7 +354,14 @@ impl Parser {
                     * if exact { 1. } else { 0.5 }
                     * if s.unlikely { 0.25 } else { 1. };
                 let uses = q.uses(&Reading::Unit(s.reading.clone()));
-                results.push((i, score(rank, uses) * hints, score(rank, 0.) * hints));
+                let weighted = score(rank, uses) * hints;
+                if best.is_none_or(|(value, _)| weighted > value) {
+                    best = Some((weighted, &s.reading));
+                }
+                results.push((i, weighted, score(rank, 0.) * hints));
+            }
+            if let (Some(language), Some((_, reading))) = (language, best) {
+                primary(language, reading);
             }
         }
         results.sort_by(|a, b| b.1.total_cmp(&a.1));

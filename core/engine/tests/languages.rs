@@ -962,4 +962,7 @@ fn a_secondary_unit_choice_teaches_the_unit_without_voting_for_the_language() {
     assert_eq!(later.units, ["nanometer"]);
     let twice = answer(&e, text, &[("nautical-mile", 2)], &[], vec![]);
     assert_eq!(twice.units, ["nautical-mile"]);
+    let switched = answer(&e, text, &[("nautical-mile", 6)], &[], pick(&r, 0));
+    assert_eq!(switched.units, ["nanometer"]);
+    assert!(switched.languages.is_empty());
 }
