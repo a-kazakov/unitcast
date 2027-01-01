@@ -1,0 +1,144 @@
+//! A rule binds language roles to productions. Its binary decisions receive
+//! only grammatical facts, with the identities of the two operands erased.
+
+#[derive(Clone, Debug)]
+pub struct Rule {
+    pub id: &'static str,
+    pub(crate) roles: Vec<(&'static str, Production)>,
+}
+impl Rule {
+    pub fn new(id: &'static str, roles: &[&'static str]) -> Self {
+        Self {
+            id,
+            roles: roles
+                .iter()
+                .map(|name| (*name, Production::Empty))
+                .collect(),
+        }
+    }
+    pub fn bind(mut self, role: &'static str, production: Production) -> Self {
+        self.roles.push((role, production));
+        self
+    }
+    pub fn conversion(self, role: &'static str) -> Self {
+        self.bind(role, Production::Target)
+    }
+}
+
+#[derive(Clone, Copy, Debug)]
+pub enum Production {
+    Empty,
+    Target,
+    AdjacentTarget,
+    TargetList,
+    TargetForm,
+    JoinUnits,
+    UnitFirst,
+    UnitQuestion,
+    ImpliedOne,
+    Infix(u8, u8, fn(&Facts) -> Action),
+    SuffixRelation(fn(&Facts) -> Action),
+    Adjacent(u8, fn(&Facts) -> Action),
+    MixedNumeral,
+    WrittenNumeral,
+    DecimalMark,
+    ShortDigits,
+    PartSuffix,
+    Percentage,
+    LeadingPercentage,
+    DecreasePrefix,
+    DecreaseSuffix,
+    DecreaseMark,
+    IncreaseMark,
+    RemainingTenths,
+    RadixPrefix,
+    RadixLiteral,
+    Epoch,
+    CurrentMoment,
+    RelativeDay,
+    WeekOffset(i8),
+    WeekdayShift(i8),
+    Ordinal,
+    YearMark,
+    ClockHour(i8),
+    HalfClock,
+    ClockPrefix,
+    ClockSuffix,
+    ClockMinute,
+    Meridiem(bool),
+    Night,
+    TimeSeparator,
+    ZeroOffset,
+    ZoneFirst,
+    ZoneLast,
+    RelativePrefix(bool),
+    RelativeSuffix(bool),
+    RangeStart,
+    RangeMiddle,
+    RangeStartSuffix,
+    RangeEndSuffix,
+    RangeEnd,
+    LeadingRate,
+    Ignore,
+}
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Facts {
+    pub left_plain: bool,
+    pub right_plain: bool,
+    pub left_percent: bool,
+    pub right_percent: bool,
+    pub left_part: bool,
+    pub right_part: bool,
+    pub left_moment: bool,
+    pub right_moment: bool,
+    pub left_day: bool,
+    pub right_clock: bool,
+    pub left_rate: bool,
+    pub right_rate: bool,
+    pub left_written: bool,
+    pub right_written: bool,
+    pub cancels: bool,
+    pub reverse_cancels: bool,
+    pub written_cancels: bool,
+    pub numerator: bool,
+    pub denominator: bool,
+    pub exact_above: bool,
+    pub exact_below: bool,
+    pub reverse_numerator: bool,
+    pub same: bool,
+    pub side: bool,
+    pub descending: bool,
+    pub part_available: bool,
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    Skip,
+    Reject,
+    Add,
+    Subtract,
+    ReverseSubtract,
+    Multiply,
+    Divide,
+    ReverseDivide,
+    Decrease,
+    Increase,
+    ReverseDecrease,
+    ReverseIncrease,
+    UnitPrice,
+    Join,
+    Smaller,
+    FractionalPart,
+    EqualSides,
+    Range,
+    CombineMoment,
+    Choose,
+    Modulo,
+}
+pub const CONVERSION: u8 = 1;
+pub const SUM: u8 = 2;
+pub const PRODUCT: u8 = 3;
+pub const PHRASE: u8 = 4;
+pub const UNARY: u8 = 5;
+pub const NEIGHBOUR: u8 = 6;
+pub const JOIN: u8 = 7;
+pub const POWER: u8 = 8;

@@ -1,0 +1,13 @@
+//! Move a moment backwards or forwards by a duration. Without a written moment the reference is supplied by the query.
+use unitcast_parser::{Production::*, *};
+
+pub(super) fn rule() -> Rule {
+    Rule::new("relative", &[])
+        .bind("after", Infix(PHRASE, PHRASE, |_| Action::Add))
+        .bind("before", Infix(PHRASE, PHRASE, |_| Action::ReverseSubtract))
+        .bind("from", Infix(PHRASE, PHRASE, |_| Action::Add))
+        .bind("ago", RelativeSuffix(false))
+        .bind("ago-before", RelativePrefix(false))
+        .bind("ahead-before", RelativePrefix(true))
+        .bind("ahead-after", RelativeSuffix(true))
+}

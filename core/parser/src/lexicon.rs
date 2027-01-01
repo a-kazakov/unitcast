@@ -1,0 +1,344 @@
+//! Phrase indexing and language evidence. All construction is local to a
+//! parser, with no process-wide interning or locale-sensitive lookups.
+use crate::*;
+use std::collections::{BTreeMap, BTreeSet};
+use unitcast_number::finite_decimal;
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ConfigError {
+    DuplicateRule(String),
+    UnknownRole(String),
+    MissingUnit(String),
+    InvalidSpelling(String),
+}
+
+pub struct Parser {
+    pub data: ParserData,
+    pub(crate) defaults: Vec<Production>,
+    pub(crate) dimensions: BTreeSet<Dimension>,
+    pub(crate) words: BTreeMap<String, Vec<Word>>,
+    units: BTreeMap<String, Vec<usize>>,
+    pub(crate) beginnings: BTreeSet<String>,
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct Word {
+    pub lang: Option<usize>,
+    pub exact: Option<String>,
+    pub sense: Sense,
+    pub id: String,
+}
+#[derive(Clone, Debug)]
+pub(crate) enum Sense {
+    Role(Production, Option<i32>),
+    Operator(Operator),
+    Prefix(i32),
+    Suffix(i32),
+    Function(FunctionName),
+    Constant(Constant),
+    Number(NumberWord),
+    Scale(NumberSuffix),
+    Month(i32),
+    Weekday(i32),
+}
+pub(crate) type Weights = BTreeMap<String, f64>;
+
+impl Parser {
+    pub fn new(data: ParserData, rules: Vec<Rule>) -> Result<Self, ConfigError> {
+        let mut known = BTreeSet::new();
+        let mut roles: BTreeMap<_, Vec<_>> = BTreeMap::new();
+        roles.insert("silent", vec![Production::Ignore]);
+        for rule in rules {
+            if !known.insert(rule.id) {
+                return Err(ConfigError::DuplicateRule(rule.id.into()));
+            }
+            for (tag, part) in rule.roles {
+                roles.entry(tag).or_default().push(part)
+            }
+        }
+        if !data.angles.contains(&data.circular) {
+            return Err(ConfigError::MissingUnit(data.circular.clone()));
+        }
+        for id in data.angles.iter().chain([&data.clock]) {
+            if !data.units.contains_key(id) {
+                return Err(ConfigError::MissingUnit(id.clone()));
+            }
+        }
+        let mut units: BTreeMap<String, Vec<usize>> = BTreeMap::new();
+        for (index, spelling) in data.spellings.iter().enumerate() {
+            let factors = &spelling.reading.factors;
+            if factors.is_empty()
+                || factors
+                    .iter()
+                    .any(|(id, power)| *power == 0 || !data.units.contains_key(id))
+            {
+                return Err(ConfigError::InvalidSpelling(spelling.text.clone()));
+            }
+            units
+                .entry(folded_key(&phrase_key(&spelling.text)))
+                .or_default()
+                .push(index);
+        }
+        let dimensions = data.units.values().map(|u| u.dimension.clone()).collect();
+        let mut words: BTreeMap<String, Vec<Word>> = BTreeMap::new();
+        for (index, lang) in data.languages.iter().enumerate() {
+            let mut add = |phrase: &str, sense: Sense, id: String, exact: bool| {
+                let normalized = phrase_key(phrase);
+                words
+                    .entry(folded_key(&normalized))
+                    .or_default()
+                    .push(Word {
+                        lang: Some(index),
+                        exact: exact.then_some(normalized),
+                        sense,
+                        id,
+                    });
+            };
+            for word in &lang.roles {
+                let Some(parts) = roles.get(word.role.as_str()) else {
+                    return Err(ConfigError::UnknownRole(word.role.clone()));
+                };
+                let id = word
+                    .value
+                    .map_or_else(|| word.role.clone(), |n| format!("{} {n}", word.role));
+                for &part in parts {
+                    add(
+                        &word.phrase,
+                        Sense::Role(part, word.value),
+                        id.clone(),
+                        word.case_sensitive,
+                    )
+                }
+            }
+            for op in &lang.operators {
+                add(
+                    &op.phrase,
+                    Sense::Operator(op.operator),
+                    format!("{:?}", op.operator),
+                    false,
+                )
+            }
+            for w in &lang.power_suffixes {
+                add(
+                    &w.phrase,
+                    Sense::Suffix(w.exponent),
+                    format!("{} after", w.exponent),
+                    false,
+                )
+            }
+            for w in &lang.power_prefixes {
+                add(
+                    &w.phrase,
+                    Sense::Prefix(w.exponent),
+                    format!("{} before", w.exponent),
+                    false,
+                )
+            }
+            for f in &lang.functions {
+                add(
+                    &f.phrase,
+                    Sense::Function(f.clone()),
+                    format!("{:?}{}", f.function, if f.after { " after" } else { "" }),
+                    false,
+                )
+            }
+            for n in &lang.number_words {
+                let num = finite_decimal(&n.value).unwrap_or_else(|| n.value.to_string());
+                let id = if n.kind == NumberWordKind::Fraction {
+                    format!("1/{num}")
+                } else {
+                    num
+                };
+                add(&n.text, Sense::Number(n.clone()), id, false)
+            }
+            for n in &lang.number_suffixes {
+                add(
+                    &n.text,
+                    Sense::Scale(n.clone()),
+                    n.factor.to_string(),
+                    false,
+                )
+            }
+            for (name, &month) in &lang.calendar.months {
+                add(name, Sense::Month(month), format!("date {month}"), false)
+            }
+            for (name, &day) in &lang.calendar.weekdays {
+                add(name, Sense::Weekday(day), format!("weekday {day}"), false)
+            }
+        }
+        for f in &data.functions {
+            words
+                .entry(folded_key(&phrase_key(&f.phrase)))
+                .or_default()
+                .push(Word {
+                    lang: None,
+                    exact: None,
+                    sense: Sense::Function(f.clone()),
+                    id: format!("{:?}", f.function),
+                });
+        }
+        for c in &data.constants {
+            words
+                .entry(folded_key(&phrase_key(&c.phrase)))
+                .or_default()
+                .push(Word {
+                    lang: None,
+                    exact: None,
+                    sense: Sense::Constant(c.constant),
+                    id: format!("{:?}", c.constant),
+                });
+        }
+        let beginnings = words
+            .keys()
+            .chain(units.keys())
+            .flat_map(|phrase| {
+                phrase
+                    .match_indices(' ')
+                    .filter_map(|(pos, _)| phrase.get(..pos).map(str::to_owned))
+            })
+            .collect();
+        Ok(Self {
+            data,
+            defaults: roles.remove("").unwrap_or_default(),
+            dimensions,
+            words,
+            units,
+            beginnings,
+        })
+    }
+    pub(crate) fn abbreviation(&self, key: &str) -> bool {
+        let name = format!("{}.", folded_key(key));
+        self.units.contains_key(&name) || self.words.contains_key(&name)
+    }
+    pub(crate) fn function(&self, key: &str) -> Option<&FunctionName> {
+        self.words
+            .get(&folded_key(key))?
+            .iter()
+            .find_map(|entry| match &entry.sense {
+                Sense::Function(name) if !name.after => Some(name),
+                _ => None,
+            })
+    }
+    pub(crate) fn known(&self, key: &str) -> bool {
+        self.units.contains_key(key) || self.words.contains_key(key)
+    }
+    pub(crate) fn language_weights(&self, q: &Query) -> Weights {
+        let mut weights: Weights = self
+            .data
+            .languages
+            .iter()
+            .enumerate()
+            .map(|(index, lang)| {
+                (
+                    lang.code.clone(),
+                    score(
+                        Some(index),
+                        q.languages.get(&lang.code).copied().unwrap_or_default(),
+                    ),
+                )
+            })
+            .collect();
+        let best = weights.values().copied().fold(1., f64::max);
+        for w in weights.values_mut() {
+            *w /= best
+        }
+        weights
+    }
+    pub(crate) fn entries(&self, key: &str) -> impl Iterator<Item = (usize, &UnitSpelling)> {
+        self.units
+            .get(key)
+            .into_iter()
+            .flatten()
+            .filter_map(|&i| Some((i, self.data.spellings.get(i)?)))
+    }
+    pub fn spellings(&self, phrase: &str, q: &Query) -> Vec<&UnitSpelling> {
+        self.ranked(phrase, q, &self.language_weights(q))
+            .into_iter()
+            .filter_map(|(i, _, _)| self.data.spellings.get(i))
+            .collect()
+    }
+    pub(crate) fn ranked(
+        &self,
+        phrase: &str,
+        q: &Query,
+        weights: &Weights,
+    ) -> Vec<(usize, f64, f64)> {
+        let mut known = BTreeMap::<Option<&str>, Vec<_>>::new();
+        let key = folded_key(phrase);
+        for (i, s) in self.entries(&key) {
+            let exact = phrase_key(&s.text) == phrase;
+            if !exact
+                && s.case_sensitive
+                && phrase.chars().count() > 1
+                && (phrase.contains(' ')
+                    || phrase.chars().filter(|c| c.is_alphabetic()).take(2).count() <= 1)
+            {
+                continue;
+            }
+            let reading = Reading::Unit(s.reading.clone());
+            let local = s.regions.contains(&q.locale.region) || q.local.contains(&reading);
+            known
+                .entry(s.language.as_deref())
+                .or_default()
+                .push((i, s, exact, local));
+        }
+        let mut results = Vec::new();
+        for language in
+            std::iter::once(None).chain(self.data.languages.iter().map(|l| Some(l.code.as_str())))
+        {
+            let Some(list) = known.get_mut(&language) else {
+                continue;
+            };
+            list.sort_by_key(|(_, s, exact, _)| (!exact, s.unlikely));
+            let mut order = Vec::new();
+            for (_, s, _, _) in list.iter() {
+                if !order.contains(&&s.reading) {
+                    order.push(&s.reading)
+                }
+            }
+            let shape = |s: &UnitReading| {
+                s.factors
+                    .iter()
+                    .map(|(id, power)| (self.data.units.get(id).map(|u| &u.dimension), *power))
+                    .collect::<Vec<_>>()
+            };
+            for (_, s, _, _) in list.iter().rev().filter(|entry| entry.3) {
+                let measure = shape(&s.reading);
+                if let Some(index) = order.iter().position(|other| shape(other) == measure) {
+                    order.retain(|r| **r != s.reading);
+                    order.insert(index.min(order.len()), &s.reading);
+                }
+            }
+            for &(i, s, exact, _) in list.iter() {
+                let rank = order.iter().position(|r| **r == s.reading);
+                let hints = language
+                    .and_then(|lang| weights.get(lang))
+                    .copied()
+                    .unwrap_or(1.)
+                    * if exact { 1. } else { 0.5 }
+                    * if s.unlikely { 0.25 } else { 1. };
+                let uses = q.uses(&Reading::Unit(s.reading.clone()));
+                results.push((i, score(rank, uses) * hints, score(rank, 0.) * hints));
+            }
+        }
+        results.sort_by(|a, b| b.1.total_cmp(&a.1));
+        let mut seen = BTreeSet::new();
+        results.retain(|(i, _, _)| {
+            self.data
+                .spellings
+                .get(*i)
+                .is_some_and(|s| seen.insert((&s.reading, s.written_before)))
+        });
+        results
+    }
+}
+
+impl Query {
+    pub(crate) fn uses(&self, reading: &Reading) -> f64 {
+        if self.seen.iter().any(|choice| &choice.reading == reading) {
+            1_000_000.
+        } else {
+            self.preferred.get(reading).copied().unwrap_or_default()
+        }
+    }
+}
