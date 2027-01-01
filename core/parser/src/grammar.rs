@@ -711,7 +711,7 @@ impl<'a> Reader<'a> {
                 }
                 // A conversion normally concludes the expression. When
                 // arithmetic follows, favour a reading as a compound unit.
-                if matches!(left.node.kind, Expr::Convert(..)) {
+                if !left.grouped && matches!(left.node.kind, Expr::Convert(..)) {
                     self.penalty = self.penalty.saturating_add(15_000);
                 }
                 // A final zero factor can be followed by a marked
@@ -898,7 +898,8 @@ impl<'a> Reader<'a> {
                         && self.divides(w.token))
                     && self.unit().is_some()
                     && self.get(1).is_none_or(|n| {
-                        n.alt.has(|p| matches!(p, Production::Target))
+                        n.token.text == ")"
+                            || n.alt.has(|p| matches!(p, Production::Target))
                             || n.space
                                 && self.default(|r| matches!(r, AdjacentTarget))
                                 && self.unit_after(1).is_some()
@@ -1018,19 +1019,19 @@ impl<'a> Reader<'a> {
                     && (w.alt.has(|p| matches!(p, LeadingRate))
                         || !self.word().is_some_and(|t| t.alt.multiple))
                 {
-                    let single_rate = (self.word().is_none()
-                        || self.target_start(false) && self.get(1).is_none())
-                        && self.depth == 1
+                    let single_rate = (self.word().is_none() || self.is(")")
+                        || self.target_start(false) && self.get(1).is_none_or(|w| w.token.text == ")"))
+                        && min == CONVERSION
                         && self
                             .words
-                            .first()
+                            .get(start)
                             .is_some_and(|t| t.token.span.start == left.span().start)
                         && matches!(left.node.kind, Expr::Quantity(..))
                         && matches!(rhs.node.kind, Expr::Quantity(..))
                         && facts.left_rate != facts.right_rate
                         // An ambiguous denominator can instead convert
                         // the numerator of the quotient already read.
-                        && !self.words.iter().skip(right_start).any(|term| {
+                        && !self.words.get(right_start..self.at).unwrap_or_default().iter().any(|term| {
                             term.alt.multiple && term.alt.has(|r| matches!(r, JoinUnits))
                         });
                     let bonus = if (single_rate || self.has(|r| matches!(r, Production::Target)))

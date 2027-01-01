@@ -644,7 +644,10 @@ impl Reader<'_> {
                 if let Some((shape, factors)) = self.crossed(&l, &r, operator == Operator::Divide) {
                     crossed = Some(factors);
                     shape
-                } else if l.kind() == Kind::Angle && r.plain() {
+                } else if r.plain()
+                    && (l.kind() == Kind::Angle || l.kind() == Kind::Quantity && r.units.is_empty())
+                {
+                    // Scaling a written quotient cannot cancel its units.
                     l.shape.clone()
                 } else if r.kind() == Kind::Angle && l.plain() && operator == Operator::Multiply {
                     r.shape.clone()
