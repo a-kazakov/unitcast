@@ -97,3 +97,22 @@ fn spoon_sizes_follow_the_language_and_can_be_changed_in_the_menu() {
         "45"
     );
 }
+
+#[test]
+fn arabic_feddans_are_distinct_from_acres() {
+    let e = engine(&["ar"], "ar");
+    let r = request("ar");
+    for (text, unit, number) in [
+        ("5 أفدنة", "feddan", None),
+        ("5 أفدنة → m²", "feddan", Some("21,000")),
+        ("1 فدان → m²", "feddan", Some("4,200")),
+        ("1 فدان إنجليزي → m²", "acre", Some("4,046.86")),
+    ] {
+        let result = e.answer(text, &r);
+        assert_eq!(result.error, None, "{text}");
+        assert_eq!(result.units[0], unit, "{text}");
+        if let Some(expected) = number {
+            assert_eq!(result.answers[0].number, expected, "{text}");
+        }
+    }
+}

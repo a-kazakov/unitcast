@@ -123,6 +123,8 @@ koku|L^3|100*sho|-
 sho|L^3|2401/1331000|-
 # --- area
 acre|L^2|4046.8564224|-
+# Egyptian agricultural measure, https://faolex.fao.org/docs/pdf/egy141040E.pdf#page=19
+feddan|L^2|4200|-
 hectare|L^2|10000|-
 square-decameter|L^2|100|-
 decare|L^2|1000|-

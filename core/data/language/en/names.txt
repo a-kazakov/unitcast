@@ -139,6 +139,7 @@ koku|koku||
 sho|sho||
 # --- area
 acre|one=acre;acres||
+feddan|one=feddan;feddans||
 hectare|one=hectare;hectares|ha|ha
 rood|one=rood;roods||
 barn|one=barn;barns||
