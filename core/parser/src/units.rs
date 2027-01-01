@@ -10,6 +10,26 @@ impl<'a> Reader<'a> {
     pub fn unit(&self) -> Option<&'a UnitSpelling> {
         self.parser.data.spellings.get(self.word()?.alt.unit?)
     }
+    /// A unit with its possible power, excluding signs that introduce a following amount.
+    pub fn unit_after(&self, offset: usize) -> Option<&'a UnitSpelling> {
+        let first = self.get(offset)?;
+        let index = if first.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_))) {
+            offset.saturating_add(1)
+        } else {
+            offset
+        };
+        let entry = self.parser.data.spellings.get(self.get(index)?.alt.unit?)?;
+        if !entry.written_after
+            || entry.written_before
+                && self
+                    .get(index.saturating_add(1))
+                    .is_some_and(|n| n.token.value().is_some())
+        {
+            None
+        } else {
+            Some(entry)
+        }
+    }
     pub fn unit_start(&self) -> bool {
         self.unit()
             .is_some_and(|s| s.written_after && !self.has(|p| matches!(p, TargetForm)))
@@ -95,9 +115,17 @@ impl<'a> Reader<'a> {
             } else if let Some(n) = self.exponent() {
                 power = n;
                 self.step()
-            } else if self.word().is_some_and(|w| !w.space)
-                && matches!(self.small_integer(), Some(2 | 3))
-                && self.get(1).is_none_or(|n| n.alt.unit.is_none())
+            } else if self
+                .words
+                .get(self.at.saturating_sub(1))
+                .is_some_and(|w| w.token.kind == TokenKind::Word)
+                && self
+                    .word()
+                    .is_some_and(|w| !w.space && w.token.text.len() == 1)
+                && matches!(self.small_integer(), Some(2..=9))
+                && self
+                    .get(1)
+                    .is_none_or(|n| n.space || n.token.kind != TokenKind::Word)
             {
                 power = self.small_integer().unwrap_or(1);
                 self.step();
@@ -123,8 +151,7 @@ impl<'a> Reader<'a> {
                 break;
             }
             let Some(next) = self.get(1) else { break };
-            if slash && next.token.text == "(" && self.get(2).is_some_and(|w| w.alt.unit.is_some())
-            {
+            if slash && next.token.text == "(" && self.unit_after(2).is_some() {
                 self.step();
                 self.step();
                 if self.depth >= 40 {
@@ -155,18 +182,7 @@ impl<'a> Reader<'a> {
                 amount = Some(n.to_integer());
                 self.step();
             } else {
-                let Some(other) = next
-                    .alt
-                    .unit
-                    .and_then(|i| self.parser.data.spellings.get(i))
-                else {
-                    break;
-                };
-                if !other.written_after
-                    || !other.reading.count.is_one()
-                    || other.written_before
-                        && self.get(2).is_some_and(|w| w.token.value().is_some())
-                {
+                if self.unit_after(1).is_none_or(|u| !u.reading.count.is_one()) {
                     break;
                 }
             }

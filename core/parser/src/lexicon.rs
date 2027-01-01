@@ -174,7 +174,7 @@ impl Parser {
                     &n.text,
                     Sense::Scale(n.clone()),
                     n.factor.to_string(),
-                    n.text.chars().count() == 1,
+                    false,
                 )
             }
             for (name, &month) in &lang.calendar.months {

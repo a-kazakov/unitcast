@@ -331,14 +331,16 @@ impl Reader<'_> {
         }) {
             let next = self
                 .get(1)
-                .and_then(|n| n.alt.unit)
-                .and_then(|i| self.parser.data.spellings.get(i))
-                .is_some_and(|unit| {
+                .filter(|n| {
                     !self
                         .parser
-                        .entries(&folded_key(&suffix.text))
-                        .any(|(_, old)| old.reading == unit.reading)
-                });
+                        .words
+                        .get(&folded_key(&n.token.text))
+                        .is_some_and(|s| s.iter().any(|w| matches!(w.sense, Sense::Role(..))))
+                })
+                .and_then(|n| n.alt.unit)
+                .and_then(|i| self.parser.data.spellings.get(i))
+                .is_some_and(|unit| unit.written_after);
             let prefix = self
                 .at
                 .checked_sub(2)
@@ -349,8 +351,37 @@ impl Reader<'_> {
                         .and_then(|i| self.parser.data.spellings.get(i))
                         .is_some_and(|u| u.written_before)
                 });
-            if suffix.stands_alone || next || prefix {
-                if self.word().is_some_and(|w| w.space)
+            let alone = suffix.stands_alone && self.is(&suffix.text);
+            let conversion = next
+                && !prefix
+                && self
+                    .get(1)
+                    .and_then(|w| w.alt.unit)
+                    .and_then(|i| self.parser.data.spellings.get(i))
+                    .is_some_and(|unit| {
+                        let dims = |u: &UnitSpelling| {
+                            u.reading
+                                .factors
+                                .iter()
+                                .map(|(key, n)| {
+                                    (self.parser.data.units.get(key).map(|e| &e.dimension), *n)
+                                })
+                                .collect::<Vec<_>>()
+                        };
+                        self.get(2)
+                            .is_none_or(|n| n.space || n.token.value().is_none())
+                            && self
+                                .parser
+                                .entries(&folded_key(&suffix.text))
+                                .any(|(_, old)| {
+                                    !old.part
+                                        && (!alone || old.reading != unit.reading)
+                                        && dims(old) == dims(unit)
+                                })
+                    });
+            if (alone || next || prefix) && !conversion {
+                if !prefix
+                    && (!alone || self.word().is_some_and(|w| w.space))
                     && self
                         .parser
                         .entries(&folded_key(&suffix.text))

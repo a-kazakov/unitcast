@@ -264,7 +264,7 @@ impl<'a> Reader<'a> {
                 let end = self.has(|r| matches!(r, RangeEnd));
                 let mark = self.span();
                 self.step();
-                let right = self.expression(SUM)?;
+                let right = self.expression(if left.moment() { JOIN } else { SUM })?;
                 if paired && left.kind() != right.kind() {
                     return Err(error(Reason::Syntax, mark));
                 }
@@ -305,6 +305,7 @@ impl<'a> Reader<'a> {
                 self.step();
                 if operator == Operator::Divide
                     && self.unit_start()
+                    && self.unit_after(0).is_some()
                     && self.unit().is_none_or(|u| {
                         u.reading.count.is_one() || !self.default(|p| matches!(p, AdjacentTarget))
                     })
@@ -313,10 +314,7 @@ impl<'a> Reader<'a> {
                     left = self.per_unit(left, units.list)?;
                     continue;
                 }
-                if operator == Operator::Divide
-                    && self.is("(")
-                    && self.get(1).is_some_and(|w| w.alt.unit.is_some())
-                {
+                if operator == Operator::Divide && self.is("(") && self.unit_after(1).is_some() {
                     self.step();
                     let units = self.read_units(false, false)?;
                     if !self.take(")") {
@@ -354,9 +352,7 @@ impl<'a> Reader<'a> {
             {
                 return Err(self.failure(Reason::MissingOperator));
             }
-            if self.has(|p| matches!(p, JoinUnits))
-                && self.get(1).is_some_and(|w| w.alt.unit.is_some())
-            {
+            if self.has(|p| matches!(p, JoinUnits)) && self.unit_after(1).is_some() {
                 if min > PRODUCT {
                     break;
                 }
@@ -387,6 +383,9 @@ impl<'a> Reader<'a> {
             });
             if let Some((level, right, apply)) = operation {
                 if level < min
+                    && !(min == PHRASE
+                        && left.kind() == Kind::Date
+                        && w.alt.has(|r| matches!(r, LeadingRate)))
                     || level == PRODUCT
                         && !left.moment()
                         && self.pending_sum.as_ref() == Some(&left.shape.dim)
@@ -395,16 +394,23 @@ impl<'a> Reader<'a> {
                     break;
                 }
                 self.step();
+                let bare_side = w.alt.multiple
+                    && w.alt.has(|r| matches!(r, Sides))
+                    && left.plain()
+                    && self.unit().is_some()
+                    && self.get(1).is_none();
                 if w.alt.multiple
+                    && !bare_side
                     && self.unit().is_some()
                     && self.get(1).is_none_or(|n| n.token.value().is_none())
                 {
                     return Err(self.failure(Reason::Syntax));
                 }
-                let mut rhs = if w.alt.has(|r| matches!(r, Lasting))
-                    && self.unit().is_some()
-                    && self.get(1).is_none()
-                    && left.shape.rate()
+                let mut rhs = if bare_side
+                    || w.alt.has(|r| matches!(r, Lasting))
+                        && self.unit().is_some()
+                        && self.get(1).is_none()
+                        && left.shape.rate()
                 {
                     self.implied_one()?
                 } else {
@@ -661,13 +667,15 @@ impl<'a> Reader<'a> {
             .word()
             .ok_or_else(|| self.failure(Reason::Incomplete))?;
         let span = word.token.span;
-        if self.take("-") {
+        if self.operator() == Some(Operator::Subtract) {
+            self.step();
             return self.expression(UNARY)?.negate(span).map_err(|mut e| {
                 e.span = e.span.union(self.previous());
                 e
             });
         }
-        if self.take("+") {
+        if self.operator() == Some(Operator::Add) {
+            self.step();
             return self.expression(UNARY);
         }
         if self.has(|r| matches!(r, DecreasePrefix)) {
@@ -781,7 +789,10 @@ impl<'a> Reader<'a> {
             return Err(self.failure(Reason::Syntax));
         };
         let mut implicit = !grouped
-            && (matches!(value.node.kind, Expr::Number(..) | Expr::Constant(_))
+            && (matches!(
+                word.token.kind,
+                TokenKind::Fraction(..) | TokenKind::Number(_)
+            ) || matches!(value.node.kind, Expr::Number(..) | Expr::Constant(_))
                 || matches!(value.node.kind, Expr::Call(..))
                     && !word.token.text.chars().any(char::is_alphanumeric));
         value = self.postfix(value)?;
@@ -818,8 +829,7 @@ impl<'a> Reader<'a> {
                             .is_none_or(|(_, digits)| digits.len() == 2)
                     });
             if (self.is("/") || self.has(|r| matches!(r, JoinUnits)))
-                && self.get(1).is_some_and(|w| w.alt.unit.is_some())
-                && !self.get(2).is_some_and(|w| w.token.value().is_some())
+                && self.unit_after(1).is_some()
             {
                 self.step();
                 let list = self.read_units(false, true)?.list;

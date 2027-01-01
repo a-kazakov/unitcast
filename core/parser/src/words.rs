@@ -1,5 +1,4 @@
 //! Prepare a bounded list of lexical alternatives before looking at dimensions.
-use unitcast_number::One;
 use crate::{
     lexicon::{Sense, Weights, Word},
     tokens::key,
@@ -60,14 +59,46 @@ impl Parser {
             let mut token = first.clone();
             let mut length = 1;
             let mut zones = Vec::new();
-            if matches!(first.kind, TokenKind::Word | TokenKind::Sign) {
+            let numbered = first.value().is_some()
+                && phrases
+                    .iter()
+                    .rev()
+                    .take(2)
+                    .find(|p: &&Phrase| p.token.text != "(")
+                    .is_some_and(|p| {
+                        p.token.text == "/"
+                            || self
+                                .words
+                                .get(&folded_key(&p.token.text))
+                                .is_some_and(|words| {
+                                    words.iter().any(|w| {
+                                        matches!(w.sense, Sense::Role(Production::JoinUnits, _))
+                                    })
+                                })
+                    });
+            let calendar = first.value().is_some()
+                && rest
+                    .get(1)
+                    .is_some_and(|t| t.kind == TokenKind::Word && !t.space);
+            if numbered || calendar || matches!(first.kind, TokenKind::Word | TokenKind::Sign) {
                 for n in (1..=rest.len().min(9)).rev() {
                     let Some(group) = rest.get(..n) else { continue };
                     if n > 1 && short {
                         continue;
                     }
-                    let text = key(group);
+                    let mut text = key(group);
+                    if numbered && q.locale.decimal_separator != '.' {
+                        text = text.replace(q.locale.decimal_separator, ".")
+                    }
                     let folded = folded_key(&text);
+                    if calendar
+                        && !numbered
+                        && !self.words.get(&folded).is_some_and(|words| {
+                            words.iter().any(|w| matches!(w.sense, Sense::Month(_)))
+                        })
+                    {
+                        continue;
+                    }
                     let known = self.known(&folded);
                     let possible_zone =
                         (first.kind == TokenKind::Word || first.text == "'" || first.text == "’")
@@ -81,7 +112,9 @@ impl Parser {
                         if n > 1
                             && found.is_empty()
                             && group.get(1).is_some_and(|w| w.space)
-                            && !phrases.is_empty()
+                            && phrases
+                                .last()
+                                .is_some_and(|p| p.token.value().is_none() || rest.get(n).is_some())
                             && self.words.get(&folded_key(&first.text)).is_some_and(|w| {
                                 w.iter()
                                     .any(|x| matches!(x.sense, Sense::Role(Production::Target, _)))
@@ -123,6 +156,9 @@ impl Parser {
                             })
                         {
                             continue;
+                        }
+                        if numbered || calendar {
+                            token.kind = TokenKind::Word;
                         }
                         token.text = text;
                         if let Some(last) = group.last() {
@@ -186,11 +222,6 @@ impl Parser {
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             let next = phrases.get(i.saturating_add(1));
             for option in &mut options {
-                if let Some(spelling) = option.unit.and_then(|i| self.data.spellings.get(i))
-                    && !spelling.reading.count.is_one()
-                {
-                    option.cost = option.cost.saturating_sub(500);
-                }
                 if option.uses.iter().any(|s| matches!(s, Sense::Function(_)))
                     && next.is_some_and(|p| p.token.text == "(")
                 {
@@ -409,9 +440,9 @@ impl Parser {
                 for senses in groups {
                     let cost = if senses
                         .iter()
-                        .any(|s| matches!(s, Sense::Role(Production::Target, _)))
+                        .any(|s| matches!(s, Sense::Role(Production::JoinUnits, _)))
                     {
-                        -30
+                        100
                     } else {
                         0
                     };
