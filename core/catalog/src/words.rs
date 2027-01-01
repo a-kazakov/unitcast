@@ -328,12 +328,30 @@ pub struct Vocabulary {
 
 impl Catalog {
     pub fn parser_data(&self, codes: &[String], shown: &str) -> Result<ParserData> {
+        self.parser_data_for(codes, shown, None)
+    }
+
+    /// A caller that renders editable names already has one active language.
+    /// Reuse its tables while generating the parser's spelling index.
+    pub fn parser_data_for(
+        &self,
+        codes: &[String],
+        shown: &str,
+        loaded: Option<&Language>,
+    ) -> Result<ParserData> {
         let shared = Shared::load()?;
         let mut languages = vec![];
         let mut spellings = vec![];
         for code in codes {
             let files = language_files(code)?;
-            let language = Language::new(self, files)?;
+            let prepared;
+            let language = match loaded.filter(|l| l.code == code) {
+                Some(existing) => existing,
+                None => {
+                    prepared = Language::new(self, files)?;
+                    &prepared
+                }
+            };
             languages.push(files.grammar(&shared)?);
             spellings.extend(language.spellings(self)?);
         }

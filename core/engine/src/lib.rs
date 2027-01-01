@@ -17,12 +17,16 @@ pub struct Engine {
     catalog: Catalog,
     parser: Parser,
     shown: Language,
-    typed: Language,
+    typed_fallback: Option<Box<Language>>,
     words: buttons::ButtonWords,
     families: Families,
 }
 
 impl Engine {
+    fn typed(&self) -> &Language {
+        self.typed_fallback.as_deref().unwrap_or(&self.shown)
+    }
+
     pub fn new(active: Vec<String>, shown: &str) -> Result<Self, Reason> {
         std::panic::catch_unwind(|| Self::load(active, shown)).map_err(|_| Reason::Internal)?
     }
@@ -39,24 +43,25 @@ impl Engine {
             first
         };
         let catalog = Catalog::load().map_err(|_| Reason::Internal)?;
-        let typed = catalog
-            .language(if active.iter().any(|s| s == shown) {
-                shown
-            } else {
-                first
-            })
-            .map_err(|_| Reason::Internal)?;
-        let data = catalog
-            .parser_data(&active, shown)
-            .map_err(|_| Reason::Internal)?;
-        let words = buttons::ButtonWords::new(&catalog, &typed, shown, &data.spellings);
-        let parser = Parser::new(data, unitcast_rules::rules()).map_err(|_| Reason::Internal)?;
         let shown = catalog.language(shown).map_err(|_| Reason::Internal)?;
+        let typed_fallback = if active.iter().any(|s| s == shown.code) {
+            None
+        } else {
+            Some(Box::new(
+                catalog.language(first).map_err(|_| Reason::Internal)?,
+            ))
+        };
+        let typed = typed_fallback.as_deref().unwrap_or(&shown);
+        let data = catalog
+            .parser_data_for(&active, shown.code, Some(typed))
+            .map_err(|_| Reason::Internal)?;
+        let words = buttons::ButtonWords::new(&catalog, typed, shown.code, &data.spellings);
+        let parser = Parser::new(data, unitcast_rules::rules()).map_err(|_| Reason::Internal)?;
         let families = Families::load(&catalog).ok_or(Reason::Internal)?;
         Ok(Self {
             catalog,
             parser,
-            typed,
+            typed_fallback,
             words,
             shown,
             families,
@@ -67,10 +72,10 @@ mod buttons;
 mod forms;
 mod menus;
 mod moments;
+mod names;
 mod render;
 mod session;
 mod targets;
-mod names;
 
 #[cfg(test)]
 #[path = "../tests/support/habits.rs"]

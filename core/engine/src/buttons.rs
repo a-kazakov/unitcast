@@ -203,11 +203,11 @@ impl Engine {
         unit: &[Factor],
         mut understood: impl FnMut(&str) -> bool,
     ) -> Option<UnitWord> {
-        let symbol = self.unit_text(&self.typed, unit, UnitPlace::After(None), true);
+        let symbol = self.unit_text(self.typed(), unit, UnitPlace::After(None), true);
         let mut seen = BTreeSet::new();
         let text = std::iter::once(symbol)
             .chain(std::iter::once_with(|| {
-                self.unit_text(&self.typed, unit, UnitPlace::After(None), false)
+                self.unit_text(self.typed(), unit, UnitPlace::After(None), false)
             }))
             .chain(std::iter::once_with(|| self.spellings(unit)).flatten())
             .find(|s| seen.insert(s.clone()) && understood(s))?;
