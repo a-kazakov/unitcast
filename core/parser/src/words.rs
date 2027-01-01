@@ -16,6 +16,7 @@ pub(crate) struct Alternative {
     pub reading: Option<Reading>,
     pub cost: i32,
     pub shifted: bool,
+    pub splits_power: bool,
     pub multiple: bool,
     pub list_member: bool,
     pub weaker_word: bool,
@@ -1259,19 +1260,23 @@ impl Parser {
                         .any(|s| matches!(s, Sense::Operator(Operator::Add | Operator::Subtract)))
                 });
             }
-            // A symbol with an attached exponent is a unit, even if a
-            // language also uses the letter as a word for subtraction.
-            if phrase.token.text.chars().count() == 1
-                && options.iter().any(|a| a.unit.is_some())
+            // Prefer a written power over splitting it at an operator or
+            // connector, while keeping both readings available to pick.
+            // A digit after a numeric scale can be part of the number.
+            if options.len() > 1
                 && next.is_some_and(|p| {
-                    !p.token.space && matches!(p.token.text.as_bytes(), [b'2'..=b'9'])
+                    phrase.token.takes_power(
+                        &p.token,
+                        phrases.get(i.saturating_add(2)).map(|word| &word.token),
+                    )
                 })
+                && options.iter().any(|a| a.unit.is_some())
             {
-                options.retain(|a| {
-                    !a.uses
-                        .iter()
-                        .any(|s| matches!(s, Sense::Operator(Operator::Subtract)))
-                });
+                for option in &mut options {
+                    option.splits_power = option.unit.is_none()
+                        && (option.has(|r| matches!(r, Production::Target))
+                            || option.uses.iter().any(|s| matches!(s, Sense::Operator(_))));
+                }
             }
             let attached_constant = before
                 && !phrase.token.space

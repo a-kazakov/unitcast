@@ -206,17 +206,9 @@ impl<'a> Reader<'a> {
             } else if let Some(n) = self.exponent() {
                 power = n;
                 self.step()
-            } else if self
-                .words
-                .get(self.at.saturating_sub(1))
-                .is_some_and(|w| w.token.kind == TokenKind::Word)
-                && self
-                    .word()
-                    .is_some_and(|w| !w.space && w.token.text.len() == 1)
-                && matches!(self.small_integer(), Some(2..=9))
-                && self
-                    .get(1)
-                    .is_none_or(|n| n.space || n.token.kind != TokenKind::Word)
+            } else if let Some(name) = self.words.get(self.at.saturating_sub(1))
+                && let Some(digit) = self.token()
+                && name.token.takes_power(digit, self.get(1).map(|w| w.token))
             {
                 power = self.small_integer().unwrap_or(1);
                 self.step();

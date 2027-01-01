@@ -44,7 +44,7 @@ A meaning that is no unit (a number, `in`) has the first place of its language. 
 
 For competing meanings the parser adds 100 to the cost of a reading for each halving of its score relative to the best one. A unit scoring at most a fifth of the best score without history usually gets an extra 4,000 per halving relative to that baseline. A user's preference can therefore promote a rare unit without making other units rare.
 
-The parser searches for a complete reading with the lowest total cost. Menus offer distinct, compatible readings. A target with several meanings gives an answer for each. If several of its words are open, as in `years+months`, the alternatives change one word at a time.
+An attached power such as `in2` takes precedence over splitting off an operator or conversion word. An explicit choice can override it. A digit that starts another quantity in a sequence such as `1h30m` stays with that quantity. Among equally complete spellings the parser chooses the reading with the lowest total cost. Menus offer distinct, compatible readings. A target with several meanings gives an answer for each. If several of its words are open, as in `years+months`, the alternatives change one word at a time.
 
 ## 4. Which units answer, and in which order
 

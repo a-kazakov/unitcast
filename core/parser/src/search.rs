@@ -358,7 +358,7 @@ impl Parser {
 
     fn search(&self, q: &Query, s: &Sentence, large: ParseError) -> Result<Parsed> {
         let plan = Plan::new(self, s, q);
-        let mut best: Option<(i32, Parsed)> = None;
+        let mut best: Option<((usize, i32), Parsed)> = None;
         let mut menus = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut simple = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut meanings = BTreeMap::<(Span, Reading), (i32, Rc<Node>)>::new();
@@ -369,6 +369,7 @@ impl Parser {
             let mut words = Vec::with_capacity(s.terms.len());
             let mut choices = Vec::new();
             let mut languages = BTreeSet::new();
+            let mut split_powers = 0usize;
             let mut cost = 0i32;
             let mut forced = true;
             let mut skipped = false;
@@ -380,6 +381,9 @@ impl Parser {
                     .ok_or(large)?;
                 let index = *group.first().ok_or(large)?;
                 let a = term.options.get(index).ok_or(large)?;
+                if a.splits_power {
+                    split_powers = split_powers.saturating_add(1);
+                }
                 if let Some(chosen) = slot.pick {
                     forced &= chosen == index
                         || a.reading.is_some()
@@ -481,7 +485,8 @@ impl Parser {
                             .filter_map(|&i| term.options.get(i)?.reading.clone());
                         menus.entry(term.token.span).or_default().extend(readings);
                     }
-                    if forced && best.as_ref().is_none_or(|(prior, _)| cost < *prior) {
+                    let rank = (split_powers, cost);
+                    if forced && best.as_ref().is_none_or(|(prior, _)| rank < *prior) {
                         let mut ambiguous_words = Vec::new();
                         for (term, reading, _) in choices {
                             // A leading relative date can also name a rate
@@ -512,7 +517,7 @@ impl Parser {
                             }
                         }
                         best = Some((
-                            cost,
+                            rank,
                             Parsed {
                                 tree,
                                 ambiguous_words,

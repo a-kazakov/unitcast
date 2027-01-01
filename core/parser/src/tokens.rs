@@ -102,6 +102,15 @@ impl TokenKind {
     }
 }
 impl Token {
+    /// A single digit appended to a name is its power unless the
+    /// digit starts the next quantity in a compact sequence.
+    pub(crate) fn takes_power(&self, digit: &Self, next: Option<&Self>) -> bool {
+        self.kind == TokenKind::Word
+            && self.span.end == digit.span.start
+            && matches!(digit.text.as_bytes(), [b'2'..=b'9'])
+            && next.is_none_or(|n| n.space || n.kind != TokenKind::Word)
+    }
+
     pub fn value(&self) -> Option<&Fraction> {
         match &self.kind {
             TokenKind::Number(n) | TokenKind::Index(n) => Some(n),
