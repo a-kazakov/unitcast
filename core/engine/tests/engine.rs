@@ -927,3 +927,23 @@ fn an_open_group_is_unfinished_even_when_its_operands_do_not_yet_match() {
         );
     }
 }
+
+#[test]
+fn a_pending_operator_requires_a_valid_prefix() {
+    let e = Reader::new();
+    for (text, reason, word) in [
+        ("at 5", Reason::Syntax, "at"),
+        ("at 5 kg", Reason::Syntax, "kg"),
+        ("in 2 *", Reason::Syntax, "in"),
+        ("in 2 hours +", Reason::Incomplete, "+"),
+        ("in 2 days /", Reason::Syntax, "in"),
+        ("1 sin", Reason::Incomplete, "sin"),
+        ("3 kg sin", Reason::MissingOperator, "sin"),
+        ("1 kcal 2 ^", Reason::MissingOperator, "2"),
+        ("sin(1) + cos", Reason::Incomplete, "cos"),
+    ] {
+        let issue = e.engine.answer(text, &e.r).error.unwrap();
+        assert_eq!(issue.reason, reason, "{text}");
+        assert_eq!(issue.span.text(text), Some(word), "{text}");
+    }
+}

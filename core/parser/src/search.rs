@@ -896,6 +896,26 @@ impl Diagnosis {
         {
             error.reason = Syntax;
         }
+        // A relative phrase needs a duration before an operator
+        // can extend it. A slash still belongs to the written unit.
+        if error.reason == Incomplete
+            && let [first, .., last] = reader.words.as_slice()
+            && first
+                .alt
+                .has(|p| matches!(p, Production::RelativePrefix(_)))
+            && (last.token.text == "/"
+                || !reader.words.iter().any(|word| {
+                    word.alt
+                        .unit
+                        .and_then(|id| reader.parser.data.spellings.get(id))
+                        .is_some_and(|spelling| reader.starts_with_duration(spelling))
+                }))
+        {
+            error = ParseError {
+                reason: Syntax,
+                span: first.token.span,
+            };
+        }
         // A clock followed by an interval endpoint or a destination
         // is complete even when it gives an impossible time of day.
         if error.reason == InvalidNumber

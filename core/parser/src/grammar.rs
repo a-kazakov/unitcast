@@ -437,6 +437,34 @@ impl<'a> Reader<'a> {
                 .any(|w| w.alt.unit.is_some())
             && self.token().is_some_and(|t| self.marked_target(t))
     }
+    /// A possible adjacent amount has no connecting operator. An
+    /// unfinished function or power alone cannot supply that amount.
+    fn adjacent_value(&mut self, level: u8) -> Result<Value> {
+        let start = self.span();
+        self.expression(level).map_err(|issue| {
+            if issue.reason == Reason::Incomplete
+                && let Some(end) = self.words.last()
+            {
+                if end
+                    .alt
+                    .uses
+                    .iter()
+                    .any(|s| matches!(s, Sense::Function(f) if !f.after))
+                    && self
+                        .parser
+                        .entries(&folded_key(&end.token.text))
+                        .next()
+                        .is_none()
+                {
+                    return error(Reason::MissingOperator, end.token.span);
+                }
+                if end.token.text == "^" {
+                    return error(Reason::MissingOperator, start);
+                }
+            }
+            issue
+        })
+    }
     fn starts_value(&self) -> bool {
         self.word().is_some_and(|w| {
             matches!(w.token.kind, TokenKind::Number(_) | TokenKind::Fraction(..))
@@ -1304,7 +1332,7 @@ impl<'a> Reader<'a> {
             if min <= JOIN && matches!(left.kind(), Kind::Date | Kind::Time) && self.starts_value()
             {
                 let span = self.span();
-                let next = self.expression(POWER)?;
+                let next = self.adjacent_value(POWER)?;
                 left = self
                     .combine_moment(left, next)
                     .map_err(|_| error(Reason::MissingOperator, span))?;
@@ -1335,7 +1363,8 @@ impl<'a> Reader<'a> {
                 && self.default(|p| matches!(p, Adjacent(..)))
             {
                 let saved = self.at;
-                let rhs = self.expression(JOIN)?;
+                let rhs = self.adjacent_value(JOIN)?;
+                let rhs = self.duration_argument(rhs)?;
                 if rhs.discount.is_some()
                     || rhs.kind() == Kind::Percent
                         && self.has(|p| matches!(p, OptionalDecrease))
@@ -1808,6 +1837,14 @@ impl<'a> Reader<'a> {
             }
             if self.has(|r| matches!(r, Lasting)) {
                 return Ok(rate);
+            }
+            if self.word().is_none() {
+                // A leading rate needs a second amount. A name
+                // following the number could have started that amount.
+                let marker = self.words.last().filter(|end| {
+                    end.alt.unit.is_some() || end.alt.has(|p| matches!(p, Percentage))
+                });
+                return Err(error(Reason::Syntax, marker.map_or(span, |w| w.token.span)));
             }
             let amount = self.expression(JOIN)?;
             let facts = self.facts(&rate, &amount);
