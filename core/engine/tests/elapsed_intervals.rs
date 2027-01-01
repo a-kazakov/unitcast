@@ -149,6 +149,21 @@ fn combining_breaks_preserves_a_finished_interval() {
 }
 
 #[test]
+fn a_clock_in_a_break_takes_priority_over_a_completed_endpoint() {
+    let reader = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2026-12-30T01:00:00Z".parse().unwrap();
+    for period in ["now - 9:00", "now - (9:00)", "17:00 Pacific - 9:00"] {
+        for pause in ["0:30 + 0:15", "0:30 + 15 min", "30 min + 0:15"] {
+            let line = format!("{period} - ({pause})");
+            check(&reader, &r, &format!("{line} in hours"), "7.25 h");
+            check(&reader, &r, &format!("{line} in minutes"), "435 min");
+            check(&reader, &r, &line, "435 min");
+        }
+    }
+}
+
+#[test]
 fn a_shifted_hour_marker_is_distinct_from_an_hour_in_a_rate() {
     let r = request("en");
     for pair in [["sw", "en"], ["en", "sw"]] {
