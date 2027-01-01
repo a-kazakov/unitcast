@@ -210,9 +210,10 @@ impl Language {
             }
         }
         for line in &names.units {
-            for (mark, _) in line.forms.iter().filter(|(s, _)| s.starts_with('%')) {
+            for (mark, latin) in line.forms.iter().filter(|(s, _)| s.starts_with('%')) {
                 for prefix in &catalog.unit(line.id).ok_or(Error::UnknownUnit)?.prefixes {
                     if let Some(symbol) = names.prefix(prefix.id).and_then(|p| p.borrowed) {
+                        let start = builder.items.len();
                         builder.add(
                             format!("{symbol}{}", form_text(mark)),
                             &format!("{}{}", prefix.id, line.id),
@@ -223,6 +224,12 @@ impl Language {
                             },
                             false,
                         );
+                        if *latin
+                            && !builder.latin
+                            && let Some(item) = builder.items.get_mut(start)
+                        {
+                            item.fallback = true;
+                        }
                     }
                 }
             }

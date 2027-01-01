@@ -860,3 +860,18 @@ fn a_preposition_after_a_discount_can_also_name_the_currency_of_the_price() {
         );
     }
 }
+
+#[test]
+fn borrowed_prefixes_respect_the_order_of_the_native_symbols() {
+    for code in ["uk", "be", "kk", "ky"] {
+        for pair in [[code, "en"], ["en", code]] {
+            let result = engine(&pair, "en").answer("100 Mb in MB", &request("en"));
+            let rows = result
+                .answers
+                .iter()
+                .map(|a| a.text.as_str())
+                .collect::<Vec<_>>();
+            assert_eq!(rows, ["12.5 MB", "100 Mbit", "11.92 MiB"], "{pair:?}");
+        }
+    }
+}
