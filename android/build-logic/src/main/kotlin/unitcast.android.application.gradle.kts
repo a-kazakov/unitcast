@@ -36,6 +36,8 @@ extensions.configure<ApplicationExtension> {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            // The Rust tests run at the same time.
+            all { it.maxParallelForks = (Runtime.getRuntime().availableProcessors() / 4).coerceIn(1, 4) }
         }
     }
 }

@@ -8,7 +8,9 @@ use crate::{Engine, Rates, Request, language_codes, locale_of, render::Render, s
 use std::collections::BTreeSet;
 use std::sync::Arc;
 #[path = "pool.rs"]
-mod pool;
+pub mod pool;
+#[path = "sample.rs"]
+mod sample;
 use unitcast_catalog::Language;
 use unitcast_evaluator::{Evaluator, factors};
 use unitcast_number::integer;
@@ -381,10 +383,20 @@ fn compare(e: &Engine, r: &Request, batch: &[Pair]) -> Vec<String> {
 
 // Keep a symbolic calculation and all its wordings together. A language
 // with many thousands of phrases can use the whole pool.
-fn batches(code: &str) -> impl Iterator<Item = (Arc<Engine>, Request, Vec<Pair>)> + use<> {
+fn batches(
+    (language, code): (usize, &str),
+) -> impl Iterator<Item = (Arc<Engine>, Request, Vec<Pair>)> + use<> {
     let engine = Arc::new(Engine::new(vec![code.into()], code).unwrap());
     let r = request(code);
-    let mut pairs = examples(&engine).into_iter().peekable();
+    let all = examples(&engine).into_iter().collect::<Vec<_>>();
+    let mut pairs = all
+        .chunk_by(|a, b| a.signs == b.signs)
+        .enumerate()
+        .filter(|(i, _)| sample::takes(language, *i))
+        .flat_map(|(_, group)| group.to_vec())
+        .collect::<Vec<_>>()
+        .into_iter()
+        .peekable();
     std::iter::from_fn(move || {
         let mut batch = pairs.by_ref().take(256).collect::<Vec<_>>();
         batch.last()?;
@@ -400,7 +412,8 @@ fn batches(code: &str) -> impl Iterator<Item = (Arc<Engine>, Request, Vec<Pair>)
 
 #[test]
 fn quotients_and_conversions_agree_with_signs() {
-    let results = pool::map(language_codes().flat_map(batches), 24, |(e, r, pairs)| {
+    let batches = language_codes().enumerate().flat_map(batches);
+    let results = pool::map(batches, 24, |(e, r, pairs)| {
         let problems = compare(&e, &r, &pairs);
         (e.shown.code, pairs.len(), problems)
     });
@@ -446,8 +459,8 @@ fn constant_or_length() {
 
 #[test]
 fn an_amount_for_each_person_is_a_total_or_an_error() {
-    let mut answered = 0usize;
-    for code in language_codes() {
+    let totals = pool::map(language_codes(), 24, |code| {
+        let mut answered = 0usize;
         let e = Engine::new(vec![code.into()], code).unwrap();
         let request = request(code);
         let roles = &e.parser.data.languages[0].roles;
@@ -484,7 +497,9 @@ fn an_amount_for_each_person_is_a_total_or_an_error() {
                 answered = answered.saturating_add(1);
             }
         }
-    }
+        answered
+    });
+    let answered = totals.iter().sum::<usize>();
     assert!(answered > 200, "only {answered} totals");
 }
 

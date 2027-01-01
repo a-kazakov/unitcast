@@ -17,7 +17,8 @@ import java.util.Locale
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.Executors
 
-private const val TIMEOUT = 200
+/** Long enough for the server while other tests use all CPUs. One test waits for it. */
+private const val TIMEOUT = 2_000
 
 /** The date of the rates in the app. */
 private val snapshotDate = LocalDate.of(2026, 12, 29)

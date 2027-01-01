@@ -17,11 +17,26 @@ jobs:
     name: ci
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    outputs:
+      slow: ${{ steps.tests.outputs.slow }}
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Identify the Rust toolchain
+        id: rust
+        run: echo "version=$(rustc --version | cut -d ' ' -f 2)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the compiled Rust dependencies
+        id: cargo
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: &cargo-paths |
+            ~/.cargo/registry
+            core/target
+          key: cargo-${{ steps.rust.outputs.version }}-${{ hashFiles('core/Cargo.lock', 'core/Cargo.toml') }}
 
       - name: Check Rust and non-Android targets
         working-directory: core
@@ -46,10 +61,21 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      # After a change of the build files, the last cache still has most of the downloads.
+      - name: Restore the files of Gradle
+        id: gradle
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: &gradle-paths |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle/**', 'android/gradle.properties') }}
+          restore-keys: gradle-
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
-          cache-provider: basic
+          cache-disabled: true
 
       - name: Install Android SDK packages
         run: |
@@ -67,7 +93,27 @@ jobs:
         run: ./gradlew --continue detekt lint :app:assembleDebug :app:assembleRelease
 
       - name: Run all tests including the packaged Android library
+        id: tests
         run: android/tools/ci-device.sh
+
+      # Checkout gives our own crates new times, so Cargo compiles them again in any case.
+      - name: Keep only the dependencies
+        if: github.ref == 'refs/heads/main' && steps.cargo.outputs.cache-hit != 'true'
+        run: find core/target -type d -path '*/build/unitcast*' -prune -exec rm -r {} +
+
+      - name: Save the compiled Rust dependencies
+        if: github.ref == 'refs/heads/main' && steps.cargo.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: *cargo-paths
+          key: ${{ steps.cargo.outputs.cache-primary-key }}
+
+      - name: Save the files of Gradle
+        if: github.ref == 'refs/heads/main' && steps.gradle.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: *gradle-paths
+          key: ${{ steps.gradle.outputs.cache-primary-key }}
 
       - name: Upload the debug APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -86,3 +132,55 @@ jobs:
             **/build/reports/**
             **/build/outputs/roborazzi/**
           retention-days: 7
+
+  # The job `ci` checks a sample of the two largest sweeps over all languages.
+  sweeps:
+    name: Engine tests with the full language sweeps
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Identify the Rust toolchain
+        id: rust
+        run: echo "version=$(rustc --version | cut -d ' ' -f 2)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the compiled Rust dependencies
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            core/target
+          key: cargo-${{ steps.rust.outputs.version }}-${{ hashFiles('core/Cargo.lock', 'core/Cargo.toml') }}
+
+      - name: Test the engine
+        working-directory: core
+        env:
+          UNITCAST_FULL_SWEEPS: "1"
+        run: cargo test --locked -p unitcast --lib --test all
+
+  # `gh pr checks` shows the description of a status, but no annotations. This one is always green.
+  test-time:
+    name: Say that the tests are slow
+    needs: ci
+    # The token of a pull request from a fork or from Dependabot may not write a status.
+    if: >-
+      ${{ !cancelled() && needs.ci.outputs.slow != '' && github.actor != 'dependabot[bot]'
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+    steps:
+      - name: Publish the status
+        env:
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          GH_TOKEN: ${{ github.token }}
+          SLOW: ${{ needs.ci.outputs.slow }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: >
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" --silent
+          -f state=success -f context=test-time -f description="$SLOW" -f target_url="$URL"

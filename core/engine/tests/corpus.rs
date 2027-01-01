@@ -1,8 +1,12 @@
 #![forbid(unsafe_code)]
 #![allow(clippy::unwrap_used)]
 #![allow(clippy::arithmetic_side_effects)]
+#[path = "support/batches.rs"]
+mod batches;
 #[path = "support/pool.rs"]
 mod pool;
+#[path = "support/sample.rs"]
+mod sample;
 mod support;
 use serde_json::Value;
 use std::collections::BTreeSet;
@@ -86,33 +90,39 @@ fn every_row_and_every_dispute() {
 
 #[test]
 fn parsed_lines_keep_their_meaning_with_either_clock() {
+    let rows = rows().collect::<Vec<_>>();
+    for hour24 in [false, true] {
+        let checked = batches::run(&rows, 24, |batch| lines_keep_their_meaning(batch, hour24));
+        assert_eq!(checked.iter().sum::<usize>(), 3249);
+    }
+}
+
+fn lines_keep_their_meaning(rows: &[Value], hour24: bool) -> usize {
     let e = engine(&["en"], "en");
     let mut r = request("en");
     r.count = 1;
-    for hour24 in [false, true] {
-        r.locale.hour24 = hour24;
-        let mut checked = 0;
-        for row in rows() {
-            let q = row["query"].as_str().unwrap();
-            let original = e.answer(q, &r);
-            let Some(line) = original.parsed else {
-                continue;
-            };
-            let again = e.answer(&line.text, &r);
-            assert_eq!(
-                again.parsed.as_ref().map(|p| &p.text),
-                Some(&line.text),
-                "{q}"
-            );
-            assert_eq!(
-                again.error.as_ref().map(|e| e.reason),
-                original.error.as_ref().map(|e| e.reason),
-                "{q}"
-            );
-            checked += 1;
-        }
-        assert_eq!(checked, 3249);
+    r.locale.hour24 = hour24;
+    let mut checked = 0;
+    for row in rows {
+        let q = row["query"].as_str().unwrap();
+        let original = e.answer(q, &r);
+        let Some(line) = original.parsed else {
+            continue;
+        };
+        let again = e.answer(&line.text, &r);
+        assert_eq!(
+            again.parsed.as_ref().map(|p| &p.text),
+            Some(&line.text),
+            "{q}"
+        );
+        assert_eq!(
+            again.error.as_ref().map(|e| e.reason),
+            original.error.as_ref().map(|e| e.reason),
+            "{q}"
+        );
+        checked += 1;
     }
+    checked
 }
 
 fn language_rows(code: &str) -> Vec<(String, String)> {
@@ -147,7 +157,7 @@ fn each_language(limit: usize, check: impl Fn(&str) -> Vec<String> + Sync) {
 
 #[test]
 fn all_language_rows_and_localized_round_trips() {
-    each_language(8, |code| {
+    each_language(24, |code| {
         let mut errors = vec![];
         let mut r = request(code);
         r.now = "2026-12-30T18:00:00Z".parse().unwrap();
@@ -222,8 +232,10 @@ fn english_keeps_its_answers_beside_every_language() {
     assert!(checked.len() > 2000);
     each_language(24, |code| {
         let both = engine(&["en", code], "en");
+        let language = language_codes().position(|c| c == code).unwrap();
         let mut errors = vec![];
-        for (q, expected) in &checked {
+        let sample = checked.iter().enumerate();
+        for (_, (q, expected)) in sample.filter(|(i, _)| sample::takes(language, *i)) {
             let response = both.answer(q, &r);
             let actual = response.answers.first().map(|a| &a.text);
             if actual != Some(expected) {
