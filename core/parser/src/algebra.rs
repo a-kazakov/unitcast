@@ -323,7 +323,15 @@ impl Reader<'_> {
             && r.units.iter().skip(1).all(|f| f.exponent < 0);
         Facts {
             left_quantity: l.kind() == Kind::Quantity,
-            price_on_right: self.price(r) && !self.price(l),
+            right_price: self.price(r),
+            right_duration: self
+                .parser
+                .data
+                .units
+                .get(&self.parser.data.clock)
+                .is_some_and(|clock| clock.dimension == r.shape.dim),
+            left_counted: self.counts(l),
+            right_counted: self.counts(r),
             right_quantity: r.kind() == Kind::Quantity,
             left_plain: l.plain(),
             right_plain: r.plain(),
@@ -549,6 +557,13 @@ impl Reader<'_> {
     }
     pub fn binary(&mut self, operator: Operator, mut l: Value, mut r: Value) -> Result<Value> {
         let span = l.span().union(r.span());
+        if l.each || r.each {
+            return if operator == Operator::Multiply {
+                self.total_each(l, r)
+            } else {
+                Err(incompatible(span))
+            };
+        }
         if l.moment() || r.moment() {
             return self.moment_operation(operator, l, r);
         }
@@ -669,7 +684,6 @@ impl Reader<'_> {
         let mut result = Value::new(Expr::Binary(operator, l.node, r.node), span, shape)
             .sized(l.height.max(r.height), l.weight.saturating_add(r.weight))?;
         result.units = units;
-        result.each = l.each || r.each;
         result.whole_day = add && l.whole_day && r.whole_day;
         Ok(result)
     }
@@ -685,75 +699,55 @@ impl Reader<'_> {
         })
     }
     fn counts(&self, value: &Value) -> bool {
-        let mut positive = value.units.iter().filter(|f| f.exponent > 0).peekable();
-        positive.peek().is_some()
-            && positive.all(|f| {
-                self.parser
-                    .data
-                    .units
-                    .get(&f.id)
-                    .is_some_and(|unit| unit.counted)
+        !value.units.is_empty()
+            && value.units.iter().all(|f| {
+                f.exponent > 0
+                    && self
+                        .parser
+                        .data
+                        .units
+                        .get(&f.id)
+                        .is_some_and(|unit| unit.counted)
             })
     }
-    /// A rate with a matching side already states how the quantities
-    /// combine. Otherwise a price or a counted unit settles the order,
-    /// followed by the position of the marker and the connector.
-    pub fn each_action(
-        &self,
-        left: &Value,
-        right: &Value,
-        facts: &Facts,
-        amount_last: bool,
-    ) -> Option<Action> {
-        if !left.each && !right.each
-            || facts.cancels
-            || facts.reverse_cancels
-            || facts.counts_right
-            || facts.right_rate && facts.numerator
-        {
-            return None;
-        }
-        if left
-            .shape
-            .below
-            .iter()
-            .any(|d| right.shape.below.contains(d))
-        {
-            return Some(Action::Reject);
-        }
-        let amount_on_right = match (self.price(left), self.price(right)) {
-            (true, true) => return None,
-            (true, false) => false,
-            (false, true) => true,
-            _ if right.each => true,
-            _ => match (self.counts(left), self.counts(right)) {
-                (true, false) => true,
-                (false, true) => false,
-                _ => amount_last || facts.right_rate && !facts.left_rate,
-            },
-        };
-        let (count, action) = if amount_on_right {
-            (left, Action::UnitPrice)
+    /// The marked operand is the amount for one. Its partner must be a
+    /// number or a count of things the amount does not already mention.
+    pub fn total_each(&mut self, left: Value, right: Value) -> Result<Value> {
+        let (mut amount, count) = if left.each {
+            (left, right)
         } else {
-            (right, Action::ReversePrice)
+            (right, left)
         };
-        (!(count.each && count.plain())).then_some(action)
-    }
-    fn total(&mut self, mut count: Value, mut amount: Value) -> Result<Value> {
-        count.each = false;
+        if count.each
+            || !count.plain()
+                && (!self.counts(&count)
+                    || amount.units.iter().any(|f| {
+                        self.parser
+                            .data
+                            .units
+                            .get(&f.id)
+                            .is_some_and(|u| u.dimension == count.shape.dim)
+                    }))
+        {
+            return Err(incompatible(
+                amount.span().union(count.span()).union(self.previous()),
+            ));
+        }
         amount.each = false;
+        self.total(count, amount)
+    }
+    fn total(&mut self, count: Value, mut amount: Value) -> Result<Value> {
         if count.plain() {
             return self.binary(Operator::Multiply, count, amount);
         }
         let span = count.span().union(amount.span());
-        let mut below = Self::combined_factors([(&count.units, -1)])
+        let below = Self::combined_factors([(&count.units, -1)])
             .ok_or_else(|| error(Reason::TooComplex, span))?;
-        below.retain(|u| u.exponent < 0);
-        if below.is_empty() {
+        if below.is_empty() || count.units.iter().any(|u| u.exponent < 0) {
             return Err(incompatible(span));
         }
         let original = amount.shape.clone();
-        let keep_amount = count.shape.below.is_empty() && amount.kind() != Kind::Angle;
+        let keep_amount = amount.kind() != Kind::Angle;
         amount = self.per_unit(amount, below)?;
         let mut total = self.binary(Operator::Multiply, count, amount)?;
         if keep_amount {
@@ -765,6 +759,9 @@ impl Reader<'_> {
     pub fn apply(&mut self, action: Action, mut left: Value, mut right: Value) -> Result<Value> {
         use Action::*;
         let span = left.span().union(right.span());
+        if left.each || right.each {
+            return Err(incompatible(span));
+        }
         let operator = match action {
             Share | ReverseShare => {
                 if action == ReverseShare {
@@ -798,7 +795,6 @@ impl Reader<'_> {
                 );
             }
             UnitPrice => return self.total(left, right),
-            ReversePrice => return self.total(right, left),
             Join => {
                 if left.kind() == Kind::Part && right.kind() == Kind::Part {
                     return Err(incompatible(span));

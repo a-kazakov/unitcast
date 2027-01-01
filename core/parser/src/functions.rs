@@ -268,7 +268,10 @@ impl Reader<'_> {
         if args.is_empty() || function.arity().is_some_and(|n| args.len() != n) {
             return Err(error(Reason::Syntax, span));
         }
-        if args.iter().any(|a| a.moment() || a.kind() == Kind::Part) {
+        if args
+            .iter()
+            .any(|a| a.each || a.moment() || a.kind() == Kind::Part)
+        {
             return Err(incompatible(span));
         }
         match function {

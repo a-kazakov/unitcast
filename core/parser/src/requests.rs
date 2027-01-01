@@ -351,7 +351,7 @@ impl Reader<'_> {
         }
         let base = unsigned(&part.node);
         let fraction = matches!(&base.kind, Expr::Binary(Operator::Divide,l,r)
-            if matches!(l.kind,Expr::Number(_,None)) && matches!(r.kind, Expr::Number(_,None)));
+            if l.span == r.span && matches!(l.kind,Expr::Number(_,None)) && matches!(r.kind, Expr::Number(_,None)));
         if (fraction || matches!(base.kind, Expr::Number(_, None)))
             && base
                 .folded()

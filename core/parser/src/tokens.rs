@@ -406,7 +406,10 @@ impl Scanner<'_> {
                     ':' => space_before && space_after,
                     '+' | '-' => {
                         !matches!(previous, ',' | ';' | '(' | '^')
-                            && (space_after || !previous.is_alphabetic())
+                            && (c != '-'
+                                || space_before
+                                || !previous.is_alphabetic()
+                                || !next.is_alphabetic())
                     }
                     _ => {
                         c.is_alphabetic()

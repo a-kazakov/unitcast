@@ -5,6 +5,8 @@ pub(super) fn rule() -> Rule {
     Rule::new("at", &[])
         .bind("at", LeadingRate)
         .bind("at", WholeSums)
+        .bind("at", MakesTotal)
+        .bind("at-after", MakesTotal)
         .bind("at", Infix(PRODUCT, PHRASE, apply))
         .bind("at-after", SuffixRelation(apply))
 }

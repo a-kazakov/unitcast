@@ -6,6 +6,8 @@ pub(super) fn rule() -> Rule {
     Rule::new("lasting", &[])
         .bind("for", Lasting)
         .bind("for", WholeSums)
+        .bind("for", MakesTotal)
+        .bind("for-after", MakesTotal)
         .bind("for", Infix(PRODUCT, PHRASE, apply))
         .bind("for-after", SuffixRelation(apply))
 }

@@ -41,6 +41,7 @@ pub enum Production {
     ShareJoin,
     WholeFirst,
     AmountEach,
+    MakesTotal,
     Calendar,
     PairedRange,
     Target,
@@ -117,7 +118,10 @@ pub enum Production {
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Facts {
     pub left_quantity: bool,
-    pub price_on_right: bool,
+    pub right_price: bool,
+    pub right_duration: bool,
+    pub left_counted: bool,
+    pub right_counted: bool,
     pub right_quantity: bool,
     pub left_plain: bool,
     pub right_plain: bool,
@@ -183,7 +187,6 @@ pub enum Action {
     ReverseDecrease,
     ReverseIncrease,
     UnitPrice,
-    ReversePrice,
     Join,
     Smaller,
     FractionalPart,
