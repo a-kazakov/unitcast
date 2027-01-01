@@ -324,12 +324,25 @@ impl Parser {
                 });
             let first = target.languages.clone();
             let cost = target.cost;
+            // A list reading also belongs in the menu when the
+            // conversion, rather than the conjunction, ranks first.
+            let list = next.is_some_and(|n| n.token.text != phrase.token.text)
+                && options.iter().any(|o| {
+                    o.languages.is_disjoint(&first)
+                        && o.has(|r| matches!(r, Production::TargetList))
+                });
+            let shared_target = options.iter().any(|o| {
+                o.languages.is_disjoint(&first) && o.has(|r| matches!(r, Production::Target))
+            });
             for option in options {
+                if list && option.unit.is_some() {
+                    option.list_member = true;
+                }
                 if option.cost > cost
                     && option.languages.is_disjoint(&first)
                     && option.has(|r| {
                         matches!(r, Production::RangeMiddle)
-                            || percentage && matches!(r, Production::Infix(..))
+                            || percentage && !shared_target && matches!(r, Production::Infix(..))
                     })
                 {
                     option.correction = true;

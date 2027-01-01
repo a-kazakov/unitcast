@@ -925,7 +925,7 @@ impl Term {
                 }
                 match (selected, r) {
                     (Reading::Word(_), Reading::Unit(_))
-                        if option.languages.is_subset(&word_languages)
+                        if !option.list_member && option.languages.is_subset(&word_languages)
                             || option
                                 .unit
                                 .and_then(|i| parser.data.spellings.get(i))

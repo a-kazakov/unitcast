@@ -313,6 +313,13 @@ fn a_contested_connector_teaches_the_language_only_when_it_corrects_a_failed_rea
     );
     let plain = first.answer("1.500 km in m", &r);
     assert_eq!(plain.parsed.unwrap().text, "1.500 kilometers → meters");
+    assert_eq!(plain.readings.len(), 1);
+    // Either order offers the list reading as well as the conversion.
+    for engine in [&e, &first] {
+        let result = engine.answer("half a mile in feet", &r);
+        assert_eq!(result.readings.len(), 1);
+        assert_eq!(result.readings[0].start, 12);
+    }
 }
 
 #[test]
