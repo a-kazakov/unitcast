@@ -1,0 +1,201 @@
+#![forbid(unsafe_code)]
+#![allow(clippy::unwrap_used, clippy::indexing_slicing)]
+
+mod support;
+use support::*;
+use unitcast::*;
+
+fn liked(entries: &[(&str, f64)]) -> Request {
+    let mut r = request("en");
+    let rows: Vec<_> = entries
+        .iter()
+        .map(|(key, score)| format!("{score}\t{}\t{key}", r.now.as_millisecond()))
+        .collect();
+    r.favourites = Scores::decode(&rows.join("\n"));
+    r
+}
+
+fn keys(e: &Engine, text: &str, r: &Request) -> Vec<String> {
+    e.answer(text, r)
+        .buttons
+        .unwrap()
+        .into_iter()
+        .map(|button| button.key)
+        .collect()
+}
+
+#[test]
+fn starters_and_edits() {
+    let e = engine(&["en"], "en");
+    let mut r = request("en");
+    let us = keys(&e, "", &r);
+    assert_eq!(
+        us,
+        [
+            "USD",
+            "EUR",
+            "mile",
+            "kilometer",
+            "pound",
+            "kilogram",
+            "fahrenheit",
+            "celsius",
+            "foot",
+            "meter",
+            "inch",
+            "centimeter",
+            "ounce",
+            "gram",
+            "gallon",
+            "liter",
+            "mile/hour",
+            "hour",
+            "minute",
+            "JPY",
+            "yard",
+            "kilometer/hour",
+            "milliliter"
+        ]
+    );
+    r.locale.region = "DE".into();
+    assert_eq!(keys(&e, "", &r)[2], "kilometer");
+    let ignored = liked(&[("@Europe/Paris", 9.), ("~thousand", 9.), ("no-unit", 9.)]);
+    assert_eq!(keys(&e, "", &ignored), us);
+    for (uses, rank) in [(0., 9), (1., 2), (1.5, 1), (3., 0)] {
+        assert_eq!(keys(&e, "", &liked(&[("meter", uses)]))[rank], "meter");
+    }
+    let habits = liked(&[("CHF", 9.), ("nautical-mile", 8.)]);
+    let mut best = vec!["CHF".into(), "nautical-mile".into()];
+    best.extend(us);
+    best.truncate(24);
+    for text in [
+        "",
+        "5",
+        "50",
+        "50.",
+        "50.5",
+        "1,000",
+        "1/2",
+        "5 thousand",
+        "2 + 3",
+        "5 km + 3",
+    ] {
+        assert_eq!(keys(&e, text, &habits), best, "{text}");
+    }
+    for text in ["50 kilom", "50 CHF in", "50 CHF +"] {
+        assert_eq!(e.answer(text, &habits).buttons, None, "{text}");
+    }
+}
+
+#[test]
+fn targets_follow_answers_without_changing_the_amount() {
+    let e = engine(&["en"], "en");
+    let habits = liked(&[("CHF", 9.), ("nautical-mile", 8.)]);
+    for (text, first) in [
+        ("50 CHF", &["USD", "EUR", "JPY"][..]),
+        ("$50", &["CHF", "EUR", "JPY"][..]),
+        ("5 km", &["nautical-mile", "mile"][..]),
+        ("5 km + 3 mi", &["nautical-mile"][..]),
+        ("5 bar", &["pound-force/inch^2", "atmosphere"][..]),
+        ("2 * 5 km", &["nautical-mile"][..]),
+    ] {
+        let row = keys(&e, text, &habits);
+        assert_eq!(&row[..first.len()], first, "{text}");
+    }
+    for (text, own) in [("50 CHF", "CHF"), ("5 km + 3 mi", "kilometer")] {
+        assert!(!keys(&e, text, &habits).iter().any(|s| s == own));
+    }
+    for text in ["50 CHF in USD", "now", "750 ml * 12"] {
+        assert!(keys(&e, text, &habits).is_empty(), "{text}");
+    }
+    for text in ["5 GB", "60 mph", "3 h", "200 kWh", "1 acre", "20 °C"] {
+        assert!(!keys(&e, text, &habits).is_empty(), "{text}");
+    }
+    let heights = liked(&[
+        ("foot+inch", 4.),
+        ("foot", 3.),
+        ("inch", 2.),
+        ("centimeter", 1.),
+    ]);
+    assert_eq!(&keys(&e, "176 cm", &heights)[..2], ["foot", "inch"]);
+    assert_eq!(keys(&e, "", &heights)[0], "foot");
+    let r = request("en");
+    assert_eq!(keys(&e, "5 cm", &r)[0], "inch");
+    for text in ["750 ml * 12", "17:00 - 8:20", "10 kg / 4", "5 km + 3 mi"] {
+        let before = e.answer(text, &r);
+        for button in before.buttons.unwrap() {
+            let full = format!("{text} {}", button.text);
+            let after = e.answer(&full, &r);
+            let main = after.answers.first().unwrap();
+            assert_eq!(main.key.as_ref(), Some(&button.key), "{full}");
+            if let Some(old) = before.answers.iter().find(|old| old.key == main.key) {
+                assert!(main.text.starts_with(&old.text), "{full}");
+            }
+        }
+    }
+}
+
+#[test]
+fn a_button_types_the_right_unit() {
+    let e = engine(&["en"], "en");
+    for (key, word) in [
+        ("CAD", "CAD"),
+        ("inch", "in"),
+        ("mile", "mi"),
+        ("kilometer", "km"),
+        ("pound", "lb"),
+        ("fahrenheit", "°F"),
+        ("mile/hour", "mph"),
+        ("meter^2", "m²"),
+        ("USD/hour", "USD/h"),
+        ("nanometer", "nm"),
+    ] {
+        let row = e.answer("", &liked(&[(key, 9.)])).buttons.unwrap();
+        assert_eq!(
+            row.iter().find(|b| b.key == key).unwrap().text,
+            word,
+            "{key}"
+        );
+    }
+    for (fav, key, word) in [
+        ("nautical-mile", "nanometer", "nanometers"),
+        ("fluid-ounce", "ounce", "oz avdp"),
+    ] {
+        let row = e
+            .answer("", &liked(&[(fav, 5.), (key, 2.)]))
+            .buttons
+            .unwrap();
+        assert_eq!(row.iter().find(|b| b.key == key).unwrap().text, word);
+    }
+    let r = liked(&[("/month", 5.)]);
+    let button = e
+        .answer("", &r)
+        .buttons
+        .unwrap()
+        .into_iter()
+        .find(|b| b.key == "/month")
+        .unwrap();
+    assert_eq!(
+        e.answer(&format!("50 {}", button.text), &r).units,
+        ["/month"]
+    );
+    for (amount, key) in [
+        ("5 ft", "inch"),
+        ("20 USD", "CAD"),
+        ("20 lb", "ounce"),
+        ("3 h", "minute"),
+        ("20 mph", "kilometer/hour"),
+        ("50 CAD/h", "USD/hour"),
+        ("20 °C", "fahrenheit"),
+    ] {
+        let r = liked(&[(key, 9.)]);
+        let row = e.answer(amount, &r).buttons.unwrap();
+        let button = row.iter().find(|b| b.key == key).unwrap();
+        let full = format!("{amount} {}", button.text);
+        assert_eq!(
+            e.answer(&full, &r).answers.first().unwrap().key.as_deref(),
+            Some(key),
+            "{full}"
+        );
+    }
+}
