@@ -178,6 +178,15 @@ impl Reader<'_> {
             && !(explicit
                 && after.is_some_and(|w| {
                     w.token.value().is_some()
+                        || w.alt
+                            .uses
+                            .iter()
+                            .any(|s| matches!(s, crate::lexicon::Sense::Function(_)))
+                            && self
+                                .parser
+                                .shape(&self.spelled(unit, start, 1))
+                                .dim
+                                .is_none()
                         || w.alt.number_word().is_some()
                             && self
                                 .get(offset.saturating_add(3))
@@ -188,7 +197,11 @@ impl Reader<'_> {
             return Ok(None);
         }
         if asking {
-            self.step()
+            self.step();
+            if separator.alt.unit.is_some() && after.is_some_and(|w| w.token.text == "+") {
+                let amount = self.implied_one()?;
+                return self.target(amount, false).map(Some);
+            }
         }
         let span = self.span();
         self.step();
@@ -226,10 +239,15 @@ impl Reader<'_> {
             self.expression(SUM)?
         };
         let units = self.spelled(unit, span, 1);
-        if explicit && !asking && source.plain() {
+        if explicit && !asking && source.plain() && !self.parser.shape(&units).dim.is_none() {
             return Err(error(Reason::MissingOperator, source.span()));
         }
-        if explicit && !asking && source.shape.dim != self.parser.shape(&units).dim {
+        if explicit
+            && (!asking
+                || self.has(|p| matches!(p, Production::Target))
+                    && matches!(source.node.kind, Expr::Binary(..)))
+            && source.shape.dim != self.parser.shape(&units).dim
+        {
             let one = self.attach(
                 Value::number(Fraction::one(), span),
                 units,

@@ -151,3 +151,4 @@ dusentodudektri blips	223 blips
 2 kajduono blips	2.5 blips
 kiom blips in a zork	IncompatibleUnits: kiom blips in a zork
 5 bloops kurblipsn	5 bloops → blips
+kiom blorps bloops + blips	1 blorp → bloops + blips

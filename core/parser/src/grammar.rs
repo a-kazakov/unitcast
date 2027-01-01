@@ -150,9 +150,20 @@ impl<'a> Reader<'a> {
             .iter()
             .enumerate()
             .filter_map(|(i, w)| {
-                w.alt
-                    .has(|p| matches!(p, WholeSums | ChangePercent | AskShare))
-                    .then_some(i)
+                let list_value = w.alt.uses.iter().any(|s| matches!(s, Sense::Constant(_)))
+                    && i.checked_sub(1)
+                        .and_then(|at| self.words.get(at))
+                        .is_some_and(|before| before.token.value().is_some());
+                let signed_amount = w.alt.has(|p| matches!(p, AmountEach))
+                    && self
+                        .words
+                        .get(i.saturating_add(1))
+                        .is_some_and(|n| n.token.text == "+");
+                (list_value
+                    || signed_amount
+                    || w.alt
+                        .has(|p| matches!(p, WholeSums | ChangePercent | AskShare)))
+                .then_some(i)
             })
             .take(3)
             .collect::<Vec<_>>();
@@ -174,10 +185,10 @@ impl<'a> Reader<'a> {
         // An adjacent unit usually measures the preceding group or the
         // function argument. If that fails, try it once as the target
         // of the entire expression instead.
-        if first
+        let incompatible = first
             .as_ref()
-            .is_err_and(|e| e.reason == Reason::IncompatibleUnits)
-            && self.default(|p| matches!(p, AdjacentTarget))
+            .is_err_and(|e| e.reason == Reason::IncompatibleUnits);
+        if self.default(|p| matches!(p, AdjacentTarget))
             && let Some(end) = self
                 .words
                 .windows(2)
@@ -186,6 +197,29 @@ impl<'a> Reader<'a> {
                 .find_map(|(i, pair)| {
                     let [last, unit] = pair else { return None };
                     unit.alt.unit?;
+                    // A symbol can also be a conversion word following
+                    // an amount with an implied smaller part.
+                    if last.token.value().is_some()
+                        && i.saturating_add(2) == self.words.len()
+                        && self.converts(unit.token)
+                        && let Some(previous) = i.checked_sub(1).and_then(|j| self.words.get(j))
+                        && let Some(name) = previous
+                            .alt
+                            .unit
+                            .and_then(|id| self.parser.data.spellings.get(id))
+                        && let [(id, 1)] = name.reading.factors.as_slice()
+                        && self
+                            .parser
+                            .data
+                            .units
+                            .get(id)
+                            .is_some_and(|u| u.part.is_some())
+                    {
+                        return Some(i);
+                    }
+                    if !incompatible {
+                        return None;
+                    }
                     let call = last.token.value().is_some()
                         && i.checked_sub(1)
                             .and_then(|j| self.words.get(j))
@@ -377,6 +411,7 @@ impl<'a> Reader<'a> {
             }
             if min <= JOIN
                 && w.alt.has(|p| matches!(p, AmountEach))
+                && !self.alternate_scope.contains(&self.at)
                 && self.get(1).is_none_or(|next| {
                     next.token.text == ")"
                         || matches!(next.token.text.as_str(), "+" | "-" | "*" | "/")
@@ -714,7 +749,11 @@ impl<'a> Reader<'a> {
             });
             if let Some((level, right, apply)) = operation {
                 let (level, right) = if self.alternate_scope.contains(&self.at) {
-                    (CONVERSION, SUM)
+                    if w.alt.has(|r| matches!(r, AmountEach)) {
+                        (PHRASE, PHRASE)
+                    } else {
+                        (CONVERSION, SUM)
+                    }
                 } else {
                     (level, right)
                 };
@@ -858,7 +897,8 @@ impl<'a> Reader<'a> {
                     && (w.alt.has(|p| matches!(p, LeadingRate))
                         || !self.word().is_some_and(|t| t.alt.multiple))
                 {
-                    let bonus = if self.has(|r| matches!(r, Production::Target))
+                    let bonus = if (self.word().is_none()
+                        || self.has(|r| matches!(r, Production::Target)))
                         && (w.alt.has(|r| matches!(r, Lasting | LeadingRate)))
                     {
                         18_000
@@ -1551,6 +1591,7 @@ impl<'a> Reader<'a> {
             Expr::Binary(Operator::Power, ..) | Expr::Factorial(..)
         );
         while implicit
+            && !(self.list_argument && self.alternate_scope.contains(&self.at))
             && self.word().is_some_and(|w| {
                 w.alt.uses.iter().any(|s| {
                     matches!(s,Sense::Function(f) if !f.after) || matches!(s, Sense::Constant(_))
@@ -1635,6 +1676,8 @@ impl<'a> Reader<'a> {
         }
         if (value.plain()
             || value.kind() == Kind::Angle
+                && !(self.get(1).is_some_and(|w| w.token.text == "+")
+                    && self.unit_after(2).is_some())
                 && (self.depth == 1
                     || self.unit().is_none_or(|u| {
                         self.parser.shape(&self.spelled(u, span, 1)).dim.is_none()

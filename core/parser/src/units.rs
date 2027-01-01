@@ -605,8 +605,9 @@ impl<'a> Reader<'a> {
             }
             crate::Target::Percent if value.plain() => Shape::of(Kind::Percent),
             crate::Target::NumberBase(_) | crate::Target::Rational(_) | crate::Target::Roman(_)
-                if value.plain() =>
+                if value.plain() || value.angle() =>
             {
+                self.numeric(&mut value, false)?;
                 Shape::default()
             }
             crate::Target::Unit(_) | crate::Target::Units(_)

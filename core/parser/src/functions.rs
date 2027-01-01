@@ -156,7 +156,7 @@ impl Reader<'_> {
         }
     }
 
-    fn numeric(&mut self, v: &mut Value, circular: bool) -> Result<()> {
+    pub fn numeric(&mut self, v: &mut Value, circular: bool) -> Result<()> {
         if v.kind() != Kind::Angle {
             return Ok(());
         }

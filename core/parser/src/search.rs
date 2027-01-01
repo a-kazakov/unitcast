@@ -706,6 +706,19 @@ impl Plan {
                         }
                     });
                 }
+            } else {
+                // In a compact sequence of amounts every name must agree
+                // with its neighbours before unrelated parts of the query
+                // can be read. Vary those choices first.
+                order.sort_by_key(|(i, (term, _))| {
+                    !term.token.space
+                        && i.checked_sub(1)
+                            .and_then(|n| s.terms.get(n))
+                            .is_some_and(|previous| previous.token.value().is_some())
+                        && s.terms
+                            .get(i.saturating_add(1))
+                            .is_some_and(|next| !next.token.space && next.token.value().is_some())
+                });
             }
             for (position, (term, slot)) in order {
                 if slot.groups.len() == 1 {

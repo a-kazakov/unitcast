@@ -386,14 +386,15 @@ impl Parser {
             if numbered || calendar || matches!(first.kind, TokenKind::Word | TokenKind::Sign) {
                 let limit = if short {
                     if rest.get(1).is_some_and(|t| {
-                        self.joins_units(&folded_key(&first.text))
+                        (self.joins_units(&folded_key(&first.text))
+                            || self.joins_units(&folded_key(&t.text)))
                             && t.space
                             && rest.get(..2).is_some_and(|pair| {
                                 self.entries(&folded_key(&key(pair))).next().is_some()
                             })
-                            && phrases
-                                .last()
-                                .is_some_and(|p: &Phrase| p.token.value().is_some())
+                            && phrases.last().is_some_and(|p: &Phrase| {
+                                p.token.value().is_some() || p.token.text == "/"
+                            })
                             || !t.space
                                 && (matches!(t.text.as_str(), "'" | "’" | "-")
                                     || first.text == "-"
@@ -632,7 +633,8 @@ impl Parser {
                         {
                             continue;
                         }
-                        if n > 1
+                        if !short
+                            && n > 1
                             && found.is_empty()
                             && !self.words.contains_key(&folded)
                             && let Some(last) = group.last()
@@ -652,6 +654,7 @@ impl Parser {
                                 })
                             })
                         {
+                            compound = true;
                             continue;
                         }
                         if numbered || calendar {

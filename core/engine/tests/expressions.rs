@@ -108,3 +108,38 @@ fn an_article_before_a_fraction_can_divide_an_existing_amount() {
         assert_eq!(line.map(|p| p.text).as_deref(), Some(expected), "{query}");
     }
 }
+
+#[test]
+fn the_surrounding_expression_selects_the_unit() {
+    for (query, expected) in [
+        ("30m at 100W", "30 minutes × 100 watts"),
+        ("$30/h for 30m", "30 USD/hour × 30 minutes"),
+        ("min in 900 decimal", "900 radians → arcminutes → base 10"),
+    ] {
+        let line = engine(&["en"], "en").answer(query, &request("en")).parsed;
+        assert_eq!(line.map(|p| p.text).as_deref(), Some(expected), "{query}");
+    }
+}
+
+#[test]
+fn a_long_measured_quantity_keeps_its_possible_units_in_a_product() {
+    let query = "52w1d5h49m12s / (1 TB - 250 GB) at 500 Mbps";
+    let line = engine(&["en"], "en").answer(query, &request("en")).parsed;
+    assert_eq!(
+        line.map(|p| p.text).as_deref(),
+        Some(
+            "(52 weeks + 1 day + 5 hours + 49 minutes + 12 seconds) ÷ (1 terabyte − 250 gigabytes) × 500 megabits/second"
+        )
+    );
+}
+
+#[test]
+fn a_connector_can_belong_to_the_unit_before_it() {
+    let line = engine(&["en"], "en")
+        .answer("8 oz in eV", &request("en"))
+        .parsed;
+    assert_eq!(
+        line.map(|p| p.text).as_deref(),
+        Some("8 ounce-inches → electronvolts")
+    );
+}

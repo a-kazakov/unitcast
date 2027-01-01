@@ -462,3 +462,35 @@ fn a_number_suffix_may_already_be_a_duration_in_another_active_language() {
         );
     }
 }
+
+#[test]
+fn an_implicit_part_can_have_a_target_that_doubles_as_a_conversion_word() {
+    // The Romanian verb can also be read as a unit symbol.
+    for codes in [["ro", "en"], ["en", "ro"]] {
+        let e = engine(&codes, "en");
+        let r = request("en");
+        for amount in ["5 ft 11", "1 m 80"] {
+            let original = e.answer(amount, &r);
+            let buttons = original.buttons.unwrap();
+            assert!(
+                buttons
+                    .iter()
+                    .any(|b| b.key == "astronomical-unit" && b.text == "AU"),
+                "{amount} {buttons:?}"
+            );
+            let target = e.answer(&format!("{amount} AU"), &r);
+            assert_eq!(target.answers[0].key.as_deref(), Some("astronomical-unit"));
+            assert!(
+                target
+                    .parsed
+                    .unwrap()
+                    .text
+                    .starts_with(&format!("{} → ", original.parsed.unwrap().text))
+            );
+        }
+        assert_eq!(
+            e.answer("5 ft 11 in", &r).parsed.unwrap().text,
+            "5 feet + 11 inches"
+        );
+    }
+}
