@@ -142,3 +142,25 @@ fn timestamp_markers_never_enter_the_reading_menu() {
     assert_eq!(error.reason, unitcast::Reason::InvalidNumber);
     assert_eq!((error.span.start, error.span.end), (0, 20));
 }
+
+#[test]
+fn a_spoken_date_can_anchor_a_relative_duration() {
+    let e = engine(&["de"], "en");
+    let mut r = request("de");
+    r.now = "2027-01-01T12:00:00Z".parse().unwrap();
+    for (q, result) in [
+        ("heute in 90 Tagen", "April 1, 2027"),
+        ("morgen in 90 Tagen", "April 2, 2027"),
+    ] {
+        let answer = e.answer(q, &r);
+        assert!(
+            answer.answers.iter().any(|a| a.text == result),
+            "{q} gave {:?} {:?}",
+            answer.parsed,
+            answer.error
+        );
+    }
+    let today = e.answer("heute in 90 Tagen", &r);
+    let implied = e.answer("in 90 Tagen", &r);
+    assert_eq!(today.parsed.unwrap().text, implied.parsed.unwrap().text);
+}
