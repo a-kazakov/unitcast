@@ -198,3 +198,20 @@ fn a_prefix_can_attach_to_the_first_word_of_a_longer_unit() {
         );
     }
 }
+
+#[test]
+fn the_word_for_subtraction_does_not_replace_an_angle_unit_before_a_plus_sign() {
+    let r = request("en");
+    for languages in [["en", "af"], ["af", "en"]] {
+        let e = engine(&languages, "en");
+        let result = e.answer("atan(1) + 30 min + 1 deg", &r);
+        assert_eq!(
+            result.parsed.unwrap().text,
+            "atan(1) + 30 arcminutes + 1 degree"
+        );
+        assert_eq!(result.answers[0].text, "2,790 arcmin");
+        if languages[0] == "af" {
+            assert_eq!(e.answer("5 min 3", &r).answers[0].number, "2");
+        }
+    }
+}

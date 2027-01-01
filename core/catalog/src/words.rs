@@ -12,7 +12,8 @@ pub struct LanguageFiles {
     pub words: &'static str,
     pub names: &'static str,
     pub units: &'static str,
-    pub places: &'static str,
+    place_offsets: &'static [u16],
+    place_forms: &'static str,
 }
 
 // Keep one copy of the embedded data across code generation units.
@@ -83,6 +84,21 @@ impl Entry {
     }
 }
 impl LanguageFiles {
+    pub fn place_names(&self) -> impl Iterator<Item = (&'static str, &'static str)> {
+        const KEYS: &str = include_str!(concat!(env!("OUT_DIR"), "/place-keys.txt"));
+        self.place_offsets
+            .iter()
+            .zip(self.place_forms.lines())
+            .filter_map(|(&offset, forms)| {
+                let name = KEYS.get(usize::from(offset)..)?.lines().next()?;
+                Some((name, forms))
+            })
+    }
+
+    pub(crate) fn has_places(&self) -> bool {
+        !self.place_offsets.is_empty()
+    }
+
     pub(crate) fn entries(&self) -> impl Iterator<Item = Entry> + use<> {
         lines(self.calendar)
             .chain(lines(self.words))

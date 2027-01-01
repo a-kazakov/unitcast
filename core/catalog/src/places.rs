@@ -176,35 +176,34 @@ struct Place {
     region: &'static str,
     offered: bool,
 }
-fn first_row(key: &str) -> usize {
-    let mut start = 0usize;
-    let mut end = PLACES.len();
-    while start < end {
-        let middle = start.midpoint(end);
-        let bytes = PLACES.as_bytes();
-        let before = bytes.get(start..middle).unwrap_or_default();
-        let row = before
-            .iter()
-            .rposition(|b| *b == b'\n')
-            .map_or(start, |n| start.saturating_add(n).saturating_add(1));
-        let Some(rest) = PLACES.get(row..) else {
-            break;
-        };
-        let line = rest.lines().next().unwrap_or_default();
-        if line.split_once('|').map_or("", |(k, _)| k) < key {
-            start = row.saturating_add(line.len()).saturating_add(1);
-        } else {
-            end = row;
+// The place table is sorted by its first column. Keep only the offsets of
+// its rows so that looking up ordinary non-place words never scans lines.
+#[derive(Default)]
+struct PlaceIndex(Box<[u32]>);
+
+impl PlaceIndex {
+    fn load() -> Result<Self> {
+        let mut offset = 0usize;
+        let mut rows = Vec::new();
+        for line in PLACES.split_inclusive('\n') {
+            if !line.starts_with('#') && line.contains('|') {
+                rows.push(u32::try_from(offset).map_err(|_| MalformedTable)?);
+            }
+            offset = offset.saturating_add(line.len());
         }
+        Ok(Self(rows.into_boxed_slice()))
     }
-    start
-}
-fn world_rows(key: &str) -> impl Iterator<Item = Place> + use<'_> {
-    PLACES
-        .get(first_row(key)..)
-        .unwrap_or_default()
-        .lines()
-        .map_while(move |line| {
+    fn starting_at(&self, key: &str) -> &'static str {
+        let table = |start: &u32| PLACES.get(*start as usize..).unwrap_or_default();
+        let i = self.0.partition_point(|start| {
+            table(start)
+                .split_once('|')
+                .is_some_and(|(name, _)| name < key)
+        });
+        self.0.get(i).map_or("", table)
+    }
+    fn rows<'a>(&self, key: &'a str) -> impl Iterator<Item = Place> + use<'a> {
+        self.starting_at(key).lines().map_while(move |line| {
             let mut fields = line.split('|');
             if fields.next()? != key {
                 return None;
@@ -216,6 +215,7 @@ fn world_rows(key: &str) -> impl Iterator<Item = Place> + use<'_> {
                 offered: fields.next() == Some("+"),
             })
         })
+    }
 }
 
 fn city(id: &str) -> Option<String> {
@@ -238,6 +238,7 @@ fn same_zone(a: &str, b: &str) -> bool {
 
 #[derive(Default)]
 struct World {
+    index: PlaceIndex,
     by_phrase: BTreeMap<String, NamedZone>,
     by_id: BTreeMap<&'static str, NamedZone>,
     cities: BTreeMap<String, &'static str>,
@@ -248,7 +249,10 @@ struct World {
 
 impl World {
     fn load() -> Result<Self> {
-        let mut world = Self::default();
+        let mut world = Self {
+            index: PlaceIndex::load()?,
+            ..Self::default()
+        };
         for line in lines(ZONES) {
             let (id, names) = line.split_once('|').ok_or(MalformedTable)?;
             let name = names.split('|').next().ok_or(MalformedTable)?;
@@ -302,7 +306,7 @@ impl World {
             {
                 continue;
             }
-            if let Some(place) = world_rows(begin).find(|p| {
+            if let Some(place) = self.index.rows(begin).find(|p| {
                 regions.iter().any(|region| {
                     p.region == *region
                         || p.region
@@ -327,7 +331,9 @@ impl World {
         })
     }
     fn places(&self, phrase: &Phrase<'_>) -> Vec<NamedZone> {
-        let mut result = world_rows(&phrase.key)
+        let mut result = self
+            .index
+            .rows(&phrase.key)
             .enumerate()
             .filter(|(i, p)| *i == 0 || p.offered)
             .filter_map(|(_, p)| self.named(p))
@@ -433,7 +439,8 @@ impl World {
         let normalized = phrase.key.as_str();
         if normalized.rmatch_indices(' ').any(|(i, _)| {
             normalized.split_at_checked(i).is_some_and(|(city, area)| {
-                self.region_starts.contains(area.trim_start()) && world_rows(city).next().is_some()
+                self.region_starts.contains(area.trim_start())
+                    && self.index.rows(city).next().is_some()
             })
         }) {
             return true;
@@ -448,14 +455,16 @@ impl World {
                 .range(lower.clone()..)
                 .next()
                 .is_some_and(|(s, _)| s.starts_with(&lower))
-            || PLACES
-                .get(first_row(if allow_region { normalized } else { &key })..)
-                .is_some_and(|s| {
-                    s.starts_with(&key)
-                        || allow_region
-                            && s.strip_prefix(normalized)
-                                .is_some_and(|rest| rest.starts_with('|'))
-                })
+            || {
+                let row = self
+                    .index
+                    .starting_at(if allow_region { normalized } else { &key });
+                row.starts_with(&key)
+                    || allow_region
+                        && row
+                            .strip_prefix(normalized)
+                            .is_some_and(|rest| rest.starts_with('|'))
+            }
     }
 }
 
@@ -471,13 +480,11 @@ impl Local {
         let mut result = Self::default();
         let mut pairs = Vec::new();
         let mut rows = Vec::new();
-        for line in lines(files.places) {
-            if let Some((name, forms)) = line.split_once('|') {
-                if let Some(first) = forms.split('|').next() {
-                    result.shown.insert(name, first);
-                }
-                rows.push((name, forms));
+        for (name, forms) in files.place_names() {
+            if let Some(first) = forms.split('|').next() {
+                result.shown.insert(name, first);
             }
+            rows.push((name, forms));
         }
         for (name, forms) in rows.into_iter().rev() {
             pairs.extend(forms.split('|').map(|form| (form, name)));
@@ -627,7 +634,7 @@ impl ZoneNames for Zones {
                 let name = entry.get().canonical(&phrase);
                 let place = if let Some(name) = name {
                     self.world.meanings(&Phrase::new(name)).into_iter().next()
-                } else if entry.files.places.is_empty() {
+                } else if !entry.files.has_places() {
                     world.first().cloned()
                 } else {
                     None

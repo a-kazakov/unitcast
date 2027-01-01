@@ -161,18 +161,29 @@ fn all_places() {
 fn localized_places() {
     let catalog = Catalog::load().unwrap();
     for code in language_codes() {
-        let places = language_files(code).unwrap().places;
+        let places = language_files(code).unwrap();
+        let source = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../data/language")
+            .join(code)
+            .join("places.txt");
+        let raw = if source.exists() {
+            std::fs::read_to_string(source).unwrap()
+        } else {
+            String::new()
+        };
+        // Indexing must preserve even aliases which are not zone names.
+        let expected = raw
+            .lines()
+            .filter(|s| !s.starts_with('#') && !s.is_empty())
+            .map(|s| s.split_once('|').unwrap())
+            .collect::<Vec<_>>();
+        assert_eq!(places.place_names().collect::<Vec<_>>(), expected, "{code}");
         let active = [code.to_string()];
         let z = catalog.zones(&active, code).unwrap();
-        for line in places
-            .lines()
-            .filter(|l| !l.starts_with('#') && !l.is_empty())
-        {
-            let mut fields = line.split('|');
-            let name = fields.next().unwrap();
+        for (name, forms) in places.place_names() {
             if let Some(known) = z.meanings_of(name, &[]).first() {
                 let expected = clock(&known.id);
-                for phrase in fields {
+                for phrase in forms.split('|') {
                     let actual = z.meanings_of(phrase, &active).into_iter().next().unwrap();
                     assert_eq!(clock(&actual.id), expected, "{code} {name} {phrase}");
                 }
