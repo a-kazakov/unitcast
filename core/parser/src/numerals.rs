@@ -393,10 +393,16 @@ impl Reader<'_> {
                             })
                             .collect::<Vec<_>>()
                     };
+                    if alone && targets == folded_key(&suffix.text) {
+                        return false;
+                    }
                     self.parser
                         .entries(&folded_key(&suffix.text))
                         .any(|(_, old)| {
                             old.written_after
+                                && old.language.as_ref().is_none_or(|l| {
+                                    self.word().is_some_and(|w| w.alt.languages.contains(l))
+                                })
                                 && !old.part
                                 && self.parser.entries(&targets).any(|(_, unit)| {
                                     unit.written_after
@@ -408,12 +414,15 @@ impl Reader<'_> {
                 });
             if (alone || next || prefix) && !conversion {
                 if !prefix
-                    && (!alone || self.word().is_some_and(|w| w.space))
                     && self
                         .parser
                         .entries(&folded_key(&suffix.text))
-                        .next()
-                        .is_some()
+                        .any(|(_, entry)| {
+                            entry.language.as_ref().is_none_or(|l| {
+                                self.word().is_some_and(|w| w.alt.languages.contains(l))
+                            })
+                        })
+                    && (!alone || self.word().is_some_and(|w| w.space))
                 {
                     self.penalty = self.penalty.saturating_add(3000)
                 }

@@ -235,6 +235,17 @@ impl Parser {
                         vec![]
                     };
                     if known || !found.is_empty() {
+                        if n > 1
+                            && phrases.is_empty()
+                            && first.text == "-"
+                            && group.get(1).is_some_and(|t| {
+                                self.words.get(&folded_key(&t.text)).is_some_and(|ws| {
+                                    ws.iter().any(|w| matches!(w.sense, Sense::Constant(_)))
+                                })
+                            })
+                        {
+                            continue;
+                        }
                         if self.crosses_join(rest, n, &folded, phrases.last()) {
                             continue;
                         }
@@ -426,6 +437,8 @@ impl Parser {
                 }
                 if let Some(language) = word.lang.and_then(|index| languages.get(index)) {
                     codes.insert(language.clone());
+                } else if languages.len() > 1 {
+                    codes.extend(languages.iter().cloned());
                 }
             }
             if codes.is_empty() && !zones.is_empty() {
@@ -720,6 +733,9 @@ impl Parser {
                 .and_then(|i| self.data.languages.get(i))
                 .map(|l| &l.code);
             let weight = language.and_then(|l| weights.get(l)).copied().unwrap_or(1.);
+            let exact_scale = words
+                .iter()
+                .any(|w| matches!(&w.sense,Sense::Scale(n) if n.text == *name));
             let points = score(Some(0), q.uses(&id)) * weight;
             let languages: BTreeSet<_> = language.cloned().into_iter().collect();
             if !choose_words.insert(id.clone()) {
@@ -734,6 +750,7 @@ impl Parser {
             }
             let mut uses: Vec<_> = words.iter().map(|w| w.sense.clone()).collect();
             if unit_count > 0
+                && points >= prior
                 && uses
                     .iter()
                     .any(|s| matches!(s, Sense::Role(Production::TargetForm, _)))
@@ -804,7 +821,11 @@ impl Parser {
                 3000
             } else if unit_count > 0 && is_word && after_number {
                 if uses.iter().any(|s| matches!(s, Sense::Scale(_))) {
-                    180
+                    if exact_scale && points > prior {
+                        0
+                    } else {
+                        180
+                    }
                 } else {
                     400
                 }
@@ -894,7 +915,7 @@ impl Parser {
         }
         // In a run of adjacent quantities a word of a later language
         // gives way to an earlier language that uses it as a unit.
-        if after_number && !p.token.space && unit_count > 0 {
+        if after_number && unit_count > 0 {
             let first_unit = out
                 .iter()
                 .take(unit_count)
@@ -924,6 +945,37 @@ impl Parser {
             };
             if other >= 5. && alt.unit.is_some() {
                 cost += 4000. * other.log2()
+            }
+            let learned = alt.reading.as_ref().is_some_and(|r| q.uses(r) > 0.);
+            // Unit frequencies should only break ties within the language
+            // of the operator or number word that introduces the amount.
+            if !learned
+                && self.active_languages.len() > 1
+                && ratio > 1.
+                && (alt.uses.iter().any(|s| {
+                    matches!(s,Sense::Scale(n) if n.text != *name) || matches!(s, Sense::Number(_))
+                }) || alt.unit.is_some()
+                    && !after_number
+                    && self
+                        .words
+                        .get(&folded)
+                        .is_some_and(|ws| ws.iter().any(|w| matches!(w.sense, Sense::Constant(_))))
+                    || alt.has(|r| matches!(r, Production::Infix(..))) && unit_count == 0)
+            {
+                cost += 50_000.;
+            }
+            if !learned
+                && alt
+                    .uses
+                    .iter()
+                    .any(|s| matches!(s,Sense::Scale(n) if n.text!=*name))
+                && self.words.get(&folded).is_some_and(|words| {
+                    words
+                        .iter()
+                        .any(|w| matches!(&w.sense,Sense::Scale(n) if n.text==*name))
+                })
+            {
+                cost += 5000.;
             }
             alt.cost = alt.cost.saturating_add(cost as i32)
         }

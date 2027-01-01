@@ -490,6 +490,22 @@ impl Plan {
                         let Some(option) = g.first().and_then(|&i| term.options.get(i)) else {
                             return 4;
                         };
+                        if position
+                            .checked_sub(1)
+                            .and_then(|i| s.terms.get(i))
+                            .is_some_and(|prev| prev.token.value().is_some())
+                            && option.unit.is_some()
+                            && term
+                                .options
+                                .iter()
+                                .any(|o| o.has(|r| matches!(r, Production::Target)))
+                            && s.terms.get(position.saturating_add(1)).is_some_and(|t| {
+                                matches!(t.token.text.as_str(), "+" | "-" | "*" | "×")
+                                    || t.token.text == term.token.text
+                            })
+                        {
+                            return 0;
+                        }
                         if amount
                             && option
                                 .has(|p| matches!(p, Production::Lasting | Production::LeadingRate))
@@ -498,15 +514,15 @@ impl Plan {
                                     matches!(p, Production::Target | Production::JoinUnits)
                                 })
                         {
-                            0
+                            1
                         } else if option
                             .unit
                             .and_then(|index| parser.data.spellings.get(index))
                             .is_some_and(|u| u.written_after && !u.part)
                         {
-                            1
-                        } else {
                             2
+                        } else {
+                            3
                         }
                     });
                 }

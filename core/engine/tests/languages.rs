@@ -258,6 +258,7 @@ fn menus_keep_only_meanings_used_by_the_calculation() {
         (vec!["en"], "250 g * 18 chf/kg"),
         (vec!["es"], "3 m en cm"),
         (vec!["ko"], "섭씨 180도를 화씨로"),
+        (vec!["ko"], "화씨 100도는 섭씨 몇 도"),
         (vec!["ja"], "摂氏180度を華氏に"),
         (vec!["es", "en"], "1200 mxn / 3 en usd"),
     ] {
@@ -323,5 +324,44 @@ fn a_target_with_two_ordinary_prefixes_keeps_both_readings() {
     let e = engine(&["en"], "en");
     let a = e.answer("2 s in ms", &request("en"));
     assert!(a.many_targets);
-    assert_eq!(a.answers.iter().map(|a|a.unit.as_str()).collect::<Vec<_>>(), ["ms", "Ms"]);
+    assert_eq!(
+        a.answers
+            .iter()
+            .map(|a| a.unit.as_str())
+            .collect::<Vec<_>>(),
+        ["ms", "Ms"]
+    );
+}
+
+#[test]
+fn a_second_language_keeps_the_first_languages_reading_when_both_fit() {
+    let mut r = request("en");
+    r.count = 1;
+    let first = engine(&["en"], "en");
+    let mut failed = Vec::new();
+    for (other, text) in [
+        ("az", "-i"),
+        ("az", "0 km/h in min/km"),
+        ("az", "5 mil km"),
+        ("et", "300k K"),
+        ("fil", "10 miles at 3 m/km"),
+        ("fr", "pi/2 in deg"),
+        ("id", "1.5m m2"),
+        ("it", "22 in + 14 in + 9 in in cm"),
+        ("lv", "1 hour and 20 minutes"),
+        ("lv", "100000 s in hours, minutes, and seconds"),
+        ("pl", "1 w + 2 days in hours"),
+        ("pl", "1 w hours"),
+    ] {
+        let expected = &first.answer(text, &r).answers[0].text;
+        let result = engine(&["en", other], "en").answer(text, &r);
+        if result.answers.first().map(|a| &a.text) != Some(expected) {
+            failed.push(format!(
+                "{other} {text}: {:?} {:?}",
+                result.error,
+                result.parsed.map(|p| p.text)
+            ));
+        }
+    }
+    assert!(failed.is_empty(), "{failed:#?}");
 }
