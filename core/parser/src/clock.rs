@@ -349,14 +349,11 @@ impl Reader<'_> {
             // Read the complete name, including a possible numeric offset,
             // before deciding whether a second place follows.
             let source = zone.is_some()
-                && (self.word().is_some_and(|w| {
+                && self.word().is_some_and(|w| {
                     w.alt
-                        .has(|p| matches!(p, Production::Target | CurrentMoment | ZoneLast))
+                        .has(|p| matches!(p, Production::Target | CurrentMoment))
                         || w.alt.zone.is_some()
-                }) || self
-                    .words
-                    .get(self.at.saturating_sub(1))
-                    .is_some_and(|w| w.alt.has(|p| matches!(p, ZoneLast))));
+                });
             if source {
                 self.penalty = self.penalty.saturating_sub(5000);
             } else {
