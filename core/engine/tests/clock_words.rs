@@ -63,6 +63,57 @@ fn a_calendar_difference_offers_its_exact_fraction_in_weeks() {
 }
 
 #[test]
+fn a_relative_case_ending_does_not_multiply_an_unrelated_amount() {
+    let e = engine(&["uz"], "en");
+    let r = request("uz");
+    let phrase = "ikki haftadan so'ng";
+    assert!(
+        e.answer(phrase, &r)
+            .parsed
+            .unwrap()
+            .text
+            .ends_with(" + 2 weeks")
+    );
+    for prefix in ["82405", "ikki yuz ming so'm"] {
+        let text = format!("{prefix} {phrase}");
+        let error = e.answer(&text, &r).error.unwrap();
+        assert_eq!(error.reason, Reason::MissingOperator);
+        assert_eq!(error.span.text(&text), Some("ikki"));
+    }
+}
+
+#[test]
+fn a_date_and_a_separate_current_time_question_are_two_values() {
+    for (code, query, rejected) in [
+        (
+            "sr",
+            "sljedeći petak koliko je sati u Čikagu",
+            "sljedeći petak koliko je sati",
+        ),
+        (
+            "ar",
+            "يوم الاثنين القادم كم الساعة في نيويورك",
+            "يوم الاثنين القادم كم الساعة",
+        ),
+        (
+            "cs",
+            "za 3 dny kolik je hodin ve Varšavě",
+            "za 3 dny kolik je hodin",
+        ),
+        (
+            "bs",
+            "prije 3 dana koliko je sati u New Yorku",
+            "prije 3 dana koliko je sati",
+        ),
+    ] {
+        let response = engine(&[code], "en").answer(query, &request(code));
+        let error = response.error.unwrap();
+        assert_eq!(error.reason, Reason::IncompatibleUnits, "{query}");
+        assert_eq!(error.span.text(query), Some(rejected), "{query}");
+    }
+}
+
+#[test]
 fn an_optional_suffix_on_elapsed_time_adds_no_language_evidence() {
     let e = engine(&["tr"], "tr");
     let r = request("tr");

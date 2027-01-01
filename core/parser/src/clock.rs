@@ -176,15 +176,28 @@ impl Reader<'_> {
 
     /// A question about the time may stand between a moment and its
     /// destination or after a named place.
-    pub fn time_question(&self, left: &Value) -> bool {
-        left.moment()
-            && self.has(|p| matches!(p, CurrentMoment))
-            && (self.zone_follows()
-                || match &left.node.kind {
-                    Expr::Time(_, Some(_)) | Expr::Convert(..) => true,
-                    Expr::Moment(_, zone) => zone.source.is_some(),
-                    _ => false,
-                })
+    pub fn time_question(&mut self, left: &Value) -> Result<bool> {
+        if !left.moment() || !self.has(|p| matches!(p, CurrentMoment)) {
+            return Ok(false);
+        }
+        let destination = self.zone_follows();
+        // A question about the present cannot supply an hour for
+        // a preceding calendar day or a relative date.
+        if destination && matches!(left.node.kind, Expr::Date(_) | Expr::Binary(..)) {
+            let span = left.span().union(self.span());
+            self.step();
+            if self.has(|r| matches!(r, Production::Target)) {
+                self.step();
+            }
+            self.zone(false)?;
+            return Err(incompatible(span));
+        }
+        Ok(destination
+            || match &left.node.kind {
+                Expr::Time(_, Some(_)) | Expr::Convert(..) => true,
+                Expr::Moment(_, zone) => zone.source.is_some(),
+                _ => false,
+            })
     }
     /// A written clock prefix also serves as a relation in many languages.
     /// Try its clock reading before taking an operator or the end of a range.

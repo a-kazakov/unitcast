@@ -1228,7 +1228,7 @@ impl<'a> Reader<'a> {
                 self.end_of_conversion()?;
                 continue;
             }
-            if self.time_question(&left) {
+            if self.time_question(&left)? {
                 self.step();
                 continue;
             }
@@ -1304,6 +1304,22 @@ impl<'a> Reader<'a> {
                         }
                     })
                 });
+                // A case ending followed by a relative marker belongs
+                // to the duration. It cannot also price a preceding sum.
+                if post.is_some()
+                    && self.has(|p| matches!(p, RangeStartSuffix))
+                    && self
+                        .get(1)
+                        .is_some_and(|w| w.alt.has(|p| matches!(p, RelativeSuffix(_))))
+                    && self
+                        .words
+                        .get(saved)
+                        .is_some_and(|w| w.alt.number_word().is_some())
+                    && facts.right_duration
+                {
+                    self.at = saved;
+                    return Err(self.failure(Reason::MissingOperator));
+                }
                 if min > CONVERSION && post.is_some_and(|apply| apply(&facts) == Action::Share) {
                     // A postposed percentage question takes the entire sum.
                     self.at = saved;
