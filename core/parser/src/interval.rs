@@ -233,6 +233,13 @@ impl Reader<'_> {
             return Err(incompatible(span));
         }
         let shape = if operator == Operator::Subtract && left.moment() && right.moment() {
+            // Keep the start of a completed interval intact on retry.
+            // If only the right operand was ambiguous, the enclosing
+            // expression can still require a shift of a known moment.
+            if matches!(self.clocks, ClockReading::Ambiguous(first) if first >= left.span().start && first < left.span().end)
+            {
+                self.clocks = ClockReading::Moment;
+            }
             if left.inferred == Some(Inferred::Year) && right.inferred == Some(Inferred::Year) {
                 align_years(&mut right.node.kind, &mut left.node.kind)
                     .ok_or_else(|| incompatible(span))?;
@@ -245,12 +252,6 @@ impl Reader<'_> {
             } else {
                 left = self.resolve_time(left)?;
                 right = self.resolve_time(right)?
-            }
-            // A later break can require elapsed fields. Its reading must
-            // leave both endpoints of a completed interval intact.
-            if matches!(self.clocks, ClockReading::Ambiguous(first) if first >= span.start && first < span.end)
-            {
-                self.clocks = ClockReading::Moment;
             }
             Shape::quantity(duration)
         } else if matches!(operator, Operator::Add | Operator::Subtract)
