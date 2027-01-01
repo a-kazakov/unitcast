@@ -70,6 +70,7 @@ pub fn module_policies() -> Graph {
             "unitcast-rules",
             "jiff",
             "serde_json",
+            "allocation-counter",
         ],
     );
     allow("unitcast-replay", &["unitcast", "serde", "serde_json"]);
