@@ -40,6 +40,14 @@ fn bounded_allocations_on_a_phone_stack() {
     std::thread::Builder::new()
         .stack_size(512 * 1024)
         .spawn(move || {
+            for opener in ["between ", "from "] {
+                let query = opener.repeat(31) + "5";
+                assert_eq!(
+                    w.parse(&query).err().map(|e| e.reason),
+                    Some(unitcast_parser::Reason::TooComplex),
+                    "{query}"
+                );
+            }
             for chain in [
                 (|n| repeated("1", 4 * n, "+")) as fn(usize) -> String,
                 |n| "9:00".to_owned() + &" + 1 min".repeat(3 * n),
