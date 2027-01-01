@@ -69,6 +69,7 @@ diopter|one=Dioptrie;Dioptrien|dpt|
 =EUR||Euros
 =GBP||Pfund Sterling
 =CHF|SFr.|Schweizer Franken,Fränkli
+=PLN||Zloty,Złoty,Polnischer Zloty,Polnische Zloty
 =BTC||Bitcoin,Bitcoins
 +liter-per-100-km|l auf 100 km,Liter auf 100 km,Liter pro 100 km,l pro 100 km,Liter auf 100 Kilometer
 square-decameter|Ar||
