@@ -235,10 +235,19 @@ impl Parser {
                 end: offset.saturating_add(width(start, end)),
             };
             offset = span.end;
-            let kind = kind.ok_or(ParseError {
-                reason: Reason::InvalidNumber,
-                span,
-            })?;
+            let Some(kind) = kind else {
+                // A later malformed number cannot hide an earlier unknown word.
+                // Reuse the tokens already scanned up to the first bad digit.
+                if let Err(first) = self.prepare(query, &scan.tokens, false)
+                    && first.reason == Reason::UnknownWord
+                {
+                    return Err(first);
+                }
+                return Err(ParseError {
+                    reason: Reason::InvalidNumber,
+                    span,
+                });
+            };
             scan.tokens.push(Token {
                 span,
                 text,
