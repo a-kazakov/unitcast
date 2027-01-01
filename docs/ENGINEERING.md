@@ -1,72 +1,130 @@
 # Engineering rules
 
-Product requirements: `docs/SPEC.md` (source of truth). These rules are mandatory; Codex checks every pull request against both files.
+[The specification](SPEC.md) defines product behaviour. The following implementation rules are mandatory.
+[The module table](../CLAUDE.md) lists allowed dependencies and commands.
 
-## 1. Pipeline
-text + locale + current moment + unit catalog -> **parser** -> operation tree -> **evaluator** (catalog factors, rates) -> value, unit, source, target -> **converter** -> answers.
+## 1. Shared engine
 
-The parser decides what is written. The evaluator decides how much it is. The converter decides what to show it in. The evaluator calculates with one number type, `Scalar`: a fraction in the ordinary case, but it may have an imaginary part or be infinite. An operation that only knows ordinary numbers asks for `real()`, which fails for the others. The parser never sees a conversion factor or an exchange rate.
+The Cargo workspace is in `core/`. Construct `unitcast::Engine` once for the active languages and
+the display language. Share it across threads and rebuild it when either changes. For each query,
+call `Engine::answer(text, &request)`. The request supplies the instant, zone rules, region, locale
+patterns, rates, local units, reading choices, scores and answer count. The response contains the
+parsed line, menus, ordered answers with exact forms and copy texts, unit buttons and any error.
+`Response::record` projects a successful query and optional copied answer into history and scores.
+The platform decides when to save it. The engine never consults a clock, default locale, file,
+network or process-wide state.
 
-## 2. Parser library (strict)
-- A separate pure Kotlin/JVM Gradle module (or module group) with no Android dependency.
-- **No special cases in the core.** No `if`/`when` on a concrete word, unit, dimension or currency anywhere in the tokenizer, grammar, reading search or tree. New behaviour is added by a new rule or by data, never by a branch in the core.
-- **No hardcoded units.** No unit, currency, dimension name, symbol, alias or prefix appears in the library. It receives a catalog: names and forms, the dimension exponents, the written numerator/denominator of compound units, and prioritised readings for ambiguous spellings.
-- **No narrow rules.** A rule may depend on positions, dimensions and data from the catalog or the language file. It may not depend on which unit, currency, kind of quantity, number form or word happens to be there, unless the meaning of the word itself requires it. A legitimate special case is data, a mark or a priority in `units.txt`, `currencies.txt` or the language file, never a condition in the code and never a sentence "only for X" in the documents.
-- **Each context-dependent word is its own module** (per, at, in, over, of, off, on, for, by, into, than, after/before, from/to/until, article a/an, percent, ...): one isolated package with one responsibility, a documented contextual contract, its own tests, and registration through a common interface. A rule must not know other rules, and the core must not know any rule. The rules live in a Gradle module the core does not depend on, so the compiler enforces it.
-- Rules see only roles, dimensions and written numerators/denominators, never identities of units.
-- **Readings.** An ambiguous token carries readings in priority order. The parser tries combinations, drops those whose dimensions do not work and those that cannot be calculated at their place (a unit with an arbitrary zero, a mark in the catalog, has no multiples), and takes the one with the fewest demotions. If none works, it reports the error of the top-priority reading. All surviving readings stay available to the UI. The query may carry the readings that the user prefers, best first: they go before the others in the priority order. The parser does not know where they come from, and without them nothing changes. A name that several places have is such a token too: the language pack gives its places in order (`ZoneNames.meaningsOf`), and the zone in the tree keeps the word. A word that is no unit in one of two active languages has a `WordReading` for each of them: it says whose words go first at this place, and the parser reads the query once for each of these readings to find out whether they differ.
-- **Long queries.** There is no limit for the number of ambiguous words, and the work grows in step with the length of the query. Reading it again with another meaning for one word takes over every earlier result that has not asked for this word (`Reach`, `Memo`) and joins an earlier chain of values where it goes on in the same way (`EarlierChain`). So everything in the search asks for words through `QueryWords`, and only for those that it needs: a rule for the beginning of the query looks at the position first. A word whose other meaning makes another valid calculation has a tree of its own, and this is the only work that is done for each of these words. `BoundsTest` measures the work with every language.
-- The other meanings of a target are answers and no choices. The engine evaluates them all: it exchanges a unit in the tree (`Target.exchanged`), because there can be dozens of currencies, and reads the query again for anything else.
-- Every node keeps its source span. Errors carry a span and a typed reason, not a message string.
-- Unknown words are errors. A number directly before "(" is an error (`6/2(1+2)`, `2(3+4)`); before a constant or a function it multiplies (`2pi`, `2sqrt(3)`).
-- The parsed line prints only numbers, units, dates, functions, parentheses and `+ − × ÷ / ^ →`; `/` stands before a unit. Feeding it back must give the same tree meaning (property-tested).
-- The line states every assumption that can change the result. The length of a month or a year is one: each length is a unit of the catalog with the same names (`CatalogUnit.usual` is the first of them), the evaluator writes it into the tree for the line (`withLengths`), and the catalog knows these names, so the line can be typed. Months that follow the calendar stay months. A unit of an angle that the text leaves open is another one (`sin(30 degrees)`, `25 radians → degrees`): it has a menu like an ambiguous word, and the same preferences choose it (`OpenAngles`).
-- Same input, same output: no clock, locale default, I/O or global state inside.
+The parser decides what was written. The evaluator applies unit scales, rates and calendar rules.
+The converter chooses units for the result. The engine assembles the answer and checks that the
+displayed names can be typed back. The host command `replay` reads JSON lines and a fixed rate feed.
+
+`core/bindings` describes the native interface once for UniFFI. Generate Kotlin from it and keep the
+same interface for Swift. The Rust engine also builds for WebAssembly without the native bindings.
+In `android/`, `EngineCalculator` adapts the generated API to `Calculator`. Screen tests supply
+prepared answers through that interface. JVM integration tests load the host library and a device
+test loads the one packaged in the APK.
+
+### Safety and limits
+
+- Every crate declares `#![forbid(unsafe_code)]`. Only generated binding code may handle raw pointers.
+  Keep the workspace Clippy denials for unchecked indexing, arithmetic, panics and placeholders.
+  Return typed errors. The engine and the native query boundary catch unexpected unwinding and
+  return `Internal`.
+- Reject more than 20,000 UTF-16 code units or 1,000 split tokens, and reject 32 levels of parentheses.
+  Bound recursive descent, numeric sizes and the depth and size of arithmetic traces independently.
+  The growth tests exercise long queries and a 512 KiB stack. The public API fuzz test mutates
+  corpus rows in parallel and checks the returned spans, menus and errors.
+
+## 2. Parser
+
+- The parser has no dependency on the catalog, rules, evaluator or platforms. It receives spellings,
+  dimensions, written numerators and denominators, priorities and grammatical marks. Conversion
+  factors and exchange rates stay outside the parser.
+- No code branches on a particular unit, currency, dimension, language or word. Put exceptions in
+  the data as marks or priorities. No real unit name, symbol, alias, prefix or currency appears in
+  parser or rule code, tests, fixtures or comments.
+- Each context-dependent word has an independent module in `core/rules`, a documented contract and
+  its own tests. The engine registers the rules. They bind roles to productions and act on `Facts`
+  about positions, dimensions and written operands. They cannot inspect unit identities or use
+  one another.
+- A token can have several readings, including places with a shared name and words whose role
+  depends on the language. Try preferred readings first. Reject inconsistent dimensions and
+  forbidden operations, such as multiples of a unit with an arbitrary zero. Keep viable readings
+  available in menus and report the highest-priority failure if none works. Other meanings of a
+  target become answers in order.
+- `Analysis` shares tokens, phrases and alternatives across changes of reading. Search groups
+  equivalent choices while retaining distinct menu entries and limits attempts according to the
+  number of terms. Never build the whole product of ambiguous readings in memory.
+- Every node keeps its source span. A failure carries a typed reason and a span. Positions in
+  input and output are UTF-16 offsets. Unknown words are errors. A number before `(` is an error
+  (`6/2(1+2)`, `2(3+4)`). A number before a constant or function multiplies (`2pi`, `2sqrt(3)`).
+- The parsed line prints only numbers, units, dates, functions, parentheses and `+ − × ÷ / ^ →`.
+  A slash stands before a unit. Retyping it must preserve its meaning. Show every assumption that
+  affects the calculation, including an implied angle unit or duration of a month or year.
+  Calendar months stay calendar months. Offer choices for open assumptions in the same menus.
 
 ### Contracts of the trickiest words
 `per`: right side is a number with a unit that cancels a *written* denominator on the left -> multiply; number with a unit but nothing to cancel -> divide; bare unit -> part of the unit (divide); bare units of one dimension on both sides and no numbers -> conversion factor (`feet per mile` = 5280).
-`at` with a rate on the right: left matches the rate's denominator -> multiply; its numerator -> divide; both -> the side that is written in the same unit as the left side, the denominator first, and an error if there is none; neither -> the same for one factor of the left side, or else an error. The core compares the units (`sideOf`), so the rule still sees no unit. A quantity that is no rate is for one of the unit on the left. Between a day and a time of day it joins them into one moment.
+`at` with a rate on the right: left matches the rate's denominator -> multiply; its numerator -> divide; both -> the side that is written in the same unit as the left side, the denominator first, and an error if there is none; neither -> the same for one factor of the left side, or else an error. The parser compares the units and passes the matching sides to the rule. A quantity that is no rate is for one of the unit on the left. Between a day and a time of day it joins them into one moment.
 `in`, `over` and `for` before a number with a unit: one side cancels a written or implied denominator of the other -> multiply; otherwise -> divide. `in` before a bare unit is a conversion. If the unit only fits what the value has above the line, it keeps the units below it.
 A target at the end of the query needs no word if the value converts to it; any other bare unit after a value is an error. A word for a conversion that also names a unit is such a target if nothing follows it and no other word has to change its meaning for that. A bare unit at the beginning, before a conversion, is one of it, or the target if `in` and an amount follow.
-A target may be several units (`Target.Units`), in the order of the query. The parser compares their dimensions and standards; the converter sorts them by size and divides the amount. It also rounds the last number, the only one that the interface does not round, because this can change the numbers before it. The answers of a query without a target use the same code (`combinedAnswer`) with the sets of units in `units.txt`; no code knows which units belong together.
+A target may be several units (`Target::Units`), in the order of the query. The parser compares their dimensions and standards; the converter sorts them by size and divides the amount. It also rounds the last number, the only one that the interface does not round, because this can change the numbers before it. The answers of a query without a target use the same code with the sets of units in `units.txt`; no code knows which units belong together.
 
-### Proof the library is unit-agnostic
-The parser test suite runs on an invented catalog (made-up words and dimensions). An architecture test fails the build if the parser modules contain a real unit or currency name, depend on the unit data, or if the core refers to a rule. It also fails if a string in any other module but those with the data is the name of a unit or a currency. `SubstitutionTest` takes the phrases that work and puts units of every other kind into them.
+### Architecture tests
 
-## 3. Units, rates, language
-- Units, currencies and joke/historical units are data in a separate module, with exact factors. No other module names one; the units that dates need are `CalendarUnits` and the currency of the rates is `ExchangeRates.BASE_CURRENCY`. Temperature is affine; moments are not durations; fuel use may convert through the reciprocal.
-- Within one displayed unit each dimension uses one unit (no h and year together).
-- The words, forms, number and date patterns of every language are data in `:language`. Adding a language must not touch parser, evaluator, converter or engine code, and no code names a language.
-- Exact arithmetic where it matters; no binary-float artefacts in answers.
-- Rates: daily from https://github.com/fawazahmed0/exchange-api, from `latest.currency-api.pages.dev` and, if that fails, from jsDelivr, which keeps `@latest` for up to 12 hours; cached with the date; the last cache works offline, and a bundled snapshot works on first launch. The app looks for newer rates each time it becomes visible, and WorkManager every few hours (`RatesWorker`), silently and with the same `RatesStore`, because only one may write the file. The button in the settings downloads them whatever their date is, and says what has happened. The work is scheduled when the engine is ready, so it does not slow the start.
+The parser tests use an invented catalog. The Rust architecture suite checks the Cargo graph,
+rule isolation, environmental dependencies and vocabulary derived from the actual tables. It
+checks Kotlin production literals too. The Android architecture suite checks Gradle dependencies.
+Keep a deliberate violation for every check. Integration tests substitute units of unrelated
+kinds in the same phrases. See [the test map](../core/TESTS.md).
+
+## 3. Units, rates and language
+
+- Edit the text tables under `core/data` and `core/catalog/data`. The catalog build indexes the
+  language folders and stores shared place names once. At runtime it prepares the selected
+  languages. Adding a language must require no parser, evaluator, converter or engine code.
+- Use exact factors. Temperatures are affine, moments and durations are distinct, and a reciprocal
+  can express fuel use. Each dimension in a displayed unit uses a single unit.
+- `Scalar` represents fractions, complex pairs of fractions and infinities. Operations requiring
+  a real number check `real()`. Parse decimal rates without a binary floating-point intermediate.
+  Round the screen and copy texts from the values.
+- The caller can supply newer zone rules. Android reads the newest available system tzdata archive
+  if its version exceeds the bundled one and supplies TZif records through `ZoneData`. Jiff reads
+  those records. Missing or malformed records fall back to `jiff-tzdb`. To refresh the snapshot,
+  run `cargo update -p jiff-tzdb` in `core/`, test the workspace and commit `Cargo.lock`.
+- `:rates` downloads the [daily feed](https://github.com/fawazahmed0/exchange-api) from
+  `latest.currency-api.pages.dev`, with jsDelivr as a fallback. The core validates the table
+  and keeps its date. Use the last good cache offline and the bundled snapshot on first launch.
+  One `RatesStore` serialises writes. Check for updates on becoming visible and every few hours
+  through `RatesWorker`, scheduled after engine startup. A manual refresh reports the outcome.
 
 ## 4. App and UX
 - Current official guidance only: read it before writing code (section 6), and record what was adopted in `docs/STANDARDS.md` with links and dates. Prefer stable releases; justify every alpha or beta.
 - Material 3 Expressive, dark theme, edge-to-edge, predictive back, adaptive layouts, TalkBack, large fonts.
 - The app has a look of its own: the colours of the icon in one fixed light and one fixed dark scheme (`Colors.kt`), never those of the wallpaper. Every colour is a role of the scheme, also in menus and snackbars. Only a toast has the colours of the system. A test checks the contrast of the texts.
 - Queries, answers, unit buttons and titles are in the poster font (`PosterType.kt`), running text in the font of the system. A word with a letter that the poster font does not have is in the font of the system as a whole, and smaller: no word is in two fonts. If the poster font has the script but not the letter, all words of the text are. Every text in a poster style goes through `inPosterFont`. The form of some letters depends on the language. In this font these are the Cyrillic ones, with one set for Bulgarian and another one under a language tag for all others. So the styles themselves have a list of locales (`posterLocales`), which also reaches the field: the first language of the user that is written in Cyrillic decides, and every one but Bulgarian gets the tag of the usual letters.
-- The answers are a table (`answerTable`), and the main one is its first row: in the same columns and colours, only a little larger. So the table is measured before the rows are drawn, and `Answers` gets the space of all of them. Where the other answers are in a second column of the screen, they are a table of their own. The column of the numbers is as wide as the widest one of them. If an amount does not fit into its line that way, all amounts of the table get the same smaller size (`commonSize`). The rows that are in the way leave the column only if that makes the size larger by the factor `CONSIDERABLY_LARGER`; there is no other limit and no rule for a kind of unit. What is no amount starts at the edge. The space between two parts of an amount (`5 ft 9.29 in`) is wider than the one between a number and its unit. Whether an answer is rounded is in `ShownAnswer.roundedAt`, with the place of the sign ≈. `Rounding` compares the value with the number on the screen. Where only an error of the arithmetic could make the difference, or hide one, it calculates the query once more with 120 digits; that takes less than a millisecond, and few queries need it. What is a number is in `ShownAnswer.numbers`; the app never reads the text again to find out, and never asks for a unit.
+- The answers are a table (`answerTable`), and the main one is its first row: in the same columns and colours, only a little larger. So the table is measured before the rows are drawn, and `Answers` gets the space of all of them. Where the other answers are in a second column of the screen, they are a table of their own. The column of the numbers is as wide as the widest one of them. If an amount does not fit into its line that way, all amounts of the table get the same smaller size (`commonSize`). The rows that are in the way leave the column only if that makes the size larger by the factor `CONSIDERABLY_LARGER`; there is no other limit and no rule for a kind of unit. What is no amount starts at the edge. The space between two parts of an amount (`5 ft 9.29 in`) is wider than the one between a number and its unit. Whether an answer is rounded is in `ShownAnswer.roundedAt`, with the place of the sign ≈. `Scalar::rounded` compares the value with the displayed number and rechecks close cases at 120 digits. What is a number is in `ShownAnswer.numbers`; the app never reads the text again to find out, and never asks for a unit.
 - The app opens with the cursor in the field and the keyboard up. A result needs no button.
 - **The keyboard never breaks the layout.** Lay out inside the area above the IME. The input, the parsed line and the main answer are always fully visible; the row of units comes next, as wide as the window and below all columns, and the number of alternative conversions is computed from the height that remains, whole rows only. Cover it with UI tests: small phone, landscape, split screen, font scale 2.0, keyboard open and closed.
 - An empty field shows one sentence about the app and example queries in the space of the answers, whole rows only, and moves nothing. The queries are a resource, at most seven short ones that fit the country of the language: the first one is foreign money without a target. A test calculates all of them there, and the app calculates one when it is tapped. A tapped example is not a query of the user (no count, no history) until its text changes or an answer is copied.
-- The line below a rounded main answer (`ShownAnswer.exact`) comes from the value, never from the digits, and does not depend on how the query is written: `ExactEvaluator` walks the same tree with `ExactNumber`, a sum of fractions times roots and powers of pi and e, and ends at the first step without such a value. It only calculates numbers: the unit, the zero and the dimension of each step are those that the evaluator gives it, so that no rule about units exists twice. A test compares every form of the corpus with the 100 digits for a copy. The exact values of a function are a part of its definition (`ExactFunctions.kt`); the engine knows no function or unit by name for this, except for the signs of roots. `ExactForm` decides what is short, by one size for all forms and without a list of units or functions. The line shares the height of the main answer.
-- One tap copies an answer in the first of its ways (`ShownAnswer.copies`), a long press opens a menu with all of them; the icon is a part of the same button. The engine writes these texts from the values, next to the text for the screen. Nothing takes the separators out of a text again, and nothing asks for a unit. The numbers with more digits (`ShownAnswer.preciseCopies`) are calculated only after a long press and off the main thread. The one with ten digits after the point is rounded from the one with 100 digits. `LongNumbers` evaluates the same tree twice, with 640 and with 1280 digits, and offers only digits in which both agree, also where the screen, with its fewer digits, has lost some. Both may be wrong in the same way where a function jumps, so `Jumps` compares the argument with the place of the jump. If they are too close, it asks `ExactEvaluator`, and if that does not know, it calculates the argument again with other digits: only if both results are clearly on one side, or are the same because nothing was rounded, the side is sure. Long operations are none; typing must never stutter: parsing runs off the main thread and stale results are dropped.
+- The exact line under a rounded main answer shares its height. `Scalar::exact_form` uses the arithmetic trace to build a bounded sum of fractions times roots and powers of π and e. The evaluator alone determines dimensions, scales and offsets. Omit an exact form that is too large or only restates the input. Tests compare exact forms with the digits offered for copying.
+- One tap copies the first of `ShownAnswer.copies`. A long press shows all available ways, including more digits. The icon belongs to the same button. The core supplies these texts with the answers. For inexact operations it verifies the digits at 640 and 1280 digits of precision and checks for jumps. Omit uncertain digits. Round a ten-place copy from the longer copy. Keep calculations off the main thread and discard stale results.
 - Errors appear on Enter only, also for unfinished input, and stay until the text changes. Without Enter keep the last useful state, and dim it at once, without an animation, while the text has no answer.
 - A word with several readings is a control inside the text of the formula (`ReadingsControl`): inline content, so the line breaks and the direction stay those of one text. All its sizes are in em, so it shrinks with the formula, and it is as wide as its name, which is never cut. Words with one reading are plain text. A formula that is out of date keeps its controls, disabled, so that typing moves nothing.
 - Menus must not take the focus: that would close the keyboard (`OpenMenu`). The only exception is a menu that is opened with the keys of a physical keyboard. Before Android 13, the keyboard gets the back key first, so the screen closes an open menu before that (`MenuGuard`). So the touch that closes a menu also reaches what is below it, and a button there ignores it (`MenuState`). Nothing may connect the keyboard to the field anew while the user types: a character would be lost. The keyboard stays when the device is turned.
 - Text that shrinks is laid out at the size that it gets, and all of it fits. No line ends inside a date or a time; a copy has ordinary spaces.
-- The texts of the app are in every language of `:language` and in `locales_config.xml`, so the user can choose the language of the app in the settings of Android. The string `language` of each file is the code of the language that the parsed line and the answers have. From right to left, formulas and numbers with signs stay readable: `ShownText` adds the marks of the direction to what the screen shows, never to what is copied, and a name of several words keeps its own direction as a whole. The name of a unit that stands alone, as on a button, goes through `directedAs`: otherwise °C becomes C°.
+- The texts of the app are in every language in `core/data/language` and in `locales_config.xml`, so the user can choose the language of the app in the settings of Android. The string `language` of each file is the code of the language that the parsed line and the answers have. From right to left, formulas and numbers with signs stay readable: `ShownText` adds the marks of the direction to what the screen shows, never to what is copied, and a name of several words keeps its own direction as a whole. The name of a unit that stands alone, as on a button, goes through `directedAs`: otherwise °C becomes C°.
 - The user waits for the engine at every start. What it does for every unit of the catalog must be cheap.
 - The pages on top of the main screen are the values of `Page`; each has a parent, and one transition follows the back gesture of all of them.
 - At the first start the languages of the enabled keyboards become the list of the user (`Languages.setUp`), and it is stored at once. After that only the settings change it, and nobody asks for the keyboards again. Asking the `InputMethodManager` needs no permission, but the `queries` element of the manifest: without it Android shows only the current keyboard and those of the system. Another list needs another engine, which is built in the background, and a calculation waits for the one that belongs to the list. The examples of the empty field follow the list too (`exampleQueries`), so the bundle must not be split by language.
-- **One score decides every preference** (`docs/RANKING.md` has the whole model): `Score` in `:parser:core`, (start + uses) × hints. The start is the place in the order of the data, the uses are how often the user has lately used it, and each hint is a factor. It orders the meanings of a word, the languages, the places, the units of an angle, the answers and the buttons above the keyboard. No other rule about preferences, no thresholds, and no unit, currency, language or dimension that the code names: whatever needs one is a special case. What is local, today the currency of the country, comes from the app as a set of units (`Options.local`), and `Score.localFirst` puts it in the place of the first candidate that measures the same. The app never stores it. The app has two lists of uses: one of units, places and meanings of words, and one of languages. A preference never turns an answer into an error, and what a line or a button shows means the same if it is typed again, whatever the user prefers (both tested on the whole corpus): a name that means something else to this user is replaced by another spelling (`ClearNames`). A button types exactly the text that it shows. After an amount it is there only if the text with its unit converts exactly that amount.
+- **One score decides every preference.** The [ranking model](RANKING.md) uses (start + uses) × hints. The start comes from table order. History supplies recent uses, and each hint is a factor. Use this score for words, languages, places, angle units, answers and buttons. Keep separate usage lists for languages and for all other choices. `Request.local` supplies local units for this query only and puts them first among equivalent candidates. Preferences must never turn an answer into an error. If a name would mean something else when retyped with these preferences, choose another spelling. Each button types its label and, after an amount, must convert exactly that amount.
 
 ## 5. Repository, CI, releases
 - Changes reach `main` only through a pull request, only by **squash and merge**. Merge commits are forbidden. Branch off current `main`; update a branch by rebase.
 - Small pull requests with one purpose; the description says what changed and how it was tested, with screenshots for UI.
-- `ci` job on each PR: build, all unit and architecture tests, Android lint, formatting, static analysis, screenshot/UI tests that run without a device; uploads an installable debug APK.
-- `codex-review` commit status: the reviewer starts its workflow after each review; success or failure only from the review of the current head commit. A new commit has no status, so it cannot be merged before its review.
-- A new version starts the build by itself: when the version changes on `main`, the release workflow tags it, builds the signed release APK, and the bundle (AAB) for the stores, in GitHub Actions and publishes both in a GitHub Release. Neither is built by hand.
+- CI checks Rust formatting, Clippy, dependencies, iOS bindings and WebAssembly, verifies generated Kotlin, runs Android static analysis and both builds, then runs the suites and uploads a debug APK. The full test run, including the connected device in CI, has a hard limit of 180 + 1800 / logical cores seconds. Warn above half the limit.
+- Require green `ci` and `codex-review` on the current head before merging.
+- A new version starts the build by itself: when `android/version.properties` changes on `main`, the release workflow tags it, builds the signed release APK, and the bundle (AAB) for the stores, in GitHub Actions and publishes both in a GitHub Release. Neither is built by hand.
 - Signing uses repository secrets `SIGNING_KEYSTORE_BASE64` and `SIGNING_KEYSTORE_PASSWORD` (PKCS12, alias `unitcast`). A release without them fails clearly. Never commit a key. The repository is public.
 - Debug builds use the suffix `.debug`, so they install next to the release.
 - Third-party actions are pinned by commit SHA, workflow permissions are minimal, dependency updates are automated.
