@@ -159,7 +159,11 @@ impl Reader<'_> {
                     // like a bare unit followed by a denominator.
                     self.penalty = self.penalty.saturating_sub(500);
                 }
-                let value = if self.unit().is_some() && self.get(1).is_none() {
+                let value = if self.unit().is_some()
+                    && self.get(1).is_none_or(|w| {
+                        w.alt.has(|p| matches!(p, CurrentMoment))
+                            && w.alt.has(|p| matches!(p, ClockPrefix | ZoneLast))
+                    }) {
                     if self.converts(word.token) {
                         return Err(self.failure(Reason::Syntax));
                     }

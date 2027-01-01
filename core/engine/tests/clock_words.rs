@@ -83,6 +83,18 @@ fn a_relative_case_ending_does_not_multiply_an_unrelated_amount() {
 }
 
 #[test]
+fn a_clock_or_zone_marker_can_introduce_a_calendar_destination() {
+    for (code, query, target) in [
+        ("et", "15.01.2026 kell New Yorgis", "→ New York"),
+        ("sk", "o týždeň čas v Moskve", "+ 1 week → Moscow"),
+    ] {
+        let response = engine(&[code], "en").answer(query, &request(code));
+        let parsed = response.parsed.unwrap().text;
+        assert!(parsed.ends_with(target), "{query}: {parsed}");
+    }
+}
+
+#[test]
 fn a_date_and_a_separate_current_time_question_are_two_values() {
     for (code, query, rejected) in [
         (

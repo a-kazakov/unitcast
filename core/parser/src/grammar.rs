@@ -896,6 +896,10 @@ impl<'a> Reader<'a> {
                 left = self.per_unit(left, units.list)?;
                 continue;
             }
+            if self.time_question(&left)? {
+                self.step();
+                continue;
+            }
             let operation = w.alt.roles().find_map(|(part, _)| {
                 if let Infix(level, right, apply) = part {
                     Some((level, right, apply))
@@ -1226,10 +1230,6 @@ impl<'a> Reader<'a> {
                 }
                 left = self.target(left, true)?;
                 self.end_of_conversion()?;
-                continue;
-            }
-            if self.time_question(&left)? {
-                self.step();
                 continue;
             }
             if min <= JOIN && matches!(left.kind(), Kind::Date | Kind::Time) && self.starts_value()

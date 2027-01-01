@@ -183,7 +183,10 @@ impl Reader<'_> {
         let destination = self.zone_follows();
         // A question about the present cannot supply an hour for
         // a preceding calendar day or a relative date.
-        if destination && matches!(left.node.kind, Expr::Date(_) | Expr::Binary(..)) {
+        if destination
+            && !self.has(|p| matches!(p, ClockPrefix | ZoneLast))
+            && matches!(left.node.kind, Expr::Date(_) | Expr::Binary(..))
+        {
             let span = left.span().union(self.span());
             self.step();
             if self.has(|r| matches!(r, Production::Target)) {
