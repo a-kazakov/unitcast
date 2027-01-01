@@ -38,11 +38,57 @@ impl<'a> Reader<'a> {
                 .is_some_and(|w| w.alt.uses.iter().any(|s| matches!(s, Sense::Prefix(_))))
     }
     pub fn spelled(&self, s: &UnitSpelling, span: Span, sign: i32) -> Vec<UnitFactor> {
+        let span = match s.reading.factors.as_slice() {
+            [(id, -1)] if !s.written_after => self.denominator_span(&s.text, id, span),
+            _ => span,
+        };
         s.reading
             .factors
             .iter()
             .map(|(id, n)| UnitFactor::new(id, n.saturating_mul(sign), span))
             .collect()
+    }
+    // Some languages write the denominator and its preposition as
+    // one word. Link the label to the unit when both pieces are known.
+    fn denominator_span(&self, name: &str, id: &str, span: Span) -> Span {
+        if name.encode_utf16().count() != span.end.saturating_sub(span.start) {
+            return span;
+        }
+        let stem = |part: &str| {
+            self.parser
+                .entries(&folded_key(part))
+                .any(|(_, s)| matches!(s.reading.factors.as_slice(), [(other,1)] if other == id))
+        };
+        let role = |text: &str, test: fn(Production) -> bool| {
+            self.parser
+                .words
+                .get(&folded_key(text))
+                .is_some_and(|words| {
+                    words
+                        .iter()
+                        .any(|word| matches!(word.sense,Sense::Role(p,_) if test(p)))
+                })
+        };
+        for (i, _) in name.char_indices().skip(1).take(64) {
+            let Some((left, right)) = name.split_at_checked(i) else {
+                break;
+            };
+            let end = |p| matches!(p, UnitFirst | Ignore | TargetForm);
+            if stem(left) && (role(&format!("_{right}"), end) || role(right, end)) {
+                return Span {
+                    end: span.start.saturating_add(left.encode_utf16().count()),
+                    ..span
+                };
+            }
+            let start = |p| matches!(p, JoinUnits);
+            if stem(right) && (role(left, start) || role(&format!("{left}_"), start)) {
+                return Span {
+                    start: span.end.saturating_sub(right.encode_utf16().count()),
+                    ..span
+                };
+            }
+        }
+        span
     }
     /// A name for a rate can also spell out its numerator and
     /// denominator separately. In a quantity, associate each visible label
@@ -79,6 +125,7 @@ impl<'a> Reader<'a> {
         let mut amount = None;
         let start = self.span();
         loop {
+            let prefix = self.span();
             let mut power = 1i32;
             if let Some(n) = self.word().and_then(|w| {
                 w.alt.uses.iter().find_map(|s| {
@@ -181,8 +228,18 @@ impl<'a> Reader<'a> {
             let quotient = entry.reading.factors.iter().any(|(_, n)| *n < 0)
                 && entry.reading.factors.iter().any(|(_, n)| *n > 0);
             let mut units = self.spelled(entry, span, 1);
-            if !target && !inverted && quotient && entry.text.contains(' ') {
+            if !inverted && quotient && entry.text.contains(' ') {
                 self.rate_spans(&mut units, span);
+            }
+            if before > 1
+                && let [unit] = units.as_mut_slice()
+                && unit.span.end < span.end
+                && let Some(text) = prefix.union(unit.span).text(&self.query.text)
+                && self.parser.entries(&folded_key(text)).any(|(_, name)| {
+                    matches!(name.reading.factors.as_slice(), [(id, n)] if *id == unit.id && *n == before)
+                })
+            {
+                unit.span = prefix.union(unit.span);
             }
             if power > 1 && self.previous().start == span.end
                 && let [unit] = units.as_mut_slice()

@@ -537,3 +537,43 @@ fn a_conjunction_can_replace_a_word_for_price_or_time() {
     let answer = engine(&["it", "en"], "en").answer("50% in decimal", &r);
     assert_eq!(answer.languages, ["en"]);
 }
+
+#[test]
+fn a_local_rate_name_does_not_hide_a_reading_of_the_target() {
+    let e = engine(&["en", "az"], "en");
+    let response = e.answer("0.5 * 9.8 m/s^2 * (3 s)^2 in m", &request("en"));
+    assert_eq!(response.answers[0].text, "44.1 m");
+    assert!(response.menus.is_empty());
+    assert_eq!(response.readings.len(), 1);
+    assert_eq!(
+        (response.readings[0].start, response.readings[0].end),
+        (29, 30)
+    );
+}
+
+#[test]
+fn the_source_of_a_rate_excludes_an_attached_particle() {
+    for (code, text, source) in [
+        ("zh", "5元每公斤", "公斤"),
+        ("ko", "시간당 만원씩 8시간", "시간"),
+        ("km", "5000 រៀលក្នុងមួយគីឡូជាដុល្លារ", "គីឡូ"),
+        ("bn", "৫ সপ্তাহে কত দিন", "সপ্তাহ"),
+        ("hy", "2,5 լիտրը քանի մլ է", "լիտր"),
+        (
+            "hy",
+            "30 քառակուսի մետրը քանի քառակուսի ֆուտ է",
+            "քառակուսի մետր",
+        ),
+    ] {
+        let line = engine(&[code], "en")
+            .answer(text, &request(code))
+            .parsed
+            .unwrap();
+        assert!(
+            line.segments
+                .iter()
+                .any(|s| s.source.text(text) == Some(source)),
+            "{text} {line:?}"
+        );
+    }
+}

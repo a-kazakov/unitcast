@@ -40,7 +40,45 @@ impl Analysis<'_> {
             ..
         } = self;
         let large = *large;
-        let first = parser.search(q, sentence, large);
+        let mut first = parser.search(q, sentence, large);
+        // A compound name can cover an ambiguous factor. Reading its
+        // pieces independently may leave another target alive. Keep the
+        // complete name and its span when both parses mean the same thing.
+        if let Ok(parsed) = &mut first
+            && sentence.terms.len() < split.len()
+            && let Expr::Convert(source, Target::Unit(units), _) = &parsed.tree.kind
+            && sentence.terms.iter().any(|t| {
+                t.token.span.end <= source.span.end
+                    && t.options.iter().any(|o| {
+                        matches!(&o.reading, Some(Reading::Unit(u))
+                    if u.factors.len()>1 || u.factors.iter().any(|(_,n)| *n>1))
+                    })
+            })
+            && units.iter().any(|factor| {
+                !parsed.ambiguous_words.iter().any(|w| w.span == factor.span)
+                    && sentence.terms.iter().any(|t| {
+                        t.token.span == factor.span
+                            && t.options
+                                .iter()
+                                .filter(|o| o.unit.is_some())
+                                .nth(1)
+                                .is_some()
+                    })
+            })
+            && let Ok(short) = parser.prepare(q, split, true)
+            && let Ok(other) = parser.search(q, &short, large)
+            && parsed.tree.same_meaning(&other.tree)
+        {
+            for word in other.ambiguous_words {
+                if units.iter().any(|u| u.span == word.span)
+                    && matches!(word.selected, Reading::Unit(_))
+                    && !parsed.ambiguous_words.iter().any(|w| w.span == word.span)
+                {
+                    parsed.ambiguous_words.push(word);
+                }
+            }
+            parsed.ambiguous_words.sort_by_key(|w| w.span);
+        }
         if first.is_err()
             && (sentence.terms.len() < split.len() || sentence.compound)
             && !sentence.has_complete_time_phrase()
