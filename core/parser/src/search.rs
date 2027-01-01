@@ -668,9 +668,9 @@ impl Diagnosis {
             // A clock can take a source before its destination. Once
             // the sum has failed the first conversion word and both
             // places are outside the arithmetic expression.
-            if let [n, op, rest @ .., city] = terms
+            if let [n, operator, rest @ .., city] = terms
                 && n.token.value().is_some()
-                && matches!(op.token.text.as_str(), "+" | "-")
+                && matches!(operator.token.text.as_str(), "+" | "-")
                 && place(city)
             {
                 for window in rest.windows(3) {
