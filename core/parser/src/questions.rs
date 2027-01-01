@@ -101,6 +101,38 @@ impl Reader<'_> {
         let division =
             separator.token.text == "/" || separator.alt.has(|p| matches!(p, UnitQuestion));
         let after = self.get(offset.saturating_add(2));
+        if self.at == 0
+            && !asking
+            && division
+            && after.is_some_and(|w| w.alt.unit.is_some())
+            && self
+                .get(3)
+                .is_some_and(|w| w.alt.has(|p| matches!(p, Production::Target)))
+        {
+            let start = self.span();
+            // A leading compound unit can name the target of the
+            // following amount. Try the complete sum before one factor.
+            for minimum in [SUM, PHRASE] {
+                let mut source = Self::new(self.parser, self.query, self.words.clone());
+                source.depth = self.depth;
+                let Ok(entry) = source.read_units(true, false) else {
+                    continue;
+                };
+                source.step();
+                let Ok(value) = source.expression(minimum) else {
+                    continue;
+                };
+                if value.shape.dim != self.parser.shape(&entry.list).dim {
+                    continue;
+                }
+                self.at = source.at;
+                self.angles.extend(source.angles);
+                self.penalty = self.penalty.saturating_add(source.penalty);
+                return self
+                    .convert(value, crate::Target::Unit(entry.list), self.from(start))
+                    .map(Some);
+            }
+        }
         if !asking
             && division
             && self.get(3).is_some_and(|w| {

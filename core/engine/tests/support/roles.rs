@@ -9,7 +9,7 @@ use std::collections::BTreeSet;
 use unitcast_catalog::Language;
 use unitcast_evaluator::{Evaluator, factors};
 use unitcast_number::integer;
-use unitcast_parser::{PrintedWords, RoleWord, UnitPlace};
+use unitcast_parser::{Expr, Node, PrintedWords, RoleWord, Target, UnitPlace};
 
 const TIME: &[&str] = &["hour", "minute", "day"];
 const LENGTH: &[&str] = &["kilometer", "meter"];
@@ -292,6 +292,28 @@ fn examples(engine: &Engine) -> BTreeSet<Pair> {
     out
 }
 
+// Amounts that differ only in source positions have identical evaluation,
+// conversion, and display. Keep the exact operator tree and unit order,
+// including counts and powers. Always parse both texts independently.
+fn clear_positions(node: &mut Node) {
+    node.span = Default::default();
+    match &mut node.kind {
+        Expr::Quantity(child, units)
+        | Expr::PerUnit(child, units)
+        | Expr::Convert(child, Target::Unit(units), _) => {
+            for u in units {
+                u.span = Default::default();
+            }
+            clear_positions(child)
+        }
+        Expr::Binary(_, left, right) => {
+            clear_positions(left);
+            clear_positions(right)
+        }
+        _ => {}
+    }
+}
+
 fn compare(e: &Engine, pairs: BTreeSet<Pair>) -> Vec<String> {
     let code = e.shown.code;
     let mut r = Request::new(
@@ -307,18 +329,18 @@ fn compare(e: &Engine, pairs: BTreeSet<Pair>) -> Vec<String> {
     let eval = Evaluator::new(&e.catalog, &r.rates.values, zone, r.zones.as_ref());
     let check = |batch: &[Pair]| {
         let mut q = q.clone();
-        let mut answer = |text: &String| {
-            // These pairs compare only the first displayed answer. Stop
-            // before computing alternative readings, buttons and history.
+        let mut parse = |text: &String| {
             q.text.clone_from(text);
-            let tree = e.parser.parse(&q).ok()?.tree;
-            let value = eval.evaluate(&tree).ok()?;
-            let inputs = written(&tree)
+            e.parser.parse(&q).ok().map(|p| p.tree)
+        };
+        let answer = |tree: &Node, text: &str| {
+            let value = eval.evaluate(tree).ok()?;
+            let inputs = written(tree)
                 .into_iter()
                 .filter(|u| u.iter().all(|f| !f.open))
                 .map(factors)
                 .collect::<Vec<_>>();
-            Render::new(e, &r, &tree, &inputs)
+            Render::new(e, &r, tree, &inputs)
                 .forms(&value, text, &eval, &prefs)?
                 .into_iter()
                 .next()
@@ -327,9 +349,20 @@ fn compare(e: &Engine, pairs: BTreeSet<Pair>) -> Vec<String> {
         let mut failures = vec![];
         for group in batch.chunk_by(|a, b| a.signs == b.signs) {
             let signs = &group[0].signs;
-            let expected = answer(signs);
+            let mut reference = parse(signs);
+            let expected = reference.as_ref().and_then(|tree| answer(tree, signs));
+            if let Some(node) = &mut reference {
+                clear_positions(node)
+            }
             for pair in group {
-                let actual = answer(&pair.words);
+                let mut tree = parse(&pair.words);
+                if let Some(node) = &mut tree {
+                    clear_positions(node);
+                    if expected.is_some() && tree == reference {
+                        continue;
+                    }
+                }
+                let actual = tree.as_ref().and_then(|tree| answer(tree, &pair.words));
                 if expected.is_none() || actual != expected {
                     failures.push(format!(
                         "{code} {} {actual:?} → {signs} {expected:?}",

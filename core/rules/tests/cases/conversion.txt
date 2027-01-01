@@ -64,3 +64,7 @@ cubic blips in 6 cubic bloops	6 bloops^3 → blips^3
 cubic blips per cubic bloops	1 bloop^3 → blips^3
 6 bloops / 2 ero blips alo	6 bloops ÷ 2 → blips
 3/5 ero % alo	3 ÷ 5 → %
+5 bloops in blips * 2	Syntax: *
+5 bloops in blips / 2	Syntax: /
+(5 bloops in blips) * 2	(5 bloops → blips) × 2
+blips/zork in 20 bloops / 2 zorks	20 bloops ÷ 2 zorks → blips/zork

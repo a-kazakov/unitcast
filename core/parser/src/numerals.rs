@@ -62,7 +62,8 @@ impl Reader<'_> {
                                 .is_some_and(|t| t.token.text == "/")
                 });
             let blocked = self.get(3).is_some_and(|next| {
-                matches!(next.token.text.as_str(), "^" | "!" | "/")
+                matches!(next.token.text.as_str(), "^" | "!")
+                    || next.token.text == "/" && !next.space
                     || matches!(next.token.kind, TokenKind::Exponent(_))
                     || next
                         .alt

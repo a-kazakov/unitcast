@@ -79,7 +79,9 @@ impl<'a> Reader<'a> {
                 && let Some(rate) = self.parser.data.units.get(id).and_then(|u| u.rate.as_ref())
                 && rate.numerator == self.parser.shape(&list).dim
             {
-                self.penalty = self.penalty.saturating_sub(3000);
+                // Even a symbol with several calendar variants ahead of
+                // it remains a valid reading when it cancels exactly.
+                self.penalty = self.penalty.saturating_sub(15_000);
             }
             self.step();
             if !entry.reading.count.is_one() {
@@ -245,7 +247,7 @@ impl<'a> Reader<'a> {
         self.whole_at(offset) == Some(1)
             && self
                 .get(offset.saturating_add(1))
-                .is_some_and(|w| w.token.text == "/" && !w.space)
+                .is_some_and(|w| w.token.text == "/")
             && self.unit_after(offset.saturating_add(2)).is_some()
     }
     pub fn next_target(&self) -> bool {
@@ -282,28 +284,22 @@ impl<'a> Reader<'a> {
         })
     }
 
-    /// A last number takes its own unit. In particular, a power ends in the
-    /// exponent, and a difference of clocks ends in the last clock reading.
+    /// Only a bare number takes its own unit. The last digit of a
+    /// complete calendar date or clock reading belongs to that reading.
     fn ends_in_number(&self, value: &Value) -> bool {
         let mut node = value.node.as_ref();
-        let end = self.previous().end;
+        let last = self.previous();
+        let end = last.end;
         if let Expr::Binary(Operator::Subtract, left, right) = &node.kind {
             let clock = |n: &Node| matches!(n.kind, Expr::Time(..) | Expr::Moment(..));
-            let last_number = self
-                .at
-                .checked_sub(1)
-                .and_then(|i| self.words.get(i))
-                .is_some_and(|w| w.token.value().is_some());
-            let minute = self
-                .at
-                .checked_sub(2)
-                .and_then(|i| self.words.get(i))
-                .is_some_and(|w| w.token.text == ":");
-            if last_number
-                && !minute
+            if (left.span == last || right.span == last)
                 && clock(left)
                 && clock(right)
-                && (left.span.end == end || right.span.end == end)
+                && self
+                    .at
+                    .checked_sub(1)
+                    .and_then(|i| self.words.get(i))
+                    .is_some_and(|w| w.token.value().is_some())
             {
                 return true;
             }
@@ -573,7 +569,7 @@ impl<'a> Reader<'a> {
                 if first.iter().filter(|u| u.exponent < 0).count() > 1
                     && self.words.iter().any(|w| w.alt.multiple)
                 {
-                    self.penalty = self.penalty.saturating_add(2400);
+                    self.penalty = self.penalty.saturating_add(12_000);
                 }
                 if !shape.below.is_empty() {
                     let mut above = first.iter().filter(|u| u.exponent > 0);
@@ -595,7 +591,9 @@ impl<'a> Reader<'a> {
                     });
                     if repeats || variable {
                         self.penalty = self.penalty.saturating_add(
-                            if self.words.iter().any(|w| w.alt.multiple) {
+                            if shape.dim == value.shape.dim
+                                && self.words.iter().any(|w| w.alt.multiple)
+                            {
                                 5800
                             } else {
                                 60
@@ -657,6 +655,11 @@ impl<'a> Reader<'a> {
                             .parser
                             .shape(entries.first().ok_or_else(|| incompatible(span))?);
                     }
+                }
+                // A denominator that cancels an entire ambiguous unit
+                // should not outrank conversion to a reciprocal rate.
+                if shape.dim.is_none() && !shape.below.is_empty() {
+                    self.penalty = self.penalty.saturating_add(2000);
                 }
                 if shape.dim != value.shape.dim {
                     if shape.dim == value.shape.dim.inverse() {

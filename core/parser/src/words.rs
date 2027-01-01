@@ -64,6 +64,73 @@ impl Parser {
         }
         limit
     }
+    fn joins_units(&self, key: &str) -> bool {
+        self.words.get(key).is_some_and(|words| {
+            words.iter().any(|w| {
+                matches!(
+                    w.sense,
+                    Sense::Role(Production::JoinUnits | Production::Target, _)
+                )
+            })
+        })
+    }
+    // A longer expression for the current time or a place may span a
+    // complete unit and the next connector, in either order. Keep the
+    // connector when neighboring amounts already call for a quotient.
+    fn crosses_join(&self, rest: &[Token], n: usize, key: &str, previous: Option<&Phrase>) -> bool {
+        if n != 2
+            || previous.is_none()
+            || self.joins_units(key)
+            || rest.get(n).is_some_and(|next| next.value().is_some())
+        {
+            return false;
+        }
+        let Some(first) = rest.first() else {
+            return false;
+        };
+        let Some(next) = rest.get(1) else {
+            return false;
+        };
+        if !next.space {
+            return false;
+        }
+        let role = self.words.get(key).is_some_and(|senses| {
+            senses.iter().any(|w| {
+                matches!(
+                    w.sense,
+                    Sense::Role(
+                        Production::CurrentMoment
+                            | Production::ClockPrefix
+                            | Production::ZoneFirst
+                            | Production::RelativeDay
+                            | Production::LeadingRate,
+                        _
+                    )
+                )
+            })
+        });
+        if !role
+            && !self
+                .entries(key)
+                .any(|(_, u)| u.reading.factors.iter().all(|(_, p)| *p < 0))
+        {
+            return false;
+        }
+        let left = folded_key(&first.text);
+        let right = folded_key(&next.text);
+        if self.joins_units(&left)
+            && self.entries(&right).next().is_some()
+            && previous.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some())
+        {
+            return true;
+        }
+        self.entries(&left).next().is_some()
+            && self.joins_units(&right)
+            && rest.get(n).is_some_and(|after| {
+                let key = folded_key(&after.text);
+                self.entries(&key).next().is_some() || self.joins_units(&key)
+            })
+    }
     pub(crate) fn prepare(
         &self,
         q: &Query,
@@ -108,10 +175,11 @@ impl Parser {
                     .is_some_and(|t| t.kind == TokenKind::Word || t.text == "-");
             if numbered || calendar || matches!(first.kind, TokenKind::Word | TokenKind::Sign) {
                 let limit = if short {
-                    if rest
-                        .get(1)
-                        .is_some_and(|t| !t.space && matches!(t.text.as_str(), "'" | "’" | "-"))
-                    {
+                    if rest.get(1).is_some_and(|t| {
+                        !t.space
+                            && (matches!(t.text.as_str(), "'" | "’" | "-")
+                                || first.text == "-" && !first.space && t.kind == TokenKind::Word)
+                    }) {
                         2
                     } else {
                         1
@@ -160,30 +228,9 @@ impl Parser {
                         vec![]
                     };
                     if known || !found.is_empty() {
-                        if n > 1
-                            && self.words.get(&folded).is_some_and(|words| {
-                                words.iter().any(|w| {
-                                    matches!(w.sense, Sense::Role(Production::RelativeDay, _))
-                                })
-                            })
-                            && phrases.last().is_some_and(|p| {
-                                self.entries(&folded_key(&p.token.text)).next().is_some()
-                            })
-                            && self
-                                .words
-                                .get(&folded_key(&first.text))
-                                .is_some_and(|words| {
-                                    words.iter().any(|w| {
-                                        matches!(w.sense, Sense::Role(Production::JoinUnits, _))
-                                    })
-                                })
-                            && group.get(1..).is_some_and(|tail| {
-                                self.entries(&folded_key(&key(tail))).next().is_some()
-                            })
-                        {
+                        if self.crosses_join(rest, n, &folded, phrases.last()) {
                             continue;
                         }
-
                         if n > 1
                             && self
                                 .words
@@ -219,6 +266,8 @@ impl Parser {
                             && self.words.get(&folded).is_some_and(|words| {
                                 words.iter().any(|w| {
                                     matches!(w.sense, Sense::Role(Production::ZoneFirst, _))
+                                }) && !words.iter().any(|w| {
+                                    matches!(w.sense, Sense::Role(Production::LeadingRate, _))
                                 })
                             })
                             && rest.get(n).is_some_and(|next| {
@@ -411,11 +460,25 @@ impl Parser {
                 .last()
                 .is_some_and(|t: &Term| t.token.value().is_some());
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
+            // A capitalized zone after a clock can coincide with the
+            // weekday initials in a different active language.
+            if !phrase.zones.is_empty()
+                && phrase.token.text.chars().all(char::is_uppercase)
+                && terms.last().is_some_and(|t| {
+                    t.options.iter().any(|a| {
+                        a.has(|r| matches!(r, Production::Meridiem(_) | Production::ClockSuffix))
+                    })
+                })
+            {
+                options.retain(|a| !a.uses.iter().any(|s| matches!(s, Sense::Weekday(_))));
+            }
             let next = phrases.get(i.saturating_add(1));
             if options.len() > 1
                 && next.is_none_or(|p| {
                     p.token.kind == TokenKind::Sign
                         && !matches!(p.token.text.as_str(), "(" | "-" | "+")
+                        || p.token.kind == TokenKind::Word
+                            && self.joins_units(&folded_key(&p.token.text))
                 })
             {
                 // A spelling offered on both sides has only one usable
@@ -432,7 +495,20 @@ impl Parser {
                         .is_none_or(|u| u.written_after || !afters.contains(&&u.reading))
                 });
             }
+            let joining = options
+                .iter()
+                .any(|option| option.has(|r| matches!(r, Production::JoinUnits)))
+                && terms
+                    .last()
+                    .is_some_and(|prior| prior.options.iter().any(|o| o.unit.is_some()))
+                && next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some());
             for option in &mut options {
+                if joining && option.has(|r| matches!(r, Production::JoinUnits)) {
+                    option.cost = option.cost.saturating_sub(100);
+                }
+                if joining && option.uses.iter().any(|s| matches!(s, Sense::Constant(_))) {
+                    option.cost = option.cost.saturating_add(10_000);
+                }
                 if option
                     .unit
                     .and_then(|i| self.data.spellings.get(i))
@@ -533,31 +609,21 @@ impl Parser {
             }];
             terms.pop();
         }
-        // Repeated, explicit half-day marks establish clock syntax even when
-        // the two clocks cannot legally be combined by the chosen operator.
-        let mut markers = Vec::new();
-        for (i, pair) in terms.windows(2).enumerate() {
-            let [hour, mark] = pair else { continue };
+        // An explicit half-day mark after an hour establishes clock syntax
+        // even where the chosen operator cannot accept a time of day.
+        let mut hour = false;
+        for term in &mut terms {
             if hour
-                .token
-                .text
-                .parse::<u8>()
-                .is_ok_and(|n| (1..=12).contains(&n))
-                && mark
+                && term
                     .options
                     .iter()
                     .any(|a| a.has(|r| matches!(r, Production::Meridiem(_))))
             {
-                markers.push(i.saturating_add(1));
+                term.options.retain(|a| a.unit.is_none());
             }
+            hour = term.token.text.len() <= 2 && term.token.text.parse::<u8>().is_ok();
         }
-        if markers.len() >= 2 {
-            for i in markers {
-                if let Some(t) = terms.get_mut(i) {
-                    t.options.retain(|a| a.unit.is_none());
-                }
-            }
-        }
+        disambiguate_connectors(&mut terms);
         Ok(Sentence {
             terms,
             language_count: languages.len(),
@@ -873,16 +939,54 @@ impl Parser {
             alt.cost = (rank as i32).saturating_mul(100)
         }
         out.extend(names);
-        out.sort_by_key(|(_, a)| {
+        // Sentence penalties are whole numbers. Within a tied class retain
+        // the precise score so a small increase in uses can change the order.
+        let order = |a: &Alternative| {
             (
                 a.cost,
                 a.unit.is_some(),
                 a.uses.iter().any(|s| matches!(s, Sense::Function(_))),
             )
-        });
+        };
+        out.sort_by(|(x, a), (y, b)| order(a).cmp(&order(b)).then_with(|| y.total_cmp(x)));
         out.into_iter().map(|(_, alt)| alt).collect()
     }
 }
+// Between bare units a connector cannot introduce an amount, a clock
+// reading, or the dimensions of a rectangle. Avoid their Cartesian
+// product before searching the actual alternatives for joins and targets.
+fn disambiguate_connectors(terms: &mut [Term]) {
+    use Production::*;
+    for position in 1..terms.len() {
+        let Some([prior, current, next, following @ ..]) =
+            terms.get_mut(position.saturating_sub(1)..)
+        else {
+            continue;
+        };
+        if !current
+            .options
+            .iter()
+            .any(|option| option.has(|r| matches!(r, JoinUnits | Target)))
+            || !prior.options.iter().any(|a| a.unit.is_some())
+            || !next.options.iter().any(|a| a.unit.is_some())
+            || following.first().is_some_and(|p| p.token.value().is_some())
+        {
+            continue;
+        }
+        let unit_only = |a: &Alternative| {
+            a.unit.is_some() || a.has(|r| matches!(r, ClockMinute | ClockSuffix | Ordinal))
+        };
+        if !prior.options.iter().all(unit_only) || !next.options.iter().all(unit_only) {
+            continue;
+        }
+        current.options.retain(|o| {
+            !o.multiple
+                || !o.has(|r| matches!(r, Infix(..)))
+                || o.has(|r| matches!(r, JoinUnits | Target | ImpliedOne | UnitQuestion))
+        });
+    }
+}
+
 impl Alternative {
     pub fn roles(&self) -> impl Iterator<Item = (Production, Option<i32>)> + '_ {
         self.uses.iter().filter_map(|s| {

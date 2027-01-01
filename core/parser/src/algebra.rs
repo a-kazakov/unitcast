@@ -340,10 +340,9 @@ impl Reader<'_> {
             exact_above: same_id(true),
             exact_below: same_id(false),
             reverse_numerator: matches_side(&left_above, &right.dim),
-            reverse_exact_above: l
-                .units
-                .iter()
-                .any(|a| a.exponent > 0 && r.units.iter().any(|b| b.id == a.id)),
+            reverse_exact_above: matches!(r.units.as_slice(), [unit] if
+                l.units.iter().any(|a| a.exponent > 0 && unit.id == a.id) &&
+                !l.units.iter().any(|a| a.exponent < 0 && unit.id == a.id)),
             same: left.dim == right.dim,
             side: !r.plain()
                 && self

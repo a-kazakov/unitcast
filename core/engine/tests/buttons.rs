@@ -288,6 +288,23 @@ fn additional_targets_preserve_the_expression_and_displayed_amount() {
     for (languages, format, text, required) in [
         (&["en"][..], "en", "5:30 - 4:15", "hour"),
         (&["en"][..], "en", "23:59:59 - 0:00:01", "minute"),
+        (&["en"][..], "en", "25:10 - 9:00", "second"),
+        (&["ar"][..], "ar", "100 ريال في الساعة", "SAR/millisecond"),
+        (&["eu"][..], "eu", "80 € gehi %21", "USD"),
+        (&["eu"][..], "eu", "80 euro ken %20", "USD"),
+        (&["gl", "en"][..], "en", "5a", "milliampere"),
+        (
+            &["en"][..],
+            "en",
+            "10 kΩ * 100 µF * ₹10",
+            "INR*kiloohm*microfarad",
+        ),
+        (
+            &["en"][..],
+            "en",
+            "10 kg for 5 days * log 1000",
+            "kilogram/day",
+        ),
         // In these bilingual rows the letter after the amount can also be an article.
         (&["en", "af"][..], "en", "12v * 2a", "watt"),
         (&["af", "en"][..], "en", "5a", "milliampere"),
@@ -312,6 +329,27 @@ fn additional_targets_preserve_the_expression_and_displayed_amount() {
             if let Some(shown) = before.answers.iter().find(|a| a.key == main.key) {
                 assert_eq!(main.number, shown.number, "{query}");
             }
+        }
+    }
+}
+
+#[test]
+fn inverse_targets_after_a_leading_symbol_keep_the_original_currency() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for text in ["1 / USD 10", "1 / $10", "cosh(i*pi) / 15% off $89"] {
+        let result = e.answer(text, &r);
+        let buttons = result.buttons.unwrap();
+        assert_eq!(buttons[0].key, "/USD", "{text}");
+        for suffix in ["USD⁻¹", "USD^-1"] {
+            let edit = format!("{text} {suffix}");
+            let after = e.answer(&edit, &r);
+            assert_eq!(after.answers[0].key.as_deref(), Some("/USD"), "{edit}");
+            assert_eq!(
+                after.parsed.unwrap().text,
+                format!("{} → USD^-1", result.parsed.as_ref().unwrap().text),
+                "{edit}"
+            );
         }
     }
 }
