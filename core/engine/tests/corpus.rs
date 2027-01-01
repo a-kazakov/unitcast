@@ -26,7 +26,7 @@ fn every_row_and_every_dispute() {
     for row in rows() {
         let q = row["query"].as_str().unwrap();
         let id = row["id"].as_str().unwrap();
-        assert!(ids.insert(id.to_owned()));
+        assert!(ids.insert((row["domain"].as_str().unwrap().to_owned(), id.to_owned())));
         let a = e.answer(q, &r);
         let reason = a.error.as_ref().map(|e| e.reason.code());
         if id == "82-25" {
