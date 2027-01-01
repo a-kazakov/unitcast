@@ -43,6 +43,12 @@ No ads, no tracking, no account; the app goes online only for the exchange rates
 
 Kotlin and Jetpack Compose. The app is called `unitcast` in the code. It is split into Gradle modules: the parser knows no
 units, the units and languages are data, and the evaluator, the converter and the app build on them.
+[CLAUDE.md](CLAUDE.md) has the table of the modules and all commands.
+
+- [docs/SPEC.md](docs/SPEC.md): what the app does
+- [docs/ENGINEERING.md](docs/ENGINEERING.md): the rules for the code
+- [docs/LANGUAGE.md](docs/LANGUAGE.md): how queries are read, and the languages
+- [docs/RANKING.md](docs/RANKING.md): the one score behind every choice
 
 You need JDK 21 and the Android SDK with `platforms;android-37.2` and `build-tools;36.0.0`. Set `ANDROID_HOME`, then run:
 
