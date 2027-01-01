@@ -36,7 +36,10 @@ impl World {
         }
     }
     fn parse(&self, text: &str) -> Result<Parsed, ParseError> {
-        self.p.parse(&Query {
+        self.p.parse(&self.query(text))
+    }
+    fn query(&self, text: &str) -> Query {
+        Query {
             text: text.into(),
             now: self.r.now,
             zone: self.r.zone.clone(),
@@ -47,7 +50,7 @@ impl World {
             languages: Default::default(),
             preferred: Default::default(),
             local: Default::default(),
-        })
+        }
     }
     fn eval(&self) -> Evaluator<'_> {
         Evaluator::new(
@@ -399,3 +402,6 @@ fn parse_and_print_at_the_limits() {
 
 #[path = "support/growth.rs"]
 mod growth;
+
+#[path = "support/readings.rs"]
+mod alternatives;
