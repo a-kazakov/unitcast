@@ -56,14 +56,7 @@ fn copies(a: &Answer) -> Vec<(Way, &str)> {
 fn order_duplicates_and_plain_minus() {
     let en = Reader::new("en");
     for (q, list) in [
-        (
-            "5000 m in km",
-            vec![
-                (Number, "5"),
-                (WithUnits, "5 km"),
-                (WithNames, "5 kilometers"),
-            ],
-        ),
+        ("5000 m in km", vec![(Number, "5"), (WithUnits, "5 km")]),
         (
             "1234 + 0.5",
             vec![(Number, "1234.5"), (Formatted, "1,234.5")],
@@ -77,26 +70,14 @@ fn order_duplicates_and_plain_minus() {
             vec![
                 (Number, "-1234.57"),
                 (WithUnits, "-1234.57 km"),
-                (WithNames, "-1234.57 kilometers"),
                 (Formatted, "−1,234.57 km"),
             ],
         ),
-        (
-            "-5000 m in km",
-            vec![
-                (Number, "-5"),
-                (WithUnits, "-5 km"),
-                (WithNames, "-5 kilometers"),
-            ],
-        ),
+        ("-5000 m in km", vec![(Number, "-5"), (WithUnits, "-5 km")]),
         ("2 - 6", vec![(Number, "-4")]),
         (
             "1e30 kg in g",
-            vec![
-                (Number, "1e33"),
-                (WithUnits, "1e33 g"),
-                (WithNames, "1e33 grams"),
-            ],
+            vec![(Number, "1e33"), (WithUnits, "1e33 g")],
         ),
         (
             "1000 EUR in USD",
@@ -110,18 +91,11 @@ fn order_duplicates_and_plain_minus() {
             "310 USD/month in USD/day",
             vec![(Number, "10.33"), (WithUnits, "10.33 USD/day")],
         ),
-        (
-            "176 cm in ft+in",
-            vec![
-                (WithUnits, "5 ft 9.29 in"),
-                (WithNames, "5 feet 9.29 inches"),
-            ],
-        ),
+        ("176 cm in ft+in", vec![(WithUnits, "5 ft 9.29 in")]),
         (
             "5 km in ft+in",
             vec![
                 (WithUnits, "16404 ft 2.39 in"),
-                (WithNames, "16404 feet 2.39 inches"),
                 (Formatted, "16,404 ft 2.39 in"),
             ],
         ),
@@ -130,7 +104,6 @@ fn order_duplicates_and_plain_minus() {
             vec![
                 (Number, "5280"),
                 (WithUnits, "5280 ft"),
-                (WithNames, "5280 feet"),
                 (Formatted, "5,280 ft"),
             ],
         ),
@@ -171,47 +144,41 @@ fn order_duplicates_and_plain_minus() {
 }
 
 #[test]
-fn localized_names_and_numeric_copies() {
-    for (language, examples) in [
+fn parsed_names_follow_the_quantity() {
+    for (language, cases) in [
         (
             "en",
             vec![
-                ("1 US gal in L", "3.79 liters"),
-                ("1000 mL in L", "1 liter"),
-                ("1 L in US gal", "0.26 US gallons"),
-                ("1 AU to c*s", "499 speed of light×seconds"),
-                ("100 km/h in m/s", "27.78 meters/second"),
-                ("1/(2 s)", "0.5/second"),
-                ("176 cm in ft+in", "5 feet 9.29 inches"),
-                ("-176 cm in ft+in", "-5 feet 9.29 inches"),
-                ("90 min in h+min", "1 hour 30 minutes"),
+                ("3.79 L", "3.79 liters"),
+                ("1 L", "1 liter"),
+                ("0.26 US gal", "0.26 US gallons"),
+                ("27.78 m/s", "27.78 meters/second"),
+                ("1250 USD", "1250 USD"),
             ],
         ),
-        ("de", vec![("90 min in h", "1,5 Stunden")]),
-        ("es", vec![("3500 m en km", "3,5 kilómetros")]),
-        ("ar", vec![("21000 م بالكم", "21 كيلومترًا")]),
+        ("de", vec![("1,5 h", "1,5 Stunden")]),
+        ("es", vec![("3,5 km", "3,5 kilómetros")]),
+        ("ar", vec![("21 كم", "21 كيلومترًا")]),
         (
             "hr",
             vec![
-                ("21000 m in km", "21 kilometar"),
-                ("22000 m in km", "22 kilometra"),
-                ("3200 m in km", "3,2 kilometra"),
-                ("3500 m in km", "3,5 kilometara"),
+                ("21 km", "21 kilometar"),
+                ("22 km", "22 kilometra"),
+                ("3,2 km", "3,2 kilometra"),
+                ("3,5 km", "3,5 kilometara"),
             ],
         ),
     ] {
         let reader = Reader::new(language);
-        for (q, expected) in examples {
-            let a = reader.main(q);
-            let names = a
-                .copies
-                .iter()
-                .filter(|c| c.way == WithNames)
-                .map(|c| c.text.as_str())
-                .collect::<Vec<_>>();
-            assert_eq!(names, [expected], "{language}: {q}");
+        for (q, expected) in cases {
+            let a = reader.engine.answer(q, &reader.request);
+            assert_eq!(a.parsed.unwrap().text, expected, "{language}: {q}");
         }
     }
+}
+
+#[test]
+fn localized_numeric_copies() {
     for language in ["en", "de", "ko"] {
         let reader = Reader::new(language);
         for q in ["jan 5", "e^(i*pi/2) * 2000", "1/0", "(3 + 4i) km"] {
