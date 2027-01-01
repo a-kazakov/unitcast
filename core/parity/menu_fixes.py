@@ -4,7 +4,7 @@ from copy import deepcopy
 import re
 from known import prefix
 from shared_symbols import shared
-from case_alias import aliases, case_alias
+from case_alias import case_alias
 from equivalent_buttons import classify_button
 
 
@@ -43,7 +43,14 @@ def correction(req, a, b):
             "1*megameter^1"
         }:
             pass
-        elif (selected, token) == ("1*kelvin^1", "K") and others == {"1*kilometer^1"}:
+        elif (selected, token) == ("1*kelvin^1", "K") and "1*kilometer^1" in others:
+            if len(others) > 1:
+                # A local calendar meaning survives the case restriction.
+                fixed["menus"][fixed["menus"].index(menu)]["options"] = [
+                    o for o in menu["options"] if o["reading"] != "1*kilometer^1"
+                ]
+                changed = True
+                continue
             for key in list(fixed.get("readings", [])):
                 if not key.endswith(":1*kelvin^1:default"):
                     continue
@@ -72,8 +79,8 @@ def correction(req, a, b):
             and (
                 len(a.get("units", ())) == 2
                 and "gram" in a["units"]
-                and any(re.fullmatch(r"[A-Z]{3}/kilogram", u) for u in a["units"])
-                and re.fullmatch(r"[A-Z]{3}", a["answers"][0]["key"] or "")
+                and re.fullmatch(r"[A-Z]{3}|kilometer", a["answers"][0]["key"] or "")
+                and a["answers"][0]["key"] + "/kilogram" in a["units"]
             )
         ):
             pass
@@ -88,13 +95,7 @@ def correction(req, a, b):
             pass
         elif (
             selected == "1*meter^1"
-            and "1*minute^1" in others
-            and others - {"1*minute^1"}
-            <= {
-                aliases[c, token]
-                for c in req.get("active", [])
-                if (c, token) in aliases
-            }
+            and others == {"1*minute^1"}
             and re.search(r"(?:min/km|m/s|m²|m\^2)", text)
         ):
             pass

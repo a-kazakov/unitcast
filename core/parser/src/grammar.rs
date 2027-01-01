@@ -2062,6 +2062,17 @@ impl<'a> Reader<'a> {
                                 .any(|w| matches!(&w.sense, Sense::Number(n) if n.value.is_one()))
                         })
                 });
+            // Prefer the ordinary suffix if the same spelling would
+            // otherwise give a prefix that identical meaning.
+            if !counted
+                && let [(id, -1)] = unit.reading.factors.as_slice()
+                && self.parser.entries(&folded_key(&unit.text)).any(|(_, other)| {
+                    other.written_after && unit.reading.count == other.reading.count
+                        && matches!(other.reading.factors.as_slice(), [(candidate, 1)] if candidate == id)
+                })
+            {
+                return Err(self.failure(Reason::Syntax));
+            }
             let factors = self.spelled(unit, self.span(), if counted { 1 } else { -1 });
             self.step();
             value = self.attach(value, factors, unit.part, &unit.reading.count)?;

@@ -1108,3 +1108,37 @@ fn a_prefix_only_denominator_is_not_a_second_name_for_the_amount() {
     assert_eq!(a.answers[0].text, "90 min");
     assert!(a.menus.is_empty(), "{:?}", a.menus);
 }
+
+#[test]
+fn case_and_rate_filters_preserve_other_local_meanings() {
+    let r = request("en");
+    let e = engine(&["bs"], "bs");
+    let value = e.answer("(5 миља у км) / 50305", &request("bs"));
+    assert_eq!(value.error, None);
+    assert!(value.menus.is_empty());
+    for (language, query, keep, omit) in [
+        (
+            "bs",
+            "15 KM za kilo * 300 g",
+            "1*BAM^1",
+            "1*standard-gravity^1",
+        ),
+        ("et", "6.5 K/km * 2 km in K", "1*month^1", "1*kilometer^1"),
+        (
+            "es",
+            "$30/h for 30m in USD",
+            "1*minute^1",
+            "1*nautical-mile^1",
+        ),
+    ] {
+        let value = engine(&["en", language], "en").answer(query, &r);
+        let has = |id: &str| {
+            value
+                .menus
+                .iter()
+                .flat_map(|m| &m.options)
+                .any(|o| o.reading == id)
+        };
+        assert!(has(keep) && !has(omit), "{language}: {:?}", value.menus);
+    }
+}

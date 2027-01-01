@@ -9,7 +9,7 @@ aliases = {}
 for code in ["es", "bs", "hr", "sr", "pl", "sl"]:
     for row in (tables / code / "names.txt").read_text().splitlines():
         name = row.split("|", 1)[0].lstrip("*=")
-        for mark in re.findall(r"!!(KM|M)(?=,|\||$)", row):
+        for mark in re.findall(r"!!(KM|КМ|M)(?=,|\||$)", row):
             if name in ("nautical-mile", "BAM", "metric-horsepower"):
                 aliases[code, mark.lower()] = "1*" + name + "^1"
 
@@ -27,7 +27,7 @@ def case_alias(req, a, b):
             return
         start, end = map(int, match.groups()[:2])
         token = req["text"].encode("utf-16-le")[2 * start : 2 * end].decode("utf-16-le")
-        if token != ("km" if match.group(3) else "m"):
+        if token not in ({"km", "км"} if match.group(3) else {"m"}):
             return
         wrong = {
             aliases[c, token] for c in req.get("active", []) if (c, token) in aliases
@@ -69,6 +69,7 @@ def restricted(req, a, b):
         eligible = {
             "m": {"1*meter^1", "1*minute^1"},
             "km": {"1*kilometer^1"},
+            "км": {"1*kilometer^1"},
         }.get(token, set())
         if not bad or menu["selected"] not in eligible:
             predicted.append(menu)
