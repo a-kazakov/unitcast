@@ -221,6 +221,10 @@ fn a_moment_target_applies_to_the_entire_chain_of_shifts() {
     r.now = "2026-12-29T16:00:00Z".parse().unwrap();
     for line in [
         "(now - 0:30) - 0:15",
+        "now - (0:30 + 0:15)",
+        "now - (30 min + 0:15)",
+        "now - (0:30 + 15 min)",
+        "8 am - 0:30 - 0:15",
         "now minus 0:30 minus 0:15",
         "now - 0:30 - 0:15",
         "(16:00 UTC - 0:30) - 0:15",
