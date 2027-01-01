@@ -618,9 +618,15 @@ fn retyping_ambiguous_lines() {
     let line = picked.parsed.unwrap().text;
     assert_eq!(line, "8 oz avdp ÷ 2 US cups");
     assert_eq!(picked.answers[0].text, e.main(&line).text);
-    let squares = "1.25 meters^2 → meters^2 + mm^2";
+    let squares = "1.25 meters^2 → meters^2 + millimeters^2";
     assert_eq!(e.line("1.25 m2 in m2 + mm2"), squares);
     assert_eq!(e.line(squares), squares);
+    assert_eq!(e.line("1.25 meters^2 → meters^2 + mm^2"), squares);
+    assert_eq!(e.answer(squares).answers.len(), 1);
+    let powered = "1.25 gigabytes^2 → GB^2 + MB^2";
+    assert!(e.answer("1.25 GB2 in GB2 + MB2").many_targets);
+    assert_eq!(e.line("1.25 GB2 in GB2 + MB2"), powered);
+    assert_eq!(e.line(powered), powered);
     e.r.favourites = Scores::decode("1\t1798608960000\tGBP");
     let price = e.answer("$100 / 5 lb");
     let line = price.parsed.unwrap().text;

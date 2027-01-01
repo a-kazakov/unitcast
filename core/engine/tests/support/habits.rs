@@ -214,7 +214,7 @@ fn printed_meanings_survive_picks_and_scores() {
         failures.is_empty(),
         "{} cases {:#?}",
         failures.len(),
-        failures.iter().take(12).collect::<Vec<_>>()
+        failures
     );
 }
 
@@ -375,5 +375,17 @@ fn ranking_a_compound_leaves_its_parts_and_duration_abbreviations_alone() {
         ("13m20s", "13 minutes + 20 seconds"),
     ] {
         assert_eq!(e.answer(text, &r).parsed.unwrap().text, line, "{text}");
+    }
+}
+
+
+#[test]
+fn named_quotients_do_not_invert_the_unit_on_retyping() {
+    let (e, r) = fixture();
+    for text in ["365/12 days", "365.25/12 days", "365.2425/12 days"] {
+        let line = e.answer(text, &r).parsed.unwrap();
+        assert_eq!(line.text, text);
+        let converted = e.answer(&format!("{text} in hours"), &r);
+        assert_eq!(converted.answers[0].unit, "h");
     }
 }
