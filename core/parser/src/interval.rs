@@ -70,15 +70,11 @@ impl Reader<'_> {
     pub fn starts_temporal_relation(&self, left: &Value) -> bool {
         if left.kind() == Kind::Date
             && self.at == 1
-            && self
-                .words
-                .get(self.at.saturating_sub(1))
-                .is_some_and(|w| w.alt.has(|r| matches!(r, RelativeDay)))
-            && self.has(|p| matches!(p, RelativePrefix(_)))
-            && self
-                .get(1)
-                .is_some_and(|w| w.token.value().is_some() || w.alt.number_word().is_some())
-            && self.get(2).is_some_and(|w| w.alt.unit.is_some())
+            && let [date, prefix, count, unit, ..] = self.words.as_slice()
+            && date.alt.has(|r| matches!(r, RelativeDay))
+            && prefix.alt.has(|p| matches!(p, RelativePrefix(_)))
+            && (count.token.value().is_some() || count.alt.number_word().is_some())
+            && unit.alt.unit.is_some()
         {
             return true;
         }
@@ -137,7 +133,7 @@ impl Reader<'_> {
         let mut right = self
             .as_clock(right, &left, false)
             .ok_or_else(|| incompatible(span))?;
-        if !left.moment() || !right.moment() || left.shifted || right.shifted {
+        if !left.moment() || !right.moment() {
             return Err(incompatible(span));
         }
         if let (Expr::Time(a, None), Expr::Time(b, None)) = (&left.node.kind, &right.node.kind)
@@ -201,13 +197,13 @@ impl Reader<'_> {
         if operator == Operator::Add && right.moment() {
             std::mem::swap(&mut left, &mut right)
         }
+        if right.shifted || left.shifted && right.moment() {
+            return Err(incompatible(span));
+        }
         let shape = if operator == Operator::Subtract && left.moment() && right.moment() {
             if left.inferred == Some(Inferred::Year) && right.inferred == Some(Inferred::Year) {
                 align_years(&mut right.node.kind, &mut left.node.kind)
                     .ok_or_else(|| incompatible(span))?;
-            }
-            if left.shifted || right.shifted {
-                return Err(incompatible(span));
             }
             if let (Expr::Time(a, None), Expr::Time(b, None)) = (&left.node.kind, &right.node.kind)
             {
@@ -223,9 +219,6 @@ impl Reader<'_> {
             && left.moment()
             && right.shape.dim == duration
         {
-            if right.shifted {
-                return Err(incompatible(span));
-            }
             left = self.resolve_time(left)?;
             Shape::of(Kind::Moment)
         } else {

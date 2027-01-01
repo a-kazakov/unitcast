@@ -44,16 +44,15 @@ impl Reader<'_> {
         {
             // A place on zero offset for part of the year still names a
             // civil zone. Only a fixed zero reference introduces an offset.
-            if let Some(name) = &initial {
-                let now = self.query.now;
-                let universal = self.query.zones.resolve(&name.id).is_some_and(|zone| {
+            let now = self.query.now;
+            if let Some(name) = &initial
+                && !self.query.zones.resolve(&name.id).is_some_and(|zone| {
                     zone.to_offset(now).seconds() == 0
                         && zone.preceding(now).next().is_none()
                         && zone.following(now).next().is_none()
-                });
-                if !universal {
-                    return Ok(initial);
-                }
+                })
+            {
+                return Ok(initial);
             }
             let sign = if self.is("-") { "-" } else { "+" };
             self.step();
@@ -88,17 +87,8 @@ impl Reader<'_> {
         let mut output = None;
         let zero = digits.iter().all(Zero::is_zero);
         let mut unit = self.parser.data.clock.as_str();
-        if short {
-            unit = self
-                .parser
-                .data
-                .units
-                .get(unit)
-                .and_then(|u| u.part.as_deref())
-                .ok_or_else(|| incompatible(span))?
-        }
         for (index, n) in digits.iter().enumerate() {
-            if index != 0 {
+            if short || index != 0 {
                 unit = self
                     .parser
                     .data
@@ -124,10 +114,10 @@ impl Reader<'_> {
         output.ok_or_else(|| incompatible(span))
     }
     pub fn starts_with_duration(&self, unit: &UnitSpelling) -> bool {
+        matches!(unit.reading.factors.first(), Some((id, 1)) if self.is_duration(id))
+    }
+    pub(super) fn is_duration(&self, id: &str) -> bool {
         let data = &self.parser.data;
-        let Some((id, 1)) = unit.reading.factors.first() else {
-            return false;
-        };
         data.units
             .get(id)
             .zip(data.units.get(&data.clock))
@@ -414,30 +404,25 @@ impl Reader<'_> {
                 n.unwrap_or_default()
             }
         } else if let Some(n) = self.small_integer().or_else(|| self.whole_at(0)) {
-            // Long initial fields occur only in elapsed durations.
-            // A bare hour has at most two digits and, optionally, two
-            // digits for the minute after the separator.
-            let with_colon = self.get(1).is_some_and(|w| w.token.text == ":");
+            // Elapsed fields may have up to six leading digits. Without
+            // a colon the clock accepts only H, HH, H.MM or HH.MM.
             if let Some(token) = self.token().filter(|t| t.value().is_some()) {
-                let digits = &token.text;
-                let valid = if with_colon {
-                    digits.len() <= 6 && digits.bytes().all(|b| b.is_ascii_digit())
-                } else {
-                    let (hour, minute) = digits
-                        .split_once('.')
-                        .map_or((digits.as_str(), None), |(h, m)| (h, Some(m)));
-                    (1..=2).contains(&hour.len())
-                        && hour.bytes().all(|b| b.is_ascii_digit())
-                        && minute
-                            .is_none_or(|m| m.len() == 2 && m.bytes().all(|b| b.is_ascii_digit()))
-                };
-                if !valid {
+                let colon = self.get(1).is_some_and(|w| w.token.text == ":");
+                let (digits, part) = token
+                    .text
+                    .split_once('.')
+                    .map_or((token.text.as_str(), None), |(h, m)| (h, Some(m)));
+                let width = if colon { 6 } else { 2 };
+                if !(1..=width).contains(&digits.len())
+                    || !digits.bytes().all(|b| b.is_ascii_digit())
+                    || part.is_some_and(|m| {
+                        colon || m.len() != 2 || !m.bytes().all(|b| b.is_ascii_digit())
+                    })
+                {
                     self.at = saved;
                     return Ok(None);
                 }
-            }
-            if let Some((_, digits)) = self.token().and_then(|t| t.text.split_once('.')) {
-                minute = digits.parse().unwrap_or_default()
+                minute = part.and_then(|m| m.parse().ok()).unwrap_or_default();
             }
             self.step();
             if self.is(":") {
@@ -642,11 +627,11 @@ impl Reader<'_> {
             || self.has(|r| matches!(r, Production::Target))
                 && self.get(1).is_some_and(|w| w.alt.unit.is_some()));
         let start_duration = previous.is_some_and(|w| {
-            matches!(w.token.text.as_str(), "*" | "/")
+            w.multiplies()
+                || w.token.text == "/"
                 || saved > 1 && !ending_interval && w.alt.has(|p| matches!(p, WholeSums))
-                || w.alt.has(|p| {
-                    matches!(p, Production::Target) && !w.alt.has(|r| matches!(r, RangeMiddle))
-                })
+                || w.alt.has(|p| matches!(p, Production::Target))
+                    && !w.alt.has(|r| matches!(r, RangeMiddle))
                 || w.token.text == "-"
                     && saved
                         .checked_sub(2)
@@ -657,7 +642,7 @@ impl Reader<'_> {
             && !day_adjacent
             && (hour >= 24
                 || slash
-                || self.operator_at_offset(0) == Some(Operator::Multiply)
+                || self.word().is_some_and(|w| w.multiplies())
                 || !interval && self.has(|p| matches!(p, WholeSums))
                 || self.get(1).is_none() && self.token().is_some_and(|t| t.value().is_some())
                 || continuation
@@ -726,10 +711,7 @@ impl Reader<'_> {
         }
         let repeated_suffix = suffix.is_some()
             && colon
-            && saved
-                .checked_sub(1)
-                .and_then(|i| self.words.get(i))
-                .is_some_and(|w| w.alt.has(|r| matches!(r, RangeMiddle)))
+            && previous.is_some_and(|w| w.alt.has(|r| matches!(r, RangeMiddle)))
             && saved
                 .checked_sub(2)
                 .and_then(|i| self.words.get(i))

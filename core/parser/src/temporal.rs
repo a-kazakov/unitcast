@@ -2,6 +2,7 @@
 use crate::{algebra::*, grammar::Reader, search::Result, *};
 use Production::*;
 use jiff::{Zoned, tz::AmbiguousOffset};
+use unitcast_number::One;
 
 impl Reader<'_> {
     pub(super) fn skip_role(&mut self, accepts: impl Fn(Production) -> bool) {
@@ -299,12 +300,7 @@ impl Reader<'_> {
         let [(id, -1)] = entry.reading.factors.as_slice() else {
             return Ok(None);
         };
-        let units = &self.parser.data.units;
-        if !units
-            .get(id)
-            .zip(units.get(&self.parser.data.clock))
-            .is_some_and(|(a, b)| a.dimension == b.dimension)
-        {
+        if !self.is_duration(id) {
             return Ok(None);
         }
         let suffix = self.get(2).and_then(|w| {
@@ -447,7 +443,7 @@ impl Reader<'_> {
             // spelling, or a quantity after a duration marker, names
             // its own amount in the first word of the unit.
             number.span = if span.end <= number.span.start
-                && (count != &unitcast_number::integer(1)
+                && (!count.is_one()
                     || span.text(&self.query.text).is_some_and(|name| {
                         self.parser
                             .role_in(&folded_key(name), |r| matches!(r, Lasting))

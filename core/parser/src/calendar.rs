@@ -171,7 +171,7 @@ impl Reader<'_> {
     pub fn calendar(&mut self) -> Result<Option<Value>> {
         let saved = self.at;
         let start = self.span();
-        let leading = self.weekday_name();
+        let leading = self.weekday_name(0);
         if leading.is_some() {
             self.step();
             self.take(",");
@@ -179,7 +179,7 @@ impl Reader<'_> {
         if let Some(mut value) = self.written_date()? {
             let trailing = if leading.is_none() {
                 let comma = self.take(",");
-                let day = self.weekday_name();
+                let day = self.weekday_name(0);
                 if day.is_some() {
                     self.step();
                 } else if comma {
@@ -217,17 +217,7 @@ impl Reader<'_> {
             _ => None,
         });
         let whole = shift.and_then(|(_, day)| day);
-        if let Some(day) = whole.or_else(|| {
-            self.get(usize::from(shift.is_some())).and_then(|w| {
-                w.alt.uses.iter().find_map(|s| {
-                    if let Sense::Weekday(d) = s {
-                        Some(*d)
-                    } else {
-                        None
-                    }
-                })
-            })
-        }) {
+        if let Some(day) = whole.or_else(|| self.weekday_name(usize::from(shift.is_some()))) {
             if shift.is_some() && whole.is_none() {
                 self.step()
             }
@@ -263,8 +253,8 @@ impl Reader<'_> {
         }
         Ok(None)
     }
-    fn weekday_name(&self) -> Option<i32> {
-        self.word()?.alt.uses.iter().find_map(|s| match s {
+    fn weekday_name(&self, offset: usize) -> Option<i32> {
+        self.get(offset)?.alt.uses.iter().find_map(|s| match s {
             Sense::Weekday(day) => Some(*day),
             _ => None,
         })
