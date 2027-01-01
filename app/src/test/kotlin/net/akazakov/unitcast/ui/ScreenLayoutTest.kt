@@ -67,7 +67,7 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = LANDSCAPE)
-    fun `landscape, keyboard closed`() = check(options = 4, keyboard = 0)
+    fun `landscape, keyboard closed`() = check(options = 2, keyboard = 0)
 
     @Test
     @Config(qualifiers = LANDSCAPE, fontScale = 2f)
@@ -75,7 +75,7 @@ class ScreenLayoutTest {
 
     @Test
     @Config(qualifiers = COMMON_LANDSCAPE)
-    fun `common phone in landscape, keyboard open`() = check(options = 1, keyboard = 210)
+    fun `common phone in landscape, keyboard open`() = check(options = 0, keyboard = 210)
 
     @Test
     @Config(qualifiers = SPLIT_TOP)

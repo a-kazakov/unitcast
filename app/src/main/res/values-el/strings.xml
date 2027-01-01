@@ -5,6 +5,7 @@
     <string name="query">Ερώτημα</string>
     <string name="query_hint">Μετατροπή ή υπολογισμός</string>
     <string name="clear">Διαγραφή</string>
+    <string name="more_options">Περισσότερες επιλογές</string>
     <string name="copy">Αντιγραφή</string>
     <string name="copied">Αντιγράφηκε</string>
     <string name="copy_ways">Τρόποι αντιγραφής</string>

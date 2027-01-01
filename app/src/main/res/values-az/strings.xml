@@ -5,6 +5,7 @@
     <string name="query">Sorğu</string>
     <string name="query_hint">Çevirin və ya hesablayın</string>
     <string name="clear">Sil</string>
+    <string name="more_options">Digər seçimlər</string>
     <string name="copy">Kopyala</string>
     <string name="copied">Kopyalandı</string>
     <string name="copy_ways">Kopyalama üsulları</string>

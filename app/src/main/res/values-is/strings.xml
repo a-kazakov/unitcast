@@ -5,6 +5,7 @@
     <string name="query">Fyrirspurn</string>
     <string name="query_hint">Umreikna eða reikna</string>
     <string name="clear">Hreinsa</string>
+    <string name="more_options">Fleiri valkostir</string>
     <string name="copy">Afrita</string>
     <string name="copied">Afritað</string>
     <string name="copy_ways">Leiðir til að afrita</string>

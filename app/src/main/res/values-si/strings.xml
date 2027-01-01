@@ -5,6 +5,7 @@
     <string name="query">ආදානය</string>
     <string name="query_hint">පරිවර්තනය කරන්න හෝ ගණනය කරන්න</string>
     <string name="clear">හිස් කරන්න</string>
+    <string name="more_options">තවත් විකල්ප</string>
     <string name="copy">පිටපත් කරන්න</string>
     <string name="copied">පිටපත් කළා</string>
     <string name="copy_ways">පිටපත් කරන ක්‍රම</string>

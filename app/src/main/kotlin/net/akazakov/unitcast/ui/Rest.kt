@@ -17,22 +17,32 @@ import net.akazakov.unitcast.engine.ShownAnswer
 
 /**
  * The main answer, which takes the smallest height of this part, and the others below it in the height that is left.
- * Together they are one table. If no height is left, the main answer is alone.
+ * Together they are one table. If no height is left, or if the others [are in a column of their own][isAlone], the main
+ * answer is alone. Answers for different meanings are never left out: if no other row fits, the main one scrolls too.
  */
 @Composable
-internal fun Answers(state: ScreenState, copy: CopyState, modifier: Modifier = Modifier) {
+internal fun Answers(state: ScreenState, copy: CopyState, isAlone: Boolean, modifier: Modifier = Modifier) {
     val result = state.result ?: return
     val answer = result.answers.firstOrNull() ?: return
     BoxWithConstraints(modifier) {
         val height = minHeight
         val line = maxWidth - RowMargins
         val ownLine = if (result.oldRatesDate == null) line else line - RatesMargin
-        val options = result.optionsIn(maxOf(0.dp, maxHeight - height - Gap))
+        val space = maxOf(0.dp, maxHeight - height - Gap)
+        val options = if (isAlone) emptyList() else result.optionsIn(space)
         val table = answerTable(mainRow(answer, height, ownLine), options, line)
-        Column {
-            val row = Modifier.fillMaxWidth().height(height)
+        val main = @Composable {
+            val gap = if (options.isEmpty()) 0.dp else Gap
+            val row = Modifier.padding(bottom = gap).fillMaxWidth().height(height)
             MainAnswer(answer, table, result.oldRatesDate, state.isStale, copy, row)
-            if (options.isNotEmpty()) Options(result, options, table, state.isStale, copy, Modifier.padding(top = Gap))
+        }
+        if (options.isNotEmpty() && space < rowHeight()) {
+            Options(result, options, table, state.isStale, copy, header = main)
+        } else {
+            Column {
+                main()
+                if (options.isNotEmpty()) Options(result, options, table, state.isStale, copy)
+            }
         }
     }
 }
@@ -48,13 +58,13 @@ internal fun Rest(state: ScreenState, copy: CopyState, modifier: Modifier = Modi
 }
 
 /**
- * As many of the other answers as fit into this [height], or, if they are for different meanings of the query, all of
+ * As many of the other answers as fit into this [height], or if they are for different meanings of the query, all of
  * them, in a list that scrolls.
  */
 @Composable
 private fun Result.optionsIn(height: Dp): List<ShownAnswer> {
     val others = answers.drop(1)
-    return if (hasManyTargets && height > 0.dp) others else others.take(wholeRows(height, rowHeight()))
+    return if (hasManyTargets) others else others.take(wholeRows(height, rowHeight()))
 }
 
 @Composable
@@ -65,10 +75,12 @@ private fun Options(
     isStale: Boolean,
     copy: CopyState,
     modifier: Modifier = Modifier,
+    header: (@Composable () -> Unit)? = null,
 ) {
     // Another query starts at the top of its list.
     key(result.text) {
         LazyColumn(modifier.testTag(Tags.OPTIONS), userScrollEnabled = result.hasManyTargets) {
+            if (header != null) item { header() }
             itemsIndexed(options) { index, answer -> AnswerRow(answer, table.rows[index], isStale, copy) }
         }
     }

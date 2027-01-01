@@ -28,7 +28,12 @@ private const val WORD_JOINER = '\u2060'
 
 /** The query as a formula, or what is wrong with it. */
 @Composable
-internal fun ParsedLineText(state: ScreenState, onPick: (PickedReading) -> Unit, modifier: Modifier = Modifier) {
+internal fun ParsedLineText(
+    state: ScreenState,
+    guard: MenuGuard,
+    onPick: (PickedReading) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     BoxWithConstraints(modifier.padding(horizontal = SidePadding), contentAlignment = Alignment.CenterStart) {
         if (state.problem != null) {
             FittingText(
@@ -38,20 +43,21 @@ internal fun ParsedLineText(state: ScreenState, onPick: (PickedReading) -> Unit,
                 space = maxHeight,
             )
         } else if (state.result != null) {
-            Formula(state.result, state.isStale, maxHeight, onPick)
+            Formula(state.result, state.isStale, maxHeight, guard, onPick)
         }
     }
 }
 
 /** The formula of a [result]. An ambiguous word is a control that opens a menu of its readings. */
 @Composable
-private fun Formula(result: Result, isStale: Boolean, space: Dp, onPick: (PickedReading) -> Unit) {
+private fun Formula(result: Result, isStale: Boolean, space: Dp, guard: MenuGuard, onPick: (PickedReading) -> Unit) {
     val formula = remember(result) { FormulaText(result.parsed, result.words) }
     val style = MaterialTheme.typography.titleMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
     val controls = mutableMapOf<String, InlineTextContent>()
     formula.words.forEach { (id, word) ->
         key(id) {
-            controls[id] = readingsControl(word.choice, word.name, style.directedAs(formula.text), !isStale, onPick)
+            controls[id] =
+                readingsControl(word.choice, word.name, style.directedAs(formula.text), !isStale, guard, onPick)
         }
     }
     FittingText(

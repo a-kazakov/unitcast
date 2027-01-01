@@ -27,6 +27,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
+import net.akazakov.unitcast.R
 import net.akazakov.unitcast.rates.RefreshResult
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -56,7 +57,7 @@ class SettingsTest {
         )
         screen.settings = screen.settings.copy(languages = languages.asList())
         screen.show(null, actions = actions)
-        rule.onNodeWithContentDescription("Settings").performClick()
+        rule.openPage(R.string.settings)
     }
 
     private fun back() {
@@ -69,12 +70,11 @@ class SettingsTest {
             .getOrElseNullable(SemanticsActions.CustomActions) { null }?.find { it.label == label }?.action
 
     @Test
-    fun `an empty field ends with the link to the settings, and any other one with Clear`() {
+    fun `the settings open from an empty field, and back closes them`() {
         screen.show(ounces)
-        rule.onNodeWithContentDescription("Settings").assertDoesNotExist()
         rule.onNodeWithContentDescription("Clear").performClick()
         rule.onNodeWithContentDescription("Clear").assertDoesNotExist()
-        rule.onNodeWithContentDescription("Settings").performClick()
+        rule.openPage(R.string.settings)
         rule.onNodeWithTag(Tags.SETTINGS_SCREEN).assertExists()
         rule.onNodeWithText("December 29, 2026", useUnmergedTree = true).assertExists()
         rule.onNodeWithTag(Tags.FIELD).assertDoesNotExist()
@@ -124,7 +124,7 @@ class SettingsTest {
     fun `the button by the exchange rates asks for an update`() {
         var taps = 0
         screen.show(null, actions = ScreenActions(onUpdateRates = { taps++ }))
-        rule.onNodeWithContentDescription("Settings").performClick()
+        rule.openPage(R.string.settings)
         rule.onNodeWithContentDescription("Update exchange rates").performClick()
         assertEquals(1, taps)
         screen.settings = screen.settings.copy(isUpdatingRates = true)

@@ -39,10 +39,10 @@ internal val ThinRulerHeight = 4.dp
 
 /**
  * The amber line that the query stands on, with the marks of a ruler below it if they fit. It reaches the edge of the
- * window behind the system bars and the cutout, at its end only if it [is][isWhole] as wide as the window.
+ * window behind the system bars and the cutout.
  */
 @Composable
-internal fun RulerLine(isWhole: Boolean, modifier: Modifier = Modifier) {
+internal fun RulerLine(modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val insets = WindowInsets.safeDrawing
     val amber = listOf(colors.tertiaryFixed, colors.tertiaryFixedDim)
@@ -56,7 +56,7 @@ internal fun RulerLine(isWhole: Boolean, modifier: Modifier = Modifier) {
             val right = insets.getRight(this, layoutDirection).toFloat()
             // Both are measured from the start: in a mirrored layout it is on the right.
             val start = -if (isMirrored) right else left
-            val end = size.width + if (isWhole) (if (isMirrored) left else right) else 0f
+            val end = size.width + if (isMirrored) left else right
             scale(if (isMirrored) -1f else 1f, 1f) {
                 drawGlow(glow, start, end)
                 drawRect(

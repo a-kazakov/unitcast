@@ -5,6 +5,7 @@
     <string name="query">입력</string>
     <string name="query_hint">변환 또는 계산</string>
     <string name="clear">지우기</string>
+    <string name="more_options">옵션 더보기</string>
     <string name="copy">복사</string>
     <string name="copied">복사됨</string>
     <string name="copy_ways">복사 방법</string>

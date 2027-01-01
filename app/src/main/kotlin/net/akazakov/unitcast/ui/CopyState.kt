@@ -32,11 +32,12 @@ internal class CopyState(
     private val clipboard: Clipboard,
     private val haptics: HapticFeedback,
     private val scope: CoroutineScope,
+    guard: MenuGuard,
     private val onCopy: (ShownAnswer) -> Unit,
 ) {
     private var copied by mutableStateOf<ShownAnswer?>(null)
     private var job: Job? = null
-    val menu = MenuState()
+    val menu = MenuState(guard)
     private var offered by mutableStateOf<ShownAnswer?>(null)
     private var offer: Job? = null
 
@@ -50,7 +51,7 @@ internal class CopyState(
     fun isOffered(answer: ShownAnswer): Boolean = menu.isOpen && offered === answer
 
     fun onClick(answer: ShownAnswer) {
-        if (!menu.isClosedByClick()) copy(answer, answer.copies.first())
+        copy(answer, answer.copies.first())
     }
 
     /** Without a choice, a long press does the same as a tap. */
@@ -97,10 +98,12 @@ internal class CopyState(
 }
 
 @Composable
-internal fun rememberCopyState(onCopy: (ShownAnswer) -> Unit): CopyState {
+internal fun rememberCopyState(guard: MenuGuard, onCopy: (ShownAnswer) -> Unit): CopyState {
     val clipboard = LocalClipboard.current
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     val currentOnCopy by rememberUpdatedState(onCopy)
-    return remember(clipboard, haptics, scope) { CopyState(clipboard, haptics, scope) { currentOnCopy(it) } }
+    return remember(clipboard, haptics, scope, guard) {
+        CopyState(clipboard, haptics, scope, guard) { currentOnCopy(it) }
+    }
 }

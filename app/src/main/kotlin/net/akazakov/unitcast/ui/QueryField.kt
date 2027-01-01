@@ -1,17 +1,14 @@
 package net.akazakov.unitcast.ui
 
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
@@ -37,11 +33,14 @@ import net.akazakov.unitcast.R
 import net.akazakov.unitcast.ui.theme.SystemWords
 import net.akazakov.unitcast.ui.theme.systemWords
 
+/** The query, and at the end of its line the way to clear it, while there is one, and to the other pages. */
 @Composable
 internal fun QueryField(
     state: TextFieldState,
     problem: Problem?,
     style: TextStyle,
+    isCompact: Boolean,
+    guard: MenuGuard,
     onDone: () -> Unit,
     onClear: () -> Unit,
     onHistoryClick: () -> Unit,
@@ -72,9 +71,9 @@ internal fun QueryField(
         lineLimits = TextFieldLineLimits.SingleLine,
         outputTransformation = rememberLook(problem),
         decorator = { innerField ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Action(R.drawable.ic_history, R.string.history, onHistoryClick)
-                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+            // The query begins where the lines below it do.
+            Row(Modifier.padding(start = SidePadding), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.testTag(Tags.QUERY).weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (state.text.isEmpty()) {
                         FittingText(
                             AnnotatedString(stringResource(R.string.query_hint)),
@@ -84,22 +83,21 @@ internal fun QueryField(
                     }
                     innerField()
                 }
-                if (state.text.isEmpty()) {
-                    Action(R.drawable.ic_settings, R.string.settings, onSettingsClick)
-                } else {
-                    Action(R.drawable.ic_close, R.string.clear) {
-                        onClear()
-                        state.clearText()
-                    }
+                if (state.text.isNotEmpty()) {
+                    Action(
+                        R.drawable.ic_close,
+                        R.string.clear,
+                        onClick = {
+                            onClear()
+                            state.clearText()
+                        },
+                    )
                 }
+                // They are at the edge in every state, so nothing jumps when a text appears.
+                PageButtons(isCompact, guard, onHistoryClick, onSettingsClick)
             }
         },
     )
-}
-
-@Composable
-private fun Action(@DrawableRes icon: Int, @StringRes name: Int, onClick: () -> Unit) {
-    IconButton(onClick) { Icon(painterResource(icon), stringResource(name)) }
 }
 
 /**

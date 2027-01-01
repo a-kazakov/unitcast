@@ -40,4 +40,16 @@ class MenuPositionTest {
     fun `from right to left it begins at the other end`() {
         assertEquals(IntOffset(226, 300), place(top = 200, IntSize(150, 100), LayoutDirection.Rtl))
     }
+
+    @Test
+    fun `a menu that the edge moves still grows out of its anchor`() {
+        val position = MenuPosition(height = 900, start = 0, margin = 8)
+        fun place(anchor: IntRect, direction: LayoutDirection): Pair<Int, Float> {
+            val place = position.calculatePosition(anchor, visible, direction, IntSize(200, 100))
+            return place.x to position.transformOrigin.pivotFractionX
+        }
+        assertEquals(192 to 0.74f, place(IntRect(340, 0, 388, 48), LayoutDirection.Ltr))
+        assertEquals(8 to 0.26f, place(IntRect(12, 0, 60, 48), LayoutDirection.Rtl))
+        assertEquals(100 to 0f, place(IntRect(100, 0, 148, 48), LayoutDirection.Ltr))
+    }
 }

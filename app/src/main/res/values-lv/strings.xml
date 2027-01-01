@@ -5,6 +5,7 @@
     <string name="query">Vaicājums</string>
     <string name="query_hint">Pārvērst vai aprēķināt</string>
     <string name="clear">Notīrīt</string>
+    <string name="more_options">Vairāk opciju</string>
     <string name="copy">Kopēt</string>
     <string name="copied">Nokopēts</string>
     <string name="copy_ways">Kopēšanas veidi</string>

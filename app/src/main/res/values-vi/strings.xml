@@ -5,6 +5,7 @@
     <string name="query">Truy vấn</string>
     <string name="query_hint">Quy đổi hoặc tính toán</string>
     <string name="clear">Xóa</string>
+    <string name="more_options">Tùy chọn khác</string>
     <string name="copy">Sao chép</string>
     <string name="copied">Đã sao chép</string>
     <string name="copy_ways">Cách sao chép</string>

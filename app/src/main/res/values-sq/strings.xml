@@ -5,6 +5,7 @@
     <string name="query">Kërkesa</string>
     <string name="query_hint">Konverto ose llogarit</string>
     <string name="clear">Pastro</string>
+    <string name="more_options">Opsione të tjera</string>
     <string name="copy">Kopjo</string>
     <string name="copied">U kopjua</string>
     <string name="copy_ways">Mënyrat e kopjimit</string>

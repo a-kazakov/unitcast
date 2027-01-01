@@ -5,6 +5,7 @@
     <string name="query">العملية</string>
     <string name="query_hint">حوّل أو احسب</string>
     <string name="clear">مسح</string>
+    <string name="more_options">المزيد من الخيارات</string>
     <string name="copy">نسخ</string>
     <string name="copied">تم النسخ</string>
     <string name="copy_ways">طرق النسخ</string>

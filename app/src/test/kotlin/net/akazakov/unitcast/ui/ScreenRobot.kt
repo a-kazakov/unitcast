@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,15 +17,19 @@ import androidx.compose.ui.graphics.Color.Companion.Gray
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.SemanticsNodeInteractionsProvider
 import androidx.compose.ui.test.WindowInsets
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
@@ -85,6 +90,13 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
     /** Taps the first ambiguous word of the formula. */
     fun openReadings() {
         rule.onAllNodesWithTag(Tags.WORD).onFirst().performClick()
+        rule.waitForIdle()
+    }
+
+    /** Opens the menu with the other pages. */
+    fun openPages() {
+        rule.onNodeWithContentDescription(RuntimeEnvironment.getApplication().getString(R.string.more_options))
+            .performClick()
         rule.waitForIdle()
     }
 
@@ -172,6 +184,20 @@ internal class ScreenRobot(private val rule: ComposeContentTestRule) {
                 layout.multiParagraph.height > node.size.height + 1,
         )
     }
+}
+
+/** Opens the page with this [name] by its button, which is in a menu if the window is narrow. */
+internal fun SemanticsNodeInteractionsProvider.openPage(@StringRes name: Int) {
+    val resources = RuntimeEnvironment.getApplication().resources
+    val menu = onAllNodesWithContentDescription(resources.getString(R.string.more_options))
+    if (menu.fetchSemanticsNodes().isEmpty()) {
+        onNodeWithContentDescription(resources.getString(name)).performClick()
+    } else {
+        menu.onFirst().performClick()
+        onNodeWithText(resources.getString(name)).performClick()
+    }
+    // The page is there only after this.
+    onAllNodes(isRoot()).fetchSemanticsNodes()
 }
 
 /** The language of the texts in this test. */

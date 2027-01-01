@@ -5,6 +5,7 @@
     <string name="query">ຄຳຖາມ</string>
     <string name="query_hint">ແປງຫົວໜ່ວຍ ຫຼື ຄິດໄລ່</string>
     <string name="clear">ລຶບລ້າງ</string>
+    <string name="more_options">ໂຕເລືອກອື່ນ</string>
     <string name="copy">ສຳເນົາ</string>
     <string name="copied">ສຳເນົາແລ້ວ</string>
     <string name="copy_ways">ວິທີສຳເນົາ</string>

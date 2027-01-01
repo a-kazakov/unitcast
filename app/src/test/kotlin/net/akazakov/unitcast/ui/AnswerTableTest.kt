@@ -25,6 +25,12 @@ import kotlin.math.abs
 private const val EDGE = 24f
 private const val WIDTH = 411
 
+/** Its answers are numbers of 11 to 15 characters, most of them rounded. */
+private const val LONG_NUMBERS = "2 speeds of light"
+
+/** More than one line can hold. */
+private const val TOO_LONG = "123,456,789,012,345,678,901,234,567,890.25"
+
 /** The main answer and those below it, on a phone. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w411dp-h915dp-mdpi")
@@ -76,7 +82,8 @@ class AnswerTableTest {
             val boxes = (first..last).map { layout.getBoundingBox(it) }
             val left = nodes[index].boundsInRoot.left
             val unit = (last + 1..text.lastIndex).firstOrNull { text[it].isLetter() || text[it] == '°' } ?: last
-            val unitBox = layout.getBoundingBox(unit)
+            val name = text.drop(unit).takeWhile { it.isLetter() || it == '°' }.length.coerceAtLeast(1)
+            val unitBoxes = (unit..<unit + name).map { layout.getBoundingBox(it) }
             val spans = layout.layoutInput.text.spanStyles
             fun colorAt(place: Int) = spans.lastOrNull { place in it.start..<it.end && it.item.color.isSpecified }
                 ?.item?.color ?: layout.layoutInput.style.color
@@ -86,7 +93,7 @@ class AnswerTableTest {
                 left + layout.getLineRight(0),
                 left + if (isMirrored) boxes.maxOf { it.right } else boxes.minOf { it.left },
                 left + if (isMirrored) boxes.minOf { it.left } else boxes.maxOf { it.right },
-                left + if (isMirrored) unitBox.right else unitBox.left,
+                left + if (isMirrored) unitBoxes.maxOf { it.right } else unitBoxes.minOf { it.left },
                 layout.layoutInput.style.fontSize.value,
                 listOf(first, unit).map(::colorAt),
             )
@@ -184,13 +191,21 @@ class AnswerTableTest {
     }
 
     @Test
-    fun `a long main answer is a line of its own, and all of it is visible`() {
+    fun `a main answer that is too long for its line makes the whole table smaller`() {
         val rows = rows(
             listOf(quantity("5", "a"), quantity("12", "b")),
             main = quantity("123,456,789,012,345,678.25", "kilobananas"),
         )
         assertEquals(EDGE, mainRow().start, 2f)
-        assertTrue(rows.all { it.end < EDGE + 30 })
+        assertIsSmaller(rows)
+    }
+
+    /** All numbers in the table end at one place, in texts that fit and are smaller than usual by the same factor. */
+    private fun assertIsSmaller(rows: List<Row>, isMirrored: Boolean = false) {
+        val main = mainRow(isMirrored)
+        assertAligned(rows + main)
+        assertTrue("${main.size}", main.size < 35f)
+        rows.forEach { assertEquals(it.text, main.size / 36, it.size / 27, 0.01f) }
         screen.assertNothingIsClipped()
     }
 
@@ -249,13 +264,93 @@ class AnswerTableTest {
     }
 
     @Test
-    fun `a very long number gets its own line and changes nothing for the others`() {
+    fun `short numbers end where a very long one ends`() {
         val short = listOf(quantity("5", "a"), quantity("12", "b"))
         val rows = rows(short + quantity("123,456,789,012,345,678.25", "c"))
-        assertAligned(rows.take(2))
-        assertTrue(rows.take(2).all { it.end < EDGE + 30 && it.size == 27f })
+        assertAligned(rows + mainRow())
+        assertTrue(rows.all { it.size == 27f })
         assertEquals(EDGE, rows.last().start, 2f)
-        assertTrue("${rows.last().right}", rows.last().right < WIDTH - EDGE - 20)
+    }
+
+    @Test
+    fun `a number that does not fit into its line makes the whole table smaller`() =
+        assertIsSmaller(rows(listOf(quantity("5", "a"), quantity("12", "b"), quantity(TOO_LONG, "c"))))
+
+    @Test
+    fun `only the row in the way leaves the column, if all of them then get considerably larger`() {
+        val long = listOf(quantity("123,456,789,012,345,678.25", "c"), quantity("5", "a"))
+        val rows = rows(long + wide + quantity("12", "b"))
+        assertEquals(EDGE, rows.first().start, 2f)
+        assertAligned(rows.drop(1) + mainRow())
+        assertTrue(rows[1].end < EDGE + 30)
+        assertEquals(setOf(27f), rows.map { it.size }.toSet())
+        screen.assertNothingIsClipped()
+    }
+
+    /** The unit gets longer until the numbers no longer end at one place. */
+    @Test
+    @Config(qualifiers = "w411dp-h915dp-xxhdpi")
+    fun `the numbers end at one place until texts would be a quarter larger without that`() {
+        show(ounces.answers)
+        val sizes = (10..33).map { length ->
+            val answers = listOf(small, quantity("123,456,789,012", "a"), quantity("5", "z".repeat(length)))
+            screen.state = screen.state.copy(result = Result("x", ounces.parsed, ounces.words, answers, null))
+            rule.waitForIdle()
+            val rows = rowsOf(Tags.OPTION)
+            assertEquals(rows[0].size, rows[1].size, 0f)
+            val isAligned = abs(rows[0].end - rows[1].end) < 1.5f
+            assertEquals(3 * EDGE, rows[0].start, 3f)
+            assertAligned(rows.drop(if (isAligned) 0 else 1) + mainRow())
+            isAligned to rows[1].size
+        }
+        val (aligned, free) = sizes.partition { it.first }
+        assertEquals(aligned + free, sizes)
+        assertEquals(27f, aligned.first().second, 0f)
+        assertEquals(27f / 1.25f, aligned.last().second, 1f)
+        assertTrue("$sizes", aligned.all { it.second > 27f / 1.25f * 0.98f })
+        assertEquals("$sizes", 27f, free.first().second, 0f)
+    }
+
+    /** Some numbers with their signs are a little longer than one half of the line, and the others a little shorter. */
+    private fun assertSpeedsAreAligned(answers: List<ShownAnswer>, isMirrored: Boolean = false) {
+        val rows = rows(answers.drop(1).take(5), isMirrored, main = answers.first())
+        assertEquals(4, rows.size)
+        assertAligned(rows + mainRow(isMirrored))
+        val units = (rows + mainRow(isMirrored)).map { it.unit }
+        // Less than one dp.
+        assertEquals("$units", units.min(), units.max(), 2.5f)
+        screen.assertNothingIsClipped()
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h915dp-xxhdpi")
+    fun `on a narrow phone, long numbers of about one half of the line end at one place`() =
+        assertSpeedsAreAligned(result(LONG_NUMBERS).answers)
+
+    @Test
+    @Config(qualifiers = "w360dp-h915dp-xxhdpi")
+    fun `amounts of money of the same lengths do too`() = assertSpeedsAreAligned(money)
+
+    private val money = result(LONG_NUMBERS).answers.zip(listOf("USD", "EUR", "JPY", "GBP", "CNY", "USD")) {
+            speed,
+            unit,
+        ->
+        quantity(speed.text.take(speed.numbers.first().end), unit, isRounded = speed.roundedAt != null)
+    }
+
+    @Test
+    @Config(qualifiers = "ar-rEG-ldrtl-w360dp-h915dp-xxhdpi")
+    fun `from right to left, they do so too`() = assertSpeedsAreAligned(money, isMirrored = true)
+
+    @Test
+    @Config(qualifiers = "w360dp-h915dp-xxhdpi", fontScale = 2f)
+    fun `with a large font, the whole table gets smaller`() {
+        val rows = rows(money.drop(1), main = money.first())
+        assertTrue("${rows.size}", rows.size >= 2)
+        assertAligned(rows + mainRow())
+        assertEquals(1, rows.map { it.size }.toSet().size)
+        assertTrue("${rows[0].size}", rows[0].size < 26f)
+        screen.assertNothingIsClipped()
     }
 
     @Test
@@ -266,9 +361,15 @@ class AnswerTableTest {
     }
 
     @Test
-    fun `an amount that does not fit with its number in the column starts at the edge`() {
+    fun `an amount that only just does not fit with its number in the column makes the whole table smaller`() =
+        assertIsSmaller(rows(listOf(quantity("12,345,678", "a"), wide)))
+
+    @Test
+    fun `an amount that needs a much smaller table to fit starts at the edge`() {
         val rows = rows(listOf(quantity("123,456,789,012", "a"), wide))
-        assertEquals(EDGE, rows.last().start, 2f)
+        assertEquals(EDGE, rows.first().start, 2f)
+        assertEquals(listOf(27f, 27f), rows.map { it.size })
+        screen.assertNothingIsClipped()
     }
 
     @Test

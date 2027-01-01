@@ -33,9 +33,13 @@ internal class MenuPosition(private val height: Int, private val start: Int, pri
         val above = anchorBounds.top - popupContentSize.height
         val isAbove = anchorBounds.bottom + popupContentSize.height > bottom - margin && above >= margin
         val y = if (isAbove) above else anchorBounds.bottom
-        transformOrigin = TransformOrigin(if (isLtr) 0f else 1f, if (isAbove) 1f else 0f)
+        val place = x.within(windowSize.width - popupContentSize.width)
+        // The menu grows out of its anchor, even if the edge of the window moves it.
+        val origin = (if (isLtr) x else x + popupContentSize.width) - place
+        transformOrigin =
+            TransformOrigin((origin.toFloat() / popupContentSize.width).coerceIn(0f, 1f), if (isAbove) 1f else 0f)
         return IntOffset(
-            x.within(windowSize.width - popupContentSize.width),
+            place,
             y.within(bottom - popupContentSize.height),
         )
     }
