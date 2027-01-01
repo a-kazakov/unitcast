@@ -730,6 +730,12 @@ impl Parser {
                         {
                             continue;
                         }
+                        // A written ratio has both a complete spelling and
+                        // individual factors. The second pass tries those
+                        // factors so a source choice can constrain the target.
+                        if short && follows_target && n > 1 && group.iter().any(|t| t.text == "/") {
+                            continue;
+                        }
                         if self.crosses_join(rest, n, &folded, &phrases) {
                             continue;
                         }

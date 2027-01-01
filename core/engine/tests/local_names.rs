@@ -1042,3 +1042,62 @@ fn cancelling_a_written_price_does_not_offer_an_unrelated_denominator() {
             .any(|o| o.reading == "1*HUF^1")
     );
 }
+
+#[test]
+fn repeating_a_unit_in_a_rate_preserves_a_compound_target() {
+    let e = engine(&["en"], "en");
+    let text = "300k K * (51.5 lb - 50 lb) at $25/lb";
+    let r = request("en");
+    let a = e.answer(text, &r);
+    let buttons = a.buttons.unwrap();
+    assert_eq!(buttons.len(), 7);
+    for button in buttons {
+        let value = e.answer(&format!("{text} {}", button.text), &r);
+        assert_eq!(value.answers[0].key.as_ref(), Some(&button.key));
+        assert!(
+            value
+                .parsed
+                .unwrap()
+                .text
+                .starts_with(&a.parsed.as_ref().unwrap().text)
+        );
+    }
+}
+
+#[test]
+fn a_local_name_for_a_rate_does_not_hide_other_readings_of_its_factors() {
+    for (language, query, pick, expected) in [
+        (
+            "ca",
+            "300 nmi / 50 gal in mi/gal",
+            "13:16:1*galileo^1",
+            "300 nautical miles ÷ 50 galileos → miles/galileo",
+        ),
+        (
+            "az",
+            "3 g in m/s^2",
+            "2:3:1*day^1",
+            "3 days → minutes/second^2",
+        ),
+    ] {
+        for codes in [["en", language], [language, "en"]] {
+            let e = engine(&codes, "en");
+            let mut r = request("en");
+            let alternate = unitcast::Pick::decode(pick).unwrap();
+            let result = e.answer(query, &r);
+            assert!(
+                result.menus.iter().any(|m| {
+                    m.span.start == alternate.start
+                        && m.span.end == alternate.end
+                        && m.options.iter().any(|o| o.reading == alternate.reading)
+                }),
+                "{codes:?} {query}: {:?}",
+                result.menus
+            );
+            r.picks.push(alternate);
+            let edited = e.answer(query, &r);
+            assert_eq!(edited.error, None, "{codes:?}");
+            assert_eq!(edited.parsed.unwrap().text, expected);
+        }
+    }
+}

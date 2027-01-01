@@ -34,6 +34,45 @@ fn unclosed(tokens: &[Token]) -> Option<Span> {
     None
 }
 
+impl Sentence {
+    fn competing_units(
+        &self,
+        parsed: &Parsed,
+        source: &Node,
+        units: &[UnitFactor],
+    ) -> BTreeSet<Span> {
+        let compound_source = self.terms.iter().any(|t| {
+            t.token.span.end <= source.span.end
+                && t.options.iter().any(|o| {
+                    matches!(&o.reading, Some(Reading::Unit(u))
+                        if u.factors.len() > 1 || u.factors.iter().any(|(_, n)| *n > 1))
+                })
+        });
+        let target = |span| units.iter().any(|f| f.span == span);
+        let ratio_target = self
+            .terms
+            .iter()
+            .any(|t| target(t.token.span) && t.token.text.contains('/'));
+        self.terms
+            .iter()
+            .filter_map(|t| {
+                let span = t.token.span;
+                let source_name = ratio_target && span.end <= source.span.end;
+                let target_name = compound_source
+                    && target(span)
+                    && !parsed.ambiguous_words.iter().any(|w| w.span == span);
+                ((source_name || target_name)
+                    && t.options
+                        .iter()
+                        .filter(|o| o.unit.is_some())
+                        .nth(1)
+                        .is_some())
+                .then_some(span)
+            })
+            .collect()
+    }
+}
+
 impl Analysis<'_> {
     pub fn read(&self) -> Result<Parsed> {
         self.read_query(self.query)
@@ -54,39 +93,33 @@ impl Analysis<'_> {
         } = self;
         let large = *large;
         let mut first = parser.search(q, sentence, large);
-        // A compound name can cover an ambiguous factor. Reading its
-        // pieces independently may leave another target alive. Keep the
-        // complete name and its span when both parses mean the same thing.
+        // Splitting a compound on one side of a conversion can
+        // make another reading viable on the other. Keep the complete
+        // spelling and its span when both parses mean the same thing.
         if let Ok(parsed) = &mut first
             && sentence.terms.len() < split.len()
             && let Expr::Convert(source, Target::Unit(units), _) = &parsed.tree.kind
-            && sentence.terms.iter().any(|t| {
-                t.token.span.end <= source.span.end
-                    && t.options.iter().any(|o| {
-                        matches!(&o.reading, Some(Reading::Unit(u))
-                    if u.factors.len()>1 || u.factors.iter().any(|(_,n)| *n>1))
-                    })
-            })
-            && units.iter().any(|factor| {
-                !parsed.ambiguous_words.iter().any(|w| w.span == factor.span)
-                    && sentence.terms.iter().any(|t| {
-                        t.token.span == factor.span
-                            && t.options
-                                .iter()
-                                .filter(|o| o.unit.is_some())
-                                .nth(1)
-                                .is_some()
-                    })
-            })
+            && let spans = sentence.competing_units(parsed, source, units)
+            && !spans.is_empty()
             && let Ok(short) = parser.prepare(q, split, true)
             && let Ok(other) = parser.search(q, &short, large)
             && parsed.tree.same_meaning(&other.tree)
         {
             for word in other.ambiguous_words {
-                if units.iter().any(|u| u.span == word.span)
-                    && matches!(word.selected, Reading::Unit(_))
-                    && !parsed.ambiguous_words.iter().any(|w| w.span == word.span)
+                if !spans.contains(&word.span) || !matches!(word.selected, Reading::Unit(_)) {
+                    continue;
+                }
+                if let Some(prior) = parsed
+                    .ambiguous_words
+                    .iter_mut()
+                    .find(|w| w.span == word.span)
                 {
+                    if prior.selected == word.selected
+                        && prior.options.iter().all(|r| word.options.contains(r))
+                    {
+                        *prior = word;
+                    }
+                } else {
                     parsed.ambiguous_words.push(word);
                 }
             }
@@ -1155,10 +1188,18 @@ impl Plan {
                     continue;
                 }
                 let separate = short && term.options.iter().any(|a| !a.uses.is_empty());
+                // A denominator can rank a grammatical spelling before
+                // the unit that leads after a number. Share a digit only
+                // when the same index would select the same reading.
+                let readings = slot
+                    .groups
+                    .iter()
+                    .map(|group| term.options.get(*group.first()?)?.reading.as_ref())
+                    .collect::<Vec<_>>();
                 slot.digit = *repeats
                     .entry((
                         &term.token.text,
-                        slot.groups.len(),
+                        readings,
                         slot.pick,
                         separate.then_some(position),
                     ))
