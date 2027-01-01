@@ -79,8 +79,14 @@ def correction(req, a, b):
             and (
                 len(a.get("units", ())) == 2
                 and "gram" in a["units"]
-                and re.fullmatch(r"[A-Z]{3}|kilometer", a["answers"][0]["key"] or "")
-                and a["answers"][0]["key"] + "/kilogram" in a["units"]
+                and a.get("answers") == b["answers"]
+                and (
+                    a["answers"][0]["key"] == "kilometer"
+                    and "kilometer/kilogram" in a["units"]
+                    # Favourites can choose a different output currency.
+                    or re.fullmatch(r"[A-Z]{3}", a["answers"][0]["key"] or "")
+                    and any(re.fullmatch(r"[A-Z]{3}/kilogram", u) for u in a["units"])
+                )
             )
         ):
             pass
