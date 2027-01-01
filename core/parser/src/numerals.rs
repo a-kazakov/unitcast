@@ -24,6 +24,28 @@ impl Reader<'_> {
         else {
             return Ok(None);
         };
+        // A catalogued name can start with a written quotient. Retain
+        // its exact numerator even when that numerator has a decimal part.
+        if !mixed
+            && !slash.space
+            && !rhs.space
+            && slash.token.text == "/"
+            && let Some(unit) = self.get(3).filter(|w| w.alt.unit.is_some())
+            && let Some(y) = rhs.token.value()
+            && let Some(n) = x.checked_div(y)
+        {
+            let spelling = format!("{}/{}", first.token.text, rhs.token.text)
+                .replace(self.query.locale.decimal_separator, ".");
+            let name = format!("{spelling} {}", unit.token.text);
+            if self.parser.entries(&folded_key(&name)).next().is_some() {
+                let mut value = Value::number(n, span.union(rhs.token.span));
+                if let Expr::Number(_, written) = &mut value.node.kind {
+                    *written = Some(spelling);
+                }
+                self.at = self.at.saturating_add(3);
+                return Ok(Some(value));
+            }
+        }
         if !x.is_integer() || slash.space || rhs.space || slash.token.text != "/" {
             return Ok(None);
         }
