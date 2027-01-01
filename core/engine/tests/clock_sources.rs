@@ -81,6 +81,45 @@ fn only_a_final_destination_can_omit_the_conversion_word() {
 }
 
 #[test]
+fn an_explicit_conversion_confirms_the_spoken_destination_of_a_clock_question() {
+    for (code, query, control) in [
+        (
+            "ar",
+            "15:00 بتوقيت طوكيو كم الساعة في نيويورك",
+            "15:00 بتوقيت طوكيو → نيويورك",
+        ),
+        ("am", "ነገ ከቀኑ 9 ሰዓት ስንት ሰዓት ነው በዱባይ", "ነገ ከቀኑ 9 ሰዓት → ዱባይ"),
+        (
+            "be",
+            "а 7 гадзіне вечара колькі часу ў Нью-Ёрку",
+            "а 7 гадзіне вечара → Нью-Ёрку",
+        ),
+        (
+            "cs",
+            "ve 3 odpoledne kolik je hodin v Aténách",
+            "ve 3 odpoledne → Aténách",
+        ),
+        (
+            "hu",
+            "reggel 9-kor Londonban hány óra van most New Yorkban",
+            "reggel 9-kor Londonban → New Yorkban",
+        ),
+        (
+            "sr",
+            "15:00 po tokijskom vremenu koliko je sati u Čikagu",
+            "15:00 po tokijskom vremenu → Čikagu",
+        ),
+    ] {
+        let e = engine(&[code], code);
+        let r = request(code);
+        let actual = e.answer(query, &r);
+        let expected = e.answer(control, &r);
+        assert!(!expected.answers.is_empty(), "{control}");
+        assert_eq!(actual, expected, "{query}");
+    }
+}
+
+#[test]
 fn a_place_particle_keeps_the_whole_first_time_question_in_its_source() {
     for (code, question, following) in [
         ("kn", "ನ್ಯೂಯಾರ್ಕ್ ನಲ್ಲಿ ಸಮಯ ಎಷ್ಟು", "ಟೋಕಿಯೋದಲ್ಲಿ ಈಗ ಸಮಯ ಎಷ್ಟು"),

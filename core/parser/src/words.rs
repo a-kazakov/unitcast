@@ -1513,11 +1513,11 @@ impl Parser {
                         .iter()
                         .any(|a| a.has(|r| matches!(r, Production::RangeMiddle)))
                 })
-                && !terms.iter().any(|t| {
-                    t.options
-                        .iter()
-                        .any(|a| a.has(|r| matches!(r, Production::RangeStartSuffix)))
-                });
+                // A bare opening hour is identified by the pair of
+                // markers. A clock already gives a complete endpoint.
+                && !matches!(terms.as_slice(), [hour, marker, ..]
+                    if hour.token.value().is_some()
+                        && marker.options.iter().any(|a| a.has(|r| matches!(r, Production::RangeStartSuffix))));
             let mut token = phrase.token.clone();
             if options.len() > 1
                 && next.is_some_and(|word| {

@@ -704,6 +704,7 @@ impl Reader<'_> {
         if zone.is_none()
             && self.has(|r| matches!(r, CurrentMoment))
             && self.asks_amount()
+            && colon
             && self
                 .get(1)
                 .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target)))
