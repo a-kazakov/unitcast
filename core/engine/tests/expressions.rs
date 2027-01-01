@@ -492,6 +492,27 @@ fn a_slash_keeps_a_function_name_in_the_denominator() {
 }
 
 #[test]
+fn a_rate_marker_can_also_mean_multiplication() {
+    answers(&[("es", "5 € por lb + 10%", "5.50 EUR/lb")]);
+    for languages in [["en", "it"], ["it", "en"]] {
+        let reader = engine(&languages, "en");
+        let r = request("en");
+        for (text, expected) in [
+            ("$12 per lb + 8%", "12.96 USD/lb"),
+            ("100 m per sec + 10%", "110 m/s"),
+        ] {
+            let answer = reader.answer(text, &r);
+            assert_eq!(
+                answer.answers.first().map(|a| a.text.as_str()),
+                Some(expected),
+                "{languages:?} {text}"
+            );
+        }
+        assert!(reader.answer("$12 per lb 5", &r).error.is_some());
+    }
+}
+
+#[test]
 fn conversions_keep_units_whose_names_also_call_functions() {
     answers(&[
         ("en", "10000 s in h+min+sec", "2h46m40s"),
