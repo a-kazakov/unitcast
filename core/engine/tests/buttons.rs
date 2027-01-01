@@ -262,6 +262,7 @@ fn a_target_after_a_call_can_convert_the_whole_sum() {
     let r = request("en");
     for (input, unit) in [
         ("13 TeV - 2 * 6.5 TeV / log3(10)", "joule"),
+        ("100 usd + 50 eur / ln e^3", "JPY"),
         ("$80 + 20% of $50 * sinh(1)", "EUR"),
     ] {
         let before = e.answer(input, &r);
@@ -351,5 +352,43 @@ fn inverse_targets_after_a_leading_symbol_keep_the_original_currency() {
                 "{edit}"
             );
         }
+    }
+}
+
+#[test]
+fn a_scale_before_a_unit_stays_a_scale_when_a_target_is_added() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    let answer = e.answer("5k miles", &r);
+    let buttons = answer.buttons.unwrap();
+    let target = buttons.iter().find(|b| b.key == "inch").unwrap();
+    assert_eq!(target.text, "in");
+    let converted = e.answer(&format!("5k miles {}", target.text), &r);
+    assert_eq!(converted.parsed.unwrap().text, "5000 miles → inches");
+    assert_eq!(converted.answers[0].number, "316,800,000");
+    let explicit = e.answer("5k in miles", &r);
+    assert_eq!(explicit.parsed.unwrap().text, "5 kilometers → miles");
+}
+
+#[test]
+fn a_bare_denominator_can_be_followed_by_a_compound_target() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (text, key) in [
+        ("$20/h for KM", "EUR/hour/kilometer"),
+        ("$20/h for TeV", "USD/hour/joule"),
+    ] {
+        let original = e.answer(text, &r);
+        let buttons = original.buttons.unwrap();
+        let word = buttons.iter().find(|button| button.key == key).unwrap();
+        let converted = e.answer(&format!("{text} {}", word.text), &r);
+        assert_eq!(converted.answers[0].key.as_deref(), Some(key));
+        assert!(
+            converted
+                .parsed
+                .unwrap()
+                .text
+                .starts_with(&format!("{} → ", original.parsed.unwrap().text))
+        );
     }
 }
