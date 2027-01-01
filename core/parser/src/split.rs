@@ -99,14 +99,23 @@ impl Parser {
         })
     }
 
-    // A symbol with punctuation spans multiple tokens. An attached prefix
-    // belongs to the whole symbol, even if its first letters mean nothing alone.
-    fn starts_symbol(&self, core: &str, tail: &[Token]) -> bool {
+    // An attached prefix can belong to a symbol with punctuation or to a
+    // multiword name whose first word has no meaning in isolation.
+    fn starts_spelling(&self, core: &str, tail: &[Token]) -> bool {
         let mut text = core.to_owned();
-        tail.iter().take(8).take_while(|t| !t.space).any(|t| {
+        for t in tail.iter().take(8) {
+            if t.space {
+                if !crate::tokens::begins_phrase(&text, &self.beginnings) {
+                    break;
+                }
+                text.push(' ');
+            }
             text.push_str(&t.text);
-            self.known(&folded_key(&text))
-        })
+            if self.known(&folded_key(&text)) {
+                return true;
+            }
+        }
+        false
     }
 
     fn pieces(&self, name: &str, glued: bool, tail: &[Token]) -> Option<Vec<String>> {
@@ -193,7 +202,7 @@ impl Parser {
                 }
                 let core = name.get(a..b)?;
                 if !self.known(&folded_key(core))
-                    && !(a > 0 && b == name.len() && self.starts_symbol(core, tail))
+                    && !(a > 0 && b == name.len() && self.starts_spelling(core, tail))
                     && !self.data.zones.is_beginning(core)
                     && self
                         .data

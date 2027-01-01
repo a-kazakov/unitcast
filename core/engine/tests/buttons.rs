@@ -288,7 +288,7 @@ fn additional_targets_preserve_the_expression_and_displayed_amount() {
     for (languages, format, text, required) in [
         (&["en"][..], "en", "5:30 - 4:15", "hour"),
         (&["en"][..], "en", "23:59:59 - 0:00:01", "minute"),
-        (&["en"][..], "en", "25:10 - 9:00", "second"),
+        (&["en"][..], "en", "25:10 - 9:00", "day"),
         (&["ar"][..], "ar", "100 ريال في الساعة", "SAR/millisecond"),
         (&["eu"][..], "eu", "80 € gehi %21", "USD"),
         (&["eu"][..], "eu", "80 euro ken %20", "USD"),

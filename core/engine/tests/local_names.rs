@@ -178,3 +178,23 @@ fn longer_phrases_survive_a_change_in_accent_folding() {
         assert_eq!(result.units, [unit], "{text}");
     }
 }
+
+#[test]
+fn a_prefix_can_attach_to_the_first_word_of_a_longer_unit() {
+    let e = engine(&["ar"], "en");
+    let r = request("ar");
+    let expected = e.answer("12 هرتز → ملي ثانية", &r);
+    assert_eq!(expected.units, ["hertz", "millisecond"]);
+    for text in [
+        "12 هرتز بالملي ثانية",
+        "12 هرتز للملي ثانية",
+        "12 هرتز بالملي ث",
+    ] {
+        let result = e.answer(text, &r);
+        assert_eq!(result.units, expected.units, "{text}");
+        assert_eq!(
+            result.answers[0].number, expected.answers[0].number,
+            "{text}"
+        );
+    }
+}
