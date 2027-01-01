@@ -39,16 +39,6 @@ impl Parser {
             },
             reason: Reason::TooComplex,
         };
-        if let Some(last) = tokens.last()
-            && matches!(last.text.as_str(), "+" | "-" | "*" | "^")
-            && tokens.len() > 1
-            && self.prepare(q, &tokens, false).is_ok()
-        {
-            return Err(ParseError {
-                reason: Reason::Incomplete,
-                span: last.span,
-            });
-        }
         let mut depth = 0usize;
         for token in &tokens {
             match token.text.as_str() {
@@ -142,7 +132,8 @@ impl Parser {
                 });
                 skipped = false;
             }
-            match Reader::new(self, q, words).finish() {
+            let mut reader = Reader::new(self, q, words);
+            match reader.finish() {
                 Ok((tree, penalty, angles)) => {
                     cost = cost.saturating_add(penalty);
                     for (term, _, group) in &choices {
@@ -175,21 +166,22 @@ impl Parser {
                         ))
                     }
                 }
-                Err(e) => {
-                    if forced
-                        && failure.is_none_or(|prior: ParseError| {
-                            priority(e.reason) < priority(prior.reason)
-                        })
+                Err(e) if forced => {
+                    let issue = Diagnosis::at(&reader, e, cost);
+                    if failure
+                        .as_ref()
+                        .is_none_or(|old: &Diagnosis| issue.rank < old.rank)
                     {
-                        failure = Some(e)
+                        failure = Some(issue)
                     }
                 }
+                Err(_) => {}
             }
             if !plan.advance(&mut selected) {
                 break;
             }
         }
-        let (_, mut parsed) = best.ok_or_else(|| failure.unwrap_or(large))?;
+        let (_, mut parsed) = best.ok_or_else(|| failure.map_or(large, |f| f.error))?;
         for word in &mut parsed.ambiguous_words {
             if let Some(alive) = menus.get(&word.span) {
                 word.options
@@ -202,12 +194,69 @@ impl Parser {
     }
 }
 
-fn priority(reason: Reason) -> u8 {
-    match reason {
-        Reason::InvalidNumber => 0,
-        Reason::MissingOperator => 1,
-        Reason::TooComplex => 2,
-        _ => 3,
+// Prefer an explanation of the entire query. Without one, highlight
+// the first unconsumed word of the longest successful prefix.
+struct Diagnosis {
+    error: ParseError,
+    rank: (u8, usize, i32),
+}
+
+impl Diagnosis {
+    fn at(reader: &Reader<'_>, mut error: ParseError, cost: i32) -> Self {
+        use Reason::*;
+        let end = reader.words.last().map_or(0, |w| w.token.span.end);
+        let mut complete = reader.at >= reader.words.len() || error.span.end >= end;
+        if !complete
+            && error.reason == IncompatibleUnits
+            && let Some(next) = reader.word()
+        {
+            let operator = matches!(next.token.text.as_str(), "+" | "-" | "*" | "/" | "^" | "→")
+                || next
+                    .alt
+                    .has(|role| matches!(role, Production::Infix(..) | Production::Target));
+            if operator && reader.get(1).is_none() {
+                error = ParseError {
+                    reason: Incomplete,
+                    span: next.token.span,
+                };
+                complete = true;
+            } else if next.token.text == ")" || operator && next.token.text != "/" {
+                complete = true;
+            }
+        }
+        if !complete
+            && error.reason == IncompatibleUnits
+            && let Some(next) = reader.word()
+        {
+            error = ParseError {
+                span: next.token.span,
+                reason: if matches!(
+                    next.token.kind,
+                    TokenKind::Number(_) | TokenKind::Fraction(..)
+                ) || next.token.text == "("
+                {
+                    MissingOperator
+                } else {
+                    Syntax
+                },
+            };
+        }
+        let priority = match error.reason {
+            TooComplex => 0,
+            InvalidNumber if complete => 1,
+            IncompatibleUnits if complete => 2,
+            Incomplete if complete => 3,
+            _ => 4,
+        };
+        let remaining = if priority == 4 {
+            end.saturating_sub(error.span.start)
+        } else {
+            0
+        };
+        Self {
+            error,
+            rank: (priority, remaining, cost),
+        }
     }
 }
 
