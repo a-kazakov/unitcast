@@ -1,22 +1,62 @@
-"""Cross-check arithmetic for a new interpretation of generated fragments.
-
-Only the displayed formula is supplied to the other evaluator. It must reproduce
-the entire list of answer records, including exact, precise and copy forms.
-"""
+"""Check the source reading as well as the arithmetic of generated requests."""
 from pathlib import Path
 import json
+import re
 
 from batches import sections
 from control_data import answers, save
 from pickrows import rows
+from sources import languages
 
 cache = Path("formulas.json")
+division = re.compile(r"\((.+)\) / ([0-9]+)$")
 
 
 def identity(req, response):
     return json.dumps(
         [req, response], ensure_ascii=False, sort_keys=True, separators=(",", ":")
     )
+
+
+def operands(req):
+    """Recover the original questions from the generator, before normalization."""
+    text = req["text"]
+    if match := division.fullmatch(text):
+        return match.groups()
+    if match := re.fullmatch(r"([0-9]+) \+ (.+)", text):
+        return match.groups()
+    questions = languages[req["active"][0]]
+    for first in questions:
+        if text.startswith(first + " ") and (second := text[len(first) + 1:]) in questions:
+            return first, second
+    return ()
+
+
+def tokens(parsed):
+    text = parsed["text"].encode("utf-16-le")
+    for part in parsed["segments"]:
+        span = part["printed"]
+        source = part["source"]
+        yield (source["start"], source["end"],
+               text[2 * span["start"]:2 * span["end"]].decode("utf-16-le"))
+
+
+def same_reading(req, result, parts):
+    if len(parts) != 2 or not all(part.get("answers") for part in parts):
+        return False
+    left, right = [p["parsed"]["text"] for p in parts]
+    if division.fullmatch(req["text"]):
+        # Compare Q itself. Evaluating a rewritten formula cannot detect a
+        # change of scale, unit, or operation inside the parentheses.
+        return result["parsed"]["text"] in {f"({left}) ÷ {right}", f"{left} ÷ {right}"}
+    # Two questions spliced together have no unique grouping. Their words
+    # and amounts must still have the same readings at the same positions.
+    second = operands(req)[1]
+    offset = len(req["text"][:-len(second)].encode("utf-16-le")) // 2
+    expected = set(tokens(parts[0]["parsed"]))
+    expected.update((a + offset, b + offset, word)
+                    for a, b, word in tokens(parts[1]["parsed"]))
+    return expected and set(tokens(result["parsed"])) == expected
 
 
 def verify():
@@ -28,15 +68,22 @@ def verify():
         and new["answers"] != old.get("answers")
         and new["parsed"]["text"] != old.get("parsed", {}).get("text")
     ]
-    formulas = [dict(req, text=new["parsed"]["text"]) for req, new in pairs]
+    inputs = {identity(q, text): dict(q, text=text)
+              for q, _ in pairs for text in operands(q)}
+    independent = dict(zip(inputs, answers("latest", list(inputs.values())), strict=True))
+    retained = [
+        (q, new) for q, new in pairs
+        if same_reading(q, new, [independent[identity(q, s)] for s in operands(q)])
+    ]
+    formulas = [dict(req, text=new["parsed"]["text"]) for req, new in retained]
     results = answers("latest-jvm", formulas)
     verified = [
         (req, new)
-        for (req, new), response in zip(pairs, results, strict=True)
+        for (req, new), response in zip(retained, results, strict=True)
         if response.get("answers") == new["answers"]
         and response["parsed"]["text"] == new["parsed"]["text"]
     ]
-    print(f"Explicit reading verified for {len(verified)} of {len(pairs)} formulas")
+    print(f"Source and arithmetic verified for {len(verified)} of {len(pairs)} formulas")
     save(cache, verified)
 
 
