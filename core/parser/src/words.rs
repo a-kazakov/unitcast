@@ -551,12 +551,21 @@ impl Parser {
                     });
                 // An alternative grouping can split an ambiguous name in
                 // the amount while keeping a compound target intact.
-                let after_unit = short
+                let target_name = short
                     && phrases.last().is_some_and(|prev| {
                         prev.token.text == "/"
                             || self.entries(&folded_key(&prev.token.text)).next().is_some()
+                    })
+                    && (2..=self.phrase_limit(rest, numbered)).any(|width| {
+                        rest.get(..width).is_some_and(|group| {
+                            let phrase = folded_key(&key(group));
+                            !self.words.contains_key(&phrase)
+                                && self.entries(&phrase).any(|(_, s)| {
+                                    s.written_after && s.reading.factors.iter().all(|(_, p)| *p > 0)
+                                })
+                        })
                     });
-                let limit = if short && !follows_target && !after_unit {
+                let limit = if short && !follows_target && !target_name {
                     if rest.get(1).is_some_and(|t| {
                         (self.joins_units(&folded_key(&first.text))
                             || self.joins_units(&folded_key(&t.text)))
@@ -1874,7 +1883,10 @@ impl Parser {
             };
             // A scale sharing a symbol with several units cannot rule
             // out the less common unit that fits the following target.
-            if other >= 5. && alt.unit.is_some() && !(after_number && best_scale > 0.) {
+            if other >= 5.
+                && alt.unit.is_some()
+                && !(self.active_languages.len() > 1 && after_number && best_scale > 0.)
+            {
                 cost += 4000. * other.log2()
             }
             let learned = alt.reading.as_ref().is_some_and(|r| q.uses(r) > 0.);

@@ -1980,16 +1980,17 @@ impl<'a> Reader<'a> {
             // A full rate name may already include its own count.
             // A preceding number is then the numerator, not a count
             // of the named unit.
-            let counted = unit.text.split_whitespace().next().is_some_and(|first| {
-                self.parser
-                    .words
-                    .get(&folded_key(first))
-                    .is_some_and(|entries| {
-                        entries
-                            .iter()
-                            .any(|w| matches!(&w.sense, Sense::Number(n) if n.value.is_one()))
-                    })
-            });
+            let counted = value.span().end <= self.span().start
+                && unit.text.split_whitespace().next().is_some_and(|first| {
+                    self.parser
+                        .words
+                        .get(&folded_key(first))
+                        .is_some_and(|entries| {
+                            entries
+                                .iter()
+                                .any(|w| matches!(&w.sense, Sense::Number(n) if n.value.is_one()))
+                        })
+                });
             let factors = self.spelled(unit, self.span(), if counted { 1 } else { -1 });
             self.step();
             value = self.attach(value, factors, unit.part, &unit.reading.count)?;
