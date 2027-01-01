@@ -781,6 +781,11 @@ impl Reader<'_> {
         if repeated_suffix || prefix.is_some() && (colon || shift != 0) {
             self.penalty = self.penalty.saturating_sub(2100);
         }
+        // The introductory word belongs to the colon clock literal.
+        // It is not an extra source zone or an amount in this reading.
+        if saved == 0 && prefix.is_some() && colon {
+            self.literal_units.insert(start);
+        }
         // Break ties between a clock marker and a place sharing its spelling.
         if saved == 0 && (prefix.is_some() || before.is_some()) {
             self.penalty = self.penalty.saturating_sub(1);

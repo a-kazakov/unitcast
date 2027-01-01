@@ -6,6 +6,24 @@ use support::*;
 use unitcast::Reason;
 
 #[test]
+fn clock_markers_and_implicit_relative_counts_do_not_create_unit_choices() {
+    for (language, text) in [
+        ("sv", "kl 15:00 i Tokyo"),
+        ("et", "kuu aja pärast"),
+        ("et", "kuu aega tagasi"),
+        ("ml", "3 ദിവസം കഴിഞ്ഞ്"),
+        ("ml", "3 ദിവസം മുമ്പ്"),
+    ] {
+        for active in [vec![language], vec![language, "en"], vec!["en", language]] {
+            let answer = engine(&active, "en").answer(text, &request(language));
+            assert!(answer.error.is_none(), "{text} {:?}", answer.error);
+            assert!(answer.menus.is_empty(), "{text} {:?}", answer.menus);
+            assert!(answer.readings.is_empty(), "{text} {:?}", answer.readings);
+        }
+    }
+}
+
+#[test]
 fn a_number_word_takes_precedence_over_a_later_languages_unit() {
     let text = "(18:00 - 10:00) / 45 min";
     let r = request("en");

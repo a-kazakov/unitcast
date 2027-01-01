@@ -341,6 +341,21 @@ impl Reader<'_> {
         let Some(after) = suffix.or_else(|| ending.map(|(after, _)| after)) else {
             return Ok(None);
         };
+        // A standalone relative marker after a plain duration needs
+        // no inferred inflection. The denominator would only recreate
+        // the same quantity with a misleading reciprocal label.
+        if ending.is_none()
+            && self
+                .parser
+                .entries(&folded_key(&word.token.text))
+                .any(|(_, other)| {
+                    other.written_after
+                        && matches!(other.reading.factors.as_slice(),
+                    [(positive, 1)] if positive == id)
+                })
+        {
+            return Ok(None);
+        }
         if self.at != 0
             && !(self.get(2).is_some_and(|w| w.token.text == ")")
                 && self.get(3).is_some_and(|w| w.token.text == "/"))
@@ -417,6 +432,12 @@ impl Reader<'_> {
             && unit.span.start == number.span.start
             && unit.span.end >= number.span.end
         {
+            // With no amount before the unit, a trailing relative
+            // word completes a calendar expression. It does not
+            // invite a choice between fixed lengths of that unit.
+            if span.start >= unit.span.end {
+                self.literal_units.insert(unit.span);
+            }
             // An implied amount comes from the relation. A counted
             // spelling, or a quantity after a duration marker, names
             // its own amount in the first word of the unit.
