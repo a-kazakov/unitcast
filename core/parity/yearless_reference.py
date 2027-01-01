@@ -6,38 +6,46 @@ No history is inserted, removed or re-ranked by this script.
 
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from control_data import WORK as base, answers, save
+from control_data import WORK as base, answers, batch_rows, save
 import json, re
 from equivalent_dates import key
 
 
-def candidates(folder):
-    ids = {}
-    import gzip
+# Only these unqualified intervals begin on January 1 and end in March.
+# A separate division or an explicit clock leaves their endpoint rule intact.
+intervals = {
+    "1 yanvardan 1 marta qədər neçə gün": 1,
+    "od 1. ledna do 15. března": 15,
+    "जनवरी 1 देखि मार्च 15 सम्म": 15,
+    "van 1 januari tot 15 maart": 15,
+    "ଜାନୁଆରୀ 1ରୁ ମାର୍ଚ୍ଚ 15 ପର୍ଯ୍ୟନ୍ତ": 15,
+    "od 1 stycznia do 15 marca": 15,
+    "1 ocak ile 5 mart arasında kaç gün var": 5,
+    "1-yanvardan 1-martgacha necha kun": 1,
+    "ରାତି 9ଟା 30 ମିନିଟ ଜାନୁଆରୀ 1ରୁ ମାର୍ଚ୍ଚ 15 ପର୍ଯ୍ୟନ୍ତ": 15,
+    "între 1 ianuarie și 15 martie 2 ore și jumătate în minute": 15,
+}
 
-    for path in sorted(folder.glob("*.gz")):
-        if not path.stem.isdigit():
-            continue
-        for i, row in enumerate(gzip.open(path), int(path.stem) + 1):
-            if (
-                b"20" not in row
-                or "−".encode() not in row
-                or "÷".encode() not in row
-                or b'"parsed":{"text":"(' not in row
-            ):
+
+def candidates(folder):
+    pending = {}
+    with (base / "queries.jsonl").open() as rows:
+        for i, row in enumerate(rows, 1):
+            if '"now"' not in row:
                 continue
-            original = json.loads(row)
-            old = original.get("parsed", {}).get("text", "")
-            years = re.findall(r"20\d\d", old)
-            if len(years) < 2 or int(years[1]) != int(years[0]) + 1:
-                continue
-            if "−" not in old or "÷" not in old:
-                continue
-            ids[i] = (years[0], original, old.replace(years[0], years[1], 1))
-    for i, row in enumerate((base / "queries.jsonl").open(), 1):
-        if i in ids:
             req = json.loads(row)
-            yield i, req, *ids[i]
+            grouped = re.fullmatch(r"\((.+)\) / [1-9]\d*", req["text"])
+            text = grouped[1] if grouped else req["text"]
+            if text not in intervals:
+                continue
+            local = datetime.fromisoformat(req["now"]).astimezone(ZoneInfo(req["zone"]))
+            if (1, 1) < (local.month, local.day) < (3, intervals[text]):
+                pending[i] = req, local.year
+    for i, original in batch_rows(folder, set(pending)):
+        req, year = pending[i]
+        old = original.get("parsed", {}).get("text", "")
+        if "−" in old and re.findall(r"20\d\d", old) == [str(year), str(year + 1)]:
+            yield i, req, year, original, old.replace(str(year), str(year + 1), 1)
 
 
 def translate(text, delta):
@@ -52,12 +60,6 @@ def replay(source):
     requests = []
     metadata = []
     for i, req, y, before, after in candidates(source):
-        if not re.fullmatch(r"\(.+\) / [1-9]\d*", req["text"]):
-            print("not a generated quotient", i, req["text"])
-            continue
-        local = datetime.fromisoformat(req["now"]).astimezone(ZoneInfo(req["zone"]))
-        if local.year != int(y) or not (1, 1) < (local.month, local.day) < (3, 1):
-            continue
         now = f"{y}-12-20T12:00:00Z"
         delta = (
             int(
