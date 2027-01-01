@@ -65,6 +65,8 @@ impl<'a> Reader<'a> {
                 power = n;
                 self.step();
             }
+            let before = power;
+            power = 1;
             let span = self.span();
             let entry = self.unit().ok_or_else(|| self.failure(Reason::Syntax))?;
             if target && self.word().is_some_and(|w| w.alt.shifted) {
@@ -133,10 +135,24 @@ impl<'a> Reader<'a> {
             if power == 0 || power.unsigned_abs() > 10_000 {
                 return Err(error(Reason::InvalidNumber, span.union(self.previous())));
             }
-            if (entry.part || !entry.reading.count.is_one()) && power != 1 {
+            if (entry.part || !entry.reading.count.is_one()) && (before != 1 || power != 1) {
                 return Err(error(Reason::Syntax, span));
             }
-            let mut units = self.spelled(entry, span, power.saturating_mul(sign));
+            // In a written quotient a prefix describes the numerator and
+            // a suffix the denominator. In a single name both apply to it.
+            let quotient = entry.reading.factors.iter().any(|(_, n)| *n < 0)
+                && entry.reading.factors.iter().any(|(_, n)| *n > 0);
+            let mut units = self.spelled(entry, span, 1);
+            for unit in &mut units {
+                let n = if !quotient {
+                    before.saturating_mul(power)
+                } else if unit.exponent < 0 {
+                    power
+                } else {
+                    before
+                };
+                unit.exponent = unit.exponent.saturating_mul(n).saturating_mul(sign);
+            }
             if let Some(n) = amount.take()
                 && let Some(first) = units.first_mut()
             {
@@ -147,7 +163,7 @@ impl<'a> Reader<'a> {
                 return Err(error(Reason::TooComplex, self.from(start)));
             }
             let slash = self.is("/") || self.has(|p| matches!(p, JoinUnits));
-            if !slash && (inverted || !self.is("*")) {
+            if !slash && !self.is("*") {
                 break;
             }
             let Some(next) = self.get(1) else { break };
@@ -220,7 +236,16 @@ impl<'a> Reader<'a> {
         let end = self.previous().end;
         if let Expr::Binary(Operator::Subtract, left, right) = &node.kind {
             let clock = |n: &Node| matches!(n.kind, Expr::Time(..) | Expr::Moment(..));
-            if clock(left) && clock(right) && (left.span.end == end || right.span.end == end) {
+            let last_number = self
+                .at
+                .checked_sub(1)
+                .and_then(|i| self.words.get(i))
+                .is_some_and(|w| w.token.value().is_some());
+            if last_number
+                && clock(left)
+                && clock(right)
+                && (left.span.end == end || right.span.end == end)
+            {
                 return true;
             }
         }
@@ -299,12 +324,23 @@ impl<'a> Reader<'a> {
                         if !join {
                             return Err(self.failure(Reason::Syntax));
                         }
-                    } else if self
-                        .words
-                        .iter()
-                        .take(self.at)
-                        .any(|w| w.alt.unit.is_some() && w.alt.cost > 0)
-                    {
+                    } else if self.words.iter().take(self.at).any(|w| {
+                        if let Some(id) = w.alt.unit {
+                            return w.alt.cost > 0
+                                && self.parser.data.spellings.get(id).is_some_and(|old| {
+                                    self.parser
+                                        .spellings(&w.token.text, self.query)
+                                        .first()
+                                        .is_some_and(|best| best.reading != old.reading)
+                                });
+                        }
+                        w.alt.uses.iter().any(|s| matches!(s, Sense::Scale(_)))
+                            && self
+                                .parser
+                                .entries(&folded_key(&w.token.text))
+                                .next()
+                                .is_some()
+                    }) {
                         return Err(self.failure(Reason::Incomplete));
                     }
                 }
@@ -453,7 +489,13 @@ impl<'a> Reader<'a> {
                                 .is_some_and(|x| x.standard.is_some())
                     });
                     if repeats || variable {
-                        self.penalty = self.penalty.saturating_add(60)
+                        self.penalty = self.penalty.saturating_add(
+                            if self.words.iter().any(|w| w.alt.multiple) {
+                                800
+                            } else {
+                                60
+                            },
+                        )
                     }
                 }
                 if value.plain() && shape.dim.is_none() && shape.below.is_empty() {

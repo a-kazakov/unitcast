@@ -233,6 +233,10 @@ fn appended_targets_respect_the_last_number_and_conversion_words() {
         assert!(keys(&e, text, &r).is_empty(), "{text}");
     }
     for (text, key, word) in [
+        ("5 pm - 9 am", "hour", "h"),
+        ("tomorrow at midnight - now", "hour", "h"),
+        ("5M", "inch", "in"),
+        ("5b km", "inch", "inches"),
         ("3 m^2", "inch^2", "inches²"),
         ("1 h + 30 m", "second", "s"),
         ("1h30m", "second", "s"),
