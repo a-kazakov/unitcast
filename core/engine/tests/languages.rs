@@ -380,8 +380,8 @@ fn a_written_denomination_or_rate_restricts_source_menus() {
     for (query, value, removed) in [
         ("1 mm in miles", "0.000000621 mi", "megameter"),
         ("60 W * 5 h * $0.3/kWh", "0.09 USD", "week"),
-        ("400 m at 4 min/km", "1.6 min", "minute"),
-        ("3 pounds at 2 usd/lb", "6.00 USD", "GBP"),
+        ("400 m at 4 kg/km", "1.6 kg", "minute"),
+        ("3 pounds at 2 kg/lb", "6 kg", "GBP"),
         ("5 pounds 50 pence", "7.03 USD", "EGP"),
     ] {
         let a = e.answer(query, &r);
@@ -394,6 +394,43 @@ fn a_written_denomination_or_rate_restricts_source_menus() {
             "{query}: {:?}",
             a.menus
         );
+    }
+}
+
+#[test]
+fn either_side_of_a_rate_can_cancel_a_source_unit() {
+    let e = engine(&["en"], "en");
+    for (text, first, pick, parsed, alternative) in [
+        (
+            "400 m at 4 min/km",
+            "1.6 min",
+            "4:5:1*minute^1",
+            "400 minutes ÷ 4 minutes/kilometer",
+            "100 km",
+        ),
+        (
+            "3 pounds at 2 usd/lb",
+            "6.00 USD",
+            "2:8:1*GBP^1",
+            "3 GBP ÷ 2 USD/pound",
+            "1.92 lb",
+        ),
+    ] {
+        let mut r = request("en");
+        let a = e.answer(text, &r);
+        assert_eq!(a.answers[0].text, first, "{text}");
+        let choice = Pick::decode(pick).unwrap();
+        assert!(
+            a.menus
+                .iter()
+                .flat_map(|m| &m.options)
+                .any(|o| o.reading == choice.reading),
+            "{text}"
+        );
+        r.picks.push(choice);
+        let selected = e.answer(text, &r);
+        assert_eq!(selected.parsed.unwrap().text, parsed, "{text}");
+        assert_eq!(selected.answers[0].text, alternative, "{text}");
     }
 }
 
