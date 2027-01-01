@@ -748,6 +748,28 @@ impl Parser {
         (!names.is_empty()).then_some(names)
     }
 
+    // Keep a localized spelling whole unless reading its two factors
+    // independently gives the same units. Only then can the conversion
+    // safely explore other meanings of those factors.
+    fn same_rate(&self, q: &Query, name: &str, numerator: &Token, denominator: &Token) -> bool {
+        let Some(rate) = self.spellings(name, q).first().copied() else {
+            return false;
+        };
+        let same = |token: &Token, above: bool| {
+            let Some(unit) = self.spellings(&token.text, q).first().copied() else {
+                return false;
+            };
+            let [(id, 1)] = unit.reading.factors.as_slice() else {
+                return false;
+            };
+            rate.reading
+                .factors
+                .iter()
+                .any(|(factor, power)| id == factor && (*power > 0) == above)
+        };
+        rate.reading.factors.len() == 2 && same(numerator, true) && same(denominator, false)
+    }
+
     fn phrases(
         &self,
         q: &Query,
@@ -844,11 +866,7 @@ impl Parser {
                             && let [numerator, join, denominator, tail @ ..] = group
                             && join.text == "/"
                             && (tail.is_empty() || matches!(tail, [power,_] if power.text=="^"))
-                            && self.entries(&folded_key(&numerator.text)).next().is_some()
-                            && self
-                                .entries(&folded_key(&denominator.text))
-                                .next()
-                                .is_some()
+                            && self.same_rate(q, &text, numerator, denominator)
                         {
                             rate_end = denominator.span.end;
                             ratio.get_or_insert_with(|| self.known_languages(&text, false));
@@ -982,8 +1000,8 @@ impl Parser {
             }
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             self.resolve_scale(&mut options, &terms, phrase, next, q, &weights);
-            self.function_names(phrase, terms.last(), next, &mut options);
             let following = phrases.get(i.saturating_add(2));
+            self.function_names(phrase, terms.last(), next, following, &mut options);
             Self::clock_markers(phrase, terms.last(), next, following, short, &mut options);
             self.word_context(&terms, phrase, next, following, &mut options);
             self.rank_connectors(&terms, phrase, next, &mut options);
@@ -1351,26 +1369,49 @@ impl Parser {
         phrase: &Phrase,
         previous: Option<&Term>,
         next: Option<&Phrase>,
+        following: Option<&Phrase>,
         options: &mut Vec<Alternative>,
     ) {
         // A shared name can open a function argument at the start
         // of an operand. A slash still introduces a denominator.
         let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
-        if options.len() > 1 && options.iter().any(|a| a.uses.iter().any(prefix)) {
+        if options.iter().any(|a| a.uses.iter().any(prefix)) {
+            // Spaces on both sides of a sign separate two operands.
+            // A target cannot take the following amount as an argument.
+            let separated_sign = next
+                .is_some_and(|p| p.token.space && matches!(p.token.text.as_str(), "+" | "-"))
+                && following.is_some_and(|p| p.token.space);
+            let target = previous.is_some_and(|term| {
+                term.options
+                    .iter()
+                    .any(|a| a.has(|p| matches!(p, Production::Target)))
+            });
             let operand = previous.is_none_or(|term| {
-                if term.token.text == "/"
-                    || term
-                        .options
-                        .iter()
-                        .any(|a| a.has(|r| matches!(r, Production::JoinUnits)))
-                {
+                let role =
+                    |accept: fn(Production) -> bool| term.options.iter().any(|a| a.has(accept));
+                let operator = |accept: fn(Operator) -> bool| {
+                    term.options.iter().any(|a| {
+                        a.uses
+                            .iter()
+                            .any(|s| matches!(s, Sense::Operator(kind) if accept(*kind)))
+                    })
+                };
+                if term.token.text == "/" || target || operator(|o| o == Operator::Divide) {
                     return false;
                 }
+                // A word joining two units can also multiply a function
+                // whose argument carries a unit of its own.
+                if role(|p| matches!(p, Production::JoinUnits)) {
+                    return role(|p| matches!(p, Production::Sides))
+                        && next.is_some_and(|p| p.token.value().is_some())
+                        && following.is_some_and(|p| {
+                            self.entries(&folded_key(&p.token.text))
+                                .any(|(_, s)| s.written_after)
+                        });
+                }
                 matches!(term.token.text.as_str(), "(" | "+" | "-" | "*" | "^")
-                    || term.options.iter().any(|a| {
-                        a.uses.iter().any(|s| matches!(s, Sense::Operator(_)))
-                            || a.has(|r| matches!(r, Production::Infix(PHRASE, ..)))
-                    })
+                    || operator(|_| true)
+                    || role(|p| matches!(p, Production::Infix(PHRASE, ..)))
             });
             // A symbol written before an amount keeps that meaning
             // unless parentheses explicitly mark a function call.
@@ -1387,7 +1428,7 @@ impl Parser {
             let prefix_unit = spellings.any(|s| s.written_before);
             if next.is_some_and(|p| p.token.text == "(") {
                 options.retain(|a| a.unit.is_none());
-            } else if shared && (!operand || prefix_unit) {
+            } else if shared && (!operand || prefix_unit) || separated_sign && (shared || target) {
                 options.retain_mut(|a| {
                     let used = a.uses.is_empty();
                     a.uses.retain(|s| !prefix(s));
