@@ -195,10 +195,9 @@ impl Parser {
         };
         if previous.is_some_and(|p| has(&p.token.text, |r| matches!(r, Production::UnitQuestion)))
             && has(&next.text, |r| matches!(r, Production::RangeEndSuffix))
-            // In a grouped interval the final word closes the range.
-            // At the end of a complete question it can belong to the
-            // full spelling of the requested duration unit.
-            && (rest.get(n).is_some_and(|t| t.text == ")")
+            // Only at the end of the input can the complete spelling
+            // of the unit already include the closing word.
+            && (rest.get(n).is_some()
                 || !matches!(phrases,[..,deadline,_] if has(&deadline.token.text, |r|matches!(r,Production::RangeEndSuffix)))
                     && !phrases.iter().any(|p| p.token.text == "-" || has(&p.token.text,|r|matches!(r,Production::RangeMiddle))))
             && self.entries(key).any(|(_, unit)| {
@@ -1514,11 +1513,9 @@ impl Parser {
         let question = |a: &Alternative| a.has(|r| matches!(r, Production::UnitQuestion));
         let suffix = |a: &Alternative| a.has(|r| matches!(r, Production::RangeEndSuffix));
         if let Some(at) = terms.iter().rposition(|term| term.token.text == ":")
-            // The question may end at a closing parenthesis before
-            // a calculation on the time left.
-            && let Some(remaining) = terms.get_mut(at.saturating_sub(1)..)
-            && let Some([hour, _, minute, middle @ .., ask, unit, end]) =
-                remaining.split_mut(|t| t.token.text == ")").next()
+            && let Some([hour, _, minute, tail @ ..]) = terms.get_mut(at.saturating_sub(1)..)
+            && let Some(index) = tail.iter().position(|term| term.options.iter().any(question))
+            && let Some((middle, [ask, unit, end, ..])) = tail.split_at_mut_checked(index)
             && hour.token.value().is_some()
             && minute.token.value().is_some()
             // A first field beyond the clock can still introduce a
@@ -1534,7 +1531,6 @@ impl Parser {
                 })
             })
             && unit.options.iter().any(|o| o.unit.is_some())
-            && ask.options.iter().any(question)
             && end.options.iter().any(suffix)
         {
             ask.options.retain(question);

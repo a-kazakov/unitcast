@@ -702,11 +702,15 @@ impl Reader<'_> {
                     })
                 || list
                 || start_duration);
+        // A countdown supplies an endpoint, even when an operator
+        // follows the question. It cannot become elapsed clock fields.
         if elapsed
-            && let Some([middle @ .., ask, _, end]) = self.words.get(self.at..)
-            && middle
-                .iter()
-                .all(|w| w.alt.has(|r| matches!(r, UnitFirst | RangeEndSuffix)))
+            && let Some(rest) = self.words.get(self.at..)
+            && let Some([ask, _, end, ..]) = rest.get(
+                rest.iter()
+                    .take_while(|w| w.alt.has(|r| matches!(r, UnitFirst | RangeEndSuffix)))
+                    .count()..,
+            )
             && ask.alt.has(|r| matches!(r, UnitQuestion))
             && end.alt.has(|r| matches!(r, RangeEndSuffix))
         {

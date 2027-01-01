@@ -33,6 +33,15 @@ fn a_zone_cannot_make_a_scalar_plus_a_moment_valid() {
 }
 
 #[test]
+fn a_written_duration_keeps_its_unit_before_an_implicit_smaller_part() {
+    let e = engine(&["am"], "en");
+    let r = request("en");
+    let a = e.answer("1:30 ሰዓት - 1 ሰዓት 25", &r);
+    assert_eq!(a.parsed.unwrap().text, "1.5 hours − (1 hour + 25 minutes)");
+    assert_eq!(a.answers[0].text, "5 min");
+}
+
+#[test]
 fn a_shift_can_start_with_a_relative_date() {
     let r = request("en");
     let e = engine(&["en"], "en");

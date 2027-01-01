@@ -958,6 +958,18 @@ fn a_divisor_after_a_grouped_countdown_applies_to_the_time_left() {
 }
 
 #[test]
+fn a_countdown_cannot_lose_its_deadline_to_an_operator() {
+    let e = engine(&["az"], "en");
+    let r = request("en");
+    let query = "19:30-a neçə dəqiqə qalıb";
+    for arithmetic in ["/ 2", "+ 1 saat"] {
+        let text = format!("{query} {arithmetic}");
+        let answer = e.answer(&text, &r);
+        assert!(answer.error.is_some(), "{text} {:?}", answer.parsed);
+    }
+}
+
+#[test]
 fn a_remaining_time_question_is_not_a_scalar_term() {
     let e = engine(&["az"], "az");
     let r = request("az");

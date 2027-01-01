@@ -576,10 +576,11 @@ impl Reader<'_> {
             // A shifted clock cannot be an endpoint. Two ordinary
             // written durations may still use the same ambiguous name.
             let written = |value: &Value| {
-                value.units.iter().any(|u| {
-                    self.words
-                        .iter()
-                        .any(|w| w.alt.unit.is_some() && w.token.span == u.span)
+                let span = value.span();
+                self.words.iter().any(|w| {
+                    w.alt.unit.is_some()
+                        && w.token.span.start >= span.start
+                        && w.token.span.end <= span.end
                 })
             };
             if (l.shifted_prefix && r.shifted_prefix) || !written(&l) || !written(&r) {
