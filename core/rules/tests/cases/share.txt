@@ -4,6 +4,15 @@ share-of 80 20	20 ÷ 80 → %
 20 share-of 80	20 ÷ 80 → %
 80 share-after 20	20 ÷ 80 → %
 20 80 share-after	20 ÷ 80 → %
+20 in % of 80	20 ÷ 80 → %
+20 to % of 80	20 ÷ 80 → %
+3 blips in % of 12 blips	3 blips ÷ 12 blips → %
+15 + 5 in % of 60 + 20	(15 + 5) ÷ (60 + 20) → %
+(20 in % of 80) * 2	(20 ÷ 80 → %) × 2
+20 in % of	Incomplete: of
+la 20 % of 80	20% × 80
+20 la in % of 80	20 ÷ 80 → %
+20 la % of 80	IncompatibleUnits: 20 la % of 80
 20 of 80 in %	20 ÷ 80 → %
 20 of 80 to %	20 ÷ 80 → %
 20 of 80	20 × 80
