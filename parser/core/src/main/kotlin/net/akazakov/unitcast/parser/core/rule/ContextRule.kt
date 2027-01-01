@@ -44,6 +44,11 @@ public class InfixPart(
     public val isWhole: Boolean = false,
     /** Whether the word usually stands before something else, so that an equally likely reading goes first. */
     public val isUnusual: Boolean = false,
+    /**
+     * Whether the word may stand between an amount for each one and how many there are, which is the total for all
+     * rules, see [totalOfEach]. No other part is asked about an amount for each one.
+     */
+    public val makesTotal: Boolean = false,
     /** Whether the word can have this meaning where the scope starts. This is asked before the right side is read. */
     public val isPossibleAt: (scope: LiteralScope) -> Boolean = { true },
     /**

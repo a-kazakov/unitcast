@@ -16,7 +16,6 @@ import net.akazakov.unitcast.parser.core.rule.isRateFor
 import net.akazakov.unitcast.parser.core.rule.isWholeRateFor
 import net.akazakov.unitcast.parser.core.rule.spread
 import net.akazakov.unitcast.parser.core.rule.startsBefore
-import net.akazakov.unitcast.parser.core.rule.totalOfEach
 import java.math.BigDecimal
 
 /**
@@ -24,8 +23,6 @@ import java.math.BigDecimal
  *
  * | Left | Right | Result |
  * |---|---|---|
- * | an amount with `each` behind it | how many there are | the total |
- * | how many there are | an amount with `each` behind it | the total |
  * | a rate, one denominator of which is a factor of the right side | a quantity | multiplied |
  * | a quantity | a rate, one denominator of which is a factor of the left side | multiplied |
  * | a rate | a quantity of what the rate counts | the quantity divided by the rate |
@@ -74,9 +71,8 @@ public object ForRule : ContextRule {
         }
 
     private fun part(level: Level, right: Level, trigger: Trigger = Trigger.Word(lasting)): RulePart =
-        InfixPart(trigger, level, right) { context, left, amount ->
+        InfixPart(trigger, level, right, makesTotal = true) { context, left, amount ->
             val isNumber = left.type.isPlain && !left.isRateFor(amount)
-            context.algebra.totalOfEach(left, amount)
-                ?: if (isNumber) Outcome.Rejected(Reason.IncompatibleUnits) else context.algebra.spread(left, amount)
+            if (isNumber) Outcome.Rejected(Reason.IncompatibleUnits) else context.algebra.spread(left, amount)
         }
 }

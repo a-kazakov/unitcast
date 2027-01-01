@@ -11,18 +11,16 @@ import net.akazakov.unitcast.parser.core.rule.Operand
 import net.akazakov.unitcast.parser.core.rule.Outcome
 import net.akazakov.unitcast.parser.core.rule.PostfixLevel
 import net.akazakov.unitcast.parser.core.rule.PostfixPart
+import net.akazakov.unitcast.parser.core.rule.RuleContext
 import net.akazakov.unitcast.parser.core.rule.RulePart
-import net.akazakov.unitcast.parser.core.rule.SignPart
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.UnitJoinPart
 import net.akazakov.unitcast.parser.core.rule.ValueType
 import net.akazakov.unitcast.parser.core.rule.cancelOrDivide
 import net.akazakov.unitcast.parser.core.rule.cancels
-import net.akazakov.unitcast.parser.core.rule.isMoney
-import net.akazakov.unitcast.parser.core.rule.isRateFor
-import net.akazakov.unitcast.parser.core.rule.totalOf
-import net.akazakov.unitcast.parser.core.rule.totalOfEach
-import net.akazakov.unitcast.parser.core.tree.Operator
+import net.akazakov.unitcast.parser.core.rule.isCounted
+import net.akazakov.unitcast.parser.core.rule.isPrice
+import net.akazakov.unitcast.parser.core.rule.isRate
 import java.math.BigDecimal
 
 /**
@@ -31,10 +29,11 @@ import java.math.BigDecimal
  * - `article` before a unit is the number one. A name that says how many units it means needs no number at all.
  * - Both between two units divide the first by the second, like a unit after `per`.
  * - `each` before a quantity multiplies if the quantity cancels a written denominator on the left, and
- *   divides otherwise. Moments and a right side without a unit are incompatible. A rate for what is on
- *   the left is applied, and any other price is the one for each of it, because nobody divides by a price.
- * - `each` after a value says that it is the amount for one. By itself it is this amount; multiplied by how many there
- *   are, it is the total, of the unit of the amount. The rule for `for` does the same.
+ *   divides otherwise. Moments and a right side without a unit are incompatible. The rule does not apply if something
+ *   else may be meant, such as a total: to a price, a rate or an amount of the same kind on the right, and to things
+ *   that are counted on either side. A duration is always clear.
+ * - `each` behind an amount marks it as the amount for one. The core makes the total of it, and by itself it is this
+ *   amount.
  */
 public object ArticleRule : ContextRule {
     private val article = WordRole("article")
@@ -53,21 +52,21 @@ public object ArticleRule : ContextRule {
                 right = Level.Phrase,
                 isPossibleAt = { !it.isBeforeArticle() },
             ) { context, left, right ->
-                val isAmount = left.type.kind == ValueType.Kind.Quantity && !context.algebra.cancels(left, right)
-                when {
-                    isAmount && right.isRateFor(left) -> context.algebra.multiply(left, right)
-                    isAmount && right.isMoney && !left.isMoney -> context.algebra.totalOf(left, right).asFallback()
-                    else -> context.algebra.cancelOrDivide(left, right)
-                }
+                if (context.divides(left, right)) context.algebra.cancelOrDivide(left, right) else null
             },
             PostfixPart(each, PostfixLevel.Neighbour) { _, amount, _ ->
-                Outcome.Accepted(amount.forEach())
+                if (amount.type.kind == ValueType.Kind.Quantity) Outcome.Accepted(amount.forEach()) else null
             },
-            SignPart(Operator.Multiply) { context, left, right -> context.algebra.totalOfEach(left, right) },
         )
 
     /** In `5 blips each a zork`, the article is the one that divides. */
     private fun LiteralScope.isBeforeArticle(): Boolean = roleAt(start, each)?.let { roleAt(it.end, article) } != null
+
+    private fun RuleContext.divides(left: Operand, right: Operand): Boolean {
+        val isSaid = algebra.cancels(left, right) || moments.isDuration(right)
+        val isPrice = right.isPrice || right.isRate || right.type.dimension == left.type.dimension
+        return isSaid || !(isPrice || left.isCounted || right.isCounted)
+    }
 
     private fun readOne(scope: LiteralScope): List<LiteralMatch> {
         val word = scope.roleAt(scope.start, article)

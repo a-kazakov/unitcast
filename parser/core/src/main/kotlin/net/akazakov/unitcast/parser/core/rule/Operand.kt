@@ -21,8 +21,8 @@ public class Operand(
     /** Whether the operand stands in parentheses of its own. */
     public val isGrouped: Boolean = false,
     /**
-     * Whether the text says that this is the amount for each one of something, as in `5 bloops each`. What is
-     * calculated from it is one too, until the text says how many there are.
+     * Whether the text says that this is the amount for each one of something, as in `5 bloops each`. Nothing can be
+     * calculated from it but the total, see [totalOfEach]. Only its sign, a divisor and its unit can still change.
      */
     public val isForEach: Boolean = false,
     /** Readings of the same text with a smaller number go before this one. */

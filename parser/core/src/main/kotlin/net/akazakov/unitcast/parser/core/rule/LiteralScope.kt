@@ -83,16 +83,27 @@ public class ScopeMatch<out T : Any> internal constructor(
 ) {
     /** A phrase that ends with this match, unless [build] returns `null`. */
     public fun toLiteral(build: (T) -> Outcome?): LiteralMatch? {
-        val outcome = if (value != null) build(value) else rejection(error)
+        val outcome = when {
+            isForEach -> incompatible
+            value != null -> build(value)
+            else -> rejection(error)
+        }
         return outcome?.let { LiteralMatch(end, it, evidence, error) }
     }
 
     /** A phrase that contains this match and ends with the match [next], unless [build] returns `null`. */
     public fun <S : Any> toLiteral(next: ScopeMatch<S>, build: (T, S) -> Outcome?): LiteralMatch? {
         val worst = worstOf(this, next)
-        val outcome = if (value != null && next.value != null) build(value, next.value) else rejection(worst)
+        val outcome = when {
+            isForEach || next.isForEach -> incompatible
+            value != null && next.value != null -> build(value, next.value)
+            else -> rejection(worst)
+        }
         return outcome?.let { LiteralMatch(next.end, it, evidence + next.evidence, worst) }
     }
+
+    /** No phrase calculates with an amount for each one. */
+    private val isForEach: Boolean get() = (value as? Operand)?.isForEach == true
 }
 
 private fun rejection(error: ParseError?): Outcome = Outcome.Rejected(error?.reason ?: Reason.Syntax)

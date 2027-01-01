@@ -225,10 +225,8 @@ private inline fun converted(
 /** Whether something can be so many times this. */
 internal val ValueType.hasMultiples: Boolean get() = isAmount && !hasArbitraryZero
 
-private fun accepted(operator: Operator, left: Operand, right: Operand, type: ValueType): Outcome {
-    val node = Binary(operator, left.node, right.node, left.node.span.union(right.node.span))
-    return Outcome.Accepted(Operand(node, type, isForEach = left.isForEach || right.isForEach))
-}
+private fun accepted(operator: Operator, left: Operand, right: Operand, type: ValueType): Outcome =
+    Outcome.Accepted(Operand(Binary(operator, left.node, right.node, left.node.span.union(right.node.span)), type))
 
 internal val incompatible: Outcome = Outcome.Rejected(Reason.IncompatibleUnits)
 

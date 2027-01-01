@@ -105,10 +105,14 @@ private fun String.isSignAt(index: Int, before: Char): Boolean {
         '*' -> true
         '/' -> isSpaced || isAfterSpace || next == '(' || (next.isDigit() && !before.isDigit())
         ':' -> isSpaced && isAfterSpace
-        '+', '-' -> before !in BEFORE_SIGNS && (isSpaced || !before.isLetter())
+        '+' -> before !in BEFORE_SIGNS
+        '-' -> before !in BEFORE_SIGNS && !isBetweenLetters(index)
         else -> false
     }
 }
+
+private fun String.isBetweenLetters(index: Int): Boolean =
+    getOrNull(index - 1)?.isLetter() == true && getOrNull(index + 1)?.isLetter() == true
 
 /** What follows one of these is a value with its sign. */
 private const val BEFORE_SIGNS = ",;(^"

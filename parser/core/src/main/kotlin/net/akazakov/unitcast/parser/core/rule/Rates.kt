@@ -1,6 +1,5 @@
 package net.akazakov.unitcast.parser.core.rule
 
-import net.akazakov.unitcast.parser.core.catalog.Dimension
 import net.akazakov.unitcast.parser.core.tree.Binary
 import net.akazakov.unitcast.parser.core.tree.Operator
 import net.akazakov.unitcast.parser.core.tree.PerUnit
@@ -31,6 +30,9 @@ public fun Algebra.spread(value: Operand, duration: Operand, isPriceUnlikely: Bo
     else -> divide(value, duration).asFallback(isUnlikely = isPriceUnlikely && duration.isPrice)
 }
 
+/** Whether this has something below the line, written or implied by its unit. */
+public val Operand.isRate: Boolean get() = type.denominators.isNotEmpty() || type.impliedRate != null
+
 /** Whether a denominator of this rate, written or implied by its unit, is the [amount] or a factor of it. */
 public fun Operand.isRateFor(amount: Operand): Boolean {
     val below = type.denominators + listOfNotNull(type.impliedRate?.denominator)
@@ -53,7 +55,7 @@ public fun Algebra.cancelOrDivide(value: Operand, divisor: Operand): Outcome = w
 }
 
 /** Nobody divides by a price, so that a word that also has another meaning before one rather has that one. */
-private val Operand.isPrice: Boolean
+public val Operand.isPrice: Boolean
     get() = node.unitFactors().singleOrNull()?.unit?.standard != null
 
 /**
@@ -61,8 +63,7 @@ private val Operand.isPrice: Boolean
  * between the two must not take only the part before the slash. The amount is what the rate is for, or else it leaves
  * at most the last divisor of the rate: `8 zorks` at `5 zorks / 3 blips`, but not `8 zorks` at
  * `5 zorks/blip / 2 whirls`, which divides the answer. An amount that cancels something of the left side after the rate
- * is no part of it either: `8 zorks/whirl` at `5 blips/zork` for `2 whirls`. Nor is anything else after the rate if the
- * amount is for each one, because then it says how many there are: `8 zorks` each at `5 blips/zork` for `3 whirls`.
+ * is no part of it either: `8 zorks/whirl` at `5 blips/zork` for `2 whirls`.
  */
 public fun Operand.isWholeRateFor(amount: Operand): Boolean {
     val rate = node
@@ -73,16 +74,11 @@ public fun Operand.isWholeRateFor(amount: Operand): Boolean {
         rate is Binary && rate.right.foldedOrNull(MAX_DIVISOR_DIGITS) != null -> rest.isEmpty() &&
             type.impliedRate == null
 
-        rate is Binary || rate is Quantity || rate is PerUnit -> isUsedUpBy(amount, rest)
+        rate is Binary || rate is Quantity || rate is PerUnit ->
+            (type.denominators.isNotEmpty() && rest.size <= 1) || isRateFor(amount)
 
         else -> false
     }
-}
-
-/** Whether the [amount] leaves no more of this rate than it may, where [rest] is not in its denominators. */
-private fun Operand.isUsedUpBy(amount: Operand, rest: List<Dimension>): Boolean {
-    val isPossible = !amount.isForEach || rest.all { it == amount.type.dimension || it in amount.type.numerators }
-    return isPossible && ((type.denominators.isNotEmpty() && rest.size <= 1) || isRateFor(amount))
 }
 
 /** Whether a factor follows a rate in this [rate], or a divisor that cancels a denominator of the [amount]. */
@@ -111,11 +107,4 @@ public fun Operand.sideOf(rate: Operand): RateSide? {
         exponents.any { it > 0 } -> RateSide.Above
         else -> null
     }
-}
-
-/** An [amount] for one of the unit in which the text writes [value], or `null` if it writes none. */
-public fun Algebra.perUnitOf(value: Operand, amount: Operand): Outcome? {
-    val unit = value.node.unitFactors()
-    val divisors = UnitExpression(unit.map { it.copy(exponent = -it.exponent) })
-    return if (unit.isEmpty() || unit.any { it.exponent < 0 }) null else perUnit(amount, divisors)
 }

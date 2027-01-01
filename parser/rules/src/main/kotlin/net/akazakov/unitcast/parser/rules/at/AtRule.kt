@@ -16,13 +16,13 @@ import net.akazakov.unitcast.parser.core.rule.RuleContext
 import net.akazakov.unitcast.parser.core.rule.RulePart
 import net.akazakov.unitcast.parser.core.rule.Trigger
 import net.akazakov.unitcast.parser.core.rule.ValueType
+import net.akazakov.unitcast.parser.core.rule.isRate
 import net.akazakov.unitcast.parser.core.rule.isRateFor
 import net.akazakov.unitcast.parser.core.rule.isRateOf
 import net.akazakov.unitcast.parser.core.rule.isWholeRateFor
 import net.akazakov.unitcast.parser.core.rule.sideOf
 import net.akazakov.unitcast.parser.core.rule.spread
 import net.akazakov.unitcast.parser.core.rule.totalOf
-import net.akazakov.unitcast.parser.core.rule.totalOfEach
 import net.akazakov.unitcast.parser.core.tree.DateValue
 import net.akazakov.unitcast.parser.core.tree.Moment
 import net.akazakov.unitcast.parser.core.tree.Quantity
@@ -48,9 +48,6 @@ import net.akazakov.unitcast.parser.core.tree.TimeOfDay
  * rate, but is not written as one, is a rate too. A quantity that is not written as a rate and
  * does not match is for one of the unit on the left, or for one if there is no unit; a reading that matches goes
  * first. A right side without a unit is incompatible.
- *
- * An amount with `each` behind it is for each one on the other side, and the total is never a guess. Before `at` the
- * word stands behind what is counted: `5 blips each at 3 bloops`.
  *
  * The rate may go first: `5 bloops/zork at 3 zorks`, as in the languages where the word stands behind the rate. At the
  * beginning of the query the word may stand before it: `at 5 bloops/zork 3 zorks`, `at 5 bloops/zork for 3 zorks`.
@@ -82,9 +79,7 @@ public object AtRule : ContextRule {
         return scope.expressionsAt(word.end).flatMap { rate ->
             val start = scope.roleAt(rate.end, lasting)?.end ?: rate.end
             scope.expressionsAt(start).mapNotNull { amount ->
-                rate.toLiteral(amount) { one, other ->
-                    scope.context.algebra.totalOfEach(one, other) ?: applyRateFirst(scope.context, one, other)
-                }
+                rate.toLiteral(amount) { one, other -> applyRateFirst(scope.context, one, other) }
             }
         }.filter { it.outcome is Outcome.Accepted }
     }
@@ -93,9 +88,8 @@ public object AtRule : ContextRule {
         InfixPart(Trigger.Word(at), level, right = Level.Product, isWhole = true, combine = ::applyWholeRate)
 
     private fun rate(level: Level, right: Level, trigger: Trigger = Trigger.Word(at)): RulePart =
-        InfixPart(trigger, level, right) { context, left, amount ->
-            val isAmountLast = trigger is Trigger.Word
-            context.algebra.totalOfEach(left, amount, isAmountLast) ?: applyRateFirst(context, left, amount) ?: run {
+        InfixPart(trigger, level, right, makesTotal = true) { context, left, amount ->
+            applyRateFirst(context, left, amount) ?: run {
                 val outcome = applyRate(context, left, amount)
                 if (amount.isRate) outcome else outcome.asFallback()
             }
@@ -154,8 +148,6 @@ private fun sidesOf(
     below: List<Dimension>,
     isMatch: (List<Dimension>) -> Boolean,
 ): List<RateSide> = listOfNotNull(RateSide.Above.takeIf { isMatch(above) }, RateSide.Below.takeIf { isMatch(below) })
-
-private val Operand.isRate: Boolean get() = type.denominators.isNotEmpty() || type.impliedRate != null
 
 /** An amount that is not a rate is for one. */
 private fun ValueType.rateDenominators(): List<Dimension> =

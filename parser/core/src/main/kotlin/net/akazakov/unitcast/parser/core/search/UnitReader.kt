@@ -227,9 +227,7 @@ internal class UnitJoins(
 
     fun at(index: Int): Join? {
         val tokens = state.tokens
-        val word = parts.firstNotNullOfOrNull { part ->
-            state.words.roleAt(index, part.role)?.takeIf { it.end < tokens.size || !part.canEnd }
-        }
+        val word = parts.firstNotNullOfOrNull { state.words.roleAt(index, it.role) }.takeUnless { endsQueryAt(index) }
         return when {
             tokens.isSymbol(index, "/") -> Join(index, index + 1, sign = -1, signBefore(index + 1))
 
@@ -244,6 +242,10 @@ internal class UnitJoins(
             else -> null
         }
     }
+
+    /** Whether a word at [index] that can end the query does so, also if its beginning is another word. */
+    private fun endsQueryAt(index: Int): Boolean =
+        parts.any { it.canEnd && state.words.roleAt(index, it.role)?.end == state.tokens.size }
 
     private fun signBefore(index: Int): Kind {
         val start = (index..<state.tokens.size).firstOrNull { !state.tokens.isSymbol(it, "(") }
