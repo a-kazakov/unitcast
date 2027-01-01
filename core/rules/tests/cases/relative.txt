@@ -20,3 +20,4 @@ now ago	IncompatibleUnits: now ago
 3 zorks after	Incomplete: after
 3 zorks before	Incomplete: before
 3 zorks from	Incomplete: from
+(in 3 zorks) / 2	Syntax: in

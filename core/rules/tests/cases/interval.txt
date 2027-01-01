@@ -61,3 +61,4 @@ between 9:00 and	Incomplete: and
 between	Incomplete: between
 from 9:00 and 17:30	Syntax: from
 between 9:00 to 17:30	Syntax: between
+(until 9:00) / 2	Syntax: until

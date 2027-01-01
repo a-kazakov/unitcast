@@ -126,13 +126,37 @@ impl Reader<'_> {
             }
         })
     }
+
+    pub fn zone_follows(&self) -> bool {
+        self.get(1).is_some_and(|next| {
+            next.alt.zone.is_some()
+                || next
+                    .alt
+                    .has(|r| matches!(r, Production::Target | ZoneFirst))
+                    && self.get(2).is_some_and(|w| w.alt.zone.is_some())
+        })
+    }
+
+    /// A question about the time may stand between a moment and its
+    /// destination or after a named place.
+    pub fn time_question(&self, left: &Value) -> bool {
+        left.moment()
+            && self.has(|p| matches!(p, CurrentMoment))
+            && (self.zone_follows()
+                || match &left.node.kind {
+                    Expr::Time(_, Some(_)) | Expr::Convert(..) => true,
+                    Expr::Moment(_, zone) => zone.source.is_some(),
+                    _ => false,
+                })
+    }
     /// A written clock prefix also serves as a relation in many languages.
     /// Try its clock reading before taking an operator or the end of a range.
-    pub fn leading_clock(&mut self) -> Result<Option<Value>> {
+    pub fn leading_clock(&mut self, following_day: bool) -> Result<Option<Value>> {
         if !self.default(|p| matches!(p, Calendar)) {
             return Ok(None);
         }
-        if self.has(|p| matches!(p, LeadingRate | ClockPrefix))
+        let standalone = self.at == 0 || following_day;
+        if self.has(|p| matches!(p, ClockPrefix) || standalone && matches!(p, LeadingRate))
             && self.get(1).is_some_and(|w| {
                 w.alt.has(|p| matches!(p, WeekdayShift(_) | WeekOffset(_)))
                     || w.alt.uses.iter().any(|s| matches!(s, Sense::Weekday(_)))
@@ -149,11 +173,7 @@ impl Reader<'_> {
         }
         if self.at == 0
             && self.has(|r| matches!(r, CurrentMoment | ZoneFirst))
-            && (self.get(1).is_some_and(|w| w.alt.zone.is_some())
-                || self
-                    .get(1)
-                    .is_some_and(|w| w.alt.has(|r| matches!(r, Production::Target | ZoneFirst)))
-                    && self.get(2).is_some_and(|w| w.alt.zone.is_some()))
+            && self.zone_follows()
         {
             let start = self.span();
             let now = self.reference(start, false)?;
@@ -173,7 +193,8 @@ impl Reader<'_> {
         {
             return Ok(None);
         }
-        if self.has(|p| matches!(p, LeadingRate))
+        if standalone
+            && self.has(|p| matches!(p, LeadingRate))
             && !self.has(|p| matches!(p, ClockPrefix | RangeMiddle))
         {
             let start = self.span();

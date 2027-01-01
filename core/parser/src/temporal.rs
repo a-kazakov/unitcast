@@ -45,11 +45,22 @@ impl Reader<'_> {
         {
             return Ok(Some(day));
         }
-        let relative = self.has(|p| matches!(p, RelativePrefix(_)))
+        let relative = self.at == 0
+            && self.has(|p| matches!(p, RelativePrefix(_)))
             && self.get(1).is_some_and(|w| {
                 w.token.value().is_some() || w.alt.number_word().is_some() || w.alt.unit.is_some()
             });
-        if !relative && self.has(|p| matches!(p, RangeEnd)) {
+        // An opening range end is anchored to now. A leading
+        // question may specify which unit should express the wait.
+        let opening = match self.words.get(..self.at) {
+            Some([]) => true,
+            Some([unit]) => unit.alt.unit.is_some(),
+            Some([ask, unit]) => {
+                ask.alt.has(|p| matches!(p, UnitQuestion)) && unit.alt.unit.is_some()
+            }
+            _ => false,
+        };
+        if opening && !relative && self.has(|p| matches!(p, RangeEnd)) {
             self.step();
             let value = self.expression(SUM)?;
             return self.remaining(value, start).map(Some);
@@ -99,11 +110,9 @@ impl Reader<'_> {
             self.step();
             return self.reference(start, false).map(Some);
         }
-        if let Some((role, n)) = word
-            .alt
-            .roles()
-            .find(|(r, _)| matches!(r, RelativeDay | RelativePrefix(_)))
-        {
+        if let Some((role, n)) = word.alt.roles().find(|(r, _)| {
+            matches!(r, RelativeDay) || self.at == 0 && matches!(r, RelativePrefix(_))
+        }) {
             self.step();
             if let RelativePrefix(after) = role {
                 let value = if self.unit().is_some() && self.get(1).is_none() {

@@ -94,6 +94,24 @@ impl Parser {
         if !next.space {
             return false;
         }
+        // Keep a range ending outside the target span when the unit is
+        // identical with and without it.
+        let has = |word: &str, test: fn(Production) -> bool| {
+            self.words.get(&folded_key(word)).is_some_and(|words| {
+                words
+                    .iter()
+                    .any(|w| matches!(w.sense, Sense::Role(role, _) if test(role)))
+            })
+        };
+        if previous.is_some_and(|p| has(&p.token.text, |r| matches!(r, Production::UnitQuestion)))
+            && has(&next.text, |r| matches!(r, Production::RangeEndSuffix))
+            && self.entries(key).any(|(_, unit)| {
+                self.entries(&folded_key(&first.text))
+                    .any(|(_, short)| short.reading == unit.reading)
+            })
+        {
+            return true;
+        }
         let role = self.words.get(key).is_some_and(|senses| {
             senses.iter().any(|w| {
                 matches!(
@@ -925,10 +943,11 @@ impl Parser {
                 .fold(0., f64::max);
             for (_, alt) in out.iter_mut().skip(unit_count) {
                 if alt.roles().next().is_some()
+                    && !alt.languages.is_empty()
                     && alt
                         .languages
                         .iter()
-                        .any(|l| weights.get(l).is_some_and(|w| *w < first_unit))
+                        .all(|l| weights.get(l).is_some_and(|w| *w < first_unit))
                 {
                     alt.cost = alt.cost.saturating_add(100_000);
                 }
@@ -953,7 +972,7 @@ impl Parser {
                 && self.active_languages.len() > 1
                 && ratio > 1.
                 && (alt.uses.iter().any(|s| {
-                    matches!(s,Sense::Scale(n) if n.text != *name) || matches!(s, Sense::Number(_))
+                    matches!(s, Sense::Number(_))
                 }) || alt.unit.is_some()
                     && !after_number
                     && self
@@ -963,19 +982,6 @@ impl Parser {
                     || alt.has(|r| matches!(r, Production::Infix(..))) && unit_count == 0)
             {
                 cost += 50_000.;
-            }
-            if !learned
-                && alt
-                    .uses
-                    .iter()
-                    .any(|s| matches!(s,Sense::Scale(n) if n.text!=*name))
-                && self.words.get(&folded).is_some_and(|words| {
-                    words
-                        .iter()
-                        .any(|w| matches!(&w.sense,Sense::Scale(n) if n.text==*name))
-                })
-            {
-                cost += 5000.;
             }
             alt.cost = alt.cost.saturating_add(cost as i32)
         }
