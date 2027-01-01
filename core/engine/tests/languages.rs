@@ -543,3 +543,32 @@ fn a_written_rate_links_each_part_to_its_own_word() {
             .any(|s| s.source == unitcast::Span { start: 11, end: 14 })
     );
 }
+
+#[test]
+fn case_restricted_symbols_do_not_add_choices_for_lowercase_distances() {
+    let r = request("en");
+    for (code, symbol, meaning) in [
+        ("bs", "KM", "5 BAM"),
+        ("hr", "KM", "5 BAM"),
+        ("sr", "KM", "5 BAM"),
+        ("pl", "KM", "5 metric horsepower"),
+        ("sl", "KM", "5 metric horsepower"),
+        ("es", "M", "5 nautical miles"),
+    ] {
+        let e = engine(&[code], "en");
+        let upper = e.answer(&format!("5 {symbol}"), &r);
+        assert_eq!(upper.parsed.unwrap().text, meaning, "{code}");
+        let lower = e.answer(&format!("5 {}", symbol.to_lowercase()), &r);
+        assert!(
+            lower
+                .menus
+                .iter()
+                .flat_map(|m| &m.options)
+                .all(|o| !meaning.ends_with(&o.name)),
+            "{code}"
+        );
+        if symbol == "KM" {
+            assert!(lower.readings.is_empty(), "{code}");
+        }
+    }
+}
