@@ -976,7 +976,7 @@ impl<'a> Reader<'a> {
                     continue;
                 }
                 if level == PRODUCT
-                    && w.alt.has(|r| matches!(r, WholeSums | WholeProduct(_)))
+                    && w.alt.has(|r| matches!(r, WholeSums))
                     && let Some(rate) = self.whole_rate(&left, &rhs, right_start, w.alt)
                 {
                     rhs = rate;
@@ -1059,7 +1059,8 @@ impl<'a> Reader<'a> {
                         .get(right_start)
                         .is_some_and(|w| w.token.value().is_some())
                     {
-                        return Err(error(Reason::Syntax, self.previous()));
+                        let first = rhs.units.first().map_or(self.previous(), |u| u.span);
+                        return Err(error(Reason::Syntax, first));
                     }
                     return Err(error(
                         Reason::MissingOperator,
@@ -1453,16 +1454,6 @@ impl<'a> Reader<'a> {
             return None;
         }
         if rate.each {
-            return None;
-        }
-        if let Some(requires) = connector.uses.iter().find_map(|sense| match sense {
-            Sense::Role(WholeProduct(requires), _) => Some(requires),
-            _ => None,
-        }) {
-            if requires(&self.facts(amount, &rate)) {
-                self.at = probe.at;
-                return Some(rate);
-            }
             return None;
         }
         // Taking a duration before a rate is a fallback. A following

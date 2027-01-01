@@ -57,9 +57,6 @@ pub enum Production {
     Infix(u8, u8, fn(&Facts) -> Action),
     /// A relation at product precedence can alternatively bind whole sums.
     WholeSums,
-    /// A relation can require the full product on the right before
-    /// considering a shorter reading of the same phrase.
-    WholeProduct(fn(&Facts) -> bool),
     SuffixRelation(u8, fn(&Facts) -> Action),
     Adjacent(u8, fn(&Facts) -> Action),
     MixedNumeral,
@@ -143,7 +140,6 @@ pub struct Facts {
     pub cancels: bool,
     pub reverse_cancels: bool,
     pub counts_right: bool,
-    pub counts_left: bool,
     pub written_cancels: bool,
     pub numerator: bool,
     pub denominator: bool,

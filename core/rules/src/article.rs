@@ -1,4 +1,5 @@
-//! An article supplies one in front of a unit. Between amounts it also introduces a divisor.
+//! An article supplies one before a unit. A distributive word divides by
+//! the next amount or multiplies when that amount cancels a denominator.
 use unitcast_parser::{Production::*, *};
 
 pub(super) fn rule() -> Rule {
@@ -8,20 +9,12 @@ pub(super) fn rule() -> Rule {
         .bind("article", JoinUnits)
         .bind("each", JoinUnits)
         .bind("each", AmountEach)
-        .bind("each", WholeProduct(split_rate))
         .bind("each", Infix(PRODUCT, PHRASE, apply))
-}
-
-// Taking only the numerator of a rate can hide an ambiguous total.
-fn split_rate(f: &Facts) -> bool {
-    f.counts_left && !f.written_cancels
 }
 
 fn apply(f: &Facts) -> Action {
     use Action::*;
-    if split_rate(f) {
-        Reject
-    } else if !f.written_cancels && (f.right_price || f.right_rate || f.right_counted) {
+    if !f.written_cancels && (f.right_price || f.right_rate || f.right_counted) {
         Skip
     } else if f.right_plain || f.right_moment || f.left_moment {
         Reject

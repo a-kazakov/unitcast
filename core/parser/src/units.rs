@@ -406,14 +406,19 @@ impl<'a> Reader<'a> {
     }
 
     /// A marker that ends an amount stays with it before a conversion.
-    /// A spelling before a power, sign or another conversion is itself
-    /// a unit. Resolve consecutive ambiguous spellings from the right.
+    /// Recognize powered units as destinations. Resolve consecutive
+    /// ambiguous spellings from the right.
     fn conversion_follows(&self) -> bool {
         let mut conversion = false;
-        for pair in self.words.windows(2).skip(self.at.saturating_add(1)) {
+        for (offset, pair) in self
+            .words
+            .windows(2)
+            .skip(self.at.saturating_add(1))
+            .enumerate()
+        {
             let [marker, name] = pair else { break };
             if !self.converts(marker.token)
-                || name.alt.unit.is_none()
+                || self.unit_after(offset.saturating_add(2)).is_none()
                     && self
                         .parser
                         .entries(&folded_key(&name.token.text))
