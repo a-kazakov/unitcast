@@ -58,12 +58,7 @@ impl Parser {
                     continue;
                 }
                 if !self.beginnings.contains(&folded_key(&phrase))
-                    && !self.data.zones.is_beginning(&phrase)
-                    && self
-                        .data
-                        .zones
-                        .meanings_of(&phrase, &self.active_languages)
-                        .is_empty()
+                    && !self.data.zones.can_continue(&phrase)
                 {
                     return i;
                 }

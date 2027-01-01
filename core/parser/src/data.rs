@@ -157,6 +157,10 @@ pub trait ZoneNames: Send + Sync {
         name.to_owned()
     }
     fn is_beginning(&self, phrase: &str) -> bool;
+    /// A place may be complete and still allow a following region.
+    fn can_continue(&self, phrase: &str) -> bool {
+        self.is_beginning(phrase) || !self.meanings_of(phrase, &[]).is_empty()
+    }
 }
 pub trait ZoneResolver: Send + Sync {
     fn resolve(&self, id: &str) -> Option<jiff::tz::TimeZone>;

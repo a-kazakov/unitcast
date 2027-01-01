@@ -62,6 +62,11 @@ fn names_and_qualifiers() {
     for name in ["san", "Rio de", "New", "St."] {
         assert!(z.is_beginning(name));
     }
+    // A whole city is complete when the query ends. Before a space,
+    // allow a following region to narrow the match.
+    for name in ["seattle", "Portland", "Rio de"] {
+        assert!(z.can_continue(name), "{name}");
+    }
     for name in ["seattle", "atlantis", ""] {
         assert!(!z.is_beginning(name));
     }

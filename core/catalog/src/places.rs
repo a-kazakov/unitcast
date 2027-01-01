@@ -69,6 +69,9 @@ fn geography(key: &str) -> &'static str {
 }
 
 fn normalize_letters(name: &str) -> String {
+    if name.is_ascii() {
+        return name.to_ascii_lowercase();
+    }
     let mut out = String::with_capacity(name.len());
     for c in name.nfd().flat_map(char::to_lowercase) {
         if !matches!(c, '\u{0900}'..='\u{1cff}' | '\u{3099}' | '\u{309a}')
@@ -94,6 +97,9 @@ fn normalize_letters(name: &str) -> String {
 
 pub fn place_key(name: &str) -> String {
     let latin = normalize_letters(name);
+    if latin.chars().all(char::is_alphanumeric) && !GEO.contains(&latin) {
+        return latin;
+    }
     let mut chars = latin.chars().peekable();
     let mut plain = String::with_capacity(latin.len());
     while let Some(ch) = chars.next() {
@@ -145,6 +151,22 @@ pub fn place_key(name: &str) -> String {
         out.push_str(replacement.map_or(word, |(_, to)| to));
     }
     out
+}
+
+/// Reuse both forms across the worldwide index and all active languages.
+struct Phrase<'a> {
+    text: &'a str,
+    lower: String,
+    key: String,
+}
+impl<'a> Phrase<'a> {
+    fn new(text: &'a str) -> Self {
+        Self {
+            text,
+            lower: text.to_lowercase(),
+            key: place_key(text),
+        }
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -220,6 +242,7 @@ struct World {
     by_id: BTreeMap<&'static str, NamedZone>,
     cities: BTreeMap<String, &'static str>,
     regions: BTreeMap<&'static str, Vec<&'static str>>,
+    region_starts: BTreeSet<&'static str>,
     words: BTreeSet<&'static str>,
 }
 
@@ -242,6 +265,9 @@ impl World {
         for line in lines(include_str!("../../data/language/world-regions.txt")) {
             let (key, region) = line.split_once('|').ok_or(MalformedTable)?;
             world.regions.entry(key).or_default().push(region);
+            world
+                .region_starts
+                .extend(key.match_indices(' ').filter_map(|(i, _)| key.get(..i)));
         }
         let default = language_files(language_codes().next().ok_or(MalformedTable)?)?;
         world.words.extend(
@@ -300,26 +326,26 @@ impl World {
             name: place.name.into(),
         })
     }
-    fn places(&self, phrase: &str) -> Vec<NamedZone> {
-        let key = place_key(phrase);
-        let lower = phrase.to_lowercase();
-        let mut result = world_rows(&key)
+    fn places(&self, phrase: &Phrase<'_>) -> Vec<NamedZone> {
+        let mut result = world_rows(&phrase.key)
             .enumerate()
             .filter(|(i, p)| *i == 0 || p.offered)
             .filter_map(|(_, p)| self.named(p))
             .collect::<Vec<_>>();
         if result.is_empty()
-            && let Some(place) = self.region(&key, phrase).and_then(|p| self.named(p))
+            && let Some(place) = self
+                .region(&phrase.key, phrase.text)
+                .and_then(|p| self.named(p))
         {
             result.push(place);
         }
         if result.len() < 2
-            && let Some(curated) = self.by_phrase.get(&lower)
+            && let Some(curated) = self.by_phrase.get(&phrase.lower)
         {
             return vec![curated.clone()];
         }
         if result.is_empty()
-            && let Some(id) = self.cities.get(&lower)
+            && let Some(id) = self.cities.get(&phrase.lower)
             && let Some(name) = city(id)
         {
             result.push(NamedZone {
@@ -330,10 +356,10 @@ impl World {
         }
         result
     }
-    fn meanings(&self, phrase: &str) -> Vec<NamedZone> {
+    fn meanings(&self, phrase: &Phrase<'_>) -> Vec<NamedZone> {
         let result = self.places(phrase);
         if result.is_empty()
-            && let Some((id, _)) = jiff_tzdb::get(phrase)
+            && let Some((id, _)) = jiff_tzdb::get(phrase.text)
         {
             return vec![self.name(id)];
         }
@@ -344,7 +370,7 @@ impl World {
             return known.clone();
         }
         let short = city(zone);
-        let places = self.places(short.as_deref().unwrap_or(zone));
+        let places = self.places(&Phrase::new(short.as_deref().unwrap_or(zone)));
         if let Some(first) = places.first()
             && same_zone(&first.id, zone)
         {
@@ -402,9 +428,17 @@ impl World {
             name: zone.into(),
         }
     }
-    fn beginning(&self, phrase: &str) -> bool {
-        let lower = format!("{} ", phrase.to_lowercase());
-        let key = format!("{} ", place_key(phrase));
+    fn beginning(&self, phrase: &Phrase<'_>, allow_region: bool) -> bool {
+        let lower = format!("{} ", phrase.lower);
+        let normalized = phrase.key.as_str();
+        if normalized.rmatch_indices(' ').any(|(i, _)| {
+            normalized.split_at_checked(i).is_some_and(|(city, area)| {
+                self.region_starts.contains(area.trim_start()) && world_rows(city).next().is_some()
+            })
+        }) {
+            return true;
+        }
+        let key = format!("{normalized} ");
         self.by_phrase
             .range(lower.clone()..)
             .next()
@@ -415,8 +449,13 @@ impl World {
                 .next()
                 .is_some_and(|(s, _)| s.starts_with(&lower))
             || PLACES
-                .get(first_row(&key)..)
-                .is_some_and(|s| s.starts_with(&key))
+                .get(first_row(if allow_region { normalized } else { &key })..)
+                .is_some_and(|s| {
+                    s.starts_with(&key)
+                        || allow_region
+                            && s.strip_prefix(normalized)
+                                .is_some_and(|rest| rest.starts_with('|'))
+                })
     }
 }
 
@@ -505,22 +544,22 @@ impl Local {
         }
         candidates
     }
-    fn canonical(&self, phrase: &str) -> Option<&'static str> {
+    fn canonical(&self, phrase: &Phrase<'_>) -> Option<&'static str> {
         if self.aliases.is_empty() {
             return None;
         }
-        let key = place_key(phrase);
+        let key = phrase.key.as_str();
         if let Some(name) = self
             .aliases
-            .get(&phrase.to_lowercase())
-            .or_else(|| self.aliases.get(&key))
+            .get(&phrase.lower)
+            .or_else(|| self.aliases.get(key))
         {
             return Some(name);
         }
         if self.endings.is_empty() {
             return None;
         }
-        let (first, last) = key.rsplit_once(' ').unwrap_or(("", &key));
+        let (first, last) = key.rsplit_once(' ').unwrap_or(("", key));
         for prefix in self.starts(first) {
             for form in self.forms(last) {
                 let joined = if prefix.is_empty() {
@@ -581,12 +620,13 @@ impl Catalog {
 impl ZoneNames for Zones {
     fn meanings_of(&self, phrase: &str, languages: &[String]) -> Vec<NamedZone> {
         let mut local = Vec::<NamedZone>::new();
-        let world = self.world.meanings(phrase);
+        let phrase = Phrase::new(phrase);
+        let world = self.world.meanings(&phrase);
         for code in languages {
             if let Some(entry) = self.active.iter().find(|t| t.files.code == code) {
-                let name = entry.get().canonical(phrase);
+                let name = entry.get().canonical(&phrase);
                 let place = if let Some(name) = name {
-                    self.world.meanings(name).into_iter().next()
+                    self.world.meanings(&Phrase::new(name)).into_iter().next()
                 } else if entry.files.places.is_empty() {
                     world.first().cloned()
                 } else {
@@ -607,12 +647,13 @@ impl ZoneNames for Zones {
         local
     }
     fn languages_of(&self, phrase: &str) -> Vec<String> {
-        if !self.world.meanings(phrase).is_empty() {
+        let phrase = Phrase::new(phrase);
+        if !self.world.meanings(&phrase).is_empty() {
             return vec![];
         }
         self.active
             .iter()
-            .filter(|t| t.get().canonical(phrase).is_some())
+            .filter(|t| t.get().canonical(&phrase).is_some())
             .map(|t| t.files.code.into())
             .collect()
     }
@@ -629,11 +670,24 @@ impl ZoneNames for Zones {
             .to_owned()
     }
     fn is_beginning(&self, phrase: &str) -> bool {
-        if phrase.is_empty() {
+        self.prefix(phrase, false)
+    }
+    fn can_continue(&self, phrase: &str) -> bool {
+        self.prefix(phrase, true)
+    }
+}
+
+impl Zones {
+    fn prefix(&self, text: &str, allow_region: bool) -> bool {
+        if text.is_empty() {
             return false;
         }
-        let key = place_key(phrase);
-        self.world.beginning(phrase) || self.active.iter().any(|t| !t.get().starts(&key).is_empty())
+        let phrase = Phrase::new(text);
+        self.world.beginning(&phrase, allow_region)
+            || self
+                .active
+                .iter()
+                .any(|t| !t.get().starts(&phrase.key).is_empty())
     }
 }
 
