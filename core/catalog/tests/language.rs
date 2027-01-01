@@ -377,3 +377,21 @@ fn all_languages_build_a_complete_lexicon() {
         }
     }
 }
+
+#[test]
+fn percent_forms_allow_the_sign_next_to_either_word() {
+    let data = Catalog::load()
+        .unwrap()
+        .parser_data(&["en".into()], "en")
+        .unwrap();
+    let roles = &data.languages[0].roles;
+    for phrase in ["what % of", "what% of", "what %of", "how many % of"] {
+        assert!(
+            roles
+                .iter()
+                .any(|w| w.role == "share-of" && w.phrase == phrase),
+            "{phrase}"
+        );
+    }
+    assert!(!roles.iter().any(|w| w.phrase.contains("%age")));
+}
