@@ -224,9 +224,9 @@ fn only_formatted_text_keeps_digit_grouping() {
         assert_eq!(ways[0], (Number, "804672"));
         assert_eq!(ways[1], (WithUnits, "804672 cm"));
         if let Some(sep) = group {
-            assert_eq!(ways[3], (Formatted, format!("804{sep}672 cm").as_str()));
+            assert_eq!(ways[2], (Formatted, format!("804{sep}672 cm").as_str()));
         } else {
-            assert_eq!(ways.len(), 3)
+            assert_eq!(ways.len(), 2)
         }
     }
 }
