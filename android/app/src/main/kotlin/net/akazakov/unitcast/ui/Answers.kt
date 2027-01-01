@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.bindings.AnswerKind
 import net.akazakov.unitcast.calculation.ShownAnswer
 import net.akazakov.unitcast.ui.theme.inPosterFont
 import java.time.LocalDate
@@ -156,7 +157,7 @@ internal fun AnswerRow(
                 Modifier.weight(1f).clearOfEdges().padding(start = line.start).saysRounded(answer),
                 maxLines = 2,
             )
-            if (answer.kind == ShownAnswer.Kind.Unix) {
+            if (answer.kind == AnswerKind.UNIX) {
                 Text(stringResource(R.string.unix_time).inPosterFont(), style = noteStyle())
             }
             CopyMark(copy.isCopied(answer))

@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import net.akazakov.unitcast.R
+import net.akazakov.unitcast.bindings.CopyWay
 import net.akazakov.unitcast.calculation.AnswerCopy
 import net.akazakov.unitcast.calculation.ShownAnswer
 import net.akazakov.unitcast.ui.theme.inPosterFont
@@ -92,13 +93,13 @@ private fun CopyMenu(ways: List<AnswerCopy>, menu: MenuState, onCopy: (AnswerCop
 
 @Composable
 private fun AnswerCopy.label(): String = when (way) {
-    AnswerCopy.Way.Number -> stringResource(R.string.copy_number)
-    AnswerCopy.Way.Exact -> stringResource(R.string.copy_exact)
-    AnswerCopy.Way.WithUnits -> stringResource(R.string.copy_with_units)
-    AnswerCopy.Way.Formatted -> stringResource(R.string.copy_formatted)
-    AnswerCopy.Way.Iso -> stringResource(R.string.copy_iso)
-    AnswerCopy.Way.IsoUtc -> stringResource(R.string.copy_iso_utc)
-    AnswerCopy.Way.Unix -> stringResource(R.string.unix_time)
-    AnswerCopy.Way.Decimals -> stringResource(R.string.copy_decimals)
-    AnswerCopy.Way.Precise -> pluralStringResource(R.plurals.copy_digits, digits, digits.toString())
+    CopyWay.NUMBER -> stringResource(R.string.copy_number)
+    CopyWay.EXACT -> stringResource(R.string.copy_exact)
+    CopyWay.WITH_UNITS -> stringResource(R.string.copy_with_units)
+    CopyWay.FORMATTED -> stringResource(R.string.copy_formatted)
+    CopyWay.ISO -> stringResource(R.string.copy_iso)
+    CopyWay.ISO_UTC -> stringResource(R.string.copy_iso_utc)
+    CopyWay.UNIX -> stringResource(R.string.unix_time)
+    CopyWay.DECIMALS -> stringResource(R.string.copy_decimals)
+    CopyWay.PRECISE -> pluralStringResource(R.plurals.copy_digits, digits, digits.toString())
 }
