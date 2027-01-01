@@ -55,7 +55,7 @@ impl Rates {
                 values.insert(code.to_ascii_uppercase(), rate);
             }
         }
-        if values.len() < 100 {
+        if values.len() < unitcast_catalog::policy::MINIMUM_QUOTES {
             return Err(Incomplete);
         }
         values.insert(base.to_owned(), integer(1));

@@ -64,6 +64,7 @@ fn fixed_offset(text: &str) -> Option<Offset> {
 }
 
 const PLACES: &str = include_str!("../../data/language/world-places.txt");
+const MARKS: &[(char, char)] = include!(concat!(env!("OUT_DIR"), "/marks.rs"));
 const GEO: &str = include_str!("../data/geography.txt");
 const ZONES: &str = include_str!("../data/zones.txt");
 
@@ -80,8 +81,8 @@ fn normalize_letters(name: &str) -> String {
     }
     let mut out = String::with_capacity(name.len());
     for c in name.nfd().flat_map(char::to_lowercase) {
-        if !matches!(c, '\u{0900}'..='\u{1cff}' | '\u{3099}' | '\u{309a}')
-            && (is_combining_mark(c) || matches!(c, '\u{200c}' | '\u{200d}'))
+        if (is_combining_mark(c) || matches!(c, '\u{200c}' | '\u{200d}'))
+            && !MARKS.iter().any(|&(lo, hi)| (lo..=hi).contains(&c))
         {
             continue;
         }

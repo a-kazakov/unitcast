@@ -28,3 +28,17 @@ fn data_rows_are_validated_before_becoming_constants() {
         assert!(policy::constants(invalid, "i32").is_err(), "{invalid}");
     }
 }
+
+#[test]
+fn ranking_coefficients_and_currency_limits_stay_in_domain() {
+    use unitcast_catalog::policy::*;
+    const {
+        assert!(MINIMUM_QUOTES > 0);
+        assert!(PRECIOUS_PRICE > 0);
+        assert!(READABLE_LIMIT > 1.);
+        assert!(WITHIN_GROUP_POWER > 0. && WITHIN_GROUP_POWER < READABILITY_POWER);
+        assert!(DECIMAL_SHIFT > 0. && DECIMAL_SHIFT < 1.);
+        assert!(CALCULATED_FORM > 1.);
+        assert!(SYSTEM_MISMATCH > 0. && SYSTEM_MISMATCH < 1.);
+    }
+}
