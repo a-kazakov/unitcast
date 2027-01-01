@@ -22,10 +22,8 @@ impl Parser {
                 out.push(t.clone());
                 continue;
             }
-            let followed = tokens
-                .get(i.saturating_add(1))
-                .is_some_and(|n| !n.space && n.value().is_some());
-            let Some(pieces) = self.pieces(name, i > 0 && !t.space, followed) else {
+            let tail = tokens.get(i.saturating_add(1)..).unwrap_or_default();
+            let Some(pieces) = self.pieces(name, i > 0 && !t.space, tail) else {
                 out.push(t.clone());
                 continue;
             };
@@ -72,7 +70,20 @@ impl Parser {
         })
     }
 
-    fn pieces(&self, name: &str, glued: bool, followed: bool) -> Option<Vec<String>> {
+    // A symbol with punctuation spans multiple tokens. An attached prefix
+    // belongs to the whole symbol, even if its first letters mean nothing alone.
+    fn starts_symbol(&self, core: &str, tail: &[Token]) -> bool {
+        let mut text = core.to_owned();
+        tail.iter().take(8).take_while(|t| !t.space).any(|t| {
+            text.push_str(&t.text);
+            self.known(&folded_key(&text))
+        })
+    }
+
+    fn pieces(&self, name: &str, glued: bool, tail: &[Token]) -> Option<Vec<String>> {
+        let followed = tail
+            .first()
+            .is_some_and(|n| !n.space && n.value().is_some());
         let tight = name.chars().any(dense);
         let mut best = BTreeMap::new();
         best.insert(name.len(), Vec::<String>::new());
@@ -153,6 +164,7 @@ impl Parser {
                 }
                 let core = name.get(a..b)?;
                 if !self.known(&folded_key(core))
+                    && !(a > 0 && b == name.len() && self.starts_symbol(core, tail))
                     && !self.data.zones.is_beginning(core)
                     && self
                         .data

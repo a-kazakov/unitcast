@@ -116,3 +116,18 @@ fn arabic_feddans_are_distinct_from_acres() {
         }
     }
 }
+
+#[test]
+fn a_prefix_can_attach_to_an_abbreviation_that_contains_quotes() {
+    let e = engine(&["he"], "en");
+    let r = request("he");
+    for (text, line) in [
+        ("5 מייל בק״מ", "5 miles → kilometers"),
+        ("5 מייל בק\"מ", "5 miles → kilometers"),
+        ("12 ש\"ח לק\"ג", "12 ILS/kilogram"),
+    ] {
+        let result = e.answer(text, &r);
+        assert_eq!(result.error, None, "{text}");
+        assert_eq!(result.parsed.unwrap().text, line, "{text}");
+    }
+}
