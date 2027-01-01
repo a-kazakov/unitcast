@@ -48,7 +48,7 @@ fn binary(op: Operator, left: Node, right: Node, span: Span) -> Node {
     Node::new(Expr::Binary(op, Box::new(left), Box::new(right)), span)
 }
 
-fn quantity(n: Fraction, unit: &str, span: Span) -> Node {
+fn quantity(n: Fraction, unit: &str, span: Span, stated: bool) -> Node {
     let mut divisor = n.denom().clone();
     for prime in [BigInt::from(2), BigInt::from(5)] {
         use std::ops::{Div, Rem};
@@ -65,10 +65,9 @@ fn quantity(n: Fraction, unit: &str, span: Span) -> Node {
             span,
         )
     }
-    Node::new(
-        Expr::Quantity(Box::new(number), vec![UnitFactor::new(unit, 1, span)]),
-        span,
-    )
+    let mut factor = UnitFactor::new(unit, 1, span);
+    factor.stated = stated;
+    Node::new(Expr::Quantity(Box::new(number), vec![factor]), span)
 }
 
 impl Evaluator<'_> {
@@ -89,9 +88,9 @@ impl Evaluator<'_> {
         ]
         .into_iter()
         .filter(|(n, _)| !n.is_zero())
-        .map(|(n, id)| quantity(n, id, span))
+        .map(|(n, id)| quantity(n, id, span, false))
         .reduce(|a, b| binary(Operator::Add, a, b, span));
-        sum.or_else(|| Some(quantity(integer(0), &self.catalog.day, span)))
+        sum.or_else(|| Some(quantity(integer(0), &self.catalog.day, span, false)))
     }
 
     fn mark(&self, factors: &mut [UnitFactor]) {
@@ -113,7 +112,7 @@ impl Evaluator<'_> {
                 denominators.push(u.clone());
             } else if let Some(length) = self.catalog.unit(&u.id).and_then(|v| v.length.as_ref()) {
                 let count = Fraction::from_integer(u.count.clone());
-                let term = quantity((&length.days).mul(count), &self.catalog.day, u.span);
+                let term = quantity((&length.days).mul(count), &self.catalog.day, u.span, true);
                 lengths.push(if u.exponent == 1 {
                     term
                 } else {
@@ -163,7 +162,7 @@ impl Evaluator<'_> {
             .units
             .iter()
             .find(|u| u.length.as_ref().is_some_and(|length| length.days == days))?;
-        let mut unit = UnitFactor::new(&named.id, -1, first.span);
+        let mut unit = UnitFactor::new(&named.id, -1, child.span);
         unit.stated = true;
         Some(unit)
     }

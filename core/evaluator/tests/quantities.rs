@@ -582,6 +582,17 @@ fn stated_lengths_follow_calendar_context() {
         assert!(stated.same_meaning(&expected), "{input:?} -> {stated:?}");
         same(input, stated);
     }
+    let Expr::Quantity(_, positive) = e.with_lengths(&q("1 month")).kind else {
+        panic!()
+    };
+    assert!(positive.first().unwrap().stated);
+    let mut expression = q("30 day");
+    expression.span = Span { start: 10, end: 17 };
+    let Expr::Quantity(_, rate) = e.with_lengths(&op(Divide, q("1200 USD"), expression)).kind
+    else {
+        panic!()
+    };
+    assert_eq!(rate.last().unwrap().span, Span { start: 10, end: 17 });
     let Expr::Quantity(_, rate) = e.with_lengths(&q("20 EUR/month")).kind else {
         panic!()
     };

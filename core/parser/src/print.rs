@@ -323,15 +323,16 @@ impl Writer<'_> {
                 )
             } else if target && !(f.stated && f.exponent < 0) {
                 self.words.text_of(&f.id, form)
-            } else if f.stated {
+            } else if f.stated && f.exponent < 0 {
                 self.words
                     .length_of(&f.id)
                     .unwrap_or_else(|| self.words.name_of(&f.id, form))
             } else {
                 self.words.name_of(&f.id, form)
             };
-            let grouped =
-                f.stated && (after_number && i == 0 || name.contains('/') && f.exponent != 1);
+            let grouped = f.stated
+                && f.exponent < 0
+                && (after_number && i == 0 || name.contains('/') && f.exponent != 1);
             if grouped {
                 self.put("(")
             }
@@ -437,7 +438,7 @@ impl Writer<'_> {
             Expr::Quantity(number, units) => {
                 let segment_start = self.line.segments.len();
                 let above = units.iter().any(|f| f.exponent > 0);
-                if !matches!(units.as_slice(),[f] if f.exponent==1&&f.stated) {
+                {
                     self.magnitude(number, arg);
                     if above {
                         self.put(" ")
@@ -450,6 +451,7 @@ impl Writer<'_> {
                 };
                 self.units(units, UnitPlace::After(value), false, !above, arg);
                 if let [f] = units.as_slice()
+                    && f.stated
                     && f.span == number.span
                     && f.span == n.span
                     && f.exponent == 1
