@@ -224,6 +224,13 @@ impl Reader<'_> {
             if self.has(|r| matches!(r, Production::Target)) {
                 self.step();
             }
+            // The current instant already has a source zone. Two bare
+            // places can flank a clock, but cannot both follow this word.
+            if self.word().is_some_and(|w| w.alt.zone.is_some())
+                && self.get(1).is_some_and(|w| w.alt.zone.is_some())
+            {
+                return Err(self.failure(Reason::UnknownWord));
+            }
             let zone = self
                 .zone(false)?
                 .ok_or_else(|| self.failure(Reason::Syntax))?;
@@ -578,7 +585,7 @@ impl Reader<'_> {
                         .and_then(|i| self.words.get(i))
                         .is_some_and(|v| v.alt.unit.is_some())
         });
-        if open
+        let elapsed = open
             && !day_adjacent
             && (self.elapsed && !ending_interval && !interval
                 || hour >= 24
@@ -589,15 +596,23 @@ impl Reader<'_> {
                     && !previous.is_some_and(|w| {
                         w.token.text == "-" || w.alt.has(|p| matches!(p, RangeMiddle))
                     })
-                || start_duration)
+                || start_duration);
+        if open
+            && let Some([middle @ .., ask, _, end]) = self.words.get(self.at..)
+            && middle.iter().all(|w| w.alt.has(|r| matches!(r, UnitFirst)))
+            && ask.alt.has(|r| matches!(r, UnitQuestion))
+            && end.alt.has(|r| matches!(r, RangeEndSuffix))
         {
-            if let Some([middle @ .., ask, _, end]) = self.words.get(self.at..)
-                && middle.iter().all(|w| w.alt.has(|r| matches!(r, UnitFirst)))
-                && ask.alt.has(|r| matches!(r, UnitQuestion))
-                && end.alt.has(|r| matches!(r, RangeEndSuffix))
-            {
+            // A question about a deadline cannot become the second
+            // term of a sum, even if its suffix also marks a rate.
+            if previous.is_some_and(|w| w.token.text == "+") {
+                return Err(error(Reason::Syntax, ask.token.span));
+            }
+            if elapsed {
                 return Err(incompatible(span.union(end.token.span)));
             }
+        }
+        if elapsed {
             let short = seconds.is_none()
                 && (hour >= 24
                     || per

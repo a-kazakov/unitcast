@@ -138,6 +138,11 @@ impl Reader<'_> {
                 };
                 return self.relative(value, start, after).map(Some);
             }
+            // Prefer a day followed by a clock prefix over a city whose
+            // name has the same spelling after accent folding.
+            if self.has(|r| matches!(r, ClockPrefix)) {
+                self.penalty = self.penalty.saturating_sub(1);
+            }
             let date = self
                 .now_at(&self.home())?
                 .date()

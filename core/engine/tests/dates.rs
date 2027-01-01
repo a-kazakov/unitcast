@@ -131,6 +131,27 @@ fn weekday_phrases_and_spelled_years_are_not_relative_intervals() {
 }
 
 #[test]
+fn place_names_can_coincide_with_calendar_and_clock_words() {
+    let mut r = request("en");
+    let e = engine(&["pl", "en"], "en");
+    assert_eq!(
+        e.answer("5 pm pt et", &r).answers[0].text,
+        "December 29, 2026, 8:00 pm Eastern",
+    );
+    r.zone = "Europe/Berlin".into();
+    r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+    let e = engine(&["en", "ro"], "en");
+    assert_eq!(
+        e.answer("cât e ceasul la Tokyo", &r).parsed.unwrap().text,
+        "December 30, 2026, 7:00 pm Berlin → Tokyo",
+    );
+    assert_eq!(
+        e.answer("mâine la 15:00", &r).answers[0].text,
+        "December 31, 2026, 3:00 pm Berlin",
+    );
+}
+
+#[test]
 fn a_zone_suffix_wins_over_a_place_with_the_same_name() {
     let mut r = request("en");
     r.zone = "Europe/Berlin".into();
@@ -637,6 +658,17 @@ fn today_has_a_separate_answer_for_each_city_with_the_same_name() {
     for text in days {
         assert!(!e.answer(text, &r).answers.is_empty(), "{text}");
     }
+}
+
+#[test]
+fn a_remaining_time_question_is_not_a_scalar_term() {
+    let e = engine(&["az"], "az");
+    let r = request("az");
+    let text = "61812 + 19:30-a neçə saat qalıb";
+    let error = e.answer(text, &r).error.unwrap();
+    assert_eq!(error.reason, unitcast::Reason::Syntax);
+    assert_eq!(error.span.text(text), Some("neçə"));
+    assert!(!e.answer("19:30-a neçə saat qalıb", &r).answers.is_empty());
 }
 
 #[test]
