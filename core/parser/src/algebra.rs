@@ -436,7 +436,11 @@ impl Reader<'_> {
     }
     pub fn per_unit(&mut self, mut value: Value, units: Vec<UnitFactor>) -> Result<Value> {
         let span = units.iter().fold(value.span(), |s, f| s.union(f.span));
-        if value.moment() || value.kind() == Kind::Part {
+        if value.moment()
+            || value.kind() == Kind::Part
+            || units.iter().any(|f| f.exponent > 0)
+            || value.shape.point && !matches!(value.node.kind, Expr::Quantity(..))
+        {
             return Err(incompatible(span));
         }
         if value.plain() {

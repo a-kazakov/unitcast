@@ -165,7 +165,7 @@ impl<'a> Reader<'a> {
                         .has(|p| matches!(p, WholeSums | ChangePercent | AskShare)))
                 .then_some(i)
             })
-            .take(3)
+            .take(4)
             .collect::<Vec<_>>();
         let paths = 1usize
             .checked_shl(positions.len() as u32)
@@ -870,7 +870,7 @@ impl<'a> Reader<'a> {
                 }
                 if level == PRODUCT
                     && rhs.grouped
-                    && w.alt.has(|p| matches!(p, LeadingRate | Lasting))
+                    && w.alt.has(|p| matches!(p, LeadingRate))
                     && self.is("/")
                     && self.unit_after(1).is_some()
                 {
@@ -1242,6 +1242,36 @@ impl<'a> Reader<'a> {
         probe.at = start;
         probe.depth = self.depth;
         probe.probing_rate = true;
+        // The first denominator may complete a rate. A multiplier or
+        // another operation on that rate need not be part of the divisor.
+        if self.is("/") {
+            let mut inner = 0usize;
+            for (offset, word) in self
+                .words
+                .iter()
+                .enumerate()
+                .skip(self.at.saturating_add(1))
+            {
+                match word.token.text.as_str() {
+                    "(" => inner = inner.saturating_add(1),
+                    ")" if inner == 0 => break,
+                    ")" => inner = inner.saturating_sub(1),
+                    _ if inner == 0
+                        && (word.multiplies()
+                            && self
+                                .words
+                                .get(offset.saturating_add(1))
+                                .is_some_and(|w| w.alt.unit.is_none())
+                            || word.alt.has(|p| matches!(p, Infix(PRODUCT, ..)))) =>
+                    {
+                        probe.words.truncate(offset);
+                        break;
+                    }
+                    _ => {}
+                }
+            }
+        }
+        probe.alternate_scope.clone_from(&self.alternate_scope);
         let rate = probe.expression(PRODUCT).ok()?;
         if probe.at <= self.at {
             return None;
@@ -1253,6 +1283,7 @@ impl<'a> Reader<'a> {
         // Taking a duration before a rate is a fallback. A following
         // product may finish that rate and instead supply a total.
         if !either_side
+            && self.has(|p| matches!(p, Lasting | LeadingRate))
             && term.shape.rate()
             && self.facts(amount, term).reverse_cancels
             && !self.facts(amount, term).cancels
@@ -1490,13 +1521,13 @@ impl<'a> Reader<'a> {
                 .get(1)
                 .is_some_and(|w| w.token.text == "/" || w.alt.has(|p| matches!(p, JoinUnits)))
         {
-            let written = self.read_units(false, false)?;
-            return self.attach(
-                Value::number(Fraction::one(), span),
-                written.list,
-                written.part,
-                &written.count,
-            );
+            let one = self.implied_one()?;
+            if self.unit_after(1).is_none() {
+                return Ok(one);
+            }
+            self.step();
+            let divisor = self.read_units(false, true)?;
+            return self.per_unit(one, divisor.list);
         }
         if let Some(value) = self.single_factor()? {
             return Ok(value);

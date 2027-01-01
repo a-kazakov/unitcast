@@ -813,6 +813,7 @@ fn inferred_values_refer_to_their_source_phrase() {
     for (q, idx, start, end) in [
         ("how many AU in a parsec", 0, 15, 16),
         ("how many cups are there in a quart", 0, 27, 28),
+        ("3 days for usd/year", 2, 11, 14),
         ("days until dec 31", 1, 0, 10),
         ("how many days until July 4", 1, 9, 19),
     ] {
