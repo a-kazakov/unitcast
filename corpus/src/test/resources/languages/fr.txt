@@ -20,7 +20,7 @@ quatre-vingt-dix km en miles | 90 kilometers → miles
 1 234,56 € en livres | 1234,56 EUR → livres (GBP)
 100 chevaux en kW | 100 metric horsepower → kilowatts
 lundi prochain | January 4, 2027
-une tasse en ml | 1 US cup → milliliters
+une tasse en ml | 1 US cup → ml (mL)
 5 euros le kg | 5 EUR/kilogram
 15h30 | 15 hours + 30 minutes
 2h30 en minutes | 2 hours + 30 minutes → minutes
@@ -66,3 +66,5 @@ réduction 20% sur 80 | 80 − 20% × 80
 3 m par 4 m | 3 meters × 4 meters
 4 heures à 30 euros par heure | 4 hours × 30 EUR/hour
 racine cubique de 27 | cbrt(27)
+3 kg par jour en grammes par heure | 3 kilograms/day → grams/hour
+60 Hz en millisecondes | 60 hertz → milliseconds

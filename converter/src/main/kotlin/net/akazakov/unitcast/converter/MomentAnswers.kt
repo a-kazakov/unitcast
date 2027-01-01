@@ -21,9 +21,9 @@ private val secondsPerDay = Fraction.of(86_400)
 
 private val day = UnitData.expression(CalendarUnits.day.id)
 
-/** Units of time, down to the second, with their length in seconds. */
-private val timeUnits = Families.time.members.map { member ->
-    member.unit to UnitData.definitionOf(member.unit.factors.single().unit).scale.factor
+/** Units of time, down to the second, with their length in seconds. The languages have a phrase for the first ones. */
+private val timeUnits = Families.time.members.filter { it.isSingle }.map { member ->
+    member.unit to UnitData.definitionOf(member.factorUnits.single()).scale.factor
 }.filter { (_, length) -> length >= Fraction.One }
 
 /**
@@ -76,7 +76,7 @@ private fun fromNow(point: PointInTime, now: Instant, here: NamedZone): Answer.F
         secondsOf(Duration.between(now, point.at.toInstant()))
     }
     val size = seconds.absolute()
-    val (unit, length) = timeUnits.find { (_, length) -> size >= length && size < Families.time.limit * length }
+    val (unit, length) = timeUnits.find { (_, length) -> size >= length }
         ?: timeUnits.first()
     return if (size < Fraction.One) null else Answer.FromNow(seconds / length, unit)
 }

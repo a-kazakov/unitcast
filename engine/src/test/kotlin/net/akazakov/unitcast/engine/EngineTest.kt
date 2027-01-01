@@ -66,7 +66,8 @@ class EngineTest {
     @Test
     fun `the number of answers and the favourites are up to the caller`() {
         assertEquals(1, answered("5 km", Options(1)).answers.size)
-        assertEquals("500,000 cm", answered("5 km", Options(3, favourites = usesOf("centimeter"))).answers.first().text)
+        assertEquals("16.4 ft", answered("5 m", Options(3)).answers.first().text)
+        assertEquals("5.47 yd", answered("5 m", Options(3, favourites = usesOf("yard"))).answers.first().text)
     }
 
     @Test
@@ -324,6 +325,27 @@ class EngineTest {
         val turn = word.options.single { it.name == "turns" }
         val picked = Options(5, choices = listOf(ReadingChoice(word.span, turn.reading)))
         assertEquals("100 rev", answered("100 to revolutions", picked).answers.first().text)
+    }
+
+    @Test
+    fun `an ambiguous word in a target of several units keeps its power`() {
+        val line = answered("1.25 m2 in m2 + mm2").parsed.text
+        assertEquals("1.25 meters^2 → meters^2 + mm^2", line)
+        assertEquals(line, answered(line).parsed.text)
+    }
+
+    @Test
+    fun `a compound unit can be a local one like any other`() {
+        val local = Options(5, local = setOf("mile/hour"))
+        assertEquals(answered("5 USD/kg").answers.map { it.text }, answered("5 USD/kg", local).answers.map { it.text })
+        assertEquals("mile/hour", answered("60 km/h", local).answers.first().key)
+    }
+
+    @Test
+    fun `a difference of two moments stays in the unit in which the calendar counts it`() {
+        assertEquals("0 days", texts("today - today").first())
+        assertEquals("3 days", texts("Jan 4, 2027 - Jan 1, 2027").first())
+        assertEquals("0 h", texts("(8 am to 4 pm) - (7 am to 3 pm)").first())
     }
 
     @Test

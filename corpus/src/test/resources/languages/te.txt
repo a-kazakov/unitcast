@@ -7,6 +7,7 @@
 150 పౌండ్లు ఎన్ని కిలోలు | 150 pounds → kilograms
 70 కిలోలు పౌండ్లలో | 70 kilograms → pounds
 ఇరవై ఐదు కిలోలు ఎన్ని పౌండ్లు | 25 kilograms → pounds
+అరకిలో ఎన్ని గ్రాములు | (1 ÷ 2) kilograms → grams
 2 తులాలు ఎన్ని గ్రాములు | 2 tolas → grams
 100 డాలర్లు ఎన్ని రూపాయలు | 100 USD → రూపాయలు (INR)
 100 డాలర్లను రూపాయల్లోకి మార్చు | 100 USD → రూపాయల (INR)
@@ -16,6 +17,8 @@
 రెండు కోట్ల రూపాయలు యూరోల్లో | 20,000,000 INR → EUR
 పది వేల రూపాయలు దిర్హమ్‌లలో | 10,000 INR → AED
 37 డిగ్రీల సెల్సియస్ ఫారెన్‌హీట్‌లో | 37 degrees Celsius → degrees Fahrenheit
+100 ఫారెన్‌హీట్ ఎంత సెల్సియస్ | 100 degrees Fahrenheit → degrees Celsius
+98.6°F సెల్సియస్‌లో | 98.6 degrees Fahrenheit → degrees Celsius
 1200 చదరపు అడుగులు ఎన్ని చదరపు గజాలు | 1200 feet^2 → yards^2
 200 గజాలు | 200 yards
 2 ఎకరాలు ఎన్ని చదరపు గజాలు | 2 acres → yards^2
@@ -45,6 +48,7 @@
 12 ఇంటూ 5 | 12 × 5
 16 యొక్క వర్గమూలం | sqrt(16)
 వర్గమూలం 16 | sqrt(16)
+౫ కిలోలు ఎన్ని గ్రాములు | 5 kilograms → grams
 5 టన్నులు ఎన్ని కిలోలు | 5 metric tons → kilograms
 100 హార్స్‌పవర్ కిలోవాట్లలో | 100 metric horsepower → kilowatts
 ఒక లక్షా ఇరవై వేల రూపాయలు డాలర్లలో | 120,000 INR → డాలర్ల (USD)

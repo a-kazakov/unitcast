@@ -7,6 +7,7 @@ zenbat kilometro dira 5 milia | 5 miles → kilometers
 5 oin 3 hazbete zentimetrotan | 5 feet + 3 inches → centimeters
 80 metro karratu oin karratutan | 80 meters^2 → feet^2
 180 libra kilotan | 180 pounds → kilograms
+kilo erdi gramotan | 0,5 kilograms → grams
 2 tona kilotan | 2 metric tons → kilograms
 2 katilu mililitrotan | 2 US cups → milliliters
 20 dolar eurotan | 20 USD → EUR
@@ -21,6 +22,8 @@ bi milioi euro dolarretan | 2.000.000 EUR → dolar (USD)
 ehun eta hogeita bost kilometro miliatan | 125 kilometers → miles
 hirurogeita hamabi kilo libratan | 72 kilograms → pounds
 37 gradu fahrenheit-etan | 37 degrees Celsius → degrees Fahrenheit
+350 fahrenheit gradu celsiusetan | 350 degrees Fahrenheit → degrees Celsius
+100 °F °C-tan | 100 degrees Fahrenheit → degrees Celsius
 500en %20 | 20% × 500
 500en ehuneko 20 | 20% × 500
 80 € gehi %21 | 80 EUR + 21% × 80 EUR

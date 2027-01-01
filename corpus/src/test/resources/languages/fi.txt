@@ -15,6 +15,8 @@ montako kilometriä on 5 mailia | 5 miles → kilometers
 2 hehtaaria neliömetreinä | 2 hectares → meters^2
 3 kuutiota litroina | 3 meters^3 → liters
 37 astetta fahrenheitina | 37 degrees Celsius → degrees Fahrenheit
+350 fahrenheitia celsiuksena | 350 degrees Fahrenheit → degrees Celsius
+350 fahrenheitastetta celsiusasteina | 350 degrees Fahrenheit → degrees Celsius
 180 °C fahrenheiteina | 180 degrees Celsius → degrees Fahrenheit
 100 dollaria euroina | 100 USD → EUR
 100 euroa dollareina | 100 EUR → dollareina (USD)
@@ -37,6 +39,7 @@ kaksisataaviisikymmentä grammaa unsseina | 250 grams → ounces
 500 eurosta 20% | 20% × 500 EUR
 90 km tunnissa metreinä sekunnissa | 90 kilometers/hour → meters/second
 5 euroa kilolta | 5 EUR/kilogram
+2800 euroa kuukaudessa dollareina | 2800 EUR/30 days → dollareina/30 days (USD/mo)
 240 km nopeudella 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 klo 15:00 Tokiossa | December 31, 2026, 15:00 Tokyo
 15:00 Tokion aikaa | December 31, 2026, 15:00 Tokyo

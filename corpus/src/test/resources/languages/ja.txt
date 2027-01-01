@@ -23,7 +23,7 @@
 2+3 | 2 + 3
 1坪は何平米 | 1 tsubo → meters^2
 10インチは何センチ | 10 inches → centimeters
-大さじ2杯は何ml | 2 US tablespoons → milliliters
+大さじ2杯は何ml | 2 US tablespoons → ml (mL)
 来週の月曜日 | January 4, 2027
 30%引き 5000円 | 5000 JPY − 30% × 5000 JPY
 6畳は何平米 | 6 tatami → meters^2
@@ -65,3 +65,4 @@
 8畳は何平米 | 8 tatami → meters^2
 6 坪をm²に | 6 tsubo → meters^2
 3メートルかける4メートル | 3 meters × 4 meters
+60 Hzをミリ秒に | 60 hertz → milliseconds

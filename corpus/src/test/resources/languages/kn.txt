@@ -2,10 +2,12 @@
 5 ಮೈಲಿ ಎಷ್ಟು ಕಿಲೋಮೀಟರ್ | 5 miles → kilometers
 5 ಮೈಲಿ ಅಂದರೆ ಎಷ್ಟು ಕಿಮೀ | 5 miles → kilometers
 5 ಮೈಲಿಯನ್ನು ಕಿಲೋಮೀಟರ್‌ಗೆ ಬದಲಿಸಿ | 5 miles → kilometers
+೫ ಕಿಲೋ ಎಷ್ಟು ಗ್ರಾಂ | 5 kilograms → grams
 5 ಅಡಿ 6 ಇಂಚು ಎಷ್ಟು ಸೆಂಟಿಮೀಟರ್ | 5 feet + 6 inches → centimeters
 5 ಅಡಿ 6 ಇಂಚು ಸೆಂ.ಮೀ ನಲ್ಲಿ | 5 feet + 6 inches → centimeters
 150 ಪೌಂಡ್ ಎಷ್ಟು ಕೆಜಿ | 150 pounds → kilograms
 70 ಕೆಜಿ ಪೌಂಡ್‌ಗಳಲ್ಲಿ | 70 kilograms → pounds
+ಎರಡೂವರೆ ಕೆಜಿ ಗ್ರಾಂನಲ್ಲಿ | 2.5 kilograms → grams
 ಇಪ್ಪತ್ತೈದು ಕೆಜಿ ಎಷ್ಟು ಪೌಂಡ್ | 25 kilograms → pounds
 100 ಡಾಲರ್ ಎಷ್ಟು ರೂಪಾಯಿ | 100 USD → INR
 100 ಡಾಲರ್‌ಗೆ ಎಷ್ಟು ರೂಪಾಯಿ | 100 USD → INR
@@ -15,6 +17,7 @@
 ಎರಡು ಕೋಟಿ ರೂಪಾಯಿ ಯೂರೋದಲ್ಲಿ | 20,000,000 INR → EUR
 ಒಂದು ಲಕ್ಷದ ಇಪ್ಪತ್ತು ಸಾವಿರ ರೂಪಾಯಿ ಡಾಲರ್‌ನಲ್ಲಿ | 120,000 INR → ಡಾಲರ್‌ (USD)
 200 ದಿರ್ಹಮ್ ಎಷ್ಟು ರೂಪಾಯಿ | 200 AED → INR
+100 ಡಿಗ್ರಿ ಫ್ಯಾರನ್‌ಹೀಟ್ ಸೆಲ್ಸಿಯಸ್‌ನಲ್ಲಿ | 100 degrees Fahrenheit → degrees Celsius
 38°C ಫ್ಯಾರನ್‌ಹೀಟ್‌ಗೆ | 38 degrees Celsius → degrees Fahrenheit
 37 ಸೆಲ್ಸಿಯಸ್ ಎಷ್ಟು ಫ್ಯಾರನ್‌ಹೀಟ್ | 37 degrees Celsius → degrees Fahrenheit
 2 ಲೀಟರ್ ಎಷ್ಟು ಮಿಲಿ | 2 liters → milliliters

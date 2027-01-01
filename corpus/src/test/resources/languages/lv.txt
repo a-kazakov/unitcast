@@ -7,14 +7,17 @@ cik km ir 5 jūdzēs | 5 miles → kilometers
 6 pēdas 2 collas cm | 6 feet + 2 inches → centimeters
 6 pēdas un 2 collas centimetros | 6 feet + 2 inches → centimeters
 250 grami uncēs | 250 grams → ounces
-pusotrs litrs ml | 1,5 liters → milliliters
-2 glāzes ml | 2 US cups → milliliters
-3 ēdamkarotes ml | 3 US tablespoons → milliliters
+puskilograms gramos | (1 ÷ 2) kilograms → grams
+pusotrs litrs ml | 1,5 liters → ml (mL)
+2 glāzes ml | 2 US cups → ml (mL)
+3 ēdamkarotes ml | 3 US tablespoons → ml (mL)
 80 kvadrātmetri kvadrātpēdās | 80 meters^2 → feet^2
 80 kv.m kvadrātpēdās | 80 meters^2 → feet^2
 2 ha kvadrātmetros | 2 hectares → meters^2
 5 kubikmetri litros | 5 meters^3 → liters
 37 grādi fārenheitos | 37 degrees Celsius → degrees Fahrenheit
+100 fārenheiti celsijos | 100 degrees Fahrenheit → degrees Celsius
+100 grādi pēc Fārenheita pēc Celsija | 100 degrees Fahrenheit → degrees Celsius
 180 °C °F | 180 degrees Celsius → degrees Fahrenheit
 100 dolāri eiro | 100 USD → EUR
 100 dolārus eiro | 100 USD → EUR
@@ -77,10 +80,12 @@ sinuss 30 grādi | sin(30 degrees)
 sin(30 grādi) | sin(30 degrees)
 100 zs kW | 100 metric horsepower → kilowatts
 5 GB MB | 5 gigabytes → MB (MB)
+100 Mbit/s MB/s | 100 megabits/second → MB/second (MB/s)
 2 kWh džoulos | 2 kilowatt-hours → joules
 4 x 5 metri | 4 × 5 meters
 divdesmit pieci kilometri jūdzēs | 25 kilometers → miles
 cik ir 2+2 | 2 + 2
+15 eiro stundā dolāros | 15 EUR/hour → dolāros/hour (USD/h)
 80 eiro ar atlaidi 20% | 80 EUR − 20% × 80 EUR
 15. janvāris 2026. gads | January 15, 2026
 12:00 pēc Parīzes laika | December 30, 2026, 12:00 Paris

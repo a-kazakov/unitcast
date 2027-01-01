@@ -19,7 +19,7 @@ zweihundertfünfzig Gramm in Unzen | 250 grams → ounces
 120 km/h in m/s | 120 kilometers/hour → meters/second
 80 Quadratmeter in Quadratfuß | 80 meters^2 → feet^2
 36,6 Grad in Fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit
-3 Tassen in ml | 3 US cups → milliliters
+3 Tassen in ml | 3 US cups → ml (mL)
 nächsten Montag | January 4, 2027
 15 Uhr New York | December 30, 2026, 15:00 New York
 zweitausendfünfhundert Euro in Dollar | 2500 EUR → Dollar (USD)
@@ -72,3 +72,5 @@ Rabatt von 20% auf 80 | 80 − 20% × 80
 3 m mal 4 m | 3 meters × 4 meters
 4 Stunden für 30 Euro pro Stunde | 4 hours × 30 EUR/hour
 Kubikwurzel aus 27 | cbrt(27)
+3 kg pro Tag in Gramm pro Stunde | 3 kilograms/day → grams/hour
+60 Hz in Millisekunden | 60 hertz → milliseconds

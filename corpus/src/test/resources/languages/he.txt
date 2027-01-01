@@ -16,6 +16,7 @@
 חצי מיליון שקל בדולר | (1 ÷ 2 × 1,000,000) ILS → דולר (USD)
 50 פאונד בשקל | 50 GBP → ILS
 37 מעלות בפרנהייט | 37 degrees Celsius → degrees Fahrenheit
+350 פרנהייט בצלזיוס | 350 degrees Fahrenheit → degrees Celsius
 180°C בפרנהייט | 180 degrees Celsius → degrees Fahrenheit
 3 כוסות במ״ל | 3 US cups → milliliters
 2 כפות במ"ל | 2 US tablespoons → milliliters
@@ -84,6 +85,7 @@
 20 לחלק ל 4 | 20 ÷ 4
 שעתיים ו 20 דקות | 2 hours + 20 minutes
 שלושת רבעי שעה בדקות | 0.75 hours → minutes
+קילו ורבע בגרם | 1 kilogram + (1 ÷ 4) kilograms → grams
 קילו ו-200 גרם | 1 kilogram + 200 grams
 כמה זמן בין 8:15 ל-16:45 | 16:45 − 8:15
 כמה זמן מ-9:00 עד 17:30 | 17:30 − 9:00

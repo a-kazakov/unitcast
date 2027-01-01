@@ -12,6 +12,7 @@
     <string name="copy_with_units">რიცხვი ერთეულებით</string>
     <string name="copy_formatted">ფორმატირებული</string>
     <string name="copy_precise">მაღალი სიზუსტე, ციფრები: %1$s</string>
+    <string name="exact_value">ზუსტი მნიშვნელობა: %1$s</string>
     <string name="history">ისტორია</string>
     <string name="no_history">თქვენი მოთხოვნები აქ გამოჩნდება</string>
     <string name="back">უკან</string>

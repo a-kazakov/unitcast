@@ -19,10 +19,12 @@
 만엔은 몇 원 | 10,000 JPY → KRW
 백만 원 유로로 | 1,000,000 KRW → EUR
 섭씨 37도를 화씨로 | 37 degrees Celsius → degrees Fahrenheit
+화씨 100도는 섭씨 몇 도 | 100 degrees Fahrenheit → degrees Celsius
+350°F를 섭씨로 | 350 degrees Fahrenheit → degrees Celsius
 30평은 몇 제곱미터 | 30 pyeong → meters^2
 84제곱미터는 몇 평 | 84 meters^2 → pyeong
 500ml는 몇 온스 | 500 milliliters → US fluid ounces
-1.5리터는 몇 ml | 1.5 liters → milliliters
+1.5리터는 몇 ml | 1.5 liters → ml (mL)
 500의 20% | 20% × 500
 500의 20퍼센트는 얼마 | 20% × 500
 80000원의 20% 할인 | 80,000 KRW − 20% × 80,000 KRW
@@ -78,3 +80,4 @@ kg당 5000원 | 5000 KRW/kilogram
 10불은 몇 원 | 10 USD → KRW
 6평은 몇 제곱미터 | 6 pyeong → meters^2
 3미터 곱하기 4미터 | 3 meters × 4 meters
+60 Hz를 밀리초로 | 60 hertz → milliseconds

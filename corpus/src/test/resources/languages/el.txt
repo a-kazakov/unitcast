@@ -15,11 +15,13 @@
 3 στρέμματα σε τ.μ. | 3 dunams → meters^2
 2 εκτάρια σε στρέμματα | 2 hectares → dunams
 180 λίβρες σε κιλά | 180 pounds → kilograms
+μισό κιλό σε γραμμάρια | (1 ÷ 2) kilograms → grams
+ενάμισι κιλό σε γραμμάρια | 1,5 kilograms → grams
 500 γρ. σε ουγγιές | 500 grams → ounces
 διακόσια πενήντα γραμμάρια σε ουγγιές | 250 grams → ounces
 2 τόνοι σε κιλά | 2 metric tons → kilograms
-2 φλιτζάνια σε ml | 2 US cups → milliliters
-3 κουταλιές της σούπας σε ml | 3 US tablespoons → milliliters
+2 φλιτζάνια σε ml | 2 US cups → ml (mL)
+3 κουταλιές της σούπας σε ml | 3 US tablespoons → ml (mL)
 100 δολάρια σε ευρώ | 100 USD → EUR
 100 ευρώ σε δολάρια | 100 EUR → δολάρια (USD)
 100€ σε δολαρια | 100 EUR → δολαρια (USD)
@@ -38,7 +40,10 @@
 εκατόν είκοσι πέντε χιλιόμετρα σε μίλια | 125 kilometers → miles
 50 λεπτά του ευρώ σε δολάρια | 50 euro cents → δολάρια (USD)
 37 βαθμοί σε Φαρενάιτ | 37 degrees Celsius → degrees Fahrenheit
+37 βαθμούς Κελσίου σε Φαρενάιτ | 37 degrees Celsius → degrees Fahrenheit
+350 βαθμοί Φαρενάιτ σε Κελσίου | 350 degrees Fahrenheit → degrees Celsius
 180 °C σε °F | 180 degrees Celsius → degrees Fahrenheit
+100 F σε C | 100 degrees Fahrenheit → degrees Celsius
 20% του 500 | 20% × 500
 20% των 500 | 20% × 500
 20% από 500 | 20% × 500
@@ -51,8 +56,10 @@
 80 ευρώ - 20% | 80 EUR − 20% × 80 EUR
 100 ευρώ + 24% | 100 EUR + 24% × 100 EUR
 100 χλμ την ώρα σε m/s | 100 kilometers/hour → meters/second
+120 km/h σε mph | 120 kilometers/hour → miles/hour
 10 ευρώ το κιλό | 10 EUR/kilogram
 240 χλμ με 80 χλμ/ώρα | 240 kilometers ÷ 80 kilometers/hour
+6 λίτρα στα 100 χλμ σε χλμ/λίτρο | 6 liters/100 kilometers → kilometers/liter
 6 λίτρα ανά 100 χλμ | 6 liters/100 kilometers
 100 άλογα σε kW | 100 metric horsepower → kilowatts
 100 ίπποι σε κιλοβάτ | 100 metric horsepower → kilowatts

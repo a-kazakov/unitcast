@@ -80,8 +80,7 @@ internal class UnitLine(
 
 /** Units for one amount, the largest first. */
 internal class SetLine(line: String) {
-    val ids: List<String> = line.substringBefore('|').split(",")
-    val regions: Set<String> = line.substringAfter('|', "").split(",").filter { it.isNotEmpty() }.toSet()
+    val ids: List<String> = line.split(",")
 }
 
 /** The ids and exponents in a product such as `foot^3/minute` or `/day`. */

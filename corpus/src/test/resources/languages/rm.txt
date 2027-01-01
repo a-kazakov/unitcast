@@ -6,13 +6,15 @@ quants cm èn 5 pes e 7 poleschs | 5 feet + 7 inches → centimeters
 60 kilos en glivras | 60 kilograms → pounds
 2 tonnas en kg | 2 metric tons → kilograms
 500 grams en unzas | 500 grams → ounces
-3 deci en ml | 3 deciliters → milliliters
-2 liters en ml | 2 liters → milliliters
-3 tschaduns gronds en ml | 3 US tablespoons → milliliters
+in mez kilo en grams | (1 ÷ 2) kilograms → grams
+3 deci en ml | 3 deciliters → ml (mL)
+2 liters en ml | 2 liters → ml (mL)
+3 tschaduns gronds en ml | 3 US tablespoons → ml (mL)
 80 meters quadrats en pes quadrats | 80 meters^2 → feet^2
 5 meters cubics en liters | 5 meters^3 → liters
 2 hectaras en m2 | 2 hectares → meters^2
 37 grads en fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+350 grads fahrenheit en celsius | 350 degrees Fahrenheit → degrees Celsius
 20 °C en °F | 20 degrees Celsius → degrees Fahrenheit
 100 francs en euros | 100 CHF → EUR
 100 fr. en euros | 100 CHF → EUR

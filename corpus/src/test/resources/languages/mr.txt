@@ -6,8 +6,10 @@
 1 इंच म्हणजे किती सेमी | 1 inch → centimeters
 5 फूट 7 इंच सेंटीमीटरमध्ये | 5 feet + 7 inches → centimeters
 ७० किलो किती पाउंड | 70 kilograms → pounds
+अडीच किलो ग्रॅममध्ये | 2.5 kilograms → grams
 पाच हजार रुपये युरोमध्ये | 5000 INR → EUR
 10 लाख रुपयांचे डॉलर | 1,000,000 INR → डॉलर (USD)
+102 डिग्री फॅरनहाइट सेल्सिअसमध्ये | 102 degrees Fahrenheit → degrees Celsius
 38°C फॅरनहाइटमध्ये | 38 degrees Celsius → degrees Fahrenheit
 1200 चौरस फूट चौरस मीटरमध्ये | 1200 feet^2 → meters^2
 २ एकर म्हणजे किती चौरस फूट | 2 acres → feet^2

@@ -81,3 +81,4 @@
 20块钱换美元 | 20 CNY → USD
 1公顷是多少亩 | 1 hectare → mu
 6亩等于多少平方米 | 6 mu → meters^2
+60赫兹等于多少毫秒 | 60 hertz → milliseconds

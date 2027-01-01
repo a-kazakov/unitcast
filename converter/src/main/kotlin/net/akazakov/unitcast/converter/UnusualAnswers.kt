@@ -15,7 +15,7 @@ import net.akazakov.unitcast.units.UnitData
  */
 internal fun unusualAnswers(amount: Amount, favourites: Map<String, Double>, conversion: Conversion): List<Answer> {
     val value = amount.value
-    val unit = (candidateOf(amount.target) ?: candidateOf(amount.source)?.takeIf { isSimple(it.unit) })?.unit
+    val unit = (formOf(amount.target) ?: formOf(amount.source)?.takeIf { isSimple(it.unit) })?.unit
         ?: usualUnitOf(amount, conversion)
     val number = if (unit == null) value else conversion.numberOf(value, unit)
     val polar = (value as? Scalar.Finite)?.takeIf { unit == null }?.let { polarForm(it, favourites, conversion) }
@@ -25,7 +25,7 @@ internal fun unusualAnswers(amount: Amount, favourites: Map<String, Double>, con
 /** The member of the family without a prefix; `null` for a plain number. */
 private fun usualUnitOf(amount: Amount, conversion: Conversion): UnitExpression? {
     if (amount.dimension.isNone) return null
-    val members = Families.of(candidateOf(amount.source), amount.dimension)?.members.orEmpty()
+    val members = Families.of(formOf(amount.source), amount.dimension)?.members.orEmpty()
         .filter { it.dimension == amount.dimension }
     val member = members.find { conversion.factorOf(it.unit) == Fraction.One } ?: members.firstOrNull()
     return member?.unit ?: UnitData.baseUnits(amount.dimension)
@@ -33,7 +33,7 @@ private fun usualUnitOf(amount: Amount, conversion: Conversion): UnitExpression?
 
 /** The angle is in the unit of angles that the user likes most. */
 private fun polarForm(value: Scalar.Finite, favourites: Map<String, Double>, conversion: Conversion): Answer.Polar {
-    val angles = UnitData.angles.all.map { Candidate(UnitData.expression(it.id)) }
+    val angles = UnitData.angles.all.map { Form(it) }
     val family = checkNotNull(Families.of(angles.first(), angles.first().dimension)) { "no family has angles" }
     val liked = angles.filter { it.key in favourites }.maxByOrNull { favourites.getValue(it.key) }
     val unit = (liked ?: family.members.first()).unit

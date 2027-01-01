@@ -10,6 +10,8 @@
 ათასი დოლარი ლარში | 1000 USD → GEL
 ორი ათას ხუთასი ლარი დოლარში | 2500 GEL → USD
 2 მლნ ლარი ევროში | 2 000 000 GEL → EUR
+350°F ცელსიუსში | 350 degrees Fahrenheit → degrees Celsius
+100 ფარენჰეიტი რამდენი ცელსიუსია | 100 degrees Fahrenheit → degrees Celsius
 38 გრადუსი ფარენჰეიტში | 38 degrees Celsius → degrees Fahrenheit
 2 ჭიქა მლ-ში | 2 US cups → milliliters
 60 კვადრატული მეტრი კვადრატულ ფუტში | 60 meters^2 → feet^2

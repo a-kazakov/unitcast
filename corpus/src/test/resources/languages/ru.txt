@@ -27,7 +27,7 @@
 скидка 20% на 100 $ | 100 USD − 20% × 100 USD
 15 часов 30 минут по Лондону | December 30, 2026, 15:30 London, United Kingdom
 150 долларов в йенах | 150 USD → JPY
-3 стакана в мл | 0,75 liters → milliliters
+3 стакана в мл | 0,75 liters → мл (mL)
 100 км в 2 часа | 100 kilometers ÷ 2 hours
 sin(30 градусов) | sin(30 degrees)
 через неделю | December 30, 2026 + 1 week
@@ -40,16 +40,23 @@ sin(30 градусов) | sin(30 degrees)
 120 фунтов в кг | 120 pounds → kilograms
 5'11" в см | 5 feet + 11 inches → centimeters
 15 соток в кв м | 15 square decameters → meters^2
+120 мм рт ст в кПа | 120 millimeters-mercury → kilopascals
 2 года и 3 месяца в днях | 2 × 365 days + 3 × 30 days → days
 в три часа дня | December 30, 2026, 15:00 Luxembourg
 3 часа дня | December 30, 2026, 15:00 Luxembourg
 в 3 часа | December 30, 2026, 3:00 Luxembourg
 100 разделить на 4 | 100 ÷ 4
 4 на 5 м | 4 meters × 5 meters
+100 руб за кг в долларах | 100 RUB/kilogram → USD/kilogram
+3 кг в день в граммах в час | 3 kilograms/day → grams/hour
+60 Гц в миллисекундах | 60 hertz → milliseconds
+5 килограммов в граммах | 5 kilograms → grams
 5 часов за 500 рублей в час | 5 hours × 500 RUB/hour
 10 квадратных метров в кв футах | 10 meters^2 → feet^2
 sin(30 град) | sin(30 degrees)
 500 Р в долларах | 500 RUB → USD
+36,6 градусов в фаренгейтах | 36,6 degrees Celsius → degrees Fahrenheit
+100 по Фаренгейту в цельсиях | 100 degrees Fahrenheit → degrees Celsius
 15:00 в Петербурге | December 30, 2026, 15:00 Luxembourg → St. Petersburg, Russia
 корень из 16 | sqrt(16)
 кубический корень из 27 | cbrt(27)

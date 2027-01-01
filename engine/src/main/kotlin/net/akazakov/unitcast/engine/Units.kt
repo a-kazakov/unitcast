@@ -30,7 +30,7 @@ internal fun isCurrency(unit: CatalogUnit): Boolean = UnitData.definitionOf(unit
 /** Whether a part of this unit needs an exchange rate. */
 internal fun UnitExpression.hasMoney(): Boolean = factors.any { UnitData.definitionOf(it.unit).scale.currency != null }
 
-private fun Target.units(): List<UnitExpression> = when (this) {
+internal fun Target.units(): List<UnitExpression> = when (this) {
     is Target.Unit -> listOf(expression)
     is Target.Units -> expressions
     is Target.Zone, is Target.NumberBase, Target.Percent, Target.Timestamp -> emptyList()

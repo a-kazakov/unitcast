@@ -12,6 +12,7 @@
     <string name="copy_with_units">Tala með einingum</string>
     <string name="copy_formatted">Með sniði</string>
     <string name="copy_precise">Mikil nákvæmni, tölustafir: %1$s</string>
+    <string name="exact_value">Nákvæmt gildi: %1$s</string>
     <string name="history">Ferill</string>
     <string name="no_history">Fyrirspurnirnar þínar birtast hér</string>
     <string name="back">Til baka</string>

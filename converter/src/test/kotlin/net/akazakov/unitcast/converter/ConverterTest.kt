@@ -62,36 +62,45 @@ class ConverterTest {
     @Test
     fun `numbers that read well come first and unreadable ones last`() {
         assertEquals("1000 milligram", written("1 gram", count = 1))
-        assertEquals("0.000000002 second, 0.002 microsecond, 0.000002 millisecond", written("2 nanosecond", count = 3))
-        assertEquals("2000 millisecond, 2000000 microsecond, 0.03333 minute", written("2 second", count = 3))
+        assertEquals("0.002 microsecond, 0.000002 millisecond, 0.000000002 second", written("2 nanosecond", count = 3))
+        assertEquals("2000 millisecond, 0.03333 minute, 2000000 microsecond", written("2 second", count = 3))
     }
 
     @Test
     fun `an amount that no unit makes readable is still shown`() {
         assertEquals("0.${"0".repeat(20)}1 nanometer", written("1e-30 meter", count = 1))
-        assertEquals("1${"0".repeat(40)} meter", calculated("1e40 meter", count = 1))
+        assertEquals("1057${"0".repeat(21)} light-year", calculated("1e40 meter", count = 1))
         assertEquals("5 person", written("5 person"))
     }
 
     @Test
     fun `a favourite that converts is shown even if it is not in the usual list`() {
-        assertEquals("CHF, EUR, JPY, GBP, CNY", unitsOf("20 USD", listOf("USD", "CHF", "gram")))
-        assertEquals("nautical-mile", unitsOf("5 kilometer", listOf("nautical-mile")).substringBefore(','))
+        assertEquals("CHF, EUR, JPY, GBP, CNY", unitsOf("20 USD", mapOf("USD" to 3.0, "CHF" to 2.0, "gram" to 1.0)))
+        assertEquals("nautical-mile", unitsOf("5 kilometer", often("nautical-mile")).substringBefore(','))
         // Of the same dimension, but people use it for other things: a torque is not an energy.
-        assertFalse("newton-meter" in unitsOf("5 joule", listOf("newton-meter")))
-        assertFalse("light-year" in unitsOf("5 kilometer", listOf("light-year")))
+        assertFalse("newton-meter" in unitsOf("5 joule", often("newton-meter")))
     }
 
-    private fun unitsOf(text: String, favourites: List<String>): String =
+    private fun unitsOf(text: String, favourites: Map<String, Double>): String =
         answers(amount(text, isWritten = true), favourites = favourites).joinToString { it.unit.key() }
 
     @Test
-    fun `units that the user picks often go to the front, but not before the main unit`() {
-        val favourites = listOf("yard", "centimeter", "gram", "light-year")
+    fun `units that the user picks often move to the front if their numbers read well`() {
+        val favourites = often("yard", "centimeter", "gram", "light-year")
 
-        assertEquals("5468 yard, 500000 centimeter, 3.107 mile", written("5 kilometer", 3, favourites))
-        assertEquals("5 kilometer, 5468 yard, 500000 centimeter", calculated("5 kilometer", 3, favourites))
-        assertEquals("5 kilometer", asked("5 kilometer", 3, favourites))
+        // Centimeters only move the decimal point, and the third answer is one in feet and inches.
+        assertEquals("5.468 yard, 16.4 foot", written("5 meter", 3, favourites))
+        assertEquals("500 centimeter, 5.468 yard, 5 meter", calculated("5 meter", 3, favourites))
+        assertEquals("5 meter", asked("5 meter", 3, favourites))
+    }
+
+    /** Whoever often types heights in centimeters still wants to see a length in feet. */
+    @Test
+    fun `a unit that only moves the decimal point needs a strong habit`() {
+        fun firstAfter(uses: Double) = written("5 meter", count = 1, mapOf("centimeter" to uses))
+
+        assertEquals(listOf("16.4 foot", "16.4 foot", "500 centimeter"), listOf(3.0, 20.0, 40.0).map(::firstAfter))
+        assertEquals("4.409 pound", written("2 kilogram", count = 1, mapOf("gram" to 10.0)))
     }
 
     @Test
@@ -119,16 +128,42 @@ class ConverterTest {
 
     @Test
     fun `zero is zero in every unit but a degree`() {
-        assertEquals("0 mile, 0 light-year", written("0 kilometer", count = 2))
+        assertEquals("0 mile, 0 foot", written("0 kilometer", count = 2))
+        assertEquals("0 yard, 0 mile", written("0 kilometer", count = 2, often("yard")))
         assertEquals("32 fahrenheit, 273.2 kelvin", written("0 celsius"))
     }
 
     @Test
     fun `a compound unit is exchanged factor by factor`() {
         assertEquals(
-            "10.76 USD/meter^2/month, 0.8 EUR/foot^2/month, 100 JPY/foot^2/month",
+            "12.17 USD/foot^2/year, 0.8 EUR/foot^2/month, 10.76 USD/meter^2/month",
             written("1 USD/foot^2/month", count = 3),
         )
+    }
+
+    @Test
+    fun `an exchanged factor keeps its power`() {
+        val price = answers(amount("2000 USD/acre", isWritten = true), count = 24)
+        assertEquals("494200 USD/kilometer^2", price.single { it.unit.key() == "USD/kilometer^2" }.let(::show))
+        val share = answers(amount("1 gallon/person", isWritten = true), count = 24)
+        assertEquals("0.003785 meter^3/person", share.single { it.unit.key() == "meter^3/person" }.let(::show))
+    }
+
+    @Test
+    fun `every answer for a rate measures the same as the rate`() {
+        val units = UnitData.definitions.filter { it.scale.currency == null }.map { it.unit }
+            .filterNot { it.dimension.isNone }
+        val failures = units.flatMap { listOf("5 USD/${it.id}", "5 ${it.id}/person") }.flatMap { text ->
+            val amount = amount(text, isWritten = true)
+            answers(amount, count = 24).filter { it.unit.dimension() != amount.dimension }.map { "$text: ${show(it)}" }
+        }
+        assertTrue(units.size > 100, "${units.size}")
+        assertEquals(emptyList<String>(), failures)
+    }
+
+    @Test
+    fun `a unit for a special purpose is not an answer where nothing calls for it`() {
+        assertEquals(written("5 joule/kilogram"), written("5 joule/kilogram", favourites = often("gray")))
     }
 
     @Test
@@ -142,13 +177,13 @@ class ConverterTest {
 
     @Test
     fun `a local unit comes before the first that measures the same, unless the user uses another one`() {
-        fun answers(text: String, favourites: List<String> = emptyList(), local: String = "CHF") =
+        fun answers(text: String, favourites: Map<String, Double> = emptyMap(), local: String = "CHF") =
             converter.answersTo(amount(text, isWritten = true), request(9, favourites, local = setOf(local)))
                 .filterIsInstance<Answer.Quantity>().map { it.unit.key() }
 
         assertEquals(listOf("CHF", "USD", "JPY", "GBP", "CNY"), answers("80 EUR"))
         assertEquals(listOf("GBP", "USD", "JPY", "CNY"), answers("80 EUR", local = "GBP"))
-        assertEquals(listOf("GBP", "CHF", "USD"), answers("80 EUR", listOf("GBP")).take(3))
+        assertEquals(listOf("GBP", "CHF", "USD"), answers("80 EUR", often("GBP")).take(3))
         assertEquals("CHF/kilogram", answers("5 USD/kilogram").first())
         assertEquals(answers("5 kilometer", local = "EUR"), answers("5 kilometer"))
         val usual = startingUnits("*")
@@ -190,12 +225,12 @@ class ConverterTest {
             "0 second" to null,
             "2 week" to null,
             "999.5 week" to "999 week, 3 day, 12 hour",
-            "1000.5 week" to null,
+            "1000.5 week" to "1000 week, 3 day, 12 hour",
             "176 centimeter" to "5 foot, 9.29 inch",
             "30 centimeter" to null,
-            "5 kilometer" to null,
+            "5 kilometer" to "16404 foot, 2.39 inch",
             "75 kilogram" to "165 pound, 5.55 ounce",
-            "500 kilogram" to null,
+            "500 kilogram" to "1102 pound, 4.98 ounce",
             "5 kilometer/hour" to null,
             "20 celsius" to null,
         )
@@ -205,7 +240,7 @@ class ConverterTest {
     }
 
     private fun combinedFormOf(text: String): String? = converter.answersTo(amount(text, isWritten = false), request(9))
-        .filterIsInstance<Answer.Combined>().singleOrNull()?.let(::show)
+        .filterIsInstance<Answer.Combined>().firstOrNull()?.let(::show)
 
     private fun show(answer: Answer.Combined): String = (if (answer.isNegative) "- " else "") +
         answer.parts.joinToString { "${it.number.toDecimal(20).stripTrailingZeros().toPlainString()} ${it.unit.key()}" }
@@ -252,7 +287,7 @@ class ConverterTest {
 
     @Test
     fun `a complex number is also shown in its polar form, in the unit of angles that the user likes`() {
-        fun polar(favourites: List<String>): Answer.Polar {
+        fun polar(favourites: Map<String, Double>): Answer.Polar {
             val number = Scalar.Finite(Fraction.Zero, Fraction.of(-2))
             val amount = Amount(number, Dimension.None, null, null, isWritten = false)
             val (first, second) = converter.answersTo(amount, request(5, favourites))
@@ -260,19 +295,19 @@ class ConverterTest {
             return second as Answer.Polar
         }
 
-        assertEquals(Fraction.of(2), polar(emptyList()).size)
-        assertEquals(Fraction.of(-90), polar(listOf("meter")).angle)
-        assertEquals("degree", polar(emptyList()).unit.key())
-        assertEquals("radian", polar(listOf("radian", "degree")).unit.key())
+        assertEquals(Fraction.of(2), polar(emptyMap()).size)
+        assertEquals(Fraction.of(-90), polar(often("meter")).angle)
+        assertEquals("degree", polar(emptyMap()).unit.key())
+        assertEquals("radian", polar(often("radian", "degree")).unit.key())
     }
 
-    private fun written(text: String, count: Int = 9, favourites: List<String> = emptyList()): String =
+    private fun written(text: String, count: Int = 9, favourites: Map<String, Double> = emptyMap()): String =
         answers(amount(text, isWritten = true), count, favourites).joinToString { show(it) }
 
-    private fun calculated(text: String, count: Int = 9, favourites: List<String> = emptyList()): String =
+    private fun calculated(text: String, count: Int = 9, favourites: Map<String, Double> = emptyMap()): String =
         answers(amount(text, isWritten = false), count, favourites).joinToString { show(it) }
 
-    private fun asked(text: String, count: Int = 9, favourites: List<String> = emptyList()): String {
+    private fun asked(text: String, count: Int = 9, favourites: Map<String, Double> = emptyMap()): String {
         val amount = with(amount(text, isWritten = true)) { Amount(value, dimension, source, source, isWritten) }
         return answers(amount, count, favourites).joinToString { show(it) }
     }
@@ -287,21 +322,27 @@ class ConverterTest {
         return Amount(Scalar.Finite(value), unit.dimension(), Target.Unit(unit), null, isWritten)
     }
 
-    private fun answers(amount: Amount, count: Int = 9, favourites: List<String> = emptyList()): List<Answer.Quantity> {
+    private fun answers(
+        amount: Amount,
+        count: Int = 9,
+        favourites: Map<String, Double> = emptyMap(),
+    ): List<Answer.Quantity> {
         val written = listOfNotNull((amount.source as? Target.Unit)?.expression)
         return converter.answersTo(amount, request(count, favourites, written)).filterIsInstance<Answer.Quantity>()
     }
 
-    /** The first of the [favourites] is the one that the user uses most. */
+    /** The habits of a user who uses the first of these [units] most. */
+    private fun often(vararg units: String): Map<String, Double> =
+        units.withIndex().associate { (index, unit) -> unit to 10.0 - index }
+
     private fun request(
         count: Int,
-        favourites: List<String> = emptyList(),
+        favourites: Map<String, Double> = emptyMap(),
         written: List<UnitExpression> = emptyList(),
         local: Set<String> = emptySet(),
     ): AnswerRequest {
-        val scores = favourites.withIndex().associate { (index, unit) -> unit to (favourites.size - index).toDouble() }
         val here = NamedZone(ZoneId.of("UTC"), "UTC")
-        return AnswerRequest(count, scores, written, Instant.EPOCH, here, local = local)
+        return AnswerRequest(count, favourites, written, Instant.EPOCH, here, local = local)
     }
 
     private fun show(answer: Answer.Quantity): String {

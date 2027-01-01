@@ -2,10 +2,12 @@
 5 മൈൽ എത്ര കിലോമീറ്റർ | 5 miles → kilometers
 5 മൈൽ എത്ര കിലോമീറ്ററാണ് | 5 miles → kilometers
 5 മൈൽ കിലോമീറ്ററിലേക്ക് മാറ്റുക | 5 miles → kilometers
+൫ കിലോ എത്ര ഗ്രാം | 5 kilograms → grams
 5 അടി 6 ഇഞ്ച് എത്ര സെന്റീമീറ്റർ | 5 feet + 6 inches → centimeters
 1 ഇഞ്ച് എന്നാൽ എത്ര സെന്റിമീറ്റർ | 1 inch → centimeters
 150 പൗണ്ട് എത്ര കിലോ | 150 pounds → kilograms
 70 കിലോ പൗണ്ടിൽ | 70 kilograms → pounds
+രണ്ടര കിലോ ഗ്രാമിൽ | 2.5 kilograms → grams
 ഇരുപത്തഞ്ച് കിലോ എത്ര പൗണ്ട് | 25 kilograms → pounds
 1 പവൻ എത്ര ഗ്രാം | 8 grams → grams
 100 ഡോളർ എത്ര രൂപയാണ് | 100 USD → INR
@@ -17,6 +19,8 @@
 രണ്ട് കോടി രൂപ യൂറോയിൽ | 20,000,000 INR → EUR
 ഒരു ലക്ഷത്തി ഇരുപതിനായിരം രൂപ ഡോളറിൽ | 120,000 INR → USD
 അയ്യായിരം രൂപ എത്ര ദിർഹം | 5000 INR → ദിർഹം (AED)
+100 ഡിഗ്രി ഫാരൻഹീറ്റ് സെൽഷ്യസിൽ | 100 degrees Fahrenheit → degrees Celsius
+98.6°F സെൽഷ്യസിൽ | 98.6 degrees Fahrenheit → degrees Celsius
 37 സെൽഷ്യസ് എത്ര ഫാരൻഹീറ്റ് | 37 degrees Celsius → degrees Fahrenheit
 2 ലിറ്റർ എത്ര മില്ലി | 2 liters → milliliters
 3 ടീസ്പൂൺ മില്ലിലിറ്ററിൽ | 3 US teaspoons → milliliters

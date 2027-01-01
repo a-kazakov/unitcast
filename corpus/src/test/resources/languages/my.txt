@@ -17,6 +17,8 @@
 ၁ ပိဿာ ဘယ်နှစ်ကီလိုလဲ | 1.63293 kilograms → kilograms
 ၁ ကျပ်သား ဘယ်နှစ်ဂရမ်လဲ | 16.3293 grams → grams
 ၃၇ ဒီဂရီစင်တီဂရိတ်ကို ဖာရင်ဟိုက်ပြောင်း | 37 degrees Celsius → degrees Fahrenheit
+၁၀၀ ဖာရင်ဟိုက် စင်တီဂရိတ် | 100 degrees Fahrenheit → degrees Celsius
+98.6°F ကို စင်တီဂရိတ်ပြောင်း | 98.6 degrees Fahrenheit → degrees Celsius
 ၅၀၀ ရဲ့ ၂၀% | 20% × 500
 ၅၀၀၏ ၂၀ ရာခိုင်နှုန်း | 20% × 500
 ၁၅၀၀၀ ကျပ်ကို ၂၀% လျှော့ | 15,000 MMK − 20% × 15,000 MMK

@@ -19,6 +19,7 @@
 2 ขีดกี่กรัม | 2 hectograms → grams
 1 กิโลกี่ขีด | 1 kilogram → hectograms
 37 องศาเซลเซียสเป็นฟาเรนไฮต์ | 37 degrees Celsius → degrees Fahrenheit
+100 องศาฟาเรนไฮต์เป็นเซลเซียส | 100 degrees Fahrenheit → degrees Celsius
 38 องศา | 38 degrees Celsius
 2 ถ้วยตวงกี่มิลลิลิตร | 2 US cups → milliliters
 3 ช้อนโต๊ะเป็นมล. | 3 US tablespoons → milliliters
@@ -74,6 +75,7 @@
 2 ลิตรกี่แกลลอน | 2 liters → US gallons
 พันล้าน | 1,000,000,000
 3 แสน 5 หมื่นบาท | 350,000 THB
+ลิตรละ 35 บาทเป็นดอลลาร์ต่อแกลลอน | 35 THB/liter → USD/US gallon
 9 โมงเช้าเวลาไทยเป็นเวลาลอนดอน | December 31, 2026, 9:00 Bangkok → London, United Kingdom
 100 วันหลังจาก 1 มกราคม 2026 | January 1, 2026 + 100 days
 สามในสี่ชั่วโมง | (3 ÷ 4) hours

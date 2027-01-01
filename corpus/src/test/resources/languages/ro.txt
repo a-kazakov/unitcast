@@ -15,11 +15,13 @@ transformă 5 mile în km | 5 miles → kilometers
 12 ari în mp | 12 square decameters → meters^2
 2 hectare în mp | 2 hectares → meters^2
 180 de livre în kg | 180 pounds → kilograms
+jumătate de kilogram în grame | (1 ÷ 2) kilograms → grams
+un kilogram și jumătate în grame | 1 kilogram + 0,5 kilograms → grams
 2 tone în kg | 2 metric tons → kilograms
 5 chintale în kg | 5 quintals → kilograms
 500 de grame în uncii | 500 grams → ounces
-o cană în ml | 1 US cup → milliliters
-3 linguri în ml | 3 US tablespoons → milliliters
+o cană în ml | 1 US cup → ml (mL)
+3 linguri în ml | 3 US tablespoons → ml (mL)
 150 de dolari în lei | 150 USD → lei (RON)
 100 de euro în lei | 100 EUR → lei (RON)
 50 lei în euro | 50 RON → EUR
@@ -35,6 +37,7 @@ o mie cinci sute de euro în dolari | 1500 EUR → dolari (USD)
 un milion și jumătate de euro în dolari | 1.500.000 EUR → dolari (USD)
 o sută douăzeci și cinci de kilometri în mile | 125 kilometers → miles
 37 de grade în fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+350 de grade Fahrenheit în Celsius | 350 degrees Fahrenheit → degrees Celsius
 180 °C în °F | 180 degrees Celsius → degrees Fahrenheit
 20% din 500 | 20% × 500
 20 la sută din 500 | 20% × 500
@@ -45,6 +48,7 @@ reducere 20% la 80 de lei | 80 RON − 20% × 80 RON
 80 lei minus 20% | 80 RON − 20% × 80 RON
 100 lei + 21% | 100 RON + 21% × 100 RON
 100 km pe oră în m/s | 100 kilometers/hour → meters/second
+90 de kilometri la oră în mile pe oră | 90 kilometers/hour → miles/hour
 12 lei kilogramul | 12 RON/kilogram
 240 km cu 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 7 l la suta de km | 7 liters/100 kilometers

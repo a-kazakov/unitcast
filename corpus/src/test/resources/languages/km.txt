@@ -18,10 +18,11 @@
 2 ខាំប៉ុន្មានក្រាម | 2 hectograms → grams
 1 តោនប៉ុន្មានគីឡូ | 1 metric ton → kilograms
 37 អង្សាសេជាហ្វារិនហៃ | 37 degrees Celsius → degrees Fahrenheit
+100 ហ្វារិនហៃជាអង្សាសេ | 100 degrees Fahrenheit → degrees Celsius
 38 អង្សា | 38 degrees Celsius
 20°C ជាហ្វារិនហៃ | 20 degrees Celsius → degrees Fahrenheit
 2 លីត្រប៉ុន្មានមីលីលីត្រ | 2 liters → milliliters
-3 ស្លាបព្រាបាយជា ml | 3 US tablespoons → milliliters
+3 ស្លាបព្រាបាយជា ml | 3 US tablespoons → ml (mL)
 2 ហិកតាប៉ុន្មានម៉ែត្រការ៉េ | 2 hectares → meters^2
 100 ម៉ែត្រការ៉េជាហិកតា | 100 meters^2 → hectares
 80 ម២ | 80 meters^2
@@ -32,6 +33,7 @@
 បញ្ចុះតម្លៃ 20% ពី 80 ដុល្លារ | 80 USD − 20% × 80 USD
 60 គីឡូម៉ែត្រក្នុងមួយម៉ោង | 60 kilometers/hour
 5000 រៀលមួយគីឡូ | 5000 KHR/kilogram
+5000 រៀលក្នុងមួយគីឡូជាដុល្លារ | 5000 KHR/kilogram → USD/kilogram
 100 គីឡូម៉ែត្រក្នុង 2 ម៉ោង | 100 kilometers ÷ 2 hours
 ម៉ោង 3 រសៀលនៅតូក្យូ | December 31, 2026, 3:00 pm Tokyo
 ម៉ោង៣រសៀលម៉ោងតូក្យូ | December 31, 2026, 3:00 pm Tokyo
@@ -63,6 +65,7 @@
 5 បូក 7 ដក 2 | 5 + 7 − 2
 2 ម៉ោងកន្លះប៉ុន្មាននាទី | 2 hours + 0.5 hours → minutes
 កន្លះម៉ោង | (1 ÷ 2) hours
+កន្លះគីឡូប៉ុន្មានក្រាម | (1 ÷ 2) kilograms → grams
 មួយរយម្ភៃប្រាំគីឡូម៉ែត្រជាម៉ាយ | 125 kilometers → miles
 ២៥ គីឡូម៉ែត្រជាម៉ាយ | 25 kilometers → miles
 100 សេះជាគីឡូវ៉ាត់ | 100 metric horsepower → kilowatts

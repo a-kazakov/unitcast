@@ -2,13 +2,14 @@
 5 millas en km | 5 miles → kilometers
 5 millas a quilómetros | 5 miles → kilometers
 cantos km son 5 millas | 5 miles → kilometers
-cantos ml ten unha cunca | 1 US cup → milliliters
+cantos ml ten unha cunca | 1 US cup → ml (mL)
 1,80 m en pés | 1,80 meters → feet
 5 pés e 3 polgadas en cm | 5 feet + 3 inches → centimeters
 80 metros cadrados en pés cadrados | 80 meters^2 → feet^2
 180 libras en quilos | 180 pounds → kilograms
+medio quilo en gramos | (1 ÷ 2) kilograms → grams
 2 toneladas en kg | 2 metric tons → kilograms
-2 cuncas en ml | 2 US cups → milliliters
+2 cuncas en ml | 2 US cups → ml (mL)
 20 dólares en euros | 20 USD → EUR
 20 libras en euros | 20 GBP → EUR
 50 céntimos en dólares | 50 euro cents → dólares (USD)
@@ -21,6 +22,8 @@ un millón e medio de euros en dólares | 1.500.000 EUR → dólares (USD)
 cento vinte e cinco quilómetros en millas | 125 kilometers → miles
 trinta e dúas millas en km | 32 miles → kilometers
 37 graos en fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+350 graos fahrenheit a centígrados | 350 degrees Fahrenheit → degrees Celsius
+100 °F en °C | 100 degrees Fahrenheit → degrees Celsius
 20% de 500 | 20% × 500
 20 por cento de 500 | 20% × 500
 20% de desconto en 80 € | 80 EUR − 20% × 80 EUR

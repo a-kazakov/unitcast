@@ -52,10 +52,10 @@ class ProductsTest {
     }
 
     @Test
-    fun `the usual order decides if no unit is written like the product`() {
-        assertEquals("21.6 km/h", answers("2 m * 3 Hz").first())
+    fun `a unit of the size of the product comes first, unless the user prefers another one`() {
+        assertEquals("6 m/s", answers("2 m * 3 Hz").first())
         assertEquals("6 m/s", answers("2 m * 3 Hz", everyday).first())
-        assertEquals("2 kW", answers("1000 V * 2 A").first())
+        assertEquals("2,000 W", answers("1000 V * 2 A").first())
     }
 
     @Test

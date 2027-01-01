@@ -11,6 +11,8 @@
 50 nghìn đồng | 50.000 VND
 5 feet 7 inch bằng bao nhiêu cm | 5 feet + 7 inches → centimeters
 37 độ C sang độ F | 37 degrees Celsius → degrees Fahrenheit
+100 độ F bằng bao nhiêu độ C | 100 degrees Fahrenheit → degrees Celsius
+100°F sang C | 100 degrees Fahrenheit → degrees Celsius
 37,5 độ | 37,5 degrees Celsius
 3 lạng sang gam | 3 hectograms → grams
 5 cân bằng bao nhiêu pao | 5 kilograms → pounds
@@ -18,8 +20,8 @@
 1 tấn bằng bao nhiêu tạ | 1 metric ton → quintals
 70 ký sang pound | 70 kilograms → pounds
 10 cây số | 10 kilometers
-2 cốc sang ml | 0,5 liters → milliliters
-2 thìa canh sang ml | 2 US tablespoons → milliliters
+2 cốc sang ml | 0,5 liters → ml (mL)
+2 thìa canh sang ml | 2 US tablespoons → ml (mL)
 1 hecta bằng bao nhiêu mét vuông | 1 hectare → meters^2
 80 m2 sang feet vuông | 80 meters^2 → feet^2
 5 khối bằng bao nhiêu lít | 5 meters^3 → liters

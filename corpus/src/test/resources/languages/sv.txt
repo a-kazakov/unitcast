@@ -7,12 +7,13 @@ hur många km är 5 miles | 5 miles → kilometers
 150 pund i kg | 150 pounds → kilograms
 3 hekto i gram | 3 hectograms → grams
 2,5 kilo i pund | 2,5 kilograms → pounds
-3 dl i ml | 3 deciliters → milliliters
-2 msk i ml | 2 US tablespoons → milliliters
+3 dl i ml | 3 deciliters → ml (mL)
+2 msk i ml | 2 US tablespoons → ml (mL)
 65 kvm i kvadratfot | 65 meters^2 → feet^2
 80 kvadratmeter i kvadratfot | 80 meters^2 → feet^2
 2 kubikmeter i liter | 2 meters^3 → liters
 37 grader i fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+350 grader fahrenheit i celsius | 350 degrees Fahrenheit → degrees Celsius
 225 °C i °F | 225 degrees Celsius → degrees Fahrenheit
 500 kr i euro | 500 SEK → EUR
 100 dollar i kronor | 100 USD → kronor (SEK)
@@ -31,6 +32,7 @@ två miljoner kronor i dollar | 2 000 000 SEK → dollar (USD)
 800 kr plus 25% | 800 SEK + 25% × 800 SEK
 90 km i timmen i m/s | 90 kilometers/hour → meters/second
 39 kr kilot | 39 SEK/kilogram
+35000 kr i månaden i euro | 35 000 SEK/30 days → EUR/30 days
 240 km i 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 kl 15:00 i Tokyo | December 30, 2026, 15:00 Luxembourg → Tokyo
 klockan 9:00 svensk tid i New York | December 30, 2026, 9:00 Stockholm → New York
@@ -60,7 +62,7 @@ en kvart i sekunder | 15 minutes → seconds
 4 x 5 meter | 4 × 5 meters
 150 hk i kW | 150 metric horsepower → kilowatts
 2 h 45 min i minuter | 2 hours + 45 minutes → minutes
-hur många ml är det i en kopp | 1 US cup → milliliters
+hur många ml är det i en kopp | 1 US cup → ml (mL)
 hur många gram går det på ett pund | 1 pound → grams
 hur många gram är ett pund | 1 pound → grams
 hur många cm är en tum | 1 inch → centimeters

@@ -9,14 +9,17 @@ mitu km on 5 miili | 5 miles → kilometers
 6 jalga 2 tolli cm | 6 feet + 2 inches → centimeters
 6 jalga ja 2 tolli sentimeetrites | 6 feet + 2 inches → centimeters
 250 grammi untsides | 250 grams → ounces
-poolteist liitrit ml | 1,5 liters → milliliters
-2 tassi ml | 2 US cups → milliliters
-3 supilusikatäit ml | 3 US tablespoons → milliliters
-2 klaasi ml | 0,4 liters → milliliters
+pool kilo grammides | (1 ÷ 2) kilograms → grams
+poolteist liitrit ml | 1,5 liters → ml (mL)
+2 tassi ml | 2 US cups → ml (mL)
+3 supilusikatäit ml | 3 US tablespoons → ml (mL)
+2 klaasi ml | 0,4 liters → ml (mL)
 80 ruutmeetrit ruutjalgades | 80 meters^2 → feet^2
 2 hektarit ruutmeetrites | 2 hectares → meters^2
 5 kuupmeetrit liitrites | 5 meters^3 → liters
 37 kraadi fahrenheitides | 37 degrees Celsius → degrees Fahrenheit
+100 fahrenheiti celsiustes | 100 degrees Fahrenheit → degrees Celsius
+100 kraadi Fahrenheiti järgi celsiuses | 100 degrees Fahrenheit → degrees Celsius
 180 °C °F | 180 degrees Celsius → degrees Fahrenheit
 100 dollarit eurodes | 100 USD → EUR
 100 dollarit eurodesse | 100 USD → EUR
@@ -40,6 +43,7 @@ kaks tuhat eurot rootsi kroonides | 2000 EUR → SEK
 60 km tunnis m/s | 60 kilometers/hour → meters/second
 3 eurot kilogrammi kohta | 3 EUR/kilogram
 3 eurot kilo | 3 EUR/kilogram
+1500 eurot kuus dollarites | 1500 EUR/30 days → dollarites/30 days (USD/mo)
 240 km kiirusega 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 6 liitrit 100 km kohta | 6 liters/100 kilometers
 15:00 Tallinna aja järgi New Yorgis | December 30, 2026, 15:00 Tallinn → New York

@@ -6,13 +6,14 @@ hvor mange km er der på 5 engelske mil | 5 miles → kilometers
 6 fod 2 tommer i cm | 6 feet + 2 inches → centimeters
 150 pund i kg | 150 pounds → kilograms
 2,5 kilo i pund | 2,5 kilograms → pounds
-3 dl i ml | 3 deciliters → milliliters
-2 spsk i ml | 2 US tablespoons → milliliters
+3 dl i ml | 3 deciliters → ml (mL)
+2 spsk i ml | 2 US tablespoons → ml (mL)
 85 kvm i kvadratfod | 85 meters^2 → feet^2
 85 kvadratmeter i kvadratfod | 85 meters^2 → feet^2
 3 hektar i m2 | 3 hectares → meters^2
 2 kubikmeter i liter | 2 meters^3 → liters
 37 grader i fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+350 grader fahrenheit i celsius | 350 degrees Fahrenheit → degrees Celsius
 200 °C i °F | 200 degrees Celsius → degrees Fahrenheit
 500 kr i euro | 500 DKK → EUR
 100 dollar i kroner | 100 USD → kroner (DKK)
@@ -31,6 +32,7 @@ halvanden million kroner i euro | 1.500.000 DKK → EUR
 800 kr plus 25% | 800 DKK + 25% × 800 DKK
 90 km i timen i m/s | 90 kilometers/hour → meters/second
 39 kr kiloet | 39 DKK/kilogram
+35.000 kr om måneden i euro | 35.000 DKK/30 days → EUR/30 days
 240 km ved 80 km/t | 240 kilometers ÷ 80 kilometers/hour
 kl. 15:00 i Tokyo | December 30, 2026, 15:00 Luxembourg → Tokyo
 klokken 9:00 dansk tid i New York | December 30, 2026, 9:00 Copenhagen → New York

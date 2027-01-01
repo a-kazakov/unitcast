@@ -6,8 +6,10 @@
 1 انچ میں کتنے سینٹی میٹر | 1 inch → centimeters
 5 فٹ 7 انچ سینٹی میٹر میں | 5 feet + 7 inches → centimeters
 70 کلو کو پاؤنڈ میں | 70 kilograms → pounds
+ڈھائی کلو میں کتنے گرام | 2.5 kilograms → grams
 پانچ ہزار روپے یورو میں | 5000 PKR → EUR
 10 لاکھ روپے کتنے ڈالر | 1,000,000 PKR → ڈالر (USD)
+102 فارن ہائیٹ سینٹی گریڈ میں | 102 degrees Fahrenheit → degrees Celsius
 38°C فارن ہائیٹ میں | 38 degrees Celsius → degrees Fahrenheit
 5 مرلہ مربع فٹ میں | 5 marlas → feet^2
 2 ایکڑ میں کتنے مربع فٹ | 2 acres → feet^2

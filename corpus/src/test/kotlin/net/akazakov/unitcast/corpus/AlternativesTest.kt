@@ -28,13 +28,13 @@ class AlternativesTest {
         !unit.dimension.isNone || UnitData.expression(unit.id).turning() != null
 
     @Test
-    fun `numbers that are hard to read follow the others, the base unit first`() {
+    fun `numbers that are hard to read follow the others`() {
         val expected = """
-            2 ns | 2e-9 s · 0.002 µs
-            2 s | 2,000 ms · 2,000,000 µs
+            2 ns | 0.002 µs · 0.000002 ms
+            2 s | 2,000 ms · 0.0333 min
             5 km | 3.11 mi · 5,468.07 yd
-            2 nm | 2e-9 m · 0.002 µm
-            2000000 km | 2,000,000,000 m · 1,242,742.38 mi
+            2 nm | 0.002 µm · 0.000002 mm
+            2000000 km | 0.0134 AU · 1,242,742.38 mi
         """.trimIndent().lines()
         val actual = expected.map { line ->
             val count = line.split(" · ").size

@@ -56,14 +56,12 @@ public class AnswerRequest(
     /** The largest number of answers, at least 1. */
     public val count: Int,
     /** Keys of the units, and of the sets of units, that the user uses, and how much. All of them exist, above zero. */
-    public val favourites: Map<String, Double>,
+    public val uses: Map<String, Double>,
     /** The units of the query in its order. */
     public val written: List<UnitExpression>,
     public val now: Instant,
     /** The time zone of the user. */
     public val here: NamedZone,
-    /** The country of the user, which picks between sets of units until the user does. */
-    public val region: String = "",
-    /** Keys of the usual units there, each of which takes the place of the first unit that measures the same. */
+    /** Keys of the usual units in the country of the user. Each comes before the first unit that measures the same. */
     public val local: Set<String> = emptySet(),
 )

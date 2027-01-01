@@ -18,6 +18,8 @@
 பத்தாயிரம் ரூபாய் திர்ஹாமில் | 10,000 INR → AED
 100 ரிங்கிட் எத்தனை ரூபாய் | 100 MYR → ரூபாய் (INR)
 37 டிகிரி செல்சியஸ் ஃபாரன்ஹீட்டில் | 37 degrees Celsius → degrees Fahrenheit
+100 ஃபாரன்ஹீட் எத்தனை செல்சியஸ் | 100 degrees Fahrenheit → degrees Celsius
+98.6°F செல்சியஸில் | 98.6 degrees Fahrenheit → degrees Celsius
 1200 சதுர அடி எத்தனை சதுர மீட்டர் | 1200 feet^2 → meters^2
 3 கப் எத்தனை மில்லி | 3 US cups → milliliters
 ஒன்றரை லிட்டர் எத்தனை மிலி | 1.5 liters → milliliters
@@ -45,6 +47,7 @@
 12 பெருக்கல் 5 | 12 × 5
 16 இன் வர்க்கமூலம் | sqrt(16)
 வர்க்கமூலம் 16 | sqrt(16)
+௫ கிலோ எத்தனை கிராம் | 5 kilograms → grams
 5 டன் எத்தனை கிலோ | 5 metric tons → kilograms
 100 குதிரைத்திறன் கிலோவாட்டில் | 100 metric horsepower → kilowatts
 ஒரு லட்சத்து இருபதாயிரம் ரூபாய் டாலரில் | 120,000 INR → USD

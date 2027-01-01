@@ -22,10 +22,11 @@ dos millones de pesos en euros | 2.000.000 MXN → EUR
 1.234,56 € en libras | 1234,56 EUR → libras (GBP)
 100 caballos en kW | 100 metric horsepower → kilowatts
 el próximo lunes | January 4, 2027
-1 taza en ml | 1 US cup → milliliters
+1 taza en ml | 1 US cup → ml (mL)
 180 libras en kilos | 180 pounds → kilograms
-2 y media tazas en ml | 2,5 US cups → milliliters
+2 y media tazas en ml | 2,5 US cups → ml (mL)
 100 entre 4 | 100 ÷ 4
+350 grados fahrenheit a centígrados | 350 degrees Fahrenheit → degrees Celsius
 a las tres de la tarde | December 30, 2026, 15:00 Luxembourg
 raíz de 16 | sqrt(16)
 raíz cúbica de 27 | cbrt(27)
@@ -61,3 +62,5 @@ descuento 20% de 80 | 80 − 20% × 80
 5 M€ | 5.000.000 EUR
 3 m por 4 m | 3 meters × 4 meters
 4 horas a 20 euros por hora | 4 hours × 20 EUR/hour
+3 kg por día en gramos por hora | 3 kilograms/day → grams/hour
+60 Hz en milisegundos | 60 hertz → milliseconds

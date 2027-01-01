@@ -17,6 +17,7 @@
 50 паунда в евро | 50 GBP → EUR
 50 британски лири в евро | 50 GBP → EUR
 37 градуса във фаренхайт | 37 degrees Celsius → degrees Fahrenheit
+350 фаренхайт в целзий | 350 degrees Fahrenheit → degrees Celsius
 180°C във фаренхайт | 180 degrees Celsius → degrees Fahrenheit
 3 чаши в мл | 3 US cups → milliliters
 2 супени лъжици в мл | 2 US tablespoons → milliliters

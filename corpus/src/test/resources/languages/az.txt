@@ -4,12 +4,13 @@
 10 düym neçə sm | 10 inches → centimeters
 180 funt neçə kiloqramdır | 180 pounds → kilograms
 70 kilo neçə pud | 70 kilograms → poods
-2,5 litr neçə ml | 2,5 liters → milliliters
-3 stəkan neçə ml | 3 US cups → milliliters
+2,5 litr neçə ml | 2,5 liters → ml (mL)
+3 stəkan neçə ml | 3 US cups → ml (mL)
 6 sot neçə kvadrat metr | 6 square decameters → meters^2
 5 kv metr neçə kv fut | 5 meters^2 → feet^2
 3 kub metr neçə litr | 3 meters^3 → liters
 36,6 dərəcə neçə farenheyt | 36,6 degrees Celsius → degrees Fahrenheit
+100 °F selsiyə | 100 degrees Fahrenheit → degrees Celsius
 -10 selsi neçə farenheyt | −10 degrees Celsius → degrees Fahrenheit
 20 dollar neçə manatdır | 20 USD → manat (AZN)
 100 avro manata | 100 EUR → manat (AZN)

@@ -12,6 +12,7 @@
     <string name="copy_with_units">Vahidləri ilə ədəd</string>
     <string name="copy_formatted">Formatlanmış</string>
     <string name="copy_precise">Yüksək dəqiqlik, rəqəmlər: %1$s</string>
+    <string name="exact_value">Dəqiq qiymət: %1$s</string>
     <string name="history">Tarixçə</string>
     <string name="no_history">Sorğularınız burada görünəcək</string>
     <string name="back">Geri</string>

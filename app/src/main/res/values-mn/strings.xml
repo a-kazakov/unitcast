@@ -12,6 +12,7 @@
     <string name="copy_with_units">Нэгжтэй тоо</string>
     <string name="copy_formatted">Форматласан</string>
     <string name="copy_precise">Өндөр нарийвчлал, цифр: %1$s</string>
+    <string name="exact_value">Яг утга: %1$s</string>
     <string name="history">Түүх</string>
     <string name="no_history">Таны асуулгууд энд харагдана</string>
     <string name="back">Буцах</string>

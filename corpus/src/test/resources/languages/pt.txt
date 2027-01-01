@@ -1,11 +1,12 @@
 # What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
 5 milhas em km | 5 miles → kilometers
 quantos km são 5 milhas | 5 miles → kilometers
-quantos ml tem 2 xícaras | 2 US cups → milliliters
+quantos ml tem 2 xícaras | 2 US cups → ml (mL)
 1,80 m em pés | 1,80 meters → feet
 5 pés e 3 polegadas em cm | 5 feet + 3 inches → centimeters
 80 metros quadrados em pés quadrados | 80 meters^2 → feet^2
 180 libras em quilos | 180 pounds → kilograms
+meio quilo em gramas | (1 ÷ 2) kilograms → grams
 100 dólares em reais | 100 USD → BRL
 R$ 1.500,00 em dólares | 1500,00 BRL → dólares (USD)
 2 mil reais em euros | 2000 BRL → EUR
@@ -15,7 +16,9 @@ um milhão e meio de reais em dólares | 1.500.000 BRL → dólares (USD)
 mil e quinhentos euros em reais | 1500 EUR → BRL
 50 centavos em dólares | 50 Brazilian centavos → dólares (USD)
 20 libras em euros | 20 GBP → EUR
+350 graus fahrenheit em celsius | 350 degrees Fahrenheit → degrees Celsius
 37 graus em fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+100 °F em °C | 100 degrees Fahrenheit → degrees Celsius
 20% de 500 | 20% × 500
 20% de desconto em 80 reais | 80 BRL − 20% × 80 BRL
 80 reais com 20% de desconto | 80 BRL − 20% × 80 BRL
@@ -76,3 +79,5 @@ desconto de 20% sobre 80 | 80 − 20% × 80
 5 mi reais | 5.000.000 BRL
 3 m por 4 m | 3 meters × 4 meters
 4 horas a 50 reais por hora | 4 hours × 50 BRL/hour
+3 kg por dia em gramas por hora | 3 kilograms/day → grams/hour
+60 Hz em milissegundos | 60 hertz → milliseconds

@@ -2,193 +2,156 @@ package net.akazakov.unitcast.converter
 
 import net.akazakov.unitcast.evaluator.Amount
 import net.akazakov.unitcast.parser.core.Fraction
-import net.akazakov.unitcast.parser.core.catalog.CatalogUnit
-import net.akazakov.unitcast.parser.core.tree.Target
-import net.akazakov.unitcast.parser.core.tree.UnitExpression
+import net.akazakov.unitcast.parser.core.Score
 import net.akazakov.unitcast.units.Conversion
 import net.akazakov.unitcast.units.Turning
 import net.akazakov.unitcast.units.UnitData
+import net.akazakov.unitcast.units.key
+import net.akazakov.unitcast.units.toDecimal
 import net.akazakov.unitcast.units.turning
+import net.akazakov.unitcast.units.usual
+import kotlin.math.ln
 
-/** Chooses the units for one [amount] of [size] base units, the result of the query of a [request]. */
+/** Enough digits of a number to say how well it reads. */
+private const val DIGITS = 9
+
+/** A [form] with the logarithm of its [own] score, and whether it [fits] the system of the amount. */
+private class Candidate(val form: Form, val fits: Boolean, private val own: Double) {
+    /** Whether its number only has a different decimal point from one that is already there. */
+    var isShifted: Boolean = false
+    val score: Double get() = if (isShifted) own + ln(Score.SHIFTED) else own
+}
+
+/**
+ * The forms for one [amount] of [size] base units, best first: everything that people use for this kind of thing, and
+ * what this user has used for it, by its [Score].
+ */
 internal class UnitChoice(
-    private val conversion: Conversion,
+    conversion: Conversion,
     private val amount: Amount,
-    private val size: Fraction,
+    size: Fraction,
     private val request: AnswerRequest,
 ) {
-    private val scores = Scores(request.favourites)
-    private val target = candidateOf(amount.target)
+    private val target = formOf(amount.target)
 
-    /** The unit in which the evaluator gives the amount: its family and system are those the user thinks in. */
-    private val reference = target ?: sourceOf(amount)
-    private val source = reference.takeIf { target == null }
-    private val family = Families.of(reference, amount.dimension)
-    private val columns = family?.columns?.map { Families.withLocal(it, request.local) }
-        ?: listOf(relativesOf(reference, request.local.map(UnitData::unit)))
-    private val isFixed = family?.isFixed ?: true
-    private val numbers = Numbers(conversion, amount, size, reference, family)
+    /** The unit in which the evaluator gives the amount. If a product has a name, such as Ah, only that is a unit. */
+    private val source: Form? = formOf(amount.source)?.let { unit -> nameOf(unit) ?: unit }
+    private val family = Families.of(source, amount.dimension)
+    private val uses = Uses(request.uses)
+    private val numbers = Numbers(conversion, amount, size, target ?: source)
 
-    /** Whether the user wants to know the result of a calculation, and not a unit for an amount. */
+    /** Whether nobody has written the amount down, because the query calculates it. */
     private val isCalculated = !amount.isWritten
 
     /**
-     * Whether it is unknown if the amount means turns. Five per second is 5 Hz, but not 5 rad/s, so it cannot be
-     * shown as revolutions.
+     * The units in which the query calculates, first that of the result, if its units are in the query, and then those
+     * of the amounts of the same kind that nothing is divided by. A unit of the same size is the same one: W·s is J.
      */
-    private val isGuess: (Candidate) -> Boolean = {
-        reference?.unit?.turning() == null && it.unit.turning() == Turning.Angle
+    private val calculated: List<Form> = if (isCalculated) {
+        val factors = request.written.flatMap { it.factors }
+        val divisors = factors.filter { it.exponent < 0 }.map { it.unit }.toSet()
+        val isWritten = factors.map { it.unit }.containsAll(formOf(amount.source)?.factorUnits.orEmpty())
+        val others = request.written.map { Form(it) }
+            .filter { unit -> unit.dimension == amount.dimension && unit.factorUnits.none { it in divisors } }
+        // Nobody has written the unit of a difference of dates or of an open angle, but it is not just any unit either.
+        (listOfNotNull(source.takeIf { isWritten }) + others + listOfNotNull(source)).distinctBy { it.key }
+    } else {
+        emptyList()
     }
 
-    /** The answer in several units, unless the query asks for a form. */
-    private val combined: CombinedChoice? =
-        if (target != null) {
-            null
-        } else {
-            CombinedChoice(
-                amount,
-                request,
-                scores,
-                conversion,
-                sizeFor = { size * conversion.turnFactor(reference?.unit, it) },
-                isOfKind = { Families.contains(family, it) && !isGuess(it) },
-            )
-        }
-
-    /** Only the unit that the query asks for, or else the most useful ones. */
+    /** Only the form that the query asks for, or else all of them, the best one first. */
     fun answers(): List<Answer> {
-        val units = target?.let(::listOf) ?: chosen()
-        val answers = units.mapNotNull(numbers::answerIn)
-        val main = answers.firstOrNull() ?: numbers.lastResort(source)
-        val all = listOf(Answer.Quantity(main.amount, main.unit, numbers.stepIn(main.unit))) + answers.drop(1)
-        val led = leading().map { it.key }
-        return combined?.placedAmong(all) { if (it.key in led) Double.MAX_VALUE else useOf(it) } ?: all
+        val forms = target?.let { sequenceOf(it) }
+            ?: ranked().filterNot(::isGuess).map { uses.withLengths(it, request.written) }
+        val answers = forms.mapNotNull(numbers::answerIn).filter { target != null || isNew(it) }.take(request.count)
+            .toList().ifEmpty { listOfNotNull(numbers.answerIn(source ?: Form(UnitData.baseUnits(amount.dimension)))) }
+        return listOf(numbers.asMain(answers.first())) + answers.drop(1)
     }
 
-    /** The most useful units, best first. */
-    private fun chosen(): List<Candidate> {
-        val listed = listed()
-        // There is no point in repeating a unit that the user has written, unless the number in it is new.
-        val all = (leading() + liked(listed) + listed + numbers.unreadable(columns.flatten()).filterNot(isGuess))
-            .filterNot { amount.isWritten && amount.parts.isEmpty() && it.key == source?.key }
-            .distinctBy { it.key }
-        return all.map { scores.withLengths(it, request.written) }
-    }
-
-    /**
-     * The units of the query that suit the result of a calculation, the one that the user uses most first. If there is
-     * no difference, the one that the evaluator suggests comes first.
-     */
-    private fun leading(): List<Candidate> {
-        if (!isCalculated) return emptyList()
-        // A rate between units of one kind, such as USD/EUR or h/week, says which of them the user wants.
-        val (rates, others) = request.written.map(::Candidate).partition { it.isRateOfOneKind() }
-        val converted = rates.flatMap { it.parts }.toSet() - source?.parts.orEmpty()
-        val open = others.filter { unit -> unit.parts.none { it in converted } }
-        val exchanged = source?.exchangedFor(open.flatMap { it.factorUnits }).orEmpty()
-        return (listOfNotNull(source) + open.filter { it.dimension == amount.dimension } + exchanged)
-            .filter { isGood(it) }.sortedByDescending { scores.of(it.parts) }
-    }
-
-    /**
-     * Other units that the user uses, best first. The family does not list every one, for example not every currency:
-     * a unit only has to be of its kind. A compound unit without a family has no usual alternatives, so its factors
-     * change one by one.
-     */
-    private fun liked(listed: List<Candidate>): List<Candidate> {
-        val exchanged = if (family == null) reference?.exchangedFor(scores.parts).orEmpty() else emptyList()
-        val fitting = scores.units.filter {
-            it.dimension == amount.dimension || it.dimension == amount.dimension.inverse()
+    private fun ranked(): Sequence<Form> {
+        val scored = when {
+            family != null -> placesIn(family, source).map { candidate(it, it.unit, source) }
+            source != null -> exchangedFor(source)
+            else -> emptyList()
         }
-        return (exchanged + fitting).filter { Families.contains(family, it) && isReadable(it) && isUseful(it) }
-            .filterNot(isGuess)
-            .plus(listed)
-            .filter { unit -> newPartsOf(unit).all(scores::isLiked) }
-            .sortedByDescending(::useOf)
+        val inOrder = scored.sortedWith(compareByDescending<Candidate> { it.score }.thenBy { !it.fits })
+        return inOrder(inOrder.distinctBy { it.form.key })
     }
 
-    /**
-     * How much the user uses a [unit]. A use of the set that is among the answers has counted for its units too, but
-     * here they compete with it: otherwise a unit would always be used more.
-     */
-    private fun useOf(unit: Candidate): Double = scores.of(newPartsOf(unit)) - (combined?.usesWith(unit) ?: 0.0)
-
-    /** What makes a [unit] different from the one of the query. The rest does not show what the user likes. */
-    private fun newPartsOf(unit: Candidate): Set<String> =
-        (unit.parts - reference?.parts.orEmpty()).ifEmpty { unit.parts }
-
-    /** All units with an acceptable number, best first. */
-    private fun listed(): List<Candidate> {
-        val acceptable = columnsInOrder().map { column -> column.filter { numbers.isAcceptable(it) && !isGuess(it) } }
-        return if (isFixed) {
-            woven(acceptable)
-        } else {
-            val (good, other) = acceptable.map { it.partition(numbers::readsWell) }.unzip()
-            woven(good) + woven(other)
+    /** The [candidates], best first. Each of them lowers the score of those that only move its decimal point. */
+    private fun inOrder(candidates: List<Candidate>): Sequence<Form> = sequence {
+        val open = candidates.toMutableList()
+        var known = source.takeIf { amount.isWritten && amount.parts.isEmpty() }
+        while (open.isNotEmpty()) {
+            known?.let { form -> open.filter { numbers.areShifted(form, it.form) }.forEach { it.isShifted = true } }
+            val best = open.maxBy { it.score }
+            open.remove(best)
+            known = best.form
+            yield(best.form)
         }
     }
 
-    /** A calculation stays in the system of its units. For an amount, the other system is more useful. */
-    private fun columnsInOrder(): List<List<Candidate>> {
-        val own = family?.columnOf(reference?.key) ?: -1
-        val order = when {
-            isCalculated && own >= 0 -> listOf(own) + (columns.indices - own)
-            own == 0 && columns.size > 1 -> listOf(1, 0) + columns.indices.drop(2)
-            else -> columns.indices.toList()
+    private fun placesIn(family: Family, old: Form?): List<Place> =
+        family.placesFor(old, uses.forms + calculated, request.local)
+
+    /**
+     * The [unit] itself, all with one of its factors exchanged for something that people use for the same, and those
+     * that this user has used.
+     */
+    private fun exchangedFor(unit: Form): List<Candidate> {
+        val exchanged = unit.unit.factors.flatMap { factor ->
+            val old = Form(factor.unit)
+            Families.of(old, old.dimension)?.let { placesIn(it, old) }.orEmpty()
+                .filter { it.unit.isSingle && it.unit.dimension == old.dimension && it.unit.key != old.key }
+                .map { candidate(it, unit.exchanged(factor, it.unit.unit.factors.single()), old) }
         }
-        return order.map(columns::get)
-    }
-
-    private fun isReadable(unit: Candidate): Boolean = family?.isReadable(unit) != false
-
-    /** Whether a [unit] of the query makes a good main answer. */
-    private fun isGood(unit: Candidate): Boolean = when {
-        isGuess(unit) || !isReadable(unit) -> false
-        isFixed -> unit === source || isUseful(unit)
-        else -> isSimple(unit.unit) && numbers.readsWell(unit)
+        // A unit of some family, such as Gy, is for what this family is about, and nothing here suggests that.
+        val used = uses.forms
+            .filter { !it.isSet && it.dimension == unit.dimension && Families.of(it, it.dimension) == null }
+            .map { candidate(Place(it, position = null), it, unit) }
+        return listOf(candidate(Place(unit, position = 0), unit, unit)) + exchanged + used
     }
 
     /**
-     * Whether the number is worth showing to a user who likes the [unit]. In a compound unit, a price may be small, but
-     * another unit of time or length has to make a good number.
+     * The [form] that has what is at this [place] instead of the [old] unit. Its score is a logarithm: the numbers
+     * of some amounts are so large that the score itself would be zero for all units.
      */
-    private fun isUseful(unit: Candidate): Boolean =
-        numbers.readsWell(unit) || (numbers.isAcceptable(unit) && (!isFixed || newPartsOf(unit).all(Families::isFixed)))
-}
-
-/** The first units of all columns, then the second ones and so on. */
-private fun woven(columns: List<List<Candidate>>): List<Candidate> =
-    (0 until columns.maxOf { it.size }).flatMap { row -> columns.mapNotNull { it.getOrNull(row) } }
-
-/** The unit that the evaluator suggests. If it is a product with a short name, such as A·h, only the name is a unit. */
-internal fun sourceOf(amount: Amount): Candidate? = candidateOf(amount.source)?.let { unit ->
-    Families.of(unit, amount.dimension)?.namedLike(unit) ?: unit
-}
-
-internal fun candidateOf(form: Target?): Candidate? = (form as? Target.Unit)?.let { Candidate(it.expression) }
-
-/** At most two factors, and none of them measures what another one measures too, as in kWh/day. */
-internal fun isSimple(unit: UnitExpression): Boolean {
-    val bases = unit.factors.flatMap { it.unit.dimension.exponents.keys }
-    return unit.factors.size <= 2 && bases.distinct() == bases
-}
-
-/** The same compound unit with the [local] ones, in the other system, and with the units that are always useful. */
-private fun relativesOf(unit: Candidate?, local: List<CatalogUnit>): List<Candidate> {
-    val factors = unit?.unit?.factors ?: return emptyList()
-    val swapped = factors.map { factor ->
-        Families.partnerOf(factor.unit.id)?.let { factor.copy(unit = UnitData.unit(it)) } ?: factor
+    private fun candidate(place: Place, form: Form, old: Form?): Candidate {
+        val fits = fits(place.unit, old)
+        val order = calculated.indexOfFirst { numbers.areSame(it, form) }.takeIf { it >= 0 }
+        val number = if (place.unit.hasFreeRatio) Fraction.One else numbers.firstIn(form) ?: Fraction.Zero
+        val hints = (if (order == null) 1.0 else Score.CALCULATED) *
+            (if (fits) 1.0 else Score.WRONG_SYSTEM)
+        val score = ln(Score.of(order ?: place.position, uses.of(place.unit)) * hints) +
+            Score.readability(number.toDecimal(DIGITS).toDouble())
+        return Candidate(form, fits, score)
     }
-    return unit.exchangedFor(local) + Candidate(UnitExpression(swapped)) + unit.exchangedFor(Families.fixed)
-}
 
-/** Whether two of the factors measure the same thing. */
-private fun Candidate.isRateOfOneKind(): Boolean = factorUnits.distinctBy { it.dimension }.size < factorUnits.size
-
-/** This unit with one of its factors exchanged for one of the [others] that measures the same thing. */
-private fun Candidate.exchangedFor(others: List<CatalogUnit>): List<Candidate> =
-    others.filter { it.id !in parts }.flatMap { other ->
-        unit.factors.filter { Families.areAlike(it.unit, other) }.map { old ->
-            Candidate(UnitExpression(unit.factors.map { if (it === old) it.copy(unit = other) else it }))
-        }
+    /** A result stays in the system of its [old] unit, and an amount is usually wanted in the other one. */
+    private fun fits(new: Form, old: Form?): Boolean {
+        val system = old?.let(Families::systemOf)
+        val other = Families.systemOf(new)
+        return system == null || (if (isCalculated) other == system else other != null && other != system)
     }
+
+    /**
+     * Whether it is unknown if the amount means turns. Five per second is 5 Hz, but not 5 rad/s, so it cannot be shown
+     * as revolutions.
+     */
+    private fun isGuess(form: Form): Boolean = source?.unit?.turning() == null && form.unit.turning() == Turning.Angle
+
+    /** There is no point repeating what the user has written, unless the number is new. */
+    private fun isNew(answer: Answer): Boolean = when (answer) {
+        is Answer.Combined ->
+            answer.parts.size > 1 &&
+                answer.parts.map { it.number to it.unit.key() } != amount.parts.map { it.number to it.unit.id }
+
+        is Answer.Quantity -> isCalculated || amount.parts.isNotEmpty() || answer.unit.usual().key() != source?.key
+
+        else -> true
+    }
+
+    /** The member of its family that is named after the product [unit], as Ah is after A·h. */
+    private fun nameOf(unit: Form): Form? =
+        Families.of(unit, amount.dimension)?.members?.find { it.isSingle && it.isNamedAfter(unit) }
+}

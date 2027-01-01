@@ -136,7 +136,9 @@ class YearsAndMonthsTest {
         val month = answer("100 days").answers.first { it.text.endsWith(" mo") }
 
         assertEquals("3.33 mo (30 days)", month.label)
-        assertTrue(answer("20 USD/mo").answers.all { it.label == it.text })
+        val prices = answer("20 USD/mo").answers.associate { it.text to it.label }
+        assertEquals("243.33 USD/yr (365 days)", prices["243.33 USD/yr"])
+        assertEquals("18.75 EUR/mo", prices["18.75 EUR/mo"])
     }
 
     private fun menusOf(query: String): List<List<String>> =

@@ -5,7 +5,7 @@ zamień 5 mil na kilometry | 5 miles → kilometers
 ile km to 5 mil | 5 miles → kilometers
 ile to 5 mil w km | 5 miles → kilometers
 ile kilometrów ma 5 mil | 5 miles → kilometers
-ile ml ma szklanka | 0,25 liters → milliliters
+ile ml ma szklanka | 0,25 liters → ml (mL)
 1,80 m w stopach | 1,80 meters → feet
 5 stóp 3 cale w cm | 5 feet + 3 inches → centimeters
 5 stóp i 3 cale w centymetrach | 5 feet + 3 inches → centimeters
@@ -14,6 +14,8 @@ ile ml ma szklanka | 0,25 liters → milliliters
 5 metrów sześciennych w litrach | 5 meters^3 → liters
 12 arów w m2 | 12 square decameters → meters^2
 180 funtów w kg | 180 pounds → kilograms
+pół kilo w gramach | (1 ÷ 2) kilograms → grams
+półtora kilograma w gramach | 1,5 kilograms → grams
 20 deko w gramach | 20 decagrams → grams
 2 tony w kg | 2 metric tons → kilograms
 5 kwintali w kg | 5 quintals → kilograms
@@ -34,6 +36,7 @@ sto dwadzieścia pięć kilometrów w milach | 125 kilometers → miles
 dwadzieścia euro w złotych | 20 EUR → PLN
 1 234,56 zł w euro | 1234,56 PLN → EUR
 37 stopni w fahrenheitach | 37 degrees Celsius → degrees Fahrenheit
+350 stopni Fahrenheita w Celsjusza | 350 degrees Fahrenheit → degrees Celsius
 180 °C w °F | 180 degrees Celsius → degrees Fahrenheit
 20% z 500 | 20% × 500
 20% od 500 | 20% × 500
@@ -80,7 +83,7 @@ dziesięć razy trzy plus dwa | 10 × 3 + 2
 pierwiastek z 16 | sqrt(16)
 pierwiastek sześcienny z 27 | cbrt(27)
 sinus 30 stopni | sin(30 degrees)
-3 łyżki w ml | 3 US tablespoons → milliliters
+3 łyżki w ml | 3 US tablespoons → ml (mL)
 4 na 5 metrów | 4 meters × 5 meters
 100 dolarów w złotówkach | 100 USD → PLN
 100 franków w złotych | 100 CHF → PLN
@@ -113,3 +116,5 @@ zniżka 20% z 80 | 80 − 20% × 80
 4 godziny po 30 zł za godzinę | 4 hours × 30 PLN/hour
 ile gramów w karacie | 1 carat → grams
 ile litrów w baryłce | 1 oil barrel → liters
+3 kg na dzień w gramach na godzinę | 3 kilograms/day → grams/hour
+60 Hz w ms | 60 hertz → ms (ms)

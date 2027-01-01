@@ -10,11 +10,12 @@ Rp500.000 ke USD | 500.000 IDR → USD
 berapa km dalam 5 mil | 5 miles → kilometers
 75 kg ke pon | 75 kilograms → pounds
 36,6 derajat celcius ke fahrenheit | 36,6 degrees Celsius → degrees Fahrenheit
+100 °F ke celcius | 100 degrees Fahrenheit → degrees Celsius
 2 ons ke gram | 2 hectograms → grams
 1 kg berapa ons | 1 kilogram → hectograms
 3 kuintal ke kg | 3 quintals → kilograms
-3 gelas ke ml | 0,75 liters → milliliters
-2 sdm ke ml | 2 US tablespoons → milliliters
+3 gelas ke ml | 0,75 liters → ml (mL)
+2 sdm ke ml | 2 US tablespoons → ml (mL)
 1 hektar berapa meter persegi | 1 hectare → meters^2
 100 m2 ke kaki persegi | 100 meters^2 → feet^2
 2 kubik berapa liter | 2 meters^3 → liters
@@ -42,7 +43,7 @@ dari jam 9 pagi sampai jam 5 sore | 17:00 − 9:00
 100 hari setelah 1 Januari 2026 | January 1, 2026 + 100 days
 2 jam 30 menit ke menit | 2 hours + 30 minutes → minutes
 dua setengah jam ke menit | 2,5 hours → minutes
-satu setengah juta rupiah ke dolar | 1.500.000 IDR → USD
+satu setengah juta rupiah ke dolar | 1.500.000 IDR → dolar (USD)
 seratus dua puluh lima kilometer ke mil | 125 kilometers → miles
 akar 16 | sqrt(16)
 akar kuadrat dari 144 | sqrt(144)
@@ -50,7 +51,7 @@ akar pangkat tiga dari 27 | cbrt(27)
 2 pangkat 10 | 2^10
 100 dibagi 4 | 100 ÷ 4
 100 PS ke kW | 100 metric horsepower → kilowatts
-1,4 miliar rupiah ke dolar | 1.400.000.000 IDR → USD
+1,4 miliar rupiah ke dolar | 1.400.000.000 IDR → dolar (USD)
 8 liter per 100 km | 8 liters/100 kilometers
 38 derajat | 38 degrees Celsius
 tiga perempat jam | (3 ÷ 4) hours

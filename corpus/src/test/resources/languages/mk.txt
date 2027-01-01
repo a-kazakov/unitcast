@@ -8,6 +8,7 @@
 6 стапки 2 инчи во см | 6 feet + 2 inches → centimeters
 6 стапки и 2 инчи во сантиметри | 6 feet + 2 inches → centimeters
 250 грама во унци | 250 grams → ounces
+половина кило во грама | (1 ÷ 2) kilograms → grams
 литар и половина во мл | 1 liter + 0,5 liters → milliliters
 2 чаши во мл | 2 US cups → milliliters
 3 супени лажици во мл | 3 US tablespoons → milliliters
@@ -17,6 +18,8 @@
 5 декари во квадратни метри | 5 decares → meters^2
 5 кубни метри во литри | 5 meters^3 → liters
 37 степени во фаренхајти | 37 degrees Celsius → degrees Fahrenheit
+37 степени целзиусови во фаренхајт | 37 degrees Celsius → degrees Fahrenheit
+100 фаренхајти во целзиусови | 100 degrees Fahrenheit → degrees Celsius
 180 °C во °F | 180 degrees Celsius → degrees Fahrenheit
 100 долари во евра | 100 USD → EUR
 100 евра во денари | 100 EUR → MKD
@@ -43,6 +46,7 @@
 60 денари килото | 60 MKD/kilogram
 100 евра за 3 часа | 100 EUR ÷ 3 hours
 6 литри на 100 км | 6 liters/100 kilometers
+30000 денари месечно во евра | 30.000 MKD/30 days → EUR/30 days
 15:00 по токиско време | December 31, 2026, 15:00 Tokyo
 15:00 скопско време во Њујорк | December 30, 2026, 15:00 Skopje → New York
 колку е часот сега во Сиднеј | December 30, 2026, 19:00 Luxembourg → Sydney

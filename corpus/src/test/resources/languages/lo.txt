@@ -19,10 +19,11 @@
 3 ຂີດເທົ່າກັບຈັກກຣາມ | 3 hectograms → grams
 1 ໂຕນເທົ່າກັບຈັກກິໂລ | 1 metric ton → kilograms
 37 ອົງສາເຊເປັນຟາເຣນຮາຍ | 37 degrees Celsius → degrees Fahrenheit
+100 ຟາເຣນຮາຍເປັນເຊວຊຽສ | 100 degrees Fahrenheit → degrees Celsius
 38 ອົງສາ | 38 degrees Celsius
 20°C ເປັນຟາເຣນຮາຍ | 20 degrees Celsius → degrees Fahrenheit
 2 ລິດເທົ່າກັບຈັກມິນລີລິດ | 2 liters → milliliters
-3 ບ່ວງແກງເປັນ ml | 3 US tablespoons → milliliters
+3 ບ່ວງແກງເປັນ ml | 3 US tablespoons → ml (mL)
 3 ໄຮ່ເທົ່າກັບຈັກຕາແມັດ | 3 rai → meters^2
 2 ເຮັກຕາເປັນຕາແມັດ | 2 hectares → meters^2
 800 ຕາແມັດເປັນໄຮ່ | 800 meters^2 → rai
@@ -66,6 +67,7 @@
 5 ບວກ 7 ລົບ 2 | 5 + 7 − 2
 2 ຊົ່ວໂມງເຄິ່ງເປັນນາທີ | 2 hours + 0,5 hours → minutes
 ເຄິ່ງຊົ່ວໂມງ | (1 ÷ 2) hours
+ເຄິ່ງກິໂລເທົ່າກັບຈັກກຣາມ | (1 ÷ 2) kilograms → grams
 ໜຶ່ງຮ້ອຍຊາວຫ້າກິໂລແມັດເປັນໄມ | 125 kilometers → miles
 ໒໕ ກິໂລແມັດເປັນໄມ | 25 kilometers → miles
 100 ແຮງມ້າເປັນກິໂລວັດ | 100 metric horsepower → kilowatts

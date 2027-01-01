@@ -9,7 +9,9 @@
 ১ ইঞ্চি কিমান ছেণ্টিমিটাৰ | 1 inch → centimeters
 ৫ ফুট ৭ ইঞ্চি ছেণ্টিমিটাৰত | 5 feet + 7 inches → centimeters
 ৭০ কেজি কিমান পাউণ্ড | 70 kilograms → pounds
+আঢ়ৈ কেজি কিমান গ্ৰাম | 2.5 kilograms → grams
 ২ টন কিমান কেজি | 2 metric tons → kilograms
+১০২ ডিগ্ৰী ফাৰেনহাইট চেলচিয়াছলৈ | 102 degrees Fahrenheit → degrees Celsius
 ৩৮°C ফাৰেনহাইটলৈ | 38 degrees Celsius → degrees Fahrenheit
 ৩৭ ডিগ্ৰী কিমান ফাৰেনহাইট | 37 degrees Celsius → degrees Fahrenheit
 ১ বিঘাত কিমান বৰ্গফুট | 1 Bengali bigha → feet^2

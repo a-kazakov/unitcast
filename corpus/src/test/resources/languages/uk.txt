@@ -8,7 +8,9 @@
 180 фунтів у кг | 180 pounds → kilograms
 5 футів 11 дюймів у см | 5 feet + 11 inches → centimeters
 36,6 градусів у фаренгейтах | 36,6 degrees Celsius → degrees Fahrenheit
-3 склянки в мл | 0,75 liters → milliliters
+350°F в цельсіях | 350 degrees Fahrenheit → degrees Celsius
+100 за Фаренгейтом у Цельсіях | 100 degrees Fahrenheit → degrees Celsius
+3 склянки в мл | 0,75 liters → мл (mL)
 20 соток у квадратних метрах | 20 square decameters → meters^2
 2 га в сотках | 2 hectares → square decameters
 20% від 500 | 20% × 500
@@ -17,6 +19,7 @@
 500 мінус 20% | 500 − 20% × 500
 60 км/год у м/с | 60 kilometers/hour → meters/second
 60 км на годину | 60 kilometers/hour
+150 грн за кг в доларах | 150 UAH/kilogram → USD/kilogram
 15:00 за Токіо | December 31, 2026, 15:00 Tokyo
 завтра о 15:00 за Києвом | December 31, 2026, 15:00 Kyiv
 18:00 за київським часом у Лондоні | December 30, 2026, 18:00 Kyiv → London, United Kingdom
@@ -50,13 +53,15 @@
 60 кв м у кв футах | 60 meters^2 → feet^2
 50 тис грн в євро | 50 000 UAH → EUR
 100 злотих у гривнях | 100 PLN → UAH
+120 мм рт ст в кПа | 120 millimeters-mercury → kilopascals
 2 роки і 3 місяці в днях | 2 × 365 days + 3 × 30 days → days
 10:00 за часом Варшави | December 30, 2026, 10:00 Warsaw
 9:00 за нью-йоркським часом у Києві | December 30, 2026, 9:00 New York → Kyiv
 800 грн зі знижкою 20% | 800 UAH − 20% × 800 UAH
 три тисячі п'ятсот гривень у злотих | 3500 UAH → PLN
-півлітра в мл | 0,5 liters → milliliters
+півлітра в мл | 0,5 liters → мл (mL)
 45 грн/л | 45 UAH/liter
+25 тис. грн на місяць у доларах | 25 000 UAH/30 days → USD/30 days
 38 °C у фаренгейтах | 38 degrees Celsius → degrees Fahrenheit
 сьома вечора | December 30, 2026, 19:00 Luxembourg
 опівдні за Києвом | December 30, 2026, 12:00 Kyiv
@@ -87,3 +92,5 @@
 котра година у Новому Орлеані | December 30, 2026, 19:00 Luxembourg → New Orleans
 скільки грамів у караті | 1 carat → grams
 скільки літрів у барелі | 1 oil barrel → liters
+3 кг на день у грамах на годину | 3 kilograms/day → grams/hour
+60 Гц у мілісекундах | 60 hertz → milliseconds

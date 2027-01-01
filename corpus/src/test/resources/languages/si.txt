@@ -17,6 +17,8 @@
 රාත්තල් 150 කිලෝග්‍රෑම් වලින් | 150 pounds → kilograms
 ග්‍රෑම් 500 අවුන්ස වලින් | 500 grams → ounces
 සෙල්සියස් අංශක 37 ෆැරන්හයිට් වලින් | 37 degrees Celsius → degrees Fahrenheit
+ෆැරන්හයිට් 100 සෙල්සියස් වලට | 100 degrees Fahrenheit → degrees Celsius
+37°C ෆැරන්හයිට් වලින් | 37 degrees Celsius → degrees Fahrenheit
 500න් 20% | 20% × 500
 රුපියල් 2000න් 15%ක් | 15% × 2000 LKR
 රුපියල් 2000ට 20% වට්ටමක් | 2000 LKR − 20% × 2000 LKR
@@ -49,6 +51,7 @@
 රුපියල් මිලියන 2 යුරෝ වලින් | 2,000,000 LKR → EUR
 අංශක 38 ෆැරන්හයිට් වලින් | 38 degrees Celsius → degrees Fahrenheit
 ලබන සිකුරාදා උදේ 10ට | January 8, 2027, 10:00 Luxembourg
+කිලෝ 2 හමාරක් ග්‍රෑම් වලින් | 2.5 kilograms → grams
 උදේ 9 සිට සවස 5 දක්වා | 17:00 − 9:00
 ජනවාරි 1 සිට දින 3 කට පසු | January 1, 2027 + 3 days
 80ට 20% වට්ටමක් | 80 − 20% × 80

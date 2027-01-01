@@ -56,3 +56,5 @@
 10 ر.س | 10 SAR
 10 متر مربع إلى ft² | 10 meters^2 → feet^2
 6 دونمات في م² | 6 dunams → meters^2
+3 كغ في اليوم بالغرام في الساعة | 3 kilograms/day → grams/hour
+60 Hz في ms | 60 hertz → ms (ms)

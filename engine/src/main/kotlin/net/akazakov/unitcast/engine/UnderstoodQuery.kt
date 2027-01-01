@@ -12,7 +12,6 @@ import net.akazakov.unitcast.parser.core.ParseResult
 import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.Span
 import net.akazakov.unitcast.parser.core.catalog.Reading
-import net.akazakov.unitcast.parser.core.catalog.UnitCatalog
 import net.akazakov.unitcast.parser.core.catalog.UnitReading
 import net.akazakov.unitcast.parser.core.catalog.WordReading
 import net.akazakov.unitcast.parser.core.catalog.ZoneReading
@@ -36,7 +35,6 @@ internal class UnderstoodQuery(
     private val printer: ParsedLinePrinter,
     private val language: LanguageSet,
     private val unitText: UnitText,
-    private val catalog: UnitCatalog,
     clear: ClearNames,
     /** What a text means if this user types it, or `null` if it has no meaning. */
     private val meaningOf: (String) -> Node?,
@@ -97,15 +95,9 @@ internal class UnderstoodQuery(
         return other?.takeIf { it.value.hasSameMeaningAs(tree.value) }
     }
 
-    /**
-     * The meanings that a [word] of the target has as an answer, the one that the query has now first. Those in another
-     * case than the word's are not among them, unless there are no others: `ms` are milliseconds.
-     */
-    private fun choicesOf(word: AmbiguousWord): List<ReadingChoice> {
-        val written = catalog.readingsOf(targetNames.textOf(word))
-        val likely = word.options.filter { it !is UnitReading || it in written || written.isEmpty() }
-        return (listOf(word.selected) + likely).distinct().map { ReadingChoice(word.span, it) }
-    }
+    /** The meanings that a [word] of the target has as an answer, the one that the query has now first. */
+    private fun choicesOf(word: AmbiguousWord): List<ReadingChoice> =
+        (listOf(word.selected) + word.options).distinct().map { ReadingChoice(word.span, it) }
 
     val evaluation: Evaluation = evaluator.evaluate(parsed.tree)
 
@@ -224,7 +216,7 @@ internal class UnderstoodQuery(
         val now = request.now.truncatedTo(ChronoUnit.SECONDS)
         // One more, because one of them may be left out.
         val local = options.local.filterTo(HashSet()) { unitOf(it) != null }
-        val wanted = AnswerRequest(options.answers + 1, favourites, units, now, here, request.locale.region, local)
+        val wanted = AnswerRequest(options.answers + 1, favourites, units, now, here, local)
         val long = LongNumbers(tree, request.rates, here)
         val exact = ExactAnswers(tree, Conversion(request.rates))
         val text = AnswerText(

@@ -10,6 +10,8 @@
 50 долларда канча сом бар | 50 USD → KGS
 эки миң беш жүз сом канча рубль | 2500 KGS → RUB
 2 млн сом канча доллар | 2 000 000 KGS → USD
+350°F Цельсий менен | 350 degrees Fahrenheit → degrees Celsius
+100 Фаренгейт канча Цельсий | 100 degrees Fahrenheit → degrees Celsius
 38 градус канча Фаренгейт | 38 degrees Celsius → degrees Fahrenheit
 2 стакан канча мл | 0,5 liters → milliliters
 60 чарчы метр канча чарчы фут | 60 meters^2 → feet^2
@@ -47,6 +49,7 @@
 эки жарым саат канча мүнөт | 2,5 hours → minutes
 бир жарым саат канча мүнөт | 1,5 hours → minutes
 жарым саат канча секунд | (1 ÷ 2) hours → seconds
+жарым кило канча грамм | (1 ÷ 2) kilograms → grams
 12 көбөйтүү 8 | 12 × 8
 100 бөлүү 4 | 100 ÷ 4
 16нын квадраттык тамыры | sqrt(16)

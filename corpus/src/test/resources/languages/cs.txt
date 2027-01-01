@@ -17,14 +17,16 @@ převeď 5 mil na kilometry | 5 miles → kilometers
 2 hektary v m2 | 2 hectares → meters^2
 180 liber v kg | 180 pounds → kilograms
 180 liber na kila | 180 pounds → kilograms
+půl kila v gramech | (1 ÷ 2) kilograms → grams
+půl kilogramu v gramech | (1 ÷ 2) kilograms → grams
 20 deka v gramech | 20 decagrams → grams
 2 tuny v kg | 2 metric tons → kilograms
 5 metráků v kg | 5 quintals → kilograms
 250 gramů v uncích | 250 grams → ounces
 dvě stě padesát gramů v uncích | 250 grams → ounces
-2 deci v ml | 2 deciliters → milliliters
-3 lžíce v ml | 3 US tablespoons → milliliters
-1 hrnek v ml | 0,25 liters → milliliters
+2 deci v ml | 2 deciliters → ml (mL)
+3 lžíce v ml | 3 US tablespoons → ml (mL)
+1 hrnek v ml | 0,25 liters → ml (mL)
 100 eur v korunách | 100 EUR → CZK
 100 euro v Kč | 100 EUR → CZK
 100 eur na koruny | 100 EUR → koruny (CZK)
@@ -46,6 +48,7 @@ pětadvacet eur v korunách | 25 EUR → CZK
 50 centů v korunách | 50 euro cents → CZK
 100 korun v zlotých | 100 CZK → PLN
 37 stupňů ve Fahrenheitech | 37 degrees Celsius → degrees Fahrenheit
+350 stupňů Fahrenheita na Celsia | 350 degrees Fahrenheit → degrees Celsius
 180 °C na °F | 180 degrees Celsius → degrees Fahrenheit
 20 % z 500 | 20% × 500
 20% z 500 | 20% × 500
@@ -59,6 +62,7 @@ pětadvacet eur v korunách | 25 EUR → CZK
 1000 Kč + 21 % | 1000 CZK + 21% × 1000 CZK
 130 km/h v m/s | 130 kilometers/hour → meters/second
 35 Kč za kilo | 35 CZK/kilogram
+40 000 Kč za měsíc v eurech za rok | 40 000 CZK/30 days → EUR/365 days (EUR/yr)
 240 km rychlostí 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 koní v kW | 100 metric horsepower → kilowatts
 2,5 hodiny v minutách | 2,5 hours → minutes
@@ -111,7 +115,7 @@ za čtvrt hodiny | December 30, 2026, 19:00 Luxembourg + (1 ÷ 4) hours
 12,5 % z 1 200 Kč | 12,5% × 1200 CZK
 kolik gramů má libra | 1 pound → grams
 kolik gramů je libra | 1 pound → grams
-kolik ml má hrnek | 0,25 liters → milliliters
+kolik ml má hrnek | 0,25 liters → ml (mL)
 2 čtvereční metry | 2 meters^2
 kolik metrů je míle | 1 mile → meters
 35 Kč kilo | 35 CZK/kilogram
@@ -147,3 +151,5 @@ sleva 20% na 80 | 80 − 20% × 80
 kolik je teď hodin v Karlových Varech | December 30, 2026, 19:00 Luxembourg → Karlovy Vary
 kolik gramů je v karátu | 1 carat → grams
 kolik litrů je v barelu | 1 oil barrel → liters
+3 kg za den v gramech za hodinu | 3 kilograms/day → grams/hour
+60 Hz v ms | 60 hertz → ms (ms)

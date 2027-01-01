@@ -6,8 +6,10 @@
 1 ઇંચમાં કેટલા સેમી | 1 inch → centimeters
 5 ફૂટ 7 ઇંચ સેન્ટિમીટરમાં | 5 feet + 7 inches → centimeters
 70 કિલો એટલે કેટલા પાઉન્ડ | 70 kilograms → pounds
+અઢી કિલો ગ્રામમાં | 2.5 kilograms → grams
 પાંચ હજાર રૂપિયા યુરોમાં | 5000 INR → EUR
 10 લાખ રૂપિયાના કેટલા ડોલર | 1,000,000 INR → ડોલર (USD)
+102 ડિગ્રી ફેરનહીટ સેલ્સિયસમાં | 102 degrees Fahrenheit → degrees Celsius
 38°C ફેરનહીટમાં | 38 degrees Celsius → degrees Fahrenheit
 1200 ચોરસ ફૂટ ચોરસ મીટરમાં | 1200 feet^2 → meters^2
 2 એકર કેટલા ચોરસ ફૂટ થાય | 2 acres → feet^2

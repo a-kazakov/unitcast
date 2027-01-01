@@ -12,6 +12,7 @@
 1000 ብር ወደ ዩሮ | 1000 ETB → EUR
 አምስት ሺህ ብር በዶላር | 5000 ETB → ዶላር (USD)
 37 ዲግሪ ሴንቲግሬድ ወደ ፋራናይት | 37 degrees Celsius → degrees Fahrenheit
+100 °F ወደ ሴልሺየስ | 100 degrees Fahrenheit → degrees Celsius
 20 ሊትር ወደ ጋሎን | 20 liters → US gallons
 3 ኩባያ ስንት ሚሊ ሊትር ነው | 3 US cups → milliliters
 2 የሾርባ ማንኪያ ወደ ሚሊ ሊትር | 2 US tablespoons → milliliters

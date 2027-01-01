@@ -2,7 +2,6 @@ package net.akazakov.unitcast.calculation
 
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.ui.calculated
-import net.akazakov.unitcast.ui.usesOf
 import net.akazakov.unitcast.units.ExchangeRates
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -35,9 +34,10 @@ class LocalCurrencyTest {
     }
 
     @Test
-    fun `the first use of another currency is worth more`() {
-        assertEquals(listOf("JPY", "KRW"), answersTo("100 usd", phone("KR"), usesOf("JPY")).take(2))
-        assertEquals(listOf("JPY", "INR"), buttons(phone("IN"), usesOf("JPY")).take(2))
+    fun `a few uses of another currency are worth more than the country`() {
+        val yen = mapOf("JPY" to 3.0)
+        assertEquals(listOf("JPY", "KRW"), answersTo("100 usd", phone("KR"), yen).take(2))
+        assertEquals(listOf("JPY", "INR"), buttons(phone("IN"), yen).take(2))
     }
 
     @Test

@@ -16,7 +16,10 @@
 ۱۰۰ درهم به ریال | 100 AED → ریال (IRR)
 صد دلار به افغانی | 100 USD → AFN
 ۳۷ درجه سانتیگراد به فارنهایت | 37 degrees Celsius → degrees Fahrenheit
+۳۷ درجه سانتی‌گراد به فارنهایت | 37 degrees Celsius → degrees Fahrenheit
+۱۰۰ درجه فارنهایت به سانتی‌گراد | 100 degrees Fahrenheit → degrees Celsius
 ۲۵ درجه به فارنهایت | 25 degrees Celsius → degrees Fahrenheit
+۳۵۰°F به سلسیوس | 350 degrees Fahrenheit → degrees Celsius
 ۸۰ متر مربع به فوت مربع | 80 meters^2 → feet^2
 ۳ لیوان چند میلی لیتر | 0.6 liters → milliliters
 ۱.۵ لیتر به سی‌سی | 1.5 liters → milliliters

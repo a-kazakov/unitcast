@@ -28,7 +28,7 @@ public class Converter(rates: ExchangeRates) {
 
     private fun answersTo(amount: Amount, request: AnswerRequest): List<Answer> =
         amount.value.realOrNull()?.let { answersTo(amount, it, request) }
-            ?: unusualAnswers(amount, request.favourites, conversion)
+            ?: unusualAnswers(amount, request.uses, conversion)
 
     private fun answersTo(amount: Amount, value: Fraction, request: AnswerRequest): List<Answer> =
         when (val form = amount.target ?: amount.source) {

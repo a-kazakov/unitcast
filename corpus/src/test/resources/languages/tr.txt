@@ -20,7 +20,7 @@ beş bin lira kaç dolar | 5000 TRY → USD
 180 libre kaç kilo | 180 pounds → kilograms
 500'ün yüzde 20'si | 20% × 500
 yarım saat kaç dakika | (1 ÷ 2) hours → minutes
-2,5 litre kaç ml | 2,5 liters → milliliters
+2,5 litre kaç ml | 2,5 liters → ml (mL)
 100 bölü 4 | 100 ÷ 4
 250 gram kaç ons | 250 grams → ounces
 gelecek pazartesi | January 4, 2027
@@ -64,3 +64,4 @@ saat 9-17 kaç saat | 17:00 − 9:00 → hours
 10 metrekare kaç ft² | 10 meters^2 → feet^2
 1 hektar kaç dönüm | 1 hectare → dunams
 6 dönüm kaç metrekare | 6 dunams → meters^2
+60 Hz kaç milisaniye | 60 hertz → milliseconds

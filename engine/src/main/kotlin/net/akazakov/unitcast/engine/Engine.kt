@@ -138,7 +138,7 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
     }
 
     private fun understood(parsed: ParseResult.Success, request: Request) =
-        UnderstoodQuery(parsed, request, printer, language, unitText, catalog, clearNames) {
+        UnderstoodQuery(parsed, request, printer, language, unitText, clearNames) {
             treeOf(it, request, choices = false)
         }
 

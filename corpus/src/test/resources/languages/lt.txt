@@ -9,14 +9,18 @@ paversk 5 mylias į kilometrus | 5 miles → kilometers
 5 pėdos 3 coliai į cm | 5 feet + 3 inches → centimeters
 27 coliai centimetrais | 27 inches → centimeters
 180 svarų į kg | 180 pounds → kilograms
+pusė kilogramo gramais | (1 ÷ 2) kilograms → grams
+pusantro kilogramo gramais | 1,5 kilograms → grams
 20 dag į g | 20 decagrams → grams
 2 tonos kilogramais | 2 metric tons → kilograms
-3 šaukštai ml | 3 US tablespoons → milliliters
+3 šaukštai ml | 3 US tablespoons → ml (mL)
 5 kubai litrais | 5 meters^3 → liters
 80 kvadratinių metrų į kvadratines pėdas | 80 meters^2 → feet^2
 80 kv. m į kv. pėdas | 80 meters^2 → feet^2
 12 arų į m2 | 12 square decameters → meters^2
 3 hektarai į m2 | 3 hectares → meters^2
+350 laipsnių Farenheito į Celsijų | 350 degrees Fahrenheit → degrees Celsius
+350 F į C | 350 degrees Fahrenheit → degrees Celsius
 37 laipsniai Farenheitais | 37 degrees Celsius → degrees Fahrenheit
 180 °C į °F | 180 degrees Celsius → degrees Fahrenheit
 100 dolerių į eurus | 100 USD → EUR

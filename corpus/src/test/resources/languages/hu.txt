@@ -11,14 +11,16 @@ hány kilométer az 5 mérföld | 5 miles → kilometers
 2 hektár négyzetméterben | 2 hectares → meters^2
 180 font kg-ban | 180 pounds → kilograms
 180 font kilóban | 180 pounds → kilograms
+fél kiló grammban | (1 ÷ 2) kilograms → grams
+másfél kiló grammban | 1,5 kilograms → grams
 20 deka grammban | 20 decagrams → grams
 2 tonna kg-ban | 2 metric tons → kilograms
 5 mázsa kg-ban | 5 quintals → kilograms
 250 gramm unciában | 250 grams → ounces
 kétszázötven gramm unciában | 250 grams → ounces
-2 deci ml-ben | 2 deciliters → milliliters
-3 evőkanál ml-ben | 3 US tablespoons → milliliters
-egy csésze ml-ben | 1 US cup → milliliters
+2 deci ml-ben | 2 deciliters → ml (mL)
+3 evőkanál ml-ben | 3 US tablespoons → ml (mL)
+egy csésze ml-ben | 1 US cup → ml (mL)
 100 euró forintban | 100 EUR → forint (HUF)
 100 euró hány forint | 100 EUR → forint (HUF)
 mennyi 100 euró forintban | 100 EUR → forint (HUF)
@@ -40,7 +42,9 @@ másfél millió forint euróban | 1 500 000 HUF → EUR
 50 cent forintban | 50 euro cents → forint (HUF)
 20 angol font forintban | 20 GBP → forint (HUF)
 37 fok fahrenheitben | 37 degrees Celsius → degrees Fahrenheit
+350 Fahrenheit Celsiusban | 350 degrees Fahrenheit → degrees Celsius
 180 °C °F-ben | 180 degrees Celsius → degrees Fahrenheit
+100 °F Celsiusban | 100 degrees Fahrenheit → degrees Celsius
 500-nak a 20%-a | 20% × 500
 500 Ft-nak a 20%-a | 20% × 500 HUF
 500-nak a 20 százaléka | 20% × 500

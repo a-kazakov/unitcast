@@ -11,7 +11,9 @@
 хоёр мянга таван зуун төгрөг хэдэн юань вэ | 2500 MNT → CNY
 2 сая төгрөг хэдэн доллар | 2,000,000 MNT → доллар (USD)
 -20 хэм хэдэн Фаренгейт | −20 degrees Celsius → degrees Fahrenheit
-2 аяга хэдэн мл | 2 US cups → milliliters
+350°F Цельсээр | 350 degrees Fahrenheit → degrees Celsius
+100 Фаренгейт хэдэн Цельс вэ | 100 degrees Fahrenheit → degrees Celsius
+2 аяга хэдэн мл | 2 US cups → мл (mL)
 60 ам метр хэдэн квадрат фут вэ | 60 meters^2 → feet^2
 2 гектар хэдэн ам метр | 2 hectares → meters^2
 5 шоо метр хэдэн литр вэ | 5 meters^3 → liters
@@ -45,6 +47,7 @@
 өнөөдөр нэмэх 45 хоног | December 30, 2026 + 45 days
 хоёр хагас цаг хэдэн минут вэ | 2.5 hours → minutes
 хагас цаг хэдэн секунд вэ | (1 ÷ 2) hours → seconds
+хагас кило хэдэн грамм | (1 ÷ 2) kilograms → grams
 12 үржих 8 | 12 × 8
 100 хуваах 4 | 100 ÷ 4
 5 нэмэх 3 | 5 + 3

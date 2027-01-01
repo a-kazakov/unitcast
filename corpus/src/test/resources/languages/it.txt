@@ -9,10 +9,12 @@ a quanti km equivalgono 5 miglia | 5 miles → kilometers
 5 metri cubi in litri | 5 meters^3 → liters
 180 libbre in chili | 180 pounds → kilograms
 3 etti in grammi | 3 hectograms → grams
+mezzo chilo in grammi | (1 ÷ 2) kilograms → grams
 2 quintali in kg | 2 quintals → kilograms
 2 tonnellate in kg | 2 metric tons → kilograms
-2 cucchiai in ml | 2 US tablespoons → milliliters
+2 cucchiai in ml | 2 US tablespoons → ml (mL)
 37 gradi in fahrenheit | 37 degrees Celsius → degrees Fahrenheit
+350 gradi fahrenheit in celsius | 350 degrees Fahrenheit → degrees Celsius
 180 °C in °F | 180 degrees Celsius → degrees Fahrenheit
 100 dollari in euro | 100 USD → EUR
 100 euro in sterline | 100 EUR → sterline (GBP)
@@ -30,6 +32,7 @@ il 15% su 200 | 15% × 200
 80 euro scontato del 20% | 80 EUR − 20% × 80 EUR
 80 € + 22% | 80 EUR + 22% × 80 EUR
 100 km all'ora in m/s | 100 kilometers/hour → meters/second
+1,50 € l'etto in euro al kg | 1,50 EUR/hectogram → EUR/kilogram
 240 km a 80 km/h | 240 kilometers ÷ 80 kilometers/hour
 100 cavalli in kW | 100 metric horsepower → kilowatts
 2 ore e mezza in minuti | 2 hours + 0,5 hours → minutes
@@ -75,3 +78,5 @@ sconto del 20% su 80 | 80 − 20% × 80
 5 mln euro | 5.000.000 EUR
 3 m per 4 m | 3 meters × 4 meters
 4 ore a 20 euro all'ora | 4 hours × 20 EUR/hour
+3 kg al giorno in grammi all'ora | 3 kilograms/day → grams/hour
+60 Hz in millisecondi | 60 hertz → milliseconds

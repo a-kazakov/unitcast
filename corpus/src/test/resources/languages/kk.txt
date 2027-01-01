@@ -9,8 +9,10 @@
 50 долларда қанша теңге бар | 50 USD → KZT
 екі мың бес жүз теңге неше рубль | 2500 KZT → RUB
 2 млн теңге неше доллар | 2 000 000 KZT → USD
+350°F Цельсиймен | 350 degrees Fahrenheit → degrees Celsius
+100 Фаренгейт неше Цельсий | 100 degrees Fahrenheit → degrees Celsius
 38 градус неше Фаренгейт | 38 degrees Celsius → degrees Fahrenheit
-2 стақан неше мл | 0,5 liters → milliliters
+2 стақан неше мл | 0,5 liters → мл (mL)
 60 шаршы метр неше шаршы фут | 60 meters^2 → feet^2
 10 сотық неше шаршы метр | 10 square decameters → meters^2
 5 текше метр неше литр | 5 meters^3 → liters

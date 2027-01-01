@@ -6,10 +6,11 @@ hversu margir kílómetrar eru í 5 mílum | 5 miles → kilometers
 180 pund í kíló | 180 pounds → kilograms
 70 kg í pundum | 70 kilograms → pounds
 hvað er 1 únsa mörg grömm | 1 ounce → grams
-2,5 lítrar í ml | 2,5 liters → milliliters
-3 bollar í ml | 3 US cups → milliliters
+2,5 lítrar í ml | 2,5 liters → ml (mL)
+3 bollar í ml | 3 US cups → ml (mL)
 30 fermetrar í ferfet | 30 meters^2 → feet^2
 3 rúmmetrar í lítrum | 3 meters^3 → liters
+100 gráður á fahrenheit í celsíus | 100 degrees Fahrenheit → degrees Celsius
 -10 gráður í fahrenheit | −10 degrees Celsius → degrees Fahrenheit
 36,6 °C í °F | 36,6 degrees Celsius → degrees Fahrenheit
 20 dollarar í krónum | 20 USD → ISK

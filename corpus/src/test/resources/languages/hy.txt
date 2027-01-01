@@ -3,12 +3,13 @@
 5 մղոն քանի՞ կմ է | 5 miles → kilometers
 10 դյույմը սանտիմետրով | 10 inches → centimeters
 180 ֆունտը քանի կիլոգրամ է | 180 pounds → kilograms
-2,5 լիտրը քանի մլ է | 2,5 liters → milliliters
-3 բաժակը քանի մլ է | 3 US cups → milliliters
+2,5 լիտրը քանի մլ է | 2,5 liters → մլ (mL)
+3 բաժակը քանի մլ է | 3 US cups → մլ (mL)
 600 քմ քանի հեկտար է | 600 meters^2 → hectares
 30 քառակուսի մետրը քանի քառակուսի ֆուտ է | 30 meters^2 → feet^2
 3 խորանարդ մետրը քանի լիտր է | 3 meters^3 → liters
 36,6 աստիճանը քանի Ֆարենհայթ է | 36,6 degrees Celsius → degrees Fahrenheit
+100 °F Ցելսիուսով | 100 degrees Fahrenheit → degrees Celsius
 20 դոլարը քանի դրամ է | 20 USD → AMD
 100 եվրոն դրամով | 100 EUR → AMD
 1000 ռուբլին քանի դրամ է | 1000 RUB → AMD
