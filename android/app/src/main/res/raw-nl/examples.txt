@@ -5,15 +5,12 @@ target: {a} in {b}
 1 37 graden in fahrenheit
 1 350 graden fahrenheit in celsius
 1 5 mijl in km
-1 1,80 m in voet
+1 1.80 m in voet
 1 80 m2 in vierkante voet
 1 5 kuub in liter
-1 180 pond in kg
 1 2 ons in gram
 1 anderhalve kilo in gram
-1 2 ton in kg
 1 100 pk in kW
-1 hoeveel gram in een pond
 1 hoeveel cm is een inch
 1 hoeveel gram is een kilo
 2 20% korting op 80 euro

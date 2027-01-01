@@ -36,7 +36,6 @@ target: {a} in {b}
 4 time in Kathmandu
 4 9 am Mumbai in Toronto
 4 8 pm Buenos Aires
-4 noon in Auckland
 4 7:30 am Seoul
 4 6 pm Istanbul in Lisbon
 4 90 days from today
@@ -60,9 +59,9 @@ target: {a} in {b}
 6 26.2 miles in 4 hours
 6 12 by 15 feet
 6 2000 kcal/day in W
-7 15 pounds an hour for 6 hours
+7 £15 an hour for 6 hours
 7 300 g at 12 euros per kilo
-7 80 pounds a day for 5 days
+7 £80 a day for 5 days
 7 (20 eur + 10 usd)/mo over 3 months in gbp
 7 3 kg at 90 rupees per kg
 7 $3.50 per gallon in euros per liter

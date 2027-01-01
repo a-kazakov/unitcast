@@ -4,7 +4,7 @@ target: {a} į {b}
 1 37 laipsniai Farenheitais
 1 350 laipsnių Farenheito į Celsijų
 1 5 mylios kilometrais
-1 1,80 m pėdomis
+1 1.80 m pėdomis
 1 27 coliai centimetrais
 1 180 svarų į kg
 1 pusantro kilogramo gramais
@@ -39,7 +39,7 @@ target: {a} į {b}
 4 laikas Vilniuje
 4 9 valanda ryto Paryžiuje
 4 nuo 9:00 iki 17:30
-4 2,5 valandos minutėmis
+4 2.5 valandos minutėmis
 4 pusvalandis sekundėmis
 4 kiek minučių yra valandoje
 4 1:30 minutėmis

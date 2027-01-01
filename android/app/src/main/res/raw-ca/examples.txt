@@ -4,7 +4,7 @@ target: {a} en {b}
 1 37 graus en fahrenheit
 1 350 graus fahrenheit a centígrads
 1 5 milles en km
-1 1,80 m en peus
+1 1.80 m en peus
 1 180 lliures en quilos
 1 2 tones en kg
 1 100 cavalls en kW

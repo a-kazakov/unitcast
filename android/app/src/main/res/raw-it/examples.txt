@@ -5,7 +5,7 @@ target: {a} in {b}
 1 37 gradi in fahrenheit
 1 350 gradi fahrenheit in celsius
 1 5 miglia in km
-1 1,80 m in piedi
+1 1.80 m in piedi
 1 80 mq in piedi quadrati
 1 5 metri cubi in litri
 1 180 libbre in chili
@@ -53,5 +53,5 @@ target: {a} in {b}
 6 2000 kcal/giorno in W
 7 100 euro in 5 persone
 7 10 euro l'ora per 8 ore
-7 1,50 € l'etto in euro al kg
+7 1.50 € l'etto in euro al kg
 7 3 kg a 2 euro

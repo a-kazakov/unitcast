@@ -5,7 +5,7 @@ target: {a} v {b}
 1 350 stopinj Fahrenheita v stopinje Celzija
 1 5 milj v km
 1 2 kilometra v miljah
-1 1,80 m v čevljih
+1 1.80 m v čevljih
 1 27 palcev v cm
 1 180 funtov v kg
 1 20 dek v gramih
@@ -39,7 +39,7 @@ target: {a} v {b}
 4 čez teden dni
 4 naslednji ponedeljek
 4 od 9:00 do 17:30
-4 2,5 ure v minutah
+4 2.5 ure v minutah
 4 pol ure v sekundah
 4 2 tedna v dnevih
 4 koliko minut ima ura

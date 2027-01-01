@@ -1,6 +1,6 @@
 target: {a} necha {b}
 1 120 km/soat necha mil/soat
-1 36,6 daraja necha farengeyt
+1 36.6 daraja necha farengeyt
 1 100 °F selsiyda
 1 5 mil necha km
 1 10 dyuym necha sm
@@ -8,7 +8,7 @@ target: {a} necha {b}
 1 70 kilo necha funt
 1 180 funt necha kilogramm
 1 3 tonna necha kg
-1 2,5 litr necha ml
+1 2.5 litr necha ml
 1 6 sotix necha kvadrat metr
 1 80 kv metr necha kv fut
 1 3 kub metr necha litr

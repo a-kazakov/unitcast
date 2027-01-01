@@ -32,7 +32,7 @@ target: {a} u {b}
 3 deset puta tri plus dva
 3 200 uvećano za 15%
 4 koji je dan 4. srpnja 2030.
-4 koliko dana ima 2032.
+4 koliko dana ima godina 2032
 4 za 3 dana
 4 prije 3 dana
 4 prije dva tjedna

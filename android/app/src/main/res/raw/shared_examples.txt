@@ -3,12 +3,13 @@
 # The groups: 1 a plain conversion, 2 money, 3 percent and math, 4 times and durations, 5 a sum of units, 6 calculating
 # with units, 7 money with units, 8 any compound unit as the target.
 # " > " stands before a target. The first line of examples.txt of each language says how the language writes one. The
-# decimal point becomes the separator of the user. The other lines of examples.txt are in words, and stay as they are.
+# other lines of examples.txt are in words. In both files a number has a decimal point, which becomes the separator of
+# the user, and nothing between its thousands.
 #
 # The currencies here are the five that the app starts with, because other codes look random to most people, and
 # {currency}: the one of the country of the user. Words for others are only in the languages of their countries.
 #
-# core/engine/tests/android.rs calculates all lines: these have the same answer in every language. No answer may
+# core/engine/tests/android.rs calculates all lines: one has the same answer in every language, order and format. No answer may
 # pass with a date, mislead, or have a unit that nobody knows, and no word may offer an absurd meaning.
 1 10 km > mi
 1 5 mi > km

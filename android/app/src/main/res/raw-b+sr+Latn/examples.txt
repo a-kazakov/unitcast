@@ -38,7 +38,7 @@ target: {a} u {b}
 4 sat i po u minutima
 4 pola sata u sekundama
 4 koji je dan 4. jul 2030.
-4 koliko dana ima 2032.
+4 koliko dana ima godina 2032
 4 za 3 dana
 4 pre 3 dana
 4 za 45 minuta
@@ -51,7 +51,7 @@ target: {a} u {b}
 4 12:00 Vankuver
 5 100 dana u nedelje i dane
 6 240 km pri 80 km/h
-7 1.500 dinara na 5 osoba
+7 1500 dinara na 5 osoba
 7 500 din po kg * 300 g
 7 3 kg po 250 dinara
 7 600 din na sat * 8 sati

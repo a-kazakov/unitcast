@@ -1,13 +1,11 @@
 target: {a} in {b}
 1 6 Liter auf 100 km in mpg
 1 5 Fuß 3 Zoll in cm
-1 36,6 Grad in Fahrenheit
+1 36.6 Grad in Fahrenheit
 1 5 Meilen in km
 1 wie viele Meter sind 5 Meilen
 1 zweihundertfünfzig Gramm in Unzen
 1 80 Quadratmeter in Quadratfuß
-1 5 Pfund in Kilo
-1 wie viele Gramm hat ein Pfund
 1 wie viele Zentimeter sind ein Zoll
 1 wie viele Gramm in einer Unze
 2 20 % Rabatt auf 80 €

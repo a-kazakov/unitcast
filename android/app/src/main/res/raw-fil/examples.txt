@@ -10,7 +10,7 @@ target: {a} sa {b}
 1 dalawampu't limang kilo sa libra
 1 ilang gramo ang isang libra
 1 ilang cm sa isang pulgada
-2 1500 pesos na may 20% discount
+2 1500 piso na may 20% discount
 2 palitan ng dolyar
 3 20% ng 500
 3 ilang porsyento ng 80 ang 20
@@ -36,7 +36,7 @@ target: {a} sa {b}
 4 16:45 Amman
 4 9:00 Helsinki
 4 15:00 Reykjavik
-4 18:00 Lima
+4 18:00 Lungsod ng Lima
 4 8:30 Chicago
 5 100 araw sa linggo at araw
 6 240 km sa takbong 80 kph

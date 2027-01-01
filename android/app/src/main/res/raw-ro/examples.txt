@@ -6,7 +6,7 @@ target: {a} în {b}
 1 350 de grade Fahrenheit în Celsius
 1 5 mile în km
 1 20 de kilometri în mile
-1 1,80 m în picioare
+1 1.80 m în picioare
 1 80 mp în picioare pătrate
 1 5 metri cubi în litri
 1 12 ari în mp

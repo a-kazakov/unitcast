@@ -1,22 +1,19 @@
 target: {a} í {b}
 1 120 km/klst í mílur á klukkustund
-1 36,6 °C í °F
+1 36.6 °C í °F
 1 100 gráður á Fahrenheit í Celsíus
 1 5 mílur í km
 1 55 tommur í sentimetrum
-1 180 pund í kíló
-1 70 kg í pundum
 1 hvað er 1 únsa mörg grömm
-1 2,5 lítrar í ml
+1 2.5 lítrar í ml
 1 30 fermetrar í ferfet
 1 3 rúmmetrar í lítrum
 1 150 hestöfl í kW
-1 hvað eru mörg grömm í pundi
 2 20% afsláttur af 8000 kr
 2 gengi dollars
 2 20 dollarar í krónum
 2 100 evrur í íslenskum krónum
-2 5.000 kr. í dollurum
+2 5000 kr. í dollurum
 2 fimm þúsund krónur í evrum
 2 20 prósent af 5000 krónum
 3 hversu mörg prósent eru 20 af 80

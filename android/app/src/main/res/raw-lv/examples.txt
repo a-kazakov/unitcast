@@ -28,7 +28,7 @@ target: {a} cik {b}
 3 kubsakne no 27
 3 5 kvadrātā
 3 puse no 50
-4 cik dienu ir 2032. gadā
+4 cik dienu ir 2032 gadā
 4 cik dienas ir līdz 1. maijam
 4 pēc 3 dienām
 4 pirms 3 dienām
@@ -64,4 +64,4 @@ target: {a} cik {b}
 7 15 eiro stundā * 8 stundas
 7 15 eiro stundā dolāros
 7 3 €/kg * 400 g
-7 3 kg pa 2,50 eiro
+7 3 kg pa 2.50 eiro

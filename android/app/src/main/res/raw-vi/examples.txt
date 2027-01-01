@@ -21,7 +21,7 @@ target: {a} sang {b}
 2 20 đô sang euro
 2 100 đô la bằng bao nhiêu tiền Việt
 2 1 triệu đồng sang đô
-2 500.000đ sang yên
+2 500000đ sang yên
 2 100 tệ bằng bao nhiêu tiền Việt
 3 giảm giá 20% của 80
 3 20% của 500
@@ -40,7 +40,6 @@ target: {a} sang {b}
 4 thứ hai tuần sau
 4 chủ nhật tuần trước
 4 ở Paris mấy giờ rồi
-4 giờ ở Mỹ
 4 8 giờ sáng giờ Việt Nam ở Paris
 4 17h30 giờ Hà Nội
 4 từ 8 giờ sáng đến 5 giờ chiều
@@ -58,5 +57,5 @@ target: {a} sang {b}
 6 100 km trong 2 giờ
 6 2000 kcal/ngày sang W
 7 1 triệu đồng cho 5 người
-7 200.000đ mỗi giờ x 8 giờ
+7 200000đ mỗi giờ x 8 giờ
 7 150 nghìn đồng một cân sang đô

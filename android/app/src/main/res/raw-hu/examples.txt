@@ -5,7 +5,7 @@ target: {a} hány {b}
 1 37 fok Fahrenheitben
 1 350 Fahrenheit Celsiusban
 1 5 mérföld km-ben
-1 1,80 m lábban
+1 1.80 m lábban
 1 80 m2 négyzetlábban
 1 5 köbméter literben
 1 2 hektár négyzetméterben

@@ -5,8 +5,7 @@ target: {a} en {b}
 1 80 mètres carrés en pieds carrés
 1 quatre-vingt-dix km en miles
 1 100 chevaux en kW
-1 180 livres en kilos
-1 2,5 litres en gallons
+1 2.5 litres en gallons
 1 combien de grammes dans une once
 1 combien de cm dans un pouce
 2 20 % de réduction sur 80 €

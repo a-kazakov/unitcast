@@ -3,7 +3,7 @@ target: {a} zenbat {b}
 1 37 gradu fahrenheitetan
 1 350 fahrenheit gradu celsiusetan
 1 5 milia kilometrotan
-1 1,80 m oinetan
+1 1.80 m oinetan
 1 80 metro karratu oin karratutan
 1 180 libra kilotan
 1 kilo erdi gramotan

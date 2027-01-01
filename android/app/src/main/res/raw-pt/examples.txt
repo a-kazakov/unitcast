@@ -3,7 +3,7 @@ target: {a} em {b}
 1 37 graus em Fahrenheit
 1 350 graus Fahrenheit em Celsius
 1 5 milhas em km
-1 1,80 m em pés
+1 1.80 m em pés
 1 180 libras em quilos
 1 100 cavalos em kW
 1 1 arroba em kg
@@ -12,7 +12,7 @@ target: {a} em {b}
 2 20% de desconto em 80 reais
 2 cotação do dólar
 2 100 dólares em reais
-2 2 mil reais em euros
+2 2000 reais em euros
 2 mil e quinhentos euros em reais
 2 20 libras em euros
 3 20% de 500

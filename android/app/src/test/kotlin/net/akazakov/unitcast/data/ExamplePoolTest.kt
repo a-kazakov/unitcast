@@ -10,6 +10,9 @@ import java.io.File
 /** Longer ones would be too small on a narrow phone. */
 private const val LONGEST = 42
 
+/** Three digits after a point that are decimals, as in `0.375`. */
+private val decimals = Regex("""\b0\.\d{3}\b""")
+
 /** Resources of Android have older codes for two languages, and a script only where a language has two. */
 private val languagesOfFolders = mapOf("" to "en", "-iw" to "he", "-in" to "id")
 
@@ -40,6 +43,14 @@ class ExamplePoolTest {
         val names = linesOf("raw/shared_examples.txt").filterNot { it.startsWith("#") }
             .flatMap { line -> Regex("[A-Z]{3}|\\{.*?\\}").findAll(line).map { it.value } }.toSet() - others
         assertEquals(setOf("USD", "EUR", "JPY", "GBP", "CNY", "{currency}"), names)
+    }
+
+    @Test
+    fun `a number in a line in words has a decimal point, and nothing between its thousands`() {
+        val other = Regex("""\d,\d|\d[.\u00a0\u202f ]\d{3}(?!\d)""")
+        val wrong = pools.keys.flatMap { linesOf("raw$it/examples.txt") }
+            .filter { other.containsMatchIn(it.drop(2)) && !decimals.containsMatchIn(it) }
+        assertEquals(emptyList<String>(), wrong)
     }
 
     @Test
@@ -101,7 +112,7 @@ class ExamplePoolTest {
     @Test
     fun `a target and a decimal number are written as the language and the country write them`() {
         val shared = listOf("# a comment", "5 3.4 kg > lb+oz", "3 sqrt(2)")
-        val pool = ExamplePool(shared, listOf("target: {a}を{b}に", "3 64の15%"), ',')
-        assertEquals(listOf(Example(5, "3,4 kgをlb+ozに"), Example(3, "sqrt(2)"), Example(3, "64の15%")), pool.all(null))
+        val pool = ExamplePool(shared, listOf("target: {a}を{b}に", "3 6.4の15%"), ',')
+        assertEquals(listOf(Example(5, "3,4 kgをlb+ozに"), Example(3, "sqrt(2)"), Example(3, "6,4の15%")), pool.all(null))
     }
 }

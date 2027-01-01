@@ -4,7 +4,7 @@ target: {a} u {b}
 1 37 stepeni u farenhajte
 1 350 stepeni Farenhajta u Celzijuse
 1 5 milja u km
-1 1,80 m u stopama
+1 1.80 m u stopama
 1 27 inča u cm
 1 180 funti u kg
 1 20 deka u gramima
@@ -30,7 +30,7 @@ target: {a} u {b}
 3 polovina od 50
 3 100 podijeljeno sa 4
 4 koji je dan 4. juli 2030.
-4 koliko dana ima 2032.
+4 koliko dana ima godina 2032
 4 za 3 dana
 4 prije 3 dana
 4 prije dvije sedmice
@@ -39,7 +39,7 @@ target: {a} u {b}
 4 koliko je sati u New Yorku
 4 vrijeme u Sarajevu
 4 od 9:00 do 17:30
-4 2,5 sata u minutama
+4 2.5 sata u minutama
 4 pola sata u sekundama
 4 sat i po u minutama
 4 za 45 minuta

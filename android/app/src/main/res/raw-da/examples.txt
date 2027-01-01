@@ -5,15 +5,12 @@ target: {a} i {b}
 1 37 grader i fahrenheit
 1 350 grader fahrenheit i celsius
 1 5 miles i km
-1 1,80 m i fod
-1 150 pund i kg
-1 2,5 kilo i pund
+1 1.80 m i fod
 1 3 dl i ml
 1 85 kvm i kvadratfod
 1 3 hektar i m2
 1 2 kubikmeter i liter
 1 200 °C i °F
-1 hvor mange gram er et pund
 1 hvor mange cm er en tomme
 2 20% rabat på 800 kr
 2 dollarkurs

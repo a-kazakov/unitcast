@@ -5,15 +5,14 @@ target: {a} in {b}
 1 37 grade in Fahrenheit
 1 350 grade Fahrenheit in Celsius
 1 5 myl in km
-1 1,80 m in voet
+1 1.80 m in voet
 1 180 pond in kg
 1 anderhalwe kilo in gram
-1 2 ton in kg
 1 100 pk in kW
 2 20% afslag op R80
 2 wisselkoers dollar
 2 100 dollar in rand
-2 R1 500,50 in euro
+2 R1500.50 in euro
 2 20 pond in rand
 3 20% van 500
 3 hoeveel persent is 20 van 80

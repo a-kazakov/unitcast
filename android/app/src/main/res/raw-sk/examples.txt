@@ -3,7 +3,7 @@ target: {a} v {b}
 1 5 stôp 3 palce v cm
 1 350 stupňov Fahrenheita v stupňoch Celzia
 1 5 míľ v km
-1 1,80 m v stopách
+1 1.80 m v stopách
 1 27 palcov v cm
 1 180 libier v kg
 1 20 deka v gramoch
@@ -40,7 +40,7 @@ target: {a} v {b}
 4 budúci pondelok
 4 čas v Moskve
 4 od 9:00 do 17:30
-4 2,5 hodiny v minútach
+4 2.5 hodiny v minútach
 4 pol hodiny v sekundách
 4 koľko minút je hodina
 4 o hodinu a pol

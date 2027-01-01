@@ -1,7 +1,7 @@
 target: {a} ke {b}
 1 60 km/jam ke m/s
 1 5 kaki 7 inci berapa cm
-1 36,6 derajat celsius ke fahrenheit
+1 36.6 derajat celsius ke fahrenheit
 1 100 °F ke celsius
 1 5 mil ke km
 1 75 kg ke pon
@@ -16,7 +16,7 @@ target: {a} ke {b}
 2 kurs dolar
 2 20 dolar ke euro
 2 100 dolar berapa rupiah
-2 Rp500.000 ke USD
+2 Rp500000 ke USD
 3 diskon 20% dari 80
 3 20% dari 500
 3 berapa persen 20 dari 80
@@ -46,6 +46,6 @@ target: {a} ke {b}
 5 100 hari ke minggu dan hari
 6 2 jam dengan kecepatan 60 km/jam
 6 2000 kcal/hari ke W
-7 Rp50.000 per jam x 8 jam
-7 Rp15.000 per kg ke dolar
+7 Rp50000 per jam x 8 jam
+7 Rp15000 per kg ke dolar
 7 320 ribu rupiah untuk 4 orang

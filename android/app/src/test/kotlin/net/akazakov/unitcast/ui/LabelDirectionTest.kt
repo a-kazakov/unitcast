@@ -1,5 +1,7 @@
 package net.akazakov.unitcast.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasAnyAncestor
@@ -8,6 +10,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextInputSelection
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.style.ResolvedTextDirection
@@ -19,6 +22,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 /** On a screen that goes from right to left, a unit still has its signs where its own letters expect them. */
@@ -53,6 +57,26 @@ class LabelDirectionTest {
         assertEquals("ft+in ${"إلى".reversed()} cm 8 + in 4 ft 5", charactersOf(rule.onNodeWithTag(Tags.FIELD)))
         assertEquals(query, screen.field.text.toString())
         assertEquals(TextRange(query.length), screen.field.selection)
+    }
+
+    @Test
+    fun `a copied and a cut query are as they were typed`() {
+        val query = "5 ft 4 in + 8 cm إلى °C"
+        screen.show(null, 340)
+        val field = rule.onNodeWithTag(Tags.FIELD)
+        field.performTextInput(query)
+        val clipboard = RuntimeEnvironment.getApplication().getSystemService(ClipboardManager::class.java)
+        listOf(SemanticsActions.CopyText, SemanticsActions.CutText).forEach { action ->
+            field.performTextInputSelection(TextRange(0, query.length))
+            clipboard.setPrimaryClip(ClipData.newPlainText("", ""))
+            field.performSemanticsAction(action)
+            rule.waitForIdle()
+            assertEquals(query, clipboard.primaryClip?.getItemAt(0)?.text.toString())
+        }
+        assertEquals("", screen.field.text.toString())
+        field.performSemanticsAction(SemanticsActions.PasteText)
+        rule.waitForIdle()
+        assertEquals(query, screen.field.text.toString())
     }
 
     /** The signs without letters, and a unit in the letters of the [own] language. */

@@ -6,7 +6,7 @@ target: {a} montako {b}
 1 5 mailia kilometreinä
 1 180 cm jalkoina
 1 150 paunaa kiloina
-1 2,5 kiloa paunoina
+1 2.5 kiloa paunoina
 1 3 dl millilitroina
 1 65 neliömetriä neliöjalkoina
 1 2 hehtaaria neliömetreinä
@@ -55,4 +55,4 @@ target: {a} montako {b}
 6 2000 kcal/päivä montako W
 7 100 euroa jaettuna 4 hengelle
 7 15 euroa tunnissa * 8 tuntia
-7 12,90 €/kg * 300 g
+7 12.90 €/kg * 300 g

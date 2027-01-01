@@ -75,12 +75,14 @@ internal class ExamplePool(shared: List<String>, worded: List<String>, private v
     }
 
     private fun inSymbols(line: String, currency: String?): Example {
-        val query = queryOf(line).replace(OWN_CURRENCY, currency.orEmpty())
-        val parts = query.replace(decimalPoint, "$decimalSeparator").split(TARGET)
+        val parts = numbersIn(queryOf(line)).replace(OWN_CURRENCY, currency.orEmpty()).split(TARGET)
         return Example(groupOf(line), parts.singleOrNull() ?: target.replace("{a}", parts[0]).replace("{b}", parts[1]))
     }
 
-    private fun inWords(line: String) = Example(groupOf(line), queryOf(line))
+    private fun inWords(line: String) = Example(groupOf(line), numbersIn(queryOf(line)))
+
+    /** The user may write numbers in another way than the language of the [query] does. */
+    private fun numbersIn(query: String) = query.replace(decimalPoint, "$decimalSeparator")
 }
 
 private const val TARGET_KEY = "target: "

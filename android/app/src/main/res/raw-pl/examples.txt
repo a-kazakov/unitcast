@@ -6,7 +6,7 @@ target: {a} w {b}
 1 350 stopni Fahrenheita na Celsjusza
 1 5 mil w km
 1 ile ml ma szklanka
-1 1,80 m w stopach
+1 1.80 m w stopach
 1 80 m kw. w stopach kwadratowych
 1 5 metrów sześciennych w litrach
 1 12 arów w m2
