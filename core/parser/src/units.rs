@@ -81,10 +81,39 @@ impl<'a> Reader<'a> {
                         .any(|word| matches!(word.sense,Sense::Role(p,_) if test(p)))
                 })
         };
+        // A written amount of one can precede the name and its ending.
+        if let Some((one, rest)) = name.split_once(' ')
+            && let Some((base, marker)) = rest.rsplit_once(' ')
+            && stem(base)
+            && role(marker, |p| matches!(p, Ignore | UnitFirst))
+            && self
+                .parser
+                .words
+                .get(&folded_key(one))
+                .is_some_and(|words| {
+                    words
+                        .iter()
+                        .any(|w| matches!(&w.sense, Sense::Number(n) if n.value.is_one()))
+                })
+        {
+            return Span {
+                start: span
+                    .start
+                    .saturating_add(one.encode_utf16().count())
+                    .saturating_add(1),
+                end: span
+                    .end
+                    .saturating_sub(marker.encode_utf16().count())
+                    .saturating_sub(1),
+            };
+        }
         for (i, _) in name.char_indices().skip(1).take(64) {
             let Some((left, right)) = name.split_at_checked(i) else {
                 break;
             };
+            if right.starts_with(['\u{200c}', '\u{200d}']) {
+                continue;
+            }
             let end = |p| matches!(p, UnitFirst | Ignore | TargetForm);
             if stem(left) && (role(&format!("_{right}"), end) || role(right, end)) {
                 return Span {
@@ -123,7 +152,19 @@ impl<'a> Reader<'a> {
                 matches!(entry.reading.factors.as_slice(), [(id, 1)] if *id == unit.id)
             })
         };
-        if names(first, numerator) && names(last, denominator) {
+        // A compound name takes precedence unless its last word
+        // has another grammatical use and the query continues.
+        let role = |word: &str| {
+            self.parser
+                .words
+                .get(&folded_key(word))
+                .is_some_and(|entries| entries.iter().any(|w| matches!(w.sense, Sense::Role(..))))
+        };
+        if self.token().is_some()
+            && role(last)
+            && names(first, numerator)
+            && names(last, denominator)
+        {
             numerator.span.end = span.start.saturating_add(first.encode_utf16().count());
             denominator.span.start = span.end.saturating_sub(last.encode_utf16().count());
         }
@@ -656,7 +697,17 @@ impl<'a> Reader<'a> {
                         .map(|f| (&f.id, f.exponent))
                         .eq(next.iter().map(|f| (&f.id, f.exponent)))
                 {
-                    if marker && let Some(first) = list.first_mut() {
+                    let separated = prior.last().zip(next.first()).is_some_and(|(a, b)| {
+                        let gap = Span {
+                            start: a.span.end,
+                            end: b.span.start,
+                        };
+                        gap.text(&self.query.text)
+                            .is_some_and(|s| !s.trim().is_empty())
+                    });
+                    if (marker || separated || shape.point)
+                        && let Some(first) = list.first_mut()
+                    {
                         for (unit, repeated) in first.iter_mut().zip(&next) {
                             unit.span = unit.span.union(repeated.span);
                         }

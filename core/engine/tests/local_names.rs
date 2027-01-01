@@ -555,6 +555,9 @@ fn a_local_rate_name_does_not_hide_a_reading_of_the_target() {
 fn the_source_of_a_rate_excludes_an_attached_particle() {
     for (code, text, source) in [
         ("zh", "5元每公斤", "公斤"),
+        ("zh", "每小时60公里", "每小时"),
+        ("kn", "5 ಮೈಲಿಯನ್ನು ಕಿಲೋಮೀಟರ್‌ಗೆ ಬದಲಿಸಿ", "ಕಿಲೋಮೀಟರ್‌"),
+        ("da", "90 km i timen i m/s", "km i timen"),
         ("ko", "시간당 만원씩 8시간", "시간"),
         ("km", "5000 រៀលក្នុងមួយគីឡូជាដុល្លារ", "គីឡូ"),
         ("bn", "৫ সপ্তাহে কত দিন", "সপ্তাহ"),
@@ -574,6 +577,74 @@ fn the_source_of_a_rate_excludes_an_attached_particle() {
                 .iter()
                 .any(|s| s.source.text(text) == Some(source)),
             "{text} {line:?}"
+        );
+    }
+}
+
+#[test]
+fn an_explicit_question_keeps_its_language_next_to_an_unrelated_scale() {
+    let r = request("tr");
+    for pair in [["tr", "en"], ["en", "tr"]] {
+        let answer = engine(&pair, "en").answer("1 milde kaç km var", &r);
+        assert_eq!(answer.answers[0].text, "1,61 km");
+        assert_eq!(answer.languages, ["tr"]);
+    }
+}
+
+#[test]
+fn an_implied_count_keeps_the_word_that_supplied_the_number() {
+    for (code, text, source) in [
+        ("ru", "83112 + полчаса в минутах", "полчаса"),
+        ("it", "mezz'ora in minuti", "mezz"),
+        ("rm", "in'ura e 20 minutas", "in"),
+        ("hi", "एक घंटे में कितने मिनट", "एक"),
+        ("fil", "ilang gramo ang isang libra", "isang"),
+        ("hu", "hány gramm egy font", "font"),
+    ] {
+        let line = engine(&[code], "en")
+            .answer(text, &request(code))
+            .parsed
+            .unwrap();
+        let index = usize::from(text.contains('+'));
+        assert_eq!(
+            line.segments[index].source.text(text),
+            Some(source),
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn a_silent_article_in_a_question_leaves_the_amount_on_the_unit() {
+    for pair in [["en", "eu"], ["eu", "en"]] {
+        let text = "how many smoots in a mile";
+        let response = engine(&pair, "en").answer(text, &request("en"));
+        assert!(response.menus.is_empty());
+        assert_eq!(
+            response.parsed.unwrap().segments[0].source.text(text),
+            Some("mile")
+        );
+    }
+}
+
+#[test]
+fn a_repeated_target_can_have_a_question_word_between_its_parts() {
+    for (code, text, source) in [
+        (
+            "sw",
+            "dola 100 ni shilingi ngapi za Kenya",
+            "shilingi ngapi za Kenya",
+        ),
+        ("ko", "화씨 100도는 섭씨 몇 도", "도는 섭씨 몇 도"),
+    ] {
+        let line = engine(&[code], "en")
+            .answer(text, &request(code))
+            .parsed
+            .unwrap();
+        assert_eq!(
+            line.segments.last().unwrap().source.text(text),
+            Some(source),
+            "{text}"
         );
     }
 }

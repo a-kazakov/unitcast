@@ -391,10 +391,32 @@ impl Reader<'_> {
         count: &Fraction,
     ) -> Result<Value> {
         let span = units.iter().fold(value.span(), |s, f| s.union(f.span));
-        // A quantity supplied by a unit alone has no separate numeral.
-        // Its implied count refers to the complete spelling.
-        if units.first().is_some_and(|f| f.span == value.span()) {
-            value.node.span = span;
+        // An implied numeral belongs to the opening word of a counted
+        // name. It does not include a divisor following that name.
+        if let Some(first) = units.first() {
+            if first.span == value.span() {
+                if let Some(text) = first.span.text(&self.query.text)
+                    && (!count.is_one() || text.contains(['\'', '’']))
+                    && let Some(head) = text
+                        .split([' ', '\'', '’'])
+                        .next()
+                        .filter(|s| !s.is_empty())
+                {
+                    value.node.span.end =
+                        first.span.start.saturating_add(head.encode_utf16().count());
+                } else {
+                    value.node.span = span;
+                }
+            } else if value.span().start < first.span.start
+                && value.span().end > first.span.end
+                && let Some(text) = value.span().text(&self.query.text)
+                && let Some((head, _)) = text.split_once(' ')
+            {
+                value.node.span.end = value
+                    .span()
+                    .start
+                    .saturating_add(head.encode_utf16().count());
+            }
         }
         if value.kind() == Kind::Angle {
             return self.convert(value, Target::Unit(units), span);

@@ -134,7 +134,15 @@ impl Reader<'_> {
         if asking
             && separator.alt.unit.is_some()
             && self.converts(separator.token)
-            && after.is_some_and(|w| w.token.text == "/" || w.alt.has(|p| matches!(p, ImpliedOne)))
+            && after.is_some_and(|w| {
+                w.token.text == "/" || w.alt.has(|p| matches!(p, ImpliedOne))
+                    // A silent article may separate the connector from
+                    // the unit which supplies the implied amount.
+                    || w.alt.unit.is_some() && (Span {
+                        start: separator.token.span.end,
+                        end: w.token.span.start,
+                    }).text(&self.query.text).is_some_and(|s| !s.trim().is_empty())
+            })
         {
             return Err(self.failure(Reason::Syntax));
         }
@@ -221,12 +229,41 @@ impl Reader<'_> {
                 .per_unit(amount, self.spelled(unit, span, -1))
                 .map(Some);
         }
-        if !range && (explicit || division) {
+        // An article that also asks for a unit can itself separate
+        // the target from the bare name that supplies the amount.
+        let asks_one = asking
+            && (separator.alt.has(|p| matches!(p, ImpliedOne))
+                || separator
+                    .alt
+                    .number_word()
+                    .is_some_and(|n| n.value.is_one()))
+            && self
+                .parser
+                .words
+                .get(&folded_key(&separator.token.text))
+                .is_some_and(|words| {
+                    words
+                        .iter()
+                        .any(|w| matches!(w.sense, crate::lexicon::Sense::Role(UnitQuestion, _)))
+                });
+        if !range && (explicit || division || asks_one) {
             self.step();
             if asking
                 && self.has(|p| matches!(p, JoinUnits | Production::Target))
                 && self.token().is_some_and(|w| w.text != separator.token.text)
-                && !self.has(|p| matches!(p, RangeEnd | ImpliedOne))
+                && !self.has(|p| matches!(p, RangeEnd))
+                && (!self.has(|p| matches!(p, ImpliedOne))
+                    || self.token().is_some_and(|t| {
+                        self.parser
+                            .words
+                            .get(&folded_key(&t.text))
+                            .is_some_and(|entries| {
+                                entries.iter().any(|w| {
+                                    matches!(w.sense, crate::lexicon::Sense::Role(Ignore, _))
+                                })
+                            })
+                    }))
+                && !self.word().is_some_and(|w| w.alt.number_word().is_some())
             {
                 self.step()
             }
