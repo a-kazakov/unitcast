@@ -1,7 +1,7 @@
 use super::*;
 use crate::families::{Family, Uses, single};
 use std::ops::{Mul, Sub};
-use unitcast_catalog::{Catalog, Conversion, Turning, key};
+use unitcast_catalog::{Catalog, Conversion, Turning, key, policy};
 use unitcast_number::{CheckedDiv, One, Signed, ToPrimitive};
 use unitcast_parser::score;
 
@@ -20,10 +20,16 @@ struct Candidate {
 }
 impl Candidate {
     fn score(&self) -> f64 {
-        self.base + self.readability + if self.shifted { 0.125_f64.ln() } else { 0. }
+        self.base
+            + self.readability
+            + if self.shifted {
+                policy::DECIMAL_SHIFT.ln()
+            } else {
+                0.
+            }
     }
     fn within_group(&self) -> f64 {
-        self.base + self.readability * (3. / 14.)
+        self.base + self.readability * (policy::WITHIN_GROUP_POWER / policy::READABILITY_POWER)
     }
 }
 
@@ -250,9 +256,13 @@ impl Ranking<'_> {
         let readability = if n == 0. {
             0.
         } else {
-            14. * 1_f64.min(n).min(3400. / n).ln()
+            policy::READABILITY_POWER * 1_f64.min(n).min(policy::READABLE_LIMIT / n).ln()
         };
-        let hints = if order.is_some() { 2. } else { 1. } * if fits { 1. } else { 0.5 };
+        let hints = if order.is_some() {
+            policy::CALCULATED_FORM
+        } else {
+            1.
+        } * if fits { 1. } else { policy::SYSTEM_MISMATCH };
         let base = (score(
             order.or(p.position),
             self.uses.of(self.families, self.catalog, &p.form),

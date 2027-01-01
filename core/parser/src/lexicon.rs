@@ -379,7 +379,7 @@ impl Parser {
 impl Query {
     pub(crate) fn uses(&self, reading: &Reading) -> f64 {
         if self.seen.iter().any(|choice| &choice.reading == reading) {
-            1_000_000.
+            crate::weights::SAVED_READING
         } else {
             self.preferred.get(reading).copied().unwrap_or_default()
         }

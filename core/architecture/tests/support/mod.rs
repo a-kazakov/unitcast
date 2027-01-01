@@ -27,9 +27,15 @@ pub fn module_policies() -> Graph {
         &["num-bigint", "num-integer", "num-rational", "num-traits"],
     );
     allow("unitcast-history", &[]);
+    allow("unitcast-policy", &[]);
     allow(
         "unitcast-parser",
-        &["unitcast-number", "unicode-normalization", "jiff"],
+        &[
+            "unitcast-number",
+            "unitcast-policy",
+            "unicode-normalization",
+            "jiff",
+        ],
     );
     allow(
         "unitcast-rules",
@@ -39,6 +45,7 @@ pub fn module_policies() -> Graph {
         "unitcast-catalog",
         &[
             "unitcast-number",
+            "unitcast-policy",
             "unitcast-parser",
             "unicode-normalization",
             "jiff",

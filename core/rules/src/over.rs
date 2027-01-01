@@ -4,6 +4,7 @@ use unitcast_parser::{Production::*, *};
 pub(super) fn rule() -> Rule {
     Rule::new("over", &[])
         .bind("over", WholeSums)
+        .bind("over", Divisor)
         .bind("over", Infix(PRODUCT, PHRASE, apply))
 }
 

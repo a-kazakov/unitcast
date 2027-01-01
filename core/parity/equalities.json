@@ -1,8 +1,0 @@
-{
-  "language_set_order": "Language evidence is a set. The same codes and exact per-language scores and timestamps can be serialized in either order. Every other field must match.",
-  "score_ulp": "At most one generated unit score and one language score, each with identical key and timestamps. The two doubles must be adjacent and one must equal the correctly rounded binary64 result of an 80-digit decimal calculation. The full answer and all other stored fields agree.",
-  "broken_expression": "Random fragments and generated combinations can fail at different operands. Both must return a typed input error with a valid span, no answer and no stored data.",
-  "documented_error": "A rejected example can explain the incompatible operands instead of treating the expression as unfinished. Neither calculator returns a result and input buttons match.",
-  "diagnostic_location": "Both detect the same failure or a missing operator as syntax. The highlighted text may differ. Input buttons match.",
-  "bilingual_diagnostic": "For a failed reading in two active languages, either the unrecognized word or the incompatible expression can explain the failure. Both errors must be visible and have the same input buttons."
-}

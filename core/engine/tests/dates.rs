@@ -375,6 +375,7 @@ fn elapsed_time_can_supply_a_missing_amount() {
     for (q, expected) in [
         ("12:30 for 90 min", "8.333333333"),
         ("8:45 x 7", "61.25 h"),
+        ("7 x 8:45", "61.25 h"),
         ("200 barrels at 12:30", "2,500 h"),
         ("3:00 2", "3.03 h"),
         ("23:59:59 h 0:00:01", "24 h"),
@@ -1121,4 +1122,30 @@ fn tomorrow_is_local_even_on_the_night_the_clocks_change() {
             "Sunday, March 28, 2027 Birmingham, Alabama",
         ]
     );
+}
+
+#[test]
+fn a_zone_conversion_outside_the_timestamp_range_reports_an_error() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    // The last whole second Jiff can represent is 9999-12-30T22:00:00Z.
+    let last = e.answer("dec 30 9999 2 pm in tokyo", &r);
+    assert!(
+        last.answers[0]
+            .copies
+            .iter()
+            .any(|c| c.text == "9999-12-30T22:00:00Z")
+    );
+    for query in [
+        "dec 30 9999 2:00:01 pm in tokyo",
+        "dec 31 9999 11 pm in tokyo",
+    ] {
+        let answer = e.answer(query, &r);
+        assert!(answer.answers.is_empty(), "{query}");
+        assert_eq!(
+            answer.error.unwrap().reason,
+            unitcast::Reason::OutOfDomain,
+            "{query}"
+        );
+    }
 }

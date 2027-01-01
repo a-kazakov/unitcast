@@ -11,6 +11,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
+import net.akazakov.unitcast.bindings.AnswerKind
 import net.akazakov.unitcast.calculation.ShownAnswer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -219,7 +220,7 @@ class AnswerTableTest {
     private fun assertFormEndsWithNumber(isMirrored: Boolean = false) {
         val queries = listOf("atan(1) in radians", "1 ft in yd", "-80 in / 12 in ft", "$3/gal per 8 oz in USD")
         val root = rootForm.answers.first()
-        val outside = ShownAnswer(ShownAnswer.Kind.Quantity, "1,234", wide.unit, exact = root.exact)
+        val outside = ShownAnswer(AnswerKind.QUANTITY, "1,234", wide.unit, exact = root.exact)
         (queries.map { result(it).answers.first() } + root + outside).forEachIndexed { index, answer ->
             val answers = listOf(answer, quantity("1,234.567890123", "a"))
             if (index == 0) show(answers)

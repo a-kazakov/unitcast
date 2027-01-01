@@ -1,3 +1,4 @@
+use crate::weights;
 use crate::{algebra::*, grammar::Reader, lexicon::Sense, search::Result, *};
 use Production::*;
 use unitcast_number::{One, integer};
@@ -159,7 +160,7 @@ impl<'a> Reader<'a> {
             {
                 // Even a symbol with several calendar variants ahead of
                 // it remains a valid reading when it cancels exactly.
-                self.penalty = self.penalty.saturating_sub(15_000);
+                self.penalty = self.penalty.saturating_sub(weights::CANCELLING_RATE);
             }
             self.step();
             if !entry.reading.count.is_one() {
@@ -215,9 +216,6 @@ impl<'a> Reader<'a> {
             }
             if power == 0 || power.unsigned_abs() > 10_000 {
                 return Err(error(Reason::InvalidNumber, span.union(self.previous())));
-            }
-            if (entry.part || !entry.reading.count.is_one()) && (before != 1 || power != 1) {
-                return Err(error(Reason::Syntax, span));
             }
             // In a written quotient a prefix describes the numerator and
             // a suffix the denominator. In a single name both apply to it.
@@ -292,18 +290,10 @@ impl<'a> Reader<'a> {
             if slash
                 && !target
                 && self.word().is_some_and(|w| w.alt.multiple)
-                && let Some(other) = self.unit_after(1)
+                && self.unit_after(1).is_some()
+                && !self.parser.shape(&list).below.is_empty()
             {
-                let rhs = self.parser.shape(&self.spelled(other, next.token.span, 1));
-                let lhs = self.parser.shape(&list);
-                // When the joining word can also start a conversion,
-                // prefer one written quotient on each side over stacking
-                // unrelated denominators in a single unit.
-                if !lhs.below.is_empty() {
-                    self.penalty = self.penalty.saturating_add(15_000);
-                } else if lhs.above.contains(&rhs.dim) {
-                    self.penalty = self.penalty.saturating_add(2200);
-                }
+                self.penalty = self.penalty.saturating_add(weights::STACKED_DIVISOR);
             }
             if slash && next.token.text == "(" && self.unit_after(2).is_some() {
                 self.step();
@@ -341,7 +331,7 @@ impl<'a> Reader<'a> {
                     return Err(self.failure(Reason::Syntax));
                 }
                 if self.word().is_some_and(|w| w.alt.multiple) {
-                    self.penalty = self.penalty.saturating_add(10_000);
+                    self.penalty = self.penalty.saturating_add(weights::COUNTED_DIVISOR);
                 }
                 amount = Some((n.to_integer(), self.span()));
                 self.step();
@@ -363,14 +353,16 @@ impl<'a> Reader<'a> {
     pub fn next_target(&self) -> bool {
         self.reciprocal_target(1)
             || self.get(1).is_none_or(|w| {
-                w.alt.unit.is_some_and(|id| {
-                    !self
-                        .parser
-                        .data
-                        .spellings
-                        .get(id)
-                        .is_some_and(|u| u.written_before && self.prefix_amount(2))
-                }) || w.alt.zone.is_some()
+                w.token.text == ")"
+                    || w.alt.unit.is_some_and(|id| {
+                        !self
+                            .parser
+                            .data
+                            .spellings
+                            .get(id)
+                            .is_some_and(|u| u.written_before && self.prefix_amount(2))
+                    })
+                    || w.alt.zone.is_some()
                     || w.alt.has(|r| {
                         matches!(
                             r,
@@ -455,22 +447,7 @@ impl<'a> Reader<'a> {
     /// complete calendar date or clock reading belongs to that reading.
     fn ends_in_number(&self, value: &Value) -> bool {
         let mut node = value.node.as_ref();
-        let last = self.previous();
-        let end = last.end;
-        if let Expr::Binary(Operator::Subtract, left, right) = &node.kind {
-            let clock = |n: &Node| matches!(n.kind, Expr::Time(..) | Expr::Moment(..));
-            if (left.span == last || right.span == last)
-                && clock(left)
-                && clock(right)
-                && self
-                    .at
-                    .checked_sub(1)
-                    .and_then(|i| self.words.get(i))
-                    .is_some_and(|w| w.token.value().is_some())
-            {
-                return true;
-            }
-        }
+        let end = self.previous().end;
         while let Expr::Binary(_, _, right) = &node.kind {
             node = right;
         }
@@ -615,6 +592,15 @@ impl<'a> Reader<'a> {
                 }
             }
             let initial = self.read_units(true, inverted)?;
+            // On a retry, do not detach the angle from its argument
+            // to reinterpret the whole rate as an angle.
+            if !explicit
+                && self.group_target.is_some()
+                && value.shape.measured_rate()
+                && self.parser.shape(&initial.list).stated_angle()
+            {
+                return Err(incompatible(value.span().union(self.previous())));
+            }
             let mut parts_only = initial.part;
             let mut list = vec![initial.list];
             while self
@@ -648,19 +634,8 @@ impl<'a> Reader<'a> {
                     break;
                 }
                 if !sign && !conjunction {
-                    // A trailing conjunction cannot take another unit.
-                    // After a conversion word its unit reading starts
-                    // a second conversion, not an implicit list member.
-                    if self.get(1).is_none() && self.word().is_some_and(|w| w.alt.list_member) {
-                        if explicit {
-                            break;
-                        }
-                        if word.alt.list_member {
-                            return Err(self.failure(Reason::Incomplete));
-                        }
-                    }
                     if marker && list.len() == 1 {
-                        self.penalty = self.penalty.saturating_add(20_000);
+                        self.penalty = self.penalty.saturating_add(weights::UNMARKED_LIST);
                     }
                     if self.token().is_some_and(|t| self.converts(t))
                         && self.get(1).is_some()
@@ -729,7 +704,7 @@ impl<'a> Reader<'a> {
                     && !self.same_destination(prior, &next)
                 {
                     self.at = position;
-                    self.penalty = penalty.saturating_add(15_000);
+                    self.penalty = penalty.saturating_add(weights::REPEATED_DESTINATION);
                     break;
                 }
                 parts_only &= member.part;
@@ -855,7 +830,7 @@ impl<'a> Reader<'a> {
                     && value.shape.below.len() == 1
                     && self.words.iter().any(|w| w.alt.multiple)
                 {
-                    self.penalty = self.penalty.saturating_sub(5000);
+                    self.penalty = self.penalty.saturating_sub(weights::RATE_TARGET);
                 }
                 // An attached number suffix can be an abbreviation.
                 // A complete target naming its denominator confirms
@@ -880,12 +855,12 @@ impl<'a> Reader<'a> {
                             })
                     })
                 {
-                    self.penalty = self.penalty.saturating_sub(500);
+                    self.penalty = self.penalty.saturating_sub(weights::MEASURED_DENOMINATOR);
                 }
                 if first.iter().filter(|u| u.exponent < 0).count() > 1
                     && self.words.iter().any(|w| w.alt.multiple)
                 {
-                    self.penalty = self.penalty.saturating_add(12_000);
+                    self.penalty = self.penalty.saturating_add(weights::COMPOUND_DENOMINATOR);
                 }
                 if !shape.below.is_empty() {
                     let mut above = first.iter().filter(|u| u.exponent > 0);
@@ -910,9 +885,9 @@ impl<'a> Reader<'a> {
                             if shape.dim == value.shape.dim
                                 && self.words.iter().any(|w| w.alt.multiple)
                             {
-                                5800
+                                weights::AMBIGUOUS_RATE
                             } else {
-                                60
+                                weights::REPEATED_FACTOR
                             },
                         )
                     }
@@ -992,7 +967,7 @@ impl<'a> Reader<'a> {
                         let cost = if value.plain()
                             || base && !value.shape.above.contains(&value.shape.dim)
                         {
-                            20_000
+                            weights::IMPLIED_DIMENSION
                         } else if let [unit] = first.as_slice()
                             && factors.len() == below.len().saturating_add(1)
                             && factors
@@ -1002,13 +977,13 @@ impl<'a> Reader<'a> {
                         {
                             // A partial target with a choice of standards
                             // usually asks for a different one.
-                            2500
+                            weights::SAME_STANDARD
                         } else if value.shape.above.is_empty()
                             || value.shape.above.iter().any(Dimension::is_none)
                         {
-                            2000
+                            weights::PLAIN_NUMERATOR
                         } else {
-                            1000
+                            weights::PARTIAL_TARGET
                         };
                         self.penalty = self.penalty.saturating_add(cost);
                         for entry in entries.iter_mut() {
@@ -1021,17 +996,10 @@ impl<'a> Reader<'a> {
                             .shape(entries.first().ok_or_else(|| incompatible(span))?);
                     }
                 }
-                // A denominator that cancels an entire ambiguous unit
-                // should not outrank conversion to a reciprocal rate.
-                if shape.dim.is_none() && !shape.below.is_empty() {
-                    self.penalty = self.penalty.saturating_add(2000);
-                }
-                if shape.dim != value.shape.dim {
-                    if entries.len() == 1 && shape.dim == value.shape.dim.inverse() {
-                        self.penalty = self.penalty.saturating_add(1500);
-                    } else {
-                        return Err(incompatible(span));
-                    }
+                if shape.dim != value.shape.dim
+                    && !(entries.len() == 1 && shape.dim == value.shape.dim.inverse())
+                {
+                    return Err(incompatible(span));
                 }
                 if shape.dim.is_none() && shape.below.is_empty() && shape.above.len() == 1 {
                     shape = Shape::of(Kind::Angle)

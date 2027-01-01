@@ -108,7 +108,7 @@ impl Reader<'_> {
             if self.has(|p| matches!(p, RangeEndSuffix)) {
                 self.step();
             }
-            self.penalty = self.penalty.saturating_sub(4500);
+            self.penalty = self.penalty.saturating_sub(crate::weights::INTERVAL_END);
             return self.range(left, amount);
         }
         if self.has(|p| matches!(p, RangeEndSuffix)) {

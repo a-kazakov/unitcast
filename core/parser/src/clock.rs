@@ -25,7 +25,7 @@ impl Reader<'_> {
         if initial.is_some() {
             self.step();
             if self.has(|p| matches!(p, ZoneLast)) {
-                self.penalty = self.penalty.saturating_sub(1);
+                self.penalty = self.penalty.saturating_sub(crate::weights::CLOCK_TIE);
                 self.step()
             }
         } else if iso && self.has(|p| matches!(p, ZeroOffset)) {
@@ -276,7 +276,7 @@ impl Reader<'_> {
         {
             // The written fraction of the preceding hour takes priority
             // over a city with the same name before a destination.
-            self.penalty = self.penalty.saturating_sub(1);
+            self.penalty = self.penalty.saturating_sub(crate::weights::CLOCK_TIE);
             self.step();
             return Some(30);
         }
@@ -332,7 +332,7 @@ impl Reader<'_> {
     fn marked_zone(&mut self, iso: bool) -> Result<Option<NamedZone>> {
         if self.has(|r| matches!(r, ZoneFirst)) && self.get(1).is_some_and(|w| w.alt.zone.is_some())
         {
-            self.penalty = self.penalty.saturating_sub(5000);
+            self.penalty = self.penalty.saturating_sub(crate::weights::EXPLICIT_ZONE);
         }
         self.zone(iso)
     }
@@ -355,7 +355,7 @@ impl Reader<'_> {
                         || w.alt.zone.is_some()
                 });
             if source {
-                self.penalty = self.penalty.saturating_sub(5000);
+                self.penalty = self.penalty.saturating_sub(crate::weights::EXPLICIT_ZONE);
             } else {
                 (self.at, self.penalty) = saved;
                 // The same word can itself mark a source zone.
@@ -766,7 +766,7 @@ impl Reader<'_> {
                 .and_then(|i| self.words.get(i))
                 .is_some_and(|w| w.alt.has(|r| matches!(r, ClockSuffix)));
         if repeated_suffix || prefix.is_some() && (colon || shift != 0) {
-            self.penalty = self.penalty.saturating_sub(2100);
+            self.penalty = self.penalty.saturating_sub(crate::weights::CLOCK_MARKERS);
         }
         // The introductory word belongs to the colon clock literal.
         // It is not an extra source zone or an amount in this reading.
@@ -775,7 +775,7 @@ impl Reader<'_> {
         }
         // Break ties between a clock marker and a place sharing its spelling.
         if saved == 0 && (prefix.is_some() || before.is_some()) {
-            self.penalty = self.penalty.saturating_sub(1);
+            self.penalty = self.penalty.saturating_sub(crate::weights::CLOCK_TIE);
         }
         value.shifted = (1..12).contains(&shift);
 

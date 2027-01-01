@@ -384,7 +384,10 @@ fn calendar_choices_and_their_use_in_prices_and_targets() {
         ("1 month in hours", 5, "365.25/12 days → hours"),
         ("1 month in hours", 6, "365.2425/12 days → hours"),
     ] {
-        assert_eq!(pick(text, &[i]).parsed.unwrap().text, line);
+        let selected = pick(text, &[i]);
+        assert_eq!(selected.parsed.unwrap().text, line);
+        let typed = e.answer(line, &r);
+        assert_eq!(typed.answers[0].text, selected.answers[0].text, "{line}");
     }
     assert_eq!(pick("1 year in days", &[1]).answers[0].text, "366 days");
     for (i, j, label) in [

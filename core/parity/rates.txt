@@ -1,0 +1,312 @@
+(1 month + 3 days) * (1 month + 3 days) / 3 days in (1 usd + 2 eur)/mo over 0.5 month for 0.5 month
+(1 month + 3 days) * 1.5 years for 0.5 month / 5 usd/mo per 1 decade * 20 eur
+(1 month + 3 days) * usd/year over (1 usd + 2 eur)/mo / 2 h
+(1 month + 3 days) + 1 month over 5 usd/mo per 5 usd/mo
+(1 month + 3 days) / asin(1) over (1 usd + 2 eur)/mo for 1.5 years / usd/year per 1/52 year
+(1 month + 3 days) for (1 month + 3 days) per 5 usd/mo for (1 usd + 2 eur)/mo * 1 month
+(1 month + 3 days) for (1 usd + 2 eur)/mo * asin(1) in 1 decade in (1 month + 3 days)
+(1 month + 3 days) for 1 decade / 1 decade for 3 days over (1 month + 3 days)
+(1 month + 3 days) for 2/7 months + 1.5 years for 1 month per 3 days over 1 decade
+(1 month + 3 days) for 3 days for (1 usd + 2 eur)/mo
+(1 month + 3 days) for 3 days for (1 usd + 2 eur)/mo / 2 h * (1 usd + 2 eur)/mo
+(1 month + 3 days) for 5 usd/mo over 3 days
+(1 month + 3 days) for asin(1) * 20 eur for 1/52 year over 1/52 year for (1 usd + 2 eur)/mo
+(1 month + 3 days) for usd/year per 1/52 year
+(1 month + 3 days) in (1 month + 3 days) per (1 month + 3 days) * 3 days over 20 eur * 0.5 month
+(1 month + 3 days) in 2 h for 2/7 months * usd/year * 0.5 month
+(1 month + 3 days) in 20 eur over 2/7 months over 1.5 years over 20 eur
+(1 month + 3 days) in 3 days for (1 usd + 2 eur)/mo for 1 month * 1 month
+(1 month + 3 days) in 3 days over 0.5 month / 1 month
+(1 month + 3 days) over 0.5 month * 3 days over 1 month
+(1 month + 3 days) over 2/7 months for 5 usd/mo over 5 usd/mo
+(1 month + 3 days) over 5 usd/mo / 1/3 for 1 month
+(1 month + 3 days) over asin(1) for 1.5 years for 1.5 years in 1 decade for 2
+(1 month + 3 days) per 20 eur / 2 h for 1/52 year for 2/7 months / 5 usd/mo
+(1 usd + 2 eur)/mo * asin(1) for 1/52 year for 2 h per (1 month + 3 days) over 5 usd/mo
+(1 usd + 2 eur)/mo / (1 usd + 2 eur)/mo for 1/52 year over 1 decade * 1 decade over 1 month
+(1 usd + 2 eur)/mo / usd/year in 0.5 month for 0.5 month / 2 h
+(1 usd + 2 eur)/mo for (1 usd + 2 eur)/mo for 5 usd/mo
+(1 usd + 2 eur)/mo for (1 usd + 2 eur)/mo for usd/year
+(1 usd + 2 eur)/mo for 1.5 years per 0.5 month over 20 eur
+(1 usd + 2 eur)/mo for 2 h for 1/52 year for 2/7 months over asin(1)
+(1 usd + 2 eur)/mo for 2/7 months per (1 usd + 2 eur)/mo
+(1 usd + 2 eur)/mo in 0.5 month over (1 month + 3 days) over (1 usd + 2 eur)/mo over 1 month
+(1 usd + 2 eur)/mo in 1 decade in 0.5 month in 20 eur for 3 days
+(1 usd + 2 eur)/mo in 1 month for 5 usd/mo
+(1 usd + 2 eur)/mo in 20 eur over (1 month + 3 days) for usd/year
+(1 usd + 2 eur)/mo in 3 days for 5 usd/mo
+(1 usd + 2 eur)/mo over (1 usd + 2 eur)/mo for 1 decade for asin(1) - 1 month for 1/52 year
+(1 usd + 2 eur)/mo over 0.5 month for 1 decade per 1.5 years in 2/7 months / (1 usd + 2 eur)/mo
+(1 usd + 2 eur)/mo over 1/3 for 1.5 years for (1 usd + 2 eur)/mo
+(1 usd + 2 eur)/mo over 2 over 1/52 year for 3 days over 1/52 year in 2 h
+(1 usd + 2 eur)/mo over 3 days per 20 eur
+(1 usd + 2 eur)/mo per 0.5 month for (1 usd + 2 eur)/mo per 2 h
+(1 usd + 2 eur)/mo per 1 decade over 0.5 month over 5 usd/mo / 20 eur for 1 decade
+(1 usd + 2 eur)/mo per 1 month for 0.5 month / 2/7 months over 1/52 year for 1/3
+(1 usd + 2 eur)/mo per 1.5 years / 0.5 month over 5 usd/mo per 20 eur
+(1 usd + 2 eur)/mo per 20 eur for 1.5 years per 20 eur over 2 h in 2 h
+(1 usd + 2 eur)/mo per usd/year / (1 month + 3 days) in 1 month for 1 month / 3 days
+0.5 month * 1.5 years * (1 month + 3 days) over 2 in (1 usd + 2 eur)/mo over 2/7 months
+0.5 month * 3 days for 1/52 year per 3 days / 1/52 year * 1 month
+0.5 month * 3 days for 20 eur / 1.5 years for asin(1) - 2
+0.5 month + 1/52 year for 20 eur over (1 usd + 2 eur)/mo / 5 usd/mo
+0.5 month + 2 h for (1 month + 3 days) * 2 for 2 h over 1.5 years
+0.5 month / 5 usd/mo in 1.5 years for 1 decade * (1 month + 3 days) / 0.5 month
+0.5 month / asin(1) for (1 usd + 2 eur)/mo over 2
+0.5 month for (1 usd + 2 eur)/mo over 1 decade over 1.5 years
+0.5 month for (1 usd + 2 eur)/mo over 5 usd/mo
+0.5 month for 1 decade / 1/52 year for usd/year * 20 eur
+0.5 month for 1.5 years per 3 days per 1 decade
+0.5 month for 1/52 year - 1.5 years + 1.5 years for 1 month for 1 month
+0.5 month for 2 h * 1/52 year in 2/7 months
+0.5 month for asin(1) / 0.5 month per 1/52 year
+0.5 month in (1 month + 3 days) over 1/3 * 2/7 months * 3 days
+0.5 month in 1 decade * (1 month + 3 days) over 3 days
+0.5 month in 1.5 years for 1/52 year for (1 usd + 2 eur)/mo
+0.5 month in 2/7 months for 1/52 year for 0.5 month per 0.5 month for 1 month
+0.5 month over 2 per 5 usd/mo * 3 days over (1 month + 3 days)
+0.5 month over 3 days / 2/7 months for 3 days * 2 h in 0.5 month
+0.5 month per 1.5 years * 1.5 years for 2 h per 3 days over 2 h
+0.5 month per 5 usd/mo for 5 usd/mo * usd/year * 0.5 month / 1 month
+1 decade * 0.5 month for 3 days per 20 eur per usd/year for (1 month + 3 days)
+1 decade * 1/52 year for usd/year * 2
+1 decade * 2 h per 20 eur for 1/52 year over (1 month + 3 days) for 20 eur
+1 decade + (1 month + 3 days) over 2/7 months for usd/year for (1 month + 3 days)
+1 decade + 1 decade in (1 usd + 2 eur)/mo for 1 month
+1 decade for (1 month + 3 days) * 1 decade in 1 month
+1 decade for (1 usd + 2 eur)/mo for 0.5 month
+1 decade for usd/year over 20 eur
+1 decade in 1/3 * 1 month over 20 eur per 5 usd/mo
+1 decade over (1 month + 3 days) per 2/7 months in 1.5 years over 2/7 months * 1 decade
+1 decade over 2 over 2/7 months for 2 over (1 usd + 2 eur)/mo
+1 decade over 5 usd/mo over 3 days
+1 decade per 1/52 year for 3 days over 1/52 year for 3 days
+1 decade per usd/year for 2 h over 1/52 year per 0.5 month
+1 month * 2 h for 1/52 year in (1 usd + 2 eur)/mo in 20 eur over 1 decade
+1 month / 20 eur over (1 usd + 2 eur)/mo per (1 month + 3 days) for 1.5 years
+1 month / 20 eur over 5 usd/mo per 2 h
+1 month / 3 days + asin(1) / 2 over (1 month + 3 days) + 1 month
+1 month / 3 days + asin(1) for 2/7 months
+1 month for (1 month + 3 days) / 1 decade for 2 h
+1 month for (1 usd + 2 eur)/mo / 5 usd/mo for 1/3
+1 month for 1 month per 5 usd/mo * asin(1) for 1 month
+1 month for 1/52 year per usd/year per 2 h for 1 decade
+1 month for 2/7 months for (1 usd + 2 eur)/mo
+1 month for 3 days for 2 * 1/52 year
+1 month for 3 days for 5 usd/mo / 5 usd/mo per 2/7 months / 1 decade
+1 month for asin(1) * 0.5 month over 5 usd/mo for (1 usd + 2 eur)/mo in 1.5 years
+1 month for asin(1) / 2/7 months over 1 decade
+1 month in (1 usd + 2 eur)/mo for 1 month in 1/52 year
+1 month in 0.5 month over 5 usd/mo * 2/7 months * 20 eur
+1 month in 1.5 years over (1 usd + 2 eur)/mo over (1 month + 3 days) + 1 month
+1 month over (1 month + 3 days) per usd/year
+1 month over (1 usd + 2 eur)/mo over 2/7 months
+1 month over 3 days for 2 over (1 usd + 2 eur)/mo * 2
+1 month per 1.5 years * 1/3 for 2/7 months / 5 usd/mo for 3 days
+1.5 years * 1 decade for (1 usd + 2 eur)/mo for 1 decade for asin(1)
+1.5 years * 20 eur for 5 usd/mo per (1 month + 3 days) for 1.5 years for 1 decade
+1.5 years * 5 usd/mo for 20 eur / (1 usd + 2 eur)/mo / 2 h * 1/3
+1.5 years + 1 month for 1/52 year over (1 month + 3 days) over (1 month + 3 days) per 3 days
+1.5 years + 1.5 years over 5 usd/mo for 1.5 years in 1 decade - (1 month + 3 days)
+1.5 years for (1 usd + 2 eur)/mo * asin(1)
+1.5 years for (1 usd + 2 eur)/mo for 1.5 years * asin(1) per 3 days
+1.5 years for 0.5 month over 0.5 month * asin(1)
+1.5 years for 1 decade for 3 days / 0.5 month
+1.5 years for 1 decade per 1.5 years for 2/7 months per 0.5 month
+1.5 years for 1.5 years / 2 per 2/7 months
+1.5 years for 2 h per 1/52 year / usd/year
+1.5 years for 2 per 20 eur
+1.5 years for 20 eur over asin(1) over 1.5 years over (1 month + 3 days) - (1 usd + 2 eur)/mo
+1.5 years for asin(1) per 1 decade over 1/3
+1.5 years for usd/year per 1 decade
+1.5 years in 3 days over asin(1) * 2 h over 1 decade
+1.5 years in 5 usd/mo for 1 month
+1.5 years in 5 usd/mo over 1/3 * usd/year over (1 usd + 2 eur)/mo
+1.5 years in asin(1) * 3 days for 0.5 month over 1/52 year
+1.5 years over (1 usd + 2 eur)/mo / 2 per 0.5 month
+1.5 years over (1 usd + 2 eur)/mo for 1 month for 1.5 years
+1.5 years over (1 usd + 2 eur)/mo per 1.5 years
+1.5 years over 0.5 month over 0.5 month for 1/3 / (1 usd + 2 eur)/mo in 1 month
+1.5 years per 0.5 month over 2 per usd/year per 1/52 year
+1/3 * 1 month for 5 usd/mo in 2 h for 3 days for (1 month + 3 days)
+1/3 * 2 over 1 decade * 1 decade for 5 usd/mo over 2 h
+1/3 * 20 eur for 2/7 months * 1 decade per (1 usd + 2 eur)/mo
+1/3 * 5 usd/mo in 1 decade for usd/year
+1/3 - 1 decade for 3 days over 1 decade / (1 usd + 2 eur)/mo for (1 month + 3 days)
+1/3 / usd/year * 5 usd/mo in (1 usd + 2 eur)/mo for 1 month
+1/3 over (1 month + 3 days) / 5 usd/mo over 1/3 in 1.5 years in 2 h
+1/3 over (1 usd + 2 eur)/mo for 1/52 year
+1/3 over (1 usd + 2 eur)/mo for 20 eur over 1.5 years
+1/3 over 0.5 month / 1 decade for 2/7 months - 2 h
+1/3 over 1 month for 1/3 - 1 decade over 1 decade for 1/52 year
+1/3 over 1/52 year for asin(1) * 2/7 months over asin(1) for 1/3
+1/52 year * (1 month + 3 days) for 1/3 over 1.5 years over 1 month * 1 month
+1/52 year * 1/3 - 0.5 month in 1/52 year over 5 usd/mo
+1/52 year / 5 usd/mo for (1 month + 3 days) for (1 usd + 2 eur)/mo
+1/52 year for 0.5 month / 0.5 month over 1/3 / (1 usd + 2 eur)/mo / 1/3
+1/52 year for 1 decade per 2 h over 1/52 year
+1/52 year for 1 month for 3 days for 2 * 1/52 year
+1/52 year for 2 h per 3 days for 1 month
+1/52 year for 2/7 months / (1 usd + 2 eur)/mo over 1/3
+1/52 year for 2/7 months over (1 month + 3 days) * 2 h
+1/52 year for usd/year / 20 eur per 1.5 years
+1/52 year in 1 month over (1 usd + 2 eur)/mo
+1/52 year in 1.5 years * 2/7 months over 3 days
+1/52 year in 1/52 year for 2/7 months * (1 usd + 2 eur)/mo
+1/52 year in 20 eur * 1.5 years over 3 days
+1/52 year in 20 eur for (1 usd + 2 eur)/mo
+1/52 year in 5 usd/mo in 1 month * 2 h for 1 decade
+1/52 year over 0.5 month * 1 decade over (1 usd + 2 eur)/mo for 0.5 month in (1 usd + 2 eur)/mo
+1/52 year over 3 days for 20 eur / (1 usd + 2 eur)/mo
+1/52 year over 5 usd/mo for 2 * 3 days
+1/52 year per 20 eur for 20 eur for 2 h per 2/7 months
+2 * 5 usd/mo over 5 usd/mo over (1 month + 3 days)
+2 + 1/3 over 2/7 months over 0.5 month per 20 eur
+2 - 3 days for 1/52 year over (1 month + 3 days)
+2 h * 1 decade for 2 h * 1 month * 1 month over (1 month + 3 days)
+2 h * 1.5 years for 0.5 month over 1 decade per 1 month
+2 h * 3 days for 0.5 month / 3 days * 0.5 month in 20 eur
+2 h / 1/3 over 0.5 month per 1.5 years for 2 h per 20 eur
+2 h for 1 decade per (1 month + 3 days) / usd/year per 2/7 months * 3 days
+2 h for 1.5 years / 0.5 month * 3 days over 1 decade
+2 h for 1.5 years / 0.5 month per 20 eur * 20 eur
+2 h for 1.5 years per (1 usd + 2 eur)/mo in 0.5 month in 2 over 1 month
+2 h for 1/52 year * 2 / usd/year for 1 month per 5 usd/mo
+2 h for 1/52 year / (1 month + 3 days) * 20 eur
+2 h for 2/7 months / 0.5 month over 1/52 year over 2 h per 2 h
+2 h for asin(1) for 1 decade - 0.5 month
+2 h for usd/year / 3 days * 5 usd/mo
+2 h for usd/year over 20 eur
+2 h in 1 decade for 3 days / asin(1) over (1 month + 3 days) for 1 decade
+2 h in 3 days over 20 eur for (1 usd + 2 eur)/mo
+2 h over (1 usd + 2 eur)/mo * 0.5 month
+2 h over (1 usd + 2 eur)/mo * 1.5 years in (1 month + 3 days)
+2 h over 1 month over 1/52 year per usd/year / 2/7 months over 1/3
+2 h over 5 usd/mo per 20 eur per 2/7 months for 1/3
+2 h over asin(1) for 2 - asin(1) / 1/52 year * 1 decade
+2 h per 1 month / (1 month + 3 days) in 2/7 months over 5 usd/mo
+2 over (1 usd + 2 eur)/mo * 1 decade for 2/7 months
+2 over (1 usd + 2 eur)/mo over 0.5 month
+2 over (1 usd + 2 eur)/mo over 1.5 years
+2 over 1 month * 2 h for 2 h over (1 month + 3 days)
+2 over 1.5 years for 2 h over 20 eur for 1 decade
+2 over 2 * 1/3 per 20 eur
+2 per 5 usd/mo in (1 month + 3 days) for asin(1) over 5 usd/mo
+2/7 months * 2 over 5 usd/mo * (1 month + 3 days) in 2/7 months / (1 usd + 2 eur)/mo
+2/7 months * usd/year over (1 month + 3 days) in 20 eur over asin(1)
+2/7 months * usd/year per (1 month + 3 days) over asin(1) for 1.5 years for 3 days
+2/7 months + (1 month + 3 days) in (1 month + 3 days) for 1 month for 3 days
+2/7 months / (1 month + 3 days) per 5 usd/mo over asin(1) for 1 decade over 1/52 year
+2/7 months / 2 for 0.5 month / 1.5 years for 1 month per (1 usd + 2 eur)/mo
+2/7 months / 2 h for 1 month + 1/52 year over 20 eur for 1 decade
+2/7 months for (1 usd + 2 eur)/mo / 5 usd/mo
+2/7 months for 1 decade * 1 decade / (1 usd + 2 eur)/mo per 5 usd/mo
+2/7 months for 1 decade for (1 usd + 2 eur)/mo
+2/7 months for 1 month over 1 month over 1.5 years
+2/7 months for 1 month over 2/7 months over 1 month * 5 usd/mo
+2/7 months for 1.5 years over (1 usd + 2 eur)/mo in 1 month * 5 usd/mo
+2/7 months for 1/3 over 5 usd/mo for 3 days over 1 decade / 0.5 month
+2/7 months for 2 h for 3 days / 5 usd/mo over 2
+2/7 months for 2/7 months / 5 usd/mo over 3 days
+2/7 months for 2/7 months for 1.5 years * 2
+2/7 months for 5 usd/mo per 0.5 month for 1/3
+2/7 months in 0.5 month - 1/52 year over 1/3 over (1 usd + 2 eur)/mo in 5 usd/mo
+2/7 months in 5 usd/mo over 1/52 year per 1.5 years over 2 h
+2/7 months over (1 month + 3 days) * (1 month + 3 days) over 1/52 year
+2/7 months over 5 usd/mo * 3 days in (1 month + 3 days)
+2/7 months over asin(1) * (1 month + 3 days) in 2/7 months
+2/7 months per 2/7 months over 1/52 year / 5 usd/mo for (1 month + 3 days)
+20 eur * (1 month + 3 days) for (1 month + 3 days) for 20 eur * asin(1) over 3 days
+20 eur * (1 usd + 2 eur)/mo in 20 eur over 3 days
+20 eur + 20 eur over 1/52 year * 1 month for 5 usd/mo per 2 h
+20 eur / (1 month + 3 days) over (1 usd + 2 eur)/mo * 2 h
+20 eur for (1 usd + 2 eur)/mo for 5 usd/mo * 1 decade * 5 usd/mo
+20 eur for 1.5 years per 2/7 months for 0.5 month
+20 eur for 1/3 per 5 usd/mo for 2 h
+20 eur for usd/year for 2/7 months over 2 h + 2/7 months in 1 decade
+20 eur in (1 month + 3 days) for 1 decade per 0.5 month in 0.5 month
+20 eur in 0.5 month / 2 * 20 eur over 1 decade
+20 eur in 0.5 month over 1 decade over 3 days * (1 month + 3 days)
+20 eur in 1 decade for 1 month / 5 usd/mo
+20 eur in 1 decade for 20 eur per 2/7 months
+20 eur in 1.5 years - 0.5 month over 20 eur over 1.5 years
+20 eur in 1/52 year over (1 month + 3 days) per usd/year
+20 eur in 2 per 0.5 month in 1.5 years for 5 usd/mo
+20 eur over (1 usd + 2 eur)/mo * 2 per 2/7 months
+20 eur over (1 usd + 2 eur)/mo for 2/7 months
+20 eur over (1 usd + 2 eur)/mo per 0.5 month / asin(1) over asin(1)
+20 eur over 0.5 month over (1 month + 3 days) for 1 month per 5 usd/mo
+20 eur over 1/52 year / 2 h per 20 eur
+20 eur over 2/7 months over 1/52 year * 1.5 years for asin(1) per 5 usd/mo
+20 eur over 3 days in 1/52 year for 0.5 month over (1 month + 3 days)
+20 eur over 5 usd/mo for 2/7 months over 2 h
+20 eur per 5 usd/mo over asin(1) for 1/3 per usd/year
+3 days * 3 days in 1 month in 0.5 month over 5 usd/mo
+3 days for (1 usd + 2 eur)/mo * 3 days * 5 usd/mo / 1/3 per 1/52 year
+3 days for (1 usd + 2 eur)/mo per 0.5 month over 3 days
+3 days for 1 decade * (1 usd + 2 eur)/mo for 1.5 years per 2 h
+3 days for 1 decade - 1 month per 1/52 year for 2 h
+3 days for 1 decade per (1 month + 3 days) per 1 decade
+3 days for 1 month for 1/3 over 1 month
+3 days for 1 month over 0.5 month in 1/52 year / 5 usd/mo for (1 month + 3 days)
+3 days for 1.5 years * (1 usd + 2 eur)/mo per 2 h
+3 days for 2 for (1 usd + 2 eur)/mo per (1 usd + 2 eur)/mo for (1 month + 3 days)
+3 days for 2 per 0.5 month over 2 h / 1.5 years for 1.5 years
+3 days for 2/7 months - (1 usd + 2 eur)/mo over (1 usd + 2 eur)/mo for (1 month + 3 days)
+3 days for 20 eur for 1 month for asin(1) + 1 month
+3 days for 5 usd/mo over (1 usd + 2 eur)/mo over 1.5 years
+3 days for usd/year * 3 days per (1 usd + 2 eur)/mo
+3 days for usd/year / (1 usd + 2 eur)/mo for 1/3 in 2 / usd/year
+3 days in 1 decade * 1.5 years for (1 month + 3 days)
+3 days in 1 month * 20 eur for 1/52 year
+3 days in 1/3 over 1/52 year over (1 usd + 2 eur)/mo
+3 days in 2 h / 20 eur for (1 month + 3 days) over 0.5 month
+3 days over 5 usd/mo over 20 eur over 20 eur * 2/7 months * 2/7 months
+3 days over asin(1) for 2/7 months for 0.5 month
+3 days per (1 month + 3 days) over 2 h for 2 h per (1 usd + 2 eur)/mo over 0.5 month
+3 days per usd/year per (1 month + 3 days) for (1 usd + 2 eur)/mo * 5 usd/mo * 1 month
+5 usd/mo * 1 month in 1 month for (1 usd + 2 eur)/mo * 0.5 month / 2 h
+5 usd/mo + (1 usd + 2 eur)/mo over 20 eur for 2/7 months
+5 usd/mo / 1.5 years in 2/7 months for 5 usd/mo * 2 over 0.5 month
+5 usd/mo / 2 h per (1 usd + 2 eur)/mo in 2 h for 1/52 year / (1 usd + 2 eur)/mo
+5 usd/mo / asin(1) * 1/3 over 2/7 months per 20 eur
+5 usd/mo for (1 month + 3 days) / 3 days over (1 usd + 2 eur)/mo
+5 usd/mo for 1 decade in 1.5 years / 5 usd/mo for 5 usd/mo
+5 usd/mo for 1/52 year / 1 month over 5 usd/mo
+5 usd/mo for 1/52 year over (1 usd + 2 eur)/mo
+5 usd/mo for 2 / 2/7 months for 5 usd/mo in (1 month + 3 days)
+5 usd/mo for 3 days over (1 usd + 2 eur)/mo
+5 usd/mo for 5 usd/mo over (1 month + 3 days)
+5 usd/mo in 1 decade over 1.5 years over (1 usd + 2 eur)/mo for 0.5 month / 3 days
+5 usd/mo in 2 per 2 h over 2/7 months for 1.5 years
+5 usd/mo in 5 usd/mo over (1 month + 3 days) / 1.5 years
+5 usd/mo over 1.5 years * usd/year for 1/3 for 2/7 months
+5 usd/mo over 2 over 20 eur over 0.5 month
+5 usd/mo over 2/7 months in 1 month per 5 usd/mo for (1 usd + 2 eur)/mo
+asin(1) * (1 month + 3 days) for 5 usd/mo * 1/3 in 2/7 months
+asin(1) * (1 month + 3 days) over 1 decade per 20 eur
+asin(1) * 1.5 years * 1 decade for 2 per 2 h * (1 month + 3 days)
+asin(1) * 1.5 years in 5 usd/mo over 1 decade over 2 h * 2 h
+asin(1) / 1.5 years over (1 usd + 2 eur)/mo in 20 eur
+asin(1) / 2 h over 2 h in (1 month + 3 days) over 2 h over (1 usd + 2 eur)/mo
+asin(1) for 1 month * 20 eur in (1 usd + 2 eur)/mo for 2 h
+asin(1) over 1 month * (1 usd + 2 eur)/mo over (1 usd + 2 eur)/mo for 3 days
+asin(1) over 1.5 years over 2/7 months for 5 usd/mo for 1 month for (1 usd + 2 eur)/mo
+asin(1) over 1/52 year * 1 month * 3 days over 2/7 months
+asin(1) over 2/7 months * usd/year in 1 month over 5 usd/mo for 2 h
+asin(1) over 20 eur in 2/7 months * 1/52 year per (1 month + 3 days) for 2 h
+asin(1) over 5 usd/mo in usd/year over (1 usd + 2 eur)/mo
+asin(1) per 1.5 years / 3 days over 0.5 month over 0.5 month in 1/52 year
+now + 3 days for 0.5 month over 1 decade * asin(1)
+usd/year * 0.5 month for 20 eur / 2/7 months per 5 usd/mo
+usd/year * 2 for asin(1) for (1 usd + 2 eur)/mo
+usd/year * asin(1) for 1 month per (1 usd + 2 eur)/mo
+usd/year in (1 usd + 2 eur)/mo for 1 decade
+usd/year in 1 month in 5 usd/mo * 1/3 for usd/year / 1 decade
+usd/year in 1 month over 2 h / 3 days for 1 decade
+usd/year in 1/3 * 0.5 month for (1 usd + 2 eur)/mo
+usd/year in 20 eur over 2 h - 3 days
+usd/year in 20 eur over 2 h per 5 usd/mo
+usd/year in 20 eur per 0.5 month per usd/year for 5 usd/mo per 1 month
+usd/year in 3 days for 5 usd/mo for usd/year * (1 month + 3 days)
+usd/year in usd/year over (1 usd + 2 eur)/mo

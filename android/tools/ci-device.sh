@@ -16,4 +16,4 @@ adb start-server
 "$ANDROID_HOME/emulator/emulator" -avd unitcast -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect &
 timeout 180 adb wait-for-device
 timeout 180 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
-UNITCAST_DEVICE_TESTS=1 tools/test-all.sh
+UNITCAST_DEVICE_TESTS=1 UNITCAST_RELEASE_APK=android/app/build/outputs/apk/release/app-release-unsigned.apk tools/test-all.sh

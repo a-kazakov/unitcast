@@ -1,7 +1,9 @@
 package net.akazakov.unitcast.calculation
 
+import net.akazakov.unitcast.bindings.AnswerKind
 import net.akazakov.unitcast.bindings.Button
 import net.akazakov.unitcast.bindings.CopyText
+import net.akazakov.unitcast.bindings.CopyWay
 import net.akazakov.unitcast.bindings.Exact
 import net.akazakov.unitcast.bindings.Menu
 import net.akazakov.unitcast.bindings.Output
@@ -16,7 +18,7 @@ typealias ExactAnswer = Exact
 
 /** An immutable snapshot for Compose. Copy texts and labels are ready when the answer arrives. */
 class ShownAnswer(
-    val kind: Kind,
+    val kind: AnswerKind,
     val number: String,
     val unit: String = "",
     val key: String? = null,
@@ -26,7 +28,7 @@ class ShownAnswer(
     val exact: ExactAnswer? = null,
     val text: String = listOf(number, unit).filter(String::isNotEmpty).joinToString(" "),
     val label: String = text,
-    val copies: List<AnswerCopy> = listOf(AnswerCopy(AnswerCopy.Way.Number, number)),
+    val copies: List<AnswerCopy> = listOf(AnswerCopy(CopyWay.NUMBER, number)),
     private val precise: () -> List<AnswerCopy> = { emptyList() },
     val mayBePrecise: Boolean = false,
 ) {
@@ -35,13 +37,9 @@ class ShownAnswer(
     fun preciseCopies(): List<AnswerCopy> = precise()
 
     override fun toString(): String = label
-
-    enum class Kind { Quantity, Combined, Number, Percent, Digits, LocalTime, FromNow, Unix }
 }
 
-class AnswerCopy(val way: Way, val text: String, val shown: String = text, val digits: Int = 0) {
-    enum class Way { Number, Exact, WithUnits, Formatted, Iso, IsoUtc, Unix, Decimals, Precise }
-}
+class AnswerCopy(val way: CopyWay, val text: String, val shown: String = text, val digits: Int = 0)
 
 sealed interface Response {
     class Answered(
@@ -58,10 +56,10 @@ sealed interface Response {
     class Failure(val reason: String, val span: Span) : Response
 }
 
-private fun CopyText.present() = AnswerCopy(AnswerCopy.Way.valueOf(way), text, shown, digits)
+private fun CopyText.present() = AnswerCopy(way, text, shown, digits)
 
 private fun Row.present(precise: () -> List<CopyText>) = ShownAnswer(
-    ShownAnswer.Kind.valueOf(kind),
+    kind,
     number,
     unit,
     key,

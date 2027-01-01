@@ -1,0 +1,16 @@
+# Minimum valid quotes, counted before adding a missing base rate.
+MINIMUM_QUOTES 100 usize
+
+# Give currencies worth more than this many base units six significant digits.
+PRECIOUS_PRICE 100 i64
+
+# Readability has full weight between one and the upper limit. Beyond
+# either edge the score falls as the distance ratio raised to a power.
+READABLE_LIMIT 3400
+READABILITY_POWER 14
+WITHIN_GROUP_POWER 3
+
+# Factors applied to decimal shifts, calculated forms and system mismatches.
+DECIMAL_SHIFT 0.125
+CALCULATED_FORM 2
+SYSTEM_MISMATCH 0.5

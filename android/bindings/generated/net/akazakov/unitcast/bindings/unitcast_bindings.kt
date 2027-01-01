@@ -2954,7 +2954,7 @@ public object FfiConverterTypeContext: FfiConverterRustBuffer<Context> {
 
 
 data class CopyText (
-    var `way`: kotlin.String
+    var `way`: CopyWay
     , 
     var `text`: kotlin.String
     , 
@@ -2977,7 +2977,7 @@ data class CopyText (
 public object FfiConverterTypeCopyText: FfiConverterRustBuffer<CopyText> {
     override fun read(buf: ByteBuffer): CopyText {
         return CopyText(
-            FfiConverterString.read(buf),
+            FfiConverterTypeCopyWay.read(buf),
             FfiConverterString.read(buf),
             FfiConverterString.read(buf),
             FfiConverterInt.read(buf),
@@ -2985,14 +2985,14 @@ public object FfiConverterTypeCopyText: FfiConverterRustBuffer<CopyText> {
     }
 
     override fun allocationSize(value: CopyText) = (
-            FfiConverterString.allocationSize(value.`way`) +
+            FfiConverterTypeCopyWay.allocationSize(value.`way`) +
             FfiConverterString.allocationSize(value.`text`) +
             FfiConverterString.allocationSize(value.`shown`) +
             FfiConverterInt.allocationSize(value.`digits`)
     )
 
     override fun write(value: CopyText, buf: ByteBuffer) {
-            FfiConverterString.write(value.`way`, buf)
+            FfiConverterTypeCopyWay.write(value.`way`, buf)
             FfiConverterString.write(value.`text`, buf)
             FfiConverterString.write(value.`shown`, buf)
             FfiConverterInt.write(value.`digits`, buf)
@@ -3361,7 +3361,7 @@ public object FfiConverterTypeRecorded: FfiConverterRustBuffer<Recorded> {
 
 
 data class Row (
-    var `kind`: kotlin.String
+    var `kind`: AnswerKind
     , 
     var `number`: kotlin.String
     , 
@@ -3422,7 +3422,7 @@ data class Row (
 public object FfiConverterTypeRow: FfiConverterRustBuffer<Row> {
     override fun read(buf: ByteBuffer): Row {
         return Row(
-            FfiConverterString.read(buf),
+            FfiConverterTypeAnswerKind.read(buf),
             FfiConverterString.read(buf),
             FfiConverterString.read(buf),
             FfiConverterOptionalString.read(buf),
@@ -3439,7 +3439,7 @@ public object FfiConverterTypeRow: FfiConverterRustBuffer<Row> {
     }
 
     override fun allocationSize(value: Row) = (
-            FfiConverterString.allocationSize(value.`kind`) +
+            FfiConverterTypeAnswerKind.allocationSize(value.`kind`) +
             FfiConverterString.allocationSize(value.`number`) +
             FfiConverterString.allocationSize(value.`unit`) +
             FfiConverterOptionalString.allocationSize(value.`key`) +
@@ -3455,7 +3455,7 @@ public object FfiConverterTypeRow: FfiConverterRustBuffer<Row> {
     )
 
     override fun write(value: Row, buf: ByteBuffer) {
-            FfiConverterString.write(value.`kind`, buf)
+            FfiConverterTypeAnswerKind.write(value.`kind`, buf)
             FfiConverterString.write(value.`number`, buf)
             FfiConverterString.write(value.`unit`, buf)
             FfiConverterOptionalString.write(value.`key`, buf)
@@ -3630,6 +3630,87 @@ public object FfiConverterTypeSpan: FfiConverterRustBuffer<Span> {
             FfiConverterInt.write(value.`end`, buf)
     }
 }
+
+
+
+
+enum class AnswerKind {
+    
+    QUANTITY,
+    COMBINED,
+    NUMBER,
+    PERCENT,
+    DIGITS,
+    LOCAL_TIME,
+    FROM_NOW,
+    UNIX;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeAnswerKind: FfiConverterRustBuffer<AnswerKind> {
+    override fun read(buf: ByteBuffer) = try {
+        AnswerKind.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: AnswerKind) = 4UL
+
+    override fun write(value: AnswerKind, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+
+enum class CopyWay {
+    
+    NUMBER,
+    EXACT,
+    WITH_UNITS,
+    FORMATTED,
+    ISO,
+    ISO_UTC,
+    UNIX,
+    DECIMALS,
+    PRECISE;
+
+    
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeCopyWay: FfiConverterRustBuffer<CopyWay> {
+    override fun read(buf: ByteBuffer) = try {
+        CopyWay.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: CopyWay) = 4UL
+
+    override fun write(value: CopyWay, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
 
 
 

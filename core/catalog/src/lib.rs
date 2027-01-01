@@ -33,3 +33,6 @@ pub use words::*;
 
 mod places;
 pub use places::{BundledZones, place_key, universal_zone};
+
+/// Thresholds and multipliers from the catalog's numeric policy table.
+pub use unitcast_policy::catalog as policy;

@@ -33,3 +33,16 @@ fn replay_reports_every_visible_and_persisted_field() -> Result<(), Box<dyn std:
     assert!(metrics.contains("rows=2 total_ns="));
     Ok(())
 }
+
+#[test]
+fn rate_chains_retain_their_operands_and_compute_every_answer() -> std::io::Result<()> {
+    let status = Command::new("python3")
+        .args([
+            "-B",
+            "../parity/rate_chains.py",
+            env!("CARGO_BIN_EXE_unitcast-replay"),
+        ])
+        .status()?;
+    assert!(status.success(), "independent rate check failed: {status}");
+    Ok(())
+}

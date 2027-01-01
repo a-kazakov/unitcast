@@ -1,4 +1,5 @@
 //! Prepare a bounded list of lexical alternatives before looking at dimensions.
+use crate::weights;
 use crate::{
     lexicon::{Sense, Weights, Word},
     tokens::{begins_phrase, key},
@@ -29,6 +30,7 @@ pub(crate) struct Alternative {
 #[derive(Debug)]
 pub(crate) struct Term {
     pub token: Token,
+    pub rate_factor: bool,
     pub options: Vec<Alternative>,
     pub languages: BTreeSet<String>,
 }
@@ -80,6 +82,7 @@ impl Sentence {
 }
 struct Phrase {
     token: Token,
+    rate_factor: bool,
     languages: BTreeSet<String>,
     recorded: Option<BTreeSet<String>>,
     zones: Vec<NamedZone>,
@@ -114,28 +117,35 @@ impl Parser {
         }
         limit
     }
+    fn has_sense(&self, name: &str, accepts: impl Fn(&Sense) -> bool) -> bool {
+        self.words
+            .get(name)
+            .is_some_and(|words| words.iter().any(|w| accepts(&w.sense)))
+    }
+
+    pub(crate) fn role_in(&self, name: &str, accepts: impl Fn(Production) -> bool) -> bool {
+        self.has_sense(name, |s| matches!(s, Sense::Role(role,_) if accepts(*role)))
+    }
+
     fn joins_units(&self, key: &str) -> bool {
-        self.words.get(key).is_some_and(|words| {
-            words.iter().any(|w| {
-                matches!(
-                    w.sense,
-                    Sense::Role(Production::JoinUnits | Production::Target, _)
-                )
-            })
+        self.role_in(key, |r| {
+            matches!(r, Production::JoinUnits | Production::Target)
         })
     }
+
     // A longer expression for the current time or a place may span a
     // complete unit and the next connector, in either order. Keep the
     // connector when neighboring amounts already call for a quotient.
-    fn crosses_join(&self, rest: &[Token], n: usize, key: &str, phrases: &[Phrase]) -> bool {
+    fn crosses_join(
+        &self,
+        group: &[Token],
+        following: Option<&Token>,
+        key: &str,
+        phrases: &[Phrase],
+    ) -> bool {
+        use Production::*;
         let previous = phrases.last();
-        let has = |word: &str, test: fn(Production) -> bool| {
-            self.words.get(&folded_key(word)).is_some_and(|words| {
-                words
-                    .iter()
-                    .any(|w| matches!(w.sense, Sense::Role(role, _) if test(role)))
-            })
-        };
+        let has = |word: &str, test: fn(Production) -> bool| self.role_in(&folded_key(word), test);
         // When a notation phrase already contains a conversion word,
         // keep the connector explicit, including inside parentheses.
         let notation = |role| matches!(role, Production::RomanFormat | Production::RationalFormat);
@@ -156,10 +166,8 @@ impl Parser {
         {
             // A fractional suffix extends the preceding amount even
             // when the suffix and unit also have a collective name.
-            if self.words.get(article).is_some_and(|ws| {
-                ws.iter()
-                    .any(|w| matches!(w.sense, Sense::Role(Production::PartSuffix, _)))
-            }) && self.entries(part).next().is_some()
+            if self.role_in(article, |r| matches!(r, PartSuffix))
+                && self.entries(part).next().is_some()
                 && self
                     .entries(key)
                     .any(|(_, unit)| !unit.reading.count.is_integer())
@@ -167,34 +175,42 @@ impl Parser {
                 return true;
             }
             let fraction = |name: &str| {
-                self.words.get(name).is_some_and(|ws| {
-                    ws.iter().any(|w|
-                 matches!(&w.sense, Sense::Number(num) if num.kind==NumberWordKind::Fraction))
-                })
+                self.has_sense(
+                    name,
+                    |s| matches!(s,Sense::Number(num) if num.kind==NumberWordKind::Fraction),
+                )
             };
-            if fraction(key)
+            if self.role_in(article, |r| matches!(r, UnitQuestion))
+                && fraction(key)
                 && fraction(part)
-                && self.words.get(article).is_some_and(|ws| {
-                    ws.iter()
-                        .any(|w| matches!(w.sense, Sense::Role(Production::UnitQuestion, _)))
-                })
             {
                 return true;
             }
         }
-        if n != 2
-            || previous.is_none()
-            || self.joins_units(key)
-            || rest.get(n).is_some_and(|next| next.value().is_some())
-        {
+        let [first, next] = group else { return false };
+        if previous.is_none() || self.joins_units(key) {
             return false;
         }
-        let Some(first) = rest.first() else {
+        let numbered = following.is_some_and(|t| t.value().is_some());
+        if next.space
+            && previous.is_some_and(|p| !p.zones.is_empty())
+            && has(&first.text, |p| matches!(p, ZoneLast))
+        {
+            // A complete zone suffix belongs to the place. Otherwise
+            // the second word can introduce a destination or endpoint.
+            if self.role_in(key, |p| matches!(p, ZoneLast)) {
+                return false;
+            }
+            if !numbered && has(&next.text, |p| matches!(p, Target))
+                || self.role_in(key, |p| matches!(p, RangeMiddle))
+                    && has(&next.text, |p| matches!(p, RangeMiddle))
+            {
+                return true;
+            }
+        }
+        if numbered {
             return false;
-        };
-        let Some(next) = rest.get(1) else {
-            return false;
-        };
+        }
         if !next.space {
             // A written power may follow a unit which also connects
             // two amounts. Keep the separate readings of that symbol.
@@ -205,21 +221,13 @@ impl Parser {
                     .entries(key)
                     .any(|(_, u)| u.reading.factors.iter().any(|(_, n)| *n > 1));
         }
-        // A zone suffix and the next destination marker may form
-        // a phrase with an unrelated meaning when read together.
-        if previous.is_some_and(|p| !p.zones.is_empty())
-            && has(&first.text, |r| matches!(r, Production::ZoneLast))
-            && has(&next.text, |r| matches!(r, Production::Target))
-        {
-            return true;
-        }
         // Keep a range ending outside the target span when the unit is
         // identical with and without it.
         if previous.is_some_and(|p| has(&p.token.text, |r| matches!(r, Production::UnitQuestion)))
             && has(&next.text, |r| matches!(r, Production::RangeEndSuffix))
             // Only at the end of the input can the complete spelling
             // of the unit already include the closing word.
-            && (rest.get(n).is_some()
+            && (following.is_some()
                 || !matches!(phrases,[..,deadline,_] if has(&deadline.token.text, |r|matches!(r,Production::RangeEndSuffix)))
                     && !phrases.iter().any(|p| p.token.text == "-" || has(&p.token.text,|r|matches!(r,Production::RangeMiddle))))
             && self.entries(key).any(|(_, unit)| {
@@ -229,20 +237,11 @@ impl Parser {
         {
             return true;
         }
-        let role = self.words.get(key).is_some_and(|senses| {
-            senses.iter().any(|w| {
-                matches!(
-                    w.sense,
-                    Sense::Role(
-                        Production::CurrentMoment
-                            | Production::ClockPrefix
-                            | Production::ZoneFirst
-                            | Production::RelativeDay
-                            | Production::LeadingRate,
-                        _
-                    )
-                )
-            })
+        let role = self.role_in(key, |r| {
+            matches!(
+                r,
+                CurrentMoment | ClockPrefix | ZoneFirst | RelativeDay | LeadingRate
+            )
         });
         if !role
             && !self
@@ -261,7 +260,7 @@ impl Parser {
         }
         self.entries(&left).next().is_some()
             && self.joins_units(&right)
-            && rest.get(n).is_some_and(|after| {
+            && following.is_some_and(|after| {
                 let key = folded_key(&after.text);
                 self.entries(&key).next().is_some() || self.joins_units(&key)
             })
@@ -406,10 +405,10 @@ impl Parser {
                         // A descending sum keeps one dimension, while a
                         // quotient of like units has none. Prefer the join
                         // within the language that offers both.
-                        option.cost = option.cost.saturating_sub(100);
+                        option.cost = option.cost.saturating_sub(weights::SHARED_CONJUNCTION);
                     } else if option.multiple && rate(option) {
                         option.multiple = false;
-                        option.cost = option.cost.saturating_add(1);
+                        option.cost = option.cost.saturating_add(weights::SHARED_RATE);
                     }
                 }
             }
@@ -427,7 +426,7 @@ impl Parser {
             && next.is_none_or(|p| p.token.value().is_none());
         for option in options {
             if prefer_list && option.has(|r| matches!(r, Production::Target)) {
-                option.cost = option.cost.saturating_add(100_000);
+                option.cost = option.cost.saturating_add(weights::LANGUAGE_PREFERENCE);
             }
             option.list_member |= list && option.unit.is_some();
         }
@@ -466,12 +465,7 @@ impl Parser {
             end: span.start,
         };
         let marker = prefix.text(text)?;
-        if !self
-            .words
-            .get(&folded_key(marker))?
-            .iter()
-            .any(|w| matches!(w.sense, Sense::Role(Production::JoinUnits, _)))
-        {
+        if !self.role_in(&folded_key(marker), |r| matches!(r, Production::JoinUnits)) {
             return None;
         }
         let mut first = token.clone();
@@ -482,6 +476,7 @@ impl Parser {
         token.space = false;
         Some(Phrase {
             token: first,
+            rate_factor: false,
             languages: self.known_languages(marker, false),
             recorded: None,
             zones: Vec::new(),
@@ -512,21 +507,294 @@ impl Parser {
         tokens: &[Token],
         short: bool,
     ) -> Result<Sentence, ParseError> {
-        let whole = Span {
-            start: 0,
-            end: q.text.encode_utf16().count(),
+        let (phrases, compound) = self.phrases(q, tokens, short)?;
+        let mut terms = self.terms(q, tokens, &phrases, short)?;
+        Self::paired_endings(&mut terms);
+        disambiguate_connectors(&mut terms);
+        Ok(Sentence {
+            terms,
+            compound,
+            language_count: self.active_languages.len(),
+        })
+    }
+
+    // Test a recognized multiword spelling before combining its tokens.
+    // Keep separate roles when a boundary is required by the surrounding expression.
+    fn separates_words(
+        &self,
+        phrases: &[Phrase],
+        group: &[Token],
+        next: Option<&Token>,
+        name: &str,
+        numbered: bool,
+    ) -> bool {
+        use Production::*;
+        let [first, second, ..] = group else {
+            return false;
         };
-        let too_large = ParseError {
-            span: whole,
-            reason: Reason::TooComplex,
+        let start = folded_key(&first.text);
+        let rest = || folded_key(&key(group.get(1..).unwrap_or_default()));
+        if phrases.is_empty()
+            && first.text == "-"
+            && self.has_sense(&folded_key(&second.text), |s| {
+                matches!(s, Sense::Constant(_))
+            })
+        {
+            return true;
+        }
+        // Keep the question separate from its unit unless a particle
+        // following a clock already introduces the complete target.
+        if self.role_in(&start, |r| matches!(r, UnitQuestion))
+            && self.entries(&folded_key(&second.text)).next().is_some()
+            && (self.role_in(name, |r| {
+                matches!(r, RangeStart)
+                    || !phrases.is_empty()
+                        && matches!(r, TargetForm)
+                        && next.is_none_or(|t| t.value().is_none())
+                        && !matches!(phrases,[.., colon, minute, particle]
+                        if colon.token.text==":" && minute.token.value().is_some()
+                        && !particle.token.space && particle.token.kind == TokenKind::Word)
+            }) || phrases.last().is_some_and(|p| {
+                self.role_in(&folded_key(&p.token.text), |r| matches!(r, RangeEndSuffix))
+            }))
+        {
+            return true;
+        }
+        if self.role_in(name, |r| matches!(r, ZoneFirst))
+            && !self.role_in(name, |r| matches!(r, LeadingRate))
+            && (phrases.is_empty()
+                && self.role_in(&start, |r| matches!(r, CurrentMoment))
+                && self.role_in(&rest(), |r| matches!(r, Target))
+                || next.is_some_and(|t| {
+                    !self.data.zones.is_beginning(&t.text)
+                        && self
+                            .data
+                            .zones
+                            .meanings_of(&t.text, &self.active_languages)
+                            .is_empty()
+                }))
+        {
+            return true;
+        }
+        if self.has_sense(name, |s| matches!(s, Sense::Operator(Operator::Subtract)))
+            && self.role_in(&start, |r| matches!(r, ScalePart))
+            && self.role_in(&rest(), |r| matches!(r, DecreasePrefix))
+        {
+            return true;
+        }
+        // A written or spelled number can supply the count of a denomination.
+        if numbered
+            || phrases.last().is_some_and(|p| {
+                p.token.value().is_some()
+                    || !first.space
+                        && self.has_sense(&folded_key(&p.token.text), |s| {
+                            matches!(s, Sense::Number(_))
+                        })
+            })
+            || !self.entries(name).any(|(_, s)| !s.reading.count.is_one())
+        {
+            return false;
+        }
+        if group.last().is_some_and(|t| self.entries(&folded_key(&t.text)).next().is_some())
+            && (1..group.len()).any(|width| group.get(..width).is_some_and(|head|
+                self.has_sense(&folded_key(&key(head)),|s|matches!(s,Sense::Number(number) if number.kind==NumberWordKind::Fraction)))) {
+            return true;
+        }
+        second.space
+            && !next.is_some_and(|t| {
+                self.role_in(&folded_key(&t.text), |r| matches!(r, RelativeSuffix(_)))
+            })
+            && self.has_sense(&start, |s| {
+                matches!(s, Sense::Number(_) | Sense::Role(ImpliedOne, _))
+            })
+            && self.entries(&rest()).next().is_some()
+    }
+
+    // An expression ending in a written power may already be complete.
+    // Try the connector as a boundary before using the whole unit name.
+    fn separates_target(
+        &self,
+        phrases: &[Phrase],
+        group: &[Token],
+        next: Option<&Token>,
+        name: &str,
+    ) -> bool {
+        let [first, tail @ ..] = group else {
+            return false;
         };
+        if tail.first().is_some_and(|t| t.space)
+            && phrases
+                .last()
+                .is_some_and(|p| p.token.value().is_none() || phrases.len() > 1)
+            && self
+                .words
+                .get(&folded_key(&first.text))
+                .is_some_and(|words| {
+                    words.iter().any(|word| {
+                        matches!(word.sense, Sense::Role(Production::Target, _))
+                            && (word.lang == Some(0)
+                                || matches!(phrases, [.., previous, power]
+                        if !power.token.space && power.token.value().is_some()
+                        && self.entries(&folded_key(&previous.token.text)).next().is_some())
+                                || !phrases.last().is_some_and(|p| p.token.value().is_some())
+                                || !self.entries(name).any(|(_, u)| {
+                                    !u.fallback
+                                        && u.language.as_ref() == self.active_languages.first()
+                                }))
+                    })
+                })
+            && self.entries(&folded_key(&key(tail))).next().is_some()
+        {
+            return true;
+        }
+        let target =
+            |t: &Token| self.role_in(&folded_key(&t.text), |r| matches!(r, Production::Target));
+        group.last().is_some_and(target)
+            && next.is_some_and(|t| {
+                let key = folded_key(&t.text);
+                (self.entries(&key).next().is_some() || self.beginnings.contains(&key))
+                    && !target(t)
+            })
+    }
+
+    // A retry keeps a multiword target intact, but separates the
+    // ambiguous name in the amount from its surrounding tokens.
+    fn short_limit(&self, rest: &[Token], numbered: bool, previous: Option<&Phrase>) -> usize {
+        let [first, second, ..] = rest else {
+            return rest.len();
+        };
+        if let Some(p) = previous {
+            let prior = folded_key(&p.token.text);
+            if self.role_in(&prior, |r| matches!(r, Production::Target)) {
+                return self.phrase_limit(rest, numbered);
+            }
+            if p.token.text == "/" || self.entries(&prior).next().is_some() {
+                let limit = self.phrase_limit(rest, numbered);
+                if (2..=limit).any(|width| {
+                    rest.get(..width).is_some_and(|tokens| {
+                        let name = folded_key(&key(tokens));
+                        !self.words.contains_key(&name)
+                            && self.entries(&name).any(|(_, s)| {
+                                s.written_after && s.reading.factors.iter().all(|(_, p)| *p > 0)
+                            })
+                    })
+                }) {
+                    return limit;
+                }
+            }
+        }
+        if !second.space {
+            return if matches!(second.text.as_str(), "'" | "’" | "-")
+                || first.text == "-" && !first.space && second.kind == TokenKind::Word
+            {
+                2
+            } else {
+                1
+            };
+        }
+        let pair = folded_key(&key(rest.get(..2).unwrap_or_default()));
+        let joined_unit = previous
+            .is_some_and(|p| p.token.value().is_some() || p.token.text == "/")
+            && (self.joins_units(&folded_key(&first.text))
+                || self.joins_units(&folded_key(&second.text)))
+            && self.entries(&pair).next().is_some();
+        // A discount may end in a word that also introduces a rate.
+        if joined_unit
+            || self.has_sense(&pair, |s| {
+                matches!(
+                    s,
+                    Sense::Role(Production::DecreaseSuffix | Production::OptionalDecrease, _)
+                        | Sense::Function(_)
+                        | Sense::Operator(_)
+                )
+            })
+        {
+            2
+        } else {
+            1
+        }
+    }
+
+    // History can recognize a written power or a calendar length as a
+    // localized spelling even when the parser reads each part separately.
+    fn joined_languages(
+        &self,
+        previous: Option<&Phrase>,
+        token: &Token,
+        unknown: bool,
+    ) -> Option<BTreeSet<String>> {
+        let left = &previous?.token;
+        if unknown
+            && !token.space
+            && left.text == "-"
+            && self.has_sense(&folded_key(&token.text), |s| {
+                matches!(s, Sense::Constant(_))
+            })
+        {
+            return Some(self.known_languages(&format!("-{}", token.text), false));
+        }
+        if self.active_languages.len() < 2 {
+            return None;
+        }
+        let power =
+            !token.space && token.value().is_some() && self.joins_units(&folded_key(&left.text));
+        if !power && !(token.space && token.kind == TokenKind::Word && left.value().is_some()) {
+            return None;
+        }
+        let separator = if power { "" } else { " " };
+        let name = folded_key(&format!("{}{separator}{}", left.text, token.text));
+        let names: BTreeSet<_> = self
+            .entries(&name)
+            .filter(|(_, spelling)| {
+                if power {
+                    spelling.reading.factors.iter().any(|(_, n)| *n > 1)
+                } else {
+                    spelling.name
+                }
+            })
+            .filter_map(|(_, s)| s.language.clone())
+            .collect();
+        (!names.is_empty()).then_some(names)
+    }
+
+    // Split only an unambiguous rate whose factors have the same
+    // preferred readings in isolation. Otherwise the language of the
+    // full spelling can decide between competing meanings.
+    fn same_rate(&self, q: &Query, name: &str, numerator: &Token, denominator: &Token) -> bool {
+        let rates = self.spellings(name, q);
+        let [rate] = rates.as_slice() else {
+            return false;
+        };
+        let same = |token: &Token, above: bool| {
+            let Some(unit) = self.spellings(&token.text, q).first().copied() else {
+                return false;
+            };
+            let [(id, 1)] = unit.reading.factors.as_slice() else {
+                return false;
+            };
+            rate.reading
+                .factors
+                .iter()
+                .any(|(factor, power)| id == factor && (*power > 0) == above)
+        };
+        rate.reading.factors.len() == 2 && same(numerator, true) && same(denominator, false)
+    }
+
+    fn phrases(
+        &self,
+        q: &Query,
+        tokens: &[Token],
+        short: bool,
+    ) -> Result<(Vec<Phrase>, bool), ParseError> {
         let mut phrases = Vec::new();
         let mut compound = false;
         let languages = &self.active_languages;
+        let mut rate_end = 0;
         let mut rest = tokens;
         while let Some(first) = rest.first() {
             q.check_cancelled()?;
             let mut token = first.clone();
+            let mut ratio = None;
             let mut length = 1;
             let mut zones = Vec::new();
             // A fraction followed by a unit measures that unit. Even a
@@ -547,11 +815,7 @@ impl Parser {
                             && !before.next().is_some_and(|p| p.text == "^");
                         !t.space && !first.space && !scalar
                     } else {
-                        self.words.get(&folded_key(&t.text)).is_some_and(|words| {
-                            words
-                                .iter()
-                                .any(|w| matches!(w.sense, Sense::Role(Production::JoinUnits, _)))
-                        })
+                        self.role_in(&folded_key(&t.text), |r| matches!(r, Production::JoinUnits))
                     }
                 })
             };
@@ -560,104 +824,38 @@ impl Parser {
                     .get(1)
                     .is_some_and(|t| t.kind == TokenKind::Word || t.text == "-");
             if numbered || calendar || matches!(first.kind, TokenKind::Word | TokenKind::Sign) {
-                // Splitting a conversion from a longer phrase preserves
-                // the multiword name immediately following the connector.
-                let follows_target = short
-                    && phrases.last().is_some_and(|prev| {
-                        self.words
-                            .get(&folded_key(&prev.token.text))
-                            .is_some_and(|words| {
-                                words
-                                    .iter()
-                                    .any(|w| matches!(w.sense, Sense::Role(Production::Target, _)))
-                            })
-                    });
-                // An alternative grouping can split an ambiguous name in
-                // the amount while keeping a compound target intact.
-                let target_name = short
-                    && phrases.last().is_some_and(|prev| {
-                        prev.token.text == "/"
-                            || self.entries(&folded_key(&prev.token.text)).next().is_some()
-                    })
-                    && (2..=self.phrase_limit(rest, numbered)).any(|width| {
-                        rest.get(..width).is_some_and(|group| {
-                            let phrase = folded_key(&key(group));
-                            !self.words.contains_key(&phrase)
-                                && self.entries(&phrase).any(|(_, s)| {
-                                    s.written_after && s.reading.factors.iter().all(|(_, p)| *p > 0)
-                                })
-                        })
-                    });
-                let limit = if short && !follows_target && !target_name {
-                    if rest.get(1).is_some_and(|t| {
-                        (self.joins_units(&folded_key(&first.text))
-                            || self.joins_units(&folded_key(&t.text)))
-                            && t.space
-                            && rest.get(..2).is_some_and(|pair| {
-                                self.entries(&folded_key(&key(pair))).next().is_some()
-                            })
-                            && phrases.last().is_some_and(|p: &Phrase| {
-                                p.token.value().is_some() || p.token.text == "/"
-                            })
-                            // A discount can end in a word that also introduces
-                            // a rate. Keep the whole operator in the second reading.
-                            || t.space && rest.get(..2).is_some_and(|pair| {
-                                self.words.get(&folded_key(&key(pair))).is_some_and(|words| words.iter().any(|word| {
-                                    matches!(
-                                        word.sense,
-                                        Sense::Role(Production::DecreaseSuffix | Production::OptionalDecrease, _)
-                                            | Sense::Function(_)
-                                            | Sense::Operator(_)
-                                    )
-                                }))
-                            })
-                            || !t.space
-                                && (matches!(t.text.as_str(), "'" | "’" | "-")
-                                    || first.text == "-"
-                                        && !first.space
-                                        && t.kind == TokenKind::Word)
-                    }) {
-                        2
-                    } else {
-                        1
-                    }
+                let limit = if short {
+                    self.short_limit(rest, numbered, phrases.last())
                 } else {
                     self.phrase_limit(rest, numbered)
                 };
                 for n in (1..=limit).rev() {
                     let Some(group) = rest.get(..n) else { continue };
-                    let mut text = key(group);
-                    if numbered && q.locale.decimal_separator != '.' {
-                        text = text.replace(q.locale.decimal_separator, ".")
-                    }
+                    let text = key(group);
                     let folded = folded_key(&text);
                     if calendar
                         && !numbered
                         && !(rest.get(n).is_some_and(|next| next.value().is_some())
                             && !phrases.last().is_some_and(|previous| {
-                                self.words
-                                    .get(&folded_key(&previous.token.text))
-                                    .is_some_and(|words| {
-                                        words.iter().any(|w| matches!(w.sense, Sense::Month(_)))
-                                    })
+                                self.has_sense(&folded_key(&previous.token.text), |s| {
+                                    matches!(s, Sense::Month(_))
+                                })
                             })
                             && self.entries(&folded).any(|(_, entry)| {
                                 entry.written_before
                                     && entry.reading.factors.iter().all(|(_, power)| *power < 0)
                             }))
-                        && !self.words.get(&folded).is_some_and(|words| {
-                            words.iter().any(|w| {
-                                matches!(
-                                    w.sense,
-                                    Sense::Month(_)
-                                        | Sense::Role(
-                                            Production::ClockHour(_)
-                                                | Production::HalfClock
-                                                | Production::RadixLiteral,
-                                            _
-                                        )
-                                )
-                            })
+                        && !self.has_sense(&folded, |s| {
+                            matches!(
+                                s,
+                                Sense::Month(_)
+                                    | Sense::Role(
+                                        Production::ClockHour(_)
+                                            | Production::HalfClock
+                                            | Production::RadixLiteral,
+                                        _
+                                    )
+                            )
                         })
                     {
                         continue;
@@ -672,244 +870,43 @@ impl Parser {
                         vec![]
                     };
                     if known || !found.is_empty() {
-                        if n > 1
-                            && phrases.is_empty()
-                            && first.text == "-"
-                            && group.get(1).is_some_and(|t| {
-                                self.words.get(&folded_key(&t.text)).is_some_and(|ws| {
-                                    ws.iter().any(|w| matches!(w.sense, Sense::Constant(_)))
-                                })
-                            })
+                        // A localized rate can have independently ambiguous
+                        // factors. Search those together with the other units.
+                        if languages.len() > 1
+                            && let [numerator, join, denominator, tail @ ..] = group
+                            && join.text == "/"
+                            && (tail.is_empty() || matches!(tail, [power,_] if power.text=="^"))
+                            && self.same_rate(q, &text, numerator, denominator)
                         {
+                            rate_end = denominator.span.end;
+                            ratio.get_or_insert_with(|| self.known_languages(&text, false));
                             continue;
                         }
-                        // A written ratio has both a complete spelling and
-                        // individual factors. The second pass tries those
-                        // factors so a source choice can constrain the target.
-                        if short && follows_target && n > 1 && group.iter().any(|t| t.text == "/") {
-                            continue;
-                        }
-                        if self.crosses_join(rest, n, &folded, &phrases) {
-                            continue;
-                        }
-                        if n > 1
-                            && self
-                                .words
-                                .get(&folded_key(&first.text))
-                                .is_some_and(|words| {
-                                    words.iter().any(|w| {
-                                        matches!(w.sense, Sense::Role(Production::UnitQuestion, _))
-                                    })
-                                })
-                            && group.get(1).is_some_and(|t| {
-                                self.entries(&folded_key(&t.text)).next().is_some()
-                            })
-                            && (self.words.get(&folded).is_some_and(|words| {
-                                words.iter().any(|w| {
-                                    matches!(w.sense, Sense::Role(Production::RangeStart, _))
-                                        // Keep an explicit question separate from
-                                        // the unit it asks for and its source span.
-                                        || !phrases.is_empty()
-                                            && matches!(w.sense, Sense::Role(Production::TargetForm, _))
-                                            && rest.get(n).is_none_or(|t| t.value().is_none())
-                                            // A particle following a clock already
-                                            // introduces the complete target.
-                                            && !matches!(phrases.as_slice(), [.., colon, minute, particle]
-                                                if colon.token.text == ":" && minute.token.value().is_some()
-                                                    && !particle.token.space && particle.token.kind == TokenKind::Word)
-                                })
-                            }) || phrases.last().is_some_and(|p| {
-                                self.words
-                                    .get(&folded_key(&p.token.text))
-                                    .is_some_and(|words| {
-                                        words.iter().any(|w| {
-                                            matches!(
-                                                w.sense,
-                                                Sense::Role(Production::RangeEndSuffix, _)
-                                            )
-                                        })
-                                    })
-                            }))
-                        {
-                            continue;
-                        }
-                        if n > 1
-                            && self.words.get(&folded).is_some_and(|words| {
-                                words.iter().any(|w| {
-                                    matches!(w.sense, Sense::Role(Production::ZoneFirst, _))
-                                }) && !words.iter().any(|w| {
-                                    matches!(w.sense, Sense::Role(Production::LeadingRate, _))
-                                })
-                            })
-                            && (phrases.is_empty()
-                                && self.words.get(&folded_key(&first.text)).is_some_and(|ws| {
-                                    ws.iter().any(|w| {
-                                        matches!(w.sense, Sense::Role(Production::CurrentMoment, _))
-                                    })
-                                })
-                                && group.get(1..).is_some_and(|tail| {
-                                    self.words.get(&folded_key(&key(tail))).is_some_and(|ws| {
-                                        ws.iter().any(|w| {
-                                            matches!(w.sense, Sense::Role(Production::Target, _))
-                                        })
-                                    })
-                                })
-                                || rest.get(n).is_some_and(|next| {
-                                    !self.data.zones.is_beginning(&next.text)
-                                        && self
-                                            .data
-                                            .zones
-                                            .meanings_of(&next.text, languages)
-                                            .is_empty()
-                                }))
-                        {
-                            continue;
-                        }
-                        if n > 1
-                            && self.words.get(&folded).is_some_and(|words| {
-                                words
-                                    .iter()
-                                    .any(|w| matches!(w.sense, Sense::Operator(Operator::Subtract)))
-                            })
-                            && self
-                                .words
-                                .get(&folded_key(&first.text))
-                                .is_some_and(|words| {
-                                    words.iter().any(|w| {
-                                        matches!(w.sense, Sense::Role(Production::ScalePart, _))
-                                    })
-                                })
-                            && group.get(1..).is_some_and(|tail| {
-                                self.words
-                                    .get(&folded_key(&key(tail)))
-                                    .is_some_and(|words| {
-                                        words.iter().any(|w| {
-                                            matches!(
-                                                w.sense,
-                                                Sense::Role(Production::DecreasePrefix, _)
-                                            )
-                                        })
-                                    })
-                            })
-                        {
-                            continue;
-                        }
-                        // A numeric word joined to a scale may supply the
-                        // count of a following denomination, just as digits do.
-                        let after_digits = phrases.last().is_some_and(|p| {
-                            p.token.value().is_some()
-                                || n > 1
-                                    && !first.space
-                                    && self.words.get(&folded_key(&p.token.text)).is_some_and(
-                                        |words| {
-                                            words
+                        if n > 1 {
+                            let next = rest.get(n);
+                            if self.crosses_join(group, next, &folded, &phrases)
+                                || self.separates_words(&phrases, group, next, &folded, numbered)
+                            {
+                                continue;
+                            }
+                            if found.is_empty() && !self.words.contains_key(&folded) {
+                                if !short && self.separates_target(&phrases, group, next, &folded) {
+                                    compound = true;
+                                    continue;
+                                }
+                                if !self.entries(&folded).any(|(_, spelling)| {
+                                    (!spelling.case_sensitive || phrase_key(&spelling.text) == text)
+                                        && (spelling.written_after
+                                            || spelling
+                                                .reading
+                                                .factors
                                                 .iter()
-                                                .any(|w| matches!(w.sense, Sense::Number(_)))
-                                        },
-                                    )
-                        });
-                        if n > 1 && !numbered && !after_digits
-                            && self.entries(&folded).any(|(_,s)| !s.reading.count.is_one())
-                            && group.last().is_some_and(|t|self.entries(&folded_key(&t.text)).next().is_some())
-                            && (1..n).any(|width| group.get(..width).is_some_and(|head|{
-                                self.words.get(&folded_key(&key(head))).is_some_and(|ws|ws.iter().any(|w|{
-                                    matches!(&w.sense,Sense::Number(number) if number.kind==NumberWordKind::Fraction)
-                                }))
-                            }))
-                        {
-                            continue;
-                        }
-                        if n > 1
-                            && !numbered
-                            && !after_digits
-                            && group.get(1).is_some_and(|t| t.space)
-                            // In a relative phrase one counted name
-                            // can stand alone before the relation.
-                            && !rest.get(n).is_some_and(|t| self.words.get(&folded_key(&t.text)).is_some_and(|ws|
-                                ws.iter().any(|w|matches!(w.sense,Sense::Role(Production::RelativeSuffix(_),_)))))
-                            && self
-                                .entries(&folded)
-                                .any(|(_, s)| !s.reading.count.is_one())
-                            && self.words.get(&folded_key(&first.text)).is_some_and(|ws| {
-                                ws.iter().any(|w| {
-                                    matches!(
-                                        w.sense,
-                                        Sense::Number(_) | Sense::Role(Production::ImpliedOne, _)
-                                    )
-                                })
-                            })
-                            && group.get(1..).is_some_and(|tail| {
-                                self.entries(&folded_key(&key(tail))).next().is_some()
-                            })
-                        {
-                            continue;
-                        }
-                        if !short
-                            && n > 1
-                            && found.is_empty()
-                            && !self.words.contains_key(&folded)
-                            && group.get(1).is_some_and(|w| w.space)
-                            && phrases
-                                .last()
-                                .is_some_and(|p| p.token.value().is_none() || phrases.len() > 1)
-                            && self.words.get(&folded_key(&first.text)).is_some_and(|w| {
-                                w.iter().any(|x| {
-                                    matches!(x.sense, Sense::Role(Production::Target, _))
-                                        && (x.lang == Some(0)
-                                            // An attached power ends the preceding unit.
-                                            || matches!(phrases.as_slice(), [.., previous, power]
-                                                if !power.token.space && power.token.value().is_some()
-                                                    && self.entries(&folded_key(&previous.token.text)).next().is_some())
-                                            || !phrases
-                                                .last()
-                                                .is_some_and(|p| p.token.value().is_some())
-                                            || !self.entries(&folded).any(|(_, u)| {
-                                                !u.fallback && u.language.as_ref() == languages.first()
-                                            }))
-                                })
-                            })
-                            && group.get(1..).is_some_and(|tail| {
-                                self.entries(&folded_key(&key(tail))).next().is_some()
-                            })
-                        {
-                            compound = true;
-                            continue;
-                        }
-                        if n > 1
-                            && found.is_empty()
-                            && !self.words.contains_key(&folded)
-                            && !self.entries(&folded).any(|(_, s)| {
-                                (!s.case_sensitive || phrase_key(&s.text) == text)
-                                    && (s.written_after
-                                        || s.reading.factors.iter().all(|(_, n)| *n < 0)
-                                        || rest.get(n).is_some_and(|t| t.value().is_some()))
-                            })
-                        {
-                            continue;
-                        }
-                        if !short
-                            && n > 1
-                            && found.is_empty()
-                            && !self.words.contains_key(&folded)
-                            && let Some(last) = group.last()
-                            && self.words.get(&folded_key(&last.text)).is_some_and(|w| {
-                                w.iter()
-                                    .any(|x| matches!(x.sense, Sense::Role(Production::Target, _)))
-                            })
-                            && rest.get(n).is_some_and(|t| {
-                                self.entries(&folded_key(&t.text)).next().is_some()
-                                    || self.beginnings.contains(&folded_key(&t.text))
-                            })
-                            && !rest.get(n).is_some_and(|t| {
-                                self.words.get(&folded_key(&t.text)).is_some_and(|w| {
-                                    w.iter().any(|x| {
-                                        matches!(x.sense, Sense::Role(Production::Target, _))
-                                    })
-                                })
-                            })
-                        {
-                            compound = true;
-                            continue;
+                                                .all(|(_, power)| *power < 0)
+                                            || next.is_some_and(|t| t.value().is_some()))
+                                }) {
+                                    continue;
+                                }
+                            }
                         }
                         if numbered || calendar {
                             token.kind = TokenKind::Word;
@@ -931,57 +928,12 @@ impl Parser {
             if codes.is_empty() && !zones.is_empty() {
                 codes.extend(self.data.zones.languages_of(&token.text))
             }
-            let mut recorded =
+            let compound_languages =
                 self.evidence(rest.get(..length).unwrap_or_default(), after, &mut codes);
-            // An attached power can have its own localized spelling
-            // even if its base must keep a separate menu of meanings.
-            if languages.len() > 1
-                && !token.space
-                && token.value().is_some()
-                && let Some(previous) = phrases.last()
-                && self.joins_units(&folded_key(&previous.token.text))
-            {
-                let key = folded_key(&format!("{}{}", previous.token.text, token.text));
-                let powers: BTreeSet<_> = self
-                    .entries(&key)
-                    .filter(|(_, s)| s.reading.factors.iter().any(|(_, n)| *n > 1))
-                    .filter_map(|(_, s)| s.language.clone())
-                    .collect();
-                if !powers.is_empty() {
-                    recorded = Some(powers);
-                }
-            }
-            // A written calendar length is also a name for the
-            // complete quantity even if the number is read separately.
-            if languages.len() > 1
-                && after
-                && token.space
-                && token.kind == TokenKind::Word
-                && let Some(previous) = phrases.last()
-            {
-                let text = format!("{} {}", previous.token.text, token.text);
-                let named: BTreeSet<_> = self
-                    .entries(&folded_key(&text))
-                    .filter(|(_, spelling)| spelling.name)
-                    .filter_map(|(_, spelling)| spelling.language.clone())
-                    .collect();
-                if !named.is_empty() {
-                    recorded = Some(named);
-                }
-            }
-            if !token.space
-                && codes.is_empty()
-                && let Some(previous) = phrases.last()
-                && previous.token.text == "-"
-                && self
-                    .words
-                    .get(&folded_key(&token.text))
-                    .is_some_and(|words| {
-                        words.iter().any(|w| matches!(w.sense, Sense::Constant(_)))
-                    })
-            {
-                recorded = Some(self.known_languages(&format!("-{}", token.text), false));
-            }
+            let recorded = self
+                .joined_languages(phrases.last(), &token, codes.is_empty())
+                .or(compound_languages)
+                .or(ratio);
             if token.kind == TokenKind::Word
                 && !token.space
                 && !phrases.is_empty()
@@ -991,6 +943,7 @@ impl Parser {
                 phrases.push(prefix);
             }
             phrases.push(Phrase {
+                rate_factor: token.span.start < rate_end,
                 token,
                 zones,
                 languages: codes,
@@ -1017,6 +970,24 @@ impl Parser {
                 }
             }
         }
+        Ok((phrases, compound))
+    }
+
+    fn terms(
+        &self,
+        q: &Query,
+        tokens: &[Token],
+        phrases: &[Phrase],
+        short: bool,
+    ) -> Result<Vec<Term>, ParseError> {
+        let whole = Span {
+            start: 0,
+            end: q.text.encode_utf16().count(),
+        };
+        let too_large = ParseError {
+            span: whole,
+            reason: Reason::TooComplex,
+        };
         let mut terms = Vec::new();
         let base = self.language_weights(q);
         let mut size = 0usize;
@@ -1024,42 +995,7 @@ impl Parser {
         for (i, phrase) in phrases.iter().enumerate() {
             q.check_cancelled()?;
             let mut weights = base.clone();
-            let local_zone = phrase.zones.len() > 1 && self.active_languages.len() > 1;
-            if phrase.languages.len() > 1 || local_zone {
-                for other in &phrases {
-                    if other.token.kind != TokenKind::Word
-                        && !(other.token.kind == TokenKind::Sign && other.token.text.contains(' '))
-                        || other.token.span == phrase.token.span
-                        || !local_zone && phrase.languages.is_subset(&other.languages)
-                    {
-                        continue;
-                    }
-                    // Discarded filler cannot promote a competing language.
-                    let key = folded_key(&other.token.text);
-                    if self.words.get(&key).is_some_and(|words| {
-                        (words.iter().any(|w| w.lang.is_none())
-                            && !(other.token.space
-                                && words.iter().any(|w| {
-                                    matches!(w.sense, Sense::Role(Production::Target, _))
-                                }))
-                            || words
-                                .iter()
-                                .all(|w| matches!(w.sense, Sense::Role(Production::Ignore, _))))
-                            && self.entries(&key).next().is_none()
-                    }) {
-                        continue;
-                    }
-                    for code in other
-                        .languages
-                        .iter()
-                        .filter(|c| local_zone || phrase.languages.contains(*c))
-                    {
-                        if let Some(weight) = weights.get_mut(code) {
-                            *weight = (*weight * 1000.).min(1e90)
-                        }
-                    }
-                }
-            }
+            self.context_weights(phrase, phrases, &mut weights);
             let before = terms
                 .last()
                 .is_some_and(|t: &Term| t.token.value().is_some());
@@ -1070,366 +1006,20 @@ impl Parser {
                 && !next.is_some_and(|p| p.token.text == phrase.token.text)
                 && !self.implied_part(&terms, &phrase.token.text)
             {
-                self.local_evidence(phrase, &phrases, &mut weights);
+                self.local_evidence(phrase, phrases, &mut weights);
             }
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
             self.resolve_scale(&mut options, &terms, phrase, next, q, &weights);
-            // A shared name can open a function argument at the start
-            // of an operand. A slash still introduces a denominator.
-            let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
-            if options.len() > 1 && options.iter().any(|a| a.uses.iter().any(prefix)) {
-                let operand = terms.last().is_none_or(|term| {
-                    if term.token.text == "/"
-                        || term
-                            .options
-                            .iter()
-                            .any(|a| a.has(|r| matches!(r, Production::JoinUnits)))
-                    {
-                        return false;
-                    }
-                    matches!(term.token.text.as_str(), "(" | "+" | "-" | "*" | "^")
-                        || term.options.iter().any(|a| {
-                            a.uses.iter().any(|s| matches!(s, Sense::Operator(_)))
-                                || a.has(|r| matches!(r, Production::Infix(PHRASE, ..)))
-                        })
-                });
-                // A symbol written before an amount keeps that meaning
-                // unless parentheses explicitly mark a function call.
-                let mut spellings = options
-                    .iter()
-                    .filter_map(|a| self.data.spellings.get(a.unit?))
-                    .filter(|unit| {
-                        let name = phrase_key(&unit.text);
-                        name == phrase.token.text
-                            || !unit.case_sensitive
-                                && name.to_lowercase() == phrase.token.text.to_lowercase()
-                    });
-                let shared = spellings.clone().next().is_some();
-                let prefix_unit = spellings.any(|s| s.written_before);
-                if next.is_some_and(|p| p.token.text == "(") {
-                    options.retain(|a| a.unit.is_none());
-                } else if shared && (!operand || prefix_unit) {
-                    options.retain_mut(|a| {
-                        let used = a.uses.is_empty();
-                        a.uses.retain(|s| !prefix(s));
-                        used || !a.uses.is_empty()
-                    });
-                } else if terms.last().is_some_and(|t| t.token.text == "%")
-                    && options.iter().any(|o| o.roles().next().is_some())
-                {
-                    // A word immediately after a percentage can introduce
-                    // its base. A bare function is the secondary reading.
-                    for o in options.iter_mut().filter(|o| o.uses.iter().any(prefix)) {
-                        o.cost = o.cost.saturating_add(100);
-                    }
-                }
-            }
-            if phrase.token.kind == TokenKind::Word
-                && let Some(n) = self.roman_literal(&phrase.token.text)
-            {
-                options.push(Alternative {
-                    uses: vec![Sense::Numeral(n)],
-                    cost: 200_000,
-                    ..Default::default()
-                });
-            }
-            // A capitalized zone, a source before another zone or an
-            // unfinished conversion can coincide with weekday initials.
-            if terms.last().is_some_and(|t| {
-                t.options.iter().any(|a| {
-                    a.has(|r| matches!(r, Production::Meridiem(_) | Production::ClockSuffix))
-                })
-            }) {
-                let zone = !phrase.zones.is_empty()
-                    && (phrase.token.text.chars().all(char::is_uppercase)
-                        || phrases
-                            .get(i.saturating_add(1))
-                            .is_some_and(|p| !p.zones.is_empty()));
-                let same_language = options.iter().any(|a| {
-                    a.has(|r| matches!(r, Production::Target))
-                        && terms.last().is_some_and(|t| {
-                            t.options.iter().any(|prefix| {
-                                prefix.has(|r| matches!(r, Production::Meridiem(_)))
-                                    && !prefix.languages.is_disjoint(&a.languages)
-                            })
-                        })
-                });
-                let target = options
-                    .iter()
-                    .filter(|a| a.has(|r| matches!(r, Production::Target)))
-                    .map(|a| a.cost)
-                    .min();
-                options.retain(|a| {
-                    !(zone || same_language || target.is_some_and(|cost| cost < a.cost))
-                        || !a.uses.iter().any(|s| matches!(s, Sense::Weekday(_)))
-                });
-            }
-            // Between two written places, a conversion word cannot
-            // simultaneously attach a weekday to the clock.
-            if terms
-                .last()
-                .is_some_and(|t| t.options.iter().any(|o| o.zone.is_some()))
-                && next.is_some_and(|p| !p.zones.is_empty())
-                && options
-                    .iter()
-                    .any(|o| o.has(|p| matches!(p, Production::Target)))
-            {
-                options.retain(|o| !o.uses.iter().any(|s| matches!(s, Sense::Weekday(_))));
-            }
-            // When a long clock phrase is retried as a range, an
-            // optional article is outside the explicit clock fields.
-            if short
-                && terms.last().is_some_and(|prev| {
-                    prev.options.iter().any(|a| {
-                        a.has(|r| matches!(r, Production::RangeEnd | Production::RangeMiddle))
-                    })
-                })
-                && options
-                    .iter()
-                    .any(|o| o.has(|r| matches!(r, Production::Ignore)))
-                && phrases
-                    .get(i.saturating_add(2))
-                    .is_some_and(|p| p.token.text == ":")
-            {
-                options.retain(|o| !o.has(|r| matches!(r, Production::ClockPrefix)));
-            }
-            // Before an explicit output format, a separate conversion
-            // word does not multiply the input by a constant.
-            if before
-                && phrase.token.space
-                && options
-                    .iter()
-                    .any(|o| o.has(|r| matches!(r, Production::Target)))
-                && next.is_some_and(|p| {
-                    self.words
-                        .get(&folded_key(&p.token.text))
-                        .is_some_and(|ws| {
-                            ws.iter()
-                                .any(|w| matches!(w.sense, Sense::Role(Production::RomanFormat, _)))
-                        })
-                })
-            {
-                options.retain(|a| !a.uses.iter().any(|s| matches!(s, Sense::Constant(_))));
-            }
-            if options.len() > 1
-                && next.is_none_or(|p| {
-                    p.token.kind == TokenKind::Sign
-                        && !matches!(p.token.text.as_str(), "(" | "-" | "+")
-                        || p.token.kind == TokenKind::Word
-                            && self.joins_units(&folded_key(&p.token.text))
-                })
-            {
-                // A spelling offered on both sides has only one usable
-                // reading if the next token cannot start its amount.
-                let afters: Vec<_> = options
-                    .iter()
-                    .filter_map(|a| self.data.spellings.get(a.unit?))
-                    .filter(|u| u.written_after)
-                    .map(|u| &u.reading)
-                    .collect();
-                options.retain(|a| {
-                    a.unit
-                        .and_then(|i| self.data.spellings.get(i))
-                        .is_none_or(|u| u.written_after || !afters.contains(&&u.reading))
-                });
-            }
-            // Dropping a question before a bare unit would change an
-            // incompatible conversion into an unrelated quotient.
-            let asks_unit = next
-                .is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some())
-                && phrases
-                    .get(i.saturating_add(2))
-                    .is_none_or(|p| p.token.value().is_none());
-            if asks_unit
-                && options.iter().any(|o| {
-                    o.has(|p| matches!(p, Production::UnitQuestion))
-                        && o.has(|p| matches!(p, Production::Target))
-                })
-            {
-                if terms.is_empty() || terms.last().is_some_and(|t| t.token.text == "(") {
-                    options.retain(|o| !o.has(|p| matches!(p, Production::Ignore)));
-                } else {
-                    for o in &mut options {
-                        if o.has(|p| matches!(p, Production::Ignore)) {
-                            o.requires_conversion = true;
-                        }
-                    }
-                }
-            }
-            if options.iter().any(|o| o.unit.is_some())
-                && terms.last().is_some_and(|t| {
-                    t.options
-                        .iter()
-                        .any(|o| o.has(|p| matches!(p, Production::CountQuestion)))
-                })
-                && next.is_some_and(|p| self.joins_units(&folded_key(&p.token.text)))
-            {
-                options.retain(|o| !o.has(|p| matches!(p, Production::Ignore)));
-            }
-            let joining = options
-                .iter()
-                .any(|option| option.has(|r| matches!(r, Production::JoinUnits)))
-                && terms
-                    .last()
-                    .is_some_and(|prior| prior.options.iter().any(|o| o.unit.is_some()))
-                && next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some());
-            // A written sign separates a sum. Prefer a compatible unit
-            // over reading the preceding word as a second sign.
-            let can_be_unit = options.iter().any(|a| a.unit.is_some());
-            let before_sign =
-                can_be_unit && next.is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"));
-            if can_be_unit
-                && terms.last().is_some_and(|t| {
-                    t.token.text == "/"
-                        || before_sign
-                            && t.options
-                                .iter()
-                                .any(|a| a.has(|p| matches!(p, Production::JoinUnits)))
-                })
-            {
-                // A unit following a slash is a divisor. Treating it as
-                // a sign would erase the unit and negate the next amount.
-                options.retain(|a| {
-                    !a.uses
-                        .iter()
-                        .any(|s| matches!(s, Sense::Operator(Operator::Add | Operator::Subtract)))
-                });
-            }
-            // An attached power cannot negate a quantity. A connector
-            // reading is still available explicitly. Numeric scales
-            // can take digits of their own.
-            if options.len() > 1
-                && next.is_some_and(|p| {
-                    phrase.token.takes_power(
-                        &p.token,
-                        phrases.get(i.saturating_add(2)).map(|word| &word.token),
-                    )
-                })
-                && options.iter().any(|a| a.unit.is_some())
-            {
-                options.retain(|a| {
-                    !a.uses
-                        .iter()
-                        .any(|s| matches!(s, Sense::Operator(Operator::Subtract)))
-                });
-                for option in &mut options {
-                    option.splits_power =
-                        option.unit.is_none() && option.has(|r| matches!(r, Production::Target));
-                }
-            }
-            let attached_constant = before
-                && !phrase.token.space
-                && options
-                    .iter()
-                    .any(|o| o.uses.iter().any(|s| matches!(s, Sense::Constant(_))))
-                && next.is_some_and(|p| !p.token.space && p.token.text == "%");
-            let counted = before && options.iter().any(|a| a.unit.is_some());
-            for option in &mut options {
-                if attached_constant && option.has(|r| matches!(r, Production::Target)) {
-                    option.cost = option.cost.saturating_add(5000);
-                }
-                if counted && option.has(|r| matches!(r, Production::AmountEach)) {
-                    option.cost = option.cost.saturating_add(2000);
-                }
-                if before
-                    && before_sign
-                    && (option.roles().next().is_some()
-                        || option.uses.iter().any(|s| {
-                            matches!(s, Sense::Operator(Operator::Add | Operator::Subtract))
-                        }))
-                {
-                    option.cost = option.cost.saturating_add(3000);
-                }
-                if joining && option.has(|r| matches!(r, Production::JoinUnits)) {
-                    option.cost = option.cost.saturating_sub(100);
-                }
-                if joining && option.uses.iter().any(|s| matches!(s, Sense::Constant(_))) {
-                    option.cost = option.cost.saturating_add(10_000);
-                }
-                if option
-                    .unit
-                    .and_then(|i| self.data.spellings.get(i))
-                    .is_some_and(|u| u.written_before && !u.written_after)
-                    && next.is_some_and(|p| p.token.value().is_some())
-                {
-                    option.cost = option.cost.saturating_sub(100);
-                }
-                if option.uses.iter().any(|s| matches!(s, Sense::Function(_)))
-                    && next.is_some_and(|p| p.token.text == "(")
-                {
-                    option.cost = option.cost.saturating_sub(3100);
-                }
-                if option.uses.iter().any(|s| matches!(s, Sense::Suffix(_)))
-                    && phrase.token.text.chars().count() > 3
-                    && before
-                {
-                    option.cost = option.cost.saturating_sub(3100);
-                }
-                if option
-                    .uses
-                    .iter()
-                    .any(|s| matches!(s, Sense::Operator(Operator::Subtract)))
-                    && phrase.token.text.chars().count() == 1
-                    && before
-                {
-                    option.cost = option.cost.saturating_add(100);
-                }
-                if option.has(|r| matches!(r, Production::ShortDigits))
-                    && before
-                    && !phrase.token.space
-                {
-                    option.cost = option.cost.saturating_sub(400);
-                }
-                if option.uses.iter().any(
-                    |s| matches!(s,Sense::Scale(n) if n.stands_alone && n.text==phrase.token.text),
-                ) && (!phrase.token.space || next.is_none())
-                {
-                    // An explicit conversion still wins an otherwise tied scale.
-                    option.cost = option.cost.saturating_sub(199);
-                }
-            }
-            if phrase.languages.len() > 1 {
-                Self::contested_connector(&mut options, phrase, terms.last(), next);
-            }
-            if before && next.is_some() && options.iter().any(|o| o.unit.is_some()) {
-                let weaker =
-                    |o: &Alternative| o.weaker_word && o.has(|r| matches!(r, Production::Target));
-                if options.iter().any(weaker) {
-                    if next.is_some_and(|n| n.token.text == phrase.token.text) {
-                        // The repeated connector already has a position
-                        // after the quantity, so the first name measures it.
-                        options.retain(|o| !weaker(o));
-                    } else if self.implied_part(&terms, &phrase.token.text)
-                        && next.is_some_and(|n| {
-                            self.entries(&folded_key(&n.token.text)).next().is_some()
-                        })
-                    {
-                        // An amount attached to the larger unit already
-                        // implies its smaller part. The shared symbol
-                        // before another unit introduces the target.
-                        for o in options.iter_mut().filter(|o| weaker(o)) {
-                            o.cost = o.cost.saturating_sub(100_000);
-                        }
-                    } else if matches!(terms.as_slice(), [.., operator, _] if operator.token.text == "^")
-                    {
-                        // An exponent ends the value. A unit of the
-                        // preferred language can now start the target list.
-                        for o in &mut options {
-                            o.list_member |= o.unit.is_some();
-                        }
-                    } else if matches!(terms.as_slice(), [.., numerator, operator, _]
-                        if operator.token.text == "/" && (numerator.options.iter().any(|a|
-                            a.uses.iter().any(|s| matches!(s, Sense::Constant(_))))
-                            || self.entries(&folded_key(&phrase.token.text)).any(|(_,s)| s.fallback)))
-                    {
-                        // A target after a numeric divisor applies to the
-                        // whole ratio, even next to a borrowed symbol.
-                        for o in options.iter_mut().filter(|o| weaker(o)) {
-                            o.cost = o.cost.saturating_sub(100_000);
-                        }
-                    }
-                }
-            }
+            let following = phrases.get(i.saturating_add(2));
+            self.function_names(
+                phrase,
+                terms.last(),
+                phrases.get(i.saturating_add(1)..).unwrap_or_default(),
+                &mut options,
+            );
+            Self::clock_markers(phrase, terms.last(), next, following, short, &mut options);
+            self.word_context(&terms, phrase, next, following, &mut options);
+            self.rank_connectors(&terms, phrase, next, &mut options);
             options.sort_by_key(|o| o.cost);
             // Units with a common measure can only form a descending
             // sum in their preferred sizes. A change of case must not
@@ -1530,19 +1120,16 @@ impl Parser {
                         && marker.options.iter().any(|a| a.has(|r| matches!(r, Production::RangeStartSuffix))));
             let mut token = phrase.token.clone();
             if options.len() > 1
-                && next.is_some_and(|word| {
-                    self.words
-                        .get(&folded_key(&word.token.text))
-                        .is_some_and(|words| {
-                            words.iter().any(|w| {
-                                matches!(w.sense, Sense::Role(Production::UnitQuestion, _))
-                            })
-                        })
+                && next.is_some_and(|p| {
+                    self.role_in(&folded_key(&p.token.text), |r| {
+                        matches!(r, Production::UnitQuestion)
+                    })
                 })
             {
                 self.question_unit(&mut token, &mut options);
             }
             terms.push(Term {
+                rate_factor: phrase.rate_factor,
                 token,
                 options,
                 languages: if optional_end {
@@ -1556,6 +1143,172 @@ impl Parser {
                 },
             });
         }
+        Ok(terms)
+    }
+
+    fn word_context(
+        &self,
+        terms: &[Term],
+        phrase: &Phrase,
+        next: Option<&Phrase>,
+        following: Option<&Phrase>,
+        options: &mut Vec<Alternative>,
+    ) {
+        let before = terms.last().is_some_and(|t| t.token.value().is_some());
+        // Before an explicit output format, a separate conversion
+        // word does not multiply the input by a constant.
+        if before
+            && phrase.token.space
+            && options
+                .iter()
+                .any(|o| o.has(|r| matches!(r, Production::Target)))
+            && next.is_some_and(|p| {
+                self.role_in(&folded_key(&p.token.text), |r| {
+                    matches!(r, Production::RomanFormat)
+                })
+            })
+        {
+            options.retain(|a| !a.uses.iter().any(|s| matches!(s, Sense::Constant(_))));
+        }
+        if options.len() > 1
+            && next.is_none_or(|p| {
+                p.token.kind == TokenKind::Sign && !matches!(p.token.text.as_str(), "(" | "-" | "+")
+                    || p.token.kind == TokenKind::Word
+                        && self.joins_units(&folded_key(&p.token.text))
+            })
+        {
+            // A spelling offered on both sides has only one usable
+            // reading if the next token cannot start its amount.
+            let afters: Vec<_> = options
+                .iter()
+                .filter_map(|a| self.data.spellings.get(a.unit?))
+                .filter(|u| u.written_after)
+                .map(|u| &u.reading)
+                .collect();
+            options.retain(|a| {
+                a.unit
+                    .and_then(|i| self.data.spellings.get(i))
+                    .is_none_or(|u| u.written_after || !afters.contains(&&u.reading))
+            });
+        }
+        // Dropping a question before a bare unit would change an
+        // incompatible conversion into an unrelated quotient.
+        let asks_unit = next
+            .is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some())
+            && following.is_none_or(|p| p.token.value().is_none());
+        if asks_unit
+            && options.iter().any(|o| {
+                o.has(|p| matches!(p, Production::UnitQuestion))
+                    && o.has(|p| matches!(p, Production::Target))
+            })
+        {
+            if terms.is_empty() || terms.last().is_some_and(|t| t.token.text == "(") {
+                options.retain(|o| !o.has(|p| matches!(p, Production::Ignore)));
+            } else {
+                for o in options.iter_mut() {
+                    if o.has(|p| matches!(p, Production::Ignore)) {
+                        o.requires_conversion = true;
+                    }
+                }
+            }
+        }
+        // A written sign separates a sum. Prefer a compatible unit
+        // over reading the preceding word as a second sign.
+        let can_be_unit = options.iter().any(|a| a.unit.is_some());
+        let before_sign =
+            can_be_unit && next.is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"));
+        if can_be_unit
+            && terms.last().is_some_and(|t| {
+                t.token.text == "/"
+                    || before_sign
+                        && t.options
+                            .iter()
+                            .any(|a| a.has(|p| matches!(p, Production::JoinUnits)))
+            })
+        {
+            // A unit following a slash is a divisor. Treating it as
+            // a sign would erase the unit and negate the next amount.
+            options.retain(|a| {
+                !a.uses
+                    .iter()
+                    .any(|s| matches!(s, Sense::Operator(Operator::Add | Operator::Subtract)))
+            });
+        }
+        // An attached power cannot negate a quantity. A connector
+        // reading is still available explicitly. Numeric scales
+        // can take digits of their own.
+        if options.len() > 1
+            && next.is_some_and(|p| {
+                phrase
+                    .token
+                    .takes_power(&p.token, following.map(|word| &word.token))
+            })
+            && options.iter().any(|a| a.unit.is_some())
+        {
+            options.retain(|a| {
+                !a.uses
+                    .iter()
+                    .any(|s| matches!(s, Sense::Operator(Operator::Subtract)))
+            });
+            for option in options.iter_mut() {
+                option.splits_power =
+                    option.unit.is_none() && option.has(|r| matches!(r, Production::Target));
+            }
+        }
+        Self::word_costs(phrase, next, before, before_sign, options);
+    }
+
+    fn rank_connectors(
+        &self,
+        terms: &[Term],
+        phrase: &Phrase,
+        next: Option<&Phrase>,
+        options: &mut Vec<Alternative>,
+    ) {
+        // Between unit names, prefer a written quotient over a
+        // second amount with an inferred subunit.
+        if terms
+            .last()
+            .is_some_and(|t| t.options.iter().any(|a| a.unit.is_some()))
+            && next.is_some_and(|p| self.entries(&folded_key(&p.token.text)).next().is_some())
+        {
+            for option in options
+                .iter_mut()
+                .filter(|a| a.has(|p| matches!(p, Production::JoinUnits)))
+            {
+                option.cost = option.cost.saturating_sub(weights::WRITTEN_QUOTIENT);
+            }
+        }
+        let before = terms.last().is_some_and(|t| t.token.value().is_some());
+        if phrase.languages.len() > 1 {
+            Self::contested_connector(options, phrase, terms.last(), next);
+        }
+        let Some(next) = next else { return };
+        let weaker = |o: &Alternative| o.weaker_word && o.has(|r| matches!(r, Production::Target));
+        if !before || !options.iter().any(weaker) || !options.iter().any(|o| o.unit.is_some()) {
+            return;
+        }
+        // A numeric divisor of a constant or the last count of a mixed
+        // quantity can finish the value before the conversion word.
+        let quotient = matches!(terms, [.., numerator, operator, _] if operator.token.text == "/"
+            && numerator.options.iter().any(|a| a.uses.iter().any(|s| matches!(s, Sense::Constant(_)))));
+        if next.token.text == phrase.token.text {
+            options.retain(|o| !weaker(o));
+        } else if quotient
+            || self.implied_part(terms, &phrase.token.text)
+                && self.entries(&folded_key(&next.token.text)).next().is_some()
+        {
+            for option in options.iter_mut().filter(|o| weaker(o)) {
+                option.cost = option.cost.saturating_sub(weights::LANGUAGE_PREFERENCE);
+            }
+        } else if matches!(terms,[..,operator,_] if operator.token.text=="^") {
+            for option in options {
+                option.list_member |= option.unit.is_some();
+            }
+        }
+    }
+
+    fn paired_endings(terms: &mut Vec<Term>) {
         // With paired particles the first marks the end of the whole
         // expression, including any division before its final operand.
         if let [_, middle @ .., _, last] = terms.as_mut_slice()
@@ -1578,7 +1331,7 @@ impl Parser {
         // An explicit half-day mark after an hour establishes clock syntax
         // even where the chosen operator cannot accept a time of day.
         let mut hour = false;
-        for term in &mut terms {
+        for term in terms.iter_mut() {
             if hour
                 && term
                     .options
@@ -1641,13 +1394,227 @@ impl Parser {
             marker.options.retain(start);
             end.options.retain(suffix);
         }
-        disambiguate_connectors(&mut terms);
-        Ok(Sentence {
-            terms,
-            compound,
-            language_count: languages.len(),
-        })
     }
+
+    fn function_names(
+        &self,
+        phrase: &Phrase,
+        previous: Option<&Term>,
+        rest: &[Phrase],
+        options: &mut Vec<Alternative>,
+    ) {
+        let prefix = |sense: &Sense| matches!(sense, Sense::Function(f) if !f.after);
+        if options.iter().any(|a| a.uses.iter().any(prefix)) {
+            // Numbers, divisors and conversion markers introduce a unit.
+            // Only an explicit call can override that reading.
+            let target = previous.is_some_and(|term| {
+                term.options
+                    .iter()
+                    .any(|a| a.has(|p| matches!(p, Production::Target)))
+            });
+            let signed = rest
+                .first()
+                .is_some_and(|p| matches!(p.token.text.as_str(), "+" | "-"));
+            let adjustment = signed && rest.get(2).is_some_and(|p| p.token.text == "%");
+            let unit_position = target
+                || previous.is_some_and(|term| {
+                    !matches!(term.token.kind, TokenKind::Word | TokenKind::Sign)
+                        || term.token.text == "/"
+                        || adjustment && term.token.text == "*"
+                        || term.options.iter().any(|a| {
+                            a.has(|p| matches!(p, Production::JoinUnits | Production::Divisor))
+                                || a.uses.iter().any(|sense| match sense {
+                                    Sense::Operator(Operator::Divide)
+                                    | Sense::Number(_)
+                                    | Sense::Numeral(_)
+                                    | Sense::Constant(_)
+                                    | Sense::Scale(_) => true,
+                                    Sense::Operator(Operator::Multiply) => adjustment,
+                                    _ => false,
+                                })
+                        })
+                });
+            // A symbol written before an amount keeps that meaning
+            // unless parentheses explicitly mark a function call.
+            let mut spellings = options
+                .iter()
+                .filter_map(|a| self.data.spellings.get(a.unit?))
+                .filter(|unit| {
+                    let name = phrase_key(&unit.text);
+                    name == phrase.token.text
+                        || !unit.case_sensitive
+                            && name.to_lowercase() == phrase.token.text.to_lowercase()
+                });
+            let shared = spellings.clone().next().is_some();
+            let prefix_unit = spellings.any(|s| s.written_before);
+            if rest.first().is_some_and(|p| p.token.text == "(") {
+                // A call must keep its name even if another language can omit it.
+                options.retain(|a| a.unit.is_none() && !a.has(|p| matches!(p, Production::Ignore)));
+            } else if shared && (unit_position || prefix_unit) || target && signed {
+                options.retain_mut(|a| {
+                    let used = a.uses.is_empty();
+                    a.uses.retain(|s| !prefix(s));
+                    used || !a.uses.is_empty()
+                });
+            } else if previous.is_some_and(|t| t.token.text == "%")
+                && options.iter().any(|o| o.roles().next().is_some())
+            {
+                // A word immediately after a percentage can introduce
+                // its base. A bare function is the secondary reading.
+                for o in options.iter_mut().filter(|o| o.uses.iter().any(prefix)) {
+                    o.cost = o.cost.saturating_add(weights::POST_PERCENT_FUNCTION);
+                }
+            }
+        }
+        if phrase.token.kind == TokenKind::Word
+            && let Some(n) = self.roman_literal(&phrase.token.text)
+        {
+            options.push(Alternative {
+                uses: vec![Sense::Numeral(n)],
+                cost: weights::ROMAN_LITERAL,
+                ..Default::default()
+            });
+        }
+    }
+
+    fn clock_markers(
+        phrase: &Phrase,
+        previous: Option<&Term>,
+        next: Option<&Phrase>,
+        following: Option<&Phrase>,
+        short: bool,
+        options: &mut Vec<Alternative>,
+    ) {
+        use Production::*;
+        let Some(previous) = previous else { return };
+        let has = |role: fn(Production) -> bool| previous.options.iter().any(|a| a.has(role));
+        let weekday = |a: &Alternative| a.uses.iter().any(|s| matches!(s, Sense::Weekday(_)));
+        // A weekday initial may instead connect two places or name the
+        // source of a conversion after a marked clock.
+        if options.iter().any(weekday) {
+            let target = |a: &&Alternative| a.has(|r| matches!(r, Target));
+            let to_place = next.is_some_and(|p| !p.zones.is_empty());
+            let marked = has(|r| matches!(r, Meridiem(_) | ClockSuffix));
+            let zone = !phrase.zones.is_empty()
+                && (phrase.token.text.chars().all(char::is_uppercase) || to_place);
+            let between = to_place && previous.options.iter().any(|a| a.zone.is_some());
+            let shared = options.iter().filter(target).any(|a| {
+                previous.options.iter().any(|prefix| {
+                    prefix.has(|r| matches!(r, Meridiem(_)))
+                        && !prefix.languages.is_disjoint(&a.languages)
+                })
+            });
+            let cost = options.iter().filter(target).map(|a| a.cost).min();
+            options.retain(|a| {
+                !weekday(a)
+                    || !(between && cost.is_some()
+                        || marked && (zone || shared || cost.is_some_and(|c| c < a.cost)))
+            });
+        }
+        // An optional article after a range marker lies outside the
+        // explicit clock fields on the shorter reading.
+        if short
+            && has(|p| matches!(p, RangeEnd | RangeMiddle))
+            && following.is_some_and(|p| p.token.text == ":")
+            && options.iter().any(|a| a.has(|r| matches!(r, Ignore)))
+        {
+            options.retain(|a| !a.has(|r| matches!(r, ClockPrefix)));
+        }
+    }
+
+    fn word_costs(
+        phrase: &Phrase,
+        next: Option<&Phrase>,
+        before: bool,
+        before_sign: bool,
+        options: &mut [Alternative],
+    ) {
+        let attached_constant = before
+            && !phrase.token.space
+            && options
+                .iter()
+                .any(|o| o.uses.iter().any(|s| matches!(s, Sense::Constant(_))))
+            && next.is_some_and(|p| !p.token.space && p.token.text == "%");
+        for option in options {
+            if attached_constant && option.has(|r| matches!(r, Production::Target)) {
+                option.cost = option.cost.saturating_add(weights::TARGET_BEFORE_PERCENT);
+            }
+            if before
+                && before_sign
+                && (option.roles().next().is_some()
+                    || option
+                        .uses
+                        .iter()
+                        .any(|s| matches!(s, Sense::Operator(Operator::Add | Operator::Subtract))))
+            {
+                option.cost = option.cost.saturating_add(weights::WORD_BEFORE_SIGN);
+            }
+            if option.uses.iter().any(|s| matches!(s, Sense::Suffix(_)))
+                && phrase.token.text.chars().count() > 3
+                && before
+            {
+                option.cost = option.cost.saturating_sub(weights::LONG_SUFFIX);
+            }
+            if option
+                .uses
+                .iter()
+                .any(|s| matches!(s, Sense::Operator(Operator::Subtract)))
+                && phrase.token.text.chars().count() == 1
+                && before
+            {
+                option.cost = option.cost.saturating_add(weights::SHORT_MINUS);
+            }
+            if option
+                .uses
+                .iter()
+                .any(|s| matches!(s,Sense::Scale(n) if n.stands_alone && n.text==phrase.token.text))
+                && (!phrase.token.space || next.is_none())
+            {
+                // An explicit conversion still wins an otherwise tied scale.
+                option.cost = option.cost.saturating_sub(weights::ATTACHED_SCALE);
+            }
+        }
+    }
+
+    fn context_weights(&self, phrase: &Phrase, phrases: &[Phrase], weights: &mut Weights) {
+        let local_zone = phrase.zones.len() > 1 && self.active_languages.len() > 1;
+        if phrase.languages.len() > 1 || local_zone {
+            for other in phrases {
+                if other.token.kind != TokenKind::Word
+                    && !(other.token.kind == TokenKind::Sign && other.token.text.contains(' '))
+                    || other.token.span == phrase.token.span
+                    || !local_zone && phrase.languages.is_subset(&other.languages)
+                {
+                    continue;
+                }
+                // Discarded filler cannot promote a competing language.
+                let key = folded_key(&other.token.text);
+                if self.words.get(&key).is_some_and(|words| {
+                    (words.iter().any(|w| w.lang.is_none())
+                        && !(other.token.space
+                            && words
+                                .iter()
+                                .any(|w| matches!(w.sense, Sense::Role(Production::Target, _))))
+                        || words
+                            .iter()
+                            .all(|w| matches!(w.sense, Sense::Role(Production::Ignore, _))))
+                        && self.entries(&key).next().is_none()
+                }) {
+                    continue;
+                }
+                for code in other
+                    .languages
+                    .iter()
+                    .filter(|c| local_zone || phrase.languages.contains(*c))
+                {
+                    if let Some(weight) = weights.get_mut(code) {
+                        *weight = (*weight * weights::WORD_EVIDENCE).min(1e90)
+                    }
+                }
+            }
+        }
+    }
+
     // Prefer a local abbreviation to an international alias when
     // deciding whether a word scales, converts or measures a number.
     fn local_evidence(&self, phrase: &Phrase, phrases: &[Phrase], weights: &mut Weights) {
@@ -1689,7 +1656,7 @@ impl Parser {
                     if self.entries(&key).any(|(_, s)| {
                         !s.international_alias && !s.fallback && s.language.as_ref() == Some(code)
                     }) {
-                        *weight = (*weight * 1000.).min(1e90);
+                        *weight = (*weight * weights::WORD_EVIDENCE).min(1e90);
                     }
                 }
             }
@@ -1762,7 +1729,7 @@ impl Parser {
                     if (part && scale(option) || !part && number && option.unit.is_some())
                         && !option.reading.as_ref().is_some_and(|r| q.uses(r) > 0.)
                     {
-                        option.cost = option.cost.saturating_add(100_000);
+                        option.cost = option.cost.saturating_add(weights::LANGUAGE_PREFERENCE);
                     }
                 }
             }
@@ -1879,7 +1846,9 @@ impl Parser {
                     o.uses.push(Sense::Role(Production::TargetForm, None));
                 }
             }
-            if unit_count > 0
+            // As part of a spelled rate a unit cannot shift a clock.
+            if !p.rate_factor
+                && unit_count > 0
                 && uses.iter().any(|s| {
                     matches!(
                         s,
@@ -1906,7 +1875,7 @@ impl Parser {
                         cost: if uses.is_empty() && unit_count == 0 {
                             0
                         } else {
-                            20_000
+                            weights::IGNORED_READING
                         },
                         ..Default::default()
                     },
@@ -1928,7 +1897,7 @@ impl Parser {
                         Sense::Role(Production::ClockPrefix | Production::ClockSuffix, _)
                     )
                 }) {
-                2000
+                weights::CLOCK_OR_UNIT
             } else if unit_count > 0
                 && is_function
                 && (after_number
@@ -1938,16 +1907,16 @@ impl Parser {
                             .is_some_and(|s| s.written_before)
                     }))
             {
-                3000
+                weights::FUNCTION_OR_UNIT
             } else if unit_count > 0 && is_word && after_number {
                 if uses.iter().any(|s| matches!(s, Sense::Scale(_))) {
                     if exact_scale && points > prior {
                         0
                     } else {
-                        180
+                        weights::SCALE_OR_UNIT
                     }
                 } else {
-                    400
+                    weights::NUMBER_OR_UNIT
                 }
             } else {
                 0
@@ -1995,12 +1964,12 @@ impl Parser {
                             Sense::Role(Production::Sides | Production::LeadingRate, _)
                         )
                     }) {
-                        -1
+                        weights::LEADING_INFIX
                     } else if senses
                         .iter()
                         .any(|s| matches!(s, Sense::Role(Production::JoinUnits, _)))
                     {
-                        100
+                        weights::DIVISOR_INFIX
                     } else {
                         0
                     };
@@ -2055,13 +2024,6 @@ impl Parser {
                 .copied()
                 .fold(0., f64::max);
             for (_, alt) in out.iter_mut().skip(unit_count) {
-                if !after_number
-                    && alt
-                        .number_word()
-                        .is_some_and(|w| w.kind == NumberWordKind::Scale)
-                {
-                    alt.reading = None;
-                }
                 if after_number
                     && alt.roles().next().is_some()
                     && !alt.languages.is_empty()
@@ -2071,7 +2033,7 @@ impl Parser {
                         .all(|l| weights.get(l).is_some_and(|w| *w < first_unit))
                 {
                     alt.weaker_word = true;
-                    alt.cost = alt.cost.saturating_add(100_000);
+                    alt.cost = alt.cost.saturating_add(weights::LANGUAGE_PREFERENCE);
                 }
             }
             out.retain(|(_, a)| {
@@ -2085,23 +2047,20 @@ impl Parser {
             .map(|(points, _)| *points)
             .fold(0f64, f64::max);
         for (points, alt) in &mut out {
-            if *points < best_scale && alt.uses.iter().any(|s| matches!(s, Sense::Scale(_))) {
-                alt.cost = alt.cost.saturating_add(100_000);
-            }
             let ratio = best / points.max(f64::MIN_POSITIVE);
             let other = prior / points.max(f64::MIN_POSITIVE);
             let mut cost = if alt.reading.is_some() {
-                100. * ratio.log2()
+                weights::LEXICAL_STEP * ratio.log2()
             } else {
                 0.
             };
             // A scale sharing a symbol with several units cannot rule
             // out the less common unit that fits the following target.
-            if other >= 5.
+            if other >= weights::RARE_UNIT_RATIO
                 && alt.unit.is_some()
                 && !(p.languages.len() > 1 && after_number && best_scale > 0.)
             {
-                cost += 4000. * other.log2()
+                cost += weights::RARE_UNIT_STEP * other.log2()
             }
             let learned = alt.reading.as_ref().is_some_and(|r| q.uses(r) > 0.);
             // Keep the language preference for operators and numeric
@@ -2118,7 +2077,7 @@ impl Parser {
                         })
                     || alt.has(|r| matches!(r, Production::Infix(..))) && unit_count == 0)
             {
-                cost += 50_000.;
+                cost += weights::OTHER_LANGUAGE;
             }
             alt.cost = alt.cost.saturating_add(cost as i32)
         }
@@ -2159,7 +2118,7 @@ impl Parser {
             .collect();
         names.sort_by(|a, b| b.0.total_cmp(&a.0));
         for (rank, (_, alt)) in names.iter_mut().enumerate() {
-            alt.cost = (rank as i32).saturating_mul(100)
+            alt.cost = (rank as i32).saturating_mul(weights::ZONE_STEP)
         }
         out.extend(names);
         // Sentence penalties are whole numbers. Within a tied class retain

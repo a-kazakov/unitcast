@@ -31,7 +31,7 @@ fn short_numbers(node: &Node) -> bool {
 }
 
 impl Reader<'_> {
-    fn at_start(&self) -> bool {
+    pub(super) fn at_start(&self) -> bool {
         self.at == 0
             || self
                 .at
@@ -180,7 +180,7 @@ impl Reader<'_> {
             let all = self.from(start);
             let day = |date| Value::new(Expr::Date(date), all, Shape::of(Kind::Date));
             let elapsed = self.binary(Operator::Subtract, day(last), day(first))?;
-            self.penalty = self.penalty.saturating_sub(1000);
+            self.penalty = self.penalty.saturating_sub(crate::weights::PERIOD_LENGTH);
             // An explicit target following the period replaces the
             // question's unit. Parentheses complete the inner request.
             if self.has(|p| matches!(p, Target)) {
