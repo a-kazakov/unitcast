@@ -9,7 +9,7 @@ fn names_and_qualifiers() {
     let catalog = Catalog::load().unwrap();
     let data = catalog.parser_data(&["en".into()], "en").unwrap();
     let z = data.zones;
-    let lookup = |phrase| z.meanings_of(phrase, &[]).into_iter().next();
+    let lookup = |phrase:&str| z.meanings_of(phrase, &[]).into_iter().next();
     for (name, id) in [
         ("IST", "Asia/Kolkata"),
         ("cst", "America/Chicago"),

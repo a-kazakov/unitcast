@@ -196,3 +196,30 @@ fn sets_and_lengths() {
     assert!(catalog.unit("week").unwrap().length.is_none());
     assert_eq!(catalog.variants("week").count(), 1);
 }
+
+#[test]
+fn counted_factors() {
+    let catalog = Catalog::load().unwrap();
+    let rates = BTreeMap::new();
+    let conversion = catalog.conversion(&rates);
+    let price = catalog.expression("USD/100 mile").unwrap();
+    let simple = catalog.expression("USD/mile").unwrap();
+    assert_eq!(
+        catalog.dimension(&price).unwrap(),
+        catalog.dimension(&simple).unwrap()
+    );
+    assert_eq!(key(&price), "USD/100 mile");
+    assert_eq!(
+        conversion.factor_of(&price).unwrap() * integer(100),
+        conversion.factor_of(&simple).unwrap()
+    );
+    for invalid in [
+        "USD/-1 mile",
+        "USD/0 mile",
+        "USD/1.5 mile",
+        "USD/mile^-2147483648",
+        "USD/mile^2147483647",
+    ] {
+        assert_eq!(catalog.expression(invalid), None);
+    }
+}

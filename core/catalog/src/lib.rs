@@ -6,26 +6,30 @@ mod units;
 pub use scales::*;
 pub use units::*;
 
-#[derive(Debug,Clone,Copy,PartialEq,Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error {
     MalformedTable,
     UnknownUnit,
     UnknownLanguage,
 }
 
-type Result<T> = std::result::Result<T,Error>;
+type Result<T> = std::result::Result<T, Error>;
 use Error::MalformedTable;
 
-fn lines(text:&str) -> impl Iterator<Item=&str> {
-    text.lines().filter(|line|!line.trim().is_empty()&&!line.starts_with('#'))
+fn lines(text: &str) -> impl Iterator<Item = &str> {
+    text.lines()
+        .filter(|line| !line.trim().is_empty() && !line.starts_with('#'))
 }
 
-fn list(text:&str) -> impl Iterator<Item=&str> {
-    text.split(',').map(str::trim).filter(|s|!s.is_empty())
+fn list(text: &str) -> impl Iterator<Item = &str> {
+    text.split(',').map(str::trim).filter(|s| !s.is_empty())
 }
-mod words;
-mod plural;
 mod names;
+mod plural;
 mod spellings;
+mod words;
+pub use names::{Language, SetStyle};
 pub use words::*;
-pub use names::{Language,SetStyle};
+
+mod places;
+pub use places::{BundledZones, place_key};
