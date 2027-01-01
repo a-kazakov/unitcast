@@ -61,6 +61,7 @@ fn bounded_allocations_on_a_phone_stack() {
                 |n| repeated("1 of 2", n, " + ") + " in %",
                 |n| repeated("(1 + 2) of 3", n, " + ") + " in %",
                 |n| repeated("1", n, " of ") + " in %",
+                |n| repeated("20", n, " as % of "),
                 |n| "(".to_owned() + &repeated("1", n, " + ") + ") of 2 in %",
                 |n| repeated("today in Tokyo", n, " "),
                 |n| repeated("$3 each for 5 items", n, " + "),
