@@ -664,13 +664,22 @@ impl Parser {
             }) {
                 let zone =
                     !phrase.zones.is_empty() && phrase.token.text.chars().all(char::is_uppercase);
+                let same_language = options.iter().any(|a| {
+                    a.has(|r| matches!(r, Production::Target))
+                        && terms.last().is_some_and(|t| {
+                            t.options.iter().any(|prefix| {
+                                prefix.has(|r| matches!(r, Production::Meridiem(_)))
+                                    && !prefix.languages.is_disjoint(&a.languages)
+                            })
+                        })
+                });
                 let target = options
                     .iter()
                     .filter(|a| a.has(|r| matches!(r, Production::Target)))
                     .map(|a| a.cost)
                     .min();
                 options.retain(|a| {
-                    !(zone || target.is_some_and(|cost| cost < a.cost))
+                    !(zone || same_language || target.is_some_and(|cost| cost < a.cost))
                         || !a.uses.iter().any(|s| matches!(s, Sense::Weekday(_)))
                 });
             }

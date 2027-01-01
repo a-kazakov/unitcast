@@ -1074,6 +1074,8 @@ impl<'a> Reader<'a> {
                 && self.target_start(false)
             {
                 // Only a final target can omit its conversion word.
+                // A target marked on the unit itself is explicit.
+                let marked = self.has(|r| matches!(r, TargetForm));
                 let start = self.span();
                 left = self.target(left, false)?;
                 if left.moment() && self.has(|p| matches!(p, CurrentMoment)) {
@@ -1082,7 +1084,7 @@ impl<'a> Reader<'a> {
                 if self.token().is_some_and(|t| t.value().is_some()) {
                     return Err(self.failure(Reason::MissingOperator));
                 }
-                if self.word().is_some() {
+                if self.word().is_some() && !(marked && self.is(")")) {
                     return Err(error(Reason::Syntax, start));
                 }
                 continue;

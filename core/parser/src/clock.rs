@@ -574,6 +574,11 @@ impl Reader<'_> {
                     })
                 || start_duration)
         {
+            // A duration inferred from the digits alone is a last resort.
+            // Prefer a stated unit even when optional words precede it.
+            if hour >= 24 && !per {
+                self.penalty = self.penalty.saturating_add(100_000);
+            }
             let short = seconds.is_none()
                 && (hour >= 24
                     || per
@@ -605,6 +610,10 @@ impl Reader<'_> {
                 .is_some_and(|w| w.alt.has(|r| matches!(r, ClockSuffix)));
         if repeated_suffix || prefix.is_some() && (colon || shift != 0) {
             self.penalty = self.penalty.saturating_sub(2100);
+        }
+        // Break ties between a clock marker and a place sharing its spelling.
+        if saved == 0 && (prefix.is_some() || before.is_some()) {
+            self.penalty = self.penalty.saturating_sub(1);
         }
         value.shifted = (1..12).contains(&shift);
 

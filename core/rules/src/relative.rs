@@ -13,7 +13,16 @@ pub(super) fn rule() -> Rule {
                 }
             }),
         )
-        .bind("before", Infix(PHRASE, PHRASE, |_| Action::ReverseSubtract))
+        .bind(
+            "before",
+            Infix(PHRASE, PHRASE, |f| {
+                if f.right_moment && !f.left_moment {
+                    Action::ReverseSubtract
+                } else {
+                    Action::Reject
+                }
+            }),
+        )
         .bind(
             "from",
             Infix(PHRASE, PHRASE, |f| {

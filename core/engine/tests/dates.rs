@@ -336,11 +336,80 @@ fn range_markers_can_also_be_places_and_weekday_abbreviations() {
         e.answer("van 9:00 tot 17:30", &request("en")).answers[0].text,
         "8.5 h"
     );
-    let e = engine(&["en", "fi"], "en");
+    for active in [["en", "fi"], ["fi", "en"]] {
+        let e = engine(&active, "en");
+        assert_eq!(
+            e.answer("9 am to", &request("en")).error.unwrap().reason,
+            unitcast::Reason::Incomplete
+        );
+    }
+}
+
+#[test]
+fn a_clock_prefix_can_also_spell_a_place() {
+    let mut r = request("en");
+    r.zone = "Europe/Berlin".into();
+    r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+    for (code, text, control) in [
+        ("sv", "kl 15:00 i Tokyo", "15:00 in Tokyo"),
+        ("ur", "شام 5 بجے ٹوکیو", "5 pm Tokyo"),
+    ] {
+        let e = engine(&["en", code], "en");
+        assert_eq!(
+            e.answer(text, &r).parsed.unwrap().text,
+            e.answer(control, &r).parsed.unwrap().text,
+            "{text}"
+        );
+    }
+}
+
+#[test]
+fn a_relative_phrase_uses_the_written_day_and_time() {
+    let r = request("en");
+    let e = engine(&["af", "en"], "en");
+    assert_eq!(e.answer("in a week", &r).answers[0].text, "January 5, 2027");
+    let e = engine(&["et", "en"], "en");
     assert_eq!(
-        e.answer("9 am to", &request("en")).error.unwrap().reason,
-        unitcast::Reason::Incomplete
+        e.answer("kolme päeva pärast homme kell 15:00", &r)
+            .parsed
+            .unwrap()
+            .text,
+        e.answer("3 days after tomorrow 15:00", &r)
+            .parsed
+            .unwrap()
+            .text
     );
+}
+
+#[test]
+fn a_duration_target_can_be_marked_by_the_unit_itself_inside_parentheses() {
+    let r = request("en");
+    let e = engine(&["tr"], "en");
+    for source in [
+        "1:30 kaç dakika",
+        "19:30 kaç saat kaldı",
+        "09:00-17:00 kaç saat var",
+    ] {
+        let direct = e.answer(source, &r).parsed.unwrap().text;
+        let nested = e.answer(&format!("({source}) / 2"), &r);
+        assert!(nested.parsed.unwrap().text.contains(&direct), "{source}");
+    }
+}
+
+#[test]
+fn a_written_duration_unit_takes_priority_over_implicit_minutes() {
+    let r = request("en");
+    for (code, text) in [
+        ("az", "39328:30-a neçə saat qalıb"),
+        ("uz", "39328:30 ga necha soat qoldi"),
+    ] {
+        let e = engine(&[code], "en");
+        assert_eq!(
+            e.answer(text, &r).parsed.unwrap().text,
+            "39,328.5 hours",
+            "{text}"
+        );
+    }
 }
 
 #[test]
