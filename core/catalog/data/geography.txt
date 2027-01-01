@@ -4,3 +4,4 @@ exclude Easter
 replace saint st
 replace sainte ste
 universal UTC
+offset-prefixes UTC GMT UT

@@ -30,12 +30,18 @@ impl ZoneResolver for BundledZones {
         if let Some((name, bytes)) = jiff_tzdb::get(id) {
             return TimeZone::tzif(name, bytes).ok();
         }
-        let offset = id.strip_prefix(geography("universal")).unwrap_or(id);
-        fixed_offset(offset).map(TimeZone::fixed)
+        fixed_offset(id).map(TimeZone::fixed)
     }
 }
 
 fn fixed_offset(text: &str) -> Option<Offset> {
+    let text = geography("offset-prefixes")
+        .split_whitespace()
+        .find_map(|prefix| {
+            text.strip_prefix(prefix)
+                .filter(|s| s.starts_with(['+', '-']))
+        })
+        .unwrap_or(text);
     let negative = text.starts_with('-');
     let rest = text.strip_prefix(['+', '-'])?;
     let mut fields = rest.split(':');
