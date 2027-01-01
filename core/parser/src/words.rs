@@ -1108,11 +1108,16 @@ impl Parser {
             let before = terms
                 .last()
                 .is_some_and(|t: &Term| t.token.value().is_some());
-            if before && !self.implied_part(&terms, &phrase.token.text) {
+            let next = phrases.get(i.saturating_add(1));
+            // A repeated connector already leaves both positions
+            // available. Rank the first one by the language order.
+            if before
+                && !next.is_some_and(|p| p.token.text == phrase.token.text)
+                && !self.implied_part(&terms, &phrase.token.text)
+            {
                 self.local_evidence(phrase, &phrases, &mut weights);
             }
             let mut options = self.alternatives(phrase, q, &weights, before, i > 0);
-            let next = phrases.get(i.saturating_add(1));
             self.resolve_scale(&mut options, &terms, phrase, next, q, &weights);
             // Parentheses reserve a function name for a call. A unit
             // prefix before a number excludes the unparenthesized call.

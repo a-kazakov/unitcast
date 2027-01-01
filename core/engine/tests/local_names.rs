@@ -1177,3 +1177,21 @@ fn numbers_and_articles_cannot_replace_a_working_conversion_connector() {
         "2 days + 2 hours"
     );
 }
+
+#[test]
+fn repeated_borrowed_symbols_obey_the_same_order_as_native_symbols() {
+    for code in ["am", "uk"] {
+        for (languages, menu_count) in [([code, "en"], 0), (["en", code], 1)] {
+            let result = engine(&languages, "en").answer("5 ft 3 in in cm", &request("en"));
+            assert_eq!(result.answers[0].text, "160.02 cm");
+            assert_eq!(
+                result.menus.len(),
+                menu_count,
+                "{languages:?}: {:?}",
+                result.menus
+            );
+            assert_eq!(result.readings.len(), menu_count);
+            assert!(result.languages.is_empty());
+        }
+    }
+}
