@@ -36,7 +36,14 @@ impl Fixed {
         x.numer().shl(self.bits).div(x.denom())
     }
     fn rational(&self, x: BigInt) -> Fraction {
-        Fraction::new(x, self.one.clone())
+        // The denominator is a power of two. Removing common factors
+        // only takes counting low zero bits, even at full precision.
+        let bits = u64::from(self.bits);
+        let cancel = x.trailing_zeros().unwrap_or(bits).min(bits);
+        Fraction::new_raw(
+            x.shr(cancel),
+            BigInt::one().shl(bits.saturating_sub(cancel)),
+        )
     }
     fn product(&self, x: &BigInt, y: &BigInt) -> BigInt {
         x.mul(y).shr(self.bits)
@@ -88,14 +95,24 @@ impl Fixed {
     }
 
     fn exp_series(&self, x: &BigInt) -> BigInt {
+        if x.is_zero() {
+            return self.one.clone();
+        }
+        // Each halving saves a bit per term. Balance the shorter series
+        // against the same number of squarings, at most 66 of 120 guard bits.
+        let halves = self.bits.isqrt();
+        let small = x.shr(halves);
         let mut result = self.one.clone();
         let mut term = self.one.clone();
         for i in 1..=self.bits {
-            term = self.product(&term, x).div(i);
+            term = self.product(&term, &small).div(i);
             if term.is_zero() {
                 break;
             }
             result = result.add(&term);
+        }
+        for _ in 0..halves {
+            result = self.product(&result, &result);
         }
         result
     }
@@ -163,10 +180,12 @@ impl Fixed {
         if quarter.is_zero() {
             return Err(OutOfDomain);
         }
-        let count = Fraction::new(angle.clone(), quarter.clone())
-            .round()
-            .to_integer();
-        let rest = angle.sub((&count).mul(quarter));
+        // Round to the nearest quadrant, taking signed ties away from zero.
+        let count = (&angle)
+            .add(angle.signum().mul((&quarter).div(2u8)))
+            .div(&quarter);
+        let halves = self.bits.isqrt().div_ceil(2);
+        let rest = angle.sub((&count).mul(quarter)).shr(halves);
         let square = self.product(&rest, &rest).neg();
         let series = |mut term: BigInt, start: u32| {
             let mut sum = term.clone();
@@ -179,10 +198,20 @@ impl Fixed {
                 }
                 sum = sum.add(&term);
             }
-            self.rational(sum)
+            sum
         };
-        let sine = series(rest, 2);
-        let cosine = series(self.one.clone(), 1);
+        // The two series advance by two powers per term. Restore the
+        // reduced angle with the double-angle formulas.
+        let mut sine = series(rest, 2);
+        let mut cosine = series(self.one.clone(), 1);
+        for _ in 0..halves {
+            (sine, cosine) = (
+                self.product(&sine, &cosine).shl(1u32),
+                (&self.one).sub(self.product(&sine, &sine).shl(1u32)),
+            );
+        }
+        let sine = self.rational(sine);
+        let cosine = self.rational(cosine);
         use num_integer::Integer;
         Ok(match count.mod_floor(&BigInt::from(4)).to_u32() {
             Some(0) => (sine, cosine),
