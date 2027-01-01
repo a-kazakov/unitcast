@@ -376,17 +376,10 @@ fn compare(e: &Engine, pairs: BTreeSet<Pair>) -> Vec<String> {
     // One language can have a hundred times as many templates as another.
     // Split its queries across workers, all sharing the same catalog.
     let pairs = pairs.into_iter().collect::<Vec<_>>();
-    let workers = std::thread::available_parallelism().map_or(1, |n| n.get().min(8));
-    std::thread::scope(|scope| {
-        let handles = pairs
-            .chunks(pairs.len().div_ceil(workers).max(1))
-            .map(|batch| scope.spawn(|| check(batch)))
-            .collect::<Vec<_>>();
-        handles
-            .into_iter()
-            .flat_map(|h| h.join().unwrap())
-            .collect()
-    })
+    crate::batches::run(&pairs, 8, check)
+        .into_iter()
+        .flatten()
+        .collect()
 }
 
 #[test]
