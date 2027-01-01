@@ -5,6 +5,7 @@
     <string name="query">Syöte</string>
     <string name="query_hint">Muunna tai laske</string>
     <string name="clear">Tyhjennä</string>
+    <string name="more_options">Lisää asetuksia</string>
     <string name="copy">Kopioi</string>
     <string name="copied">Kopioitu</string>
     <string name="copy_ways">Kopiointitavat</string>

@@ -29,9 +29,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.collapse
-import androidx.compose.ui.semantics.expand
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.TextStyle
@@ -61,6 +58,7 @@ internal fun readingsControl(
     name: String,
     style: TextStyle,
     enabled: Boolean,
+    guard: MenuGuard,
     onPick: (PickedReading) -> Unit,
 ): InlineTextContent {
     // In em, because a distance in sp does not shrink with the font.
@@ -75,7 +73,7 @@ internal fun readingsControl(
     return InlineTextContent(Placeholder(width.em, HEIGHT.em, PlaceholderVerticalAlign.TextCenter)) {
         BoxWithConstraints {
             // The formula may have shrunk.
-            ReadingsControl(word, name, nameStyle, em = maxWidth / width, enabled, onPick)
+            ReadingsControl(word, name, nameStyle, em = maxWidth / width, enabled, guard, onPick)
         }
     }
 }
@@ -88,9 +86,10 @@ private fun ReadingsControl(
     style: TextStyle,
     em: Dp,
     enabled: Boolean,
+    guard: MenuGuard,
     onPick: (PickedReading) -> Unit,
 ) {
-    val menu = remember(word) { MenuState() }
+    val menu = remember(word, guard) { MenuState(guard) }
     val isOpen = menu.isOpen && enabled
     // The arrow is at the end of the name, also if the formula and the screen have different directions.
     val direction = if (style.textDirection == TextDirection.Rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
@@ -106,40 +105,19 @@ private fun ReadingsControl(
                 .fillMaxSize()
                 .clip(RoundedCornerShape(em * CORNER))
                 .background(MaterialTheme.colorScheme.secondaryContainer)
-                .closes(menu)
-                .clickable(enabled, role = Role.DropdownList) {
-                    val isClosed = menu.isClosedByClick()
-                    if (isOpen) {
-                        menu.close()
-                    } else if (!isClosed) {
-                        menu.open()
-                    }
-                }
-                .semantics {
-                    // TalkBack says whether the menu is open.
-                    if (isOpen) {
-                        collapse {
-                            menu.close()
-                            true
-                        }
-                    } else if (enabled) {
-                        expand {
-                            menu.open()
-                            true
-                        }
-                    }
-                }
+                .opens(menu, enabled)
+                .clickable(enabled, role = Role.DropdownList, onClick = menu::onClick)
                 .padding(start = em * START, end = em * END),
         )
     }
     if (isOpen) {
         Readings(
             word,
+            menu,
             onClick = {
                 menu.close()
                 onPick(it)
             },
-            onDismiss = menu::dismiss,
         )
     }
 }
@@ -171,8 +149,8 @@ private fun NameAndArrow(name: String, style: TextStyle, em: Dp, isOpen: Boolean
 
 /** The meanings that [word] can have in this query, in a menu at the control around it. */
 @Composable
-private fun Readings(word: WordChoice, onClick: (PickedReading) -> Unit, onDismiss: () -> Unit) {
-    OpenMenu(onDismiss) {
+private fun Readings(word: WordChoice, menu: MenuState, onClick: (PickedReading) -> Unit) {
+    OpenMenu(menu) {
         word.options.forEachIndexed { index, option ->
             SelectableDropdownMenuItem(
                 selected = option.reading == word.selected,

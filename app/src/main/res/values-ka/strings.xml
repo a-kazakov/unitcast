@@ -5,6 +5,7 @@
     <string name="query">მოთხოვნა</string>
     <string name="query_hint">გადაიყვანეთ ან გამოთვალეთ</string>
     <string name="clear">გასუფთავება</string>
+    <string name="more_options">მეტი ვარიანტები</string>
     <string name="copy">კოპირება</string>
     <string name="copied">დაკოპირდა</string>
     <string name="copy_ways">კოპირების გზები</string>

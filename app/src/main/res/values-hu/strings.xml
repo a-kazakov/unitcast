@@ -5,6 +5,7 @@
     <string name="query">Kifejezés</string>
     <string name="query_hint">Átváltás vagy számítás</string>
     <string name="clear">Törlés</string>
+    <string name="more_options">További lehetőségek</string>
     <string name="copy">Másolás</string>
     <string name="copied">Másolva</string>
     <string name="copy_ways">Másolási módok</string>

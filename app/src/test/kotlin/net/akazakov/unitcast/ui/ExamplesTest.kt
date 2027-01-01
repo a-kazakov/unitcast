@@ -64,15 +64,15 @@ class ExamplesTest {
 
     @Test
     @Config(qualifiers = LANDSCAPE)
-    fun `landscape, keyboard open`() = check(rows = 1, keyboard = 200, isExplained = false)
+    fun `landscape, keyboard open`() = check(rows = 0, keyboard = 200, isExplained = false)
 
     @Test
     @Config(qualifiers = LANDSCAPE)
-    fun `landscape, keyboard closed`() = check(rows = 3, keyboard = 0)
+    fun `landscape, keyboard closed`() = check(rows = 3, keyboard = 0, isExplained = false)
 
     @Test
     @Config(qualifiers = LANDSCAPE, fontScale = 2f)
-    fun `landscape, keyboard open, large font`() = check(rows = 1, keyboard = 200, isExplained = false)
+    fun `landscape, keyboard open, large font`() = check(rows = 0, keyboard = 200, isExplained = false)
 
     /**
      * Expects the first [rows] examples, whole, between the field and the keys, below the whole explanation if there

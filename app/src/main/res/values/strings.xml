@@ -8,6 +8,7 @@
     <string name="query">Query</string>
     <string name="query_hint">Convert or calculate</string>
     <string name="clear">Clear</string>
+    <string name="more_options">More options</string>
     <string name="copy">Copy</string>
     <string name="copied">Copied</string>
     <!-- What a long press on an answer offers, for TalkBack, and the names of the ways in its menu.

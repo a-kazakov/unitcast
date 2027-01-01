@@ -5,6 +5,7 @@
     <string name="query">Сұрау</string>
     <string name="query_hint">Түрлендіру немесе есептеу</string>
     <string name="clear">Өшіру</string>
+    <string name="more_options">Басқа опциялар</string>
     <string name="copy">Көшіру</string>
     <string name="copied">Көшірілді</string>
     <string name="copy_ways">Көшіру тәсілдері</string>

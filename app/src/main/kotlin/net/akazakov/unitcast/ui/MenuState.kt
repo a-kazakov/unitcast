@@ -1,8 +1,5 @@
 package net.akazakov.unitcast.ui
 
-import android.os.SystemClock
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.rememberScrollState
@@ -12,15 +9,20 @@ import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuGroupShapes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
@@ -30,59 +32,55 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 
 private val MenuMargin = 8.dp
 
-/**
- * Whether a menu is open. It closes on any touch outside, and such a touch does nothing else on the buttons that
- * [close the menu][closes].
- */
+/** Whether a menu is open. The [guard] is the one of its screen. */
 @Stable
-internal class MenuState {
+internal class MenuState(val guard: MenuGuard) {
     var isOpen by mutableStateOf(false)
         private set
 
-    /** The start of the last touch on a button. A click without a touch comes from TalkBack or a keyboard. */
-    private var touchedAt = Long.MAX_VALUE
-    private var dismissedAt = 0L
-
     fun open() {
         isOpen = true
-        touchedAt = Long.MAX_VALUE
     }
 
     fun close() {
         isOpen = false
     }
 
-    /** A touch outside or the back gesture closes the menu. */
-    fun dismiss() {
-        close()
-        dismissedAt = SystemClock.uptimeMillis()
-    }
-
-    /** A button says that a touch on it has started. */
-    fun touch(at: Long) {
-        touchedAt = at
-    }
-
-    /** Whether the click that a button has just got began with the touch that closed the menu. */
-    fun isClosedByClick(): Boolean {
-        val isClosed = dismissedAt >= touchedAt
-        touchedAt = Long.MAX_VALUE
-        return isClosed
+    /** A click on the button of the menu. */
+    fun onClick() {
+        isOpen = !isOpen
     }
 }
 
-/** For a button that must ignore the click that closes the [menu]. */
-internal fun Modifier.closes(menu: MenuState): Modifier = pointerInput(menu) {
-    awaitEachGesture { menu.touch(awaitFirstDown(requireUnconsumed = false).uptimeMillis) }
+/** For the button of a [menu], which calls [MenuState.onClick]. TalkBack says whether the menu is open. */
+internal fun Modifier.opens(menu: MenuState, enabled: Boolean = true): Modifier = semantics {
+    if (menu.isOpen && enabled) {
+        collapse {
+            menu.close()
+            true
+        }
+    } else if (enabled) {
+        expand {
+            menu.open()
+            true
+        }
+    }
 }
 
 /**
- * An open menu at the element around it. A menu that takes the focus would close the keyboard. This one lies above it
- * and closes on any other tap.
+ * The open [menu] at the element around it. A menu that takes the focus would close the keyboard. This one lies above
+ * it and closes on any other tap, which [does nothing else][guardedBy]. Only a menu that is opened with the keys of a
+ * physical keyboard takes the focus, so that they reach its items.
  */
 @Composable
-internal fun OpenMenu(onDismiss: () -> Unit, start: Dp = 0.dp, items: @Composable ColumnScope.() -> Unit) {
-    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), onBackCompleted = onDismiss)
+internal fun OpenMenu(menu: MenuState, start: Dp = 0.dp, items: @Composable ColumnScope.() -> Unit) {
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), onBackCompleted = menu::close)
+    DisposableEffect(menu) {
+        menu.guard.onOpen(menu)
+        onDispose { menu.guard.onLeave(menu) }
+    }
+    val inputMode = LocalInputModeManager.current
+    val isFocusable = remember(menu) { inputMode.inputMode == InputMode.Keyboard }
     val height = LocalWindowInfo.current.containerSize.height
     val density = LocalDensity.current
     val position = remember(height, density, start) {
@@ -90,9 +88,12 @@ internal fun OpenMenu(onDismiss: () -> Unit, start: Dp = 0.dp, items: @Composabl
     }
     DropdownMenuPopup(
         expanded = true,
-        onDismiss,
+        onDismissRequest = {
+            menu.guard.onTouchOutside()
+            menu.close()
+        },
         popupPositionProvider = position,
-        properties = PopupProperties(focusable = false),
+        properties = PopupProperties(focusable = isFocusable),
     ) {
         val shape = MaterialTheme.shapes.large
         DropdownMenuGroup(

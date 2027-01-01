@@ -46,7 +46,6 @@ internal fun AnswerButton(
             .minimumInteractiveComponentSize()
             .alpha(if (isStale) STALE_ALPHA else 1f)
             .clip(MaterialTheme.shapes.small)
-            .closes(copy.menu)
             .combinedClickable(
                 enabled = !isStale,
                 onClickLabel = stringResource(R.string.copy),
@@ -59,7 +58,7 @@ internal fun AnswerButton(
         propagateMinConstraints = true,
     ) {
         content()
-        if (copy.isOffered(answer) && !isStale) CopyMenu(copy.ways, copy.menu::dismiss) { copy.copy(answer, it) }
+        if (copy.isOffered(answer) && !isStale) CopyMenu(copy.ways, copy.menu) { copy.copy(answer, it) }
     }
 }
 
@@ -73,8 +72,8 @@ internal fun Modifier.saysRounded(answer: ShownAnswer): Modifier {
 
 /** The [ways] to copy an answer, each with the text that it copies, or with the beginning of a long number. */
 @Composable
-private fun CopyMenu(ways: List<AnswerCopy>, onDismiss: () -> Unit, onCopy: (AnswerCopy) -> Unit) {
-    OpenMenu(onDismiss, MenuStart) {
+private fun CopyMenu(ways: List<AnswerCopy>, menu: MenuState, onCopy: (AnswerCopy) -> Unit) {
+    OpenMenu(menu, MenuStart) {
         ways.forEachIndexed { index, way ->
             DropdownMenuItem(
                 onClick = { onCopy(way) },
