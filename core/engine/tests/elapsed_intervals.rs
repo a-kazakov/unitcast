@@ -166,11 +166,19 @@ fn a_shifted_hour_marker_is_distinct_from_an_hour_in_a_rate() {
 }
 
 #[test]
-fn a_zone_destination_can_require_a_subtracted_duration() {
+fn a_moment_destination_can_require_a_subtracted_duration() {
     let reader = engine(&["en"], "en");
     let mut r = request("en");
     r.now = "2026-12-29T16:00:00Z".parse().unwrap();
     for (q, expected) in [
+        ("now - 0:30 in unix", "1798558200"),
+        ("now - (0:30) in unix", "1798558200"),
+        (
+            "now - 0:30 + 15 min in UTC",
+            "December 29, 2026, 3:45 pm UTC",
+        ),
+        ("now - 0:30 + 15 min in unix", "1798559100"),
+        ("now - 0:30 in hours", "7.5 h"),
         ("now - 0:30 in UTC", "December 29, 2026, 3:30 pm UTC"),
         ("now - (0:30) in UTC", "December 29, 2026, 3:30 pm UTC"),
         (

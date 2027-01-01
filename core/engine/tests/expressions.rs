@@ -720,6 +720,9 @@ fn a_quotient_of_two_lengths_can_supply_a_number_of_radians() {
     answers(&[
         ("en", "(1 m / 2 m) degrees", "30 arcmin"),
         ("en", "1 cm/m degrees", "0.57°"),
+        ("en", "1 cm/m + 10% degrees", "0.63°"),
+        ("en", "1 cm/m + 10% in degrees", "0.63°"),
+        ("en", "1 cm/m + 2 cm/m degrees", "1.72°"),
     ]);
     let reader = support::engine(&["en"], "en");
     let r = support::request("en");
