@@ -11,4 +11,4 @@ workspace = true
 unitcast-catalog = { path = "../catalog" }
 unitcast-number = { path = "../number" }
 unitcast-parser = { path = "../parser" }
-jiff = { version = "0.2", default-features = false, features = ["std"] }
+jiff = { version = "1.1", default-features = false, features = ["std"] }

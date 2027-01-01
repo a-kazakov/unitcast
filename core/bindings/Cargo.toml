@@ -20,5 +20,5 @@ workspace = true
 
 [dependencies]
 unitcast = { path = "../engine" }
-jiff = { version = "0.2", default-features = false, features = ["std"] }
+jiff = { version = "1.1", default-features = false, features = ["std"] }
 uniffi = { version = "0.33", default-features = false, features = ["macro-scaffolding"] }
