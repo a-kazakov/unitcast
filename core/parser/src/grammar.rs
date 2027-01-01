@@ -94,7 +94,7 @@ impl<'a> Reader<'a> {
             self.span(),
         )
     }
-    pub fn finish(&mut self) -> Result<(Node, i32, Vec<AmbiguousWord>)> {
+    pub fn finish(&mut self) -> Result<(Node, i32, Vec<AmbiguousWord>, bool)> {
         let first = self.read_sentence();
         if first.is_ok()
             || self.words.len() > 64
@@ -129,7 +129,7 @@ impl<'a> Reader<'a> {
         }
         first
     }
-    fn read_sentence(&mut self) -> Result<(Node, i32, Vec<AmbiguousWord>)> {
+    fn read_sentence(&mut self) -> Result<(Node, i32, Vec<AmbiguousWord>, bool)> {
         let mut value = self.expression(CONVERSION).map_err(|mut e| {
             if e.reason == Reason::IncompatibleUnits
                 && let Some(first) = self.words.first()
@@ -193,7 +193,12 @@ impl<'a> Reader<'a> {
         self.penalty = self
             .penalty
             .saturating_add((count as f64 * 73.69656) as i32);
-        Ok((*value.node, self.penalty, std::mem::take(&mut self.angles)))
+        Ok((
+            *value.node,
+            self.penalty,
+            std::mem::take(&mut self.angles),
+            self.parser.dimensions.contains(&value.shape.dim),
+        ))
     }
     fn starts_value(&self) -> bool {
         self.word().is_some_and(|w| {

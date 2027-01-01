@@ -179,7 +179,7 @@ galileo|one=galileo;galileos|Gal|!Gal
 milligal|one=milligal;milligals|mGal|!mGal
 # --- force, torque, energy, power
 newton|one=newton;newtons|N|~N,!n
-pound-force|one=pound-force;pounds-force|lbf|lbf,pound,pounds,lb,lbs
+pound-force|one=pound-force;pounds-force|lbf|lbf,!!pound,!!pounds,lb,lbs
 kilogram-force|one=kilogram-force;kilograms-force|kgf|kgf
 kip|one=kip;kips||kilopound-force,kilopounds-force
 poundal|one=poundal;poundals|pdl|

@@ -132,6 +132,7 @@ impl Parser {
         let plan = Plan::new(self, s, q);
         let mut best: Option<(i32, Parsed)> = None;
         let mut menus = BTreeMap::<Span, BTreeSet<Reading>>::new();
+        let mut simple = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut meanings = BTreeMap::<(Span, Reading), (i32, Node)>::new();
         let mut failure = None;
         let mut selected = vec![0usize; plan.radices.len()];
@@ -178,7 +179,7 @@ impl Parser {
             }
             let mut reader = Reader::new(self, q, words);
             match reader.finish() {
-                Ok((tree, penalty, angles)) => {
+                Ok((tree, penalty, angles, known_dimension)) => {
                     cost = cost.saturating_add(penalty);
                     for (term, reading, group) in &choices {
                         if matches!(reading, Reading::Word(_)) {
@@ -186,6 +187,13 @@ impl Parser {
                             if meanings.get(&key).is_none_or(|(prior, _)| *prior > cost) {
                                 meanings.insert(key, (cost, tree.clone()));
                             }
+                        }
+                        if known_dimension {
+                            simple.entry(term.token.span).or_default().extend(
+                                group
+                                    .iter()
+                                    .filter_map(|&i| term.options.get(i)?.reading.clone()),
+                            );
                         }
                         let live = menus.entry(term.token.span).or_default();
                         live.extend(
@@ -197,7 +205,7 @@ impl Parser {
                     if forced && best.as_ref().is_none_or(|(prior, _)| cost < *prior) {
                         let mut ambiguous_words = angles;
                         for (term, reading, _) in choices {
-                            let options = term.options(reading);
+                            let options = term.options(self, reading);
                             if options.len() > 1 {
                                 ambiguous_words.push(AmbiguousWord {
                                     span: term.token.span,
@@ -236,6 +244,15 @@ impl Parser {
             if let Some(alive) = menus.get(&word.span) {
                 word.options
                     .retain(|r| alive.contains(r) || r == &word.selected)
+            }
+            // If a unit cancels a divisor or gives a known powered
+            // dimension, do not suggest readings that break this relation.
+            if let Some(known) = simple.get(&word.span)
+                && known.contains(&word.selected)
+                && matches!(word.selected, Reading::Unit(_))
+            {
+                word.options
+                    .retain(|r| !matches!(r, Reading::Unit(_)) || known.contains(r));
             }
             // Two languages can assign different roles to a word yet use
             // exactly the same one here. Offer only distinct expressions.
@@ -543,7 +560,7 @@ impl Term {
             .iter()
             .position(|a| a.reading.as_ref() == Some(wanted))
     }
-    fn options(&self, selected: &Reading) -> Vec<Reading> {
+    fn options(&self, parser: &Parser, selected: &Reading) -> Vec<Reading> {
         // A language's grammatical reading represents all its roles in
         // this position. Only another language that knows it solely as
         // a unit can introduce a competing unit reading.
@@ -563,6 +580,25 @@ impl Term {
         for option in &self.options {
             let Some(r) = &option.reading else { continue };
             if selected != r {
+                if let Some(spelling) = option.unit.and_then(|i| parser.data.spellings.get(i))
+                    && spelling.case_sensitive
+                    && spelling.text != self.token.text
+                    && spelling
+                        .text
+                        .chars()
+                        .skip(1)
+                        .eq(self.token.text.chars().skip(1))
+                    && self
+                        .options
+                        .iter()
+                        .filter_map(|o| parser.data.spellings.get(o.unit?))
+                        .any(|u| {
+                            u.text == self.token.text
+                                && &Reading::Unit(u.reading.clone()) == selected
+                        })
+                {
+                    continue;
+                }
                 match (selected, r) {
                     (Reading::Word(_), Reading::Unit(_))
                         if !option.languages.is_disjoint(&word_languages) =>

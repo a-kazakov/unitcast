@@ -104,6 +104,17 @@ impl Engine {
         };
         let here = self.parser.data.zones.name_of(&r.zone);
         let eval = Evaluator::new(&self.catalog, &r.rates.values, here, r.zones.as_ref());
+        let mut parsed = parsed;
+        // When a unit is written twice around its number, the explicit
+        // spelling can already have resolved its generic suffix.
+        let used_spans = written(&parsed.tree)
+            .into_iter()
+            .flatten()
+            .map(|f| f.span)
+            .collect::<BTreeSet<_>>();
+        parsed.ambiguous_words.retain(|w| {
+            !matches!(&w.selected, Reading::Unit(u) if u.factors.iter().any(|(id,_)|self.catalog.unit(id).is_some_and(|u|u.arbitrary_zero))) || used_spans.contains(&w.span)
+        });
         let (target, source) = parsed
             .ambiguous_words
             .iter()
