@@ -196,6 +196,7 @@ impl Reader<'_> {
         // A duration target makes the clock itself elapsed time.
         if matches!(operator, Operator::Add | Operator::Subtract)
             && right.shape.dim == duration
+            && left.elapsed_fields.is_some()
             && self.elapsed_target()
             && let Some(elapsed) = self.elapsed_clock(&left)?
         {

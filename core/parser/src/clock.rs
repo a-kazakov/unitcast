@@ -124,28 +124,33 @@ impl Reader<'_> {
             .is_some_and(|(first, clock)| first.dimension == clock.dimension)
     }
 
-    // At the end of a clock shift, a duration target can refer to the
-    // entire expression even when the arithmetic was parenthesized.
+    // A duration target measures the whole sum. Ignore targets of
+    // nested operands and stop at the next argument of a function.
     pub(super) fn elapsed_target(&self) -> bool {
-        let closing = self
-            .words
-            .iter()
-            .skip(self.at)
-            .take_while(|w| w.token.text == ")")
-            .count();
-        let Some(marker) = self.get(closing) else {
-            return false;
-        };
-        let offset = if marker.alt.has(|r| matches!(r, TargetForm)) {
-            closing
-        } else if marker.token.text == "→" || marker.alt.has(|r| matches!(r, Production::Target))
-        {
-            closing.saturating_add(1)
-        } else {
-            return false;
-        };
-        self.unit_after(offset)
-            .is_some_and(|unit| self.starts_with_duration(unit))
+        let mut depth = 0usize;
+        for (offset, word) in self.words.iter().skip(self.at).enumerate() {
+            match word.token.text.as_str() {
+                "(" => depth = depth.saturating_add(1),
+                ")" => depth = depth.saturating_sub(1),
+                "," | ";" if depth == 0 => break,
+                _ if depth != 0 => continue,
+                _ => {
+                    let target = if word.alt.has(|r| matches!(r, TargetForm)) {
+                        offset
+                    } else if word.token.text == "→"
+                        || word.alt.has(|r| matches!(r, Production::Target))
+                    {
+                        offset.saturating_add(1)
+                    } else {
+                        continue;
+                    };
+                    return self
+                        .unit_after(target)
+                        .is_some_and(|unit| self.starts_with_duration(unit));
+                }
+            }
+        }
+        false
     }
 
     fn clock_mark(&self) -> Option<bool> {
