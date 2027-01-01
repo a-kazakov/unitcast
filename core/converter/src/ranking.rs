@@ -287,7 +287,7 @@ impl Ranking<'_> {
         };
         let mut result = vec![self.candidate(first, source.clone(), old)];
         for (index, (id, _)) in source.first().iter().enumerate() {
-            let Some(part) = Form::parse(self.catalog, single(id)) else {
+            let Some(part) = Form::from(self.catalog, vec![vec![(id.clone(), 1)]]) else {
                 continue;
             };
             let Some(family) = self.families.family(Some(&part), &part.dimension) else {
