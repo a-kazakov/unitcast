@@ -374,7 +374,7 @@ impl Parser {
             let mut forced = true;
             let mut skipped = false;
             let mut question = None;
-            for (term, slot) in s.terms.iter().zip(&plan.slots) {
+            for (position, (term, slot)) in s.terms.iter().zip(&plan.slots).enumerate() {
                 let group = slot
                     .groups
                     .get(selected.get(slot.digit).copied().unwrap_or_default())
@@ -407,6 +407,17 @@ impl Parser {
                     }
                     skipped = true;
                     continue;
+                }
+                // Omitting an intervening word cannot turn a number
+                // into a percentage. A sign introducing its own number
+                // can still stand at the start of that amount.
+                if skipped
+                    && a.has(|role| matches!(role, Production::Percentage))
+                    && s.terms
+                        .get(position.saturating_add(1))
+                        .is_none_or(|next| next.token.value().is_none())
+                {
+                    question = Some(large.span);
                 }
                 // An explicit pick identifies a meaning. Without one a
                 // spelling known to all active languages teaches none.

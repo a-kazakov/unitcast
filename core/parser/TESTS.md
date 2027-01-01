@@ -381,6 +381,6 @@ The grammar suites in `parser/tests` and `rules/tests` exercise the parser with 
 
 - PeriodRuleTest → rules/tests/cases/period.txt checks calendar periods, inferred years, leading and trailing questions and joined words.
 - RateRuleTest → rules/tests/cases/rate.txt checks the implied amount, either word order, a target and invalid requests.
-- ShareRuleTest → rules/tests/cases/share.txt checks the order of the part and whole, explicit proportions, negative parts, grouping and percentages.
+- ShareRuleTest → rules/tests/cases/share.txt checks the order of the part and whole, explicit proportions, negative parts, grouping, conversions to a percentage of a whole and intervening silent words.
 - ChangeRuleTest → rules/tests/cases/change.txt checks both endpoints, a common unit and an incomplete question.
 - ArticleRuleTest, AtRuleTest, ForRuleTest and WordOrderRuleTest extend the corresponding case tables with prices per item, rates with periods and conversions with articles.

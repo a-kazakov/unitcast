@@ -615,6 +615,15 @@ impl<'a> Reader<'a> {
                 left = self.reduction(left, part)?;
                 continue;
             }
+            if self.share_conversion() {
+                if min > CONVERSION {
+                    break;
+                }
+                self.at = self.at.saturating_add(3);
+                let whole = self.expression(SUM)?;
+                left = self.apply(Action::Share, left, whole)?;
+                continue;
+            }
             if min <= CONVERSION
                 && self.is_interval(&left)
                 && (left.moment() || self.operator().is_none())

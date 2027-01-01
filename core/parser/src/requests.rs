@@ -337,6 +337,18 @@ impl Reader<'_> {
         SUM
     }
 
+    /// A conversion marker followed by the percentage sign or word
+    /// and the marker of a whole asks for the share of that whole.
+    pub fn share_conversion(&self) -> bool {
+        self.has(|p| matches!(p, Production::Target))
+            && self
+                .get(1)
+                .is_some_and(|w| w.alt.has(|p| matches!(p, Percentage)))
+            && self
+                .get(2)
+                .is_some_and(|w| w.alt.has(|p| matches!(p, ShareJoin)))
+    }
+
     /// A final percentage question asks for a ratio. Written fractions
     /// keep their ordinary multiplicative interpretation.
     pub fn share_end(&self, part: &Value) -> Option<(usize, Action)> {
