@@ -237,6 +237,22 @@ fn a_divisor_before_a_sign_cannot_negate_the_following_amount() {
 }
 
 #[test]
+fn a_number_word_can_supply_the_count_of_a_denominator_in_another_language() {
+    let r = request("en");
+    for languages in [["en", "ca"], ["ca", "en"]] {
+        let e = engine(&languages, "en");
+        let amount = e.answer("10 grams per cent grams", &r);
+        assert_eq!(amount.parsed.unwrap().text, "10 grams ÷ 100 grams");
+        assert_eq!(amount.answers[0].number, "0.1");
+        assert_eq!(e.answer("20 per cent de 500", &r).answers[0].number, "100");
+        assert_eq!(
+            e.answer("5 cent in eur", &r).answers[0].key.as_deref(),
+            Some("EUR")
+        );
+    }
+}
+
+#[test]
 fn a_compound_spelling_can_teach_a_language_without_changing_its_operands() {
     let r = request("en");
     for (language, text, expected) in [

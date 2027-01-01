@@ -2012,12 +2012,13 @@ impl Parser {
                 cost += 4000. * other.log2()
             }
             let learned = alt.reading.as_ref().is_some_and(|r| q.uses(r) > 0.);
-            // Unit frequencies should only break ties within the language
-            // of the operator or number word that introduces the amount.
+            // Keep the language preference for operators and numeric
+            // suffixes. A word beginning an amount can give a direct
+            // quantity where a unit would need an implicit conversion.
             if !learned
                 && self.active_languages.len() > 1
                 && ratio > 1.
-                && (alt.uses.iter().any(|s| matches!(s, Sense::Number(_)))
+                && (after_number && alt.number_word().is_some()
                     || alt.unit.is_some()
                         && !after_number
                         && self.words.get(&folded).is_some_and(|ws| {
