@@ -62,6 +62,7 @@ impl Render<'_> {
             .map_or(0, |(before, _)| before.encode_utf16().count());
         let mut answer = Answer::new(Kind::FromNow, text);
         answer.rounded_at = (number.abs() != n.value).then_some(start);
+        self.lengths(&mut answer, &[vec![(unit.to_owned(), 1)]]);
         answer.formatted();
         answer
     }

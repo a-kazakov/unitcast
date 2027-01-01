@@ -9,7 +9,8 @@ use unitcast_converter::{Expression, Preferences};
 use unitcast_evaluator::{Evaluation, factors};
 use unitcast_number::{One, integer};
 use unitcast_parser::{
-    AmbiguousWord, Expr, Node, ParsedLine, PrintedWords, Reading, ReadingChoice, UnitPlace,
+    AmbiguousWord, Expr, Node, ParsedLine, PrintedWords, Reading, ReadingChoice, Target,
+    UnitFactor, UnitPlace,
 };
 
 pub(crate) struct Alternative {
@@ -20,14 +21,74 @@ pub(crate) struct Alternative {
 }
 
 impl Session<'_> {
+    // For alternatives with the same dimension the source, prefix count
+    // and power are invariant. Keep those parts and avoid repeating the
+    // grammar search. A different dimension or a place requires a new parse.
+    fn exchanged(&self, choices: &[ReadingChoice]) -> Option<Node> {
+        let mut tree = self.parsed.tree.clone();
+        let Expr::Convert(_, t, _) = &mut tree.kind else {
+            return None;
+        };
+        for (choice, word) in choices.iter().zip(&self.target) {
+            if word.selected == choice.reading {
+                continue;
+            }
+            let (Reading::Unit(old), Reading::Unit(new)) = (&word.selected, &choice.reading) else {
+                return None;
+            };
+            let catalog = &self.engine.catalog;
+            if old.count != new.count
+                || catalog.dimension(&old.factors)? != catalog.dimension(&new.factors)?
+            {
+                return None;
+            }
+            let replace = |u: &mut Vec<UnitFactor>| -> Option<()> {
+                let i = u.iter().position(|f| f.span == choice.span)?;
+                let original = u.get(i)?;
+                let sign = original.exponent.checked_div(old.factors.first()?.1)?;
+                let changed = new
+                    .factors
+                    .iter()
+                    .map(|(id, p)| {
+                        Some(UnitFactor {
+                            id: id.clone(),
+                            exponent: p.checked_mul(sign)?,
+                            count: original.count.clone(),
+                            span: choice.span,
+                            open: false,
+                            stated: false,
+                        })
+                    })
+                    .collect::<Option<Vec<_>>>()?;
+                let next = u
+                    .iter()
+                    .take(i)
+                    .cloned()
+                    .chain(changed)
+                    .chain(u.iter().skip(i).filter(|f| f.span != choice.span).cloned())
+                    .collect();
+                *u = next;
+                Some(())
+            };
+            match t {
+                Target::Unit(u) => replace(u)?,
+                Target::Units(us) if self.usual(&word.selected) == self.usual(&choice.reading) => {
+                    for unit in us {
+                        if unit.iter().any(|f| f.span == choice.span) {
+                            replace(unit)?
+                        }
+                    }
+                }
+                _ => return None,
+            }
+        }
+        Some(tree)
+    }
+
     fn meaning(&self, choices: &[ReadingChoice]) -> Option<Node> {
         let tree = &self.parsed.tree;
-        if choices
-            .iter()
-            .zip(&self.target)
-            .all(|(c, w)| c.reading == w.selected)
-        {
-            return Some(tree.clone());
+        if let Some(other) = self.exchanged(choices) {
+            return Some(other);
         }
         let Expr::Convert(source, _, _) = &tree.kind else {
             return None;

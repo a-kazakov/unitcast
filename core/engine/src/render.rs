@@ -325,7 +325,7 @@ impl<'a> Render<'a> {
             &self.engine.shown,
         )
     }
-    fn lengths(&self, answer: &mut Answer, units: &[Expression]) {
+    pub(crate) fn lengths(&self, answer: &mut Answer, units: &[Expression]) {
         let mut notes = vec![];
         for (name, _) in units.iter().flatten() {
             let Some(unit) = self
@@ -504,7 +504,7 @@ impl<'a> Render<'a> {
             named.push_str(&n.plain);
             named.push_str(&self.full_name(&part.unit, &n.value));
             if let Some(scalar) = only {
-                rounded |= scalar.rounded(&n.value);
+                rounded = scalar.rounded(&n.value);
                 a.rounded_at = rounded.then_some(0);
                 a.copy(
                     Way::Number,

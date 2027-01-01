@@ -3,10 +3,13 @@ use crate::{
     moments::Moment,
     render::{Render, amount},
 };
-use std::ops::Mul;
+use std::collections::BTreeSet;
+use std::ops::{Mul, Sub};
+use unitcast_catalog::{Factor, single_id};
 use unitcast_converter::{self as display, Preferences, Row};
 use unitcast_evaluator::{Amount, Evaluation, Evaluator, factors};
 use unitcast_number::{BigInt, Fraction, Function, One, Precision, Scalar};
+use unitcast_number::{CheckedDiv, Signed, integer};
 use unitcast_parser::{Target, UnitPlace};
 
 impl Render<'_> {
@@ -66,7 +69,7 @@ impl Render<'_> {
                     Kind::Quantity,
                     &eval.number_of(&a.value, &unit)?,
                     &unit,
-                    None,
+                    self.step(a, eval, &unit).as_ref(),
                     true,
                 )?
             }
@@ -99,12 +102,29 @@ impl Render<'_> {
                         }
                         let part = row.parts.first()?;
                         let scalar = eval.converted(a, &part.unit)?;
-                        self.single(Kind::Quantity, &scalar, &part.unit, None, i == 0)
+                        let step = if i == 0 {
+                            self.step(a, eval, &part.unit)
+                        } else {
+                            None
+                        };
+                        self.single(Kind::Quantity, &scalar, &part.unit, step.as_ref(), i == 0)
                     })
                     .collect();
             }
         };
         Some(vec![answer])
+    }
+
+    // A displayed total should still show a change of one of the smallest
+    // written parts, even when ordinary quantity rounding would hide it.
+    fn step(&self, a: &Amount, eval: &Evaluator<'_>, unit: &[Factor]) -> Option<Fraction> {
+        let part = a.parts.last()?;
+        if eval.catalog.dimension(unit)? != a.dimension {
+            return None;
+        }
+        eval.conversion
+            .factor_of(&[(part.unit.clone(), 1)])?
+            .checked_div(&eval.conversion.factor_of(unit)?)
     }
 
     fn combination(&self, a: &Amount, eval: &Evaluator<'_>, row: &Row, main: bool) -> Answer {
@@ -135,7 +155,15 @@ impl Render<'_> {
     ) -> Option<Vec<Answer>> {
         let catalog = &self.engine.catalog;
         let source = a.unit();
-        let unit = if a.target.is_some() || source.len() == 1 {
+        let mut bases = BTreeSet::new();
+        let simple = !source.is_empty()
+            && source.len() <= 2
+            && source.iter().all(|(id, _)| {
+                single_id(id)
+                    .and_then(|name| catalog.unit(name))
+                    .is_some_and(|u| u.dimension.0.keys().all(|base| bases.insert(base)))
+            });
+        let unit = if a.target.is_some() || simple {
             source
         } else if a.dimension.is_none() {
             vec![]
@@ -202,7 +230,11 @@ impl Render<'_> {
             Kind::Number,
             format!("{} ∠ {}", s.text, amount(&n.text, &symbol)),
         );
-        answer.rounded_at = (size.rounded(&s.value) || angle.rounded(&n.value)).then_some(0);
+        let differs = |value: &Fraction, shown: &Fraction| {
+            value.abs().sub(shown).abs().mul(integer(1_000_000_000_000)) > value.abs()
+        };
+        answer.rounded_at =
+            (differs(size.real()?, &s.value) || differs(angle.real()?, &n.value)).then_some(0);
         answer.formatted();
         Some(answer)
     }
