@@ -636,6 +636,7 @@ impl<'a> Reader<'a> {
             }
             if self.has(|p| matches!(p, ImpliedOne))
                 && left.plain()
+                && !self.has(|r| matches!(r, UnitQuestion))
                 && self.get(1).is_some_and(|w| w.alt.number_word().is_some())
             {
                 return Err(self.failure(Reason::MissingOperator));
@@ -727,7 +728,6 @@ impl<'a> Reader<'a> {
                     && self.unit().is_some()
                     && self.get(1).is_none();
                 let bare_amount = w.alt.has(|r| matches!(r, Lasting))
-                    && left.shape.rate()
                     && self.unit().is_some()
                     && self.get(1).is_none_or(|n| {
                         n.alt.has(|p| matches!(p, Production::Target))
@@ -1246,6 +1246,54 @@ impl<'a> Reader<'a> {
             }),
         }
     }
+    /// Next to a product sign, a whole written unit can itself
+    /// represent one of that unit. A prefix price still takes its number.
+    fn single_factor(&mut self) -> Result<Option<Value>> {
+        let second = self.at > 1
+            && self
+                .at
+                .checked_sub(1)
+                .and_then(|i| self.words.get(i))
+                .is_some_and(WordAt::multiplies);
+        if (!second && self.at != 0)
+            || second
+                && self
+                    .get(1)
+                    .is_some_and(|w| w.alt.has(|p| matches!(p, UnitQuestion)))
+            || self.unit_after(0).is_none()
+            || self.unit().is_some_and(|u| {
+                u.written_before
+                    && self
+                        .get(1)
+                        .is_some_and(|t| t.token.text == "(" || t.alt.number_word().is_some())
+            })
+        {
+            return Ok(None);
+        }
+        let saved = (self.at, self.penalty, self.depth);
+        let start = self.span();
+        let leading_power = self
+            .get(1)
+            .is_some_and(|w| matches!(w.token.kind, TokenKind::Exponent(_)) || w.token.text == "^");
+        if let Ok(unit) = self.read_units(false, false)
+            && (second
+                || self.word().is_some_and(|w| w.multiplies())
+                || leading_power && self.target_start(false))
+        {
+            self.penalty = self.penalty.saturating_add(100_000);
+            return self
+                .attach(
+                    Value::number(Fraction::one(), self.from(start)),
+                    unit.list,
+                    unit.part,
+                    &unit.count,
+                )
+                .map(Some);
+        }
+        (self.at, self.penalty, self.depth) = saved;
+        Ok(None)
+    }
+
     pub fn primary(&mut self) -> Result<Value> {
         let after_divisor = self
             .at
@@ -1366,6 +1414,9 @@ impl<'a> Reader<'a> {
                 &written.count,
             );
         }
+        if let Some(value) = self.single_factor()? {
+            return Ok(value);
+        }
         if let Some(value) = self.question()? {
             return Ok(value);
         }
@@ -1424,16 +1475,6 @@ impl<'a> Reader<'a> {
                     self.as_exponent = old;
                     operand
                 }
-            } else if (self.at == 0 && self.get(1).is_some_and(|w| w.multiplies()))
-                || self.at > 1
-                    && self
-                        .at
-                        .checked_sub(1)
-                        .and_then(|index| self.words.get(index))
-                        .is_some_and(|w| w.multiplies())
-            {
-                self.penalty = self.penalty.saturating_add(100_000);
-                return self.implied_one();
             } else if !s.reading.count.is_one()
                 || self.at == 0 && s.singular.is_some()
                 || self.at == 0
@@ -1526,7 +1567,12 @@ impl<'a> Reader<'a> {
                 self.step();
             }
             let mut count = s.reading.count.clone();
-            if units.iter().all(|u| u.exponent < 0) && self.unit_start() {
+            if self.is("*") && self.unit_after(1).is_some() {
+                self.step();
+                let following = self.read_units(false, false)?;
+                units.extend(following.list);
+                count = std::ops::Mul::mul(count, following.count);
+            } else if units.iter().all(|u| u.exponent < 0) && self.unit_start() {
                 let mut following = self.read_units(false, false)?;
                 count = std::ops::Mul::mul(count, following.count);
                 following.list.extend(units);
