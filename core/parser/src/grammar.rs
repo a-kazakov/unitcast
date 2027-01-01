@@ -9,6 +9,7 @@ pub(crate) struct WordAt<'a> {
     pub token: &'a Token,
     pub alt: &'a Alternative,
     pub space: bool,
+    pub skipped_word: bool,
 }
 impl WordAt<'_> {
     fn multiplies(&self) -> bool {

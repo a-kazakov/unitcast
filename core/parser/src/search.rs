@@ -413,6 +413,7 @@ impl Parser {
             let mut forced = true;
             let mut skipped = false;
             let mut question = None;
+            let mut missing_part = None;
             for (position, (term, slot)) in s.terms.iter().zip(&plan.slots).enumerate() {
                 let group = slot
                     .groups
@@ -456,7 +457,8 @@ impl Parser {
                         .get(position.saturating_add(1))
                         .is_none_or(|next| next.token.value().is_none())
                 {
-                    question = Some(large.span);
+                    // A conversion at the end cannot supply the missing part.
+                    missing_part = Some(large.span);
                 }
                 // An explicit pick identifies a meaning. Without one a
                 // spelling known to all active languages teaches none.
@@ -476,14 +478,14 @@ impl Parser {
                     token: &term.token,
                     alt: a,
                     space: term.token.space || skipped,
+                    skipped_word: skipped,
                 });
                 skipped = false;
             }
             let mut reader = Reader::new(self, q, words);
             let result = reader.finish().and_then(|answer| {
-                if let Some(span) = question
-                    && !matches!(answer.0.kind, Expr::Convert(..))
-                {
+                let unanswered = question.filter(|_| !matches!(answer.0.kind, Expr::Convert(..)));
+                if let Some(span) = missing_part.or(unanswered) {
                     Err(ParseError {
                         span,
                         reason: Reason::IncompatibleUnits,

@@ -176,7 +176,9 @@ impl Reader<'_> {
         let mut last_multiple = Fraction::one();
         let mut last_large = None;
         let mut short = None;
-        if mixed && group.is_integer() {
+        // A word between a whole and a fraction can separate the two
+        // operands of a question, even when it contributes no value.
+        if mixed && group.is_integer() && !self.word().is_some_and(|w| w.skipped_word) {
             let saved = self.at;
             if self.has(|r| matches!(r, TargetList)) {
                 self.step()
