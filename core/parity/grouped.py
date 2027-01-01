@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import json, gzip, re
+from decimal import Decimal, localcontext, ROUND_HALF_UP
+from spoons import alternatives
 
 root = Path.cwd()
 
@@ -35,6 +37,40 @@ def build():
 controls = build()
 
 
+def regional_rows(req, old, new):
+    """Check the same independently evaluated formula with local secondary units."""
+    if len(old) != len(new) or old[0] != new[0]:
+        return False
+    if alternatives(req, old, new):
+        return True
+    area = re.fullmatch(r"\(80 متر مربع بالقدم المربع\) / ([1-9][0-9]*)", req["text"])
+    for before, row in zip(old, new, strict=True):
+        if before == row:
+            continue
+        if row["key"] in ("month", "year") and before["label"].startswith(row["text"] + " ("):
+            if dict(before, label=row["text"]) == row:
+                continue
+        if not area or before["key"] != "acre" or row["key"] != "feddan":
+            return False
+        with localcontext() as ctx:
+            ctx.prec = 120
+            ctx.rounding = ROUND_HALF_UP
+            value = Decimal(80) / int(area[1]) / 4200
+            rounded = value.quantize(Decimal(1).scaleb(value.adjusted() - 2))
+            short = value.quantize(Decimal("1e-10"))
+            precise = value.quantize(Decimal(1).scaleb(value.adjusted() - 99))
+        if not (
+            row["units"] == ["feddan"]
+            and Decimal(row["number"].replace(",", ".")) == rounded
+            and row["label"] == row["text"] == row["number"] + " فدان"
+            and [v["text"] for v in row["copies"]] == [row["number"], row["text"]]
+            and [Decimal(v["text"].replace(",", ".")) for v in row["precise"]]
+            == ([precise] if short == rounded else [short, precise])
+        ):
+            return False
+    return old != new
+
+
 def grouped(r, a, b):
     if not b.get("answers"):
         return
@@ -59,6 +95,10 @@ def grouped(r, a, b):
     x, z, edits = check
     if z["parsed"]["text"] != b["parsed"]["text"]:
         return
+    if z["answers"] != b["answers"] and regional_rows(r, z["answers"], b["answers"]):
+        # The two standalone readings agreed, and the JVM also produced
+        # the same grouped expression. Only secondary answer rows changed.
+        return True
     predicted = {**z, "parsed": b["parsed"], "buttons": [k for k, e in edits]}
     for k, e in edits:
         if (

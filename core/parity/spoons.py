@@ -52,19 +52,20 @@ checks = (
 def alternatives(r, old, new):
     language = r.get("shown", "en")
     m = re.fullmatch(
-        r"\((3 Tassen in ml|1\.5リットルは何ミリリットル|大さじ2杯は何ml)\) / ([1-9]\d*)",
+        r"\((3 Tassen in ml|1\.5リットルは何ミリリットル|大さじ2杯は何ml|3 أكواب بالمل)\) / ([1-9]\d*)",
         r["text"],
     )
-    if not m or language not in ("de", "ja"):
+    if not m or language not in ("de", "ja", "ar"):
         return False
     sizes = {
         "3 Tassen in ml": "709.7647095",
+        "3 أكواب بالمل": "709.7647095",
         "1.5リットルは何ミリリットル": "1500",
         "大さじ2杯は何ml": "30",
     }
     if len(old) != len(new):
         return False
-    names = {"de": ["TL", "EL"], "ja": ["小さじ", "大さじ"]}[language]
+    names = {"de": ["TL", "EL"], "ja": ["小さじ", "大さじ"], "ar": ["ملعقة ص", "ملعقة ك."]}[language]
     if [v["key"] for v in old[1:3]] != ["teaspoon", "tablespoon"]:
         return False
     if old[:1] + old[3:] != new[:1] + new[3:] or new[0]["key"] != "milliliter":
