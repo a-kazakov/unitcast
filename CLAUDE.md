@@ -14,14 +14,18 @@ Read before you change anything:
 export ANDROID_HOME=$HOME/android-sdk
 
 # Everything the ci job runs
-./gradlew --continue detekt lint test :app:verifyRoborazziDebug :app:assembleDebug :app:assembleRelease
+node tools/tests/run.mjs               # the way to run the tests: all of them, within the time limit
+./gradlew --continue detekt lint :app:assembleDebug :app:assembleRelease
 
 ./gradlew detekt --auto-correct        # format
 ./gradlew :architecture-tests:test     # module and parser boundaries
 ./gradlew -q :cli:run --args="'8 oz in liters'"  # try a query; options --at, --zone, --count, --refresh
-node --test .github/tests/codex-review.test.mjs   # the review status workflow, needs jq
+node --test .github/tests/codex-review.test.mjs tools/tests/run.test.mjs   # the workflow (needs jq) and the script
 ./gradlew :app:recordRoborazziDebug    # rewrite the reference screenshots, then look at each one
 ```
+
+All tests together have 3 minutes + 30 minutes / cores. At this limit the script stops them and fails. If they pass but
+take more than half of it, its last line is a warning, and in CI the status `test-time` says so too: report this warning.
 
 There is no emulator here: UI tests run on the JVM with Robolectric.
 

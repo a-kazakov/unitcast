@@ -36,6 +36,12 @@ extensions.configure<ApplicationExtension> {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            all {
+                it.maxParallelForks = testProcesses
+                // The processes live too short for the slow compiler.
+                it.jvmArgs("-XX:TieredStopAtLevel=1")
+                it.printEvents()
+            }
         }
     }
 }

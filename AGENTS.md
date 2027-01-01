@@ -3,6 +3,9 @@
 Project overview, commands and the module table are in [CLAUDE.md](CLAUDE.md). The rules are in
 [docs/ENGINEERING.md](docs/ENGINEERING.md), the product is in [docs/SPEC.md](docs/SPEC.md).
 
+Run all tests with `node tools/tests/run.mjs`, which has a time limit. If its last line, or the status `test-time` of a
+commit, says that they took more than half of the limit, report that.
+
 ## Code Review Rules
 
 Check every change against `docs/SPEC.md` and `docs/ENGINEERING.md`. Report only problems that this

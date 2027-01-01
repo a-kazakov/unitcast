@@ -16,15 +16,18 @@ jobs:
   ci:
     name: ci
     runs-on: ubuntu-24.04
+    # Far more than the limit of the tests, so that their script ends first and says which tests were running.
     timeout-minutes: 45
+    outputs:
+      time: ${{ steps.tests.outputs.time }}
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Test the review status workflow
-        run: node --test .github/tests/codex-review.test.mjs
+      - name: Test the review status workflow and the script for the tests
+        run: node --test .github/tests/codex-review.test.mjs tools/tests/run.test.mjs
 
       - name: Set up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -42,11 +45,15 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;36.0.0"
 
-      - name: Build, test and analyse
+      - name: Run all tests within the time limit
+        id: tests
+        run: node tools/tests/run.mjs
+
+      - name: Build and analyse
+        if: ${{ !cancelled() }}
         run: >
           ./gradlew --continue
-          detekt lint test
-          :app:verifyRoborazziDebug
+          detekt lint
           :app:assembleDebug
           :app:assembleRelease
 
@@ -67,3 +74,26 @@ jobs:
             **/build/reports/**
             **/build/outputs/roborazzi/**
           retention-days: 7
+
+  # `gh pr checks` shows the description of a status, but no annotations. The status is always green and not required.
+  test-time:
+    name: Publish the time of the tests
+    needs: ci
+    # The token of a pull request from a fork or from Dependabot may not write a status.
+    if: >-
+      ${{ !cancelled() && needs.ci.outputs.time != '' && github.actor != 'dependabot[bot]'
+      && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+    steps:
+      - name: Publish the status
+        env:
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          GH_TOKEN: ${{ github.token }}
+          TIME: ${{ needs.ci.outputs.time }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: >
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$COMMIT" --silent
+          -f state=success -f context=test-time -f description="$TIME" -f target_url="$URL"

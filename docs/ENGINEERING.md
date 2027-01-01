@@ -64,6 +64,7 @@ The parser test suite runs on an invented catalog (made-up words and dimensions)
 ## 5. Repository, CI, releases
 - Changes reach `main` only through a pull request, only by **squash and merge**. Merge commits are forbidden. Branch off current `main`; update a branch by rebase.
 - Small pull requests with one purpose; the description says what changed and how it was tested, with screenshots for UI.
+- All tests run through `tools/tests/run.mjs`, here and in CI, and together have 3 minutes + 30 minutes / cores. At the limit it stops them with all their processes and fails. More than half of the limit gives a warning that blocks nothing: the last line of the output, an annotation, and the description of the status `test-time`. Another kind of tests is one more line in this script, not one more limit.
 - `ci` job on each PR: build, all unit and architecture tests, Android lint, formatting, static analysis, screenshot/UI tests that run without a device; uploads an installable debug APK.
 - `codex-review` commit status: the reviewer starts its workflow after each review; success or failure only from the review of the current head commit. A new commit has no status, so it cannot be merged before its review.
 - A new version starts the build by itself: when the version changes on `main`, the release workflow tags it, builds the signed release APK, and the bundle (AAB) for the stores, in GitHub Actions and publishes both in a GitHub Release. Neither is built by hand.

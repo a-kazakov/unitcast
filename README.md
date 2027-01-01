@@ -55,7 +55,8 @@ You need JDK 21 and the Android SDK with `platforms;android-37.2` and `build-too
 ```bash
 ./gradlew :app:assembleDebug                       # build
 ./gradlew -q :cli:run --args="'8 oz in liters'"    # try a query without a phone
-./gradlew detekt lint test :app:verifyRoborazziDebug   # the checks
+node tools/tests/run.mjs                           # the tests
+./gradlew detekt lint                              # the other checks
 ```
 
 ## Contributing

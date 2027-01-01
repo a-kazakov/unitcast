@@ -30,6 +30,7 @@ dependencies {
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+    printEvents()
 }
 
 lint {
