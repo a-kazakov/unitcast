@@ -275,3 +275,45 @@ fn a_price_per_unit_uses_the_money_reading_before_a_mechanical_one() {
     let a = e.answer("300 g at 12 pounds per kilo", &request("en"));
     assert_eq!(a.answers[0].text, "3.60 GBP");
 }
+
+#[test]
+fn capitalization_and_a_scalar_product_leave_real_choices() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (query, other) in [("60 W * 3", "weeks"), ("3 * 5 oz", "US fluid ounces")] {
+        let result = e.answer(query, &r);
+        assert!(
+            result
+                .menus
+                .iter()
+                .flat_map(|m| &m.options)
+                .any(|o| o.name == other),
+            "{query}"
+        );
+    }
+}
+
+#[test]
+fn a_trigonometric_argument_cannot_have_an_affine_scale() {
+    let e = engine(&["en"], "en");
+    let a = e.answer("3 sin 30 deg", &request("en"));
+    assert_eq!(a.answers[0].text, "1.5");
+    assert!(a.menus.is_empty());
+}
+
+#[test]
+fn shared_symbols_do_not_teach_a_language() {
+    for other in ["de", "es", "ar", "ko", "ja"] {
+        let r = request(other);
+        let e = engine(&["en", other], "en");
+        for q in ["60 mph / 3 s", "1 Mbps", "5 psi", "10 km → mi"] {
+            let a = e.answer(q, &r);
+            assert!(a.error.is_none(), "{q} {other}");
+            assert!(
+                !a.languages.iter().any(|c| c == "en"),
+                "{q} {other}: {:?}",
+                a.languages
+            );
+        }
+    }
+}

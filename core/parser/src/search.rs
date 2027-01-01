@@ -188,9 +188,7 @@ impl Parser {
                                 meanings.insert(key, (cost, tree.clone()));
                             }
                         }
-                        if known_dimension
-                            && matches!(tree.kind, Expr::Binary(Operator::Multiply, ..))
-                        {
+                        if known_dimension && written_product(&tree) {
                             simple.entry(term.token.span).or_default().extend(
                                 group
                                     .iter()
@@ -595,6 +593,21 @@ fn interchangeable(
         && !required.contains(&y.id)
 }
 
+// An explicit power or denominator can resolve the other side of a
+// product. Multiplication by a scalar alone supplies no such context.
+fn written_product(tree: &Node) -> bool {
+    let Expr::Binary(Operator::Multiply, left, right) = &tree.kind else {
+        return false;
+    };
+    [left, right].iter().any(|node| match &node.kind {
+        Expr::Quantity(_, factors) | Expr::PerUnit(_, factors) => {
+            factors.iter().any(|f| f.exponent != 1)
+        }
+        Expr::Binary(Operator::Divide, _, _) => true,
+        _ => false,
+    })
+}
+
 impl Term {
     fn picked(&self, q: &Query) -> Option<usize> {
         let wanted = &q
@@ -641,7 +654,9 @@ impl Term {
                         .any(|u| {
                             u.text == self.token.text
                                 && ((target && u.case_sensitive)
-                                    || (spelling.unlikely && self.token.text.chars().count() == 1))
+                                    || (spelling.unlikely
+                                        && self.token.text.chars().count() == 1
+                                        && self.token.text.chars().all(char::is_lowercase)))
                                 && &Reading::Unit(u.reading.clone()) == selected
                         })
                 {
