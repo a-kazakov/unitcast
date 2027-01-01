@@ -213,3 +213,24 @@ fn a_moment_destination_can_require_a_subtracted_duration() {
         check(&reader, &r, q, expected);
     }
 }
+
+#[test]
+fn a_moment_target_applies_to_the_entire_chain_of_shifts() {
+    let reader = engine(&["en"], "en");
+    let mut r = request("en");
+    r.now = "2026-12-29T16:00:00Z".parse().unwrap();
+    for line in [
+        "(now - 0:30) - 0:15",
+        "now minus 0:30 minus 0:15",
+        "now - 0:30 - 0:15",
+        "(16:00 UTC - 0:30) - 0:15",
+    ] {
+        check(
+            &reader,
+            &r,
+            &format!("{line} in UTC"),
+            "December 29, 2026, 3:15 pm UTC",
+        );
+        check(&reader, &r, &format!("{line} in unix"), "1798557300");
+    }
+}
