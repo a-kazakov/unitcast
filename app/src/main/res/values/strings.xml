@@ -17,7 +17,6 @@
     <string name="copy_number">Number only</string>
     <string name="copy_exact">Exact value</string>
     <string name="copy_with_units">Number with units</string>
-    <string name="copy_with_names">With full unit names</string>
     <string name="copy_formatted">Formatted</string>
     <string name="copy_iso" translatable="false">ISO 8601</string>
     <string name="copy_iso_utc">ISO 8601 in UTC</string>

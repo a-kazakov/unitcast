@@ -71,7 +71,7 @@ internal class FormulaText(
     }
 
     /** The [unit] after a number that is already there. */
-    fun appendToNumber(unit: UnitExpression, place: UnitPlace, isAfterNumber: Boolean = false) {
+    fun appendToNumber(unit: UnitExpression, place: UnitPlace, isAfterNumber: Boolean) {
         if (unit.factors.any { it.exponent > 0 }) append(" ")
         append(unit, place, isAfterNumber)
     }

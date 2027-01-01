@@ -12,7 +12,6 @@
     <string name="copy_number">फक्त संख्या</string>
     <string name="copy_exact">अचूक मूल्य</string>
     <string name="copy_with_units">एककासह संख्या</string>
-    <string name="copy_with_names">एककांच्या पूर्ण नावांसह</string>
     <string name="copy_formatted">फॉरमॅट केलेले</string>
     <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 दशांश स्थाने</string>

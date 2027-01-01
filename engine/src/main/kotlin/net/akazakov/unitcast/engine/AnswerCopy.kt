@@ -19,9 +19,6 @@ public class AnswerCopy(
         /** Such a number with its unit, or all such numbers of the answer with their units. */
         WithUnits,
 
-        /** The same with the full names of the units, as the parsed line has them. */
-        WithNames,
-
         /** As on the screen. */
         Formatted,
 
@@ -51,13 +48,10 @@ public class PlainAnswer(
     public val number: String?,
     /** The whole answer. */
     public val text: String,
-    /** The whole answer with the full names of its units, or `null` if it has none. */
-    public val named: String? = null,
 ) {
     internal companion object {
-        /** The one [number] of an answer, and its [unit] if there is one, even with the full [name] after a space. */
-        fun of(number: String, unit: String = "", name: String? = null): PlainAnswer =
-            PlainAnswer(number, amountText(number, unit), name?.let { number + it })
+        /** The one [number] of an answer, and its [unit] if there is one. */
+        fun of(number: String, unit: String = ""): PlainAnswer = PlainAnswer(number, amountText(number, unit))
     }
 }
 
@@ -75,7 +69,6 @@ internal fun copiesOf(
         plain?.number?.let { AnswerCopy(AnswerCopy.Way.Number, it) },
         exact?.let { AnswerCopy(AnswerCopy.Way.Exact, it.number.withPlainMinus()) },
         plain?.text?.let { AnswerCopy(AnswerCopy.Way.WithUnits, it) },
-        plain?.named?.let { AnswerCopy(AnswerCopy.Way.WithNames, it) },
         AnswerCopy(AnswerCopy.Way.Formatted, formatted),
     )
     return (usual + others).distinctBy { it.text.withPlainMinus() }

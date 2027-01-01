@@ -12,7 +12,6 @@
     <string name="copy_number">सङ्ख्या मात्र</string>
     <string name="copy_exact">ठ्याक्कै मान</string>
     <string name="copy_with_units">एकाइसहित सङ्ख्या</string>
-    <string name="copy_with_names">एकाइको पूरा नामसहित</string>
     <string name="copy_formatted">ढाँचाबद्ध</string>
     <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 दशमलव स्थान</string>

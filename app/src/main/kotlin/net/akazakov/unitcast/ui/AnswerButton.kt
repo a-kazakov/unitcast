@@ -95,7 +95,6 @@ private fun AnswerCopy.label(): String = when (way) {
     AnswerCopy.Way.Number -> stringResource(R.string.copy_number)
     AnswerCopy.Way.Exact -> stringResource(R.string.copy_exact)
     AnswerCopy.Way.WithUnits -> stringResource(R.string.copy_with_units)
-    AnswerCopy.Way.WithNames -> stringResource(R.string.copy_with_names)
     AnswerCopy.Way.Formatted -> stringResource(R.string.copy_formatted)
     AnswerCopy.Way.Iso -> stringResource(R.string.copy_iso)
     AnswerCopy.Way.IsoUtc -> stringResource(R.string.copy_iso_utc)

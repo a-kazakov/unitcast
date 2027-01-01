@@ -12,7 +12,6 @@
     <string name="copy_number">Ainult arv</string>
     <string name="copy_exact">Täpne väärtus</string>
     <string name="copy_with_units">Arv koos ühikutega</string>
-    <string name="copy_with_names">Ühikute täisnimedega</string>
     <string name="copy_formatted">Vormindatud</string>
     <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 kohta pärast koma</string>
