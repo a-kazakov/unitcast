@@ -349,3 +349,13 @@ fn a_comma_after_a_conversion_can_start_the_next_argument() {
     assert_eq!(first.answers[0].text, "1");
     assert_eq!(second.answers, first.answers, "{text}");
 }
+
+#[test]
+fn power_targets_and_ambiguous_amounts_follow_the_complete_rate() {
+    answers(&[
+        ("en", "1 acre each in square meters", "4,046.86 m²"),
+        ("en", "3 people for 2 m² each in square feet", "64.58 ft²"),
+        ("en", "1 g every 2 kg for 100 lb", "22.68 g"),
+        ("en", "1 min every 5 min for 30 min", "6 min"),
+    ]);
+}
