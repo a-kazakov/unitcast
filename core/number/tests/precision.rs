@@ -119,13 +119,13 @@ fn powers_of_e_keep_the_sign_and_integer_powers_multiply_exactly() {
         let direct = unary(Exponential, x.clone());
         let power = e.pow(&x).unwrap();
         assert_eq!(power, direct);
-        assert_eq!(power.extended(100), direct.extended(100));
+        assert_eq!(power.extended(100).unwrap(), direct.extended(100).unwrap());
         assert!(e.negated().pow(&x).unwrap().real().is_none());
     }
     let product = e.mul(&e).unwrap();
     assert_eq!(
-        e.pow(&2.into()).unwrap().extended(100),
-        product.extended(100)
+        e.pow(&2.into()).unwrap().extended(100).unwrap(),
+        product.extended(100).unwrap()
     );
 }
 
