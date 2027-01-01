@@ -2,7 +2,9 @@
 
 The Rust tests in `tests/boundaries.rs` cover the original checks below. Cargo metadata includes build, target-specific and test edges. Typed catalog providers replace classpath discovery. Both source trees and test fixtures are scanned, with a separate literal check for the other production crates.
 
-| Kotlin test | Rust check |
+Android keeps `ModuleGraphTest` in `:architecture-tests`. It checks the real Gradle graph and allowed edges, plus deliberate violations for a missing or unregistered module, a reversed dependency, a dependency on the app in either production or tests, and an Android dependency in the bindings. The catalog also supplies the vocabulary for `android_literals_use_no_unit_or_currency_names`, which scans Kotlin production files and the generated bindings in the Rust test run.
+
+| Kotlin test | Current check |
 | --- | --- |
 | ClassRulesTest · production classes of both parser modules are really imported | `no_rule_knowledge_or_environment_reads` |
 | ClassRulesTest · the core does not know the rules | `no_rule_knowledge_or_environment_reads` |
@@ -20,17 +22,17 @@ The Rust tests in `tests/boundaries.rs` cover the original checks below. Cargo m
 | ForbiddenWordsTest · a string template is code, not a currency sign or text | `identifiers_comments_literals_and_data` |
 | ForbiddenWordsTest · other files are text from start to end | `identifiers_comments_literals_and_data` |
 | ForbiddenWordsTest · every spelling of a vocabulary is found in literals, comments and text files | `identifiers_comments_literals_and_data` |
-| ModuleGraphTest · the build respects the module boundaries | `module_graph` |
-| ModuleGraphTest · every allowed edge is valid | `module_graph` |
-| ModuleGraphTest · violation - the parser core depends on the rules | `module_graph` |
-| ModuleGraphTest · violation - a parser module depends on the unit data | `module_graph` |
-| ModuleGraphTest · violation - parser tests depend on the unit data | `module_graph` |
-| ModuleGraphTest · violation - a parser module depends on Android | `module_graph` |
-| ModuleGraphTest · violation - a module without a policy | `module_graph` |
+| ModuleGraphTest · the build respects the module boundaries | `module_graph` and Android `ModuleGraphTest` |
+| ModuleGraphTest · every allowed edge is valid | `module_graph` and Android `ModuleGraphTest` |
+| ModuleGraphTest · violation - the parser core depends on the rules | `module_graph` and Android `ModuleGraphTest` |
+| ModuleGraphTest · violation - a parser module depends on the unit data | `module_graph` and Android `ModuleGraphTest` |
+| ModuleGraphTest · violation - parser tests depend on the unit data | `module_graph` and Android `ModuleGraphTest` |
+| ModuleGraphTest · violation - a parser module depends on Android | `module_graph` and Android `ModuleGraphTest` |
+| ModuleGraphTest · violation - a module without a policy | `module_graph` and Android `ModuleGraphTest` |
 | SourceRulesTest · parser sources are really read | `sources_are_unit_agnostic` |
 | SourceRulesTest · the parser names no unit, currency or dimension | `sources_are_unit_agnostic` |
-| SourceRulesTest · no module but those with the data names a unit or a currency | `sources_are_unit_agnostic` |
-| SourceRulesTest · violation - code that names a unit or a currency | `data_vocabularies` |
+| SourceRulesTest · no module but those with the data names a unit or a currency | `sources_are_unit_agnostic`, `android_literals_use_no_unit_or_currency_names` |
+| SourceRulesTest · violation - code that names a unit or a currency | `data_vocabularies`, `android_literals_use_no_unit_or_currency_names` |
 | SourceRulesTest · the words that guard the parser include those that hand-written lists missed | `data_vocabularies` |
 | SourceRulesTest · the core does not branch on a word | `no_word_branches` |
 | SourceRulesTest · violation - unit names in a parser test and its data, next to a clean file of the same name | `sources_are_unit_agnostic` |

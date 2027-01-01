@@ -7,7 +7,7 @@ class ModuleGraphTest {
     /** A graph that uses every allowed edge; each violation test below breaks it in one place. */
     private val graph =
         modulePolicies.map { (module, policy) ->
-            ModuleDependencies(module, policy.projects, setOf(KOTLIN_STDLIB))
+            ModuleDependencies(module, policy.projects, policy.externals ?: setOf(KOTLIN_STDLIB))
         }
 
     @Test
@@ -23,40 +23,40 @@ class ModuleGraphTest {
     }
 
     @Test
-    fun `violation - the parser core depends on the rules`() {
+    fun `violation - the bindings depend on rates`() {
         assertEquals(
-            listOf(":parser:core must not depend on :parser:rules"),
-            moduleGraphViolations(graph.withProject(":parser:core", ":parser:rules")),
+            listOf(":bindings must not depend on :rates"),
+            moduleGraphViolations(graph.withProject(":bindings", ":rates")),
         )
     }
 
     @Test
-    fun `violation - a parser module depends on the unit data`() {
+    fun `violation - rates depend on the app`() {
         assertEquals(
-            listOf(":parser:rules must not depend on :units"),
-            moduleGraphViolations(graph.withProject(":parser:rules", ":units")),
+            listOf(":rates must not depend on :app"),
+            moduleGraphViolations(graph.withProject(":rates", ":app")),
         )
     }
 
     @Test
-    fun `violation - parser tests depend on the unit data`() {
-        val changed = graph.map { if (it.module == ":parser:rules") it.copy(testProjects = setOf(":units")) else it }
+    fun `violation - tests of rates depend on the app`() {
+        val changed = graph.map { if (it.module == ":rates") it.copy(testProjects = setOf(":app")) else it }
 
         assertEquals(
-            listOf("Tests of :parser:rules must not depend on :units"),
+            listOf("Tests of :rates must not depend on :app"),
             moduleGraphViolations(changed),
         )
     }
 
     @Test
-    fun `violation - a parser module depends on Android`() {
+    fun `violation - the bindings depend on Android`() {
         val changed =
             graph.map {
-                if (it.module == ":parser:core") it.copy(externals = it.externals + "androidx.core:core") else it
+                if (it.module == ":bindings") it.copy(externals = it.externals + "androidx.core:core") else it
             }
 
         assertEquals(
-            listOf(":parser:core must not depend on androidx.core:core"),
+            listOf(":bindings must not depend on androidx.core:core"),
             moduleGraphViolations(changed),
         )
     }
@@ -66,6 +66,14 @@ class ModuleGraphTest {
         assertEquals(
             listOf(":new has no entry in modulePolicies"),
             moduleGraphViolations(graph + ModuleDependencies(":new", emptySet(), emptySet())),
+        )
+    }
+
+    @Test
+    fun `violation - a module in the policy is missing from the build`() {
+        assertEquals(
+            listOf(":rates is in modulePolicies but not in the build"),
+            moduleGraphViolations(graph.filterNot { it.module == ":rates" }),
         )
     }
 

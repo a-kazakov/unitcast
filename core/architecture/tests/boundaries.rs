@@ -398,3 +398,47 @@ fn sources_are_unit_agnostic() {
     }
     assert!(found.is_empty(), "{found:#?}");
 }
+
+#[test]
+fn android_literals_use_no_unit_or_currency_names() {
+    let filter = Forbidden::new(Catalog::load().unwrap().vocabulary().unwrap());
+    for name in ["USD", "kelvin", "$", "mile/hour"] {
+        assert_eq!(
+            filter.kotlin_literals(&format!("val x = \"{name}\" // not a comment in the value")),
+            BTreeSet::from([name.into()])
+        );
+    }
+    assert_eq!(
+        filter.kotlin_literals(r#"if (text.startsWith('$')) return"#),
+        BTreeSet::from(["$".into()])
+    );
+    assert!(
+        filter
+            .kotlin_literals(
+                r#"
+        /** 5 km + 3 km is 8 km. */ val sum = 8 // "USD"
+        error("no such time of day")
+        val hint = "$number ${symbol}"
+    "#
+            )
+            .is_empty()
+    );
+
+    let files = android_sources();
+    for module in ["app/", "rates/", "bindings/"] {
+        assert!(
+            files.keys().any(|path| path.starts_with(module)),
+            "{module}"
+        );
+    }
+    let mut found = BTreeMap::new();
+    for (path, code) in files {
+        let mut hits = filter.kotlin_literals(&code);
+        // Name of the file for user settings.
+        hits.remove("user");
+        if !hits.is_empty() {
+            found.insert(path, hits);
+        }
+    }
+    assert!(found.is_empty(), "{found:#?}");
+}

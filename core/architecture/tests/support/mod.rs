@@ -157,7 +157,33 @@ pub fn violations(actual: &Graph, policy: &Graph) -> Vec<String> {
 
 pub fn sources(package: &str, folder: &str) -> BTreeMap<String, String> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
-    let mut pending = vec![root.join(package).join(folder)];
+    files_below(root, root.join(package).join(folder), |_| true)
+}
+
+/// Look at production source sets and the checked-in generated bindings.
+/// A new Android module is included without having to list its path.
+pub fn android_sources() -> BTreeMap<String, String> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../android");
+    let mut files = BTreeMap::new();
+    for entry in fs::read_dir(&root).unwrap() {
+        let module = entry.unwrap().path();
+        if module.join("build.gradle.kts").is_file() {
+            for folder in ["src/main", "generated"] {
+                files.extend(files_below(&root, module.join(folder), |path| {
+                    path.extension().is_some_and(|ext| ext == "kt")
+                }));
+            }
+        }
+    }
+    files
+}
+
+fn files_below(
+    root: &Path,
+    start: std::path::PathBuf,
+    include: fn(&Path) -> bool,
+) -> BTreeMap<String, String> {
+    let mut pending = vec![start];
     let mut files = BTreeMap::new();
     while let Some(dir) = pending.pop() {
         if !dir.exists() {
@@ -167,7 +193,7 @@ pub fn sources(package: &str, folder: &str) -> BTreeMap<String, String> {
             let path = entry.unwrap().path();
             if path.is_dir() {
                 pending.push(path);
-            } else {
+            } else if include(&path) {
                 let relative = path
                     .strip_prefix(root)
                     .unwrap()

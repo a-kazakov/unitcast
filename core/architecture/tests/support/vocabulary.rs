@@ -166,22 +166,45 @@ impl Forbidden {
         }
         found
     }
+    fn unit_list(&self, text: &str) -> bool {
+        let mut words = self.token.find_iter(text).map(|m| m.as_str()).peekable();
+        self.list.is_match(text)
+            && words.peek().is_some()
+            && words.all(|w| {
+                !single_letter(w)
+                    && (self.symbols.contains(w) || self.names.contains(&w.to_lowercase()))
+            })
+    }
     pub fn literals(&self, code: &str) -> Set {
-        let mut found = Set::new();
-        for literal in Source::read(code).literals {
-            let text = self.template.replace_all(&literal, " ");
-            let mut words = self.token.find_iter(&text).map(|m| m.as_str()).peekable();
-            if self.list.is_match(&text)
-                && words.peek().is_some()
-                && words.all(|w| {
-                    !single_letter(w)
-                        && (self.symbols.contains(w) || self.names.contains(&w.to_lowercase()))
-                })
-            {
-                found.insert(text.into_owned());
-            }
-        }
-        found
+        Source::read(code)
+            .literals
+            .into_iter()
+            .map(|s| self.template.replace_all(&s, " ").into_owned())
+            .filter(|s| self.unit_list(s))
+            .collect()
+    }
+    /// Match comments and literals in one pass, so a quote inside a comment
+    /// cannot open a string and a URL cannot hide the rest of a string.
+    pub fn kotlin_literals(&self, code: &str) -> Set {
+        use std::sync::LazyLock;
+        static PARTS: LazyLock<Regex> = LazyLock::new(|| {
+            Regex::new(
+            r#"//[^\n]*|/\*[\s\S]*?\*/|"{3}[\s\S]*?"{3}|"(?:\\.|[^"\\\n])*"|'(?:\\[^']+|[^'\\])'"#
+        ).unwrap()
+        });
+        static TEMPLATE: LazyLock<Regex> = LazyLock::new(|| {
+            Regex::new(r"\$(?:\{[^{}]*\}|`[^`]+`|[\p{L}_][\p{L}\p{N}_]*)").unwrap()
+        });
+        PARTS
+            .find_iter(code)
+            .map(|part| part.as_str())
+            .filter(|s| !s.starts_with('/'))
+            .map(|s| {
+                let value = s.trim_matches(['"', '\'']).replace(r#"\""#, " ");
+                TEMPLATE.replace_all(&value, " ").into_owned()
+            })
+            .filter(|s| self.unit_list(s))
+            .collect()
     }
 }
 
