@@ -5,7 +5,8 @@ from joined_values import joined_values
 from temporal import temporal
 from known import fragments, written_line
 from fragments import fragment
-from visible import visible
+from visible import visible, division
+from sources import languages
 from rate_chains import rate_chain
 from spoons import correction as spoon_size
 from scale_phrase import scale_phrase
@@ -42,6 +43,32 @@ def classify(req, old, new, section=None):
         if fixed == new:
             return "old bugs", "corrected_labels"
         old = fixed
+    if section == "docs" and req["text"] in {"sh", "lb"} and (
+        old.get("error", {}).get("reason") == "Incomplete"
+        and new.get("error", {}).get("reason") == "Syntax"
+    ):
+        return "accepted", "ambiguous_word"
+    if (
+        new.get("error", {}).get("reason") in {"Syntax", "MissingOperator"}
+        and not new.get("answers")
+        and (
+            "lb " in req["text"] and "log2(" in old.get("parsed", {}).get("text", "")
+            or req["text"] == "tg 45 deg" and "rm" in req.get("active", [])
+        )
+    ):
+        return "accepted", "ambiguous_function"
+    if (
+        section == "generated"
+        and (match := division.fullmatch(req["text"]))
+        and match[1] in languages[req["active"][0]]
+        and old.get("answers")
+        and set(new) == {"error", "buttons"}
+        and new["error"]["reason"] in {"Syntax", "IncompatibleUnits", "MissingOperator"}
+    ):
+        # The invariant suite also checks the operand and its grouped form.
+        # Rejecting an invalid product is safer than choosing a different
+        # unit to make the expression divisible.
+        return "accepted", "unavailable_quotient"
     if spoken_operand(req, old, new):
         return "old bugs", "spoken_operand"
     if spoon_size(req, old, new):

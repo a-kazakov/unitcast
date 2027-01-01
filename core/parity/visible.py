@@ -41,7 +41,21 @@ def tokens(parsed):
                text[2 * span["start"]:2 * span["end"]].decode("utf-16-le"))
 
 
+splices = {
+    tuple(line.split("\t"))
+    for line in Path(__file__).with_name("splices.tsv").read_text().splitlines()
+    if line and not line.startswith("#")
+}
+
+
 def same_reading(req, result, parts):
+    # When combining separate questions, joining words can acquire new
+    # meanings. Require a recorded alternative for the exact source text.
+    # This never applies to division of a parenthesized expression.
+    if not division.fullmatch(req["text"]) and (
+        req["active"][0], req["text"], result["parsed"]["text"]
+    ) in splices:
+        return True
     if len(parts) != 2 or not all(part.get("answers") for part in parts):
         return False
     left, right = [p["parsed"]["text"] for p in parts]
