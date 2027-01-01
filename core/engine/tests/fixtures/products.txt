@@ -1,0 +1,21 @@
+1s * 3a | 3 C
+1 s * 3 A | 3 C
+3 A * 1 s | 3 C
+2 A * 5 h | 10 Ah
+5 h * 2 A | 10 Ah
+500 mA * 3 h | 1,500 mAh
+10 W * 3 h | 30 Wh
+2 kW * 3 h | 6 kWh
+5 W * 3 s | 15 J
+3 N * 2 m | 6 J
+12 V * 2 A | 24 W
+2 V * 3 C | 6 J
+3 C / 1 s | 3 A
+1 C / 1 V | 1 F
+12 V / 2 A | 6 Ω
+6 V / 2 ohm | 3 A
+6 J / 2 C | 3 V
+6 J / 3 V | 2 C
+3 V * 2 s | 6 V·s
+100 lm / 2 m^2 | 50 lx
+100 m / 5 min | 20 m/min

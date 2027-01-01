@@ -1,0 +1,18 @@
+1 year | 365 days | 365 days
+3 months | 3 × 30 days | 90 days
+1 year in months | 365 days → months (30 days) | 12.17 mo (30 days)
+1 decade in days | 3650 days → days | 3,650 days
+60000 USD/year in USD/month | 60,000 USD/365 days → USD/30 days | 4,931.51 USD/mo (30 days)
+100 USD/month over 1 year | 100 USD/30 days × 365 days | 1,216.67 USD
+20 EUR/mo in EUR/day | 20 EUR/30 days → EUR/day | 0.67 EUR/day
+1000 days in months | 1000 days → months (30 days) | 33.33 mo (30 days)
+100 USD per 3 months | 100 USD ÷ (3 × 30 days) | 33.33 USD/mo
+100 days | 100 days | 14.29 weeks
+1 century in days | 36,500 days → days | 36,500 days
+5 per month | 5/(30 days) | 0.00000193 Hz
+1 month / 1 decade | 30 days/3650 days | 0.008219178082
+1 year / days | 365 days/day | 1 yr/day
+Jan 31 + 1 month | January 31, 2027 + 1 month | February 28, 2027
+Jan 31 + (1 year - 12 months) | January 31, 2027 + (1 year − 12 months) | January 31, 2027
+Jan 31 + (0.5 month - 15 days) | January 31, 2027 + 0 days | January 31, 2027
+Jan 31 + 10 USD / (10 USD/month) | January 31, 2027 + 10 USD ÷ 10 USD/30 days | March 2, 2027, 12:00 am Pacific
