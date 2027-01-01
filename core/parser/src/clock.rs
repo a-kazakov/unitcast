@@ -571,7 +571,31 @@ impl Reader<'_> {
             _ => false,
         });
         let bare = colon && !iso && before.is_none() && prefix.is_none() && suffix.is_none();
-        let (zone, last) = self.clock_zone(timestamp)?;
+        // Bare fields after an elapsed amount complete that amount.
+        // Any following place belongs to the resulting moment.
+        let previous = saved
+            .checked_sub(1)
+            .and_then(|i| self.words.get(i))
+            .copied();
+        let continuation = bare
+            && !day_adjacent
+            && previous.is_some_and(|w| {
+                w.alt
+                    .unit
+                    .and_then(|i| self.parser.data.spellings.get(i))
+                    .is_some_and(|u| self.starts_with_duration(u))
+                    || saved > 1
+                        && w.token.value().is_some()
+                        && self
+                            .words
+                            .first()
+                            .is_some_and(|v| v.alt.has(|p| matches!(p, RelativePrefix(_))))
+            });
+        let (zone, last) = if continuation {
+            (None, self.previous())
+        } else {
+            self.clock_zone(timestamp)?
+        };
         let span = start.union(last);
         let clock_span = if explicit_target || zone.is_none() {
             literal
@@ -581,7 +605,6 @@ impl Reader<'_> {
         if invalid_half_day {
             return Err(error(Reason::InvalidNumber, clock_span));
         }
-        let previous = saved.checked_sub(1).and_then(|i| self.words.get(i));
         let open = bare && zone.is_none();
         let ending_interval = previous.is_some_and(|w| {
             w.alt.has(|p| matches!(p, RangeMiddle))
@@ -663,7 +686,7 @@ impl Reader<'_> {
                 && self.get(1).is_some_and(|w| w.alt.unit.is_some()));
         let start_duration = previous.is_some_and(|w| {
             matches!(w.token.text.as_str(), "*" | "/")
-                || w.alt.has(|p| matches!(p, Lasting))
+                || saved > 1 && w.alt.has(|p| matches!(p, WholeSums))
                 || w.alt.has(|p| {
                     matches!(p, Production::Target) && !w.alt.has(|r| matches!(r, RangeMiddle))
                 })
@@ -677,7 +700,10 @@ impl Reader<'_> {
             && !day_adjacent
             && (hour >= 24
                 || slash
-                || self.is("*")
+                || self.operator_at_offset(0) == Some(Operator::Multiply)
+                || self.has(|p| matches!(p, WholeSums))
+                || self.get(1).is_none() && self.token().is_some_and(|t| t.value().is_some())
+                || continuation
                 || target
                     && !previous.is_some_and(|w| {
                         w.token.text == "-" || w.alt.has(|p| matches!(p, RangeMiddle))

@@ -186,11 +186,10 @@ impl Reader<'_> {
             .ok_or_else(|| incompatible(span))?
             .dimension
             .clone();
-        // Only elapsed time makes sense after a duration and a minus sign.
-        // The two quantities need not use the same first unit.
-        if operator == Operator::Subtract
-            && !left.moment()
-            && left.shape.dim == duration
+        // A bare clock added to a time, or added to or subtracted
+        // from a duration, can only be elapsed time.
+        if (operator == Operator::Add && left.moment()
+            || matches!(operator, Operator::Add | Operator::Subtract) && left.shape.dim == duration)
             && let Expr::Time(t, None) = &right.node.kind
             && !right.explicit_half
             && !right.shifted
