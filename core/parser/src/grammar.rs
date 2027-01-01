@@ -706,8 +706,11 @@ impl<'a> Reader<'a> {
                 } else {
                     PRODUCT
                 };
-                // A source-zone suffix closes an undated countdown.
-                // Resolve the next local occurrence before adjusting the wait.
+                if precedence < min {
+                    break;
+                }
+                // Resolve the next occurrence of an undated zoned clock
+                // before a shift gives it a date.
                 if precedence == SUM
                     && left.kind() == Kind::Time
                     && self
@@ -721,10 +724,8 @@ impl<'a> Reader<'a> {
                         .and_then(|w| w.last())
                         .is_some_and(|w| w.alt.has(|p| matches!(p, ZoneLast)))
                 {
-                    break;
-                }
-                if precedence < min {
-                    break;
+                    let span = left.span();
+                    left = self.next_occurrence(left, span)?;
                 }
                 self.step();
                 if operator == Operator::Divide
