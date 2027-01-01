@@ -316,9 +316,23 @@ impl Diagnosis {
                     Production::Target | Production::RangeMiddle | Production::RangeStartSuffix
                 )
             })
-            && reader
-                .get(1)
-                .is_some_and(|w| w.alt.zone.is_some() || w.token.value().is_some())
+            && (reader.zone_follows() || reader.get(1).is_some_and(|w| w.token.value().is_some()))
+        {
+            complete = true;
+        }
+        // A named date followed by a clock can fail before the clock
+        // is read. A weekday abbreviation cannot rescue the invalid date.
+        if error.reason == InvalidNumber
+            && reader.has(|p| matches!(p, Production::LeadingRate | Production::ClockPrefix))
+            && reader.get(1).is_some_and(|w| w.token.value().is_some())
+            && reader.words.iter().take(reader.at).any(|word| {
+                word.token.span.start >= error.span.start
+                    && word
+                        .alt
+                        .uses
+                        .iter()
+                        .any(|s| matches!(s, crate::lexicon::Sense::Month(_)))
+            })
         {
             complete = true;
         }

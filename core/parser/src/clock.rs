@@ -497,8 +497,12 @@ impl Reader<'_> {
             && !day_adjacent
             && !self.has(|r| matches!(r, TargetForm))
             && self.unit().is_some_and(|s| self.starts_with_duration(s));
-        let interval = self.range_start || self.has(|r| matches!(r, RangeStartSuffix));
-        let destination = self.get(1).is_some_and(|w| w.alt.zone.is_some())
+        let interval = self.range_start
+            || self.has(|r| matches!(r, RangeStartSuffix))
+            || self.has(|r| matches!(r, RangeMiddle))
+                && self.get(1).is_some_and(|w| w.token.value().is_some())
+                && self.get(2).is_some_and(|w| w.token.text == ":");
+        let destination = self.zone_follows()
             && (self.has(|p| matches!(p, Production::Target | ZoneFirst))
                 || self.token().is_some_and(|w| self.converts(w)));
         if minute >= 60 || second >= 60 || (interval || destination) && hour >= 24 {

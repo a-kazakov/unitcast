@@ -344,6 +344,17 @@ fn range_markers_can_also_be_places_and_weekday_abbreviations() {
 }
 
 #[test]
+fn an_impossible_calendar_date_is_not_a_weekday_with_a_missing_operator() {
+    let query = "Mar 32, 2027 at 1 am + 1 h";
+    let error = engine(&["en", "es"], "en")
+        .answer(query, &request("en"))
+        .error
+        .unwrap();
+    assert_eq!(error.reason, unitcast::Reason::InvalidNumber);
+    assert_eq!(error.span.text(query), Some("Mar 32, 2027"));
+}
+
+#[test]
 fn impossible_hours_cannot_open_a_clock_interval() {
     for (language, query) in [
         ("az", "31599:00-dan 17:30-a qədər"),
