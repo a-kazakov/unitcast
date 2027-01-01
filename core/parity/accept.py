@@ -1,3 +1,4 @@
+from scale_phrase import scale_phrase
 from unavailable_choices import unavailable_choices
 from bilingual import correction as bilingual
 from corpus_errors import bilingual_error
@@ -29,6 +30,8 @@ from printed_sums import printed_sum
 
 def classify(req, old, new, section=None):
     text = req["text"]
+    if scale_phrase(req, old, new):
+        return "old bugs", "scale_phrase"
     if unavailable_choices(req, old, new):
         return "old bugs", "unavailable_choices"
     if section == "bilingual-corpus" and (cause := bilingual(req, old, new)):
