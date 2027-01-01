@@ -6,6 +6,7 @@ use crate::{
     *,
 };
 use std::collections::{BTreeMap, BTreeSet};
+use std::rc::Rc;
 
 pub(crate) type Result<T> = std::result::Result<T, ParseError>;
 
@@ -140,7 +141,7 @@ impl Parser {
         let mut best: Option<(i32, Parsed)> = None;
         let mut menus = BTreeMap::<Span, BTreeSet<Reading>>::new();
         let mut simple = BTreeMap::<Span, BTreeSet<Reading>>::new();
-        let mut meanings = BTreeMap::<(Span, Reading), (i32, Node)>::new();
+        let mut meanings = BTreeMap::<(Span, Reading), (i32, Rc<Node>)>::new();
         let mut failure = None;
         let mut selected = vec![0usize; plan.radices.len()];
         for _ in 0..plan.limit {
@@ -193,15 +194,20 @@ impl Parser {
             match reader.finish() {
                 Ok((tree, penalty, angles, known_dimension)) => {
                     cost = cost.saturating_add(penalty);
+                    // All contested words on this path share a single tree.
+                    let mut meaning = None;
                     for (term, reading, group) in &choices {
-                        if term
-                            .options
-                            .iter()
-                            .any(|a| matches!(a.reading, Some(Reading::Word(_))))
+                        if matches!(reading, Reading::Word(_))
+                            || term.languages.len() > 1
+                                && term
+                                    .options
+                                    .iter()
+                                    .any(|a| matches!(a.reading, Some(Reading::Word(_))))
                         {
                             let key = (term.token.span, (*reading).clone());
                             if meanings.get(&key).is_none_or(|(prior, _)| *prior > cost) {
-                                meanings.insert(key, (cost, tree.clone()));
+                                let shared = meaning.get_or_insert_with(|| Rc::new(tree.clone()));
+                                meanings.insert(key, (cost, Rc::clone(shared)));
                             }
                         }
                         if known_dimension && written_product(&tree) {
