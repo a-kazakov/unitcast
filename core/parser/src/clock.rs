@@ -328,6 +328,26 @@ impl Reader<'_> {
     }
     // A relation followed by two named zones introduces the source. With
     // only a single zone it usually introduces a conversion instead.
+    // The place suffix can double as the opening of a following
+    // question. Include only the shared word in that place's span.
+    pub(super) fn shared_zone_suffix(&self) -> Option<Span> {
+        let token = self.token()?;
+        let (first, _) = token.text.split_once(' ')?;
+        (self.has(|p| matches!(p, CurrentMoment))
+            && self
+                .parser
+                .words
+                .get(&folded_key(first))?
+                .iter()
+                .any(|w| matches!(w.sense, Sense::Role(ZoneLast, _))))
+        .then(|| Span {
+            start: token.span.start,
+            end: token
+                .span
+                .start
+                .saturating_add(first.encode_utf16().count()),
+        })
+    }
     fn clock_zone(&mut self, iso: bool) -> Result<(Option<NamedZone>, Span)> {
         if self.has(|p| matches!(p, Production::Target))
             && self.get(1).is_some_and(|w| w.alt.zone.is_some())
@@ -348,25 +368,9 @@ impl Reader<'_> {
         let zone = self.zone(iso)?;
         let mut last = self.previous();
         if zone.is_some()
-            && self.has(|p| matches!(p, CurrentMoment))
-            && let Some(token) = self.token()
-            && let Some((first, _)) = token.text.split_once(' ')
-            && self
-                .parser
-                .words
-                .get(&folded_key(first))
-                .is_some_and(|entries| {
-                    entries
-                        .iter()
-                        .any(|w| matches!(w.sense, Sense::Role(ZoneLast, _)))
-                })
+            && let Some(suffix) = self.shared_zone_suffix()
         {
-            // The place suffix can double as the opening of the
-            // following question. Include only the shared word.
-            last.end = token
-                .span
-                .start
-                .saturating_add(first.encode_utf16().count());
+            last = last.union(suffix);
         }
         if zone.is_some()
             && self.has(|r| matches!(r, CurrentMoment))

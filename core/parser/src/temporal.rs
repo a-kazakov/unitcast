@@ -194,6 +194,25 @@ impl Reader<'_> {
                 return Err(error(Reason::UnknownWord, start));
             }
             self.step();
+            // A second place question asks for the same instant. Keep
+            // its destination outside the first question's source.
+            if self.has(|p| matches!(p, CurrentMoment | ZoneLast))
+                && (self.get(1).is_some_and(|w| w.alt.zone.is_some())
+                    && self
+                        .get(2)
+                        .is_some_and(|w| w.alt.has(|p| matches!(p, CurrentMoment | ZoneLast)))
+                    || self
+                        .get(1)
+                        .is_some_and(|w| w.alt.has(|p| matches!(p, CurrentMoment)))
+                        && self.get(2).is_some_and(|w| w.alt.zone.is_some()))
+            {
+                let source = start.union(self.shared_zone_suffix().unwrap_or_else(|| self.span()));
+                self.step();
+                let now = self.reference(source, false)?;
+                return self
+                    .convert(now, crate::Target::Zone(zone), self.from(start))
+                    .map(Some);
+            }
             if self.has(|p| matches!(p, CurrentMoment | ZoneLast))
                 && (self.get(1).is_none()
                     || self.get(2).is_none()

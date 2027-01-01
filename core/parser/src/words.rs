@@ -44,6 +44,19 @@ impl Sentence {
     pub fn has_complete_time_phrase(&self) -> bool {
         let has =
             |term: &Term, role: fn(Production) -> bool| term.options.iter().any(|a| a.has(role));
+        // A written calendar date remains a date even in an invalid
+        // expression. Splitting the numbered month could otherwise
+        // reinterpret its three components as elapsed amounts.
+        if self.terms.windows(5).any(|window| {
+            matches!(window,[year,mark,month,day,end]
+                if year.token.text.len() == 4 && year.token.value().is_some()
+                    && has(mark, |p| matches!(p, Production::YearMark))
+                    && month.options.iter().any(|o| o.uses.iter().any(|s| matches!(s, Sense::Month(_))))
+                    && day.token.value().is_some()
+                    && has(end, |p| matches!(p, Production::Ordinal)))
+        }) {
+            return true;
+        }
         self.terms.last().is_some_and(|end| {
             end.token.text.contains(' ')
                 && has(end, |p| matches!(p, Production::RangeEndSuffix))
@@ -58,7 +71,8 @@ impl Sentence {
                     && has(marker, |p| matches!(p, Production::ClockPrefix))
                     // With explicit clock fields an optional article
                     // can follow a range connector instead.
-                    && !(has(marker, |p| matches!(p, Production::RangeEnd))
+                    && !((has(marker, |p| matches!(p, Production::RangeEnd))
+                        || has(day, |p| matches!(p, Production::Meridiem(_))))
                         && self.terms.get(index.saturating_add(3)).is_some_and(|t|t.token.text==":"))
                     && hour.token.value().is_some())
         })

@@ -655,6 +655,38 @@ fn connected_clock_questions_keep_both_destinations() {
 }
 
 #[test]
+fn clocks_with_a_postposed_question_can_name_a_second_destination() {
+    for (code, first, second) in [
+        ("kk", "Нью-Йоркте сағат қанша", "Лондонда қазір сағат неше"),
+        ("hi", "मैसूर में समय", "टोक्यो में समय"),
+        ("am", "ለንደን ውስጥ ስንት ሰዓት ነው", "አሁን ኒው ዮርክ ስንት ሰዓት ነው"),
+    ] {
+        let r = request(code);
+        let e = engine(&[code], "en");
+        let source = format!("{first} {second}");
+        let joined = e.answer(&source, &r);
+        let parsed = joined.parsed.unwrap();
+        assert_eq!(parsed.text.matches('→').count(), 2, "{source}");
+        assert_eq!(parsed.segments[0].source.text(&source), Some(first));
+        assert_eq!(
+            joined.answers[0].text,
+            e.answer(second, &r).answers[0].text,
+            "{source}"
+        );
+    }
+}
+
+#[test]
+fn a_year_month_and_day_do_not_become_three_durations_in_a_product() {
+    let e = engine(&["zh"], "en");
+    let r = request("zh");
+    let text = "(2026年1月15日) / 27431";
+    let problem = e.answer(text, &r).error.unwrap();
+    assert_eq!(problem.reason, unitcast::Reason::IncompatibleUnits);
+    assert_eq!(problem.span.text(text), Some(text));
+}
+
+#[test]
 fn a_named_half_hour_completes_an_interval_endpoint() {
     let e = engine(&["nl"], "en");
     let text = "van 1 januari tot 15 maart half drie";
