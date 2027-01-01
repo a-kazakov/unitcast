@@ -8,18 +8,9 @@ use crate::{
 use std::collections::BTreeSet;
 use unitcast_evaluator::units_on_calendar;
 use unitcast_number::{One, finite_decimal};
-use unitcast_parser::{
-    AmbiguousWord, Node, ParsedLine, PrintedWords, Reading, ReadingChoice, UnitPlace,
-};
+use unitcast_parser::{AmbiguousWord, ParsedLine, PrintedWords, Reading, ReadingChoice, UnitPlace};
 
 impl Session<'_> {
-    pub fn line(&self, tree: &Node) -> ParsedLine {
-        let shown = self.eval.with_lengths(tree);
-        self.engine
-            .parser
-            .print(&shown, &self.q.locale, &self.engine.shown)
-    }
-
     pub fn usual(&self, reading: &Reading) -> String {
         if let Reading::Unit(u) = reading {
             format!("{}*{}", u.count, usual(&self.engine.catalog, &u.factors))
