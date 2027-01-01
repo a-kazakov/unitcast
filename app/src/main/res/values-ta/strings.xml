@@ -12,7 +12,6 @@
     <string name="copy_number">எண் மட்டும்</string>
     <string name="copy_exact">துல்லியமான மதிப்பு</string>
     <string name="copy_with_units">அலகுடன் எண்</string>
-    <string name="copy_with_names">அலகுகளின் முழுப் பெயருடன்</string>
     <string name="copy_formatted">வடிவமைக்கப்பட்டது</string>
     <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 தசம இடங்கள்</string>

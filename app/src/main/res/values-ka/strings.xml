@@ -12,7 +12,6 @@
     <string name="copy_number">მხოლოდ რიცხვი</string>
     <string name="copy_exact">ზუსტი მნიშვნელობა</string>
     <string name="copy_with_units">რიცხვი ერთეულებით</string>
-    <string name="copy_with_names">ერთეულების სრული სახელებით</string>
     <string name="copy_formatted">ფორმატირებული</string>
     <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 ათწილადი ნიშანი</string>

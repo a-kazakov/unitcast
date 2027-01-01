@@ -12,7 +12,6 @@
     <string name="copy_number">Само број</string>
     <string name="copy_exact">Тачна вредност</string>
     <string name="copy_with_units">Број са јединицама</string>
-    <string name="copy_with_names">Са пуним називима јединица</string>
     <string name="copy_formatted">Форматирано</string>
     <string name="copy_iso_utc">ISO 8601 у UTC-у</string>
     <string name="copy_decimals">10 децимала</string>

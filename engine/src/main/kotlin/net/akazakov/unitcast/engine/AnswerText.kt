@@ -46,8 +46,7 @@ internal class AnswerText(
     private val numbers = NumberText(locale)
     private val complex = ScalarText(numbers)
     private val conversion = Conversion(rates)
-    private val fullNames: FullNames = { unit, place -> printer.print(unit, place, locale) }
-    private val combinedText = CombinedText(numbers, units, fullNames)
+    private val combinedText = CombinedText(numbers, units)
 
     fun show(answer: Answer): ShownAnswer = when (answer) {
         is Answer.Quantity -> quantity(answer)
@@ -81,13 +80,12 @@ internal class AnswerText(
         number: WrittenNumber,
         unit: String = "",
         key: String? = null,
-        name: String? = null,
     ) = ShownAnswer(
         kind,
         number.text,
         unit,
         key,
-        plain = PlainAnswer.of(number.plain, unit, name),
+        plain = PlainAnswer.of(number.plain, unit),
         long = { longCopies.of(answer, number.value) },
         roundedAt = startIf(rounding.hides(answer, value, number)),
         exact = exactAnswers.of(answer, number.value)?.let { ExactAnswer(it.text, unit) },
@@ -108,8 +106,7 @@ internal class AnswerText(
         val precision = if (answer.unit.isCircular) Precision.Plain else precisionOf(answer.unit)
         val number = numbers.write(answer.amount, precision, answer.step)
         val symbol = units.symbol(answer.unit, number.place)
-        val name = fullNames(answer.unit, number.place)
-        return single(answer, Kind.Quantity, answer.amount, number, symbol, answer.unit.key(), name)
+        return single(answer, Kind.Quantity, answer.amount, number, symbol, answer.unit.key())
     }
 
     private fun unusual(answer: Answer.Unusual): ShownAnswer {
@@ -143,7 +140,7 @@ internal class AnswerText(
             sum.text,
             units = units,
             numbers = sum.numbers,
-            plain = PlainAnswer(sum.plain.number, sum.plain.text, combinedText.named(answer).plain.text),
+            plain = sum.plain,
             long = only?.let { { longCopies.of(answer, it.value) } },
             roundedAt = startIf(isRounded),
             exact = only?.let { exactAnswers.of(answer, it.value) }?.let { form ->

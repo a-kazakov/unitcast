@@ -2,7 +2,6 @@ package net.akazakov.unitcast.engine
 
 import net.akazakov.unitcast.converter.Answer
 import net.akazakov.unitcast.parser.core.Span
-import net.akazakov.unitcast.parser.core.language.UnitPlace
 import net.akazakov.unitcast.parser.core.tree.UnitExpression
 import net.akazakov.unitcast.units.key
 import net.akazakov.unitcast.units.unitSetOf
@@ -10,21 +9,10 @@ import net.akazakov.unitcast.units.unitSetOf
 /** An amount in several units as [text], where its [numbers] are, and the same for other programs. */
 internal class WrittenSum(val text: String, val numbers: List<Span>, val plain: PlainAnswer)
 
-/** Writes the full name of a unit after a number at this place, with the space between them. */
-internal typealias FullNames = (UnitExpression, UnitPlace) -> String
-
 /** Writes an amount in several units, such as `5 ft 3 in`. */
-internal class CombinedText(
-    private val numbers: NumberText,
-    private val names: UnitText,
-    private val fullNames: FullNames,
-) {
+internal class CombinedText(private val numbers: NumberText, private val names: UnitText) {
     /** In the way of its set, or else with the usual symbols. */
     fun write(answer: Answer.Combined): WrittenSum = asInSet(answer) ?: withSymbols(answer)
-
-    /** With full names, like the parsed line. */
-    fun named(answer: Answer.Combined): WrittenSum =
-        sum(answer, separatorOf(answer)) { number, unit -> number.text + fullNames(unit, number.place) }
 
     private fun asInSet(answer: Answer.Combined): WrittenSum? {
         val set = unitSetOf(answer.parts.map { it.unit }) ?: return null

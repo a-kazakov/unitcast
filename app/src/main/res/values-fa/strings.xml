@@ -12,7 +12,6 @@
     <string name="copy_number">فقط عدد</string>
     <string name="copy_exact">مقدار دقیق</string>
     <string name="copy_with_units">عدد با واحد</string>
-    <string name="copy_with_names">با نام کامل واحدها</string>
     <string name="copy_formatted">قالب‌بندی‌شده</string>
     <string name="copy_iso_utc">ISO 8601 (UTC)</string>
     <string name="copy_decimals">10 رقم اعشار</string>
