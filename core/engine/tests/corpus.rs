@@ -1,8 +1,8 @@
 #![forbid(unsafe_code)]
 #![allow(clippy::unwrap_used)]
 #![allow(clippy::arithmetic_side_effects)]
-#[path = "support/batches.rs"]
-mod batches;
+#[path = "support/pool.rs"]
+mod pool;
 mod support;
 use serde_json::Value;
 use std::collections::BTreeSet;
@@ -133,15 +133,10 @@ fn language_rows(code: &str) -> Vec<(String, String)> {
 fn each_language(limit: usize, check: impl Fn(&str) -> Vec<String> + Sync) {
     let codes: Vec<_> = language_codes().skip(1).collect();
     assert_eq!(codes.len(), 74);
-    let errors: Vec<String> = batches::run(&codes, limit, |chunk| {
-        chunk
-            .iter()
-            .flat_map(|code| check(code))
-            .collect::<Vec<_>>()
-    })
-    .into_iter()
-    .flatten()
-    .collect();
+    let errors: Vec<String> = pool::map(codes, limit, check)
+        .into_iter()
+        .flatten()
+        .collect();
     assert!(
         errors.is_empty(),
         "{} failures\n{}",
@@ -225,7 +220,7 @@ fn english_keeps_its_answers_beside_every_language() {
         })
         .collect::<Vec<_>>();
     assert!(checked.len() > 2000);
-    each_language(16, |code| {
+    each_language(24, |code| {
         let both = engine(&["en", code], "en");
         let mut errors = vec![];
         for (q, expected) in &checked {

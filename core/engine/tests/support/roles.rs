@@ -6,6 +6,9 @@
 
 use crate::{Engine, Rates, Request, language_codes, locale_of, render::Render, session::written};
 use std::collections::BTreeSet;
+use std::sync::Arc;
+#[path = "pool.rs"]
+mod pool;
 use unitcast_catalog::Language;
 use unitcast_evaluator::{Evaluator, factors};
 use unitcast_number::integer;
@@ -314,8 +317,7 @@ fn clear_positions(node: &mut Node) {
     }
 }
 
-fn compare(e: &Engine, pairs: BTreeSet<Pair>) -> Vec<String> {
-    let code = e.shown.code;
+fn request(code: &str) -> Request {
     let mut r = Request::new(
         locale_of(code).unwrap(),
         "2026-12-30T05:36:00Z".parse().unwrap(),
@@ -323,73 +325,102 @@ fn compare(e: &Engine, pairs: BTreeSet<Pair>) -> Vec<String> {
         Rates::parse(include_str!("../../../data/corpus/rates-usd.json")).unwrap(),
     );
     r.count = 1;
-    let (q, mut prefs) = e.settings("", &r);
+    r
+}
+
+fn compare(e: &Engine, r: &Request, batch: &[Pair]) -> Vec<String> {
+    let code = e.shown.code;
+    let (mut q, mut prefs) = e.settings("", r);
     e.versions(&q, &mut prefs);
     let zone = e.parser.data.zones.name_of(&r.zone);
     let eval = Evaluator::new(&e.catalog, &r.rates.values, zone, r.zones.as_ref());
-    let check = |batch: &[Pair]| {
-        let mut q = q.clone();
-        let mut parse = |text: &String| {
-            q.text.clone_from(text);
-            e.parser.parse(&q).ok().map(|p| p.tree)
-        };
-        let answer = |tree: &Node, text: &str| {
-            let value = eval.evaluate(tree).ok()?;
-            let inputs = written(tree)
-                .into_iter()
-                .filter(|u| u.iter().all(|f| !f.open))
-                .map(factors)
-                .collect::<Vec<_>>();
-            Render::new(e, &r, tree, &inputs)
-                .forms(&value, text, &eval, &prefs)?
-                .into_iter()
-                .next()
-                .map(|a| a.text)
-        };
-        let mut failures = vec![];
-        for group in batch.chunk_by(|a, b| a.signs == b.signs) {
-            let signs = &group[0].signs;
-            let mut reference = parse(signs);
-            let expected = reference.as_ref().and_then(|tree| answer(tree, signs));
-            if let Some(node) = &mut reference {
-                clear_positions(node)
+    let mut parse = |text: &String| {
+        q.text.clone_from(text);
+        e.parser.parse(&q).ok().map(|p| p.tree)
+    };
+    let answer = |tree: &Node, text: &str| {
+        let value = eval.evaluate(tree).ok()?;
+        let inputs = written(tree)
+            .into_iter()
+            .filter(|u| u.iter().all(|f| !f.open))
+            .map(factors)
+            .collect::<Vec<_>>();
+        Render::new(e, r, tree, &inputs)
+            .forms(&value, text, &eval, &prefs)?
+            .into_iter()
+            .next()
+            .map(|a| a.text)
+    };
+    let mut failures = vec![];
+    for group in batch.chunk_by(|a, b| a.signs == b.signs) {
+        let signs = &group[0].signs;
+        let mut reference = parse(signs);
+        let expected = reference.as_ref().and_then(|tree| answer(tree, signs));
+        if let Some(node) = &mut reference {
+            clear_positions(node)
+        }
+        for pair in group {
+            let mut tree = parse(&pair.words);
+            if let Some(node) = &mut tree {
+                clear_positions(node);
+                if expected.is_some() && tree == reference {
+                    continue;
+                }
             }
-            for pair in group {
-                let mut tree = parse(&pair.words);
-                if let Some(node) = &mut tree {
-                    clear_positions(node);
-                    if expected.is_some() && tree == reference {
-                        continue;
-                    }
-                }
-                let actual = tree.as_ref().and_then(|tree| answer(tree, &pair.words));
-                if expected.is_none() || actual != expected {
-                    failures.push(format!(
-                        "{code} {} {actual:?} → {signs} {expected:?}",
-                        pair.words
-                    ));
-                }
+            let actual = tree.as_ref().and_then(|tree| answer(tree, &pair.words));
+            if expected.is_none() || actual != expected {
+                failures.push(format!(
+                    "{code} {} {actual:?} → {signs} {expected:?}",
+                    pair.words
+                ));
             }
         }
-        failures
-    };
-    // One language can have a hundred times as many templates as another.
-    // Split its queries across workers, all sharing the same catalog.
-    let pairs = pairs.into_iter().collect::<Vec<_>>();
-    crate::batches::run(&pairs, 8, check)
-        .into_iter()
-        .flatten()
-        .collect()
+    }
+    failures
+}
+
+// Keep a symbolic calculation and all its wordings together. A language
+// with many thousands of phrases can use the whole pool.
+fn batches(code: &str) -> impl Iterator<Item = (Arc<Engine>, Request, Vec<Pair>)> + use<> {
+    let engine = Arc::new(Engine::new(vec![code.into()], code).unwrap());
+    let r = request(code);
+    let mut pairs = examples(&engine).into_iter().peekable();
+    std::iter::from_fn(move || {
+        let mut batch = pairs.by_ref().take(256).collect::<Vec<_>>();
+        batch.last()?;
+        while pairs
+            .peek()
+            .is_some_and(|p| p.signs == batch.last().unwrap().signs)
+        {
+            batch.push(pairs.next().unwrap());
+        }
+        Some((Arc::clone(&engine), r.clone(), batch))
+    })
 }
 
 #[test]
 fn quotients_and_conversions_agree_with_signs() {
+    let results = pool::map(language_codes().flat_map(batches), 24, |(e, r, pairs)| {
+        let problems = compare(&e, &r, &pairs);
+        (e.shown.code, pairs.len(), problems)
+    });
     let mut report = vec![];
     let mut total = 0usize;
-    let languages = language_codes().collect::<Vec<_>>();
-    for (count, errors) in crate::batches::run(&languages, 4, check_languages) {
-        total = total.saturating_add(count);
-        report.extend(errors);
+    for language in results.chunk_by(|a, b| a.0 == b.0) {
+        let code = language[0].0;
+        let count: usize = language.iter().map(|row| row.1).sum();
+        let errors: usize = language.iter().map(|row| row.2.len()).sum();
+        if errors > 0 {
+            total = total.saturating_add(errors);
+            report.push(format!("{code} {errors} of {count}"));
+            report.extend(
+                language
+                    .iter()
+                    .flat_map(|row| row.2.iter())
+                    .take(6)
+                    .cloned(),
+            );
+        }
     }
     assert!(
         report.is_empty(),
@@ -398,31 +429,18 @@ fn quotients_and_conversions_agree_with_signs() {
     );
 }
 
-fn check_languages(languages: &[&str]) -> (usize, Vec<String>) {
-    let mut report = vec![];
-    let mut total = 0usize;
-    for &code in languages {
-        let e = Engine::new(vec![code.into()], code).unwrap();
-        let pairs = examples(&e);
-        let count = pairs.len();
-        let differences = compare(&e, pairs);
-        if !differences.is_empty() {
-            total = total.saturating_add(differences.len());
-            report.push(format!("{code} {} of {count}", differences.len()));
-            report.extend(differences.into_iter().take(6));
-        }
-    }
-    (total, report)
-}
-
 #[test]
 fn constant_or_length() {
     // The French abbreviation for a foot also names a mathematical constant.
     let pairs = include_str!("../fixtures/pi.txt")
         .lines()
         .map(|s| Pair::new(s.replace('π', "pi"), s.into()))
-        .collect();
-    let errors = compare(&Engine::new(vec!["fr".into()], "fr").unwrap(), pairs);
+        .collect::<Vec<_>>();
+    let errors = compare(
+        &Engine::new(vec!["fr".into()], "fr").unwrap(),
+        &request("fr"),
+        &pairs,
+    );
     assert!(errors.is_empty(), "{}", errors.join("\n"));
 }
 
@@ -431,13 +449,7 @@ fn an_amount_for_each_person_is_a_total_or_an_error() {
     let mut answered = 0usize;
     for code in language_codes() {
         let e = Engine::new(vec![code.into()], code).unwrap();
-        let mut request = Request::new(
-            locale_of(code).unwrap(),
-            "2026-12-30T05:36:00Z".parse().unwrap(),
-            "America/Los_Angeles",
-            Rates::parse(include_str!("../../../data/corpus/rates-usd.json")).unwrap(),
-        );
-        request.count = 1;
+        let request = request(code);
         let roles = &e.parser.data.languages[0].roles;
         let person = e.shown.name_of("person", UnitPlace::Each);
         let people = e
