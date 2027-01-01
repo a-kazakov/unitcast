@@ -47,6 +47,15 @@ internal class UnitText(private val words: UnitWords, private val places: ZoneNa
         }
     }
 
+    /**
+     * Whether a [text] has the full name of the unit that is this [reading], in any form. Without a fixed length, this
+     * name does not say which unit it is.
+     */
+    fun isNamedIn(text: String, reading: Reading): Boolean = reading is UnitReading &&
+        lengthsOf(listOf(reading.unit())).isEmpty() &&
+        listOf(UnitPlace.After(null), UnitPlace.After(BigDecimal.ONE), UnitPlace.Each)
+            .any { name(reading.unit(), it) in text }
+
     /** The full name of a [reading], whatever its length is. */
     fun nameWithoutLength(reading: UnitReading): String {
         val count = if (reading.count.compareTo(BigDecimal.ONE) == 0) "" else "${reading.count.toPlainString()} "

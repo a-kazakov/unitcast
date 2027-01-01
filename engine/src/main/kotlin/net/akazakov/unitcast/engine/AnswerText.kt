@@ -34,6 +34,7 @@ internal class AnswerText(
     private val printer: ParsedLinePrinter,
     private val words: AnswerWords,
     private val units: UnitText,
+    private val symbols: LocalSymbols,
     clearNames: UnitNames,
     rates: ExchangeRates,
     /** The units of a query if this user types it, or `null` if it has no meaning. */
@@ -83,19 +84,19 @@ internal class AnswerText(
     private fun quantity(answer: Answer.Quantity): ShownAnswer {
         val precision = if (answer.unit.isCircular) Precision.Plain else precisionOf(answer.unit)
         val number = numbers.write(answer.amount, precision, answer.step)
-        return single(answer, Kind.Quantity, number, units.symbol(answer.unit, number.place), answer.unit.key())
+        return single(answer, Kind.Quantity, number, symbols.symbolOf(answer.unit, number.place), answer.unit.key())
     }
 
     private fun unusual(answer: Answer.Unusual): ShownAnswer {
         val unit = answer.unit ?: return ShownAnswer(Kind.Number, complex.text(answer.value))
         val number = complex.textBeforeUnit(answer.value)
-        return ShownAnswer(Kind.Quantity, number, units.symbol(unit), unit.key())
+        return ShownAnswer(Kind.Quantity, number, symbols.symbolOf(unit), unit.key())
     }
 
     private fun polar(answer: Answer.Polar): String {
         val size = numbers.format(answer.size, Precision.Quantity)
         val angle = numbers.format(answer.angle, Precision.Quantity)
-        return "$size ∠ ${ShownAnswer(Kind.Quantity, angle, units.symbol(answer.unit)).text}"
+        return "$size ∠ ${ShownAnswer(Kind.Quantity, angle, symbols.symbolOf(answer.unit)).text}"
     }
 
     private fun combined(answer: Answer.Combined): ShownAnswer {

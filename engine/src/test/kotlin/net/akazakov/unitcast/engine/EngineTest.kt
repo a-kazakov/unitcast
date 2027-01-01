@@ -239,6 +239,17 @@ class EngineTest {
     }
 
     @Test
+    fun `each answer in months, years or so says how long they are, also next to their full name`() {
+        for (query in listOf("1 year in months", "3650 days in decades")) {
+            val answers = answered(query).answers
+
+            assertTrue(answers.size > 1, query)
+            answers.forEach { assertTrue(it.label.contains("days"), "$query: ${it.label}") }
+            assertEquals(answers.size, answers.distinctBy { it.label }.size, query)
+        }
+    }
+
+    @Test
     fun `a sum of several currencies is in the first of them`() {
         assertEquals("28.00 EUR/mo", texts("(20 EUR + 10 USD)/mo").first())
         assertEquals("28.00 EUR", texts("20 EUR + 10 USD").first())
@@ -291,8 +302,8 @@ class EngineTest {
     }
 
     @Test
-    fun `an angle without a unit can be in every unit of angles`() {
-        val names = listOf("radians", "degrees", "gradians", "arcminutes", "arcseconds", "turns", "revolutions")
+    fun `an angle without a unit can be in every unit of angles, but only once in those of the same size`() {
+        val names = listOf("radians", "degrees", "gradians", "arcminutes", "arcseconds", "turns")
 
         listOf("100 to deg", "sin(30)", "45 deg + 1", "round(atan(1))").forEach { query ->
             val menu = answered(query).alternatives.last()
@@ -304,7 +315,31 @@ class EngineTest {
             val options = Options(1, choices = listOf(ReadingChoice(menu.span, option.reading)))
             answered("100 to deg", options).answers.single().text
         }
-        assertEquals(listOf("5,729.58°", "100°", "90°", "1.67°", "0.0278°", "36,000°", "36,000°"), picked)
+        assertEquals(listOf("5,729.58°", "100°", "90°", "1.67°", "0.0278°", "36,000°"), picked)
+    }
+
+    @Test
+    fun `of units of the same size the menu of an angle has the one that is used more, or that is chosen`() {
+        fun names(query: String, uses: Map<String, Double>) =
+            answered(query, Options(5, favourites = uses)).alternatives.last().options.map { it.name }
+                .filter { it == "turns" || it == "revolutions" }
+
+        assertEquals(listOf("turns"), names("sin(30)", usesOf("turn", "revolution")))
+        assertEquals(listOf("revolutions"), names("sin(30)", usesOf("revolution", "turn")))
+        assertEquals(listOf("revolutions"), names("3 rev + 1", usesOf("turn")))
+    }
+
+    @Test
+    fun `the unit of an answer has a name that means it where the user is, whatever the habits are`() {
+        fun units(query: String, region: String, options: Options = Options(5)): List<String> {
+            val locale = LocaleData(region, '.', ',', DateOrder.DayFirst)
+            return (answer(query, options, locale) as Response.Answered).answers.map { it.unit }
+        }
+        assertEquals(listOf("L", "US gallons", "qt", "cups", "fl oz"), units("1 gal", "GB"))
+        assertEquals("gal", units("5 L", "US").first())
+        assertEquals("US gallons", units("5 L", "GB").first())
+        assertEquals("US gallons/min", units("35 L / 50 s in gpm", "GB").first())
+        assertEquals(units("atan(1)", "US"), units("atan(1)", "US", Options(5, favourites = mapOf("celsius" to 9.0))))
     }
 
     @Test

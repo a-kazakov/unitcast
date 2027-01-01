@@ -13,10 +13,11 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import net.akazakov.unitcast.converter.startingUnits
+import net.akazakov.unitcast.converter.likelyUnits
 import net.akazakov.unitcast.engine.Engine
 import net.akazakov.unitcast.engine.Request
 import net.akazakov.unitcast.engine.UnitWord
+import net.akazakov.unitcast.engine.usesOfUnits
 import net.akazakov.unitcast.parser.core.DateOrder
 import net.akazakov.unitcast.parser.core.LocaleData
 import net.akazakov.unitcast.units.ExchangeRates
@@ -73,9 +74,9 @@ class EngineCalculator(
             val reader = currentReader()
             val engine = reader.engine.await()
             val response = engine.answer(request)
-            val ranked = liked.keys.toList()
             val words = reader.wordsFor(Preferences(locale, liked, spoken, local))
-            val units = engine.unitsAfter(request, response, ranked, startingUnits(locale.country, local)) { key ->
+            val likely = likelyUnits(locale.country, local, usesOfUnits(liked))
+            val units = engine.unitsAfter(request, response, likely) { key ->
                 words.getOrPut(key) { Optional.ofNullable(engine.wordFor(key, request)) }.getOrNull()
             }
             Calculation(response, current.date, now.atZone(zone).toLocalDate(), units)

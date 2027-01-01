@@ -1,5 +1,6 @@
 package net.akazakov.unitcast.parser.core.rule
 
+import net.akazakov.unitcast.parser.core.AmbiguousWord
 import net.akazakov.unitcast.parser.core.ReadingChoice
 import net.akazakov.unitcast.parser.core.Score
 import net.akazakov.unitcast.parser.core.Span
@@ -37,17 +38,15 @@ import java.math.BigDecimal
  * the unit of that angle, whatever the user prefers.
  */
 internal class OpenAngles(
-    private val units: AngleUnits,
+    val units: AngleUnits,
     private val circular: Set<Constant>,
     private val choices: List<ReadingChoice>,
     private val seen: List<ReadingChoice>,
     priorities: Priorities,
 ) {
-    private val ranked: List<CatalogUnit> =
-        Score.ranked(units.all) { priorities.habits[UnitReading(it)] ?: 0.0 }
-
     /** What an open unit can be, the best one first. */
-    val readings: List<UnitReading> = ranked.map { UnitReading(it) }
+    val ranked: List<CatalogUnit> =
+        Score.ranked(units.all) { priorities.habits[UnitReading(it)] ?: 0.0 }
 
     /**
      * The unit at the [place] of an angle whose number is, or stands next to, the [node], and next to an angle with the
@@ -174,6 +173,17 @@ internal class OpenAngles(
 
         else -> this
     }
+}
+
+/**
+ * What the [open] unit can be, the best first. Units of the same size are one choice: the one that the query has, or
+ * else the best of them.
+ */
+internal fun OpenAngles.menuOf(open: UnitFactor): AmbiguousWord {
+    val chosen = (listOf(open.unit) + ranked).fold(emptyList<CatalogUnit>()) { all, unit ->
+        if (all.any { units.areSame(it, unit) }) all else all + unit
+    }
+    return AmbiguousWord(open.span, UnitReading(open.unit), ranked.filter { it in chosen }.map { UnitReading(it) })
 }
 
 /** The unit of an angle in this node, or in one side of a sum. */

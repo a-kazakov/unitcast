@@ -173,7 +173,7 @@ class UnitcastViewModelTest {
         model.record()
         model.onTextChange("")
         assertEquals(setOf("kilometer", "foot"), data.favourites.first().keys)
-        assertEquals("the row is up to date", setOf("km", "ft"), model.units().take(2).toSet())
+        assertEquals("the row is up to date", listOf("USD", "km", "EUR", "ft"), model.units().take(4))
     }
 
     @Test
@@ -263,7 +263,7 @@ class UnitcastViewModelTest {
             used.forEach { data.count(setOf(it)) }
             val model = realModel(data)
             model.onTextChange("1s * 3a")
-            assertEquals("3 C", model.answers().first().text)
+            assertEquals("3 coulombs", model.answers().first().text)
             assertEquals(null, model.answers().find { it.key == "ampere*second" })
         }
     }

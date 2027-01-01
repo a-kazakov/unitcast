@@ -31,6 +31,7 @@ import net.akazakov.unitcast.units.key
 import net.akazakov.unitcast.units.usual
 import java.time.Instant
 import java.time.ZoneOffset
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Answers a line of text. This is the only entry point that an interface needs.
@@ -53,6 +54,11 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
     private val unitText = UnitText(language.units, language.zones)
     private val clearNames = ClearNames(language, ::meaningsOf)
     private val typedText = UnitText(language.typedUnits, language.zones)
+
+    /** What decides about the usual meaning of a unit. */
+    private data class Place(val region: String, val local: Set<String>)
+
+    private val symbols = ConcurrentHashMap<Place, LocalSymbols>()
 
     /** Nothing in the [request] is more exact than a second. */
     public fun answer(request: Request): Response = when (val parsed = parse(request.text, request)) {
@@ -136,8 +142,21 @@ public class Engine(languages: List<String> = supportedLanguages().take(1), show
         return listOf(parsed.tree.units()) + readings.map { listOfNotNull((it as? UnitReading)?.unit()) }
     }
 
+    private fun symbolsFor(request: Request): LocalSymbols {
+        val place = Place(request.locale.region, request.options.local)
+        return symbols.getOrPut(place) {
+            val locale = request.locale
+            val local = localReadings(place.local)
+            val unitsIn = { text: String ->
+                val query = Query(text, locale, Instant.EPOCH, ZoneOffset.UTC, local = local)
+                (parser.parse(query) as? ParseResult.Success)?.tree?.units()
+            }
+            LocalSymbols(unitText, clearNames.of(unitsIn), unitsIn)
+        }
+    }
+
     private fun understood(parsed: ParseResult.Success, request: Request) =
-        UnderstoodQuery(parsed, request, printer, language, unitText, clearNames) {
+        UnderstoodQuery(parsed, request, printer, language, unitText, clearNames, symbolsFor(request)) {
             treeOf(it, request, choices = false)
         }
 
@@ -176,6 +195,12 @@ internal fun unitOf(key: String): UnitExpression? = try {
     UnitData.expression(key).takeIf { it.factors.isNotEmpty() }
 } catch (_: NoSuchElementException) {
     null
+}
+
+/** Those of the [uses] in a history that are of units and sets of units, and not of places and other words. */
+public fun usesOfUnits(uses: Map<String, Double>): Map<String, Double> {
+    val sets = UnitData.sets.map { it.key }
+    return uses.filterKeys { it in sets || unitOf(it) != null }
 }
 
 /** No unit has one of these signs in its key. */

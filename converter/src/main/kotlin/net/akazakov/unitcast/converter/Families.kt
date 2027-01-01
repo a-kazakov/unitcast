@@ -50,9 +50,21 @@ internal class Family(
     }
 }
 
-/** The keys of the units that people in this [region] start with, best first, with those that are [local] there. */
-public fun startingUnits(region: String, local: Set<String> = emptySet()): List<String> =
-    Families.withLocal(Families.startersOf(region).map { Form(it) }, local).map { it.key }
+/**
+ * The keys of the units that people in this [region] use most, best first: what they start with, with the units that
+ * are [local] there, and what this user has used, which counts as it does for answers. A used set says nothing more
+ * than its units, which have been used with it.
+ */
+public fun likelyUnits(
+    region: String,
+    local: Set<String> = emptySet(),
+    uses: Map<String, Double> = emptyMap(),
+): List<String> {
+    val starters = Families.withLocal(Families.startersOf(region).map { Form(it) }, local).map { it.key }
+    val used = Uses(uses.filterKeys { !Form(it).isSet })
+    return (starters + used.forms.map { it.key }).distinct()
+        .sortedByDescending { key -> Score.of(starters.indexOf(key).takeIf { it >= 0 }, used.of(Form(key))) }
+}
 
 /** The data files of this module, read once. */
 internal object Families {

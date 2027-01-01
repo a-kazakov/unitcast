@@ -1,6 +1,6 @@
 package net.akazakov.unitcast.calculation
 
-import net.akazakov.unitcast.converter.startingUnits
+import net.akazakov.unitcast.converter.likelyUnits
 import net.akazakov.unitcast.engine.Response
 import net.akazakov.unitcast.ui.calculated
 import net.akazakov.unitcast.ui.unitsAt
@@ -13,15 +13,31 @@ import java.util.Locale
 
 /** What the buttons offer in each state of the text. */
 class UnitRowTest {
-    private fun after(text: String) =
-        calculated(text, favourites = usesOf("CHF", "nautical-mile")).units?.map { it.key }
+    private val habits = mapOf("CHF" to 9.0, "nautical-mile" to 8.0)
+
+    private fun after(text: String) = calculated(text, favourites = habits).units?.map { it.key }
 
     @Test
     fun `where a unit is expected the row has the best units, the same for all digits`() {
-        val best = (listOf("CHF", "nautical-mile") + startingUnits(Locale.US.country)).take(UNITS_SHOWN)
+        val best = (listOf("CHF", "nautical-mile") + likelyUnits(Locale.US.country)).take(UNITS_SHOWN)
         listOf("", "5", "50", "50.", "50.5", "1,000", "1/2", "5 thousand", "2 + 3", "5 km + 3").forEach {
             assertEquals(it, best, after(it))
         }
+    }
+
+    @Test
+    fun `a unit moves forward with its uses, as everywhere`() {
+        fun first(uses: Double) = unitsAt("", mapOf("meter" to uses)).indexOfFirst { it.key == "meter" }
+
+        // It has the tenth place and starts with 0.3, and the first ones with 3, 1.5 and 1.
+        assertEquals(listOf(9, 2, 1, 0), listOf(0.0, 1.0, 1.5, 3.0).map(::first))
+    }
+
+    /** The history also has places (`@`) and other words (`~`), and an old one can have units that are gone. */
+    @Test
+    fun `only units of a history count`() {
+        val others = mapOf("@Europe/Paris" to 9.0, "~thousand" to 9.0, "no-unit" to 9.0)
+        assertEquals(unitsAt("").map { it.key }, unitsAt("", others).map { it.key })
     }
 
     @Test
@@ -82,9 +98,9 @@ class UnitRowTest {
     @Test
     fun `the region decides what is there before any use`() {
         val american = listOf("USD", "EUR", "mile", "kilometer", "pound", "kilogram", "fahrenheit", "celsius")
-        assertEquals(american, startingUnits(Locale.US.country).take(8))
+        assertEquals(american, likelyUnits(Locale.US.country).take(8))
         // Every one of them can be typed.
-        assertEquals(startingUnits(Locale.US.country), unitsAt("").map { it.key })
-        assertEquals("kilometer", startingUnits(Locale.GERMANY.country)[2])
+        assertEquals(likelyUnits(Locale.US.country), unitsAt("").map { it.key })
+        assertEquals("kilometer", likelyUnits(Locale.GERMANY.country)[2])
     }
 }
