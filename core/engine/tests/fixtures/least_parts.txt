@@ -1,0 +1,9 @@
+20deg + 2m + 3s | 20.0342°
+20deg + 2m + 3s in deg | 20.0342°
+-(20deg + 2m + 3s) | −20.0342°
+5 km + 3 m in km | 5.003 km
+1 h + 2 s | 1.0006 h
+2 h 5 min 3 s | 2.0842 h
+123 km + 456 m in mi | 76.712 mi
+5 euros 50 cents in USD | 6.88 USD
+5 h 20 min | 5.33 h
