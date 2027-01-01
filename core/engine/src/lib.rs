@@ -75,3 +75,7 @@ mod names;
 #[cfg(test)]
 #[path = "../tests/support/habits.rs"]
 mod habits;
+
+#[cfg(test)]
+#[path = "../tests/support/presentation.rs"]
+mod presentation;

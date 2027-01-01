@@ -20,9 +20,14 @@ const LANGUAGES: &[LanguageFiles] = include!(concat!(env!("OUT_DIR"), "/files.rs
 pub fn language_codes() -> impl Iterator<Item = &'static str> {
     LANGUAGES.iter().map(|f| f.code)
 }
-pub fn language_code(alias: &str) -> Option<&'static str> {
+/// Return the supported primary language for a BCP 47 tag, including legacy aliases.
+pub fn language_code(tag: &str) -> Option<&'static str> {
+    let alias = tag.split('-').next()?;
     lines(include_str!("../../data/language/languages.txt"))
-        .find(|line| line.split_ascii_whitespace().any(|name| name == alias))?
+        .find(|line| {
+            line.split_ascii_whitespace()
+                .any(|name| name.eq_ignore_ascii_case(alias))
+        })?
         .split_ascii_whitespace()
         .next()
 }

@@ -1,0 +1,358 @@
+//! Tests at the point where an evaluated amount or moment becomes rows for display.
+#![allow(
+    clippy::unwrap_used,
+    clippy::indexing_slicing,
+    clippy::arithmetic_side_effects
+)]
+use super::*;
+use crate::{
+    moments::Moment,
+    render::{Render, printed_factors},
+};
+use unitcast_converter::Preferences;
+use unitcast_evaluator::{Amount, Evaluation, Evaluator};
+use unitcast_number::{Scalar, decimal, integer};
+use unitcast_parser::{Node, Target, UnitPlace};
+
+fn fixture() -> (Engine, Request) {
+    let reader = Engine::new(vec!["en".into()], "en").unwrap();
+    let mut req = Request::new(
+        locale_of("en").unwrap(),
+        "2026-12-30T05:36:00Z".parse().unwrap(),
+        "America/Los_Angeles",
+        Rates::parse(include_str!("../../../data/corpus/rates-usd.json")).unwrap(),
+    );
+    req.count = 9;
+    (reader, req)
+}
+
+#[test]
+fn tags_aliases_and_fallback() {
+    assert_eq!(language_codes().next(), Some("en"));
+    for code in language_codes() {
+        assert_eq!(language_code(code), Some(code));
+    }
+    for (tag, expected) in [
+        ("en-GB", "en"),
+        ("in-ID", "id"),
+        ("yue-Hant-HK", "zh"),
+        ("EN", "en"),
+    ] {
+        assert_eq!(language_code(tag), Some(expected));
+    }
+    assert_eq!(language_code("tlh"), None);
+    for codes in [vec![], vec!["tlh".into(), "en".into()]] {
+        let engine = Engine::new(codes, "tlh").unwrap();
+        assert_eq!(engine.typed.code, "en");
+        assert_eq!(engine.shown.code, "en");
+    }
+}
+
+#[test]
+fn symbols_and_inflected_words_in_products_and_quotients() {
+    let (engine, _) = fixture();
+    let text = |expr: &[_], n| engine.unit_text(&engine.shown, expr, UnitPlace::After(n), true);
+    for (unit, shown) in [
+        ("kilometer/hour", "km/h"),
+        ("pound/foot^3", "lb/ft³"),
+        ("kilogram*meter/second^2", "kg·m/s²"),
+        ("USD/foot^2/month", "USD/ft²/mo"),
+        ("mile/hour", "mph"),
+        ("pound-force/inch^2", "psi"),
+        ("day", "days"),
+        ("person/kilometer^2", "people/km²"),
+        ("cup/day", "cups/day"),
+    ] {
+        assert_eq!(text(&engine.catalog.expression(unit).unwrap(), None), shown);
+    }
+    let one = integer(1);
+    assert_eq!(text(&[("day".into(), 1)], Some(&one)), "day");
+    assert_eq!(text(&[("meter".into(), -2)], None), "m⁻²");
+}
+
+#[test]
+fn requested_quantities_and_split_units_are_single_answers() {
+    let (engine, req) = fixture();
+    let prefs = Preferences {
+        uses: vec![
+            ("yard".into(), 10.),
+            ("centimeter".into(), 9.),
+            ("gram".into(), 8.),
+            ("light-year".into(), 7.),
+        ],
+        ..Default::default()
+    };
+    let catalog = &engine.catalog;
+    let eval = Evaluator::new(
+        catalog,
+        &req.rates.values,
+        engine.parser.data.zones.name_of(&req.zone),
+        req.zones.as_ref(),
+    );
+    for (query, expected) in [
+        ("0.001 kilometer", "0.001 km"),
+        ("1000 JPY", "1,000.00 JPY"),
+        ("5 meter", "5 m"),
+        ("90 minute", "90 min"),
+        ("158406 inch", "2 mi 2,640 ft 6 in"),
+    ] {
+        let (count, key) = query.split_once(' ').unwrap();
+        let unit = catalog.expression(key).unwrap();
+        let number = decimal(count).unwrap();
+        let tree = Node::number(number.clone(), Span::default());
+        let render = Render::new(&engine, &req, &tree, &[]);
+        let source = Target::Unit(printed_factors(&unit));
+        let split = key == "inch";
+        let target = if split {
+            Target::Units(
+                ["inch", "mile", "foot"]
+                    .map(|id| printed_factors(&[(id.to_string(), 1)]))
+                    .into(),
+            )
+        } else {
+            source.clone()
+        };
+        let amount = Amount {
+            value: (number * eval.conversion.factor_of(&unit).unwrap()).into(),
+            dimension: catalog.dimension(&unit).unwrap(),
+            source: Some(source),
+            target: Some(target),
+            is_written: true,
+            parts: vec![],
+        };
+        let answers = render
+            .forms(&Evaluation::Amount(amount), query, &eval, &prefs)
+            .unwrap();
+        assert_eq!(answers.len(), 1);
+        assert_eq!(
+            answers[0].kind,
+            if split {
+                Kind::Combined
+            } else {
+                Kind::Quantity
+            }
+        );
+        assert_eq!(answers[0].text, expected, "{query}");
+    }
+}
+
+#[test]
+fn single_numbers_infinity_and_polar_forms() {
+    let (engine, req) = fixture();
+    let catalog = &engine.catalog;
+    let eval = Evaluator::new(
+        catalog,
+        &req.rates.values,
+        engine.parser.data.zones.name_of(&req.zone),
+        req.zones.as_ref(),
+    );
+    let tree = Node::number(integer(1), Span::default());
+    let render = Render::new(&engine, &req, &tree, &[]);
+    let answers =
+        |value: Scalar, source: Option<Target>, target: Option<Target>, favorites: &[&str]| {
+            let dimension = match &source {
+                Some(Target::Unit(expr)) => catalog
+                    .dimension(&unitcast_evaluator::factors(expr))
+                    .unwrap(),
+                _ => Default::default(),
+            };
+            let prefs = Preferences {
+                uses: favorites
+                    .iter()
+                    .zip((1..=10).rev())
+                    .map(|(id, score)| (id.to_string(), f64::from(score)))
+                    .collect(),
+                ..Default::default()
+            };
+            let a = Amount {
+                value,
+                dimension,
+                source,
+                target,
+                is_written: false,
+                parts: vec![],
+            };
+            render
+                .forms(&Evaluation::Amount(a), "", &eval, &prefs)
+                .unwrap()
+        };
+    for (source, target, kind, text) in [
+        (None, None, Kind::Number, "0.25"),
+        (None, Some(Target::Percent), Kind::Percent, "25%"),
+        (Some(Target::Percent), None, Kind::Percent, "25%"),
+        (None, Some(Target::NumberBase(16)), Kind::Digits, "0.4"),
+    ] {
+        let rows = answers(decimal("0.25").unwrap().into(), source, target, &[]);
+        assert_eq!(rows.len(), 1);
+        assert_eq!((rows[0].kind, rows[0].text.as_str()), (kind, text));
+    }
+    let unit = |key: &str| Target::Unit(printed_factors(&catalog.expression(key).unwrap()));
+    for (key, expected) in [
+        ("kilometer/hour", "kilometer/hour"),
+        ("gigabyte*second/megabit", "second"),
+    ] {
+        let rows = answers(Scalar::infinity(false), Some(unit(key)), None, &[]);
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].number, "∞");
+        assert_eq!(rows[0].key.as_deref(), Some(expected));
+    }
+    // An explicit conversion sets the evaluated source to the destination.
+    let rows = answers(
+        Scalar::infinity(false),
+        Some(unit("fahrenheit")),
+        Some(unit("fahrenheit")),
+        &[],
+    );
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0].text, "∞ °F");
+    for (units, polar) in [
+        (&[][..], "2 ∠ −90°"),
+        (&["meter"][..], "2 ∠ −90°"),
+        (&["radian", "degree"][..], "2 ∠ −1.57 rad"),
+    ] {
+        let rows = answers(Scalar::complex(integer(0), integer(-2)), None, None, units);
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[0].text, "−2i");
+        assert_eq!(rows[1].text, polar);
+    }
+}
+
+const TOKYO: &str = "Asia/Tokyo";
+const LONDON: &str = "Europe/London";
+const PACIFIC: &str = "America/Los_Angeles";
+
+fn clock_answers(
+    engine: &Engine,
+    req: &Request,
+    time: &str,
+    id: &str,
+    written: Option<&Target>,
+    target: Option<&Target>,
+) -> Vec<String> {
+    let tree = Node::number(integer(1), Span::default());
+    let render = Render::new(engine, req, &tree, &[]);
+    let zone = engine.parser.data.zones.name_of(id);
+    let day = !time.contains('T');
+    let local = if day {
+        format!("{time}T00:00")
+    } else {
+        time.to_owned()
+    };
+    let local = local.parse::<jiff::civil::DateTime>().unwrap();
+    let at = local.to_zoned(req.zones.resolve(id).unwrap()).unwrap();
+    let point = Moment {
+        at: &at,
+        zone: &zone,
+        day,
+        written,
+        target,
+    };
+    render
+        .moments(point)
+        .unwrap()
+        .into_iter()
+        .map(|row| match row.kind {
+            Kind::LocalTime => {
+                let iso = &row
+                    .copies
+                    .iter()
+                    .find(|copy| copy.way == Way::Iso)
+                    .unwrap()
+                    .text;
+                if iso.len() > 10 {
+                    let name = row.text.split_whitespace().last().unwrap();
+                    format!("{iso} {name}")
+                } else {
+                    iso.to_owned()
+                }
+            }
+            Kind::Unix => format!("unix {}", row.text),
+            _ => {
+                assert_eq!(row.kind, Kind::FromNow);
+                row.text
+            }
+        })
+        .collect()
+}
+
+#[test]
+fn zones_timestamps_and_distances() {
+    let (engine, mut req) = fixture();
+    let zones = &engine.parser.data.zones;
+    let zone = |id| Target::Zone(zones.name_of(id));
+    let home = zone(PACIFIC);
+    let abroad = zone(TOKYO);
+    let local = "2026-12-30T00:36";
+    let noon = "2026-12-30T12:00";
+    let answers =
+        |time, id, written, target| clock_answers(&engine, &req, time, id, written, target);
+    let pacific = "2026-12-30T00:36:00-08:00 Pacific";
+    let utc = "2026-12-30T08:36:00Z UTC";
+    let stamp = "unix 1798619760";
+    assert_eq!(
+        answers(local, PACIFIC, None, None),
+        [pacific, utc, "in 3 h", stamp]
+    );
+    assert_eq!(
+        answers(local, PACIFIC, None, Some(&Target::Timestamp)),
+        [stamp]
+    );
+    assert_eq!(
+        answers(local, PACIFIC, Some(&Target::Timestamp), None),
+        [pacific, utc, "in 3 h"]
+    );
+    assert_eq!(answers(local, PACIFIC, Some(&home), None)[0], pacific);
+    let here = "2026-12-29T19:00:00-08:00 Pacific";
+    let tokyo = "2026-12-30T12:00:00+09:00 Tokyo";
+    let universal = "2026-12-30T03:00:00Z UTC";
+    assert_eq!(
+        answers(noon, TOKYO, None, None),
+        [here, tokyo, universal, "2.6 h ago", "unix 1798599600"]
+    );
+    assert_eq!(answers(noon, TOKYO, None, Some(&abroad)), [tokyo]);
+    assert_eq!(
+        answers(noon, TOKYO, Some(&abroad), None),
+        [here, universal, "2.6 h ago", "unix 1798599600"]
+    );
+    assert_eq!(
+        answers("2026-12-29T21:36", PACIFIC, None, None),
+        [
+            "2026-12-29T21:36:00-08:00 Pacific",
+            "2026-12-30T05:36:00Z UTC",
+            "unix 1798608960"
+        ]
+    );
+    req.zone = LONDON.to_owned();
+    assert_eq!(
+        clock_answers(&engine, &req, noon, LONDON, None, None),
+        ["2026-12-30T12:00:00Z London", "in 6.4 h", "unix 1798632000"]
+    );
+    assert_eq!(
+        clock_answers(&engine, &req, "2027-07-01T12:00", LONDON, None, None)[..2],
+        [
+            "2027-07-01T12:00:00+01:00 London",
+            "2027-07-01T11:00:00Z UTC"
+        ]
+    );
+}
+
+#[test]
+fn calendar_days_and_bare_dates() {
+    let (engine, req) = fixture();
+    let zone = Target::Zone(engine.parser.data.zones.name_of(PACIFIC));
+    let day = |date, written: bool| {
+        clock_answers(&engine, &req, date, PACIFIC, written.then_some(&zone), None)
+    };
+    let jan = "2027-01-08";
+    let today = "2026-12-29";
+    let utc = "2027-01-08T08:00:00Z UTC";
+    let stamp = "unix 1799395200";
+    assert_eq!(day(jan, false), [jan, utc, "in 10 days", stamp]);
+    assert_eq!(day("2026-12-27", false)[2], "2 days ago");
+    assert_eq!(day(today, false).len(), 3);
+    assert_eq!(day(jan, true), ["in 10 days", jan, utc, stamp]);
+    assert_eq!(day(today, true)[..2], ["today", today]);
+    let past = day("2024-12-28", true);
+    assert_eq!(past[0], "731 days ago");
+    assert!(past[3].ends_with(" yr ago"));
+}
