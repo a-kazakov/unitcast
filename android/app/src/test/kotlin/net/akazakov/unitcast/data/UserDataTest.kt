@@ -31,7 +31,7 @@ class UserDataTest {
         val job = Job()
         val scope = CoroutineScope(UnconfinedTestDispatcher(testScheduler) + job)
         val file = folder.root.resolve("user.preferences_pb")
-        block(UserData(PreferenceDataStoreFactory.create(scope = scope) { file }, scope, FakeScores, clock))
+        block(UserData(PreferenceDataStoreFactory.create(scope = scope) { file }, scope, FakeUsage, clock))
         job.cancelAndJoin()
     }
 

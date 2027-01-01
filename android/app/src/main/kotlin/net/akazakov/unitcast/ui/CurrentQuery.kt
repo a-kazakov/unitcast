@@ -19,9 +19,9 @@ internal class CurrentQuery(private val userData: UserData, private val saved: S
 
     /** The version of the query that is in the history now. */
     private var recorded: HistoryEntry?
-        get() = saved.get<String>(RECORDED)?.let(HistoryEntry::decoded)
+        get() = saved.get<String>(RECORDED)?.let { userData.usage.read(it).firstOrNull() }
         set(value) {
-            saved[RECORDED] = value?.encoded()
+            saved[RECORDED] = value?.let { userData.usage.restore("", listOf(it)) }
         }
 
     /** Puts [entry], a query with these [units] and [languages], into the history instead of the earlier version. */
@@ -30,7 +30,7 @@ internal class CurrentQuery(private val userData: UserData, private val saved: S
         this.languages.write(languages)
         val known = recorded
         // The answer to the same query may change with the time. That does not bring an entry back that was cleared.
-        val isCleared = known != null && known.hasSameQueryAs(entry) && known !in userData.history.value
+        val isCleared = known != null && userData.usage.same(known, entry) && known !in userData.history.value
         if (entry != known && !isCleared) {
             userData.remember(entry, replaced = known)
             recorded = entry

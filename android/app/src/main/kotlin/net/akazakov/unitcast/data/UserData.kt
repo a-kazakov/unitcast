@@ -18,41 +18,19 @@ import net.akazakov.unitcast.calculation.PickedReading
 import java.time.Clock
 import java.time.temporal.ChronoUnit
 
-internal const val HISTORY_SIZE = 1_000
-
-/** What separates the entries, and the parts of one. */
-private val separators = Regex("[\t\n]")
-
 /** A query that had an answer. */
-data class HistoryEntry(val text: String, val answer: String, val picks: List<PickedReading> = emptyList()) {
-    /** One line. */
-    fun encoded(): String =
-        (listOf(text, answer).map { it.replace(separators, " ") } + picks.map { it.encoded() }).joinToString("\t")
-
-    /** Whether both ask the same. The answer may have changed since. */
-    fun hasSameQueryAs(other: HistoryEntry): Boolean = text == other.text && readings() == other.readings()
-
-    private fun readings() = picks.map { it.copy(isDefault = false) }.toSet()
-
-    companion object {
-        fun decoded(line: String): HistoryEntry? {
-            val parts = line.split('\t')
-            if (parts.size < 2) return null
-            return HistoryEntry(parts[0], parts[1], parts.drop(2).mapNotNull(PickedReading::decoded))
-        }
-    }
-}
+data class HistoryEntry(val text: String, val answer: String, val picks: List<PickedReading> = emptyList())
 
 /** What the app remembers about the user, on the disk of the device. Writes outlive the screen. */
 class UserData(
     private val store: DataStore<Preferences>,
     private val scope: CoroutineScope,
-    private val scores: ScoreKeeper,
+    internal val usage: StoredUsage,
     private val clock: Clock = Clock.systemUTC(),
 ) {
     /** Latest first. */
     val history: StateFlow<List<HistoryEntry>> =
-        store.data.map { it[HISTORY] }.distinctUntilChanged().map(::readHistory)
+        store.data.map { it[HISTORY] }.distinctUntilChanged().map { usage.read(it.orEmpty()) }
             .stateIn(scope, SharingStarted.Eagerly, emptyList())
 
     /**
@@ -72,17 +50,14 @@ class UserData(
 
     /** Puts [entry] on top. It takes the place of an earlier one with the same query, and of [replaced]. */
     fun remember(entry: HistoryEntry, replaced: HistoryEntry? = null) = change { data ->
-        val older = readHistory(data[HISTORY]).filterNot { old ->
-            old.hasSameQueryAs(entry) || (replaced != null && old.hasSameQueryAs(replaced))
-        }
-        data[HISTORY] = encoded(listOf(entry) + older)
+        data[HISTORY] = usage.remember(data[HISTORY].orEmpty(), entry, replaced)
     }
 
     fun clearHistory() = change { it.remove(HISTORY) }
 
     /** Puts the [cleared] entries back, below those that are newer. */
     fun restoreHistory(cleared: List<HistoryEntry>) = change { data ->
-        data[HISTORY] = encoded(readHistory(data[HISTORY]) + cleared)
+        data[HISTORY] = usage.restore(data[HISTORY].orEmpty(), cleared)
     }
 
     /** Counts one use of each unit of [added], and takes back one of each unit of [removed]. */
@@ -101,10 +76,10 @@ class UserData(
     private fun scoresIn(list: Preferences.Key<String>): Flow<Map<String, Double>> =
         store.data.map { it[list] }.distinctUntilChanged()
             .shareIn(scope, SharingStarted.Eagerly, replay = 1)
-            .map { scores.ranked(it.orEmpty(), clock.instant().truncatedTo(ChronoUnit.HOURS)) }
+            .map { usage.ranked(it.orEmpty(), clock.instant().truncatedTo(ChronoUnit.HOURS)) }
 
     private fun count(list: Preferences.Key<String>, added: Set<String>, removed: Set<String>) = change { data ->
-        data[list] = scores.update(data[list].orEmpty(), added, removed, clock.instant())
+        data[list] = usage.update(data[list].orEmpty(), added, removed, clock.instant())
     }
 
     private fun change(edit: (MutablePreferences) -> Unit) {
@@ -118,10 +93,3 @@ class UserData(
         val LANGUAGE_SCORES = stringPreferencesKey("language_scores")
     }
 }
-
-/** The latest of the [entries]. */
-private fun encoded(entries: List<HistoryEntry>): String =
-    entries.take(HISTORY_SIZE).joinToString("\n") { it.encoded() }
-
-private fun readHistory(stored: String?): List<HistoryEntry> =
-    stored.orEmpty().lines().mapNotNull(HistoryEntry::decoded)

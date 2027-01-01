@@ -4,7 +4,7 @@ import android.text.format.DateFormat
 import kotlinx.coroutines.flow.first
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.data.FakeRates
-import net.akazakov.unitcast.data.FakeScores
+import net.akazakov.unitcast.data.FakeUsage
 import net.akazakov.unitcast.data.systemLocale
 import net.akazakov.unitcast.ui.calculated
 import net.akazakov.unitcast.ui.usesOf
@@ -20,7 +20,7 @@ class ScreenApplication : UnitcastApplication() {
         FakeRates(),
         languageOf = { tag -> tag.substringBefore('-').takeIf { it in supportedLanguages() } },
         supported = ::supportedLanguages,
-        scores = FakeScores,
+        usage = FakeUsage,
     ) { languages, data ->
         Calculator { text, picks ->
             val shown = getString(R.string.language)

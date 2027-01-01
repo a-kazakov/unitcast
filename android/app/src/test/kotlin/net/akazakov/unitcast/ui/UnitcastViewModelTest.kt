@@ -19,7 +19,7 @@ import net.akazakov.unitcast.calculation.ParsedLine
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.Response
 import net.akazakov.unitcast.data.FakeRates
-import net.akazakov.unitcast.data.FakeScores
+import net.akazakov.unitcast.data.FakeUsage
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
@@ -59,7 +59,7 @@ class UnitcastViewModelTest {
         val store = PreferenceDataStoreFactory.create(scope = backgroundScope) {
             folder.root.resolve("$file.preferences_pb")
         }
-        return UserData(store, backgroundScope, FakeScores, Clock.fixed(Instant.EPOCH, ZoneOffset.UTC))
+        return UserData(store, backgroundScope, FakeUsage, Clock.fixed(Instant.EPOCH, ZoneOffset.UTC))
     }
 
     private fun TestScope.model(

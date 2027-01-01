@@ -28,7 +28,6 @@ import net.akazakov.unitcast.UnitcastApplication
 import net.akazakov.unitcast.calculation.Calculator
 import net.akazakov.unitcast.calculation.PickedReading
 import net.akazakov.unitcast.calculation.ShownAnswer
-import net.akazakov.unitcast.calculation.keptAfterEdit
 import net.akazakov.unitcast.data.HistoryEntry
 import net.akazakov.unitcast.data.Languages
 import net.akazakov.unitcast.data.Rates
@@ -91,7 +90,7 @@ class UnitcastViewModel(
 
             else -> {
                 if (text.isBlank() || old.stage != Stage.Typed) query.startNext()
-                change { Input(text, it.picks.keptAfterEdit(old.text, text)) }
+                change { Input(text, userData.usage.move(it.picks, old.text, text)) }
             }
         }
     }
@@ -106,7 +105,7 @@ class UnitcastViewModel(
     fun onPick(pick: PickedReading) {
         val shown = state.value.result?.text ?: return
         change { old ->
-            val moved = listOf(pick).keptAfterEdit(shown, old.text ?: shown)
+            val moved = userData.usage.move(listOf(pick), shown, old.text ?: shown)
             old.copy(picks = old.picks.filterNot { known -> moved.any { it.start == known.start } } + moved)
         }
     }

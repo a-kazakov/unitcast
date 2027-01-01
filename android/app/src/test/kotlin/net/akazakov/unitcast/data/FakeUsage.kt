@@ -1,11 +1,15 @@
 package net.akazakov.unitcast.data
 
+import net.akazakov.unitcast.calculation.PickedReading
+import net.akazakov.unitcast.calculation.keptAfterEdit
 import java.time.Duration
 import java.time.Instant
 import kotlin.math.pow
 
 /** After this time, a use of a unit is worth half as much, so the units of a new country take over within days. */
 private val HALF_LIFE = Duration.ofDays(7)
+
+internal const val HISTORY_SIZE = 1_000
 
 private const val MOST_KEPT = 50
 
@@ -53,7 +57,28 @@ internal class Scores private constructor(private val uses: Map<String, Use>) {
 }
 
 /** A local stand-in for use by DataStore and screen tests, including edits and clock changes. */
-internal object FakeScores : ScoreKeeper {
+internal object FakeUsage : StoredUsage {
+    override fun read(stored: String) = stored.lines().mapNotNull {
+        val fields = it.split('\t')
+        if (fields.size < 2) null else HistoryEntry(
+            fields[0], fields[1], fields.drop(2).mapNotNull(PickedReading::decoded),
+        )
+    }
+
+    override fun same(left: HistoryEntry, right: HistoryEntry) =
+        left.text == right.text && left.picks.map { it.copy(isDefault = false) }.toSet() ==
+            right.picks.map { it.copy(isDefault = false) }.toSet()
+
+    override fun remember(stored: String, entry: HistoryEntry, replaced: HistoryEntry?) =
+        restore("", listOf(entry) + read(stored).filterNot { same(it, entry) || replaced != null && same(it, replaced) })
+
+    override fun restore(stored: String, entries: List<HistoryEntry>) =
+        (read(stored) + entries).take(HISTORY_SIZE).joinToString("\n") {
+            (listOf(it.text, it.answer) + it.picks.map(PickedReading::encoded)).joinToString("\t")
+        }
+
+    override fun move(picks: List<PickedReading>, before: String, after: String) = picks.keptAfterEdit(before, after)
+
     override fun ranked(stored: String, now: Instant) = Scores.decoded(stored).ranked(now)
 
     override fun update(stored: String, added: Set<String>, removed: Set<String>, now: Instant) =
