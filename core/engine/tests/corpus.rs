@@ -80,7 +80,7 @@ fn every_row_and_every_dispute() {
         failures.len(),
         failures.iter().take(20).collect::<Vec<_>>()
     );
-    assert_eq!((ids.len(), disputed), (3882, 1));
+    assert_eq!((ids.len(), disputed), (3885, 1));
     assert!(stated > 50);
 }
 
@@ -111,7 +111,7 @@ fn parsed_lines_keep_their_meaning_with_either_clock() {
             );
             checked += 1;
         }
-        assert_eq!(checked, 3231);
+        assert_eq!(checked, 3234);
     }
 }
 
