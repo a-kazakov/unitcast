@@ -223,6 +223,68 @@ pub(crate) fn is_role(key: &str) -> bool {
         )
 }
 
+// Replace whole names, including multiword ones, longest first. Combining
+// marks belong to the preceding letter even in decomposed text.
+fn with_sign(text: &str, names: &[&str]) -> String {
+    let letter = |c: char| c.is_alphabetic() || unicode_normalization::char::is_combining_mark(c);
+    let mut rest = text;
+    let mut inside = false;
+    let mut out = String::new();
+    while let Some(ch) = rest.chars().next() {
+        if !inside
+            && let Some(tail) = names
+                .iter()
+                .filter_map(|name| rest.strip_prefix(*name))
+                .find(|tail| !tail.starts_with(letter))
+        {
+            out.push('%');
+            rest = tail;
+        } else {
+            inside = letter(ch);
+            out.push(ch);
+            rest = rest.get(ch.len_utf8()..).unwrap_or_default();
+        }
+    }
+    out
+}
+
+fn percent_questions(roles: &mut Vec<RoleWord>) {
+    let mut names = roles
+        .iter()
+        .filter(|w| w.role == "percent" && !w.phrase.is_empty() && !w.phrase.contains('%'))
+        .map(|w| w.phrase.as_str())
+        .collect::<Vec<_>>();
+    names.sort_by_key(|n| std::cmp::Reverse(n.len()));
+    let mut extra = Vec::new();
+    for key in ["share", "share-of", "share-after", "percent-change"] {
+        let questions = roles.iter().filter(|w| w.role == key);
+        let mut seen = questions
+            .clone()
+            .map(|w| w.phrase.clone())
+            .collect::<BTreeSet<_>>();
+        for question in questions {
+            let sign = with_sign(&question.phrase, &names);
+            if sign.contains('%') {
+                for phrase in [
+                    sign.clone(),
+                    sign.replace(" %", "%"),
+                    sign.replace("% ", "%"),
+                ] {
+                    if seen.insert(phrase.clone()) {
+                        extra.push(RoleWord {
+                            phrase,
+                            role: key.into(),
+                            value: None,
+                            case_sensitive: false,
+                        });
+                    }
+                }
+            }
+        }
+    }
+    roles.extend(extra);
+}
+
 fn number(entry: &Entry, text: &str) -> Result<NumberWord> {
     let value = if entry.key == "dozen" {
         integer(12)
@@ -330,6 +392,7 @@ impl LanguageFiles {
                 }
             }
         }
+        percent_questions(&mut words.roles);
         words.functions.sort_by_key(|f| f.after);
         words.number_suffixes.sort_by_key(|s| s.stands_alone);
         words.number_words.sort_by_key(|n| match n.kind {
