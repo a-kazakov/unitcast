@@ -483,3 +483,49 @@ fn an_optional_ending_does_not_teach_a_language_after_a_complete_interval() {
         assert_eq!(one.answer(&complete, &r).languages, [code]);
     }
 }
+
+#[test]
+fn an_article_after_a_fraction_stays_inside_the_number() {
+    let r = request("en");
+    for (other, text) in [
+        ("ca", "half a million usd"),
+        ("ca", "half a dozen items"),
+        ("gl", "half a mile in feet"),
+    ] {
+        for codes in [["en", other], [other, "en"]] {
+            let result = engine(&codes, "en").answer(text, &r);
+            assert_eq!(result.error, None, "{text}");
+            assert!(result.readings.is_empty(), "{text}");
+        }
+    }
+}
+
+#[test]
+fn competing_conjunctions_follow_a_mixed_quantity_or_a_conversion() {
+    let r = request("en");
+    let e = engine(&["en", "sl"], "en");
+    let result = e.answer("5 ft 3 in in cm", &r);
+    assert_eq!(
+        result.parsed.unwrap().text,
+        "5 feet + 3 inches → centimeters"
+    );
+    assert_eq!(result.menus.len(), 1);
+    assert_eq!(
+        result.menus[0].options[1].name,
+        "5 feet + 3 inches → inches + centimeters"
+    );
+    for pair in [["en", "sl"], ["sl", "en"]] {
+        let result = engine(&pair, "en").answer("5 km to ft in cm", &r);
+        assert_eq!(result.menus.len(), 1);
+        assert_eq!(result.menus[0].options.len(), 2);
+    }
+}
+
+#[test]
+fn a_conjunction_can_replace_a_word_for_price_or_time() {
+    let r = request("en");
+    let answer = engine(&["en", "fil"], "en").answer("2 weeks at 8 hours/1 day", &r);
+    assert_eq!(answer.languages, ["fil"]);
+    let answer = engine(&["it", "en"], "en").answer("50% in decimal", &r);
+    assert_eq!(answer.languages, ["en"]);
+}

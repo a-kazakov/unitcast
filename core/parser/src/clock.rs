@@ -263,6 +263,15 @@ impl Reader<'_> {
             }
             self.at = at;
         }
+        // A relative date can share a name with a part of the day.
+        // A following clock prefix starts a separate time reading.
+        if self.has(|p| matches!(p, RelativeDay))
+            && self
+                .get(1)
+                .is_some_and(|w| w.alt.has(|p| matches!(p, ClockPrefix)))
+        {
+            return Ok(None);
+        }
         if self.has(|p| matches!(p, Meridiem(_) | ClockPrefix | Night)) {
             self.clock_value(false)
         } else {

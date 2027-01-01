@@ -45,10 +45,12 @@ impl<'a> Reader<'a> {
             .collect()
     }
     /// A name for a rate can also spell out its numerator and
-    /// denominator separately. In a quantity, link each visible label
-    /// to the matching word. A single symbol still has a single span.
+    /// denominator separately. In a quantity, associate each visible label
+    /// with the matching word. A single symbol still has a single span.
     fn rate_spans(&self, units: &mut [UnitFactor], span: Span) {
-        let [top, bottom] = units else { return };
+        let [numerator, denominator] = units else {
+            return;
+        };
         let Some(raw) = span.text(&self.query.text) else {
             return;
         };
@@ -63,9 +65,9 @@ impl<'a> Reader<'a> {
                 matches!(entry.reading.factors.as_slice(), [(id, 1)] if *id == unit.id)
             })
         };
-        if names(first, top) && names(last, bottom) {
-            top.span.end = span.start.saturating_add(first.encode_utf16().count());
-            bottom.span.start = span.end.saturating_sub(last.encode_utf16().count());
+        if names(first, numerator) && names(last, denominator) {
+            numerator.span.end = span.start.saturating_add(first.encode_utf16().count());
+            denominator.span.start = span.end.saturating_sub(last.encode_utf16().count());
         }
     }
 
@@ -454,6 +456,14 @@ impl<'a> Reader<'a> {
             }
             let marker = !word.alt.list_member && self.converts(word.token);
             if !explicit && !self.has(|p| matches!(p, TargetForm)) {
+                // After a complete conversion the connector can either
+                // join its targets or start another explicit conversion.
+                if word.alt.list_member
+                    && self.get(1).is_some()
+                    && matches!(value.node.kind, Expr::Convert(..))
+                {
+                    return Err(self.failure(Reason::Syntax));
+                }
                 if self.ends_in_number(&value) {
                     return Err(self.failure(Reason::Syntax));
                 }
@@ -658,7 +668,7 @@ impl<'a> Reader<'a> {
             }
             crate::Target::Percent if value.plain() => Shape::of(Kind::Percent),
             crate::Target::NumberBase(_) | crate::Target::Rational(_) | crate::Target::Roman(_)
-                if value.plain() || value.angle() =>
+                if value.plain() || value.kind() == Kind::Angle =>
             {
                 self.numeric(&mut value, false)?;
                 Shape::default()

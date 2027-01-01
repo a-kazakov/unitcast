@@ -230,6 +230,8 @@ impl Parser {
             let mut forced = true;
             let mut skipped = false;
             let mut question = None;
+            let mut range_correction = false;
+            let mut multiple_ranges = false;
             for (term, slot) in s.terms.iter().zip(&plan.slots) {
                 let group = slot
                     .groups
@@ -246,6 +248,10 @@ impl Parser {
                                 .is_some_and(|o| o.reading == a.reading);
                 } else {
                     cost = cost.saturating_add(a.cost);
+                    if a.correction && a.has(|p| matches!(p, Production::RangeMiddle)) {
+                        multiple_ranges = range_correction;
+                        range_correction = true;
+                    }
                 }
                 if a.has(|role| matches!(role, Production::Ignore)) {
                     if a.requires_conversion {
@@ -272,6 +278,14 @@ impl Parser {
                     space: term.token.space || skipped,
                 });
                 skipped = false;
+            }
+            // A single disputed connector can rescue an interval.
+            // If that fails, diagnose the original reading.
+            if multiple_ranges {
+                if !plan.advance(&mut selected) {
+                    break;
+                }
+                continue;
             }
             let mut reader = Reader::new(self, q, words);
             let result = reader.finish().and_then(|answer| {
@@ -357,7 +371,7 @@ impl Parser {
                         ))
                     }
                 }
-                Err(e) if forced => {
+                Err(e) if forced && !range_correction => {
                     let issue = Diagnosis::at(&reader, e, cost);
                     if failure
                         .as_ref()
@@ -564,18 +578,32 @@ impl Diagnosis {
                 },
             };
         }
-        let priority = match error.reason {
-            // The primary reading may still be unfinished. A weaker
-            // reading of a unit incurs at least 3,000 in lexical cost.
-            Incomplete if complete && cost < 3000 => 0,
-            InvalidNumber if complete => 1,
-            IncompatibleUnits if complete => 2,
-            Incomplete if complete => 3,
-            MissingOperator => 4,
-            TooComplex if complete => 5,
-            TooComplex => 7,
-            _ => 6,
-        };
+        let priority =
+            match error.reason {
+                // If a secondary conversion phrase also failed to
+                // interpret the date, keep the original diagnostic.
+                _ if reader.words.iter().any(|w| {
+                    w.alt.weaker_word && w.alt.has(|p| matches!(p, Production::Target))
+                }) && reader.words.iter().any(|w| {
+                    w.alt
+                        .uses
+                        .iter()
+                        .any(|s| matches!(s, crate::lexicon::Sense::Month(_)))
+                }) =>
+                {
+                    8
+                }
+                // The primary reading may still be unfinished. A weaker
+                // reading of a unit incurs at least 3,000 in lexical cost.
+                Incomplete if complete && cost < 3000 => 0,
+                InvalidNumber if complete => 1,
+                IncompatibleUnits if complete => 2,
+                Incomplete if complete => 3,
+                MissingOperator => 4,
+                TooComplex if complete => 5,
+                TooComplex => 7,
+                _ => 6,
+            };
         let remaining = if priority == 6 || priority == 4 {
             end.saturating_sub(error.span.start)
         } else {
