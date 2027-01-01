@@ -35,6 +35,26 @@ fn check(rows: &str) {
 }
 
 #[test]
+fn period() {
+    check(include_str!("cases/period.txt"));
+}
+
+#[test]
+fn rate() {
+    check(include_str!("cases/rate.txt"));
+}
+
+#[test]
+fn share() {
+    check(include_str!("cases/share.txt"));
+}
+
+#[test]
+fn change() {
+    check(include_str!("cases/change.txt"));
+}
+
+#[test]
 fn readings() {
     check(include_str!("cases/readings.txt"));
 }
@@ -196,7 +216,7 @@ fn units_and_signs() {
 #[test]
 fn rule_registration() {
     let rules = unitcast_rules::rules();
-    assert_eq!(rules.len(), 21);
+    assert_eq!(rules.len(), 28);
     assert_eq!(
         rules
             .iter()
@@ -589,4 +609,14 @@ fn round_trip() {
         }
     }
     assert_eq!(accepted, 2000);
+}
+
+#[test]
+fn weekday_questions() {
+    check(include_str!("cases/whichday.txt"));
+}
+
+#[test]
+fn zone_difference() {
+    check(include_str!("cases/zonedifference.txt"));
 }

@@ -375,3 +375,84 @@ fn a_day_of_month_followed_by_a_clock_is_not_a_leading_rate() {
     let result = e.answer("2027年1月1日 23:00 UTC", &request("ja"));
     assert_eq!(result.parsed.unwrap().text, "January 1, 2027, 23:00 UTC");
 }
+
+#[test]
+fn weekday_questions_name_the_date_and_the_answer_can_be_read_back() {
+    for (code, query, day) in [
+        (
+            "en",
+            "what day of the week is July 4 2027",
+            "Sunday, July 4, 2027",
+        ),
+        (
+            "de",
+            "welcher Wochentag ist der 4. Juli 2027",
+            "Sonntag, 4. Juli 2027",
+        ),
+        (
+            "es",
+            "qué día de la semana es el 4 de julio de 2027",
+            "domingo, 4 de julio de 2027",
+        ),
+        ("ar", "أي يوم يوافق 4 يوليو 2027", "الأحد، 4 يوليو 2027"),
+        ("ko", "2027년 7월 4일 무슨 요일", "2027년 7월 4일 일요일"),
+        ("ja", "2027年7月4日は何曜日", "2027年7月4日日曜日"),
+    ] {
+        let e = engine(&[code], code);
+        let r = request(code);
+        let result = e.answer(query, &r);
+        assert_eq!(result.answers.len(), 1, "{query}: {:?}", result.error);
+        assert_eq!(result.answers[0].kind, unitcast::Kind::LocalTime);
+        assert_eq!(result.answers[0].text, day);
+        let line = e.answer(day, &r);
+        assert_eq!(
+            line.parsed.unwrap().text,
+            e.answer("2027-07-04", &r).parsed.unwrap().text
+        );
+    }
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    assert_eq!(
+        e.answer("july 4, 2027 day of the week", &r)
+            .parsed
+            .unwrap()
+            .text,
+        "July 4, 2027 → day of the week"
+    );
+    for invalid in ["Monday, July 4, 2027", "July 4, 2027 Monday"] {
+        assert_eq!(
+            e.answer(invalid, &r).error.unwrap().reason,
+            unitcast::Reason::InvalidNumber,
+            "{invalid}"
+        );
+    }
+}
+
+#[test]
+fn the_asked_day_uses_the_zone_at_the_supplied_instant() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (query, day) in [
+        ("what day is today", "Tuesday, December 29, 2026"),
+        ("what day is it", "Tuesday, December 29, 2026"),
+        ("what day is it in Tokyo", "Wednesday, December 30, 2026"),
+        (
+            "what day is it right now in Tokyo",
+            "Wednesday, December 30, 2026",
+        ),
+        (
+            "what day is tomorrow in Tokyo",
+            "Thursday, December 31, 2026",
+        ),
+    ] {
+        let a = e.answer(query, &r);
+        assert_eq!(a.answers.len(), 1, "{query}: {:?}", a.error);
+        assert_eq!(a.answers[0].text, day, "{query}");
+    }
+    assert_eq!(
+        e.answer("Tokyo local time today", &r).answers[0].text,
+        e.answer("now in Tokyo", &r).answers[0].text
+    );
+    let choices = e.answer("today in Birmingham", &r);
+    assert!(!choices.menus.is_empty(), "{choices:?}");
+}

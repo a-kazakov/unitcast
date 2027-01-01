@@ -370,3 +370,9 @@ The grammar suites in `parser/tests` and `rules/tests` exercise the parser with 
 - The comma can be a decimal separator
 - Errors name the part to blame
 - A query that goes on is incomplete
+
+### Rules for calendar questions
+
+- WhichDayRuleTest → rules/tests/cases/whichday.txt covers the question on either side of a date, the day here and in another zone, questions for adjacent days and rejection of quantities.
+- ZoneDifferenceRuleTest → rules/tests/cases/zonedifference.txt covers reversed, joined and adjacent places and a missing second place.
+- WrittenAnswersTest → engine/tests/dates.rs checks weekday names, the printed target, localized round trips, zone-relative dates and the number of answers.

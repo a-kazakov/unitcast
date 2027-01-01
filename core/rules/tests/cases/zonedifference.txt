@@ -1,0 +1,4 @@
+zone-difference between far away and home	Dudeka 29, 2026, 12:00 late home − Dudeka 29, 2026, 12:00 late far away
+zone-difference between home and far away	Dudeka 29, 2026, 12:00 late home − Dudeka 29, 2026, 12:00 late far away
+zone-difference home far away	Dudeka 29, 2026, 12:00 late home − Dudeka 29, 2026, 12:00 late far away
+zone-difference between home	Syntax: zone
