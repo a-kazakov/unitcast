@@ -28,6 +28,7 @@ impl Extended {
             .map(|v| self.replay(v))
             .collect::<Calc<Vec<_>>>()?;
         let result = match trace.op {
+            Op::WithoutForm => args.first().ok_or(OutOfDomain)?.clone(),
             Op::Uncertain => return Err(OutOfDomain),
             Op::Constant(c) => Value::of(match c {
                 Constant::Pi => self.math.pi(),

@@ -1,0 +1,243 @@
+//! Replace variable duration names by their chosen lengths for the printed
+//! expression. Quantities which move a calendar retain their calendar units.
+use super::*;
+use std::ops::Mul;
+use unitcast_number::{BigInt, CheckedDiv};
+
+fn point(node: &Node) -> bool {
+    match &node.kind {
+        Expr::Date(_) | Expr::Moment(..) | Expr::Timestamp(_) | Expr::Time(..) => true,
+        Expr::Convert(child, ..) => point(child),
+        Expr::Binary(_, a, b) => point(a) && !point(b),
+        _ => false,
+    }
+}
+
+/// Unit selections on a calendar have no alternative fixed lengths.
+pub fn units_on_calendar(tree: &Node) -> Vec<&UnitFactor> {
+    let mut work = vec![(tree, false)];
+    let mut out = vec![];
+    while let Some((node, on_calendar)) = work.pop() {
+        if on_calendar && let Expr::Quantity(_, units) = &node.kind {
+            out.extend(units)
+        }
+        if let Expr::Binary(_, a, b) = &node.kind {
+            work.push((b, on_calendar || point(node)));
+            work.push((a, on_calendar));
+        } else {
+            work.extend(
+                node.parts()
+                    .into_iter()
+                    .rev()
+                    .map(|child| (child, on_calendar)),
+            )
+        }
+    }
+    out
+}
+
+fn plain(node: &Node) -> bool {
+    match &node.kind {
+        Expr::Number(..) | Expr::Constant(_) | Expr::Percent(_) | Expr::Factorial(..) => true,
+        Expr::Binary(..) | Expr::Negate(_) | Expr::Call(..) => node.parts().into_iter().all(plain),
+        _ => false,
+    }
+}
+
+fn binary(op: Operator, left: Node, right: Node, span: Span) -> Node {
+    Node::new(Expr::Binary(op, Box::new(left), Box::new(right)), span)
+}
+
+fn quantity(n: Fraction, unit: &str, span: Span) -> Node {
+    let mut divisor = n.denom().clone();
+    for prime in [BigInt::from(2), BigInt::from(5)] {
+        use std::ops::{Div, Rem};
+        while (&divisor).rem(&prime).is_zero() {
+            divisor = divisor.div(&prime);
+        }
+    }
+    let mut number = Node::number(n.mul(&divisor), span);
+    if !divisor.is_one() {
+        number = binary(
+            Operator::Divide,
+            number,
+            Node::number(Fraction::from_integer(divisor), span),
+            span,
+        )
+    }
+    Node::new(
+        Expr::Quantity(Box::new(number), vec![UnitFactor::new(unit, 1, span)]),
+        span,
+    )
+}
+
+impl Evaluator<'_> {
+    fn on_calendar(&self, tree: &Node) -> Option<Node> {
+        let duration = self.value(tree).ok()?.amount().ok()?.calendar?;
+        if duration.months.is_integer() {
+            return Some(tree.clone());
+        }
+        let (months, days) = self.split_months(&duration).ok()?;
+        let hours = duration
+            .seconds
+            .checked_div(&self.catalog.unit(&self.catalog.clock)?.scale.factor)?;
+        let span = tree.span;
+        let sum = [
+            (months, &self.catalog.month),
+            (days, &self.catalog.day),
+            (hours, &self.catalog.clock),
+        ]
+        .into_iter()
+        .filter(|(n, _)| !n.is_zero())
+        .map(|(n, id)| quantity(n, id, span))
+        .reduce(|a, b| binary(Operator::Add, a, b, span));
+        sum.or_else(|| Some(quantity(integer(0), &self.catalog.day, span)))
+    }
+
+    fn mark(&self, factors: &mut [UnitFactor]) {
+        for u in factors {
+            u.stated = self
+                .catalog
+                .unit(&u.id)
+                .is_some_and(|unit| unit.length.is_some());
+        }
+    }
+
+    fn stated_quantity(&self, n: &Node, units: &[UnitFactor], span: Span) -> Node {
+        let magnitude = self.with_lengths(n);
+        let mut positive = vec![];
+        let mut denominators = vec![];
+        let mut lengths = vec![];
+        for u in units {
+            if u.exponent < 0 {
+                denominators.push(u.clone());
+            } else if let Some(length) = self.catalog.unit(&u.id).and_then(|v| v.length.as_ref()) {
+                let count = Fraction::from_integer(u.count.clone());
+                let term = quantity((&length.days).mul(count), &self.catalog.day, u.span);
+                lengths.push(if u.exponent == 1 {
+                    term
+                } else {
+                    let power = Node::number(integer(i64::from(u.exponent)), u.span);
+                    binary(Operator::Power, term, power, u.span)
+                });
+            } else {
+                positive.push(u.clone());
+            }
+        }
+        self.mark(&mut denominators);
+        if lengths.is_empty() {
+            positive.extend(denominators);
+            return Node::new(Expr::Quantity(Box::new(magnitude), positive), span);
+        }
+        let initial = if !positive.is_empty() {
+            Some(Node::new(
+                Expr::Quantity(Box::new(magnitude), positive),
+                span,
+            ))
+        } else {
+            (!magnitude.folded().is_some_and(|v| v.is_one())).then_some(magnitude)
+        };
+        let result = initial
+            .into_iter()
+            .chain(lengths)
+            .reduce(|a, b| binary(Operator::Multiply, a, b, span))
+            .unwrap_or_else(|| Node::number(integer(1), span));
+        if denominators.is_empty() {
+            result
+        } else {
+            Node::new(Expr::PerUnit(Box::new(result), denominators), span)
+        }
+    }
+
+    fn as_divisor(&self, child: &Node) -> Option<UnitFactor> {
+        let Expr::Quantity(number, units) = &child.kind else {
+            return None;
+        };
+        let first = units.first()?;
+        if first.exponent != 1 || first.id != self.catalog.day {
+            return None;
+        }
+        let days = number.folded()?;
+        let named = self
+            .catalog
+            .units
+            .iter()
+            .find(|u| u.length.as_ref().is_some_and(|length| length.days == days))?;
+        let mut unit = UnitFactor::new(&named.id, -1, first.span);
+        unit.stated = true;
+        Some(unit)
+    }
+
+    pub fn with_lengths(&self, tree: &Node) -> Node {
+        let span = tree.span;
+        let stated = |n: &Node| Box::new(self.with_lengths(n));
+        let expr = match &tree.kind {
+            Expr::Quantity(n, u) => return self.stated_quantity(n, u, span),
+            Expr::PerUnit(n, u) => {
+                let mut u = u.clone();
+                self.mark(&mut u);
+                Expr::PerUnit(stated(n), u)
+            }
+            Expr::Convert(n, t, numeric) => {
+                let mut target = t.clone();
+                match &mut target {
+                    Target::Unit(units) => self.mark(units),
+                    Target::Units(all) => {
+                        for units in all {
+                            self.mark(units)
+                        }
+                    }
+                    _ => {}
+                }
+                Expr::Convert(stated(n), target, *numeric)
+            }
+            Expr::Binary(op, a, b) => {
+                let mut left = self.with_lengths(a);
+                let mut right = if point(tree) {
+                    self.on_calendar(b).unwrap_or_else(|| self.with_lengths(b))
+                } else {
+                    self.with_lengths(b)
+                };
+                if *op == Operator::Divide
+                    && let Some(divisor) = self.as_divisor(&right)
+                    && let Expr::Quantity(magnitude, unit) = &mut right.kind
+                {
+                    if unit.len() == 1 {
+                        if let Expr::Quantity(_, u) | Expr::PerUnit(_, u) = &mut left.kind {
+                            u.push(divisor);
+                            left.span = span;
+                            return left;
+                        }
+                        return Node::new(
+                            if plain(&left) {
+                                Expr::Quantity(Box::new(left), vec![divisor])
+                            } else {
+                                Expr::PerUnit(Box::new(left), vec![divisor])
+                            },
+                            span,
+                        );
+                    }
+                    let pos = magnitude.span;
+                    **magnitude = binary(
+                        Operator::Multiply,
+                        Node::number(integer(1), pos),
+                        *magnitude.clone(),
+                        pos,
+                    );
+                }
+                return binary(*op, left, right, span);
+            }
+            Expr::Percent(n) => Expr::Percent(stated(n)),
+            Expr::Negate(n) => Expr::Negate(stated(n)),
+            Expr::Factorial(n, k) => Expr::Factorial(stated(n), *k),
+            Expr::Timestamp(n) => Expr::Timestamp(stated(n)),
+            Expr::Call(f, args, angle) => Expr::Call(
+                *f,
+                args.iter().map(|a| self.with_lengths(a)).collect(),
+                angle.clone(),
+            ),
+            _ => return tree.clone(),
+        };
+        Node::new(expr, span)
+    }
+}

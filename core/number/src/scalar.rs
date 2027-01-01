@@ -28,6 +28,7 @@ pub(crate) enum Op {
     Function(Function),
     Factorial(u32),
     Uncertain,
+    WithoutForm,
 }
 
 #[derive(Debug)]
@@ -94,6 +95,20 @@ impl Scalar {
     pub fn is_negative(&self) -> bool {
         self.value.negative()
     }
+    /// Drop residual components introduced by circular functions at a branch cut.
+    pub fn cleaned(&self) -> Self {
+        Self {
+            value: self.value.cleaned(),
+            ..self.clone()
+        }
+    }
+
+    /// A scale for which symbolic transformations do not apply. Decimal replay
+    /// remains possible for a long press.
+    pub fn without_form(&self) -> Calc<Self> {
+        Self::calculated(self.value.clone(), Op::WithoutForm, vec![self.clone()])
+    }
+
     pub fn is_infinite(&self) -> bool {
         matches!(self.value, Value::Infinity(_))
     }

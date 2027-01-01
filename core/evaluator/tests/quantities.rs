@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+#![allow(clippy::panic)]
 #![allow(clippy::arithmetic_side_effects, clippy::unwrap_used)]
 
 use std::collections::BTreeMap;
@@ -16,12 +17,14 @@ use unitcast_parser::{
 const S: Span = Span { start: 0, end: 0 };
 fn here() -> NamedZone {
     NamedZone {
+        source: None,
         id: "America/Los_Angeles".into(),
         name: "Pacific".into(),
     }
 }
 fn there() -> NamedZone {
     NamedZone {
+        source: None,
         id: "Asia/Tokyo".into(),
         name: "Tokyo".into(),
     }
@@ -210,7 +213,12 @@ fn units_of_results() {
     let root = op(Power, q("9 foot"), num(".5"));
     assert_eq!(eval().evaluate(&root).unwrap_err().reason, OutOfDomain);
     let unknown = op(Multiply, root.clone(), root);
-    same(q("9 foot"), unknown.clone());
+    assert_eq!(
+        amount(unknown.clone()).value.exact_fraction(),
+        amount(q("9 foot")).value.exact_fraction()
+    );
+    let exact_root = op(Power, q("9 meter"), num("0.5"));
+    same(q("9 meter"), op(Multiply, exact_root.clone(), exact_root));
     for expr in [
         unknown.clone(),
         op(Multiply, unknown.clone(), q("2 second")),
