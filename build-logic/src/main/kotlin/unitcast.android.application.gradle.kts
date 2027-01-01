@@ -39,7 +39,8 @@ extensions.configure<ApplicationExtension> {
             all {
                 it.maxParallelForks = testProcesses
                 // The processes live too short for the slow compiler.
-                it.jvmArgs("-XX:TieredStopAtLevel=1")
+                // With it alone the JVM has too little room for the compiled code.
+                it.jvmArgs("-XX:TieredStopAtLevel=1", "-XX:ReservedCodeCacheSize=160m")
                 it.printEvents()
             }
         }
