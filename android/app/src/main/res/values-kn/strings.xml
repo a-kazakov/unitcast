@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">kn</string>
+
+    <string name="query">ಇನ್‌ಪುಟ್</string>
+    <string name="query_hint">ಪರಿವರ್ತಿಸಿ ಅಥವಾ ಲೆಕ್ಕ ಹಾಕಿ</string>
+    <string name="clear">ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="more_options">ಇನ್ನಷ್ಟು ಆಯ್ಕೆಗಳು</string>
+    <string name="copy">ನಕಲಿಸಿ</string>
+    <string name="copied">ನಕಲಿಸಲಾಗಿದೆ</string>
+    <string name="copy_ways">ನಕಲಿಸುವ ವಿಧಾನಗಳು</string>
+    <string name="copy_number">ಸಂಖ್ಯೆ ಮಾತ್ರ</string>
+    <string name="copy_exact">ನಿಖರ ಮೌಲ್ಯ</string>
+    <string name="copy_with_units">ಏಕಮಾನದೊಂದಿಗೆ ಸಂಖ್ಯೆ</string>
+    <string name="copy_formatted">ಫಾರ್ಮ್ಯಾಟ್ ಮಾಡಿದ್ದು</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">10 ದಶಮಾಂಶ ಸ್ಥಾನಗಳು</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ಅಂಕಿ</item>
+        <item quantity="other">%1$s ಅಂಕಿಗಳು</item>
+    </plurals>
+    <string name="exact_value">ನಿಖರ ಮೌಲ್ಯ: %1$s</string>
+    <string name="approximately">ಸುಮಾರು %1$s</string>
+    <string name="history">ಇತಿಹಾಸ</string>
+    <string name="no_history">ನಿಮ್ಮ ಲೆಕ್ಕಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ</string>
+    <string name="back">ಹಿಂದೆ</string>
+    <string name="clear_history">ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="history_cleared">ಇತಿಹಾಸ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ</string>
+    <string name="undo">ರದ್ದುಮಾಡಿ</string>
+    <string name="use_again">ಮತ್ತೆ ಬಳಸಿ</string>
+    <string name="rates_of">ದರಗಳು\n%1$s</string>
+    <string name="unix_time">ಯುನಿಕ್ಸ್ ಸಮಯ</string>
+
+    <string name="how_it_works">ಪರಿವರ್ತನೆ ಅಥವಾ ಲೆಕ್ಕವನ್ನು ಸರಳ ಪದಗಳಲ್ಲಿ ಬರೆಯಿರಿ.</string>
+    <string name="try_this">ಉದಾಹರಣೆಗೆ:</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>6 ಅಡಿ ಎಷ್ಟು ಸೆಂ.ಮೀ</item>
+        <item>95 °F</item>
+        <item>80 ಮೇಲೆ 20% ರಿಯಾಯಿತಿ</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>ಸಂಜೆ 5 ಗಂಟೆ ನ್ಯೂಯಾರ್ಕ್</item>
+    </string-array>
+
+    <string name="unfinished">ಇನ್‌ಪುಟ್ ಅಪೂರ್ಣವಾಗಿದೆ</string>
+    <string name="unknown_word">ಅಪರಿಚಿತ ಪದ</string>
+    <string name="invalid_number">ಇದು ಸರಿಯಾದ ಸಂಖ್ಯೆ ಅಥವಾ ದಿನಾಂಕವಲ್ಲ</string>
+    <string name="missing_operator">ಇಲ್ಲಿ ಕೂಡುವ, ಕಳೆಯುವಂತಹ ಚಿಹ್ನೆ ಬೇಕು</string>
+    <string name="syntax">ಇದು ಇಲ್ಲಿ ಹೊಂದುವುದಿಲ್ಲ</string>
+    <string name="incompatible_units">ಈ ಅಳತೆಗಳು ಒಂದಕ್ಕೊಂದು ಹೊಂದುವುದಿಲ್ಲ</string>
+    <string name="too_complex">ಇನ್‌ಪುಟ್ ತುಂಬಾ ಉದ್ದವಾಗಿದೆ</string>
+    <string name="undefined">ವ್ಯಾಖ್ಯಾನಿಸಲಾಗಿಲ್ಲ</string>
+    <string name="out_of_domain">ಈ ಮೌಲ್ಯಕ್ಕೆ ಫಲಿತಾಂಶವಿಲ್ಲ</string>
+    <string name="too_large">ಸಂಖ್ಯೆ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ</string>
+    <string name="missing_rate">ಈ ಕರೆನ್ಸಿಗೆ ವಿನಿಮಯ ದರ ಇಲ್ಲ</string>
+    <string name="internal_failure">ಲೆಕ್ಕಾಚಾರ ವಿಫಲವಾಯಿತು</string>
+
+    <string name="settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="languages">ಭಾಷೆಗಳು</string>
+    <string name="languages_explained">ಕ್ರಮವು ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಯ್ಕೆಯಾಗುವ ಘಟಕಗಳ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುತ್ತದೆ.</string>
+    <string name="add_language">ಭಾಷೆ ಸೇರಿಸಿ</string>
+    <string name="search_language">ಹುಡುಕಿ</string>
+    <string name="no_such_language">ಅಂತಹ ಭಾಷೆ ಇಲ್ಲ</string>
+    <string name="remove_language">%1$s ತೆಗೆದುಹಾಕಿ</string>
+    <string name="move_up">ಮೇಲೆ ಸರಿಸಿ</string>
+    <string name="move_down">ಕೆಳಗೆ ಸರಿಸಿ</string>
+    <string name="exchange_rates">ವಿನಿಮಯ ದರಗಳು</string>
+    <string name="update_rates">ವಿನಿಮಯ ದರಗಳನ್ನು ನವೀಕರಿಸಿ</string>
+    <string name="rates_updated">ವಿನಿಮಯ ದರಗಳನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ</string>
+    <string name="rates_unchanged">ವಿನಿಮಯ ದರಗಳು ಬದಲಾಗಿಲ್ಲ</string>
+    <string name="rates_not_updated">ವಿನಿಮಯ ದರಗಳನ್ನು ನವೀಕರಿಸಲು ಆಗಲಿಲ್ಲ</string>
+    <string name="version">ಆವೃತ್ತಿ</string>
+
+    <string name="about">ಆ್ಯಪ್ ಬಗ್ಗೆ</string>
+    <string name="source_code">ಮೂಲ ಕೋಡ್</string>
+    <string name="privacy_policy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
+    <string name="licences">ಪರವಾನಗಿಗಳು</string>
+    <string name="data_and_libraries">ಡೇಟಾ ಮತ್ತು ಲೈಬ್ರರಿಗಳು</string>
+    <string name="places">ಸ್ಥಳಗಳು</string>
+    <string name="names_of_units">ಏಕಮಾನಗಳು ಮತ್ತು ದಿನಾಂಕಗಳ ಹೆಸರುಗಳು</string>
+    <string name="libraries">ಲೈಬ್ರರಿಗಳು</string>
+</resources>

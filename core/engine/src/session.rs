@@ -1,0 +1,273 @@
+//! State confined to one query. Only a successfully evaluated reading can
+//! contribute to the list of answers or to the next history entry.
+use super::*;
+use crate::preferences::{code, signed};
+use crate::render::Render;
+use std::collections::BTreeSet;
+use unitcast_catalog::{key, single_id};
+use unitcast_converter::{Expression, Preferences};
+use unitcast_evaluator::{Evaluation, Evaluator, Reason as Failure, factors};
+use unitcast_parser::{AmbiguousWord, Expr, Node, Parsed, Query, Reading, Target, UnitFactor};
+
+impl From<Failure> for Reason {
+    fn from(e: Failure) -> Self {
+        match e {
+            Failure::Undefined => Self::Undefined,
+            Failure::OutOfDomain => Self::OutOfDomain,
+            Failure::TooLarge => Self::TooLarge,
+            Failure::MissingRate => Self::MissingRate,
+        }
+    }
+}
+
+pub(crate) struct Session<'a> {
+    pub engine: &'a Engine,
+    pub q: &'a Query,
+    pub request: &'a Request,
+    pub parsed: &'a Parsed,
+    pub analysis: &'a unitcast_parser::Analysis<'a>,
+    pub eval: Evaluator<'a>,
+    pub source: Vec<&'a AmbiguousWord>,
+    pub target: Vec<&'a AmbiguousWord>,
+}
+
+pub(crate) fn target_units(t: &Target) -> Vec<&[UnitFactor]> {
+    match t {
+        Target::Unit(u) => vec![u],
+        Target::Units(us) => us.iter().map(Vec::as_slice).collect(),
+        _ => vec![],
+    }
+}
+
+pub(crate) fn written(tree: &Node) -> Vec<&[UnitFactor]> {
+    let mut units = vec![];
+    let mut stack = vec![(tree, false)];
+    while let Some((node, ready)) = stack.pop() {
+        if ready {
+            match &node.kind {
+                Expr::Quantity(_, u) | Expr::PerUnit(_, u) => units.push(u.as_slice()),
+                Expr::Convert(_, t, _) => units.extend(target_units(t)),
+                _ => {}
+            }
+        } else {
+            stack.push((node, true));
+            stack.extend(node.parts().into_iter().rev().map(|n| (n, false)));
+        }
+    }
+    units
+}
+
+fn in_target(tree: &Node, span: Span) -> bool {
+    let Expr::Convert(source, t, _) = &tree.kind else {
+        return false;
+    };
+    let overlaps = |a: Span, b: Span| a.start < b.end && b.start < a.end;
+    let belongs = |s: Span| !overlaps(s, source.span) && overlaps(s, span);
+    match t {
+        Target::Zone(z) | Target::Day(Some(z)) => z.source.is_some_and(belongs),
+        _ => target_units(t)
+            .into_iter()
+            .flatten()
+            .any(|f| belongs(f.span)),
+    }
+}
+
+impl Engine {
+    /// All timestamps, time-zone rules and stored preferences come from the
+    /// request. An engine can be shared between independent UI sessions.
+    pub fn answer(&self, text: &str, r: &Request) -> Response {
+        let span = Span {
+            start: 0,
+            end: text.encode_utf16().count(),
+        };
+        if span.end > 20_000 {
+            return Response::failure(Reason::TooComplex, span);
+        }
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.run(text, r)))
+            .unwrap_or_else(|_| Response::failure(Reason::Internal, span))
+    }
+
+    fn run(&self, text: &str, r: &Request) -> Response {
+        let stopped = || {
+            r.cancelled
+                .as_ref()
+                .is_some_and(|cancelled| cancelled.load(std::sync::atomic::Ordering::Relaxed))
+        };
+        let interrupted = || {
+            Response::failure(
+                Reason::TooComplex,
+                Span {
+                    start: 0,
+                    end: text.encode_utf16().count(),
+                },
+            )
+        };
+        if stopped() {
+            return interrupted();
+        }
+        let (q, mut prefs) = self.settings(text, r);
+        let parsed = self.parser.analyze(&q).and_then(|analysis| {
+            let parsed = analysis.read()?;
+            Ok((analysis, parsed))
+        });
+        if stopped() {
+            return interrupted();
+        }
+        self.versions(&q, &mut prefs);
+        let (analysis, parsed) = match parsed {
+            Ok(p) => p,
+            Err(e) => {
+                let mut response = Response::failure(e.reason.into(), e.span);
+                response.buttons = self.buttons(&q, &prefs, None, None, &response);
+                return response;
+            }
+        };
+        let here = self.parser.data.zones.name_of(&r.zone);
+        let eval = Evaluator::new(&self.catalog, &r.rates.values, here, r.zones.as_ref());
+        let mut parsed = parsed;
+        // When a unit is written twice around its number, the explicit
+        // spelling can already have resolved its generic suffix.
+        let used_spans = written(&parsed.tree)
+            .into_iter()
+            .flatten()
+            .map(|f| f.span)
+            .collect::<BTreeSet<_>>();
+        parsed.ambiguous_words.retain(|w| {
+            !matches!(&w.selected, Reading::Unit(u) if u.factors.iter().any(|(id,_)|self.catalog.unit(id).is_some_and(|u|u.arbitrary_zero))) || used_spans.contains(&w.span)
+        });
+        let (target, source) = parsed
+            .ambiguous_words
+            .iter()
+            .partition(|w| in_target(&parsed.tree, w.span));
+        let session = Session {
+            engine: self,
+            q: &q,
+            request: r,
+            parsed: &parsed,
+            analysis: &analysis,
+            eval,
+            source,
+            target,
+        };
+        let result = session.eval.evaluate(&parsed.tree);
+        if stopped() {
+            return interrupted();
+        }
+        let mut response = match &result {
+            Ok(value) => session.success(value, &prefs),
+            Err(e) => Response {
+                parsed: Some(session.line(&parsed.tree)),
+                menus: session.menus(None, &[]),
+                ..Response::failure(e.reason.into(), e.span)
+            },
+        };
+        if stopped() {
+            return interrupted();
+        }
+        response.buttons = self.buttons(
+            &q,
+            &prefs,
+            Some(&parsed.tree),
+            result.as_ref().ok(),
+            &response,
+        );
+        response
+    }
+}
+
+impl Session<'_> {
+    fn inputs(&self, many: bool) -> Vec<Expression> {
+        let tree = match &self.parsed.tree.kind {
+            Expr::Convert(source, _, _) if many => source,
+            _ => &self.parsed.tree,
+        };
+        written(tree)
+            .into_iter()
+            .filter(|u| {
+                u.iter()
+                    .all(|f| !f.open || self.q.choices.iter().any(|c| c.span == f.span))
+            })
+            .map(factors)
+            .collect()
+    }
+
+    fn used(&self, inputs: &[Expression], many: bool) -> Vec<String> {
+        let mut units = inputs.iter().map(|u| key(u)).collect::<Vec<_>>();
+        if !many && let Expr::Convert(_, Target::Units(us), _) = &self.parsed.tree.kind {
+            units.extend(
+                self.engine
+                    .unit_keys(&us.iter().map(|u| factors(u)).collect::<Vec<_>>()),
+            );
+        }
+        for w in &self.source {
+            if matches!(w.selected, Reading::Zone(_))
+                && !self
+                    .q
+                    .choices
+                    .iter()
+                    .any(|c| c.span == w.span && c.reading == w.selected)
+            {
+                continue;
+            }
+            units.extend(signed(&w.selected))
+        }
+        let mut seen = BTreeSet::new();
+        units.retain(|k| seen.insert(k.clone()));
+        units
+    }
+
+    fn success(&self, result: &Evaluation, prefs: &Preferences) -> Response {
+        let tree = &self.parsed.tree;
+        let targets = self.targets();
+        let many = targets.len() > 1;
+        let inputs = self.inputs(many);
+        let mut line = self.line(tree);
+        let names = self.variable_names(&targets);
+        for word in &names {
+            line = self.rename(&line, word);
+        }
+        let mut answers = if many {
+            self.alternatives(&targets, &inputs, prefs)
+        } else {
+            Render::new(self.engine, self.request, tree, &inputs)
+                .forms(result, &self.q.text, &self.eval, prefs)
+                .unwrap_or_default()
+        };
+        if answers.is_empty() {
+            return Response {
+                parsed: Some(line),
+                menus: self.menus(None, &[]),
+                ..Response::failure(Reason::OutOfDomain, tree.span)
+            };
+        }
+        for answer in answers.iter_mut().skip(1) {
+            answer.exact = None;
+            answer.copies.retain(|c| c.way != Way::Exact);
+        }
+        Response {
+            menus: self.menus(Some(&line), &names),
+            parsed: Some(line),
+            answers,
+            many_targets: many,
+            units: self.used(&inputs, many),
+            uses_rates: inputs.iter().flatten().any(|(id, _)| {
+                single_id(id)
+                    .and_then(|id| self.engine.catalog.unit(id))
+                    .is_some_and(|u| u.scale.currency.is_some())
+            }),
+            languages: self.parsed.languages.iter().cloned().collect(),
+            readings: self
+                .parsed
+                .ambiguous_words
+                .iter()
+                .map(|w| Pick {
+                    start: w.span.start,
+                    end: w.span.end,
+                    reading: code(&w.selected),
+                    default: true,
+                })
+                .collect(),
+            ..Response::default()
+        }
+    }
+}

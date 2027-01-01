@@ -1,0 +1,5 @@
+5 bloops into blips	5 bloops → blips
+1 blip + 5 bloops into blorps	1 blip + 5 bloops → blorps
+5 bloops into zorks	IncompatibleUnits: 5 bloops into zorks
+6 blips into 2 zorks	MissingOperator: 2
+5 bloops into	Incomplete: into

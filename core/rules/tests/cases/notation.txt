@@ -1,0 +1,13 @@
+2026 in roman	2026 → roman
+0.375 in fraction	0.375 → fraction
+0.375 fraction	0.375 → fraction
+MMXXVI in base 10	2026 → base 10
+MCMXCIV + 6	1994 + 6
+3 blips * XIV	3 blips × 14
+mmxxvi in base 10	UnknownWord: mmxxvi
+IIII in base 10	UnknownWord: IIII
+X in base 10	UnknownWord: X
+3 blips in roman	IncompatibleUnits: 3 blips in roman
+1 whirl in base 10	IncompatibleUnits: 1 whirl in base 10
+(2026 in skriba romano) / 2	(2026 → skriba romano) ÷ 2
+(0.375 in fraction) * 8	(0.375 → fraction) × 8

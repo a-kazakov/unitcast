@@ -1,0 +1,147 @@
+# Korean names that CLDR does not have. The header of ../common/units.txt explains the lines.
+# The usual meaning of words that are also the names of rarer units.
+*tonne|톤,t
+*metric-horsepower|마력
+&week:주,day:일,hour:시간,minute:분,second:초|joined
+celsius|°C|°C|섭씨,<섭씨,섭씨도
+fahrenheit|°F|°F|화씨,<화씨,화씨도
+rankine|란씨도|°R|
+reaumur|열씨도|°Ré|
+tonne|톤||미터톤,메트릭 톤
+imperial-gallon|영국식 갤런||gal Imp.,Imp. gal
+short-ton|미국 톤||톤,숏톤,tn
+long-ton|영국 톤||롱톤,톤
+carat|캐럿|ct|
+grain|그레인|gr|
+light-speed|광속|c|
+standard-gravity|중력가속도|G|지
+century|세기||
+therm|섬||
+metric-horsepower|마력|PS|!PS,마력
+horsepower|영국 마력|hp|hp,마력
+arcminute|각분|′|&분,분각
+arcsecond|각초|″|&초
+watt-hour|와트시|Wh|+와트시,+와트아워
+ampere-hour|암페어시|Ah|+암페어시
+newton-meter|뉴턴미터|N·m|
+kilowatt-hour|킬로와트시|kWh|
+kilowatt-hour-per-100-km|킬로와트시/100km|kWh/100km|kWh/100km,kWh/100 km
+liter-per-100-km|리터/100km|L/100km|L/100km,L/100 km
+person|명||사람,인,인분
+user|사용자||유저
+item|항목||
+piece|개||조각,장,병,마리
+token|토큰||
+decibel|데시벨|dB|
+US-cent|미국 센트|¢|센트
+EUR-cent|유로 센트||센트
+penny|페니||펜스
+kopeck|코페이카||
+paisa|파이사||
+turn|바퀴||
+beat|박||
+fortnight|포트나이트||
+decade|십년||
+millennium|천년기||
+angstrom|옹스트롬|Å|
+chain|체인||
+rod|로드||
+link|링크||
+league|리그||
+cubit|큐빗||
+hand|핸드||
+shaku|자||척
+span|뼘||
+sun|치||촌
+light-day|광일||
+light-hour|광시||
+light-minute|광분||
+light-second|광초||
+slug|슬러그||
+don|돈||
+kan|관||
+kin|근||
+hundredweight|헌드레드웨이트||cwt
+troy-pound|트로이 파운드||
+pennyweight|페니웨이트|dwt|
+imperial-pint|영국식 파인트||imp pt
+pyeong|평||
+tsubo|쓰보||
+tatami|다다미||
+atmosphere|기압|atm|
+torr|토르|Torr|
+gradian|그라드|gon|
+curie|퀴리|Ci|
+roentgen|뢴트겐|R|
+rem|렘|rem|
+rad|라드|rd|
+erg|에르그|erg|
+dyne|다인|dyn|
+ton-of-tnt|TNT톤|t TNT|
+ton-of-oil|석유환산톤|toe|
+ton-of-refrigeration|냉동톤|RT|RT
+diopter|디옵터|dpt|
++celsius|도
++fahrenheit|도
++meter|미터,메타
++kilometer|킬로,키로,키로미터
++centimeter|센티,센치,센치미터
++millimeter|미리,밀리
++foot|피트,풋
++inch|인치
++kilogram|킬로,키로,키로그램
++gram|그램,그람
++ounce|온스,온즈
++liter|리터,리타
++milliliter|미리,밀리
++megabyte|메가
++gigabyte|기가
++terabyte|테라
++cup|컵
++tablespoon|큰술,밥숟가락,스푼
++teaspoon|작은술
++month|달,개월
++year|년,해
++day|일,날,며칠
++week|주,주일
++hour|시간
++fluid-ounce|온스,플루이드 온스
++calorie|칼로리
++kilocalorie|칼로리
+>mile/gallon|=US mpg
+>day|하루
+>10000 meter^2|정보
+>kilometer/hour|=km/h,시속,킬로미터 매 시
+>mile/hour|=mph
+>meter/second|초속
+>/second|<초속,<초당
+>/minute|<분속,<분당
+>/hour|<시속,<시간당,<시급,<한 시간에,<한시간에
+>/pound|<파운드당
+>/meter|<미터당
+>/person|<인당,<한 명당,<명당
+>/piece|<개당,<한 개에
+>/day|<일급,<하루에,<일당,<하루
+>/week|<주급,<일주일에,<주당
+>/month|<월급,<한 달에,<한달에,<월,<월당,<매월,<매달
+>/year|<연봉,<일년에,<연간,<연,<연당,<매년
+=USD||달러,미국 달러,미 달러,불,미화,US달러
+=EUR||유로,유로화
+=JPY||엔,엔화,일본 엔,일본 돈
+=GBP||파운드,영국 파운드,파운드화
+=CNY||위안,위안화,중국 돈,인민폐
+=KRW||원,한국 원,원화,한국 돈,한국돈
+=TWD||대만 달러
+=THB||바트,밧
+=CHF||스위스프랑
+=PHP||페소
+=PEN||솔
+=RUB||루블
+=VND||동,베트남 돈
+=UZS||숨
+=KGS||솜
+=KWD||디나르
+=BTC||비트코인
++second|초로,몇 초
++minute|분으로,몇 분
++hour|시간으로,몇 시간

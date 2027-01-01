@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">fa</string>
+
+    <string name="query">عبارت</string>
+    <string name="query_hint">تبدیل یا محاسبه</string>
+    <string name="clear">پاک کردن</string>
+    <string name="more_options">سایر گزینه‌ها</string>
+    <string name="copy">کپی</string>
+    <string name="copied">کپی شد</string>
+    <string name="copy_ways">روش‌های کپی</string>
+    <string name="copy_number">فقط عدد</string>
+    <string name="copy_exact">مقدار دقیق</string>
+    <string name="copy_with_units">عدد با واحد</string>
+    <string name="copy_formatted">قالب‌بندی‌شده</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">10 رقم اعشار</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s رقم</item>
+        <item quantity="other">%1$s رقم</item>
+    </plurals>
+    <string name="exact_value">مقدار دقیق: %1$s</string>
+    <string name="approximately">تقریباً %1$s</string>
+    <string name="history">سابقه</string>
+    <string name="no_history">محاسبه‌های شما اینجا نمایش داده می‌شود</string>
+    <string name="back">بازگشت</string>
+    <string name="clear_history">پاک کردن</string>
+    <string name="history_cleared">سابقه پاک شد</string>
+    <string name="undo">واگرد</string>
+    <string name="use_again">استفادهٔ دوباره</string>
+    <string name="rates_of">نرخ‌ها\n%1$s</string>
+    <string name="unix_time">زمان یونیکس</string>
+
+    <string name="how_it_works">یک تبدیل یا محاسبه را با کلمات معمولی بنویسید.</string>
+    <string name="try_this">امتحان کنید:</string>
+    <string-array name="examples">
+        <item>۱۰۰ دلار</item>
+        <item>۶ فوت به سانت</item>
+        <item>۹۵ °F</item>
+        <item>۸۰ با ۲۰٪ تخفیف</item>
+        <item>۲۰ دلار + ۱۰ یورو</item>
+        <item>sqrt(۱۶)</item>
+        <item>۱۵:۰۰ دبی</item>
+    </string-array>
+
+    <string name="unfinished">عبارت کامل نیست</string>
+    <string name="unknown_word">کلمهٔ ناشناخته</string>
+    <string name="invalid_number">عدد یا تاریخ درستی نیست</string>
+    <string name="missing_operator">اینجا یک عملگر کم است</string>
+    <string name="syntax">این بخش با اینجا جور نیست</string>
+    <string name="incompatible_units">این واحدها با هم سازگار نیستند</string>
+    <string name="too_complex">عبارت بیش از حد طولانی است</string>
+    <string name="undefined">تعریف‌نشده</string>
+    <string name="out_of_domain">برای این مقدار نتیجه‌ای وجود ندارد</string>
+    <string name="too_large">عدد بیش از حد بزرگ است</string>
+    <string name="missing_rate">نرخ این ارز موجود نیست</string>
+    <string name="internal_failure">محاسبه انجام نشد</string>
+
+    <string name="settings">تنظیمات</string>
+    <string name="languages">زبان‌ها</string>
+    <string name="languages_explained">ترتیب بر واحدهای پیش‌فرض اثر می‌گذارد.</string>
+    <string name="add_language">افزودن زبان</string>
+    <string name="search_language">جستجو</string>
+    <string name="no_such_language">چنین زبانی پیدا نشد</string>
+    <string name="remove_language">حذف %1$s</string>
+    <string name="move_up">انتقال به بالا</string>
+    <string name="move_down">انتقال به پایین</string>
+    <string name="exchange_rates">نرخ ارز</string>
+    <string name="update_rates">به‌روزرسانی نرخ ارز</string>
+    <string name="rates_updated">نرخ ارز به‌روزرسانی شد</string>
+    <string name="rates_unchanged">نرخ ارز تغییری نکرده است</string>
+    <string name="rates_not_updated">نرخ ارز به‌روزرسانی نشد</string>
+    <string name="version">نسخه</string>
+
+    <string name="about">درباره برنامه</string>
+    <string name="source_code">کد منبع</string>
+    <string name="privacy_policy">خط‌مشی رازداری</string>
+    <string name="licences">مجوزها</string>
+    <string name="data_and_libraries">داده‌ها و کتابخانه‌ها</string>
+    <string name="places">مکان‌ها</string>
+    <string name="names_of_units">نام واحدها و تاریخ‌ها</string>
+    <string name="libraries">کتابخانه‌ها</string>
+</resources>

@@ -10,44 +10,69 @@ Read before you change anything:
 
 ## Commands
 
+Start in the repository root. See [README.md](README.md) for Android prerequisites.
+The Rust workspace uses stable Rust and the lockfile under `core/`.
+
 ```bash
-export ANDROID_HOME=$HOME/android-sdk
+# Core, including the architecture and corpus tests
+rustup component add clippy rustfmt
+cargo install --locked cargo-deny  # once
+(cd core && cargo test --locked --workspace --no-fail-fast)
+(cd core && cargo fmt --all -- --check && cargo clippy --locked --workspace --all-targets -- -D warnings)
+(cd core && cargo deny --locked check)
+(cd core && UNITCAST_SEED=61 UNITCAST_FUZZ=100000 cargo test --locked -p unitcast --test fuzz)
 
-# Everything the ci job runs
-./gradlew --continue detekt lint test :app:verifyRoborazziDebug :app:assembleDebug :app:assembleRelease
+# Non-Android targets
+rustup target add aarch64-apple-ios wasm32-unknown-unknown
+(cd core && cargo check --locked -p unitcast-bindings --target aarch64-apple-ios)
+(cd core && cargo build --locked -p unitcast --target wasm32-unknown-unknown)
 
-./gradlew detekt --auto-correct        # format
-./gradlew :architecture-tests:test     # module and parser boundaries
-./gradlew -q :cli:run --args="'8 oz in liters'"  # try a query; options --at, --zone, --count, --refresh
-node --test .github/tests/codex-review.test.mjs   # the review status workflow, needs jq
-./gradlew :app:recordRoborazziDebug    # rewrite the reference screenshots, then look at each one
+# After changing the native API, regenerate and commit the Kotlin files
+android/tools/generate-bindings.sh
+(cd android && ./gradlew --continue detekt lint :app:assembleDebug :app:assembleRelease)
+(cd android && ./gradlew :app:testDebugUnitTest :app:verifyRoborazziDebug)  # fake calculator
+(cd android && ./gradlew :bindings:test :rates:test :architecture-tests:test)
+(cd android && ./gradlew :app:connectedDebugAndroidTest)  # running emulator
+(cd android && ./gradlew :app:recordRoborazziDebug)  # inspect each changed image
+
+# All test suites together on Linux, including workflow tests (Node.js and jq)
+tools/test-all.sh
+UNITCAST_DEVICE_TESTS=1 tools/test-all.sh  # include the connected device
 ```
 
-There is no emulator here: UI tests run on the JVM with Robolectric.
+The screen suite reads prepared answers without loading Rust. `:bindings:test` checks all of them
+against the host engine. Edit requests in `android/bindings/src/test/resources/screen-queries.jsonl`.
+Run `(cd android && ./gradlew :bindings:test -PupdateSamples)` to regenerate `answers.json` after a
+deliberate change, then inspect the diff and rerun the screen suite.
 
 ## Modules
 
+The table lists allowed dependencies within the repository. Paths in the first column are relative
+to `core/` for Rust and Gradle project names under `android/` for Kotlin.
+
 | Module | Holds | May depend on |
 |---|---|---|
-| `:parser:core` | tokenizer, grammar, reading search, tree, contracts | nothing |
-| `:parser:rules` | one package for each context-dependent word, and their list | `:parser:core` |
-| `:units` | units, currencies, dimensions, exact factors | `:parser:core` |
-| `:language` | the words, forms, number and date patterns of all languages, one folder of data for each | `:parser:core`, `:units` |
-| `:evaluator` | operation tree to value, unit, source, target | `:parser:core`, `:units` |
-| `:converter` | which units to show the value in | `:evaluator`, `:parser:core`, `:units` |
-| `:rates` | daily exchange rates, cache, bundled snapshot | `:units` |
-| `:engine` | the one entry point: text in, parsed line and answers out; wires parser, evaluator and converter | all above but `:rates` |
-| `:app` | UI; gives the engine the clock, the zone and the rates | all of them but `:cli` and `:corpus` |
-| `:cli` | tries a query on the command line, not shipped | `:engine`, `:language`, `:parser:core`, `:rates`, `:units` |
-| `:corpus` | tests only: real queries with their expected meaning, value and answers | all of them but `:app` and `:cli` |
+| `number` | Fractions, complex numbers, functions, exact forms and decimal rounding | None |
+| `history` | Stored entries, reading choices and decaying scores | None |
+| `parser` | Tokens, grammar, rule contracts, reading search, tree and parsed line | `number` |
+| `rules` | Independent modules for context-dependent words and their registry | `parser`, `number` |
+| `catalog` | Units, exact scales, language tables, places and zone resolver | `parser`, `number` |
+| `evaluator` | Operations on quantities, dates and moments | `catalog`, `parser`, `number` |
+| `converter` | Candidate units, ranking and combined answers | `catalog`, `parser`, `number` |
+| `engine` (crate `unitcast`) | Public API, rate validation, readings, buttons, answers, copy texts and history projection | All seven above |
+| `bindings` | UniFFI records, callbacks and entry points | `engine` |
+| `replay` | Host command for streams of JSON requests | `engine` |
+| `architecture` | Source and dependency tests | `catalog` in tests |
+| `:bindings` | Generated Kotlin API and host library tests | None |
+| `:rates` | Downloads, dated cache and bundled snapshot | `:bindings` |
+| `:app` | Compose UI, device context, settings and persistence | `:bindings`, `:rates` |
+| `:architecture-tests` | Gradle dependency tests | None |
 
-`:architecture-tests` enforces the table; the policy is `modulePolicies` in `ModuleGraph.kt`. A new
-module or edge needs an entry there. Do not weaken an architecture test to make a change pass.
-
-Comments, names and tests in the parser modules use invented units, because a real unit name fails the build.
-The forbidden words come from the data: each data module (`:units`, `:language`) implements `Vocabulary` of
-`:parser:core`, derived from its own tables, and the architecture tests find it by type. A data module with
-content but no vocabulary fails the build.
+`module_policies` in `core/architecture/tests/support/mod.rs` and `modulePolicies` in
+`android/architecture-tests` enforce the table. Register and justify new dependencies.
+Preserve the deliberate violations that prove each check works. Parser and rule tests use invented
+units, even in comments and fixtures. The architecture tests derive the forbidden vocabulary from
+the catalog tables. See [core/TESTS.md](core/TESTS.md) for the test map.
 
 ## Workflow
 
@@ -56,7 +81,7 @@ content but no vocabulary fails the build.
 - `codex-review` is published by the workflow on `main` when the reviewer starts it after a review. A new
   commit has no status until then, so it cannot be merged.
 - Never post a `CODEX-VERDICT` for your own change.
-- To release, change `versionName` and raise `versionCode` in `version.properties`.
+- To release, change `versionName` and raise `versionCode` in `android/version.properties`.
 - Never commit a key. The repository is public.
 - Skills live in `.claude/skills`; `.agents/skills` links to them. Record every change to them in
   `.claude/skills/SOURCES.md`.

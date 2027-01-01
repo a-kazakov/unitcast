@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">lt</string>
+
+    <string name="query">Užklausa</string>
+    <string name="query_hint">Konvertuokite arba skaičiuokite</string>
+    <string name="clear">Išvalyti</string>
+    <string name="more_options">Daugiau parinkčių</string>
+    <string name="copy">Kopijuoti</string>
+    <string name="copied">Nukopijuota</string>
+    <string name="copy_ways">Kopijavimo būdai</string>
+    <string name="copy_number">Tik skaičius</string>
+    <string name="copy_exact">Tiksli reikšmė</string>
+    <string name="copy_with_units">Skaičius su vienetais</string>
+    <string name="copy_formatted">Suformatuota</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">10 skaitmenų po kablelio</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s skaitmuo</item>
+        <item quantity="few">%1$s skaitmenys</item>
+        <item quantity="many">%1$s skaitmens</item>
+        <item quantity="other">%1$s skaitmenų</item>
+    </plurals>
+    <string name="exact_value">Tiksli reikšmė: %1$s</string>
+    <string name="approximately">Apytiksliai %1$s</string>
+    <string name="history">Istorija</string>
+    <string name="no_history">Čia bus rodomos jūsų užklausos</string>
+    <string name="back">Atgal</string>
+    <string name="clear_history">Išvalyti</string>
+    <string name="history_cleared">Istorija išvalyta</string>
+    <string name="undo">Anuliuoti</string>
+    <string name="use_again">Naudoti dar kartą</string>
+    <string name="rates_of">Kursų data:\n%1$s</string>
+    <string name="unix_time">„Unix“ laikas</string>
+
+    <string name="how_it_works">Įveskite konvertavimą arba skaičiavimą paprastais žodžiais.</string>
+    <string name="try_this">Pavyzdžiui:</string>
+    <string-array name="examples">
+        <item>100 $</item>
+        <item>6 pėdos į cm</item>
+        <item>95 °F</item>
+        <item>20 % nuolaida nuo 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Londonas</item>
+    </string-array>
+
+    <string name="unfinished">Užklausa nebaigta</string>
+    <string name="unknown_word">Nežinomas žodis</string>
+    <string name="invalid_number">Neteisingas skaičius arba data</string>
+    <string name="missing_operator">Čia trūksta veiksmo ženklo</string>
+    <string name="syntax">Tai čia netinka</string>
+    <string name="incompatible_units">Šie vienetai nedera tarpusavyje</string>
+    <string name="too_complex">Užklausa per ilga</string>
+    <string name="undefined">Neapibrėžta</string>
+    <string name="out_of_domain">Šiai reikšmei rezultato nėra</string>
+    <string name="too_large">Skaičius per didelis</string>
+    <string name="missing_rate">Šios valiutos kurso nėra</string>
+    <string name="internal_failure">Apskaičiuoti nepavyko</string>
+
+    <string name="settings">Nustatymai</string>
+    <string name="languages">Kalbos</string>
+    <string name="languages_explained">Tvarka turi įtakos numatytiesiems vienetams.</string>
+    <string name="add_language">Pridėti kalbą</string>
+    <string name="search_language">Ieškoti</string>
+    <string name="no_such_language">Tokios kalbos nėra</string>
+    <string name="remove_language">Pašalinti: %1$s</string>
+    <string name="move_up">Perkelti aukštyn</string>
+    <string name="move_down">Perkelti žemyn</string>
+    <string name="exchange_rates">Valiutų kursai</string>
+    <string name="update_rates">Atnaujinti valiutų kursus</string>
+    <string name="rates_updated">Valiutų kursai atnaujinti</string>
+    <string name="rates_unchanged">Valiutų kursai nepasikeitė</string>
+    <string name="rates_not_updated">Nepavyko atnaujinti valiutų kursų</string>
+    <string name="version">Versija</string>
+
+    <string name="about">Apie programą</string>
+    <string name="source_code">Šaltinio kodas</string>
+    <string name="privacy_policy">Privatumo politika</string>
+    <string name="licences">Licencijos</string>
+    <string name="data_and_libraries">Duomenys ir bibliotekos</string>
+    <string name="places">Vietos</string>
+    <string name="names_of_units">Vienetų ir datų pavadinimai</string>
+    <string name="libraries">Bibliotekos</string>
+</resources>

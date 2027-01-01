@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ml</string>
+
+    <string name="query">ഇൻപുട്ട്</string>
+    <string name="query_hint">മാറ്റുക അല്ലെങ്കിൽ കണക്കുകൂട്ടുക</string>
+    <string name="clear">മായ്ക്കുക</string>
+    <string name="more_options">കൂടുതൽ‍ ഓപ്‌ഷനുകള്‍</string>
+    <string name="copy">പകർത്തുക</string>
+    <string name="copied">പകർത്തി</string>
+    <string name="copy_ways">പകർത്താനുള്ള രീതികൾ</string>
+    <string name="copy_number">സംഖ്യ മാത്രം</string>
+    <string name="copy_exact">കൃത്യമായ മൂല്യം</string>
+    <string name="copy_with_units">യൂണിറ്റോടുകൂടിയ സംഖ്യ</string>
+    <string name="copy_formatted">ഫോർമാറ്റ് ചെയ്തത്</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">10 ദശാംശ സ്ഥാനങ്ങൾ</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s അക്കം</item>
+        <item quantity="other">%1$s അക്കങ്ങൾ</item>
+    </plurals>
+    <string name="exact_value">കൃത്യമായ മൂല്യം: %1$s</string>
+    <string name="approximately">ഏകദേശം %1$s</string>
+    <string name="history">ചരിത്രം</string>
+    <string name="no_history">നിങ്ങളുടെ കണക്കുകൾ ഇവിടെ കാണാം</string>
+    <string name="back">മടങ്ങുക</string>
+    <string name="clear_history">മായ്ക്കുക</string>
+    <string name="history_cleared">ചരിത്രം മായ്ച്ചു</string>
+    <string name="undo">പഴയപടിയാക്കുക</string>
+    <string name="use_again">വീണ്ടും ഉപയോഗിക്കുക</string>
+    <string name="rates_of">നിരക്കുകൾ\n%1$s</string>
+    <string name="unix_time">യുണിക്സ് സമയം</string>
+
+    <string name="how_it_works">മാറ്റേണ്ട അളവോ കണക്കോ ലളിതമായ വാക്കുകളിൽ എഴുതുക.</string>
+    <string name="try_this">ഉദാഹരണത്തിന്:</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>6 അടി എത്ര സെ.മീ</item>
+        <item>95 °F</item>
+        <item>80ന് 20% കിഴിവ്</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>വൈകിട്ട് 5 മണി ദുബായ്</item>
+    </string-array>
+
+    <string name="unfinished">ഇൻപുട്ട് പൂർണ്ണമല്ല</string>
+    <string name="unknown_word">അറിയാത്ത വാക്ക്</string>
+    <string name="invalid_number">ഇത് ശരിയായ സംഖ്യയോ തീയതിയോ അല്ല</string>
+    <string name="missing_operator">ഇവിടെ കൂട്ടൽ, കിഴിക്കൽ പോലുള്ള ഒരു ചിഹ്നം വേണം</string>
+    <string name="syntax">ഇത് ഇവിടെ ചേരുന്നില്ല</string>
+    <string name="incompatible_units">ഈ അളവുകൾ തമ്മിൽ ചേരില്ല</string>
+    <string name="too_complex">ഇൻപുട്ടിന് നീളം കൂടുതലാണ്</string>
+    <string name="undefined">നിർവചിച്ചിട്ടില്ല</string>
+    <string name="out_of_domain">ഈ മൂല്യത്തിന് ഫലമില്ല</string>
+    <string name="too_large">സംഖ്യ വളരെ വലുതാണ്</string>
+    <string name="missing_rate">ഈ കറൻസിക്ക് വിനിമയ നിരക്ക് ലഭ്യമല്ല</string>
+    <string name="internal_failure">കണക്കാക്കാനായില്ല</string>
+
+    <string name="settings">ക്രമീകരണം</string>
+    <string name="languages">ഭാഷകൾ</string>
+    <string name="languages_explained">ക്രമം സ്ഥിരസ്ഥിതിയായി തിരഞ്ഞെടുക്കുന്ന യൂണിറ്റുകളെ ബാധിക്കുന്നു.</string>
+    <string name="add_language">ഭാഷ ചേർക്കുക</string>
+    <string name="search_language">തിരയുക</string>
+    <string name="no_such_language">അങ്ങനെയൊരു ഭാഷയില്ല</string>
+    <string name="remove_language">%1$s നീക്കം ചെയ്യുക</string>
+    <string name="move_up">മുകളിലേക്ക് നീക്കുക</string>
+    <string name="move_down">താഴേക്ക് നീക്കുക</string>
+    <string name="exchange_rates">വിനിമയ നിരക്കുകൾ</string>
+    <string name="update_rates">വിനിമയ നിരക്കുകൾ പുതുക്കുക</string>
+    <string name="rates_updated">വിനിമയ നിരക്കുകൾ പുതുക്കി</string>
+    <string name="rates_unchanged">വിനിമയ നിരക്കുകൾ മാറിയിട്ടില്ല</string>
+    <string name="rates_not_updated">വിനിമയ നിരക്കുകൾ പുതുക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="version">പതിപ്പ്</string>
+
+    <string name="about">ആപ്പിനെക്കുറിച്ച്</string>
+    <string name="source_code">സോഴ്സ് കോഡ്</string>
+    <string name="privacy_policy">സ്വകാര്യതാ നയം</string>
+    <string name="licences">ലൈസൻസുകൾ</string>
+    <string name="data_and_libraries">ഡാറ്റയും ലൈബ്രറികളും</string>
+    <string name="places">സ്ഥലങ്ങൾ</string>
+    <string name="names_of_units">യൂണിറ്റുകളുടെയും തീയതികളുടെയും പേരുകൾ</string>
+    <string name="libraries">ലൈബ്രറികൾ</string>
+</resources>

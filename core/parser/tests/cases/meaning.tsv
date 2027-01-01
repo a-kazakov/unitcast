@@ -1,0 +1,23 @@
+Same	1/2	0.5
+Same	1 - 0.5	.50
+Same	5 blips / 2 * 3	5 blips * 1.5
+Same	(5 blips)	¤5
+Same	3 zorks * (2 zorks * 4)	3 zorks * 2 zorks * 4
+Same	5 blip*zork	5 zork*blip
+Same	5/zork	5 / (1 zork)
+Same	(5 blips + 1 blip)/zork	((5 blips) + 1 blip)/zork
+Same	-(5 blips + 1 blip)/zork	-((5 blips + 1 blip)/zork)
+Same	5 blips/zork → blip/zork	5 blip*zork^-1 → blip*zork^-1
+Different	5 blips	5 zorks
+Different	5 blips + 3 blips	3 blips + 5 blips
+Different	5 blips * 3 zorks	5 blips / 3 zorks
+Different	5 blips → blips	5 blips
+Different	(5 blips + 1 blip)/zork	(5 blips + 1 blip)/blip
+Different	-(5 blips + 1 blip)	5 blips + 1 blip
+Different	pi	3.14
+Different	3!	6
+Different	root(4)	log2(4)
+Different	-(5!)	(-5)!
+Different	1/0	2/0
+Different	5!!	(5!)!
+Different	5!!	5!

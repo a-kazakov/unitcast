@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: gradle
-    directory: /
+    directory: /android
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -17,11 +17,15 @@ updates:
           - "androidx.*"
       test-libraries:
         patterns:
-          - "com.tngtech.archunit*"
           - "io.github.takahirom.roborazzi*"
           - "junit*"
           - "org.junit*"
           - "org.robolectric*"
+
+  - package-ecosystem: cargo
+    directory: /core
+    schedule:
+      interval: weekly
 
   - package-ecosystem: github-actions
     directory: /

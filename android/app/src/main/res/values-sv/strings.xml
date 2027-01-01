@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">sv</string>
+
+    <string name="query">Inmatning</string>
+    <string name="query_hint">Omvandla eller räkna</string>
+    <string name="clear">Rensa</string>
+    <string name="more_options">Fler alternativ</string>
+    <string name="copy">Kopiera</string>
+    <string name="copied">Kopierat</string>
+    <string name="copy_ways">Sätt att kopiera</string>
+    <string name="copy_number">Bara talet</string>
+    <string name="copy_exact">Exakt värde</string>
+    <string name="copy_with_units">Tal med enheter</string>
+    <string name="copy_formatted">Formaterat</string>
+    <string name="copy_iso_utc">ISO 8601 i UTC</string>
+    <string name="copy_decimals">10 decimaler</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s siffra</item>
+        <item quantity="other">%1$s siffror</item>
+    </plurals>
+    <string name="exact_value">Exakt värde: %1$s</string>
+    <string name="approximately">Ungefär %1$s</string>
+    <string name="history">Historik</string>
+    <string name="no_history">Här visas det du har räknat ut</string>
+    <string name="back">Tillbaka</string>
+    <string name="clear_history">Rensa</string>
+    <string name="history_cleared">Historiken har rensats</string>
+    <string name="undo">Ångra</string>
+    <string name="use_again">Använd igen</string>
+    <string name="rates_of">Kurser från\n%1$s</string>
+    <string name="unix_time">Unixtid</string>
+
+    <string name="how_it_works">Skriv en omvandling eller en beräkning med vanliga ord.</string>
+    <string name="try_this">Prova till exempel:</string>
+    <string-array name="examples">
+        <item>100 €</item>
+        <item>6 fot i cm</item>
+        <item>95 °F</item>
+        <item>20% rabatt på 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 New York</item>
+    </string-array>
+
+    <string name="unfinished">Inmatningen är inte klar</string>
+    <string name="unknown_word">Okänt ord</string>
+    <string name="invalid_number">Inget giltigt tal eller datum</string>
+    <string name="missing_operator">Här saknas ett räknetecken</string>
+    <string name="syntax">Det här passar inte här</string>
+    <string name="incompatible_units">De här enheterna går inte ihop</string>
+    <string name="too_complex">Inmatningen är för lång</string>
+    <string name="undefined">Odefinierat</string>
+    <string name="out_of_domain">Det finns inget resultat för det här värdet</string>
+    <string name="too_large">Talet är för stort</string>
+    <string name="missing_rate">Det finns ingen växelkurs för den här valutan</string>
+    <string name="internal_failure">Beräkningen misslyckades</string>
+
+    <string name="settings">Inställningar</string>
+    <string name="languages">Språk</string>
+    <string name="languages_explained">Ordningen påverkar vilka enheter som väljs som standard.</string>
+    <string name="add_language">Lägg till språk</string>
+    <string name="search_language">Sök</string>
+    <string name="no_such_language">Inget sådant språk</string>
+    <string name="remove_language">Ta bort %1$s</string>
+    <string name="move_up">Flytta upp</string>
+    <string name="move_down">Flytta ned</string>
+    <string name="exchange_rates">Växelkurser</string>
+    <string name="update_rates">Uppdatera växelkurserna</string>
+    <string name="rates_updated">Växelkurserna har uppdaterats</string>
+    <string name="rates_unchanged">Växelkurserna har inte ändrats</string>
+    <string name="rates_not_updated">Det gick inte att uppdatera växelkurserna</string>
+    <string name="version">Version</string>
+
+    <string name="about">Om appen</string>
+    <string name="source_code">Källkod</string>
+    <string name="privacy_policy">Integritetspolicy</string>
+    <string name="licences">Licenser</string>
+    <string name="data_and_libraries">Data och bibliotek</string>
+    <string name="places">Platser</string>
+    <string name="names_of_units">Namn på enheter och datum</string>
+    <string name="libraries">Bibliotek</string>
+</resources>

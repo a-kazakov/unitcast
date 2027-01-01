@@ -1,0 +1,57 @@
+miles | km
+pounds | kg
+usd | eur
+hours | minutes
+gallons | liters
+GB | MB
+kWh | kcal
+square feet | square meters
+bar | atmospheres
+mAh | coulombs
+degrees | radians
+
+6 {A} at 2 {B}/{A} | (6 {A}) * (2 {B}/{A})
+6 {A} at 2 {B} per {A} | (6 {A}) * (2 {B}/{A})
+6 {A} at 2 {B} per {a} | (6 {A}) * (2 {B}/{a})
+6 {A} at 2 {A}/{B} | (6 {A}) / (2 {A}/{B})
+6 {A} at 2 {B} per 3 {A} | (6 {A}) * ((2 {B}) / (3 {A}))
+6 {A} at 2 {A} / 3 {B} | (6 {A}) / ((2 {A}) / (3 {B}))
+6 {A} for 2 {B} / 3 {A} | (6 {A}) * ((2 {B}) / (3 {A}))
+6 {A}/{B} at 2 {A} / 3 {B} | (6 {A}/{B}) / ((2 {A}) / (3 {B}))
+6 {A} at 2 {B}/person per 3 {A} | (6 {A}) * ((2 {B}/person) / (3 {A}))
+6 {A} for 2 {B}/person per 3 {A} | (6 {A}) * ((2 {B}/person) / (3 {A}))
+6 {A}/person at 2 {A}/person per 3 {B} | (6 {A}/person) / ((2 {A}/person) / (3 {B}))
+6 {A}/{B} at 2 {A} / 3 {b} | (6 {A}/{B}) / ((2 {A}) / (3 {b}))
+6 {A}/person at 2 {B}/{A} for 3 people | ((6 {A}/person) * (2 {B}/{A})) * (3 people)
+6 {A}/person at 2 {A}/{B} for 3 people | ((6 {A}/person) / (2 {A}/{B})) * (3 people)
+6 {A}/{a} at 2 {B}/{A} for 3 {a} / 2 people | ((6 {A}/{a}) * (2 {B}/{A})) * (3 {a}) / (2 people)
+6 {A}/{B} at 2 {b}/{A} for 3 {B} | (6 {A}/{B}) * (2 {b}/{A}) * (3 {B})
+6 {A}/{B} at 2 {A}/{b} for 3 {B} | (6 {A}/{B}) / (2 {A}/{b}) * (3 {B})
+6 {A}/{a} at 2 {B}/{A} for 3 {a} | ((6 {A}/{a}) * (2 {B}/{A})) * (3 {a})
+6 {A} at 2 {B}/{A} / 2 in {b} | ((6 {A}) * (2 {B}/{A})) / 2 to {b}
+6 {A} at 2 {B} | (6 {A}) * (2 {B}/{A})
+6 {A} + 2 {a} at 2 {B}/{A} | (6 {A} + 2 {a}) * (2 {B}/{A})
+6 {A} for 2 {B} | (6 {A}) / (2 {B})
+2 {A}/{B} for 3 {B} | (2 {A}/{B}) * (3 {B})
+2 {A}/{B} for 3 {b} | (2 {A}/{B}) * (3 {b})
+3 {B} for 2 {A}/{B} | (3 {B}) * (2 {A}/{B})
+6 {A} in 2 {B} | (6 {A}) / (2 {B})
+6 {A} over 2 {B} | (6 {A}) / (2 {B})
+3 {B} over 2 {A}/{B} | (3 {B}) * (2 {A}/{B})
+6 {A} per 2 {B} | (6 {A}) / (2 {B})
+2 {A} per {B} * 3 {B} | (2 {A}/{B}) * (3 {B})
+2 {A}/{B} in {a} | (2 {A}/{B}) in {a}/{B}
+2 {A}/{B} in {a}/{b} | (2 {A}/{B}) in {a}/{b}
+2 {A}/{B} {a}/{b} | (2 {A}/{B}) in {a}/{b}
+6 {A} {a} | (6 {A}) in {a}
+{A} {a} | (1 {A}) in {a}
+{A} in {a} | (1 {A}) in {a}
+{a} in 6 {A} | (6 {A}) in {a}
+{a} per {A} | (1 {A}) in {a}
+{a}/{A} | (1 {A}) in {a}
+20% off 5 {A} | (5 {A}) * 0.8
+20% of 5 {A} | (5 {A}) * 0.2
+5 {A} + 20% | (5 {A}) * 1.2
+half of 5 {A} | (5 {A}) / 2
+half a million {A} | (500000 {A})
+two and a half {A} | (2.5 {A})

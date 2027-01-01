@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">sl</string>
+
+    <string name="query">Vnos</string>
+    <string name="query_hint">Pretvorite ali izračunajte</string>
+    <string name="clear">Počisti</string>
+    <string name="more_options">Več možnosti</string>
+    <string name="copy">Kopiraj</string>
+    <string name="copied">Kopirano</string>
+    <string name="copy_ways">Načini kopiranja</string>
+    <string name="copy_number">Samo število</string>
+    <string name="copy_exact">Točna vrednost</string>
+    <string name="copy_with_units">Število z enotami</string>
+    <string name="copy_formatted">Oblikovano</string>
+    <string name="copy_iso_utc">ISO 8601 v UTC</string>
+    <string name="copy_decimals">10 decimalnih mest</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s števka</item>
+        <item quantity="two">%1$s števki</item>
+        <item quantity="few">%1$s števke</item>
+        <item quantity="other">%1$s števk</item>
+    </plurals>
+    <string name="exact_value">Točna vrednost: %1$s</string>
+    <string name="approximately">Približno %1$s</string>
+    <string name="history">Zgodovina</string>
+    <string name="no_history">Tu bodo prikazani vaši vnosi</string>
+    <string name="back">Nazaj</string>
+    <string name="clear_history">Počisti</string>
+    <string name="history_cleared">Zgodovina je izbrisana</string>
+    <string name="undo">Razveljavi</string>
+    <string name="use_again">Uporabi znova</string>
+    <string name="rates_of">Tečaji z dne\n%1$s</string>
+    <string name="unix_time">Čas Unix</string>
+
+    <string name="how_it_works">Pretvorbo ali izračun vnesite z običajnimi besedami.</string>
+    <string name="try_this">Na primer:</string>
+    <string-array name="examples">
+        <item>100 $</item>
+        <item>6 čevljev v cm</item>
+        <item>95 °F</item>
+        <item>20 % popusta na 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 London</item>
+    </string-array>
+
+    <string name="unfinished">Vnos ni dokončan</string>
+    <string name="unknown_word">Neznana beseda</string>
+    <string name="invalid_number">To ni veljavno število ali datum</string>
+    <string name="missing_operator">Tu manjka računski znak</string>
+    <string name="syntax">To ne spada sem</string>
+    <string name="incompatible_units">Te enote ne gredo skupaj</string>
+    <string name="too_complex">Vnos je predolg</string>
+    <string name="undefined">Nedoločeno</string>
+    <string name="out_of_domain">Za to vrednost ni rezultata</string>
+    <string name="too_large">Število je preveliko</string>
+    <string name="missing_rate">Za to valuto ni menjalnega tečaja</string>
+    <string name="internal_failure">Izračun ni uspel</string>
+
+    <string name="settings">Nastavitve</string>
+    <string name="languages">Jeziki</string>
+    <string name="languages_explained">Vrstni red vpliva na to, katere enote so privzeto izbrane.</string>
+    <string name="add_language">Dodaj jezik</string>
+    <string name="search_language">Išči</string>
+    <string name="no_such_language">Tega jezika ni</string>
+    <string name="remove_language">Odstrani: %1$s</string>
+    <string name="move_up">Premakni gor</string>
+    <string name="move_down">Premakni dol</string>
+    <string name="exchange_rates">Menjalni tečaji</string>
+    <string name="update_rates">Posodobi menjalne tečaje</string>
+    <string name="rates_updated">Menjalni tečaji so posodobljeni</string>
+    <string name="rates_unchanged">Menjalni tečaji se niso spremenili</string>
+    <string name="rates_not_updated">Menjalnih tečajev ni bilo mogoče posodobiti</string>
+    <string name="version">Različica</string>
+
+    <string name="about">O aplikaciji</string>
+    <string name="source_code">Izvorna koda</string>
+    <string name="privacy_policy">Pravilnik o zasebnosti</string>
+    <string name="licences">Licence</string>
+    <string name="data_and_libraries">Podatki in knjižnice</string>
+    <string name="places">Kraji</string>
+    <string name="names_of_units">Imena enot in datumov</string>
+    <string name="libraries">Knjižnice</string>
+</resources>

@@ -1,10 +1,10 @@
 # How unitcast ranks: one score
 
-Every choice (what a word means, its menu, several readings of a target, the units of the answers, the buttons) is a list of candidates, sorted by
+Word meanings, languages, places, answer units and buttons share one preference score.
 
-**score = (start + uses) × hints**, with **start = 3 / (1 + place)**: 3, 1.5, 1, 0.75, 0.6 … and 0 without a place.
+**score = (start + uses) × hints**, with **start = 3 / (1 + place)**.
 
-*Start* is what people usually mean, as if this user had done it a little already; *uses* is what this user does; *hints* is what this query says. Nothing else ranks. The code is `Score` in `:parser:core`. It names no unit, currency, language or dimension: what is special stands in the data files, and whatever needs a name is a special case.
+Table order supplies the starting weights 3, 1.5, 1, 0.75, 0.6 … and 0 without a place. `score` in `core/parser/src/data.rs` adds recent uses. Each hint multiplies this sum. The parser weighs the resulting preferences alongside grammatical evidence when it compares complete readings.
 
 ## 1. Inputs
 
@@ -17,9 +17,11 @@ Every choice (what a word means, its menu, several readings of a target, the uni
 | languages | the list of the user, in order | the default of the app |
 | the query | its text, picked meanings, the meanings that it had in the history | |
 
-**Decay:** a use is worth 1 and halves every 7 days. "Today" is the day of the last counted use of anything, so a pause changes nothing. One use a day for a week gives 5.3. The query on the screen does not count for itself.
+**Decay.** Each use adds 1. Each stored item has its own score and timestamp. After an elapsed time of `t` milliseconds its weight is `score × 2^(-t / 604800000)`, including time when the app is closed. A clock moved backwards gives an age of zero. Seven uses a day apart give about 5.3 just after the seventh use and about 2.65 a week later.
 
-**Local first:** a local candidate takes the place of the first one in its list that measures the same; that one and those behind it move down by one. So `$` in Singapore is SGD, but `5 pounds` in Britain stays a weight.
+For ranking, `core/engine/src/preferences.rs` rounds the supplied time down to the start of the UTC hour. For an edit, `core/history/src/scores.rs` uses the actual time of the edit and updates only the changed items. It keeps the top 50 entries in each of two lists, one for languages and one for all other choices. Equal scores keep their previous order.
+
+**Local first.** A local candidate takes the place of the first one in its list that measures the same. That one and those behind it move down by one. So `$` in Singapore is SGD, but `5 pounds` in Britain stays a weight.
 
 ## 2. Hard conditions
 
@@ -27,7 +29,7 @@ They exclude and never rank. A meaning must fit the sentence. A picked meaning i
 
 ## 3. What a word means
 
-Candidates are all units with this spelling in the languages of the user, in any letter case. The place is counted in each language: the written letter case first, then what is not marked unlikely, then the order of the data (`LANGUAGE.md`); then "local first".
+The parser looks up the spelling in each active language. It tries exact case first, then prefers names without the unlikely mark and breaks ties by data order. It applies local priority within each language. A borrowed symbol gives way to the same reading in a language that lists it directly. Case marks in [the language data](LANGUAGE.md) can also restrict which alternatives appear.
 
 | Hint | Factor |
 |---|---|
@@ -35,12 +37,14 @@ Candidates are all units with this spelling in the languages of the user, in any
 | marked unlikely in the data | × 1/4 |
 | language | × its score ÷ the best score of the languages of the user |
 | each other word that this language knows and another candidate language does not | × 1000 |
-| the meaning that this text had in the history | uses + 1,000,000 |
+| a saved default reading | use 1,000,000 in place of the usual uses |
 | each unit that the result of the query has with this meaning: none for a number, one for what a single unit measures | × 0.6 |
 
 A meaning that is no unit (a number, `in`) has the first place of its language. Places on the map and the units of an angle that the query leaves open are lists like all others; next to a written angle a plain number has its unit.
 
-In the sentence a meaning costs 100 for each time that the best one is twice as likely, which only decides between meanings. One that is five or more times less likely than the best one for everybody costs 4000 for each half more, so it needs a better sentence: habits make their own meaning likelier, but no other one stranger. The menu has all meanings that fit, by score. A target with several meanings has no menu, but an answer for each of them, by the same score. If several of its words are open, as in `years+months`, the answers are the best meanings together and then those that differ from them in one word; two unusual meanings at once are none.
+For competing meanings the parser adds 100 to the cost of a reading for each halving of its score relative to the best one. A unit scoring at most a fifth of the best score without history usually gets an extra 4,000 per halving relative to that baseline. A user's preference can therefore promote a rare unit without making other units rare.
+
+An attached power such as `in2` takes precedence over splitting off an operator or conversion word. An explicit choice can override it. A digit that starts another quantity in a sequence such as `1h30m` stays with that quantity. Among equally complete spellings the parser chooses the reading with the lowest total cost. Menus offer distinct, compatible readings. A target with several meanings gives an answer for each. If several of its words are open, as in `years+months`, the alternatives change one word at a time.
 
 ## 4. Which units answer, and in which order
 
@@ -53,7 +57,7 @@ In the sentence a meaning costs 100 for each time that the best one is twice as 
 | its number only has another decimal point than one that is already there: the written one, or that of an answer before it | × 1/8 |
 | readable: nothing between 1 and 3,400, and outside of that min(x, 3400/x)¹⁴; x is the number, for a set that of its largest part | × 0 … 1 |
 
-The number of a unit whose rate changes, or of a dimension with scales that have different zeros, says nothing about the unit: money and temperatures have neither of the last two hints. That is a property of the data (`Form.hasFreeRatio`), and `Form.hasFixedRatioTo`. Where nobody knows the system of the old unit, nothing is halved. The number of an angle says nothing either if the query names no unit of angles: people have one unit for angles, so `asin(1)` and `asin(0.5)` are in the same one.
+The number of a unit whose rate changes, or of a dimension with scales that have different zeros, says nothing about the unit: money and temperatures have neither of the last two hints. The catalog supplies these properties to `core/converter/src/ranking.rs`. Where nobody knows the system of the old unit, nothing is halved. The number of an angle says nothing either if the query names no unit of angles: people have one unit for angles, so `asin(1)` and `asin(0.5)` are in the same one.
 
 Units that only move the decimal point of each other, such as USD/L and USD/m³, are one choice. When one of them is the best of all, the place is that of the group, and it goes to the member with the highest score if the number counts with the power 3 instead of 14: 0.79 USD/L, and not 792 USD/m³. The others then have the hint for the decimal point.
 

@@ -1,0 +1,61 @@
+# function [last argument] [indexed] | aliases, or =constant [circular] | aliases
+SquareRoot|sqrt,√
+CubeRoot|cbrt,∛
+Power|pow
+Absolute|abs
+Re|re
+Im|im
+Conjugate|conj
+Argument|arg
+Sign|sign,sgn,signum
+Truncate|trunc,truncate
+Floor|floor
+Ceiling|ceil,ceiling
+Round|round
+Average|average,avg,mean
+Median|median
+Sum|sum
+Minimum|min,minimum
+Maximum|max,maximum
+StandardDeviation|sample stdev,stdev,stddev
+Variance|sample var,var,variance,sample variance
+Hypotenuse|hypot
+Modulo|mod
+Factorial|factorial
+NaturalLogarithm|ln
+Exponential|exp
+Sine|sin
+Cosine|cos
+Tangent|tan,tg
+Cotangent|cot,cotan,cotg,ctg
+Secant|sec
+Cosecant|csc,cosec
+ArcSine|asin,arcsin
+ArcCosine|acos,arccos
+ArcTangent|atan,arctan,arctg,atg
+ArcCotangent|acot,actg,arccot,arccotan,arccotg,arcctg
+ArcSecant|asec,arcsec
+ArcCosecant|acsc,acosec,arccosec,arccsc
+HyperbolicSine|sinh,sh
+HyperbolicCosine|cosh,ch
+HyperbolicTangent|tanh,tgh,th
+HyperbolicCotangent|coth,ctgh,cth
+InverseHyperbolicSine|asinh,arcsh,arcsinh,arsh,arsinh
+InverseHyperbolicCosine|acosh,arcch,arccosh,arch,arcosh
+InverseHyperbolicTangent|atanh,arctanh,artanh,arth
+InverseHyperbolicCotangent|acoth,arccoth,arcoth,arcth
+GreatestCommonDivisor|gcd
+LeastCommonMultiple|lcm
+Combinations|nCr
+Permutations|nPr
+Logarithm 10 indexed|log
+Logarithm 10|lg
+Logarithm 2|lb
+AnyRoot 2 indexed|root
+AnyRoot 4|∜
+=Pi circular|pi,π
+=Tau circular|tau,τ
+=E|e
+=Phi|phi,φ
+=ImaginaryUnit circular|i
+=Infinity|∞,inf,infinity

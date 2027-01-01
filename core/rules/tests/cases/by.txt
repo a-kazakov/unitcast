@@ -1,0 +1,20 @@
+3 blips by 4 zorks	IncompatibleUnits: 3 blips by 4 zorks
+3 by 4	3 × 4
+3 blips by 4 bloops	3 blips × 4 bloops
+3 by 4 by 5	3 × 4 × 5
+3 blips by 4	3 blips × 4
+3 by 4 blips	3 blips × 4 blips
+3 by 4 by 5 blips	3 blips × 4 blips × 5 blips
+3 by 4 blips by 5	3 blips × 4 blips × 5
+3 by 4 blips in bloops^2	3 blips × 4 blips → bloops^2
+(3) by 4 blips	3 × 4 blips
+(3 by 4) by 5 blips	3 × 4 × 5 blips
+50% by 4 blips	50% × 4 blips
+0.5 of 3 by 4 blips	0.5 × (3 blips × 4 blips)
+3 blips pote 4 bloops	3 blips × 4 bloops
+3 pote 4	3 × 4
+3 glims pote 4 glims	3 glims ÷ 4 glims
+3 glims pote 4 glims pote 2	3 glims ÷ (4 glims × 2)
+3 glims by 4 glims	3 glims × 4 glims
+now by 3	IncompatibleUnits: now by 3
+3 by	Incomplete: by

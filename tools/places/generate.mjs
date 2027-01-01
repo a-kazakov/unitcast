@@ -16,7 +16,7 @@ import { createInterface } from 'node:readline';
 
 const SOURCE = 'https://download.geonames.org/export/dump/';
 const TARGET = new URL(
-  '../../language/src/main/resources/net/akazakov/unitcast/language/', import.meta.url);
+  '../../core/data/language/', import.meta.url);
 /** Every town with so many people is a place. */
 const LARGE = 100_000;
 /** A smaller town is one too if it shares the name of another place: with the region after it, people mean it. */
@@ -38,7 +38,7 @@ const CREDIT = '# From GeoNames, https://www.geonames.org, licensed under CC BY 
 const folder = process.argv[2];
 if (!folder) throw new Error('usage: node tools/places/generate.mjs <folder>');
 
-/** The same as `keyOf` in Places.kt, which a test compares with this file. */
+/** The same as `place_key` in core/catalog/src/places.rs, which a test compares with this file. */
 const LETTERS = { ß: 'ss', æ: 'ae', œ: 'oe', ø: 'o', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i', ə: 'a' };
 const keyOf = (name) => name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
   .replace(/[ßæœøłđðþıə]/g, (letter) => LETTERS[letter])

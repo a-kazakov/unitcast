@@ -1,0 +1,195 @@
+# Language, generated input and alternative reading. These are two unrelated questions or a number joined to a question.
+# The explicit expression must also give every answer and copy in the other evaluator.
+af	sinus van 30 grade hoeveel gram is in 'n pond	sin(30 grade) gram → pond
+am	50 ሳንቲም በብር 500 ብር በኪሎ x 3 ኪሎ	50 ሴንቲ ሜትር × ((500 ETB/ኪሎ ግራም × 3 ኪሎ ግራም)/ሴንቲ ሜትር)
+am	500 ብር በኪሎ የዶላር ምንዛሬ	500 ETB/ኪሎ ግራም → ዶላር/ኪሎ ግራም
+ar	100 ريال في الساعة 100 ريال في اليوم بالدولار	100 SAR ÷ 100 SAR/يوم/USD
+ar	يوم الاثنين القادم كم الساعة في نيويورك	26 يوليو 2027 ← نيويورك
+az	yanvarın 9862-nə neçə həftə qalıb	1 fevral 9862 − 1 yanvar 9862 → həftə
+be	зніжка 20% на 80 колькі грамаў у 1 унцыі	80 − 20% × 80 → грамы/унцыя
+be	120 км/г у міль/г колькі грамаў у 1 унцыі	120 кіламетр×гадзін/гадзіна/міля → грамы/унцыя
+be	15 студзеня 2026 г. колькі часу ў Нью-Ёрку	15 студзеня 2026 г. → Нью-Ёрк
+be	20 долараў у рублях колькі грамаў у 1 унцыі	20 USD/BYN → грамы/унцыя
+be	80 са зніжкай 20% корань з 144	80 × (sqrt(144) − 20% × sqrt(144))
+be	20 долараў у рублях колькі грамаў у 1 унцыі	20 USD/BYN → грамы/унцыя
+bg	5 фута и 11 инча в см метър и половина в см	(5 фута + 11 инча → сантиметри + метри) + 0.5 сантиметра → сантиметри
+bg	4 на 5 м 3 пъти по 8	4 сантиметра × (5 метра + 3 сантиметра) × 8
+bg	15 евро на час за 8 часа 80 с отстъпка 20%	15 EUR/час × (8 часа + 80 минути) − 20% × (15 EUR/час × (8 часа + 80 минути))
+bg	90 км/ч в м/с в 20:30 ч	(90 километра/час → метри/секунда) × 20,5 часа
+bg	половин час в секунди колко минути има в час	(1 ÷ 2) часа → секунди → минути → часове
+bg	колко минути са в един час курс на долара	1 час/CAD → минути/CAD
+bn	9980 ডিসেম্বর পর্যন্ত কত দিন বাকি	1 জানুয়ারি, 9981 − 1 ডিসেম্বর, 9980 → দিন
+bn	৫০০ টাকার ২০% ডলার রেট	20% × 500 BDT → ডলার
+bn	কেজিতে ১০০ টাকা প্রতি ঘণ্টায় ৬০ কিমি	100 BDT/কিলোগ্রাম ÷ 60 কিলোমিটার/ঘণ্টা
+bs	sinus 30 stepeni koliko minuta je u satu	sin(30 stepeni) minuta → sati
+bs	prije 3 dana koliko je sati u New Yorku	17. maj 2026. − 3 dana → New York
+bs	100 dolara u markama za sedmicu dana	100 USD/BAM ÷ 1 sedmica
+bs	koliko minuta je u satu 50 feninga u eurima	50 feninga/EUR → minute/sat
+bs	korijen iz 16 koliko minuta je u satu	sqrt(16) → minute/sat
+bs	7 litara na 100 km za sedmicu dana	7 litara na 100 kilometara ÷ 1 sedmica
+bs	50 eura u dolare koliko je 5 milja u kilometrima	(50 EUR → USD) ÷ 5 milja/kilometar
+bs	sljedeći ponedjeljak koliko je sati u New Yorku	13. mart 2023. → New York
+bs	sat i pol u minutama sat i pol u minutama	(1 sat + 0,5 sati → minute + sati) + 0,5 minuta → minute
+bs	koliko minuta je u satu 100 konja u kW	100 konjskih snaga/kilovat → minute/sat
+bs	sinus 30 stepeni sat i pol u minutama	sin(30 stepeni) sati + 0,5 sati → minute
+bs	koliko km je 5 milja 5 stopa 3 inča u cm	(5 milja + 5 stopa + 3 inča)/centimetar → kilometri/centimetar
+cs	35 Kč za kilo kolik je 5 liber v kg	5 GBP ÷ 35 CZK/kilogram → kilogramy
+cs	za 3 dny kolik je hodin ve Varšavě	13. února 2029 + 3 dny → Varšava
+cs	kolik km je 5 mil za 2 hodiny	5 mil ÷ 2 hodiny → kilometry/hodina
+cs	500 kcal na 100 g kolik je minut v hodině	500 kilokalorií ÷ 100 gramů/minuta/hodina
+cs	kolik minut je v hodině převeď 5 mil na kilometry	5 mil/kilometr → minuty/hodina
+cs	deset krát tři plus dva kolik je 5 mil v km	10 × 3 + 2 ÷ 5 mil/kilometr
+cs	kolik minut je v hodině 250 gramů v uncích	250 gramů/unce → minuty/hodina
+cs	6 litrů na 100 km v km/l 4 x 5 metrů	6 litrů na sto kilometrů/kilometr ÷ 4 HNL × 5 metrů
+da	hvilken dag er det i dag kl. 15:00 i Tokyo	5. oktober 2028, 15:00 Berlin → Tokyo → ugedag
+da	800 kr med 20% rabat om 3 dage	(800 DKK − (100 − 20)% × 800 DKK) ÷ 3 dage
+el	πόσα εκατοστά έχει μια ίντσα σε μισή ώρα	1 ίντσα ÷ (1 ÷ 2) ώρες → εκατοστά/ώρα
+el	89227 πόσα γραμμάρια είναι το κιλό	89.227 → γραμμάρια/κιλό
+es	cuántos días tiene 2028 de 9 a 17 h	2028 × 9 × 17 horas → días
+et	9:00-st 17:30-ni kahe nädala eest	(5:30 PM − 9:00 AM) ÷ 2 nädalat
+et	tunni pärast 15. jaanuar 2026	15. jaanuar 2026 + 1 tund
+eu	zenbat egun falta dira abenduaren 2858era arte	2859(e)ko urtarrilaren 1(a) − 2858(e)ko abenduaren 1(a) → egunak
+eu	5 euro zenbat zentimo dira 5 euro zenbat zentimo dira	(5 EUR → euro zentimo) ÷ 5 EUR → zentimo/EUR
+eu	dolarraren kanbio tasa 50 zentimo dolarretan	1 USD + 50 dolar zentabo → dolar
+eu	5 euro zenbat zentimo dira 5 euro zenbat zentimo dira	(5 EUR → euro zentimo) ÷ 5 EUR → zentimo/EUR
+fa	امروز چند شنبه است ساعت ۳ بعدازظهر توکیو	23 دسامبر 2030, 3:00 ب.ظ. توکیو ← روز هفته
+fa	۱۰۰ دلار به تومان با سرعت ۶۰ کیلومتر بر ساعت ۲۴۰ کیلومتر	(100 USD ← تومان) × 60 کیلومتر/تومان ÷ 240 کیلومتر
+fa	۶۰ کیلومتر در ساعت نیم ساعت چند دقیقه است	60 کیلومتر × (1 ÷ 2) ساعت/کیلومتر ← دقیقه
+fa	۶۰ کیلومتر در ساعت ۲ میلیون و نیم تومان	60 کیلومتر × 2,500,000 تومان/کیلومتر
+fil	12 nn diskwento 20% sa 80	(12 nanonewton − 20% × 12 nanonewton) ÷ 80
+gl	80 € cun 20% de desconto 5 kg a 10 euros e 50 céntimos	80 EUR × ((5 quilogramos − 20% × 5 quilogramos) ÷ (10 EUR + 50 céntimos de euro))
+gu	રાત્રે 11 વાગ્યે ન્યૂયોર્કમાં અત્યારે કેટલા વાગ્યા છે	10 મે, 2028, 11:00 PM ન્યૂયોર્ક
+gu	1 જાન્યુઆરીના 3 દિવસ પછી અત્યારે લંડનમાં કેટલા વાગ્યા	1 જાન્યુઆરી, 2031 + 3 દિવસ → લંડન
+he	כמה קילומטרים זה 5 מייל 100 ק"מ ב-2 שעות	(5 מייל + 100 קילומטרים) ÷ 2 שעות ← קילומטרים/שעה
+he	80 מטר רבוע ברגל מרובע שער הדולר	80 מטרים^2/רגל^2/CAD
+he	דולר אחד בשקלים הנחה של 20% על 80 שקל	((1 ILS → USD) − 20% × (1 ILS → USD)) × 80 ILS
+hr	20 dolara u eurima koliko km je 5 milja	(20 USD → EUR → BAM) ÷ 5 milja
+hr	koliko minuta je u satu 350 fahrenheita u celzijuse	350 Fahrenheitovih stupnjeva/Celzijev stupanj → minute/sat
+hr	koliko je 5 milja u kilometrima koliko je 5 milja u kilometrima	(5 milja → kilometri) × 5 milja/kilometar
+hu	mennyi az idő Londonban hány óra van Pécsett	2029. június 30., de. 11:36:39 Tokió → London, United Kingdom → Pécs
+hy	3 օրից 80-ից 20% զեղչ	(80 − 20% × 80) × 3 օր
+hy	3 օրից 3 օրից	3 օր × 3 օր
+hy	12 բազմապատկած 5-ով 3 օրից	12 × (5 × 3 օր)
+id	2 jam 30 menit ke menit kecepatan 60 km/jam 240 km	(2 jam + 30 menit → menit) × 60 kilometer/menit ÷ 240 kilometer
+id	8 jam sehari Rp50.000 per jam x 8 jam	8 jam ÷ 50.000 IDR/jam × 8 jam
+id	60 km per jam 2 jam dengan kecepatan 60 km/jam	60 kilometer ÷ 2 jam ÷ 60 kilometer/jam
+id	berapa gram dalam satu pon 8 jam sehari	(1 pound + 8 ounce)/hari → gram/hari
+ja	午後3時30分 東京 明日の15時	2023年8月2日 午後3:00 シドニー − 2023年8月3日 午後3:30 東京
+ja	トゥルクの時間 今何時 ニューヨーク	2029年3月21日 18:53:21 インド → トゥルク → ニューヨーク
+ja	トゥルクの時間 シアトルの時間	2025年9月3日 午後4:28:50 ベルリン → トゥルク → シアトル
+ja	100円の20% ドル為替レート	20% × 100 JPY → ドル
+ja	9:00から17:30まで 12月25日まであと何日	2029年12月25日 午後5:30 シドニー − 2029年2月3日 午前9:00 シドニー → 日
+ja	1月1日の3日後 シアトルの時間	2030年1月1日 + 3 日 → シアトル
+ka	60 კმ საათში 3 დღეში	60 კილომეტრი/საათი ÷ 3 დღე
+ka	დღეს რა დღეა 9:00-დან 18:30-მდე	12 თებერვალი, 2029, 6:30 PM ბერლინი − (12 თებერვალი, 2029, 9:00 AM ბერლინი → კვირის დღე)
+ka	60 კილომეტრი საათში 3 დღეში	60 კილომეტრი/საათი ÷ 3 დღე
+kk	Лондонда қазір сағат неше Шымкентте уақыт қанша	2026 ж. 31 шілде, 2:38:49 PM Берлин → Лондон → Шымкент
+kk	литріне 250 теңге * 40 литр 3 күннен кейін	2023 ж. 23 қараша, 1:57:48 AM UTC + 250 KZT/литр × 40 литр × 3 күн/KZT
+kk	27-нің куб түбірі 3 күннен кейін	2029 ж. 14 желтоқсан, 7:50:01 Берлин + cbrt(27) × 3 күн
+kk	5297 қаңтарға дейін неше күн	5297 ж. 1 ақпан − 5297 ж. 1 қаңтар → күн
+kk	1:30 неше минут 9-дан 17-ге дейін	17 × (1,5 минут + 9 секунд)
+kk	Мәскеу уақытымен 18:00 Астанада Лондонда қазір сағат неше	2023 ж. 29 мамыр, 6:00 PM Мәскеу → Астана → Лондон
+kk	Мәскеу уақытымен 18:00 Астанада Астанада сағат неше	2022 ж. 7 қазан, 18:00 Мәскеу → Астана → Астана
+kk	сағат үш жарым Лондонда қазір сағат неше	2024 ж. 12 мамыр, 3:30 AM Лондон
+km	ថ្ងៃនេះជាថ្ងៃអ្វី ម៉ោង 10 យប់	8 មេសា 2024, 10:00 PM តូក្យូ → ថ្ងៃនៃសប្តាហ៍
+km	ពីម៉ោង 9 ព្រឹកដល់ម៉ោង 5 ល្ងាច តូក្យូម៉ោងប៉ុន្មាន	23 ធ្នូ 2024, 17:00 តូក្យូ − 23 ធ្នូ 2024, 9:00 ឡូអង់ហ្គិឡេស
+ky	20% арзандатуу менен 8000 сом 2 жумадан кийин	2029-ж. 17-февраль, 13:00:29 Токио + (8000 KGS − 20% × 8000 KGS) × 2 апта/KGS
+ky	4294-январга канча күн калды	4294-ж. 1-февраль − 4294-ж. 1-январь → күн
+ky	эртең мененки 9да кийинки дүйшөмбү	2028-ж. 18-декабрь, 9:00 Лос-Анжелес
+ky	литрине 75 сом * 40 литр 2 жумадан кийин	2023-ж. 16-декабрь, 2:12:37 Берлин + 75 KGS/литр × 40 литр × 2 апта/KGS
+ky	бүгүн кайсы күн 9:00дөн 17:00гө чейин	2027-ж. 5-октябрь, 5:00 тк Токио − (2027-ж. 5-октябрь, 9:00 тң Токио → жуманын күнү)
+ky	Москва убактысы менен 18:00 Бишкекте Нью-Йоркто саат канча	2025-ж. 30-декабрь, 6:00 тк Москва → Бишкек → Нью-Йорк
+ky	Лондондо азыр саат канча Ошто убакыт канча	2029-ж. 27-январь, 4:46:08 тң Токио → Лондон → Ош
+lo	ເວລາລອນດອນ ຢູ່ປາຣີຈັກໂມງແລ້ວ	19 ກໍລະກົດ 2025, 12:32:44 UTC → ລອນດອນ → ປາຣີສ
+lt	paversk 5 mylias į kilometrus kiek yra 5 mylios kilometrais	(5 mylios → kilometrai) ÷ 5 mylios → kilometrai/mylia
+lt	15 €/val. kart 90 min. po 3 dienų	15 EUR/valanda × 90 minučių × 3 dienos/EUR
+lv	2 milj. eiro dolāros dolāra kurss	2 000 000 EUR → dolāros
+mk	59085 курс на доларот	59 085 × 1 USD
+mk	16655 курс на доларот	16,655 × 1 USD
+mk	5131 курс на доларот	5131 × 1 USD
+mk	за 3 дена колку е часот сега во Сиднеј	30 мај 2024 г. + 3 дена → Сиднеј
+mk	5 м по 3 м за еден час	5 метри × 3 метри ÷ 1 час
+mn	19:30 хүртэл хэдэн цаг үлдлээ хагас цаг хэдэн секунд вэ	(2030 оны арван хоёрдугаар сарын 3, 7:30 ү.х. Энэтхэг − 2030 оны арван хоёрдугаар сарын 3, 3:43:35 ү.х. Энэтхэг → цаг) + 0.5 цаг → цаг + секунд
+mn	2 сая төгрөг хэдэн доллар долларын ханш	2,000,000 MNT → доллар
+mn	9:00-өөс 17:30 хүртэл 5 сарын 1-нээс 5 сарын 9 хүртэл	(2030 оны тавдугаар сарын 9 − 2029 оны зургаадугаар сарын 23) × (2030 оны тавдугаар сарын 1, 5:30 ү.х. Сидней − 2029 оны зургаадугаар сарын 23, 9:00 ү.ө. Сидней)
+ms	berapa hari dalam 2028 berapa hari lagi hingga 31 ogos	31 Ogos 2025 − (8 September 2024, 8:50:42 PTG Berlin + (1 Januari 2029 − 1 Januari 2028 → hari))
+ms	8 jam sehari RM80 dengan diskaun 20%	8 jam ÷ 80 MYR − 20% × (8 jam ÷ 80 MYR)
+ms	8 jam sehari dari pukul 9 pagi hingga 5 petang	8 jam ÷ (17:00 − 9:00)
+ms	50 sen setiap minit x 10 minit 8 jam sehari	(50 sen/minit × (10 minit + 8 saat))/hari
+my	67812 နာရီမှ 17 နာရီအထိ	17 နာရီ × 67,812 နာရီ
+my	27165 နာရီမှ 17 နာရီအထိ	17 နာရီ × 27,165 နာရီ
+my	ဒေါ်လာ ငွေလဲနှုန်း ၅၀၀ ရဲ့ ၂၀%	20% × 500 USD
+my	2028 မှာ ဘယ်နှစ်ရက် ငါးသောင်းကျပ် ဘတ်ပြောင်း	2028 × 50,000 MMK → THB
+my	18962 နာရီမှ 17 နာရီအထိ	17 နာရီ × 18,962 နာရီ
+my	2028 မှာ ဘယ်နှစ်ရက် ၁၀၀ နုတ် ၃၀	100 × 2028 − 30
+my	4312 နာရီမှ 17 နာရီအထိ	17 နာရီ × 4312 နာရီ
+my	2028 မှာ ဘယ်နှစ်ရက် 9 နာရီမှ 17 နာရီအထိ	17 နာရီ × (2028 ရက် + 9 နာရီ)
+my	15723 နာရီမှ 17 နာရီအထိ	17 နာရီ × 15,723 နာရီ
+nb	en tredjedel av 90 180 °C i °F	1 ÷ 3 × 90 180 grader celsius/grad fahrenheit
+nl	hoeveel gram is het kilo sinus van 30 graden	sin(30 graden) → gram/kilogram
+nl	69455 hoeveel gram is het kilo	69.455 → gram/kilogram
+nl	91693 hoeveel gram is het kilo	91,693 → gram/kilogram
+nl	60331 hoeveel gram is het kilo	60,331 → gram/kilogram
+nl	22409 hoeveel gram is het kilo	22.409 → gram/kilogram
+nl	75098 hoeveel gram is het kilo	75.098 → gram/kilogram
+nl	19904 hoeveel gram is het kilo	19.904 → gram/kilogram
+pa	ਪ੍ਰਤੀ ਕਿਲੋ 120 ਰੁਪਏ 70 ਕਿਲੋ ਨੂੰ ਪੌਂਡਾਂ ਵਿੱਚ	120 INR/ਕਿਲੋਗ੍ਰਾਮ × 70 ਕਿਲੋਗ੍ਰਾਮ → GBP
+pa	60 ਕਿਲੋਮੀਟਰ ਪ੍ਰਤੀ ਘੰਟਾ * 2.5 ਘੰਟੇ 80 'ਤੇ 20% ਛੋਟ	60 ਕਿਲੋਮੀਟਰ/ਘੰਟਾ × (2.5 ਘੰਟੇ + 80 ਮਿੰਟ) − 20% × (60 ਕਿਲੋਮੀਟਰ/ਘੰਟਾ × (2.5 ਘੰਟੇ + 80 ਮਿੰਟ))
+pl	5 kwintali w kg za godzinę	5 kwintali/kilogram ÷ 1 godzina
+rm	1,80 m en pes quants meters ha ina miglia	1,80 meters → pes → meters → miglia
+ro	ora 15:00 reducere 20% la 80 de lei	(15 ore − 20% × 15 ore) × 80 RON/oră
+ro	80 de lei cu 20% reducere 2 milioane de lei în euro	80 RON ÷ (2.000.000 MDL − 20% × 2.000.000 MDL) → EUR/MDL
+ro	20 de lire sterline în lei 4 pe 5 metri	20 GBP ÷ (4 RON ÷ 5 metri)
+ru	сколько будет квадратный метр в гектарах 36,6 градусов в фаренгейт	36,6 градуса Цельсия/градус Фаренгейта → метры^2/гектар
+ru	сколько стоит доллар в рублях полтора миллиона рублей в долларах	1 500 000 RUB/USD → доллар/RUB
+ru	сколько евро в рублях 10 дней по 15 минут в день в часах	10 дней × 15 минут/день/час → EUR/RUB
+ru	неделя в часах час назад	15 марта 2026 г. − (1 неделя → часы)
+ru	синус 30 градусов сколько стоит доллар в рублях	sin(30 градусов) USD → RUB
+ru	скидка 20% с 80 в 3 часа	(80 − 20% × 80) × 3 часа
+sk	20 deka v gramoch koľko je 5 míľ v kilometroch	(20 dekagramov → gramy) ÷ 5 míľ/kilometer
+sl	koliko minut je v uri 180 °C v °F	180 stopinj → minute/uro → stopinje Celzija/stopinja Fahrenheita
+sl	2 tedna v dnevih koliko je 5 milj v kilometrih	(2 tedna → dni) ÷ 5 milj/kilometer
+sl	koliko minut je v uri koliko je 5 milj v kilometrih	(1 ura → minute) ÷ 5 milj/kilometer
+sl	2 tedna v dnevih koliko je 5 milj v kilometrih	(2 tedna → dni) ÷ 5 milj/kilometer
+sl	sinus 30 stopinj tečaj dolarja	sin(30 stopinj) USD
+sl	koren iz 16 koliko minut je v uri	sqrt(16) → minute/uro
+sl	50 evrov v dolarje koliko je 5 milj v kilometrih	(50 EUR → USD) ÷ 5 milj/kilometer
+sq	96456 sa është ora në minuta	96 456 → orë/minutë
+sq	41887 sa është ora në minuta	41 887 → orë/minutë
+sq	orë e gjysmë në minuta sa bëjnë 100 euro në lekë	(1 orë + (1 ÷ 2) orë)/minutë ÷ 100 EUR → ALL
+sr	sljedeći petak koliko je sati u Čikagu	10. децембар 2027. → Чикаго
+sr	sljedeći petak koliko je sati u Beogradu	26. април 2024. → Београд
+sr	5 milja u km 240 km pri 80 km/h	5 миља ÷ 240 BAM ÷ 80 километара/сат
+sr	1.500 dinara na 5 osoba колико је 5 миља у километрима	1,500 RSD ÷ 5 особа ÷ 5 миља/километар
+sr	колико је сат у минутима koliko cm ima inč	1 сат/минут → центиметри/инч
+sr	sat i po u minutima popust 20% na 80 evra	((1 сат + 0.5 сати)/минут − 20% × ((1 сат + 0.5 сати)/минут)) ÷ 80 EUR
+sr	15. januar 2026. колико је сати у Њујорку	15. јануар 2026. → Њујорк
+sv	150 kr i timmen * 8 timmar en kvarts timme i minuter	150 SEK/timme × ((8 timmar + 15 minuter)/minut)
+sv	200 norska kronor i kr 2 upphöjt till 10	200 NOK ÷ (2^10) SEK
+sw	dola 20 kwa shilingi punguzo la 20% kwa dola 80	80 USD ÷ (20 USD/TZS − 20% × 20 USD/TZS)
+sw	kilomita ishirini na tano kwa maili 12/12/1963	25 kilomita × 12 maili ÷ 12 ÷ 1963
+sw	yuro mia mbili kwa dola 100 gawanya kwa 4	200 EUR ÷ 100 USD ÷ 4
+ta	சியாட்டில் மாலை 3 மணி லண்டன் மணி என்ன டோக்கியோவில் இப்போது மணி என்ன	12 டிசம்பர், 2022, 3:00 PM சியாட்டில் → லண்டன் → டோக்கியோ
+th	2 ล้านครึ่ง 170 ซม. เป็นฟุต	2,500,170 เซนติเมตร → ฟุต
+tr	4845 aralığa kaç gün kaldı	1 Ocak 4846 − 1 Aralık 4845 → gün
+tr	bugün günlerden ne 17:30'a kadar	(24 Mayıs 2030, 17:30 Pacific → haftanın günü) − 24 Mayıs 2030, 1:39:48 Pacific
+tr	17:30'a kadar 16'nın karekökü	17 saat + 30 dakika + sqrt(16) dakika
+tr	saat 9'dan 17'ye 1 ocaktan 3 gün sonra	1 Ocak 2028, 9:17 Pacific + 3 gün
+uk	знижка 20% на 800 грн о 3 годині дня	(800 UAH − 20% × 800 UAH) × 3 години/UAH → дні
+uk	100 за Фаренгейтом у Цельсіях скільки грамів у фунті	100 градусів Фаренгейта/градус Цельсія → грами/фунт
+uk	45 хвилин по 300 грн за годину о третій годині дня	45 хвилин × 300 UAH/година × 3 години/UAH → дні
+uk	80 зі знижкою 20% корінь з 16	80 × (sqrt(16) − 20% × sqrt(16))
+ur	آج کون سا دن ہے شام 5 بجے ٹوکیو	15 دسمبر، 2030، 5:00 PM ٹوکیو ← ہفتے کا دن
+uz	19:30 ga necha soat qoldi 1:30 daqiqalarda	(14-avgust, 2024, 1:32:56 AM Hindiston − 14-avgust, 2024, 1:32:56 AM Hindiston) ÷ (19 soat + 30 daqiqa) × (1 soat + 30 daqiqa) → daqiqa
+uz	19:30 ga necha soat qoldi 19:30 gacha qancha soat qoldi	(1-iyun, 2030, 19:30 Berlin − 1-iyun, 2030, 1:59:42 Berlin) ÷ (19 soat + 30 daqiqa) → soat/soat
+uz	bugun haftaning qaysi kuni 19:30 gacha qancha soat qoldi	(1-iyun, 2022, 7:30 TK UTC → hafta kuni) − 1-iyun, 2022, 2:02:36 TK UTC → soat
+uz	soatiga 15 dollar * 8 soat 3 kundan keyin	4-may, 2023, 11:15:24 Hindiston + 15 USD/soat × 8 soat × 3 kun/USD
+uz	Toshkentda soat necha 9 dan 17 gacha	28-sentabr, 2023, 17:00 Los-Anjeles − 28-sentabr, 2023, 9:00 Toshkent
+vi	1 triệu 250 200k/giờ trong 90 phút	1 250 200 000/giờ × 90 phút
+vi	giảm giá 20% của 80 2/9/1945	(80 + 2 ÷ 9 − 20% × (80 + 2 ÷ 9)) ÷ 1945
+vi	100k một ngày trong 30 ngày 2tr	100.000/ngày ÷ (30 × 2 tấn lạnh)
+vi	1tr250 100k một ngày trong 30 ngày	1.250.100.000/ngày × 30 ngày
+vi	2 triệu rưỡi 100k một ngày trong 30 ngày	2,600,000,000/ngày × 30 ngày
+vi	1 tỷ rưỡi hai triệu năm trăm nghìn đồng	500.001.002.500.000 VND
+zh	西雅图下午3点是伦敦几点 纽约现在几点	2023年9月5日 下午3:00 西雅图 → 伦敦 → 纽约
+sw	3353 + km 100 kwa saa kwa maili kwa saa	3353 + 100 kilomita/saa ÷ 1 maili/saa

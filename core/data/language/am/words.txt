@@ -1,0 +1,167 @@
+# The Amharic words. The header of ../common/words.txt explains the lines.
+silent: ስንት, ስንት ነው, ነው, ናቸው, ነዉ, ይሆናል, ይሆናሉ, ምን ያህል, ምን ያህል ነው, ቀይር, ቀይርልኝ, ይቀየር, አስላ, አስላልኝ, እባክህ, እባክዎ, ዋጋ, ዋጋው, ክፍያ, ደመወዝ, ደሞዝ, ያህል, ገደማ, አለ, አሉ, የ_, የ, ከ_, በ_, _ን, _ው, _ዉ, _ዎች, _ኡ, ከ, በ, የሚመጣው, የሚመጣዉ, መካከል, የምንዛሪ ተመን, ምንዛሪ ተመን, የምንዛሬ ተመን, ምንዛሬ
+# --- words of rules
+per: በ_, በ, በየ_, ለእያንዳንዱ, ለአንድ, በአንድ, ለ_
+per-after: -
+how-many: ስንት, ስንት ነው
+for: ለ_, ለ, ያህል ለ_
+for-after: -
+over: -
+in: በ_, በ, ወደ_, ውስጥ ስንት, እኩል ነው ከ, ነው, ስንት
+to: ወደ, ወደ_, በ_, በ, ለ_, እስከ
+into: -
+of: የ_, የ, ከ_, ከ
+of-after: -
+on: -
+off: ቅናሽ ከ_, ቅናሽ ከ, ቅናሽ በ_, ቅናሽ በ, ቅናሽ ለ_
+percent-off: -
+off-after: ቅናሽ, ቅናሽ ሲደረግ, ተቀናሽ
+off-before: ቅናሽ
+by: በ_, በ
+choose: -
+at: በ_, በ, በዋጋ, በፍጥነት, እ.ኤ.አ, እኤአ
+at-after: ፍጥነት
+article: አንድ
+each: እያንዳንዱ, ለእያንዳንዱ, በእያንዳንዱ
+percent: በመቶ, ፐርሰንት, መቶኛ, ፕርሰንት, ከመቶ
+percent-before: -
+percent-of: -
+of-reversed: ላይ
+more-than: ይበልጣል ከ
+less-than: ያንሳል ከ
+modulo: ቀሪ, mod
+after: -
+before: -
+from: ከ_, ከ, ጀምሮ
+from-after: -
+ago: በፊት
+ago-before: -
+ahead-before: -
+ahead-after: በኋላ, በኃላ, በሁዋላ, ውስጥ
+between: በ_, መካከል
+and: እና, ና, ከ_, ከ, _ና, እና_
+until: እስከ, እስከ_
+until-after: -
+out-of: -
+share: ስንት በመቶ ነው, ስንት በመቶ
+share-of: -
+share-after: -
+percent-change: የመቶኛ ለውጥ
+rate: የምንዛሪ ተመን, ምንዛሪ ተመን, የምንዛሬ ተመን, ምንዛሬ
+base: ቤዝ
+radix 16: ሄክሳዴሲማል
+radix 2: ባይናሪ
+radix 8: ኦክታል
+radix 10: ዴሲማል
+roman: የሮማውያን ቁጥር, የሮማን ቁጥር, ሮማን ቁጥር, በሮማን ቁጥር
+fraction: ክፍልፋይ
+decimal-mark: ነጥብ
+# --- dates and times
+ordinal: -
+era: ዓ.ም, ዓ.ም., ዓም, ዓመተ ምህረት, እ.ኤ.አ, እኤአ
+now: አሁን, ስንት ሰዓት ነው, ስንት ሰዓት, ሰዓት ስንት ነው, አሁን ስንት ሰዓት ነው, አሁን ሰዓት ስንት ነው, ስንት ሰአት ነው, ስንት ሰአት, አሁን ስንት ሰአት ነው, ሰአት ስንት ነው, የአሁኑ ሰዓት, የአሁን ሰዓት, ሰዓቱ ስንት ነው, ውስጥ ስንት ሰዓት ነው, ውስጥ ስንት ሰዓት, ውስጥ ሰዓት ስንት ነው
+noon: እኩለ ቀን, ቀትር
+midnight: እኩለ ሌሊት, እኩለ ለሊት
+before-noon: ከጠዋቱ, ጠዋት, ከጥዋቱ, ጥዋት
+after-noon: ምሽቱ, ከምሽቱ, ምሽት, ከቀኑ, ከሰዓት በኋላ, ከሰአት በኋላ
+night: ከምሽቱ, ከሌሊቱ, ማታ, ምሽት, ሌሊት, ከሌሊት
+oclock: -
+oclock 6: ሰዓት, ሰአት
+oclock-before: -
+and-half: ተኩል
+past-oclock: -
+zone-before: በ_, የ_
+zone-after: ሰዓት, ሰዓት አቆጣጠር, ሰአት, ሰአት አቆጣጠር, አቆጣጠር
+weekday 3: ሮብ, እሮብ
+weekday 4: ሀሙስ, ሃሙስ
+weekday 5: አርብ
+weekday 7: እሁድ, እሑድ, ሰንበት
+month 1: ጃንዩወሪ, ጃኑዋሪ
+month 2: ፌብሩወሪ, ፌብሯሪ
+month 3: ማርች
+month 4: አፕሪል
+month 5: ሜይ
+month 8: ኦገስት, ኦጎስት
+month 9: ሴፕተምበር
+month 10: ኦክተበር
+month 11: ኖቨምበር
+month 12: ዲሰምበር
+this: ይህ, የዚህ, በዚህ, የአሁኑ, ይሄ
+next: የሚቀጥለው, ቀጣይ, ቀጣዩ, በሚቀጥለው, በሚመጣው, መጪው
+last: ያለፈው, ባለፈው, ያለፈ
+place-ending: -
+which-weekday: የሳምንቱ ቀን, ምን ቀን ነው, ምን ቀን
+which-weekday-today: የዛሬ ቀን, ዛሬ ምን ቀን ነው, ዛሬ ቀኑ ስንት ነው
+zone-difference: የሰዓት ልዩነት, የጊዜ ልዩነት
+place London, United Kingdom: ለንደን, እንግሊዝ, ሎንዶን
+place New York: ኒው ዮርክ, ኒውዮርክ, አሜሪካ
+place Washington D.C.: ዋሽንግተን, ዋሽንግተን ዲሲ, ዋሺንግተን
+place Addis Ababa: አዲስአበባ, አዲስ, ሸገር
+place Dubai: ዱባይ, ዱቤይ
+place Riyadh: ሪያድ, ሳውዲ, ሳውዲ አረቢያ
+place Rome: ሮም, ጣሊያን, ጣልያን
+# --- arithmetic
+plus: ሲደመር, መደመር, ደምር, ፕላስ
+minus: ሲቀነስ, መቀነስ, ቀንስ, ማይነስ, ሲቀነስለት
+times: ሲባዛ, ሲባዛ በ, ሲባዛ በ_, ማባዛት, አባዛ, ጊዜ
+divided-by: ሲካፈል, ሲካፈል ለ, ሲካፈል ለ_, ሲካፈል በ, ሲካፈል በ_, ማካፈል
+to-the-power-of: ኃይል, ሀይል, ሲነሳ ለ, ሲነሳ ለ_
+exponent-after 2: -
+exponent-after 3: -
+exponent-before 2: ካሬ, ስኩዌር, ስኴር
+exponent-before 3: ኩቢክ, ኪዩቢክ
+dozen: ደርዘን
+part 2: ግማሽ
+part 3: ሲሶ, ሶስተኛ, ሦስተኛ, አንድ ሶስተኛ
+part 4: ሩብ, አራተኛ
+letters-alone 3: k, ሺ, ሺህ
+letters 6: m, ሚ
+letters 9: b, ቢ
+letters 12: t
+number 3: ሶስት
+number 7: ሰባት
+number 10: አሥር
+number 11: አስራ አንድ, አሥራ አንድ
+number 12: አስራ ሁለት, አሥራ ሁለት
+number 13: አስራ ሶስት, አስራ ሦስት, አሥራ ሦስት
+number 14: አስራ አራት, አሥራ አራት
+number 15: አስራ አምስት, አሥራ አምስት
+number 16: አስራ ስድስት, አሥራ ስድስት
+number 17: አስራ ሰባት, አሥራ ሰባት
+number 18: አስራ ስምንት, አሥራ ስምንት
+number 19: አስራ ዘጠኝ, አሥራ ዘጠኝ
+number 20: ሃያ, ሀያ, ሐያ
+number 30: ሰላሳ, ሠላሳ
+number 40: አርባ
+number 50: ሃምሳ, ሀምሳ, አምሳ
+number 60: ስልሳ, ስድሳ
+number 70: ሰባ
+number 80: ሰማንያ, ሰማኒያ
+number 90: ዘጠና
+number 1000: ሺ, ሺህ
+number 1000000: ሚሊዮን, ሚልዮን
+number 1000000000: ቢሊዮን, ቢልዮን
+number 1000000000000: ትሪሊዮን
+# --- functions; the international names are always known
+function sqrt: ካሬ ሥር, ስኩዌር ሩት, ዳግም ዘር, ካሬ ስር
+function cbrt: ኩብ ሥር, ኩብ ሩት, ሳልስ ዘር, ኩብ ስር
+function sin: ሳይን
+function cos: ኮሳይን
+function tan: ታንጀንት
+function ln: ናቹራል ሎጋሪዝም
+function log: ሎጋሪዝም, ሎግ
+function abs: ፍጹም ዋጋ, ፍፁም ዋጋ
+function average: አማካይ, አማካኝ
+function sum: ድምር, ጠቅላላ ድምር
+function min: ትንሹ
+function max: ትልቁ
+function factorial: ፋክቶሪያል
+function-after average: -
+function lcm: ትንሹ የጋራ ብዜት
+function gcd: ትልቁ የጋራ አካፋይ
+function-after sqrt: ካሬ ሥር, ስኩዌር ሩት, ዳግም ዘር, ካሬ ስር
+function-after cbrt: ኩብ ሥር, ኩብ ሩት, ሳልስ ዘር, ኩብ ስር
+function-after factorial: ፋክቶሪያል
+number 1.5: አንድ ተኩል, አንድ ከግማሽ
+number 1.25: አንድ ከሩብ
+from-today -1: ትላንት, ትላንትና, ትናንትና

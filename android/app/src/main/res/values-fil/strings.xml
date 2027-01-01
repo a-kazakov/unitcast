@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">fil</string>
+
+    <string name="query">Input</string>
+    <string name="query_hint">Mag-convert o magkuwenta</string>
+    <string name="clear">I-clear</string>
+    <string name="more_options">Higit pang mga pagpipilian</string>
+    <string name="copy">Kopyahin</string>
+    <string name="copied">Nakopya na</string>
+    <string name="copy_ways">Mga paraan ng pagkopya</string>
+    <string name="copy_number">Numero lang</string>
+    <string name="copy_exact">Eksaktong halaga</string>
+    <string name="copy_with_units">Numero na may yunit</string>
+    <string name="copy_formatted">Naka-format</string>
+    <string name="copy_iso_utc">ISO 8601 sa UTC</string>
+    <string name="copy_decimals">10 decimal place</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s digit</item>
+        <item quantity="other">%1$s digit</item>
+    </plurals>
+    <string name="exact_value">Eksaktong halaga: %1$s</string>
+    <string name="approximately">Humigit-kumulang %1$s</string>
+    <string name="history">History</string>
+    <string name="no_history">Dito lalabas ang mga kinuwenta mo</string>
+    <string name="back">Bumalik</string>
+    <string name="clear_history">I-clear</string>
+    <string name="history_cleared">Na-clear na ang history</string>
+    <string name="undo">I-undo</string>
+    <string name="use_again">Gamitin ulit</string>
+    <string name="rates_of">Mga palitan noong\n%1$s</string>
+    <string name="unix_time">Unix time</string>
+
+    <string name="how_it_works">Mag-type ng conversion o kuwenta gamit ang karaniwang salita.</string>
+    <string name="try_this">Subukan ito:</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>6 ft sa cm</item>
+        <item>95 °F</item>
+        <item>20% off sa 80</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>3 pm Dubai</item>
+    </string-array>
+
+    <string name="unfinished">Hindi pa tapos ang input</string>
+    <string name="unknown_word">Hindi kilalang salita</string>
+    <string name="invalid_number">Hindi ito wastong numero o petsa</string>
+    <string name="missing_operator">May kulang na operator dito</string>
+    <string name="syntax">Hindi ito tugma rito</string>
+    <string name="incompatible_units">Hindi puwedeng pagsamahin ang mga unit na ito</string>
+    <string name="too_complex">Masyadong mahaba ang input</string>
+    <string name="undefined">Hindi natutukoy</string>
+    <string name="out_of_domain">Walang resulta para sa value na ito</string>
+    <string name="too_large">Masyadong malaki ang numero</string>
+    <string name="missing_rate">Walang palitan para sa currency na ito</string>
+    <string name="internal_failure">Hindi nakumpleto ang pagkalkula</string>
+
+    <string name="settings">Mga Setting</string>
+    <string name="languages">Mga Wika</string>
+    <string name="languages_explained">Nakakaapekto ang pagkakasunod-sunod sa mga unit na pinipili bilang default.</string>
+    <string name="add_language">Magdagdag ng wika</string>
+    <string name="search_language">Maghanap</string>
+    <string name="no_such_language">Walang ganyang wika</string>
+    <string name="remove_language">Alisin ang %1$s</string>
+    <string name="move_up">Ilipat pataas</string>
+    <string name="move_down">Ilipat pababa</string>
+    <string name="exchange_rates">Palitan ng pera</string>
+    <string name="update_rates">I-update ang palitan ng pera</string>
+    <string name="rates_updated">Na-update ang palitan ng pera</string>
+    <string name="rates_unchanged">Hindi nagbago ang palitan ng pera</string>
+    <string name="rates_not_updated">Hindi na-update ang palitan ng pera</string>
+    <string name="version">Bersyon</string>
+
+    <string name="about">Tungkol sa app</string>
+    <string name="source_code">Source code</string>
+    <string name="privacy_policy">Patakaran sa privacy</string>
+    <string name="licences">Mga lisensya</string>
+    <string name="data_and_libraries">Data at mga library</string>
+    <string name="places">Mga lugar</string>
+    <string name="names_of_units">Mga pangalan ng yunit at petsa</string>
+    <string name="libraries">Mga library</string>
+</resources>

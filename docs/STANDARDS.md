@@ -1,14 +1,14 @@
 # Adopted standards
 
-What guidance this project follows, and which versions it uses. All pages and version indexes were read
-on 2026-12-30. `docs/ENGINEERING.md` wins over everything here.
+[Engineering rules](ENGINEERING.md) take precedence. Android guidance was checked on 2026-12-30.
+The shared engine and native library guidance was checked on 2027-01-01.
 
 ## Guidance
 
 | Source | Page updated | Adopted |
 |---|---|---|
 | [Architecture recommendations](https://developer.android.com/topic/architecture/recommendations) | 2026-12-23 | One activity, Compose only, unidirectional data flow, state from a `ViewModel` as one `StateFlow`, collected with `collectAsStateWithLifecycle`, repositories over data sources, fakes instead of mocks. Manual dependency injection, which the page allows for simple apps |
-| [Modularization](https://developer.android.com/topic/modularization) and [patterns](https://developer.android.com/topic/modularization/patterns) | 2026-12-17, 2026-12-23 | Kotlin/JVM modules wherever Android is not needed, minimal public API (`explicitApi`), version catalog, convention plugins, `:app` as the mediator that wires implementations |
+| [Modularization](https://developer.android.com/topic/modularization) and [patterns](https://developer.android.com/topic/modularization/patterns) | 2026-12-17, 2026-12-23 | Rust for the shared engine, Kotlin/JVM for platform adapters, version catalog, convention plugins, `:app` as the mediator that wires implementations |
 | [Window insets in Compose](https://developer.android.com/develop/ui/compose/system/insets-ui) | 2026-12-24 | `enableEdgeToEdge`, inset padding modifiers instead of reading inset values in composition, one `windowInsetsPadding(WindowInsets.safeDrawing)` at the root for the bars, the cutout and the keyboard, `adjustResize` |
 | [Material 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3) | read 2026-12-30 | `MaterialExpressiveTheme`, colours and text styles only from the theme. No dynamic colour, which the page only offers: the app has its own light and dark schemes |
 | [App quality](https://developer.android.com/quality) | read 2026-12-30 | The four pillars as a review checklist: core value, user experience, technical quality, privacy and security |
@@ -17,7 +17,22 @@ on 2026-12-30. `docs/ENGINEERING.md` wins over everything here.
 | [Compose](https://developer.android.com/jetpack/androidx/releases/compose) and [Material 3](https://developer.android.com/jetpack/androidx/releases/compose-material3) releases | read 2026-12-30 | Stable BOM only. Expressive APIs are stable in Material 3 1.5.0 |
 | Skills in `.claude/skills` | see [SOURCES.md](../.claude/skills/SOURCES.md) | All of them, with the deviations below |
 
-## Versions
+## Shared engine
+
+Use stable Rust, edition 2024. [Cargo.lock](../core/Cargo.lock) pins the complete graph.
+[Cargo-deny](https://embarkstudios.github.io/cargo-deny/cli/index.html) checks advisories, sources and
+licences against [the policy](../core/deny.toml). Update [NOTICE](../NOTICE) with dependencies.
+
+| Dependency | Purpose |
+|---|---|
+| `num-bigint`, `num-integer`, `num-rational`, `num-traits` | Exact fractions, powers and decimal rounding |
+| `unicode-normalization` | Match equivalent spellings and combining marks |
+| Jiff 0.2.46 and [jiff-tzdb](https://docs.rs/jiff-tzdb/latest/jiff_tzdb/) 0.1.10 | Calendar calculations, device TZif records and the fallback IANA database |
+| `serde_json`, `serde` | Preserve decimal literals in rate tables and stream test queries through the host command |
+| [UniFFI](https://mozilla.github.io/uniffi-rs/latest/) 0.33.0 | One native API for Kotlin and Swift. The generator runs only on the host |
+| `allocation-counter`, `regex`, `syn`, `proc-macro2` | Test allocation growth and check source boundaries with tokens and spans |
+
+## Android versions
 
 | Component | Version | Why |
 |---|---|---|
@@ -36,7 +51,9 @@ on 2026-12-30. `docs/ENGINEERING.md` wins over everything here.
 | Coroutines | 1.11.0 | Current stable |
 | JUnit | 6.1.3 in JVM modules, 4.13.2 in `:app` | Robolectric and the Compose test rule still use JUnit 4 |
 | Robolectric, Roborazzi | 4.18.1, 1.84.0 | Current stable; UI and screenshot tests without a device |
-| ArchUnit | 1.5.1 | Current stable |
+| Android NDK | 29.0.14206865 | Link at API 26 for arm64-v8a, armeabi-v7a, x86_64 and x86 with [16 KB page support](https://developer.android.com/guide/practices/page-sizes) |
+| JNA | 5.18.1 | Loads the generated UniFFI interface on Android and on the host JVM |
+| AndroidX Test Runner | 1.7.0 | Exercises the packaged native library on an emulator |
 | detekt | 2.0.0-alpha.8 | **Alpha.** The stable 1.23.8 predates Kotlin 2.5. This release is built against Kotlin 2.5.0 and AGP 9.5.3. It is a build tool and does not reach the APK |
 | ktlint rules, Compose rules | 2.0.0, 0.7.0 | The versions made for this detekt release |
 
@@ -62,5 +79,5 @@ proposes updates every week.
 
 ## Later
 
-Baseline profiles, Macrobenchmark and startup measurements need a device or an emulator. Until then the app uses
-the profiles that the Compose libraries bring.
+The app uses the profiles that the Compose libraries bring. Custom baseline profiles and
+Macrobenchmark are separate from the emulator test of the packaged library.

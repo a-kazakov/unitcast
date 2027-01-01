@@ -1,0 +1,33 @@
+//! Bind the roles of calendars, clocks and named zones to date and moment productions.
+use unitcast_parser::{Production::*, *};
+
+pub(super) fn rule() -> Rule {
+    Rule::new("datetime", &[])
+        .bind("", Calendar)
+        .bind("from-today", RelativeDay)
+        .bind("which-weekday-today", WeekdayToday)
+        .bind("now", CurrentMoment)
+        .bind("this", WeekOffset(0))
+        .bind("next", WeekOffset(1))
+        .bind("last", WeekOffset(-1))
+        .bind("next-weekday", WeekdayShift(1))
+        .bind("last-weekday", WeekdayShift(-1))
+        .bind("this-weekday", WeekdayShift(0))
+        .bind("ordinal", Ordinal)
+        .bind("of", DateJoin)
+        .bind("era", YearMark)
+        .bind("noon", ClockHour(12))
+        .bind("midnight", ClockHour(0))
+        .bind("half-past", HalfClock)
+        .bind("oclock", ClockSuffix)
+        .bind("oclock-before", ClockPrefix)
+        .bind("past-oclock", ClockMinute)
+        .bind("before-noon", Meridiem(true))
+        .bind("after-noon", Meridiem(false))
+        .bind("night", Night)
+        .bind("zone-before", ZoneFirst)
+        .bind("zone-after", ZoneLast)
+        .bind("iso-separator", TimeSeparator)
+        .bind("iso-utc", ZeroOffset)
+        .bind("unix", Epoch)
+}

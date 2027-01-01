@@ -1,0 +1,27 @@
+# id | radix | exponent | traits that accept it | unlikely abbreviation with these traits
+yotta|10|24|si,big|si
+zetta|10|21|si,big|si
+exa|10|18|si,big|si
+peta|10|15|si,big|si
+tera|10|12|si,big|
+giga|10|9|si,big|
+mega|10|6|si,big|
+kilo|10|3|si,big|
+hecto|10|2|si|si
+deca|10|1|si|si
+deci|10|-1|si|si
+centi|10|-2|si|si
+milli|10|-3|si|
+micro|10|-6|si|
+nano|10|-9|si|
+pico|10|-12|si|
+femto|10|-15|si|si
+atto|10|-18|si|si
+zepto|10|-21|si|si
+yocto|10|-24|si|si
+kibi|2|10|bin|
+mebi|2|20|bin|
+gibi|2|30|bin|
+tebi|2|40|bin|
+pebi|2|50|bin|
+exbi|2|60|bin|

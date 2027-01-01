@@ -1,0 +1,76 @@
+3:15 late	Dudeka 29, 2026, 3:15 late home
+3 late	Dudeka 29, 2026, 3:00 late home
+12 early	Dudeka 29, 2026, 12:00 early home
+12 late	Dudeka 29, 2026, 12:00 late home
+15 late	Dudeka 29, 2026, 3:00 late home
+0:30 early	Dudeka 29, 2026, 12:30 early home
+0:05	Dudeka 29, 2026, 12:05 early home
+23:59:58.5	Dudeka 29, 2026, 11:59:58 late home
+noon	Dudeka 29, 2026, 12:00 late home
+midnight	Dudeka 29, 2026, 12:00 early home
+now	Dudeka 29, 2026, 9:36 late home
+3 late far away	Dudeka 30, 2026, 3:00 late far away
+noon middle+05:30	Dudeka 30, 2026, 12:00 late middle+05:30
+now in far away	Dudeka 29, 2026, 9:36 late home → far away
+now far away middle	UnknownWord: far away
+far away 15:00 tomorrow	MissingOperator: tomorrow
+3 late far away in home	Dudeka 30, 2026, 3:00 late far away → home
+now to middle-03:00	Dudeka 29, 2026, 9:36 late home → middle-03:00
+1700000000 unix	1700000000 unix
+-5 unix	−5 unix
+1700000000 unix in far away	1700000000 unix → far away
+now in unix	Dudeka 29, 2026, 9:36 late home → unix
+5 unix + 3 zorks	5 unix + 3 zorks
+17:30 - 9:00	5:30 late − 9:00 early
+9:00 late - 5 late	9:00 late − 5:00 late
+9:00 - 17:30	5:30 late − 9:00 early
+9 early-5 late	5:00 late − 9:00 early
+9 early home - 5 late	Dudeka 29, 2026, 9:00 early home − Dudeka 29, 2026, 5:00 late home
+1:30 in zorklets	1 zork + 30 zorklets → zorklets
+0:45 in zorklings	45 zorklets → zorklings
+9 blips in 1:30	9 blips ÷ (1 zork + 30 zorklets)
+9 blips in 55:30	9 blips ÷ (55 zorklets + 30 zorklings)
+9 blips in 3:30:15	9 blips ÷ (3 zorks + 30 zorklets + 15 zorklings)
+2 * 1:30	2 × (1 zork + 30 zorklets)
+9 early + 1:30	Dudeka 29, 2026, 9:00 early home + (1 zork + 30 zorklets)
+25:00	25 zorklets
+17:30 12	MissingOperator: 12
+tomorrow + 25:00	Dudeka 30, 2026 + 25 zorklets
+1:30 wo zorklets	1 zork + 30 zorklets → zorklets
+1:30 zorkletone	1 zork + 30 zorklets → zorklets
+2 zorks 15 zorklets zorkletone	2 zorks + 15 zorklets → zorklets
+2 zorkone	2 zorks
+8:15 - 16:45 zorkone	4:45 late − 8:15 early → zorks
+5:30/bloop	(5 zorklets + 30 zorklings)/bloop
+5:30 per bloop	(5 zorklets + 30 zorklings)/bloop
+10 bloops at 5:30/bloop	10 bloops × ((5 zorklets + 30 zorklings)/bloop)
+5:30 / 2	(5 zorks + 30 zorklets) ÷ 2
+1:30 zorks	1.5 zorks
+1:30 zorks and zorklets	1 zork + 30 zorklets → zorks + zorklets
+5:30 zorks/blip	5.5 zorks/blip
+1:20 zorks	(4 ÷ 3) zorks
+30:30 zorks	30.5 zorks
+1:30:36 zorks	1.51 zorks
+3 zorks + 1:30 zorks	3 zorks + 1.5 zorks
+9:60	InvalidNumber: 9:60
+13 early	InvalidNumber: 13 early
+0 late	InvalidNumber: 0 late
+25:00 far away	InvalidNumber: 25:00 far away
+1:75 zorks	InvalidNumber: 1:75 zorks
+now to middle+20:00	InvalidNumber: middle+20:00
+1:30 blips	Syntax: blips
+noon middle+3	Dudeka 30, 2026, 12:00 late middle+03:00
+noon middle-3:30	Dudeka 30, 2026, 12:00 late middle-03:30
+noon middle+3 zorks	Dudeka 30, 2026, 12:00 late middle + 3 zorks
+tomorrow 15:00 now in far away	Dudeka 30, 2026, 3:00 late home → far away
+23:59:59 100 0:00:01	MissingOperator: 100
+12345 late	Syntax: late
+12345:00	12,345 zorklets
+5 + far away now	UnknownWord: far away
+5 + now far away	UnknownWord: far away
+1700000000 in far away	IncompatibleUnits: 1700000000 in far away
+far away 12345:00	InvalidNumber: far away 12345:00
+12345:00 in far away	InvalidNumber: 12345:00
+12345:00 in laue far away	InvalidNumber: 12345:00
+12345:00 in far away in home	InvalidNumber: 12345:00
+80 late far away	InvalidNumber: 80 late far away

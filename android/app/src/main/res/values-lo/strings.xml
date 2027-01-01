@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">lo</string>
+
+    <string name="query">ຄຳຖາມ</string>
+    <string name="query_hint">ແປງຫົວໜ່ວຍ ຫຼື ຄິດໄລ່</string>
+    <string name="clear">ລຶບລ້າງ</string>
+    <string name="more_options">ໂຕເລືອກອື່ນ</string>
+    <string name="copy">ສຳເນົາ</string>
+    <string name="copied">ສຳເນົາແລ້ວ</string>
+    <string name="copy_ways">ວິທີສຳເນົາ</string>
+    <string name="copy_number">ສະເພາະຕົວເລກ</string>
+    <string name="copy_exact">ຄ່າທີ່ແນ່ນອນ</string>
+    <string name="copy_with_units">ຕົວເລກພ້ອມຫົວໜ່ວຍ</string>
+    <string name="copy_formatted">ຈັດຮູບແບບແລ້ວ</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">10 ຕຳແໜ່ງທົດສະນິຍົມ</string>
+    <plurals name="copy_digits">
+        <item quantity="other">%1$s ຕົວເລກ</item>
+    </plurals>
+    <string name="exact_value">ຄ່າທີ່ແນ່ນອນ: %1$s</string>
+    <string name="approximately">ປະມານ %1$s</string>
+    <string name="history">ປະຫວັດ</string>
+    <string name="no_history">ຄຳຖາມຂອງທ່ານຈະສະແດງຢູ່ນີ້</string>
+    <string name="back">ກັບຄືນ</string>
+    <string name="clear_history">ລຶບລ້າງ</string>
+    <string name="history_cleared">ລຶບລ້າງປະຫວັດແລ້ວ</string>
+    <string name="undo">ຍົກເລີກ</string>
+    <string name="use_again">ໃຊ້ອີກຄັ້ງ</string>
+    <string name="rates_of">ອັດຕາແລກປ່ຽນ ວັນທີ\n%1$s</string>
+    <string name="unix_time">ເວລາ Unix</string>
+
+    <string name="how_it_works">ພິມສິ່ງທີ່ຕ້ອງການແປງ ຫຼື ຄິດໄລ່ ດ້ວຍຄຳສັບທຳມະດາ.</string>
+    <string name="try_this">ລອງພິມ:</string>
+    <string-array name="examples">
+        <item>฿100</item>
+        <item>6 ຟຸດເປັນແມັດ</item>
+        <item>95 °F</item>
+        <item>80 ຫຼຸດ 20%</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>15:00 ໂຕກຽວ</item>
+    </string-array>
+
+    <string name="unfinished">ຄຳຖາມຍັງບໍ່ຄົບຖ້ວນ</string>
+    <string name="unknown_word">ບໍ່ຮູ້ຈັກຄຳນີ້</string>
+    <string name="invalid_number">ບໍ່ແມ່ນຕົວເລກ ຫຼື ວັນທີທີ່ຖືກຕ້ອງ</string>
+    <string name="missing_operator">ຂາດເຄື່ອງໝາຍຄິດໄລ່ຢູ່ບ່ອນນີ້</string>
+    <string name="syntax">ສ່ວນນີ້ໃຊ້ຢູ່ບ່ອນນີ້ບໍ່ໄດ້</string>
+    <string name="incompatible_units">ຫົວໜ່ວຍເຫຼົ່ານີ້ໃຊ້ຮ່ວມກັນບໍ່ໄດ້</string>
+    <string name="too_complex">ຄຳຖາມຍາວເກີນໄປ</string>
+    <string name="undefined">ບໍ່ສາມາດກຳນົດຄ່າໄດ້</string>
+    <string name="out_of_domain">ບໍ່ມີຜົນລັບສຳລັບຄ່ານີ້</string>
+    <string name="too_large">ຕົວເລກໃຫຍ່ເກີນໄປ</string>
+    <string name="missing_rate">ບໍ່ມີອັດຕາແລກປ່ຽນສຳລັບສະກຸນເງິນນີ້</string>
+    <string name="internal_failure">ຄິດໄລ່ບໍ່ສຳເລັດ</string>
+
+    <string name="settings">ການຕັ້ງຄ່າ</string>
+    <string name="languages">ພາສາ</string>
+    <string name="languages_explained">ລຳດັບມີຜົນຕໍ່ຫົວໜ່ວຍທີ່ເລືອກເປັນຄ່າເລີ່ມຕົ້ນ.</string>
+    <string name="add_language">ເພີ່ມພາສາ</string>
+    <string name="search_language">ຄົ້ນຫາ</string>
+    <string name="no_such_language">ບໍ່ພົບພາສານີ້</string>
+    <string name="remove_language">ລຶບ %1$s ອອກ</string>
+    <string name="move_up">ຍ້າຍຂຶ້ນ</string>
+    <string name="move_down">ຍ້າຍລົງ</string>
+    <string name="exchange_rates">ອັດຕາແລກປ່ຽນ</string>
+    <string name="update_rates">ອັບເດດອັດຕາແລກປ່ຽນ</string>
+    <string name="rates_updated">ອັບເດດອັດຕາແລກປ່ຽນແລ້ວ</string>
+    <string name="rates_unchanged">ອັດຕາແລກປ່ຽນບໍ່ໄດ້ປ່ຽນແປງ</string>
+    <string name="rates_not_updated">ບໍ່ສາມາດອັບເດດອັດຕາແລກປ່ຽນໄດ້</string>
+    <string name="version">ເວີຊັນ</string>
+
+    <string name="about">ກ່ຽວກັບແອັບ</string>
+    <string name="source_code">ຊອສໂຄ້ດ</string>
+    <string name="privacy_policy">ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</string>
+    <string name="licences">ໃບອະນຸຍາດ</string>
+    <string name="data_and_libraries">ຂໍ້ມູນ ແລະ ໄລບຣາຣີ</string>
+    <string name="places">ສະຖານທີ່</string>
+    <string name="names_of_units">ຊື່ຫົວໜ່ວຍ ແລະ ວັນທີ</string>
+    <string name="libraries">ໄລບຣາຣີ</string>
+</resources>

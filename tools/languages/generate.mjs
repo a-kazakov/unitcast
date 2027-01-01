@@ -23,7 +23,7 @@ import { DIVISORS, PREFIXES, UNITS } from './units.mjs';
 const VERSION = '49.1.0';
 const PACKAGES = ['core', 'dates-full', 'localenames-full', 'numbers-full', 'rbnf', 'units-full'];
 const ROOT = new URL('../../', import.meta.url);
-const DATA = new URL('language/src/main/resources/net/akazakov/unitcast/language/', ROOT);
+const DATA = new URL('core/data/language/', ROOT);
 const CREDIT = `# From Unicode CLDR ${VERSION}, written by tools/languages/generate.mjs. Do not edit: write names.txt or words.txt.\n`;
 /** Languages that people write in two ways. Both are read, and the first one is shown. */
 const VARIANTS = { zh: ['zh', 'zh-Hant'], sr: ['sr', 'sr-Latn'] };
@@ -194,7 +194,7 @@ function calendarLines(code, languages) {
 
 // --- units.txt
 
-const file = 'units/src/main/resources/net/akazakov/unitcast/units/';
+const file = 'core/data/units/';
 const unitLines = own(`${file}units.txt`).filter((it) => !it.startsWith('&')).map((it) => it.split('|'));
 const prefixed = new Set(unitLines.filter((it) => it[3].split('+').includes('si')).map((it) => it[0]));
 const order = unitLines.map((it) => it[0]);
@@ -357,8 +357,7 @@ function unitFile(code, languages) {
 
 // --- places.txt
 
-const curated = [...readFileSync(new URL('language/src/main/kotlin/net/akazakov/unitcast/language/CuratedZones.kt', ROOT), 'utf8')
-  .matchAll(/Place\(([^)]*)\)/g)].map((it) => [...it[1].matchAll(/"([^"]*)"/g)].map((part) => part[1]));
+const curated = own('core/catalog/data/zones.txt').map((line) => line.split('|'));
 const known = new Map(curated.flatMap(([, name, ...others]) => [name, ...others].map((it) => [it.toLowerCase(), name])));
 const plain = (name) => name.normalize('NFD').replace(/(?![\u0900-\u1cff\u3099\u309a])[\p{M}\u200c\u200d]/gu, '').toLowerCase().replace(/[.'’]/g, '').replace(/-/g, ' ')
   .replace(/\bsaint\b/g, 'st').replace(/ı/g, 'i');

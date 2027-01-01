@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">pt</string>
+
+    <string name="query">Consulta</string>
+    <string name="query_hint">Converter ou calcular</string>
+    <string name="clear">Limpar</string>
+    <string name="more_options">Mais opções</string>
+    <string name="copy">Copiar</string>
+    <string name="copied">Copiado</string>
+    <string name="copy_ways">Formas de copiar</string>
+    <string name="copy_number">Só o número</string>
+    <string name="copy_exact">Valor exato</string>
+    <string name="copy_with_units">Número com unidades</string>
+    <string name="copy_formatted">Formatado</string>
+    <string name="copy_iso_utc">ISO 8601 em UTC</string>
+    <string name="copy_decimals">10 casas decimais</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s dígito</item>
+        <item quantity="many">%1$s dígitos</item>
+        <item quantity="other">%1$s dígitos</item>
+    </plurals>
+    <string name="exact_value">Valor exato: %1$s</string>
+    <string name="approximately">Aproximadamente %1$s</string>
+    <string name="history">Histórico</string>
+    <string name="no_history">Suas consultas aparecerão aqui</string>
+    <string name="back">Voltar</string>
+    <string name="clear_history">Limpar</string>
+    <string name="history_cleared">Histórico apagado</string>
+    <string name="undo">Desfazer</string>
+    <string name="use_again">Usar de novo</string>
+    <string name="rates_of">Câmbio de\n%1$s</string>
+    <string name="unix_time">Hora Unix</string>
+
+    <string name="how_it_works">Escreva uma conversão ou um cálculo com palavras simples.</string>
+    <string name="try_this">Por exemplo:</string>
+    <string-array name="examples">
+        <item>US$ 100</item>
+        <item>6 ft em cm</item>
+        <item>95 °F</item>
+        <item>20% off em 80</item>
+        <item>US$ 20 + € 10</item>
+        <item>sqrt(16)</item>
+        <item>15h Lisboa</item>
+    </string-array>
+
+    <string name="unfinished">A consulta não está completa</string>
+    <string name="unknown_word">Palavra desconhecida</string>
+    <string name="invalid_number">Não é um número nem uma data válida</string>
+    <string name="missing_operator">Falta um sinal de operação aqui</string>
+    <string name="syntax">Isto não se encaixa aqui</string>
+    <string name="incompatible_units">Estas unidades não podem ser combinadas</string>
+    <string name="too_complex">A consulta é longa demais</string>
+    <string name="undefined">Indefinido</string>
+    <string name="out_of_domain">Não há resultado para este valor</string>
+    <string name="too_large">O número é grande demais</string>
+    <string name="missing_rate">Não há taxa de câmbio para esta moeda</string>
+    <string name="internal_failure">Não foi possível concluir o cálculo</string>
+
+    <string name="settings">Configurações</string>
+    <string name="languages">Idiomas</string>
+    <string name="languages_explained">A ordem influencia as unidades escolhidas por padrão.</string>
+    <string name="add_language">Adicionar idioma</string>
+    <string name="search_language">Pesquisar</string>
+    <string name="no_such_language">Nenhum idioma com esse nome</string>
+    <string name="remove_language">Remover %1$s</string>
+    <string name="move_up">Mover para cima</string>
+    <string name="move_down">Mover para baixo</string>
+    <string name="exchange_rates">Taxas de câmbio</string>
+    <string name="update_rates">Atualizar as taxas de câmbio</string>
+    <string name="rates_updated">Taxas de câmbio atualizadas</string>
+    <string name="rates_unchanged">As taxas de câmbio não mudaram</string>
+    <string name="rates_not_updated">Não foi possível atualizar as taxas de câmbio</string>
+    <string name="version">Versão</string>
+
+    <string name="about">Sobre o app</string>
+    <string name="source_code">Código-fonte</string>
+    <string name="privacy_policy">Política de privacidade</string>
+    <string name="licences">Licenças</string>
+    <string name="data_and_libraries">Dados e bibliotecas</string>
+    <string name="places">Lugares</string>
+    <string name="names_of_units">Nomes de unidades e datas</string>
+    <string name="libraries">Bibliotecas</string>
+</resources>

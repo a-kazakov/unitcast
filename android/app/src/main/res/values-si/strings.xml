@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">si</string>
+
+    <string name="query">ආදානය</string>
+    <string name="query_hint">පරිවර්තනය කරන්න හෝ ගණනය කරන්න</string>
+    <string name="clear">හිස් කරන්න</string>
+    <string name="more_options">තවත් විකල්ප</string>
+    <string name="copy">පිටපත් කරන්න</string>
+    <string name="copied">පිටපත් කළා</string>
+    <string name="copy_ways">පිටපත් කරන ක්‍රම</string>
+    <string name="copy_number">අංකය පමණක්</string>
+    <string name="copy_exact">නිවැරදි අගය</string>
+    <string name="copy_with_units">ඒකක සමඟ අංකය</string>
+    <string name="copy_formatted">හැඩතල ගැන්වූ</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">දශම ස්ථාන 10</string>
+    <plurals name="copy_digits">
+        <item quantity="one">ඉලක්කම් %1$s</item>
+        <item quantity="other">ඉලක්කම් %1$s</item>
+    </plurals>
+    <string name="exact_value">නිවැරදි අගය: %1$s</string>
+    <string name="approximately">ආසන්න වශයෙන් %1$s</string>
+    <string name="history">ඉතිහාසය</string>
+    <string name="no_history">ඔබේ ගණනය කිරීම් මෙහි පෙන්වයි</string>
+    <string name="back">ආපසු</string>
+    <string name="clear_history">හිස් කරන්න</string>
+    <string name="history_cleared">ඉතිහාසය හිස් කළා</string>
+    <string name="undo">අස් කරන්න</string>
+    <string name="use_again">නැවත භාවිත කරන්න</string>
+    <string name="rates_of">විනිමය අනුපාත\n%1$s</string>
+    <string name="unix_time">Unix වේලාව</string>
+
+    <string name="how_it_works">පරිවර්තනය හෝ ගණනය සාමාන්‍ය වචනවලින් ලියන්න.</string>
+    <string name="try_this">මෙය උත්සාහ කරන්න:</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>අඩි 6 මීටර් වලින්</item>
+        <item>95 °F</item>
+        <item>80ට 20% වට්ටමක්</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>පස්වරු 3 ඩුබායි</item>
+    </string-array>
+
+    <string name="unfinished">ආදානය සම්පූර්ණ නැත</string>
+    <string name="unknown_word">නොදන්නා වචනයක්</string>
+    <string name="invalid_number">වලංගු අංකයක් හෝ දිනයක් නොවේ</string>
+    <string name="missing_operator">මෙහි + හෝ − වැනි ලකුණක් අඩුයි</string>
+    <string name="syntax">මෙය මෙතැනට නොගැළපේ</string>
+    <string name="incompatible_units">මෙම ඒකක එකට යොදාගත නොහැක</string>
+    <string name="too_complex">ආදානය දිග වැඩියි</string>
+    <string name="undefined">අර්ථ දක්වා නැත</string>
+    <string name="out_of_domain">මෙම අගයට ප්‍රතිඵලයක් නැත</string>
+    <string name="too_large">සංඛ්‍යාව විශාල වැඩියි</string>
+    <string name="missing_rate">මෙම මුදලට විනිමය අනුපාතයක් නැත</string>
+    <string name="internal_failure">ගණනය කළ නොහැකි විය</string>
+
+    <string name="settings">සැකසීම්</string>
+    <string name="languages">භාෂා</string>
+    <string name="languages_explained">අනුපිළිවෙළ පෙරනිමියෙන් තෝරන ඒකකවලට බලපායි.</string>
+    <string name="add_language">භාෂාවක් එක් කරන්න</string>
+    <string name="search_language">සොයන්න</string>
+    <string name="no_such_language">එවැනි භාෂාවක් නැත</string>
+    <string name="remove_language">%1$s ඉවත් කරන්න</string>
+    <string name="move_up">ඉහළට ගෙන යන්න</string>
+    <string name="move_down">පහළට ගෙන යන්න</string>
+    <string name="exchange_rates">විනිමය අනුපාත</string>
+    <string name="update_rates">විනිමය අනුපාත යාවත්කාලීන කරන්න</string>
+    <string name="rates_updated">විනිමය අනුපාත යාවත්කාලීන කරන ලදි</string>
+    <string name="rates_unchanged">විනිමය අනුපාත වෙනස් වී නැත</string>
+    <string name="rates_not_updated">විනිමය අනුපාත යාවත්කාලීන කළ නොහැකි විය</string>
+    <string name="version">අනුවාදය</string>
+
+    <string name="about">යෙදුම ගැන</string>
+    <string name="source_code">මූල කේතය</string>
+    <string name="privacy_policy">පෞද්ගලිකත්ව ප්‍රතිපත්තිය</string>
+    <string name="licences">බලපත්‍ර</string>
+    <string name="data_and_libraries">දත්ත සහ පුස්තකාල</string>
+    <string name="places">ස්ථාන</string>
+    <string name="names_of_units">ඒකක සහ දිනවල නම්</string>
+    <string name="libraries">පුස්තකාල</string>
+</resources>

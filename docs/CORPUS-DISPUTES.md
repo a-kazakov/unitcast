@@ -1,6 +1,6 @@
 # Disputed rows of the example corpus
 
-`corpus/src/test/resources/corpus.jsonl` is never edited to make a test pass. A row changes only together with the
+`core/data/corpus/corpus.jsonl` is never edited to make a test pass. A row changes only together with the
 rule behind it, in the same pull request. A row that contradicts another row or a decision in
 [LANGUAGE.md](LANGUAGE.md) is listed here and left out by its id in `CorpusTest`, which also checks that the row
 still disagrees.

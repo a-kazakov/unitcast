@@ -1,0 +1,10 @@
+# References into the unit tables. The clock and the distance from today are independent of the output language.
+clock hour
+calendar-day day
+calendar-month month
+currency-dimension S
+base-currency USD
+powers meter
+main-currencies 7
+circle-constant pi
+exclude-rates pi

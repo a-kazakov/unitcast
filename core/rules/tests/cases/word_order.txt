@@ -1,0 +1,165 @@
+5 bloops kiom blips	5 bloops → blips
+kiom blips in 5 bloops	5 bloops → blips
+5 bloops kiom blips postea	5 bloops → blips
+5 zorks kajduono kiom zorklets	5 zorks + 0.5 zorks → zorklets
+5 zorks duonajo kiom zorklets	5 zorks + 0.5 zorks → zorklets
+5 zorks duonajo zorkletone	5 zorks + 0.5 zorks → zorklets
+5 zorks and duono zorkletone	5 zorks + (1 ÷ 2) zorks → zorklets
+5 zorks duonajo zorklets	5 zorks + (1 ÷ 2) zorklets
+kiom blips in bloop	1 bloop → blips
+kiom blips per bloop	1 bloop → blips
+kiom blips bloop	1 bloop → blips
+blips in bloop	1 blip → bloops
+kiom blips 5 bloops	5 bloops → blips
+kiom blips wo bloop	1 bloop → blips
+kiom unubloop in blips	1 bloop → blips
+kiom unublip in enbloop	1 bloop → blips
+kiom blips 5 bloops la	5 bloops → blips
+kiom zorklets 5 zorks postea	5 zorks → zorklets
+kiom blips in la bloop	1 bloop → blips
+kiom blips la bloop	1 bloop → blips
+zorks from 9:00 to 17:30	5:30 late − 9:00 early → zorks
+kiom zorkages between Primo 5 and Primo 9	Primo 9, 2027 − Primo 5, 2027 → zorkages
+Primo 5 poi 3 zorkages	Primo 5, 2027 + 3 zorkages
+Primo 5 poi 3 zorkages ago	Primo 5, 2027 − 3 zorkages
+from Primo 5 3 zorkages	Primo 5, 2027 + 3 zorkages
+Primo 5 gise	Primo 5, 2027 − Dudeka 29, 2026
+Primo 5 kiom zorks gise	Primo 5, 2027 − Dudeka 29, 2026 → zorks
+Primo 5 gise kiom zorks gise	Primo 5, 2027 − Dudeka 29, 2026 → zorks
+9:00-17:00 kiom zorks gise	5:00 late − 9:00 early → zorks
+23:00 kiom zorklets gise	Dudeka 29, 2026, 11:00 late home − Dudeka 29, 2026, 9:36 late home → zorklets
+25:00 kiom zorklets gise	IncompatibleUnits: 25:00 kiom zorklets gise
+until Primo 5	Primo 5, 2027 − Dudeka 29, 2026
+100 FRB wo 5 zorks	100 FRB ÷ 5 zorks
+100 FRB wo zork	100 FRB/zork
+100 FRB wo zork wo FRB per zorklet	100 FRB/zork → FRB/zorklet
+100 FRB wo zork wo FRB wo zorklet	100 FRB/zork → FRB/zorklet
+100 FRB wo 100 blips wo FRB/bloop	100 FRB ÷ 100 blips → FRB/bloop
+100 FRB wo zork wo 5 zorks wo drecks	100 FRB/zork × 5 zorks → drecks
+100 FRB wo 5 zorks wo drecks	100 FRB ÷ 5 zorks → drecks/zork
+12 blips wo zork wo zorklets/bloop	12 blips/zork → zorklets/bloop
+8 zorklets wo zork wo 5 zorks wo zorklets	8 zorklets/zork × 5 zorks → zorklets
+8 zorklets wo zorks	8 zorklets → zorks
+8 zorklets wo zork wo zorks	8 zorklets/zork → zorks/zork
+8 zorklets wo zork wo zorklings wo zorkage	8 zorklets/zork → zorklings/zorkage
+5 zorks at 8 zorklets wo zork wo zorklets	5 zorks × 8 zorklets/zork → zorklets
+5 zorkages at 8 zorklets wo zork	IncompatibleUnits: 5 zorkages at 8 zorklets wo zork
+10 blips * euler	10 blips × euler
+10 blips / euler	10 blips ÷ euler
+10 blips / (euler)	10 blips ÷ euler
+5 euler to blips	5 bloops → blips
+10 glims/euler to glims/blip	10 glims/bloop → glims/blip
+5 bloopsn in blips	5 bloops → blips
+5 bloops kurblips	5 bloops → blips
+noon kurfar away	Dudeka 29, 2026, 12:00 late home → far away
+5 bloopsx in blips	UnknownWord: bloopsx
+3 zorks poste	Dudeka 29, 2026, 9:36 late home + 3 zorks
+pasinte 3 zorks	Dudeka 29, 2026, 9:36 late home − 3 zorks
+pasinte zork	Dudeka 29, 2026, 9:36 late home − 1 zork
+zork ago	Dudeka 29, 2026, 9:36 late home − 1 zork
+cente 20 of 50 blips	20% × 50 blips
+cente dudek of 50 blips	20% × 50 blips
+50 blips ies 20%	20% × 50 blips
+20% rabate 50 blips	50 blips − 20% × 50 blips
+50 blips ies 0.5	0.5 × 50 blips
+50 blips ies -20%	50 blips − 20% × 50 blips
+50 blips ies 20% rabato	50 blips − 20% × 50 blips
+20% 50 blips iesante	20% × 50 blips
+50 blips 20 percenta	20% × 50 blips
+50 blips 20% rabato	50 blips − 20% × 50 blips
+50 blips - 20% rabato	50 blips − 20% × 50 blips
+50 blips rabatante 20%	50 blips − 20% × 50 blips
+rabatante 20% of 50 blips	50 blips − 20% × 50 blips
+rabatante 20% 50 blips	50 blips − 20% × 50 blips
+rabatante 20% on 50	50 − 20% × 50
+rabatante 20% for 50 blips	50 blips − 20% × 50 blips
+rabatante 20% per 50 blips	50 blips − 20% × 50 blips
+20% rabato in 50 blips	50 blips − 20% × 50 blips
+50 blips for 20% rabato	50 blips − 20% × 50 blips
+50 blips daure 20% rabato	50 blips − 20% × 50 blips
+rabatante 20% on 50 blips in bloops	50 blips − 20% × 50 blips → bloops
+rabatante 20% rabate 50 blips	50 blips − 20% × 50 blips
+20% rabato	(100 − 20)%
+50 blips 8 dekonoj	50 blips − 20% × 50 blips
+50 blips 7.5 dekonoj	50 blips − 25% × 50 blips
+50 blips ies 75 dekonoj	50 blips − 25% × 50 blips
+8 dekonoj of 50 blips	50 blips − 20% × 50 blips
+zork pere 20 blips	20 blips/zork
+3 zorks pere 20 blips	20 blips ÷ 3 zorks
+gribble pere 20 blips	20 blips ÷ 1000 FRB
+20 blips 5 zorks daure	20 blips ÷ 5 zorks
+20 blips/zork 5 zorks daure	20 blips/zork × 5 zorks
+20 blips 5 blips/zork rapide	20 blips ÷ 5 blips/zork
+12 * 20 blips 5 blips/zork rapide	12 × 20 blips ÷ 5 blips/zork
+3 8000 blips rapide 20% rabato	Syntax: %
+zork pere 5 blips 8 blips rapide 20% rabato	(5 blips ÷ 8 blips)/zork − 20% × (5 blips ÷ 8 blips)/zork
+5 blips/zork for 20 blips	20 blips ÷ 5 blips/zork
+5 blips/zork at 20 blips	20 blips ÷ 5 blips/zork
+5 blips/zork at 3 zorks	5 blips/zork × 3 zorks
+at 5 blips/zork 20 blips	20 blips ÷ 5 blips/zork
+at 5 blips/zork for 3 zorks	5 blips/zork × 3 zorks
+at 8 zorks/zorkage 40 zorks	40 zorks ÷ 8 zorks/zorkage
+8 zorks/zorkage for 40 zorks	40 zorks ÷ 8 zorks/zorkage
+3:00 late far away home now	Dudeka 30, 2026, 3:00 late far away → home
+3:00 late far away now in home	Dudeka 30, 2026, 3:00 late far away → home
+3:00 late far away in home now	Dudeka 30, 2026, 3:00 late far away → home
+tomorrow at 3:00 late in far away in middle	Dudeka 30, 2026, 3:00 late far away → middle
+Primo 5 3:00 late to far away to middle	Primo 5, 2027, 3:00 late far away → middle
+now in far away in middle	Dudeka 29, 2026, 9:36 late home → far away → middle
+3 horloge	Dudeka 29, 2026, 3:00 early home
+tri horloge	Dudeka 29, 2026, 3:00 early home
+late 3 horloge 20 poe	Dudeka 29, 2026, 3:20 late home
+3 horloge kajduono late	Dudeka 29, 2026, 3:30 late home
+tomorrow 3 horloge	Dudeka 30, 2026, 3:00 early home
+9:30 zorko	9.5 zorks
+9:30 zorko + 1 zork	9.5 zorks + 1 zork
+horo 9:30 zorko	Dudeka 29, 2026, 9:30 early home
+tomorrow 9:30 zorko	Dudeka 30, 2026, 9:30 early home
+from 9:30 zorko to 17 zorko	5:00 late − 9:30 early
+horo 15	Dudeka 29, 2026, 3:00 late home
+5 late	Dudeka 29, 2026, 5:00 late home
+5 late gribble	5 FRB
+5 dua gribble	5 FRB
+tomorrow horo 15.30	Dudeka 30, 2026, 3:30 late home
+horo 15 far away	Dudeka 30, 2026, 3:00 late far away
+sunhoro 3 early	Dudeka 29, 2026, 9:00 early home
+sunhoro 9 late	Dudeka 29, 2026, 3:00 late home
+sunhoro 7	Dudeka 29, 2026, 1:00 late home
+sunhoro 09:00	Dudeka 29, 2026, 9:00 early home
+2 vespere	Dudeka 29, 2026, 8:00 late home
+duontria	Dudeka 29, 2026, 2:30 early home
+duontria late	Dudeka 29, 2026, 2:30 late home
+3 nokte	Dudeka 29, 2026, 3:00 early home
+11 nokte	Dudeka 29, 2026, 11:00 late home
+12 nokte	Dudeka 29, 2026, 12:00 early home
+zorkages until Primo 5 2027	Primo 5, 2027 − Dudeka 29, 2026 → zorkages
+zorks until 11:00 late	Dudeka 29, 2026, 11:00 late home − Dudeka 29, 2026, 9:36 late home → zorks
+zorks until 9:00 early	Dudeka 30, 2026, 9:00 early home − Dudeka 29, 2026, 9:36 late home → zorks
+kiom zorkages until Primo 5 2027	Primo 5, 2027 − Dudeka 29, 2026 → zorkages
+far away zono 3:00 late	Dudeka 30, 2026, 3:00 late far away
+far away ies 3:00 late	Dudeka 30, 2026, 3:00 late far away
+3:00 late laue far away	Dudeka 30, 2026, 3:00 late far away
+far away now	Dudeka 29, 2026, 9:36 late home → far away
+2027 jaro Primo 5	Primo 5, 2027
+5.1.2027	Primo 5, 2027
+2027.1.5	Primo 5, 2027
+2027. 1. 5.	Primo 5, 2027
+5. 1. 2027	Primo 5, 2027
+5.1.2027.	Primo 5, 2027
+2027 jaro 5 Primo	Primo 5, 2027
+2 milion 500 mylo blips	2,500,000 blips
+3 miriado 5 mylo blips	35,000 blips
+tri mylo dusento miriado blips	32,000,000 blips
+dusentodudektri blips	223 blips
+2 kajduono blips	2.5 blips
+kiom blips in a zork	IncompatibleUnits: kiom blips in a zork
+5 bloops kurblipsn	5 bloops → blips
+kiom blorps bloops + blips	1 blorp → bloops + blips
+(50 blips daure 20% rabato) / 2	(50 blips − 20% × 50 blips) ÷ 2
+kiom blips in in bloop	Syntax: in
+kiom blips in / bloop	Syntax: /
+50 blips ies 20% rabato 5 glims	MissingOperator: 5
+5 blips in bloops rabatante 20%	MissingOperator: rabatante
+kiom blips per zork 3 bloops/zorklet	3 bloops/zorklet → blips/zork
+kiom blips per bloop 255	255 → blips/bloop
+kiom blips per bloop squareroot 16	squareroot(16) → blips/bloop

@@ -20,13 +20,13 @@ change adds or makes worse, each with the file, the line and an input or state t
 
 ### Parser
 
-- The core has no `if` or `when` on a concrete word, unit, dimension or currency. Safe path: a new rule
+- The core never branches on a concrete word, unit, dimension, language or currency. Use a new rule
   or catalog data.
 - No unit, currency, dimension, symbol, alias or prefix appears in a parser module, including comments
-  and tests. Safe path: the invented test catalog. The words come from the `Vocabulary` of the data
-  modules, which must be derived from their tables.
-- Each context-dependent word is one package in `:parser:rules` with a documented contract and its own
-  tests. A rule does not use another rule; the core does not use any rule.
+  and tests. Use the invented test catalog. The architecture checks must derive the forbidden
+  vocabulary from the catalog tables.
+- Each context-dependent word is one module in `core/rules` with a documented contract and its own
+  tests. A rule does not use another rule. The parser has no dependency on the rules crate.
 - Rules see roles, dimensions and written numerators and denominators, never the identity of a unit.
 - The parser never sees a conversion factor or an exchange rate.
 - Every node keeps its source span. Errors carry a span and a typed reason, not a message string.
@@ -36,11 +36,15 @@ change adds or makes worse, each with the file, the line and an input or state t
 
 ### Modules and architecture tests
 
-- Dependencies follow the table in `CLAUDE.md`. A new edge in `modulePolicies` needs a reason in the
-  pull request description.
+- Dependencies follow the table in `CLAUDE.md`. Explain any new edge in Rust’s `module_policies` or
+  Android’s `modulePolicies` in the pull request description.
 - An architecture test is not weakened, skipped or given an exception to let a change pass. Each check
   keeps a deliberate violation that proves it can fail.
 - Adding a language does not touch the parser or the evaluator.
+- Every crate forbids unsafe code. Keep checked arithmetic and size, stack and search bounds.
+  A query must return an answer or a typed error, even through the native boundary.
+- Change the native API in `core/bindings` and regenerate the Kotlin files with
+  `android/tools/generate-bindings.sh`. Screen tests use a fake calculator.
 
 ### Numbers, units and rates
 

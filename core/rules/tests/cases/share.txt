@@ -1,0 +1,57 @@
+share 20 of 80	20 ÷ 80 → %
+20 of 80 share	20 ÷ 80 → %
+share-of 80 20	20 ÷ 80 → %
+20 share-of 80	20 ÷ 80 → %
+80 share-after 20	20 ÷ 80 → %
+20 80 share-after	20 ÷ 80 → %
+20 in % of 80	20 ÷ 80 → %
+20 to % of 80	20 ÷ 80 → %
+3 blips in % of 12 blips	3 blips ÷ 12 blips → %
+15 + 5 in % of 60 + 20	(15 + 5) ÷ (60 + 20) → %
+(20 in % of 80) * 2	(20 ÷ 80 → %) × 2
+20 in % of	Incomplete: of
+la 20 % of 80	20% × 80
+20 la in % of 80	20 ÷ 80 → %
+20 la % of 80	IncompatibleUnits: 20 la % of 80
+20 of 80 in %	20 ÷ 80 → %
+20 of 80 to %	20 ÷ 80 → %
+20 of 80	20 × 80
+20% of 80	20% × 80
+20 of 80 in base 7	20 × 80 → base 7
+20% of 80 in %	20% × 80 → %
+20z of 80z in %	20,000 ÷ 80,000 → %
+-20 of 80 in %	−20 ÷ 80 → %
+-20z of 80z in %	−20,000 ÷ 80,000 → %
+-duono of 80 in %	−(1 ÷ 2) × 80 → %
+(20 + 5) of 80 in %	(20 + 5) ÷ 80 → %
+0.5 of 2 in %	0.5 ÷ 2 → %
+20 of 80 + 20 in %	20 ÷ (80 + 20) → %
+20z of 80z share	20,000 ÷ 80,000 → %
+duono of 80 in %	1 ÷ 2 × 80 → %
+(20 of 80 in %)	20 ÷ 80 → %
+(20 of 80 in %) * 2	(20 ÷ 80 → %) × 2
+(20 of 80 share)	20 ÷ 80 → %
+20 of 80 wo kota	20 ÷ 80 → %
+3 blips of 12 blips	3 blips ÷ 12 blips
+share 3 blips of 2 bloops	3 blips ÷ 2 bloops → %
+3 blips share-of 2 bloops	3 blips ÷ 2 bloops → %
+3 blips of 2 zorks	IncompatibleUnits: 3 blips of 2 zorks
+3 blips share-of 2 zorks	IncompatibleUnits: 3 blips share-of 2 zorks
+20 out-of 80	20 ÷ 80
+20 out-of 80 in %	20 ÷ 80 → %
+1 + 20 out-of 80	1 + 20 ÷ 80
+(40 - 60) of 80 in %	(40 − 60) ÷ 80 → %
+(30 + 10 + 5 - 25) of 80 in %	(30 + 10 + 5 − 25) ÷ 80 → %
+-(40 - 60) of 80 in %	−(40 − 60) ÷ 80 → %
+(0.2 + 0.3) of 2 in %	(0.2 + 0.3) ÷ 2 → %
+(1/2) of 80 in %	1 ÷ 2 × 80 → %
+(2z + 3z) of 10z + 10z in %	(2000 + 3000) ÷ (10,000 + 10,000) → %
+-((1 + 2) * (3 + 4) + 5) of 50 + 2 in %	−((1 + 2) × (3 + 4) + 5) ÷ (50 + 2) → %
+5 + (1 + 2 + 3 + 4) of 20 in %	5 + (1 + 2 + 3 + 4) ÷ 20 → %
+20 of 80 30 in %	MissingOperator: 30
+-½ of 80 in %	−(1 ÷ 2) × 80 → %
+(1 / 2) of 80 in %	1 ÷ 2 ÷ 80 → %
+(-40 / 2) of 80 in %	−40 ÷ 2 ÷ 80 → %
+(-40/2) of 80 in %	−(40 ÷ 2) ÷ 80 → %
+20 + 20 80 share-after	(20 + 20) ÷ 80 → %
+(1z / 2z) of 80 in %	1000 ÷ 2000 ÷ 80 → %

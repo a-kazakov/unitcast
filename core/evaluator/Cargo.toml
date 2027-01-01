@@ -1,0 +1,14 @@
+[package]
+name = "unitcast-evaluator"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+unitcast-catalog = { path = "../catalog" }
+unitcast-number = { path = "../number" }
+unitcast-parser = { path = "../parser" }
+jiff = { version = "0.2", default-features = false, features = ["std"] }

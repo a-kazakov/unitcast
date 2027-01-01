@@ -1,0 +1,124 @@
+# The French words. The header of ../common/words.txt explains the lines.
+silent: combien de, combien, combien font, combien fait, c'est, convertir, le, les, la, avec une, avec un, avec, combien d', font, fait, calcule, calculer, s'il vous plaît, s'il te plaît, svp, stp, combien vaut, combien valent, quel est, quelle est, convertis, convertissez, taux de change, cours, taux de change du, cours du, cours de, taux de change aujourd'hui, cours du jour, représente, représentent
+# --- words of rules
+per: par, au, à la, à l', le, la, l'
+per-after: -
+how-many: combien de, combien d'
+for: pour, pendant
+for-after: -
+over: sur
+in: en, dans, font, fait, vaut, valent, égale
+to: vers, à
+into: -
+of: de, du, des, d'
+of-after: -
+on: sur
+off: de réduction sur, de remise sur, de rabais sur, de moins sur
+percent-off: -
+off-after: de remise, de réduction, de rabais, remise, réduction
+off-before: remise de, réduction de, rabais de, remise, réduction
+by: sur, par
+choose: parmi
+at: à, au, le
+at-after: -
+article: un, une
+each: chaque, chacun, chacune
+percent: pour cent, pourcent, pourcents
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: plus que, plus que les
+less-than: moins que
+modulo: modulo
+after: après
+before: avant
+from: de, du, à partir de, depuis
+from-after: -
+ago: plus tôt
+ago-before: il y a
+ahead-before: dans, d'ici
+ahead-after: plus tard, après
+between: entre
+and: et, et le
+until: à, au, jusqu'à, jusqu'au
+until-after: -
+out-of: -
+share: quel pourcentage est, quel pourcentage représente, quel pourcentage représentent, quel pourcentage font, quel pourcentage, combien de pourcent, combien de pour cent, quel % est, quel % représente, quel % représentent, quel % font, quel %
+share-of: quel pourcentage de, quel pourcentage des, quel pourcentage d', quel % de, quel % des, quel % d'
+share-after: -
+percent-change: variation en pourcentage, évolution en pourcentage, variation en %, pourcentage de variation, augmentation en pourcentage, pourcentage d'augmentation, pourcentage de diminution, taux de variation
+rate: taux de change, cours, taux de change du, cours du, cours de, taux de change aujourd'hui, cours du jour
+base: base, en base
+radix 16: hexadécimal
+radix 2: binaire
+radix 8: octal
+radix 10: décimal
+roman: chiffres romains, chiffre romain, nombres romains, numération romaine, romain
+fraction: fraction, forme de fraction
+decimal-mark: virgule
+# --- dates and times
+ordinal: er, ère
+era: -
+now: maintenant, heure, l'heure, quelle heure est-il, heure actuelle, quelle heure, quelle heure est il
+noon: midi
+midnight: minuit
+before-noon: du matin, heures du matin, heure du matin
+after-noon: de l'après-midi, du soir, heures du soir, heures de l'après-midi
+night: de la nuit, heures de la nuit
+oclock: h, heures, heure
+oclock-before: -
+and-half: et demie, et demi, et demi de, et demi d'
+past-oclock: min, minutes
+zone-before: heure de, heure d'
+zone-after: -
+this: ce, cette
+next: prochain, prochaine
+last: dernier, dernière
+place-ending: -
+which-weekday: jour de la semaine, quel jour de la semaine est, quel jour de la semaine, quel jour est, quel jour est le, quel jour tombe le, quel jour tombe, quel jour était le, quel jour
+which-weekday-today: date d'aujourd'hui, date du jour, quel jour sommes-nous, quel jour est-on, quel jour est-ce aujourd'hui, quel jour on est, quelle est la date d'aujourd'hui, on est quel jour, quelle date sommes-nous, la date d'aujourd'hui
+zone-difference: décalage horaire entre, décalage horaire, décalage entre, différence d'heure entre, différence horaire entre
+place London: Londres
+# --- arithmetic
+plus: plus
+minus: moins
+times: fois, multiplié par
+divided-by: divisé par
+to-the-power-of: puissance, à la puissance
+exponent-after 2: au carré, carré, carrés, carrée, carrées
+exponent-after 3: au cube, cube, cubes
+exponent-before 2: -
+exponent-before 3: -
+dozen: douzaine, douzaines, douzaine de, douzaines de
+part 2: demi, demie, moitié, moitié de, demi de, demi d', demie de, demie d'
+part 3: tiers
+part 4: quart, quarts
+letters-alone 3: k
+letters 6: M, mio
+letters 9: Md, Mds
+letters 12: -
+number 1: un, une
+number 1000: mille, millier, milliers
+number 1000000: million, millions, million de, millions de, million d', millions d'
+number 1000000000: milliard, milliards, milliard de, milliards de, milliard d', milliards d'
+number 1000000000000: billion, billions
+# --- functions; the international names are always known
+function sqrt: racine carrée de, racine de, racine carrée, racine
+function cbrt: racine cubique de, racine cubique
+function sin: sinus de, sinus
+function cos: cosinus de, cosinus
+function tan: tangente de, tangente
+function ln: logarithme naturel de, logarithme naturel, logarithme népérien de, logarithme népérien
+function log: logarithme de, logarithme
+function abs: valeur absolue de, valeur absolue
+function average: moyenne de, moyenne
+function sum: somme de, somme
+function min: minimum de
+function max: maximum de
+function factorial: factorielle de, factorielle
+function-after average: -
+function lcm: plus petit commun multiple de, plus petit commun multiple, ppcm de, ppcm
+function gcd: plus grand commun diviseur de, plus grand commun diviseur, pgcd de, pgcd
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: factorielle

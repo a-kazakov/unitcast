@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">sq</string>
+
+    <string name="query">Kërkesa</string>
+    <string name="query_hint">Konverto ose llogarit</string>
+    <string name="clear">Pastro</string>
+    <string name="more_options">Opsione të tjera</string>
+    <string name="copy">Kopjo</string>
+    <string name="copied">U kopjua</string>
+    <string name="copy_ways">Mënyrat e kopjimit</string>
+    <string name="copy_number">Vetëm numri</string>
+    <string name="copy_exact">Vlera e saktë</string>
+    <string name="copy_with_units">Numri me njësi</string>
+    <string name="copy_formatted">I formatuar</string>
+    <string name="copy_iso_utc">ISO 8601 në UTC</string>
+    <string name="copy_decimals">10 shifra dhjetore</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s shifër</item>
+        <item quantity="other">%1$s shifra</item>
+    </plurals>
+    <string name="exact_value">Vlera e saktë: %1$s</string>
+    <string name="approximately">Afërsisht %1$s</string>
+    <string name="history">Historiku</string>
+    <string name="no_history">Kërkesat tuaja do të shfaqen këtu</string>
+    <string name="back">Prapa</string>
+    <string name="clear_history">Pastro</string>
+    <string name="history_cleared">Historiku u pastrua</string>
+    <string name="undo">Zhbëj</string>
+    <string name="use_again">Përdor përsëri</string>
+    <string name="rates_of">Kurset më\n%1$s</string>
+    <string name="unix_time">Koha Unix</string>
+
+    <string name="how_it_works">Shkruani një konvertim ose një llogaritje me fjalë të thjeshta.</string>
+    <string name="try_this">Për shembull:</string>
+    <string-array name="examples">
+        <item>100 €</item>
+        <item>6 këmbë në cm</item>
+        <item>95 °F</item>
+        <item>20% ulje nga 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 Londër</item>
+    </string-array>
+
+    <string name="unfinished">Kërkesa nuk është e plotë</string>
+    <string name="unknown_word">Fjalë e panjohur</string>
+    <string name="invalid_number">Nuk është numër ose datë e vlefshme</string>
+    <string name="missing_operator">Këtu mungon një shenjë veprimi</string>
+    <string name="syntax">Kjo nuk përshtatet këtu</string>
+    <string name="incompatible_units">Këto njësi nuk përputhen</string>
+    <string name="too_complex">Kërkesa është shumë e gjatë</string>
+    <string name="undefined">E papërcaktuar</string>
+    <string name="out_of_domain">Nuk ka rezultat për këtë vlerë</string>
+    <string name="too_large">Numri është shumë i madh</string>
+    <string name="missing_rate">Nuk ka kurs këmbimi për këtë monedhë</string>
+    <string name="internal_failure">Llogaritja dështoi</string>
+
+    <string name="settings">Cilësimet</string>
+    <string name="languages">Gjuhët</string>
+    <string name="languages_explained">Renditja ndikon se cilat njësi zgjidhen si parazgjedhje.</string>
+    <string name="add_language">Shto gjuhë</string>
+    <string name="search_language">Kërko</string>
+    <string name="no_such_language">Nuk ka gjuhë të tillë</string>
+    <string name="remove_language">Hiq: %1$s</string>
+    <string name="move_up">Lëviz lart</string>
+    <string name="move_down">Lëviz poshtë</string>
+    <string name="exchange_rates">Kurset e këmbimit</string>
+    <string name="update_rates">Përditëso kurset e këmbimit</string>
+    <string name="rates_updated">Kurset e këmbimit u përditësuan</string>
+    <string name="rates_unchanged">Kurset e këmbimit nuk kanë ndryshuar</string>
+    <string name="rates_not_updated">Kurset e këmbimit nuk mund të përditësoheshin</string>
+    <string name="version">Versioni</string>
+
+    <string name="about">Rreth aplikacionit</string>
+    <string name="source_code">Kodi burimor</string>
+    <string name="privacy_policy">Politika e privatësisë</string>
+    <string name="licences">Licencat</string>
+    <string name="data_and_libraries">Të dhënat dhe libraritë</string>
+    <string name="places">Vendet</string>
+    <string name="names_of_units">Emrat e njësive dhe të datave</string>
+    <string name="libraries">Libraritë</string>
+</resources>

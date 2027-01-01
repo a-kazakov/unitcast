@@ -1,0 +1,27 @@
+# CLDR names with a different common meaning. Language, then the forms that have that meaning.
+bs|četvrtina|četvrtine
+ca|quart|quarts
+gl|cuarto|cuartos
+hr|četvrtina|četvrtine
+it|quarto|quarti
+nb|kWh per 100 km|kWh per 100 kilometers
+sl|četrtina|četrtini|četrtine|četrtin
+sq|çerek|çerekë
+es|julio
+is|júl
+he|מאה
+mn|зуун
+eu|ale
+fa|دانه
+lo|ອັນ
+pl|sztuka|sztuki|sztuk
+cs|vteřina|vteřiny|vteřin
+bn|শতক
+my|ဟက်တိုမီတာ
+si|නාවික සැතපුම්
+km|គ្រាប់|អា
+sw|kila sekunde
+az|dek
+ml|tn
+rm|fm
+zu|CD|ac|dec|c|pm

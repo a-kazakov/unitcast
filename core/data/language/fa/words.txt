@@ -1,0 +1,132 @@
+# The Persian words. The header of ../common/words.txt explains the lines.
+silent: چند, ساعت, چنده, چقدر, چقدره, چه قدر, چقدر است, چند است, چند میشه, چقدر میشه, است, هست, میشه, می‌شه, می شه, می‌شود, می شود, میشود, را, رو, تبدیل, تبدیل کن, تبدیل شود, تبدیل به, حساب کن, محاسبه, محاسبه کن, لطفا, لطفاً, حدود, تقریبا, حدودا, معادل, معادله, آیا, _ه, _ئه, _است, _ها, _رو, نرخ ارز, نرخ, قیمت, نرخ تبدیل, نرخ برابری
+# --- words of rules
+per: بر, در, هر, به ازای هر, به ازای, برای هر, در هر
+per-after: -
+how-many: چند, چند است, چند میشه
+for: برای, به مدت, بابت, در ازای, به ازای
+for-after: -
+over: طی, در طول, در طی, در مدت
+in: برابر است با, برابر با, مساوی, مساوی است با, برابر, یعنی
+to: به, تبدیل به
+into: -
+of: از
+of-after: -
+on: روی
+off: تخفیف روی, تخفیف از, تخفیف بر, تخفیف برای
+percent-off: -
+off-after: تخفیف, تخفیف خورده, آف
+off-before: تخفیف
+by: در
+choose: -
+at: در, با سرعت, به سرعت, با سرعت متوسط, به قیمت, روز, با
+at-after: -
+article: -
+each: هر, هر یک
+percent: درصد, صدم, در صد
+percent-before: -
+percent-of: -
+of-reversed: با, از
+more-than: بیشتر از, بیش از
+less-than: کمتر از
+modulo: باقیمانده تقسیم بر, باقی‌مانده تقسیم بر, باقیمانده بر
+after: بعد از, پس از
+before: قبل از, پیش از
+from: از
+from-after: -
+ago: پیش, قبل
+ago-before: -
+ahead-before: -
+ahead-after: بعد, دیگر, دیگه, آینده
+between: بین, میان
+and: و
+until: تا
+until-after: -
+out-of: -
+share: چند درصد است, چند درصد, چه درصدی
+share-of: چند درصد از, چه درصدی از
+share-after: -
+percent-change: درصد تغییر, درصد تغییرات, تغییر درصدی, درصد افزایش, درصد کاهش
+rate: نرخ ارز, نرخ, قیمت, نرخ تبدیل, نرخ برابری
+base: مبنای, در مبنای, پایه
+radix 16: شانزده‌شانزدهی, مبنای شانزده, هگزادسیمال, هگز
+radix 2: دودویی, باینری
+radix 8: هشت‌هشتی, اکتال
+radix 10: ده‌دهی, دسیمال
+roman: اعداد رومی, عدد رومی, رومی, ارقام رومی
+fraction: کسر, صورت کسر
+decimal-mark: ممیز, اعشار
+# --- dates and times
+ordinal: ام, _ام, _م
+era: میلادی, م
+now: الان, ساعت در, الان در, زمان در, وقت در, ساعت چند است در, ساعت چنده در, اکنون, حالا, همین الان, هم‌اکنون, ساعت, ساعت چند است, ساعت چنده, ساعت چند هست, الان ساعت چنده, الان ساعت چند است, چه ساعتی است, وقت, زمان, ساعت فعلی, ساعت الان, وقت محلی, ساعت به وقت, الان به وقت
+from-today 2: پس فردا, پسفردا
+noon: ظهر
+midnight: نیمه‌شب, نیمه شب, نصف شب, نصفه شب
+before-noon: صبح, قبل از ظهر, پیش از ظهر, بامداد
+after-noon: بعد از ظهر, عصر, غروب, ظهر
+night: شب
+oclock: -
+oclock-before: ساعت, در ساعت
+and-half: و نیم, ونیم, نیم
+past-oclock: دقیقه
+zone-before: به وقت, در, به ساعت, وقت, ساعت به وقت
+zone-after: -
+weekday 1: دو شنبه
+weekday 2: سه شنبه
+weekday 3: چهار شنبه
+weekday 4: پنج شنبه
+weekday 6: شنبه
+this: این, این هفته
+next: آینده, هفته بعد, هفته آینده, هفته دیگه, هفته دیگر, بعد, بعدی, دیگر, دیگه
+last: گذشته, هفته قبل, هفته گذشته, هفته پیش, قبل, پیش, قبلی
+place-ending: -
+which-weekday: روز هفته, چه روزی است, چند شنبه است, چندشنبه است, چه روزی, چند شنبه, چندشنبه, چه روزی از هفته است
+which-weekday-today: تاریخ امروز, امروز چه روزی است, امروز چند شنبه است, امروز چندشنبه است, امروز چندم است
+zone-difference: اختلاف ساعت, اختلاف زمانی, اختلاف ساعت بین, اختلاف زمانی بین
+place Washington D.C.: واشنگتن
+place London: لندن
+place Miami: میامی
+place New York: نیو یورک
+# --- arithmetic
+plus: به علاوه, بعلاوه, به‌علاوه, به اضافه, به‌اضافه, باضافه, جمع
+minus: منهای, منها, با تخفیف, منفی
+times: ضربدر, ضرب در, در
+divided-by: تقسیم بر, تقسیم به, بخش بر
+to-the-power-of: به توان, توان
+exponent-after 2: مربع, به توان دو, مجذور
+exponent-after 3: مکعب, به توان سه
+exponent-before 2: -
+exponent-before 3: -
+dozen: دوجین
+part 2: نیم, نصف
+part 3: سوم, یک سوم, یک‌سوم, ثلث
+part 4: ربع, چهارم, یک چهارم, یک‌چهارم
+letters-alone 3: k
+letters 6: -
+letters 9: -
+letters 12: -
+number 1000: هزار, هزار و
+number 1000000: میلیون, ملیون, میلیون و
+number 1000000000: میلیارد, بیلیون, میلیارد و
+number 1000000000000: تریلیون, تریلیارد
+# --- functions; the international names are always known
+function sqrt: جذر, ریشه دوم, ریشه دوم عدد, جذر عدد, رادیکال
+function cbrt: ریشه سوم, ریشه سوم عدد, کعب
+function sin: سینوس
+function cos: کسینوس, کوسینوس
+function tan: تانژانت
+function ln: لگاریتم طبیعی
+function log: لگاریتم
+function abs: قدر مطلق
+function average: میانگین, معدل, متوسط
+function sum: مجموع, جمع
+function min: کمینه, حداقل
+function max: بیشینه, حداکثر
+function factorial: فاکتوریل
+function-after average: -
+function lcm: کوچکترین مضرب مشترک, ک م م
+function gcd: بزرگترین مقسوم علیه مشترک, ب م م
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: فاکتوریل

@@ -1,0 +1,195 @@
+# The Polish words. The header of ../common/words.txt explains the lines.
+silent: we, ile to jest, ile to, ile jest, ile kosztuje, ile wynosi, ile, przelicz, zamień, konwertuj, oblicz, policz, proszę, najbliższy, najbliższa, najbliższą, najbliższe, jest, kurs, kurs walut, kurs wymiany, aktualny kurs, kurs dzisiaj, notowania
+# --- words of rules
+per: na, za, w, od
+per-after: -
+how-many: ile, ile to jest, ile to, ile jest, ile wynosi
+for: przez, za, na, w ciągu
+for-after: -
+over: na
+in: w, we, to, jest, ma, są, równa się, wynosi, ile to jest, ile to, jest w, jest we
+to: na, do
+into: -
+of: z, ze, od
+of-after: -
+on: -
+off: zniżki na, zniżki od, zniżki z, rabatu na, rabatu od, rabatu z, zniżki przy, taniej niż
+percent-off: na
+off-after: zniżki, rabatu, taniej, zniżka, rabat
+off-before: zniżka, rabat, zniżką, rabatem
+by: na
+choose: po
+at: o, o godzinie, o godz., o godz, w, po, przy, przy prędkości, z prędkością
+at-after: -
+article: -
+each: każdy, każda, każde, każdą
+percent: procent, procenta, procentów, procentach, proc., proc
+percent-before: -
+percent-of: -
+of-reversed: -
+more-than: więcej niż, więcej od
+less-than: mniej niż, mniej od
+modulo: modulo
+after: po
+before: przed, do
+from: od, z, ze
+from-after: -
+ago: temu
+ago-before: -
+ahead-before: za
+ahead-after: później
+between: między, pomiędzy
+and: i, a, oraz
+until: do
+until-after: -
+out-of: -
+share: ile procent to, ile procent stanowi, ile procent, jaki procent to, jaki procent stanowi
+share-of: ile procent z, jaki procent z, ile procent od, to ile procent z, to ile procent od
+share-after: -
+percent-change: zmiana procentowa, procentowa zmiana, wzrost procentowy, spadek procentowy, zmiana w procentach
+rate: kurs, kurs walut, kurs wymiany, aktualny kurs, kurs dzisiaj, notowania
+base: podstawa, o podstawie, przy podstawie, w systemie
+radix 16: szesnastkowo, szesnastkowy, szesnastkowym, szesnastkowego, heksadecymalnie
+radix 2: dwójkowo, dwójkowy, dwójkowym, dwójkowego, binarnie, binarny, binarnym
+radix 8: ósemkowo, ósemkowy, ósemkowym, ósemkowego
+radix 10: dziesiętnie, dziesiętny, dziesiętnym, dziesiętnego
+roman: cyfry rzymskie, cyframi rzymskimi, liczby rzymskie, cyfrach rzymskich, liczba rzymska, rzymskie, rzymskimi
+fraction: ułamek, ułamek zwykły, ułamku, postaci ułamka, ułamkiem
+decimal-mark: przecinek
+# --- dates and times
+ordinal: -go, go, .
+era: r., r, roku, rok
+now: teraz, która godzina, która jest godzina, która jest teraz godzina, która godzina jest, która jest, godzina, aktualna godzina, obecna godzina, czas, aktualny czas
+from-today 0: dziś, dzis
+noon: południe, w południe
+midnight: północ, o północy, północy
+before-noon: rano, nad ranem, przed południem
+after-noon: po południu, popołudniu, wieczorem, wieczór, dziś wieczorem, dzisiaj wieczorem
+night: w nocy
+oclock: h, godz., godz
+oclock-before: o, o godzinie, o godz., o godz
+and-half: -
+past-oclock: min, min., minut, minuty
+half-past 12: wpół do pierwszej, o wpół do pierwszej, pół do pierwszej
+half-past 1: wpół do drugiej, o wpół do drugiej, pół do drugiej
+half-past 2: wpół do trzeciej, o wpół do trzeciej, pół do trzeciej
+half-past 3: wpół do czwartej, o wpół do czwartej, pół do czwartej
+half-past 4: wpół do piątej, o wpół do piątej, pół do piątej
+half-past 5: wpół do szóstej, o wpół do szóstej, pół do szóstej
+half-past 6: wpół do siódmej, o wpół do siódmej, pół do siódmej
+half-past 7: wpół do ósmej, o wpół do ósmej, pół do ósmej
+half-past 8: wpół do dziewiątej, o wpół do dziewiątej, pół do dziewiątej
+half-past 9: wpół do dziesiątej, o wpół do dziesiątej, pół do dziesiątej
+half-past 10: wpół do jedenastej, o wpół do jedenastej, pół do jedenastej
+half-past 11: wpół do dwunastej, o wpół do dwunastej, pół do dwunastej
+zone-before: czasu, czas
+zone-after: czasu
+weekday 1: poniedziałku, poniedziałkiem
+weekday 2: wtorku, wtorkiem
+weekday 3: środę, środy, środą
+weekday 4: czwartku, czwartkiem
+weekday 5: piątku, piątkiem
+weekday 6: sobotę, soboty, sobotą
+weekday 7: niedzielę, niedzieli, niedzielą
+this: ten, ta, to, tę, tą, w ten, w tę, w tą, w to
+next: przyszły, przyszła, przyszłą, następny, następna, następną, w przyszły, w przyszłą, w następny, w następną
+last: zeszły, zeszła, zeszłą, ubiegły, ubiegła, ubiegłą, ostatni, ostatnia, ostatnią, miniony, minioną, w zeszły, w zeszłą, w ubiegły, w ubiegłą, w ostatni, w ostatnią, w miniony, w minioną
+place-ending: ie>a, ie>, y>a, i>a, u>, a>, owie>ów, owa>ów, dze>ga, cie>t, ciu>ć, niu>ń, nia>ń, iu>, ia>, rze>r, le>ł, szcie>szt, ach>y, ach>i, ach>e, ii>ia, ji>ja, ce>ka
+which-weekday: dzień tygodnia, jaki dzień tygodnia, jaki dzień tygodnia to, jaki to dzień tygodnia, jaki dzień, jaki to dzień, jaki dzień był, jaki dzień będzie
+which-weekday-today: dzisiejsza data, data dzisiejsza, jaki dziś dzień, jaki dzisiaj dzień, jaki jest dziś dzień, którego dziś mamy, jaka jest dzisiejsza data, jaka dziś data, który dzisiaj
+zone-difference: różnica czasu między, różnica czasu pomiędzy, różnica czasu
+place New York: Nowy Jork, Nowym Jorku, Nowego Jorku, nowojorskiego
+place Warsaw: polskiego, warszawskiego, polski, Polsce, Polski
+place London, United Kingdom: londyńskiego, Anglia, Anglii
+place Paris: paryskiego
+place Berlin: berlińskiego, Niemczech
+place Tokyo: tokijskiego
+place Moscow: moskiewskiego
+place Kyiv: kijowskiego
+place Rome: Włoszech
+place Vienna: Wiedniu, Wiednia
+place Los Angeles: Los Angeles, LA
+place Lodz: Łódź, Łodzi
+place Barcelona: Barcelona, Barcelonie, Barcelony
+place Hamburg: Hamburg, Hamburgu
+place Venice, Italy: Wenecja, Wenecji
+place Vilnius: Wilno, Wilnie, Wilna
+place Lublin: Lublin, Lublinie
+place Szczecin: Szczecin, Szczecinie
+place Bialystok: Białystok, Białymstoku
+place Katowice: Katowice, Katowicach
+# --- arithmetic
+plus: plus, dodać
+minus: minus, odjąć, ze zniżką, z rabatem
+times: razy, pomnożone przez, pomnożyć przez
+divided-by: podzielić przez, podzielone przez, dzielone przez, dzielić przez, podziel przez
+to-the-power-of: do potęgi
+exponent-after 2: do kwadratu, kwadratowy, kwadratowe, kwadratowych, kwadratowego, kwadratowym, kwadratowa, kwadratowej, kw.
+exponent-after 3: do sześcianu, do trzeciej, sześcienny, sześcienne, sześciennych, sześciennego, sześciennym, sześcienna, sześc.
+exponent-before 2: -
+exponent-before 3: -
+number 1: pierwszej
+number 2: drugiej
+number 3: trzeciej
+number 4: czwartej
+number 5: piątej
+number 6: szóstej
+number 7: siódmej
+number 8: ósmej
+number 9: dziewiątej
+number 10: dziesiątej
+number 11: jedenastej
+number 12: dwunastej
+dozen: tuzin, tuziny, tuzinów, tuzina
+part 2: pół, połowa, połowę, połowy
+part 3: trzecia, trzecie, trzecich, trzecią
+part 4: ćwierć, ćwierci, czwarta, czwarte, czwartych, czwartą
+letters-alone 3: k
+letters 6: M, mln
+letters 9: mld
+letters 12: bln
+number 1: pierwszej
+number 1.5: półtora, półtorej
+number 2: drugiej
+number 3: trzeciej
+number 4: czwartej
+number 5: piątej
+number 6: szóstej
+number 7: siódmej
+number 8: ósmej
+number 9: dziewiątej
+number 10: dziesiątej
+number 11: jedenastej
+number 12: dwunastej
+number 13: trzynastej
+number 14: czternastej
+number 15: piętnastej
+number 16: szesnastej
+number 17: siedemnastej
+number 18: osiemnastej
+number 19: dziewiętnastej
+number 20: dwudziestej
+number 1000: tysiąc, tysiące, tysięcy, tysiąca, tys, tys.
+number 1000000: milion, miliony, milionów, miliona, mln, mln.
+number 1000000000: miliard, miliardy, miliardów, miliarda, mld, mld.
+number 1000000000000: bilion, biliony, bilionów, biliona
+# --- functions; the international names are always known
+function sqrt: pierwiastek z, pierwiastek kwadratowy z, pierwiastek kwadratowy, pierwiastek
+function cbrt: pierwiastek sześcienny z, pierwiastek trzeciego stopnia z, pierwiastek sześcienny
+function sin: sinus
+function cos: cosinus
+function tan: tangens
+function ln: logarytm naturalny z, logarytm naturalny
+function log: logarytm z, logarytm dziesiętny z, logarytm
+function abs: wartość bezwzględna z, wartość bezwzględna
+function average: średnia z, średnia
+function sum: suma
+function min: minimum z
+function max: maksimum z, maksimum
+function factorial: silnia z
+function-after average: -
+function lcm: najmniejsza wspólna wielokrotność, NWW
+function gcd: największy wspólny dzielnik, NWD
+function-after sqrt: -
+function-after cbrt: -
+function-after factorial: silnia

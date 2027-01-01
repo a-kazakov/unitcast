@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">bs</string>
+
+    <string name="query">Upit</string>
+    <string name="query_hint">Pretvorite ili izračunajte</string>
+    <string name="clear">Obriši</string>
+    <string name="more_options">Više opcija</string>
+    <string name="copy">Kopiraj</string>
+    <string name="copied">Kopirano</string>
+    <string name="copy_ways">Načini kopiranja</string>
+    <string name="copy_number">Samo broj</string>
+    <string name="copy_exact">Tačna vrijednost</string>
+    <string name="copy_with_units">Broj s jedinicama</string>
+    <string name="copy_formatted">Formatirano</string>
+    <string name="copy_iso_utc">ISO 8601 u UTC-u</string>
+    <string name="copy_decimals">10 decimala</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s cifra</item>
+        <item quantity="few">%1$s cifre</item>
+        <item quantity="other">%1$s cifara</item>
+    </plurals>
+    <string name="exact_value">Tačna vrijednost: %1$s</string>
+    <string name="approximately">Približno %1$s</string>
+    <string name="history">Historija</string>
+    <string name="no_history">Ovdje će se prikazati vaši upiti</string>
+    <string name="back">Nazad</string>
+    <string name="clear_history">Obriši</string>
+    <string name="history_cleared">Historija je obrisana</string>
+    <string name="undo">Poništi</string>
+    <string name="use_again">Ponovo upotrijebi</string>
+    <string name="rates_of">Kursevi od\n%1$s</string>
+    <string name="unix_time">Unix vrijeme</string>
+
+    <string name="how_it_works">Upišite pretvaranje ili računanje običnim riječima.</string>
+    <string name="try_this">Na primjer:</string>
+    <string-array name="examples">
+        <item>100 €</item>
+        <item>6 stopa u cm</item>
+        <item>95 °F</item>
+        <item>20% popusta na 80</item>
+        <item>20 $ + 10 €</item>
+        <item>sqrt(16)</item>
+        <item>15:00 London</item>
+    </string-array>
+
+    <string name="unfinished">Upit nije dovršen</string>
+    <string name="unknown_word">Nepoznata riječ</string>
+    <string name="invalid_number">Ovo nije ispravan broj ili datum</string>
+    <string name="missing_operator">Ovdje nedostaje znak računske operacije</string>
+    <string name="syntax">Ovo ne pripada ovdje</string>
+    <string name="incompatible_units">Ove jedinice ne idu zajedno</string>
+    <string name="too_complex">Upit je predug</string>
+    <string name="undefined">Nedefinirano</string>
+    <string name="out_of_domain">Za ovu vrijednost nema rezultata</string>
+    <string name="too_large">Broj je prevelik</string>
+    <string name="missing_rate">Nema kursa za ovu valutu</string>
+    <string name="internal_failure">Izračunavanje nije uspjelo</string>
+
+    <string name="settings">Postavke</string>
+    <string name="languages">Jezici</string>
+    <string name="languages_explained">Redoslijed utiče na izbor zadanih jedinica.</string>
+    <string name="add_language">Dodaj jezik</string>
+    <string name="search_language">Pretraži</string>
+    <string name="no_such_language">Nema tog jezika</string>
+    <string name="remove_language">Ukloni: %1$s</string>
+    <string name="move_up">Pomjeri gore</string>
+    <string name="move_down">Pomjeri dolje</string>
+    <string name="exchange_rates">Devizni kursevi</string>
+    <string name="update_rates">Ažuriraj devizne kurseve</string>
+    <string name="rates_updated">Devizni kursevi su ažurirani</string>
+    <string name="rates_unchanged">Devizni kursevi se nisu promijenili</string>
+    <string name="rates_not_updated">Ažuriranje deviznih kurseva nije uspjelo</string>
+    <string name="version">Verzija</string>
+
+    <string name="about">O aplikaciji</string>
+    <string name="source_code">Izvorni kôd</string>
+    <string name="privacy_policy">Pravila o privatnosti</string>
+    <string name="licences">Licence</string>
+    <string name="data_and_libraries">Podaci i biblioteke</string>
+    <string name="places">Mjesta</string>
+    <string name="names_of_units">Nazivi jedinica i datuma</string>
+    <string name="libraries">Biblioteke</string>
+</resources>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language">ka</string>
+
+    <string name="query">მოთხოვნა</string>
+    <string name="query_hint">გადაიყვანეთ ან გამოთვალეთ</string>
+    <string name="clear">გასუფთავება</string>
+    <string name="more_options">მეტი ვარიანტები</string>
+    <string name="copy">კოპირება</string>
+    <string name="copied">დაკოპირდა</string>
+    <string name="copy_ways">კოპირების გზები</string>
+    <string name="copy_number">მხოლოდ რიცხვი</string>
+    <string name="copy_exact">ზუსტი მნიშვნელობა</string>
+    <string name="copy_with_units">რიცხვი ერთეულებით</string>
+    <string name="copy_formatted">ფორმატირებული</string>
+    <string name="copy_iso_utc">ISO 8601 (UTC)</string>
+    <string name="copy_decimals">10 ათწილადი ნიშანი</string>
+    <plurals name="copy_digits">
+        <item quantity="one">%1$s ციფრი</item>
+        <item quantity="other">%1$s ციფრი</item>
+    </plurals>
+    <string name="exact_value">ზუსტი მნიშვნელობა: %1$s</string>
+    <string name="approximately">დაახლოებით %1$s</string>
+    <string name="history">ისტორია</string>
+    <string name="no_history">თქვენი მოთხოვნები აქ გამოჩნდება</string>
+    <string name="back">უკან</string>
+    <string name="clear_history">გასუფთავება</string>
+    <string name="history_cleared">ისტორია გასუფთავდა</string>
+    <string name="undo">დაბრუნება</string>
+    <string name="use_again">ხელახლა გამოყენება</string>
+    <string name="rates_of">კურსების თარიღი\n%1$s</string>
+    <string name="unix_time">Unix-ის დრო</string>
+
+    <string name="how_it_works">დაწერეთ გადაყვანა ან გამოთვლა ჩვეულებრივი სიტყვებით.</string>
+    <string name="try_this">მაგალითად:</string>
+    <string-array name="examples">
+        <item>$100</item>
+        <item>6 ფუტი მეტრებში</item>
+        <item>95 °F</item>
+        <item>20% ფასდაკლება 80 ლარზე</item>
+        <item>$20 + €10</item>
+        <item>sqrt(16)</item>
+        <item>15:00 ბერლინი</item>
+    </string-array>
+
+    <string name="unfinished">მოთხოვნა დაუსრულებელია</string>
+    <string name="unknown_word">უცნობი სიტყვა</string>
+    <string name="invalid_number">რიცხვი ან თარიღი არასწორია</string>
+    <string name="missing_operator">აქ მოქმედების ნიშანი აკლია</string>
+    <string name="syntax">ეს აქ არ ჯდება</string>
+    <string name="incompatible_units">ეს ერთეულები ერთად არ გამოიყენება</string>
+    <string name="too_complex">მოთხოვნა ძალიან გრძელია</string>
+    <string name="undefined">განუსაზღვრელი</string>
+    <string name="out_of_domain">ამ მნიშვნელობისთვის შედეგი არ არის</string>
+    <string name="too_large">რიცხვი ძალიან დიდია</string>
+    <string name="missing_rate">ამ ვალუტის კურსი არ არის</string>
+    <string name="internal_failure">გამოთვლა ვერ მოხერხდა</string>
+
+    <string name="settings">პარამეტრები</string>
+    <string name="languages">ენები</string>
+    <string name="languages_explained">თანმიმდევრობა გავლენას ახდენს ნაგულისხმევად არჩეულ ერთეულებზე.</string>
+    <string name="add_language">ენის დამატება</string>
+    <string name="search_language">ძიება</string>
+    <string name="no_such_language">ასეთი ენა არ არის</string>
+    <string name="remove_language">ამოშლა: %1$s</string>
+    <string name="move_up">ზემოთ გადატანა</string>
+    <string name="move_down">ქვემოთ გადატანა</string>
+    <string name="exchange_rates">ვალუტის კურსები</string>
+    <string name="update_rates">ვალუტის კურსების განახლება</string>
+    <string name="rates_updated">ვალუტის კურსები განახლდა</string>
+    <string name="rates_unchanged">ვალუტის კურსები არ შეცვლილა</string>
+    <string name="rates_not_updated">ვალუტის კურსების განახლება ვერ მოხერხდა</string>
+    <string name="version">ვერსია</string>
+
+    <string name="about">აპის შესახებ</string>
+    <string name="source_code">საწყისი კოდი</string>
+    <string name="privacy_policy">კონფიდენციალურობის პოლიტიკა</string>
+    <string name="licences">ლიცენზიები</string>
+    <string name="data_and_libraries">მონაცემები და ბიბლიოთეკები</string>
+    <string name="places">ადგილები</string>
+    <string name="names_of_units">ერთეულებისა და თარიღების სახელები</string>
+    <string name="libraries">ბიბლიოთეკები</string>
+</resources>

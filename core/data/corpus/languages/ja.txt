@@ -1,0 +1,68 @@
+# What a speaker of this language types, and the parsed line in English. The first language of the user is this one.
+5マイルをキロに | 5 miles → kilometers
+5マイルは何キロ | 5 miles → kilometers
+20ドルをユーロに | 20 USD → EUR
+100円をドルで | 100 JPY → ドル (USD)
+明日の15時 | December 31, 2026, 15:00 Berlin
+東京の時間 | December 30, 2026, 19:00 Berlin → Tokyo
+午後3時30分 東京 | December 31, 2026, 15:30 Tokyo
+100の20% | 20% × 100
+100円の20% | 20% × 100 JPY
+3日後 | December 30, 2026 + 3 days
+2026年1月15日 | January 15, 2026
+時速60キロ | 60 kilometers/hour
+時速60キロを秒速に | 60 kilometers/hour → meters/second
+摂氏20度を華氏に | 20 degrees Celsius → degrees Fahrenheit
+5キロは何ポンド | 5 kilograms → pounds
+三万五千円をドルに | 35,000 JPY → ドル (USD)
+5万円をドルに | 50,000 JPY → ドル (USD)
+180センチは何フィート | 180 centimeters → feet
+500グラムをオンスに | 500 grams → ounces
+1時間30分は何分 | 1 hour + 30 minutes → minutes
+５ｋｍをマイルに | 5 kilometers → miles
+2+3 | 2 + 3
+1坪は何平米 | 1 tsubo → meters^2
+10インチは何センチ | 10 inches → centimeters
+大さじ2杯は何ml | 2 metric tablespoons → ml (mL)
+来週の月曜日 | January 4, 2027
+30%引き 5000円 | 5000 JPY − 30% × 5000 JPY
+6畳は何平米 | 6 tatami → meters^2
+100かける3 | 100 × 3
+今何時 ニューヨーク | December 30, 2026, 19:00 Berlin → New York
+1ドルは何円 | 1 USD → JPY
+5000円の30%引き | 5000 JPY − 30% × 5000 JPY
+100円の20%オフ | 100 JPY − 20% × 100 JPY
+1.5リットルは何ミリリットル | 1.5 liters → milliliters
+16の平方根 | sqrt(16)
+ルート2 | sqrt(2)
+100馬力をkWに | 100 metric horsepower → kilowatts
+シアトルの時間 | December 30, 2026, 19:00 Berlin → Seattle
+トゥルクの時間 | December 30, 2026, 19:00 Berlin → Turku
+明日15時 | December 31, 2026, 15:00 Berlin
+100gあたり250円 | 250 JPY ÷ 100 grams
+夜12時 | December 30, 2026, 0:00 Berlin
+シアトル午後3時はロンドン何時 | December 30, 2026, 15:00 Seattle → London, United Kingdom
+時速60マイルで240マイル | 240 miles ÷ 60 miles/hour
+東京の午後3時はロンドンで何時 | December 31, 2026, 15:00 Tokyo → London, United Kingdom
+2万5千円 | 25,000 JPY
+9時から17時まで | 17:00 − 9:00
+9時から17時 | 17:00 − 9:00
+9:00から17:30まで | 17:30 − 9:00
+午前9時から午後5時まで | 17:00 − 9:00
+1月1日の3日後 | January 1, 2027 + 3 days
+80の20%引き | 80 − 20% × 80
+80から20%割引 | 80 − 20% × 80
+20%引き 80 | 80 − 20% × 80
+80 20%オフ | 80 − 20% × 80
+1:30を分に | 1 hour + 30 minutes → minutes
+1:30は何分 | 1 hour + 30 minutes → minutes
+9時から17時まで何時間 | 17:00 − 9:00 → hours
+9時-17時 時間で | 17:00 − 9:00 → hours
+9から17まで | 17:00 − 9:00
+12月25日まであと何日 | December 25, 2027 − December 30, 2026 → days
+20は80の何パーセント | 20 ÷ 80 → %
+2027年7月4日は何曜日 | July 4, 2027 → day of the week
+今日は何曜日 | December 30, 2026 → day of the week
+ドル為替レート | 1 USD
+2026をローマ数字で | 2026 → Roman numerals
+2028年は何日 | January 1, 2029 − January 1, 2028 → days
