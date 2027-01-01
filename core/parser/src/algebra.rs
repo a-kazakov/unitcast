@@ -1,7 +1,7 @@
 //! Dimensional checks are performed before any numeric evaluation. Keep
 //! the written sides of a quotient even when its dimension cancels.
 use crate::{*,grammar::Reader,search::Result};
-use std::ops::{Mul,Neg};
+use std::ops::Mul;
 use unitcast_number::{integer,One,Zero,Signed};
 
 #[derive(Clone,Copy,PartialEq,Eq,Debug,Default)]
@@ -53,7 +53,7 @@ impl Value{
     }
     pub fn negate(mut self,sign:Span)->Result<Self>{
         let span=sign.union(self.span());
-        match &mut self.node.kind{
+        let incompatible_sign=self.moment()||self.shape.point; match &mut self.node.kind{
             Expr::Quantity(n,_)|Expr::Timestamp(n)=>{
                 let inner=sign.union(n.span);
                 let prev=std::mem::replace(n,Box::new(Node::number(Fraction::zero(),inner)));
@@ -62,7 +62,7 @@ impl Value{
                 let (height,weight)=(self.height,self.weight);
                 self.sized(height,weight)
             }
-            _ if self.moment()||self.shape.point=>Err(incompatible(span)),
+            _ if incompatible_sign=>Err(incompatible(span)),
             _=>self.wrap(Expr::Negate,span)
         }
     }

@@ -41,7 +41,7 @@ pub fn folded_key(key: &str) -> String {
             return None;
         }
         let optional = matches!(c as u32,0x300..=0x36f|0x591..=0x8ff|0x1ab0..=0x1aff|0x1dc0..=0x1dff|0xfe20..=0xfe2f);
-        if long && (c=='\u{640}' || optional && is_combining_mark(c)) {
+        if long && (c as u32==0x640 || optional && is_combining_mark(c)) {
             return None;
         }
         let canonical=include_str!("../data/folding.txt").lines()

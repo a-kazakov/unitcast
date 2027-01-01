@@ -124,7 +124,7 @@ impl<'a> Reader<'a>{
                 left=self.apply(action,left,rhs)?;
                 continue
             }
-            if self.has(|p|matches!(p,Target|RangeMiddle|RangeEnd)) {
+            if self.has(|p|matches!(p,Production::Target|RangeMiddle|RangeEnd)) {
                 if min>CONVERSION{break}
                 self.step();
                 left=self.target(left,true)?;
@@ -195,7 +195,7 @@ impl<'a> Reader<'a>{
                 self.step();
                 prefix=Some(s);
                 if let Some(n)=self.read_number()?{n}else{self.expression(POWER)?}
-            }else if !s.reading.count.is_one()||s.singular.is_some()||self.default(|r|matches!(r,AdjacentTarget))&&self.get(1).is_some_and(|next|next.alt.unit.is_some()||next.alt.has(|p|matches!(p,Target|UnitQuestion|TargetList|PartSuffix|UnitFirst|RangeEnd|RangeStart))||next.token.text=="→"||next.token.text=="/"){
+            }else if !s.reading.count.is_one()||s.singular.is_some()||self.default(|r|matches!(r,AdjacentTarget))&&self.get(1).is_some_and(|next|next.alt.unit.is_some()||next.alt.has(|p|matches!(p,Production::Target|UnitQuestion|TargetList|PartSuffix|UnitFirst|RangeEnd|RangeStart))||next.token.text=="→"||next.token.text=="/"){
                 Value::number(Fraction::one(),span)
             }else{return Err(self.failure(Reason::Syntax))}
         }else if word.alt.zone.is_some(){return Err(self.failure(Reason::UnknownWord))}

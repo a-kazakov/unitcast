@@ -80,18 +80,18 @@ impl<'a> Reader<'a>{
         let first=self.span();
         let Some(word)=self.word()else{return Err(self.failure(Reason::Incomplete))};
         let target=if let Some(zone)=&word.alt.zone{
-            self.step();Target::Zone(zone.clone())
+            self.step();crate::Target::Zone(zone.clone())
         }else if self.has(|r|matches!(r,Percentage)){
-            self.step();Target::Percent
+            self.step();crate::Target::Percent
         }else if self.has(|r|matches!(r,Epoch)){
-            self.step();Target::Timestamp
+            self.step();crate::Target::Timestamp
         }else if let Some((part,n))=word.alt.roles().find(|(r,_)|matches!(r,RadixPrefix|RadixLiteral)){
             self.step();
             let radix=if matches!(part,RadixPrefix){
                 let n=self.small_integer().ok_or_else(||self.failure(Reason::Syntax))?;self.step();n
             }else{n.unwrap_or_default()};
             if !(2..=36).contains(&radix){return Err(error(Reason::InvalidNumber,self.from(first)))}
-            Target::NumberBase(radix as u32)
+            crate::Target::NumberBase(radix as u32)
         }else{
             if !self.unit_start(){return Err(self.failure(if word.token.value().is_some(){Reason::MissingOperator}else{Reason::Syntax}))}
             let initial=self.read_units(true,false)?;
@@ -119,24 +119,24 @@ impl<'a> Reader<'a>{
                 }
                 if list.len()>32{return Err(self.failure(Reason::TooComplex))}
             }
-            if list.len()==1{Target::Unit(list.pop().unwrap_or_default())}else{Target::Units(list)}
+            if list.len()==1{crate::Target::Unit(list.pop().unwrap_or_default())}else{crate::Target::Units(list)}
         };
         let span=value.span().union(self.previous());
         let result=self.convert(value,target,span);
         if !explicit&&result.is_err(){return Err(error(Reason::Syntax,first))}
         result
     }
-    pub fn convert(&mut self,mut value:Value,mut target:Target,span:Span)->Result<Value>{
+    pub fn convert(&mut self,mut value:Value,mut target:crate::Target,span:Span)->Result<Value>{
         let shape=match &mut target{
-            Target::Zone(_)|Target::Timestamp if value.moment()=>{
+            crate::Target::Zone(_)|crate::Target::Timestamp if value.moment()=>{
                 if value.kind()==Kind::Time{value=self.resolve_time(value)?}
                 Shape::of(Kind::Moment)
             }
-            Target::Percent if value.plain()=>Shape::of(Kind::Percent),
-            Target::NumberBase(_) if value.plain()=>Shape::default(),
-            Target::Unit(_)|Target::Units(_) if !value.moment()&&value.kind()!=Kind::Part=>{
+            crate::Target::Percent if value.plain()=>Shape::of(Kind::Percent),
+            crate::Target::NumberBase(_) if value.plain()=>Shape::default(),
+            crate::Target::Unit(_)|crate::Target::Units(_) if !value.moment()&&value.kind()!=Kind::Part=>{
                 let entries:&mut[Vec<UnitFactor>]=match &mut target{
-                    Target::Unit(u)=>std::slice::from_mut(u),Target::Units(list)=>list,_=>return Err(incompatible(span))
+                    crate::Target::Unit(u)=>std::slice::from_mut(u),crate::Target::Units(list)=>list,_=>return Err(incompatible(span))
                 };
                 let first=entries.first().ok_or_else(||incompatible(span))?;
                 let mut shape=self.parser.shape(first);

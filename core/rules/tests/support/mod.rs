@@ -230,7 +230,7 @@ pub fn data() -> ParserData {
                 },
             );
             for place in [UnitPlace::Each, UnitPlace::Alone] {
-                let text = World.name_of(name, place);
+                let text = PrintedWords::name_of(&World,name,place);
                 data.spellings.push(UnitSpelling {
                     name: true,
                     ..spelling(&text, name)
