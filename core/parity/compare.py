@@ -2,7 +2,8 @@
 
 from pathlib import Path
 import collections, gzip, json, sys
-from sources import corpus, languages
+from sources import languages
+from batches import batches, sections
 
 
 def reason(v):
@@ -34,12 +35,8 @@ def diff(a, b, path=""):
 
 
 work = Path("results")
-sections = Path("sections.txt").read_text().splitlines()
+
 reference = Path("revision").read_text().strip()
-
-
-def batches():
-    return [0, *range(len(corpus), len(sections), 10000)]
 
 
 def snapshot():

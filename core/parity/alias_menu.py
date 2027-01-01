@@ -1,4 +1,4 @@
-from sources import corpus as english
+from batches import start_for
 import json, gzip, itertools, copy
 from pathlib import Path
 from shared_symbols import inventory, shared
@@ -32,7 +32,7 @@ def build():
             continue
         if set(q.get("active", [])) not in [{"en", "am"}, {"en", "as"}, {"en", "az"}]:
             continue
-        start = (i - len(english) - 1) // 10000 * 10000 + len(english)
+        start = start_for(i)
         corpus.setdefault(start, {})[i] = q
     groups = {}
     for start, indices in corpus.items():

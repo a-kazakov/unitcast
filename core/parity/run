@@ -24,7 +24,7 @@ case ${1:-} in
   replay)
     (cd "$root/core" && cargo build --locked -j2 --release -p unitcast-replay)
     cp "$root/core/target/release/unitcast-replay" latest
-    python3 "$here/record.py" results latest
+    python3 "$here/replay.py"
     ;;
   snapshot)
     python3 "$here/compare.py" snapshot

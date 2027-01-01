@@ -2,7 +2,7 @@
 
 from pathlib import Path
 import gzip, sys, subprocess, json, hashlib
-from sources import corpus
+from batches import first_batch, sections
 
 dest = Path(sys.argv[1])
 program = Path(sys.argv[2]).resolve()
@@ -17,6 +17,7 @@ def digest(path):
 
 signature = [
     digest(queries),
+    digest(Path("sections.txt")),
     digest(program),
     Path("revision").read_text().strip(),
     digest(Path("rates-usd.json")),
@@ -26,10 +27,10 @@ if marker.exists() and json.loads(marker.read_text()) != signature:
     sys.exit(f"Inputs changed. Move {dest} to a new name before recording.")
 marker.write_text(json.dumps(signature))
 with queries.open("rb", buffering=0) as stream, (dest / "time.log").open("ab") as err:
-    count = sum(1 for line in open("sections.txt"))
+    count = len(sections)
     first = 0
     while first < count and (dest / f"{first:07}.gz").exists():
-        first += 10000 if first else len(corpus)
+        first += 10000 if first else first_batch
     if first >= count:
         sys.exit(0)
     for _ in range(first):
@@ -40,7 +41,7 @@ with queries.open("rb", buffering=0) as stream, (dest / "time.log").open("ab") a
         i = first
         while i < count:
             path = dest / f"{i:07}.gz"
-            n = min(count - i, 10000 if i else len(corpus))
+            n = min(count - i, 10000 if i else first_batch)
             with gzip.open(path.with_suffix(".partial"), "wb", compresslevel=2) as out:
                 for j in range(n):
                     line = p.stdout.readline()
