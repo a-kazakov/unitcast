@@ -986,9 +986,11 @@ impl<'a> Reader<'a> {
                     self.penalty = self.penalty.saturating_sub(800);
                 }
                 let right_start = self.at;
-                // A price for each cannot count another sum of money.
+                // A unit price can itself be multiplied by a count.
                 // A final monetary unit then converts the total.
-                let count_before_target = left.each && w.alt.has(|r| matches!(r, Lasting))
+                let count_before_target = (left.each && w.alt.has(|r| matches!(r, Lasting))
+                    || w.alt.has(|r| matches!(r, Sides)) && self.words.iter().take(start)
+                        .any(|prior|prior.alt.has(|r| matches!(r,LeadingRate))))
                     && self.price(&left) && self.get(2).is_none()
                     && self.token().is_some_and(|t| t.value().is_some())
                     && self.unit_after(1).is_some_and(|entry| matches!(entry.reading.factors.as_slice(),

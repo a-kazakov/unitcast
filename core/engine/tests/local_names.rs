@@ -941,3 +941,44 @@ fn attached_markers_leave_readings_and_picks_on_the_visible_unit() {
         assert_eq!(e.answer(query, &r).parsed.unwrap().text, expected);
     }
 }
+
+#[test]
+fn a_written_rate_target_can_disambiguate_a_numeric_suffix() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    for (text, expected) in [
+        (
+            "5 L in 300k L/km",
+            "5 liters ÷ 300 kilometers → liters/kilometer",
+        ),
+        (
+            "5 L in 300k L/100 km",
+            "5 liters ÷ 300 kilometers → liters/100 kilometers",
+        ),
+        ("3 km in 5k km/h", "3 kilometers ÷ 5000 kilometers/hour"),
+    ] {
+        assert_eq!(e.answer(text, &r).parsed.unwrap().text, expected);
+    }
+}
+
+#[test]
+fn a_unit_price_can_be_multiplied_by_a_count_before_conversion() {
+    let e = engine(&["en"], "en");
+    let r = request("en");
+    assert_eq!(
+        e.answer("3 kg at 2 EUR by 80 USD", &r).parsed.unwrap().text,
+        "3 kilograms × ((2 EUR × 80)/kilogram) → USD"
+    );
+    assert_eq!(
+        e.answer("3 kg at 2 EUR * 80 USD", &r).parsed.unwrap().text,
+        "3 kilograms × 2 EUR/kilogram × 80 USD"
+    );
+    let e = engine(&["bs"], "en");
+    assert_eq!(
+        e.answer("3 kg po 2 eura popust 20% na 80 GBP", &r)
+            .parsed
+            .unwrap()
+            .text,
+        "3 kilograms × (((2 EUR − 20% × 2 EUR) × 80)/kilogram) → GBP"
+    );
+}

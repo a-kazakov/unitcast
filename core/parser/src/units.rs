@@ -816,6 +816,31 @@ impl<'a> Reader<'a> {
                 {
                     self.penalty = self.penalty.saturating_sub(5000);
                 }
+                // An attached number suffix can be an abbreviation.
+                // A complete target naming its denominator confirms
+                // that the suffix measured the preceding amount.
+                if shape.dim == value.shape.dim
+                    && let Expr::Binary(Operator::Divide, _, divisor) = &value.node.kind
+                    && let Expr::Quantity(_, units) = &divisor.kind
+                    && let [unit] = units.as_slice()
+                    && self.parser.data.units.get(&unit.id).is_some_and(|u| {
+                        shape.below.contains(&u.dimension)
+                            || shape
+                                .hidden
+                                .as_ref()
+                                .is_some_and(|rate| rate.denominator == u.dimension)
+                    })
+                    && unit.span.text(&self.query.text).is_some_and(|name| {
+                        self.parser
+                            .words
+                            .get(&folded_key(name))
+                            .is_some_and(|rows| {
+                                rows.iter().any(|r| matches!(r.sense, Sense::Scale(_)))
+                            })
+                    })
+                {
+                    self.penalty = self.penalty.saturating_sub(500);
+                }
                 if first.iter().filter(|u| u.exponent < 0).count() > 1
                     && self.words.iter().any(|w| w.alt.multiple)
                 {
