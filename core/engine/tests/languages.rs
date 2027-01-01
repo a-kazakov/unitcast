@@ -463,6 +463,13 @@ fn history_keeps_the_denomination_but_ignores_unrelated_leading_targets() {
     assert_eq!(divided.readings.len(), 1);
     assert_eq!(divided.readings[0].reading, "1*EUR-cent^1");
     assert_eq!(divided.readings[0].start, 15);
+    for q in [
+        "5.5 usd in usd+cents",
+        "5.5 eur in eur+cents",
+        "5.5 usd/h in usd+cents",
+    ] {
+        assert!(e.answer(q, &r).readings.is_empty(), "{q}");
+    }
     for codes in [["en", "am"], ["am", "en"]] {
         let e = engine(&codes, "en");
         for q in ["5 ft 3 in in cm", "30 psi * 6 in2 in lbf"] {

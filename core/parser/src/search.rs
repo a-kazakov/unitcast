@@ -149,9 +149,15 @@ impl Parser {
         })
     }
 
-    fn resolve_readings(&self, tree: &Node, word: &mut AmbiguousWord, alive: &BTreeSet<Reading>) {
-        // The other parts of a split amount can decide which
-        // denomination was meant. Save that choice in history.
+    fn resolve_readings(
+        &self,
+        text: &str,
+        tree: &Node,
+        word: &mut AmbiguousWord,
+        alive: &BTreeSet<Reading>,
+    ) {
+        // Adjacent denominations imply a choice of the smaller unit.
+        // An explicit list already fixes their common standard.
         let monetary = |id: &str| {
             self.data
                 .units
@@ -159,11 +165,19 @@ impl Parser {
                 .is_some_and(|u| u.standard.is_some())
         };
         let denomination = match &tree.kind {
-            Expr::Convert(_, Target::Units(units), _) => units
-                .iter()
-                .skip(1)
-                .flatten()
-                .any(|f| f.span == word.span && monetary(&f.id)),
+            Expr::Convert(_, Target::Units(units), _) => {
+                units.iter().zip(units.iter().skip(1)).any(|(prior, next)| {
+                    let Some(factor) = prior.first() else {
+                        return false;
+                    };
+                    let between = Span {
+                        start: factor.span.end,
+                        end: word.span.start,
+                    };
+                    next.iter().any(|f| f.span == word.span && monetary(&f.id))
+                        && between.text(text).is_some_and(|gap| gap.trim().is_empty())
+                })
+            }
             _ => false,
         };
         word.options.retain(|r| {
@@ -356,7 +370,7 @@ impl Parser {
         let mut comparisons = BTreeMap::new();
         for word in &mut parsed.ambiguous_words {
             if let Some(alive) = menus.get(&word.span) {
-                self.resolve_readings(&parsed.tree, word, alive);
+                self.resolve_readings(&q.text, &parsed.tree, word, alive);
             }
             // If a unit cancels a divisor or gives a known powered
             // dimension, do not suggest readings that break this relation.
