@@ -1,3 +1,4 @@
+from metadata import metadata, scalar_copy
 from labels import correct_labels
 from choices import choices
 from joined_values import joined_values
@@ -148,5 +149,9 @@ def classify(req, old, new, section=None):
     if section == "generated" and joined_values(req, old, new):
         return "accepted", "joined_values"
     if label := choices(req, old, new, section):
+        return "accepted", label
+    if section == "bilingual-corpus" and scalar_copy(req, old, new):
+        return "accepted", "scalar_copy"
+    if label := metadata(req, old, new, section):
         return "accepted", label
     return "open", ""
