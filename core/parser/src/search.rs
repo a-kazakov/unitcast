@@ -496,6 +496,15 @@ fn interchangeable(
     ) else {
         return false;
     };
+    // Variant lengths obey the same grammar. Keep their readings alive
+    // without multiplying the search space at every occurrence. A pick
+    // still moves its spelling to the front of this group.
+    if first.1 == second.1
+        && x.dimension == y.dimension
+        && x.usual.as_ref().unwrap_or(&x.id) == y.usual.as_ref().unwrap_or(&y.id)
+    {
+        return true;
+    }
     first.1 == second.1
         && x.dimension == y.dimension
         && x.standard.as_ref() == Some(&x.id)
