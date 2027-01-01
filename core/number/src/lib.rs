@@ -107,7 +107,7 @@ fn ten(power: u32) -> BigInt {
 
 /// Parses a normalized decimal literal, including a signed decimal exponent.
 pub fn decimal(text: &str) -> Result<Fraction, Error> {
-    if text.len() > 10_020 {
+    if text.len() > 20_000 {
         return Err(Error::TooLarge);
     }
     let (body, exp) = match text.split_once(['e', 'E']) {
@@ -128,7 +128,7 @@ pub fn decimal(text: &str) -> Result<Fraction, Error> {
         return Err(Error::InvalidNumber);
     }
     let power = exp.saturating_sub(i32::try_from(part.len()).map_err(|_| Error::TooLarge)?);
-    if size > 10_000 || power.unsigned_abs() > 10_000 || exp.unsigned_abs() > 10_000 {
+    if size > 20_000 || power.unsigned_abs() > 120_000 || exp.unsigned_abs() > 100_000 {
         return Err(Error::TooLarge);
     }
     let mut n =

@@ -646,3 +646,16 @@ fn a_divisor_that_names_a_length_is_a_unit() {
         same(tree.clone(), e.with_lengths(&tree));
     }
 }
+
+#[test]
+fn flat_sums_and_large_operands_use_separate_limits() {
+    let sum = (1..500).fold(num("1"), |left, _| op(Add, left, num("1")));
+    assert_eq!(amount(sum).value.real(), Some(&integer(500)));
+    let end = (0..300).fold(moment("2026-12-29T09:00"), |when, _| {
+        op(Add, when, q("1 minute"))
+    });
+    assert_eq!(point(end).at.datetime().to_string(), "2026-12-29T14:00:00");
+    for text in ["9".repeat(19_000), "1e99999".to_owned()] {
+        assert_eq!(eval().evaluate(&num(&text)).unwrap_err().reason, TooLarge);
+    }
+}

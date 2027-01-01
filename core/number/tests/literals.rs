@@ -41,3 +41,12 @@ fn only_terminating_fractions_have_an_ungrouped_literal() {
     );
     assert_eq!(finite_decimal(&(integer(1) / integer(3))), None);
 }
+
+#[test]
+fn long_literals_are_accepted_before_value_limits_are_checked() {
+    assert!(decimal(&"9".repeat(19_000)).is_ok());
+    assert!(decimal("1e99999").is_ok());
+    assert!(decimal("1e-100000").is_ok());
+    assert!(decimal("1e100001").is_err());
+    assert!(decimal("1e-100001").is_err());
+}

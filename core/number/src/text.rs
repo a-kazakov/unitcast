@@ -165,26 +165,27 @@ impl NumberText {
         let x = value.abs();
         let work = Digits::significant(&x, 40);
         let scientific = work.scientific();
+        let work_value = work.value();
         let written = match precision {
             _ if x.is_zero() => work,
             _ if scientific => {
-                Digits::significant(&work.value(), if precision == Plain { 10 } else { 6 })
+                Digits::significant(&work_value, if precision == Plain { 10 } else { 6 })
             }
             Plain if x.is_integer() => work,
-            Plain => Digits::significant(&work.value(), 10),
-            PreciousMoney => Digits::significant(&work.value(), 6),
-            Money if work.exponent() >= -1 => Digits::new(&work.value(), 2),
+            Plain => Digits::significant(&work_value, 10),
+            PreciousMoney => Digits::significant(&work_value, 6),
+            Money if work.exponent() >= -1 => Digits::new(&work_value, 2),
             Quantity if work.coefficient.len() <= 6 => work,
-            Quantity if work.exponent() >= -1 => Digits::new(&work.value(), 2).trim(),
-            _ => Digits::significant(&work.value(), 3),
+            Quantity if work.exponent() >= -1 => Digits::new(&work_value, 2).trim(),
+            _ => Digits::significant(&work_value, 3),
         };
-        let written = if precision == Quantity
-            && !scientific
-            && let Some(step) = step.filter(|v| !v.is_zero())
-            && let places = exponent(step).saturating_neg().max(0)
-            && places > written.places
-        {
-            Digits::new(&x, places).trim()
+        // The display never drops significant digits to the left of the
+        // separator, even when rounding to a short precision would do so.
+        let places = step
+            .filter(|v| precision == Quantity && !v.is_zero())
+            .map_or(0, |v| exponent(v).saturating_neg().max(0));
+        let written = if !scientific && places > written.places {
+            Digits::new(&work_value, places).trim()
         } else {
             written
         };

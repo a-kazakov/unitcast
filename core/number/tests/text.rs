@@ -147,3 +147,12 @@ fn precise_counts_terminate() {
         );
     }
 }
+
+#[test]
+fn long_plain_numbers_keep_all_the_digits_before_the_separator() {
+    let value = integer(2) * (integer(8) / integer(3)).pow(40);
+    assert_eq!(
+        NUMBERS.write(&value, Plain, None).text,
+        "218,665,006,083,828,236"
+    );
+}

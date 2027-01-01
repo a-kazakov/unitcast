@@ -230,7 +230,7 @@ impl<'a> Evaluator<'a> {
             } else {
                 remaining = remaining.checked_sub(1).ok_or(error(TooLarge))?;
                 let children = node.parts();
-                if work.len().saturating_add(children.len()) > 512 {
+                if work.len().saturating_add(children.len()) > 4096 {
                     return Err(error(TooLarge));
                 }
                 work.push((node, Some(values.len())));
