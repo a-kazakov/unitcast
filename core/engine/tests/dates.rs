@@ -217,3 +217,105 @@ fn surrounding_words_choose_the_language_for_ambiguous_places() {
         answer.answers[0]
     );
 }
+
+#[test]
+fn bundled_zone_rules_preserve_the_instant_after_offset_changes() {
+    use unitcast::Way;
+    for (language, text, local, utc) in [
+        (
+            "en",
+            "Mar 1, 2027 at 9 am in Vancouver",
+            "2027-03-01T10:00:00-07:00",
+            "2027-03-01T17:00:00Z",
+        ),
+        (
+            "gl",
+            "que hora é na Habana",
+            "2026-12-30T14:00:00-04:00",
+            "2026-12-30T18:00:00Z",
+        ),
+    ] {
+        let mut r = request(language);
+        r.now = "2026-12-30T18:00:00Z".parse().unwrap();
+        let answer = engine(&[language], "en").answer(text, &r);
+        let copy = |way| {
+            answer.answers[0]
+                .copies
+                .iter()
+                .find(|a| a.way == way)
+                .unwrap()
+                .text
+                .as_str()
+        };
+        assert_eq!(copy(Way::Iso), local, "{text}");
+        assert_eq!(copy(Way::IsoUtc), utc, "{text}");
+    }
+}
+
+#[test]
+fn explicit_half_day_marks_are_not_unit_fallbacks() {
+    let e = engine(&["en"], "en");
+    for text in [
+        "0 pm",
+        "20 am / 360",
+        "3 pm m",
+        "3 pm in",
+        "3 kg at 2 pm",
+        "2 in / 4 pm",
+        "5 pm / am",
+        "10 pm per 5 s",
+    ] {
+        let answer = e.answer(text, &request("en"));
+        assert!(answer.error.is_some(), "{text}: {:?}", answer.parsed);
+    }
+}
+
+#[test]
+fn elapsed_time_can_supply_a_missing_amount() {
+    let e = engine(&["en"], "en");
+    for (q, expected) in [
+        ("12:30 for 90 min", "8.333333333"),
+        ("8:45 x 7", "61.25 h"),
+        ("200 barrels at 12:30", "2,500 h"),
+        ("3:00 2", "3.03 h"),
+        ("23:59:59 h 0:00:01", "24 h"),
+    ] {
+        let answer = e.answer(q, &request("en"));
+        assert_eq!(
+            answer.answers.first().map(|a| a.text.as_str()),
+            Some(expected),
+            "{q}: {:?} {:?}",
+            answer.parsed,
+            answer.error
+        );
+    }
+}
+
+#[test]
+fn a_hyphenated_zone_suffix_cannot_turn_into_a_subtraction() {
+    let e = engine(&["af"], "en");
+    let r = request("af");
+    let source = e.answer("15:00 Tokio-tyd", &r);
+    assert!(source.parsed.unwrap().text.ends_with("Tokyo"));
+    assert!(e.answer("(15:00 Tokio-tyd) / 3", &r).error.is_some());
+}
+
+#[test]
+fn a_capitalized_zone_after_a_clock_takes_precedence_over_weekday_initials() {
+    for active in [["en", "ca"], ["ca", "en"]] {
+        let e = engine(&active, "en");
+        let reply = e.answer("3 pm DC", &request("en"));
+        assert!(reply.parsed.unwrap().text.ends_with("Washington D.C."));
+    }
+}
+
+#[test]
+fn impossible_hours_cannot_open_a_clock_interval() {
+    for (language, query) in [
+        ("az", "31599:00-dan 17:30-a qədər"),
+        ("et", "12437:00-st 17:30-ni"),
+    ] {
+        let result = engine(&[language], "en").answer(query, &request(language));
+        assert!(result.error.is_some(), "{query}: {:?}", result.parsed);
+    }
+}

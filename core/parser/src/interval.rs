@@ -61,6 +61,11 @@ impl Reader<'_> {
     }
     pub fn starts_temporal_relation(&self, left: &Value) -> bool {
         if left.kind() == Kind::Date
+            && self.at == 1
+            && self
+                .words
+                .get(self.at.saturating_sub(1))
+                .is_some_and(|w| w.alt.has(|r| matches!(r, RelativeDay)))
             && self.has(|p| matches!(p, RelativePrefix(_)))
             && self
                 .get(1)

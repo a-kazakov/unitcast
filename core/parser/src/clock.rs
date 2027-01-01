@@ -410,7 +410,8 @@ impl Reader<'_> {
             && !day_adjacent
             && !self.has(|r| matches!(r, TargetForm))
             && self.unit().is_some_and(|s| self.starts_with_duration(s));
-        if minute >= 60 || second >= 60 {
+        let interval = self.range_start || self.has(|r| matches!(r, RangeStartSuffix));
+        if minute >= 60 || second >= 60 || interval && hour >= 24 {
             return Err(error(
                 Reason::InvalidNumber,
                 if stated {
@@ -455,7 +456,7 @@ impl Reader<'_> {
             || self.has(|r| matches!(r, Production::Target))
                 && self.get(1).is_some_and(|w| w.alt.unit.is_some()));
         let start_duration = previous.is_some_and(|w| {
-            matches!(w.token.text.as_str(), "*" | "/" | "+")
+            matches!(w.token.text.as_str(), "*" | "/")
                 || w.alt.has(|p| matches!(p, Lasting))
                 || w.alt.has(|p| {
                     matches!(p, Production::Target) && !w.alt.has(|r| matches!(r, RangeMiddle))
@@ -468,7 +469,8 @@ impl Reader<'_> {
         });
         if open
             && !day_adjacent
-            && (hour >= 24
+            && (self.elapsed && !ending_interval && !interval
+                || hour >= 24
                 || per
                 || slash
                 || self.is("*")
