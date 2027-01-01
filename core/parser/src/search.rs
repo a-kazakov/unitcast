@@ -373,6 +373,28 @@ impl Parser {
             }
         }
         let (_, mut parsed) = best.ok_or_else(|| failure.map_or(large, |f| f.error))?;
+        // After the first target, a unit may have displaced the preferred
+        // list conjunction. The competing connector made this list possible.
+        if s.language_count > 1
+            && let Expr::Convert(_, Target::Units(units), _) = &parsed.tree.kind
+            && let Some(first) = units.first().and_then(|f| f.first())
+        {
+            for term in &s.terms {
+                if term.token.span.start > first.span.start
+                    && units.iter().flatten().any(|f| {
+                        f.span.start == term.token.span.start || f.span.end == term.token.span.end
+                    })
+                    && term.options.iter().any(|o| o.list_member)
+                    && let Some(word) = term
+                        .options
+                        .iter()
+                        .find(|o| o.correction && o.has(|p| matches!(p, Production::Target)))
+                    && !q.choices.iter().any(|c| c.span == term.token.span)
+                {
+                    parsed.languages.extend(word.languages.iter().cloned());
+                }
+            }
+        }
         // A connector and a neighbouring unit can exchange roles on
         // the same path. Offer this choice only at the connector.
         let connectors: BTreeSet<_> = parsed

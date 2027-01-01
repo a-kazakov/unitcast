@@ -526,6 +526,17 @@ impl<'a> Reader<'a> {
                     break;
                 }
                 if !sign && !conjunction {
+                    // A trailing conjunction cannot take another unit.
+                    // After a conversion word its unit reading starts
+                    // a second conversion, not an implicit list member.
+                    if self.get(1).is_none() && self.word().is_some_and(|w| w.alt.list_member) {
+                        if explicit {
+                            break;
+                        }
+                        if word.alt.list_member {
+                            return Err(self.failure(Reason::Incomplete));
+                        }
+                    }
                     if marker && list.len() == 1 {
                         self.penalty = self.penalty.saturating_add(20_000);
                     }

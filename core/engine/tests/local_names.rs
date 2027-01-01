@@ -221,6 +221,7 @@ fn a_compound_spelling_can_teach_a_language_without_changing_its_operands() {
     let r = request("en");
     for (language, text, expected) in [
         ("de", "1.5m m2", vec!["de"]),
+        ("sl", "30 psi * 6 in2 in lbf", vec!["sl"]),
         ("es", "100 m / 9.58 s in km/h", vec!["es"]),
         ("ko", "1 cord in m3", vec!["ko"]),
         ("ja", "55 miles per hour in km/h", vec!["en", "ja"]),
@@ -312,6 +313,38 @@ fn a_contested_connector_teaches_the_language_only_when_it_corrects_a_failed_rea
     );
     let plain = first.answer("1.500 km in m", &r);
     assert_eq!(plain.parsed.unwrap().text, "1.500 kilometers → meters");
+}
+
+#[test]
+fn a_list_corrects_a_conjunction_that_would_drop_its_last_unit() {
+    let e = engine(&["sl", "en"], "en");
+    let first = engine(&["en", "sl"], "en");
+    let r = request("en");
+    for text in [
+        "176 cm ft+in",
+        "176 cm ft in",
+        "176 cm to ft, in",
+        "176 cm to ft+in",
+    ] {
+        let result = e.answer(text, &r);
+        assert_eq!(
+            result.parsed.unwrap().text,
+            "176 centimeters → feet + inches",
+            "{text}"
+        );
+        assert_eq!(result.languages, ["en"], "{text}");
+        assert!(first.answer(text, &r).languages.is_empty(), "{text}");
+    }
+    for (text, languages) in [("176 cm to ft in", vec![]), ("176 cm in ft in", vec!["en"])] {
+        let result = e.answer(text, &r);
+        assert_eq!(
+            result.parsed.unwrap().text,
+            "176 centimeters → feet → inches",
+            "{text}"
+        );
+        assert_eq!(result.languages, languages, "{text}");
+    }
+    assert!(e.answer("176 cm to in+ft", &r).languages.is_empty());
 }
 
 #[test]

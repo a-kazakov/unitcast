@@ -295,7 +295,7 @@ impl Parser {
         tokens: &[Token],
         phrase: &Phrase,
         prior: Option<&Term>,
-        next: &Phrase,
+        next: Option<&Phrase>,
     ) {
         let Some(target) = options
             .iter()
@@ -364,7 +364,7 @@ impl Parser {
         let list = options
             .iter()
             .any(|o| o.cost < target.cost && o.has(|r| matches!(r, Production::TargetList)))
-            && phrase.token.text != next.token.text;
+            && next.is_none_or(|n| phrase.token.text != n.token.text);
         for option in options {
             if option.has(|r| matches!(r, Production::Target)) {
                 option.correction = !overlap;
@@ -729,6 +729,24 @@ impl Parser {
             }
             let mut recorded =
                 self.evidence(rest.get(..length).unwrap_or_default(), after, &mut codes);
+            // An attached power can have its own localized spelling
+            // even if its base must keep a separate menu of meanings.
+            if languages.len() > 1
+                && !token.space
+                && token.value().is_some()
+                && let Some(previous) = phrases.last()
+                && self.joins_units(&folded_key(&previous.token.text))
+            {
+                let key = folded_key(&format!("{}{}", previous.token.text, token.text));
+                let powers: BTreeSet<_> = self
+                    .entries(&key)
+                    .filter(|(_, s)| s.reading.factors.iter().any(|(_, n)| *n > 1))
+                    .filter_map(|(_, s)| s.language.clone())
+                    .collect();
+                if !powers.is_empty() {
+                    recorded = Some(powers);
+                }
+            }
             // A written calendar length is also a name for the
             // complete quantity even if the number is read separately.
             if languages.len() > 1
@@ -995,10 +1013,8 @@ impl Parser {
                     option.cost = option.cost.saturating_sub(200);
                 }
             }
-            if phrase.languages.len() > 1
-                && let Some(following) = next
-            {
-                self.contested_connector(&mut options, tokens, phrase, terms.last(), following);
+            if phrase.languages.len() > 1 {
+                self.contested_connector(&mut options, tokens, phrase, terms.last(), next);
             }
             if before && next.is_some() && options.iter().any(|o| o.unit.is_some()) {
                 let weaker =
