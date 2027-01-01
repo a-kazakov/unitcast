@@ -387,3 +387,24 @@ fn line_format() {
         assert_eq!(read(&p, &query(expected)), expected);
     }
 }
+
+#[test]
+fn repeated_numeric_separators_keep_the_whole_invalid_literal() {
+    let p = parser();
+    for (text, start, end) in [
+        ("1..5", 0, 4),
+        ("5 + 9..81", 4, 9),
+        ("1,,5", 0, 4),
+        ("2.,.,3", 0, 6),
+        ("5..4e-10", 0, 8),
+    ] {
+        assert_eq!(
+            p.tokens(&query(text)).unwrap_err(),
+            ParseError {
+                reason: Reason::InvalidNumber,
+                span: Span { start, end }
+            },
+            "{text}"
+        );
+    }
+}

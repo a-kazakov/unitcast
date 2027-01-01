@@ -294,4 +294,14 @@ fn functions_count_angles_or_retain_their_units_as_requested() {
     assert_eq!(rounded.menus[0].options.len(), 6);
     let numeric = engine.answer("(asin(0.5) in rad) * 180 / pi", &request);
     assert_eq!(numeric.answers[0].text, "30");
+    let sum = engine.answer("round(atan(1) + 45 deg)", &request);
+    assert_eq!(sum.answers[0].text, "90°");
+    assert_eq!(
+        sum.parsed.unwrap().text,
+        "round((atan(1) → degrees) + 45 degrees)"
+    );
+    assert_eq!(
+        engine.answer("(45 deg to deg+m+s) + 1", &request).answers[0].text,
+        "46"
+    );
 }

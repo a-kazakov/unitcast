@@ -11,6 +11,17 @@ fn returns_angle(f: Function) -> bool {
     )
 }
 
+fn written_unit(node: &Node) -> Option<&str> {
+    match &node.kind {
+        Expr::Quantity(_, u) | Expr::Convert(_, Target::Unit(u), _) if u.len() == 1 => {
+            u.first().map(|f| f.id.as_str())
+        }
+        Expr::Negate(x) => written_unit(x),
+        Expr::Binary(_, l, r) => written_unit(l).or_else(|| written_unit(r)),
+        _ => None,
+    }
+}
+
 fn same_dimension(f: Function) -> bool {
     matches!(
         f,
@@ -167,7 +178,7 @@ impl Reader<'_> {
     ) {
         let span = node.span;
         match &mut node.kind {
-            Expr::Convert(_, Target::Unit(_), numeric) => *numeric |= count_only,
+            Expr::Convert(_, Target::Unit(_) | Target::Units(_), numeric) => *numeric |= count_only,
             Expr::Negate(v) | Expr::PerUnit(v, _) => {
                 self.state_unit(v, circular, count_only, beside)
             }
@@ -269,12 +280,8 @@ impl Reader<'_> {
             }
             Truncate | Floor | Ceiling | Round => {
                 for v in args.iter_mut().filter(|v| !v.plain()) {
-                    self.state_unit(
-                        &mut v.node,
-                        false,
-                        false,
-                        v.units.first().map(|u| u.id.as_str()),
-                    );
+                    let beside = written_unit(&v.node).map(str::to_owned);
+                    self.state_unit(&mut v.node, false, false, beside.as_deref());
                 }
             }
             _ if same_dimension(function) || function == Variance => {
@@ -291,7 +298,7 @@ impl Reader<'_> {
         let first = args.first().ok_or_else(|| incompatible(span))?;
         let shape = match function {
             SquareRoot | CubeRoot | Power | AnyRoot => {
-                if first.shape.point {
+                if first.shape.point || args.get(1).is_some_and(|exponent| !exponent.plain()) {
                     return Err(incompatible(span));
                 }
                 let shape = first.shape.clone();

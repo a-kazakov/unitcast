@@ -374,7 +374,7 @@ impl Scanner<'_> {
             let end = self.run(begin, char::is_alphanumeric);
             let digits: String = self.range(begin, end).iter().collect();
             let value = (!digits.is_empty()
-                && digits.len() <= 10_000
+                && digits.len() <= 20_000
                 && digits.chars().all(|c| c.is_digit(radix)))
             .then(|| BigInt::parse_bytes(digits.as_bytes(), radix))
             .flatten()
@@ -405,6 +405,17 @@ impl Scanner<'_> {
             let to = self.digits(begin);
             let n = to.saturating_sub(begin);
             if n == 0 {
+                // A run of adjacent separators followed by digits belongs to
+                // one malformed literal. Keep its exponent in the span too.
+                let separator = |ch| ch == decimal_mark || Some(ch) == group && !ch.is_whitespace();
+                if separator(c) {
+                    let next = self.run(begin, separator);
+                    if next > begin && self.ch(next).is_ascii_digit() {
+                        end = self.digits(next);
+                        valid = false;
+                        continue;
+                    }
+                }
                 if c == decimal_mark
                     && c != ','
                     && !self.ch(begin).is_alphanumeric()

@@ -48,6 +48,8 @@ fn long_literals_are_accepted_before_value_limits_are_checked() {
     assert!(decimal("1e99999").is_ok());
     assert!(decimal("1e-100000").is_ok());
     assert!(decimal("1e100001").is_err());
+    assert!(decimal("1.0e100001").is_ok());
+    assert!(decimal("1.0e-100000").is_err());
     assert!(decimal("1e-100001").is_err());
 }
 

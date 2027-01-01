@@ -556,6 +556,9 @@ impl Function {
             Im => Value::of(parts()?.1.clone()),
             Conjugate => Finite(parts()?.0.clone(), parts()?.1.neg()),
             Argument => Value::of(first.argument()?),
+            Sign if matches!(first, Infinity(_)) => {
+                Value::int(if first.negative() { -1 } else { 1 })
+            }
             Sign => Value::of(number()?.signum()),
             Truncate => Value::of(number()?.trunc()),
             Floor => Value::of(number()?.floor()),

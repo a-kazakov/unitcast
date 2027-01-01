@@ -281,6 +281,8 @@ fn poles_limits_and_indeterminacy() {
     assert_eq!(neg.pow(&3.into()).unwrap(), neg);
     assert_eq!(apply(NaturalLogarithm, zero.clone()), neg);
     assert_eq!(apply(HyperbolicTangent, inf.clone()), 1.into());
+    assert_eq!(apply(Sign, inf.clone()), 1.into());
+    assert_eq!(apply(Sign, neg.clone()), (-1).into());
     for v in [
         zero.div(&zero),
         inf.sub(&inf),

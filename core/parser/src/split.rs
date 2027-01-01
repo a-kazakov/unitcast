@@ -25,6 +25,12 @@ impl Parser {
                 out.push(t.clone());
                 continue;
             };
+            // A suffix can also be the end of a complete multiword name.
+            // Only an unknown word can be split into smaller ones.
+            if self.inside_phrase(tokens, i) {
+                out.push(t.clone());
+                continue;
+            }
             let mut pos = t.span.start;
             for (n, text) in pieces.into_iter().enumerate() {
                 let end = pos
@@ -42,6 +48,22 @@ impl Parser {
         }
         out
     }
+    fn inside_phrase(&self, tokens: &[Token], index: usize) -> bool {
+        let starts = index.saturating_sub(8)..=index;
+        starts.into_iter().any(|start| {
+            let after = index.saturating_add(1).max(start.saturating_add(2));
+            let last = tokens.len().min(start.saturating_add(9));
+            (after..=last).rev().any(|end| {
+                let Some(phrase) = tokens.get(start..end) else {
+                    return false;
+                };
+                let name = crate::tokens::key(phrase);
+                self.known(&folded_key(&name))
+                    || !self.data.zones.meanings_of(&name, &[]).is_empty()
+            })
+        })
+    }
+
     fn pieces(&self, name: &str, glued: bool, followed: bool) -> Option<Vec<String>> {
         let tight = name.chars().any(dense);
         let mut best = BTreeMap::new();

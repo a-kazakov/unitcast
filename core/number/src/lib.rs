@@ -128,7 +128,7 @@ pub fn decimal(text: &str) -> Result<Fraction, Error> {
         return Err(Error::InvalidNumber);
     }
     let power = exp.saturating_sub(i32::try_from(part.len()).map_err(|_| Error::TooLarge)?);
-    if size > 20_000 || power.unsigned_abs() > 120_000 || exp.unsigned_abs() > 100_000 {
+    if size > 20_000 || power.unsigned_abs() > 100_000 {
         return Err(Error::TooLarge);
     }
     let mut n =
