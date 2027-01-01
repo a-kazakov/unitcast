@@ -274,7 +274,7 @@ impl Parser {
             .filter_map(|&i| Some((i, self.data.spellings.get(i)?)))
     }
     pub fn spellings(&self, phrase: &str, q: &Query) -> Vec<&UnitSpelling> {
-        self.ranked(phrase, q, &self.language_weights(q))
+        self.ranked(phrase, q, &self.language_weights(q), |_, _| {})
             .into_iter()
             .filter_map(|(i, _, _)| self.data.spellings.get(i))
             .collect()
@@ -284,6 +284,7 @@ impl Parser {
         phrase: &str,
         q: &Query,
         weights: &Weights,
+        mut primary: impl FnMut(&str, &UnitReading),
     ) -> Vec<(usize, f64, f64)> {
         let mut known = BTreeMap::<Option<&str>, Vec<_>>::new();
         let key = folded_key(phrase);
@@ -339,6 +340,9 @@ impl Parser {
                     order.retain(|r| **r != s.reading);
                     order.insert(index.min(order.len()), &s.reading);
                 }
+            }
+            if let (Some(language), Some(reading)) = (language, order.first()) {
+                primary(language, reading);
             }
             for &(i, s, exact, _) in list.iter() {
                 if s.fallback && native.contains(&(&s.reading, s.written_before)) {

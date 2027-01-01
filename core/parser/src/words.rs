@@ -1734,7 +1734,15 @@ impl Parser {
             }
             groups.entry(w.lang).or_default().push(w)
         }
-        let ranked = self.ranked(name, q, weights);
+        // Only the first meaning of a spelling in each language
+        // identifies that language when the user selects a unit.
+        let pick = q.choices.iter().find(|choice| choice.span == p.token.span);
+        let mut evidence = BTreeSet::new();
+        let ranked = self.ranked(name, q, weights, |language, unit| {
+            if matches!(pick.map(|c| &c.reading), Some(Reading::Unit(r)) if r == unit) {
+                evidence.insert(language.to_owned());
+            }
+        });
         let mut prior = 0f64;
         for &(index, points, usual) in &ranked {
             let Some(spelling) = self.data.spellings.get(index) else {
@@ -1742,11 +1750,14 @@ impl Parser {
             };
             prior = prior.max(usual);
             let reading = Reading::Unit(spelling.reading.clone());
-            let langs = self
-                .entries(&folded)
-                .filter(|(_, s)| s.reading == spelling.reading)
-                .filter_map(|(_, s)| s.language.clone())
-                .collect();
+            let langs = if pick.is_some_and(|c| c.reading == reading) {
+                evidence.clone()
+            } else {
+                self.entries(&folded)
+                    .filter(|(_, s)| s.reading == spelling.reading)
+                    .filter_map(|(_, s)| s.language.clone())
+                    .collect()
+            };
             out.push((
                 points,
                 Alternative {
