@@ -26,7 +26,7 @@
 #        day: a date with its day of the week, with {date} and {weekday}.
 # place name: more names of the place with this English name.
 # place-ending: `ой>а` = a place may have the first ending in a query instead of the second one, which its name has.
-# latin: the language writes units with the international symbols of latin.txt.
+# latin: the CLDR generator marks languages that write units in Latin script. All languages accept latin.txt.
 # locale: region, decimal separator, group separator (_ = space), first part of a date in digits, hours of the clock,
 #         and `pairs` if the digits before the last three are grouped in pairs.
 moment: {date}, {time}

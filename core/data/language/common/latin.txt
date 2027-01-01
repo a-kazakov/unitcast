@@ -1,5 +1,5 @@
-# The international symbols of units and prefixes, `id||symbol|other forms`. They are for the languages that write units
-# in Latin letters and for units without a symbol of their own; English has its own ones in its files.
+# International spellings for units and prefixes, `id||symbol|other forms`. Each language accepts these alongside
+# its local forms. The symbol here is displayed only when the language has none of its own.
 meter||m|~m
 mile||mi|mi
 yard||yd|yd
@@ -41,7 +41,7 @@ fahrenheit||°F|!F,°F,° F
 kelvin||K|~K
 rankine||°R|°R
 reaumur||°Ré|
-knot||kt|kt,kn
+knot||kt|kt,kn,kts,knots
 light-speed||c|!c
 standard-gravity||g₀|!g,g0
 galileo||Gal|!Gal
@@ -81,7 +81,7 @@ bit||bit|~b,~bit
 hertz||Hz|~Hz
 revolution||rev|rev
 radian||rad|~rad
-degree||°|
+degree||°|deg
 gradian||gon|gon
 arcminute||arcmin|arcmin
 arcsecond||arcsec|arcsec
@@ -138,3 +138,11 @@ decibel||dB|!dB
 ^pebi||Pi|P
 ^exbi||Ei|E
 >kilometer/second|!km/s
+>mile/hour|mph
+>mile/gallon|mpg
+>pound-force/inch^2|psi
+>bit/second|bps
+>kilobit/second|kbps
+>megabit/second|!Mbps,mbps
+>gigabit/second|!Gbps,gbps
+>terabit/second|Tbps

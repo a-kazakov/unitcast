@@ -213,6 +213,41 @@ fn check_names(catalog: &Catalog, code: &str, failures: &mut Vec<String>) {
     let mut q = query(code);
     q.locale.pairs = false;
     q.locale.hour24 = false;
+    // Standard short forms may be typed with just one language enabled,
+    // even when that language uses a different script for its own symbols.
+    for (symbol, expected) in [
+        ("km", "kilometer"),
+        ("mi", "mile"),
+        ("MHz", "megahertz"),
+        ("Mbps", "megabit/second"),
+        ("deg", "degree"),
+        ("knots", "knot"),
+        ("mph", "mile/hour"),
+        ("mpg", "mile/gallon"),
+        ("psi", "pound-force/inch^2"),
+    ] {
+        q.text = format!("5 {symbol}");
+        let found = parser.parse(&q).ok().and_then(|parsed| {
+            let Expr::Quantity(_, unit) = parsed.tree.kind else {
+                return None;
+            };
+            Some(unitcast_catalog::key(&unitcast_evaluator::factors(&unit)))
+        });
+        check!(
+            failures,
+            found.as_deref() == Some(expected),
+            "{code}: {symbol} should be {expected}, got {found:?}"
+        );
+    }
+    q.text = "10 km → mi".to_owned();
+    check!(
+        failures,
+        parser
+            .parse(&q)
+            .is_ok_and(|v| matches!(v.tree.kind, Expr::Convert(..))),
+        "{code}: {}",
+        q.text
+    );
     let home = q.locale.region.clone();
     let currencies = catalog
         .currencies

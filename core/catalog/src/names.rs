@@ -172,7 +172,7 @@ impl Names {
     pub fn unit(&self, id: &str) -> Option<&Name> {
         self.units.get(*self.index.get(id)?)
     }
-    fn with_fallback(&mut self, defaults: Names, latin: &Names, uses_latin: bool) {
+    fn with_fallback(&mut self, defaults: Names, latin: &Names) {
         let mut units = Vec::new();
         for default in defaults.units {
             let id = default.id;
@@ -184,10 +184,10 @@ impl Names {
                 latin_symbol: true,
             });
             if let Some(intl) = latin.unit(id) {
-                if name.symbol.is_none() || uses_latin {
-                    name.forms
-                        .extend(intl.forms.iter().map(|(mark, _)| (*mark, true)));
-                }
+                // Local symbols still print first. International aliases and
+                // their Latin prefixes are valid input in every script.
+                name.forms
+                    .extend(intl.forms.iter().map(|(mark, _)| (*mark, true)));
                 name.latin_symbol =
                     name.symbol.is_none() || name.symbol.map(|s| s.0) == intl.symbol.map(|s| s.0);
                 name.symbol = name.symbol.or(intl.symbol);
@@ -207,9 +207,7 @@ impl Names {
             .enumerate()
             .map(|(i, n)| (n.id, i))
             .collect();
-        if uses_latin {
-            self.compounds.extend_from_slice(&latin.compounds);
-        }
+        self.compounds.extend_from_slice(&latin.compounds);
     }
     pub fn singular(&self, text: &str) -> Option<Singular> {
         if self.singulars.is_empty() {
@@ -267,11 +265,7 @@ impl Language {
         let mut names = Names::parse(rows, latin.as_ref())?;
         let mut plain_names = BTreeMap::new();
         if let Some(latin) = latin {
-            names.with_fallback(
-                Names::parse(lines(default.names), None)?,
-                &latin,
-                entries.iter().any(|e| e.key == "latin"),
-            );
+            names.with_fallback(Names::parse(lines(default.names), None)?, &latin);
             for line in Names::parse(lines(files.units), None)?.units {
                 plain_names.insert(line.id.into(), line.name.usual().into());
             }
