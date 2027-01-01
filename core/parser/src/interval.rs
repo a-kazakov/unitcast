@@ -168,12 +168,12 @@ fn align_years(start: &mut Expr, end: &mut Expr) -> Option<()> {
     use jiff::civil::Date;
     let day = |expr: &Expr| match expr {
         Expr::Date(d) => Some(*d),
-        Expr::Moment(dt, _) => Some(dt.date()),
+        Expr::Moment(local_time, _) => Some(local_time.date()),
         _ => None,
     };
     let set = |expr: &mut Expr, date| match expr {
         Expr::Date(d) => *d = date,
-        Expr::Moment(dt, _) => *dt = date.to_datetime(dt.time()),
+        Expr::Moment(local_time, _) => *local_time = date.to_datetime(local_time.time()),
         _ => {}
     };
     let a = day(start)?;

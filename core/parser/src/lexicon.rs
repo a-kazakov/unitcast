@@ -14,6 +14,7 @@ pub enum ConfigError {
 
 pub struct Parser {
     pub data: ParserData,
+    pub(crate) active_languages: Vec<String>,
     pub(crate) defaults: Vec<Production>,
     pub(crate) dimensions: BTreeSet<Dimension>,
     pub(crate) usual_denominators: BTreeSet<Dimension>,
@@ -216,6 +217,7 @@ impl Parser {
             })
             .collect();
         Ok(Self {
+            active_languages: data.languages.iter().map(|l| l.code.clone()).collect(),
             data,
             defaults: roles.remove("").unwrap_or_default(),
             dimensions,

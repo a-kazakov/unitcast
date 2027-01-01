@@ -13,7 +13,11 @@ impl Parser {
             if t.kind != TokenKind::Word
                 || name.chars().count() > 128
                 || self.known(&folded_key(name))
-                || !self.data.zones.meanings_of(name, &[]).is_empty()
+                || !self
+                    .data
+                    .zones
+                    .meanings_of(name, &self.active_languages)
+                    .is_empty()
             {
                 out.push(t.clone());
                 continue;
@@ -59,7 +63,11 @@ impl Parser {
                 };
                 let name = crate::tokens::key(phrase);
                 self.known(&folded_key(&name))
-                    || !self.data.zones.meanings_of(&name, &[]).is_empty()
+                    || !self
+                        .data
+                        .zones
+                        .meanings_of(&name, &self.active_languages)
+                        .is_empty()
             })
         })
     }
@@ -94,7 +102,12 @@ impl Parser {
                 let part = name.get(start..*end)?;
                 let key = folded_key(part);
                 let valid = if tight {
-                    self.known(&key) || !self.data.zones.meanings_of(part, &[]).is_empty()
+                    self.known(&key)
+                        || !self
+                            .data
+                            .zones
+                            .meanings_of(part, &self.active_languages)
+                            .is_empty()
                 } else {
                     self.words
                         .get(&key)
@@ -141,7 +154,11 @@ impl Parser {
                 let core = name.get(a..b)?;
                 if !self.known(&folded_key(core))
                     && !self.data.zones.is_beginning(core)
-                    && self.data.zones.meanings_of(core, &[]).is_empty()
+                    && self
+                        .data
+                        .zones
+                        .meanings_of(core, &self.active_languages)
+                        .is_empty()
                 {
                     continue;
                 }

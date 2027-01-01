@@ -53,7 +53,7 @@ impl Parser {
             reason: Reason::TooComplex,
         };
         let mut phrases = Vec::new();
-        let languages: Vec<_> = self.data.languages.iter().map(|l| l.code.clone()).collect();
+        let languages = &self.active_languages;
         let mut rest = tokens;
         while let Some(first) = rest.first() {
             let mut token = first.clone();
@@ -104,7 +104,7 @@ impl Parser {
                         (first.kind == TokenKind::Word || first.text == "'" || first.text == "’")
                             && text.len() > 1;
                     let found = if possible_zone {
-                        self.data.zones.meanings_of(&text, &languages)
+                        self.data.zones.meanings_of(&text, languages)
                     } else {
                         vec![]
                     };
@@ -283,6 +283,32 @@ impl Parser {
                 options,
                 languages: phrase.languages.clone(),
             });
+        }
+        // Repeated, explicit half-day marks establish clock syntax even when
+        // the two clocks cannot legally be combined by the chosen operator.
+        let mut markers = Vec::new();
+        for (i, pair) in terms.windows(2).enumerate() {
+            let [hour, mark] = pair else { continue };
+            if mark.token.space
+                && hour
+                    .token
+                    .text
+                    .parse::<u8>()
+                    .is_ok_and(|n| (1..=12).contains(&n))
+                && mark
+                    .options
+                    .iter()
+                    .any(|a| a.has(|r| matches!(r, Production::Meridiem(_))))
+            {
+                markers.push(i.saturating_add(1));
+            }
+        }
+        if markers.len() >= 2 {
+            for i in markers {
+                if let Some(t) = terms.get_mut(i) {
+                    t.options.retain(|a| a.unit.is_none());
+                }
+            }
         }
         Ok(Sentence {
             terms,
