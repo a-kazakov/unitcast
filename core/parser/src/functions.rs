@@ -93,7 +93,7 @@ impl Reader<'_> {
             ranked
                 .iter()
                 .copied()
-                .find(|id| *reading == Reading::Unit(UnitReading::single(*id)))
+                .find(|id| *reading == Reading::Unit(UnitReading::single(id)))
         };
         if let Some(id) = choice(&self.query.choices) {
             return id.into();
@@ -214,8 +214,8 @@ impl Reader<'_> {
         {
             let unit = values
                 .iter()
-                .find_map(|v| v.units.first())
-                .map(|u| u.id.clone());
+                .find_map(|v| written_unit(&v.node))
+                .map(str::to_owned);
             for v in values.iter_mut().filter(|v| v.plain()) {
                 let end = v.span().end;
                 self.open_angle(v, Span { start: end, end }, unit.as_deref(), None)?;

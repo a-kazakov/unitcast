@@ -440,11 +440,21 @@ impl Reader<'_> {
                     return Err(incompatible(span));
                 }
                 if l.kind() == Kind::Part || r.kind() == Kind::Part {
-                    let other = if l.kind() == Kind::Part { &r } else { &l };
-                    if other.plain() || other.shape.rate() {
+                    let (piece, whole) = if l.kind() == Kind::Part {
+                        (&l, &r)
+                    } else {
+                        (&r, &l)
+                    };
+                    if whole.plain() || whole.shape.rate() {
                         return Err(incompatible(span));
                     }
-                    other.shape.clone()
+                    if whole.kind() == Kind::Angle {
+                        Shape::quantity(piece.shape.dim.clone())
+                    } else {
+                        whole.shape.clone()
+                    }
+                } else if l.kind() == Kind::Angle {
+                    r.shape.clone()
                 } else if l.kind() == Kind::Percent && r.kind() != Kind::Percent {
                     Shape::default()
                 } else {
