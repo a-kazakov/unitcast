@@ -49,15 +49,6 @@ def classify(req, old, new, section=None):
     ):
         return "accepted", "ambiguous_word"
     if (
-        new.get("error", {}).get("reason") in {"Syntax", "MissingOperator"}
-        and not new.get("answers")
-        and (
-            "lb " in req["text"] and "log2(" in old.get("parsed", {}).get("text", "")
-            or req["text"] == "tg 45 deg" and "rm" in req.get("active", [])
-        )
-    ):
-        return "accepted", "ambiguous_function"
-    if (
         section == "generated"
         and (match := division.fullmatch(req["text"]))
         and match[1] in languages[req["active"][0]]
