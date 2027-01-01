@@ -4,33 +4,37 @@
 mod support;
 use support::{engine, request};
 
+fn check(reader: &unitcast::Engine, request: &unitcast::Request, query: &str, expected: &str) {
+    let result = reader.answer(query, request);
+    assert_eq!(
+        result.answers.first().map(|a| a.text.as_str()),
+        Some(expected),
+        "{query}: {:?}",
+        result.error
+    );
+    let printed = result.parsed.unwrap().text;
+    let again = reader.answer(&printed, request);
+    assert_eq!(
+        again.answers.first().map(|a| a.text.as_str()),
+        Some(expected),
+        "{printed}: {:?}",
+        again.error
+    );
+}
+
 #[test]
 fn an_elapsed_clock_keeps_the_fraction_written_in_its_last_field() {
     let reader = engine(&["en"], "en");
     let r = request("en");
     for (query, expected) in [
         ("(5 seconds + 0:00:01.25) in seconds", "6.25 s"),
+        ("(0:00:01.25 + 5 seconds) in seconds", "6.25 s"),
+        ("0:00:01.25 - 1 second in seconds", "0.25 s"),
         ("(5 seconds - 0:00:01.25) in seconds", "3.75 s"),
         ("(1 second + 0:00:00.000000001) in seconds", "1.000000001 s"),
         ("(5 seconds + 1:02:03.125) in seconds", "3,728.125 s"),
     ] {
-        let result = reader.answer(query, &r);
-        assert_eq!(
-            result.answers.first().map(|a| a.text.as_str()),
-            Some(expected),
-            "{query}: {:?}",
-            result.error
-        );
-        let printed = result.parsed.unwrap().text;
-        assert_eq!(
-            reader
-                .answer(&printed, &r)
-                .answers
-                .first()
-                .map(|a| a.text.as_str()),
-            Some(expected),
-            "{printed}"
-        );
+        check(&reader, &r, query, expected);
     }
 }
 
@@ -53,22 +57,6 @@ fn weekdays_roll_forward_only_if_the_second_instant_is_earlier() {
             "166 h",
         ),
     ] {
-        let result = reader.answer(query, &r);
-        assert_eq!(
-            result.answers.first().map(|a| a.text.as_str()),
-            Some(expected),
-            "{query}: {:?}",
-            result.error
-        );
-        let printed = result.parsed.unwrap().text;
-        assert_eq!(
-            reader
-                .answer(&printed, &r)
-                .answers
-                .first()
-                .map(|a| a.text.as_str()),
-            Some(expected),
-            "{printed}"
-        );
+        check(&reader, &r, query, expected);
     }
 }
