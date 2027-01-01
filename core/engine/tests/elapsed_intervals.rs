@@ -123,3 +123,41 @@ fn a_break_does_not_turn_the_endpoints_into_elapsed_fields() {
         check(&reader, &r, q, "2 h");
     }
 }
+
+#[test]
+fn combining_breaks_preserves_a_finished_interval() {
+    let reader = engine(&["en"], "en");
+    let r = request("en");
+    for period in ["9:00 - 17:00", "9:00 to 17:00", "9 am to 5 pm"] {
+        check(
+            &reader,
+            &r,
+            &format!("{period} - (0:30 + 0:15) in hours"),
+            "7.25 h",
+        );
+    }
+    for (q, answer) in [
+        ("2h + 0:30 + 0:30", "3 h"),
+        ("1:30 + 30 min + 0:30", "2.5 h"),
+        ("9 am + 30 min + 0:30", "December 29, 2026, 10:00 am Pacific"),
+    ] {
+        check(&reader, &r, q, answer);
+    }
+}
+
+#[test]
+fn a_shifted_hour_marker_is_distinct_from_an_hour_in_a_rate() {
+    let r = request("en");
+    for pair in [["sw", "en"], ["en", "sw"]] {
+        let reader = engine(&pair, "en");
+        for unit in ["km/saa", "km/h"] {
+            check(
+                &reader,
+                &r,
+                &format!("kilomita 10 kwa (1:30) kwenda {unit}"),
+                "6.67 km/h",
+            );
+        }
+        assert!(reader.answer("saa 3 leo - 10:00", &r).error.is_some());
+    }
+}
