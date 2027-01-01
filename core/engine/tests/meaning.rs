@@ -396,3 +396,6 @@ fn parse_and_print_at_the_limits() {
         .unwrap();
     assert!(errors.is_empty(), "{errors:?}");
 }
+
+#[path = "support/growth.rs"]
+mod growth;

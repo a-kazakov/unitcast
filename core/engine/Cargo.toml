@@ -17,3 +17,7 @@ jiff = { version = "0.2", default-features = false, features = ["std"] }
 serde_json = { version = "1", features = ["arbitrary_precision"] }
 unitcast-converter = { path = "../converter" }
 unitcast-evaluator = { path = "../evaluator" }
+
+[dev-dependencies]
+# Measures per-thread allocated bytes independently of machine speed.
+allocation-counter = "0.8.1"
